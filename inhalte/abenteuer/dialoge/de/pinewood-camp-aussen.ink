@@ -151,6 +151,15 @@ Ich hab ein Brett im Rucksack. Räuberschach, jetzt gleich? #sprecher:ezra #stim
 
 // ---------------------------------------------------------------- Lagerfeuer
 
+// Anwesenheit (28.11.2026): Sam ist mit im Camp und steht am Feuer (pinewoodCamp.sam).
+=== sam ===
+{lagerfeuerGesehen:
+    {~Die Chefin ist zurück. Merk dir das.|Tandem? Ich nehm das Brett neben dir.|Acht Kerben. Eine fehlt noch.} #sprecher:sam #stimmung:froh
+- else:
+    Heute Abend ist Lagerfeuer. Bring Hunger mit. #sprecher:sam #stimmung:froh
+}
+-> END
+
 === lagerfeuer ===
 {
 - not ankunftCampGesehen:
@@ -213,7 +222,7 @@ Doch. #sprecher:mae #stimmung:laechelt
 Dieselbe Stelle am Himmel. Ein Jahr später, fünfhundert Meilen weiter. #sprecher:erzaehler
 {not stockGefunden:
     ~ stockGefunden = true
-    Sam reicht dir einen Stock, vom Feuer geschwärzt, mit Kerben in der Rinde. #sprecher:erzaehler
+    Sam reicht dir einen Stock, vom Feuer geschwärzt, mit Kerben in der Rinde. #sprecher:erzaehler #gehe:sam>held
     Für jeden Sieg eine. Tradition. #sprecher:sam #stimmung:laechelt
     Du hast acht. Und eine für die Sache mit der Chefin. #sprecher:sam #stimmung:laechelt
     Die erste. Im Clubraum. #sprecher:sam #stimmung:laechelt
@@ -251,7 +260,7 @@ Du wünschst dir etwas und weißt, dass es nicht in Erfüllung geht. Das ist in 
 -> tandem_angebot
 
 === tandem_angebot ===
-Sam winkt mit einem Springer. Dex und Mae sitzen schon am zweiten Brett. #sprecher:erzaehler
+Sam winkt mit einem Springer. Dex und Mae sitzen schon am zweiten Brett. #sprecher:erzaehler #gehe:sam>held
 Noch eine Runde Tandem? Ich nehm das Brett neben dir. #sprecher:sam #stimmung:froh
 {not abschiedGesehen:
     Gib Sam, was er braucht. Tandem gewinnt man zu zweit. #sprecher:ambrose #stimmung:laechelt

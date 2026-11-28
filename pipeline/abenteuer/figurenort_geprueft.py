@@ -14,6 +14,14 @@ GEPRUEFT: dict[str, str] = {
         "Wie bei tessa: Der Steg am Flussweg ist ihr Laufziel, nicht der Ort des Gesprächs."
     ),
     # Prüfung „abschied“
+    "abschied:ironwood.mamaKauf:ironwood-aussen.bus_silicon_bay_abfahrt": (
+        "mamaKauf steht nur bis zum Verkauf (nicht kaufGesehen) auf dem Platz; an der Haltestelle "
+        "steht Mama als mamaBus, die mit abfahrtSiliconGesehen geht (Anwesenheit, 28.11.2026)."
+    ),
+    "abschied:portDelacroix.mamaStufen:port-delacroix-aussen.abschied_mama": (
+        "mamaStufen sitzt nur nach dem Vorwurf auf den Stufen (bis vorwurfStufenGesehen); am Bahnhof "
+        "steht Mama als mamaBahnhof, die mit abschiedPortDelacroixGesehen geht."
+    ),
     "abschied:cedarCreek.coachCedar:cedar-creek-aussen.zedernwald": (
         "Steht nur bis zur Ankunft des Teams (wenn: nicht teamAngekommen), lange vor dem Aufbruch."
     ),

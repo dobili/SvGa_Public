@@ -86,7 +86,13 @@
       "feld": [4, 5]
     }
   ],
-  "figuren": [],
+  "figuren": [
+    {
+      "name": "albescuSchuppen",
+      "feld": [3, 6],
+      "blick": "oben"
+    }
+  ],
   "belebung": [
     {
       "name": "maus",

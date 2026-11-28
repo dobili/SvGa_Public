@@ -122,7 +122,13 @@
       "feld": [13, 3]
     }
   ],
-  "figuren": [],
+  "figuren": [
+    {
+      "name": "novaServer",
+      "feld": [7, 7],
+      "blick": "oben"
+    }
+  ],
   "belebung": [],
   "toenung": "serverblau"
 }

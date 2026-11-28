@@ -381,7 +381,9 @@ Ward weiß nicht, woher er kommt. #sprecher:erzaehler
 === victor_krise ===
 // Kapitel 50: Victor spielt mit dem Gerät in der Tasche; das Summen ersetzt sein Thema (Musik geraet).
 ~ victorKriseGesehen = true
-Am fünften Tag ist {rivale} an der Reihe. Der Mann im grauen Anzug wartet draußen. #sprecher:erzaehler #musik:geraet
+// Anwesenheit (28.11.2026): {rivale} kommt zur Partie herein (summitCity.victorHuette) und rennt am
+// Ende hinaus.
+Am fünften Tag ist {rivale} an der Reihe. Der Mann im grauen Anzug wartet draußen. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>9,7
 In die Hütte lässt Ward ihn nicht. #sprecher:erzaehler
 Hier drin sind Spieler und ein Feuer. Sie sind keines von beiden. #sprecher:ward #stimmung:bitter
 Du sitzt am Clubtisch. {rivale} legt nichts auf den Tisch. #sprecher:erzaehler
@@ -401,7 +403,7 @@ Nach siebzig Zügen hat {rv_er} verloren. Ein gewonnenes Endspiel, mit einem Bau
 Es hat gesagt, plus zwei Komma eins. Die ganze Zeit. #sprecher:victor #stimmung:muede
 Ich hab doch gemacht, was es gesagt hat. #sprecher:victor #stimmung:muede
 {rv_Er} steht auf. Der Stuhl bleibt stehen. #sprecher:erzaehler
-{rv_Er} ist zu gut erzogen, um einen Stuhl umzuwerfen. #sprecher:erzaehler
+{rv_Er} ist zu gut erzogen, um einen Stuhl umzuwerfen. #sprecher:erzaehler #gehe:victorHuette>huetteAusgang>rennt
 Draußen ruft der Mann im grauen Anzug, dann rennende Schritte auf dem Pfad. Aufwärts, nicht hinunter. #sprecher:erzaehler #pause:2
 Ward hebt den schwarzen König auf und stellt ihn zurück. #sprecher:erzaehler #pause
 {rv_Er} spielt, als wäre {rv_er} nicht da. #sprecher:ward #stimmung:nachdenklich

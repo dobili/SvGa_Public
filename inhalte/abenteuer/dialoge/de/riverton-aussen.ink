@@ -189,6 +189,9 @@ Ich erkenn ihn sofort. #sprecher:albescu #stimmung:froh
 Sie lacht, und gleichzeitig wischt sie sich mit dem Handrücken über die Augen. #sprecher:erzaehler
 Das Schloss klemmt. Es braucht euch beide und einen Tropfen Öl aus einem Kännchen in ihrer Schürze. #sprecher:erzaehler #klang:schloss
 Dann geht die Tür auf. #sprecher:erzaehler
+// Anwesenheit (28.11.2026): Sie wartet im Schuppen am Rad (riverton.albescuSchuppen), bis du es
+// genommen hast; draußen steht sie erst danach wieder (orte.json, wenn).
+Mrs. Albescu geht voraus in den Schuppen. #sprecher:erzaehler #gehe:albescu>schuppenTuer
 -> END
 
 === albescu_alltag ===

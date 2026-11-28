@@ -192,6 +192,11 @@
       "name": "pruitt",
       "feld": [9, 12],
       "blick": "links"
+    },
+    {
+      "name": "victor",
+      "feld": [11, 9],
+      "blick": "links"
     }
   ],
   "belebung": [

@@ -2264,7 +2264,7 @@
             }
           ],
           "ziel": {
-            "karte": "ghostTown.aussen",
+            "karte": "ghostTown.saloon",
             "objekt": "victor"
           }
         },

@@ -16,7 +16,15 @@
     "p": "pisteRot"
   },
   "zustand": ["alt", "verwittert", "gebraucht", "neu"],
-  "stil": ["rustikal", "laendlich", "einfach", "industrie", "natur", "klassisch", "modern"],
+  "stil": [
+    "rustikal",
+    "laendlich",
+    "einfach",
+    "industrie",
+    "natur",
+    "klassisch",
+    "modern"
+  ],
   "raster": [
     "########################################################",
     "########################################################",
@@ -626,7 +634,12 @@
   ],
   "figuren": [
     {
-      "name": "victor",
+      "name": "pruittAussen",
+      "feld": [31, 25],
+      "blick": "unten"
+    },
+    {
+      "name": "victorBus",
       "feld": [50, 25]
     }
   ],

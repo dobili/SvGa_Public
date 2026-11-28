@@ -59,6 +59,10 @@ STATIST_ALS_FIGUR: dict[tuple[str | None, str], str] = {
     (None, "mutterWartet"): "mutter",
     ("wegMapleCedar.flussweg", "angler"): "silas",  # „Silas angelt am Ende des Stegs“
     ("wegMapleCedar.landstrasse", "verkaeuferin"): "odette",  # Flohmarkt am Wohnmobil „Gambit“
+    # Mr. Pike am Fährhäuschen ist der Fährmann der Inselfähre (docs/spiel/orte/silicon-bay.md).
+    ("siliconBay.hafen", "pike"): "faehrmann",
+    # Der Blitzspieler mit Kapuze ist {rivale}; er zieht sie nach der dritten Runde ab (mo_victor).
+    ("capitalArena.ubahnhof", "zuschauer"): "victor",
 }
 # Sprecher, die eine Figur unter anderem Namen ist (Tessa heißt, bis sie sich vorstellt, „Joggerin“).
 SPRECHER_ALS_FIGUR = {"joggerin": "tessa"}
@@ -122,6 +126,19 @@ def _sprecher_der_figur(figur: dict) -> str:
     return figur["name"].split(".")[1]
 
 
+def _einstieg_des_ausloesers(ausloeser: dict, karte: str, ort: str) -> tuple[str, str, str]:
+    """(Dialog, Karte, Ort), auf der der Dialog eines Auslösers spielt.
+
+    Ein Übergang mit ``nachher`` (orte.json) spielt seinen Dialog nach dem Wechsel auf der
+    Zielkarte (wie schwenkstellen.py). Beispiel: weiterSilicon auf der Glasbrücke →
+    („silicon-bay-aussen.ankunft_zu_fuss“, „siliconBay.aussen“, „siliconBay“).
+    """
+    ziel = (ausloeser.get("ziel") or {}).get("karte")
+    if ausloeser.get("nachher") and ziel:
+        return (ausloeser["dialog"], ziel, ziel.split(".")[0])
+    return (ausloeser["dialog"], karte, ort)
+
+
 def _karte_lesen(welt: Welt, ort: dict, karte: dict, daten: Path) -> None:
     """Anwesende und Einstiege (Figuren, Auslöser, Eingang) einer Karte in allen Fassungen."""
     dateien = [karte["datei"], *(karte.get("zustaende") or {}).values()]
@@ -142,7 +159,7 @@ def _karte_lesen(welt: Welt, ort: dict, karte: dict, daten: Path) -> None:
                 welt.einstiege.append((figur["dialog"], karte["kennung"], ort["kennung"]))
     for ausloeser in ort.get("ausloeser", []):
         if ausloeser.get("dialog") and ausloeser["name"] in namen:
-            welt.einstiege.append((ausloeser["dialog"], karte["kennung"], ort["kennung"]))
+            welt.einstiege.append(_einstieg_des_ausloesers(ausloeser, karte["kennung"], ort["kennung"]))
     if dialog := (karte.get("eingang") or {}).get("dialog"):
         welt.einstiege.append((dialog, karte["kennung"], ort["kennung"]))
 
@@ -214,7 +231,8 @@ def _zeilenfunde(welt: Welt, text: str, marken: str, karte: str) -> list[tuple[s
     funde = []
     sprecher = SPRECHER.search(marken)
     wer = sprecher.group(1) if sprecher else "erzaehler"
-    if wer not in OHNE_PLATZ and SPRECHER_ALS_FIGUR.get(wer, wer) not in hier:
+    # „joggerin“ ist in Akt 1 Tessa, auf der Glasbrücke die Joggerin selbst: beides zählt.
+    if wer not in OHNE_PLATZ and not {wer, SPRECHER_ALS_FIGUR.get(wer, wer)} & hier:
         funde.append(("sprecher", wer))
     if wer == "erzaehler":
         for name, figuren in welt.namen.items():

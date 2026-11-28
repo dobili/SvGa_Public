@@ -819,6 +819,11 @@
     {
       "name": "holloway",
       "feld": [44, 18]
+    },
+    {
+      "name": "miraStein",
+      "feld": [63, 15],
+      "blick": "unten"
     }
   ],
   "belebung": [

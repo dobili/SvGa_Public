@@ -17,6 +17,16 @@ Außerhalb von Akt 1 sind fünf Sätze an die Karte angepasst (Pepe, Edna, Old P
 KLEIN = "Kleiner Gegenstand in der Hand, im Figurenbild nicht darstellbar und nicht nötig."
 
 GEPRUEFT: dict[str, str] = {
+    # Anwesenheit (28.11.2026): neue Figuren mit Bedingung, die das Werkzeug dem Satz zuordnet.
+    "liegt:slickWohnwagen:riverton-wohnwagen.dosentrophaeen": (
+        "Die Steinplatte liegt auf dem Bett, nicht Slick."
+    ),
+    "sitzt:abeUfer:weg-ghost-capital.ereignis_weltschachtag": (
+        "An den fünf Brettern sitzen die Bekannten des Simultans, nicht Abe; Abe steht als Schiedsrichter."
+    ),
+    "bild:miraStein:weg-delacroix-desert.mira_stein": (
+        KLEIN + " (Reisebrett): Mira läuft damit davon; im Abgang nicht nötig"
+    ),
     # Akt 1
     "sitzt:coachDelgado:maple-falls-clubraum.coach_erstes_treffen": (
         "„Am Fenster sitzt ein Junge … das ist Sam“: gemeint ist Sam, und Sam sitzt (Szene sitzt rechts)."

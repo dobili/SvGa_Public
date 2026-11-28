@@ -204,6 +204,11 @@
       "name": "haraldsen",
       "feld": [6, 6],
       "sitzt": "rechts"
+    },
+    {
+      "name": "victorHuette",
+      "feld": [9, 7],
+      "blick": "rechts"
     }
   ],
   "belebung": [

@@ -24,9 +24,12 @@
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL oeffneLaden(laden)
 EXTERNAL gibKarte(kennung)
+EXTERNAL reise(karte, ausloeser)
 
 VAR held = "Du"
 VAR ankunftPortDelacroixGesehen = false
+// Das Ende des Brettersammelns spielt beim Betreten der Turnhalle (orte.json, Eingang).
+VAR bretterTurnhalleGesehen = false
 VAR ambroseSprichtWieder = false
 VAR brettersammelnBegonnen = false
 VAR bretterGesammelt = 0
@@ -94,7 +97,7 @@ Zurück auf den Deichweg zur Fähre. #sprecher:erzaehler
 // Roman Kapitel 41, Anfang: Mama bleibt im Notzelt; der Held fährt allein mit dem Geigenkasten.
 === abschied_mama ===
 ~ abschiedPortDelacroixGesehen = true
-Am Bahnhof steht der Wüstenzug nach Westen. Mama bleibt hier; das Notzelt braucht sie noch zwei Wochen. #sprecher:erzaehler #stelle:mutter>5,19
+Am Bahnhof steht der Wüstenzug nach Westen. Mama bleibt hier; das Notzelt braucht sie noch zwei Wochen. #sprecher:erzaehler #stelle:mamaBahnhof>5,19
 Fahr, {held}. In sechs Monaten bist du weitergekommen als ich in fünfundzwanzig Jahren. #sprecher:mutter #stimmung:laechelt
 Ich hole dich ein. #sprecher:mutter #stimmung:laechelt
 * [Mama umarmen]
@@ -162,12 +165,20 @@ Und es ist, wie wenn ein Zahn fehlt. #sprecher:erzaehler
 -> END
 
 === bretter_vollstaendig ===
-In der Turnhalle sortiert Miss Odile, was du gebracht hast. Was nicht zusammenpasst, legt sie auch zusammen. #sprecher:erzaehler #musik:odile
+// Anwesenheit (28.11.2026): Odile und Remy sind in der Turnhalle; das Ende spielt deshalb dort
+// (Eingang der Turnhalle, bretter_turnhalle), nicht vor dem letzten Haus.
+Vier Bretter auf dem Karren. Du schiebst ihn zur Turnhalle. #sprecher:erzaehler
+~ reise("portDelacroix.turnhalle", "turnhalleAusgang")
+-> END
+
+=== bretter_turnhalle ===
+~ bretterTurnhalleGesehen = true
+In der Turnhalle sortiert Miss Odile, was du gebracht hast. Was nicht zusammenpasst, legt sie auch zusammen. #sprecher:erzaehler #musik:odile #schwenk:odile
 Sie singt dabei leise, etwas auf Französisch, das klingt, als wäre es sehr alt. #sprecher:erzaehler
-Remy stimmt am anderen Ende seine Trompete. Er sieht auf den Karren. #sprecher:erzaehler
+Remy stimmt am anderen Ende seine Trompete. Er sieht auf den Karren. #sprecher:erzaehler #schwenk:remy
 Dann sieht er weg. #sprecher:erzaehler
 * [Zum Zelt gehen]
-- Am Abend liegt an deinem Platz im Zelt eine Postkarte. Vorn eine Brücke im Regen. #sprecher:erzaehler #musik:riverton.postkarte #uhr:abend
+- Am Abend liegt an deinem Platz im Zelt eine Postkarte. Vorn eine Brücke im Regen. #sprecher:erzaehler #musik:riverton.postkarte #uhr:abend #schwenk:held
 „Maple Falls! Wir spielen jetzt unter der alten Steinbrücke.“ #sprecher:erzaehler
 „Dach haben wir, Wände nicht. Tamsin sagt, das zählt als Pavillon.“ #sprecher:erzaehler
 „Elf Kinder letzten Samstag. Der Stein liegt in der Mitte.“ #sprecher:erzaehler

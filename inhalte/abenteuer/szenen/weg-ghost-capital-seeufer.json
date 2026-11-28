@@ -602,6 +602,11 @@
       "name": "wanderer",
       "feld": [125, 14],
       "sitzt": "unten"
+    },
+    {
+      "name": "abeUfer",
+      "feld": [141, 12],
+      "blick": "unten"
     }
   ],
   "belebung": [

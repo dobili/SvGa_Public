@@ -168,6 +168,11 @@
     {
       "name": "empfangsroboter",
       "feld": [18, 4]
+    },
+    {
+      "name": "victorVitrine",
+      "feld": [12, 10],
+      "blick": "oben"
     }
   ],
   "belebung": [

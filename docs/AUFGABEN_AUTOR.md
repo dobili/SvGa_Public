@@ -707,6 +707,19 @@ Fehler melden.
       (steht er gut neben Haltestelle und Picknicktisch?), kaufen, die drei Reaktionen lesen; in
       Desert Springs vor dem Canyon in die Garage gehen.
       **Antwort:** „N2848 ok“ oder was stört.
+- [ ] N2849. **Wer spricht, ist im Bild, Akt 2 bis 4 (28.11.2026):** Die Anwesenheitsprüfung hat
+      89 Stellen behoben, an denen jemand sprach, der nicht auf der Karte stand. Bitte an diesen
+      Stellen prüfen, ob jede Person, die spricht oder erwähnt wird, im Bild steht oder sichtbar
+      hereinkommt: Riverton, Slick im Wohnwagen und Mrs. Albescu, die vorausgeht in den Schuppen
+      und am Rad wartet. Ironwood, beim Verkauf kommen Big Joe, Hank, Priya und Mama aus der
+      Kantine, danach steht Mama am Bus nach Silicon Bay. Port Delacroix, nach dem Vorwurf sitzt
+      Mama draußen auf den Stufen, die Bretter sortiert Odile in der Turnhalle, am Wüstenzug steht
+      Mama neben dir. Ghost Town, Pruitt kommt am Friedhof heran, Victor oder Victoria steigt aus
+      dem Bus, geht in den Saloon und steht dort. Hauptstadt, vor der Arenatreppe stehen die Clubs,
+      „Drinnen ist es kühl“ kommt erst in der Halle. Dazu die fernen Figuren: Bell steht zwischen
+      den Geysiren, Delphine am Leuchtfeuer, Earl lehnt an der Wand des Diners, Sol sitzt beim
+      Drachenfest am Drachentisch.
+      **Antwort:** „N2849 ok“ oder die Stelle, an der jemand redet, der nicht zu sehen ist.
 - [ ] N2735. **Keine Dialogzeile gestrichen (26.11.2026):** Die Zeilen, die beim Aufräumen der
       Anwesenheit weggefallen waren, sind zurück, jeweils dort, wo die Figuren stehen: Mr. Pratt
       und Mr. Hale im Clubraum, der schwarze Wagen vor dem Haus, das Archiv in Cedar Creek mit der

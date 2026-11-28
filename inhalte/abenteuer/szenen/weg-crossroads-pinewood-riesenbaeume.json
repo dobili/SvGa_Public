@@ -1472,7 +1472,13 @@
       "feld": [30, 58]
     }
   ],
-  "figuren": [],
+  "figuren": [
+    {
+      "name": "ezraWeg",
+      "feld": [19, 90],
+      "blick": "links"
+    }
+  ],
   "belebung": [
     {
       "name": "libellen",

@@ -12,9 +12,10 @@ from pathlib import Path
 from pipeline.abenteuer.anwesenheit import BEGLEITUNG, SCHAUPLATZ, funde, offene
 from pipeline.abenteuer.anwesenheit_geprueft import GEMELDET, GEPRUEFT
 
-# Offene Funde (ohne Grund in GEPRUEFT); darf nur sinken. Stand 26.11.2026: Akt 1 behoben, Juno ab
-# Akt 2 und Mama ab Desert Springs als Begleiterinnen (orte.json, Feld begleiter).
-OBERGRENZE = 89
+# Offene Funde (ohne Grund in GEPRUEFT oder GEMELDET); darf nur sinken. Stand 28.11.2026: alle Akte
+# angesehen: behoben (Figuren mit Bedingung, Auftritte, Szenen am richtigen Ort) oder mit Grund in
+# GEPRUEFT, mit Vorschlag in GEMELDET (Bilder für Kletterinnen, Ruben, Henrik; Big Joes Garage).
+OBERGRENZE = 0
 
 
 def test_offene_funde_unter_der_obergrenze():

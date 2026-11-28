@@ -125,7 +125,13 @@
       "feld": [3, 4]
     }
   ],
-  "figuren": [],
+  "figuren": [
+    {
+      "name": "slickWohnwagen",
+      "feld": [5, 5],
+      "blick": "links"
+    }
+  ],
   "belebung": [],
   "zustand": ["neu", "gebraucht"],
   "stil": ["industrie", "klassisch", "modern"]

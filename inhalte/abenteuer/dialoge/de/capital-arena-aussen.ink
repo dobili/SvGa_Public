@@ -153,6 +153,12 @@ Das hier sind dreitausend. Und kein Einziger raucht. #sprecher:ambrose #stimmung
 }
 -> END
 
+// Anwesenheit (28.11.2026): Die acht Clubs stehen auf der Treppe, bis {held} die Halle betritt
+// (orte.json, capitalArena.<name>Treppe, wenn nicht arenaGesehen).
+=== treppe_gaeste ===
+{~Sie winken dir zu. Drinnen geht es gleich los.|Jemand klopft dir auf die Schulter. Hinein mit dir.|Auf der Treppe rücken alle ein Stück, damit du durchkommst.} #sprecher:erzaehler
+-> END
+
 // ---------------------------------------------------------------- Abschied (Szene 109)
 
 === treppe ===

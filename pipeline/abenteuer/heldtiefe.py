@@ -1,0 +1,243 @@
+"""Zeichentiefe des Helden und der Bildteile wie in der App (KARTENREGELN 10.95, Phase 2B/2C).
+
+Rolle im Gesamtbild: Kopie der Rechnung aus app/src/abenteuer/oberwelt/teilbereiche.ts
+(``bildteile``, ``bodenbereiche``) und heldtiefe.ts (``tiefenquellen``, ``tiefenmoebel``,
+``stehtDahinter``, ``heldtiefe``) für die Z-Prüfung (konturkollision_tiefe.py).
+
+Warum (Auftrag 28.11.2026): Bevor die Bauteil-Ableitung (bauteilregeln.py) auf alle Gebäude geht,
+muss die Z-Prüfung genau wie die App rechnen. Sie kannte bisher nur eine Tiefe je Bild; die App
+zeichnet ein Bild mit ``teilbereiche`` aber in Teilen mit eigener Tiefe und hebt den Helden über
+das ganze Bild, wenn sein Fuß in einem ``boden_bereich`` steht. Die Gleichheit prüfen feste Fälle
+(app/src/abenteuer/oberwelt/heldtiefe.faelle.json), die der App-Test und pytest beide rechnen.
+
+Ein gesetztes Stück ist ein Eintrag aus ``kartenbau.platziere`` (Pixel der Karte, ``tiefe`` aus der
+Karte, Formfelder nur wenn geformt), dazu die Katalogangabe. Zellen haben 4 Pixel (kollisionfein).
+Beispiel: Villa pd7Villa2 auf (160, 320), Fuß auf der Veranda (240, 496) → Tiefe zwischen 490 und 526.
+"""
+
+from collections.abc import Iterable
+from dataclasses import dataclass, field
+
+from pipeline.abenteuer.bauteilgeometrie import abziehen
+from pipeline.abenteuer.kollisionfein import ZP, K, stueckzellen
+from pipeline.abenteuer.objektform import hat_form
+
+Zelle = tuple[int, int]
+Rechteck = tuple[float, float, float, float]  # x0, y0, x1, y1 (Ende ausschließlich)
+# Halbe Breite des Heldenkörpers (heldtiefe.ts KOERPER_HALB).
+KOERPER_HALB = 6
+# So knapp rückt der Held über eine Möbeltiefe (heldtiefe.ts KNAPP).
+KNAPP = 0.01
+# Tiefe der Bodenebene (zeichentiefe.ts BODENTIEFE).
+BODENTIEFE = 1
+# Arten mit der einfachen Regel (Krone über dem Stamm, heldtiefe.ts OHNE_SEITENREGEL).
+OHNE_SEITENREGEL = {"baum"}
+# Bild des Helden um den Fußpunkt (heldtiefe.karten.test.ts: großzügig, PixelLab 2/3).
+BILD_HALB, BILD_OBEN, BILD_UNTEN = 10, 28, 10
+# Körper des Helden in Zellen (12 Pixel, engstelle.HELD).
+HELD_ZELLEN = 3
+
+
+@dataclass(frozen=True)
+class Bildteil:
+    """Ein Teil des Bildes (Pixel im Katalogbild) mit Zeichentiefe; ``boden`` für ``ebene: boden``."""
+
+    rechteck: Rechteck
+    tiefe: float
+    ganz: bool
+    boden: bool = False
+
+
+@dataclass
+class Tiefenmoebel:
+    """Was die Regel von einem Bildteil braucht (heldtiefe.ts, Tiefenmoebel), Rechtecke in Weltpixeln."""
+
+    name: str
+    tiefe: float
+    bild: Rechteck
+    unterkante: dict[int, int]
+    oberkante: float
+    boden: list[Rechteck] = field(default_factory=list)
+
+
+def maskenregel(stueck: dict) -> float:
+    """Tiefe nach der Maske wie ``zeichentiefe`` ohne Sortierlinie (Mitte der letzten ganz
+    gesperrten Kachelreihe, sonst der letzten mit Sperre, sonst Bildunterkante minus halbe Kachel)."""
+    unten = stueck["y"] + stueck["hoehe"] - K / 2
+    maske = stueck.get("maske")
+    if not maske:
+        return unten
+    volle = [r for r, z in enumerate(maske) if z and "." not in z]
+    teils = [r for r, z in enumerate(maske) if "#" in z]
+    reihe = (volle or teils or [None])[-1]
+    return unten if reihe is None else min(unten, stueck["y"] + (reihe + 1) * K - K / 2)
+
+
+def vorgabe(stueck: dict) -> float:
+    """Die Vorgabetiefe des Kartenbaus (Bildunterkante minus halbe Kachel), zählt wie keine Angabe."""
+    return stueck["y"] + stueck["hoehe"] - K // 2
+
+
+def app_tiefe(stueck: dict, katalog: dict) -> float:
+    """Zeichentiefe des Bildes wie ``moebeltiefe`` in der App.
+
+    Die Tiefe der Karte zählt, außer sie ist die Vorgabe des Kartenbaus; dann Bodenebene (1),
+    Sortierlinie des Katalogs (ungedreht, mit Zuschnitt und Maßstab), Regel der Maske.
+    Beispiel: Laterne auf y 400, sortierlinie 64 → 464.
+    """
+    if stueck["tiefe"] != vorgabe(stueck):
+        return stueck["tiefe"]
+    if katalog.get("ebene") == "boden":
+        return BODENTIEFE
+    linie = katalog.get("sortierlinie")
+    if isinstance(linie, (int, float)) and stueck.get("drehung", 0) % 360 == 0:
+        oben = (stueck.get("zuschnitt") or [0, 0, 0, 0])[1]
+        return stueck["y"] + max(0, linie - oben) * float(stueck.get("massstab", 1))
+    return maskenregel(stueck)
+
+
+def _geltende(stueck: dict, katalog: dict) -> list[dict]:
+    """Die Teilbereiche, die gelten: ungeformt und ohne eigene Tiefe der Karte (teilbereiche.ts)."""
+    bereiche = katalog.get("teilbereiche") or []
+    if not bereiche or hat_form(stueck) or stueck["tiefe"] != vorgabe(stueck):
+        return []
+    return bereiche
+
+
+def bildteile(stueck: dict, katalog: dict) -> list[Bildteil]:
+    """Die Teile des Bildes mit Zeichentiefe wie ``bildteile`` in teilbereiche.ts: je geltender
+    Teilbereich einer (eigene Linie, Bodenebene oder Tiefe des Bildes), dann der Rest.
+    Beispiel: Villa pd7Villa2 auf y 320 → Teil Haus mit 490, drei Restteile mit 526."""
+    tiefe = app_tiefe(stueck, katalog)
+    breite, hoehe = stueck["breite"], stueck["hoehe"]
+    bereiche = _geltende(stueck, katalog)
+    if not bereiche:
+        return [Bildteil((0, 0, breite, hoehe), tiefe, True)]
+    rest = [[0, 0, breite, hoehe]]
+    teile: list[Bildteil] = []
+    for b in bereiche:
+        x0, y0, x1, y1 = b["rechteck"]
+        r = [max(0, x0), max(0, y0), min(breite, x1), min(hoehe, y1)]
+        if r[2] <= r[0] or r[3] <= r[1]:
+            continue
+        rest = [s for teil in rest for s in abziehen(teil, r)]
+        boden = b.get("ebene") == "boden"
+        linie = b.get("sortierlinie")
+        eigene = BODENTIEFE if boden else stueck["y"] + linie if isinstance(linie, (int, float)) else tiefe
+        teile.append(Bildteil(tuple(r), eigene, False, boden))
+    return teile + [Bildteil(tuple(r), tiefe, False) for r in rest]
+
+
+def bodenbereiche(stueck: dict, katalog: dict) -> list[Rechteck]:
+    """Die Bodenbereiche (Katalogfeld ``boden_bereiche``) in Weltpixeln, ungeformt; wie teilbereiche.ts.
+    Beispiel: Kantine auf (896, 0) mit [[144, 254, 208, 256]] → [(1040, 254, 1104, 256)]."""
+    if hat_form(stueck):
+        return []
+    x, y = stueck["x"], stueck["y"]
+    return [(x + a, y + b, x + c, y + d) for a, b, c, d in katalog.get("boden_bereiche") or []]
+
+
+def in_welt(stueck: dict, teil: Bildteil) -> Rechteck:
+    """Das Rechteck eines Bildteils in Weltpixeln."""
+    x0, y0, x1, y1 = teil.rechteck
+    return (stueck["x"] + x0, stueck["y"] + y0, stueck["x"] + x1, stueck["y"] + y1)
+
+
+def tiefenmoebel(stueck: dict, katalog: dict, zellen: set[Zelle] | None = None) -> list[Tiefenmoebel]:
+    """Die Angaben der Regel für ein Stück, je Bildteil eines (heldtiefe.ts ``tiefenmoebel`` über
+    ``tiefenquellen``): nur mit Kollision und Sperrzellen im Teil (Zellmitte darin), ohne Bäume.
+    Die Oberkante gilt für das ganze Möbel (nördlich des ganzen Möbels steht der Held dahinter)."""
+    if not stueck.get("kollision") or katalog.get("art") in OHNE_SEITENREGEL:
+        return []
+    zellen = stueckzellen(stueck) if zellen is None else zellen
+    if not zellen:
+        return []
+    oberkante = min(y for _, y in zellen) * ZP
+    boden = bodenbereiche(stueck, katalog)
+    ergebnis = []
+    for teil in bildteile(stueck, katalog):
+        bild = in_welt(stueck, teil)
+        unten: dict[int, int] = {}
+        for sx, sy in zellen:
+            mx, my = (sx + 0.5) * ZP, (sy + 0.5) * ZP
+            if teil.ganz or (bild[0] <= mx < bild[2] and bild[1] <= my < bild[3]):
+                unten[sx] = max(unten.get(sx, 0), (sy + 1) * ZP)
+        if unten:
+            ergebnis.append(Tiefenmoebel(stueck["name"], teil.tiefe, bild, unten, oberkante, boden))
+    return ergebnis
+
+
+def steht_dahinter(m: Tiefenmoebel, x: float, y: float) -> bool:
+    """Wie ``stehtDahinter`` in heldtiefe.ts: Körper ganz nördlich der Sperre des Möbels oder eine
+    Sperrzelle reicht in seinen Spalten tiefer als die Unterkante seines Körpers."""
+    fuss = y + KOERPER_HALB
+    if fuss <= m.oberkante:
+        return True
+    spalte = int((x - KOERPER_HALB) // ZP)
+    while spalte * ZP < x + KOERPER_HALB:
+        if m.unterkante.get(spalte, -1) > fuss:
+            return True
+        spalte += 1
+    return False
+
+
+def heldbild(x: float, y: float) -> Rechteck:
+    """Das Bild des Helden um seinen Fußpunkt (wie heldtiefe.karten.test.ts)."""
+    return (x - BILD_HALB, y - BILD_OBEN, x + BILD_HALB, y + BILD_UNTEN)
+
+
+def schneiden(a: Rechteck, b: Rechteck) -> bool:
+    """Ob sich zwei Rechtecke (Ende ausschließlich) überlappen."""
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+
+def im_boden(m: Tiefenmoebel, x: float, y: float) -> bool:
+    """Steht der Fuß (x, y) in einem Bodenbereich des Möbels?"""
+    return any(r[0] <= x < r[2] and r[1] <= y < r[3] for r in m.boden)
+
+
+def heldtiefe(x: float, y: float, bild: Rechteck, moebel: Iterable[Tiefenmoebel]) -> tuple[float, bool]:
+    """(Tiefe, Widerspruch) des Helden wie ``heldtiefe`` in heldtiefe.ts: Fuß im Bodenbereich hebt
+    über das Möbel; sonst nur Möbel über dem Fuß, die sein Bild schneiden: dahinter → darunter,
+    davor oder daneben → knapp darüber; widersprechen sich beide, bleibt der Fußpunkt."""
+    ueber, unter = float("-inf"), float("inf")
+    for m in moebel:
+        if im_boden(m, x, y):
+            ueber = max(ueber, m.tiefe)
+            continue
+        if m.tiefe < y or not schneiden(bild, m.bild):
+            continue
+        if steht_dahinter(m, x, y):
+            unter = min(unter, m.tiefe)
+        else:
+            ueber = max(ueber, m.tiefe)
+    if ueber == float("-inf"):
+        return y, False
+    if ueber >= unter:
+        return y, True
+    return min(ueber + KNAPP, (ueber + unter) / 2), False
+
+
+def widersprueche(moebel: list[Tiefenmoebel], frei: list[bool], breite: int, hoehe: int) -> set[str]:
+    """Stellen, an denen die Regel keine Tiefe findet, wie der Dauertest heldtiefe.karten.test.ts
+    (gleiche Aufzählung: jedes freie Feld des Körpers um jedes Bildteil, Fuß in der Körpermitte).
+
+    Warum: Die App zählt diese Widersprüche je Karte gegen heldtiefe.obergrenzen.json (darf nur
+    sinken). Mit dieser Kopie sieht die Pipeline vor dem Schreiben der Bauteil-Ableitung, ob eine
+    Karte über ihre Obergrenze steigt. Eingaben: alle Bildteile der Szene, ``frei`` je Zelle
+    (engstelle.stellplaetze), Breite und Höhe in Zellen. Ausgabe: „Name bei (x, y)“ wie die App.
+    """
+    koerper, mitte = HELD_ZELLEN, HELD_ZELLEN * ZP // 2
+    funde: set[str] = set()
+    for m in moebel:
+        sy = int(m.bild[1] // ZP) - koerper
+        while sy * ZP < m.bild[3] + BILD_OBEN:
+            sx = int(m.bild[0] // ZP) - koerper
+            while sx * ZP < m.bild[2]:
+                if 0 <= sx < breite and 0 <= sy < hoehe and frei[sy * breite + sx]:
+                    x, y = sx * ZP + mitte, sy * ZP + mitte
+                    if heldtiefe(x, y, heldbild(x, y), moebel)[1]:
+                        funde.add(f"{m.name} bei ({x}, {y})")
+                sx += 1
+            sy += 1
+    return funde

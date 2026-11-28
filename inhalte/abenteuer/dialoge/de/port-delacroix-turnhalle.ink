@@ -34,6 +34,10 @@
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibKarte(kennung)
+EXTERNAL reise(karte, ausloeser)
+
+// Mama auf den Stufen nach dem Vorwurf (Eingang der Außenkarte, orte.json).
+VAR vorwurfStufenGesehen = false
 
 // Nach so vielen Niederlagen ohne Nadel wertet Miss Odile den Clubkampf (Notausgang).
 CONST NOTAUSGANG_NIEDERLAGEN = 3
@@ -143,11 +147,19 @@ Am Schiedsrichtertisch sitzt eine Frau mit weißem Haar. Du legst das Brett vor 
 - Sie sieht dich lange an. Sie hat sehr ruhige Hände. #sprecher:erzaehler
 Das Wasser hat das Haus genommen, nicht die Musik. Setz dich, Kind. #sprecher:odile #stimmung:laechelt
 Wir fangen neu an. #sprecher:odile #stimmung:laechelt
-Draußen auf den Stufen setzt Mama sich neben dich. Sie fragt nichts. #sprecher:erzaehler
+// Anwesenheit (28.11.2026): Mama ist im Notzelt, nicht in der Halle. Der Held geht hinaus; auf den
+// Stufen vor der Turnhalle wartet sie (portDelacroix.mamaStufen, Eingang der Außenkarte).
+Du gehst hinaus in den Regen. #sprecher:erzaehler
+~ reise("portDelacroix.aussen", "turnhalleTuer")
+-> END
+
+=== vorwurf_stufen ===
+~ vorwurfStufenGesehen = true
+Draußen auf den Stufen setzt Mama sich neben dich. Sie fragt nichts. #sprecher:erzaehler #gehe:mamaStufen>held
 Sie riecht nach Desinfektionsmittel und Meer. #sprecher:erzaehler
 Ich weiß, wie sich das anfühlt. Wenn eine ganze Halle dich ansieht. #sprecher:mutter #stimmung:nachdenklich
 Fast. #sprecher:mutter #stimmung:laechelt #pause
-Aus dem Zelt neben der Ruine kommt die Trompete. Sie spielt nur das Langsame. #sprecher:erzaehler
+Aus dem Zelt neben der Ruine kommt die Trompete. Sie spielt nur das Langsame. #sprecher:erzaehler #schwenk:pd6Zelt
 -> END
 
 // ---------------------------------------------------------------- Miss Odile
@@ -221,7 +233,7 @@ Den Geigenkasten gibt sie dir mit. #sprecher:erzaehler
     -> odile_clubkampf_wahl
 }
 ~ odileClubkampfEingeleitet = true
-Die Turnhalle ist voll. Sie sind alle gekommen, um zu sehen, wer da in einen Rucksack flüstert. #sprecher:erzaehler #musik:aus
+{musikhausOffen:Das Musikhaus|Die Turnhalle} ist voll. Sie sind alle gekommen, um zu sehen, wer da in einen Rucksack flüstert. #sprecher:erzaehler #musik:aus
 Du stellst den Geigenkasten auf den Schiedsrichtertisch, geschlossen. Deine Karten liegen daneben, mit dem Bild nach unten. #sprecher:erzaehler
 Miss Odile setzt sich dir gegenüber, in einem Kleid mit kleinen Notenschlüsseln. #sprecher:erzaehler
 Ein Plan ist kein Sprint. Ich spiele langsam. #sprecher:odile #stimmung:laechelt

@@ -162,7 +162,7 @@ Die rechte Seite ist herausgerissen. Du kennst die Schrift: Die Seite lag an der
 -> END
 
 === vitrine_erstmals ===
-{rivale} kommt dazu und stellt sich neben dich vor das Glas. #sprecher:erzaehler
+{rivale} kommt dazu und stellt sich neben dich vor das Glas. #sprecher:erzaehler #gehe:victorVitrine>held
 Hale. Ingenieure seit 1850. Von der Brücke zum Algorithmus. #sprecher:victor #stimmung:stolz
 {rivale} sagt es auf, weil es zur Führung gehört. Hinter dem Glas liegt ein Rechenschieber aus Elfenbein. #sprecher:erzaehler
 Daneben eine Zeichnung, braun vom Alter, lauter Dreiecke. Du erkennst sie, bevor du die Unterschrift liest. #sprecher:erzaehler

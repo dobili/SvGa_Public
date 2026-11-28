@@ -88,6 +88,12 @@ Der gehört auf den Stein. #sprecher:slick #stimmung:lacht
 Du nickst. Der Springer gehört auf den Stein. #sprecher:erzaehler
 -> END
 
+// Anwesenheit (28.11.2026): Tamsin steht bei Slick am Speisewagen (crossroads.tamsin), bis ihr euch
+// begrüßt habt; danach geht sie voraus ins Camp.
+=== tamsin ===
+{slickCrossroadsGetroffen:Ich hab nur einmal verloren!|Slick, guck mal, wer da ist!} #sprecher:tamsin #stimmung:froh
+-> END
+
 // ---------------------------------------------------------------- Mira und Tomás
 
 === mira ===

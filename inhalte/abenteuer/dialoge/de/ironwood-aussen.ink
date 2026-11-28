@@ -159,7 +159,7 @@ Findet er meine Züge schlimm? #sprecher:juno #stimmung:froh
 Sag ihr, dass ihr Turm in Cedar Creek einen ehrenvollen Tod gestorben ist. #sprecher:ambrose #stimmung:lachtOhneSpott
 Sie strahlt eine Woche lang. #sprecher:erzaehler
 Jetzt ist Januar. An der Haltestelle an der Schnellstraße liegt der Schnee fest. #sprecher:erzaehler #geraeusch:schnee_schritte
-Der Bus nach Silicon Bay hat den Motor an. #sprecher:erzaehler
+Der Bus nach Silicon Bay hat den Motor an. #sprecher:erzaehler #gehe:mamaBus>held
 Ich hab Nachtschicht. Die ganze Woche. #sprecher:mutter #stimmung:nachdenklich
 Sonst käme ich mit. Juno, du passt auf. #sprecher:mutter #stimmung:nachdenklich
 Ich passe immer auf. #sprecher:juno #stimmung:laechelt
@@ -305,25 +305,33 @@ Was du hier kaufst, hält. #sprecher:edna #stimmung:stolz
 // Kapitel 29 (Roman): kein Thema, nur Wind und fernes Werk; unter Graham Hales Rede der glatte
 // Konzernton. Big Joe kommt heraus: Stille, nur das Klirren der Pokale.
 ~ kaufGesehen = true
-Es dauert neun Tage. Dann ruft Big Joe an. #sprecher:erzaehler #musik:aus #stelle:held>32,48
-Nicht dich. Mama. #sprecher:erzaehler #stelle:victor>33,47
-Sie hört nur zu und nimmt den Mantel. #sprecher:erzaehler
+// Anwesenheit (28.11.2026): Die Szene spielt vor der Kantine hinter dem Werkstor, damit Big Joe,
+// Hank, Priya und Mama sichtbar aus der Tür kommen (ironwood.bigJoeKauf usw., auftritt.wartet).
+Es dauert neun Tage. Dann ruft Big Joe an. #sprecher:erzaehler #musik:aus #stelle:held>64,22
+Nicht dich. Mama. #sprecher:erzaehler #stelle:victor>66,23
+Sie hört nur zu und nimmt den Mantel. #sprecher:erzaehler #stelle:grahamHale>66,21
 Am Werkstor hängt ein neues Schild, weiß und glänzend: „Perfect Move Trainingszentrum Ironwood. Eröffnung im Januar.“ #sprecher:erzaehler #musik:aus #bild:schild_werkstor
 Darunter, kleiner: „In den Räumen der ehemaligen Werkskantine.“ #sprecher:erzaehler #bild:aus
 Der Club bleibt selbstverständlich. An den neuen Tischen, zu denselben Zeiten, kostenlos. #sprecher:grahamHale #stimmung:laechelt #klang:konzern
 Mit einem Trainer, der nie müde wird. #sprecher:grahamHale #stimmung:laechelt
 Er glaubt es. Das ist das Schlimme. #sprecher:erzaehler
 Er hält es wirklich für ein Geschenk. #sprecher:erzaehler
-Big Joe kommt heraus. Er trägt einen Karton vor dem Bauch, oben schauen die Pokale heraus und klirren bei jedem Schritt. #sprecher:erzaehler #geraeusch:pokale
-Er sieht Graham Hale nicht an. Hinter ihm tragen Hank und Priya das Stahlbrett, zu zweit. #sprecher:erzaehler
+Big Joe kommt heraus. Er trägt einen Karton vor dem Bauch, oben schauen die Pokale heraus und klirren bei jedem Schritt. #sprecher:erzaehler #geraeusch:pokale #gehe:bigJoeKauf>65,21
+Er sieht Graham Hale nicht an. Hinter ihm tragen Hank und Priya das Stahlbrett, zu zweit. #sprecher:erzaehler #gehe:hankKauf>64,20;priyaKauf>66,20
 Neben {rv_sein}em Vater steht {rivale}, in Weiß, das Tablet unter dem Arm. {rv_Er} sieht Big Joe nach, den großen Händen, die den Karton halten, als wäre er aus Glas. #sprecher:erzaehler
 Vater. Vielleicht … #sprecher:victor #stimmung:nachdenklich #pause
 Graham Hale dreht sich zu {rv_ihm} um. Freundlich – fragend. #sprecher:erzaehler
 Nichts. #sprecher:victor #stimmung:bitter
 {mamaSpielt:
-    Mama geht über den Platz, an dem schwarzen Wagen vorbei, und nimmt Big Joe den Karton ab. Zusammen heben sie ihn in den Lieferwagen. #sprecher:erzaehler
+    Mama geht über den Platz, an dem schwarzen Wagen vorbei, und nimmt Big Joe den Karton ab. Zusammen heben sie ihn in den Lieferwagen. #sprecher:erzaehler #gehe:mamaKauf>bigJoeKauf
 }
 Es beginnt zu schneien. Die ersten Flocken des Jahres bleiben auf dem Schild liegen und auf dem Dach des schwarzen Wagens. #sprecher:erzaehler #musik:mama.schnee
+-> END
+
+// Big Joe, Hank, Priya und Mama tragen beim Verkauf die Kisten hinaus (orte.json, ironwood.bigJoeKauf
+// usw.). Sie stehen nur während dieses Gesprächs auf dem Platz; der Knoten ist ihr Pflichtdialog.
+=== kauf_danach ===
+Sie tragen die Kisten zum Lieferwagen. #sprecher:erzaehler
 -> END
 
 === einladung ===

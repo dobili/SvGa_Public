@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 37,
+ "nextobjectid": 38,
  "layers": [
   {
    "id": 1,
@@ -731,6 +731,24 @@
     },
     {
      "id": 10,
+     "name": "victorHuette",
+     "type": "figur",
+     "x": 144,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "rechts"
+      }
+     ]
+    },
+    {
+     "id": 11,
      "name": "katze",
      "type": "tier",
      "x": 32,
@@ -758,7 +776,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 12,
      "name": "gegnerinKit",
      "type": "statist",
      "x": 16,
@@ -796,7 +814,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 13,
      "name": "gegnerHaraldsen",
      "type": "statist",
      "x": 224,
@@ -829,7 +847,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 14,
      "name": "cc8TuerSuedHolz",
      "type": "moebel",
      "x": 128,
@@ -857,7 +875,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "cc4Fussmatte",
      "type": "moebel",
      "x": 128,
@@ -880,7 +898,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 16,
      "name": "sc7Kamin",
      "type": "moebel",
      "x": 112,
@@ -913,7 +931,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 17,
      "name": "cc4Holzstapel",
      "type": "moebel",
      "x": 96,
@@ -936,7 +954,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 18,
      "name": "cc4Holzstapel",
      "type": "moebel",
      "x": 176,
@@ -959,7 +977,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 19,
      "name": "mf2Buecherregal",
      "type": "moebel",
      "x": 16,
@@ -982,7 +1000,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 20,
      "name": "cc4RegalB",
      "type": "moebel",
      "x": 240,
@@ -1005,7 +1023,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 21,
      "name": "wzTeppich",
      "type": "moebel",
      "x": 112,
@@ -1028,7 +1046,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 22,
      "name": "sc27OhrensesselBlickRechts",
      "type": "moebel",
      "x": 96,
@@ -1051,7 +1069,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 23,
      "name": "mf2Rundtisch",
      "type": "moebel",
      "x": 128,
@@ -1074,7 +1092,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 24,
      "name": "mf2SchachbrettFiguren",
      "type": "moebel",
      "x": 135,
@@ -1097,7 +1115,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 25,
      "name": "sc27OhrensesselBlickLinks",
      "type": "moebel",
      "x": 160,
@@ -1120,7 +1138,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 26,
      "name": "mf2StuhlL",
      "type": "moebel",
      "x": 16,
@@ -1143,7 +1161,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 27,
      "name": "mf2Schachtisch",
      "type": "moebel",
      "x": 22,
@@ -1171,7 +1189,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 28,
      "name": "cc4Brett",
      "type": "moebel",
      "x": 40,
@@ -1194,7 +1212,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 29,
      "name": "mf2Schachtisch",
      "type": "moebel",
      "x": 188,
@@ -1222,7 +1240,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 30,
      "name": "cc4Brett",
      "type": "moebel",
      "x": 206,
@@ -1245,7 +1263,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 31,
      "name": "mf2StuhlR",
      "type": "moebel",
      "x": 224,
@@ -1268,7 +1286,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 32,
      "name": "mf2Stehlampe",
      "type": "moebel",
      "x": 16,
@@ -1291,7 +1309,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 33,
      "name": "cc4RegalC",
      "type": "moebel",
      "x": 240,
@@ -1314,7 +1332,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 34,
      "name": "pd6Kommode",
      "type": "moebel",
      "x": 208,
@@ -1337,7 +1355,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 35,
      "name": "cc4Leselampe",
      "type": "moebel",
      "x": 210,
@@ -1360,7 +1378,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 36,
      "name": "scThermometer",
      "type": "moebel",
      "x": 64,
@@ -1383,7 +1401,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 37,
      "name": "mf2StuhlR",
      "type": "moebel",
      "x": 80,

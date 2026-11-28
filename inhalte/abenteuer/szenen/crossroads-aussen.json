@@ -1094,6 +1094,11 @@
       "name": "mira",
       "feld": [34, 27],
       "sitzt": "rechts"
+    },
+    {
+      "name": "tamsin",
+      "feld": [17, 42],
+      "blick": "links"
     }
   ],
   "belebung": [

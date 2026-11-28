@@ -1407,6 +1407,13 @@
       ],
       "figuren": [
         {
+          "kennung": "riverton.slickWohnwagen",
+          "name": "figur.slick.name",
+          "sprite": "figuren/slick.png",
+          "dialog": "riverton-wohnwagen.dosentrophaeen",
+          "wenn": "rivertonMontagGesehen und nicht slickAbschiedGesehen"
+        },
+        {
           "kennung": "riverton.slick",
           "name": "figur.slick.name",
           "sprite": "figuren/slick.png",
@@ -1442,10 +1449,24 @@
           "dialog": "riverton-bahnhofshalle.pops"
         },
         {
+          "kennung": "riverton.albescuSchuppen",
+          "name": "figur.albescu.name",
+          "sprite": "figuren/albescu.png",
+          "dialog": "riverton-schuppen.fahrrad",
+          "wenn": "schuppenOffen und nicht fahrradErhalten",
+          "auftritt": {
+            "von": "schuppenAusgang"
+          }
+        },
+        {
           "kennung": "riverton.albescu",
           "name": "figur.albescu.name",
           "sprite": "figuren/albescu.png",
-          "dialog": "riverton-aussen.albescu"
+          "dialog": "riverton-aussen.albescu",
+          "wenn": "nicht schuppenOffen oder fahrradErhalten",
+          "auftritt": {
+            "von": "schuppenTuer"
+          }
         },
         {
           "kennung": "riverton.nova",
@@ -2020,6 +2041,17 @@
       ],
       "figuren": [
         {
+          "kennung": "ironwood.bigJoeKauf",
+          "name": "figur.bigJoe.name",
+          "sprite": "figuren/big-joe.png",
+          "dialog": "ironwood-aussen.kauf_danach",
+          "wenn": "nadelIronwood > 0 und nicht kaufGesehen",
+          "auftritt": {
+            "wartet": "nicht kaufGesehen",
+            "von": "kantineTuer"
+          }
+        },
+        {
           "kennung": "ironwood.bigJoe",
           "name": "figur.bigJoe.name",
           "sprite": "figuren/big-joe.png",
@@ -2028,12 +2060,34 @@
           "gegner": "ironwood.bigJoe"
         },
         {
+          "kennung": "ironwood.hankKauf",
+          "name": "figur.hank.name",
+          "sprite": "figuren/hank.png",
+          "dialog": "ironwood-aussen.kauf_danach",
+          "wenn": "nadelIronwood > 0 und nicht kaufGesehen",
+          "auftritt": {
+            "wartet": "nicht kaufGesehen",
+            "von": "kantineTuer"
+          }
+        },
+        {
           "kennung": "ironwood.hank",
           "name": "figur.hank.name",
           "sprite": "figuren/hank.png",
           "dialog": "ironwood-kantine.hank",
           "wenn": "nicht kaufGesehen",
           "gegner": "ironwood.hank"
+        },
+        {
+          "kennung": "ironwood.priyaKauf",
+          "name": "figur.priya.name",
+          "sprite": "figuren/priya.png",
+          "dialog": "ironwood-aussen.kauf_danach",
+          "wenn": "nadelIronwood > 0 und nicht kaufGesehen",
+          "auftritt": {
+            "wartet": "nicht kaufGesehen",
+            "von": "kantineTuer"
+          }
         },
         {
           "kennung": "ironwood.priya",
@@ -2067,6 +2121,24 @@
           "name": "figur.omaRuth.name",
           "sprite": "figuren/oma-ruth.png",
           "dialog": "ironwood-mamas-zimmer.oma_ruth"
+        },
+        {
+          "kennung": "ironwood.mamaKauf",
+          "name": "figur.mutter.name",
+          "sprite": "figuren/mutter.png",
+          "dialog": "ironwood-aussen.kauf_danach",
+          "wenn": "mamaSpielt und nadelIronwood > 0 und nicht kaufGesehen",
+          "auftritt": {
+            "wartet": "nicht kaufGesehen",
+            "von": "kantineTuer"
+          }
+        },
+        {
+          "kennung": "ironwood.mamaBus",
+          "name": "figur.mutter.name",
+          "sprite": "figuren/mutter.png",
+          "dialog": "ironwood-aussen.bus_silicon_bay",
+          "wenn": "einladungGesehen und nicht abfahrtSiliconGesehen"
         },
         {
           "kennung": "ironwood.mama",
@@ -2816,6 +2888,17 @@
           "gegner": "siliconBay.lin"
         },
         {
+          "kennung": "siliconBay.novaServer",
+          "name": "figur.nova.name",
+          "sprite": "figuren/nova.png",
+          "dialog": "silicon-bay-serverraum.schummelgeraete_nova",
+          "wenn": "nicht novaVersprechen",
+          "auftritt": {
+            "wartet": "nicht ohrempfaengerGefunden",
+            "von": "serverraumAusgang"
+          }
+        },
+        {
           "kennung": "siliconBay.nova",
           "name": "figur.nova.name",
           "sprite": "figuren/nova.png",
@@ -2841,6 +2924,17 @@
           "name": "figur.rosie.name",
           "sprite": "figuren/rosie.png",
           "dialog": "silicon-bay-aussen.rosie"
+        },
+        {
+          "kennung": "siliconBay.victorVitrine",
+          "name": "figur.victor.name",
+          "sprite": "figuren/victor.png",
+          "dialog": "silicon-bay-lobby.vitrine",
+          "wenn": "einladungGesehen und nicht endeAkt3Gesehen und nicht notizbuchseiteFotografiert",
+          "auftritt": {
+            "wartet": "nicht notizbuchseiteFotografiert",
+            "von": "lobbyAusgang"
+          }
         },
         {
           "kennung": "siliconBay.victor",
@@ -3297,6 +3391,10 @@
           "teilchen": "regen",
           "zustaende": {
             "musikhausOffen": "karten/port-delacroix-aussen-musikhaus-neu.json"
+          },
+          "eingang": {
+            "dialog": "port-delacroix-turnhalle.vorwurf_stufen",
+            "wenn": "tiefpunktGesehen und nicht vorwurfStufenGesehen"
           }
         },
         {
@@ -3304,7 +3402,11 @@
           "datei": "karten/port-delacroix-turnhalle.json",
           "name": "ort.portDelacroix.turnhalle",
           "innen": true,
-          "musik": "musik/port-delacroix.innen.m4a"
+          "musik": "musik/port-delacroix.innen.m4a",
+          "eingang": {
+            "dialog": "port-delacroix-aussen.bretter_turnhalle",
+            "wenn": "bretterGesammelt >= 4 und nicht bretterTurnhalleGesehen"
+          }
         },
         {
           "kennung": "portDelacroix.werkstatt",
@@ -3376,6 +3478,20 @@
           "name": "figur.blaeser.name",
           "sprite": "figuren/blaeser.png",
           "dialog": "port-delacroix-musikhaus.blaeser"
+        },
+        {
+          "kennung": "portDelacroix.mamaStufen",
+          "name": "figur.mutter.name",
+          "sprite": "figuren/mutter.png",
+          "dialog": "port-delacroix-turnhalle.vorwurf_stufen",
+          "wenn": "tiefpunktGesehen und nicht vorwurfStufenGesehen"
+        },
+        {
+          "kennung": "portDelacroix.mamaBahnhof",
+          "name": "figur.mutter.name",
+          "sprite": "figuren/mutter.png",
+          "dialog": "port-delacroix-aussen.wuestenzug",
+          "wenn": "(nadelPortDelacroix > 0 oder clubkampfPortDelacroixGewertet) und nicht abschiedPortDelacroixGesehen"
         }
       ],
       "ausloeser": [
@@ -3595,6 +3711,13 @@
           "name": "figur.holloway.name",
           "sprite": "figuren/holloway.png",
           "dialog": "weg-delacroix-desert.holloway"
+        },
+        {
+          "kennung": "wegDelacroixDesert.miraStein",
+          "name": "figur.mira.name",
+          "sprite": "figuren/mira.png",
+          "dialog": "weg-delacroix-desert.mira_stein",
+          "wenn": "nicht miraSteinGesehen"
         }
       ],
       "ausloeser": [
@@ -4137,6 +4260,13 @@
       ],
       "figuren": [
         {
+          "kennung": "hochebene.kiraSchule",
+          "name": "figur.kira.name",
+          "sprite": "figuren/kira.png",
+          "dialog": "hochebene.ereignis_diplom",
+          "wenn": "annekSchachGelernt und nicht diplomFertig"
+        },
+        {
           "kennung": "hochebene.kira",
           "name": "figur.kira.name",
           "sprite": "figuren/kira.png",
@@ -4334,6 +4464,17 @@
           "sprite": "figuren/sol.png",
           "dialog": "summit-city-aussen.sol_fest",
           "wenn": "wardBleibGesehen und nicht drachenfestVorbei"
+        },
+        {
+          "kennung": "summitCity.victorHuette",
+          "name": "figur.victor.name",
+          "sprite": "figuren/victor.png",
+          "dialog": "summit-city-huette.victor_krise",
+          "wenn": "endeAkt3Gesehen und nicht victorKriseGesehen",
+          "auftritt": {
+            "wartet": "nicht victorKriseGesehen",
+            "von": "huetteAusgang"
+          }
         },
         {
           "kennung": "summitCity.victor",
@@ -4735,6 +4876,13 @@
           "dialog": "crossroads-aussen.slick"
         },
         {
+          "kennung": "crossroads.tamsin",
+          "name": "figur.tamsin.name",
+          "sprite": "figuren/tamsin.png",
+          "dialog": "crossroads-aussen.tamsin",
+          "wenn": "nicht slickCrossroadsGetroffen"
+        },
+        {
           "kennung": "crossroads.mira",
           "name": "figur.mira.name",
           "sprite": "figuren/mira.png",
@@ -4940,6 +5088,13 @@
           "name": "figur.greta.name",
           "sprite": "figuren/greta.png",
           "dialog": "weg-crossroads-pinewood.greta"
+        },
+        {
+          "kennung": "wegCrossroadsPinewood.ezraWeg",
+          "name": "figur.ezra.name",
+          "sprite": "figuren/ezra.png",
+          "dialog": "weg-crossroads-pinewood.ereignis_lebendschach",
+          "wenn": "nicht lebendschachBelohnt"
         }
       ],
       "ausloeser": [
@@ -5070,6 +5225,12 @@
           "name": "figur.dex.name",
           "sprite": "figuren/dex.png",
           "dialog": "pinewood-camp-aussen.dex"
+        },
+        {
+          "kennung": "pinewoodCamp.sam",
+          "name": "figur.sam.name",
+          "sprite": "figuren/sam.png",
+          "dialog": "pinewood-camp-aussen.sam"
         },
         {
           "kennung": "pinewoodCamp.mae",
@@ -5339,10 +5500,31 @@
       ],
       "figuren": [
         {
+          "kennung": "ghostTown.pruittAussen",
+          "name": "figur.pruitt.name",
+          "sprite": "figuren/pruitt.png",
+          "dialog": "ghost-town-aussen.pruitt",
+          "wenn": "nicht grabGesehen",
+          "auftritt": {
+            "von": "saloonTuer"
+          }
+        },
+        {
           "kennung": "ghostTown.pruitt",
           "name": "figur.pruitt.name",
           "sprite": "figuren/pruitt.png",
           "dialog": "ghost-town-aussen.pruitt"
+        },
+        {
+          "kennung": "ghostTown.victorBus",
+          "name": "figur.victor.name",
+          "sprite": "figuren/victor.png",
+          "dialog": "ghost-town-aussen.grab",
+          "wenn": "nicht grabGesehen",
+          "auftritt": {
+            "wartet": "nicht grabGesehen",
+            "von": "wegCapital"
+          }
         },
         {
           "kennung": "ghostTown.victor",
@@ -5565,6 +5747,13 @@
       ],
       "figuren": [
         {
+          "kennung": "wegGhostCapital.abeUfer",
+          "name": "figur.abe.name",
+          "sprite": "figuren/abe.png",
+          "dialog": "weg-ghost-capital.ereignis_weltschachtag",
+          "wenn": "nicht weltschachtagErledigt"
+        },
+        {
           "kennung": "wegGhostCapital.abe",
           "name": "figur.abe.name",
           "sprite": "figuren/abe.png",
@@ -5674,6 +5863,10 @@
         {
           "name": "juno",
           "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
+        },
+        {
+          "name": "mutter",
+          "wenn": "endeAkt3Gesehen und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "brett": "turnier",
@@ -5730,6 +5923,16 @@
           "name": "figur.turnierleiterin.name",
           "sprite": "figuren/turnierleiterin.png",
           "dialog": "capital-arena-halle.turnierleiterin"
+        },
+        {
+          "kennung": "capitalArena.linTreppe",
+          "name": "figur.lin.name",
+          "sprite": "figuren/lin.png",
+          "dialog": "capital-arena-aussen.treppe_gaeste",
+          "wenn": "nicht arenaGesehen",
+          "auftritt": {
+            "von": "halleTuer"
+          }
         },
         {
           "kennung": "capitalArena.lin",
@@ -5818,6 +6021,126 @@
           "sprite": "figuren/imani.png",
           "dialog": "capital-arena-aussen.testteam",
           "wenn": "testteamStand >= 3"
+        },
+        {
+          "kennung": "capitalArena.coachDelgadoTreppe",
+          "name": "figur.coachDelgado.name",
+          "sprite": "figuren/coach-delgado.png",
+          "dialog": "capital-arena-aussen.treppe_gaeste",
+          "wenn": "nicht arenaGesehen",
+          "auftritt": {
+            "von": "halleTuer"
+          }
+        },
+        {
+          "kennung": "capitalArena.okaforTreppe",
+          "name": "figur.okafor.name",
+          "sprite": "figuren/okafor.png",
+          "dialog": "capital-arena-aussen.treppe_gaeste",
+          "wenn": "nicht arenaGesehen",
+          "auftritt": {
+            "von": "halleTuer"
+          }
+        },
+        {
+          "kennung": "capitalArena.boatengTreppe",
+          "name": "figur.boateng.name",
+          "sprite": "figuren/boateng.png",
+          "dialog": "capital-arena-aussen.treppe_gaeste",
+          "wenn": "nicht arenaGesehen",
+          "auftritt": {
+            "von": "halleTuer"
+          }
+        },
+        {
+          "kennung": "capitalArena.bigJoeTreppe",
+          "name": "figur.bigJoe.name",
+          "sprite": "figuren/big-joe.png",
+          "dialog": "capital-arena-aussen.treppe_gaeste",
+          "wenn": "nicht arenaGesehen",
+          "auftritt": {
+            "von": "halleTuer"
+          }
+        },
+        {
+          "kennung": "capitalArena.slickTreppe",
+          "name": "figur.slick.name",
+          "sprite": "figuren/slick.png",
+          "dialog": "capital-arena-aussen.treppe_gaeste",
+          "wenn": "nicht arenaGesehen",
+          "auftritt": {
+            "von": "halleTuer"
+          }
+        },
+        {
+          "kennung": "capitalArena.odileTreppe",
+          "name": "figur.odile.name",
+          "sprite": "figuren/odile.png",
+          "dialog": "capital-arena-aussen.treppe_gaeste",
+          "wenn": "nicht arenaGesehen",
+          "auftritt": {
+            "von": "halleTuer"
+          }
+        },
+        {
+          "kennung": "capitalArena.remyTreppe",
+          "name": "figur.remy.name",
+          "sprite": "figuren/remy.png",
+          "dialog": "capital-arena-aussen.treppe_gaeste",
+          "wenn": "nicht arenaGesehen",
+          "auftritt": {
+            "von": "halleTuer"
+          }
+        },
+        {
+          "kennung": "capitalArena.louTreppe",
+          "name": "figur.lou.name",
+          "sprite": "figuren/lou.png",
+          "dialog": "capital-arena-aussen.treppe_gaeste",
+          "wenn": "nicht arenaGesehen",
+          "auftritt": {
+            "von": "halleTuer"
+          }
+        },
+        {
+          "kennung": "capitalArena.miraTreppe",
+          "name": "figur.mira.name",
+          "sprite": "figuren/mira.png",
+          "dialog": "capital-arena-aussen.treppe_gaeste",
+          "wenn": "nicht arenaGesehen",
+          "auftritt": {
+            "von": "halleTuer"
+          }
+        },
+        {
+          "kennung": "capitalArena.tomasTreppe",
+          "name": "figur.tomas.name",
+          "sprite": "figuren/tomas.png",
+          "dialog": "capital-arena-aussen.treppe_gaeste",
+          "wenn": "nicht arenaGesehen",
+          "auftritt": {
+            "von": "halleTuer"
+          }
+        },
+        {
+          "kennung": "capitalArena.dotTreppe",
+          "name": "figur.dot.name",
+          "sprite": "figuren/dot.png",
+          "dialog": "capital-arena-aussen.treppe_gaeste",
+          "wenn": "nicht arenaGesehen",
+          "auftritt": {
+            "von": "halleTuer"
+          }
+        },
+        {
+          "kennung": "capitalArena.wardTreppe",
+          "name": "figur.ward.name",
+          "sprite": "figuren/ward.png",
+          "dialog": "capital-arena-aussen.treppe_gaeste",
+          "wenn": "nicht arenaGesehen",
+          "auftritt": {
+            "von": "halleTuer"
+          }
         }
       ],
       "ausloeser": [
@@ -5857,7 +6180,8 @@
           "ziel": {
             "karte": "capitalArena.halle",
             "ausloeser": "halleAusgang"
-          }
+          },
+          "nachher": true
         },
         {
           "name": "halleAusgang",

@@ -91,8 +91,13 @@ STICHWORTE: dict[str, tuple[str, ...]] = {
 GEPRUEFT: dict[str, str] = {
     "capital-arena-aussen:Am Abend fahrt ihr in die Hauptstadt": "Das Hotel steht nicht auf der Karte; "
     "der Schwenk folgt zwei Zeilen später zur Arena.",
-    "capital-arena-aussen:Nova dreht sich um. Sie sieht dich über die ganze Halle": "Spielt in der "
-    "Halle, die Karte zeigt den Vorplatz; Nova steht dort nicht.",
+    "capital-arena-aussen:Nova dreht sich um. Sie sieht dich über die ganze Halle": "Spielt seit dem "
+    "28.11.2026 in der Halle (halleTuer mit nachher); der Blick geht von Nova zu dir, die Kamera "
+    "bleibt beim Helden.",
+    "capital-arena-aussen:Du gehst durch die Glastür in die Halle": "Kurzer Satz nach dem Betreten "
+    "(halleTuer mit nachher); der Held steht an der Glastür, die Kamera ist schon dort.",
+    "port-delacroix-aussen:„Dach haben wir, Wände nicht": "Text der Postkarte aus Riverton; der "
+    "Pavillon ist dort, nicht hier.",
     "cedar-creek-aussen:{not schildCedarGesehen: Zwischen den Bäumen schlägt eine Uhr": "Nur zu hören "
     "(Klang turmuhr4), zu sehen ist die Uhr nicht.",
     "ironwood-aussen:Der Abhang von der Brücke führt hinunter nach Ironwood": "Kurzfassung beim "

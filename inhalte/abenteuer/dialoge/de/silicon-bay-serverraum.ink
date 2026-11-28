@@ -34,8 +34,10 @@ Fünf Mulden sind leer. #sprecher:erzaehler
     Hautfarben, mit einem winzigen Loch an der Seite. Darin glänzt etwas Metallenes. #sprecher:erzaehler
 }
 ~ ohrempfaengerGefunden = true
-Bitte. #sprecher:nova #stimmung:bitter #musik:aus
-Nova steht in der Tür, ohne Kamera, in einem Pullover, der ihr zu groß ist. #sprecher:erzaehler
+// Anwesenheit (28.11.2026): Nova wartet unsichtbar in der Tür (siliconBay.novaServer, auftritt.wartet)
+// und tritt mit ihrem ersten Wort herein.
+Bitte. #sprecher:nova #stimmung:bitter #musik:aus #gehe:novaServer>7,7
+Nova steht in der Tür, ohne Kamera, in einem Pullover, der ihr zu groß ist. #sprecher:erzaehler #gehe:novaServer>7,7
 Sie sieht auf die Schachtel in deiner Hand wie jemand, der seit einem Jahr darauf wartet, dass diese Tür aufgeht. #sprecher:erzaehler #pause:2
 Bitte. Noch nicht. #sprecher:nova #stimmung:ernst
 * [„Du trägst das. Im Turnier.“]

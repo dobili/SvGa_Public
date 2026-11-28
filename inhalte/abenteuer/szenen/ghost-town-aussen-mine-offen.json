@@ -16,7 +16,15 @@
     "p": "pisteRot"
   },
   "zustand": ["alt", "verwittert", "gebraucht", "neu"],
-  "stil": ["rustikal", "laendlich", "einfach", "industrie", "natur", "klassisch", "modern"],
+  "stil": [
+    "rustikal",
+    "laendlich",
+    "einfach",
+    "industrie",
+    "natur",
+    "klassisch",
+    "modern"
+  ],
   "raster": [
     "########################################################",
     "########################################################",
@@ -624,12 +632,7 @@
       "feld": [4, 20]
     }
   ],
-  "figuren": [
-    {
-      "name": "victor",
-      "feld": [50, 25]
-    }
-  ],
+  "figuren": [],
   "belebung": [
     {
       "name": "geier",

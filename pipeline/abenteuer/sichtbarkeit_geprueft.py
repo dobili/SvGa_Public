@@ -17,6 +17,13 @@ NACH_PARTIE_KANTINE = (
     "dann am Stahlbrett bei Big Joe, Mama im Bild"
 )
 GEPRUEFT: dict[str, str] = {
+    "ausser_sicht:pruitt:goldmine.eingang@ghostTown.aussen": (
+        "Erzählt, was Mr. Pruitt vorher getan hat (Bretter abgenommen); der Stollen ist erst nach "
+        "grabGesehen offen, dann ist Pruitt im Saloon (ghostTown.pruittAussen nur bis zum Grab)"
+    ),
+    "ausser_sicht_quer:pruitt:goldmine.eingang@ghostTown.aussen": (
+        "Wie ausser_sicht: frühere Handlung, Pruitt ist dann nicht mehr draußen"
+    ),
     "ausser_sicht:mutter:ironwood-kantine.mama_nach_partie@ironwood.kantine": NACH_PARTIE_KANTINE,
     "ausser_sicht:mutter:ironwood-kantine.heft_satz@ironwood.kantine": NACH_PARTIE_KANTINE,
     "ausser_sicht:mutter:ironwood-kantine.mama_karte@ironwood.kantine": NACH_PARTIE_KANTINE,
@@ -47,6 +54,16 @@ GEPRUEFT: dict[str, str] = {
     ),
 }
 
-# Leer seit 28.11.2026: Die 15 Kartenbefunde (Bell, Sol, Silas, Earl, Pops, Delphine) sind auf den
-# Karten behoben (Figur an den Ort des Gesprächs, Auslöser an die Figur, Rastbank ohne Fährstein).
-GEMELDET: dict[str, str] = {}
+# Seit 28.11.2026 sind die 15 Kartenbefunde (Bell, Sol, Silas, Earl, Pops, Delphine) auf den Karten
+# behoben; offen ist nur der Kapuzenspieler im U-Bahnhof (Anwesenheit 28.11.2026).
+GEMELDET: dict[str, str] = {
+    # Anwesenheit (28.11.2026): Der Blitzspieler mit Kapuze (Statist „zuschauer“) ist {rivale}.
+    "ausser_sicht:victor:capital-arena-ubahnhof.mo_victor@capitalArena.ubahnhof": (
+        "Kartenbefund: Der Kapuzenspieler sitzt am Klapptisch (9,12), neun Felder vom Ereignisplatz "
+        "(18,14); Vorschlag: ereignisKreidenacht an seinen Tisch legen oder ihn an den Tisch neben dem "
+        "Helden setzen (Statisten lassen sich nicht mit #gehe führen)"
+    ),
+    "ausser_sicht_quer:victor:capital-arena-ubahnhof.mo_victor@capitalArena.ubahnhof": (
+        "Wie ausser_sicht: Kapuzenspieler neun Felder vom Ereignisplatz"
+    ),
+}

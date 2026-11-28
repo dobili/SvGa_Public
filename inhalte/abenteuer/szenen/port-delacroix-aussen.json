@@ -1178,6 +1178,16 @@
     {
       "name": "blaeser",
       "feld": [31, 36]
+    },
+    {
+      "name": "mamaStufen",
+      "feld": [18, 25],
+      "blick": "rechts"
+    },
+    {
+      "name": "mamaBahnhof",
+      "feld": [6, 18],
+      "blick": "links"
     }
   ],
   "belebung": [
@@ -1255,7 +1265,7 @@
       }
     },
     {
-      "name": "mutter",
+      "name": "mutterThermos",
       "typ": "statist",
       "feld": [44, 29],
       "eigenschaften": {

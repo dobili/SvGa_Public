@@ -110,10 +110,10 @@ Die meisten fragen nach dem Gold. #sprecher:pruitt #stimmung:laechelt
 ~ grabGesehen = true
 {not pruittGetroffen:
     ~ pruittGetroffen = true
-    Ein alter Mann mit Strohhut und einem Metalldetektor kommt zwischen den Kreuzen heran. #sprecher:erzaehler #klang:metalldetektor
+    Ein alter Mann mit Strohhut und einem Metalldetektor kommt zwischen den Kreuzen heran. #sprecher:erzaehler #klang:metalldetektor #gehe:pruittAussen>held
     Pruitt. Ich bin die Einwohnerzahl. #sprecher:pruitt #stimmung:laechelt
 }
-Ganz hinten, wo der Zaun aufhört und die Wüste anfängt, liegt ein niedriger Stein ohne Namen. Eingeritzt: acht mal acht Vierecke. #sprecher:erzaehler #bild:stein_brett
+Ganz hinten, wo der Zaun aufhört und die Wüste anfängt, liegt ein niedriger Stein ohne Namen. Eingeritzt: acht mal acht Vierecke. #sprecher:erzaehler #bild:stein_brett #gehe:pruittAussen>held
 Mr. Pruitt nimmt den Hut ab. #sprecher:erzaehler #bild:aus
 Im Kirchenbuch steht eine Zeile dazu. Ich kann sie auswendig. #sprecher:pruitt #stimmung:nachdenklich
 „Ein Reisender aus dem Süden, Februar 1866. Fieber. Führte ein Schachbrett mit sich und bat, es seiner Schwester zu senden.“ #sprecher:pruitt #stimmung:nachdenklich
@@ -132,8 +132,9 @@ Ist er hier? Ist das seiner? #sprecher:juno #stimmung:ueberrascht
 Guter Zug. #sprecher:ambrose #stimmung:laechelt
 Du sagst es ihr. Sie wird rot. #sprecher:erzaehler #bild:aus
 Ein Überlandbus hält am Ende der Hauptstraße, wo seit hundert Jahren nichts gehalten hat. #sprecher:erzaehler #klang:bus
-{rivalin:Ein Mädchen|Ein Junge} steigt aus, im zu großen Pullover, mit Rucksack und einem kleinen alten Buch. {rivale}. #sprecher:erzaehler #schwenk:victor
-{rv_Er} hebt die Hand, ein wenig steif, wie jemand, der das Winken noch übt. {rv_Er} geht in den Saloon. #sprecher:erzaehler
+{rivalin:Ein Mädchen|Ein Junge} steigt aus, im zu großen Pullover, mit Rucksack und einem kleinen alten Buch. {rivale}. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
+// Anwesenheit (28.11.2026): {rivale} geht sichtbar in den Saloon und steht danach dort (ghostTown.victor).
+{rv_Er} hebt die Hand, ein wenig steif, wie jemand, der das Winken noch übt. {rv_Er} geht in den Saloon. #sprecher:erzaehler #gehe:victorBus>saloonTuer
 -> END
 
 // ---------------------------------------------------------------- Die Nacht (Szene 101)
@@ -153,7 +154,9 @@ Ein Überlandbus hält am Ende der Hauptstraße, wo seit hundert Jahren nichts g
 // Kapitel 59 (Roman): Ambrose sagt es. Nachtstück zum dritten und letzten Mal mit Ambroses
 // Thema als Gegenstimme; bei „Bleib“ ein gehaltener Ton (S74). Er sitzt zum vierten Mal.
 ~ ambroseSagtEsGesehen = true
-Im Saloon kocht Mr. Pruitt Bohnen. Juno und {rivale} streiten, ob man eine ganze Partie ins Tagebuch kleben darf. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
+// Anwesenheit (28.11.2026): Der Abend spielt draußen; Juno ist als Begleiterin beim Helden, {rivale}
+// und Mr. Pruitt sind im Saloon.
+Aus dem Saloon riecht es nach Bohnen, Mr. Pruitt kocht. Juno klebt auf den Stufen eine ganze Partie ins Tagebuch; {rivale} hat drinnen gesagt, das darf man nicht. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
 Glitzer ist für alles, was man nicht vergessen will. Das ist die Regel. #sprecher:juno #stimmung:froh
 Ich hab sie gemacht. #sprecher:juno #stimmung:froh
 Draußen liegt Mondlicht auf den Brettern. Die Stadt kommt dir nicht mehr leer vor. #sprecher:erzaehler #geraeusch:ghosttown #musik:nachtstueck

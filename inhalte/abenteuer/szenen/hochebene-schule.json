@@ -536,6 +536,11 @@
     {
       "name": "joss",
       "feld": [8, 30]
+    },
+    {
+      "name": "kiraSchule",
+      "feld": [30, 28],
+      "blick": "links"
     }
   ],
   "belebung": [

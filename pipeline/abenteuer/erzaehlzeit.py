@@ -65,8 +65,19 @@ GEPRUEFT: dict[str, str] = {
     "maple-falls-aussen:lily_lektion:Du setzt den Springer auf ihr Brett": "Bewegung im Gespräch.",
     "maple-falls-dachboden:epilog_lily:An einem Nachmittag im Oktober": "Epilog, eigene Szene.",
     "maple-falls-dachboden:epilog_lily:- Lily klettert auf den Schaukelstuhl": "Lily im Raum.",
-    "port-delacroix-turnhalle:vorwurf_ende:Draußen auf den Stufen setzt Mama sich": "Erzählter "
-    "Szenenwechsel nach dem Streit; die Szene endet dort.",
+    # Anwesenheit (28.11.2026): Mama auf den Stufen spielt beim Betreten der Außenkarte (Eingang).
+    "port-delacroix-turnhalle:vorwurf_ende:Du gehst hinaus in den Regen": "Der Weg hinaus; danach "
+    "wechselt die Karte (reise, Eingang der Außenkarte mit vorwurf_stufen).",
+    "port-delacroix-turnhalle:vorwurf_stufen:Draußen auf den Stufen setzt Mama sich": "Eingang der "
+    "Außenkarte; Mama (mamaStufen) kommt im Gespräch zu dir (#gehe).",
+    "capital-arena-aussen:treppe_gaeste:{~Sie winken dir zu": "Gäste vor der Treppe, die Halle liegt "
+    "vor dir; kein Weg im Gespräch.",
+    "ironwood-aussen:bus_silicon_bay_abfahrt:Im Dezember, auf der Treppe vor der Schule": "Erzählter "
+    "Rückblick (Dezember), danach Januar an der Haltestelle; kein Weg im Gespräch.",
+    "riverton-schuppen:fahrrad:Drinnen riecht es nach Gummi und Staub": "Erster Satz am Rad im "
+    "Schuppen; Mrs. Albescu wartet dort (albescuSchuppen), der Held ist schon drinnen.",
+    "riverton-wohnwagen:slick_abschied:Drinnen ist es eng und warm": "Erster Satz im Wohnwagen bei "
+    "Slick (slickWohnwagen); der Held ist schon drinnen.",
     "port-delacroix-turnhalle:odile_hand:- Du legst die Hand auf den Geigenkasten": "Im Gespräch.",
     "riverton-pavillon:slick_alltag:Slick spielt unten auf der Treppe": "Hinweis, wo Slick ist.",
     "maple-falls-aussen:juno_frueh:Ein Mädchen mit einem Heft voller Sticker": "Der Bus kommt, nicht du.",

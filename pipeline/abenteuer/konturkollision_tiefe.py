@@ -13,16 +13,21 @@ Gerechnet wird wie die App (oberwelt/zeichentiefe.ts, heldtiefe.ts) auf Zellen v
   Körpers wie in heldtiefe.ts.
 - **Tiefe des Bildes:** die Tiefe der Karte (an der Wand 0, flach 1, Ebene des Editors), sonst wie
   ``zeichentiefe``: Bodenebene 1, Sortierlinie des Katalogs, Regel der Maske, Bildunterkante.
+- **Bildteile und Tiefe des Helden** (seit 28.11.2026 wie die App, heldtiefe.py als Kopie von
+  teilbereiche.ts und heldtiefe.ts): Ein Bild mit ``teilbereiche`` zählt in Teilen mit eigener
+  Tiefe; der Held hat die Tiefe, die ``heldtiefe`` der App aus allen Bildteilen der Szene rechnet
+  (Fuß in einem ``boden_bereich`` hebt ihn über das Bild). Gleichheit: feste Fälle in
+  app/src/abenteuer/oberwelt/heldtiefe.faelle.json, die pytest und Vitest beide rechnen.
 - **Darauf, aber darüber** (Befund): Der Fußpunkt liegt im deckenden Rahmen (deckrahmen.json) eines
-  Bildes, das man betritt (Treppe, Steg, Brücke, Matte, Teppich, Bühne, Rampe), dessen Tiefe größer
-  ist als der Fuß, und die App hebt den Helden nicht darüber (``steht_dahinter`` wie heldtiefe.ts:
-  eine Sperrzelle des Bildes reicht in seinen Spalten tiefer als sein Körper).
+  Bildes, das man betritt (Treppe, Steg, Brücke, Matte, Teppich, Bühne, Rampe), und das Teil unter
+  dem Fuß ist tiefer als der Held; oder der Fuß steht in einem ``boden_bereich`` und ein Teil, das
+  sein Bild schneidet, ist tiefer als er (die App hebt ihn nur über Teile mit Sperrzellen).
 - **Dahinter, aber darunter** (Befund): Ein aufrechtes Bild (kein Boden, keine Markierung) liegt mit
   Tiefe 0 oder 1 (an der Wand, flach, Bodenebene) unter dem Helden, und sein deckender Rahmen reicht
   in seinen Spalten mehr als eine Körperhöhe unter seinen Fuß: Er steht hinter dem Bild und wird
   darüber gezeichnet. Ausnahmen mit Grund in ``GEPRUEFT`` (Glasbrücke, Deck der Fähre, Spielfeld).
 
-Aufruf: ``python -m pipeline.abenteuer.konturkollision_tiefe [--ort KENNUNG] [SZENE …]``
+Aufruf: ``python -m pipeline.abenteuer.konturkollision_tiefe [--ort KENNUNG] [--widersprueche] [SZENE …]``
 druckt je Szene und Bild die Zahl der Stellen (Rückgabe 1 bei Befund). Dauertest „0 Befunde“ in
 pipeline/tests/test_abenteuer_konturkollision.py.
 """
@@ -38,13 +43,28 @@ from pipeline.abenteuer.deckrahmen import lade as lade_rahmen
 from pipeline.abenteuer.deckrahmen import rahmen_von
 from pipeline.abenteuer.durchlass import gesperrte_zellen, startkacheln
 from pipeline.abenteuer.engstelle import HELD, NACHBARN, mittenkachel, stellplaetze
+from pipeline.abenteuer.heldtiefe import (
+    BILD_HALB,
+    BILD_OBEN,
+    BILD_UNTEN,
+    KOERPER_HALB,
+    Tiefenmoebel,
+    app_tiefe,  # noqa: F401 (für die Tests: Tiefe des Bildes wie die App)
+    bildteile,
+    bodenbereiche,
+    heldbild,
+    heldtiefe,
+    in_welt,
+    schneiden,
+    tiefenmoebel,
+    widersprueche,
+)
+from pipeline.abenteuer.heldtiefe import steht_dahinter as held_steht_dahinter
 from pipeline.abenteuer.kartenbau import INHALTE, platziere
-from pipeline.abenteuer.kollisionfein import ZP, K, Z, stueckzellen
+from pipeline.abenteuer.kollisionfein import ZP, K, Z
 from pipeline.abenteuer.moebelliste import lade_moebel
 
 Zelle = tuple[int, int]
-# Halbe Körperhöhe des Helden (heldtiefe.ts KOERPER_HALB): der Fußpunkt ist die Mitte des Körpers.
-KOERPER_HALB = 6
 MITTE = HELD * ZP // 2
 # Arten und Namensteile, die man betritt (Bodenebene richtig, Tiefe über dem Fuß falsch).
 BETRETBAR_ARTEN = {"treppe", "steg", "bruecke", "boden", "teppich", "fussmatte", "matte", "buehne"}
@@ -154,61 +174,16 @@ def betretbar(name: str, angabe: dict) -> bool:
     return angabe.get("art") in BETRETBAR_ARTEN or any(t in klein for t in BETRETBAR_NAMEN)
 
 
-def maskenregel(stueck: dict) -> float:
-    """Tiefe nach der Maske wie ``zeichentiefe`` ohne Sortierlinie (Mitte der letzten ganz
-    gesperrten Kachelreihe, sonst der letzten mit Sperre, sonst Bildunterkante minus halbe Kachel)."""
-    unten = stueck["y"] + stueck["hoehe"] - K / 2
-    maske = stueck.get("maske")
-    if not maske:
-        return unten
-    volle = [r for r, z in enumerate(maske) if z and "." not in z]
-    teils = [r for r, z in enumerate(maske) if "#" in z]
-    reihe = (volle or teils or [None])[-1]
-    return unten if reihe is None else min(unten, stueck["y"] + (reihe + 1) * K - K / 2)
-
-
-def app_tiefe(stueck: dict, katalog: dict) -> float:
-    """Zeichentiefe des Bildes wie ``moebeltiefe`` in der App.
-
-    Die Tiefe der Karte zählt, außer sie ist die Vorgabe des Kartenbaus (Bildunterkante minus halbe
-    Kachel); dann Bodenebene (1), Sortierlinie des Katalogs (ungedreht, mit Zuschnitt und Maßstab),
-    Regel der Maske. Beispiel: Laterne auf y 400, sortierlinie 64 → 464.
-    """
-    vorgabe = stueck["y"] + stueck["hoehe"] - K // 2
-    if stueck["tiefe"] != vorgabe:
-        return stueck["tiefe"]
-    if katalog.get("ebene") == "boden":
-        return 1
-    linie = katalog.get("sortierlinie")
-    if isinstance(linie, (int, float)) and stueck.get("drehung", 0) % 360 == 0:
-        oben = (stueck.get("zuschnitt") or [0, 0, 0, 0])[1]
-        return stueck["y"] + max(0, linie - oben) * float(stueck.get("massstab", 1))
-    return maskenregel(stueck)
-
-
-def unterkanten(zellen: set[Zelle]) -> tuple[dict[int, int], int]:
-    """Je Zellspalte die Unterkante der untersten Sperrzelle (Pixel) und die oberste Oberkante."""
-    unten: dict[int, int] = {}
-    for x, y in zellen:
-        unten[x] = max(unten.get(x, 0), (y + 1) * ZP)
-    return unten, min((y for _, y in zellen), default=0) * ZP
-
-
 def steht_dahinter(zellen: set[Zelle], x: float, y: float) -> bool:
-    """Wie ``stehtDahinter`` in heldtiefe.ts: Körper ganz nördlich der Sperre oder eine Sperrzelle
-    reicht in seinen Spalten tiefer als die Unterkante seines Körpers. Ohne Sperre: dahinter."""
+    """Wie ``stehtDahinter`` in heldtiefe.ts für ein ganzes Bild aus seinen Sperrzellen (ohne Sperre:
+    dahinter). Beispiel: Wange in Pixelreihe 40, Fuß (16, 30) im Lauf darüber → True."""
     if not zellen:
         return True
-    unten, oberkante = unterkanten(zellen)
-    fuss = y + KOERPER_HALB
-    if fuss <= oberkante:
-        return True
-    spalte = int((x - KOERPER_HALB) // ZP)
-    while spalte * ZP < x + KOERPER_HALB:
-        if unten.get(spalte, -1) > fuss:
-            return True
-        spalte += 1
-    return False
+    unten: dict[int, int] = {}
+    for sx, sy in zellen:
+        unten[sx] = max(unten.get(sx, 0), (sy + 1) * ZP)
+    m = Tiefenmoebel("", 0, (0, 0, 0, 0), unten, min(sy for _, sy in zellen) * ZP)
+    return held_steht_dahinter(m, x, y)
 
 
 def erreichbare_stellen(szene: dict, moebel: dict) -> list[tuple[int, int]]:
@@ -243,23 +218,100 @@ def _rahmen_in_welt(stueck: dict, angabe: dict, rahmen: dict) -> tuple[float, fl
     return stueck["x"] + x0 * m, stueck["y"] + y0 * m, stueck["x"] + x1 * m, stueck["y"] + y1 * m
 
 
+class Heldtiefen:
+    """Zeichentiefe des Helden an jeder Stelle einer Szene wie die App (heldtiefe.py, heldtiefe.ts):
+    alle Bildteile mit Sperre, nach Kacheln vorsortiert, Ergebnis je Fußpunkt zwischengespeichert."""
+
+    def __init__(self, gesetzt: list[dict], moebel: dict):
+        self.fach: dict[tuple[int, int], list[Tiefenmoebel]] = {}
+        self.merk: dict[tuple[float, float], float] = {}
+        for stueck in gesetzt:
+            for m in tiefenmoebel(stueck, moebel.get(stueck["name"], {})):
+                self._lege(m)
+
+    def _lege(self, m: Tiefenmoebel) -> None:
+        """Legt das Möbel in jede Kachel, aus der ein Fuß sein Bild (oder einen Bodenbereich) trifft."""
+        x0, y0, x1, y1 = m.bild
+        for r in m.boden:
+            x0, y0, x1, y1 = min(x0, r[0]), min(y0, r[1]), max(x1, r[2]), max(y1, r[3])
+        for ky in range(int((y0 - BILD_UNTEN) // K), int((y1 + BILD_OBEN) // K) + 1):
+            for kx in range(int((x0 - BILD_HALB) // K), int((x1 + BILD_HALB) // K) + 1):
+                self.fach.setdefault((kx, ky), []).append(m)
+
+    def tiefe(self, x: float, y: float) -> float:
+        """Die Tiefe des Helden mit dem Fuß auf (x, y)."""
+        if (x, y) not in self.merk:
+            nahe = self.fach.get((int(x // K), int(y // K)), [])
+            self.merk[(x, y)] = heldtiefe(x, y, heldbild(x, y), nahe)[0]
+        return self.merk[(x, y)]
+
+
+def _innen(stellen: list, r: tuple) -> list:
+    """Die Fußpunkte im Rechteck (x0, y0, x1, y1)."""
+    return [(x, y) for x, y in stellen if r[0] <= x < r[2] and r[1] <= y < r[3]]
+
+
+def _schnitt(a: tuple, b: tuple) -> tuple:
+    """Schnitt zweier Rechtecke (kann leer sein)."""
+    return (max(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), min(a[3], b[3]))
+
+
+def darauf_falsch(stueck: dict, angabe: dict, innen: list, held: Heldtiefen, betreten: bool) -> list:
+    """Stellen, an denen der Held auf dem Bild steht und ein Teil davon über ihm liegt: Bild, das
+    man betritt (Teil unter dem Fuß tiefer als der Held), oder Fuß in einem ``boden_bereich`` (ein
+    Teil, das sein Bild schneidet, tiefer als der Held; die App hebt ihn nur über Teile mit Sperre)."""
+    teile = [(in_welt(stueck, t), t.tiefe) for t in bildteile(stueck, angabe)]
+    boden = bodenbereiche(stueck, angabe)
+    falsch = []
+    for x, y in innen:
+        h = held.tiefe(x, y)
+        if any(r[0] <= x < r[2] and r[1] <= y < r[3] for r in boden):
+            if any(t > h and schneiden(r, heldbild(x, y)) for r, t in teile):
+                falsch.append((x, y))
+        elif betreten and any(t > h for r, t in teile if r[0] <= x < r[2] and r[1] <= y < r[3]):
+            falsch.append((x, y))
+    return falsch
+
+
+def dahinter_falsch(stueck: dict, angabe: dict, rahmen: tuple, stellen: list) -> list:
+    """Stellen hinter einem aufrechten Bildteil mit Tiefe 0 oder 1 (an der Wand, flach, Bodenebene):
+    der deckende Rahmen des Teils reicht mehr als eine Körperhöhe unter den Fuß. Teilbereiche mit
+    ``ebene: boden`` betritt man (Veranda, Stufen) und zählen nicht."""
+    falsch = []
+    for teil in bildteile(stueck, angabe):
+        if teil.tiefe > 1 or teil.boden:
+            continue
+        x0, y0, x1, y1 = _schnitt(in_welt(stueck, teil), rahmen)
+        if x1 <= x0 or y1 <= y0:
+            continue
+        innen = _innen(stellen, (x0, y0, x1, y1))
+        falsch += [(x, y) for x, y in innen if y1 > y + KOERPER_HALB + K // 2 and y > y0 + KOERPER_HALB]
+    return falsch
+
+
 def pruefe_stueck(
-    stueck: dict, angabe: dict, stellen: list, rahmen: dict, vorn: bool = False, geprueft: bool = False
+    stueck: dict,
+    angabe: dict,
+    stellen: list,
+    rahmen: dict,
+    held: Heldtiefen,
+    vorn: bool = False,
+    geprueft: bool = False,
 ) -> tuple[str, list] | None:
     """(Art, Stellen) des Befunds für ein gesetztes Bild oder None. Mit ``vorn`` (Szene: Überführung,
     Eisenbahnbrücke über dem Pfad) liegt ein Bild, das man sonst betritt, gewollt über dem Helden."""
-    tiefe = app_tiefe(stueck, angabe)
-    x0, y0, x1, y1 = _rahmen_in_welt(stueck, angabe, rahmen)
-    innen = [(x, y) for x, y in stellen if x0 <= x < x1 and y0 <= y < y1]
+    deck = _rahmen_in_welt(stueck, angabe, rahmen)
+    innen = _innen(stellen, deck)
     if not innen:
         return None
-    if betretbar(stueck["name"], angabe) and not vorn:
-        zellen = stueckzellen(stueck)
-        falsch = [(x, y) for x, y in innen if tiefe > y and steht_dahinter(zellen, x, y)]
-        return ("darauf", falsch) if falsch else None
-    if tiefe > 1 or angabe.get("art") not in AUFRECHTE_ARTEN or geprueft:
+    betreten = betretbar(stueck["name"], angabe)
+    if not vorn:
+        falsch = darauf_falsch(stueck, angabe, innen, held, betreten)
+        if falsch:
+            return ("darauf", falsch)
+    if betreten or angabe.get("art") not in AUFRECHTE_ARTEN or geprueft:
         return None
-    falsch = [(x, y) for x, y in innen if y1 > y + KOERPER_HALB + K // 2 and y > y0 + KOERPER_HALB]
+    falsch = dahinter_falsch(stueck, angabe, deck, innen)
     return ("dahinter", falsch) if falsch else None
 
 
@@ -267,6 +319,7 @@ def pruefe_szene(name: str, szene: dict, moebel: dict, rahmen: dict) -> list[Zbe
     """Alle Befunde einer Szene (je Bild einer)."""
     gesetzt, _ = platziere(szene, moebel)
     stellen = erreichbare_stellen(szene, moebel)
+    held = Heldtiefen(gesetzt, moebel)
     vorn = {e.get("id", f"{e['moebel']}@{n}") for n, e in enumerate(szene["objekte"]) if e.get("vorn")}
     befunde = []
     for stueck in gesetzt:
@@ -274,7 +327,7 @@ def pruefe_szene(name: str, szene: dict, moebel: dict, rahmen: dict) -> list[Zbe
         if "auf" in stueck or not angabe:
             continue
         geprueft = stueck["name"] in GEPRUEFT or f"{name}:{stueck['name']}" in GEPRUEFT
-        treffer = pruefe_stueck(stueck, angabe, stellen, rahmen, stueck["id"] in vorn, geprueft)
+        treffer = pruefe_stueck(stueck, angabe, stellen, rahmen, held, stueck["id"] in vorn, geprueft)
         if treffer:
             art, falsch = treffer
             x, y = min(falsch, key=lambda p: (p[1], p[0]))
@@ -304,12 +357,35 @@ def pruefe(orte: list[str] | None = None, namen: list[str] | None = None) -> lis
     return befunde
 
 
+def widersprueche_der_szenen(orte: list[str], namen: list[str]) -> dict[str, int]:
+    """Zahl der Widersprüche der Heldtiefe je Szene wie der App-Dauertest (heldtiefe.karten.test.ts,
+    Obergrenzen in heldtiefe.obergrenzen.json); nur Szenen mit Widersprüchen."""
+    moebel, zahl = lade_moebel(), {}
+    for pfad in szenen(orte, namen):
+        szene = json.loads(pfad.read_text(encoding="utf-8"))
+        if "objekte" not in szene or "raster" not in szene:
+            continue
+        gesetzt, _ = platziere(szene, moebel)
+        gesperrt, (kb, kh) = gesperrte_zellen(szene, moebel)
+        frei = stellplaetze(gesperrt, kb * Z, kh * Z, HELD)
+        teile = [m for s in gesetzt for m in tiefenmoebel(s, moebel.get(s["name"], {}))]
+        funde = widersprueche(teile, frei, kb * Z, kh * Z)
+        if funde:
+            zahl[pfad.stem] = len(funde)
+    return zahl
+
+
 def main(argv: list[str] | None = None) -> int:
     """Befehlszeile; Aufruf und Zweck im Dateikopf."""
     teil = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     teil.add_argument("--ort", action="append", default=[], help="nur Szenen dieser Orte (Kennung)")
     teil.add_argument("szenen", nargs="*", help="Szenen (Dateiname ohne Endung)")
+    teil.add_argument("--widersprueche", action="store_true", help="Widersprüche je Szene wie die App zählen")
     args = teil.parse_args(argv)
+    if args.widersprueche:
+        for name, zahl in widersprueche_der_szenen(args.ort, args.szenen).items():
+            print(f"{name}: {zahl} Widersprüche")
+        return 0
     befunde = pruefe(args.ort, args.szenen)
     for b in befunde:
         print(b.text())

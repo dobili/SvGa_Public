@@ -587,6 +587,11 @@
     {
       "name": "hollis",
       "feld": [56, 16]
+    },
+    {
+      "name": "sam",
+      "feld": [28, 15],
+      "blick": "unten"
     }
   ],
   "belebung": [

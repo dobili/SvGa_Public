@@ -1657,6 +1657,27 @@
     {
       "name": "grahamHale",
       "feld": [32, 47]
+    },
+    {
+      "name": "bigJoeKauf",
+      "feld": [65, 19]
+    },
+    {
+      "name": "hankKauf",
+      "feld": [64, 19]
+    },
+    {
+      "name": "priyaKauf",
+      "feld": [66, 19]
+    },
+    {
+      "name": "mamaKauf",
+      "feld": [67, 19]
+    },
+    {
+      "name": "mamaBus",
+      "feld": [17, 28],
+      "blick": "links"
     }
   ],
   "belebung": [

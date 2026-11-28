@@ -65,7 +65,10 @@ ORTSWOERTER: dict[str, frozenset[str]] = {
         "Dachboden": "mapleFalls.dachboden",
         "Küche": "mapleFalls.wohnzimmer ironwood.mamasZimmer",
         "Halle": "capitalArena.halle riverton.bahnhofshalle",
-        "Steg": "cedarCreek.aussen bayou.steg mapleFalls.park wegMapleCedar.flussweg",
+        # Stege auf Außenkarten (Szenenobjekte *Steg*, 28.11.2026): Schleuse Lockport, Badestege im Camp,
+        # Fährsteg am Seeufer, Bohlensteg im Geysirbecken.
+        "Steg": "cedarCreek.aussen bayou.steg mapleFalls.park wegMapleCedar.flussweg lockport.aussen "
+        "pinewoodCamp.aussen wegGhostCapital.seeufer wegSummitCrossroads.geysirbecken",
         "Kuppel": "sternwarte.kuppel",
         "Bergladen": "summitCity.bergladen",
         "Raststätte": "crossroads.raststaette wegIronwoodSilicon.raststaette",

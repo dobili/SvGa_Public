@@ -6750,12 +6750,19 @@
      "id": 8,
      "name": "delphine",
      "type": "figur",
-     "x": 544,
-     "y": 352,
+     "x": 144,
+     "y": 384,
      "width": 16,
      "height": 16,
      "rotation": 0,
-     "visible": true
+     "visible": true,
+     "properties": [
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "links"
+      }
+     ]
     },
     {
      "id": 9,

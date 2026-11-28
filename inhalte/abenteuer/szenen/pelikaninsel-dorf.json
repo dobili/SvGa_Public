@@ -429,7 +429,8 @@
   "figuren": [
     {
       "name": "delphine",
-      "feld": [34, 22]
+      "feld": [9, 24],
+      "blick": "links"
     },
     {
       "name": "oldPete",

@@ -984,7 +984,8 @@
   "figuren": [
     {
       "name": "bell",
-      "feld": [17, 14]
+      "feld": [20, 62],
+      "blick": "oben"
     }
   ],
   "belebung": [

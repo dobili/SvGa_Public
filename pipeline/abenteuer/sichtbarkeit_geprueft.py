@@ -16,15 +16,6 @@ NACH_PARTIE_KANTINE = (
     "Läuft nur nach der Partie (Eingang wieder geöffnet, {mamaInKantine: -> mama}); der Held steht "
     "dann am Stahlbrett bei Big Joe, Mama im Bild"
 )
-GEYSIR = "weg-summit-crossroads"
-BECKEN = "@wegSummitCrossroads.geysirbecken"
-# Rangerin Bell steht am Rangerhäuschen (17,14), der Geysir mit der Plattform und das Infobrett
-# liegen 46 bis 48 Felder südlich.
-BELL_GEYSIR = (
-    "Kartenbefund: Bell steht 46 bis 48 Felder von Plattform und Infobrett; Vorschlag: zweite "
-    "Stelle für Bell am Geysir (Fassung mit Bedingung geysirblitzGesehen) oder Auslöser näher legen"
-)
-
 GEPRUEFT: dict[str, str] = {
     "ausser_sicht:mutter:ironwood-kantine.mama_nach_partie@ironwood.kantine": NACH_PARTIE_KANTINE,
     "ausser_sicht:mutter:ironwood-kantine.heft_satz@ironwood.kantine": NACH_PARTIE_KANTINE,
@@ -56,40 +47,6 @@ GEPRUEFT: dict[str, str] = {
     ),
 }
 
-GEMELDET: dict[str, str] = {
-    "ausser_sicht:delphine:pelikaninsel.leuchtfeuer_auftrag@pelikaninsel.dorf": (
-        "Kartenbefund: Delphine spricht am Leuchtfeuer, steht aber 27 Felder weit im Dorf; "
-        "Vorschlag: Satz als Erzählung oder Delphine mit Bedingung ans Leuchtfeuer stellen"
-    ),
-    "ausser_sicht:pops:riverton-bahnhofshalle.fund_zeitungsausschnitt@riverton.bahnhofshalle": (
-        "Kartenbefund: Der Fund hinter dem Zeitungsständer liegt 16 Felder von Pops; Vorschlag: "
-        "Auslöser fundZeitungsausschnitt an den Zeitungsstand legen"
-    ),
-    "ausser_sicht:pops:riverton-bahnhofshalle.odum_aufgabe@riverton.bahnhofshalle": (
-        "Kartenbefund wie fund_zeitungsausschnitt (Pops 16 Felder vom Auslöser)"
-    ),
-    "ausser_sicht:sol:summit-city-aussen.drachenfest_angebot@summitCity.aussen": (
-        "Kartenbefund: „Am Nachbartisch sitzt Sol“, Sol steht aber 26 Felder von den Drachentischen; "
-        "Vorschlag: Sol mit Bedingung an einen Tisch des Drachenfests stellen"
-    ),
-    "ausser_sicht:earl:weg-desert-summit.fund_neon@wegDesertSummit.diner": (
-        "Kartenbefund: Earl sieht „aus der Hintertür“, steht aber 21 Felder vom Fund hinter dem Diner"
-    ),
-    "ausser_sicht:earl:weg-desert-summit.funkschach_start@wegDesertSummit.diner": (
-        "Kartenbefund: Earl steht 13 Felder vom Funkgerät im Fenster; Vorschlag: Earl oder den "
-        "Auslöser ereignisFunkschach an dieselbe Stelle"
-    ),
-    "ausser_sicht:silas:weg-maple-cedar.faehrstein@wegMapleCedar.flussweg": (
-        "Kartenbefund: Der Auslöser rast (86,13) spielt den Fährstein-Dialog, Stein und Silas stehen "
-        "30 Felder weiter (56 bis 58, 21 bis 24); Vorschlag: rast entfernen oder an den Stein legen"
-    ),
-    "ausser_sicht:silas:weg-maple-cedar.faehrstein_spaeter@wegMapleCedar.flussweg": (
-        "Kartenbefund wie faehrstein (Auslöser rast 30 Felder vom Stein)"
-    ),
-    f"ausser_sicht:bell:{GEYSIR}.ereignis_geysirblitz{BECKEN}": BELL_GEYSIR,
-    f"ausser_sicht:bell:{GEYSIR}.geysirblitz_angebot{BECKEN}": BELL_GEYSIR,
-    f"ausser_sicht:bell:{GEYSIR}.geysirblitz_ende{BECKEN}": BELL_GEYSIR,
-    f"naehe:bell:{GEYSIR}.geysirblitz_ende{BECKEN}": BELL_GEYSIR,
-    f"ausser_sicht:bell:{GEYSIR}.geysirblitz_danach{BECKEN}": BELL_GEYSIR,
-    f"ausser_sicht:bell:{GEYSIR}.spur_pm5{BECKEN}": BELL_GEYSIR,
-}
+# Leer seit 28.11.2026: Die 15 Kartenbefunde (Bell, Sol, Silas, Earl, Pops, Delphine) sind auf den
+# Karten behoben (Figur an den Ort des Gesprächs, Auslöser an die Figur, Rastbank ohne Fährstein).
+GEMELDET: dict[str, str] = {}

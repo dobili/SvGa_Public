@@ -4325,7 +4325,15 @@
           "name": "figur.sol.name",
           "sprite": "figuren/sol.png",
           "dialog": "summit-city-aussen.sol",
-          "gegner": "summitCity.sol"
+          "gegner": "summitCity.sol",
+          "wenn": "nicht wardBleibGesehen oder drachenfestVorbei"
+        },
+        {
+          "kennung": "summitCity.solFest",
+          "name": "figur.sol.name",
+          "sprite": "figuren/sol.png",
+          "dialog": "summit-city-aussen.sol_fest",
+          "wenn": "wardBleibGesehen und nicht drachenfestVorbei"
         },
         {
           "kennung": "summitCity.victor",

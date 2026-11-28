@@ -11,8 +11,8 @@
 // Runde 11 (13.11.2026): Teil B2 der Dialogprüfung (docs/spiel/22_Dialogpruefung.md, VC1 bis
 // VC25) und der Roman zu Akt 1 (roman/akt1_teil3.md, Kapitel 10) eingearbeitet. Maßstab ist der
 // Roman: Auf der Landstraße schweigt Ambrose; sein erster Satz fällt am Stein der Fährstelle
-// (Knoten „rast“). „Später“ fällt in Akt 1 nur dreimal (erster Tag, Archiv, Steg); hier heißen
-// die Wahlen „Nicht jetzt.“.
+// (Knoten und Auslöser „faehrstein“; die Rastbank „rast“ zeigt nur hinüber). „Später“ fällt in
+// Akt 1 nur dreimal (erster Tag, Archiv, Steg); hier heißen die Wahlen „Nicht jetzt.“.
 //
 // Kennungen (zweiteilig, wie die Schemas verlangen): Begegnung „wegMapleCedar.nia“ (Variable
 // ausgangWegMapleCedarNia, R42), Runde „wegMapleCedar.tafel“ (runden.json, Variable in der
@@ -242,11 +242,16 @@ Zwischen zwei Steinen am Ufer klemmt eine kleine Holzkiste. Darin klimpern Münz
 // ---------------------------------------------------------------- Rast und Schild
 
 === rast ===
-// Fährstelle am Flussweg (Auslöser „rast“): der Stein mit dem eingeritzten Brett, Silas mit der
-// Angel, Ambroses erster Satz seit dem Aufbruch und seine erste eigene Erinnerung (Roman, Kapitel 10;
-// VC15 bis VC18). Musik und Fluss kommen von der Karte (weg.fluss, fluss).
-{faehrsteinGesehen: -> faehrstein_spaeter}
--> faehrstein
+// Rastbank am Flussweg (Auslöser „rast“, 86,13). Die Fährstelle mit Stein und Silas liegt dreißig
+// Felder weiter westlich und hat ihren eigenen Auslöser „faehrstein“ (Knoten faehrstein); bis zum
+// 28.11.2026 spielte auch die Bank den Fährstein-Dialog, Silas stand dabei weit außer Sicht
+// (Sichtprüfung). Die Bank zeigt nur noch hinüber.
+{faehrsteinGesehen:
+    Eine Bank über dem Fluss. Weiter westlich sieht man den Steg der alten Fährstelle. #sprecher:erzaehler
+- else:
+    Eine Bank über dem Fluss. Weiter westlich, wo das Ufer flach wird, liegt ein großer Stein im Gras, daneben ein Steg. #sprecher:erzaehler
+}
+-> END
 
 === schild_cedar ===
 // VC19, VC20: Gründungsjahr statt Witz; die Uhr spricht. Am Ende des Flusswegs stehen die Zedern.
@@ -382,7 +387,7 @@ Ein weißer Bauer aus Buchsbaum. Unter dem Fuß ist ein Feld eingebrannt. #sprec
 // Auslöser für die Karten (fehlen noch, Karten baut ein anderer Helfer):
 //   apfelstand  Landstraße, Kasse am Apfelstand (Gegenstand)   → weg-maple-cedar.apfelstand
 //   ada         Landstraße, Figur „Ada“ (heute Statistin apfelverkaeuferin) → weg-maple-cedar.ada
-//   Fährstelle  Flussweg, Stein mit eingeritztem Brett: läuft über den vorhandenen Auslöser „rast“
+//   Fährstelle  Flussweg, Stein mit eingeritztem Brett: Auslöser „faehrstein“ auf dem Stein (58,21)
 //   tessa       Landstraße, Flussweg oder Zedernpfad je Stufe (heute Statistin joggerin) → weg-maple-cedar.tessa
 // Ada und Silas sprechen mit eigener Kennung (Namen in texte/de.json); ein Porträt gibt es noch
 // nicht, die App zeigt dann keines.

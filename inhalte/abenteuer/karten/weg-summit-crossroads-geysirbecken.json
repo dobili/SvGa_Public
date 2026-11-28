@@ -15505,12 +15505,19 @@
      "id": 13,
      "name": "bell",
      "type": "figur",
-     "x": 272,
-     "y": 224,
+     "x": 320,
+     "y": 992,
      "width": 16,
      "height": 16,
      "rotation": 0,
-     "visible": true
+     "visible": true,
+     "properties": [
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "oben"
+      }
+     ]
     },
     {
      "id": 14,

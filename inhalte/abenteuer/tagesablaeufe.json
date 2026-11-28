@@ -354,8 +354,9 @@
           "von": 0,
           "bis": 0,
           "karte": "wegSummitCrossroads.geysirbecken",
-          "feld": [17, 14],
-          "tut": "steht"
+          "feld": [20, 62],
+          "tut": "steht",
+          "blick": "oben"
         }
       ]
     },
@@ -918,32 +919,36 @@
           "von": 6,
           "bis": 8,
           "karte": "pelikaninsel.dorf",
-          "feld": [34, 22],
-          "tut": "steht"
+          "feld": [9, 24],
+          "tut": "steht",
+          "blick": "links"
         },
         {
           "art": "arbeit",
           "von": 8,
           "bis": 16,
           "karte": "pelikaninsel.dorf",
-          "feld": [34, 22],
-          "tut": "steht"
+          "feld": [9, 24],
+          "tut": "steht",
+          "blick": "links"
         },
         {
           "art": "freizeit",
           "von": 16,
           "bis": 21,
           "karte": "pelikaninsel.dorf",
-          "feld": [34, 22],
-          "tut": "steht"
+          "feld": [9, 24],
+          "tut": "steht",
+          "blick": "links"
         },
         {
           "art": "nacht",
           "von": 21,
           "bis": 23,
           "karte": "pelikaninsel.dorf",
-          "feld": [34, 22],
-          "tut": "steht"
+          "feld": [9, 24],
+          "tut": "steht",
+          "blick": "links"
         },
         {
           "art": "schlaf",
@@ -955,8 +960,9 @@
           "von": 2,
           "bis": 6,
           "karte": "pelikaninsel.dorf",
-          "feld": [34, 22],
-          "tut": "steht"
+          "feld": [9, 24],
+          "tut": "steht",
+          "blick": "links"
         }
       ]
     },
@@ -1168,16 +1174,18 @@
           "von": 6,
           "bis": 10,
           "karte": "wegDesertSummit.diner",
-          "feld": [90, 23],
-          "tut": "steht"
+          "feld": [73, 9],
+          "tut": "steht",
+          "blick": "unten"
         },
         {
           "art": "arbeit",
           "von": 10,
           "bis": 18,
           "karte": "wegDesertSummit.diner",
-          "feld": [90, 23],
-          "tut": "steht"
+          "feld": [73, 9],
+          "tut": "steht",
+          "blick": "unten"
         },
         {
           "art": "freizeit",

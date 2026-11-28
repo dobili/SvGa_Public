@@ -2,7 +2,7 @@
   "karte": "summitCity.aussen",
   "datei": "karten/summit-city-aussen.json",
   "art": "aussen",
-  "beschreibung": "Summit City im Sommer: eine Bergstadt auf einer Alm, im Norden die Gipfelwand als Felswand mit Kante. Die Bergstraße kommt am Südrand an und führt als Pflasterweg zum Marktplatz mit dem Drachenbrunnen, auf dem das Sommerfest vorbereitet wird. Im Westen Wards Hütte, eine schlichte Blockhütte mit gemauertem Kamin, und der Bergladen in einer Blockhütte mit grünem Dach und dem Holzschild „BERGLADEN“ am Giebel, darüber die Gipfelfelsen mit einer in den Fels geschlagenen Treppe, auf denen Sol steht. Im Nordosten die Talstation der Seilbahn, das Seil läuft über den Mast bis in die Gipfelwand. Ein Erdweg führt vom Platz nach Südosten zu Weg 8 und zum Geysirbecken. Ferienhütten als Blockhütten mit Schindel-, Grün- und Schieferdach, Schutzhütte (Blockhütte mit offener Tür) und Bergwacht (Blockhütte mit grünem Dach, am Giebel das Holzschild „BERGWACHT“ mit rotem Kreuz), zwischen den Häusern Pinien, Wacholder, Felsbrocken und Blumen, Murmeltiere und Ziegen. Gepflasterter Marktplatz mit zwei Ständen und Wimpeln, Ferienhütten am Hüttenweg im Westen und Osten, Holzhacker bei den Westhütten, Blumen und eine Bank im Osten. Westen und Osten säumt Pinienwald; die Bergstraße kommt als Asphalt am Südrand an, im Süden verbindet eine Gasse Hof, Schuppen, Hütte und Kiosk (ein Marktstand mit Lagerschuppen, am Querbalken das Holzschild „KIOSK“). Erster Eindruck (27.11.2026): Die Wimpelketten hängen quer über dem Platz zwischen den Laternen; am Nordrand des Platzes steht eine kleine Festbühne im Aufbau mit Leiter und Brettern, davor zwei Biertische mit Bank. Auf der Alm wachsen Wildblumen statt Blumenkästen, zwischen den Gipfelfelsen flache Latschenkiefern.",
+  "beschreibung": "Summit City im Sommer: eine Bergstadt auf einer Alm, im Norden die Gipfelwand als Felswand mit Kante. Die Bergstraße kommt am Südrand an und führt als Pflasterweg zum Marktplatz mit dem Drachenbrunnen, auf dem das Sommerfest vorbereitet wird. Links und rechts vom Brunnen je ein Tisch mit Drachenbrett; am rechten steht ein Klapphocker, auf dem Sol ab dem Festabend sitzt. Im Westen Wards Hütte, eine schlichte Blockhütte mit gemauertem Kamin, und der Bergladen in einer Blockhütte mit grünem Dach und dem Holzschild „BERGLADEN“ am Giebel, darüber die Gipfelfelsen mit einer in den Fels geschlagenen Treppe, auf denen Sol steht. Im Nordosten die Talstation der Seilbahn, das Seil läuft über den Mast bis in die Gipfelwand. Ein Erdweg führt vom Platz nach Südosten zu Weg 8 und zum Geysirbecken. Ferienhütten als Blockhütten mit Schindel-, Grün- und Schieferdach, Schutzhütte (Blockhütte mit offener Tür) und Bergwacht (Blockhütte mit grünem Dach, am Giebel das Holzschild „BERGWACHT“ mit rotem Kreuz), zwischen den Häusern Pinien, Wacholder, Felsbrocken und Blumen, Murmeltiere und Ziegen. Gepflasterter Marktplatz mit zwei Ständen und Wimpeln, Ferienhütten am Hüttenweg im Westen und Osten, Holzhacker bei den Westhütten, Blumen und eine Bank im Osten. Westen und Osten säumt Pinienwald; die Bergstraße kommt als Asphalt am Südrand an, im Süden verbindet eine Gasse Hof, Schuppen, Hütte und Kiosk (ein Marktstand mit Lagerschuppen, am Querbalken das Holzschild „KIOSK“). Erster Eindruck (27.11.2026): Die Wimpelketten hängen quer über dem Platz zwischen den Laternen; am Nordrand des Platzes steht eine kleine Festbühne im Aufbau mit Leiter und Brettern, davor zwei Biertische mit Bank. Auf der Alm wachsen Wildblumen statt Blumenkästen, zwischen den Gipfelfelsen flache Latschenkiefern.",
   "wand": "fels",
   "boden": "gras",
   "boeden": {
@@ -582,6 +582,10 @@
       "feld": [40, 31]
     },
     {
+      "moebel": "ri8Klapphocker",
+      "feld": [39, 32]
+    },
+    {
       "moebel": "gc10Hocker",
       "feld": [40, 33]
     },
@@ -695,6 +699,11 @@
     {
       "name": "sol",
       "feld": [12, 9]
+    },
+    {
+      "name": "solFest",
+      "feld": [39, 32],
+      "sitzt": "rechts"
     }
   ],
   "belebung": [

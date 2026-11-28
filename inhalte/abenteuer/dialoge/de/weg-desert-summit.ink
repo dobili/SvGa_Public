@@ -163,9 +163,9 @@ Neben der Kasse hängt eine Tafel: „Drei Endspiele. Wer alle löst, kriegt den
 }
 ~ neonGefunden = true
 Hinter dem Diner, zwischen leeren Kisten, liegt ein gebogenes Glasrohr in Form eines „K“. #sprecher:erzaehler
-{not earlGetroffen:
-    Aus der Hintertür sieht ein Mann mit Kappe und Kaffeebecher heraus. #sprecher:erzaehler
-}
+// Earl lehnt vorn an der Wand des Diners (Szene); er kommt um die Ecke nach hinten (Sichtprüfung
+// 28.11.2026: Vorher sah er „aus der Hintertür“, stand aber 21 Felder weit auf dem Fernfahrerplatz).
+{earlGetroffen:Earl|Ein Mann mit Kappe} kommt mit seinem Kaffeebecher um die Ecke des Diners. #sprecher:erzaehler #gehe:earl>held
 Das K von King's Diner. Ist seit neunundachtzig kaputt. #sprecher:earl #stimmung:laechelt
 Nimm's mit, wir haben uns dran gewöhnt. #sprecher:earl #stimmung:laechelt
 ~ gibFund("neonK")
@@ -230,7 +230,7 @@ VAR wegDesertSummitTafelVersucht = false
 === funkschach_start ===
 ~ funkschachBegonnen = true
 Im Fenster des Diners steht ein altes CB-Funkgerät. Aus dem Lautsprecher kommen Buchstaben und Zahlen: „Echo vier, Echo zwei.“ #sprecher:erzaehler
-{not earlGetroffen:Ein Mann mit Kappe stellt seinen Kaffeebecher ab.|Earl stellt seinen Kaffeebecher ab.} #sprecher:erzaehler
+{not earlGetroffen:Ein Mann mit Kappe|Earl} kommt von der Ecke des Diners herüber und stellt seinen Kaffeebecher ab. #sprecher:erzaehler #gehe:earl>held
 Das ist das Dienstagsturnier der Fernfahrer, zwischen der Wüste und den Bergen. Heute fehlt einer – willst du einspringen? #sprecher:earl #stimmung:laechelt
 -> funkschach_partie
 

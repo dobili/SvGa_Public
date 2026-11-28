@@ -15121,8 +15121,8 @@
      "id": 19,
      "name": "earl",
      "type": "figur",
-     "x": 1440,
-     "y": 368,
+     "x": 1168,
+     "y": 144,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -15131,7 +15131,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "links"
+       "value": "unten"
       }
      ]
     },

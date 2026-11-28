@@ -33,6 +33,10 @@ VAR rv_sein = "sein"
 VAR rv_Sein = "Sein"
 VAR held = "Du"
 VAR wardBleibGesehen = false
+// Drachenfest (summit-city-aussen.ink): Sol sitzt als solFest am Drachentisch, bis du dort warst
+// und wieder mit Ward sprichst (Kartenwechsel, niemand verschwindet vor deinen Augen).
+VAR drachenschuppeGefunden = false
+VAR drachenfestVorbei = false
 VAR wardLaurieGesagt = false
 VAR clubkampfHeimwegGesehen = false
 VAR fernpartieEndspielGesagt = false
@@ -85,6 +89,9 @@ Im Sessel am Feuer sitzt eine Frau und liest. Sie sieht nicht auf. #sprecher:erz
 // ---------------------------------------------------------------- Ward
 
 === ward ===
+{drachenschuppeGefunden and not drachenfestVorbei:
+    ~ drachenfestVorbei = true
+}
 {
 - not wardLektionGesehen: -> ward_lektion
 - nadelSummitCity > clubkampfSummitCityNadel: -> ward_nach_sieg

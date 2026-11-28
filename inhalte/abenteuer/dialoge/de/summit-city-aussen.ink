@@ -6,8 +6,12 @@
 // summitCity.sol, Uhr 3 + 2, Sprüche erlaubt, beim ersten Sieg Kühler Kopf), 90 Drachenfest (L10,
 // Variante Drache: spiel/varianten/maerchenfiguren.ts, ein Drache je Seite, eingesetzt wie im
 // S-Chess; Partie gegen die Bergführerin Sol, Begegnung summitCity.drachenfest).
-// Einstiege wie in orte.json: ankunft_zu_fuss, sol, weg_desert, weg_hochebene, seilbahn,
+// Einstiege wie in orte.json: ankunft_zu_fuss, sol, sol_fest, weg_desert, weg_hochebene, seilbahn,
 // drachenfest, weg_crossroads.
+// Ab dem Festabend (ward_bleib) sitzt Sol als solFest am Drachentisch neben dem Brunnen statt auf
+// dem Gipfelfelsen, bis du beim Fest warst und danach mit Ward sprichst (drachenfestVorbei setzt
+// summit-city-huette.ink; Sichtprüfung 28.11.2026: „Am Nachbartisch sitzt Sol“ stand 26 Felder vom
+// Brunnen).
 //
 // Runde 11 (13.11.2026): Ankunft nach dem Roman (roman/akt4_teil1.md, Kapitel 48): Wolken von oben,
 // Murmeltiere („Vor uns.“), acht Gesichter auf dem Plakat, das achte mit Ketchup am Kinn, Victor
@@ -214,7 +218,7 @@ Das Mädchen zeigt auf die Laternen. Am Festabend spielt die ganze Stadt, sagt s
 
 === drachenfest_angebot ===
 Du schaust an einem Tisch zu. Ein Bergführer fängt den Drachen mit zwei Bauern, und die Kinder johlen. #sprecher:erzaehler
-Am Nachbartisch sitzt Sol und winkt dich heran. Ein Platz ist frei, der Drache liegt schon neben dem Brett. #sprecher:erzaehler
+Am Nachbartisch sitzt Sol und winkt dich heran. Ein Platz ist frei, der Drache liegt schon neben dem Brett. #sprecher:erzaehler #gehe:held>solFest
 Der Drache kommt aufs Brett, wenn eine Figur von der Grundreihe zum ersten Mal zieht. Dann steht er auf ihrem Feld. #sprecher:sol #stimmung:laechelt
 {not abschiedGesehen:
     Mit zwei Bauern hat er ihn gefangen. Merk dir das. #sprecher:ambrose #stimmung:laechelt
@@ -244,6 +248,18 @@ Der Drache kommt aufs Brett, wenn eine Figur von der Grundreihe zum ersten Mal z
     ~ beginnePartie("summitCity.drachenfest")
     -> END
 + [„Danke, Sol.“]
+    -> END
+
+// Sol am Drachentisch (Figur solFest, nur am Festabend): Wer sie anspricht, kommt zum Fest; nach
+// „Später.“ wartet der Platz am Brett noch.
+=== sol_fest ===
+{not drachenschuppeGefunden: -> drachenfest}
+Sol schiebt den Drachen neben dem Brett zurecht. Der Platz gegenüber ist noch frei. #sprecher:erzaehler
+Noch eine mit dem Drachen? Die Bretter stehen bis Mitternacht. #sprecher:sol #stimmung:laechelt
++ [Hinsetzen und spielen]
+    ~ beginnePartie("summitCity.drachenfest")
+    -> END
++ [„Später.“]
     -> END
 
 === drachenfest_alltag ===

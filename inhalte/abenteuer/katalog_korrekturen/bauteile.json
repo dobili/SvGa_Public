@@ -14218,12 +14218,18 @@
         "hinweis": "Zeltbahn mit Spitze und Abspannung"
       },
       {
+        "typ": "massiv",
+        "rahmen": [6, 20, 58, 62],
+        "tiefe": 28,
+        "hinweis": "Grundfläche des Zelts sperrt (Bahnen reichen bis zum Boden; ohne sie lief der Held durchs Zelt, Akt-3-Durchsicht 28.11.2026)"
+      },
+      {
         "typ": "tuer",
         "rahmen": [22, 34, 42, 62],
         "hinweis": "Zelteingang"
       }
     ],
-    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
+    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Grundfläche ergänzt, Claude, Akt-3-Durchsicht 28.11.2026"
   },
   "pd6ZeltFlach": {
     "bauteile": [
@@ -14321,12 +14327,12 @@
         "hinweis": "Reling"
       },
       {
-        "typ": "sonstiges",
+        "typ": "hoch",
         "rahmen": [7, 45, 95, 57],
-        "hinweis": "Rumpf im Wasser"
+        "hinweis": "Rumpf im Wasser: verdeckt nur, das Wasser sperrt schon (sonst Sperre auf Wasserfeldern im Bayou, Kartenbau; Akt-3-Durchsicht 28.11.2026)"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht 28.11.2026; Rumpf als verdeckend, Claude, Akt-3-Durchsicht 28.11.2026"
   },
   "pd7Laden1": {
     "bauteile": [

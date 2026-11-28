@@ -1227,12 +1227,12 @@
     {
       "name": "motelwirtin",
       "typ": "statist",
-      "feld": [42, 33],
+      "feld": [49, 32],
       "eigenschaften": {
         "tun": "fegt den Gang vor den Zimmern",
         "wann": "tag",
-        "von": "38,33",
-        "bis": "48,33",
+        "von": "44,32",
+        "bis": "55,32",
         "sagt": "statist.crossroads.aussen.motelwirtin"
       }
     },

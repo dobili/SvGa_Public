@@ -6,7 +6,8 @@ liefert sie als großes Bild auf grünem Grund (#00FF00), mit dunklen oder (seit
 Mappe 18, 25.11.2026) weißen Trennlinien und mit Pixeln, die zu Blöcken vergrößert sind. Von
 Hand zuschneiden ist mühsam und ungenau (Auftrag des Haupt-Chats, 13.11.2026).
 
-Aufruf: ``python -m pipeline.abenteuer.portraetblatt EINGABE.png AUSGABE.png [--raster 3x2]``.
+Aufruf: ``python -m pipeline.abenteuer.portraetblatt EINGABE.png AUSGABE.png [--raster 3x2] [--streng]``.
+Mit ``--streng`` gilt nur leuchtendes Grün als Grund (PNG der Gemini-Schnittstelle, grüne Kleidung).
 
 Ablauf: Grün und durchgehende dunkle oder weiße Trennlinien werden durchsichtig; die Felder ergeben
 sich aus den Trennlinien, sonst aus gleichmäßiger Teilung nach dem Raster. Ein schmaler Rand je
@@ -23,6 +24,9 @@ FELD = 64
 RASTER = (3, 2)
 # Grün des Hintergrunds: deutlich grüner als rot und blau (verträgt JPEG-Säume).
 GRUEN_MIN, GRUEN_ABSTAND = 150, 80
+# Strenger Grund (--streng, 28.11.2026): nur das leuchtende Grün der Schnittstellen-Bilder (etwa
+# (14, 247, 5)); grüne Kleidung (Tamsins Jacke, etwa (96, 181, 88)) bleibt stehen.
+STRENG_MIN, STRENG_ABSTAND = 200, 140
 # Trennlinie: fast schwarz oder fast weiß über (fast) die ganze Breite oder Höhe des Blatts.
 DUNKEL_MAX, LINIENANTEIL = 70, 0.9
 # Weiß: alle Kanäle hell und kaum bunt (JPEG färbt die Linie am grünen Grund leicht grün).
@@ -42,6 +46,16 @@ def ist_gruen(p: tuple[int, ...]) -> bool:
     """Gehört das Pixel zum grünen Grund des Gemini-Blatts?"""
     r, g, b = p[:3]
     return g >= GRUEN_MIN and g - max(r, b) >= GRUEN_ABSTAND
+
+
+def ist_grund_streng(p: tuple[int, ...]) -> bool:
+    """Gehört das Pixel zum leuchtenden Grund (#00FF00)? Beispiel: (14, 247, 5) ja, (96, 181, 88) nein.
+
+    Warum: Gemini über die Schnittstelle liefert PNG mit sauberem Grund; die weite Grenze von
+    ist_gruen stanzt sonst Löcher in grüne Jacken (Probe Tamsin, 28.11.2026).
+    """
+    r, g, b = p[:3]
+    return g >= STRENG_MIN and g - max(r, b) >= STRENG_ABSTAND
 
 
 def ist_dunkel(p: tuple[int, ...]) -> bool:
@@ -85,14 +99,15 @@ def abschnitte(groesse: int, linien: list[int], teile: int) -> list[tuple[int, i
     return [(round(i * schritt), round((i + 1) * schritt)) for i in range(teile)]
 
 
-def freistellen(bild: Image.Image) -> Image.Image:
-    """Grün und Trennlinien durchsichtig (Kopie)."""
+def freistellen(bild: Image.Image, streng: bool = False) -> Image.Image:
+    """Grün (streng: nur leuchtendes Grün) und Trennlinien durchsichtig (Kopie)."""
+    grund = ist_grund_streng if streng else ist_gruen
     frei = bild.convert("RGBA")
     px = frei.load()
     breite, hoehe = frei.size
     for y in range(hoehe):
         for x in range(breite):
-            if ist_gruen(px[x, y]):
+            if grund(px[x, y]):
                 px[x, y] = (0, 0, 0, 0)
     for y in trennlinien(bild.convert("RGB"), True):
         for x in range(breite):
@@ -203,11 +218,11 @@ def ins_feld(bild: Image.Image, feld: int = FELD) -> Image.Image:
     return rahmen
 
 
-def schneide(eingabe: Image.Image, raster: tuple[int, int] = RASTER) -> Image.Image:
+def schneide(eingabe: Image.Image, raster: tuple[int, int] = RASTER, streng: bool = False) -> Image.Image:
     """Das Spielblatt (Spalten × Zeilen à 64) aus einem Gemini-Blatt; Felder zeilenweise."""
     spalten, zeilen = raster
     rgb = eingabe.convert("RGB")
-    frei = freistellen(eingabe)
+    frei = freistellen(eingabe, streng)
     xs = abschnitte(rgb.width, trennlinien(rgb, False), spalten)
     ys = abschnitte(rgb.height, trennlinien(rgb, True), zeilen)
     blatt = Image.new("RGBA", (spalten * FELD, zeilen * FELD))
@@ -226,10 +241,12 @@ def main(argv: list[str]) -> int:
         spalten, _, zeilen = argv[i + 1].partition("x")
         raster = (int(spalten), int(zeilen))
         argv = argv[:i] + argv[i + 2 :]
+    streng = "--streng" in argv
+    argv = [a for a in argv if a != "--streng"]
     if len(argv) != 2:
         print(__doc__)
         return 1
-    blatt = schneide(Image.open(argv[0]), raster)
+    blatt = schneide(Image.open(argv[0]), raster, streng)
     blatt.save(argv[1])
     print(f"{argv[1]}: {raster[0]} × {raster[1]} Felder à {FELD} Pixel")
     return 0

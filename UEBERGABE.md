@@ -94,6 +94,24 @@ playwright.durchlauf.config.ts). Stand: `node pipeline/abenteuer/aktstand.cjs --
 - Tessa im Querformat: Wartefeld 12 Felder neben ihrem Platz, Auslösen bei 5 Feldern; quer sieht man
   etwa ±9 Felder, sie läuft also am Bildrand herein (gewollt). Nicht mit Foto geprüft.
 
-## Prüfergebnisse
+Dazu angepasst: `app/tests/e2e/abenteuer-rennen-gefuehrt.spec.ts` prüfte Tessas altes Verhalten
+(Aktionsknopf, `#stelle`). Neu: Der Held geht von links heran, ihr Gespräch beginnt von selbst,
+„Weiter“ wartet, bis sie da ist, und ist am Ende gleich frei (`>nebenbei`).
 
-Siehe Abschnitt unten (wird nach den Läufen ergänzt).
+## Prüfergebnisse (lokal, ohne privates Paket)
+
+- `python -m pytest -q -k "not chaos" pipeline/tests`: 2055 bestanden, 82 übersprungen
+  (die meisten brauchen `SVGA_PRIVAT`).
+- `ruff check pipeline`, `ruff format --check pipeline`: sauber.
+- `node pipeline/abenteuer/inkuebersetzung.cjs`: 72 Dateien, 0 Warnungen, 0 Fehler.
+- `ABENTEUER_SIMULATION=1 python -m pytest pipeline/tests/test_abenteuer_simulation.py`: 4 bestanden.
+- `node skripte/erzeuge-typen.mjs && npm run pruefen`: Typen, Stil, 600 Testdateien, 3915 Tests bestanden.
+- Werkzeuge: auftritt 0 Befunde (vorher 5), sichtbarkeit 0 offen, anwesenheit 0 offen,
+  figurenort 0 offen, sprecherort 0 offen.
+- e2e Abenteuer (Chromium, `--workers=1`): 198 bestanden, 19 übersprungen, 5 gescheitert. Davon
+  4 auch auf `beta` in CI (Lauf 46189834118, Stand 4821a43), also nicht durch diesen Zweig:
+  Haustür hinaus/hinein (taste, tippen; Mrs. Calloway spricht den Helden vor der Tür an und
+  hält den Rückweg auf) und Varianten Atomschach/Königsrennen. Der fünfte war der alte
+  Tessa-Test; neu geschrieben, besteht 3 von 3 (`--repeat-each 3`).
+- Auftrittsprobe (Durchlauf-Config): Juno 0 doppelt in 335 Proben (alter Code: doppelt),
+  Tessa besteht.

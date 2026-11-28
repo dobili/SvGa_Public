@@ -2,7 +2,7 @@
 ``teilbereiche``, App: app/src/abenteuer/oberwelt/teilbereiche.ts).
 
 Warum (Lücken der Ableitung, gefunden beim Erfassen am 28.11.2026): Ein Bild hat sonst eine einzige
-Sortierlinie. Drei Fälle brauchen mehrere:
+Sortierlinie. Vier Fälle brauchen mehrere:
 
 - **Überdach:** Ein Vordach über Säulen oder Zapfsäulen (Tankstelle), ein Teil in der Höhe (``hoch``:
   Tank auf Stelzen, Umgang) liegt über dem Helden, solange er darunter hinter der vordersten Stütze
@@ -13,15 +13,19 @@ Sortierlinie. Drei Fälle brauchen mehrere:
 - **Körper in verschiedener Tiefe:** Ein zurückgesetzter Seitenflügel behält seinen eigenen Fuß als
   Sortierlinie, in den Spalten, in denen kein Körper weiter vorn steht.
 
-Die Bereiche überlappen sich nicht (frühere gehen vor: Überdach, Sitzstufen, Körper); der Rest des
-Bildes behält die Sortierlinie des Bildes.
+- **Vorbauten** (Probe 28.11.2026): Geländer, Mauer, Pfosten vor der Hauswand (Veranda der Villa)
+  mit ihrem Fuß als Linie: Der Held steht vor der Wand und hinter dem Geländer.
+
+Die Bereiche überlappen sich nicht (frühere gehen vor: Überdach, Sitzstufen, Vorbauten, Körper);
+der Rest des Bildes behält die Sortierlinie des Bildes.
 """
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from pipeline.abenteuer.bauteilgeometrie import NAEHE, Rahmen, abziehen, spannen, traegt
+from pipeline.abenteuer.bauteilgeometrie import NAEHE, Rahmen, abziehen, innen, spannen, traegt, zellen
+from pipeline.abenteuer.bauteiltypen import LINIE_VERHAELTNIS, LINIENTEILE
 from pipeline.abenteuer.kollisionfein import ZP, K
 
 if TYPE_CHECKING:
@@ -60,8 +64,21 @@ def stuetzen(dach: dict, teile: list[dict]) -> list[Rahmen]:
     ]
 
 
-def ueberdaecher(teile: list[dict]) -> list[dict]:
-    """Je Überdach mit Stützen: das Dach knapp über der vordersten Stütze, jede Stütze an ihrem Fuß."""
+def _eigener_fuss(fuss: int, linie: int | None) -> bool:
+    """Ob ein Teil mit diesem Fuß eine eigene Tiefe braucht: Er liegt mehr als NAEHE vor oder hinter
+    der Sortierlinie des Bildes (sonst gehört er zum Rest des Bildes, siehe ``teilbereiche``)."""
+    return linie is None or abs(fuss - linie) > NAEHE
+
+
+def ueberdaecher(teile: list[dict], linie: int | None = None) -> list[dict]:
+    """Je Überdach mit Stützen: das Dach knapp über der vordersten Stütze, jede Stütze an ihrem Fuß.
+
+    Warum gleiche Füße keinen eigenen Bereich bekommen (Probe 28.11.2026, Wasserturm dd6Wasserturm):
+    Bein und Leiter mit derselben Linie 106 waren zwei Teile; wer hinter dem Bein und neben der
+    Leiter stand, lag zugleich unter dem einen und über dem anderen (Widerspruch der Heldtiefe).
+    Stützen, deren Fuß auf der Linie des Bildes (``linie``, höchstens NAEHE daneben) steht, bleiben
+    im Rest des Bildes: ein Teil, eine Tiefe, keine Widersprüche zwischen ihnen.
+    """
     bereiche = []
     for dach in (t for t in teile if _ist_ueberdach(t, teile)):
         unter = stuetzen(dach, teile)
@@ -69,8 +86,35 @@ def ueberdaecher(teile: list[dict]) -> list[dict]:
             continue
         d = dach["rahmen"]
         bereiche.append({"rechteck": list(d), "sortierlinie": max(s[3] for s in unter) + UEBER_STUETZE})
-        for s in unter:
+        for s in (s for s in unter if _eigener_fuss(s[3], linie)):
             bereiche.append({"rechteck": [s[0], max(s[1], d[3]), s[2], s[3]], "sortierlinie": s[3]})
+    return bereiche
+
+
+def vorbauten(teile: list[dict], erg: Ableitung) -> list[dict]:
+    """Je freistehendes sperrendes Teil vor (oder hinter) der Linie des Bildes ein Bereich mit seinem
+    Fuß als Sortierlinie: Geländer und Mauer an der Vorderkante einer Veranda oder eines Absatzes,
+    Pfosten, Säulen, Kübel, Zaun vor dem Haus. Die vordersten zuerst (sie gewinnen Überlappungen).
+
+    Warum (Probe 28.11.2026, Villa pd7Villa2): Die Villa hatte eine Linie am Fuß der Hauswand (170);
+    wer auf der Veranda hinter dem Geländer (Fuß 206) stand, wurde über das Geländer gezeichnet
+    (77 Stellen). Mit eigenem Bereich steht der Held vor der Hauswand und hinter dem Geländer.
+    Nicht dabei: Teile in einem Körper (Fassade), Geländer, Zäune und Mauern, die in die Tiefe laufen
+    (ihr Fuß ist keine Linie: ein Pfosten der Tribüne mit Linie am Fuß höbe den Helden auf den
+    oberen Reihen über die Reihen vor ihm), Teile ohne Sperre und Teile mit dem Fuß auf der Linie.
+    Beispiel: Veranda mit Geländer [60,182,122,206], Haus bis 170 → {[60,182,122,206], Linie 206}.
+    """
+    from pipeline.abenteuer.bauteilregeln import fussrahmen
+
+    bereiche = []
+    for t in sorted(teile, key=lambda t: -t["rahmen"][3]):
+        r = t["rahmen"]
+        in_tiefe = t["typ"] in LINIENTEILE and r[3] - r[1] >= LINIE_VERHAELTNIS * (r[2] - r[0])
+        if in_tiefe or any(innen(r, g) for g in erg.koerper) or not _eigener_fuss(r[3], erg.sortierlinie):
+            continue
+        if fussrahmen(t) is None or not (zellen(fussrahmen(t)) & erg.sperre):
+            continue
+        bereiche.append({"rechteck": list(r), "sortierlinie": r[3]})
     return bereiche
 
 
@@ -132,5 +176,7 @@ def teilbereiche(teile: list[dict], erg: Ableitung) -> list[dict]:
     Ausgabe: [{"rechteck": [x0, y0, x1, y1], "sortierlinie": n}, …] in Pixeln des Katalogbilds.
     Bereiche mit der Sortierlinie des ganzen Bildes fallen weg (sie ändern nichts).
     """
-    bereiche = ohne_ueberlappung(ueberdaecher(teile) + sitzreihen(teile) + koerpertiefen(erg.koerper))
+    linie = erg.sortierlinie
+    bereiche = ueberdaecher(teile, linie) + sitzreihen(teile) + vorbauten(teile, erg)
+    bereiche = ohne_ueberlappung(bereiche + koerpertiefen(erg.koerper))
     return [b for b in bereiche if b.get("sortierlinie") != erg.sortierlinie or erg.ebene]

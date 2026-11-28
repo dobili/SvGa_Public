@@ -113,7 +113,7 @@ class Karten:
             grund = gesperrte_felder(zeilen, gesetzt, szene)
             start = {tuple(a["feld"]) for a in szene.get("ausloeser", []) if a["name"] == "start"}
             start = start or {tuple(a["feld"]) for a in szene.get("ausloeser", [])[:1]}
-            frei = erreichbar(start, grund, len(zeilen[0]), len(zeilen))
+            frei = erreichbar(start, grund, len(zeilen[0]), len(zeilen)) | _pixelweise(szene, self.katalog)
             info = {"grund": grund, "frei": frei, "gesetzt": gesetzt, "datei": szene.get("datei", "")}
             self._cache[(karte, nummer)] = info
         return self._cache[(karte, nummer)]
@@ -131,6 +131,20 @@ class Karten:
             if passt and s["x"] <= mx < s["x"] + s["breite"] and s["y"] <= my < s["y"] + s["hoehe"]:
                 return True
         return False
+
+
+def _pixelweise(szene: dict, katalog: dict) -> set[tuple[int, int]]:
+    """Die Felder, in die der Held mit dem Fuß kommt, wenn er in Pixeln läuft wie in der App (Zellen
+    von 4 Pixeln, konturkollision_tiefe.erreichbare_stellen).
+
+    Warum (Probe 28.11.2026, Müllcontainer Maple Falls): Der Streifen hinter Carlas Bank war in
+    ganzen Kacheln nur über die Gasse am Kartenrand erreichbar, in der jetzt der Container steht;
+    in Pixeln kommt der Held über die Lücke vor dem Diner hin. Die Kachelrechnung allein meldete
+    sonst eine Sperre, die es im Spiel nicht gibt.
+    """
+    from pipeline.abenteuer.konturkollision_tiefe import erreichbare_stellen
+
+    return {(int(x // K), int(y // K)) for x, y in erreichbare_stellen(szene, katalog)}
 
 
 def pruefe_platz(name: str, b: dict, karten: Karten) -> list[str]:

@@ -130,11 +130,13 @@ def deckende_zellen(alpha: bytes, breite: int, hoehe: int) -> set[Zelle]:
     Bild durchsichtig oder halb durchsichtig ist (Schatten), sperrt nicht.
     Beispiel: 8 × 4 Pixel, links deckend, rechts durchsichtig → {(0, 0)}.
     """
+    eins = bytes(1 if a > DECKEND else 0 for a in range(256))  # je Pixel 1, wenn er deckt
+    deckt = bytes(alpha).translate(eins)
     zahl: dict[Zelle, int] = {}
     for y in range(hoehe):
-        reihe = alpha[y * breite : (y + 1) * breite]
-        for x in range(breite):
-            if reihe[x] > DECKEND:
+        reihe = deckt[y * breite : (y + 1) * breite]
+        for x in range(0, breite, ZP):
+            if n := sum(reihe[x : x + ZP]):
                 z = (x // ZP, y // ZP)
-                zahl[z] = zahl.get(z, 0) + 1
+                zahl[z] = zahl.get(z, 0) + n
     return {z for z, n in zahl.items() if n >= MINDESTENS_DECKEND}

@@ -23,6 +23,7 @@ from pipeline.abenteuer.bauteiltypen import (
     ANSCHLUSS,
     BEGEHBAR,
     GEGENSEITE,
+    KOERPER,
     KOERPERWAND,
     LAENGS,
     NACHBARSEITEN,
@@ -73,6 +74,20 @@ def _erhoeht(p: Rahmen, teile: list[dict], grund: list[Rahmen]) -> bool:
     )
 
 
+def _schmal(treppe: dict, teile: list[dict]) -> bool:
+    """Ob eine Treppe (Leiter) so schmal ist, dass zwischen ihren Wangen kein Held (KOERPER) Platz hat.
+
+    Warum (Probe 28.11.2026, Pfahlhäuser und Wohnwagen): Eine Leiter von 12 bis 16 Pixeln Breite
+    behielt mit zwei Wangen von je einer Zelle 4 bis 8 Pixel; der Held (12 Pixel) kam nicht hinauf,
+    obwohl die Leiter im Bild der Weg aufs Deck ist. Ihre Holme sind keine Wand neben dem Lauf,
+    sondern der Lauf selbst: Die ganze Breite bleibt begehbar.
+    Beispiel: Leiter [16,54,28,80] mit Richtung unten → 12 − 8 < 12 → schmal.
+    """
+    x0, y0, x1, y1 = treppe["rahmen"]
+    quer = x1 - x0 if richtung(treppe, teile) in LAENGS else y1 - y0
+    return quer - 2 * ZP < KOERPER
+
+
 def kanten(teile: list[dict], grund: list[Rahmen] | None = None) -> set[Zelle]:
     """Wangen der Treppen und Mauern der Absätze (Kanten ohne anschließendes begehbares Teil).
 
@@ -86,7 +101,7 @@ def kanten(teile: list[dict], grund: list[Rahmen] | None = None) -> set[Zelle]:
     gesperrt: set[Zelle] = set()
     stufen = {z for t in teile if t["typ"] == "treppe" for z in zellen(t["rahmen"])}
     im_koerper = {z for g in grund for z in zellen(g)}
-    for t in (t for t in teile if t["typ"] == "treppe"):
+    for t in (t for t in teile if t["typ"] == "treppe" and not _schmal(t, teile)):
         for seite in NACHBARSEITEN[richtung(t, teile)]:
             if not any(liegt_an(t["rahmen"], b, seite) for b in begehbar):
                 gesperrt |= zellen(rand(t["rahmen"], seite))

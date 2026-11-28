@@ -385,20 +385,22 @@
       "art": "kiste",
       "zustand": "alt",
       "stil": "einfach",
+      "sortierlinie": 24,
       "maske_fein": [
         "................",
-        "................",
-        "................",
-        "................",
-        "................",
-        "................",
         ".#############..",
         ".#############..",
         ".#############..",
         ".#############..",
         ".#############..",
-        "..############.."
-      ]
+        ".#############..",
+        ".#############..",
+        ".#############..",
+        ".#############..",
+        ".#############..",
+        "................"
+      ],
+      "maske_fein_von_hand": "Kontur von Hand (Befund des Autors 28.11.2026, Foto: der Held lief über den Container): Frachtcontainer, Dach von oben in Draufsicht von vorn-oben, der Deckel oben ist Tiefe, keine Höhe; die ganze Grundfläche vom Fuß bis zur Oberkante des Deckels sperrt (ohne die oberste Pixelreihe), Linie in der Mitte: dahinter verdeckt, davor darüber"
     },
     "wr5Autowrack": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Car_Wreck_4.png",

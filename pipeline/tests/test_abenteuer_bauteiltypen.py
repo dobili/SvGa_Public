@@ -95,7 +95,33 @@ def test_teil_in_der_hoehe_sperrt_nicht_und_liegt_ueber_der_vordersten_stuetze()
     erg = ableiten(WASSERTURM)
     assert all(y * ZP >= 100 for _, y in erg.sperre)  # nur die Füße der Stützen
     assert {"rechteck": [4, 36, 76, 82], "sortierlinie": 107} in erg.teilbereiche
-    assert {"rechteck": [16, 82, 24, 106], "sortierlinie": 106} in erg.teilbereiche
+    # Stützen mit dem Fuß auf der Linie des Bildes (104, höchstens eine Zelle daneben) bleiben im Rest:
+    # ein Teil, eine Tiefe, kein Widerspruch zwischen Bein und Bein (Probe 28.11.2026).
+    assert erg.sortierlinie == 104
+    assert not any(b["rechteck"][3] == 106 for b in erg.teilbereiche)
+
+
+def test_stuetze_vor_der_linie_bekommt_ihren_fuss():
+    teile = [*WASSERTURM, {"typ": "saeule", "rahmen": [36, 90, 44, 130]}]  # Stütze weit vorn: Linie 128
+    erg = ableiten(teile)
+    assert erg.sortierlinie == 128
+    assert {"rechteck": [16, 82, 24, 106], "sortierlinie": 106} in erg.teilbereiche  # Beine dahinter
+
+
+def test_gelaender_vor_der_veranda_hat_eigene_tiefe_und_schmale_leiter_ist_begehbar():
+    villa = [
+        {"typ": "dach", "rahmen": [0, 0, 128, 104]},
+        {"typ": "wand", "rahmen": [14, 76, 104, 170]},
+        {"typ": "veranda", "rahmen": [0, 164, 128, 204]},
+        {"typ": "schwelle", "rahmen": [16, 204, 64, 208]},
+        {"typ": "gelaender", "rahmen": [64, 182, 128, 206]},
+    ]
+    erg = ableiten(villa)
+    assert erg.sortierlinie == 170
+    assert {"rechteck": [64, 182, 128, 206], "sortierlinie": 206} in erg.teilbereiche
+    assert _z(40, 202) not in erg.sperre  # Eingang über die Schwelle offen
+    leiter = [{"typ": "veranda", "rahmen": [0, 50, 64, 58]}, {"typ": "treppe", "rahmen": [16, 54, 28, 80]}]
+    assert not {_z(16, 70), _z(24, 70)} & ableiten(leiter).sperre  # keine Wangen an der Leiter
 
 
 def test_massiv_sperrt_die_grundflaeche_bis_zur_tiefe():

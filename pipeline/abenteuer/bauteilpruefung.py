@@ -30,6 +30,12 @@ ANSCHLUSS_TREPPE = {"tuer", "schwelle", "steg", "bruecke", "sitzstufe"}  # daran
 TUERWORT = re.compile(r"^(balkon|dach)?tür\b|\btür (zu|zum|zur|des|auf)\b", re.IGNORECASE)
 # Eintrag → Grund, warum gesperrte Zellen über fast durchsichtigen Pixeln richtig sind
 AUSNAHMEN: dict[str, str] = {}
+# Eintrag → Grund, warum eine Veranda oder ein Absatz ohne Zugang bleibt (im Bild kein Zugang: Befund
+# für die Bildwahl, keine unsichtbare Wand und keine erfundene Treppe)
+OHNE_ZUGANG: dict[str, str] = {
+    "pd7Hausboot": "Deck (9 Pixel) kleiner als der Held, das Boot liegt im Wasser; im Bild kein Steg",
+    "sc8Lodge": "Veranda vorn ringsum mit Geländer, im Bild keine Treppe und keine Lücke (Befund Bildwahl)",
+}
 
 
 def _treppen_verdacht(teile: list[dict]) -> list[str]:
@@ -103,6 +109,45 @@ def unsichtbare_waende(erg: Ableitung, alpha: bytes, breite: int, hoehe: int) ->
     ]
 
 
+def podeste_ohne_zugang(teile: list[dict], erg: Ableitung, breite: int, hoehe: int) -> list[list[int]]:
+    """Veranden und Absätze, auf die der Held von außen nicht kommt (Körper von HELD Zellen, wie
+    engstelle.stellplaetze; Fuß in der Mitte des Körpers, Weg von außerhalb des Bildes).
+
+    Warum (Probe 28.11.2026, Villa pd7Villa2): Der Eingang der Veranda (x 16 bis 60) fehlte in der
+    Bauteilliste; die Ableitung zog eine Mauer an die Vorderkante, die Veranda war unerreichbar,
+    obwohl das Bild dort offen ist. Fehlt der Eintrag, wird er ergänzt (Treppe oder Schwelle); fehlt
+    der Zugang auch im Bild, ist das ein Befund für die Bildwahl, keine unsichtbare Wand.
+    Beispiel: Veranda mit Geländern links und rechts und offener Mitte ohne Schwelle → [Veranda].
+    """
+    from collections import deque
+
+    from pipeline.abenteuer.bauteilgeometrie import zellen
+    from pipeline.abenteuer.engstelle import HELD
+
+    rand = HELD + 1
+    spalten, reihen = -(-breite // ZP), -(-hoehe // ZP)
+    frei = {
+        (x, y)
+        for x in range(-rand, spalten + rand)
+        for y in range(-rand, reihen + rand)
+        if not any((x + i, y + j) in erg.sperre for i in range(HELD) for j in range(HELD))
+    }
+    offen = deque(p for p in frei if not (0 <= p[0] <= spalten - HELD and 0 <= p[1] <= reihen - HELD))
+    gesehen = set(offen)
+    while offen:
+        x, y = offen.popleft()
+        for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if n in frei and n not in gesehen:
+                gesehen.add(n)
+                offen.append(n)
+    fuesse = {(x + HELD // 2, y + HELD // 2) for x, y in gesehen}
+    return [
+        t["rahmen"]
+        for t in teile
+        if t["typ"] in PODEST and (zellen(t["rahmen"]) - erg.sperre) and not (zellen(t["rahmen"]) & fuesse)
+    ]
+
+
 def nachbessern(teile: list[dict]) -> list[dict]:
     """Bessert das häufigste Missverständnis der Erkennung nach: eine „Treppe unten“, die zwischen zwei
     Seitentreppen unter einem Absatz liegt, ist dessen Vorderkante (Mauer).
@@ -153,7 +198,10 @@ def pruefe_alle(privat: Path, namen: list[str] | None = None) -> dict[str, dict]
         roh = unsichtbare_waende(ableiten(bauteile[name]["bauteile"]), alpha, breite, hoehe)
         mit_bild = ableiten(bauteile[name]["bauteile"], deckende_zellen(alpha, breite, hoehe))
         waende = [] if name in AUSNAHMEN else unsichtbare_waende(mit_bild, alpha, breite, hoehe)
-        aus[name] = {"verdacht": verdacht(bauteile[name]["bauteile"]), "waende": waende, "rahmen": roh}
+        teile = bauteile[name]["bauteile"]
+        ohne = [] if name in OHNE_ZUGANG else podeste_ohne_zugang(teile, mit_bild, breite, hoehe)
+        verdachte = verdacht(teile) + [f"Veranda oder Absatz {r} ohne Zugang" for r in ohne]
+        aus[name] = {"verdacht": verdachte, "waende": waende, "rahmen": roh, "ohne_zugang": ohne}
     return aus
 
 

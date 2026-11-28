@@ -1133,16 +1133,18 @@
       "blick": "oben",
       "zustand": "gebraucht",
       "stil": "laendlich",
+      "sortierlinie": 22,
       "maske_fein": [
         "............",
         "............",
         "............",
-        "............",
-        "............",
+        "############",
+        "############",
         "############",
         ".#.......##.",
         "##.......##."
-      ]
+      ],
+      "maske_fein_von_hand": "Kontur (konturkollision.py, 28.11.2026): Sitzfläche und Beine ganz, Lehne und Sitz bis zum Fuß"
     },
     "wc11HolzbrueckeQuer": {
       "quelle": "spiel/eigene/holzbruecke_waagrecht.png",

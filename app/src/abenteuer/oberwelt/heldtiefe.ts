@@ -183,7 +183,11 @@ export function heldtiefe(
     else ueber = Math.max(ueber, m.tiefe);
   }
   if (ueber === -Infinity) return { tiefe: y, widerspruch: false };
-  if (ueber >= unter) return { tiefe: y, widerspruch: true };
+  // Gleiche Tiefe vor und hinter (Probe der Bauteil-Ableitung, 28.11.2026): Teile eines Bildes mit
+  // derselben Linie (Restteile neben Teilbereichen, Beine eines Wasserturms). Hinter dem einen und
+  // neben dem anderen liegt der Held knapp darunter, wie hinter einem ganzen Bild.
+  if (ueber === unter) return { tiefe: unter - KNAPP, widerspruch: false };
+  if (ueber > unter) return { tiefe: y, widerspruch: true };
   return { tiefe: Math.min(ueber + KNAPP, (ueber + unter) / 2), widerspruch: false };
 }
 

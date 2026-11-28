@@ -35,6 +35,7 @@ GRUNDFLAECHE = {"massiv", "flaeche"}
 FUSS = 8  # Bodenstreifen einer Wand oder Mauer (Pixel)
 FUSS_SCHMAL = 4  # Fuß einer Säule, eines Geländers, eines Kübels
 SONSTIGES_HOECHSTENS = 16  # sonstiges sperrt die untere Hälfte, höchstens eine Kachel
+KOERPER = 3 * ZP  # Breite des Heldenkörpers (engstelle.HELD Zellen, 12 Pixel)
 HOHE_WAND = 2 * K  # eine Wand ab zwei Kacheln Höhe ist Fassade eines Körpers
 RUECKEN = K  # hinter dem First: eine Kachel, in der der Held verdeckt steht
 SCHWELLE = ZP  # die Tür ist ab einer Zelle über ihrer Unterkante Zugang

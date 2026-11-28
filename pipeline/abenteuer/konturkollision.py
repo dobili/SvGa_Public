@@ -44,7 +44,7 @@ from pipeline.abenteuer.feinmasken import (
 )
 from pipeline.abenteuer.kollisionfein import ZP, K, Z
 from pipeline.abenteuer.konturkollision_arten import artbefund, automatisch
-from pipeline.abenteuer.konturkollision_sitz import sitzflaeche
+from pipeline.abenteuer.konturkollision_sitz import ganze_flaeche, sitzflaeche, von_hinten
 from pipeline.abenteuer.moebelliste import ORDNER, lade_moebel
 
 Zelle = tuple[int, int]
@@ -198,8 +198,8 @@ def sitzbefund(name: str, angabe: dict, alpha: bytes) -> set[Zelle] | None:
     """Neue Sperre für ein Sitzmöbel, wenn die Sitzfläche bisher nicht ganz sperrt; sonst None."""
     if angabe.get("art") not in SITZ_ARTEN or not angabe.get("kollision") or FELD_HAND in angabe:
         return None
-    flach = angabe.get("art") == "bank" and not any(t in name.lower() for t in ("hinten", "ruecken"))
-    neu = sitzflaeche(alpha, angabe["breite"], angabe["hoehe"], flach)
+    b, h, art = angabe["breite"], angabe["hoehe"], angabe["art"]  # von hinten: Autor 28.11.2026
+    neu = ganze_flaeche(alpha, b, h, art) if von_hinten(name) else sitzflaeche(alpha, b, h, art == "bank")
     alt = sperrzellen_des_katalogs(angabe)
     spalten, reihen = max(1, angabe["breite"] // K) * Z, max(1, angabe["hoehe"] // K) * Z
     if any(x >= spalten or y >= reihen for x, y in neu):
@@ -244,9 +244,10 @@ def vorschlag(name: str, angabe: dict, alpha: bytes | None = None) -> Kontur:
 
     sitz = sitzbefund(name, angabe, alpha) if alpha is not None else None
     if sitz:
+        lehne = "Lehne und Sitz bis zum Fuß" if von_hinten(name) else "Lehne frei"
         kontur.sperre, kontur.neue_sperre = sitz, True
-        kontur.sortierlinie = mittellinie(sitz)
-        kontur.befunde.append(f"Sitzfläche: {len(sitz - sperre)} Zellen mehr, Lehne frei")
+        kontur.sortierlinie, kontur.grund = mittellinie(sitz), HAND_GRUND.replace("Lehne frei", lehne)
+        kontur.befunde.append(f"Sitzfläche: {len(sitz - sperre)} Zellen mehr, {lehne}")
         return kontur
     art = artbefund(name, angabe, alpha, sperre) if alpha is not None and automatisch(angabe) else None
     if art:
@@ -261,7 +262,7 @@ def vorschlag(name: str, angabe: dict, alpha: bytes | None = None) -> Kontur:
             kontur.befunde.append("Boden: wird betreten, liegt aber über dem Helden")
         return kontur
     if angabe.get("art") in GEBAEUDE or angabe.get("tuer"):
-        if hat_begehbare_reihen(angabe):
+        if hat_begehbare_reihen(angabe) and "Bauteile" not in angabe.get(FELD_HAND, ""):  # 10.95
             kontur.befunde.append("von Hand: begehbare Reihen im Gebäudebild (Vortreppe, Veranda)")
         return kontur
     if "sortierlinie" in angabe:

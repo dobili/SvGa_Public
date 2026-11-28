@@ -10896,8 +10896,13 @@
       },
       {
         "typ": "veranda",
-        "rahmen": [0, 164, 128, 208],
-        "hinweis": "Verandaboden; Eingang links offen (x 16 bis 60)"
+        "rahmen": [0, 164, 128, 204],
+        "hinweis": "Verandaboden; vorn offen zwischen den Geländern (x 16 bis 64), dort die Schwelle"
+      },
+      {
+        "typ": "schwelle",
+        "rahmen": [16, 204, 64, 208],
+        "hinweis": "Vorderkante der Veranda in der Lücke des Geländers: Eingang (Probe 28.11.2026)"
       },
       {
         "typ": "saeule",
@@ -10916,8 +10921,8 @@
       },
       {
         "typ": "gelaender",
-        "rahmen": [60, 182, 122, 206],
-        "hinweis": "Geländer rechts"
+        "rahmen": [64, 182, 128, 206],
+        "hinweis": "Geländer rechts mit Eckpfosten"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026",
@@ -10977,8 +10982,13 @@
       },
       {
         "typ": "veranda",
-        "rahmen": [0, 164, 128, 208],
-        "hinweis": "Verandaboden; Eingang links offen (x 16 bis 60)"
+        "rahmen": [0, 164, 128, 204],
+        "hinweis": "Verandaboden; vorn offen zwischen den Geländern (x 16 bis 64), dort die Schwelle"
+      },
+      {
+        "typ": "schwelle",
+        "rahmen": [16, 204, 64, 208],
+        "hinweis": "Vorderkante der Veranda in der Lücke des Geländers: Eingang (Probe 28.11.2026)"
       },
       {
         "typ": "saeule",
@@ -10997,8 +11007,8 @@
       },
       {
         "typ": "gelaender",
-        "rahmen": [60, 182, 122, 206],
-        "hinweis": "Geländer rechts"
+        "rahmen": [64, 182, 128, 206],
+        "hinweis": "Geländer rechts mit Eckpfosten"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026",
@@ -11058,8 +11068,13 @@
       },
       {
         "typ": "veranda",
-        "rahmen": [0, 164, 128, 208],
-        "hinweis": "Verandaboden; Eingang links offen (x 16 bis 60)"
+        "rahmen": [0, 164, 128, 204],
+        "hinweis": "Verandaboden; vorn offen zwischen den Geländern (x 16 bis 64), dort die Schwelle"
+      },
+      {
+        "typ": "schwelle",
+        "rahmen": [16, 204, 64, 208],
+        "hinweis": "Vorderkante der Veranda in der Lücke des Geländers: Eingang (Probe 28.11.2026)"
       },
       {
         "typ": "saeule",
@@ -11078,8 +11093,8 @@
       },
       {
         "typ": "gelaender",
-        "rahmen": [60, 182, 122, 206],
-        "hinweis": "Geländer rechts"
+        "rahmen": [64, 182, 128, 206],
+        "hinweis": "Geländer rechts mit Eckpfosten"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026",
@@ -11139,8 +11154,13 @@
       },
       {
         "typ": "veranda",
-        "rahmen": [0, 164, 128, 208],
-        "hinweis": "Verandaboden; Eingang links offen (x 16 bis 60)"
+        "rahmen": [0, 164, 128, 204],
+        "hinweis": "Verandaboden; vorn offen zwischen den Geländern (x 16 bis 64), dort die Schwelle"
+      },
+      {
+        "typ": "schwelle",
+        "rahmen": [16, 204, 64, 208],
+        "hinweis": "Vorderkante der Veranda in der Lücke des Geländers: Eingang (Probe 28.11.2026)"
       },
       {
         "typ": "saeule",
@@ -11159,8 +11179,8 @@
       },
       {
         "typ": "gelaender",
-        "rahmen": [60, 182, 122, 206],
-        "hinweis": "Geländer rechts"
+        "rahmen": [64, 182, 128, 206],
+        "hinweis": "Geländer rechts mit Eckpfosten"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026",
@@ -11439,8 +11459,13 @@
       },
       {
         "typ": "veranda",
-        "rahmen": [0, 164, 128, 208],
-        "hinweis": "Verandaboden; Eingang links offen (x 16 bis 60)"
+        "rahmen": [0, 164, 128, 204],
+        "hinweis": "Verandaboden; vorn offen zwischen den Geländern (x 16 bis 64), dort die Schwelle"
+      },
+      {
+        "typ": "schwelle",
+        "rahmen": [16, 204, 64, 208],
+        "hinweis": "Vorderkante der Veranda in der Lücke des Geländers: Eingang (Probe 28.11.2026)"
       },
       {
         "typ": "saeule",
@@ -11459,8 +11484,8 @@
       },
       {
         "typ": "gelaender",
-        "rahmen": [60, 182, 122, 206],
-        "hinweis": "Geländer rechts"
+        "rahmen": [64, 182, 128, 206],
+        "hinweis": "Geländer rechts mit Eckpfosten"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026",
@@ -13501,7 +13526,7 @@
       },
       {
         "typ": "sockel",
-        "rahmen": [6, 48, 76, 56],
+        "rahmen": [6, 48, 74, 56],
         "hinweis": "Sockel mit Gras"
       },
       {
@@ -15827,8 +15852,13 @@
       },
       {
         "typ": "veranda",
-        "rahmen": [0, 164, 128, 208],
-        "hinweis": "Verandaboden; Eingang links offen (x 16 bis 60)"
+        "rahmen": [0, 164, 128, 204],
+        "hinweis": "Verandaboden; vorn offen zwischen den Geländern (x 16 bis 64), dort die Schwelle"
+      },
+      {
+        "typ": "schwelle",
+        "rahmen": [16, 204, 64, 208],
+        "hinweis": "Vorderkante der Veranda in der Lücke des Geländers: Eingang (Probe 28.11.2026)"
       },
       {
         "typ": "saeule",
@@ -15847,8 +15877,8 @@
       },
       {
         "typ": "gelaender",
-        "rahmen": [60, 182, 122, 206],
-        "hinweis": "Geländer rechts"
+        "rahmen": [64, 182, 128, 206],
+        "hinweis": "Geländer rechts mit Eckpfosten"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026",
@@ -15908,8 +15938,13 @@
       },
       {
         "typ": "veranda",
-        "rahmen": [0, 164, 128, 208],
-        "hinweis": "Verandaboden; Eingang links offen (x 16 bis 60)"
+        "rahmen": [0, 164, 128, 204],
+        "hinweis": "Verandaboden; vorn offen zwischen den Geländern (x 16 bis 64), dort die Schwelle"
+      },
+      {
+        "typ": "schwelle",
+        "rahmen": [16, 204, 64, 208],
+        "hinweis": "Vorderkante der Veranda in der Lücke des Geländers: Eingang (Probe 28.11.2026)"
       },
       {
         "typ": "saeule",
@@ -15928,8 +15963,8 @@
       },
       {
         "typ": "gelaender",
-        "rahmen": [60, 182, 122, 206],
-        "hinweis": "Geländer rechts"
+        "rahmen": [64, 182, 128, 206],
+        "hinweis": "Geländer rechts mit Eckpfosten"
       }
     ],
     "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
@@ -15988,8 +16023,13 @@
       },
       {
         "typ": "veranda",
-        "rahmen": [0, 164, 128, 208],
-        "hinweis": "Verandaboden; Eingang links offen (x 16 bis 60)"
+        "rahmen": [0, 164, 128, 204],
+        "hinweis": "Verandaboden; vorn offen zwischen den Geländern (x 16 bis 64), dort die Schwelle"
+      },
+      {
+        "typ": "schwelle",
+        "rahmen": [16, 204, 64, 208],
+        "hinweis": "Vorderkante der Veranda in der Lücke des Geländers: Eingang (Probe 28.11.2026)"
       },
       {
         "typ": "saeule",
@@ -16008,8 +16048,8 @@
       },
       {
         "typ": "gelaender",
-        "rahmen": [60, 182, 122, 206],
-        "hinweis": "Geländer rechts"
+        "rahmen": [64, 182, 128, 206],
+        "hinweis": "Geländer rechts mit Eckpfosten"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026",
@@ -16122,8 +16162,13 @@
       },
       {
         "typ": "veranda",
-        "rahmen": [0, 164, 128, 208],
-        "hinweis": "Verandaboden; Eingang links offen (x 16 bis 60)"
+        "rahmen": [0, 164, 128, 204],
+        "hinweis": "Verandaboden; vorn offen zwischen den Geländern (x 16 bis 64), dort die Schwelle"
+      },
+      {
+        "typ": "schwelle",
+        "rahmen": [16, 204, 64, 208],
+        "hinweis": "Vorderkante der Veranda in der Lücke des Geländers: Eingang (Probe 28.11.2026)"
       },
       {
         "typ": "saeule",
@@ -16142,8 +16187,8 @@
       },
       {
         "typ": "gelaender",
-        "rahmen": [60, 182, 122, 206],
-        "hinweis": "Geländer rechts"
+        "rahmen": [64, 182, 128, 206],
+        "hinweis": "Geländer rechts mit Eckpfosten"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026",
@@ -20449,8 +20494,8 @@
       },
       {
         "typ": "gelaender",
-        "rahmen": [24, 104, 28, 168],
-        "hinweis": "Geländer zwischen Treppe und Terrasse (oben offen: Treppenabsatz)"
+        "rahmen": [24, 112, 28, 168],
+        "hinweis": "Geländer zwischen Treppe und Terrasse, beginnt bei 112: darüber der Absatz der Treppe, offen zur Terrasse"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
@@ -24002,9 +24047,9 @@
         "hinweis": "Stalltür mit Kreuz"
       },
       {
-        "typ": "absatz",
+        "typ": "schwelle",
         "rahmen": [0, 62, 64, 80],
-        "hinweis": "Bretterboden vor dem Stall, ebenerdig"
+        "hinweis": "Bretterboden vor dem Stall, ebenerdig, von vorn und von den Seiten begehbar (keine Kante im Bild)"
       }
     ],
     "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"

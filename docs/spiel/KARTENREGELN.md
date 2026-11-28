@@ -1542,8 +1542,10 @@ Dachboden liegt unter dem Helden, wenn er sie betritt. Erweitert 10.88, ersetzt 
   und Stände mit Dach, Schalter mit Rückwand und Einträge mit grober `maske` samt Grund bleiben.
   Betten sperren die Liegefläche, das Kopfteil verdeckt. Zäune und Geländer, die längs laufen
   (höchstens eine halbe Kachel breit, keine Pfosten oder Poller), sperren die ganze Linie. Bänke
-  ohne Lehne (bis 18 Pixel sichtbar) und Bänke längs sperren die ganze Sitzfläche; Stühle von
-  hinten nicht (die Lehne steht vorn). Masten, Ständer, Stative, das Karussell: nur der Fuß sperrt
+  ohne Lehne (bis 18 Pixel sichtbar) und Bänke längs sperren die ganze Sitzfläche. Sitzmöbel von
+  hinten (Name mit „Hinten“ oder „Ruecken“, Befund des Autors 28.11.2026) sperren Lehne und Sitz bis
+  zum Fuß, ohne die oberste Pixelreihe (`konturkollision_sitz.ganze_flaeche`); Stühle und Hocker
+  erst ab ihrer zweiten Kachelreihe, dort steht der Tisch. Masten, Ständer, Stative, das Karussell: nur der Fuß sperrt
   (von Hand). Steht in einer Szene ein Stuhl oder Hocker in der obersten Kachelreihe eines Tisches,
   behält diese Stelle die alte Maske (`maske_fein` am Objekt), der Stuhl sperrt dort ohnehin.
 
@@ -1557,11 +1559,37 @@ Dachboden liegt unter dem Helden, wenn er sie betritt. Erweitert 10.88, ersetzt 
   die Zeichentiefe des Helden (`heldtiefe.ts`) sieht jedes Teil als eigenes Möbel mit den
   Sperrzellen darin. Die Sperre bleibt `maske_fein` des ganzen Bildes. Mit Form aus dem Karteneditor
   (Drehung, Spiegeln, Maßstab, Zuschnitt) oder eigener Tiefe bleibt das Bild ganz. Beispiel: Villa
-  in Port Delacroix (`pd7Villa2`), Linie 206 am Geländer, Teil Haus über der Veranda
-  `[16, 0, 104, 182]` mit Linie 170 an der Wand. Daneben liest die App `boden_bereiche`
+  in Port Delacroix (`pd7Villa2`, seit der Probe aus den Bauteilen): Linie 170 an der Hauswand,
+  Teile Geländer mit Linie 206 und Pfosten mit 184. Daneben liest die App `boden_bereiche`
   (bauteilregeln.py): Rechtecke im Bild, steht der Fuß des Helden darin, wird er über dem ganzen
   Bild gezeichnet (`heldtiefe.ts`, `teilbereiche.ts bodenbereiche`); einfacher, aber ohne Geländer
   vor dem Helden. Teilbereiche, wo der Held vor einem Teil und hinter einem anderen steht.
+- **Probe der Ableitung (28.11.2026, vor dem Ausrollen):** (1) Freistehende sperrende Teile vor
+  oder hinter der Linie des Bildes (Geländer und Mauer an der Vorderkante einer Veranda oder eines
+  Absatzes, Pfosten, Säulen, Kübel, Zaun vor dem Haus) bekommen einen Teilbereich mit ihrem Fuß als
+  Linie (`bauteiltiefe.vorbauten`); nicht Teile im Körper, nicht Geländer, Zäune, Mauern, die in die
+  Tiefe laufen, nicht Teile mit dem Fuß auf der Linie. (2) Stützen eines Überdachs, deren Fuß auf
+  der Linie des Bildes steht (höchstens eine Zelle daneben), bleiben im Rest des Bildes (Wasserturm:
+  Bein und Leiter sonst zwei Teile derselben Tiefe). (3) Heldtiefe (App und Pipeline): steht der Held
+  hinter einem Teil und neben einem anderen mit genau derselben Tiefe, liegt er knapp darunter statt
+  im Widerspruch (Restteile neben Teilbereichen); die Widersprüche aller Karten fielen damit von
+  2797 auf 1434 (Obergrenzen in heldtiefe.obergrenzen.json).
+  (4) Eine Treppe, zwischen deren Wangen kein Held (12 Pixel) passt (Leiter
+  am Pfahlhaus, Stufen am Wohnwagen), hat keine Wangen. (5) Jede Veranda und jeder Absatz braucht
+  einen sichtbaren Zugang (`bauteilpruefung.podeste_ohne_zugang`, Verdacht „ohne Zugang“): fehlt er
+  in der Liste, wird er ergänzt (Villa: Schwelle in der Lücke des Geländers); fehlt er im Bild,
+  steht der Eintrag mit Grund in `OHNE_ZUGANG` (Befund für die Bildwahl). (6) `--schreiben` setzt
+  oder löscht alle abgeleiteten Felder (`maske_fein`, Grund, grobe `maske` passend zur feinen, mehr
+  als ein Viertel einer Kachel; `sortierlinie`, `ebene`, `boden_bereiche`, `teilbereiche`;
+  `frei_unten` bleibt für die Kartenregeln), entfernt die alte Handangabe aus `kontur_hand.json` und
+  setzt an jedem skalierten Szeneneintrag des Bildes die feine Maske aus den Bauteilen
+  (`maske_fein` am Eintrag; mit `massstab` gilt die feine Katalogmaske sonst nicht: hellblaues
+  Holzhaus in Maple Falls, Befund des Autors 28.11.2026).
+- **Container in Draufsicht** (Befund des Autors 28.11.2026, Foto: der Held lief über den
+  Müllcontainer in Maple Falls): Müll- und Frachtcontainer zeigen den Deckel von oben, er ist Tiefe;
+  die ganze Grundfläche vom Fuß bis zur Oberkante des Deckels sperrt (von Hand in
+  `kontur_hand.json`), Linie in der Mitte. Kisten- und Kartonstapel zeigen dagegen Höhe (oben frei:
+  dahinter verdeckt).
 - **Bauteile** (`katalog_korrekturen/bauteile.json`, Vorgabe des Autors 28.11.2026: „Nur mit diesem
   Wissen lässt sich sinnvoll über die Kollision entscheiden“): je Bild aus mehreren Objekten die
   Bauteile mit Typ (dach, wand, sockel, fenster, tuer, treppe, absatz, veranda, gelaender, saeule,

@@ -199,7 +199,8 @@ def im_boden(m: Tiefenmoebel, x: float, y: float) -> bool:
 def heldtiefe(x: float, y: float, bild: Rechteck, moebel: Iterable[Tiefenmoebel]) -> tuple[float, bool]:
     """(Tiefe, Widerspruch) des Helden wie ``heldtiefe`` in heldtiefe.ts: Fuß im Bodenbereich hebt
     über das Möbel; sonst nur Möbel über dem Fuß, die sein Bild schneiden: dahinter → darunter,
-    davor oder daneben → knapp darüber; widersprechen sich beide, bleibt der Fußpunkt."""
+    davor oder daneben → knapp darüber; gleiche Tiefe hinter und neben → knapp darunter (Probe der
+    Bauteil-Ableitung, 28.11.2026); widersprechen sich beide, bleibt der Fußpunkt."""
     ueber, unter = float("-inf"), float("inf")
     for m in moebel:
         if im_boden(m, x, y):
@@ -213,7 +214,9 @@ def heldtiefe(x: float, y: float, bild: Rechteck, moebel: Iterable[Tiefenmoebel]
             ueber = max(ueber, m.tiefe)
     if ueber == float("-inf"):
         return y, False
-    if ueber >= unter:
+    if ueber == unter:  # gleiche Tiefe vor und hinter (Teile eines Bildes): knapp darunter, wie heldtiefe.ts
+        return unter - KNAPP, False
+    if ueber > unter:
         return y, True
     return min(ueber + KNAPP, (ueber + unter) / 2), False
 

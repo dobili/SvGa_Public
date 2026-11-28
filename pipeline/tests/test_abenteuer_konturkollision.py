@@ -197,11 +197,12 @@ def test_handangabe_mit_sortierlinie_und_teilbereichen():
 
 def test_gebaeude_akt_1_bis_2_ohne_offenen_befund():
     """Phase 2B (28.11.2026): Die Gebäude von Cedar Creek bis Port Delacroix stehen im Katalog wie in
-    kontur_hand.json; die Villa in Port Delacroix hat ihre Teilbereiche."""
+    kontur_hand.json oder kommen aus den Bauteilen; die Villa in Port Delacroix hat ihre Teilbereiche."""
     moebel = lade_moebel()
     orte = ["cedarCreek", "riverton", "ironwood", "portDelacroix", "lockport", "steinbruch"]
     orte += ["sternwarte", "goldmine", "wegMapleCedar", "wegCedarRiverton", "wegRivertonIronwood"]
     konturen = vorschlaege(moebel_der_orte(orte), moebel)
     offen = {n: k.befunde for n, k in konturen.items() if any(b.startswith("von Hand") for b in k.befunde)}
     assert offen == {}
-    assert moebel["pd7Villa2"]["teilbereiche"][0]["sortierlinie"] == 170
+    villa = moebel["pd7Villa2"]  # seit 28.11.2026 aus den Bauteilen: Haus 170, Geländer vorn 206
+    assert villa["sortierlinie"] == 170 and {b["sortierlinie"] for b in villa["teilbereiche"]} >= {206}

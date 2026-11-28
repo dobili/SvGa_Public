@@ -601,16 +601,18 @@
       "blick": "unten",
       "zustand": "alt",
       "stil": "modern",
+      "sortierlinie": 20,
       "maske_fein": [
         "........",
         "........",
-        "........",
-        "........",
-        "########",
-        "########",
-        "########",
-        ".######."
-      ]
+        "#######.",
+        "#######.",
+        "#######.",
+        "#######.",
+        "#######.",
+        "#######."
+      ],
+      "maske_fein_von_hand": "Kontur von Hand (Befund des Autors 28.11.2026, Foto: der Held lief über den Container): grüner Müllcontainer in Draufsicht von vorn-oben, der Deckel oben ist Tiefe, keine Höhe; die ganze Grundfläche vom Fuß bis zur Oberkante des Deckels sperrt (ohne die oberste Pixelreihe), Linie in der Mitte: dahinter verdeckt, davor darüber"
     },
     "wds6Wasserturm": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Water_Tower_1.png",

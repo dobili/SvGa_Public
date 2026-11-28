@@ -96,11 +96,13 @@ describe("Bodenbereiche (boden_bereiche aus bauteilregeln.py)", () => {
 describe("Teilbereiche: Villa mit Veranda (pd7Villa2)", () => {
   const villa = moebel("pd7Villa2", 160, 320);
   const teile = bildteile(villa, KACHEL);
-  it("deckt das Bild genau ab: Haus mit Linie 170, Rest mit Linie 206", () => {
+  it("deckt das Bild genau ab: Geländer mit Linie 206, Pfosten 184, Haus (Rest) 170", () => {
+    // Bauteil-Ableitung (bauteiltiefe.vorbauten, 28.11.2026): Geländer und Pfosten vor der Hauswand
+    // bekommen ihren Fuß als Linie, der Rest des Bildes die Linie am Fuß der Hauswand.
     const flaeche = teile.reduce((s, t) => s + t.ausschnitt.breite * t.ausschnitt.hoehe, 0);
     expect(flaeche).toBe(villa.angabe.breite * villa.angabe.hoehe);
-    expect(teile[0]?.tiefe).toBe(320 + 170);
-    expect(teile.slice(1).every((t) => t.tiefe === 320 + 206)).toBe(true);
+    const tiefen = new Set(teile.map((t) => t.tiefe - 320));
+    expect([...tiefen].sort((a, b) => a - b)).toEqual([170, 184, 206]);
   });
   it("lässt den Helden auf die Veranda und zeichnet ihn vor der Wand, hinter dem Geländer", () => {
     const x = 160 + 80;
@@ -110,10 +112,11 @@ describe("Teilbereiche: Villa mit Veranda (pd7Villa2)", () => {
     expect(tiefe).toBeGreaterThan(320 + 170);
     expect(tiefe).toBeLessThan(320 + 206);
   });
-  it("sperrt Geländer und Pfosten, der Eingang links ist offen", () => {
-    expect(stoesst(villa, 160 + 80, 320 + 194)).toBe(true);
-    expect(stoesst(villa, 160 + 8, 320 + 190)).toBe(true);
+  it("sperrt Geländer und Pfosten, der Eingang vorn links ist offen", () => {
+    expect(stoesst(villa, 160 + 80, 320 + 204)).toBe(true); // Fuß des Geländers rechts
+    expect(stoesst(villa, 160 + 8, 320 + 190)).toBe(true); // Geländer und Mauer links
     expect(stoesst(villa, 160 + 36, 320 + 194)).toBe(false);
+    expect(stoesst(villa, 160 + 36, 320 + 210)).toBe(false); // über die Schwelle hinaus
   });
 });
 

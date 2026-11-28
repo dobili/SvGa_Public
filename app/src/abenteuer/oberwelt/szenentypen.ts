@@ -56,6 +56,8 @@ export interface Szenendaten {
   readonly figurenbilder?: Readonly<Record<string, string>>;
   /** Begleiter, die dem Helden folgen (regeln/gefolge.ts); ihr Bogen steht in figurenbilder. */
   readonly begleiter?: readonly string[];
+  /** Feld je Begleiter, auf dem er bis eben an seinem Platz stand (gefolgedaten.ts). */
+  readonly begleiterStart?: Readonly<Record<string, { readonly x: number; readonly y: number }>>;
   /** Figuren mit geist: true (geistfigur.ts, regeln/geist.ts), nach Objektname. */
   /** Weitere Standbilder je Figur der Karte (Objektname → Index, figurzustand.ts, Editor 1.9). */
   readonly figurstandbilder?: Readonly<Record<string, Standbildindex>>;

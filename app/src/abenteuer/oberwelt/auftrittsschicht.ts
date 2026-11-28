@@ -30,10 +30,14 @@ import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
 import { LIEGT } from "./sitzrichtung";
 import { SITZT } from "./zuwendungsschicht";
 
-/** Was die Szene für die Auftritte bekommt: der Plan und der Übergang je Figur (orte.json `von`). */
+/**
+ * Was die Szene für die Auftritte bekommt: der Plan, der Übergang je Figur (orte.json `von`) und
+ * das Wartefeld der Figuren mit Vorbeilauf (`auftritt.vorbei.von`, regeln/vorbeilauf.ts).
+ */
 export interface Szenenauftritt {
   readonly plan: Auftrittsplan;
   readonly von: Readonly<Record<string, string>>;
+  readonly start?: Readonly<Record<string, Auftrittsfeld>>;
 }
 
 /** So lange (ms) steht die Karte still, bevor die erste Figur hereinkommt: erst sehen, dann gehen. */
@@ -105,7 +109,7 @@ export class Auftrittsschicht {
   private warte(name: string): void {
     const figur = figurNamens(this.z, name);
     const ziel = platz(this.z, name);
-    const feld = ziel ? this.eingang(name, ziel) : null;
+    const feld = this.auftritt?.start?.[name] ?? (ziel ? this.eingang(name, ziel) : null);
     if (figur && feld) lasseWarten(this.z, figur, feld);
   }
 

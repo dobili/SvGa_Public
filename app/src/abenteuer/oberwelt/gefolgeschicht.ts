@@ -61,13 +61,15 @@ function stelleNeben(
   blick: Blick,
   name: string,
   besetzt: Set<string>,
+  start?: Kachelfeld,
 ): Glied | null {
   const schluessel = `figur:${name}`;
   // Ohne eigenen Bogen (Paket ohne gekaufte Grafik): die Platzhalterfigur, wie bei Ambrose.
   const eigen = z.szene.textures.exists(schluessel);
   const held = feldVon(z.held, z.kachel);
-  const feld =
-    begleiterfeld(held, blick, (x, y) => z.frei(x, y) && !besetzt.has(`${x},${y}`)) ?? held;
+  const frei = (x: number, y: number) => z.frei(x, y) && !besetzt.has(`${x},${y}`);
+  // Stand er bis eben an seinem Platz auf dieser Karte, geht er von dort los (nie zwei zugleich).
+  const feld = start && frei(start.x, start.y) ? start : (begleiterfeld(held, blick, frei) ?? held);
   besetzt.add(`${feld.x},${feld.y}`);
   const sprite = z.szene.add.sprite(
     (feld.x + 0.5) * z.kachel,
@@ -79,6 +81,20 @@ function stelleNeben(
   sprite.setOrigin(MITTE, eigen ? fussUrsprungY(sprite, z.kachel) : MITTE);
   if (eigen) erzeugeLaufanimationen(z.szene, schluessel);
   return { name, sprite, eigen, blick, richtung: null };
+}
+
+/** Namen der sichtbaren Figuren der Karte (Sprites mit Namen, ohne Gefolge und Held). */
+function sichtbareFiguren(z: Gefolgezugang): string[] {
+  return z.szene.children.list.flatMap((kind) =>
+    kind instanceof Phaser.GameObjects.Sprite &&
+    kind !== z.held &&
+    kind.name &&
+    !kind.name.startsWith("gefolge:") &&
+    kind.visible &&
+    kind.alpha > 0
+      ? [kind.name]
+      : [],
+  );
 }
 
 /** Bewegt ein Glied in diesem Bild auf sein Ziel zu; Ausgabe: ob es geht. */
@@ -124,20 +140,26 @@ function zeige(g: Glied, geht: boolean): void {
 
 /**
  * Stellt die Begleiter neben den Helden und lässt sie ihm in jedem Bild der Szene folgen.
- * Eingaben: Zugang der Szene (null vor create: nichts), Blick des Helden, Kurznamen der Begleiter
- * (ihr Bogen ist als „figur:<name>“ geladen).
+ * Eingaben: Zugang der Szene (null vor create: nichts), Blick des Helden, aus den Szenendaten die
+ * Kurznamen der Begleiter (ihr Bogen ist als „figur:<name>“ geladen) und ihre Startfelder.
  * Sonderfälle: Ohne Begleiter oder ohne geladenen Bogen geschieht nichts; der erste Begleiter geht
  * FOLGEABSTAND Felder hinter dem Helden, jeder weitere ein Feld mehr.
  * Beispiel: begleiter „juno“ auf der Landstraße → Juno erscheint neben dem Helden und folgt ihm.
+ * `start` (gefolgedaten.ts, begleiterStart): Wer bis eben an seinem Platz stand, beginnt dort.
  */
 export function richteGefolgeEin(
   z: Gefolgezugang | null,
   blick: () => Blick,
-  namen: readonly string[],
+  daten: {
+    readonly begleiter?: readonly string[];
+    readonly begleiterStart?: Readonly<Record<string, Kachelfeld>>;
+  },
 ): void {
+  const namen = daten.begleiter ?? [];
+  const start = daten.begleiterStart ?? {};
   if (!z) return;
   const besetzt = new Set<string>();
-  const glieder = namen.flatMap((n) => stelleNeben(z, blick(), n, besetzt) ?? []);
+  const glieder = namen.flatMap((n) => stelleNeben(z, blick(), n, besetzt, start[n]) ?? []);
   if (!glieder.length) return;
   const spur = new Spur(
     feldVon(z.held, z.kachel),
@@ -152,5 +174,7 @@ export function richteGefolgeEin(
       return `${g.name}@${f.x},${f.y}`;
     });
     z.szene.game.canvas?.setAttribute("data-gefolge", lage.join(";"));
+    // Für die Oberflächentests (Juno doppelt, 28.11.2026): wer sonst sichtbar auf der Karte steht.
+    z.szene.game.canvas?.setAttribute("data-figuren-sichtbar", sichtbareFiguren(z).join(","));
   });
 }

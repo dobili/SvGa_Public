@@ -5,6 +5,14 @@ GEPRUEFT: Die Stelle passt, mit Grund. Bericht: docs/spiel/auftraege/auftritt_26
 """
 
 GEPRUEFT: dict[str, str] = {
+    "beamt:victor:ironwood-aussen.kauf@ironwood.aussen": (
+        "Zeitsprung: „Es dauert neun Tage.“ Die Zeile davor stellt auch den Helden um (#stelle:held), "
+        "die Szene beginnt neu vor der Kantine; ein Schnitt, kein Wegspringen vor den Augen des Spielers"
+    ),
+    "beamt:grahamHale:ironwood-aussen.kauf@ironwood.aussen": (
+        "Zeitsprung: „Es dauert neun Tage.“ Die Zeile davor stellt auch den Helden um (#stelle:held), "
+        "die Szene beginnt neu vor der Kantine; ein Schnitt, kein Wegspringen vor den Augen des Spielers"
+    ),
     "kommt_wieder:victor:capital-arena-halle.finale_lauf@capitalArena.halle": (
         "{rivale} rennt nach dem Finale zum Vater hinaus und blendet am Ausgang aus (auftrittsbild.ts); "
         "wer später in die Halle zurückkehrt, trifft {rivale} wieder dort an (victor: „Revanche? "

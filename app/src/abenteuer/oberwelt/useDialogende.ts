@@ -233,7 +233,16 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
     const neu = mitGemerktemDialog(gelesen, geoeffnet.current, folgeStartet);
     k.schreibe(neu);
     const reise = nimm(m.reise, null);
-    if (reise) k.wechsleKarte(reise.karte, reise.ausloeser);
+    const u = nimm(uebergang, null);
+    // `wenn` ist eine Bedingung (regeln/bedingung.ts); Besitz zählt mit (hatLaterne,
+    // hatGummistiefel: Sperren S4, S8, S9, S11, S14).
+    const bedingungen = { ...neu.dialogvariablen, ...variablenAusBesitz(neu) };
+    const weiter = u && (!u.wenn || erfuellt(u.wenn, bedingungen)) ? u.ziel : null;
+    // Folgt der Kartenwechsel am Übergang, baut sich die alte Karte nicht erst neu auf (sonst ging
+    // Juno am Ortsschild zum Ausgang, während sie schon als Begleiterin dastand, 28.11.2026).
+    // Wie bisher gewinnt der Übergang, wenn beide da sind (er wechselte zuletzt).
+    const wechsel = weiter ?? reise;
+    if (wechsel) k.wechsleKarte(wechsel.karte, wechsel.ausloeser);
     // Neuer Begleiter (regeln/gefolge.ts) oder eine Figur, deren Bedingung umschlug: Die Karte
     // stellt sich neu auf (wer zur Tür ging, ist dann fort und versperrt sie nicht mehr).
     else if (
@@ -251,12 +260,6 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
     if (seite) setzeTagebuchseite(seite);
     const laden = nimm(m.laden, null);
     if (laden) setzeOffenerLaden(laden);
-    const u = nimm(uebergang, null);
-    // `wenn` ist eine Bedingung (regeln/bedingung.ts); Besitz zählt mit (hatLaterne,
-    // hatGummistiefel: Sperren S4, S8, S9, S11, S14).
-    const bedingungen = { ...neu.dialogvariablen, ...variablenAusBesitz(neu) };
-    if (u && (!u.wenn || erfuellt(u.wenn, bedingungen)))
-      k.wechsleKarte(u.ziel.karte, u.ziel.ausloeser);
     starteFolge(m, { vorfuehrung: setzeVorfuehrung, runden, partie });
   };
   return {

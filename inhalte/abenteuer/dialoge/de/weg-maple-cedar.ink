@@ -506,22 +506,27 @@ Der Stein mit dem eingeritzten Brett. Man fühlt die Linien eher, als man sie si
 - else: -> tessa_a
 }
 
+// Vorbeilauf (orte.json `auftritt.vorbei`, regeln/vorbeilauf.ts; Befund des Autors 28.11.2026):
+// Tessa wartet unsichtbar außerhalb des Bildes, bis der Held in die Nähe ihres Platzes kommt.
+// Dann beginnt dieses Gespräch von selbst, das erste `#gehe` holt sie herein, das letzte lässt sie
+// zum Kartenrand weiterlaufen (`>nebenbei`: Der Held kann schon wieder gehen). Danach steht sie
+// auf dieser Karte nicht mehr (Merker tessaLandstrasseGesehen, tessaFlussGesehen, tessaZedernGesehen).
 === tessa_a ===
-Eine Frau läuft vorbei, rot im Gesicht. Am Gatter bleibt sie stehen und keucht. #sprecher:erzaehler #stelle:tessa>62,13 #gehe:tessa>54,13>rennt
+Eine Frau kommt die Straße entlanggelaufen, rot im Gesicht. Neben dir bleibt sie stehen und keucht. #sprecher:erzaehler #gehe:tessa>held>rennt
 Noch – drei Kilometer! Halbe – Strecke! #sprecher:joggerin #stimmung:laechelt
-Und weg ist sie. #sprecher:erzaehler #gehe:tessa>46,13>rennt
+Und schon läuft sie weiter. #sprecher:erzaehler #gehe:tessa>zurueckPark>rennt>nebenbei
 -> END
 
 === tessa_b ===
-Die Joggerin kommt dir am Fluss entgegen, diesmal ohne Keuchen. #sprecher:erzaehler
+Die Joggerin kommt dir am Fluss entgegen, diesmal ohne Keuchen. #sprecher:erzaehler #gehe:tessaFluss>held>rennt
 Bis zum Steg! Ganz! #sprecher:joggerin #stimmung:froh
 Morgen weiter! #sprecher:joggerin #stimmung:froh
-Am Steg steht ihre Wasserflasche, wie ein Merkzeichen. #sprecher:erzaehler
+Sie läuft weiter. Am Steg steht ihre Wasserflasche, wie ein Merkzeichen. #sprecher:erzaehler #gehe:tessaFluss>zurueckLandstrasse>rennt>nebenbei
 -> END
 
 === tessa_c ===
-Unter den Zedern läuft dir jemand entgegen, gleichmäßig, ohne Hast. Die Joggerin. #sprecher:erzaehler
-Sie hebt nur die Hand und läuft weiter. Zum Reden braucht sie den Atem nicht mehr. #sprecher:erzaehler
+Unter den Zedern läuft dir jemand entgegen, gleichmäßig, ohne Hast. Die Joggerin. #sprecher:erzaehler #gehe:tessaZedern>held>rennt
+Sie hebt nur die Hand und läuft weiter. Zum Reden braucht sie den Atem nicht mehr. #sprecher:erzaehler #gehe:tessaZedern>zedernZurueckPark>rennt>nebenbei
 {not abschiedGesehen:
     Die ganze Strecke. Wer hätte das gedacht? #sprecher:ambrose #stimmung:laechelt
     Sie vermutlich nicht. #sprecher:ambrose #stimmung:laechelt

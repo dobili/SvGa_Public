@@ -272,6 +272,21 @@ function gilt(st, wenn, merker = null) {
   return merker.get(wenn);
 }
 
+/**
+ * Steht die Figur da, und beginnt ihr Gespräch? `wenn` muss gelten (regeln/figurbedingung.ts).
+ * Vorbeilauf (`auftritt.vorbei`, regeln/vorbeilauf.ts): Das Gespräch beginnt einmal, wenn der Held
+ * vorbeikommt, und die Hülle setzt dabei den Merker; ist er gesetzt, ist die Figur fort.
+ * Beispiel: Tessa auf der Landstraße, tessaLandstrasseGesehen fehlt → true (Merker jetzt gesetzt).
+ */
+function stehtZumGespraech(st, figur) {
+  if (!gilt(st, figur.wenn)) return false;
+  const merker = figur.auftritt?.vorbei?.merker;
+  if (!merker) return true;
+  if (st.vars[merker] === true) return false;
+  st.vars[merker] = true;
+  return true;
+}
+
 /** Variablen aus dem Besitz, beim Öffnen jedes Dialogs neu (regeln/dialogvariablen.ts). */
 function besitzvariablen(st) {
   // hierKarte: die Karte unter dem Helden, wie variablenAusBesitz in der App (Ward auf der Bank).
@@ -360,6 +375,7 @@ module.exports = {
   zufall,
   naechsteSaat,
   gilt,
+  stehtZumGespraech,
   MUENZEN_ERSTE_NADEL,
   ladeWelt,
   objekteJetzt,

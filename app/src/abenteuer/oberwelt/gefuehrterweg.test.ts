@@ -25,6 +25,12 @@ describe("Tags", () => {
     ]);
   });
 
+  it("lesen „nebenbei“: Der Dialog wartet nicht auf den Weg (Tessa, 28.11.2026)", () => {
+    expect(wegauftraege("tessa>zurueckPark>rennt>nebenbei")).toEqual([
+      { wer: "tessa", ziel: { name: "zurueckPark" }, rennt: true, nebenbei: true },
+    ]);
+  });
+
   it("übergehen kaputte Teile und lesen #stelle mit Haltung", () => {
     expect(wegauftraege("held;>ambrose;held>")).toEqual([]);
     expect(stellauftrag("held>13,8>liegt")).toEqual({

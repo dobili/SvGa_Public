@@ -131,7 +131,10 @@ export function useBuehne(k: Oberweltkern): Buehne {
     };
     if (begleiterErscheint(lage)) zeigeBegleiter(zugang, tags.sprecher, szene.position().richtung);
   };
-  /** Versetzen sofort, dann alle Wege der Zeile zugleich; der Dialog wartet auf den letzten. */
+  /**
+   * Versetzen sofort, dann alle Wege der Zeile zugleich; der Dialog wartet auf den letzten (nicht
+   * auf Wege mit `>nebenbei`, gefuehrterweg.ts).
+   */
   const gehe = (tags: Readonly<Record<string, string>>) => {
     const zugang = szeneAus(k.spiel)?.fuehrungszugang();
     const versetzen = stellauftrag(tags.stelle);
@@ -139,7 +142,9 @@ export function useBuehne(k: Oberweltkern): Buehne {
     const wege = wegauftraege(tags.gehe);
     if (!zugang || wege.length === 0) return;
     setzeLaeuft(true);
-    const fertig = Promise.all(wege.map((w) => fuehre(zugang, w)));
+    const fertig = Promise.all(
+      wege.map((w) => (w.nebenbei ? void fuehre(zugang, w) : fuehre(zugang, w))),
+    );
     // Gleich sichern: Die Szene nennt mitten im Weg schon das Ziel als Position. Wer jetzt neu
     // lädt, steht danach dort (ein Neuladen sichert die Sitzung nicht zuverlässig, useWeltladen.ts).
     const aktuell = k.standRef.current;

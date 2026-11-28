@@ -22,6 +22,7 @@ import { liesBelebung, statistenbild, statistensatz } from "./belebung";
 import type { SprechblasenInhalt } from "./Sprechblase";
 import { ohneAbwesende } from "../regeln/abwesenheit";
 import { ohneFigurenNachBedingung } from "../regeln/figurbedingung";
+import { wennMitVorbei } from "../regeln/vorbeilauf";
 import {
   aufstellungsstunde,
   gehendeFiguren,
@@ -41,7 +42,7 @@ import { figurstandbilderFuer, ladeStandbildindex } from "./standbildindex";
 import { geisterDerKarte } from "../regeln/geist";
 import { kartenfassung } from "./kartenfassung";
 import { begleiterFuer } from "../regeln/gefolge";
-import { begleiterbilderFuer, ohneBegleiter } from "./gefolgedaten";
+import { begleitendeObjekte, begleiterbilderFuer, ohneBegleiter } from "./gefolgedaten";
 import { jahreszeitDer, type Jahreszeit } from "./jahreszeitfarben";
 import { ladeMoebel, type Moebel } from "./moebel";
 import { tierartVon } from "./tiere";
@@ -212,9 +213,9 @@ export async function ladeWelt(
     paketdateiAlsAdresse(fund.ort.art === "erinnerung" ? FIGURBILD : HELDBILD),
     paketdateiAlsAdresse(FIGURBILD),
   ]);
-  // Im Tiefpunkt steht Ambrose auf keiner Karte (regeln/abwesenheit.ts); Figuren mit `wenn`
-  // und Möbel stehen nur, wenn ihre Bedingung gilt (regeln/figurbedingung.ts).
-  const wennZu = (name: string) => figurZu(fund.ort, name)?.wenn;
+  // Im Tiefpunkt steht Ambrose auf keiner Karte (regeln/abwesenheit.ts); Figuren mit `wenn` und
+  // Möbel nur, wenn ihre Bedingung gilt (figurbedingung.ts), nach dem Vorbeilauf nicht (vorbeilauf.ts).
+  const wennZu = (name: string) => wennMitVorbei(figurZu(fund.ort, name));
   const gehend = gehendeFiguren(vorher, kartenkennung, wennZu, variablen);
   const ohneVerborgene = ohneFigurenNachBedingung(
     ohneAbwesende(geladen, variablen as Abenteuerstand["dialogvariablen"]),
@@ -244,7 +245,7 @@ export async function ladeWelt(
     ohneBegleiter(aufgestellt, fund.ort, begleiter),
     vorher,
     kartenkennung,
-    new Set(begleiter),
+    begleitendeObjekte(fund.ort, begleiter, vorher),
   );
   const karte = gesperrt.karte;
   const erinnerung = fund.ort.art === "erinnerung";

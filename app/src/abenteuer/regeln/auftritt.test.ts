@@ -105,6 +105,18 @@ describe("wartende und gehende Figuren", () => {
       wartend: ["mama"],
       gehend: ["hank"],
       von: { mama: "kantineAusgang" },
+      start: {},
+    });
+  });
+  it("weltauftritt: Wer vorbeiläuft (Tessa), wartet immer, und zwar auf seinem Feld `von`", () => {
+    const vorbei = { von: "66,12", radius: 5, merker: "tessaLandstrasseGesehen" };
+    const angabe = (name: string) => (name === "tessa" ? { vorbei } : undefined);
+    const lage = { gehend: [], variablen: { tessaLandstrasseGesehen: false } };
+    expect(weltauftritt(["tessa", "ada"], angabe, lage)).toEqual({
+      wartend: ["tessa"],
+      gehend: [],
+      von: {},
+      start: { tessa: { x: 66, y: 12 } },
     });
   });
 });

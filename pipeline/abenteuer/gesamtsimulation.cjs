@@ -46,6 +46,7 @@ const {
   RUHE_NAECHSTES_GEBIET,
   RUHE_ENDE,
   gilt,
+  stehtZumGespraech,
   neueVersuche,
   fertigErkundet,
 } = require("./gesamtsimulation-regeln.cjs");
@@ -169,7 +170,7 @@ function fasseAn(welt, st, ort, hier, o, a) {
     (f) => f.kennung === ort.kennung + "." + o.name,
   );
   // Figuren mit `wenn` stehen nur, wenn die Bedingung gilt (regeln/figurbedingung.ts).
-  if (figur && !gilt(st, figur.wenn)) return false;
+  if (figur && !stehtZumGespraech(st, figur)) return false;
   // Wer unsichtbar in der Tür wartet (`auftritt.wartet`, regeln/auftritt.ts), ist nicht ansprechbar.
   if (figur?.auftritt?.wartet && gilt(st, figur.auftritt.wartet)) return false;
   if (figur) {

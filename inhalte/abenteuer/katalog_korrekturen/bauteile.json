@@ -4061,17 +4061,17 @@
     "bauteile": [
       {
         "typ": "hoch",
-        "rahmen": [8, 6, 54, 64],
+        "rahmen": [8, 8, 48, 64],
         "hinweis": "Balkon mit Brüstung oben"
       },
       {
         "typ": "saeule",
-        "rahmen": [2, 8, 14, 156],
+        "rahmen": [3, 8, 14, 152],
         "hinweis": "Pfeiler links"
       },
       {
         "typ": "wand",
-        "rahmen": [12, 62, 54, 98],
+        "rahmen": [12, 62, 48, 98],
         "hinweis": "Wand mit Rundfenster über der Tür"
       },
       {
@@ -4081,12 +4081,12 @@
       },
       {
         "typ": "treppe",
-        "rahmen": [14, 98, 54, 156],
+        "rahmen": [14, 98, 48, 152],
         "richtung": "unten",
         "hinweis": "führt zum Betrachter hinunter (Stufen waagerecht)"
       }
     ],
-    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
+    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); berichtigt 28.11.2026: Rahmen auf die Bildkante (Pixel enden bei x 51, y 152), rechts bis 48, weil in Cedar Creek ab dort die Bibliothek steht"
   },
   "cc7Flachhaus": {
     "bauteile": [
@@ -10582,7 +10582,7 @@
       },
       {
         "typ": "wand",
-        "rahmen": [4, 96, 124, 140],
+        "rahmen": [4, 96, 124, 138],
         "hinweis": "Ladenfront"
       },
       {
@@ -10602,7 +10602,13 @@
       },
       {
         "typ": "sockel",
-        "rahmen": [4, 136, 124, 144]
+        "rahmen": [4, 126, 18, 144],
+        "hinweis": "Sockel links (Eingangsnische 18–94 ohne Pixel unten, Berichtigung 28.11.2026)"
+      },
+      {
+        "typ": "sockel",
+        "rahmen": [94, 126, 124, 144],
+        "hinweis": "Sockel rechts"
       }
     ],
     "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
@@ -13489,8 +13495,8 @@
       },
       {
         "typ": "sockel",
-        "rahmen": [10, 48, 76, 56],
-        "hinweis": "Sockel mit Gras"
+        "rahmen": [12, 48, 72, 56],
+        "hinweis": "Sockel mit Gras; Rahmen auf Wandbreite (Vorsprung 6–12 nur Zierkante, in Maple Falls steht der Zaun daneben, Berichtigung 28.11.2026)"
       },
       {
         "typ": "treppe",

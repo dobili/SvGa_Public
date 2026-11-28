@@ -134,31 +134,6 @@
     "sortierlinie": 73,
     "grund": "Kontur (konturkollision.py, Phase 2B, 28.11.2026) aus den Bauteilen (bauteile.json): Dach und Wand sperren als Grundfläche von 16 px unter der Oberkante bis zum Fassadenfuß bei 73 px über die ganze Bildbreite (seitlich bis an den Rand wie bisher), Sortierlinie am Fassadenfuß; Treppen und Absätze darunter begehbar"
   },
-  "cc27SchuppenBraun": {
-    "sperre": [[0, 16, 48, 64]],
-    "sortierlinie": 72,
-    "grund": "Kontur (konturkollision.py, Phase 2B, 28.11.2026) aus den Bauteilen (bauteile.json): Dach und Wand sperren als Grundfläche von 16 px unter der Oberkante bis zum Fassadenfuß bei 72 px über die ganze Bildbreite (seitlich bis an den Rand wie bisher), Sortierlinie am Fassadenfuß; Treppen und Absätze darunter begehbar"
-  },
-  "cc27SchuppenRot": {
-    "sperre": [[0, 16, 48, 64]],
-    "sortierlinie": 72,
-    "grund": "Kontur (konturkollision.py, Phase 2B, 28.11.2026) aus den Bauteilen (bauteile.json): Dach und Wand sperren als Grundfläche von 16 px unter der Oberkante bis zum Fassadenfuß bei 72 px über die ganze Bildbreite (seitlich bis an den Rand wie bisher), Sortierlinie am Fassadenfuß; Treppen und Absätze darunter begehbar"
-  },
-  "cc4Drechslerei": {
-    "sperre": [[0, 16, 128, 160]],
-    "sortierlinie": 160,
-    "grund": "Kontur (konturkollision.py, Phase 2B, 28.11.2026) aus den Bauteilen (bauteile.json): Dach und Wand sperren als Grundfläche von 16 px unter der Oberkante bis zum Fassadenfuß bei 160 px über die ganze Bildbreite (seitlich bis an den Rand wie bisher), Sortierlinie am Fassadenfuß; Treppen und Absätze darunter begehbar"
-  },
-  "cc8KulisseBauernhaus": {
-    "sperre": [[0, 16, 128, 160]],
-    "sortierlinie": 160,
-    "grund": "Kontur (konturkollision.py, Phase 2B, 28.11.2026) aus den Bauteilen (bauteile.json): Dach und Wand sperren als Grundfläche von 16 px unter der Oberkante bis zum Fassadenfuß bei 160 px über die ganze Bildbreite (seitlich bis an den Rand wie bisher), Sortierlinie am Fassadenfuß; Treppen und Absätze darunter begehbar"
-  },
-  "cc8KulisseBauernhausBreit": {
-    "sperre": [[0, 16, 160, 144]],
-    "sortierlinie": 144,
-    "grund": "Kontur (konturkollision.py, Phase 2B, 28.11.2026) aus den Bauteilen (bauteile.json): Dach und Wand sperren als Grundfläche von 16 px unter der Oberkante bis zum Fassadenfuß bei 144 px über die ganze Bildbreite (seitlich bis an den Rand wie bisher), Sortierlinie am Fassadenfuß; Treppen und Absätze darunter begehbar"
-  },
   "cr8Holzfaellerhuette": {
     "sperre": [[0, 16, 80, 72]],
     "sortierlinie": 74,
@@ -282,16 +257,6 @@
     "sortierlinie": 96,
     "grund": "Kontur (konturkollision.py, Phase 2B, 28.11.2026) aus den Bauteilen (bauteile.json): Dach und Wand sperren als Grundfläche von 16 px unter der Oberkante bis zum Fassadenfuß bei 96 px über die ganze Bildbreite (seitlich bis an den Rand wie bisher), Sortierlinie am Fassadenfuß; Treppen und Absätze darunter begehbar"
   },
-  "mf2Bibliothek": {
-    "sperre": [[0, 16, 288, 256]],
-    "sortierlinie": 256,
-    "grund": "Kontur (konturkollision.py, Phase 2B, 28.11.2026) aus den Bauteilen (bauteile.json): Dach und Wand sperren als Grundfläche von 16 px unter der Oberkante bis zum Fassadenfuß bei 256 px über die ganze Bildbreite (seitlich bis an den Rand wie bisher), Sortierlinie am Fassadenfuß; Treppen und Absätze darunter begehbar"
-  },
-  "mf2Waschsalon": {
-    "sperre": [[0, 16, 128, 136]],
-    "sortierlinie": 138,
-    "grund": "Kontur (konturkollision.py, Phase 2B, 28.11.2026) aus den Bauteilen (bauteile.json): Dach und Wand sperren als Grundfläche von 16 px unter der Oberkante bis zum Fassadenfuß bei 138 px über die ganze Bildbreite (seitlich bis an den Rand wie bisher), Sortierlinie am Fassadenfuß; Treppen und Absätze darunter begehbar"
-  },
   "mf4Bauernhaus": {
     "sperre": [[0, 16, 128, 160]],
     "sortierlinie": 160,
@@ -302,35 +267,10 @@
     "sortierlinie": 144,
     "grund": "Kontur (konturkollision.py, Phase 2B, 28.11.2026) aus den Bauteilen (bauteile.json): Dach und Wand sperren als Grundfläche von 16 px unter der Oberkante bis zum Fassadenfuß bei 144 px über die ganze Bildbreite (seitlich bis an den Rand wie bisher), Sortierlinie am Fassadenfuß; Treppen und Absätze darunter begehbar"
   },
-  "mf8FlohmarktHof": {
-    "sperre": [[0, 16, 160, 144]],
-    "sortierlinie": 144,
-    "grund": "Kontur (konturkollision.py, Phase 2B, 28.11.2026) aus den Bauteilen (bauteile.json): Dach und Wand sperren als Grundfläche von 16 px unter der Oberkante bis zum Fassadenfuß bei 144 px über die ganze Bildbreite (seitlich bis an den Rand wie bisher), Sortierlinie am Fassadenfuß; Treppen und Absätze darunter begehbar"
-  },
   "n5Sternwarte": {
     "sperre": [[0, 16, 112, 120]],
     "sortierlinie": 119,
     "grund": "Kontur (konturkollision.py, Phase 2B, 28.11.2026) aus den Bauteilen (bauteile.json): Dach und Wand sperren als Grundfläche von 16 px unter der Oberkante bis zum Fassadenfuß bei 119 px über die ganze Bildbreite (seitlich bis an den Rand wie bisher), Sortierlinie am Fassadenfuß; Treppen und Absätze darunter begehbar"
-  },
-  "pd10HausBlau": {
-    "sperre": [[0, 16, 128, 160]],
-    "sortierlinie": 160,
-    "grund": "Kontur (konturkollision.py, Phase 2B, 28.11.2026) aus den Bauteilen (bauteile.json): Dach und Wand sperren als Grundfläche von 16 px unter der Oberkante bis zum Fassadenfuß bei 160 px über die ganze Bildbreite (seitlich bis an den Rand wie bisher), Sortierlinie am Fassadenfuß; Treppen und Absätze darunter begehbar"
-  },
-  "pd10HausGruen": {
-    "sperre": [[0, 16, 128, 160]],
-    "sortierlinie": 160,
-    "grund": "Kontur (konturkollision.py, Phase 2B, 28.11.2026) aus den Bauteilen (bauteile.json): Dach und Wand sperren als Grundfläche von 16 px unter der Oberkante bis zum Fassadenfuß bei 160 px über die ganze Bildbreite (seitlich bis an den Rand wie bisher), Sortierlinie am Fassadenfuß; Treppen und Absätze darunter begehbar"
-  },
-  "pd10WerkGrau": {
-    "sperre": [[0, 16, 160, 144]],
-    "sortierlinie": 144,
-    "grund": "Kontur (konturkollision.py, Phase 2B, 28.11.2026) aus den Bauteilen (bauteile.json): Dach und Wand sperren als Grundfläche von 16 px unter der Oberkante bis zum Fassadenfuß bei 144 px über die ganze Bildbreite (seitlich bis an den Rand wie bisher), Sortierlinie am Fassadenfuß; Treppen und Absätze darunter begehbar"
-  },
-  "pd10WerkGruen": {
-    "sperre": [[0, 16, 160, 144]],
-    "sortierlinie": 144,
-    "grund": "Kontur (konturkollision.py, Phase 2B, 28.11.2026) aus den Bauteilen (bauteile.json): Dach und Wand sperren als Grundfläche von 16 px unter der Oberkante bis zum Fassadenfuß bei 144 px über die ganze Bildbreite (seitlich bis an den Rand wie bisher), Sortierlinie am Fassadenfuß; Treppen und Absätze darunter begehbar"
   },
   "pd17Turnhalle": {
     "sperre": [[0, 16, 208, 256]],
@@ -363,11 +303,6 @@
     "sperre": [[0, 16, 128, 160]],
     "sortierlinie": 160,
     "grund": "Kontur (konturkollision.py, Phase 2B, 28.11.2026) aus den Bauteilen (bauteile.json): Dach und Wand sperren als Grundfläche von 16 px unter der Oberkante bis zum Fassadenfuß bei 160 px über die ganze Bildbreite (seitlich bis an den Rand wie bisher), Sortierlinie am Fassadenfuß; Treppen und Absätze darunter begehbar"
-  },
-  "pd6HausGruen": {
-    "sperre": [[0, 16, 80, 56]],
-    "sortierlinie": 54,
-    "grund": "Kontur (konturkollision.py, Phase 2B, 28.11.2026) aus den Bauteilen (bauteile.json): Dach und Wand sperren als Grundfläche von 16 px unter der Oberkante bis zum Fassadenfuß bei 54 px über die ganze Bildbreite (seitlich bis an den Rand wie bisher), Sortierlinie am Fassadenfuß; Treppen und Absätze darunter begehbar"
   },
   "pd6Rohbau": {
     "sperre": [[0, 16, 96, 124]],
@@ -594,11 +529,6 @@
     ],
     "sortierlinie": 138,
     "grund": "Kontur (konturkollision.py, Phase 2B, 28.11.2026) aus den Bauteilen (bauteile.json): Dach und Wand sperren als Grundfläche von 16 px unter der Oberkante bis zum Fassadenfuß bei 138 px über die ganze Bildbreite (seitlich bis an den Rand wie bisher), Sortierlinie am Fassadenfuß; Treppen und Absätze darunter begehbar; Silo: runder Fuß und Leiter sperren, dahinter verdeckt der Turm den Helden"
-  },
-  "ws5Huette": {
-    "sperre": [[0, 16, 48, 64]],
-    "sortierlinie": 64,
-    "grund": "Kontur (konturkollision.py, Phase 2B, 28.11.2026) aus den Bauteilen (bauteile.json): Dach und Wand sperren als Grundfläche von 16 px unter der Oberkante bis zum Fassadenfuß bei 64 px über die ganze Bildbreite (seitlich bis an den Rand wie bisher), Sortierlinie am Fassadenfuß; Treppen und Absätze darunter begehbar"
   },
   "mfMuelltonne": {
     "sperre": [[2, 8, 30, 32]],

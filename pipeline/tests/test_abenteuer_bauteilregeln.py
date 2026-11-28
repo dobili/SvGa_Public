@@ -4,14 +4,12 @@ Tür als Zugang, Bodenebene für Stege,
 von Hand geht vor Gemini. Beispiel ist die Schule (mf4Schule), an der Treppen und Mauer vertauscht waren.
 """
 
-
+from pipeline.abenteuer.bauteilausgabe import katalogfelder, pixelklassen
 from pipeline.abenteuer.bauteilpruefung import nachbessern, verdacht
 from pipeline.abenteuer.bauteilregeln import (
     ableiten,
-    katalogfelder,
     koerper,
     liegt_an,
-    pixelklassen,
     richtung,
     zellen,
 )

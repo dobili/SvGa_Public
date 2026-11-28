@@ -166,9 +166,9 @@
         "hinweis": "Wand des hinteren Aufbaus"
       },
       {
-        "typ": "fenster",
+        "typ": "tuer",
         "rahmen": [154, 44, 182, 66],
-        "hinweis": "Tür zur Dachfläche im Obergeschoss, kein Zugang"
+        "hinweis": "Tür zur Dachfläche im Obergeschoss (kein Zugang nach der Türregel)"
       },
       {
         "typ": "dach",
@@ -323,9 +323,9 @@
         "hinweis": "Aufbau im Obergeschoss"
       },
       {
-        "typ": "fenster",
+        "typ": "tuer",
         "rahmen": [94, 50, 112, 74],
-        "hinweis": "Tür zum Dach im Obergeschoss, kein Zugang"
+        "hinweis": "Tür zum Dach im Obergeschoss (kein Zugang nach der Türregel)"
       },
       {
         "typ": "sonstiges",
@@ -368,9 +368,9 @@
         "hinweis": "Aufbau im Obergeschoss"
       },
       {
-        "typ": "fenster",
+        "typ": "tuer",
         "rahmen": [94, 50, 112, 74],
-        "hinweis": "Tür zum Dach im Obergeschoss, kein Zugang"
+        "hinweis": "Tür zum Dach im Obergeschoss (kein Zugang nach der Türregel)"
       },
       {
         "typ": "sonstiges",
@@ -418,9 +418,9 @@
         "hinweis": "Dachaufbau auf der Terrasse"
       },
       {
-        "typ": "fenster",
+        "typ": "tuer",
         "rahmen": [116, 82, 128, 108],
-        "hinweis": "Tür des Dachaufbaus, kein Zugang"
+        "hinweis": "Tür des Dachaufbaus (kein Zugang nach der Türregel)"
       },
       {
         "typ": "dach",
@@ -670,23 +670,25 @@
     "bauteile": [
       {
         "typ": "gelaender",
-        "rahmen": [0, 8, 4, 48],
+        "rahmen": [0, 7, 3, 47],
         "hinweis": "Pfosten links"
       },
       {
         "typ": "gelaender",
-        "rahmen": [60, 8, 64, 48],
+        "rahmen": [61, 7, 64, 47],
         "hinweis": "Pfosten rechts"
       },
       {
         "typ": "gelaender",
-        "rahmen": [4, 10, 60, 14],
+        "rahmen": [3, 10, 61, 15],
         "hinweis": "Rückenlehne oben"
       },
       {
-        "typ": "wand",
-        "rahmen": [4, 8, 60, 47],
-        "hinweis": "Sitzstufen mit Publikum, als Block (kein Typ für Sitzstufen)"
+        "typ": "sitzstufe",
+        "rahmen": [3, 15, 61, 46],
+        "richtung": "unten",
+        "reihen": 4,
+        "hinweis": "vier Sitzstufen mit Publikum, begehbar"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
@@ -769,23 +771,25 @@
     "bauteile": [
       {
         "typ": "gelaender",
-        "rahmen": [0, 8, 4, 48],
+        "rahmen": [0, 7, 3, 47],
         "hinweis": "Pfosten links"
       },
       {
         "typ": "gelaender",
-        "rahmen": [60, 8, 64, 48],
+        "rahmen": [61, 7, 64, 47],
         "hinweis": "Pfosten rechts"
       },
       {
         "typ": "gelaender",
-        "rahmen": [4, 10, 60, 16],
+        "rahmen": [3, 10, 61, 15],
         "hinweis": "Rückenlehne oben"
       },
       {
-        "typ": "wand",
-        "rahmen": [4, 8, 60, 47],
-        "hinweis": "vier Sitzstufen, als Block (kein Typ für Sitzstufen)"
+        "typ": "sitzstufe",
+        "rahmen": [3, 15, 61, 46],
+        "richtung": "unten",
+        "reihen": 4,
+        "hinweis": "vier Sitzstufen, zum Betrachter hinunter, begehbar"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
@@ -903,9 +907,9 @@
         "hinweis": "Wand des hinteren Aufbaus"
       },
       {
-        "typ": "fenster",
+        "typ": "tuer",
         "rahmen": [154, 44, 182, 66],
-        "hinweis": "Tür zur Dachfläche im Obergeschoss, kein Zugang"
+        "hinweis": "Tür zur Dachfläche im Obergeschoss (kein Zugang nach der Türregel)"
       },
       {
         "typ": "dach",
@@ -979,7 +983,7 @@
         "hinweis": "Rückfassade, unten Holzverkleidung mit Plakaten"
       },
       {
-        "typ": "sonstiges",
+        "typ": "hoch",
         "rahmen": [10, 78, 72, 222],
         "hinweis": "Feuertreppe an der Fassade (nicht begehbar)"
       },
@@ -1929,16 +1933,16 @@
         "hinweis": "Giebelwand Haupthaus, Obergeschoss"
       },
       {
-        "typ": "fenster",
+        "typ": "tuer",
         "rahmen": [120, 144, 150, 176],
-        "hinweis": "Balkontür im Obergeschoss, kein Zugang"
+        "hinweis": "Balkontür im Obergeschoss (kein Zugang nach der Türregel)"
       },
       {
         "typ": "fenster",
         "rahmen": [176, 146, 208, 170]
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [98, 176, 270, 206],
         "hinweis": "Balkon im Obergeschoss mit Brüstung"
       },
@@ -2645,9 +2649,9 @@
         "hinweis": "Aufbau im Obergeschoss"
       },
       {
-        "typ": "fenster",
+        "typ": "tuer",
         "rahmen": [94, 50, 112, 74],
-        "hinweis": "Tür zum Dach im Obergeschoss, kein Zugang"
+        "hinweis": "Tür zum Dach im Obergeschoss (kein Zugang nach der Türregel)"
       },
       {
         "typ": "sonstiges",
@@ -2690,9 +2694,9 @@
         "hinweis": "Aufbau im Obergeschoss"
       },
       {
-        "typ": "fenster",
+        "typ": "tuer",
         "rahmen": [94, 50, 112, 74],
-        "hinweis": "Tür zum Dach im Obergeschoss, kein Zugang"
+        "hinweis": "Tür zum Dach im Obergeschoss (kein Zugang nach der Türregel)"
       },
       {
         "typ": "sonstiges",
@@ -2735,9 +2739,9 @@
         "hinweis": "Aufbau im Obergeschoss"
       },
       {
-        "typ": "fenster",
+        "typ": "tuer",
         "rahmen": [94, 50, 112, 74],
-        "hinweis": "Tür zum Dach im Obergeschoss, kein Zugang"
+        "hinweis": "Tür zum Dach im Obergeschoss (kein Zugang nach der Türregel)"
       },
       {
         "typ": "sonstiges",
@@ -2780,9 +2784,9 @@
         "hinweis": "Aufbau im Obergeschoss"
       },
       {
-        "typ": "fenster",
+        "typ": "tuer",
         "rahmen": [94, 50, 112, 74],
-        "hinweis": "Tür zum Dach im Obergeschoss, kein Zugang"
+        "hinweis": "Tür zum Dach im Obergeschoss (kein Zugang nach der Türregel)"
       },
       {
         "typ": "sonstiges",
@@ -3281,7 +3285,7 @@
         "hinweis": "Rückfassade ohne Tür, unten Backstein"
       },
       {
-        "typ": "sonstiges",
+        "typ": "hoch",
         "rahmen": [20, 100, 74, 222],
         "hinweis": "Balkone der Feuertreppe an der Fassade (nicht begehbar)"
       }
@@ -4056,7 +4060,7 @@
   "cc5Seiteneingang": {
     "bauteile": [
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [8, 6, 54, 64],
         "hinweis": "Balkon mit Brüstung oben"
       },
@@ -5285,7 +5289,7 @@
         "hinweis": "Holzstapel an der Wand"
       },
       {
-        "typ": "absatz",
+        "typ": "schwelle",
         "rahmen": [40, 72, 58, 78],
         "hinweis": "Schwelle vor der Tür"
       }
@@ -5345,19 +5349,21 @@
   "dd6Felsbogen": {
     "bauteile": [
       {
-        "typ": "sonstiges",
+        "typ": "hoch",
         "rahmen": [0, 0, 160, 56],
         "hinweis": "Felsbogen oben (Bogen), verdeckt"
       },
       {
-        "typ": "wand",
+        "typ": "massiv",
         "rahmen": [0, 56, 48, 144],
-        "hinweis": "linker Pfeiler, Fuß sperrt"
+        "hinweis": "linker Pfeiler, Fuß sperrt",
+        "tiefe": 32
       },
       {
-        "typ": "wand",
+        "typ": "massiv",
         "rahmen": [96, 56, 160, 144],
-        "hinweis": "rechter Pfeiler, Fuß sperrt"
+        "hinweis": "rechter Pfeiler, Fuß sperrt",
+        "tiefe": 32
       }
     ],
     "geprueft": "von Hand, 28.11.2026 (Helfer C, Bild vergrößert angesehen)"
@@ -5365,17 +5371,17 @@
   "dd6Wasserturm": {
     "bauteile": [
       {
-        "typ": "dach",
+        "typ": "hoch",
         "rahmen": [16, 4, 64, 42],
         "hinweis": "Deckel des Tanks"
       },
       {
-        "typ": "dach",
+        "typ": "hoch",
         "rahmen": [18, 32, 62, 70],
         "hinweis": "Tank in der Höhe, verdeckt (kein Körper am Boden)"
       },
       {
-        "typ": "dach",
+        "typ": "hoch",
         "rahmen": [4, 36, 76, 82],
         "hinweis": "Umgang mit Geländer in der Höhe, verdeckt"
       },
@@ -5400,17 +5406,17 @@
   "dd6WasserturmB": {
     "bauteile": [
       {
-        "typ": "dach",
+        "typ": "hoch",
         "rahmen": [16, 4, 64, 42],
         "hinweis": "Deckel des Tanks"
       },
       {
-        "typ": "dach",
+        "typ": "hoch",
         "rahmen": [18, 32, 62, 70],
         "hinweis": "Tank in der Höhe, verdeckt (kein Körper am Boden)"
       },
       {
-        "typ": "dach",
+        "typ": "hoch",
         "rahmen": [4, 34, 76, 80],
         "hinweis": "Umgang mit Geländer in der Höhe, verdeckt"
       },
@@ -5780,7 +5786,7 @@
         "hinweis": "Zapfinsel mit zwei Pfeilern und Zapfsäulen, sperrt"
       },
       {
-        "typ": "sonstiges",
+        "typ": "schwelle",
         "rahmen": [208, 108, 256, 120],
         "hinweis": "Abflussrinne am Boden"
       }
@@ -6027,9 +6033,9 @@
         "hinweis": "Aufbau im Obergeschoss"
       },
       {
-        "typ": "fenster",
+        "typ": "tuer",
         "rahmen": [94, 50, 112, 74],
-        "hinweis": "Tür zum Dach im Obergeschoss, kein Zugang"
+        "hinweis": "Tür zum Dach im Obergeschoss (kein Zugang nach der Türregel)"
       },
       {
         "typ": "sonstiges",
@@ -6851,7 +6857,7 @@
         "hinweis": "Kuppel der Laterne"
       },
       {
-        "typ": "dach",
+        "typ": "hoch",
         "rahmen": [4, 60, 108, 136],
         "hinweis": "Laternenraum mit Umgang in der Höhe, verdeckt"
       },
@@ -7099,9 +7105,8 @@
         "hinweis": "Tür"
       },
       {
-        "typ": "treppe",
+        "typ": "schwelle",
         "rahmen": [54, 106, 86, 112],
-        "richtung": "unten",
         "hinweis": "Steinplatte vor der Tür"
       }
     ],
@@ -7503,7 +7508,7 @@
         "hinweis": "Fenster im Obergeschoss"
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [2, 46, 158, 64],
         "hinweis": "Balkon im Obergeschoss, verdeckt"
       },
@@ -7681,17 +7686,17 @@
   "gt7Wasserturm": {
     "bauteile": [
       {
-        "typ": "dach",
+        "typ": "hoch",
         "rahmen": [16, 4, 64, 42],
         "hinweis": "Deckel des Tanks"
       },
       {
-        "typ": "dach",
+        "typ": "hoch",
         "rahmen": [18, 32, 62, 70],
         "hinweis": "Tank in der Höhe, verdeckt (kein Körper am Boden)"
       },
       {
-        "typ": "dach",
+        "typ": "hoch",
         "rahmen": [4, 34, 76, 80],
         "hinweis": "Umgang mit Geländer in der Höhe, verdeckt"
       },
@@ -7711,7 +7716,7 @@
   "gt7Windrad": {
     "bauteile": [
       {
-        "typ": "dach",
+        "typ": "hoch",
         "rahmen": [2, 16, 64, 82],
         "hinweis": "Windrad in der Höhe, verdeckt"
       },
@@ -7906,9 +7911,9 @@
         "hinweis": "Obergeschoss, zerbrochen"
       },
       {
-        "typ": "fenster",
+        "typ": "tuer",
         "rahmen": [54, 36, 74, 56],
-        "hinweis": "Balkontür, nicht erreichbar"
+        "hinweis": "Balkontür (kein Zugang nach der Türregel)"
       },
       {
         "typ": "fenster",
@@ -7921,7 +7926,7 @@
         "hinweis": "Obergeschoss"
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [38, 56, 90, 74],
         "hinweis": "Balkon mit Brüstung, nicht begehbar"
       },
@@ -8534,7 +8539,7 @@
         "hinweis": "Flachdach mit Dachaufbau, Draufsicht"
       },
       {
-        "typ": "sonstiges",
+        "typ": "hoch",
         "rahmen": [10, 38, 120, 78],
         "hinweis": "Dachaufbau mit Fenstern und Tür (nicht erreichbar)"
       },
@@ -8683,7 +8688,7 @@
         "rahmen": [48, 100, 62, 122]
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [20, 124, 72, 140],
         "hinweis": "Feuertreppe, Balkon (nicht begehbar)"
       },
@@ -8692,7 +8697,7 @@
         "rahmen": [18, 146, 32, 166]
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [10, 164, 62, 180],
         "hinweis": "Feuertreppe, Balkon (nicht begehbar)"
       },
@@ -8701,7 +8706,7 @@
         "rahmen": [48, 186, 62, 206]
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [20, 204, 72, 220],
         "hinweis": "Feuertreppe, Balkon (nicht begehbar)"
       },
@@ -8757,7 +8762,7 @@
       {
         "typ": "tuer",
         "rahmen": [140, 96, 152, 120],
-        "hinweis": "Tür auf dem Dach (nicht erreichbar)"
+        "hinweis": "Tür auf dem Dach (kein Zugang nach der Türregel)"
       },
       {
         "typ": "dach",
@@ -8837,7 +8842,7 @@
   "iw5Kran": {
     "bauteile": [
       {
-        "typ": "dach",
+        "typ": "hoch",
         "rahmen": [0, 6, 112, 16],
         "hinweis": "Kranbrücke oben, verdeckt nur"
       },
@@ -8852,7 +8857,7 @@
         "hinweis": "Stütze rechts"
       },
       {
-        "typ": "dach",
+        "typ": "hoch",
         "rahmen": [46, 16, 64, 52],
         "hinweis": "Laufkatze mit Haken, hängt (verdeckt nur)"
       }
@@ -8921,19 +8926,20 @@
         "hinweis": "Führerstand"
       },
       {
-        "typ": "sonstiges",
-        "rahmen": [4, 12, 78, 44],
-        "hinweis": "Lokomotive auf dem Sockel"
-      },
-      {
-        "typ": "sockel",
-        "rahmen": [0, 44, 80, 62],
-        "hinweis": "Steinsockel des Denkmals"
-      },
-      {
         "typ": "schild",
         "rahmen": [30, 52, 50, 60],
         "hinweis": "Tafel"
+      },
+      {
+        "typ": "hoch",
+        "rahmen": [4, 12, 78, 44],
+        "hinweis": "Lokomotive auf dem Sockel (steht auf dessen Grundfläche)"
+      },
+      {
+        "typ": "massiv",
+        "rahmen": [0, 12, 80, 62],
+        "tiefe": 20,
+        "hinweis": "Denkmal mit Steinsockel, Grundfläche von Pixel 42 bis 62"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
@@ -9349,11 +9355,6 @@
         "typ": "fenster",
         "rahmen": [2, 46, 46, 66],
         "hinweis": "drei Schaltkästen"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [46, 50, 54, 72],
-        "hinweis": "Schatten"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026",
@@ -9430,7 +9431,7 @@
   "kh12Windrad": {
     "bauteile": [
       {
-        "typ": "dach",
+        "typ": "hoch",
         "rahmen": [6, 4, 46, 38],
         "hinweis": "Windrad mit Fahne oben, verdeckt nur"
       },
@@ -9776,9 +9777,10 @@
         "hinweis": "Kurbel, verdeckt nur"
       },
       {
-        "typ": "sonstiges",
+        "typ": "flaeche",
         "rahmen": [2, 8, 30, 32],
-        "hinweis": "runde Brunneneinfassung aus Stein, Draufsicht"
+        "hinweis": "runde Brunneneinfassung aus Stein, Draufsicht",
+        "form": "ellipse"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
@@ -10529,9 +10531,9 @@
         "hinweis": "Steigleiter an der rechten Kante"
       },
       {
-        "typ": "absatz",
+        "typ": "schild",
         "rahmen": [16, 222, 78, 238],
-        "hinweis": "Stufen unter dem Turmfenster, über dem Sockel (nicht erreichbar)"
+        "hinweis": "Zierstufen unter dem Turmfenster, Wandschmuck über dem Sockel (kein Absatz)"
       },
       {
         "typ": "sockel",
@@ -10863,7 +10865,7 @@
         "hinweis": "Ziergiebel über der Veranda"
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [88, 108, 124, 142],
         "hinweis": "Balkon mit Brüstung (nicht erreichbar)"
       },
@@ -10916,11 +10918,6 @@
         "typ": "gelaender",
         "rahmen": [60, 182, 122, 206],
         "hinweis": "Geländer rechts"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [128, 120, 144, 208],
-        "hinweis": "Schlagschatten (halb durchsichtig)"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026",
@@ -10949,7 +10946,7 @@
         "hinweis": "Ziergiebel über der Veranda"
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [88, 108, 124, 142],
         "hinweis": "Balkon mit Brüstung (nicht erreichbar)"
       },
@@ -11002,11 +10999,6 @@
         "typ": "gelaender",
         "rahmen": [60, 182, 122, 206],
         "hinweis": "Geländer rechts"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [128, 120, 144, 208],
-        "hinweis": "Schlagschatten (halb durchsichtig)"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026",
@@ -11035,7 +11027,7 @@
         "hinweis": "Ziergiebel über der Veranda"
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [88, 108, 124, 142],
         "hinweis": "Balkon mit Brüstung (nicht erreichbar)"
       },
@@ -11088,11 +11080,6 @@
         "typ": "gelaender",
         "rahmen": [60, 182, 122, 206],
         "hinweis": "Geländer rechts"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [128, 120, 144, 208],
-        "hinweis": "Schlagschatten (halb durchsichtig)"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026",
@@ -11121,7 +11108,7 @@
         "hinweis": "Ziergiebel über der Veranda"
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [88, 108, 124, 142],
         "hinweis": "Balkon mit Brüstung (nicht erreichbar)"
       },
@@ -11174,11 +11161,6 @@
         "typ": "gelaender",
         "rahmen": [60, 182, 122, 206],
         "hinweis": "Geländer rechts"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [128, 120, 144, 208],
-        "hinweis": "Schlagschatten (halb durchsichtig)"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026",
@@ -11366,7 +11348,7 @@
         "rahmen": [24, 100, 120, 140]
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [96, 112, 128, 140],
         "hinweis": "Balkon im Obergeschoss, nicht begehbar"
       },
@@ -11398,11 +11380,6 @@
         "typ": "gelaender",
         "rahmen": [64, 180, 128, 208],
         "hinweis": "Geländer rechts"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [128, 112, 144, 208],
-        "hinweis": "Schatten am Boden"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026",
@@ -11431,7 +11408,7 @@
         "hinweis": "Ziergiebel über der Veranda"
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [88, 108, 124, 142],
         "hinweis": "Balkon mit Brüstung (nicht erreichbar)"
       },
@@ -11484,11 +11461,6 @@
         "typ": "gelaender",
         "rahmen": [60, 182, 122, 206],
         "hinweis": "Geländer rechts"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [128, 120, 144, 208],
-        "hinweis": "Schlagschatten (halb durchsichtig)"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026",
@@ -11947,7 +11919,7 @@
         "hinweis": "Obergeschoss"
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [36, 186, 146, 212],
         "hinweis": "Balkon im Obergeschoss, nicht begehbar"
       },
@@ -12098,25 +12070,26 @@
   "n15TribueneBlickOben": {
     "bauteile": [
       {
-        "typ": "treppe",
-        "rahmen": [4, 8, 60, 38],
+        "typ": "sitzstufe",
+        "rahmen": [3, 8, 61, 40],
         "richtung": "oben",
-        "hinweis": "Sitzstufen, Blick nach oben, steigen zum Betrachter"
+        "reihen": 4,
+        "hinweis": "vier Sitzstufen, Blick nach oben, steigen zum Betrachter, begehbar"
       },
       {
         "typ": "gelaender",
-        "rahmen": [0, 38, 64, 45],
+        "rahmen": [3, 40, 61, 45],
         "hinweis": "Rückenlehne unten"
       },
       {
         "typ": "gelaender",
-        "rahmen": [0, 8, 4, 45],
-        "hinweis": "Seitenrahmen links"
+        "rahmen": [0, 7, 3, 47],
+        "hinweis": "Pfosten links"
       },
       {
         "typ": "gelaender",
-        "rahmen": [60, 8, 64, 45],
-        "hinweis": "Seitenrahmen rechts"
+        "rahmen": [61, 7, 64, 47],
+        "hinweis": "Pfosten rechts"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
@@ -12295,7 +12268,7 @@
         "hinweis": "Laterne"
       },
       {
-        "typ": "dach",
+        "typ": "hoch",
         "rahmen": [11, 20, 37, 32],
         "hinweis": "Galerie mit Geländer, verdeckt nur"
       },
@@ -12585,7 +12558,7 @@
         "hinweis": "Rückwand der Bude"
       },
       {
-        "typ": "sonstiges",
+        "typ": "auslage",
         "rahmen": [20, 22, 44, 46],
         "hinweis": "Dosenpyramide"
       },
@@ -12620,7 +12593,7 @@
         "hinweis": "Rückwand der Bude"
       },
       {
-        "typ": "sonstiges",
+        "typ": "auslage",
         "rahmen": [20, 22, 44, 46],
         "hinweis": "Dosenpyramide"
       },
@@ -12660,22 +12633,22 @@
         "hinweis": "Gitterturm rechts"
       },
       {
-        "typ": "dach",
+        "typ": "hoch",
         "rahmen": [14, 24, 96, 44],
         "hinweis": "Traverse oben, verdeckt nur"
       },
       {
-        "typ": "dach",
+        "typ": "hoch",
         "rahmen": [20, 44, 30, 54],
         "hinweis": "Scheinwerfer, hängt"
       },
       {
-        "typ": "dach",
+        "typ": "hoch",
         "rahmen": [80, 44, 90, 54],
         "hinweis": "Scheinwerfer, hängt"
       },
       {
-        "typ": "dach",
+        "typ": "hoch",
         "rahmen": [14, 72, 96, 94],
         "hinweis": "Traverse unten, verdeckt nur"
       }
@@ -12690,9 +12663,11 @@
         "hinweis": "Glücksrad, verdeckt nur"
       },
       {
-        "typ": "sonstiges",
+        "typ": "massiv",
         "rahmen": [2, 32, 46, 64],
-        "hinweis": "runder Sockel mit Stoffbehang"
+        "hinweis": "runder Sockel mit Stoffbehang",
+        "tiefe": 20,
+        "form": "ellipse"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
@@ -12887,24 +12862,25 @@
     "bauteile": [
       {
         "typ": "gelaender",
-        "rahmen": [0, 8, 64, 14],
+        "rahmen": [0, 7, 3, 47],
+        "hinweis": "Pfosten links"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [61, 7, 64, 47],
+        "hinweis": "Pfosten rechts"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [3, 10, 61, 15],
         "hinweis": "Rückenlehne oben"
       },
       {
-        "typ": "treppe",
-        "rahmen": [4, 14, 60, 48],
+        "typ": "sitzstufe",
+        "rahmen": [3, 15, 61, 46],
         "richtung": "unten",
-        "hinweis": "Sitzstufen, zum Betrachter hinunter"
-      },
-      {
-        "typ": "gelaender",
-        "rahmen": [0, 8, 4, 48],
-        "hinweis": "Seitenrahmen links"
-      },
-      {
-        "typ": "gelaender",
-        "rahmen": [60, 8, 64, 48],
-        "hinweis": "Seitenrahmen rechts"
+        "reihen": 4,
+        "hinweis": "vier Sitzstufen, zum Betrachter hinunter, begehbar"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
@@ -12963,7 +12939,7 @@
   "n7Stuetze": {
     "bauteile": [
       {
-        "typ": "sonstiges",
+        "typ": "hoch",
         "rahmen": [0, 0, 48, 12],
         "hinweis": "Querbalken, verdeckt"
       },
@@ -13217,7 +13193,7 @@
       {
         "typ": "tuer",
         "rahmen": [140, 96, 152, 120],
-        "hinweis": "Tür auf dem Dach (nicht erreichbar)"
+        "hinweis": "Tür auf dem Dach (kein Zugang nach der Türregel)"
       },
       {
         "typ": "dach",
@@ -13376,7 +13352,7 @@
         "hinweis": "Stange rechts"
       },
       {
-        "typ": "fenster",
+        "typ": "auslage",
         "rahmen": [24, 18, 38, 34],
         "hinweis": "Vitrine auf dem Wagen, verdeckt nur"
       },
@@ -13939,11 +13915,6 @@
         "typ": "saeule",
         "rahmen": [86, 100, 96, 126],
         "hinweis": "Stütze"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [96, 56, 112, 128],
-        "hinweis": "Schatten (halb durchsichtig)"
       }
     ],
     "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
@@ -13963,7 +13934,7 @@
       {
         "typ": "tuer",
         "rahmen": [140, 96, 152, 120],
-        "hinweis": "Tür auf dem Dach (nicht erreichbar)"
+        "hinweis": "Tür auf dem Dach (kein Zugang nach der Türregel)"
       },
       {
         "typ": "dach",
@@ -14022,9 +13993,9 @@
         "hinweis": "Treppenhaus auf dem Dach"
       },
       {
-        "typ": "fenster",
+        "typ": "tuer",
         "rahmen": [112, 82, 126, 106],
-        "hinweis": "Dachtür, nicht erreichbar"
+        "hinweis": "Dachtür (kein Zugang nach der Türregel)"
       },
       {
         "typ": "dach",
@@ -15825,7 +15796,7 @@
         "hinweis": "Ziergiebel über der Veranda"
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [88, 108, 124, 142],
         "hinweis": "Balkon mit Brüstung (nicht erreichbar)"
       },
@@ -15878,11 +15849,6 @@
         "typ": "gelaender",
         "rahmen": [60, 182, 122, 206],
         "hinweis": "Geländer rechts"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [128, 120, 144, 208],
-        "hinweis": "Schlagschatten (halb durchsichtig)"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026",
@@ -15911,7 +15877,7 @@
         "hinweis": "Ziergiebel über der Veranda"
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [88, 108, 124, 142],
         "hinweis": "Balkon mit Brüstung (nicht erreichbar)"
       },
@@ -15964,11 +15930,6 @@
         "typ": "gelaender",
         "rahmen": [60, 182, 122, 206],
         "hinweis": "Geländer rechts"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [128, 120, 144, 208],
-        "hinweis": "Schlagschatten (halb durchsichtig)"
       }
     ],
     "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
@@ -15996,7 +15957,7 @@
         "hinweis": "Ziergiebel über der Veranda"
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [88, 108, 124, 142],
         "hinweis": "Balkon mit Brüstung (nicht erreichbar)"
       },
@@ -16049,11 +16010,6 @@
         "typ": "gelaender",
         "rahmen": [60, 182, 122, 206],
         "hinweis": "Geländer rechts"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [128, 120, 144, 208],
-        "hinweis": "Schlagschatten (halb durchsichtig)"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026",
@@ -16075,7 +16031,7 @@
         "rahmen": [24, 100, 120, 140]
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [96, 112, 128, 140],
         "hinweis": "Balkon im Obergeschoss, nicht begehbar"
       },
@@ -16107,11 +16063,6 @@
         "typ": "gelaender",
         "rahmen": [64, 180, 128, 208],
         "hinweis": "Geländer rechts"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [128, 112, 144, 208],
-        "hinweis": "Schatten am Boden"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026",
@@ -16140,7 +16091,7 @@
         "hinweis": "Ziergiebel über der Veranda"
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [88, 108, 124, 142],
         "hinweis": "Balkon mit Brüstung (nicht erreichbar)"
       },
@@ -16193,11 +16144,6 @@
         "typ": "gelaender",
         "rahmen": [60, 182, 122, 206],
         "hinweis": "Geländer rechts"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [128, 120, 144, 208],
-        "hinweis": "Schlagschatten (halb durchsichtig)"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026",
@@ -16585,12 +16531,12 @@
   "rv27Kioskstand": {
     "bauteile": [
       {
-        "typ": "schild",
+        "typ": "auslage",
         "rahmen": [6, 1, 17, 12],
         "hinweis": "Kasse auf der Theke, verdeckt nur"
       },
       {
-        "typ": "schild",
+        "typ": "auslage",
         "rahmen": [31, 1, 41, 12],
         "hinweis": "Aufsteller auf der Theke"
       },
@@ -16600,7 +16546,7 @@
         "hinweis": "Theke"
       },
       {
-        "typ": "fenster",
+        "typ": "auslage",
         "rahmen": [8, 16, 39, 27],
         "hinweis": "Vitrine"
       }
@@ -17288,12 +17234,12 @@
   "rv5Wasserturm": {
     "bauteile": [
       {
-        "typ": "dach",
+        "typ": "hoch",
         "rahmen": [8, 8, 42, 40],
         "hinweis": "Kegeldach des Kessels"
       },
       {
-        "typ": "sonstiges",
+        "typ": "hoch",
         "rahmen": [8, 30, 42, 80],
         "hinweis": "Wasserkessel, erhöht"
       },
@@ -17301,11 +17247,6 @@
         "typ": "saeule",
         "rahmen": [16, 76, 32, 96],
         "hinweis": "Mast mit Fuß"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [0, 80, 48, 108],
-        "hinweis": "Schlagschatten (halb durchsichtig)"
       }
     ],
     "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
@@ -17568,11 +17509,6 @@
         "typ": "sockel",
         "rahmen": [4, 82, 76, 96],
         "hinweis": "Sockel"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [76, 40, 80, 92],
-        "hinweis": "Schatten"
       }
     ],
     "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
@@ -19800,11 +19736,6 @@
         "typ": "sockel",
         "rahmen": [0, 232, 88, 256],
         "hinweis": "Sockel mit Kellerfenster"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [88, 96, 96, 256],
-        "hinweis": "Schlagschatten (halb durchsichtig)"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
@@ -19914,7 +19845,7 @@
         "hinweis": "Obergeschoss"
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [10, 128, 104, 152],
         "hinweis": "Balkon (nicht erreichbar)"
       },
@@ -20107,7 +20038,7 @@
         "hinweis": "Kuppel"
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [26, 28, 70, 64],
         "hinweis": "Laterne mit Galerie (nicht erreichbar)"
       },
@@ -20186,9 +20117,10 @@
   "sb27Sitzinsel": {
     "bauteile": [
       {
-        "typ": "mauer",
+        "typ": "flaeche",
         "rahmen": [2, 2, 46, 46],
-        "hinweis": "runde Sitzbank um ein Beet, Draufsicht"
+        "hinweis": "runde Sitzbank um ein Beet, Draufsicht",
+        "form": "ellipse"
       },
       {
         "typ": "pflanze",
@@ -20241,14 +20173,15 @@
   "sb5BrunnenWasser": {
     "bauteile": [
       {
-        "typ": "sonstiges",
+        "typ": "hoch",
         "rahmen": [20, 6, 44, 46],
         "hinweis": "Brunnensäule mit Schalen"
       },
       {
-        "typ": "mauer",
-        "rahmen": [0, 22, 64, 80],
-        "hinweis": "runder Beckenrand, Draufsicht"
+        "typ": "flaeche",
+        "rahmen": [0, 4, 64, 80],
+        "hinweis": "runder Beckenrand, Draufsicht",
+        "form": "ellipse"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
@@ -20323,7 +20256,7 @@
       {
         "typ": "tuer",
         "rahmen": [140, 96, 152, 120],
-        "hinweis": "Tür auf dem Dach (nicht erreichbar)"
+        "hinweis": "Tür auf dem Dach (kein Zugang nach der Türregel)"
       },
       {
         "typ": "dach",
@@ -20421,7 +20354,7 @@
       {
         "typ": "tuer",
         "rahmen": [140, 96, 152, 120],
-        "hinweis": "Tür auf dem Dach (nicht erreichbar)"
+        "hinweis": "Tür auf dem Dach (kein Zugang nach der Türregel)"
       },
       {
         "typ": "dach",
@@ -20464,9 +20397,9 @@
         "hinweis": "Pultdach, Schiefer"
       },
       {
-        "typ": "dach",
-        "rahmen": [24, 84, 150, 170],
-        "hinweis": "Dachterrasse mit Möbeln über dem Erdgeschoss (nicht erreichbar)"
+        "typ": "absatz",
+        "rahmen": [24, 92, 146, 168],
+        "hinweis": "Dachterrasse über dem Erdgeschoss, begehbar über die Außentreppe links"
       },
       {
         "typ": "gelaender",
@@ -20475,7 +20408,7 @@
       },
       {
         "typ": "treppe",
-        "rahmen": [2, 90, 24, 192],
+        "rahmen": [2, 88, 24, 192],
         "richtung": "unten",
         "hinweis": "Außentreppe zur Dachterrasse, Stufen waagerecht, unten offen"
       },
@@ -20513,6 +20446,11 @@
         "typ": "pflanze",
         "rahmen": [116, 196, 140, 220],
         "hinweis": "Kübelpflanze"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [24, 104, 28, 168],
+        "hinweis": "Geländer zwischen Treppe und Terrasse (oben offen: Treppenabsatz)"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
@@ -20565,7 +20503,7 @@
         "hinweis": "Fensterreihen"
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [126, 150, 186, 266],
         "hinweis": "Balkone an der Ecke (nicht erreichbar)"
       },
@@ -20676,7 +20614,7 @@
         "hinweis": "Kuppel der Laterne"
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [8, 60, 108, 128],
         "hinweis": "Laterne mit Galerie (nicht erreichbar)"
       },
@@ -20691,9 +20629,9 @@
         "hinweis": "Fenster über der Tür"
       },
       {
-        "typ": "sockel",
+        "typ": "absatz",
         "rahmen": [0, 176, 112, 256],
-        "hinweis": "runder Sockelring"
+        "hinweis": "runder Sockelring, begehbar über die Stufen (wie gc7Leuchtturm)"
       },
       {
         "typ": "tuer",
@@ -21035,11 +20973,6 @@
         "typ": "fenster",
         "rahmen": [2, 46, 46, 66],
         "hinweis": "drei Schaltkästen"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [46, 50, 54, 72],
-        "hinweis": "Schatten"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026 (gleiche Vorlage wie sd6Steuerhaus, von Hand geprüft)"
@@ -21806,7 +21739,7 @@
         "hinweis": "Fensterreihen"
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [126, 150, 186, 426],
         "hinweis": "Balkone an der Ecke (nicht erreichbar)"
       },
@@ -21937,14 +21870,16 @@
   "sc7Brunnen": {
     "bauteile": [
       {
-        "typ": "sonstiges",
+        "typ": "hoch",
         "rahmen": [10, 2, 58, 40],
-        "hinweis": "Drachenfigur, speit Wasser"
+        "hinweis": "Drachenfigur auf der Säule im Becken"
       },
       {
-        "typ": "mauer",
-        "rahmen": [0, 36, 64, 72],
-        "hinweis": "runder Beckenrand, Draufsicht"
+        "typ": "massiv",
+        "rahmen": [0, 2, 64, 72],
+        "tiefe": 36,
+        "form": "ellipse",
+        "hinweis": "rundes Brunnenbecken von vorn, Grundfläche von Pixel 36 bis 72"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
@@ -21980,7 +21915,7 @@
         "rahmen": [32, 48, 48, 76]
       },
       {
-        "typ": "absatz",
+        "typ": "schwelle",
         "rahmen": [30, 74, 50, 78],
         "hinweis": "Schwelle vor der Tür"
       }
@@ -22268,7 +22203,7 @@
         "rahmen": [24, 100, 120, 140]
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [96, 112, 128, 140],
         "hinweis": "Balkon im Obergeschoss, nicht begehbar"
       },
@@ -22300,11 +22235,6 @@
         "typ": "gelaender",
         "rahmen": [64, 180, 128, 208],
         "hinweis": "Geländer rechts"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [128, 112, 144, 208],
-        "hinweis": "Schatten am Boden"
       }
     ],
     "geprueft": "von Hand, 28.11.2026 (Helfer C, Bild vergrößert angesehen)"
@@ -22325,7 +22255,7 @@
         "rahmen": [24, 100, 120, 140]
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [96, 112, 128, 140],
         "hinweis": "Balkon im Obergeschoss, nicht begehbar"
       },
@@ -22357,11 +22287,6 @@
         "typ": "gelaender",
         "rahmen": [64, 180, 128, 208],
         "hinweis": "Geländer rechts"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [128, 112, 144, 208],
-        "hinweis": "Schatten am Boden"
       }
     ],
     "geprueft": "von Hand, 28.11.2026 (Helfer C, Bild vergrößert angesehen)"
@@ -22442,11 +22367,6 @@
         "typ": "veranda",
         "rahmen": [116, 210, 224, 220],
         "hinweis": "Verandaboden"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [224, 150, 256, 224],
-        "hinweis": "Schlagschatten (halb durchsichtig)"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
@@ -22567,9 +22487,9 @@
         "hinweis": "Fassade, zwei Geschosse (Giebel oben, Erdgeschoss hinter der Veranda)"
       },
       {
-        "typ": "fenster",
+        "typ": "tuer",
         "rahmen": [116, 140, 152, 172],
-        "hinweis": "Balkontür"
+        "hinweis": "Balkontür (kein Zugang nach der Türregel)"
       },
       {
         "typ": "fenster",
@@ -22577,7 +22497,7 @@
         "hinweis": "Fenster"
       },
       {
-        "typ": "gelaender",
+        "typ": "hoch",
         "rahmen": [96, 172, 262, 206],
         "hinweis": "Balkon im Obergeschoss (nicht erreichbar)"
       },
@@ -22625,11 +22545,6 @@
         "rahmen": [30, 192, 82, 208],
         "richtung": "unten",
         "hinweis": "Stufe vor der Terrasse, führt zum Betrachter hinunter"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [262, 30, 288, 256],
-        "hinweis": "Schlagschatten (halb durchsichtig)"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
@@ -22732,10 +22647,21 @@
   "sc8TribueneLinks": {
     "bauteile": [
       {
-        "typ": "treppe",
-        "rahmen": [0, 6, 32, 62],
+        "typ": "sitzstufe",
+        "rahmen": [0, 12, 29, 56],
         "richtung": "links",
-        "hinweis": "Sitzstufen des linken Flügels, laufen in die Tiefe, steigen nach rechts an"
+        "reihen": 4,
+        "hinweis": "vier Sitzreihen des linken Flügels, laufen in die Tiefe, steigen nach rechts an"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [29, 6, 32, 62],
+        "hinweis": "Pfosten rechts (hohe Seite)"
+      },
+      {
+        "typ": "mauer",
+        "rahmen": [0, 56, 29, 64],
+        "hinweis": "Stirnseiten der Reihen vorn"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
@@ -22744,14 +22670,25 @@
     "bauteile": [
       {
         "typ": "gelaender",
-        "rahmen": [0, 4, 64, 12],
+        "rahmen": [0, 7, 3, 47],
+        "hinweis": "Pfosten links"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [61, 7, 64, 47],
+        "hinweis": "Pfosten rechts"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [3, 10, 61, 15],
         "hinweis": "Rückenlehne oben"
       },
       {
-        "typ": "treppe",
-        "rahmen": [2, 10, 62, 46],
+        "typ": "sitzstufe",
+        "rahmen": [3, 15, 61, 46],
         "richtung": "unten",
-        "hinweis": "Sitzstufen der Tribüne, waagerecht, unten offen"
+        "reihen": 4,
+        "hinweis": "vier Sitzstufen, zum Betrachter hinunter, begehbar"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
@@ -22759,10 +22696,21 @@
   "sc8TribueneRechts": {
     "bauteile": [
       {
-        "typ": "treppe",
-        "rahmen": [0, 6, 32, 62],
+        "typ": "sitzstufe",
+        "rahmen": [3, 12, 32, 56],
         "richtung": "rechts",
-        "hinweis": "Sitzstufen des rechten Flügels, laufen in die Tiefe, steigen nach links an"
+        "reihen": 4,
+        "hinweis": "vier Sitzreihen des rechten Flügels, laufen in die Tiefe, steigen nach links an"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [0, 6, 3, 62],
+        "hinweis": "Pfosten links (hohe Seite)"
+      },
+      {
+        "typ": "mauer",
+        "rahmen": [3, 56, 32, 64],
+        "hinweis": "Stirnseiten der Reihen vorn"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
@@ -22837,11 +22785,6 @@
         "typ": "fenster",
         "rahmen": [2, 46, 46, 66],
         "hinweis": "drei Schaltkästen"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [46, 50, 54, 72],
-        "hinweis": "Schatten"
       }
     ],
     "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
@@ -23726,12 +23669,12 @@
   "wds6Wasserturm": {
     "bauteile": [
       {
-        "typ": "dach",
+        "typ": "hoch",
         "rahmen": [8, 8, 42, 40],
         "hinweis": "Kegeldach des Kessels"
       },
       {
-        "typ": "sonstiges",
+        "typ": "hoch",
         "rahmen": [8, 30, 42, 80],
         "hinweis": "Wasserkessel, erhöht"
       },
@@ -23739,11 +23682,6 @@
         "typ": "saeule",
         "rahmen": [16, 76, 32, 96],
         "hinweis": "Mast mit Fuß"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [0, 80, 48, 108],
-        "hinweis": "Schlagschatten (halb durchsichtig)"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026 (gleiche Vorlage wie rv5Wasserturm, von Hand geprüft)"
@@ -23751,7 +23689,7 @@
   "wds6Windrad": {
     "bauteile": [
       {
-        "typ": "sonstiges",
+        "typ": "hoch",
         "rahmen": [6, 4, 46, 36],
         "hinweis": "Windrad mit Fahne"
       },
@@ -24097,11 +24035,6 @@
         "typ": "saeule",
         "rahmen": [86, 100, 96, 126],
         "hinweis": "Stütze"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [96, 56, 112, 128],
-        "hinweis": "Schatten (halb durchsichtig)"
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd6Rohbau, von Hand geprüft)"
@@ -24632,7 +24565,7 @@
         "hinweis": "Zapfinsel mit zwei Pfeilern und Zapfsäulen, sperrt"
       },
       {
-        "typ": "sonstiges",
+        "typ": "schwelle",
         "rahmen": [208, 108, 256, 120],
         "hinweis": "Abflussrinne am Boden"
       }

@@ -1487,9 +1487,35 @@ Dachboden liegt unter dem Helden, wenn er sie betritt. Erweitert 10.88, ersetzt 
   oder eine Veranda hat links, rechts und vorn eine Mauer, wo keine Treppe anschließt; eine Tür im
   Körper ist Zugang von der Schwelle bis zum Fuß. Sortierlinie am Fuß des Körpers; begehbare Teile
   darüber werden `boden_bereiche` (Held steht auf dem Bild); ohne Sperre über begehbarem Grund
-  `ebene: "boden"`. Grenze: ein Bild hat eine Sortierlinie; unter einem Dach (Pavillon, Tankstelle)
-  steht der Held entweder ganz vor oder ganz hinter dem Bild. Prüfung: `bauteilpruefung.py` (Verdachtsmuster, Nachbesserung
+  `ebene: "boden"`. Prüfung: `bauteilpruefung.py` (Verdachtsmuster, Nachbesserung
   „Treppe unten zwischen Seitentreppen“ → Mauer), Bögen `bauteil_bogen.py` nach `buch/arbeit/bauteile/`.
+- **Lücken geschlossen (Wunsch des Autors, 28.11.2026: Regeln, die nicht vollständig funktionieren,
+  verbessern; Grundsatz: „Alles, was begehbar aussieht, sollte auch begehbar sein. Ich bin kein
+  Freund von unsichtbaren Wänden.“)** Neue Typen (`bauteiltypen.py`): `sitzstufe` (Tribüne,
+  Zuschauerränge; begehbar wie eine Treppe, je Reihe ein Teilbereich mit der Oberkante der Reihe als
+  Linie, Angaben `reihen` und `richtung` der tiefen Seite; nur Lehne, Pfosten, Stirnseiten sperren),
+  `hoch` (Tank auf Stelzen, Rotor, Umgang, Galerie, Balkon, Kranbrücke, Traverse: sperrt nie,
+  verdeckt; Beine und Leitern darunter als `saeule` oder `sonstiges`), `massiv` (Denkmal, Lok auf
+  Sockel, Fels, Brunnenbecken von vorn: sperrt die Grundfläche vom Fuß bis `tiefe` Pixel darüber,
+  Linie am Fuß), `flaeche` (Becken, Sitzinsel, Brunnen von oben: sperrt den ganzen Rahmen, Linie in
+  der Mitte; beide mit `form: "ellipse"` nur die Ellipse), `auslage` (Kasse, Dosenpyramide, Vitrine
+  auf der Theke: sperrt nie, die Theke sperrt), `schwelle` (Bodenplatte vor der Tür, Rinne: begehbar,
+  ohne Mauer). **Tür:** Zugang nur, wenn ihre Unterkante höchstens eine Kachel über dem Fuß der Wand
+  unter ihr liegt oder ein begehbares Teil an ihrer Schwelle anschließt; sonst verdeckt sie nur
+  (Obergeschoss, Dach). **Körper:** Ein Dach bestimmt die Oberkante nur in seinen Spalten; Körper mit
+  verschiedenem Fuß (zurückgesetzter Seitenflügel) bleiben getrennt (kein Hüllrechteck) und bekommen
+  `teilbereiche` mit ihrem Fuß als Linie. **Vordach** (`dach` ohne Wand, `hoch`, `markise` mit Säulen)
+  über Stützen: darunter begehbar, das Dach knapp über der vordersten Stütze, jede Stütze mit ihrem
+  Fuß als Linie (`bauteiltiefe.py`). **Kanten:** Eine Treppe (oder ein anderes begehbares Teil) an
+  einem Teil der Kante eines Absatzes öffnet nur diesen Teil (Pfahlhaus mit Leiter); ein erhöhter
+  Absatz (im Körper oder auf einer Wand: Dachterrasse) hat auch hinten eine Mauer, wo kein Körper
+  dahinter sperrt. **Abgleich mit dem Bild:** Mit dem Katalogbild sperrt nur eine Zelle, in der
+  mindestens ein Viertel der Pixel deckt (Schatten, Giebelecken, zu weit gezogene Rahmen sperren
+  nicht). Prüfung „unsichtbare Wand“ (`python -m pipeline.abenteuer.bauteilpruefung`): gesperrte
+  Zellen über fast durchsichtigen Pixeln, Ziel 0, Ausnahmen nur mit Grund in `AUSNAHMEN`; dazu die
+  Zellen, die die Rahmen ohne Bild sperren würden (Hinweis zum Nachziehen der Rahmen). Flächen, die
+  erreichbar aussehen, aber keinen sichtbaren Zugang haben (Bühne ohne Treppe), sind Befunde für die
+  Bildwahl, keine unsichtbare Wand.
 - **Pilot Maple Falls (28.11.2026):** Dachbodentreppe im Zimmer auf der Bodenebene, Freitreppe der
   Schule begehbar bis zur untersten Stufe mit sperrenden Wangen, Sockel des Fahnenmasts, Laternen
   ohne Zaun mit Sockel (die in der Zaunlinie behalten `vorn`), Sitzflächen der Stühle, Bänke und

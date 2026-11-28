@@ -251,13 +251,13 @@ Im Schotter steckt eine vergilbte Pappkarte: „Riverton, einfache Fahrt, 1958�
 {wegCedarRivertonZugpartieBestanden: -> zugpartie_geloest}
 {rosalindGetroffen: -> zugpartie_angebot}
 ~ rosalindGetroffen = true
-Vor dem Stellwerk sitzt eine ältere Frau auf der Bank, die rechte Hand im Verband. #sprecher:erzaehler
+Vor dem Stellwerk sitzt eine ältere Frau auf der Bank, die rechte Hand im Verband. #sprecher:erzaehler #gehe:held>rosalind
 Marian Shaw. Seit dreiundzwanzig Jahren spiele ich mit Earl, dem Lokführer vom Güterzug. #sprecher:rosalind #stimmung:nachdenklich
 Ein Zug pro Vorbeifahrt. #sprecher:rosalind #stimmung:nachdenklich
 -> zugpartie_angebot
 
 === zugpartie_angebot ===
-Er hält seinen Zug auf einer Tafel aus dem Fenster, ich hänge meine Antwort ans Signal. Heute krieg ich die Tafel nicht hoch, und der Zug kommt gleich. #sprecher:rosalind #stimmung:nachdenklich
+Er hält seinen Zug auf einer Tafel aus dem Fenster, ich hänge meine Antwort ans Signal. Heute krieg ich die Tafel nicht hoch, und der Zug kommt gleich. #sprecher:rosalind #stimmung:nachdenklich #gehe:held>rosalind
 Mein erster Einfall ist der Läufer nach vorn. Schaust du drauf, bevor wir ihn aufhängen? #sprecher:rosalind #stimmung:nachdenklich
 + [Die Stellung ansehen]
     ~ beginneAufgaben("wegCedarRiverton.zugpartie")
@@ -268,7 +268,7 @@ Mein erster Einfall ist der Läufer nach vorn. Schaust du drauf, bevor wir ihn a
 
 === zugpartie_geloest ===
 ~ zugpartieErledigt = true
-Marian sieht auf das Brett. #sprecher:erzaehler
+Marian sieht auf das Brett. #sprecher:erzaehler #gehe:held>rosalind
 Der Läufer hätte gehangen. Und Earl sieht so etwas sofort. #sprecher:rosalind #stimmung:nachdenklich
 Du hängst den besseren Zug ans Signal. Der Güterzug rattert vorbei, aus dem Führerhaus winkt eine Hand mit einer Tafel. #sprecher:erzaehler
 Hier, die alte Signalkelle aus dem Stellwerk. Die brauch ich nicht mehr, seit es Strom gibt. #sprecher:rosalind #stimmung:nachdenklich

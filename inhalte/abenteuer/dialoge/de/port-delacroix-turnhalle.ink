@@ -81,7 +81,7 @@ VAR clubkampfPortDelacroixGewertet = false
 ~ tiefpunktGesehen = true
 Das Turnier ist in der Turnhalle der Schule. Unter dem Basketballkorb stehen Klapptische, die Bretter passen nicht zusammen. #sprecher:erzaehler
 Wenn jemand Fremdes hereinkommt, wird es einen Moment leiser. Du bist fremd hier, mit fünf Nadeln, eine aus Glas. #sprecher:erzaehler
-Aus Silicon Bay. Die waren hier, nach dem Sturm. #sprecher:remy #stimmung:bitter
+Aus Silicon Bay. Die waren hier, nach dem Sturm. #sprecher:remy #stimmung:bitter #gehe:remy>held
 Mit einem Lastwagen. Wir dachten, die bringen Decken. #sprecher:remy #stimmung:bitter
 Bildschirme haben sie gebracht, vierzig Stück. Damit die Kinder etwas zu tun haben. #sprecher:remy #stimmung:bitter
 Er stößt seinen Trompetenkasten mit dem Fuß an. #sprecher:erzaehler
@@ -137,7 +137,7 @@ Du nimmst das Brett in beide Hände. Es ist so schwer wie am ersten Tag. #sprech
 // Ambroses Thema endet hier und fehlt bis Kapitel 38 (Klangplan S51).
 === vorwurf_ende ===
 Er antwortet nicht. Er nickt, ein einziges Mal, wie jemand, der ein Urteil annimmt. #sprecher:erzaehler #musik:ambrose.ende
-Am Schiedsrichtertisch sitzt eine Frau mit weißem Haar. Du legst das Brett vor sie hin. #sprecher:erzaehler
+Am Schiedsrichtertisch sitzt eine Frau mit weißem Haar. Du legst das Brett vor sie hin. #sprecher:erzaehler #gehe:held>odile
 * [„Ich gebe die Partie auf. Die gegen ihn.“]
 - * [„Schreiben Sie null. Das Brett bleibt, solange ich spiele.“]
 - Sie sieht dich lange an. Sie hat sehr ruhige Hände. #sprecher:erzaehler
@@ -318,11 +318,13 @@ Sie steht auf. Sie ist nicht groß. #sprecher:erzaehler
 Aber als sie steht, steht die ganze Halle mit ihr. #sprecher:erzaehler
 Das war deine Partie. Jeder hier hat es gesehen. #sprecher:odile #stimmung:laechelt
 Niemand klatscht. Aber Gesichter, die dich vor einer Woche nicht angesehen haben, sehen dich an. #sprecher:erzaehler
-Remy steht an der Wand, die Trompete unter dem Arm. Er sagt nichts. #sprecher:erzaehler
+Remy steht an der Wand, die Trompete unter dem Arm. Er sagt nichts. #sprecher:erzaehler #schwenk:remy
 Er nickt. Einmal. #sprecher:erzaehler #pause
-{nadelPortDelacroix > 0: Die Nadel ist eine kleine Lyra aus Messing, grün angelaufen, wo das Salzwasser war. Miss Odile steckt sie dir an, neben das Glas. #sprecher:erzaehler}
+{nadelPortDelacroix > 0:
+    Die Nadel ist eine kleine Lyra aus Messing, grün angelaufen, wo das Salzwasser war. Miss Odile steckt sie dir an, neben das Glas. #sprecher:erzaehler #schwenk:held
+}
 * [Zum Schiedsrichtertisch gehen]
-- Du legst die Hand auf den Geigenkasten. Du öffnest ihn nicht. #sprecher:erzaehler
+- Du legst die Hand auf den Geigenkasten. Du öffnest ihn nicht. #sprecher:erzaehler #schwenk:held
 Noch nicht. #sprecher:erzaehler
 -> END
 
@@ -343,7 +345,7 @@ Spielst du ein Simultan gegen die Kinder der Stadt? Jedes Kind gibt einen Dollar
 // Kapitel 40: Remys Entschuldigung; der Held gibt ihm halb recht. Miss Odile gibt die Karte
 // Schutzengel (Szene 69).
 ~ simultanGedankt = true
-Jedes Kind legt einen Dollar in die Blechdose. Am dritten Brett verliert Remy knapp, legt seinen Dollar hinein und bleibt sitzen. #sprecher:erzaehler
+Jedes Kind legt einen Dollar in die Blechdose. Am dritten Brett verliert Remy knapp, legt seinen Dollar hinein und bleibt sitzen. #sprecher:erzaehler #gehe:held>remy
 {batisteGetroffen:Ich hab dich beobachtet, die ganze Woche. Mit dem Karren, bei Batiste.|Ich hab dich beobachtet, die ganze Woche. Mit dem Karren.} #sprecher:remy #stimmung:still
 Du redest mit dem Brett. Ich weiß nicht, warum. #sprecher:remy #stimmung:nachdenklich
 Aber du spielst allein. #sprecher:remy #stimmung:nachdenklich
@@ -351,7 +353,7 @@ Tut mir leid. Die mit dem Glas haben uns Bildschirme gebracht, als wir Decken ge
 * [„Du hattest nicht ganz unrecht. Den Zug fand ich nicht.“]
 - Remy sieht dich lange an. Dann nimmt er die Trompete aus dem Kasten und spielt das Schnelle. #sprecher:erzaehler #musik:odile.tanz
 Die ganze Halle klatscht im Takt. Mama tanzt mit einem Mann aus dem Notzelt. #sprecher:erzaehler
-Miss Odile drückt dir eine Karte in die Hand: ein kleiner Engel mit einem Schild. #sprecher:erzaehler
+Miss Odile drückt dir eine Karte in die Hand: ein kleiner Engel mit einem Schild. #sprecher:erzaehler #gehe:odile>held
 Damit du nicht wieder etwas verlierst, was dir wichtig ist. #sprecher:odile #stimmung:laechelt
 ~ gibKarte("schutzengel")
 Sie legt die Hand auf den Geigenkasten an deiner Seite. #sprecher:erzaehler

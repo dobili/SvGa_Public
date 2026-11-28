@@ -78,9 +78,9 @@ VAR revancheDesertSprings = false
 === garage_wartet ===
 {
 - not miraSteinGesehen:
-    Mira ist im Canyon, auf ihrem Stein. Ohne sie fängt hier nichts an. #sprecher:tomas #stimmung:neutral
+    Mira ist im Canyon, auf ihrem Stein. Ohne sie fängt hier nichts an. #sprecher:tomas #stimmung:neutral #gehe:tomas>held
 - else:
-    Warst du schon am Felsbogen, wenn die Sonne untergeht? Das sieht hier jeder einmal, dann reden wir. #sprecher:tomas #stimmung:laechelt
+    Warst du schon am Felsbogen, wenn die Sonne untergeht? Das sieht hier jeder einmal, dann reden wir. #sprecher:tomas #stimmung:laechelt #gehe:tomas>held
 }
 -> END
 
@@ -134,7 +134,7 @@ Dot sagt, du sollst erst zu Mr. Okoro. #sprecher:mira #stimmung:neutral
 ~ miraClubkampfEingeleitet = true
 Ganz Desert Springs passt in die Garage. Buck mit Zahnstocher, Dot mit Lockenwicklern, Mr. Okoro mit einem Buch, falls es langweilig wird. #sprecher:erzaehler
 Die Nadel liegt auf einem Ölkanister. Ein kleiner Kaktus aus Kupfer, mit einer einzigen Blüte. #sprecher:erzaehler #bild:nadel_kaktus
-Karten? #sprecher:tomas #stimmung:ueberrascht #bild:aus
+Karten? #sprecher:tomas #stimmung:ueberrascht #bild:aus #gehe:tomas>held
 Nur, wenn du willst. Dann kommentiere ich. #sprecher:ambrose #stimmung:nachdenklich
 Aber du entscheidest. #sprecher:ambrose #stimmung:nachdenklich
 Ich habe gelernt, was geschieht, wenn es andersherum läuft. #sprecher:ambrose #stimmung:still
@@ -220,7 +220,7 @@ Jetzt. #sprecher:mira #stimmung:laechelt
     Du hast mich geschlagen. #sprecher:mira #stimmung:ueberrascht
 }
 Noch mal. Jetzt. #sprecher:mira #stimmung:nachdenklich #musik:aus #pause:3
-Morgen. #sprecher:tomas #stimmung:nachdenklich
+Morgen. #sprecher:tomas #stimmung:nachdenklich #gehe:tomas>held
 Jetzt! #sprecher:mira #stimmung:bitter
 Mira. #sprecher:tomas #stimmung:nachdenklich
 Sie verschränkt die Arme. Dann drückt sie dir widerwillig den Kupferkaktus in die Hand. #sprecher:erzaehler

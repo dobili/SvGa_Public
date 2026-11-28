@@ -249,7 +249,7 @@ Juno sitzt auf der untersten Stufe der Tribüne, auf jedem Knie ein Tagebuch. #s
     Das geht genau auf. Ich schreib es trotzdem nur mit Bleistift. #sprecher:juno #stimmung:nachdenklich
 }
 Über ihr winkt Slick mit beiden Armen. Tamsin hält ihm von hinten den Mund zu. #sprecher:erzaehler
-{rivale} kommt von den Tischen am anderen Ende. {rv_Sein}e Runde ist längst vorbei. #sprecher:erzaehler
+{rivale} kommt von den Tischen am anderen Ende. {rv_Sein}e Runde ist längst vorbei. #sprecher:erzaehler #gehe:victor>held
 {rv_Er} hält dir eine Wasserflasche hin. #sprecher:erzaehler
 Trink. Mein Vater sagt, Wasser zwischen zwei Runden bringt zwölf Elo. #sprecher:victor #stimmung:laechelt
 Er hat es nachgemessen. Leider stimmt es. #sprecher:victor #stimmung:lacht
@@ -297,11 +297,11 @@ Seine Haare fallen ihm über die Ohren. #sprecher:erzaehler
 // Roman Kapitel 62: Nova spricht allein, Dr. Lin legt die Mappe hin, die Bildschirme gehen aus
 // (abschaltton, das Konzernmotiv kehrt nicht wieder), Victor stellt sich neben Nova, acht Clubs stehen.
 ~ aussageGesehen = true
-Die Scheinwerfer gehen an. Die Turnierleiterin klopft an das Mikrofon. #sprecher:erzaehler #musik:aus #klang:scheinwerfer
+Die Scheinwerfer gehen an. Die Turnierleiterin klopft an das Mikrofon. #sprecher:erzaehler #musik:aus #klang:scheinwerfer #schwenk:turnierleiterin
 Es wird nicht sofort still. Dann wird es still. #sprecher:erzaehler
 Die Turnierleitung hat eine Erklärung entgegengenommen. Die Betroffene möchte selbst sprechen. #sprecher:turnierleiterin #stimmung:nachdenklich
 Nova geht nach vorn. Allein. #sprecher:erzaehler
-Dr. Lin bleibt zwei Schritte hinter ihr. Novas Knie zittern, und sie drückt sie durch. #sprecher:erzaehler
+Dr. Lin bleibt zwei Schritte hinter ihr. Novas Knie zittern, und sie drückt sie durch. #sprecher:erzaehler #gehe:lin>nova
 {novaHilfeZugesagt: Du stehst in der ersten Reihe, wie versprochen. Sie sucht dich und findet dich. #sprecher:erzaehler}
 Ich bin sechzehn. Seit zwei Jahren habe ich in jedem Turnier ein Gerät im Ohr getragen, das mir Züge angesagt hat. #sprecher:nova #stimmung:ernst
 * [Zuhören]
@@ -329,10 +329,10 @@ Ich nenne einen Namen, weil er auf den Verträgen steht: Mr. Dorrance, Vertrieb.
 -> aussage_victor
 
 === aussage_victor ===
-Graham Hale steht bei den Sponsoren, ein Telefon in der Hand und eines am Ohr, und hat beide vergessen. Sein Gesicht ist grau. #sprecher:erzaehler
+Graham Hale steht bei den Sponsoren, ein Telefon in der Hand und eines am Ohr, und hat beide vergessen. Sein Gesicht ist grau. #sprecher:erzaehler #schwenk:grahamHale
 Das wusste ich nicht. Ich habe die Engine gebaut. #sprecher:grahamHale #stimmung:ueberrascht
 Für das Training. Ich habe nie … #sprecher:grahamHale #stimmung:ueberrascht
-Neben ihm steht {rivale}, im zu großen Pullover. {rv_Er} geht los, quer durch die Halle, und stellt sich neben Nova. #sprecher:erzaehler #musik:victor.warm #gehe:victor>nova
+Neben ihm steht {rivale}, im zu großen Pullover. {rv_Er} geht los, quer durch die Halle, und stellt sich neben Nova. #sprecher:erzaehler #musik:victor.warm #gehe:victor>nova #schwenk:nova
 Nicht vor sie. Neben sie. #sprecher:erzaehler
 Ich hab es gesehen. In Silicon Bay, im Januar. #sprecher:victor #stimmung:bitter
 Und ich hab es keinem gesagt, der etwas hätte tun können. #sprecher:victor #stimmung:bitter
@@ -362,7 +362,7 @@ Acht Clubs stehen. Nova sucht, und sie findet ihre Eltern – sie stehen auch. #
 // Roman Kapitel 63, vor der Partie: Kade ist nicht da; die vierte Karte mit goldenem Rand.
 === halbfinale_vorher ===
 ~ halbfinaleVorherGesehen = true
-Kade Sterling gibt dir die Hand, ohne dich anzusehen. Er ist nicht unfreundlich. #sprecher:erzaehler
+Kade Sterling gibt dir die Hand, ohne dich anzusehen. Er ist nicht unfreundlich. #sprecher:erzaehler #gehe:kade>held
 Er ist nicht da. #sprecher:erzaehler
 Am Rand schwenkt der Funkprüfer sein Gerät, sieht auf die Anzeige und schüttelt den Kopf. #sprecher:erzaehler
 Er sucht an den Ohren. Seit das Mädchen ausgesagt hat, wissen die anderen, dass dort gesucht wird. #sprecher:ambrose #stimmung:nachdenklich
@@ -439,7 +439,7 @@ Ein Raunen geht durch die Halle. Slick, irgendwo oben: „Was macht {held} da?�
 === halbfinale_danach ===
 ~ halbfinaleDanachGesehen = true
 Kade sitzt da, einen Schuh ausgezogen, und sieht auf seinen König. Das Gerät hat er zwei Jahre bei sich getragen, erst in der Tasche, zuletzt im Schuh. #sprecher:erzaehler
-Du gehst um den Tisch und hältst ihm die Hand hin. Er nimmt sie. #sprecher:erzaehler
+Du gehst um den Tisch und hältst ihm die Hand hin. Er nimmt sie. #sprecher:erzaehler #gehe:held>kade
 Ich hab ihn nicht gesehen. Ich hab seit dem Frühjahr kein Brett mehr angeguckt. #sprecher:kade #stimmung:bitter
 Ich war mal richtig gut. In der achten Klasse. #sprecher:kade #stimmung:bitter
 * [„Dann bist du es noch. Frag Nova.“]
@@ -487,7 +487,7 @@ Und den nicht einmal allein. #sprecher:ambrose #stimmung:lacht
 ~ vorDemFinaleGesehen = true
 Hinter der Halle ist ein langer, kahler Gang mit Neonlicht und einem Getränkeautomaten. #sprecher:erzaehler #musik:aus #geraeusch:gang
 Du sitzt auf dem Boden und wartest, dass deine Hände aufhören zu zittern. #sprecher:erzaehler
-Am anderen Ende stehen Graham Hale und {rivale}. Der Gang trägt jedes Wort. #sprecher:erzaehler
+Am anderen Ende stehen Graham Hale und {rivale}. Der Gang trägt jedes Wort. #sprecher:erzaehler #gehe:victor>grahamHale #schwenk:grahamHale
 Graham hält kein Telefon in der Hand. #sprecher:erzaehler
 Acht Jahre habe ich jede Partie nachgerechnet. Ich bin kein Spieler. #sprecher:grahamHale #stimmung:nachdenklich
 Ich bin Ingenieur. Ich kann messen. #sprecher:grahamHale #stimmung:nachdenklich
@@ -506,7 +506,7 @@ Probier's. Es ist luftig. #sprecher:victor #stimmung:laechelt
 -> vor_dem_finale_mama
 
 === vor_dem_finale_mama ===
-Mama kommt den Gang herunter und setzt sich neben dich auf den Boden. #sprecher:erzaehler #musik:mama.ruhig #gehe:mama>held
+Mama kommt den Gang herunter und setzt sich neben dich auf den Boden. #sprecher:erzaehler #musik:mama.ruhig #gehe:mama>held #schwenk:held
 Ich hatte auch mal so ein Finale. Fünfundzwanzig Jahre dachte ich, das Wichtigste daran war das Verlieren. #sprecher:mutter #stimmung:nachdenklich
 Ich hab das Formular wieder angeguckt. Nicht Zug dreiunddreißig. #sprecher:mutter #stimmung:laechelt
 Die anderen zweiunddreißig. Die waren richtig gut. #sprecher:mutter #stimmung:laechelt
@@ -539,7 +539,7 @@ Aus der Halle kommt ein Gong. Deine Hände zittern nicht mehr. #sprecher:erzaehl
     Auf der Bühne steht ein einziger Tisch mit einem Brett aus Holz, unter einem Scheinwerfer. Du siehst nur den Lichtkreis. #sprecher:erzaehler #musik:aus
     {rivale} kommt im zu großen Pullover. {rv_Er} dreht vor der Schiedsrichterin die Taschen nach außen, obwohl niemand es verlangt. #sprecher:erzaehler
 }
-Keine Karten. Keine Hilfen. #sprecher:turnierleiterin #stimmung:ernst
+Keine Karten. Keine Hilfen. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held
 + [„Ich bin bereit.“]
     {rv_Sein}e Hand ist trocken und warm. #sprecher:erzaehler
     ~ beginnePartie("capitalArena.finale")

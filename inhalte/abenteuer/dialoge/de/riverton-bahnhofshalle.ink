@@ -94,11 +94,11 @@ Die meisten wollen es nicht wissen, sie wollen nur schneller sein. #sprecher:har
 // Kapitel 19: Pops stellt ihn vor; die große Uhr tickt so laut, dass man es im Bauch spürt.
 ~ harlanGetroffen = true
 Unter der großen Uhr sitzt ein Mann mit Lupenbrille auf einer Bank und sieht auf ein Brett. Er bewegt sich nicht. #sprecher:erzaehler
-Der Mann vom Zeitungsstand ruft zu euch herüber. #sprecher:erzaehler
+Der Mann vom Zeitungsstand ruft zu euch herüber. #sprecher:erzaehler #schwenk:pops
 Mr. Harlan. Uhrmacher. #sprecher:pops #stimmung:laechelt
 Zieht die da oben jeden Morgen auf, seit zweiundvierzig Jahren. #sprecher:pops #stimmung:laechelt
 Wenn du mit ihm spielst, bring Zeit mit. Oder nimm ihm welche weg. #sprecher:pops #stimmung:lacht
-Gegen den hab ich mal gespielt, bei meiner Cousine. Eine Stunde für zwölf Züge. #sprecher:juno #stimmung:ueberrascht
+Gegen den hab ich mal gespielt, bei meiner Cousine. Eine Stunde für zwölf Züge. #sprecher:juno #stimmung:ueberrascht #schwenk:held
 Und dann hat er gewonnen. #sprecher:juno #stimmung:ueberrascht
 Mr. Harlan hebt den Kopf, sehr langsam. Hinter den Gläsern sind seine Augen riesig. #sprecher:erzaehler
 -> harlan_angebot

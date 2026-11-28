@@ -101,7 +101,7 @@ VAR angesprochen = false
 ~ bigJoeGetroffen = true
 ~ elmStreetBekannt = true
 {angesprochen:Vom Pokalregal kommt ein Mann herüber wie aus demselben Stück wie der Ofen. Er stellt ein Schachbrett aus Stahl vor dir ab.|Am Ende des Raums, unter dem Pokalregal, sitzt ein Mann wie aus demselben Stück wie der Ofen. Vor ihm ein Schachbrett aus Stahl.} #sprecher:erzaehler
-Er setzt eine Figur hin, als wäre sie aus Glas. #sprecher:erzaehler
+Er setzt eine Figur hin, als wäre sie aus Glas. #sprecher:erzaehler #gehe:priya>bigJoe
 Eine Fesselung ist wie ein Kranhaken, Priya. Was dranhängt, kann nicht weg. #sprecher:bigJoe #stimmung:laechelt #brett:fesselung
 Ein Spieß ist eine Fesselung von hinten. Statik. #sprecher:priya #stimmung:nachdenklich #brett:turmspiess.1
 Statik! #sprecher:bigJoe #stimmung:lacht
@@ -290,8 +290,8 @@ Bleibst du? Wird spät. #sprecher:bigJoe #stimmung:laechelt
 // Kapitel 28 (Roman): das Fest; bei Big Joes Pokal wird es kurz leise.
 ~ feierGesehen = true
 {kaufGesehen:Big Joe holt einen Schinken aus der Kühltruhe in seiner Garage.|Jemand holt einen Schinken aus dem Kühlraum.} Priya steigt auf einen Stuhl und hält eine Rede über Tragwerke. Alle klatschen. #sprecher:erzaehler #musik:ironwood.feier
-Hank, der sonst drei Wörter am Tag sagt, erzählt Mama, was aus jedem geworden ist. Der Reihe nach, mit Jahreszahlen. #sprecher:erzaehler
-Laurie kam mit neun zum ersten Mal her, an der Hand ihres Vaters. Hat das Stahlbrett angefasst und gesagt: Das ist kalt. #sprecher:bigJoe #stimmung:froh
+Hank, der sonst drei Wörter am Tag sagt, erzählt Mama, was aus jedem geworden ist. Der Reihe nach, mit Jahreszahlen. #sprecher:erzaehler #schwenk:hank
+Laurie kam mit neun zum ersten Mal her, an der Hand ihres Vaters. Hat das Stahlbrett angefasst und gesagt: Das ist kalt. #sprecher:bigJoe #stimmung:froh #schwenk:held
 Den Pokal von 2001 hatte ich schon gekauft. Vorher. #sprecher:bigJoe #stimmung:nachdenklich
 So sicher war ich. #sprecher:bigJoe #stimmung:nachdenklich
 Wo ist er? #sprecher:mutter #stimmung:ueberrascht #musik:aus
@@ -349,7 +349,7 @@ Ich weiß. Jetzt. #sprecher:bigJoe #stimmung:nachdenklich #musik:karte
 -> mama_partie_angebot
 
 === mama_partie_angebot ===
-Am Stahlbrett. Mama hat Weiß. #sprecher:erzaehler
+Am Stahlbrett. Mama hat Weiß. #sprecher:erzaehler #gehe:held>bigJoe #schwenk:held
 Sie sieht die Figuren an, eine nach der anderen, als müsste sie sich an ihre Namen erinnern. #sprecher:erzaehler
 + [„Ich bin bereit.“]
     Ihre Hand zittert, als sie den ersten Bauern anfasst. Damenbauer, zwei Felder, dann der daneben. #sprecher:erzaehler

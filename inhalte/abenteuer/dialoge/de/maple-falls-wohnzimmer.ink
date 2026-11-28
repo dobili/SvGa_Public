@@ -124,7 +124,7 @@ Man gewöhnt sich dran, sagt die Maklerin. Nach einer Woche hört man ihn nicht 
     Ich auch. #sprecher:mutter #stimmung:bitter #pause
 - Mama fragt nicht, wie es dir geht. Dafür bist du ihr dankbar. #sprecher:erzaehler
 Eins noch. #sprecher:mutter #stimmung:nachdenklich
-Sie schiebt dir mit dem Fuß eine Kiste hin. Aus Holz, nicht aus Pappe. #sprecher:erzaehler #bild:kiste_whitlock #schwenk:held
+Sie schiebt dir mit dem Fuß eine Kiste hin. Aus Holz, nicht aus Pappe. #sprecher:erzaehler #bild:kiste_whitlock #schwenk:held #gehe:mutter>held
 Auf dem Deckel, in steiler, altmodischer Schrift: „Whitlock – nicht wegwerfen.“ #sprecher:erzaehler
 Stand im Flur. Die Vorbesitzerin. #sprecher:mutter #stimmung:nachdenklich #bild:aus
 Sie hat hier gewohnt, seit … immer, glaube ich. #sprecher:mutter #stimmung:nachdenklich
@@ -324,7 +324,7 @@ Und wenn ich gewinne, räumst du die Spülmaschine aus. #sprecher:mutter #stimmu
 {brettBeruehrt:
     Du hast die Hand schon an der Klinke. Aber oben auf dem Dachboden steht das Brett, und es lässt dich nicht los. #sprecher:erzaehler
 - else:
-    Die Stadt läuft nicht weg. Heute ist Umzug. #sprecher:mutter #stimmung:muede
+    Die Stadt läuft nicht weg. Heute ist Umzug. #sprecher:mutter #stimmung:muede #schwenk:mutter
     Sieh dich lieber erst auf dem Dachboden um, da oben steht noch alles voll. #sprecher:mutter #stimmung:muede
 }
 -> END
@@ -364,10 +364,10 @@ Setz dich, Spatz. Die Pommes kommen gleich. #sprecher:mutter #stimmung:laechelt
 
 === diner_abend ===
 Das Diner an der Hauptstraße ist lang und schmal wie ein Eisenbahnwagen. Rote Bänke, eine Theke aus Blech. #sprecher:erzaehler #musik:diner #geraeusch:diner_kueche #klang:tuerglocke #schwenk:hector
-Es riecht nach Zwiebeln und Kaffee. Aus der Musikbox kommt leise ein altes Lied. #sprecher:erzaehler
+Es riecht nach Zwiebeln und Kaffee. Aus der Musikbox kommt leise ein altes Lied. #sprecher:erzaehler #gehe:held>mutterDiner
 Bestellung läuft! #sprecher:hector #stimmung:froh
 {hectorGetroffen:Hector ruft es in die Küche, obwohl außer ihm niemand in der Küche ist.|Er ruft es in die Küche, obwohl außer ihm niemand in der Küche ist. Auf seiner Schürze steht „Hector“.} #sprecher:erzaehler
-Er legt euch Papiersets hin. Darauf ein Schachbrett: „Rätsel der Woche: Weiß zieht und setzt in einem Zug matt.“ #sprecher:erzaehler
+Er legt euch Papiersets hin. Darauf ein Schachbrett: „Rätsel der Woche: Weiß zieht und setzt in einem Zug matt.“ #sprecher:erzaehler #gehe:hector>held #schwenk:held
 Nimm zwei. Ist schwer diese Woche. #sprecher:hector #stimmung:nachdenklich
 Ich krieg's nicht raus. #sprecher:hector #stimmung:nachdenklich
 * [Das Rätsel ansehen]

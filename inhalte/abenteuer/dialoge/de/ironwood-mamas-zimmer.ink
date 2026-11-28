@@ -102,7 +102,7 @@ Was sonst. #sprecher:ambrose #stimmung:laechelt
 // Lektorat 19.11.2026: Vor der Begrüßung führt Oma Ruth erst herein (oma_ruth); vorher wäre die
 // Beschreibung danach doppelt und die Führung ins Zimmer falsch.
 {not fotoGefunden:
-    Oma Ruth steht noch an der Tür und wartet. Erst einmal hallo sagen. #sprecher:erzaehler
+    Oma Ruth steht noch an der Tür und wartet. Erst einmal hallo sagen. #sprecher:erzaehler #schwenk:omaRuth
     -> END
 }
 {medailleGesehen:
@@ -118,7 +118,7 @@ An der Wand hängt eine Medaille an einem blauen Band. Silber. #sprecher:erzaehl
 
 === partieformular ===
 {not fotoGefunden:
-    Oma Ruth steht noch an der Tür und wartet. Erst einmal hallo sagen. #sprecher:erzaehler
+    Oma Ruth steht noch an der Tür und wartet. Erst einmal hallo sagen. #sprecher:erzaehler #schwenk:omaRuth
     -> END
 }
 {partieformular2001Gesehen:

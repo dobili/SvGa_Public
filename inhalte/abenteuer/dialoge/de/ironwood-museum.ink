@@ -160,10 +160,10 @@ Länger. #sprecher:ambrose #stimmung:still
 }
 ~ glasfunkeGefunden = true
 In einem Schaukasten funkelt ein kleiner Glassplitter, geschliffen wie ein Edelstein. Ein Funke aus Glas. #sprecher:erzaehler
-Mr. Teague nickt: „Nimm ihn, er gehört niemandem.“ #sprecher:erzaehler
+Mr. Teague nickt: „Nimm ihn, er gehört niemandem.“ #sprecher:erzaehler #schwenk:teague
 ~ gibFund("glasfunke")
 {not abschiedGesehen:
-    Hübsch. Aber in meinem Kaffeehaus hätte er nicht gebrannt. #sprecher:ambrose #stimmung:laechelt
+    Hübsch. Aber in meinem Kaffeehaus hätte er nicht gebrannt. #sprecher:ambrose #stimmung:laechelt #schwenk:held
 }
 -> END
 

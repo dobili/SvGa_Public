@@ -192,7 +192,7 @@ Er hat gesagt, die gehört dem, der Dash zum Schweigen bringt. #sprecher:rosie #
 -> dash_victor
 
 === dash_victor ===
-{rivale} ist über den Platz gekommen und hat die letzten Züge gesehen. {rv_Er} hat nichts gegessen. #sprecher:erzaehler
+{rivale} ist über den Platz gekommen und hat die letzten Züge gesehen. {rv_Er} hat nichts gegessen. #sprecher:erzaehler #gehe:victor>held
 Er verliert jeden Tag. Seine Genauigkeit liegt bei sechzig Prozent. #sprecher:victor #stimmung:nachdenklich
 Warum kommt er wieder? #sprecher:victor #stimmung:nachdenklich
 Es ist keine Verachtung in der Frage. {rv_Er} will es wissen. #sprecher:erzaehler

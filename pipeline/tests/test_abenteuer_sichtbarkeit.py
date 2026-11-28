@@ -1,0 +1,68 @@
+"""Dauertest der Sichtbarkeitsprüfung (pipeline/abenteuer/sichtbarkeit.py).
+
+Warum: Befunde des Autors (28.11.2026): Juno umarmte den Helden nach dem Sieg gegen den Coach und
+stand nicht im Bild; Hale gab jedem die Hand, ohne im Bild zu sein. Wer spricht oder handelt, steht
+im Hochformat im Ausschnitt der Kamera, wer dich berührt, steht bei dir. Jeder Fund ist behoben oder
+steht mit Grund in sichtbarkeit_geprueft.py: „0 offen“.
+"""
+
+from pathlib import Path
+
+from pipeline.abenteuer import sichtbarkeit, sichtbarkeit_kamera
+from pipeline.abenteuer.sichtbarkeit import NAEHE, funde, lesetext, offene
+from pipeline.abenteuer.sichtbarkeit_geprueft import GEMELDET, GEPRUEFT
+
+INK = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer" / "dialoge" / "de"
+
+
+def test_keine_offenen_funde():
+    """Hochformat und Nähe: jede Stelle behoben oder mit Grund eingetragen."""
+    offen = [sichtbarkeit.zeile_fuer(f, o) for f, o in offene(funde())]
+    assert offen == [], "beheben oder in sichtbarkeit_geprueft.py:\n" + "\n".join(offen)
+
+
+def test_eintraege_gibt_es_noch():
+    """Jeder Eintrag trifft noch einen Fund (sonst ist er veraltet und gehört gelöscht)."""
+    schluessel = {f.schluessel for f, _ in funde()}
+    assert [s for s in [*GEPRUEFT, *GEMELDET] if s not in schluessel] == []
+
+
+def test_juno_ohne_gehe_waere_ein_fund(monkeypatch):
+    """Der Befund des Autors: Ohne ``#gehe:junoClub>held`` umarmt Juno aus sechs Feldern."""
+    from pipeline.abenteuer.inkfluss import lies
+
+    echt = sichtbarkeit._fluss
+
+    def ohne_gehe(daten, datei):
+        if datei != "maple-falls-clubraum":
+            return echt(daten, datei)
+        text = (INK / f"{datei}.ink").read_text(encoding="utf-8")
+        return lies(
+            text.replace("fällt. #sprecher:erzaehler #gehe:junoClub>held", "fällt. #sprecher:erzaehler")
+        )
+
+    monkeypatch.setattr(sichtbarkeit, "_fluss", ohne_gehe)
+    stellen = {(f.pruefung, f.wer, f.knoten) for f, _ in funde()}
+    assert ("naehe", "juno", "coach_nach_sieg") in stellen
+    assert ("ausser_sicht", "juno", "coach_nach_sieg") in stellen
+
+
+def test_ausschnitt_wie_die_app():
+    """Hochformat 390 × 844 bei ZOOM 3: 130 × 281⅓ Kartenpixel, unten 80 (Knöpfe), mit Dialog 108."""
+    hoch = sichtbarkeit_kamera.ansicht("hoch")
+    assert round(hoch.breite) == 130 and hoch.raender == (19, 80, 0, 0)
+    assert hoch.dialograender[1] == 108
+    # Clubraum 26 × 15, Held neben dem Coach (15,5): Juno auf (22,8) außer Sicht, Sam daneben nicht.
+    ecke = sichtbarkeit_kamera.ausschnitt(hoch, (26, 15), sichtbarkeit_kamera.kachelmitte((15, 5)), None)
+    assert not sichtbarkeit_kamera.im_bild(hoch, ecke, (22, 8))
+    assert sichtbarkeit_kamera.im_bild(hoch, ecke, (16, 5))
+
+
+def test_muster():
+    """Nähe-Wendungen und der lesbare Zeilenanfang."""
+    assert NAEHE.search("Juno umarmt dich so heftig")
+    assert NAEHE.search("Der Mann gibt jedem die Hand, auch dir.")
+    assert NAEHE.search("Bell steckt dir ein Abzeichen an")
+    assert not NAEHE.search("Juno winkt dir vom Nebentisch zu")
+    assert lesetext("{not x:Juno umarmt dich") == "Juno umarmt dich"
+    assert lesetext("{rv_Er} sieht auf deine Nadel.").startswith("Er sieht")

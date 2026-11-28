@@ -60,7 +60,7 @@ Alle Neune! … Na ja, acht. #sprecher:henrik #stimmung:laechelt
 }
 ~ kegelKerbeGefunden = true
 Am Ende der Bahn steht ein Kegel mit einer tiefen Kerbe. #sprecher:erzaehler
-Henrik ruft vom Tresen. #sprecher:erzaehler
+Henrik ruft vom Tresen. #sprecher:erzaehler #schwenk:henrik
 1979 hab ich mit dem alle Neune geworfen. Die Kerbe ist vom Jubeln. #sprecher:henrik #stimmung:laechelt
 ~ gibFund("kegelKerbe")
 -> END

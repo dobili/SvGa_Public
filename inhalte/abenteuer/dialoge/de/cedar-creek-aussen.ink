@@ -115,7 +115,7 @@ Unten im Archiv steht noch ein Karton. #sprecher:erzaehler
 === sterne_angebot ===
 // Anwesenheit (25.11.2026): Mae, Dex und Mrs. Okafor stehen jetzt am Steg (cedarCreek.maeSteg,
 // dexSteg, okaforSteg), solange die Sternennacht aussteht; Maes Teleskop steht schon dort.
-Es wird dunkel. Am Steg breiten Mae, Dex und Juno eine Decke aus. #sprecher:erzaehler #uhr:abend #schwenk:steg
+Es wird dunkel. Am Steg breiten Mae, Dex und Juno eine Decke aus. #sprecher:erzaehler #uhr:abend #schwenk:maeSteg
 Mrs. Okafor hat eine Thermoskanne dabei. #sprecher:erzaehler
 Da bist du ja! Gleich geht es los! #sprecher:mae #stimmung:froh
 * [Dazusetzen]
@@ -135,7 +135,7 @@ Da bist du ja! Gleich geht es los! #sprecher:mae #stimmung:froh
 // dann das Nachtstück.
 // sternennachtGesehen erst am Ende (sterne_ende): Wer mitten in der Nacht abbricht, bekommt die
 // Sternennacht am Steg wieder angeboten, sonst bliebe die Quest offen (19.11.2026).
-Mae hat ein Teleskop aufgebaut, das größer ist als sie selbst. #sprecher:erzaehler #musik:aus #geraeusch:grillen #licht:nacht #teilchen:sternschnuppen #uhr:nacht
+Mae hat ein Teleskop aufgebaut, das größer ist als sie selbst. #sprecher:erzaehler #musik:aus #geraeusch:grillen #licht:nacht #teilchen:sternschnuppen #uhr:nacht #gehe:held>maeSteg #schwenk:held
 Dex hat eine rote Lampe gebastelt, „damit die Augen sich nicht erschrecken“. Alle paar Minuten geht sie aus. #sprecher:erzaehler
 Die da ist Kassiopeia. Sieht aus wie ein W. #sprecher:mae #stimmung:laechelt
 Und das ist der Große Wagen, und das … #sprecher:mae #stimmung:laechelt
@@ -236,7 +236,7 @@ Ein Kind mit einem Radiergummi als Dame. #sprecher:ambrose #stimmung:lacht
 === ende_akt1_bus ===
 // Juno fährt mit im Bus; zu Hause steht sie wieder an ihren Plätzen (regeln/gefolge.ts).
 ~ begleiter = ""
-Hinter euch hupt der Bus. Mr. Kettering fährt, wie er seit einunddreißig Jahren fährt. #sprecher:erzaehler #klang:bus_hupe
+Hinter euch hupt der Bus. Mr. Kettering fährt, wie er seit einunddreißig Jahren fährt. #sprecher:erzaehler #klang:bus_hupe #gehe:held>kettering
 Die Witwe. – Der Hühnerstall. – Achtung, der lange Otis. #sprecher:kettering #stimmung:laechelt #musik:busfahrt #geraeusch:bus_innen
 Sam schläft nach der dritten Kurve ein, den Kopf auf dem Schachkoffer. #sprecher:erzaehler
 Vorn rechnet der Coach etwas auf einem Spielbericht. Keine Schachaufgabe: Zahlen mit Dollarzeichen. #sprecher:erzaehler
@@ -292,7 +292,7 @@ Antworten kannst du ihm nicht, nicht vor den anderen. #sprecher:erzaehler
 {nachtImLesesaal: Am Morgen liegt Nebel auf dem Bach. Irgendwo surrt eine Angelschnur. #sprecher:erzaehler #klang:angelschnur}
 Im Schilf am Steg glänzt etwas Rostiges: ein großer Schlüssel mit einem runden Griff. #sprecher:erzaehler
 {not rosaGetroffen: Am Ende des Stegs sitzt eine Frau mit Angel. Sie dreht sich nicht um. #sprecher:erzaehler}
-Den hat ein Angler verloren. Vor zwei Jahren schon. #sprecher:rosa #stimmung:nachdenklich
+Den hat ein Angler verloren. Vor zwei Jahren schon. #sprecher:rosa #stimmung:nachdenklich #schwenk:rosa
 Nimm ihn mit. Vielleicht findest du das Schloss. #sprecher:rosa #stimmung:laechelt
 ~ gibFund("schluessel")
 -> END
@@ -527,7 +527,7 @@ Sie hat nicht gefragt, warum. Sie fragt in letzter Zeit weniger. #sprecher:erzae
 // sie mitten im Gespräch, und am Schluss gehen sie zur Bibliothek.
 === team_kommt ===
 Über dem Ort schlägt die Uhr acht. Auf der Straße klappert ein Bus. #sprecher:erzaehler #klang:bus
-Dann ein Pfiff auf zwei Fingern. #sprecher:erzaehler #klang:pfiff_finger
+Dann ein Pfiff auf zwei Fingern. #sprecher:erzaehler #klang:pfiff_finger #gehe:coachCedar>held;samCedar>held
 Morgen, Vorhut! Steht die Bibliothek noch? #sprecher:coachDelgado #stimmung:laechelt
 Ich hab im Bus geschlafen. Mit dem Kopf auf dem Schachkoffer, der ist hart. #sprecher:sam #stimmung:laechelt
 * {sternennachtGesehen} [„Wir haben elf Sternschnuppen gesehen.“]
@@ -566,7 +566,7 @@ Der Coach und Sam gehen voraus zur Bibliothek. #sprecher:erzaehler #gehe:coachCe
 }
 
 === kettering_a ===
-Der Busfahrer hat die Mütze in den Nacken geschoben und liest Zeitung. #sprecher:erzaehler
+Der Busfahrer hat die Mütze in den Nacken geschoben und liest Zeitung. #sprecher:erzaehler #gehe:held>kettering
 Einunddreißig Jahre fahr ich diese Strecke. Jede Kurve hat einen Namen. #sprecher:kettering #stimmung:laechelt
 Die meisten hab ich vergeben. #sprecher:kettering #stimmung:laechelt
 + [„Welche Kurve ist die schönste?“]
@@ -576,18 +576,18 @@ Die meisten hab ich vergeben. #sprecher:kettering #stimmung:laechelt
 - -> bus_zurueck.wahl
 
 === kettering_b ===
-Die Linie wird geprüft, haben sie gesagt. Was es da zu prüfen gibt, weiß ich nicht. #sprecher:kettering #stimmung:nachdenklich
+Die Linie wird geprüft, haben sie gesagt. Was es da zu prüfen gibt, weiß ich nicht. #sprecher:kettering #stimmung:nachdenklich #gehe:held>kettering
 Er faltet die Zeitung zusammen. #sprecher:erzaehler
 Ich fahr sie jedenfalls, solange sie mich lassen. #sprecher:kettering #stimmung:nachdenklich
 -> bus_zurueck.wahl
 
 === kettering_c ===
-An der Haltestelle hängt ein neuer Fahrplan. Die Spalten sind kürzer als früher. #sprecher:erzaehler
+An der Haltestelle hängt ein neuer Fahrplan. Die Spalten sind kürzer als früher. #sprecher:erzaehler #gehe:held>kettering
 Mr. Kettering sieht hinüber und sagt nichts. Er nickt dir zu und lässt den Motor an. #sprecher:erzaehler
 -> bus_zurueck.wahl
 
 === kettering_d ===
-Der neue Fahrplan ist überklebt. Darauf steht mit Kugelschreiber: „Fährt doch.“ #sprecher:erzaehler
+Der neue Fahrplan ist überklebt. Darauf steht mit Kugelschreiber: „Fährt doch.“ #sprecher:erzaehler #gehe:held>kettering
 Einunddreißig Jahre. Und ein paar Monate, wer zählt mit? #sprecher:kettering #stimmung:laechelt
 {not abschiedGesehen:
     Ein Mann, der seine Strecke nicht hergibt. Er hätte auch Postkutschen gefahren. #sprecher:ambrose #stimmung:laechelt

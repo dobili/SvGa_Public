@@ -101,8 +101,8 @@ Na ja. Dann eben ich. #sprecher:slick #stimmung:bitter
 - Der Stadtrat hat die Wiese verpachtet. Den Pavillon auch. #sprecher:slick #stimmung:bitter #musik:karte
 Trainingszentrum soll das werden. #sprecher:slick #stimmung:bitter
 Sie haben uns den Pavillon gelassen. Bis Sonntag. #sprecher:slick #stimmung:bitter
-Sonntag ist das letzte Spiel. Wer spielt es? #sprecher:tamsin #stimmung:nachdenklich
-Na, wer wohl. Wenn schon Schluss, dann mit Gästen. #sprecher:slick #stimmung:laechelt
+Sonntag ist das letzte Spiel. Wer spielt es? #sprecher:tamsin #stimmung:nachdenklich #schwenk:tamsin
+Na, wer wohl. Wenn schon Schluss, dann mit Gästen. #sprecher:slick #stimmung:laechelt #schwenk:held
 Vorher fragen dich Tamsin und Ray ab. #sprecher:slick #stimmung:laechelt
 Ambrose steht nicht neben dir. Er steht am Rand des Pavillons, wo das Dach aufhört, und sieht hinaus auf die Tische. #sprecher:erzaehler
 -> END

@@ -120,7 +120,7 @@ Am Fenster sitzt ein Junge, die Füße auf dem Stuhl. Er hat die ganze Zeit zuge
 Sie hat die Aufgaben selbst aufgeschrieben. #sprecher:coachDelgado #stimmung:laechelt
 }
 {reiheSamBestanden:
-    Juno winkt dir vom Nebentisch zu, ein Heft in der Hand. #sprecher:erzaehler
+    Juno winkt dir vom Nebentisch zu, ein Heft in der Hand. #sprecher:erzaehler #gehe:held>junoClub
     -> juno
 }
 -> END
@@ -156,7 +156,7 @@ Meine erste Kreismeisterschaft. Drei Partien an einem Nachmittag. #sprecher:coac
 Die dritte habe ich in Zug elf verloren. #sprecher:coachDelgado #stimmung:nachdenklich
 Nicht, weil der Junge besser war. Weil ich Hunger hatte. #sprecher:coachDelgado #stimmung:lacht
 Das steht auf keinem Pokal. #sprecher:coachDelgado #stimmung:lacht
-Juno drückt dir einen halben Apfel in die Hand und beißt in die andere Hälfte. #sprecher:erzaehler
+Juno drückt dir einen halben Apfel in die Hand und beißt in die andere Hälfte. #sprecher:erzaehler #gehe:junoClub>held
 Die Hälfte ist für den Kopf. Die andere für die Nerven. #sprecher:juno #stimmung:lacht
 Steht in keinem Buch. Nur in meinem. #sprecher:juno #stimmung:lacht
 Draußen schlägt die Schnur gegen den Fahnenmast. Du zählst mit, bis du vergisst zu zählen. #sprecher:erzaehler
@@ -186,7 +186,7 @@ Sie steckt dir die Nadel an. Selbst, etwas schief. #sprecher:erzaehler #klang:fa
 {heimwegNadelGesehen:Eine Stufe besser als die alte. So macht man das.|Viertes Brett. Samstag spielen wir in Cedar Creek.} #sprecher:coachDelgado #stimmung:laechelt #musik:karte
 {not heimwegNadelGesehen:
     Juno umarmt dich so heftig, dass das Tagebuch auf den Boden fällt. #sprecher:erzaehler #gehe:junoClub>held
-    {samVersoehnt:Ich hab's dir gesagt.|Nicht schlecht. Für ein viertes Brett.} #sprecher:sam #stimmung:froh
+    {samVersoehnt:Ich hab's dir gesagt.|Nicht schlecht. Für ein viertes Brett.} #sprecher:sam #stimmung:froh #gehe:sam>held
 }
 // Den Mentor-Zug gibt es erst nach dem Clubkampf von Cedar Creek (Roman und Story-Bibel,
 // Entscheidung des Hauptchats 13.11.2026; quests.json, cedarCreek.clubkampf).
@@ -260,9 +260,9 @@ Der Hausmeister wischt über den Rahmen der Vitrine und nickt dir zu. Erst der C
 ~ heimwegNadelGesehen = true
 // Anwesenheit (25.11.2026): Mr. Pratt steht nach der ersten Nadel an der Tür des Clubraums
 // (mapleFalls.prattClub, bis zu diesem Gespräch) und geht danach hinaus.
-An der Tür steht der Hausmeister, einen Lappen in der Hand, und sieht auf die Pokale von 1994. #sprecher:erzaehler
+An der Tür steht der Hausmeister, einen Lappen in der Hand, und sieht auf die Pokale von 1994. #sprecher:erzaehler #schwenk:10,12
 Die haben auch gezählt. Bevor sie geschlagen haben. #sprecher:pratt #stimmung:nachdenklich
-Dann geht er wieder. #sprecher:erzaehler #gehe:prattClub>schule
+Dann geht er wieder. #sprecher:erzaehler #gehe:prattClub>schule #schwenk:held
 Ambrose sagt lange nichts. Draußen vor dem Fenster gehen die Laternen an, eine nach der anderen. #sprecher:erzaehler #pause #licht:abend #musik:aus #uhr:abend
 Es war keine schöne Partie. #sprecher:ambrose #stimmung:nachdenklich
 * [„Ich habe sie aber nicht verloren.“]
@@ -319,8 +319,8 @@ Erst zum Coach. Ohne Aufstellung keine Aufgaben. #sprecher:sam #stimmung:laechel
 Viertes Brett? Wir haben ein erstes Brett. #sprecher:sam #stimmung:laechelt
 Mich. Reicht doch. #sprecher:sam #stimmung:laechelt
 Ich spiel Dame raus in Zug zwei. Funktioniert immer. #sprecher:sam #stimmung:laechelt
-Fast immer. #sprecher:coachDelgado #stimmung:laechelt
-Fast immer. #sprecher:sam #stimmung:nachdenklich
+Fast immer. #sprecher:coachDelgado #stimmung:laechelt #schwenk:coachDelgado
+Fast immer. #sprecher:sam #stimmung:nachdenklich #schwenk:held
 Dann grinst er, weil er nicht anders kann. #sprecher:erzaehler
 * [„Zeig mir deine Aufgaben.“]
     -> sam_reihe
@@ -344,7 +344,7 @@ Na los, nimm sie. #sprecher:sam #stimmung:laechelt
 Sam liegt mit dem Kopf auf dem Tisch. #sprecher:erzaehler
 Die Chefin wurde gefangen. Schon wieder. #sprecher:sam #stimmung:bitter
 Das zählt nicht, das war Pech! #sprecher:sam #stimmung:bitter
-Wie oft war es Pech? Ich hab elfmal. #sprecher:juno #stimmung:laechelt
+Wie oft war es Pech? Ich hab elfmal. #sprecher:juno #stimmung:laechelt #gehe:junoClub>held
 Du schreibst das auf? #sprecher:sam #stimmung:ueberrascht
 Ich schreibe alles auf. #sprecher:juno #stimmung:froh
 * [„Soll ich dir zeigen, warum?“]
@@ -412,7 +412,7 @@ Er erzählt weiter, ohne dass du fragst. #sprecher:erzaehler
 Der Coach guckt nur auf ihren eigenen Angriff. Immer. #sprecher:sam #stimmung:nachdenklich
 // Lektorat der Lesefassung, 17.11.2026: Wer die Nadel schon hat, bekommt den Tipp nicht mehr als Aussicht.
 Hab ich nie ausnutzen können. {nadelMapleFalls > 0:Du schon, wie es aussieht.|Aber du vielleicht.} #sprecher:sam #stimmung:laechelt
-Juno schreibt es ins Tagebuch. Mit Glitzer. #sprecher:erzaehler
+Juno schreibt es ins Tagebuch. Mit Glitzer. #sprecher:erzaehler #gehe:junoClub>held
 -> END
 
 === sam_alltag ===
@@ -489,13 +489,13 @@ Schach für die Zukunft. #sprecher:grahamHale #stimmung:laechelt
 Was kostet das? #sprecher:coachDelgado #stimmung:nachdenklich
 Für Pilotschulen zunächst nichts. #sprecher:grahamHale #stimmung:laechelt
 Am Fenster steht {rivalin:ein Mädchen|ein Junge}, ein Tablet unter dem Arm. {rv_Er} hat sich nicht gesetzt. #sprecher:erzaehler #schwenk:9,3
-{rv_Er} sieht auf deine Nadel. #sprecher:erzaehler
+{rv_Er} kommt herüber und sieht auf deine Nadel. #sprecher:erzaehler #gehe:victorClub>13,6 #schwenk:held
 {rivale} Hale. Zeig mal, was eine Nadel hier wert ist. #sprecher:victor #stimmung:kalt #musik:victor
 In deiner Tasche bricht Ambrose mitten im Satz ab. #sprecher:erzaehler #klang:hale #pause:3 #schwenk:held
 -> victor_wartet
 
 === victor_wartet ===
-Ich spiele nicht von vorn gegen Anfänger. Mein Trainer gibt mir Stellungen. #sprecher:victor #stimmung:bitter
+Ich spiele nicht von vorn gegen Anfänger. Mein Trainer gibt mir Stellungen. #sprecher:victor #stimmung:bitter #gehe:victorClub>held
 Spanisch, Zug zwölf. Du hast Schwarz, einen Springer weniger und zwei Bauern mehr. #sprecher:victor #stimmung:kalt
 Das sage ich dir vorher, damit du dich nachher nicht beschwerst. #sprecher:victor #stimmung:bitter
 Ein Springer … gegen zwei Bauern. Spiel, Kind. #sprecher:ambrose #stimmung:still
@@ -527,7 +527,7 @@ Frag mich jetzt nichts. #sprecher:ambrose #stimmung:still
 
 === victor_niederlage ===
 ~ setzeSzene("akt1.victorNiederlage")
-Irgendwann lehnt {rv_er} sich einen Fingerbreit zurück. #sprecher:erzaehler
+Irgendwann lehnt {rv_er} sich einen Fingerbreit zurück. #sprecher:erzaehler #gehe:victorClub>held;haleClub>held
 Das genügt. #sprecher:victor #stimmung:bitter
 Du hast in Zug zwölf verloren. Den Rest hast du nur nicht gemerkt. #sprecher:victor #stimmung:kalt
 {rv_Er} räumt die Figuren ein, jede in ihr Fach. {rv_Er} gibt dir nicht die Hand. #sprecher:erzaehler
@@ -536,7 +536,7 @@ Wir haben heute Abend noch einen Termin. #sprecher:grahamHale #stimmung:nachdenk
 Etwas geht über {rivale}s Gesicht. Sehr kurz. #sprecher:erzaehler #pause
 Ja. #sprecher:victor #stimmung:riss
 Dann sind sie weg. #sprecher:erzaehler #gehe:victorClub>schule;haleClub>schule
-{rivalin:Die|Der} war nicht nett. #sprecher:juno #stimmung:nachdenklich #pause
+{rivalin:Die|Der} war nicht nett. #sprecher:juno #stimmung:nachdenklich #pause #gehe:junoClub>held
 Niemand widerspricht. #sprecher:erzaehler
 Aber {rv_er} war gut. #sprecher:juno #stimmung:nachdenklich
 -> victor_ambrose
@@ -544,10 +544,10 @@ Aber {rv_er} war gut. #sprecher:juno #stimmung:nachdenklich
 === victor_ueberrascht ===
 ~ victorUeberrascht = 1
 ~ setzeSzene("akt1.victorUeberrascht")
-{rivale} sieht auf das Brett. Drei Sekunden lang rührt {rv_er} sich nicht. #sprecher:erzaehler #pause:3
+{rivale} sieht auf das Brett. Drei Sekunden lang rührt {rv_er} sich nicht. #sprecher:erzaehler #pause:3 #gehe:victorClub>held;haleClub>held
 Glück. Das passiert einmal. #sprecher:victor #stimmung:kalt
 {rivale}? Wir fahren. #sprecher:grahamHale #stimmung:nachdenklich
-{rv_Er} geht, ohne sich umzudrehen. Juno hält dir die Hand zum Abklatschen hin. #sprecher:erzaehler #gehe:victorClub>schule;haleClub>schule
+{rv_Er} geht, ohne sich umzudrehen. Juno hält dir die Hand zum Abklatschen hin. #sprecher:erzaehler #gehe:victorClub>schule;haleClub>schule;junoClub>held
 -> victor_ambrose
 
 === victor_ambrose ===
@@ -555,11 +555,11 @@ Glück. Das passiert einmal. #sprecher:victor #stimmung:kalt
 // Roman, Kapitel 9 (neu): Der Bildschirm bleibt im Clubraum stehen; Coach Delgado ist verlockt,
 // nicht böse (docs/spiel/19, Abschnitt 3). Ihre Entscheidung fällt in Akt 2. Klang: Konzernmotiv
 // (ein kalter Ton), dann Stille. Danach still wie auf dem Dachboden im Roman: nur Wind.
-Auf dem Pult steht noch der Bildschirm. Darauf ziehen die Figuren von selbst. #sprecher:erzaehler #klang:konzern
+Auf dem Pult steht noch der Bildschirm. Darauf ziehen die Figuren von selbst. #sprecher:erzaehler #klang:konzern #schwenk:coachDelgado
 Coach Delgado schaltet ihn aus. Sie steht eine Weile davor. #sprecher:erzaehler #pause
 Kostet zunächst nichts. #sprecher:coachDelgado #stimmung:ernst
 Sie sagt es zu niemandem. #sprecher:erzaehler
-Als der Raum leer ist, holst du das Brett aus der Tasche und legst es auf einen Tisch. #sprecher:erzaehler
+Als der Raum leer ist, holst du das Brett aus der Tasche und legst es auf einen Tisch. #sprecher:erzaehler #schwenk:held
 {ausgangMapleFallsVictor == "niederlage":
     Ambrose zeigt dir zwei Stellen. Genau und ohne ein Wort zu viel. #sprecher:erzaehler
 - else:

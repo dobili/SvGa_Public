@@ -132,7 +132,7 @@ Ist er hier? Ist das seiner? #sprecher:juno #stimmung:ueberrascht
 Guter Zug. #sprecher:ambrose #stimmung:laechelt
 Du sagst es ihr. Sie wird rot. #sprecher:erzaehler #bild:aus
 Ein Überlandbus hält am Ende der Hauptstraße, wo seit hundert Jahren nichts gehalten hat. #sprecher:erzaehler #klang:bus
-{rivalin:Ein Mädchen|Ein Junge} steigt aus, im zu großen Pullover, mit Rucksack und einem kleinen alten Buch. {rivale}. #sprecher:erzaehler
+{rivalin:Ein Mädchen|Ein Junge} steigt aus, im zu großen Pullover, mit Rucksack und einem kleinen alten Buch. {rivale}. #sprecher:erzaehler #schwenk:victor
 {rv_Er} hebt die Hand, ein wenig steif, wie jemand, der das Winken noch übt. {rv_Er} geht in den Saloon. #sprecher:erzaehler
 -> END
 

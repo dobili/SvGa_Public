@@ -1,0 +1,135 @@
+"""Kameraausschnitt der Oberwelt im Gespräch, nachgerechnet wie die App (für sichtbarkeit.py).
+
+Warum: Befund des Autors (28.11.2026): Juno umarmte den Helden, stand aber nicht im Bild. Ob eine
+Figur im Bild steht, hängt am Ausschnitt der Kamera: Sie folgt dem Helden, hält an den Kartenrändern
+und fährt bei ``#schwenk`` zu einem Ziel. Diese Datei rechnet den Ausschnitt wie
+app/src/abenteuer/oberwelt/kamera.ts (verdeckte Ränder, Grenzen), kameraregie.ts (Folgeversatz),
+schwenk.ts (Versatz zum Ziel mit Dialogfenster) und weltmassstab.ts (ZOOM 3) nach. Änderungen dort
+gehören auch hierher.
+
+Zwei Formate: Hochformat (Handy 390 × 844 CSS-Pixel, maßgeblich) und Querformat (844 × 390). Im
+Gespräch deckt das Dialogfenster hoch den unteren Teil (etwa ab y 520), quer die Textspalte rechts.
+
+Abhängigkeiten: nur die Standardbibliothek.
+"""
+
+import math
+from dataclasses import dataclass
+
+# Wie weltmassstab.ts: Bildschirmpixel je Kartenpixel; Kachel der Karten.
+ZOOM = 3
+KACHEL = 16
+# Wie kamera.ts (Bildschirmpixel): Knöpfe unten hoch, Joystick links und Aktionsknopf rechts quer,
+# Münzen oben; Kopf ragt über die Fußkachel.
+VERDECKT_HOCHFORMAT_PX = 240
+VERDECKT_QUER_LINKS_PX = 184
+VERDECKT_QUER_RECHTS_PX = 96
+VERDECKT_OBEN_PX = 56
+KOPF_LUFT = 8
+# Dialogfenster hoch: Beispiel in schwenk.ts (raenderMitDialog) „Dialog ab y 520“ bei 844 Höhe.
+DIALOG_HOCH_PX = 844 - 520
+# Textspalte quer: Beispiel in textspalte.ts (iPhone quer, Spalte 294 und Rand → 102 Kartenpixel).
+TEXTSPALTE_QUER_PX = 306
+# Eine Figur gilt als im Bild, wenn ihre Fußkachel so weit innerhalb des freien Ausschnitts liegt
+# (Kartenpixel): halbe Körperbreite seitlich, der Kopf ragt oben etwa 20 Pixel über den Fuß. Unten
+# darf der Fuß bis 10 Pixel unter der Oberkante des Dialogfensters liegen: Oberkörper und Kopf
+# bleiben darüber zu sehen (die Höhe des Fensters wechselt mit der Textlänge).
+RAND_SEITE = 6
+RAND_OBEN = 14
+RAND_UNTEN = -10
+
+FORMATE = {"hoch": (390, 844), "quer": (844, 390)}
+
+
+def js_runden(wert: float) -> int:
+    """Rundet wie ``Math.round`` in JavaScript (halbe Werte nach oben, auch negative: −30,5 → −30)."""
+    return math.floor(wert + 0.5)
+
+
+@dataclass(frozen=True)
+class Ansicht:
+    """Ein Format: sichtbare Fläche (Kartenpixel), verdeckte Ränder ohne und mit Dialog."""
+
+    breite: float
+    hoehe: float
+    raender: tuple[int, int, int, int]  # oben, unten, links, rechts (Kameragrenzen, Folgeversatz)
+    dialograender: tuple[float, float, float, float]  # dazu das Dialogfenster (Schwenkversatz)
+
+
+def ansicht(format_: str) -> Ansicht:
+    """Die Ansicht eines Formats im Gespräch.
+
+    Beispiel: „hoch“ → 130 × 281⅓, oben 19, unten 80; mit Dialog unten 108.
+    „quer“ → 281⅓ × 130, oben 19, links 61, rechts 102 (Textspalte).
+    """
+    px_breite, px_hoehe = FORMATE[format_]
+    breite, hoehe = px_breite / ZOOM, px_hoehe / ZOOM
+    oben = max(KOPF_LUFT, js_runden(VERDECKT_OBEN_PX / ZOOM))
+    quer = breite > hoehe and px_hoehe <= 600
+    if not quer:
+        unten = min(js_runden(VERDECKT_HOCHFORMAT_PX / ZOOM), math.floor(hoehe / 3))
+        dialog_unten = max(unten, DIALOG_HOCH_PX / ZOOM)
+        return Ansicht(breite, hoehe, (oben, unten, 0, 0), (oben, dialog_unten, 0, 0))
+
+    def seite(px: int) -> int:
+        return min(js_runden(px / ZOOM), math.floor(breite / 4))
+
+    rechts = max(seite(VERDECKT_QUER_RECHTS_PX), js_runden(TEXTSPALTE_QUER_PX / ZOOM))
+    raender = (oben, 0, seite(VERDECKT_QUER_LINKS_PX), rechts)
+    return Ansicht(breite, hoehe, raender, raender)
+
+
+def _achse(karte: float, sicht: float, vor: float, nach: float) -> tuple[float, float]:
+    """Grenzen einer Achse wie kamera.ts (achse): Anfang und Länge."""
+    frei = sicht - vor - nach
+    if karte >= frei:
+        return -vor, karte + vor + nach
+    return -vor - math.floor((frei - karte) / 2), sicht
+
+
+def _klemme(mitte: float, karte: float, sicht: float, vor: float, nach: float) -> float:
+    """Linker bzw. oberer Rand der Ansicht für eine Bildmitte, an den Kameragrenzen gehalten."""
+    anfang, laenge = _achse(karte, sicht, vor, nach)
+    return min(max(mitte - sicht / 2, anfang), anfang + laenge - sicht)
+
+
+def ausschnitt(
+    a: Ansicht, karte: tuple[int, int], held: tuple[float, float], ziel: tuple[float, float] | None
+) -> tuple[float, float]:
+    """Linke obere Ecke der Ansicht (Kartenpixel) für Held oder Schwenkziel.
+
+    Ohne Schwenk zielt Phaser auf „Held − Folgeversatz“ (kameraregie.ts), mit Schwenk legt der
+    Versatz das Ziel in die Mitte der freien Fläche neben dem Dialog (schwenk.ts, schwenkversatz).
+    Beispiel: Clubraum (416 × 240), Held auf (15,5), hoch → x 183, die Kamera hält unten am Rand.
+    """
+    oben, unten, links, rechts = a.raender
+    if ziel is None:
+        mitte = (held[0] - js_runden((links - rechts) / 2), held[1] - js_runden((oben - unten) / 2))
+    else:
+        d_oben, d_unten, d_links, d_rechts = a.dialograender
+        mitte = (ziel[0] - (d_links - d_rechts) / 2, ziel[1] - (d_oben - d_unten) / 2)
+    breite, hoehe = karte[0] * KACHEL, karte[1] * KACHEL
+    return (
+        _klemme(mitte[0], breite, a.breite, links, rechts),
+        _klemme(mitte[1], hoehe, a.hoehe, oben, unten),
+    )
+
+
+def im_bild(a: Ansicht, ecke: tuple[float, float], feld: tuple[int, int]) -> bool:
+    """Steht eine Figur auf ``feld`` (Kacheln) im freien Ausschnitt ab ``ecke``?
+
+    Frei ist, was das Dialogfenster nicht deckt (hoch unten, quer rechts); Münzen und Joystick
+    blendet die App im Gespräch aus oder sie liegen über dem Rand. Beispiel: hoch, Ecke (183, 0),
+    Juno auf (22,8) → x 360 liegt rechts außerhalb (183 bis 313) → nein.
+    """
+    _, d_unten, _, d_rechts = a.dialograender
+    x = feld[0] * KACHEL + KACHEL / 2 - ecke[0]
+    y = feld[1] * KACHEL + KACHEL / 2 - ecke[1]
+    frei_breite = a.breite - d_rechts
+    frei_hoehe = a.hoehe - d_unten
+    return RAND_SEITE <= x <= frei_breite - RAND_SEITE and RAND_OBEN <= y <= frei_hoehe - RAND_UNTEN
+
+
+def kachelmitte(feld: tuple[int, int]) -> tuple[float, float]:
+    """Mitte einer Kachel in Kartenpixeln."""
+    return feld[0] * KACHEL + KACHEL / 2, feld[1] * KACHEL + KACHEL / 2

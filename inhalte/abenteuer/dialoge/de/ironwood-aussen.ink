@@ -305,8 +305,8 @@ Was du hier kaufst, hält. #sprecher:edna #stimmung:stolz
 // Kapitel 29 (Roman): kein Thema, nur Wind und fernes Werk; unter Graham Hales Rede der glatte
 // Konzernton. Big Joe kommt heraus: Stille, nur das Klirren der Pokale.
 ~ kaufGesehen = true
-Es dauert neun Tage. Dann ruft Big Joe an. #sprecher:erzaehler #musik:aus
-Nicht dich. Mama. #sprecher:erzaehler
+Es dauert neun Tage. Dann ruft Big Joe an. #sprecher:erzaehler #musik:aus #stelle:held>32,48
+Nicht dich. Mama. #sprecher:erzaehler #stelle:victor>33,47
 Sie hört nur zu und nimmt den Mantel. #sprecher:erzaehler
 Am Werkstor hängt ein neues Schild, weiß und glänzend: „Perfect Move Trainingszentrum Ironwood. Eröffnung im Januar.“ #sprecher:erzaehler #musik:aus #bild:schild_werkstor
 Darunter, kleiner: „In den Räumen der ehemaligen Werkskantine.“ #sprecher:erzaehler #bild:aus

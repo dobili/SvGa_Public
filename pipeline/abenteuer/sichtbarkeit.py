@@ -1,0 +1,367 @@
+"""Sichtbarkeit im Gespräch: Wer spricht oder handelt, steht im Bild; wer dich berührt, steht bei dir.
+
+Warum: Befunde des Autors (28.11.2026): „Nach dem Sieg gegen den Coach kommt der Dialog, dass Juno
+einen umarmt, sie ist aber nicht einmal im Bild.“ und „Victoria etc. sind nicht im Bild, wenn gesagt
+wird, dass sie hereinkommen und jedem die Hand geben.“ Die Prüfung anwesenheit.py fragt nur, ob eine
+Figur auf der Karte steht, nicht, ob sie im Ausschnitt der Kamera steht oder dem Helden nahe ist.
+
+Was sie tut: Jeder Dialog wird von seinem Einstieg aus durchlaufen (Figur, Auslöser, Eingang einer
+Karte; sichtbarkeit_karte.py), Zeile für Zeile entlang des Ink-Flusses (inkfluss.py, Breitensuche:
+Jede Zeile bekommt den Stand des ersten Wegs, der sie erreicht). Der Stand hält fest, wo der Held
+steht (vor der Figur, auf dem Auslöser, am Übergang der Ankunft; ``#gehe:held>…``, ``#stelle``),
+wo die Figuren stehen (Felder aller Kartenfassungen; ``#gehe:FIGUR>held`` stellt sie neben ihn,
+``#gehe`` in einen Übergang führt sie hinaus) und wohin die Kamera geschwenkt ist (``#schwenk`` bis
+``#schwenk:held``). Den Ausschnitt rechnet sichtbarkeit_kamera.py wie die App. Wer handelt: der
+Sprecher (``#sprecher``), in Erzählzeilen die Figur, deren Name am Satzanfang steht, oder bei
+„Er“, „Sie“, „Der Mann“ … die zuletzt genannte. Begleiter (sie folgen dem Helden), Ambrose, Held
+und Erzähler sind ausgenommen, Erinnerungen ebenso. Zwei Befunde:
+
+- **ausser_sicht** (Hochformat 390 × 844, maßgeblich) und **ausser_sicht_quer** (844 × 390, nur
+  Bericht): Die Figur spricht oder handelt, steht aber in keiner möglichen Lage im Ausschnitt.
+- **naehe**: Eine Erzählzeile beschreibt Körperkontakt oder Nähe (umarmt, gibt die Hand, klopft auf
+  die Schulter, flüstert, steckt dir … an, reicht dir, zeigt dir …), und die Figur steht mehr als
+  NAEHE_FELDER Felder vom Helden entfernt.
+
+Ein Fund wird nur gemeldet, wenn er in jeder möglichen Lage gilt (Fassungen, Felder des Helden). Die
+Prüfung kennt keine Tagesabläufe (die Geschichte geht vor, regeln/tagesablauf.ts) und keine
+Variablenwerte. Jeder Fund ist behoben oder steht mit Grund in ``sichtbarkeit_geprueft`` (GEPRUEFT
+passt, GEMELDET wartet). Dauertest: pipeline/tests/test_abenteuer_sichtbarkeit.py („0 offen“).
+
+Aufruf: ``python -m pipeline.abenteuer.sichtbarkeit [--alle] [--bericht DATEI]``.
+Abhängigkeiten: sichtbarkeit_karte.py, sichtbarkeit_kamera.py, anwesenheit.py, inkfluss.py.
+"""
+
+import re
+import sys
+from collections import deque
+from dataclasses import dataclass, field, replace
+from pathlib import Path
+
+from pipeline.abenteuer import sichtbarkeit_kamera as kamera
+from pipeline.abenteuer.anwesenheit import BEGLEITUNG, OHNE_PLATZ, SPRECHER_ALS_FIGUR, lade_welt
+from pipeline.abenteuer.figurenort import DATEN, _fluss
+from pipeline.abenteuer.sichtbarkeit_geprueft import GEMELDET, GEPRUEFT
+from pipeline.abenteuer.sichtbarkeit_karte import Einstieg, Feld, Karte, heldfelder, lade_karten
+
+# Mehr Felder Abstand (waagrecht oder senkrecht) verträgt eine Berührung nicht.
+NAEHE_FELDER = 2
+TAG = re.compile(r"#(\w+)(?::([^#]*))?")
+FELD = re.compile(r"^\s*(\d+)\s*,\s*(\d+)\s*$")
+# Wendungen für Körperkontakt und Nähe (Erzählzeilen).
+NAEHE = re.compile(
+    r"\bumarm|\bdrückt dich|\bgibt (?:dir|jedem|allen|euch|uns)\b[^.]*\bdie Hand|schüttelt\b[^.]*\bHand|"
+    r"\breicht dir|\bsteckt dir|\bklopft dir|\blegt dir|\bflüstert|\bzeigt dir|\bdrückt dir|"
+    r"\bnimmt deine Hand|\bnimmt dich|\bküsst|\bhält dir|\bzupft dich|\bstupst dich|\bzieht dich|"
+    r"\bpackt dich|\bwuschelt|\bknufft|\bgibt dir\b|\bschiebt dir|\bdrückt (?:es|ihn|sie) dir"
+)
+# Am Satzanfang: verweist auf die zuletzt genannte Figur.
+VERWEIS = re.compile(r"^(?:Er|Sie|Der Mann|Die Frau|Der Junge|Das Mädchen|Die Alte|Der Alte)\b")
+# Ink-Text lesbar machen: Platzhalter des Rivalen, Pronomen, Bedingungsköpfe am Anfang.
+RIVALE = re.compile(r"^\{rivale\}")
+PRONOMEN = re.compile(r"\{rv_(\w+)\}")
+RIVALENPRONOMEN = re.compile(r"^\{rv_[A-Z]\w*\}")
+BEDINGUNGSKOPF = re.compile(r"^\{[^{}|:]*:\s*")
+SAMMLERKOPF = re.compile(r"^(?:-\s*)+(?:\(\w+\)\s*)?(?:[^:{}\"]*:\s*)?")
+
+
+@dataclass
+class Stand:
+    """Stand im Gespräch: Felder des Helden, abweichende Felder der Figuren, Schwenk, zuletzt genannt."""
+
+    held: frozenset[Feld]
+    lagen: dict[str, frozenset[Feld]] = field(default_factory=dict)  # Objekt → Felder (leer: fort)
+    schwenk: tuple[float, float] | None = None
+    letzte: str | None = None
+
+
+@dataclass
+class Fund:
+    """Ein Fund: Prüfung, Figur (Sprecher), Fundstelle, Karte, Text, Abstand in Feldern."""
+
+    pruefung: str
+    wer: str
+    datei: str
+    zeile: int
+    knoten: str
+    karte: str
+    text: str
+    abstand: int
+    zahl: int = 1
+    einstieg: str = ""
+
+    @property
+    def schluessel(self) -> str:
+        """Kennung für GEPRUEFT und GEMELDET: „Prüfung:Figur:Datei.Knoten@Karte“."""
+        return f"{self.pruefung}:{self.wer}:{self.datei}.{self.knoten}@{self.karte}"
+
+    def geprueft(self) -> str | None:
+        """Der Grund aus GEPRUEFT oder GEMELDET, sonst None."""
+        return GEPRUEFT.get(self.schluessel) or GEMELDET.get(self.schluessel)
+
+    def vorschlag(self, objekt: str) -> str:
+        """Abhilfe für den Bericht."""
+        if self.pruefung == "naehe":
+            return f"#gehe:{objekt}>held in dieser Zeile (die Figur kommt her)"
+        return f"#schwenk:{objekt} in dieser Zeile (bis #schwenk:held), #gehe:{objekt}>held, näher stellen"
+
+
+@dataclass
+class Lauf:
+    """Was ein Einstieg zum Prüfen braucht."""
+
+    karte: Karte
+    namen: list[tuple[str, str]]  # (Name im Text, Sprecher), lange Namen zuerst
+    begleiter: set[str]
+    ansichten: dict[str, kamera.Ansicht]
+    funde: list[tuple[Fund, str]] = field(default_factory=list)  # (Fund, Objekt)
+
+
+def _tags(marken: str) -> list[tuple[str, str]]:
+    return [(t.group(1), (t.group(2) or "").strip()) for t in TAG.finditer(marken)]
+
+
+def lesetext(text: str) -> str:
+    """Der Anfang einer Ink-Zeile, wie ihn der Leser sieht (für Satzanfänge).
+
+    Beispiel: „{not x:Juno umarmt dich|…}“ → „Juno umarmt dich|…}“; „{rv_Er} sieht …“ → „Er sieht …“;
+    „{rivale} Hale. Zeig mal“ → „§rivale Hale. Zeig mal“.
+    """
+    text = RIVALE.sub("§rivale", text.strip())
+    text = PRONOMEN.sub(lambda m: m.group(1), text)
+    while BEDINGUNGSKOPF.match(text):
+        text = BEDINGUNGSKOPF.sub("", text, count=1)
+    return text
+
+
+def _ziel(lauf: Lauf, stand: Stand, wer: str, ziel: str) -> frozenset[Feld] | None:
+    """Felder eines ``#gehe``-Ziels: held (daneben), Feld, Figur (daneben), Auslöser; None: hinaus.
+
+    Wie gefuehrterweg.ts (endfelder): Neben dem Helden oder einer Figur zählen nur freie Nachbarn
+    (keine Wand, kein Möbel, keine andere Figur). Ist keiner frei, bleibt die Figur stehen.
+    """
+    karte = lauf.karte
+    if treffer := FELD.match(ziel):
+        return frozenset({(int(treffer.group(1)), int(treffer.group(2)))})
+    if ziel in karte.uebergaenge:
+        return None
+    if ziel == "held" or ziel in karte.figuren:
+        mitte = set(stand.held) if ziel == "held" else set(_lage(karte, stand, ziel))
+        frei = karte.nachbarn(mitte) - karte.gesperrt - _belegt(lauf, stand, wer)
+        bisher = stand.held if wer == "held" else _lage(karte, stand, wer)
+        if len(mitte) == 1 and len(bisher) == 1 and frei:
+            # Eine Lage: das nächste freie Feld (kürzester Weg), wie die App nur eines.
+            (x, y) = next(iter(bisher))
+            return frozenset({min(sorted(frei), key=lambda f: abs(f[0] - x) + abs(f[1] - y))})
+        return frozenset(frei) or bisher
+    return frozenset(karte.felder.get(ziel, set())) or frozenset(stand.held)
+
+
+def _belegt(lauf: Lauf, stand: Stand, ausser: str) -> set[Feld]:
+    """Felder, auf denen sicher jemand steht (Figuren mit nur einer Lage, der Held), ohne ``ausser``."""
+    belegt = set(stand.held) if ausser != "held" and len(stand.held) == 1 else set()
+    for objekt in lauf.karte.figuren - {ausser}:
+        lage = _lage(lauf.karte, stand, objekt)
+        if len(lage) == 1:
+            belegt |= lage
+    return belegt
+
+
+def _lage(karte: Karte, stand: Stand, objekt: str) -> frozenset[Feld]:
+    return stand.lagen.get(objekt, frozenset(karte.felder.get(objekt, set())))
+
+
+def _bewege(lauf: Lauf, stand: Stand, tags: list[tuple[str, str]]) -> Stand:
+    """Wirkung von ``#gehe``, ``#stelle`` und ``#schwenk`` auf den Stand (vor der Prüfung der Zeile)."""
+    for name, wert in tags:
+        if name not in ("gehe", "stelle"):
+            continue
+        for teil in wert.split(";"):
+            wer, _, rest = teil.partition(">")
+            ziel = _ziel(lauf, stand, wer.strip(), rest.split(">")[0].strip())
+            if wer.strip() == "held":
+                stand = replace(stand, held=ziel or stand.held, schwenk=None)
+            elif wer.strip():
+                stand = replace(stand, lagen={**stand.lagen, wer.strip(): ziel or frozenset()})
+                stand.letzte = lauf.karte.sprecher.get(wer.strip(), stand.letzte)
+    for name, wert in tags:
+        if name == "schwenk":
+            stand = replace(stand, schwenk=_schwenkpunkt(lauf, stand, wert))
+    return stand
+
+
+def _schwenkpunkt(lauf: Lauf, stand: Stand, wert: str) -> tuple[float, float] | None:
+    """Punkt eines ``#schwenk`` wie schwenk.ts (held → None, Feld, Figur, Auslöser, Möbel)."""
+    karte = lauf.karte
+    if wert in ("", "held"):
+        return None
+    if treffer := FELD.match(wert):
+        return kamera.kachelmitte((int(treffer.group(1)), int(treffer.group(2))))
+    felder = _lage(karte, stand, wert) if wert in karte.figuren else karte.felder.get(wert)
+    if felder:
+        xs, ys = [f[0] for f in felder], [f[1] for f in felder]
+        return kamera.kachelmitte(((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2))
+    return karte.moebel.get(wert, stand.schwenk)
+
+
+def _handelnde(lauf: Lauf, stand: Stand, text: str, sprecher: str) -> str | None:
+    """Wer in dieser Zeile spricht oder (Erzählzeile) am Satzanfang handelt, als Sprecher."""
+    if sprecher != "erzaehler":
+        return SPRECHER_ALS_FIGUR.get(sprecher, sprecher)
+    lesbar = lesetext(text)
+    if lesbar.startswith("§rivale") or RIVALENPRONOMEN.match(text.strip()):
+        return "victor"
+    for name, wer in lauf.namen:
+        if re.match(re.escape(name) + r"\b", lesbar):
+            return wer
+    return stand.letzte if VERWEIS.match(lesbar) else None
+
+
+def _pruefe(lauf: Lauf, stand: Stand, zeile, datei: str, text: str, sprecher: str) -> None:
+    """Befunde einer Zeile (außer Sicht hoch und quer, Nähe) für die handelnde Figur."""
+    wer = _handelnde(lauf, stand, text, sprecher)
+    if wer is None or wer in OHNE_PLATZ or wer in lauf.begleiter:
+        return
+    objekte = [o for o in lauf.karte.objekte_von(wer) if _lage(lauf.karte, stand, o)]
+    if not objekte:
+        return
+    felder = {f for o in objekte for f in _lage(lauf.karte, stand, o)}
+    objekt = objekte[0]
+
+    def fund(pruefung: str) -> Fund:
+        return Fund(pruefung, wer, datei, zeile.nummer, zeile.knoten, lauf.karte.kennung, text, abstand)
+
+    abstand = min(max(abs(h[0] - f[0]), abs(h[1] - f[1])) for h in stand.held for f in felder)
+    for format_, pruefung in (("hoch", "ausser_sicht"), ("quer", "ausser_sicht_quer")):
+        if not _sichtbar(lauf, stand, felder, format_):
+            lauf.funde.append((fund(pruefung), objekt))
+    if sprecher == "erzaehler" and _naehe(text) and abstand > NAEHE_FELDER:
+        lauf.funde.append((fund("naehe"), objekt))
+
+
+def _naehe(text: str) -> bool:
+    """Beschreibt die Zeile Nähe? Verneint („gibt dir nicht die Hand“) zählt nicht."""
+    for treffer in NAEHE.finditer(text):
+        satz = text[treffer.start() :].split(".")[0]
+        if not re.search(r"\bnicht\b", satz):
+            return True
+    return False
+
+
+def _sichtbar(lauf: Lauf, stand: Stand, felder: set[Feld], format_: str) -> bool:
+    """Steht die Figur in irgendeiner Lage (Held, Figur) im Ausschnitt dieses Formats?"""
+    ansicht = lauf.ansichten[format_]
+    for held in stand.held:
+        ecke = kamera.ausschnitt(ansicht, lauf.karte.groesse, kamera.kachelmitte(held), stand.schwenk)
+        if any(kamera.im_bild(ansicht, ecke, f) for f in felder):
+            return True
+    return False
+
+
+def _zeile_lesen(zeile) -> tuple[str, str] | None:
+    """Text und Marken einer Inhaltszeile, oder None (Knoten, Wahl, Code, Blockgrenzen)."""
+    if zeile.art in ("knoten", "stitch", "deklaration", "wahl"):
+        return None
+    roh = zeile.text.strip()
+    if zeile.art == "sammler" or (zeile.kopf is not None and roh.startswith("-")):
+        roh = SAMMLERKOPF.sub("", roh, count=1)
+    text, _, marken = roh.partition("#")
+    text = text.strip()
+    if text.startswith(("~", "->", "<-", "}", "//")) or (text.startswith("{") and text.endswith(":")):
+        return "", "#" + marken if marken else ""
+    return text, "#" + marken if marken else ""
+
+
+def durchlaufe(lauf: Lauf, einstieg: Einstieg, daten: Path = DATEN) -> None:
+    """Geht alle Zeilen eines Einstiegs ab (Breitensuche über den Fluss) und sammelt die Funde."""
+    datei, _, knoten = einstieg.dialog.partition(".")
+    fluss = _fluss(daten, datei)
+    start = fluss.namen.get((knoten,)) if fluss else None
+    if start is None:
+        return
+    erster = lauf.karte.sprecher.get(einstieg.name) if einstieg.art == "figur" else None
+    schlange = deque([(start, Stand(frozenset(heldfelder(lauf.karte, einstieg)), letzte=erster))])
+    besucht = {start}
+    while schlange:
+        index, stand = schlange.popleft()
+        stand = _schritt(lauf, stand, fluss.zeilen[index], datei)
+        for weiter in sorted(fluss.nachfolger.get(index, ())):
+            if weiter not in besucht:
+                besucht.add(weiter)
+                schlange.append((weiter, stand))
+
+
+def _schritt(lauf: Lauf, stand: Stand, zeile, datei: str) -> Stand:
+    """Eine Zeile: Wege und Schwenk anwenden, prüfen, den Stand für die Nachfolger zurückgeben."""
+    gelesen = _zeile_lesen(zeile)
+    if gelesen is None:
+        return stand
+    text, marken = gelesen
+    tags = _tags(marken)
+    stand = _bewege(lauf, stand, tags)
+    if not text or "#erinnerung" in marken:
+        return stand
+    sprecher = next((w for n, w in tags if n == "sprecher"), "erzaehler")
+    _pruefe(lauf, stand, zeile, datei, text, sprecher)
+    # Auch Ambrose kann gemeint sein („Er steht mit dem Rücken zu dir“); nur der Held nicht.
+    wer = _handelnde(lauf, stand, text, sprecher)
+    if wer and wer not in ("held", "erzaehler"):
+        stand = replace(stand, letzte=wer)
+    return stand
+
+
+def funde(daten: Path = DATEN) -> list[tuple[Fund, str]]:
+    """Alle Funde, je Schlüssel einmal (mit Zahl der Einstiege), mit dem Objektnamen der Figur."""
+    karten, einstiege = lade_karten(daten)
+    welt = lade_welt(daten)
+    namen = sorted(((n, sorted(w)[0]) for n, w in welt.namen.items()), key=lambda p: -len(p[0]))
+    ansichten = {f: kamera.ansicht(f) for f in kamera.FORMATE}
+    einmal: dict[str, tuple[Fund, str]] = {}
+    for einstieg in sorted(set(einstiege), key=lambda e: (e.karte, e.dialog, e.art, e.name)):
+        karte = karten[einstieg.karte]
+        if karte.ort in welt.erinnerungsorte:
+            continue
+        mit = {n for n, orte in BEGLEITUNG.items() if karte.ort in orte}
+        mit |= welt.begleitung.get(karte.ort, set())
+        lauf = Lauf(karte, namen, mit, ansichten)
+        durchlaufe(lauf, einstieg, daten)
+        for fund, objekt in lauf.funde:
+            fund.einstieg = f"{einstieg.dialog} ({einstieg.art} {einstieg.name})".replace(" )", ")")
+            if bekannt := einmal.get(fund.schluessel):
+                bekannt[0].zahl += 1
+            else:
+                einmal[fund.schluessel] = (fund, objekt)
+    return sorted(einmal.values(), key=lambda p: (p[0].datei, p[0].zeile, p[0].pruefung))
+
+
+def offene(alle: list[tuple[Fund, str]], quer: bool = False) -> list[tuple[Fund, str]]:
+    """Offene Funde ohne Grund; das Querformat zählt nur mit ``quer``."""
+    return [(f, o) for f, o in alle if f.geprueft() is None and (quer or f.pruefung != "ausser_sicht_quer")]
+
+
+def zeile_fuer(fund: Fund, objekt: str) -> str:
+    """Eine Zeile der Liste: Datei:Zeile, Prüfung, Figur, Abstand, Text, Vorschlag."""
+    return (
+        f"{fund.datei}.ink:{fund.zeile} {fund.pruefung} {fund.wer} ({objekt}) auf {fund.karte}, "
+        f"{fund.abstand} Felder: „{fund.text[:70]}“ → {fund.vorschlag(objekt)} [Einstieg {fund.einstieg}]"
+    )
+
+
+def main(argumente: list[str] | None = None) -> int:
+    """Druckt die offenen Funde (mit ``--alle`` auch geprüfte und quer), schreibt den Bericht."""
+    argumente = sys.argv[1:] if argumente is None else argumente
+    alle = funde()
+    alles = "--alle" in argumente
+    liste = [(f, o) for f, o in alle if alles or (f, o) in offene(alle)]
+    for fund, objekt in liste:
+        print(("geprüft  " if fund.geprueft() else "offen    ") + zeile_fuer(fund, objekt))
+    if "--bericht" in argumente:
+        ziel = Path(argumente[argumente.index("--bericht") + 1])
+        ziel.parent.mkdir(parents=True, exist_ok=True)
+        kopf = f"# Sichtbarkeit im Gespräch\n\n{len(alle)} Funde, {len(offene(alle))} offen (hoch, Nähe).\n\n"
+        ziel.write_text(kopf + "\n".join("- " + zeile_fuer(f, o) for f, o in alle) + "\n", encoding="utf-8")
+    print(f"{len(alle)} Funde, {len(offene(alle))} offen (hoch und Nähe), {len(offene(alle, True))} mit quer")
+    return 1 if offene(alle) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

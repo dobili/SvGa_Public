@@ -1104,6 +1104,31 @@ Profil › Einstellungen › Fehler melden.
       Bitte: gegen Skater Jo mit „Großes Maul“ spielen und die Karte ausspielen (du, dann Jo,
       dann Ambrose), hoch und quer. Passt die Lesezeit, ist der Wechsel der Porträts ruhig genug?
       **Antwort:** „N2846 ok“ oder was stört (etwa länger stehen lassen, Ort ganz weglassen).
+- [ ] N2847. **Wer im Dialog spricht oder dich berührt, steht im Bild (28.11.2026, deine Befunde
+      „Juno umarmt mich, ist aber nicht im Bild“ und „Victoria etc. sind nicht im Bild, wenn sie
+      hereinkommen und jedem die Hand geben“):** Die bisherige Prüfung fragte nur, ob eine Figur
+      auf der Karte steht. Die neue Prüfung rechnet für jede Dialogzeile den Bildausschnitt wie das
+      Spiel auf dem Handy hoch (390 × 844, Kamera folgt dir, hält am Kartenrand, Dialogfenster
+      unten, Schwenks) und meldet zwei Fälle: Wer spricht oder handelt, steht außerhalb des
+      Ausschnitts; wer dich umarmt, dir die Hand gibt, etwas ansteckt, reicht oder zuflüstert, steht
+      mehr als zwei Felder weg. Vorher 112 solche Stellen, jetzt keine offene mehr. Behoben im Text:
+      Die Figur kommt zu dir (etwa Juno beim Apfel und beim Abklatschen, {rivale} vor der
+      Herausforderung, Hale und {rivale} nach der Partie, Kade beim Händeschütteln, Mama mit der
+      Holzkiste, Remy beim Vorwurf, Odile mit der Karte, Zoe, Abe, Tomás), du gehst zu ihr (Juno vom
+      Nebentisch, Mae und Dex am Steg, Mr. Kettering am Bus, Big Joes Stahlbrett, Marian Shaw, Remy
+      beim Simultan, Kade nach dem Halbfinale), oder die Kamera schwenkt kurz hin (Coach „Fast
+      immer“, Mr. Pratt an der Tür, Turnierleiterin und Nova bei der Aussage, Hale im Gang, Rosa am
+      Steg, Mr. Teague, Henrik, Pops, Tamsin, Oma Ruth an der Tür). Darlenes Satz am Varianten-Tisch
+      ist jetzt Erzählung (sie steht zwölf Felder weit am Tresen). Offen als Kartenbefund (die
+      Figur steht zu weit weg, um im Gespräch herzulaufen): Rangerin Bell (46 bis 48 Felder vom
+      Geysir), Sol (26 Felder von den Drachentischen), Silas (der Auslöser „rast“ liegt 30 Felder
+      vom Fährstein), Earl am Diner (13 und 21 Felder), Pops (16 Felder vom Zeitungsausschnitt),
+      Delphine am Leuchtfeuer (27 Felder). Schon umgesetzt, Widerspruch genügt. Bitte: Clubkampf
+      gewinnen (Juno kommt zum Umarmen, Sam gratuliert), danach Hale und {rivale} (Hale gibt dir die
+      Hand im Bild, {rivale} kommt herüber), die Partie gegen {rivale} und das Nachgespräch; dazu
+      eine Stelle nach Wahl aus der Liste. Sag mir bei den Kartenbefunden, ob die Figur an die
+      Stelle des Gesprächs ziehen soll.
+      **Antwort:** „N2847 ok“ oder was stört.
 - [ ] N2666. **Figurengröße (deine Wahl vom 20.11.):** Innen sind alle PixelLab-Figuren (Held, Mama,
       Ambrose, alle Personen und Statisten) um ein Drittel größer, die Möbel unverändert. Bitte im
       Wohnzimmer, Clubraum, Diner und in einer Kantine ansehen: Passen die Figuren neben Stühlen,

@@ -52,7 +52,7 @@ Das dauert noch, bis zum Frühjahr. Komm wieder, wenn du aus der Wüste zurück 
 ~ musikhausOffen = true
 Das Dach ist neu. Im Saal stehen Tische, auf jedem eines der Bretter aus der Stadt. #sprecher:erzaehler
 In der Ecke glänzt Henris Klavier. #sprecher:erzaehler
-Miss Odile, Remy, Lou und Henri warten unter der Tür. Jemand reicht dir eine Leiter. #sprecher:erzaehler
+Miss Odile, Remy, Lou und Henri warten unter der Tür. Jemand reicht dir eine Leiter. #sprecher:erzaehler #gehe:odile>held;remy>held;lou>held;henri>held
 Du hängst das Schild über die Tür: „Maison de Musique. Club d'Échecs, depuis 1889.“ #sprecher:erzaehler #pause
 Remy spielt drei Töne auf der Trompete. Alle klatschen. #sprecher:erzaehler
 Seit 1889. Und wieder. #sprecher:odile #stimmung:froh

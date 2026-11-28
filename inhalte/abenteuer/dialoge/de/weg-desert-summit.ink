@@ -443,7 +443,7 @@ Geh durch. #sprecher:zoe #stimmung:laechelt
 -> testteam_gitter_offen
 
 === testteam_gitter_durch ===
-Zoe gibt dir über dem Brett die Hand. #sprecher:erzaehler
+Zoe gibt dir über dem Brett die Hand. #sprecher:erzaehler #gehe:testteamZoe>held
 Ehrlich gespielt. Das schreibe ich auf. #sprecher:zoe #stimmung:laechelt
 Mit der Hand. #sprecher:zoe #stimmung:laechelt
 -> testteam_gitter_offen

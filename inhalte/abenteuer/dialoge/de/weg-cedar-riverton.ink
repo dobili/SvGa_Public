@@ -59,10 +59,14 @@ VAR testteamWaldSpielt = false
 VAR testteamWaldNiederlagen = 0
 // Setzt die Hülle nach jeder gespielten Runde, auch ohne Bestehen (regeln/dialogvariablen.ts).
 VAR wegCedarRivertonTafelVersucht = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
 
 // ---------------------------------------------------------------- Mrs. Fenwick
 
 === fenwick ===
+{not amplatz: -> fenwick_unterwegs}
 {fenwickGetroffen:
     {~Immer den Gleisen nach. Der Wald hat Zeit, du auch.|Zähl zuerst, wer verteidigt. Dann greif an.|Grüß Riverton von mir. Und nehmt einen Schirm mit.} #sprecher:fenwick #stimmung:laechelt
     -> END
@@ -100,6 +104,7 @@ Am Wegweiser „Riverton, 3 Meilen“ hängt eine Holztafel mit drei Diagrammen:
 // ---------------------------------------------------------------- Mr. Quinn, der Schaffner
 
 === schaffner ===
+{not amplatz: -> schaffner_unterwegs}
 {
 - not quinnGetroffen: -> quinn_erstes_treffen
 - ausgangWegCedarRivertonSchaffner == "" or ausgangWegCedarRivertonSchaffner == "abgebrochen": -> quinn_angebot
@@ -407,4 +412,22 @@ Auf dem Tablet läuft ein Balken: „ZERO lernt. 4113 von 20000.“ #sprecher:er
 Marian sieht auf das Brett und schüttelt langsam den Kopf. #sprecher:erzaehler
 So hängen wir das lieber nicht auf. Clyde würde das sofort sehen. #sprecher:rosalind #stimmung:nachdenklich
 Schau noch einmal drauf, der nächste Güterzug kommt bald. #sprecher:rosalind #stimmung:nachdenklich
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt fenwick zu manchen Stunden
+// woanders hin (Baumstammbank im Zedernwald);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== fenwick_unterwegs ===
+Mrs. Fenwick sitzt auf einer Baumstammbank, den Rucksack neben sich, und schält einen Apfel mit dem Taschenmesser. #sprecher:erzaehler
+Wer wandert, muss auch sitzen. Sonst kommt man nur an und sieht nichts. #sprecher:fenwick #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt schaffner zu manchen Stunden
+// woanders hin (Bank am Stellwerk);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== schaffner_unterwegs ===
+Mr. Quinn sitzt auf der Bank am Stellwerk, die Mütze neben sich, die Uhr mit den zwei Zifferblättern still auf dem Knie. #sprecher:erzaehler
+Dienstschluss. Die Züge fahren trotzdem, nur ohne meinen Segen. #sprecher:schaffner #stimmung:laechelt
 -> END

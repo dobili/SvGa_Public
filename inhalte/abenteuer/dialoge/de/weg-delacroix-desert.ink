@@ -39,6 +39,7 @@ VAR finchLaeuferBGezaehlt = false
 // ---------------------------------------------------------------- Mrs. Holloway
 
 === holloway ===
+{not amplatz: -> holloway_unterwegs}
 // Kapitel 41 (Roman): Mrs. Holloway füllt am Wanderschild ihre Flasche. Der stille Canyon und
 // Ambroses erste Sätze stehen am Anfang von mira_stein (Pflichtschritt, Gutachten M1.7).
 {hollowayGetroffen:
@@ -314,6 +315,9 @@ VAR gefundenSeite06 = false
 VAR gefundenFinchLaeuferB = false
 // Setzt die Hülle nach jeder gespielten Runde, auch ohne Bestehen (regeln/dialogvariablen.ts).
 VAR wegDelacroixDesertTafelVersucht = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
 
 // ---------------------------------------------------------------- Ereignis: Die Seilschaft (Dokument 15, 2.7)
 // Erst nach der Versöhnung (Akt 3, bei der Rückkehr). Vorher liegen nur Seile, Rucksäcke und ein Kreidebeutel
@@ -411,3 +415,12 @@ Unter seinem Fuß ist ein Feld eingebrannt. #sprecher:erzaehler
 }
 -> END
 // <<< Runde 6 (mittel-4)
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt holloway zu manchen Stunden
+// woanders hin (Bank zwischen den Kakteen am Canyonpfad);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== holloway_unterwegs ===
+Mrs. Holloway sitzt auf einer Bank zwischen den Kakteen, den Strohhut auf dem Knie, und trinkt aus ihrer Flasche. #sprecher:erzaehler
+Wasser holen ist für morgens. Jetzt wird getrunken. #sprecher:holloway #stimmung:lacht
+-> END

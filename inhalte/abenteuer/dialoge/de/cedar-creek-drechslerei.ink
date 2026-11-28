@@ -21,8 +21,13 @@ VAR abschiedGesehen = false
 // Bücherbasar (Q27-5): den Besitz setzt die Hülle (hat + Gegenstand), den Merker diese Datei.
 VAR hatGluecksbringer = false
 VAR gluecksbauerErkannt = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR ablauf = "szene"
 
 === dunmore ===
+{not amplatz: -> dunmore_unterwegs}
 {hatGluecksbringer and not gluecksbauerErkannt: -> dunmore_gluecksbauer}
 {
 - nadelIronwood > 0: -> dunmore_d
@@ -73,4 +78,13 @@ Für jemanden weiter flussab. Einer, dem sie den Pavillon genommen haben. #sprec
 Er spielt jetzt unter einer Brücke. #sprecher:dunmore #stimmung:nachdenklich
 Dach hat er, sagt er. Wände nicht. #sprecher:dunmore #stimmung:nachdenklich
 Figuren braucht er trotzdem. #sprecher:dunmore #stimmung:nachdenklich
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt dunmore zu manchen Stunden
+// woanders hin (Stammbank an der Wiese, nicht in der Werkstatt);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== dunmore_unterwegs ===
+{ablauf == "nacht": Mr. Dunmore sitzt noch auf der Stammbank an der Wiese. Aus der Tasche seiner Schürze ragt ein Springer ohne Mähne.|Mr. Dunmore sitzt auf der Stammbank an der Wiese und schnitzt mit dem Taschenmesser an einem Rest Ahorn. Holzlocken fallen ins Gras.} #sprecher:erzaehler
+Feierabend. Die Drechselbank braucht auch mal Ruhe. Ich nicht, aber sie. #sprecher:dunmore #stimmung:laechelt
 -> END

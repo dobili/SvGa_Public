@@ -22,8 +22,13 @@ VAR hankGetroffen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR ablauf = "szene"
 
 === teague ===
+{not amplatz: -> teague_unterwegs}
 {teagueGetroffen:
     {~Die Standuhr stelle ich jeden Tag. Sie geht jeden Tag nach.|Joe spielt seit vierzig Jahren das Damengambit. Sag ihm nicht, dass ich das verraten habe.|Ein Siegel bricht man nicht. Man löst es.} #sprecher:teague #stimmung:laechelt
     -> END
@@ -172,4 +177,13 @@ Mr. Teague nickt: „Nimm ihn, er gehört niemandem.“ #sprecher:erzaehler #sch
 {siegelStellungBestanden: -> postsack}
 Das Wachs hält noch. #sprecher:erzaehler
 Nimm dir Zeit, mein Kind. Das Siegel hat so lange gewartet, es wartet auch noch einen Versuch. #sprecher:teague #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt teague zu manchen Stunden
+// woanders hin (Bank draußen, nachts an der Theke der Kantine);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== teague_unterwegs ===
+{ablauf == "nacht": In der Kantine steht Mr. Teague an der Theke, einen Becher Tee in der Hand, und erzählt von früher.|Mr. Teague sitzt draußen auf einer Bank, den Museumsschlüssel an einer Schnur um den Hals.} #sprecher:erzaehler
+Das Museum ist zu. Es hat ja nur geöffnet, wenn ich da bin. #sprecher:teague #stimmung:laechelt
 -> END

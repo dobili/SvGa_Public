@@ -49,6 +49,11 @@ VAR einleitungGesehen = false
 VAR brettBeruehrt = false
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
 VAR angesprochen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR ablauf = "szene"
+VAR tageszeit = "tag"
 
 === juno ===
 // Alte Spielstände (vor der Schultür, 17.11.2026): Wer schon im Club ist, kennt Juno von dort; das
@@ -165,6 +170,7 @@ Raum 12, Erdgeschoss! Coach Delgado beißt nicht – meistens. #sprecher:juno #s
 -> END
 
 === lily ===
+{not amplatz: -> lily_unterwegs}
 {
 - not lilyGetroffen: -> lily_fragt
 - springerLilyBestanden and not lilyGeholfen: -> lily_danke
@@ -247,6 +253,7 @@ Drüben an der Bushaltestelle winkt dir jemand zu. #sprecher:erzaehler #schwenk:
 -> END
 
 === calloway ===
+{not amplatz: -> calloway_unterwegs}
 {
 - nadelIronwood > 0: -> calloway_d
 - endeAkt1Gesehen: -> calloway_c
@@ -263,7 +270,7 @@ Auf dem zweiten sitzt niemand. #sprecher:erzaehler
 Ich wohne hier seit vierundsechzig. #sprecher:calloway #stimmung:laechelt
 Ich habe gesehen, wie ihr die Kisten getragen habt. Alle auf einmal. #sprecher:calloway #stimmung:nachdenklich
 Das ist schlecht für den Rücken. #sprecher:calloway #stimmung:nachdenklich
-* [„Guten Morgen, Mrs. Calloway.“]
+* [{tageszeit == "morgen": „Guten Morgen, Mrs. Calloway.“|„Guten Tag, Mrs. Calloway.“}]
 * [„Es waren nur ein paar Kisten.“]
     Einundzwanzig. Ich habe gezählt. #sprecher:calloway #stimmung:laechelt
 - Margaret trägt nie mehr als eine. Sie sagt, man hat Zeit. #sprecher:calloway #stimmung:laechelt
@@ -338,6 +345,7 @@ Das weiß kaum einer. #sprecher:calloway #stimmung:laechelt
 // Kleine Geschichte nach dem Ortsblatt: Carla tut, als hätte Schach sie nie interessiert, und kommt
 // über die Akte zurück. Keine Aufgabe, keine Belohnung; jede Stufe ändert etwas Sichtbares.
 === carla ===
+{not amplatz: -> carla_unterwegs}
 {
 - nadelIronwood > 0: -> carla_d
 - endeAkt1Gesehen: -> carla_c
@@ -459,3 +467,30 @@ Nimm einen Karton, irgendeinen. Wir gehen zusammen rein. #sprecher:mutter #stimm
     Du nimmst den obersten Karton und folgst ihr. #sprecher:erzaehler #gehe:held>mutterAussen
     ~ reise("mapleFalls.wohnzimmer", "haustuer")
     -> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt calloway zu manchen Stunden
+// woanders hin (mit Owen auf der Parkbank unter dem Ahorn, nachts allein im Diner);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== calloway_unterwegs ===
+{ablauf == "nacht": Im Diner sitzt Mrs. Calloway an einem runden Tisch und legt eine Patience, ohne hinzusehen.|Auf der Parkbank unter dem Ahorn sitzen Mrs. Calloway und Owen Fisk und spielen Karten auf dem Knie.} #sprecher:erzaehler
+Auf der Veranda sitzt man den ganzen Tag. Abends sitzt man woanders, sonst wird man ein Möbelstück. #sprecher:calloway #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt carla zu manchen Stunden
+// woanders hin (Parkbank an der Bushaltestelle, nachts Diner);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== carla_unterwegs ===
+{ablauf == "nacht": Carla sitzt im Diner in einer Nische, einen Milchshake vor sich, und zeichnet Zahnräder auf eine Serviette.|Carla sitzt auf der Parkbank an der Bushaltestelle, das Fahrrad neben sich angelehnt, und dreht an einem Pedal.} #sprecher:erzaehler
+Feierabend für das Rad. Für mich noch nicht ganz. #sprecher:carla #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt lily zu manchen Stunden
+// woanders hin (Bank im Park);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== lily_unterwegs ===
+Lily sitzt im Park auf einer Bank und malt mit Kreide ein L auf ihre Schuhspitze. #sprecher:erzaehler
+Das Pferd ist zu Hause. Es muss schlafen. #sprecher:lily #stimmung:laechelt
+-> END

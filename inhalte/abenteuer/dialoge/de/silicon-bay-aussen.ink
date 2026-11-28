@@ -57,6 +57,9 @@ VAR abschiedGesehen = false
 VAR tiefpunktGesehen = false
 VAR ambroseSprichtWieder = false
 VAR versoehnungGesehen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
 === ankunft_zu_fuss ===
 {ankunftSiliconBayGesehen:
     Die Glasbrücke endet am Campus von Silicon Bay. Kein Baum, kein Vogel, nur Glas. #sprecher:erzaehler #schwenk:sb5AkademieBau
@@ -107,6 +110,7 @@ Die Glasbrücke führt zurück zur Raststätte an der Schnellstraße. #sprecher:
 // ---------------------------------------------------------------- Dash
 
 === dash ===
+{not amplatz: -> dash_unterwegs}
 {
 - not dashGetroffen: -> dash_erstes_treffen
 - ausgangSiliconBayDash == "" or ausgangSiliconBayDash == "abgebrochen": -> dash_angebot
@@ -386,3 +390,12 @@ Er zieht unter der Theke eine schwere Bootsbatterie hervor. #sprecher:erzaehler
 // wer in dieser Zeit zurückkommt, hörte ihn sonst (wie regeln/abwesenheit.ts, ambroseSprichtJetzt).
 === function ambroseSchweigt() ===
 ~ return tiefpunktGesehen and not ambroseSprichtWieder and not versoehnungGesehen
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt dash zu manchen Stunden
+// woanders hin (Bank weiter unten an der Straße);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== dash_unterwegs ===
+Dash sitzt auf einer Bank weiter unten an der Straße, das Lieferrad angelehnt, und zählt sein Trinkgeld. #sprecher:erzaehler
+Schicht vorbei. Rosies Burritos schmecken auch nach Feierabend. #sprecher:dash #stimmung:lacht
+-> END

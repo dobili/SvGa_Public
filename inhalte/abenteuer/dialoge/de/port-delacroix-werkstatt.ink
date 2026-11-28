@@ -42,6 +42,9 @@ VAR angesehenLaptop = false
 VAR abschiedGesehen = false
 // Aus port-delacroix-musikhaus.ink: Das Schild hängt, das Musikhaus ist eröffnet. Hier nur gelesen.
 VAR musikhausOffen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
 
 // ---------------------------------------------------------------- Henri
 
@@ -122,6 +125,7 @@ Du musst lachen. Es ist das erste Mal seit der Turnhalle. #sprecher:erzaehler
 // ---------------------------------------------------------------- Céleste
 
 === celeste ===
+{not amplatz: -> celeste_unterwegs}
 {
 - not fotoAmbroseGesehen:
     Ein Mädchen mit Kopfhörern tippt auf einem Laptop. Sie nickt dir zu und tippt weiter. #sprecher:erzaehler
@@ -332,4 +336,13 @@ Und deren Tochter. Bis zu einer alten Frau, die es sechzig Jahre abgestaubt hat.
 }
 ~ angesehenLaptop = true
 Ein Laptop zwischen Hobelspänen. Auf dem Bildschirm Tonspuren in bunten Streifen, daneben ein Zettel: „Nicht anfassen. Ich weiß, wo alles ist.“ #sprecher:erzaehler
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt celeste zu manchen Stunden
+// woanders hin (Bank an den Gleisen draußen);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== celeste_unterwegs ===
+Céleste sitzt draußen auf der Bank an den Gleisen, die Kopfhörer um den Hals, den Laptop zugeklappt auf den Knien. #sprecher:erzaehler
+Der Akku ist leer. Ich auch, ein bisschen. #sprecher:celeste #stimmung:laechelt
 -> END

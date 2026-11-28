@@ -46,6 +46,9 @@ VAR abschiedGesehen = false
 VAR bellVorgestellt = false
 // Setzt die Hülle nach jeder gespielten Runde, auch ohne Bestehen (regeln/dialogvariablen.ts).
 VAR wegSummitCrossroadsTafelVersucht = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
 
 // ---------------------------------------------------------------- Rangerin Bell und das Atomschach
 
@@ -127,6 +130,7 @@ Noch eine? #sprecher:bell #stimmung:froh
 // ---------------------------------------------------------------- Ray Castillo und das Entenschach
 
 === ray ===
+{not amplatz: -> ray_unterwegs}
 {rayCastilloGetroffen: -> ray_alltag}
 ~ rayCastilloGetroffen = true
 Am Rand der Weizenfelder steht ein verbeulter Wagen voller Antennen. Ein Mann sieht durch ein Fernglas zum Horizont. #sprecher:erzaehler
@@ -380,4 +384,13 @@ An der Klappe des Sturmkellers hat sich ein loses Blatt verfangen. Darauf eine g
 {wegSummitCrossroadsGeysirblitzBestanden: -> ereignis_geysirblitz}
 Das Wasser war schneller. Kein Abzeichen diesmal. #sprecher:bell #stimmung:laechelt
 Der nächste Ausbruch kommt bestimmt. Dann versuchen wir es noch einmal. #sprecher:bell #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt ray zu manchen Stunden
+// woanders hin (Bank an der Infotafel am Geysirbecken);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== ray_unterwegs ===
+Ray Castillo sitzt auf einer Bank an der Infotafel, das Fernglas um den Hals, und sieht dem Dampf über dem Becken zu. #sprecher:erzaehler
+Der Horizont läuft nicht weg. Ich schau später wieder. #sprecher:rayCastillo #stimmung:laechelt
 -> END

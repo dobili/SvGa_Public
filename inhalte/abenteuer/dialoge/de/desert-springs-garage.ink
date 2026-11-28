@@ -72,6 +72,9 @@ VAR abschiedGesehen = false
 VAR abendMotelGesehen = false
 // Läuft eine Revanche um eine bessere Nadel? Dann reagiert mira_nach_revanche auf den Ausgang.
 VAR revancheDesertSprings = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
 
 // ---------------------------------------------------------------- Vor der Versöhnung
 
@@ -90,6 +93,7 @@ VAR revancheDesertSprings = false
 // ---------------------------------------------------------------- Mira
 
 === mira ===
+{not amplatz: -> mira_unterwegs}
 {
 - not versoehnungGesehen: -> garage_wartet
 - nadelDesertSprings > clubkampfDesertSpringsNadel: -> mira_nach_sieg
@@ -331,6 +335,7 @@ Er wusste, dass er eine verlorene Partie gewonnen hatte, weil der andere die Ner
 // ---------------------------------------------------------------- Tomás
 
 === tomas ===
+{not amplatz: -> tomas_unterwegs}
 {
 - not versoehnungGesehen: -> garage_wartet
 - not reiheTomasBestanden: -> tomas_reihe
@@ -524,3 +529,21 @@ Mira wartet auf ihren Clubkampf. Aber vorher noch etwas anderes. #sprecher:dot #
     -> END
 + [„Nicht jetzt.“]
     -> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt mira zu manchen Stunden
+// woanders hin (Bank vor der Garage);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== mira_unterwegs ===
+Mira sitzt auf der Bank vor der Garage, die Knie hochgezogen, und dreht einen Stein in der Hand. #sprecher:erzaehler
+Nicht jetzt. Ich denke. #sprecher:mira #stimmung:neutral
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt tomas zu manchen Stunden
+// woanders hin (Bank vor der Garage);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== tomas_unterwegs ===
+Tomás sitzt auf der Bank vor der Garage und wischt sich Öl von den Händen, mit einem Lappen, der öliger ist als die Hände. #sprecher:erzaehler
+Feierabend. Die Motoren kühlen ab, ich auch. #sprecher:tomas #stimmung:laechelt
+-> END

@@ -62,10 +62,14 @@ VAR abschiedGesehen = false
 VAR revancheIronwood = false
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
 VAR angesprochen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
 
 // ---------------------------------------------------------------- Big Joe
 
 === big_joe ===
+{not amplatz: -> big_joe_unterwegs}
 // Lektorat Akt 2 (17.11.2026): Vor „Ach, Kumpel“ baut Big Joe nicht noch einmal auf, und nach dem
 // Kauf klappern keine Figuren mehr an den langen Tischen. Das Bild vom Glas bleibt dem ersten Treffen.
 {
@@ -477,6 +481,7 @@ Wer nur die Figuren zählt, versteht das nie. #sprecher:mutter #stimmung:nachden
 // ---------------------------------------------------------------- Hank und Priya
 
 === hank ===
+{not amplatz: -> hank_unterwegs}
 {
 // Hanks Reihe erst nach Big Joe: Die Quest „Clubkampf in Ironwood“ wartet zuerst auf Big Joe und
 // dann auf Hanks Reihe; vorher bestanden, hing sie für immer (Chaos-Prüfung, 14.11.2026).
@@ -505,6 +510,7 @@ Fesselungen. Willst du? #sprecher:hank #stimmung:laechelt
     -> END
 
 === priya ===
+{not amplatz: -> priya_unterwegs}
 {
 - not priyaGetroffen:
     ~ priyaGetroffen = true
@@ -598,3 +604,30 @@ Jetzt fehlt nur noch Big Joe. Um die Nadel spielt er selbst. #sprecher:priya #st
     -> END
 + [„Nicht jetzt.“]
     -> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt bigJoe zu manchen Stunden
+// woanders hin (Bank vor dem Blumenbeet draußen (nachts ist er in der Kantine am Platz));
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== big_joe_unterwegs ===
+Big Joe sitzt draußen auf einer Bank vor dem Blumenbeet, die Jacke offen, eine Thermoskanne zwischen den Stiefeln. #sprecher:erzaehler
+Schicht ist vorbei. Die Kantine kriegt mich nachher wieder. #sprecher:bigJoe #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt hank zu manchen Stunden
+// woanders hin (Bank am Bahnsteig (nachts ist er in der Kantine am Platz));
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== hank_unterwegs ===
+Hank sitzt allein auf einer Bank am Bahnsteig und schiebt mit dem Daumen eine Figur über sein Knie. #sprecher:erzaehler
+Feierabend. #sprecher:hank #stimmung:neutral
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt priya zu manchen Stunden
+// woanders hin (Bank am Bahnsteig (nachts in der Kantine am Platz));
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== priya_unterwegs ===
+Priya sitzt auf einer Bank am Bahnsteig, den Bauhelm neben sich, und zeichnet eine Brücke ins Notizbuch. #sprecher:erzaehler
+Feierabend. Die Statik rechnet trotzdem weiter, im Kopf. #sprecher:priya #stimmung:laechelt
+-> END

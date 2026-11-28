@@ -52,6 +52,15 @@ export function useAusloeser(
   const [sprechblase, setzeSprechblase] = useState<SprechblasenInhalt | null>(null);
   const angesprochen = useRef(new Map<string, number>());
 
+  /** Schreibt Dialogvariablen in den Stand, nur wenn sich eine ändert. */
+  const setzeVariablen = (werte: { readonly [name: string]: boolean | string }) => {
+    const stand = k.standRef.current;
+    if (!stand) return;
+    const alt = stand.dialogvariablen;
+    if (Object.entries(werte).every(([n, w]) => alt[n] === w)) return;
+    k.schreibe({ ...stand, dialogvariablen: { ...alt, ...werte } });
+  };
+
   const beiTreffer = (t: Ausloesertreffer | null) => {
     setzeTreffer(t);
     if (!t) setzeSprechblase(null);
@@ -68,6 +77,8 @@ export function useAusloeser(
       return;
     }
     if (uebergang && a.dialog && a.ziel) {
+      // Kein Gespräch mit einer Figur: Ortsvariablen wie in der Szene (regeln/ortstreue.ts).
+      setzeVariablen({ ...ortsvariablen(undefined, w.stunde) });
       dialoge.oeffneUebergang(a.dialog, a.ziel, a.wenn ?? null);
       return;
     }
@@ -78,15 +89,6 @@ export function useAusloeser(
       return;
     }
     k.melde({ art: "ort", karte: aktuell.position.karte, ausloeser: t.name }, w);
-  };
-
-  /** Schreibt Dialogvariablen in den Stand, nur wenn sich eine ändert. */
-  const setzeVariablen = (werte: { readonly [name: string]: boolean | string }) => {
-    const stand = k.standRef.current;
-    if (!stand) return;
-    const alt = stand.dialogvariablen;
-    if (Object.entries(werte).every(([n, w]) => alt[n] === w)) return;
-    k.schreibe({ ...stand, dialogvariablen: { ...alt, ...werte } });
   };
 
   /**

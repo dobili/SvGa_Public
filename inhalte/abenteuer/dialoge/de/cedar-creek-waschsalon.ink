@@ -20,8 +20,13 @@ VAR okaforGetroffen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR ablauf = "szene"
 
 === boateng ===
+{not amplatz: -> boateng_unterwegs}
 {
 - not boatengGetroffen: -> boateng_erstes_treffen
 - formularGefunden and not formularEntziffert: -> boateng_formular
@@ -130,4 +135,13 @@ Er schreibt die Züge Zeile für Zeile in heutiger Notation auf einen Zettel und
 - else:
     Die Maschine läuft weiter. Die Stellung auch. #sprecher:erzaehler
 }
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt boateng zu manchen Stunden
+// woanders hin (grüne Bank am Bahnsteig);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== boateng_unterwegs ===
+{ablauf == "nacht": Mr. Boateng sitzt noch auf der grünen Bank am Bahnsteig. Die Fenster des Waschsalons sind dunkel.|Mr. Boateng sitzt auf der grünen Bank am Bahnsteig, einen Wäschekorb auf den Knien, und faltet Handtücher.} #sprecher:erzaehler
+Die Maschinen haben Feierabend. Ich falte noch ein bisschen. #sprecher:boateng #stimmung:laechelt
 -> END

@@ -412,7 +412,8 @@
           "blick": "unten"
         }
       ],
-      "questorte": ["ironwood.kantine"]
+      "questorte": ["ironwood.kantine"],
+      "fest_wenn": "nicht mamaInKantine"
     },
     "blaeser": {
       "ort": "portDelacroix",
@@ -764,7 +765,8 @@
           "tut": "sitzt"
         }
       ],
-      "questorte": ["mapleFalls.clubraum"]
+      "questorte": ["mapleFalls.clubraum"],
+      "fest_wenn": "nicht samGetroffen"
     },
     "coral": {
       "ort": "pelikaninsel",
@@ -991,7 +993,8 @@
           "von": 21,
           "bis": 7
         }
-      ]
+      ],
+      "fest_wenn": "nicht ankunftCampGesehen"
     },
     "dime": {
       "ort": "wegRivertonIronwood",
@@ -1637,7 +1640,8 @@
           "tut": "steht",
           "blick": "unten"
         }
-      ]
+      ],
+      "fest_wenn": "nicht mamaInKantine oder nicht feierGesehen"
     },
     "haraldsen": {
       "ort": "summitCity",
@@ -1719,7 +1723,8 @@
           "feld": [6, 3],
           "tut": "steht"
         }
-      ]
+      ],
+      "fest_wenn": "nicht dinerAbendErlebt"
     },
     "henri": {
       "ort": "portDelacroix",
@@ -1859,7 +1864,7 @@
           "von": 16,
           "bis": 21,
           "karte": "cedarCreek.aussen",
-          "feld": [29, 30],
+          "feld": [50, 26],
           "tut": "sitzt"
         },
         {
@@ -2391,7 +2396,8 @@
           "von": 21,
           "bis": 7
         }
-      ]
+      ],
+      "fest_wenn": "nicht ankunftCampGesehen"
     },
     "mags": {
       "ort": "wegDesertSummit",
@@ -2556,7 +2562,8 @@
           "blick": "unten"
         }
       ],
-      "questorte": ["mapleFalls.wohnzimmer"]
+      "questorte": ["mapleFalls.wohnzimmer"],
+      "fest_wenn": "nicht ersteNachtGesehen oder nicht treppeAbendGesehen"
     },
     "ngata": {
       "ort": "sternwarte",
@@ -2716,7 +2723,8 @@
           "tut": "sitzt"
         }
       ],
-      "questorte": ["portDelacroix.turnhalle"]
+      "questorte": ["portDelacroix.turnhalle"],
+      "fest_wenn": "nicht bretterTurnhalleGesehen"
     },
     "okafor": {
       "ort": "cedarCreek",
@@ -2905,7 +2913,8 @@
           "tut": "sitzt"
         }
       ],
-      "questorte": ["ironwood.mamasZimmer"]
+      "questorte": ["ironwood.mamasZimmer"],
+      "fest_wenn": "nicht medailleGesehen oder nicht partieformular2001Gesehen"
     },
     "owen": {
       "ort": "mapleFalls",
@@ -2999,7 +3008,8 @@
           "feld": [23, 11],
           "tut": "steht"
         }
-      ]
+      ],
+      "fest_wenn": "nicht harlanGetroffen"
     },
     "pratt": {
       "ort": "wegMapleCedar",
@@ -3257,7 +3267,8 @@
           "feld": [3, 14],
           "tut": "sitzt"
         }
-      ]
+      ],
+      "fest_wenn": "nicht bretterTurnhalleGesehen oder nicht odileHandGegeben"
     },
     "rosa": {
       "ort": "cedarCreek",
@@ -3308,7 +3319,8 @@
           "feld": [50, 24],
           "tut": "sitzt"
         }
-      ]
+      ],
+      "fest_wenn": "nicht gefundenSchluessel"
     },
     "rosie": {
       "ort": "siliconBay",
@@ -3425,7 +3437,8 @@
           "feld": [6, 6],
           "tut": "sitzt"
         }
-      ]
+      ],
+      "fest_wenn": "nicht clubBeigetreten"
     },
     "schaffner": {
       "ort": "wegCedarRiverton",
@@ -3709,7 +3722,8 @@
           "von": 21,
           "bis": 7
         }
-      ]
+      ],
+      "fest_wenn": "nicht slickGetroffen"
     },
     "teague": {
       "ort": "ironwood",
@@ -3762,7 +3776,8 @@
           "tut": "steht",
           "blick": "unten"
         }
-      ]
+      ],
+      "fest_wenn": "nicht glasfunkeGefunden"
     },
     "testteamBenji": {
       "orte": [
@@ -4050,7 +4065,8 @@
           "tut": "sitzt"
         }
       ],
-      "questorte": ["capitalArena.halle"]
+      "questorte": ["capitalArena.halle"],
+      "fest_wenn": "nicht aussageGesehen oder nicht nachspielregelGesagt"
     },
     "victor": {
       "orte": [

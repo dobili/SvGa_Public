@@ -66,5 +66,6 @@ export function nachUhr<T extends object>(
     fest,
     fort: fortgeschickte(ort.figuren, zuordnung, variablen),
     ablaeufe,
+    innen: ort.karten.find((k) => k.kennung === kennung)?.innen === true,
   });
 }

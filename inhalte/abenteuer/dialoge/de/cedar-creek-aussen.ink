@@ -59,6 +59,9 @@ VAR ambroseNenntNamen = false
 VAR abschiedGesehen = false
 // Bücherbasar (Q27-5, 28.11.2026): erster Besuch erzählt, danach nur der Laden.
 VAR basarGesehen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
 
 // ---------------------------------------------------------------- Ankunft
 
@@ -335,6 +338,7 @@ Nimm ihn mit. Vielleicht findest du das Schloss. #sprecher:rosa #stimmung:laeche
 // ---------------------------------------------------------------- Rosa
 
 === rosa ===
+{not amplatz: -> rosa_unterwegs}
 {
 - not ankunftCedarCreekGesehen: -> ankunft
 - not rosaGetroffen: -> rosa_erstes_treffen
@@ -628,6 +632,7 @@ Einunddreißig Jahre. Und ein paar Monate, wer zählt mit? #sprecher:kettering #
 // Auslöser für die Karte (fehlt noch): zwillinge (Figur auf der Treppe, Stufe A und B).
 
 === zwillinge ===
+{not amplatz: -> zwillinge_unterwegs}
 {
 - nadelRiverton > 0:
     Die Treppe ist leer. Drinnen hört man zwei Stimmen flüstern. #sprecher:erzaehler
@@ -654,4 +659,23 @@ Die Zwillinge sitzen wieder auf der Treppe. Zwischen ihnen liegt jetzt ein Zette
 Miss Ashby zählt mit. Sie ist die Schiedsrichterin – sie guckt immer. #sprecher:ivy #stimmung:laechelt
 Dreizehn zu zwölf. Für mich. #sprecher:jonah #stimmung:laechelt
 Für mich! #sprecher:ivy #stimmung:bitter
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt zwillinge zu manchen Stunden
+// woanders hin (Ivy und Jonah auf der Bank am Bach, nicht auf der Bibliothekstreppe);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== zwillinge_unterwegs ===
+Die Zwillinge sitzen auf der Bank am Bach und lassen die Beine baumeln. Zwischen ihnen liegt ein Turm. #sprecher:erzaehler
+Heute gewinnt keiner. Wir haben ausgemacht: unentschieden bis morgen. #sprecher:ivy #stimmung:lacht
+Bis morgen früh. #sprecher:jonah #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt rosa zu manchen Stunden
+// woanders hin (Bank am Bach);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== rosa_unterwegs ===
+Rosa sitzt auf der Bank am Bach, die Angel zerlegt neben sich, und bindet einen neuen Haken an. #sprecher:erzaehler
+Die Fische haben jetzt Pause. Ich auch. #sprecher:rosa #stimmung:laechelt
 -> END

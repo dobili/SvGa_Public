@@ -16,7 +16,7 @@
  * Abhängigkeiten: regeln/bedingung.ts.
  */
 import { erfuellt } from "./bedingung";
-import { nahAmPlatz, platzeigenschaften } from "./ortstreue";
+import { amPlatz, platzeigenschaften } from "./ortstreue";
 import ohnesitzbild from "./ohnesitzbild.json" with { type: "json" };
 
 /** Ein Block des Tages: von bis bis (ausschließlich, über Mitternacht möglich), ohne Karte unsichtbar. */
@@ -209,6 +209,8 @@ export interface Aufstellung {
   /** Von der Geschichte fortgeschickt (fortgeschickte): Die Uhr stellt sie nicht hin. */
   readonly fort?: ReadonlySet<string>;
   readonly ablaeufe: Tagesablaeufe;
+  /** Innenraum? Dann gilt der ganze Raum als Platz des Dialogs (regeln/ortstreue.ts, amPlatz). */
+  readonly innen?: boolean;
 }
 
 /**
@@ -249,7 +251,10 @@ export function nachTagesablauf<T extends object>(karte: T, a: Aufstellung): T {
     const eigenes = eigene.find((o) => o.x === ersatz.x && o.y === ersatz.y && hatEditorzustand(o));
     // Ortstreue (regeln/ortstreue.ts): Steht der Block auf dem Szenenplatz, passt der Dialog.
     const szenenfelder = eigene.map((o) => [(o.x ?? 0) / KACHEL, (o.y ?? 0) / KACHEL]);
-    const platz = platzeigenschaften(block.art, nahAmPlatz(block.feld, szenenfelder));
+    const platz = platzeigenschaften(
+      block.art,
+      amPlatz(block.feld, szenenfelder, a.innen === true),
+    );
     const objekt = eigenes ? { ...eigenes, name: person } : ersatz;
     neu.push({ ...objekt, properties: [...(objekt.properties ?? []), ...platz] });
   }

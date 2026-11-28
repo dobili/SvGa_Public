@@ -55,10 +55,15 @@ VAR schildCedarGesehen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR ablauf = "szene"
 
 // ---------------------------------------------------------------- Rätseltafel
 
 === tafel ===
+{not amplatz: -> tafel_unterwegs}
 {wegMapleCedarTafelBestanden:
     Auf der Tafel steht in Kreide: „Gelöst!“ Jemand hat einen Smiley daneben gemalt. #sprecher:erzaehler
     {junoErzaehltNoch(): -> juno_weg}
@@ -142,6 +147,7 @@ Heute hab ich am Gatter einen Bauern geschlagen. Am Fluss hat es mir leidgetan. 
 // ---------------------------------------------------------------- Nia
 
 === gegnerin ===
+{not amplatz: -> gegnerin_unterwegs}
 {
 - not niaGetroffen: -> nia_erstes_treffen
 - ausgangWegMapleCedarNia == "" or ausgangWegMapleCedarNia == "abgebrochen": -> nia_angebot
@@ -433,6 +439,7 @@ Ein Foto von der Joggerin, die Arme oben, hinter ihr ein Zielband. Sie selbst is
 // ---------------------------------------------------------------- Ada und die Krähen
 
 === ada ===
+{not amplatz: -> ada_unterwegs}
 {adaGetroffen: -> ada_alltag}
 ~ adaGetroffen = true
 Eine Frau in Gummistiefeln kommt über die Wiese, in jeder Hand einen Eimer. #sprecher:erzaehler
@@ -538,4 +545,31 @@ Am Apfelstand hängt ein Zeitungsausschnitt. Vielleicht weiß Ada mehr. #spreche
 {wegMapleCedarFinchFallenBestanden: -> ereignis_flohmarkt}
 Eine hat dich erwischt. Sieht eben aus wie Patt. #sprecher:odette #stimmung:lacht
 Komm wieder, wenn du sie noch einmal sehen willst. Ich bin das ganze Wochenende hier. #sprecher:odette #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt ada zu manchen Stunden
+// woanders hin (Bank am Wegrand der Landstraße);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== ada_unterwegs ===
+{ablauf == "nacht": Ada sitzt noch auf der Bank am Wegrand und sieht in die Dunkelheit über der Wiese.|Ada sitzt auf der Bank am Wegrand, die leeren Eimer neben sich, die Gummistiefel ausgezogen.} #sprecher:erzaehler
+Für heute sind die Eimer leer. Man weiß ja nie, was morgen reinkommt. #sprecher:ada #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt gegnerin zu manchen Stunden
+// woanders hin (Bank am Flussweg);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== gegnerin_unterwegs ===
+Nia sitzt auf einer Bank am Flussweg, das Skateboard quer über den Knien, und tippt mit dem Finger auf das aufgeklebte Brett. #sprecher:erzaehler
+Blitz gibt's morgen wieder. Heute bin ich langsam. #sprecher:nia #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt pratt zu manchen Stunden
+// woanders hin (Bank am Steg des Flusswegs);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== tafel_unterwegs ===
+Mr. Pratt, der Hausmeister, sitzt auf einer Bank am Steg und wischt sich Kreide von den Fingern. #sprecher:erzaehler
+Er nickt dir zu. Die Rätseltafel hängt unter dem Ortsschild. #sprecher:erzaehler
 -> END

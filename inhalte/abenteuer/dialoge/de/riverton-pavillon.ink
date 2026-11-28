@@ -48,10 +48,15 @@ VAR moldeGefuehlt = false
 VAR abschiedGesehen = false
 // Läuft eine Revanche um eine bessere Nadel? Dann reagiert slick_nach_revanche auf den Ausgang.
 VAR revancheRiverton = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR ablauf = "szene"
 
 // ---------------------------------------------------------------- Slick
 
 === slick ===
+{not amplatz: -> slick_unterwegs}
 // Lektorat Akt 2 (17.11.2026): Nach dem Clubkampf passen Uhren, Formulare und ein Slick, der
 // nebenbei gewinnt, nicht mehr (er hat eben verloren, am Montag sind die Steintische fort).
 // Lektorat 19.11.2026: Vor dem ersten Treffen fällt sein Name nicht; direkt nach dem Clubkampf
@@ -448,3 +453,12 @@ Hast du's gesehen? Er guckt nur nach vorn. #sprecher:tamsin #stimmung:nachdenkli
     -> END
 + [„Nicht jetzt.“]
     -> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt slick zu manchen Stunden
+// woanders hin (Bank am Brunnen, nachts Bahnhofshalle);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== slick_unterwegs ===
+{ablauf == "nacht": In der Bahnhofshalle sitzt Slick auf einer Bank, den Rucksack als Kissen, und spielt Blitz gegen sich selbst.|Slick sitzt auf einer Bank am Brunnen und dreht eine Limonadendose in der Hand.} #sprecher:erzaehler
+Blitz gibt's später. Jetzt ist Pause, sogar für mich. #sprecher:slick #stimmung:lacht
+-> END

@@ -278,7 +278,7 @@ Zwei Fahnen vor der Freitreppe, darauf ein König und die Jahreszahl der ersten 
     Alle dreizehn Blätter sind beim Buchbinder. Spiel dein Finale, dann sehen wir uns hier. #sprecher:wanderer #stimmung:laechelt
 - else:
     ~ wandererCapitalGetroffen = true
-    {not wandererGetroffen: Ein Mann mit gelbem Rucksack sitzt auf den Stufen. Er sammelt alte Blätter mit Stellungen, sagt er, und der Wind hat ihm dreizehn genommen. #sprecher:erzaehler}
+    {not wandererGetroffen: Ein Mann mit gelbem Rucksack steht am Rand des Platzes. Er sammelt alte Blätter mit Stellungen, sagt er, und der Wind hat ihm dreizehn genommen. #sprecher:erzaehler}
     Der Buchbinder ist gleich um die Ecke. Aber ohne die fehlenden Blätter will ich da nicht hinein. #sprecher:wanderer #stimmung:nachdenklich
 }
 -> END

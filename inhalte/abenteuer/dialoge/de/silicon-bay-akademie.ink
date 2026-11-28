@@ -65,10 +65,14 @@ VAR revancheSiliconBay = false
 VAR abschiedGesehen = false
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
 VAR angesprochen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
 
 // ---------------------------------------------------------------- Dr. Lin
 
 === lin ===
+{not amplatz: -> lin_unterwegs}
 {linGetroffen:{~Auf den Bildschirmbrettern laufen stumme Partien.|Dr. Lin räumt ein einziges Holzbrett auf ihrem Schreibtisch gerade.|Irgendwo summt ein Lüfter, sonst ist es still.}|Die Glastür der Akademie gleitet zur Seite.} #sprecher:erzaehler
 {
 - not linGetroffen: -> lin_erstes_treffen
@@ -197,6 +201,7 @@ Ich habe die Spielberichte meiner Klasse nie so genau angesehen. #sprecher:lin #
 // ---------------------------------------------------------------- Theo
 
 === theo ===
+{not amplatz: -> theo_unterwegs}
 {theoGetroffen:{~Theo tippt auf einer Tabelle mit Zahlen.|Auf Theos Bildschirm wandern Kurven nach oben.|Theo murmelt Prozente vor sich hin.}|Ein Junge in deinem Alter sitzt vor zwei Bildschirmen.} #sprecher:erzaehler
 {
 - not theoGetroffen: -> theo_erstes_treffen
@@ -373,3 +378,21 @@ Noch nicht. Bitte. #sprecher:nova #stimmung:ernst
     -> END
 + [„Nicht jetzt.“]
     -> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt lin zu manchen Stunden
+// woanders hin (Bank am Hafen);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== lin_unterwegs ===
+Dr. Lin sitzt auf einer Bank am Hafen, die Schuhe neben sich, und sieht den Booten zu. #sprecher:erzaehler
+Auch Bildschirme brauchen Pausen. Meinen habe ich in der Akademie gelassen. #sprecher:lin #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt theo zu manchen Stunden
+// woanders hin (Bank an den Pollern am Hafen);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== theo_unterwegs ===
+Theo sitzt auf einer Bank am Hafen und zählt die Poller. Zweimal. #sprecher:erzaehler
+Sieben. Beide Male. Das beruhigt mich. #sprecher:theo #stimmung:nachdenklich
+-> END

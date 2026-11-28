@@ -47,10 +47,15 @@ VAR revancheCedarCreek = false
 // Bücherbasar (Q27-5): den Besitz setzt die Hülle (hat + Gegenstand), den Merker diese Datei.
 VAR hatSchachbuch = false
 VAR schachbuchErkannt = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR ablauf = "szene"
 
 // ---------------------------------------------------------------- Mrs. Okafor
 
 === okafor ===
+{not amplatz: -> okafor_unterwegs}
 {
 - not okaforGetroffen: -> okafor_erstes_treffen
 - hatSchachbuch and not schachbuchErkannt: -> okafor_schachbuch
@@ -464,4 +469,13 @@ Du hast jedes Bild erkannt! Auch das Erstickte! #sprecher:mae #stimmung:froh
 
 === sam_clubkampf ===
 {~Dex rechnet alles dreimal nach. Das dauert, ist aber kein Grund zum Gähnen.|Ich hab Mae gefragt, ob sie Angst hat. Sie hat gefragt, wovor.} #sprecher:sam #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt okafor zu manchen Stunden
+// woanders hin (Stammbank draußen, nicht in der Bibliothek);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== okafor_unterwegs ===
+{ablauf == "nacht": Mrs. Okafor sitzt noch draußen auf der Stammbank, das Buch zugeklappt, und sieht zu den dunklen Fenstern der Bibliothek hinauf.|Mrs. Okafor sitzt draußen auf der Stammbank, ein Buch auf dem Schoß, und hebt nur kurz den Blick.} #sprecher:erzaehler
+Die Bibliothek ist zu. Ich bin es nie ganz. #sprecher:okafor #stimmung:laechelt
 -> END

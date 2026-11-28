@@ -76,6 +76,9 @@ VAR revancheSummitCity = false
 VAR hierKarte = ""
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
 VAR angesprochen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
 
 // ---------------------------------------------------------------- Eingang
 
@@ -89,6 +92,7 @@ Im Sessel am Feuer sitzt eine Frau und liest. Sie sieht nicht auf. #sprecher:erz
 // ---------------------------------------------------------------- Ward
 
 === ward ===
+{not amplatz: -> ward_unterwegs}
 {drachenschuppeGefunden and not drachenfestVorbei:
     ~ drachenfestVorbei = true
 }
@@ -619,3 +623,16 @@ Steinitz hätte auch nicht jeden Zug gefunden. Nicht beim ersten Mal. #sprecher:
 + [„Nicht jetzt.“]
     Das Heft wartet. Es kann das gut. #sprecher:ward #stimmung:laechelt
     -> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt ward zu manchen Stunden
+// woanders hin (Parkbank in der Stadt, nicht im Sessel am Feuer);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== ward_unterwegs ===
+{drachenschuppeGefunden and not drachenfestVorbei:
+    ~ drachenfestVorbei = true
+}
+{not wardLektionGesehen: -> ward_lektion}
+Eleanor Ward sitzt auf der Parkbank, ein Taschenschach auf den Knien, und spielt eine Stellung zu Ende. #sprecher:erzaehler
+Die Hütte ist zum Lernen. Die Bank ist zum Nachdenken. Morgen wieder. #sprecher:ward #stimmung:nachdenklich
+-> END

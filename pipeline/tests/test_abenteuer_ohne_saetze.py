@@ -29,6 +29,7 @@ NOTIZFELDER = {
     # Bedingungen (Zustände, Übergänge): Logik in der Bedingungssprache, kein Text für den Spieler.
     "zustand_der_karte",
     "wenn",
+    "fest_wenn",
     # Begründungen für Kollision im Karteneditor (Regel 10.69, kollisionspinsel.py): Notiz für Menschen.
     "begehbar_grund",
     "freigeben_grund",

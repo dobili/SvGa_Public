@@ -49,10 +49,14 @@ VAR abschiedGesehen = false
 // Datei.
 VAR hatSchachuhr = false
 VAR schachuhrGerichtet = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
 
 // ---------------------------------------------------------------- Mr. Harlan
 
 === harlan ===
+{not amplatz: -> harlan_unterwegs}
 {
 - not harlanGetroffen: -> harlan_erstes_treffen
 - hatSchachuhr and not schachuhrGerichtet: -> harlan_schachuhr
@@ -360,4 +364,13 @@ Auf der Bank neben {harlanGetroffen:Mr. Harlan|dem Mann mit der Lupenbrille} lie
     Eine Feder. Damit schrieb man früher Partien auf. #sprecher:ambrose #stimmung:laechelt
     Ich auch. #sprecher:ambrose #stimmung:laechelt
 }
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt harlan zu manchen Stunden
+// woanders hin (grüne Bank unter dem Stationsschild (nachts in der Halle am Platz));
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== harlan_unterwegs ===
+Mr. Harlan sitzt draußen auf der grünen Bank unter dem Stationsschild und zieht seine Taschenuhr auf. #sprecher:erzaehler
+Die große Uhr geht ohne mich. Das muss sie lernen. #sprecher:harlan #stimmung:laechelt
 -> END

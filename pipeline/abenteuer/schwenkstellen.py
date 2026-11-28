@@ -29,6 +29,8 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+from pipeline.abenteuer.ortstreue_ink import ist_abseits
+
 DATEN = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer"
 DIALOGE = DATEN / "dialoge" / "de"
 
@@ -291,7 +293,9 @@ def stellen(alle: bool = False) -> list[Stelle]:
             # Ein Ankunftstext vor dem Wechsel beschreibt die Zielkarte; schwenken geht dort nicht.
             pruefkarte = ziel if vorher else karte
             obj = objekte.get(pruefkarte)
-            if obj is None:
+            # Abseits-Fassungen (…_unterwegs) spielen am Platz des Tagesablaufs, nicht auf der Karte
+            # der Szene; die Figur steht dann vor dem Helden (ortstreue.py prüft diese Knoten).
+            if obj is None or ist_abseits(name):
                 continue
             for nummer, text in knoten[name].zeilen:
                 stelle = _pruefe_zeile(pfad.stem, nummer, name, karte, text, objekte[karte], obj, namen)

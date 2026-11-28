@@ -55,7 +55,11 @@ VAR wegSiliconDelacroixTafelVersucht = false
 
 VAR ambroseSprichtWieder = false
 VAR versoehnungGesehen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
 === schiffskoch ===
+{not amplatz: -> schiffskoch_unterwegs}
 {
 - not ruizGetroffen: -> ruiz_erstes_treffen
 - ausgangWegSiliconDelacroixSchiffskoch == "" or ausgangWegSiliconDelacroixSchiffskoch == "abgebrochen": -> ruiz_angebot
@@ -103,6 +107,7 @@ Noch einmal, solange das Meer ruhig ist? #sprecher:schiffskoch #stimmung:lacht
 // ---------------------------------------------------------------- Mr. Guidry am Deich
 
 === guidry ===
+{not amplatz: -> guidry_unterwegs}
 {guidryGetroffen:
     {~Jeder Sandsack zählt. Jeder Bauer auch.|Die Stadt steht wieder auf, langsam. Aber sie steht.} #sprecher:guidry #stimmung:nachdenklich
     -> END
@@ -307,3 +312,21 @@ Schau dir die drei Zettel noch einmal an. Das Brett hängt fest, es wartet. #spr
 // wer in dieser Zeit zurückkommt, hörte ihn sonst (wie regeln/abwesenheit.ts, ambroseSprichtJetzt).
 === function ambroseSchweigt() ===
 ~ return tiefpunktGesehen and not ambroseSprichtWieder and not versoehnungGesehen
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt guidry zu manchen Stunden
+// woanders hin (Liegestuhl an der Fähre);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== guidry_unterwegs ===
+Mr. Guidry sitzt in einem Liegestuhl, die Gummistiefel neben sich, und reibt sich das Kreuz. #sprecher:erzaehler
+Die Säcke liegen. Jetzt liege ich auch ein bisschen. #sprecher:guidry #stimmung:nachdenklich
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt schiffskoch zu manchen Stunden
+// woanders hin (runder Tisch draußen an der Fähre);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== schiffskoch_unterwegs ===
+Mr. Ruiz sitzt draußen an einem runden Tisch, die Kochmütze neben sich, und isst seine eigene Suppe. #sprecher:erzaehler
+Die Kombüse ist zu. Die Suppe zieht über Nacht. #sprecher:schiffskoch #stimmung:laechelt
+-> END

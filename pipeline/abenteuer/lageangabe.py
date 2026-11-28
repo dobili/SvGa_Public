@@ -17,6 +17,9 @@ Prüfungen (``PRUEFUNGEN``):
   Straßenkachel (Buchstabe aus ``boeden`` der Szene, kein Gras, kein Wasser).
 - **tuer, tresen, fenster, bank, brunnen, zaun, drechselbank:** Ein passendes Möbel (Kennung oder
   Bildquelle) oder ein Auslöser (Tür) liegt höchstens ``NAH`` Felder entfernt.
+- **haltestelle, plakat, treppe, steg, tafel** (28.11.2026): benannte Orte („An der Haltestelle steht
+  jemand“, „Das Plakat hängt über ihm“, „auf der Treppe“, „am Steg“, „an der Tafel“) ebenso gegen
+  Möbel, Auslöser und Katalogart in der Nähe der Figur.
 - **sitzt, liegt:** Die Figur sitzt in der Szene (``sitzt``) oder im Tagesablauf (``tut``).
 - **bild:** Die Figur hält etwas „in der Hand“ oder „unter dem Arm“. Das Werkzeug kann das Bild nicht
   sehen; jeder Fall wird einmal angesehen (Bild zeigt es, Text allgemein genug, Bildwunsch). Trägt
@@ -42,51 +45,13 @@ from pathlib import Path
 from pipeline.abenteuer.figurenort import DATEN, _dateiorte, _fluss, lade_orte
 from pipeline.abenteuer.inkfluss import erreichbar
 from pipeline.abenteuer.lageangabe_geprueft import GEMELDET, GEPRUEFT
+from pipeline.abenteuer.lageangabe_muster import PRUEFUNGEN
+from pipeline.abenteuer.ortstreue_ink import ist_abseits
 
 KACHEL = 16  # Pixel je Feld
 NAH = 2  # höchstens so viele Felder zwischen Figur und Möbel (Schachbrettabstand)
 KEIN_WEG = {"gras", "wasser", "wiese"}  # Böden, auf denen niemand „den Weg versperrt“
 
-# Prüfung → (Muster im Text, Muster für Möbelkennung oder Bildquelle; None: keine Möbelprüfung).
-PRUEFUNGEN: dict[str, tuple[re.Pattern, re.Pattern | None]] = {
-    "weg": (
-        re.compile(
-            r"\b(versperrt|mitten auf (?:dem|der) (?:Weg|Straße|Pfad|Steg)|"
-            r"steht (?:mitten )?auf (?:dem|der) (?:Weg|Straße|Pfad))\b"
-        ),
-        None,
-    ),
-    "tuer": (
-        re.compile(r"\b(?:lehnt|steht|wartet|sitzt) (?:in|an|vor) der Tür\b|\bim Türrahmen\b"),
-        re.compile(r"t(?:ue|ü)r|Door|Ausgang", re.I),
-    ),
-    "tresen": (
-        re.compile(r"\b(?:[Hh]inter|[Aa]n|[Aa]m) (?:dem |der )?(?:Tresen|Theke|Kasse|Ladentisch|Bar)\b"),
-        re.compile(r"Tresen|Theke|Kasse|Ladentisch|Counter|Bar(?!re)|Register", re.I),
-    ),
-    "fenster": (
-        re.compile(r"\b(?:steht|sitzt|lehnt|wartet) am Fenster\b"),
-        re.compile(r"Fenster|Window", re.I),
-    ),
-    "bank": (
-        re.compile(r"\bauf (?:der|einer) (?:Bank|Parkbank)\b|\bauf dem Sofa\b"),
-        re.compile(r"Bank|Bench|Sofa|Couch", re.I),
-    ),
-    "brunnen": (re.compile(r"\bam Brunnen\b|\bauf dem Brunnenrand\b"), re.compile(r"Brunnen|Fountain", re.I)),
-    "zaun": (
-        re.compile(r"\b(?:lehnt|steht|wartet) (?:am|an einem) (?:Zaun|Gatter)\b"),
-        re.compile(r"Zaun|Gatter|Fence", re.I),
-    ),
-    "drechselbank": (re.compile(r"\b(?:auf|an) der Drechselbank\b"), re.compile(r"Drehbank|Drechsel", re.I)),
-    "sitzt": (re.compile(r"\b(?:sitzt|hockt)\b"), None),
-    "liegt": (
-        re.compile(
-            r"\bliegt (?:im|auf dem|in der|unter dem) (?:Bett|Gras|Sofa|Liegestuhl|Boden|Hängematte)\b"
-        ),
-        None,
-    ),
-    "bild": (re.compile(r"\b(?:unter dem Arm|in der Hand|in den Händen)\b"), None),
-}
 # Ein Satzteil, der von {held}, Juno oder Ambrose erzählt, gehört nicht zur Figur des Dialogs.
 ANDERE = re.compile(
     r"\b(?:[Dd]u|[Dd]ich|[Dd]ir|deine?[mnrs]?|Juno|Ambrose|niemand|[Kk]einer|[Aa]lle|Leute|Kinder)\b|\{held\}"
@@ -326,6 +291,9 @@ def kandidaten(daten: Path = DATEN) -> list[Kandidat]:
                 if "#sprecher:erzaehler" not in zeile.text:
                     continue
                 stelle = f"{datei}.{zeile.knoten}"
+                # Abseits vom Szenenplatz (…_unterwegs, Tagesablauf) prüft ortstreue.py.
+                if ist_abseits(zeile.knoten):
+                    continue
                 for kandidat in _pruefe_zeile(zeile, stelle, je_figur.get(index, set()), ort, umgebung):
                     einmal.setdefault(kandidat.schluessel, kandidat)
     return list(einmal.values())

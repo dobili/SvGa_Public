@@ -5,7 +5,8 @@
  * Dialog beim Ansprechen, wo die Figur gerade steht, und Ink wählt die passende Fassung:
  *
  * - `amplatz` (true/false): Steht die Figur auf dem Platz, für den ihr Dialog geschrieben ist (ihr
- *   Szenenplatz, höchstens NAH_AM_PLATZ Felder entfernt, auf derselben Karte)?
+ *   Szenenplatz, höchstens NAH_AM_PLATZ Felder entfernt, auf derselben Karte; in einem Innenraum
+ *   der ganze Raum: Henri auf dem Hocker seiner Werkstatt ist in der Werkstatt)?
  * - `ablauf` („szene“, „arbeit“, „freizeit“, „nacht“, „schlaf“): Art des Blocks, nach dem die Uhr
  *   sie gestellt hat; „szene“, wenn die Szene sie stellt (kein Ablauf oder Regel 1).
  * - `tageszeit` („morgen“, „tag“, „abend“, „nacht“): Phase der Stunde, nach der die Karte steht.
@@ -58,6 +59,19 @@ export function nahAmPlatz(feld: readonly number[], szenenfelder: readonly (read
   return szenenfelder.some(
     ([sx = 0, sy = 0]) => Math.max(Math.abs(sx - x), Math.abs(sy - y)) <= NAH_AM_PLATZ,
   );
+}
+
+/**
+ * Steht ein Block am Platz des Dialogs? Draußen nahe am Szenenfeld, drinnen irgendwo im Raum einer
+ * Szenenfigur der Person. Beispiel: Odile abends auf einem Stuhl der Turnhalle (14, 7), Szene am
+ * Schiedsrichtertisch → true; Dunmore auf der Bank draußen ohne Szenenfigur dort → false.
+ */
+export function amPlatz(
+  feld: readonly number[],
+  szenenfelder: readonly (readonly number[])[],
+  innen: boolean,
+): boolean {
+  return (innen && szenenfelder.length > 0) || nahAmPlatz(feld, szenenfelder);
 }
 
 /**

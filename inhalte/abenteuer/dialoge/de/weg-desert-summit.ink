@@ -41,6 +41,7 @@ VAR spurPM4Gezaehlt = false
 // ---------------------------------------------------------------- Earl und das Königsrennen
 
 === earl ===
+{not amplatz: -> earl_unterwegs}
 {earlGetroffen: -> earl_alltag}
 -> diner_ankunft
 
@@ -211,6 +212,9 @@ VAR testteamGitterSpielt = false
 VAR testteamGitterNiederlagen = 0
 // Setzt die Hülle nach jeder gespielten Runde, auch ohne Bestehen (regeln/dialogvariablen.ts).
 VAR wegDesertSummitTafelVersucht = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
 
 // ---------------------------------------------------------------- Ereignis: Schach über Funk (Dokument 15, 2.8)
 // Akt 4. Das CB-Funkgerät im Fenster des Diners. Partie nach Gehör gegen Mama Bear (Begegnung
@@ -460,4 +464,13 @@ Der bringen wir unsere Protokolle. #sprecher:imani #stimmung:nachdenklich
 
 === testteam_gitter_danach ===
 {~Oben ist die Luft dünn. Zieh langsam.|Zwanzigtausend Partien. Jede davon haben wir selbst gespielt.} #sprecher:zoe #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt earl zu manchen Stunden
+// woanders hin (Gartenbank vor dem Diner);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== earl_unterwegs ===
+Earl sitzt auf der Gartenbank vor dem Diner, die Kappe tief im Gesicht, den Kaffeebecher zwischen den Händen. #sprecher:erzaehler
+Pause. Die Könige da drinnen schieben sich auch ohne mich. #sprecher:earl #stimmung:laechelt
 -> END

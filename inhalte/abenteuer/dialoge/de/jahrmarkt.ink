@@ -17,10 +17,14 @@ VAR lieferungAbgegeben = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
 
 // ---------------------------------------------------------------- Der Schachtürke
 
 === dolores ===
+{not amplatz: -> dolores_unterwegs}
 -> schachautomat
 
 === schachautomat ===
@@ -78,4 +82,13 @@ Sag Darlene, die Zuckerwatte geht aufs Haus. Und für dich ist auch was drin. #s
 
 === losbude ===
 {~An der Losbude ruft Buster: „Jedes Los gewinnt! Fast jedes!“|Im Regal der Losbude sitzen Plüschbisons neben einem Schachbrett mit Glitzerfiguren.|Buster zählt Lose ab und verliert jedes Mal beim Zählen den Faden.} #sprecher:erzaehler
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt dolores zu manchen Stunden
+// woanders hin (oben auf der Tribüne);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== dolores_unterwegs ===
+Dolores sitzt oben auf der Tribüne, den Mantel voller Sterne um die Schultern, und sieht den Lichterketten zu. #sprecher:erzaehler
+Die Puppe hat Feierabend. Morgen darf man wieder raten. #sprecher:dolores #stimmung:laechelt
 -> END

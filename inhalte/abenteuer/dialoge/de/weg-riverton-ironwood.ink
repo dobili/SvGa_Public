@@ -46,10 +46,15 @@ VAR kreideTreffpunkte = 0
 VAR abschiedGesehen = false
 // Setzt die Hülle nach jeder gespielten Runde, auch ohne Bestehen (regeln/dialogvariablen.ts).
 VAR wegRivertonIronwoodTafelVersucht = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR ablauf = "szene"
 
 // ---------------------------------------------------------------- Mr. Dale
 
 === dale ===
+{not amplatz: -> dale_unterwegs}
 {daleGetroffen:
     {~Ein Bauer zieht nie zurück.|Überleg vorher. Sag ich den Kühen auch.} #sprecher:dale #stimmung:nachdenklich
     -> END
@@ -271,6 +276,7 @@ Das Wort ist „Td8“. #sprecher:erzaehler
 -> END
 
 === brueckenbauern ===
+{not amplatz: -> brueckenbauern_unterwegs}
 {gefundenKreide1 == false:
     Unter der Brücke stehen drei Klapptische. Ein Mann mit Schiebermütze redet, ohne Luft zu holen. #sprecher:erzaehler
     Zehn Cent die Partie, drei Minuten, zwei Sekunden dazu, und die Eröffnung such ich aus. Aber erst das Wort. #sprecher:dime #stimmung:laechelt
@@ -350,4 +356,22 @@ Eine lose Seite voller Schachdiagramme. #sprecher:erzaehler
 Am Brückenfuß hängt ein kleiner Fink aus Blech. Darunter, im Spalt zwischen zwei Steinen, steckt ein weißer Läufer aus Buchsbaum. #sprecher:erzaehler
 ~ gibFund("finchLaeuferA")
 ~ finchFiguren = finchFiguren + 1
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt dale zu manchen Stunden
+// woanders hin (Bank unter einer Pappel am Kanal, nachts unter der Laterne an der Haltestelle);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== dale_unterwegs ===
+{ablauf == "nacht": Mr. Dale sitzt unter der Laterne an der Haltestelle und kaut einen Halm, als wartete er auf einen Bus, der nicht mehr kommt.|Mr. Dale sitzt auf einer Bank unter einer Pappel am Kanal und kaut einen Halm.} #sprecher:erzaehler
+Das Beet wächst auch, wenn ich nicht hinsehe. Sagt man. #sprecher:dale #stimmung:nachdenklich
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt dime zu manchen Stunden
+// woanders hin (Bank an der Haltestelle am Kanal);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== brueckenbauern_unterwegs ===
+Dime sitzt auf der Bank an der Haltestelle am Kanal, die Schiebermütze in der Hand, und redet mit einer Taube. #sprecher:erzaehler
+Die Tische unter der Brücke haben Feierabend. Ich nicht, ich rede noch. #sprecher:dime #stimmung:lacht
 -> END

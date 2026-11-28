@@ -60,15 +60,15 @@ Laufbahn, Figurensperre, Lageangabe und Tagesablauf danach 0.
 
 ## Obergrenzen der Zeichenwidersprüche (heldtiefe.obergrenzen.json)
 
-| Szene | vorher | nachher | neu erreichbar | an schon freien Feldern |
-| --- | --- | --- | --- | --- |
-| bayou-steg | 5 | 18 | 5 | 8 |
-| desert-springs-aussen (+ meisterschaft) | 82 | 152 | 74 | 0 (4 weggefallen) |
-| port-delacroix-aussen (+ musikhaus-neu) | 62 | 96 | 33 | 14 (13 weggefallen) |
-| silicon-bay-aussen | 8 | 52 | 33 | 11 |
-| silicon-bay-altstadt | – | 5 | 3 | 2 |
-| silicon-bay-hafen | – | 10 | 1 | 9 |
-| weg-ironwood-silicon-raststaette | 10 | 46 | 25 | 11 |
+| Szene                                   | vorher | nachher | neu erreichbar | an schon freien Feldern |
+| --------------------------------------- | ------ | ------- | -------------- | ----------------------- |
+| bayou-steg                              | 5      | 18      | 5              | 8                       |
+| desert-springs-aussen (+ meisterschaft) | 82     | 152     | 74             | 0 (4 weggefallen)       |
+| port-delacroix-aussen (+ musikhaus-neu) | 62     | 96      | 33             | 14 (13 weggefallen)     |
+| silicon-bay-aussen                      | 8      | 52      | 33             | 11                      |
+| silicon-bay-altstadt                    | –      | 5       | 3              | 2                       |
+| silicon-bay-hafen                       | –      | 10      | 1              | 9                       |
+| weg-ironwood-silicon-raststaette        | 10     | 46      | 25             | 11                      |
 
 Summe aller Szenen 1394 → 1710 (Obergrenzen-Summe 1434 → 1750). Alle anderen Szenen unverändert.
 

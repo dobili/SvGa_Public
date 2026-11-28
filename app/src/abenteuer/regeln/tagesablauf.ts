@@ -16,6 +16,7 @@
  * Abhängigkeiten: regeln/bedingung.ts.
  */
 import { erfuellt } from "./bedingung";
+import { nahAmPlatz, platzeigenschaften } from "./ortstreue";
 import ohnesitzbild from "./ohnesitzbild.json" with { type: "json" };
 
 /** Ein Block des Tages: von bis bis (ausschließlich, über Mitternacht möglich), ohne Karte unsichtbar. */
@@ -35,6 +36,12 @@ export interface Tagesablauf {
   readonly ort?: string;
   readonly bloecke?: readonly Ablaufblock[];
   readonly folgt_geschichte?: boolean;
+  /**
+   * Bedingung (regeln/bedingung.ts), solange die Szene die Person festhält (Erweiterung von Regel 1,
+   * 28.11.2026): Ein Ankunftsdialog beschreibt sie an ihrem Platz. Beispiel: Die Zwillinge sitzen
+   * bei der Ankunft in Cedar Creek auf der Bibliothekstreppe („nicht ankunftCedarCreekGesehen“).
+   */
+  readonly fest_wenn?: string;
 }
 
 /** Die Datei tagesablaeufe.json. */
@@ -91,17 +98,23 @@ export function personenDerFiguren(
 }
 
 /**
- * Personen, die die Geschichte gerade festhält (Regel 1): Ziel eines laufenden Questschritts oder
- * eine Variante mit `wenn`, deren Bedingung gilt. Eingaben: Figuren des Orts, Zuordnung,
- * Objektnamen der Ziele (zielsuche.ts) und Dialogvariablen.
+ * Personen, die die Geschichte gerade festhält (Regel 1): Ziel eines laufenden Questschritts, eine
+ * Variante mit `wenn`, deren Bedingung gilt, oder ein Ablauf mit erfülltem `fest_wenn` (ein
+ * Ankunftsdialog beschreibt die Person an ihrem Platz). Eingaben: Figuren des Orts, Zuordnung,
+ * Objektnamen der Ziele (zielsuche.ts), Dialogvariablen und die Abläufe (für `fest_wenn`).
  */
 export function festgehaltene(
   figuren: readonly Ortsfigur[],
   zuordnung: ReadonlyMap<string, string>,
   ziele: ReadonlySet<string>,
   variablen: Readonly<Record<string, unknown>>,
+  ablaeufe?: Tagesablaeufe,
 ): Set<string> {
   const fest = new Set<string>();
+  for (const person of new Set(zuordnung.values())) {
+    const bedingung = ablaeufe?.figuren[person]?.fest_wenn;
+    if (bedingung !== undefined && erfuellt(bedingung, variablen)) fest.add(person);
+  }
   for (const f of figuren) {
     const name = f.kennung.slice(f.kennung.indexOf(".") + 1);
     const person = zuordnung.get(name);
@@ -203,6 +216,7 @@ export interface Aufstellung {
  * und stehen dort, wo ihr Block zur Stunde sie hinstellt (auf dieser Karte oder gar nicht).
  * Beispiel: 13 Uhr, Boateng arbeitet im Waschsalon; 19 Uhr sitzt er draußen auf einer Bank; 1 Uhr
  * schläft er (unsichtbar). Festgehaltene und Figuren ohne Ablauf bleiben, wie die Szene sie stellt.
+ * Jedes gestellte Objekt trägt `ablauf` und `amplatz` (regeln/ortstreue.ts) für den Dialog.
  */
 export function nachTagesablauf<T extends object>(karte: T, a: Aufstellung): T {
   const ebenen = (
@@ -231,14 +245,13 @@ export function nachTagesablauf<T extends object>(karte: T, a: Aufstellung): T {
     const block = blockZur(ablauf, a.stunde);
     if (block?.karte !== a.karte || !block.feld) continue;
     const ersatz = figurobjekt(person, block);
-    const eigenes = szenenobjekte.find(
-      (o) =>
-        a.zuordnung.get(String(o.name)) === person &&
-        o.x === ersatz.x &&
-        o.y === ersatz.y &&
-        hatEditorzustand(o),
-    );
-    neu.push(eigenes ? { ...eigenes, name: person } : ersatz);
+    const eigene = szenenobjekte.filter((o) => a.zuordnung.get(String(o.name)) === person);
+    const eigenes = eigene.find((o) => o.x === ersatz.x && o.y === ersatz.y && hatEditorzustand(o));
+    // Ortstreue (regeln/ortstreue.ts): Steht der Block auf dem Szenenplatz, passt der Dialog.
+    const szenenfelder = eigene.map((o) => [(o.x ?? 0) / KACHEL, (o.y ?? 0) / KACHEL]);
+    const platz = platzeigenschaften(block.art, nahAmPlatz(block.feld, szenenfelder));
+    const objekt = eigenes ? { ...eigenes, name: person } : ersatz;
+    neu.push({ ...objekt, properties: [...(objekt.properties ?? []), ...platz] });
   }
   let eingefuegt = false;
   const gefiltert = ebenen.map((e) => {

@@ -151,7 +151,7 @@
     },
     {
       "moebel": "cc3Anschlagtafel",
-      "feld": [42, 28]
+      "feld": [37, 27]
     },
     {
       "moebel": "mf8FlohmarktTischB",
@@ -1058,7 +1058,7 @@
     },
     {
       "name": "plakat",
-      "feld": [42, 30]
+      "feld": [38, 29]
     },
     {
       "name": "basar",
@@ -1141,7 +1141,7 @@
     },
     {
       "name": "victor",
-      "feld": [47, 19]
+      "feld": [37, 29]
     },
     {
       "name": "zwillinge",

@@ -9161,8 +9161,8 @@
      "id": 9,
      "name": "plakat",
      "type": "ausloeser",
-     "x": 672,
-     "y": 480,
+     "x": 608,
+     "y": 464,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -9315,8 +9315,8 @@
      "id": 23,
      "name": "victor",
      "type": "figur",
-     "x": 752,
-     "y": 304,
+     "x": 592,
+     "y": 464,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -10342,8 +10342,8 @@
      "id": 61,
      "name": "cc3Anschlagtafel",
      "type": "moebel",
-     "x": 672,
-     "y": 448,
+     "x": 592,
+     "y": 432,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -10352,7 +10352,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 472
+       "value": 456
       },
       {
        "name": "kollision",

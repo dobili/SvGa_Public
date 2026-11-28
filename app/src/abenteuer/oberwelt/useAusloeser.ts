@@ -6,11 +6,13 @@
  * Rolle im Gesamtbild: ausgelagert aus Oberwelt.tsx (Größengrenze 400 Zeilen, Auftrag des
  * Hauptchats, 20.11.2026). Oberwelt.tsx zeichnet nur noch; dieser Hook hält den Zustand von Treffer
  * und Sprechblase.
- * Abhängigkeiten: kern.ts, useDialogende.ts (Dialoge öffnen), weltdaten.ts, regeln/abwesenheit.ts.
+ * Abhängigkeiten: kern.ts, useDialogende.ts (Dialoge öffnen), weltdaten.ts, regeln/abwesenheit.ts,
+ * regeln/ortstreue.ts.
  */
 import { useRef, useState } from "react";
 import { ambroseSprichtJetzt } from "../regeln/abwesenheit";
 import { ANGESPROCHEN } from "../regeln/ansprechen";
+import { figureigenschaften, ortsvariablen } from "../regeln/ortstreue";
 import { variablenAusBesitz } from "../regeln/dialogvariablen";
 import { ankunftNachher } from "./eingang";
 import { tSpiel } from "../texte/texte";
@@ -78,22 +80,29 @@ export function useAusloeser(
     k.melde({ art: "ort", karte: aktuell.position.karte, ausloeser: t.name }, w);
   };
 
+  /** Schreibt Dialogvariablen in den Stand, nur wenn sich eine ändert. */
+  const setzeVariablen = (werte: { readonly [name: string]: boolean | string }) => {
+    const stand = k.standRef.current;
+    if (!stand) return;
+    const alt = stand.dialogvariablen;
+    if (Object.entries(werte).every(([n, w]) => alt[n] === w)) return;
+    k.schreibe({ ...stand, dialogvariablen: { ...alt, ...werte } });
+  };
+
   /**
    * Öffnet den Dialog einer Figur der Karte, wie der Aktionsknopf es tut; auch für das Ansprechen
    * durch die Figur (useAnsprechen.ts), damit es keinen zweiten Weg in den Dialog gibt. Die
-   * Dialogvariable `angesprochen` sagt Ink, wer angefangen hat (regeln/ansprechen.ts).
+   * Dialogvariable `angesprochen` sagt Ink, wer angefangen hat (regeln/ansprechen.ts); `amplatz`,
+   * `ablauf` und `tageszeit` sagen, wo die Uhr die Figur hingestellt hat (regeln/ortstreue.ts).
    */
   const sprichFigurAn = (name: string, vonDerFigur: boolean) => {
     const welt = k.weltRef.current;
-    const stand = k.standRef.current;
     const figur = welt ? figurZu(welt.ort, name) : undefined;
-    if (!figur) return;
-    if (stand && stand.dialogvariablen[ANGESPROCHEN] !== vonDerFigur) {
-      k.schreibe({
-        ...stand,
-        dialogvariablen: { ...stand.dialogvariablen, [ANGESPROCHEN]: vonDerFigur },
-      });
-    }
+    if (!welt || !figur) return;
+    setzeVariablen({
+      [ANGESPROCHEN]: vonDerFigur,
+      ...ortsvariablen(figureigenschaften(welt.karte, name), welt.stunde),
+    });
     dialoge.oeffneDialog(figur.dialog);
   };
 
@@ -119,7 +128,10 @@ export function useAusloeser(
       return;
     }
     const a = ausloeserFuer(welt.ort, welt.kennung, treffer.name);
-    if (a?.dialog) dialoge.oeffneDialog(a.dialog);
+    if (!a?.dialog) return;
+    // Ein Auslöser ist keine Figur am falschen Platz: Ortsvariablen wie in der Szene.
+    setzeVariablen({ ...ortsvariablen(undefined, welt.stunde) });
+    dialoge.oeffneDialog(a.dialog);
   };
 
   return {

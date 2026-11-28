@@ -864,6 +864,11 @@
           "dialog": "cedar-creek-aussen.plakat"
         },
         {
+          "name": "basar",
+          "art": "gegenstand",
+          "dialog": "cedar-creek-aussen.basar"
+        },
+        {
           "name": "steg",
           "art": "gegenstand",
           "dialog": "cedar-creek-aussen.steg"
@@ -3750,7 +3755,8 @@
           "name": "figur.mira.name",
           "sprite": "figuren/mira.png",
           "dialog": "desert-springs-garage.mira",
-          "gegner": "desertSprings.mira"
+          "gegner": "desertSprings.mira",
+          "wenn": "versoehnungGesehen"
         },
         {
           "kennung": "desertSprings.tomas",

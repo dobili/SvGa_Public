@@ -327,3 +327,25 @@ Karte; Silber, eine leichte Karte vor jedem Clubkampf und starke Karten erst ab 
 erfüllt; der verschwenderische kann in Akt 4 fünf Waren nicht kaufen. Planfinder und Phasenblick
 bleiben bei 120 und 90: Der sparsame Spieler bekommt sie aus den Lektionen, eine Erhöhung änderte
 nichts.
+
+## 12. Bücherbasar in Cedar Creek und Angriffsregel in Ironwood (Q27-5, 28.11.2026)
+
+Warum: Die Kasse je Akt (`gesamtsimulation-aktkasse.cjs`) zeigte, dass Münzen in Akt 1 und 2 kaum
+etwas wert waren: Der sparsame Spieler kam mit etwa 470 Münzen nach Ironwood und ging mit 360.
+Empfehlung aus Q27-5 nach Regel 9 umgesetzt (Widerspruch genügt).
+
+| Ware                             | Art                    | Laden                          | Preis | Rückfluss                              |
+| -------------------------------- | ---------------------- | ------------------------------ | ----- | -------------------------------------- |
+| Glücksbauer am Lederband         | Gegenstand             | Cedar Creek (Bücherbasar)      | 15    | Reaktion von Mr. Dunmore               |
+| Altes Schachbuch mit Randnotizen | Gegenstand             | Cedar Creek (Bücherbasar)      | 30    | Reaktion von Mrs. Okafor               |
+| Gebrauchte Schachuhr             | Gegenstand             | Cedar Creek (Bücherbasar)      | 45    | Mr. Harlan richtet sie, Karte Auszeit  |
+| Goldene Angriffsregel            | Karte, mittel, dauerh. | Ironwood (Ednas Eisenwaren)    | 150   | in Desert Springs weiter 160           |
+
+Ergebnis der Auswertung (Startwerte 1, 2 und 3; vorher in Klammern): sparsamer Spieler Ende Akt 1
+250 (250; er kauft nur dauerhafte Karten), Ende Akt 2 150 bis 275 (300 bis 425), Abreise Ironwood
+210 bis 220 (360 bis 370), Rest am Ende 290 bis 365 (280 bis 355); normaler Spieler Ausgaben Akt 1
+125 bis 145 (35 bis 55), Ende Akt 2 0 bis 40 (75 bis 180), Abspann 80 bis 160 (130 bis 245);
+verschwenderischer Spieler wie vorher fast immer bei null, ohne festzuhängen. Alle Ziele erfüllt:
+Silber für den sparsamen Spieler, eine leichte Karte vor jedem Clubkampf, starke Karten erst ab
+Akt 3, Rest höchstens 400, keine dauerhafte Karte, die der sparsame Spieler nie kaufen konnte.
+

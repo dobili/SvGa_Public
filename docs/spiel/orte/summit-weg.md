@@ -303,7 +303,7 @@ Kehren. **Ränder** offen nur Ost (39, 120–122), Nord (18–20, 0).
     ist (`hinterzimmerOffen`, gesetzt vom Türdialog).
   - Drinnen ist Mags, eine Kreidespringerin. Sie spielt Blitz 3 + 2, Begegnung
     `wegDesertSummit.kreideblitz`.
-  - Ebenfalls drinnen: Ruth Keene, die am Funk Mama Bear heißt.
+  - Ebenfalls drinnen: Ruth Keene, die am Funk Mama Bear heißt; im Spiel nennt sie sich nur Mama Bear (Q27-3).
   - Das Losungswort der Kreidespringer gehört zur Quest von mittel-1. Bis dahin genügt der Fund
     `kreide3`.
 - **Funde:**

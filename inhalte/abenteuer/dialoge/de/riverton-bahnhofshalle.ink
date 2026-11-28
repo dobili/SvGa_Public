@@ -22,6 +22,7 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 EXTERNAL reise(karte, ausloeser)
 EXTERNAL oeffneLaden(laden)
+EXTERNAL gibKarte(kennung)
 
 VAR uhrAngebotGesehen = false
 VAR held = "Du"
@@ -44,12 +45,17 @@ VAR londonNachgespraechGesehen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Schachuhr vom Bücherbasar in Cedar Creek (Q27-5): den Besitz setzt die Hülle, den Merker diese
+// Datei.
+VAR hatSchachuhr = false
+VAR schachuhrGerichtet = false
 
 // ---------------------------------------------------------------- Mr. Harlan
 
 === harlan ===
 {
 - not harlanGetroffen: -> harlan_erstes_treffen
+- hatSchachuhr and not schachuhrGerichtet: -> harlan_schachuhr
 - lupeGeschenkt and nadelIronwood > 0: -> harlan_spaeter
 - ausgangRivertonHarlan == "" or ausgangRivertonHarlan == "abgebrochen": -> harlan_angebot
 - siegeRivertonHarlan >= 3 and not lupeGeschenkt: -> harlan_lupe
@@ -57,6 +63,17 @@ VAR abschiedGesehen = false
 - ausgangRivertonHarlan == "niederlage": -> harlan_nach_niederlage
 - else: -> harlan_nach_sieg
 }
+
+// Die gebrauchte Schachuhr vom Bücherbasar in Cedar Creek (Q27-5): Der Uhrmacher richtet sie und
+// schenkt eine Auszeit (Karte). So bringt der Kauf in Akt 1 in Akt 2 etwas zurück.
+=== harlan_schachuhr ===
+~ schachuhrGerichtet = true
+Mr. Harlan hört die Schachuhr in deiner Tasche, bevor er sie sieht. #sprecher:erzaehler
+Die geht nach. Gib her. #sprecher:harlan #stimmung:nachdenklich
+Er öffnet die Rückseite, dreht an einer winzigen Schraube und hält sie ans Ohr. #sprecher:erzaehler
+Jetzt stimmt sie. Und eine Minute schenke ich dir dazu, für den Tag, an dem du sie brauchst. #sprecher:harlan #stimmung:laechelt
+~ gibKarte("auszeit")
+-> harlan
 
 // Kleine Geschichte Mr. Harlan, Stufen C und D (Ortsblatt Riverton).
 === harlan_spaeter ===

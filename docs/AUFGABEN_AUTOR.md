@@ -691,6 +691,22 @@ Fehler melden.
       eine Stelle nach Wahl aus der Liste. Sag mir bei den Kartenbefunden, ob die Figur an die
       Stelle des Gesprächs ziehen soll.
       **Antwort:** „N2847 ok“ oder was stört.
+- [ ] N2848. **Bücherbasar in Cedar Creek, Angriffsregel in Ironwood, zwei Namen, Mira (28.11.2026,
+      Fragen Q27-3 und Q27-5, dein Befund zu Tomás):** In Cedar Creek steht neben der
+      Bushaltestelle ein Verkaufstisch der Bibliothek mit einem offenen Karton daneben. Tritt von
+      unten an den Tisch und tippe: Beim ersten Mal erzählt das Spiel vom Basar und der Blechdose,
+      dann öffnet sich der Laden mit Glücksbauer (15), Schachbuch (30) und Schachuhr (45). Kauf
+      alle drei, wenn die Münzen reichen, und sprich danach mit Mr. Dunmore (Drechslerei) und
+      Mrs. Okafor (Bibliothek); in Riverton richtet Mr. Harlan die Schachuhr und schenkt dir eine
+      „Auszeit“. In Ednas Eisenwaren in Ironwood liegt die „Goldene Angriffsregel“ für 150. Dazu:
+      Marian Shaw spielt jetzt mit dem Lokführer Clyde (nicht mehr Earl), Ruth Keene im
+      Hinterzimmer des Diners heißt nur noch Mama Bear. In der Garage von Desert Springs steht Mira
+      vor der Versöhnung nicht mehr (sie ist im Canyon, wie Tomás sagt); erst nach dem Abend am
+      Felsbogen ist sie da. Tomás sagt beim ersten Treffen nicht mehr „Mira ist im Canyon“, sondern
+      „Mira redet erst, wenn es dunkel wird. Vorher nur mit dem Brett.“ Bitte: Stand ansehen
+      (steht er gut neben Haltestelle und Picknicktisch?), kaufen, die drei Reaktionen lesen; in
+      Desert Springs vor dem Canyon in die Garage gehen.
+      **Antwort:** „N2848 ok“ oder was stört.
 - [ ] N2735. **Keine Dialogzeile gestrichen (26.11.2026):** Die Zeilen, die beim Aufräumen der
       Anwesenheit weggefallen waren, sind zurück, jeweils dort, wo die Figuren stehen: Mr. Pratt
       und Mr. Hale im Clubraum, der schwarze Wagen vor dem Haus, das Archiv in Cedar Creek mit der
@@ -2256,22 +2272,39 @@ die 40 häufigsten Gambits. Ein paar Zahlen (Anteil an allen Partien des Bandes)
       („Ihr habt schon gespielt? Ohne Pfiff?“). Empfehlung: so lassen, weil eine erzwungene
       Reihenfolge mehr Wartezeit bringt. Alternative: Mrs. Okafor wartet auf das Team.
       **Antwort:** „so lassen“ oder „warten“.
-- [ ] Q27-3. **Doppelte Vornamen:** Es gibt zwei Earls (den Lokführer bei Marian Shaw und Earl
-      Dubois am Diner) und zwei Ruths (Oma Ruth und Ruth Keene, „Mama Bear“). Empfehlung: den
-      Lokführer in „Walt“ umbenennen und Ruth Keene nur noch „Mama Bear“ nennen; noch nicht
-      umgesetzt, weil Namen auch in Porträts und Tagebuch stehen.
-      **Antwort:** „ja“, andere Namen oder „so lassen“.
+- [ ] Q27-3. **Doppelte Vornamen:** Es gab zwei Earls (den Lokführer, mit dem Marian Shaw am
+      Stellwerk seit 23 Jahren spielt, und Earl Dubois am Diner in Akt 4) und zwei Ruths (Oma Ruth
+      und Ruth Keene, „Mama Bear“). Schon umgesetzt, Widerspruch genügt: Der Lokführer heißt jetzt
+      **Clyde**, nicht Walt, weil es Walt schon gibt (Walt Miller am Kürbishof, Akt 1). Er kommt nur
+      in Marians vier Sätzen vor („Seit dreiundzwanzig Jahren spiele ich mit Clyde, dem Lokführer
+      vom Güterzug“, „Clyde sieht so etwas sofort“, „Clyde hat geantwortet“, „Clyde würde das
+      sofort sehen“); ein Porträt oder einen Tagebucheintrag hat er nicht. Ruth Keene heißt im
+      ganzen Spiel nur noch „Mama Bear“: Ihr Name über dem Dialog im Hinterzimmer des Diners ist
+      „Mama Bear“, und sie stellt sich so vor: „Mama Bear. So heiße ich am Funk, und so heiße ich
+      hier.“ Statt „Hier hinten darf ich einfach Ruth sein“ sagt sie jetzt „Meinen richtigen Namen
+      kennt hier hinten keiner. Den brauche ich auch nicht.“ Oma Ruth bleibt Ruth. Ein Rest im
+      Spiel: Im Hinterzimmer zeigt sie noch das kleine Porträt, nicht das neue Gemini-Blatt von
+      Mama Bear (das Blatt liegt im privaten Paket nur unter dem Namen mama-bear).
+      **Antwort:** „ok“, andere Namen oder „zurück“.
 - [ ] Q27-4. **Ambroses Fernpartien:** Ambrose sagt „Zwölf Jahre habe ich Partien in Briefen
       gespielt“, die Fernpartie mit Hale lief aber nur etwa 1859 bis 1866. Empfehlung: so lassen und
       so verstehen, dass er mehrere Fernpartien spielte (vor Hale mit anderen). Im Spiel heißt es
       jetzt außerdem „hundertsechzig Jahre lang“ statt „seit New York“ auf das Brett gestarrt; der
       Romantext (akt4_teil1) sagt noch „seit New York“. Soll der Roman angeglichen werden?
       **Antwort:** „so lassen“ oder die Zahl; zum Roman „ja“ oder „nein“.
-- [ ] Q27-5. **Münzen in Akt 1 und 2:** Die Messung zeigt: Wer sparsam spielt, hat nach Maple Falls
-      alles gekauft, Cedar Creek hat keinen Laden und Riverton ist billig; so kommt man mit etwa 470
-      Münzen nach Ironwood, und Münzen sind in Akt 1 und 2 kaum etwas wert. Wer verschwenderisch
-      spielt, ist ab Akt 2 fast immer bei null, hängt aber nirgends fest. Empfehlung: ein kleiner
-      Stand in Cedar Creek (etwa Flohmarkt oder Bibliotheksbasar mit einer Schachuhr, einem Buch
-      oder einem Glücksbringer) und eine dauerhafte Karte mittlerer Stufe schon in Riverton oder
-      Ironwood. Noch nicht umgesetzt, weil es neue Gegenstände und Texte braucht.
-      **Antwort:** „ja“, „so lassen“ oder eine Idee für den Stand.
+- [ ] Q27-5. **Münzen in Akt 1 und 2:** Die Messung zeigte: Wer sparsam spielt, hat nach Maple Falls
+      alles gekauft, Cedar Creek hat keinen Laden und Riverton ist billig; so kam man mit etwa 470
+      Münzen nach Ironwood und behielt dort 360. Schon umgesetzt, Widerspruch genügt (Testpunkt
+      N2848): In Cedar Creek steht auf der Wiese neben der Bushaltestelle der **Bücherbasar der
+      Bibliothek**, ein Tisch mit Kartons und einer Blechdose als Kasse, ohne Verkäufer. Dort gibt
+      es drei Gegenstände: Glücksbauer am Lederband (15 Münzen; Mr. Dunmore in der Drechslerei
+      erkennt ihn, er hat ihn gedreht), altes Schachbuch mit Randnotizen (30; Mrs. Okafor weiß, dass
+      es dreißig Jahre im Keller stand) und gebrauchte Schachuhr (45; Mr. Harlan in Riverton richtet
+      sie und schenkt dir die Karte „Auszeit“). In Ednas Eisenwaren in Ironwood gibt es jetzt die
+      dauerhafte mittlere Karte **Goldene Angriffsregel** für 150 (in Desert Springs weiter 160).
+      Neue Messung (drei Startwerte): Der sparsame Spieler verlässt Ironwood mit 210 statt 360
+      Münzen und endet Akt 2 mit 150 bis 275 statt 300 bis 425; der normale gibt in Akt 1 rund 90
+      Münzen mehr aus und endet Akt 2 mit 0 bis 40; der verschwenderische ist wie vorher meist bei
+      null, kommt aber überall durch. Alle Ziele der Wirtschaft bleiben erfüllt (Silber, eine
+      leichte Karte vor jedem Clubkampf, Rest am Ende 290 bis 365, höchstens 400).
+      **Antwort:** „ok“, „zurück“ oder andere Preise und Gegenstände.

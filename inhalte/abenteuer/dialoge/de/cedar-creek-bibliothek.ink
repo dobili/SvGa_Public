@@ -44,12 +44,16 @@ VAR clubkampfZaehlGesagt = false
 VAR abschiedGesehen = false
 // Läuft eine Revanche um eine bessere Nadel? Dann reagiert okafor_nach_revanche auf den Ausgang.
 VAR revancheCedarCreek = false
+// Bücherbasar (Q27-5): den Besitz setzt die Hülle (hat + Gegenstand), den Merker diese Datei.
+VAR hatSchachbuch = false
+VAR schachbuchErkannt = false
 
 // ---------------------------------------------------------------- Mrs. Okafor
 
 === okafor ===
 {
 - not okaforGetroffen: -> okafor_erstes_treffen
+- hatSchachbuch and not schachbuchErkannt: -> okafor_schachbuch
 - not (reiheDexBestanden and reiheMaeBestanden): -> okafor_reihe_offen
 - nadelCedarCreek > clubkampfCedarCreekBesprochen: -> okafor_nach_sieg
 - revancheCedarCreek: -> okafor_nach_revanche
@@ -61,6 +65,14 @@ VAR revancheCedarCreek = false
 - not archivGeordnet and not ordnenAngeboten: -> okafor_archiv_bitte
 - else: -> okafor_alltag
 }
+
+// Das Schachbuch vom Bücherbasar (Q27-5): Mrs. Okafor kennt es. Einmal, dann weiter wie sonst.
+=== okafor_schachbuch ===
+~ schachbuchErkannt = true
+Mrs. Okafor sieht das abgegriffene Schachbuch in deiner Tasche. #sprecher:erzaehler
+Das vom Basar? Das stand dreißig Jahre im Keller, bei den Spenden. #sprecher:okafor #stimmung:laechelt
+Am Rand stehen Bleistiftnotizen. Ich habe nie herausgefunden, von wem. Lies sie mit. #sprecher:okafor #stimmung:nachdenklich
+-> okafor
 
 === okafor_archiv_bitte ===
 ~ ordnenAngeboten = true

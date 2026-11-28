@@ -243,7 +243,8 @@ Im Schotter steckt eine vergilbte Pappkarte: „Riverton, einfache Fahrt, 1958�
 
 // ---------------------------------------------------------------- Runde 6: Zugpartie am Stellwerk (15, 2.2)
 
-// Marian Shaw spielt seit 23 Jahren eine Partie mit Lokführer Earl (nicht der Fernfahrer Earl Dubois aus Akt 4), ein Zug pro
+// Marian Shaw spielt seit 23 Jahren eine Partie mit Lokführer Clyde (bis Q27-3 Earl; nicht Walt,
+// den gibt es am Kürbishof, und nicht der Fernfahrer Earl Dubois aus Akt 4), ein Zug pro
 // Vorbeifahrt. Heute hat sie sich die Hand verstaucht. {held} findet, warum ihr erster Einfall
 // eine Figur einstellt (Kapitel 1, was hängt?), und hängt einen besseren Zug ans Signal.
 === ereignis_zugpartie ===
@@ -252,7 +253,7 @@ Im Schotter steckt eine vergilbte Pappkarte: „Riverton, einfache Fahrt, 1958�
 {rosalindGetroffen: -> zugpartie_angebot}
 ~ rosalindGetroffen = true
 Vor dem Stellwerk sitzt eine ältere Frau auf der Bank, die rechte Hand im Verband. #sprecher:erzaehler #gehe:held>rosalind
-Marian Shaw. Seit dreiundzwanzig Jahren spiele ich mit Earl, dem Lokführer vom Güterzug. #sprecher:rosalind #stimmung:nachdenklich
+Marian Shaw. Seit dreiundzwanzig Jahren spiele ich mit Clyde, dem Lokführer vom Güterzug. #sprecher:rosalind #stimmung:nachdenklich
 Ein Zug pro Vorbeifahrt. #sprecher:rosalind #stimmung:nachdenklich
 -> zugpartie_angebot
 
@@ -269,7 +270,7 @@ Mein erster Einfall ist der Läufer nach vorn. Schaust du drauf, bevor wir ihn a
 === zugpartie_geloest ===
 ~ zugpartieErledigt = true
 Marian sieht auf das Brett. #sprecher:erzaehler #gehe:held>rosalind
-Der Läufer hätte gehangen. Und Earl sieht so etwas sofort. #sprecher:rosalind #stimmung:nachdenklich
+Der Läufer hätte gehangen. Und Clyde sieht so etwas sofort. #sprecher:rosalind #stimmung:nachdenklich
 Du hängst den besseren Zug ans Signal. Der Güterzug rattert vorbei, aus dem Führerhaus winkt eine Hand mit einer Tafel. #sprecher:erzaehler
 Hier, die alte Signalkelle aus dem Stellwerk. Die brauch ich nicht mehr, seit es Strom gibt. #sprecher:rosalind #stimmung:nachdenklich
 ~ gibFund("signalkelle")
@@ -279,7 +280,7 @@ Hier, die alte Signalkelle aus dem Stellwerk. Die brauch ich nicht mehr, seit es
 -> END
 
 === zugpartie_danach ===
-„Earl hat geantwortet. Er sagt, das war nicht mein Zug.“ #sprecher:erzaehler
+„Clyde hat geantwortet. Er sagt, das war nicht mein Zug.“ #sprecher:erzaehler
 „Er kennt mich zu gut.“ #sprecher:erzaehler
 -> END
 
@@ -404,6 +405,6 @@ Auf dem Tablet läuft ein Balken: „ZERO lernt. 4113 von 20000.“ #sprecher:er
 === zugpartie_rueckmeldung ===
 {wegCedarRivertonZugpartieBestanden: -> ereignis_zugpartie}
 Marian sieht auf das Brett und schüttelt langsam den Kopf. #sprecher:erzaehler
-So hängen wir das lieber nicht auf. Earl würde das sofort sehen. #sprecher:rosalind #stimmung:nachdenklich
+So hängen wir das lieber nicht auf. Clyde würde das sofort sehen. #sprecher:rosalind #stimmung:nachdenklich
 Schau noch einmal drauf, der nächste Güterzug kommt bald. #sprecher:rosalind #stimmung:nachdenklich
 -> END

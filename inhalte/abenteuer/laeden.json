@@ -44,6 +44,28 @@
       ]
     },
     {
+      "kennung": "cedarCreek.basar",
+      "ort": "cedarCreek",
+      "name": "laden.basar.name",
+      "angebot": [
+        {
+          "art": "gegenstand",
+          "kennung": "gluecksbringer",
+          "preis": 15
+        },
+        {
+          "art": "gegenstand",
+          "kennung": "schachbuch",
+          "preis": 30
+        },
+        {
+          "art": "gegenstand",
+          "kennung": "schachuhr",
+          "preis": 45
+        }
+      ]
+    },
+    {
       "kennung": "riverton.zeitungsstand",
       "ort": "riverton",
       "name": "laden.zeitungsstand.name",
@@ -114,6 +136,11 @@
           "art": "karte",
           "kennung": "wasDroht",
           "preis": 60
+        },
+        {
+          "art": "karte",
+          "kennung": "angriffsregel",
+          "preis": 150
         },
         {
           "art": "gegenstand",

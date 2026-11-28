@@ -5,7 +5,7 @@
 // (akt1.ankunftCedarCreek), 21 Victor in Cedar Creek, 22 Sternennacht (Quest
 // cedarCreek.sternennacht, Okafor abgelenkt), 23 Rosa am Steg (Begegnung cedarCreek.rosaDuell),
 // 25 Ende von Akt 1 (akt1.ende), dazu die Rückfahrt nach Maple Falls.
-// Einstiege wie in orte.json: „rosa“, „victor“, „plakat“, „steg“, „bus_zurueck“.
+// Einstiege wie in orte.json: „rosa“, „victor“, „plakat“, „steg“, „bus_zurueck“, „basar“.
 // Die Ankunft (Coach, Juno, Sam) läuft beim ersten Gespräch mit irgendetwas hier draußen, weil
 // beim Aussteigen kein Dialog von selbst startet (Vorschlag im Bericht mittel-1).
 //
@@ -18,6 +18,7 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL setzeZustand(gegner, faktor, grund)
 EXTERNAL reise(karte, ausloeser)
 EXTERNAL gibFund(kennung)
+EXTERNAL oeffneLaden(laden)
 
 // Wer mit {held} geht (regeln/gefolge.ts); die Heimfahrt im Bus beendet Junos Begleitung.
 VAR begleiter = ""
@@ -56,6 +57,8 @@ VAR ambroseNenntNamen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Bücherbasar (Q27-5, 28.11.2026): erster Besuch erzählt, danach nur der Laden.
+VAR basarGesehen = false
 
 // ---------------------------------------------------------------- Ankunft
 
@@ -93,6 +96,30 @@ Ein Plakat, das droht. Und es lächelt dabei. #sprecher:ambrose #stimmung:streng
 * [„Vielleicht ist das gar nicht so schlecht.“]
     Vielleicht. #sprecher:ambrose #stimmung:nachdenklich #pause
 - -> END
+
+// ---------------------------------------------------------------- Bücherbasar
+
+// Bücherbasar der Bibliothek (Q27-5, Empfehlung umgesetzt 28.11.2026): ein Tisch neben der
+// Haltestelle mit drei Gegenständen (laeden.json, cedarCreek.basar), bezahlt wird in eine
+// Blechdose. Warum: Wer sparsam spielt, hatte nach Maple Falls alles gekauft und in Cedar Creek
+// keinen Laden; Münzen waren in Akt 1 kaum etwas wert. Die Gegenstände greifen später Mr. Dunmore
+// (Glücksbauer), Mrs. Okafor (Schachbuch) und Mr. Harlan in Riverton (Schachuhr) auf.
+=== basar ===
+{not ankunftCedarCreekGesehen: -> ankunft}
+{basarGesehen:
+    Der Bücherbasar der Bibliothek. Die Blechdose klappert leise. #sprecher:erzaehler
+    -> basar_laden
+}
+~ basarGesehen = true
+Auf einem Tisch neben der Haltestelle stehen Kartons mit Büchern und Krimskrams. Ein Pappschild: „Basar der Bibliothek. Preise auf den Zetteln. Geld in die Dose.“ #sprecher:erzaehler
+Daneben eine Blechdose mit Schlitz. Niemand passt auf. #sprecher:erzaehler
+Zwischen den Büchern liegen eine alte Schachuhr, ein abgegriffenes Schachbuch und ein kleiner Bauer aus Holz an einem Lederband. #sprecher:erzaehler
+{not abschiedGesehen: Eine Kasse ohne Kassierer. In meiner Zeit hätte ich das für eine Falle gehalten. #sprecher:ambrose #stimmung:laechelt}
+-> basar_laden
+
+= basar_laden
+~ oeffneLaden("cedarCreek.basar")
+-> END
 
 // ---------------------------------------------------------------- Steg
 

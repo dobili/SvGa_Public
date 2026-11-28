@@ -185,6 +185,9 @@ def test_querverweise_stimmen():
         for ware in laden["angebot"]:
             if ware["art"] == "karte" and ware["kennung"] not in karten:
                 fehler.append(f"{laden['kennung']}: Karte {ware['kennung']} fehlt")
+            # Gegenstände zeigt das Ladenfenster mit „gegenstand.<kennung>.name“ (Laden.tsx).
+            if ware["art"] == "gegenstand" and f"gegenstand.{ware['kennung']}.name" not in texte:
+                fehler.append(f"{laden['kennung']}: Text gegenstand.{ware['kennung']}.name fehlt")
             if ware["kennung"] in nie_kaeuflich:
                 fehler.append(f"{laden['kennung']}: {ware['kennung']} ist nie käuflich (G3)")
     funde = _lade("funde.json")["funde"]

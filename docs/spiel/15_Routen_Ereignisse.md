@@ -203,8 +203,8 @@ Jeder Abschnitt nennt:
 - **Wann:** Akt 2, beim ersten Gang zu Fuß.
 - **Geschichte:**
   1. Am Bahndamm steht ein altes Stellwerk mit Signal. Die Wärterin Marian Shaw, 68, sie,
-     spielt seit 23 Jahren eine Partie mit Lokführer Earl Dubois. Ja, demselben, der in Akt 4 Lkw
-     fährt: Er hat den Beruf gewechselt, die Partie nicht.
+     spielt seit 23 Jahren eine Partie mit Lokführer Clyde (bis Q27-3 Earl; jetzt ein anderer
+     Mann als der Fernfahrer Earl Dubois aus Akt 4, damit es keine zwei Earls gibt).
   2. Ein Zug pro Vorbeifahrt: Er hält eine Tafel aus dem Fenster, sie hängt ihre Antwort an das
      Signal.
   3. Heute hat sie sich die Hand verstaucht und kann die Tafel nicht hochhalten. Der Güterzug kommt
@@ -622,7 +622,8 @@ Neu oder zu erweitern:
 
 - **Der Wanderer mit dem gelben Rucksack** war als stiller Gruß an dich und dein Buch gedacht. Nach deiner Entscheidung vom 13.11.2026 (das Spiel steht für sich) nennt er weder Buch noch Kapitel; die Seiten sind Seiten aus Ambroses altem Buch (Abschnitt 1.2).
 - **Buchseiten:** Sie zeigen nur eine Überschrift, einen Satz und eine Stellung, im Spiel selbst und ohne Kapitelnummer.
-- **Earl Dubois** ist sowohl Lokführer in Akt 2 (früher) als auch Fernfahrer in Akt 4. Er hat den
-  Beruf gewechselt, und die Zugpartie verbindet beides.
+- **Lokführer Clyde** (Akt 2) und **Earl Dubois** (Fernfahrer, Akt 4) sind zwei verschiedene Männer
+  (Q27-3, 28.11.2026: der Lokführer hieß vorher auch Earl; nicht Walt, weil Walt Miller am
+  Kürbishof steht).
 - **Victor bei den Kreidespringern:** ein kleiner Moment vor dem Finale, der Hauptgeschichte
   nicht im Weg.

@@ -75,6 +75,9 @@ VAR revancheDesertSprings = false
 
 // ---------------------------------------------------------------- Vor der Versöhnung
 
+// Vor der Versöhnung steht Mira nicht in der Garage (orte.json: Figur desertSprings.mira mit
+// „wenn“: versoehnungGesehen; Befund des Autors 28.11.2026: Tomás sagte „Mira ist im Canyon“,
+// während Mira neben ihm stand). Erst seit dem Abend am Felsbogen ist sie hier.
 === garage_wartet ===
 {
 - not miraSteinGesehen:
@@ -363,7 +366,7 @@ Wenn du nicht weißt, wie ein Matt nach einem Opfer aussieht, bist du in zwölf 
 === tomas_erstes_treffen ===
 ~ tomasGetroffen = true
 Ein aufgebocktes Auto, Werkzeug an der Wand, zwischen Ölfässern ein runder Clubtisch mit vier Stühlen. Unter dem Auto ragen Stiefel hervor. #sprecher:erzaehler #geraeusch:garage
-Mira ist im Canyon. Die kommt, wenn es dunkel wird. #sprecher:tomas #stimmung:neutral
+Mira redet erst, wenn es dunkel wird. Vorher nur mit dem Brett. #sprecher:tomas #stimmung:neutral
 Er rollt heraus, einen Schraubenschlüssel in der Hand. #sprecher:erzaehler
 Ich bin Tomás. Der Bruder, der Club und die Aufsicht. #sprecher:tomas #stimmung:laechelt
 Auf dem Regal über der Werkbank glänzt ein Pokal. Aus einer Limonadendose, aufgeschnitten, gebogen, mit Draht. #sprecher:erzaehler #bild:dosenpokal

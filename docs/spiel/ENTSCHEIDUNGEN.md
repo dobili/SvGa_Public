@@ -4,6 +4,30 @@ Jede Entscheidung zum Spiel steht hier, damit spätere Sitzungen (auch mit Opus)
 können. Neueste Einträge oben. Offene Fragen stehen unten in „Offen“; der Autor antwortet über
 die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) oder im Chat.
 
+## 28.11.2026 – Bücherbasar, Angriffsregel in Ironwood, Namen, Mira in der Garage (N2848)
+
+- **Q27-3 (Empfehlung nach Regel 9, umgesetzt, Widerspruch genügt):** Der Lokführer, mit dem
+  Marian Shaw seit 23 Jahren spielt, heißt Clyde statt Earl (nicht Walt wie empfohlen, weil Walt
+  Miller am Kürbishof steht); er ist ein anderer Mann als der Fernfahrer Earl Dubois (15, 2.2 und
+  Abschnitt 5 angepasst). Ruth Keene heißt in Anzeige und Text nur noch „Mama Bear“
+  (`figur.ruthKeene.name`); die Kennung `ruthKeene` bleibt, damit Karten, Tagesablauf und
+  Spielstände nicht brechen. Oma Ruth bleibt Ruth. Offen im privaten Paket: Das Porträtblatt liegt
+  nur als `mama-bear.png`, der Sprecher `ruthKeene` zeigt daher das kleine Porträt.
+- **Q27-5 (Empfehlung nach Regel 9, umgesetzt, Widerspruch genügt):** Bücherbasar der Bibliothek
+  in Cedar Creek (Laden `cedarCreek.basar`, Auslöser `basar` vor dem Tisch auf der Wiese neben der
+  Haltestelle, Ink `cedar-creek-aussen.basar`, Vertrauenskasse ohne Verkäufer) mit drei
+  Gegenständen: `gluecksbringer` 15, `schachbuch` 30, `schachuhr` 45. Jeder Gegenstand bekommt
+  später eine Reaktion (Dunmore, Okafor, Harlan); die Schachuhr bringt über Harlan die Karte
+  „Auszeit“ zurück. Dazu die dauerhafte mittlere Karte „Goldene Angriffsregel“ für 150 in Ednas
+  Eisenwaren (Ironwood, Akt 2). Messung mit drei Startwerten: sparsamer Spieler Ende Akt 2 150 bis
+  275 (vorher 300 bis 425), normaler 0 bis 40 (vorher 75 bis 180), alle Wirtschaftsziele erfüllt
+  (docs/spiel/11, Abschnitt 12).
+- **Fehler (Befund des Autors):** In der Garage von Desert Springs sagte Tomás „Mira ist im
+  Canyon“, während Mira neben ihm stand. Mira steht dort jetzt erst nach der Versöhnung
+  (orte.json, `wenn: versoehnungGesehen`; die Uhr stellt sie vorher auch nicht in Desert Springs
+  auf, tagesablauf.ts `fortgeschickte`). Tomás' erster Satz nach der Versöhnung ist
+  lageunabhängig: „Mira redet erst, wenn es dunkel wird. Vorher nur mit dem Brett.“
+
 ## 28.11.2026 – Welt erst nach dem Ergebnis, stehende Aufstellung, Sichtsperre (N2845)
 
 - **Fehler (Bericht des Autors, Foto):** Nach dem Clubkampf sprach Graham Hale, aber Hale,

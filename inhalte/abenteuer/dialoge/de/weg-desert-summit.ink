@@ -335,8 +335,8 @@ Drei Minuten, zwei Sekunden dazu. Mitspielen musst du. #sprecher:mags #stimmung:
     -> END
 }
 ~ ruthGetroffen = true
-{funkschachFertig:Ruth Keene, am Funk Mama Bear. Den Laster lass ich oben stehen, für Earls Kaffee lauf ich runter.|Ruth Keene. Am Funk heiße ich Mama Bear.} #sprecher:ruthKeene #stimmung:laechelt
-Hier hinten darf ich einfach Ruth sein. #sprecher:ruthKeene #stimmung:laechelt
+{funkschachFertig:Mama Bear, wir kennen uns vom Funk. Den Laster lass ich oben stehen, für Earls Kaffee lauf ich runter.|Mama Bear. So heiße ich am Funk, und so heiße ich hier.} #sprecher:ruthKeene #stimmung:laechelt
+Meinen richtigen Namen kennt hier hinten keiner. Den brauche ich auch nicht. #sprecher:ruthKeene #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Ansehen

@@ -18,14 +18,27 @@ VAR nadelIronwood = 0
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Bücherbasar (Q27-5): den Besitz setzt die Hülle (hat + Gegenstand), den Merker diese Datei.
+VAR hatGluecksbringer = false
+VAR gluecksbauerErkannt = false
 
 === dunmore ===
+{hatGluecksbringer and not gluecksbauerErkannt: -> dunmore_gluecksbauer}
 {
 - nadelIronwood > 0: -> dunmore_d
 - nadelRiverton > 0: -> dunmore_c
 - nadelCedarCreek > 0: -> dunmore_b
 - else: -> dunmore_a
 }
+
+// Der Glücksbauer vom Bücherbasar (Q27-5): Mr. Dunmore hat ihn gedreht. Einmal, dann weiter wie
+// sonst.
+=== dunmore_gluecksbauer ===
+~ gluecksbauerErkannt = true
+Mr. Dunmore sieht den kleinen Holzbauern an deinem Lederband und hält die Drechselbank an. #sprecher:erzaehler
+Der ist von mir. Aus dem Rest vom Club-Satz. #sprecher:dunmore #stimmung:laechelt
+Bauern gehen leicht. Die haben keinen Kopf, nur einen Willen nach vorn. #sprecher:dunmore #stimmung:laechelt
+-> dunmore
 
 === dunmore_a ===
 Späne auf dem Boden, Harz in der Luft. Ein Mann mit Schürze dreht ein Stück Ahorn auf der Drechselbank. #sprecher:erzaehler

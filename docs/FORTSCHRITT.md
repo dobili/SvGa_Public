@@ -1,3 +1,22 @@
+Stand: 28.11.2026, abends (Haupt-Chat, Schach-Abenteuer): **Chessfare, Kontur-Kollision, Clubraum-Fehler, Sichtprüfung auf beta (d86497f2).**
+
+- Name Chessfare mit Schriftzug, Startbild aus Ahorn und Nussbaum, Titelmusik, Musik von Anfang an;
+  App-Icon: Vorlage a mit Holzfeldern (privat ki-roh/appicon_28-11/final/, Wahl des Autors).
+- Brettstile: Ahorn & Nussbaum als Vorgabe, sieben neue Stile für Nebenorte, Kaminholz bei Ward.
+- Selbst speichern und laden (Sicherungen), Rivale per Zufall, Name nur beim Start.
+- Kontur-Kollision (Regel 10.95) für alle Orte: Sitzflächen, Tische, Laternensockel, Bäume,
+  Gebäude mit Vortreppen und Veranden, Teilbereiche, Z-Prüfung 0 Befunde; Bauteillisten aller 598
+  zusammengesetzten Bilder von Claude bestimmt (Regel 7a: Gemini nur für Bilderzeugung).
+- Clubraum: Welt lädt erst nach dem Partieergebnis (Hale, Rivale, Pratt kommen herein),
+  Aufstellungsstunde bleibt auf derselben Karte, Sichtsperre (Figuren im Bild verschwinden nicht).
+- Partieansicht: Sätze im Kopf neben dem Porträt. Sichtprüfung im Gespräch (sichtbarkeit.py).
+
+**Nächster Schritt:** Lieferungen zusammenführen: Bauteilregeln vervollständigen (neue Typen,
+Grundsatz „was begehbar aussieht, ist begehbar“, Prüfung „unsichtbare Wand“), dann Kollision aus
+den Bauteilen für alle Gebäude einsetzen (Kartenbau, Dauertests, Fotos); Q27-3/Q27-5 und
+Garage-Fehler; ferne Figuren (15 Kartenbefunde der Sichtprüfung); Autorenliste aufräumen.
+Nichts nach `main`.
+
 Stand: 27.11.2026, abends (Haupt-Chat, Schach-Abenteuer): **Hauptmenü, Reiter, Phaser-Umbau auf beta (aae82299, Gate n87); Qualitätsrunde des Nachmittags in Gate n89.**
 
 - Auf beta: ein Phaser-Spiel für die ganze Oberwelt (Kartenwechsel 1 bis 3 ms statt 200 bis 350 ms),

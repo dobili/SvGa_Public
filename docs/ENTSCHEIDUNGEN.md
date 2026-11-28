@@ -8130,3 +8130,42 @@ geändertes Verhalten; nach jedem Schritt alle Prüfungen (Vitest, Build, Playwr
   stehen sie übergangsweise neben dem Möbel. Die Sitzbilder kommen in die Bildmappe.
 
 - **Reiter „Abenteuer“ (Wunsch des Autors, 27.11.2026):** Das Spiel hat in der Leiste unten einen sechsten Reiter „Abenteuer“ mit Landkarte hinter „Spielen“. Er öffnet das Spiel im Vollbild über dem offenen Bildschirm, Zurück führt dorthin zurück. Damit alle sechs Wörter stehen bleiben (gemessen: „Nachschlagen“ 70 px gegen 53 bis 65 px bei gleich breiten Spalten auf 320 bis 390 Pixeln), ist jede Spalte mindestens so breit wie ihr Wort. Unter 300 Pixeln stehen nur Symbole, in der Leserfassung fehlt der Reiter bis zur Entscheidung des Autors.
+
+## Aufräumen der Aufgabenliste des Autors (28.11.2026, App-Punkte)
+
+Auf Wunsch des Autors (Entlastung) aus `docs/AUFGABEN_AUTOR.md` gelöscht; der Rest ist nach
+Bereichen der App geordnet (Website, Buch, Training, Spielen, Varianten, Nachschlagen, Profil,
+Einstellungen, Dashboard). Die Spielpunkte stehen in `docs/spiel/ENTSCHEIDUNGEN.md`.
+
+Überholt:
+
+- N2100 Update ohne Verlust (Umwandlung auf Format 7, 31.10.): einmalige Umwandlung, seither viele Updates ohne Befund.
+- N2138 Kalender auf dem iPhone, N2139 Kalender auf Android: überholt durch N2597 (Plan ohne Uhrzeit und Kalenderdatei seit 0.3.51, Q15-2).
+- N2291, N2296 (Steckbriefe und Glossar): Platzhalter ohne Inhalt aus einer früheren Aufräumrunde (79870685).
+- N2300 Brettvorschau in den Einstellungen: überholt durch N2600 (Vorschau seit 0.3.53 entfernt, Aussehen im Profil).
+
+Zusammengelegt (der neuere Punkt übernimmt das Wesentliche als einen Satz):
+
+- N2270 Extras, Vorschau, und N2274 Gesperrte Extras: zusammengelegt in N2600 („Dein Aussehen“).
+- N2317 Auswertung schneller fertig: zusammengelegt in N2587.
+- N2321 Die Partie in Momenten: zusammengelegt in N2482 (Zeitleiste seit 0.3.45 neu).
+- N2502 Variante speichern an Abb. 2.40: zusammengelegt in N2572 (Speichern nur per Abfrage).
+- N2509 Engine-Folgen übernehmen: zusammengelegt in N2576 (Haken vorab an).
+- N2596 Besserer Zug und Bestrafung unter der Zugliste: zusammengelegt in N2599 (Linienknöpfe).
+- N2601 Fehlerzeile mit Buchsymbol: zusammengelegt in N2602 (Glühbirnen-Zeile).
+
+Rückfragen ohne nötige Antwort (umgesetzt mit „Widerspruch genügt“ und seit Wochen ohne
+Widerspruch, beantwortet oder überholt):
+
+- Q16-1 „Dein Aussehen“ statt „Deine Extras“: vom Autor bejaht (8.11.).
+- Q15-1 Phasenkarten: entschieden nach Empfehlung, die Einordnung ist gebaut (`schach/phasentypen.ts`), die Karten in der Auswertung stehen als Arbeit aus.
+- Q15-2 Plan statt Kalender, Q15-3 Ziele nach Spielstärke, Q15-4 Kurzpläne, Q15-5 Vorschläge nach der Startwahl: umgesetzt in 0.3.51.
+- Q14-1 bis Q14-17 Variationsbrowser und Zurück-Taste: umgesetzt in 0.3.46, kein Widerspruch (Q14-6 grüner Pfeil zusätzlich überholt durch den goldenen Pfeil, N2581).
+- Q13-1 bis Q13-6 Kleinigkeiten vom 1.11.: umgesetzt, kein Widerspruch.
+- Q12-4 Brett bis 8 px an den Rand: vom Autor bejaht (8.11.). Q12-5 Partie als letzte Kachel: umgesetzt (N2443).
+- Q11-2 Stern auf leeren Feldern: umgesetzt, kein Widerspruch. Q11-1 (QR-Code) bleibt mit der Rückfrage des Autors offen.
+- Q10-1, Q10-3, Q10-4, Q10-5: vom Autor bejaht (8.11.). Q10-2 bleibt mit seiner Rückfrage offen.
+- Q9-1 Vorschau-Builds bei Cloudflare ausschalten: überholt, die Vorschau-Builds sind seit D2 die Beta-Fassung des Spiels (Zweig `beta`); Cloudflare baut seit 31.10. wieder.
+- Q8-1 bis Q8-10 Gamifizierung E2 bis E11: nach Empfehlung umgesetzt in 0.3.18 bis 0.3.31.
+- Q6-1 „In der App“ neben Lichess, Q6-2 Linkprüfung schärfer, Q6-3 keine Änderung an den Adressen: umgesetzt, kein Widerspruch.
+- Q3-1 Festlegungen zum Eröffnungspaket: umgesetzt, kein Widerspruch.

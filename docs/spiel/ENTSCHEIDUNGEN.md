@@ -1663,3 +1663,50 @@ Browserprüfung der Sperren S16 und S17 mit echt gespielten kurzen Partien (Fabl
 28.11.2026 (Wunsch des Autors: „Musik von Anfang an an“): Musik und Geräusche des Abenteuers klingen unabhängig vom allgemeinen Ton der App (dessen Vorgabe „aus“ bleibt für die Lern-App); still wird das Abenteuer nur über seinen eigenen Stummschalter oder die Regler.
 
 28.11.2026 (Wunsch des Autors, N2846: „Können wir bei Aussagen des Gegners und was er tut den Platz neben dem Porträt nutzen, statt ein eigenes Fenster drüber zu legen?“): In der Partie ist der Kopf die Sprechzeile (anbindung/Sprechkopf.tsx, Rechnung in sprechkopfanzeige.ts). Alle Zeilen (Gegner, Partiemomente, Erzähler, Ambrose, Held, Karten, Schutzengel, Zeithinweise) laufen weiter durch die Warteschlange der Sprechblasen (tischblasen.ts, Vorrang des Geschriebenen bleibt) und erscheinen nacheinander in der Reihenfolge ihrer Ankunft (`reihe`, `ersteZeile`) rechts neben dem Porträt statt Name und Ort; spricht nicht der Gegner, zeigt das Porträt für diese Zeile den Sprecher (Ambrose „geisterhaft“ wie im Dialog), Erzählzeilen kursiv neben dem Gegner, der Held ohne Porträt. Eine Zeile weicht nach ihrer Lesedauer, beim nächsten eigenen Zug (frühestens nach 2 s) oder auf Tipp; feste Kopfhöhe (hoch 4, quer 3 Zeilen), längere Sätze blättern weiter; aria-live für Bildschirmleser. Die Blasen über und unter dem Brett bleiben nur in der Rätselrunde.
+
+### Aufräumen der Aufgabenliste des Autors (28.11.2026, Spielpunkte)
+
+Auf Wunsch des Autors (Entlastung) aus `docs/AUFGABEN_AUTOR.md` gelöscht; der Rest ist nach Akt und
+Ort in Durchspiel-Reihenfolge geordnet.
+
+Überholt (Funktion ersetzt, entfernt oder erledigt):
+
+- N2628 Grafik-Schlüssel bei Cloudflare: erledigt, die Beta baut mit echter Grafik (Fehlerberichte des Autors mit Fotos seit 16.11.).
+- N2629 Abenteuer mit echter Grafik (Prototyp): überholt durch die PixelLab-Figuren (N2698) und Gemini-Porträts (N2739).
+- N2632 Spiel mit dem Daumen, Steuerkreuz: überholt durch den Joystick (N2732, Wahl „Joystick links“), Partie quer in N2665 und N2727.
+- N2635 Karteneditor am PC (Fassung 1.0 bis 1.6): durch Gebrauch erledigt (Kartenänderungen vom 20.11. eingebaut, N2702); neuere Fassungen in N2681, N2699, N2700; Anleitung in docs/spiel/KARTENEDITOR.md.
+- N2636 Gemini-Bilder in den Karten (16.11.): überholt durch die Aufräumpunkte je Ort (N2770 bis N2821) und N2739, N2741.
+- N2668 Zäune in Maple Falls, offener Durchgang: überholt durch N2739 (offene Eisentore an den Pforten).
+- N2672 Steuerkreuz wischen: überholt durch N2732 (Joystick statt Steuerkreuz, 26.11.).
+- N2679 Tiere im Größenverhältnis: überholt durch die PixelLab-Tiere in Zielgröße (N2701).
+- N2684 Heldin wählbar, Wechsel im Spielmenü: überholt durch N2841 und N2842 (Wahl nur beim Start, das Spielmenü zeigt sie nur an); „Kumpel“ bei Big Joe und Kerrigan bleibt.
+- N2688 Rivalin wählbar: überholt durch N2841 (Rivale per Zufall); die drei neutralen Sätze bleiben.
+- N2697 Liegebilder Lucia und Oma Ruth: erledigt, die Bilder sind seit 25.11. da (WARTET_AUF_BILD leer).
+- N2704 Bild für Dime: erledigt, Dime ist seit 25.11. eine ganze Figur mit Sitzbild.
+- N2707 Geschlecht nur beim Start: überholt durch N2841 und N2842.
+- N2752 Hinweis zur Wahl von Figur und Rivale: überholt durch N2841 und N2842 (Satz jetzt „Name und Figur gelten für das ganze Spiel …“).
+
+Zusammengelegt (der neuere Punkt übernimmt das Wesentliche als einen Satz):
+
+- N2630 Schach960 bei Mabel: zusammengelegt in N2715.
+- N2631 Ton am iPhone: zusammengelegt in N2645 (Unterpunkt 11).
+- N2633 Farben, Pixelknöpfe, Brettstile: Brettstile überholt durch N2831 und N2832, Partiekopf durch N2846; die Rätselrunde zusammengelegt in N2832.
+- N2639 Neue Einleitung: zusammengelegt in N2670.
+- N2644 Sternennacht in Cedar Creek: zusammengelegt in N2654.
+- N2660 Deckwahl quer: zusammengelegt in N2706.
+- N2661 Dunkelmodus: zusammengelegt in N2722.
+- N2666 Figurengröße innen: zusammengelegt in N2694.
+- N2673 Kleine Symbolknöpfe: zusammengelegt in N2732.
+- N2676 Rennen draußen: zusammengelegt in N2732.
+- N2678 Sitzen und Liegen mit eigenen Bildern: zusammengelegt in N2737.
+- N2693 PixelLab-Figuren im Spiel: zusammengelegt in N2698.
+- N2695 PixelLab-Tiere im Spiel: zusammengelegt in N2701.
+- N2733 Keine Zeitlupe nach dem Kartenwechsel: zusammengelegt in N2743.
+- N2761 Startbild, stehendes Ende: zusammengelegt in N2830.
+
+Rückfragen ohne nötige Antwort (umgesetzt, Widerspruch genügt seit Wochen, oder beantwortet):
+
+- Q22-2 Buchseiten, Q22-3 Finch-Jagd, Q22-5 Motel, Q22-6 Tiere in Silicon Bay, Q22-7 größere Karten: umgesetzt am 10.11., kein Widerspruch. Q22-1 (Satz je Kapitel für den Wanderer) bleibt offen.
+- Q22-4 Englische Schilder: überholt durch RO53.6 (Namen englisch, Hinweise deutsch, `schildsprache`).
+- Q17-1 Kacheln und Figuren kaufen: erledigt (LimeZu-Pakete und privates Repository schach-abenteuer-inhalte da, `hole-privatgrafik.mjs`).
+- Q17-2 Porträts mit DiceBear: überholt durch die Gemini- und PixelLab-Porträts (N2739, N2737).

@@ -1,0 +1,38 @@
+/* Karteneditor 2.0: Heldenprobe und Zeichentiefe (js/heldprobe.js, js/tiefenfeld.js).
+   Eigene Datei, damit editor.css nicht weiter wächst. */
+.heldfeld,
+.tiefenfeld {
+  border: 1px solid #3d5a80;
+  border-radius: 4px;
+  padding: 6px;
+  margin: 6px 0;
+}
+.heldfrei {
+  color: #4dff88;
+}
+.heldgesperrt,
+.warnung {
+  color: #ff6b6b;
+}
+.heldteil {
+  display: block;
+  margin: 2px 0;
+  text-align: left;
+}
+.teilzeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  margin: 3px 0;
+}
+.teilzeile.an {
+  outline: 1px solid #ffe14d;
+}
+input.tiefenzahl {
+  width: 4em;
+}
+.geltung button.an,
+.tiefezeigen.an {
+  background: #6b5a1e;
+}

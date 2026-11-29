@@ -125,7 +125,7 @@ def schreibe(namen: list[str], bauteile: dict[str, dict], moebel: dict[str, dict
 
     Mit dem privaten Paket gegen das Bild abgeglichen (nur Deckendes sperrt, keine unsichtbaren Wände).
     """
-    from pipeline.abenteuer.katalogfeld import setze
+    from pipeline.abenteuer.katalogfeld import handtiefe, setze
     from pipeline.abenteuer.moebelliste import moebeldateien
 
     zahl = 0
@@ -139,8 +139,9 @@ def schreibe(namen: list[str], bauteile: dict[str, dict], moebel: dict[str, dict
                 a["hoehe"],
                 bauteile[name].get("geprueft", ""),
             )
-            for feld_name in ABGELEITET:  # jedes abgeleitete Feld gesetzt oder gelöscht
-                neu = setze(neu, name, feld_name, felder.get(feld_name))
+            for feld_name in ABGELEITET:  # jedes abgeleitete Feld gesetzt oder gelöscht,
+                if not handtiefe(text, name, feld_name):  # außer der Tiefe von Hand (Editor 2.0)
+                    neu = setze(neu, name, feld_name, felder.get(feld_name))
             zahl += 1
         if neu != text:
             json.loads(neu)  # bricht ab, statt eine kaputte Datei zu schreiben

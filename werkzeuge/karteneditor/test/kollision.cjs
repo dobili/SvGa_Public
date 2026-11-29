@@ -36,7 +36,19 @@ const gesperrt = (seite) =>
 async function sperrendesObjekt(seite, ausser = []) {
   const kandidaten = await seite.evaluate(() =>
     KE.platziere(KE.szene())
-      .filter((s) => s.kollision && !KE.zustand.daten.moebel[s.kennung]?.flach)
+      // Unverändert und auf dem Raster, damit die Kachel des Klicks die der Anzeige ist. Seit 29.11.2026
+      // tragen auch skalierte Bilder die mitskalierte Kontur (massstab.js): Der Kachelklick schreibt
+      // dann maske_fein statt maske (kachelnBearbeiten nimmt beides).
+      .filter(
+        (s) =>
+          s.kollision &&
+          !KE.zustand.daten.moebel[s.kennung]?.flach &&
+          s.x % 16 === 0 &&
+          s.y % 16 === 0 &&
+          !KE.hatForm(s.eintrag) &&
+          !s.eintrag.maske &&
+          !s.eintrag.maske_fein,
+      )
       .map((s) => s.uid),
   );
   for (const uid of kandidaten.filter((u) => !ausser.includes(u))) {
@@ -98,27 +110,38 @@ async function kachelnBearbeiten(seite, pruefe) {
   await seite.mouse.click(a.p.x, a.p.y);
   await seite.click("#eigenschaften button.kollisionbearbeiten");
   pruefe(await seite.evaluate(() => !!KE.zustand.kollisionUid), "Modus „Kollision bearbeiten“ an");
+  // Eine Kachel des Bildes mit freien Zellen (die oberste liegt oft schon ganz in der Wand, dann
+  // ändert der Klick an der Anzeige nichts), sonst die linke obere.
   const s = await seite.evaluate((u) => {
     const st = KE.platziere(KE.szene()).find((x) => x.uid === u);
-    return { x: Math.floor(st.x / 16), y: Math.floor(st.y / 16) };
+    const zu = KE.grundzellen(KE.szene(), KE.platziere(KE.szene()));
+    const x0 = Math.floor(st.x / 16);
+    const y0 = Math.floor(st.y / 16);
+    for (let y = y0; y * 16 < st.y + st.h; y++)
+      for (let x = x0; x * 16 < st.x + st.b; x++)
+        if (KE.alleZellen(x + "," + y).some((z) => !zu.has(z))) return { x, y };
+    return { x: x0, y: y0 };
   }, a.uid);
-  const vorher = (await gesperrt(seite)).includes(`${s.x},${s.y}`);
+  // Gesperrte Zellen (4 px): Die Kachel kann schon durch Nachbarn gesperrt sein, ihre Zellen nicht.
+  const zellen = () =>
+    seite.evaluate(() => KE.grundzellen(KE.szene(), KE.platziere(KE.szene())).size);
+  const vorher = await zellen();
   const p = await kachelpunkt(seite, s.x, s.y);
   await seite.mouse.click(p.x, p.y);
   const e = await h.eintrag(seite, a.uid);
-  pruefe(Array.isArray(e.maske), `Kachelklick speichert eine Maske (${JSON.stringify(e.maske)})`);
-  pruefe(
-    (await gesperrt(seite)).includes(`${s.x},${s.y}`) !== vorher,
-    "Kollisionsanzeige folgt der Kachel",
-  );
+  const maske = e.maske || e.maske_fein;
+  pruefe(Array.isArray(maske), `Kachelklick speichert eine Maske (${JSON.stringify(maske)})`);
+  pruefe((await zellen()) !== vorher, "Kollisionsanzeige folgt der Kachel");
   pruefe((await h.auswahl(seite)).join() === a.uid, "Kachelklick ändert die Auswahl nicht");
   await h.foto(seite, "11-kollision-bearbeiten");
   await seite.keyboard.press("Control+z");
-  pruefe(!(await h.eintrag(seite, a.uid)).maske, "Rückgängig nimmt die Maske zurück");
+  const zurueck = await h.eintrag(seite, a.uid);
+  pruefe(!zurueck.maske && !zurueck.maske_fein, "Rückgängig nimmt die Maske zurück");
   await seite.keyboard.press("Control+y");
   await seite.click("#eigenschaften button.zumkatalog");
   pruefe(
-    !("maske" in (await h.eintrag(seite, a.uid))),
+    !("maske" in (await h.eintrag(seite, a.uid))) &&
+      !("maske_fein" in (await h.eintrag(seite, a.uid))),
     "Zurück zum Katalog entfernt die Übersteuerung",
   );
   await seite.keyboard.press("Escape");

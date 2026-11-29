@@ -103,7 +103,7 @@
     if (e.massstab) form.push(`${Math.round(e.massstab * 100)} %`);
     if (form.length) ziel.append(el("div", "", form.join(", ")));
     const ebene = e.ebene ? (e.ebene > 0 ? `+${e.ebene}` : `${e.ebene}`) : "0";
-    if (stueck) ziel.append(el("div", "ebenenanzeige", `Ebene ${ebene} (Tiefe ${stueck.tiefe})`));
+    if (stueck) ziel.append(el("div", "ebenenanzeige", `Ebene ${ebene} (Kartenbau ${stueck.tiefe})`));
   }
 
   function objektnotiz(ziel, uid) {
@@ -261,6 +261,7 @@
     const z = KE.zustand;
     if (!z.datei) return ziel.append(el("div", "leer", "Links eine Karte wählen."));
     const auswahl = KE.ausgewaehlt();
+    KE.heldfeld(ziel); // Heldenprobe: Tiefe, vor und hinter, begehbar (heldprobe.js, Editor 2.0)
     if (!auswahl.length) ziel.append(el("div", "leer", "Nichts ausgewählt. Klick auf ein Bild."));
     else if (auswahl.length === 1) einzelheiten(ziel, auswahl[0]);
     else ziel.append(el("div", "titel", `${auswahl.length} ausgewählt`));
@@ -273,6 +274,7 @@
     KE.blickfeld(ziel); // Blickrichtung stehender Figuren und Statisten (blick.js)
     KE.zustandsfeld(ziel); // Zustand und Standbild einer Figur oder eines Tiers (zustandswahl.js)
     KE.zuschnittfeld(ziel); // Zuschnitt: Zahlenfelder, Modus, eigenes Bild (zuschnittfeld.js)
+    KE.tiefenfeld(ziel); // Zeichentiefe: Linie, Teilbereiche, Bodenebene (tiefenfeld.js, Editor 2.0)
     KE.kollisionsfeld(ziel); // Sperrt / Durchgehbar, Kollision bearbeiten (kollision.js)
     KE.pinselfeld(ziel); // Kollisionspinsel: Zahl der Kacheln, Grund (pinsel.js)
     if (auswahl.length === 1 && auswahl[0].liste === "objekte")
@@ -316,7 +318,11 @@
     fuellePinsel();
     KE.zeichne();
     KE.zeichnePanel();
-    const zahl = KE.geaenderteDateien().length + (KE.geaenderteOrte().length ? 1 : 0); // + orte.json
+    // + orte.json, + Tiefe im Katalog (Editor 2.0)
+    const zahl =
+      KE.geaenderteDateien().length +
+      (KE.geaenderteOrte().length ? 1 : 0) +
+      Object.keys(KE.katalogaenderungen()).length;
     document.getElementById("herunterladen").textContent = `Änderungen herunterladen (${zahl})`;
     document.getElementById("zurueck").disabled = !KE.zustand.verlauf.length;
     document.getElementById("vor").disabled = !KE.zustand.zukunft.length;

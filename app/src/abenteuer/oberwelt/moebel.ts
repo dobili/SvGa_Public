@@ -22,7 +22,8 @@ import { sorte, type Texturteil } from "./jahreszeitfarben";
 import type Phaser from "phaser";
 import { liesPaketJson, paketdateiAlsAdresse } from "../paket/paketlader";
 import { feinsperrenAus, feinsperrRechtecke, moebelRechtecke, type Rechteck } from "./feinsperren";
-import { deckkraftAus, formAus, geformtAusObjekt, hatForm, type Moebelform } from "./moebelform";
+import { moebellage } from "./moebellage";
+import type { Moebelform } from "./moebelform";
 
 /** Eine Angabe aus daten/moebel.json im Paket. */
 export interface Moebelangabe {
@@ -123,28 +124,16 @@ export async function ladeMoebel(karte: object, ort?: string): Promise<Moebel[]>
         const name = o.name ?? "";
         const roh = liste[name];
         if (!roh) return null;
-        const form = formAus(o.properties);
-        const angabe = geformtAusObjekt(roh, o.properties);
         const lage = lageFuer(roh, ort);
         const bild = bildquelle(name, lage);
         const adresse = await paketdateiAlsAdresse(bild.pfad).catch(() => null);
         if (!adresse) return null;
-        const eigen = (n: string) => o.properties?.find((e) => e.name === n)?.value;
-        const tiefe = eigen("tiefe");
-        const kollision = eigen("kollision");
-        const deckkraft = deckkraftAus(o.properties);
+        // Lage, Form, Tiefe, Kollision wie im Karteneditor (moebellage.ts, Bündel apptiefe.js).
         return {
-          name,
-          x: o.x ?? 0,
-          y: o.y ?? 0,
-          angabe,
-          ...(hatForm(form) ? { form } : {}),
+          ...moebellage(name, roh, o),
           adresse,
           schluessel: bild.schluessel,
           ...(lage.bogen && lage.rahmen ? { rahmen: lage.rahmen } : {}),
-          ...(typeof tiefe === "number" ? { tiefe } : {}),
-          ...(typeof kollision === "boolean" ? { kollision } : {}),
-          ...(deckkraft < 1 ? { deckkraft } : {}),
         };
       }),
   );

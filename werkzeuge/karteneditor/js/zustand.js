@@ -25,9 +25,13 @@ window.KE = window.KE || {};
   // 1.9: Zustand und Standbild je Figur, Statist und Tier wählen, mit Vorschau (zustandswahl.js).
   // 1.9.1: Liegende unter der Bettdecke (bettvordergrund.js, wie vordergrund.ts der App).
   // 1.9.2: Kopfseite eines Betts auch aus der Katalogangabe `ende` (Oma Ruths Bett, wie die App).
-  KE.VERSION = "1.9.2";
+  // 2.0: Heldenprobe und Zeichentiefe wie im Spiel (Bündel apptiefe.js, tiefe.js, heldprobe.js),
+  //      Sortierlinie, Teilbereiche und Bodenebene je Katalogeintrag oder Stelle (tiefenfeld.js).
+  KE.VERSION = "2.0";
   /** Schlüssel der Übergangsdefinitionen (orte.json) im Verlauf, neben den Szenendateien. */
   KE.ORTE = "#orte";
+  /** Schlüssel der geänderten Tiefe je Katalogeintrag im Verlauf (Editor 2.0, tiefe.js). */
+  KE.KATALOG = "#katalog";
   const SPEICHERSCHLUESSEL = "karteneditor-zwischenstand-v1";
   const ZULETZT_SCHLUESSEL = "karteneditor-zuletzt-v1";
   const ZULETZT_HOECHSTENS = 16;
@@ -64,6 +68,8 @@ window.KE = window.KE || {};
     setzen: null, // Neuer Übergang, Gegenauslöser oder Ankunftsfeld setzen (ausloeser.js)
     uebergaenge: {}, // Ort → Übergänge aus orte.json, Arbeitskopie (uebergaenge.js)
     uebergaengeOriginal: {}, // Ort → Übergänge, wie im Paket
+    katalog: {}, // Möbel → { sortierlinie, ebene, teilbereiche } (null: fehlt), Editor 2.0
+    heldprobe: null, // { datei, x, y, blick } der Heldenprobe (heldprobe.js)
     neuForm: null, // Eingaben im Feld „Neuer Übergang“ (uebergangsfeld.js)
     ansicht: { zoom: 2, x: 0, y: 0 },
   };
@@ -131,7 +137,9 @@ window.KE = window.KE || {};
   function schnappschuss(dateien) {
     const s = {};
     for (const d of dateien)
-      s[d] = JSON.stringify(d === KE.ORTE ? zustand.uebergaenge : KE.szene(d));
+      s[d] = JSON.stringify(
+        d === KE.ORTE ? zustand.uebergaenge : d === KE.KATALOG ? zustand.katalog : KE.szene(d),
+      );
     return s;
   }
 
@@ -148,6 +156,7 @@ window.KE = window.KE || {};
   function setze(stand) {
     for (const [d, text] of Object.entries(stand)) {
       if (d === KE.ORTE) zustand.uebergaenge = JSON.parse(text);
+      else if (d === KE.KATALOG) zustand.katalog = JSON.parse(text);
       else zustand.bearbeitet[d] = JSON.parse(text);
     }
     const vorhanden = new Set(KE.alleUids());
@@ -201,6 +210,7 @@ window.KE = window.KE || {};
       paket: zustand.daten.erstellt,
       bearbeitet: geaendert,
       uebergaenge: geaenderteUebergaenge(),
+      katalog: zustand.katalog,
       notizen: zustand.notizen,
       zaehler: zustand.zaehler,
     };
@@ -224,6 +234,9 @@ window.KE = window.KE || {};
       for (const [ort, liste] of Object.entries(stand.uebergaenge || {}))
         if (zustand.uebergaenge[ort]) zustand.uebergaenge[ort] = liste;
       zustand.notizen = stand.notizen || {};
+      // Tiefe je Katalogeintrag (Editor 2.0), nur für Möbel, die es im Paket noch gibt.
+      for (const [k, t] of Object.entries(stand.katalog || {}))
+        if (zustand.daten.moebel[k]) zustand.katalog[k] = t;
       zustand.zaehler = stand.zaehler || 0;
     } catch (fehler) {
       console.warn("Zwischenstand nicht lesbar", fehler);
@@ -247,6 +260,7 @@ window.KE = window.KE || {};
   KE.allesVerwerfen = function () {
     zustand.bearbeitet = {};
     zustand.uebergaenge = KE.kopie(zustand.uebergaengeOriginal);
+    zustand.katalog = {};
     zustand.notizen = {};
     zustand.verlauf = [];
     zustand.zukunft = [];

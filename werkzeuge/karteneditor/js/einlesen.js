@@ -64,6 +64,9 @@
     // Übergänge (seit 1.4): der Stand der Datei für jeden Ort, den es im Paket gibt.
     for (const [ort, liste] of Object.entries(daten.uebergaenge?.nachher || {}))
       if (z.uebergaengeOriginal[ort]) z.uebergaenge[ort] = KE.kopie(liste);
+    // Tiefe je Katalogeintrag (seit 2.0), nur für Möbel, die es im Paket gibt.
+    for (const [kennung, t] of Object.entries(daten.katalog || {}))
+      if (z.daten.moebel[kennung]) z.katalog[kennung] = KE.kopie(t.nachher);
     z.verlauf = [];
     z.zukunft = [];
     z.auswahl.clear();

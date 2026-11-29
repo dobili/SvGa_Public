@@ -63,6 +63,9 @@
   KE.geformt = function (angabe, e) {
     const neu = geformtOhneFein(angabe, e);
     if (!neu) return neu;
+    // Skaliert: die Kontur des Katalogs wächst mit dem Bild (massstab.js, objektform._skalierte_kontur).
+    const skaliert = KE.skalierteKontur(angabe, e);
+    if (skaliert) return { ...neu, maske_fein: skaliert, maske: KE.grobAusFein(skaliert) };
     const quelle = feineMaske(angabe, e);
     if (!quelle) {
       const { maske_fein: _katalog, ...rest } = neu;

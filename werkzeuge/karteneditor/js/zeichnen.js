@@ -220,6 +220,7 @@
   }
 
   /** Zeichnet ein Objekt in seiner Form (Maßstab, Spiegeln, Drehung um die Mitte). */
+  KE.zeichneStueck = (ctx, s) => zeichneStueck(ctx, s); // auch für Bildteile (tiefe.js)
   function zeichneStueck(ctx, s) {
     if (s.fehlt) {
       ctx.fillStyle = "rgba(255,0,0,0.5)";
@@ -330,11 +331,8 @@
     zeichneGrund(ctx, szene, original, z.datei);
     const stuecke = KE.platziere(szene);
     const sichtbar = stuecke.filter((s) => !z.schalter.nurUmgebung || s.umgebung);
-    for (const s of sichtbar) {
-      ctx.globalAlpha = KE.deckkraftVon(s.eintrag) / 100; // Deckkraft in Stufen (deckkraft.js)
-      zeichneStueck(ctx, s);
-    }
-    ctx.globalAlpha = 1;
+    // Bildteile nach der Tiefe der App, der Held der Heldenprobe dazwischen (heldprobe.js, 2.0).
+    KE.zeichneBilder(ctx, szene, stuecke, sichtbar);
     // Alle Stücke zählen, auch die bei „Nur Umgebung“ ausgeblendeten: Der Held stößt trotzdem an.
     // Figuren und stehende Statisten sperren wie Möbel; nur bedingt anwesende gestrichelt.
     if (z.schalter.kollision) {
@@ -351,10 +349,12 @@
     // Figuren und Tiere als Bild im Zustand wie in der App (Knopf „Figuren“, Editor 1.9, blick.js).
     const alsBild = new Set();
     if (z.schalter.figuren && !z.schalter.nurUmgebung) {
-      for (const m of marken) if (KE.istFigurenmarke(m) && KE.zeichnePerson(ctx, m, K)) alsBild.add(m.uid);
+      for (const m of marken)
+        if (KE.istFigurenmarke(m) && KE.zeichnePerson(ctx, m, K)) alsBild.add(m.uid);
     }
     // Farbige Markierungen (Knopf „Markierungen“): Auslöser, Figuren und Tiere mit Namen.
-    if (z.schalter.markierungen) for (const m of marken) zeichneMarkierung(ctx, m, a.zoom, alsBild.has(m.uid));
+    if (z.schalter.markierungen)
+      for (const m of marken) zeichneMarkierung(ctx, m, a.zoom, alsBild.has(m.uid));
     // Ziel und Ankunft jedes Übergangs, Kacheln beim Setzen (uebergaenge.js, ankunft.js).
     if (z.schalter.markierungen || z.setzen) KE.zeichneUebergaenge(ctx, szene, stuecke, a.zoom);
     KE.zeichneKollisionsgitter(ctx, a.zoom); // Modus „Kollision bearbeiten“ (kollision.js)
@@ -364,6 +364,8 @@
       KE.zeichneFeingitter(ctx, breite, hoehe, a.zoom, sicht);
     }
     KE.zeichneZuschnitt(ctx, a.zoom); // Modus „Zuschneiden“: Griffe, Weggeschnittenes (zuschnitt.js)
+    KE.zeichneTiefe(ctx, szene, stuecke, a.zoom); // Sortierlinie, Teilbereiche (tiefenmalen.js)
+    KE.zeichneHeldmarke(ctx, a.zoom); // Fußpunkt der Heldenprobe: grün begehbar, rot gesperrt
     if (z.schalter.raster) zeichneRaster(ctx, breite, hoehe, a.zoom);
     if (!z.schalter.vorher) zeichneAuswahl(ctx, sichtbar, marken, a.zoom);
     if (KE.rechteck) {

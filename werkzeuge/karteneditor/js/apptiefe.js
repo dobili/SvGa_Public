@@ -1,0 +1,504 @@
+/*
+ * Karteneditor – Tiefenregel der App (ERZEUGT, nicht von Hand ändern).
+ * Quelle: app/src/abenteuer/oberwelt/editortiefe.ts (zeichentiefe.ts, teilbereiche.ts,
+ * heldtiefe.ts, moebelform.ts, objekttiefe.ts), gebündelt mit app/skripte/editortiefe.mjs.
+ * Warum: Editor und Spiel sollen die Tiefe des Helden nie verschieden rechnen; der Test
+ * app/src/abenteuer/oberwelt/editortiefe.test.ts prüft, dass diese Datei zum Code der App passt.
+ */
+"use strict";
+var KE_APP = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // src/abenteuer/oberwelt/editortiefe.ts
+  var editortiefe_exports = {};
+  __export(editortiefe_exports, {
+    BODENTIEFE: () => BODENTIEFE,
+    bildteile: () => bildteile,
+    bodenbereiche: () => bodenbereiche,
+    formAus: () => formAus,
+    geformtAusObjekt: () => geformtAusObjekt,
+    hatForm: () => hatForm,
+    hatKollision: () => hatKollision,
+    heldtiefe: () => heldtiefe,
+    mitObjekttiefe: () => mitObjekttiefe,
+    moebellage: () => moebellage,
+    moebeltiefe: () => moebeltiefe,
+    objekttiefeAus: () => objekttiefeAus,
+    sortierlinie: () => sortierlinie,
+    stehtDahinter: () => stehtDahinter,
+    tiefenmoebel: () => tiefenmoebel,
+    tiefenquellen: () => tiefenquellen,
+    zeichentiefe: () => zeichentiefe
+  });
+
+  // src/abenteuer/oberwelt/feinsperren.ts
+  var ZELLEN = 4;
+  var REIHENTRENNER = "/";
+  function feineMaskeAus(eigenschaften) {
+    const wert = eigenschaften?.find((e) => e.name === "maske_fein")?.value;
+    return typeof wert === "string" && /^[#./]+$/.test(wert) ? wert.split(REIHENTRENNER) : void 0;
+  }
+  function zellrechtecke(raster, zelle) {
+    const fertig = [];
+    let offen = /* @__PURE__ */ new Map();
+    raster.forEach((zeile, reihe) => {
+      const naechste = /* @__PURE__ */ new Map();
+      for (const [anfang, ende] of laeufe(zeile)) {
+        const schluessel = `${anfang},${ende}`;
+        const alt = offen.get(schluessel);
+        naechste.set(
+          schluessel,
+          alt ? { ...alt, h: alt.h + zelle } : { x: anfang * zelle, y: reihe * zelle, b: (ende - anfang) * zelle, h: zelle }
+        );
+        offen.delete(schluessel);
+      }
+      fertig.push(...offen.values());
+      offen = naechste;
+    });
+    return [...fertig, ...offen.values()];
+  }
+  function laeufe(zeile) {
+    const ergebnis = [];
+    let anfang = -1;
+    for (let i = 0; i <= zeile.length; i++) {
+      const zu = zeile[i] === "#";
+      if (zu && anfang < 0) anfang = i;
+      if (!zu && anfang >= 0) {
+        ergebnis.push([anfang, i]);
+        anfang = -1;
+      }
+    }
+    return ergebnis;
+  }
+  function moebelRechtecke(ort, maskeFein, kachel) {
+    return zellrechtecke(maskeFein, kachel / ZELLEN).map((r) => ({
+      ...r,
+      x: r.x + ort.x,
+      y: r.y + ort.y
+    }));
+  }
+
+  // src/abenteuer/oberwelt/moebelzuschnitt.ts
+  var KACHEL = 16;
+  var SEITEN = 4;
+  function zuschnittAus(wert) {
+    if (typeof wert !== "string") return void 0;
+    const teile = wert.split(",").map((t) => Math.max(0, Math.trunc(Number(t))));
+    if (teile.length !== SEITEN || teile.some((t) => !Number.isFinite(t))) return void 0;
+    if (!teile.some((t) => t > 0)) return void 0;
+    return [teile[0] ?? 0, teile[1] ?? 0, teile[2] ?? 0, teile[3] ?? 0];
+  }
+  function beschnitteneGroesse(breite, hoehe, z) {
+    return [Math.max(1, breite - z[0] - z[2]), Math.max(1, hoehe - z[1] - z[3])];
+  }
+  function zuschnittRaster(breite, hoehe) {
+    return [Math.max(1, Math.ceil(breite / KACHEL)), Math.max(1, Math.ceil(hoehe / KACHEL))];
+  }
+  function standardmaske(spalten, reihen, freiUnten = 0) {
+    const oben = reihen > 1 ? 1 : 0;
+    return Array.from(
+      { length: reihen },
+      (_, y) => (y >= oben && y < reihen - freiUnten ? "#" : ".").repeat(spalten)
+    );
+  }
+  function katalogmaske(breite, hoehe, maske, freiUnten) {
+    const spalten = Math.max(1, Math.floor(breite / KACHEL));
+    const reihen = Math.max(1, Math.floor(hoehe / KACHEL));
+    if (!maske) return standardmaske(spalten, reihen, freiUnten);
+    return Array.from(
+      { length: reihen },
+      (_, y) => (maske[y] ?? "").padEnd(spalten, ".").slice(0, spalten)
+    );
+  }
+  function beruehrte(anfang, laenge, versatz, anzahl) {
+    const links = Math.max(0, anfang - versatz);
+    const rechts = Math.min(laenge, anfang + KACHEL - versatz);
+    const liste = [];
+    if (rechts <= links) return liste;
+    const ende = Math.min(anzahl, Math.floor((rechts - 1) / KACHEL) + 1);
+    for (let i = Math.floor(links / KACHEL); i < ende; i++) liste.push(i);
+    return liste;
+  }
+  function beschneideMaske(maske, z, breite, hoehe) {
+    const [spalten, reihen] = zuschnittRaster(breite, hoehe);
+    const neu = Array.from({ length: reihen }, () => Array(spalten).fill("."));
+    maske.forEach(
+      (zeile, y) => [...zeile].forEach((zeichen, x) => {
+        if (zeichen !== "#") return;
+        for (const ny of beruehrte(y * KACHEL, hoehe, z[1], reihen))
+          for (const nx of beruehrte(x * KACHEL, breite, z[0], spalten)) {
+            const reihe = neu[ny];
+            if (reihe) reihe[nx] = "#";
+          }
+      })
+    );
+    return neu.map((r) => r.join(""));
+  }
+  function beschnitten(angabe, z) {
+    const [breite, hoehe] = beschnitteneGroesse(angabe.breite, angabe.hoehe, z);
+    const { frei_unten: freiUnten, ...rest } = angabe;
+    const katalog = katalogmaske(angabe.breite, angabe.hoehe, angabe.maske, freiUnten ?? 0);
+    const maske = beschneideMaske(katalog, z, breite, hoehe);
+    return { ...rest, breite, hoehe, maske };
+  }
+
+  // src/abenteuer/oberwelt/objekttiefe.ts
+  var ECKEN = 4;
+  function istTeilbereich(wert) {
+    if (typeof wert !== "object" || wert === null) return false;
+    const b = wert;
+    const rechteck = b.rechteck;
+    if (!Array.isArray(rechteck) || rechteck.length !== ECKEN) return false;
+    if (!rechteck.every((z) => typeof z === "number")) return false;
+    if (b.sortierlinie !== void 0 && typeof b.sortierlinie !== "number") return false;
+    return b.ebene === void 0 || typeof b.ebene === "string";
+  }
+  function teilbereicheAus(text) {
+    const wert = JSON.parse(text);
+    if (!Array.isArray(wert) || !wert.every(istTeilbereich)) {
+      throw new Error(`Eigenschaft teilbereiche ungültig: ${text}`);
+    }
+    return wert;
+  }
+  function objekttiefeAus(eigenschaften) {
+    const wert = (n) => eigenschaften?.find((e) => e.name === n)?.value;
+    const linie = wert("sortierlinie");
+    const bereiche = wert("teilbereiche");
+    const boden = wert("bodenebene");
+    return {
+      ...typeof linie === "number" ? { sortierlinie: linie } : {},
+      ...typeof bereiche === "string" ? { teilbereiche: teilbereicheAus(bereiche) } : {},
+      ...typeof boden === "boolean" ? { bodenebene: boden } : {}
+    };
+  }
+  function mitObjekttiefe(angabe, tiefe) {
+    if (Object.keys(tiefe).length === 0) return angabe;
+    const { ebene, ...ohneEbene } = angabe;
+    const bleibt = tiefe.bodenebene === false ? void 0 : tiefe.bodenebene ? "boden" : ebene;
+    return {
+      ...ohneEbene,
+      ...bleibt === void 0 ? {} : { ebene: bleibt },
+      ...tiefe.sortierlinie === void 0 ? {} : { sortierlinie: tiefe.sortierlinie },
+      ...tiefe.teilbereiche === void 0 ? {} : { teilbereiche: tiefe.teilbereiche }
+    };
+  }
+
+  // src/abenteuer/oberwelt/moebelform.ts
+  var KACHEL2 = 16;
+  var NEUTRAL = { drehung: 0, spiegeln: false, massstab: 1 };
+  function formAus(eigenschaften) {
+    const wert = (n) => eigenschaften?.find((e) => e.name === n)?.value;
+    const drehung = wert("drehung");
+    const massstab = wert("massstab");
+    const zuschnitt = zuschnittAus(wert("zuschnitt"));
+    return {
+      drehung: typeof drehung === "number" ? (drehung % 360 + 360) % 360 : 0,
+      spiegeln: wert("spiegeln") === true,
+      massstab: typeof massstab === "number" && massstab > 0 ? massstab : 1,
+      ...zuschnitt ? { zuschnitt } : {}
+    };
+  }
+  function hatForm(form) {
+    return form.drehung !== NEUTRAL.drehung || form.spiegeln || form.massstab !== NEUTRAL.massstab || form.zuschnitt !== void 0;
+  }
+  function wirksameGroesse(breite, hoehe, form) {
+    const b = Math.max(1, Math.round(breite * form.massstab));
+    const h = Math.max(1, Math.round(hoehe * form.massstab));
+    return form.drehung % 180 === 90 ? [h, b] : [b, h];
+  }
+  function dreheMaske(maske, spalten, reihen, drehung, spiegeln) {
+    let raster = [];
+    for (let y = 0; y < reihen; y++)
+      raster.push((maske[y] ?? "").padEnd(spalten, ".").slice(0, spalten));
+    if (spiegeln) raster = raster.map((z) => [...z].reverse().join(""));
+    for (let n = 0; n < Math.floor(drehung / 90); n++) {
+      const alt = raster;
+      raster = [...alt[0] ?? ""].map(
+        (_, x) => alt.map((_z, y) => alt[alt.length - 1 - y]?.[x] ?? ".").join("")
+      );
+    }
+    return raster;
+  }
+  function geformt(angabe, form) {
+    if (!hatForm(form)) return angabe;
+    if (form.zuschnitt) return geformtBeschnitten(angabe, form);
+    const [breite, hoehe] = wirksameGroesse(angabe.breite, angabe.hoehe, form);
+    const { maske, frei_unten: freiUnten, ...rest } = angabe;
+    const spalten = Math.max(1, Math.floor(angabe.breite / KACHEL2));
+    const reihen = Math.max(1, Math.floor(angabe.hoehe / KACHEL2));
+    const neueMaske = maske && form.massstab === 1 ? dreheMaske(maske, spalten, reihen, form.drehung, form.spiegeln) : void 0;
+    return {
+      ...rest,
+      breite,
+      hoehe,
+      ...neueMaske ? { maske: neueMaske } : {},
+      ...freiUnten !== void 0 && form.drehung === 0 ? { frei_unten: freiUnten } : {}
+    };
+  }
+  function geformtBeschnitten(roh, form) {
+    const angabe = form.zuschnitt ? beschnitten(roh, form.zuschnitt) : roh;
+    const [breite, hoehe] = wirksameGroesse(angabe.breite, angabe.hoehe, form);
+    const [b, h] = wirksameGroesse(angabe.breite, angabe.hoehe, {
+      ...NEUTRAL,
+      massstab: form.massstab
+    });
+    const [spalten, reihen] = zuschnittRaster(b, h);
+    const grund = (form.massstab === 1 ? angabe.maske : void 0) ?? standardmaske(spalten, reihen);
+    const maske = dreheMaske(grund, spalten, reihen, form.drehung, form.spiegeln);
+    return { ...angabe, breite, hoehe, maske };
+  }
+  function ohneFeineMaske(angabe) {
+    return Object.fromEntries(Object.entries(angabe).filter(([k]) => k !== "maske_fein"));
+  }
+  var REIHENTRENNER2 = "/";
+  function geformtAusObjekt(angabe, eigenschaften) {
+    const form = formAus(eigenschaften);
+    const maske = eigenschaften?.find((e) => e.name === "maske")?.value;
+    const roh = geformt(angabe, form);
+    const katalogFein = roh.maske_fein && !hatForm(form) && typeof maske !== "string";
+    const geformte = roh.maske_fein && !katalogFein ? ohneFeineMaske(roh) : roh;
+    const mitMaske = typeof maske === "string" ? { ...geformte, maske: maske.split(REIHENTRENNER2) } : geformte;
+    const fein = feineMaskeAus(eigenschaften);
+    const ergebnis = fein ? { ...mitMaske, maske_fein: fein } : mitMaske;
+    return mitObjekttiefe(ergebnis, objekttiefeAus(eigenschaften));
+  }
+  var DECKKRAFT_STUFEN = [25, 50, 75, 100];
+  var VOLL = 100;
+  function deckkraftAus(eigenschaften) {
+    const wert = eigenschaften?.find((e) => e.name === "deckkraft")?.value;
+    return typeof wert === "number" && DECKKRAFT_STUFEN.includes(wert) ? wert / VOLL : 1;
+  }
+
+  // src/abenteuer/oberwelt/sitzrichtung.ts
+  var VIERTELDREHUNG = Math.PI / 2;
+
+  // src/abenteuer/oberwelt/zeichentiefe.ts
+  var BODENTIEFE = 1;
+  var ZUSCHNITT_OBEN = 1;
+  function sortierlinie(m) {
+    const linie = m.angabe.sortierlinie;
+    if (typeof linie !== "number" || m.form && m.form.drehung !== 0) return void 0;
+    const oben = m.form?.zuschnitt?.[ZUSCHNITT_OBEN] ?? 0;
+    return m.y + Math.max(0, linie - oben) * (m.form?.massstab ?? 1);
+  }
+  function zeichentiefe(m, kachel) {
+    if (m.angabe.ebene === "boden") return BODENTIEFE;
+    const linie = sortierlinie(m);
+    if (linie !== void 0) return linie;
+    const unten = m.y + m.angabe.hoehe - kachel / 2;
+    const maske = m.angabe.maske;
+    if (!maske) return unten;
+    const letzte = (passt) => maske.reduce((gefunden, zeile, reihe2) => passt(zeile) ? reihe2 : gefunden, -1);
+    const letzteVolle = letzte((zeile) => zeile.length > 0 && !zeile.includes("."));
+    const reihe = letzteVolle >= 0 ? letzteVolle : letzte((zeile) => zeile.includes("#"));
+    if (reihe < 0) return unten;
+    return Math.min(unten, m.y + (reihe + 1) * kachel - kachel / 2);
+  }
+  function moebeltiefe(m, kachel) {
+    const vorgabe = m.y + m.angabe.hoehe - kachel / 2;
+    if (m.tiefe === void 0 || m.tiefe === vorgabe) return zeichentiefe(m, kachel);
+    return m.tiefe;
+  }
+
+  // src/abenteuer/oberwelt/begehbar.ts
+  function hatKollision(eigenschaften) {
+    const wert = eigenschaften?.find((e) => e.name === "kollision")?.value;
+    return typeof wert === "boolean" ? wert : void 0;
+  }
+  function sperreRechteck(ziel, r, kachel) {
+    for (let y = Math.floor(r.y / kachel); y * kachel < r.y + r.h; y++) {
+      for (let x = Math.floor(r.x / kachel); x * kachel < r.x + r.b; x++) ziel.add(`${x},${y}`);
+    }
+  }
+  function sperreMoebel(ziel, ort, angabe, kachel, raster = kachel) {
+    if (angabe.maske_fein) {
+      for (const r of moebelRechtecke(ort, angabe.maske_fein, kachel))
+        sperreRechteck(ziel, r, raster);
+      return;
+    }
+    if (angabe.maske) {
+      angabe.maske.forEach((zeile, reihe) => {
+        [...zeile].forEach((zeichen, spalte) => {
+          if (zeichen !== "#") return;
+          const x = ort.x + spalte * kachel;
+          sperreRechteck(ziel, { x, y: ort.y + reihe * kachel, b: kachel, h: kachel }, raster);
+        });
+      });
+      return;
+    }
+    const oben = angabe.hoehe > kachel ? kachel : 0;
+    const hoehe = angabe.hoehe - oben - (angabe.frei_unten ?? 0) * kachel;
+    if (hoehe <= 0) return;
+    sperreRechteck(ziel, { x: ort.x, y: ort.y + oben, b: angabe.breite, h: hoehe }, raster);
+  }
+
+  // src/abenteuer/oberwelt/teilbereiche.ts
+  function abziehen(r, weg) {
+    const [x0, y0, x1, y1] = r;
+    const [wx0, wy0, wx1, wy1] = weg;
+    if (wx0 >= x1 || wx1 <= x0 || wy0 >= y1 || wy1 <= y0) return [r];
+    const teile = [];
+    if (y0 < wy0) teile.push([x0, y0, x1, wy0]);
+    if (wy1 < y1) teile.push([x0, wy1, x1, y1]);
+    const oben = Math.max(y0, wy0);
+    const unten = Math.min(y1, wy1);
+    if (x0 < wx0) teile.push([x0, oben, wx0, unten]);
+    if (wx1 < x1) teile.push([wx1, oben, x1, unten]);
+    return teile;
+  }
+  function ausschnitt([x0, y0, x1, y1]) {
+    return { x: x0, y: y0, breite: x1 - x0, hoehe: y1 - y0 };
+  }
+  function geltende(m, kachel) {
+    const bereiche = m.angabe.teilbereiche;
+    if (!bereiche || bereiche.length === 0 || m.form) return [];
+    const vorgabe = m.y + m.angabe.hoehe - kachel / 2;
+    if (m.tiefe !== void 0 && m.tiefe !== vorgabe) return [];
+    return bereiche;
+  }
+  function bildteile(m, kachel) {
+    const tiefe = moebeltiefe(m, kachel);
+    const { breite, hoehe } = m.angabe;
+    const bereiche = geltende(m, kachel);
+    if (bereiche.length === 0) {
+      return [{ ausschnitt: { x: 0, y: 0, breite, hoehe }, tiefe, ganz: true }];
+    }
+    let rest = [[0, 0, breite, hoehe]];
+    const teile = [];
+    for (const b of bereiche) {
+      const [x0, y0, x1, y1] = b.rechteck;
+      const r = [
+        Math.max(0, x0),
+        Math.max(0, y0),
+        Math.min(breite, x1),
+        Math.min(hoehe, y1)
+      ];
+      if (r[2] <= r[0] || r[3] <= r[1]) continue;
+      rest = rest.flatMap((s) => abziehen(s, r));
+      const eigene = b.ebene === "boden" ? BODENTIEFE : typeof b.sortierlinie === "number" ? m.y + b.sortierlinie : tiefe;
+      teile.push({ ausschnitt: ausschnitt(r), tiefe: eigene, ganz: false });
+    }
+    return [...teile, ...rest.map((r) => ({ ausschnitt: ausschnitt(r), tiefe, ganz: false }))];
+  }
+  function bodenbereiche(m) {
+    const bereiche = m.angabe.boden_bereiche;
+    if (!bereiche || m.form) return [];
+    return bereiche.map(([x0, y0, x1, y1]) => ({
+      x: m.x + x0,
+      y: m.y + y0,
+      breite: x1 - x0,
+      hoehe: y1 - y0
+    }));
+  }
+
+  // src/abenteuer/oberwelt/heldtiefe.ts
+  var KOERPER_HALB = 6;
+  var KNAPP = 0.01;
+  var OHNE_SEITENREGEL = /* @__PURE__ */ new Set(["baum"]);
+  function tiefenquellen(m, kachel) {
+    const boden = bodenbereiche(m);
+    const mitBoden = boden.length > 0 ? { boden } : {};
+    return bildteile(m, kachel).map(
+      (t) => t.ganz ? { ...m, tiefe: t.tiefe, ...mitBoden } : { ...m, tiefe: t.tiefe, ausschnitt: t.ausschnitt, ...mitBoden }
+    );
+  }
+  function imAusschnitt(sx, sy, zelle, r) {
+    if (!r) return true;
+    const mx = (sx + 0.5) * zelle;
+    const my = (sy + 0.5) * zelle;
+    return mx >= r.x && mx < r.x + r.breite && my >= r.y && my < r.y + r.hoehe;
+  }
+  function tiefenmoebel(quellen, kachel) {
+    const zelle = kachel / ZELLEN;
+    const ergebnis = [];
+    for (const q of quellen) {
+      if (!(q.kollision ?? q.angabe.kollision) || OHNE_SEITENREGEL.has(q.angabe.art ?? "")) continue;
+      const zellen = /* @__PURE__ */ new Set();
+      sperreMoebel(zellen, q, q.angabe, kachel, zelle);
+      const a = q.ausschnitt;
+      const bild = a ? { x: q.x + a.x, y: q.y + a.y, breite: a.breite, hoehe: a.hoehe } : { x: q.x, y: q.y, breite: q.angabe.breite, hoehe: q.angabe.hoehe };
+      const unterkante = /* @__PURE__ */ new Map();
+      let oberkante = Infinity;
+      for (const k of zellen) {
+        const [sx, sy] = k.split(",").map(Number);
+        oberkante = Math.min(oberkante, sy * zelle);
+        if (!imAusschnitt(sx, sy, zelle, a && bild)) continue;
+        unterkante.set(sx, Math.max(unterkante.get(sx) ?? 0, (sy + 1) * zelle));
+      }
+      if (unterkante.size === 0) continue;
+      const boden = q.boden ? { boden: q.boden } : {};
+      ergebnis.push({ name: q.name, tiefe: q.tiefe, bild, unterkante, oberkante, ...boden });
+    }
+    return ergebnis;
+  }
+  function schneiden(a, b) {
+    return a.x < b.x + b.breite && b.x < a.x + a.breite && a.y < b.y + b.hoehe && b.y < a.y + a.hoehe;
+  }
+  function stehtDahinter(m, x, y, kachel) {
+    const zelle = kachel / ZELLEN;
+    const unten = y + KOERPER_HALB;
+    if (unten <= m.oberkante) return true;
+    for (let s = Math.floor((x - KOERPER_HALB) / zelle); s * zelle < x + KOERPER_HALB; s++) {
+      if ((m.unterkante.get(s) ?? -Infinity) > unten) return true;
+    }
+    return false;
+  }
+  function aufDemBoden(m, x, y) {
+    return (m.boden ?? []).some(
+      (r) => x >= r.x && x < r.x + r.breite && y >= r.y && y < r.y + r.hoehe
+    );
+  }
+  function heldtiefe(x, y, bild, moebel, kachel) {
+    let ueber = -Infinity;
+    let unter = Infinity;
+    for (const m of moebel) {
+      if (aufDemBoden(m, x, y)) {
+        ueber = Math.max(ueber, m.tiefe);
+        continue;
+      }
+      if (m.tiefe < y || !schneiden(bild, m.bild)) continue;
+      if (stehtDahinter(m, x, y, kachel)) unter = Math.min(unter, m.tiefe);
+      else ueber = Math.max(ueber, m.tiefe);
+    }
+    if (ueber === -Infinity) return { tiefe: y, widerspruch: false };
+    if (ueber === unter) return { tiefe: unter - KNAPP, widerspruch: false };
+    if (ueber > unter) return { tiefe: y, widerspruch: true };
+    return { tiefe: Math.min(ueber + KNAPP, (ueber + unter) / 2), widerspruch: false };
+  }
+
+  // src/abenteuer/oberwelt/moebellage.ts
+  function moebellage(name, roh, o) {
+    const form = formAus(o.properties);
+    const eigen = (n) => o.properties?.find((e) => e.name === n)?.value;
+    const tiefe = eigen("tiefe");
+    const kollision = eigen("kollision");
+    const deckkraft = deckkraftAus(o.properties);
+    return {
+      name,
+      x: o.x ?? 0,
+      y: o.y ?? 0,
+      angabe: geformtAusObjekt(roh, o.properties),
+      ...hatForm(form) ? { form } : {},
+      ...typeof tiefe === "number" ? { tiefe } : {},
+      ...typeof kollision === "boolean" ? { kollision } : {},
+      ...deckkraft < 1 ? { deckkraft } : {}
+    };
+  }
+  return __toCommonJS(editortiefe_exports);
+})();

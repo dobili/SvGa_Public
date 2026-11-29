@@ -21,6 +21,7 @@ from dataclasses import dataclass, field
 from pipeline.abenteuer.bauteilgeometrie import abziehen
 from pipeline.abenteuer.kollisionfein import ZP, K, stueckzellen
 from pipeline.abenteuer.objektform import hat_form
+from pipeline.abenteuer.objekttiefe import katalogsicht
 
 Zelle = tuple[int, int]
 Rechteck = tuple[float, float, float, float]  # x0, y0, x1, y1 (Ende ausschließlich)
@@ -87,6 +88,7 @@ def app_tiefe(stueck: dict, katalog: dict) -> float:
     """
     if stueck["tiefe"] != vorgabe(stueck):
         return stueck["tiefe"]
+    katalog = katalogsicht(katalog, stueck.get("objekttiefe") or {})  # Tiefe der Stelle
     if katalog.get("ebene") == "boden":
         return BODENTIEFE
     linie = katalog.get("sortierlinie")
@@ -98,7 +100,7 @@ def app_tiefe(stueck: dict, katalog: dict) -> float:
 
 def _geltende(stueck: dict, katalog: dict) -> list[dict]:
     """Die Teilbereiche, die gelten: ungeformt und ohne eigene Tiefe der Karte (teilbereiche.ts)."""
-    bereiche = katalog.get("teilbereiche") or []
+    bereiche = katalogsicht(katalog, stueck.get("objekttiefe") or {}).get("teilbereiche") or []
     if not bereiche or hat_form(stueck) or stueck["tiefe"] != vorgabe(stueck):
         return []
     return bereiche

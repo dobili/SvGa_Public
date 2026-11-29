@@ -123,6 +123,48 @@
     return KE.dreheMaske(e.maske, spalten, reihen, e.drehung || 0, !!e.spiegeln);
   }
 
+  /** Pixel je Zelle der feinen Maske und Anteil, ab dem eine skalierte Zelle sperrt (mehr als halb). */
+  const ZP = 4;
+  const ZELLANTEIL = 0.5;
+
+  /**
+   * Die Kontur des Katalogs (`maske_fein`) im Maßstab des Objekts (objektmassstab.skalierte_feine_maske,
+   * objektform._skalierte_kontur, 29.11.2026: Parkbank im Park Maple Falls). Jede gesperrte Zelle wird
+   * wie das Bild skaliert, gespiegelt und gedreht; im Zellraster des gesetzten Bildes (angefangene
+   * Kacheln zählen mit) sperrt eine Zelle, die sie zu mehr als der Hälfte deckt. null ohne
+   * Katalogkontur, ohne Maßstab, mit Zuschnitt oder mit eigener Maske des Eintrags.
+   * Beispiel: mf27Parkbank 32 × 32 mit 0,75 → 8 Reihen zu 8 Zeichen, Reihen 4 und 5 gesperrt.
+   */
+  KE.skalierteKontur = function (angabe, e) {
+    const fein = angabe && angabe.maske_fein;
+    if (!Array.isArray(fein) || massstabVon(e) === 1 || KE.zuschnittVon(e)) return null;
+    if (Array.isArray(e.maske) || Array.isArray(e.maske_fein)) return null;
+    const zellen = [];
+    fein.forEach((zeile, y) =>
+      [...zeile].forEach((c, x) => {
+        if (c === "#" && x * ZP < angabe.breite && y * ZP < angabe.hoehe)
+          zellen.push([x * ZP, y * ZP, (x + 1) * ZP, (y + 1) * ZP]);
+      }),
+    );
+    const flaeche = KE.geformteFlaeche(zellen, angabe, e);
+    const [breite, hoehe] = KE.wirksameGroesse(angabe.breite, angabe.hoehe, e);
+    const [spalten, reihen] = raster(breite, hoehe);
+    const grenze = ZELLANTEIL * ZP * ZP + RUNDUNGSSPIEL;
+    const deckung = (links, oben) =>
+      flaeche.reduce(
+        (summe, [x0, y0, x1, y1]) =>
+          summe +
+          Math.max(0, Math.min(x1, links + ZP) - Math.max(x0, links)) *
+            Math.max(0, Math.min(y1, oben + ZP) - Math.max(y0, oben)),
+        0,
+      );
+    return Array.from({ length: (reihen * K) / ZP }, (_, y) =>
+      Array.from({ length: (spalten * K) / ZP }, (_, x) =>
+        deckung(x * ZP, y * ZP) > grenze ? "#" : ".",
+      ).join(""),
+    );
+  };
+
   const geformtOhne = KE.geformt;
   /**
    * objektform.geformt mit Maßstab: Größe wie bisher, die Maske nach der skalierten Standfläche.

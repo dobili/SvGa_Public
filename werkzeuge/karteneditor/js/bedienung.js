@@ -126,6 +126,8 @@
       return;
     }
     if (z.zuschnittModus && (ziehen = KE.zuschnittStart(ereignis, px, py))) return; // zuschnitt.js
+    if ((ziehen = KE.heldStart(px, py))) return; // Heldenprobe ziehen (heldprobe.js, Editor 2.0)
+    if ((ziehen = KE.tiefeStart(ereignis, px, py))) return; // Linie, Teilbereich (tiefenmalen.js)
     if (z.kpinsel) {
       ziehen = KE.pinselStart(ereignis, px, py);
       return;
@@ -154,6 +156,8 @@
     if (ziehen.art === "kollision") return KE.kollisionZiehen(ziehen, px, py);
     if (ziehen.art === "setzen") return KE.setzenZiehen(ziehen, px, py);
     if (ziehen.art === "zuschnitt") return KE.zuschnittZiehen(ziehen, ereignis, px, py);
+    if (ziehen.art === "held") return KE.heldZiehen(ziehen, px, py);
+    if (ziehen.art === "tiefe") return KE.tiefeZiehen(ziehen, px, py);
     if (ziehen.art === "rechteck") {
       KE.rechteck = {
         x0: Math.min(ziehen.x0, px),
@@ -192,6 +196,7 @@
     if (art === "kollision") KE.kollisionEnde(ziehen);
     if (art === "setzen") KE.setzenEnde();
     if (art === "zuschnitt") KE.zuschnittEnde(ziehen);
+    if (art === "tiefe") KE.tiefeEnde(ziehen);
     ziehen = null;
     KE.rechteck = null;
     KE.meldeAenderung();
@@ -271,10 +276,13 @@
     o: () => KE.kollisionspinsel("freigeben"),
     x: () => KE.kollisionspinsel("radierer"),
     "?": () => KE.hilfe(true),
+    j: () => KE.heldprobe(), // Heldenprobe an oder aus (heldprobe.js)
+    t: () => KE.schalte("tiefe"), // Tiefe des gewählten Bildes zeigen (tiefenmalen.js)
     escape: () => {
       KE.hilfe(false);
       KE.schliesseListe();
       const z = KE.zustand;
+      if (KE.tiefeBeenden()) return KE.meldeAenderung("Teilbereich abgewählt");
       if (z.kollisionUid || z.uebergangVorlage || z.kpinsel || z.setzen || z.zuschnittModus) {
         z.kollisionUid = z.uebergangVorlage = z.kpinsel = z.setzen = null;
         z.zuschnittModus = false;

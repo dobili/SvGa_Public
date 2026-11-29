@@ -22,6 +22,7 @@ import {
   zuschnittRaster,
   type Zuschnitt,
 } from "./moebelzuschnitt";
+import { mitObjekttiefe, objekttiefeAus, type Tiefenangabe } from "./objekttiefe";
 
 /** Die Form eines Möbels; ohne Eigenschaften die neutrale Form. */
 export interface Moebelform {
@@ -156,6 +157,8 @@ const REIHENTRENNER = "/";
  * Warum: Der Autor legt im Karteneditor je Stelle fest, welche Kacheln eines Bildes sperren
  * (Wunsch des Autors, 16.11.2026); der Kartenbau schreibt das nur an diese eine Stelle.
  * Beispiel: Sofa 64 × 32 mit maske "#.../...." sperrt nur die Kachel oben links.
+ * Dazu die Tiefe der Stelle (Eigenschaften `sortierlinie`, `teilbereiche`, `bodenebene`,
+ * objekttiefe.ts), die über der des Katalogs liegt.
  */
 export function geformtAusObjekt<T extends Formbare>(
   angabe: T,
@@ -173,7 +176,9 @@ export function geformtAusObjekt<T extends Formbare>(
     typeof maske === "string" ? { ...geformte, maske: maske.split(REIHENTRENNER) } : geformte;
   // Feine Maske (Karteneditor 1.6, feinsperren.ts), schon geformt wie `maske`.
   const fein = feineMaskeAus(eigenschaften);
-  return fein ? { ...mitMaske, maske_fein: fein } : mitMaske;
+  const ergebnis = fein ? { ...mitMaske, maske_fein: fein } : mitMaske;
+  // Tiefe nur an dieser Stelle (Karteneditor 2.0, objekttiefe.ts): Linie, Teilbereiche, Bodenebene.
+  return mitObjekttiefe(ergebnis as T & Tiefenangabe, objekttiefeAus(eigenschaften));
 }
 
 /** Stufen der Deckkraft in Prozent (Karteneditor 1.5, pipeline/abenteuer/objektform.py). */

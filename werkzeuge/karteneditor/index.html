@@ -11,6 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Karteneditor</title>
     <link rel="stylesheet" href="editor.css" />
+    <link rel="stylesheet" href="tiefe.css" />
   </head>
   <body>
     <header id="leiste">
@@ -35,6 +36,18 @@
       </button>
       <button data-schalter="vorher" title="Original zeigen (V)">Vorher</button>
       <button data-schalter="pinsel" title="Boden malen (B)">Pinsel</button>
+      <button
+        id="heldknopf"
+        title="Heldenprobe: den Helden auf die Karte stellen und ziehen, um die Zeichentiefe wie im Spiel zu sehen (J)"
+      >
+        Held
+      </button>
+      <button
+        data-schalter="tiefe"
+        title="Zeichentiefe des gewählten Bildes zeigen: Sortierlinie, Teilbereiche, Pixel vor und hinter dem Helden (T)"
+      >
+        Tiefe
+      </button>
       <span id="pinselwahl" hidden>
         <select id="pinselzeichen" title="Was der Pinsel malt"></select>
       </span>
@@ -206,6 +219,14 @@
             <td>Kanten des Bildes ziehen, pixelgenau (Alt: 16-px-Schritte)</td>
           </tr>
           <tr>
+            <td>J</td>
+            <td>Heldenprobe: Held in die Mitte stellen oder wegnehmen; ziehen pixelgenau</td>
+          </tr>
+          <tr>
+            <td>T</td>
+            <td>Tiefe des gewählten Bildes zeigen und bearbeiten (Linie, Teilbereiche)</td>
+          </tr>
+          <tr>
             <td>Esc</td>
             <td>
               Auswahl aufheben, Modus „Kollision“, „Übergang hier“, „Neuer Übergang“, „Zuschneiden“
@@ -239,6 +260,11 @@
     <script src="js/sitzen.js"></script>
     <script src="js/bettvordergrund.js"></script>
     <script src="js/zustandswahl.js"></script>
+    <script src="js/apptiefe.js"></script>
+    <script src="js/tiefe.js"></script>
+    <script src="js/heldprobe.js"></script>
+    <script src="js/tiefenfeld.js"></script>
+    <script src="js/tiefenmalen.js"></script>
     <script src="js/panel.js"></script>
     <script src="js/export.js"></script>
     <script src="js/einlesen.js"></script>

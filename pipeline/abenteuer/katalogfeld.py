@@ -8,6 +8,7 @@ Ausgabe wie Prettier (Breite 100): eine Liste in einer Zeile, wenn sie passt, so
 """
 
 import json
+from functools import lru_cache
 
 BREITE = 100
 MOEBEL, FELD, WERT = " " * 4, " " * 6, " " * 8
@@ -85,3 +86,24 @@ def setze(text: str, name: str, feld: str, wert: object | None) -> str:
         if naechste <= letzte and zeilen[naechste].startswith(FELD):
             zeilen[i] = _komma(zeilen[i], True)
     return "\n".join(zeilen)
+
+
+# Tiefe von Hand (Karteneditor 2.0, Wunsch des Autors, 29.11.2026): Mit diesem Feld (Grund als Text)
+# schreiben die Ableitungen (bauteilausgabe.schreibe, konturkollision.schreibe_katalog) Linie,
+# Ebene und Teilbereiche des Eintrags nicht mehr; der Autor hat sie im Editor eingestellt.
+HANDTIEFE = "tiefe_von_hand"
+HANDTIEFE_FELDER = ("sortierlinie", "ebene", "teilbereiche")
+
+
+@lru_cache(maxsize=8)
+def _eintraege(text: str) -> dict:
+    return json.loads(text)["moebel"]
+
+
+def handtiefe(text: str, name: str, feld: str) -> bool:
+    """Ob ``feld`` von ``name`` im Katalogtext von Hand gesetzt ist und keine Ableitung es ändern darf.
+
+    Beispiel: Musikhaus mit ``"tiefe_von_hand": "Karteneditor …"`` → True für „sortierlinie“, False
+    für „maske_fein“ (die Sperre bleibt Sache der Ableitung).
+    """
+    return feld in HANDTIEFE_FELDER and HANDTIEFE in _eintraege(text).get(name, {})

@@ -21,11 +21,21 @@
   /** Ob ein Eintrag gedreht, gespiegelt oder skaliert ist. */
   KE.hatForm = (e) => (e.drehung || 0) % 360 !== 0 || !!e.spiegeln || Number(e.massstab ?? 1) !== 1;
 
+  /**
+   * Runden wie Python (`round`, halbe Werte zur geraden Zahl). Warum: Lage und Größe skalierter
+   * Bilder kommen im Spiel aus dem Kartenbau; mit Math.round lag eine Spielfigur auf einem Tisch mit
+   * Maßstab 0,75 einen Pixel zu hoch (Gleichheitstest editortiefe.karten.test.ts, 29.11.2026).
+   */
+  KE.rundePy = function (wert) {
+    const r = Math.round(wert);
+    return Math.abs(wert % 1) === 0.5 && r % 2 !== 0 ? r - 1 : r;
+  };
+
   /** Größe des gezeichneten Rechtecks nach Maßstab und Drehung (objektform.wirksame_groesse). */
   KE.wirksameGroesse = function (breite, hoehe, e) {
     const s = Number(e.massstab ?? 1);
-    const b = Math.max(1, Math.round(breite * s));
-    const h = Math.max(1, Math.round(hoehe * s));
+    const b = Math.max(1, KE.rundePy(breite * s));
+    const h = Math.max(1, KE.rundePy(hoehe * s));
     return (e.drehung || 0) % 180 === 90 ? [h, b] : [b, h];
   };
 
@@ -126,7 +136,10 @@
         const feld = e.feld || [0, 0];
         x = feld[0] * K + dx;
         y = feld[1] * K + dy;
-        const flach = !angabe.kollision && !e.an_wand && !e.vorn;
+        // Bodenebene (Katalog `ebene: "boden"` oder `bodenebene` der Stelle, tiefe.js) liegt flach
+        // unter allen Figuren wie im Kartenbau, auch wenn Holme sperren.
+        const boden = !angabe.kollision || (KE.istBodenebene ? KE.istBodenebene(e) : false);
+        const flach = boden && !e.an_wand && !e.vorn;
         tiefe = e.an_wand ? 0 : flach ? 1 : y + angabe.hoehe - K / 2;
         kollision = KE.kollisionAn(roh, e) && !e.an_wand && !e.vorn;
       }

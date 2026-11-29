@@ -151,3 +151,34 @@ def auf_fusszeile(bild, faktor: float, image):
     # Unterkante auf FUSSZEILE, wie die Standbilder aus figurbild (die Füße stehen auf der Kachel).
     rahmen.paste(klein, ((bild.width - klein.width) // 2, FUSSZEILE + 1 - klein.height))
     return rahmen
+
+
+# Heldenprobe (Editor 2.0, Wunsch des Autors, 29.11.2026): der Held in Originalgröße, damit der
+# Editor ihn genau wie die App zeichnet (Rahmen 32 × 32, Maßstab 2/3 mal Höhenfaktor, innen 4/3).
+HELDEN = ("held-0", "heldin-0")
+HELD_RICHTUNGEN = {"unten": "south", "oben": "north", "links": "west", "rechts": "east"}
+FIGURHOEHEN = Path(__file__).resolve().parents[2] / "app/src/abenteuer/oberwelt/figurhoehen.json"
+
+
+def heldbilder(privat: Path) -> dict[str, dict]:
+    """Je Heldenfigur die vier Standbilder (PixelLab-Rotationen, unskaliert) und ihr Höhenfaktor.
+
+    Beispiel: {"held-0": {"faktor": 0.887, "bilder": {"unten": "data:image/png;base64,…", …}}}.
+    Figuren ohne alle vier Bilder fehlen; ohne Eintrag zeichnet der Editor einen Platzhalter.
+    """
+    import json
+
+    faktoren = json.loads(FIGURHOEHEN.read_text(encoding="utf-8")).get("faktoren", {})
+    ergebnis = {}
+    for name in HELDEN:
+        ordner = privat / "spiel" / "figuren-neu" / name / "rotations"
+        pfade = {r: ordner / f"{d}.png" for r, d in HELD_RICHTUNGEN.items()}
+        if all(p.is_file() for p in pfade.values()):
+            bilder = {r: als_datei_url(p) for r, p in pfade.items()}
+            ergebnis[name] = {"faktor": faktoren.get(name, 1), "bilder": bilder}
+    return ergebnis
+
+
+def als_datei_url(pfad: Path) -> str:
+    """Eine PNG-Datei unverändert als data-URL."""
+    return "data:image/png;base64," + base64.b64encode(pfad.read_bytes()).decode("ascii")

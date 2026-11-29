@@ -13,6 +13,7 @@ from pipeline.abenteuer.kollisionspinsel import eigenschaften as pinseleigenscha
 from pipeline.abenteuer.kollisionspinsel import pinselfelder
 from pipeline.abenteuer.objektform import formeigenschaften
 from pipeline.abenteuer.objektkollision import maskeneigenschaft
+from pipeline.abenteuer.objekttiefe import eigenschaften as tiefeneigenschaften
 
 K = 16
 WAND, WASSER, LEER = "#", "~", " "
@@ -144,10 +145,14 @@ def tiled(szene: dict, zeilen: list[str], gesetzt: list[dict], vorlage: dict) ->
         eig = [{"name": k, "type": "string", "value": v} for k, v in b.get("eigenschaften", {}).items()]
         objekt(b["name"], b["typ"], b["feld"][0] * K, b["feld"][1] * K, eig=eig)
     for s in gesetzt:
-        eig = [
-            {"name": "tiefe", "type": "int", "value": s["tiefe"]},
-            {"name": "kollision", "type": "bool", "value": s["kollision"]},
-        ] + formeigenschaften(s)
+        eig = (
+            [
+                {"name": "tiefe", "type": "int", "value": s["tiefe"]},
+                {"name": "kollision", "type": "bool", "value": s["kollision"]},
+            ]
+            + formeigenschaften(s)
+            + tiefeneigenschaften(s)
+        )  # Tiefe der Stelle (objekttiefe.py)
         if "objektmaske" in s:
             # Eigene Maske der Szene (objektkollision.py), schon geformt; nur dann, damit alte Karten
             # gleich bleiben. Die App liest sie in oberwelt/moebelform.ts (geformtAusObjekt).

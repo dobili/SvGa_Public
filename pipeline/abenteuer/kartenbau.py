@@ -48,6 +48,8 @@ from pipeline.abenteuer.maske import maskenfelder
 from pipeline.abenteuer.moebelliste import lade_moebel
 from pipeline.abenteuer.objektform import deckkraftangabe, formangaben, geformt, hat_form
 from pipeline.abenteuer.objektkollision import kollision_an, kollisionsbefunde
+from pipeline.abenteuer.objekttiefe import befunde as tiefenbefunde
+from pipeline.abenteuer.objekttiefe import katalogsicht, tiefenfelder
 from pipeline.abenteuer.saum import saumbefunde
 from pipeline.abenteuer.stadtgroesse import ortseintrag, pruefe_gebaeude, zaehlt_als_stadtkarte
 from pipeline.abenteuer.varianten import vergleiche_mit_a
@@ -86,6 +88,8 @@ def platziere(szene: dict, moebel: dict) -> tuple[list[dict], list[str]]:
     gesetzt: list[dict] = []
     for nummer, eintrag in enumerate(szene.get("objekte", [])):
         angabe = geformt(moebel.get(eintrag["moebel"]), eintrag)  # Drehung, Maßstab (objektform.py)
+        befunde += tiefenbefunde(eintrag, moebel.get(eintrag["moebel"]))  # Tiefe der Stelle
+        angabe = katalogsicht(angabe, eintrag)  # Linie, Teilbereiche, Bodenebene (objekttiefe.py)
         if not angabe:
             befunde.append(f"Möbel {eintrag['moebel']} fehlt in inhalte/abenteuer/moebel/")
             continue
@@ -142,6 +146,7 @@ def platziere(szene: dict, moebel: dict) -> tuple[list[dict], list[str]]:
             **({"maske_fein": angabe["maske_fein"]} if "maske_fein" in angabe else {}),
             **({"objektmaske_fein": angabe["maske_fein"]} if am_objekt(angabe, eintrag) else {}),
             "id": eintrag.get("id", f"{eintrag['moebel']}@{nummer}"),
+            **({"objekttiefe": tiefenfelder(eintrag)} if tiefenfelder(eintrag) else {}),
             **_belegung(moebel.get(eintrag["moebel"]), angabe, eintrag),
         }
         # Bedingte Möbel (wenn, Sprache von bedingung.py): Was auf einem bedingten Möbel steht,

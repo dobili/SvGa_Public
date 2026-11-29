@@ -333,7 +333,7 @@ def als_json(konturen: dict[str, Kontur]) -> dict:
 def schreibe_katalog(konturen: dict[str, Kontur], ordner: Path = ORDNER) -> int:
     """Schreibt `sortierlinie` und `ebene` der Vorschläge in die Katalogdateien (nur diese Felder,
     ``katalogfeld.setze``). Ausgabe: Zahl geänderter Felder."""
-    from pipeline.abenteuer.katalogfeld import setze
+    from pipeline.abenteuer.katalogfeld import handtiefe, setze
     from pipeline.abenteuer.moebelliste import moebeldateien
 
     geaendert = 0
@@ -349,7 +349,7 @@ def schreibe_katalog(konturen: dict[str, Kontur], ordner: Path = ORDNER) -> int:
             if k.neue_sperre:
                 felder += [("maske_fein", feine_maske(k.sperre, k.breite, k.hoehe)), (FELD_HAND, k.grund)]
             for feld_name, wert in felder:
-                if wert is not None:
+                if wert is not None and not handtiefe(text, name, feld_name):  # Editor 2.0
                     neu = setze(neu, name, feld_name, wert)
                     geaendert += 1
         if neu != text:

@@ -12,7 +12,9 @@
  *   "zuordnung": [Index im Vorher oder null je Objekt im Nachher], "markierungen": { "ausloeser":
  *   [dasselbe je Auslöser], "figuren", "belebung" } (seit 1.1), "objektnotizen": [{ "index",
  *   "moebel", "notiz" }] } ], "uebergaenge": { "vorher": { Ort: [Übergänge] }, "nachher": { … } }
- *   (seit 1.4, nur geänderte Orte; Übergang: { name, karte?, art, ziel }, Rücklauf schreibt orte.json) }
+ *   (seit 1.4, nur geänderte Orte; Übergang: { name, karte?, art, ziel }, Rücklauf schreibt orte.json),
+ *   "katalog": { Möbel: { "vorher": {…}, "nachher": { sortierlinie, ebene, teilbereiche } } } (seit
+ *   2.0, Tiefe je Katalogeintrag, null heißt ohne; Rücklauf: pipeline/abenteuer/editortiefe.py) }
  */
 "use strict";
 
@@ -66,6 +68,7 @@
     });
     const orte = KE.geaenderteOrte();
     const je = (quelle) => Object.fromEntries(orte.map((o) => [o, quelle[o] || []]));
+    const katalog = KE.katalogaenderungen();
     return {
       format: KE.FORMAT,
       fassung: 1,
@@ -76,13 +79,14 @@
       ...(orte.length
         ? { uebergaenge: { vorher: je(z.uebergaengeOriginal), nachher: je(z.uebergaenge) } }
         : {}),
+      ...(Object.keys(katalog).length ? { katalog } : {}),
     };
   };
 
   /** Lädt die Änderungen als Datei herunter (karteneditor-aenderungen-JJJJ-MM-TT-HHMM.json). */
   KE.herunterladen = function () {
     const daten = KE.aenderungen();
-    if (!daten.szenen.length && !daten.uebergaenge)
+    if (!daten.szenen.length && !daten.uebergaenge && !daten.katalog)
       return KE.status("Noch keine Änderungen zum Herunterladen.");
     const jetzt = new Date();
     const zwei = (n) => String(n).padStart(2, "0");
@@ -98,7 +102,11 @@
     link.remove();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     KE.status(
-      `${name} mit ${daten.szenen.length} Karte(n) heruntergeladen. Bitte in editor/rueck/ hochladen.`,
+      `${name} mit ${daten.szenen.length} Karte(n)` +
+        (daten.katalog
+          ? ` und ${Object.keys(daten.katalog).length} Katalogeintrag/-einträgen`
+          : "") +
+        " heruntergeladen. Bitte in editor/rueck/ hochladen.",
     );
   };
 })(window.KE);

@@ -11,6 +11,7 @@ und Statisten neu oder gelöscht sind (mit Warnung, wenn ein Ink-Knoten oder ein
 Vorschauen nach ``buch/arbeit/editor/`` (nur lokal) und baut die betroffenen Karten neu.
 
 Aufruf: ``python -m pipeline.abenteuer.editorrueck DATEI.json [--privat PRIVAT]``
+Tiefe (Editor 2.0): Katalogtiefe nach ``moebel/<ort>.json`` (``editortiefe.py``, ``--moebel``).
 Übergänge (Editor ab 1.4): neue, geänderte und gelöschte Definitionen nach ``orte.json``
 (``editoruebergaenge.py``); Warnung, wenn ein gelöschter Auslöser noch Ziel eines Übergangs ist.
 Optionen: ``--szenen ORDNER`` (anderes Ziel, dann ohne Kartenbau, für Tests), ``--orte DATEI``
@@ -25,11 +26,13 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 from pipeline.abenteuer.editordreiweg import szene as dreiwege_szene
 from pipeline.abenteuer.editorfiguren import figurwarnungen
+from pipeline.abenteuer.editortiefe import OBJEKTFELDER, tiefenzeilen
+from pipeline.abenteuer.editortiefe import ruecklauf as tiefenruecklauf
 from pipeline.abenteuer.editoruebergaenge import ruecklauf as uebergangsruecklauf
+from pipeline.abenteuer.editorvorschau import geaenderte_objekte, vorschau
 from pipeline.abenteuer.editorzuschnitt import deckkraftzeilen, zuschnittvorschlaege, zuschnittzeilen
 from pipeline.abenteuer.feinbericht import feinzeilen
 from pipeline.abenteuer.figurzustand import bereinige as bereinige_zustand
@@ -37,12 +40,10 @@ from pipeline.abenteuer.figurzustand import zustandstext
 from pipeline.abenteuer.kartenbau import HAUPT, INHALTE
 from pipeline.abenteuer.kartentiled import figurversatz
 from pipeline.abenteuer.kollisionspinsel import pinselzeilen
+from pipeline.abenteuer.moebelliste import ORDNER as MOEBELORDNER
 from pipeline.abenteuer.moebelliste import lade_moebel
 from pipeline.abenteuer.objektkollision import FELDER as KOLLISION
 from pipeline.abenteuer.objektkollision import kollisionszeile
-
-if TYPE_CHECKING:  # Pillow nur für die Vorschau
-    from PIL.Image import Image as Bild
 
 FORMAT = "karteneditor-aenderungen"
 FASSUNG = 1
@@ -137,13 +138,13 @@ def objektzeilen(vorher: dict, nachher: dict, moebel: dict | None = None) -> lis
         zeilen.append(f"Ebene: {name} {ort(nachher)} {vorher.get('ebene', 0)} → {nachher.get('ebene', 0)}")
     angabe = (moebel or {}).get(name)
     zeilen += zuschnittzeilen(vorher, nachher, angabe, ort(nachher))  # Editor 1.5, editorzuschnitt.py
-    zeilen += deckkraftzeilen(vorher, nachher, ort(nachher))
+    zeilen += deckkraftzeilen(vorher, nachher, ort(nachher)) + tiefenzeilen(vorher, nachher, ort(nachher))
     if zeile := kollisionszeile(vorher, nachher, angabe, ort(nachher)):
         zeilen.append(zeile)
     rest = sorted(
         k
         for k in set(vorher) | set(nachher)
-        if k not in (*LAGE, *FORM, *KOLLISION) and vorher.get(k) != nachher.get(k)
+        if k not in (*LAGE, *FORM, *KOLLISION, *OBJEKTFELDER) and vorher.get(k) != nachher.get(k)
     )
     if rest:
         zeilen.append(f"geändert: {name} {ort(nachher)}: {', '.join(rest)}")
@@ -279,46 +280,13 @@ def schreibe(
     return geschrieben, konflikte
 
 
-def vorschau(szene: dict, privat: Path, markiert: set[int]) -> "Bild":
-    """Vorschau wie kartenbild.py, aber mit der Form der Objekte (Drehung, Maßstab, Spiegeln);
-    geänderte Objekte rot umrandet. Braucht Pillow und das private Repository."""
-    from PIL import Image, ImageDraw
-
-    from pipeline.abenteuer.kartenbau import platziere
-    from pipeline.abenteuer.kartenbild import moebelbild, zeichne
-    from pipeline.abenteuer.moebelliste import lade_moebel
-    from pipeline.abenteuer.objektform import formbild, mit_deckkraft
-
-    grund = zeichne(szene, privat)[0].copy()
-    moebel = lade_moebel()
-    gesetzt, _ = platziere(szene, moebel)
-    for s in sorted(gesetzt, key=lambda s: s["tiefe"]):
-        bild = mit_deckkraft(formbild(moebelbild(privat, moebel[s["name"]]), s), s)
-        grund.alpha_composite(bild, (max(0, s["x"]), max(0, s["y"])))
-    zeichner = ImageDraw.Draw(grund)
-    # Kennung wie im Kartenbau (id oder „möbel@index“) → Index des Objekts in der Szene.
-    nummern = {o.get("id", f"{o['moebel']}@{j}"): j for j, o in enumerate(szene.get("objekte", []))}
-    for s in gesetzt:
-        if nummern.get(s["id"]) in markiert:
-            zeichner.rectangle(
-                (s["x"], s["y"], s["x"] + s["breite"] - 1, s["y"] + s["hoehe"] - 1), outline="red"
-            )
-    return grund.resize((grund.width * 2, grund.height * 2), Image.NEAREST)
-
-
-def geaenderte_objekte(eintrag: dict) -> set[int]:
-    """Indizes der Objekte im Nachher, die neu sind oder sich geändert haben."""
-    alt, neu = eintrag["vorher"].get("objekte", []), eintrag["nachher"].get("objekte", [])
-    zuordnung = eintrag.get("zuordnung") or [None] * len(neu)
-    return {j for j, i in enumerate(zuordnung) if i is None or alt[i] != neu[j]}
-
-
 def main(argumente: list[str] | None = None) -> int:
     """Befehlszeile; Aufruf und Zweck im Dateikopf."""
     teiler = argparse.ArgumentParser(description="Änderungen des Karteneditors zurückschreiben")
     teiler.add_argument("datei", type=Path)
     teiler.add_argument("--szenen", type=Path, default=INHALTE / "szenen")
     teiler.add_argument("--orte", type=Path, default=INHALTE / "orte.json", help="Ziel der Übergänge")
+    teiler.add_argument("--moebel", type=Path, default=MOEBELORDNER, help="Katalog (Tiefe, Editor 2.0)")
     teiler.add_argument("--bericht", type=Path, default=BERICHTSORDNER)
     teiler.add_argument("--privat", type=Path, help="privates Repository (für Vorschauen)")
     teiler.add_argument("--ohne-bau", action="store_true")
@@ -368,6 +336,12 @@ def main(argumente: list[str] | None = None) -> int:
             text.append("- Kartenbau: " + ("in Ordnung" if not befunde else f"{len(befunde)} Befunde"))
             text += [f"  - {b}" for b in befunde]
     # Übergänge (Editor 1.4): neue, geänderte, gelöschte Definitionen in orte.json (editoruebergaenge.py).
+    tiefe, tiefe_konflikte = tiefenruecklauf(daten, a.moebel)  # Katalogtiefe (Editor 2.0)
+    text += (
+        (["", "## Tiefe im Katalog", ""] + [f"- {z}" for z in tiefe + tiefe_konflikte])
+        if tiefe or tiefe_konflikte
+        else []
+    )
     zeilen, orte_konflikte, verweise = uebergangsruecklauf(daten, a.orte)
     if zeilen or orte_konflikte:
         text += ["", f"## Übergänge ({a.orte.name})", ""] + [f"- {z}" for z in zeilen]
@@ -388,7 +362,7 @@ def main(argumente: list[str] | None = None) -> int:
     (ordner / "bericht.md").write_text("\n".join(text) + "\n", encoding="utf-8")
     print("\n".join(text))
     print(f"\nBericht: {ordner / 'bericht.md'}")
-    return 1 if konflikte or orte_konflikte else 0
+    return 1 if konflikte or orte_konflikte or tiefe_konflikte else 0
 
 
 if __name__ == "__main__":

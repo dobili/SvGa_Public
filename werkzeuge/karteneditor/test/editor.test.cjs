@@ -7,7 +7,7 @@
  * Duplizieren als Gruppe, Löschen, Ebene, Bibliothek, Auswahlliste, Rückgängig, Übertragen auf die
  * Fassung, Neuladen; Figuren und Varianten in figuren.cjs, Kollisionspinsel in pinsel.cjs, Laden in laden.cjs,
  * Übergänge in uebergaenge.cjs, feine Kollision in fein.cjs, Blickrichtung in blick.cjs, feiner Figurversatz in figurversatz.cjs, Zustand in zustandswahl.cjs, Kollision
- * skalierter Objekte in massstab.cjs) und
+ * skalierter Objekte in massstab.cjs, Heldenprobe und Zeichentiefe in heldprobe.cjs) und
  * schickt die heruntergeladene Datei durch den Rücklauf.
  *
  * Aufruf (Hauptordner): node werkzeuge/karteneditor/test/editor.test.cjs
@@ -47,6 +47,7 @@ const zustandswahl = require("./zustandswahl.cjs");
 const blick = require("./blick.cjs");
 const figurversatz = require("./figurversatz.cjs");
 const massstab = require("./massstab.cjs");
+const heldprobe = require("./heldprobe.cjs");
 
 const K = 16;
 let fehler = 0;
@@ -278,7 +279,7 @@ async function schalter(seite) {
   await seite.keyboard.press("Escape");
 }
 
-async function ruecklauf(seite, arbeit) {
+async function ruecklauf(seite, arbeit, kennung) {
   const [laden] = await Promise.all([
     seite.waitForEvent("download"),
     seite.click("#herunterladen"),
@@ -299,6 +300,7 @@ async function ruecklauf(seite, arbeit) {
       ...["-m", "pipeline.abenteuer.editorrueck", datei, "--szenen", szenen],
       ...["--bericht", bericht, "--ohne-bau"],
       ...uebergaenge.ruecklaufArgumente(arbeit), // orte.json nur als Kopie im Testordner
+      ...["--moebel", heldprobe.katalogkopie(arbeit)], // Katalogtiefe nur in die Kopie (Editor 2.0)
     ],
     { cwd: HAUPT, encoding: "utf8" },
   );
@@ -320,6 +322,7 @@ async function ruecklauf(seite, arbeit) {
   zuschnitt.ruecklauf(ausgabe, daten, pruefe); // Zuschnitt (Editor 1.5)
   fein.ruecklauf(ausgabe, pruefe, path.join(szenen, KARTE)); // Kollision fein (Editor 1.6)
   blick.ruecklauf(ausgabe, path.join(szenen, KARTE), pruefe); // Blickrichtung (Editor 1.7)
+  heldprobe.ruecklauf(ausgabe, path.join(arbeit, "moebel"), kennung, pruefe); // Tiefe (Editor 2.0)
 
   kollision.dachbodenRuecklauf(path.join(szenen, DACHBODEN), pruefe); // Treppenabgang
   console.log(ausgabe.split("\n").slice(0, 60).join("\n"));
@@ -366,6 +369,8 @@ async function ruecklauf(seite, arbeit) {
   await versatz.versatz(seite, pruefe);
   await uebergaenge.uebergaenge(seite, pruefe); // Editor 1.4: neuer Übergang, Ankunft, Zum Ziel
   await zuschnitt.zuschnitt(seite, pruefe); // Zuschnitt (Editor 1.5)
+  await heldprobe.heldprobe(seite, pruefe); // Heldenprobe (Editor 2.0)
+  const tiefenmoebel = await heldprobe.tiefe(seite, pruefe); // Zeichentiefe (Editor 2.0)
   await laden.laden(seite, arbeit, pruefe);
   await seite.reload();
   await seite.waitForFunction(() => KE.zustand.datei);
@@ -373,7 +378,7 @@ async function ruecklauf(seite, arbeit) {
     await seite.evaluate((k) => KE.istGeaendert(k), KARTE),
     "Zwischenstand übersteht das Neuladen",
   );
-  await ruecklauf(seite, arbeit);
+  await ruecklauf(seite, arbeit, tiefenmoebel);
   await browser.close();
   console.log(fehler ? `${fehler} Fehler` : "Alle Prüfungen bestanden");
   process.exit(fehler ? 1 : 0);

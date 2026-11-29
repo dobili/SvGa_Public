@@ -49,6 +49,7 @@
     klick("zoomrein", () => KE.zoome(1.25));
     klick("zoomraus", () => KE.zoome(0.8));
     klick("einpassen", () => KE.einpassen());
+    klick("heldknopf", () => KE.heldprobe()); // Heldenprobe (heldprobe.js, Editor 2.0)
     klick("herunterladen", () => KE.herunterladen());
     klick("laden", () => document.getElementById("ladedatei").click());
     document.getElementById("ladedatei").addEventListener("change", (e) => {

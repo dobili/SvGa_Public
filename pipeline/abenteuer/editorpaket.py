@@ -34,7 +34,7 @@ EDITOR = HAUPT / "werkzeuge" / "karteneditor"
 PAKETFORMAT = 1
 VARIANTEN = "varianten"  # Unterordner der Varianten B und C (szenen/varianten/README.md)
 # Was aus werkzeuge/karteneditor/ ins Paket kommt (der Test bleibt draußen).
-EDITORDATEIEN = ("index.html", "editor.css", "js")
+EDITORDATEIEN = ("index.html", "editor.css", "tiefe.css", "js")
 
 
 def data_url(pfad: Path) -> str:
@@ -133,6 +133,11 @@ def kartenverzeichnis(orte: list[dict], szenen: list[tuple[str, dict]], texte: d
     return ergebnis
 
 
+def innenkarte(orte: list[dict], szene: dict) -> bool:
+    """Ob die Karte der Szene ein Innenraum ist (orte.json ``innen``; App: useWeltladen.ts)."""
+    return any(k.get("innen") for o in orte for k in o["karten"] if k["kennung"] == szene["karte"])
+
+
 def kachelbild(privat: Path, bogen: str, feld: list[int]) -> str:
     """Eine Kachel aus einem Bogen als data-URL (braucht Pillow)."""
     return ausschnittbild(privat / bogen, [feld[0] * K, feld[1] * K, (feld[0] + 1) * K, (feld[1] + 1) * K])
@@ -209,7 +214,7 @@ def baue_daten(privat: Path, szenenordner: Path, moebelordner: Path, nur: list[s
     paare = geschwister(orte, szenen)
     moebel, bilder, befunde = bibliothek(privat, moebelordner)
     # Standbilder der Personen (Editor 1.7, Blickrichtung R008); braucht Pillow wie die Kacheln.
-    from pipeline.abenteuer.editorpersonen import boegen_der_szene, sitzbilder, standbilder
+    from pipeline.abenteuer.editorpersonen import boegen_der_szene, heldbilder, sitzbilder, standbilder
     from pipeline.abenteuer.editorzustaende import personenzustaende, tierarten_der_szene, tierzustaende
 
     liste = []
@@ -232,6 +237,8 @@ def baue_daten(privat: Path, szenenordner: Path, moebelordner: Path, nur: list[s
                 "personen": boegen_der_szene(szene, orte),
                 # Tierart je Tier der Szene (Editor 1.9: Vorschau der Zustände, editorzustaende.py).
                 "tierarten": tierarten_der_szene(szene),
+                # Innenraum (orte.json): der Held der Heldenprobe ist dort 4/3 so groß (Editor 2.0).
+                "innen": innenkarte(orte, szene),
                 "szene": szene,
             }
         )
@@ -253,6 +260,8 @@ def baue_daten(privat: Path, szenenordner: Path, moebelordner: Path, nur: list[s
         "personenzustaende": personenzustaende(privat, {b for e in liste for b in e["personen"].values()}),
         "tierzustaende": tierzustaende(privat, {a for e in liste for a in e["tierarten"].values()}),
         "kacheln": kacheln(privat, lade(INHALTE / "materialien.json")),
+        # Heldenprobe (Editor 2.0): Standbilder des Helden in Originalgröße und Höhenfaktor.
+        "held": heldbilder(privat),
         "umgebung": list(UMGEBUNG),
         "befunde": befunde,
     }

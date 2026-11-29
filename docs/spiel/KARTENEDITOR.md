@@ -305,6 +305,68 @@ etwa eine Figur, die auf dem Stuhl im Schneidersitz sitzen soll, oder Abe mal oh
 - Ohne Vorschaubild (Bogen noch nicht aus PixelLab) stehen nur die Namen auf den Knöpfen; die Wahl
   gilt trotzdem.
 
+## 6c. Heldenprobe und Zeichentiefe
+
+Seit Editor 2.0 (Wunsch des Autors, 29.11.2026): Du siehst, ob der Held an einer Stelle vor oder
+hinter einem Bild liegt, und kannst das ändern.
+
+**Heldenprobe** (Knopf „Held“ oder Taste J)
+
+- Der Held erscheint in der Mitte der Ansicht. Ziehen verschiebt ihn pixelgenau (ohne Einrasten),
+  die Pfeile im Feld „Heldenprobe“ rechts um 1 Pixel. J noch einmal nimmt ihn weg.
+- Er wird genau so gezeichnet wie im Spiel: gleiche Größe (innen etwas größer), gleiche
+  Reihenfolge mit den Bildern. Steht er dahinter, verschwindet er wie im Spiel; der gestrichelte
+  Umriss zeigt trotzdem, wo er steht.
+- Das Kästchen um die Füße ist grün, wenn er dort stehen kann, rot, wenn nicht (Wand, Möbel, Figur).
+- Rechts stehen seine Tiefe, die Bilder, die ihn verdecken, und die, die unter ihm liegen.
+  Ein Klick auf einen Namen wählt das Bild.
+- Blick (unten, links, rechts, oben) und Held oder Heldin lassen sich wählen.
+
+**So rechnet das Spiel die Tiefe**
+
+- Jedes Bild hat eine **Sortierlinie**: eine Zeile im Bild. Steht der Fuß des Helden _unter_ der
+  Linie, ist er vor dem Bild; steht er _darüber_, ist er dahinter.
+- **Teilbereiche** sind Rechtecke im Bild mit einer eigenen Linie, etwa eine Veranda: Auf ihr steht
+  der Held vor der Hauswand, aber hinter dem Geländer. Ein Teilbereich kann auch auf der
+  **Bodenebene** liegen (immer unter dem Helden, etwa eine Treppe im Bild).
+- **Bodenebene** für das ganze Bild: Es liegt unter allen Figuren (Treppe, Steg, Fußmatte).
+- Ohne Linie gilt die alte Regel: die Mitte der untersten gesperrten Kachelreihe.
+- Steht der Held neben einem Bild, nicht davor und nicht dahinter, schaut das Spiel nach, ob das
+  Gesperrte des Bildes unter seinen Füßen tiefer reicht als er (Zaunpfahl, Hausecke).
+
+**Tiefe zeigen und ändern** (ein Bild wählen, dann Knopf „Tiefe“ oder Taste T)
+
+- Auf dem Bild: **rot** sperrt (dort steht nie ein Fuß), **gelb** verdeckt den Helden, wenn er
+  dahinter steht, **grün** liegt unter ihm. Türkise Linien sind die Sortierlinien (gestrichelt:
+  aus der alten Regel), orange Rechtecke die Teilbereiche, grün gestrichelt die Stellen, auf denen
+  er über dem ganzen Bild steht (Absatz vor der Tür).
+- Linie verschieben: die türkise Linie nach oben oder unten ziehen, oder rechts die Zahl
+  eintragen (Pixel ab der Oberkante des Bildes). „keine“ nimmt die Linie weg.
+- Teilbereich: „+ Teilbereich“, dann im Bild ein Rechteck aufziehen. Anklicken wählt ihn (gelb);
+  ziehen verschiebt ihn, an einer Ecke ziehen ändert die Größe, seine Linie ziehst du wie die große.
+  Rechts: Zahlen, „Boden“ und ✕ zum Löschen. Esc wählt ihn ab.
+- „Bodenebene“ legt das ganze Bild unter alle Figuren.
+- Jede Änderung ist ein Schritt für Strg+Z.
+
+**Für wen gilt die Änderung?** (oben im Feld „Zeichentiefe“)
+
+- **Nur hier**: nur dieses Bild auf dieser Karte. Gut für Ausnahmen.
+- **Katalog (alle Karten)**: für dieses Bild auf allen Karten. Gut, wenn das Bild selbst falsch
+  eingestellt ist. Die Datei zum Herunterladen nennt solche Änderungen mit.
+- Hat ein Bild „nur hier“ eine eigene Tiefe, steht das rechts; „Eigene Tiefe entfernen“ stellt
+  wieder den Katalog her.
+- Gedrehte, gespiegelte, skalierte oder beschnittene Bilder kennen keine Teilbereiche (gedreht auch
+  keine Linie); Bilder an der Wand, auf einem Tisch oder mit Ebene („nach vorn/hinten“) haben eine
+  feste Tiefe. Das Feld sagt es dann.
+
+**Warum nicht Pixel für Pixel „vor“ oder „hinter“?** Ob ein Pixel den Helden verdeckt, hängt davon
+ab, wo der Held steht: Dasselbe Dachpixel verdeckt ihn, wenn er hinter dem Haus steht, aber nicht,
+wenn er davor steht. Eine feste Maske „vor/hinter“ je Pixel kann das nicht ausdrücken. Was je Pixel
+gilt, ist die Linie seines Bereichs; die Farben zeigen sie dir pixelgenau. Die feinste Stufe zum
+Ändern sind deshalb Teilbereiche, auf das Pixel genau aufgezogen: Jeder Teil bekommt im Spiel
+ein eigenes beschnittenes Bild mit eigener Tiefe. Eine Linie je Zelle (4 Pixel) hieße bei einem Haus
+Hunderte Bildteile und viele Widersprüche neben dem Helden; das lohnt sich nicht.
+
 ## 7. Tastenkürzel
 
 Taste ? zeigt alle Kürzel.
@@ -325,6 +387,8 @@ Taste ? zeigt alle Kürzel.
 | U, L, V, B          | Umgebung, Sperren, Vorher, Pinsel                                                   |
 | S, O, X             | Kollisionspinsel: sperren, freigeben, Radierer                                      |
 | F                   | ganze Karte zeigen; im Kollisionspinsel und bei „Kollision bearbeiten“: Fein an/aus |
+| J                   | Heldenprobe an oder aus                                                             |
+| T                   | Zeichentiefe des gewählten Bildes zeigen und ändern                                 |
 | Esc                 | Auswahl aufheben, Modus beenden                                                     |
 
 ## 8. Speichern und zurückschicken
@@ -487,6 +551,41 @@ Taste ? zeigt alle Kürzel.
     pipeline/abenteuer/editorpersonen.py mit `belebungsvorschau.figurbild` (PixelLab mit 2/3).
   - Rücklauf: Figuren und Belebung kommen ganz aus „nachher“, `blick` bleibt erhalten; Bericht
     „Blick (figuren): hector Vorgabe → links“. Prüfung danach: `python -m pipeline.abenteuer.blickrichtung`.
+- Editor 2.0 (29.11.2026), Heldenprobe und Zeichentiefe (js/apptiefe.js, tiefe.js, heldprobe.js,
+  tiefenfeld.js, tiefenmalen.js, tiefe.css):
+  - Gleichheit mit dem Spiel: Die Regel ist nicht nachgebaut, sondern der Code der App.
+    `app/src/abenteuer/oberwelt/editortiefe.ts` (zeichentiefe, teilbereiche, heldtiefe, moebelform,
+    moebellage, objekttiefe) wird mit `node skripte/editortiefe.mjs` (im Ordner app/) zu
+    `werkzeuge/karteneditor/js/apptiefe.js` (global `KE_APP`) gebündelt und liegt im Repository.
+    `editortiefe.test.ts` baut das Bündel neu und vergleicht: Ändert jemand die Regel, schlägt der
+    Test fehl, bis das Bündel neu erzeugt ist. Selbst baut der Editor nur das Tiled-Objekt je
+    Szeneneintrag wie `kartentiled.py` (js/tiefe.js, `KE.tiledObjekt`: tiefe, kollision, Form,
+    eigene und Pinsel-Masken mit gib_frei und gib_frei_fein, Tiefe der Stelle, deckkraft, wenn);
+    `editortiefe.karten.test.ts` lädt die Editor-Skripte in node:vm und vergleicht diese Objekte für
+    alle 130 Szenen mit `inhalte/abenteuer/karten/` (Lage und jede Eigenschaft). Daraus rechnen
+    Editor und App mit derselben Funktion (`moebellage.ts`, von moebel.ts benutzt) dasselbe.
+    Gefunden und behoben dabei: Editor rundete Maßstäbe mit Math.round statt wie Python (halbe zur
+    geraden Zahl, `KE.rundePy`), Bodenebene des Katalogs lag im Editor nicht flach.
+  - Zeichnen: Bildteile nach der Tiefe der App (`KE.zeichenteile`, Teilbereiche als Ausschnitt),
+    der Held an seiner Tiefe dazwischen (bei Gleichstand darüber, wie in Phaser). Maße wie
+    figurbilder.ts: Rahmen 32, 2/3 × Höhenfaktor (figurhoehen.json) × 4/3 innen, Ursprung über der
+    Fußzeile 30. Paket: `held` (Rotationen von held-0 und heldin-0 unskaliert, Faktor,
+    editorpersonen.heldbilder) und je Szene `innen` (orte.json). Begehbar: 12 × 12 um den Fuß gegen
+    `KE.grundzellen` (Zellen von 4 px) und Figuren, die immer dastehen.
+  - Katalogfelder im Paket (editorkatalog.TIEFENFELDER): sortierlinie, ebene, teilbereiche,
+    boden_bereiche, tiefe_von_hand; `art_katalog`, wenn die Art nur aus dem privaten Katalog kommt
+    (die App kennt sie nicht, `KE.appKatalog` lässt sie weg).
+  - Tiefe einer Stelle: Szenenfelder `sortierlinie`, `teilbereiche`, `bodenebene` (objekttiefe.py,
+    Befunde im Kartenbau), Tiled-Eigenschaften gleichen Namens (Teilbereiche als JSON-Text), App
+    `oberwelt/objekttiefe.ts` über `geformtAusObjekt`, Z-Prüfung `heldtiefe.py` über `katalogsicht`.
+  - Katalogtiefe: Änderungsdatei `katalog: {Möbel: {vorher, nachher}}`; Rücklauf
+    `pipeline/abenteuer/editortiefe.py` (`--moebel ORDNER` für Tests) schreibt nur diese Felder
+    und `tiefe_von_hand`; `bauteilausgabe.schreibe` und `konturkollision.schreibe_katalog`
+    überschreiben dann Linie, Ebene und Teilbereiche nicht mehr (`katalogfeld.handtiefe`).
+    Bericht: „Tiefe hier: …“ je Objekt, Abschnitt „Tiefe im Katalog“, Konflikt, wenn der Katalog
+    inzwischen anders ist. Vorschau des Rücklaufs jetzt in `editorvorschau.py`.
+  - Tests: `pipeline/tests/test_abenteuer_editortiefe.py`, `app/src/abenteuer/oberwelt/
+objekttiefe.test.ts`, `editortiefe*.test.ts`, Oberfläche in `test/heldprobe.cjs`.
 - Test: `node werkzeuge/karteneditor/test/editor.test.cjs` (Playwright, Chromium über file://),
   Kollision und Treppenabgang in `test/kollision.cjs` (an einer Kopie des Dachbodens im Testordner),
   Figuren, Varianten und Bodenkacheln in `test/figuren.cjs`, Kollisionspinsel in `test/pinsel.cjs`,

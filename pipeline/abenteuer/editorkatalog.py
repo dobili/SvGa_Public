@@ -161,6 +161,8 @@ ARTNAMEN = {
     "tribuene": "Tribüne",
 }
 KURZ_HOECHSTENS = 160
+# Felder der Zeichentiefe, die der Editor wie die App liest (KARTENREGELN 10.95, katalogfeld.py).
+TIEFENFELDER = ("sortierlinie", "ebene", "teilbereiche", "boden_bereiche", "tiefe_von_hand")
 
 
 def kategorie(art: str | None) -> tuple[str, str]:
@@ -236,7 +238,10 @@ def bibliothekseintrag(kennung: str, angabe: dict, ortsdatei: str, katalogeintra
         "ende",  # Kopfseite eines Betts ohne Angabe im Namen (bettvordergrund.js, sitzrichtung.ts)
     )
     felder += ("begehbar_grund", "richtung", "maske_fein")  # feine Maske: feinmasken.py (10.88)
+    felder += TIEFENFELDER  # Tiefe wie in der App (Editor 2.0, Heldenprobe, js/tiefe.js)
     eintrag.update({k: angabe[k] for k in felder if k in angabe} | ({"art": art} if art else {}))
+    if art and "art" not in angabe:
+        eintrag["art_katalog"] = True  # nur aus dem privaten Katalog: die App kennt diese Art nicht
     eintrag["flach"] = art in FLACH
     if katalogeintrag and katalogeintrag.get("thema"):
         eintrag["thema"] = katalogeintrag["thema"]

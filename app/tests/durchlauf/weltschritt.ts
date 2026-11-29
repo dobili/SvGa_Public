@@ -8,6 +8,7 @@
  * Abhängigkeiten: planer.ts, laufen.ts, eingabe.ts, lage.ts, welt.ts.
  * Beispiel: weltschritt(lauf, daten, planer) im Zimmer mit Ziel Mama → geht durch „treppeUnten“.
  */
+import { abwesendNachUhr } from "./abwesend";
 import { hastigTippen } from "./eilig";
 import { tippe, type Lauf } from "./eingabe";
 import { geheAn, geheDurch } from "./laufen";
@@ -191,6 +192,11 @@ async function fasseAn(
   if (ergebnis === "keinWeg") {
     lauf.messung.fund("unerreichbar", `${wissen.kennung}.${ding.name}: kein Weg vom Standort`);
   } else if (ergebnis === "ohneAktion" && (ding.figur || ding.regel?.dialog)) {
+    const stand = (await liesSpeicher(lauf.seite)).stand;
+    if (ding.figur && abwesendNachUhr(ding.name, wissen.kennung, stand)) {
+      lauf.messung.log(`  ${ding.name} ist nach dem Tagesablauf gerade woanders (kein Befund)`);
+      return;
+    }
     lauf.messung.fund(
       "ohneAktion",
       `${wissen.kennung}.${ding.name}: steht davor, kein Aktionsknopf`,

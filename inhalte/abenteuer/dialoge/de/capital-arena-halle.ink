@@ -487,12 +487,13 @@ Und den nicht einmal allein. #sprecher:ambrose #stimmung:lacht
 }
 
 === vor_dem_finale ===
+// Victor geht nebenbei zu Graham (Durchlauf 29.11.2026: „Weiter“ war 8 s gesperrt); er spricht erst vier Zeilen später.
 // Roman Kapitel 64: der Gang hinter der Halle, drei Gespräche nacheinander (Hales, Mama, Ambrose).
 {not halbfinaleDanachGesehen: -> halbfinale_danach}
 ~ vorDemFinaleGesehen = true
 Hinter der Halle ist ein langer, kahler Gang mit Neonlicht und einem Getränkeautomaten. #sprecher:erzaehler #musik:aus #geraeusch:gang
 Du sitzt auf dem Boden und wartest, dass deine Hände aufhören zu zittern. #sprecher:erzaehler
-Am anderen Ende stehen Graham Hale und {rivale}. Der Gang trägt jedes Wort. #sprecher:erzaehler #gehe:victor>grahamHale #schwenk:grahamHale
+Am anderen Ende stehen Graham Hale und {rivale}. Der Gang trägt jedes Wort. #sprecher:erzaehler #gehe:victor>grahamHale>nebenbei #schwenk:grahamHale
 Graham hält kein Telefon in der Hand. #sprecher:erzaehler
 Acht Jahre habe ich jede Partie nachgerechnet. Ich bin kein Spieler. #sprecher:grahamHale #stimmung:nachdenklich
 Ich bin Ingenieur. Ich kann messen. #sprecher:grahamHale #stimmung:nachdenklich

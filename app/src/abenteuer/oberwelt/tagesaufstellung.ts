@@ -49,14 +49,16 @@ export function nachUhr<T extends object>(
   stunde: number = stundeJetzt(stand),
 ): T {
   const zuordnung = personenDerFiguren(ort.figuren, ablaeufe);
-  // Regel 1: Ziele laufender Schritte und der erste Schritt jeder noch nicht begonnenen
+  // Regel 1: Ziele laufender und nächster Schritte und der erste Schritt jeder noch nicht begonnenen
   // Hauptquest (sonst träfe man Odile draußen, bevor die Quest in der Turnhalle beginnt, und ihr
   // Vorwurf wäre vorbei; der Schritt wartete dann vergeblich, Lauf der Simulation mit Uhr).
   const kommende = daten.quests
     .filter((q) => q.haupt && !stand.quests.some((s) => s.kennung === q.kennung))
     .flatMap((q) => (q.schritte[0] ? [zielangabe(q.schritte[0], daten, variablen)] : []));
   const ziele = new Set(
-    [...zielangaben(stand, daten), ...kommende].flatMap((z) => (z?.objekt ? [z.objekt] : [])),
+    [...zielangaben(stand, daten), ...kommende, ...naechsteZiele(stand, daten, variablen)].flatMap(
+      (z) => (z?.objekt ? [z.objekt] : []),
+    ),
   );
   const fest = festgehaltene(ort.figuren, zuordnung, ziele, variablen, ablaeufe);
   return nachTagesablauf(karte, {
@@ -68,4 +70,25 @@ export function nachUhr<T extends object>(
     ablaeufe,
     innen: ort.karten.find((k) => k.kennung === kennung)?.innen === true,
   });
+}
+
+/**
+ * Die Ziele des nächsten Schritts jeder laufenden Hauptquest (Regel 1, 29.11.2026): Wer gleich
+ * gebraucht wird, geht nicht vorher nach seinem Tagesablauf fort. Warum: Im Pavillon in Riverton
+ * schlug die Uhr während der Runde bei Ray fünf, Slick ging hinaus; danach war der Clubkampf gegen
+ * ihn dran, aber auf derselben Karte kam er nicht zurück (Spieler-Durchlauf, kein Aktionsknopf).
+ * Beispiel: Parkclub im Schritt „Reihe Ray“ → Gegner des Clubkampfs, Slick.
+ */
+function naechsteZiele(
+  stand: Abenteuerstand,
+  daten: Spieldaten,
+  variablen: Readonly<Record<string, unknown>>,
+): ReturnType<typeof zielangabe>[] {
+  return stand.quests
+    .filter((s) => !s.erledigt)
+    .flatMap((s) => {
+      const quest = daten.quests.find((q) => q.kennung === s.kennung);
+      const naechster = quest?.haupt ? quest.schritte[s.schritt + 1] : undefined;
+      return naechster ? [zielangabe(naechster, daten, variablen)] : [];
+    });
 }

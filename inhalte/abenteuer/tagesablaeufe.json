@@ -3644,7 +3644,8 @@
           "tut": "sitzt"
         }
       ],
-      "questorte": ["riverton.pavillon"]
+      "questorte": ["riverton.pavillon"],
+      "fest_wenn": "nicht clubkampfRivertonBesprochen"
     },
     "sol": {
       "ort": "summitCity",

@@ -100,11 +100,15 @@ function zielobjekte(welt, st, gilt) {
     kennung ? kennung.slice(kennung.indexOf(".") + 1) : null;
   const ziele = new Set();
   const laufend = st.staende.filter((s) => !s.fertig);
-  // Laufende Schritte und der erste Schritt jeder noch nicht begonnenen Hauptquest (wie die App).
+  // Laufende und nächste Schritte (laufende Hauptquests) und der erste Schritt jeder noch nicht
+  // begonnenen Hauptquest (wie die App, oberwelt/tagesaufstellung.ts).
   const kommende = welt.quests
     .filter((q) => q.haupt && !st.staende.some((s) => s.k === q.kennung))
     .map((q) => ({ k: q.kennung, i: 0 }));
-  for (const s of [...laufend, ...kommende]) {
+  const naechste = laufend
+    .filter((s) => welt.quests.some((q) => q.haupt && q.kennung === s.k))
+    .map((s) => ({ k: s.k, i: s.i + 1 }));
+  for (const s of [...laufend, ...naechste, ...kommende]) {
     const schritt = u.quest[s.k]?.schritte[s.i];
     if (!schritt) continue;
     for (const umweg of schritt.umwege || [])

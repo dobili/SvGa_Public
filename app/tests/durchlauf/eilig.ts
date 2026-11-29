@@ -143,6 +143,8 @@ export async function blaettereTagebuch(lauf: Lauf, mitPfeil: boolean): Promise<
   const buch = seite.getByTestId("abenteuer-tagebuch");
   await buch.waitFor({ state: "visible", timeout: 2000 }).catch(() => undefined);
   if (mitPfeil) {
+    // Die Zielpfeile stehen auf der Seite „Aufgaben“ (Buch mit Lesezeichen, 29.11.2026).
+    await tippe(lauf, seite.getByTestId("abenteuer-tagebuch-reiter-aufgaben"), "Lesezeichen");
     await tippe(lauf, buch.locator("[data-testid^='abenteuer-zielpfeil-']"), "Zielpfeil");
   }
   await tippe(lauf, buch.locator(":scope > .knopf-haupt"), "Tagebuch „Schließen“");

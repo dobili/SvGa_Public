@@ -220,6 +220,7 @@ test("Steckbrief je Gegner: Jos Schwäche ohne Lupe in Tagebuch und Deckwahl (N2
   await ladeAbenteuerpaket(page);
   await expect(page.getByTestId("abenteuer-welt")).toBeVisible({ timeout: 30000 });
   await page.getByTestId("abenteuer-tagebuchknopf").click();
+  await page.getByTestId("abenteuer-tagebuch-reiter-gegner").click();
   const akten = page.getByTestId("abenteuer-gegnerakten");
   await expect(akten).toContainText("Jo (vorbereitet)");
   await expect(akten).toContainText("Rückzüge");

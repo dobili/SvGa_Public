@@ -109,6 +109,8 @@ async function oeffneTagebuch(
   if (await laden.isVisible()) await ladeAbenteuerpaket(seite, laden);
   await expect(welt).toBeVisible({ timeout: 40000 });
   await seite.getByTestId("abenteuer-tagebuchknopf").click();
+  // Das Tagebuch ist ein Buch mit Lesezeichen (29.11.2026): die Partien auf ihrer Seite.
+  await seite.getByTestId("abenteuer-tagebuch-reiter-partien").click();
   await expect(seite.getByTestId("abenteuer-meine-partien")).toBeVisible();
 }
 

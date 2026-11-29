@@ -32,6 +32,7 @@ test("Tagebuch: Was bisher geschah nach Akt 1 und Riverton", async ({ page }) =>
   test.slow();
   await starteMitStand(page, STAND);
   await page.getByTestId("abenteuer-tagebuchknopf").click();
+  await page.getByTestId("abenteuer-tagebuch-reiter-geschichte").click();
   const rueckblick = page.getByTestId("abenteuer-rueckblick");
   await expect(rueckblick).toContainText("Was bisher geschah");
   await expect(page.getByTestId("abenteuer-rueckblick-akt1")).toContainText(

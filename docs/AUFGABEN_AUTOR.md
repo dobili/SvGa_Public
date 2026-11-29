@@ -1,6 +1,6 @@
 # Was noch zu tun ist (für den Autor)
 
-Stand: 29.11.2026, Version 0.3.57 (aufgeräumt: Überholtes und Doppeltes ist gelöscht und in
+Stand: 29.11.2026, Version 0.3.58 (aufgeräumt: Überholtes und Doppeltes ist gelöscht und in
 `docs/ENTSCHEIDUNGEN.md` bzw. `docs/spiel/ENTSCHEIDUNGEN.md` festgehalten, der Rest nach Ort und
 Bereich geordnet). **Diese Datei ist die einzige, die du brauchst:** Hier steht
 alles, was du testen oder entscheiden sollst, mit allen Informationen dazu, und nur, was noch
@@ -184,6 +184,14 @@ Fehler melden.
 
 ### Spiel: überall, nebenbei beim Durchspielen
 
+- [ ] N2856. **Tagebuch als Buch mit Lesezeichen (29.11.2026):** Das Tagebuch ist kein langes
+      Textfenster mehr, sondern ein Buch mit Ledereinband und Papierseite (schwache Maserung).
+      Oben ragen acht Lesezeichen mit Symbol heraus: Aufgaben (Haken), Geschichte (Buch), Clubs
+      (Nadel), Karten, Gegner (Springer), Funde (Lupe), Notizen (Stift), Partien (Brett). Antippen
+      schlägt die Seite auf; Uhrzeit und Münzen stehen immer oben, nur die Seite rollt. Beim
+      nächsten Öffnen ist die zuletzt gewählte Seite wieder da. Passen Symbole, Farben und
+      Aufteilung? Fehlt dir eine Kategorie oder gehört etwas woandershin?
+      **Antwort:** „N2856 ok“ oder was du anders möchtest.
 - [ ] N2850. **Porträts für alle, die sprechen (29.11.2026):** Jede Person mit eigenem Text hat
       jetzt ein Porträt im Gemini-Stil (67 Figuren), dazu jeder Statistentyp (26 Porträts, etwa
       Angler, Gärtnerin, Kind). Bitte beim Durchspielen achten: Kommt irgendwo noch das graue

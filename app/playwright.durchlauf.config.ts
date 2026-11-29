@@ -26,6 +26,7 @@ export default defineConfig({
   testDir: "tests/durchlauf",
   testMatch: [
     "durchlauf.spec.ts",
+    "tagebuchfoto.spec.ts",
     "ansprechprobe.spec.ts",
     "neuladeprobe.spec.ts",
     "tierfoto.spec.ts",

@@ -221,6 +221,7 @@ test("vom Dachboden in die erste Partie und zurück", async ({ page }) => {
   // 25.11.2026: „Gegen Ambrose: gewonnen · 0 Züge“ mit leerem Nachspielen). Das Nachspielen einer
   // Partie mit Zügen prüft abenteuer-besprechung.spec.ts („Ansehen“ bleibt).
   await page.getByTestId("abenteuer-tagebuchknopf").click();
+  await page.getByTestId("abenteuer-tagebuch-reiter-partien").click();
   const liste = page.getByTestId("abenteuer-meine-partien");
   await expect(liste).toContainText("Gegen Ambrose: gewonnen");
   await expect(liste.getByRole("button", { name: "Ansehen" })).toHaveCount(0);

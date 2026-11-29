@@ -1,3 +1,17 @@
+Stand: 29.11.2026, vormittags (Haupt-Chat, Schach-Abenteuer): **Tagebuch als Buch mit Lesezeichen, Hänger aus dem Spieler-Durchlauf behoben (0.3.58).**
+
+- Tagebuch: Ledereinband, Papierseite mit Maserung, acht Lesezeichen mit Symbol
+  (Tagebuch.tsx, Tagebuchreiter.tsx, TagebuchSeiten.tsx, tagebuchseiten.ts, tagebuch.css);
+  Fotoprobe tests/durchlauf/tagebuchfoto.spec.ts (N2856).
+- Bibliothek Cedar Creek: schmales Regal an der Kellertreppe, man kam vom Archiv nicht weg (N2855);
+  kartenregeln beachtet „spiegeln“.
+- Uhr hält auch die Ziele des nächsten Schritts laufender Hauptquests fest (Slick im Pavillon).
+- Browsertests Haustür, Varianten, Nebel-Engine, Aufgabenseite angepasst; Porträt „kellner“.
+
+**Nächster Schritt:** Spieler-Durchlauf ab Akt 2 weiter (Stand aktstand.cjs --akt 2), Funde
+auswerten; offen: Wirt-Weg in der Kantine Ironwood (Weiter 8 s gesperrt), ld14-Blockhütten 80 × 93,
+„Grund 2“ der Zeichentiefe. Nichts nach `main`.
+
 Stand: 29.11.2026 (Haupt-Chat, Schach-Abenteuer): **Ortstreue, Porträts für alle, Kollision aus Bauteilen in allen Akten, Tessa und Juno (0.3.57).**
 
 - Ortstreue (regeln/ortstreue.ts, Werkzeug ortstreue.py, Dauertest 0 offen): 54 Fassungen

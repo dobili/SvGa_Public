@@ -5285,7 +5285,7 @@
      "name": "wildpferde",
      "type": "tier",
      "x": 208,
-     "y": 512,
+     "y": 432,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -5294,12 +5294,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "13,32"
+       "value": "13,27"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "21,32"
+       "value": "21,27"
       },
       {
        "name": "verhalten",

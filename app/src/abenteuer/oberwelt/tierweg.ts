@@ -100,17 +100,26 @@ export function naechstesFeld(b: Bewegung): Feld | null {
   return { x: Math.round(b.x + vor.x * VORAUS), y: Math.round(b.y + vor.y * VORAUS) };
 }
 
-/** Muss dieses Tier warten, weil sein nächstes Feld belegt ist (Mensch, Tier, Sitz, Held)? */
+/**
+ * Muss dieses Tier warten, weil sein nächstes Feld belegt (Mensch, Tier, Sitz, Held) oder gesperrt
+ * ist (Zaun, Mauer, Wasser, Möbel mit Kollision)? Gesperrte Felder prüft die App seit dem Befund des
+ * Autors vom 29.11.2026 („Kühe außerhalb des Gatters und auf dem Zaun“): Bis dahin lief ein Tier
+ * seinen Weg von `von` nach `bis` blind und mitten durch den Weidezaun. Jetzt wartet es davor und
+ * kehrt um wie vor einem Menschen (schritt, WARTEN_HOECHSTENS). Schwimmer und Flieger fragt das
+ * nicht; ihr Weg liegt im Wasser oder in der Luft (schwimmweg.py prüft die Schwimmer).
+ * Beispiel: Pferd auf (28, 22) mit Ziel (30, 22), Zaun auf (29, 22) → true.
+ */
 export function versperrt(
   b: Bewegung,
   v: Pick<Belebung, "typ" | "verhalten">,
   u: Umgebung,
 ): boolean {
-  if (!amBoden(v) || !u.belegt) return false;
+  if (!amBoden(v)) return false;
   const feld = naechstesFeld(b);
   if (!feld) return false;
   const hier = { x: Math.round(b.x), y: Math.round(b.y) };
-  return (feld.x !== hier.x || feld.y !== hier.y) && u.belegt(feld.x, feld.y);
+  if (feld.x === hier.x && feld.y === hier.y) return false;
+  return !u.frei(feld.x, feld.y) || u.belegt?.(feld.x, feld.y) === true;
 }
 
 /**

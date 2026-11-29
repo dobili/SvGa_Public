@@ -1157,10 +1157,10 @@
     {
       "name": "rinder",
       "typ": "tier",
-      "feld": [12, 5],
+      "feld": [12, 3],
       "eigenschaften": {
-        "von": "9,2",
-        "bis": "15,8",
+        "von": "11,2",
+        "bis": "14,5",
         "verhalten": "ausweichen"
       }
     },

@@ -20242,7 +20242,7 @@
      "name": "enten",
      "type": "tier",
      "x": 2720,
-     "y": 16,
+     "y": 32,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -20251,7 +20251,7 @@
       {
        "name": "von",
        "type": "string",
-       "value": "160,1"
+       "value": "160,2"
       },
       {
        "name": "bis",

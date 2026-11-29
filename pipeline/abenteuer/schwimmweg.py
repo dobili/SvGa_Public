@@ -9,9 +9,16 @@ diesen Weg (tiere.ts, scharplatz), also bleibt die ganze Schar im Wasser. Eine A
 Land dürfte das Wasser verlassen; die App kennt das Wasser zur Laufzeit aber nicht, darum gilt die
 Regel für alle Schwimmer.
 
+Seit dem 29.11.2026 (Befund des Autors: „Enten schwimmen über Boote“, eine Reihe Enten zog über ein
+Ruderboot) gilt auch: Kein Wegfeld liegt unter einem Möbel im Wasser (Boot, Steg, Boje, Fass). Das
+Raster zeigt dort Wasser, das Möbel liegt aber als Bild darauf (Kollision aus, „dort läuft niemand“),
+und die App zeichnet den Schwimmer darüber. Gezählt wird das Bildrechteck des Möbels in der gebauten
+Karte (``inhalte/abenteuer/karten/``, Lage und Größe in Pixeln). Seerosen und Schilf
+(Art ``pflanze``) sind durchschwimmbar.
+
 Aufruf: ``python -m pipeline.abenteuer.schwimmweg [--alle]`` (ohne ``--alle`` nur Befunde).
-Ausgabe: je Befund Szene, Tier und erstes Feld an Land; Dauertest „0 Befunde“
-(pipeline/tests/test_abenteuer_schwimmweg.py).
+Ausgabe: je Befund Szene, Tier und erstes Feld an Land oder unter einem Möbel; Dauertest
+„0 Befunde“ (pipeline/tests/test_abenteuer_schwimmweg.py).
 """
 
 from __future__ import annotations
@@ -21,9 +28,50 @@ import json
 from pathlib import Path
 
 from pipeline.abenteuer.klippenbild import gezeichnetes_raster
+from pipeline.abenteuer.moebelliste import lade_moebel
 
-SZENEN = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer" / "szenen"
+ABENTEUER = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer"
+SZENEN = ABENTEUER / "szenen"
 WASSER = "~"
+KACHEL = 16
+# Möbelarten, durch die ein Schwimmer schwimmt (Seerosen, Schilf): flach im Wasser oder durchlässig.
+DURCHSCHWIMMBAR = {"pflanze"}
+
+
+def moebelfelder(szene: dict) -> dict[tuple[int, int], str]:
+    """Felder unter dem Bild eines Möbels der gebauten Karte → Name des Möbels.
+
+    Eingabe: die Szene (``datei`` nennt die Karte). Ohne gebaute Karte: leer.
+    Beispiel: Ruderboot 80 × 32 bei (64, 512) → (4, 32) bis (8, 33) → „ld5Ruderboot“.
+    """
+    pfad = ABENTEUER / szene.get("datei", "")
+    if not szene.get("datei") or not pfad.exists():
+        return {}
+    katalog = _katalog()
+    karte = json.loads(pfad.read_text(encoding="utf-8"))
+    felder: dict[tuple[int, int], str] = {}
+    for ebene in karte.get("layers", []):
+        for o in ebene.get("objects", []):
+            angabe = katalog.get(o.get("name", "")) if o.get("type") == "moebel" else None
+            if not angabe or angabe.get("art") in DURCHSCHWIMMBAR:
+                continue
+            x0, y0 = int(o["x"]) // KACHEL, int(o["y"]) // KACHEL
+            x1 = -(-(int(o["x"]) + int(o.get("width", KACHEL))) // KACHEL)
+            y1 = -(-(int(o["y"]) + int(o.get("height", KACHEL))) // KACHEL)
+            for y in range(y0, y1):
+                for x in range(x0, x1):
+                    felder.setdefault((x, y), o["name"])
+    return felder
+
+
+_KATALOG: dict[str, dict] = {}
+
+
+def _katalog() -> dict[str, dict]:
+    """Der Möbelkatalog, einmal gelesen."""
+    if not _KATALOG:
+        _KATALOG.update(lade_moebel())
+    return _KATALOG
 
 
 def _feld(text: str) -> tuple[int, int]:
@@ -44,9 +92,14 @@ def laufweg(von: tuple[int, int], bis: tuple[int, int]) -> list[tuple[int, int]]
     return [*felder, bis]
 
 
-def befunde(szene: dict) -> list[str]:
-    """Schwimmer mit einem Wegfeld an Land: „enten: (30, 27) an Land“."""
+def befunde(szene: dict, moebel: dict[tuple[int, int], str] | None = None) -> list[str]:
+    """Schwimmer mit einem Wegfeld an Land oder unter einem Möbel im Wasser.
+
+    Eingaben: die Szene; ``moebel`` (Feld → Name) statt der gebauten Karte, für Tests.
+    Beispiel: „enten: (30, 27) an Land (2 Felder)“, „enten: (54, 28) unter cc5BootUfer (3 Felder)“.
+    """
     zeilen = gezeichnetes_raster(szene)
+    unter = moebelfelder(szene) if moebel is None else moebel
 
     def wasser(x: int, y: int) -> bool:
         return 0 <= y < len(zeilen) and 0 <= x < len(zeilen[y]) and zeilen[y][x] == WASSER
@@ -61,9 +114,13 @@ def befunde(szene: dict) -> list[str]:
         von = _feld(e["von"]) if e.get("von") else (feld[0], feld[1])
         bis = _feld(e["bis"]) if e.get("bis") else von
         gaenge = [laufweg((feld[0], feld[1]), bis), laufweg(von, bis), laufweg(bis, von)]
-        an_land = sorted({f for gang in gaenge for f in gang if not wasser(*f)})
+        felder = {f for gang in gaenge for f in gang}
+        an_land = sorted(f for f in felder if not wasser(*f))
         if an_land:
             gefunden.append(f"{b.get('name')}: {an_land[0]} an Land ({len(an_land)} Felder)")
+        im_weg = sorted(f for f in felder if f in unter)
+        if im_weg:
+            gefunden.append(f"{b.get('name')}: {im_weg[0]} unter {unter[im_weg[0]]} ({len(im_weg)} Felder)")
     return gefunden
 
 

@@ -9530,7 +9530,7 @@
      "name": "rinder",
      "type": "tier",
      "x": 192,
-     "y": 80,
+     "y": 48,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -9539,12 +9539,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "9,2"
+       "value": "11,2"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "15,8"
+       "value": "14,5"
       },
       {
        "name": "verhalten",

@@ -53,6 +53,19 @@ describe("Tiere im Weg", () => {
     expect(Math.round(b.x)).toBeLessThan(7);
   });
 
+  it("ein Tier läuft nicht durch den Zaun (29.11.2026: Kühe auf dem Zaun), es kehrt davor um", () => {
+    const v = tier("ausweichen");
+    const b = neueBewegung(v.feld);
+    b.ziel = { x: 9, y: 5 };
+    b.richtung = "rechts";
+    // Ein Weidezaun sperrt die Spalte 7; Menschen sind keine da.
+    const u: Umgebung = { held: { x: 1, y: 1 }, frei: (x) => x !== 7, zufall: () => 0 };
+    for (let t = 0; t < 10; t += SCHRITT_S) {
+      schritt(b, v, SCHRITT_S, u);
+      expect(Math.round(b.x)).toBeLessThan(7);
+    }
+  });
+
   it("Verscheuchen: 2 bis 4 Felder weg vom Helden, nur über freie Felder", () => {
     const frei = () => true;
     expect(verscheuchziel({ x: 5, y: 5 }, { x: 5, y: 4 }, frei, () => 0)).toEqual({ x: 5, y: 7 });

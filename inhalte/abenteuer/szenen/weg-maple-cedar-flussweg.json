@@ -1409,11 +1409,11 @@
     {
       "name": "enten",
       "typ": "tier",
-      "feld": [50, 25],
+      "feld": [50, 27],
       "eigenschaften": {
         "verhalten": "schwimmen",
-        "von": "45,24",
-        "bis": "55,26"
+        "von": "44,27",
+        "bis": "56,28"
       }
     },
     {

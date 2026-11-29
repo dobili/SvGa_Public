@@ -1077,9 +1077,9 @@
     {
       "name": "enten",
       "typ": "tier",
-      "feld": [170, 1],
+      "feld": [170, 2],
       "eigenschaften": {
-        "von": "160,1",
+        "von": "160,2",
         "bis": "185,2",
         "verhalten": "schwimmen"
       }

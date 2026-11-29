@@ -5685,12 +5685,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "4,32"
+       "value": "9,30"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "14,32"
+       "value": "18,30"
       },
       {
        "name": "verhalten",

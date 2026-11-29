@@ -17,6 +17,7 @@ import { erzeugeSchwimmanimationen, schwimmname } from "./schwimmbilder";
 import { sitzlageAuf, sitzsperre, type Sitzlage, type Sitzmoebel } from "./sitzplatz";
 import { legeSitzausschnitt } from "./vordergrund";
 import { sperreAus, Tierweg } from "./tierweg";
+import { scharplaetze, type Freiabfrage } from "./scharwahl";
 import Phaser from "phaser";
 import { passtZurStunde, statistenbild, type Belebung, type Feld } from "./belebung";
 import {
@@ -42,7 +43,6 @@ import {
   gangfaktor,
   mitSchwimmbildern,
   scharGroesse,
-  scharplatz,
   schwimmUrsprungY,
   standbasis,
   tierAnsicht,
@@ -148,6 +148,7 @@ export class Belebungsschicht {
    * Stellt alle Statisten (zur Stunde passend) und Tiere auf. `platzhalter` ist der Schlüssel des
    * Bildes für Statisten ohne eigenen Bogen; Tiere ohne Bogen werden nicht gezeichnet. `sitze`
    * (sitzplatz.ts, sitzmoebelAus) sind die Sitzmöbel der Karte: Sitzende rücken auf ihr Möbel.
+   * `frei` (sperrkarte.ts) sagt, welche Kacheln Tiere einer Schar betreten dürfen (scharwahl.ts).
    */
   constructor(
     private readonly szene: Phaser.Scene,
@@ -156,6 +157,7 @@ export class Belebungsschicht {
     stunde: number,
     platzhalter: string,
     private readonly sitze: readonly Sitzmoebel[] = [],
+    private readonly frei?: Freiabfrage,
   ) {
     const aufgestellt: string[] = [];
     for (const v of eintraege) {
@@ -211,7 +213,10 @@ export class Belebungsschicht {
     erzeugeLaufanimationen(this.szene, bogen);
     const eigenesWasser = mitSchwimmbildern(tier, v.verhalten);
     if (eigenesWasser) erzeugeSchwimmanimationen(this.szene, bogen);
-    for (let i = 0; i < scharGroesse(v.name); i++) {
+    // Große Tiere (Ziege, Kuh) brauchen in der Schar mehr als eine Kachel Abstand; jedes Tier steht
+    // auf einem freien Platz diesseits des Zauns (scharwahl.ts, Befund des Autors 29.11.2026).
+    const weite = Math.ceil((tier.breite * massstabFuer(art, tier.massstab)) / this.kachel);
+    for (const [i, platz] of scharplaetze(v, scharGroesse(v.name), weite, this.frei).entries()) {
       const sprite = this.szene.add.sprite(
         0,
         0,
@@ -231,14 +236,12 @@ export class Belebungsschicht {
         sprite.setOrigin(0.5, ansicht.ursprungY);
       }
       sprite.setScale(massstabFuer(art, tier.massstab));
-      // Große Tiere (Ziege, Kuh) brauchen in der Schar mehr als eine Kachel Abstand.
-      const weite = Math.ceil(sprite.displayWidth / this.kachel);
       // Das erste Tier einer Schar hält den Helden auf (belebungsbewegung.ts, haeltAuf); die
       // übrigen stehen locker darum und bleiben durchlässig, damit eine Schar keinen Weg zustellt.
       const sperre = i === 0 && haeltAuf(v) ? this.neueSperre() : null;
       const ruht = i === 0 ? this.ruheplatz(v) : null;
       // Schwimmer bleiben auf ihrem Weg im Wasser (tiere.ts, scharplatz).
-      this.fuegeHinzu(scharplatz(v, i, weite), sprite, bogen, sperre, {
+      this.fuegeHinzu(platz, sprite, bogen, sperre, {
         tier,
         ...(ruht ? { tiefe: ruht.tiefe } : {}),
       });

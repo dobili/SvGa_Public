@@ -507,8 +507,8 @@
       "typ": "tier",
       "feld": [10, 30],
       "eigenschaften": {
-        "von": "4,32",
-        "bis": "14,32",
+        "von": "9,30",
+        "bis": "18,30",
         "verhalten": "schwimmen"
       }
     }

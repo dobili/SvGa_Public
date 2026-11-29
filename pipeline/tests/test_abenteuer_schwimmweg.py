@@ -6,7 +6,7 @@ import pytest
 # (Sammelfehler am 25.11.2026). Ohne Pillow wird die Prüfung übersprungen wie die anderen Bildtests.
 pytest.importorskip("PIL.Image")
 
-from pipeline.abenteuer.schwimmweg import alle_befunde, befunde, laufweg  # noqa: E402
+from pipeline.abenteuer.schwimmweg import alle_befunde, befunde, laufweg, moebelfelder  # noqa: E402
 
 
 def test_laufweg_erst_waagerecht_dann_senkrecht():
@@ -27,6 +27,31 @@ def test_l_weg_an_land_wird_gefunden():
         ],
     }
     assert befunde(szene)
+
+
+def test_weg_unter_einem_boot_wird_gefunden():
+    # Befund des Autors 29.11.2026: Enten schwimmen über ein Boot. Alles Wasser, aber auf (1, 0)
+    # liegt ein Ruderboot.
+    szene = {
+        "raster": ["~~~"],
+        "belebung": [
+            {
+                "name": "enten",
+                "typ": "tier",
+                "feld": [0, 0],
+                "eigenschaften": {"von": "0,0", "bis": "2,0", "verhalten": "schwimmen"},
+            }
+        ],
+    }
+    assert befunde(szene, moebel={}) == []
+    assert befunde(szene, moebel={(1, 0): "ld5Ruderboot"}) == ["enten: (1, 0) unter ld5Ruderboot (1 Felder)"]
+
+
+def test_seerosen_sind_durchschwimmbar():
+    # Möbel der Art „pflanze“ (Seerosen, Schilf) zählen nicht: Die Ente im Park schwimmt hindurch.
+    felder = moebelfelder({"datei": "karten/maple-falls-park.json", "raster": [], "belebung": []})
+    assert "mf27Seerose1" not in felder.values()
+    assert felder  # Bänke, Bäume und Steg der Karte zählen
 
 
 def test_alle_szenen_ohne_befund():

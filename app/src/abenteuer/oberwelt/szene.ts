@@ -189,7 +189,15 @@ export class Oberweltszene extends Phaser.Scene {
     [this.frei, this.zellfrei] = [sperrkarte.kachel, sperrkarte.zelle];
     this.ausloeser = mitDurchgang(this.ausloeser, this.frei, this.daten.uebergaenge ?? []);
     const stunde = this.daten.stunde ?? new Date().getHours();
-    const schicht = new Belebungsschicht(this, this.belebung, KACHEL, stunde, "figur", sitze);
+    const schicht = new Belebungsschicht(
+      this,
+      this.belebung,
+      KACHEL,
+      stunde,
+      "figur",
+      sitze,
+      this.frei,
+    );
     this.physics.add.collider(held, schicht.sperren());
     this.belebungsschicht = schicht;
     schicht.tierweg.setzeFeste(festeFelder(liste, this.ausloeser, KACHEL)); // Sitze, Betten, Figuren

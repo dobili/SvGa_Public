@@ -134,7 +134,8 @@ Du sagst es ihr. Sie wird rot. #sprecher:erzaehler #bild:aus
 Ein Überlandbus hält am Ende der Hauptstraße, wo seit hundert Jahren nichts gehalten hat. #sprecher:erzaehler #klang:bus
 {rivalin:Ein Mädchen|Ein Junge} steigt aus, im zu großen Pullover, mit Rucksack und einem kleinen alten Buch. {rivale}. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
 // Anwesenheit (28.11.2026): {rivale} geht sichtbar in den Saloon und steht danach dort (ghostTown.victor).
-{rv_Er} hebt die Hand, ein wenig steif, wie jemand, der das Winken noch übt. {rv_Er} geht in den Saloon. #sprecher:erzaehler #gehe:victorBus>saloonTuer
+// Nebenbei (29.11.2026): Das Gespräch endet, während er geht (vorher „Weiter“ 8 s gesperrt).
+{rv_Er} hebt die Hand, ein wenig steif, wie jemand, der das Winken noch übt. {rv_Er} geht in den Saloon. #sprecher:erzaehler #gehe:victorBus>saloonTuer>nebenbei
 -> END
 
 // ---------------------------------------------------------------- Die Nacht (Szene 101)

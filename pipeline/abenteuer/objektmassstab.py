@@ -18,6 +18,14 @@ skalierten Möbels als Eigenschaft ``maske`` an das Objekt (``kartenbau.platzier
 Beispiel: Fassade 128 × 144 mit ``massstab`` 1.2 → 10 Spalten und 11 Reihen, Reihe 0 frei, alle
 anderen gesperrt (Rest rechts 10 Pixel, unten 13 Pixel: beide über einem Viertel).
 
+Feine Maske (Befund des Autors, 29.11.2026: an die Parkbänke im Park Maple Falls kam der Held von
+unten nicht heran): Ein Katalogeintrag mit ``maske_fein`` (Kontur, konturkollision.py) verlor mit
+Maßstab seine Kontur und sperrte nach der Standardregel ganze Kacheln ab der Bildecke. Eine
+angefangene Reihe unten sperrte dabei die volle Kachel, auch unter dem Bild: Die Bank mit 0,75
+(24 × 24 Pixel, Ecke mitten in einer Kachel) sperrte 8 Pixel unter ihren Füßen, und der Held blieb
+anderthalb Kacheln davor stehen. ``skalierte_feine_maske`` skaliert stattdessen die Zellen der
+Kontur mit dem Bild (Zellen von 4 Pixeln, auf das Bild begrenzt).
+
 Dazu die Türfelder (``tuer`` im Katalog, Regel 5 in ``durchgang.py``): ``skalierte_tuerfelder``
 rechnet sie mit demselben Maßstab um, damit der Auslöser vor der Tür des skalierten Bildes liegt.
 """
@@ -29,6 +37,12 @@ from pipeline.abenteuer.objektzuschnitt import raster, zuschnitt_von
 K = 16
 # Anteil einer Kachel, den die Standfläche überschreiten muss, damit die Kachel sperrt.
 SPERRANTEIL = 0.25
+# Pixel je Zelle der feinen Maske (kollisionfein.ZP) und Zellen je Kachelkante (kollisionfein.Z).
+ZELLPIXEL = 4
+ZELLEN_JE_KACHEL = K // ZELLPIXEL
+# Anteil einer Zelle, den die skalierte Kontur überschreiten muss, damit die Zelle sperrt: mehr als
+# die Hälfte, also gerundet wie das Bild (was begehbar aussieht, ist begehbar).
+ZELLANTEIL = 0.5
 # Spiel für Rundungsfehler der Gleitkommarechnung: genau ein Viertel sperrt nicht.
 RUNDUNGSSPIEL = 1e-9
 VIERTELDREHUNG = 90
@@ -124,6 +138,57 @@ def skalierte_maske(angabe: dict, eintrag: dict) -> list[str]:
     if eintrag.get("drehung", 0) % (2 * VIERTELDREHUNG) == VIERTELDREHUNG:
         breite, hoehe = hoehe, breite
     return deckmaske(flaeche, breite, hoehe)
+
+
+def skalierte_feine_maske(angabe: dict, eintrag: dict) -> list[str] | None:
+    """Die feine Maske eines Objekts mit ``massstab``, so wie es auf der Karte liegt, oder None.
+
+    Warum: siehe Dateikopf (Parkbank im Park Maple Falls, 29.11.2026). Die Kontur des Katalogs
+    (``maske_fein``, Zellen von 4 Pixeln) wächst und schrumpft mit dem Bild, statt ganzer Kacheln.
+    Regel: KARTENREGELN 10.95 (Kollision nach der Kontur), hier für skalierte Bilder. Jede gesperrte
+    Zelle wird ein Rechteck, das wie das Bild skaliert, gespiegelt und gedreht wird
+    (``geformte_flaeche``). Im Zellraster des gesetzten Bildes (angefangene Kacheln rechts und unten
+    zählen mit, wie die grobe Maske) sperrt eine Zelle, wenn die Fläche sie zu mehr als der Hälfte
+    deckt; Zellen außerhalb des Bildes bleiben frei.
+    Eingaben: Möbelangabe des Katalogs (ohne Zuschnitt), Szeneneintrag mit ``massstab``.
+    Ausgabe: Reihen zu je 4 Zeichen je Kachel (Format ``maske_fein``) oder None ohne Katalogkontur.
+    Beispiel: Parkbank mf27Parkbank 32 × 32, Kontur Reihen 5 bis 7 (Pixel 20 bis 32), mit 0,75 →
+    24 × 24, 8 Reihen zu 8 Zeichen: Reihen 4 und 5 (Pixel 16 bis 24) gesperrt, darunter frei.
+    """
+    fein = angabe.get("maske_fein")
+    if not isinstance(fein, list):
+        return None
+    zellen = [
+        (x * ZELLPIXEL, y * ZELLPIXEL, (x + 1) * ZELLPIXEL, (y + 1) * ZELLPIXEL)
+        for y, zeile in enumerate(fein)
+        for x, zeichen in enumerate(str(zeile))
+        if zeichen == "#" and x * ZELLPIXEL < angabe["breite"] and y * ZELLPIXEL < angabe["hoehe"]
+    ]
+    flaeche = geformte_flaeche(zellen, angabe, eintrag)
+    massstab = float(eintrag.get("massstab", 1))
+    breite, hoehe = max(1, round(angabe["breite"] * massstab)), max(1, round(angabe["hoehe"] * massstab))
+    if eintrag.get("drehung", 0) % (2 * VIERTELDREHUNG) == VIERTELDREHUNG:
+        breite, hoehe = hoehe, breite
+    spalten, reihen = raster(breite, hoehe)
+    return [
+        "".join(
+            "#"
+            if _zelldeckung(flaeche, x * ZELLPIXEL, y * ZELLPIXEL) > ZELLANTEIL * ZELLPIXEL**2 + RUNDUNGSSPIEL
+            else "."
+            for x in range(spalten * ZELLEN_JE_KACHEL)
+        )
+        for y in range(reihen * ZELLEN_JE_KACHEL)
+    ]
+
+
+def _zelldeckung(flaeche: list[Rechteck], links: float, oben: float) -> float:
+    """Wie viel Fläche (Pixel²) die Rechtecke von der Zelle ab (links, oben) decken.
+    Beispiel: [(0, 0, 2, 4)], Zelle (0, 0) → 8."""
+    return sum(
+        max(0.0, min(x1, links + ZELLPIXEL) - max(x0, links))
+        * max(0.0, min(y1, oben + ZELLPIXEL) - max(y0, oben))
+        for x0, y0, x1, y1 in flaeche
+    )
 
 
 def _tuerreihe(von: float, bis: float) -> int:

@@ -106,7 +106,9 @@ def test_geformt_nimmt_katalogmaske_nur_ohne_massstab_und_eigene_maske():
     assert ohne["maske"] == grob_aus_fein(stuhl["maske_fein"]) == [".", "#"]
     gespiegelt = geformt(stuhl, {"moebel": "s", "feld": [0, 0], "spiegeln": True})
     assert gespiegelt["maske_fein"][4] == "..##"
-    assert "maske_fein" not in geformt(stuhl, {"moebel": "s", "feld": [0, 0], "massstab": 2})
+    # Mit Maßstab wächst die Kontur mit (seit 29.11.2026, objektmassstab.skalierte_feine_maske).
+    doppelt = geformt(stuhl, {"moebel": "s", "feld": [0, 0], "massstab": 2})
+    assert doppelt["maske_fein"][8:12] == ["####....", "####....", "####....", "####...."]
     eigene = geformt(stuhl, {"moebel": "s", "feld": [0, 0], "maske": ["#", "."]})
     assert "maske_fein" not in eigene and eigene["maske"] == ["#", "."]
 

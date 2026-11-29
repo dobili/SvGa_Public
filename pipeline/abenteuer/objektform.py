@@ -16,7 +16,8 @@ Lage: ``feld`` und ``versatz`` nennen die linke obere Ecke des *gedrehten* Recht
 270 Grad tauschen Breite und Höhe (auch für die Kollision). Eine eigene ``maske`` dreht und spiegelt
 mit, ``frei_unten`` gilt nur ungedreht. Mit Maßstab wächst die Standfläche des Katalogs (``maske``
 oder Standardregel aus ``maske.py``) mit dem Bild; eine Kachel sperrt, wenn sie zu mehr als einem
-Viertel gedeckt ist, auch ein angefangener Rest rechts oder unten (``objektmassstab.py``). Eine Maske
+Viertel gedeckt ist, auch ein angefangener Rest rechts oder unten (``objektmassstab.py``). Hat der
+Katalog eine Kontur (``maske_fein``), wächst sie mit, in Zellen von 4 Pixeln (seit 29.11.2026). Eine Maske
 am Szeneneintrag (Übersteuerung, ``objektkollision.py``) formt sich wie die Katalogmaske und gilt
 auch mit Maßstab, dann im Raster des skalierten Bildes (angefangene Kacheln zählen mit).
 Deckkraft (``deckkraft``, Editor 1.5): 25, 50, 75 oder 100 Prozent (100 = Standard, dann fehlt das
@@ -31,7 +32,7 @@ from typing import TYPE_CHECKING
 
 from pipeline.abenteuer.kollisionfein import Z as ZELLEN_JE_KACHEL
 from pipeline.abenteuer.kollisionfein import grob_aus_fein
-from pipeline.abenteuer.objektmassstab import skalierte_maske
+from pipeline.abenteuer.objektmassstab import skalierte_feine_maske, skalierte_maske
 from pipeline.abenteuer.objektzuschnitt import beschnitten, raster, zuschnitt_von
 
 if TYPE_CHECKING:  # Pillow nur für die Bilder; Kartenbau und Tests laufen ohne
@@ -137,7 +138,23 @@ def geformt(angabe: dict | None, eintrag: dict) -> dict | None:
             neu["maske"] = drehe_maske(list(maske), spalten, reihen, drehung, bool(eintrag.get("spiegeln")))
     if drehung:
         neu.pop("frei_unten", None)
+    skaliert = _skalierte_kontur(angabe, eintrag, beschnitt)
+    if skaliert is not None:
+        return {**neu, "maske_fein": skaliert, "maske": grob_aus_fein(skaliert)}
     return _mit_feiner_maske(neu, fein, eintrag, spalten, reihen)
+
+
+def _skalierte_kontur(angabe: dict, eintrag: dict, beschnitt: bool) -> list[str] | None:
+    """Die Kontur des Katalogs (``maske_fein``) im Maßstab des Objekts, oder None.
+
+    Warum: Mit Maßstab galt bis 29.11.2026 die grobe Regel; die Parkbank im Park Maple Falls sperrte
+    so eine Kachel unter ihren Füßen (objektmassstab.skalierte_feine_maske). Nur ohne eigene Maske
+    des Eintrags und ohne Zuschnitt (der beschneidet die Kontur nicht mit).
+    Beispiel: mf27Parkbank mit ``massstab`` 0.75 → 8 Reihen, Reihen 4 und 5 gesperrt.
+    """
+    if float(eintrag.get("massstab", 1)) == 1 or beschnitt or "maske" in eintrag or "maske_fein" in eintrag:
+        return None
+    return skalierte_feine_maske(angabe, eintrag)
 
 
 def _feine_maske_von(angabe: dict, eintrag: dict) -> list | None:

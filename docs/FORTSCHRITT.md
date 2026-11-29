@@ -1,3 +1,17 @@
+Stand: 29.11.2026, spät (Haupt-Chat): **Prüfwerkzeug geschärft, zwei Fehler in Varianten behoben.**
+
+- Affentest findet aus dem Hauptmenü zurück; Figurenblick (`__abenteuerFiguren`): Durchlauf sucht
+  versetzte Figuren dort, wo sie stehen.
+- Durchlauf spielt Drache und Tandem (ffish); dabei behoben: Tandem stürzte nach der ersten
+  Umwandlung ab („Q~“ im Brett), Kipppunkt der Drachenpartie ging an den normalen Stockfish
+  (jetzt Variantenengine, Schutz `stockfishKannLesen`).
+- Tiere am Boden: alle Wege frei, Dauertest Obergrenze 0.
+- Durchläufe: schwach (Akt 1 bis 2) und quer (Akt 2 bis 3) ohne Hänger; Platte war voll
+  (Abstürze), aufgeräumt.
+
+**Nächster Schritt:** Blockhütten ld14 (80 × 93 im Katalog 80 × 80), Zeichentiefe „Grund 2“,
+eiliger Spieler, Frage an den Autor: Wartezeit bei Pruitt und Mama (je 8 s, sprechen danach).
+
 Stand: 29.11.2026, abends (Haupt-Chat, Schach-Abenteuer): **Befunde des Autors behoben, Spieler-Durchlauf bis zum Abspann.**
 
 - Tagebuch als Buch (Lesezeichen, Maserung, Ringbindung Stufe 9), Heldenporträts im Hauptmenü.

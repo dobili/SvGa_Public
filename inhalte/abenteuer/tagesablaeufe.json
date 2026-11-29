@@ -543,7 +543,7 @@
           "von": 6,
           "bis": 9,
           "karte": "mapleFalls.aussen",
-          "feld": [4, 31],
+          "feld": [3, 32],
           "tut": "sitzt"
         },
         {
@@ -551,7 +551,7 @@
           "von": 9,
           "bis": 17,
           "karte": "mapleFalls.aussen",
-          "feld": [4, 31],
+          "feld": [3, 32],
           "tut": "sitzt"
         },
         {
@@ -2925,7 +2925,7 @@
           "von": 7,
           "bis": 17,
           "karte": "mapleFalls.aussen",
-          "feld": [6, 31],
+          "feld": [5, 32],
           "tut": "sitzt"
         },
         {

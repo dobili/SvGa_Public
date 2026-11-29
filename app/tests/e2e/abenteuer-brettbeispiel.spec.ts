@@ -19,7 +19,7 @@ const LILY = {
 /** Mrs. Calloway nach Akt 2: Owen erklärt ihr den Springer (maple-falls-aussen.calloway_d). */
 const CALLOWAY = {
   ...GRUNDSTAND,
-  position: { karte: "mapleFalls.aussen", x: 4, y: 32, richtung: "oben" },
+  position: { karte: "mapleFalls.aussen", x: 4, y: 32, richtung: "links" },
   dialogvariablen: { ...EINLEITUNG_GESEHEN, callowayGetroffen: true, nadelIronwood: 1 },
 };
 const VERSUCHE = 12;

@@ -751,10 +751,10 @@
     {
       "name": "eichhoernchen",
       "typ": "tier",
-      "feld": [10, 4],
+      "feld": [10, 5],
       "eigenschaften": {
-        "von": "10,4",
-        "bis": "16,3",
+        "von": "10,5",
+        "bis": "16,4",
         "verhalten": "flitzen"
       }
     },

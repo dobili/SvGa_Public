@@ -15511,8 +15511,8 @@
      "id": 12,
      "name": "praeriehunde",
      "type": "tier",
-     "x": 96,
-     "y": 960,
+     "x": 160,
+     "y": 928,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -15521,12 +15521,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "4,58"
+       "value": "8,56"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "8,62"
+       "value": "12,60"
       },
       {
        "name": "verhalten",
@@ -15568,7 +15568,7 @@
      "name": "huehner",
      "type": "tier",
      "x": 288,
-     "y": 1600,
+     "y": 1616,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -15577,12 +15577,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "16,98"
+       "value": "16,99"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "22,102"
+       "value": "22,103"
       },
       {
        "name": "verhalten",

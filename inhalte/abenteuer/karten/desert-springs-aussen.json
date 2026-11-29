@@ -8008,7 +8008,7 @@
      "name": "huehner",
      "type": "tier",
      "x": 480,
-     "y": 560,
+     "y": 544,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -8017,12 +8017,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "30,35"
+       "value": "30,34"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "34,35"
+       "value": "34,34"
       },
       {
        "name": "verhalten",

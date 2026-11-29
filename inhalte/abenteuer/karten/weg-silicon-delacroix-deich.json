@@ -20214,7 +20214,7 @@
      "name": "krabben",
      "type": "tier",
      "x": 1760,
-     "y": 368,
+     "y": 384,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -20223,12 +20223,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "104,23"
+       "value": "104,24"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "116,24"
+       "value": "116,25"
       },
       {
        "name": "verhalten",

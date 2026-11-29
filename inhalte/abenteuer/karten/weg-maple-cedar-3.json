@@ -462,7 +462,7 @@
           "name": "eichhoernchen",
           "type": "tier",
           "x": 1120,
-          "y": 224,
+          "y": 208,
           "width": 16,
           "height": 16,
           "rotation": 0,
@@ -471,12 +471,12 @@
             {
               "name": "von",
               "type": "string",
-              "value": "70,14"
+              "value": "70,13"
             },
             {
               "name": "bis",
               "type": "string",
-              "value": "76,14"
+              "value": "76,13"
             },
             {
               "name": "verhalten",

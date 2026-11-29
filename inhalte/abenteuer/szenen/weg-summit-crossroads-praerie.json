@@ -8279,10 +8279,10 @@
     {
       "name": "praeriehunde",
       "typ": "tier",
-      "feld": [6, 60],
+      "feld": [10, 58],
       "eigenschaften": {
-        "von": "4,58",
-        "bis": "8,62",
+        "von": "8,56",
+        "bis": "12,60",
         "verhalten": "flitzen"
       }
     },
@@ -8299,10 +8299,10 @@
     {
       "name": "huehner",
       "typ": "tier",
-      "feld": [18, 100],
+      "feld": [18, 101],
       "eigenschaften": {
-        "von": "16,98",
-        "bis": "22,102",
+        "von": "16,99",
+        "bis": "22,103",
         "verhalten": "ausweichen"
       }
     },

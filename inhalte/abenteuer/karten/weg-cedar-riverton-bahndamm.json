@@ -16214,7 +16214,7 @@
      "name": "fasan",
      "type": "tier",
      "x": 320,
-     "y": 432,
+     "y": 464,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -16228,12 +16228,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "16,27"
+       "value": "16,29"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "26,28"
+       "value": "26,30"
       }
      ]
     },

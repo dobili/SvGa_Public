@@ -372,10 +372,10 @@
     {
       "name": "kraehen",
       "typ": "tier",
-      "feld": [16, 9],
+      "feld": [16, 8],
       "eigenschaften": {
-        "von": "10,9",
-        "bis": "24,9",
+        "von": "10,8",
+        "bis": "24,8",
         "verhalten": "ausweichen"
       }
     },

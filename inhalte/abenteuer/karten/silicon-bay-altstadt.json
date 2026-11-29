@@ -12242,7 +12242,7 @@
      "name": "lieferroboter",
      "type": "tier",
      "x": 256,
-     "y": 352,
+     "y": 368,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -12251,12 +12251,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "2,22"
+       "value": "2,23"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "68,22"
+       "value": "68,23"
       },
       {
        "name": "verhalten",
@@ -12298,7 +12298,7 @@
      "name": "staubsaugerroboter",
      "type": "tier",
      "x": 800,
-     "y": 720,
+     "y": 752,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -12307,12 +12307,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "40,42"
+       "value": "40,41"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "60,46"
+       "value": "60,47"
       },
       {
        "name": "verhalten",

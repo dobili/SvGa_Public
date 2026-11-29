@@ -10,7 +10,8 @@
  *    passt ins Gatter). Ziel und Stand: 0 Befunde.
  * 2. Alle übrigen Tiere am Boden: Das erste Tier steht auf einem freien Feld (0 Befunde). Wege mit
  *    Hindernis (das Tier kehrt davor um, tierweg.ts, versperrt) und weggefallene Tiere einer Schar
- *    zählt WEGE_MIT_HINDERNIS_HOECHSTENS (Stand 29.11.2026, darf nur sinken).
+ *    zählt WEGE_MIT_HINDERNIS_HOECHSTENS (29.11.2026 noch 23, am selben Abend alle 23 Wege in den
+ *    Szenen freigelegt: Stand 0, bleibt 0).
  * Abhilfe: Feld, `von` und `bis` des Objekts in der Szene (inhalte/abenteuer/szenen/) verlegen,
  * dann Kartenbau.
  */
@@ -26,8 +27,8 @@ const KACHEL = 16;
 const INHALTE = new URL("../../../../inhalte/abenteuer/", import.meta.url);
 /** Arten, die auf der Weide stehen und hinter einem Zaun bleiben müssen. */
 const WEIDETIERE = ["kuh", "pferd", "schaf", "ziege", "esel", "schwein"];
-/** Wegfelder mit Hindernis und weggefallene Tiere (Stand 29.11.2026, darf nur sinken). */
-const WEGE_MIT_HINDERNIS_HOECHSTENS = 23;
+/** Wegfelder mit Hindernis und weggefallene Tiere (Stand 29.11.2026 abends: 0, bleibt 0). */
+const WEGE_MIT_HINDERNIS_HOECHSTENS = 0;
 
 const katalog: Record<string, Sperrangabe> = {};
 for (const datei of readdirSync(new URL("moebel/", INHALTE))) {

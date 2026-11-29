@@ -880,7 +880,7 @@
       "typ": "tier",
       "feld": [34, 50],
       "eigenschaften": {
-        "von": "30,48",
+        "von": "34,48",
         "bis": "40,52",
         "verhalten": "ausweichen"
       }

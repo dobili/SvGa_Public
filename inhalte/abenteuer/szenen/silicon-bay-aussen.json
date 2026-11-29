@@ -1278,7 +1278,7 @@
       "typ": "tier",
       "feld": [30, 64],
       "eigenschaften": {
-        "von": "12,64",
+        "von": "13,64",
         "bis": "44,65",
         "verhalten": "ausweichen"
       }

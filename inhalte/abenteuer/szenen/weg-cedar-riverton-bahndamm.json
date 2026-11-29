@@ -2796,11 +2796,11 @@
     {
       "name": "fasan",
       "typ": "tier",
-      "feld": [20, 27],
+      "feld": [20, 29],
       "eigenschaften": {
         "verhalten": "ausweichen",
-        "von": "16,27",
-        "bis": "26,28"
+        "von": "16,29",
+        "bis": "26,30"
       }
     },
     {

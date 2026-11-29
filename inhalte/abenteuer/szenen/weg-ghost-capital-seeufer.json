@@ -701,10 +701,10 @@
     {
       "name": "eichhoernchen",
       "typ": "tier",
-      "feld": [34, 20],
+      "feld": [34, 19],
       "eigenschaften": {
-        "von": "29,19",
-        "bis": "40,21",
+        "von": "29,18",
+        "bis": "40,20",
         "verhalten": "flitzen"
       }
     },

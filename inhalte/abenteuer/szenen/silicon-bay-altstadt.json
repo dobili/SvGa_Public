@@ -1247,10 +1247,10 @@
     {
       "name": "lieferroboter",
       "typ": "tier",
-      "feld": [16, 22],
+      "feld": [16, 23],
       "eigenschaften": {
-        "von": "2,22",
-        "bis": "68,22",
+        "von": "2,23",
+        "bis": "68,23",
         "verhalten": "ausweichen"
       }
     },
@@ -1267,10 +1267,10 @@
     {
       "name": "staubsaugerroboter",
       "typ": "tier",
-      "feld": [50, 45],
+      "feld": [50, 47],
       "eigenschaften": {
-        "von": "40,42",
-        "bis": "60,46",
+        "von": "40,41",
+        "bis": "60,47",
         "verhalten": "ausweichen"
       }
     },

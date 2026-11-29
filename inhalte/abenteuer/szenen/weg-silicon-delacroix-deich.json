@@ -1067,10 +1067,10 @@
     {
       "name": "krabben",
       "typ": "tier",
-      "feld": [110, 23],
+      "feld": [110, 24],
       "eigenschaften": {
-        "von": "104,23",
-        "bis": "116,24",
+        "von": "104,24",
+        "bis": "116,25",
         "verhalten": "flitzen"
       }
     },

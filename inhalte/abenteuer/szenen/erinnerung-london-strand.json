@@ -167,10 +167,10 @@
     {
       "name": "tauben",
       "typ": "tier",
-      "feld": [8, 19],
+      "feld": [8, 18],
       "eigenschaften": {
-        "von": "7,19",
-        "bis": "9,19",
+        "von": "7,18",
+        "bis": "9,18",
         "verhalten": "ausweichen"
       }
     },

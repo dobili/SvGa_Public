@@ -1967,7 +1967,7 @@
      "name": "tauben",
      "type": "tier",
      "x": 128,
-     "y": 304,
+     "y": 288,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1976,12 +1976,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "7,19"
+       "value": "7,18"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "9,19"
+       "value": "9,18"
       },
       {
        "name": "verhalten",

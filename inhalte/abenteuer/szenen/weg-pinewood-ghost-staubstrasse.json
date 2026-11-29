@@ -790,10 +790,10 @@
     {
       "name": "roadrunner",
       "typ": "tier",
-      "feld": [101, 22],
+      "feld": [101, 23],
       "eigenschaften": {
-        "von": "101,22",
-        "bis": "93,22",
+        "von": "101,23",
+        "bis": "93,23",
         "verhalten": "flitzen"
       }
     },

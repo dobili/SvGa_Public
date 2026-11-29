@@ -1035,10 +1035,10 @@
     {
       "name": "huehner",
       "typ": "tier",
-      "feld": [30, 35],
+      "feld": [30, 34],
       "eigenschaften": {
-        "von": "30,35",
-        "bis": "34,35",
+        "von": "30,34",
+        "bis": "34,34",
         "verhalten": "ausweichen"
       }
     }

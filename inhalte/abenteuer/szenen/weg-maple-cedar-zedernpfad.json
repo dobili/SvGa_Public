@@ -2563,10 +2563,10 @@
     {
       "name": "eichhoernchen",
       "typ": "tier",
-      "feld": [162, 17],
+      "feld": [162, 18],
       "eigenschaften": {
-        "von": "161,17",
-        "bis": "168,17",
+        "von": "161,18",
+        "bis": "168,18",
         "verhalten": "ausweichen"
       }
     },

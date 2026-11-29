@@ -14783,7 +14783,7 @@
      "id": 17,
      "name": "eidechse",
      "type": "tier",
-     "x": 624,
+     "x": 656,
      "y": 272,
      "width": 16,
      "height": 16,
@@ -14793,12 +14793,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "39,17"
+       "value": "41,17"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "45,17"
+       "value": "47,17"
       },
       {
        "name": "verhalten",
@@ -14840,7 +14840,7 @@
      "name": "wuestenhase",
      "type": "tier",
      "x": 1360,
-     "y": 272,
+     "y": 304,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -14849,12 +14849,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "85,17"
+       "value": "85,19"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "91,18"
+       "value": "91,20"
       },
       {
        "name": "verhalten",

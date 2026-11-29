@@ -13915,7 +13915,7 @@
      "name": "roadrunner",
      "type": "tier",
      "x": 1616,
-     "y": 352,
+     "y": 368,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -13924,12 +13924,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "101,22"
+       "value": "101,23"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "93,22"
+       "value": "93,23"
       },
       {
        "name": "verhalten",

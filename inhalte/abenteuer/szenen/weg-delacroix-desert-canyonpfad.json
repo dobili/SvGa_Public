@@ -887,10 +887,10 @@
     {
       "name": "eidechse",
       "typ": "tier",
-      "feld": [39, 17],
+      "feld": [41, 17],
       "eigenschaften": {
-        "von": "39,17",
-        "bis": "45,17",
+        "von": "41,17",
+        "bis": "47,17",
         "verhalten": "flitzen"
       }
     },
@@ -907,10 +907,10 @@
     {
       "name": "wuestenhase",
       "typ": "tier",
-      "feld": [85, 17],
+      "feld": [85, 19],
       "eigenschaften": {
-        "von": "85,17",
-        "bis": "91,18",
+        "von": "85,19",
+        "bis": "91,20",
         "verhalten": "flitzen"
       }
     },

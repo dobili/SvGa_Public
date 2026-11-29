@@ -59,8 +59,8 @@ Bildschirmfoto. Du musst nicht alles auf einmal schicken.
       Die Heldin hat beide Augen frei (beim Standbild hängt der Pony über einem Auge; mit
       verdecktem Auge lassen sich die Stimmungen schlecht lesen). Passen beide Porträts?
       **Antwort:** „N2857 ok“ oder was anders sein soll (etwa Pony über dem Auge).
-**Starten:** unten in der Leiste „Abenteuer“, im Hauptmenü „Neues Spiel“. Am besten von vorn
-beginnen; ein alter Spielstand darf in der Beta verloren gehen.
+      **Starten:** unten in der Leiste „Abenteuer“, im Hauptmenü „Neues Spiel“. Am besten von vorn
+      beginnen; ein alter Spielstand darf in der Beta verloren gehen.
 
 **Schnell hinkommen:** Monatskarte (Pops in Riverton) oder Fernbus an der Kreuzung in Crossroads.
 Im Tagebuch steht die laufende Quest. Fehler im Spiel am schnellsten über Profil › Einstellungen ›

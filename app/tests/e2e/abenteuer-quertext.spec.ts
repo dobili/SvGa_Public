@@ -184,12 +184,12 @@ for (const g of GERAETE) {
       expect((r?.unten ?? 0) - (r?.oben ?? 0)).toBeGreaterThan(g.viewport.height * 0.85);
       expect(await imBild(page, "[data-testid='abenteuer-tagebuch']")).toBe(true);
       await expect(buch.locator(":scope > .knopf-haupt")).toBeInViewport({ ratio: 1 });
-      // Buch mit Lesezeichen (29.11.2026): Die Lesezeichen stehen im Bild, nur das Blatt rollt.
+      // Buch mit Lesezeichen (29.11.2026): Die Lesezeichen stehen im Bild, nur der Inhalt rollt.
       await expect(page.getByTestId("abenteuer-tagebuch-reiter-partien")).toBeInViewport();
-      const blatt = buch.locator(".abenteuer-buch-blatt");
+      const blatt = buch.locator(".abenteuer-buch-rolle");
       const rollt = await blatt.evaluate((e) => e.scrollHeight > e.clientHeight + 1);
       if (rollt) {
-        await wischeHoch(page, "[data-testid='abenteuer-tagebuch'] .abenteuer-buch-blatt");
+        await wischeHoch(page, "[data-testid='abenteuer-tagebuch'] .abenteuer-buch-rolle");
         expect(await blatt.evaluate((e) => e.scrollTop)).toBeGreaterThan(0);
       }
       await foto(page, "tagebuch", g.name);

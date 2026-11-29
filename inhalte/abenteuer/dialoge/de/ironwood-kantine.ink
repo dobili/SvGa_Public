@@ -343,7 +343,9 @@ In der Kantine bullert der Ofen. Sie sind alle da, Hank und Priya und ein Dutzen
 // Auftritt (Befund des Autors, 26.11.2026): Mama wartet unsichtbar in der Tür (orte.json,
 // auftritt.wartet „nicht mamaInKantine“) und kommt mit dieser Zeile herein, zu Big Joe.
 Als Mama in der Tür steht, wird es still wie in einer Kirche. #sprecher:erzaehler #schwenk:held #gehe:mama>bigJoe
-Big Joe steht auf. Er sagt nichts, sie sagt nichts. #sprecher:erzaehler #schwenk:bigJoe
+// Der Held geht nebenbei mit nach vorn (Spieler-Durchlauf 29.11.2026: Vom Eingang bis zum
+// Stahlbrett war „Weiter“ bei „Am Stahlbrett“ über 8 Sekunden gesperrt).
+Big Joe steht auf. Er sagt nichts, sie sagt nichts. #sprecher:erzaehler #schwenk:bigJoe #gehe:held>bigJoe>nebenbei
 Sie geht durch den ganzen langen Raum. Er kommt ihr drei Schritte entgegen und hält sie fest, als könnte sie zerbrechen. #sprecher:erzaehler #pause:2
 Laurie. #sprecher:bigJoe #stimmung:ueberrascht
 Du hättest noch mal klingeln können. #sprecher:mutter #stimmung:bitter

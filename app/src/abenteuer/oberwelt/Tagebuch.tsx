@@ -91,39 +91,43 @@ export function Tagebuch({
       data-testid="abenteuer-tagebuch"
     >
       <Tagebuchreiter offen={offen} beiWahl={schlageAuf} />
+      {/* Blatt mit Ringbindung am linken Rand (Wunsch des Autors, 29.11.2026); die Ringe stehen
+          fest, nur der Inhalt darin rollt. */}
       <div className="abenteuer-buch-blatt">
-        <header className="abenteuer-buch-kopf">
-          <h2>{tSpiel("tagebuch.titel")}</h2>
-          {/* Tageszeit der Spieluhr (regeln/spieluhr.ts, 22.11.2026) und Münzen (20.11.2026):
+        <div className="abenteuer-buch-rolle">
+          <header className="abenteuer-buch-kopf">
+            <h2>{tSpiel("tagebuch.titel")}</h2>
+            {/* Tageszeit der Spieluhr (regeln/spieluhr.ts, 22.11.2026) und Münzen (20.11.2026):
               immer sichtbar, über jeder Seite. */}
-          <p className="abenteuer-tagebuch-uhr" data-testid="abenteuer-tagebuch-uhr">
-            <Tageszeit stunde={stundeJetzt(stand)} tag={spieltag(stand)} />
-          </p>
-          <p
-            className="abenteuer-tagebuch-muenzen"
-            data-testid="abenteuer-tagebuch-muenzen"
-            title={tSpiel("tagebuch.muenzenErklaerung")}
-          >
-            <strong>{tSpiel("laden.muenzen", { anzahl: stand.muenzen })}</strong>
-          </p>
-        </header>
-        {TAGEBUCHSEITEN.map((seite) => (
-          <div
-            key={seite}
-            id={seitenId(seite)}
-            role="tabpanel"
-            aria-labelledby={reiterId(seite)}
-            className="abenteuer-buch-seite"
-            hidden={seite !== offen}
-            data-testid={`abenteuer-tagebuch-seite-${seite}`}
-          >
-            <p className="abenteuer-buch-seitentitel">
-              <Seitensymbol seite={seite} />
-              {tSpiel(`tagebuch.reiter.${seite}`)}
+            <p className="abenteuer-tagebuch-uhr" data-testid="abenteuer-tagebuch-uhr">
+              <Tageszeit stunde={stundeJetzt(stand)} tag={spieltag(stand)} />
             </p>
-            {seiten[seite]}
-          </div>
-        ))}
+            <p
+              className="abenteuer-tagebuch-muenzen"
+              data-testid="abenteuer-tagebuch-muenzen"
+              title={tSpiel("tagebuch.muenzenErklaerung")}
+            >
+              <strong>{tSpiel("laden.muenzen", { anzahl: stand.muenzen })}</strong>
+            </p>
+          </header>
+          {TAGEBUCHSEITEN.map((seite) => (
+            <div
+              key={seite}
+              id={seitenId(seite)}
+              role="tabpanel"
+              aria-labelledby={reiterId(seite)}
+              className="abenteuer-buch-seite"
+              hidden={seite !== offen}
+              data-testid={`abenteuer-tagebuch-seite-${seite}`}
+            >
+              <p className="abenteuer-buch-seitentitel">
+                <Seitensymbol seite={seite} />
+                {tSpiel(`tagebuch.reiter.${seite}`)}
+              </p>
+              {seiten[seite]}
+            </div>
+          ))}
+        </div>
       </div>
       <button type="button" className="knopf-haupt" onClick={beiSchliessen}>
         {tSpiel("tagebuch.schliessen")}

@@ -179,7 +179,12 @@ async function fasseAn(
     await nimmAusgang(lauf, planer, wissen, ding.name);
     return;
   }
-  const ergebnis = await geheAn(lauf, wissen, ding.felder);
+  const felder = ding.figur ? await figurenfelder(lauf, ding) : ding.felder;
+  if (felder.length === 0) {
+    lauf.messung.log(`  ${ding.name} steht gerade nicht auf der Karte (versetzt oder fort)`);
+    return;
+  }
+  const ergebnis = await geheAn(lauf, wissen, felder);
   lauf.messung.log(`An ${wissen.kennung}.${ding.name} (${ziel.grund}): ${ergebnis}`);
   if (ergebnis === "aktion") {
     const aktion = lauf.seite.getByTestId("abenteuer-aktion");
@@ -273,4 +278,21 @@ export async function weltschritt(lauf: Lauf, daten: Spieldaten, planer: Planer)
   // Ein Ziel, zu dem der Weg nicht aufgeht, zählt als Versuch (sonst liefe der Planer im Kreis).
   if (!gegangen) planer.merke(ziel);
   return true;
+}
+
+/**
+ * Wo eine Figur jetzt steht (oberwelt/figurenblick.ts): Ein Dialog kann sie mit `#gehe` versetzt
+ * haben (Abe am Leuchtturm, Victor in der Halle). Ohne Blick (ältere App) die Felder der Szene;
+ * steht sie nicht auf der Karte, keine Felder.
+ */
+async function figurenfelder(lauf: Lauf, ding: Ding): Promise<Ding["felder"]> {
+  const blick = await lauf.seite
+    .evaluate(() => {
+      const f = (globalThis as { __abenteuerFiguren?: () => unknown }).__abenteuerFiguren;
+      return f ? f() : null;
+    })
+    .catch(() => null);
+  if (!blick || typeof blick !== "object") return ding.felder;
+  const feld = (blick as Record<string, { x: number; y: number }>)[ding.name];
+  return feld ? [{ x: feld.x, y: feld.y }] : [];
 }

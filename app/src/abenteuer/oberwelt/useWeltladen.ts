@@ -34,6 +34,7 @@ import { figurennamen, KACHELSATZ, ladeWelt, type Weltdaten } from "./weltdaten"
 import { figurobjekte } from "../regeln/sichtsperre";
 import { auftrittsplan, type Aufstellung } from "../regeln/auftritt";
 import { gemerkteAufstellung, merkeAufstellung } from "./auftrittsgedaechtnis";
+import { meldeFigurenblick } from "./figurenblick";
 import { begleiterStart } from "./gefolgedaten";
 import { INNEN_FIGURFAKTOR } from "./weltmassstab";
 import { meldeStandquelle } from "./sicherungswunsch";
@@ -116,6 +117,7 @@ function starteSpiel(
 ): () => void {
   const rahmen = a.rahmen.current;
   if (!rahmen) return () => undefined;
+  meldeFigurenblick(k); // für den Spieler-Durchlauf: wo Figuren nach #gehe stehen
   const uebergaenge = w.ort.ausloeser
     .filter((x) => x.art === "uebergang" && (!x.karte || x.karte === w.kennung))
     .map((x) => x.name);

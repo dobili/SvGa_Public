@@ -14,7 +14,10 @@ Stand: 29.11.2026, spät (Haupt-Chat): **Prüfwerkzeug geschärft, zwei Fehler i
   rv8MietshausB); Diner-Obergrenzen auf 0. Blockhütten ld14: Angabe 80 × 80, Rahmen, Teilbereich
   und Sortierlinie decken die 13 px darunter; bleibt so.
 
-**Nächster Schritt:** eiliger Spieler, Frage an den Autor: Wartezeit bei Pruitt und Mama (je 8 s, sprechen danach).
+- Eiliger Spieler (doppelt tippen, erste Antwort, Abbrüche): Akt 1 bis in Akt 2 in 40 Minuten,
+  0 Funde.
+
+**Nächster Schritt:** Frage an den Autor: Wartezeit bei Pruitt und Mama (je 8 s, sprechen danach).
 
 Stand: 29.11.2026, abends (Haupt-Chat, Schach-Abenteuer): **Befunde des Autors behoben, Spieler-Durchlauf bis zum Abspann.**
 

@@ -217,6 +217,10 @@ export async function spielePartie(
         `Partie ${p?.kennung ?? "?"} steht seit ${STILLSTAND_MS / 1000} s`,
       );
       letzteAenderung = Date.now();
+      // Formen, die der Durchlauf nicht spielen kann (Tandem mit zwei Brettern und Tasche,
+      // Durchlauf Akt 4, 29.11.2026): aufgeben statt endlos warten; der Befund bleibt stehen.
+      lauf.messung.log(`  Partie ${p?.kennung ?? "?"}: steht, der Durchlauf gibt auf`);
+      await gibAuf(lauf);
     }
     if (lage.dialog) {
       await bedieneDialog(lauf, lage, g);

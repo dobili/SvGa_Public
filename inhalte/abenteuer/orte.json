@@ -1949,7 +1949,8 @@
           "name": "henrik",
           "karte": "lockport.gasthaus",
           "art": "dialog",
-          "dialog": "lockport-gasthaus.henrik"
+          "dialog": "lockport-gasthaus.henrik",
+          "aktion": "sprechen"
         },
         {
           "name": "fundKegel",

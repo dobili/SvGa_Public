@@ -205,7 +205,8 @@ Jetzt weißt du, was du lernen willst. #sprecher:ambrose #stimmung:laechelt
 - else:
     Draußen dämmert es. Ihr habt lange gespielt. #sprecher:erzaehler #licht:abend #geraeusch:grillen #uhr:abend
     Durch das Fenster zirpen Grillen. #sprecher:erzaehler
-    Du hast zweimal gefragt, bevor du gezogen hast. Die meisten, gegen die ich spielte, haben in ihrem Leben nicht zweimal gefragt. #sprecher:ambrose #stimmung:laechelt
+    // Befund des Autors 29.11.2026: „zweimal gefragt“ stimmte nicht, gefragt hat Ambrose.
+    Du hast hingesehen, bevor du gezogen hast. Die meisten, gegen die ich spielte, haben das ihr Leben lang nicht getan. #sprecher:ambrose #stimmung:laechelt
 }
 Der Fingerzeig bleibt dir. Die Figur zeige ich. #sprecher:ambrose #stimmung:laechelt
 Den Zug findest du selbst. #sprecher:ambrose #stimmung:laechelt

@@ -209,6 +209,10 @@
           "type": "string",
           "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9_]*$"
         },
+        "aktion": {
+          "description": "dialog: Text des Aktionsknopfs. Ohne Angabe „Ansehen“ (Dinge: Fahrplan, Schild, Fernrohr); „sprechen“ für Personen, die als Auslöser stehen (Henrik im Gasthaus). Befund des Autors 29.11.2026: Am Zettel der Haltestelle stand „Sprechen“.",
+          "enum": ["sprechen", "ansehen"]
+        },
         "nachher": {
           "description": "uebergang mit dialog: Der Dialog läuft nach dem Wechsel auf der Zielkarte (Ankunft zu Fuß, die beschreibt, was dort zu sehen ist; die Kamera kann dorthin schwenken). Gilt `wenn` nicht, läuft er wie sonst vor dem Wechsel, und der Held bleibt.",
           "type": "boolean"

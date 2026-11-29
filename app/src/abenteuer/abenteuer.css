@@ -373,8 +373,18 @@ body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
   z-index: 1;
   /* Ein Band in Fensterfarbe über die ganze Breite hinter dem Knopf, oben etwas Luft: Der Schatten
      reicht weit zur Seite, clip-path schneidet ihn auf die Höhe des Knopfs zu. */
-  box-shadow: 0 0 0 100vw rgb(245 240 230);
-  clip-path: inset(calc(var(--raster) * -1) -100vw calc(var(--raster) * -2) -100vw);
+  /* Erst der Pixelrahmen des Knopfs (spielfarben.css), dann das Band: Vorher ersetzte das Band den
+     Rahmen („Weiter“ stand als bloßer Text da), und es reichte eine Rasterbreite über den Knopf und
+     schnitt ◀ ▶ der Vorführung unten ab (Befund des Autors, 29.11.2026). Jetzt reicht es oben nur
+     so weit wie der Rahmen. */
+  box-shadow:
+    0 calc(var(--spiel-pixel) * -1) 0 0 var(--knopf-rand, transparent),
+    0 var(--spiel-pixel) 0 0 var(--knopf-rand, transparent),
+    calc(var(--spiel-pixel) * -1) 0 0 0 var(--knopf-rand, transparent),
+    var(--spiel-pixel) 0 0 0 var(--knopf-rand, transparent),
+    inset 0 calc(var(--spiel-pixel) * -1) 0 0 var(--knopf-kante, transparent),
+    0 0 0 100vw rgb(245 240 230);
+  clip-path: inset(calc(var(--spiel-pixel) * -1) -100vw calc(var(--raster) * -2) -100vw);
 }
 
 /* Die Kartenleiste in der Partie (Erweiterungspunkt, Entscheidung A4). */

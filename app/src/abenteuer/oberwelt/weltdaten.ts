@@ -362,7 +362,11 @@ export function aktionFuer(w: Weltdaten, treffer: Ausloesertreffer | null): stri
   const a = ausloeserFuer(w.ort, w.kennung, treffer.name);
   if (!a) return null;
   if (a.art === "gegenstand") return tSpiel("oberwelt.aktion.ansehen");
-  if (a.art === "dialog") return tSpiel("oberwelt.aktion.sprechen");
+  // Dialog-Auslöser sind meist Dinge: „Ansehen“; Personen tragen `aktion: "sprechen"` (Befund des
+  // Autors 29.11.2026: am Zettel der Haltestelle stand „Sprechen“).
+  if (a.art === "dialog") {
+    return tSpiel(a.aktion === "sprechen" ? "oberwelt.aktion.sprechen" : "oberwelt.aktion.ansehen");
+  }
   return null;
 }
 

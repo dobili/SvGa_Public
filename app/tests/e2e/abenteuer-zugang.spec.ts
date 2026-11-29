@@ -22,6 +22,13 @@ import { ladeAbenteuerpaket } from "./abenteuer-paket";
 
 /** Schwere und kritische Verstöße im Spiel (leichte nehmen wir in Kauf, wie barrierefreiheit.spec.ts). */
 async function schwereVerstoesse(page: Page): Promise<string[]> {
+  // Einblendungen ans Ende spulen (Startbild: Hinweis „Überspringen“ blendet über 0,4 s ein; mitten
+  // darin maß axe den halben Kontrast, CI 29.11.2026). Endlose Animationen (Blinken) bleiben.
+  await page.evaluate(() => {
+    for (const a of document.getAnimations()) {
+      if (a.effect?.getTiming().iterations !== Infinity) a.finish();
+    }
+  });
   // Die Phaser-Fläche ist Bild ohne Text; ihre Bedienung läuft über Steuerkreuz und Aktion.
   const ergebnis = await new AxeBuilder({ page }).exclude(".abenteuer-welt canvas").analyze();
   const axe = ergebnis.violations

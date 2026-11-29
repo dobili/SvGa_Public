@@ -9,9 +9,13 @@
  * selbst aus dem Bogen (Leinwand). Fehlt ein Bogen (die Heldin, bis der Autor sie in PixelLab
  * erstellt hat, ebenso Victoria), steht ein Platzhalter da; im Spiel gilt dann der Held
  * (regeln/heldfigur.ts) bzw. der Bogen von Victor (regeln/rivalform.ts).
- * Abhängigkeiten: oberwelt/figurbogen.ts (Bogen suchen, ohne Phaser), regeln/heldfigur.ts, i18n.
+ * Hat das Paket ein Porträt der Figur (portraets/gross/<figur>.png), steht es statt des Standbilds
+ * im Knopf (Wunsch des Autors, 29.11.2026).
+ * Abhängigkeiten: oberwelt/figurbogen.ts (Bogen suchen, ohne Phaser), regeln/heldfigur.ts, i18n,
+ * useHeldportraet.ts.
  */
 import { useEffect, useRef, useState } from "react";
+import { useHeldportraet } from "./useHeldportraet";
 import { t, type Textschluessel } from "../../i18n/sprache";
 import { figurenbildAdresse, istGrossbogen } from "../oberwelt/figurbogen";
 import { HELDFIGUREN } from "../regeln/heldfigur";
@@ -24,6 +28,8 @@ const GROSS = 32;
 const KLEIN_BREITE = 16;
 /** Kantenlänge des Vorschaubilds in Bildpunkten der Leinwand. */
 const VORSCHAU = 32;
+/** Kantenlänge des Porträts im Wahlknopf (CSS-Pixel, 64 × 64 einfach). */
+const PORTRAET_PX = 64;
 
 /** Zeichnet das Standbild nach unten auf die Leinwand; false, wenn der Bogen fehlt. */
 async function zeichneVorschau(leinwand: HTMLCanvasElement, bogen: string): Promise<boolean> {
@@ -59,6 +65,8 @@ function Wahlknopf({
   beiWahl: () => void;
 }) {
   const { bogen } = wahl;
+  // Porträt statt Spielfigur, wenn das Paket eines hat (Wunsch des Autors, 29.11.2026).
+  const portraet = useHeldportraet(bogen, true);
   const leinwand = useRef<HTMLCanvasElement>(null);
   const [bildDa, setzeBildDa] = useState(false);
   useEffect(() => {
@@ -85,8 +93,17 @@ function Wahlknopf({
       data-testid={wahl.testid}
       onClick={beiWahl}
     >
-      <canvas ref={leinwand} width={VORSCHAU} height={VORSCHAU} hidden={!bildDa} />
-      {!bildDa && (
+      {portraet && (
+        <img
+          className="abenteuer-heldportraet"
+          src={portraet}
+          alt=""
+          width={PORTRAET_PX}
+          height={PORTRAET_PX}
+        />
+      )}
+      <canvas ref={leinwand} width={VORSCHAU} height={VORSCHAU} hidden={!bildDa || !!portraet} />
+      {!bildDa && !portraet && (
         <span className="abenteuer-heldwahl-platzhalter" aria-hidden="true">
           ?
         </span>

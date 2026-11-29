@@ -234,3 +234,12 @@
   flex-direction: column;
   gap: calc(var(--raster) / 2);
 }
+
+/* Porträt des Helden statt der Spielfigur (Wunsch des Autors, 29.11.2026): scharfe Pixel, ein
+   schmaler Rahmen in Gold wie die Porträts im Dialog. */
+.abenteuer-heldportraet {
+  display: block;
+  image-rendering: pixelated;
+  border: 2px solid var(--spiel-gold-tief);
+  background: var(--spiel-creme);
+}

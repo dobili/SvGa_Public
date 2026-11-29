@@ -22,6 +22,7 @@ import { t, tZahl } from "../../i18n/sprache";
 import { ERSATZFIGUR, heldbogenpfad } from "../regeln/heldfigur";
 import type { Abenteuerstand, Sicherung } from "../schnittstelle/spielstand";
 import { Figurrahmen } from "./Figurrahmen";
+import { useHeldportraet } from "./useHeldportraet";
 import { useFigurbogen } from "./useFigurbogen";
 import { akttext, nadeltext, orttext, platzzeile, zuletzttext } from "./platztext";
 import type { Platzzeile } from "./speicherplaetze";
@@ -33,8 +34,13 @@ import { Schriftzug } from "./Schriftzug";
 /** Vergrößerung der Figur in Fortsetzen und Ladeliste. */
 const FIGUR_GROSS = 3;
 const FIGUR_KLEIN = 2;
+/** Kantenlänge des Porträts je Stufe der Vergrößerung (Fortsetzen 96 px, Ladeliste 64 px). */
+const PORTRAET_PX = 32;
 
-/** Die Figur des Helden eines Stands als Standbild; ohne Paketbild nichts. */
+/**
+ * Der Held eines Stands: sein Porträt (Wunsch des Autors, 29.11.2026), sonst die Figur als
+ * Standbild; ohne Paketbild nichts.
+ */
 function Heldbild({
   stand,
   bilder,
@@ -44,12 +50,25 @@ function Heldbild({
   readonly bilder: boolean;
   readonly massstab: number;
 }) {
+  const portraet = useHeldportraet(stand.held.figur, bilder);
   const gewaehlt = useFigurbogen(heldbogenpfad(stand.held.figur), bilder);
   const ersatz = useFigurbogen(heldbogenpfad(ERSATZFIGUR), bilder);
   const bogen = gewaehlt ?? ersatz;
+  const kante = PORTRAET_PX * massstab;
   return (
     <span className="abenteuer-platzbild">
-      {bogen && <Figurrahmen bogen={bogen} massstab={massstab} />}
+      {portraet ? (
+        <img
+          className="abenteuer-heldportraet"
+          src={portraet}
+          alt=""
+          width={kante}
+          height={kante}
+          data-testid="abenteuer-heldportraet"
+        />
+      ) : (
+        bogen && <Figurrahmen bogen={bogen} massstab={massstab} />
+      )}
     </span>
   );
 }

@@ -27,6 +27,7 @@ VAR finchBauerEGezaehlt = false
 // ---------------------------------------------------------------- Juniper am Canyonrand
 
 === juniper ===
+{not amplatz: -> juniper_unterwegs}
 {juniperGetroffen:
     {~Drei Schachs, drei Echos. Dann ist die Partie vorbei.|Das Seil hält. Das Brett auch.|Hinter der Staubstraße liegt Ghost Town. Niemand wohnt da, fast niemand.} #sprecher:juniper #stimmung:laechelt
     -> juniper_angebot
@@ -110,6 +111,9 @@ VAR gefundenSeite11 = false
 VAR gefundenFinchBauerE = false
 // Setzt die Hülle nach jeder gespielten Runde, auch ohne Bestehen (regeln/dialogvariablen.ts).
 VAR wegPinewoodGhostTafelVersucht = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
 
 // ---------------------------------------------------------------- Ereignis: Das Gespenst der Tankstelle (Dokument 15, 2.12)
 // Akt 4. Draußen die verlassene Tankstelle, drinnen der Greifarm Z-1 (Innenraum wegPinewoodGhost.tankstelle).
@@ -214,3 +218,12 @@ Eine Kletterwand mit zwei Routen ragt über die Kante. Die Griffe sind bunt, die
 Ein Autowrack, rot vom Rost und vom Sand. Im Handschuhfach liegt eine Straßenkarte von 1962. #sprecher:erzaehler
 -> END
 // <<< Runde 6 (mittel-4)
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt juniper zu manchen Stunden
+// woanders hin (Bank am Canyonrand);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== juniper_unterwegs ===
+Juniper sitzt auf einer Bank am Canyonrand, das Seil aufgerollt neben sich, und sieht in die Schlucht hinunter. #sprecher:erzaehler
+Feierabend für das Seil. Das Echo arbeitet weiter. #sprecher:juniper #stimmung:lacht
+-> END

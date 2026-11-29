@@ -162,7 +162,18 @@
           "additionalProperties": false,
           "properties": {
             "von": { "type": "string", "minLength": 1 },
-            "wartet": { "type": "string", "minLength": 1 }
+            "wartet": { "type": "string", "minLength": 1 },
+            "vorbei": {
+              "description": "Vorbeilauf (Befund des Autors, 28.11.2026; app/src/abenteuer/regeln/vorbeilauf.ts): Die Figur wartet unsichtbar auf dem Feld `von` (\"x,y\", außerhalb des Bildes); kommt der Held bis auf `radius` Felder (Luftlinie) an ihren Platz, beginnt ihr Dialog mit `angesprochen`, die Hülle setzt die Dialogvariable `merker`, und das `#gehe` der ersten Erzählzeile holt sie herein. Mit gesetztem Merker steht sie auf der Karte nicht mehr (Tessa, die Joggerin).",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["von", "radius", "merker"],
+              "properties": {
+                "von": { "type": "string", "pattern": "^\\d+,\\d+$" },
+                "radius": { "type": "integer", "minimum": 1, "maximum": 12 },
+                "merker": { "type": "string", "pattern": "^[A-Za-z]\\w*$" }
+              }
+            }
           }
         }
       }

@@ -59,6 +59,7 @@ from pipeline.abenteuer.bauteilgeometrie import (
     zellen,
 )
 from pipeline.abenteuer.bauteilkanten import kanten, richtung, zugaenge
+from pipeline.abenteuer.bauteiltiefe import HALBE_KACHEL
 from pipeline.abenteuer.bauteiltypen import (
     BEGEHBAR,
     FUSS,
@@ -263,7 +264,7 @@ def _linie(erg: Ableitung, teile: list[dict], flaechen: set[Zelle]) -> None:
     """Sortierlinie, Bodenbereiche und Bodenebene (Regeln im Dateikopf)."""
     stufen = [t["rahmen"] for t in teile if t["typ"] == "sitzstufe" and t.get("richtung", "unten") != "oben"]
     if erg.koerper:
-        erg.sortierlinie = max(g[3] for g in erg.koerper)
+        erg.sortierlinie = max(g[3] for g in erg.koerper) - HALBE_KACHEL
     elif stufen:
         erg.sortierlinie = min(s[1] for s in stufen)  # auf den Stufen vor Lehne und Pfosten
     elif erg.sperre and not (
@@ -277,7 +278,8 @@ def _linie(erg: Ableitung, teile: list[dict], flaechen: set[Zelle]) -> None:
     elif erg.boden:
         erg.ebene = "boden"
         return
-    linie = erg.sortierlinie or 0
+    # Bodenbereiche reichen bis zum Fuß des Körpers, nicht nur bis zur Linie eine halbe Kachel darüber.
+    linie = (erg.sortierlinie or 0) + (HALBE_KACHEL if erg.koerper else 0)
     for t in (t for t in teile if t["typ"] in BEGEHBAR - {"sitzstufe"}):
         x0, y0, x1, y1 = t["rahmen"]
         if y0 < linie:

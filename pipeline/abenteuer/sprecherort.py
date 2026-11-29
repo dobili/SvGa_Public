@@ -32,6 +32,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from pipeline.abenteuer.figurenort import DATEN, _dateiorte, _fluss, lade_orte
+from pipeline.abenteuer.ortstreue_ink import ist_abseits
 from pipeline.abenteuer.sprecherort_geprueft import GEMELDET, GEPRUEFT
 
 # Schlaf und Bett des Helden („du“): wach liegen, einschlafen, die Augen fallen zu, im Bett.
@@ -144,7 +145,8 @@ def _zeilenfunde(datei: str, fluss, ort: dict, namen: dict[str, str], figuren) -
         genannt = _genannte(text, namen) & auf_karte
         if "sprecher:erzaehler" in marken and KOMMT.search(text):
             funde += [Kandidat("kommt", f, stelle, text.strip()) for f in genannt - gefuehrt]
-        if "sprecher:erzaehler" in marken and SITZT.search(text):
+        # Abseits vom Szenenplatz (…_unterwegs) prüft ortstreue.py die Haltung gegen den Tagesablauf.
+        if "sprecher:erzaehler" in marken and SITZT.search(text) and not ist_abseits(zeile.knoten):
             funde += [Kandidat("sitzt", f, stelle, text.strip()) for f in genannt - sitzende]
         if RUFT.search(text):
             sprecher = set(SPRECHER.findall(zeile.text)) | genannt

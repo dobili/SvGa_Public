@@ -40,10 +40,15 @@ VAR initialenGefunden = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR ablauf = "szene"
 
 // ---------------------------------------------------------------- Mr. Abernathy
 
 === bibliothekar ===
+{not amplatz: -> bibliothekar_unterwegs}
 {
 - not abernathyGetroffen: -> bibliothekar_sucht
 - parkbankRaetselBestanden and not abernathyBrief: -> bibliothekar_brief
@@ -141,6 +146,7 @@ Auf der Bank liegt ein kleines grünes Brett mit Magnetfiguren. Daneben ein Zett
 // ---------------------------------------------------------------- Jo
 
 === skater_jo ===
+{not amplatz: -> skater_jo_unterwegs}
 {
 - not joGetroffen: -> jo_erstes_treffen
 - limoGefragt and hatLimo and not limoGebracht: -> jo_limo_gebracht
@@ -367,4 +373,22 @@ Ins Geländer hat jemand Buchstaben geritzt: „M. W. + E. C. 1952“. #sprecher
         Einer entwischt dir noch. Zähl seine Felder, eins nach dem anderen. #sprecher:ambrose #stimmung:nachdenklich
     }
 }
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt abernathy zu manchen Stunden
+// woanders hin (Park (Bank) und nachts Diner);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== bibliothekar_unterwegs ===
+{ablauf == "nacht": Im Diner sitzt Mr. Abernathy an einem runden Tisch, vor sich eine Tasse Tee und ein Buch ohne Umschlag.|Mr. Abernathy sitzt auf der langen Bank im Park, die Thermoskanne neben sich, und liest.} #sprecher:erzaehler
+Lesen ist auch eine Art zu suchen. Nur im Sitzen. #sprecher:abernathy #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt skaterJo zu manchen Stunden
+// woanders hin (Bank am Rand des Parks, nachts Diner);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== skater_jo_unterwegs ===
+{ablauf == "nacht": Jo sitzt im Diner in einer Nische, das Board unter dem Tisch, und isst Pommes, eine nach der anderen.|Jo sitzt auf einer Bank am Rand des Parks, das Board quer über den Knien, und schraubt an einer Achse.} #sprecher:erzaehler
+Feierabend für die Rollen. #sprecher:skaterJo #stimmung:laechelt
 -> END

@@ -1,6 +1,6 @@
 # Was noch zu tun ist (für den Autor)
 
-Stand: 28.11.2026, Version 0.3.56 (aufgeräumt: Überholtes und Doppeltes ist gelöscht und in
+Stand: 29.11.2026, Version 0.3.57 (aufgeräumt: Überholtes und Doppeltes ist gelöscht und in
 `docs/ENTSCHEIDUNGEN.md` bzw. `docs/spiel/ENTSCHEIDUNGEN.md` festgehalten, der Rest nach Ort und
 Bereich geordnet). **Diese Datei ist die einzige, die du brauchst:** Hier steht
 alles, was du testen oder entscheiden sollst, mit allen Informationen dazu, und nur, was noch
@@ -184,6 +184,36 @@ Fehler melden.
 
 ### Spiel: überall, nebenbei beim Durchspielen
 
+- [ ] N2850. **Porträts für alle, die sprechen (29.11.2026):** Jede Person mit eigenem Text hat
+      jetzt ein Porträt im Gemini-Stil (67 Figuren), dazu jeder Statistentyp (26 Porträts, etwa
+      Angler, Gärtnerin, Kind). Bitte beim Durchspielen achten: Kommt irgendwo noch das graue
+      Ersatzbild? Passt das Porträt zur Figur auf der Karte (Haar, Kleidung, Hautton; besonders
+      Earl und Mr. Ngata)?
+      **Antwort:** „N2850 ok“ oder Name der Figur mit dem falschen oder fehlenden Porträt.
+- [ ] N2851. **Dialoge passen zum Ort im Tagesablauf (29.11.2026):** Wer nach Tagesablauf
+      unterwegs ist (Mr. Dunmore auf der Bank am Fluss statt in der Werkstatt, die Zwillinge,
+      Nia und 36 weitere Personen), sagt jetzt eine eigene Fassung, die zu diesem Ort und zur
+      Tageszeit passt (kein „Guten Morgen“ am Abend, keine Drechselbank auf der Parkbank). Bitte
+      Personen zu verschiedenen Uhrzeiten ansprechen: Passt, was sie sagen, zu dem, wo sie
+      gerade stehen oder sitzen?
+      **Antwort:** „N2851 ok“ oder Person, Uhrzeit und Ort, an dem es nicht passt.
+- [ ] N2852. **Victor (oder Victoria) an der Haltestelle in Cedar Creek (29.11.2026):** Der Rivale
+      steht jetzt an der Bushaltestelle unter dem Plakat, so wie sein Dialog es erzählt; in
+      Maple Falls wartet Juno an der Haltestelle. Stimmt das Bild mit dem Text?
+      **Antwort:** „N2852 ok“ oder was nicht passt.
+- [ ] N2853. **Tessa läuft vorbei, Juno nur einmal (29.11.2026):** Tessa, die Läuferin, steht
+      nicht mehr herum und springt nicht mehr weg: Sie kommt ins Bild gelaufen, wenn du in ihre
+      Nähe kommst, spricht dich an und läuft zum Kartenrand weiter; du kannst gleich weitergehen.
+      Juno ist beim Kartenwechsel am Ortsschild nicht mehr kurz doppelt zu sehen, sie geht als
+      Begleiterin mit.
+      **Antwort:** „N2853 ok“ oder was bei Tessa oder Juno noch springt.
+- [ ] N2854. **Hinter Häusern und Dächern (29.11.2026):** Die Kollision aller Gebäude kommt jetzt
+      aus ihren Bauteilen (Wände, Treppen, Veranden, Geländer, Dächer), in allen vier Akten. Du
+      kannst auf Veranden und Treppen, hinter Zäune und Stände; der Held wird hinter Dächern
+      verdeckt und vor Treppen gezeichnet. Bitte achten: Läufst du irgendwo durch eine Wand,
+      bleibst du vor etwas Begehbarem hängen, oder steht der Held sichtbar falsch vor oder
+      hinter einem Haus?
+      **Antwort:** „N2854 ok“ oder Ort und Haus.
 - [ ] N2637. **Was überall gilt (Spielhilfe, Teil 1):** Die Hinweise je Akt stehen jetzt in den
       Abschnitten Akt 1 bis Akt 4 darunter (N2654 bis N2658).
       · Karte dreifach, Figuren zweifach vergrößert: Figuren kleiner und schärfer. Alle Türen haben

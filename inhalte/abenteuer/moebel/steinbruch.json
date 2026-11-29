@@ -315,7 +315,35 @@
       "blick": "unten",
       "zustand": "alt",
       "stil": "industrie",
-      "sortierlinie": 96
+      "maske_fein": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "..###################...",
+        "..###################...",
+        "..###################...",
+        "..###################...",
+        "..###################...",
+        "..###################...",
+        "..###################...",
+        "..###################...",
+        "..###################...",
+        "..###################...",
+        "..###################...",
+        "..###################...",
+        "..###################...",
+        "..###################...",
+        "..###################...",
+        "..###################...",
+        "..###################...",
+        "..###################...",
+        "..###################...",
+        "...#..............###..."
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
+      "maske": ["......", "#####.", "#####.", "#####.", "#####.", "#####."],
+      "sortierlinie": 88
     },
     "st5Stollenmund": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_4_23.png",
@@ -485,7 +513,29 @@
         [1, 4],
         [2, 4]
       ],
-      "hinweis": "Stolleneingang im Fels mit Holzrahmen, ohne Schild (Gemini 15.11.2026), Fels in den Farben der Grubenwand umgefärbt"
+      "hinweis": "Stolleneingang im Fels mit Holzrahmen, ohne Schild (Gemini 15.11.2026), Fels in den Farben der Grubenwand umgefärbt",
+      "maske_fein": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
+        "###..........###",
+        "................",
+        ".............###"
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
+      "maske": ["....", "####", "####", "#..#"],
+      "sortierlinie": 48,
+      "teilbereiche": [{"rechteck": [0, 54, 64, 64], "sortierlinie": 56}]
     },
     "st20StollenmundGrau": {
       "quelle": "spiel/eigene/stollenmund_grau.png",

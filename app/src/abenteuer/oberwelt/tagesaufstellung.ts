@@ -58,7 +58,7 @@ export function nachUhr<T extends object>(
   const ziele = new Set(
     [...zielangaben(stand, daten), ...kommende].flatMap((z) => (z?.objekt ? [z.objekt] : [])),
   );
-  const fest = festgehaltene(ort.figuren, zuordnung, ziele, variablen);
+  const fest = festgehaltene(ort.figuren, zuordnung, ziele, variablen, ablaeufe);
   return nachTagesablauf(karte, {
     karte: kennung,
     stunde,
@@ -66,5 +66,6 @@ export function nachUhr<T extends object>(
     fest,
     fort: fortgeschickte(ort.figuren, zuordnung, variablen),
     ablaeufe,
+    innen: ort.karten.find((k) => k.kennung === kennung)?.innen === true,
   });
 }

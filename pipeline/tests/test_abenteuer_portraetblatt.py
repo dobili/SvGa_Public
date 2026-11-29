@@ -11,7 +11,7 @@ pytest.importorskip("PIL")  # in Actions ohne Pillow übersprungen, wie die übr
 
 from PIL import Image  # noqa: E402
 
-from pipeline.abenteuer.portraetblatt import FELD, blockgroesse, schneide  # noqa: E402
+from pipeline.abenteuer.portraetblatt import FELD, blockgroesse, ist_grund_streng, schneide  # noqa: E402
 
 ZELLE, LINIE, BLOCK = 120, 4, 6
 BREIT, HOCH = 12, 16  # echtes Pixelbild je Fassung
@@ -86,3 +86,17 @@ def test_weisse_linien_und_gruener_saum_fallen_weg():
         if ergebnis.getpixel((x, y))[3]
     }
     assert SAUM not in sichtbar and WEISS not in sichtbar
+
+
+def test_streng_laesst_gruene_kleidung_stehen():
+    """--streng: nur leuchtendes Grund-Grün wird durchsichtig, eine grüne Jacke bleibt (Tamsin)."""
+    assert ist_grund_streng((14, 247, 5))
+    assert not ist_grund_streng((96, 181, 88))
+    jacke = (96, 181, 88)
+    blatt = Image.new("RGB", (3 * ZELLE, 2 * ZELLE), (14, 247, 5))
+    for feld in range(6):
+        x0, y0 = (feld % 3) * ZELLE + 30, (feld // 3) * ZELLE + 30
+        blatt.paste(jacke, (x0, y0, x0 + 60, y0 + 60))
+    weit, streng = schneide(blatt), schneide(blatt, streng=True)
+    assert weit.getbbox() is None  # die weite Grenze hält die Jacke für Grund
+    assert streng.getpixel((FELD // 2, FELD - 1))[3] == 255

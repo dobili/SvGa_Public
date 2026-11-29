@@ -34,6 +34,7 @@ import { figurennamen, KACHELSATZ, ladeWelt, type Weltdaten } from "./weltdaten"
 import { figurobjekte } from "../regeln/sichtsperre";
 import { auftrittsplan, type Aufstellung } from "../regeln/auftritt";
 import { gemerkteAufstellung, merkeAufstellung } from "./auftrittsgedaechtnis";
+import { begleiterStart } from "./gefolgedaten";
 import { INNEN_FIGURFAKTOR } from "./weltmassstab";
 import { meldeStandquelle } from "./sicherungswunsch";
 
@@ -85,7 +86,8 @@ function auftrittFuer(w: Weltdaten, vorher: Aufstellung | null) {
     wartend: w.auftritt.wartend,
     geister: w.geister,
   };
-  return { plan: auftrittsplan(vorher, w.kennung, lage), von: w.auftritt.von };
+  const plan = auftrittsplan(vorher, w.kennung, lage);
+  return { plan, von: w.auftritt.von, start: w.auftritt.start };
 }
 
 /**
@@ -156,6 +158,8 @@ function starteSpiel(
       heldfigur: w.heldfigur,
       figurenbilder: w.figurenbilder,
       begleiter: w.begleiter,
+      // Ein neuer Begleiter geht von seinem Platz los (gefolgedaten.ts, Juno am Ortsschild).
+      begleiterStart: begleiterStart(w.ort, w.begleiter, vorher, w.kennung),
       figurstandbilder: w.figurstandbilder,
       geister: w.geister,
       moebel: w.moebel,

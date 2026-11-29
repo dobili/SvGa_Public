@@ -9,14 +9,23 @@
  * einem ruhigen Takt nach (kein Eingriff in jedes Bild der Szene) und liest Stand, Welt und `frei`
  * über Refs. Gemerkt wird beim Losgehen, nicht am Ende des Gesprächs: Wer es abbricht, wird in
  * diesem Schritt nicht noch einmal angesprochen.
- * Abhängigkeiten: kern.ts, eingang.ts, ansprechziel.ts, ansprechschicht.ts, regeln/ansprechen.ts.
+ * Vorbeilauf (28.11.2026, vorbeilauf.ts): Im selben Takt beginnt das Gespräch einer Figur, die
+ * unsichtbar wartet, bis der Held vorbeikommt (Tessa, die Joggerin), mit denselben Sperren.
+ * Abhängigkeiten: kern.ts, eingang.ts, ansprechziel.ts, ansprechschicht.ts, vorbeilauf.ts,
+ * regeln/ansprechen.ts.
  */
 import { useEffect, useRef } from "react";
-import { ansprechGesperrt, nachAnsprechen, schonAngesprochen } from "../regeln/ansprechen";
+import {
+  ANSPRECHWEITE,
+  ansprechGesperrt,
+  nachAnsprechen,
+  schonAngesprochen,
+} from "../regeln/ansprechen";
 import { figurVorDemHelden, kommZumHelden } from "./ansprechschicht";
 import { ansprechziele } from "./ansprechziel";
 import { eingangsdialog } from "./eingang";
 import { szeneAus, type Oberweltkern } from "./kern";
+import { loeseVorbeilaufAus } from "./vorbeilauf";
 
 /** So oft sieht der Hook nach (ms): Im Gehen legt der Held in der Zeit weniger als ein Feld zurück. */
 const TAKT_MS = 200;
@@ -61,6 +70,15 @@ export function useAnsprechen(
       const kachel = `${x},${y}`;
       if (kachel === letzteKachel) return;
       letzteKachel = kachel;
+      const wartet =
+        Boolean(stand.rueckmeldungOffen) ||
+        eingangsdialog(welt.ort, karte, stand.dialogvariablen) !== null;
+      const lage = { frei: freiRef.current && !wartet, seitKarte: performance.now() - beginn };
+      // Vorbeilauf (vorbeilauf.ts): Wer vorbeikommen soll, kommt herein und spricht an.
+      const vorbeizugang = { schreibe: k.schreibe, sprich: sprich.current };
+      const ohneSperre = !ansprechGesperrt({ ...lage, rennt: false, abstand: ANSPRECHWEITE });
+      if (ohneSperre && loeseVorbeilaufAus(stand, { welt, szene, held: { x, y } }, vorbeizugang))
+        return;
       const ziele = ansprechziele(stand, welt.daten, karte, welt.ort.kennung).filter(
         (z) => !schonAngesprochen(stand, z.schluessel),
       );
@@ -74,10 +92,6 @@ export function useAnsprechen(
         : null;
       const ziel = ziele.find((z) => z.figur === wer?.name);
       if (!zugang || !wer || !ziel) return;
-      const wartet =
-        Boolean(stand.rueckmeldungOffen) ||
-        eingangsdialog(welt.ort, karte, stand.dialogvariablen) !== null;
-      const lage = { frei: freiRef.current && !wartet, seitKarte: performance.now() - beginn };
       if (ansprechGesperrt({ ...lage, rennt: szene.gangart.rennt(), abstand: wer.abstand })) return;
       laeuft = true;
       k.schreibe(nachAnsprechen(stand, ziel.schluessel));

@@ -4,8 +4,9 @@
 // (app/src/abenteuer/regeln/tagesablauf.ts, oberwelt/tagesaufstellung.ts). Die Simulation soll
 // dasselbe tun, damit pfeilziel.cjs und der Aufschieber von questverfehlen zeigen, dass jeder
 // Questschritt zu jeder Tageszeit erreichbar bleibt. Regel 1 wie in der App: Wer Ziel eines
-// laufenden Questschritts ist (Ziel, Umweg, Steller der Runde, Gegner, Figur des Dialogs) oder in
-// einer Variante mit erfüllter Bedingung steht, bleibt, wo die Szene ihn stellt.
+// laufenden Questschritts ist (Ziel, Umweg, Steller der Runde, Gegner, Figur des Dialogs), in
+// einer Variante mit erfüllter Bedingung steht oder dessen `fest_wenn` gilt, bleibt, wo die Szene
+// ihn stellt.
 //
 // Uhr: st.stunde (null: ohne Uhr wie bisher). Die Umgebungsvariable SIM_STUNDE setzt sie zu Beginn
 // (Läufe je Phase: 7, 12, 19, 22). Ink stellt sie mit `#uhr:morgen|mittag|abend|nacht|HH`
@@ -143,6 +144,9 @@ function nachUhr(welt, st, karte, objekte, gilt) {
     const p = u.person[f.kennung];
     const name = f.kennung.slice(f.kennung.indexOf(".") + 1);
     if (p && (ziele.has(name) || (f.wenn && gilt(st, f.wenn)))) fest.add(p);
+    // fest_wenn (28.11.2026): Ein Ankunfts- oder Szenendialog beschreibt die Person an ihrem Platz.
+    const festWenn = p && u.ablaeufe[p]?.fest_wenn;
+    if (festWenn && gilt(st, festWenn)) fest.add(p);
     if (p) sichtbar.set(p, sichtbar.get(p) || !f.wenn || gilt(st, f.wenn));
   }
   const fort = new Set([...sichtbar].filter(([, da]) => !da).map(([p]) => p));

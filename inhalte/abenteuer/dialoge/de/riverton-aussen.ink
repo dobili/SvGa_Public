@@ -58,6 +58,10 @@ VAR eliGesehen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR ablauf = "szene"
 
 // ---------------------------------------------------------------- Ankunft
 
@@ -147,6 +151,7 @@ Zurück auf den Feldweg am Bahndamm. Der Zug wäre schneller, aber der Weg ist s
 // ---------------------------------------------------------------- Mrs. Albescu
 
 === albescu ===
+{not amplatz: -> albescu_unterwegs}
 {
 - not ankunftRivertonGesehen: -> ankunft
 - not albescuGetroffen: -> albescu_erstes_treffen
@@ -362,4 +367,13 @@ Am Anleger hängt ein Blechschild: „Lastkahn Ashford Belle: Riverton – Lockp
 - else:
     Der Anleger ist leer. Niemand hat eine Ansage gemacht. #sprecher:erzaehler
 }
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt albescu zu manchen Stunden
+// woanders hin (Bank an der Kaimauer, nachts Bahnhofshalle);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== albescu_unterwegs ===
+{ablauf == "nacht": In der Bahnhofshalle sitzt Mrs. Albescu auf einer Bank und liest den Fahrplan, als wäre er ein Roman. An ihren Fingern klebt noch Kettenfett.|Mrs. Albescu sitzt auf einer Bank an der Kaimauer und sieht den Booten zu. An ihren Fingern klebt noch Kettenfett.} #sprecher:erzaehler
+Die Werkstatt ist zu. Ein Rad, das heute nicht fertig wird, wird morgen fertig. #sprecher:albescu #stimmung:nachdenklich
 -> END

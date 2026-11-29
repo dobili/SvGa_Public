@@ -33,6 +33,11 @@ export interface Wegauftrag {
   readonly ziel: Wegziel;
   /** `#gehe:wer>ziel>rennt`: schneller, mit der Rennanimation (21.11.2026). */
   readonly rennt?: boolean;
+  /**
+   * `#gehe:wer>ziel>rennt>nebenbei` (28.11.2026): Der Dialog wartet nicht auf diesen Weg (Tessa
+   * läuft nach dem Gespräch weiter zum Kartenrand, während der Held schon wieder geht).
+   */
+  readonly nebenbei?: boolean;
 }
 
 /** Ein Versetzen aus einem `#stelle`-Tag. */
@@ -58,8 +63,9 @@ const NACHBARN: readonly { readonly d: Feld; readonly blick: Blick }[] = [
   { d: { x: 0, y: -1 }, blick: "oben" },
 ];
 
-/** Dritter Teil eines `#gehe`: Die Figur rennt. */
+/** Weitere Teile eines `#gehe`: Die Figur rennt; der Dialog wartet nicht auf den Weg. */
 const RENNT = "rennt";
+const NEBENBEI = "nebenbei";
 
 /** Liest „3,21“ als Feld, sonst null. */
 function feldAus(text: string): Feld | null {
@@ -75,11 +81,12 @@ function feldAus(text: string): Feld | null {
 export function wegauftraege(wert: string | undefined): Wegauftrag[] {
   if (!wert) return [];
   return wert.split(WEGTRENNER).flatMap((teil) => {
-    const [wer, ziel, gangart] = teil.split(PFEIL).map((s) => s.trim());
+    const [wer, ziel, ...zusatz] = teil.split(PFEIL).map((s) => s.trim());
     if (!wer || !ziel) return [];
     const feld = feldAus(ziel);
-    const rennt = gangart === RENNT ? { rennt: true } : {};
-    return [{ wer, ziel: feld ? { feld } : { name: ziel }, ...rennt }];
+    const rennt = zusatz.includes(RENNT) ? { rennt: true } : {};
+    const nebenbei = zusatz.includes(NEBENBEI) ? { nebenbei: true } : {};
+    return [{ wer, ziel: feld ? { feld } : { name: ziel }, ...rennt, ...nebenbei }];
   });
 }
 

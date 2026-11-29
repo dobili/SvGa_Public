@@ -168,7 +168,8 @@ def ortsfunde(orte: list[dict], stand: dict[str, set[Stand]], daten: Path = DATE
             for index in sorted(erreichbar(fluss, start)):
                 zeile = fluss.zeilen[index]
                 text, _, marken = zeile.text.partition(" #")
-                if "sprecher:erzaehler" not in marken:
+                # Abseits vom Szenenplatz (…_unterwegs, Tagesablauf) prüft ortstreue.py.
+                if "sprecher:erzaehler" not in marken or zeile.knoten.endswith("_unterwegs"):
                     continue
                 for treffer in ORTSANGABE.finditer(text):
                     if not ORTSWOERTER[treffer.group(1)] & karten:

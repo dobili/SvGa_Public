@@ -204,5 +204,5 @@ def test_gebaeude_akt_1_bis_2_ohne_offenen_befund():
     konturen = vorschlaege(moebel_der_orte(orte), moebel)
     offen = {n: k.befunde for n, k in konturen.items() if any(b.startswith("von Hand") for b in k.befunde)}
     assert offen == {}
-    villa = moebel["pd7Villa2"]  # seit 28.11.2026 aus den Bauteilen: Haus 170, Geländer vorn 206
-    assert villa["sortierlinie"] == 170 and {b["sortierlinie"] for b in villa["teilbereiche"]} >= {206}
+    villa = moebel["pd7Villa2"]  # aus den Bauteilen: Haus 162, Geländer vorn 198 (Fuß − ½ Kachel)
+    assert villa["sortierlinie"] == 162 and {b["sortierlinie"] for b in villa["teilbereiche"]} >= {198}

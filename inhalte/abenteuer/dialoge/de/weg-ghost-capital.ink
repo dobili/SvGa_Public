@@ -66,6 +66,9 @@ VAR linseGefunden = false
 VAR angesehenFaehrterminal = false
 // Setzt die Hülle nach jeder gespielten Runde, auch ohne Bestehen (regeln/dialogvariablen.ts).
 VAR wegGhostCapitalTafelVersucht = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
 
 // ---------------------------------------------------------------- Abe am Leuchtturm
 
@@ -248,6 +251,7 @@ Am Fuß des Leuchtturms steht ein Aufsteller: „20. Juli. Weltschachtag am Leuc
 // Stellungsduell wegGhostCapital.meisterproblem, bis die Form „Weiß zieht und gewinnt“ fertig ist.
 
 === odette ===
+{not amplatz: -> odette_unterwegs}
 {
 - finchErledigt: -> odette_danach
 - ausgangWegGhostCapitalMeisterproblem == "sieg": -> odette_geloest
@@ -411,4 +415,13 @@ Am Anleger klebt ein Blatt an einem Pfosten. Eine lose Seite voller Schachdiagra
 }
 ~ angesehenFaehrterminal = true
 Ein kleines Fährterminal mit einem Fahrplan unter Glas. Die Fähre fährt zweimal am Tag über den See, sonntags dreimal. #sprecher:erzaehler
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt odette zu manchen Stunden
+// woanders hin (Bank am Seeufer);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== odette_unterwegs ===
+Odette Finch sitzt auf einer Bank am Seeufer, eine Decke über den Knien, und streut Brotkrumen ins Gras. Ein Fink wartet schon. #sprecher:erzaehler
+Setz dich ruhig. Der See ist groß genug für zwei. #sprecher:odette #stimmung:laechelt
 -> END

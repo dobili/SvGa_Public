@@ -70,6 +70,10 @@ VAR pauseNachRunde2Gesehen = false
 VAR vorrundePartieLaeuft = false
 VAR vorrundeNiederlagen = 0
 VAR nachspielregelGesagt = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR ablauf = "szene"
 
 // Nach so vielen Niederlagen in der Vorrunde gilt die Nachspielregel (Schwelle 1,5 statt 2).
 CONST NACHSPIEL_NACH_NIEDERLAGEN = 6
@@ -118,6 +122,7 @@ CONST NACHSPIEL_NACH_NIEDERLAGEN = 6
 // ---------------------------------------------------------------- Turnierleiterin (Vorrunde)
 
 === turnierleiterin ===
+{not amplatz: -> turnierleiterin_unterwegs}
 {
 - not arenaGesehen:
     Bitte erst am Eingang anmelden. #sprecher:turnierleiterin #stimmung:neutral
@@ -665,6 +670,7 @@ Auf der Tribüne sind ein Mann und eine Frau aufgestanden. Die Frau hat die Hand
 -> END
 
 === kade ===
+{not amplatz: -> kade_unterwegs}
 {
 - ausgangCapitalArenaHalbfinale == "sieg" and not halbfinaleDanachGesehen: -> halbfinale_danach
 - ausgangCapitalArenaHalbfinale == "sieg":
@@ -797,3 +803,21 @@ Die Turnierleiterin blättert in einem dünnen Heft mit der Turnierordnung. #spr
 Sechs Partien verloren, und du sitzt immer noch am Brett. Dafür gibt es die Nachspielregel. #sprecher:turnierleiterin #stimmung:neutral
 Ab jetzt reichen dir anderthalb Punkte für das Halbfinale. #sprecher:turnierleiterin #stimmung:laechelt
 -> turnierleiterin
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt kade zu manchen Stunden
+// woanders hin (Bank in der Innenstadt, nachts U-Bahnhof);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== kade_unterwegs ===
+{ablauf == "nacht": Im U-Bahnhof sitzt Kade Sterling auf einem Bierkasten an einem Klapptisch und sieht auf ein Brett, auf dem niemand zieht.|Kade Sterling sitzt auf einer Bank in der Innenstadt und sieht auf seine Schuhe.} #sprecher:erzaehler
+Ich spiele heute nicht mehr. #sprecher:kade #stimmung:bitter
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt turnierleiterin zu manchen Stunden
+// woanders hin (Bank in der Innenstadt, nachts U-Bahnhof);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== turnierleiterin_unterwegs ===
+{ablauf == "nacht": Die Turnierleiterin sitzt im U-Bahnhof auf einer Bank, das Heft mit der Turnierordnung auf dem Schoß, und wartet auf die letzte Bahn.|Die Turnierleiterin sitzt auf einer Bank in der Innenstadt, das Heft mit der Turnierordnung auf dem Schoß.} #sprecher:erzaehler
+Anmelden kann man sich morgen wieder. Heute habe ich frei. #sprecher:turnierleiterin #stimmung:laechelt
+-> END

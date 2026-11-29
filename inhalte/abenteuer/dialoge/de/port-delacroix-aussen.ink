@@ -52,6 +52,9 @@ VAR tiefpunktGesehen = false
 // Aus port-delacroix-turnhalle.ink: Clubkampf gewertet (Sieg, Remis oder Notausgang nach drei
 // Niederlagen). Der Wüstenzug fährt auch ohne Nadel. Hier nur gelesen.
 VAR clubkampfPortDelacroixGewertet = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
@@ -97,7 +100,7 @@ Zurück auf den Deichweg zur Fähre. #sprecher:erzaehler
 // Roman Kapitel 41, Anfang: Mama bleibt im Notzelt; der Held fährt allein mit dem Geigenkasten.
 === abschied_mama ===
 ~ abschiedPortDelacroixGesehen = true
-Am Bahnhof steht der Wüstenzug nach Westen. Mama bleibt hier; das Notzelt braucht sie noch zwei Wochen. #sprecher:erzaehler #stelle:mamaBahnhof>5,19
+Am Bahnhof steht der Wüstenzug nach Westen. Mama bleibt hier; das Notzelt braucht sie noch zwei Wochen. #sprecher:erzaehler #gehe:mamaBahnhof>held
 Fahr, {held}. In sechs Monaten bist du weitergekommen als ich in fünfundzwanzig Jahren. #sprecher:mutter #stimmung:laechelt
 Ich hole dich ein. #sprecher:mutter #stimmung:laechelt
 * [Mama umarmen]
@@ -198,6 +201,7 @@ Hier warst du schon. Jemand winkt dir aus dem Fenster zu. #sprecher:erzaehler
 // ---------------------------------------------------------------- Mr. Batiste am Kai
 
 === batiste ===
+{not amplatz: -> batiste_unterwegs}
 {
 - not batisteGetroffen: -> batiste_erstes_treffen
 - ausgangPortDelacroixBatiste == "" or ausgangPortDelacroixBatiste == "abgebrochen": -> batiste_angebot
@@ -326,4 +330,13 @@ Karten hab ich auch. Der Erlös geht ins Musikhaus. #sprecher:arceneaux #stimmun
     ~ angesehenBauzaun = true
     Ein Bauzaun mit blauer Plane vor dem Musikhaus. Ein Schild: „Betreten verboten. Musik erlaubt.“ #sprecher:erzaehler
 }
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt batiste zu manchen Stunden
+// woanders hin (Bank am Rand der Turnhalle);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== batiste_unterwegs ===
+Mr. Batiste sitzt auf der Bank am Rand der Turnhalle und sieht beim Spielen zu. An seinen Händen klebt noch Pech. #sprecher:erzaehler
+Das Boot muss über Nacht trocknen. So lange schaue ich zu. #sprecher:batiste #stimmung:laechelt
 -> END

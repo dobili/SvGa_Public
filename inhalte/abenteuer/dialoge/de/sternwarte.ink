@@ -21,8 +21,13 @@ VAR finchBauerGGezaehlt = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR tageszeit = "tag"
 
 === ngata ===
+{not amplatz: -> ngata_unterwegs}
 {
 - sterneBestanden:
     Weiß hat gewonnen, sagt mein Funkpartner in Chile. Ich sage: der Himmel. #sprecher:ngata #stimmung:laechelt
@@ -47,6 +52,7 @@ Ich habe ein paar Mattbilder gesammelt, für lange Nächte. Willst du sie lösen
     -> END
 
 === lucia ===
+{not amplatz: -> lucia_unterwegs}
 {luciaGetroffen:
     Siehst du ihn? Zwei Sterne nach oben, einer zur Seite, ein L. #sprecher:lucia #stimmung:laechelt
     -> END
@@ -89,3 +95,21 @@ Auf dem Boden ist ein kleiner Fink aus Kreide gemalt. Darunter, hinter einer Kis
 ~ gibFund("finchBauerG")
 -> END
 // <<< Runde 6 (mittel-4)
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt lucia zu manchen Stunden
+// woanders hin (Bank auf der Felsnase);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== lucia_unterwegs ===
+Lucía sitzt draußen auf der Felsnase auf einer Bank, die Sternkarte auf den Knien, den Bleistift hinter dem Ohr. #sprecher:erzaehler
+{tageszeit == "nacht": Siehst du ihn? Zwei Sterne nach oben, einer zur Seite. Von hier draußen sieht man ihn am besten.|Wenn es dunkel ist, zeige ich dir den Springer am Himmel. Zwei nach oben, einer zur Seite.} #sprecher:lucia #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt ngata zu manchen Stunden
+// woanders hin (Bank auf der Felsnase);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== ngata_unterwegs ===
+Dr. Ngata sitzt draußen auf der Bank an der Felsnase, das Funkgerät leise gestellt auf dem Schoß. #sprecher:erzaehler
+Chile meldet sich später. Bis dahin gehört der Himmel uns. #sprecher:ngata #stimmung:laechelt
+-> END

@@ -28,6 +28,7 @@ from pipeline.abenteuer.ansprechziel import Ziel, alle_ziele, ist_figur, lies
 from pipeline.abenteuer.inkfluss import Fluss
 from pipeline.abenteuer.inkfluss import lies as lies_ink
 from pipeline.abenteuer.kartenbau import INHALTE
+from pipeline.abenteuer.ortstreue_ink import ist_abseits
 
 ERSTE_ZEILEN = 2
 VARIABLE = "angesprochen"
@@ -176,7 +177,9 @@ def stellen() -> list[Stelle]:
         for index in sorted(zeilen):
             zeile = fluss.zeilen[index]
             text = zeile.text.partition(" #")[0]
-            if verdaechtig(text) and not erledigt(fluss, index):
+            # Abseits-Fassungen (…_unterwegs) laufen nie, wenn die Figur anspricht: Ein Questschritt
+            # braucht sie, und Regel 1 hält sie dann am Szenenplatz (regeln/tagesablauf.ts).
+            if verdaechtig(text) and not erledigt(fluss, index) and not ist_abseits(zeile.knoten):
                 gefunden.append(Stelle(datei, zeile.nummer, zeile.knoten, text.strip()))
     return gefunden
 

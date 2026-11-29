@@ -59,7 +59,7 @@ const NACHSCROLL_MS = 200;
 
 /**
  * Der gemerkte Stand und eine Funktion, die ihn ändert und gleich merkt. Beim allerersten Öffnen
- * (noch nichts gemerkt) ist der neueste Abschnitt aufgeklappt.
+ * (noch nichts gemerkt) ist der neueste Abschnitt mit Punkten aufgeklappt.
  */
 function useAbhakstand(
   erster: string | null,
@@ -200,7 +200,8 @@ function Abschnitt({
 }
 
 function Inhalt({ datei }: { datei: Aufgabendatei }) {
-  const erster = datei.abschnitte.find((a) => a.ebene === 3)?.titel ?? null;
+  // Aufgeklappt wird der erste Abschnitt mit Punkten; „So gehst du vor“ hat keine.
+  const erster = datei.abschnitte.find((a) => a.ebene === 3 && a.punkte.length > 0)?.titel ?? null;
   const [stand, aendere] = useAbhakstand(erster);
   const [nurOffene, setzeNurOffene] = useState(false);
   // Beim Zurückkommen von einem Link zum zuletzt angetippten Punkt scrollen (nur beim Öffnen).

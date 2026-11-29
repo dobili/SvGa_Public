@@ -30,6 +30,9 @@ Geprüft wird jeder Dialog von seinem Einstieg auf jeder Karte aus (wie anwesenh
    dadurch wahr werden), und danach spricht sie im selben Gespräch, ohne dass ein ``#gehe`` sie
    hereinholt: Sie käme erst nach dem Gespräch durch die Tür (Juno beim ersten Treffen mit dem
    Coach, Mama in der Kantine von Ironwood).
+7. **beamt** (28.11.2026, auftritt_vorbei.py): ``#stelle`` versetzt eine Figur, die sichtbar dasteht
+   (Tessa sprang beim Ansprechen weg). Prüfung 2 kennt dort auch „läuft vorbei“, „kommt entgegen“.
+   Figuren mit Vorbeilauf (``auftritt.vorbei``) zählen wie Wartende; ihr Merker schlägt um.
 
 Jeder Befund ist behoben oder steht mit Grund in ``auftritt_geprueft.GEPRUEFT``. Dauertest:
 pipeline/tests/test_abenteuer_auftritt.py („0 Befunde“). Aufruf:
@@ -44,6 +47,7 @@ from pathlib import Path
 
 from pipeline.abenteuer.anwesenheit import lade_welt
 from pipeline.abenteuer.auftritt_geprueft import GEPRUEFT
+from pipeline.abenteuer.auftritt_vorbei import AUFTRITT, beamen, wartet_oder_vorbei
 from pipeline.abenteuer.bedingung import erfuellt
 from pipeline.abenteuer.bedingung import variablen as bedingungsvariablen
 from pipeline.abenteuer.figurenort import DATEN, _fluss, lade_orte
@@ -58,12 +62,6 @@ UEBERLAGERT = re.compile(r"beginne(?:Simultan|Gedaechtnis)\(")
 FUND = re.compile(r'gibFund\(\s*"(\w+)"')
 REISE = re.compile(r"\breise\(")
 FELD = re.compile(r"^(\d+),(\d+)$")
-# Wendungen, die einen Auftritt erzählen (Erzählzeilen).
-AUFTRITT = re.compile(
-    r"kommt? herein|kommen herein|steh(?:t|en) in der Tür|hält vor|h[äa]lt .* vor der|tr(?:itt|eten) ein|"
-    r"betr(?:itt|eten)|kommt durch die Tür|kommt zur Tür herein|erscheint in der Tür|kommt angelaufen|"
-    r"hereingestürmt|platzt herein|stürmt herein|kommt dazu|kommen dazu|steigt aus"
-)
 
 
 @dataclass
@@ -297,7 +295,7 @@ def _erzaehlte(e: Einstieg, lage: Kartenlage, angaben: dict, namen: dict[str, se
             sprecher = figur.get("name", "..").split(".")[1]
             if name not in geholt and sprecher not in genannt:
                 continue
-            if figur.get("auftritt", {}).get("wartet") and name in geholt:
+            if wartet_oder_vorbei(figur) and name in geholt:
                 continue
             funde.append(Fund("erzaehlt", name, _stelle(e, zeile), e.karte, text.strip()))
     return funde
@@ -314,8 +312,10 @@ def _ausgaenge(e: Einstieg, lage: Kartenlage, angaben: dict) -> list[Fund]:
             text = zeile.text.split(" #")[0].strip()
             if art == "davor":
                 funde.append(Fund("vor_der_tuer", wer, _stelle(e, zeile), e.karte, f"{text} → {ziel}"))
-            wenn = angaben.get((e.ort, wer), {}).get("wenn")
-            schlaegt_um = bool(wenn) and bool(gesetzt & bedingungsvariablen(wenn))
+            figur = angaben.get((e.ort, wer), {})
+            wenn, vorbei = figur.get("wenn"), figur.get("auftritt", {}).get("vorbei")
+            # Den Merker des Vorbeilaufs setzt die Hülle (regeln/vorbeilauf.ts): Danach ist sie fort.
+            schlaegt_um = bool(vorbei) or (bool(wenn) and bool(gesetzt & bedingungsvariablen(wenn)))
             if art == "hinein" and not schlaegt_um and not reist:
                 funde.append(Fund("kommt_wieder", wer, _stelle(e, zeile), e.karte, f"{text} → {ziel}"))
     return funde
@@ -325,10 +325,10 @@ def _wartende(alle: list[Einstieg], lagen: dict[str, Kartenlage], orte: list[dic
     """Prüfung 5: Wartende, die auf ihrer Karte nie mit ``#gehe`` hereingeholt werden."""
     geholt = {(e.karte, w) for e in alle for z in e.zeilen for w, _ in _gehe_auftraege(z.text)}
     funde = []
-    for figur in (f for ort in orte for f in ort["figuren"] if f.get("auftritt", {}).get("wartet")):
-        name = figur["kennung"].split(".", 1)[1]
+    for figur in (f for ort in orte for f in ort["figuren"] if wartet_oder_vorbei(f)):
+        name, wie = figur["kennung"].split(".", 1)[1], figur["auftritt"].get("wartet", "vorbei")
         for karte in (k for k, lage in lagen.items() if name in lage.figuren and (k, name) not in geholt):
-            funde.append(Fund("wartet_ohne_gehe", name, figur["kennung"], karte, figur["auftritt"]["wartet"]))
+            funde.append(Fund("wartet_ohne_gehe", name, figur["kennung"], karte, wie))
     return funde
 
 
@@ -350,6 +350,7 @@ def funde(daten: Path = DATEN) -> list[Fund]:
             *_erzaehlte(e, lage, angaben, namen),
             *_ausgaenge(e, lage, angaben),
             *_sprechen_vorher(e, lage, angaben),
+            *beamen(e, lage, angaben, Fund),
         ]:
             einmal.setdefault(fund.schluessel, fund)
     for fund in _wartende(alle, lagen, orte):

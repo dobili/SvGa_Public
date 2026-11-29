@@ -28,6 +28,10 @@ from pipeline.abenteuer.bauteilgeometrie import NAEHE, Rahmen, abziehen, innen, 
 from pipeline.abenteuer.bauteiltypen import LINIE_VERHAELTNIS, LINIENTEILE
 from pipeline.abenteuer.kollisionfein import ZP, K
 
+# Füße zählen wie die Standardtiefe des Kartenbaus (y + Höhe − K // 2): Teile mit gleichem Fuß
+# haben dieselbe Tiefe wie ihre Nachbarn ohne Bauteile (Übergabe Akt 3, 28.11.2026).
+HALBE_KACHEL = K // 2
+
 if TYPE_CHECKING:
     from pipeline.abenteuer.bauteilregeln import Ableitung
 
@@ -85,13 +89,17 @@ def ueberdaecher(teile: list[dict], linie: int | None = None) -> list[dict]:
         if not unter:
             continue
         d = dach["rahmen"]
-        bereiche.append({"rechteck": list(d), "sortierlinie": max(s[3] for s in unter) + UEBER_STUETZE})
+        bereiche.append(
+            {"rechteck": list(d), "sortierlinie": max(s[3] for s in unter) + UEBER_STUETZE - HALBE_KACHEL}
+        )
         for s in (s for s in unter if _eigener_fuss(s[3], linie)):
-            bereiche.append({"rechteck": [s[0], max(s[1], d[3]), s[2], s[3]], "sortierlinie": s[3]})
+            bereiche.append(
+                {"rechteck": [s[0], max(s[1], d[3]), s[2], s[3]], "sortierlinie": s[3] - HALBE_KACHEL}
+            )
     return bereiche
 
 
-def vorbauten(teile: list[dict], erg: Ableitung) -> list[dict]:
+def vorbauten(teile: list[dict], erg: Ableitung, fuss: int | None) -> list[dict]:
     """Je freistehendes sperrendes Teil vor (oder hinter) der Linie des Bildes ein Bereich mit seinem
     Fuß als Sortierlinie: Geländer und Mauer an der Vorderkante einer Veranda oder eines Absatzes,
     Pfosten, Säulen, Kübel, Zaun vor dem Haus. Die vordersten zuerst (sie gewinnen Überlappungen).
@@ -110,11 +118,11 @@ def vorbauten(teile: list[dict], erg: Ableitung) -> list[dict]:
     for t in sorted(teile, key=lambda t: -t["rahmen"][3]):
         r = t["rahmen"]
         in_tiefe = t["typ"] in LINIENTEILE and r[3] - r[1] >= LINIE_VERHAELTNIS * (r[2] - r[0])
-        if in_tiefe or any(innen(r, g) for g in erg.koerper) or not _eigener_fuss(r[3], erg.sortierlinie):
+        if in_tiefe or any(innen(r, g) for g in erg.koerper) or not _eigener_fuss(r[3], fuss):
             continue
         if fussrahmen(t) is None or not (zellen(fussrahmen(t)) & erg.sperre):
             continue
-        bereiche.append({"rechteck": list(r), "sortierlinie": r[3]})
+        bereiche.append({"rechteck": list(r), "sortierlinie": r[3] - HALBE_KACHEL})
     return bereiche
 
 
@@ -155,7 +163,9 @@ def koerpertiefen(koerper: list[Rahmen]) -> list[dict]:
         stuecke = [[g[0], 0, g[2], g[3]]]
         for h in (h for h in koerper if h[3] > g[3] and h is not g):
             stuecke = [r for s in stuecke for r in abziehen(s, [h[0], 0, h[2], g[3]])]
-        bereiche += [{"rechteck": s, "sortierlinie": g[3]} for s in stuecke if s[2] - s[0] >= ZP]
+        bereiche += [
+            {"rechteck": s, "sortierlinie": g[3] - HALBE_KACHEL} for s in stuecke if s[2] - s[0] >= ZP
+        ]
     return bereiche
 
 
@@ -176,7 +186,11 @@ def teilbereiche(teile: list[dict], erg: Ableitung) -> list[dict]:
     Ausgabe: [{"rechteck": [x0, y0, x1, y1], "sortierlinie": n}, …] in Pixeln des Katalogbilds.
     Bereiche mit der Sortierlinie des ganzen Bildes fallen weg (sie ändern nichts).
     """
-    linie = erg.sortierlinie
-    bereiche = ueberdaecher(teile, linie) + sitzreihen(teile) + vorbauten(teile, erg)
+    # Fuß des Körpers: Die Sortierlinie liegt eine halbe Kachel darüber (bauteilregeln.HALBE_KACHEL);
+    # ob ein Teil einen eigenen Fuß hat, zählt gegen den Fuß selbst.
+    fuss = (
+        erg.sortierlinie + HALBE_KACHEL if erg.koerper and erg.sortierlinie is not None else erg.sortierlinie
+    )
+    bereiche = ueberdaecher(teile, fuss) + sitzreihen(teile) + vorbauten(teile, erg, fuss)
     bereiche = ohne_ueberlappung(bereiche + koerpertiefen(erg.koerper))
     return [b for b in bereiche if b.get("sortierlinie") != erg.sortierlinie or erg.ebene]

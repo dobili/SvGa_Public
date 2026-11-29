@@ -59,3 +59,31 @@ def test_ausgang_und_davor():
     assert _ausgangsart("14,14", lage) == "hinein"
     assert _ausgangsart("13,13", lage) == "davor"
     assert _ausgangsart("9,3", lage) is None
+
+
+def test_beamen_und_vorbeilauf():
+    """Tessa (Befund des Autors, 28.11.2026): Wer sichtbar dasteht, wird nicht mit #stelle versetzt.
+
+    Mit Vorbeilauf (``auftritt.vorbei``) wartet sie unsichtbar; erst nach ihrem #gehe ist sie da.
+    """
+    from types import SimpleNamespace
+
+    from pipeline.abenteuer.auftritt import Fund
+    from pipeline.abenteuer.auftritt_vorbei import AUFTRITT, beamen
+
+    assert AUFTRITT.search("Eine Frau läuft vorbei, rot im Gesicht.")
+    assert AUFTRITT.search("Die Joggerin kommt dir am Fluss entgegen.")
+    zeile = SimpleNamespace(text="Sie springt. #sprecher:erzaehler #stelle:tessa>62,13", knoten="tessa_a")
+    einstieg = SimpleNamespace(dialog="weg.tessa", ort="weg", karte="weg.landstrasse", zeilen=[zeile])
+    lage = Kartenlage({}, {"tessa"})
+    steht = {("weg", "tessa"): {"wenn": "nadel == 0"}}
+    assert [f.schluessel for f in beamen(einstieg, lage, steht, Fund)] == [
+        "beamt:tessa:weg.tessa_a@weg.landstrasse"
+    ]
+    vorbei = {("weg", "tessa"): {"auftritt": {"vorbei": {"von": "66,12", "radius": 5, "merker": "m"}}}}
+    assert beamen(einstieg, lage, vorbei, Fund) == []
+
+
+def test_tessa_laeuft_vorbei():
+    """Tessas drei Stufen: kein Befund mehr, keine von ihnen springt mit #stelle."""
+    assert not [f for f in funde() if f.figur.startswith("tessa") and f.pruefung != "umschlag"]

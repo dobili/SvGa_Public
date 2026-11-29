@@ -183,8 +183,16 @@ def _belegung(roh: dict | None, angabe: dict, eintrag: dict) -> dict:
     stehen, nicht nur ihre Standfläche. Ohne feine Katalogmaske: nichts."""
     if roh is None or "maske_fein" not in roh or "maske_fein" not in angabe or "maske_fein" in eintrag:
         return {}
-    grob = geformt({k: v for k, v in roh.items() if k != "maske_fein"}, eintrag) or {}
+    # Eine grobe Maske aus den Bauteilen (bauteilregeln.py, 10.95) ist nur die Sperre: Eine begehbare
+    # Tribüne belegt den Raum trotzdem (Kapitolhalle, 28.11.2026). Dann gilt die Standardregel.
+    weg = {"maske_fein", "maske"} if _aus_bauteilen(roh) else {"maske_fein"}
+    grob = geformt({k: v for k, v in roh.items() if k not in weg}, eintrag) or {}
     return {"maske_belegung": grob.get("maske")}
+
+
+def _aus_bauteilen(roh: dict) -> bool:
+    """Stammt die Maske des Katalogeintrags aus den Bauteilen? Beispiel: Tribüne ca27TribuenePublikum."""
+    return str(roh.get("maske_fein_von_hand", "")).startswith("Bauteile")
 
 
 def sperrfelder(stueck: dict) -> set[tuple[int, int]]:

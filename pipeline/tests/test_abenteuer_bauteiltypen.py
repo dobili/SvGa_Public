@@ -94,7 +94,7 @@ WASSERTURM = [
 def test_teil_in_der_hoehe_sperrt_nicht_und_liegt_ueber_der_vordersten_stuetze():
     erg = ableiten(WASSERTURM)
     assert all(y * ZP >= 100 for _, y in erg.sperre)  # nur die Füße der Stützen
-    assert {"rechteck": [4, 36, 76, 82], "sortierlinie": 107} in erg.teilbereiche
+    assert {"rechteck": [4, 36, 76, 82], "sortierlinie": 99} in erg.teilbereiche
     # Stützen mit dem Fuß auf der Linie des Bildes (104, höchstens eine Zelle daneben) bleiben im Rest:
     # ein Teil, eine Tiefe, kein Widerspruch zwischen Bein und Bein (Probe 28.11.2026).
     assert erg.sortierlinie == 104
@@ -105,7 +105,7 @@ def test_stuetze_vor_der_linie_bekommt_ihren_fuss():
     teile = [*WASSERTURM, {"typ": "saeule", "rahmen": [36, 90, 44, 130]}]  # Stütze weit vorn: Linie 128
     erg = ableiten(teile)
     assert erg.sortierlinie == 128
-    assert {"rechteck": [16, 82, 24, 106], "sortierlinie": 106} in erg.teilbereiche  # Beine dahinter
+    assert {"rechteck": [16, 82, 24, 106], "sortierlinie": 98} in erg.teilbereiche  # Beine dahinter
 
 
 def test_gelaender_vor_der_veranda_hat_eigene_tiefe_und_schmale_leiter_ist_begehbar():
@@ -117,8 +117,8 @@ def test_gelaender_vor_der_veranda_hat_eigene_tiefe_und_schmale_leiter_ist_begeh
         {"typ": "gelaender", "rahmen": [64, 182, 128, 206]},
     ]
     erg = ableiten(villa)
-    assert erg.sortierlinie == 170
-    assert {"rechteck": [64, 182, 128, 206], "sortierlinie": 206} in erg.teilbereiche
+    assert erg.sortierlinie == 162
+    assert {"rechteck": [64, 182, 128, 206], "sortierlinie": 198} in erg.teilbereiche
     assert _z(40, 202) not in erg.sperre  # Eingang über die Schwelle offen
     leiter = [{"typ": "veranda", "rahmen": [0, 50, 64, 58]}, {"typ": "treppe", "rahmen": [16, 54, 28, 80]}]
     assert not {_z(16, 70), _z(24, 70)} & ableiten(leiter).sperre  # keine Wangen an der Leiter
@@ -167,9 +167,9 @@ def test_koerper_verschiedener_tiefe_kein_huellrechteck():
     erg = ableiten(teile)
     assert _z(20, 120) not in erg.sperre  # vor dem zurückgesetzten Haupthaus frei
     assert _z(100, 120) in erg.sperre
-    assert erg.sortierlinie == 140
-    assert {"rechteck": [0, 0, 60, 100], "sortierlinie": 100} in erg.teilbereiche
-    assert {"rechteck": [140, 0, 200, 100], "sortierlinie": 100} in erg.teilbereiche
+    assert erg.sortierlinie == 132
+    assert {"rechteck": [0, 0, 60, 100], "sortierlinie": 92} in erg.teilbereiche
+    assert {"rechteck": [140, 0, 200, 100], "sortierlinie": 92} in erg.teilbereiche
 
 
 def test_dach_gilt_nur_in_seinen_spalten():
@@ -196,9 +196,9 @@ def test_vordach_ueber_saeulen_darunter_begehbar_mit_eigener_tiefe():
     erg = ableiten(TANKSTELLE)
     assert _z(130, 120) not in erg.sperre  # unter dem Vordach
     assert _z(130, 160) in erg.sperre  # Zapfinsel
-    assert {"rechteck": [80, 2, 184, 126], "sortierlinie": 165} in erg.teilbereiche
-    assert {"rechteck": [80, 126, 92, 152], "sortierlinie": 152} in erg.teilbereiche
-    assert erg.sortierlinie == 110  # Laden
+    assert {"rechteck": [80, 2, 184, 126], "sortierlinie": 157} in erg.teilbereiche
+    assert {"rechteck": [80, 126, 92, 152], "sortierlinie": 144} in erg.teilbereiche
+    assert erg.sortierlinie == 102  # Laden
 
 
 def test_treppe_an_einem_teil_der_vorderkante_oeffnet_nur_diesen_teil():

@@ -4061,17 +4061,17 @@
     "bauteile": [
       {
         "typ": "hoch",
-        "rahmen": [8, 6, 54, 64],
+        "rahmen": [8, 8, 48, 64],
         "hinweis": "Balkon mit Brüstung oben"
       },
       {
         "typ": "saeule",
-        "rahmen": [2, 8, 14, 156],
+        "rahmen": [3, 8, 14, 152],
         "hinweis": "Pfeiler links"
       },
       {
         "typ": "wand",
-        "rahmen": [12, 62, 54, 98],
+        "rahmen": [12, 62, 48, 98],
         "hinweis": "Wand mit Rundfenster über der Tür"
       },
       {
@@ -4081,12 +4081,12 @@
       },
       {
         "typ": "treppe",
-        "rahmen": [14, 98, 54, 156],
+        "rahmen": [14, 98, 48, 152],
         "richtung": "unten",
         "hinweis": "führt zum Betrachter hinunter (Stufen waagerecht)"
       }
     ],
-    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
+    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); berichtigt 28.11.2026: Rahmen auf die Bildkante (Pixel enden bei x 51, y 152), rechts bis 48, weil in Cedar Creek ab dort die Bibliothek steht"
   },
   "cc7Flachhaus": {
     "bauteile": [
@@ -5253,48 +5253,48 @@
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [16, 4, 80, 44],
+        "rahmen": [6, 10, 74, 42],
         "hinweis": "Schindeldach, Draufsicht"
       },
       {
         "typ": "schornstein",
-        "rahmen": [58, 0, 66, 10],
+        "rahmen": [48, 0, 56, 10],
         "hinweis": "Rohr mit Rauch"
       },
       {
         "typ": "wand",
-        "rahmen": [18, 40, 78, 74],
+        "rahmen": [8, 42, 70, 74],
         "hinweis": "Blockwand"
       },
       {
         "typ": "fenster",
-        "rahmen": [24, 50, 38, 62]
+        "rahmen": [15, 49, 27, 59]
       },
       {
         "typ": "fenster",
-        "rahmen": [60, 50, 74, 62]
+        "rahmen": [53, 49, 64, 59]
       },
       {
         "typ": "tuer",
-        "rahmen": [42, 46, 56, 76]
+        "rahmen": [32, 48, 48, 74]
       },
       {
         "typ": "sonstiges",
-        "rahmen": [8, 58, 24, 78],
+        "rahmen": [0, 60, 14, 76],
         "hinweis": "Hackklotz mit Axt"
       },
       {
         "typ": "sonstiges",
-        "rahmen": [72, 46, 80, 76],
+        "rahmen": [70, 48, 80, 74],
         "hinweis": "Holzstapel an der Wand"
       },
       {
         "typ": "schwelle",
-        "rahmen": [40, 72, 58, 78],
+        "rahmen": [30, 72, 50, 76],
         "hinweis": "Schwelle vor der Tür"
       }
     ],
-    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
+    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Rahmen um 10 px nach links auf das Bild gerückt 28.11.2026 (Rollout Akt 2)"
   },
   "dd6Bruecke1879": {
     "bauteile": [
@@ -6884,9 +6884,19 @@
         "hinweis": "Tür mit Vordach"
       },
       {
+        "typ": "schwelle",
+        "rahmen": [0, 176, 16, 236],
+        "hinweis": "Steinsockel links neben dem Turm"
+      },
+      {
+        "typ": "schwelle",
+        "rahmen": [96, 176, 112, 236],
+        "hinweis": "Steinsockel rechts neben dem Turm"
+      },
+      {
         "typ": "absatz",
-        "rahmen": [0, 176, 112, 254],
-        "hinweis": "runder Steinsockel um den Turm"
+        "rahmen": [0, 232, 112, 252],
+        "hinweis": "Steinsockel vor dem Turm"
       },
       {
         "typ": "treppe",
@@ -6895,7 +6905,7 @@
         "hinweis": "Stufen zum Betrachter"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht 28.11.2026; Sockel in drei Stücke um den Turm geteilt 28.11.2026 (Rollout Akt 4: der Sockelrahmen deckte den Turm, der Turm war begehbar); Seitenstücke als Schwelle"
   },
   "gc7Steg": {
     "bauteile": [
@@ -8806,14 +8816,14 @@
         "hinweis": "Steildach mit Giebel, Kreuz und Fialen"
       },
       {
-        "typ": "saeule",
+        "typ": "wand",
         "rahmen": [0, 40, 18, 144],
-        "hinweis": "Pfeiler links bis zum Boden"
+        "hinweis": "Pfeiler links bis zum Boden (Eckturm der Fassade: Körper, sonst ginge der Held hinter dem Turm entlang)"
       },
       {
-        "typ": "saeule",
+        "typ": "wand",
         "rahmen": [62, 40, 80, 144],
-        "hinweis": "Pfeiler rechts bis zum Boden"
+        "hinweis": "Pfeiler rechts bis zum Boden (Eckturm der Fassade: Körper, sonst ginge der Held hinter dem Turm entlang)"
       },
       {
         "typ": "fenster",
@@ -8837,7 +8847,7 @@
         "hinweis": "zwei Stufen, führen zum Betrachter hinunter"
       }
     ],
-    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
+    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Pfeiler als Wand 28.11.2026 (Rollout Akt 2)"
   },
   "iw5Kran": {
     "bauteile": [
@@ -9064,9 +9074,15 @@
         "typ": "schornstein",
         "rahmen": [0, 0, 32, 127],
         "hinweis": "Fabrikschlot, runder Fuß ab etwa 104"
+      },
+      {
+        "typ": "massiv",
+        "rahmen": [0, 104, 32, 127],
+        "tiefe": 16,
+        "hinweis": "Fuß des Schlots: sperrt seine Grundfläche (sonst liefe der Held durch den Schlot)"
       }
     ],
-    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
+    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Fuß als massiv ergänzt 28.11.2026 (Rollout Akt 2)"
   },
   "iw5Schuppen": {
     "bauteile": [
@@ -9447,69 +9463,70 @@
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [0, 0, 80, 50],
+        "rahmen": [0, 0, 80, 56],
         "hinweis": "Satteldach, Giebel zum Betrachter"
       },
       {
         "typ": "wand",
-        "rahmen": [2, 44, 78, 74],
-        "hinweis": "Blockwand"
+        "rahmen": [4, 32, 78, 84],
+        "hinweis": "Blockwand mit Giebeldreieck"
       },
       {
         "typ": "tuer",
-        "rahmen": [22, 48, 36, 72]
+        "rahmen": [22, 57, 36, 84]
       },
       {
         "typ": "fenster",
-        "rahmen": [46, 50, 62, 64]
+        "rahmen": [48, 58, 60, 72]
       },
       {
         "typ": "sonstiges",
-        "rahmen": [44, 62, 72, 80],
+        "rahmen": [42, 74, 72, 93],
         "hinweis": "Holzstapel vor der Wand"
-      },
-      {
-        "typ": "sockel",
-        "rahmen": [2, 72, 78, 76],
-        "hinweis": "unterster Balken"
       }
     ],
-    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
+    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Rahmen auf das Bild 80 × 93 gesetzt 28.11.2026 (Rollout Akt 2; Katalog sagt 80 × 80, die untersten 13 px liegen außerhalb der Maske)"
   },
   "ld14BlockhuetteKamin": {
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [0, 0, 72, 48],
+        "rahmen": [0, 0, 66, 54],
         "hinweis": "Satteldach, Giebel zum Betrachter"
       },
       {
         "typ": "schornstein",
-        "rahmen": [62, 4, 80, 64],
+        "rahmen": [64, 4, 80, 70],
         "hinweis": "Steinkamin an der rechten Seite"
       },
       {
+        "typ": "massiv",
+        "rahmen": [64, 40, 80, 70],
+        "tiefe": 12,
+        "hinweis": "Fuß des Steinkamins: sperrt seine Grundfläche"
+      },
+      {
         "typ": "wand",
-        "rahmen": [2, 44, 74, 74],
-        "hinweis": "Blockwand"
+        "rahmen": [4, 28, 70, 80],
+        "hinweis": "Blockwand mit Giebeldreieck"
       },
       {
         "typ": "tuer",
-        "rahmen": [18, 48, 34, 72],
+        "rahmen": [18, 53, 34, 78],
         "hinweis": "offene Tür"
       },
       {
         "typ": "fenster",
-        "rahmen": [44, 50, 58, 64]
+        "rahmen": [42, 54, 56, 70]
       },
       {
         "typ": "treppe",
-        "rahmen": [14, 72, 38, 80],
+        "rahmen": [14, 78, 40, 88],
         "richtung": "unten",
         "hinweis": "Holzstufe vor der Tür, führt zum Betrachter hinunter"
       }
     ],
-    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
+    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Rahmen auf das Bild 80 × 88 gesetzt 28.11.2026 (Rollout Akt 2; Katalog sagt 80 × 80); Kaminfuß als massiv"
   },
   "ld14Bootsschuppen": {
     "bauteile": [
@@ -10582,7 +10599,7 @@
       },
       {
         "typ": "wand",
-        "rahmen": [4, 96, 124, 140],
+        "rahmen": [4, 96, 124, 138],
         "hinweis": "Ladenfront"
       },
       {
@@ -10602,7 +10619,13 @@
       },
       {
         "typ": "sockel",
-        "rahmen": [4, 136, 124, 144]
+        "rahmen": [4, 126, 18, 144],
+        "hinweis": "Sockel links (Eingangsnische 18–94 ohne Pixel unten, Berichtigung 28.11.2026)"
+      },
+      {
+        "typ": "sockel",
+        "rahmen": [94, 126, 124, 144],
+        "hinweis": "Sockel rechts"
       }
     ],
     "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
@@ -13489,8 +13512,8 @@
       },
       {
         "typ": "sockel",
-        "rahmen": [10, 48, 76, 56],
-        "hinweis": "Sockel mit Gras"
+        "rahmen": [12, 48, 72, 56],
+        "hinweis": "Sockel mit Gras; Rahmen auf Wandbreite (Vorsprung 6–12 nur Zierkante, in Maple Falls steht der Zaun daneben, Berichtigung 28.11.2026)"
       },
       {
         "typ": "treppe",
@@ -14218,12 +14241,18 @@
         "hinweis": "Zeltbahn mit Spitze und Abspannung"
       },
       {
+        "typ": "massiv",
+        "rahmen": [6, 20, 58, 62],
+        "tiefe": 28,
+        "hinweis": "Grundfläche des Zelts sperrt (Bahnen reichen bis zum Boden; ohne sie lief der Held durchs Zelt, Akt-3-Durchsicht 28.11.2026)"
+      },
+      {
         "typ": "tuer",
         "rahmen": [22, 34, 42, 62],
         "hinweis": "Zelteingang"
       }
     ],
-    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
+    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Grundfläche ergänzt, Claude, Akt-3-Durchsicht 28.11.2026"
   },
   "pd6ZeltFlach": {
     "bauteile": [
@@ -14321,12 +14350,12 @@
         "hinweis": "Reling"
       },
       {
-        "typ": "sonstiges",
+        "typ": "hoch",
         "rahmen": [7, 45, 95, 57],
-        "hinweis": "Rumpf im Wasser"
+        "hinweis": "Rumpf im Wasser: verdeckt nur, das Wasser sperrt schon (sonst Sperre auf Wasserfeldern im Bayou, Kartenbau; Akt-3-Durchsicht 28.11.2026)"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht 28.11.2026; Rumpf als verdeckend, Claude, Akt-3-Durchsicht 28.11.2026"
   },
   "pd7Laden1": {
     "bauteile": [
@@ -17979,23 +18008,93 @@
       },
       {
         "typ": "saeule",
-        "rahmen": [0, 76, 128, 140],
-        "hinweis": "Pfosten des Pavillons"
+        "rahmen": [34, 92, 40, 138],
+        "hinweis": "Pfosten vorn links"
+      },
+      {
+        "typ": "saeule",
+        "rahmen": [88, 92, 94, 138],
+        "hinweis": "Pfosten vorn rechts"
       },
       {
         "typ": "gelaender",
-        "rahmen": [0, 96, 50, 140],
-        "hinweis": "Geländer links"
+        "rahmen": [8, 72, 120, 76],
+        "hinweis": "Geländer hinten (unter dem Dach)"
       },
       {
         "typ": "gelaender",
-        "rahmen": [78, 96, 128, 140],
-        "hinweis": "Geländer rechts"
+        "rahmen": [2, 76, 8, 112],
+        "hinweis": "Geländer links (Seite)"
       },
       {
-        "typ": "veranda",
-        "rahmen": [20, 90, 108, 140],
-        "hinweis": "Boden des Pavillons mit Tischen"
+        "typ": "gelaender",
+        "rahmen": [8, 102, 16, 118],
+        "hinweis": "Geländer links vorn, schräg (Stück 1)"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [16, 110, 24, 126],
+        "hinweis": "Geländer links vorn, schräg (Stück 2)"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [24, 118, 32, 134],
+        "hinweis": "Geländer links vorn, schräg (Stück 3)"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [32, 124, 38, 138],
+        "hinweis": "Geländer links vorn, schräg (Stück 4)"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [38, 116, 44, 136],
+        "hinweis": "Geländer neben dem Eingang links"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [44, 116, 50, 136],
+        "hinweis": "Geländer neben dem Eingang links"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [78, 116, 84, 136],
+        "hinweis": "Geländer neben dem Eingang rechts"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [84, 116, 90, 136],
+        "hinweis": "Geländer neben dem Eingang rechts"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [90, 124, 96, 138],
+        "hinweis": "Geländer rechts vorn, schräg (Stück 4)"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [96, 118, 104, 134],
+        "hinweis": "Geländer rechts vorn, schräg (Stück 3)"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [104, 110, 112, 126],
+        "hinweis": "Geländer rechts vorn, schräg (Stück 2)"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [112, 102, 120, 118],
+        "hinweis": "Geländer rechts vorn, schräg (Stück 1)"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [120, 76, 126, 112],
+        "hinweis": "Geländer rechts (Seite)"
+      },
+      {
+        "typ": "schwelle",
+        "rahmen": [8, 76, 120, 136],
+        "hinweis": "Boden des Pavillons mit Tischen (die Geländer begrenzen ihn)"
       },
       {
         "typ": "treppe",
@@ -18004,7 +18103,7 @@
         "hinweis": "Stufe am Eingang, führt zum Betrachter hinunter"
       }
     ],
-    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
+    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Geländer als schräge Stücke, Boden als Schwelle 28.11.2026 (Rollout Akt 2: die breiten Geländerrahmen sperrten nur ihren leeren Fuß, man kam seitlich hinein)"
   },
   "sa8Angelladen": {
     "bauteile": [
@@ -22996,35 +23095,35 @@
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [8, 0, 62, 36],
+        "rahmen": [6, 0, 56, 32],
         "hinweis": "rotes Giebeldach mit Anbau"
       },
       {
         "typ": "wand",
-        "rahmen": [12, 26, 56, 50],
+        "rahmen": [6, 20, 56, 48],
         "hinweis": "Holzwand"
       },
       {
         "typ": "tuer",
-        "rahmen": [22, 32, 40, 50]
+        "rahmen": [16, 33, 30, 47]
       },
       {
         "typ": "fenster",
-        "rahmen": [46, 34, 56, 46]
+        "rahmen": [42, 34, 54, 44]
       },
       {
         "typ": "absatz",
-        "rahmen": [4, 46, 62, 56],
+        "rahmen": [3, 46, 58, 54],
         "hinweis": "Sockelpodest ums Haus"
       },
       {
         "typ": "treppe",
-        "rahmen": [18, 52, 40, 62],
+        "rahmen": [15, 50, 32, 59],
         "richtung": "unten",
         "hinweis": "Stufen vor der Tür, führen zum Betrachter hinunter"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht 28.11.2026; Rahmen auf das Bild gerückt (bis 6 px nach links) 28.11.2026 (Rollout Akt 2)"
   },
   "sx7Rangerhaus": {
     "bauteile": [
@@ -23413,12 +23512,18 @@
         "hinweis": "Zeltbahn mit Spitze und Abspannung"
       },
       {
+        "typ": "massiv",
+        "rahmen": [6, 20, 58, 62],
+        "tiefe": 28,
+        "hinweis": "Grundfläche des Zelts sperrt (Bahnen reichen bis zum Boden; ohne sie lief der Held durchs Zelt, wie pd6Zelt)"
+      },
+      {
         "typ": "tuer",
         "rahmen": [22, 34, 42, 62],
         "hinweis": "Zelteingang"
       }
     ],
-    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
+    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Grundfläche ergänzt wie pd6Zelt 28.11.2026 (Rollout Akt 2)"
   },
   "wc5ZeltB": {
     "bauteile": [
@@ -23428,12 +23533,18 @@
         "hinweis": "Zeltbahn mit Spitze und Abspannung"
       },
       {
+        "typ": "massiv",
+        "rahmen": [6, 20, 58, 62],
+        "tiefe": 28,
+        "hinweis": "Grundfläche des Zelts sperrt (Bahnen reichen bis zum Boden; ohne sie lief der Held durchs Zelt, wie pd6Zelt)"
+      },
+      {
         "typ": "tuer",
         "rahmen": [22, 34, 42, 62],
         "hinweis": "Zelteingang"
       }
     ],
-    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
+    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Grundfläche ergänzt wie pd6Zelt 28.11.2026 (Rollout Akt 2)"
   },
   "wc8Stellwerk": {
     "bauteile": [

@@ -31,10 +31,13 @@
         "............",
         "............",
         "............",
-        ".###....###.",
+        "............",
         ".###....###."
       ],
-      "maske_fein_von_hand": "Kontur (konturkollision_tiefe.py, Phase 2C, 28.11.2026): Stützrahmen im Stollen: die Füße der Pfosten sperren, unter dem Querbalken geht man hindurch und wird von ihm verdeckt; vorher flach unter dem Helden"
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand, 28.11.2026 (Helfer C, Bild vergrößert angesehen)",
+      "maske": ["...", "...", "..."],
+      "sortierlinie": 48,
+      "teilbereiche": [{"rechteck": [0, 0, 48, 12], "sortierlinie": 41}]
     },
     "n7Grubenlampe": {
       "quelle": "spiel/eigene/grubenlampe_haken.png",

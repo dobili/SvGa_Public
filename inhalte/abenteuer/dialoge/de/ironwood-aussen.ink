@@ -55,6 +55,10 @@ VAR umschlagGeoeffnet = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR ablauf = "szene"
 
 // ---------------------------------------------------------------- Ankunft und Verbot
 
@@ -191,6 +195,7 @@ Eine Stadt aus Glas. Wie man wohl darin Schach spielt? #sprecher:ambrose #stimmu
 // ---------------------------------------------------------------- Gus
 
 === gus ===
+{not amplatz: -> gus_unterwegs}
 {
 - not gusGetroffen: -> gus_erstes_treffen
 - ausgangIronwoodGus == "" or ausgangIronwoodGus == "abgebrochen": -> gus_angebot
@@ -290,6 +295,7 @@ Was du hier kaufst, hält. #sprecher:edna #stimmung:stolz
 }
 
 === graham_hale ===
+{not amplatz: -> graham_hale_unterwegs}
 {
 - nadelIronwood > 0 and not kaufGesehen: -> kauf
 - kaufGesehen:
@@ -406,4 +412,22 @@ Die h-Linie ist breiter als die a-Linie. Aber es sind acht. #sprecher:juno #stim
 - else:
     Ein leerer Anleger am schwarzen Kanal. Hier hat lange kein Kahn mehr festgemacht. #sprecher:erzaehler
 }
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt grahamHale zu manchen Stunden
+// woanders hin (Bank am Bahnsteig, nachts Kantine);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== graham_hale_unterwegs ===
+{ablauf == "nacht": In der Kantine steht Graham Hale an einem Tisch, das Telefon am Ohr, und sieht auf die Uhr über der Ausgabe.|Graham Hale sitzt auf einer Bank am Bahnsteig und telefoniert. Er hat die Krawatte gelockert, sonst nichts.} #sprecher:erzaehler
+Ich habe keine Zeit. Ich habe nur Termine. #sprecher:grahamHale #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt gus zu manchen Stunden
+// woanders hin (lange Bank am Zaun, nachts Kantine);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== gus_unterwegs ===
+{ablauf == "nacht": In der Kantine steht Gus an einem Tisch, eine Tasse in der Hand, und zählt die Züge, die draußen vorbeifahren.|Gus sitzt auf einer langen Bank am Zaun, die Schachuhr auf dem Knie, und lässt sie nicht laufen.} #sprecher:erzaehler
+Pause. Die Uhr auch. #sprecher:gus #stimmung:laechelt
 -> END

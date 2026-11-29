@@ -39,10 +39,15 @@ VAR esIstStillGesagt = false
 VAR baeumeGesehen = false
 // Setzt die Hülle nach jeder gespielten Runde, auch ohne Bestehen (regeln/dialogvariablen.ts).
 VAR wegCrossroadsPinewoodTafelVersucht = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR ablauf = "szene"
 
 // ---------------------------------------------------------------- Greta und das Blindschach
 
 === greta ===
+{not amplatz: -> greta_unterwegs}
 {
 - not gretaGetroffen: -> greta_erstes_treffen
 - ausgangWegCrossroadsPinewoodBlindschach == "sieg" or ausgangWegCrossroadsPinewoodBlindschach == "remis" or ausgangWegCrossroadsPinewoodBlindschach == "niederlage": -> greta_nach_partie
@@ -265,4 +270,13 @@ An der Wand der Holzfällerhütte ist ein Springer aus Kreide gemalt. Darunter, 
 Die Weißen stehen ratlos auf dem Rasen, ein Bauer protestiert laut. #sprecher:erzaehler
 Noch nicht gewonnen. Die Kinder wollen gleich noch mal! #sprecher:ezra #stimmung:lacht
 Sag Bescheid, wenn du wieder kommandierst. #sprecher:ezra #stimmung:lacht
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt greta zu manchen Stunden
+// woanders hin (Bank an der Feuerstelle);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== greta_unterwegs ===
+{ablauf == "nacht": Greta sitzt noch auf der Bank an der Feuerstelle und stochert in der Glut. Die Wanderer schlafen schon.|Greta sitzt auf der Bank an der Feuerstelle, die Kaffeekanne neben sich, und stochert in der Glut.} #sprecher:erzaehler
+Setz dich. Ans Feuer setzt man sich, da wird nicht gestanden. #sprecher:greta #stimmung:laechelt
 -> END

@@ -34,6 +34,7 @@ export default defineConfig({
     "flohmarktprobe.spec.ts",
     "blickprobe.spec.ts",
     "gespraechsprobe.spec.ts",
+    "auftrittsprobe.spec.ts",
   ],
   timeout: (minuten + ZUSCHLAG_MINUTEN) * MS_JE_MINUTE,
   workers: 1,

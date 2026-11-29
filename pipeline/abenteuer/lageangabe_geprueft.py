@@ -17,6 +17,22 @@ Außerhalb von Akt 1 sind fünf Sätze an die Karte angepasst (Pepe, Edna, Old P
 KLEIN = "Kleiner Gegenstand in der Hand, im Figurenbild nicht darstellbar und nicht nötig."
 
 GEPRUEFT: dict[str, str] = {
+    # Benannte Orte (28.11.2026): Die Angabe gilt einem Ding, einem Rückblick oder einer anderen Zeit.
+    "haltestelle:kettering:cedar-creek-aussen.kettering_c": (
+        "An der Haltestelle hängt der neue Fahrplan, nicht Mr. Kettering; er steht am Ufer und erzählt davon."
+    ),
+    "haltestelle:victor:ironwood-aussen.victor": (
+        "Rückblick: {rivale} ist schon fort, an der Bushaltestelle liegen nur Schneeflocken auf der Bank."
+    ),
+    "treppe:gideon:erinnerung-siedlung.letzter_brief": (
+        "Erinnerung an Geräusche: Stiefel auf der Treppe draußen, Gideon sitzt in der Hütte."
+    ),
+    "treppe:mamaBus:ironwood-aussen.bus_silicon_bay_abfahrt": (
+        "Ausblick auf den Dezember: Die Treppe vor der Schule liegt in Maple Falls, nicht an der Haltestelle."
+    ),
+    "treppe:slick:riverton-pavillon.slick_alltag": (
+        "Erzählt, wo Slick gerade ist (unten an der Steinbrücke), während man im Pavillon steht."
+    ),
     # Anwesenheit (28.11.2026): neue Figuren mit Bedingung, die das Werkzeug dem Satz zuordnet.
     "liegt:slickWohnwagen:riverton-wohnwagen.dosentrophaeen": (
         "Die Steinplatte liegt auf dem Bett, nicht Slick."
@@ -71,9 +87,6 @@ GEMELDET: dict[str, str] = {
         "neben sich“) oder Sitzbild am Boden mit Schachuhr."
     ),
     # Sitzen mit Stuhl in der Nähe: Karte (Sitzplatz und Sitzrichtung, mit mittel-3 abstimmen).
-    "sitzt:wanderer:capital-arena-aussen.wanderer": (
-        "Sitzt laut Text auf den Stufen, keine Stufen nah: am Boden sitzen lassen oder Text „steht“."
-    ),
     "sitzt:slick:crossroads-aussen.slick": (
         "Sitzt laut Text auf den Stufen vor dem Speisewagen: am Boden sitzen lassen (sitzboden) oder Text."
     ),

@@ -66,6 +66,10 @@ VAR wegIronwoodSiliconTafelVersucht = false
 VAR tiefpunktGesehen = false
 VAR ambroseSprichtWieder = false
 VAR versoehnungGesehen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR ablauf = "szene"
 === kowalczyk ===
 {kowalczykGetroffen:
     {~In Silicon Bay parkt keiner. Da fährt alles von allein.|Erst die Figuren raus. Dann die Dame.|Ich fahr gleich weiter. Neun Stunden bis zur Küste.} #sprecher:kowalczyk #stimmung:laechelt
@@ -227,6 +231,7 @@ Woher weißt du, dass das trägt? #sprecher:juno #stimmung:ueberrascht
 // Quest wegIronwoodSilicon.stream; Lohn Fund fotoLive. Spur P2 kommt mit dem Ohrstöpsel.
 
 === kiki ===
+{not amplatz: -> kiki_unterwegs}
 -> ereignis_stream
 
 === ereignis_stream ===
@@ -441,3 +446,12 @@ Wärm dich noch mal auf, dann gehen wir live. Ich bin hier, bis der Akku leer is
 // wer in dieser Zeit zurückkommt, hörte ihn sonst (wie regeln/abwesenheit.ts, ambroseSprichtJetzt).
 === function ambroseSchweigt() ===
 ~ return tiefpunktGesehen and not ambroseSprichtWieder and not versoehnungGesehen
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt kiki zu manchen Stunden
+// woanders hin (Bank an der Glasbrücke, nachts vor der Raststätte);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== kiki_unterwegs ===
+{ablauf == "nacht": Kiki sitzt vor der Raststätte auf einer Bank, die grüne Mütze tief im Gesicht, und scrollt durch die Kommentare.|Kiki sitzt auf einer Bank an der Glasbrücke, das Ringlicht zusammengeklappt neben sich, und trinkt eine Limo.} #sprecher:erzaehler
+Stream ist aus. Der Chat schläft. Fast. #sprecher:kiki #stimmung:lacht
+-> END

@@ -415,10 +415,10 @@
     {
       "name": "vereinsmutter",
       "typ": "statist",
-      "feld": [5, 3],
+      "feld": [6, 4],
       "eigenschaften": {
-        "von": "5,3",
-        "bis": "5,3",
+        "von": "6,4",
+        "bis": "6,4",
         "tun": "hält eine Brotdose voller Brote",
         "wann": "immer",
         "sagt": "statist.capitalArena.halle.vereinsmutter"

@@ -268,7 +268,9 @@ def darauf_falsch(stueck: dict, angabe: dict, innen: list, held: Heldtiefen, bet
         if any(r[0] <= x < r[2] and r[1] <= y < r[3] for r in boden):
             if any(t > h and schneiden(r, heldbild(x, y)) for r, t in teile):
                 falsch.append((x, y))
-        elif betreten and any(t > h for r, t in teile if r[0] <= x < r[2] and r[1] <= y < r[3]):
+        elif betreten and not boden and any(t > h for r, t in teile if r[0] <= x < r[2] and r[1] <= y < r[3]):
+            # Mit ``boden_bereiche`` (Bauteile, 10.95) steht man nur dort auf dem Bild; dahinter (etwa
+            # hinter der Festbühne in Summit City, 28.11.2026) liegt man zu Recht darunter.
             falsch.append((x, y))
     return falsch
 

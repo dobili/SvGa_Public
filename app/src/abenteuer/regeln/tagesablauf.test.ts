@@ -143,7 +143,52 @@ describe("Tagesablauf", () => {
         ablaeufe: ABLAEUFE,
       }).layers[1]?.objects?.at(-1);
     // Um 12 steht sie laut Ablauf auf (28, 24), dem Feld der Szene: Zustand bleibt.
-    expect(um(12)).toMatchObject({ name: "carla", x: 448, y: 384, properties: [zustand] });
+    expect(um(12)).toMatchObject({
+      name: "carla",
+      x: 448,
+      y: 384,
+      properties: [zustand, { name: "ablauf", value: "arbeit" }, { name: "amplatz", value: true }],
+    });
+  });
+
+  it("Ortstreue: Wer abends woanders sitzt, ist nicht am Platz seines Dialogs (28.11.2026)", () => {
+    const z = personenDerFiguren(FIGUREN, ABLAEUFE);
+    const um = (karte: string, stunde: number) =>
+      nachTagesablauf(karteMitCarla(), {
+        karte,
+        stunde,
+        zuordnung: z,
+        fest: new Set<string>(),
+        ablaeufe: ABLAEUFE,
+      }).layers[1]?.objects?.at(-1) as { properties?: unknown[] } | undefined;
+    expect(um("mapleFalls.aussen", 12)?.properties).toContainEqual({
+      name: "amplatz",
+      value: true,
+    });
+    // Im Park steht keine Szenenfigur Carlas: nicht am Platz, Block Freizeit.
+    expect(um("mapleFalls.park", 19)?.properties).toEqual(
+      expect.arrayContaining([
+        { name: "amplatz", value: false },
+        { name: "ablauf", value: "freizeit" },
+      ]),
+    );
+  });
+
+  it("fest_wenn: Ein Ankunftsdialog hält die Zwillinge auf der Treppe fest (28.11.2026)", () => {
+    const figuren = [{ kennung: "cedarCreek.zwillinge", sprite: "figuren/ivy.png" }];
+    const ablaeufe: Tagesablaeufe = {
+      figuren: {
+        zwillinge: {
+          ort: "cedarCreek",
+          fest_wenn: "nicht ankunftCedarCreekGesehen",
+          bloecke: [{ art: "freizeit", von: 0, bis: 0 }],
+        },
+      },
+    };
+    const z = personenDerFiguren(figuren, ablaeufe);
+    const fest = (v: Record<string, unknown>) => festgehaltene(figuren, z, new Set(), v, ablaeufe);
+    expect(fest({}).has("zwillinge")).toBe(true);
+    expect(fest({ ankunftCedarCreekGesehen: true }).size).toBe(0);
   });
 
   it("stellt Stehende mit Blick auf (Nachbarn an der Bank schauen sich an, 23.11.2026)", () => {
@@ -156,14 +201,19 @@ describe("Tagesablauf", () => {
         fest: new Set<string>(),
         ablaeufe: ABLAEUFE,
       }).layers[1]?.objects?.at(-1);
+    const ort = [
+      { name: "ablauf", value: "nacht" },
+      { name: "amplatz", value: false },
+    ];
     expect(diner(7)).toMatchObject({
       name: "carla",
-      properties: [{ name: "blick", value: "rechts" }],
+      properties: [{ name: "blick", value: "rechts" }, ...ort],
     });
     expect(diner(3)).toMatchObject({
       properties: [
         { name: "sitzt", value: "unten" },
         { name: "sitzrichtung", value: "moebel" },
+        ...ort,
       ],
     });
   });

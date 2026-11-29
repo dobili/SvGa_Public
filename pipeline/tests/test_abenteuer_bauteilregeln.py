@@ -44,7 +44,7 @@ def test_schule_treppen_seitlich_begehbar_vorderkante_sperrt():
     assert _zelle(104, 362) in erg.sperre  # Wange unten an der Seitentreppe
     assert _zelle(190, 100) in erg.sperre  # Grundriss unter dem Dach
     assert _zelle(190, 6) not in erg.sperre  # hinter dem First frei (verdeckt)
-    assert erg.sortierlinie == 336
+    assert erg.sortierlinie == 328
 
 
 def test_tuer_ist_zugang_bis_zum_fuss():
@@ -108,7 +108,7 @@ def test_pixelklassen_und_katalogfelder():
     klassen = pixelklassen(erg, alpha, 384, 368)
     assert klassen[100][190] == "s" and klassen[340][104] == "v" and klassen[4][190] == "h"
     felder = katalogfelder(erg, 384, 368, "von Hand")
-    assert felder["sortierlinie"] == 336 and len(felder["maske_fein"]) == 92
+    assert felder["sortierlinie"] == 328 and len(felder["maske_fein"]) == 92
 
 
 def test_zellen_nach_mitte():

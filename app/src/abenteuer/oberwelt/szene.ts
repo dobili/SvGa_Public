@@ -198,7 +198,7 @@ export class Oberweltszene extends Phaser.Scene {
     zeigeTeilchen(this, mitSchnee(this.daten.jahreszeit, this.daten.teilchen), true);
     this.steuerung = new Heldsteuerung(this.input.keyboard);
     this.gangart = new Gangartsteuerung(this.daten.rennenErlaubt === true, this.input.keyboard);
-    richteGefolgeEin(this.fuehrungszugang(), () => this.blick, this.daten.begleiter ?? []);
+    richteGefolgeEin(this.fuehrungszugang(), () => this.blick, this.daten);
     this.auftritte = richteAuftritteEin(this.fuehrungszugang(), this.daten, this.auftrittFrei);
   }
 

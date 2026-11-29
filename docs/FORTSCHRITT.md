@@ -1,3 +1,21 @@
+Stand: 29.11.2026 (Haupt-Chat, Schach-Abenteuer): **Ortstreue, Porträts für alle, Kollision aus Bauteilen in allen Akten, Tessa und Juno (0.3.57).**
+
+- Ortstreue (regeln/ortstreue.ts, Werkzeug ortstreue.py, Dauertest 0 offen): 54 Fassungen
+  `…_unterwegs` in 36 Dialogen, Victor an der Haltestelle Cedar Creek, Juno an der Haltestelle
+  Maple Falls; lageangabe kennt benannte Orte (N2851, N2852).
+- Porträts: 67 Sprecher und 26 Statistentypen (privat spiel/portraets/blatt und gross/statist.*),
+  Sprechblase sucht das Porträt über den Statistentyp (belebung.statistenportraet; N2850).
+- Kollision aus den Bauteilen für alle Akte (Akt 2+4: 183 Einträge, 8 Bauteillisten berichtigt);
+  Sortierlinie eine halbe Kachel über dem Fuß wie der Kartenbau (bauteiltiefe.HALBE_KACHEL),
+  Obergrenzen heldtiefe neu (N2854).
+- Auftritte: Tessa läuft vorbei (`auftritt.vorbei`, `#gehe:…>nebenbei`), Juno nicht mehr doppelt
+  beim Kartenwechsel (N2853).
+
+**Nächster Schritt:** Offene Kleinigkeiten: Ersatzpfad statist.kind-a gegen kindA, Statistentypen
+ohne Porträt (kellner, postreiter, schaffner, wanderer), ld14Blockhütten 80 × 93 im Katalog,
+„Grund 2“ der Zeichentiefe neben kleinen Nachbarbildern zentral lösen, Haustür-e2e (Mrs. Calloway
+hält den Rückweg auf), Atomschach/Königsrennen-e2e; danach Spieler-Durchlauf. Nichts nach `main`.
+
 Stand: 28.11.2026, abends (Haupt-Chat, Schach-Abenteuer): **Chessfare, Kontur-Kollision, Clubraum-Fehler, Sichtprüfung auf beta (d86497f2).**
 
 - Name Chessfare mit Schriftzug, Startbild aus Ahorn und Nussbaum, Titelmusik, Musik von Anfang an;

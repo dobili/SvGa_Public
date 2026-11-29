@@ -1,27 +1,43 @@
 /**
  * Rennen in geführten Wegen (Nachtrag des Haupt-Chats, 21.11.2026; oberwelt/gefuehrterweg.ts,
- * `#gehe:wer>ziel>rennt`): Tessa, die Joggerin an der Landstraße, rennt zu Beginn ihres Gesprächs
- * von weiter rechts heran (`#stelle:tessa>62,13` und `#gehe:tessa>54,13>rennt`) und am Ende weiter
- * nach links. Solange sie rennt, wartet der Dialog („Weiter“ gesperrt); gibt es keinen Weg, liefe
- * der Dialog sofort weiter, und der Test schlüge fehl.
+ * `#gehe:wer>ziel>rennt`) und Vorbeilauf (Befund des Autors, 28.11.2026; regeln/vorbeilauf.ts):
+ * Tessa, die Joggerin an der Landstraße, steht nicht herum. Kommt der Held von links an ihren
+ * Platz (54,13), beginnt ihr Gespräch von selbst, und sie rennt von rechts außerhalb des Bildes
+ * heran (`#gehe:tessa>held>rennt`). Solange sie rennt, wartet der Dialog („Weiter“ gesperrt). Am
+ * Ende läuft sie weiter zum Kartenrand (`>nebenbei`): Darauf wartet der Dialog nicht.
  */
 import { expect, test } from "@playwright/test";
 import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
 
-/** Rechts neben Tessa (54,13) an der Landstraße, Blick zu ihr. */
+/** Links von Tessas Platz an der Landstraße, außerhalb ihres Radius (5 Felder), Blick nach rechts. */
 const STAND = {
   ...GRUNDSTAND,
-  position: { karte: "wegMapleCedar.landstrasse", x: 55, y: 13, richtung: "links" },
-  dialogvariablen: { ...EINLEITUNG_GESEHEN, hinweisSteuerkreuz: true, hinweisAktion: true },
+  position: { karte: "wegMapleCedar.landstrasse", x: 46, y: 12, richtung: "rechts" },
+  dialogvariablen: {
+    ...EINLEITUNG_GESEHEN,
+    hinweisSteuerkreuz: true,
+    hinweisAktion: true,
+    hinweisTagebuch: true,
+    hinweisMenue: true,
+    hinweisRennen: true,
+  },
 };
 
-test("Tessa rennt heran und wieder weg; der Dialog wartet, bis sie da ist", async ({ page }) => {
+test("Tessa läuft vorbei: rennt heran, der Dialog wartet, dann läuft sie weiter", async ({
+  page,
+}) => {
   await starteMitStand(page, STAND);
-  const aktion = page.getByTestId("abenteuer-aktion");
-  await expect(aktion).toBeVisible({ timeout: 30000 });
-  await aktion.click();
   const dialog = page.getByTestId("abenteuer-dialog");
-  await expect(dialog).toContainText("läuft vorbei", { timeout: 15000 });
+  await expect(page.locator(".abenteuer-welt canvas")).toHaveCount(1, { timeout: 30000 });
+  // Ruhe nach dem Kartenwechsel (regeln/ansprechen.ts): Im Eingang löst nichts aus. Eine Meldung
+  // (erste Münzen) hält die Welt an: schließen.
+  await page.waitForTimeout(2500);
+  const meldung = page.getByTestId("abenteuer-meldung");
+  if (await meldung.isVisible()) await meldung.getByRole("button").click();
+  // Nach rechts gehen, bis ihr Gespräch von selbst beginnt.
+  await page.keyboard.down("ArrowRight");
+  await expect(dialog).toContainText("entlanggelaufen", { timeout: 15000 });
+  await page.keyboard.up("ArrowRight");
   const weiter = page.locator(".abenteuer-dialog-weiter");
   // Sie rennt noch: „Weiter“ wartet, danach geht es weiter.
   await expect(weiter).toBeDisabled();
@@ -29,7 +45,7 @@ test("Tessa rennt heran und wieder weg; der Dialog wartet, bis sie da ist", asyn
   await weiter.click();
   await expect(dialog).toContainText("Strecke", { timeout: 5000 });
   await weiter.click();
-  await expect(dialog).toContainText("weg ist sie", { timeout: 5000 });
-  await expect(weiter).toBeDisabled();
-  await expect(weiter).toBeEnabled({ timeout: 10000 });
+  await expect(dialog).toContainText("läuft sie weiter", { timeout: 5000 });
+  // Ihr Weg zum Kartenrand läuft nebenbei: „Weiter“ ist gleich frei.
+  await expect(weiter).toBeEnabled({ timeout: 1500 });
 });

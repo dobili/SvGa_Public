@@ -96,7 +96,7 @@
         },
         {
           "name": "busfahrer",
-          "x": 10,
+          "x": 12,
           "y": 57,
           "tun": "macht Pause an der Bordsteinkante",
           "bild": null,

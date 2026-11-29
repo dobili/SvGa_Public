@@ -68,10 +68,15 @@ VAR abschiedGesehen = false
 // Nach dem ersten Clubkampf kündigt Ambrose an, dass man jede Partie im Tagebuch mit ihm
 // durchgehen kann. Die Hülle zeigt „Besprechen“ erst danach (regeln/besprechung.ts).
 VAR besprechungAngekuendigt = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR ablauf = "szene"
 
 // ---------------------------------------------------------------- Coach Delgado
 
 === coach ===
+{not amplatz: -> coach_unterwegs}
 {
 - not clubBeigetreten: -> coach_erstes_treffen
 - not (reiheSamBestanden and reiheJunoBestanden): -> coach_reihe_offen
@@ -292,6 +297,7 @@ Ich sage dir, wo es gut war und wo nicht. Mehr nicht, fürs Erste. #sprecher:amb
 // ---------------------------------------------------------------- Sam
 
 === sam ===
+{not amplatz: -> sam_unterwegs}
 {
 - not clubBeigetreten: -> sam_vor_dem_coach
 - not samGetroffen: -> sam_erstes_treffen
@@ -625,3 +631,21 @@ Na gut. Juno hat auch noch Aufgaben, mit Glitzer, wahrscheinlich. #sprecher:sam 
     -> END
 + [„Nicht jetzt.“]
     -> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt coachDelgado zu manchen Stunden
+// woanders hin (Bank an der Halfpipe im Park, nachts Diner);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== coach_unterwegs ===
+{ablauf == "nacht": Im Diner sitzt Coach Delgado in einer Nische, ein Heft mit Partien vor sich und einen Kaffee, der längst kalt ist.|Coach Delgado sitzt im Park auf der Bank an der Halfpipe und sieht den Skatern zu, ein Heft mit Partien auf dem Knie.} #sprecher:erzaehler
+Auch Trainer haben Feierabend. Meistens denken sie dann trotzdem an Eröffnungen. #sprecher:coachDelgado #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt sam zu manchen Stunden
+// woanders hin (Bank im Park, nachts an der Theke im Diner);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== sam_unterwegs ===
+{ablauf == "nacht": Sam sitzt im Diner auf einem Hocker an der Theke, die Füße auf der Stange, und dreht einen Strohhalm zwischen den Fingern.|Sam sitzt im Park auf einer Bank unter einem Baum, die Füße auf der Sitzfläche, und sieht nicht hoch.} #sprecher:erzaehler
+Kein Brett, kein Coach. Nur Pause. #sprecher:sam #stimmung:laechelt
+-> END

@@ -19,7 +19,7 @@ import {
   type Menschenzustand,
 } from "./figurzustand";
 import { blickrichtung, sitzrichtung } from "./sitzrichtung";
-import { waehleStatistenbilder, type Statistenangabe } from "./statistenwahl";
+import { kennbild, waehleStatistenbilder, type Statistenangabe } from "./statistenwahl";
 import type { Richtung } from "./szene";
 
 // Der Streuwert wohnt seit dem 24.11.2026 bei der Bildwahl; tiere.ts und rundenaufgaben.ts holen ihn hier.
@@ -236,6 +236,19 @@ export function statistenbild(b: Pick<Belebung, "name" | "bild">): string {
   const feld = { x: 0, y: 0 };
   const angabe = { name: b.name, feld, tun: "", bild: b.bild, rolle: null, sitzt: false };
   return `figuren/${b.bild ?? waehleStatistenbilder([angabe])[0]}.png`;
+}
+
+/**
+ * Porträtname eines Statisten für die Sprechblase: der Typ seines Bildes auf der Karte.
+ * Warum: Jeder Typ hat ein eigenes Gemini-Porträt (`portraets/gross/<typ>.png`, 28.11.2026); die
+ * alten Vorratsbögen statist-01 bis statist-40 sind Kopien eines Typs und finden so dessen Porträt.
+ * Beispiel: bild „statist-07“ → „statist.kindA“; bild „statist.service“ → „statist.service“.
+ */
+export function statistenportraet(b: Pick<Belebung, "name" | "bild">): string {
+  const bild = statistenbild(b)
+    .replace(/^figuren\//, "")
+    .replace(/\.png$/, "");
+  return kennbild(bild);
 }
 
 /** Was ein Statist beim Ansprechen sagt: Schlüssel des Satzes und der Antwort Ambroses. */

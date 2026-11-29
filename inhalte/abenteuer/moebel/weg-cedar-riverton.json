@@ -466,7 +466,27 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "einfach",
-      "sortierlinie": 64
+      "maske_fein": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        ".#############..",
+        ".#############..",
+        "..############..",
+        "..############..",
+        "..############..",
+        ".#############..",
+        ".#############..",
+        "................"
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Grundfläche ergänzt wie pd6Zelt 28.11.2026 (Rollout Akt 2)",
+      "maske": ["....", "....", "####", "####"],
+      "sortierlinie": 60
     },
     "wc5ZeltB": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Tent_2.png",
@@ -477,7 +497,27 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "einfach",
-      "sortierlinie": 64
+      "maske_fein": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        ".#############..",
+        ".#############..",
+        "..############..",
+        "..############..",
+        "..############..",
+        ".#############..",
+        ".#############..",
+        "................"
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Grundfläche ergänzt wie pd6Zelt 28.11.2026 (Rollout Akt 2)",
+      "maske": ["....", "....", "####", "####"],
+      "sortierlinie": 60
     },
     "wc5Trittstein": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Rock_5.png",
@@ -498,7 +538,24 @@
       "kollision": false,
       "art": "bruecke",
       "zustand": "gebraucht",
-      "stil": "rustikal"
+      "stil": "rustikal",
+      "maske_fein": [
+        "............",
+        "############",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "############"
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
+      "maske": ["...", "..."],
+      "ebene": "boden",
+      "teilbereiche": [
+        {"rechteck": [0, 22, 48, 32], "sortierlinie": 24},
+        {"rechteck": [0, 0, 48, 8], "sortierlinie": 0}
+      ]
     },
     "wc5Steg4": {
       "quelle": "spiel/eigene/bruecke_fuss_quer_4.png",
@@ -841,7 +898,27 @@
       "blick": "unten",
       "zustand": "neu",
       "stil": "landhaus",
-      "sortierlinie": 64
+      "maske_fein": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        ".##.....###."
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
+      "maske": ["...", "###", "###", "###"],
+      "sortierlinie": 56
     },
     "wc5GartenhausB": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Red_Brown_Wood_Storage.png",
@@ -852,7 +929,27 @@
       "blick": "unten",
       "zustand": "neu",
       "stil": "landhaus",
-      "sortierlinie": 64
+      "maske_fein": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        ".##.....###."
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
+      "maske": ["...", "###", "###", "###"],
+      "sortierlinie": 56
     },
     "wc5Setzling": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Medium_Sprout_1.png",
@@ -1154,7 +1251,28 @@
       "kollision": false,
       "art": "bruecke",
       "zustand": "gebraucht",
-      "stil": "laendlich"
+      "stil": "laendlich",
+      "maske_fein": [
+        "....................",
+        "...#############....",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "...#############....",
+        "...................."
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
+      "maske": [".....", ".....", "....."],
+      "ebene": "boden",
+      "teilbereiche": [
+        {"rechteck": [14, 36, 64, 46], "sortierlinie": 38},
+        {"rechteck": [14, 0, 64, 8], "sortierlinie": 0}
+      ]
     },
     "wc14GleisbogenAb": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Brown_Rail_Right_Up_Corner.png",
@@ -1205,7 +1323,25 @@
       "art": "gebaeude",
       "blick": "unten",
       "stil": "laendlich",
-      "zustand": "alt"
+      "zustand": "alt",
+      "maske_fein": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "############....",
+        "############....",
+        "############....",
+        "############....",
+        "###########.....",
+        "###########.....",
+        "###########.....",
+        "###########....."
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
+      "maske": ["....", "###.", "###."],
+      "sortierlinie": 55,
+      "boden_bereiche": [[46, 28, 64, 63]]
     },
     "wc14SchuppenRot": {
       "quelle": "spiel/eigene/schuppen_rot.png",
@@ -1216,7 +1352,27 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "landhaus",
-      "sortierlinie": 72
+      "maske_fein": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########."
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
+      "maske": ["...", "###", "###", "###"],
+      "sortierlinie": 64
     },
     "wc14SchuppenBlau": {
       "quelle": "spiel/eigene/schuppen_blau.png",
@@ -1227,7 +1383,27 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "landhaus",
-      "sortierlinie": 72
+      "maske_fein": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########."
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
+      "maske": ["...", "###", "###", "###"],
+      "sortierlinie": 64
     },
     "wc15GleisbogenObenRechts": {
       "quelle": "spiel/eigene/gleisbogen_oben_rechts.png",

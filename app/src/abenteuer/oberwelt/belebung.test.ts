@@ -10,6 +10,7 @@ import {
   saetzeVon,
   satzBeim,
   statistenbild,
+  statistenportraet,
   statistensatz,
 } from "./belebung";
 
@@ -215,5 +216,19 @@ describe("Zustand an der Stelle (Karteneditor 1.9)", () => {
     const steht = lies("statist", { zustand: "stehen", sitzt: "oben" });
     expect(steht?.sitzt).toBeNull();
     expect(steht?.blick).toBe("oben");
+  });
+});
+
+describe("statistenportraet", () => {
+  it("führt einen alten Vorratsbogen auf das Porträt seines Typs", () => {
+    expect(statistenportraet({ name: "egal", bild: "statist-07" })).toBe("statist.kindA");
+    expect(statistenportraet({ name: "egal", bild: "statist-38" })).toBe("statist.service");
+  });
+  it("lässt ein Typbild und eine benannte Figur, wie sie sind", () => {
+    expect(statistenportraet({ name: "egal", bild: "statist.service" })).toBe("statist.service");
+    expect(statistenportraet({ name: "egal", bild: "kellner" })).toBe("kellner");
+  });
+  it("nimmt ohne Bild den Typ der Rolle", () => {
+    expect(statistenportraet({ name: "bauarbeiter", bild: null })).toBe("statist.arbeiter");
   });
 });

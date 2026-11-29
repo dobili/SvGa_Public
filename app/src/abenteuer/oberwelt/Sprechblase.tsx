@@ -3,8 +3,9 @@
  *
  * Steht unten im selben Fenster wie die Dialoge (Wunsch des Autors, 14.11.2026: ein Textfenster
  * für alles, was zur Geschichte gehört; oben nur Meldungen zum Spiel). Ambroses Antwort trägt
- * sein Porträt, damit man sieht, wer spricht; der Statist selbst trägt das Ersatzporträt seines
- * Bildes auf der Karte (skripte/ersatzportraets.mjs, 25.11.2026).
+ * sein Porträt, damit man sieht, wer spricht; der Statist selbst trägt das Gemini-Porträt seines
+ * Typs (`portraets/gross/<typ>.png`, 28.11.2026), sonst das Ersatzporträt seines Bildes auf der
+ * Karte (skripte/ersatzportraets.mjs, 25.11.2026).
  *
  * Rolle im Gesamtbild: Teil von oberwelt/Oberwelt.tsx (Runde 7, Dokument 16, Abschnitt 3.1).
  * Statisten haben keinen Dialog aus Ink; sie sagen einen Satz aus den Texten, beim nächsten
@@ -19,8 +20,8 @@ export interface SprechblasenInhalt {
   /** Kennung einer Vorführung, die der Statist anbietet (Dokument 16, 3.4); null ohne. */
   readonly zeigt: string | null;
   /**
-   * Porträt des Statisten: der Name seines Bildes auf der Karte („statist-07“, belebung.ts
-   * statistenbild), damit Blase und Karte dieselbe Person zeigen (25.11.2026); null ohne.
+   * Porträt des Statisten: der Typ seines Bildes auf der Karte („statist-07“ → „statist.kindA“,
+   * belebung.ts statistenportraet), damit Blase und Karte dieselbe Person zeigen; null ohne.
    */
   readonly portraet?: string | null;
 }

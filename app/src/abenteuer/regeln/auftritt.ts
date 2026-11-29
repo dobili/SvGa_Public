@@ -20,6 +20,7 @@
  */
 import { erfuellt } from "./bedingung";
 import type { Figurobjekt, Sichtfeld } from "./sichtsperre";
+import { vorbeiStart, type Vorbeiangabe } from "./vorbeilauf";
 
 /** Ein Feld der Karte in Kachelkoordinaten. */
 export interface Auftrittsfeld {
@@ -76,10 +77,13 @@ export const OHNE_AUFTRITT: Auftrittsplan = { kommen: [], gehen: [], wartend: []
 export interface Auftrittsangabe {
   readonly von?: string;
   readonly wartet?: string;
+  /** Vorbeilauf (regeln/vorbeilauf.ts): wartet unsichtbar auf `von`, bis der Held nahe kommt. */
+  readonly vorbei?: Vorbeiangabe;
 }
 
 /**
- * Die Figuren, die gerade unsichtbar warten: `auftritt.wartet` gilt.
+ * Die Figuren, die gerade unsichtbar warten: `auftritt.wartet` gilt, oder sie haben einen
+ * Vorbeilauf (sie stehen nur bis zu ihm auf der Karte, regeln/vorbeilauf.ts).
  * Beispiel: haleClub mit wartet „nicht victorGesehen“, victorGesehen fehlt → ["haleClub"].
  * Eingaben: Objektnamen der Karte, Angabe je Name, Dialogvariablen. Wirft bei fehlerhafter Bedingung.
  */
@@ -89,8 +93,9 @@ export function wartendeFiguren(
   variablen: Readonly<Record<string, unknown>>,
 ): string[] {
   return namen.filter((name) => {
-    const wartet = angabeZu(name)?.wartet;
-    return wartet !== undefined && erfuellt(wartet, variablen);
+    const angabe = angabeZu(name);
+    if (angabe?.vorbei) return true;
+    return angabe?.wartet !== undefined && erfuellt(angabe.wartet, variablen);
   });
 }
 
@@ -177,6 +182,8 @@ export interface Weltauftritt {
   readonly gehend: readonly string[];
   /** Übergang je Figur aus orte.json (`auftritt.von`). */
   readonly von: Readonly<Record<string, string>>;
+  /** Feld, auf dem eine Figur mit Vorbeilauf wartet (`auftritt.vorbei.von`). */
+  readonly start: Readonly<Record<string, Auftrittsfeld>>;
 }
 
 /**
@@ -192,13 +199,17 @@ export function weltauftritt(
   },
 ): Weltauftritt {
   const von: Record<string, string> = {};
+  const start: Record<string, Auftrittsfeld> = {};
   for (const name of namen) {
-    const ueber = angabeZu(name)?.von;
-    if (ueber) von[name] = ueber;
+    const angabe = angabeZu(name);
+    if (angabe?.von) von[name] = angabe.von;
+    const feld = angabe?.vorbei ? vorbeiStart(angabe.vorbei.von) : null;
+    if (feld) start[name] = feld;
   }
   return {
     wartend: wartendeFiguren(namen, angabeZu, lage.variablen),
     gehend: lage.gehend.filter((n) => namen.includes(n)),
     von,
+    start,
   };
 }

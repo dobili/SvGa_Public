@@ -96,21 +96,22 @@ describe("Bodenbereiche (boden_bereiche aus bauteilregeln.py)", () => {
 describe("Teilbereiche: Villa mit Veranda (pd7Villa2)", () => {
   const villa = moebel("pd7Villa2", 160, 320);
   const teile = bildteile(villa, KACHEL);
-  it("deckt das Bild genau ab: Geländer mit Linie 206, Pfosten 184, Haus (Rest) 170", () => {
+  it("deckt das Bild genau ab: Geländer mit Linie 198, Pfosten 176, Haus (Rest) 162", () => {
     // Bauteil-Ableitung (bauteiltiefe.vorbauten, 28.11.2026): Geländer und Pfosten vor der Hauswand
     // bekommen ihren Fuß als Linie, der Rest des Bildes die Linie am Fuß der Hauswand.
+    // Seit 29.11.2026 eine halbe Kachel höher (bauteiltiefe.HALBE_KACHEL), wie die Standardtiefe des Kartenbaus.
     const flaeche = teile.reduce((s, t) => s + t.ausschnitt.breite * t.ausschnitt.hoehe, 0);
     expect(flaeche).toBe(villa.angabe.breite * villa.angabe.hoehe);
     const tiefen = new Set(teile.map((t) => t.tiefe - 320));
-    expect([...tiefen].sort((a, b) => a - b)).toEqual([170, 184, 206]);
+    expect([...tiefen].sort((a, b) => a - b)).toEqual([162, 176, 198]);
   });
   it("lässt den Helden auf die Veranda und zeichnet ihn vor der Wand, hinter dem Geländer", () => {
     const x = 160 + 80;
     const y = 320 + 176;
     expect(stoesst(villa, x, y)).toBe(false);
     const tiefe = tiefeDesHelden(villa, x, y);
-    expect(tiefe).toBeGreaterThan(320 + 170);
-    expect(tiefe).toBeLessThan(320 + 206);
+    expect(tiefe).toBeGreaterThan(320 + 162);
+    expect(tiefe).toBeLessThan(320 + 198);
   });
   it("sperrt Geländer und Pfosten, der Eingang vorn links ist offen", () => {
     expect(stoesst(villa, 160 + 80, 320 + 204)).toBe(true); // Fuß des Geländers rechts

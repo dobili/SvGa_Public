@@ -78,6 +78,9 @@ VAR revanchePortDelacroix = false
 VAR odileClubkampfSpielt = false
 VAR odileNiederlagen = 0
 VAR clubkampfPortDelacroixGewertet = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
 
 // ---------------------------------------------------------------- Der Vorwurf
 
@@ -377,6 +380,7 @@ Du siehst ihn an. Der Deckel steht offen. #sprecher:erzaehler
 // ---------------------------------------------------------------- Remy
 
 === remy ===
+{not amplatz: -> remy_unterwegs}
 {
 - not tiefpunktGesehen: -> vorwurf
 // Erst die Reihe, dann die Versöhnung: Wer das Simultan vor Remys Reihe spielt, darf die Reihe
@@ -417,6 +421,7 @@ Erst zu Miss Odile. Sie hat dein Brett. #sprecher:remy #stimmung:bitter
 // ---------------------------------------------------------------- Lou
 
 === lou ===
+{not amplatz: -> lou_unterwegs}
 {
 - not tiefpunktGesehen: -> vorwurf
 - not brettersammelnBegonnen or not reiheRemyBestanden: -> lou_warten
@@ -534,3 +539,21 @@ Hör ihr zu, sie redet schnell. #sprecher:remy #stimmung:neutral
     -> END
 + [„Nicht jetzt.“]
     -> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt lou zu manchen Stunden
+// woanders hin (Bank an den Gleisen draußen);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== lou_unterwegs ===
+Lou sitzt draußen auf der Bank an den Gleisen und sortiert Muscheln nach der Zahl ihrer Rillen. #sprecher:erzaehler
+Elf, zwölf, elf. Das ist kein Plan. Das ist ein Muster. #sprecher:lou #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt remy zu manchen Stunden
+// woanders hin (Bank an den Gleisen draußen);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== remy_unterwegs ===
+Remy sitzt draußen auf der Bank an den Gleisen, die Trompete im Kasten auf dem Schoß, und sieht nicht auf. #sprecher:erzaehler
+Feierabend. Auch für dich. #sprecher:remy #stimmung:bitter
+-> END

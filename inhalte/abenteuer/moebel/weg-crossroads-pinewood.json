@@ -8,7 +8,24 @@
       "kollision": false,
       "art": "bruecke",
       "zustand": "gebraucht",
-      "stil": "natur"
+      "stil": "natur",
+      "maske_fein": [
+        "................",
+        "################",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "################"
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
+      "maske": ["....", "...."],
+      "ebene": "boden",
+      "teilbereiche": [
+        {"rechteck": [0, 24, 64, 32], "sortierlinie": 24},
+        {"rechteck": [0, 0, 64, 8], "sortierlinie": 0}
+      ]
     },
     "cp7StegLaengs": {
       "quelle": "spiel/eigene/bruecke_fuss_laengs_4.png",
@@ -18,7 +35,28 @@
       "kollision": false,
       "art": "bruecke",
       "zustand": "gebraucht",
-      "stil": "natur"
+      "stil": "natur",
+      "maske_fein": [
+        "#.....##",
+        "#.....##",
+        "#.....##",
+        "#.....##",
+        "#.....##",
+        "#.....##",
+        "#.....##",
+        "#.....##",
+        "#.....##",
+        "#.....##",
+        "#.....##",
+        "#.....##",
+        "#.....##",
+        "#.....##",
+        "#.....##",
+        "#.....##"
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
+      "maske": [".#", ".#", ".#", ".#"],
+      "ebene": "boden"
     },
     "cp7Mammutbaum": {
       "quelle": "spiel/eigene/mammutbaum.png",

@@ -88,6 +88,7 @@ Sie hat mich in neunzehn Zügen geschlagen. Ich will ihr nicht gleich am ersten 
 // ---------------------------------------------------------------- Sol auf dem Gipfelfelsen (Szene 89)
 
 === sol ===
+{not amplatz: -> sol_unterwegs}
 {
 - not solGetroffen: -> sol_erstes_treffen
 - ausgangSummitCitySol == "" or ausgangSummitCitySol == "abgebrochen": -> sol_angebot
@@ -296,6 +297,9 @@ Hinter Summit City wird die Straße flacher. Weit vorn dampft der Boden. #sprech
 
 // >>> Runde 6 (mittel-4)
 VAR ambroseSprichtWieder = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
 
 === plakat ===
 Ein Plakat am Platz: „Landesmeisterschaft – Finale in der Capital Arena“. Darunter hat jemand mit Bleistift geschrieben: „Wir fahren hin!“ #sprecher:erzaehler
@@ -310,3 +314,12 @@ Vom Felsplateau sieht man über das ganze Tal. Die Gondel hängt wie eine Figur 
 }
 -> END
 // <<< Runde 6 (mittel-4)
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt sol zu manchen Stunden
+// woanders hin (Parkbank in der Stadt);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== sol_unterwegs ===
+Sol sitzt auf einer Parkbank in der Stadt, das Kletterseil aufgerollt neben sich, und kühlt die Finger an einer Flasche. #sprecher:erzaehler
+Der Gipfel steht morgen auch noch. #sprecher:sol #stimmung:laechelt
+-> END

@@ -1,0 +1,99 @@
+"""Dauertest der Ortstreue (pipeline/abenteuer/ortstreue.py): Dialoge passen zum Platz des Tagesablaufs.
+
+Warum: Befund des Autors (28.11.2026). Mr. Dunmore saß abends auf einer Bank und erzählte von der
+Drechselbank; die Zwillinge sollten bei der Ankunft auf der Bibliothekstreppe sitzen und saßen am
+Fluss. Jeder Fund ist behoben oder steht mit Grund in ``ortstreue_geprueft.GEPRUEFT``.
+"""
+
+from pipeline.abenteuer.inkfluss import lies
+from pipeline.abenteuer.ortstreue import DATEN, Dialoge, _gespraech, funde, lade_welt
+from pipeline.abenteuer.ortstreue_geprueft import GEPRUEFT
+from pipeline.abenteuer.ortstreue_ink import entscheide, fassung, gesagte_zeilen
+
+
+def test_keine_offenen_funde():
+    """Jeder Fund ist behoben (Fassung, fest_wenn) oder mit Grund eingetragen."""
+    offen = [f"{f.schluessel} (Zeile {f.zeile}) {f.text} | {f.lage}" for f in funde() if f.geprueft() is None]
+    assert offen == [], "Fassung je Platz schreiben oder mit Grund eintragen:\n" + "\n".join(offen)
+
+
+def test_eintraege_gibt_es_noch():
+    """Jeder Eintrag trifft noch einen Fund (sonst ist er erledigt und gehört gelöscht)."""
+    schluessel = {f.schluessel for f in funde()}
+    assert [s for s in GEPRUEFT if s not in schluessel] == []
+
+
+def test_dunmore_auf_der_bank():
+    """Der Befund des Autors: Auf der Bank sagt Dunmore die Bankfassung, nicht die Drechselbank."""
+    welt, dialoge = lade_welt(), Dialoge(DATEN)
+    block = next(b for b in welt.ablauf["dunmore"]["bloecke"] if b.get("karte") == "cedarCreek.aussen")
+    _, _, _, fluss, start, platz = _gespraech(welt, dialoge, "dunmore", block)
+    assert platz is False
+    werte = {"amplatz": platz, "ablauf": "freizeit", "tageszeit": "abend"}
+    gesagt = " ".join(fassung(fluss.zeilen[i].text, werte) for i in gesagte_zeilen(fluss, start, werte))
+    assert "Stammbank" in gesagt and "Späne auf dem Boden" not in gesagt
+    arbeit = next(b for b in welt.ablauf["dunmore"]["bloecke"] if b["art"] == "arbeit")
+    assert _gespraech(welt, dialoge, "dunmore", arbeit)[5] is True
+
+
+def test_zwillinge_sind_kinder_und_bei_der_ankunft_auf_der_treppe():
+    """Kinder (21 bis 7 Uhr zu Hause) und fest_wenn bis nach der Ankunft in Cedar Creek."""
+    ablauf = lade_welt().ablauf
+    for person in ("zwillinge", "jonah"):
+        assert ablauf[person]["kind"] is True
+        assert ablauf[person]["fest_wenn"] == "nicht ankunftCedarCreekGesehen"
+
+
+def test_bedingungen_mit_drei_werten():
+    """Bekanntes entscheidet, Unbekanntes bleibt offen."""
+    assert entscheide("not amplatz", {"amplatz": False}) is True
+    assert entscheide("not amplatz and nadel > 0", {"amplatz": True}) is False
+    assert entscheide("not amplatz and nadel > 0", {"amplatz": False}) is None
+    assert entscheide('ablauf == "nacht" || x', {"ablauf": "nacht"}) is True
+    assert fassung("Hallo {amplatz: hier|dort} {held}.", {"amplatz": False}) == "Hallo dort {held}."
+
+
+def test_fluss_mit_umleitung_block_und_switch():
+    """Umleitung am Knotenanfang, Block mit else und Switch nach hierKarte."""
+    quelle = """=== a ===
+{not amplatz: -> b}
+{amplatz:
+    Wahr. #sprecher:erzaehler
+- else:
+    Falsch. #sprecher:erzaehler
+}
+{
+- hierKarte == "k1":
+    Eins. #sprecher:erzaehler
+- else:
+    Zwei. #sprecher:erzaehler
+}
+-> END
+=== b ===
+Unterwegs. #sprecher:erzaehler
+-> END
+"""
+    fluss = lies(quelle)
+
+    def texte(werte):
+        return [fluss.zeilen[i].text.strip() for i in gesagte_zeilen(fluss, 0, werte)]
+
+    am_platz = texte({"amplatz": True, "hierKarte": "k1"})
+    assert "Wahr. #sprecher:erzaehler" in am_platz and "Falsch. #sprecher:erzaehler" not in am_platz
+    assert "Zwei. #sprecher:erzaehler" not in am_platz and "Unterwegs. #sprecher:erzaehler" not in am_platz
+    assert texte({"amplatz": False})[-2:] == ["Unterwegs. #sprecher:erzaehler", "-> END"]
+
+
+def test_namensregel_der_abseitsfassungen():
+    """``{not amplatz: -> X}`` führt in einen Knoten ``…_unterwegs`` (ortstreue_ink.ABSEITS): Nur so
+    wissen lageangabe.py, sprecherort.py und die anderen Werkzeuge, dass ortstreue.py ihn prüft."""
+    import re
+
+    from pipeline.abenteuer.ortstreue_ink import ABSEITS
+
+    falsch = []
+    for pfad in sorted((DATEN / "dialoge" / "de").glob("*.ink")):
+        for ziel in re.findall(r"\{\s*not amplatz\s*:\s*->\s*(\w+)\s*\}", pfad.read_text(encoding="utf-8")):
+            if not ziel.endswith(ABSEITS):
+                falsch.append(f"{pfad.name}: {ziel}")
+    assert falsch == []

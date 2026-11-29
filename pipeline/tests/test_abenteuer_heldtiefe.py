@@ -166,7 +166,7 @@ def _tiefe(name: str, was: str) -> float:
 
 
 def test_veranda_vor_der_wand_hinter_dem_gelaender():
-    assert 320 + 170 < _tiefe("pd7Villa2", "Veranda") < 320 + 206
+    assert 320 + 162 < _tiefe("pd7Villa2", "Veranda") < 320 + 198
     assert _tiefe("pd18MusikhausNeu", "vor der Tür") > 400 + 128
 
 

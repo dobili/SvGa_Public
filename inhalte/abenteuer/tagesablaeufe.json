@@ -1,5 +1,5 @@
 {
-  "erklaerung": "Tagesabläufe der benannten Figuren (Wunsch des Autors, 22.11.2026; Entwurf aus pipeline/abenteuer/tagesablauf_entwurf.py, Prüfung pipeline/abenteuer/tagesablauf.py). Stunden der Spieluhr 0 bis 23 (Morgen 6–9, Tag 9–18, Abend 18–21, Nacht 21–6). bloecke: art (arbeit, freizeit, nacht, schlaf, zuhause), von, bis (bis ausschließlich, über Mitternacht möglich, 0 bis 0 heißt den ganzen Tag), karte und feld, tut (steht, sitzt, sitzt am Boden, liegt), blick beim Stehen (oben, unten, links, rechts). Sitzen auf dem Möbel (24.11.2026, Widerspruch des Autors zu RO51): Ohne Stuhlbild steht die Person auf einem guten Stehplatz daneben (app/src/abenteuer/regeln/ohnesitzbild.json, stehplatz.py); kommt das Bild, sitzt sie von selbst. Stehend bleiben nur Plätze ohne Stuhl in einer Fassung (Mutter im Wohnzimmer nach dem Umzugstag, Big Joe, Graham Hale, Gus, Hank, Priya und Teague nachts in der Kantine, deren geräumte Fassung in Akt 3 keine Stühle hat). Ohne Karte unsichtbar, ohne Kollision, nicht ansprechbar: schlaf (drei Stunden, Beginn 22 bis 2 Uhr) und zuhause (Kinder bis 13, 21 bis 7 Uhr). nacht: wach zwischen 21 und 6 Uhr, drinnen (Diner, Kantine, eigene Wohnung) oder unter einer Laterne. ohne_schlaf: geist, roboter, dienst (für den Spieler). hinweis: ueber_grenze (Wege, zu wenige Figuren). folgt_geschichte: Figur in mehreren Orten ohne Heimat, steht immer, wo die Szene sie hinstellt. Regel 1: Ein offener Questschritt hält seine Figur wach an ihrem Questort (questorte; festhalten = regel1, wo der Ablauf sie sonst woanders hätte). Wechsel nur beim Kartenwechsel.",
+  "erklaerung": "Tagesabläufe der benannten Figuren (Wunsch des Autors, 22.11.2026; Entwurf aus pipeline/abenteuer/tagesablauf_entwurf.py, Prüfung pipeline/abenteuer/tagesablauf.py). Stunden der Spieluhr 0 bis 23 (Morgen 6–9, Tag 9–18, Abend 18–21, Nacht 21–6). bloecke: art (arbeit, freizeit, nacht, schlaf, zuhause), von, bis (bis ausschließlich, über Mitternacht möglich, 0 bis 0 heißt den ganzen Tag), karte und feld, tut (steht, sitzt, sitzt am Boden, liegt), blick beim Stehen (oben, unten, links, rechts). Sitzen auf dem Möbel (24.11.2026, Widerspruch des Autors zu RO51): Ohne Stuhlbild steht die Person auf einem guten Stehplatz daneben (app/src/abenteuer/regeln/ohnesitzbild.json, stehplatz.py); kommt das Bild, sitzt sie von selbst. Stehend bleiben nur Plätze ohne Stuhl in einer Fassung (Mutter im Wohnzimmer nach dem Umzugstag, Big Joe, Graham Hale, Gus, Hank, Priya und Teague nachts in der Kantine, deren geräumte Fassung in Akt 3 keine Stühle hat). Ohne Karte unsichtbar, ohne Kollision, nicht ansprechbar: schlaf (drei Stunden, Beginn 22 bis 2 Uhr) und zuhause (Kinder bis 13, 21 bis 7 Uhr). nacht: wach zwischen 21 und 6 Uhr, drinnen (Diner, Kantine, eigene Wohnung) oder unter einer Laterne. ohne_schlaf: geist, roboter, dienst (für den Spieler). hinweis: ueber_grenze (Wege, zu wenige Figuren). folgt_geschichte: Figur in mehreren Orten ohne Heimat, steht immer, wo die Szene sie hinstellt. Regel 1: Ein offener Questschritt hält seine Figur wach an ihrem Questort (questorte; festhalten = regel1, wo der Ablauf sie sonst woanders hätte). fest_wenn (28.11.2026): Bedingung, solange die Szene die Person festhält, weil ein Ankunftsdialog sie an ihrem Platz beschreibt (Zwillinge auf der Bibliothekstreppe). Wechsel nur beim Kartenwechsel. Ortstreue der Dialoge: pipeline/abenteuer/ortstreue.py, App regeln/ortstreue.ts (Dialogvariablen amplatz, ablauf, tageszeit).",
   "schemaVersion": 1,
   "figuren": {
     "abe": {
@@ -412,7 +412,8 @@
           "blick": "unten"
         }
       ],
-      "questorte": ["ironwood.kantine"]
+      "questorte": ["ironwood.kantine"],
+      "fest_wenn": "nicht mamaInKantine"
     },
     "blaeser": {
       "ort": "portDelacroix",
@@ -764,7 +765,8 @@
           "tut": "sitzt"
         }
       ],
-      "questorte": ["mapleFalls.clubraum"]
+      "questorte": ["mapleFalls.clubraum"],
+      "fest_wenn": "nicht samGetroffen"
     },
     "coral": {
       "ort": "pelikaninsel",
@@ -991,7 +993,8 @@
           "von": 21,
           "bis": 7
         }
-      ]
+      ],
+      "fest_wenn": "nicht ankunftCampGesehen"
     },
     "dime": {
       "ort": "wegRivertonIronwood",
@@ -1352,19 +1355,11 @@
     },
     "gegnerin": {
       "ort": "wegMapleCedar",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
-          "art": "freizeit",
-          "von": 6,
-          "bis": 10,
-          "karte": "wegMapleCedar.landstrasse",
-          "feld": [82, 15],
-          "tut": "steht"
-        },
-        {
           "art": "arbeit",
-          "von": 10,
+          "von": 7,
           "bis": 18,
           "karte": "wegMapleCedar.landstrasse",
           "feld": [82, 15],
@@ -1379,25 +1374,9 @@
           "tut": "sitzt"
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 21,
-          "bis": 23,
-          "karte": "wegMapleCedar.flussweg",
-          "feld": [86, 13],
-          "tut": "sitzt"
-        },
-        {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 2
-        },
-        {
-          "art": "nacht",
-          "von": 2,
-          "bis": 6,
-          "karte": "wegMapleCedar.flussweg",
-          "feld": [86, 13],
-          "tut": "sitzt"
+          "bis": 7
         }
       ]
     },
@@ -1661,7 +1640,8 @@
           "tut": "steht",
           "blick": "unten"
         }
-      ]
+      ],
+      "fest_wenn": "nicht mamaInKantine oder nicht feierGesehen"
     },
     "haraldsen": {
       "ort": "summitCity",
@@ -1743,7 +1723,8 @@
           "feld": [6, 3],
           "tut": "steht"
         }
-      ]
+      ],
+      "fest_wenn": "nicht dinerAbendErlebt"
     },
     "henri": {
       "ort": "portDelacroix",
@@ -1883,7 +1864,7 @@
           "von": 16,
           "bis": 21,
           "karte": "cedarCreek.aussen",
-          "feld": [29, 30],
+          "feld": [50, 26],
           "tut": "sitzt"
         },
         {
@@ -1891,7 +1872,8 @@
           "von": 21,
           "bis": 7
         }
-      ]
+      ],
+      "fest_wenn": "nicht ankunftCedarCreekGesehen"
     },
     "joss": {
       "ort": "hochebene",
@@ -2414,7 +2396,8 @@
           "von": 21,
           "bis": 7
         }
-      ]
+      ],
+      "fest_wenn": "nicht ankunftCampGesehen"
     },
     "mags": {
       "ort": "wegDesertSummit",
@@ -2579,7 +2562,8 @@
           "blick": "unten"
         }
       ],
-      "questorte": ["mapleFalls.wohnzimmer"]
+      "questorte": ["mapleFalls.wohnzimmer"],
+      "fest_wenn": "nicht ersteNachtGesehen oder nicht treppeAbendGesehen"
     },
     "ngata": {
       "ort": "sternwarte",
@@ -2739,7 +2723,8 @@
           "tut": "sitzt"
         }
       ],
-      "questorte": ["portDelacroix.turnhalle"]
+      "questorte": ["portDelacroix.turnhalle"],
+      "fest_wenn": "nicht bretterTurnhalleGesehen"
     },
     "okafor": {
       "ort": "cedarCreek",
@@ -2928,7 +2913,8 @@
           "tut": "sitzt"
         }
       ],
-      "questorte": ["ironwood.mamasZimmer"]
+      "questorte": ["ironwood.mamasZimmer"],
+      "fest_wenn": "nicht medailleGesehen oder nicht partieformular2001Gesehen"
     },
     "owen": {
       "ort": "mapleFalls",
@@ -3022,7 +3008,8 @@
           "feld": [23, 11],
           "tut": "steht"
         }
-      ]
+      ],
+      "fest_wenn": "nicht harlanGetroffen"
     },
     "pratt": {
       "ort": "wegMapleCedar",
@@ -3280,7 +3267,8 @@
           "feld": [3, 14],
           "tut": "sitzt"
         }
-      ]
+      ],
+      "fest_wenn": "nicht bretterTurnhalleGesehen oder nicht odileHandGegeben"
     },
     "rosa": {
       "ort": "cedarCreek",
@@ -3331,7 +3319,8 @@
           "feld": [50, 24],
           "tut": "sitzt"
         }
-      ]
+      ],
+      "fest_wenn": "nicht gefundenSchluessel"
     },
     "rosie": {
       "ort": "siliconBay",
@@ -3448,7 +3437,8 @@
           "feld": [6, 6],
           "tut": "sitzt"
         }
-      ]
+      ],
+      "fest_wenn": "nicht clubBeigetreten"
     },
     "schaffner": {
       "ort": "wegCedarRiverton",
@@ -3732,7 +3722,8 @@
           "von": 21,
           "bis": 7
         }
-      ]
+      ],
+      "fest_wenn": "nicht slickGetroffen"
     },
     "teague": {
       "ort": "ironwood",
@@ -3785,7 +3776,8 @@
           "tut": "steht",
           "blick": "unten"
         }
-      ]
+      ],
+      "fest_wenn": "nicht glasfunkeGefunden"
     },
     "testteamBenji": {
       "orte": [
@@ -4073,7 +4065,8 @@
           "tut": "sitzt"
         }
       ],
-      "questorte": ["capitalArena.halle"]
+      "questorte": ["capitalArena.halle"],
+      "fest_wenn": "nicht aussageGesehen oder nicht nachspielregelGesagt"
     },
     "victor": {
       "orte": [
@@ -4203,54 +4196,31 @@
     },
     "zwillinge": {
       "ort": "cedarCreek",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
-          "art": "freizeit",
-          "von": 6,
-          "bis": 9,
-          "karte": "cedarCreek.aussen",
-          "feld": [22, 23],
-          "tut": "steht"
-        },
-        {
           "art": "arbeit",
-          "von": 9,
-          "bis": 17,
+          "von": 7,
+          "bis": 16,
           "karte": "cedarCreek.aussen",
           "feld": [22, 23],
           "tut": "steht"
         },
         {
           "art": "freizeit",
-          "von": 17,
+          "von": 16,
           "bis": 21,
           "karte": "cedarCreek.aussen",
           "feld": [50, 25],
           "tut": "sitzt"
         },
         {
-          "art": "nacht",
+          "art": "zuhause",
           "von": 21,
-          "bis": 23,
-          "karte": "cedarCreek.aussen",
-          "feld": [50, 25],
-          "tut": "sitzt"
-        },
-        {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 2
-        },
-        {
-          "art": "nacht",
-          "von": 2,
-          "bis": 6,
-          "karte": "cedarCreek.aussen",
-          "feld": [50, 25],
-          "tut": "sitzt"
+          "bis": 7
         }
-      ]
+      ],
+      "fest_wenn": "nicht ankunftCedarCreekGesehen"
     }
   }
 }

@@ -29,6 +29,9 @@ VAR angesehenLochImDach = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
 
 === schild ===
 {
@@ -69,6 +72,7 @@ Seit 1889. Und wieder. #sprecher:odile #stimmung:froh
 // ---------------------------------------------------------------- Die Bläserin (Akt 4, L1)
 
 === blaeser ===
+{not amplatz: -> blaeser_unterwegs}
 {
 - not musikhausOffen:
     In der Ruine liegt ein verbeultes Notenpult. Noch spielt hier niemand. #sprecher:erzaehler
@@ -244,3 +248,12 @@ Sie gibt dir ein zerknittertes Blatt: neben jedem Lied eine Nummer zwischen 0 un
 + [„Nicht jetzt.“]
     Die Band spielt noch bis Mitternacht. Ich auch. #sprecher:blaeser #stimmung:lacht
     -> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt blaeser zu manchen Stunden
+// woanders hin (Bank in der Turnhalle);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== blaeser_unterwegs ===
+Die Bläserin sitzt in der Turnhalle auf der Bank, die Posaune quer über den Knien, und sieht beim Spielen zu. #sprecher:erzaehler
+Üben darf ich hier nicht, sagt Miss Odile. Also höre ich zu. Ist auch Musik. #sprecher:blaeser #stimmung:lacht
+-> END

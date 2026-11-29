@@ -27,6 +27,9 @@ Geprüft je Figur und Stunde (die App stellt die Figuren beim Kartenwechsel nach
    Questschritt die Aufstellung bestimmen, nicht die Uhr.
 7. Jede Person mit Blöcken heißt in ihrem Ort wie eine ihrer Figuren; sonst stellt die App sie
    ein zweites Mal hin, ohne Dialog (die Joggerin heißt auf dem Weg Maple–Cedar „tessa“).
+8. Kinder (bis 13 Jahre laut Dokument 25, gefunden über das Bild der Figur) stehen mit
+   ``"kind": true`` in den Daten und sind von 21 bis 7 Uhr zu Hause (Befund des Autors, 28.11.2026:
+   Die Zwillinge heißen „zwillinge“, ihr Bild „ivy“; der Entwurf fand die Rolle nicht).
 
 Aufruf: ``python -m pipeline.abenteuer.tagesablauf`` (Befunde, Rückgabe 1 bei Befund).
 Dauertest: pipeline/tests/test_abenteuer_tagesablauf.py. Abhängigkeiten ohne Pillow.
@@ -334,6 +337,32 @@ def pruefe_zuordnung(daten: dict) -> list[str]:
     ]
 
 
+def pruefe_kinder(daten: dict) -> list[str]:
+    """Regel 8 der Prüfung: Kinder laut Dokument 25 haben ``kind`` und sind 21 bis 7 Uhr zu Hause."""
+    from pipeline.abenteuer.tagesablauf_entwurf import ist_kind
+
+    alle_rollen = rollen()
+    orte = json.loads((INHALTE / "orte.json").read_text(encoding="utf-8"))["orte"]
+    bilder: dict[str, set[str]] = defaultdict(set)
+    for o in orte:
+        for f in o["figuren"]:
+            bilder[f["kennung"].split(".", 1)[1]].add(Path(f["sprite"]).stem.replace("-", ""))
+    befunde = []
+    for n, e in sorted(daten.items()):
+        if not e.get("bloecke") or e.get("ohne_schlaf"):
+            continue
+        eigene_bilder = {b.lower() for b in bilder.get(n, set())}
+        kind = ist_kind(alle_rollen.get(n, {})) or any(
+            ist_kind(r) for k, r in alle_rollen.items() if k.lower() in eigene_bilder
+        )
+        zuhause = {h for b in e["bloecke"] if b["art"] == "zuhause" for h in stunden(b["von"], b["bis"])}
+        if kind and not e.get("kind"):
+            befunde.append(f'{n}: Kind laut Dokument 25, aber ohne "kind": true')
+        if e.get("kind") and zuhause != set(stunden(21, 7)):
+            befunde.append(f"{n}: Kind, aber nicht genau von 21 bis 7 Uhr zu Hause")
+    return befunde
+
+
 def pruefe() -> list[str]:
     """Alle Befunde."""
     daten, karten = lade(), Karten()
@@ -344,7 +373,7 @@ def pruefe() -> list[str]:
             if b.get("karte"):
                 befunde += pruefe_platz(n, b, karten)
     befunde += pruefe_aufstellungen(daten, karten) + pruefe_drittel(daten) + pruefe_quest(daten)
-    return befunde + pruefe_zuordnung(daten)
+    return befunde + pruefe_zuordnung(daten) + pruefe_kinder(daten)
 
 
 def main() -> int:

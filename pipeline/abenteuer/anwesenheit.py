@@ -44,6 +44,7 @@ from pipeline.abenteuer.anwesenheit_geprueft import GEMELDET, GEPRUEFT
 from pipeline.abenteuer.figurenort import DATEN, ORTSWOERTER, _fluss, lade_orte
 from pipeline.abenteuer.inkfluss import erreichbar
 from pipeline.abenteuer.ortstreue_ink import ist_abseits
+from pipeline.abenteuer.szenenbild import unter_szenenbild
 
 # Sprecher ohne Platz auf der Karte: Erzähler, Held, Ambrose als Geist neben dem Helden.
 OHNE_PLATZ = frozenset({"erzaehler", "held", "ambrose"})
@@ -258,6 +259,9 @@ def _einstiegsfunde(welt: Welt, dialog: str, karte: str, ort: str, daten: Path) 
         text, _, marken = zeile.text.partition(" #")
         marken = "#" + marken
         if "#erinnerung" in marken or not text.strip() or text.lstrip()[:1] in "~*+-={/":
+            continue
+        # Unter einem Szenenbild (Fahrt, anderer Ort; szenenbild.py) spielt die Zeile nicht auf der Karte.
+        if unter_szenenbild(daten / "dialoge" / "de" / f"{datei}.ink", zeile.nummer):
             continue
         # Abseits vom Szenenplatz (…_unterwegs) spielt der Dialog am Platz des Tagesablaufs: ortstreue.py.
         if ist_abseits(zeile.knoten):

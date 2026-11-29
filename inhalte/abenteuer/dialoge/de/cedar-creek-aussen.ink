@@ -267,7 +267,9 @@ Ein Kind mit einem Radiergummi als Dame. #sprecher:ambrose #stimmung:lacht
 // Juno fährt mit im Bus; zu Hause steht sie wieder an ihren Plätzen (regeln/gefolge.ts).
 ~ begleiter = ""
 Hinter euch hupt der Bus. Mr. Kettering fährt, wie er seit einunddreißig Jahren fährt. #sprecher:erzaehler #klang:bus_hupe #gehe:held>kettering
-Die Witwe. – Der Hühnerstall. – Achtung, der lange Otis. #sprecher:kettering #stimmung:laechelt #musik:busfahrt #geraeusch:bus_innen
+// Szenenbild (Befund des Autors 29.11.2026): Die Fahrt steht als Bild über der Karte, statt dass alle an
+// der Haltestelle warten, bis der Dialog mit der Reise endet (dialog/szenenbild.ts).
+Die Witwe. – Der Hühnerstall. – Achtung, der lange Otis. #sprecher:kettering #stimmung:laechelt #musik:busfahrt #geraeusch:bus_innen #szenenbild:busfahrt
 Sam schläft nach der dritten Kurve ein, den Kopf auf dem Schachkoffer. #sprecher:erzaehler
 Vorn rechnet der Coach etwas auf einem Spielbericht. Keine Schachaufgabe: Zahlen mit Dollarzeichen. #sprecher:erzaehler
 * [Juno fragen, was der Coach rechnet]

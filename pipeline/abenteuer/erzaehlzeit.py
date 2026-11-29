@@ -24,6 +24,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from pipeline.abenteuer.inkfluss import erreichbar, lies
+from pipeline.abenteuer.szenenbild import zeilennummern
 
 DATEN = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer"
 
@@ -59,8 +60,6 @@ GEPRUEFT: dict[str, str] = {
     "crossroads-aussen:slick:Auf den Stufen vor dem Speisewagen sitzt jemand": "Er sitzt dort.",
     "crossroads-aussen:slick:Er sieht dich und springt von den Stufen": "Bewegung im Gespräch.",
     "erinnerung-siedlung:letzter_brief:Stiefel auf der Treppe": "Gideon geht in der Erinnerung.",
-    "ironwood-kantine:mama_ankunft:Ihr fahrt am Samstag": "Erzählte Fahrt; läuft seit 20.11.2026 als "
-    "Eingang der Kantine (orte.json); die Figur erscheint erst danach.",
     "maple-falls-aussen:lily_lektion:Du setzt den Springer auf ihr Brett": "Bewegung im Gespräch.",
     "maple-falls-dachboden:epilog_lily:An einem Nachmittag im Oktober": "Epilog, eigene Szene.",
     "maple-falls-dachboden:epilog_lily:- Lily klettert auf den Schaukelstuhl": "Lily im Raum.",
@@ -145,7 +144,10 @@ def kandidaten(daten: Path = DATEN) -> list[Kandidat]:
         pfad = daten / "dialoge" / "de" / f"{datei}.ink"
         if not pfad.exists():
             continue
-        fluss = lies(pfad.read_text(encoding="utf-8"))
+        quelle = pfad.read_text(encoding="utf-8")
+        fluss = lies(quelle)
+        # Eine erzählte Fahrt unter einem Szenenbild (szenenbild.py) ist kein Weg auf der Karte.
+        unter_bild = zeilennummern(quelle)
         zeilen: set[int] = set()
         for name in knoten:
             if (start := fluss.namen.get((name,))) is not None:
@@ -153,7 +155,7 @@ def kandidaten(daten: Path = DATEN) -> list[Kandidat]:
         for index in sorted(zeilen):
             zeile = fluss.zeilen[index]
             text, _, tags = zeile.text.partition(" #")
-            if "sprecher:erzaehler" in tags and verdaechtig(text):
+            if "sprecher:erzaehler" in tags and verdaechtig(text) and zeile.nummer not in unter_bild:
                 gefunden.append(Kandidat(datei, zeile.nummer, zeile.knoten, text))
     return gefunden
 

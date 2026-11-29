@@ -1,5 +1,5 @@
-"""Prüft die Bilder des Abenteuers: jedes ``#bild:…`` der Ink-Dialoge und jeder Bildpfad der
-Daten gegen die Bilder im privaten Paket (``schach-abenteuer-inhalte/spiel/bilder``).
+"""Prüft die Bilder des Abenteuers: jedes ``#bild:…`` und ``#szenenbild:…`` der Ink-Dialoge und
+jeder Bildpfad der Daten gegen die Bilder im privaten Paket (``schach-abenteuer-inhalte/spiel/bilder``).
 
 Warum: Bilder kommen von Gemini in Lieferungen, die Dialoge verlangen sie schon vorher. Ohne
 Abgleich blieb unbemerkt, welche Bilder noch fehlen (die Zeile erscheint dann ohne Großansicht),
@@ -36,7 +36,9 @@ HAUPT = Path(__file__).resolve().parents[2]
 DIALOGE = HAUPT / "inhalte" / "abenteuer" / "dialoge"
 # Nur das Abenteuer: app/public/bilder (Startbild der App) gehört nicht zum Spielpaket.
 DATENORDNER = (HAUPT / "inhalte" / "abenteuer", HAUPT / "app" / "src" / "abenteuer")
-BILD_TAG = re.compile(r"#\s*bild:\s*([A-Za-z0-9_]+)")
+# ``#bild:`` (eine Zeile) und ``#szenenbild:`` (über mehrere Zeilen, dialog/szenenbild.ts) nehmen
+# ihre Bilder aus demselben Ordner.
+BILD_TAG = re.compile(r"#\s*(?:szenen)?bild:\s*([A-Za-z0-9_]+)")
 BILD_PFAD = re.compile(r"bilder/([a-z0-9-]+)\.(?:webp|png)")
 AUS = "aus"
 SZENE = (1024, 768)

@@ -105,7 +105,8 @@ Fahr, {held}. In sechs Monaten bist du weitergekommen als ich in fünfundzwanzig
 Ich hole dich ein. #sprecher:mutter #stimmung:laechelt
 * [Mama umarmen]
 - Sie riecht nach Desinfektionsmittel und Meer. #sprecher:erzaehler
-Im Zug liegt der Geigenkasten neben dir auf dem Sitz. Der Deckel ist offen. #sprecher:erzaehler
+// Szenenbild (29.11.2026): Die Fahrt im Wüstenzug, bis der Übergang zum Canyonpfad wechselt.
+Im Zug liegt der Geigenkasten neben dir auf dem Sitz. Der Deckel ist offen. #sprecher:erzaehler #szenenbild:wuestenzug
 Ambrose und du redet wenig. Es ist das Schweigen von zwei, die sich gestritten haben und wieder anfangen wollen. #sprecher:erzaehler
 -> END
 

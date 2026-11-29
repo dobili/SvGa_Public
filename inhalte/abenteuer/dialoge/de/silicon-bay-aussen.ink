@@ -241,7 +241,8 @@ Karten verkauf ich auch. Auf Papier, nicht auf dem Bildschirm. #sprecher:rosie #
 === hotel_nacht ===
 ~ tabletNachtGesehen = true
 ~ setzeToenung("nacht")
-Du wachst auf, weil es hell ist. Zehn nach drei. #sprecher:erzaehler #musik:zero #geraeusch:aus
+// Szenenbild (29.11.2026): Die Nacht spielt im Hotelzimmer; die Außenkarte vor dem Hotel bleibt verdeckt.
+Du wachst auf, weil es hell ist. Zehn nach drei. #sprecher:erzaehler #musik:zero #geraeusch:aus #szenenbild:hotelzimmerNacht
 Ein weißes, flackerndes Licht läuft über die Decke. #sprecher:erzaehler
 Auf dem Tablet spielt ZERO gegen sich selbst. Zwölf Sekunden, dann die nächste. #sprecher:erzaehler
 In der Ecke: „Partie 1847“. #sprecher:erzaehler
@@ -260,6 +261,8 @@ Und es weiß nicht einmal, dass es schön ist. Es rechnet, und die Schönheit f�
 
 // Die Frage ohne Antwort (Kapitel 34). Die Musik läuft weiter; es gibt keine Stille.
 === hotel_nacht_frage ===
+// Szenenbild am Kopf wiederholt: Wer hier einsteigt, sieht dasselbe Zimmer (dialog/szenenbild.ts).
+#szenenbild:hotelzimmerNacht
 {ausgangIronwoodClubkampf == "remis":
     Ja. Und ich habe es so gemeint. #sprecher:ambrose #stimmung:laechelt
     Ein Opfer, eines Tages, das ganz dir gehört. #sprecher:ambrose #stimmung:laechelt
@@ -291,7 +294,7 @@ Du machst die Augen zu und siehst es trotzdem. #sprecher:erzaehler
 
 // Kapitel 34, Schluss: Juno fährt zurück und merkt, dass der Held nichts mehr erzählt.
 === hotel_morgen ===
-Am Morgen fährt Juno zurück. Ihr steht an der Glasbrücke, sie hat die Mütze auf. #sprecher:erzaehler #musik:aus #geraeusch:stadtpuls #uhr:morgen
+Am Morgen fährt Juno zurück. Ihr steht an der Glasbrücke, sie hat die Mütze auf. #sprecher:erzaehler #musik:aus #geraeusch:stadtpuls #uhr:morgen #szenenbild:aus
 Pass auf ihn auf. #sprecher:juno #stimmung:nachdenklich
 * [„Du hörst ihn doch gar nicht.“]
 - Nein. Aber ich höre dich. #sprecher:juno #stimmung:nachdenklich

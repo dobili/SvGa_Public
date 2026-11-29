@@ -272,7 +272,7 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
     Der Bus nach Cedar Creek steht an der Haltestelle, der Motor läuft. Der Fahrer nickt dir zu. #sprecher:erzaehler #klang:bus #schwenk:bushaltestelle
 }
 * [Einsteigen]
-    Der Bus fährt los, die Landstraße entlang nach Cedar Creek. #sprecher:erzaehler
+    Der Bus fährt los, die Landstraße entlang nach Cedar Creek. #sprecher:erzaehler #szenenbild:busfahrt
     ~ reise("cedarCreek.aussen", "bushaltestelle")
     -> END
 * [Nicht jetzt]

@@ -1,0 +1,67 @@
+/*
+ * Szenenbild über der Karte (dialog/Szenenbild.tsx, `#szenenbild`; Befund des Autors 29.11.2026).
+ *
+ * Warum so: Das Bild deckt die ganze Welt, damit keine stehenden Figuren unter einer erzählten Fahrt
+ * zu sehen sind. Hoch füllt es den Schirm (Ausschnitt aus der Bildmitte; das Dialogfenster liegt
+ * unten darüber), quer die freie Fläche links der Textspalte (--textspalte aus querformat.css).
+ * Pixelbild: scharfe Kanten beim Vergrößern. Blende 0,8 s ein, 0,7 s aus (AUSBLENDEN_MS).
+ * Ohne z-index: Das Fenster folgt im Aufbau und liegt darüber, Menü und Untertitel (z-index 3 und
+ * 4) ebenso.
+ */
+.abenteuer-szenenbild {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #1a1612;
+  pointer-events: none;
+  animation: abenteuer-szenenbild-ein 0.8s ease-out both;
+}
+
+.abenteuer-szenenbild[data-zustand="aus"] {
+  animation: abenteuer-szenenbild-aus 0.7s ease-in both;
+}
+
+.abenteuer-szenenbild img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  image-rendering: pixelated;
+  animation: abenteuer-szenenbild-ein 0.8s ease-out both;
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .abenteuer-szenenbild img {
+    width: calc(100% - var(--textspalte, 0px) - var(--raster) * 2 - env(safe-area-inset-right));
+    object-position: 50% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abenteuer-szenenbild,
+  .abenteuer-szenenbild img,
+  .abenteuer-szenenbild[data-zustand="aus"] {
+    animation-duration: 0.01s;
+  }
+}
+
+@keyframes abenteuer-szenenbild-ein {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes abenteuer-szenenbild-aus {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}

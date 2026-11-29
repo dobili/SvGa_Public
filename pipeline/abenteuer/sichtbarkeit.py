@@ -42,6 +42,7 @@ from pipeline.abenteuer.anwesenheit import BEGLEITUNG, OHNE_PLATZ, SPRECHER_ALS_
 from pipeline.abenteuer.figurenort import DATEN, _fluss
 from pipeline.abenteuer.sichtbarkeit_geprueft import GEMELDET, GEPRUEFT
 from pipeline.abenteuer.sichtbarkeit_karte import Einstieg, Feld, Karte, heldfelder, lade_karten
+from pipeline.abenteuer.szenenbild import unter_szenenbild
 
 # Mehr Felder Abstand (waagrecht oder senkrecht) verträgt eine Berührung nicht.
 NAEHE_FELDER = 2
@@ -298,7 +299,12 @@ def _schritt(lauf: Lauf, stand: Stand, zeile, datei: str) -> Stand:
     text, marken = gelesen
     tags = _tags(marken)
     stand = _bewege(lauf, stand, tags)
-    if not text or "#erinnerung" in marken:
+    # Unter einem Szenenbild (#szenenbild, szenenbild.py) ist die Karte verdeckt: nichts zu sehen.
+    if (
+        not text
+        or "#erinnerung" in marken
+        or unter_szenenbild(DATEN / "dialoge" / "de" / f"{datei}.ink", zeile.nummer)
+    ):
         return stand
     sprecher = next((w for n, w in tags if n == "sprecher"), "erzaehler")
     _pruefe(lauf, stand, zeile, datei, text, sprecher)

@@ -10,6 +10,7 @@
  */
 import { rivalformen, rivalinGewaehlt } from "../regeln/rivalform";
 import { Story } from "inkjs";
+import { mitSzenenbild, szenenbildNach } from "./szenenbild";
 
 /** Eine Zeile der Geschichte mit ihren Tags („sprecher:ambrose“ → { sprecher: "ambrose" }). */
 export interface Dialogzeile {
@@ -102,6 +103,8 @@ export class Geschichte {
   /** Knoten der Datei (ohne die Deklarationen) und ihre zuletzt gesehene Besuchszahl. */
   private readonly knotennamen: readonly string[];
   private readonly besuche = new Map<string, number>();
+  /** Das Szenenbild, das gerade steht (`#szenenbild`, dialog/szenenbild.ts), oder null. */
+  private szenenbild: string | null = null;
 
   constructor(json: string, wirkungen: Wirkungen, variablen: Dialogvariablen, heldname: string) {
     this.story = new Story(json);
@@ -187,14 +190,20 @@ export class Geschichte {
 
   /** Springt zu einem Knoten; wirft, wenn es ihn nicht gibt (Fehler in den Spieldaten). */
   starte(knoten: string): void {
+    this.szenenbild = null;
     this.story.ChoosePathString(knoten);
   }
 
-  /** Die nächste Zeile, die Auswahl oder das Ende. Leere Zeilen werden übersprungen. */
+  /**
+   * Die nächste Zeile, die Auswahl oder das Ende. Leere Zeilen werden übersprungen; ihre Marke
+   * `#szenenbild` gilt trotzdem. Jede Zeile trägt das gültige Szenenbild in ihren Tags.
+   */
   weiter(): Dialogschritt {
     while (this.story.canContinue) {
       const text = (this.story.Continue() ?? "").trim();
-      const tags = tagsAus(this.story.currentTags);
+      const eigene = tagsAus(this.story.currentTags);
+      this.szenenbild = szenenbildNach(this.szenenbild, eigene);
+      const tags = mitSzenenbild(eigene, this.szenenbild);
       if (text.length > 0) return { art: "zeile", zeile: { text, tags } };
     }
     const wahlen = this.story.currentChoices.map((w) => w.text);

@@ -66,6 +66,16 @@ Hintergrund: `docs/spiel/04_Architektur.md`, Abschnitt 2 und 9.
 - Bild (T7): `#bild:kennung` zeigt `bilder/<kennung>.webp` (privater Ordner `bilder/`, höchstens
   1024 Pixel breit) groß über der Zeile; „Weiter“ schließt es mit der Zeile. Fehlt die Datei,
   erscheint die Zeile ohne Bild.
+- Szenenbild (Befund des Autors, 29.11.2026; `app/src/abenteuer/dialog/szenenbild.ts`):
+  `#szenenbild:kennung` deckt die ganze Karte mit `bilder/<kennung>.webp` (Format wie bei `#bild`),
+  über alle folgenden Zeilen und Wahlen, bis `#szenenbild:aus` oder bis der Dialog endet. Für
+  Momente, die der Text an einem anderen Ort oder in Bewegung erzählt (Busfahrt, Nacht im
+  Hotelzimmer), damit nicht alle Figuren auf der stehenden Karte warten. Das Dialogfenster bleibt
+  darüber lesbar; `#bild` an einer Zeile darunter erscheint über dem Szenenbild. Fehlt die Datei,
+  deckt ein dunkler Grund. Ein Knoten, in den man auch direkt einsteigen kann, wiederholt die Marke
+  an seinem Kopf (allein auf einer Zeile), denn jeder Dialog beginnt ohne Bild. Prüfungen gegen die
+  Karte (Sichtbarkeit, Anwesenheit, Erzählzeit) nehmen Zeilen unter einem Szenenbild aus
+  (`pipeline/abenteuer/szenenbild.py`: von der Marke bis vor `aus` oder bis zum Knotenende).
 - Ambrose als Begleiter (Wunsch des Autors, 24.11.2026; `app/src/abenteuer/regeln/begleiter.ts`):
   Jede Zeile mit `#sprecher:ambrose` in einem Dialog der Oberwelt lässt ihn ohne eigenen Tag als
   Geist auf einem freien Feld neben dem Helden erscheinen (seitlich oder schräg dahinter); am

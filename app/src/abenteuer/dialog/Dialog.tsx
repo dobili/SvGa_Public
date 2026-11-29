@@ -6,7 +6,8 @@
  * gibt es die Variablen zurück (Spielstand). Die Zurück-Taste schließt den Dialog
  * (app/blattstapel.ts). Sprecher „erzaehler“ hat keinen Namen. Eine Zeile mit `#pause` sperrt
  * „Weiter“ für ihre Dauer (dialog/dialogtakt.ts, T3); `#bild:kennung` zeigt ein Bild groß über der
- * Zeile (dialog/Grossansicht.tsx, T7). `#erscheint` blendet das Porträt ein, `#geist` zeigt es halb
+ * Zeile (dialog/Grossansicht.tsx, T7); `#szenenbild:kennung` bis `#szenenbild:aus` deckt die Karte
+ * über mehrere Zeilen mit einem Bild (Fahrten, andere Orte; dialog/Szenenbild.tsx). `#erscheint` blendet das Porträt ein, `#geist` zeigt es halb
  * durchsichtig (T9); Figuren mit geist: true (Ambrose) sind sonst leicht durchsichtig, außer in
  * Erinnerungen (regeln/geist.ts). Nur der Held hört den Geist (regeln/begleiter.ts): Seine Zeilen
  * in Gesprächen mit anderen sind geflüstert (kursiv, „nur du hörst ihn“), `#gedanke` an Zeile oder
@@ -23,6 +24,8 @@ import { tonregie } from "../ton/tonregie";
 import { pausendauer } from "./dialogtakt";
 import { Grossansicht } from "./Grossansicht";
 import { bildpfad } from "./grossbild";
+import { Szenenbild } from "./Szenenbild";
+import { szenenbildpfad } from "./szenenbild";
 import { Brettbeispiel } from "./Brettbeispiel";
 import { brettmarke } from "./brettmarke";
 import { Portraet } from "./Portraet";
@@ -190,87 +193,92 @@ export function Dialog({
   const gedanke = istGedanke(zeile?.tags);
   const gedanken = schritt.art === "wahl" ? geschichte.gedankenwahlen() : null;
   const bild = zeile ? bildpfad(zeile.tags) : null;
+  // Das Szenenbild steht in den Tags jeder Zeile, solange es gilt (dialog/geschichte.ts).
+  const szene = zeile ? szenenbildpfad(zeile.tags) : null;
   // Ein Brettbeispiel zur Zeile (#brett:kennung), wenn die Figur ein Konzept zeigt.
   const brett = zeile ? brettmarke(zeile.tags) : null;
   const textWeiter = schritt.art !== "wahl" && !wartet;
   return (
-    <section
-      className={erinnerung ? "abenteuer-dialog abenteuer-dialog-erinnerung" : "abenteuer-dialog"}
-      ref={fenster}
-      role="dialog"
-      aria-label={
-        sprecher !== ERZAEHLER ? tSpiel(`figur.${sprecher}.name`) : tSpiel("dialog.titel")
-      }
-      aria-live="polite"
-      data-testid="abenteuer-dialog"
-      onClick={fahrt.laeuft ? fahrt.springe : undefined}
-    >
-      {bild && <Grossansicht pfad={bild} />}
-      {brett && !bild && <Brettbeispiel marke={brett} />}
-      {sprecher !== ERZAEHLER && (
-        <div
-          className="abenteuer-dialog-kopf"
-          data-erscheinung={erscheinungDesPortraets(zeile?.tags, sprecher, geister, erinnerung)}
-        >
-          <Portraet
-            sprecher={sprecher}
-            stimmung={zeile?.tags.stimmung ?? null}
-            zeile={zeile?.text}
-          />
-          <p className="abenteuer-dialog-sprecher">
-            {tSpiel(`figur.${sprecher}.name`)}
-            {fluestert && (
-              <span className="abenteuer-dialog-fluestern" data-testid="abenteuer-fluestern">
-                {tSpiel("dialog.nurDu")}
-              </span>
-            )}
-          </p>
-        </div>
-      )}
-      {gedanke && sprecher === ERZAEHLER && (
-        <p className="abenteuer-dialog-sprecher abenteuer-dialog-denkt">
-          {tSpiel("dialog.gedanke", { held: heldname })}
-        </p>
-      )}
-      {/* Antippen des Textes geht auch weiter (docs/spiel/30, Abschnitt 2); der Knopf bleibt für
-          Tastatur und Vorleser, deshalb hier nur die Maus- und Fingergeste. */}
-      <p
-        className="abenteuer-dialog-text"
-        data-weiter={textWeiter ? "ja" : undefined}
-        data-schwenk={fahrt.laeuft ? "ja" : undefined}
-        data-ton={fluestert ? "fluestern" : gedanke ? "gedanke" : undefined}
-        onClick={textWeiter ? weiter : undefined}
+    <>
+      <Szenenbild pfad={szene} />
+      <section
+        className={erinnerung ? "abenteuer-dialog abenteuer-dialog-erinnerung" : "abenteuer-dialog"}
+        ref={fenster}
+        role="dialog"
+        aria-label={
+          sprecher !== ERZAEHLER ? tSpiel(`figur.${sprecher}.name`) : tSpiel("dialog.titel")
+        }
+        aria-live="polite"
+        data-testid="abenteuer-dialog"
+        onClick={fahrt.laeuft ? fahrt.springe : undefined}
       >
-        {zeile?.text ?? ""}
-      </p>
-      {schritt.art === "wahl" ? (
-        <div className="abenteuer-dialog-wahlen">
-          {schritt.wahlen.map((wahl, i) => (
-            <button
-              key={wahl}
-              type="button"
-              disabled={wartet || geschuetzt}
-              data-gedanke={gedanken?.has(i) ? "ja" : undefined}
-              aria-label={
-                gedanken?.has(i) ? tSpiel("dialog.gedankenwahl", { text: wahl }) : undefined
-              }
-              onClick={() => waehle(i)}
-            >
-              {wahl}
-            </button>
-          ))}
-        </div>
-      ) : (
-        <button
-          type="button"
-          className="abenteuer-dialog-weiter"
-          disabled={wartet && !fahrt.laeuft}
-          data-pause={wartet ? "ja" : undefined}
-          onClick={fahrt.laeuft ? undefined : weiter}
+        {bild && <Grossansicht pfad={bild} />}
+        {brett && !bild && <Brettbeispiel marke={brett} />}
+        {sprecher !== ERZAEHLER && (
+          <div
+            className="abenteuer-dialog-kopf"
+            data-erscheinung={erscheinungDesPortraets(zeile?.tags, sprecher, geister, erinnerung)}
+          >
+            <Portraet
+              sprecher={sprecher}
+              stimmung={zeile?.tags.stimmung ?? null}
+              zeile={zeile?.text}
+            />
+            <p className="abenteuer-dialog-sprecher">
+              {tSpiel(`figur.${sprecher}.name`)}
+              {fluestert && (
+                <span className="abenteuer-dialog-fluestern" data-testid="abenteuer-fluestern">
+                  {tSpiel("dialog.nurDu")}
+                </span>
+              )}
+            </p>
+          </div>
+        )}
+        {gedanke && sprecher === ERZAEHLER && (
+          <p className="abenteuer-dialog-sprecher abenteuer-dialog-denkt">
+            {tSpiel("dialog.gedanke", { held: heldname })}
+          </p>
+        )}
+        {/* Antippen des Textes geht auch weiter (docs/spiel/30, Abschnitt 2); der Knopf bleibt für
+          Tastatur und Vorleser, deshalb hier nur die Maus- und Fingergeste. */}
+        <p
+          className="abenteuer-dialog-text"
+          data-weiter={textWeiter ? "ja" : undefined}
+          data-schwenk={fahrt.laeuft ? "ja" : undefined}
+          data-ton={fluestert ? "fluestern" : gedanke ? "gedanke" : undefined}
+          onClick={textWeiter ? weiter : undefined}
         >
-          {tSpiel("dialog.weiter")}
-        </button>
-      )}
-    </section>
+          {zeile?.text ?? ""}
+        </p>
+        {schritt.art === "wahl" ? (
+          <div className="abenteuer-dialog-wahlen">
+            {schritt.wahlen.map((wahl, i) => (
+              <button
+                key={wahl}
+                type="button"
+                disabled={wartet || geschuetzt}
+                data-gedanke={gedanken?.has(i) ? "ja" : undefined}
+                aria-label={
+                  gedanken?.has(i) ? tSpiel("dialog.gedankenwahl", { text: wahl }) : undefined
+                }
+                onClick={() => waehle(i)}
+              >
+                {wahl}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <button
+            type="button"
+            className="abenteuer-dialog-weiter"
+            disabled={wartet && !fahrt.laeuft}
+            data-pause={wartet ? "ja" : undefined}
+            onClick={fahrt.laeuft ? undefined : weiter}
+          >
+            {tSpiel("dialog.weiter")}
+          </button>
+        )}
+      </section>
+    </>
   );
 }

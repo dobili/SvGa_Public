@@ -27,7 +27,16 @@ const KENNUNG = /^[A-Za-z0-9_-]+$/;
  * „bilder/sternen-himmel.webp“, `#bild:blaues_heft` → „bilder/blaues-heft.webp“. Sonderfälle: `#bild:aus`, leere oder unsinnige Kennung → null.
  */
 export function bildpfad(tags: Dialogzeile["tags"]): string | null {
-  const kennung = tags.bild?.trim() ?? "";
+  return pfadZurKennung(tags.bild);
+}
+
+/**
+ * Pfad im Paket zu einer Bildkennung, gleiche Regeln wie `#bild` (auch für Szenenbilder,
+ * dialog/szenenbild.ts, die im selben Ordner liegen).
+ * Beispiel: „busfahrt“ → „bilder/busfahrt.webp“. Sonderfälle: „aus“, leer, unsinnig → null.
+ */
+export function pfadZurKennung(roh: string | undefined): string | null {
+  const kennung = roh?.trim() ?? "";
   if (kennung === "" || kennung === AUS || !KENNUNG.test(kennung)) return null;
   const datei = kennung.replace(/[A-Z]/g, (b) => `-${b.toLowerCase()}`).replace(/_/g, "-");
   return `${ORDNER}/${datei}.${ENDUNG}`;

@@ -266,7 +266,14 @@ export async function spielePartie(
       await seite.waitForTimeout(150);
       continue;
     }
-    const fen = stellungNach(p);
+    // Varianten mit Taschen (Drache in Summit City: „[D]“ in der FEN) liest chessops nicht; der
+    // Durchlauf gibt diese Partie auf, statt abzustürzen (Durchlauf Akt 4, 29.11.2026).
+    const fen = lesbareStellung(p);
+    if (fen === null) {
+      lauf.messung.log(`  Partie ${p.kennung}: Variante mit Taschen, der Durchlauf gibt auf`);
+      await gibAuf(lauf);
+      continue;
+    }
     if (amZug(fen) !== p.eigeneFarbe) {
       await seite.waitForTimeout(150);
       continue;
@@ -331,4 +338,13 @@ export async function spielePartie(
   );
   lauf.messung.sichere();
   return messung;
+}
+
+/** Die Stellung nach den Zügen, oder null, wenn chessops die Startstellung nicht lesen kann. */
+function lesbareStellung(p: Parameters<typeof stellungNach>[0]): string | null {
+  try {
+    return stellungNach(p);
+  } catch {
+    return null;
+  }
 }

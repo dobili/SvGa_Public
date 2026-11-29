@@ -132,8 +132,11 @@ die Texte sind geschlechtsneutral (Bibel 5.2, Dauertest `python -m pipeline.aben
   `python -m pipeline.abenteuer.figurenzustaende`). Der Paketbau legt ihn wie jeden PixelLab-Bogen
   nach `figuren32/heldin-0.png`.
 - **Bis er da ist:** Die Wahl zeigt einen Platzhalter („Bild folgt“), im Spiel steht der Held.
-- **Porträt:** Der Held spricht ohne Porträt (unten in der Sprechblase); ein Porträt der Heldin
-  braucht es erst, wenn der Held eines bekommt.
+- **Porträt:** Seit 29.11.2026 haben Held und Heldin je ein Porträtblatt im Gemini-Stil
+  (`spiel/portraets/blatt/held-0.png`, `heldin-0.png`, sechs Stimmungen) und ein großes neutrales
+  Porträt (`gross/held-0.png`, `heldin-0.png`). Das Hauptmenü („Fortsetzen“, Ladeliste) und die
+  Figurenwahl zeigen das große Porträt (anbindung/useHeldportraet.ts); im Gespräch spricht der
+  Held weiter ohne Porträt.
 
 ## Rivalin Victoria (Wunsch des Autors, 22.11.2026)
 

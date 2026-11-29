@@ -54,6 +54,11 @@ Bildschirmfoto. Du musst nicht alles auf einmal schicken.
 
 ### Spiel: Start, Hauptmenü und Spielstände
 
+- [ ] N2857. **Porträt des Helden im Hauptmenü (29.11.2026):** „Fortsetzen“, die Ladeliste und die
+      Wahl Held oder Heldin zeigen jetzt ein Porträt im Gemini-Stil statt der kleinen Spielfigur.
+      Die Heldin hat beide Augen frei (beim Standbild hängt der Pony über einem Auge; mit
+      verdecktem Auge lassen sich die Stimmungen schlecht lesen). Passen beide Porträts?
+      **Antwort:** „N2857 ok“ oder was anders sein soll (etwa Pony über dem Auge).
 **Starten:** unten in der Leiste „Abenteuer“, im Hauptmenü „Neues Spiel“. Am besten von vorn
 beginnen; ein alter Spielstand darf in der Beta verloren gehen.
 
@@ -188,7 +193,8 @@ Fehler melden.
       Textfenster mehr, sondern ein Buch mit Ledereinband und Papierseite (schwache Maserung).
       Oben ragen acht Lesezeichen mit Symbol heraus: Aufgaben (Haken), Geschichte (Buch), Clubs
       (Nadel), Karten, Gegner (Springer), Funde (Lupe), Notizen (Stift), Partien (Brett). Antippen
-      schlägt die Seite auf; Uhrzeit und Münzen stehen immer oben, nur die Seite rollt. Beim
+      schlägt die Seite auf; Uhrzeit und Münzen stehen immer oben, nur die Seite rollt. Links hält
+      eine Ringbindung Papier und Einband zusammen. Beim
       nächsten Öffnen ist die zuletzt gewählte Seite wieder da. Passen Symbole, Farben und
       Aufteilung? Fehlt dir eine Kategorie oder gehört etwas woandershin?
       **Antwort:** „N2856 ok“ oder was du anders möchtest.

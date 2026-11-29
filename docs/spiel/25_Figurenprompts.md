@@ -79,7 +79,60 @@ PixelLab:
 14 year old teenager, short, child height, androgynous, quiet and observant, short messy chestnut brown hair, calm brown eyes, dark green zip jacket over a light grey t-shirt, dark blue jeans, red sneakers, small canvas backpack, slightly stylized proportions with a larger head (about one third of the body height), detailed expressive face with clear eyes, eyebrows and mouth, soft shading
 ```
 
-_Hinweis:_ Der Held spricht nur in Antwortwahlen und braucht kein Porträtblatt. Die Clubnadeln an der Jacke zeichnet das Spiel nicht in die Figur.
+_Hinweis:_ Der Held spricht nur in Antwortwahlen; sein Porträt (Hauptmenü, Ladeliste) steht unter
+`held-0` und `heldin-0`. Die Clubnadeln an der Jacke zeichnet das Spiel nicht in die Figur.
+
+### `held-0` – {held} als Junge (Spielfigur, Porträt)
+
+- **Rolle:** Die Spielfigur in der Wahl „Held“ (`held.figur`, `app/src/abenteuer/regeln/heldfigur.ts`);
+  Porträt für Hauptmenü („Fortsetzen“), Ladeliste und ähnliche Stellen statt der kleinen Spielfigur.
+- **Akt:** 1–4
+- **Größe:** Kind oder jugendlich („short, child height“)
+- **Aussehen:** am Standbild `spiel/figuren-neu/held-0/rotations/south.png` bestimmt (29.11.2026):
+  helle Haut mit roten Wangen, braune Augen, kurzes zerzaustes kastanienbraunes Haar mit kupfernen
+  Lichtern und wirrem Pony, offene dunkelgrüne Reißverschlussjacke über hellgrauem T-Shirt, dunkelblaue
+  Jeans.
+
+Gemini, Schritt 1, neutral (zwei Vorlagen anhängen: Stilvorlage_Portraet.png und das Standbild south):
+
+```
+Two images are attached. Image 1 is the STYLE reference: finished portraits of another character from our game; use it only for drawing style, pixel size and level of detail, NOT for face, hair or clothes. Image 2 is the tiny 32-pixel game sprite of THIS character; use it only for skin tone, hair colour, hairstyle and clothes, and do NOT copy its coarse blocky pixels. Draw ONE square portrait of this character, head and shoulders from the front, looking at the viewer, neutral expression. Pixel art at about 64x64 pixels, exactly as fine as image 1: clear eyes with a highlight, eyebrows, nose, expressive mouth, and the HAIR drawn in fine strands with 3-4 shades and highlights, never in big blocks. Hard pixel edges, no blur, dark outline, flat bright green background #00FF00, no text, no letters, no logos anywhere (also not on clothes). The character: teenager of 14, quiet and observant, androgynous young face, fair skin with rosy cheeks, calm brown eyes, short messy chestnut brown hair with copper highlights and a tousled fringe over the forehead, open dark green zip jacket over a light grey t-shirt.
+```
+
+Gemini, Schritt 2, Porträtblatt 3×2 (im selben Chat, Vorlage: das neutrale Porträt aus Schritt 1):
+
+```
+Attached is the finished neutral portrait of this character. Draw a sheet with 3 columns x 2 rows, six equal square fields, of exactly this character: same face, same hair, same clothes, same pixel size and the same fine detail as the attached portrait (about 64x64 pixels per field, hair in fine strands, never blocky). Head and shoulders from the front, looking at the viewer, the whole head inside each field. Expressions in this order: neutral, smiling, thoughtful, surprised, bitter, laughing. Flat bright green background #00FF00 in every field, thin white lines between the fields, no text, no letters anywhere.
+```
+
+Porträt (29.11.2026): über die Schnittstelle, zwei Proben für Schritt 1, gewählt Probe 1 (zerzauster
+Pony wie das Standbild, klarere Kontur), dann das Blatt. Zugeschnitten mit `portraetblatt --raster 3x2
+--streng` nach `spiel/portraets/blatt/held-0.png`; danach grüne Saumpixel am Umriss auf die
+Umrissfarbe gesetzt (die grüne Jacke bleibt). `spiel/portraets/gross/held-0.png` ist das neutrale Feld
+(64 × 64). Rohbilder und Wahl: `ki-roh/portraets_held_29-11/`.
+
+### `heldin-0` – {held} als Mädchen (Spielfigur, Porträt)
+
+- **Rolle:** Die Spielfigur in der Wahl „Heldin“; Porträt wie bei `held-0`.
+- **Akt:** 1–4
+- **Größe:** Kind oder jugendlich („short, child height“)
+- **Aussehen:** am Standbild `spiel/figuren-neu/heldin-0/rotations/south.png` bestimmt (29.11.2026):
+  helle Haut mit roten Wangen, braune Augen, kastanienbraunes Haar mit kupfernen Lichtern im hohen,
+  wirren Pferdeschwanz mit dunkelblauem Haargummi, langer seitlicher Pony, offene dunkelgrüne
+  Reißverschlussjacke über hellgrauem T-Shirt, dunkelblaue Jeans, weiße Turnschuhe mit Rot.
+
+Gemini, Schritt 1, neutral (zwei Vorlagen anhängen: Stilvorlage_Portraet.png und das Standbild south):
+
+```
+Two images are attached. Image 1 is the STYLE reference: finished portraits of another character from our game; use it only for drawing style, pixel size and level of detail, NOT for face, hair or clothes. Image 2 is the tiny 32-pixel game sprite of THIS character; use it only for skin tone, hair colour, hairstyle and clothes, and do NOT copy its coarse blocky pixels. Draw ONE square portrait of this character, head and shoulders from the front, looking at the viewer, neutral expression. Pixel art at about 64x64 pixels, exactly as fine as image 1: clear eyes with a highlight, eyebrows, nose, expressive mouth, and the HAIR drawn in fine strands with 3-4 shades and highlights, never in big blocks. Hard pixel edges, no blur, dark outline, flat bright green background #00FF00, no text, no letters, no logos anywhere (also not on clothes). The character: girl of 14, quiet and observant, fair skin with rosy cheeks, calm brown eyes, chestnut brown hair with copper highlights tied in a high messy ponytail with a dark blue hair tie, a long side-swept fringe falling over one eye, open dark green zip jacket over a light grey t-shirt.
+```
+
+Gemini, Schritt 2, Porträtblatt 3×2: derselbe Prompt wie bei `held-0`.
+
+Porträt (29.11.2026): zwei Proben für Schritt 1, gewählt Probe 2 (beide Augen frei; Probe 1 legte den
+Pony wie das Standbild über ein Auge, für sechs Stimmungen schlecht lesbar), dann das Blatt.
+Zuschnitt und Nacharbeit wie bei `held-0`, Ergebnis `spiel/portraets/blatt/heldin-0.png` und
+`spiel/portraets/gross/heldin-0.png`.
 
 ### `ambrose` – Ambrose Whitlock
 

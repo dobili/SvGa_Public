@@ -32,6 +32,8 @@ from pathlib import Path
 
 from PIL import Image
 
+from pipeline.abenteuer.szenenbild import dateiname
+
 HAUPT = Path(__file__).resolve().parents[2]
 DIALOGE = HAUPT / "inhalte" / "abenteuer" / "dialoge"
 # Nur das Abenteuer: app/public/bilder (Startbild der App) gehört nicht zum Spielpaket.
@@ -44,11 +46,6 @@ AUS = "aus"
 SZENE = (1024, 768)
 FUND = (512, 512)
 HOCHGELADEN = (".png", ".jpg", ".jpeg")
-
-
-def dateiname(kennung: str) -> str:
-    """Dateiname ohne Endung wie in grossbild.ts. Beispiel: ``sternenHimmel`` → ``sternen-himmel``."""
-    return re.sub(r"[A-Z]", lambda m: "-" + m.group(0).lower(), kennung).replace("_", "-")
 
 
 def sollmass(name: str) -> tuple[int, int]:

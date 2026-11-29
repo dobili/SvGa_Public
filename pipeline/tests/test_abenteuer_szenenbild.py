@@ -9,8 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from pipeline.abenteuer.bildpruefung import dateiname
-from pipeline.abenteuer.szenenbild import kennungen, zeilennummern
+from pipeline.abenteuer.szenenbild import dateiname, kennungen, zeilennummern
 
 HAUPT = Path(__file__).resolve().parents[2]
 DIALOGE = HAUPT / "inhalte" / "abenteuer" / "dialoge" / "de"

@@ -64,3 +64,12 @@ def kennungen(quelle: str) -> list[str]:
     for zeile in quelle.splitlines():
         gefunden += [k for k in MARKE.findall(zeile.split("//", 1)[0]) if k not in ("", AUS)]
     return gefunden
+
+
+def dateiname(kennung: str) -> str:
+    """Dateiname ohne Endung wie in grossbild.ts. Beispiel: ``sternenHimmel`` → ``sternen-himmel``.
+
+    Warum hier: ohne Pillow ladbar (die Prüfung der Szenenbild-Marken läuft auch in Actions, wo
+    bildpruefung.py mangels Pillow nicht geladen werden kann).
+    """
+    return re.sub(r"[A-Z]", lambda m: "-" + m.group(0).lower(), kennung).replace("_", "-")

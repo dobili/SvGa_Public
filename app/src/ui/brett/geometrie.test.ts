@@ -1,6 +1,6 @@
 /** Tests für die Geometrie des Brettes. */
 import { describe, expect, it } from "vitest";
-import { alleFelder, feldAnPunkt, feldEcke, pfeilform } from "./geometrie";
+import { alleFelder, feldAnPunkt, feldEcke, figurenAusFen, pfeilform } from "./geometrie";
 
 describe("Brettgeometrie", () => {
   it("rechnet Felder in Ecken um, auch gedreht", () => {
@@ -30,5 +30,12 @@ describe("Brettgeometrie", () => {
     const form = pfeilform("b6", "d4", false);
     expect(form?.spitze[0].x).toBeCloseTo(3500);
     expect(form?.spitze[0].y).toBeCloseTo(4500);
+  });
+
+  it("liest umgewandelte Figuren im Crazyhouse („Q~“) ohne das Kennzeichen als Figur", () => {
+    const figuren = figurenAusFen("4k2Q~/8/8/8/8/8/8/4K3[] b - - 0 1");
+    expect(figuren.get("h8")).toBe("Q");
+    expect([...figuren.values()]).not.toContain("~");
+    expect(figuren.size).toBe(3);
   });
 });

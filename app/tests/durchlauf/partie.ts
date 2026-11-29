@@ -8,7 +8,10 @@
  * Spielstärke: meist der beste Zug bei kleiner Tiefe, ab und zu ein Zug, der bis zu einen halben
  * Bauern schlechter ist (fester Zufall); das gewinnt fast immer, spielt aber nicht wie eine Engine
  * auf voller Stärke.
- * Abhängigkeiten: abenteuer-zugwahl.ts (Stockfish, Stellung), eingabe.ts, fenster.ts, lage.ts.
+ * Partieformen mit Tasche (Drache, Tandem) rechnet ffish statt Stockfish (variantenzug.ts,
+ * tandemzug.ts).
+ * Abhängigkeiten: abenteuer-zugwahl.ts (Stockfish, Stellung), eingabe.ts, fenster.ts, lage.ts,
+ * variantenzug.ts, tandemzug.ts.
  * Beispiel: spielePartie(lauf, g) nach der Deckwahl → Partiemessung mit 62 Halbzügen, Sieg.
  */
 import { Chess } from "chessops/chess";
@@ -19,6 +22,8 @@ import { bedieneDialog, bedieneUpdate, type Fenstergedaechtnis } from "./fenster
 import { liesLage, liesSpeicher, type Partielage } from "./lage";
 import type { Partiemessung } from "./messung";
 import { brichPartieAb, gibAuf, schwaechsterZug } from "./schwach";
+import { tandemAbdruck, tandemSchritt } from "./tandemzug";
+import { uciVariante, variantenstellung, waehleVariantenzug, waehleZusatz } from "./variantenzug";
 
 /** So viel schlechter als der beste Zug darf ein gewählter Zug sein (Bauern). */
 const SPIELRAUM = 0.5;
@@ -145,13 +150,18 @@ async function schwacherZug(fen: string): Promise<string> {
   return schwaechsterZug(alle) ?? (await waehleZug(fen));
 }
 
-/** Tippt einen Zug (UCI) mit dem Finger auf dem Brett der Hülle; false, wenn ein Feld fehlt. */
-async function tippeZug(lauf: Lauf, uci: string): Promise<boolean> {
+/**
+ * Tippt einen Zug (UCI) mit dem Finger auf dem Brett der Hülle; false, wenn ein Feld fehlt.
+ * `mitZusatz`: Variante mit Märchenfiguren; fragt die Hülle nach dem Einsetzen (Zusatzwahl.tsx),
+ * wählt der Spieler das fünfte Zeichen des Zugs („g1f3d“: Drache) oder „Ohne Einsetzen“.
+ */
+async function tippeZug(lauf: Lauf, uci: string, mitZusatz = false): Promise<boolean> {
   const brett = lauf.seite.locator(".abenteuer-partie-brett");
   const feld = (name: string) => brett.getByRole("button", { name: new RegExp(`^${name}(,|$)`) });
   if (!(await tippe(lauf, feld(uci.slice(0, 2)), `Brettfeld ${uci.slice(0, 2)}`))) return false;
   await lauf.seite.waitForTimeout(80);
   if (!(await tippe(lauf, feld(uci.slice(2, 4)), `Brettfeld ${uci.slice(2, 4)}`))) return false;
+  if (mitZusatz) return waehleZusatz(lauf, uci.slice(4));
   if (uci.length > 4) {
     const dame = lauf.seite.getByRole("dialog").getByRole("button", { name: /Dame/ });
     await dame.waitFor({ state: "visible", timeout: 3000 }).catch(() => undefined);
@@ -207,7 +217,10 @@ export async function spielePartie(
     if (await bedieneUpdate(lauf, lage)) continue;
     const p = (await liesSpeicher(seite)).partie;
     if (p) partie = p;
-    const abdruck = `${p?.id ?? ""}|${p?.zuege.length ?? 0}|${p?.ende ?? ""}|${lage.dialog?.text ?? ""}|${lage.kennungen.length}`;
+    // Tandem: Die Züge stehen erst nach dem Ende im Speicher, der Bildschirm zeigt den Fortgang.
+    const tandem = lage.kennungen.includes("variante-tandem");
+    const brett = tandem ? await tandemAbdruck(seite) : "";
+    const abdruck = `${p?.id ?? ""}|${p?.zuege.length ?? 0}|${p?.ende ?? ""}|${lage.dialog?.text ?? ""}|${lage.kennungen.length}|${brett}`;
     if (abdruck !== letzterStand) {
       letzterStand = abdruck;
       letzteAenderung = Date.now();
@@ -217,8 +230,8 @@ export async function spielePartie(
         `Partie ${p?.kennung ?? "?"} steht seit ${STILLSTAND_MS / 1000} s`,
       );
       letzteAenderung = Date.now();
-      // Formen, die der Durchlauf nicht spielen kann (Tandem mit zwei Brettern und Tasche,
-      // Durchlauf Akt 4, 29.11.2026): aufgeben statt endlos warten; der Befund bleibt stehen.
+      // Festgefahren (kein Zug kommt an, nichts bewegt sich): aufgeben statt endlos warten; der
+      // Befund bleibt stehen.
       lauf.messung.log(`  Partie ${p?.kennung ?? "?"}: steht, der Durchlauf gibt auf`);
       await gibAuf(lauf);
     }
@@ -258,6 +271,10 @@ export async function spielePartie(
       await seite.waitForTimeout(400);
       continue;
     }
+    if (tandem) {
+      await tandemSchritt(lauf, p?.eigeneFarbe !== "black", zufall);
+      continue;
+    }
     const status = await seite
       .getByTestId("partiestatus")
       .innerText({ timeout: 2000 })
@@ -270,11 +287,15 @@ export async function spielePartie(
       await seite.waitForTimeout(150);
       continue;
     }
-    // Varianten mit Taschen (Drache in Summit City: „[D]“ in der FEN) liest chessops nicht; der
-    // Durchlauf gibt diese Partie auf, statt abzustürzen (Durchlauf Akt 4, 29.11.2026).
-    const fen = lesbareStellung(p);
+    // Varianten mit Taschen (Drache in Summit City: „[Dd]“ in der FEN) liest chessops nicht; die
+    // rechnet ffish (variantenzug.ts). Was keiner lesen kann, gibt der Durchlauf auf.
+    const maerchen = maerchenvariante(p);
+    const fen = maerchen
+      ? await variantenstellung(maerchen, p.startFen, p.zuege)
+      : lesbareStellung(p);
     if (fen === null) {
-      lauf.messung.log(`  Partie ${p.kennung}: Variante mit Taschen, der Durchlauf gibt auf`);
+      lauf.messung.fund("partie", `Partie ${p.kennung}: Stellung unlesbar (${p.startFen})`);
+      lauf.messung.log(`  Partie ${p.kennung}: Stellung unlesbar, der Durchlauf gibt auf`);
       await gibAuf(lauf);
       continue;
     }
@@ -294,8 +315,16 @@ export async function spielePartie(
     if (await brichPartieAb(lauf, p)) continue;
     const schwach = lauf.schwach.partie(p.id, p.kennung).art !== null;
     const ohne = abgelehnt.get(fen) ?? new Set<string>();
-    const uci = schwach && ohne.size === 0 ? await schwacherZug(fen) : await waehleZug(fen, ohne);
-    const getippt = await tippeZug(lauf, uci);
+    const uci = maerchen
+      ? await waehleVariantenzug(maerchen, fen, ohne, zufall)
+      : schwach && ohne.size === 0
+        ? await schwacherZug(fen)
+        : await waehleZug(fen, ohne);
+    if (uci === null) {
+      await seite.waitForTimeout(150);
+      continue;
+    }
+    const getippt = await tippeZug(lauf, uci, maerchen !== null);
     if (getippt && (await warteAufZug(lauf, p.id, p.zuege.length))) {
       fehlzuege = 0;
       continue;
@@ -328,7 +357,7 @@ export async function spielePartie(
   );
   const messung: Partiemessung = {
     kennung: partie.kennung,
-    halbzuege: partie.zuege.length,
+    halbzuege: Math.max(partie.zuege.length, partie.endeHalbzuege),
     eigeneZuege: eigene.length,
     ende: partie.ende,
     ausgang: ausgangVon(partie),
@@ -342,6 +371,12 @@ export async function spielePartie(
   );
   lauf.messung.sichere();
   return messung;
+}
+
+/** Name bei Fairy-Stockfish, wenn die Partie eine Variante mit Tasche ohne chessops ist. */
+function maerchenvariante(p: Partielage): string | null {
+  const name = uciVariante(p.variante);
+  return name && name !== "crazyhouse" && p.startFen.includes("[") ? name : null;
 }
 
 /** Die Stellung nach den Zügen, oder null, wenn chessops die Startstellung nicht lesen kann. */

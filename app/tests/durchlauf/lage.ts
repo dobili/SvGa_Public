@@ -179,12 +179,19 @@ export async function liesLage(seite: Page): Promise<Lage> {
 export interface Partielage {
   readonly id: string;
   readonly kennung: string;
+  /** Variante der Partie („drache“, „tandem“ …), sonst leer. */
+  readonly variante: string;
   readonly startFen: string;
   readonly eigeneFarbe: "white" | "black";
   readonly zuege: readonly string[];
   readonly ende: string | null;
   readonly sieger: string | null;
   readonly laeuft: boolean;
+  /**
+   * Halbzüge laut Ende (eigene Variantenpartien wie Tandem schreiben ihre Züge nicht in `zuege`,
+   * nur ihre Zahl ins Ende); 0 ohne Angabe.
+   */
+  readonly endeHalbzuege: number;
 }
 
 /** Spielstand und Partie aus dem Speicher. */
@@ -211,12 +218,12 @@ function liesSpeicherImBrowser(): Promise<Speicher> {
       r.onsuccess = () => {
         interface P {
           id: string;
-          ende: { art: string; sieger?: string } | null;
+          ende: { art: string; sieger?: string; halbzuege?: number } | null;
           zuege: { san: string }[];
           einstellung: {
             startFen: string;
             eigeneFarbe: "white" | "black";
-            abenteuer?: { kennung: string };
+            abenteuer?: { kennung: string; variante?: string };
           };
         }
         const d = r.result as
@@ -233,12 +240,14 @@ function liesSpeicherImBrowser(): Promise<Speicher> {
             ? {
                 id: p.id,
                 kennung: p.einstellung.abenteuer?.kennung ?? "",
+                variante: p.einstellung.abenteuer?.variante ?? "",
                 startFen: p.einstellung.startFen,
                 eigeneFarbe: p.einstellung.eigeneFarbe,
                 zuege: p.zuege.map((z) => z.san),
                 ende: p.ende?.art ?? null,
                 sieger: p.ende?.sieger ?? null,
                 laeuft: p === laufend && !p.ende,
+                endeHalbzuege: p.ende?.halbzuege ?? 0,
               }
             : null,
         });

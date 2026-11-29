@@ -118,7 +118,16 @@ export function pfeilform(
   };
 }
 
-/** Liest den Stellungsteil der FEN in eine Zuordnung Feld → FEN-Buchstabe. */
+/**
+ * Liest den Stellungsteil der FEN in eine Zuordnung Feld → FEN-Buchstabe.
+ * Sonderfall: Eine umgewandelte Figur im Crazyhouse (Tandem) trägt ein „~“ hinter dem Buchstaben
+ * („Q~“, chessops makeBoardFen); das ist keine Figur. Früher stand es als Figur auf dem nächsten
+ * Feld, und der Name „figur.~“ fehlte: Das Tandem stürzte nach der ersten Umwandlung ab
+ * (Spieler-Durchlauf, 29.11.2026).
+ */
+/** Kennzeichen einer umgewandelten Figur in der FEN mit Taschen. */
+const UMGEWANDELT = "~";
+
 export function figurenAusFen(fen: string): Map<string, string> {
   const figuren = new Map<string, string>();
   // Die Tasche einer Variante („…/RNBQKBNR[HEhe]“) steht nicht auf dem Brett.
@@ -126,6 +135,7 @@ export function figurenAusFen(fen: string): Map<string, string> {
   zeilen.forEach((zeile, index) => {
     let linie = 0;
     for (const zeichen of zeile) {
+      if (zeichen === UMGEWANDELT) continue;
       const leer = Number(zeichen);
       if (Number.isInteger(leer) && leer > 0) {
         linie += leer;

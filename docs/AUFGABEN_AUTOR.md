@@ -189,6 +189,17 @@ Fehler melden.
 
 ### Spiel: überall, nebenbei beim Durchspielen
 
+- [ ] N2858. **Deine Befunde vom 29.11.2026 (Bilder):** Bitte nachsehen, ob es jetzt passt:
+      · Gartentore in Maple Falls: schließen ohne Lücke an den Zaun an, so fein wie der Zaun.
+      · Kühe und Pferde stehen in ihren Gattern, nicht auf dem Zaun; Tiere laufen nicht mehr durch
+      Zäune. Enten schwimmen nicht mehr über Boote, Stege und Bojen.
+      · Vorführung (kleines Brett): ◀ ▶ sind ganz zu sehen, „Weiter“ hat wieder seinen Rahmen.
+      · „Rubinsteins Unsterbliche, Lodz 1907“ statt „Łódź“.
+      · Zettel an der Haltestelle und andere Dinge: Knopf „Ansehen“ statt „Sprechen“.
+      · Mrs. Calloways Veranda liegt an ihrem Haus gegenüber (blaues Haus), mit kurzem Plattenweg.
+      · Ambrose nach der ersten Partie: „Du hast hingesehen, bevor du gezogen hast“ statt
+      „zweimal gefragt“.
+      **Antwort:** „N2858 ok“ oder der Punkt, der noch nicht passt.
 - [ ] N2856. **Tagebuch als Buch mit Lesezeichen (29.11.2026):** Das Tagebuch ist kein langes
       Textfenster mehr, sondern ein Buch mit Ledereinband und Papierseite (schwache Maserung).
       Oben ragen acht Lesezeichen mit Symbol heraus: Aufgaben (Haken), Geschichte (Buch), Clubs

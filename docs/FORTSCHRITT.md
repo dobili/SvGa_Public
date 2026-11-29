@@ -1,3 +1,17 @@
+Stand: 29.11.2026, abends (Haupt-Chat, Schach-Abenteuer): **Befunde des Autors behoben, Spieler-Durchlauf bis zum Abspann.**
+
+- Tagebuch als Buch (Lesezeichen, Maserung, Ringbindung Stufe 9), Heldenporträts im Hauptmenü.
+- Befunde mit Bildern: Gartentore (aus dem Zaun gebaut), Weidetiere im Gatter (scharwahl.ts,
+  tierweg sperrt, Dauertest weidetiere), Enten nicht über Boote (schwimmweg), Vorführungsknöpfe,
+  „Ansehen“ an Dingen (`aktion` im Schema), Lodz, Calloways Veranda am Haus, Ambrose-Satz (N2858).
+- Dauertest „nichts von fremden Websites“ (selbstgehostet.test.ts).
+- Spieler-Durchlauf Akt 1 bis Abspann in Etappen: Kellertreppe Bibliothek, Slick (Uhr hält Ziele
+  des nächsten Schritts), Wartezeiten mit `>nebenbei` (Kantine, Ghost Town, Gang vor dem Finale).
+  Durchlauf-Werkzeug: Tagesablauf-Abwesende, Varianten mit Taschen und stehende Partien aufgeben.
+
+**Nächster Schritt:** Lücke im Durchlauf: Figuren, die ein Dialog mit `#gehe` versetzt (Abe, Victor,
+Odile), sucht er am Szenenplatz; Pruitt-Auftritt in Ghost Town (8 s, gewollt?). Nichts nach `main`.
+
 Stand: 29.11.2026, vormittags (Haupt-Chat, Schach-Abenteuer): **Tagebuch als Buch mit Lesezeichen, Hänger aus dem Spieler-Durchlauf behoben (0.3.58).**
 
 - Tagebuch: Ledereinband, Papierseite mit Maserung, acht Lesezeichen mit Symbol

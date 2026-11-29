@@ -189,6 +189,23 @@ Fehler melden.
 
 ### Spiel: überall, nebenbei beim Durchspielen
 
+- [ ] N2859. **Szenenbild statt Herumstehen (30.11.2026, dein Befund Busfahrt):** Erzählt der Text
+      eine Fahrt oder eine Nacht an einem anderen Ort, deckt jetzt ein Bild die Karte, bis die
+      Szene vorbei ist; der Text liegt darüber, quer steht das Bild links. Eingebaut: Busfahrt am
+      Ende von Akt 1 und Bus Maple Falls → Cedar Creek, Wüstenzug (Port Delacroix), Autofahrt nach
+      Ironwood, Wüstenhighway (Desert Springs), Hotelzimmer abends und nachts (Silicon Bay), Hotel
+      an der Arena. Bitte ansehen, ob Bild und Text zusammenpassen (im Hotelbild nachts sieht das
+      Tablet eher wie ein Notebook aus). Noch ohne Bild, nur ein Satz vor dem Kartenwechsel:
+      weitere Busse und Züge, der Kahn in Lockport, der Epilog auf dem Dachboden. Soll dort auch
+      ein Bild hin?
+      **Antwort:** „N2859 ok“, „N2859 auch die kurzen“ oder was nicht passt.
+- [ ] N2860. **Parkbänke und andere verkleinerte Möbel (30.11.2026, dein Befund):** Ursache war
+      zentral: Bei verkleinerten Bildern (Maßstab) nahm der Kartenbau statt der Kontur ganze
+      Kacheln ab der Bildecke; die Sperre lag bis 8 px unter den sichtbaren Füßen. Jetzt wird die
+      Kontur mitverkleinert; 171 solcher Stellen in allen Akten sind frei (Bänke, Picknicktische,
+      Kohlköpfe …). Im Park von Maple Falls von unten an die Bänke gehen: Du kommst bis an die
+      Füße heran, „Ausruhen“ erscheint.
+      **Antwort:** „N2860 ok“ oder wo es noch klemmt.
 - [ ] N2858. **Deine Befunde vom 29.11.2026 (Bilder):** Bitte nachsehen, ob es jetzt passt:
       · Gartentore in Maple Falls: schließen ohne Lücke an den Zaun an, so fein wie der Zaun.
       · Kühe und Pferde stehen in ihren Gattern, nicht auf dem Zaun; Tiere laufen nicht mehr durch

@@ -8,7 +8,7 @@
  * Abhängigkeiten: speicher/speicher.ts, speicher/partien.ts, spiel/partie.ts,
  * app/navigationsKontext.ts, einstellungen/maiastand.ts, paket/paketlader.ts, anbindung/maiapflicht.ts,
  * anbindung/partiestart.ts, anbindung/partieergebnis.ts, regeln/gegnerstaerke.ts, daten/laden.ts,
- * anbindung/speicherplaetze.ts (Platz einer Partie).
+ * anbindung/speicherplaetze.ts (Platz einer Partie), anbindung/kipppunktbewerter.ts.
  */
 import { useMemo } from "react";
 import { ladeKapitel } from "../../daten/laden";
@@ -17,11 +17,11 @@ import { findePartie, mitLaufender } from "../../speicher/partien";
 import { aendere, speicherzustand, useSpeicher } from "../../speicher/speicher";
 import { neuePartie, type Partie } from "../../spiel/partie";
 import { varianteVon } from "../../spiel/varianten/alle";
+import { variantenengine } from "../../spiel/varianten/variantenengine";
 import { aktuelleWertung } from "../../spiel/wertung";
 import { useMaiaBereit } from "../../ui/komponenten/einstellungen/maiastand";
 import { neueKennung } from "../../ui/komponenten/spielstart/spielwahl";
 import { auswertungsEngine } from "../../engine/engineDienst";
-import { wertFuer } from "../../engine/fallenurteil";
 import { ladePaket, paketzustand } from "../paket/paketlader";
 import {
   ANSICHT_AUFGABEN,
@@ -33,26 +33,13 @@ import type { Paketzustand } from "../schnittstelle/paket";
 import type { Partieauftrag } from "../schnittstelle/partie";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
-import { sucheKipppunkt, type Bewerter } from "./kipppunkt";
+import { sucheKipppunkt } from "./kipppunkt";
+import { kipppunktBewerter } from "./kipppunktbewerter";
 import { mitMaiaPflicht } from "./maiapflicht";
 import { partieeinstellungAus } from "./partiestart";
 import { partieergebnisAus } from "./partieergebnis";
 import { mitGeschriebenemStand, platzkennung } from "./speicherplaetze";
 import { mitFremderEroeffnung, mitVorratsstellung } from "./vorratsstellung";
-
-/** Rechenzeit und Tiefe je Stellung bei der Kipppunktsuche (klein, damit das Angebot schnell kommt). */
-const KIPPPUNKT_MS = 600;
-const KIPPPUNKT_TIEFE = 10;
-
-/** Bewertung einer Stellung aus Sicht des Lesers mit der Auswertungs-Engine der App. */
-const bewerteFuerKipppunkt: Bewerter = async (fen, farbe) => {
-  const bewertung = await auswertungsEngine.bewerte(fen, KIPPPUNKT_MS, 1, {
-    art: "tiefe",
-    tiefe: KIPPPUNKT_TIEFE,
-  });
-  const wert = bewertung.varianten[0]?.wert;
-  return wert ? wertFuer(wert, farbe) : 0;
-};
 
 /** Der letzte bekannte Paketzustand, damit `paket()` sofort antworten kann (Vertrag ist synchron). */
 let bekannterPaketzustand: Paketzustand = { art: "fehlt" };
@@ -184,7 +171,12 @@ export function useAppdienste(): Appdienste {
       },
       sucheKipppunkt: async (kennung) => {
         const partie = findeAbenteuerpartie(kennung);
-        return partie ? sucheKipppunkt(partie, bewerteFuerKipppunkt) : null;
+        if (!partie) return null;
+        // Varianten mit Märchenfiguren und Taschen (Drache) bewertet Fairy-Stockfish, nicht die
+        // gewöhnliche Engine, die an ihrer FEN abstürzte (kipppunktbewerter.ts).
+        const variante = partie.einstellung.abenteuer?.variante;
+        const bewerte = kipppunktBewerter(variante, auswertungsEngine, variantenengine);
+        return sucheKipppunkt(partie, bewerte);
       },
       // Aufgabenrunden mit Rückweg kommen mit den Spielsystemen (Schritt 8, Baustein F7).
       // Aufgabenrunde (R30 bis R32): Auftrag in den Spielstand, dann die Zusatzansicht der App;

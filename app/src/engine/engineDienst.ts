@@ -11,10 +11,11 @@
  * der Dienst die Engine neu und lehnt den Auftrag als abgebrochen ab; die Aufrufer versuchen es
  * dann wie nach jeder Unterbrechung noch einmal (Fehlerbericht des Autors: Auswertung startete
  * nach einer Partie nicht).
- * Abhängigkeiten: uci.ts. Die Verbindung zur Engine ist austauschbar (Kanal), damit Tests die
+ * Abhängigkeiten: uci.ts, stockfishlesbar.ts. Die Verbindung zur Engine ist austauschbar (Kanal), damit Tests die
  * Engine auch unter Node starten können.
  */
 import { brauchtChess960 } from "../schach/chess960";
+import { stockfishKannLesen } from "./stockfishlesbar";
 import { leseBesterZug, leseInfozeile, type Variante } from "./uci";
 
 /** Verbindung zur Engine: Befehle senden, Zeilen empfangen. */
@@ -70,6 +71,17 @@ export class AuftragAbgebrochen extends Error {
   constructor() {
     super("Auftrag abgebrochen");
     this.name = "AuftragAbgebrochen";
+  }
+}
+
+/**
+ * Fehler, wenn eine FEN Taschen oder Märchenfiguren enthält, die die gewöhnliche Engine nicht
+ * lesen kann (Varianten rechnet Fairy-Stockfish, spiel/varianten/variantenengine.ts).
+ */
+export class StellungUnlesbar extends Error {
+  constructor(fen: string) {
+    super(`Stellung für die gewöhnliche Engine nicht lesbar: ${fen}`);
+    this.name = "StellungUnlesbar";
   }
 }
 
@@ -217,6 +229,8 @@ export class EngineDienst {
    * allem „besterZug“; die Werte der Varianten sind dann weniger verlässlich.
    * Sonderfall: Mit „nurZuege“ (UCI) rechnet die Engine nur diese Züge („searchmoves“), je Zug
    * eine Variante; so bewerten die Fehlerprofile (engine/fehlersuche.ts) gezielt Fehlerzüge.
+   * Sonderfall: Eine FEN mit Taschen oder Märchenfiguren (Drache, Seirawan, Crazyhouse) geht nicht
+   * an die Engine; der Auftrag wird mit StellungUnlesbar abgelehnt, die Engine läuft weiter.
    */
   bewerte(
     fen: string,
@@ -225,6 +239,10 @@ export class EngineDienst {
     staerke: Staerke = VOLLE_STAERKE,
     nurZuege: readonly string[] = [],
   ): Promise<Bewertung> {
+    // Eine Stellung mit Taschen oder Märchenfiguren brächte die Engine zum Absturz (stockfishlesbar.ts).
+    if (!stockfishKannLesen(fen)) {
+      return Promise.reject(new StellungUnlesbar(fen));
+    }
     this.neuesterAuftrag += 1;
     const nummer = this.neuesterAuftrag;
     this.stoppe();

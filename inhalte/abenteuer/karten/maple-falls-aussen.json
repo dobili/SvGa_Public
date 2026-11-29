@@ -15008,11 +15008,11 @@
     },
     {
      "id": 282,
-     "name": "mf20GartentorEisenOffen",
+     "name": "mf20GartentorEisenOffenVorgarten",
      "type": "moebel",
-     "x": 48,
+     "x": 46,
      "y": 352,
-     "width": 32,
+     "width": 53,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -15020,7 +15020,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1
+       "value": 375
       },
       {
        "name": "kollision",
@@ -15031,11 +15031,11 @@
     },
     {
      "id": 283,
-     "name": "mf20GartentorEisenOffen",
+     "name": "mf20GartentorEisenOffenVorgarten",
      "type": "moebel",
-     "x": 208,
+     "x": 206,
      "y": 352,
-     "width": 32,
+     "width": 53,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -15043,7 +15043,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1
+       "value": 375
       },
       {
        "name": "kollision",
@@ -15054,11 +15054,11 @@
     },
     {
      "id": 284,
-     "name": "mf20GartentorEisenOffen",
+     "name": "mf20GartentorEisenOffenVorgarten",
      "type": "moebel",
-     "x": 368,
+     "x": 366,
      "y": 352,
-     "width": 32,
+     "width": 53,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -15066,7 +15066,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1
+       "value": 375
       },
       {
        "name": "kollision",
@@ -15079,9 +15079,9 @@
      "id": 285,
      "name": "mf20GartentorEisenOffen",
      "type": "moebel",
-     "x": 416,
+     "x": 414,
      "y": 448,
-     "width": 32,
+     "width": 37,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -15089,7 +15089,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1
+       "value": 472
       },
       {
        "name": "kollision",
@@ -15100,11 +15100,11 @@
     },
     {
      "id": 286,
-     "name": "mf20GartentorEisenOffen",
+     "name": "mf20GartentorEisenOffenSchmal",
      "type": "moebel",
-     "x": 864,
+     "x": 862,
      "y": 480,
-     "width": 32,
+     "width": 34,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -15112,7 +15112,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1
+       "value": 504
       },
       {
        "name": "kollision",

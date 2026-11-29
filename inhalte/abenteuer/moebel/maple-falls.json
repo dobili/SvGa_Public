@@ -6930,16 +6930,40 @@
       "hinweis": "nur der Eckpfosten links oben der Reling C: Abschluss der linken Seite eines Geländers am Treppenloch, Gegenstück zu mf15GelaenderPfostenRechts (Regel 10.89, Autor, 16.11.2026)"
     },
     "mf20GartentorEisenOffen": {
-      "quelle": "spiel/eigene/gartentor_eisen_offen.png",
-      "breite": 32,
+      "quelle": "spiel/eigene/gartentor_zaun_offen_37.png",
+      "breite": 37,
       "hoehe": 32,
       "kollision": false,
       "art": "zaun",
       "zustand": "gebraucht",
       "stil": "klassisch",
       "begehbar": true,
-      "begehbar_grund": "offenes Tor in der Pforte, die Flügel stehen nach innen",
-      "hinweis": "Gartentor für den dunklen Eisenzaun (mf4Zaun), offen, beide Flügel nach innen; Pforten der Vorgärten und des Spielplatzes (Gemini B23, Schnittstelle 26.11.2026, RO44 Nr. 1)"
+      "begehbar_grund": "offenes Tor in der Pforte, die Flügel stehen schräg nach hinten, der Weg dazwischen ist frei",
+      "hinweis": "Gartentor für den dunklen Eisenzaun (mf4Zaun), offen, beide Flügel um 45 Grad nach hinten (vom Betrachter weg) geöffnet; aus Palette und Stäben des Zauns gebaut (werkzeuge/gartentor_bau.py, 29.11.2026: das Gemini-Tor B23 war aus 465 × 320 verkleinert, zu grob und schmaler als die Lücke). Pfosten bündig an den Zaunenden, Zaunfuß in Bildzeile 28 wie die Zaunkachel in der unteren Bildhälfte; Lücke 37 Pixel zwischen mf4ZaunEckeRechts und mf4ZaunEckeLinks mit einer Kachel dazwischen und zwei Kacheln Öffnung (Spielplatz unten), Versatz -2"
+    },
+    "mf20GartentorEisenOffenSchmal": {
+      "quelle": "spiel/eigene/gartentor_zaun_offen_34.png",
+      "breite": 34,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "zaun",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "offenes Tor in der Pforte, die Flügel stehen schräg nach hinten, der Weg dazwischen ist frei",
+      "hinweis": "Gartentor für den dunklen Eisenzaun (mf4Zaun), offen, beide Flügel um 45 Grad nach hinten (vom Betrachter weg) geöffnet; aus Palette und Stäben des Zauns gebaut (werkzeuge/gartentor_bau.py, 29.11.2026: das Gemini-Tor B23 war aus 465 × 320 verkleinert, zu grob und schmaler als die Lücke). Pfosten bündig an den Zaunenden, Zaunfuß in Bildzeile 28 wie die Zaunkachel in der unteren Bildhälfte; Lücke 34 Pixel zwischen mf4ZaunEckeRechts und mf5ZaunEckeObenRechts (Spielplatz oben), Versatz -2"
+    },
+    "mf20GartentorEisenOffenVorgarten": {
+      "quelle": "spiel/eigene/gartentor_zaun_offen_53.png",
+      "breite": 53,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "zaun",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "offenes Tor in der Pforte, die Flügel stehen schräg nach hinten, der Weg dazwischen ist frei",
+      "hinweis": "Gartentor für den dunklen Eisenzaun (mf4Zaun), offen, beide Flügel um 45 Grad nach hinten (vom Betrachter weg) geöffnet; aus Palette und Stäben des Zauns gebaut (werkzeuge/gartentor_bau.py, 29.11.2026: das Gemini-Tor B23 war aus 465 × 320 verkleinert, zu grob und schmaler als die Lücke). Pfosten bündig an den Zaunenden, Zaunfuß in Bildzeile 28 wie die Zaunkachel in der unteren Bildhälfte; Vorgärten der Birch Lane: Lücke 53 Pixel von mf4ZaunEckeRechts bis mf4ZaunEckeLinks, rechter Pfosten vor dem Briefkasten (mf4Briefkasten in der dritten Kachel), dahinter ein Zaunstück bis zur Ecke; Versatz -2"
     },
     "mf20GartentorEisenZu": {
       "quelle": "spiel/eigene/gartentor_eisen_zu.png",
@@ -6950,7 +6974,7 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "maske_fein": ["........", "........", "########", "########"],
-      "hinweis": "dasselbe Tor geschlossen (Gemini B23); noch in keiner Karte"
+      "hinweis": "das alte Gemini-Tor B23 geschlossen (offen seit 29.11.2026 durch die Zaun-Tore mf20GartentorEisenOffen… ersetzt); noch in keiner Karte"
     },
     "mf21Wartehaeuschen": {
       "quelle": "spiel/eigene/wartehaeuschen_glas.png",

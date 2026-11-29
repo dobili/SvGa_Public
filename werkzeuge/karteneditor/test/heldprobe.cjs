@@ -25,7 +25,7 @@ const schirm = (seite, x, y) =>
   );
 
 async function heldprobe(seite, pruefe) {
-  await seite.click(`.kartenknopf[data-datei="${h.KARTE}"]`);
+  await h.karteOeffnen(seite, h.KARTE);
   await seite.waitForTimeout(200);
   await seite.keyboard.press("j");
   const probe = await seite.evaluate(() => KE.zustand.heldprobe);

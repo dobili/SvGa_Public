@@ -107,6 +107,21 @@ async function ziehe(seite, von, dx, dy, alt = false) {
   if (alt) await seite.keyboard.up("Alt");
 }
 
+/**
+ * Öffnet eine Karte über die Kartenliste wie der Autor. Warum: Die Ortsgruppen sind eingeklappt,
+ * außer der Gruppe der offenen Karte (listen.js). Im kleinen Testpaket ist das Maple Falls, im
+ * vollen Paket (PAKET) öffnet sich zuerst ein anderer Ort; dann erst die Gruppe aufklappen.
+ */
+async function karteOeffnen(seite, datei) {
+  const knopf = seite.locator(`.kartenknopf[data-datei="${datei}"]`);
+  if (!(await knopf.isVisible())) {
+    await knopf.evaluate((k) => {
+      k.closest("details").open = true;
+    });
+  }
+  await knopf.click();
+}
+
 async function foto(seite, name) {
   if (!process.env.BILDER) return;
   fs.mkdirSync(process.env.BILDER, { recursive: true });
@@ -127,5 +142,6 @@ module.exports = {
   zahl,
   auswahl,
   ziehe,
+  karteOeffnen,
   foto,
 };

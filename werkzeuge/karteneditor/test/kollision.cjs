@@ -161,7 +161,7 @@ function waehle(seite, uid) {
 }
 
 async function treppenabgang(seite, pruefe) {
-  await seite.click('.kartenknopf[data-datei="maple-falls-dachboden.json"]');
+  await h.karteOeffnen(seite, "maple-falls-dachboden.json");
   await seite.waitForTimeout(200);
   // Platz schaffen: was dort steht, wo die Treppe hin soll, kommt weg (nur in der Arbeitskopie).
   const [tx, ty] = TREPPENFELD;

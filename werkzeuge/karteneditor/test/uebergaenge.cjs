@@ -49,7 +49,7 @@ function freieStelle(seite) {
 }
 
 async function neuerUebergang(seite, pruefe) {
-  await seite.click('.kartenknopf[data-datei="maple-falls-dachboden.json"]');
+  await h.karteOeffnen(seite, "maple-falls-dachboden.json");
   await seite.waitForTimeout(200);
   await seite.click("summary.neuerUebergang");
   await seite.selectOption("#neuart", "treppe");

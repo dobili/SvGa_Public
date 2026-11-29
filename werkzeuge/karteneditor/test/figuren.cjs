@@ -25,7 +25,7 @@ const markierung = (seite, liste, name) =>
 const anzahl = (seite, liste) => seite.evaluate((l) => (KE.szene()[l] || []).length, liste);
 
 async function hindernisse(seite, pruefe) {
-  await seite.click(`.kartenknopf[data-datei="${h.KARTE}"]`);
+  await h.karteOeffnen(seite, h.KARTE);
   await seite.waitForTimeout(200);
   const r = await seite.evaluate(() => {
     const s = KE.szene();
@@ -63,14 +63,22 @@ async function hindernisse(seite, pruefe) {
 }
 
 async function loeschenUndKopieren(seite, pruefe) {
+  // Relativ zur Zahl vorher: Das Diner hat inzwischen mehr als eine Figur (mutterDiner neben hector).
+  const vorher = await anzahl(seite, "figuren");
   const hector = await markierung(seite, "figuren", "hector");
   await waehle(seite, hector);
   seite.once("dialog", (d) => d.dismiss());
   await seite.keyboard.press("Delete");
-  pruefe((await anzahl(seite, "figuren")) === 1, "Abbrechen der Rückfrage lässt die Figur stehen");
+  pruefe(
+    (await anzahl(seite, "figuren")) === vorher,
+    "Abbrechen der Rückfrage lässt die Figur stehen",
+  );
   await seite.keyboard.press("Control+d");
-  const kopie = await seite.evaluate(() => KE.szene().figuren.map((f) => f.feld.join()));
-  pruefe(kopie.length === 2 && kopie[1] === "7,3", `Strg+D kopiert die Figur daneben (${kopie})`);
+  const kopie = await seite.evaluate(() => KE.szene().figuren.map((f) => f.name + "@" + f.feld));
+  pruefe(
+    kopie.length === vorher + 1 && kopie.at(-1) === "hector@7,3",
+    `Strg+D kopiert die Figur daneben (${kopie})`,
+  );
   await seite.keyboard.press("Control+z");
   const kellnerin = await markierung(seite, "belebung", "kellnerin");
   await waehle(seite, kellnerin);
@@ -88,8 +96,11 @@ async function loeschenUndKopieren(seite, pruefe) {
     d.accept();
   });
   await seite.keyboard.press("Delete");
+  const namen = await seite.evaluate(() => KE.szene().figuren.map((f) => f.name));
   pruefe(
-    (await anzahl(seite, "figuren")) === 0 && frage.includes("Dialog maple-falls-diner.hector"),
+    namen.length === vorher - 1 &&
+      !namen.includes("hector") &&
+      frage.includes("Dialog maple-falls-diner.hector"),
     "Entf löscht die Figur nach Rückfrage mit Dialog",
   );
   await seite.keyboard.press("Escape");

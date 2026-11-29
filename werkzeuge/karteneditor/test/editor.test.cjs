@@ -287,11 +287,19 @@ async function ruecklauf(seite, arbeit, kennung) {
   const datei = path.join(arbeit, "aenderungen.json");
   await laden.saveAs(datei);
   const daten = JSON.parse(fs.readFileSync(datei, "utf8"));
-  pruefe(daten.szenen.length === 3 && daten.editor_version, "Änderungsdatei mit allen drei Karten");
+  // Ein neuer Übergang kommt auch auf die Zustandsfassungen seiner Karte (ausloeser.js). Im vollen
+  // Paket (PAKET) hat der Dachboden eine Fassung (ohne Brett), im kleinen Testpaket nicht.
+  const fassungen = await seite.evaluate((d) => KE.zustand.nachDatei[d].geschwister, DACHBODEN);
+  const erwartet = [KARTE, FASSUNG, DACHBODEN, ...fassungen].sort().join();
+  const geschrieben = daten.szenen.map((s) => s.datei);
+  pruefe(
+    geschrieben.sort().join() === erwartet && daten.editor_version,
+    `Änderungsdatei mit allen geänderten Karten (${geschrieben.length})`,
+  );
   const szenen = path.join(arbeit, "szenen");
   fs.mkdirSync(szenen, { recursive: true });
   // Kopien der echten Szenen im Testordner: Der Rücklauf schreibt nur dorthin (--ohne-bau).
-  for (const d of [KARTE, FASSUNG, DACHBODEN])
+  for (const d of geschrieben)
     fs.copyFileSync(path.join(HAUPT, "inhalte/abenteuer/szenen", d), path.join(szenen, d));
   const bericht = path.join(arbeit, "bericht");
   const ausgabe = execFileSync(
@@ -340,7 +348,7 @@ async function ruecklauf(seite, arbeit, kennung) {
   const seite = await kontext.newPage();
   seite.on("pageerror", (e) => pruefe(false, "Seitenfehler: " + e.message));
   await seite.goto("file://" + path.join(paket, "index.html"));
-  await seite.click(`.kartenknopf[data-datei="${KARTE}"]`);
+  await h.karteOeffnen(seite, KARTE);
   await seite.waitForFunction(() => KE.bildpixel(0) !== null);
   await seite.waitForTimeout(300);
   await foto(seite, "01-karte");

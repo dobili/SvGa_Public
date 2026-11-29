@@ -30,7 +30,7 @@ const stand = (seite, liste, name) =>
   );
 
 async function zustandswahl(seite, pruefe) {
-  await seite.click(`.kartenknopf[data-datei="${h.KARTE}"]`);
+  await h.karteOeffnen(seite, h.KARTE);
   await seite.waitForTimeout(200);
   await ansichtsknoepfe(seite, pruefe);
   await waehle(seite, "figuren", "hector");

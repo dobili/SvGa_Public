@@ -30,7 +30,7 @@ const blick = (seite, name) =>
   }, name);
 
 async function blickrichtung(seite, pruefe) {
-  await seite.click(`.kartenknopf[data-datei="${h.KARTE}"]`);
+  await h.karteOeffnen(seite, h.KARTE);
   await seite.waitForTimeout(200);
   await waehle(seite, ["hector"]);
   await seite.click("#eigenschaften .blickfeld button.blick-links");

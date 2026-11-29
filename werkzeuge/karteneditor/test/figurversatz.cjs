@@ -25,7 +25,7 @@ const lage = (seite) =>
   });
 
 async function figurversatz(seite, pruefe) {
-  await seite.click(`.kartenknopf[data-datei="${h.KARTE}"]`);
+  await h.karteOeffnen(seite, h.KARTE);
   await seite.waitForTimeout(200);
   await waehleHector(seite);
   const vorher = await lage(seite);
@@ -45,7 +45,10 @@ async function figurversatz(seite, pruefe) {
   const sitz = await seite.evaluate(() => {
     const b = KE.szene().belebung.find((e) => e.name === "lkwFahrer");
     const m = KE.markierungen(KE.szene()).find((e) => e.name === "lkwFahrer");
-    return { lage: KE.sitzlage(b.feld), ohneBild: KE.sitzverschiebung(m, { naturalWidth: 32 }, false) };
+    return {
+      lage: KE.sitzlage(b.feld),
+      ohneBild: KE.sitzverschiebung(m, { naturalWidth: 32 }, false),
+    };
   });
   pruefe(
     sitz.lage !== null && sitz.ohneBild.dy === sitz.lage.dy - 4,

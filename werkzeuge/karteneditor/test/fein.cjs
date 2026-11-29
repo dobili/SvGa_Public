@@ -170,6 +170,9 @@ async function bildFein(seite, pruefe) {
     const s = KE.platziere(KE.szene()).find((x) => x.uid === u);
     return [Math.round(s.x / 4), Math.round(s.y / 4)];
   }, uid);
+  // Seit Kontur Phase 2B tragen die Rundtische im Diner schon eine feine Maske aus dem Katalog:
+  // Rückgängig muss genau diesen Stand zurückbringen, nicht „keine Maske“.
+  const vorher = JSON.stringify((await h.eintrag(seite, uid)).maske_fein ?? null);
   await streiche(seite, ecke, [ecke[0] + 1, ecke[1] + 3], true);
   const e = await h.eintrag(seite, uid);
   pruefe(Array.isArray(e.maske_fein) && !e.maske, `Bild trägt eine feine Maske (${e.maske_fein})`);
@@ -184,7 +187,11 @@ async function bildFein(seite, pruefe) {
   );
   await h.foto(seite, "42-fein-bild");
   await seite.keyboard.press("Control+z");
-  pruefe(!(await h.eintrag(seite, uid)).maske_fein, "Rückgängig nimmt die feine Maske");
+  const zurueck = JSON.stringify((await h.eintrag(seite, uid)).maske_fein ?? null);
+  pruefe(
+    zurueck === vorher && zurueck !== JSON.stringify(e.maske_fein),
+    "Rückgängig nimmt die feine Maske",
+  );
   await seite.keyboard.press("Control+y");
   await seite.keyboard.press("f");
   await seite.keyboard.press("Escape");

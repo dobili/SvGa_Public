@@ -3402,7 +3402,8 @@ Attached is the finished neutral portrait of this character. Draw a sheet with 3
 
 ### `kellner` – Kellner
 
-- **Rolle:** Kellner im Café der Innenstadt (Capital Arena).
+- **Rolle:** Kellner im Café der Innenstadt (Capital Arena); dasselbe Bild trägt der Wirt in
+  Ironwood (Statist `wirt` vor der Kneipe „Zum Hoch“, Rolle `kellner` in statistenrollen.json).
 - **Akt:** 4
 - **Größe:** erwachsen
 - **Aussehen:** frei
@@ -3424,6 +3425,13 @@ Gemini, Schritt 2, lächelt (im selben Chat, Vorlage: das neutrale Porträt aus 
 ```
 Attached is the finished neutral portrait of this character. Draw ONE square portrait of exactly this character with a warm smile: same face, same hair, same clothes, same pixel size and the same fine detail (about 64x64 pixels, hair in fine strands, never blocky). Head and shoulders from the front, flat bright green background #00FF00, no text.
 ```
+
+Porträt (29.11.2026): Schritt 1 über die Schnittstelle wie die Statistenporträts vom 28.11.2026
+(Beschreibung aus der PixelLab-Zeile, Zusatz „neatly combed black hair with a side part, the tray is
+not in the picture“), zwei Proben, gewählt Probe 1 (Hautton und Seitenscheitel wie das Standbild).
+Zugeschnitten mit `portraetblatt --raster 1x1 --streng` nach `spiel/portraets/gross/kellner.png`
+(64 × 64, nur neutral wie alle großen Statistenporträts). Rohbilder:
+`ki-roh/portraets_statisten_29-11/`.
 
 ### `wanderer` – Wanderer
 

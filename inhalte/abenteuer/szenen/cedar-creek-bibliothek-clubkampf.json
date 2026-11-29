@@ -236,8 +236,9 @@
       "feld": [22, 10]
     },
     {
-      "moebel": "cc4RegalD",
-      "feld": [23, 1]
+      "moebel": "cc6RegalSeiteDunkel",
+      "feld": [24, 1],
+      "spiegeln": true
     }
   ],
   "ausloeser": [

@@ -3,9 +3,9 @@
 Warum: Rückmeldungen des Autors (9.11.2026) zu den ersten Karten: Stühle zeigen vom Tisch weg, Möbel
 mit Schubladen zur Wand, Pflanzen und Lampen allein mitten im Raum, kaputte neben neuen Möbeln,
 Gegenstände über Figuren, Treppen ohne Antritt. Die Regeln brauchen Angaben in inhalte/abenteuer/moebel/:
-``art`` (stuhl, tisch, pflanze, lampe, treppe, …), ``blick`` (unten, oben, links, rechts: wohin die
-Vorderseite zeigt), ``zustand`` (neu, gebraucht, alt, kaputt) und ``stil`` (modern, rustikal, alt,
-industrie, natur …). Szenen legen fest, welche Zustände und Stile erlaubt sind.
+``art`` (stuhl, tisch, pflanze, lampe, treppe, …), ``blick`` (wohin die Vorderseite zeigt; „spiegeln“
+kehrt links und rechts um), ``zustand`` (neu, gebraucht, alt, kaputt) und ``stil`` (modern, rustikal,
+alt, industrie, natur …). Szenen legen fest, welche Zustände und Stile erlaubt sind.
 """
 
 from pipeline.abenteuer.bauweisen import antritt, gemalt_belegt, im_loch
@@ -14,13 +14,13 @@ from pipeline.abenteuer.maske import maskenfelder
 from pipeline.abenteuer.objektform import formbefunde
 from pipeline.abenteuer.objektzuschnitt import zuschnittbefunde
 
-# Möbel, auf denen Figuren sitzen können (R020; Name enthält eines dieser Wörter).
-SITZMOEBEL = ("stuhl", "bank", "sessel", "sofa", "hocker", "couch")
+SITZMOEBEL = ("stuhl", "bank", "sessel", "sofa", "hocker", "couch")  # Sitzen möglich (R020, im Namen)
 
 K = 16
 GESPERRT = {"#", "~", " "}
 WAND = "#"
 RICHTUNG = {"unten": (0, 1), "oben": (0, -1), "links": (-1, 0), "rechts": (1, 0)}
+SPIEGELBLICK = {"links": "rechts", "rechts": "links"}
 ALLEIN_VERBOTEN = {"pflanze", "lampe"}
 STANDARD_ZUSTAND = ("neu", "gebraucht")
 
@@ -95,6 +95,7 @@ def pruefe_regeln(szene: dict, zeilen: list[str], gesetzt: list[dict], moebel: d
             if nah:
                 befunde.append(f"{name} überdeckt eine Figur bei {nah[0]}")
         blick = angabe.get("blick")
+        blick = SPIEGELBLICK.get(blick, blick) if eintrag.get("spiegeln") else blick
         vorn = _vorne(s, blick) if blick in RICHTUNG else []
         wasser_ok = angabe.get("zum_wasser") and _wasser_vorn(zeilen, vorn)
         if vorn and s["kollision"] and not wasser_ok and all(_gesperrt(zeilen, x, y) for x, y in vorn):

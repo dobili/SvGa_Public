@@ -2495,11 +2495,11 @@
     },
     {
      "id": 64,
-     "name": "cc4RegalD",
+     "name": "cc6RegalSeiteDunkel",
      "type": "moebel",
-     "x": 368,
+     "x": 384,
      "y": 16,
-     "width": 32,
+     "width": 16,
      "height": 48,
      "rotation": 0,
      "visible": true,
@@ -2513,6 +2513,21 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "./#/#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../..../..../..../..../..../####/####/####/####/..../...."
       }
      ]
     }

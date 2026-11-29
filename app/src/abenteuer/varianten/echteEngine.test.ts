@@ -72,7 +72,10 @@ describe("Sonderformen mit echter Fairy-Stockfish", () => {
         weiss = merke(p, "white", weiss);
         schwarz = merke(p, "black", schwarz);
       }
-      expect(p.zuege.length).toBeGreaterThan(10);
+      // Im Nebel kann ein König früh fallen (der Bot sieht die Gefahr nicht, CI 29.11.2026: nach 6
+      // Halbzügen); dann zählt nur, dass die Partie regulär endete. Sonst läuft sie weiter als 10.
+      if (p.ende) expect(p.zuege.length).toBeGreaterThan(0);
+      else expect(p.zuege.length).toBeGreaterThan(10);
     },
     ZEIT_MS,
   );

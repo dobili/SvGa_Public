@@ -737,6 +737,13 @@ Fehler melden.
       (steht er gut neben Haltestelle und Picknicktisch?), kaufen, die drei Reaktionen lesen; in
       Desert Springs vor dem Canyon in die Garage gehen.
       **Antwort:** „N2848 ok“ oder was stört.
+- [ ] N2855. **Bibliothek Cedar Creek, Kellertreppe (29.11.2026):** Wer aus dem Archiv die Treppe
+      hochkam, saß oben fest: Das breite Regal in der Ecke ließ neben der Treppe keinen Platz, man
+      kam nur zurück ins Archiv (gefunden im Spieler-Durchlauf). Dort steht jetzt ein schmales
+      Regal im selben Holz, gespiegelt zur Treppe hin (auch im Lesesaal und beim Clubkampf). Bitte
+      aus dem Archiv hochgehen und zu Dex laufen: Kommst du ohne Hängenbleiben vorbei, und passt
+      das Regal in die Ecke?
+      **Antwort:** „N2855 ok“ oder was nicht passt.
 - [ ] N2849. **Wer spricht, ist im Bild, Akt 2 bis 4 (28.11.2026):** Die Anwesenheitsprüfung hat
       89 Stellen behoben, an denen jemand sprach, der nicht auf der Karte stand. Bitte an diesen
       Stellen prüfen, ob jede Person, die spricht oder erwähnt wird, im Bild steht oder sichtbar

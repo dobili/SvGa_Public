@@ -9,8 +9,12 @@ Stand: 29.11.2026, spät (Haupt-Chat): **Prüfwerkzeug geschärft, zwei Fehler i
 - Durchläufe: schwach (Akt 1 bis 2) und quer (Akt 2 bis 3) ohne Hänger; Platte war voll
   (Abstürze), aufgeräumt.
 
-**Nächster Schritt:** Blockhütten ld14 (80 × 93 im Katalog 80 × 80), Zeichentiefe „Grund 2“,
-eiliger Spieler, Frage an den Autor: Wartezeit bei Pruitt und Mama (je 8 s, sprechen danach).
+- Zeichentiefe „Grund 2“ ist erledigt (Halbkachel der Bauteile, 0.3.57): Muster „gleicher Fuß“
+  275 → 27, Rest sind 5 Einzelfälle (Bänke absichtlich, Bahndamm-Gleise, Treppenwangen
+  rv8MietshausB); Diner-Obergrenzen auf 0. Blockhütten ld14: Angabe 80 × 80, Rahmen, Teilbereich
+  und Sortierlinie decken die 13 px darunter; bleibt so.
+
+**Nächster Schritt:** eiliger Spieler, Frage an den Autor: Wartezeit bei Pruitt und Mama (je 8 s, sprechen danach).
 
 Stand: 29.11.2026, abends (Haupt-Chat, Schach-Abenteuer): **Befunde des Autors behoben, Spieler-Durchlauf bis zum Abspann.**
 

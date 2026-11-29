@@ -189,6 +189,20 @@ Fehler melden.
 
 ### Spiel: überall, nebenbei beim Durchspielen
 
+- [ ] N2861. **Karteneditor 2.0: Heldenprobe und Zeichentiefe (30.11.2026, dein Wunsch):** Neues
+      Paket aus dem privaten Repository (Ordner editor) laden, im Editor „Verwerfen“, Karte Maple
+      Falls Hauptstraße. Taste J: Der Held steht in der Mitte; zieh ihn vor das Diner (er steht
+      davor), hinter den großen Baum oben (er verschwindet, ein gestrichelter Umriss bleibt) und auf
+      eine Parkbank (rotes Kästchen: hier kann er nicht stehen). Rechts steht, was ihn verdeckt.
+      Dann ein Haus anklicken, Taste T: Rot sperrt, gelb verdeckt den Helden, grün liegt unter ihm;
+      die türkise Linie (Sortierlinie) nach oben ziehen und den Helden davor und dahinter stellen.
+      „+ Teilbereich“: ein Rechteck aufziehen, es bekommt eine eigene Linie (so sind Häuser mit
+      Vordach oder Veranda gemacht: je Bereich eine Linie; steht der Fuß des Helden unter der
+      Linie, ist er davor). Oben „Nur hier“ oder „Katalog (alle Karten)“ wählen; Strg+Z nimmt
+      alles zurück. Eine Maske je Pixel gibt es bewusst nicht: Ob ein Pixel den Helden verdeckt,
+      hängt davon ab, wo er steht; die feinste Stufe sind pixelgenaue Teilbereiche. Der Editor
+      rechnet mit demselben Code wie das Spiel.
+      **Antwort:** „N2861 ok“ oder was nicht wie im Spiel aussieht.
 - [ ] N2859. **Szenenbild statt Herumstehen (30.11.2026, dein Befund Busfahrt):** Erzählt der Text
       eine Fahrt oder eine Nacht an einem anderen Ort, deckt jetzt ein Bild die Karte, bis die
       Szene vorbei ist; der Text liegt darüber, quer steht das Bild links. Eingebaut: Busfahrt am

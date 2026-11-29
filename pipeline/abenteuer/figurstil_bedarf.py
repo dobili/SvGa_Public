@@ -103,6 +103,8 @@ def lies_prompts(pfad: Path = PROMPTS) -> dict[str, Eintrag]:
         haupt = kennung == "held" or ("3×2" in abschnitt and not statist)
         rolle = "Statist" if statist else ("Hauptfigur" if haupt else "Nebenfigur")
         name = kennung if statist else ("held-0" if kennung == "held" else kebab(kennung))
+        if name in eintraege:
+            continue  # spätere Abschnitte (Gemini-Porträt held-0) ändern PixelLab nicht
         eintraege[name] = Eintrag(
             kennung,
             rolle,

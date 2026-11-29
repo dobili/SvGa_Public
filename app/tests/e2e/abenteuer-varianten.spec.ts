@@ -27,6 +27,8 @@ interface Fall {
   readonly danach: string;
 }
 
+// Die Felder vor Bell (20, 62) und Earl (73, 9) folgen ihrem Platz in Szene und Tagesablauf
+// (ferne Figuren stehen dort, wo ihr Gespräch spielt, 28.11.2026).
 const FAELLE: readonly Fall[] = [
   {
     variante: "dreischach",
@@ -41,7 +43,7 @@ const FAELLE: readonly Fall[] = [
   {
     variante: "atomschach",
     begegnung: "wegSummitCrossroads.atomschach",
-    position: { karte: "wegSummitCrossroads.geysirbecken", x: 17, y: 15, richtung: "oben" },
+    position: { karte: "wegSummitCrossroads.geysirbecken", x: 20, y: 61, richtung: "unten" },
     variablen: { bellGetroffen: true, bellVorgestellt: true },
     wahl: "„Eine Partie Atomschach?“",
     fen: "rnb1kbnr/pppp1ppp/4p3/4N3/7q/8/PPPPPPPP/RNBQKB1R w KQkq - 2 3",
@@ -61,7 +63,7 @@ const FAELLE: readonly Fall[] = [
   {
     variante: "koenigsrennen",
     begegnung: "wegDesertSummit.koenigsrennen",
-    position: { karte: "wegDesertSummit.diner", x: 90, y: 24, richtung: "oben" },
+    position: { karte: "wegDesertSummit.diner", x: 73, y: 10, richtung: "oben" },
     variablen: { earlGetroffen: true },
     wahl: "„Ein Königsrennen?“",
     fen: "8/7K/8/8/8/8/k7/8 w - - 0 1",

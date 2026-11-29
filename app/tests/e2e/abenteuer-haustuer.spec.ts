@@ -26,6 +26,9 @@ const IM_WOHNZIMMER = {
     ersterAbendGesehen: true,
     treppeAbendGesehen: true,
     ersteNachtGesehen: true,
+    // Mrs. Calloway schon getroffen: Sonst spricht sie den Helden vor der Tür an (Hauptfiguren
+    // sprechen an, regeln/ansprechen.ts) und hält den Rückweg mit ihrem ersten Gespräch auf.
+    callowayGetroffen: true,
   },
 };
 const WECHSEL = 8;

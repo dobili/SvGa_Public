@@ -343,6 +343,9 @@ const AUSWEGE: readonly (RegExp | string)[] = [
   // Startkarte mit Spielstand (etwa nach „Spiel herunterladen“ mitten im Lauf): „Spielen“ führt
   // in dieselbe Welt zurück, wie ein Spieler es täte.
   "abenteuer-spielen",
+  // Hauptmenü (Spielmenü „Hauptmenü“, seit 27.11.2026): „Fortsetzen“ führt in dieselbe Welt zurück
+  // (CI 29.11.2026: der Affe stand dort und fand keinen Ausweg).
+  "abenteuer-fortsetzen",
   /^Zurück$/,
   /^Weiterspielen$/,
   /^Ich komme nicht drauf$/,

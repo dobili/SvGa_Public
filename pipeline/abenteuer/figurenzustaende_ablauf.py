@@ -34,6 +34,10 @@ WARTET_AUF_BILD: dict[tuple[str, str], str] = {
     # 25.11.2026 abends kamen fünf Lücken hinzu (Haraldsen, Nova, Victor, Wanderer auf dem Stuhl,
     # Tamsin am Boden); ihre Sitzbilder sind seit 26.11.2026 da (Mappe 18, P8, privat:
     # werkzeuge/pixellab_lieferung_2611.py).
+    ("pruitt", "rennen"): (
+        "Ghost Town, Grab (30.11.2026): Pruitt eilt heran, „so schnell es seine Knie erlauben“; "
+        "ohne Rennreihe nimmt die App die Gehbilder schneller (szene.ts), das passt zum alten Mann"
+    ),
 }
 APP_TABELLE = (
     Path(__file__).resolve().parents[2] / "app" / "src" / "abenteuer" / "regeln" / "ohnesitzbild.json"

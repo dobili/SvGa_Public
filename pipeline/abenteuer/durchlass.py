@@ -7,11 +7,12 @@ Kabinenwand blieb genau eine Lücke von der Breite seines Körpers. Die Erreichb
 hindurchpasst; mit Steuerkreuz oder Wischen trifft ein Spieler sie aber kaum. Auftrag des Hauptchats
 (19.11.2026): überall mindestens die Breite der Figur frei, eine Prüfung über alle Szenen.
 
-Regel (KARTENREGELN 10.92, Figur 11⅓ × 20 Kartenpixel; Körper in der App 12 × 12 Pixel,
-``oberwelt/szene.ts``): Gerechnet wird wie in ``engstelle.py`` auf Zellen von 4 Pixeln mit
-derselben Kollision wie die App (Raster, Möbel mit feinen Masken, feine Felder, Figuren und
-stehende Statisten, das Feld über Sitzenden). Ein Körper von 3 Zellen (12 px) ist der Held; ein
-Körper von 4 Zellen (16 px) ist der Held mit Spielraum. Jeder Bereich, in dem der Held mit
+Regel (KARTENREGELN 10.92, Figur 11⅓ × 20 Kartenpixel; Fußkörper in der App 12 × 4 Pixel,
+``oberwelt/heldkoerper.ts``, seit 30.11.2026): Gerechnet wird wie in ``engstelle.py`` auf Zellen
+von 4 Pixeln mit derselben Kollision wie die App (Raster, Möbel mit feinen Masken, feine Felder,
+Figuren und stehende Statisten, das Feld über Sitzenden). Ein Körper von 3 × 1 Zellen (12 × 4 px)
+ist der Held; ein Körper von 4 × 2 Zellen (16 × 8 px, je Richtung eine Zelle mehr) ist der Held mit
+Spielraum. Jeder Bereich, in dem der Held mit
 Spielraum stehen kann, muss vom Start aus auch mit Spielraum erreichbar sein. Ist er nur mit
 12 px erreichbar, liegt dazwischen ein pixelgenauer Durchlass.
 - Befund: Im abgeschnittenen Bereich liegt ein Ziel (Auslöser, Figur, Statist mit Satz).
@@ -26,15 +27,22 @@ import json
 import sys
 from collections import deque
 
-from pipeline.abenteuer.engstelle import NACHBARN, mittenkachel, stellplaetze
+from pipeline.abenteuer.engstelle import (
+    HELD,
+    NACHBARN,
+    Koerper,
+    Laufgitter,
+    erreichte_lagen,
+    mittenkachel,
+    punkt_der_lage,
+)
 from pipeline.abenteuer.figurensperre import figurenfelder, sitzkacheln
 from pipeline.abenteuer.kartenbau import INHALTE, platziere, raster
 from pipeline.abenteuer.kollisionfein import Z, kachelzellen, sperrzellen
 from pipeline.abenteuer.moebelliste import lade_moebel
 
 Feld = tuple[int, int]
-HELD = 3  # Körper des Helden in Zellen (12 px)
-SPIELRAUM = 4  # Körper mit Spielraum (16 px, eine Kachel)
+SPIELRAUM = (4, 2)  # Fußkörper mit Spielraum (16 × 8 px), je Richtung eine Zelle mehr als HELD
 NUR_ENG = "nur durch einen pixelgenauen Durchlass"
 
 
@@ -51,25 +59,23 @@ def gesperrte_zellen(szene: dict, moebel: dict) -> tuple[set[Feld], Feld]:
     return zellen, (len(zeilen[0]), len(zeilen))
 
 
-def bereiche(frei: bytearray, breite: int, hoehe: int) -> list[set[Feld]]:
-    """Zusammenhängende Stellplätze (Ecken eines Körpers), je Bereich eine Menge von Zellen.
+def bereiche(gitter: Laufgitter) -> list[set[Feld]]:
+    """Zusammenhängende Stellplätze (Ecken eines Körpers), je Bereich eine Menge von Zellen; Schritte
+    nach ``engstelle.Laufgitter`` (mit Körpertiefe auch zwischen zwei Lagen).
 
     Beispiel: zwei Räume, die nur eine Lücke von 12 px verbindet → mit Körper 4 zwei Bereiche.
     """
     gesehen: set[Feld] = set()
     alle = []
-    for y in range(hoehe):
-        for x in range(breite):
-            if not frei[y * breite + x] or (x, y) in gesehen:
+    for y in range(gitter.hoehe):
+        for x in range(gitter.breite):
+            if not gitter.frei[y * gitter.breite + x] or (x, y) in gesehen:
                 continue
             bereich = {(x, y)}
             offen = deque([(x, y)])
             while offen:
-                cx, cy = offen.popleft()
-                for dx, dy in NACHBARN:
-                    n = (cx + dx, cy + dy)
-                    innen = 0 <= n[0] < breite and 0 <= n[1] < hoehe
-                    if innen and frei[n[1] * breite + n[0]] and n not in bereich:
+                for n in gitter.nachbarn(*offen.popleft()):
+                    if n not in bereich:
                         bereich.add(n)
                         offen.append(n)
             gesehen |= bereich
@@ -97,7 +103,15 @@ def ziele(szene: dict) -> dict[Feld, str]:
     return felder
 
 
-def kacheln_des_bereichs(bereich: set[Feld], koerper: int) -> set[Feld]:
+def erreichbare_stellen(szene: dict, moebel: dict) -> list[tuple[int, int]]:
+    """Punkte (Pixel) aller vom Start erreichbaren Stellen des Helden; ohne Start alle freien
+    (Fußkörper mit Körpertiefe, ``engstelle.Laufgitter``; Punkt nach ``engstelle.punkt_der_lage``)."""
+    gesperrt, (kb, kh) = gesperrte_zellen(szene, moebel)
+    gitter = Laufgitter(gesperrt, kb * Z, kh * Z, HELD)
+    return [punkt_der_lage(x, y) for x, y in erreichte_lagen(gitter, HELD, startkacheln(szene))]
+
+
+def kacheln_des_bereichs(bereich: set[Feld], koerper: Koerper) -> set[Feld]:
     """Die Kacheln, auf denen die Mitte des Körpers in diesem Bereich stehen kann."""
     return {mittenkachel(x, y, koerper) for x, y in bereich}
 
@@ -111,8 +125,8 @@ def abgeschnittene(szene: dict, moebel: dict) -> list[tuple[set[Feld], list[str]
     gesperrt, (kb, kh) = gesperrte_zellen(szene, moebel)
     breite, hoehe = kb * Z, kh * Z
     start = startkacheln(szene)
-    eng = bereiche(stellplaetze(gesperrt, breite, hoehe, HELD), breite, hoehe)
-    weit = bereiche(stellplaetze(gesperrt, breite, hoehe, SPIELRAUM), breite, hoehe)
+    eng = bereiche(Laufgitter(gesperrt, breite, hoehe, HELD))
+    weit = bereiche(Laufgitter(gesperrt, breite, hoehe, SPIELRAUM))
     held_erreicht = next((b for b in eng if kacheln_des_bereichs(b, HELD) & start), set())
     weit_kacheln = [(b, kacheln_des_bereichs(b, SPIELRAUM)) for b in weit]
     haupt = {k for _, kacheln in weit_kacheln if kacheln & start for k in kacheln}

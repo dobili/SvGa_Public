@@ -4,11 +4,15 @@
  *
  * Rolle im Gesamtbild: ausgelagert aus szene.ts (Größengrenze, 20.11.2026, geführte Wege); die
  * Regeln selbst stehen in tippschritt.ts und laufhilfe.ts.
- * Seit dem 26.11.2026 auch die Bewegung in acht Richtungen (bewegeHeld, schraeglauf.ts).
- * Abhängigkeiten: phaser, achtrichtung.ts, tippschritt.ts, laufhilfe.ts, schraeglauf.ts.
+ * Seit dem 26.11.2026 auch die Bewegung in acht Richtungen (bewegeHeld, schraeglauf.ts), seit dem
+ * 30.11.2026 der Halt vor Lagen ohne Körpertiefe (koerpertiefe.ts; die Physik kennt nur den
+ * Fußstreifen).
+ * Abhängigkeiten: phaser, achtrichtung.ts, koerpertiefe.ts, tippschritt.ts, laufhilfe.ts,
+ * schraeglauf.ts.
  */
 import type Phaser from "phaser";
 import { geschwindigkeit, istSchraege, type Achtrichtung } from "./achtrichtung";
+import { tiefeReicht } from "./koerpertiefe";
 import { querziel } from "./laufhilfe";
 import { schraegschritt } from "./schraeglauf";
 import { zielErreicht, type Tippschritt } from "./tippschritt";
@@ -74,14 +78,38 @@ export function bewegeHeld(
     rueckeZurMitte(held, richtung, kachel, zellfrei);
     const v = geschwindigkeit(richtung, tempo);
     koerper.setVelocity(v.x, v.y);
-    return;
+  } else {
+    const weg = (tempo * delta) / MS_JE_SEKUNDE;
+    const schritt = schraegschritt(koerper.center, richtung, tempo, weg, zellfrei);
+    if (schritt.einrasten) {
+      const { achse, wert } = schritt.einrasten;
+      held[achse] += wert - koerper.center[achse];
+    }
+    if (schritt.rutscht) rueckeZurMitte(held, schritt.rutscht, kachel, zellfrei);
+    koerper.setVelocity(schritt.vx, schritt.vy);
   }
-  const weg = (tempo * delta) / MS_JE_SEKUNDE;
-  const schritt = schraegschritt(koerper.center, richtung, tempo, weg, zellfrei);
-  if (schritt.einrasten) {
-    const { achse, wert } = schritt.einrasten;
-    held[achse] += wert - koerper.center[achse];
-  }
-  if (schritt.rutscht) rueckeZurMitte(held, schritt.rutscht, kachel, zellfrei);
-  koerper.setVelocity(schritt.vx, schritt.vy);
+  halteVorEngstelle(held, koerper, delta, zellfrei);
+}
+
+/**
+ * Hält den Helden an, bevor er eine Lage ohne Körpertiefe betritt (koerpertiefe.ts): Die Physik
+ * kennt nur den flachen Fußstreifen, der durch Ritzen zwischen zwei Bildern passte. Geht es schräg
+ * nicht weiter, bleibt die Achse, auf der die Tiefe reicht (Rutschen an der Engstelle).
+ * Sonderfall: Steht er schon ohne Tiefe (Ankunft, Versetzen), darf er überallhin hinaus.
+ * Beispiel: Ritze zwischen Seilrad und Gondel (Bergstation) → Geschwindigkeit nach rechts 0.
+ */
+function halteVorEngstelle(
+  held: Phaser.Physics.Arcade.Sprite,
+  koerper: Phaser.Physics.Arcade.Body,
+  delta: number,
+  frei: (x: number, y: number) => boolean,
+): void {
+  const { x, y } = held;
+  if (!tiefeReicht(frei, x, y)) return;
+  const dt = delta / MS_JE_SEKUNDE;
+  const { x: vx, y: vy } = koerper.velocity;
+  if (tiefeReicht(frei, x + vx * dt, y + vy * dt)) return;
+  if (vx !== 0 && tiefeReicht(frei, x + vx * dt, y)) koerper.setVelocity(vx, 0);
+  else if (vy !== 0 && tiefeReicht(frei, x, y + vy * dt)) koerper.setVelocity(0, vy);
+  else koerper.setVelocity(0, 0);
 }

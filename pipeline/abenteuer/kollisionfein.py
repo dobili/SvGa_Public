@@ -17,11 +17,11 @@ Felder (alle optional, ohne sie bleibt jede Karte gleich):
 
 Regeln:
 
-- Der Held ist 12 × 12 Pixel groß (``oberwelt/szene.ts``). Wer in ganzen Kacheln rechnet (Ankunft,
-  Tiere, Statisten, Tippschritt, Erreichbarkeit, Durchgang), zählt eine Kachel als gesperrt, wenn
-  ein Held mittig auf ihr (Pixel 2 bis 14) eine gesperrte Zelle überlappte. Weil jede Zelle der
-  Kachel diesen Bereich berührt, heißt das: Eine Kachel mit irgendeiner gesperrten Zelle ist
-  gesperrt. Gleiche Regel: App ``oberwelt/feinsperren.ts``, Editor ``js/fein.js``.
+- Der Held stößt mit einem Fußkörper von 12 × 4 Pixeln an (``oberwelt/heldkoerper.ts``, seit
+  30.11.2026; vorher 12 × 12). Wer in ganzen Kacheln rechnet (Ankunft, Tiere, Statisten,
+  Tippschritt, Erreichbarkeit, Durchgang), bleibt bei der alten, vorsichtigen Regel: Eine Kachel mit
+  irgendeiner gesperrten Zelle ist gesperrt (ein 12 × 12 Pixel großer Held mittig auf ihr, Pixel 2
+  bis 14, überlappte jede Zelle). Gleiche Regel: App ``oberwelt/feinsperren.ts``, Editor ``js/fein.js``.
 - Eine ganz gesperrte oder ganz freigegebene Kachel schreibt der Editor als grobe Kachel
   (``sperren``, ``freigeben``). Eine Kachel steht nie zugleich grob und fein in der Szene.
 - Freigaben stechen Möbel: Eine Zelle eines Möbels entfällt, wenn sie eine freigegebene Zelle

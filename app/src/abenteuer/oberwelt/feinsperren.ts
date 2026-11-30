@@ -10,8 +10,8 @@
  *   gespiegelt; dazu steht die grobe `maske` am Objekt.
  * Rolle: Die Szene legt daraus Physik-Rechtecke an (moebel.ts, szene.ts), der Held stößt genau an der
  * Kante an. Wer in ganzen Kacheln rechnet (begehbar.ts, sperrkarte.ts: Ankunft, Tiere, Statisten,
- * Tippschritt, Lauftest), zählt eine Kachel als gesperrt, wenn der Held (12 × 12 Pixel) mittig auf
- * ihr (Pixel 2 bis 14) eine gesperrte Zelle überlappte: also bei irgendeiner gesperrten Zelle.
+ * Tippschritt, Lauftest), zählt eine Kachel bei irgendeiner gesperrten Zelle als gesperrt (zur
+ * sicheren Seite; der Held stößt seit dem 30.11.2026 nur mit dem Fußkörper an, heldkoerper.ts).
  * Gleiche Fälle wie die Pipeline: feinsperren.faelle.json (feinsperren.test.ts,
  * pipeline/tests/test_abenteuer_kollisionfein.py).
  * Abhängigkeiten: keine.

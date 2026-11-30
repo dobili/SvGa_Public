@@ -12,6 +12,8 @@
  * Szene dieselben Möbel baut wie die App aus der Tiled-Karte.
  */
 export { hatKollision } from "./begehbar";
+export { KOERPER_HALB, KOERPER_OBEN, KOERPER_UNTEN } from "./heldkoerper";
+export { tiefeReicht } from "./koerpertiefe";
 export { heldtiefe, stehtDahinter, tiefenmoebel, tiefenquellen } from "./heldtiefe";
 export { formAus, geformtAusObjekt, hatForm } from "./moebelform";
 export { moebellage } from "./moebellage";

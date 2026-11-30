@@ -18,6 +18,7 @@ import { fuehre, freiFuer, type Fuehrungszugang } from "./fuehrungsschicht";
 import { blickZu, endfelder, wegZu, type Blick, type Feld } from "./gefuehrterweg";
 import { LIEGT } from "./sitzrichtung";
 import { BLICK, GEFUEHRT, SITZT, wendeZu } from "./zuwendungsschicht";
+import { fusskachel } from "./heldkoerper";
 
 /** So viele Felder darf die Suche nach dem Weg besuchen (der Held steht höchstens 3 Felder weit). */
 const SUCHGRENZE = 256;
@@ -31,9 +32,12 @@ export interface Ansprechende {
   readonly weg: readonly Feld[] | null;
 }
 
-/** Kachel eines Sprites. */
+/**
+ * Kachel eines Sprites: die unter seinem Fußkörper (heldkoerper.ts). Auf der Kachelmitte dieselbe
+ * wie die seines Punkts; dicht unter einer Bank zählt beim Helden die Kachel seiner Füße.
+ */
 function kachelVon(sprite: Phaser.GameObjects.Sprite, kachel: number): Feld {
-  return { x: Math.floor(sprite.x / kachel), y: Math.floor(sprite.y / kachel) };
+  return fusskachel(sprite, kachel);
 }
 
 /** Die Figur dieses Namens, wenn sie da ist, steht oder sitzt und keinen Weg geht. */

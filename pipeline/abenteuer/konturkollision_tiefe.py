@@ -8,9 +8,9 @@ Treppe zugedeckt. Die Prüfung sucht solche Stellen über alle Szenen, ohne Bild
 
 Gerechnet wird wie die App (oberwelt/zeichentiefe.ts, heldtiefe.ts) auf Zellen von 4 Pixeln:
 
-- **Stellen des Helden:** jede Ecke eines Körpers von 3 Zellen (12 px), die vom Start aus erreichbar
-  ist (``durchlass.gesperrte_zellen``, ``engstelle.stellplaetze``); der Fußpunkt ist die Mitte des
-  Körpers wie in heldtiefe.ts.
+- **Stellen des Helden:** jede Lage des Fußkörpers (3 × 1 Zellen, 12 × 4 px, heldkoerper.ts), die vom
+  Start aus erreichbar ist (``durchlass.gesperrte_zellen``, ``engstelle.stellplaetze``); der Fußpunkt
+  ist der Punkt des Helden dazu (``engstelle.punkt_der_lage``) wie in heldtiefe.ts.
 - **Tiefe des Bildes:** die Tiefe der Karte (an der Wand 0, flach 1, Ebene des Editors), sonst wie
   ``zeichentiefe``: Bodenebene 1, Sortierlinie des Katalogs, Regel der Maske, Bildunterkante.
 - **Bildteile und Tiefe des Helden** (seit 28.11.2026 wie die App, heldtiefe.py als Kopie von
@@ -36,18 +36,23 @@ import argparse
 import json
 import re
 import sys
-from collections import deque
 from dataclasses import dataclass
 
 from pipeline.abenteuer.deckrahmen import lade as lade_rahmen
 from pipeline.abenteuer.deckrahmen import rahmen_von
-from pipeline.abenteuer.durchlass import gesperrte_zellen, startkacheln
-from pipeline.abenteuer.engstelle import HELD, NACHBARN, mittenkachel, stellplaetze
+from pipeline.abenteuer.durchlass import erreichbare_stellen, gesperrte_zellen
+from pipeline.abenteuer.engstelle import (
+    HELD,
+    KOERPER_HALB,
+    KOERPER_MITTE,
+    KOERPER_UNTEN,
+    an_sperre_darueber,
+    stellplaetze,
+)
 from pipeline.abenteuer.heldtiefe import (
     BILD_HALB,
     BILD_OBEN,
     BILD_UNTEN,
-    KOERPER_HALB,
     Tiefenmoebel,
     app_tiefe,  # noqa: F401 (für die Tests: Tiefe des Bildes wie die App)
     bildteile,
@@ -59,13 +64,12 @@ from pipeline.abenteuer.heldtiefe import (
     tiefenmoebel,
     widersprueche,
 )
-from pipeline.abenteuer.heldtiefe import steht_dahinter as held_steht_dahinter
+from pipeline.abenteuer.heldtiefe import steht_dahinter_zellen as steht_dahinter  # noqa: F401 (für die Tests)
 from pipeline.abenteuer.kartenbau import INHALTE, platziere
-from pipeline.abenteuer.kollisionfein import ZP, K, Z
+from pipeline.abenteuer.kollisionfein import K, Z
 from pipeline.abenteuer.moebelliste import lade_moebel
 
 Zelle = tuple[int, int]
-MITTE = HELD * ZP // 2
 # Arten und Namensteile, die man betritt (Bodenebene richtig, Tiefe über dem Fuß falsch).
 BETRETBAR_ARTEN = {"treppe", "steg", "bruecke", "boden", "teppich", "fussmatte", "matte", "buehne"}
 BETRETBAR_NAMEN = ("treppe", "stufen", "steg", "bruecke", "rampe", "podest")
@@ -174,41 +178,6 @@ def betretbar(name: str, angabe: dict) -> bool:
     return angabe.get("art") in BETRETBAR_ARTEN or any(t in klein for t in BETRETBAR_NAMEN)
 
 
-def steht_dahinter(zellen: set[Zelle], x: float, y: float) -> bool:
-    """Wie ``stehtDahinter`` in heldtiefe.ts für ein ganzes Bild aus seinen Sperrzellen (ohne Sperre:
-    dahinter). Beispiel: Wange in Pixelreihe 40, Fuß (16, 30) im Lauf darüber → True."""
-    if not zellen:
-        return True
-    unten: dict[int, int] = {}
-    for sx, sy in zellen:
-        unten[sx] = max(unten.get(sx, 0), (sy + 1) * ZP)
-    m = Tiefenmoebel("", 0, (0, 0, 0, 0), unten, min(sy for _, sy in zellen) * ZP)
-    return held_steht_dahinter(m, x, y)
-
-
-def erreichbare_stellen(szene: dict, moebel: dict) -> list[tuple[int, int]]:
-    """Fußpunkte (Pixel) aller vom Start erreichbaren Stellen des Helden; ohne Start alle freien."""
-    gesperrt, (kb, kh) = gesperrte_zellen(szene, moebel)
-    breite, hoehe = kb * Z, kh * Z
-    frei = stellplaetze(gesperrt, breite, hoehe, HELD)
-    start = startkacheln(szene)
-    offen = deque(
-        (x, y)
-        for y in range(hoehe)
-        for x in range(breite)
-        if frei[y * breite + x] and (not start or mittenkachel(x, y, HELD) in start)
-    )
-    gesehen = set(offen)
-    while offen:
-        cx, cy = offen.popleft()
-        for dx, dy in NACHBARN:
-            n = (cx + dx, cy + dy)
-            if 0 <= n[0] < breite and 0 <= n[1] < hoehe and frei[n[1] * breite + n[0]] and n not in gesehen:
-                gesehen.add(n)
-                offen.append(n)
-    return [(x * ZP + MITTE, y * ZP + MITTE) for x, y in gesehen]
-
-
 def _rahmen_in_welt(stueck: dict, angabe: dict, rahmen: dict) -> tuple[float, float, float, float]:
     """Deckender Rahmen des Bildes in Kartenpixeln (Maßstab und Zuschnitt grob, gedreht ganz)."""
     if stueck.get("drehung", 0) % 360 or stueck.get("zuschnitt"):
@@ -256,7 +225,22 @@ def _schnitt(a: tuple, b: tuple) -> tuple:
     return (max(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), min(a[3], b[3]))
 
 
-def darauf_falsch(stueck: dict, angabe: dict, innen: list, held: Heldtiefen, betreten: bool) -> list:
+def _darauf(r: tuple, x: float, y: float, unterkante: float) -> bool:
+    """Steht der Held mit Punkt und Fuß (Mitte des Fußkörpers, ``KOERPER_MITTE`` unter dem Punkt) auf
+    dem Teil, der Fuß über der Unterkante des deckenden Rahmens? Seit dem Fußkörper (30.11.2026) kommt
+    er von unten bis 4 px an eine Sperre heran; sein Punkt liegt dann schon im Bild eines Stegs am Ufer,
+    sein Fuß noch im Gras davor (Park Maple Falls, mf14StegMorsch)."""
+    return r[0] <= x < r[2] and r[1] <= y < r[3] and y + KOERPER_MITTE < min(r[3], unterkante)
+
+
+def darauf_falsch(
+    stueck: dict,
+    angabe: dict,
+    innen: list,
+    held: Heldtiefen,
+    betreten: bool,
+    unterkante: float = float("inf"),
+) -> list:
     """Stellen, an denen der Held auf dem Bild steht und ein Teil davon über ihm liegt: Bild, das
     man betritt (Teil unter dem Fuß tiefer als der Held), oder Fuß in einem ``boden_bereich`` (ein
     Teil, das sein Bild schneidet, tiefer als der Held; die App hebt ihn nur über Teile mit Sperre)."""
@@ -268,7 +252,7 @@ def darauf_falsch(stueck: dict, angabe: dict, innen: list, held: Heldtiefen, bet
         if any(r[0] <= x < r[2] and r[1] <= y < r[3] for r in boden):
             if any(t > h and schneiden(r, heldbild(x, y)) for r, t in teile):
                 falsch.append((x, y))
-        elif betreten and not boden and any(t > h for r, t in teile if r[0] <= x < r[2] and r[1] <= y < r[3]):
+        elif betreten and not boden and any(t > h for r, t in teile if _darauf(r, x, y, unterkante)):
             # Mit ``boden_bereiche`` (Bauteile, 10.95) steht man nur dort auf dem Bild; dahinter (etwa
             # hinter der Festbühne in Summit City, 28.11.2026) liegt man zu Recht darunter.
             falsch.append((x, y))
@@ -287,7 +271,7 @@ def dahinter_falsch(stueck: dict, angabe: dict, rahmen: tuple, stellen: list) ->
         if x1 <= x0 or y1 <= y0:
             continue
         innen = _innen(stellen, (x0, y0, x1, y1))
-        falsch += [(x, y) for x, y in innen if y1 > y + KOERPER_HALB + K // 2 and y > y0 + KOERPER_HALB]
+        falsch += [(x, y) for x, y in innen if y1 > y + KOERPER_UNTEN + K // 2 and y > y0 + KOERPER_HALB]
     return falsch
 
 
@@ -299,6 +283,7 @@ def pruefe_stueck(
     held: Heldtiefen,
     vorn: bool = False,
     geprueft: bool = False,
+    an_sperre: frozenset = frozenset(),
 ) -> tuple[str, list] | None:
     """(Art, Stellen) des Befunds für ein gesetztes Bild oder None. Mit ``vorn`` (Szene: Überführung,
     Eisenbahnbrücke über dem Pfad) liegt ein Bild, das man sonst betritt, gewollt über dem Helden."""
@@ -308,12 +293,13 @@ def pruefe_stueck(
         return None
     betreten = betretbar(stueck["name"], angabe)
     if not vorn:
-        falsch = darauf_falsch(stueck, angabe, innen, held, betreten)
+        falsch = darauf_falsch(stueck, angabe, innen, held, betreten, deck[3])
         if falsch:
             return ("darauf", falsch)
     if betreten or angabe.get("art") not in AUFRECHTE_ARTEN or geprueft:
         return None
-    falsch = dahinter_falsch(stueck, angabe, deck, innen)
+    # Wer mit dem Fuß an einer Sperre direkt darüber steht (an der Wand, unter der Bank), steht davor.
+    falsch = dahinter_falsch(stueck, angabe, deck, [p for p in innen if p not in an_sperre])
     return ("dahinter", falsch) if falsch else None
 
 
@@ -322,6 +308,7 @@ def pruefe_szene(name: str, szene: dict, moebel: dict, rahmen: dict) -> list[Zbe
     gesetzt, _ = platziere(szene, moebel)
     stellen = erreichbare_stellen(szene, moebel)
     held = Heldtiefen(gesetzt, moebel)
+    an_sperre = an_sperre_darueber(gesperrte_zellen(szene, moebel)[0], stellen)
     vorn = {e.get("id", f"{e['moebel']}@{n}") for n, e in enumerate(szene["objekte"]) if e.get("vorn")}
     befunde = []
     for stueck in gesetzt:
@@ -329,7 +316,9 @@ def pruefe_szene(name: str, szene: dict, moebel: dict, rahmen: dict) -> list[Zbe
         if "auf" in stueck or not angabe:
             continue
         geprueft = stueck["name"] in GEPRUEFT or f"{name}:{stueck['name']}" in GEPRUEFT
-        treffer = pruefe_stueck(stueck, angabe, stellen, rahmen, held, stueck["id"] in vorn, geprueft)
+        treffer = pruefe_stueck(
+            stueck, angabe, stellen, rahmen, held, stueck["id"] in vorn, geprueft, an_sperre
+        )
         if treffer:
             art, falsch = treffer
             x, y = min(falsch, key=lambda p: (p[1], p[0]))

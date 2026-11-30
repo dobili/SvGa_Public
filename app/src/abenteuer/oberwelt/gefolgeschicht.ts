@@ -20,6 +20,7 @@ import { blickZu, istSchraege, type Achtrichtung } from "./achtrichtung";
 import { sektorZu, winkelVon } from "./joystick";
 import { erzeugeLaufanimationen, fussUrsprungY, laufname, standbild } from "./figurbilder";
 import { PLATZHALTER_BILD } from "./zuwendung";
+import { fusskachel } from "./heldkoerper";
 
 /** Grundtempo in Kartenpixeln je Sekunde (wie der Held zu Fuß, szene.ts TEMPO). */
 const GRUNDTEMPO = 56;
@@ -66,7 +67,7 @@ function stelleNeben(
   const schluessel = `figur:${name}`;
   // Ohne eigenen Bogen (Paket ohne gekaufte Grafik): die Platzhalterfigur, wie bei Ambrose.
   const eigen = z.szene.textures.exists(schluessel);
-  const held = feldVon(z.held, z.kachel);
+  const held = fusskachel(z.held, z.kachel);
   const frei = (x: number, y: number) => z.frei(x, y) && !besetzt.has(`${x},${y}`);
   // Stand er bis eben an seinem Platz auf dieser Karte, geht er von dort los (nie zwei zugleich).
   const feld = start && frei(start.x, start.y) ? start : (begleiterfeld(held, blick, frei) ?? held);
@@ -162,12 +163,12 @@ export function richteGefolgeEin(
   const glieder = namen.flatMap((n) => stelleNeben(z, blick(), n, besetzt, start[n]) ?? []);
   if (!glieder.length) return;
   const spur = new Spur(
-    feldVon(z.held, z.kachel),
+    fusskachel(z.held, z.kachel),
     glieder.map((g) => feldVon(g.sprite, z.kachel)),
   );
   const laenge = FOLGEABSTAND + glieder.length;
   z.szene.events.on(Phaser.Scenes.Events.UPDATE, (_zeit: number, delta: number) => {
-    spur.merke(feldVon(z.held, z.kachel), laenge, z.frei); // schräg, wo frei (regeln/gefolge.ts)
+    spur.merke(fusskachel(z.held, z.kachel), laenge, z.frei); // schräg, wo frei (regeln/gefolge.ts)
     glieder.forEach((g, i) => zeige(g, gehe(g, spur.ziel(FOLGEABSTAND + i), z.kachel, delta)));
     const lage = glieder.map((g) => {
       const f = feldVon(g.sprite, z.kachel);

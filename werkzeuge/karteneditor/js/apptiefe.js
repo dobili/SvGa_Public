@@ -29,6 +29,9 @@ var KE_APP = (() => {
   var editortiefe_exports = {};
   __export(editortiefe_exports, {
     BODENTIEFE: () => BODENTIEFE,
+    KOERPER_HALB: () => KOERPER_HALB,
+    KOERPER_OBEN: () => KOERPER_OBEN,
+    KOERPER_UNTEN: () => KOERPER_UNTEN,
     bildteile: () => bildteile,
     bodenbereiche: () => bodenbereiche,
     formAus: () => formAus,
@@ -42,6 +45,7 @@ var KE_APP = (() => {
     objekttiefeAus: () => objekttiefeAus,
     sortierlinie: () => sortierlinie,
     stehtDahinter: () => stehtDahinter,
+    tiefeReicht: () => tiefeReicht,
     tiefenmoebel: () => tiefenmoebel,
     tiefenquellen: () => tiefenquellen,
     zeichentiefe: () => zeichentiefe
@@ -348,6 +352,51 @@ var KE_APP = (() => {
     sperreRechteck(ziel, { x: ort.x, y: ort.y + oben, b: angabe.breite, h: hoehe }, raster);
   }
 
+  // src/abenteuer/oberwelt/heldkoerper.ts
+  var KOERPER_BREITE = 12;
+  var KOERPER_HALB = KOERPER_BREITE / 2;
+  var KOERPER_HOEHE = 4;
+  var KOERPER_UNTEN = 8;
+  var KOERPER_OBEN = KOERPER_UNTEN - KOERPER_HOEHE;
+  var KOERPER_MITTE = KOERPER_OBEN + KOERPER_HOEHE / 2;
+  var ZELLE_PX = 4;
+  var KOERPER_ZELLEN = {
+    breite: KOERPER_BREITE / ZELLE_PX,
+    hoehe: KOERPER_HOEHE / ZELLE_PX
+  };
+
+  // src/abenteuer/oberwelt/koerpertiefe.ts
+  var KOERPERTIEFE = 12;
+  var ZELLE = 4;
+  function tiefeReicht(frei, x, y) {
+    const links = Math.floor((x - KOERPER_HALB) / ZELLE);
+    const rechts = Math.ceil((x + KOERPER_HALB) / ZELLE) - 1;
+    const zu = (zy) => {
+      for (let zx = links; zx <= rechts; zx++) if (!frei(zx, zy)) return true;
+      return false;
+    };
+    const oben = y + KOERPER_OBEN;
+    const unten = y + KOERPER_UNTEN;
+    const ersteReihe = Math.floor(oben / ZELLE);
+    const letzteReihe = Math.ceil(unten / ZELLE) - 1;
+    for (let r = ersteReihe; r <= letzteReihe; r++) if (zu(r)) return true;
+    let decke = -Infinity;
+    for (let r = ersteReihe - 1; (r + 1) * ZELLE > unten - KOERPERTIEFE; r--) {
+      if (zu(r)) {
+        decke = (r + 1) * ZELLE;
+        break;
+      }
+    }
+    let boden = Infinity;
+    for (let r = letzteReihe + 1; r * ZELLE < oben + KOERPERTIEFE; r++) {
+      if (zu(r)) {
+        boden = r * ZELLE;
+        break;
+      }
+    }
+    return boden - decke >= KOERPERTIEFE;
+  }
+
   // src/abenteuer/oberwelt/teilbereiche.ts
   function abziehen(r, weg) {
     const [x0, y0, x1, y1] = r;
@@ -408,7 +457,6 @@ var KE_APP = (() => {
   }
 
   // src/abenteuer/oberwelt/heldtiefe.ts
-  var KOERPER_HALB = 6;
   var KNAPP = 0.01;
   var OHNE_SEITENREGEL = /* @__PURE__ */ new Set(["baum"]);
   function tiefenquellen(m, kachel) {
@@ -452,7 +500,7 @@ var KE_APP = (() => {
   }
   function stehtDahinter(m, x, y, kachel) {
     const zelle = kachel / ZELLEN;
-    const unten = y + KOERPER_HALB;
+    const unten = y + KOERPER_UNTEN;
     if (unten <= m.oberkante) return true;
     for (let s = Math.floor((x - KOERPER_HALB) / zelle); s * zelle < x + KOERPER_HALB; s++) {
       if ((m.unterkante.get(s) ?? -Infinity) > unten) return true;
@@ -465,19 +513,22 @@ var KE_APP = (() => {
     );
   }
   function heldtiefe(x, y, bild, moebel, kachel) {
-    let ueber = -Infinity;
-    let unter = Infinity;
+    const sichtbar = { ...bild, hoehe: Math.min(bild.hoehe, y + KOERPER_UNTEN - bild.y) };
+    const vorn = [];
+    const hinten = [];
     for (const m of moebel) {
-      if (aufDemBoden(m, x, y)) {
-        ueber = Math.max(ueber, m.tiefe);
-        continue;
-      }
-      if (m.tiefe < y || !schneiden(bild, m.bild)) continue;
-      if (stehtDahinter(m, x, y, kachel)) unter = Math.min(unter, m.tiefe);
-      else ueber = Math.max(ueber, m.tiefe);
+      if (aufDemBoden(m, x, y)) vorn.push(m);
+      else if (m.tiefe < y || !schneiden(sichtbar, m.bild)) continue;
+      else (stehtDahinter(m, x, y, kachel) ? hinten : vorn).push(m);
     }
+    const ueber = Math.max(...vorn.map((m) => m.tiefe));
+    const unter = Math.min(...hinten.map((m) => m.tiefe));
     if (ueber === -Infinity) return { tiefe: y, widerspruch: false };
-    if (ueber === unter) return { tiefe: unter - KNAPP, widerspruch: false };
+    if (ueber === unter) {
+      const teile = new Set(hinten.filter((m) => m.tiefe === unter).map((m) => m.name));
+      const einBild = vorn.some((m) => m.tiefe === ueber && teile.has(m.name));
+      return { tiefe: einBild ? unter - KNAPP : ueber + KNAPP, widerspruch: false };
+    }
     if (ueber > unter) return { tiefe: y, widerspruch: true };
     return { tiefe: Math.min(ueber + KNAPP, (ueber + unter) / 2), widerspruch: false };
   }

@@ -13,6 +13,7 @@
 import type { Richtung } from "./szene";
 import type { Belebung, Feld, Tierverhalten } from "./belebung";
 import { versperrt, VERSCHEUCH_TEMPO } from "./tierweg";
+import { KOERPER_BREITE, KOERPER_OBEN, KOERPER_UNTEN } from "./heldkoerper";
 
 /** Zustand eines bewegten Statisten oder Tiers; Kachelkoordinaten, die Mitte ist ganzzahlig. */
 export interface Bewegung {
@@ -327,8 +328,13 @@ export function haeltAuf(v: Belebung): boolean {
   return v.verhalten !== "schwimmen";
 }
 
-/** Kante des Heldenkörpers in Kacheln: 12 von 16 Pixeln (szene.ts, figurbilder.ts). */
-export const HELDKOERPER = 0.75;
+/** Kartenpixel je Kachel (szene.ts, KACHEL); die Rechnung hier läuft in Kacheln. */
+const KACHELPIXEL = 16;
+/** Breite des Heldenkörpers in Kacheln: 12 von 16 Pixeln (heldkoerper.ts). */
+export const HELDKOERPER = KOERPER_BREITE / KACHELPIXEL;
+/** Ober- und Unterkante des Fußkörpers unter dem Punkt des Helden, in Kacheln (heldkoerper.ts). */
+const FUSS_OBEN = KOERPER_OBEN / KACHELPIXEL;
+const FUSS_UNTEN = KOERPER_UNTEN / KACHELPIXEL;
 /** So viel Überlappung in Kacheln (ein halbes Pixel) gilt noch als bloßes Anstoßen. */
 const ANSTOSS = 1 / 32;
 
@@ -346,8 +352,9 @@ const EINE_KACHEL: Sperrflaeche = { x: -0.5, y: -0.5, breite: 1, hoehe: 1 };
 /**
  * Ist die Sperre auf Kachel (x, y) gerade an? Nur, wenn der Held nicht in ihr steckt: Eine Sperre,
  * die auf dem Helden einschaltet, schöbe ihn weg oder hielte ihn fest. Held in Kacheln (Mitte
- * ganzzahlig). „In ihr stecken“ heißt: Der Körper des Helden (HELDKOERPER) und die Fläche
- * überlappen um mehr als ANSTOSS; bloßes Anstoßen zählt nicht.
+ * ganzzahlig). „In ihr stecken“ heißt: Der Körper des Helden (HELDKOERPER breit, seit 30.11.2026
+ * ein Fußstreifen unten auf der Kachel, heldkoerper.ts) und die Fläche überlappen um mehr als
+ * ANSTOSS; bloßes Anstoßen zählt nicht.
  * Warum so genau: Bis zum 18.11.2026 galt „beide Abstände unter einer Kachel“. Der Körper des
  * Helden ist aber schmaler als eine Kachel; die Sperre ging zwei Pixel vor dem Anstoßen aus, und
  * der Held lief geradeaus durch jeden Statisten (Befund im Browser: durch den Rentner am
@@ -365,6 +372,7 @@ export function sperreAn(
   const links = x + flaeche.x;
   const oben = y + flaeche.y;
   const quer = Math.min(held.x + halb, links + flaeche.breite) - Math.max(held.x - halb, links);
-  const laengs = Math.min(held.y + halb, oben + flaeche.hoehe) - Math.max(held.y - halb, oben);
+  const unten = oben + flaeche.hoehe;
+  const laengs = Math.min(held.y + FUSS_UNTEN, unten) - Math.max(held.y + FUSS_OBEN, oben);
   return !(quer > ANSTOSS && laengs > ANSTOSS);
 }

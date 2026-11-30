@@ -104,7 +104,8 @@ describe("Laufhilfe an schmalen Lücken (laufhilfe.ts)", () => {
     (...spalten: number[]) =>
     (zx: number, zy: number) =>
       !(zy === 15 && spalten.includes(zx));
-  const unten = { x: 104, y: 72 }; // Mitte von Kachel (6, 4), der Held geht nach oben
+  // Mitte des Fußkörpers (12 × 4, heldkoerper.ts) dicht unter dem Viertel, der Held geht nach oben.
+  const unten = { x: 104, y: 66 };
 
   it("bleibt in der Kachelmitte, wenn vor ihm frei ist", () => {
     expect(querziel(unten, "oben", KACHEL, () => true)).toBe(104);

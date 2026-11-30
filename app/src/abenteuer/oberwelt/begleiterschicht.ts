@@ -25,6 +25,7 @@ import { fussUrsprungY, standbild } from "./figurbilder";
 import type { Fuehrungszugang } from "./fuehrungsschicht";
 import { lasseGeistErscheinen } from "./geistfigur";
 import { PLATZHALTER_BILD } from "./zuwendung";
+import { fusskachel } from "./heldkoerper";
 
 /** Texturschlüssel des Platzhalterbogens (szene.ts lädt ihn als „figur“), Ursprung in der Mitte. */
 const PLATZHALTER = "figur";
@@ -75,7 +76,7 @@ function entferne(szene: Phaser.Scene): void {
  * Gespräch bleibt). Ohne eigenen Bogen zeigt er die Platzhalterfigur.
  */
 export function zeigeBegleiter(z: Fuehrungszugang, name: string, blick: Blick): boolean {
-  const held = feldVon(z.held, z.kachel);
+  const held = fusskachel(z.held, z.kachel);
   const alt = begleiter.get(z.szene);
   if (alt?.sprite.active && nebenDemHelden(alt.feld, held)) return true;
   entferne(z.szene);

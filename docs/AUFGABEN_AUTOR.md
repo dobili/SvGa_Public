@@ -189,6 +189,13 @@ Fehler melden.
 
 ### Spiel: überall, nebenbei beim Durchspielen
 
+- [ ] N2865. **Parkbank und alle Sperren von unten (30.11.2026, dein Befund):** Der Held stößt
+      jetzt nur noch mit den Füßen an, nicht mehr mit der Brust. An der Bank in Maple Falls stehen
+      seine Füße 4 px unter den Bankfüßen (vorher 14), der Oberkörper ragt über die Bank und wird
+      davor gezeichnet. Gleich an Hauswänden, Zäunen, Theken. Gassen und Durchgänge bleiben so
+      breit wie vorher; durch schmale Ritzen kommt er weiterhin nicht. Bitte im Park von unten an
+      die Bank laufen, dazu an einer Hauswand und einem Zaun. Schon umgesetzt, Widerspruch genügt.
+      **Antwort:** „N2865 ok“ oder was stört.
 - [ ] N2864. **Knöpfe oben links, schönerer Sonnenstand (30.11.2026, dein Wunsch):** Menü ☰,
       Tagebuch 📖 und der Sonnenstand stehen jetzt in einer Reihe oben links, hoch und quer;
       die Münzen allein oben rechts. Joystick und Aktionsknopf sitzen dadurch etwas tiefer (falls

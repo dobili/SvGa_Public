@@ -39,6 +39,7 @@ import {
   type Stellauftrag,
   type Wegauftrag,
 } from "./gefuehrterweg";
+import { fusskachel } from "./heldkoerper";
 
 /** So nah (Pixel) an der Mitte einer Kachel gilt sie als erreicht. */
 const NAH = 1.5;
@@ -118,9 +119,12 @@ export class Heldfuehrung {
   }
 }
 
-/** Kachel eines Sprites (Mitte der Fußkachel). */
+/**
+ * Kachel eines Sprites: die unter seinem Fußkörper (heldkoerper.ts). Auf der Kachelmitte dieselbe
+ * wie die seines Punkts; dicht unter einer Bank zählt beim Helden die Kachel seiner Füße.
+ */
 function kachelVon(sprite: Phaser.GameObjects.Sprite, kachel: number): Feld {
-  return { x: Math.floor(sprite.x / kachel), y: Math.floor(sprite.y / kachel) };
+  return fusskachel(sprite, kachel);
 }
 
 /** Eine Figur der Karte (Sprite mit Namen) oder, mit dem Namen „held“, der Held. */

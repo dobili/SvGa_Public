@@ -2,14 +2,14 @@
  * Kollision fein in den Lauftests: Auf welchen Kacheln kann die Mitte des Helden stehen?
  *
  * Rolle im Gesamtbild: Reine Logik für uebergangslauf.test.ts und reiseankunft.test.ts. Die Rechner
- * in ganzen Kacheln (begehbar.ts) zählen eine Kachel mit einer gesperrten Zelle als gesperrt (der
- * Held, 12 × 12 Pixel, stünde mittig darauf an). Im Spiel stößt der Held aber genau an den
+ * in ganzen Kacheln (begehbar.ts) zählen eine Kachel mit einer gesperrten Zelle als gesperrt. Der
+ * Held stößt nur mit seinem Fußkörper an (12 × 4 Pixel, heldkoerper.ts). Im Spiel stößt der Held aber genau an den
  * Physik-Rechtecken der Zellen an (moebel.ts, szene.ts) und löst einen Übergang aus, sobald seine
  * Mitte auf dem Auslöser steht. Der Autor baut Treppenlöcher mit fein gesetzten Geländerkanten
  * (Karteneditor 1.6, 16.11.2026): Die Auslöser liegen zwischen den Kanten auf Kacheln, die in
  * ganzen Kacheln gesperrt sind. Dieselbe Rechnung macht die Pipeline
  * (pipeline/abenteuer/durchgang.py, betretbare_kacheln; engstelle.py, stellplaetze).
- * Abhängigkeiten: begehbar.ts, feinsperren.ts, moebelform.ts.
+ * Abhängigkeiten: begehbar.ts, feinsperren.ts, heldkoerper.ts, koerpertiefe.ts, moebelform.ts.
  * Beispiel: Wohnzimmer, Treppe zwischen zwei Holmen, je ein Viertel breit: Die Kacheln (1, 4) und
  * (2, 4) sind in ganzen Kacheln gesperrt, die Mitte des Helden passt aber zwischen die Holme.
  */
@@ -23,10 +23,12 @@ import {
   type Tiledkarte,
 } from "./begehbar";
 import { ZELLEN, feinsperrenAus } from "./feinsperren";
+import { KOERPER_ZELLEN, kachelDerLage } from "./heldkoerper";
+import { tiefeReichtLage } from "./koerpertiefe";
 import { geformtAusObjekt } from "./moebelform";
 
-/** Der Held in Zellen (12 Pixel bei Zellen von 4 Pixeln). */
-const KOERPER = 3;
+/** Der Fußkörper des Helden in Zellen (12 × 4 Pixel, heldkoerper.ts). */
+const { breite: KB, hoehe: KH } = KOERPER_ZELLEN;
 
 /** Trägt die 16 Zellen einer Kachel ein oder aus. */
 function kachelzellen(x: number, y: number): string[] {
@@ -78,8 +80,9 @@ export function sperrzellen(
 }
 
 /**
- * Die Kacheln („x,y“), auf denen die Mitte des Helden stehen kann: Ein Körper von 3 × 3 Zellen
- * passt frei hinein, und seine Mitte liegt auf der Kachel.
+ * Die Kacheln („x,y“), auf denen der Held stehen kann: Sein Fußkörper von 3 × 1 Zellen passt frei
+ * hinein, mit Körpertiefe (koerpertiefe.ts), und dessen Mitte liegt auf der Kachel
+ * (heldkoerper.ts, kachelDerLage).
  */
 export function mittenkacheln(
   karte: Tiledkarte,
@@ -89,18 +92,18 @@ export function mittenkacheln(
   const zu = sperrzellen(karte, moebel, kachel);
   const breite = karte.width * ZELLEN;
   const hoehe = karte.height * ZELLEN;
-  const mitte = (KOERPER * (kachel / ZELLEN)) / 2;
+  const zelleFrei = (x: number, y: number) =>
+    x >= 0 && y >= 0 && x < breite && y < hoehe && !zu.has(`${x},${y}`);
   const ergebnis = new Set<string>();
-  for (let y = 0; y + KOERPER <= hoehe; y++) {
-    for (let x = 0; x + KOERPER <= breite; x++) {
+  for (let y = 0; y + KH <= hoehe; y++) {
+    for (let x = 0; x + KB <= breite; x++) {
       let frei = true;
-      for (let i = 0; i < KOERPER * KOERPER && frei; i++) {
-        frei = !zu.has(`${x + (i % KOERPER)},${y + Math.floor(i / KOERPER)}`);
+      for (let i = 0; i < KB * KH && frei; i++) {
+        frei = !zu.has(`${x + (i % KB)},${y + Math.floor(i / KB)}`);
       }
-      if (!frei) continue;
-      const px = (x * kachel) / ZELLEN + mitte;
-      const py = (y * kachel) / ZELLEN + mitte;
-      ergebnis.add(`${Math.floor(px / kachel)},${Math.floor(py / kachel)}`);
+      if (!frei || !tiefeReichtLage(zelleFrei, x, y)) continue;
+      const k = kachelDerLage(x, y, ZELLEN);
+      ergebnis.add(`${k.x},${k.y}`);
     }
   }
   return ergebnis;

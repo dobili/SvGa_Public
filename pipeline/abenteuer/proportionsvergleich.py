@@ -194,7 +194,7 @@ def durchlass_befunde(koerper_zellen: int) -> list[str]:
         if lade_szene(p.stem).get("art") == "innen"
     ]
     alt = durchlass.HELD
-    durchlass.HELD = koerper_zellen
+    durchlass.HELD = (koerper_zellen, alt[1])  # breiter, Höhe des Fußkörpers bleibt
     try:
         return durchlass.pruefe(innen)[0]
     finally:

@@ -8,7 +8,9 @@
  * Tiefe, welche Bilder ihn verdecken und welche unter ihm liegen, und ob er hier stehen kann.
  * Maße wie in der App (figurbilder.ts, stelleAufKachel): Rahmen 32 × 32, Maßstab 2/3 mal
  * Höhenfaktor (figurhoehen.json), innen mal 4/3; der Ursprung liegt so, dass die Füße (Zeile 30)
- * eine halbe Kachel unter dem Fußpunkt stehen; der Körper ist 12 × 12 um den Fußpunkt.
+ * eine halbe Kachel unter dem Fußpunkt stehen; der Körper ist seit dem 30.11.2026 ein Fußstreifen
+ * von 12 × 4 Pixeln unten an den Füßen (heldkoerper.ts), mit Körpertiefe (koerpertiefe.ts: über oder
+ * unter dem Streifen 12 Pixel freier Boden, keine Ritzen zwischen zwei Bildern).
  * Begehbar: kein gesperrtes Feld unter dem Körper, gerechnet in Zellen von 4 Pixeln (geometrie.js,
  * fein.js, wie der Dauertest heldtiefe.karten.test.ts der App), dazu Figuren, die immer dastehen.
  */
@@ -21,7 +23,12 @@
   const FUSSZEILE = 30; // RAHMEN − GROSS_FUSSRAND (figurbilder.ts)
   const MASSSTAB = 2 / 3; // GROSS_MASSSTAB (weltmassstab.ts)
   const INNEN = 4 / 3; // INNEN_FIGURFAKTOR (weltmassstab.ts)
-  const KOERPER_HALB = 6; // heldtiefe.ts
+  // Fußkörper (heldkoerper.ts): halbe Breite, Ober- und Unterkante unter dem Fußpunkt.
+  const koerper = () => ({
+    halb: window.KE_APP?.KOERPER_HALB ?? 6,
+    oben: window.KE_APP?.KOERPER_OBEN ?? 4,
+    unten: window.KE_APP?.KOERPER_UNTEN ?? 8,
+  });
   const RICHTUNGEN = ["unten", "links", "rechts", "oben"];
   const el = (...a) => KE.el(...a);
   const bilder = {};
@@ -57,23 +64,23 @@
     return { m, bild: { x: p.x - seite / 2, y: oben, breite: seite, hoehe: seite } };
   };
 
-  /** Ob der Körper (12 × 12 um den Fußpunkt) frei ist; sonst der Grund. */
+  /** Ob der Fußkörper (12 × 4 an den Füßen) frei ist und die Körpertiefe reicht; sonst der Grund. */
   function begehbarkeit(szene, stuecke, p) {
     const [b, h] = KE.kartengroesse(szene);
-    if (
-      p.x - KOERPER_HALB < 0 ||
-      p.y - KOERPER_HALB < 0 ||
-      p.x + KOERPER_HALB > b ||
-      p.y + KOERPER_HALB > h
-    )
+    const k = koerper();
+    if (p.x - k.halb < 0 || p.y + k.oben < 0 || p.x + k.halb > b || p.y + k.unten > h)
       return "am Kartenrand";
     const zellen = KE.grundzellen(szene, stuecke);
     const fest = KE.figurensperren(szene).fest;
-    for (let x = Math.floor((p.x - KOERPER_HALB) / ZP); x * ZP < p.x + KOERPER_HALB; x++)
-      for (let y = Math.floor((p.y - KOERPER_HALB) / ZP); y * ZP < p.y + KOERPER_HALB; y++) {
+    for (let x = Math.floor((p.x - k.halb) / ZP); x * ZP < p.x + k.halb; x++)
+      for (let y = Math.floor((p.y + k.oben) / ZP); y * ZP < p.y + k.unten; y++) {
         if (zellen.has(x + "," + y)) return `gesperrt (Zelle bei ${x * ZP}, ${y * ZP})`;
         if (fest.has(Math.floor(x / 4) + "," + Math.floor(y / 4))) return "eine Figur steht hier";
       }
+    const frei = (zx, zy) =>
+      zx >= 0 && zy >= 0 && zx * ZP < b && zy * ZP < h && !zellen.has(zx + "," + zy);
+    if (window.KE_APP?.tiefeReicht && !window.KE_APP.tiefeReicht(frei, p.x, p.y))
+      return "zu eng: über oder unter den Füßen keine 12 Pixel Boden (Ritze)";
     return null;
   }
 
@@ -177,7 +184,8 @@
     if (!a) return;
     ctx.strokeStyle = a.frei ? "#ff4d4d" : "#4dff88";
     ctx.lineWidth = 1 / zoom;
-    ctx.strokeRect(p.x - KOERPER_HALB, p.y - KOERPER_HALB, 2 * KOERPER_HALB, 2 * KOERPER_HALB);
+    const k = koerper();
+    ctx.strokeRect(p.x - k.halb, p.y + k.oben, 2 * k.halb, k.unten - k.oben);
     ctx.beginPath();
     ctx.moveTo(p.x - 3, p.y);
     ctx.lineTo(p.x + 3, p.y);

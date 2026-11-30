@@ -18,6 +18,7 @@ import {
   istGrossbogen,
   rahmenhoeheDerAdresse,
 } from "./figurbogen";
+import { KOERPER_BREITE, KOERPER_HOEHE } from "./heldkoerper";
 import type { Umriss } from "./sitzplatz";
 import type { Richtung } from "./szene";
 import { figurzeichenmassstab } from "./weltmassstab";
@@ -214,19 +215,23 @@ export function fussUrsprungY(sprite: Phaser.GameObjects.Sprite, kachel: number)
 
 /**
  * Stellt einen Figuren-Sprite auf die Kachel: Die Füße stehen auf der Kachel, der Kopf ragt in die
- * Kachel darüber. Der Körper für Kollisionen ist nur die Kachel der Füße. Gilt für LimeZu
- * (16 × 32, Füße am unteren Rand) und PixelLab (32 × 32, Füße zwei Pixel über dem Rand).
+ * Kachel darüber. Der Körper für Kollisionen ist ein flacher Streifen an den Füßen (heldkoerper.ts,
+ * 12 × 4 Pixel, seit 30.11.2026; vorher 12 × 12 bis 2 Pixel über den Füßen, dann stieß die Brust
+ * von unten an Bänke). Gilt für LimeZu (16 × 32, Füße am unteren Rand) und PixelLab (32 × 32, Füße
+ * zwei Pixel über dem Rand).
  */
 export function stelleAufKachel(sprite: Phaser.Physics.Arcade.Sprite, kachel: number): void {
   sprite.setOrigin(0.5, fussUrsprungY(sprite, kachel));
   // Körpermaße im Rahmen des Bildes: Phaser multipliziert sie mit dem Maßstab der Figur, damit der
-  // Körper in der Welt wieder genau die Fußkachel ist (2 Pixel Rand beim Helden).
+  // Körper in der Welt wieder genau der Fußstreifen ist (Unterkante auf der Fußlinie).
   const koerper = sprite.body;
   if (koerper instanceof Phaser.Physics.Arcade.Body) {
     const m = figurmassstab(sprite);
-    const seite = (kachel - 4) / m;
-    const links = sprite.frame.width / 2 - seite / 2;
-    koerper.setSize(seite, seite).setOffset(links, fusszeile(sprite) + (2 - kachel) / m);
+    const breite = KOERPER_BREITE / m;
+    const links = sprite.frame.width / 2 - breite / 2;
+    koerper
+      .setSize(breite, KOERPER_HOEHE / m)
+      .setOffset(links, fusszeile(sprite) - KOERPER_HOEHE / m);
   } else {
     legeFestkoerperAufKachel(sprite, kachel);
   }

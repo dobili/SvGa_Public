@@ -19,14 +19,14 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 
 from pipeline.abenteuer.bauteilgeometrie import abziehen
+from pipeline.abenteuer.engstelle import HELD, KOERPER_HALB, KOERPER_OBEN, KOERPER_UNTEN, punkt_der_lage
 from pipeline.abenteuer.kollisionfein import ZP, K, stueckzellen
 from pipeline.abenteuer.objektform import hat_form
 from pipeline.abenteuer.objekttiefe import katalogsicht
 
+# Fußkörper des Helden (heldkoerper.ts, engstelle.py): HELD, KOERPER_HALB, KOERPER_OBEN, KOERPER_UNTEN.
 Zelle = tuple[int, int]
 Rechteck = tuple[float, float, float, float]  # x0, y0, x1, y1 (Ende ausschließlich)
-# Halbe Breite des Heldenkörpers (heldtiefe.ts KOERPER_HALB).
-KOERPER_HALB = 6
 # So knapp rückt der Held über eine Möbeltiefe (heldtiefe.ts KNAPP).
 KNAPP = 0.01
 # Tiefe der Bodenebene (zeichentiefe.ts BODENTIEFE).
@@ -35,8 +35,6 @@ BODENTIEFE = 1
 OHNE_SEITENREGEL = {"baum"}
 # Bild des Helden um den Fußpunkt (heldtiefe.karten.test.ts: großzügig, PixelLab 2/3).
 BILD_HALB, BILD_OBEN, BILD_UNTEN = 10, 28, 10
-# Körper des Helden in Zellen (12 Pixel, engstelle.HELD).
-HELD_ZELLEN = 3
 
 
 @dataclass(frozen=True)
@@ -171,8 +169,8 @@ def tiefenmoebel(stueck: dict, katalog: dict, zellen: set[Zelle] | None = None) 
 
 def steht_dahinter(m: Tiefenmoebel, x: float, y: float) -> bool:
     """Wie ``stehtDahinter`` in heldtiefe.ts: Körper ganz nördlich der Sperre des Möbels oder eine
-    Sperrzelle reicht in seinen Spalten tiefer als die Unterkante seines Körpers."""
-    fuss = y + KOERPER_HALB
+    Sperrzelle reicht in seinen Spalten tiefer als die Unterkante seines Fußkörpers."""
+    fuss = y + KOERPER_UNTEN
     if fuss <= m.oberkante:
         return True
     spalte = int((x - KOERPER_HALB) // ZP)
@@ -181,6 +179,18 @@ def steht_dahinter(m: Tiefenmoebel, x: float, y: float) -> bool:
             return True
         spalte += 1
     return False
+
+
+def steht_dahinter_zellen(zellen: set[Zelle], x: float, y: float) -> bool:
+    """Wie ``stehtDahinter`` in heldtiefe.ts für ein ganzes Bild aus seinen Sperrzellen (ohne Sperre:
+    dahinter). Beispiel: Wange in Pixelreihe 40, Fuß (16, 30) im Lauf darüber → True."""
+    if not zellen:
+        return True
+    unten: dict[int, int] = {}
+    for sx, sy in zellen:
+        unten[sx] = max(unten.get(sx, 0), (sy + 1) * ZP)
+    m = Tiefenmoebel("", 0, (0, 0, 0, 0), unten, min(sy for _, sy in zellen) * ZP)
+    return steht_dahinter(m, x, y)
 
 
 def heldbild(x: float, y: float) -> Rechteck:
@@ -203,21 +213,23 @@ def heldtiefe(x: float, y: float, bild: Rechteck, moebel: Iterable[Tiefenmoebel]
     über das Möbel; sonst nur Möbel über dem Fuß, die sein Bild schneiden: dahinter → darunter,
     davor oder daneben → knapp darüber; gleiche Tiefe hinter und neben → knapp darunter (Probe der
     Bauteil-Ableitung, 28.11.2026); widersprechen sich beide, bleibt der Fußpunkt."""
-    ueber, unter = float("-inf"), float("inf")
+    # Unter der Fußlinie ist das Bild leer (Fußrand des Bogens): Was erst dort beginnt, deckt nichts.
+    sichtbar = (bild[0], bild[1], bild[2], min(bild[3], y + KOERPER_UNTEN))
+    vorn: list[Tiefenmoebel] = []
+    hinten: list[Tiefenmoebel] = []
     for m in moebel:
         if im_boden(m, x, y):
-            ueber = max(ueber, m.tiefe)
-            continue
-        if m.tiefe < y or not schneiden(bild, m.bild):
-            continue
-        if steht_dahinter(m, x, y):
-            unter = min(unter, m.tiefe)
-        else:
-            ueber = max(ueber, m.tiefe)
+            vorn.append(m)
+        elif m.tiefe >= y and schneiden(sichtbar, m.bild):
+            (hinten if steht_dahinter(m, x, y) else vorn).append(m)
+    ueber = max((m.tiefe for m in vorn), default=float("-inf"))
+    unter = min((m.tiefe for m in hinten), default=float("inf"))
     if ueber == float("-inf"):
         return y, False
-    if ueber == unter:  # gleiche Tiefe vor und hinter (Teile eines Bildes): knapp darunter, wie heldtiefe.ts
-        return unter - KNAPP, False
+    if ueber == unter:  # gleiche Tiefe vor und hinter: Teile eines Bildes darunter, zwei Bilder darüber
+        teile = {m.name for m in hinten if m.tiefe == unter}
+        ein_bild = any(m.tiefe == ueber and m.name in teile for m in vorn)
+        return (unter - KNAPP if ein_bild else ueber + KNAPP), False
     if ueber > unter:
         return y, True
     return min(ueber + KNAPP, (ueber + unter) / 2), False
@@ -225,22 +237,22 @@ def heldtiefe(x: float, y: float, bild: Rechteck, moebel: Iterable[Tiefenmoebel]
 
 def widersprueche(moebel: list[Tiefenmoebel], frei: list[bool], breite: int, hoehe: int) -> set[str]:
     """Stellen, an denen die Regel keine Tiefe findet, wie der Dauertest heldtiefe.karten.test.ts
-    (gleiche Aufzählung: jedes freie Feld des Körpers um jedes Bildteil, Fuß in der Körpermitte).
+    (gleiche Aufzählung: jede freie Lage des Fußkörpers um jedes Bildteil, Punkt nach
+    ``engstelle.punkt_der_lage``).
 
     Warum: Die App zählt diese Widersprüche je Karte gegen heldtiefe.obergrenzen.json (darf nur
     sinken). Mit dieser Kopie sieht die Pipeline vor dem Schreiben der Bauteil-Ableitung, ob eine
     Karte über ihre Obergrenze steigt. Eingaben: alle Bildteile der Szene, ``frei`` je Zelle
     (engstelle.stellplaetze), Breite und Höhe in Zellen. Ausgabe: „Name bei (x, y)“ wie die App.
     """
-    koerper, mitte = HELD_ZELLEN, HELD_ZELLEN * ZP // 2
     funde: set[str] = set()
     for m in moebel:
-        sy = int(m.bild[1] // ZP) - koerper
-        while sy * ZP < m.bild[3] + BILD_OBEN:
-            sx = int(m.bild[0] // ZP) - koerper
+        sy = int((m.bild[1] - BILD_UNTEN) // ZP)
+        while sy * ZP < m.bild[3] + BILD_OBEN + KOERPER_OBEN:
+            sx = int(m.bild[0] // ZP) - HELD[0]
             while sx * ZP < m.bild[2]:
                 if 0 <= sx < breite and 0 <= sy < hoehe and frei[sy * breite + sx]:
-                    x, y = sx * ZP + mitte, sy * ZP + mitte
+                    x, y = punkt_der_lage(sx, sy)
                     if heldtiefe(x, y, heldbild(x, y), moebel)[1]:
                         funde.add(f"{m.name} bei ({x}, {y})")
                 sx += 1

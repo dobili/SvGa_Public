@@ -164,7 +164,7 @@ def fehlende_felder(szene: dict, name: str, moebel: dict) -> tuple[set[Feld], se
 
 
 def betretbare_kacheln(zeilen: list[str], gesetzt: list[dict], szene: dict) -> set[Feld]:
-    """Kacheln, auf denen die Mitte des Helden (12 × 12 px) stehen kann, obwohl die Kachel nach der
+    """Kacheln, auf denen der Fußkörper des Helden (12 × 4 px) stehen kann, obwohl die Kachel nach der
     Ganzkachel-Regel als gesperrt gilt (Kollision fein, 4-px-Zellen). Warum: Der Autor baut
     Treppenlöcher mit fein gesetzten Geländerkanten (Karteneditor, 16.11.2026); der Held passt
     hinein, und ein Übergang löst aus, sobald seine Mitte auf dem Auslöser steht.

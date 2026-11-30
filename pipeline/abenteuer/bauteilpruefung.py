@@ -110,7 +110,7 @@ def unsichtbare_waende(erg: Ableitung, alpha: bytes, breite: int, hoehe: int) ->
 
 
 def podeste_ohne_zugang(teile: list[dict], erg: Ableitung, breite: int, hoehe: int) -> list[list[int]]:
-    """Veranden und Absätze, auf die der Held von außen nicht kommt (Körper von HELD Zellen, wie
+    """Veranden und Absätze, auf die der Held von außen nicht kommt (Fußkörper von HELD Zellen, wie
     engstelle.stellplaetze; Fuß in der Mitte des Körpers, Weg von außerhalb des Bildes).
 
     Warum (Probe 28.11.2026, Villa pd7Villa2): Der Eingang der Veranda (x 16 bis 60) fehlte in der
@@ -122,25 +122,29 @@ def podeste_ohne_zugang(teile: list[dict], erg: Ableitung, breite: int, hoehe: i
     from collections import deque
 
     from pipeline.abenteuer.bauteilgeometrie import zellen
-    from pipeline.abenteuer.engstelle import HELD
+    from pipeline.abenteuer.engstelle import HELD, KOERPERTIEFE, Laufgitter
 
-    rand = HELD + 1
+    kb, kh = HELD
+    rand = max(kb, KOERPERTIEFE) + 1
     spalten, reihen = -(-breite // ZP), -(-hoehe // ZP)
-    frei = {
+    # Mit Körpertiefe wie die App (koerpertiefe.ts): Raster mit Rand, Ursprung um ``rand`` verschoben.
+    gitter = Laufgitter(
+        {(x + rand, y + rand) for x, y in erg.sperre}, spalten + 2 * rand, reihen + 2 * rand, HELD
+    )
+    innen = range(rand, spalten - kb + rand + 1), range(rand, reihen - kh + rand + 1)
+    offen = deque(
         (x, y)
-        for x in range(-rand, spalten + rand)
-        for y in range(-rand, reihen + rand)
-        if not any((x + i, y + j) in erg.sperre for i in range(HELD) for j in range(HELD))
-    }
-    offen = deque(p for p in frei if not (0 <= p[0] <= spalten - HELD and 0 <= p[1] <= reihen - HELD))
+        for y in range(gitter.hoehe)
+        for x in range(gitter.breite)
+        if gitter.steht(x, y) and not (x in innen[0] and y in innen[1])
+    )
     gesehen = set(offen)
     while offen:
-        x, y = offen.popleft()
-        for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-            if n in frei and n not in gesehen:
+        for n in gitter.nachbarn(*offen.popleft()):
+            if n not in gesehen:
                 gesehen.add(n)
                 offen.append(n)
-    fuesse = {(x + HELD // 2, y + HELD // 2) for x, y in gesehen}
+    fuesse = {(x - rand + kb // 2, y - rand + kh // 2) for x, y in gesehen}
     return [
         t["rahmen"]
         for t in teile

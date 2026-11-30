@@ -8,7 +8,8 @@
  * zugleich neben einem großen mit größerer Tiefe (hinter dem Kaktus neben dem Saloon). Ihre Zahl
  * je Karte steht in heldtiefe.obergrenzen.json und darf nur sinken (Ziel 0).
  * Die Stellen kommen aus der Begehbarkeit in Zellen von 4 Pixeln (mittenkacheln.ts, sperrzellen),
- * wie der Held im Spiel an den Physik-Rechtecken anstößt.
+ * wie der Held im Spiel mit seinem Fußkörper (12 × 4, heldkoerper.ts) an den Physik-Rechtecken
+ * anstößt.
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -22,14 +23,16 @@ import {
   type Bildrechteck,
   type Tiefenmoebel,
 } from "./heldtiefe";
+import { KOERPER_HALB, KOERPER_OBEN, KOERPER_ZELLEN } from "./heldkoerper";
+import { tiefeReichtLage } from "./koerpertiefe";
 import { sperrzellen } from "./mittenkacheln";
 import type { Moebel } from "./moebel";
 import { formAus, geformtAusObjekt, hatForm } from "./moebelform";
 
 const KACHEL = 16;
 const ZELLE = KACHEL / ZELLEN;
-/** Der Held in Zellen (12 Pixel) und sein Bild um den Fußpunkt (großzügig, PixelLab 2/3). */
-const KOERPER = 3;
+/** Der Fußkörper in Zellen (12 × 4 Pixel, heldkoerper.ts) und das Bild um den Punkt (PixelLab 2/3). */
+const { breite: KB, hoehe: KH } = KOERPER_ZELLEN;
 const BILD_HALB = 10;
 const BILD_OBEN = 28;
 const BILD_UNTEN = 10;
@@ -85,28 +88,33 @@ function heldbild(x: number, y: number): Bildrechteck {
 /** Widersprüche einer Karte: Stellen, an denen die Regel kein Ergebnis findet. */
 function widersprueche(karte: Tiledkarte): string[] {
   const zu = sperrzellen(karte, katalog, KACHEL);
+  const [zb, zh] = [karte.width * ZELLEN, karte.height * ZELLEN];
+  const zelleFrei = (zx: number, zy: number) =>
+    zx >= 0 && zy >= 0 && zx < zb && zy < zh && !zu.has(`${zx},${zy}`);
   const frei = (sx: number, sy: number) => {
-    for (let i = 0; i < KOERPER * KOERPER; i++) {
-      if (zu.has(`${sx + (i % KOERPER)},${sy + Math.floor(i / KOERPER)}`)) return false;
+    for (let i = 0; i < KB * KH; i++) {
+      if (zu.has(`${sx + (i % KB)},${sy + Math.floor(i / KB)}`)) return false;
     }
-    return sx >= 0 && sy >= 0;
+    return sx >= 0 && sy >= 0 && tiefeReichtLage(zelleFrei, sx, sy);
   };
   const moebel = moebelDer(karte);
   const funde = new Set<string>();
   for (const m of moebel) {
+    // Lagen des Fußkörpers, bei denen das Bild des Helden das Bild des Möbels schneiden kann.
     for (
-      let sy = Math.floor(m.bild.y / ZELLE) - KOERPER;
-      sy * ZELLE < m.bild.y + m.bild.hoehe + BILD_OBEN;
+      let sy = Math.floor((m.bild.y - BILD_UNTEN) / ZELLE);
+      sy * ZELLE < m.bild.y + m.bild.hoehe + BILD_OBEN + KOERPER_OBEN;
       sy++
     ) {
       for (
-        let sx = Math.floor(m.bild.x / ZELLE) - KOERPER;
+        let sx = Math.floor(m.bild.x / ZELLE) - KB;
         sx * ZELLE < m.bild.x + m.bild.breite;
         sx++
       ) {
         if (!frei(sx, sy)) continue;
-        const x = sx * ZELLE + (KOERPER * ZELLE) / 2;
-        const y = sy * ZELLE + (KOERPER * ZELLE) / 2;
+        // Punkt des Helden zur Lage: Mitte in x, Oberkante des Körpers KOERPER_OBEN darunter.
+        const x = sx * ZELLE + KOERPER_HALB;
+        const y = sy * ZELLE - KOERPER_OBEN;
         const ergebnis = heldtiefe(x, y, heldbild(x, y), moebel, KACHEL);
         if (ergebnis.widerspruch) funde.add(`${m.name} bei (${x}, ${y})`);
       }

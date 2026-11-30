@@ -9,20 +9,25 @@
  * Fallen entstehen bei jedem Umbau einer Fassung neu; deshalb prüft die Oberwelt die Stelle bei
  * jedem Laden, statt jede Karte einzeln zu sichern.
  * Rolle im Gesamtbild: Reine Logik ohne Phaser; oberwelt/useWeltladen.ts ruft `ausEinschluss` vor
- * dem Start der Szene. Gerechnet wird in Zellen von 4 Pixeln mit dem Körper des Helden (12 × 12),
- * wie die Physik der Szene (mittenkacheln.ts, sperrzellen), Figuren und feste Statisten sperren
+ * dem Start der Szene. Gerechnet wird in Zellen von 4 Pixeln mit dem Fußkörper des Helden (12 × 4,
+ * heldkoerper.ts) wie die Physik der Szene (mittenkacheln.ts, sperrzellen), Figuren und feste Statisten sperren
  * ihre Kachel.
- * Abhängigkeiten: begehbar.ts, mittenkacheln.ts, feinsperren.ts.
+ * Abhängigkeiten: begehbar.ts, mittenkacheln.ts, feinsperren.ts, heldkoerper.ts, koerpertiefe.ts.
  * Beispiel: Held auf (16, 4), ringsum Coach, Pult und Regal, Übergang „schule“ unten im Raum →
  * neues Feld (17, 5) rechts neben dem Pult. Sonderfälle: Karte ohne Übergang, großer abgetrennter Bereich
  * (anderes Ufer, Insel) oder kein besseres Feld → null, der Held bleibt, wo er ist.
  */
 import { sperrkacheln, type Sperrangabe, type Tiledkarte } from "./begehbar";
 import { ZELLEN } from "./feinsperren";
+import { KOERPER_HALB, KOERPER_OBEN, KOERPER_ZELLEN, kachelDerLage } from "./heldkoerper";
+import { tiefeReicht, tiefeReichtLage } from "./koerpertiefe";
 import { sperrzellen } from "./mittenkacheln";
 
-/** Der Held in Zellen (12 Pixel bei Zellen von 4 Pixeln). */
-const KOERPER = 3;
+/** Der Fußkörper des Helden in Zellen (12 × 4 Pixel, heldkoerper.ts). */
+const { breite: KB, hoehe: KH } = KOERPER_ZELLEN;
+/** Kantenlänge einer Zelle und ihre Hälfte in Pixeln (feinsperren.ts, ZELLEN je Kachel). */
+const ZELLE_PX = 4;
+const HALBE_ZELLE = ZELLE_PX / 2;
 /**
  * Bis zu so vielen Kacheln gilt ein abgeschlossener Bereich als Nische. Größere Bereiche ohne
  * Übergang sind gewollt (Ufer, die nur ein Dialog verbindet) und bleiben unangetastet.
@@ -48,8 +53,24 @@ interface Raster {
   readonly hoehe: number;
   /** Passt der Körper mit der linken oberen Zelle (x, y)? */
   readonly passt: (x: number, y: number) => boolean;
+  /** Reicht die Körpertiefe auch zwischen zwei Nachbarlagen (der Held gleitet pixelweise)? */
+  readonly schritt: (x: number, y: number, nx: number, ny: number) => boolean;
   /** Ist die ganze Kachel frei (alle 16 Zellen)? Dort steht der Held mittig, ohne anzustoßen. */
   readonly kachelFrei: (x: number, y: number) => boolean;
+}
+
+/**
+ * Ob die Körpertiefe auch zwischen zwei Nachbarlagen reicht: Der Held gleitet pixelweise, dazwischen
+ * liegt der Streifen 2 Pixel daneben und berührt eine Spalte oder Reihe mehr (koerpertiefe.ts).
+ */
+function schrittpruefung(
+  zelleFrei: (x: number, y: number) => boolean,
+): (x: number, y: number, nx: number, ny: number) => boolean {
+  return (x, y, nx, ny) => {
+    const px = Math.min(x, nx) * ZELLE_PX + KOERPER_HALB + (nx !== x ? HALBE_ZELLE : 0);
+    const py = Math.min(y, ny) * ZELLE_PX - KOERPER_OBEN + (ny !== y ? HALBE_ZELLE : 0);
+    return tiefeReicht(zelleFrei, px, py);
+  };
 }
 
 /** Baut das Zellraster: Wände, Möbel, feine Sperren, dazu Figuren und feste Statisten. */
@@ -76,12 +97,14 @@ function baueRaster(
       sperre(x * ZELLEN + (i % ZELLEN), y * ZELLEN + Math.floor(i / ZELLEN));
     }
   }
+  const zelleFrei = (x: number, y: number) =>
+    x >= 0 && y >= 0 && x < breite && y < hoehe && !zu[y * breite + x];
   const passt = (x: number, y: number): boolean => {
-    if (x < 0 || y < 0 || x + KOERPER > breite || y + KOERPER > hoehe) return false;
-    for (let dy = 0; dy < KOERPER; dy++) {
-      for (let dx = 0; dx < KOERPER; dx++) if (zu[(y + dy) * breite + x + dx]) return false;
+    if (x < 0 || y < 0 || x + KB > breite || y + KH > hoehe) return false;
+    for (let dy = 0; dy < KH; dy++) {
+      for (let dx = 0; dx < KB; dx++) if (zu[(y + dy) * breite + x + dx]) return false;
     }
-    return true;
+    return tiefeReichtLage(zelleFrei, x, y); // Körpertiefe (koerpertiefe.ts)
   };
   const kachelFrei = (x: number, y: number): boolean => {
     for (let i = 0; i < ZELLEN * ZELLEN; i++) {
@@ -91,23 +114,24 @@ function baueRaster(
     }
     return true;
   };
-  return { breite, hoehe, passt, kachelFrei };
+  return { breite, hoehe, passt, schritt: schrittpruefung(zelleFrei), kachelFrei };
 }
 
 /** Die Kachel (Nummer y × Kartenbreite + x), auf der die Mitte des Körpers in dieser Lage steht. */
-function kachelDerLage(r: Raster, lage: number): number {
-  const mitte = KOERPER / 2;
-  const x = Math.floor(((lage % r.breite) + mitte) / ZELLEN);
-  const y = Math.floor((Math.floor(lage / r.breite) + mitte) / ZELLEN);
-  return y * (r.breite / ZELLEN) + x;
+function kachelNummer(r: Raster, lage: number): number {
+  const k = kachelDerLage(lage % r.breite, Math.floor(lage / r.breite), ZELLEN);
+  return k.y * (r.breite / ZELLEN) + k.x;
 }
 
 /** Die Lagen des Körpers (Nummer y × Breite + x), deren Mitte auf einer der Kacheln steht. */
 function lagenAuf(r: Raster, kacheln: readonly Feld[]): number[] {
   const lagen: number[] = [];
+  // So viele Zellen vor der Kachel beginnt die erste Lage, deren Mitte noch auf ihr liegt.
+  const vorX = Math.floor(KB / 2);
+  const vorY = Math.floor(KH / 2);
   for (const k of kacheln) {
-    for (let y = k.y * ZELLEN - 1; y < k.y * ZELLEN + ZELLEN - 1; y++) {
-      for (let x = k.x * ZELLEN - 1; x < k.x * ZELLEN + ZELLEN - 1; x++) {
+    for (let y = k.y * ZELLEN - vorY; y < k.y * ZELLEN + ZELLEN - vorY; y++) {
+      for (let x = k.x * ZELLEN - vorX; x < k.x * ZELLEN + ZELLEN - vorX; x++) {
         if (r.passt(x, y)) lagen.push(y * r.breite + x);
       }
     }
@@ -130,13 +154,13 @@ function erreichbareKacheln(r: Raster, starts: readonly number[], genug: number)
   const kacheln = new Set<number>();
   for (let i = 0; i < offen.length && kacheln.size < genug; i++) {
     const lage = offen[i] as number;
-    kacheln.add(kachelDerLage(r, lage));
+    kacheln.add(kachelNummer(r, lage));
     const x = lage % r.breite;
     const y = Math.floor(lage / r.breite);
     for (const [dx, dy] of SCHRITTE) {
       const nx = x + dx;
       const ny = y + dy;
-      if (!r.passt(nx, ny)) continue;
+      if (!r.passt(nx, ny) || !r.schritt(x, y, nx, ny)) continue;
       const n = ny * r.breite + nx;
       if (gesehen[n]) continue;
       gesehen[n] = 1;

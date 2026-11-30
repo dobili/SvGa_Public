@@ -8189,3 +8189,14 @@ Widerspruch, beantwortet oder überholt):
 - Sonnenstand als SVG im Pixelstil (ohne Zusatzpaket, gleitet mit der Spielminute): Himmel in
   Stufen je Tageszeit, Sonne mit Hof und Strahlen (tief größer und rot), Mond mit Phase, Sterne,
   Wolken, Hügel, Tannen und ein Häuschen mit Licht am Abend.
+
+## Fußstreifen als Kollisionskörper des Helden (30.11.2026, Befund des Autors)
+
+- Der Körper war 12 × 12 px bis 2 px über den Füßen; an der Parkbank blieb der Fuß 14 px unter
+  der Sperre. Jetzt 12 × 4 px mit Unterkante auf der Fußlinie (heldkoerper.ts), Breite gleich.
+- Körpertiefe (koerpertiefe.ts): Über und unter dem Streifen müssen zusammen 12 px frei sein,
+  sonst schlüpfte er durch Ritzen. Durchgänge bleiben so breit und tief wie vorher.
+- Pipeline-Kopien (engstelle, durchlass, heldtiefe, konturkollision_tiefe u. a.) und Karteneditor
+  rechnen gleich. Zeichentiefe-Widersprüche gesamt 2775 → 2468; zwei Karten steigen, weil der Held
+  näher an lange Schrägbilder kommt (riverton-pavillon 170 → 199, Glasbrücke 64 → 80); Abhilfe
+  wären Teiltiefen für diese Bilder.

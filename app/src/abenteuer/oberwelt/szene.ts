@@ -37,6 +37,7 @@ import {
 } from "./figurbilder";
 import { festeFelder } from "./tierweg";
 import { setzeHeldtiefe, tiefenmoebelAus, type Tiefenmoebel } from "./heldtiefe";
+import { fusskachel, KOERPER_BREITE, KOERPER_HOEHE } from "./heldkoerper";
 import { ladeMoebelbilder, richteMoebelrahmenEin, stelleMoebelAuf, teileJeTextur } from "./moebel";
 import { stelleFigurenAuf } from "./figurenaufstellung";
 import { richteGefolgeEin } from "./gefolgeschicht";
@@ -162,7 +163,9 @@ export class Oberweltszene extends Phaser.Scene {
       erzeugeLaufanimationen(this, HELDFIGUR);
       stelleAufKachel(held, KACHEL);
     } else {
-      (held.body as Phaser.Physics.Arcade.Body).setSize(KACHEL - 4, KACHEL - 4).setOffset(2, 2);
+      const k = held.body as Phaser.Physics.Arcade.Body; // Fußstreifen wie stelleAufKachel
+      k.setSize(KOERPER_BREITE, KOERPER_HOEHE);
+      k.setOffset((KACHEL - KOERPER_BREITE) / 2, KACHEL - KOERPER_HOEHE);
     }
     for (const ebene of feste) this.physics.add.collider(held, ebene);
     this.physics.world.setBounds(0, 0, karte.widthInPixels, karte.heightInPixels);
@@ -275,12 +278,8 @@ export class Oberweltszene extends Phaser.Scene {
     // Mitten in einem geführten Weg zählt schon das Ziel: Nach dem Neuladen steht er dort.
     const ziel = this.fuehrung?.ziel;
     if (ziel) return { karte: "", ...ziel, richtung: this.blick };
-    return {
-      karte: "",
-      x: Math.floor(this.held.x / KACHEL),
-      y: Math.floor(this.held.y / KACHEL),
-      richtung: this.blick,
-    };
+    // Die Kachel unter dem Fußkörper (heldkoerper.ts): Dicht an einer Bank liegt der Punkt darüber.
+    return { karte: "", ...fusskachel(this.held, KACHEL), richtung: this.blick };
   }
 
   /** Zugang für geführte Wege und Versetzen aus dem Dialog (`#gehe`, `#stelle`), oder null. */

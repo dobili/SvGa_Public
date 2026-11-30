@@ -15,17 +15,17 @@
  * und bleibt unter denen, hinter denen er steht.
  * Bäume (Krone über dem Stamm) und Möbel ohne Kollision behalten die einfache Regel: Neben dem
  * Stamm unter der Krone gehört der Held unter die Krone.
- * Abhängigkeiten: begehbar.ts (sperreMoebel), feinsperren.ts (Zellen), zeichentiefe.ts.
+ * Abhängigkeiten: begehbar.ts (sperreMoebel), feinsperren.ts (Zellen), heldkoerper.ts,
+ * zeichentiefe.ts.
  * Beispiel: Zaunpfahl (160, 320) mit Tiefe 328, Held daneben auf (168, 326): keine Sperrzelle des
  * Pfahls in seinen Spalten → Tiefe knapp über 328 statt 326.
  */
 import { sperreMoebel, type Sperrangabe } from "./begehbar";
 import { ZELLEN } from "./feinsperren";
+import { KOERPER_HALB, KOERPER_UNTEN } from "./heldkoerper";
 import type { Moebel } from "./moebel";
 import { bildteile, bodenbereiche, type Bildausschnitt } from "./teilbereiche";
 
-/** Halbe Breite des Heldenkörpers (12 von 16 Pixeln, figurbilder.ts) in Pixeln. */
-const KOERPER_HALB = 6;
 /** So knapp rückt der Held über oder unter eine Möbeltiefe (kleiner als jeder Pixelschritt). */
 const KNAPP = 0.01;
 /** Arten, für die die einfache Regel bleibt (Krone über dem Stamm). */
@@ -132,7 +132,7 @@ function schneiden(a: Bildrechteck, b: Bildrechteck): boolean {
  */
 export function stehtDahinter(m: Tiefenmoebel, x: number, y: number, kachel: number): boolean {
   const zelle = kachel / ZELLEN;
-  const unten = y + KOERPER_HALB;
+  const unten = y + KOERPER_UNTEN; // Unterkante des Fußkörpers (heldkoerper.ts)
   if (unten <= m.oberkante) return true;
   for (let s = Math.floor((x - KOERPER_HALB) / zelle); s * zelle < x + KOERPER_HALB; s++) {
     if ((m.unterkante.get(s) ?? -Infinity) > unten) return true;
@@ -169,24 +169,31 @@ export function heldtiefe(
   moebel: readonly Tiefenmoebel[],
   kachel: number,
 ): Heldtiefe {
+  // Unter der Fußlinie ist das Bild des Helden leer (Fußrand des Bogens): Ein Möbel, das erst dort
+  // beginnt, deckt nichts von ihm (Stuhl direkt vor den Füßen, seit dem Fußkörper 30.11.2026 häufig).
+  const sichtbar = { ...bild, hoehe: Math.min(bild.hoehe, y + KOERPER_UNTEN - bild.y) };
   // Nur heben, nie senken: Möbel, die schon unter dem Fußpunkt liegen, bleiben unten (wie bisher).
-  let ueber = -Infinity;
-  let unter = Infinity;
+  const vorn: Tiefenmoebel[] = [];
+  const hinten: Tiefenmoebel[] = [];
   for (const m of moebel) {
-    if (aufDemBoden(m, x, y)) {
-      // Bodenbereich (Treppe, Absatz über der Sortierlinie): der Held steht auf dem Bild.
-      ueber = Math.max(ueber, m.tiefe);
-      continue;
-    }
-    if (m.tiefe < y || !schneiden(bild, m.bild)) continue;
-    if (stehtDahinter(m, x, y, kachel)) unter = Math.min(unter, m.tiefe);
-    else ueber = Math.max(ueber, m.tiefe);
+    // Bodenbereich (Treppe, Absatz über der Sortierlinie): der Held steht auf dem Bild.
+    if (aufDemBoden(m, x, y)) vorn.push(m);
+    else if (m.tiefe < y || !schneiden(sichtbar, m.bild)) continue;
+    else (stehtDahinter(m, x, y, kachel) ? hinten : vorn).push(m);
   }
+  const ueber = Math.max(...vorn.map((m) => m.tiefe));
+  const unter = Math.min(...hinten.map((m) => m.tiefe));
   if (ueber === -Infinity) return { tiefe: y, widerspruch: false };
   // Gleiche Tiefe vor und hinter (Probe der Bauteil-Ableitung, 28.11.2026): Teile eines Bildes mit
   // derselben Linie (Restteile neben Teilbereichen, Beine eines Wasserturms). Hinter dem einen und
-  // neben dem anderen liegt der Held knapp darunter, wie hinter einem ganzen Bild.
-  if (ueber === unter) return { tiefe: unter - KNAPP, widerspruch: false };
+  // neben dem anderen liegt der Held knapp darunter, wie hinter einem ganzen Bild. Zwei verschiedene
+  // Bilder (Schrägzaun neben ihm, Tisch vor seinen Füßen, Pavillon Riverton, 30.11.2026): knapp
+  // darüber, sonst deckte der Zaun seinen Kopf.
+  if (ueber === unter) {
+    const teile = new Set(hinten.filter((m) => m.tiefe === unter).map((m) => m.name));
+    const einBild = vorn.some((m) => m.tiefe === ueber && teile.has(m.name));
+    return { tiefe: einBild ? unter - KNAPP : ueber + KNAPP, widerspruch: false };
+  }
   if (ueber > unter) return { tiefe: y, widerspruch: true };
   return { tiefe: Math.min(ueber + KNAPP, (ueber + unter) / 2), widerspruch: false };
 }

@@ -138,16 +138,18 @@ class Karten:
 
 def _pixelweise(szene: dict, katalog: dict) -> set[tuple[int, int]]:
     """Die Felder, in die der Held mit dem Fuß kommt, wenn er in Pixeln läuft wie in der App (Zellen
-    von 4 Pixeln, konturkollision_tiefe.erreichbare_stellen).
+    von 4 Pixeln, durchlass.erreichbare_stellen).
 
     Warum (Probe 28.11.2026, Müllcontainer Maple Falls): Der Streifen hinter Carlas Bank war in
     ganzen Kacheln nur über die Gasse am Kartenrand erreichbar, in der jetzt der Container steht;
     in Pixeln kommt der Held über die Lücke vor dem Diner hin. Die Kachelrechnung allein meldete
     sonst eine Sperre, die es im Spiel nicht gibt.
     """
-    from pipeline.abenteuer.konturkollision_tiefe import erreichbare_stellen
+    from pipeline.abenteuer.durchlass import erreichbare_stellen
+    from pipeline.abenteuer.engstelle import KOERPER_OBEN
 
-    return {(int(x // K), int(y // K)) for x, y in erreichbare_stellen(szene, katalog)}
+    # Das Feld des Fußkörpers (heldkoerper.fusskachel): dicht unter einer Bank liegt der Punkt darüber.
+    return {(int(x // K), int((y + KOERPER_OBEN) // K)) for x, y in erreichbare_stellen(szene, katalog)}
 
 
 def pruefe_platz(name: str, b: dict, karten: Karten) -> list[str]:

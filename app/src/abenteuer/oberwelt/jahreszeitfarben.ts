@@ -14,6 +14,7 @@
 import type Phaser from "phaser";
 import { kahl } from "./kahlbaum";
 import type { Teilchenart } from "./teilchen";
+import { toeneWasserDaten, wassertonDer } from "./wasserpalette";
 import { dachschnee, faerbeMoebelDaten, hls, laub, winterlaub } from "./winter";
 
 /** Die Jahreszeiten einer Karte (ohne Eigenschaft: wie die Bilder der Pakete). */
@@ -119,15 +120,19 @@ export function mitSchnee(
 
 /**
  * Ersetzt geladene Texturen durch umgefärbte Leinwände (gleicher Schlüssel). Jedes Möbel auf einem
- * Bogen wird für sich gefärbt (eigene Schneekappe, eigener kahler Baum). Die Rahmen der Textur gehen
- * dabei verloren; die Szene legt sie danach neu an (moebel.ts, richteMoebelrahmenEin).
+ * Bogen wird für sich gefärbt (eigene Schneekappe, eigener kahler Baum), danach sein Paketwasser im
+ * Wasserton der Karte (Eigenschaft `wasserton` der Tiled-Karte `karte`, wasserpalette.ts; wie der
+ * Hintergrund: erst Jahreszeit, dann Wasserton). Die Rahmen der Textur gehen dabei verloren; die
+ * Szene legt sie danach neu an (moebel.ts, richteMoebelrahmenEin).
  */
 export function faerbeJahreszeitlich(
   szene: Phaser.Scene,
   teile: ReadonlyMap<string, readonly Texturteil[]>,
   zeit: Jahreszeit | null,
+  karte: object = {},
 ): void {
-  if (!zeit) return; // ohne Jahreszeit bleiben die Bilder, wie sie sind
+  const wasserton = wassertonDer(karte);
+  if (!zeit && !wasserton) return; // ohne Jahreszeit und Wasserton bleiben die Bilder, wie sie sind
   for (const [s, liste] of teile) {
     if (!szene.textures.exists(s)) continue;
     const quelle = szene.textures.get(s).getSourceImage() as CanvasImageSource & {
@@ -143,7 +148,8 @@ export function faerbeJahreszeitlich(
     for (const teil of liste) {
       const [x, y, breite, hoehe] = teil.rahmen ?? [0, 0, leinwand.width, leinwand.height];
       const bild = malen.getImageData(x, y, breite, hoehe);
-      faerbeDaten(teil.sorte, zeit, bild.data, breite, hoehe);
+      if (zeit) faerbeDaten(teil.sorte, zeit, bild.data, breite, hoehe);
+      toeneWasserDaten(bild.data, wasserton, zeit === "winter");
       malen.putImageData(bild, x, y);
     }
     szene.textures.remove(s);

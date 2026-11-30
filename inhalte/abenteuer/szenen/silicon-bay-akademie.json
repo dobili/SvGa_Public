@@ -250,13 +250,13 @@
       "moebel": "sb8StuhlRechts",
       "feld": [1, 15],
       "zu": "couch",
-      "versatz": [0, 9]
+      "versatz": [0, -2]
     },
     {
       "moebel": "sb8StuhlLinks",
       "feld": [4, 15],
       "zu": "couch",
-      "versatz": [-4, 9],
+      "versatz": [-4, -2],
       "vorn": true
     },
     {
@@ -371,11 +371,6 @@
     {
       "moebel": "cr9BordL2",
       "feld": [23, 10],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "cr9BordL2",
-      "feld": [25, 10],
       "bauteil_ok": true
     },
     {

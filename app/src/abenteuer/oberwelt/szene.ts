@@ -170,7 +170,7 @@ export class Oberweltszene extends Phaser.Scene {
     for (const ebene of feste) this.physics.add.collider(held, ebene);
     this.physics.world.setBounds(0, 0, karte.widthInPixels, karte.heightInPixels);
     const kamera = this.cameras.main;
-    const { melder } = this.daten;
+    const { melder, karte: tiledkarte } = this.daten;
     this.kamerafuehrung = new Kamerafuehrung(kamera, KACHEL, () => this.ausloeser, melder);
     this.verdeckt = this.kamerafuehrung.richteEin(karte.widthInPixels, karte.heightInPixels, ZOOM);
     kamera.startFollow(held, true).setRoundPixels(true);
@@ -179,7 +179,7 @@ export class Oberweltszene extends Phaser.Scene {
     this.ausloeser = liesAusloeserAus(karte);
     this.pause = EINGABEPAUSE_MS;
     const liste = this.daten.moebel ?? [];
-    faerbeJahreszeitlich(this, teileJeTextur(liste), this.daten.jahreszeit ?? null);
+    faerbeJahreszeitlich(this, teileJeTextur(liste), this.daten.jahreszeit ?? null, tiledkarte);
     richteMoebelrahmenEin(this, liste);
     // Sitzende rücken auf ihr Möbel (sitzplatz.ts); gemessen am geladenen Bild (sitzumriss.ts).
     const sitze = sitzmoebelAus(liste, KACHEL, sichtbarMesser(this));

@@ -23104,6 +23104,11 @@
    "name": "zustand_der_karte",
    "type": "string",
    "value": "endeAkt3Gesehen"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "kanal"
   }
  ]
 }

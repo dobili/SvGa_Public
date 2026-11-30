@@ -3,7 +3,8 @@
 Warum: Alle Gewässer zeigten dasselbe Türkis aus dem gekauften Paket, ob Kanal, Meer, Bergbach oder
 heiße Quelle. Die Gutachter lasen das als „überall dasselbe Wasser“. Der Autor hat entschieden: eigener
 Ton je Art. Die Ufer-Zeichnung (uferart.py, weichrand.py, randmaler.py) bleibt unverändert; nur die
-Farbe des Wassers ändert sich, nach dem Zeichnen und vor der Jahreszeit (kartenbild.zeichne).
+Farbe des Wassers ändert sich, nach dem Zeichnen und nach der Jahreszeit (kartenbild.jahreszeitlich:
+den grünlichen Kanalton hielt der Winterfilter sonst für Gras, 30.11.2026).
 
 Die Szene nennt ihre Art in ``"wasserton"`` (ohne Angabe bleibt das Türkis). Umgefärbt werden nur
 wasserblaue Pixel (Farbton ``WASSERBLAU``, gesättigt) in Wasserfeldern und ihren Nachbarfeldern; Ufer,

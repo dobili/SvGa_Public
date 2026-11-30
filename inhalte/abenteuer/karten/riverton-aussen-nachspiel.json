@@ -19404,6 +19404,11 @@
    "name": "zustand_der_karte",
    "type": "string",
    "value": "nicht ausgangCapitalArenaFinale == \"\""
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "kanal"
   }
  ]
 }

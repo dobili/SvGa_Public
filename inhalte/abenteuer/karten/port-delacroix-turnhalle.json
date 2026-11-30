@@ -1322,8 +1322,8 @@
      "id": 13,
      "name": "zuschauerin",
      "type": "statist",
-     "x": 224,
-     "y": 144,
+     "x": 256,
+     "y": 128,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1360,8 +1360,8 @@
      "id": 14,
      "name": "alterHerr",
      "type": "statist",
-     "x": 112,
-     "y": 144,
+     "x": 144,
+     "y": 160,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1370,12 +1370,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "11,9"
+       "value": "9,10"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "11,9"
+       "value": "9,10"
       },
       {
        "name": "tun",
@@ -1391,6 +1391,11 @@
        "name": "sagt",
        "type": "string",
        "value": "statist.portDelacroix.turnhalle.alterHerr"
+      },
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "links"
       }
      ]
     },

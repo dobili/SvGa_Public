@@ -17117,6 +17117,11 @@
    "name": "kennung",
    "type": "string",
    "value": "wegGhostCapital.seeufer"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "see"
   }
  ]
 }

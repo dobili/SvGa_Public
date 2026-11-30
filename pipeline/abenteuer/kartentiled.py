@@ -95,7 +95,7 @@ def kachelebenen(zeilen: list[str], szene: dict) -> tuple[list[int], list[int]]:
 
 
 # Felder der Szene, die als Eigenschaft in die Tiled-Karte gehen.
-KARTENFELDER = ("toenung", "zustand_der_karte", "jahreszeit")
+KARTENFELDER = ("toenung", "zustand_der_karte", "jahreszeit", "wasserton")
 TOENUNGEN = ("nebel", "dunst", "nacht", "abend", "serverblau", "sepia", "dunkel")
 # Winter färbt kartenbild um und lässt in der App Schnee fallen (Entscheidung 10.11.2026).
 JAHRESZEITEN = ("winter", "winter_mild")  # winter.py: mit Schnee, ohne Schnee (RO53.5)
@@ -199,8 +199,8 @@ def tiled(szene: dict, zeilen: list[str], gesetzt: list[dict], vorlage: dict) ->
     eigenschaften += [
         {"name": k, "type": "string", "value": v} for k, v in szene.get("eigenschaften", {}).items()
     ]
-    # Tönung (nebel, dunst, nacht, abend, sepia, dunkel), Zustand und Jahreszeit liest die App aus den
-    # Eigenschaften der Karte (oberwelt/toenung.ts, zustand_der_karte, oberwelt/winter.ts).
+    # Tönung (nebel, dunst, nacht, abend, sepia, dunkel), Zustand, Jahreszeit und Wasserton liest die App
+    # aus den Eigenschaften der Karte (oberwelt/toenung.ts, zustand_der_karte, winter.ts, wasserpalette.ts).
     eigenschaften += [
         {"name": k, "type": "string", "value": szene[k]}
         for k in KARTENFELDER

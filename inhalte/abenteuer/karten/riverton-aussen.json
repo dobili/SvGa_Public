@@ -19162,6 +19162,11 @@
    "name": "kennung",
    "type": "string",
    "value": "riverton.aussen"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "kanal"
   }
  ]
 }

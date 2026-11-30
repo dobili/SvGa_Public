@@ -31690,6 +31690,11 @@
    "name": "zustand_der_karte",
    "type": "string",
    "value": "nadelIronwood >= 1"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "kanal"
   }
  ]
 }

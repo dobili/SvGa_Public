@@ -23127,6 +23127,11 @@
    "name": "zustand_der_karte",
    "type": "string",
    "value": "kaufGesehen"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "kanal"
   }
  ]
 }

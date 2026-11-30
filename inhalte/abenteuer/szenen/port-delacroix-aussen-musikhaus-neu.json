@@ -12,7 +12,7 @@
     "e": "erde",
     "t": "schotter"
   },
-  "beschreibung": "Zustand: ab Szene 70 (musikhausOffen) ist das Musikhaus am Kai wieder aufgebaut: Planen und Bauzaun sind weg, über der Tür hängt das Schild „Musik und Schach, seit 1889“, weil der Club es nach dem Hurrikan gemeinsam repariert hat. Port Delacroix im nassen Winter nach dem Hurrikan, Hoffnung statt Trauer. Ganz oben das Meer mit Steinkante, darunter die Deichkrone als Erdweg vom Westrand (Ankunft von der Fähre) bis zum Kai, am Fuß der Krone Sandsäcke vom Sturm und der grüne Hang des Deichs; eine Rampe führt hinunter in die Stadt, eine zweite zum Kai. Im Westen das Gleis des Wüstenzugs mit Prellbock und der Bahnsteig mit Bank und Wegweiser. An der Rue du Port die Turnhalle der Schule, ein hoher Steinbau mit Flachdach, Bogenfenstern und niedrigem Anbau, der hinten bis an den Deich reicht (passend zum Innenraum, Regel 10.75), über der Glastür das Schild, an den Häusern lehnen Leitern, links ein rotes, rechts ein grünes Holzhaus, dazwischen der Gebäckwagen von Mrs. Arceneaux, östlich der Turnhalle ein Erdweg von der Deichrampe zur Straße, daneben die Baustelle mit Bagger hinter einem Bauzaun, Sturmschutt, Holz und einem umgestürzten Stamm, der Rohbau steht am Deichfuß hinter dem Haus, ein Baum, Pfützen auf Straße und Platz. Südlich der Straße der gepflasterte Platz mit Clubzelt und Notzelt, auf einer Kiste der Bläser, Kinder mit Ball; daneben am Kai das Musikhaus mit rostigem Blechdach und dem neuen Schild, ohne Bauzaun und Planen. Am Kai Fässer, Kisten, Sandsäcke, Mr. Batiste mit Eimer und Seil, im Hafenbecken zwei Fischerboote und ein Ruderboot, ein Steg auf Pfählen; über das Hafenbecken führt an der Rue du Port eine schmale Holzbrücke zum Ostkai. Im Süden die Rue des Facteurs mit der Klavierwerkstatt Whitlock-Duval und zwei kleinen Holzhäusern, Gärten mit Wäscheleinen, am Ostkai ein kleines grünes Holzhaus zwischen den Bäumen; im Osten geht sie als Marschpfad zwischen Bäumen zum Bayou. Erster Eindruck (27.11.2026): Auf den Flachdächern von Turnhalle, Fisch, Tabak, Ship Supply, Bakery, Books, Music und dem Stadthaus stehen Klimageräte, Lüftung, Luken und Rohre. Der Lieferwagen auf dem Platz ist kleiner, das grüne Häuschen am Ostkai größer und im Maß der Nachbarn. Alle Laubbäume sind winterkahl.",
+  "beschreibung": "Zustand: ab Szene 70 (musikhausOffen) ist das Musikhaus am Kai wieder aufgebaut: Planen und Bauzaun sind weg, über der Tür hängt das Schild „Musik und Schach, seit 1889“, weil der Club es nach dem Hurrikan gemeinsam repariert hat. Port Delacroix im nassen Winter nach dem Hurrikan, Hoffnung statt Trauer. Ganz oben das Meer mit Steinkante, darunter die Deichkrone als Erdweg vom Westrand (Ankunft von der Fähre) bis zum Kai, am Fuß der Krone Sandsäcke vom Sturm und der grüne Hang des Deichs; eine Rampe führt hinunter in die Stadt, eine zweite zum Kai. Im Westen das Gleis des Wüstenzugs mit Prellbock und der Bahnsteig mit Bank und Wegweiser. An der Rue du Port die Turnhalle der Schule, ein hoher Steinbau mit Flachdach, Bogenfenstern und niedrigem Anbau, der hinten bis an den Deich reicht (passend zum Innenraum, Regel 10.75), über der Glastür das Schild, an den Häusern lehnen Leitern, links ein rotes, rechts ein grünes Holzhaus, dazwischen der Gebäckwagen von Mrs. Arceneaux, östlich der Turnhalle ein Erdweg von der Deichrampe zur Straße, daneben die Baustelle mit Bagger hinter einem Bauzaun, Sturmschutt, Holz und einem umgestürzten Stamm, der Rohbau steht am Deichfuß hinter dem Haus, ein Baum, Pfützen auf Straße und Platz. Südlich der Straße der gepflasterte Platz mit Clubzelt und Notzelt, auf einer Kiste der Bläser, Kinder mit Ball; daneben am Kai das Musikhaus mit rostigem Blechdach und dem neuen Schild, ohne Bauzaun und Planen. Am Kai Fässer, Kisten, Sandsäcke, Mr. Batiste mit Eimer und Seil, im Hafenbecken zwei Fischerboote und ein Ruderboot, ein Steg auf Pfählen; über das Hafenbecken führt an der Rue du Port eine schmale Holzbrücke zum Ostkai. Im Süden die Rue des Facteurs mit der Klavierwerkstatt Whitlock-Duval und zwei kleinen Holzhäusern, Gärten mit Wäscheleinen, am Ostkai ein kleines grünes Holzhaus zwischen den Bäumen; im Osten geht sie als Marschpfad zwischen Bäumen zum Bayou. Erster Eindruck (27.11.2026): Auf den Flachdächern von Turnhalle, Flowers, Tabak, Coffee, Fashion, Books, Shoes und dem Stadthaus stehen Klimageräte, Lüftung, Luken und Rohre. Der Lieferwagen auf dem Platz ist kleiner, das grüne Häuschen am Ostkai größer und im Maß der Nachbarn. Alle Laubbäume sind winterkahl.",
   "raster": [
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#",
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#",
@@ -767,7 +767,7 @@
       "feld": [54, 36]
     },
     {
-      "moebel": "pd7Laden1",
+      "moebel": "ca8Laden1",
       "feld": [66, 10],
       "id": "fischladen"
     },
@@ -789,7 +789,7 @@
       "feld": [75, 28]
     },
     {
-      "moebel": "pd7Markt2",
+      "moebel": "ca8Markt2",
       "feld": [66, 35],
       "id": "hafenbedarf"
     },
@@ -799,7 +799,7 @@
       "id": "stadthaus"
     },
     {
-      "moebel": "pd7Laden7",
+      "moebel": "ca8Laden2",
       "feld": [6, 32],
       "id": "baeckerei"
     },
@@ -813,7 +813,7 @@
       "id": "buchladen"
     },
     {
-      "moebel": "pd7Laden10",
+      "moebel": "ca8Laden8",
       "feld": [47, 45],
       "id": "musikladen"
     },

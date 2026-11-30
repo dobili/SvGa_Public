@@ -326,6 +326,18 @@ def randspur(szene: dict, gezeichnet: dict) -> list[str]:
     return randluecken(gezeichnet, raender, trennt, frozenset(HOLZ))
 
 
+def jahreszeitlich(grund: Image.Image, szene: dict, gezeichnet: dict) -> Image.Image:
+    """Erst die Jahreszeit (winter.py), dann der Ton je Gewässerart (wasserton.py, RO53.4).
+
+    Warum die Reihenfolge: Der Kanalton ist grünlich (Farbton 0,40 bis 0,50); umgekehrt hielt der
+    Winterfilter das Wasser für Gras und machte in Riverton alles Wasser zu Schnee, mit Boot und Enten
+    darauf (Sichtprüfung 30.11.2026). So kühlt der Winter das Paketwasser (dunkles Winterwasser), und
+    der Wasserton färbt es danach wie im Sommer ein."""
+    if jahreszeit(szene):
+        grund = winterlich(grund, szene)
+    return toene_wasser(grund, szene, gezeichnet)
+
+
 def zeichne(szene: dict, privat: Path) -> tuple[Image.Image, Image.Image, dict]:
     """Hintergrund (für das Spiel), Vorschau mit Möbeln und Tönung, gezeichnete Felder (Randspur).
 
@@ -350,9 +362,7 @@ def zeichne(szene: dict, privat: Path) -> tuple[Image.Image, Image.Image, dict]:
     )
     # Danach, damit die neu gemalten Randfelder ihre Verzahnung mit dem Nachbarbelag behalten.
     belaguebergaenge(grund, gezeichnet, boeden, kehrenfelder(szene, ergaenzt))
-    grund = toene_wasser(grund, szene, gezeichnet)  # Ton je Gewässerart (wasserton.py, RO53.4)
-    if jahreszeit(szene):
-        grund = winterlich(grund, szene)
+    grund = jahreszeitlich(grund, szene, gezeichnet)
     return grund, schleier(vorschau(szene, privat, grund), szene.get("toenung")), gezeichnet
 
 

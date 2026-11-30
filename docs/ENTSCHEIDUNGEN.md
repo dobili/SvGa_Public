@@ -8200,3 +8200,17 @@ Widerspruch, beantwortet oder überholt):
   rechnen gleich. Zeichentiefe-Widersprüche gesamt 2775 → 2468; zwei Karten steigen, weil der Held
   näher an lange Schrägbilder kommt (riverton-pavillon 170 → 199, Glasbrücke 64 → 80); Abhilfe
   wären Teiltiefen für diese Bilder.
+
+## Sichtprüfung aller Karten im Spiel (30.11.2026, Wunsch des Autors)
+
+- Kartenfoto-Probe (app/tests/durchlauf/kartenfoto.spec.ts) fotografiert jede Karte im echten Spiel;
+  sechs Prüfer sahen alle 128 Karten an (rund 350 Befunde, Berichte nur lokal). Behoben werden
+  sichere und wahrscheinliche Befunde in den Szenen; was Bilder braucht, wird Bildwunsch.
+- Gemeinsame Ursachen im Zeichnen behoben: Kachelraster der Nadelstreu (kachelnaht.py, Prüfung
+  bodenflaeche misst jetzt Fugen), Winterwasser als Schnee (erst Jahreszeit, dann Wasserton),
+  Paketwasser in Seerosen, Stegen und Booten auf den Wasserton der Karte (wasserpalette.ts),
+  Straßensaum unter Schrägstücken.
+- Silicon Bay Innenstadt und Hafen jetzt winter_mild wie Altstadt und Glasbrücke (RO53.5).
+- Zeichentiefe-Obergrenzen: Deich 0 → 20 (Pumpenhaus nutzt das Bild cc4Drechslerei, das in
+  Cedar Creek dieselben 20 Stellen hat), Lockport Boot an Land 110 → 134 (Bretterstapel versetzt,
+  Fläche am Bauernhaus frei). Ursache in beiden Fällen das Gebäudebild (nur eine Tiefe).

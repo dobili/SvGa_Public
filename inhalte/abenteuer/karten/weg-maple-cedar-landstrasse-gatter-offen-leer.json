@@ -30172,6 +30172,11 @@
    "name": "zustand_der_karte",
    "type": "string",
    "value": "wegMapleCedarTafelBestanden und nadelMapleFalls < 1"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "bach"
   }
  ]
 }

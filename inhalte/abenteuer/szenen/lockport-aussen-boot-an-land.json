@@ -56,8 +56,8 @@
     "#...........ee.............pppppppppppp..................ee..............#",
     "#...........ee.............pppppppppppp..................ee..............#",
     "#...........ee.............pppppppppppp..................ee..............#",
-    "#..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..#",
-    "#..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..#",
+    "#..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee....#",
+    "#..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee....#",
     "#........................................................................#",
     "#........................................................................#",
     "#........................................................................#",
@@ -284,7 +284,7 @@
     },
     {
       "moebel": "cc7Bretterstapel",
-      "feld": [63, 23]
+      "feld": [64, 25]
     },
     {
       "moebel": "lp6Brunnen",
@@ -378,8 +378,7 @@
     },
     {
       "moebel": "wg6BootLaengsAnLand",
-      "feld": [61, 22],
-      "versatz": [-8, 0],
+      "feld": [62, 22],
       "id": "henriksBoot",
       "bauteil_ok": true
     },

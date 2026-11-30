@@ -189,6 +189,23 @@ Fehler melden.
 
 ### Spiel: überall, nebenbei beim Durchspielen
 
+- [ ] N2867. **Mama mit offenem Haar (30.11.2026, dein Befund):** Alle sechs Porträts von Mama
+      zeigen jetzt das offene, schulterlange Haar mit Seitenscheitel wie die Spielfigur und das
+      Bild bei „Wo hast du das her?“, gleiche Strickjacke, gleiches Gesicht (neu erzeugt, von mir
+      am vergrößerten Bild geprüft). Im Roman heißt es jetzt „einen Stift hinter dem Ohr“ statt
+      „Haare mit einem Stift hochgesteckt“. Bitte ein Gespräch mit Mama ansehen.
+      **Antwort:** „N2867 ok“ oder was stört.
+- [ ] N2866. **Kartenprüfung wie ein Spieler, erste Behebungen (30.11.2026):** Alle 128 Karten
+      wurden im Spiel fotografiert und Stück für Stück angesehen. Behoben bisher: Kachelraster im
+      Waldboden (Zedernpfad, Zedernwald, Pinewood, Hütten, Riesenbäume), Fluss im Winter von
+      Riverton wieder Wasser statt Schneewiese, Seerosen und Stegenden ohne helle Wasserflecken,
+      Zuschauer in der Turnhalle nicht mehr in den Stühlen, Laptop nicht mehr auf den
+      Klaviersaiten (Werkstatt), Akademie-Stühle nicht über der Wand, Boote nicht mehr mit
+      Wassersaum auf Pflaster oder Sand, Pumpenhaus am Deich mit Weg zur Tür und Zufahrt für den
+      Messwagen, doppelte Ladenfassaden in Silicon Bay und Port Delacroix durch andere Läden
+      ersetzt, Möwen auf dem Dach. Silicon Bay Innenstadt und Hafen sind jetzt mild winterlich
+      wie die Altstadt daneben (vorher sattgrün neben Winter). Schon umgesetzt, Widerspruch
+      genügt. **Antwort:** „N2866 ok“ oder was stört.
 - [ ] N2865. **Parkbank und alle Sperren von unten (30.11.2026, dein Befund):** Der Held stößt
       jetzt nur noch mit den Füßen an, nicht mehr mit der Brust. An der Bank in Maple Falls stehen
       seine Füße 4 px unter den Bankfüßen (vorher 14), der Oberkörper ragt über die Bank und wird

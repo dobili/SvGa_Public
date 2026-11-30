@@ -414,7 +414,7 @@
     {
       "name": "zuschauerin",
       "typ": "statist",
-      "feld": [14, 9],
+      "feld": [16, 8],
       "eigenschaften": {
         "von": "16,8",
         "bis": "16,8",
@@ -426,13 +426,14 @@
     {
       "name": "alterHerr",
       "typ": "statist",
-      "feld": [7, 9],
+      "feld": [9, 10],
       "eigenschaften": {
-        "von": "11,9",
-        "bis": "11,9",
+        "von": "9,10",
+        "bis": "9,10",
         "tun": "steht neben einem Tisch und schaut aufs Brett",
         "wann": "immer",
-        "sagt": "statist.portDelacroix.turnhalle.alterHerr"
+        "sagt": "statist.portDelacroix.turnhalle.alterHerr",
+        "blick": "links"
       }
     }
   ],

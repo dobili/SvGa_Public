@@ -3423,8 +3423,8 @@
     4,
     4,
     4,
-    4,
-    4,
+    1,
+    1,
     1,
     1,
     0,
@@ -3497,8 +3497,8 @@
     4,
     4,
     4,
-    4,
-    4,
+    1,
+    1,
     1,
     1,
     0,
@@ -13119,8 +13119,8 @@
      "id": 74,
      "name": "cc7Bretterstapel",
      "type": "moebel",
-     "x": 1008,
-     "y": 368,
+     "x": 1024,
+     "y": 400,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -13129,7 +13129,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 392
+       "value": 424
       },
       {
        "name": "kollision",
@@ -13663,7 +13663,7 @@
      "id": 97,
      "name": "wg6BootLaengsAnLand",
      "type": "moebel",
-     "x": 968,
+     "x": 992,
      "y": 352,
      "width": 64,
      "height": 32,
@@ -14475,6 +14475,11 @@
    "name": "zustand_der_karte",
    "type": "string",
    "value": "taueErledigt"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "kanal"
   }
  ]
 }

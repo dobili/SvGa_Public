@@ -20171,6 +20171,11 @@
    "name": "kennung",
    "type": "string",
    "value": "wegSummitCrossroads.geysirbecken"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "quelle"
   }
  ]
 }

@@ -66,6 +66,24 @@ def test_weicher_rand_laesst_gras_hereingreifen():
     assert bild.getpixel((K + 4, 5)) == GRAU  # tiefer als drei Pixel bleibt Schotter
 
 
+def test_unter_einem_schraegstueck_laeuft_die_strasse_weiter():
+    # Sichtprüfung 30.11.2026: Bankett an der Bildkante des Schrägstücks war eine senkrechte Naht.
+    felder = {(0, 0): ("asphalt", None), (1, 0): ("gras", None)}
+    bild = _bild(felder)
+    assert saeume(bild, felder, BOEDEN, unter_bild={(1, 0): "asphalt"}) == 0
+    assert bild.getpixel((K - 1, 5)) == GRAU
+
+
+def test_schraegstueck_traegt_seine_strassenfelder_ein():
+    from pipeline.abenteuer.strasse import schraegstrasse
+
+    zeilen = ["......", "lll...", "lll...", "lll.ll", "...lll"]
+    stueck = {"moebel": "wg14LandstrasseSchraegUnten", "feld": [2, 1]}
+    szene = {"boeden": {"l": "landstrasse"}, "objekte": [stueck]}
+    unter = schraegstrasse(szene, zeilen)
+    assert unter[(3, 2)] == "landstrasse" and (0, 1) not in unter
+
+
 def test_ausgelassene_felder_bleiben():
     felder = {(0, 0): ("gras", None), (1, 0): ("pflaster", None)}
     bild = _bild(felder)

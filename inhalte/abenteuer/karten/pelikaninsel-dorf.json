@@ -7786,10 +7786,10 @@
     },
     {
      "id": 52,
-     "name": "n4Fischerboot",
+     "name": "sb5Fischerboot",
      "type": "moebel",
-     "x": 576,
-     "y": 544,
+     "x": 656,
+     "y": 144,
      "width": 96,
      "height": 64,
      "rotation": 0,
@@ -7798,12 +7798,12 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 600
+       "value": 1
       },
       {
        "name": "kollision",
        "type": "bool",
-       "value": true
+       "value": false
       }
      ]
     },
@@ -8922,6 +8922,11 @@
    "name": "jahreszeit",
    "type": "string",
    "value": "winter_mild"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "meer"
   }
  ]
 }

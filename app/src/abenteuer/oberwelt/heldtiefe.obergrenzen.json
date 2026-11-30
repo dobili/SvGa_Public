@@ -17,7 +17,7 @@
   "ironwood-aussen.json": 28,
   "jahrmarkt-festplatz.json": 4,
   "kuerbishof-hof.json": 40,
-  "lockport-aussen-boot-an-land.json": 110,
+  "lockport-aussen-boot-an-land.json": 134,
   "lockport-aussen-steg-offen.json": 110,
   "lockport-aussen.json": 110,
   "maple-falls-aussen.json": 114,
@@ -46,5 +46,6 @@
   "weg-maple-cedar-landstrasse-gatter-offen.json": 56,
   "weg-maple-cedar-landstrasse.json": 56,
   "weg-riverton-ironwood-1-graffiti.json": 1,
-  "weg-riverton-ironwood-1.json": 1
+  "weg-riverton-ironwood-1.json": 1,
+  "weg-silicon-delacroix-deich.json": 20
 }

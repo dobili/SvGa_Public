@@ -31,6 +31,10 @@ SZENEN = INHALTE / "szenen"
 # und im Sommer besucht, delta.md), Innenräume (die Fenster zeigen nur Glas).
 PFLICHT = {
     "siliconBay.altstadt": "winter_mild",
+    # Innenstadt und Hafen wie die Altstadt (Sichtprüfung 30.11.2026: grüne Innenstadt neben der
+    # winterlichen Altstadt und Glasbrücke, derselbe Tag in derselben Stadt).
+    "siliconBay.aussen": "winter_mild",
+    "siliconBay.hafen": "winter_mild",
     "pelikaninsel.dorf": "winter_mild",
     "wegSiliconDelacroix.deich": "winter_mild",
     "wegIronwoodSilicon.glasbruecke": "winter_mild",

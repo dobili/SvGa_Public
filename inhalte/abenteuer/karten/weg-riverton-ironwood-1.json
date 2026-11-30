@@ -31649,6 +31649,11 @@
    "name": "kennung",
    "type": "string",
    "value": "wegRivertonIronwood.kanalweg"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "kanal"
   }
  ]
 }

@@ -29612,6 +29612,11 @@
    "name": "zustand_der_karte",
    "type": "string",
    "value": "nadelMapleFalls < 1"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "bach"
   }
  ]
 }

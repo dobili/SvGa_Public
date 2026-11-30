@@ -12106,7 +12106,7 @@
     },
     {
      "id": 191,
-     "name": "sb7BootAnLand",
+     "name": "pw7KanuLaengs",
      "type": "moebel",
      "x": 688,
      "y": 352,
@@ -12646,6 +12646,16 @@
    "name": "kennung",
    "type": "string",
    "value": "siliconBay.hafen"
+  },
+  {
+   "name": "jahreszeit",
+   "type": "string",
+   "value": "winter_mild"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "meer"
   }
  ]
 }

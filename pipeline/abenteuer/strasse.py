@@ -189,6 +189,28 @@ def kehrenfelder(szene: dict, zeilen: list[str]) -> frozenset:
     return frozenset().union(*(k.felder() for k in kehren))
 
 
+def schraegstrasse(szene: dict, zeilen: list[str]) -> dict[tuple[int, int], str]:
+    """Felder unter Schrägstücken der Straße, die das Bild als Fahrbahn zeigt: Feld → Bodenart.
+
+    Warum (Sichtprüfung 30.11.2026, Landstraße und Flussweg): Das Raster trägt unter einem
+    Schrägstück nur die Reihen, die links und rechts gemeinsam sind. Die Straße links oder rechts
+    davon endete deshalb mit Bankett und Grasfransen genau an der Bildkante des Stücks: eine
+    senkrechte Naht mit springendem Rand. Diese Felder zählen jetzt für den Saum als Straße.
+    Beispiel: Schrägstück „oben“ bei (13, 14): (13, 17) und (14, 17) sind Landstraße.
+    """
+    from pipeline.abenteuer.moebelliste import lade_moebel
+    from pipeline.abenteuer.zusammenhang import mit_schraegstuecken
+
+    mit = mit_schraegstuecken(szene, zeilen, lade_moebel())
+    boden = {".": szene.get("boden", "gras"), **szene.get("boeden", {})}
+    return {
+        (x, y): boden.get(zeichen, zeichen)
+        for y, zeile in enumerate(mit)
+        for x, zeichen in enumerate(zeile)
+        if zeichen != zeilen[y][x]
+    }
+
+
 def markiere(
     bild: Image.Image,
     zeilen: list[str],
@@ -209,7 +231,7 @@ def markiere(
         ohne = (
             frozenset().union(*(k.felder() for k in finde_kehren(zeilen, fahrbahn))) if rund else frozenset()
         )
-        saeume(bild, gezeichnet, boeden, ohne)
+        saeume(bild, gezeichnet, boeden, ohne, schraegstrasse(szene, zeilen))
         landstrassen(bild, gezeichnet)
         belagwechsel(bild, gezeichnet)
     kehren = runde(bild, zeilen, fahrbahn) if rund else []

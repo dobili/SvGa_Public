@@ -18356,7 +18356,7 @@
     },
     {
      "id": 192,
-     "name": "pd7Laden1",
+     "name": "ca8Laden1",
      "type": "moebel",
      "x": 1056,
      "y": 160,
@@ -18471,7 +18471,7 @@
     },
     {
      "id": 197,
-     "name": "pd7Markt2",
+     "name": "ca8Markt2",
      "type": "moebel",
      "x": 1056,
      "y": 560,
@@ -18517,7 +18517,7 @@
     },
     {
      "id": 199,
-     "name": "pd7Laden7",
+     "name": "ca8Laden2",
      "type": "moebel",
      "x": 96,
      "y": 512,
@@ -18586,7 +18586,7 @@
     },
     {
      "id": 202,
-     "name": "pd7Laden10",
+     "name": "ca8Laden8",
      "type": "moebel",
      "x": 752,
      "y": 720,
@@ -19936,6 +19936,11 @@
    "name": "jahreszeit",
    "type": "string",
    "value": "winter_mild"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "meer"
   },
   {
    "name": "sperren",

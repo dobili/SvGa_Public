@@ -19266,6 +19266,11 @@
    "name": "zustand_der_karte",
    "type": "string",
    "value": "slickAbschiedGesehen und nadelDesertSprings >= 1"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "kanal"
   }
  ]
 }

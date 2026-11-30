@@ -19210,6 +19210,11 @@
    "name": "jahreszeit",
    "type": "string",
    "value": "winter"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "kanal"
   }
  ]
 }

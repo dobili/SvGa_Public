@@ -30295,6 +30295,11 @@
    "name": "zustand_der_karte",
    "type": "string",
    "value": "wegMapleCedarTafelBestanden"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "bach"
   }
  ]
 }

@@ -2,7 +2,7 @@
   "karte": "portDelacroix.werkstatt",
   "datei": "karten/port-delacroix-werkstatt.json",
   "art": "innen",
-  "beschreibung": "Die Klavierwerkstatt Whitlock-Duval in der Rue des Facteurs (Szenen 66 und 68). Alte Holzwände, dunkle Dielen voller Späne, Licht durch zwei Fenster, es riecht nach gehobeltem Holz. Die Tür liegt in der Mitte der Südwand, davor eine Matte. An der Nordwand die große Hobelbank (Auslöser des Flashbacks), rechts davon das alte Foto eines jungen Mannes mit Schachbrett im Goldrahmen und der Werkzeugschrank. In der Nordwestecke drei gerettete Klaviere, zwei an der Westwand, eines unter einer Plane daneben. Rechts im Raum der schwarze Flügel mit Célestes Laptop obendrauf, daneben der Bretterstapel. Mitten im Raum ein Sägebock, Holzscheite und ein hoher Bretterstapel, ein Kanister mit Leim. Erster Eindruck (27.11.2026): Um Hobelbank und Sägebock liegen Späne in verschieden großen Häufchen, die Holzscheite liegen auf einer Bohle, daneben der blaue Leimkanister; der hohe Bretterstapel steht in der Südostecke, vor dem Klavier ein runder Holzhocker.",
+  "beschreibung": "Die Klavierwerkstatt Whitlock-Duval in der Rue des Facteurs (Szenen 66 und 68). Alte Holzwände, dunkle Dielen voller Späne, Licht durch zwei Fenster, es riecht nach gehobeltem Holz. Die Tür liegt in der Mitte der Südwand, davor eine Matte. An der Nordwand die große Hobelbank (Auslöser des Flashbacks), rechts davon das alte Foto eines jungen Mannes mit Schachbrett im Goldrahmen und der Werkzeugschrank. In der Nordwestecke drei gerettete Klaviere, zwei an der Westwand, eines unter einer Plane daneben. Rechts im Raum der schwarze Flügel, darunter ein kleiner Tisch mit Célestes Laptop, daneben der Bretterstapel. Mitten im Raum ein Sägebock, Holzscheite und ein hoher Bretterstapel, ein Kanister mit Leim. Erster Eindruck (27.11.2026): Um Hobelbank und Sägebock liegen Späne in verschieden großen Häufchen, die Holzscheite liegen auf einer Bohle, daneben der blaue Leimkanister; der hohe Bretterstapel steht in der Südostecke, vor dem Klavier ein runder Holzhocker.",
   "wand": "holz",
   "boden": "holzDunkel",
   "raster": [
@@ -59,8 +59,13 @@
       "id": "fluegel"
     },
     {
+      "moebel": "pd6Tisch",
+      "feld": [15, 9],
+      "id": "laptoptisch"
+    },
+    {
       "moebel": "pd6Laptop",
-      "auf": "fluegel"
+      "auf": "laptoptisch"
     },
     {
       "moebel": "cc7Werkbank",
@@ -148,7 +153,7 @@
     },
     {
       "name": "laptop",
-      "feld": [15, 5]
+      "feld": [15, 9]
     }
   ],
   "figuren": [

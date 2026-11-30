@@ -7,6 +7,9 @@ Wie: Ein Nachlauf über den fertigen Hintergrund von ``kartenbild``. Je Feld ein
 ``variation`` in ``materialien.json``:
 - Kachel: Innenkacheln (nicht Ränder) werden gewichtet gegen gleichwertige Kacheln aus dem
   LimeZu-Bogen getauscht (``kacheln``: [Spalte, Reihe, Gewicht]).
+- Gemalte Texturen, die nicht nahtlos sind (Nadelstreu): ``angleichen`` nimmt Randfugen und
+  Farbunterschiede der Kacheln, ``drehen`` legt jede Kachel in eine von acht Lagen (kachelnaht.py,
+  Sichtprüfung 30.11.2026).
 - Überlagerungen (auf eigener Schicht gemalt und dann gemischt, sonst schriebe ImageDraw
   die halbdurchsichtige Farbe hart in die Kachel), selten und dezent: Flecken, Risse, Moos in
   den Fugen, Flicken (ausgebesserte Stelle in anderem Ton), Verfärbung der ganzen Kachel, Gullys
@@ -43,6 +46,7 @@ from pipeline.abenteuer.bodenstreuung import (
 )
 from pipeline.abenteuer.bodenstreuung import zufall as streuzufall
 from pipeline.abenteuer.bretterverband import verlege
+from pipeline.abenteuer.kachelnaht import angeglichen, gedreht, mittelfarbe
 
 K = 16
 VOLL = 255
@@ -187,6 +191,7 @@ def _kachelweise(szene: dict, bild: Image.Image, gezeichnet: dict, boeden: dict,
     Gullys nur am Rand ihres Belags (``am_rand``), mit GULLY_ABSTAND zueinander.
     """
     gullys: list[tuple[int, int]] = []
+    zielfarben: dict = {}
     for (x, y), (name, feld) in sorted(gezeichnet.items(), key=lambda e: (e[0][1], e[0][0])):
         art = boeden.get(name, {})
         v = art.get("variation")
@@ -198,12 +203,27 @@ def _kachelweise(szene: dict, bild: Image.Image, gezeichnet: dict, boeden: dict,
             if v.get("kacheln")
             else bild.crop((x * K, y * K, (x + 1) * K, (y + 1) * K))
         )
+        lage = streuzufall(szene["karte"], name, "lage", x, y)
+        teil = _nahtlos(teil, art, name, zielfarben, kachel_aus, lage)
         frei = all(abs(x - gx) + abs(y - gy) >= GULLY_ABSTAND for gx, gy in gullys)
         gully = frei and r.random() < v.get("gullys", 0) and am_rand(gezeichnet, x, y)
         if gully:
             gullys.append((x, y))
         bild.paste(_variiere_feld(teil.copy(), v, r, gully), (x * K, y * K))
     return set(gullys)
+
+
+def _nahtlos(teil: Image.Image, art: dict, name: str, ziele: dict, kachel_aus, r: random.Random):
+    """Gemalte Textur angeglichen und gedreht (``angleichen``, ``drehen``; kachelnaht.py).
+
+    ``ziele`` merkt sich je Boden die mittlere Farbe seiner Varianten (einmal je Karte gerechnet)."""
+    v = art["variation"]
+    if v.get("angleichen"):
+        if name not in ziele:
+            felder = [art["feld"], *art.get("varianten", [])]
+            ziele[name] = mittelfarbe([kachel_aus(art, f) for f in felder])
+        teil = angeglichen(teil, ziele[name])
+    return gedreht(teil, r.randrange(8)) if v.get("drehen") else teil
 
 
 def _flaechig(bild: Image.Image, karte: str, name: str, art: dict, orte: dict, kachel_aus) -> Image.Image:

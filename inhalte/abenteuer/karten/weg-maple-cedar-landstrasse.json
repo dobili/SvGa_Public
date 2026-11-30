@@ -30305,6 +30305,11 @@
    "name": "kennung",
    "type": "string",
    "value": "wegMapleCedar.landstrasse"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "bach"
   }
  ]
 }

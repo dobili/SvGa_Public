@@ -175,44 +175,61 @@ function helligkeit(d: Uint8ClampedArray, i: number): number {
   return hls(d[i] ?? 0, d[i + 1] ?? 0, d[i + 2] ?? 0)[1];
 }
 
+/** Spalten links und rechts, mit denen sich die Schneehaube angleicht (wie DACH_GLAETTUNG). */
+const DACH_GLAETTUNG = 2;
+
 /**
- * Schnee auf dem Dach, an Ort und Stelle; der Rest wie `winterfarbe` ohne Wasser. Beispiel: Spalte
- * aus Umriss, 5 roten Ziegeln, dunkler Traufe, Wand → Umriss, 5 Schnee, Traufe, Wand.
+ * Häuser außerhalb der Schneehaube: Grün wird Wintergrün, sonst wie `winterfarbe` ohne Wasser.
+ * Warum: Sonst wurde jedes gesättigte Grün zu Schnee, das schwach gesättigte blieb grün; das grüne
+ * Blechdach des Pavillons in Riverton zerfiel so zu Pixelrauschen (Sichtprüfung 30.11.2026).
+ */
+function hausfarbe(r: number, g: number, b: number): Farbe {
+  return laub(r, g, b).laub ? winterlaub(r, g, b) : winterfarbe(r, g, b, false);
+}
+
+/** Zeilen [von, bis) der Schneehaube in Spalte x: nach dem Umriss bis zur dunklen Linie. */
+function haube(alt: Uint8ClampedArray, breite: number, hoehe: number, x: number): [number, number] {
+  const index = (y: number) => (y * breite + x) * KANAELE;
+  let y = 0;
+  while (y < hoehe && (alt[index(y) + 3] ?? 0) === 0) y++;
+  const ende = Math.min(hoehe, y + Math.max(DACH_UMRISS, Math.floor(hoehe * DACH_ANTEIL)));
+  for (
+    let umriss = 0;
+    y < ende && umriss < DACH_UMRISS && helligkeit(alt, index(y)) < DACH_DUNKEL;
+    umriss++
+  )
+    y++;
+  const anfang = y;
+  while (y < ende && (alt[index(y) + 3] ?? 0) > 0 && helligkeit(alt, index(y)) >= DACH_DUNKEL) y++;
+  return [anfang, y];
+}
+
+/**
+ * Schnee auf dem Dach, an Ort und Stelle; der Rest wie `hausfarbe`. Die Haube endet in keiner
+ * Spalte tiefer als in den Spalten bis DACH_GLAETTUNG daneben (sonst weiße Streifen übers Dach).
+ * Beispiel: Spalte aus Umriss, 5 roten Ziegeln, dunkler Traufe, Wand → Umriss, 5 Schnee, Traufe, Wand.
  */
 export function dachschnee(daten: Uint8ClampedArray, breite: number, hoehe: number): void {
   const alt = Uint8ClampedArray.from(daten);
   for (let i = 0; i < daten.length; i += KANAELE) {
     if ((alt[i + 3] ?? 0) === 0) continue;
-    [daten[i], daten[i + 1], daten[i + 2]] = winterfarbe(
+    [daten[i], daten[i + 1], daten[i + 2]] = hausfarbe(
       alt[i] ?? 0,
       alt[i + 1] ?? 0,
       alt[i + 2] ?? 0,
-      false,
     );
   }
-  const grenze = Math.max(DACH_UMRISS, Math.floor(hoehe * DACH_ANTEIL));
-  for (let x = 0; x < breite; x++) {
-    const index = (y: number) => (y * breite + x) * KANAELE;
-    let y = 0;
-    while (y < hoehe && (alt[index(y) + 3] ?? 0) === 0) y++;
-    const ende = Math.min(hoehe, y + grenze);
-    for (
-      let umriss = 0;
-      y < ende && umriss < DACH_UMRISS && helligkeit(alt, index(y)) < DACH_DUNKEL;
-      umriss++
-    )
-      y++;
-    for (
-      ;
-      y < ende && (alt[index(y) + 3] ?? 0) > 0 && helligkeit(alt, index(y)) >= DACH_DUNKEL;
-      y++
-    ) {
-      const i = index(y);
+  const hauben = Array.from({ length: breite }, (_, x) => haube(alt, breite, hoehe, x));
+  hauben.forEach(([anfang, eigenesEnde], x) => {
+    const nachbarn = hauben.slice(Math.max(0, x - DACH_GLAETTUNG), x + DACH_GLAETTUNG + 1);
+    const ende = Math.min(eigenesEnde, ...nachbarn.filter(([a, e]) => a < e).map(([, e]) => e));
+    for (let y = anfang; y < ende; y++) {
+      const i = (y * breite + x) * KANAELE;
       [daten[i], daten[i + 1], daten[i + 2]] = schneeton(
         alt[i] ?? 0,
         alt[i + 1] ?? 0,
         alt[i + 2] ?? 0,
       );
     }
-  }
+  });
 }

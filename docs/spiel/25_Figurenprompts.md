@@ -190,18 +190,20 @@ Attached is the finished neutral portrait of this character (from step 1). Draw 
 - **Rolle:** Mutter des Helden, Krankenpflegerin; spielte als Jugendliche Turniere.
 - **Akt:** 1–4
 - **Größe:** erwachsen
-- **Aussehen:** Roman (Haare mit Stift hochgesteckt, Hände in den Ärmeln der Strickjacke); Hautton frei
+- **Aussehen:** offenes, schulterlanges braunes Haar mit Seitenscheitel, Hände in den Ärmeln der
+  Strickjacke; Hautton frei. Seit 30.11.2026 (Befund des Autors) überall offenes Haar wie die
+  Spielfigur, kein hochgesteckter Dutt mit Stift mehr (das Blatt von Mitte November hatte ihn).
 
 PixelLab:
 
 ```
-woman in her early forties, warm and tired, light brown skin, dark brown hair pinned up loosely with a pencil, soft eyes, faded teal hospital scrubs top under an oatmeal knitted cardigan with long sleeves, dark trousers, white clogs, slightly stylized proportions with a larger head (about one third of the body height), detailed expressive face with clear eyes, eyebrows and mouth, soft shading
+woman in her early forties, warm and tired, light brown skin, open shoulder-length dark brown hair with a side parting, soft eyes, faded teal hospital scrubs top under an oatmeal knitted cardigan with long sleeves, dark trousers, white clogs, slightly stylized proportions with a larger head (about one third of the body height), detailed expressive face with clear eyes, eyebrows and mouth, soft shading
 ```
 
 Gemini, Schritt 1, neutral (zwei Vorlagen anhängen: Stilvorlage_Portraet.png und das Standbild south):
 
 ```
-Two images are attached. Image 1 is the STYLE reference: finished portraits of another character from our game; use it only for drawing style, pixel size and level of detail, NOT for face, hair or clothes. Image 2 is the tiny 32-pixel game sprite of THIS character; use it only for skin tone, hair colour, hairstyle and clothes, and do NOT copy its coarse blocky pixels. Draw ONE square portrait of this character, head and shoulders from the front, looking at the viewer, neutral expression. Pixel art at about 64x64 pixels, exactly as fine as image 1: clear eyes with a highlight, eyebrows, nose, expressive mouth, and the HAIR drawn in fine strands with 3-4 shades and highlights, never in big blocks. Hard pixel edges, no blur, dark outline, flat bright green background #00FF00, no text, no letters anywhere (also not on clothes). The character: Frau Anfang vierzig, müde und warm, hellbraune Haut, dunkelbraunes Haar mit einem Bleistift locker hochgesteckt, beige Strickjacke mit langen Ärmeln über türkisfarbenem Pflegeoberteil.
+Two images are attached. Image 1 is the STYLE reference: finished portraits of another character from our game; use it only for drawing style, pixel size and level of detail, NOT for face, hair or clothes. Image 2 is the tiny 32-pixel game sprite of THIS character; use it only for skin tone, hair colour, hairstyle and clothes, and do NOT copy its coarse blocky pixels. Draw ONE square portrait of this character, head and shoulders from the front, looking at the viewer, neutral expression. Pixel art at about 64x64 pixels, exactly as fine as image 1: clear eyes with a highlight, eyebrows, nose, expressive mouth, and the HAIR drawn in fine strands with 3-4 shades and highlights, never in big blocks. Hard pixel edges, no blur, dark outline, flat bright green background #00FF00, no text, no letters anywhere (also not on clothes). The character: Frau Anfang vierzig, müde und warm, hellbraune Haut, offenes, schulterlanges braunes Haar mit Seitenscheitel (kein Dutt, kein Stift im Haar), beige Strickjacke mit langen Ärmeln über türkisfarbenem Pflegeoberteil.
 ```
 
 Gemini, Schritt 2, Porträtblatt 3×2 (im selben Chat, Vorlage: das neutrale Porträt aus Schritt 1):

@@ -12706,7 +12706,7 @@
      "name": "moewen",
      "type": "tier",
      "x": 640,
-     "y": 160,
+     "y": 144,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -13018,7 +13018,7 @@
     },
     {
      "id": 29,
-     "name": "sa8LadenA",
+     "name": "ca8Markt6",
      "type": "moebel",
      "x": 448,
      "y": 192,
@@ -13064,7 +13064,7 @@
     },
     {
      "id": 31,
-     "name": "sa8LadenB",
+     "name": "ca8Markt1",
      "type": "moebel",
      "x": 688,
      "y": 192,
@@ -13240,7 +13240,7 @@
     },
     {
      "id": 38,
-     "name": "sa8LadenD",
+     "name": "ca8Markt9",
      "type": "moebel",
      "x": 496,
      "y": 512,

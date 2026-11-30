@@ -44,7 +44,7 @@ Rändern schon rot, als hätte jemand sie in Farbe getaucht und wieder herausgez
 
 Dahinter, irgendwo hinter den Dächern, rauschte etwas. Erst dachte ich, es wäre eine Straße.
 
-„Der Wasserfall“, sagte Mama. Sie stand in der Tür, die Haare mit einem Stift hochgesteckt, und
+„Der Wasserfall“, sagte Mama. Sie stand in der Tür, einen Stift hinter dem Ohr, und
 sah aus wie nach einer Nachtschicht. „Daher der Name. Man gewöhnt sich dran, sagt die Maklerin.
 Nach einer Woche hört man ihn nicht mehr.“
 

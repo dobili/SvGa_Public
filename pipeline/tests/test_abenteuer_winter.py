@@ -96,7 +96,7 @@ def test_dachschnee_wie_in_der_app():
     from pipeline.abenteuer.winter import dachschnee
 
     breite, hoehe, pixel = _probebaum((180, 60, 50))
-    assert _pruefsumme(dachschnee(breite, hoehe, pixel)) == 608170085
+    assert _pruefsumme(dachschnee(breite, hoehe, pixel)) == 495197706
 
 
 def test_sorte_und_jahreszeit():
@@ -111,3 +111,41 @@ def test_sorte_und_jahreszeit():
     assert jahreszeit({"jahreszeit": "sommer"}) is None
     befunde = winterbefunde({"jahreszeit": "winter_mild", "objekte": [{"moebel": "wg4BlumeBlau"}]})
     assert len(befunde) == 1
+
+
+def test_gruenes_dach_bekommt_eine_haube_statt_rauschen():
+    # Sichtprüfung 30.11.2026: Das grüne Blechdach des Pavillons in Riverton zerfiel im Schnee zu
+    # Pixelrauschen. Unter der Haube bleibt Grün jetzt Wintergrün, kein Pixel wird Schnee.
+    from pipeline.abenteuer.winter import dachschnee, winterlaub
+
+    gruen, rippe = (110, 160, 120, 255), (40, 60, 45, 255)
+    breite, hoehe = 5, 10
+    pixel = [rippe if y == 3 else gruen for y in range(hoehe) for _ in range(breite)]
+    neu = dachschnee(breite, hoehe, pixel)
+    unter = {neu[y * breite + x] for y in range(4, hoehe) for x in range(breite)}
+    assert unter == {(*winterlaub(*gruen[:3]), 255)}
+    assert len({neu[y * breite + x] for y in range(3) for x in range(breite)}) == 1  # Haube oben
+
+
+# Paketwasser (LimeZu): die häufigsten Töne im Kanal von Riverton (gemessen 30.11.2026) und der aus
+# wasserton.py. (60, 163, 178) wurde mit dem Kanalton Farbton 0,449 und im Winter Schnee.
+PAKETWASSER = ((60, 163, 178), (54, 154, 176), (54, 144, 174), (66, 178, 196))
+
+
+@pytest.mark.parametrize("zeit", ["winter", "winter_mild"])
+def test_wasser_bleibt_im_winter_wasser(zeit):
+    # Sichtprüfung 30.11.2026: In Riverton (Kanalton, Winter) war alles Wasser Schnee, mit Boot und
+    # Enten darauf. Jeder Wasserton bleibt in jeder Jahreszeit Wasser: Farbton blaugrün, gesättigt.
+    import colorsys
+
+    from pipeline.abenteuer.kartenbild import jahreszeitlich
+    from pipeline.abenteuer.wasserton import TOENE
+
+    bild = Image.new("RGBA", (16, 16))
+    bild.putdata([(*PAKETWASSER[i % len(PAKETWASSER)], 255) for i in range(16 * 16)])
+    for art in [None, *TOENE]:
+        szene = {"jahreszeit": zeit, **({"wasserton": art} if art else {})}
+        fertig = jahreszeitlich(bild, szene, {(0, 0): ("wasser", [1, 36])})
+        for r, g, b, _ in set(fertig.get_flattened_data()):
+            h, _, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+            assert 0.38 <= h <= 0.66 and s > 0.1, (art, zeit, (r, g, b))

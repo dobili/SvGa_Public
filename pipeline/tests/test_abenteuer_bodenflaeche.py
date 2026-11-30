@@ -67,6 +67,50 @@ def test_jeder_boden_ausser_wasser_hat_eine_variation():
     assert ohne == []
 
 
+def _nadelplatz(fuge: bool) -> tuple[Image.Image, dict, dict]:
+    """Ein Nadelboden 10 × 6 aus verrauschten, verschiedenen Feldern, mit oder ohne dunkle Randspalte."""
+    import random
+
+    zufall = random.Random(7)
+    bild = Image.new("RGBA", (BREIT * K, HOCH * K))
+    bild.putdata([(110 + zufall.randint(-12, 12), 62, 50, 255) for _ in range(BREIT * K * HOCH * K)])
+    if fuge:
+        for x in range(BREIT):
+            for y in range(HOCH * K):
+                bild.putpixel((x * K + K - 1, y), (76, 49, 53, 255))
+    gezeichnet = {(x, y): ("nadelstreu", [0, 0]) for x in range(BREIT) for y in range(HOCH)}
+    return bild, gezeichnet, {"nadelstreu": {"feld": [0, 0], "variation": {"koernung": 1.5}}}
+
+
+def test_fugen_an_den_kachelgrenzen_sind_befund():
+    # Sichtprüfung 30.11.2026: Die Nadelstreu hatte eine dunkle Randspalte; jedes Feld war anders,
+    # deshalb fand die Prüfung auf gleiche Felder das Fugengitter nicht.
+    bild, gezeichnet, boeden = _nadelplatz(fuge=True)
+    assert B.gleiche_flaechen(bild, gezeichnet) == []
+    funde = B.fugenbefunde(bild, gezeichnet, boeden)
+    assert [(f[0], f[3]) for f in funde] == [("nadelstreu", (0, 0))]
+    assert B.fugenbefunde(*_nadelplatz(fuge=False)) == []
+
+
+def test_pflaster_darf_fugen_haben():
+    bild, gezeichnet, _ = _nadelplatz(fuge=True)
+    gezeichnet = {ort: ("pflaster", feld) for ort, (_, feld) in gezeichnet.items()}
+    assert B.fugenbefunde(bild, gezeichnet, {"pflaster": {"feld": [0, 0]}}) == []
+
+
+def test_angleichen_nimmt_die_randfuge():
+    from pipeline.abenteuer.kachelnaht import angeglichen, gedreht, mittelfarbe
+
+    bild, gezeichnet, boeden = _nadelplatz(fuge=True)
+    kachel = bild.crop((0, 0, K, K))
+    ziel = mittelfarbe([kachel])
+    for x in range(BREIT):
+        for y in range(HOCH):
+            teil = gedreht(angeglichen(bild.crop((x * K, y * K, (x + 1) * K, (y + 1) * K)), ziel), x + y)
+            bild.paste(teil, (x * K, y * K))
+    assert B.fugenbefunde(bild, gezeichnet, boeden) == []
+
+
 def test_befundtext():
     befund = B.Befund("jahrmarkt-festplatz", "jahrmarkt.festplatz", "erde", (9, 9), "1400 gleiche Felder")
     assert befund.text() == "jahrmarkt-festplatz: erde bei 9,9: 1400 gleiche Felder"

@@ -3,7 +3,7 @@
   "art": "aussen",
   "musikquellen": ["strassenmusiker"],
   "viertel": true,
-  "beschreibung": "Die Altstadt von Silicon Bay im Winter, ein Viertel westlich des Campus; es ist kalt und klar, Schnee liegt keiner (Glas und Kälte statt Schnee, RO21). Die Straße läuft von Ost nach West, mit Mittellinie und zwei Zebrastreifen an den Gassen; am nördlichen Gehweg Laternen in festen Abständen. Nördlich die Ladenzeile: Bäckerei, Polizeiwache, ein schmales Mietshaus, ein Wohnhaus, ein Laden, das Postamt, ein zweiter Laden, der Musikladen, ein Wohnhaus und die Metzgerei; dahinter Gärten mit Bäumen und zwei Gartenschuppen bis zur Hecke an der Nordgrenze. Die Ladenschilder sind englisch wie überall in Silicon Bay. Südlich hinter einer Hecke mit zwei Gassen die Häuser mit der Front zum Marktplatz: Angelladen, Wohnhaus, ein kleiner Garten, Eisenwarenladen, ein Laden, ein Garten mit Baum, der Kaffeekiosk in Form eines Bechers, ein Wohnhaus, die Eisdiele und ein Wohnhaus. Der Marktplatz hat einen Rand aus Steinplatten: zwei Stände voller Obst und Gemüse mit Händlerin und Händler, Bäume mit Baumscheiben, der Brunnen mit zwei Bänken, die zu ihm schauen, eine Kreidezeichnung, ein Straßenmusiker mit Gitarrenkoffer und im Osten ein geschmückter Weihnachtsbaum. Ganz im Süden der Park hinter einer Hecke mit drei Durchgängen, mit einem Weg aus Steinplatten, Bänken, Bäumen. Erster Eindruck (27.11.2026): Auf den Flachdächern der Altstadt stehen Klimageräte, Lüftungsanlagen, Dachluken, Rohre und Pflanzkästen. Der Weihnachtsbaum auf dem Platz ist groß, mit Lichterkette und Stern im Holzkübel. In den Gärten hinter den Häusern hängen an drei Stellen Wäscheleinen.",
+  "beschreibung": "Die Altstadt von Silicon Bay im Winter, ein Viertel westlich des Campus; es ist kalt und klar, Schnee liegt keiner (Glas und Kälte statt Schnee, RO21). Die Straße läuft von Ost nach West, mit Mittellinie und zwei Zebrastreifen an den Gassen; am nördlichen Gehweg Laternen in festen Abständen. Nördlich die Ladenzeile: Bäckerei, Polizeiwache, ein schmales Mietshaus, ein Wohnhaus, die Apotheke, das Postamt, ein Feinkostladen, der Musikladen, ein Wohnhaus und die Metzgerei; dahinter Gärten mit Bäumen und zwei Gartenschuppen bis zur Hecke an der Nordgrenze. Die Ladenschilder sind englisch wie überall in Silicon Bay. Südlich hinter einer Hecke mit zwei Gassen die Häuser mit der Front zum Marktplatz: Angelladen, Wohnhaus, ein kleiner Garten, Eisenwarenladen, ein Spielwarenladen, ein Garten mit Baum, der Kaffeekiosk in Form eines Bechers, ein Wohnhaus, die Eisdiele und ein Wohnhaus. Der Marktplatz hat einen Rand aus Steinplatten: zwei Stände voller Obst und Gemüse mit Händlerin und Händler, Bäume mit Baumscheiben, der Brunnen mit zwei Bänken, die zu ihm schauen, eine Kreidezeichnung, ein Straßenmusiker mit Gitarrenkoffer und im Osten ein geschmückter Weihnachtsbaum. Ganz im Süden der Park hinter einer Hecke mit drei Durchgängen, mit einem Weg aus Steinplatten, Bänken, Bäumen. Erster Eindruck (27.11.2026): Auf den Flachdächern der Altstadt stehen Klimageräte, Lüftungsanlagen, Dachluken, Rohre und Pflanzkästen. Der Weihnachtsbaum auf dem Platz ist groß, mit Lichterkette und Stern im Holzkübel. In den Gärten hinter den Häusern hängen an drei Stellen Wäscheleinen.",
   "boden": "pflaster",
   "wandart": "stein",
   "boeden": {
@@ -225,7 +225,7 @@
       "feld": [21, 8]
     },
     {
-      "moebel": "sa8LadenA",
+      "moebel": "ca8Markt6",
       "feld": [28, 12],
       "id": "ladenA"
     },
@@ -234,7 +234,7 @@
       "feld": [35, 8]
     },
     {
-      "moebel": "sa8LadenB",
+      "moebel": "ca8Markt1",
       "feld": [43, 12],
       "id": "ladenB"
     },
@@ -317,7 +317,7 @@
       ]
     },
     {
-      "moebel": "sa8LadenD",
+      "moebel": "ca8Markt9",
       "feld": [31, 32],
       "id": "ladenD"
     },
@@ -1397,7 +1397,7 @@
     {
       "name": "moewen",
       "typ": "tier",
-      "feld": [40, 10],
+      "feld": [40, 9],
       "eigenschaften": {
         "von": "10,2",
         "bis": "66,8",

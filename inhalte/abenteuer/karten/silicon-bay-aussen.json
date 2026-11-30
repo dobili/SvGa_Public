@@ -21185,6 +21185,11 @@
    "name": "kennung",
    "type": "string",
    "value": "siliconBay.aussen"
+  },
+  {
+   "name": "jahreszeit",
+   "type": "string",
+   "value": "winter_mild"
   }
  ]
 }

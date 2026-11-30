@@ -653,7 +653,10 @@
       ],
       "saum": "fransen",
       "variation": {
-        "koernung": 1.5
+        "angleichen": true,
+        "drehen": true,
+        "koernung": 1.5,
+        "wolken": 0.035
       }
     },
     "pflasterNass": {

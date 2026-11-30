@@ -149,22 +149,42 @@ def fahlfarbe(r: int, g: int, b: int) -> tuple[int, int, int]:
 DACH_ANTEIL = 0.6
 DACH_UMRISS = 2
 DACH_DUNKEL = 0.25
+DACH_GLAETTUNG = 2  # Spalten links und rechts, mit denen sich die Haube angleicht
+
+
+def _hausfarbe(r: int, g: int, b: int) -> tuple[int, int, int]:
+    """Häuser außerhalb der Schneehaube: Grün wird Wintergrün, sonst wie ``winterfarbe`` ohne Wasser.
+
+    Warum: Sonst wurde jedes gesättigte Grün eines Hauses zu Schnee, das schwach gesättigte blieb grün;
+    das grüne Blechdach des Pavillons in Riverton zerfiel so zu Pixelrauschen (Sichtprüfung 30.11.2026)."""
+    return winterlaub(r, g, b) if _laub(r, g, b)[0] else winterfarbe(r, g, b, wasser=False)
 
 
 def dachschnee(breite: int, hoehe: int, pixel: list[tuple[int, int, int, int]]) -> list:
-    """Schnee auf dem Dach (Regel oben), der Rest wie ``winterfarbe`` ohne Wasser.
+    """Schnee auf dem Dach (Regel oben), der Rest wie ``_hausfarbe``.
+    Die Haube endet in keiner Spalte tiefer als in den Spalten bis ``DACH_GLAETTUNG`` daneben (sonst
+    liefen in Spalten ohne dunkle Linie weiße Streifen übers Dach, Pavillon Riverton 30.11.2026).
     Beispiel: Spalte aus Umriss, 5 roten Ziegeln, dunkler Traufe, Wand → Umriss, 5 Schnee, Traufe, Wand."""
-    neu = [(*winterfarbe(*p[:3], wasser=False), p[3]) if p[3] else p for p in pixel]
-    grenze = max(DACH_UMRISS, math.floor(hoehe * DACH_ANTEIL))
-    for x in range(breite):
-        y = next((y for y in range(hoehe) if pixel[y * breite + x][3]), hoehe)
-        ende, umriss = min(hoehe, y + grenze), 0
-        while y < ende and umriss < DACH_UMRISS and _hell(pixel[y * breite + x]) < DACH_DUNKEL:
-            y, umriss = y + 1, umriss + 1
-        while y < ende and pixel[y * breite + x][3] and _hell(pixel[y * breite + x]) >= DACH_DUNKEL:
+    neu = [(*_hausfarbe(*p[:3]), p[3]) if p[3] else p for p in pixel]
+    hauben = [_haube(pixel, breite, hoehe, x) for x in range(breite)]
+    for x, (anfang, ende) in enumerate(hauben):
+        nachbarn = hauben[max(0, x - DACH_GLAETTUNG) : x + DACH_GLAETTUNG + 1]
+        ende = min([ende] + [e for a, e in nachbarn if a < e])
+        for y in range(anfang, ende):
             neu[y * breite + x] = (*_schneeton(*pixel[y * breite + x][:3]), pixel[y * breite + x][3])
-            y += 1
     return neu
+
+
+def _haube(pixel: list, breite: int, hoehe: int, x: int) -> tuple[int, int]:
+    """Zeilen (von, bis) der Schneehaube in Spalte ``x``: nach dem Umriss bis zur dunklen Linie."""
+    y = next((y for y in range(hoehe) if pixel[y * breite + x][3]), hoehe)
+    ende, umriss = min(hoehe, y + max(DACH_UMRISS, math.floor(hoehe * DACH_ANTEIL))), 0
+    while y < ende and umriss < DACH_UMRISS and _hell(pixel[y * breite + x]) < DACH_DUNKEL:
+        y, umriss = y + 1, umriss + 1
+    anfang = y
+    while y < ende and pixel[y * breite + x][3] and _hell(pixel[y * breite + x]) >= DACH_DUNKEL:
+        y += 1
+    return anfang, y
 
 
 def _hell(p: tuple) -> float:

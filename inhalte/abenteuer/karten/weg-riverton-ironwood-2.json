@@ -25383,6 +25383,11 @@
    "name": "kennung",
    "type": "string",
    "value": "wegRivertonIronwood.bruecke"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "kanal"
   }
  ]
 }

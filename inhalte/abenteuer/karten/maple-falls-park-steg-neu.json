@@ -5869,6 +5869,11 @@
    "value": "nadelMapleFalls >= 1"
   },
   {
+   "name": "wasserton",
+   "type": "string",
+   "value": "bach"
+  },
+  {
    "name": "sperren",
    "type": "string",
    "value": "43,18;43,19"

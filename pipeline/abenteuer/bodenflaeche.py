@@ -9,6 +9,13 @@ Gemessen wird am gezeichneten Hintergrund (wie ihn das Spiel bekommt, ohne Winte
   in der jedes Feld pixelgleich ist.
 - „Stoßfugen übereinander“: Holzboden, dessen Stoßfugen in ``STAPEL`` Brettreihen genau
   übereinander liegen (das Kästchenmuster der Dielen).
+- „Fugen an den Kachelgrenzen“ (seit 30.11.2026): Naturboden, in dem eine Linie (Spalte oder
+  Zeile, 16 Pixel lang) viel öfter genau auf der Kachelgrenze deutlich dunkler oder heller ist als
+  ihre Nachbarn zwei Pixel daneben als irgendwo innerhalb der Kachel. Warum: Die gemalte Nadelstreu
+  war nicht nahtlos (dunkle Randspalten); jedes Feld war anders, die Prüfung auf gleiche Felder
+  schlug deshalb nicht an, und auf allen Waldkarten lief ein Fugengitter durch den Boden
+  (Sichtprüfung 30.11.2026). Beläge mit Fugen von Natur (Pflaster, Fliesen, Dielen) stehen in
+  ``FUGENBELAG`` und werden hier nicht gemessen.
 Ausnahmen stehen mit Grund in ``AUSNAHMEN`` (Boden) und ``GEPRUEFT`` (Karte und Boden).
 
 Aufruf: ``python -m pipeline.abenteuer.bodenflaeche [--privat PRIVAT] [--alle] [SZENE …]``
@@ -25,11 +32,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from unittest import mock
 
+import numpy as np
 from PIL import Image
 
 from pipeline.abenteuer import kartenbild
 from pipeline.abenteuer.bodenraster import randergaenzt
-from pipeline.abenteuer.bodenvariation import lade_kachel, variiere
+from pipeline.abenteuer.bodenvariation import innenkachel, lade_kachel, variiere
 from pipeline.abenteuer.bretterverband import gemessene_stoesse, gestapelt
 from pipeline.abenteuer.kartenbau import INHALTE, K, lade, raster
 from pipeline.abenteuer.strasse import markiere
@@ -39,6 +47,21 @@ GLEICHE_FELDER = 24
 # So viele Stoßfugen genau übereinander sind das Kästchenmuster.
 STAPEL = 3
 UMGEBUNG = "SVGA_PRIVAT"
+# Eine Linie ist Fuge, wenn sie um mehr als so viel (Helligkeit 0 bis 255) dunkler oder heller ist
+# als beide Linien zwei Pixel daneben.
+FUGE_SPRUNG = 8
+# Befund, wenn auf den Kachelgrenzen mehr als FUGE_ANTEIL der Linien Fugen sind und das mehr als
+# FUGE_VERHAELTNIS-mal so oft wie innen. Messung 30.11.2026: Nadelstreu 16 % und 9- bis 10-mal,
+# alle anderen Naturböden höchstens 5 % und 3-mal (Schotter in Cedar Creek: 2 % und 2,9-mal).
+FUGE_ANTEIL, FUGE_VERHAELTNIS = 0.05, 4
+# Weniger Grenzen misst die Fugenprüfung nicht (zu wenig für eine Häufigkeit).
+FUGE_MINDESTENS = 30
+# Böden, deren Kacheln Fugen auf der Grenze haben sollen (Steine, Platten, Bretter, Webkante).
+FUGENBELAG = {
+    "asphalt", "asphaltMitte", "asphaltMitteSenkrecht", "dielen", "fliesenGrau", "fliesenWeiss",
+    "hallenboden", "holzDunkel", "holzHell", "landstrasse", "pflaster", "pflasterNass",
+    "pflasterWeich", "platten", "stein", "teppichBlau", "teppichRot",
+}  # fmt: skip
 
 # Böden, die diese Prüfung nicht misst, mit Grund.
 AUSNAHMEN = {
@@ -120,6 +143,60 @@ def stossbefunde(bild: Image.Image, gezeichnet: dict, boeden: dict) -> list[tupl
     return funde
 
 
+def _linienfugen(L: np.ndarray, links: tuple[int, int], schritt: tuple[int, int]) -> tuple[int, int]:
+    """Fugen in drei Feldern hintereinander ab Feld ``links`` in Richtung ``schritt``.
+
+    Ausgabe: (Fugen auf den beiden Kachelgrenzen, Fugen innen); gemessen an Linien 2 bis 45.
+    """
+    x, y = links
+    if schritt == (1, 0):
+        streifen = L[y * K : (y + 1) * K, x * K : (x + 3) * K]
+    else:
+        streifen = L[y * K : (y + 3) * K, x * K : (x + 1) * K].T
+    linie = streifen.mean(axis=0)
+    grenze = innen = 0
+    for c in range(2, 3 * K - 2):
+        nachbarn = (linie[c - 2], linie[c + 2])
+        fuge = linie[c] < min(nachbarn) - FUGE_SPRUNG or linie[c] > max(nachbarn) + FUGE_SPRUNG
+        if c % K in (0, K - 1):
+            grenze += fuge
+        else:
+            innen += fuge
+    return grenze, innen
+
+
+def fugenbefunde(bild: Image.Image, gezeichnet: dict, boeden: dict) -> list[tuple]:
+    """Naturböden mit Fugen auf den Kachelgrenzen: (Boden, Anteil auf der Grenze, Verhältnis, Feld).
+
+    Zweck: findet nicht nahtlose Texturen, deren Felder alle verschieden sind (``gleiche_flaechen``
+    sieht sie nicht). Eingaben wie ``gleiche_flaechen``, dazu die Böden aus materialien.json.
+    Gemessen wird nur an Innenkacheln, je drei hintereinander (waagrecht und senkrecht).
+    Beispiel: Nadelstreu im Zedernpfad vor dem 30.11.2026: 16,8 % der Grenzlinien, 9,2-mal so oft
+    wie innen. Sonderfall: ``FUGENBELAG`` und Wasser werden nicht gemessen.
+    """
+    L = np.asarray(bild.convert("RGB"), dtype=np.float64).mean(axis=2)
+    je_boden: dict[str, set] = {}
+    for ort, (name, feld) in gezeichnet.items():
+        gemessen = name in boeden and name not in FUGENBELAG and not ausgenommen(name)
+        if gemessen and innenkachel(boeden[name], feld):
+            je_boden.setdefault(name, set()).add(ort)
+    funde = []
+    for name, felder in sorted(je_boden.items()):
+        grenze = innen = zahl = 0
+        for x, y in sorted(felder, key=lambda f: (f[1], f[0])):
+            for dx, dy in ((1, 0), (0, 1)):
+                if {(x + dx, y + dy), (x + 2 * dx, y + 2 * dy)} <= felder:
+                    g, i = _linienfugen(L, (x, y), (dx, dy))
+                    grenze, innen, zahl = grenze + g, innen + i, zahl + 1
+        if zahl < FUGE_MINDESTENS:
+            continue
+        anteil = grenze / (4 * zahl)
+        verhaeltnis = anteil / max(innen / ((3 * K - 4 - 4) * zahl), 1e-3)
+        if anteil > FUGE_ANTEIL and verhaeltnis > FUGE_VERHAELTNIS:
+            funde.append((name, anteil, verhaeltnis, min(felder, key=lambda f: (f[1], f[0]))))
+    return funde
+
+
 @functools.cache
 def _bogen(pfad: Path) -> Image.Image:
     """Ein Kachelbogen, nur einmal geladen."""
@@ -149,13 +226,24 @@ def bodenbild(szene: dict, privat: Path, materialien: dict) -> tuple[Image.Image
 def pruefe_szene(name: str, szene: dict, privat: Path, materialien: dict) -> list[Befund]:
     """Die Befunde einer Szene (Dateiname ``name``), ohne die Ausnahmen in ``GEPRUEFT``."""
     bild, gezeichnet = bodenbild(szene, privat, materialien)
-    funde = [
-        (boden, feld, f"{groesse} gleiche Felder am Stück (höchstens {GLEICHE_FELDER})")
-        for boden, groesse, feld in gleiche_flaechen(bild, gezeichnet)
-    ] + [
-        (boden, feld, f"Stoßfugen an {zahl} Stellen in {STAPEL} Reihen übereinander")
-        for boden, zahl, feld in stossbefunde(bild, gezeichnet, materialien["boeden"])
-    ]
+    funde = (
+        [
+            (boden, feld, f"{groesse} gleiche Felder am Stück (höchstens {GLEICHE_FELDER})")
+            for boden, groesse, feld in gleiche_flaechen(bild, gezeichnet)
+        ]
+        + [
+            (boden, feld, f"Stoßfugen an {zahl} Stellen in {STAPEL} Reihen übereinander")
+            for boden, zahl, feld in stossbefunde(bild, gezeichnet, materialien["boeden"])
+        ]
+        + [
+            (
+                boden,
+                feld,
+                f"Fugen an den Kachelgrenzen: {anteil:.0%} der Grenzlinien, {mal:.1f}-mal wie innen",
+            )
+            for boden, anteil, mal, feld in fugenbefunde(bild, gezeichnet, materialien["boeden"])
+        ]
+    )
     return [
         Befund(name, szene["karte"], boden, feld, was)
         for boden, feld, was in funde

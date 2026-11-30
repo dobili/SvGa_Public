@@ -20411,6 +20411,11 @@
    "name": "jahreszeit",
    "type": "string",
    "value": "winter_mild"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "meer"
   }
  ]
 }

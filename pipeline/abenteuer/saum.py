@@ -163,23 +163,28 @@ def _fransen(px, x: int, y: int, dx: int, dy: int) -> None:
 ZEICHNER = {"randstein": _randstein, "bankett": _bankett, "weich": _weich, "fransen": _fransen}
 
 
-def saeume(bild, gezeichnet: dict, boeden: dict, ohne: frozenset = frozenset()) -> int:
+def saeume(
+    bild, gezeichnet: dict, boeden: dict, ohne: frozenset = frozenset(), unter_bild: dict | None = None
+) -> int:
     """Zeichnet alle Säume ins Bodenbild und gibt die Zahl der gezeichneten Kanten zurück.
 
     Eingaben: ``bild`` (Pillow, K Pixel je Feld), ``gezeichnet`` aus ``kartenbild.hintergrund``
     (Feld → (Bodenart, Kachel)), Böden aus materialien.json, ``ohne``: Felder, die ausgelassen
-    werden (Quadrate runder Kehren, dort zeichnet kehren.py den Rand).
+    werden (Quadrate runder Kehren, dort zeichnet kehren.py den Rand); ``unter_bild``: Felder, auf
+    denen ein Bild den Boden weiterführt (Schrägstück der Landstraße, Feld → Bodenart). Sie zählen
+    als Nachbar mit diesem Boden, bekommen selbst aber keinen Saum.
     Beispiel: Flohmarktplatz aus Pflaster im Gras → ringsum eine Reihe Kantensteine.
     Sonderfall: Felder ohne Eintrag in ``gezeichnet`` (Felswand, Klippe) sind kein Nachbar.
     """
     px, kanten = bild.load(), 0
+    nachbarn = {**gezeichnet, **{f: (art, None) for f, art in (unter_bild or {}).items()}}
     # Erst die weichen Ränder, dann Bankett, zuletzt Randsteine: Steine liegen obenauf.
     for art_saum in ("fransen", "weich", "bankett", "randstein"):
         for (x, y), (art, _) in gezeichnet.items():
             if (x, y) in ohne:
                 continue
             for dx, dy in RICHTUNGEN:
-                nachbar = gezeichnet.get((x + dx, y + dy), (None, None))[0]
+                nachbar = nachbarn.get((x + dx, y + dy), (None, None))[0]
                 if saumart(boeden, art, nachbar) == art_saum:
                     ZEICHNER[art_saum](px, x, y, dx, dy)
                     kanten += 1

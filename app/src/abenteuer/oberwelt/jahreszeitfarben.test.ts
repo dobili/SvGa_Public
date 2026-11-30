@@ -69,7 +69,7 @@ describe("Schnee auf Dächern", () => {
   it("rechnet wie die Pipeline", () => {
     const haus = probebaum([180, 60, 50]);
     dachschnee(haus, BREITE, HOEHE);
-    expect(pruefsumme(haus)).toBe(608170085);
+    expect(pruefsumme(haus)).toBe(495197706);
   });
 });
 

@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 97,
+ "nextobjectid": 96,
  "layers": [
   {
    "id": 1,
@@ -2888,7 +2888,7 @@
      "name": "sb8StuhlRechts",
      "type": "moebel",
      "x": 16,
-     "y": 249,
+     "y": 238,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -2897,7 +2897,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 273
+       "value": 262
       },
       {
        "name": "kollision",
@@ -2911,7 +2911,7 @@
      "name": "sb8StuhlLinks",
      "type": "moebel",
      "x": 60,
-     "y": 249,
+     "y": 238,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -2920,7 +2920,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 273
+       "value": 262
       },
       {
        "name": "kollision",
@@ -3483,29 +3483,6 @@
     },
     {
      "id": 87,
-     "name": "cr9BordL2",
-     "type": "moebel",
-     "x": 400,
-     "y": 160,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 88,
      "name": "cr9BordQ6",
      "type": "moebel",
      "x": 16,
@@ -3528,7 +3505,7 @@
      ]
     },
     {
-     "id": 89,
+     "id": 88,
      "name": "cr9BordQ10",
      "type": "moebel",
      "x": 144,
@@ -3551,7 +3528,7 @@
      ]
     },
     {
-     "id": 90,
+     "id": 89,
      "name": "cr9BordQ4",
      "type": "moebel",
      "x": 336,
@@ -3574,7 +3551,7 @@
      ]
     },
     {
-     "id": 91,
+     "id": 90,
      "name": "mf7Buecherregal",
      "type": "moebel",
      "x": 240,
@@ -3597,7 +3574,7 @@
      ]
     },
     {
-     "id": 92,
+     "id": 91,
      "name": "sb8Pflanze",
      "type": "moebel",
      "x": 96,
@@ -3620,7 +3597,7 @@
      ]
     },
     {
-     "id": 93,
+     "id": 92,
      "name": "rv8GlastuerSued",
      "type": "moebel",
      "x": 128,
@@ -3648,7 +3625,7 @@
      ]
     },
     {
-     "id": 94,
+     "id": 93,
      "name": "cc4Fussmatte",
      "type": "moebel",
      "x": 128,
@@ -3671,7 +3648,7 @@
      ]
     },
     {
-     "id": 95,
+     "id": 94,
      "name": "cc4Fussmatte",
      "type": "moebel",
      "x": 144,
@@ -3694,7 +3671,7 @@
      ]
     },
     {
-     "id": 96,
+     "id": 95,
      "name": "sb5BildschirmC",
      "type": "moebel",
      "x": 144,

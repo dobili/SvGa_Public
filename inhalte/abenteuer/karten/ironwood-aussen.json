@@ -23138,6 +23138,11 @@
    "name": "kennung",
    "type": "string",
    "value": "ironwood.aussen"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "kanal"
   }
  ]
 }

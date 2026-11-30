@@ -15022,6 +15022,11 @@
    "value": "cedarCreek.aussen"
   },
   {
+   "name": "wasserton",
+   "type": "string",
+   "value": "bach"
+  },
+  {
    "name": "sperren",
    "type": "string",
    "value": "57,12;57,13;58,13"

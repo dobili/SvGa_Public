@@ -11502,6 +11502,11 @@
    "value": "pinewoodCamp.aussen"
   },
   {
+   "name": "wasserton",
+   "type": "string",
+   "value": "see"
+  },
+  {
    "name": "sperren",
    "type": "string",
    "value": "32,1;43,1;50,1;55,1;32,2;43,2;50,2;55,2;32,3;37,3;38,3;43,3;50,3;55,3;33,4;37,4;39,4;43,4"

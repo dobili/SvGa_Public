@@ -15056,11 +15056,11 @@
     },
     {
      "id": 283,
-     "name": "mf20GartentorEisenOffenVorgarten",
+     "name": "mf20GartentorEisenZuVorgarten",
      "type": "moebel",
-     "x": 206,
+     "x": 192,
      "y": 352,
-     "width": 53,
+     "width": 67,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -15073,17 +15073,17 @@
       {
        "name": "kollision",
        "type": "bool",
-       "value": false
+       "value": true
       }
      ]
     },
     {
      "id": 284,
-     "name": "mf20GartentorEisenOffenVorgarten",
+     "name": "mf20GartentorEisenZuVorgarten",
      "type": "moebel",
-     "x": 366,
+     "x": 352,
      "y": 352,
-     "width": 53,
+     "width": 67,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -15096,7 +15096,7 @@
       {
        "name": "kollision",
        "type": "bool",
-       "value": false
+       "value": true
       }
      ]
     },

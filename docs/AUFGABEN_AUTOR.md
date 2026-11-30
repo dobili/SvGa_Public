@@ -189,6 +189,13 @@ Fehler melden.
 
 ### Spiel: überall, nebenbei beim Durchspielen
 
+- [ ] N2868. **Gartentore in der Birch Lane (30.11.2026, dein Befund):** Neues geschlossenes Tor
+      aus den Latten des Zauns; das offene ist daraus abgeleitet, jeder Flügel genau halb so breit
+      wie die Öffnung (sie überlappen geschlossen nicht mehr). Geschlossen: vor Lilys Haus und vor
+      den Martínez (dort führte die Lücke nur vor die gesperrte Veranda). Offen: vor deinem Haus,
+      am Weg nach Süden und am Spielplatz. In Cedar Creek stehen die Häuser ohne Zaun und Tor;
+      falls du dort bestimmte Häuser meintest, nenn sie bitte. Schon umgesetzt, Widerspruch
+      genügt. **Antwort:** „N2868 ok“ oder was stört.
 - [ ] N2867. **Mama mit offenem Haar (30.11.2026, dein Befund):** Alle sechs Porträts von Mama
       zeigen jetzt das offene, schulterlange Haar mit Seitenscheitel wie die Spielfigur und das
       Bild bei „Wo hast du das her?“, gleiche Strickjacke, gleiches Gesicht (neu erzeugt, von mir

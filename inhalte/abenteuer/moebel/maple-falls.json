@@ -6938,8 +6938,8 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "begehbar": true,
-      "begehbar_grund": "offenes Tor in der Pforte, die Flügel stehen schräg nach hinten, der Weg dazwischen ist frei",
-      "hinweis": "Gartentor für den dunklen Eisenzaun (mf4Zaun), offen, beide Flügel um 45 Grad nach hinten (vom Betrachter weg) geöffnet; aus Palette und Stäben des Zauns gebaut (werkzeuge/gartentor_bau.py, 29.11.2026: das Gemini-Tor B23 war aus 465 × 320 verkleinert, zu grob und schmaler als die Lücke). Pfosten bündig an den Zaunenden, Zaunfuß in Bildzeile 28 wie die Zaunkachel in der unteren Bildhälfte; Lücke 37 Pixel zwischen mf4ZaunEckeRechts und mf4ZaunEckeLinks mit einer Kachel dazwischen und zwei Kacheln Öffnung (Spielplatz unten), Versatz -2"
+      "begehbar_grund": "offenes Tor in der Pforte, die Flügel stehen schräg nach hinten, der Weg dazwischen ist frei; nur dort, wo man wirklich hindurchgeht (geschlossen: mf20GartentorEisenZuVorgarten)",
+      "hinweis": "Gartentor für den dunklen Eisenzaun (mf4Zaun), offen: dieselben Flügel wie das geschlossene Tor (gartentor_zaun_zu_<breite>.png), Spalte für Spalte um 60 Grad nach hinten (vom Betrachter weg) geschwenkt, jeder Flügel so lang, wie er geschlossen breit ist (Befund des Autors 30.11.2026: die 45-Grad-Flügel waren zu lang und hätten sich geschlossen überlappt); aus Palette und Latten des Zauns gebaut (werkzeuge/gartentor_bau.py). Pfosten bündig an den Zaunenden, Zaunfuß in Bildzeile 28 wie die Zaunkachel in der unteren Bildhälfte; Lücke 37 Pixel zwischen mf4ZaunEckeRechts und mf4ZaunEckeLinks mit einer Kachel dazwischen und zwei Kacheln Öffnung (Spielplatz unten), Versatz -2"
     },
     "mf20GartentorEisenOffenSchmal": {
       "quelle": "spiel/eigene/gartentor_zaun_offen_34.png",
@@ -6950,8 +6950,8 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "begehbar": true,
-      "begehbar_grund": "offenes Tor in der Pforte, die Flügel stehen schräg nach hinten, der Weg dazwischen ist frei",
-      "hinweis": "Gartentor für den dunklen Eisenzaun (mf4Zaun), offen, beide Flügel um 45 Grad nach hinten (vom Betrachter weg) geöffnet; aus Palette und Stäben des Zauns gebaut (werkzeuge/gartentor_bau.py, 29.11.2026: das Gemini-Tor B23 war aus 465 × 320 verkleinert, zu grob und schmaler als die Lücke). Pfosten bündig an den Zaunenden, Zaunfuß in Bildzeile 28 wie die Zaunkachel in der unteren Bildhälfte; Lücke 34 Pixel zwischen mf4ZaunEckeRechts und mf5ZaunEckeObenRechts (Spielplatz oben), Versatz -2"
+      "begehbar_grund": "offenes Tor in der Pforte, die Flügel stehen schräg nach hinten, der Weg dazwischen ist frei; nur dort, wo man wirklich hindurchgeht (geschlossen: mf20GartentorEisenZuVorgarten)",
+      "hinweis": "Gartentor für den dunklen Eisenzaun (mf4Zaun), offen: dieselben Flügel wie das geschlossene Tor (gartentor_zaun_zu_<breite>.png), Spalte für Spalte um 60 Grad nach hinten (vom Betrachter weg) geschwenkt, jeder Flügel so lang, wie er geschlossen breit ist (Befund des Autors 30.11.2026: die 45-Grad-Flügel waren zu lang und hätten sich geschlossen überlappt); aus Palette und Latten des Zauns gebaut (werkzeuge/gartentor_bau.py). Pfosten bündig an den Zaunenden, Zaunfuß in Bildzeile 28 wie die Zaunkachel in der unteren Bildhälfte; Lücke 34 Pixel zwischen mf4ZaunEckeRechts und mf5ZaunEckeObenRechts (Spielplatz oben), Versatz -2"
     },
     "mf20GartentorEisenOffenVorgarten": {
       "quelle": "spiel/eigene/gartentor_zaun_offen_53.png",
@@ -6962,8 +6962,29 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "begehbar": true,
-      "begehbar_grund": "offenes Tor in der Pforte, die Flügel stehen schräg nach hinten, der Weg dazwischen ist frei",
-      "hinweis": "Gartentor für den dunklen Eisenzaun (mf4Zaun), offen, beide Flügel um 45 Grad nach hinten (vom Betrachter weg) geöffnet; aus Palette und Stäben des Zauns gebaut (werkzeuge/gartentor_bau.py, 29.11.2026: das Gemini-Tor B23 war aus 465 × 320 verkleinert, zu grob und schmaler als die Lücke). Pfosten bündig an den Zaunenden, Zaunfuß in Bildzeile 28 wie die Zaunkachel in der unteren Bildhälfte; Vorgärten der Birch Lane: Lücke 53 Pixel von mf4ZaunEckeRechts bis mf4ZaunEckeLinks, rechter Pfosten vor dem Briefkasten (mf4Briefkasten in der dritten Kachel), dahinter ein Zaunstück bis zur Ecke; Versatz -2"
+      "begehbar_grund": "offenes Tor in der Pforte, die Flügel stehen schräg nach hinten, der Weg dazwischen ist frei; nur dort, wo man wirklich hindurchgeht (geschlossen: mf20GartentorEisenZuVorgarten)",
+      "hinweis": "Gartentor für den dunklen Eisenzaun (mf4Zaun), offen: dieselben Flügel wie das geschlossene Tor (gartentor_zaun_zu_<breite>.png), Spalte für Spalte um 60 Grad nach hinten (vom Betrachter weg) geschwenkt, jeder Flügel so lang, wie er geschlossen breit ist (Befund des Autors 30.11.2026: die 45-Grad-Flügel waren zu lang und hätten sich geschlossen überlappt); aus Palette und Latten des Zauns gebaut (werkzeuge/gartentor_bau.py). Pfosten bündig an den Zaunenden, Zaunfuß in Bildzeile 28 wie die Zaunkachel in der unteren Bildhälfte; Vorgärten der Birch Lane: Lücke 53 Pixel von mf4ZaunEckeRechts bis mf4ZaunEckeLinks, rechter Pfosten vor dem Briefkasten (mf4Briefkasten in der dritten Kachel), dahinter ein Zaunstück bis zur Ecke; Versatz -2"
+    },
+    "mf20GartentorEisenZuVorgarten": {
+      "quelle": "spiel/eigene/gartentor_zaun_zu_53_kachel.png",
+      "breite": 67,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "zaun",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "maske_fein": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "....########....",
+        "....########....",
+        "....########....",
+        "....########...."
+      ],
+      "maske_fein_von_hand": "geschlossenes Tor sperrt die Zaunreihe (untere Bildhälfte = Kachelreihe des Zauns) wie mf4ZaunMitte, vom linken Pfosten bis zum rechten: Kacheln 2 und 3 des Bildes; die erste Kachel (14 Pixel Rand, 2 Pixel Pfosten) gehört der Zaunecke davor, die vierte (rechter Pfosten, Zaunstück) sperrt schon der Briefkasten (mf4Briefkasten)",
+      "hinweis": "Gartentor für den dunklen Eisenzaun (mf4Zaun), geschlossen (Befund des Autors 30.11.2026: geschlossene Tore überall dort, wo man nicht ins Grundstück gehen kann; das geschlossene sperrt, das offene nicht). Zwei Flügel aus genau den Latten des Zauns (Fence_1_2: Spitze, Kopf, Riegel, Fuß, Schatten), Rahmenstab an Angel und Mitte, Fuge und Riegel in der Mitte; Gestalt nach dem Gemini-Entwurf ki-roh/gartentor_30-11, pixelgenau gebaut mit werkzeuge/gartentor_bau.py. Bild wie mf20GartentorEisenOffenVorgarten (Lücke 53 Pixel, rechter Pfosten vor dem Briefkasten, dahinter ein Zaunstück), aber links 14 Pixel Rand, damit es kachelbündig ohne Versatz eine Kachel weiter links steht (ein sperrendes Bild mit Versatz -2 legte seine Kachelmaske auf die Zaunecke davor); offenes Gegenstück aus denselben Flügeln"
     },
     "mf20GartentorEisenZu": {
       "quelle": "spiel/eigene/gartentor_eisen_zu.png",

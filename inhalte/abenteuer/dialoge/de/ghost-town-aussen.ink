@@ -110,7 +110,7 @@ Die meisten fragen nach dem Gold. #sprecher:pruitt #stimmung:laechelt
 ~ grabGesehen = true
 {not pruittGetroffen:
     ~ pruittGetroffen = true
-    Ein alter Mann mit Strohhut und einem Metalldetektor kommt zwischen den Kreuzen heran. #sprecher:erzaehler #klang:metalldetektor #gehe:pruittAussen>held
+    Ein alter Mann mit Strohhut und einem Metalldetektor eilt zwischen den Kreuzen heran, so schnell es seine Knie erlauben. #sprecher:erzaehler #klang:metalldetektor #gehe:pruittAussen>held>rennt
     Pruitt. Ich bin die Einwohnerzahl. #sprecher:pruitt #stimmung:laechelt
 }
 Ganz hinten, wo der Zaun aufhört und die Wüste anfängt, liegt ein niedriger Stein ohne Namen. Eingeritzt: acht mal acht Vierecke. #sprecher:erzaehler #bild:stein_brett #gehe:pruittAussen>held

@@ -17,6 +17,7 @@ import { erzeugeSchwimmanimationen, schwimmname } from "./schwimmbilder";
 import { sitzlageAuf, sitzsperre, type Sitzlage, type Sitzmoebel } from "./sitzplatz";
 import { legeSitzausschnitt } from "./vordergrund";
 import { sperreAus, Tierweg } from "./tierweg";
+import { inDerEnge } from "./heldkoerper";
 import { scharplaetze, type Freiabfrage } from "./scharwahl";
 import Phaser from "phaser";
 import { passtZurStunde, statistenbild, type Belebung, type Feld } from "./belebung";
@@ -28,7 +29,6 @@ import {
   steht,
   tempoJetzt,
   type Bewegung,
-  type Sperrflaeche,
   type Umgebung,
 } from "./belebungsbewegung";
 import {
@@ -86,8 +86,8 @@ interface Darsteller {
   readonly bogen: string | null;
   /** Unsichtbare Sperrfläche eines Statisten (nur im Stehen an). */
   readonly sperre: Phaser.GameObjects.Rectangle | null;
-  /** Ihre Fläche in Kacheln um die Mitte der Fußkachel, wenn sie größer ist (Sitzende). */
-  readonly flaeche?: Sperrflaeche;
+  /** Verschiebung des Bildes einer Sitzenden aufs Möbel (figurensitz.ts), für ihre Sperrfläche. */
+  readonly versatz?: { readonly dx: number; readonly dy: number };
   /** Feste Zeichentiefe einer Sitzenden auf ihrem Möbel (sitzplatz.ts); sonst die Fußlinie. */
   readonly tiefe?: number;
   /** Maße und Reihen des Tierbogens (tiere.ts); fehlt bei Statisten. */
@@ -192,12 +192,13 @@ export class Belebungsschicht {
   }
 
   /**
-   * Unsichtbare Fläche von einer Kachel, an der der Held anstößt (Statist oder Tier). Eine
-   * Sitzende, deren Bild um dx, dy aufs Sitzmöbel gerückt ist, sperrt auch ihren Sitzpunkt
+   * Unsichtbare Fläche, an der der Held anstößt (Statist oder Tier): der Fußstreifen wie beim
+   * Helden (heldkoerper.ts, FUSSFLAECHE, seit 30.11.2026 abends statt der ganzen Kachel). Eine
+   * Sitzende, deren Bild um dx, dy aufs Sitzmöbel gerückt ist, sperrt bis zu ihren Füßen im Bild
    * (sitzplatz.ts, sitzsperre); der Punkt der Fläche bleibt die Mitte der Fußkachel.
    */
   private neueSperre(dx = 0, dy = 0): Phaser.GameObjects.Rectangle {
-    const f = sitzsperre(dx, dy, this.kachel);
+    const f = sitzsperre(dx, dy);
     const sperre = this.szene.add.rectangle(0, 0, f.breite, f.hoehe).setVisible(false);
     sperre.setOrigin(-f.x / f.breite, -f.y / f.hoehe);
     this.szene.physics.add.existing(sperre, true);
@@ -273,9 +274,6 @@ export class Belebungsschicht {
   ): void {
     const { tiefe, versatz, tier } = extra;
     const b = neueBewegung(v.feld, v.blick);
-    const k = this.kachel;
-    // Fläche der Sitzenden in Kacheln (sitzsperre rechnet in Pixeln), für das Schalten der Sperre.
-    const f = versatz ? sitzsperre(versatz.dx, versatz.dy, k) : null;
     const d: Darsteller = {
       v,
       b,
@@ -284,9 +282,7 @@ export class Belebungsschicht {
       sperre,
       ...(tiefe === undefined ? {} : { tiefe }),
       ...(tier ? { tier } : {}),
-      ...(f
-        ? { flaeche: { x: f.x / k, y: f.y / k, breite: f.breite / k, hoehe: f.hoehe / k } }
-        : {}),
+      ...(versatz ? { versatz } : {}),
     };
     this.darsteller.push(d);
     this.zeige(d);
@@ -372,22 +368,29 @@ export class Belebungsschicht {
   }
 
   /**
-   * Statisten und Tiere am Boden sperren ihre Kachel, auch im Gehen (Wunsch des Autors,
+   * Statisten und Tiere am Boden sperren ihren Fußstreifen, auch im Gehen (Wunsch des Autors,
    * 10.11.2026), aber nie, solange der Held in ihrer Fläche steckt (er läuft nie fest); bloßes
-   * Anstoßen schaltet sie nicht aus (belebungsbewegung.ts, sperreAn).
+   * Anstoßen schaltet sie nicht aus (belebungsbewegung.ts, sperreAn). Die Fläche folgt dem Bild
+   * pixelgenau (seit 30.11.2026 abends; vorher sprang sie von Kachel zu Kachel und lag im Gehen bis
+   * zu einer halben Kachel neben den Füßen), damit der Held dicht hinter einem Gehenden vorbeikommt.
    */
   private schalteSperre(d: Darsteller, held: Feld): void {
     const sperre = d.sperre;
     const koerper = sperre?.body;
     if (!sperre || !(koerper instanceof Phaser.Physics.Arcade.StaticBody)) return;
-    const x = Math.round(d.b.x);
-    const y = Math.round(d.b.y);
-    const an = sperreAn(held, x, y, d.flaeche) && !sperreAus(d.v, d.b); // eingeklemmt, im Flug
-    const mx = x * this.kachel + this.kachel / 2;
-    const my = y * this.kachel + this.kachel / 2;
-    if (an && (sperre.x !== mx || sperre.y !== my || !koerper.enable)) {
+    const k = this.kachel;
+    // In einer Enge (heldkoerper.ts, inDerEnge) sperrt sie ihre ganze Kachel, sonst den Fußstreifen.
+    const eng = this.frei ? inDerEnge(this.frei, Math.round(d.b.x), Math.round(d.b.y)) : false;
+    const f = sitzsperre(d.versatz?.dx ?? 0, d.versatz?.dy ?? 0, !eng);
+    const inKacheln = { x: f.x / k, y: f.y / k, breite: f.breite / k, hoehe: f.hoehe / k };
+    const an = sperreAn(held, d.b.x, d.b.y, inKacheln) && !sperreAus(d.v, d.b); // eingeklemmt, im Flug
+    const mx = d.b.x * k + k / 2;
+    const my = d.b.y * k + k / 2;
+    const groesse = sperre.width !== f.breite || sperre.height !== f.hoehe;
+    if (an && (sperre.x !== mx || sperre.y !== my || groesse || !koerper.enable)) {
+      sperre.setSize(f.breite, f.hoehe).setOrigin(-f.x / f.breite, -f.y / f.hoehe);
       sperre.setPosition(mx, my);
-      koerper.updateFromGameObject();
+      koerper.updateFromGameObject(); // ein Rechteck von der Größe der Fläche: bleibt so groß
     }
     koerper.enable = an;
   }

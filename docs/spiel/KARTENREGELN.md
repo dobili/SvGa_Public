@@ -1003,8 +1003,10 @@ auf jeder soll etwas passieren, das man entdecken kann. Die Geschichten dazu ste
       Tür und keine Figur darf zugestellt sein.
 70. **Figuren, Statisten und Tiere halten den Helden auf, versperren aber nie den Weg** (Wunsch des
     Autors, 10.11.2026).
-    - Hauptfiguren und Statisten sperren ihre Kachel, Statisten auch im Gehen. Tiere am Boden
-      sperren ebenfalls (in einer Schar das erste). Fliegende Tiere sperren nie, schwimmende
+    - Hauptfiguren und Statisten sperren ihren Fußstreifen (12 × 4 px wie der Held, seit
+      30.11.2026 abends; der Held geht dicht hinter ihnen vorbei), Statisten auch im Gehen. In
+      einer Enge (Kachel darüber nicht frei, unten kein Weg herum) sperren sie ihre ganze Kachel.
+      Tiere am Boden sperren ebenfalls (in einer Schar das erste). Fliegende Tiere sperren nie, schwimmende
       liegen im Wasser, folgende (Hund, Katze) bleiben durchlässig, damit sie den Helden nicht in
       einer Sackgasse einsperren.
     - Ein Statist läuft nicht in den Helden hinein. Steht der ihm länger als anderthalb Sekunden

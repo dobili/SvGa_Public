@@ -3,15 +3,15 @@
  * aus der Sitzreihe des Bogens oder das Standbild um SITZ_HUB Pixel höher, dazu (seit dem Spieltest
  * Variante B, F2) auf das Sitzmöbel verschoben (sitzplatz.ts), damit die Figur auf ihrem Stuhl
  * sitzt statt daneben. Verschoben wird nur das Bild über den Ursprung: Lage und Kachel bleiben; der
- * feste Körper deckt Fußkachel und Sitzpunkt (sitzplatz.ts, sitzsperre), damit der Held nicht in
- * der Sitzenden steht.
+ * feste Körper deckt die Füße am Punkt und im Bild (sitzplatz.ts, sitzsperre), damit der Held nicht
+ * in der Sitzenden steht.
  * Rolle im Gesamtbild: Hilfe für figurenaufstellung.ts (Figuren) und belebungsschicht.ts (Statisten).
- * Abhängigkeiten: Phaser, figurbilder.ts (fester Körper), sitzrichtung.ts, sitzplatz.ts (Typ).
+ * Abhängigkeiten: Phaser, figurkoerper.ts (fester Körper), sitzrichtung.ts, sitzplatz.ts (Typ).
  */
-import Phaser from "phaser";
-import { legeFestkoerperAufKachel } from "./figurbilder";
+import type Phaser from "phaser";
 import type { Bildversatz } from "./figurversatz";
-import { sitzsperre, type Sitzlage } from "./sitzplatz";
+import { legeFigurkoerper, SITZVERSATZ } from "./figurkoerper";
+import type { Sitzlage } from "./sitzplatz";
 import { hatSitzbilder, SITZ_HUB, sitzbild } from "./sitzrichtung";
 import { sichtbarImSprite } from "./sitzumriss";
 import { legeSitzausschnitt, zerstoere } from "./vordergrund";
@@ -66,10 +66,10 @@ function legeSitzvordergrund(
  * Setzt einen Sprite, der schon auf seiner Kachel steht (stelleAufKachel oder fussUrsprungY),
  * auf das Sitzbild. Ohne Sitzreihe hebt der Ursprung das Bild um SITZ_HUB an; mit `lage`
  * (sitzplatz.ts) rückt das Bild um dx, dy Kartenpixel auf das Sitzmöbel. Ein fester Körper deckt
- * danach die Fußkachel und den Sitzpunkt. Ausgabe: die Verschiebung des Bildes in Kartenpixeln
+ * danach die Füße am Punkt und im Bild. Ausgabe: die Verschiebung des Bildes in Kartenpixeln
  * (für die Sperrfläche der Statisten, belebungsschicht.ts).
  * Beispiel: Sam im Clubraum, lage dx 6, dy −5 → Bild 6 nach rechts und 9 nach oben (5 an die
- * Stuhlbeine, 4 Hub bei 2/3), Körper von (5, 8) bis 9 Pixel in (5, 7) und 6 Pixel nach rechts.
+ * Stuhlbeine, 4 Hub bei 2/3), Körper vom Fußstreifen bis 9 Pixel höher und 6 Pixel nach rechts.
  */
 export function setzeSitzend(
   sprite: Phaser.GameObjects.Sprite,
@@ -92,20 +92,17 @@ export function setzeSitzend(
   const breite = sprite.frame.width * sprite.scaleX;
   const hoehe = sprite.frame.height * sprite.scaleY;
   sprite.setOrigin(sprite.originX - dx / breite, sprite.originY - dy / hoehe);
-  // Der feste Körper hängt an der Bildecke: neu legen, auf Fußkachel und Sitzpunkt.
-  const koerper = sprite.body;
-  if (koerper instanceof Phaser.Physics.Arcade.StaticBody) {
-    const kachel = koerper.width;
-    legeFestkoerperAufKachel(sprite, kachel, sitzsperre(dx, dy, kachel));
-  }
+  // Der feste Körper hängt an der Bildecke: neu legen, auf die Füße am Punkt und im Bild.
+  sprite.setData(SITZVERSATZ, { dx, dy });
+  legeFigurkoerper(sprite);
   return { dx, dy };
 }
 
 /**
  * Rückt nur das Bild einer aufgestellten Figur um ihren feinen Versatz (figurversatz.ts), stehend
- * oder sitzend; Punkt, Fußkachel und fester Körper bleiben, wo sie waren.
- * Eingaben: Sprite (schon auf Kachel oder Sitz gesetzt), Versatz in Kartenpixeln, Kachelgröße und
- * die Verschiebung durch das Sitzen (setzeSitzend), damit die Sitzsperre erhalten bleibt.
+ * oder sitzend; Punkt, Fußkachel und Fußstreifen (fester Körper) bleiben, wo sie waren.
+ * Eingaben: Sprite (schon auf Kachel oder Sitz gesetzt), Versatz in Kartenpixeln und die
+ * Verschiebung durch das Sitzen (setzeSitzend), damit die Sitzsperre erhalten bleibt.
  * Warum über den Ursprung: So gilt der Versatz auch, wenn später nur das Bild wechselt (Drehen zum
  * Helden im Gespräch, Sitzbild), denn ein Bildwechsel lässt den Ursprung stehen.
  * Beispiel: Sam sitzt im Clubraum, versatz [0, -3] → Bild 3 Pixel höher, die Beine liegen auf der
@@ -114,16 +111,11 @@ export function setzeSitzend(
 export function verschiebeFigurbild(
   sprite: Phaser.GameObjects.Sprite,
   versatz: Bildversatz,
-  kachel: number,
   sitz: { readonly dx: number; readonly dy: number } = { dx: 0, dy: 0 },
 ): void {
   const breite = sprite.frame.width * sprite.scaleX;
   const hoehe = sprite.frame.height * sprite.scaleY;
   sprite.setOrigin(sprite.originX - versatz.dx / breite, sprite.originY - versatz.dy / hoehe);
-  const gesessen = sitz.dx !== 0 || sitz.dy !== 0;
-  legeFestkoerperAufKachel(
-    sprite,
-    kachel,
-    gesessen ? sitzsperre(sitz.dx, sitz.dy, kachel) : undefined,
-  );
+  if (sitz.dx !== 0 || sitz.dy !== 0) sprite.setData(SITZVERSATZ, sitz);
+  legeFigurkoerper(sprite); // Fußstreifen oder Kachel, Sitzende bis zu den Füßen im Bild
 }

@@ -58,15 +58,22 @@ test("die Katze hält auf, „Verscheuchen“ macht ihr Feld frei", async ({ pag
   expect((await kachel(page)).y).toBeGreaterThanOrEqual(KATZE.y);
 });
 
-test("ohne Verscheuchen bleibt der Held vor der Katze stehen", async ({ page, browserName }) => {
+test("ohne Verscheuchen kommt der Held nicht an der Katze vorbei", async ({
+  page,
+  browserName,
+}) => {
   test.skip(browserName !== "chromium", "Laufen mit gehaltener Taste nur in Chromium");
   test.skip(!existsSync(KATZENBILD), OHNE_TIERBILD);
   await starteUeberKatze(page);
   await expect(page.getByTestId("abenteuer-aktion")).toHaveText("Verscheuchen", { timeout: 15000 });
-  // Ein kurzer Schritt (unter einer Sekunde Drängen): die Katze bleibt, der Held auch.
+  // Ein kurzer Schritt (unter einer Sekunde Drängen): die Katze bleibt, der Held kommt nicht an ihr
+  // vorbei. Seit dem 30.11.2026 sperrt sie nur ihren Fußstreifen (heldkoerper.ts, FUSSFLAECHE): Der
+  // Held tritt dicht hinter sie, mit den Füßen 4 Pixel über ihren, und steht dann auf ihrer Kachel.
   await page.keyboard.down("ArrowDown");
   await page.waitForTimeout(400);
   await page.keyboard.up("ArrowDown");
   await page.waitForTimeout(200);
-  expect(await kachel(page)).toEqual({ x: KATZE.x, y: KATZE.y - 1 });
+  const stand = await kachel(page);
+  expect(stand.x).toBe(KATZE.x);
+  expect(stand.y).toBeLessThanOrEqual(KATZE.y);
 });

@@ -24,6 +24,7 @@
  * (Statisten), gezeichnet über figurensitz.ts; den sichtbaren Umriss misst sitzumriss.ts.
  * Abhängigkeiten: moebel.ts (Typen), zeichentiefe.ts.
  */
+import { FUSSFLAECHE } from "./heldkoerper";
 import type { Moebel } from "./moebel";
 import type { Moebelform } from "./moebelform";
 import { blickrichtung } from "./sitzrichtung";
@@ -304,25 +305,31 @@ function sitzhoehe(sitz: Sitzmoebel, s: Umriss, fuss: number, kachel: number): n
   return Math.max(oben, Math.min(unten, roh));
 }
 
+/** Die ganze Fußkachel relativ zum Punkt der Figur (Kachel 16): für Figuren in einer Enge. */
+const GANZE_KACHEL: Umriss = { x: -8, y: -8, breite: 16, hoehe: 16 };
+
 /**
- * Die Fläche, die eine Sitzende sperrt, relativ zur Mitte ihrer Fußkachel: die Fußkachel und die
- * kachelgroße Fläche um den Punkt, an den ihr Bild gerückt ist (dx, dy in Kartenpixeln, samt Hub).
+ * Die Fläche, die eine Figur sperrt, relativ zur Mitte ihrer Fußkachel: der Fußstreifen
+ * (heldkoerper.ts, FUSSFLAECHE), in einer Enge (`rueckenFrei` false; heldkoerper.ts, inDerEnge)
+ * die ganze Kachel, und bei einer Sitzenden dazu der Fußstreifen an der Stelle, an die ihr Bild
+ * gerückt ist (dx, dy in Kartenpixeln, samt Hub), alles als ein Rechteck.
  *
  * Warum: Das Bild einer Sitzenden rückt bis zu einer Kachel auf ihr Sitzmöbel, meist nach oben.
- * Sperrte sie nur die Fußkachel, stünde der Held auf der Kachel darüber fast deckungsgleich in ihr
- * (Befund im Browser, 18.11.2026: Held auf Owen und in Calloway auf der Terrasse, in Abernathy auf
- * der Parkbank, in Sam am Clubtisch). So bleibt er eine Kachel von ihrem Sitzpunkt weg, wie bei
- * einer Stehenden, und die Fußkachel bleibt zu, wie Pipeline und Simulation rechnen.
- * Beispiel: Sam, dx 6, dy −9, Kachel 16 → x −8, y −17, 22 × 25. Ohne Verschiebung (Lily am Boden)
- * genau die Fußkachel.
+ * Sperrte sie nur den Streifen an ihrem Punkt, stünde der Held dicht über ihm fast deckungsgleich in
+ * ihr (Befund im Browser, 18.11.2026: Held auf Owen und in Calloway auf der Terrasse, in Abernathy
+ * auf der Parkbank, in Sam am Clubtisch). Bis zum 30.11.2026 sperrte jede Figur ihre ganze
+ * Fußkachel; seitdem nur ihre Füße (Befund des Autors, Gehweg Maple Falls), Sitzende die Füße am
+ * Punkt und im Bild samt allem dazwischen.
+ * Beispiel: Sam, dx 6, dy −9 → x −6, y −5, 18 × 13; in einer Enge → x −8, y −8, 20 × 16. Ohne
+ * Verschiebung (Lily am Boden) genau der Fußstreifen.
  */
-export function sitzsperre(dx: number, dy: number, kachel: number): Umriss {
-  return {
-    x: Math.min(0, dx) - kachel / 2,
-    y: Math.min(0, dy) - kachel / 2,
-    breite: kachel + Math.abs(dx),
-    hoehe: kachel + Math.abs(dy),
-  };
+export function sitzsperre(dx: number, dy: number, rueckenFrei = true): Umriss {
+  const grund = rueckenFrei ? FUSSFLAECHE : GANZE_KACHEL;
+  const links = Math.min(grund.x, FUSSFLAECHE.x + dx);
+  const oben = Math.min(grund.y, FUSSFLAECHE.y + dy);
+  const rechts = Math.max(grund.x + grund.breite, FUSSFLAECHE.x + FUSSFLAECHE.breite + dx);
+  const unten = Math.max(grund.y + grund.hoehe, FUSSFLAECHE.y + FUSSFLAECHE.hoehe + dy);
+  return { x: links, y: oben, breite: rechts - links, hoehe: unten - oben };
 }
 
 /**

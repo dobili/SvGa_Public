@@ -28,6 +28,10 @@ geben Rückgabewert 1 bei Befunden; viele laufen zusätzlich als Test in `pipeli
 - `python -m pipeline.abenteuer.kopfkachel`: Kacheln über stehenden und sitzenden Figuren, die
   seit dem 18.11.2026 begehbar sind (Figuren sperren nur ihre Fußkachel), und Bereiche, die dadurch
   erreichbar wurden.
+- `python -m pipeline.abenteuer.fussstreifen`: Seit dem 30.11.2026 abends sperren Figuren nur
+  ihren Fußstreifen (12 × 4 px, in einer Enge die ganze Kachel, `figurensperre.fusszellen`); die
+  Prüfung meldet Ziele, die dadurch erst hinter einer Figur erreichbar werden (Befund), und leere
+  Nischen (Hinweis, Obergrenze im Dauertest).
 - `zusammenhang.py`, `stadtgroesse.py`, `abkuerzung.py`, `varianten.py`, `fahrzeuge.py`.
 
 ## Texte und Dialoge

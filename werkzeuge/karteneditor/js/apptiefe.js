@@ -289,6 +289,25 @@ var KE_APP = (() => {
     return typeof wert === "number" && DECKKRAFT_STUFEN.includes(wert) ? wert / VOLL : 1;
   }
 
+  // src/abenteuer/oberwelt/heldkoerper.ts
+  var KOERPER_BREITE = 12;
+  var KOERPER_HALB = KOERPER_BREITE / 2;
+  var KOERPER_HOEHE = 4;
+  var KOERPER_UNTEN = 8;
+  var KOERPER_OBEN = KOERPER_UNTEN - KOERPER_HOEHE;
+  var KOERPER_MITTE = KOERPER_OBEN + KOERPER_HOEHE / 2;
+  var FUSSFLAECHE = {
+    x: -KOERPER_HALB,
+    y: KOERPER_OBEN,
+    breite: KOERPER_BREITE,
+    hoehe: KOERPER_HOEHE
+  };
+  var ZELLE_PX = 4;
+  var KOERPER_ZELLEN = {
+    breite: KOERPER_BREITE / ZELLE_PX,
+    hoehe: KOERPER_HOEHE / ZELLE_PX
+  };
+
   // src/abenteuer/oberwelt/sitzrichtung.ts
   var VIERTELDREHUNG = Math.PI / 2;
 
@@ -351,19 +370,6 @@ var KE_APP = (() => {
     if (hoehe <= 0) return;
     sperreRechteck(ziel, { x: ort.x, y: ort.y + oben, b: angabe.breite, h: hoehe }, raster);
   }
-
-  // src/abenteuer/oberwelt/heldkoerper.ts
-  var KOERPER_BREITE = 12;
-  var KOERPER_HALB = KOERPER_BREITE / 2;
-  var KOERPER_HOEHE = 4;
-  var KOERPER_UNTEN = 8;
-  var KOERPER_OBEN = KOERPER_UNTEN - KOERPER_HOEHE;
-  var KOERPER_MITTE = KOERPER_OBEN + KOERPER_HOEHE / 2;
-  var ZELLE_PX = 4;
-  var KOERPER_ZELLEN = {
-    breite: KOERPER_BREITE / ZELLE_PX,
-    hoehe: KOERPER_HOEHE / ZELLE_PX
-  };
 
   // src/abenteuer/oberwelt/koerpertiefe.ts
   var KOERPERTIEFE = 12;

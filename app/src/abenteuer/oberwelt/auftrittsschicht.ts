@@ -28,6 +28,7 @@ import {
 } from "./auftrittsbild";
 import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
 import { LIEGT } from "./sitzrichtung";
+import { pruefeRuecken } from "./figurkoerper";
 import { SITZT } from "./zuwendungsschicht";
 
 /**
@@ -143,7 +144,7 @@ export class Auftrittsschicht {
   private stelle(figur: Phaser.Physics.Arcade.Sprite, feld: Auftrittsfeld, name?: string): void {
     figur.setPosition((feld.x + 0.5) * this.z.kachel, (feld.y + 0.5) * this.z.kachel);
     figur.setDepth(figur.y);
-    if (figur.body instanceof Phaser.Physics.Arcade.StaticBody) figur.body.updateFromGameObject();
+    pruefeRuecken(figur, this.z.frei, this.z.kachel); // Fußstreifen oder Kachel
     if (name) rueckeAusloeser(this.z, name, feld);
   }
 

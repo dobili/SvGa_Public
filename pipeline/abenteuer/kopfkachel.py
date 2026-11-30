@@ -32,6 +32,9 @@ neben Mr. Boatengs Automat, an Dr. Ngatas Schreibtisch, neben Miss Odiles Spende
 Zeitungshalter im Londoner Kaffeehaus. Abkürzungen sind Hinweise: Der Held kam vorher auch hin, nur
 außen herum; sie zählen erst, wenn eine Figur einen Weg bewusst versperren soll.
 
+Seit dem 30.11.2026 abends sperren Figuren in der App nur noch ihren Fußstreifen (außer in einer
+Enge); was das öffnet, prüft fussstreifen.py in Zellen. Diese Prüfung bleibt beim Kachelvergleich.
+
 Aufruf: ``python -m pipeline.abenteuer.kopfkachel`` (druckt neue Bereiche und Abkürzungen; Rückgabe
 1 bei einem neuen Bereich). ``--alle`` druckt jede neu begehbare Kopfkachel.
 """

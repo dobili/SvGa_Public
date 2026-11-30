@@ -30,6 +30,7 @@ import {
   erzeugeLaufanimationen,
   ladeFigurbogen,
   laufname,
+  legePlatzhalterkoerper,
   rennname,
   standbild,
   stelleAufKachel,
@@ -37,7 +38,8 @@ import {
 } from "./figurbilder";
 import { festeFelder } from "./tierweg";
 import { setzeHeldtiefe, tiefenmoebelAus, type Tiefenmoebel } from "./heldtiefe";
-import { fusskachel, KOERPER_BREITE, KOERPER_HOEHE } from "./heldkoerper";
+import { fusskachel } from "./heldkoerper";
+import { richteRueckenEin } from "./figurkoerper";
 import { ladeMoebelbilder, richteMoebelrahmenEin, stelleMoebelAuf, teileJeTextur } from "./moebel";
 import { stelleFigurenAuf } from "./figurenaufstellung";
 import { richteGefolgeEin } from "./gefolgeschicht";
@@ -159,14 +161,9 @@ export class Oberweltszene extends Phaser.Scene {
     );
     this.held = held;
     held.setCollideWorldBounds(true);
-    if (echt) {
-      erzeugeLaufanimationen(this, HELDFIGUR);
-      stelleAufKachel(held, KACHEL);
-    } else {
-      const k = held.body as Phaser.Physics.Arcade.Body; // Fußstreifen wie stelleAufKachel
-      k.setSize(KOERPER_BREITE, KOERPER_HOEHE);
-      k.setOffset((KACHEL - KOERPER_BREITE) / 2, KACHEL - KOERPER_HOEHE);
-    }
+    if (echt) erzeugeLaufanimationen(this, HELDFIGUR);
+    if (echt) stelleAufKachel(held, KACHEL);
+    else legePlatzhalterkoerper(held, KACHEL); // Fußstreifen wie stelleAufKachel
     for (const ebene of feste) this.physics.add.collider(held, ebene);
     this.physics.world.setBounds(0, 0, karte.widthInPixels, karte.heightInPixels);
     const kamera = this.cameras.main;
@@ -190,6 +187,7 @@ export class Oberweltszene extends Phaser.Scene {
     this.tiefen = tiefenmoebelAus(liste, KACHEL);
     const sperrkarte = baueSperrkarte(karte, feste, moebel, KACHEL);
     [this.frei, this.zellfrei] = [sperrkarte.kachel, sperrkarte.zelle];
+    richteRueckenEin(this, this.frei, KACHEL); // vor einer Sperre: ganze Kachel (figurkoerper.ts)
     this.ausloeser = mitDurchgang(this.ausloeser, this.frei, this.daten.uebergaenge ?? []);
     const stunde = this.daten.stunde ?? new Date().getHours();
     const angaben = [this.belebung, KACHEL, stunde, "figur", sitze, this.frei] as const;

@@ -17,7 +17,8 @@
  * Kachelgrenze: Nach unten wechselt die Kachel, sobald der Fußstreifen ganz auf der nächsten steht
  * (4 Pixel), nach oben, sobald er in die Kachel darüber reicht (12 Pixel). Die Mitte des Streifens
  * (2 Pixel über der Grenze) wechselte schon bei einem Ruckeln.
- * Kopien der Maße: pipeline/abenteuer/engstelle.py (HELD, KOERPER_OBEN), heldtiefe.py.
+ * Kopien der Maße: pipeline/abenteuer/engstelle.py (HELD, KOERPER_OBEN), heldtiefe.py,
+ * figurensperre.py (fusszellen: der Fußstreifen anderer Figuren).
  * Abhängigkeiten: keine.
  * Beispiel: Held auf Kachel (3, 13), Punkt (56, 216): Körper x 50..62, y 220..224.
  */
@@ -34,6 +35,41 @@ export const KOERPER_UNTEN = 8;
 export const KOERPER_OBEN = KOERPER_UNTEN - KOERPER_HOEHE;
 /** Mitte des Körpers unter dem Punkt der Figur. */
 export const KOERPER_MITTE = KOERPER_OBEN + KOERPER_HOEHE / 2;
+
+/**
+ * Der Fußkörper als Fläche relativ zum Punkt einer Figur (x, y links oben, Breite, Höhe in Pixeln).
+ * Warum (Befund des Autors, 30.11.2026 abends, Gehweg in Maple Falls): Andere Figuren, Statisten und
+ * Tiere sperrten noch ihre ganze Fußkachel (16 × 16). Der Held kam deshalb nicht dicht hinter einer
+ * Figur vorbei: „Ich müsste ja in der Lage sein, hinter einer anderen Figur lang zu gehen.“ Seitdem
+ * sperren sie genau diesen Streifen, so wie der Held mit ihm anstößt; die Bilder dürfen sich
+ * überlappen, die Zeichentiefe (Fußlinie) legt den Vorderen davor.
+ * Beispiel: Figur auf Kachel (3, 13), Punkt (56, 216) → gesperrt x 50..62, y 220..224.
+ */
+export const FUSSFLAECHE = {
+  x: -KOERPER_HALB,
+  y: KOERPER_OBEN,
+  breite: KOERPER_BREITE,
+  hoehe: KOERPER_HOEHE,
+} as const;
+
+/**
+ * Steht eine Figur auf (x, y) in einer Enge? Dann sperrt sie ihre ganze Kachel statt des
+ * Fußstreifens (figurkoerper.ts). In der Enge heißt: Die Kachel über ihr ist nicht frei, und unten
+ * kommt man nicht herum (eine der Kacheln links unten, unten, rechts unten ist nicht frei).
+ * Warum (30.11.2026 abends): Mit dem Fußstreifen allein schlüpfte der Held in den 12 Pixeln über
+ * den Füßen einer Figur zwischen ihr und der Sperre dahinter hindurch, hinter Hectors Tresen im
+ * Diner von Maple Falls oder an Victor vorbei in die Ecke der Bergstation
+ * (pipeline/abenteuer/fussstreifen.py). Auf dem Gehweg vor dem Zaun (Befund des Autors) ist es
+ * dieselbe Lage, aber unter dem Statisten ist die Straße frei: Hinter ihm öffnet sich nichts Neues.
+ * `frei`: Kachel in der Karte und ganz frei von Wand und Möbel (sperrkarte.ts). Gleiche Regel in
+ * pipeline/abenteuer/figurensperre.py (in_der_enge).
+ * Beispiel: Hector auf (6, 3), Wand darüber, Tresen rechts unten → true; Statist auf (18, 24),
+ * Zaun darüber, Straße darunter → false.
+ */
+export function inDerEnge(frei: (x: number, y: number) => boolean, x: number, y: number): boolean {
+  if (frei(x, y - 1)) return false;
+  return !(frei(x - 1, y + 1) && frei(x, y + 1) && frei(x + 1, y + 1));
+}
 
 /** Ein Punkt in Kartenpixeln. */
 interface Punkt {

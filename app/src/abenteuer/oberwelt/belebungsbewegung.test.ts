@@ -6,7 +6,9 @@ import { describe, expect, it } from "vitest";
 import type { Belebung, Tierverhalten } from "./belebung";
 import {
   fluchtziel,
+  FUSSSTREIFEN,
   haeltAuf,
+  heldImWeg,
   HELDKOERPER,
   neueBewegung,
   schritt,
@@ -118,7 +120,7 @@ describe("Hindernisse für den Helden", () => {
     laufe(b, v, 1.2, umgebung({ x: 7, y: 5 }));
     expect(b.richtung).toBe("rechts");
     expect(b.x).toBeGreaterThan(5);
-    laufe(b, v, 0.8, umgebung({ x: 7, y: 5 }));
+    laufe(b, v, 1, umgebung({ x: 7, y: 5 }));
     expect(b.richtung).toBe("links");
     expect(b.x).toBeCloseTo(5, 1);
   });
@@ -137,8 +139,30 @@ describe("Hindernisse für den Helden", () => {
 
   it("die Sperre ist aus, solange der Held in ihr steckt", () => {
     expect(sperreAn({ x: 5, y: 5 }, 6, 5)).toBe(true);
-    expect(sperreAn({ x: 5.4, y: 5.6 }, 6, 6)).toBe(false);
+    expect(sperreAn({ x: 5.6, y: 6 }, 6, 6)).toBe(false);
     expect(sperreAn({ x: 5, y: 5 }, 5, 5)).toBe(false);
+  });
+
+  it("sperrt nur den Fußstreifen: Der Held steht dicht hinter dem Statisten (30.11.2026)", () => {
+    expect(FUSSSTREIFEN).toEqual({ x: -6 / 16, y: 4 / 16, breite: 12 / 16, hoehe: 4 / 16 });
+    // Gehweg Maple Falls: Statist eine Reihe tiefer, eine halbe Spalte versetzt; der Held geht
+    // auf seiner Reihe vorbei, auch mit den Füßen 12 Pixel über denen des Statisten.
+    expect(sperreAn({ x: 5.5, y: 5 }, 6, 6)).toBe(true);
+    expect(sperreAn({ x: 6, y: 6 - 0.75 }, 6, 6)).toBe(true);
+    // Statist im Gehen zwischen zwei Kacheln: Die Fläche folgt ihm pixelgenau.
+    expect(sperreAn({ x: 6, y: 6 }, 6.6, 6)).toBe(false);
+    expect(sperreAn({ x: 6, y: 6 }, 6.8, 6)).toBe(true);
+  });
+
+  it("ein Statist wartet nur, wenn sein Fußstreifen an den des Helden käme", () => {
+    const b = neueBewegung({ x: 5, y: 6 });
+    b.richtung = "oben";
+    expect(heldImWeg(b, { held: { x: 5, y: 5 } })).toBe(true);
+    // Der Held steht schräg dahinter: Der Statist geht weiter (früher wartete er).
+    expect(heldImWeg(b, { held: { x: 6, y: 5 } })).toBe(false);
+    b.richtung = "rechts";
+    expect(heldImWeg(b, { held: { x: 6, y: 5 } })).toBe(false);
+    expect(heldImWeg(b, { held: { x: 6, y: 6 } })).toBe(true);
   });
 
   it("die Sperre bleibt an, wenn der Held geradeaus an sie stößt", () => {

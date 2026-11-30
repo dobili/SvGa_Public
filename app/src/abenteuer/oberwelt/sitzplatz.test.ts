@@ -20,6 +20,7 @@ import {
   type Sitzmoebel,
 } from "./sitzplatz";
 import { umrissAusPixeln } from "./sitzumriss";
+import { FUSSFLAECHE, KOERPER_UNTEN } from "./heldkoerper";
 
 const K = 16;
 
@@ -230,20 +231,23 @@ describe("Sitzen am Boden (Lily auf dem Bordstein)", () => {
   });
 });
 
-describe("sitzsperre: was eine Sitzende sperrt", () => {
-  it("Sam (dx 6, dy −9): Fußkachel und Sitzpunkt, 22 × 25 ab der Kachelecke links oben", () => {
-    expect(sitzsperre(6, -9, K)).toEqual({ x: -8, y: -17, breite: 22, hoehe: 25 });
+describe("sitzsperre: was eine Sitzende sperrt (Fußstreifen, seit 30.11.2026 abends)", () => {
+  it("Sam (dx 6, dy −9): Fußstreifen am Punkt bis zu den Füßen im Bild, 18 × 13", () => {
+    expect(sitzsperre(6, -9)).toEqual({ x: -6, y: -5, breite: 18, hoehe: 13 });
   });
   it("nach links unten gerückt: die Fläche wächst nach links und unten", () => {
-    expect(sitzsperre(-4, 3, K)).toEqual({ x: -12, y: -8, breite: 20, hoehe: 19 });
+    expect(sitzsperre(-4, 3)).toEqual({ x: -10, y: 4, breite: 16, hoehe: 7 });
   });
-  it("am Boden (Lily, keine Verschiebung): genau die Fußkachel", () => {
-    expect(sitzsperre(0, 0, K)).toEqual({ x: -8, y: -8, breite: K, hoehe: K });
+  it("am Boden (Lily, keine Verschiebung): genau der Fußstreifen wie beim Helden", () => {
+    expect(sitzsperre(0, 0)).toEqual(FUSSFLAECHE);
   });
-  it("lässt dem Helden über Sam keinen Platz zum Durchgehen", () => {
-    // Der Körper des Helden ist 12 Pixel hoch; über der Sperre bleiben in der Kopfkachel 7.
-    const frei = K - (-sitzsperre(6, -9, K).y - K / 2);
-    expect(frei).toBeLessThan(K - 4);
+  it("in einer Enge: die ganze Fußkachel und die Füße im Bild", () => {
+    expect(sitzsperre(0, 0, false)).toEqual({ x: -8, y: -8, breite: K, hoehe: K });
+    expect(sitzsperre(6, -9, false)).toEqual({ x: -8, y: -8, breite: 20, hoehe: K });
+  });
+  it("über Sam kommt der Held mit den Füßen nur bis an dessen Füße im Bild", () => {
+    // Füße im Bild: Fußlinie (8 unter dem Punkt) 9 höher; die Sperre beginnt 4 darüber.
+    expect(sitzsperre(6, -9).y).toBe(KOERPER_UNTEN - 9 - FUSSFLAECHE.hoehe);
   });
 });
 

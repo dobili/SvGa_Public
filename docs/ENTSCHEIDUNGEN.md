@@ -8214,3 +8214,25 @@ Widerspruch, beantwortet oder überholt):
 - Zeichentiefe-Obergrenzen: Deich 0 → 20 (Pumpenhaus nutzt das Bild cc4Drechslerei, das in
   Cedar Creek dieselben 20 Stellen hat), Lockport Boot an Land 110 → 134 (Bretterstapel versetzt,
   Fläche am Bauernhaus frei). Ursache in beiden Fällen das Gebäudebild (nur eine Tiefe).
+
+## Figuren sperren nur ihren Fußstreifen (30.11.2026 abends, Befund des Autors)
+
+- Befund: Auf dem Gehweg in Maple Falls kam der Held nicht rechts an einem Statisten vorbei, der
+  eine Reihe tiefer stand („Ich müsste ja in der Lage sein, hinter einer anderen Figur lang zu
+  gehen“). Ursache: Figuren, Statisten und Tiere sperrten ihre ganze Fußkachel (16 × 16); der Held
+  stand seit 0.3.62 mit dem Fußstreifen am Zaun und damit in der oberen Hälfte dieser Kachel.
+  Dazu: Nach einem Weg (`#gehe`, `#stelle`, Auftritt) legte `updateFromGameObject()` den Körper
+  einer Figur auf ihr ganzes Bild.
+- Jetzt sperren sie den Fußstreifen wie der Held (12 × 4 px, heldkoerper.ts FUSSFLAECHE),
+  Statisten und Tiere pixelgenau an ihren Füßen auch im Gehen; Sitzende bis zu den Füßen im Bild.
+  Die Bilder überlappen sich; die Tiefe nach der Fußlinie bleibt auch dann richtig, wenn die
+  Möbelregel den Helden hebt (figurtiefe.ts).
+- Enge (heldkoerper.ts inDerEnge, figurensperre.py in_der_enge): Ist die Kachel über einer Figur
+  nicht frei und kommt man unten nicht herum, sperrt sie ihre ganze Kachel wie bisher. Ohne diese
+  Regel schlüpfte der Held hinter Hectors Tresen im Diner, an Victor vorbei in die Ecke der
+  Bergstation und in weitere 29 Szenen in Bereiche hinter Figuren (fussstreifen.py).
+- Ein Statist wartet nur noch, wenn sein Fußstreifen an den des Helden käme (nicht mehr, wenn der
+  Held schräg hinter ihm steht).
+- Wegsperren S15 bis S17 hängen am Übergang mit `wenn`, nicht am Körper der Truppe (Dauertest).
+- Nachher erreichbar: 43 Szenen mit leeren Nischen hinter einer Figur (meist ein Feld, kein Ziel
+  darin); Dauertest mit Obergrenze in test_abenteuer_fussstreifen.py.

@@ -189,6 +189,14 @@ Fehler melden.
 
 ### Spiel: überall, nebenbei beim Durchspielen
 
+- [ ] N2869. **An Figuren vorbeigehen (30.11.2026, dein Befund):** Figuren, Statisten und Tiere
+      sperren nur noch einen flachen Streifen an ihren Füßen, wie dein Held. Du gehst dicht hinter
+      oder vor ihnen vorbei; wer weiter unten steht, wird davor gezeichnet. Ausnahme „Enge“: Steht
+      eine Figur direkt vor einer Wand oder einem Tresen und ist darunter auch nichts frei, sperrt
+      sie ihre ganze Kachel, sonst käme man hinter Tresen (etwa hinter Hector im Diner). Bitte auf
+      dem Gehweg in Maple Falls hinter einer Figur vorbeigehen und im Diner prüfen, dass du nicht
+      hinter den Tresen kommst. Schon umgesetzt, Widerspruch genügt.
+      **Antwort:** „N2869 ok“ oder was stört.
 - [ ] N2868. **Gartentore in der Birch Lane (30.11.2026, dein Befund):** Neues geschlossenes Tor
       aus den Latten des Zauns; das offene ist daraus abgeleitet, jeder Flügel genau halb so breit
       wie die Öffnung (sie überlappen geschlossen nicht mehr). Geschlossen: vor Lilys Haus und vor

@@ -9,10 +9,11 @@
  * ohne Abhängigkeit von der Führung, damit beide es nutzen können.
  * Abhängigkeiten: Phaser, auftrittsziele.ts, gefuehrterweg.ts und fuehrungsschicht.ts (nur Typen).
  */
-import Phaser from "phaser";
+import type Phaser from "phaser";
 import type { Feld } from "./gefuehrterweg";
 import type { Fuehrungszugang } from "./fuehrungsschicht";
 import { rueckeAusloeser } from "./auftrittsziele";
+import { pruefeRuecken } from "./figurkoerper";
 export { istAusgang, rueckeAusloeser, uebergangsfelder } from "./auftrittsziele";
 
 /** Datenschlüssel am Sprite: „wartet“ (unsichtbar am Übergang) oder „kommt“ (geht herein). */
@@ -24,11 +25,11 @@ export const BLENDE_MS = 300;
 /** Feld außerhalb jeder Karte: Dort liegt der Auslöser einer Figur, die nicht da ist. */
 const NIRGENDS: Feld = { x: -1, y: -1 };
 
-/** Schaltet den festen Körper einer Figur an oder aus und rückt ihn auf das Bild. */
-function koerper(figur: Phaser.Physics.Arcade.Sprite, an: boolean): void {
+/** Schaltet den festen Körper einer Figur an oder aus und legt ihn an ihre Stelle (figurkoerper.ts). */
+function koerper(z: Fuehrungszugang, figur: Phaser.Physics.Arcade.Sprite, an: boolean): void {
   if (!figur.body) return;
   figur.body.enable = an;
-  if (figur.body instanceof Phaser.Physics.Arcade.StaticBody) figur.body.updateFromGameObject();
+  pruefeRuecken(figur, z.frei, z.kachel);
 }
 
 /**
@@ -42,7 +43,7 @@ export function lasseWarten(
 ): void {
   figur.setPosition((feld.x + 0.5) * z.kachel, (feld.y + 0.5) * z.kachel).setDepth(figur.y);
   figur.setVisible(false).setAlpha(0).setData(AUFTRITT, "wartet");
-  koerper(figur, false);
+  koerper(z, figur, false);
   rueckeAusloeser(z, figur.name, NIRGENDS);
 }
 
@@ -59,7 +60,7 @@ export function trittHervor(z: Fuehrungszugang, figur: Phaser.Physics.Arcade.Spr
   if (art === "wartet") {
     figur.setVisible(true).setAlpha(0);
     z.szene.tweens.add({ targets: figur, alpha: 1, duration: BLENDE_MS });
-    koerper(figur, true);
+    koerper(z, figur, true);
   } else {
     figur.setAlpha(1);
   }
@@ -70,7 +71,7 @@ export function trittHervor(z: Fuehrungszugang, figur: Phaser.Physics.Arcade.Spr
  * nicht mehr im Weg. Beispiel: „Dann sind sie weg.“ mit `#gehe:victorClub>schule`.
  */
 export function gehtHinaus(z: Fuehrungszugang, figur: Phaser.Physics.Arcade.Sprite): Promise<void> {
-  koerper(figur, false);
+  koerper(z, figur, false);
   rueckeAusloeser(z, figur.name, NIRGENDS);
   figur.setData(GEGANGEN, true);
   return new Promise((fertig) => {

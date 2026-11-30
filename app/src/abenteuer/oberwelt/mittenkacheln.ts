@@ -16,6 +16,7 @@
 import {
   hatKollision,
   pinselkacheln,
+  sitzkacheln,
   sperreMoebel,
   sperrendeKacheln,
   sperrkacheln,
@@ -23,7 +24,7 @@ import {
   type Tiledkarte,
 } from "./begehbar";
 import { ZELLEN, feinsperrenAus } from "./feinsperren";
-import { KOERPER_ZELLEN, kachelDerLage } from "./heldkoerper";
+import { inDerEnge, KOERPER_ZELLEN, kachelDerLage } from "./heldkoerper";
 import { tiefeReichtLage } from "./koerpertiefe";
 import { geformtAusObjekt } from "./moebelform";
 
@@ -128,4 +129,55 @@ export function freiMitMitte(
     const figur = gesperrt.has(k) && !ohneFiguren.has(k);
     return !gesperrt.has(k) || (mitten.has(k) && !figur);
   };
+}
+
+/** Die vier Zellen der untersten Zellreihe einer Kachel: dort liegt der Fußstreifen einer Figur. */
+function fussreihe(x: number, y: number): string[] {
+  return [0, 1, 2, 3].map((i) => `${x * ZELLEN + i},${y * ZELLEN + ZELLEN - 1}`);
+}
+
+/** Kacheln der Figuren und Statisten mit der Eigenschaft `sitzt` (wie sitzkacheln in begehbar.ts). */
+function sitzendeKacheln(karte: Tiledkarte, kachel: number): Set<string> {
+  const ergebnis = new Set<string>();
+  for (const o of karte.layers.flatMap((e) => e.objects ?? [])) {
+    const sitzt = o.properties?.some((e) => e.name === "sitzt" && typeof e.value === "string");
+    if (!sitzt || !(o.type === "figur" || o.type === "statist")) continue;
+    ergebnis.add(`${Math.floor((o.x ?? 0) / kachel)},${Math.floor((o.y ?? 0) / kachel)}`);
+  }
+  return ergebnis;
+}
+
+/**
+ * Die Zellen (4 Pixel), die Figuren und feste Statisten sperren: Stehende nur ihren Fußstreifen
+ * (heldkoerper.ts, FUSSFLAECHE: 12 × 4 Pixel in der untersten Zellreihe ihrer Kachel, hier die ganze
+ * Reihe, 2 Pixel strenger je Seite), in einer Enge (heldkoerper.ts, inDerEnge) ihre ganze Kachel, Sitzende ihre Kachel und die darüber
+ * (sitzkacheln; ihr Bild rückt aufs Möbel, sitzplatz.ts, sitzsperre).
+ * Warum (Befund des Autors, 30.11.2026 abends, Gehweg in Maple Falls): Seitdem sperren Figuren in
+ * der Szene nur ihren Fußstreifen; der Held geht dicht hinter ihnen vorbei, aber nicht zwischen
+ * einer Figur und dem Tresen hinter ihr hindurch. Einschluss und Lauftests in Zellen rechnen
+ * gleich. Dieselbe Regel in der Pipeline: figurensperre.py (fusszellen).
+ * Beispiel: Figur auf (3, 13), darüber frei → Zellen (12..15, 55); Hector in der Enge → 16 Zellen.
+ */
+export function figurenzellen(
+  karte: Tiledkarte,
+  moebel: Readonly<Record<string, Sperrangabe>>,
+  kachel: number,
+): Set<string> {
+  const ohne = sperrkacheln(karte, moebel, kachel, false);
+  const grund = sperrzellen(karte, moebel, kachel);
+  const frei = (x: number, y: number) =>
+    x >= 0 &&
+    y >= 0 &&
+    x < karte.width &&
+    y < karte.height &&
+    !kachelzellen(x, y).some((z) => grund.has(z));
+  const ganz = new Set([...sitzkacheln(karte, moebel, kachel), ...sitzendeKacheln(karte, kachel)]);
+  const zellen = new Set<string>();
+  for (const k of sperrkacheln(karte, moebel, kachel)) {
+    if (ohne.has(k)) continue;
+    const [x, y] = k.split(",").map(Number) as [number, number];
+    const voll = ganz.has(k) || inDerEnge(frei, x, y);
+    for (const z of voll ? kachelzellen(x, y) : fussreihe(x, y)) zellen.add(z);
+  }
+  return zellen;
 }

@@ -10,18 +10,18 @@
  * jedem Laden, statt jede Karte einzeln zu sichern.
  * Rolle im Gesamtbild: Reine Logik ohne Phaser; oberwelt/useWeltladen.ts ruft `ausEinschluss` vor
  * dem Start der Szene. Gerechnet wird in Zellen von 4 Pixeln mit dem Fußkörper des Helden (12 × 4,
- * heldkoerper.ts) wie die Physik der Szene (mittenkacheln.ts, sperrzellen), Figuren und feste Statisten sperren
- * ihre Kachel.
+ * heldkoerper.ts) wie die Physik der Szene (mittenkacheln.ts, sperrzellen); Figuren und feste
+ * Statisten sperren ihren Fußstreifen, Sitzende Kachel und Kachel darüber (figurenzellen).
  * Abhängigkeiten: begehbar.ts, mittenkacheln.ts, feinsperren.ts, heldkoerper.ts, koerpertiefe.ts.
  * Beispiel: Held auf (16, 4), ringsum Coach, Pult und Regal, Übergang „schule“ unten im Raum →
  * neues Feld (17, 5) rechts neben dem Pult. Sonderfälle: Karte ohne Übergang, großer abgetrennter Bereich
  * (anderes Ufer, Insel) oder kein besseres Feld → null, der Held bleibt, wo er ist.
  */
-import { sperrkacheln, type Sperrangabe, type Tiledkarte } from "./begehbar";
+import type { Sperrangabe, Tiledkarte } from "./begehbar";
 import { ZELLEN } from "./feinsperren";
 import { KOERPER_HALB, KOERPER_OBEN, KOERPER_ZELLEN, kachelDerLage } from "./heldkoerper";
 import { tiefeReicht, tiefeReichtLage } from "./koerpertiefe";
-import { sperrzellen } from "./mittenkacheln";
+import { figurenzellen, sperrzellen } from "./mittenkacheln";
 
 /** Der Fußkörper des Helden in Zellen (12 × 4 Pixel, heldkoerper.ts). */
 const { breite: KB, hoehe: KH } = KOERPER_ZELLEN;
@@ -89,13 +89,10 @@ function baueRaster(
     const [x, y] = z.split(",").map(Number) as [number, number];
     sperre(x, y);
   }
-  const ohneFiguren = sperrkacheln(karte, moebel, kachel, false);
-  for (const k of sperrkacheln(karte, moebel, kachel)) {
-    if (ohneFiguren.has(k)) continue;
-    const [x, y] = k.split(",").map(Number) as [number, number];
-    for (let i = 0; i < ZELLEN * ZELLEN; i++) {
-      sperre(x * ZELLEN + (i % ZELLEN), y * ZELLEN + Math.floor(i / ZELLEN));
-    }
+  // Figuren: Stehende nur der Fußstreifen, Sitzende Kachel und Kachel darüber (mittenkacheln.ts).
+  for (const z of figurenzellen(karte, moebel, kachel)) {
+    const [x, y] = z.split(",").map(Number) as [number, number];
+    sperre(x, y);
   }
   const zelleFrei = (x: number, y: number) =>
     x >= 0 && y >= 0 && x < breite && y < hoehe && !zu[y * breite + x];

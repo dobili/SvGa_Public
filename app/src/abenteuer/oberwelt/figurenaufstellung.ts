@@ -79,7 +79,7 @@ export function stelleFigurenAuf(
         ? setzeSitzend(figur, haltung.sitzt, sitzlageMitZustand(sitz, haltung.amBoden))
         : undefined;
     // Feiner Versatz aus dem Editor (figurversatz.ts): nur das Bild, nach dem Sitzen.
-    if (eigenes && a.versatz) verschiebeFigurbild(figur, a.versatz, kachel, gesessen);
+    if (eigenes && a.versatz) verschiebeFigurbild(figur, a.versatz, gesessen);
     if (daten.geister?.has(a.name)) zeigeAlsGeist(szene, figur);
     figur.setDepth(sitz?.tiefe ?? figur.y);
     // Liegen (Schlaf im Bett aus dem Tagesablauf oder Zustand der Szene): Liegebild aus dem Bogen,

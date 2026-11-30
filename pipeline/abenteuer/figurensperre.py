@@ -20,6 +20,9 @@ er geradeaus durch sie hindurch, app/src/abenteuer/oberwelt/belebungsbewegung.ts
    ihr Bild aufs Möbel, meist nach oben, und ihr Körper reicht bis zu einer Kachel hinauf. Wie weit,
    hängt vom Bild des Möbels und vom Bogen der Figur ab (privater Bestand); die Prüfung rechnet
    deshalb lieber ein Feld zu viel. Wer am Boden sitzt, sperrt nur sein Feld.
+Seit dem 30.11.2026 abends sperren Figuren in der App nur ihren Fußstreifen (``fusszellen``). Diese
+Prüfung rechnet weiter in ganzen Feldern und damit strenger: Was hier erreichbar ist, ist es in der
+App erst recht.
 Aufruf: ``python -m pipeline.abenteuer.figurensperre`` (druckt die Befunde, Rückgabe 1 bei Befund).
 """
 
@@ -29,6 +32,7 @@ from collections import deque
 
 from pipeline.abenteuer.durchgang import gesperrte_felder
 from pipeline.abenteuer.kartenbau import INHALTE, platziere, raster
+from pipeline.abenteuer.kollisionfein import Z, kachelzellen
 from pipeline.abenteuer.moebelliste import lade_moebel
 from pipeline.abenteuer.sitzplatz import K, ist_sitzmoebel
 
@@ -80,6 +84,68 @@ def sitzkacheln(szene: dict, gesetzt: list[dict], moebel: dict) -> dict[Feld, st
         if sitz and not nach_unten:
             felder[(x, y - 1)] = wer["name"]
     return felder
+
+
+def fussreihe(feld: Feld) -> set[Feld]:
+    """Die vier Zellen der untersten Zellreihe einer Kachel: dort liegt der Fußstreifen einer Figur.
+
+    Beispiel: (3, 13) → {(12, 55), (13, 55), (14, 55), (15, 55)}.
+    """
+    return {(feld[0] * Z + i, feld[1] * Z + Z - 1) for i in range(Z)}
+
+
+def _kachel_frei(feld: Feld, grund: set[Feld], groesse: Feld) -> bool:
+    """Ist die Kachel in der Karte und ganz frei (keine Zelle von Wand, Möbel, feiner Sperre)?"""
+    x, y = feld
+    return 0 <= x < groesse[0] and 0 <= y < groesse[1] and not kachelzellen(feld) & grund
+
+
+def in_der_enge(feld: Feld, grund: set[Feld], groesse: Feld) -> bool:
+    """Steht eine Figur in einer Enge: Kachel über ihr nicht frei, und unten kommt man nicht herum?
+
+    Warum (30.11.2026 abends): Mit dem Fußstreifen allein schlüpfte der Held in den 12 Pixeln über
+    den Füßen einer Figur zwischen ihr und der Sperre dahinter hindurch, hinter Hectors Tresen im
+    Diner von Maple Falls oder an Victor vorbei in die Ecke der Bergstation (fussstreifen.py). Auf
+    dem Gehweg vor dem Zaun (Befund des Autors) ist es dieselbe Lage, aber unter dem Statisten ist
+    die Straße frei: Der Held käme auch unten herum, hinter dem Statisten öffnet sich nichts Neues.
+    Regel: in der Enge, wenn die Kachel darüber nicht frei ist und eine der Kacheln links unten,
+    unten oder rechts unten nicht frei ist (außerhalb der Karte: nicht frei). Wie ``inDerEnge`` in
+    app/src/abenteuer/oberwelt/figurkoerper.ts.
+    Beispiel: Hector auf (6, 3), Wand über ihm, Tresen rechts unten → True; Statist auf dem Gehweg
+    (18, 24), Zaun über ihm, Straße darunter → False.
+    """
+    x, y = feld
+    if _kachel_frei((x, y - 1), grund, groesse):
+        return False
+    return not all(_kachel_frei((x + dx, y + 1), grund, groesse) for dx in (-1, 0, 1))
+
+
+def fusszellen(szene: dict, gesetzt: list[dict], moebel: dict, grund: set[Feld]) -> set[Feld]:
+    """Die Zellen (4 Pixel), die Figuren und stehende Statisten in der App sperren.
+
+    Warum (Befund des Autors, 30.11.2026 abends, Gehweg in Maple Falls): Seitdem sperrt eine Figur
+    nur ihren Fußstreifen von 12 × 4 Pixeln (app/src/abenteuer/oberwelt/heldkoerper.ts, FUSSFLAECHE),
+    damit der Held dicht hinter ihr vorbeigeht. In Zellen ist das die unterste Zellreihe ihrer Kachel
+    (2 Pixel strenger je Seite). In einer Enge (``in_der_enge``: Sperre über ihr, unten kein Weg
+    herum) sperrt sie ihre ganze Kachel wie bisher; sonst schlüpfte der Held in den 12 Pixeln über
+    ihren Füßen zwischen ihr und einem Tresen oder einer Wand hindurch. Sitzende sperren ihre Kachel und die
+    darüber (``sitzkacheln``), weil ihr Bild aufs Möbel rückt. ``grund``: gesperrte Zellen ohne
+    Figuren (kollisionfein.sperrzellen). Wie ``figurenzellen`` in app/src/abenteuer/oberwelt/mittenkacheln.ts.
+    Beispiel: Figur auf (3, 13), darüber frei → Zellen (12..15, 55); Hector in der Enge → seine ganze
+    Kachel; Sam sitzt auf (5, 8) → alle Zellen von (5, 7) und (5, 8).
+    """
+    zeilen = raster(szene)
+    groesse = (len(zeilen[0]), len(zeilen))
+    ueber = sitzkacheln(szene, gesetzt, moebel)
+    sitzend = {tuple(f["feld"]) for f in szene.get("figuren", []) if f.get("sitzt")}
+    sitzend |= {
+        tuple(b["feld"]) for b in szene.get("belebung", []) if b.get("eigenschaften", {}).get("sitzt")
+    }
+    zellen: set[Feld] = set()
+    for feld in set(figurenfelder(szene)) | set(ueber):
+        ganz = feld in sitzend or feld in ueber or in_der_enge(feld, grund, groesse)
+        zellen |= kachelzellen(feld) if ganz else fussreihe(feld)
+    return zellen
 
 
 def ansprechbare(szene: dict, uebergaenge: set[str]) -> dict[str, Feld]:

@@ -18,7 +18,7 @@ import {
   istGrossbogen,
   rahmenhoeheDerAdresse,
 } from "./figurbogen";
-import { KOERPER_BREITE, KOERPER_HOEHE } from "./heldkoerper";
+import { FUSSFLAECHE, KOERPER_BREITE, KOERPER_HOEHE } from "./heldkoerper";
 import type { Umriss } from "./sitzplatz";
 import type { Richtung } from "./szene";
 import { figurzeichenmassstab } from "./weltmassstab";
@@ -233,27 +233,39 @@ export function stelleAufKachel(sprite: Phaser.Physics.Arcade.Sprite, kachel: nu
       .setSize(breite, KOERPER_HOEHE / m)
       .setOffset(links, fusszeile(sprite) - KOERPER_HOEHE / m);
   } else {
-    legeFestkoerperAufKachel(sprite, kachel);
+    legeFestkoerper(sprite);
   }
 }
 
 /**
- * Legt den festen Körper einer Figur genau auf ihre Fußkachel (die Kachel um den Punkt der Figur).
- *
- * Warum: `refreshBody()` setzt einen festen Körper auf das ganze Bild zurück und verwirft Größe und
- * Versatz. Eine LimeZu-Figur (16 × 32) sperrte so auch die Kachel über sich: Die Truppe der
- * Wegsperre S15 stand unter dem Weg und nahm ihm eine seiner zwei Reihen (Befund im Browser,
- * 18.11.2026). Pipeline und Simulation rechnen mit genau einer Kachel (figurensperre.py).
- * Eingaben: Sprite, dessen Punkt (x, y) die Mitte der Fußkachel ist, auch wenn das Bild verschoben
- * ist (figurensitz.ts), und die Kachelgröße. Ohne festen Körper geschieht nichts. Mit `flaeche`
- * (relativ zur Mitte der Fußkachel) sperrt die Figur diese Fläche statt der Kachel: Sitzende
- * sperren auch ihren Sitzpunkt (sitzplatz.ts, sitzsperre).
- * Beispiel: Imani auf (138, 16) sperrt nur (138, 16); der Held geht auf (138, 15) vorbei.
+ * Fußstreifen für das Platzhalterbild des Helden (16 × 16 ohne Maßstab, Füße am unteren Rand),
+ * wie stelleAufKachel für echte Bögen. Beispiel: Kachel 16 → Körper x 2..14, y 12..16 im Bild.
  */
-export function legeFestkoerperAufKachel(
+export function legePlatzhalterkoerper(sprite: Phaser.Physics.Arcade.Sprite, kachel: number): void {
+  const koerper = sprite.body as Phaser.Physics.Arcade.Body;
+  koerper.setSize(KOERPER_BREITE, KOERPER_HOEHE);
+  koerper.setOffset((kachel - KOERPER_BREITE) / 2, kachel - KOERPER_HOEHE);
+}
+
+/**
+ * Legt den festen Körper einer Figur genau auf ihren Fußstreifen (heldkoerper.ts, FUSSFLAECHE:
+ * 12 × 4 Pixel an der Fußlinie, so groß wie der Körper des Helden).
+ *
+ * Warum: `refreshBody()` und `updateFromGameObject()` setzen einen festen Körper auf das ganze Bild
+ * zurück und verwerfen Größe und Versatz. Eine LimeZu-Figur (16 × 32) sperrte so auch die Kachel
+ * über sich (Wegsperre S15, Befund im Browser, 18.11.2026); bis zum 30.11.2026 sperrte sie dann ihre
+ * ganze Fußkachel. Seitdem nur noch den Fußstreifen: Der Held geht dicht hinter oder vor ihr vorbei,
+ * die Bilder überlappen sich (Befund des Autors, 30.11.2026, Gehweg in Maple Falls).
+ * Eingaben: Sprite, dessen Punkt (x, y) die Mitte der Fußkachel ist, auch wenn das Bild verschoben
+ * ist (figurensitz.ts). Ohne festen Körper geschieht nichts. Mit `flaeche` (relativ zum Punkt)
+ * sperrt die Figur diese Fläche: Sitzende auch bis zu ihrem Sitzpunkt (sitzplatz.ts, sitzsperre).
+ * Beispiel: Imani auf (138, 16), Punkt (2216, 264) → Körper x 2210..2222, y 268..272.
+ * Sonderfall: Nach jedem Versetzen (Weg, `#stelle`, Auftritt) erneut aufrufen, nie
+ * `updateFromGameObject()`.
+ */
+export function legeFestkoerper(
   sprite: Phaser.GameObjects.Sprite,
-  kachel: number,
-  flaeche: Umriss = { x: -kachel / 2, y: -kachel / 2, breite: kachel, hoehe: kachel },
+  flaeche: Umriss = FUSSFLAECHE,
 ): void {
   const koerper = sprite.body;
   if (!(koerper instanceof Phaser.Physics.Arcade.StaticBody)) return;

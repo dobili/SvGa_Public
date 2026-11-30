@@ -10,10 +10,10 @@ hindurchpasst; mit Steuerkreuz oder Wischen trifft ein Spieler sie aber kaum. Au
 Regel (KARTENREGELN 10.92, Figur 11⅓ × 20 Kartenpixel; Fußkörper in der App 12 × 4 Pixel,
 ``oberwelt/heldkoerper.ts``, seit 30.11.2026): Gerechnet wird wie in ``engstelle.py`` auf Zellen
 von 4 Pixeln mit derselben Kollision wie die App (Raster, Möbel mit feinen Masken, feine Felder,
-Figuren und stehende Statisten, das Feld über Sitzenden). Ein Körper von 3 × 1 Zellen (12 × 4 px)
-ist der Held; ein Körper von 4 × 2 Zellen (16 × 8 px, je Richtung eine Zelle mehr) ist der Held mit
-Spielraum. Jeder Bereich, in dem der Held mit
-Spielraum stehen kann, muss vom Start aus auch mit Spielraum erreichbar sein. Ist er nur mit
+Fußstreifen der Figuren und stehenden Statisten seit 30.11.2026 abends, Sitzende mit dem Feld über
+ihnen). Ein Körper von 3 × 1 Zellen (12 × 4 px) ist der Held; ein Körper von 4 × 2 Zellen
+(16 × 8 px, je Richtung eine Zelle mehr) ist der Held mit Spielraum. Jeder Bereich, in dem der Held
+mit Spielraum stehen kann, muss vom Start aus auch mit Spielraum erreichbar sein. Ist er nur mit
 12 px erreichbar, liegt dazwischen ein pixelgenauer Durchlass.
 - Befund: Im abgeschnittenen Bereich liegt ein Ziel (Auslöser, Figur, Statist mit Satz).
 - Hinweis: Der Bereich ist leer (eine Nische, in die man sich nur hineinzwängt).
@@ -36,9 +36,9 @@ from pipeline.abenteuer.engstelle import (
     mittenkachel,
     punkt_der_lage,
 )
-from pipeline.abenteuer.figurensperre import figurenfelder, sitzkacheln
+from pipeline.abenteuer.figurensperre import fusszellen
 from pipeline.abenteuer.kartenbau import INHALTE, platziere, raster
-from pipeline.abenteuer.kollisionfein import Z, kachelzellen, sperrzellen
+from pipeline.abenteuer.kollisionfein import Z, sperrzellen
 from pipeline.abenteuer.moebelliste import lade_moebel
 
 Feld = tuple[int, int]
@@ -49,13 +49,14 @@ NUR_ENG = "nur durch einen pixelgenauen Durchlass"
 def gesperrte_zellen(szene: dict, moebel: dict) -> tuple[set[Feld], Feld]:
     """Gesperrte Zellen wie in der App und die Größe der Karte in Kacheln.
 
-    Eingaben: Szene und Möbelkatalog. Ausgabe: (Zellen, (Breite, Höhe)). Figuren, stehende Statisten
-    und das Feld über Sitzenden sperren ihre ganze Kachel (figurensperre.py, begehbar.ts).
+    Eingaben: Szene und Möbelkatalog. Ausgabe: (Zellen, (Breite, Höhe)). Figuren und stehende
+    Statisten sperren ihren Fußstreifen, Sitzende ihre Kachel und das Feld darüber
+    (figurensperre.fusszellen, wie mittenkacheln.ts in der App).
     """
     zeilen = raster(szene)
     gesetzt, _ = platziere(szene, moebel)
-    figuren = set(figurenfelder(szene)) | set(sitzkacheln(szene, gesetzt, moebel))
-    zellen = sperrzellen(zeilen, gesetzt, szene) | {z for f in figuren for z in kachelzellen(f)}
+    grund = sperrzellen(zeilen, gesetzt, szene)
+    zellen = grund | fusszellen(szene, gesetzt, moebel, grund)
     return zellen, (len(zeilen[0]), len(zeilen))
 
 

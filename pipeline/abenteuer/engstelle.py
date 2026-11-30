@@ -28,7 +28,6 @@ from pipeline.abenteuer.kollisionfein import (
     hat_fein,
     hat_feine_moebel,
     kacheln_aus,
-    kachelzellen,
     sperrzellen,
 )
 
@@ -233,12 +232,15 @@ def pruefe_engstellen(szene: dict, zeilen: list[str], gesetzt: list[dict], moebe
     """
     if not hat_fein(szene) and not hat_feine_moebel(gesetzt):
         return [], []
-    from pipeline.abenteuer.figurensperre import figurenfelder
+    from pipeline.abenteuer.figurensperre import fusszellen
     from pipeline.abenteuer.kartenbau import platziere
 
     grob = ohne_fein(szene)
-    figuren = {z for f in figurenfelder(szene) for z in kachelzellen(f)}
-    mit = sperrzellen(zeilen, gesetzt, szene) | figuren
+    # Figuren sperren ihren Fußstreifen (seit 30.11.2026 abends, figurensperre.fusszellen); ihr
+    # Rücken hängt an den Sperren der Kachel darüber, also an beiden Fassungen gleich gemessen.
+    grund = sperrzellen(zeilen, gesetzt, szene)
+    figuren = fusszellen(szene, gesetzt, moebel, grund)
+    mit = grund | figuren
     # „Vorher“ auch ohne die feinen Masken des Katalogs (feinmasken.py, KARTENREGELN 10.88).
     grobkatalog = {n: {k: v for k, v in a.items() if k != "maske_fein"} for n, a in moebel.items()}
     ohne = sperrzellen(zeilen, platziere(grob, grobkatalog)[0], grob) | figuren

@@ -22,6 +22,7 @@
  */
 import Phaser from "phaser";
 import { laufname, rennname, standbild, stelleAufKachel } from "./figurbilder";
+import { pruefeRuecken } from "./figurkoerper";
 import { rahmenzahl } from "./figurensitz";
 import type { Ausloeser } from "./ausloeserebene";
 import type { Moebel } from "./moebel";
@@ -260,7 +261,7 @@ function steheStill(
   figur.setData(GEFUEHRT, false);
   if (blick && z.szene.textures.exists(`figur:${name}`)) figur.setFrame(standbild(blick));
   figur.setDepth(figur.y);
-  if (figur.body instanceof Phaser.Physics.Arcade.StaticBody) figur.body.updateFromGameObject();
+  pruefeRuecken(figur, z.frei, z.kachel); // Fußstreifen oder Kachel (figurkoerper.ts)
 }
 
 /** Das Bett unter diesem Feld (Mitte der Kachel im Bild des Möbels), oder undefined. */
@@ -325,7 +326,7 @@ export function stelle(z: Fuehrungszugang, auftrag: Stellauftrag): void {
   if (auftrag.liegt) legeHin(z, figur, auftrag.feld);
   else nimmDeckeWeg(figur.setDepth(figur.y));
   if (figur.body instanceof Phaser.Physics.Arcade.Body) figur.body.enable = !auftrag.liegt;
-  if (figur.body instanceof Phaser.Physics.Arcade.StaticBody) figur.body.updateFromGameObject();
+  pruefeRuecken(figur, z.frei, z.kachel); // Fußstreifen oder Kachel (figurkoerper.ts)
 }
 
 /**

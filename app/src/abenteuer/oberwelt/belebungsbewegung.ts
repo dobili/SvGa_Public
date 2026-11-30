@@ -13,7 +13,7 @@
 import type { Richtung } from "./szene";
 import type { Belebung, Feld, Tierverhalten } from "./belebung";
 import { versperrt, VERSCHEUCH_TEMPO } from "./tierweg";
-import { KOERPER_BREITE, KOERPER_OBEN, KOERPER_UNTEN } from "./heldkoerper";
+import { FUSSFLAECHE, KOERPER_BREITE, KOERPER_OBEN, KOERPER_UNTEN } from "./heldkoerper";
 
 /** Zustand eines bewegten Statisten oder Tiers; Kachelkoordinaten, die Mitte ist ganzzahlig. */
 export interface Bewegung {
@@ -163,19 +163,31 @@ const VOR: Readonly<Record<Richtung, Feld>> = {
   links: { x: -1, y: 0 },
   rechts: { x: 1, y: 0 },
 };
-/** Steht der Held näher als so viele Kacheln vor einem Statisten, wartet dieser. */
+/** Käme der Fußstreifen eines Statisten auf so vielen Kacheln Weg an den des Helden, wartet er. */
 const IM_WEG = 0.9;
 /** So viele Sekunden wartet ein Statist vor dem Helden, dann kehrt er um. */
 const WARTEN_HOECHSTENS = 1.5;
 /** Winziger Schritt in Kacheln, mit dem sich ein Statist beim Umkehren zum neuen Ziel dreht. */
 const UMDREHEN = 0.01;
 
-/** Steht der Held direkt vor dem Statisten in Laufrichtung? Dann wartet der Statist. */
-function heldImWeg(b: Bewegung, u: Umgebung): boolean {
+/**
+ * Steht der Held dem Statisten in Laufrichtung im Weg? Dann wartet der Statist. Gerechnet mit den
+ * Fußstreifen (heldkoerper.ts): Der Streifen des Statisten, IM_WEG Kacheln in Laufrichtung
+ * gestreckt, überlappt den des Helden (oder tut es schon).
+ * Warum (30.11.2026 abends): Bis dahin wartete er, sobald der Held näher als 0,9 Kacheln an seiner
+ * nächsten Kachel stand, auch schräg dahinter. Seit Figuren nur ihren Fußstreifen sperren, geht der
+ * Held dicht hinter einem Statisten vorbei; der soll dann weitergehen und nur vor den Füßen warten.
+ * Beispiel: Statist auf (5, 6) nach oben, Held auf (5, 5) → wartet; Held auf (6, 5) → geht weiter.
+ */
+export function heldImWeg(b: Bewegung, u: Pick<Umgebung, "held">): boolean {
   const vor = VOR[b.richtung];
-  return (
-    abstand({ x: b.x + vor.x, y: b.y + vor.y }, u.held) < IM_WEG || abstand(b, u.held) < IM_WEG
-  );
+  const gestreckt: Sperrflaeche = {
+    x: FUSSSTREIFEN.x + Math.min(0, vor.x * IM_WEG),
+    y: FUSSSTREIFEN.y + Math.min(0, vor.y * IM_WEG),
+    breite: FUSSSTREIFEN.breite + Math.abs(vor.x * IM_WEG),
+    hoehe: FUSSSTREIFEN.hoehe + Math.abs(vor.y * IM_WEG),
+  };
+  return !sperreAn(u.held, b.x, b.y, gestreckt);
 }
 
 /** Die Gegenrichtung: Wer den Helden anschaut, blickt ihm entgegen. */
@@ -346,11 +358,20 @@ export interface Sperrflaeche {
   readonly hoehe: number;
 }
 
-/** Die Fläche eines Stehenden: genau seine Kachel. */
-const EINE_KACHEL: Sperrflaeche = { x: -0.5, y: -0.5, breite: 1, hoehe: 1 };
+/**
+ * Die Fläche eines Stehenden: sein Fußstreifen (heldkoerper.ts, FUSSFLAECHE), in Kacheln; bis zum
+ * 30.11.2026 abends seine ganze Kachel.
+ */
+export const FUSSSTREIFEN: Sperrflaeche = {
+  x: FUSSFLAECHE.x / KACHELPIXEL,
+  y: FUSSFLAECHE.y / KACHELPIXEL,
+  breite: FUSSFLAECHE.breite / KACHELPIXEL,
+  hoehe: FUSSFLAECHE.hoehe / KACHELPIXEL,
+};
 
 /**
- * Ist die Sperre auf Kachel (x, y) gerade an? Nur, wenn der Held nicht in ihr steckt: Eine Sperre,
+ * Ist die Sperre des Statisten auf (x, y) gerade an (Kacheln, auch zwischen zwei Kacheln im
+ * Gehen)? Nur, wenn der Held nicht in ihr steckt: Eine Sperre,
  * die auf dem Helden einschaltet, schöbe ihn weg oder hielte ihn fest. Held in Kacheln (Mitte
  * ganzzahlig). „In ihr stecken“ heißt: Der Körper des Helden (HELDKOERPER breit, seit 30.11.2026
  * ein Fußstreifen unten auf der Kachel, heldkoerper.ts) und die Fläche überlappen um mehr als
@@ -366,7 +387,7 @@ export function sperreAn(
   held: Feld,
   x: number,
   y: number,
-  flaeche: Sperrflaeche = EINE_KACHEL,
+  flaeche: Sperrflaeche = FUSSSTREIFEN,
 ): boolean {
   const halb = HELDKOERPER / 2;
   const links = x + flaeche.x;

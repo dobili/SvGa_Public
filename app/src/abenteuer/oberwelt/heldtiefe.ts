@@ -24,6 +24,7 @@ import { sperreMoebel, type Sperrangabe } from "./begehbar";
 import { ZELLEN } from "./feinsperren";
 import { KOERPER_HALB, KOERPER_UNTEN } from "./heldkoerper";
 import type { Moebel } from "./moebel";
+import { andereFiguren, tiefeBeiFiguren } from "./figurtiefe";
 import { bildteile, bodenbereiche, type Bildausschnitt } from "./teilbereiche";
 
 /** So knapp rückt der Held über oder unter eine Möbeltiefe (kleiner als jeder Pixelschritt). */
@@ -210,11 +211,18 @@ export function tiefenmoebelAus(moebel: readonly Moebel[], kachel: number): Tief
 interface Heldbild {
   readonly x: number;
   readonly y: number;
+  readonly depth: number;
+  readonly visible: boolean;
+  /** Die Szene mit allen Objekten (Phaser `children.list`); fehlt im Test ohne Figuren. */
+  readonly scene?: { readonly children: { readonly list: readonly { readonly type?: string }[] } };
   getBounds(): { x: number; y: number; width: number; height: number };
   setDepth(tiefe: number): unknown;
 }
 
-/** Setzt die Tiefe des Helden nach der Regel (szene.ts, jedes Bild). */
+/**
+ * Setzt die Tiefe des Helden nach der Regel (szene.ts, jedes Bild): erst nach den Möbeln, dann nach
+ * den Figuren, deren Bild er überlappt (figurtiefe.ts: wer weiter unten steht, liegt davor).
+ */
 export function setzeHeldtiefe(
   held: Heldbild,
   moebel: readonly Tiefenmoebel[],
@@ -222,5 +230,7 @@ export function setzeHeldtiefe(
 ): void {
   const r = held.getBounds();
   const bild = { x: r.x, y: r.y, breite: r.width, hoehe: r.height };
-  held.setDepth(heldtiefe(held.x, held.y, bild, moebel, kachel).tiefe);
+  const tiefe = heldtiefe(held.x, held.y, bild, moebel, kachel).tiefe;
+  const andere = andereFiguren(held, held.scene?.children.list ?? [], kachel);
+  held.setDepth(tiefeBeiFiguren(tiefe, held.y, bild, andere));
 }

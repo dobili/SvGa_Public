@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 from pipeline.abenteuer.engstelle import HELD, erreichte_kacheln
-from pipeline.abenteuer.kollisionfein import kacheln_aus, kachelzellen, sperrzellen
+from pipeline.abenteuer.kollisionfein import kacheln_aus, sperrzellen
 
 Feld = tuple[int, int]
 SZENEN = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer" / "szenen"
@@ -45,11 +45,13 @@ def oeffnungen(szene: dict, moebel: dict, alt: dict | None = None) -> set[Feld]:
     ``alt``: der Vergleichskatalog (Vorgabe: ohne alle feinen Masken).
     Beispiel: Zwei Bäume am Kartenrand, dahinter ein Streifen Wiese → die Wiese.
     """
-    from pipeline.abenteuer.figurensperre import figurenfelder
-    from pipeline.abenteuer.kartenbau import raster
+    from pipeline.abenteuer.figurensperre import fusszellen
+    from pipeline.abenteuer.kartenbau import platziere, raster
 
     zeilen = raster(szene)
-    figuren = {z for f in figurenfelder(szene) for z in kachelzellen(f)}
+    # Figuren sperren ihren Fußstreifen (seit 30.11.2026 abends, figurensperre.fusszellen).
+    gesetzt = platziere(szene, moebel)[0]
+    figuren = fusszellen(szene, gesetzt, moebel, sperrzellen(zeilen, gesetzt, szene))
     neu, _ = _erreicht(szene, zeilen, moebel, figuren)
     vorher, zellen = _erreicht(szene, zeilen, ohne_fein(moebel) if alt is None else alt, figuren)
     return neu - vorher - kacheln_aus(zellen)

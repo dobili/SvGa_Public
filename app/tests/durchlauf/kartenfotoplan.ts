@@ -11,15 +11,16 @@
  * Ende der Ort unter den besuchten steht; Orte, die keiner dieser Stände kennt, gelten als Akt 4.
  * Findet sich kein Stand mit der gesuchten Fassung, werden die Variablen ihrer Bedingung gesetzt
  * („erzwungen“, im Index vermerkt); grob genügt, es geht um das Bild, nicht um die Handlung.
- * Abhängigkeiten: simstand.ts, welt.ts, oberwelt/kartenfassung.ts.
+ * Abhängigkeiten: simstand.ts, welt.ts, kartenfototeile.ts, oberwelt/kartenfassung.ts.
  * Beispiel: mapleFalls.dachboden-ohne-brett → Stand akt2 (ersterAbendGesehen ist dort wahr).
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { kartenfassung, zustandsname } from "../../src/abenteuer/oberwelt/kartenfassung";
 import type { Abenteuerstand } from "../../src/abenteuer/schnittstelle/spielstand";
+import { erreichbareFelder, feldNahe, type Feld } from "./kartenfototeile";
 import { standAus } from "./simstand";
-import { lies, variablenVon, type Spieldaten } from "./welt";
+import { kartenwissen, lies, variablenVon, type Spieldaten } from "./welt";
 
 /** Eine zu fotografierende Kartendatei. */
 export interface Kartenauftrag {
@@ -242,4 +243,24 @@ export function rahmen(
   const xs = achse(flaeche.breite, groesse.breite);
   const ys = achse(flaeche.hoehe, groesse.hoehe);
   return ys.flatMap((y) => xs.map((x) => ({ x, y })));
+}
+
+/**
+ * Felder für den Helden in den weiteren Teilen einer langen Karte (kartenfotobild.ts): zu Fuß vom
+ * Platz des Stands erreichbar, ohne Auslöser (ein Übergang unter den Füßen könnte die Karte
+ * wechseln). Ausgabe: zu einer Kachel entlang der Achse das nächste solche Feld, oder null.
+ * Warum: Ein Feld in einer Nische setzt die App zurück vor einen Übergang (Kanalweg, 30.11.2026).
+ */
+export function teilfeld(
+  daten: Spieldaten,
+  stand: Abenteuerstand,
+  achse: "x" | "y" | null,
+): (kachel: number) => Feld | null {
+  const w = kartenwissen(daten, stand.position.karte, stand);
+  const ausloeser = new Set(w.ausloeser.map((a) => `${a.x},${a.y}`));
+  const frei = (x: number, y: number) => w.freiStreng(x, y) && !ausloeser.has(`${x},${y}`);
+  const felder = erreichbareFelder(frei, stand.position, { breite: w.breite, hoehe: w.hoehe });
+  const lang = achse ?? "x";
+  const mitte = (lang === "x" ? w.hoehe : w.breite) / 2;
+  return (kachel) => feldNahe(felder, lang, kachel, mitte);
 }

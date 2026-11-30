@@ -736,7 +736,7 @@
     },
     {
      "id": 14,
-     "name": "cc4Karton",
+     "name": "cc4KartonHoch",
      "type": "moebel",
      "x": 16,
      "y": 64,
@@ -759,7 +759,7 @@
     },
     {
      "id": 15,
-     "name": "cc4Karton",
+     "name": "cc4KartonHoch",
      "type": "moebel",
      "x": 16,
      "y": 96,

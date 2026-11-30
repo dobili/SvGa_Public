@@ -23,16 +23,16 @@
   "raster": [
     "###########~~###############################################################################################################################",
     "#nnnnnnnnnn~~nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn........................................#",
-    "#nnnnnnnnnn~~nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.......................................#",
+    "#nnnnnnnnnn~~nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn........................................#",
     "#nnnnnnnnnn~~nnnnnnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~nnnnnnneennnnnnnnnnnnnnnnnnnnn~~~~~~~~nnnnnnnnnnnn.........................................#",
-    "#nnnnnnnnnn~~nnnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~~~~~~~nnnneennnnnnnnnnnnnnnnnn~~~~~~~~~~~nnnnnnnnnn...........................................#",
-    "#nnnnnnnnnn~~~~nnnnnnnnnnn~~~~~~~~~~~~~~~~nnnn~~~~~~~~neennnnnnnnnnnnnnnn~~~~~~~nnnn~~~nnnnnnnnnnn.........................................#",
-    "#nnnnnnnnnnn~~~~~~nn~~~~~~~~~~~~~~~~~~~nnnnnnnnnn~~~~~~hh~~~~~~~~~~~~~~~~~~~~nnnnnnn~~~nnnnnnnnn...........................ee..............#",
-    "#nnnnnnnnnnnn~~~~~~~~~~~~~~~nnnnnnnnnnnnnnnnnnnnnnnn~~~hh~~~~~~~~~~~~~~~~~~nnnnnnnnn~~~~nnnnnnnn...........................ee..............#",
-    "eeeeeeeeeeeennnn~~~~~~nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneennnnnnnnnnnnnnnnnnnnnnnnnnn~~~~~nnnnnnnnn....eeeeeeeeeeeeee.......ee..............#",
-    "eeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnn~~nnnnnnn.....eeeeeeeeeeeeeeee......ee..............#",
-    "#nnnnnnnnnneeennnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnn~~nnnnnnnnn..eee.....ee.....eee.....ee..............#",
-    "#nnnnnnnnnnneeennnnnnnnnnnnnnnnnnnnnnnnnnneeennnnnnnnnnnnnnnnnneeennnnnnnnnnnnnnnnnnnnn~~nnnnnnnn..eee......ee......eee....ee..............#",
+    "#nnnnnnnnnn~~nnnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~~~~~~~nnnneennnnnnnnnnnnnnnnnn~~~~~~~~~~~nnnnnnnnnnn..........................................#",
+    "#nnnnnnnnnn~~~~nnnnnnnnnnn~~~~~~~~~~~~~~~~nnnn~~~~~~~~neennnnnnnnnnnnnnnn~~~~~~~nnnn~~~nnnnnnnnnn..........................................#",
+    "#nnnnnnnnnnn~~~~~~nn~~~~~~~~~~~~~~~~~~~nnnnnnnnnn~~~~~~hh~~~~~~~~~~~~~~~~~~~~nnnnnnn~~~nnnnnnnnnn..........................ee..............#",
+    "#nnnnnnnnnnnn~~~~~~~~~~~~~~~nnnnnnnnnnnnnnnnnnnnnnnn~~~hh~~~~~~~~~~~~~~~~~~nnnnnnnnn~~~~nnnnnnnnn..........................ee..............#",
+    "eeeeeeeeeeeennnn~~~~~~nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneennnnnnnnnnnnnnnnnnnnnnnnnnn~~~~~nnnnnnnn.....eeeeeeeeeeeeee.......ee..............#",
+    "eeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnn~~nnnnnnnn....eeeeeeeeeeeeeeee......ee..............#",
+    "#nnnnnnnnnneeennnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnn~~nnnnnnnn...eee.....ee.....eee.....ee..............#",
+    "#nnnnnnnnnnneeennnnnnnnnnnnnnnnnnnnnnnnnnneeennnnnnnnnnnnnnnnnneeennnnnnnnnnnnnnnnnnnnn~~nnnnnnn...eee......ee......eee....ee..............#",
     "#nnnnnnnnnnnneeennnnnnnnnnnnnnnnnnnnnnnnneeennnnnnnnnnnnnnnnnnnneeennnnnnnnnnnnnnnnnnnn~~nnnnnn...eee.......ee.......eee...ee..............#",
     "#nnnnnnnnnnnnneeeeeeeeeeeeeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnneeennnnnnnnnnnnnnnnnnn~~nnnnn...eee........ee........eee..ee..............#",
     "#nnnnnnnnnnnnnneeeeeeeeeeeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnneeeeeeeeeeeeeeeeeeeeehheeeeeeeeee.........ee.........eeeeeeeeeeeeeeeeeeeee",
@@ -40,16 +40,16 @@
     "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnnn.............................................#",
     "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnnn.............................................#",
     "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~~nnnnn.............................................#",
+    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnnnnn............................................#",
     "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnnnnnn...........................................#",
-    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnnnnnnn..........................................#",
-    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~~nnnnnn............................................#",
-    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnnnnnn..........................................#",
+    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~~nnnnnnn...........................................#",
+    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnnnnn...........................................#",
     "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~~nnnnn............................................#",
-    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnn.............................................#",
+    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnnn............................................#",
+    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnnn............................................#",
     "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnnnn...........................................#",
-    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnn.............................................#",
     "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnnnn...........................................#",
-    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~~nnnnnnnn.........................................#",
+    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~~nnnnnnn..........................................#",
     "#######################################################################################~~###################################################"
   ],
   "objekte": [
@@ -2214,6 +2214,10 @@
     {
       "moebel": "wc5Zeder",
       "feld": [70, 24]
+    },
+    {
+      "moebel": "wc5Wegweiser",
+      "feld": [28, 15]
     }
   ],
   "ausloeser": [
@@ -2257,7 +2261,7 @@
   "figuren": [
     {
       "name": "fenwick",
-      "feld": [29, 17]
+      "feld": [29, 16]
     },
     {
       "name": "testteamZoe",

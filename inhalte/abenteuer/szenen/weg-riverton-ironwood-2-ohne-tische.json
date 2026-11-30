@@ -155,10 +155,10 @@
     "#.~~~~~~~~pppee....................#",
     "#.~~~~~~~~pppee....................#",
     "#.~~~~~~~~pppee....................#",
-    "##~~~~~~~~###ee#########......######",
     "##~~~~~~~~###ee#####################",
     "##~~~~~~~~###ee#####################",
-    "#.~~~~~~~~pppee.........######.....#",
+    "##~~~~~~~~###ee#####################",
+    "#.~~~~~~~~pppee....................#",
     "#.~~~~~~~~pppeeeeeeeeeeeee.........#",
     "#.~~~~~~~~pppeeeeeeeeeeeee.........#",
     "#.~~~~~~~~ppp...........ee.........#",
@@ -1435,11 +1435,11 @@
     },
     {
       "moebel": "wr5Pappel",
-      "feld": [10, 70]
+      "feld": [14, 70]
     },
     {
       "moebel": "wr5Pappel",
-      "feld": [10, 90]
+      "feld": [13, 90]
     },
     {
       "moebel": "wr5Pappel",
@@ -1548,6 +1548,10 @@
       "moebel": "wrLastkahnHeck",
       "feld": [3, 122],
       "versatz": [8, -8]
+    },
+    {
+      "moebel": "wr20LattentorZu",
+      "feld": [21, 137]
     }
   ],
   "ausloeser": [
@@ -1667,12 +1671,32 @@
       }
     },
     {
-      "name": "kraehen",
+      "name": "kraehe1",
       "typ": "tier",
       "feld": [33, 60],
       "eigenschaften": {
         "von": "33,60",
         "bis": "33,60",
+        "verhalten": "sitzen"
+      }
+    },
+    {
+      "name": "kraehe2",
+      "typ": "tier",
+      "feld": [31, 61],
+      "eigenschaften": {
+        "von": "31,61",
+        "bis": "31,61",
+        "verhalten": "sitzen"
+      }
+    },
+    {
+      "name": "kraehe3",
+      "typ": "tier",
+      "feld": [34, 63],
+      "eigenschaften": {
+        "von": "34,63",
+        "bis": "34,63",
         "verhalten": "sitzen"
       }
     },
@@ -1697,7 +1721,7 @@
       }
     },
     {
-      "name": "enten",
+      "name": "ente1",
       "typ": "tier",
       "feld": [23, 20],
       "eigenschaften": {
@@ -1707,13 +1731,63 @@
       }
     },
     {
-      "name": "schafherde",
+      "name": "ente2",
+      "typ": "tier",
+      "feld": [25, 26],
+      "eigenschaften": {
+        "von": "25,26",
+        "bis": "25,38",
+        "verhalten": "schwimmen"
+      }
+    },
+    {
+      "name": "ente3",
+      "typ": "tier",
+      "feld": [21, 33],
+      "eigenschaften": {
+        "von": "21,33",
+        "bis": "21,24",
+        "verhalten": "schwimmen"
+      }
+    },
+    {
+      "name": "ente4",
+      "typ": "tier",
+      "feld": [24, 36],
+      "eigenschaften": {
+        "von": "24,36",
+        "bis": "24,29",
+        "verhalten": "schwimmen"
+      }
+    },
+    {
+      "name": "schaf4",
       "typ": "tier",
       "feld": [18, 104],
       "eigenschaften": {
         "von": "18,104",
-        "bis": "24,106",
+        "bis": "22,106",
         "verhalten": "ausweichen"
+      }
+    },
+    {
+      "name": "schaf5",
+      "typ": "tier",
+      "feld": [25, 108],
+      "eigenschaften": {
+        "von": "25,108",
+        "bis": "27,110",
+        "verhalten": "ausweichen"
+      }
+    },
+    {
+      "name": "schaf6",
+      "typ": "tier",
+      "feld": [19, 110],
+      "eigenschaften": {
+        "von": "19,110",
+        "bis": "19,110",
+        "verhalten": "grasen"
       }
     },
     {
@@ -1727,14 +1801,34 @@
       }
     },
     {
-      "name": "schafe",
+      "name": "schaf1",
       "typ": "tier",
+      "feld": [18, 91],
       "eigenschaften": {
         "von": "18,91",
-        "bis": "22,91",
+        "bis": "21,91",
         "verhalten": "ausweichen"
-      },
-      "feld": [18, 91]
+      }
+    },
+    {
+      "name": "schaf2",
+      "typ": "tier",
+      "feld": [24, 92],
+      "eigenschaften": {
+        "von": "24,92",
+        "bis": "27,90",
+        "verhalten": "ausweichen"
+      }
+    },
+    {
+      "name": "schaf3",
+      "typ": "tier",
+      "feld": [20, 88],
+      "eigenschaften": {
+        "von": "20,88",
+        "bis": "20,88",
+        "verhalten": "grasen"
+      }
     },
     {
       "name": "ziege",
@@ -1779,7 +1873,15 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": ["rustikal", "einfach", "natur", "laendlich", "klassisch", "modern", "landhaus"],
+  "stil": [
+    "rustikal",
+    "einfach",
+    "natur",
+    "laendlich",
+    "klassisch",
+    "modern",
+    "landhaus"
+  ],
   "datei": "karten/weg-riverton-ironwood-2-ohne-tische.json",
   "ufer": "stein",
   "kante": "klippe",

@@ -1311,7 +1311,7 @@
           "von": 6,
           "bis": 10,
           "karte": "wegCedarRiverton.zedernwald",
-          "feld": [29, 17],
+          "feld": [29, 16],
           "tut": "steht"
         },
         {
@@ -1319,7 +1319,7 @@
           "von": 10,
           "bis": 18,
           "karte": "wegCedarRiverton.zedernwald",
-          "feld": [29, 17],
+          "feld": [29, 16],
           "tut": "steht"
         },
         {

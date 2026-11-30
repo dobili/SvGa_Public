@@ -2464,9 +2464,9 @@
     {
       "name": "landvermesser",
       "typ": "statist",
-      "feld": [16, 75],
+      "feld": [16, 76],
       "eigenschaften": {
-        "von": "16,75",
+        "von": "16,76",
         "bis": "16,92",
         "tun": "misst den Treidelpfad aus",
         "wann": "tag",
@@ -2474,12 +2474,42 @@
       }
     },
     {
-      "name": "enten",
+      "name": "ente1",
       "typ": "tier",
       "feld": [23, 120],
       "eigenschaften": {
         "von": "23,120",
         "bis": "23,140",
+        "verhalten": "schwimmen"
+      }
+    },
+    {
+      "name": "ente2",
+      "typ": "tier",
+      "feld": [25, 126],
+      "eigenschaften": {
+        "von": "25,126",
+        "bis": "25,134",
+        "verhalten": "schwimmen"
+      }
+    },
+    {
+      "name": "ente3",
+      "typ": "tier",
+      "feld": [21, 131],
+      "eigenschaften": {
+        "von": "21,131",
+        "bis": "21,122",
+        "verhalten": "schwimmen"
+      }
+    },
+    {
+      "name": "ente4",
+      "typ": "tier",
+      "feld": [24, 137],
+      "eigenschaften": {
+        "von": "24,137",
+        "bis": "24,128",
         "verhalten": "schwimmen"
       }
     },
@@ -2494,7 +2524,7 @@
       }
     },
     {
-      "name": "gaense",
+      "name": "gans1",
       "typ": "tier",
       "feld": [25, 175],
       "eigenschaften": {
@@ -2504,12 +2534,52 @@
       }
     },
     {
-      "name": "kraehen",
+      "name": "gans2",
+      "typ": "tier",
+      "feld": [23, 179],
+      "eigenschaften": {
+        "von": "23,179",
+        "bis": "23,186",
+        "verhalten": "schwimmen"
+      }
+    },
+    {
+      "name": "gans3",
+      "typ": "tier",
+      "feld": [26, 183],
+      "eigenschaften": {
+        "von": "26,183",
+        "bis": "26,176",
+        "verhalten": "schwimmen"
+      }
+    },
+    {
+      "name": "kraehe1",
       "typ": "tier",
       "feld": [7, 27],
       "eigenschaften": {
         "von": "7,27",
         "bis": "7,27",
+        "verhalten": "sitzen"
+      }
+    },
+    {
+      "name": "kraehe2",
+      "typ": "tier",
+      "feld": [4, 28],
+      "eigenschaften": {
+        "von": "4,28",
+        "bis": "4,28",
+        "verhalten": "sitzen"
+      }
+    },
+    {
+      "name": "kraehe3",
+      "typ": "tier",
+      "feld": [9, 29],
+      "eigenschaften": {
+        "von": "9,29",
+        "bis": "9,29",
         "verhalten": "sitzen"
       }
     },
@@ -2524,13 +2594,33 @@
       }
     },
     {
-      "name": "huehner",
+      "name": "huhn1",
       "typ": "tier",
       "feld": [5, 116],
       "eigenschaften": {
         "von": "5,116",
         "bis": "8,116",
         "verhalten": "ausweichen"
+      }
+    },
+    {
+      "name": "huhn2",
+      "typ": "tier",
+      "feld": [3, 116],
+      "eigenschaften": {
+        "von": "3,116",
+        "bis": "3,116",
+        "verhalten": "grasen"
+      }
+    },
+    {
+      "name": "huhn3",
+      "typ": "tier",
+      "feld": [7, 115],
+      "eigenschaften": {
+        "von": "7,115",
+        "bis": "7,115",
+        "verhalten": "grasen"
       }
     },
     {

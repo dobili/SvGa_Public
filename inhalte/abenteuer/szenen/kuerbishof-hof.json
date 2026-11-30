@@ -763,10 +763,6 @@
     },
     {
       "moebel": "kh12KuerbisFeld",
-      "feld": [37, 1]
-    },
-    {
-      "moebel": "kh12KuerbisFeld",
       "feld": [38, 1]
     },
     {
@@ -799,7 +795,7 @@
     },
     {
       "moebel": "kh12KuerbisFeld",
-      "feld": [37, 3]
+      "feld": [46, 1]
     },
     {
       "moebel": "kh12KuerbisFeld",
@@ -807,7 +803,7 @@
     },
     {
       "moebel": "kh12KuerbisFeld",
-      "feld": [42, 3]
+      "feld": [39, 3]
     },
     {
       "moebel": "kh12KuerbisFeld",
@@ -823,7 +819,7 @@
     },
     {
       "moebel": "kh12KuerbisFeld",
-      "feld": [37, 5]
+      "feld": [46, 3]
     },
     {
       "moebel": "kh12KuerbisFeld",
@@ -831,7 +827,7 @@
     },
     {
       "moebel": "kh12KuerbisFeld",
-      "feld": [43, 5]
+      "feld": [39, 5]
     },
     {
       "moebel": "kh12KuerbisFeld",
@@ -843,7 +839,7 @@
     },
     {
       "moebel": "kh12KuerbisFeld",
-      "feld": [37, 7]
+      "feld": [46, 5]
     },
     {
       "moebel": "kh12KuerbisFeld",
@@ -851,7 +847,7 @@
     },
     {
       "moebel": "kh12KuerbisFeld",
-      "feld": [43, 7]
+      "feld": [39, 7]
     },
     {
       "moebel": "kh12KuerbisFeld",
@@ -863,7 +859,7 @@
     },
     {
       "moebel": "kh12KuerbisFeld",
-      "feld": [37, 9]
+      "feld": [46, 7]
     },
     {
       "moebel": "kh12KuerbisFeld",
@@ -899,7 +895,7 @@
     },
     {
       "moebel": "kh12KuerbisFeld",
-      "feld": [37, 11]
+      "feld": [46, 9]
     },
     {
       "moebel": "kh12KuerbisFeld",
@@ -935,7 +931,7 @@
     },
     {
       "moebel": "kh12KuerbisFeld",
-      "feld": [37, 13]
+      "feld": [46, 11]
     },
     {
       "moebel": "kh12KuerbisFeld",
@@ -971,7 +967,7 @@
     },
     {
       "moebel": "kh12KuerbisFeld",
-      "feld": [37, 15]
+      "feld": [46, 13]
     },
     {
       "moebel": "kh12KuerbisFeld",
@@ -1006,8 +1002,12 @@
       "feld": [45, 15]
     },
     {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [46, 15]
+    },
+    {
       "moebel": "n1Vogelscheuche",
-      "feld": [40, 5]
+      "feld": [41, 5]
     },
     {
       "moebel": "n1ZaunM",
@@ -1574,34 +1574,57 @@
     {
       "name": "marktfrau",
       "typ": "statist",
-      "feld": [24, 20],
+      "feld": [35, 31],
       "eigenschaften": {
-        "von": "24,20",
-        "bis": "24,20",
+        "von": "35,31",
+        "bis": "35,31",
         "tun": "pflückt Äpfel für das Fest",
         "wann": "tag",
-        "sagt": "statist.kuerbishof.hof.marktfrau"
+        "sagt": "statist.kuerbishof.hof.marktfrau",
+        "bild": "statist.service"
       }
     },
     {
       "name": "traktorfahrer",
       "typ": "statist",
-      "feld": [36, 26],
+      "feld": [35, 24],
       "eigenschaften": {
-        "von": "36,26",
-        "bis": "40,26",
+        "von": "35,24",
+        "bis": "35,24",
         "tun": "lädt Heu vom Traktor",
         "wann": "tag",
-        "sagt": "statist.kuerbishof.hof.traktorfahrer"
+        "sagt": "statist.kuerbishof.hof.traktorfahrer",
+        "blick": "links",
+        "rolle": "fahrer"
       }
     },
     {
-      "name": "kuehe",
+      "name": "kuh1",
       "typ": "tier",
-      "feld": [6, 29],
+      "feld": [4, 29],
       "eigenschaften": {
         "von": "4,29",
-        "bis": "10,30",
+        "bis": "4,29",
+        "verhalten": "sitzen"
+      }
+    },
+    {
+      "name": "kuh2",
+      "typ": "tier",
+      "feld": [7, 31],
+      "eigenschaften": {
+        "von": "7,31",
+        "bis": "7,31",
+        "verhalten": "grasen"
+      }
+    },
+    {
+      "name": "kuh3",
+      "typ": "tier",
+      "feld": [10, 29],
+      "eigenschaften": {
+        "von": "10,29",
+        "bis": "10,29",
         "verhalten": "sitzen"
       }
     },
@@ -1616,13 +1639,33 @@
       }
     },
     {
-      "name": "huehner",
+      "name": "huhn1",
       "typ": "tier",
-      "feld": [20, 10],
+      "feld": [19, 10],
       "eigenschaften": {
-        "von": "20,10",
-        "bis": "24,10",
+        "von": "19,10",
+        "bis": "23,9",
         "verhalten": "ausweichen"
+      }
+    },
+    {
+      "name": "huhn2",
+      "typ": "tier",
+      "feld": [22, 8],
+      "eigenschaften": {
+        "von": "22,8",
+        "bis": "22,8",
+        "verhalten": "grasen"
+      }
+    },
+    {
+      "name": "huhn3",
+      "typ": "tier",
+      "feld": [16, 10],
+      "eigenschaften": {
+        "von": "16,10",
+        "bis": "16,10",
+        "verhalten": "grasen"
       }
     },
     {

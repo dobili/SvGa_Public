@@ -25,13 +25,13 @@
     "#nnnnnnnnnnnnnnnnnneennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn#",
     "#nnnnnnnnnnnnnnnnnneennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn#",
     "#nnnnnnnnnnnnnnnnnneennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn#",
-    "#nnnnnnnnnnnnnnnnn.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeennnnnn#",
-    "#nnnnnnnnnnnnnnnnn.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeennnnnn#",
+    "#nnnnnnnnnnnnnnnnn.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeenn#",
+    "#nnnnnnnnnnnnnnnnn.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeenn#",
     "#nnnnnnnnnnnnnnnnnneeeeee..........................nnnnnnnn#",
     "#nnnnnnnnnnnnnnnn..eeeeeefffff.....................nnnnnnnn#",
     "#nnnnnnnnnnnnnnn.......fffffffff..................nnnnnnnnn#",
     "#nnnnnnnnnnnnnnnn.....fffffffffff................nnnnnnnnnn#",
-    "#nnnnnnnnnnnnnnnnn....fffffffffff..................nneennnn#",
+    "#nnnnnnnnnnnnnnnnn....fffffffffff..................nnnnnnnn#",
     "#nnnnnnnnnnnnnnnnnn...fffffffffff...................neennnn#",
     "#nnnnnnnnnnnnnnnnnn...fffffffffff....................eennnn#",
     "#nnnnnnnnnnnnnnnnn.....fffffffff.....................eennnn#",
@@ -40,8 +40,8 @@
     "#nnnnnnnnnnnnnnnn.........ee.......ee................eennnn#",
     "#nnnnnnnnnnnnnnnnn........ee.......ee................eennnn#",
     "#nnnnnnnnnnnnnnnnn........ee.......ee............ee..eennnn#",
-    "#eeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
-    "#eeeeeeeeeeeeeeeeeeeeeeee.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "#eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "#eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
     "#nnnnnnnnnnnn...............................ee.........nnnn#",
     "#nnnnnnnnnn.................................ee..........nnn#",
     "#nnnnnnnnnnn................................ee........nnnnn#",
@@ -362,7 +362,7 @@
     },
     {
       "moebel": "ld14BlockhuetteGruen",
-      "feld": [52, 10],
+      "feld": [52, 11],
       "versatz": [0, -13]
     },
     {
@@ -647,13 +647,15 @@
     {
       "name": "anglerin",
       "typ": "statist",
-      "feld": [42, 32],
+      "feld": [45, 34],
       "eigenschaften": {
-        "von": "42,32",
-        "bis": "42,32",
+        "von": "45,34",
+        "bis": "45,34",
         "tun": "wirft am Steg die Angel aus",
         "wann": "tag",
-        "sagt": "statist.pinewoodCamp.aussen.anglerin"
+        "sagt": "statist.pinewoodCamp.aussen.anglerin",
+        "bild": "statist.fischer",
+        "blick": "unten"
       }
     },
     {
@@ -663,10 +665,11 @@
       "eigenschaften": {
         "von": "34,30",
         "bis": "34,30",
-        "tun": "sitzt am Strand und passt auf",
+        "tun": "steht am Strand und passt auf",
         "wann": "tag",
         "sagt": "statist.pinewoodCamp.aussen.bademeister",
-        "zustand": "sitzboden"
+        "bild": "statist.ranger",
+        "blick": "unten"
       }
     },
     {
@@ -712,7 +715,8 @@
         "von": "54,23",
         "bis": "54,23",
         "tun": "fotografiert die hohen Tannen",
-        "wann": "tag"
+        "wann": "tag",
+        "bild": "statist.studentin"
       }
     },
     {
@@ -759,12 +763,32 @@
       }
     },
     {
-      "name": "enten",
+      "name": "ente1",
       "typ": "tier",
       "feld": [30, 34],
       "eigenschaften": {
         "von": "30,34",
-        "bis": "38,34",
+        "bis": "36,34",
+        "verhalten": "schwimmen"
+      }
+    },
+    {
+      "name": "ente2",
+      "typ": "tier",
+      "feld": [33, 36],
+      "eigenschaften": {
+        "von": "33,36",
+        "bis": "38,36",
+        "verhalten": "schwimmen"
+      }
+    },
+    {
+      "name": "ente3",
+      "typ": "tier",
+      "feld": [37, 35],
+      "eigenschaften": {
+        "von": "37,35",
+        "bis": "31,35",
         "verhalten": "schwimmen"
       }
     },

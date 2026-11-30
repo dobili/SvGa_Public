@@ -9,21 +9,30 @@
     "e": "erde",
     "f": "erde",
     "k": "schotter",
-    "l": "landstrasse"
+    "l": "landstrasse",
+    "a": "acker"
   },
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": ["natur", "rustikal", "klassisch", "laendlich", "landhaus", "einfach", "modern"],
+  "stil": [
+    "natur",
+    "rustikal",
+    "klassisch",
+    "laendlich",
+    "landhaus",
+    "einfach",
+    "modern"
+  ],
   "raster": [
     "####################################################ee##################################################################",
-    "#...................................................ee.................................................................#",
-    "#...................................................ee.................................................................#",
-    "#...................................................ee.................................................................#",
-    "#...................................................ee.................................................................#",
-    "#...................................................ee.................................................................#",
-    "#...................................................ee.................................................................#",
-    "#...................................................ee.................................................................#",
-    "#...................................................ee.................................................................#",
-    "#...................................................ee.................................................................#",
+    "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...eeaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..........................#",
+    "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...eeaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..........................#",
+    "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...eeaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..........................#",
+    "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...eeaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..........................#",
+    "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...eeaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..........................#",
+    "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...eeaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..........................#",
+    "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...eeaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..........................#",
+    "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...eeaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..........................#",
+    "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...eeaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..........................#",
     "#...................................................ee.................................................................#",
     "#...................................................ee.................................................................#",
     "#...................................................ee.................................................................#",
@@ -46,62 +55,6 @@
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
   ],
   "objekte": [
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [0, 1],
-      "versatz": [11, 25],
-      "zuschnitt": [0, 0, 5, 10],
-      "kollision": false,
-      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [0, 6],
-      "zuschnitt": [0, 15, 5, 0],
-      "versatz": [11, 15],
-      "kollision": false,
-      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [1, 0],
-      "versatz": [11, 0],
-      "zuschnitt": [0, 0, 5, 10],
-      "kollision": false,
-      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [11, 0],
-      "versatz": [6, 0],
-      "zuschnitt": [5, 0, 5, 10],
-      "kollision": false,
-      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [21, 0],
-      "versatz": [-4, 0],
-      "zuschnitt": [5, 0, 5, 10],
-      "kollision": false,
-      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [31, 0],
-      "versatz": [-14, 0],
-      "zuschnitt": [5, 0, 5, 10],
-      "kollision": false,
-      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [41, 0],
-      "versatz": [-24, 0],
-      "zuschnitt": [5, 0, 0, 10],
-      "kollision": false,
-      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
-    },
     {
       "moebel": "ccKorn",
       "feld": [3, 1],
@@ -427,38 +380,6 @@
       "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
     },
     {
-      "moebel": "lm8Acker10x5",
-      "feld": [54, 0],
-      "versatz": [20, 0],
-      "zuschnitt": [0, 0, 5, 10],
-      "kollision": false,
-      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [64, 0],
-      "versatz": [15, 0],
-      "zuschnitt": [5, 0, 5, 10],
-      "kollision": false,
-      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [74, 0],
-      "versatz": [5, 0],
-      "zuschnitt": [5, 0, 5, 10],
-      "kollision": false,
-      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [84, 0],
-      "versatz": [-5, 0],
-      "zuschnitt": [5, 0, 0, 10],
-      "kollision": false,
-      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
-    },
-    {
       "moebel": "wg14LandstrasseSchraegOben",
       "feld": [13, 14]
     },
@@ -497,114 +418,6 @@
     {
       "moebel": "wg14LandstrasseSchraegOben",
       "feld": [62, 15]
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [1, 1],
-      "versatz": [11, 25],
-      "zuschnitt": [0, 0, 5, 10]
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [11, 1],
-      "versatz": [6, 25],
-      "zuschnitt": [5, 0, 5, 10]
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [21, 1],
-      "versatz": [-4, 25],
-      "zuschnitt": [5, 0, 5, 10]
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [31, 1],
-      "versatz": [-14, 25],
-      "zuschnitt": [5, 0, 5, 10]
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [41, 1],
-      "versatz": [-24, 25],
-      "zuschnitt": [5, 0, 0, 10]
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [54, 1],
-      "versatz": [20, 25],
-      "zuschnitt": [0, 0, 5, 10]
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [64, 1],
-      "versatz": [15, 25],
-      "zuschnitt": [5, 0, 5, 10]
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [74, 1],
-      "versatz": [5, 25],
-      "zuschnitt": [5, 0, 5, 10]
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [84, 1],
-      "versatz": [-5, 25],
-      "zuschnitt": [5, 0, 0, 10]
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [1, 6],
-      "zuschnitt": [0, 15, 5, 0],
-      "versatz": [11, 15]
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [11, 6],
-      "zuschnitt": [5, 15, 5, 0],
-      "versatz": [6, 15]
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [21, 6],
-      "zuschnitt": [5, 15, 5, 0],
-      "versatz": [-4, 15]
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [31, 6],
-      "zuschnitt": [5, 15, 5, 0],
-      "versatz": [-14, 15]
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [41, 6],
-      "zuschnitt": [5, 15, 0, 0],
-      "versatz": [-24, 15]
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [54, 6],
-      "zuschnitt": [0, 15, 5, 0],
-      "versatz": [20, 15]
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [64, 6],
-      "zuschnitt": [5, 15, 5, 0],
-      "versatz": [15, 15]
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [74, 6],
-      "zuschnitt": [5, 15, 5, 0],
-      "versatz": [5, 15]
-    },
-    {
-      "moebel": "lm8Acker10x5",
-      "feld": [84, 6],
-      "zuschnitt": [5, 15, 0, 0],
-      "versatz": [-5, 15]
     },
     {
       "moebel": "ccKorn",

@@ -11,8 +11,9 @@ Regeln (nur Außenkarten mit Grasboden):
   ``TIEFE`` Feldern quer zur Kante nur Rasen liegt (Grundboden „.“ oder ein Boden der Art „gras“)
   und kein Baum, Busch, keine Hecke, kein Feld und kein Wasser darauf steht. Mehr als ``HOECHSTENS``
   offene Stellen hintereinander sind ein Befund.
-- Feldrand: Ein Feld (Art ``feldfrucht`` oder Acker-Boden) endet 1 bis ``FELD_LUECKE`` Felder vor
-  einem Bildrand, statt bis an ihn zu reichen. Weiter innen endende Felder zählen nicht.
+- Feldrand: Ein Feld (Art ``feldfrucht``, Ackerbild oder Boden ``acker`` im Raster) endet 1 bis
+  ``FELD_LUECKE`` Felder vor einem Bildrand, statt bis an ihn zu reichen.
+  Weiter innen endende Felder zählen nicht.
 Aufruf: ``python -m pipeline.abenteuer.waldrand [--alle]``. Dauertest mit Obergrenze in
 ``pipeline/tests/test_abenteuer_querschnitt.py`` (Ziel 0). Ausnahmen mit Grund in ``AUSNAHMEN``.
 """
@@ -115,6 +116,26 @@ def feldluecken(feld: set[Feld], breite: int, hoehe: int) -> list[str]:
     ]
 
 
+def _ackerfelder(szene: dict, zeilen: list[str]) -> set[Feld]:
+    """Felder mit Acker-Boden im Raster, dazu die Randfelder „#“ daneben (draußen zeigen sie den Acker).
+
+    Warum: Seit der Sichtprüfung vom 30.11.2026 liegt das Feld der Landstraße als Boden ``acker`` im
+    Raster statt als Ackerbilder (deren Rahmen sichtbar waren); auch das Maisfeld des Kürbishofs.
+    Die Randreihe „#“ zeichnet draußen den Boden daneben (bodenraster.randnachbar), das Feld reicht
+    dann bis an den Bildrand. Beispiel: Acker in Spalte 1, Spalte 0 „#“ → das Feld beginnt bei 0.
+    """
+    acker = {z for z, art in szene.get("boeden", {}).items() if art == "acker"}
+    felder = {(x, y) for y, zeile in enumerate(zeilen) for x, z in enumerate(zeile) if z in acker}
+    hoehe, breite = len(zeilen), len(zeilen[0])
+    rand = set()
+    for x, y in felder:
+        for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+            am_rand = nx in (0, breite - 1) or ny in (0, hoehe - 1)
+            if 0 <= nx < breite and 0 <= ny < hoehe and am_rand and zeilen[ny][nx] == WAND:
+                rand.add((nx, ny))
+    return felder | rand
+
+
 def pruefe_szene(name: str, szene: dict, katalog: dict) -> list[str]:
     """Befunde einer Außenkarte mit Grasboden (andere Karten: keine)."""
     if szene.get("art") != "aussen":
@@ -130,6 +151,9 @@ def pruefe_szene(name: str, szene: dict, katalog: dict) -> list[str]:
             bedeckt |= felder_von(stueck)
         if _ist_feld(stueck["name"], angabe):
             feldstuecke |= felder_von(stueck)
+    acker = _ackerfelder(szene, zeilen)
+    bedeckt |= acker
+    feldstuecke |= acker
     befunde = offene_strecken(_rasen(szene, zeilen), bedeckt, breite, hoehe)
     for feld in _teile(feldstuecke):
         befunde += feldluecken(feld, breite, hoehe)

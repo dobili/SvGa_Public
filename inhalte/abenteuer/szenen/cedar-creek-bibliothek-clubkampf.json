@@ -332,12 +332,13 @@
     {
       "name": "zuschauerin",
       "typ": "statist",
-      "feld": [13, 10],
+      "feld": [12, 9],
       "eigenschaften": {
         "tun": "wartet auf den Clubkampf",
         "wann": "tag",
         "sagt": "statist.cedarCreek.bibliothek.leserin",
-        "blick": "rechts"
+        "blick": "oben",
+        "sitzt": "oben"
       }
     },
     {
@@ -362,5 +363,6 @@
     [21, 4, ".###.###.###.###"],
     [22, 4, "###.###.###.###."]
   ],
-  "freigeben_grund": "Regel 10.89 (Autor, 16.11.2026): Einstieg ins Treppenloch zur Kellertreppe; der Held betritt die erste Reihe der Öffnung im Boden, die Pfosten am Rand bleiben gesperrt."
+  "freigeben_grund": "Regel 10.89 (Autor, 16.11.2026): Einstieg ins Treppenloch zur Kellertreppe; der Held betritt die erste Reihe der Öffnung im Boden, die Pfosten am Rand bleiben gesperrt.",
+  "sperren": [[12, 3]]
 }

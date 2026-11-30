@@ -465,7 +465,7 @@
     0,
     0,
     0,
-    0,
+    2,
     0,
     0,
     0,
@@ -1336,8 +1336,8 @@
      "id": 17,
      "name": "zuschauerin",
      "type": "statist",
-     "x": 208,
-     "y": 160,
+     "x": 192,
+     "y": 144,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1361,7 +1361,12 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "rechts"
+       "value": "oben"
+      },
+      {
+       "name": "sitzt",
+       "type": "string",
+       "value": "oben"
       }
      ]
     },
@@ -2509,6 +2514,11 @@
    "name": "zustand_der_karte",
    "type": "string",
    "value": "teamAngekommen und nadelCedarCreek == 0"
+  },
+  {
+   "name": "sperren",
+   "type": "string",
+   "value": "12,3"
   },
   {
    "name": "sperren_fein",

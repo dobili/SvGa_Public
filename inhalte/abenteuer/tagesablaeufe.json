@@ -129,7 +129,7 @@
           "von": 6,
           "bis": 9,
           "karte": "riverton.aussen",
-          "feld": [13, 54],
+          "feld": [12, 53],
           "tut": "sitzt"
         },
         {
@@ -137,7 +137,7 @@
           "von": 9,
           "bis": 17,
           "karte": "riverton.aussen",
-          "feld": [13, 54],
+          "feld": [12, 53],
           "tut": "sitzt"
         },
         {
@@ -1405,7 +1405,7 @@
           "von": 17,
           "bis": 21,
           "karte": "ironwood.aussen",
-          "feld": [13, 49],
+          "feld": [13, 51],
           "tut": "sitzt"
         },
         {
@@ -1614,7 +1614,7 @@
           "von": 17,
           "bis": 21,
           "karte": "ironwood.aussen",
-          "feld": [11, 49],
+          "feld": [11, 51],
           "tut": "sitzt"
         },
         {
@@ -3088,7 +3088,7 @@
           "von": 17,
           "bis": 21,
           "karte": "ironwood.aussen",
-          "feld": [12, 49],
+          "feld": [12, 51],
           "tut": "sitzt"
         },
         {

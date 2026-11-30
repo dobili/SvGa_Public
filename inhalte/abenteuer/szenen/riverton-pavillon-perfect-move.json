@@ -489,7 +489,8 @@
     {
       "name": "tamsin",
       "feld": [9, 19],
-      "sitzt": "rechts"
+      "sitzt": "rechts",
+      "zustand": "sitzboden"
     }
   ],
   "belebung": [

@@ -446,7 +446,7 @@
           "tun": "isst Eintopf nach der Schicht",
           "bild": null,
           "rolle": null,
-          "sitzt": false,
+          "sitzt": true,
           "erwartet": "statist.arbeiter"
         },
         {

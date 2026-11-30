@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 178,
+ "nextobjectid": 177,
  "layers": [
   {
    "id": 1,
@@ -2322,7 +2322,7 @@
      "name": "mama",
      "type": "figur",
      "x": 464,
-     "y": 128,
+     "y": 112,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2439,6 +2439,11 @@
       },
       {
        "name": "blick",
+       "type": "string",
+       "value": "oben"
+      },
+      {
+       "name": "sitzt",
        "type": "string",
        "value": "oben"
       }
@@ -6483,39 +6488,6 @@
        "name": "kollision",
        "type": "bool",
        "value": false
-      }
-     ]
-    },
-    {
-     "id": 177,
-     "name": "wzStuhlRechts",
-     "type": "moebel",
-     "x": 464,
-     "y": 112,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 136
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "./#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../..../..../..../####/###./..../...."
       }
      ]
     }

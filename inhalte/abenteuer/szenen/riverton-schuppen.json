@@ -21,7 +21,7 @@
       "moebel": "rv27Lochwand",
       "feld": [1, 1],
       "an_wand": true,
-      "versatz": [0, -4],
+      "versatz": [0, 2],
       "bauteil_ok": true
     },
     {
@@ -45,12 +45,8 @@
       "feld": [6, 4]
     },
     {
-      "moebel": "rv8Brennholz",
+      "moebel": "pd27HolzscheiteInnen",
       "feld": [7, 4]
-    },
-    {
-      "moebel": "rv8Brennholz",
-      "feld": [8, 4]
     },
     {
       "moebel": "rv5ReifenLiegend",

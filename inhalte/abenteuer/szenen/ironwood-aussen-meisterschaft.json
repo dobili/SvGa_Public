@@ -245,27 +245,113 @@
     },
     {
       "moebel": "wg4Marktstand",
-      "feld": [40, 35]
+      "feld": [40, 35],
+      "id": "iwStand1"
+    },
+    {
+      "moebel": "iw8KorbKohl",
+      "auf": "iwStand1",
+      "versatz": [-8, 8],
+      "massstab": 0.75
+    },
+    {
+      "moebel": "iw8KorbKarotte",
+      "auf": "iwStand1",
+      "versatz": [14, 8]
     },
     {
       "moebel": "wg4Marktstand",
-      "feld": [45, 35]
+      "feld": [45, 35],
+      "id": "iwStand2"
+    },
+    {
+      "moebel": "iw8KorbMais",
+      "auf": "iwStand2",
+      "versatz": [-8, 8],
+      "massstab": 0.75
+    },
+    {
+      "moebel": "iw8KorbKarotte",
+      "auf": "iwStand2",
+      "versatz": [14, 8]
     },
     {
       "moebel": "wg4Marktstand",
-      "feld": [40, 40]
+      "feld": [40, 40],
+      "id": "iwStand3"
+    },
+    {
+      "moebel": "iw8KorbBeeren",
+      "auf": "iwStand3",
+      "versatz": [-8, 8],
+      "massstab": 0.75
+    },
+    {
+      "moebel": "iw8KorbKarotte",
+      "auf": "iwStand3",
+      "versatz": [14, 8]
     },
     {
       "moebel": "wg4Marktstand",
-      "feld": [45, 40]
+      "feld": [45, 40],
+      "id": "iwStand4"
+    },
+    {
+      "moebel": "iw8KorbKohl",
+      "auf": "iwStand4",
+      "versatz": [-8, 8],
+      "massstab": 0.75
+    },
+    {
+      "moebel": "iw8KorbKarotte",
+      "auf": "iwStand4",
+      "versatz": [14, 8]
     },
     {
       "moebel": "wg6StandGross",
-      "feld": [51, 35]
+      "feld": [51, 35],
+      "id": "iwStand5"
+    },
+    {
+      "moebel": "iw8KorbKohl",
+      "auf": "iwStand5",
+      "versatz": [-24, 8],
+      "massstab": 0.75
+    },
+    {
+      "moebel": "iw8KorbKuerbis",
+      "auf": "iwStand5",
+      "versatz": [0, 8],
+      "massstab": 0.75
+    },
+    {
+      "moebel": "iw8KorbMais",
+      "auf": "iwStand5",
+      "versatz": [24, 8],
+      "massstab": 0.75
     },
     {
       "moebel": "wg6StandGross",
-      "feld": [51, 40]
+      "feld": [51, 40],
+      "id": "iwStand6"
+    },
+    {
+      "moebel": "iw8KorbKuerbis",
+      "auf": "iwStand6",
+      "versatz": [-24, 8],
+      "massstab": 0.75
+    },
+    {
+      "moebel": "iw8KorbBeeren",
+      "auf": "iwStand6",
+      "versatz": [0, 8],
+      "massstab": 0.75
+    },
+    {
+      "moebel": "iw8KorbKohl",
+      "auf": "iwStand6",
+      "versatz": [24, 8],
+      "massstab": 0.75
     },
     {
       "moebel": "wg6Kisten",
@@ -459,6 +545,10 @@
     {
       "moebel": "cc5Poller",
       "feld": [10, 52]
+    },
+    {
+      "moebel": "rvBahnsteigbank",
+      "feld": [11, 51]
     },
     {
       "moebel": "cc5Poller",
@@ -1068,64 +1158,9 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "iw8KorbKohl",
-      "feld": [40, 37],
-      "vorn": true
-    },
-    {
-      "moebel": "iw8KorbKarotte",
-      "feld": [42, 37],
-      "vorn": true
-    },
-    {
-      "moebel": "iw8KorbMais",
-      "feld": [45, 37],
-      "vorn": true
-    },
-    {
-      "moebel": "iw8KorbKarotte",
-      "feld": [47, 37],
-      "vorn": true
-    },
-    {
-      "moebel": "iw8KorbBeeren",
-      "feld": [40, 42],
-      "vorn": true
-    },
-    {
-      "moebel": "iw8KorbKarotte",
-      "feld": [42, 42],
-      "vorn": true
-    },
-    {
-      "moebel": "iw8KorbKohl",
-      "feld": [45, 42],
-      "vorn": true
-    },
-    {
-      "moebel": "iw8KorbKarotte",
-      "feld": [47, 42],
-      "vorn": true
-    },
-    {
-      "moebel": "iw8KorbKohl",
-      "feld": [51, 37],
-      "vorn": true
-    },
-    {
-      "moebel": "iw8KorbKuerbis",
-      "feld": [53, 37],
-      "vorn": true
-    },
-    {
-      "moebel": "iw8KorbKuerbis",
-      "feld": [51, 42],
-      "vorn": true
-    },
-    {
-      "moebel": "iw8KorbKohl",
-      "feld": [53, 42],
-      "vorn": true
+      "moebel": "wg4ZaunBottomRight",
+      "feld": [79, 27],
+      "bauteil_ok": true
     },
     {
       "moebel": "cc3ZaunEnde",
@@ -1238,102 +1273,102 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "wr14ZaunSenkrecht",
       "feld": [67, 34],
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "wr14ZaunSenkrecht",
       "feld": [78, 34],
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "wr14ZaunSenkrecht",
       "feld": [67, 35],
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "wr14ZaunSenkrecht",
       "feld": [78, 35],
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "wr14ZaunSenkrecht",
       "feld": [67, 36],
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "wr14ZaunSenkrecht",
       "feld": [78, 36],
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "wr14ZaunSenkrecht",
       "feld": [67, 37],
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "wr14ZaunSenkrecht",
       "feld": [78, 37],
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "wr14ZaunSenkrecht",
       "feld": [67, 38],
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "wr14ZaunSenkrecht",
       "feld": [78, 38],
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "wr14ZaunSenkrecht",
       "feld": [67, 39],
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "wr14ZaunSenkrecht",
       "feld": [78, 39],
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "wr14ZaunSenkrecht",
       "feld": [67, 40],
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "wr14ZaunSenkrecht",
       "feld": [78, 40],
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "wr14ZaunSenkrecht",
       "feld": [67, 41],
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "wr14ZaunSenkrecht",
       "feld": [78, 41],
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "wr14ZaunSenkrecht",
       "feld": [67, 42],
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "wr14ZaunSenkrecht",
       "feld": [78, 42],
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "wr14ZaunSenkrecht",
       "feld": [67, 43],
       "bauteil_ok": true
     },
     {
-      "moebel": "ccZaun",
+      "moebel": "wr14ZaunSenkrecht",
       "feld": [78, 43],
       "bauteil_ok": true
     },
@@ -1510,10 +1545,6 @@
     {
       "moebel": "cc8HeckeSenkrecht",
       "feld": [60, 43]
-    },
-    {
-      "moebel": "rvBahnsteigbank",
-      "feld": [11, 49]
     },
     {
       "moebel": "rv5Gepaeckwagen",

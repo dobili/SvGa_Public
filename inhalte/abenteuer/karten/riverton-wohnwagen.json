@@ -781,7 +781,7 @@
     },
     {
      "id": 17,
-     "name": "mf5NischenstuhlRechts",
+     "name": "mf12NischenbankRechts",
      "type": "moebel",
      "x": 160,
      "y": 48,
@@ -799,11 +799,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#/#"
       }
      ]
     },
@@ -812,7 +807,7 @@
      "name": "mf5Nischentisch",
      "type": "moebel",
      "x": 176,
-     "y": 55,
+     "y": 64,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -821,7 +816,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 63
+       "value": 72
       },
       {
        "name": "kollision",
@@ -832,7 +827,7 @@
     },
     {
      "id": 19,
-     "name": "mf5NischenstuhlLinks",
+     "name": "mf12NischenbankLinks",
      "type": "moebel",
      "x": 192,
      "y": 48,

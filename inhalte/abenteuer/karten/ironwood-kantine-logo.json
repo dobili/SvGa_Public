@@ -2448,6 +2448,11 @@
        "name": "blick",
        "type": "string",
        "value": "oben"
+      },
+      {
+       "name": "sitzt",
+       "type": "string",
+       "value": "oben"
       }
      ]
     },

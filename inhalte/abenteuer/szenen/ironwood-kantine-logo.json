@@ -3,7 +3,7 @@
   "datei": "karten/ironwood-kantine-logo.json",
   "art": "innen",
   "zustand_der_karte": "kaufGesehen",
-  "beschreibung": "Zustand: ab Szene 49 (kaufGesehen), Akt 3: An der Wand über der Essensausgabe hängt das Logo von Perfect Move, an der Tür steht ein Karton mit den Pokalen des Clubs, weil der Club die Kantine räumen musste. Die Kantine des Werks, zugleich Clubraum des Werksclubs (Runde 8, Regeln 10.56 und Notizen 12–16): 36 × 20, so breit wie das Kantinengebäude. Links hinter einer Trennwand die Küche mit zwei Kühlschränken, Gastroherd unter der Haube, Herden mit dem Suppentopf, Spüle, Ablage mit Geschirr, Arbeitstisch und Anrichte; davor die lange Essensausgabe mit Kaffeemaschine, Warmhaltetheke aus Glas, Geschirr und der Registrierkasse am Ende des Tresens, der Speiseplan im Holzrahmen an der Nordwand des Gastraums neben der Uhr. Der Club räumt aus (Spieltest 2, 17.11.2026): Im Gastraum stehen nur noch die nackten Tischreihen links, Stühle nur an einem Tisch, auf einigen Tischen Kartons; rechts, wo die übrigen Reihen standen, gepackte Kartonstapel; Mülleimer, Wasserspender und Getränkeautomat an der Westwand, Spinde, Uhr und Pinnwand an der Nordwand; der Mittelgang von der Tür zur Ausgabe ist frei. Rechts, durch Pflanzen abgesetzt und auf Dielen, die ausgeräumte Schachecke: der Ofen an der Wand, Regal und Stehlampe, sonst nur Kartons und Kisten, Big Joe zwischen ihnen; Clubtische, Teppiche, Pokalregal und Foto sind schon weg. Die Tür liegt in der Mitte der Südwand, die Matte davor. Nur ein Schichtarbeiter isst noch hier.",
+  "beschreibung": "Zustand: ab Szene 49 (kaufGesehen), Akt 3: An der Wand über der Schachecke, wo die Pokale des Clubs standen, hängt das Logo von Perfect Move, an der Tür steht ein Karton mit den Pokalen des Clubs, weil der Club die Kantine räumen musste. Die Kantine des Werks, zugleich Clubraum des Werksclubs (Runde 8, Regeln 10.56 und Notizen 12–16): 36 × 20, so breit wie das Kantinengebäude. Links hinter einer Trennwand die Küche mit zwei Kühlschränken, Gastroherd unter der Haube, Herden mit dem Suppentopf, Spüle, Ablage mit Geschirr, Arbeitstisch und Anrichte; davor die lange Essensausgabe mit Kaffeemaschine, Warmhaltetheke aus Glas, Geschirr und der Registrierkasse am Ende des Tresens, der Speiseplan im Holzrahmen an der Nordwand des Gastraums neben der Uhr. Der Club räumt aus (Spieltest 2, 17.11.2026): Im Gastraum stehen nur noch die nackten Tischreihen links, Stühle nur an einem Tisch, auf einigen Tischen Kartons; rechts, wo die übrigen Reihen standen, gepackte Kartonstapel; Mülleimer, Wasserspender und Getränkeautomat an der Westwand, Spinde, Uhr und Pinnwand an der Nordwand; der Mittelgang von der Tür zur Ausgabe ist frei. Rechts, durch Pflanzen abgesetzt und auf Dielen, die ausgeräumte Schachecke: der Ofen an der Wand, Regal und Stehlampe, sonst nur Kartons und Kisten, Big Joe zwischen ihnen; Clubtische, Teppiche, Pokalregal und Foto sind schon weg. Die Tür liegt in der Mitte der Südwand, die Matte davor. Nur ein Schichtarbeiter isst noch hier.",
   "wand": "hellgrau",
   "boden": "fliesenGrau",
   "raster": [
@@ -489,7 +489,8 @@
         "bis": "9,13",
         "tun": "isst Eintopf nach der Schicht",
         "sagt": "statist.ironwood.kantine.schichtarbeiterLogo",
-        "blick": "oben"
+        "blick": "oben",
+        "sitzt": "oben"
       }
     }
   ],

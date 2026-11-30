@@ -5,16 +5,21 @@
  * Rolle im Gesamtbild: Teil von oberwelt/szene.ts, ausgelagert, damit die Szene klein bleibt. Die
  * Werte stehen in toenung.ts; Sepia ist ein CSS-Filter der Hülle (Oberwelt.tsx), hier nichts.
  * Leistung: Die Dunkelheit ist ein einziges vorgezeichnetes Bild (Canvas) mit Loch, das dem Helden
- * folgt; kein Zeichnen je Bild.
+ * folgt; kein Zeichnen je Bild. Hat die dunkle Karte Lichtquellen (Grubenlampen, Laternen,
+ * lichtquellen.ts), übernimmt lichtkarte.ts: Lampenlicht fest im Grundbild, das Heldenlicht wird
+ * nur bei Bewegung neu herausradiert.
  * Übergang (Atmosphäre T6): Ein Wechsel während des Besuchs blendet in zwei Sekunden um (alter
  * Schleier aus, neuer ein); beim Betreten der Karte steht das Licht sofort. Gleitet das Tageslicht
  * (tageslicht.ts) von einer Lichtfarbe zur nächsten, wechselt dieselbe Fläche ihre Farbe in zwei
  * Sekunden, ohne Überblenden zweier Flächen (das hätte kurz doppelt gedunkelt). Gleiches Licht
  * wird nicht neu gesetzt.
- * Abhängigkeiten: Phaser, toenung.ts, kameraregie.ts (sichtbare Fläche bei vergrößernder Kamera).
+ * Abhängigkeiten: Phaser, toenung.ts, kameraregie.ts (sichtbare Fläche bei vergrößernder Kamera),
+ * lichtkarte.ts, lichtquellen.ts.
  */
 import Phaser from "phaser";
 import { festerPunkt, sichtflaeche } from "./kameraregie";
+import { Lichtkarte } from "./lichtkarte";
+import type { Lichtquelle } from "./lichtquellen";
 import { DUNKEL_DECKKRAFT, lichtkreis, type Licht, type Schleier } from "./toenung";
 
 /** Über allem, auch über fliegenden Vögeln (belebungsschicht.ts). */
@@ -35,11 +40,24 @@ export class Toenungsschicht {
   private zuletzt: { licht: Licht; laterne: boolean } | null = null;
   /** Der laufende Farbwechsel des Tageslichts. */
   private farbwechsel: Phaser.Tweens.Tween | null = null;
+  /** Lichtquellen der Karte und ihre Größe in Pixeln (setzeLichtquellen). */
+  private lampen: { liste: readonly Lichtquelle[]; breite: number; hoehe: number } | null = null;
+  /** Dunkelheit mit Lampen, solange sie gezeigt wird. */
+  private lichtkarte: Lichtkarte | null = null;
 
   constructor(
     private readonly szene: Phaser.Scene,
     private readonly kachel: number,
   ) {}
+
+  /** Lichtquellen der Karte (lichtquellen.ts) und ihre Größe in Pixeln; vor dem ersten `setze`. */
+  setzeLichtquellen(
+    liste: readonly Lichtquelle[],
+    karte: { readonly widthInPixels: number; readonly heightInPixels: number },
+  ): void {
+    const [breite, hoehe] = [karte.widthInPixels, karte.heightInPixels];
+    this.lampen = liste.length > 0 ? { liste, breite, hoehe } : null;
+  }
 
   /** Setzt das Licht neu (Tönung und Schleier) und ob der Held eine Laterne trägt. */
   setze(licht: Licht, laterne: boolean): void {
@@ -51,13 +69,12 @@ export class Toenungsschicht {
     this.gesetzt = true;
     this.farbwechsel?.stop();
     this.blendeAus(this.schleier, sofort);
-    this.blendeAus(this.dunkel, sofort);
+    this.blendeAus(this.dunkel, sofort, this.lichtkarte);
     this.schleier = null;
     this.dunkel = null;
+    this.lichtkarte = null;
     if (licht.toenung === "dunkel") {
-      this.dunkel = this.szene.add
-        .image(0, 0, this.dunkelbild(lichtkreis(laterne)))
-        .setDepth(TIEFE);
+      this.dunkel = this.dunkelheit(laterne);
       this.blendeEin(this.dunkel, 1, sofort);
       return;
     }
@@ -108,19 +125,36 @@ export class Toenungsschicht {
     return true;
   }
 
-  /** Alte Schicht entfernen, im Besuch mit Ausblenden. */
-  private blendeAus(schicht: Schicht | null, sofort: boolean): void {
+  /**
+   * Die Dunkelheit: mit Lichtquellen die Lichtkarte (lichtkarte.ts), sonst das Bild mit einem
+   * Loch um den Helden.
+   */
+  private dunkelheit(laterne: boolean): Phaser.GameObjects.Image {
+    const halbmesser = lichtkreis(laterne) * this.kachel;
+    if (this.lampen) {
+      const { sichtBreite, sichtHoehe } = sichtflaeche(this.szene.cameras.main);
+      const rand = Math.ceil(Math.max(sichtBreite, sichtHoehe));
+      const { liste, breite, hoehe } = this.lampen;
+      const angabe = { lichter: liste, breite, hoehe, rand, heldHalbmesser: halbmesser };
+      this.lichtkarte = new Lichtkarte(this.szene, { ...angabe, tiefe: TIEFE });
+      return this.lichtkarte.bild;
+    }
+    return this.szene.add.image(0, 0, this.dunkelbild(lichtkreis(laterne))).setDepth(TIEFE);
+  }
+
+  /** Alte Schicht entfernen, im Besuch mit Ausblenden; eine Lichtkarte samt ihren Texturen. */
+  private blendeAus(
+    schicht: Schicht | null,
+    sofort: boolean,
+    lichtkarte?: Lichtkarte | null,
+  ): void {
     if (!schicht) return;
+    const weg = () => (lichtkarte ? lichtkarte.zerstoere() : schicht.destroy());
     if (sofort) {
-      schicht.destroy();
+      weg();
       return;
     }
-    this.szene.tweens.add({
-      targets: schicht,
-      alpha: 0,
-      duration: UMBLENDEN_MS,
-      onComplete: () => schicht.destroy(),
-    });
+    this.szene.tweens.add({ targets: schicht, alpha: 0, duration: UMBLENDEN_MS, onComplete: weg });
   }
 
   /** Neue Schicht zeigen, im Besuch aus dem Nichts eingeblendet. */
@@ -132,7 +166,8 @@ export class Toenungsschicht {
 
   /** Der Lichtkreis folgt dem Helden (Weltpixel). */
   folge(x: number, y: number): void {
-    this.dunkel?.setPosition(x, y);
+    if (this.lichtkarte) this.lichtkarte.folge(x, y);
+    else this.dunkel?.setPosition(x, y);
   }
 
   /** Ist es gerade dunkel (für Tests und Anzeige)? */

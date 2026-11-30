@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 15,
+ "nextobjectid": 14,
  "layers": [
   {
    "id": 1,
@@ -394,7 +394,7 @@
      "name": "rv27Lochwand",
      "type": "moebel",
      "x": 16,
-     "y": 12,
+     "y": 18,
      "width": 48,
      "height": 32,
      "rotation": 0,
@@ -506,11 +506,11 @@
     },
     {
      "id": 9,
-     "name": "rv8Brennholz",
+     "name": "pd27HolzscheiteInnen",
      "type": "moebel",
      "x": 112,
      "y": 64,
-     "width": 16,
+     "width": 32,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -529,29 +529,6 @@
     },
     {
      "id": 10,
-     "name": "rv8Brennholz",
-     "type": "moebel",
-     "x": 128,
-     "y": 64,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 88
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 11,
      "name": "rv5ReifenLiegend",
      "type": "moebel",
      "x": 16,
@@ -574,7 +551,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 11,
      "name": "rv5TuerSuedHolz",
      "type": "moebel",
      "x": 80,
@@ -602,7 +579,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 12,
      "name": "rv8Plane",
      "type": "moebel",
      "x": 32,
@@ -625,7 +602,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 13,
      "name": "gt7Fussmatte",
      "type": "moebel",
      "x": 80,

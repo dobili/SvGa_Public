@@ -78,18 +78,16 @@
       "feld": [12, 5]
     },
     {
-      "moebel": "mf5NischenstuhlRechts",
-      "feld": [10, 3],
-      "maske": ["#", "#"]
+      "moebel": "mf12NischenbankRechts",
+      "feld": [10, 3]
     },
     {
       "moebel": "mf5Nischentisch",
       "feld": [11, 4],
-      "id": "nische",
-      "versatz": [0, -9]
+      "id": "nische"
     },
     {
-      "moebel": "mf5NischenstuhlLinks",
+      "moebel": "mf12NischenbankLinks",
       "feld": [12, 3]
     },
     {

@@ -54,6 +54,7 @@ import { baueSperrkarte } from "./sperrkarte";
 import { lichtAus, type Licht } from "./toenung";
 import { zeigeTeilchen } from "./teilchen";
 import { Toenungsschicht } from "./toenungsschicht";
+import { lichtquellenAus } from "./lichtquellen";
 import { faerbeJahreszeitlich, mitSchnee } from "./jahreszeitfarben";
 import { liesBelebung, type Belebung, type Feld } from "./belebung";
 import { Belebungsschicht, ladeBelebungsbilder } from "./belebungsschicht";
@@ -195,7 +196,8 @@ export class Oberweltszene extends Phaser.Scene {
     this.physics.add.collider(held, schicht.sperren());
     this.belebungsschicht = schicht;
     schicht.tierweg.setzeFeste(festeFelder(liste, this.ausloeser, KACHEL)); // Sitze, Betten, Figuren
-    this.toenungsschicht = new Toenungsschicht(this, KACHEL);
+    this.toenungsschicht = new Toenungsschicht(this, KACHEL); // Lampen leuchten im Dunkeln:
+    this.toenungsschicht.setzeLichtquellen(lichtquellenAus(liste, KACHEL), karte);
     this.setzeToenung(this.daten.licht ?? lichtAus(null));
     zeigeTeilchen(this, mitSchnee(this.daten.jahreszeit, this.daten.teilchen), true);
     this.steuerung = new Heldsteuerung(this.input.keyboard);

@@ -18,21 +18,21 @@
     "########################################################################",
     "#tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt#",
     "#tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt#",
-    "#.................eeggggggggggggggggggggggggggggggggg..................#",
-    "#.................eeggggggggggggggggggggggggggggggggg..................#",
-    "#.................eeggggggggggggggggggggggggggggggggg..................#",
+    "#...................ggggggggggggggggggggggggggggggggg..................#",
+    "#...................ggggggggggggggggggggggggggggggggg..................#",
+    "#...................ggggggggggggggggggggggggggggggggg..................#",
     "#.................eeggggggggggggggggggggggggggggggggg..................#",
     "#................eeeggggggggggggggggggggggggggggggggg..................#",
-    "eeeeeeeeeeeeeeeeeeee...................................................#",
-    "eeeeeeeeeeeeeeeeeeee...................................................#",
-    "#..............ee...............................................ee.....#",
-    "#..............ee...............................................ee.....#",
-    "#..............ee...............................................ee.....#",
-    "#..............ee...............................................eeeee..#",
-    "#..............ee.....................................ppp.......eeeee..#",
-    "#..............ee.....................................ppp.......ee.....#",
-    "#.............ppppppppppp......................pppppppppppp.....ee.....#",
-    "#.............ppppppppppp......................pppppppppppp.....ee.....#",
+    "eeeeeeeeeeeeeeeeeeee.....gggggggggggggggggggggg........................#",
+    "eeeeeeeeeeeeeeeeeeee.....gggggggggggggggggggggg........................#",
+    "#..............ee........gggggggggggggggggggggg.................ee.....#",
+    "#..............ee........gggggggggggggggggggggg.................ee.....#",
+    "#..............ee........gggggggggggggggggggggg.................ee.....#",
+    "#..............ee........gggggggggggggggggggggg.................eeeee..#",
+    "#..............ee........gggggggggggggggggggggg.......ppp.......eeeee..#",
+    "#..............ee........gggggggggggggggggggggg.......ppp.......ee.....#",
+    "#.............pppppppppppggggggggggggggggggggggpppppppppppp.....ee.....#",
+    "#.............pppppppppppggggggggggggggggggggggpppppppppppp.....ee.....#",
     "#.............ppppppppppppppppppppppppppppppppppppppppppppp.....ee.....#",
     "#.............ppppppppppppppppppppppppppppppppppppppppppppp.....ee.....#",
     "#.............ppppppppppppppppppppppppppppppppppppppppppppp.....ee.....#",
@@ -59,15 +59,15 @@
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~hhhhh~~~~~~~~~~~~~~~~~",
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...............~hhhhh~~~~~~~~~~~~~~~~~",
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.................hhhhh~~~~~~~~~~~~~~~~~",
-    "#eeeeeeeeeeeeeeeeeeeee~~~~~~~~~~~..eeeeeeeeeeeeeeppppppppppp~~~~~~~~~..#",
-    "#eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeppppppppppp~~~~~~~~~..#",
+    "#eeeeeeeeeeeeeeeeeeeee~~~~~~~~~~~.............eeeppppppppppp~~~~~~~~~..#",
+    "#eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee...........eeeppppppppppp~~~~~~~~~..#",
     "#...................eeeeeeeeeeeeeeee..........ee.........ppp~~~~~~~~~..#",
-    "#...................ee........................ee.........ppp~~~~~~~~~..#",
-    "#...................ee........................ee.........ppp~~~~~~~~...#",
-    "#...................ee........................ee.........ppp~~~~~~~~...#",
-    "#...................ee........................ee.........ppp~~~~~~~~...#",
-    "#...................ee........................ee.........ppp~~~~~~~~...#",
-    "#...................ee........................ee.........ppp~~~~~~~~...#",
+    "#...................ee............ee..........ee.........ppp~~~~~~~~~..#",
+    "#...................ee............ee..........ee.........ppp~~~~~~~~...#",
+    "#...................ee............ee..........ee.........ppp~~~~~~~~...#",
+    "#...................ee............ee..........ee.........ppp~~~~~~~~...#",
+    "#...................ee............ee..........ee.........ppp~~~~~~~~...#",
+    "#...................ee............ee..........ee.........ppp~~~~~~~~...#",
     "#eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeppppppppppppee.........ppp~~~~~~~~...#",
     "#eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeepppppppppppp...........ppp~~~~~~~~...#",
     "#########################################################pp#~~~~~~~~####"
@@ -541,8 +541,9 @@
     },
     {
       "moebel": "mf4Laterne",
-      "feld": [34, 45],
-      "vorn": true
+      "feld": [33, 45],
+      "vorn": true,
+      "versatz": [12, 0]
     },
     {
       "moebel": "mf4Laterne",
@@ -1283,6 +1284,14 @@
       "bauteil_ok": true
     },
     {
+      "moebel": "cc5Poller",
+      "feld": [51, 44]
+    },
+    {
+      "moebel": "cc5Poller",
+      "feld": [53, 44]
+    },
+    {
       "moebel": "sb8Kaimauer",
       "feld": [0, 39],
       "bauteil_ok": true
@@ -1364,7 +1373,7 @@
     },
     {
       "moebel": "ri8Klapphocker",
-      "feld": [13, 54]
+      "feld": [12, 53]
     },
     {
       "moebel": "cc11BankHintenGruen",
@@ -1529,7 +1538,7 @@
   "figuren": [
     {
       "name": "albescu",
-      "feld": [13, 54],
+      "feld": [12, 53],
       "sitzt": "unten"
     },
     {
@@ -1729,10 +1738,10 @@
     {
       "name": "imbissverkaeufer",
       "typ": "statist",
-      "feld": [21, 35],
+      "feld": [23, 35],
       "eigenschaften": {
-        "von": "21,35",
-        "bis": "21,35",
+        "von": "23,35",
+        "bis": "23,35",
         "tun": "reicht Pommes aus dem Imbisskarren",
         "wann": "tag",
         "blick": "rechts"

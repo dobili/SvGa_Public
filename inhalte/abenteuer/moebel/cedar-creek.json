@@ -3391,6 +3391,7 @@
       "hoehe": 15,
       "kollision": true,
       "art": "lampe",
+      "leuchtet": false,
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "klassisch",

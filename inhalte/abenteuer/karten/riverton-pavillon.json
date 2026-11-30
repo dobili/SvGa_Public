@@ -1866,6 +1866,11 @@
        "name": "sitzt",
        "type": "string",
        "value": "rechts"
+      },
+      {
+       "name": "zustand",
+       "type": "string",
+       "value": "sitzboden"
       }
      ]
     },

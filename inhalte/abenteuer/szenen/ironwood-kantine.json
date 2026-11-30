@@ -857,16 +857,7 @@
     {
       "moebel": "wzStuhlRechts",
       "feld": [29, 6],
-      "maske_fein": [
-        "....",
-        "....",
-        "....",
-        "....",
-        "####",
-        "###.",
-        "....",
-        "...."
-      ],
+      "maske_fein": ["....", "....", "....", "....", "####", "###.", "....", "...."],
       "zu": "clubtisch"
     },
     {
@@ -992,20 +983,6 @@
       "feld": [17, 17],
       "versatz": [0, 25],
       "ebene": -2
-    },
-    {
-      "moebel": "wzStuhlRechts",
-      "feld": [29, 7],
-      "maske_fein": [
-        "....",
-        "....",
-        "....",
-        "....",
-        "####",
-        "###.",
-        "....",
-        "...."
-      ]
     }
   ],
   "ausloeser": [
@@ -1048,7 +1025,7 @@
     },
     {
       "name": "mama",
-      "feld": [29, 8],
+      "feld": [29, 7],
       "sitzt": "rechts"
     }
   ],
@@ -1085,7 +1062,8 @@
         "bis": "9,13",
         "tun": "isst Eintopf nach der Schicht",
         "sagt": "statist.ironwood.kantine.schichtarbeiter",
-        "blick": "oben"
+        "blick": "oben",
+        "sitzt": "oben"
       }
     },
     {

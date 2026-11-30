@@ -47,6 +47,8 @@ export interface Moebelangabe {
   readonly jeOrt?: Readonly<Record<string, Bogenlage>>;
   /** Art im Katalog („stuhl“, „bank“, …); Sitzmöbel erkennt sitzplatz.ts daran. */
   readonly art?: string;
+  /** Lichtquelle im Dunkeln (lichtquellen.ts): true markiert, false nimmt aus (ausgeschaltete Lampe). */
+  readonly leuchtet?: boolean;
   /** Blickrichtung eines Sitzmöbels („links“, „unten“ …; sitzplatz.ts, blickDesSitzes). */
   readonly blick?: string;
   /** Waagrechte Anlagen: Seite des Endstücks; bei Betten die Seite des Kopfendes (sitzrichtung.ts). */

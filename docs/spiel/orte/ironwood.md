@@ -193,8 +193,8 @@ Helden (Technik aus 13: `hatLaterne`).
   Trainingszentrum Perfect Move“ (Objekt mit Bedingung, ab Szene 49); **Schnee** als Objektebene
   (Dächer, Gehwege, ab Szene 50); **Lastkahn** am Kai (Objekt, nach der Öffnung, 1.6);
   **Logo von Perfect Move** über der Kantinentür außen (Akt 3).
-- `ironwood.kantine`: freie Wandfläche über der Essensausgabe für das Logo von Perfect Move (Objekt,
-  Akt 3, später entfernt); Karton mit Pokalen an der Tür (Szene 49).
+- `ironwood.kantine`: Wandfläche über der Schachecke (statt der Pokale) für das Logo von Perfect Move (Objekt,
+  Akt 3, später entfernt; die Ausgabe steht seit der Trennwand nicht an einer Nordwand); Karton mit Pokalen an der Tür (Szene 49).
 - `ironwood.museum`: Platz in der Vitrine rechts neben der Zeitung von 1858 für Brief und Umschlag
   (R5, Akt 3).
 - `ironwood.umkleide`: freie Ecke für einen Klapptisch mit Brett (Akt 4: Hank trainiert Kinder).

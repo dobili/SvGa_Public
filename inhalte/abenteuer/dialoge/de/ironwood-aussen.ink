@@ -128,7 +128,7 @@ Zurück zur Eisenbrücke und dem Kanalweg nach Riverton. #sprecher:erzaehler
 Der Bus nach Riverton fährt am Bahnhof ab. Er braucht zwanzig Minuten. #sprecher:erzaehler
 Zu Fuß ist es ein halber Tag. #sprecher:erzaehler
 * [Einsteigen]
-    Der Bus rumpelt über die Brücke. Unten glitzert der Kanal. #sprecher:erzaehler
+    Der Bus rumpelt über die Brücke. Unten glitzert der Kanal. #sprecher:erzaehler #szenenbild:busKanalbruecke
     ~ reise("riverton.aussen", "bahnhof")
     -> END
 * [Hierbleiben]
@@ -183,7 +183,7 @@ Eine Stadt aus Glas. Wie man wohl darin Schach spielt? #sprecher:ambrose #stimmu
 
 === bus_silicon_bay_einsteigen ===
 * [Einsteigen]
-    Der Bus fährt los, die Schnellstraße entlang, bis zu einer Raststätte vor der Stadt aus Glas. #sprecher:erzaehler
+    Der Bus fährt los, die Schnellstraße entlang, bis zu einer Raststätte vor der Stadt aus Glas. #sprecher:erzaehler #szenenbild:fernbusWinter
     ~ reise("wegIronwoodSilicon.raststaette", "start")
     -> END
 * [Noch nicht]
@@ -401,6 +401,8 @@ Die h-Linie ist breiter als die a-Linie. Aber es sind acht. #sprecher:juno #stim
     Die Fahrt kostet 5 Münzen. #sprecher:ruben #stimmung:laechelt
     * {muenzen >= 5} [Mit der Ashford Belle nach Lockport (5 Münzen)]
         ~ zahle(5)
+        // Szenenbild (Wunsch des Autors 30.11.2026): Die Fahrt bekommt einen Satz und ein Bild statt des stummen Sprungs.
+        Die Belle legt ab. Pappeln ziehen vorbei, bis die Schleuse von Lockport kommt. #sprecher:erzaehler #szenenbild:kahnPappeln
         ~ reise("lockport.aussen", "kai")
         -> END
     * {muenzen < 5} [Mitfahren (5 Münzen)]

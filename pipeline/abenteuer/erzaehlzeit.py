@@ -43,10 +43,6 @@ GEPRUEFT: dict[str, str] = {
     # Anwesenheit (25.11.2026, pipeline/abenteuer/anwesenheit.py): Wege, die der Dialog selbst geht.
     "cedar-creek-archiv:ordnen:Mrs. Okafor kommt von der Treppe herüber": "Sie kommt im Gespräch (#gehe).",
     "cedar-creek-archiv:ordnen_fertig:Ihre Schritte auf der Wendeltreppe": "Sie geht im Gespräch (#gehe).",
-    "maple-falls-wohnzimmer:diner_einladung:Mama nimmt die Jacke vom Haken": (
-        "Der Weg ins Diner; danach wechselt die Karte (reise, Diner-Abend dort)."
-    ),
-    "maple-falls-wohnzimmer:diner_abend:Mama zahlt": "Der Heimweg; danach wechselt die Karte (reise).",
     "capital-arena-halle:finale_lauf:Als die Halle leer wird, gehst du hinaus auf die Treppe": (
         "Erzählter Szenenwechsel nach dem Finale (Rückmeldung, mittel-3)."
     ),

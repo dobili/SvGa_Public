@@ -479,7 +479,7 @@ Erst auf dem Weg zum Steg, zwischen den Zedernhecken, hörst du Ambrose wieder. 
 {not nachtImLesesaal and not endeAkt1Gesehen: Du fährst noch nicht mit. Ihr seid die Vorhut. #sprecher:erzaehler}
 - (wahl)
 + {nachtImLesesaal or endeAkt1Gesehen} [Nach Maple Falls fahren]
-    Der Bus rollt die Landstraße entlang. Hinter dir werden die Zedern kleiner. #sprecher:erzaehler
+    Der Bus rollt die Landstraße entlang. Hinter dir werden die Zedern kleiner. #sprecher:erzaehler #szenenbild:busfahrt
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [Mit dem Busfahrer reden]

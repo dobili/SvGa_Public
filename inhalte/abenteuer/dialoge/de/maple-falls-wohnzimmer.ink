@@ -353,7 +353,7 @@ Diner? Ich lade dich ein. #sprecher:mutter #stimmung:froh
 // dort, und Mama fragte „Gibt es hier Ketchup?“. Jetzt geht ihr ins Diner; dort sitzt Mama in der
 // Nische (mapleFalls.mutterDiner), Hector steht hinter der Theke, und der Eingang des Diners
 // spielt den Abend (diner_abend).
-- Mama nimmt die Jacke vom Haken. Ihr geht die Hauptstraße hinunter, bis die Leuchtschrift vom Diner über euch summt. #sprecher:erzaehler
+- Mama nimmt die Jacke vom Haken. Ihr geht die Hauptstraße hinunter, bis die Leuchtschrift vom Diner über euch summt. #sprecher:erzaehler #szenenbild:dinerWeg
 ~ reise("mapleFalls.diner", "dinerAusgang")
 -> END
 
@@ -403,7 +403,7 @@ Draußen ist es dunkel geworden. Hinter dem Fenster die Hauptstraße, die einzig
 Es ist ein guter Abend. Du merkst es erst, als er fast vorbei ist. #sprecher:erzaehler
 Du hast den ganzen Tag nicht an die alte Wohnung gedacht. #sprecher:erzaehler #musik:karte #geraeusch:aus
 ~ dinerAbendErlebt = true
-Mama zahlt. Ihr geht zusammen nach Hause, die Hände in den Jackentaschen. #sprecher:erzaehler
+Mama zahlt. Ihr geht zusammen nach Hause, die Hände in den Jackentaschen. #sprecher:erzaehler #szenenbild:heimwegNacht
 ~ reise("mapleFalls.wohnzimmer", "haustuer")
 -> END
 

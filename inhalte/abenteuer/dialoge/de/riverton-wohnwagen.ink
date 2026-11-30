@@ -85,7 +85,7 @@ Vier Bretter. Dann brauchen sie dich. #sprecher:ambrose #stimmung:nachdenklich
 
 === heimfahrt ===
 * [Mit dem Abendzug nach Hause fahren]
-    Der Zug ruckelt durch die Dunkelheit. Juno schläft nach zwei Stationen ein, den Kopf am Fenster. #sprecher:erzaehler
+    Der Zug ruckelt durch die Dunkelheit. Juno schläft nach zwei Stationen ein, den Kopf am Fenster. #sprecher:erzaehler #szenenbild:nachtzug
     ~ reise("mapleFalls.wohnzimmer", "haustuer")
     -> END
 * [Noch in Riverton bleiben]

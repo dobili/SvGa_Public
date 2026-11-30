@@ -76,6 +76,10 @@ Hintergrund: `docs/spiel/04_Architektur.md`, Abschnitt 2 und 9.
   an seinem Kopf (allein auf einer Zeile), denn jeder Dialog beginnt ohne Bild. Prüfungen gegen die
   Karte (Sichtbarkeit, Anwesenheit, Erzählzeit) nehmen Zeilen unter einem Szenenbild aus
   (`pipeline/abenteuer/szenenbild.py`: von der Marke bis vor `aus` oder bis zum Knotenende).
+  Auch kurze Fahrten bekommen eines (Wunsch des Autors, 30.11.2026): Die Marke steht an der
+  Fahrtzeile vor `reise()`, das Bild endet mit dem Dialog beim Kartenwechsel. Eine Fahrt ohne
+  eigene Zeile (Wahl, dann sofort `reise()`) bekommt einen Satz dafür (Kahn ab Ironwood und
+  Riverton). Wiederverwenden nur, wenn Fahrzeug, Landschaft und Jahreszeit passen.
 - Ambrose als Begleiter (Wunsch des Autors, 24.11.2026; `app/src/abenteuer/regeln/begleiter.ts`):
   Jede Zeile mit `#sprecher:ambrose` in einem Dialog der Oberwelt lässt ihn ohne eigenen Tag als
   Geist auf einem freien Feld neben dem Helden erscheinen (seitlich oder schräg dahinter); am

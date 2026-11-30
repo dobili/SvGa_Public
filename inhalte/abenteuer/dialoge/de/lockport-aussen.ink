@@ -187,12 +187,12 @@ Die Belle legt gleich ab. 5 Münzen die Fahrt. Wohin? #sprecher:ruben #stimmung:
     -> END
 * {muenzen >= 5} [Nach Riverton (5 Münzen)]
     ~ zahle(5)
-    Der Kahn gleitet aus der Schleuse in den Kanal. Die Pappeln ziehen langsam vorbei. #sprecher:erzaehler
+    Der Kahn gleitet aus der Schleuse in den Kanal. Die Pappeln ziehen langsam vorbei. #sprecher:erzaehler #szenenbild:kahnPappeln
     ~ reise("riverton.aussen", "anlegerSchild")
     -> END
 * {muenzen >= 5} [Nach Ironwood (5 Münzen)]
     ~ zahle(5)
-    Der Kahn folgt dem Kanal nach Osten, bis die Schlote des Werks auftauchen. #sprecher:erzaehler
+    Der Kahn folgt dem Kanal nach Osten, bis die Schlote des Werks auftauchen. #sprecher:erzaehler #szenenbild:kahnWerk
     ~ reise("ironwood.aussen", "anleger")
     -> END
 * [Hierbleiben]

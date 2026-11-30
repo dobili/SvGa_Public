@@ -230,7 +230,7 @@ Damit keiner merkt, dass er nicht der Alte ist. #sprecher:pops #stimmung:nachden
 === zug ===
 Der Zug nach Cedar Creek steht abfahrbereit am Bahnsteig. Durch die Fenster sieht man Pendler mit nassen Schirmen. #sprecher:erzaehler
 * [Einsteigen]
-    Der Zug ruckelt los. Draußen ziehen Felder, Zedern und der Bahndamm vorbei. #sprecher:erzaehler
+    Der Zug ruckelt los. Draußen ziehen Felder, Zedern und der Bahndamm vorbei. #sprecher:erzaehler #szenenbild:zugRegen
     ~ reise("cedarCreek.aussen", "bahnhof")
     -> END
 * [Noch bleiben]

@@ -119,7 +119,9 @@ Zurück auf den Feldweg am Bahndamm. Der Zug wäre schneller, aber der Weg ist s
 -> END
 
 === kanalweg_heim ===
+// Szenenbild (30.11.2026): dieselbe Zugfahrt im Regen wie aus der Bahnhofshalle (zugRegen).
 * [Zum Bahnhof und mit dem Zug nach Hause]
+    Der Zug rollt am Bahndamm entlang nach Maple Falls, an Feldern und Zedern vorbei. #sprecher:erzaehler #szenenbild:zugRegen
     ~ reise("mapleFalls.wohnzimmer", "haustuer")
     -> END
 * [Noch bleiben]

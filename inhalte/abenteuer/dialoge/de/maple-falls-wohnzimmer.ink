@@ -264,6 +264,9 @@ Und wenn ich gewinne, räumst du die Spülmaschine aus. #sprecher:mutter #stimmu
 -> mama_fahrt
 
 === mama_fahrt ===
+// Bewusst ohne Satz und Szenenbild (30.11.2026): Die Fahrt erzählt der Eingangsdialog der Kantine
+// (ironwood-kantine.mama_ankunft, #szenenbild:autofahrtIronwood), der genau dann kommt
+// (mamaFotoGesehen und nicht mamaInKantine, wie dieser Knoten); hier stünde sie doppelt.
 * [Am Samstag mit Mama nach Ironwood fahren]
     ~ reise("ironwood.kantine", "kantineAusgang")
     -> END

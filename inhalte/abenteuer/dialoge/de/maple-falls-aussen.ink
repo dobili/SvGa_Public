@@ -124,6 +124,7 @@ Du drehst dich um. #sprecher:erzaehler #schwenk:held #gehe:juno>held
 // Aufbruch nach Ironwood (vorher im Wohnzimmer, Anwesenheit 25.11.2026): Juno wartet mit dem Rad
 // vor der Haustür. Spieltest 2 (17.11.2026): Die Reise bringt {held} an den Anfang des Kanalwegs.
 === juno_fahrrad ===
+// Szenenbild (30.11.2026): Junos grünes Rad im Zug nach Riverton; die Karte beginnt dort am Kanalweg.
 {junoFahrradGesehen:
     Das Rad steht bereit. Der Zug wartet nicht. #sprecher:juno #stimmung:laechelt
 - else:
@@ -133,6 +134,7 @@ Du drehst dich um. #sprecher:erzaehler #schwenk:held #gehe:juno>held
     Bis Riverton nimmt uns der Zug mit, Räder dürfen mit. Ab da immer am Kanal entlang, bis Ironwood. #sprecher:juno #stimmung:froh
 }
 * [Mit Juno nach Riverton fahren]
+    Im Zug lehnt das grüne Rad an der Tür. Juno zählt die Stationen bis Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
     ~ reise("riverton.aussen", "kanalweg")
     -> END
 * [Noch nicht]

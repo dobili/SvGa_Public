@@ -91,8 +91,10 @@ Was sonst. #sprecher:ambrose #stimmung:laechelt
 -> heimfahrt
 
 // Kapitel 27 beginnt zu Hause: Das Foto gehört auf den Küchentisch (maple-falls-wohnzimmer.mama_foto).
+// Szenenbild (30.11.2026): der Abendbus vor dem Glühen des Werks, dann die Küche zu Hause.
 = heimfahrt
 * [Mit dem Abendbus nach Hause fahren]
+    Der Abendbus rumpelt über die Landstraße. Über dem Werk glüht der Himmel noch lange orange. #sprecher:erzaehler #szenenbild:abendbusIronwood
     ~ reise("mapleFalls.wohnzimmer", "haustuer")
     -> END
 * [Noch bleiben]

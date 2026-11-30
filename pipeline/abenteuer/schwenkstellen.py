@@ -14,6 +14,7 @@ Was es tut:
    mit dem Namen der Ink-Datei.
 3. Erzählzeilen mit Stichwörtern für Sichtbares (Gebäude, Plätze, Wasser, Figuren) den Objekten
    der Karte zuordnen: Möbel und Gebäude (Katalogname), Auslöser, Figuren (Kennung oder Anzeigename).
+   Zeilen mit ``#szenenbild:KENNUNG`` zählen nicht: Das Bild deckt die Karte.
 4. Gesetzte Tags prüfen: Jedes ``#schwenk:ZIEL`` muss auf seiner Karte auflösbar sein, wie in der App
    (Held, ``x,y``, Figur, Auslöser, Kartenobjekt). Das ist ein Befund.
 
@@ -350,6 +351,10 @@ def _pruefe_zeile(
         status = "gesetzt" if ok else "befund"
         return Stelle(datei, nummer, knoten, karte, roh, status, tags["schwenk"])
     if tags.get("sprecher") != "erzaehler" or "gehe" in tags:
+        return None
+    # Ein Szenenbild (#szenenbild:KENNUNG, App: dialog/szenenbild.ts) deckt die Karte; die Zeile
+    # beschreibt das Bild, nicht die Karte, ein Schwenk bliebe unsichtbar (Fahrten, 30.11.2026).
+    if tags.get("szenenbild", "aus").strip() != "aus":
         return None
     wort, ziel = vorschlag(roh, obj, namen)
     if not wort:

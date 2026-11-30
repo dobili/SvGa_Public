@@ -184,11 +184,15 @@ Schwarz am Zug. #sprecher:erzaehler #pause:3
 -> END
 
 === bahnhof_fahrten ===
+// Szenenbild (30.11.2026): der Zug aus dem Wüstenbahnhof, für beide Ziele; das Bild „wuestenzug“
+// zeigt den Geigenkasten der Fahrt aus Port Delacroix und passt hier nicht.
 Der Zug fährt gleich. Wohin? #sprecher:erzaehler
 + [„Nach Port Delacroix.“]
+    Der Zug rollt aus dem kleinen Bahnhof, hinaus in die Wüste. Die Tafelberge bleiben lange am Fenster. #sprecher:erzaehler #szenenbild:zugWueste
     ~ reise("portDelacroix.aussen", "wuestenzug")
     -> END
 + [„Nach Hause, nach Maple Falls.“]
+    Der Zug rollt aus dem kleinen Bahnhof. Die Wüste wird hinter dir kleiner, bis wieder Wälder kommen. #sprecher:erzaehler #szenenbild:zugWueste
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [„Noch nicht.“]

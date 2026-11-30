@@ -227,30 +227,40 @@ Die Rinder machen widerwillig Platz. #sprecher:erzaehler
 // Bahnhof; Silicon Bay hält an der Raststätte an der Küste, Summit City am Südrand.
 
 === fernbus ===
+// Szenenbild (Wunsch des Autors, 30.11.2026): Jede Fahrt bekommt einen Satz zu ihrem Ziel und das
+// Bild des Fernbusses im Sommer (Akt 4), statt dass die Karte ohne Übergang wechselt.
 An der Haltestelle hängt ein Fahrplan mit allen Städten. Der Fernbus wartet mit laufendem Motor. #sprecher:erzaehler
 Die Fahrerin lehnt sich aus dem Fenster: „Wohin? Ich fahre überallhin, wo es eine Straße gibt.“ #sprecher:erzaehler
 + [Maple Falls]
+    Der Fernbus fährt los. Stunden später rauscht hinter den Ahornbäumen der Wasserfall von Maple Falls. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [Cedar Creek]
+    Der Fernbus fährt los, über Landstraßen, bis die Zedern von Cedar Creek am Fenster vorbeiziehen. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("cedarCreek.aussen", "bushaltestelle")
     -> END
 + [Riverton]
+    Der Fernbus fährt los und hält erst am Bahnhof von Riverton, gleich beim Fluss. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("riverton.aussen", "bahnhof")
     -> END
 + [Ironwood]
+    Der Fernbus fährt los. Irgendwann tauchen die Schlote von Ironwood über den Feldern auf. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("ironwood.aussen", "bushaltestelle")
     -> END
 + [Silicon Bay, Raststätte an der Küste]
+    Der Fernbus fährt los, die Schnellstraße entlang, bis zu einer Raststätte an der Küste. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("wegIronwoodSilicon.raststaette", "zurueckIronwood")
     -> END
 + [Port Delacroix]
+    Der Fernbus fährt los, bis hinter dem Deich die Boote von Port Delacroix auftauchen. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("portDelacroix.aussen", "wuestenzug")
     -> END
 + [Desert Springs]
+    Der Fernbus fährt los, hinein in die Wüste, bis zum alten Bahnhof von Desert Springs. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("desertSprings.aussen", "bahnhof")
     -> END
 + [Summit City]
+    Der Fernbus fährt los. Die Straße steigt, bis die Berge um Summit City nah sind. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("summitCity.aussen", "wegCrossroads")
     -> END
 + [Hierbleiben]

@@ -13,7 +13,8 @@ from pipeline.abenteuer.schwenkstellen import DATEN, GEPRUEFT, Kartenobjekte, au
 
 # Vorschläge und Stellen ohne Ziel in allen Dialogen (--alle), Stand 26.11.2026; darf nur sinken.
 # 28.11.2026: 321 (Abseits-Fassungen der Ortstreue zählen nicht, sie spielen am Platz des Ablaufs).
-OBERGRENZE_ALLE = 321
+# 30.11.2026: 318 (Zeilen mit Szenenbild zählen nicht, das Bild deckt die Karte).
+OBERGRENZE_ALLE = 318
 
 
 def test_jeder_schwenk_trifft_ein_ziel():

@@ -12,8 +12,13 @@ Stand: 30.11.2026, nachts (Haupt-Chat): **Drei Befunde des Autors vom 29.11. umg
 - Pruitt am Grab eilt (Wartezeit halbiert). Durchläufe Akt 3 (hoch) und Akt 4 (quer) ohne
   weitere Funde.
 
-**Nächster Schritt:** Antworten des Autors zu N2859 bis N2861 einarbeiten; Durchlauf ab spätem
-Akt 4 bis zum Abspann auswerten.
+- 30.11. tagsüber: Szenenbilder für alle erzählten Fahrten (kurze und stumme, 16 neue Bilder),
+  Tageslicht gleitend und Sonnenstand oben links (N2862), Cedar Creek: Gedankenantwort,
+  sichtbarer Gang in den Lesesaal, Steg löst im Vorbeigehen aus (Auslöser `vorbei`, N2863),
+  verwaiste Karte weg-maple-cedar-3 entfernt, Durchlauf spielt Räuberschach, Simulation setzt
+  Ortsvariablen wie die App (pfeilziel, lesefassung wieder grün).
+
+**Nächster Schritt:** Antworten des Autors zu N2859 bis N2863 einarbeiten.
 
 Stand: 29.11.2026, spät (Haupt-Chat): **Prüfwerkzeug geschärft, zwei Fehler in Varianten behoben.**
 

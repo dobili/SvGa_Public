@@ -1,7 +1,7 @@
 /** Tests der Tönung nach der Spieluhr (uhrtoenung.ts): Uhr, Vorrang der Geschichte, innen. */
 import { describe, expect, it } from "vitest";
 import { MINUTEN_JE_TAG } from "../regeln/spieluhr";
-import { toenungJetzt, uhrToenung, type Toenungswelt } from "./uhrtoenung";
+import { lichtJetzt, toenungJetzt, type Toenungswelt } from "./uhrtoenung";
 
 const um = (stunde: number) => MINUTEN_JE_TAG + stunde * 60;
 const karte = (toenung?: string) =>
@@ -22,18 +22,26 @@ const stand = (stunde: number, dialogvariablen: Record<string, string> = {}) => 
 });
 
 describe("Tönung nach der Spieluhr", () => {
-  it("draußen: Morgen, Tag ohne, Abend, Nacht", () => {
-    expect([7, 12, 19, 23].map((s) => toenungJetzt(welt(), stand(s)))).toEqual([
+  it("draußen: Morgen, Mittag ohne, Nachmittag, Abend, Nacht", () => {
+    expect([7, 12, 17, 19, 23].map((s) => toenungJetzt(welt(), stand(s)))).toEqual([
       "morgen",
       null,
+      "nachmittag",
       "abend",
       "nacht",
     ]);
   });
 
-  it("innen ohne Tönung, nachts nur gedämpft", () => {
-    expect(uhrToenung("abend", true)).toBeNull();
+  it("innen mittags ohne Tönung, abends dezent, nachts nur gedämpft", () => {
+    expect(toenungJetzt(welt({ innen: true }), stand(12))).toBeNull();
+    expect(toenungJetzt(welt({ innen: true }), stand(19))).toBe("innenabend");
     expect(toenungJetzt(welt({ innen: true }), stand(23))).toBe("innennacht");
+  });
+
+  it("die Uhr bringt das Licht der Viertelstunde mit, eine Tönung mit Namen ihren festen Schleier", () => {
+    expect(lichtJetzt(welt(), stand(17)).schleier?.mischung).toBe("multiplizieren");
+    const nebel = lichtJetzt(welt({ karte: karte("nebel") }), stand(17));
+    expect(nebel).toEqual({ toenung: "nebel", schleier: { farbe: 0xd8dde0, deckkraft: 0.3 } });
   });
 
   it("Geschichte geht vor: Dialog, Szene, Licht aus orte.json", () => {

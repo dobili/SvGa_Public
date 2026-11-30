@@ -20,8 +20,8 @@ import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
 import { bildDesFundes } from "./fensterbankfunde";
 import { auftragFuer } from "./auftraege";
-import { toenungsvariable, type Toenung } from "./toenung";
-import { toenungJetzt } from "./uhrtoenung";
+import { toenungsvariable, type Licht } from "./toenung";
+import { lichtJetzt } from "./uhrtoenung";
 import type { Weltdaten } from "./weltdaten";
 
 /** Ein veränderbarer Merker (wie ein React-Ref). */
@@ -52,7 +52,7 @@ export interface Wirkungskontext {
   /** Meldung zeigen, optional mit Bild (Fundbild). */
   readonly meldung: (text: string, bild?: string) => void;
   /** Neue Tönung zeigen (Zustand der Hülle und Szene). */
-  readonly toenung: (toenung: Toenung | null) => void;
+  readonly toenung: (licht: Licht) => void;
   /** Die Merker; als Funktion, damit die Oberwelt ihre Refs nicht beim Zeichnen weitergibt. */
   readonly merker: () => Nachdialogmerker;
 }
@@ -82,7 +82,7 @@ function setzeToenung(k: Wirkungskontext, name: string): void {
   const aktuell = k.stand();
   const neu = { ...aktuell.dialogvariablen, [toenungsvariable(welt.kennung)]: name };
   k.schreibe({ ...aktuell, dialogvariablen: neu });
-  k.toenung(toenungJetzt(welt, { ...aktuell, dialogvariablen: neu }));
+  k.toenung(lichtJetzt(welt, { ...aktuell, dialogvariablen: neu }));
 }
 
 /**

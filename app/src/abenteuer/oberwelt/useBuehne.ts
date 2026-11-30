@@ -24,7 +24,8 @@ import { blendeFigur } from "./figurblende";
 import { szeneAus, type Oberweltkern } from "./kern";
 import { zeigeKartenteilchen, zeigeTeilchen } from "./teilchen";
 import { spielminuteJetzt, uhrNachAngabe } from "../regeln/spieluhr";
-import { toenungJetzt } from "./uhrtoenung";
+import { lichtJetzt } from "./uhrtoenung";
+import { lichtAus } from "./toenung";
 import { verabschiedeBegleiter, zeigeBegleiter } from "./begleiterschicht";
 import { begleiterErscheint } from "../regeln/begleiter";
 import { geistsprecher } from "../regeln/geist";
@@ -158,7 +159,7 @@ export function useBuehne(k: Oberweltkern): Buehne {
       if (!szene) return;
       const anweisung = buehnenanweisung(tags);
       if (anweisung.licht !== undefined) {
-        szene.setzeToenung(anweisung.licht);
+        szene.setzeToenung(lichtAus(anweisung.licht));
         lichtGeaendert.current = true;
       }
       if (anweisung.teilchen !== undefined) {
@@ -193,12 +194,12 @@ export function useBuehne(k: Oberweltkern): Buehne {
       const stand = k.standRef.current;
       if (uhrGeaendert.current && welt && stand) {
         uhrGeaendert.current = lichtGeaendert.current = false;
-        k.zeigeToenung(toenungJetzt(welt, stand));
+        k.zeigeToenung(lichtJetzt(welt, stand));
         return;
       }
       if (!lichtGeaendert.current) return;
       lichtGeaendert.current = false;
-      szene?.setzeToenung(k.toenung);
+      szene?.setzeToenung(k.licht);
     },
   };
 }

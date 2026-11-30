@@ -1,7 +1,8 @@
 /**
  * Tönung nach der Spieluhr (Wunsch des Autors, 22.11.2026): Auf Außenkarten wird es morgens
- * dämmrig, abends warm, nachts dunkelblau; am Tag gibt es keinen Schleier. Innenräume bleiben
- * ohne Tönung, nachts nur etwas gedämpft.
+ * dämmrig, abends warm, nachts dunkelblau; mittags gibt es keinen Schleier. Seit dem 30.11.2026
+ * gleitet das Licht über die Stunden (tageslicht.ts): Ab dem Feierabend der Figuren sieht man
+ * den Unterschied zum Mittag. Innenräume dezent, nachts nur etwas gedämpft.
  *
  * Geschichte geht vor: Was Dialog, orte.json oder Szene festlegen (Nebel, Sepia, dunkel, die erste
  * Nacht …), gilt vor der Uhr. Reihenfolge: Dialogvariable `toenung.<karte>` („keine“ hebt auf),
@@ -12,31 +13,20 @@
  * (dialogwirkungen.ts) und beim Stundenwechsel (useSpieluhr.ts). Abhängigkeiten: toenung.ts,
  * regeln/spieluhr.ts.
  */
-import { phase, stundeJetzt, type Tagesphase } from "../regeln/spieluhr";
+import { spielminuteJetzt } from "../regeln/spieluhr";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
+import { tageslicht } from "./tageslicht";
 import {
   istToenung,
   KEINE_TOENUNG,
+  lichtAus,
   lichtAusOrten,
   toenungAusKarte,
   toenungsvariable,
+  type Licht,
   type Lichtangabe,
   type Toenung,
 } from "./toenung";
-
-/** Schleier je Tagesphase draußen; am Tag keiner. */
-const DRAUSSEN: Readonly<Record<Tagesphase, Toenung | null>> = {
-  morgen: "morgen",
-  tag: null,
-  abend: "abend",
-  nacht: "nacht",
-};
-
-/** Die Tönung der Uhr allein. Beispiel: nacht, draußen → „nacht“; nacht, innen → „innennacht“. */
-export function uhrToenung(tagesphase: Tagesphase, innen: boolean): Toenung | null {
-  if (innen) return tagesphase === "nacht" ? "innennacht" : null;
-  return DRAUSSEN[tagesphase];
-}
 
 /** Was von der Welt für die Tönung zählt. */
 export interface Toenungswelt {
@@ -47,23 +37,28 @@ export interface Toenungswelt {
   readonly ort: { readonly karten: readonly ({ readonly kennung: string } & Lichtangabe)[] };
 }
 
+type Uhrstand = Pick<Abenteuerstand, "dialogvariablen" | "spieluhr">;
+
 /**
- * Die Tönung, die jetzt gilt (Reihenfolge im Dateikopf).
- * Beispiel: Maple Falls außen ohne Szenentönung um 22 Uhr → „nacht“; Bayou mit Nebel → „nebel“.
+ * Das Licht, das jetzt gilt (Reihenfolge im Dateikopf): Tönung mit Namen und Schleier.
+ * Beispiel: Maple Falls außen ohne Szenentönung um 22 Uhr → „nacht“; um 17 Uhr → „nachmittag“
+ * mit dem Licht der Viertelstunde; Bayou mit Nebel → „nebel“.
  */
-export function toenungJetzt(
-  w: Toenungswelt,
-  stand: Pick<Abenteuerstand, "dialogvariablen" | "spieluhr">,
-): Toenung | null {
+export function lichtJetzt(w: Toenungswelt, stand: Uhrstand): Licht {
   const variablen = stand.dialogvariablen;
   const gesetzt = variablen[toenungsvariable(w.kennung)];
-  if (gesetzt === KEINE_TOENUNG) return null;
-  if (istToenung(gesetzt)) return gesetzt;
+  if (gesetzt === KEINE_TOENUNG) return lichtAus(null);
+  if (istToenung(gesetzt)) return lichtAus(gesetzt);
   const eintrag = w.ort.karten.find((x) => x.kennung === w.kennung);
   const ausOrten = lichtAusOrten(eintrag, variablen);
-  if (ausOrten) return ausOrten;
+  if (ausOrten) return lichtAus(ausOrten);
   const ausKarte = ausOrten === undefined ? toenungAusKarte(w.karte) : null;
-  if (ausKarte) return ausKarte;
-  if (w.erinnerung) return null;
-  return uhrToenung(phase(stundeJetzt(stand)), w.innen);
+  if (ausKarte) return lichtAus(ausKarte);
+  if (w.erinnerung) return lichtAus(null);
+  return tageslicht(spielminuteJetzt(stand), w.innen);
+}
+
+/** Nur der Name der Tönung, die jetzt gilt (für Tests und Hülle). Beispiel: 22 Uhr → „nacht“. */
+export function toenungJetzt(w: Toenungswelt, stand: Uhrstand): Toenung | null {
+  return lichtJetzt(w, stand).toenung;
 }

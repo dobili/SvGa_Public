@@ -169,7 +169,7 @@ export function Oberwelt() {
       {/* In Erinnerungen (Ambroses Zeit) gibt es weder Tagebuch noch Münzen des Helden (F3). */}
       {!welt?.erinnerung && (
         <Kopfleiste
-          muenzen={stand.muenzen}
+          stand={stand}
           imLaden={aktuellerLaden !== undefined}
           beiTagebuch={() => {
             hinweis.benutzt("tagebuch");

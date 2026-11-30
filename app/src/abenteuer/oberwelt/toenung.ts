@@ -23,7 +23,9 @@ export type Toenung =
   | "sepia"
   | "dunkel"
   | "morgen"
-  | "innennacht";
+  | "innennacht"
+  | "nachmittag"
+  | "innenabend";
 
 const TOENUNGEN: readonly Toenung[] = [
   "nebel",
@@ -35,14 +37,28 @@ const TOENUNGEN: readonly Toenung[] = [
   "dunkel",
   "morgen",
   "innennacht",
+  "nachmittag",
+  "innenabend",
 ];
 /** Wert der Dialogvariable, der eine Tönung aufhebt. */
 export const KEINE_TOENUNG = "keine";
 
-/** Farbe und Deckkraft einer Tönung als Schleier über der Karte (Sepia geht über CSS). */
+/**
+ * Farbe und Deckkraft einer Tönung als Schleier über der Karte (Sepia geht über CSS).
+ * `multiplizieren` (Tageslicht, tageslicht.ts): Die Farbe wird mit dem Bild malgenommen statt
+ * darübergelegt. Warum: So wird es dunkler und wärmer, ohne dass Schwarz grau wird; Umrisse und
+ * Kontrast der Figuren bleiben, wie sie sind (Wunsch des Autors, 30.11.2026).
+ */
 export interface Schleier {
   readonly farbe: number;
   readonly deckkraft: number;
+  readonly mischung?: "multiplizieren";
+}
+
+/** Was die Szene zeigt: die Tönung (Name für Hülle und Tests) und ihr Schleier (null: keiner). */
+export interface Licht {
+  readonly toenung: Toenung | null;
+  readonly schleier: Schleier | null;
 }
 
 /** Schleier je Tönung; Sepia und Dunkel haben eigene Wege (CSS-Filter, Lichtkreis). */
@@ -61,7 +77,20 @@ export const SCHLEIER: Readonly<Partial<Record<Toenung, Schleier>>> = {
   // Spieluhr (22.11.2026, uhrtoenung.ts): Morgendämmerung zartrosa, nachts innen nur gedämpft.
   morgen: { farbe: 0xffb6a0, deckkraft: 0.14 },
   innennacht: { farbe: 0x0b1530, deckkraft: 0.18 },
+  // Tageslicht (30.11.2026, tageslicht.ts): Die Uhr nimmt je Viertelstunde eigene Werte; diese
+  // gelten, wenn ein Dialog die Tönung mit Namen setzt (Licht um 17 Uhr draußen, 19 Uhr innen).
+  nachmittag: { farbe: 0xe8ccb4, deckkraft: 1, mischung: "multiplizieren" },
+  innenabend: { farbe: 0xf2dcc8, deckkraft: 1, mischung: "multiplizieren" },
 };
+
+/**
+ * Das Licht einer Tönung mit Namen (Dialog, Szene, orte.json): ihr fester Schleier.
+ * Beispiel: „nebel“ → Schleier 0xd8dde0 mit 0,3; null → kein Schleier; „sepia“ → kein Schleier
+ * (CSS-Filter der Hülle).
+ */
+export function lichtAus(toenung: Toenung | null): Licht {
+  return { toenung, schleier: (toenung && SCHLEIER[toenung]) ?? null };
+}
 
 /** Lichtkreis in Feldern: mit Laterne vier Felder (Auftrag Runde 6), ohne nur das Nächste. */
 export const LICHT_MIT_LATERNE = 4;

@@ -189,6 +189,14 @@ Fehler melden.
 
 ### Spiel: überall, nebenbei beim Durchspielen
 
+- [ ] N2862. **Licht über den Tag und Sonnenstand (30.11.2026, dein Wunsch):** Draußen wird es ab
+      etwa 15 Uhr langsam wärmer und dunkler, ab 17 Uhr deutlich (dann haben die meisten
+      Figuren Feierabend), 18 bis 20 Uhr Abendlicht, danach Nacht wie bisher; drinnen nur leicht.
+      Oben links ein kleines Fenster: Himmel, Horizont und ein Bogen, auf dem die Sonne wandert,
+      nachts der Mond; keine Uhr. Antippen zeigt kurz die Tageszeit in Worten, z. B. „Später
+      Nachmittag: Viele machen jetzt Feierabend.“ Im Gespräch ist es ausgeblendet. Schon
+      umgesetzt, Widerspruch genügt.
+      **Antwort:** „N2862 ok“, „heller/dunkler“ oder was stört.
 - [ ] N2861. **Karteneditor 2.0: Heldenprobe und Zeichentiefe (30.11.2026, dein Wunsch):** Neues
       Paket aus dem privaten Repository (Ordner editor) laden, im Editor „Verwerfen“, Karte Maple
       Falls Hauptstraße. Taste J: Der Held steht in der Mitte; zieh ihn vor das Diner (er steht

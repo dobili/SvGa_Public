@@ -7,12 +7,15 @@
  * Leistung: Die Dunkelheit ist ein einziges vorgezeichnetes Bild (Canvas) mit Loch, das dem Helden
  * folgt; kein Zeichnen je Bild.
  * Übergang (Atmosphäre T6): Ein Wechsel während des Besuchs blendet in zwei Sekunden um (alter
- * Schleier aus, neuer ein); beim Betreten der Karte steht das Licht sofort.
+ * Schleier aus, neuer ein); beim Betreten der Karte steht das Licht sofort. Gleitet das Tageslicht
+ * (tageslicht.ts) von einer Lichtfarbe zur nächsten, wechselt dieselbe Fläche ihre Farbe in zwei
+ * Sekunden, ohne Überblenden zweier Flächen (das hätte kurz doppelt gedunkelt). Gleiches Licht
+ * wird nicht neu gesetzt.
  * Abhängigkeiten: Phaser, toenung.ts, kameraregie.ts (sichtbare Fläche bei vergrößernder Kamera).
  */
 import Phaser from "phaser";
 import { festerPunkt, sichtflaeche } from "./kameraregie";
-import { DUNKEL_DECKKRAFT, lichtkreis, SCHLEIER, type Toenung } from "./toenung";
+import { DUNKEL_DECKKRAFT, lichtkreis, type Licht, type Schleier } from "./toenung";
 
 /** Über allem, auch über fliegenden Vögeln (belebungsschicht.ts). */
 const TIEFE = 200000;
@@ -28,40 +31,81 @@ export class Toenungsschicht {
   private dunkel: Phaser.GameObjects.Image | null = null;
   /** Schon einmal gesetzt? Erst danach wird umgeblendet. */
   private gesetzt = false;
+  /** Was gerade gezeigt wird (Vergleich, damit gleiches Licht nicht neu blendet). */
+  private zuletzt: { licht: Licht; laterne: boolean } | null = null;
+  /** Der laufende Farbwechsel des Tageslichts. */
+  private farbwechsel: Phaser.Tweens.Tween | null = null;
 
   constructor(
     private readonly szene: Phaser.Scene,
     private readonly kachel: number,
   ) {}
 
-  /** Setzt die Tönung neu (null: keine) und ob der Held eine Laterne trägt. */
-  setze(toenung: Toenung | null, laterne: boolean): void {
+  /** Setzt das Licht neu (Tönung und Schleier) und ob der Held eine Laterne trägt. */
+  setze(licht: Licht, laterne: boolean): void {
+    const vorher = this.zuletzt;
+    if (vorher && gleich(vorher.licht, licht) && vorher.laterne === laterne) return;
+    this.zuletzt = { licht, laterne };
+    if (this.gleite(vorher?.licht ?? null, licht)) return;
     const sofort = !this.gesetzt;
     this.gesetzt = true;
+    this.farbwechsel?.stop();
     this.blendeAus(this.schleier, sofort);
     this.blendeAus(this.dunkel, sofort);
     this.schleier = null;
     this.dunkel = null;
-    if (toenung === "dunkel") {
+    if (licht.toenung === "dunkel") {
       this.dunkel = this.szene.add
         .image(0, 0, this.dunkelbild(lichtkreis(laterne)))
         .setDepth(TIEFE);
       this.blendeEin(this.dunkel, 1, sofort);
       return;
     }
-    const schleier = toenung ? SCHLEIER[toenung] : undefined;
-    if (!schleier) return;
-    // Ein festes Objekt über dem ganzen Bild; die Kamera vergrößert auch feste Objekte um die
-    // Bildmitte (Variante B, weltmassstab.ts), deshalb die sichtbare Fläche in Kartenpixeln.
+    if (!licht.schleier) return;
+    this.schleier = this.flaeche(licht.schleier);
+    this.blendeEin(this.schleier, 1, sofort);
+  }
+
+  /**
+   * Ein festes Objekt über dem ganzen Bild; die Kamera vergrößert auch feste Objekte um die
+   * Bildmitte (Variante B, weltmassstab.ts), deshalb die sichtbare Fläche in Kartenpixeln.
+   */
+  private flaeche(schleier: Schleier): Phaser.GameObjects.Rectangle {
     const kamera = this.szene.cameras.main;
     const { sichtBreite, sichtHoehe } = sichtflaeche(kamera);
     const ecke = festerPunkt(kamera, 0, 0);
-    this.schleier = this.szene.add
+    const mischung = schleier.mischung ? Phaser.BlendModes.MULTIPLY : Phaser.BlendModes.NORMAL;
+    return this.szene.add
       .rectangle(ecke.x, ecke.y, sichtBreite, sichtHoehe, schleier.farbe, schleier.deckkraft)
       .setOrigin(0, 0)
       .setScrollFactor(0)
-      .setDepth(TIEFE);
-    this.blendeEin(this.schleier, 1, sofort);
+      .setDepth(TIEFE)
+      .setBlendMode(mischung);
+  }
+
+  /**
+   * Tageslicht zu Tageslicht: dieselbe Fläche wechselt ihre Farbe weich. Ausgabe: ob es so ging
+   * (sonst blendet `setze` zwei Flächen über).
+   */
+  private gleite(vorher: Licht | null, licht: Licht): boolean {
+    const alt = vorher?.schleier;
+    const neu = licht.schleier;
+    const flaeche = this.schleier;
+    if (!flaeche || !alt?.mischung || !neu?.mischung) return false;
+    this.farbwechsel?.stop();
+    const von = Phaser.Display.Color.IntegerToColor(alt.farbe);
+    const bis = Phaser.Display.Color.IntegerToColor(neu.farbe);
+    this.farbwechsel = this.szene.tweens.addCounter({
+      from: 0,
+      to: 1,
+      duration: UMBLENDEN_MS,
+      onUpdate: (t) => {
+        const anteil = t.getValue() ?? 1;
+        const mitte = Phaser.Display.Color.Interpolate.ColorWithColor(von, bis, 1, anteil);
+        flaeche.setFillStyle(Phaser.Display.Color.GetColor(mitte.r, mitte.g, mitte.b), 1);
+      },
+    });
+    return true;
   }
 
   /** Alte Schicht entfernen, im Besuch mit Ausblenden. */
@@ -128,4 +172,18 @@ export class Toenungsschicht {
     textur.refresh();
     return schluessel;
   }
+}
+
+/** Gleiches Licht: gleicher Name und gleicher Schleier. */
+function gleich(a: Licht, b: Licht): boolean {
+  const x = a.schleier;
+  const y = b.schleier;
+  const gleicherSchleier =
+    x === y ||
+    (x !== null &&
+      y !== null &&
+      x.farbe === y.farbe &&
+      x.deckkraft === y.deckkraft &&
+      x.mischung === y.mischung);
+  return a.toenung === b.toenung && gleicherSchleier;
 }

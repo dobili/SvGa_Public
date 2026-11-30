@@ -15,7 +15,7 @@ import type { Moebel } from "./moebel";
 import type { Jahreszeit } from "./jahreszeitfarben";
 import type { Teilchenart } from "./teilchen";
 import type { Szenenauftritt } from "./auftrittsschicht";
-import type { Toenung } from "./toenung";
+import type { Licht } from "./toenung";
 
 /** Ein Auslöser, auf dem der Held steht oder den er ansieht: Name und Art aus der Tiled-Datei. */
 export interface Ausloesertreffer {
@@ -82,7 +82,7 @@ export interface Szenendaten {
   /** Bögen der Statisten und Tiere (belebungsschicht.ts), Pfad im Paket → Adresse. */
   readonly belebungsbilder?: Belebungsbilder;
   readonly stunde?: number; // Stunde der Spieluhr für die Statisten (`wann`); sonst die Uhr des Geräts
-  readonly toenung?: Toenung | null; // Tönung der Karte (toenung.ts)
+  readonly licht?: Licht; // Tönung der Karte und Schleier (toenung.ts, tageslicht.ts)
   readonly laterne?: boolean; // Der Held trägt eine Laterne (Lichtkreis bei „dunkel“)
   /** Jahreszeit (jahreszeitfarben.ts): Möbel umfärben; „winter“ lässt Schnee fallen, sonst Teilchen (T8). */
   readonly jahreszeit?: Jahreszeit | null;

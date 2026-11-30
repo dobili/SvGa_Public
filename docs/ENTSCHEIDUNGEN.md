@@ -8169,3 +8169,14 @@ Widerspruch, beantwortet oder überholt):
 - Q8-1 bis Q8-10 Gamifizierung E2 bis E11: nach Empfehlung umgesetzt in 0.3.18 bis 0.3.31.
 - Q6-1 „In der App“ neben Lichess, Q6-2 Linkprüfung schärfer, Q6-3 keine Änderung an den Adressen: umgesetzt, kein Widerspruch.
 - Q3-1 Festlegungen zum Eröffnungspaket: umgesetzt, kein Widerspruch.
+
+## Tageslicht gleitend und Sonnenstand oben links (30.11.2026, Wunsch des Autors)
+
+- Das Licht draußen gleitet je Viertelstunde (oberwelt/tageslicht.ts): mittags keins, ab 15 Uhr
+  wärmer, ab 17 Uhr deutlich (die Hälfte der Figuren hat dann laut Tagesablauf Feierabend), 18 bis
+  20 Uhr Abend, nachts der bisherige Schleier. Innen nur dezent. Eine Farbfläche (Multiplizieren),
+  kein Shader. Geschichte geht weiter vor (Dialog, orte.json, Szene, Erinnerung).
+- Sonnenstand oben links: kleines Fenster mit Himmel, Horizont und Bogen, auf dem Sonne bzw. Mond
+  wandert, ohne Ziffern; Antippen zeigt kurz die Tageszeit in Worten mit Hinweis (z. B. „Später
+  Nachmittag: Viele machen jetzt Feierabend.“); im Dialog ausgeblendet. Ersetzt die Festlegung vom
+  22.11. „Tageszeit nicht dauernd auf dem Bildschirm“ (anbindung/Tageszeit.tsx).

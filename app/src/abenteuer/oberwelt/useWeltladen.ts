@@ -28,7 +28,7 @@ import { szeneAus, type Oberweltkern } from "./kern";
 import { legeSchlafen, raeumeKarteAb, zeigeKarte } from "./oberweltspiel";
 import { KACHEL, type Ausloesertreffer } from "./szene";
 import { phase, stundeJetzt } from "../regeln/spieluhr";
-import { toenungJetzt } from "./uhrtoenung";
+import { lichtJetzt } from "./uhrtoenung";
 import { BELEBUNG_EREIGNIS } from "./belebungsschicht";
 import { figurennamen, KACHELSATZ, ladeWelt, type Weltdaten } from "./weltdaten";
 import { figurobjekte } from "../regeln/sichtsperre";
@@ -127,8 +127,8 @@ function starteSpiel(
   const start = frei ? { ...stand.position, ...frei } : stand.position;
   const eintrag = w.ort.karten.find((x) => x.kennung === w.kennung);
   // Licht aus orte.json (T6) vor der Tönung der Szene, beide vor der Spieluhr (uhrtoenung.ts).
-  const toenung = toenungJetzt(w, stand);
-  k.zeigeToenung(toenung);
+  const licht = lichtJetzt(w, stand);
+  k.zeigeToenung(licht);
   // Musik und Dauergeräusch der Karte aus orte.json (T1, T2); fehlt die Datei, bleibt es still.
   // Klangquellen mit Reichweite (T28): Ort aus dem benannten Objekt der Tiled-Karte. Woher das
   // Dauergeräusch kommt, steht in der Karte (Eigenschaft geraeuschquellen, ton/geraeuschraum.ts).
@@ -167,7 +167,7 @@ function starteSpiel(
       moebel: w.moebel,
       hintergrund: w.hintergrund,
       belebungsbilder: w.belebungsbilder,
-      toenung,
+      licht,
       // Statisten nach der Spieluhr (regeln/spieluhr.ts), nur beim Aufbau der Karte; auf derselben
       // Karte nach der Stunde des letzten Aufbaus (regeln/auftritt.ts, aufstellungsstunde).
       stunde: w.stunde,

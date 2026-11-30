@@ -48,7 +48,7 @@ import type { Fuehrungszugang, Heldfuehrung } from "./fuehrungsschicht";
 import { Gangartsteuerung } from "./gangart";
 import { EINGABEPAUSE_MS, gegenrichtung, pausenschritt } from "./eingabepause";
 import { baueSperrkarte } from "./sperrkarte";
-import type { Toenung } from "./toenung";
+import { lichtAus, type Licht } from "./toenung";
 import { zeigeTeilchen } from "./teilchen";
 import { Toenungsschicht } from "./toenungsschicht";
 import { faerbeJahreszeitlich, mitSchnee } from "./jahreszeitfarben";
@@ -195,7 +195,7 @@ export class Oberweltszene extends Phaser.Scene {
     this.belebungsschicht = schicht;
     schicht.tierweg.setzeFeste(festeFelder(liste, this.ausloeser, KACHEL)); // Sitze, Betten, Figuren
     this.toenungsschicht = new Toenungsschicht(this, KACHEL);
-    this.setzeToenung(this.daten.toenung ?? null);
+    this.setzeToenung(this.daten.licht ?? lichtAus(null));
     zeigeTeilchen(this, mitSchnee(this.daten.jahreszeit, this.daten.teilchen), true);
     this.steuerung = new Heldsteuerung(this.input.keyboard);
     this.gangart = new Gangartsteuerung(this.daten.rennenErlaubt === true, this.input.keyboard);
@@ -245,9 +245,9 @@ export class Oberweltszene extends Phaser.Scene {
     if (this.held) erscheineAlsGeist(this, name, this.held, this.blick, KACHEL);
   }
 
-  /** Neue Tönung, etwa nach `setzeToenung` in einem Dialog (null: keine). */
-  setzeToenung(toenung: Toenung | null): void {
-    this.toenungsschicht?.setze(toenung, this.daten.laterne ?? false);
+  /** Neues Licht, etwa nach `setzeToenung` in einem Dialog oder einer Viertelstunde der Uhr. */
+  setzeToenung(licht: Licht): void {
+    this.toenungsschicht?.setze(licht, this.daten.laterne ?? false);
   }
 
   /** Dialog offen: Der Held bleibt stehen, Eingaben werden verworfen. */

@@ -1,0 +1,73 @@
+/*
+ * Sonnenstand oben links in der Welt (oberwelt/Sonnenstand.tsx, Wunsch des Autors, 30.11.2026).
+ * Ein kleines Fenster im Pixelrahmen der Leistenknöpfe (Creme, Rand Gold tief, Farbsystem
+ * docs/spiel/30, spielfarben.css), so hoch wie die Tippfläche, damit es sich gut antippen lässt.
+ * Warum oben links: In der freien Welt liegen Menü und Tagebuch unten, die Münzen oben rechts,
+ * Meldung und Ortsschild beginnen erst unter der obersten Reihe (bedienung.css). Im Dialog (auch
+ * mit Szenenbild) ist es aus: Die Uhr steht dort, und der Dialog braucht die Fläche.
+ */
+.abenteuer-sonnenstand {
+  position: absolute;
+  z-index: 3;
+  /* Die Welt beginnt schon unter dem sicheren Rand (bedienung.css); Rahmen außen mitgerechnet. */
+  top: calc(var(--raster) + var(--spiel-pixel));
+  left: calc(var(--raster) + var(--spiel-pixel));
+  pointer-events: none;
+}
+
+.abenteuer-sonnenstand-knopf {
+  display: block;
+  width: calc(var(--tippflaeche) + var(--raster) * 2);
+  height: var(--tippflaeche);
+  padding: calc(var(--raster) * 0.5);
+  border: 0;
+  border-radius: 0;
+  background: var(--spiel-creme);
+  box-shadow:
+    0 calc(var(--spiel-pixel) * -1) 0 0 var(--spiel-gold-tief),
+    0 var(--spiel-pixel) 0 0 var(--spiel-gold-tief),
+    calc(var(--spiel-pixel) * -1) 0 0 0 var(--spiel-gold-tief),
+    var(--spiel-pixel) 0 0 0 var(--spiel-gold-tief);
+  cursor: pointer;
+  pointer-events: auto;
+  image-rendering: pixelated;
+}
+
+.abenteuer-sonnenstand-knopf svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.abenteuer-sonnenstand-knopf:focus-visible {
+  outline: var(--spiel-pixel) solid var(--spiel-gold);
+  outline-offset: var(--spiel-pixel);
+}
+
+/* Die Blase nach dem Antippen: Navy auf Creme wie die Meldungen, unter dem Fenster. Nicht
+   daneben: Quer steht oben in der Mitte der Steuerhinweis (Fotos 30.11.2026). */
+.abenteuer-sonnenstand-blase {
+  position: absolute;
+  top: calc(var(--tippflaeche) + var(--raster));
+  left: 0;
+  width: max-content;
+  max-width: min(16rem, calc(100vw - var(--raster) * 4));
+  margin: 0;
+  padding: var(--raster) calc(var(--raster) * 1.5);
+  background: var(--spiel-creme);
+  color: var(--spiel-navy);
+  box-shadow:
+    0 calc(var(--spiel-pixel) * -1) 0 0 var(--spiel-gold-tief),
+    0 var(--spiel-pixel) 0 0 var(--spiel-gold-tief),
+    calc(var(--spiel-pixel) * -1) 0 0 0 var(--spiel-gold-tief),
+    var(--spiel-pixel) 0 0 0 var(--spiel-gold-tief);
+  font-size: 0.9rem;
+  line-height: 1.3;
+  /* Quer liegt der Joystick darunter: Die Blase fängt keine Finger ab. */
+  pointer-events: none;
+}
+
+/* Im Dialog (auch mit Szenenbild) aus. */
+.abenteuer-welt:has(.abenteuer-dialog) .abenteuer-sonnenstand {
+  display: none;
+}

@@ -23,7 +23,7 @@ import type { Abenteuerstand, Weltposition } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
 import { LEERER_STAU, mitMeldung, nachDialog, ohneGezeigte } from "./meldungsstau";
 import { szeneVon } from "./oberweltspiel";
-import type { Toenung } from "./toenung";
+import { lichtAus, type Licht, type Toenung } from "./toenung";
 import { ankunftsort } from "./ankunft";
 import { standFuerNeuaufbau } from "./neuaufbau";
 import type { Sperrangabe, Tiledkarte } from "./begehbar";
@@ -61,8 +61,10 @@ export interface Oberweltkern {
   readonly wechsleKarte: (karte: string, ausloeser: string) => void;
   /** Tönung der Karte, die gerade gilt (toenung.ts); Sepia wirkt als CSS-Filter wie Erinnerungen. */
   readonly toenung: Toenung | null;
-  /** Neue Tönung zeigen: Zustand der Hülle und, wenn sie läuft, die Szene. */
-  readonly zeigeToenung: (t: Toenung | null) => void;
+  /** Das ganze Licht (Tönung und Schleier, tageslicht.ts), etwa nach einem Dialoglicht zurück. */
+  readonly licht: Licht;
+  /** Neues Licht zeigen: Zustand der Hülle und, wenn sie läuft, die Szene. */
+  readonly zeigeToenung: (l: Licht) => void;
   /** Die Position des Helden gerade jetzt (aus der Szene, sonst aus dem Spielstand). */
   readonly position: (aktuell: Abenteuerstand) => Weltposition;
   /** Zähler der Neuaufbauten derselben Karte (nach dem Warten, useWarten.ts). */
@@ -175,7 +177,7 @@ export function useOberweltkern(): Oberweltkern {
   };
   const meldung = stau.gezeigt?.text ?? null;
   const meldungsbild = stau.gezeigt?.bild ?? null;
-  const [toenung, setzeToenung] = useState<Toenung | null>(null);
+  const [licht, setzeLicht] = useState<Licht>(() => lichtAus(null));
   const [aufbau, setzeAufbau] = useState(0);
   const spiel = useRef<Phaser.Game | null>(null);
   const standRef = useRef(stand);
@@ -225,10 +227,11 @@ export function useOberweltkern(): Oberweltkern {
       if (w) meldeEreignis({ standRef, schreibe, setzeMeldung }, ereignis, w);
     },
     wechsleKarte: (karte, ausloeser) => wechsle(k, karte, ausloeser),
-    toenung,
-    zeigeToenung: (t) => {
-      setzeToenung(t);
-      szeneAus(spiel)?.setzeToenung(t);
+    toenung: licht.toenung,
+    licht,
+    zeigeToenung: (l) => {
+      setzeLicht(l);
+      szeneAus(spiel)?.setzeToenung(l);
     },
     position: (aktuell) => {
       const szene = szeneAus(spiel);

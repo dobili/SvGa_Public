@@ -4,15 +4,18 @@
  * Meldung) und die Seite sichtbar ist. Geschlossene App: keine Zeit.
  *
  * Warum nicht bei jedem Bild schreiben: Der Spielstand geht in die Datenbank der App. Die Uhr
- * sammelt deshalb echte Zeit und schreibt höchstens alle SICHERN_MS und sofort, wenn eine neue
- * Stunde beginnt; dann wechselt auch die Tönung (weich, toenungsschicht.ts). Statisten wechseln
+ * sammelt deshalb echte Zeit und schreibt höchstens alle SICHERN_MS und sofort, wenn ein neuer
+ * Lichtschritt beginnt (jede Viertelstunde, tageslicht.ts); dann gleitet auch das Licht (weich,
+ * toenungsschicht.ts) und die Sonne der Anzeige rückt weiter (Sonnenstand.tsx). Statisten wechseln
  * nicht hier, sondern erst beim nächsten Aufbau einer Karte, nie vor den Augen des Spielers.
- * Rolle im Gesamtbild: Teil von oberwelt/Oberwelt.tsx. Abhängigkeiten: kern.ts, uhrtoenung.ts.
+ * Rolle im Gesamtbild: Teil von oberwelt/Oberwelt.tsx. Abhängigkeiten: kern.ts, uhrtoenung.ts,
+ * tageslicht.ts.
  */
 import { useEffect, useRef } from "react";
-import { rueckeVor, spielminuteJetzt, stundeAus } from "../regeln/spieluhr";
+import { rueckeVor, spielminuteJetzt } from "../regeln/spieluhr";
 import type { Oberweltkern } from "./kern";
-import { toenungJetzt } from "./uhrtoenung";
+import { lichtschritt } from "./tageslicht";
+import { lichtJetzt } from "./uhrtoenung";
 
 /** Takt der Uhr in echten Millisekunden. */
 const TAKT_MS = 1000;
@@ -33,14 +36,14 @@ export function useSpieluhr(k: Oberweltkern, frei: boolean): void {
   useEffect(() => {
     let letzt = performance.now();
     let offen = 0;
-    const schreibe = (stundenwechsel: boolean) => {
+    const schreibe = (lichtwechsel: boolean) => {
       const stand = k.standRef.current;
       if (!stand || offen <= 0) return;
       const neu = { ...stand, spieluhr: rueckeVor(spielminuteJetzt(stand), offen) };
       offen = 0;
       k.schreibe(neu);
       const welt = k.weltRef.current;
-      if (stundenwechsel && welt) k.zeigeToenung(toenungJetzt(welt, neu));
+      if (lichtwechsel && welt) k.zeigeToenung(lichtJetzt(welt, neu));
     };
     const takt = window.setInterval(() => {
       const jetzt = performance.now();
@@ -50,7 +53,7 @@ export function useSpieluhr(k: Oberweltkern, frei: boolean): void {
       if (!stand || !freiRef.current || document.visibilityState !== "visible") return;
       offen += Math.min(luecke, HOECHSTENS_LUECKE_MS);
       const alt = spielminuteJetzt(stand);
-      const wechsel = stundeAus(rueckeVor(alt, offen)) !== stundeAus(alt);
+      const wechsel = lichtschritt(rueckeVor(alt, offen)) !== lichtschritt(alt);
       if (wechsel || offen >= SICHERN_MS) schreibe(wechsel);
     }, TAKT_MS);
     return () => {

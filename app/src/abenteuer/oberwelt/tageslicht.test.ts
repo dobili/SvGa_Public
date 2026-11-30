@@ -1,0 +1,125 @@
+/**
+ * Tests des gleitenden Tageslichts (tageslicht.ts, Wunsch des Autors, 30.11.2026): mittags hell,
+ * ab dem Feierabend der Figuren (aus tagesablaeufe.json gerechnet) klar anders, keine Sprünge,
+ * innen dezent, Kontrast bleibt.
+ */
+import { describe, expect, it } from "vitest";
+import ablaeufe from "../../../../inhalte/abenteuer/tagesablaeufe.json" with { type: "json" };
+import { MINUTEN_JE_STUNDE, MINUTEN_JE_TAG } from "../regeln/spieluhr";
+import type { Tagesablaeufe } from "../regeln/tagesablauf";
+import { LICHTSCHRITT_MINUTEN, lichtschritt, lichtstaerke, tageslicht } from "./tageslicht";
+import type { Schleier } from "./toenung";
+
+const um = (stunde: number, minute = 0) => MINUTEN_JE_TAG + stunde * MINUTEN_JE_STUNDE + minute;
+const staerke = (stunde: number, innen = false, minute = 0) =>
+  lichtstaerke(tageslicht(um(stunde, minute), innen).schleier);
+/** Ab dieser Stärke sieht man den Unterschied zum Mittag deutlich (Fotos 30.11.2026). */
+const DEUTLICH = 0.15;
+/** Sichtbar, aber leise. */
+const SICHTBAR = 0.05;
+/** Größter Unterschied zweier aufeinanderfolgender Lichtschritte (kein Ruck). */
+const HOECHSTENS_SCHRITT = 0.07;
+/** Innen höchstens so dunkel (Fensterlicht, dezent). */
+const INNEN_HOECHSTENS = 0.2;
+const STUNDEN_JE_TAG = 24;
+const SCHRITTE_JE_TAG = MINUTEN_JE_TAG / LICHTSCHRITT_MINUTEN;
+
+/** Arbeitsblöcke mit festem Ende (nicht rund um die Uhr). */
+function arbeitsenden(): number[] {
+  const figuren = Object.values((ablaeufe as unknown as Tagesablaeufe).figuren);
+  return figuren.flatMap((f) =>
+    (f.bloecke ?? []).filter((b) => b.art === "arbeit" && b.von !== b.bis).map((b) => b.bis),
+  );
+}
+
+/** Erste Stunde, zu der mehr als die Hälfte der Arbeitenden gegangen ist. */
+function feierabendDerMeisten(): number {
+  const enden = arbeitsenden();
+  for (let s = 0; s < STUNDEN_JE_TAG; s++) {
+    if (enden.filter((e) => e <= s).length * 2 > enden.length) return s;
+  }
+  throw new Error("Kein Feierabend in tagesablaeufe.json");
+}
+
+/** Relative Leuchtdichte nach WCAG eines Kanals 0..1. */
+function linear(k: number): number {
+  const GRENZE = 0.03928;
+  return k <= GRENZE ? k / 12.92 : ((k + 0.055) / 1.055) ** 2.4;
+}
+
+/** Farbe unter dem Licht (malgenommen oder überdeckt), als Leuchtdichte. */
+function leuchtdichteUnter(farbe: number, schleier: Schleier | null): number {
+  const kanaele = [16, 8, 0].map((bits) => {
+    const k = ((farbe >> bits) & 0xff) / 0xff;
+    if (!schleier) return k;
+    const s = ((schleier.farbe >> bits) & 0xff) / 0xff;
+    if (schleier.mischung) return k * s;
+    return k * (1 - schleier.deckkraft) + s * schleier.deckkraft;
+  });
+  const [r = 0, g = 0, b = 0] = kanaele.map(linear);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+describe("Tageslicht nach der Spieluhr", () => {
+  it("mittags draußen ohne Schleier, um Mitternacht der Nachtschleier", () => {
+    expect(tageslicht(um(12), false)).toEqual({ toenung: null, schleier: null });
+    expect(tageslicht(um(0), false).toenung).toBe("nacht");
+    expect(tageslicht(um(23), true).toenung).toBe("innennacht");
+  });
+
+  it("ab dem Feierabend der meisten Figuren klar anders als mittags", () => {
+    const feierabend = feierabendDerMeisten();
+    const erste = Math.min(...arbeitsenden());
+    expect(feierabend).toBe(17);
+    expect(staerke(erste)).toBeGreaterThanOrEqual(SICHTBAR);
+    expect(staerke(feierabend)).toBeGreaterThanOrEqual(DEUTLICH);
+    expect(staerke(12)).toBe(0);
+  });
+
+  it("wird vom Mittag bis in die Nacht stetig dunkler, morgens stetig heller", () => {
+    for (let s = 12; s < 21; s++) expect(staerke(s + 1)).toBeGreaterThanOrEqual(staerke(s));
+    for (let s = 5; s < 9; s++) expect(staerke(s + 1)).toBeLessThanOrEqual(staerke(s));
+  });
+
+  it("kein Ruck: Nachbarschritte unterscheiden sich wenig, auch beim Übergang in die Nacht", () => {
+    for (const innen of [false, true]) {
+      for (let i = 0; i < SCHRITTE_JE_TAG; i++) {
+        const a = staerke(0, innen, i * LICHTSCHRITT_MINUTEN);
+        const b = staerke(0, innen, (i + 1) * LICHTSCHRITT_MINUTEN);
+        expect(Math.abs(a - b), `Schritt ${i} innen=${innen}`).toBeLessThanOrEqual(
+          HOECHSTENS_SCHRITT,
+        );
+      }
+    }
+  });
+
+  it("innen dezent: höchstens etwa ein Fünftel dunkler, mittags gar nicht", () => {
+    for (let s = 0; s < STUNDEN_JE_TAG; s++) {
+      expect(staerke(s, true)).toBeLessThanOrEqual(INNEN_HOECHSTENS);
+    }
+    expect(staerke(12, true)).toBe(0);
+  });
+
+  // Creme gegen Navy (helle Fläche gegen Umriss): Am Tag und in der Dämmerung mindestens 4,5:1
+  // (wie Text), in der Nacht mit dem bekannten Nachtschleier mindestens 3:1 (Grafik, WCAG 1.4.11).
+  it("Kontrast bleibt: Creme gegen Navy zu jeder Stunde, draußen und innen", () => {
+    const CREME = 0xf5f0e6;
+    const NAVY = 0x16253d;
+    const TAGS = 4.5;
+    const NACHTS = 3;
+    for (let i = 0; i < STUNDEN_JE_TAG * 2; i++) {
+      const s = i % STUNDEN_JE_TAG;
+      const { toenung, schleier: licht } = tageslicht(um(s), i >= STUNDEN_JE_TAG);
+      const MINDESTENS = toenung === "nacht" ? NACHTS : TAGS;
+      const hell = leuchtdichteUnter(CREME, licht);
+      const dunkel = leuchtdichteUnter(NAVY, licht);
+      expect((hell + 0.05) / (dunkel + 0.05), `${s} Uhr`).toBeGreaterThanOrEqual(MINDESTENS);
+    }
+  });
+
+  it("ein Lichtschritt ist eine Viertelstunde", () => {
+    expect(lichtschritt(um(16, 14))).toBe(lichtschritt(um(16)));
+    expect(lichtschritt(um(16, 15))).toBe(lichtschritt(um(16)) + 1);
+    expect(tageslicht(um(16, 14), false)).toEqual(tageslicht(um(16), false));
+  });
+});

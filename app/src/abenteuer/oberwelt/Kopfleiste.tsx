@@ -10,10 +10,14 @@
  * bedienung.css. Jeder Knopf zeigt nur sein Zeichen; der Name bleibt sein zugänglicher Name
  * (aria-label) und steht als verborgener Text im Knopf. Die Münzen stehen oben, aber nur,
  * wenn sich ihre Zahl ändert, und im Laden (Muenzanzeige.tsx, Wunsch des Autors, 20.11.2026).
- * Abhängigkeiten: texte/texte.ts, oberwelt/Muenzanzeige.tsx.
+ * Oben links steht der Sonnenstand (Sonnenstand.tsx, Wunsch des Autors, 30.11.2026).
+ * Abhängigkeiten: texte/texte.ts, oberwelt/Muenzanzeige.tsx, oberwelt/Sonnenstand.tsx.
  */
+import { spielminuteJetzt } from "../regeln/spieluhr";
+import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
 import { Muenzanzeige } from "./Muenzanzeige";
+import { Sonnenstand } from "./Sonnenstand";
 
 /** Ein Knopf der Leiste: Zeichen (sichtbar) und Name (zugänglicher Name). */
 function Leistenknopf({
@@ -48,7 +52,8 @@ function Leistenknopf({
 }
 
 export function Kopfleiste(props: {
-  readonly muenzen: number;
+  /** Münzen und Spieluhr (für den Sonnenstand). */
+  readonly stand: Pick<Abenteuerstand, "muenzen" | "spieluhr">;
   /** Im Laden bleibt die Münzanzeige stehen (Wunsch des Autors, 20.11.2026). */
   readonly imLaden: boolean;
   readonly beiTagebuch: () => void;
@@ -88,7 +93,8 @@ export function Kopfleiste(props: {
           />
         )}
       </nav>
-      <Muenzanzeige muenzen={props.muenzen} immer={props.imLaden} />
+      <Muenzanzeige muenzen={props.stand.muenzen} immer={props.imLaden} />
+      <Sonnenstand spielminute={spielminuteJetzt(props.stand)} />
     </>
   );
 }

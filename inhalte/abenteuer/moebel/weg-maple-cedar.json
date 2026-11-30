@@ -1317,6 +1317,17 @@
       "begehbar_grund": "flacher Stamm quer über dem Zedernpfad, man steigt darüber (Kartengutachten Akt 1, Befund 5)",
       "untergrund": "gras"
     },
+    "wg15SturmholzQuer": {
+      "quelle": "modern-farm/Single_Files_16x16/Props_and_Buildings_16x16/Trunk_Big_Vertical_16x16.png",
+      "breite": 16,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "alt",
+      "stil": "natur",
+      "begehbar": true,
+      "begehbar_grund": "umgestürzter Stamm liegt flach quer über dem Zedernpfad, man steigt darüber (Beschreibung der Szene; Sichtprüfung 30.11.2026: statt drei aufrechter Stümpfe, ohne Grasfuß auf dem Erdweg)"
+    },
     "wg4TorOffen1": {
       "quelle": "modern-farm/Single_Files_16x16/Fences_16x16/Wooden_Fence_Type_4_Brown_Gate_1_16x16.png",
       "breite": 16,

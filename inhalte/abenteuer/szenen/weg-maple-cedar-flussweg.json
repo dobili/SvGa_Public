@@ -14,15 +14,7 @@
   },
   "bruecken": ["h"],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": [
-    "natur",
-    "rustikal",
-    "klassisch",
-    "laendlich",
-    "landhaus",
-    "einfach",
-    "modern"
-  ],
+  "stil": ["natur", "rustikal", "klassisch", "laendlich", "landhaus", "einfach", "modern"],
   "raster": [
     "########################################################################################################################",
     "#......................................................................................................................#",
@@ -280,13 +272,13 @@
       "moebel": "wg5StegEndeLinks",
       "feld": [56, 24],
       "bauteil_ok": true,
-      "versatz": [0, -7]
+      "zuschnitt": [0, 8, 0, 11]
     },
     {
       "moebel": "wg5StegEndeRechts",
       "feld": [57, 24],
       "bauteil_ok": true,
-      "versatz": [0, -7]
+      "zuschnitt": [0, 8, 0, 11]
     },
     {
       "moebel": "wg6BootLaengs",

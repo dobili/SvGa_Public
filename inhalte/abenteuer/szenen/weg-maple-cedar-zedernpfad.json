@@ -10,15 +10,7 @@
     "n": "nadelstreu"
   },
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": [
-    "natur",
-    "rustikal",
-    "klassisch",
-    "laendlich",
-    "landhaus",
-    "einfach",
-    "modern"
-  ],
+  "stil": ["natur", "rustikal", "klassisch", "laendlich", "landhaus", "einfach", "modern"],
   "raster": [
     "################################################################################################################################################################################################################################################",
     "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn#",
@@ -42,10 +34,10 @@
     "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeeeeeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn#",
     "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn#",
     "#nnn###########nnnnnnn#######nnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeennnnnnnnnnnnnnnnnnn#########nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn#################nnnnnnnnnnnnnnnnnnneennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn######nnn#",
-    "###############nnnnnnn#######nnnn####nnn###nn###nnn####nnn#ee#######nnnnnnnnnnnnn#########nnnnnnnnnnnnnnnnnn##################nnnnnnnnnnnnnnn##################################nnnnnnnnn##########ee####################nnnnnnnnnnnnnn##########",
+    "###############nnnnnnn#######nnnnnnnnnn####################ee#######nnnnnnnnnnnnn#########nnnnnnnnnnnnnnnnnn##################nnnnnnnnnnnnnnn##################################nnnnnnnnn##########ee####################nnnnnnnnnnnnnn##########",
     "###########################################################ee#####################################################################################################################################ee############################################",
     "####nnnnnnnnnnn#######nnnnnnn##############################ee####################nnnnnnnnn####################################################################nnnnnnnnnnnnnnnnn###################ee##################################nnnnnn####",
-    "#nnnnnnnnnnnnnn#######nnnnnnn####nnnn###nnn##nnn###nnnn###eeennnnnnn#############nnnnnnnnn##################nnnnnnnnnnnnnnnnnn###############nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn#########nnnnnnnnnneeennnnnnnnnnnnnnnnnnn##############nnnnnnnnn#",
+    "#nnnnnnnnnnnnnn#######nnnnnnn##########nnnnnnnnnnnnnnnnnnneeennnnnnn#############nnnnnnnnn##################nnnnnnnnnnnnnnnnnn###############nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn#########nnnnnnnnnneeennnnnnnnnnnnnnnnnnn##############nnnnnnnnn#",
     "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeeeeeeeeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnn#",
     "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeeeeeeeeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnn#",
     "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeennnnnnnnnnnnnnnnnnnnnnn#",
@@ -121,16 +113,14 @@
       "feld": [148, 9]
     },
     {
-      "moebel": "baumstumpf",
-      "feld": [85, 15]
+      "moebel": "wg15SturmholzQuer",
+      "feld": [86, 15],
+      "versatz": [-4, -8],
+      "massstab": 1.5
     },
     {
       "moebel": "baumstumpf",
-      "feld": [86, 16]
-    },
-    {
-      "moebel": "baumstumpf",
-      "feld": [87, 15]
+      "feld": [85, 13]
     },
     {
       "moebel": "wg5Aeste",
@@ -142,7 +132,7 @@
     },
     {
       "moebel": "wg4Baumstammbank",
-      "feld": [133, 6]
+      "feld": [132, 6]
     },
     {
       "moebel": "wg14StaffeleiHinten",
@@ -166,27 +156,15 @@
     },
     {
       "moebel": "wg4SteinB",
-      "feld": [137, 5]
+      "feld": [133, 5]
     },
     {
       "moebel": "wg4SteinB",
-      "feld": [129, 7]
+      "feld": [140, 6]
     },
     {
       "moebel": "wg4SteinB",
-      "feld": [139, 6]
-    },
-    {
-      "moebel": "wg4Stein",
-      "feld": [131, 8]
-    },
-    {
-      "moebel": "wg4SteinB",
-      "feld": [136, 8]
-    },
-    {
-      "moebel": "wg4SteinB",
-      "feld": [128, 6]
+      "feld": [128, 7]
     },
     {
       "moebel": "wg4Stein",
@@ -194,7 +172,19 @@
     },
     {
       "moebel": "wg4SteinB",
-      "feld": [140, 7]
+      "feld": [140, 8]
+    },
+    {
+      "moebel": "wg4SteinB",
+      "feld": [137, 5]
+    },
+    {
+      "moebel": "wg4Stein",
+      "feld": [136, 8]
+    },
+    {
+      "moebel": "wg4SteinB",
+      "feld": [130, 8]
     },
     {
       "moebel": "wg13Zapfeneimer",
@@ -2611,6 +2601,17 @@
         "wann": "tag",
         "von": "161,18",
         "bis": "168,18"
+      }
+    },
+    {
+      "name": "kindMitEimer",
+      "typ": "statist",
+      "feld": [167, 19],
+      "eigenschaften": {
+        "tun": "sammelt Zapfen in den Eimer",
+        "wann": "tag",
+        "von": "166,19",
+        "bis": "169,19"
       }
     },
     {

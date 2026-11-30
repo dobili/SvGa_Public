@@ -5337,31 +5337,31 @@
     4,
     4,
     4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
     0,
     0,
     0,
     0,
-    4,
-    4,
-    4,
     0,
     0,
     0,
-    4,
-    4,
     0,
     0,
     0,
-    4,
-    4,
-    4,
     0,
     0,
     0,
     0,
-    4,
-    4,
-    4,
+    0,
+    0,
+    0,
+    0,
+    0,
     0,
     4,
     4,
@@ -6057,31 +6057,31 @@
     0,
     0,
     0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
     4,
     4,
     4,
     4,
-    0,
-    0,
-    0,
     4,
     4,
     4,
-    0,
-    0,
     4,
     4,
     4,
-    0,
-    0,
-    0,
     4,
     4,
     4,
     4,
-    0,
-    0,
-    0,
+    4,
+    4,
+    4,
+    4,
+    4,
     4,
     4,
     4,
@@ -13510,31 +13510,31 @@
     0,
     0,
     0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
     2,
     2,
     2,
     2,
-    0,
-    0,
-    0,
     2,
     2,
     2,
-    0,
-    0,
     2,
     2,
     2,
-    0,
-    0,
-    0,
     2,
     2,
     2,
     2,
-    0,
-    0,
-    0,
+    2,
+    2,
+    2,
+    2,
+    2,
     2,
     0,
     0,
@@ -14230,31 +14230,31 @@
     2,
     2,
     2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
     0,
     0,
     0,
     0,
-    2,
-    2,
-    2,
     0,
     0,
     0,
-    2,
-    2,
     0,
     0,
     0,
-    2,
-    2,
-    2,
     0,
     0,
     0,
     0,
-    2,
-    2,
-    2,
+    0,
+    0,
+    0,
+    0,
+    0,
     0,
     0,
     0,
@@ -24805,6 +24805,39 @@
     },
     {
      "id": 13,
+     "name": "kindMitEimer",
+     "type": "statist",
+     "x": 2672,
+     "y": 304,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tun",
+       "type": "string",
+       "value": "sammelt Zapfen in den Eimer"
+      },
+      {
+       "name": "wann",
+       "type": "string",
+       "value": "tag"
+      },
+      {
+       "name": "von",
+       "type": "string",
+       "value": "166,19"
+      },
+      {
+       "name": "bis",
+       "type": "string",
+       "value": "169,19"
+      }
+     ]
+    },
+    {
+     "id": 14,
      "name": "reh",
      "type": "tier",
      "x": 1856,
@@ -24822,7 +24855,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "kraehen",
      "type": "tier",
      "x": 480,
@@ -24850,7 +24883,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 16,
      "name": "hase",
      "type": "tier",
      "x": 3264,
@@ -24878,7 +24911,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 17,
      "name": "eule",
      "type": "tier",
      "x": 2320,
@@ -24901,7 +24934,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 18,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 2416,
@@ -24924,7 +24957,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 19,
      "name": "wg4Farn",
      "type": "moebel",
      "x": 2000,
@@ -24947,7 +24980,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 20,
      "name": "wg4PilzeB",
      "type": "moebel",
      "x": 2000,
@@ -24970,7 +25003,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 21,
      "name": "wg4PilzeB",
      "type": "moebel",
      "x": 2048,
@@ -24993,7 +25026,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 22,
      "name": "wg4Farn",
      "type": "moebel",
      "x": 2784,
@@ -25016,7 +25049,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 23,
      "name": "wg4PilzeB",
      "type": "moebel",
      "x": 1744,
@@ -25039,7 +25072,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 24,
      "name": "wg4Pilze",
      "type": "moebel",
      "x": 1680,
@@ -25062,7 +25095,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 25,
      "name": "wg4Pilze",
      "type": "moebel",
      "x": 2192,
@@ -25085,7 +25118,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 26,
      "name": "wg4Farn",
      "type": "moebel",
      "x": 800,
@@ -25108,7 +25141,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 27,
      "name": "wg4PilzeB",
      "type": "moebel",
      "x": 2048,
@@ -25131,7 +25164,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 28,
      "name": "wg4Farn",
      "type": "moebel",
      "x": 3472,
@@ -25154,7 +25187,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 29,
      "name": "wg4Farn",
      "type": "moebel",
      "x": 3440,
@@ -25177,7 +25210,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 30,
      "name": "wg4Pilze",
      "type": "moebel",
      "x": 1488,
@@ -25200,7 +25233,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 31,
      "name": "wg4Farn",
      "type": "moebel",
      "x": 1904,
@@ -25223,7 +25256,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 32,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 512,
@@ -25246,7 +25279,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 33,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 2368,
@@ -25269,48 +25302,30 @@
      ]
     },
     {
-     "id": 33,
-     "name": "baumstumpf",
-     "type": "moebel",
-     "x": 1360,
-     "y": 240,
-     "width": 32,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 248
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
      "id": 34,
-     "name": "baumstumpf",
+     "name": "wg15SturmholzQuer",
      "type": "moebel",
-     "x": 1376,
-     "y": 256,
-     "width": 32,
-     "height": 16,
+     "x": 1372,
+     "y": 232,
+     "width": 24,
+     "height": 48,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 264
+       "value": 1
       },
       {
        "name": "kollision",
        "type": "bool",
-       "value": true
+       "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 1.5
       }
      ]
     },
@@ -25318,8 +25333,8 @@
      "id": 35,
      "name": "baumstumpf",
      "type": "moebel",
-     "x": 1392,
-     "y": 240,
+     "x": 1360,
+     "y": 208,
      "width": 32,
      "height": 16,
      "rotation": 0,
@@ -25328,7 +25343,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 248
+       "value": 216
       },
       {
        "name": "kollision",
@@ -25387,7 +25402,7 @@
      "id": 38,
      "name": "wg4Baumstammbank",
      "type": "moebel",
-     "x": 2128,
+     "x": 2112,
      "y": 96,
      "width": 48,
      "height": 16,
@@ -25525,7 +25540,7 @@
      "id": 44,
      "name": "wg4SteinB",
      "type": "moebel",
-     "x": 2192,
+     "x": 2128,
      "y": 80,
      "width": 16,
      "height": 16,
@@ -25548,7 +25563,30 @@
      "id": 45,
      "name": "wg4SteinB",
      "type": "moebel",
-     "x": 2064,
+     "x": 2240,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 104
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 46,
+     "name": "wg4SteinB",
+     "type": "moebel",
+     "x": 2048,
      "y": 112,
      "width": 16,
      "height": 16,
@@ -25568,99 +25606,7 @@
      ]
     },
     {
-     "id": 46,
-     "name": "wg4SteinB",
-     "type": "moebel",
-     "x": 2224,
-     "y": 96,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 104
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
      "id": 47,
-     "name": "wg4Stein",
-     "type": "moebel",
-     "x": 2096,
-     "y": 128,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 136
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 48,
-     "name": "wg4SteinB",
-     "type": "moebel",
-     "x": 2176,
-     "y": 128,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 136
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 49,
-     "name": "wg4SteinB",
-     "type": "moebel",
-     "x": 2048,
-     "y": 96,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 104
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 50,
      "name": "wg4Stein",
      "type": "moebel",
      "x": 2128,
@@ -25683,11 +25629,11 @@
      ]
     },
     {
-     "id": 51,
+     "id": 48,
      "name": "wg4SteinB",
      "type": "moebel",
      "x": 2240,
-     "y": 112,
+     "y": 128,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -25696,7 +25642,76 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 120
+       "value": 136
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 49,
+     "name": "wg4SteinB",
+     "type": "moebel",
+     "x": 2192,
+     "y": 80,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 88
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 50,
+     "name": "wg4Stein",
+     "type": "moebel",
+     "x": 2176,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 136
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 51,
+     "name": "wg4SteinB",
+     "type": "moebel",
+     "x": 2080,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 136
       },
       {
        "name": "kollision",

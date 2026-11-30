@@ -12591,9 +12591,9 @@
      "name": "wg5StegEndeLinks",
      "type": "moebel",
      "x": 896,
-     "y": 377,
+     "y": 384,
      "width": 16,
-     "height": 48,
+     "height": 29,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -12606,6 +12606,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "zuschnitt",
+       "type": "string",
+       "value": "0,8,0,11"
       }
      ]
     },
@@ -12614,9 +12619,9 @@
      "name": "wg5StegEndeRechts",
      "type": "moebel",
      "x": 912,
-     "y": 377,
+     "y": 384,
      "width": 16,
-     "height": 48,
+     "height": 29,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -12629,6 +12634,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "zuschnitt",
+       "type": "string",
+       "value": "0,8,0,11"
       }
      ]
     },

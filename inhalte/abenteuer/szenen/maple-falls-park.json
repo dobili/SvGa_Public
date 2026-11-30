@@ -37,7 +37,7 @@
     "ssssssssssssssssssssssssssssssshhhssssslllll",
     "#pppppppppppppppppppppppppppppp~~~ppppp.....",
     "#......pp.........pp..pppppppp.~~~~~........",
-    "#.................pp..pppppppp.~~~~~~~~~~~~~",
+    "#......pp.........pp..pppppppp.~~~~~~~~~~~~~",
     "#................ppppppppppppp.~~~~~~~~~~~~~",
     "#................ppppp...........~~~~~~~~~~~",
     "#................ppppp...........~~~~~~~~~~~",
@@ -85,7 +85,7 @@
       "moebel": "mf14StegMorsch",
       "feld": [5, 3],
       "id": "stegS5",
-      "versatz": [0, 6],
+      "versatz": [0, 2],
       "ebene": 104
     },
     {
@@ -142,7 +142,7 @@
     },
     {
       "moebel": "mf4Laterne",
-      "feld": [38, 12]
+      "feld": [38, 10]
     },
     {
       "moebel": "mf4Laterne",
@@ -150,7 +150,7 @@
     },
     {
       "moebel": "mf4Laterne",
-      "feld": [21, 16]
+      "feld": [17, 16]
     },
     {
       "moebel": "mf4Laterne",
@@ -169,7 +169,7 @@
     },
     {
       "moebel": "mf6BankSeiteLinks",
-      "feld": [22, 22],
+      "feld": [22, 23],
       "id": "bankPlatz",
       "spiegeln": true
     },
@@ -179,7 +179,7 @@
     },
     {
       "moebel": "mf21Wartehaeuschen",
-      "feld": [24, 17]
+      "feld": [22, 17]
     },
     {
       "moebel": "mf4Abfalleimer",
@@ -258,7 +258,7 @@
     },
     {
       "moebel": "mf9Trinkbrunnen",
-      "feld": [10, 18]
+      "feld": [12, 17]
     }
   ],
   "ausloeser": [
@@ -303,7 +303,7 @@
     },
     {
       "name": "bushaltestelle",
-      "feld": [23, 20]
+      "feld": [27, 20]
     },
     {
       "name": "parkbank",

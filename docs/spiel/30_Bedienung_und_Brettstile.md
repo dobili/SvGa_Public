@@ -22,9 +22,10 @@ Daumenzonen:
   Aktionsknopf („Sprechen“, „Ansehen“) auf der anderen Seite. In den Einstellungen des Spiels gibt
   es „Joystick rechts“ (Vorgabe, Einhand mit rechts) und „Joystick links“. Menü ☰, Tagebuch 📖,
   Übungspartie ♞ und Reisen 🎫 stehen als kleine Symbolknöpfe (44 px, nur Zeichen, Name als
-  zugänglicher Name) in einer Reihe unten links unter dem Aktionsknopf, das Menü außen (Wunsch des
-  Autors, 26.11.2026); mit dem Joystick links liegt die Reihe rechts. Im Dialog stehen Tagebuch und
-  Menü oben rechts.
+  zugänglicher Name) in einer Reihe oben links, das Menü außen, am Ende der Sonnenstand (ein
+  kleines Pixelbild einer Landschaft mit Sonne oder Mond, gleich hoch, im selben Rahmen; Wunsch des
+  Autors, 30.11.2026: „alles immer links oben“; vorher unten unter dem Aktionsknopf). Die Reihe
+  steht auch im Dialog dort (der Sonnenstand ist im Dialog aus); die Münzen stehen oben rechts.
 - **Joystick** (Joystick.tsx, joystick.ts): fest, nicht schwebend; ein durchscheinender Ring
   (Navy, goldener Rand, 112 px) mit einem Knopf (Creme, 52 px), der dem Daumen bis zum Ring folgt;
   die Fangfläche ist 20 px größer als der Ring. Totzone 15 % des Daumenradius (56 px), acht
@@ -49,9 +50,9 @@ Daumenzonen:
 ## 3. Querformat
 
 - **Oberwelt:** Die Welt füllt den Bildschirm. Der Joystick liegt links unten, halb
-  durchsichtig, über der Welt, darunter dieselbe Reihe Symbolknöpfe wie hochkant (Menü am linken
-  Rand, also auch quer unten links). Rechts unten liegt der Aktionsknopf. Hinweise stehen ganz
-  oben oder unten zwischen Joystick und Aktionsknopf.
+  durchsichtig, über der Welt. Die Reihe Symbolknöpfe mit dem Sonnenstand steht wie hochkant oben
+  links (neben der Notch eingerückt). Rechts unten liegt der Aktionsknopf. Hinweise und Meldungen
+  stehen oben rechts neben der Reihe oder unten zwischen Joystick und Aktionsknopf.
 - **Dialog:** Porträt links, Textfenster unten über zwei Drittel der Breite; Wahlen und „Weiter“
   rechts in einer Spalte, im Daumenbereich der rechten Hand.
 - **Partie:** Brett links in voller Höhe. Rechts eine Spalte: oben Porträt mit Name und Uhr des

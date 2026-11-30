@@ -6,7 +6,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { MINUTEN_JE_STUNDE, MINUTEN_JE_TAG } from "../regeln/spieluhr";
-import { abschnittZur, sonnenlage, SONNENAUFGANG, SONNENUNTERGANG } from "./sonnenstand";
+import { abschnittZur, mondphase, sonnenlage, SONNENAUFGANG, SONNENUNTERGANG } from "./sonnenstand";
 import { Sonnenstand } from "./Sonnenstand";
 
 const um = (stunde: number, minute = 0) => MINUTEN_JE_TAG + stunde * MINUTEN_JE_STUNDE + minute;
@@ -24,7 +24,22 @@ describe("Sonnenstand", () => {
     const blau = (f: number) => f & 0xff;
     const rot = (f: number) => (f >> 16) & 0xff;
     expect(blau(sonnenlage(um(12)).himmel)).toBeGreaterThan(rot(sonnenlage(um(12)).himmel));
-    expect(sonnenlage(um(2)).himmel).toBe(0x0b1424);
+    expect(sonnenlage(um(2)).himmel).toBe(0x060b1a);
+  });
+
+  it("Morgenrot und Abendglühen am Horizont, mittags hell, nachts dunkel", () => {
+    const rot = (f: number) => (f >> 16) & 0xff;
+    const blau = (f: number) => f & 0xff;
+    expect(rot(sonnenlage(um(6)).horizont)).toBeGreaterThan(blau(sonnenlage(um(6)).horizont));
+    expect(rot(sonnenlage(um(19)).horizont)).toBeGreaterThan(blau(sonnenlage(um(19)).horizont));
+    expect(sonnenlage(um(12)).hell).toBe(1);
+    expect(sonnenlage(um(2)).hell).toBe(0);
+  });
+
+  it("Mondphase: ein Umlauf in 29,5 Spieltagen, am ersten Tag zunehmend halb", () => {
+    expect(mondphase(0)).toBeCloseTo(0.25, 1);
+    expect(mondphase(MINUTEN_JE_TAG * 29.5)).toBeCloseTo(mondphase(0));
+    expect(mondphase(MINUTEN_JE_TAG * 7.35)).toBeCloseTo(0.5, 1);
   });
 
   it("Abschnitte passen zu den Tagesabläufen: ab 16 Uhr Feierabend, ab 18 Uhr Abend", () => {

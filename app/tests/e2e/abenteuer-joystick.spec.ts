@@ -92,19 +92,33 @@ for (const format of [
   test.describe(`Joystick und Knöpfe ${format.name}`, () => {
     test.use({ viewport: format.viewport, hasTouch: true, isMobile: true });
 
-    test("Tagebuch und Menü unten links, Joystick ganz im Bild", async ({ page }) => {
+    test("Tagebuch, Menü und Sonnenstand oben links, Joystick ganz im Bild", async ({ page }) => {
       await starteMitStand(page, WIESE);
       const joystick = await page.getByTestId("abenteuer-joystick").boundingBox();
       const tagebuch = await page.getByTestId("abenteuer-tagebuchknopf").boundingBox();
       const menue = await page.getByTestId("abenteuer-menueknopf").boundingBox();
       if (!joystick || !tagebuch || !menue) throw new Error("ohne Lage");
       const v = format.viewport;
-      for (const b of [tagebuch, menue]) {
-        expect(b.x + b.width).toBeLessThan(v.width / 2);
-        expect(b.y).toBeGreaterThan(v.height / 2);
-        expect(b.x).toBeGreaterThanOrEqual(16);
+      // Oben links in einer Reihe: ☰, 📖, Sonnenstand (Wunsch des Autors, 30.11.2026).
+      const sonne = await page.getByTestId("abenteuer-sonnenstand").boundingBox();
+      if (!sonne) throw new Error("Sonnenstand ohne Lage");
+      for (const b of [menue, tagebuch, sonne]) {
+        // Mit Übungspartie und Reisen reicht die Reihe hoch über die Mitte; im Bild bleibt sie.
+        expect(b.x + b.width).toBeLessThanOrEqual(v.width);
+        expect(b.y + b.height).toBeLessThan(v.height / 4);
+        expect(b.x).toBeGreaterThanOrEqual(8);
+        expect(b.height).toBeGreaterThanOrEqual(44);
+        const ueber =
+          b.x < joystick.x + joystick.width &&
+          joystick.x < b.x + b.width &&
+          b.y < joystick.y + joystick.height &&
+          joystick.y < b.y + b.height;
+        expect(ueber).toBe(false);
       }
+      expect(menue.x + menue.width).toBeLessThan(v.width / 2);
       expect(menue.x).toBeLessThan(tagebuch.x);
+      expect(tagebuch.x).toBeLessThan(sonne.x);
+      expect(Math.abs(sonne.y - menue.y)).toBeLessThanOrEqual(1);
       expect(joystick.x).toBeGreaterThanOrEqual(0);
       expect(joystick.x + joystick.width).toBeLessThanOrEqual(v.width);
       expect(joystick.y + joystick.height).toBeLessThanOrEqual(v.height);

@@ -1,9 +1,11 @@
 /**
  * Tagebuch und Menü stehen ordentlich nebeneinander (Befund des Autors, 25.11.2026: hoch oben
  * rechts saß ☰ ganz oben, 📖 tiefer und weiter links, über Möbeln, Wänden und bei Juno über einem
- * Gebäude). Gemessen in jeder Lage der beiden Knöpfe: in freier Welt unten links gegenüber dem Joystick (26.11.2026)
- * und im Dialog oben, hoch und quer. Beide gleich hoch (±1 px), gleich groß, nebeneinander mit
- * der Fuge der Reihe (höchstens zwei Raster), ganz im Bild; im Dialog die Münzen in derselben Zeile.
+ * Gebäude). Seit 30.11.2026 (Wunsch des Autors: „alles immer links oben“) stehen beide mit dem
+ * Sonnenstand oben links, in freier Welt und im Dialog, hoch und quer. Gemessen: beide gleich hoch
+ * (±1 px), gleich groß, nebeneinander mit der Fuge der Reihe (höchstens zwei Raster), ganz im
+ * Bild, oben links; in freier Welt der Sonnenstand gleich hoch rechts daneben; im Dialog die
+ * Münzen in derselben Zeile.
  * Ursache am iPhone: Was in der Welt steht, zählte den sicheren Rand oben doppelt (bedienung.css);
  * Chromium hat keinen sicheren Rand, hier prüft der Test die Reihe selbst.
  */
@@ -52,7 +54,10 @@ async function pruefeReihe(s: Page): Promise<void> {
       b.y >= 0 && b.x >= 0 && b.y + b.height <= v.height && b.x + b.width <= v.width,
       lage,
     ).toBe(true);
+    expect(b.x + b.width, lage).toBeLessThan(v.width / 2);
+    expect(b.y + b.height, lage).toBeLessThan(v.height / 4);
   }
+  expect(menue.x, lage).toBeLessThan(tagebuch.x);
 }
 
 for (const format of [
@@ -66,6 +71,17 @@ for (const format of [
       await page.addInitScript(() => window.localStorage.setItem("svga.safariHinweis", "aus"));
       await starteMitStand(page, WELT);
       await pruefeReihe(page);
+      // Der Sonnenstand schließt die Reihe ab (nach Tagebuch, Übungspartie und Reisen, soweit
+      // da): gleich hoch, mit derselben Fuge zum letzten Knopf.
+      const knoepfe = await page.locator(".abenteuer-leiste .abenteuer-tagebuchknopf").all();
+      const letzter = await knoepfe[knoepfe.length - 1]?.boundingBox();
+      const sonne = await page.getByTestId("abenteuer-sonnenstand").boundingBox();
+      if (!letzter || !sonne) throw new Error("ohne Lage");
+      expect(Math.abs(sonne.y - letzter.y)).toBeLessThanOrEqual(RUNDUNG);
+      expect(Math.abs(sonne.height - letzter.height)).toBeLessThanOrEqual(RUNDUNG);
+      const fuge = sonne.x - (letzter.x + letzter.width);
+      expect(fuge).toBeGreaterThanOrEqual(0);
+      expect(fuge).toBeLessThanOrEqual(FUGE_HOECHSTENS);
     });
 
     test("im Dialog: nebeneinander, gleich hoch", async ({ page }) => {

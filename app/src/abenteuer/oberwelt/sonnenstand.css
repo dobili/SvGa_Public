@@ -1,35 +1,46 @@
 /*
- * Sonnenstand oben links in der Welt (oberwelt/Sonnenstand.tsx, Wunsch des Autors, 30.11.2026).
- * Ein kleines Fenster im Pixelrahmen der Leistenknöpfe (Creme, Rand Gold tief, Farbsystem
- * docs/spiel/30, spielfarben.css), so hoch wie die Tippfläche, damit es sich gut antippen lässt.
- * Warum oben links: In der freien Welt liegen Menü und Tagebuch unten, die Münzen oben rechts,
- * Meldung und Ortsschild beginnen erst unter der obersten Reihe (bedienung.css). Im Dialog (auch
- * mit Szenenbild) ist es aus: Die Uhr steht dort, und der Dialog braucht die Fläche.
+ * Sonnenstand in der Reihe oben links (oberwelt/Sonnenstand.tsx, Wunsch des Autors, 30.11.2026:
+ * „alles immer links oben“ und „grafisch schöner, realistischer“). Ein kleines Pixelbild einer
+ * Landschaft im selben Rahmen wie die Knöpfe daneben (Creme, Rand Gold tief, Kante unten;
+ * Farbsystem docs/spiel/30, spielfarben.css), genau so hoch (44 px Tippfläche), breiter für den
+ * Himmel. Das Bild hat 32 × 19 Bildpunkte, je 2 × 2 Pixel: innen 64 × 38, dazu 3 px Rahmen je
+ * Seite; eine dunkle Linie um das Bild wirkt wie die Fassung eines Fensters.
+ * Lage in der Reihe und die Reihe selbst: bedienung.css. Im Dialog (auch mit Szenenbild) aus: Die
+ * Uhr steht dort, und der Dialog braucht die Fläche.
  */
+.bildschirm-abenteuer {
+  /* Innenrand des Rahmens: so breit wie ein Pixel des Spielrahmens. */
+  --sonnenstand-rand: var(--spiel-pixel);
+  /* 32 Bildpunkte breit bei 19 hoch, die Höhe ist die Tippfläche ohne Innenrand. */
+  --sonnenstand-breite: calc(
+    (var(--leistenknopf) - var(--sonnenstand-rand) * 2) * 32 / 19 + var(--sonnenstand-rand) * 2
+  );
+}
+
+/* Ohne eigene Lage: Die Blase richtet sich nach der Reihe (bedienung.css), nicht nach dem Bild,
+   damit sie auch mit vier Knöpfen davor nicht über den rechten Rand ragt. */
 .abenteuer-sonnenstand {
-  position: absolute;
-  z-index: 3;
-  /* Die Welt beginnt schon unter dem sicheren Rand (bedienung.css); Rahmen außen mitgerechnet. */
-  top: calc(var(--raster) + var(--spiel-pixel));
-  left: calc(var(--raster) + var(--spiel-pixel));
-  pointer-events: none;
+  position: static;
 }
 
 .abenteuer-sonnenstand-knopf {
+  --knopf-rand: var(--spiel-gold-tief);
+  --knopf-kante: var(--spiel-pergament-tief);
   display: block;
-  width: calc(var(--tippflaeche) + var(--raster) * 2);
-  height: var(--tippflaeche);
-  padding: calc(var(--raster) * 0.5);
+  width: var(--sonnenstand-breite);
+  height: var(--leistenknopf);
+  margin: var(--spiel-pixel);
+  padding: var(--sonnenstand-rand);
   border: 0;
   border-radius: 0;
   background: var(--spiel-creme);
   box-shadow:
-    0 calc(var(--spiel-pixel) * -1) 0 0 var(--spiel-gold-tief),
-    0 var(--spiel-pixel) 0 0 var(--spiel-gold-tief),
-    calc(var(--spiel-pixel) * -1) 0 0 0 var(--spiel-gold-tief),
-    var(--spiel-pixel) 0 0 0 var(--spiel-gold-tief);
+    0 calc(var(--spiel-pixel) * -1) 0 0 var(--knopf-rand),
+    0 var(--spiel-pixel) 0 0 var(--knopf-rand),
+    calc(var(--spiel-pixel) * -1) 0 0 0 var(--knopf-rand),
+    var(--spiel-pixel) 0 0 0 var(--knopf-rand),
+    inset 0 calc(var(--spiel-pixel) * -1) 0 0 var(--knopf-kante);
   cursor: pointer;
-  pointer-events: auto;
   image-rendering: pixelated;
 }
 
@@ -37,6 +48,14 @@
   display: block;
   width: 100%;
   height: 100%;
+  /* Fassung des Fensters: eine dunkle Linie, damit der helle Mittagshimmel nicht im Creme des
+     Rahmens verläuft (Kontrast am Handy in der Sonne). */
+  box-shadow: 0 0 0 1px var(--spiel-navy-tief);
+}
+
+.abenteuer-sonnenstand-knopf:active {
+  --knopf-kante: transparent;
+  transform: translateY(2px);
 }
 
 .abenteuer-sonnenstand-knopf:focus-visible {
@@ -44,14 +63,44 @@
   outline-offset: var(--spiel-pixel);
 }
 
-/* Die Blase nach dem Antippen: Navy auf Creme wie die Meldungen, unter dem Fenster. Nicht
-   daneben: Quer steht oben in der Mitte der Steuerhinweis (Fotos 30.11.2026). */
+/* Sterne funkeln langsam, jeder zweite (sonnenbild.ts `funkelt`), versetzt. */
+.abenteuer-sonnenstand-funkeln {
+  animation: abenteuer-sonnenstand-funkeln 3.2s ease-in-out infinite;
+}
+
+.abenteuer-sonnenstand-funkeln:nth-of-type(odd) {
+  animation-delay: -1.6s;
+}
+
+@keyframes abenteuer-sonnenstand-funkeln {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* Ohne Bewegung: Die Sterne stehen still. */
+@media (prefers-reduced-motion: reduce) {
+  .abenteuer-sonnenstand-funkeln {
+    animation: none;
+  }
+
+  .abenteuer-sonnenstand-knopf:active {
+    transform: none;
+  }
+}
+
+/* Die Blase nach dem Antippen: Navy auf Creme wie die Meldungen, unter der Reihe an ihrem Anfang. */
 .abenteuer-sonnenstand-blase {
   position: absolute;
-  top: calc(var(--tippflaeche) + var(--raster));
+  top: calc(100% + var(--raster));
   left: 0;
   width: max-content;
-  max-width: min(16rem, calc(100vw - var(--raster) * 4));
+  max-width: min(16rem, calc(100vw - var(--raster) * 12));
   margin: 0;
   padding: var(--raster) calc(var(--raster) * 1.5);
   background: var(--spiel-creme);
@@ -63,7 +112,7 @@
     var(--spiel-pixel) 0 0 0 var(--spiel-gold-tief);
   font-size: 0.9rem;
   line-height: 1.3;
-  /* Quer liegt der Joystick darunter: Die Blase fängt keine Finger ab. */
+  /* Darunter kann ein Fenster oder der Joystick liegen: Die Blase fängt keine Finger ab. */
   pointer-events: none;
 }
 

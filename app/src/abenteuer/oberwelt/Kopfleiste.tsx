@@ -1,16 +1,16 @@
 /**
- * Leiste über der Welt: Tagebuch, Reisebrett (Übungspartie) und Monatskarte (Reisen), dazu die
- * Münzen.
+ * Leiste über der Welt: Tagebuch, Reisebrett (Übungspartie), Monatskarte (Reisen) und der
+ * Sonnenstand, dazu die Münzen.
  *
  * Rolle im Gesamtbild: Teil von oberwelt/Oberwelt.tsx, ausgelagert, damit der Bildschirm lesbar
  * bleibt. In Erinnerungen (Ambroses Zeit) zeigt die Oberwelt sie nicht (F3). Welche Knöpfe
  * erscheinen, entscheidet die Oberwelt; hier nur Anzeige. Seit docs/spiel/30 (Bedienung mit dem
- * Daumen) liegen die Knöpfe nicht mehr oben; seit 20.11.2026 (Wunsch des Autors) sind sie kleine
- * Symbolknöpfe in einer Reihe unter dem Steuerkreuz, neben dem Menü ☰; die Lage regelt
- * bedienung.css. Jeder Knopf zeigt nur sein Zeichen; der Name bleibt sein zugänglicher Name
+ * Daumen) lagen die Knöpfe unten; seit 20.11.2026 (Wunsch des Autors) sind sie kleine
+ * Symbolknöpfe in einer Reihe neben dem Menü ☰, seit 30.11.2026 (Wunsch des Autors: „alles immer
+ * links oben“) oben links, mit dem Sonnenstand am Ende der Reihe; die Lage regelt bedienung.css.
+ * Jeder Knopf zeigt nur sein Zeichen; der Name bleibt sein zugänglicher Name
  * (aria-label) und steht als verborgener Text im Knopf. Die Münzen stehen oben, aber nur,
  * wenn sich ihre Zahl ändert, und im Laden (Muenzanzeige.tsx, Wunsch des Autors, 20.11.2026).
- * Oben links steht der Sonnenstand (Sonnenstand.tsx, Wunsch des Autors, 30.11.2026).
  * Abhängigkeiten: texte/texte.ts, oberwelt/Muenzanzeige.tsx, oberwelt/Sonnenstand.tsx.
  */
 import { spielminuteJetzt } from "../regeln/spieluhr";
@@ -92,9 +92,9 @@ export function Kopfleiste(props: {
             beiKlick={props.beiReisen}
           />
         )}
+        <Sonnenstand spielminute={spielminuteJetzt(props.stand)} />
       </nav>
       <Muenzanzeige muenzen={props.stand.muenzen} immer={props.imLaden} />
-      <Sonnenstand spielminute={spielminuteJetzt(props.stand)} />
     </>
   );
 }

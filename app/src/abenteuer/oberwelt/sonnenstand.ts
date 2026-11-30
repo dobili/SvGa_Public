@@ -7,7 +7,10 @@
  * Leute gerade tun (Abschnitte unten, nach den Tagesabläufen: ab 16 Uhr gehen die ersten, um
  * 18 Uhr sind alle Arbeitsplätze leer, tagesablaeufe.json).
  *
- * Rolle im Gesamtbild: reine Logik für Sonnenstand.tsx. Getestet in sonnenstand.test.tsx.
+ * Seit dem Abend des 30.11.2026 malt sonnenbild.ts daraus ein kleines Landschaftsbild mit
+ * Himmelsverlauf, Hügeln, Sonne mit Glanz und Mond mit Phase.
+ * Rolle im Gesamtbild: reine Logik für sonnenbild.ts und Sonnenstand.tsx. Getestet in
+ * sonnenstand.test.tsx und sonnenbild.test.ts.
  * Abhängigkeiten: regeln/spieluhr.ts, tageslicht.ts, texte/texte.ts.
  */
 import { MINUTEN_JE_STUNDE, MINUTEN_JE_TAG, STUNDEN_JE_TAG } from "../regeln/spieluhr";
@@ -42,30 +45,78 @@ const ABSCHNITTE: readonly { readonly von: number; readonly name: Tagesabschnitt
   { von: 21, name: "nacht" },
 ];
 
-/** Himmel je volle Stunde (0 bis 24, gleitend dazwischen). */
-const HIMMEL: Readonly<Record<number, number>> = {
-  0: 0x0b1424,
-  4: 0x0b1424,
-  5: 0x2b3a6a,
-  6: 0xd99aa0, // Morgenrot
-  8: 0x9cc8ec,
-  12: 0x7ab8ec, // Mittag, am blauesten
-  15: 0x8cc0e8,
-  17: 0xf0c890, // golden
-  19: 0xe8875a, // Abendrot
-  20: 0x6a4a80,
-  21: 0x1c2448,
-  22: 0x0b1424,
-  24: 0x0b1424,
+/**
+ * Himmel je volle Stunde, gleitend dazwischen: oben (Zenit) und am Horizont. Zwei Farben statt
+ * einer (Wunsch des Autors, 30.11.2026: „realistischer“): Morgenrot und Abendglühen liegen am
+ * Horizont, darüber wird der Himmel blau oder nachtblau.
+ */
+const HIMMEL_OBEN: Readonly<Record<number, number>> = {
+  0: 0x060b1a,
+  4: 0x060b1a,
+  5: 0x141f48,
+  6: 0x34508e, // Morgen, noch blass
+  8: 0x4d86d2,
+  12: 0x3a7fdc, // Mittag, am blauesten
+  15: 0x4684d4,
+  17: 0x5480c4,
+  19: 0x44508e,
+  20: 0x2a2a5c,
+  21: 0x141c42,
+  22: 0x060b1a,
+  24: 0x060b1a,
 };
+const HIMMEL_HORIZONT: Readonly<Record<number, number>> = {
+  0: 0x141f44,
+  4: 0x141f44,
+  5: 0x4c3f74, // blaue Stunde mit Violett
+  6: 0xf2a070, // Morgenrot
+  7: 0xf6c7a0,
+  9: 0xaed6f4,
+  12: 0xa4d2f6,
+  15: 0xb4d6f0,
+  17: 0xf6d6a2, // golden
+  19: 0xf48a4e, // Abendglühen
+  20: 0xc8585a,
+  21: 0x6a3e6c,
+  22: 0x141f44,
+  24: 0x141f44,
+};
+/**
+ * Helligkeit der Landschaft (0 Nacht, 1 voller Tag), als Grauwert in derselben Tabellenform wie
+ * die Farben, damit dieselbe Gleitrechnung gilt (Blaukanal / 255).
+ */
+const HELLIGKEIT: Readonly<Record<number, number>> = {
+  0: 0x000000,
+  4: 0x000000,
+  5: 0x262626,
+  6: 0x737373,
+  8: 0xffffff,
+  17: 0xffffff,
+  19: 0xb3b3b3,
+  20: 0x6b6b6b,
+  21: 0x2e2e2e,
+  22: 0x000000,
+  24: 0x000000,
+};
+const KANAL = 0xff;
+/** Ein Mondumlauf in Spieltagen, wie am echten Himmel. */
+const MONDUMLAUF_TAGE = 29.5;
+/** Der erste Spieltag zeigt einen zunehmenden Halbmond (gut zu erkennen, kein Neumond). */
+const MOND_BEGINN_TAGE = 7.4;
 
 /** Was das Fenster zeigt. */
 export interface Sonnenlage {
   readonly koerper: "sonne" | "mond";
   /** Weg auf dem Bogen: 0 am linken Horizont (Aufgang), 1 am rechten (Untergang). */
   readonly anteil: number;
-  /** Farbe des Himmels (0xRRGGBB). */
+  /** Farbe des Himmels oben (0xRRGGBB). */
   readonly himmel: number;
+  /** Farbe des Himmels am Horizont (Morgenrot, Abendglühen). */
+  readonly horizont: number;
+  /** Helligkeit der Landschaft: 0 Nacht, 1 voller Tag. */
+  readonly hell: number;
+  /** Mondphase: 0 Neumond, 0,25 zunehmender Halbmond, 0,5 Vollmond, 0,75 abnehmend. */
+  readonly mondphase: number;
   readonly abschnitt: Tagesabschnitt;
 }
 
@@ -79,6 +130,16 @@ export function abschnittZur(stunde: number): Tagesabschnitt {
   let gefunden: Tagesabschnitt = "nacht";
   for (const a of ABSCHNITTE) if (stunde >= a.von) gefunden = a.name;
   return gefunden;
+}
+
+/**
+ * Mondphase zur Spielminute: ein Umlauf dauert 29,5 Spieltage wie am echten Himmel.
+ * Beispiel: erster Spieltag → etwa 0,25 (zunehmender Halbmond); 15 Tage später Vollmond bis
+ * abnehmend.
+ */
+export function mondphase(spielminute: number): number {
+  const tage = spielminute / MINUTEN_JE_TAG + MOND_BEGINN_TAGE;
+  return (((tage % MONDUMLAUF_TAGE) + MONDUMLAUF_TAGE) % MONDUMLAUF_TAGE) / MONDUMLAUF_TAGE;
 }
 
 /**
@@ -98,7 +159,10 @@ export function sonnenlage(spielminute: number): Sonnenlage {
   return {
     koerper: tag ? "sonne" : "mond",
     anteil: seit / dauer,
-    himmel: stuetzfarbe(HIMMEL, minute) ?? HIMMEL[0] ?? 0,
+    himmel: stuetzfarbe(HIMMEL_OBEN, minute) ?? 0,
+    horizont: stuetzfarbe(HIMMEL_HORIZONT, minute) ?? 0,
+    hell: ((stuetzfarbe(HELLIGKEIT, minute) ?? 0) & KANAL) / KANAL,
+    mondphase: mondphase(spielminute),
     abschnitt: abschnittZur(Math.floor(stunde)),
   };
 }

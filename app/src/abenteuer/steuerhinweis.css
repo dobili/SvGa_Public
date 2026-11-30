@@ -32,17 +32,24 @@
   bottom: var(--ueber-kreuz);
 }
 
-/* Quer steht der Held meist in der Bildmitte: oben ganz an den Rand (über dem Ortsschild), unten
-   zwischen Kreuz und Aktionsknopf, über der Knopfreihe. */
+/* Quer steht der Held meist in der Bildmitte: oben ganz an den Rand (über dem Ortsschild), rechts
+   neben der Reihe oben links (bis --kopfreihe-ende, bedienung.css; 30.11.2026) und vor den
+   Münzen, in der Mitte der Fläche; unten zwischen Kreuz und Aktionsknopf. */
 @media (orientation: landscape) and (max-height: 600px) {
   .abenteuer-steuerhinweis {
     top: calc(env(safe-area-inset-top) + var(--raster));
-    max-width: min(28rem, var(--zwischen-den-daumen));
+    left: max(calc(var(--kopfreihe-ende) + var(--raster)), calc(50% - 14rem));
+    right: max(calc(env(safe-area-inset-right) + var(--raster) * 12), calc(50% - 14rem));
+    width: auto;
+    max-width: none;
+    transform: none;
   }
 
   .abenteuer-welt[data-held="oben"] .abenteuer-steuerhinweis {
     top: auto;
     bottom: calc(var(--daumen-unten) + var(--leistenknopf) + var(--raster));
+    left: calc(var(--daumen-rand) + var(--kreuz-hoehe) + var(--raster));
+    right: calc(var(--daumen-rand) + var(--kreuz-hoehe) + var(--raster));
   }
 }
 

@@ -4,14 +4,15 @@
  *
  * Hochformat: Joystick unten auf der gewählten Seite (data-steuerkreuz an .bildschirm-abenteuer,
  * Vorgabe rechts; seit 26.11.2026 statt des Steuerkreuzes), Aktionsknopf auf der anderen Seite.
- * Unter dem Aktionsknopf, ganz unten am Rand, eine Reihe kleiner Symbolknöpfe: Menü ☰ außen,
- * daneben Tagebuch 📖, Übungspartie ♞ und Reisen 🎫 (Wunsch des Autors, 26.11.2026: „Die Buttons
- * für Einstellungen und Tagebuch können jetzt nach unten links“; vorher lagen sie unter dem
- * Kreuz). Mit dem Joystick links wandert die Reihe nach rechts unter den Aktionsknopf. Im Dialog
- * stehen Tagebuch und Menü oben rechts, „Weiter“ liegt auf der Seite des Aktionsknopfs.
- * Querformat (niedrige Höhe): Joystick links unten, halb durchsichtig, darunter dieselbe Reihe
- * (das Querformat hat keine Seitenwahl, der Joystick steht immer links); rechts unten der
- * Aktionsknopf. Der Dialog legt Porträt, Text und Wahlen nebeneinander, die Wahlen rechts.
+ * Oben links eine Reihe gleich großer Pixelknöpfe: Menü ☰ außen, daneben Tagebuch 📖,
+ * Übungspartie ♞, Reisen 🎫 und der Sonnenstand (Wunsch des Autors, 30.11.2026: „dass alles
+ * immer links oben ist: die beiden Knöpfe und die Sonnenstandsanzeige“; vorher lag die Reihe
+ * unten unter dem Aktionsknopf, im Dialog oben rechts). Die Reihe steht in jedem Format und auch
+ * im Dialog an derselben Stelle; unten bleiben nur Joystick und Aktionsknopf, „Weiter“ liegt auf
+ * der Seite des Aktionsknopfs. Münzen oben rechts.
+ * Querformat (niedrige Höhe): Joystick links unten, halb durchsichtig (das Querformat hat keine
+ * Seitenwahl, der Joystick steht immer links); rechts unten der Aktionsknopf. Der Dialog steht
+ * als Spalte rechts (querformat.css).
  * Gehört zu anbindung/AbenteuerAnsicht.tsx, oberwelt/Joystick.tsx, oberwelt/Kopfleiste.tsx
  * und dialog/Dialog.tsx; Farben und Pixelrahmen in spielfarben.css.
  */
@@ -25,15 +26,17 @@
   --joystick-knopf: 52px;
   --kreuz-hoehe: calc(var(--joystick-ring) + var(--raster) * 5);
   --aktion-groesse: 72px;
-  /* Symbolknöpfe: 44 px, über der Mindestgröße von 40 px zum Tippen; die Reihe liegt ganz unten,
-     Joystick und Aktionsknopf darüber. */
+  /* Symbolknöpfe: 44 px, die Mindestgröße zum Tippen. */
   --leistenknopf: 44px;
-  /* Reihe mit Tagebuch und Menü (Befund des Autors am iPhone, 25.11.2026): über dem Strich der
-     Home-Leiste, mit gut 30 px Luft zum Aktionsknopf darüber; seitlich eingerückt, damit die
-     äußeren Knöpfe nicht in die Rundung der Bildschirmecke geraten. */
-  --leiste-unten: calc(env(safe-area-inset-bottom) + var(--raster));
-  --leiste-seite: calc(var(--daumen-rand) + var(--raster));
-  --kreuz-unten: calc(var(--daumen-unten) + var(--leistenknopf) + var(--raster) * 3);
+  /* Reihe oben links: links neben der Notch (quer) ein Raster Luft; der Menüknopf steht außerhalb
+     der Welt und rechnet den sicheren Rand oben selbst dazu, alles in der Welt beginnt schon
+     darunter. Unterkante der Reihe in der Welt: ein Raster, der Knopf und sein Pixelrahmen. */
+  --kopfreihe-links: calc(env(safe-area-inset-left) + var(--raster));
+  --kopfreihe-schritt: calc(var(--leistenknopf) + var(--spiel-pixel) * 2 + var(--raster));
+  --kopfreihe-unten: calc(var(--raster) + var(--leistenknopf) + var(--spiel-pixel) * 2);
+  /* Unten ist seit 30.11.2026 keine Knopfreihe mehr: Joystick und Aktionsknopf rücken tiefer, mit
+     Luft über dem Strich der Home-Leiste. */
+  --kreuz-unten: calc(var(--daumen-unten) + var(--raster) * 2);
   /* Freier Rand über dem Kreuz: Dort liegen Hinweise, wenn der Held oben steht (steuerhinweis.css). */
   --ueber-kreuz: calc(var(--kreuz-unten) + var(--kreuz-hoehe) + var(--raster));
 }
@@ -67,30 +70,47 @@
   );
 }
 
-/* Die Reihe unter dem Aktionsknopf, unten links (Wunsch des Autors, 26.11.2026); am äußeren Ende
-   steht der Menüknopf, das Tagebuch gleich daneben auf derselben Höhe. Mit dem Joystick links
-   liegt sie rechts (row-reverse: das erste Kind, das Tagebuch, liegt dem Menü am nächsten). */
+/* Die Reihe oben links (Wunsch des Autors, 30.11.2026): rechts neben dem Menüknopf, der außerhalb
+   der Welt steht, Tagebuch, Übungspartie, Reisen und zuletzt der Sonnenstand. Gleich in jedem
+   Format und im Dialog; die Fuge ist ein Raster plus die Pixelrahmen (wie zwischen ☰ und 📖). */
 .abenteuer-leiste {
   position: absolute;
   z-index: 3;
-  left: calc(var(--leiste-seite) + var(--leistenknopf) + var(--raster) * 1.5);
-  right: calc(var(--leiste-seite) + var(--kreuz-hoehe));
-  bottom: var(--leiste-unten);
+  top: var(--raster);
+  left: calc(var(--kopfreihe-links) + var(--kopfreihe-schritt));
   display: flex;
   flex-direction: row;
-  justify-content: flex-start;
+  align-items: flex-start;
   gap: var(--raster);
   pointer-events: none;
 }
 
-[data-steuerkreuz="links"] .abenteuer-leiste {
-  left: calc(var(--leiste-seite) + var(--kreuz-hoehe));
-  right: calc(var(--leiste-seite) + var(--leistenknopf) + var(--raster) * 1.5);
-  flex-direction: row-reverse;
+/* Im Dialog über Meldungen (z-index 3) wie der Menüknopf: Das Tagebuch bleibt erreichbar. */
+.abenteuer-welt:has(.abenteuer-dialog) .abenteuer-leiste {
+  z-index: 4;
 }
 
 .abenteuer-leiste > * {
   pointer-events: auto;
+}
+
+/* Wie weit die Reihe reicht, für Meldung und Hinweise quer, die rechts daneben stehen: so viele
+   Knöpfe, wie gerade da sind (♞ und 🎫 erst mit ihren Gegenständen), und der Sonnenstand. */
+.abenteuer-welt {
+  --kopfreihe-knoepfe: 2;
+  --kopfreihe-ende: calc(
+    var(--kopfreihe-links) + var(--kopfreihe-schritt) * var(--kopfreihe-knoepfe) +
+      var(--sonnenstand-breite) + var(--spiel-pixel) * 2
+  );
+}
+
+.abenteuer-welt:has(.abenteuer-reisebrettknopf),
+.abenteuer-welt:has(.abenteuer-reisenknopf) {
+  --kopfreihe-knoepfe: 3;
+}
+
+.abenteuer-welt:has(.abenteuer-reisebrettknopf):has(.abenteuer-reisenknopf) {
+  --kopfreihe-knoepfe: 4;
 }
 
 /* Nur das Zeichen; der Name bleibt der zugängliche Name (aria-label, Kopfleiste.tsx). */
@@ -112,23 +132,44 @@
   display: none;
 }
 
-/* In der Welt (ohne offenen Dialog) liegt der Menüknopf am äußeren Ende der Reihe, unten links. */
-.bildschirm-abenteuer:has(> .abenteuer-welt):not(:has(.abenteuer-dialog)) > .abenteuer-menueknopf {
-  top: auto;
-  left: var(--leiste-seite);
+/* In der Welt (auch im Dialog) steht der Menüknopf am Anfang der Reihe oben links. */
+.bildschirm-abenteuer:has(> .abenteuer-welt) > .abenteuer-menueknopf {
+  top: calc(env(safe-area-inset-top) + var(--raster));
+  left: var(--kopfreihe-links);
   right: auto;
-  bottom: var(--leiste-unten);
+  bottom: auto;
 }
 
-[data-steuerkreuz="links"]:has(> .abenteuer-welt):not(:has(.abenteuer-dialog))
-  > .abenteuer-menueknopf {
+/* Der Ladestand („Geräusche werden geladen …“) stand oben in der Mitte und lag damit auf der Reihe:
+   In der Welt steht er rechts oben, so breit, dass er die Reihe mit Sonnenstand frei lässt
+   (Zeilenumbruch statt Überdeckung). */
+.bildschirm-abenteuer:has(> .abenteuer-welt) .abenteuer-ladestand {
+  top: calc(env(safe-area-inset-top) + var(--raster) * 2);
   left: auto;
-  right: var(--leiste-seite);
+  right: calc(env(safe-area-inset-right) + var(--raster));
+  max-width: calc(100% - var(--raster) * 28 - env(safe-area-inset-left));
+  transform: none;
+  text-align: right;
 }
 
-/* Liegt der Menüknopf unten, rücken die Münzen ganz nach rechts oben. */
-.bildschirm-abenteuer:has(> .abenteuer-welt):not(:has(.abenteuer-dialog)) .abenteuer-muenzen {
-  right: var(--raster);
+/* Die Münzen stehen allein oben rechts. */
+.bildschirm-abenteuer .abenteuer-muenzen {
+  right: calc(env(safe-area-inset-right) + var(--raster));
+}
+
+/* Schmal hoch mit allen vier Knöpfen reicht die Reihe bis unter die Münzen: Dann stehen sie
+   unter der Reihe am rechten Rand, und eine Meldung rückt, solange sie zu sehen sind, darunter. */
+@media (max-width: 479px) {
+  .abenteuer-welt:has(.abenteuer-reisebrettknopf):has(.abenteuer-reisenknopf) .abenteuer-muenzen {
+    top: calc(var(--kopfreihe-unten) + var(--raster));
+  }
+
+  .abenteuer-welt:not([data-held="oben"]):has(.abenteuer-reisebrettknopf):has(
+      .abenteuer-reisenknopf
+    ):has(.abenteuer-muenzen[data-sichtbar="ja"])
+    .abenteuer-ergebnis.abenteuer-meldung {
+    top: calc(var(--kopfreihe-unten) + var(--leistenknopf) + var(--raster) * 2);
+  }
 }
 
 /* Dialog: Wahlen groß, „Weiter“ ganz unten auf der Seite des Aktionsknopfs; der Text ist auch
@@ -175,19 +216,6 @@
     bottom: var(--daumen-unten);
   }
 
-  /* Die Reihe unter dem Joystick links: Menü am Rand, daneben Tagebuch, Übungspartie, Reisen. */
-  .bildschirm-abenteuer .abenteuer-leiste {
-    left: calc(var(--daumen-links) + var(--raster) + var(--leistenknopf) + var(--raster) * 1.5);
-    right: auto;
-    flex-direction: row;
-  }
-
-  .bildschirm-abenteuer:has(> .abenteuer-welt):not(:has(.abenteuer-dialog))
-    > .abenteuer-menueknopf {
-    left: calc(var(--daumen-links) + var(--raster));
-    right: auto;
-  }
-
   /* Meldungen und Ergebniskarten quer nicht über die ganze Breite, sondern in der Mitte. */
   .bildschirm-abenteuer .abenteuer-ergebnis {
     left: 50%;
@@ -199,37 +227,10 @@
   /* Der Dialog steht quer als Seitenspalte (querformat.css). */
 }
 
-/* Im Dialog wandert die Reihe nach oben rechts neben das Menü: unten spricht der Dialog. Kein
-   Schild mehr oben links (Wunsch des Autors, 20.11.2026). */
-.bildschirm-abenteuer .abenteuer-welt:has(.abenteuer-dialog) .abenteuer-leiste {
-  /* Über Meldungen (z-index 3) wie der Menüknopf: Das Tagebuch bleibt auch im Dialog erreichbar. */
-  z-index: 4;
-  /* Nur ein Raster: Die Welt beginnt schon unter dem sicheren Rand (.bildschirm-abenteuer hat ihn
-     als Innenabstand); der Menüknopf liegt außerhalb der Welt bei sicherer Rand + Raster. Mit dem
-     Rand hier zählte er doppelt, und 📖 saß am iPhone eine Notch-Höhe tiefer als ☰ (Befund des
-     Autors, 25.11.2026: versetzt statt nebeneinander). */
-  top: var(--raster);
-  bottom: auto;
-  left: auto;
-  right: calc(var(--raster) * 2 + var(--leistenknopf) + var(--spiel-pixel) * 2);
-  flex-direction: row-reverse;
-}
-
-/* Die Münzen stehen im Dialog links neben Tagebuch und Menü. */
-.bildschirm-abenteuer:has(.abenteuer-dialog) .abenteuer-muenzen {
-  right: calc(var(--raster) * 3 + var(--leistenknopf) * 2 + var(--spiel-pixel) * 4);
-}
-
-/* ---------- Menüknopf oben und Münzen nebeneinander, ohne Überlappung ----------
-   Oben (im Dialog, in der Partie) ist der Menüknopf ein Quadrat von --leistenknopf; die Münzen
-   stehen links daneben mit einer Fuge (Fotos 14.11.2026: „0 Münzen“ lag quer unter dem ☰). */
+/* Außerhalb der Welt (Partie, Hauptmenü) steht der Menüknopf oben rechts als Quadrat. */
 .bildschirm-abenteuer > .abenteuer-menueknopf {
   width: var(--leistenknopf);
   padding: 0;
-}
-
-.bildschirm-abenteuer .abenteuer-muenzen {
-  right: calc(var(--raster) * 2 + var(--leistenknopf) + var(--spiel-pixel) * 2);
 }
 
 /* Alles in der Welt (Münzen, Tagebuchreihe, Meldungen, Ortsschild) rechnet oben ohne den sicheren
@@ -239,7 +240,7 @@
 /* ---------- Meldungen als schmale Leiste oben (Fotos 14.11.2026) ----------
    „Neu im Tagebuch …“ war quer eine halbe Bildschirmhöhe groß und lag zugleich mit dem Dialog
    da. Jetzt: eine Zeile mit kleinem „Weiter“ rechts daneben; Antippen des Textes schließt auch
-   (Oberwelt.tsx). Hoch liegt die Leiste unter der Zeile mit Münzen, Menü und Tagebuch. */
+   (Oberwelt.tsx). Hoch liegt die Leiste unter der Reihe oben (Menü, Tagebuch, Sonnenstand, Münzen). */
 .bildschirm-abenteuer .abenteuer-ergebnis.abenteuer-meldung {
   top: calc(var(--raster) * 2.5 + var(--leistenknopf));
   left: var(--raster);
@@ -277,14 +278,15 @@
   margin: 0;
 }
 
-/* Quer und breit genug: oben in der Mitte, zwischen Tagebuch links und Münzen und Menü rechts. */
+/* Quer und breit genug: oben in der Mitte zwischen der Reihe links (bis --kopfreihe-ende) und den
+   Münzen rechts, höchstens 34rem breit. */
 @media (orientation: landscape) and (max-height: 600px) and (min-width: 760px) {
   .bildschirm-abenteuer .abenteuer-ergebnis.abenteuer-meldung {
     top: var(--raster);
-    left: 50%;
-    right: auto;
-    width: min(34rem, calc(100vw - 2 * 15rem));
-    transform: translateX(-50%);
+    left: max(calc(var(--kopfreihe-ende) + var(--raster)), calc(50% - 17rem));
+    right: max(calc(env(safe-area-inset-right) + var(--raster) * 12), calc(50% - 17rem));
+    width: auto;
+    transform: none;
   }
 }
 
@@ -311,14 +313,15 @@
 /* Ein Fund mit Bild (funde.json `bild`) ist ohne Dialog ein Fenster fast so groß wie der
    Bildschirm: das Bild ganz (contain), darunter Text und „Weiter“, immer sichtbar, ohne Rollen,
    hoch und quer (Wunsch des Autors, 25.11.2026: Das Fenster war ein Drittel hoch, das Bild unten
-   abgeschnitten, „Weiter“ nicht zu sehen). Unten endet es über Tagebuch- und Menüknopf. Während
-   eines Dialogs bleibt er die Leiste.
+   abgeschnitten, „Weiter“ nicht zu sehen). Oben beginnt es unter der Reihe mit Menü und Tagebuch
+   (seit 30.11.2026 oben links). Während eines Dialogs bleibt er die Leiste.
    Die Auswahl ist so lang, damit sie die Lagen der Leiste oben (Held oben, quer) übertrifft. */
 .bildschirm-abenteuer
   .abenteuer-welt:not(:has(.abenteuer-dialog))
   .abenteuer-ergebnis.abenteuer-meldung:has(> .abenteuer-fundbild) {
-  inset: var(--raster) calc(env(safe-area-inset-right) + var(--raster))
-    calc(var(--leiste-unten) + var(--leistenknopf) + var(--raster))
+  inset: calc(var(--kopfreihe-unten) + var(--raster))
+    calc(env(safe-area-inset-right) + var(--raster))
+    calc(env(safe-area-inset-bottom) + var(--raster))
     calc(env(safe-area-inset-left) + var(--raster));
   z-index: 6;
   flex-direction: column;
@@ -360,11 +363,13 @@
   color: var(--spiel-navy);
 }
 
-/* Fenster mit Pflichtknopf enden über der Reihe von Tagebuch und Menü unten: Der Menüknopf lag
-   sonst auf der unteren Ecke des Fensters. */
-.bildschirm-abenteuer .abenteuer-ergebnis:not(.abenteuer-meldung) {
+/* Fenster mit Pflichtknopf beginnen in der Welt unter der Reihe von Menü und Tagebuch oben links:
+   Sonst lag ein Knopf auf der oberen Ecke des Fensters (vorher unten, 25.11.2026). */
+.bildschirm-abenteuer .abenteuer-welt .abenteuer-ergebnis:not(.abenteuer-meldung) {
+  top: calc(var(--kopfreihe-unten) + var(--raster));
   max-height: calc(
-    100dvh - var(--raster) * 4 - var(--leiste-unten) - var(--leistenknopf) - var(--raster)
+    100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--kopfreihe-unten) -
+      var(--raster) * 3
   );
 }
 
@@ -382,21 +387,8 @@
   visibility: hidden;
 }
 
-/* Quer im Gespräch mit Textspalte (querformat.css): Die Reihe steht links neben dem Menü, das
-   links neben der Spalte steht. */
-@media (orientation: landscape) and (max-height: 600px) {
-  .bildschirm-abenteuer
-    .abenteuer-welt:has(.abenteuer-dialog:not(.abenteuer-sprechblase))
-    .abenteuer-leiste {
-    right: calc(
-      env(safe-area-inset-right) + var(--textspalte) + var(--raster) * 3 + var(--leistenknopf) +
-        var(--spiel-pixel) * 2
-    );
-  }
-}
-
 /* ---------- Ortsschild beim Kartenwechsel (Spieltest „einstieg“, 15.11.2026, R1) ----------
-   Der Name der Karte erscheint kurz oben in der Mitte unter Münzen und Menü und blendet nach gut
+   Der Name der Karte erscheint kurz oben in der Mitte unter der Reihe oben links und blendet nach gut
    zwei Sekunden aus (Orientierung.tsx). Er nimmt keine Tipps an. */
 .abenteuer-ortsschild {
   position: absolute;

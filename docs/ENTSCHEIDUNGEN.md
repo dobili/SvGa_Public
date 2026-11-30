@@ -8180,3 +8180,12 @@ Widerspruch, beantwortet oder überholt):
   wandert, ohne Ziffern; Antippen zeigt kurz die Tageszeit in Worten mit Hinweis (z. B. „Später
   Nachmittag: Viele machen jetzt Feierabend.“); im Dialog ausgeblendet. Ersetzt die Festlegung vom
   22.11. „Tageszeit nicht dauernd auf dem Bildschirm“ (anbindung/Tageszeit.tsx).
+
+## Knopfreihe oben links, Sonnenstand als kleines Landschaftsbild (30.11.2026, Wunsch des Autors)
+
+- Menü, Tagebuch (und Gegner-/Kartenknopf, wo vorhanden) und Sonnenstand stehen in der Welt in einer
+  Reihe oben links, hoch und quer, je 44 px mit gleichem Rahmen; Münzen allein oben rechts.
+  Joystick und Aktionsknopf rücken tiefer, weil unten keine Knopfreihe mehr ist.
+- Sonnenstand als SVG im Pixelstil (ohne Zusatzpaket, gleitet mit der Spielminute): Himmel in
+  Stufen je Tageszeit, Sonne mit Hof und Strahlen (tief größer und rot), Mond mit Phase, Sterne,
+  Wolken, Hügel, Tannen und ein Häuschen mit Licht am Abend.

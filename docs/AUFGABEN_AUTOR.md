@@ -189,6 +189,14 @@ Fehler melden.
 
 ### Spiel: überall, nebenbei beim Durchspielen
 
+- [ ] N2864. **Knöpfe oben links, schönerer Sonnenstand (30.11.2026, dein Wunsch):** Menü ☰,
+      Tagebuch 📖 und der Sonnenstand stehen jetzt in einer Reihe oben links, hoch und quer;
+      die Münzen allein oben rechts. Joystick und Aktionsknopf sitzen dadurch etwas tiefer (falls
+      dich das stört: eine Zeile, dann wieder wie vorher). Der Sonnenstand ist ein kleines
+      Landschaftsbild: Himmel je Tageszeit (Morgenrot, Blau, Abendglühen, Nacht mit Sternen),
+      Sonne mit Strahlen, tief stehend größer und rot, nachts der Mond mit Phase, Hügel, Tannen
+      und ein Häuschen, dessen Fenster abends leuchtet. Schon umgesetzt, Widerspruch genügt.
+      **Antwort:** „N2864 ok“ oder was stört.
 - [ ] N2863. **Cedar Creek, deine drei Befunde (30.11.2026):**
       · Sternennacht: „Laut antworten kannst du ihm nicht, nicht vor den anderen. In Gedanken
       schon.“ Neue Gedankenwahl „Ich kenne deinen Namen. Das ist schon einer.“, Ambrose: „Ein

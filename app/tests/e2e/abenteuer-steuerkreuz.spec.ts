@@ -59,9 +59,7 @@ for (const format of [
 ]) {
   test.describe(`Symbolknöpfe ${format.name}`, () => {
     test.use({ viewport: format.viewport });
-    test("Tagebuch und Menü klein unten links, gegenüber dem Joystick (26.11.2026)", async ({
-      page,
-    }) => {
+    test("Tagebuch und Menü klein oben links, weg vom Joystick (30.11.2026)", async ({ page }) => {
       await page.addInitScript(() => window.localStorage.setItem("svga.safariHinweis", "aus"));
       await starteMitStand(page, STAND);
       const kreuz = await page.locator(".abenteuer-steuerkreuz").boundingBox();
@@ -70,12 +68,12 @@ for (const format of [
       for (const knopf of [tagebuch, menue]) {
         const box = await knopf.boundingBox();
         if (!box || !kreuz) throw new Error("Knopf ohne Lage");
-        // Tippgröße mindestens 40 px, unten links (Wunsch des Autors, 26.11.2026); hoch liegt der
-        // Joystick rechts, quer links über der Reihe.
-        expect(box.width).toBeGreaterThanOrEqual(40);
-        expect(box.height).toBeGreaterThanOrEqual(40);
+        // Tippgröße mindestens 44 px, oben links (Wunsch des Autors, 30.11.2026: „alles immer
+        // links oben“); der Joystick liegt unten.
+        expect(box.width).toBeGreaterThanOrEqual(44);
+        expect(box.height).toBeGreaterThanOrEqual(44);
         expect(box.x + box.width / 2).toBeLessThan(format.viewport.width / 2);
-        expect(box.y).toBeGreaterThan(format.viewport.height / 2);
+        expect(box.y + box.height).toBeLessThan(format.viewport.height / 4);
         const ueberlappt =
           box.x < kreuz.x + kreuz.width &&
           kreuz.x < box.x + box.width &&

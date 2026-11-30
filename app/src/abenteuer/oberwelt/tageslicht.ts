@@ -77,7 +77,7 @@ export function lichtschritt(spielminute: number): number {
 }
 
 /** Zwei Farben kanalweise gemischt. Beispiel: Weiß und Schwarz zur Hälfte → 0x808080. */
-function mische(a: number, b: number, anteil: number): number {
+export function mische(a: number, b: number, anteil: number): number {
   let ergebnis = 0;
   for (const bits of [BITS_ROT, BITS_GRUEN, 0]) {
     const ka = (a >> bits) & KANAL;

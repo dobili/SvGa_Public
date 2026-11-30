@@ -223,8 +223,10 @@ Das am Schluss hat keinen Namen. Darf ich ihm einen geben? #sprecher:mae #stimmu
 * [Die Nadel ansehen]
 - Ambrose sagt nichts. Aber er ist da. #sprecher:erzaehler #pause:2
 // Lektorat 19.11.2026: Bronze ist 1; bei Silber und Gold fehlte Junos Hinweis auf den Steg.
-Der Bus fährt um sieben. Geh nur zum Steg. #sprecher:juno #stimmung:laechelt
-Du guckst schon den ganzen Tag so. #sprecher:juno #stimmung:laechelt
+// Befund des Autors 30.11.2026: Warum zum Steg, und warum erst am Abend? Der Bus fährt erst um
+// sieben; bis dahin wartet ihr am Steg, wo es still ist.
+Der Bus fährt erst um sieben. Bis dahin warten wir am Steg, da ist es still. #sprecher:juno #stimmung:laechelt
+Du guckst schon den ganzen Tag so, als müsstest du mit jemandem reden. #sprecher:juno #stimmung:laechelt
 -> END
 
 === okafor_nach_niederlage ===

@@ -86,6 +86,8 @@ GEPRUEFT: dict[str, str] = {
     "(Zeile geteilt, Story-Bibel 5.1).",
     "silicon-bay-akademie:lin_erstes_treffen:Es riecht nach nichts": "Stimmung im Raum, in dem man schon "
     "steht (Zeile geteilt, Story-Bibel 5.1).",
+    "cedar-creek-aussen:sterne_ende:Du gehst mit Juno hinterher": "Bewegung im Gespräch (#gehe bis "
+    "vor die Bibliothek, Befund des Autors 30.11.2026: kein Teleport), danach reise in den Lesesaal.",
     "maple-falls-park:bibliothekar_brief:Ihr geht ein Stück am Teich entlang": "Bewegung im Gespräch, "
     "im Park (Lektorat 19.11.2026: vorher „Auf dem Heimweg“, aber {held} blieb im Park).",
 }

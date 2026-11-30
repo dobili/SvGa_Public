@@ -871,7 +871,11 @@
         {
           "name": "steg",
           "art": "gegenstand",
-          "dialog": "cedar-creek-aussen.steg"
+          "dialog": "cedar-creek-aussen.steg",
+          "vorbei": {
+            "radius": 4,
+            "wenn": "nadelCedarCreek > 0 und nicht endeAkt1Gesehen"
+          }
         },
         {
           "name": "trockner",

@@ -189,6 +189,18 @@ Fehler melden.
 
 ### Spiel: überall, nebenbei beim Durchspielen
 
+- [ ] N2863. **Cedar Creek, deine drei Befunde (30.11.2026):**
+      · Sternennacht: „Laut antworten kannst du ihm nicht, nicht vor den anderen. In Gedanken
+      schon.“ Neue Gedankenwahl „Ich kenne deinen Namen. Das ist schon einer.“, Ambrose: „Ein
+      Kind auf einer Decke kennt ihn. Vielleicht genügt das.“
+      · Nach den Sternen kein Sprung mehr: Decke einrollen, Mrs. Okafor schließt die Bibliothek
+      auf, du gehst mit Juno sichtbar hinüber, dann erst der Lesesaal.
+      · Nach der Clubnadel sagt Juno: „Der Bus fährt erst um sieben. Bis dahin warten wir am
+      Steg.“ Aufgabe: „Bis der Bus am Abend fährt: mit Juno am Steg warten.“ Am Steg beginnt die
+      Szene von selbst, sobald du in die Nähe kommst (kein Suchen, kein Antippen); Ambrose wartet
+      am Geländer, du kannst sofort hin oder erst noch etwas anderes tun. Die Szene stellt die Uhr
+      auf Abend („Ihr bleibt am Bach, bis der Nachmittag vergeht …“).
+      **Antwort:** „N2863 ok“ oder was noch nicht stimmt.
 - [ ] N2862. **Licht über den Tag und Sonnenstand (30.11.2026, dein Wunsch):** Draußen wird es ab
       etwa 15 Uhr langsam wärmer und dunkler, ab 17 Uhr deutlich (dann haben die meisten
       Figuren Feierabend), 18 bis 20 Uhr Abendlicht, danach Nacht wie bisher; drinnen nur leicht.

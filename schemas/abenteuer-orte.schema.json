@@ -216,6 +216,25 @@
         "nachher": {
           "description": "uebergang mit dialog: Der Dialog läuft nach dem Wechsel auf der Zielkarte (Ankunft zu Fuß, die beschreibt, was dort zu sehen ist; die Kamera kann dorthin schwenken). Gilt `wenn` nicht, läuft er wie sonst vor dem Wechsel, und der Held bleibt.",
           "type": "boolean"
+        },
+        "vorbei": {
+          "description": "gegenstand oder dialog: Der Dialog beginnt im Vorbeigehen, ohne Aktionsknopf, sobald der Held im Radius um den Auslöser steht und `wenn` gilt (Befund des Autors 30.11.2026: der Abend am Steg von Cedar Creek). Einmal je Annäherung: Erst wer den Radius verlässt, löst wieder aus (app/src/abenteuer/regeln/vorbeilauf.ts). `wenn` muss nach dem Gespräch falsch werden oder der Dialog kurz sein.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["radius", "wenn"],
+          "properties": {
+            "radius": {
+              "description": "Luftlinie in Feldern um das Feld des Auslösers",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "wenn": {
+              "description": "Bedingung wie bei `wenn` (regeln/bedingung.ts)",
+              "type": "string",
+              "minLength": 1
+            }
+          }
         }
       }
     },

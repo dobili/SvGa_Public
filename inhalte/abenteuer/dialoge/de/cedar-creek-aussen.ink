@@ -45,6 +45,9 @@ VAR ausgangCedarCreekRosaDuell = ""
 VAR victorCedarCreekGesehen = false
 VAR nadelCedarCreek = 0
 VAR endeAkt1Gesehen = false
+// Das Gespräch begann von selbst: eine Figur sprach an (regeln/ansprechen.ts) oder ein Auslöser im
+// Vorbeigehen (regeln/ortsvorbei.ts, der Steg am Abend, 30.11.2026).
+VAR angesprochen = false
 VAR aufbruchRivertonGesehen = false
 VAR gefundenSchluessel = false
 VAR okaforGetroffen = false
@@ -130,6 +133,7 @@ Zwischen den Büchern liegen eine alte Schachuhr, ein abgegriffenes Schachbuch u
 {
 - not ankunftCedarCreekGesehen: -> ankunft
 - nadelCedarCreek > 0 and not endeAkt1Gesehen and not erzaehlung1858Gesehen: -> steg_vor_archiv
+- nadelCedarCreek > 0 and not endeAkt1Gesehen and angesprochen: -> steg_abend
 - nadelCedarCreek > 0 and not endeAkt1Gesehen: -> ende_akt1
 - maeEingeladen and not sternennachtGesehen and not nachtImLesesaal and nadelCedarCreek == 0: -> sterne_angebot
 - not gefundenSchluessel: -> fund_schluessel
@@ -137,10 +141,25 @@ Zwischen den Büchern liegen eine alte Schachuhr, ein abgegriffenes Schachbuch u
 }
 
 // Gutachten K1.3: Der Abend am Steg setzt die Geschichte von 1858 voraus (Treppe, siebenundzwanzig).
+// Befund des Autors 30.11.2026: Der Steg beginnt im Vorbeigehen (orte.json, `vorbei` am Auslöser
+// „steg“); der Hinweis muss dann allein verständlich sein: wohin und warum erst dorthin. Er kommt
+// wieder, wenn {held} den Steg verlässt und wiederkommt, nicht im Stehen (regeln/vorbeilauf.ts).
 === steg_vor_archiv ===
-Er steht am Geländer und sieht aufs Wasser. Er sagt nichts. #sprecher:erzaehler #pause:2
-Unten im Archiv steht noch ein Karton. #sprecher:erzaehler
+Ambrose steht am Geländer und sieht aufs Wasser. Er sagt nichts. #sprecher:erzaehler #pause:2
+Unten im Archiv der Bibliothek steht noch der Karton mit den Jahren 1850 bis 1859. Erst der, denkst du. Dann der Steg. #sprecher:erzaehler
 -> END
+
+// Befund des Autors 30.11.2026: Im Vorbeigehen beginnt der Abend am Steg von selbst; wer nur zu Rosa
+// will, darf vorbeigehen (sonst endete Akt 1 mit dem Bus, ehe das Duell gespielt war). Die Antwort
+// ist ein Gedanke: Ambrose hört ihn, Juno nicht. Wer den Steg selbst ansieht (Aktionsknopf), will
+// hin: ohne Frage gleich ende_akt1.
+=== steg_abend ===
+Ambrose steht schon am Geländer und sieht aufs Wasser. Er wartet auf dich. #sprecher:erzaehler
+* [Zu ihm auf den Steg gehen]
+    -> ende_akt1
+* [Gleich. Erst noch etwas anderes. #gedanke]
+    Er nickt, ohne sich umzudrehen. #sprecher:erzaehler
+    -> END
 
 === sterne_angebot ===
 // Anwesenheit (25.11.2026): Mae, Dex und Mrs. Okafor stehen jetzt am Steg (cedarCreek.maeSteg,
@@ -203,7 +222,12 @@ Dex' Lampe geht endgültig aus. Niemand vermisst sie. #sprecher:erzaehler
 ~ setzeZustand("cedarCreek.okafor", 1.3, "zustand.schlechtGeschlafen")
 // Die Nacht verbringen {held} und Juno im Lesesaal (Roman, Kapitel 10 und 14).
 ~ nachtImLesesaal = true
-Dann geht ihr hinüber in den Lesesaal. Die Matten liegen zwischen den Regalen. #sprecher:erzaehler
+// Befund des Autors 30.11.2026 („teleportiert“): Der Weg zur Bibliothek ist zu sehen. {held} geht
+// in zwei Zeilen bis vor die Tür (je unter 8 Sekunden; Juno folgt, regeln/gefolge.ts), Mrs. Okafor
+// geht voraus und hinein (`>nebenbei`, ihr Weg ist länger als eine Zeile). Erst dann der Wechsel.
+Irgendwann rollt ihr die Decke ein. Mae und Dex packen das Teleskop zusammen. #sprecher:erzaehler
+Mrs. Okafor geht mit der Thermoskanne voraus und schließt die Bibliothek auf. #sprecher:erzaehler #gehe:okaforSteg>bibliothekTuer>nebenbei #gehe:held>34,20
+Du gehst mit Juno hinterher, über die stille Straße zur Bibliothek. Drinnen warten die Matten zwischen den Regalen. #sprecher:erzaehler #gehe:held>23,17
 // Auftritt (26.11.2026): Der Text bringt {held} in den Lesesaal, also geht die Szene dorthin. Sonst
 // stand {held} um Mitternacht noch am Steg, und der Coach und Sam (nachtImLesesaal) kamen dort an,
 // Stunden vor ihrem Bus am Morgen (team_kommt).
@@ -216,8 +240,11 @@ Dann geht ihr hinüber in den Lesesaal. Die Matten liegen zwischen den Regalen. 
 // Wunsch als Folge. Hier fällt das dritte „Später“. Klang nach 21_Klangplan.md (S25, S26).
 // Porträtfassung „lacht ohne Spott“ gibt es noch nicht.
 ~ endeAkt1Gesehen = true
-Das Wasser ist rot von der Sonne. Die Zedern stehen schwarz dagegen. #sprecher:erzaehler #musik:cedarCreek.steg #licht:abend #uhr:abend
-Du setzt dich ans Ende der Bretter und legst das Brett neben dich, ohne Handtuch. Er steht am Geländer. #sprecher:erzaehler
+// Befund des Autors 30.11.2026: Es war Tag, der Schritt hieß „Am Abend“. Jetzt wartet {held} hier
+// bis zum Abend (Juno hat es nach dem Clubkampf vorgeschlagen), und die Uhr springt mit dieser Zeile.
+Ihr bleibt am Bach, bis der Nachmittag vergeht. Juno hat die Kopfhörer in den Ohren und zählt die Wolken. #sprecher:erzaehler #uhr:abend #licht:abend
+Das Wasser ist rot von der Sonne. Die Zedern stehen schwarz dagegen. #sprecher:erzaehler #musik:cedarCreek.steg
+Du setzt dich ans Ende der Bretter und legst das Brett neben dich, ohne Handtuch. Er steht am Geländer. #sprecher:erzaehler #gehe:held>52,15
 -> fehler_am_steg ->
 * [„Was willst du eigentlich?“]
 * [„Du findest das Zählen langweilig. Was willst du?“]
@@ -312,7 +339,12 @@ Wo ich geboren bin, saß ich nachts am Kai. Mein Vater baute Klaviere und liefer
 Er kam spät. #sprecher:ambrose #stimmung:nachdenklich
 Ich sah hinauf und dachte, ich würde einmal so bekannt wie einer von denen. Einer mit Namen. #sprecher:ambrose #stimmung:nachdenklich
 {okaforGetroffen:Eine Fußnote. Sechs Wörter.|Kein Stern trägt meinen Namen. Nicht einmal eine Zeitung.} #sprecher:ambrose #stimmung:still #pause:2
-Antworten kannst du ihm nicht, nicht vor den anderen. #sprecher:erzaehler
+// Befund des Autors 30.11.2026: „Antworten kannst du ihm nicht“ widersprach den Gedankenantworten
+// (Blickpunkte, ambrose-blick.ink). Laut nicht, vor den anderen; in Gedanken schon (`#gedanke`).
+Laut antworten kannst du ihm nicht, nicht vor den anderen. In Gedanken schon. #sprecher:erzaehler
+* [Ich kenne deinen Namen. Das ist schon einer. #gedanke]
+    Er sieht lange hinauf. #sprecher:erzaehler
+    Ein Kind auf einer Decke kennt ihn. Vielleicht genügt das. #sprecher:ambrose #stimmung:still
 * [Die Hand auf dem Brett lassen]
 * [Nach oben sehen]
 - ->->

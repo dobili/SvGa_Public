@@ -10,7 +10,8 @@
  * über Refs. Gemerkt wird beim Losgehen, nicht am Ende des Gesprächs: Wer es abbricht, wird in
  * diesem Schritt nicht noch einmal angesprochen.
  * Vorbeilauf (28.11.2026, vorbeilauf.ts): Im selben Takt beginnt das Gespräch einer Figur, die
- * unsichtbar wartet, bis der Held vorbeikommt (Tessa, die Joggerin), mit denselben Sperren.
+ * unsichtbar wartet, bis der Held vorbeikommt (Tessa, die Joggerin), mit denselben Sperren; ebenso
+ * ein Auslöser mit `vorbei` (30.11.2026, regeln/ortsvorbei.ts: der Steg von Cedar Creek am Abend).
  * Abhängigkeiten: kern.ts, eingang.ts, ansprechziel.ts, ansprechschicht.ts, vorbeilauf.ts,
  * regeln/ansprechen.ts.
  */
@@ -25,7 +26,8 @@ import { figurVorDemHelden, kommZumHelden } from "./ansprechschicht";
 import { ansprechziele } from "./ansprechziel";
 import { eingangsdialog } from "./eingang";
 import { szeneAus, type Oberweltkern } from "./kern";
-import { loeseVorbeilaufAus } from "./vorbeilauf";
+import type { Ausloeser } from "./useAusloeser";
+import { loeseOrtsvorbeiAus, loeseVorbeilaufAus } from "./vorbeilauf";
 
 /** So oft sieht der Hook nach (ms): Im Gehen legt der Held in der Zeit weniger als ein Feld zurück. */
 const TAKT_MS = 200;
@@ -38,7 +40,7 @@ const NOTFREIGABE_MS = 3000;
 /**
  * Löst das Ansprechen aus, wenn der Held vor der richtigen Figur vorbeigeht.
  * Eingaben: Kern der Oberwelt; `frei` (keine Fenster, kein Menü, keine Meldung, kein Warten, kein
- * Hinweis); `sprichFigurAn` aus useAusloeser.ts.
+ * Hinweis); `sprichFigurAn` und `oeffneAusloeser` aus useAusloeser.ts.
  * Beispiel: Zwischen erster Nacht und Club geht der Held an der Bushaltestelle vorbei → Juno kommt
  * ein Feld heran, und ihr Gespräch „maple-falls-aussen.juno“ beginnt.
  * Sonderfälle: in einer Erinnerung Ambroses nie; während ein Eingangsdialog oder eine Rückmeldung
@@ -47,20 +49,28 @@ const NOTFREIGABE_MS = 3000;
 export function useAnsprechen(
   k: Oberweltkern,
   frei: boolean,
-  sprichFigurAn: (name: string, vonDerFigur: boolean) => void,
+  ausloeser: Pick<Ausloeser, "sprichFigurAn" | "oeffneAusloeser">,
 ): void {
   const karte = k.welt?.kennung ?? null;
   const freiRef = useRef(frei);
-  const sprich = useRef(sprichFigurAn);
+  const sprich = useRef(ausloeser.sprichFigurAn);
+  const oeffne = useRef(ausloeser.oeffneAusloeser);
+  // Auslöser im Vorbeigehen, die in dieser Annäherung schon begonnen haben (regeln/ortsvorbei.ts);
+  // über den Neuaufbau nach einem Gespräch hinweg, neu je Karte.
+  const ortsvorbei = useRef<ReadonlySet<string>>(new Set());
+  const ortsvorbeiKarte = useRef<string | null>(null);
   useEffect(() => {
     freiRef.current = frei;
-    sprich.current = sprichFigurAn;
+    sprich.current = ausloeser.sprichFigurAn;
+    oeffne.current = ausloeser.oeffneAusloeser;
   });
   useEffect(() => {
     if (!karte) return;
     const beginn = performance.now();
     let letzteKachel: string | null = null;
     let laeuft = false;
+    if (ortsvorbeiKarte.current !== karte) ortsvorbei.current = new Set();
+    ortsvorbeiKarte.current = karte;
     const takt = window.setInterval(() => {
       const stand = k.standRef.current;
       const welt = k.weltRef.current;
@@ -78,6 +88,12 @@ export function useAnsprechen(
       const vorbeizugang = { schreibe: k.schreibe, sprich: sprich.current };
       const ohneSperre = !ansprechGesperrt({ ...lage, rennt: false, abstand: ANSPRECHWEITE });
       if (ohneSperre && loeseVorbeilaufAus(stand, { welt, szene, held: { x, y } }, vorbeizugang))
+        return;
+      const ortslage = { welt, held: { x, y } };
+      if (
+        ohneSperre &&
+        loeseOrtsvorbeiAus(stand, ortslage, ortsvorbei, (n) => oeffne.current(n, true))
+      )
         return;
       const ziele = ansprechziele(stand, welt.daten, karte, welt.ort.kennung).filter(
         (z) => !schonAngesprochen(stand, z.schluessel),

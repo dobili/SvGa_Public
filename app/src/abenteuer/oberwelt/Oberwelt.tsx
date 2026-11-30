@@ -147,7 +147,7 @@ export function Oberwelt() {
   });
   const ungestoert = weltFrei && !warten.offen && hinweis.aktiv === null;
   useBlickpunkte(k, ungestoert, treffer !== null, oeffneDialog);
-  useAnsprechen(k, ungestoert, ausl.sprichFigurAn); // Hauptfiguren sprechen an (useAnsprechen.ts)
+  useAnsprechen(k, ungestoert, ausl); // Hauptfiguren sprechen an (useAnsprechen.ts)
 
   const { bleibt, ...kreuz } = useJoysticksteuerung(spiel, hinweis, welt !== null);
 

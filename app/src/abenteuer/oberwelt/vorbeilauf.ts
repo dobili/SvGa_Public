@@ -7,9 +7,14 @@
  * Rolle im Gesamtbild: aufgerufen im Takt von useAnsprechen.ts (dieselben Sperren: Ruhe nach dem
  * Kartenwechsel, freie Welt, kein Eingangsdialog, keine Erinnerung). Hier stehen nur die Wahl der
  * Stelle und das Auslösen, damit useAnsprechen.ts schlank bleibt.
- * Abhängigkeiten: regeln/vorbeilauf.ts, auftrittsbild.ts (Marke „wartet“), weltdaten.ts.
+ * Dazu (30.11.2026) Auslöser im Vorbeigehen (regeln/ortsvorbei.ts): Ein Ding mit `vorbei` in
+ * orte.json (der Steg von Cedar Creek am Abend) öffnet sein Gespräch, sobald der Held in der Nähe ist.
+ * Abhängigkeiten: regeln/vorbeilauf.ts, regeln/ortsvorbei.ts, regeln/dialogvariablen.ts,
+ * auftrittsbild.ts (Marke „wartet“), weltdaten.ts.
  */
 import type Phaser from "phaser";
+import { variablenAusBesitz } from "../regeln/dialogvariablen";
+import { ortsvorbeiHier, type Ortsstelle } from "../regeln/ortsvorbei";
 import { nachVorbei, vorbeiHier, type Vorbeifeld, type Vorbeistelle } from "../regeln/vorbeilauf";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { AUFTRITT } from "./auftrittsbild";
@@ -61,5 +66,40 @@ export function loeseVorbeilaufAus(
   if (!stelle) return false;
   zugang.schreibe(nachVorbei(stand, stelle.angabe.merker));
   zugang.sprich(stelle.name, true);
+  return true;
+}
+
+/**
+ * Die Auslöser dieser Karte mit `vorbei` (orte.json) und ihrem Feld auf der Karte.
+ * Beispiel: Cedar Creek, Ortskern → [Steg auf 49,14, Radius 4]; in der Bibliothek → [].
+ * Sonderfall: Ein Auslöser für eine andere Karte des Orts (`karte`) oder ohne Feld auf dieser Karte
+ * zählt nicht.
+ */
+export function ortsstellen(welt: Weltdaten): Ortsstelle[] {
+  return welt.ort.ausloeser.flatMap((a) => {
+    const passt = a.vorbei && a.dialog && (!a.karte || a.karte === welt.kennung);
+    const feld = passt ? objektposition(welt.karte, a.name) : null;
+    return a.vorbei && feld ? [{ name: a.name, feld, angabe: a.vorbei }] : [];
+  });
+}
+
+/**
+ * Ein Takt der Auslöser im Vorbeigehen; true, wenn ein Gespräch beginnt. Die Sperren prüft der
+ * Aufrufer (useAnsprechen.ts); `ausgeloest` hält er zwischen den Takten (einmal je Annäherung).
+ * Beispiel: Nach dem Clubkampf geht der Held am Ufer auf den Steg zu → „cedar-creek-aussen.steg“.
+ */
+export function loeseOrtsvorbeiAus(
+  stand: Abenteuerstand,
+  lage: { readonly welt: Weltdaten; readonly held: Vorbeifeld },
+  ausgeloest: { current: ReadonlySet<string> },
+  oeffne: (name: string) => void,
+): boolean {
+  const stellen = ortsstellen(lage.welt);
+  if (stellen.length === 0) return false;
+  const bedingungen = { ...stand.dialogvariablen, ...variablenAusBesitz(stand) };
+  const takt = ortsvorbeiHier(stellen, lage.held, bedingungen, ausgeloest.current);
+  ausgeloest.current = takt.ausgeloest;
+  if (!takt.stelle) return false;
+  oeffne(takt.stelle.name);
   return true;
 }

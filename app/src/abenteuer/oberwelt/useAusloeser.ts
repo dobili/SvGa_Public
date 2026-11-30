@@ -35,6 +35,11 @@ export interface Ausloeser {
   readonly beiAktion: () => void;
   /** Dialog einer Figur öffnen; `vonDerFigur`: Sie hat den Helden angesprochen (useAnsprechen.ts). */
   readonly sprichFigurAn: (name: string, vonDerFigur: boolean) => void;
+  /**
+   * Dialog eines Auslösers öffnen, wie der Aktionsknopf; `vonSelbst`: im Vorbeigehen begonnen
+   * (regeln/ortsvorbei.ts), Ink liest es als `angesprochen` (der Steg fragt dann erst nach).
+   */
+  readonly oeffneAusloeser: (name: string, vonSelbst: boolean) => void;
 }
 
 /**
@@ -108,6 +113,16 @@ export function useAusloeser(
     dialoge.oeffneDialog(figur.dialog);
   };
 
+  /** Öffnet den Dialog eines Auslösers der Karte (Ding, kein Mensch): Ortsvariablen wie in der Szene. */
+  const oeffneAusloeser = (name: string, vonSelbst: boolean) => {
+    const welt = k.weltRef.current;
+    const a = welt ? ausloeserFuer(welt.ort, welt.kennung, name) : undefined;
+    if (!welt || !a?.dialog) return;
+    // Ein Auslöser ist keine Figur am falschen Platz: Ortsvariablen wie in der Szene.
+    setzeVariablen({ [ANGESPROCHEN]: vonSelbst, ...ortsvariablen(undefined, welt.stunde) });
+    dialoge.oeffneDialog(a.dialog);
+  };
+
   const beiAktion = () => {
     const welt = k.welt;
     const stand = k.stand;
@@ -129,11 +144,7 @@ export function useAusloeser(
       sprichFigurAn(treffer.name, false);
       return;
     }
-    const a = ausloeserFuer(welt.ort, welt.kennung, treffer.name);
-    if (!a?.dialog) return;
-    // Ein Auslöser ist keine Figur am falschen Platz: Ortsvariablen wie in der Szene.
-    setzeVariablen({ ...ortsvariablen(undefined, welt.stunde) });
-    dialoge.oeffneDialog(a.dialog);
+    oeffneAusloeser(treffer.name, false);
   };
 
   return {
@@ -144,5 +155,6 @@ export function useAusloeser(
     beiTreffer,
     beiAktion,
     sprichFigurAn,
+    oeffneAusloeser,
   };
 }

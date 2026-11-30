@@ -373,9 +373,10 @@ export async function spielePartie(
   return messung;
 }
 
-/** Name bei Fairy-Stockfish, wenn die Partie eine Variante mit Tasche ohne chessops ist. */
+/** Name bei Fairy-Stockfish, wenn die Partie eine Variante mit Tasche oder Räuberschach ist. */
 function maerchenvariante(p: Partielage): string | null {
   const name = uciVariante(p.variante);
+  if (name === "antichess") return name; // Schlagzwang kennt chessops' Standardregel nicht
   return name && name !== "crazyhouse" && p.startFen.includes("[") ? name : null;
 }
 

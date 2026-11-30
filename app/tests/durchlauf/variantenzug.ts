@@ -28,7 +28,12 @@ const UCI_VARIANTE: Readonly<Record<string, string>> = {
   drache: "drache",
   falkeUndBison: "seirawan",
   tandem: "crazyhouse",
+  // Räuberschach (Pinewood Camp, Ezra): Schlagzwang, wer alle Figuren los ist, gewinnt.
+  raeuberschach: "antichess",
 };
+
+/** Varianten, in denen weniger eigenes Material besser ist (Räuberschach). */
+const UMGEKEHRT = new Set(["antichess"]);
 
 /** Materialwert je Figur (FEN-Buchstabe klein): Drache = Dame + Springer, Falke, Bison. */
 const WERT: Readonly<Record<string, number>> = {
@@ -125,25 +130,29 @@ function zuegeVon(brett: Brett): string[] {
     .filter((z) => z !== "" && !/^[a-h][1-8][a-h][1-8][rbn]$/.test(z));
 }
 
-/** Wert nach dem Zug des Gegners aus Sicht von `farbe`: Matt, Patt, sonst Material. */
-function blattwert(brett: Brett, farbe: string): number {
+/** Wert nach dem Zug des Gegners aus Sicht von `farbe`: Matt, Patt, sonst Material (Räuberschach umgekehrt). */
+function blattwert(brett: Brett, farbe: string, umgekehrt: boolean): number {
+  const amZug = brett.turn() === (farbe === "w");
   if (brett.numberLegalMoves() === 0) {
+    // Räuberschach: Wer nicht mehr ziehen kann, hat gewonnen.
+    if (umgekehrt) return amZug ? MATT : -MATT;
     if (!brett.isCheck()) return 0;
-    return brett.turn() === (farbe === "w") ? -MATT : MATT;
+    return amZug ? -MATT : MATT;
   }
-  return material(brett.fen(), farbe);
+  const wert = material(brett.fen(), farbe);
+  return umgekehrt ? -wert : wert;
 }
 
 /** Wert des eigenen Zugs: die beste Antwort des Gegners zählt (zwei Halbzüge). */
-function zugwert(brett: Brett, zug: string, farbe: string): number {
+function zugwert(brett: Brett, zug: string, farbe: string, umgekehrt: boolean): number {
   brett.push(zug);
   try {
     const antworten = zuegeVon(brett);
-    if (antworten.length === 0) return blattwert(brett, farbe);
+    if (antworten.length === 0) return blattwert(brett, farbe, umgekehrt);
     let schlechtester = Number.POSITIVE_INFINITY;
     for (const antwort of antworten) {
       brett.push(antwort);
-      schlechtester = Math.min(schlechtester, blattwert(brett, farbe));
+      schlechtester = Math.min(schlechtester, blattwert(brett, farbe, umgekehrt));
       brett.pop();
     }
     return schlechtester;
@@ -168,7 +177,10 @@ export async function waehleVariantenzug(
     const alle = zuegeVon(brett);
     const kandidaten = alle.filter((z) => !ohne.has(z));
     const liste = kandidaten.length > 0 ? kandidaten : alle;
-    const werte = liste.map((z) => zugwert(brett, z, farbe) + (EINSETZEN.test(z) ? BONUS : 0));
+    const umgekehrt = UMGEKEHRT.has(variante);
+    const werte = liste.map(
+      (z) => zugwert(brett, z, farbe, umgekehrt) + (EINSETZEN.test(z) ? BONUS : 0),
+    );
     const bester = Math.max(...werte);
     const gute = liste.filter((_, i) => werte[i] === bester);
     return gute[Math.floor(zufall() * gute.length)] ?? null;

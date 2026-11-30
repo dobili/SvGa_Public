@@ -1,3 +1,20 @@
+Stand: 30.11.2026, nachts (Haupt-Chat): **Drei Befunde des Autors vom 29.11. umgesetzt.**
+
+- Szenenbild (`#szenenbild:kennung` … `#szenenbild:aus`): Fahrten und Nachtszenen überdecken die
+  stehende Karte; sieben Gemini-Bilder im Paket (Bus, Wüstenzug, Hotel nachts/abends, Autofahrt
+  Ironwood, Highway, Hotel Arena). Grenzfälle (einzeilige Fahrten, Epilog) als Frage N2859.
+- Kollision verkleinerter Möbel nach der Kontur (Parkbänke): 171 → 3 Stellen, Dauertest
+  test_abenteuer_skalierte_kontur.py (N2860).
+- Karteneditor 2.0: Heldenprobe (J), Tiefe sichtbar und änderbar (T), Teilbereiche, „nur hier“ in
+  der Szene (App: oberwelt/objekttiefe.ts) oder im Katalog (`tiefe_von_hand`); gleiche Regeln wie
+  die App (Bündel apptiefe.js, Kartenvergleich über alle Szenen); Editortest ganz grün (N2861).
+  Wer die Tiefenregel der App ändert: `cd app && node skripte/editortiefe.mjs`.
+- Pruitt am Grab eilt (Wartezeit halbiert). Durchläufe Akt 3 (hoch) und Akt 4 (quer) ohne
+  weitere Funde.
+
+**Nächster Schritt:** Antworten des Autors zu N2859 bis N2861 einarbeiten; Durchlauf ab spätem
+Akt 4 bis zum Abspann auswerten.
+
 Stand: 29.11.2026, spät (Haupt-Chat): **Prüfwerkzeug geschärft, zwei Fehler in Varianten behoben.**
 
 - Affentest findet aus dem Hauptmenü zurück; Figurenblick (`__abenteuerFiguren`): Durchlauf sucht

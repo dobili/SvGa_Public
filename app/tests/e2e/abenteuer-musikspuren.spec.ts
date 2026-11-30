@@ -99,8 +99,9 @@ test("Ortsthema in Spuren: gemeinsamer Start, Ausdünnen nach drei Schleifen, wi
     return r.fulfill({ contentType: "audio/wav", body: wav(TOENE[spur]) });
   });
   await starteMitStand(page, GRUNDSTAND);
-  // Eine Berührung entsperrt den Ton (wie auf dem iPhone).
-  await page.locator(".abenteuer-welt canvas").click({ position: { x: 20, y: 20 } });
+  // Eine Berührung entsperrt den Ton (wie auf dem iPhone). Nicht in die Ecke oben links: Dort liegt
+  // seit 30.11.2026 der Sonnenstand über dem Spielfeld.
+  await page.locator(".abenteuer-welt canvas").click({ position: { x: 200, y: 200 } });
   const protokoll: string[] = [];
   const zeile = async () => {
     const m = await miss(page);

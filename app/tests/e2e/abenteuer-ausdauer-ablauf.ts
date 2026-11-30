@@ -51,7 +51,7 @@ export async function starteMitTon(seite: Page, stand: object): Promise<void> {
   // Eine Berührung entsperrt den Ton wie am Handy.
   await seite
     .getByTestId("abenteuer-welt")
-    .click({ position: { x: 5, y: 5 } })
+    .click({ position: { x: 200, y: 200 } })
     .catch(() => undefined);
 }
 

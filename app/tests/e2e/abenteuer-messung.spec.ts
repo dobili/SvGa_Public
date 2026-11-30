@@ -165,7 +165,7 @@ test("Messung: Startzeit und Downloadgröße", async ({ page, context }) => {
   const bytesKarte = z.bytes() - vorher;
   const gruppenKarte = z.gruppen();
   // Eine Berührung entsperrt den Ton (wie am Handy), dann lädt die Musik der Karte.
-  await page.getByTestId("abenteuer-welt").click({ position: { x: 5, y: 5 } });
+  await page.getByTestId("abenteuer-welt").click({ position: { x: 200, y: 200 } });
   await warteAufRuhe(page, z.bytes);
   const bytesStart = z.bytes() - vorher;
   const beginnWarm = Date.now();

@@ -51,6 +51,7 @@ const {
   fertigErkundet,
 } = require("./gesamtsimulation-regeln.cjs");
 const { dialog, wendeFolgenAn } = require("./gesamtsimulation-dialoge.cjs");
+const { angesprochen } = require("./gesamtsimulation-uhr.cjs");
 const { berichtWirtschaft } = require("./gesamtsimulation-wirtschaft.cjs");
 const { berichtSammlung } = require("./gesamtsimulation-sammlung.cjs");
 const { bericht, sackgasse } = require("./gesamtsimulation-bericht.cjs");
@@ -177,7 +178,7 @@ function fasseAn(welt, st, ort, hier, o, a) {
     wendeFolgenAn(
       welt,
       st,
-      dialog(welt, st, figur.dialog),
+      dialog(welt, angesprochen(st, o), figur.dialog),
       null,
       reiseErlaubtFuer(welt, st),
     );
@@ -195,7 +196,7 @@ function fasseAn(welt, st, ort, hier, o, a) {
     wendeFolgenAn(
       welt,
       st,
-      dialog(welt, st, a.dialog),
+      dialog(welt, angesprochen(st, null), a.dialog),
       null,
       reiseErlaubtFuer(welt, st),
     );
@@ -221,8 +222,7 @@ function imZiel(welt, st, karte) {
 
 /** Erster Übergang zu jeder erreichbaren Karte (Breitensuche über offene, erlaubte Wege). */
 function ersteSchritte(welt, st) {
-  // Ein Weg mit Dialog kann seine Bedingung selbst setzen (etwa das Abzeichen im Saloon): versuchen,
-  // bis er im selben Zustand gesperrt war.
+  // Ein Weg mit Dialog kann seine Bedingung selbst setzen (Abzeichen im Saloon): bis er gesperrt war.
   const sig = zustand(st);
   const merker = new Map();
   const offen = (a, k) =>

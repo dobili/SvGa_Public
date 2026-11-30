@@ -26,9 +26,11 @@ LAEUFE = 2
 AKTE = (1, 2, 3, 4)
 # Seit der Einleitung (19.11.2026): vor dem Haus, dann die Ankunft im Wohnzimmer, dann das Brett.
 # Die Ankunft läuft seit der Erzählzeit-Prüfung (19.11.2026) als Eingang des Wohnzimmers, der zu
-# „ankunft“ verzweigt; die Lesefassung nennt den Eingangsknoten.
+# „ankunft“ verzweigt; die Lesefassung nennt den Eingangsknoten. Vor dem Haus ebenso seit dem
+# Ruf von Mrs. Calloway (28.11.2026): Der Eingang „eingang“ verzweigt zur Einleitung, am ersten
+# Morgen danach zu „calloway_ruft“.
 ERSTE_DIALOGE = (
-    "maple-falls-aussen.einleitung",
+    "maple-falls-aussen.eingang",
     "maple-falls-wohnzimmer.eingang",
 )
 BRETT = "maple-falls-dachboden.dachboden_brett"

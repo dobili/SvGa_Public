@@ -99,7 +99,13 @@ function sammleObjekte(welt, orte) {
         JSON.parse(fs.readFileSync(path.join(DATEN, datei), "utf8"))
           .layers.filter((l) => l.type === "objectgroup")
           .flatMap((l) =>
-            l.objects.map((o) => ({ name: o.name, typ: o.type || o.class })),
+            // x und y (Pixel): Szenenplatz für die Ortstreue (gesamtsimulation-uhr.cjs, amPlatz).
+            l.objects.map((o) => ({
+              name: o.name,
+              typ: o.type || o.class,
+              x: o.x,
+              y: o.y,
+            })),
           )
           .filter((o) => o.typ !== "statist" && o.typ !== "tier");
       const grund = objekteVon(k.datei);

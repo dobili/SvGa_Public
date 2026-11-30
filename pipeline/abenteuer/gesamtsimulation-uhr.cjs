@@ -24,6 +24,19 @@ const ZIELE = { morgen: 7, mittag: 12, tag: 12, abend: 19, nacht: 22 };
 const WARTEZIELE = [7, 12, 19, 22];
 /** Ziele der Lücken zwischen den Quests wie LUECKENZIELE in oberwelt/zielsuche.ts. */
 const LUECKENZIELE = ["brettSchreibtisch", "juno", "coachDelgado"];
+/** Phasen der Tageszeit wie PHASEN in regeln/spieluhr.ts (Beginn der Phase in Stunden). */
+const PHASEN = [
+  ["morgen", 6],
+  ["tag", 9],
+  ["abend", 18],
+  ["nacht", 21],
+];
+/** Kachelgröße der Karten in Pixeln (Tiled-Koordinaten in Felder), wie KACHEL in tagesablauf.ts. */
+const KACHEL = 16;
+/** Abstand zum Szenenfeld, der noch „am Platz“ gilt, wie NAH_AM_PLATZ in regeln/ortstreue.ts. */
+const NAH_AM_PLATZ = 2;
+/** Ablauf einer Figur, die die Szene stellt (ABLAUF_SZENE in regeln/ortstreue.ts). */
+const ABLAUF_SZENE = "szene";
 
 const lies = (name) =>
   JSON.parse(fs.readFileSync(path.join(DATEN, name), "utf8"));
@@ -164,15 +177,62 @@ function nachUhr(welt, st, karte, objekte, gilt) {
       u.ablaeufe[p].ort === ort.kennung
     );
   };
-  const neu = [...(u.aufKarte[karte] || [])]
-    .filter((p) => !fest.has(p) && !fort.has(p))
-    .filter(
-      (p) =>
-        u.ablaeufe[p].bloecke.find((b) => imBlock(b, st.stunde))?.karte ===
-        karte,
-    )
-    .map((p) => ({ name: p, typ: "figur" }));
+  const innen = ort.karten.find((k) => k.kennung === karte)?.innen === true;
+  const neu = [];
+  for (const p of u.aufKarte[karte] || []) {
+    if (fest.has(p) || fort.has(p)) continue;
+    const block = u.ablaeufe[p].bloecke.find((b) => imBlock(b, st.stunde));
+    if (block?.karte !== karte) continue;
+    // Ortstreue (regeln/tagesablauf.ts, nachTagesablauf): Steht der Block am Platz der Szene?
+    const eigene = objekte.filter(
+      (o) => o.typ === "figur" && u.person[`${ort.kennung}.${o.name}`] === p,
+    );
+    const felder = eigene.map((o) => [(o.x ?? 0) / KACHEL, (o.y ?? 0) / KACHEL]);
+    const amplatz = amPlatz(block.feld || [], felder, innen);
+    neu.push({ name: p, typ: "figur", ablauf: block.art, amplatz });
+  }
   return [...objekte.filter((o) => !beweglich(o)), ...neu];
+}
+
+/**
+ * Steht ein Block am Platz des Dialogs? Wie amPlatz in regeln/ortstreue.ts: drinnen irgendwo im
+ * Raum einer Szenenfigur der Person, draußen höchstens NAH_AM_PLATZ Felder vom Szenenfeld.
+ * Beispiel: Lou abends auf der Bank an den Gleisen (Port Delacroix außen), ihre Szene steht in der
+ * Turnhalle → false.
+ */
+function amPlatz(feld, szenenfelder, innen) {
+  if (innen && szenenfelder.length > 0) return true;
+  const [x = 0, y = 0] = feld;
+  return szenenfelder.some(
+    ([sx, sy]) => Math.max(Math.abs(sx - x), Math.abs(sy - y)) <= NAH_AM_PLATZ,
+  );
+}
+
+/** Phase der Stunde wie phase in regeln/spieluhr.ts. Beispiel: 19 → „abend“, 3 → „nacht“. */
+function phase(stunde) {
+  const s = ((stunde % STUNDEN) + STUNDEN) % STUNDEN;
+  let gefunden = "nacht";
+  for (const [name, von] of PHASEN) if (s >= von) gefunden = name;
+  return gefunden;
+}
+
+/**
+ * Ansprechen wie die App (oberwelt/useAusloeser.ts, setzeVariablen; regeln/ortstreue.ts): setzt
+ * `amplatz`, `ablauf`, `tageszeit` in den Stand, aus dem Objekt, das nachUhr gestellt hat; ohne
+ * Objekt (Auslöser) oder von der Szene gestellt: am Platz, „szene“. Gibt den Stand zurück, damit
+ * der Aufruf in dialog(welt, angesprochen(st, o), knoten) passt.
+ * Warum: Ohne sie erzählte Lou abends auf der Bank draußen den Vorwurf der Turnhalle, bevor die
+ * Quest dort begann (pfeilziel.cjs mit SIM_STUNDE, 30.11.2026).
+ * Ohne Uhr bleibt alles: Dann stellt die Szene alle, und Ink gibt die Werte vor.
+ */
+function angesprochen(st, objekt) {
+  if (st.stunde === null || st.stunde === undefined) return st;
+  st.vars.amplatz =
+    typeof objekt?.amplatz === "boolean" ? objekt.amplatz : true;
+  st.vars.ablauf =
+    typeof objekt?.ablauf === "string" ? objekt.ablauf : ABLAUF_SZENE;
+  st.vars.tageszeit = phase(st.stunde);
+  return st;
 }
 
 /** `#uhr:…` aus Ink: die Uhr auf diese Stunde (nur mit Uhr). */
@@ -192,4 +252,11 @@ function warte(st) {
   st.stunde = WARTEZIELE.find((h) => h > st.stunde) ?? WARTEZIELE[0];
 }
 
-module.exports = { nachUhr, startstunde, stelleUhr, warte, imBlock };
+module.exports = {
+  nachUhr,
+  startstunde,
+  stelleUhr,
+  warte,
+  imBlock,
+  angesprochen,
+};

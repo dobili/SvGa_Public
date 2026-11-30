@@ -12,8 +12,7 @@
   "boeden": {
     "e": "sand",
     "d": "dielen",
-    "k": "felsbodenRot",
-    "p": "pisteRot"
+    "k": "felsbodenRot"
   },
   "zustand": ["alt", "verwittert", "gebraucht", "neu"],
   "stil": [
@@ -47,8 +46,8 @@
     ".............................ee.........................",
     ".............................ee.........................",
     "..dddddddddddddddddddddddddddddddddddddddddddddd........",
-    "ppppppeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
-    "pppppeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
     "..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..",
     "........ee........eeeeeeeeeeeeeeeee........kk...........",
     "........ee........eeeeeeeeeeeeeeee.........kk...........",

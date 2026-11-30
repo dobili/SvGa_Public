@@ -14244,7 +14244,7 @@
      "name": "dd6KaktusBluehend",
      "type": "moebel",
      "x": 336,
-     "y": 32,
+     "y": 80,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -14253,7 +14253,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 104
       },
       {
        "name": "kollision",
@@ -14346,7 +14346,7 @@
      "name": "dd6KaktusBluehend",
      "type": "moebel",
      "x": 656,
-     "y": 32,
+     "y": 80,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -14355,7 +14355,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 104
       },
       {
        "name": "kollision",
@@ -14448,7 +14448,7 @@
      "name": "dd6KaktusBluehend",
      "type": "moebel",
      "x": 1280,
-     "y": 32,
+     "y": 80,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -14457,7 +14457,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 104
       },
       {
        "name": "kollision",
@@ -14550,7 +14550,7 @@
      "name": "dd6KaktusBluehend",
      "type": "moebel",
      "x": 1552,
-     "y": 32,
+     "y": 80,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -14559,7 +14559,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 104
       },
       {
        "name": "kollision",
@@ -14629,7 +14629,7 @@
      "name": "dd6KaktusBluehend",
      "type": "moebel",
      "x": 1888,
-     "y": 16,
+     "y": 80,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -14638,7 +14638,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 40
+       "value": 104
       },
       {
        "name": "kollision",

@@ -172,6 +172,50 @@ export function scharversatz(i: number): { readonly x: number; readonly y: numbe
   return SCHARVERSATZ[i % SCHARVERSATZ.length] ?? { x: 0, y: 0 };
 }
 
+/** Größte Streuung eines Tiers einer Schar um seinen Platz, in Spielpixeln (Kachel 16). */
+const SCHARSTREUUNG_PX = 5;
+/** Schwimmer streuen quer zum Weg weniger, damit ihr Wasser nicht aufs Ufer rückt. */
+const SCHWIMMSTREUUNG_PX = 2;
+
+/**
+ * Feste Streuung des i-ten Tiers einer Schar in Spielpixeln. Warum: Mit dem Kachelversatz allein
+ * standen fünf Möwen als 3+2-Raster und fünf Enten in gleichem Abstand auf einer Linie (Sichtprüfung
+ * 30.11.2026, Seeufer und Capital Arena). Das erste Tier bleibt auf seinem Feld (es hält den Helden
+ * auf), die übrigen rücken um bis zu 5 Pixel, immer gleich für denselben Namen.
+ * Beispiel: „moewen“, i = 2 → etwa { dx: 3, dy: −4 }; i = 0 → { dx: 0, dy: 0 }.
+ */
+export function scharstreuung(
+  name: string,
+  i: number,
+  schwimmt: boolean,
+): { readonly dx: number; readonly dy: number } {
+  if (i === 0) return { dx: 0, dy: 0 };
+  const spanne = 2 * SCHARSTREUUNG_PX + 1;
+  const w = streuwert(`${name}#${i}`);
+  const dx = (w % spanne) - SCHARSTREUUNG_PX;
+  const dy = (Math.floor(w / spanne) % spanne) - SCHARSTREUUNG_PX;
+  const grenze = schwimmt ? SCHWIMMSTREUUNG_PX : SCHARSTREUUNG_PX;
+  return { dx, dy: Math.max(-grenze, Math.min(grenze, dy)) };
+}
+
+/** Ein Bild, dessen Ursprung sich verschieben lässt (Phaser-Sprite, ohne Phaser zu laden). */
+interface Ursprungsbild {
+  readonly originX: number;
+  readonly originY: number;
+  readonly displayWidth: number;
+  readonly displayHeight: number;
+  setOrigin(x: number, y: number): unknown;
+}
+
+/**
+ * Verschiebt nur den Bildursprung eines Tiers um seine Scharstreuung (Sperre, Zeichentiefe und
+ * Laufweg bleiben gleich). Warum: Scharen standen im festen Raster (Sichtprüfung 30.11.2026).
+ */
+export function streueTierbild(bild: Ursprungsbild, name: string, i: number, schwimmt: boolean) {
+  const s = scharstreuung(name, i, schwimmt);
+  bild.setOrigin(bild.originX - s.dx / bild.displayWidth, bild.originY - s.dy / bild.displayHeight);
+}
+
 /** Schwimmer zeigen nur den Teil über der Wasserlinie (Regel 10.55; wie belebungsvorschau.py). */
 export const WASSERLINIE = 0.85;
 

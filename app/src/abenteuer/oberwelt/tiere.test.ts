@@ -4,6 +4,7 @@ import {
   gangfaktor,
   mitSchwimmbildern,
   scharGroesse,
+  scharstreuung,
   schwimmUrsprungY,
   scharplatz,
   standbasis,
@@ -154,5 +155,23 @@ describe("gangfaktor (Rutschen beim Gehen, 23.11.2026)", () => {
   it("ohne gemessenen Fußweg (Flieger) bleibt es bei 1", () => {
     const taube = TIERBILDER["taube"];
     if (taube) expect(gangfaktor(taube, 3, 16)).toBe(1);
+  });
+});
+
+describe("scharstreuung", () => {
+  it("lässt das erste Tier auf dem Feld und streut die übrigen ungleich (kein Raster)", () => {
+    expect(scharstreuung("moewen", 0, false)).toEqual({ dx: 0, dy: 0 });
+    const lagen = [1, 2, 3, 4].map((i) => scharstreuung("moewen", i, false));
+    for (const l of lagen) {
+      expect(Math.abs(l.dx)).toBeLessThanOrEqual(5);
+      expect(Math.abs(l.dy)).toBeLessThanOrEqual(5);
+    }
+    expect(new Set(lagen.map((l) => `${l.dx},${l.dy}`)).size).toBeGreaterThan(1);
+    expect(scharstreuung("moewen", 2, false)).toEqual(scharstreuung("moewen", 2, false));
+  });
+
+  it("Schwimmer streuen quer zum Weg höchstens 2 Pixel", () => {
+    for (const i of [1, 2, 3, 4])
+      expect(Math.abs(scharstreuung("enten", i, true).dy)).toBeLessThanOrEqual(2);
   });
 });

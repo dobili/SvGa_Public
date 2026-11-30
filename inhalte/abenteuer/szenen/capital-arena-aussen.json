@@ -757,18 +757,18 @@
     },
     {
       "name": "coachDelgadoTreppe",
-      "feld": [42, 35],
-      "blick": "unten"
+      "feld": [41, 35],
+      "blick": "links"
     },
     {
       "name": "okaforTreppe",
       "feld": [36, 35],
-      "blick": "unten"
+      "blick": "rechts"
     },
     {
       "name": "boatengTreppe",
       "feld": [37, 35],
-      "blick": "unten"
+      "blick": "links"
     },
     {
       "name": "bigJoeTreppe",
@@ -778,7 +778,7 @@
     {
       "name": "linTreppe",
       "feld": [44, 35],
-      "blick": "unten"
+      "blick": "links"
     },
     {
       "name": "slickTreppe",
@@ -787,38 +787,38 @@
     },
     {
       "name": "odileTreppe",
-      "feld": [31, 35],
+      "feld": [29, 35],
       "blick": "unten"
     },
     {
       "name": "remyTreppe",
+      "feld": [30, 35],
+      "blick": "links"
+    },
+    {
+      "name": "louTreppe",
       "feld": [32, 35],
       "blick": "unten"
     },
     {
-      "name": "louTreppe",
-      "feld": [33, 35],
-      "blick": "unten"
+      "name": "miraTreppe",
+      "feld": [35, 35],
+      "blick": "links"
     },
     {
-      "name": "miraTreppe",
+      "name": "tomasTreppe",
       "feld": [34, 35],
       "blick": "unten"
     },
     {
-      "name": "tomasTreppe",
-      "feld": [35, 35],
-      "blick": "unten"
-    },
-    {
       "name": "dotTreppe",
-      "feld": [45, 35],
-      "blick": "unten"
+      "feld": [47, 35],
+      "blick": "links"
     },
     {
       "name": "wardTreppe",
-      "feld": [50, 35],
-      "blick": "unten"
+      "feld": [51, 35],
+      "blick": "oben"
     }
   ],
   "belebung": [

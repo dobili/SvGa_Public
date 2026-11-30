@@ -14649,7 +14649,7 @@
      "id": 17,
      "name": "coachDelgadoTreppe",
      "type": "figur",
-     "x": 672,
+     "x": 656,
      "y": 560,
      "width": 16,
      "height": 16,
@@ -14659,7 +14659,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "unten"
+       "value": "links"
       }
      ]
     },
@@ -14677,7 +14677,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "unten"
+       "value": "rechts"
       }
      ]
     },
@@ -14695,7 +14695,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "unten"
+       "value": "links"
       }
      ]
     },
@@ -14731,7 +14731,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "unten"
+       "value": "links"
       }
      ]
     },
@@ -14757,7 +14757,7 @@
      "id": 23,
      "name": "odileTreppe",
      "type": "figur",
-     "x": 496,
+     "x": 464,
      "y": 560,
      "width": 16,
      "height": 16,
@@ -14775,7 +14775,7 @@
      "id": 24,
      "name": "remyTreppe",
      "type": "figur",
-     "x": 512,
+     "x": 480,
      "y": 560,
      "width": 16,
      "height": 16,
@@ -14785,7 +14785,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "unten"
+       "value": "links"
       }
      ]
     },
@@ -14793,7 +14793,7 @@
      "id": 25,
      "name": "louTreppe",
      "type": "figur",
-     "x": 528,
+     "x": 512,
      "y": 560,
      "width": 16,
      "height": 16,
@@ -14811,7 +14811,7 @@
      "id": 26,
      "name": "miraTreppe",
      "type": "figur",
-     "x": 544,
+     "x": 560,
      "y": 560,
      "width": 16,
      "height": 16,
@@ -14821,7 +14821,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "unten"
+       "value": "links"
       }
      ]
     },
@@ -14829,7 +14829,7 @@
      "id": 27,
      "name": "tomasTreppe",
      "type": "figur",
-     "x": 560,
+     "x": 544,
      "y": 560,
      "width": 16,
      "height": 16,
@@ -14847,7 +14847,7 @@
      "id": 28,
      "name": "dotTreppe",
      "type": "figur",
-     "x": 720,
+     "x": 752,
      "y": 560,
      "width": 16,
      "height": 16,
@@ -14857,7 +14857,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "unten"
+       "value": "links"
       }
      ]
     },
@@ -14865,7 +14865,7 @@
      "id": 29,
      "name": "wardTreppe",
      "type": "figur",
-     "x": 800,
+     "x": 816,
      "y": 560,
      "width": 16,
      "height": 16,
@@ -14875,7 +14875,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "unten"
+       "value": "oben"
       }
      ]
     },

@@ -28,8 +28,8 @@
     "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
     "#.................................aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaee.............qqqqqqqqqqqqqqqqqqq...............................#",
     "#.................................aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaee.............qqqqqqqqqqqqqqqqqqq...............................#",
-    "dddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeee................................................ee.............qqqqqqqqqqqqqqqqqqq....eeeeeeeeeeeeeeee...........#",
-    "dddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeee................................................ee.............qqqqqqqqqqqqqqqqqqq....eeeeeeeeeeeeeeee...........#",
+    "dddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.............qqqqqqqqqqqqqqqqqqq....eeeeeeeeeeeeeeee...........#",
+    "dddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.............qqqqqqqqqqqqqqqqqqq....eeeeeeeeeeeeeeee...........#",
     "#...................................................................................eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee............eeeeeeeeeeeeee",
     "#...................................................................................eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee............eeeeeeeeeeeeee",
     "#....................................................................................................................................................#",
@@ -141,7 +141,7 @@
     },
     {
       "moebel": "gc7Bank",
-      "feld": [40, 15]
+      "feld": [40, 16]
     },
     {
       "moebel": "ca7Buehne",

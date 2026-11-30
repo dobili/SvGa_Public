@@ -77,6 +77,14 @@
       "versatz": [0, -13]
     },
     {
+      "moebel": "rv5Holzscheite",
+      "feld": [44, 11]
+    },
+    {
+      "moebel": "sc7Hackklotz",
+      "feld": [45, 13]
+    },
+    {
       "moebel": "cr8Kreidespringer",
       "feld": [42, 14],
       "vorn": true,

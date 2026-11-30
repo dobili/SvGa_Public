@@ -45,6 +45,7 @@ import {
   scharGroesse,
   schwimmUrsprungY,
   standbasis,
+  streueTierbild,
   tierAnsicht,
   tierartVon,
   TIERBILDER,
@@ -237,6 +238,7 @@ export class Belebungsschicht {
         sprite.setOrigin(0.5, ansicht.ursprungY);
       }
       sprite.setScale(massstabFuer(art, tier.massstab));
+      streueTierbild(sprite, v.name, i, v.verhalten === "schwimmen"); // locker, kein Raster
       // Das erste Tier einer Schar hält den Helden auf (belebungsbewegung.ts, haeltAuf); die
       // übrigen stehen locker darum und bleiben durchlässig, damit eine Schar keinen Weg zustellt.
       const sperre = i === 0 && haeltAuf(v) ? this.neueSperre() : null;

@@ -115,7 +115,7 @@
     },
     {
       "moebel": "cc4StuhlRuecken",
-      "feld": [4, 8],
+      "feld": [3, 8],
       "vorn": true
     },
     {
@@ -151,11 +151,13 @@
   "figuren": [
     {
       "name": "mags",
-      "feld": [8, 5]
+      "feld": [6, 6],
+      "blick": "oben"
     },
     {
       "name": "ruthKeene",
-      "feld": [12, 6]
+      "feld": [10, 7],
+      "blick": "oben"
     }
   ],
   "belebung": [
@@ -191,7 +193,7 @@
     {
       "name": "spielerB",
       "typ": "statist",
-      "feld": [4, 8],
+      "feld": [3, 8],
       "eigenschaften": {
         "rolle": "jugend",
         "tun": "sitzt am mittleren Brett und spielt",
@@ -200,13 +202,5 @@
     }
   ],
   "zustand": ["gebraucht", "alt", "neu"],
-  "stil": [
-    "einfach",
-    "klassisch",
-    "industrie",
-    "rustikal",
-    "modern",
-    "laendlich",
-    "schule"
-  ]
+  "stil": ["einfach", "klassisch", "industrie", "rustikal", "modern", "laendlich", "schule"]
 }

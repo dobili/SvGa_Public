@@ -258,6 +258,11 @@
       "id": "nova"
     },
     {
+      "moebel": "ld5StuhlDunkelR",
+      "feld": [19, 8],
+      "zu": "nova"
+    },
+    {
       "moebel": "rv8GlastuerSued",
       "feld": [12, 10],
       "an_wand": true,
@@ -318,8 +323,8 @@
     },
     {
       "name": "nova",
-      "feld": [18, 8],
-      "sitzt": "unten"
+      "feld": [19, 9],
+      "sitzt": "rechts"
     },
     {
       "name": "theo",
@@ -332,12 +337,12 @@
     {
       "name": "kellnerin",
       "typ": "statist",
-      "feld": [6, 7],
+      "feld": [9, 9],
       "eigenschaften": {
         "tun": "bringt Kaffee und Pfannkuchen",
         "wann": "tag",
-        "von": "2,7",
-        "bis": "11,7",
+        "von": "2,9",
+        "bis": "9,9",
         "sagt": "statist.crossroads.raststaette.kellnerin"
       }
     },
@@ -379,14 +384,7 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": [
-    "klassisch",
-    "modern",
-    "rustikal",
-    "einfach",
-    "laendlich",
-    "industrie"
-  ],
+  "stil": ["klassisch", "modern", "rustikal", "einfach", "laendlich", "industrie"],
   "datei": "karten/crossroads-raststaette.json",
   "boeden": {
     "f": "fliesenWeiss"

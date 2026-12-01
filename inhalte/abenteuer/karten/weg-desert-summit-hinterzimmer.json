@@ -610,23 +610,37 @@
      "id": 4,
      "name": "mags",
      "type": "figur",
-     "x": 128,
-     "y": 80,
+     "x": 96,
+     "y": 96,
      "width": 16,
      "height": 16,
      "rotation": 0,
-     "visible": true
+     "visible": true,
+     "properties": [
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "oben"
+      }
+     ]
     },
     {
      "id": 5,
      "name": "ruthKeene",
      "type": "figur",
-     "x": 192,
-     "y": 96,
+     "x": 160,
+     "y": 112,
      "width": 16,
      "height": 16,
      "rotation": 0,
-     "visible": true
+     "visible": true,
+     "properties": [
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "oben"
+      }
+     ]
     },
     {
      "id": 6,
@@ -711,7 +725,7 @@
      "id": 9,
      "name": "spielerB",
      "type": "statist",
-     "x": 64,
+     "x": 48,
      "y": 128,
      "width": 16,
      "height": 16,
@@ -1153,7 +1167,7 @@
      "id": 28,
      "name": "cc4StuhlRuecken",
      "type": "moebel",
-     "x": 64,
+     "x": 48,
      "y": 128,
      "width": 16,
      "height": 32,

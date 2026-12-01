@@ -189,6 +189,16 @@ Fehler melden.
 
 ### Spiel: überall, nebenbei beim Durchspielen
 
+- [ ] N2870. **Kartenprüfung abgeschlossen für alle Orte (1.12.2026):** Nach Maple Falls, Silicon
+      Bay bis Lockport jetzt auch behoben: Cedar Creek (Uferweg, Archiv, Zuschauerin sitzt), Weg
+      nach Riverton (Mrs. Fenwick am Wegweiser, Spieler an den Klapptischen gegenüber, Tiere
+      einzeln), Pinewood (verschiedene Statisten statt vier gleicher), Kürbishof, Landstraße (Feld
+      ohne Bildrahmen), Riverton (Bahnhof auf Bahnsteig, Imbiss am Karren), Ironwood (Waren auf
+      den Marktständen, Kantine ohne doppelten Stuhl), Ghost Town bis Capital Arena (Westeingang,
+      Wege am See, Gäste in Gruppen), die Wüste (Reklametafel „are you“ statt „are yuo“, Schilder
+      von Bergladen und Bergwacht sichtbar, Nova sitzt am Tisch in der Raststätte). Tiere stehen
+      überall locker statt im Raster. Grubenlampen in den Stollen geben Licht. Schon umgesetzt,
+      Widerspruch genügt. **Antwort:** „N2870 ok“ oder was stört.
 - [ ] N2869. **An Figuren vorbeigehen (30.11.2026, dein Befund):** Figuren, Statisten und Tiere
       sperren nur noch einen flachen Streifen an ihren Füßen, wie dein Held. Du gehst dicht hinter
       oder vor ihnen vorbei; wer weiter unten steht, wird davor gezeichnet. Ausnahme „Enge“: Steht

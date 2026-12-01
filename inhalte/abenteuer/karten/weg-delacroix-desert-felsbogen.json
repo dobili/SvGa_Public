@@ -3164,46 +3164,46 @@
     1,
     1,
     1,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
     1,
     1,
     1,
     1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
     0,
     0,
     0,
@@ -3296,42 +3296,6 @@
     0,
     0,
     0,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
     1,
     1,
     1,
@@ -3340,6 +3304,42 @@
     1,
     1,
     1,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
     1,
     1,
     1,
@@ -15904,7 +15904,7 @@
      "name": "dd6SteinFlach",
      "type": "moebel",
      "x": 528,
-     "y": 352,
+     "y": 416,
      "width": 48,
      "height": 32,
      "rotation": 0,
@@ -15913,7 +15913,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 376
+       "value": 440
       },
       {
        "name": "kollision",
@@ -15927,7 +15927,7 @@
      "name": "dd6KaktusKlein",
      "type": "moebel",
      "x": 224,
-     "y": 96,
+     "y": 32,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -15936,7 +15936,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 120
+       "value": 56
       },
       {
        "name": "kollision",
@@ -15973,7 +15973,7 @@
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 400,
-     "y": 368,
+     "y": 320,
      "width": 15,
      "height": 16,
      "rotation": 0,
@@ -15982,7 +15982,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 376
+       "value": 328
       },
       {
        "name": "kollision",
@@ -16003,11 +16003,11 @@
     },
     {
      "id": 140,
-     "name": "dd6SteinFlach",
+     "name": "dd6KaktusKlein",
      "type": "moebel",
      "x": 1968,
-     "y": 368,
-     "width": 48,
+     "y": 400,
+     "width": 16,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -16015,7 +16015,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 392
+       "value": 424
       },
       {
        "name": "kollision",
@@ -16029,31 +16029,8 @@
      "name": "dd6SteinFlach",
      "type": "moebel",
      "x": 1152,
-     "y": 144,
-     "width": 48,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 168
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 142,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 1312,
      "y": 128,
-     "width": 16,
+     "width": 48,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -16071,11 +16048,34 @@
      ]
     },
     {
+     "id": 142,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 1312,
+     "y": 144,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 168
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
      "id": 143,
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 1584,
-     "y": 112,
+     "y": 80,
      "width": 15,
      "height": 16,
      "rotation": 0,
@@ -16084,7 +16084,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 120
+       "value": 88
       },
       {
        "name": "kollision",
@@ -16108,7 +16108,7 @@
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 1744,
-     "y": 336,
+     "y": 352,
      "width": 15,
      "height": 16,
      "rotation": 0,
@@ -16117,7 +16117,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 344
+       "value": 360
       },
       {
        "name": "kollision",
@@ -16141,7 +16141,7 @@
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 1424,
-     "y": 80,
+     "y": 144,
      "width": 15,
      "height": 16,
      "rotation": 0,
@@ -16150,7 +16150,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 88
+       "value": 152
       },
       {
        "name": "kollision",
@@ -16171,11 +16171,11 @@
     },
     {
      "id": 146,
-     "name": "dd6SteinFlach",
+     "name": "dd6KaktusKlein",
      "type": "moebel",
      "x": 944,
-     "y": 80,
-     "width": 48,
+     "y": 16,
+     "width": 16,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -16183,7 +16183,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 104
+       "value": 40
       },
       {
        "name": "kollision",
@@ -16197,7 +16197,7 @@
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 2112,
-     "y": 96,
+     "y": 48,
      "width": 15,
      "height": 16,
      "rotation": 0,
@@ -16206,7 +16206,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 104
+       "value": 56
       },
       {
        "name": "kollision",
@@ -16230,7 +16230,7 @@
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 1072,
-     "y": 80,
+     "y": 112,
      "width": 15,
      "height": 16,
      "rotation": 0,
@@ -16239,7 +16239,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 88
+       "value": 120
       },
       {
        "name": "kollision",
@@ -16258,7 +16258,7 @@
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 1968,
-     "y": 336,
+     "y": 320,
      "width": 15,
      "height": 16,
      "rotation": 0,
@@ -16267,7 +16267,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 344
+       "value": 328
       },
       {
        "name": "kollision",
@@ -16314,7 +16314,7 @@
      "name": "dd6SteinFlach",
      "type": "moebel",
      "x": 2016,
-     "y": 112,
+     "y": 80,
      "width": 48,
      "height": 32,
      "rotation": 0,
@@ -16323,7 +16323,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 136
+       "value": 104
       },
       {
        "name": "kollision",
@@ -16360,7 +16360,7 @@
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 128,
-     "y": 160,
+     "y": 128,
      "width": 15,
      "height": 16,
      "rotation": 0,
@@ -16369,7 +16369,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 168
+       "value": 136
       },
       {
        "name": "kollision",
@@ -16390,11 +16390,11 @@
     },
     {
      "id": 154,
-     "name": "dd6SteinFlach",
+     "name": "dd6KaktusKlein",
      "type": "moebel",
      "x": 1648,
-     "y": 352,
-     "width": 48,
+     "y": 368,
+     "width": 16,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -16402,7 +16402,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 376
+       "value": 392
       },
       {
        "name": "kollision",
@@ -16416,7 +16416,7 @@
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 1808,
-     "y": 112,
+     "y": 48,
      "width": 15,
      "height": 16,
      "rotation": 0,
@@ -16425,7 +16425,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 120
+       "value": 56
       },
       {
        "name": "kollision",
@@ -16472,7 +16472,7 @@
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 1008,
-     "y": 160,
+     "y": 144,
      "width": 15,
      "height": 16,
      "rotation": 0,
@@ -16481,7 +16481,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 168
+       "value": 152
       },
       {
        "name": "kollision",
@@ -16551,7 +16551,7 @@
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 1136,
-     "y": 96,
+     "y": 48,
      "width": 15,
      "height": 16,
      "rotation": 0,
@@ -16560,7 +16560,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 104
+       "value": 56
       },
       {
        "name": "kollision",
@@ -16602,7 +16602,7 @@
      "name": "dd6KaktusKlein",
      "type": "moebel",
      "x": 944,
-     "y": 144,
+     "y": 80,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -16611,7 +16611,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 168
+       "value": 104
       },
       {
        "name": "kollision",
@@ -16622,11 +16622,11 @@
     },
     {
      "id": 163,
-     "name": "dd6SteinFlach",
+     "name": "dd6KaktusKlein",
      "type": "moebel",
      "x": 608,
-     "y": 368,
-     "width": 48,
+     "y": 352,
+     "width": 16,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -16634,7 +16634,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 392
+       "value": 376
       },
       {
        "name": "kollision",
@@ -16648,7 +16648,7 @@
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 944,
-     "y": 112,
+     "y": 48,
      "width": 15,
      "height": 16,
      "rotation": 0,
@@ -16657,7 +16657,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 120
+       "value": 56
       },
       {
        "name": "kollision",
@@ -16681,7 +16681,7 @@
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 1104,
-     "y": 128,
+     "y": 144,
      "width": 15,
      "height": 16,
      "rotation": 0,
@@ -16690,7 +16690,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 136
+       "value": 152
       },
       {
        "name": "kollision",
@@ -16737,7 +16737,7 @@
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 2000,
-     "y": 80,
+     "y": 16,
      "width": 15,
      "height": 16,
      "rotation": 0,
@@ -16746,7 +16746,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 88
+       "value": 24
       },
       {
        "name": "kollision",
@@ -16770,7 +16770,7 @@
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 1680,
-     "y": 112,
+     "y": 48,
      "width": 15,
      "height": 16,
      "rotation": 0,
@@ -16779,7 +16779,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 120
+       "value": 56
       },
       {
        "name": "kollision",
@@ -16795,11 +16795,11 @@
     },
     {
      "id": 169,
-     "name": "dd6SteinFlach",
+     "name": "dd6KaktusKlein",
      "type": "moebel",
      "x": 1408,
-     "y": 128,
-     "width": 48,
+     "y": 64,
+     "width": 16,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -16807,7 +16807,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 152
+       "value": 88
       },
       {
        "name": "kollision",
@@ -16821,7 +16821,7 @@
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 144,
-     "y": 80,
+     "y": 32,
      "width": 15,
      "height": 16,
      "rotation": 0,
@@ -16830,7 +16830,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 88
+       "value": 40
       },
       {
        "name": "kollision",
@@ -16849,7 +16849,7 @@
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 1872,
-     "y": 112,
+     "y": 96,
      "width": 15,
      "height": 16,
      "rotation": 0,
@@ -16858,7 +16858,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 120
+       "value": 104
       },
       {
        "name": "kollision",
@@ -16882,62 +16882,6 @@
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 1920,
-     "y": 368,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 376
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      }
-     ]
-    },
-    {
-     "id": 173,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 1872,
-     "y": 336,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 344
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      }
-     ]
-    },
-    {
-     "id": 174,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 2112,
      "y": 352,
      "width": 15,
      "height": 16,
@@ -16962,11 +16906,11 @@
      ]
     },
     {
-     "id": 175,
+     "id": 173,
      "name": "wdsGeroell",
      "type": "moebel",
-     "x": 1632,
-     "y": 112,
+     "x": 1872,
+     "y": 384,
      "width": 15,
      "height": 16,
      "rotation": 0,
@@ -16975,7 +16919,63 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 120
+       "value": 392
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.75
+      }
+     ]
+    },
+    {
+     "id": 174,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 2112,
+     "y": 320,
+     "width": 15,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 328
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.75
+      }
+     ]
+    },
+    {
+     "id": 175,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 1632,
+     "y": 48,
+     "width": 15,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 56
       },
       {
        "name": "kollision",

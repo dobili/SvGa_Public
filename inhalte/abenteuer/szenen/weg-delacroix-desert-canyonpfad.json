@@ -246,7 +246,7 @@
     {
       "moebel": "mfBank",
       "feld": [145, 8],
-      "versatz": [4, 8],
+      "versatz": [4, 0],
       "massstab": 0.75
     },
     {
@@ -452,7 +452,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [93, 8],
+      "feld": [93, 5],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -460,7 +460,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [75, 5],
+      "feld": [75, 4],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -468,33 +468,27 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [95, 12],
+      "feld": [95, 11],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75
     },
     {
       "moebel": "dd6KaktusBluehend",
-      "feld": [40, 9],
+      "feld": [40, 7],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [8, 23],
+      "feld": [8, 21],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75
     },
     {
-      "moebel": "dd6SteinFlach",
-      "feld": [123, 23],
-      "vorn": true,
-      "bauteil_ok": true
-    },
-    {
       "moebel": "wdsGeroell",
-      "feld": [45, 11],
+      "feld": [45, 7],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -502,19 +496,19 @@
     },
     {
       "moebel": "dd6KaktusKlein",
-      "feld": [20, 5],
+      "feld": [20, 1],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "dd6KaktusKlein",
-      "feld": [39, 6],
+      "feld": [39, 2],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [109, 21],
+      "feld": [109, 18],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -522,52 +516,46 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [89, 5],
+      "feld": [89, 7],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
       "spiegeln": true
     },
     {
-      "moebel": "dd6SteinFlach",
-      "feld": [59, 5],
-      "vorn": true,
-      "bauteil_ok": true
-    },
-    {
       "moebel": "dd6KaktusKlein",
-      "feld": [63, 22],
+      "feld": [63, 21],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [67, 5],
+      "feld": [67, 3],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75
     },
     {
       "moebel": "dd6KaktusBluehend",
-      "feld": [45, 6],
+      "feld": [45, 4],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "dd6KaktusKlein",
-      "feld": [85, 9],
+      "feld": [85, 10],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "dd6SteinFlach",
-      "feld": [96, 7],
+      "feld": [96, 3],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [152, 23],
+      "feld": [152, 19],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -575,7 +563,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [16, 6],
+      "feld": [16, 3],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -583,19 +571,13 @@
     },
     {
       "moebel": "dd6SteinFlach",
-      "feld": [44, 9],
-      "vorn": true,
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "dd6SteinFlach",
-      "feld": [114, 23],
+      "feld": [114, 25],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [67, 23],
+      "feld": [67, 22],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -603,40 +585,34 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [17, 23],
+      "feld": [17, 26],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [155, 23],
+      "feld": [155, 21],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75
     },
     {
-      "moebel": "dd6SteinFlach",
+      "moebel": "dd6KaktusBluehend",
+      "feld": [85, 7],
+      "vorn": true,
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wdsGeroell",
       "feld": [90, 12],
       "vorn": true,
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [85, 6],
-      "vorn": true,
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [90, 10],
-      "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [80, 5],
+      "feld": [80, 1],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -644,13 +620,13 @@
     },
     {
       "moebel": "dd6KaktusKlein",
-      "feld": [60, 22],
+      "feld": [60, 19],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [36, 10],
+      "feld": [36, 9],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -658,14 +634,14 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [117, 21],
+      "feld": [117, 20],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [7, 5],
+      "feld": [7, 3],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -673,7 +649,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [20, 23],
+      "feld": [20, 21],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -681,20 +657,28 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [70, 5],
+      "feld": [70, 6],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75
     },
     {
       "moebel": "dd6KaktusKlein",
-      "feld": [71, 22],
+      "feld": [71, 26],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [92, 6],
+      "feld": [92, 2],
+      "vorn": true,
+      "bauteil_ok": true,
+      "massstab": 0.75,
+      "spiegeln": true
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [149, 19],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -702,63 +686,43 @@
     },
     {
       "moebel": "dd6SteinFlach",
-      "feld": [113, 21],
-      "vorn": true,
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [149, 22],
-      "vorn": true,
-      "bauteil_ok": true,
-      "massstab": 0.75,
-      "spiegeln": true
-    },
-    {
-      "moebel": "dd6SteinFlach",
-      "feld": [10, 5],
-      "vorn": true,
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "dd6SteinFlach",
-      "feld": [50, 5],
+      "feld": [10, 7],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "dd6KaktusKlein",
-      "feld": [142, 22],
+      "feld": [50, 4],
+      "vorn": true,
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [142, 25],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [145, 22],
+      "feld": [145, 20],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [25, 6],
+      "feld": [25, 2],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [122, 21],
+      "feld": [122, 25],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
       "spiegeln": true
-    },
-    {
-      "moebel": "dd6SteinFlach",
-      "feld": [98, 5],
-      "vorn": true,
-      "bauteil_ok": true
     },
     {
       "moebel": "cc4Gleis",
@@ -936,14 +900,7 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": [
-    "natur",
-    "einfach",
-    "industrie",
-    "klassisch",
-    "laendlich",
-    "landhaus"
-  ],
+  "stil": ["natur", "einfach", "industrie", "klassisch", "laendlich", "landhaus"],
   "kante": "klippe",
   "fels": "canyon",
   "sperren": [

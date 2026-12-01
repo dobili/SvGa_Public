@@ -74,7 +74,8 @@
       "moebel": "sc9Wanderkarte",
       "feld": [0, 0],
       "auf": "kartentisch",
-      "versatz": [4, 2]
+      "versatz": [0, 3],
+      "massstab": 0.75
     },
     {
       "moebel": "scRucksack",

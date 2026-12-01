@@ -1177,7 +1177,7 @@
           "von": 6,
           "bis": 10,
           "karte": "wegDesertSummit.diner",
-          "feld": [73, 9],
+          "feld": [75, 10],
           "tut": "steht",
           "blick": "unten"
         },
@@ -1186,7 +1186,7 @@
           "von": 10,
           "bis": 18,
           "karte": "wegDesertSummit.diner",
-          "feld": [73, 9],
+          "feld": [75, 10],
           "tut": "steht",
           "blick": "unten"
         },
@@ -2409,8 +2409,9 @@
           "von": 0,
           "bis": 0,
           "karte": "wegDesertSummit.hinterzimmer",
-          "feld": [8, 5],
-          "tut": "steht"
+          "feld": [6, 6],
+          "tut": "steht",
+          "blick": "oben"
         }
       ]
     },
@@ -3346,16 +3347,18 @@
           "von": 6,
           "bis": 9,
           "karte": "wegDesertSummit.hinterzimmer",
-          "feld": [12, 6],
-          "tut": "steht"
+          "feld": [10, 7],
+          "tut": "steht",
+          "blick": "oben"
         },
         {
           "art": "arbeit",
           "von": 9,
           "bis": 17,
           "karte": "wegDesertSummit.hinterzimmer",
-          "feld": [12, 6],
-          "tut": "steht"
+          "feld": [10, 7],
+          "tut": "steht",
+          "blick": "oben"
         },
         {
           "art": "freizeit",
@@ -3781,30 +3784,15 @@
       "fest_wenn": "nicht glasfunkeGefunden"
     },
     "testteamBenji": {
-      "orte": [
-        "capitalArena",
-        "wegCedarRiverton",
-        "wegDesertSummit",
-        "wegIronwoodSilicon"
-      ],
+      "orte": ["capitalArena", "wegCedarRiverton", "wegDesertSummit", "wegIronwoodSilicon"],
       "folgt_geschichte": true
     },
     "testteamImani": {
-      "orte": [
-        "capitalArena",
-        "wegCedarRiverton",
-        "wegDesertSummit",
-        "wegIronwoodSilicon"
-      ],
+      "orte": ["capitalArena", "wegCedarRiverton", "wegDesertSummit", "wegIronwoodSilicon"],
       "folgt_geschichte": true
     },
     "testteamZoe": {
-      "orte": [
-        "capitalArena",
-        "wegCedarRiverton",
-        "wegDesertSummit",
-        "wegIronwoodSilicon"
-      ],
+      "orte": ["capitalArena", "wegCedarRiverton", "wegDesertSummit", "wegIronwoodSilicon"],
       "folgt_geschichte": true,
       "questorte": [
         "wegCedarRiverton.zedernwald",

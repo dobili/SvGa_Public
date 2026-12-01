@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 163,
+ "nextobjectid": 164,
  "layers": [
   {
    "id": 1,
@@ -7730,8 +7730,8 @@
      "id": 22,
      "name": "mechaniker",
      "type": "statist",
-     "x": 320,
-     "y": 480,
+     "x": 336,
+     "y": 528,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -7740,22 +7740,27 @@
       {
        "name": "von",
        "type": "string",
-       "value": "20,30"
+       "value": "21,33"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "20,30"
+       "value": "21,33"
       },
       {
        "name": "tun",
        "type": "string",
-       "value": "schraubt an einem alten Pick-up"
+       "value": "schraubt an einem alten Auto"
       },
       {
        "name": "wann",
        "type": "string",
        "value": "tag"
+      },
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "links"
       }
      ]
     },
@@ -7796,7 +7801,7 @@
      "id": 24,
      "name": "motelgast",
      "type": "statist",
-     "x": 128,
+     "x": 112,
      "y": 480,
      "width": 16,
      "height": 16,
@@ -7806,12 +7811,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "8,30"
+       "value": "7,30"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "8,30"
+       "value": "7,30"
       },
       {
        "name": "tun",
@@ -10005,8 +10010,8 @@
      "id": 117,
      "name": "mfBank",
      "type": "moebel",
-     "x": 484,
-     "y": 504,
+     "x": 496,
+     "y": 496,
      "width": 24,
      "height": 24,
      "rotation": 0,
@@ -10015,7 +10020,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 520
+       "value": 512
       },
       {
        "name": "kollision",
@@ -10393,6 +10398,29 @@
     },
     {
      "id": 132,
+     "name": "rvAutoGruen",
+     "type": "moebel",
+     "x": 272,
+     "y": 512,
+     "width": 64,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 552
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 133,
      "name": "dd6Saguaro",
      "type": "moebel",
      "x": 512,
@@ -10415,7 +10443,7 @@
      ]
     },
     {
-     "id": 133,
+     "id": 134,
      "name": "dd6KaktusKlein",
      "type": "moebel",
      "x": 720,
@@ -10438,7 +10466,7 @@
      ]
     },
     {
-     "id": 134,
+     "id": 135,
      "name": "dd6KaktusBluehend",
      "type": "moebel",
      "x": 16,
@@ -10461,7 +10489,7 @@
      ]
     },
     {
-     "id": 135,
+     "id": 136,
      "name": "dd6Saguaro",
      "type": "moebel",
      "x": 912,
@@ -10484,7 +10512,7 @@
      ]
     },
     {
-     "id": 136,
+     "id": 137,
      "name": "ds13Ortsschild",
      "type": "moebel",
      "x": 16,
@@ -10507,7 +10535,7 @@
      ]
     },
     {
-     "id": 137,
+     "id": 138,
      "name": "gt7Haltestelle",
      "type": "moebel",
      "x": 80,
@@ -10530,7 +10558,7 @@
      ]
     },
     {
-     "id": 138,
+     "id": 139,
      "name": "ws5AutoGruen",
      "type": "moebel",
      "x": 48,
@@ -10553,7 +10581,7 @@
      ]
     },
     {
-     "id": 139,
+     "id": 140,
      "name": "ws5AutoGrau",
      "type": "moebel",
      "x": 160,
@@ -10576,7 +10604,7 @@
      ]
     },
     {
-     "id": 140,
+     "id": 141,
      "name": "ws5AutoBlau",
      "type": "moebel",
      "x": 416,
@@ -10599,7 +10627,7 @@
      ]
     },
     {
-     "id": 141,
+     "id": 142,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 464,
@@ -10622,7 +10650,7 @@
      ]
     },
     {
-     "id": 142,
+     "id": 143,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 576,
@@ -10645,7 +10673,7 @@
      ]
     },
     {
-     "id": 143,
+     "id": 144,
      "name": "ca7Banner",
      "type": "moebel",
      "x": 480,
@@ -10668,7 +10696,7 @@
      ]
     },
     {
-     "id": 144,
+     "id": 145,
      "name": "mfBank",
      "type": "moebel",
      "x": 116,
@@ -10706,7 +10734,7 @@
      ]
     },
     {
-     "id": 145,
+     "id": 146,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 156,
@@ -10729,7 +10757,7 @@
      ]
     },
     {
-     "id": 146,
+     "id": 147,
      "name": "sb27DachLueftung",
      "type": "moebel",
      "x": 216,
@@ -10752,7 +10780,7 @@
      ]
     },
     {
-     "id": 147,
+     "id": 148,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 164,
@@ -10775,7 +10803,7 @@
      ]
     },
     {
-     "id": 148,
+     "id": 149,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 260,
@@ -10798,7 +10826,7 @@
      ]
     },
     {
-     "id": 149,
+     "id": 150,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 606,
@@ -10821,7 +10849,7 @@
      ]
     },
     {
-     "id": 150,
+     "id": 151,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 612,
@@ -10844,7 +10872,7 @@
      ]
     },
     {
-     "id": 151,
+     "id": 152,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 658,
@@ -10867,7 +10895,7 @@
      ]
     },
     {
-     "id": 152,
+     "id": 153,
      "name": "sb27DachLueftung",
      "type": "moebel",
      "x": 792,
@@ -10890,7 +10918,7 @@
      ]
     },
     {
-     "id": 153,
+     "id": 154,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 751,
@@ -10913,7 +10941,7 @@
      ]
     },
     {
-     "id": 154,
+     "id": 155,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 811,
@@ -10936,7 +10964,7 @@
      ]
     },
     {
-     "id": 155,
+     "id": 156,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 761,
@@ -10959,7 +10987,7 @@
      ]
     },
     {
-     "id": 156,
+     "id": 157,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 845,
@@ -10982,7 +11010,7 @@
      ]
     },
     {
-     "id": 157,
+     "id": 158,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 88,
@@ -11005,7 +11033,7 @@
      ]
     },
     {
-     "id": 158,
+     "id": 159,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 152,
@@ -11028,7 +11056,7 @@
      ]
     },
     {
-     "id": 159,
+     "id": 160,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 216,
@@ -11051,7 +11079,7 @@
      ]
     },
     {
-     "id": 160,
+     "id": 161,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 124,
@@ -11074,7 +11102,7 @@
      ]
     },
     {
-     "id": 161,
+     "id": 162,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 254,
@@ -11097,7 +11125,7 @@
      ]
     },
     {
-     "id": 162,
+     "id": 163,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 788,

@@ -72,8 +72,9 @@
       "feld": [1, 8]
     },
     {
-      "moebel": "cc6RegalSeiteGrau",
-      "feld": [18, 4]
+      "moebel": "cc6RegalSeiteDunkel",
+      "feld": [18, 4],
+      "spiegeln": true
     },
     {
       "moebel": "cc4RegalD",
@@ -100,7 +101,7 @@
       "moebel": "cc4Leselampe",
       "feld": [0, 0],
       "auf": "lesetisch",
-      "versatz": [10, 0]
+      "versatz": [10, 4]
     },
     {
       "moebel": "cc4StuhlVorn",

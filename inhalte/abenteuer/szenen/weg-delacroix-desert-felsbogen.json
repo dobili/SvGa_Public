@@ -28,8 +28,8 @@
     "#.....................##########################....####....##################........######...#############################################",
     "......................##########################....####....##################........######...#############################################",
     "......................##############################................................................########################################",
-    "#.....................##############################................................................########################################",
-    "####################################################................................................########################################",
+    "#.....................##############################........ffffffffffffffffffffffffffffffffffff....########################################",
+    "####################################################........ffffffffffffffffffffffffffffffffffff....########################################",
     "########################################################............................................########################################",
     "############################################################################################################################################",
     "############################################################################################################################################",
@@ -613,13 +613,13 @@
     },
     {
       "moebel": "dd6SteinFlach",
-      "feld": [33, 22],
+      "feld": [33, 26],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "dd6KaktusKlein",
-      "feld": [14, 6],
+      "feld": [14, 2],
       "vorn": true,
       "bauteil_ok": true
     },
@@ -631,33 +631,33 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [25, 23],
+      "feld": [25, 20],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
       "spiegeln": true
     },
     {
-      "moebel": "dd6SteinFlach",
-      "feld": [123, 23],
+      "moebel": "dd6KaktusKlein",
+      "feld": [123, 25],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "dd6SteinFlach",
-      "feld": [72, 9],
+      "feld": [72, 8],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "dd6KaktusKlein",
-      "feld": [82, 8],
+      "feld": [82, 9],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [99, 7],
+      "feld": [99, 5],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -665,7 +665,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [109, 21],
+      "feld": [109, 22],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -673,21 +673,21 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [89, 5],
+      "feld": [89, 9],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
       "spiegeln": true
     },
     {
-      "moebel": "dd6SteinFlach",
-      "feld": [59, 5],
+      "moebel": "dd6KaktusKlein",
+      "feld": [59, 1],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [132, 6],
+      "feld": [132, 3],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -695,14 +695,14 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [67, 5],
+      "feld": [67, 7],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [123, 21],
+      "feld": [123, 20],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -716,7 +716,7 @@
     },
     {
       "moebel": "dd6SteinFlach",
-      "feld": [126, 7],
+      "feld": [126, 5],
       "vorn": true,
       "bauteil_ok": true
     },
@@ -728,21 +728,21 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [8, 10],
+      "feld": [8, 8],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
       "spiegeln": true
     },
     {
-      "moebel": "dd6SteinFlach",
-      "feld": [103, 22],
+      "moebel": "dd6KaktusKlein",
+      "feld": [103, 23],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [113, 7],
+      "feld": [113, 3],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -756,7 +756,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [63, 10],
+      "feld": [63, 9],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -776,7 +776,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [71, 6],
+      "feld": [71, 3],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75
@@ -789,19 +789,19 @@
     },
     {
       "moebel": "dd6KaktusKlein",
-      "feld": [59, 9],
+      "feld": [59, 5],
       "vorn": true,
       "bauteil_ok": true
     },
     {
-      "moebel": "dd6SteinFlach",
-      "feld": [38, 23],
+      "moebel": "dd6KaktusKlein",
+      "feld": [38, 22],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [59, 7],
+      "feld": [59, 3],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -809,7 +809,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [69, 8],
+      "feld": [69, 9],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -823,7 +823,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [125, 5],
+      "feld": [125, 1],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -831,27 +831,27 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [105, 7],
+      "feld": [105, 3],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75
     },
     {
-      "moebel": "dd6SteinFlach",
-      "feld": [88, 8],
+      "moebel": "dd6KaktusKlein",
+      "feld": [88, 4],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [9, 5],
+      "feld": [9, 2],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [117, 7],
+      "feld": [117, 6],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -859,28 +859,28 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [120, 23],
+      "feld": [120, 22],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [117, 21],
+      "feld": [117, 24],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [132, 22],
+      "feld": [132, 20],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [102, 7],
+      "feld": [102, 3],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75

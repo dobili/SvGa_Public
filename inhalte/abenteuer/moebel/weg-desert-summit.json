@@ -659,7 +659,7 @@
       "teilbereiche": [{"rechteck": [8, 30, 42, 80], "sortierlinie": 89}]
     },
     "wds6Reklame": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Billboard_2.png",
+      "quelle": "spiel/eigene/reklame_hungry.png",
       "breite": 80,
       "hoehe": 96,
       "kollision": true,

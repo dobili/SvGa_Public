@@ -990,16 +990,6 @@
   ],
   "belebung": [
     {
-      "name": "bisonherde",
-      "typ": "tier",
-      "feld": [16, 90],
-      "eigenschaften": {
-        "von": "14,89",
-        "bis": "18,91",
-        "verhalten": "ausweichen"
-      }
-    },
-    {
       "name": "raben",
       "typ": "tier",
       "feld": [20, 8],
@@ -1091,16 +1081,6 @@
       }
     },
     {
-      "name": "bisonWeide",
-      "typ": "tier",
-      "feld": [8, 129],
-      "eigenschaften": {
-        "von": "6,128",
-        "bis": "10,131",
-        "verhalten": "ausweichen"
-      }
-    },
-    {
       "name": "falke",
       "typ": "tier",
       "feld": [20, 70],
@@ -1132,15 +1112,7 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": [
-    "natur",
-    "rustikal",
-    "einfach",
-    "klassisch",
-    "laendlich",
-    "landhaus",
-    "modern"
-  ],
+  "stil": ["natur", "rustikal", "einfach", "klassisch", "laendlich", "landhaus", "modern"],
   "datei": "karten/weg-summit-crossroads-geysirbecken.json",
   "wasserton": "quelle"
 }

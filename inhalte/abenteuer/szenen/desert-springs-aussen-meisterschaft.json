@@ -523,7 +523,7 @@
     {
       "moebel": "mfBank",
       "feld": [30, 31],
-      "versatz": [4, 8],
+      "versatz": [16, 0],
       "massstab": 0.75
     },
     {
@@ -632,6 +632,12 @@
     {
       "moebel": "dd6Saguaro",
       "feld": [13, 33]
+    },
+    {
+      "moebel": "rvAutoGruen",
+      "feld": [17, 32],
+      "id": "mechanikerAuto",
+      "bauteil_ok": true
     },
     {
       "moebel": "dd6Saguaro",
@@ -940,12 +946,13 @@
     {
       "name": "mechaniker",
       "typ": "statist",
-      "feld": [20, 30],
+      "feld": [21, 33],
       "eigenschaften": {
-        "von": "20,30",
-        "bis": "20,30",
-        "tun": "schraubt an einem alten Pick-up",
-        "wann": "tag"
+        "von": "21,33",
+        "bis": "21,33",
+        "tun": "schraubt an einem alten Auto",
+        "wann": "tag",
+        "blick": "links"
       }
     },
     {
@@ -962,10 +969,10 @@
     {
       "name": "motelgast",
       "typ": "statist",
-      "feld": [8, 30],
+      "feld": [7, 30],
       "eigenschaften": {
-        "von": "8,30",
-        "bis": "8,30",
+        "von": "7,30",
+        "bis": "7,30",
         "tun": "sitzt in Jacke vor seinem Zimmer",
         "wann": "morgen",
         "sitzt": "unten"

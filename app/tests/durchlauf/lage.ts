@@ -341,3 +341,23 @@ export async function ausgerollt(seite: Page, szeneVorher?: string): Promise<str
   const [kachel = "", nun, kreuz] = letzte.split("|");
   return nun === szene && kreuz === "true" ? kachel : null;
 }
+
+/** So lange wartet ein Gang zu Beginn auf Steuerkreuz und Kachel, wenn kein Fenster offen ist (ms). */
+const BEREIT_MS = 3000;
+const BEREIT_TAKT_MS = 100;
+
+/**
+ * Die Lage, sobald die Welt bedienbar ist (Steuerkreuz und Kachel da) oder ein Dialog offen ist;
+ * nach BEREIT_MS die Lage, wie sie dann ist. Warum: Gleich nach dem Ende eines Dialogs fehlt das
+ * Steuerkreuz noch einen Augenblick; der Gang galt dann als „Fenster“, der Ausgang nach zwei
+ * solchen Versuchen als gesperrt, und der Lauf saß auf dem Dachboden fest (1.12.2026).
+ */
+export async function bereiteLage(seite: Page): Promise<Lage> {
+  let lage = await liesLage(seite);
+  for (let ms = 0; ms < BEREIT_MS; ms += BEREIT_TAKT_MS) {
+    if (lage.dialog || (lage.kreuz && feldAus(lage.kachel))) return lage;
+    await seite.waitForTimeout(BEREIT_TAKT_MS);
+    lage = await liesLage(seite);
+  }
+  return lage;
+}

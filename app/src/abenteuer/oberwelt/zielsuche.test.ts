@@ -111,6 +111,21 @@ describe("zielangabe", () => {
     });
   });
 
+  it("Umweg: die Kerze in der Erinnerung zeigt erst auf das Abzeichen im Saloon", () => {
+    // Die Treppe im Laden führt erst nach dem Fund in die Erinnerung; vorher sagte sie nur
+    // „Du gehst wieder hinunter.“ (Spieler-Durchlauf Akt 4, 1.12.2026).
+    const schritte = daten.quests.find((q) => q.kennung === "ghostTown.fernpartie")?.schritte;
+    const kerze = schritte?.[1];
+    expect(kerze && zielangabe(kerze, daten, { abzeichenGefunden: false })).toEqual({
+      karte: "ghostTown.saloon",
+      objekt: "abzeichen",
+    });
+    expect(kerze && zielangabe(kerze, daten, { abzeichenGefunden: true })).toEqual({
+      karte: "erinnerungSiedlung.huette",
+      objekt: "kerze",
+    });
+  });
+
   it("Umweg über den Stand: zielangaben gibt die Dialogvariablen weiter", () => {
     const schritte = daten.quests.find((q) => q.kennung === "portDelacroix.tiefpunkt")?.schritte;
     const reihe = schritte?.findIndex((s) => s.ereignis.art === "aufgaben") ?? -1;

@@ -66,3 +66,34 @@ describe("Reihenfolge der Hinweise", () => {
     expect(epilog).toBeGreaterThan(neben);
   });
 });
+
+describe("Sturer Spieler (DURCHLAUF_NUR_HAUPTQUEST)", () => {
+  it("geht nach Akt 3 gleich zum Beginn der nächsten Hauptquest statt sich umzusehen", () => {
+    // Ab Akt 4 sah sich der Lauf erst in Desert Springs und Port Delacroix um und folgte
+    // Nebenquests; der sture Spieler soll zum Diner (summitCity.endspiel, 1.12.2026).
+    const daten = ladeSpieldaten();
+    const grund = leererAbenteuerstand(new Date(0), "Kim", null, false);
+    const quest = (kennung: string, erledigt: boolean) => ({
+      kennung,
+      schritt: 0,
+      erledigt,
+      angenommen: "2026-11-20T10:00:00.000Z",
+      erledigtAm: erledigt ? "2026-11-20T11:00:00.000Z" : null,
+    });
+    const namen = daten.quests.filter((q) => q.haupt).map((q) => q.kennung);
+    const bisher = namen.slice(0, namen.indexOf("desertSprings.versoehnung") + 1);
+    const stand = {
+      ...grund,
+      position: { karte: "desertSprings.antiquariat", x: 5, y: 5, richtung: "unten" as const },
+      besuchteOrte: ["mapleFalls", "cedarCreek", "riverton", "ironwood", "siliconBay"].concat([
+        "portDelacroix",
+        "desertSprings",
+      ]),
+      quests: [...bisher.map((k) => quest(k, true)), quest("siliconBay.fehlendeSeite", false)],
+    };
+    const stur = new Planer(daten, true).naechstes(stand);
+    const sonst = new Planer(daten).naechstes(stand);
+    expect(stur?.grund).toBe("Beginn von summitCity.endspiel");
+    expect(sonst?.grund).not.toBe("Beginn von summitCity.endspiel");
+  });
+});

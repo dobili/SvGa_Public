@@ -47,7 +47,9 @@ export function AufgabenSeite({
   return (
     <>
       <h3>{tSpiel("tagebuch.laufend")}</h3>
-      {laufend.length === 0 && <Leerlauf variablen={stand.dialogvariablen} />}
+      {!laufend.some((q) => questdaten(q.kennung)?.haupt === true) && (
+        <Leerlauf variablen={stand.dialogvariablen} leer={laufend.length === 0} />
+      )}
       <ul>
         {laufend.map((q) => {
           const quest = questdaten(q.kennung);
@@ -220,12 +222,20 @@ export function NotizenSeite({ stand, daten }: Seitendaten) {
 }
 
 /**
- * Keine Quest offen: „Was jetzt?“ mit dem nächsten Ziel (oberwelt/wasjetzt.ts), sonst „Gerade
- * nichts“. Spieltest „einstieg“, 15.11.2026: Ohne Ziel wusste das Kind nicht weiter.
+ * Keine Hauptquest offen: „Was jetzt?“ mit dem nächsten Ziel (oberwelt/wasjetzt.ts) über den
+ * Nebenquests, ohne jede Quest sonst „Gerade nichts“. Spieltest „einstieg“, 15.11.2026: Ohne Ziel
+ * wusste das Kind nicht weiter. Durchlauf 1.12.2026: Zwischen zwei Hauptquests führten alte
+ * Nebenquests aus Akt 1 in die Irre, deshalb steht der Hinweis auch neben Nebenquests.
  */
-function Leerlauf({ variablen }: { variablen: Abenteuerstand["dialogvariablen"] }) {
+function Leerlauf({
+  variablen,
+  leer,
+}: {
+  readonly variablen: Abenteuerstand["dialogvariablen"];
+  readonly leer: boolean;
+}) {
   const hinweis = wasJetzt(variablen);
-  if (!hinweis) return <p>{tSpiel("tagebuch.nichtsOffen")}</p>;
+  if (!hinweis) return leer ? <p>{tSpiel("tagebuch.nichtsOffen")}</p> : null;
   return (
     <p data-testid="abenteuer-was-jetzt">
       <strong>{tSpiel("tagebuch.wasJetzt")}</strong> {tSpiel(hinweis)}

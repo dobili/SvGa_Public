@@ -108,7 +108,11 @@ export class Planer {
   private dingeSig = "";
   private readonly dingeMerker = new Map<string, Ding[]>();
 
-  constructor(private readonly daten: Spieldaten) {
+  /** `nurHauptquest`: stur der Hauptquest folgen (DURCHLAUF_NUR_HAUPTQUEST=1, naechstes). */
+  constructor(
+    private readonly daten: Spieldaten,
+    private readonly nurHauptquest = false,
+  ) {
     this.bilder = daten.orte.flatMap((ort) =>
       ort.karten.map((k) =>
         kartenbildAus(
@@ -185,7 +189,7 @@ export class Planer {
   }
 
   /** Ziele aus dem Zielhinweis des Spiels und dem Beginn der nächsten Hauptquest. */
-  private hinweise(stand: Abenteuerstand, art: "haupt" | "rest"): Ziel[] {
+  private hinweise(stand: Abenteuerstand, art: "haupt" | "rest" | "stur"): Ziel[] {
     // Versuche zählen je Queststand und je Ort, an dem der Held steht: Ein Fehlversuch in
     // Riverton soll den Weg von Ironwood aus nicht verbrauchen.
     const hier = findeKarte(this.daten, stand.position.karte)?.ort.kennung ?? "";
@@ -202,9 +206,10 @@ export class Planer {
     // Anfänge, die in der Geschichte erst später dran sind (der Epilog in Maple Falls), kommen
     // nach den laufenden Nebenquests: Sonst lief der Spieler zum Epilog, während die Hauptquest
     // auf eine Nebenquest wartete (Mira auf den Brief von Mr. Okoro, 20.11.2026).
-    const anfaenge = art === "rest" ? this.naechsteHauptquests(stand) : [];
+    // „stur“ (nurHauptquest): nur die Anfänge, die jetzt dran sind, keine Nebenquests.
+    const anfaenge = art === "haupt" ? [] : this.naechsteHauptquests(stand);
     const angaben: { a: Zielangabe; grund: string }[] = anfaenge.filter((h) => !h.spaeter);
-    for (const { q, d } of laufend) {
+    for (const { q, d } of art === "stur" ? [] : laufend) {
       const schritt = d?.schritte[q.schritt] as Schritt | undefined;
       const a =
         schritt && (d?.haupt === true) === (art === "haupt")
@@ -212,7 +217,7 @@ export class Planer {
           : null;
       if (a) angaben.push({ a, grund: art === "haupt" ? "Zielhinweis" : "Zielhinweis Nebenquest" });
     }
-    angaben.push(...anfaenge.filter((h) => h.spaeter));
+    if (art === "rest") angaben.push(...anfaenge.filter((h) => h.spaeter));
     if (art === "haupt" && laufend.length === 0) {
       // Lücke zwischen zwei Quests: das Ziel aus „Was jetzt?“ (wie im Spiel).
       angaben.push(...zielangaben(stand, daten).map((a) => ({ a, grund: "Zielhinweis" })));
@@ -372,6 +377,11 @@ export class Planer {
       (z.karte === stand.position.karte || this.weg(stand, z.karte) !== null);
     const hauptziel = this.hinweise(stand, "haupt").find(erreichbar);
     if (hauptziel) return hauptziel;
+    // Sturer Spieler: gleich zum Beginn der nächsten Hauptquest, die dran ist (Ab Akt 4 zog der
+    // Lauf sonst Nebenquests vor, 1.12.2026); danach wie sonst, weil manche Hauptquest auf eine
+    // Nebenquest wartet (Mira auf den Brief von Mr. Okoro).
+    const stur = this.nurHauptquest ? this.hinweise(stand, "stur").find(erreichbar) : undefined;
+    if (stur) return stur;
     // Der Hinweis der Hauptquest führt gerade nicht weiter (Tür zu, schon alles versucht): erst
     // im Ort umsehen, wie ein Mensch es täte, bevor es zu Nebenquests und fernen Anfängen geht.
     const imOrt = this.umsehen(stand, "ort");

@@ -196,6 +196,9 @@ function gehoertZurWelt(k: Knopf): boolean {
     /^Nach (oben|unten|links|rechts)$/.test(k.text) ||
     k.kennung === "abenteuer-aktion" ||
     k.kennung === "abenteuer-menueknopf" ||
+    // Sonnenstand in der Kopfleiste (seit 0.3.60): Ohne diese Zeile hielt der Durchlauf ihn für
+    // ein Fenster und tippte ihn endlos an (Durchlauf 1.12.2026, Finale).
+    k.kennung === "abenteuer-sonnenstand" ||
     k.klasse.includes("abenteuer-tagebuchknopf") ||
     k.klasse.includes("abenteuer-tischblase") ||
     k.klasse.includes("abenteuer-sprechkopf-zeile")

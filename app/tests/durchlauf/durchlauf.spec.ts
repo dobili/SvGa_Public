@@ -233,7 +233,7 @@ test("Spieler-Durchlauf des Schach-Abenteuers", async () => {
     eilig: new Eiliger(),
   };
   const daten = ladeSpieldaten();
-  const planer = new Planer(daten);
+  const planer = new Planer(daten, process.env.DURCHLAUF_NUR_HAUPTQUEST === "1");
   const g = neuesFenstergedaechtnis();
   const rueck = new Rueckmeldungsbeobachter();
   if (STAND_DATEI) await spieleStandEin(seite, daten, messung);

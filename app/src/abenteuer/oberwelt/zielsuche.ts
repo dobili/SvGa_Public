@@ -111,8 +111,10 @@ export function zielangabe(
 
 /**
  * Die Zielangaben der laufenden Quests in der Reihenfolge, in der der Hinweis sie versucht:
- * Hauptquests vor Nebenquests, jeweils die zuletzt angenommene zuerst; ohne laufende Quest das
- * Ziel aus „Was jetzt?“. Beispiel: nach dem Abend mit Mama ohne Quest → Brett im Zimmer.
+ * Hauptquests vor Nebenquests, jeweils die zuletzt angenommene zuerst; ohne laufende Hauptquest
+ * zuerst das Ziel aus „Was jetzt?“ (Durchlauf 1.12.2026: sonst führten alte Nebenquests aus Akt 1
+ * zwischen zwei Hauptquests in die Irre). Beispiel: nach dem Abend mit Mama ohne Quest → Brett im
+ * Zimmer.
  */
 export function zielangaben(stand: Abenteuerstand, daten: Spieldaten): Zielangabe[] {
   const laufend = stand.quests
@@ -128,9 +130,9 @@ export function zielangaben(stand: Abenteuerstand, daten: Spieldaten): Zielangab
     const angabe = schritt ? zielangabe(schritt, daten, stand.dialogvariablen) : null;
     return angabe ? [angabe] : [];
   });
-  if (laufend.length > 0) return angaben;
+  if (laufend.some(({ d }) => d?.haupt === true)) return angaben;
   const ziel = lueckenziel(stand.dialogvariablen)?.angabe;
-  return ziel ? [ziel] : [];
+  return ziel ? [ziel, ...angaben] : angaben;
 }
 
 /**

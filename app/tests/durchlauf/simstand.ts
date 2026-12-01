@@ -127,6 +127,8 @@ export function standAus(daten: Spieldaten, datei: string): Abenteuerstand {
       punkte: 1,
       moeglich: 1,
     })),
-    dialogvariablen: variablen,
+    // Wer Münzen hat, hat ihre Erklärung schon gelesen (erklaerungen.ts); sonst begrüßte die App
+    // den Lauf ab Akt 4 mit „Deine ersten Münzen!“ (Durchlauf 1.12.2026).
+    dialogvariablen: sim.muenzen > 0 ? { ...variablen, muenzenErklaert: true } : variablen,
   };
 }

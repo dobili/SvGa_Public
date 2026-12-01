@@ -5,7 +5,8 @@
  */
 import { describe, expect, it } from "vitest";
 import { Eiliger } from "./eilig";
-import { merkeWahl, neuesFenstergedaechtnis, waehleAntwort } from "./fenster";
+import { fensterknoepfe, merkeWahl, neuesFenstergedaechtnis, waehleAntwort } from "./fenster";
+import type { Knopf, Lage } from "./lage";
 
 describe("Antwortwahl", () => {
   it("nimmt die Wiederholung einmal, danach den Aufschub", () => {
@@ -51,5 +52,24 @@ describe("Antwortwahl", () => {
     const wahlen = ["Mit dem Fahrer reden", "Zur Haltestelle sehen"];
     const gewaehlt = Array.from({ length: 4 }, () => waehleAntwort(g, frage, wahlen));
     expect(gewaehlt).toEqual([0, 1, 0, 1]);
+  });
+});
+
+describe("Fensterknöpfe", () => {
+  it("zählt den Sonnenstand zur Welt, nicht zu einem Fenster (Durchlauf 1.12.2026)", () => {
+    // Der Lauf hielt den Sonnenstand der Kopfleiste für ein offenes Fenster und tippte ihn endlos.
+    const knopf = (text: string, kennung: string | null, klasse = ""): Knopf => ({
+      x: 0,
+      y: 0,
+      text,
+      kennung,
+      klasse,
+      fenster: null,
+    });
+    const knoepfe = [
+      knopf("Tageszeit: Morgen.", "abenteuer-sonnenstand", "abenteuer-sonnenstand-knopf"),
+      knopf("Nach oben", null),
+    ];
+    expect(fensterknoepfe({ knoepfe } as unknown as Lage)).toEqual([]);
   });
 });

@@ -10,7 +10,9 @@
  *   DURCHLAUF_ORDNER=/tmp/durchlauf DURCHLAUF_MINUTEN=60 CHROMIUM_PFAD=… \
  *     npx playwright test --config playwright.durchlauf.config.ts
  * Weitere Angaben: DURCHLAUF_FORMAT=hoch|quer (Vorgabe hoch), DURCHLAUF_EINGABE=kreuz|tasten
- * (Vorgabe kreuz), DURCHLAUF_BIS_AKT=N (hört auf, sobald Akt N beginnt).
+ * (Vorgabe kreuz), DURCHLAUF_BIS_AKT=N (hört auf, sobald Akt N beginnt),
+ * DURCHLAUF_NUR_HAUPTQUEST=1 (folgt stur der Hauptquest: nach dem Zielhinweis gleich zum Beginn
+ * der nächsten Hauptquest, vor Umsehen und Nebenquests; planer.ts).
  */
 import { defineConfig } from "@playwright/test";
 

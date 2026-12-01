@@ -5,13 +5,15 @@
  * Warum: Ob eine Figur erreichbar ist und ein Übergang reagiert, zeigt nur der Held, der wirklich
  * mit gehaltenem Steuerkreuz läuft. Gemessen wird dabei die Zeit, die der Finger auf dem Kreuz
  * liegt (Laufzeit im Spiel).
- * Abhängigkeiten: eingabe.ts, lage.ts, welt.ts, oberwelt/uebergangslauf.ts (kürzester Weg).
+ * Abhängigkeiten: ablenkung.ts, eingabe.ts, lage.ts, wegsuche.ts, welt.ts.
  * Beispiel: geheZu(lauf, wissen, [{ x: 5, y: 9 }]) → "da", wenn der Held auf (5, 9) steht.
  */
-import { kuerzesterWeg, type Kachelort } from "../../src/abenteuer/oberwelt/uebergangslauf";
+import type { Kachelort } from "../../src/abenteuer/oberwelt/uebergangslauf";
+import { abgelenkt, feinschritt } from "./ablenkung";
 import { halteRichtung, lasseRichtung, type Lauf, type Richtung } from "./eingabe";
-import { ausgerollt, feldAus, liesLage } from "./lage";
+import { ausgerollt, bereiteLage, feldAus, liesLage } from "./lage";
 import type { Kartenwissen } from "./welt";
+import { harteKacheln, sucheWeg } from "./wegsuche";
 
 /** Versatz je Richtung. */
 export const VERSATZ: Readonly<Record<Richtung, Kachelort>> = {
@@ -171,44 +173,6 @@ async function ruettle(lauf: Lauf, hier: Kachelort, richtung: Richtung): Promise
 export type Gang = "da" | "keinWeg" | "fenster" | "aufgehalten";
 
 /**
- * Kacheln je Kartendatei, in die der Held nicht hineinkam, obwohl sie nach den Kartendaten frei
- * sind (Kollision fein: die Mitte hat Platz, aber nicht von jeder Seite). Sie gelten für den Rest
- * des Laufs als Umweg wert; Felder, auf denen Statisten und Tiere laufen, zählen nicht dazu.
- */
-const harteKacheln = new Map<string, Set<string>>();
-
-/**
- * Sucht den Weg in drei Stufen: zuerst nur über ganz freie Kacheln, ohne Übergangsfelder und ohne
- * bekannte harte Kacheln; dann mit den Kacheln der Kollision fein; zuletzt auch über Übergangsfelder
- * (manche Wege führen nur über eine Türschwelle).
- */
-function sucheWeg(
-  wissen: Kartenwissen,
-  hier: Kachelort,
-  ziele: readonly Kachelort[],
-  gesperrt: ReadonlySet<string>,
-): Kachelort[] | null {
-  const hart = harteKacheln.get(wissen.datei) ?? new Set<string>();
-  const offen = (x: number, y: number) => !gesperrt.has(`${x},${y}`);
-  const ohneTuer = (x: number, y: number) => !wissen.uebergangsfelder.has(`${x},${y}`);
-  const stufen: ((x: number, y: number) => boolean)[] = [
-    (x, y) => wissen.freiStreng(x, y) && offen(x, y) && ohneTuer(x, y) && !hart.has(`${x},${y}`),
-    (x, y) => wissen.frei(x, y) && offen(x, y) && ohneTuer(x, y),
-    (x, y) => wissen.frei(x, y) && offen(x, y),
-  ];
-  // Zielfelder zählen in jeder Stufe als frei (ein Übergang ist selbst ein Übergangsfeld); sonst
-  // fände erst die letzte Stufe den Weg zur Tür und liefe dabei quer über fremde Türschwellen.
-  const zielfelder = new Set(ziele.map((z) => `${z.x},${z.y}`));
-  for (const stufe of stufen) {
-    const frei = (x: number, y: number) =>
-      (zielfelder.has(`${x},${y}`) && offen(x, y)) || stufe(x, y);
-    const weg = kuerzesterWeg(frei, hier, ziele);
-    if (weg) return weg;
-  }
-  return null;
-}
-
-/**
  * Geht zu einem der Zielfelder. Wird der Held aufgehalten (Statist, Tier, Figur, die im
  * Kartenwissen fehlt, feine Kollision), gilt die Kachel vor ihm für diesen Gang als gesperrt, und
  * er plant um.
@@ -223,7 +187,7 @@ export async function geheZu(
   const gesperrt = new Set<string>();
   let szene: string | undefined;
   for (let umweg = 0; umweg <= MAX_UMWEGE; umweg++) {
-    const lage = await liesLage(lauf.seite);
+    const lage = await bereiteLage(lauf.seite);
     const hier = feldAus(lage.kachel);
     if (!hier || !lage.kreuz || lage.dialog) return "fenster";
     // Neue Szene (Tür im Vorbeigehen ausgelöst): Die Kachel gehört schon zur neuen Karte, das
@@ -243,15 +207,22 @@ export async function geheZu(
     if (!weg) return gesperrt.size > 0 ? "aufgehalten" : "keinWeg";
     const { richtung, kacheln } = geradesStueck(weg);
     const ende = kacheln[kacheln.length - 1] as Kachelort;
-    const halt = await halteBis(lauf, richtung, ende, kacheln);
+    // Ein einzelner Schritt mit gehaltenem Kreuz rollt über das Ziel hinaus (Pixellauf): tippen.
+    const halt =
+      kacheln.length === 2
+        ? await feinschritt(lauf, richtung, ende)
+        : await halteBis(lauf, richtung, ende, kacheln);
     if (process.env.DURCHLAUF_SPUR) {
       const nach = (await liesLage(lauf.seite)).kachel;
       lauf.messung.log(
         `    Stück ${hier.x},${hier.y} ${richtung} bis ${ende.x},${ende.y}: ${halt}, steht auf ${nach}`,
       );
     }
-    // Abseits des Wegs heißt meist: Die Karte hat gewechselt (Tür gestreift); neu planen lassen.
-    if (halt === "fenster" || halt === "abseits") return "fenster";
+    if (halt === "fenster") return "fenster";
+    // Weg verlassen: Kartenwechsel (neu planen lassen) oder Ablenkung (ablenkung.ts).
+    const gang = { szene, weg: [hier, ...kacheln], richtung, ziele };
+    if (halt === "abseits" && (await abgelenkt(lauf, gang, gesperrt)) === "karte") return "fenster";
+    if (halt === "abseits") continue;
     if (halt === "ziel") {
       umweg--;
       continue;

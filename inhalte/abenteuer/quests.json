@@ -2240,7 +2240,16 @@
           "ziel": {
             "karte": "erinnerungSiedlung.huette",
             "objekt": "kerze"
-          }
+          },
+          "umwege": [
+            {
+              "wenn": "nicht abzeichenGefunden",
+              "ziel": {
+                "karte": "ghostTown.saloon",
+                "objekt": "abzeichen"
+              }
+            }
+          ]
         },
         {
           "text": "quest.fernpartie.schritt3",

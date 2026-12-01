@@ -17,6 +17,7 @@
 EXTERNAL setzeSzene(kennung)
 EXTERNAL reise(karte, ausloeser)
 
+VAR fahrradErhalten = false
 VAR held = "Du"
 VAR brettBeruehrt = false
 VAR ankunftGesehen = false
@@ -281,7 +282,7 @@ Und wenn ich gewinne, räumst du die Spülmaschine aus. #sprecher:mutter #stimmu
 {
 // Lektorat 19.11.2026: Nach der Meisterschaft spricht Mama nicht mehr davor.
 - abschiedGesehen:
-    {~Dein Partieformular hängt am Kühlschrank. Neben meinem von damals.|Joe hat dein Foto aus der Arena in einen Rahmen aus Stahl gesteckt. Es hängt jetzt im Werk.|Ich bin stolz auf dich, weißt du das? Nicht wegen des Pokals.} #sprecher:mutter #stimmung:froh
+    {~Dein Partieformular hängt am Kühlschrank. Neben meinem von damals.|Joe hat dein Foto aus der Arena in einen Rahmen aus Stahl gesteckt. Es hängt jetzt in seiner Garage, über dem Stahlbrett.|Ich bin stolz auf dich, weißt du das? Nicht wegen des Pokals.} #sprecher:mutter #stimmung:froh
 - endeAkt3Gesehen:
     {~Ich hab auf Station erzählt, dass du gegen eine Großmeisterin spielst. Die halbe Nachtschicht weiß es jetzt.|Dein Partieformular hängt am Kühlschrank. Neben meinem von damals.|Grundreihe, und dann spiel, wie du willst. Ich bin stolz auf dich, weißt du das?} #sprecher:mutter #stimmung:froh
 - tiefpunktGesehen:
@@ -447,6 +448,7 @@ Zum ersten Mal seit Riverton interessiert ihn etwas mehr als die Tische. #sprech
 // Anwesenheit (Befund des Autors, 25.11.2026): Juno sprach hier im Wohnzimmer, stand aber draußen
 // vor der Tür. Jetzt klingelt sie, {held} geht hinaus, und das Gespräch mit dem Rad führt sie vor
 // dem Haus (maple-falls-aussen.juno_fahrrad).
-Am Samstag klingelt draußen eine Fahrradklingel. Vor der Haustür wartet Juno mit dem grünen Rad. #sprecher:erzaehler #klang:fahrradklingel #geraeusch:aus
+// Lektorat 1.12.2026: Das grüne Rad ist {held}s eigenes, wenn Mrs. Albescu es geschenkt hat (Nebenquest).
+Am Samstag klingelt draußen eine Fahrradklingel. Vor der Haustür wartet Juno{fahrradErhalten:, schon neben deinem grünen Rad| mit einem geliehenen grünen Rad}. #sprecher:erzaehler #klang:fahrradklingel #geraeusch:aus
 ~ reise("mapleFalls.aussen", "start")
 -> END

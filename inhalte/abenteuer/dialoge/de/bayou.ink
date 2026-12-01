@@ -13,6 +13,7 @@
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibFund(kennung)
 
+VAR hatGummistiefel = false
 VAR theronGetroffen = false
 VAR varianteNebelschachGelernt = false
 VAR ausgangBayouNebelschach = ""
@@ -206,7 +207,8 @@ Ein flaches Boot mit einem Propeller so groß wie ein Scheunentor. Auf der Bank 
 // Nur beim ersten Mal ein Satz; danach geht der Held ohne Unterbrechung durch.
 {hochwasserGesehen: -> END}
 ~ hochwasserGesehen = true
-Das Wasser steht knöcheltief über den Planken. Mit Gummistiefeln geht es, langsam. #sprecher:erzaehler
+// Lektorat 1.12.2026: Den Bayou erreicht man im Sommer auch ohne Gummistiefel.
+Das Wasser steht knöcheltief über den Planken. {hatGummistiefel:Mit Gummistiefeln geht es, langsam.|Es ist warm. Du ziehst die Schuhe aus und gehst barfuß, langsam.} #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Sammelstränge (Dokument 15, Abschnitt 1)

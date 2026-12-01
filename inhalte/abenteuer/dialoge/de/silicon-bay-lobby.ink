@@ -187,7 +187,7 @@ Mein Vater sagt, die Seite war schon immer weg. #sprecher:victor #stimmung:nachd
 // Victor zählt die Generationen ab; Juno macht das Foto (Kapitel 32).
 === vitrine_victor ===
 {rv_Er} hält den Kopf ein wenig schief. #sprecher:erzaehler
-Mein … der Vater vom Vater vom Großvater meines Vaters. Er hat Brücken gebaut. #sprecher:victor #stimmung:nachdenklich
+Mein … der Urgroßvater vom Großvater meines Vaters. Er hat Brücken gebaut. #sprecher:victor #stimmung:nachdenklich
 Er soll Schach gespielt haben. Per Post, mit irgendwem aus dem Süden. #sprecher:victor #stimmung:nachdenklich
 Mein Vater sagt, es war die einzige Zeitverschwendung, die er sich erlaubt hat. #sprecher:victor #stimmung:bitter
 -> vitrine_foto

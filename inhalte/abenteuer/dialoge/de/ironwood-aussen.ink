@@ -377,7 +377,7 @@ Nach kurzem Überlegen ein Fragezeichen dahinter. Mit Glitzer. #sprecher:erzaehl
 // ---------------------------------------------------------------- Gegenstände
 
 === eisenwarenfenster ===
-Im Fenster von Ednas Laden: Schrauben in Gläsern, drei Laternen, eine Fahrradkette und ein handgeschriebenes Schild „Das hält“. #sprecher:erzaehler
+Im Fenster des Eisenwarenladens: Schrauben in Gläsern, drei Laternen, eine Fahrradkette und ein handgeschriebenes Schild „Das hält“. #sprecher:erzaehler
 -> END
 
 === kreidebrett ===

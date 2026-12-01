@@ -189,6 +189,14 @@ Fehler melden.
 
 ### Spiel: überall, nebenbei beim Durchspielen
 
+- [ ] N2873. **Lektorat Akt 2 bis 4 (1.12.2026):** Ganz gelesen, 13 Logikbrüche behoben, unter
+      anderem: Juno wartet mit deinem grünen Rad nur, wenn Mrs. Albescu es dir geschenkt hat;
+      Ambrose spricht im Wüstenzug nur, wenn der Klavierdeckel offen ist; Henri reagiert anders,
+      wenn du nach der Versöhnung zu ihm kommst; der Brief im Antiquariat setzt den Postsack nicht
+      mehr voraus; Ward lebt dreißig Jahre oben (wie Haraldsens Studie); Juno sitzt in der Arena
+      neben der Glastür; Big Joes Foto hängt in seiner Garage; im Bayou ohne Gummistiefel ist von
+      Schuhen die Rede. Schon umgesetzt, Widerspruch genügt. **Antwort:** „N2873 ok“ oder was
+      stört.
 - [ ] N2872. **Großer Durchgang (1.12.2026), alles ohne PixelLab:**
       (a) Stadtpark: Abernathys Schachbrett liegt jetzt auf der Bank am Teich, nicht mehr neben
       ihm; er gibt einen Hinweis. Weitere Logikfehler behoben (Uhr in Cedar Creek, Clubtagebuch,

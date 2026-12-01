@@ -16,6 +16,7 @@ VAR okoroGetroffen = false
 VAR dotOkoroErzaehlt = false
 VAR siegelBestanden = false
 VAR gefundenUmschlag = false
+VAR umschlagGeoeffnet = false
 VAR briefGelesen = false
 VAR held = "Du"
 // Gutachten M1.10: Wer „Nicht jetzt“ wählt, hört die Kellerszene nicht noch einmal.
@@ -59,9 +60,11 @@ Sieben Kisten. In der vierten Briefe, gebündelt mit Schnur, jedes Bündel ein J
 Die Schrift darauf ist schräg und ungeduldig. Meine. #sprecher:ambrose #stimmung:still #bild:aus
 Er hat sie aufgehoben. Jeden. #sprecher:ambrose #stimmung:still
 Unter dem Bündel 1866 liegt ein einzelnes Blatt, zweimal gefaltet, mit Wachs verschlossen. Ins Wachs ist eine Stellung gedrückt. #sprecher:erzaehler
-Wieder eine Fesselung. Eine andere, schwerer. #sprecher:erzaehler
+// Lektorat 1.12.2026: Postsack und leerer Umschlag kennt nur, wer das Siegel in Ironwood gelöst hat
+// (Nebenquest ironwood.postsack).
+{umschlagGeoeffnet:Wieder eine Fesselung. Eine andere, schwerer.|Eine Fesselung, und keine leichte.} #sprecher:erzaehler
 Wer mit der Post spielte, drückte dem anderen eine Stellung aufs Siegel. Wer sie nicht löste, hatte den Brief nicht verdient. #sprecher:ambrose #stimmung:nachdenklich
-Er hat ihn versiegelt und nicht in den Umschlag gelegt. Der Umschlag ging leer hinaus. #sprecher:ambrose #stimmung:ueberrascht
+{umschlagGeoeffnet:Er hat ihn versiegelt und nicht in den Umschlag gelegt. Der Umschlag ging leer hinaus.|Er hat ihn versiegelt. Und dann ist er hier liegen geblieben, statt zu mir zu reisen.} #sprecher:ambrose #stimmung:ueberrascht
 Hale. Der Mann, der jede Niete signiert. #sprecher:ambrose #stimmung:ueberrascht
 * [„Ein Fehler.“]
 - Sein einziger, soweit ich weiß. #sprecher:ambrose #stimmung:lachtOhneSpott
@@ -98,7 +101,7 @@ Mut. Er schreibt, es war Mut. #sprecher:ambrose #stimmung:ueberrascht
 Der Mann, der es „bemerkenswert unnötig“ genannt hat. #sprecher:ambrose #stimmung:ueberrascht
 * [„Er hat sich geschämt.“]
 - Sieben Jahre lang. Und ich habe ihn sieben Jahre lang gehasst, für ein einziges Wort. #sprecher:ambrose #stimmung:bitter
-Wir waren zwei Dickköpfe, {held}. Zwei Dickköpfe, und zwischen uns ein Land und ein Postmeister mit Fieber. #sprecher:ambrose #stimmung:lachtOhneSpott
+Wir waren zwei Dickköpfe, {held}. Zwei Dickköpfe, und zwischen uns ein Land und {umschlagGeoeffnet:ein Postmeister mit Fieber|ein Brief, der nie abging}. #sprecher:ambrose #stimmung:lachtOhneSpott
 Er hat auf mich gewartet und ich auf ihn. Und jeder hat gedacht, der andere schweigt. #sprecher:ambrose #stimmung:nachdenklich
 * [„Wie Big Joe und Mama.“]
 - Wie die halbe Welt, fürchte ich. #sprecher:ambrose #stimmung:laechelt
@@ -106,7 +109,7 @@ Auf der Rückseite stehen vier Züge, sauber untereinander. #sprecher:erzaehler
 Neunundzwanzig bis zweiunddreißig. Zur Kontrolle. #sprecher:ambrose #stimmung:nachdenklich
 Damit wir dieselbe Stellung aufbauen, wenn ich ankomme. #sprecher:ambrose #stimmung:nachdenklich
 Zwei Umschläge am selben Dienstag. Der mit dem Zug kam an. #sprecher:ambrose #stimmung:bitter
-Der mit der Einladung blieb leer in einem Postsack liegen. #sprecher:ambrose #stimmung:bitter
+{umschlagGeoeffnet:Der mit der Einladung blieb leer in einem Postsack liegen.|Die Einladung ist nie abgegangen.} #sprecher:ambrose #stimmung:bitter
 Den Brief hat er auf seinem Tisch gefunden, als es zu spät war, und nie geöffnet. #sprecher:ambrose #stimmung:still
 Seine Antwort auf meinen letzten Zug hat er nie abgeschickt. An wen auch. #sprecher:ambrose #stimmung:still
 Sie steht auf der Seite, die fehlt. #sprecher:ambrose #stimmung:still

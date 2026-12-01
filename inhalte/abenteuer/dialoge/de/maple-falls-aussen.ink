@@ -22,6 +22,7 @@
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL reise(karte, ausloeser)
 
+VAR fahrradErhalten = false
 VAR ankunftIronwoodGesehen = false
 VAR verbotGesehen = false
 VAR junoFahrradGesehen = false
@@ -129,7 +130,8 @@ Du drehst dich um. #sprecher:erzaehler #schwenk:held #gehe:juno>held
     Das Rad steht bereit. Der Zug wartet nicht. #sprecher:juno #stimmung:laechelt
 - else:
     ~ junoFahrradGesehen = true
-    Juno sitzt schon auf dem Gepäckträger des grünen Fahrrads. #sprecher:erzaehler #klang:fahrradklingel
+    // Lektorat 1.12.2026: ohne Albescus Geschenk (Nebenquest) ein geliehenes Rad, sonst {held}s eigenes.
+    Juno sitzt schon auf dem Gepäckträger {fahrradErhalten:deines grünen Rads, eine Hand an der Schmetterlingsklingel|eines grünen Fahrrads, das sie sich beim Nachbarn geliehen hat}. #sprecher:erzaehler #klang:fahrradklingel
     Ich frag gar nicht. Ich komm einfach mit. #sprecher:juno #stimmung:froh
     Bis Riverton nimmt uns der Zug mit, Räder dürfen mit. Ab da immer am Kanal entlang, bis Ironwood. #sprecher:juno #stimmung:froh
 }

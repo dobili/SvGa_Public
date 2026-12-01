@@ -42,6 +42,9 @@ VAR angesehenLaptop = false
 VAR abschiedGesehen = false
 // Aus port-delacroix-musikhaus.ink: Das Schild hängt, das Musikhaus ist eröffnet. Hier nur gelesen.
 VAR musikhausOffen = false
+// Aus weg-delacroix-desert.ink: Die Versöhnung am Felsbogen. Lektorat 1.12.2026: Wer erst danach
+// zu Henri kommt, hat Ambrose schon wieder; Schweigen und offene Antwort passen dann nicht mehr.
+VAR versoehnungGesehen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
@@ -87,10 +90,14 @@ Ich fand, er sieht nett aus. #sprecher:henri #stimmung:laechelt
     Du kennst das Gesicht. #sprecher:erzaehler #musik:aus #pause:2
     -> tuer
 }
-Der Deckel des Geigenkastens ist zu. Du hast ihn nicht angerührt. #sprecher:erzaehler #musik:aus #pause:2
+{versoehnungGesehen:
+    Ambrose steht neben dir vor dem Foto. Er sagt lange nichts. #sprecher:erzaehler #musik:aus #pause:2
+- else:
+    Der Deckel des Geigenkastens ist zu. Du hast ihn nicht angerührt. #sprecher:erzaehler #musik:aus #pause:2
+}
 Das bin ich. #sprecher:ambrose #stimmung:still #musik:ambrose.verstimmt
 * [Hinsehen]
-- Du siehst ihn, zum ersten Mal seit sechs Tagen: schmal, hochgeschlossen, blasser als früher. #sprecher:erzaehler
+- {versoehnungGesehen:Du siehst vom Foto zu ihm und zurück: dasselbe schmale Gesicht, derselbe hohe Kragen.|Du siehst ihn, zum ersten Mal seit sechs Tagen: schmal, hochgeschlossen, blasser als früher.} #sprecher:erzaehler
 Ich erinnere mich an den Tag. Man musste eine Minute lang nicht atmen. #sprecher:ambrose #stimmung:nachdenklich
 Ich habe an einen Zug gedacht. #sprecher:ambrose #stimmung:nachdenklich
 Henri hört ihn nicht. Er leimt. #sprecher:erzaehler
@@ -110,7 +117,7 @@ Papa, wo ist mein Ladekabel … Schach? #sprecher:celeste #stimmung:ueberrascht
 Das ist doch was für alte Leute. #sprecher:celeste #stimmung:ueberrascht
 {abschiedGesehen: -> END}
 Für sehr alte. #sprecher:ambrose #stimmung:lacht
-Du musst lachen. Es ist das erste Mal seit der Turnhalle. #sprecher:erzaehler
+Du musst lachen. {versoehnungGesehen:Ambrose auch.|Es ist das erste Mal seit der Turnhalle.} #sprecher:erzaehler
 -> END
 
 === henri_alltag ===
@@ -196,13 +203,21 @@ Und hier hängt mein Gesicht an der Wand, keiner weiß, wem es gehört, und sie 
 * [„Macht dir das nichts aus?“]
 - Doch. Ein wenig. #sprecher:ambrose #stimmung:lacht
 Aber weniger, als ich dachte. #sprecher:ambrose #stimmung:lacht
-Er sieht dich an, richtig, zum ersten Mal seit einer weißen, flackernden Nacht. #sprecher:erzaehler
+{not versoehnungGesehen:
+    Er sieht dich an, richtig, zum ersten Mal seit einer weißen, flackernden Nacht. #sprecher:erzaehler
+}
 Es reicht, dass es Menschen gibt, die weitermachen. Mit Klavieren. #sprecher:ambrose #stimmung:laechelt #pause
 Mit dir. #sprecher:ambrose #stimmung:froh #musik:ambrose.held
 * [Nichts sagen können]
-- Ich schulde dir eine Antwort. Auf eine Frage. #sprecher:ambrose #stimmung:nachdenklich
+- {versoehnungGesehen: -> antwort_gegeben}
+Ich schulde dir eine Antwort. Auf eine Frage. #sprecher:ambrose #stimmung:nachdenklich
 Ich habe sie noch nicht. #sprecher:ambrose #stimmung:nachdenklich
 Aber ich weiß jetzt, dass ich sie am falschen Ort gesucht habe. #sprecher:ambrose #stimmung:nachdenklich
+-> END
+
+// Lektorat 1.12.2026: Nach der Versöhnung am Felsbogen ist die Antwort schon gegeben.
+= antwort_gegeben
+Am Felsbogen habe ich dir gesagt, was schöner ist. Hier sehe ich, dass es stimmt. #sprecher:ambrose #stimmung:nachdenklich
 -> END
 
 === celeste_alltag ===

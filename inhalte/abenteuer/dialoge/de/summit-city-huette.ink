@@ -21,6 +21,7 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibKarte(kennung)
 EXTERNAL setzeZustand(gegner, faktor, grund)
 
+VAR ausgangWegDesertSummitKoenigsrennen = ""
 VAR rivalin = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
@@ -263,7 +264,8 @@ Jetzt zeig mir, wie. #sprecher:ward #stimmung:nachdenklich
 - Wo habe ich verloren? Nicht der Zug. #sprecher:ward #stimmung:nachdenklich
 Der Gedanke. #sprecher:ward #stimmung:nachdenklich
 * [Den König aus der Ecke zeigen]
-- Du zeigst ihr, dass du ein Jahr gelernt hast, ihn zu verstecken. Dass ein Fernfahrer dir gezeigt hat, wie er läuft. #sprecher:erzaehler
+// Lektorat 1.12.2026: Earls Königsrennen am Diner ist eine Nebenbegegnung; ohne sie kein Fernfahrer.
+- Du zeigst ihr, dass du ein Jahr gelernt hast, ihn zu verstecken.{ausgangWegDesertSummitKoenigsrennen != "": Dass ein Fernfahrer dir gezeigt hat, wie er läuft.| Und dass er im Endspiel laufen muss.} #sprecher:erzaehler
 Dass du gezählt hast, so gut du konntest, und dann gegangen bist. #sprecher:erzaehler
 Du hast gehofft. #sprecher:ward #stimmung:ueberrascht
 * [„Ja.“]
@@ -412,7 +414,7 @@ Draußen ruft der Mann im grauen Anzug, dann rennende Schritte auf dem Pfad. Auf
 Ward hebt den schwarzen König auf und stellt ihn zurück. #sprecher:erzaehler #pause
 {rv_Er} spielt, als wäre {rv_er} nicht da. #sprecher:ward #stimmung:nachdenklich
 * [„{rv_Er} hat die Brücke gesehen. {rv_Er} wusste es.“]
-- Natürlich wusste {rv_er} es. {rv_Er} ist {rivalin:die Begabteste, die|der Begabteste, den} ich in zwanzig Jahren hier oben hatte. #sprecher:ward #stimmung:nachdenklich
+- Natürlich wusste {rv_er} es. {rv_Er} ist {rivalin:die Begabteste, die|der Begabteste, den} ich in dreißig Jahren hier oben hatte. #sprecher:ward #stimmung:nachdenklich
 {rv_Er} hat sich selbst nicht geglaubt. Jemand hat {rv_ihm} sehr gründlich beigebracht, sich nicht zu glauben. #sprecher:ward #stimmung:bitter
 Worauf wartest du? Ich bin vierundsechzig. #sprecher:ward #stimmung:nachdenklich
 Ich renne keinem mehr nach. #sprecher:ward #stimmung:nachdenklich

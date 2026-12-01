@@ -235,7 +235,8 @@ Ich hab seit zwei Jahren keine Turnierpartie allein gespielt. Ich weiß nicht, w
 ~ pauseNachRunde2Gesehen = true
 ~ temp halbzeit = punkt(ausgangCapitalArenaRunde1) + punkt(ausgangCapitalArenaRunde2)
 Die Turnierleiterin ruft eine Pause aus. Sofort wird die Halle laut, wie eine Klasse, wenn die Lehrerin hinausgeht. #sprecher:erzaehler
-Juno sitzt auf der untersten Stufe der Tribüne, auf jedem Knie ein Tagebuch. #sprecher:erzaehler
+// Lektorat 1.12.2026: Juno sitzt auf der Karte (19, 18) neben der Glastür am Boden, nicht auf der Tribüne.
+Juno sitzt neben der Glastür auf dem Boden, auf jedem Knie ein Tagebuch. #sprecher:erzaehler
 {
 - halbzeit >= 2:
     Zwei aus zwei. Ich schreib es in beide. #sprecher:juno #stimmung:froh
@@ -253,7 +254,7 @@ Juno sitzt auf der untersten Stufe der Tribüne, auf jedem Knie ein Tagebuch. #s
     Noch zwei Runden. Zwei Punkte brauchst du. #sprecher:juno #stimmung:nachdenklich
     Das geht genau auf. Ich schreib es trotzdem nur mit Bleistift. #sprecher:juno #stimmung:nachdenklich
 }
-Über ihr winkt Slick mit beiden Armen. Tamsin hält ihm von hinten den Mund zu. #sprecher:erzaehler
+Oben auf der Tribüne winkt Slick mit beiden Armen. Tamsin hält ihm von hinten den Mund zu. #sprecher:erzaehler
 {rivale} kommt von den Tischen am anderen Ende. {rv_Sein}e Runde ist längst vorbei. #sprecher:erzaehler #gehe:victor>held
 {rv_Er} hält dir eine Wasserflasche hin. #sprecher:erzaehler
 Trink. Mein Vater sagt, Wasser zwischen zwei Runden bringt zwölf Elo. #sprecher:victor #stimmung:laechelt
@@ -513,7 +514,7 @@ Probier's. Es ist luftig. #sprecher:victor #stimmung:laechelt
 
 === vor_dem_finale_mama ===
 Mama kommt den Gang herunter und setzt sich neben dich auf den Boden. #sprecher:erzaehler #musik:mama.ruhig #gehe:mama>held #schwenk:held
-Ich hatte auch mal so ein Finale. Fünfundzwanzig Jahre dachte ich, das Wichtigste daran war das Verlieren. #sprecher:mutter #stimmung:nachdenklich
+Ich hatte auch mal so ein Finale. Sechsundzwanzig Jahre dachte ich, das Wichtigste daran war das Verlieren. #sprecher:mutter #stimmung:nachdenklich
 Ich hab das Formular wieder angeguckt. Nicht Zug dreiunddreißig. #sprecher:mutter #stimmung:laechelt
 Die anderen zweiunddreißig. Die waren richtig gut. #sprecher:mutter #stimmung:laechelt
 * [Mama ansehen]

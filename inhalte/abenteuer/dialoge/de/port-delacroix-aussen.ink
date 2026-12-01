@@ -26,6 +26,7 @@ EXTERNAL oeffneLaden(laden)
 EXTERNAL gibKarte(kennung)
 EXTERNAL reise(karte, ausloeser)
 
+VAR celesteNachPartieGesehen = false
 VAR held = "Du"
 VAR ankunftPortDelacroixGesehen = false
 // Das Ende des Brettersammelns spielt beim Betreten der Turnhalle (orte.json, Eingang).
@@ -106,8 +107,15 @@ Ich hole dich ein. #sprecher:mutter #stimmung:laechelt
 * [Mama umarmen]
 - Sie riecht nach Desinfektionsmittel und Meer. #sprecher:erzaehler
 // Szenenbild (29.11.2026): Die Fahrt im Wüstenzug, bis der Übergang zum Canyonpfad wechselt.
-Im Zug liegt der Geigenkasten neben dir auf dem Sitz. Der Deckel ist offen. #sprecher:erzaehler #szenenbild:wuestenzug
-Ambrose und du redet wenig. Es ist das Schweigen von zwei, die sich gestritten haben und wieder anfangen wollen. #sprecher:erzaehler
+// Lektorat 1.12.2026: Wer Célestes Partie (Ambrose spricht wieder) noch nicht hatte, fährt mit
+// geschlossenem Deckel; sonst sprach Ambrose im Zug, bevor er bei Henri sein Schweigen bricht.
+{celesteNachPartieGesehen:
+    Im Zug liegt der Geigenkasten neben dir auf dem Sitz. Der Deckel ist offen. #sprecher:erzaehler #szenenbild:wuestenzug
+    Ambrose und du redet wenig. Es ist das Schweigen von zwei, die sich gestritten haben und wieder anfangen wollen. #sprecher:erzaehler
+- else:
+    Im Zug liegt der Geigenkasten neben dir auf dem Sitz. Der Deckel ist zu. #sprecher:erzaehler #szenenbild:wuestenzug
+    Aus dem Kasten kommt kein Laut. Draußen wird das Land flach und dann rot. #sprecher:erzaehler
+}
 -> END
 
 // ---------------------------------------------------------------- Bretter sammeln (Besuch 1)
@@ -182,7 +190,7 @@ Sie singt dabei leise, etwas auf Französisch, das klingt, als wäre es sehr alt
 Remy stimmt am anderen Ende seine Trompete. Er sieht auf den Karren. #sprecher:erzaehler #schwenk:remy
 Dann sieht er weg. #sprecher:erzaehler
 * [Zum Zelt gehen]
-- Am Abend liegt an deinem Platz im Zelt eine Postkarte. Vorn eine Brücke im Regen. #sprecher:erzaehler #musik:riverton.postkarte #uhr:abend #schwenk:held
+- Am Abend liegt an deinem Platz im Zelt eine Postkarte, von Juno nachgeschickt. Vorn eine Brücke im Regen. #sprecher:erzaehler #musik:riverton.postkarte #uhr:abend #schwenk:held
 „Maple Falls! Wir spielen jetzt unter der alten Steinbrücke.“ #sprecher:erzaehler
 „Dach haben wir, Wände nicht. Tamsin sagt, das zählt als Pavillon.“ #sprecher:erzaehler
 „Elf Kinder letzten Samstag. Der Stein liegt in der Mitte.“ #sprecher:erzaehler
@@ -315,7 +323,8 @@ Karten hab ich auch. Der Erlös geht ins Musikhaus. #sprecher:arceneaux #stimmun
 - not bayouOffen:
     Der Marschpfad steht unter Wasser. Ohne Gummistiefel kommst du hier nicht weiter. #sprecher:erzaehler
 - else:
-    Der Marschpfad führt hinaus in den Bayou. Das Wasser gluckst um die Stiefel. #sprecher:erzaehler
+    // Lektorat 1.12.2026: Im Sommer (Akt 4) geht es auch ohne Henriks Gummistiefel (Nebenquest Lockport).
+    Der Marschpfad führt hinaus in den Bayou. Das Wasser gluckst um {hatGummistiefel:die Stiefel|die Schuhe}. #sprecher:erzaehler
 }
 -> END
 

@@ -8286,5 +8286,9 @@ Widerspruch, beantwortet oder überholt):
 - Neue Tageszeit `arbeit` (6 bis 18 Uhr) für 102 Statisten in 42 Szenen; Abendberufe behalten
   `tag`. Rückbau: `arbeit` wieder auf `tag`.
 - Pinewood Camp: Westweg eine Reihe nördlich, Uferhütte mit Tür am Weg.
-- Offen: Schein an Innenwänden abschneiden; nachts erleuchtete Fenster und `lichtfarbe` für Neon
+- Innen (0.3.69, `scheinmaske.ts`): Jede Lampe beleuchtet nur Bodenkacheln, zu denen eine gerade
+  Linie ohne Wandkachel führt; durch Türen fällt ein Kegel in Kachelstufen, die Nordwand bekommt
+  abgestuften Schein, Seiten- und Südwände keinen (sonst leuchtete die Fläche neben dem Haus).
+  Lichtkegel-Möbel (Art „licht“) verblassen mit derselben Stärke, mit der der Schein zunimmt.
+- Offen: nachts erleuchtete Fenster und `lichtfarbe` für Neon
   sind Bildwünsche.

@@ -15,14 +15,22 @@
  * Pixelgenau: Die Textur hat ein Texel je Kartenpixel und wird nicht gestreckt (Filter „nächster“,
  * ganze Lage), so bleibt der Schein im Raster der Pixelgrafik; er endet am Kartenrand
  * (Zuschnitt), damit kein Licht neben die Karte fällt (Selbstprüfung der Kartenfotos).
+ * Innen endet er an den Wänden seines Raums (scheinmaske.ts, Kartenfotos 1.12.2026: In der
+ * Bibliothek schien die Lampe durch die Wand ins Nachbarzimmer): Diese Lampen bekommen eine
+ * eigene Textur, aus der die dunklen Kacheln ausgeschnitten sind, einmal beim Aufbau der Karte;
+ * beim Verlassen der Karte werden sie freigegeben.
+ * Lichtkegel durchs Fenster (Art „licht“, Möbelbilder) verblassen im selben Maß, wie der Schein
+ * zunimmt (Befund 1.12.2026: nachts lag auf dem Dachboden noch Sonnenlicht auf dem Boden).
  * Rolle im Gesamtbild: Teil von toenungsschicht.ts; die Stärke steht als reine Logik in
  * lampenscheinstaerke.ts (getestet in lampenscheinstaerke.test.ts). Abhängigkeiten: Phaser,
- * lichtquellen.ts, lampenscheinstaerke.ts.
+ * lichtquellen.ts, lampenscheinstaerke.ts, scheinmaske.ts, vordergrund.ts (gemerkte Möbelbilder).
  * Beispiel: Pinewood um 19 Uhr (Licht 0xc49ca8, Stärke etwa 0,35) → Lagerfeuer mit Schein zu
  * etwa drei Vierteln; um 23 Uhr (Nachtschleier) → voll.
  */
 import Phaser from "phaser";
 import type { Lichtquelle } from "./lichtquellen";
+import { dunkleRechtecke, type Wandkarte } from "./scheinmaske";
+import { moebelbilderDerArt } from "./vordergrund";
 
 /** Deckkraft des Scheins bei voller Stärke (warm addiert, sonst wird Weiß zu grell). */
 export const SCHEIN_DECKKRAFT = 0.42;
@@ -34,37 +42,68 @@ const TEXTUR = "lampenschein";
 const KERN = 0.35;
 /** Dauer des Ein- und Ausblendens (wie das Tageslicht, toenungsschicht.ts). */
 const UMBLENDEN_MS = 2000;
+/** Art der Lichtkegel durchs Fenster (lichtquellen.ts): verblassen mit dem Tageslicht. */
+const LICHTKEGEL = "licht";
+
+/** Laufende Nummer der Texturen mit Maske (eigene je Lampe und Karte). */
+let nummer = 0;
 
 /** Die Scheine einer Karte: ein Bild je Lichtquelle, gemeinsam ein- und ausgeblendet. */
 export class Lampenschein {
   private bilder: Phaser.GameObjects.Image[] = [];
   private zuletzt = -1;
+  /** Texturen mit Maske dieser Karte (scheinmaske.ts), beim Ersetzen und Verlassen entfernt. */
+  private maskiert: string[] = [];
+  /** Lichtkegel durchs Fenster und ihre Deckkraft am Tag. */
+  private kegel: { bild: Phaser.GameObjects.Image; tag: number }[] = [];
 
   constructor(
     private readonly szene: Phaser.Scene,
     private readonly tiefe: number,
-  ) {}
+  ) {
+    szene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.entferneMasken());
+  }
 
   /**
    * Lichtquellen der Karte (lichtquellen.ts) und ihre Größe in Pixeln; vorhandene Scheine werden
    * ersetzt. Tageslicht durchs Fenster scheint abends nicht (lichtquellen.ts, `tageslicht`).
+   * Mit Wänden (innen, scheinmaske.ts) endet jeder Schein an der Wand seines Raums.
    */
-  setzeLampen(liste: readonly Lichtquelle[], breite: number, hoehe: number): void {
+  setzeLampen(
+    liste: readonly Lichtquelle[],
+    breite: number,
+    hoehe: number,
+    waende: Wandkarte | null = null,
+  ): void {
     for (const bild of this.bilder) bild.destroy();
-    this.bilder = liste.filter((l) => !l.tageslicht).map((l) => this.schein(l, breite, hoehe));
+    this.entferneMasken();
+    this.bilder = liste
+      .filter((l) => !l.tageslicht)
+      .map((l) => this.schein(l, breite, hoehe, waende));
+    this.kegel = moebelbilderDerArt(this.szene, LICHTKEGEL).map((bild) => ({
+      bild,
+      tag: bild.alpha,
+    }));
     this.zuletzt = -1;
   }
 
   /** Ein Schein: linke obere Ecke auf ganzen Pixeln, am Kartenrand abgeschnitten. */
-  private schein(l: Lichtquelle, breite: number, hoehe: number): Phaser.GameObjects.Image {
+  private schein(
+    l: Lichtquelle,
+    breite: number,
+    hoehe: number,
+    waende: Wandkarte | null,
+  ): Phaser.GameObjects.Image {
     const r = Math.round(l.halbmesser);
     const [x0, y0] = [Math.round(l.x) - r, Math.round(l.y) - r];
     const links = Math.max(0, -x0);
     const oben = Math.max(0, -y0);
     const rechts = Math.min(2 * r, breite - x0);
     const unten = Math.min(2 * r, hoehe - y0);
+    const dunkel = waende ? dunkleRechtecke(l, waende) : [];
+    const textur = dunkel.length > 0 ? this.maskierteTextur(r, dunkel) : this.textur(r);
     return this.szene.add
-      .image(x0, y0, this.textur(r))
+      .image(x0, y0, textur)
       .setOrigin(0, 0)
       .setCrop(links, oben, Math.max(0, rechts - links), Math.max(0, unten - oben))
       .setTint(WARM)
@@ -73,17 +112,49 @@ export class Lampenschein {
       .setAlpha(0);
   }
 
-  /** Stärke 0 bis 1 (lampenscheinStaerke); sofort beim Betreten der Karte, sonst weich. */
+  /**
+   * Stärke 0 bis 1 (lampenscheinStaerke); sofort beim Betreten der Karte, sonst weich. Die
+   * Lichtkegel durchs Fenster verblassen im selben Maß (nachts kein Sonnenlicht auf dem Dachboden).
+   */
   zeige(staerke: number, sofort: boolean): void {
-    if (staerke === this.zuletzt || this.bilder.length === 0) return;
+    if (staerke === this.zuletzt) return;
     this.zuletzt = staerke;
     const alpha = staerke * SCHEIN_DECKKRAFT;
-    this.szene.tweens.killTweensOf(this.bilder);
-    if (sofort) {
-      for (const bild of this.bilder) bild.setAlpha(alpha);
-      return;
+    const ziele: [Phaser.GameObjects.Image, number][] = [
+      ...this.bilder.map((b): [Phaser.GameObjects.Image, number] => [b, alpha]),
+      ...this.kegel.map((k): [Phaser.GameObjects.Image, number] => [k.bild, k.tag * (1 - staerke)]),
+    ];
+    for (const [bild, ziel] of ziele) {
+      this.szene.tweens.killTweensOf(bild);
+      if (sofort) bild.setAlpha(ziel);
+      else this.szene.tweens.add({ targets: bild, alpha: ziel, duration: UMBLENDEN_MS });
     }
-    this.szene.tweens.add({ targets: this.bilder, alpha, duration: UMBLENDEN_MS });
+  }
+
+  /** Eigene Textur einer Lampe: der Fleck ohne die dunklen Kacheln, Wandfläche schwächer (scheinmaske.ts). */
+  private maskierteTextur(r: number, dunkel: ReturnType<typeof dunkleRechtecke>): string {
+    const schluessel = `${TEXTUR}:maske:${nummer++}`;
+    const textur = this.szene.textures.createCanvas(schluessel, 2 * r, 2 * r);
+    const ctx = textur?.getContext();
+    if (!textur || !ctx) return this.textur(r);
+    maleFleck(ctx, r);
+    ctx.globalCompositeOperation = "destination-out"; // nimmt Schein weg, je nach Rest
+    for (const d of dunkel) {
+      ctx.fillStyle = `rgba(0, 0, 0, ${1 - d.rest})`;
+      ctx.fillRect(d.x, d.y, d.breite, d.hoehe);
+    }
+    textur.refresh();
+    textur.setFilter(Phaser.Textures.FilterMode.NEAREST);
+    this.maskiert.push(schluessel);
+    return schluessel;
+  }
+
+  /** Texturen mit Maske freigeben (neue Lampen oder Karte verlassen). */
+  private entferneMasken(): void {
+    for (const schluessel of this.maskiert) {
+      if (this.szene.textures.exists(schluessel)) this.szene.textures.remove(schluessel);
+    }
+    this.maskiert = [];
   }
 
   /**
@@ -96,14 +167,19 @@ export class Lampenschein {
     const textur = this.szene.textures.createCanvas(schluessel, 2 * r, 2 * r);
     const ctx = textur?.getContext();
     if (!textur || !ctx) return schluessel;
-    const verlauf = ctx.createRadialGradient(r, r, 0, r, r, r);
-    verlauf.addColorStop(0, "rgba(255, 255, 255, 1)");
-    verlauf.addColorStop(KERN, "rgba(255, 255, 255, 0.55)");
-    verlauf.addColorStop(1, "rgba(255, 255, 255, 0)");
-    ctx.fillStyle = verlauf;
-    ctx.fillRect(0, 0, 2 * r, 2 * r);
+    maleFleck(ctx, r);
     textur.refresh();
     textur.setFilter(Phaser.Textures.FilterMode.NEAREST);
     return schluessel;
   }
+}
+
+/** Weißer Fleck 2r × 2r: zur Mitte voll, nach außen weich auslaufend. */
+function maleFleck(ctx: CanvasRenderingContext2D, r: number): void {
+  const verlauf = ctx.createRadialGradient(r, r, 0, r, r, r);
+  verlauf.addColorStop(0, "rgba(255, 255, 255, 1)");
+  verlauf.addColorStop(KERN, "rgba(255, 255, 255, 0.55)");
+  verlauf.addColorStop(1, "rgba(255, 255, 255, 0)");
+  ctx.fillStyle = verlauf;
+  ctx.fillRect(0, 0, 2 * r, 2 * r);
 }

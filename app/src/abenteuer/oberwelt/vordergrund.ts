@@ -187,6 +187,15 @@ export function moebelbild(szene: Phaser.Scene, schluessel: string): Moebelbild 
 }
 
 /**
+ * Die gemerkten Möbelbilder einer Art, die noch stehen (Lichtkegel durchs Fenster für
+ * lampenschein.ts). Beispiel: Dachboden Maple Falls, Art „licht“ → das Bild von mf12Lichtkegel.
+ */
+export function moebelbilderDerArt(szene: Phaser.Scene, art: string): Phaser.GameObjects.Image[] {
+  const bilder = [...(bilderJeSzene.get(szene)?.values() ?? [])];
+  return bilder.filter((e) => e.art === art && e.bild.active).map((e) => e.bild);
+}
+
+/**
  * Legt den Ausschnitt eines Möbelbilds als zweites Bild in der Tiefe `tiefe` darüber: gleiche Lage,
  * Drehung, Spiegelung und Deckkraft, nur beschnitten. Ausgabe: das neue Bild (oder null ohne
  * Ausschnitt).

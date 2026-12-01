@@ -187,6 +187,7 @@ function starteSpiel(
       rennenErlaubt: !w.innen && !stand.gegenstaende.includes(FAHRRAD),
       // Figuren innen größer (Wunsch des Autors, 20.11.2026; weltmassstab.ts).
       figurfaktor: w.innen ? INNEN_FIGURFAKTOR : 1,
+      innen: w.innen, // Lampenschein endet an Wänden (scheinmaske.ts)
       melder: {
         beiAusloeser: a.beiTreffer,
         beiKachel: (x, y) => {

@@ -14,9 +14,10 @@
  * Sekunden, ohne Überblenden zweier Flächen (das hätte kurz doppelt gedunkelt). Gleiches Licht
  * wird nicht neu gesetzt.
  * Abends und nachts geben dieselben Lichtquellen über dem Schleier einen warmen Schein
- * (lampenschein.ts, Abendfotos 1.12.2026), stärker, je dunkler das Tageslicht.
+ * (lampenschein.ts, Abendfotos 1.12.2026), stärker, je dunkler das Tageslicht; innen endet er an
+ * den Wänden des Raums (scheinmaske.ts).
  * Abhängigkeiten: Phaser, toenung.ts, kameraregie.ts (sichtbare Fläche bei vergrößernder Kamera),
- * lichtkarte.ts, lichtquellen.ts, lampenschein.ts.
+ * lichtkarte.ts, lichtquellen.ts, lampenschein.ts, scheinmaske.ts (nur der Typ).
  */
 import Phaser from "phaser";
 import { festerPunkt, sichtflaeche } from "./kameraregie";
@@ -24,6 +25,7 @@ import { Lampenschein } from "./lampenschein";
 import { lampenscheinStaerke } from "./lampenscheinstaerke";
 import { Lichtkarte } from "./lichtkarte";
 import type { Lichtquelle } from "./lichtquellen";
+import type { Wandkarte } from "./scheinmaske";
 import { DUNKEL_DECKKRAFT, lichtkreis, type Licht, type Schleier } from "./toenung";
 
 /** Über allem, auch über fliegenden Vögeln (belebungsschicht.ts). */
@@ -54,18 +56,21 @@ export class Toenungsschicht {
   constructor(
     private readonly szene: Phaser.Scene,
     private readonly kachel: number,
+    /** Innenraum: Der Lampenschein endet an den Wänden (scheinmaske.ts); draußen nicht. */
+    private readonly innen = false,
   ) {
     this.schein = new Lampenschein(szene, TIEFE + 1);
   }
 
-  /** Lichtquellen der Karte (lichtquellen.ts) und ihre Größe in Pixeln; vor dem ersten `setze`. */
-  setzeLichtquellen(
-    liste: readonly Lichtquelle[],
-    karte: { readonly widthInPixels: number; readonly heightInPixels: number },
-  ): void {
+  /**
+   * Lichtquellen der Karte (lichtquellen.ts) und ihre Größe in Pixeln; vor dem ersten `setze`.
+   * Innen kennt der Schein die Wände der Karte (Ebene „waende“ mit Kollision, scheinmaske.ts).
+   */
+  setzeLichtquellen(liste: readonly Lichtquelle[], karte: Phaser.Tilemaps.Tilemap): void {
     const [breite, hoehe] = [karte.widthInPixels, karte.heightInPixels];
     this.lampen = liste.length > 0 ? { liste, breite, hoehe } : null;
-    this.schein.setzeLampen(liste, breite, hoehe);
+    const waende = this.innen ? wandkarteAus(karte, this.kachel) : null;
+    this.schein.setzeLampen(liste, breite, hoehe, waende);
   }
 
   /** Setzt das Licht neu (Tönung und Schleier) und ob der Held eine Laterne trägt. */
@@ -217,6 +222,23 @@ export class Toenungsschicht {
     textur.refresh();
     return schluessel;
   }
+}
+
+/** Name der Kachelebene mit den Wänden (szene.ts, EBENEN). */
+const WANDEBENE = "waende";
+
+/**
+ * Die Wände einer Karte für den Lampenschein: Kacheln der Ebene „waende“ mit Kollision.
+ * Sonderfall: Karte ohne diese Ebene → null (Schein ohne Maske).
+ */
+function wandkarteAus(karte: Phaser.Tilemaps.Tilemap, kachel: number): Wandkarte | null {
+  if (!karte.getLayer(WANDEBENE)) return null;
+  return {
+    breite: karte.width,
+    hoehe: karte.height,
+    kachel,
+    wand: (x, y) => karte.getTileAt(x, y, false, WANDEBENE)?.collides === true,
+  };
 }
 
 /** Gleiches Licht: gleicher Name und gleicher Schleier. */

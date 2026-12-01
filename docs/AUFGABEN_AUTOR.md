@@ -2302,6 +2302,18 @@ Zum Abhaken gibt es die Fragen zum Schach-Abenteuer auch als Seite mit „Empfeh
 und Notiz (Wunsch des Autors, 8.11.2026): https://claude.ai/artifact/Kumk513LwSbbDJ3wJ2aJC3 (privat,
 nur für dich). Der Spiel-Chat liest die Antworten von dort und arbeitet sie hier ein.
 
+### Q23 Schach-Abenteuer: Bildwünsche für PixelLab (1.12.2026)
+
+- [ ] Q23-1. **Statisten, die nur PixelLab zeichnen kann:** Die Kartenprüfung fand Stellen, an denen
+      ein passender Statist fehlt. Alles andere (Gebäude, Gegenstände, Porträts) baut Claude gerade
+      mit Gemini. Gebraucht werden: ein Bademeister mit Trillerpfeife, auch sitzend (Badestelle
+      Pinewood), eine Anglerin mit Angel, auch auf dem Klappstuhl (bisher nur Angler), ein zweiter
+      Hofhelfer ohne Strohhut (Kürbishof und Weiden, damit nicht alle gleich aussehen), ein
+      Holzfäller (Pinewood), eine Radfahrerin und ein Radfahrer mit Rad (bisher stehen Radler ohne
+      Rad da). Je Figur 4 Richtungen mit Gehen, beim Bademeister und der Anglerin dazu der Zustand
+      Stuhl. **Antwort:** „Q23-1 ok“ (Claude schreibt dir die Wortlaute für PixelLab in eine
+      Liste) oder welche du weglassen willst.
+
 ### Q22 Schach-Abenteuer: Runde 7 (10.11.2026)
 
 - [ ] Q22-1. **Der Wanderer mit dem gelben Rucksack:** - Wer: Auf jeder Route liegt eine Seite aus seinem Manuskript, Kapitel 0 bis 12. Er ist ein

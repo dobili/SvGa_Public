@@ -202,6 +202,11 @@ Fehler melden.
       PixelLab-Figuren aus Mappe 19 (außer Yusuf, siehe N2877); das Porträt im Gespräch ist
       vorerst aus der Figur geschnitten, die Gemini-Porträts folgen. Schon umgesetzt,
       Widerspruch genügt. **Antwort:** „N2875 ok“ oder was stört.
+- [ ] N2878. **Schlafen gehen am ersten Abend (1.12.2026, 0.3.71):** Wenn Mama dich ins Bett
+      schickt, kannst du jetzt beides: im Bett „Schlafen bis morgen“ wählen oder am Schreibtisch
+      mit Ambrose sprechen. Beides beginnt die Nacht mit Ambrose am Fenster (sie fängt ohnehin
+      im Bett an). Erst nach dieser Nacht schläft das Bett einfach bis zum Morgen. Schon
+      umgesetzt, Widerspruch genügt. **Antwort:** „N2878 ok“ oder was stört.
 - [ ] N2877. **PixelLab Mappe 19 eingebaut (1.12.2026):** Alle 84 Bots und die sechs Statisten
       sind im Spielpaket, mit Höhe nach Alter (Kinder kleiner, Alte leicht gebeugt). Die neuen
       Statisten stehen über ihre Rolle: Bademeister am Badestrand im Pinewood Camp, Anglerin an

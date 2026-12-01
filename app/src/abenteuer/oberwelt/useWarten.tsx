@@ -12,6 +12,7 @@
  * Abhängigkeiten: kern.ts, ruheplatz.ts, wartewunsch.ts, regeln/spieluhr.ts, texte/texte.ts.
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { bettszene } from "../regeln/bettszene";
 import { naechsteStunde, spielminuteJetzt, spieltag, stundeJetzt, ZIELE } from "../regeln/spieluhr";
 import { tSpiel } from "../texte/texte";
 import { naechsterAufbauOhneAuftritt } from "./auftrittsgedaechtnis";
@@ -36,10 +37,15 @@ export interface Warten {
 }
 
 /**
- * Hängt das Warten an die Oberwelt. Eingaben: Kern, ob die Welt frei ist.
+ * Hängt das Warten an die Oberwelt. Eingaben: Kern, ob die Welt frei ist, und wie ein Dialog
+ * aufgeht (für Szenen, die im Bett beginnen, regeln/bettszene.ts).
  * Beispiel: Menü „bis Nacht“ um 14 Uhr → Abblende, Uhr 22 Uhr, Karte mit Nachtstatisten.
  */
-export function useWarten(k: Oberweltkern, frei: boolean): Warten {
+export function useWarten(
+  k: Oberweltkern,
+  frei: boolean,
+  oeffneDialog: (knoten: string) => void,
+): Warten {
   // Laufender Zeitraffer: Spielminuten vorher und nachher, Schlafen oder Warten.
   const [raffer, setzeRaffer] = useState<{
     von: number;
@@ -74,6 +80,12 @@ export function useWarten(k: Oberweltkern, frei: boolean): Warten {
       kRef.current.stelleNeuAuf();
     });
   };
+  // Steht eine Szene im Bett aus (erste Nacht), beginnt sie statt des Schlafs bis morgen.
+  const schlafen = () => {
+    const szene = bettszene(kRef.current.standRef.current?.dialogvariablen ?? {});
+    if (szene) oeffneDialog(szene);
+    else warteBis("morgen", true);
+  };
   const stand = k.stand;
   const moeglich = frei && !abblende && !auswahl;
   useEffect(() => {
@@ -100,7 +112,7 @@ export function useWarten(k: Oberweltkern, frei: boolean): Warten {
     ruheart && moeglich
       ? {
           text: tSpiel(`oberwelt.aktion.${ruheart}`),
-          tu: () => (ruheart === "schlafen" ? warteBis("morgen", true) : setzeAuswahl(true)),
+          tu: () => (ruheart === "schlafen" ? schlafen() : setzeAuswahl(true)),
         }
       : null;
   const element = (

@@ -8323,3 +8323,10 @@ Widerspruch, beantwortet oder überholt):
   0,79 auf Kinderhöhe verkleinert.
 - Neue Statistenrollen: `bademeister` (vorher Ranger), `holz` (Holzfäller, Holzhacker),
   `rad` (Radfahrer, vorher „unterwegs“); die Anglerin ergänzt `wasser`, der Hofhelfer `land`.
+
+## Die erste Nacht beginnt auch im Bett (1.12.2026, Befund des Autors)
+
+- Mama schickt den Helden am ersten Abend schlafen; „Schlafen bis morgen“ am Bett ließ die Nacht
+  mit Ambrose aber aus, sie kam nur über das Brett. Jetzt startet das Bett die ausstehende Szene
+  (app/src/abenteuer/regeln/bettszene.ts, Tabelle für weitere Szenen im Bett), sonst wie bisher
+  der Zeitraffer bis morgen. Das Brett bleibt der zweite Weg.

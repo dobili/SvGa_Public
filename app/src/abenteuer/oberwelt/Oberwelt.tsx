@@ -133,7 +133,7 @@ export function Oberwelt() {
   useOffeneRueckmeldung(k, oeffneDialog, welt !== null && !fensterOffen);
   useTextspalte(dialog !== null, () => szeneAus(spiel)?.passeKameraAn());
   const weltFrei = welt !== null && !fensterOffen && meldung === null;
-  const warten = useWarten(k, weltFrei); // Menü „Warten …“, Bank, Bett (useWarten.tsx)
+  const warten = useWarten(k, weltFrei, oeffneDialog); // Menü „Warten …“, Bank, Bett (useWarten.tsx)
 
   useSpieluhr(k, weltFrei && !warten.offen); // läuft nur in freier Welt (regeln/spieluhr.ts)
   // Einmalige Hinweise zur Steuerung (Erstspieler-Durchgang 20.11.2026, useSteuerhinweis.ts).

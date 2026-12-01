@@ -279,6 +279,36 @@
           "auftritt": {
             "wartet": "nicht clubBeigetreten"
           }
+        },
+        {
+          "kennung": "mapleFalls.botTom",
+          "name": "figur.botTom.name",
+          "sprite": "figuren/bot-tom.png",
+          "dialog": "herausforderer-1.bot_tom"
+        },
+        {
+          "kennung": "mapleFalls.botOmaErna",
+          "name": "figur.botOmaErna.name",
+          "sprite": "figuren/bot-oma-erna.png",
+          "dialog": "herausforderer-1.bot_oma_erna"
+        },
+        {
+          "kennung": "mapleFalls.botLuis",
+          "name": "figur.botLuis.name",
+          "sprite": "figuren/bot-luis.png",
+          "dialog": "herausforderer-1.bot_luis"
+        },
+        {
+          "kennung": "mapleFalls.botHenry",
+          "name": "figur.botHenry.name",
+          "sprite": "figuren/bot-henry.png",
+          "dialog": "herausforderer-2.bot_henry"
+        },
+        {
+          "kennung": "mapleFalls.botHerrWolff",
+          "name": "figur.botHerrWolff.name",
+          "sprite": "figuren/bot-herr-wolff.png",
+          "dialog": "herausforderer-2.bot_herr_wolff"
         }
       ],
       "ausloeser": [
@@ -760,6 +790,36 @@
           "sprite": "figuren/okafor.png",
           "dialog": "cedar-creek-archiv.karton",
           "wenn": "okaforGetroffen und nicht archivGeordnet"
+        },
+        {
+          "kennung": "cedarCreek.botMarie",
+          "name": "figur.botMarie.name",
+          "sprite": "figuren/bot-marie.png",
+          "dialog": "herausforderer-1.bot_marie"
+        },
+        {
+          "kennung": "cedarCreek.botFrauSchulz",
+          "name": "figur.botFrauSchulz.name",
+          "sprite": "figuren/bot-frau-schulz.png",
+          "dialog": "herausforderer-1.bot_frau_schulz"
+        },
+        {
+          "kennung": "cedarCreek.botLotte",
+          "name": "figur.botLotte.name",
+          "sprite": "figuren/bot-lotte.png",
+          "dialog": "herausforderer-1.bot_lotte"
+        },
+        {
+          "kennung": "cedarCreek.botMoritz",
+          "name": "figur.botMoritz.name",
+          "sprite": "figuren/bot-moritz.png",
+          "dialog": "herausforderer-2.bot_moritz"
+        },
+        {
+          "kennung": "cedarCreek.botFelix",
+          "name": "figur.botFelix.name",
+          "sprite": "figuren/bot-felix.png",
+          "dialog": "herausforderer-2.bot_felix"
         }
       ],
       "ausloeser": [
@@ -1093,6 +1153,18 @@
               "merker": "tessaZedernGesehen"
             }
           }
+        },
+        {
+          "kennung": "wegMapleCedar.botClara",
+          "name": "figur.botClara.name",
+          "sprite": "figuren/bot-clara.png",
+          "dialog": "herausforderer-1.bot_clara"
+        },
+        {
+          "kennung": "wegMapleCedar.botRonja",
+          "name": "figur.botRonja.name",
+          "sprite": "figuren/bot-ronja.png",
+          "dialog": "herausforderer-2.bot_ronja"
         }
       ],
       "ausloeser": [
@@ -1279,6 +1351,18 @@
           "sprite": "figuren/imani.png",
           "dialog": "weg-cedar-riverton.testteam_wald",
           "wenn": "endeAkt1Gesehen und nicht ankunftRivertonGesehen"
+        },
+        {
+          "kennung": "wegCedarRiverton.botLina",
+          "name": "figur.botLina.name",
+          "sprite": "figuren/bot-lina.png",
+          "dialog": "herausforderer-3.bot_lina"
+        },
+        {
+          "kennung": "wegCedarRiverton.botRolf",
+          "name": "figur.botRolf.name",
+          "sprite": "figuren/bot-rolf.png",
+          "dialog": "herausforderer-2.bot_rolf"
         }
       ],
       "ausloeser": [
@@ -1505,6 +1589,36 @@
           "sprite": "figuren/victor.png",
           "dialog": "riverton-aussen.victor",
           "wenn": "nadelRiverton == 0"
+        },
+        {
+          "kennung": "riverton.botDerya",
+          "name": "figur.botDerya.name",
+          "sprite": "figuren/bot-derya.png",
+          "dialog": "herausforderer-2.bot_derya"
+        },
+        {
+          "kennung": "riverton.botJakob",
+          "name": "figur.botJakob.name",
+          "sprite": "figuren/bot-jakob.png",
+          "dialog": "herausforderer-2.bot_jakob"
+        },
+        {
+          "kennung": "riverton.botPia",
+          "name": "figur.botPia.name",
+          "sprite": "figuren/bot-pia.png",
+          "dialog": "herausforderer-3.bot_pia"
+        },
+        {
+          "kennung": "riverton.botFrauAlbrecht",
+          "name": "figur.botFrauAlbrecht.name",
+          "sprite": "figuren/bot-frau-albrecht.png",
+          "dialog": "herausforderer-3.bot_frau_albrecht"
+        },
+        {
+          "kennung": "riverton.botElla",
+          "name": "figur.botElla.name",
+          "sprite": "figuren/bot-ella.png",
+          "dialog": "herausforderer-3.bot_ella"
         }
       ],
       "ausloeser": [
@@ -1729,6 +1843,12 @@
           "sprite": "figuren/dime.png",
           "dialog": "weg-riverton-ironwood.brueckenbauern",
           "gegner": "wegRivertonIronwood.dime"
+        },
+        {
+          "kennung": "wegRivertonIronwood.botYusuf",
+          "name": "figur.botYusuf.name",
+          "sprite": "figuren/bot-yusuf.png",
+          "dialog": "herausforderer-3.bot_yusuf"
         }
       ],
       "ausloeser": [
@@ -1878,7 +1998,20 @@
           "musik": "musik/weg.fahrrad.m4a"
         }
       ],
-      "figuren": [],
+      "figuren": [
+        {
+          "kennung": "lockport.botSvenja",
+          "name": "figur.botSvenja.name",
+          "sprite": "figuren/bot-svenja.png",
+          "dialog": "herausforderer-3.bot_svenja"
+        },
+        {
+          "kennung": "lockport.botPhilipp",
+          "name": "figur.botPhilipp.name",
+          "sprite": "figuren/bot-philipp.png",
+          "dialog": "herausforderer-3.bot_philipp"
+        }
+      ],
       "ausloeser": [
         {
           "name": "start",
@@ -6407,6 +6540,18 @@
           "name": "figur.omaMiller.name",
           "sprite": "figuren/oma-miller.png",
           "dialog": "kuerbishof.oma_miller"
+        },
+        {
+          "kennung": "kuerbishof.botOnkelBernd",
+          "name": "figur.botOnkelBernd.name",
+          "sprite": "figuren/bot-onkel-bernd.png",
+          "dialog": "herausforderer-1.bot_onkel_bernd"
+        },
+        {
+          "kennung": "kuerbishof.botHerrKrause",
+          "name": "figur.botHerrKrause.name",
+          "sprite": "figuren/bot-herr-krause.png",
+          "dialog": "herausforderer-3.bot_herr_krause"
         }
       ],
       "ausloeser": [

@@ -17,6 +17,8 @@ import { varianteVon } from "../../spiel/varianten/alle";
 import type { Begegnungsdaten, Gegnerdaten, Spieldaten } from "../daten/laden";
 import { motivanzahl, schwierigkeitAus, schwierigkeitDesVersuchs } from "../regeln/aufgaben";
 import { freieRevanche } from "../regeln/freiestart";
+import { staerkeDesHerausforderers } from "../regeln/herausforderer";
+import { gegnerVon } from "../../engine/gegner";
 import { POST_GAME_AUFSCHLAG, gerechneteStaerke } from "../regeln/gegnerstaerke";
 import type { Aufgabenauftrag } from "../schnittstelle/aufgaben";
 import type { Gegnerprofil, Gegnerrolle, Gegnerzustand } from "../schnittstelle/gegnerprofil";
@@ -133,13 +135,17 @@ export function auftragFuer(
   // Lektion (R2): Abweichungen vom Profil nur in dieser Begegnung, etwa die erste Partie.
   const profil = profilDerLektion(profilAus(gegner), b.lektion);
   const zustand = zustandAus(stand, gegner.kennung, profil.rolle);
-  // Bezugswerte A und E aus dem Spielstand (R2, R3); zweiter Durchlauf +300 (R10).
-  const staerke = gerechneteStaerke(
-    profil,
-    zustand,
-    { aktuell: stand.wertung, eingang: stand.eingangswertung },
-    stand.handlung.durchlauf >= 2 ? POST_GAME_AUFSCHLAG : 0,
-  );
+  // Ein Bot der App spielt fest wie dort (regeln/herausforderer.ts), sonst Bezugswerte A und E
+  // aus dem Spielstand (R2, R3); zweiter Durchlauf +300 (R10).
+  const bot = profil.staerke.art === "bot" ? gegnerVon(profil.staerke.bot) : null;
+  const staerke = bot
+    ? staerkeDesHerausforderers(bot)
+    : gerechneteStaerke(
+        profil,
+        zustand,
+        { aktuell: stand.wertung, eingang: stand.eingangswertung },
+        stand.handlung.durchlauf >= 2 ? POST_GAME_AUFSCHLAG : 0,
+      );
   // Nach dem ersten Sieg gegen einen Straßengegner eine ganze Partie aus der Grundstellung
   // (regeln/freiestart.ts, Wunsch des Autors 25.11.2026).
   const frei = freieRevanche(b, profil.rolle, stand.dialogvariablen);

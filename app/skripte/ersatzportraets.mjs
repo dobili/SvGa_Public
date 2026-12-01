@@ -81,17 +81,20 @@ export async function ersatzportraet(quelle) {
 /**
  * Ersatzporträts für alle Figuren in `privat/figuren-neu`, die weder ein Porträtblatt
  * (`portraets/blatt/<name>.png`) noch ein großes Porträt (`portraets/gross/<name>.*`) haben.
+ * `weitere`: zusätzliche Paare [Name, Ordner], etwa Herausforderer mit Platzhalterfigur
+ * (botfiguren.mjs): Ihr Porträt kommt aus dem Ordner des Platzhalters, bis ihr eigenes Bild da ist.
  * Ausgabe: Liste { pfad: "portraets/ersatz/<name>.png", inhalt } (leer ohne Figuren).
  */
-export async function ersatzportraets(privat) {
+export async function ersatzportraets(privat, weitere = []) {
   const figuren = join(privat, "figuren-neu");
   if (!existsSync(figuren)) return [];
   const hat = (pfad) => existsSync(join(privat, pfad));
+  const eigene = (await readdir(figuren)).map((name) => [name, join(figuren, name)]);
   const ergebnis = [];
-  for (const name of (await readdir(figuren)).sort()) {
+  for (const [name, ordner] of [...eigene, ...weitere].sort(([a], [b]) => (a < b ? -1 : 1))) {
     if (hat(`portraets/blatt/${name}.png`) || hat(`portraets/gross/${name}.png`)) continue;
     if (hat(`portraets/gross/${name}.webp`)) continue;
-    const sued = join(figuren, name, "rotations", "south.png");
+    const sued = join(ordner, "rotations", "south.png");
     if (!existsSync(sued)) continue;
     const inhalt = await ersatzportraet(sued);
     if (inhalt) ergebnis.push({ pfad: `portraets/ersatz/${name}.png`, inhalt });

@@ -1517,6 +1517,8 @@
     }
   ],
   "figuren": [
+    { "name": "botHerrKrause", "feld": [42, 27] },
+    { "name": "botOnkelBernd", "feld": [21, 23] },
     {
       "name": "walt",
       "feld": [41, 23]

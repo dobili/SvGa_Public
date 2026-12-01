@@ -7,12 +7,14 @@
  * Hauptchats, 20.11.2026). Oberwelt.tsx zeichnet nur noch; dieser Hook hält den Zustand von Treffer
  * und Sprechblase.
  * Abhängigkeiten: kern.ts, useDialogende.ts (Dialoge öffnen), weltdaten.ts, regeln/abwesenheit.ts,
- * regeln/ortstreue.ts.
+ * regeln/ortstreue.ts, regeln/herausforderer.ts.
  */
 import { useRef, useState } from "react";
 import { ambroseSprichtJetzt } from "../regeln/abwesenheit";
 import { ANGESPROCHEN } from "../regeln/ansprechen";
 import { figureigenschaften, ortsvariablen } from "../regeln/ortstreue";
+import { WERTUNG_OHNE } from "../regeln/gegnerstaerke";
+import { herausfordererVariablen } from "../regeln/herausforderer";
 import { variablenAusBesitz } from "../regeln/dialogvariablen";
 import { ankunftNachher } from "./eingang";
 import { tSpiel } from "../texte/texte";
@@ -109,6 +111,8 @@ export function useAusloeser(
     setzeVariablen({
       [ANGESPROCHEN]: vonDerFigur,
       ...ortsvariablen(figureigenschaften(welt.karte, name), welt.stunde),
+      // Bots der App: Ambroses Einschätzung aus Wertung und Zahl des Bots (regeln/herausforderer.ts).
+      ...herausfordererVariablen(name, k.standRef.current?.wertung ?? WERTUNG_OHNE),
     });
     dialoge.oeffneDialog(figur.dialog);
   };

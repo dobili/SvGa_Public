@@ -595,7 +595,10 @@
       "feld": [14, 20]
     }
   ],
-  "figuren": [],
+  "figuren": [
+    { "name": "botPhilipp", "feld": [37, 11] },
+    { "name": "botSvenja", "feld": [22, 11] }
+  ],
   "belebung": [
     {
       "name": "finn",

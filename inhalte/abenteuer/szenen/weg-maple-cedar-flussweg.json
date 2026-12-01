@@ -1306,6 +1306,7 @@
     }
   ],
   "figuren": [
+    { "name": "botRonja", "feld": [92, 19] },
     {
       "name": "tessaFluss",
       "feld": [58, 19]

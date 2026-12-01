@@ -372,7 +372,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.bauer"
+          "erwartet": "statist.hofhelfer"
         },
         {
           "name": "marktstand2",
@@ -382,7 +382,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.rentnerin"
+          "erwartet": "statist.bauer"
         },
         {
           "name": "marktstand3",
@@ -392,7 +392,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.bauer"
+          "erwartet": "statist.hofhelfer"
         },
         {
           "name": "marktstand4",
@@ -402,7 +402,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "mutter"
+          "erwartet": "statist.rentnerin"
         },
         {
           "name": "marktstand5",
@@ -412,7 +412,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.service"
+          "erwartet": "mutter"
         },
         {
           "name": "marktstand6",
@@ -422,7 +422,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.rentner"
+          "erwartet": "statist.rentnerin"
         }
       ]
     },

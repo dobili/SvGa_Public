@@ -2687,6 +2687,7 @@
     }
   ],
   "figuren": [
+    { "name": "botLina", "feld": [100, 16] },
     {
       "name": "schaffner",
       "feld": [57, 10]

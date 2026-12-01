@@ -2436,6 +2436,7 @@
     }
   ],
   "figuren": [
+    { "name": "botYusuf", "feld": [16, 55] },
     {
       "name": "dale",
       "feld": [8, 152]

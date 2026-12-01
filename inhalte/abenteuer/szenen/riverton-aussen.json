@@ -1510,6 +1510,11 @@
     }
   ],
   "figuren": [
+    { "name": "botElla", "feld": [20, 11] },
+    { "name": "botFrauAlbrecht", "feld": [47, 43] },
+    { "name": "botPia", "feld": [55, 17] },
+    { "name": "botJakob", "feld": [29, 29] },
+    { "name": "botDerya", "feld": [50, 10] },
     {
       "name": "albescu",
       "feld": [12, 53],

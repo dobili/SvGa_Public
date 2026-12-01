@@ -1490,6 +1490,8 @@
     }
   ],
   "figuren": [
+    { "name": "botHerrWolff", "feld": [38, 37] },
+    { "name": "botTom", "feld": [50, 28] },
     {
       "name": "juno",
       "feld": [55, 24]

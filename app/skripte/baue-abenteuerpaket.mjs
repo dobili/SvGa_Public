@@ -25,6 +25,7 @@ import { baueFigurenbogenMitStandbildern, RAHMEN } from "./figurenbogen.mjs";
 import { brettbilderDateien } from "./brettbilder-paket.mjs";
 import { alsWebp, webpPfad, wirdWebp } from "./paketbilder.mjs";
 import { ersatzportraets } from "./ersatzportraets.mjs";
+import { botplatzhalter } from "./botfiguren.mjs";
 import { alsGrossbild, HOCHGELADEN } from "./grossbilder.mjs";
 import { liesOpusvermerk, opusname, passendeOpusfassung } from "./opusfassungen.mjs";
 
@@ -99,11 +100,13 @@ async function baueFigurenboegen() {
   const rahmenhoehen = {};
   // Schrägen von Held, Heldin, Juno und Mama (figurdiagonalen.mjs): erster Rahmen je Figur.
   const diagonalen = {};
-  for (const name of (await readdir(quelle, { withFileTypes: true }))
+  // Herausforderer ohne eigenes Bild nehmen ihren Platzhalter (skripte/botfiguren.mjs).
+  const ordner = (await readdir(quelle, { withFileTypes: true }))
     .filter((e) => e.isDirectory())
-    .map((e) => e.name)
-    .sort()) {
-    const bogen = await baueFigurenbogenMitStandbildern(join(quelle, name));
+    .map((e) => [e.name, join(quelle, e.name)])
+    .concat(await botplatzhalter(QUELLE, quelle));
+  for (const [name, pfad] of ordner.sort(([a], [b]) => (a < b ? -1 : 1))) {
+    const bogen = await baueFigurenbogenMitStandbildern(pfad);
     if (!bogen) continue;
     await schreibe(`figuren32/${name}.png`, bogen.bild, "grafik");
     if (bogen.standbilder) standbilder[name] = bogen.standbilder;
@@ -331,7 +334,9 @@ async function main() {
   // Porträtblätter: je Figur sechs Fassungen à 64 × 64 (3 × 2), portraetblatt.json.
   await kopierePrivatordner("portraets/blatt");
   // Ersatzporträts aus der eigenen Figur für Sprecher ohne Blatt und Großbild (25.11.2026).
-  for (const { pfad, inhalt } of await ersatzportraets(PRIVAT))
+  // Herausforderer ohne eigene Figur: Porträt aus dem Platzhalter (botfiguren.mjs).
+  const botordner = await botplatzhalter(QUELLE, join(PRIVAT, "figuren-neu"));
+  for (const { pfad, inhalt } of await ersatzportraets(PRIVAT, botordner))
     await schreibe(pfad, inhalt, "grafik");
   await kopierePrivatordner("grafik");
   // Motive der Spielkarten (Gemini, Wunsch des Autors 14.11.2026): karten/<kennung>.webp, dazu

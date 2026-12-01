@@ -51,7 +51,7 @@ const {
   fertigErkundet,
 } = require("./gesamtsimulation-regeln.cjs");
 const { dialog, wendeFolgenAn } = require("./gesamtsimulation-dialoge.cjs");
-const { angesprochen } = require("./gesamtsimulation-uhr.cjs");
+const { angesprochen, schonHerausgefordert } = require("./gesamtsimulation-uhr.cjs");
 const { berichtWirtschaft } = require("./gesamtsimulation-wirtschaft.cjs");
 const { berichtSammlung } = require("./gesamtsimulation-sammlung.cjs");
 const { bericht, sackgasse } = require("./gesamtsimulation-bericht.cjs");
@@ -152,8 +152,8 @@ function besucheKarte(welt, st) {
       wege.push(a);
       continue;
     }
-    // Haken für Werkzeuge, deren Spieler etwas liegen lässt (ambrose-danach.cjs und -eilig.cjs).
-    if (st.auslassen?.(welt, st, hier, o)) continue;
+    // Haken für Werkzeuge (ambrose-danach.cjs, -eilig.cjs); Herausforderer nur einmal (-uhr.cjs).
+    if (st.auslassen?.(welt, st, hier, o) || schonHerausgefordert(st, o.name)) continue;
     const schl = hier + "." + o.name,
       gleich = st.letzteSig[schl] === jetzt;
     if (gleich && (st.versuche[schl] || 0) >= VERSUCHE_JE_ZUSTAND) continue;

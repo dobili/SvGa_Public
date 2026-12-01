@@ -1846,6 +1846,318 @@
       "kartenErlaubt": false,
       "zaehltFuerApp": false,
       "variante": "tandem"
+    },
+    {
+      "kennung": "herausforderer.tom",
+      "gegner": "herausforderer.tom",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.marie",
+      "gegner": "herausforderer.marie",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.omaErna",
+      "gegner": "herausforderer.omaErna",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.luis",
+      "gegner": "herausforderer.luis",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.clara",
+      "gegner": "herausforderer.clara",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.onkelBernd",
+      "gegner": "herausforderer.onkelBernd",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.frauSchulz",
+      "gegner": "herausforderer.frauSchulz",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.lotte",
+      "gegner": "herausforderer.lotte",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.henry",
+      "gegner": "herausforderer.henry",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.moritz",
+      "gegner": "herausforderer.moritz",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.derya",
+      "gegner": "herausforderer.derya",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.herrKrause",
+      "gegner": "herausforderer.herrKrause",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.lina",
+      "gegner": "herausforderer.lina",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.jakob",
+      "gegner": "herausforderer.jakob",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.rolf",
+      "gegner": "herausforderer.rolf",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.herrWolff",
+      "gegner": "herausforderer.herrWolff",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.pia",
+      "gegner": "herausforderer.pia",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.felix",
+      "gegner": "herausforderer.felix",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.yusuf",
+      "gegner": "herausforderer.yusuf",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.ronja",
+      "gegner": "herausforderer.ronja",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.svenja",
+      "gegner": "herausforderer.svenja",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.philipp",
+      "gegner": "herausforderer.philipp",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.frauAlbrecht",
+      "gegner": "herausforderer.frauAlbrecht",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.ella",
+      "gegner": "herausforderer.ella",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
     }
   ]
 }

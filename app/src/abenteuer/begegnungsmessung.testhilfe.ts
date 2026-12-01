@@ -186,7 +186,8 @@ function profilDer(kennung: string, probe: Probe): Gegnerprofil {
   const profil = liste.find((g) => g.kennung === kennung);
   if (!profil) throw new Error(`Gegner ${kennung} fehlt`);
   // Probe des Versatzes in derselben Art wie im Profil (aktuell oder eingang); bei E = A gleich.
-  const art = profil.staerke.art === "fest" ? "aktuell" : profil.staerke.art;
+  // Feste Zahl und Bots der App (regeln/herausforderer.ts) proben wie „aktuell“.
+  const art = profil.staerke.art === "eingang" ? "eingang" : "aktuell";
   return {
     ...profil,
     ...(probe.versatz !== undefined ? { staerke: { art, versatz: probe.versatz } } : {}),

@@ -17,6 +17,7 @@ import type { Abenteuerstand, Clubstand } from "../schnittstelle/spielstand";
 import { mitRundenergebnis, reiheBestanden, wertung } from "./aufgaben";
 import { variablenNachNadel, variablenNachPartie, variablenNachRunde } from "./dialogvariablen";
 import { besteNadel, clubnadel } from "./karten";
+import { herausfordererMuenzen } from "./herausforderer";
 import { MUENZEN, strassensiegMuenzen } from "./muenzen";
 import { nachStoryPartie } from "./wertung";
 
@@ -156,7 +157,7 @@ export function standNachRunde(
 
 /**
  * Münzen für eine beendete Partie (G1): Sieg gegen einen Straßengegner (weniger bei Wiederholung,
- * strassensiegMuenzen) und die erste Nadel eines Clubs. Beispiel: erster Sieg gegen Dash → Münzen
+ * strassensiegMuenzen), der erste Sieg gegen einen Bot der App und die erste Nadel eines Clubs. Beispiel: erster Sieg gegen Dash → Münzen
  * des Straßensiegs.
  */
 function verdienteMuenzen(
@@ -171,7 +172,9 @@ function verdienteMuenzen(
     rolle === "strasse" && ergebnis.ausgang === "sieg" && gegner
       ? strassensiegMuenzen(stand.protokoll, gegner, ergebnis.beendet)
       : 0;
-  return strasse + (ersteNadel ? MUENZEN.ersteNadel : 0);
+  // Bots der App (regeln/herausforderer.ts): der erste Sieg je Bot nach seiner Gruppe.
+  const bot = gegner ? herausfordererMuenzen(stand.protokoll, gegner, ergebnis.ausgang) : 0;
+  return strasse + bot + (ersteNadel ? MUENZEN.ersteNadel : 0);
 }
 
 /**

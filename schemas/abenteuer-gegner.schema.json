@@ -22,7 +22,15 @@
       "pattern": "^[a-z][a-zA-Z0-9]*(\\.[a-zA-Z0-9]+)+$"
     },
     "rolle": {
-      "enum": ["strasse", "clubmitglied", "clubchef", "story", "turnier"]
+      "description": "herausforderer: ein Bot der App als Figur der Welt, feste Stärke wie in der App (docs/spiel/33_Botbegegnungen.md)",
+      "enum": [
+        "strasse",
+        "clubmitglied",
+        "clubchef",
+        "story",
+        "turnier",
+        "herausforderer"
+      ]
     },
     "phase": { "enum": ["eroeffnung", "mittelspiel", "endspiel"] },
     "fehlerart": {
@@ -53,7 +61,7 @@
       ]
     },
     "staerke": {
-      "description": "Zielstärke (Architektur Abschnitt 4): fest in Elo, relativ zur aktuellen Wertung oder relativ zur Eingangswertung",
+      "description": "Zielstärke (Architektur Abschnitt 4): fest in Elo, relativ zur aktuellen Wertung, relativ zur Eingangswertung oder ein Bot der App",
       "oneOf": [
         {
           "type": "object",
@@ -71,6 +79,16 @@
           "properties": {
             "art": { "enum": ["aktuell", "eingang"] },
             "versatz": { "type": "integer", "minimum": -600, "maximum": 1200 }
+          }
+        },
+        {
+          "description": "Ein vorgefertigter Bot der App (Kennung wie in app/src/engine/gegnerliste*.ts): spielt genau wie dort, unabhängig vom Leser",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["art", "bot"],
+          "properties": {
+            "art": { "const": "bot" },
+            "bot": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" }
           }
         }
       ]

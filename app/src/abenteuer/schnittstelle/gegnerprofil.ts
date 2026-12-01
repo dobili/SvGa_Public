@@ -30,7 +30,9 @@ export type Gegnerrolle =
   /** Victor und andere Figuren der Haupthandlung mit festem Verlauf. */
   | "story"
   /** Gegner der Landesmeisterschaft und des Post-Game. */
-  | "turnier";
+  | "turnier"
+  /** Ein Bot der App als Figur der Welt (regeln/herausforderer.ts): feste Stärke wie in der App. */
+  | "herausforderer";
 
 /**
  * Zielstärke, aus der das Spiel die Stufe je Phase und die Fehlerhäufigkeit rechnet.
@@ -44,7 +46,12 @@ export type Zielstaerke =
   /** Aktuelle Wertung des Lesers plus Versatz (Straße: etwa −100, Clubmitglied: ±0). */
   | { readonly art: "aktuell"; readonly versatz: number }
   /** Eingangswertung beim Start des Abenteuers plus Versatz (Clubchef n: 160 + 60 · n). */
-  | { readonly art: "eingang"; readonly versatz: number };
+  | { readonly art: "eingang"; readonly versatz: number }
+  /**
+   * Ein vorgefertigter Bot der App (Kennung wie in engine/gegnerliste.ts): spielt genau wie dort,
+   * unabhängig vom Leser (regeln/herausforderer.ts, docs/spiel/33_Botbegegnungen.md).
+   */
+  | { readonly art: "bot"; readonly bot: string };
 
 /** Eröffnungsverhalten des Gegners, wie in spiel/partie.ts Feld `eroeffnung` und spiel/boteroeffnung.ts. */
 export type Eroeffnungsverhalten =

@@ -1,3 +1,16 @@
+Stand: 1.12.2026, abends (Haupt-Chat): **Bots der Schach-App in der Welt (0.3.70), Mappe 19 eingebaut.**
+
+- Abendlicht (0.3.68), Lampenschein endet an Innenwänden (0.3.69), Karteneditor auf 0.3.68.
+- Erste Bot-Welle: 24 Bots der Gruppen 1 bis 3 draußen (docs/spiel/33_Botbegegnungen.md,
+  N2875, N2876); Ratschläge und Erzählungen der Bots ohne Brett mit Grund in
+  brettbeispiel_ohne.py.
+- PixelLab Mappe 19: 89 von 90 Figuren eingebaut (N2877), Statistenrollen bademeister, holz,
+  rad. Ergänzungsmappe 19b beim Autor (Yusuf, Luis, drei Gehrichtungen).
+
+**Nächster Schritt:** Ergänzung 19b einbauen (werkzeuge/pixellab_lieferung_0112.py um die neue
+ZIP erweitern, pixellabimport --nur bot-yusuf bot-luis bot-frau-wagner bot-herr-kuehn bot-bodo,
+pixellabhoehen), dann Gemini-Porträts der 84 Bots und 6 Statisten; danach Bot-Welle 2.
+
 Stand: 30.11.2026, nachts (Haupt-Chat): **Drei Befunde des Autors vom 29.11. umgesetzt.**
 
 - Szenenbild (`#szenenbild:kennung` … `#szenenbild:aus`): Fahrten und Nachtszenen überdecken die

@@ -2260,6 +2260,7 @@
     }
   ],
   "figuren": [
+    { "name": "botRolf", "feld": [63, 12] },
     {
       "name": "fenwick",
       "feld": [29, 16]

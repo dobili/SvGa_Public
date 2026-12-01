@@ -16,6 +16,10 @@ VERGLEICH = "Vergleich im Alltag, keine Erklärung am Brett"
 ZUFALL = "Zufallszeile; das Beispiel steht bei der ersten Erklärung"
 NEBENBEI = "kein Erklären: Der Begriff fällt nebenbei"
 VARIANTE = "Spielvariante mit eigenen Figuren, die der Figurensatz nicht hat"
+# Herausforderer (Bots der Schach-App, docs/spiel/33_Botbegegnungen.md, 1.12.2026).
+BOT_RAT = NEBENBEI + " (Ambroses Rat vor der Herausforderung, die Partie folgt)"
+BOT_ERST = NEBENBEI + " (der Bot erzählt beim ersten Treffen von seinem Schach)"
+BOT_NACHHER = NEBENBEI + " (Rückblick nach der Partie)"
 
 OHNE: dict[tuple[str, str], str] = {
     ("capital-arena-halle.ink", "halbfinale_turm"): PARTIE,
@@ -35,6 +39,24 @@ OHNE: dict[tuple[str, str], str] = {
     ("desert-springs-garage.ink", "mira_nach_erinnerung"): PARTIE,
     ("ghost-town-saloon.ink", "victor_aufstellen"): "Die Fernpartie wird gleich am echten Brett nachgespielt",
     ("goldmine.ink", "lore"): VERGLEICH + " (Turm hinter der Lore)",
+    ("herausforderer-1.ink", "bot_tom_rat"): BOT_RAT,
+    ("herausforderer-1.ink", "bot_oma_erna_erst"): BOT_ERST,
+    ("herausforderer-1.ink", "bot_oma_erna_rat"): BOT_RAT,
+    ("herausforderer-1.ink", "bot_oma_erna_nachher"): BOT_NACHHER,
+    ("herausforderer-1.ink", "bot_luis_rat"): BOT_RAT,
+    ("herausforderer-1.ink", "bot_frau_schulz_rat"): BOT_RAT,
+    ("herausforderer-1.ink", "bot_lotte_rat"): BOT_RAT,
+    ("herausforderer-2.ink", "bot_henry_rat"): BOT_RAT,
+    ("herausforderer-2.ink", "bot_derya_erst"): BOT_ERST,
+    ("herausforderer-2.ink", "bot_derya_rat"): BOT_RAT,
+    ("herausforderer-2.ink", "bot_derya_nachher"): BOT_NACHHER,
+    ("herausforderer-2.ink", "bot_felix_erst"): BOT_ERST,
+    ("herausforderer-2.ink", "bot_ronja_rat"): BOT_RAT,
+    ("herausforderer-3.ink", "bot_herr_krause_erst"): BOT_ERST,
+    ("herausforderer-3.ink", "bot_lina_erst"): BOT_ERST,
+    ("herausforderer-3.ink", "bot_lina_rat"): BOT_RAT,
+    ("herausforderer-3.ink", "bot_pia_erst"): BOT_ERST,
+    ("herausforderer-3.ink", "bot_yusuf_erst"): BOT_ERST,
     ("hochebene.ink", "kira_alltag"): ZUFALL,
     ("hochebene.ink", "kira_regel"): VARIANTE + " (Falke und Bison)",
     ("summit-city-aussen.ink", "drachenfest_angebot"): VARIANTE + " (Drache; die Partie folgt gleich)",

@@ -18,6 +18,7 @@ import type { Stilmix, Stilname } from "../../engine/stile";
 import { EROEFFNUNG_PRAXIS, type Partieeinstellung } from "../../spiel/partie";
 import { stellungNach } from "../../training/uebungsaufgabe";
 import { kurzformAus } from "../regeln/kurzform";
+import { gegnerVon } from "../../engine/gegner";
 import type { Gegnerprofil } from "../schnittstelle/gegnerprofil";
 import type { Partieauftrag, Startstellung } from "../schnittstelle/partie";
 
@@ -68,6 +69,58 @@ export function eroeffnungAus(
 }
 
 /**
+ * Die Felder eines Bots der App (regeln/herausforderer.ts), wie die Gegnerwahl der App sie setzt
+ * (ui/bildschirme/gegnerprofil.ts, spielstart/spielwahl.ts mitBot): Kennung, Stufen je Phase,
+ * Fehlerarten, Stil und blinde Flecken des Bots. Gewichte, Häufigkeit, Stilname und Zufallszüge
+ * holt die Partie selbst aus der Liste (botzug.ts, profilDerPartie). Ohne Bot: null.
+ * Beispiel: Profil mit Stärke {art: „bot“, bot: „tom“} → bot „tom“, Stufen 1·1·1.
+ */
+export function botfelderAus(
+  profil: Gegnerprofil,
+): Pick<
+  Partieeinstellung,
+  "bot" | "stufe" | "stufenJePhase" | "fehlerarten" | "stil" | "blindeFlecken" | "eroeffnung"
+> | null {
+  const bot = profil.staerke.art === "bot" ? gegnerVon(profil.staerke.bot) : null;
+  if (!bot) return null;
+  return {
+    bot: bot.kennung,
+    stufe: bot.stufenJePhase.mittelspiel,
+    stufenJePhase: bot.stufenJePhase,
+    fehlerarten: bot.fehlerarten,
+    stil: bot.stil,
+    blindeFlecken: bot.blindeFlecken,
+    eroeffnung: EROEFFNUNG_PRAXIS,
+  };
+}
+
+/**
+ * Die Felder des Gegners: ein Bot der App (botfelderAus; Gewichte, Häufigkeit und Stilname nimmt
+ * die Partie dann aus seiner Liste) oder der Story-Gegner als eigene Stufe mit Stil.
+ */
+function gegnerfelder(
+  profil: Gegnerprofil,
+  staerke: Partieauftrag["staerke"],
+  eroeffnung: string | null,
+): Partial<Partieeinstellung> &
+  Pick<Partieeinstellung, "bot" | "stufe" | "stufenJePhase" | "eroeffnung"> {
+  const bot = botfelderAus(profil);
+  if (bot) return { ...bot, eroeffnung: eroeffnung === null ? null : bot.eroeffnung };
+  return {
+    stufe: staerke.stufenJePhase.mittelspiel,
+    stufenJePhase: staerke.stufenJePhase,
+    bot: null,
+    fehlerarten: null,
+    blindeFlecken: [],
+    stil: 0,
+    ...stilfelder(profil.stil),
+    ...(profil.gewichte ? { gewichte: profil.gewichte } : {}),
+    haeufigkeit: staerke.haeufigkeit,
+    eroeffnung,
+  };
+}
+
+/**
  * Baut die Partieeinstellung zu einem Auftrag.
  *
  * Eingaben: Auftrag mit gerechneter Stärke, ob Maia mitspielt (Paket geladen und Profil nicht
@@ -80,13 +133,10 @@ export function partieeinstellungAus(
 ): Partieeinstellung {
   const startFen = startFenAus(auftrag.startstellung);
   const kurzform = kurzformAus(auftrag.format);
-  const { stufenJePhase, haeufigkeit } = auftrag.staerke;
   const profil = auftrag.profil;
   return {
     startFen,
     eigeneFarbe: auftrag.farbe,
-    stufe: stufenJePhase.mittelspiel,
-    stufenJePhase,
     uhr: auftrag.uhr
       ? {
           grundzeitMs: auftrag.uhr.sekunden * MS_JE_SEKUNDE,
@@ -97,19 +147,12 @@ export function partieeinstellungAus(
     ruecknahmeErlaubt: false,
     abbildung: null,
     gegner: "engine",
-    bot: null,
     botName: profil.name,
-    fehlerarten: null,
-    blindeFlecken: [],
-    stil: 0,
-    ...stilfelder(profil.stil),
-    ...(profil.gewichte ? { gewichte: profil.gewichte } : {}),
+    ...gegnerfelder(profil, auftrag.staerke, eroeffnungAus(profil, startFen, zufall)),
     ...(profil.hoechstverlust ? { hoechstverlust: profil.hoechstverlust } : {}),
-    haeufigkeit,
     ...(mitMaia && profil.menschlich !== false ? { maia: true } : {}),
     hilfen: { symbole: false, werkzeuge: false },
     gewertet: false,
-    eroeffnung: eroeffnungAus(profil, startFen, zufall),
     abenteuer: {
       kennung: auftrag.kennung,
       ...(auftrag.abgelenktAb ? { abgelenktAb: auftrag.abgelenktAb } : {}),

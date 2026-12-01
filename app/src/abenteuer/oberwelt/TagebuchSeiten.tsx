@@ -8,7 +8,8 @@
  * Rolle im Gesamtbild: reine Anzeige für oberwelt/Tagebuch.tsx.
  * Abhängigkeiten: regeln/quests.ts, regeln/verfolgung.ts, oberwelt/zielsuche.ts, texte/texte.ts,
  * oberwelt/steckbrieftext.ts, oberwelt/notizbuch.ts, oberwelt/FinchKarte.tsx,
- * oberwelt/Tagebuchseite.tsx, oberwelt/WasBisherGeschah.tsx, regeln/rueckblick.ts.
+ * oberwelt/Tagebuchseite.tsx, oberwelt/WasBisherGeschah.tsx, regeln/rueckblick.ts,
+ * oberwelt/Herausforderungen.tsx.
  */
 import type { Spieldaten } from "../daten/laden";
 import { naechsterSchritt } from "../regeln/quests";
@@ -20,6 +21,7 @@ import { tSpiel } from "../texte/texte";
 import { FinchKarte } from "./FinchKarte";
 import { notizen } from "./notizbuch";
 import { gegnerakten } from "./steckbrieftext";
+import { Herausforderungen } from "./Herausforderungen";
 import { EigeneSeiten } from "./Tagebuchseite";
 import { WasBisherGeschah } from "./WasBisherGeschah";
 import { wasJetzt } from "./wasjetzt";
@@ -163,6 +165,7 @@ export function GegnerSeite({ stand, daten }: Seitendaten) {
   const akten = gegnerakten(stand, daten.gegner);
   return (
     <>
+      <Herausforderungen stand={stand} />
       {akten.length === 0 ? (
         <p>{tSpiel("tagebuch.keineGegner")}</p>
       ) : (

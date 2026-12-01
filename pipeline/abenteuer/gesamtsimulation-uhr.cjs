@@ -252,7 +252,17 @@ function warte(st) {
   st.stunde = WARTEZIELE.find((h) => h > st.stunde) ?? WARTEZIELE[0];
 }
 
+/**
+ * Ein Bot der App („botTom“, docs/spiel/33_Botbegegnungen.md), den der Spieler schon getroffen hat
+ * (`getroffenBotTom`)? Herausforderer sind freiwillig: Der gründliche Spieler spricht jeden einmal
+ * an; sonst spielte er nach jeder Partie mit geändertem Stand endlos Revanchen.
+ */
+function schonHerausgefordert(st, name) {
+  return /^bot[A-Z]/.test(name) && st.vars["getroffenB" + name.slice(1)] === true;
+}
+
 module.exports = {
+  schonHerausgefordert,
   nachUhr,
   startstunde,
   stelleUhr,

@@ -519,6 +519,627 @@
       ],
       "questorte": ["cedarCreek.waschsalon"]
     },
+    "botClara": {
+      "ort": "wegMapleCedar",
+      "kind": true,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 21,
+          "karte": "wegMapleCedar.landstrasse",
+          "feld": [68, 18],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 7
+        }
+      ]
+    },
+    "botDerya": {
+      "ort": "riverton",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 2,
+          "bis": 6,
+          "karte": "riverton.aussen",
+          "feld": [50, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "riverton.aussen",
+          "feld": [50, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 23,
+          "karte": "riverton.aussen",
+          "feld": [50, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 2
+        }
+      ]
+    },
+    "botElla": {
+      "ort": "riverton",
+      "kind": true,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 21,
+          "karte": "riverton.aussen",
+          "feld": [20, 11],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 7
+        }
+      ]
+    },
+    "botFelix": {
+      "ort": "cedarCreek",
+      "kind": true,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 21,
+          "karte": "cedarCreek.aussen",
+          "feld": [42, 9],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 7
+        }
+      ]
+    },
+    "botFrauAlbrecht": {
+      "ort": "riverton",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 2,
+          "bis": 6,
+          "karte": "riverton.aussen",
+          "feld": [47, 43],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "riverton.aussen",
+          "feld": [47, 43],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 23,
+          "karte": "riverton.aussen",
+          "feld": [47, 43],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 2
+        }
+      ]
+    },
+    "botFrauSchulz": {
+      "ort": "cedarCreek",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 2,
+          "bis": 6,
+          "karte": "cedarCreek.aussen",
+          "feld": [9, 14],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "cedarCreek.aussen",
+          "feld": [9, 14],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 23,
+          "karte": "cedarCreek.aussen",
+          "feld": [9, 14],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 2
+        }
+      ]
+    },
+    "botHenry": {
+      "ort": "mapleFalls",
+      "kind": true,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 21,
+          "karte": "mapleFalls.park",
+          "feld": [7, 22],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 7
+        }
+      ]
+    },
+    "botHerrKrause": {
+      "ort": "kuerbishof",
+      "bloecke": [
+        {
+          "art": "schlaf",
+          "von": 2,
+          "bis": 5
+        },
+        {
+          "art": "nacht",
+          "von": 5,
+          "bis": 6,
+          "karte": "kuerbishof.hof",
+          "feld": [42, 27],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "kuerbishof.hof",
+          "feld": [42, 27],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 2,
+          "karte": "kuerbishof.hof",
+          "feld": [42, 27],
+          "tut": "steht"
+        }
+      ]
+    },
+    "botHerrWolff": {
+      "ort": "mapleFalls",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 2,
+          "bis": 6,
+          "karte": "mapleFalls.aussen",
+          "feld": [38, 37],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "mapleFalls.aussen",
+          "feld": [38, 37],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 23,
+          "karte": "mapleFalls.aussen",
+          "feld": [38, 37],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 2
+        }
+      ]
+    },
+    "botJakob": {
+      "ort": "riverton",
+      "kind": true,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 21,
+          "karte": "riverton.aussen",
+          "feld": [29, 29],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 7
+        }
+      ]
+    },
+    "botLina": {
+      "ort": "wegCedarRiverton",
+      "kind": true,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 21,
+          "karte": "wegCedarRiverton.bahndamm",
+          "feld": [100, 16],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 7
+        }
+      ]
+    },
+    "botLotte": {
+      "ort": "cedarCreek",
+      "kind": true,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 21,
+          "karte": "cedarCreek.aussen",
+          "feld": [46, 39],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 7
+        }
+      ]
+    },
+    "botLuis": {
+      "ort": "mapleFalls",
+      "kind": true,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 21,
+          "karte": "mapleFalls.park",
+          "feld": [36, 9],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 7
+        }
+      ]
+    },
+    "botMarie": {
+      "ort": "cedarCreek",
+      "kind": true,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 21,
+          "karte": "cedarCreek.aussen",
+          "feld": [43, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 7
+        }
+      ]
+    },
+    "botMoritz": {
+      "ort": "cedarCreek",
+      "kind": true,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 21,
+          "karte": "cedarCreek.aussen",
+          "feld": [6, 37],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 7
+        }
+      ]
+    },
+    "botOmaErna": {
+      "ort": "mapleFalls",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 2,
+          "bis": 6,
+          "karte": "mapleFalls.park",
+          "feld": [31, 24],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "mapleFalls.park",
+          "feld": [31, 24],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 23,
+          "karte": "mapleFalls.park",
+          "feld": [31, 24],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 2
+        }
+      ]
+    },
+    "botOnkelBernd": {
+      "ort": "kuerbishof",
+      "bloecke": [
+        {
+          "art": "schlaf",
+          "von": 1,
+          "bis": 4
+        },
+        {
+          "art": "nacht",
+          "von": 4,
+          "bis": 6,
+          "karte": "kuerbishof.hof",
+          "feld": [21, 23],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "kuerbishof.hof",
+          "feld": [21, 23],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 1,
+          "karte": "kuerbishof.hof",
+          "feld": [21, 23],
+          "tut": "steht"
+        }
+      ]
+    },
+    "botPhilipp": {
+      "ort": "lockport",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 1,
+          "bis": 6,
+          "karte": "lockport.aussen",
+          "feld": [37, 11],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "lockport.aussen",
+          "feld": [37, 11],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 22,
+          "karte": "lockport.aussen",
+          "feld": [37, 11],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 22,
+          "bis": 1
+        }
+      ]
+    },
+    "botPia": {
+      "ort": "riverton",
+      "kind": true,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 21,
+          "karte": "riverton.aussen",
+          "feld": [55, 17],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 7
+        }
+      ]
+    },
+    "botRolf": {
+      "ort": "wegCedarRiverton",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 2,
+          "bis": 6,
+          "karte": "wegCedarRiverton.zedernwald",
+          "feld": [63, 12],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "wegCedarRiverton.zedernwald",
+          "feld": [63, 12],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 23,
+          "karte": "wegCedarRiverton.zedernwald",
+          "feld": [63, 12],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 2
+        }
+      ]
+    },
+    "botRonja": {
+      "ort": "wegMapleCedar",
+      "kind": true,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 21,
+          "karte": "wegMapleCedar.flussweg",
+          "feld": [92, 19],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 7
+        }
+      ]
+    },
+    "botSvenja": {
+      "ort": "lockport",
+      "bloecke": [
+        {
+          "art": "schlaf",
+          "von": 2,
+          "bis": 5
+        },
+        {
+          "art": "nacht",
+          "von": 5,
+          "bis": 6,
+          "karte": "lockport.aussen",
+          "feld": [22, 11],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "lockport.aussen",
+          "feld": [22, 11],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 2,
+          "karte": "lockport.aussen",
+          "feld": [22, 11],
+          "tut": "steht"
+        }
+      ]
+    },
+    "botTom": {
+      "ort": "mapleFalls",
+      "kind": true,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 21,
+          "karte": "mapleFalls.aussen",
+          "feld": [50, 28],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 7
+        }
+      ]
+    },
+    "botYusuf": {
+      "ort": "wegRivertonIronwood",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 2,
+          "bis": 6,
+          "karte": "wegRivertonIronwood.kanalweg",
+          "feld": [16, 55],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "wegRivertonIronwood.kanalweg",
+          "feld": [16, 55],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 23,
+          "karte": "wegRivertonIronwood.kanalweg",
+          "feld": [16, 55],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 2
+        }
+      ]
+    },
     "buck": {
       "ort": "desertSprings",
       "kind": false,

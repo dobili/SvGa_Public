@@ -33,9 +33,10 @@ describe("statistenrolle", () => {
     expect(statistenrolle("rentnerinnen")).toBe("seniorin");
     expect(statistenrolle("stegbauer")).toBe("bau");
     expect(statistenrolle("bauer")).toBe("land");
-    // Kinderwagen ist kein Kind, ein Radfahrer kein Fahrer in Arbeitskleidung.
+    // Kinderwagen ist kein Kind, ein Radfahrer kein Fahrer in Arbeitskleidung (eigene Rolle seit
+    // Mappe 19, Radkleidung mit Helm).
     expect(statistenrolle("mutterMitKinderwagen")).toBe("alltag");
-    expect(statistenrolle("radfahrer")).toBe("unterwegs");
+    expect(statistenrolle("radfahrer")).toBe("rad");
   });
 
   it("sieht erst danach ins tun, sonst gilt der Alltag", () => {

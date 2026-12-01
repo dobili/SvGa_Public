@@ -33,9 +33,11 @@ def test_rolle_aus_name_tun_und_eigenschaft():
     assert (rolle("kellnerin"), rolle("kellner")) == ("service", "kellner")
     assert (rolle("rentnerinnen"), rolle("rentnerPicknick")) == ("seniorin", "senior")
     assert (rolle("stegbauer"), rolle("bauer")) == ("bau", "land")
-    # Das längste Wort gewinnt: Kinderwagen ist kein Kind, ein Radfahrer kein Fahrer.
+    # Das längste Wort gewinnt: Kinderwagen ist kein Kind, ein Radfahrer kein Fahrer (seit Mappe 19
+    # mit eigenem Bild in Radkleidung).
     assert rolle("mutterMitKinderwagen") == "alltag"
-    assert rolle("radfahrer") == "unterwegs"
+    assert rolle("radfahrer") == "rad"
+    assert rolle("bademeister") == "bademeister"
     # Erst der Name, dann das tun, sonst Alltag; die Eigenschaft rolle geht vor.
     assert rolle("zuschauer", "sitzt mit Kapuze am Klapptisch") == "jugend"
     assert rolle("zuschauer", "schaut gebannt auf die Bretter") == "alltag"

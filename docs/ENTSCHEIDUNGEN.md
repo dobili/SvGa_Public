@@ -8292,3 +8292,34 @@ Widerspruch, beantwortet oder überholt):
   Lichtkegel-Möbel (Art „licht“) verblassen mit derselben Stärke, mit der der Schein zunimmt.
 - Offen: nachts erleuchtete Fenster und `lichtfarbe` für Neon
   sind Bildwünsche.
+
+## Bots der Schach-App in der Welt (1.12.2026, Wunsch des Autors)
+
+- Jeder der 84 Bots ist im Abenteuer antreffbar (Konzept docs/spiel/33_Botbegegnungen.md,
+  Zuordnung inhalte/abenteuer/herausforderer.json, Werkzeug pipeline/abenteuer/herausforderer.py).
+  Stärke wie in der App (Gegnerprofil `{art: "bot"}`, Rolle `herausforderer`), ohne Anpassung.
+- Ambroses Einschätzung aus Abenteuerwertung gegen Botzahl in sechs Stufen (Grenzen −400, −150,
+  +150, +400, +700), Texte je Bot in drei Fassungen.
+- Deutsche Namen bleiben (Autor); Herkunft nur bei Oma Erna und Herrn Wolff erzählt. Familien und
+  Gruppen statt eines Hauses je Bot (Autor).
+- Erste Welle Gruppen 1 bis 3 draußen; Wellen 2 bis 9 mit neuen Innenräumen geplant.
+- Figuren `bot-<kennung>` aus PixelLab (Mappe 19, Teil B); bis dahin Platzhalter, die Quelle
+  wechselt im Paketbau von selbst.
+- Wirtschaft: Obergrenze für den Rest des sparsamen Spielers 500 statt 400, weil er die Turmregel
+  jetzt geschenkt bekommt, bevor er sie kauft (vorher doppelt bezahlt).
+
+
+## PixelLab Mappe 19 eingebaut (1.12.2026)
+
+- Lieferung in ki-roh als Sammelexporte, die die Namen der Lieferung vom 23.11. trugen
+  (selected_characters*.zip, überschrieben). Die neuen heißen mappe19*.zip, die alten sind aus der
+  Git-Geschichte wiederhergestellt, damit zuordnung_23-11.json unverändert gilt. Zuordnung über
+  den Prompt (werkzeuge/pixellab_lieferung_0112.py im privaten Repository, zuordnung_01-12.json).
+- Alle 90 Figuren geliefert; doppelte Gruppen (Jakob dreimal, David zweimal, eine ganze ZIP
+  doppelt) zählen einmal. Ergänzung beim Autor: Yusuf (48×48, nicht im Chibi-Stil) neu, Luis
+  auf 24×24 neu, drei fehlende Gehrichtungen (Frau Wagner, Herr Kühn, Bodo).
+- Yusuf behält bis dahin den Platzhalter; sein Porträt kommt aus der Platzhalterfigur
+  (ersatzportraets.mjs nimmt die Platzhalter der Herausforderer mit). Luis bleibt mit Faktor
+  0,79 auf Kinderhöhe verkleinert.
+- Neue Statistenrollen: `bademeister` (vorher Ranger), `holz` (Holzfäller, Holzhacker),
+  `rad` (Radfahrer, vorher „unterwegs“); die Anglerin ergänzt `wasser`, der Hofhelfer `land`.

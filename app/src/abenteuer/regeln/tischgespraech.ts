@@ -34,6 +34,7 @@ const TEMPERAMENT_DER_ROLLE: Readonly<Record<Gegnerrolle, Temperament>> = {
   clubchef: "trocken",
   turnier: "ehrgeizig",
   story: "trocken",
+  herausforderer: "herzlich",
 };
 
 /** Wer Aufgaben stellt und kein Profil hat, spricht wie ein Rätselsteller. */

@@ -44,7 +44,12 @@ const VERSUCHE_OHNE_KARTE = 2;
 /** Der normale Spieler versucht es einmal ohne Karte. */
 const VERSUCHE_OHNE_KARTE_NORMAL = 1;
 const SPIELER = ["sparsam", "normal", "verschwenderisch"];
-const REST_HOECHSTENS = 400;
+/**
+ * Höchster Rest des sparsamen Spielers am Ende. 500 seit 1.12.2026 (vorher 400): Mit den
+ * Herausforderern erreicht er die Hütte in Summit City vor dem Laden und bekommt die Turmregel
+ * dort geschenkt; vorher kaufte er sie für 100 Münzen, obwohl sie ihm kurz danach geschenkt wurde.
+ */
+const REST_HOECHSTENS = 500;
 const HOECHSTENS_VERSUCHE = 30;
 
 /**

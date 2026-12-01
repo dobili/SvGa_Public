@@ -13,6 +13,7 @@
  */
 import type { Stufennummer } from "../../engine/stufen";
 import type { Phase } from "../../schach/phase";
+import { zahlDesBots } from "./herausforderer";
 import type {
   Gegnerprofil,
   Gegnerzustand,
@@ -49,7 +50,7 @@ const PHASEN: readonly Phase[] = ["eroeffnung", "mittelspiel", "endspiel"];
 /**
  * Der Ziel-Elo eines Gegners aus seiner Zielstärke und den Wertungen des Lesers.
  *
- * Regel: Regelwerk R4, R5 und R3a. Gegner auf E rechnen mit max(E, A − 200): Für Leser, die nicht
+ * Regel: Regelwerk R4, R5 und R3a. Ein Bot der App (art „bot“) hat seine gemessene Zahl. Gegner auf E rechnen mit max(E, A − 200): Für Leser, die nicht
  * schneller wachsen als 200 Elo über E, bleibt es bei E; wer viel lernt, zieht die Clubchefs mit.
  * Beispiel: E = 650, A = 1250 → Bezug 1050, Clubchef 8 (+640) → 1690 statt 1290.
  */
@@ -66,6 +67,8 @@ export function zielElo(
       return aktuell + staerke.versatz;
     case "eingang":
       return eingang + staerke.versatz;
+    case "bot":
+      return zahlDesBots(staerke.bot) ?? aktuell;
   }
 }
 

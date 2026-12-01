@@ -4615,6 +4615,7 @@
     }
   ],
   "figuren": [
+    { "name": "botClara", "feld": [68, 18] },
     {
       "name": "pratt",
       "feld": [6, 14]

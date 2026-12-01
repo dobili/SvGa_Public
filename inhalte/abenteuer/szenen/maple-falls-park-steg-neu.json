@@ -314,6 +314,9 @@
     }
   ],
   "figuren": [
+    { "name": "botHenry", "feld": [7, 22] },
+    { "name": "botLuis", "feld": [36, 9] },
+    { "name": "botOmaErna", "feld": [31, 24] },
     {
       "name": "junoLandstrasse",
       "feld": [41, 14],

@@ -124,6 +124,30 @@
     "zeitungsleser": {
       "sitzbild": true,
       "geschlecht": "m"
+    },
+    "statist.bademeister": {
+      "sitzbild": true,
+      "geschlecht": "m"
+    },
+    "statist.anglerin": {
+      "sitzbild": true,
+      "geschlecht": "w"
+    },
+    "statist.hofhelfer": {
+      "sitzbild": false,
+      "geschlecht": "m"
+    },
+    "statist.holzfaeller": {
+      "sitzbild": false,
+      "geschlecht": "m"
+    },
+    "statist.radlerin": {
+      "sitzbild": false,
+      "geschlecht": "w"
+    },
+    "statist.radler": {
+      "sitzbild": false,
+      "geschlecht": "m"
     }
   },
   "vorrat": [
@@ -254,7 +278,7 @@
     {
       "rolle": "land",
       "zweck": "Hof, Feld, Garten und Marktstand: Strohhut und Latzhose.",
-      "typen": ["statist.bauer"],
+      "typen": ["statist.bauer", "statist.hofhelfer"],
       "ausweich": ["statist.rentnerin", "statist.rentner", "mutter", "statist.service"],
       "namen": [
         "bauer",
@@ -319,7 +343,7 @@
     {
       "rolle": "wasser",
       "zweck": "Angeln und Fischen: Ölzeug und Angel.",
-      "typen": ["statist.fischer"],
+      "typen": ["statist.fischer", "statist.anglerin"],
       "ausweich": ["statist.wanderer", "statist.rentner"],
       "namen": ["angler", "fischer", "netzflicker", "bootsbauer", "kahnmaler", "muschelsammler"],
       "tun": ["angelt"]
@@ -382,6 +406,30 @@
       "tun": ["spielt gitarre", "spielt saxofon", "spielt akkordeon", "spielt fiedel"]
     },
     {
+      "rolle": "bademeister",
+      "zweck": "Badeaufsicht am Strand: Badehose, Pfeife, Sonnenbrille (Mappe 19, 1.12.2026).",
+      "typen": ["statist.bademeister"],
+      "ausweich": ["statist.ranger"],
+      "namen": ["bademeister", "rettungsschwimmer"],
+      "tun": []
+    },
+    {
+      "rolle": "holz",
+      "zweck": "Holz hacken und fällen: Karohemd, Axt (Mappe 19, 1.12.2026).",
+      "typen": ["statist.holzfaeller"],
+      "ausweich": ["statist.bauer", "statist.wanderer"],
+      "namen": ["holzfaeller", "holzhacker", "holzfaellerin"],
+      "tun": ["hackt holz", "spaltet"]
+    },
+    {
+      "rolle": "rad",
+      "zweck": "Radfahrer in Radkleidung mit Helm, neben dem Rad aus dem Katalog (Mappe 19, 1.12.2026).",
+      "typen": ["statist.radlerin", "statist.radler"],
+      "ausweich": ["joggerin", "statist.wanderer"],
+      "namen": ["radfahrer", "radfahrerin", "radler", "radlerin"],
+      "tun": []
+    },
+    {
       "rolle": "ranger",
       "zweck": "Aufsicht in der Natur: Rangerhut und Khaki.",
       "typen": ["statist.ranger"],
@@ -390,7 +438,6 @@
         "ranger",
         "foerster",
         "betreuer",
-        "bademeister",
         "sheriff",
         "forscher",
         "bergfuehrer",
@@ -501,8 +548,6 @@
         "anhalter",
         "reisende",
         "skifahrer",
-        "radfahrer",
-        "radler",
         "motorradfahrer",
         "vogelbeobachter",
         "vogelstimmen",

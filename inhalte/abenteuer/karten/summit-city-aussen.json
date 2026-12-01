@@ -15641,7 +15641,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 389
+       "value": 384
       },
       {
        "name": "kollision",
@@ -16515,7 +16515,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 897
+       "value": 893
       },
       {
        "name": "kollision",
@@ -16676,7 +16676,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 497
+       "value": 502
       },
       {
        "name": "kollision",

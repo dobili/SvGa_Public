@@ -54,6 +54,11 @@ def sichtbarer_umriss(bild) -> tuple[int, int, int, int] | None:
 # Sitzfläche ohne Lehne und Armlehnen (wie sitzplatz.ts, Befund 25.11.2026 abends, Park Maple Falls).
 LEHNENANTEIL = 0.3
 ARMLEHNE_OBEN, ARMLEHNE_UNTEN, FUSS_UEBER_KANTE = 1.5 * K, 0.375 * K, 0.25 * K
+# Schmaler Sitz (Stuhl, Hocker), Blick zum Betrachter: so viel der sichtbaren Höhe bleibt unter den
+# Füßen frei (sitzplatz.ts EINZELSITZ_FREI; Sichtprüfung 30.11.2026, Albescu und Big Joe).
+EINZELSITZ_FREI = 0.35
+# Tiefe flacher Möbel und der Bodenebene (kartenbau.py, zeichentiefe.ts BODENTIEFE).
+BODENTIEFE = 1
 RINGSUM = ("rechts", "oben", "links", "unten")  # gegen den Uhrzeigersinn
 VIERTEL = 90
 
@@ -118,11 +123,11 @@ def _runde(wert: float) -> int:
     return math.floor(wert + 0.5)
 
 
-def sitzlage(sitz: dict, feld: tuple[int, int]) -> tuple[int, int, float]:
+def sitzlage(sitz: dict, feld: tuple[int, int], richtung: str | None = None) -> tuple[int, int, float]:
     """Verschiebung (dx, dy) des Bildes in Kartenpixeln und Tiefe einer Sitzenden.
 
     Beispiel: Sam (5, 8) auf dem Schulstuhl, sichtbar 88–100 × 118–139, Tiefe 141 →
-    (6, −5, 141,5). Wie ``sitzlage`` in sitzplatz.ts.
+    (6, −5, 141,5). Wie ``sitzlage`` in sitzplatz.ts; ``richtung`` ist der Blick der Sitzenden.
     """
     sx, sy, sb, sh = sitz["sichtbar"] or (sitz["x"], sitz["y"], sitz["breite"], sitz["hoehe"])
     mitte, fuss = feld[0] * K + K / 2, (feld[1] + 1) * K
@@ -132,13 +137,17 @@ def sitzlage(sitz: dict, feld: tuple[int, int]) -> tuple[int, int, float]:
     lehne = sb * LEHNENANTEIL if blick in ("links", "rechts") and not sitz.get("einzeln") else 0
     links = sx + (lehne if blick == "rechts" else 0)
     waagerecht = links + (sb - lehne) / 2 - mitte if einzeln else _rasterrest(sitz["x"])
-    if sitz["hoehe"] <= 2 * K:
+    if sitz["hoehe"] <= 2 * K and sitz["breite"] <= K and (richtung or blick) == "unten":
+        senkrecht = sy + sh - _runde(sh * EINZELSITZ_FREI) - fuss
+    elif sitz["hoehe"] <= 2 * K:
         vorn = blick == "unten" and not sitz.get("einzeln")
         senkrecht = sy + sh - (FUSS_UEBER_KANTE if vorn else 0) - fuss
     else:
         roh = fuss + _rasterrest(sitz["y"])
         senkrecht = max(sy + ARMLEHNE_OBEN, min(sy + sh - ARMLEHNE_UNTEN, roh)) - fuss
-    return _begrenzt(waagerecht), _begrenzt(senkrecht), sitz["tiefe"] + SITZ_TIEFENABSTAND
+    # Flacher Hocker (Tiefe der Bodenebene): die Kachel der Sitzenden zählt (wie sitzplatz.ts).
+    grund = feld[1] * K + K / 2 if sitz["tiefe"] <= BODENTIEFE else sitz["tiefe"]
+    return _begrenzt(waagerecht), _begrenzt(senkrecht), grund + SITZ_TIEFENABSTAND
 
 
 def _begrenzt(wert: float) -> int:
@@ -154,7 +163,9 @@ def am_boden(sitze: list[dict], feld: tuple[int, int]) -> bool:
     return finde_sitz(sitze, feld) is None
 
 
-def sitzlage_auf(sitze: list[dict], feld: tuple[int, int]) -> tuple[int, int, float] | None:
+def sitzlage_auf(
+    sitze: list[dict], feld: tuple[int, int], richtung: str | None = None
+) -> tuple[int, int, float] | None:
     """Lage auf dem Sitzmöbel unter ``feld``; ohne Möbel None (Kachelmitte, Tiefe der Fußlinie)."""
     sitz = finde_sitz(sitze, feld)
-    return None if sitz is None else sitzlage(sitz, feld)
+    return None if sitz is None else sitzlage(sitz, feld, richtung)

@@ -3,7 +3,7 @@
   "datei": "karten/steinbruch-stollen.json",
   "art": "innen",
   "toenung": "dunkel",
-  "beschreibung": "Stollen 2 im alten Steinbruch (Runde 8, nach dem Gutachten): enge Gänge im Dunkel des Bergs, kalt und still. Vom Eingang im Süden, wo Tageslicht auf den Boden fällt, läuft der Hauptgang mit der Feldbahn nach Norden; zwei Loren stehen auf dem Gleis, Türstöcke aus Grubenholz stützen die Decke in gleichem Abstand. An der Gabelung führt links ein Quergang zum Seitenstollen und weiter zu einer kleinen Nische; vor ihr liegt der lose Stein, hinter dem Mama als Kind ihre Blechdose versteckt hat. Rechts weitet sich der Gang zur unregelmäßigen Kaverne mit Pfützen, Brocken und einem Stapel Grubenholz; das Gleis läuft bis in die Kaverne und endet dort am Prellbock. Zweite Prüfung: Über den Felswänden ist es dunkel, die zwei Grubenlampen hängen an der Wand, der lose Stein vor Mamas Versteck ist ein flacher Stein, anders als die Brocken.",
+  "beschreibung": "Stollen 2 im alten Steinbruch (Runde 8, nach dem Gutachten): enge Gänge im Dunkel des Bergs, kalt und still. Vom Eingang im Süden, wo Tageslicht auf den Boden fällt, läuft der Hauptgang mit der Feldbahn nach Norden; zwei Loren stehen auf dem Gleis, Türstöcke aus Grubenholz stützen die Decke in gleichem Abstand. An der Gabelung führt links ein Quergang zum Seitenstollen und weiter zu einer kleinen Nische; vor ihr liegt der lose Stein, hinter dem Mama als Kind ihre Blechdose versteckt hat. Rechts weitet sich der Gang zur unregelmäßigen Kaverne mit Pfützen, Brocken und einem Stapel Grubenholz; das Gleis läuft bis in die Kaverne und endet dort am Prellbock. Zweite Prüfung: Über den Felswänden ist es dunkel, die Grubenlampen hängen an der Wand (Nische, Kaverne, Hauptgang, Quergang, Seitenstollen) und zeigen den Stollen abschnittsweise, der lose Stein vor Mamas Versteck ist ein flacher Stein, anders als die Brocken.",
   "wand": "felsStollen",
   "boden": "felsboden",
   "boeden": {
@@ -160,6 +160,23 @@
       "moebel": "n7Grubenlampe",
       "feld": [7, 3],
       "an_wand": true
+    },
+    {
+      "moebel": "n7Grubenlampe",
+      "feld": [19, 12],
+      "versatz": [8, 0],
+      "vorn": true
+    },
+    {
+      "moebel": "n7Grubenlampe",
+      "feld": [12, 15],
+      "an_wand": true
+    },
+    {
+      "moebel": "n7Grubenlampe",
+      "feld": [7, 10],
+      "versatz": [8, 0],
+      "vorn": true
     },
     {
       "moebel": "scFelsGross",

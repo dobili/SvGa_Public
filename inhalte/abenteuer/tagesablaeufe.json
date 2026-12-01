@@ -1653,7 +1653,7 @@
           "von": 0,
           "bis": 0,
           "karte": "summitCity.huette",
-          "feld": [6, 6],
+          "feld": [13, 8],
           "tut": "sitzt"
         }
       ]
@@ -2152,7 +2152,7 @@
           "von": 6,
           "bis": 9,
           "karte": "summitCity.huette",
-          "feld": [5, 8],
+          "feld": [4, 8],
           "tut": "sitzt"
         },
         {
@@ -2160,7 +2160,7 @@
           "von": 9,
           "bis": 17,
           "karte": "summitCity.huette",
-          "feld": [5, 8],
+          "feld": [4, 8],
           "tut": "sitzt"
         },
         {
@@ -3604,18 +3604,10 @@
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 9,
-          "karte": "riverton.pavillon",
-          "feld": [6, 11],
-          "tut": "steht"
-        },
-        {
-          "art": "arbeit",
-          "von": 9,
           "bis": 17,
-          "karte": "riverton.pavillon",
-          "feld": [6, 11],
-          "tut": "steht"
+          "karte": "riverton.aussen",
+          "feld": [17, 18],
+          "tut": "sitzt"
         },
         {
           "art": "freizeit",
@@ -3648,6 +3640,7 @@
         }
       ],
       "questorte": ["riverton.pavillon"],
+      "festhalten": "regel1",
       "fest_wenn": "nicht clubkampfRivertonBesprochen"
     },
     "sol": {

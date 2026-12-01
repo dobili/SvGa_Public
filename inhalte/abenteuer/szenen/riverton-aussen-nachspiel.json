@@ -523,12 +523,21 @@
       "feld": [47, 16]
     },
     {
+      "moebel": "ca7Buehne",
+      "feld": [37, 18],
+      "id": "podium"
+    },
+    {
+      "moebel": "ca7Mikrofon2",
+      "feld": [40, 18]
+    },
+    {
       "moebel": "mf4Laterne",
       "feld": [30, 18]
     },
     {
       "moebel": "mf4Laterne",
-      "feld": [43, 18]
+      "feld": [45, 18]
     },
     {
       "moebel": "mf4Laterne",
@@ -1250,7 +1259,7 @@
     },
     {
       "moebel": "rv9PfuetzeGross",
-      "feld": [39, 20],
+      "feld": [32, 20],
       "deckkraft": 50
     },
     {
@@ -1543,12 +1552,14 @@
     },
     {
       "name": "nova",
-      "feld": [28, 19],
-      "sitzt": "unten"
+      "feld": [37, 20],
+      "sitzt": "unten",
+      "versatz": [0, -8]
     },
     {
       "name": "victor",
-      "feld": [47, 46]
+      "feld": [43, 20],
+      "blick": "links"
     }
   ],
   "belebung": [

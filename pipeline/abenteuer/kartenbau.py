@@ -26,6 +26,7 @@ from pipeline.abenteuer.belebung import lade_texte, pruefe_belebung, pruefe_stan
 from pipeline.abenteuer.bodenteile import lege_bodenteile
 from pipeline.abenteuer.feinbericht import feinbefunde, feinhinweise
 from pipeline.abenteuer.geraeuschquellen import ORTE, ableiten, kartenart, mit_eigenschaft
+from pipeline.abenteuer.heldtiefe import auflagetiefe
 from pipeline.abenteuer.kartenregeln import SITZMOEBEL, pruefe_regeln
 
 # Rasterzeichen und Tiled-Ausgabe stehen in kartentiled.py; viele Module holen sie weiter hier.
@@ -111,7 +112,9 @@ def platziere(szene: dict, moebel: dict) -> tuple[list[dict], list[str]]:
             x = basis["x"] + (basis["breite"] - angabe["breite"]) // 2 + dx
             # Fuß des Gegenstands auf der Tischplatte: gut die Hälfte der Unterlage von oben.
             y = basis["y"] + basis["hoehe"] * 3 // 5 - angabe["hoehe"] + dy
-            tiefe, kollision = basis["tiefe"] + 1, False
+            # Über der Unterlage, wie die App sie zeichnet (Sortierlinie, Teilbereiche; heldtiefe.py).
+            vorgabe = y + angabe["hoehe"] - K // 2 - eintrag.get("ebene", 0)
+            tiefe, kollision = auflagetiefe(basis, moebel[basis["name"]], vorgabe), False
         else:
             x, y = eintrag["feld"][0] * K + dx, eintrag["feld"][1] * K + dy
             an_wand = eintrag.get("an_wand", False)

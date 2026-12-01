@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 52,
+ "nextobjectid": 55,
  "layers": [
   {
    "id": 1,
@@ -3175,6 +3175,75 @@
     },
     {
      "id": 34,
+     "name": "n7Grubenlampe",
+     "type": "moebel",
+     "x": 312,
+     "y": 192,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 216
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 35,
+     "name": "n7Grubenlampe",
+     "type": "moebel",
+     "x": 192,
+     "y": 240,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 0
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 36,
+     "name": "n7Grubenlampe",
+     "type": "moebel",
+     "x": 120,
+     "y": 160,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 184
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 37,
      "name": "scFelsGross",
      "type": "moebel",
      "x": 256,
@@ -3197,7 +3266,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 38,
      "name": "scFelsMittel",
      "type": "moebel",
      "x": 464,
@@ -3220,7 +3289,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 39,
      "name": "scFelsKlein",
      "type": "moebel",
      "x": 384,
@@ -3243,7 +3312,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 40,
      "name": "scFelsMittel",
      "type": "moebel",
      "x": 144,
@@ -3266,7 +3335,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 41,
      "name": "scFelsKlein",
      "type": "moebel",
      "x": 192,
@@ -3289,7 +3358,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 42,
      "name": "scFelsKlein",
      "type": "moebel",
      "x": 256,
@@ -3312,7 +3381,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 43,
      "name": "scFelsGross",
      "type": "moebel",
      "x": 464,
@@ -3335,7 +3404,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 44,
      "name": "scFelsKlein",
      "type": "moebel",
      "x": 320,
@@ -3358,7 +3427,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 45,
      "name": "scFelsMittel",
      "type": "moebel",
      "x": 368,
@@ -3381,7 +3450,7 @@
      ]
     },
     {
-     "id": 43,
+     "id": 46,
      "name": "scFelsMittel",
      "type": "moebel",
      "x": 240,
@@ -3404,7 +3473,7 @@
      ]
     },
     {
-     "id": 44,
+     "id": 47,
      "name": "scFelsKlein",
      "type": "moebel",
      "x": 320,
@@ -3427,7 +3496,7 @@
      ]
     },
     {
-     "id": 45,
+     "id": 48,
      "name": "gc7FelsFlach",
      "type": "moebel",
      "x": 112,
@@ -3450,7 +3519,7 @@
      ]
     },
     {
-     "id": 46,
+     "id": 49,
      "name": "scFelsMittel",
      "type": "moebel",
      "x": 240,
@@ -3473,7 +3542,7 @@
      ]
     },
     {
-     "id": 47,
+     "id": 50,
      "name": "scFelsKlein",
      "type": "moebel",
      "x": 416,
@@ -3496,7 +3565,7 @@
      ]
     },
     {
-     "id": 48,
+     "id": 51,
      "name": "st8FeldbahnLaengs",
      "type": "moebel",
      "x": 288,
@@ -3519,7 +3588,7 @@
      ]
     },
     {
-     "id": 49,
+     "id": 52,
      "name": "st8FeldbahnLaengs",
      "type": "moebel",
      "x": 288,
@@ -3542,7 +3611,7 @@
      ]
     },
     {
-     "id": 50,
+     "id": 53,
      "name": "st8FeldbahnLaengs",
      "type": "moebel",
      "x": 288,
@@ -3565,7 +3634,7 @@
      ]
     },
     {
-     "id": 51,
+     "id": 54,
      "name": "st11Eingangslicht",
      "type": "moebel",
      "x": 288,

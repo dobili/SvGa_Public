@@ -9,6 +9,7 @@ alt, industrie, natur …). Szenen legen fest, welche Zustände und Stile erlaub
 """
 
 from pipeline.abenteuer.bauweisen import antritt, gemalt_belegt, im_loch
+from pipeline.abenteuer.figurdeckung import gedeckte_kacheln
 from pipeline.abenteuer.kollisionspinsel import pinselfelder
 from pipeline.abenteuer.maske import maskenfelder
 from pipeline.abenteuer.objektform import formbefunde
@@ -79,8 +80,7 @@ def pruefe_regeln(szene: dict, zeilen: list[str], gesetzt: list[dict], moebel: d
                 f"{name}: Stil „{angabe['stil']}“ passt nicht zum Ort ({', '.join(sorted(stile))})"
             )
         if s["tiefe"] > 1:
-            x0, x1 = s["x"] // K, (s["x"] + s["breite"] - 1) // K
-            y0, y1 = s["y"] // K, (s["y"] + s["hoehe"] - 1) // K
+            x0, y0, x1, y1 = gedeckte_kacheln(s)  # ohne durchsichtigen Bildrand (figurdeckung.py)
             sitz = any(w in s["name"].lower() for w in SITZMOEBEL)
             nah = [
                 f

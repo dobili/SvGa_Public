@@ -73,7 +73,7 @@ export function stelleFigurenAuf(
     // Lauf- und Rennanimation für geführte Wege (fuehrungsschicht.ts, `#gehe`).
     if (eigenes) erzeugeLaufanimationen(szene, `figur:${a.name}`);
     if (eigenes) stelleAufKachel(figur, kachel);
-    const sitz = haltung.sitzt ? sitzlageAuf(sitze, a, kachel) : null;
+    const sitz = haltung.sitzt ? sitzlageAuf(sitze, a, kachel, haltung.sitzt) : null;
     const gesessen =
       eigenes && haltung.sitzt
         ? setzeSitzend(figur, haltung.sitzt, sitzlageMitZustand(sitz, haltung.amBoden))

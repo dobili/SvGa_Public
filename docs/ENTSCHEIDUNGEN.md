@@ -8236,3 +8236,23 @@ Widerspruch, beantwortet oder überholt):
 - Wegsperren S15 bis S17 hängen am Übergang mit `wenn`, nicht am Körper der Truppe (Dauertest).
 - Nachher erreichbar: 43 Szenen mit leeren Nischen hinter einer Figur (meist ein Feld, kein Ziel
   darin); Dauertest mit Obergrenze in test_abenteuer_fussstreifen.py.
+
+## Reste der Kartenprüfung (1.12.2026)
+
+- Auflagen („auf“ im Szenenobjekt): Der Kartenbau gab ihnen die Kartentiefe der Unterlage + 1,
+  die App zeichnet die Unterlage aber nach Sortierlinie oder Teilbereichen oft tiefer. Jetzt
+  `heldtiefe.auflagetiefe`: höchste Tiefe, mit der die App die Unterlage zeichnet, + 1 (gleich im
+  Karteneditor, tiefe.js). Dauertest test_abenteuer_auflagetiefe.py; `ebene` am Eintrag bleibt
+  Wille des Autors. Die Hilfsebene 8 an den Schildern in Summit City entfällt.
+- Regel „überdeckt eine Figur“ zählt die deckenden Bildränder (deckrahmen.json, figurdeckung.py)
+  statt des ganzen Bildes; sonst konnte niemand an einem Clubtisch mit 48-px-Bild und 22 px Platte
+  sitzen. Ungemessene Bilder zählen weiter ganz.
+- Schmale Sitze (Hocker, Stuhl) mit Blick zum Betrachter: Figur 35 % der sichtbaren Möbelhöhe
+  höher (sitzplatz.ts, sitzplatz.py), flacher Hocker in der Tiefe der Kachel der Sitzenden.
+  Dauertest test_abenteuer_sitzvorn.py (mindestens 3 px Möbel sichtbar).
+- Riverton: Podium ca7Buehne mit Mikrofon auf dem Vorplatz in allen Fassungen; Nova auf der Kante,
+  {rivale} daneben. Slick tagsüber auf der Bank am Brunnen, bis zum Clubkampf `fest_wenn` im
+  Pavillon. Summit-Hütte: Kit und Haraldsen an den Clubtischen, mf2StuhlL/R mit `blick`.
+  Steinbruch-Stollen: drei Grubenlampen mehr (Seitenlampen `vorn`, sonst lag der Held dahinter
+  darüber).
+

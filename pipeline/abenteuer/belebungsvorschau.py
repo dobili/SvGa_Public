@@ -185,7 +185,7 @@ def sitzend(
     tiefe, x, y = teil
     if sitzt not in SITZ_RAHMEN:
         return tiefe, x, y, bild
-    lage = sitzlage_auf(sitze, feld)
+    lage = sitzlage_auf(sitze, feld, sitzt)
     if lage is None:
         return tiefe, x, y, bild  # am Boden (Bordstein, sitzplatz.BODENSITZ): kein Hub, nicht verschoben
     if mit_sitzbild:

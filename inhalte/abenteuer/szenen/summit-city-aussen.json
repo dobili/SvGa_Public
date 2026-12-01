@@ -172,8 +172,7 @@
       "moebel": "sc17SchildBergladen",
       "feld": [0, 0],
       "auf": "bergladen",
-      "versatz": [0, 10],
-      "ebene": 8
+      "versatz": [0, 10]
     },
     {
       "moebel": "sc7Brunnen",
@@ -328,8 +327,7 @@
       "moebel": "pw17SchildKiosk",
       "feld": [0, 0],
       "auf": "kioskStand",
-      "versatz": [0, -25],
-      "ebene": 8
+      "versatz": [0, -25]
     },
     {
       "moebel": "rv5Schuppen",
@@ -360,8 +358,7 @@
       "moebel": "sc17SchildBergwacht",
       "feld": [0, 0],
       "auf": "bergwacht",
-      "versatz": [0, 10],
-      "ebene": 8
+      "versatz": [0, 10]
     },
     {
       "moebel": "sc7Seil",

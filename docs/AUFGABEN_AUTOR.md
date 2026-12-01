@@ -189,6 +189,16 @@ Fehler melden.
 
 ### Spiel: überall, nebenbei beim Durchspielen
 
+- [ ] N2871. **Reste der Kartenprüfung (1.12.2026):** Gegenstände auf Ständen, Häusern und
+      Tischen liegen jetzt immer über ihrer Unterlage (der Kartenbau rechnete die Tiefe anders als
+      die App; 20 Karten neu). In der Hütte in Summit City sitzen Kit und Haraldsen an den
+      Clubtischen gegen zwei Clubmitglieder. In Riverton steht auf dem Vorplatz ein Podium mit
+      Mikrofon, Nova sitzt auf der Kante, Victor oder Victoria daneben. Im Steinbruch-Stollen hängen
+      drei Grubenlampen mehr. Slick sitzt tagsüber auf der Bank am Brunnen in Riverton statt im
+      übernommenen Pavillon. Wer auf einem Hocker oder Stuhl zu dir hin sitzt, sitzt etwas höher,
+      so dass Sitz und Beine des Möbels sichtbar bleiben (vorher schien die Figur zu schweben,
+      etwa Big Joe in der Kantine). Schon umgesetzt, Widerspruch genügt.
+      **Antwort:** „N2871 ok“ oder was stört.
 - [ ] N2870. **Kartenprüfung abgeschlossen für alle Orte (1.12.2026):** Nach Maple Falls, Silicon
       Bay bis Lockport jetzt auch behoben: Cedar Creek (Uferweg, Archiv, Zuschauerin sitzt), Weg
       nach Riverton (Mrs. Fenwick am Wegweiser, Spieler an den Klapptischen gegenüber, Tiere

@@ -98,14 +98,15 @@
     {
       "moebel": "mf2StuhlL",
       "feld": [1, 7],
-      "zu": "t1"
+      "zu": "t1",
+      "versatz": [9, 0]
     },
     {
       "moebel": "mf2Schachtisch",
       "feld": [1, 7],
       "id": "t1",
-      "versatz": [6, 0],
-      "maske": ["...", ".##"]
+      "versatz": [12, 0],
+      "maske": ["...", "..#"]
     },
     {
       "moebel": "cc4Brett",
@@ -114,10 +115,16 @@
     },
     {
       "moebel": "mf2Schachtisch",
-      "feld": [11, 7],
+      "feld": [13, 7],
       "id": "t2",
-      "versatz": [12, 0],
-      "maske": ["...", ".##"]
+      "versatz": [9, 0],
+      "maske": ["...", ".#."]
+    },
+    {
+      "moebel": "mf2StuhlL",
+      "feld": [13, 7],
+      "versatz": [6, 0],
+      "zu": "t2"
     },
     {
       "moebel": "cc4Brett",
@@ -126,8 +133,9 @@
     },
     {
       "moebel": "mf2StuhlR",
-      "feld": [14, 7],
-      "zu": "t2"
+      "feld": [16, 7],
+      "zu": "t2",
+      "versatz": [-3, 0]
     },
     {
       "moebel": "mf2Stehlampe",
@@ -155,7 +163,7 @@
     },
     {
       "moebel": "mf2StuhlR",
-      "feld": [5, 7],
+      "feld": [4, 7],
       "zu": "t1"
     }
   ],
@@ -197,12 +205,12 @@
     },
     {
       "name": "kit",
-      "feld": [5, 8],
+      "feld": [4, 8],
       "sitzt": "links"
     },
     {
       "name": "haraldsen",
-      "feld": [6, 6],
+      "feld": [13, 8],
       "sitzt": "rechts"
     },
     {
@@ -225,23 +233,23 @@
     {
       "name": "gegnerinKit",
       "typ": "statist",
-      "feld": [1, 8],
+      "feld": [2, 8],
       "eigenschaften": {
         "tun": "sitzt am Clubtisch und spielt gegen Kit",
         "wann": "tag",
         "bild": "statist-22",
-        "blick": "oben",
+        "blick": "rechts",
         "sitzt": "rechts"
       }
     },
     {
       "name": "gegnerHaraldsen",
       "typ": "statist",
-      "feld": [14, 8],
+      "feld": [16, 8],
       "eigenschaften": {
         "tun": "sitzt am Clubtisch und spielt gegen Haraldsen",
         "wann": "tag",
-        "blick": "rechts",
+        "blick": "links",
         "sitzt": "links"
       }
     }

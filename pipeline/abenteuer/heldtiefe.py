@@ -128,6 +128,24 @@ def bildteile(stueck: dict, katalog: dict) -> list[Bildteil]:
     return teile + [Bildteil(tuple(r), tiefe, False) for r in rest]
 
 
+def auflagetiefe(basis: dict, katalog: dict, eigene_vorgabe: int) -> int:
+    """Zeichentiefe eines Gegenstands ``auf`` einer Unterlage (Schild auf dem Pfosten, Korb auf der
+    Theke, Teller auf dem Tisch): eine Stufe über der höchsten Tiefe, mit der die App die Unterlage
+    zeichnet (Tiefe der Karte, Sortierlinie des Katalogs, Teilbereiche; ``bildteile``).
+
+    Warum (Sichtprüfung 30.11.2026, 81 Fälle in 16 Szenen): Der Kartenbau gab bisher die Tiefe der
+    Unterlage aus der Karte + 1. Die App zeichnet eine Unterlage mit Sortierlinie aber nach dieser
+    Linie (zeichentiefe.ts), oft tiefer als die Bildunterkante; die Auflage lag dann hinter ihr.
+    Eingaben: das gesetzte Stück der Unterlage (``kartenbau.platziere``), ihr Katalogeintrag und die
+    Vorgabetiefe des Gegenstands selbst (Bildunterkante minus halbe Kachel, ohne Ebene). Trifft die
+    Tiefe zufällig diese Vorgabe, rechnete die App sie neu (``moebeltiefe``); dann eine Stufe mehr.
+    Ausgabe: ganze Zahl für Tiled. Beispiel: Pfosten auf y 100, Höhe 48, Sortierlinie 46 → 147.
+    """
+    hoechste = max([basis["tiefe"]] + [t.tiefe for t in bildteile(basis, katalog)])
+    tiefe = int(hoechste // 1) + 1
+    return tiefe + 1 if tiefe == eigene_vorgabe else tiefe
+
+
 def bodenbereiche(stueck: dict, katalog: dict) -> list[Rechteck]:
     """Die Bodenbereiche (Katalogfeld ``boden_bereiche``) in Weltpixeln, ungeformt; wie teilbereiche.ts.
     Beispiel: Kantine auf (896, 0) mit [[144, 254, 208, 256]] → [(1040, 254, 1104, 256)]."""

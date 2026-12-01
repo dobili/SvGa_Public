@@ -892,6 +892,8 @@
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
+      "art": "stuhl",
+      "blick": "rechts",
       "maske_fein": ["....", "....", "....", "....", "####", ".###", "....", "...."]
     },
     "mf2StuhlR": {
@@ -899,6 +901,8 @@
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
+      "art": "stuhl",
+      "blick": "links",
       "maske_fein": ["....", "....", "....", "....", "###.", "##..", "....", "...."]
     },
     "mf2Spind": {

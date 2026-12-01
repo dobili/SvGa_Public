@@ -125,6 +125,36 @@ describe("sitzlage", () => {
     const bank: Sitzmoebel = { ...stuhlrechteck, name: "mfc9BankWest", x: 16, y: 144, hoehe: 48 };
     expect(sitzlage(bank, { x: 1, y: 10 }, K)).toMatchObject({ dx: 0, dy: 0 });
   });
+  it("nach vorn auf einem schmalen Sitz: Beine des Möbels bleiben unter den Füßen sichtbar", () => {
+    // Mrs. Albescu (12, 53) auf dem Klapphocker (192, 848), sichtbar 194–206 × 851–864:
+    // Unterkante 864, 35 % von 13 → 5 Pixel frei, Füße auf 859 statt 864 (Sichtprüfung 30.11.2026).
+    const hocker: Sitzmoebel = {
+      name: "ri8Klapphocker",
+      einzeln: true,
+      x: 192,
+      y: 848,
+      breite: 16,
+      hoehe: 16,
+      tiefe: 856,
+      sichtbar: { x: 194, y: 851, breite: 12, hoehe: 13 },
+    };
+    expect(sitzlage(hocker, { x: 12, y: 53 }, K, "unten")).toMatchObject({ dx: 0, dy: -5 });
+    expect(sitzlage(hocker, { x: 12, y: 53 }, K, "links")).toMatchObject({ dy: 0 });
+    // Der Klapphocker hat keine Kollision (Tiefe 1): Mrs. Albescu liegt in der Tiefe ihrer Kachel.
+    const flach = { ...hocker, tiefe: 1 };
+    expect(sitzlage(flach, { x: 12, y: 53 }, K, "unten").tiefe).toBe(856 + SITZ_TIEFENABSTAND);
+    // Ein breiter Sessel nach vorn bleibt bei der Unterkante (er zeigt seine Sitzfläche selbst).
+    const sessel: Sitzmoebel = {
+      name: "sessel",
+      einzeln: true,
+      x: 192,
+      y: 848,
+      breite: 32,
+      hoehe: 16,
+      tiefe: 856,
+    };
+    expect(sitzlage(sessel, { x: 12, y: 53 }, K, "unten").dy).toBe(0);
+  });
   it("nie mehr als eine Kachel weit", () => {
     const weit = { ...schulstuhl, sichtbar: { x: 120, y: 60, breite: 12, hoehe: 21 } };
     expect(sitzlage(weit, { x: 5, y: 8 }, K)).toMatchObject({ dx: K, dy: -K });

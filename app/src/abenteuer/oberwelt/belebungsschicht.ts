@@ -179,7 +179,7 @@ export class Belebungsschicht {
       erzeugeLaufanimationen(this.szene, bogen);
       sprite.setOrigin(0.5, fussUrsprungY(sprite, this.kachel));
     }
-    const sitz = v.sitzt ? sitzlageAuf(this.sitze, v.feld, this.kachel) : null;
+    const sitz = v.sitzt ? sitzlageAuf(this.sitze, v.feld, this.kachel, v.sitzt) : null;
     // Zustand an dieser Stelle (Editor 1.9): Stuhl oder Boden statt der Regel aus dem Sitzmöbel.
     const amBoden = haltungAus(v.haltung, v.sitzt, null).amBoden;
     const lage = sitzlageMitZustand(sitz, amBoden);

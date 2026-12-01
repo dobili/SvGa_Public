@@ -47,6 +47,11 @@ GEPRUEFT: dict[tuple[str, tuple[int, int]], str] = {
     ("crossroads-aussen", (34, 27)): "Mira sitzt auf dem Bordstein: niedrig wie der Boden, nichts verdeckt.",
     ("crossroads-aussen-gatter-offen", (34, 27)): "wie crossroads-aussen: Bordstein.",
 }
+# Nova sitzt auf der Kante des Podiums vor dem Bahnhof (Dialog riverton-aussen.nova), in jeder Fassung.
+GEPRUEFT |= {
+    (f"riverton-aussen{fassung}", (37, 20)): "Nova auf der Podiumskante (Bodenebene): nichts verdeckt sie."
+    for fassung in ("", "-nachspiel", "-tische-kaputt", "-trainingszentrum", "-unterschriften")
+}
 
 
 @dataclass(frozen=True)

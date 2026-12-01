@@ -30,7 +30,7 @@ import type { Moebelform } from "./moebelform";
 import { blickrichtung } from "./sitzrichtung";
 import type { Richtung } from "./szene";
 import { moebelschluessel } from "./vordergrund";
-import { moebeltiefe } from "./zeichentiefe";
+import { BODENTIEFE, moebeltiefe } from "./zeichentiefe";
 
 /** Arten im Möbelkatalog, auf denen man sitzt (wie SITZMOEBEL in pipeline/abenteuer/kartenregeln.py). */
 export const SITZARTEN: readonly string[] = ["stuhl", "bank", "sessel", "sofa", "hocker", "couch"];
@@ -48,11 +48,17 @@ export const SITZ_TIEFENABSTAND = 0.5;
  *   sonst saß Coach Delgado halb auf der oberen Armlehne.
  * - Von vorn gesehene Bank: Die Füße hängen FUSS_UEBER_KANTE über der sichtbaren Unterkante, die
  *   Hüfte liegt auf der Sitzfläche (Abernathy an der Schachbank stand sonst davor).
+ * - Wer auf einem schmalen Sitz (eine Kachel breit: Stuhl, Hocker) zum Betrachter schaut, sitzt um
+ *   EINZELSITZ_FREI der sichtbaren Höhe über der Unterkante (Sichtprüfung 30.11.2026: Mrs. Albescu
+ *   auf dem Klapphocker, Big Joe auf dem Stuhl in der Kantine verdeckten ihr Möbel ganz und saßen
+ *   wie in der Luft). So bleiben Beine und Unterkante des Möbels unter den Füßen sichtbar.
  */
 const LEHNENANTEIL = 0.3;
 const ARMLEHNE_OBEN_KACHELN = 1.5;
 const ARMLEHNE_UNTEN_KACHELN = 0.375;
 const FUSS_UEBER_KANTE_KACHELN = 0.25;
+/** Anteil der sichtbaren Höhe eines schmalen Sitzes, der unter einer nach vorn Sitzenden frei bleibt. */
+export const EINZELSITZ_FREI = 0.35;
 /** Blickrichtungen gegen den Uhrzeigersinn (wie REIHENFOLGE in sitzrichtung.ts). */
 const RINGSUM: readonly Richtung[] = ["rechts", "oben", "links", "unten"];
 const VIERTELDREHUNG = 90;
@@ -267,6 +273,7 @@ export function sitzlage(
   sitz: Sitzmoebel,
   feld: { readonly x: number; readonly y: number },
   kachel: number,
+  richtung?: Richtung,
 ): Sitzlage {
   const s = sitz.sichtbar ?? sitz;
   const mitte = feld.x * kachel + kachel / 2;
@@ -275,8 +282,11 @@ export function sitzlage(
   // Bänke von der Seite: ohne Lehne; Stühle und Sessel (einzeln) bleiben auf der sichtbaren Mitte.
   const lehnenblick = sitz.einzeln === true ? undefined : sitz.blick;
   const waagerecht = einzeln ? sitzmitte(s, lehnenblick) - mitte : rasterrest(sitz.x, kachel);
-  const senkrecht = sitzhoehe(sitz, s, fuss, kachel) - fuss;
-  const tiefe = sitz.tiefe + SITZ_TIEFENABSTAND;
+  const senkrecht = sitzhoehe(sitz, s, fuss, kachel, richtung) - fuss;
+  // Ein flacher Hocker (ohne Kollision, Tiefe der Bodenebene) trägt die Sitzende nicht unter alle
+  // Figuren: Dann zählt ihre Kachel wie bei Stehenden (Mrs. Albescu, Sichtprüfung 30.11.2026).
+  const grund = sitz.tiefe <= BODENTIEFE ? feld.y * kachel + kachel / 2 : sitz.tiefe;
+  const tiefe = grund + SITZ_TIEFENABSTAND;
   const lage = { dx: begrenzt(waagerecht, kachel), dy: begrenzt(senkrecht, kachel), tiefe };
   return sitz.schluessel ? { ...lage, moebel: sitz.schluessel } : lage;
 }
@@ -292,10 +302,21 @@ function sitzmitte(s: Umriss, blick: Richtung | undefined): number {
  * Wo die Füße einer Sitzenden stehen (Kartenpixel). Bis zwei Kacheln hoch an der sichtbaren
  * Unterkante, von vorn gesehen etwas darüber; höher (senkrechte Bank) der Feinschub gegen das
  * Raster, aber zwischen den Armlehnen. Beispiel: Seitenbank (240, 352) 16 × 48, Coach auf (15, 22):
- * Füße 368 → 376.
+ * Füße 368 → 376. Auf einem schmalen Sitz mit Blick zum Betrachter (`richtung` „unten“) um
+ * EINZELSITZ_FREI der sichtbaren Höhe darüber: Klapphocker sichtbar 13 hoch → 5 Pixel.
  */
-function sitzhoehe(sitz: Sitzmoebel, s: Umriss, fuss: number, kachel: number): number {
+function sitzhoehe(
+  sitz: Sitzmoebel,
+  s: Umriss,
+  fuss: number,
+  kachel: number,
+  richtung?: Richtung,
+): number {
   if (sitz.hoehe <= 2 * kachel) {
+    // Schmale Sitze (eine Kachel: Stuhl, Hocker); ein Sessel zeigt seine Sitzfläche ohnehin.
+    if (sitz.breite <= kachel && (richtung ?? sitz.blick) === "unten") {
+      return s.y + s.hoehe - Math.round(s.hoehe * EINZELSITZ_FREI);
+    }
     const vorn = sitz.blick === "unten" && sitz.einzeln !== true;
     return s.y + s.hoehe - (vorn ? kachel * FUSS_UEBER_KANTE_KACHELN : 0);
   }
@@ -340,7 +361,8 @@ export function sitzlageAuf(
   sitze: readonly Sitzmoebel[],
   feld: { readonly x: number; readonly y: number },
   kachel: number,
+  richtung?: Richtung,
 ): Sitzlage | null {
   const sitz = findeSitz(sitze, feld, kachel);
-  return sitz ? sitzlage(sitz, feld, kachel) : null;
+  return sitz ? sitzlage(sitz, feld, kachel, richtung) : null;
 }

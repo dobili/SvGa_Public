@@ -78,7 +78,7 @@ describe("lichtquellenAus", () => {
 describe("dunkle Stollen haben Licht", () => {
   it.each([
     ["karten/goldmine-stollen.json", 5],
-    ["karten/steinbruch-stollen.json", 2],
+    ["karten/steinbruch-stollen.json", 5],
   ])("%s: Grubenlampen und Eingangslicht leuchten", (datei, lampen) => {
     const { karte, moebel } = moebelDerKarte(datei);
     expect(toenungAusKarte(karte)).toBe("dunkel");

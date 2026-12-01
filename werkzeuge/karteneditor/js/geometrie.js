@@ -130,7 +130,8 @@
         if (!basis) return;
         x = basis.x + Math.floor((basis.b - angabe.breite) / 2) + dx;
         y = basis.y + Math.floor((basis.h * 3) / 5) - angabe.hoehe + dy;
-        tiefe = basis.tiefe + 1;
+        const vorgabe = y + angabe.hoehe - K / 2 - (e.ebene || 0); // über der Unterlage (tiefe.js)
+        tiefe = KE.auflagetiefe ? KE.auflagetiefe(basis, vorgabe) : basis.tiefe + 1;
         kollision = false;
       } else {
         const feld = e.feld || [0, 0];

@@ -216,6 +216,26 @@
       });
   };
 
+  /**
+   * Tiefe eines Gegenstands `auf` einer Unterlage wie der Kartenbau (heldtiefe.auflagetiefe): eine
+   * Stufe über der höchsten Tiefe, mit der die App die Unterlage zeichnet (Sortierlinie,
+   * Teilbereiche). Trifft sie die eigene Vorgabe (Bildunterkante), eine Stufe mehr.
+   * Beispiel: Schild auf der Blockhütte (Linie 76, y 288) → 384 statt 381.
+   */
+  KE.auflagetiefe = function (basis, eigeneVorgabe) {
+    let hoechste = basis.tiefe;
+    if (app() && !basis.fehlt) {
+      const m = app().moebellage(
+        basis.kennung,
+        KE.appKatalog(basis.kennung),
+        KE.tiledObjekt(basis),
+      );
+      for (const t of app().bildteile(m, K)) hoechste = Math.max(hoechste, t.tiefe);
+    }
+    const tiefe = Math.floor(hoechste) + 1;
+    return tiefe === eigeneVorgabe ? tiefe + 1 : tiefe;
+  };
+
   /** Die Möbel der Szene so, wie die App sie aufstellt (moebellage.ts), je Stück. */
   KE.appMoebel = function (szene, stuecke = KE.platziere(szene)) {
     return KE.tiledObjekte(szene, stuecke).map(({ s, objekt }) => ({

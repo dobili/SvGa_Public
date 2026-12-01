@@ -12,6 +12,9 @@
  * ihrer, wenn ihre Tiefe größer ist als sein Punkt (sie steht vor ihm), und knapp darüber, wenn sie
  * kleiner ist (sie steht hinter ihm). Gleiche Tiefe kommt nicht vor: Zwei Fußstreifen von 4 Pixeln
  * auf derselben Höhe stoßen aneinander.
+ * Gehobene Stehende (seit 1.12.2026, figurenaufstellung.ts stehtiefe): Eine Figur neben einem Möbel
+ * liegt knapp über ihm statt auf ihrem Punkt. Für den Vergleich mit dem Helden zählt dann ihr Punkt
+ * (`fuss`): Der Held vor Ada am Marktstand (Punkt 270, Ada 264, gehoben auf 284) liegt vor ihr.
  * Rolle: reine Logik; szene.ts ruft sie jedes Bild nach setzeHeldtiefe. Abhängigkeiten: keine.
  * Beispiel: Held auf y 200 neben einem Zaun auf Tiefe 215 gehoben, Statist darunter auf y 212 →
  * Tiefe 211,99 statt 215,01.
@@ -19,6 +22,8 @@
 
 /** So knapp liegt der Held unter oder über einer Figur (wie heldtiefe.ts). */
 const KNAPP = 0.01;
+/** Datenschlüssel am Sprite: Die Stehende liegt nach der Möbelregel über ihrem Punkt. */
+export const GEHOBEN = "gehoben";
 
 /** Ein Rechteck in Weltpixeln. */
 export interface Bildflaeche {
@@ -32,6 +37,8 @@ export interface Bildflaeche {
 export interface Tiefenfigur {
   readonly tiefe: number;
   readonly bild: Bildflaeche;
+  /** Punkt (y) einer gehobenen Stehenden; ohne Angabe entscheidet die Tiefe, wer vorn steht. */
+  readonly fuss?: number;
 }
 
 function schneiden(a: Bildflaeche, b: Bildflaeche): boolean {
@@ -54,7 +61,7 @@ export function tiefeBeiFiguren(
   let ueber = -Infinity;
   for (const f of figuren) {
     if (!schneiden(bild, f.bild)) continue;
-    if (f.tiefe > y) unter = Math.min(unter, f.tiefe - KNAPP);
+    if ((f.fuss ?? f.tiefe) > y) unter = Math.min(unter, f.tiefe - KNAPP);
     else ueber = Math.max(ueber, f.tiefe + KNAPP);
   }
   return Math.min(unter, Math.max(ueber, tiefe));
@@ -67,6 +74,8 @@ interface Bildquelle {
   readonly depth: number;
   readonly visible: boolean;
   getBounds(): { x: number; y: number; width: number; height: number };
+  /** Phaser-Daten am Sprite (GEHOBEN); fehlt im Test. */
+  getData?(schluessel: string): unknown;
 }
 
 /** Ein Objekt der Szene, wie Phaser es in `children.list` führt (Karte, Möbelbilder, Sprites). */
@@ -88,7 +97,7 @@ function istFigur(o: Szenenobjekt, held: Bildquelle): o is Szenenobjekt & Bildqu
  * sind Bilder, keine Sprites; Figuren, Statisten, Tiere, Gefolge und Geister sind Sprites), sichtbar
  * und stehend oder sitzend, also mit einer Tiefe höchstens `spanne` Pixel neben ihrem Punkt.
  * Liegende (zwei Kacheln tiefer, über dem Bett) und fliegende Vögel (über allem) folgen eigenen
- * Regeln und zählen nicht.
+ * Regeln und zählen nicht. Gehobene Stehende (GEHOBEN) zählen immer, mit ihrem Punkt als `fuss`.
  */
 export function andereFiguren(
   held: Bildquelle,
@@ -97,9 +106,15 @@ export function andereFiguren(
 ): Tiefenfigur[] {
   return liste
     .filter((o) => istFigur(o, held))
-    .filter((s) => s.visible && Math.abs(s.depth - s.y) <= spanne)
+    .filter((s) => s.visible && (Math.abs(s.depth - s.y) <= spanne || gehoben(s)))
     .map((s) => {
       const r = s.getBounds();
-      return { tiefe: s.depth, bild: { x: r.x, y: r.y, breite: r.width, hoehe: r.height } };
+      const bild = { x: r.x, y: r.y, breite: r.width, hoehe: r.height };
+      return gehoben(s) ? { tiefe: s.depth, bild, fuss: s.y } : { tiefe: s.depth, bild };
     });
+}
+
+/** Liegt die Figur nach der Möbelregel über ihrem Punkt (figurenaufstellung.ts, stehtiefe)? */
+function gehoben(s: Bildquelle): boolean {
+  return s.getData?.(GEHOBEN) === true;
 }

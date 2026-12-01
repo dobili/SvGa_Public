@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 223,
+ "nextobjectid": 221,
  "layers": [
   {
    "id": 1,
@@ -13087,7 +13087,7 @@
     },
     {
      "id": 32,
-     "name": "sa8Musikladen",
+     "name": "sa01Vinyl",
      "type": "moebel",
      "x": 800,
      "y": 128,
@@ -13263,12 +13263,12 @@
     },
     {
      "id": 39,
-     "name": "rv5Kaffeekiosk",
+     "name": "sa01Kaffeekiosk",
      "type": "moebel",
-     "x": 704,
-     "y": 512,
-     "width": 96,
-     "height": 144,
+     "x": 712,
+     "y": 560,
+     "width": 80,
+     "height": 96,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -13309,7 +13309,7 @@
     },
     {
      "id": 41,
-     "name": "sa8Eisdiele",
+     "name": "sa01Gelato",
      "type": "moebel",
      "x": 912,
      "y": 512,
@@ -17425,52 +17425,6 @@
     },
     {
      "id": 218,
-     "name": "mf27DachKlimageraet",
-     "type": "moebel",
-     "x": 972,
-     "y": 530,
-     "width": 32,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 649
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 219,
-     "name": "mf27DachLueftungsrohr",
-     "type": "moebel",
-     "x": 932,
-     "y": 532,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 649
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 220,
      "name": "ld5WaescheBunt",
      "type": "moebel",
      "x": 816,
@@ -17493,7 +17447,7 @@
      ]
     },
     {
-     "id": 221,
+     "id": 219,
      "name": "ld5Waesche",
      "type": "moebel",
      "x": 736,
@@ -17516,7 +17470,7 @@
      ]
     },
     {
-     "id": 222,
+     "id": 220,
      "name": "pd6Waescheleine",
      "type": "moebel",
      "x": 480,

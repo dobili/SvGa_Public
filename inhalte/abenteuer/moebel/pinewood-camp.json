@@ -6,6 +6,18 @@
       "hoehe": 64,
       "kollision": true
     },
+    "pw30Campingstuhl": {
+      "quelle": "spiel/eigene/campingstuhl.png",
+      "breite": 16,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "stuhl",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "begehbar": true,
+      "begehbar_grund": "Stuhl, auf dem eine Figur sitzt",
+      "hinweis": "Campingklappstuhl mit grüner Stofflehne und gekreuzten Beinen von vorn (Opa am Strand, Sichtprüfung g2) (Sichtprüfung 01.12.2026, Gemini G12, werkzeuge/gemini_gegenstaende_0112.py)"
+    },
     "pwZeltGruen": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Tent_2.png",
       "breite": 64,

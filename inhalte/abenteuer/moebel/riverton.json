@@ -31,6 +31,7 @@
       "breite": 48,
       "hoehe": 16,
       "kollision": true,
+      "blick": "unten",
       "art": "bank",
       "maske_fein": ["............", "############", "############", ".#...#....#."]
     },
@@ -2042,6 +2043,30 @@
       "blick": "unten",
       "maske_fein": [".##.", ".###", ".##.", ".##."]
     },
+    "rv30PokalDoseRot": {
+      "quelle": "spiel/eigene/pokal_dose_rot.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "blick": "unten",
+      "maske_fein": [".##.", ".###", ".##.", ".##."],
+      "hinweis": "selbstgebastelter Pokal aus einer roten Limodose mit gebogenen Henkeln auf einem Kronkorken (Wohnwagen, Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G7, werkzeuge/gemini_gegenstaende_0112.py)"
+    },
+    "rv30PokalDoseBlau": {
+      "quelle": "spiel/eigene/pokal_dose_blau.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "blick": "unten",
+      "maske_fein": [".##.", ".###", ".##.", ".##."],
+      "hinweis": "selbstgebastelter Pokal aus einer blauen Limodose mit gebogenen Henkeln auf einem Kronkorken (Wohnwagen, Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G7, werkzeuge/gemini_gegenstaende_0112.py)"
+    },
     "rv5PokalSilber": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/6_Music_and_Sport_Black_Shadow_Singles_16x16/Music_and_Sport_Black_Shadow_Singles_147.png",
       "breite": 16,
@@ -3329,6 +3354,17 @@
       "stil": "rustikal",
       "blick": "keine"
     },
+    "rv30PlaneGruen": {
+      "quelle": "spiel/eigene/plane_gruen_gefaltet.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "blick": "keine",
+      "hinweis": "zusammengelegte grüne Plane im Ton der Fahrradplane rv5FahrradPlane (Sichtprüfung g3, werkzeuge/plane_gruen_0112.py)"
+    },
     "rv8Duschvorhang": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/3_Bathroom_Black_Shadow_Singles_16x16/Bathroom_Black_Shadow_Singles_64.png",
       "breite": 16,
@@ -3546,19 +3582,22 @@
       "sortierlinie": 16,
       "maske_fein": [
         "............",
+        "...######...",
+        "##.######.##",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
         "..########..",
-        "############",
-        "############",
-        "############",
-        "############",
-        "############",
-        "############",
-        "############",
-        "############",
-        "..########..",
-        "...#....#..."
+        "...######..."
       ],
-      "maske_fein_von_hand": "Kontur (konturkollision_arten.py, 28.11.2026): Platte oder Oberseite in der Draufsicht sperrt ab der Zelle unter der hinteren Kante, man steht nicht hinter der Platte im Möbel"
+      "maske_fein_von_hand": "Kontur (konturkollision_arten.py, 28.11.2026): Platte oder Oberseite in der Draufsicht sperrt ab der Zelle unter der hinteren Kante, man steht nicht hinter der Platte im Möbel",
+      "platte": [3, 12, 58, 26],
+      "plaetze": [16, 48],
+      "hinweis": "aus rv27Bildschirmtisch abgeleitet: gleiches Gestell und gleiche Bänke, Platte erloschen und gesprungen, gelb-schwarzes Flatterband (Sichtprüfung g3, werkzeuge/bildschirmtisch_kaputt_0112.py)"
     },
     "rv9Bogenfenster": {
       "quelle": "spiel/eigene/bogenfenster_halle.png",
@@ -3839,14 +3878,15 @@
       "ebene": "boden"
     },
     "rv14Fahrkartenschalter": {
-      "quelle": "spiel/eigene/fahrkartenschalter.png",
+      "quelle": "spiel/eigene/fahrkartenschalter_fenster.png",
       "breite": 96,
-      "hoehe": 71,
+      "hoehe": 72,
       "kollision": true,
       "art": "theke",
       "blick": "unten",
       "zustand": "alt",
-      "stil": "klassisch"
+      "stil": "klassisch",
+      "hinweis": "Fahrkartenschalter mit drei Rundbogenfenstern, Sprechgitter aus Messing, Ablage und leerer Tafel statt einer Vitrine mit Lampen (Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G6, werkzeuge/gemini_gegenstaende_0112.py)"
     },
     "rv14SpindLinks": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Small_Black_Locker.png",
@@ -4445,6 +4485,54 @@
         "............"
       ],
       "hinweis": "Stationsschild „RIVERTON“ am Bahnsteig (Kartenblick R5), gezeichnet wie das Schild von Cedar Creek (werkzeuge/gemini_riverton_2711.py)"
+    },
+    "rv01ReihenhausZiegel": {
+      "quelle": "spiel/eigene/reihenhaus_ziegel.png",
+      "breite": 48,
+      "hoehe": 128,
+      "kollision": true,
+      "art": "gebaeude",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "blick": "unten",
+      "hinweis": "Schmales Reihenhaus aus Ziegeln mit grüner Tür (Gemini 1.12.2026, Sichtprüfung: zwei gleiche Reihenhäuser)",
+      "maske_fein": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "###########.",
+        "####....###.",
+        ".###...###..",
+        ".###...###..",
+        ".###...###..",
+        ".###...###.."
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)",
+      "maske": ["...", "###", "###", "###", "###", "###", "###", "#.#"],
+      "sortierlinie": 104
     }
   }
 }

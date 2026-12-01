@@ -15879,19 +15879,19 @@
     },
     {
      "id": 63,
-     "name": "ds6BahnhofAlt",
+     "name": "dd01WuestenbahnhofAdobe",
      "type": "moebel",
-     "x": 2224,
-     "y": 160,
-     "width": 160,
-     "height": 128,
+     "x": 2256,
+     "y": 176,
+     "width": 96,
+     "height": 96,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 280
+       "value": 264
       },
       {
        "name": "kollision",

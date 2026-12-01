@@ -5,6 +5,7 @@
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
+      "blick": "unten",
       "maske_fein": [
         "........",
         "........",

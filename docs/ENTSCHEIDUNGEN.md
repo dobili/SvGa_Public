@@ -8256,3 +8256,23 @@ Widerspruch, beantwortet oder überholt):
   Steinbruch-Stollen: drei Grubenlampen mehr (Seitenlampen `vorn`, sonst lag der Held dahinter
   darüber).
 
+## Großer Durchgang ohne PixelLab (1.12.2026, Wunsch des Autors)
+
+- Auftrag: „Alles, was du ohne PixelLab beheben kannst, mach in einem Rutsch.“ Dazu zwei Befunde
+  des Autors: Figuren sitzen nicht richtig auf Bänken; Aufgaben ohne Sinn (Brett neben Abernathy).
+- Stationslage (stationslage.py, Dauertest „0 Befunde“): lange Bänke teilen ihre Sitzfläche in
+  Plätze von etwa 14 px (sitzplatz.ts/py `bankplatz`), Stehende bekommen die Tiefenregel des
+  Helden (`stehtiefe`, figurtiefe.ts GEHOBEN); 9 Tagesablauf-Stationen verlegt, weil zwei
+  Personen zur selben Stunde auf einem Platz saßen.
+- Auftragslogik (auftragslogik.py, Dauertest): Gesuchtes nicht in Sicht des Auftraggebers,
+  Empfänger nicht neben ihm, Ziel auf einer Karte. „Was jetzt?“ (wasjetzt.ts `HAUPTLUECKEN`)
+  deckt jede Lücke zwischen zwei Hauptquests ab, in der Reihenfolge der Geschichte; der
+  Zielhinweis nimmt dann zuerst diese Lücke statt alter Nebenquests. Nach dem Abspann wird der
+  Meldungsstau verworfen.
+- Gemini nur für Bilder (Regel 7a): 23 Gebäude- und 17 Gegenstandsbilder, drei Porträtblätter;
+  Zuschnitt, Bauteile, Masken und Prüfung von Claude. Rohbilder getrennt in
+  ki-roh/gemini-api_01-12 (Gegenstände) und ki-roh/gemini-api_01-12_gebaeude.
+- Nicht gebaut: Kesselhaus Ironwood (Bild liegt im Paket, der Platz ist mit der Umkleide belegt,
+  Geschmackssache). Statisten bleiben PixelLab (Q23-1).
+- Spieler-Durchlauf: Schalter DURCHLAUF_NUR_HAUPTQUEST; Umweg zum Abzeichen in Ghost Town.
+

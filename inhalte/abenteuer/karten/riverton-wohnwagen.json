@@ -523,7 +523,7 @@
     },
     {
      "id": 6,
-     "name": "rv5PokalKlein",
+     "name": "rv30PokalDoseRot",
      "type": "moebel",
      "x": 20,
      "y": 37,
@@ -546,7 +546,7 @@
     },
     {
      "id": 7,
-     "name": "rv5PokalKlein",
+     "name": "rv30PokalDoseBlau",
      "type": "moebel",
      "x": 36,
      "y": 37,

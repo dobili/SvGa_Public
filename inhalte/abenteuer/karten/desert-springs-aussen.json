@@ -7750,7 +7750,7 @@
       {
        "name": "tun",
        "type": "string",
-       "value": "schraubt an einem alten Auto"
+       "value": "schraubt an einem alten Pick-up"
       },
       {
        "name": "wann",
@@ -10398,7 +10398,7 @@
     },
     {
      "id": 132,
-     "name": "rvAutoGruen",
+     "name": "ds30PickupAlt",
      "type": "moebel",
      "x": 272,
      "y": 512,

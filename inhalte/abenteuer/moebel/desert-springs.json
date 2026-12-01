@@ -6,6 +6,57 @@
       "hoehe": 32,
       "kollision": true
     },
+    "ds30PickupAlt": {
+      "quelle": "spiel/eigene/pickup_alt.png",
+      "lauf": "waagrecht",
+      "breite": 64,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "fahrzeug",
+      "blick": "links",
+      "zustand": "alt",
+      "stil": "rustikal",
+      "maske_fein": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "################",
+        "################",
+        "################",
+        "################",
+        ".##############.",
+        "..###.....###..."
+      ],
+      "hinweis": "alter, verblichen roter Pick-up mit Rost von der Seite, Ersatzrad auf der Ladefläche; der Mechaniker von Desert Springs schraubt daran (Sichtprüfung g5) (Sichtprüfung 01.12.2026, Gemini G2, werkzeuge/gemini_gegenstaende_0112.py)"
+    },
+    "ds30VitrineBrief": {
+      "quelle": "spiel/eigene/vitrine_brief.png",
+      "breite": 32,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "vitrine",
+      "stil": "klassisch",
+      "zustand": "alt",
+      "blick": "unten",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "#######.",
+        "#######.",
+        "########",
+        "########",
+        "#######."
+      ],
+      "hinweis": "Vitrine mit Hales hellem Brief von 1866 und rotem Siegel auf dunkelblauem Samt, Leihgabe im Antiquariat (Sichtprüfung g5, Leihgabe 1: vorher ein Krakel) (Sichtprüfung 01.12.2026, Gemini G5, werkzeuge/gemini_gegenstaende_0112.py)"
+    },
     "dsAuto": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Gas_Station_Car_1.png",
       "breite": 32,

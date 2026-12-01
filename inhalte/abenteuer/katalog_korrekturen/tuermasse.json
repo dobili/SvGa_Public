@@ -845,5 +845,93 @@
   "spiel/eigene/fahrradstaender_glas.png": {
     "herkunft": "nicht messbar",
     "grund": "keine Tür im Bild (offener Unterstand mit Glasdach), im Bild geprüft 27.11.2026"
+  },
+  "spiel/eigene/kreolhaus_gelb.png": {
+    "rahmen": [57, 97, 72, 138],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/kreolhaus_blau.png": {
+    "rahmen": [57, 97, 72, 138],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/kreolhaus_gruen.png": {
+    "rahmen": [57, 97, 72, 138],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/kreolhaus_rosa.png": {
+    "rahmen": [54, 111, 74, 158],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/kreolladen_blau.png": {
+    "rahmen": [12, 92, 31, 126],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/kreolladen_gelb.png": {
+    "rahmen": [12, 92, 31, 126],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/kreolladen_minze.png": {
+    "rahmen": [46, 96, 67, 129],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/motel_starlight.png": {
+    "rahmen": [124, 72, 140, 104],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/motel_lodge.png": {
+    "rahmen": [135, 78, 149, 104],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/tankstelle_waschanlage.png": {
+    "herkunft": "nicht messbar",
+    "grund": "keine Tür: offene Einfahrt der Waschhalle und Zapfinsel unter dem Vordach, im Bild geprüft"
+  },
+  "spiel/eigene/altstadt_vinyl.png": {
+    "rahmen": [76, 162, 98, 208],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/altstadt_gelato.png": {
+    "rahmen": [72, 112, 90, 144],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/altstadt_tackle.png": {
+    "rahmen": [46, 106, 70, 144],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/kaffeekiosk_holz.png": {
+    "rahmen": [8, 58, 28, 96],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/haus_hinten_b_gelb.png": {
+    "rahmen": [45, 75, 59, 94],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/stadel.png": {
+    "rahmen": [28, 75, 50, 96],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/pumpenhaus_deich.png": {
+    "rahmen": [50, 124, 78, 156],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/reihenhaus_ziegel.png": {
+    "rahmen": [15, 92, 33, 112],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/chalet_braun.png": {
+    "rahmen": [30, 148, 50, 170],
+    "herkunft": "gemessen"
+  },
+  "spiel/eigene/chalet_blau.png": {
+    "rahmen": [30, 148, 50, 170],
+    "herkunft": "gemessen"
+  },
+  "spiel/eigene/wuestenbahnhof_adobe.png": {
+    "rahmen": [19, 58, 34, 80],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/wohnhaus_giebel_gruen.png": {
+    "rahmen": [54, 114, 72, 148],
+    "herkunft": "von Hand"
   }
 }

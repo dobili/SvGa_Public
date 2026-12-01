@@ -704,6 +704,296 @@
       "moebel": "cc3ZaunEndeR",
       "feld": [45, 1],
       "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 2],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 3],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 4],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 5],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 6],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 7],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 8],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 9],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 10],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 11],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 12],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 13],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 14],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 15],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 16],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 17],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 18],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 19],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 20],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 21],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 22],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 23],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 24],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 25],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 26],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 27],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 28],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [1, 29],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 2],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 3],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 4],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 5],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 6],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 7],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 8],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 9],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 10],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 11],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 12],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 13],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 14],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 15],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 16],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 17],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 18],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 19],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 20],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 21],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 22],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 23],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 24],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 25],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 26],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 27],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 28],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [46, 29],
+      "bauteil_ok": true
     }
   ],
   "ausloeser": [
@@ -1048,7 +1338,15 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": ["einfach", "modern", "laendlich", "natur", "klassisch", "rustikal", "landhaus"],
+  "stil": [
+    "einfach",
+    "modern",
+    "laendlich",
+    "natur",
+    "klassisch",
+    "rustikal",
+    "landhaus"
+  ],
   "datei": "karten/jahrmarkt-festplatz.json",
   "toenung": "abend"
 }

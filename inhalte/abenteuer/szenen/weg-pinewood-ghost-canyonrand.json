@@ -747,7 +747,7 @@
       "eigenschaften": {
         "von": "51,15",
         "bis": "51,15",
-        "tun": "spielt Drei-Schach am Klapptisch und ruft bei jedem Schach in den Canyon",
+        "tun": "spielt Drei-Schach auf einem Felsblock und ruft bei jedem Schach in den Canyon",
         "wann": "tag",
         "blick": "rechts",
         "sagt": "statist.wegPinewoodGhost.canyonrand.kletterin",

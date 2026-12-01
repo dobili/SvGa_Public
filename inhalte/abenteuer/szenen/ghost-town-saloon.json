@@ -34,7 +34,7 @@
     },
     {
       "moebel": "gt7Theke",
-      "feld": [2, 4]
+      "feld": [2, 5]
     },
     {
       "moebel": "gt7Klavier",
@@ -126,22 +126,17 @@
     },
     {
       "moebel": "gt7Barhocker",
-      "feld": [3, 6],
+      "feld": [3, 7],
       "versatz": [0, -14]
     },
     {
       "moebel": "gt7Barhocker",
-      "feld": [4, 6],
+      "feld": [4, 7],
       "versatz": [0, -14]
     },
     {
       "moebel": "gt7Barhocker",
-      "feld": [6, 6],
-      "versatz": [0, -14]
-    },
-    {
-      "moebel": "gt7Barhocker",
-      "feld": [7, 6],
+      "feld": [6, 7],
       "versatz": [0, -14]
     },
     {

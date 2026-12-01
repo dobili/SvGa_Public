@@ -8263,7 +8263,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "oben"
+       "value": "unten"
       }
      ]
     },
@@ -11480,12 +11480,12 @@
     },
     {
      "id": 146,
-     "name": "ri8Klapphocker",
+     "name": "pw30Campingstuhl",
      "type": "moebel",
      "x": 784,
-     "y": 416,
+     "y": 400,
      "width": 16,
-     "height": 16,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [

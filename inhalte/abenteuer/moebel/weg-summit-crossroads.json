@@ -35,6 +35,19 @@
         "............"
       ]
     },
+    "sx30WildblumeGelb": {
+      "quelle": "spiel/eigene/wildblume_gelb.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "blume",
+      "zustand": "neu",
+      "stil": "natur",
+      "begehbar": true,
+      "begehbar_grund": "niedrige Pflanze, man geht hindurch",
+      "untergrund": "gras",
+      "hinweis": "Büschel gelber Wildblumen mit runden Blüten (vorher spitze Blüten wie Flammen, Sichtprüfung g5, Geysirbecken) (Sichtprüfung 01.12.2026, Gemini G10, werkzeuge/gemini_gegenstaende_0112.py)"
+    },
     "sx7Sturmkeller": {
       "quelle": "spiel/eigene/sturmkeller.png",
       "breite": 32,

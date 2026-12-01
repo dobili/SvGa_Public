@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 256,
+ "nextobjectid": 252,
  "layers": [
   {
    "id": 1,
@@ -17076,7 +17076,7 @@
     },
     {
      "id": 137,
-     "name": "pd6HausGross",
+     "name": "pd01KreolhausRosa",
      "type": "moebel",
      "x": 128,
      "y": 240,
@@ -17102,7 +17102,7 @@
      "name": "pd6PlaneDach",
      "type": "moebel",
      "x": 198,
-     "y": 276,
+     "y": 242,
      "width": 48,
      "height": 32,
      "rotation": 0,
@@ -17367,12 +17367,12 @@
     },
     {
      "id": 149,
-     "name": "pd10WerkGruen",
+     "name": "pd01KreolhausGruen",
      "type": "moebel",
-     "x": 352,
-     "y": 688,
-     "width": 160,
-     "height": 144,
+     "x": 368,
+     "y": 672,
+     "width": 128,
+     "height": 160,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -17393,7 +17393,7 @@
      "name": "pd6PlaneDachKlein",
      "type": "moebel",
      "x": 416,
-     "y": 726,
+     "y": 720,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -17413,7 +17413,7 @@
     },
     {
      "id": 151,
-     "name": "pd10HausBlau",
+     "name": "pd01KreolhausGelb",
      "type": "moebel",
      "x": 512,
      "y": 688,
@@ -18356,7 +18356,7 @@
     },
     {
      "id": 192,
-     "name": "ca8Laden1",
+     "name": "pd01KreolladenBlau",
      "type": "moebel",
      "x": 1056,
      "y": 160,
@@ -18471,7 +18471,7 @@
     },
     {
      "id": 197,
-     "name": "ca8Markt2",
+     "name": "pd01KreolladenMinze",
      "type": "moebel",
      "x": 1056,
      "y": 560,
@@ -18517,7 +18517,7 @@
     },
     {
      "id": 199,
-     "name": "ca8Laden2",
+     "name": "pd01KreolladenGelb",
      "type": "moebel",
      "x": 96,
      "y": 512,
@@ -18540,7 +18540,7 @@
     },
     {
      "id": 200,
-     "name": "pd10HausGruen",
+     "name": "pd01KreolhausBlau",
      "type": "moebel",
      "x": 176,
      "y": 480,
@@ -19400,29 +19400,6 @@
      "id": 236,
      "name": "mf27DachLuke",
      "type": "moebel",
-     "x": 1086,
-     "y": 200,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 281
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 237,
-     "name": "mf27DachLuke",
-     "type": "moebel",
      "x": 1148,
      "y": 178,
      "width": 16,
@@ -19443,7 +19420,7 @@
      ]
     },
     {
-     "id": 238,
+     "id": 237,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 1186,
@@ -19466,76 +19443,7 @@
      ]
     },
     {
-     "id": 239,
-     "name": "sb27DachLueftung",
-     "type": "moebel",
-     "x": 1070,
-     "y": 574,
-     "width": 48,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 697
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 240,
-     "name": "mf27DachLuke",
-     "type": "moebel",
-     "x": 1136,
-     "y": 580,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 697
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 241,
-     "name": "mf27DachLueftungsrohr",
-     "type": "moebel",
-     "x": 1130,
-     "y": 610,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 697
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 242,
+     "id": 238,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 110,
@@ -19558,7 +19466,7 @@
      ]
     },
     {
-     "id": 243,
+     "id": 239,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 126,
@@ -19581,11 +19489,11 @@
      ]
     },
     {
-     "id": 244,
+     "id": 240,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 132,
-     "y": 550,
+     "y": 534,
      "width": 32,
      "height": 16,
      "rotation": 0,
@@ -19604,7 +19512,7 @@
      ]
     },
     {
-     "id": 245,
+     "id": 241,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 654,
@@ -19627,7 +19535,7 @@
      ]
     },
     {
-     "id": 246,
+     "id": 242,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 720,
@@ -19650,7 +19558,7 @@
      ]
     },
     {
-     "id": 247,
+     "id": 243,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 690,
@@ -19673,7 +19581,7 @@
      ]
     },
     {
-     "id": 248,
+     "id": 244,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 792,
@@ -19696,7 +19604,7 @@
      ]
     },
     {
-     "id": 249,
+     "id": 245,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 762,
@@ -19719,7 +19627,7 @@
      ]
     },
     {
-     "id": 250,
+     "id": 246,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 1228,
@@ -19742,7 +19650,7 @@
      ]
     },
     {
-     "id": 251,
+     "id": 247,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 1218,
@@ -19765,7 +19673,7 @@
      ]
     },
     {
-     "id": 252,
+     "id": 248,
      "name": "sb27DachLueftung",
      "type": "moebel",
      "x": 286,
@@ -19788,7 +19696,7 @@
      ]
     },
     {
-     "id": 253,
+     "id": 249,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 326,
@@ -19811,7 +19719,7 @@
      ]
     },
     {
-     "id": 254,
+     "id": 250,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 280,
@@ -19834,7 +19742,7 @@
      ]
     },
     {
-     "id": 255,
+     "id": 251,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 316,

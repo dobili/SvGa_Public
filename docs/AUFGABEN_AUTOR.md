@@ -189,6 +189,21 @@ Fehler melden.
 
 ### Spiel: überall, nebenbei beim Durchspielen
 
+- [ ] N2872. **Großer Durchgang (1.12.2026), alles ohne PixelLab:**
+      (a) Stadtpark: Abernathys Schachbrett liegt jetzt auf der Bank am Teich, nicht mehr neben
+      ihm; er gibt einen Hinweis. Weitere Logikfehler behoben (Uhr in Cedar Creek, Clubtagebuch,
+      Post für den Kapitän, Logbuch in der Goldmine, Haraldsens Studie). (b) „Was jetzt?“ im
+      Tagebuch zeigt zwischen zwei Hauptaufgaben immer, wohin es weitergeht; nach dem Abspann
+      kommt keine „Erledigt“-Meldung mehr. (c) Sitzende sitzen mittig auf ihrem Platz der Bank,
+      nicht mehr halb daneben; nie mehr zwei auf einem Platz. (d) Neue Gebäude: kreolische
+      Holzhäuser und Läden in Port Delacroix, Starlight Motel an der Bergstraße, Lodge in
+      Crossroads, Tankstelle mit Waschanlage an der Raststätte, Vinyl Records und Gelato in der
+      Altstadt Silicon Bay, Pumpenhaus am Deich, Stadel in Summit City, Lehmbahnhof am
+      Canyonpfad. (e) Neue Gegenstände: Henriks Boot kieloben, Münzfernrohr auf dem Gipfel,
+      Pick-up in Desert Springs, Vitrinen, Fahrkartenschalter, Schilder CANTEEN und MUSEUM.
+      (f) Porträts von Calloway (mit Brille), Mae und Graham Hale passen zur Figur. (g) 31
+      kleinere Stellen (Rettungsring an der Wand, Radler mit Rad, Zaun um die Weide …). Schon
+      umgesetzt, Widerspruch genügt. **Antwort:** „N2872 ok“ oder was stört.
 - [ ] N2871. **Reste der Kartenprüfung (1.12.2026):** Gegenstände auf Ständen, Häusern und
       Tischen liegen jetzt immer über ihrer Unterlage (der Kartenbau rechnete die Tiefe anders als
       die App; 20 Karten neu). In der Hütte in Summit City sitzen Kit und Haraldsen an den

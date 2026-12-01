@@ -23,14 +23,20 @@ VAR lorenVersucht = false
 // prüft danach `wenn` am Übergang goldmine in Ghost Town.
 === eingang ===
 {
-- hatLaterne and grabGesehen:
-    ~ goldmineOffen = true
-    Mr. Pruitt hat die Bretter vom Stolleneingang genommen. Die Laterne wirft einen Kreis auf den Fels. #sprecher:erzaehler
+- hatLaterne and grabGesehen: -> eingang_offen
 - not grabGesehen:
     Der Stolleneingang ist vernagelt. Auf einem Brett steht: „Betreten verboten. Pruitt.“ #sprecher:erzaehler
 - else:
     Hinter den Brettern ist es stockdunkel. Ohne Licht geht hier niemand hinein. #sprecher:erzaehler
 }
+-> END
+
+// Auftragslogik (1.12.2026): Die Quest goldmine.letzteSchicht beginnt hier, nicht in „eingang“ (das
+// läuft auch vor dem vernagelten Stollen). Vorher verlangte sie ein Logbuch, von dem niemand sprach.
+=== eingang_offen ===
+~ goldmineOffen = true
+Mr. Pruitt hat die Bretter vom Stolleneingang genommen. Die Laterne wirft einen Kreis auf den Fels. #sprecher:erzaehler
+{not logbuchGefunden: Am ersten Balken steckt ein Zettel in Pruitts Schrift: „Hinten in der Kammer liegt noch das Logbuch der letzten Schicht. Lies es.“ #sprecher:erzaehler}
 -> END
 
 === logbuch ===

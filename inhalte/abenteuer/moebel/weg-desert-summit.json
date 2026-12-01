@@ -1281,6 +1281,27 @@
       "maske_fein": ["........", "........", "........", "........", "........", "........", "...##...", "...##..."],
       "hinweis": "Holzwegweiser mit zwei leeren Pfeilen, Pfosten in nackter Erde (kein Grasfuß) für Sand und Erde der Hochebene und Bergstraße; steht 8 Pixel links versetzt, damit der Pfosten auf der Kachel des alten Wegweisers bleibt (Gemini K28, Schnittstelle 26.11.2026)"
     },
+    "wds30WegweiserBerg": {
+      "quelle": "spiel/eigene/wegweiser_berg.png",
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "schild",
+      "blick": "unten",
+      "zustand": "gebraucht",
+      "stil": "natur",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "...##...",
+        "...##..."
+      ],
+      "hinweis": "Holzwegweiser mit zwei breiten Pfeilbrettern (gemalte Pfeile, ohne Schrift) auf kleinem Steinfuß, deutlich als Wegweiser zu lesen (vorher wie ein Kringel, Sichtprüfung g5) (Sichtprüfung 01.12.2026, Gemini G11, werkzeuge/gemini_gegenstaende_0112.py)"
+    },
     "wds21Viehgitter": {
       "quelle": "spiel/eigene/viehgitter_quer.png",
       "breite": 16,
@@ -1293,6 +1314,58 @@
       "begehbar": true,
       "begehbar_grund": "Stahlstäbe flach im Asphalt, Autos und Wanderer gehen darüber",
       "hinweis": "Viehgitter quer über die Straße West–Ost: Stahlstäbe über der Grube, Betonkanten oben und unten, flach (Gemini K23, zweite Fassung, Schnittstelle 26.11.2026, um 90 Grad gedreht)"
+    },
+    "wds01MotelStarlight": {
+      "quelle": "spiel/eigene/motel_starlight.png",
+      "breite": 224,
+      "hoehe": 112,
+      "kollision": true,
+      "art": "gebaeude",
+      "zustand": "gebraucht",
+      "stil": "modern",
+      "blick": "unten",
+      "hinweis": "Starlight Motel: weiße Ziegelzeile mit türkisem Rand und Kiesdach (Gemini 1.12.2026, Sichtprüfung: drittes gleiches Motel)",
+      "maske_fein": [
+        "........................................................",
+        "........................................................",
+        "........................................................",
+        "........................................................",
+        "........................................................",
+        "........................................................",
+        "........................................................",
+        "........................................................",
+        ".######################################################.",
+        ".######################################################.",
+        ".######################################################.",
+        ".######################################################.",
+        ".######################################################.",
+        ".######################################################.",
+        ".######################################################.",
+        ".######################################################.",
+        ".######################################################.",
+        ".######################################################.",
+        ".######################################################.",
+        ".######################################################.",
+        ".######################################################.",
+        ".######################################################.",
+        ".######################################################.",
+        ".######################################################.",
+        ".######################################################.",
+        ".######....########....########....########....########.",
+        "........................................................",
+        "........................................................"
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)",
+      "maske": [
+        "..............",
+        "..............",
+        "##############",
+        "##############",
+        "##############",
+        "##############",
+        "##############"
+      ],
+      "sortierlinie": 96
     }
   }
 }

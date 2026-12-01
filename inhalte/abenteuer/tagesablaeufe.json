@@ -567,7 +567,7 @@
           "von": 21,
           "bis": 1,
           "karte": "mapleFalls.diner",
-          "feld": [1, 8],
+          "feld": [4, 6],
           "tut": "sitzt"
         },
         {
@@ -580,7 +580,7 @@
           "von": 4,
           "bis": 6,
           "karte": "mapleFalls.diner",
-          "feld": [1, 8],
+          "feld": [4, 6],
           "tut": "sitzt"
         }
       ]
@@ -1029,7 +1029,7 @@
           "von": 21,
           "bis": 2,
           "karte": "wegRivertonIronwood.kanalweg",
-          "feld": [12, 37],
+          "feld": [13, 37],
           "tut": "sitzt"
         },
         {
@@ -1042,7 +1042,7 @@
           "von": 5,
           "bis": 6,
           "karte": "wegRivertonIronwood.kanalweg",
-          "feld": [12, 37],
+          "feld": [13, 37],
           "tut": "sitzt"
         }
       ]
@@ -1510,7 +1510,7 @@
           "von": 16,
           "bis": 21,
           "karte": "wegSiliconDelacroix.faehre",
-          "feld": [17, 38],
+          "feld": [17, 42],
           "tut": "sitzt"
         },
         {
@@ -1518,7 +1518,7 @@
           "von": 21,
           "bis": 23,
           "karte": "wegSiliconDelacroix.faehre",
-          "feld": [17, 38],
+          "feld": [17, 42],
           "tut": "sitzt"
         },
         {
@@ -1531,7 +1531,7 @@
           "von": 2,
           "bis": 6,
           "karte": "wegSiliconDelacroix.faehre",
-          "feld": [17, 38],
+          "feld": [17, 42],
           "tut": "sitzt"
         }
       ]
@@ -2007,7 +2007,7 @@
           "von": 18,
           "bis": 21,
           "karte": "capitalArena.innenstadt",
-          "feld": [30, 50],
+          "feld": [31, 50],
           "tut": "sitzt"
         },
         {
@@ -3296,8 +3296,8 @@
           "von": 16,
           "bis": 21,
           "karte": "cedarCreek.aussen",
-          "feld": [50, 24],
-          "tut": "sitzt"
+          "feld": [53, 14],
+          "tut": "steht"
         },
         {
           "art": "nacht",
@@ -3570,8 +3570,8 @@
           "von": 16,
           "bis": 21,
           "karte": "mapleFalls.park",
-          "feld": [22, 23],
-          "tut": "sitzt"
+          "feld": [16, 24],
+          "tut": "steht"
         },
         {
           "art": "nacht",
@@ -3711,7 +3711,7 @@
           "von": 16,
           "bis": 21,
           "karte": "riverton.aussen",
-          "feld": [17, 19],
+          "feld": [23, 19],
           "tut": "sitzt"
         },
         {
@@ -3747,7 +3747,7 @@
           "von": 18,
           "bis": 21,
           "karte": "ironwood.aussen",
-          "feld": [30, 46],
+          "feld": [66, 45],
           "tut": "sitzt"
         },
         {
@@ -3920,7 +3920,7 @@
           "von": 18,
           "bis": 21,
           "karte": "capitalArena.innenstadt",
-          "feld": [31, 50],
+          "feld": [20, 53],
           "tut": "sitzt"
         },
         {
@@ -4022,7 +4022,7 @@
           "von": 18,
           "bis": 21,
           "karte": "capitalArena.innenstadt",
-          "feld": [31, 51],
+          "feld": [21, 53],
           "tut": "sitzt"
         },
         {

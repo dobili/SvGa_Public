@@ -2348,14 +2348,14 @@
      "x": 32,
      "y": 16,
      "width": 96,
-     "height": 71,
+     "height": 72,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 79
+       "value": 80
       },
       {
        "name": "kollision",

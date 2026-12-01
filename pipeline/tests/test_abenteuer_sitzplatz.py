@@ -83,7 +83,10 @@ def test_einzelsitz_breiter_als_eine_kachel():
     # einer Bank (Verdeckungsfotos 23.11.2026; wie sitzplatz.ts).
     sessel = {"x": 160, "y": 80, "breite": 32, "hoehe": 32, "tiefe": 104, "sichtbar": (166, 82, 22, 28)}
     assert sitzlage({**sessel, "einzeln": True}, (10, 6))[0] == 9
-    assert sitzlage(sessel, (10, 6))[0] == 0
+    # Als Bank ohne Blick (seit 1.12.2026 bankplatz): 22 px sind zwei Plätze, Feld 10 → der linke.
+    assert sitzlage(sessel, (10, 6))[0] == 4
+    # Als Bank mit Blick links: ein Platz vor der Lehne rechts (166 bis 181,4) → 6, wie sitzplatz.test.ts.
+    assert sitzlage({**sessel, "blick": "links"}, (10, 6))[0] == 6
 
 
 def test_am_boden_ohne_hub():

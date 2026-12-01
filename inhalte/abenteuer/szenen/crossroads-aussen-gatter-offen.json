@@ -1,7 +1,7 @@
 {
   "karte": "crossroads.aussen",
   "art": "aussen",
-  "beschreibung": "Zustand: Darlene hat den Gatterschlüssel gegeben (S13). Das Viehgatter steht offen am Straßenrand, die Alte Minenstraße ist frei. Silberner Diner-Wagen mit gewölbtem Dach und asphaltiertem Vorplatz und das eingezäunte Feld mit dem Erdweg zum Jahrmarkt, die große Tankstelle mit Waschanlage und einer Dieselsäule für Lastwagen. Der Highway hat Mittellinie und Bordsteine, Vorplätze und Parkplatz haben Einfahrten. Südwestlich der Parkplatz mit markierten Buchten, Bus und Autos stehen quer in ihren Buchten und zeigen Front oder Heck: Werksbus, zwei Sattelzüge in eigenen Buchten mit Trennlinie, ein Imbisswagen, der gelbe Schulbus von Coach Delgado und zwei Autos, alle von vorn oder hinten gesehen; daneben der Rastplatz mit langen Picknicktischen, Mülleimer und Laterne. Südöstlich ein Motel aus rissigem Lehmputz mit flachem Dach und vier bunten Zimmertüren, die Werkstatt als Wellblechschuppen, der Eisenwarenladen und die kleine Kapelle mit eingezäuntem Friedhof. Hinter der Tankstelle der Wohnwagen des Tankwarts, östlich das Farmhaus des Rinderzüchters. Im Osten das offene Viehgatter vor der Alten Minenstraße (S13). Wegweiser mit allen Städten, Schild „Crossroads – Diner + Gas“ vor der Raststätte, Fernbus-Haltestelle mit Gehweg am Highway West. Ein Erdweg hinter der Tankstelle führt zu Hühnerstall, Schuppen und den beiden Wohnwagen, ein Pflasterweg vom Vorplatz zum Farmhaus, ein Trampelpfad über die Weide zum Scheunentor. Erster Eindruck (27.11.2026): Auf dem weißen Dach der Tankstelle Solarmodule, eine Lüftung, ein Klimagerät und eine Luke, auf dem Motel zwei Klimageräte. Die Wildblumen wachsen neben, nicht mehr auf dem Asphalt.",
+  "beschreibung": "Zustand: Darlene hat den Gatterschlüssel gegeben (S13). Das Viehgatter steht offen am Straßenrand, die Alte Minenstraße ist frei. Silberner Diner-Wagen mit gewölbtem Dach und asphaltiertem Vorplatz und das eingezäunte Feld mit dem Erdweg zum Jahrmarkt, die große Tankstelle mit Waschanlage und einer Dieselsäule für Lastwagen. Der Highway hat Mittellinie und Bordsteine, Vorplätze und Parkplatz haben Einfahrten. Südwestlich der Parkplatz mit markierten Buchten, Bus und Autos stehen quer in ihren Buchten und zeigen Front oder Heck: Werksbus, zwei Sattelzüge in eigenen Buchten mit Trennlinie, ein Imbisswagen, der gelbe Schulbus von Coach Delgado und zwei Autos, alle von vorn oder hinten gesehen; daneben der Rastplatz mit langen Picknicktischen, Mülleimer und Laterne. Südöstlich ein Motel als Holzlodge mit grünem Blechdach, Veranda, vier roten Zimmertüren und dem Schild „LODGE“, die Werkstatt als Wellblechschuppen, der Eisenwarenladen und die kleine Kapelle mit eingezäuntem Friedhof. Hinter der Tankstelle der Wohnwagen des Tankwarts, östlich das Farmhaus des Rinderzüchters. Im Osten das offene Viehgatter vor der Alten Minenstraße (S13). Wegweiser mit allen Städten, Schild „Crossroads – Diner + Gas“ vor der Raststätte, Fernbus-Haltestelle mit Gehweg am Highway West. Ein Erdweg hinter der Tankstelle führt zu Hühnerstall, Schuppen und den beiden Wohnwagen, ein Pflasterweg vom Vorplatz zum Farmhaus, ein Trampelpfad über die Weide zum Scheunentor. Erster Eindruck (27.11.2026): Auf dem weißen Dach der Tankstelle Solarmodule, eine Lüftung, ein Klimagerät und eine Luke. Die Wildblumen wachsen neben, nicht mehr auf dem Asphalt.",
   "boden": "gras",
   "wandart": "gras",
   "boeden": {
@@ -76,7 +76,7 @@
       "id": "tankstelle"
     },
     {
-      "moebel": "wds6Motelzeile",
+      "moebel": "cr01MotelLodge",
       "feld": [44, 26],
       "id": "motel"
     },
@@ -1047,19 +1047,49 @@
       "versatz": [68, -45]
     },
     {
-      "moebel": "mf27DachKlimageraet",
-      "auf": "motel",
-      "versatz": [-72, -37]
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [26, 1],
+      "bauteil_ok": true
     },
     {
-      "moebel": "mf27DachLueftungsrohr",
-      "auf": "motel",
-      "versatz": [6, -33]
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [26, 2],
+      "bauteil_ok": true
     },
     {
-      "moebel": "mf27DachKlimageraet",
-      "auf": "motel",
-      "versatz": [64, -37]
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [26, 3],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [26, 4],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [26, 5],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [26, 6],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [26, 7],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [26, 8],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wr14ZaunSenkrecht",
+      "feld": [26, 9],
+      "bauteil_ok": true
     }
   ],
   "ausloeser": [
@@ -1269,12 +1299,12 @@
     {
       "name": "motelwirtin",
       "typ": "statist",
-      "feld": [49, 32],
+      "feld": [49, 33],
       "eigenschaften": {
         "tun": "fegt den Gang vor den Zimmern",
         "wann": "tag",
-        "von": "44,32",
-        "bis": "55,32",
+        "von": "44,33",
+        "bis": "55,33",
         "sagt": "statist.crossroads.aussen.motelwirtin"
       }
     },

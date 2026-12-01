@@ -4,7 +4,7 @@
  *
  * Rolle im Gesamtbild: ausgelagert aus oberwelt/szene.ts (Größengrenze 400 Zeilen, Spieltest
  * „einstieg“: Zielhinweis und Tippschritt kamen dazu). Abhängigkeiten: Phaser, ausloeserebene.ts,
- * figurbilder.ts, figurensitz.ts, geistfigur.ts, sitzplatz.ts, szenentypen.ts.
+ * figurbilder.ts, figurensitz.ts, geistfigur.ts, heldtiefe.ts, sitzplatz.ts, szenentypen.ts.
  */
 import type Phaser from "phaser";
 import type { Ausloeser } from "./ausloeserebene";
@@ -24,11 +24,19 @@ import {
   type Sitzmoebel,
 } from "./sitzplatz";
 import type { Szenendaten } from "./szenentypen";
+import { heldtiefe, type Tiefenmoebel } from "./heldtiefe";
+import { GEHOBEN } from "./figurtiefe";
 
 /** Liegend zwei Kacheln tiefer gezeichnet (wie fuehrungsschicht.ts). */
 const LIEGETIEFE_KACHELN = 2;
 /** Ursprung des Liegebilds in seiner Mitte (wie fuehrungsschicht.ts). */
 const MITTE = 0.5;
+
+/** Was die Aufstellung von den Möbeln braucht: Sitzmöbel (sitzplatz.ts) und Bildteile (heldtiefe.ts). */
+export interface Aufstellungslagen {
+  readonly sitze: readonly Sitzmoebel[];
+  readonly tiefen: readonly Tiefenmoebel[];
+}
 
 /**
  * Stellt alle Figuren (Auslöser mit typ „figur“) auf und lässt den Helden mit ihnen kollidieren.
@@ -36,11 +44,12 @@ const MITTE = 0.5;
  * Bild „Blick nach unten“ im Platzhalterbogen. Beispiel: Mama im Wohnzimmer auf Kachel 16,7.
  * Sonderfall: Figur ohne eigenen Bogen → Platzhalterbild „figur“. Eine stehende Figur mit `blick`
  * (R008, etwa „links“ zur Kundschaft am Tresen) zeigt das Standbild dieser Richtung. Eine
- * Sitzende rückt auf ihr Sitzmöbel aus `sitze` (sitzplatz.ts, sitzmoebelAus) und liegt in der
+ * Sitzende rückt auf ihr Sitzmöbel aus `lagen.sitze` (sitzplatz.ts, sitzmoebelAus) und liegt in der
  * Tiefe knapp darüber (Spieltest Variante B, F2: Sam saß neben dem Stuhl unter der Lehne). Ein
  * feiner `versatz` (figurversatz.ts, Editor) rückt danach nur das Bild, stehend wie sitzend.
  * `zustand` und `standbild` (Karteneditor 1.9, figurzustand.ts) wählen an dieser Stelle Haltung
- * und Standbild statt der Regel.
+ * und Standbild statt der Regel. Stehende bekommen ihre Tiefe nach der Regel des Helden
+ * (stehtiefe, `lagen.tiefen` aus heldtiefe.ts, tiefenmoebelAus).
  */
 export function stelleFigurenAuf(
   szene: Phaser.Scene,
@@ -49,8 +58,9 @@ export function stelleFigurenAuf(
   daten: Pick<Szenendaten, "figurenbilder" | "geister" | "figurstandbilder">,
   kachel: number,
   platzhalterUnten: number,
-  sitze: readonly Sitzmoebel[] = [],
+  lagen: Aufstellungslagen = { sitze: [], tiefen: [] },
 ): void {
+  const { sitze, tiefen } = lagen;
   const gruppe = szene.physics.add.staticGroup();
   for (const a of ausloeser) {
     if (a.typ !== "figur") continue;
@@ -81,12 +91,37 @@ export function stelleFigurenAuf(
     // Feiner Versatz aus dem Editor (figurversatz.ts): nur das Bild, nach dem Sitzen.
     if (eigenes && a.versatz) verschiebeFigurbild(figur, a.versatz, gesessen);
     if (daten.geister?.has(a.name)) zeigeAlsGeist(szene, figur);
-    figur.setDepth(sitz?.tiefe ?? figur.y);
+    figur.setDepth(sitz?.tiefe ?? stehtiefe(figur, tiefen, kachel));
     // Liegen (Schlaf im Bett aus dem Tagesablauf oder Zustand der Szene): Liegebild aus dem Bogen,
     // sonst das gekippte Standbild, über dem Bett und unter seiner Decke (vordergrund.ts).
     if (a.liegt || haltung.liegt) legeHin(figur, eigenes, kachel);
   }
   szene.physics.add.collider(held, gruppe);
+}
+
+/**
+ * Zeichentiefe einer Stehenden nach der Regel des Helden (heldtiefe.ts): ihr Punkt, außer ein
+ * Möbel mit Sperre, neben oder vor dem sie steht, schneidet ihr Bild; dann knapp darüber.
+ * Warum (Befund des Autors, 1.12.2026: Figuren „landen von ihrem Z-Level hinter Assets statt vor
+ * ihnen“): Bisher galt nur der Punkt. Marcus stand morgens in der Halle der Arena neben einem Stuhl,
+ * dessen Unterkante tiefer reicht als seine Füße; der Stuhl lag über seinem Bein (Tiefe 210 gegen
+ * 200). Der Held hat dieselbe Regel seit dem 25.11.2026; geprüft in
+ * pipeline/abenteuer/stationslage.py für jede Station der Tagesabläufe.
+ * Gehoben trägt sie GEHOBEN (figurtiefe.ts): Für den Helden zählt dann ihr Punkt.
+ * Beispiel: Marcus auf (6, 12), Punkt 200, Stuhl 210 daneben → 210,01.
+ */
+export function stehtiefe(
+  figur: Phaser.GameObjects.Sprite,
+  tiefen: readonly Tiefenmoebel[],
+  kachel: number,
+): number {
+  if (tiefen.length === 0) return figur.y;
+  const r = figur.getBounds();
+  const bild = { x: r.x, y: r.y, breite: r.width, hoehe: r.height };
+  const tiefe = heldtiefe(figur.x, figur.y, bild, tiefen, kachel).tiefe;
+  // Für den Helden zählt dann ihr Punkt, nicht die Tiefe (figurtiefe.ts, GEHOBEN).
+  if (tiefe > figur.y) figur.setData(GEHOBEN, true);
+  return tiefe;
 }
 
 /**

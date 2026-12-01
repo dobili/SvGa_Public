@@ -16267,7 +16267,7 @@
     },
     {
      "id": 23,
-     "name": "wc9BoeschungNord",
+     "name": "wc30BoeschungNordEndeLinks",
      "type": "moebel",
      "x": 256,
      "y": 80,
@@ -18728,7 +18728,7 @@
     },
     {
      "id": 130,
-     "name": "wc9BoeschungNord",
+     "name": "wc30BoeschungNordEndeRechts",
      "type": "moebel",
      "x": 1968,
      "y": 80,

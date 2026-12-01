@@ -179,13 +179,13 @@ export class Oberweltszene extends Phaser.Scene {
     const liste = this.daten.moebel ?? [];
     faerbeJahreszeitlich(this, teileJeTextur(liste), this.daten.jahreszeit ?? null, tiledkarte);
     richteMoebelrahmenEin(this, liste);
-    // Sitzende rücken auf ihr Möbel (sitzplatz.ts); gemessen am geladenen Bild (sitzumriss.ts).
-    const sitze = sitzmoebelAus(liste, KACHEL, sichtbarMesser(this));
+    const sitze = sitzmoebelAus(liste, KACHEL, sichtbarMesser(this)); // sitzplatz.ts, sitzumriss.ts
+    this.tiefen = tiefenmoebelAus(liste, KACHEL); // Held und Stehende (figurenaufstellung.ts)
+    const lagen = { sitze, tiefen: this.tiefen };
     // Mit den feinen Sperren der Karte (feinsperren.ts); vor den Figuren, für den Vordergrund.
     const moebel = stelleMoebelAuf(this, liste, KACHEL, this.daten.karte, moebelbildMerker(this));
-    stelleFigurenAuf(this, held, this.ausloeser, this.daten, KACHEL, BILD_JE_RICHTUNG.unten, sitze);
+    stelleFigurenAuf(this, held, this.ausloeser, this.daten, KACHEL, BILD_JE_RICHTUNG.unten, lagen);
     this.physics.add.collider(held, moebel);
-    this.tiefen = tiefenmoebelAus(liste, KACHEL);
     const sperrkarte = baueSperrkarte(karte, feste, moebel, KACHEL);
     [this.frei, this.zellfrei] = [sperrkarte.kachel, sperrkarte.zelle];
     richteRueckenEin(this, this.frei, KACHEL); // vor einer Sperre: ganze Kachel (figurkoerper.ts)

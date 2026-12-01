@@ -213,8 +213,17 @@
         ".......##########......."
       ],
       "sortierlinie": 328,
-      "boden_bereiche": [[112, 326, 272, 336], [96, 326, 112, 336], [272, 326, 288, 336]],
-      "teilbereiche": [{"rechteck": [112, 352, 272, 368], "sortierlinie": 360}]
+      "boden_bereiche": [
+        [112, 326, 272, 336],
+        [96, 326, 112, 336],
+        [272, 326, 288, 336]
+      ],
+      "teilbereiche": [
+        {
+          "rechteck": [112, 352, 272, 368],
+          "sortierlinie": 360
+        }
+      ]
     },
     "hb7Basketballfeld": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/13_School_Singles_16x16/ME_Singles_School_16x16_Basketball_Court_1.png",
@@ -284,7 +293,16 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "modern",
-      "maske_fein": ["....", "....", "....", "....", "....", "####", "####", ".##."]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "####",
+        "####",
+        ".##."
+      ]
     },
     "hb7Trog": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Fountain_1_1.png",
@@ -624,7 +642,12 @@
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
       "maske": ["..", "..", "..", "##"],
       "sortierlinie": 12,
-      "teilbereiche": [{"rechteck": [0, 56, 29, 64], "sortierlinie": 56}]
+      "teilbereiche": [
+        {
+          "rechteck": [0, 56, 29, 64],
+          "sortierlinie": 56
+        }
+      ]
     },
     "sc8TribueneMitte": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/13_School_Singles_16x16/ME_Singles_School_16x16_Stands_1.png",
@@ -654,9 +677,18 @@
       "maske": ["#..#", "....", "...."],
       "sortierlinie": 15,
       "teilbereiche": [
-        {"rechteck": [3, 23, 61, 31], "sortierlinie": 23},
-        {"rechteck": [3, 31, 61, 38], "sortierlinie": 31},
-        {"rechteck": [3, 38, 61, 46], "sortierlinie": 38}
+        {
+          "rechteck": [3, 23, 61, 31],
+          "sortierlinie": 23
+        },
+        {
+          "rechteck": [3, 31, 61, 38],
+          "sortierlinie": 31
+        },
+        {
+          "rechteck": [3, 38, 61, 46],
+          "sortierlinie": 38
+        }
       ]
     },
     "sc8TribueneRechts": {
@@ -690,7 +722,108 @@
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
       "maske": ["..", "..", "..", "##"],
       "sortierlinie": 12,
-      "teilbereiche": [{"rechteck": [3, 56, 32, 64], "sortierlinie": 56}]
+      "teilbereiche": [
+        {
+          "rechteck": [3, 56, 32, 64],
+          "sortierlinie": 56
+        }
+      ]
+    },
+    "hb9ZaunTopLeft": {
+      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Fence_6_Top_Left_16x16.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "zaun",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "maske_fein": ["....", "....", "####", "####"]
+    },
+    "hb9ZaunTopMiddle": {
+      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Fence_6_Top_Middle_16x16.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "zaun",
+      "maske_fein": ["....", "....", "####", "####"],
+      "stil": "rustikal"
+    },
+    "hb9ZaunTopRight": {
+      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Fence_6_Top_Right_16x16.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "zaun",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "maske_fein": ["....", "....", "####", "####"]
+    },
+    "hb9ZaunMiddleLeft": {
+      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Fence_6_Middle_Left_16x16.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "zaun",
+      "sortierlinie": 8,
+      "maske_fein": ["....", "##..", "##..", "##.."],
+      "maske_fein_von_hand": "Kontur (konturkollision_arten.py, 28.11.2026): längs laufender Zaun sperrt seine ganze Linie ab 3 Pixeln unter der Oberkante",
+      "stil": "rustikal"
+    },
+    "hb9ZaunMiddleRight": {
+      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Fence_6_Middle_Right_16x16.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "zaun",
+      "sortierlinie": 8,
+      "maske_fein": ["....", "..##", "..##", "..##"],
+      "maske_fein_von_hand": "Kontur (konturkollision_arten.py, 28.11.2026): längs laufender Zaun sperrt seine ganze Linie ab 3 Pixeln unter der Oberkante",
+      "stil": "rustikal"
+    },
+    "hb9ZaunBottomLeft": {
+      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Fence_6_Bottom_Left_16x16.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "zaun",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "maske_fein": ["....", "....", "####", "####"]
+    },
+    "hb9ZaunBottomMiddle": {
+      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Fence_6_Bottom_Middle_16x16.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "zaun",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "maske_fein": ["....", "....", "####", "####"]
+    },
+    "hb9ZaunBottomRight": {
+      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Fence_6_Bottom_Right_16x16.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "zaun",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "maske_fein": ["....", "....", "####", "####"]
+    },
+    "hb9ZaunPass": {
+      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Fence_6_Pass_16x16.png",
+      "breite": 48,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "zaun",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "maske_fein": [
+        "............",
+        "............",
+        "####....####",
+        "####....####"
+      ]
     }
   }
 }

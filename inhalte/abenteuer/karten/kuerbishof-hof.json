@@ -11222,8 +11222,8 @@
      "id": 273,
      "name": "n1Sonnenblume",
      "type": "moebel",
-     "x": 192,
-     "y": 336,
+     "x": 80,
+     "y": 352,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -11232,7 +11232,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 360
+       "value": 376
       },
       {
        "name": "kollision",

@@ -37,7 +37,9 @@ from pipeline.abenteuer.moebelliste import lade_moebel
 
 Feld = tuple[int, int]
 
-# Ziele zwischen den Quests, wie LUECKENZIELE in app/src/abenteuer/oberwelt/zielsuche.ts.
+# Ziele zwischen den Quests, wie LUECKENZIELE in app/src/abenteuer/oberwelt/zielsuche.ts. Die Lücken
+# zwischen zwei Hauptquests (HAUPTLUECKEN in wasjetzt.ts, seit 1.12.2026) zeigen nur auf eine Karte,
+# ohne Figur; dort spricht niemand an, deshalb fehlen sie hier (wasjetzt.test.ts prüft sie).
 LUECKENZIELE = {
     "tagebuch.wasJetzt.ersteNacht": {"karte": "mapleFalls.zimmer", "objekt": "brettSchreibtisch"},
     "tagebuch.wasJetzt.juno": {"karte": "mapleFalls.aussen", "objekt": "juno"},

@@ -1221,6 +1221,26 @@
       "zustand": "gebraucht",
       "stil": "laendlich"
     },
+    "wc30BoeschungNordEndeLinks": {
+      "quelle": "spiel/eigene/boeschung_nord_ende_links.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "boden",
+      "zustand": "gebraucht",
+      "stil": "laendlich",
+      "hinweis": "Endstück links der Nordböschung: läuft schräg zum Boden aus statt senkrecht abzubrechen (Sichtprüfung g2, werkzeuge/boeschung_ende_0112.py)"
+    },
+    "wc30BoeschungNordEndeRechts": {
+      "quelle": "spiel/eigene/boeschung_nord_ende_rechts.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "boden",
+      "zustand": "gebraucht",
+      "stil": "laendlich",
+      "hinweis": "Endstück rechts der Nordböschung: läuft schräg zum Boden aus statt senkrecht abzubrechen (Sichtprüfung g2, werkzeuge/boeschung_ende_0112.py)"
+    },
     "wc11BahnsteigbankHinten": {
       "quelle": "spiel/eigene/bahnsteigbank_hinten.png",
       "breite": 48,

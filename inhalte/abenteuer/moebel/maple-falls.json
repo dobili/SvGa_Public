@@ -7160,6 +7160,47 @@
       "beschreibung": "Lüftungsrohr mit Haube in Draufsicht für ein Flachdach (Gemini K16, Diner Maple Falls)",
       "begehbar": true,
       "begehbar_grund": "steht auf dem Flachdach; das Gebäude darunter sperrt"
+    },
+    "mf01HausHintenBGelb": {
+      "quelle": "spiel/eigene/haus_hinten_b_gelb.png",
+      "breite": 96,
+      "hoehe": 103,
+      "kollision": true,
+      "art": "gebaeude",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "blick": "oben",
+      "hinweis": "Vierte Farbe der B-Fassung, gelb (Farbfassung von haus_hinten_b_blau, 1.12.2026, Sichtprüfung: Hayes = Calloway)",
+      "maske_fein": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "###########...#########.",
+        "###########....########."
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
+      "maske": ["......", "......", "######", "######", "######", "######"],
+      "sortierlinie": 90,
+      "boden_bereiche": [[44, 94, 60, 98]]
     }
   }
 }

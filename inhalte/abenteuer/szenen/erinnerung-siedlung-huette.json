@@ -78,6 +78,14 @@
       "moebel": "mf4Kommode",
       "feld": [7, 3],
       "versatz": [0, -5]
+    },
+    {
+      "moebel": "es7Fass",
+      "feld": [10, 7]
+    },
+    {
+      "moebel": "es7Kiste",
+      "feld": [1, 8]
     }
   ],
   "ausloeser": [

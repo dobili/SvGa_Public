@@ -1,7 +1,7 @@
 {
   "karte": "wegSiliconDelacroix.deich",
   "art": "aussen",
-  "beschreibung": "Variante C, reich: Ein Fischerboot und ein Ruderboot am Steg, viele Bojen und Pfähle mit Möwen im Wintermeer vor dem Steinufer, das wie in Port Delacroix mit einer Steinkante gebaut ist. Der Deich ist eine Höhe: Auf der Krone schwingt der Erdweg zwischen Treibgut, Fässern und Tauen, die Böschung fällt als grüner Grashang zur Marsch, zwei Treppen führen hinunter. In der Krone klafft ein Loch, durch das das Meer drückt; Mr. Guidry stopft es mit Sandsäcken. Unten eine winterliche Marsch mit Zypressen, Büschen und Schilf, am Ende der zweiten Treppe eine große Pumpenhalle. Am Ortsrand drei Hilfszelte hinter Bauzäunen und zwei Bretterhütten.",
+  "beschreibung": "Variante C, reich: Ein Fischerboot und ein Ruderboot am Steg, viele Bojen und Pfähle mit Möwen im Wintermeer vor dem Steinufer, das wie in Port Delacroix mit einer Steinkante gebaut ist. Der Deich ist eine Höhe: Auf der Krone schwingt der Erdweg zwischen Treibgut, Fässern und Tauen, die Böschung fällt als grüner Grashang zur Marsch, zwei Treppen führen hinunter. In der Krone klafft ein Loch, durch das das Meer drückt; Mr. Guidry stopft es mit Sandsäcken. Unten eine winterliche Marsch mit Zypressen, Büschen und Schilf, am Ende der zweiten Treppe ein Pumpenhaus aus Ziegeln mit Schieferdach, Rohren und Schieberad; der Erdweg endet unter seiner Tür. Am Ortsrand drei Hilfszelte hinter Bauzäunen und zwei Bretterhütten.",
   "boden": "gras",
   "wandart": "gras",
   "wand": "damm",
@@ -30,11 +30,11 @@
     "#................................................................................................eee......................................ppppp.........ee.................................................................#",
     "#.................................................................................................eee.....................................ppppp.........ee.................................................................#",
     "#.................................................................................................eee......................................eeeeeeeeeeeeeee.................................................................#",
-    "#..................................................................................................eee.....................................eeeeeeeeeeeeeee.................................................................#",
-    "#...................................................................................................eee.................................................ee.................................................................#",
-    "#....................................................................................................eee................................................ee.................................................................#",
-    "#.....................................................................................................eee...............................................eeeee..............................................................#",
-    "#......................................................................................................eee..............................................eeeee..............................................................#",
+    "#..................................................................................................eee.....................................eeeeeeeeeeeeeee........eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..........#",
+    "#...................................................................................................eee.................................................ee........eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..........#",
+    "#....................................................................................................eee................................................ee........ee.......................................................#",
+    "#.....................................................................................................eee...............................................eeeeeeeeeeee.......................................................#",
+    "#......................................................................................................eee..............................................eeeeeeeeeeee.......................................................#",
     "#......................................................................................................eee.................................................................................................................#",
     "#.......................................................................................................eeeeee.............................................................................................................#",
     "#.......................................................................................................eeeeeee............................................................................................................#",
@@ -255,7 +255,7 @@
       "feld": [66, 7]
     },
     {
-      "moebel": "cc4Drechslerei",
+      "moebel": "sd01Pumpenhaus",
       "feld": [154, 11]
     },
     {
@@ -373,7 +373,7 @@
     },
     {
       "moebel": "mf4BaumGruen",
-      "feld": [165, 16]
+      "feld": [165, 13]
     },
     {
       "moebel": "mf4BaumGruen",
@@ -481,7 +481,7 @@
     },
     {
       "moebel": "wg4LaubbaumB",
-      "feld": [174, 19]
+      "feld": [174, 22]
     },
     {
       "moebel": "wg4Gras",
@@ -569,7 +569,7 @@
     },
     {
       "moebel": "wg4Gras",
-      "feld": [195, 19]
+      "feld": [195, 16]
     },
     {
       "moebel": "wg4Gras",
@@ -781,11 +781,11 @@
     },
     {
       "moebel": "sd6Schilf",
-      "feld": [180, 17]
+      "feld": [180, 14]
     },
     {
       "moebel": "sd6Schilf",
-      "feld": [206, 17]
+      "feld": [211, 15]
     },
     {
       "moebel": "wg4Gras",
@@ -849,7 +849,7 @@
     },
     {
       "moebel": "wg4BuschKlein",
-      "feld": [180, 18]
+      "feld": [180, 15]
     },
     {
       "moebel": "wg4Busch",
@@ -971,7 +971,7 @@
     },
     {
       "name": "pumpenhaus",
-      "feld": [156, 21]
+      "feld": [157, 21]
     },
     {
       "name": "spurPM3",
@@ -1096,15 +1096,7 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": [
-    "einfach",
-    "modern",
-    "rustikal",
-    "klassisch",
-    "natur",
-    "laendlich",
-    "landhaus"
-  ],
+  "stil": ["einfach", "modern", "rustikal", "klassisch", "natur", "laendlich", "landhaus"],
   "datei": "karten/weg-silicon-delacroix-deich.json",
   "kante": "klippe",
   "fels": "gras",

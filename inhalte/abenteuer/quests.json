@@ -3128,7 +3128,7 @@
       "klein": true,
       "start": {
         "art": "dialog",
-        "knoten": "lockport-aussen.post_abgeben"
+        "knoten": "ironwood-kantine.big_joe_brief"
       },
       "schritte": [
         {
@@ -3430,7 +3430,7 @@
       "klein": true,
       "start": {
         "art": "dialog",
-        "knoten": "goldmine.eingang"
+        "knoten": "goldmine.eingang_offen"
       },
       "schritte": [
         {

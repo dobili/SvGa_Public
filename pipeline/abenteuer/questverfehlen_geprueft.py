@@ -12,6 +12,10 @@ AUSNAHMEN: dict[str, str] = {
     "ironwood.mamasFinale:start": "Der Start ist das erste Treffen mit Big Joe (big_joe_erkennt), der "
     "Einstieg in Ironwood. Big Joe verschwindet nur mit endeAkt3Gesehen und feierGesehen zusammen; "
     "die Feier gibt es erst nach Mamas Finale.",
+    "lockport.post:start": "Seit dem 1.12.2026 beginnt die Quest bei Big Joe (big_joe_brief), nicht erst "
+    "bei Ruben. Den Brief gibt er beim zweiten Gespräch vor allem anderen (Zweig gleich nach dem ersten "
+    "Treffen); ohne zweites Gespräch gibt es weder Clubkampf noch Feier, und er verschwindet nur mit "
+    "endeAkt3Gesehen und feierGesehen zusammen.",
     "ironwood.clubkampf:1": "Big Joe verschwindet nur mit endeAkt3Gesehen und feierGesehen zusammen; "
     "die Feier setzt Mamas Finale voraus, das Ende von Akt 3 den Clubkampf von Ironwood (Hauptgeschichte).",
     "ironwood.clubkampf:4": "Wie Schritt 1: Big Joe bleibt bis zum Ende von Akt 3 und danach, solange "

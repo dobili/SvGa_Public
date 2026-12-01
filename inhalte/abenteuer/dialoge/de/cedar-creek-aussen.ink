@@ -591,9 +591,11 @@ Sie hat nicht gefragt, warum. Sie fragt in letzter Zeit weniger. #sprecher:erzae
 // angekommen ist (cedarCreek.coachCedar, samCedar); teamAngekommen erst am Ende, sonst verschwänden
 // sie mitten im Gespräch, und am Schluss gehen sie zur Bibliothek.
 === team_kommt ===
-Über dem Ort schlägt die Uhr acht. Auf der Straße klappert ein Bus. #sprecher:erzaehler #klang:bus
+// Auftragslogik (1.12.2026): Wer den Clubkampf schon gespielt hat, hörte die Uhr dabei zwölf
+// schlagen (okafor_nadel); dann kommt der Bus nicht mehr „um acht“ und nicht mit „Morgen“.
+{nadelCedarCreek > 0:Über dem Ort schlägt die Uhr. Auf der Straße klappert endlich ein Bus, Stunden zu spät.|Über dem Ort schlägt die Uhr acht. Auf der Straße klappert ein Bus.} #sprecher:erzaehler #klang:bus
 Dann ein Pfiff auf zwei Fingern. #sprecher:erzaehler #klang:pfiff_finger #gehe:coachCedar>held;samCedar>held
-Morgen, Vorhut! Steht die Bibliothek noch? #sprecher:coachDelgado #stimmung:laechelt
+{nadelCedarCreek > 0:Da seid ihr ja, Vorhut! Platten Reifen hinter der Witwe. Steht die Bibliothek noch?|Morgen, Vorhut! Steht die Bibliothek noch?} #sprecher:coachDelgado #stimmung:laechelt
 Ich hab im Bus geschlafen. Mit dem Kopf auf dem Schachkoffer, der ist hart. #sprecher:sam #stimmung:laechelt
 * {sternennachtGesehen} [„Wir haben elf Sternschnuppen gesehen.“]
     Elf? Und ich hab geschlafen – typisch. #sprecher:sam #stimmung:ueberrascht

@@ -171,6 +171,18 @@
       "begehbar_grund": "hängt an der Wand",
       "hinweis": "Holzschild „BERGLADEN“, Brett 42 × 10 mittig im Bild ab Zeile 3; für den Giebel der Blockhütte (pipeline/abenteuer/schildbild.py, 17.11.2026)"
     },
+    "sc30Muenzfernrohr": {
+      "quelle": "spiel/eigene/muenzfernrohr.png",
+      "breite": 16,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "strassenmoebel",
+      "blick": "rechts",
+      "zustand": "gebraucht",
+      "stil": "modern",
+      "maske_fein": ["....", "....", "....", "....", "....", "....", "....", ".##."],
+      "hinweis": "Münzfernrohr auf grauem Stahlpfosten mit Fußplatte und gelbem Münzkasten, Blick ins Tal; am Auslöser fernrohr auf dem Felsplateau (Sichtprüfung g5) (Sichtprüfung 01.12.2026, Gemini G3b, werkzeuge/gemini_gegenstaende_0112.py)"
+    },
     "sc17SchildBergwacht": {
       "quelle": "spiel/eigene/schild_bergwacht.png",
       "breite": 48,
@@ -656,7 +668,7 @@
       "begehbar_grund": "hängt über Kopfhöhe"
     },
     "sc8ChaletBraun": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/7_Villas_Singles_16x16/ME_Singles_Villas_16x16_Villa_2.png",
+      "quelle": "spiel/eigene/chalet_braun.png",
       "breite": 144,
       "hoehe": 208,
       "kollision": true,
@@ -743,7 +755,7 @@
       ]
     },
     "sc8ChaletBlau": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/7_Villas_Singles_16x16/ME_Singles_Villas_16x16_Villa_4.png",
+      "quelle": "spiel/eigene/chalet_blau.png",
       "breite": 144,
       "hoehe": 208,
       "kollision": true,
@@ -1461,6 +1473,46 @@
         "unten": "spiel/eigene/ohrensessel_gruen_unten.png"
       },
       "hinweis": "Ohrensessel dunkelgrün statt bonbonrosa (Kartenblick K4) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)"
+    },
+    "sc01Stadel": {
+      "quelle": "spiel/eigene/stadel.png",
+      "breite": 80,
+      "hoehe": 96,
+      "kollision": true,
+      "art": "gebaeude",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "blick": "unten",
+      "hinweis": "Heustadel aus Lärchenbrettern mit Schindeldach (Gemini 1.12.2026, Sichtprüfung: statt des zweiten Fährhauses)",
+      "maske_fein": [
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "...#############....",
+        "..###############...",
+        "..###############...",
+        "..###############...",
+        "..###############...",
+        "..###############...",
+        "..###############...",
+        "..###############...",
+        "..###############...",
+        "..###############...",
+        "..###############...",
+        "..###############...",
+        "..###############...",
+        "..###############...",
+        "..###############...",
+        "..###############...",
+        "..###############...",
+        "..###############...",
+        "..###############...",
+        "..#####.....#####..."
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)",
+      "maske": [".....", "####.", "####.", "####.", "####.", "####."],
+      "sortierlinie": 88
     }
   }
 }

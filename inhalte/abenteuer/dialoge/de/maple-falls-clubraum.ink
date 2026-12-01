@@ -583,7 +583,7 @@ Als der Raum leer ist, holst du das Brett aus der Tasche und legst es auf einen 
 // Roman, Kapitel 9 (neu): {held} schreibt das Ziel selbst ins Tagebuch, als Handlung statt als
 // Menüeintrag. schreibeTagebuch zeigt die Seite mit Schreibanimation (Text
 // tagebuch.eintrag.besserWerden, „Ich will besser werden.“).
-- Juno hat dir das Clubtagebuch übers Wochenende geliehen. Du schlägst eine neue Seite auf. #sprecher:erzaehler #musik:aus
+- Juno hat das Clubtagebuch für dich liegen lassen, aufgeschlagen bei deiner Seite. Du schlägst eine neue auf. #sprecher:erzaehler #musik:aus
 In deiner eigenen Schrift, ohne Glitzer. #sprecher:erzaehler #klang:tagebuch
 ~ schreibeTagebuch("besserWerden")
 -> END

@@ -12,7 +12,7 @@
     "e": "erde",
     "t": "schotter"
   },
-  "beschreibung": "Zustand: ab Szene 70 (musikhausOffen) ist das Musikhaus am Kai wieder aufgebaut: Planen und Bauzaun sind weg, über der Tür hängt das Schild „Musik und Schach, seit 1889“, weil der Club es nach dem Hurrikan gemeinsam repariert hat. Port Delacroix im nassen Winter nach dem Hurrikan, Hoffnung statt Trauer. Ganz oben das Meer mit Steinkante, darunter die Deichkrone als Erdweg vom Westrand (Ankunft von der Fähre) bis zum Kai, am Fuß der Krone Sandsäcke vom Sturm und der grüne Hang des Deichs; eine Rampe führt hinunter in die Stadt, eine zweite zum Kai. Im Westen das Gleis des Wüstenzugs mit Prellbock und der Bahnsteig mit Bank und Wegweiser. An der Rue du Port die Turnhalle der Schule, ein hoher Steinbau mit Flachdach, Bogenfenstern und niedrigem Anbau, der hinten bis an den Deich reicht (passend zum Innenraum, Regel 10.75), über der Glastür das Schild, an den Häusern lehnen Leitern, links ein rotes, rechts ein grünes Holzhaus, dazwischen der Gebäckwagen von Mrs. Arceneaux, östlich der Turnhalle ein Erdweg von der Deichrampe zur Straße, daneben die Baustelle mit Bagger hinter einem Bauzaun, Sturmschutt, Holz und einem umgestürzten Stamm, der Rohbau steht am Deichfuß hinter dem Haus, ein Baum, Pfützen auf Straße und Platz. Südlich der Straße der gepflasterte Platz mit Clubzelt und Notzelt, auf einer Kiste der Bläser, Kinder mit Ball; daneben am Kai das Musikhaus mit rostigem Blechdach und dem neuen Schild, ohne Bauzaun und Planen. Am Kai Fässer, Kisten, Sandsäcke, Mr. Batiste mit Eimer und Seil, im Hafenbecken zwei Fischerboote und ein Ruderboot, ein Steg auf Pfählen; über das Hafenbecken führt an der Rue du Port eine schmale Holzbrücke zum Ostkai. Im Süden die Rue des Facteurs mit der Klavierwerkstatt Whitlock-Duval und zwei kleinen Holzhäusern, Gärten mit Wäscheleinen, am Ostkai ein kleines grünes Holzhaus zwischen den Bäumen; im Osten geht sie als Marschpfad zwischen Bäumen zum Bayou. Erster Eindruck (27.11.2026): Auf den Flachdächern von Turnhalle, Flowers, Tabak, Coffee, Fashion, Books, Shoes und dem Stadthaus stehen Klimageräte, Lüftung, Luken und Rohre. Der Lieferwagen auf dem Platz ist kleiner, das grüne Häuschen am Ostkai größer und im Maß der Nachbarn. Alle Laubbäume sind winterkahl.",
+  "beschreibung": "Zustand: ab Szene 70 (musikhausOffen) ist das Musikhaus am Kai wieder aufgebaut: Planen und Bauzaun sind weg, über der Tür hängt das Schild „Musik und Schach, seit 1889“, weil der Club es nach dem Hurrikan gemeinsam repariert hat. Port Delacroix im nassen Winter nach dem Hurrikan, Hoffnung statt Trauer. Ganz oben das Meer mit Steinkante, darunter die Deichkrone als Erdweg vom Westrand (Ankunft von der Fähre) bis zum Kai, am Fuß der Krone Sandsäcke vom Sturm und der grüne Hang des Deichs; eine Rampe führt hinunter in die Stadt, eine zweite zum Kai. Im Westen das Gleis des Wüstenzugs mit Prellbock und der Bahnsteig mit Bank und Wegweiser. An der Rue du Port die Turnhalle der Schule, ein hoher Steinbau mit Flachdach, Bogenfenstern und niedrigem Anbau, der hinten bis an den Deich reicht (passend zum Innenraum, Regel 10.75), über der Glastür das Schild, an den Häusern lehnen Leitern, links ein rosa kreolisches Stadthaus mit gusseiserner Galerie, rechts ein grünes Holzhaus, dazwischen der Gebäckwagen von Mrs. Arceneaux, östlich der Turnhalle ein Erdweg von der Deichrampe zur Straße, daneben die Baustelle mit Bagger hinter einem Bauzaun, Sturmschutt, Holz und einem umgestürzten Stamm, der Rohbau steht am Deichfuß hinter dem Haus, ein Baum, Pfützen auf Straße und Platz. Südlich der Straße der gepflasterte Platz mit Clubzelt und Notzelt, auf einer Kiste der Bläser, Kinder mit Ball; daneben am Kai das Musikhaus mit rostigem Blechdach und dem neuen Schild, ohne Bauzaun und Planen. Am Kai Fässer, Kisten, Sandsäcke, Mr. Batiste mit Eimer und Seil, im Hafenbecken zwei Fischerboote und ein Ruderboot, ein Steg auf Pfählen; über das Hafenbecken führt an der Rue du Port eine schmale Holzbrücke zum Ostkai. Im Süden die Rue des Facteurs mit der Klavierwerkstatt Whitlock-Duval und zwei kleinen kreolischen Holzhäusern (gelb und grün, auf Ziegelpfeilern, mit Galerie und Blechdach), Gärten mit Wäscheleinen, am Ostkai ein kleines grünes Holzhaus zwischen den Bäumen; im Osten geht sie als Marschpfad zwischen Bäumen zum Bayou. Erster Eindruck (27.11.2026): Auf den Flachdächern von Turnhalle, Flowers, Tabak, Fashion, Books, Shoes und dem Stadthaus stehen Klimageräte, Lüftung, Luken und Rohre. Der Lieferwagen auf dem Platz ist kleiner, das grüne Häuschen am Ostkai größer und im Maß der Nachbarn. Alle Laubbäume sind winterkahl. Sichtprüfung (1.12.2026): Die Wohnhäuser sind kreolische Holzhäuser mit Galerie statt der Farmhäuser aus Lockport; Flowers, Fashion und Coffee sind Holzläden mit Vordach oder Veranda statt der Ladenzeilen aus Silicon Bay.",
   "raster": [
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#",
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#",
@@ -552,14 +552,14 @@
       "versatz": [-50, 67]
     },
     {
-      "moebel": "pd6HausGross",
+      "moebel": "pd01KreolhausRosa",
       "feld": [8, 15],
       "id": "h1"
     },
     {
       "moebel": "pd6PlaneDach",
       "auf": "h1",
-      "versatz": [30, -28]
+      "versatz": [30, -62]
     },
     {
       "moebel": "pd6Werkstatt",
@@ -633,8 +633,8 @@
       "id": "ws"
     },
     {
-      "moebel": "pd10WerkGruen",
-      "feld": [22, 43],
+      "moebel": "pd01KreolhausGruen",
+      "feld": [23, 42],
       "id": "h3"
     },
     {
@@ -643,7 +643,7 @@
       "versatz": [0, -16]
     },
     {
-      "moebel": "pd10HausBlau",
+      "moebel": "pd01KreolhausGelb",
       "feld": [32, 43]
     },
     {
@@ -767,7 +767,7 @@
       "feld": [54, 36]
     },
     {
-      "moebel": "ca8Laden1",
+      "moebel": "pd01KreolladenBlau",
       "feld": [66, 10],
       "id": "fischladen"
     },
@@ -789,7 +789,7 @@
       "feld": [75, 28]
     },
     {
-      "moebel": "ca8Markt2",
+      "moebel": "pd01KreolladenMinze",
       "feld": [66, 35],
       "id": "hafenbedarf"
     },
@@ -799,12 +799,12 @@
       "id": "stadthaus"
     },
     {
-      "moebel": "ca8Laden2",
+      "moebel": "pd01KreolladenGelb",
       "feld": [6, 32],
       "id": "baeckerei"
     },
     {
-      "moebel": "pd10HausGruen",
+      "moebel": "pd01KreolhausBlau",
       "feld": [11, 30]
     },
     {
@@ -972,11 +972,6 @@
     },
     {
       "moebel": "mf27DachLuke",
-      "auf": "fischladen",
-      "versatz": [-2, -20]
-    },
-    {
-      "moebel": "mf27DachLuke",
       "auf": "tabakladen",
       "versatz": [-20, -42]
     },
@@ -984,21 +979,6 @@
       "moebel": "mf27DachLueftungsrohr",
       "auf": "tabakladen",
       "versatz": [18, -24]
-    },
-    {
-      "moebel": "sb27DachLueftung",
-      "auf": "hafenbedarf",
-      "versatz": [-18, -40]
-    },
-    {
-      "moebel": "mf27DachLuke",
-      "auf": "hafenbedarf",
-      "versatz": [32, -50]
-    },
-    {
-      "moebel": "mf27DachLueftungsrohr",
-      "auf": "hafenbedarf",
-      "versatz": [26, -20]
     },
     {
       "moebel": "mf27DachLueftungsrohr",
@@ -1013,7 +993,7 @@
     {
       "moebel": "mf27DachKlimageraet",
       "auf": "baeckerei",
-      "versatz": [12, -22]
+      "versatz": [12, -38]
     },
     {
       "moebel": "mf27DachKlimageraet",

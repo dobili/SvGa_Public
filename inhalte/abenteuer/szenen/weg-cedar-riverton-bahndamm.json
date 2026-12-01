@@ -62,7 +62,7 @@
   ],
   "objekte": [
     {
-      "moebel": "wc9BoeschungNord",
+      "moebel": "wc30BoeschungNordEndeLinks",
       "feld": [16, 5]
     },
     {
@@ -490,7 +490,7 @@
       "feld": [122, 5]
     },
     {
-      "moebel": "wc9BoeschungNord",
+      "moebel": "wc30BoeschungNordEndeRechts",
       "feld": [123, 5]
     },
     {

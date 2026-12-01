@@ -49,8 +49,12 @@ export interface Oberweltkern {
    * ist, wartet sie und erscheint danach (meldungsstau.ts).
    */
   readonly setzeMeldung: (text: string | null, bild?: string) => void;
-  /** Sagt dem Kern, ob ein Dialog offen ist; nach dem Dialog erscheinen die wartenden Meldungen. */
-  readonly dialogOffen: (offen: boolean) => void;
+  /**
+   * Sagt dem Kern, ob ein Dialog offen ist; nach dem Dialog erscheinen die wartenden Meldungen.
+   * `verwerfen` (Dialog endet mit dem Abspann): Sie entfallen, der Abspann ist der Abschluss
+   * (Durchlauf 1.12.2026: „Erledigt: Die Landesmeisterschaft“ kam erst nach dem Abspann im Epilog).
+   */
+  readonly dialogOffen: (offen: boolean, verwerfen?: boolean) => void;
   /** Schreibt den Spielstand in die App und merkt ihn hier. */
   readonly schreibe: (neu: Abenteuerstand) => void;
   /** Merkt einen Stand hier, ohne ihn zu schreiben (der Aufrufer schreibt und wartet darauf). */
@@ -171,9 +175,9 @@ export function useOberweltkern(): Oberweltkern {
     if (text === null) setzeStau((s) => ohneGezeigte(s, offen));
     else setzeStau((s) => mitMeldung(s, { text, ...(bild ? { bild } : {}) }, offen));
   };
-  const dialogOffen = (offen: boolean) => {
+  const dialogOffen = (offen: boolean, verwerfen = false) => {
     imDialog.current = offen;
-    if (!offen) setzeStau(nachDialog);
+    if (!offen) setzeStau(verwerfen ? LEERER_STAU : nachDialog);
   };
   const meldung = stau.gezeigt?.text ?? null;
   const meldungsbild = stau.gezeigt?.bild ?? null;

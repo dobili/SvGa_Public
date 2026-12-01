@@ -143,7 +143,7 @@ Sie kennt mehr Mattbilder als ich. #sprecher:okafor #stimmung:laechelt
 // Lesesaal. Geschlafen wird erst nach der Sternennacht (cedar-creek-aussen.sterne_ende): Sie ist
 // nicht zu verpassen (19.11.2026); wer schlafen will, schickt Mrs. Okafor erst zum Steg.
 === okafor_bis_morgen ===
-Die Aufgaben sind gelöst. Gespielt wird morgen, wenn dein Team da ist. #sprecher:okafor #stimmung:laechelt
+Die Aufgaben sind gelöst. Gespielt wird morgen. Dein Team kommt mit dem ersten Bus. #sprecher:okafor #stimmung:laechelt
 {maeEingeladen and not sternennachtGesehen: Heute Abend schauen die Kinder am Steg nach den Sternen. Danach: die Matten im Lesesaal. #sprecher:okafor #stimmung:laechelt}
 // Wer schlafen ginge, bevor Mae eingeladen hat, bekäme die Sternennacht nie angeboten (die Quest
 // beginnt in mae_einladung, und nach der Nacht lädt Mae nicht mehr ein). Deshalb schickt

@@ -69,7 +69,7 @@ Und Teer. Und etwas Süßes, das fault: die Magnolien. #sprecher:ambrose #stimmu
 Ich kenne diese Luft. #sprecher:ambrose #stimmung:fern
 * [„Du bist hier geboren.“]
 - Ich bin hier weggegangen. Das ist nicht dasselbe. #sprecher:ambrose #stimmung:bitter
-Schmale Häuser mit Balkonen aus geschmiedetem Eisen, Fensterläden in Grün und Blau, Palmen. Auf vielen Dächern liegen Planen. #sprecher:erzaehler #schwenk:pd6HausGross
+Schmale Häuser mit Balkonen aus geschmiedetem Eisen, Fensterläden in Grün und Blau, Palmen. Auf vielen Dächern liegen Planen. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
 An den Hauswänden läuft in Hüfthöhe ein brauner Strich entlang, von Haus zu Haus, schnurgerade. #sprecher:erzaehler #schwenk:pd9StrichQ16
 * [„Was ist das?“]
 - Da stand das Wasser. #sprecher:mutter #stimmung:nachdenklich #pause

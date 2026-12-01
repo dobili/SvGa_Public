@@ -66,6 +66,7 @@ Auf der Nachbarbank klopft ein sehr alter Mann seine Taschen ab. Neben ihm eine 
 Ich hatte doch … nein, das ist meine Brille. Das Brett, das Brett! #sprecher:abernathy #stimmung:ueberrascht
 Abernathy, sehr erfreut. Früher Bibliothekar, heute Sucher von Dingen. #sprecher:abernathy #stimmung:laechelt
 Mein Reisebrett. Ich habe es auf einer Bank vergessen, aber auf welcher? #sprecher:abernathy #stimmung:nachdenklich
+Heute früh war ich unten am Teich und habe die Enten gezählt. Danach weiß ich nichts mehr. #sprecher:abernathy #stimmung:nachdenklich
 * [„Ich suche es für Sie.“]
     Wie freundlich. Es steht eine Stellung darauf – bitte nichts verschieben. #sprecher:abernathy #stimmung:laechelt
 * [„Wie sieht es aus?“]
@@ -79,7 +80,7 @@ Mein Reisebrett. Ich habe es auf einer Bank vergessen, aber auf welcher? #sprech
     Ah, du hast es gesehen? Und den Zettel? #sprecher:abernathy #stimmung:ueberrascht
     Weiß setzt in einem Zug matt, so heißt es. Dreimal. #sprecher:abernathy #stimmung:ueberrascht
 - else:
-    Eine Bank, ein grünes Brett. Weiter weiß ich leider auch nicht. #sprecher:abernathy #stimmung:nachdenklich
+    Eine Bank, ein grünes Brett. Und Enten, glaube ich. Weiter weiß ich leider auch nicht. #sprecher:abernathy #stimmung:nachdenklich
 }
 -> END
 
@@ -363,9 +364,9 @@ Ins Geländer hat jemand Buchstaben geritzt: „M. W. + E. C. 1952“. #sprecher
 {parkbankRaetselBestanden:
     Drei Stellungen, dreimal matt in einem Zug. Du klappst das grüne Brett zu. #sprecher:erzaehler
     {not abschiedGesehen:
-        Gut gezählt. Der Herr bei den Enten sucht sein Brett – bring es ihm. #sprecher:ambrose #stimmung:laechelt
+        Gut gezählt. Der Herr mit der Thermoskanne sucht sein Brett – bring es ihm. #sprecher:ambrose #stimmung:laechelt
     - else:
-        Mr. Abernathy sitzt bei den Enten. Er sucht sein Brett bestimmt schon. #sprecher:erzaehler
+        Mr. Abernathy wartet oben auf seiner Bank. Er sucht sein Brett bestimmt schon. #sprecher:erzaehler
     }
 - else:
     Bei einer Stellung entwischt der König noch. Der Zettel bleibt auf der Bank liegen. #sprecher:erzaehler

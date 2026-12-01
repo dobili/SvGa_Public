@@ -96,7 +96,7 @@
       "feld": [4, 0]
     },
     {
-      "moebel": "mf4BauernhausBreit",
+      "moebel": "pd10WerkGruen",
       "feld": [19, 1]
     },
     {
@@ -804,15 +804,7 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": [
-    "rustikal",
-    "klassisch",
-    "natur",
-    "einfach",
-    "laendlich",
-    "landhaus",
-    "modern"
-  ],
+  "stil": ["rustikal", "klassisch", "natur", "einfach", "laendlich", "landhaus", "modern"],
   "ufer": "stein",
   "datei": "karten/lockport-aussen-boot-an-land.json",
   "zustand_der_karte": "taueErledigt",

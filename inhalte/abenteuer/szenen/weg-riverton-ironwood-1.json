@@ -562,8 +562,8 @@
     {
       "moebel": "mfBank",
       "feld": [12, 37],
-      "versatz": [4, 8],
-      "massstab": 0.75
+      "versatz": [2, 3],
+      "massstab": 0.9
     },
     {
       "moebel": "ca7Muelleimer",

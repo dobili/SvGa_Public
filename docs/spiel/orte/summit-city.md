@@ -227,7 +227,7 @@ Felsstufe 13–15 mit Treppe bei 10–11). **Ränder** wie 1.1.
 | S2        | Drachenbrunnen (34, 31), Wimpelketten über dem Platz (Reihe 28), Marktstände (27, 36), (42, 36), Bänke, Laternen |
 | S3        | Berghütte 5–12 / 19–25, Holzstapel (12, 24), Bank auf der Veranda                                                |
 | S4        | Bergladen 18–24 / 18–23, Rucksäcke und Seil vor der Tür                                                          |
-| S5        | Felsplatte 2–24 / 6–12, Treppe (10–11, 13–15), Fernrohr (16, 7); Sol (12, 9)                                     |
+| S5        | Felsplatte 2–24 / 6–12, Treppe (10–11, 13–15), Münzfernrohr (18, 6–7), Auslöser `fernrohr` (18, 8); Sol (12, 9)  |
 | S6        | Talstation 51–58 / 14–21, Mast (54, 7), Weg 54–55 / 22–27                                                        |
 | S7–S8     | Ferienhütten, Pinien, Holzhacker mit Hackklotz, Ziegen                                                           |
 | S9        | Wegweiser (60, 31)                                                                                               |

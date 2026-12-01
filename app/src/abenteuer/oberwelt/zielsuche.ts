@@ -18,7 +18,7 @@ import type { Questdaten, Spieldaten } from "../daten/laden";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { erfuellt } from "../regeln/bedingung";
 import { verfolgteLaufendeQuest } from "../regeln/verfolgung";
-import { wasJetzt } from "./wasjetzt";
+import { HAUPTLUECKEN, wasJetzt } from "./wasjetzt";
 
 /** Kantenlänge einer Kachel der Tiled-Karten in Pixeln. */
 const KACHEL = 16;
@@ -46,11 +46,16 @@ export interface Kartenbild {
 
 type Schritt = Questdaten["schritte"][number];
 
-/** Ziele für die Lücken zwischen den Quests (wasjetzt.ts), nach Textschlüssel. */
+/**
+ * Ziele für die Lücken zwischen den Quests (wasjetzt.ts), nach Textschlüssel; die Lücken zwischen
+ * zwei Hauptquests zeigen auf die Startkarte der nächsten (ohne Objekt: der Pfeil führt zum Ausgang
+ * dorthin, das Betreten der Karte beginnt die Quest).
+ */
 const LUECKENZIELE: Readonly<Record<string, Zielangabe>> = {
   "tagebuch.wasJetzt.ersteNacht": { karte: "mapleFalls.zimmer", objekt: "brettSchreibtisch" },
   "tagebuch.wasJetzt.juno": { karte: "mapleFalls.aussen", objekt: "juno" },
   "tagebuch.wasJetzt.club": { karte: "mapleFalls.clubraum", objekt: "coachDelgado" },
+  ...Object.fromEntries(HAUPTLUECKEN.map((l) => [l.text, l.ziel])),
 };
 
 /** Figur nach Kennung („mapleFalls.sam“) als Zielangabe: Objektname „sam“ im Ort. */
@@ -131,18 +136,20 @@ export function zielangaben(stand: Abenteuerstand, daten: Spieldaten): Zielangab
     return angabe ? [angabe] : [];
   });
   if (laufend.some(({ d }) => d?.haupt === true)) return angaben;
-  const ziel = lueckenziel(stand.dialogvariablen)?.angabe;
+  const ziel = lueckenziel(stand.dialogvariablen, stand.quests)?.angabe;
   return ziel ? [ziel, ...angaben] : angaben;
 }
 
 /**
  * Das Ziel zwischen zwei Quests (wasjetzt.ts) mit seinem Textschlüssel, oder null.
- * Beispiel: erste Nacht vorbei, Juno noch nicht getroffen → „tagebuch.wasJetzt.juno“, Juno draußen.
+ * Beispiel: erste Nacht vorbei, Juno noch nicht getroffen → „tagebuch.wasJetzt.juno“, Juno draußen;
+ * „Wieder zusammen“ erledigt → „tagebuch.wasJetzt.summitCity“, Diner an der Wüstenstraße.
  */
 export function lueckenziel(
   variablen: Readonly<Record<string, number | string | boolean>>,
+  quests: Parameters<typeof wasJetzt>[1] = [],
 ): { readonly luecke: string; readonly angabe: Zielangabe } | null {
-  const luecke = wasJetzt(variablen);
+  const luecke = wasJetzt(variablen, quests);
   const angabe = luecke ? LUECKENZIELE[luecke] : undefined;
   return luecke && angabe ? { luecke, angabe } : null;
 }

@@ -745,8 +745,9 @@
       "feld": [22, 34]
     },
     {
-      "moebel": "pd10HausBlau",
-      "feld": [3, 26]
+      "moebel": "cc01WohnhausGiebel",
+      "feld": [3, 26],
+      "versatz": [4, 0]
     },
     {
       "moebel": "pd10WerkGruen",

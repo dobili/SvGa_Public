@@ -11,8 +11,12 @@
  * mit den Füßen an die sichtbare Unterkante ihres Sitzmöbels, waagerecht auf seine sichtbare Mitte,
  * und liegt in der Tiefe knapp darüber, auch von hinten gesehen (Schüler der Akademie in Silicon
  * Bay vor ihren Stühlen mit hoher Lehne: dahinter sah man nur noch die Haare).
- * Lange Bänke und Sofas (mehr als eine Kachel breit oder zwei hoch) tragen mehrere Leute: Dort
- * übernimmt die Figur nur den Feinschub des Möbels gegen das Raster. Stühle, Sessel und Hocker
+ * Lange Bänke und Sofas (mehr als eine Kachel breit oder zwei hoch) tragen mehrere Leute: Ihre
+ * sichtbare Sitzfläche teilt sich in Plätze von 14 Pixeln (bankplatz), und die Figur sitzt
+ * auf der Mitte des Platzes, auf den ihr Feld samt Feinschub des Möbels zeigt. Bis zum 1.12.2026
+ * zählte nur der Feinschub; auf einer verkleinerten Bank (Maßstab 0,75, 24 px) saß die Figur auf
+ * dem rechten Feld 8 Pixel neben der Bank (Befund des Autors: „leicht überstehend“, Albescu in
+ * Riverton, Sam im Park, Bea vor der Arena). Stühle, Sessel und Hocker
  * tragen genau eine Person und setzen sie auf ihre sichtbare Mitte, auch wenn ihr Bild breiter als
  * eine Kachel ist (Wards Ohrensessel, 32 px: er saß davor am linken Rand; Verdeckungsfotos,
  * 23.11.2026).
@@ -54,6 +58,8 @@ export const SITZ_TIEFENABSTAND = 0.5;
  *   wie in der Luft). So bleiben Beine und Unterkante des Möbels unter den Füßen sichtbar.
  */
 const LEHNENANTEIL = 0.3;
+/** Breite eines Platzes auf einer langen Bank in Pixeln: eine Sitzende (12) und 2 Pixel Luft. */
+const PLATZBREITE = 14;
 const ARMLEHNE_OBEN_KACHELN = 1.5;
 const ARMLEHNE_UNTEN_KACHELN = 0.375;
 const FUSS_UEBER_KANTE_KACHELN = 0.25;
@@ -262,8 +268,8 @@ function begrenzt(wert: number, kachel: number): number {
 
 /**
  * Lage und Tiefe einer Sitzenden auf ihrem Möbel (siehe Dateikopf).
- * Waagerecht: auf einem Möbel von höchstens einer Kachel Breite auf die sichtbare Mitte, sonst der
- * Feinschub gegen das Raster. Senkrecht: auf einem Möbel von höchstens zwei Kacheln Höhe die Füße an
+ * Waagerecht: auf einem Möbel von höchstens einer Kachel Breite auf die sichtbare Mitte, sonst auf
+ * den Platz, auf den Feld und Feinschub zeigen (bankplatz). Senkrecht: auf einem Möbel von höchstens zwei Kacheln Höhe die Füße an
  * die sichtbare Unterkante, sonst der Feinschub. Tiefe: knapp über dem Möbel.
  * Beispiel: Sam (5, 8) auf dem Schulstuhl bei x 85, y 117, sichtbar 88–100 × 118–139
  * (Tiefe 141) → dx 6, dy −5, Tiefe 141,5. Calloway (4, 31) auf dem Stuhl bei (64, 480), sichtbar bis
@@ -281,7 +287,9 @@ export function sitzlage(
   const einzeln = sitz.breite <= kachel || sitz.einzeln === true;
   // Bänke von der Seite: ohne Lehne; Stühle und Sessel (einzeln) bleiben auf der sichtbaren Mitte.
   const lehnenblick = sitz.einzeln === true ? undefined : sitz.blick;
-  const waagerecht = einzeln ? sitzmitte(s, lehnenblick) - mitte : rasterrest(sitz.x, kachel);
+  const waagerecht = einzeln
+    ? sitzmitte(s, lehnenblick) - mitte
+    : bankplatz(s, sitz.blick, mitte + rasterrest(sitz.x, kachel)) - mitte;
   const senkrecht = sitzhoehe(sitz, s, fuss, kachel, richtung) - fuss;
   // Ein flacher Hocker (ohne Kollision, Tiefe der Bodenebene) trägt die Sitzende nicht unter alle
   // Figuren: Dann zählt ihre Kachel wie bei Stehenden (Mrs. Albescu, Sichtprüfung 30.11.2026).
@@ -296,6 +304,23 @@ function sitzmitte(s: Umriss, blick: Richtung | undefined): number {
   const lehne = blick === "links" || blick === "rechts" ? s.breite * LEHNENANTEIL : 0;
   const links = blick === "rechts" ? s.x + lehne : s.x;
   return links + (s.breite - lehne) / 2;
+}
+
+/**
+ * Mitte des Platzes auf einer langen Bank, auf den `wunsch` (Kartenpixel) zeigt. Die sichtbare
+ * Sitzfläche (seitlich gesehen ohne Lehne) teilt sich in gleich breite Plätze von etwa
+ * PLATZBREITE Pixeln, mindestens einen. So sitzt niemand über dem Rand.
+ * Beispiel: mfBank mit Maßstab 0,75, sichtbar 134 bis 154 (ein Platz), Wunsch 156 → 144;
+ * Parkbank sichtbar 52 bis 76 (zwei Plätze), Wunsch 76 → 70, Wunsch 60 → 58.
+ */
+export function bankplatz(s: Umriss, blick: Richtung | undefined, wunsch: number): number {
+  const lehne = blick === "links" || blick === "rechts" ? s.breite * LEHNENANTEIL : 0;
+  const links = blick === "rechts" ? s.x + lehne : s.x;
+  const breite = s.breite - lehne;
+  const plaetze = Math.max(1, Math.round(breite / PLATZBREITE));
+  const platz = breite / plaetze;
+  const index = Math.max(0, Math.min(plaetze - 1, Math.floor((wunsch - links) / platz)));
+  return links + platz * (index + 1 / 2);
 }
 
 /**

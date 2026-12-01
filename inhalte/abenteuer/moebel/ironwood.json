@@ -49,7 +49,7 @@
       ]
     },
     "iw9VitrineFahrkarten": {
-      "quelle": "spiel/eigene/vitrine_fahrkarten_tief.png",
+      "quelle": "spiel/eigene/vitrine_fahrkarten_samt.png",
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -70,7 +70,65 @@
         "########",
         "########",
         "########"
-      ]
+      ],
+      "hinweis": "Vitrine mit drei alten Fahrkarten (creme, grün, rosa) auf rotem Samt statt des Stücks, das wie eine Brille aussah (Sichtprüfung g5, Antiquariat 2); Karten von Hand nachgezeichnet (werkzeuge/vitrine_fahrkarten_karten.py) (Sichtprüfung 01.12.2026, Gemini G4, werkzeuge/gemini_gegenstaende_0112.py)"
+    },
+    "iw30MuelleimerDeckel": {
+      "quelle": "spiel/eigene/muelleimer_deckel.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "mulleimer",
+      "zustand": "gebraucht",
+      "stil": "industrie",
+      "maske_fein": ["....", "....", ".##.", ".##."],
+      "hinweis": "Treteimer mit gewölbtem Deckel für die Umkleide statt des Mülleimers, der wie ein Hydrant aussah (Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G8, werkzeuge/gemini_gegenstaende_0112.py)"
+    },
+    "iw30Kuechenschrank": {
+      "quelle": "spiel/eigene/kuechenschrank.png",
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "schrank",
+      "blick": "unten",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      "hinweis": "Küchenunterschrank von vorn, zwei cremeweiße Türen, Schublade, helle Arbeitsplatte mit Glas (Mamas Zimmer; vorher ein Kasten wie eine Bank, Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G9, werkzeuge/gemini_gegenstaende_0112.py)"
+    },
+    "iw30DuschkabinenVorhang": {
+      "quelle": "spiel/eigene/duschkabinen_vorhang.png",
+      "breite": 48,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "dusche",
+      "blick": "unten",
+      "zustand": "gebraucht",
+      "stil": "industrie",
+      "maske_fein": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "############",
+        "############",
+        "############",
+        "############"
+      ],
+      "hinweis": "zwei helle gekachelte Duschkabinen mit Brause und gelbem Vorhang (vorher dunkle Rohre wie Gitterstäbe, „wie ein Käfig“, Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G13, werkzeuge/gemini_gegenstaende_0112.py)"
     },
     "iw9FotoBrueckeA": {
       "quelle": "spiel/eigene/foto_bruecke_a.png",

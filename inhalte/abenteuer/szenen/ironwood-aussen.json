@@ -1421,7 +1421,8 @@
     },
     {
       "moebel": "mf6Haltestelle",
-      "feld": [11, 25]
+      "feld": [11, 25],
+      "spiegeln": true
     },
     {
       "moebel": "iw5Haltestellenschild",

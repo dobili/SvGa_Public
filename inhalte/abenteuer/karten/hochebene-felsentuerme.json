@@ -10253,7 +10253,7 @@
     },
     {
      "id": 52,
-     "name": "wg4ZaunTopLeft",
+     "name": "hb9ZaunTopLeft",
      "type": "moebel",
      "x": 928,
      "y": 208,
@@ -10276,7 +10276,7 @@
     },
     {
      "id": 53,
-     "name": "wg4ZaunBottomLeft",
+     "name": "hb9ZaunBottomLeft",
      "type": "moebel",
      "x": 928,
      "y": 336,
@@ -10299,7 +10299,7 @@
     },
     {
      "id": 54,
-     "name": "wg4ZaunTopMiddle",
+     "name": "hb9ZaunTopMiddle",
      "type": "moebel",
      "x": 944,
      "y": 208,
@@ -10322,7 +10322,7 @@
     },
     {
      "id": 55,
-     "name": "wg4ZaunBottomMiddle",
+     "name": "hb9ZaunBottomMiddle",
      "type": "moebel",
      "x": 944,
      "y": 336,
@@ -10345,7 +10345,7 @@
     },
     {
      "id": 56,
-     "name": "wg4ZaunTopMiddle",
+     "name": "hb9ZaunTopMiddle",
      "type": "moebel",
      "x": 960,
      "y": 208,
@@ -10368,7 +10368,7 @@
     },
     {
      "id": 57,
-     "name": "wg4ZaunBottomMiddle",
+     "name": "hb9ZaunBottomMiddle",
      "type": "moebel",
      "x": 960,
      "y": 336,
@@ -10391,7 +10391,7 @@
     },
     {
      "id": 58,
-     "name": "wg4ZaunTopMiddle",
+     "name": "hb9ZaunTopMiddle",
      "type": "moebel",
      "x": 976,
      "y": 208,
@@ -10414,7 +10414,7 @@
     },
     {
      "id": 59,
-     "name": "wg4ZaunBottomMiddle",
+     "name": "hb9ZaunBottomMiddle",
      "type": "moebel",
      "x": 976,
      "y": 336,
@@ -10437,7 +10437,7 @@
     },
     {
      "id": 60,
-     "name": "wg4ZaunTopMiddle",
+     "name": "hb9ZaunTopMiddle",
      "type": "moebel",
      "x": 992,
      "y": 208,
@@ -10460,7 +10460,7 @@
     },
     {
      "id": 61,
-     "name": "wg4ZaunBottomMiddle",
+     "name": "hb9ZaunBottomMiddle",
      "type": "moebel",
      "x": 992,
      "y": 336,
@@ -10483,7 +10483,7 @@
     },
     {
      "id": 62,
-     "name": "wg4ZaunBottomMiddle",
+     "name": "hb9ZaunBottomMiddle",
      "type": "moebel",
      "x": 1008,
      "y": 336,
@@ -10506,7 +10506,7 @@
     },
     {
      "id": 63,
-     "name": "wg4ZaunBottomMiddle",
+     "name": "hb9ZaunBottomMiddle",
      "type": "moebel",
      "x": 1024,
      "y": 336,
@@ -10529,7 +10529,7 @@
     },
     {
      "id": 64,
-     "name": "wg4ZaunBottomMiddle",
+     "name": "hb9ZaunBottomMiddle",
      "type": "moebel",
      "x": 1040,
      "y": 336,
@@ -10552,7 +10552,7 @@
     },
     {
      "id": 65,
-     "name": "wg4ZaunTopMiddle",
+     "name": "hb9ZaunTopMiddle",
      "type": "moebel",
      "x": 1056,
      "y": 208,
@@ -10575,7 +10575,7 @@
     },
     {
      "id": 66,
-     "name": "wg4ZaunBottomMiddle",
+     "name": "hb9ZaunBottomMiddle",
      "type": "moebel",
      "x": 1056,
      "y": 336,
@@ -10598,7 +10598,7 @@
     },
     {
      "id": 67,
-     "name": "wg4ZaunTopMiddle",
+     "name": "hb9ZaunTopMiddle",
      "type": "moebel",
      "x": 1072,
      "y": 208,
@@ -10621,7 +10621,7 @@
     },
     {
      "id": 68,
-     "name": "wg4ZaunBottomMiddle",
+     "name": "hb9ZaunBottomMiddle",
      "type": "moebel",
      "x": 1072,
      "y": 336,
@@ -10644,7 +10644,7 @@
     },
     {
      "id": 69,
-     "name": "wg4ZaunTopMiddle",
+     "name": "hb9ZaunTopMiddle",
      "type": "moebel",
      "x": 1088,
      "y": 208,
@@ -10667,7 +10667,7 @@
     },
     {
      "id": 70,
-     "name": "wg4ZaunBottomMiddle",
+     "name": "hb9ZaunBottomMiddle",
      "type": "moebel",
      "x": 1088,
      "y": 336,
@@ -10690,7 +10690,7 @@
     },
     {
      "id": 71,
-     "name": "wg4ZaunTopMiddle",
+     "name": "hb9ZaunTopMiddle",
      "type": "moebel",
      "x": 1104,
      "y": 208,
@@ -10713,7 +10713,7 @@
     },
     {
      "id": 72,
-     "name": "wg4ZaunBottomMiddle",
+     "name": "hb9ZaunBottomMiddle",
      "type": "moebel",
      "x": 1104,
      "y": 336,
@@ -10736,7 +10736,7 @@
     },
     {
      "id": 73,
-     "name": "wg4ZaunTopRight",
+     "name": "hb9ZaunTopRight",
      "type": "moebel",
      "x": 1120,
      "y": 208,
@@ -10759,7 +10759,7 @@
     },
     {
      "id": 74,
-     "name": "wg4ZaunBottomRight",
+     "name": "hb9ZaunBottomRight",
      "type": "moebel",
      "x": 1120,
      "y": 336,
@@ -10782,7 +10782,7 @@
     },
     {
      "id": 75,
-     "name": "wg4ZaunPass",
+     "name": "hb9ZaunPass",
      "type": "moebel",
      "x": 1008,
      "y": 208,
@@ -10805,7 +10805,7 @@
     },
     {
      "id": 76,
-     "name": "wg4ZaunMiddleLeft",
+     "name": "hb9ZaunMiddleLeft",
      "type": "moebel",
      "x": 928,
      "y": 224,
@@ -10828,7 +10828,7 @@
     },
     {
      "id": 77,
-     "name": "wg4ZaunMiddleRight",
+     "name": "hb9ZaunMiddleRight",
      "type": "moebel",
      "x": 1120,
      "y": 224,
@@ -10851,7 +10851,7 @@
     },
     {
      "id": 78,
-     "name": "wg4ZaunMiddleLeft",
+     "name": "hb9ZaunMiddleLeft",
      "type": "moebel",
      "x": 928,
      "y": 240,
@@ -10874,7 +10874,7 @@
     },
     {
      "id": 79,
-     "name": "wg4ZaunMiddleRight",
+     "name": "hb9ZaunMiddleRight",
      "type": "moebel",
      "x": 1120,
      "y": 240,
@@ -10897,7 +10897,7 @@
     },
     {
      "id": 80,
-     "name": "wg4ZaunMiddleLeft",
+     "name": "hb9ZaunMiddleLeft",
      "type": "moebel",
      "x": 928,
      "y": 256,
@@ -10920,7 +10920,7 @@
     },
     {
      "id": 81,
-     "name": "wg4ZaunMiddleRight",
+     "name": "hb9ZaunMiddleRight",
      "type": "moebel",
      "x": 1120,
      "y": 256,
@@ -10943,7 +10943,7 @@
     },
     {
      "id": 82,
-     "name": "wg4ZaunMiddleLeft",
+     "name": "hb9ZaunMiddleLeft",
      "type": "moebel",
      "x": 928,
      "y": 272,
@@ -10966,7 +10966,7 @@
     },
     {
      "id": 83,
-     "name": "wg4ZaunMiddleRight",
+     "name": "hb9ZaunMiddleRight",
      "type": "moebel",
      "x": 1120,
      "y": 272,
@@ -10989,7 +10989,7 @@
     },
     {
      "id": 84,
-     "name": "wg4ZaunMiddleLeft",
+     "name": "hb9ZaunMiddleLeft",
      "type": "moebel",
      "x": 928,
      "y": 288,
@@ -11012,7 +11012,7 @@
     },
     {
      "id": 85,
-     "name": "wg4ZaunMiddleRight",
+     "name": "hb9ZaunMiddleRight",
      "type": "moebel",
      "x": 1120,
      "y": 288,
@@ -11035,7 +11035,7 @@
     },
     {
      "id": 86,
-     "name": "wg4ZaunMiddleLeft",
+     "name": "hb9ZaunMiddleLeft",
      "type": "moebel",
      "x": 928,
      "y": 304,
@@ -11058,7 +11058,7 @@
     },
     {
      "id": 87,
-     "name": "wg4ZaunMiddleRight",
+     "name": "hb9ZaunMiddleRight",
      "type": "moebel",
      "x": 1120,
      "y": 304,
@@ -11081,7 +11081,7 @@
     },
     {
      "id": 88,
-     "name": "wg4ZaunMiddleLeft",
+     "name": "hb9ZaunMiddleLeft",
      "type": "moebel",
      "x": 928,
      "y": 320,
@@ -11104,7 +11104,7 @@
     },
     {
      "id": 89,
-     "name": "wg4ZaunMiddleRight",
+     "name": "hb9ZaunMiddleRight",
      "type": "moebel",
      "x": 1120,
      "y": 320,

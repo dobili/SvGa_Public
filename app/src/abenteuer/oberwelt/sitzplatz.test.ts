@@ -6,6 +6,7 @@
 import { describe, expect, it } from "vitest";
 import type { Moebel } from "./moebel";
 import {
+  bankplatz,
   blickDesSitzes,
   blickInLage,
   BODENSITZ,
@@ -246,7 +247,8 @@ describe("Einzelsitz breiter als eine Kachel (Wards Ohrensessel, Verdeckungsfoto
   it("rückt auf die sichtbare Mitte, nicht nur den Feinschub wie eine Bank", () => {
     // Mitte 177, Feld (10, 6) hat die Mitte 168 → dx 9.
     expect(sitzlage(sessel, { x: 10, y: 6 }, K).dx).toBe(9);
-    expect(sitzlage({ ...sessel, einzeln: false }, { x: 10, y: 6 }, K).dx).toBe(0);
+    // Als Bank: ein Platz vor der Lehne rechts (166 bis 181,4), Mitte 173,7 → dx 6 (bankplatz).
+    expect(sitzlage({ ...sessel, einzeln: false }, { x: 10, y: 6 }, K).dx).toBe(6);
   });
   it("blickDesSitzes: Blick des Möbels unter dem Feld, sonst null", () => {
     expect(blickDesSitzes([sessel], { x: 10, y: 6 }, K)).toBe("links");
@@ -327,5 +329,39 @@ describe("Bänke im Park von Maple Falls (Befund 25.11.2026 abends)", () => {
     };
     // Füße 208 an der Unterkante → 4 Pixel darüber.
     expect(sitzlage(schachbank, { x: 3, y: 12 }, K).dy).toBe(-4);
+  });
+});
+
+describe("bankplatz: Plätze auf langen Bänken (Befund des Autors, 1.12.2026: „leicht überstehend“)", () => {
+  // mfBank mit Maßstab 0,75 vor dem Handyladen in Riverton (Albescu abends auf 9, 37).
+  const flaeche = { x: 134.25, y: 590.75, breite: 19.5, hoehe: 16.5 };
+  const kleineBank: Sitzmoebel = {
+    name: "mfBank",
+    x: 132,
+    y: 584,
+    breite: 24,
+    hoehe: 24,
+    tiefe: 600,
+    blick: "unten",
+    sichtbar: flaeche,
+  };
+
+  it("eine Bank unter anderthalb Kacheln hat einen Platz in ihrer Mitte", () => {
+    // Vorher: Feinschub 4 → Mitte 156, 8 Pixel über dem rechten Rand (153,75).
+    expect(bankplatz(flaeche, "unten", 156)).toBe(144);
+    expect(sitzlage(kleineBank, { x: 9, y: 37 }, K).dx).toBe(-8);
+  });
+
+  it("die Parkbank (24 px) trägt zwei, jede auf ihrem Platz (Abernathy und Sam)", () => {
+    const parkbank = { x: 52, y: 190, breite: 24, hoehe: 18 };
+    expect(bankplatz(parkbank, "unten", 76)).toBe(70);
+    expect(bankplatz(parkbank, "unten", 60)).toBe(58);
+  });
+
+  it("seitlich ohne die Lehne", () => {
+    const seitlich = { x: 0, y: 0, breite: 40, hoehe: 16 };
+    // Lehne links (Blick rechts): 12 Pixel; der Rest von 28 teilt sich in zwei Plätze.
+    expect(bankplatz(seitlich, "rechts", 0)).toBe(19);
+    expect(bankplatz(seitlich, "rechts", 39)).toBe(33);
   });
 });

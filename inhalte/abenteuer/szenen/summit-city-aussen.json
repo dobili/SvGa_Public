@@ -315,7 +315,7 @@
       "feld": [68, 36]
     },
     {
-      "moebel": "gcFaehrhausHolz",
+      "moebel": "sc01Stadel",
       "feld": [60, 50]
     },
     {
@@ -683,6 +683,10 @@
     {
       "moebel": "sc27Latschenkiefer",
       "feld": [22, 10]
+    },
+    {
+      "moebel": "sc30Muenzfernrohr",
+      "feld": [18, 6]
     },
     {
       "moebel": "scFelsKlein",

@@ -13,10 +13,10 @@
     "####################################",
     "####################################",
     "####################################",
-    "##ggggggggggggggggggggggggggggggggg#",
-    "##ggggggggggggggggggggggggggggggggg#",
-    "##ggggggggggggggggggggggggggggggggg#",
-    "##kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk#",
+    "#gggggggggggggggggggggggggggggggggg#",
+    "#gggggggggggggggggggggggggggggggggg#",
+    "#gggggggggggggggggggggggggggggggggg#",
+    "#kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk#",
     "#..................................#",
     "#..................................#",
     "#..................................#",
@@ -366,6 +366,11 @@
     {
       "moebel": "rv9PfuetzeKlein",
       "feld": [24, 17]
+    },
+    {
+      "moebel": "cc4GleisRand",
+      "feld": [1, 4],
+      "bauteil_ok": true
     }
   ],
   "ausloeser": [

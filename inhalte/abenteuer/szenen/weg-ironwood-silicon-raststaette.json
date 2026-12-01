@@ -2,7 +2,7 @@
   "karte": "wegIronwoodSilicon.raststaette",
   "datei": "karten/weg-ironwood-silicon-raststaette.json",
   "art": "aussen",
-  "beschreibung": "Die Raststätte an der Küste auf dem Weg nach Silicon Bay an einem Wintertag (Runde 8, nach dem Gutachten), 160 × 28, Schnee auf Wiese, Hecke und Bäumen. Oben die Schnellstraße mit zwei Spuren und Rechtsverkehr, Leitplanke und Hecke mit Lücken als Lärmschutz, dahinter Gehölz in loser Folge. Der Küstenpfad beginnt im Westen an der runden Düne mit Strandgras, wo drei moderne Laternen am Ortsschild stehen, führt an einer Rastbank auf Pflaster vorbei, über den Priel mit der Holzbrücke und am Gartenhaus der Vogelzähler vorbei; am Wasser liegt ein zwei Kacheln breiter Sandstrand. Ganz im Westen läuft das Watt am Strand aus, die Küste biegt nach Süden ab. Im Osten führt eine Abfahrt von der Schnellstraße auf den Rastplatz: große Tankstelle mit Fahrspur unter dem Dach und Waschstraße, Rasthaus mit Schild, Imbisswagen und Container auf Pflaster, Parkplatz mit Buchten für den Lastwagen und zwei Autos, die Haltestelle auf Pflaster offen zur Busbucht, und ein Picknickplatz mit vier Tischen, zwei Mülleimern und einer Laterne.",
+  "beschreibung": "Die Raststätte an der Küste auf dem Weg nach Silicon Bay an einem Wintertag (Runde 8, nach dem Gutachten), 160 × 28, Schnee auf Wiese, Hecke und Bäumen. Oben die Schnellstraße mit zwei Spuren und Rechtsverkehr, Leitplanke und Hecke mit Lücken als Lärmschutz, dahinter Gehölz in loser Folge. Der Küstenpfad beginnt im Westen an der runden Düne mit Strandgras, wo drei moderne Laternen am Ortsschild stehen, führt an einer Rastbank auf Pflaster vorbei, über den Priel mit der Holzbrücke und am Gartenhaus der Vogelzähler vorbei; am Wasser liegt ein zwei Kacheln breiter Sandstrand. Ganz im Westen läuft das Watt am Strand aus, die Küste biegt nach Süden ab. Im Osten führt eine Abfahrt von der Schnellstraße auf den Rastplatz: Tankstelle mit blauem Vordach über zwei alten Zapfsäulen und einer Waschhalle („WASH“), Rasthaus mit Schild, Imbisswagen und Container auf Pflaster, Parkplatz mit Buchten für den Lastwagen und zwei Autos, die Haltestelle auf Pflaster offen zur Busbucht, und ein Picknickplatz mit vier Tischen, zwei Mülleimern und einer Laterne.",
   "boden": "gras",
   "wandart": "gras",
   "boeden": {
@@ -37,10 +37,10 @@
     "#....................................................................................................ssss...............zzzzzzz................................#",
     "#....................................................................................................ssss...............zzzzzzz.pppp...........................#",
     "#....................................................................................................ssss...............zzzzzzz.pppp...........................#",
-    "#........ddddd.......................................................................................ssss....................zz.pppp...........ppppppp.........#",
-    "#...ddddddddddddddd..................................................................................ssss....................zzpppppp..........ppppppp.........#",
-    "#.ddddddddddddddddddd.......qqqqqq...................................................................ssss....................zzpppppp..........ppppppp.........#",
-    "#.ddddddddddddddddddd.......qqqqqq...................................................................ssss...............zzzzzzzpppppp..........ppppppp.........#",
+    "#........ddddd.......................................................................................ssss........zzzzzzzzzzzzzz.pppp...........ppppppp.........#",
+    "#...ddddddddddddddd..................................................................................ssss........zzzzzzzzzzzzzzpppppp..........ppppppp.........#",
+    "#.ddddddddddddddddddd.......qqqqqq...................................................................ssss........zzzzzzzzzzzzzzpppppp..........ppppppp.........#",
+    "#.ddddddddddddddddddd.......qqqqqq...................................................................ssss........zzzzzzzzzzzzzzpppppp..........ppppppp.........#",
     "#.ddddddddddddddddddd.......qqqqqq............dddd...................................................sssszzzzzzzzzzzzzzzzzzzzzzpppppp..........ppppppp.........#",
     "#.ddddddddddddddddddd...aaaaaaaaaaaaaa.......dddddd.................aaaaaaaaaaaaaaaaaa...............sssszzzzzzzzzzzzzzzzzzzzzppppppppppppppppppppppppp........#",
     "#...ddddddddddddddd..aaaaaaaaaaaaaaaaaaa....dd~~~~dd..............aaaaaaaaaaaaaaaaaaaaa..............sssszzzzzzzzzzzzzzzzzzzzzppppppppppppppppppppppppp........#",
@@ -79,13 +79,8 @@
       "versatz": [0, -1]
     },
     {
-      "moebel": "wsgBordQ16",
+      "moebel": "wsgBordQ8",
       "feld": [105, 14],
-      "versatz": [0, -1]
-    },
-    {
-      "moebel": "wsgBordQ5",
-      "feld": [121, 14],
       "versatz": [0, -1]
     },
     {
@@ -485,8 +480,8 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "ws5TankstelleGross",
-      "feld": [108, 6],
+      "moebel": "ws01TankstelleWaschanlage",
+      "feld": [114, 7],
       "id": "tankstelle"
     },
     {
@@ -1266,31 +1261,6 @@
     {
       "moebel": "wsgLaterneModern",
       "feld": [11, 13]
-    },
-    {
-      "moebel": "sb27DachSolar",
-      "auf": "tankstelle",
-      "versatz": [-98, -65]
-    },
-    {
-      "moebel": "mf27DachKlimageraet",
-      "auf": "tankstelle",
-      "versatz": [-100, -49]
-    },
-    {
-      "moebel": "mf27DachLueftungsrohr",
-      "auf": "tankstelle",
-      "versatz": [-62, -49]
-    },
-    {
-      "moebel": "sb27DachLueftung",
-      "auf": "tankstelle",
-      "versatz": [88, -63]
-    },
-    {
-      "moebel": "mf27DachLuke",
-      "auf": "tankstelle",
-      "versatz": [68, -45]
     },
     {
       "moebel": "sb27DachLueftung",

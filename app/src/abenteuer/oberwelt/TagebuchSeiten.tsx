@@ -48,7 +48,11 @@ export function AufgabenSeite({
     <>
       <h3>{tSpiel("tagebuch.laufend")}</h3>
       {!laufend.some((q) => questdaten(q.kennung)?.haupt === true) && (
-        <Leerlauf variablen={stand.dialogvariablen} leer={laufend.length === 0} />
+        <Leerlauf
+          variablen={stand.dialogvariablen}
+          quests={stand.quests}
+          leer={laufend.length === 0}
+        />
       )}
       <ul>
         {laufend.map((q) => {
@@ -229,12 +233,14 @@ export function NotizenSeite({ stand, daten }: Seitendaten) {
  */
 function Leerlauf({
   variablen,
+  quests,
   leer,
 }: {
   readonly variablen: Abenteuerstand["dialogvariablen"];
+  readonly quests: Abenteuerstand["quests"];
   readonly leer: boolean;
 }) {
-  const hinweis = wasJetzt(variablen);
+  const hinweis = wasJetzt(variablen, quests);
   if (!hinweis) return leer ? <p>{tSpiel("tagebuch.nichtsOffen")}</p> : null;
   return (
     <p data-testid="abenteuer-was-jetzt">

@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 172,
+ "nextobjectid": 173,
  "layers": [
   {
    "id": 1,
@@ -16457,7 +16457,7 @@
     },
     {
      "id": 83,
-     "name": "gcFaehrhausHolz",
+     "name": "sc01Stadel",
      "type": "moebel",
      "x": 960,
      "y": 800,
@@ -18491,6 +18491,29 @@
     },
     {
      "id": 171,
+     "name": "sc30Muenzfernrohr",
+     "type": "moebel",
+     "x": 288,
+     "y": 96,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 120
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 172,
      "name": "scFelsKlein",
      "type": "moebel",
      "x": 384,

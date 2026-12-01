@@ -7,8 +7,9 @@ oder unter ihrem Stuhl (Spieltest Variante B, 16.11.2026, F2: Sam im Clubraum, C
 Terrasse). Jetzt rückt die Figur mit den Füßen an die sichtbare Unterkante ihres Sitzmöbels,
 waagerecht auf seine sichtbare Mitte, und liegt in der Tiefe knapp darüber, auch von hinten
 gesehen (Schüler der Akademie in Silicon Bay vor Stühlen mit hoher Lehne).
-Lange Bänke und Sofas (breiter als eine Kachel oder höher als zwei) tragen mehrere Leute: Dort
-zählt nur der Feinschub des Möbels gegen das Raster.
+Lange Bänke und Sofas (breiter als eine Kachel oder höher als zwei) tragen mehrere Leute: Ihre
+sichtbare Sitzfläche teilt sich in Plätze von etwa einer Kachel (``bankplatz``, seit 1.12.2026;
+vorher zählte nur der Feinschub, und auf verkleinerten Bänken saß man 8 Pixel daneben).
 Ohne Sitzmöbel sitzt man am Boden (Lily auf dem Bordstein, wie BODENSITZ in sitzplatz.ts):
 ``sitzlage_auf`` gibt None, die Vorschau rückt dann nicht und hebt nicht an (``am_boden``).
 
@@ -53,6 +54,7 @@ def sichtbarer_umriss(bild) -> tuple[int, int, int, int] | None:
 
 # Sitzfläche ohne Lehne und Armlehnen (wie sitzplatz.ts, Befund 25.11.2026 abends, Park Maple Falls).
 LEHNENANTEIL = 0.3
+PLATZBREITE = 14  # Breite eines Platzes auf einer langen Bank in Pixeln: Sitzende (12) und Luft
 ARMLEHNE_OBEN, ARMLEHNE_UNTEN, FUSS_UEBER_KANTE = 1.5 * K, 0.375 * K, 0.25 * K
 # Schmaler Sitz (Stuhl, Hocker), Blick zum Betrachter: so viel der sichtbaren Höhe bleibt unter den
 # Füßen frei (sitzplatz.ts EINZELSITZ_FREI; Sichtprüfung 30.11.2026, Albescu und Big Joe).
@@ -136,7 +138,8 @@ def sitzlage(sitz: dict, feld: tuple[int, int], richtung: str | None = None) -> 
     # Bänke von der Seite: ohne die Lehne hinter dem Rücken; Stühle und Sessel bleiben mittig.
     lehne = sb * LEHNENANTEIL if blick in ("links", "rechts") and not sitz.get("einzeln") else 0
     links = sx + (lehne if blick == "rechts" else 0)
-    waagerecht = links + (sb - lehne) / 2 - mitte if einzeln else _rasterrest(sitz["x"])
+    wunsch = mitte + _rasterrest(sitz["x"])
+    waagerecht = links + (sb - lehne) / 2 - mitte if einzeln else bankplatz((sx, sb), blick, wunsch) - mitte
     if sitz["hoehe"] <= 2 * K and sitz["breite"] <= K and (richtung or blick) == "unten":
         senkrecht = sy + sh - _runde(sh * EINZELSITZ_FREI) - fuss
     elif sitz["hoehe"] <= 2 * K:
@@ -148,6 +151,22 @@ def sitzlage(sitz: dict, feld: tuple[int, int], richtung: str | None = None) -> 
     # Flacher Hocker (Tiefe der Bodenebene): die Kachel der Sitzenden zählt (wie sitzplatz.ts).
     grund = feld[1] * K + K / 2 if sitz["tiefe"] <= BODENTIEFE else sitz["tiefe"]
     return _begrenzt(waagerecht), _begrenzt(senkrecht), grund + SITZ_TIEFENABSTAND
+
+
+def bankplatz(flaeche: tuple[float, float], blick: str | None, wunsch: float) -> float:
+    """Mitte des Platzes auf einer langen Bank, auf den ``wunsch`` zeigt (wie bankplatz in sitzplatz.ts).
+
+    ``flaeche`` ist (links, Breite) des sichtbaren Teils; seitlich gesehen ohne die Lehne, dann
+    gleich breite Plätze von etwa PLATZBREITE Pixeln, mindestens einer.
+    Beispiel: Parkbank sichtbar (52, 24), Wunsch 76 → 70; mfBank (134,25, 19,5), Wunsch 156 → 144.
+    """
+    sx, sb = flaeche
+    lehne = sb * LEHNENANTEIL if blick in ("links", "rechts") else 0
+    links, breite = sx + (lehne if blick == "rechts" else 0), sb - lehne
+    plaetze = max(1, _runde(breite / PLATZBREITE))
+    platz = breite / plaetze
+    index = max(0, min(plaetze - 1, math.floor((wunsch - links) / platz)))
+    return links + platz * (index + 0.5)
 
 
 def _begrenzt(wert: float) -> int:

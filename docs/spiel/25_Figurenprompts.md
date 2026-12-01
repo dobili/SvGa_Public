@@ -299,7 +299,9 @@ Attached is the finished neutral portrait of this character (from step 1). Draw 
 - **Rolle:** Victors Vater, Entwickler bei Perfect Move, baute ZERO.
 - **Akt:** 1–4
 - **Größe:** erwachsen
-- **Aussehen:** Bibel (telefoniert ständig); Aussehen frei
+- **Aussehen:** Bibel (telefoniert ständig); kurzes silbergraues Haar wie die Spielfigur, Brille mit
+  dünnem blaugrauem Rand, hellblaues Hemd ohne Krawatte. Seit 01.12.2026 (Sichtprüfung) auch im
+  Porträt grau statt blond; das Handy bleibt in allen sechs Feldern am Ohr.
 
 PixelLab:
 
@@ -310,13 +312,13 @@ man about 50, busy and polite, light skin, short greying blond hair, rimless gla
 Gemini, Schritt 1, neutral (zwei Vorlagen anhängen: Stilvorlage_Portraet.png und das Standbild south):
 
 ```
-Two images are attached. Image 1 is the STYLE reference: finished portraits of another character from our game; use it only for drawing style, pixel size and level of detail, NOT for face, hair or clothes. Image 2 is the tiny 32-pixel game sprite of THIS character; use it only for skin tone, hair colour, hairstyle and clothes, and do NOT copy its coarse blocky pixels. Draw ONE square portrait of this character, head and shoulders from the front, looking at the viewer, neutral expression. Pixel art at about 64x64 pixels, exactly as fine as image 1: clear eyes with a highlight, eyebrows, nose, expressive mouth, and the HAIR drawn in fine strands with 3-4 shades and highlights, never in big blocks. Hard pixel edges, no blur, dark outline, flat bright green background #00FF00, no text, no letters anywhere (also not on clothes). The character: Mann um die 50, höflich und gehetzt, helle Haut, kurzes ergrautes blondes Haar, randlose Brille, Handy am Ohr, schmaler dunkelblauer Anzug.
+Two images are attached. Image 1 is the STYLE reference: finished portraits of another character from our game; use it only for drawing style, pixel size and level of detail, NOT for face, hair or clothes. Image 2 is the tiny 32-pixel game sprite of THIS character; use it only for skin tone, hair colour, hairstyle and clothes, and do NOT copy its coarse blocky pixels. Draw ONE square portrait of this character, head and shoulders from the front, looking at the viewer, neutral expression. Pixel art at about 64x64 pixels, exactly as fine as image 1: clear eyes with a highlight, eyebrows, nose, expressive mouth, and the HAIR drawn in fine strands with 3-4 shades and highlights, never in big blocks. Hard pixel edges, no blur, dark outline, flat bright green background #00FF00, no text, no letters anywhere (also not on clothes). The character: Mann um die 50, höflich und gehetzt, helle Haut, kurzes silbergraues Haar (grau, NICHT blond), Brille mit dünnem blaugrauem Rand, Handy am Ohr, schmaler dunkelblauer Anzug, hellblaues Hemd ohne Krawatte.
 ```
 
 Gemini, Schritt 2, Porträtblatt 3×2 (im selben Chat, Vorlage: das neutrale Porträt aus Schritt 1):
 
 ```
-Attached is the finished neutral portrait of this character. Draw a sheet with 3 columns x 2 rows, six equal square fields, of exactly this character: same face, same hair, same clothes, same pixel size and the same fine detail as the attached portrait (about 64x64 pixels per field, hair in fine strands, never blocky). Head and shoulders from the front, looking at the viewer. Expressions in this order: neutral, smiling, thoughtful, surprised, bitter, laughing. Flat bright green background #00FF00 in every field, thin white lines between the fields, no text.
+Attached is the finished neutral portrait of this character. Draw a sheet with 3 columns x 2 rows, six equal square fields, of exactly this character: same face, same hair, same clothes, same pixel size and the same fine detail as the attached portrait (about 64x64 pixels per field, hair in fine strands, never blocky). Head and shoulders from the front, looking at the viewer. Expressions in this order: neutral, smiling, thoughtful, surprised, bitter, laughing. Flat bright green background #00FF00 in every field, thin white lines between the fields, no text. In every field he holds the smartphone to his ear with his hand, exactly as in the attached portrait.
 ```
 
 ### `coachDelgado` – Coach Delgado (Marisol Delgado)
@@ -449,7 +451,8 @@ Attached is the finished neutral portrait of this character. Draw ONE square por
 - **Rolle:** Nachbarin gegenüber, sechzig Jahre lang Freundin von Mrs. Whitlock.
 - **Akt:** 1, 4
 - **Größe:** erwachsen
-- **Aussehen:** Ortsblatt (Veranda, Kartenspiel); Aussehen frei
+- **Aussehen:** Ortsblatt (Veranda, Kartenspiel); trägt wie die Spielfigur eine Brille mit dünnem
+  dunklem Rand (seit 01.12.2026 auch im Porträt, Sichtprüfung). Porträtblatt 3 × 2 wie die übrigen.
 
 PixelLab:
 
@@ -460,13 +463,13 @@ old woman about 79, gentle and lonely, dark brown skin, short silver curls, pear
 Gemini, Schritt 1, neutral (zwei Vorlagen anhängen: Stilvorlage_Portraet.png und das Standbild south):
 
 ```
-Two images are attached. Image 1 is the STYLE reference: finished portraits of another character from our game; use it only for drawing style, pixel size and level of detail, NOT for face, hair or clothes. Image 2 is the tiny 32-pixel game sprite of THIS character; use it only for skin tone, hair colour, hairstyle and clothes, and do NOT copy its coarse blocky pixels. Draw ONE square portrait of this character, head and shoulders from the front, looking at the viewer, neutral expression. Pixel art at about 64x64 pixels, exactly as fine as image 1: clear eyes with a highlight, eyebrows, nose, expressive mouth, and the HAIR drawn in fine strands with 3-4 shades and highlights, never in big blocks. Hard pixel edges, no blur, dark outline, flat bright green background #00FF00, no text, no letters anywhere (also not on clothes). The character: alte Frau um die 79, sanft, dunkelbraune Haut, kurze silberne Locken, Perlenohrringe, lavendelfarbene Strickjacke über geblümtem Kleid, Kartenspiel in der Hand.
+Two images are attached. Image 1 is the STYLE reference: finished portraits of another character from our game; use it only for drawing style, pixel size and level of detail, NOT for face, hair or clothes. Image 2 is the tiny 32-pixel game sprite of THIS character; use it only for skin tone, hair colour, hairstyle and clothes, and do NOT copy its coarse blocky pixels. Draw ONE square portrait of this character, head and shoulders from the front, looking at the viewer, neutral expression. Pixel art at about 64x64 pixels, exactly as fine as image 1: clear eyes with a highlight, eyebrows, nose, expressive mouth, and the HAIR drawn in fine strands with 3-4 shades and highlights, never in big blocks. Hard pixel edges, no blur, dark outline, flat bright green background #00FF00, no text, no letters anywhere (also not on clothes). The character: alte Frau um die 79, sanft, dunkelbraune Haut, kurze silberne Locken, BRILLE mit dünnem dunklem Rand (wie die Spielfigur), Perlenohrringe, lavendelfarbene Strickjacke über geblümtem Kleid, Kartenspiel in der Hand.
 ```
 
-Gemini, Schritt 2, lächelt (im selben Chat, Vorlage: das neutrale Porträt aus Schritt 1):
+Gemini, Schritt 2, Porträtblatt 3×2 (im selben Chat, Vorlage: das neutrale Porträt aus Schritt 1):
 
 ```
-Attached is the finished neutral portrait of this character. Draw ONE square portrait of exactly this character with a warm smile: same face, same hair, same clothes, same pixel size and the same fine detail (about 64x64 pixels, hair in fine strands, never blocky). Head and shoulders from the front, flat bright green background #00FF00, no text.
+Attached is the finished neutral portrait of this character. Draw a sheet with 3 columns x 2 rows, six equal square fields, of exactly this character: same face, same hair, same clothes, same pixel size and the same fine detail as the attached portrait (about 64x64 pixels per field, hair in fine strands, never blocky). Head and shoulders from the front, looking at the viewer. Expressions in this order: neutral, smiling, thoughtful, surprised, bitter, laughing. Flat bright green background #00FF00 in every field, thin white lines between the fields, no text.
 ```
 
 ### `hector` – Hector Sandoval
@@ -605,7 +608,10 @@ Attached is the finished neutral portrait of this character. Draw a sheet with 3
 - **Rolle:** Jüngstes Clubmitglied in Cedar Creek, Mattbilder-Expertin.
 - **Akt:** 1, 4
 - **Größe:** Kind oder jugendlich („short, child height“)
-- **Aussehen:** Bibel (Teleskop, Mattbilder); Aussehen frei
+- **Aussehen:** Bibel (Teleskop, Mattbilder); silberweißes, glattes, kinnlanges Haar (Bob) mit
+  geradem Pony und blaugrüner Sternspange, Brille, wie die Spielfigur. Seit 01.12.2026 (Sichtprüfung)
+  auch im Porträt; das frühere Blatt hatte langes platinblondes Haar. Im Schritt 1 hängt als drittes
+  Bild das alte Blatt an (nur für Gesicht und Feinheit, nicht für das Haar).
 
 PixelLab:
 
@@ -616,7 +622,7 @@ PixelLab:
 Gemini, Schritt 1, neutral (zwei Vorlagen anhängen: Stilvorlage_Portraet.png und das Standbild south):
 
 ```
-Two images are attached. Image 1 is the STYLE reference: finished portraits of another character from our game; use it only for drawing style, pixel size and level of detail, NOT for face, hair or clothes. Image 2 is the tiny 32-pixel game sprite of THIS character; use it only for skin tone, hair colour, hairstyle and clothes, and do NOT copy its coarse blocky pixels. Draw ONE square portrait of this character, head and shoulders from the front, looking at the viewer, neutral expression. Pixel art at about 64x64 pixels, exactly as fine as image 1: clear eyes with a highlight, eyebrows, nose, expressive mouth, and the HAIR drawn in fine strands with 3-4 shades and highlights, never in big blocks. Hard pixel edges, no blur, dark outline, flat bright green background #00FF00, no text, no letters anywhere (also not on clothes). The character: Mädchen von 11 Jahren, verträumt, sehr helles blondes Haar mit Sternspange, runde Brille, dunkelblauer Pullover mit weißen Sternen.
+Two images are attached. Image 1 is the STYLE reference: finished portraits of another character from our game; use it only for drawing style, pixel size and level of detail, NOT for face, hair or clothes. Image 2 is the tiny 32-pixel game sprite of THIS character; use it only for skin tone, hair colour, hairstyle and clothes, and do NOT copy its coarse blocky pixels. Draw ONE square portrait of this character, head and shoulders from the front, looking at the viewer, neutral expression. Pixel art at about 64x64 pixels, exactly as fine as image 1: clear eyes with a highlight, eyebrows, nose, expressive mouth, and the HAIR drawn in fine strands with 3-4 shades and highlights, never in big blocks. Hard pixel edges, no blur, dark outline, flat bright green background #00FF00, no text, no letters anywhere (also not on clothes). The character: Mädchen von 11 Jahren, verträumt, sehr helle Haut, silberweißes glattes Haar als kinnlanger Bob mit geradem Pony (kein langes Haar), kleine blaugrüne Sternspange seitlich im Haar, Brille mit dunklem Rand, dunkelblauer Pullover mit kleinen weißen Sternen.
 ```
 
 Gemini, Schritt 2, Porträtblatt 3×2 (im selben Chat, Vorlage: das neutrale Porträt aus Schritt 1):

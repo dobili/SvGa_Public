@@ -634,7 +634,7 @@
       "feld": [13, 33]
     },
     {
-      "moebel": "rvAutoGruen",
+      "moebel": "ds30PickupAlt",
       "feld": [17, 32],
       "id": "mechanikerAuto",
       "bauteil_ok": true
@@ -925,7 +925,7 @@
       "eigenschaften": {
         "von": "21,33",
         "bis": "21,33",
-        "tun": "schraubt an einem alten Auto",
+        "tun": "schraubt an einem alten Pick-up",
         "wann": "tag",
         "blick": "links"
       }

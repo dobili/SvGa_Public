@@ -48,7 +48,7 @@ export function ansprechziele(
     return !q.erledigt && d?.haupt ? [{ q, schritt: d.schritte[q.schritt] }] : [];
   });
   if (haupt.length === 0) {
-    const luecke = lueckenziel(stand.dialogvariablen);
+    const luecke = lueckenziel(stand.dialogvariablen, stand.quests);
     if (!luecke || !hier(luecke.angabe, karte, ort)) return [];
     const figur = luecke.angabe.objekt ?? "";
     return [{ figur, schluessel: ansprechschluessel(luecke.luecke, null, figur) }];

@@ -3,7 +3,7 @@
   "art": "aussen",
   "musikquellen": ["strassenmusiker"],
   "viertel": true,
-  "beschreibung": "Die Altstadt von Silicon Bay im Winter, ein Viertel westlich des Campus; es ist kalt und klar, Schnee liegt keiner (Glas und Kälte statt Schnee, RO21). Die Straße läuft von Ost nach West, mit Mittellinie und zwei Zebrastreifen an den Gassen; am nördlichen Gehweg Laternen in festen Abständen. Nördlich die Ladenzeile: Bäckerei, Polizeiwache, ein schmales Mietshaus, ein Wohnhaus, die Apotheke, das Postamt, ein Feinkostladen, der Musikladen, ein Wohnhaus und die Metzgerei; dahinter Gärten mit Bäumen und zwei Gartenschuppen bis zur Hecke an der Nordgrenze. Die Ladenschilder sind englisch wie überall in Silicon Bay. Südlich hinter einer Hecke mit zwei Gassen die Häuser mit der Front zum Marktplatz: Angelladen, Wohnhaus, ein kleiner Garten, Eisenwarenladen, ein Spielwarenladen, ein Garten mit Baum, der Kaffeekiosk in Form eines Bechers, ein Wohnhaus, die Eisdiele und ein Wohnhaus. Der Marktplatz hat einen Rand aus Steinplatten: zwei Stände voller Obst und Gemüse mit Händlerin und Händler, Bäume mit Baumscheiben, der Brunnen mit zwei Bänken, die zu ihm schauen, eine Kreidezeichnung, ein Straßenmusiker mit Gitarrenkoffer und im Osten ein geschmückter Weihnachtsbaum. Ganz im Süden der Park hinter einer Hecke mit drei Durchgängen, mit einem Weg aus Steinplatten, Bänken, Bäumen. Erster Eindruck (27.11.2026): Auf den Flachdächern der Altstadt stehen Klimageräte, Lüftungsanlagen, Dachluken, Rohre und Pflanzkästen. Der Weihnachtsbaum auf dem Platz ist groß, mit Lichterkette und Stern im Holzkübel. In den Gärten hinter den Häusern hängen an drei Stellen Wäscheleinen.",
+  "beschreibung": "Die Altstadt von Silicon Bay im Winter, ein Viertel westlich des Campus; es ist kalt und klar, Schnee liegt keiner (Glas und Kälte statt Schnee, RO21). Die Straße läuft von Ost nach West, mit Mittellinie und zwei Zebrastreifen an den Gassen; am nördlichen Gehweg Laternen in festen Abständen. Nördlich die Ladenzeile: Bäckerei, Polizeiwache, ein schmales Mietshaus, ein Wohnhaus, die Apotheke, das Postamt, ein Feinkostladen, der Musikladen, ein Wohnhaus und die Metzgerei; dahinter Gärten mit Bäumen und zwei Gartenschuppen bis zur Hecke an der Nordgrenze. Die Ladenschilder sind englisch wie überall in Silicon Bay. Südlich hinter einer Hecke mit zwei Gassen die Häuser mit der Front zum Marktplatz: Angelladen, Wohnhaus, ein kleiner Garten, Eisenwarenladen, ein Spielwarenladen, ein Garten mit Baum, ein hölzerner Kaffeekiosk mit gestreiftem Markisendach, ein Wohnhaus, die Eisdiele und ein Wohnhaus. Der Marktplatz hat einen Rand aus Steinplatten: zwei Stände voller Obst und Gemüse mit Händlerin und Händler, Bäume mit Baumscheiben, der Brunnen mit zwei Bänken, die zu ihm schauen, eine Kreidezeichnung, ein Straßenmusiker mit Gitarrenkoffer und im Osten ein geschmückter Weihnachtsbaum. Ganz im Süden der Park hinter einer Hecke mit drei Durchgängen, mit einem Weg aus Steinplatten, Bänken, Bäumen. Erster Eindruck (27.11.2026): Auf den Flachdächern der Altstadt stehen Klimageräte, Lüftungsanlagen, Dachluken, Rohre und Pflanzkästen. Der Weihnachtsbaum auf dem Platz ist groß, mit Lichterkette und Stern im Holzkübel. In den Gärten hinter den Häusern hängen an drei Stellen Wäscheleinen. Sichtprüfung (1.12.2026): Musikladen (Plattenladen „VINYL RECORDS“, Ziegelhaus), Eisdiele („GELATO“, ockerfarben mit Ziegeldach) und Kaffeekiosk sehen anders aus als in der Innenstadt.",
   "boden": "pflaster",
   "wandart": "stein",
   "boeden": {
@@ -239,7 +239,7 @@
       "id": "ladenB"
     },
     {
-      "moebel": "sa8Musikladen",
+      "moebel": "sa01Vinyl",
       "feld": [50, 8],
       "id": "musikladen"
     },
@@ -322,8 +322,9 @@
       "id": "ladenD"
     },
     {
-      "moebel": "rv5Kaffeekiosk",
-      "feld": [44, 32]
+      "moebel": "sa01Kaffeekiosk",
+      "feld": [44, 35],
+      "versatz": [8, 0]
     },
     {
       "moebel": "sa8WohnhausC",
@@ -331,7 +332,7 @@
       "id": "wohnhausC"
     },
     {
-      "moebel": "sa8Eisdiele",
+      "moebel": "sa01Gelato",
       "feld": [57, 32],
       "id": "eisdiele"
     },
@@ -1187,16 +1188,6 @@
       "moebel": "mf27DachKlimageraet",
       "auf": "wohnhausC",
       "versatz": [10, -54]
-    },
-    {
-      "moebel": "mf27DachKlimageraet",
-      "auf": "eisdiele",
-      "versatz": [20, -52]
-    },
-    {
-      "moebel": "mf27DachLueftungsrohr",
-      "auf": "eisdiele",
-      "versatz": [-28, -50]
     },
     {
       "moebel": "ld5WaescheBunt",

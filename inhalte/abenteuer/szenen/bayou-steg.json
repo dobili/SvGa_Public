@@ -511,6 +511,16 @@
         "bis": "18,30",
         "verhalten": "schwimmen"
       }
+    },
+    {
+      "name": "enten",
+      "typ": "tier",
+      "feld": [8, 4],
+      "eigenschaften": {
+        "von": "6,4",
+        "bis": "16,4",
+        "verhalten": "schwimmen"
+      }
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],

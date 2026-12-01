@@ -933,7 +933,7 @@
       "massstab": 0.75
     },
     {
-      "moebel": "sa8Angelladen",
+      "moebel": "sa01Tackle",
       "feld": [55, 7]
     },
     {
@@ -988,6 +988,18 @@
       "moebel": "mf27DachKlimageraet",
       "auf": "baeckerei",
       "versatz": [12, -22]
+    },
+    {
+      "moebel": "ld5Seil",
+      "feld": [6, 28]
+    },
+    {
+      "moebel": "iw5KistenB",
+      "feld": [9, 24]
+    },
+    {
+      "moebel": "n4Fass",
+      "feld": [11, 28]
     }
   ],
   "ausloeser": [

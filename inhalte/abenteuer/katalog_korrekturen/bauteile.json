@@ -24827,5 +24827,849 @@
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
+  },
+  "pd01KreolhausGelb": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [0, 7, 128, 88],
+        "hinweis": "Blechdach mit Gaube, Draufsicht"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [56, 30, 76, 62],
+        "hinweis": "Gaube"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [4, 86, 124, 148],
+        "hinweis": "Holzfassade hinter der Galerie mit Geländer"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [20, 98, 52, 132],
+        "hinweis": "Fenstertür mit Läden"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [80, 98, 112, 132],
+        "hinweis": "Fenstertür mit Läden"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [57, 97, 72, 138],
+        "hinweis": "Haustür"
+      },
+      {
+        "typ": "sockel",
+        "rahmen": [4, 146, 124, 154],
+        "hinweis": "Ziegelpfeiler"
+      },
+      {
+        "typ": "treppe",
+        "rahmen": [52, 146, 76, 160],
+        "richtung": "unten",
+        "hinweis": "Holzstufen vor der Tür"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)"
+  },
+  "pd01KreolhausBlau": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [0, 7, 128, 88],
+        "hinweis": "Blechdach mit Gaube, Draufsicht"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [56, 30, 76, 62],
+        "hinweis": "Gaube"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [4, 86, 124, 148],
+        "hinweis": "Holzfassade hinter der Galerie mit Geländer"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [20, 98, 52, 132],
+        "hinweis": "Fenstertür mit Läden"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [80, 98, 112, 132],
+        "hinweis": "Fenstertür mit Läden"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [57, 97, 72, 138],
+        "hinweis": "Haustür"
+      },
+      {
+        "typ": "sockel",
+        "rahmen": [4, 146, 124, 154],
+        "hinweis": "Ziegelpfeiler"
+      },
+      {
+        "typ": "treppe",
+        "rahmen": [52, 146, 76, 160],
+        "richtung": "unten",
+        "hinweis": "Holzstufen vor der Tür"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)"
+  },
+  "pd01KreolhausGruen": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [0, 7, 128, 88],
+        "hinweis": "Blechdach mit Gaube, Draufsicht"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [56, 30, 76, 62],
+        "hinweis": "Gaube"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [4, 86, 124, 148],
+        "hinweis": "Holzfassade hinter der Galerie mit Geländer"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [20, 98, 52, 132],
+        "hinweis": "Fenstertür mit Läden"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [80, 98, 112, 132],
+        "hinweis": "Fenstertür mit Läden"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [57, 97, 72, 138],
+        "hinweis": "Haustür"
+      },
+      {
+        "typ": "sockel",
+        "rahmen": [4, 146, 124, 154],
+        "hinweis": "Ziegelpfeiler"
+      },
+      {
+        "typ": "treppe",
+        "rahmen": [52, 146, 76, 160],
+        "richtung": "unten",
+        "hinweis": "Holzstufen vor der Tür"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)"
+  },
+  "pd01KreolhausRosa": {
+    "bauteile": [
+      {
+        "typ": "schornstein",
+        "rahmen": [102, 0, 116, 30]
+      },
+      {
+        "typ": "dach",
+        "rahmen": [6, 8, 124, 62],
+        "hinweis": "Walmdach, Draufsicht"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [8, 60, 120, 158],
+        "hinweis": "Fassade, beide Geschosse"
+      },
+      {
+        "typ": "hoch",
+        "rahmen": [4, 60, 124, 108],
+        "hinweis": "Balkongalerie aus Gusseisen"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [18, 118, 40, 156],
+        "hinweis": "Fenster mit Läden"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [88, 118, 110, 156],
+        "hinweis": "Fenster mit Läden"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [54, 111, 74, 158],
+        "hinweis": "Haustür mit Oberlicht"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)"
+  },
+  "pd01KreolladenBlau": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [2, 9, 78, 50],
+        "hinweis": "Flachdach mit Brüstung, Draufsicht"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [0, 48, 80, 128],
+        "hinweis": "Holzfassade"
+      },
+      {
+        "typ": "schild",
+        "rahmen": [20, 56, 60, 70],
+        "hinweis": "Ladenschild"
+      },
+      {
+        "typ": "markise",
+        "rahmen": [0, 78, 80, 94],
+        "hinweis": "Vordach auf Holzpfosten"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [12, 92, 31, 126],
+        "hinweis": "Ladentür"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [40, 96, 74, 124],
+        "hinweis": "Schaufenster"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)"
+  },
+  "pd01KreolladenGelb": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [2, 9, 78, 50],
+        "hinweis": "Flachdach mit Brüstung, Draufsicht"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [0, 48, 80, 128],
+        "hinweis": "Holzfassade"
+      },
+      {
+        "typ": "schild",
+        "rahmen": [20, 56, 60, 70],
+        "hinweis": "Ladenschild"
+      },
+      {
+        "typ": "markise",
+        "rahmen": [0, 78, 80, 94],
+        "hinweis": "Vordach auf Holzpfosten"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [12, 92, 31, 126],
+        "hinweis": "Ladentür"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [40, 96, 74, 124],
+        "hinweis": "Schaufenster"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)"
+  },
+  "pd01KreolladenMinze": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [4, 7, 110, 60],
+        "hinweis": "Wellblechdach, Draufsicht"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [2, 48, 110, 136],
+        "hinweis": "Holzfassade"
+      },
+      {
+        "typ": "schild",
+        "rahmen": [26, 46, 86, 72],
+        "hinweis": "Ladenschild"
+      },
+      {
+        "typ": "markise",
+        "rahmen": [0, 80, 112, 98],
+        "hinweis": "Verandadach auf Pfosten"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [10, 98, 40, 124]
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [76, 98, 106, 124]
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [46, 96, 67, 129],
+        "hinweis": "Doppeltür"
+      },
+      {
+        "typ": "treppe",
+        "rahmen": [40, 134, 74, 144],
+        "richtung": "unten",
+        "hinweis": "Stufen zur Veranda"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)"
+  },
+  "wds01MotelStarlight": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [2, 17, 222, 68],
+        "hinweis": "Flachdach mit Kies, Klimageräten und türkisem Rand, Draufsicht"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [4, 66, 220, 104],
+        "hinweis": "weiße Ziegelfront unter dem Laubengang"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [28, 72, 44, 104],
+        "hinweis": "Zimmertür"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [56, 72, 72, 92]
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [76, 72, 92, 104],
+        "hinweis": "Zimmertür"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [104, 72, 120, 92]
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [124, 72, 140, 104],
+        "hinweis": "Zimmertür"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [152, 72, 168, 92]
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [172, 72, 188, 104],
+        "hinweis": "Zimmertür"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [196, 72, 212, 92]
+      },
+      {
+        "typ": "schwelle",
+        "rahmen": [0, 104, 224, 112],
+        "hinweis": "Betonweg vor den Türen"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)"
+  },
+  "cr01MotelLodge": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [2, 5, 222, 76],
+        "hinweis": "grünes Blechdach, Draufsicht"
+      },
+      {
+        "typ": "schild",
+        "rahmen": [40, 56, 80, 70],
+        "hinweis": "LODGE"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [2, 74, 222, 106],
+        "hinweis": "Bohlenwand unter dem Verandadach"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [29, 78, 43, 104],
+        "hinweis": "rote Zimmertür"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [81, 78, 95, 104],
+        "hinweis": "rote Zimmertür"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [135, 78, 149, 104],
+        "hinweis": "rote Zimmertür"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [187, 78, 201, 104],
+        "hinweis": "rote Zimmertür"
+      },
+      {
+        "typ": "schwelle",
+        "rahmen": [0, 104, 224, 112],
+        "hinweis": "Bohlen der Veranda am Boden"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)"
+  },
+  "ws01TankstelleWaschanlage": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [2, 13, 102, 60],
+        "hinweis": "Vordach über der Zapfinsel, verdeckt"
+      },
+      {
+        "typ": "massiv",
+        "rahmen": [2, 56, 102, 110],
+        "tiefe": 54,
+        "hinweis": "Zapfinsel mit Pfosten und Zapfsäulen unter dem Vordach, sperrt ganz (kein Durchgang unter dem Vordach)"
+      },
+      {
+        "typ": "dach",
+        "rahmen": [104, 13, 190, 66],
+        "hinweis": "Flachdach der Waschhalle"
+      },
+      {
+        "typ": "schild",
+        "rahmen": [138, 48, 166, 58],
+        "hinweis": "WASH"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [104, 58, 190, 112],
+        "hinweis": "Waschhalle mit offener Einfahrt und Bürsten"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)"
+  },
+  "sa01Vinyl": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [0, 6, 112, 82],
+        "hinweis": "Flachdach mit Brüstung, Draufsicht"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [0, 80, 112, 208],
+        "hinweis": "Ziegelfassade"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [14, 96, 98, 130],
+        "hinweis": "Bogenfenster im Obergeschoss"
+      },
+      {
+        "typ": "schild",
+        "rahmen": [12, 136, 100, 156],
+        "hinweis": "VINYL RECORDS"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [10, 160, 68, 202],
+        "hinweis": "Schaufenster mit Platten und Gitarre"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [76, 162, 98, 208],
+        "hinweis": "Ladentür"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)"
+  },
+  "sa01Gelato": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [14, 0, 98, 52],
+        "hinweis": "Ziegeldach, Draufsicht"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [14, 48, 98, 144],
+        "hinweis": "Putzfassade"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [22, 56, 92, 82],
+        "hinweis": "Fenster mit Läden und Blumenkasten"
+      },
+      {
+        "typ": "schild",
+        "rahmen": [26, 82, 88, 96],
+        "hinweis": "GELATO"
+      },
+      {
+        "typ": "markise",
+        "rahmen": [18, 96, 96, 112],
+        "hinweis": "grün-weiß gestreift"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [22, 112, 66, 142],
+        "hinweis": "Schaufenster mit Eistheke"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [72, 112, 90, 144],
+        "hinweis": "Glastür"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)"
+  },
+  "sa01Tackle": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [2, 0, 110, 82],
+        "hinweis": "rotes Wellblechdach, Draufsicht"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [2, 80, 110, 144],
+        "hinweis": "blaue Bretterwand"
+      },
+      {
+        "typ": "schild",
+        "rahmen": [38, 84, 76, 98],
+        "hinweis": "TACKLE"
+      },
+      {
+        "typ": "sonstiges",
+        "rahmen": [86, 84, 108, 110],
+        "hinweis": "Netz und Rettungsring an der Wand"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [46, 106, 70, 144],
+        "hinweis": "Holztür"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [78, 106, 102, 136]
+      }
+    ],
+    "geprueft": "Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)"
+  },
+  "sa01Kaffeekiosk": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [2, 0, 78, 50],
+        "hinweis": "gestreiftes Markisendach"
+      },
+      {
+        "typ": "schild",
+        "rahmen": [24, 2, 56, 18],
+        "hinweis": "COFFEE"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [6, 46, 74, 96],
+        "hinweis": "Bretterbude"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [8, 58, 28, 96],
+        "hinweis": "Seitentür"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [34, 56, 72, 88],
+        "hinweis": "Ausgabe mit Theke"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)"
+  },
+  "mf01HausHintenBGelb": {
+    "bauteile": [
+      {
+        "typ": "schornstein",
+        "rahmen": [44, 0, 50, 17],
+        "hinweis": "Rohr hinter dem Dach"
+      },
+      {
+        "typ": "dach",
+        "rahmen": [2, 6, 46, 17],
+        "hinweis": "Dachterrasse mit Geländer hinter dem First, verdeckt nur"
+      },
+      {
+        "typ": "dach",
+        "rahmen": [0, 16, 96, 65],
+        "hinweis": "Satteldach, Traufe zum Betrachter"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [18, 18, 30, 38],
+        "hinweis": "Dachgaube links"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [66, 18, 80, 38],
+        "hinweis": "Dachgaube rechts"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [2, 64, 94, 97],
+        "hinweis": "Holzfassade"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [12, 74, 30, 86],
+        "hinweis": "mit Läden"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [64, 74, 82, 86],
+        "hinweis": "mit Läden"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [46, 74, 58, 94],
+        "hinweis": "Haustür"
+      },
+      {
+        "typ": "sonstiges",
+        "rahmen": [60, 86, 70, 98],
+        "hinweis": "Sack an der Wand"
+      },
+      {
+        "typ": "sockel",
+        "rahmen": [2, 93, 94, 98],
+        "hinweis": "Sockel"
+      },
+      {
+        "typ": "treppe",
+        "rahmen": [44, 94, 60, 103],
+        "richtung": "unten",
+        "hinweis": "Stufe vor der Tür, führt zum Betrachter hinunter"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 28.11.2026"
+  },
+  "sc01Stadel": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [3, 0, 77, 74],
+        "hinweis": "steiles Schindeldach, Giebel zum Betrachter"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [10, 46, 70, 96],
+        "hinweis": "Lärchenbretter, Heuluke im Giebel"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [28, 75, 50, 96],
+        "hinweis": "Doppeltor"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)"
+  },
+  "sd01Pumpenhaus": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [8, 0, 120, 100],
+        "hinweis": "Schieferdach mit Lüftungsturm"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [10, 80, 118, 156],
+        "hinweis": "Ziegelwand"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [24, 96, 46, 130],
+        "hinweis": "Bogenfenster"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [86, 96, 108, 130],
+        "hinweis": "Bogenfenster"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [50, 124, 78, 156],
+        "hinweis": "Stahltür"
+      },
+      {
+        "typ": "sonstiges",
+        "rahmen": [84, 132, 108, 154],
+        "hinweis": "Schieberad an der Wand"
+      },
+      {
+        "typ": "sonstiges",
+        "rahmen": [0, 124, 12, 158],
+        "hinweis": "Rohr in den Boden"
+      },
+      {
+        "typ": "sonstiges",
+        "rahmen": [116, 124, 128, 158],
+        "hinweis": "Rohr in den Boden"
+      },
+      {
+        "typ": "treppe",
+        "rahmen": [50, 154, 80, 160],
+        "richtung": "unten",
+        "hinweis": "Betonstufe"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)"
+  },
+  "rv01ReihenhausZiegel": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [2, 7, 46, 44],
+        "hinweis": "Flachdach mit Dachaufbau, Draufsicht"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [2, 42, 46, 112],
+        "hinweis": "Ziegelfassade"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [18, 50, 30, 80],
+        "hinweis": "zwei Fenster übereinander"
+      },
+      {
+        "typ": "markise",
+        "rahmen": [12, 82, 36, 92],
+        "hinweis": "Vordach über der Tür"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [15, 92, 33, 112],
+        "hinweis": "grüne Haustür"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [6, 106, 14, 128],
+        "hinweis": "Wange der Vortreppe links"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [34, 106, 42, 128],
+        "hinweis": "Wange der Vortreppe rechts"
+      },
+      {
+        "typ": "treppe",
+        "rahmen": [14, 112, 34, 128],
+        "richtung": "unten",
+        "hinweis": "Vortreppe"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)"
+  },
+  "dd01WuestenbahnhofAdobe": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [4, 3, 92, 40],
+        "hinweis": "Flachdach mit Balkenköpfen, Draufsicht"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [6, 36, 90, 82],
+        "hinweis": "Lehmputz"
+      },
+      {
+        "typ": "markise",
+        "rahmen": [10, 44, 56, 60],
+        "hinweis": "Vordach über der Tür"
+      },
+      {
+        "typ": "schild",
+        "rahmen": [55, 48, 78, 58],
+        "hinweis": "DEPOT"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [19, 58, 34, 80],
+        "hinweis": "Holztür"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [56, 58, 76, 78],
+        "hinweis": "Fahrkartenfenster mit Gitter"
+      },
+      {
+        "typ": "schwelle",
+        "rahmen": [8, 80, 88, 96],
+        "hinweis": "Bohlenveranda am Boden"
+      },
+      {
+        "typ": "sonstiges",
+        "rahmen": [86, 76, 96, 94],
+        "hinweis": "Wasserfass"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)"
+  },
+  "cc01WohnhausGiebel": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [8, 0, 108, 62],
+        "hinweis": "steiles Schindeldach, Giebel zum Betrachter"
+      },
+      {
+        "typ": "mauer",
+        "rahmen": [106, 16, 124, 156],
+        "hinweis": "Steinkamin an der Seitenwand bis zum Boden, sperrt ganz (keine Lücke hinter dem Kamin)"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [16, 40, 112, 150],
+        "hinweis": "grüne Bretterschalung"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [28, 66, 98, 92],
+        "hinweis": "zwei Fenster im Obergeschoss"
+      },
+      {
+        "typ": "markise",
+        "rahmen": [40, 90, 88, 114],
+        "hinweis": "Vordach mit Giebel"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [22, 116, 40, 142]
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [88, 116, 106, 142]
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [54, 114, 72, 148],
+        "hinweis": "Haustür"
+      },
+      {
+        "typ": "sockel",
+        "rahmen": [14, 144, 112, 154],
+        "hinweis": "Steinsockel"
+      },
+      {
+        "typ": "treppe",
+        "rahmen": [50, 146, 78, 160],
+        "richtung": "unten",
+        "hinweis": "Stufen vor der Tür"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)"
   }
 }

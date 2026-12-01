@@ -221,7 +221,9 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
   };
   const beiDialogende = (variablen: Dialogvariablen) => {
     setzeDialog(null);
-    k.dialogOffen(false);
+    // Endet das Gespräch mit dem Abspann, entfallen die Meldungen daraus („Erledigt: Die
+    // Landesmeisterschaft“ erschien sonst erst im Epilog auf dem Dachboden, Durchlauf 1.12.2026).
+    k.dialogOffen(false, m.abspann.current);
     const ohneDialog = mitVariablen(variablen);
     if (!ohneDialog) return;
     // Startet der Dialog eine Folge, öffnet er sich nach dem Ergebnis wieder (nachergebnis.ts).

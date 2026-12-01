@@ -4407,8 +4407,8 @@
      "id": 11,
      "name": "parkbank",
      "type": "ausloeser",
-     "x": 64,
-     "y": 192,
+     "x": 352,
+     "y": 384,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -5408,8 +5408,8 @@
      "id": 53,
      "name": "mf3BrettKlein",
      "type": "moebel",
-     "x": 63,
-     "y": 195,
+     "x": 355,
+     "y": 389,
      "width": 9,
      "height": 7,
      "rotation": 0,
@@ -5418,7 +5418,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 204
+       "value": 409
       },
       {
        "name": "kollision",
@@ -5439,6 +5439,11 @@
        "name": "maske_fein",
        "type": "string",
        "value": "##../##../..../...."
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht parkbankRaetselBestanden"
       }
      ]
     },

@@ -1561,26 +1561,27 @@
       "maske_fein_von_hand": "Kontur (konturkollision_arten.py, 28.11.2026): längs laufender Zaun sperrt seine ganze Linie ab 3 Pixeln unter der Oberkante"
     },
     "wg6BootLaengsAnLand": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Boat_1_Left_1.png",
+      "quelle": "spiel/eigene/ruderboot_kieloben.png",
       "lauf": "waagrecht",
       "breite": 64,
       "hoehe": 32,
       "kollision": true,
       "art": "fahrzeug",
       "blick": "links",
-      "zustand": "neu",
-      "stil": "modern",
+      "zustand": "alt",
+      "stil": "rustikal",
       "maske_fein": [
         "................",
         "................",
         "................",
         "................",
-        ".##############.",
-        ".##############.",
-        ".##############.",
+        "..############..",
+        "..############..",
+        "...##########...",
         "................"
       ],
-      "maske_fein_von_hand": "Kontur (konturkollision_tiefe.py, 28.11.2026): Henriks Boot an Land (Lockport), der Rumpf sperrt; wg6BootLaengs liegt sonst im Wasser"
+      "maske_fein_von_hand": "Rumpf auf den Böcken sperrt (unterer Teil des Bilds), darüber der Kiel in der Draufsicht",
+      "hinweis": "Henriks Ruderboot kieloben auf zwei Böcken an Land, ohne Wassersaum, Ruder daneben; der Dialog sagt „liegt kieloben auf dem Kai“ (Lockport, Sichtprüfung g4) (Sichtprüfung 01.12.2026, Gemini G1, werkzeuge/gemini_gegenstaende_0112.py)"
     }
   }
 }

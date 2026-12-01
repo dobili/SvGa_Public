@@ -97,7 +97,7 @@ Westrand in denselben Reihen fort.
 | D5 Rampe 1 (76–99)      | hinunter in die Marsch | Rampe R1 96–97 / 7–10, Tümpel mit Schilf                                        |
 | D6 Marsch (100–119)     | versteckt              | Muschel mit Loch zwischen Schilf (`fundMuschel` (106, 25), Pfad 96–107 / 11–25) |
 | D7 Wrack (120–139)      | Hurrikan               | Kutter auf der Seite in der Marsch, Reiher                                      |
-| D8 Pumpenhaus (140–159) | Technik                | Rampe R2 152–153 / 7–10, Vorplatz 150–155 / 15–16, Pumpenhaus ab (151, 17)      |
+| D8 Pumpenhaus (140–161) | Technik                | Rampe R2 152–153 / 7–10, Erdweg 152–153 hinunter und 152–158 / 21–22 bis unter die Tür, Pumpenhaus (154, 11) aus Ziegeln mit Rohren und Schieberad (Bild 1.12.2026), Tür 157–158, Auslöser `pumpenhaus` (157, 21) |
 | D9 Zypressen (160–179)  | Stille                 | Zypressen mit Moos, Fischreiher                                                 |
 | D10 Ausblick (180–199)  | erster Blick           | abgedeckte Dächer und Bauzäune von Port Delacroix im Südosten (Kulisse)         |
 | D11 Ortsrand (200–219)  | Ankunft                | Ortsschild „Port Delacroix“, `weiterDelacroix` (219, 5–6)                       |

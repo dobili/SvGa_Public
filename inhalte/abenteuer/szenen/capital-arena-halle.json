@@ -415,13 +415,14 @@
     {
       "name": "vereinsmutter",
       "typ": "statist",
-      "feld": [6, 4],
+      "feld": [6, 7],
       "eigenschaften": {
-        "von": "6,4",
-        "bis": "6,4",
+        "von": "6,7",
+        "bis": "6,7",
         "tun": "hält eine Brotdose voller Brote",
         "wann": "immer",
-        "sagt": "statist.capitalArena.halle.vereinsmutter"
+        "sagt": "statist.capitalArena.halle.vereinsmutter",
+        "blick": "oben"
       }
     },
     {

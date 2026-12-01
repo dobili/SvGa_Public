@@ -200,10 +200,10 @@
     {
       "name": "eule",
       "typ": "tier",
-      "feld": [34, 5],
+      "feld": [37, 5],
       "eigenschaften": {
-        "von": "34,5",
-        "bis": "34,5",
+        "von": "37,5",
+        "bis": "37,5",
         "verhalten": "sitzen"
       }
     },

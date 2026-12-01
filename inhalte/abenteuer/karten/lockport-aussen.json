@@ -12899,8 +12899,8 @@
      "id": 64,
      "name": "ld5Rettungsring",
      "type": "moebel",
-     "x": 1008,
-     "y": 176,
+     "x": 998,
+     "y": 122,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -12909,12 +12909,12 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 200
+       "value": 153
       },
       {
        "name": "kollision",
        "type": "bool",
-       "value": true
+       "value": false
       }
      ]
     },

@@ -6,7 +6,14 @@
   "wand": "holz",
   "boden": "dielen",
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": ["klassisch", "laendlich", "natur", "modern", "rustikal", "industrie"],
+  "stil": [
+    "klassisch",
+    "laendlich",
+    "natur",
+    "modern",
+    "rustikal",
+    "industrie"
+  ],
   "raster": [
     "##############",
     "##############",
@@ -84,6 +91,18 @@
     {
       "moebel": "cc4PflanzeK",
       "feld": [1, 7]
+    },
+    {
+      "moebel": "scRucksackRot",
+      "feld": [4, 5]
+    },
+    {
+      "moebel": "cc27Rucksack",
+      "feld": [4, 7]
+    },
+    {
+      "moebel": "ld5Seil",
+      "feld": [9, 6]
     }
   ],
   "ausloeser": [
@@ -113,7 +132,8 @@
         "von": "2,3",
         "bis": "3,3",
         "tun": "steht hinter der Theke an der Kasse",
-        "sagt": "statist.summitCity.bergladen.ladenhilfe"
+        "sagt": "statist.summitCity.bergladen.ladenhilfe",
+        "rolle": "ranger"
       }
     },
     {

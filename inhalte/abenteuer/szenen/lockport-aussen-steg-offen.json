@@ -88,7 +88,8 @@
     },
     {
       "moebel": "pd10HausGruen",
-      "feld": [56, 0]
+      "feld": [56, 0],
+      "id": "hausSchleuse"
     },
     {
       "moebel": "mf4Bauernhaus",
@@ -231,7 +232,8 @@
     },
     {
       "moebel": "ld5Rettungsring",
-      "feld": [63, 11]
+      "auf": "hausSchleuse",
+      "versatz": [46, 58]
     },
     {
       "moebel": "wg6Kisten",

@@ -2199,7 +2199,7 @@
      "name": "vereinsmutter",
      "type": "statist",
      "x": 96,
-     "y": 64,
+     "y": 112,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2208,12 +2208,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "6,4"
+       "value": "6,7"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "6,4"
+       "value": "6,7"
       },
       {
        "name": "tun",
@@ -2229,6 +2229,11 @@
        "name": "sagt",
        "type": "string",
        "value": "statist.capitalArena.halle.vereinsmutter"
+      },
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "oben"
       }
      ]
     },

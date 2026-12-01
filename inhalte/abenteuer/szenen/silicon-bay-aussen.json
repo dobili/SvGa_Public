@@ -1139,6 +1139,10 @@
       "moebel": "mf27DachLuke",
       "auf": "gaestehaus",
       "versatz": [-24, -57]
+    },
+    {
+      "moebel": "cc3Busch",
+      "feld": [69, 37]
     }
   ],
   "ausloeser": [

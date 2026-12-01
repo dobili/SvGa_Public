@@ -918,13 +918,13 @@
     {
       "name": "gaertnerin",
       "typ": "statist",
-      "feld": [15, 21],
+      "feld": [14, 17],
       "eigenschaften": {
-        "von": "15,21",
-        "bis": "15,21",
-        "tun": "gießt die Blumenbüsche",
+        "von": "14,17",
+        "bis": "14,17",
+        "tun": "gießt die Blumenkästen",
         "wann": "morgen",
-        "blick": "oben"
+        "blick": "links"
       }
     },
     {

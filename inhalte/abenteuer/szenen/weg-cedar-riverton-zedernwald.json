@@ -56,7 +56,8 @@
     {
       "moebel": "kt10KlapptischTablet",
       "feld": [137, 11],
-      "id": "testteamTisch"
+      "id": "testteamTisch",
+      "wenn": "endeAkt1Gesehen und nicht ankunftRivertonGesehen"
     },
     {
       "moebel": "wc11HolzbrueckeQuer",

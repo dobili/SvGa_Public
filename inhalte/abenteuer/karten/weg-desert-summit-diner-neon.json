@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 111,
+ "nextobjectid": 112,
  "layers": [
   {
    "id": 1,
@@ -15406,7 +15406,7 @@
      "id": 29,
      "name": "tankwart",
      "type": "statist",
-     "x": 608,
+     "x": 688,
      "y": 224,
      "width": 16,
      "height": 16,
@@ -15416,12 +15416,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "38,14"
+       "value": "43,14"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "38,14"
+       "value": "43,14"
       },
       {
        "name": "tun",
@@ -15437,6 +15437,11 @@
        "name": "sagt",
        "type": "string",
        "value": "statist.wegDesertSummit.diner.tankwart"
+      },
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "links"
       }
      ]
     },
@@ -15628,6 +15633,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "endeAkt3Gesehen und nicht ankunftSummitGesehen"
       }
      ]
     },
@@ -17340,6 +17350,44 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      }
+     ]
+    },
+    {
+     "id": 111,
+     "name": "rvAutoBlau",
+     "type": "moebel",
+     "x": 624,
+     "y": 192,
+     "width": 64,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 232
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "..../####/####"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "................/................/................/................/................/................/################/################/################/################/.##############./...###.....###.."
       }
      ]
     }

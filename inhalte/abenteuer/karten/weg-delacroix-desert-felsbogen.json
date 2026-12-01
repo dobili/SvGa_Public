@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 176,
+ "nextobjectid": 177,
  "layers": [
   {
    "id": 1,
@@ -16986,6 +16986,29 @@
        "name": "massstab",
        "type": "float",
        "value": 0.75
+      }
+     ]
+    },
+    {
+     "id": 176,
+     "name": "mf12FahrradSteht",
+     "type": "moebel",
+     "x": 306,
+     "y": 322,
+     "width": 30,
+     "height": 28,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 342
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
       }
      ]
     }

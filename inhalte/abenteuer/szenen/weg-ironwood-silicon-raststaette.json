@@ -60,7 +60,8 @@
     {
       "moebel": "kt10KlapptischTablet",
       "feld": [4, 20],
-      "id": "testteamTisch"
+      "id": "testteamTisch",
+      "wenn": "einladungGesehen und nicht ankunftSiliconBayGesehen"
     },
     {
       "moebel": "wsgBordQ7",

@@ -15128,8 +15128,8 @@
      "id": 31,
      "name": "gaertnerin",
      "type": "statist",
-     "x": 240,
-     "y": 336,
+     "x": 224,
+     "y": 272,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -15138,17 +15138,17 @@
       {
        "name": "von",
        "type": "string",
-       "value": "15,21"
+       "value": "14,17"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "15,21"
+       "value": "14,17"
       },
       {
        "name": "tun",
        "type": "string",
-       "value": "gießt die Blumenbüsche"
+       "value": "gießt die Blumenkästen"
       },
       {
        "name": "wann",
@@ -15158,7 +15158,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "oben"
+       "value": "links"
       }
      ]
     },

@@ -3891,7 +3891,7 @@
      "id": 11,
      "name": "eule",
      "type": "tier",
-     "x": 544,
+     "x": 592,
      "y": 80,
      "width": 16,
      "height": 16,
@@ -3901,12 +3901,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "34,5"
+       "value": "37,5"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "34,5"
+       "value": "37,5"
       },
       {
        "name": "verhalten",

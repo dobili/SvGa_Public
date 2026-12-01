@@ -1650,6 +1650,16 @@
     {
       "moebel": "wds21Viehgitter",
       "feld": [34, 120]
+    },
+    {
+      "moebel": "mf12FahrradSteht",
+      "feld": [24, 9],
+      "versatz": [0, 2]
+    },
+    {
+      "moebel": "mf12FahrradSteht",
+      "feld": [22, 31],
+      "versatz": [0, 2]
     }
   ],
   "ausloeser": [
@@ -1706,24 +1716,26 @@
     {
       "name": "radler",
       "typ": "statist",
-      "feld": [19, 12],
+      "feld": [23, 9],
       "eigenschaften": {
-        "von": "19,12",
-        "bis": "19,12",
-        "tun": "fährt bergab",
-        "wann": "tag"
+        "von": "23,9",
+        "bis": "23,9",
+        "tun": "macht Pause am Straßenrand",
+        "wann": "tag",
+        "blick": "links"
       }
     },
     {
       "name": "radfahrerin",
       "typ": "statist",
-      "feld": [19, 31],
+      "feld": [21, 31],
       "eigenschaften": {
-        "von": "19,31",
-        "bis": "19,24",
-        "tun": "schiebt ihr Rennrad bergauf",
+        "von": "21,31",
+        "bis": "21,31",
+        "tun": "verschnauft am Straßenrand neben ihrem Rennrad",
         "wann": "tag",
-        "sagt": "statist.wegDesertSummit.bergstrasse.radfahrerin"
+        "sagt": "statist.wegDesertSummit.bergstrasse.radfahrerin",
+        "blick": "links"
       }
     },
     {

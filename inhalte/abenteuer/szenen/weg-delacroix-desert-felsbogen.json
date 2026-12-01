@@ -884,6 +884,11 @@
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75
+    },
+    {
+      "moebel": "mf12FahrradSteht",
+      "feld": [19, 20],
+      "versatz": [2, 2]
     }
   ],
   "ausloeser": [

@@ -14028,6 +14028,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "einladungGesehen und nicht ankunftSiliconBayGesehen"
       }
      ]
     },

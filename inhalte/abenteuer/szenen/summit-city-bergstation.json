@@ -211,8 +211,8 @@
   "figuren": [
     {
       "name": "victor",
-      "feld": [6, 6],
-      "blick": "links"
+      "feld": [6, 5],
+      "blick": "oben"
     }
   ],
   "belebung": [
@@ -223,7 +223,7 @@
       "eigenschaften": {
         "von": "9,16",
         "bis": "9,16",
-        "tun": "trägt ihre Ski hinauf zum Gletscher",
+        "tun": "wartet auf die Gondel zum Gletscher",
         "wann": "tag",
         "sagt": "statist.summitCity.bergstation.skifahrerin"
       }

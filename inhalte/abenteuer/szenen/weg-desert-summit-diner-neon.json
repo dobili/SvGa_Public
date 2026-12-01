@@ -54,7 +54,8 @@
     {
       "moebel": "kt10KlapptischTablet",
       "feld": [2, 12],
-      "id": "testteamTisch"
+      "id": "testteamTisch",
+      "wenn": "endeAkt3Gesehen und nicht ankunftSummitGesehen"
     },
     {
       "moebel": "wds6Speisewagen",
@@ -368,6 +369,12 @@
     {
       "moebel": "sd6Liegestuhl",
       "feld": [97, 10]
+    },
+    {
+      "moebel": "rvAutoBlau",
+      "feld": [39, 12],
+      "bauteil_ok": true,
+      "spiegeln": true
     }
   ],
   "ausloeser": [
@@ -542,13 +549,14 @@
     {
       "name": "tankwart",
       "typ": "statist",
-      "feld": [38, 14],
+      "feld": [43, 14],
       "eigenschaften": {
-        "von": "38,14",
-        "bis": "38,14",
+        "von": "43,14",
+        "bis": "43,14",
         "tun": "füllt Wasser in einen Kühler",
         "wann": "tag",
-        "sagt": "statist.wegDesertSummit.diner.tankwart"
+        "sagt": "statist.wegDesertSummit.diner.tankwart",
+        "blick": "links"
       }
     },
     {

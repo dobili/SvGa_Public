@@ -1162,7 +1162,7 @@
      "name": "victor",
      "type": "figur",
      "x": 96,
-     "y": 96,
+     "y": 80,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1171,7 +1171,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "links"
+       "value": "oben"
       }
      ]
     },
@@ -1199,7 +1199,7 @@
       {
        "name": "tun",
        "type": "string",
-       "value": "trägt ihre Ski hinauf zum Gletscher"
+       "value": "wartet auf die Gondel zum Gletscher"
       },
       {
        "name": "wann",

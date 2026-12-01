@@ -8276,3 +8276,15 @@ Widerspruch, beantwortet oder überholt):
   Geschmackssache). Statisten bleiben PixelLab (Q23-1).
 - Spieler-Durchlauf: Schalter DURCHLAUF_NUR_HAUPTQUEST; Umweg zum Abzeichen in Ghost Town.
 
+## Abendlicht und Feierabend (1.12.2026)
+
+- Lichtquellen (`leuchtet` im Katalog) bekommen über dem Tagesschleier einen pixelgenauen warmen
+  Schein (`lampenschein.ts`), Stärke nach Uhrzeit, für Innenräume eigene Skala. Grund: Abends war
+  jede Karte nur gleichmäßig dunkel, Laternen blieben aus.
+- Lichtkegel durch Fenster zählen als Tageslicht. Katalogfeld `lichtpunkt` setzt den Schein an die
+  richtige Stelle (Leuchttürme).
+- Neue Tageszeit `arbeit` (6 bis 18 Uhr) für 102 Statisten in 42 Szenen; Abendberufe behalten
+  `tag`. Rückbau: `arbeit` wieder auf `tag`.
+- Pinewood Camp: Westweg eine Reihe nördlich, Uferhütte mit Tür am Weg.
+- Offen: Schein an Innenwänden abschneiden; nachts erleuchtete Fenster und `lichtfarbe` für Neon
+  sind Bildwünsche.

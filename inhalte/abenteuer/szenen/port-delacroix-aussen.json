@@ -1205,7 +1205,7 @@
         "von": "6,41",
         "bis": "16,41",
         "tun": "trägt Bretter",
-        "wann": "tag",
+        "wann": "arbeit",
         "sagt": "statist.portDelacroix.aussen.handwerker"
       }
     },
@@ -1240,7 +1240,7 @@
         "von": "6,29",
         "bis": "50,29",
         "tun": "trägt Briefe aus, Schal bis zur Nase",
-        "wann": "tag",
+        "wann": "arbeit",
         "sagt": "statist.portDelacroix.aussen.brieftraegerin"
       }
     },
@@ -1302,7 +1302,7 @@
         "von": "66,44",
         "bis": "72,44",
         "tun": "streicht ein Ruder",
-        "wann": "tag",
+        "wann": "arbeit",
         "sagt": "statist.portDelacroix.aussen.bootsbauer"
       }
     },

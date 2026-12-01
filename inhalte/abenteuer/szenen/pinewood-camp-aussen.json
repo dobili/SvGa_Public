@@ -39,9 +39,9 @@
     "#nnnnnnnnnnnnnnn..........ee.........................eennnn#",
     "#nnnnnnnnnnnnnnnn.........ee.......ee................eennnn#",
     "#nnnnnnnnnnnnnnnnn........ee.......ee................eennnn#",
-    "#nnnnnnnnnnnnnnnnn........ee.......ee............ee..eennnn#",
+    "#eeeeeeeeeeeeennnn........ee.......ee............ee..eennnn#",
     "#eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
-    "#eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "#nnnnnnnnnnnneeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
     "#nnnnnnnnnnnn...............................ee.........nnnn#",
     "#nnnnnnnnnn.................................ee..........nnn#",
     "#nnnnnnnnnnn................................ee........nnnnn#",
@@ -401,7 +401,7 @@
     },
     {
       "moebel": "pw7KieferKlein",
-      "feld": [8, 21]
+      "feld": [8, 20]
     },
     {
       "moebel": "pw7Tanne",

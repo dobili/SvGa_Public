@@ -1090,7 +1090,7 @@
         "von": "15,21",
         "bis": "15,21",
         "tun": "verkauft Gemüse vom Karren",
-        "wann": "tag",
+        "wann": "arbeit",
         "blick": "links"
       }
     },
@@ -1102,7 +1102,7 @@
         "von": "20,28",
         "bis": "28,28",
         "tun": "trägt Kisten zum Fischerboot",
-        "wann": "tag"
+        "wann": "arbeit"
       }
     },
     {
@@ -1124,7 +1124,7 @@
         "von": "29,30",
         "bis": "31,30",
         "tun": "nimmt die Kisten im Fischerboot an",
-        "wann": "tag"
+        "wann": "arbeit"
       }
     }
   ],

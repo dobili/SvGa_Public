@@ -25,8 +25,12 @@ import type { Richtung } from "./szene";
 // Der Streuwert wohnt seit dem 24.11.2026 bei der Bildwahl; tiere.ts und rundenaufgaben.ts holen ihn hier.
 export { streuwert } from "./statistenwahl";
 
-/** Tageszeit, zu der ein Statist unterwegs ist (Eigenschaft `wann`; ohne Angabe: immer). */
-export type Tageszeit = "morgen" | "tag" | "abend" | "nacht" | "immer";
+/**
+ * Tageszeit, zu der ein Statist unterwegs ist (Eigenschaft `wann`; ohne Angabe: immer).
+ * „arbeit“ (Abendfotos, 1.12.2026): Wer tagsüber arbeitet (Bauarbeiter, Briefträgerin,
+ * Marktstand, Landvermesser, Schulklasse), hat um 18 Uhr Feierabend; „tag“ reicht bis 22 Uhr.
+ */
+export type Tageszeit = "morgen" | "tag" | "arbeit" | "abend" | "nacht" | "immer";
 
 /** Verhalten eines Tiers (Dokument 16, Abschnitt 5.1). */
 export type Tierverhalten =
@@ -88,7 +92,7 @@ const VERHALTEN: readonly Tierverhalten[] = [
   "stehen",
   "grasen",
 ];
-const TAGESZEITEN: readonly Tageszeit[] = ["morgen", "tag", "abend", "nacht", "immer"];
+const TAGESZEITEN: readonly Tageszeit[] = ["morgen", "tag", "arbeit", "abend", "nacht", "immer"];
 const KACHEL = 16;
 
 interface Tiledobjekt {
@@ -186,6 +190,8 @@ export function liesBelebung(karte: object): Belebung[] {
 const STUNDEN: Readonly<Record<Exclude<Tageszeit, "immer">, readonly [number, number]>> = {
   morgen: [5, 12],
   tag: [6, 22],
+  // Feierabend wie in den Tagesabläufen (tagesablaeufe.json: ab 16 Uhr gehen die ersten).
+  arbeit: [6, 18],
   abend: [16, 24],
   nacht: [20, 6],
 };
@@ -194,7 +200,8 @@ const STUNDEN: Readonly<Record<Exclude<Tageszeit, "immer">, readonly [number, nu
  * Ist ein Statist zu dieser Stunde unterwegs? Die Stunde kommt seit dem 22.11.2026 aus der Spieluhr
  * (regeln/spieluhr.ts), beim Aufbau der Karte; ohne Angabe die Uhr des Geräts. Die Bereiche sind großzügig (Tag 6 bis 22 Uhr), damit die Karten am Abend nicht leer
  * wirken (Entscheidung von mittel-2 in Runde 7, Widerspruch genügt).
- * Beispiel: wann „morgen“ um 9 Uhr → true, um 14 Uhr → false; „immer“ → true.
+ * Beispiel: wann „morgen“ um 9 Uhr → true, um 14 Uhr → false; „arbeit“ um 19 Uhr → false;
+ * „immer“ → true.
  */
 export function passtZurStunde(wann: Tageszeit, stunde: number): boolean {
   if (wann === "immer") return true;

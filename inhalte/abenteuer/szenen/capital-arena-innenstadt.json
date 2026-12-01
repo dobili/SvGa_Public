@@ -341,6 +341,30 @@
       "feld": [45, 44]
     },
     {
+      "moebel": "ca7Laterne",
+      "feld": [10, 33]
+    },
+    {
+      "moebel": "ca7Laterne",
+      "feld": [30, 33]
+    },
+    {
+      "moebel": "ca7Laterne",
+      "feld": [48, 33]
+    },
+    {
+      "moebel": "ca7Laterne",
+      "feld": [70, 33]
+    },
+    {
+      "moebel": "ca7Laterne",
+      "feld": [18, 29]
+    },
+    {
+      "moebel": "ca7Laterne",
+      "feld": [62, 29]
+    },
+    {
       "moebel": "ca7Blumenbeet",
       "feld": [32, 54]
     },
@@ -703,7 +727,7 @@
         "von": "10,32",
         "bis": "10,32",
         "tun": "verkauft Zeitungen vom Stapel",
-        "wann": "tag",
+        "wann": "arbeit",
         "sagt": "statist.capitalArena.innenstadt.zeitungsverkaeuferin"
       }
     },
@@ -727,7 +751,7 @@
         "von": "64,15",
         "bis": "64,15",
         "tun": "macht Mittagspause auf dem Bordstein",
-        "wann": "tag",
+        "wann": "arbeit",
         "sagt": "statist.capitalArena.innenstadt.bauarbeiter"
       }
     },
@@ -833,7 +857,7 @@
         "von": "55,38",
         "bis": "53,50",
         "tun": "schiebt eine Sackkarre mit Kisten",
-        "wann": "tag"
+        "wann": "arbeit"
       }
     },
     {

@@ -1087,7 +1087,7 @@
       "feld": [12, 11],
       "eigenschaften": {
         "tun": "ölt die Pferde des Karussells",
-        "wann": "tag",
+        "wann": "arbeit",
         "von": "10,11",
         "bis": "16,12",
         "sagt": "statist.jahrmarkt.festplatz.karussellbetreiber"

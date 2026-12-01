@@ -10816,7 +10816,7 @@
      "name": "pw7KieferKlein",
      "type": "moebel",
      "x": 128,
-     "y": 336,
+     "y": 320,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -10825,7 +10825,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 376
+       "value": 360
       },
       {
        "name": "kollision",

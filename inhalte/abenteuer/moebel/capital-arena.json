@@ -4102,6 +4102,7 @@
       "begehbar_grund": "hängt an der Wand"
     },
     "ci8Leuchte": {
+      "leuchtet": true,
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Led_Light_On.png",
       "breite": 32,
       "hoehe": 16,

@@ -1421,7 +1421,7 @@
       "feld": [7, 44],
       "eigenschaften": {
         "tun": "verkauft Obst an ihrem Stand",
-        "wann": "tag",
+        "wann": "arbeit",
         "von": "7,44",
         "bis": "7,44",
         "blick": "rechts"
@@ -1433,7 +1433,7 @@
       "feld": [20, 43],
       "eigenschaften": {
         "tun": "wiegt Möhren an seinem Stand ab",
-        "wann": "tag",
+        "wann": "arbeit",
         "von": "20,43",
         "bis": "20,43",
         "blick": "links"

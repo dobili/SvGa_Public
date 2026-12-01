@@ -100,6 +100,8 @@ describe("passtZurStunde", () => {
     expect(passtZurStunde("morgen", 9)).toBe(true);
     expect(passtZurStunde("morgen", 14)).toBe(false);
     expect(passtZurStunde("tag", 21)).toBe(true);
+    expect(passtZurStunde("arbeit", 17)).toBe(true);
+    expect(passtZurStunde("arbeit", 19)).toBe(false);
     expect(passtZurStunde("nacht", 2)).toBe(true);
     expect(passtZurStunde("nacht", 12)).toBe(false);
     expect(passtZurStunde("immer", 3)).toBe(true);

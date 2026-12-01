@@ -62,6 +62,13 @@ describe("lichtquellenAus", () => {
     ]);
   });
 
+  it("nimmt den Lichtpunkt des Katalogs, gespiegelt seitenverkehrt", () => {
+    const turm = lampe(0, 0, { breite: 96, hoehe: 192, lichtpunkt: [40, 30] });
+    expect(lichtquellenAus([turm], KACHEL)[0]).toMatchObject({ x: 40, y: 30 });
+    const gespiegelt = { ...turm, form: { spiegeln: true } };
+    expect(lichtquellenAus([gespiegelt], KACHEL)[0]).toMatchObject({ x: 56, y: 30 });
+  });
+
   it("zählt dicht beieinander hängende Lampen einmal, die weitere gilt", () => {
     const feuer = lampe(316, 170, { art: "feuer" });
     const liste = lichtquellenAus([lampe(312, 168), feuer], KACHEL);

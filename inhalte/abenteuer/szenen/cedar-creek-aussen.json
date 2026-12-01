@@ -1213,7 +1213,7 @@
       "feld": [51, 15],
       "eigenschaften": {
         "tun": "erneuert Bretter am Steg",
-        "wann": "tag",
+        "wann": "arbeit",
         "von": "51,15",
         "bis": "52,15",
         "sagt": "statist.cedarCreek.aussen.stegbauer"
@@ -1276,7 +1276,7 @@
       "feld": [8, 19],
       "eigenschaften": {
         "tun": "fegt Späne vom Gehweg",
-        "wann": "tag",
+        "wann": "arbeit",
         "von": "8,19",
         "bis": "10,19",
         "sagt": "statist.cedarCreek.aussen.drechslergeselle"
@@ -1320,7 +1320,7 @@
       "feld": [48, 9],
       "eigenschaften": {
         "tun": "misst die Bretter der Brücke nach",
-        "wann": "tag",
+        "wann": "arbeit",
         "von": "48,8",
         "bis": "48,9",
         "sagt": "statist.cedarCreek.aussen.brueckenbauer"

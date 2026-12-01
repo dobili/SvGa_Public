@@ -635,7 +635,7 @@
       "feld": [4, 12],
       "eigenschaften": {
         "tun": "kalfatert ein Ruderboot am Bootsschuppen",
-        "wann": "tag",
+        "wann": "arbeit",
         "sagt": "statist.lockport.aussen.bootsbauer",
         "von": "4,12",
         "bis": "4,12"
@@ -691,7 +691,7 @@
       "feld": [12, 20],
       "eigenschaften": {
         "tun": "streicht die Bordwand des Lastkahns",
-        "wann": "tag",
+        "wann": "arbeit",
         "von": "11,20",
         "bis": "14,20",
         "sagt": "statist.lockport.aussen.kahnmaler",

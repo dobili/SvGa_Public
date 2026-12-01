@@ -1664,7 +1664,7 @@
       "feld": [18, 24],
       "eigenschaften": {
         "tun": "streicht den Gartenzaun",
-        "wann": "tag",
+        "wann": "arbeit",
         "blick": "links"
       }
     },

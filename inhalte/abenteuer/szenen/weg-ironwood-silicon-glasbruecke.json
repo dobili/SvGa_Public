@@ -1058,7 +1058,7 @@
       "feld": [96, 10],
       "eigenschaften": {
         "tun": "misst mit einem Gerät die Funkwellen am Geländer",
-        "wann": "tag",
+        "wann": "arbeit",
         "von": "96,10",
         "bis": "104,10",
         "sagt": "statist.wegIronwoodSilicon.glasbruecke.techniker"

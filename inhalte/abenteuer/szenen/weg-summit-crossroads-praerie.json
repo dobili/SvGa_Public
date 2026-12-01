@@ -8356,7 +8356,7 @@
       "feld": [16, 135],
       "eigenschaften": {
         "tun": "misst mit Stativ und Messlatte den Straßenrand aus",
-        "wann": "tag",
+        "wann": "arbeit",
         "von": "15,132",
         "bis": "18,138",
         "sagt": "statist.wegSummitCrossroads.praerie.landvermesser"

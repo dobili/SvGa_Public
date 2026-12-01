@@ -12,6 +12,7 @@
  * das Handy nicht zu viel zeichnet; dicht beieinander hängende Lampen zählen als eine.
  * Rolle im Gesamtbild: reine Logik für lichtkarte.ts (Zeichnen) und szene.ts; getestet in
  * lichtquellen.test.ts. Abhängigkeiten: moebel.ts (nur der Typ).
+ * Wo das Licht sitzt: Mitte des Bildes oder `lichtpunkt` im Katalog (Pixel im Bild).
  * Beispiel: Grubenlampe 16 × 32 Pixel auf (312, 168) → Licht bei (320, 184), 3,5 Felder.
  */
 import type { Moebelangabe } from "./moebel";
@@ -22,13 +23,20 @@ export interface Lichtquelle {
   readonly y: number;
   /** Halbmesser in Pixeln. */
   readonly halbmesser: number;
+  /**
+   * Einfallendes Tageslicht (Art „licht“: Lichtkegel durchs Fenster, Stolleneingang): hellt dunkle
+   * Karten auf, gibt aber abends keinen Lampenschein (lampenschein.ts).
+   */
+  readonly tageslicht?: true;
 }
 
 /** Was von einem Möbel gebraucht wird (Lage und Katalogangabe). */
 export interface Leuchtmoebel {
   readonly x: number;
   readonly y: number;
-  readonly angabe: Pick<Moebelangabe, "art" | "breite" | "hoehe"> & { readonly leuchtet?: boolean };
+  readonly angabe: Pick<Moebelangabe, "art" | "breite" | "hoehe" | "leuchtet" | "lichtpunkt">;
+  /** Form aus dem Karteneditor (moebelform.ts): gespiegelt liegt der Lichtpunkt seitenverkehrt. */
+  readonly form?: { readonly spiegeln: boolean };
 }
 
 /** Halbmesser je Art in Feldern. */
@@ -41,6 +49,8 @@ const HALBMESSER_JE_ART: Readonly<Record<string, number>> = {
   kamin: 4,
   licht: 3,
 };
+/** Art des einfallenden Tageslichts (Lichtkegel, Stolleneingang). */
+const TAGESLICHT_ART = "licht";
 /** Halbmesser eines Möbels, das der Katalog mit `leuchtet: true` markiert, ohne bekannte Art. */
 const HALBMESSER_MARKIERT = 3;
 /** Höchstens so viele Lichtkreise je Karte (Leistung auf dem Handy). */
@@ -60,6 +70,17 @@ export function leuchtweite(angabe: Leuchtmoebel["angabe"]): number | null {
 }
 
 /**
+ * Wo im Bild das Licht sitzt (Pixel ab der linken oberen Ecke): `lichtpunkt` des Katalogs
+ * (Abendfotos 1.12.2026: Leuchtturm, Laterne mit Ausleger), sonst die Mitte des Bildes.
+ * Beispiel: 16 × 32 ohne Angabe → [8, 16]; Leuchtturm 96 × 192 mit [48, 30] → [48, 30].
+ */
+function lichtpunkt(m: Leuchtmoebel): readonly [number, number] {
+  const { breite, hoehe, lichtpunkt: punkt } = m.angabe;
+  if (!punkt) return [breite / 2, hoehe / 2];
+  return [m.form?.spiegeln ? breite - punkt[0] : punkt[0], punkt[1]];
+}
+
+/**
  * Die Lichtquellen einer Karte: Mitte des Möbelbildes, Halbmesser nach Art. Lampen dicht
  * beieinander zählen einmal (die größere Weite gilt), höchstens MEHR_NICHT.
  * Sonderfälle: keine leuchtenden Möbel → leere Liste.
@@ -72,10 +93,12 @@ export function lichtquellenAus(
   for (const m of moebel) {
     const weite = leuchtweite(m.angabe);
     if (weite === null) continue;
-    const licht = {
-      x: m.x + m.angabe.breite / 2,
-      y: m.y + m.angabe.hoehe / 2,
+    const [px, py] = lichtpunkt(m);
+    const licht: Lichtquelle = {
+      x: m.x + px,
+      y: m.y + py,
       halbmesser: weite * kachel,
+      ...(m.angabe.art === TAGESLICHT_ART ? { tageslicht: true } : {}),
     };
     const nah = liste.findIndex(
       (l) => Math.hypot(l.x - licht.x, l.y - licht.y) < ZUSAMMEN_FELDER * kachel,

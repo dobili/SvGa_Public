@@ -935,6 +935,7 @@
       "sortierlinie": 86
     },
     "wds6SchildMotel": {
+      "leuchtet": true,
       "quelle": "spiel/eigene/schild_motel.png",
       "breite": 48,
       "hoehe": 80,
@@ -1219,6 +1220,7 @@
       "begehbar_grund": "liegt flach am Boden"
     },
     "wds6SchildDinerHell": {
+      "leuchtet": true,
       "quelle": "spiel/eigene/schild_kings_diner_hell.png",
       "breite": 96,
       "hoehe": 32,

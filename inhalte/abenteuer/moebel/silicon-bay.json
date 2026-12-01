@@ -173,6 +173,7 @@
       "kollision": true
     },
     "sbLaterne": {
+      "leuchtet": true,
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_3.png",
       "breite": 32,
       "hoehe": 64,
@@ -711,6 +712,8 @@
       "stil": "klassisch"
     },
     "sb18LeuchtturmRotWeiss": {
+      "leuchtet": true,
+      "lichtpunkt": [48, 35],
       "quelle": "spiel/eigene/leuchtturm_silicon.png",
       "breite": 96,
       "hoehe": 192,

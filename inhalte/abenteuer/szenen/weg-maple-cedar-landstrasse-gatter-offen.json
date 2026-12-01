@@ -4861,7 +4861,7 @@
       "feld": [95, 22],
       "eigenschaften": {
         "tun": "verkauft ihren Dachboden auf dem Hof",
-        "wann": "tag",
+        "wann": "arbeit",
         "sagt": "statist.wegMapleCedar.landstrasse.verkaeuferin",
         "blick": "rechts"
       }

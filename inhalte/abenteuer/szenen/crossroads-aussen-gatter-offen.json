@@ -510,6 +510,22 @@
       "feld": [33, 36]
     },
     {
+      "moebel": "mf4Laterne",
+      "feld": [4, 23]
+    },
+    {
+      "moebel": "mf4Laterne",
+      "feld": [28, 23]
+    },
+    {
+      "moebel": "mf4Laterne",
+      "feld": [42, 23]
+    },
+    {
+      "moebel": "mf4Laterne",
+      "feld": [56, 23]
+    },
+    {
       "moebel": "gt7ZaunOM",
       "feld": [57, 36],
       "bauteil_ok": true
@@ -1338,7 +1354,7 @@
       "feld": [31, 18],
       "eigenschaften": {
         "tun": "bringt Pakete die Schotterstraße hinunter",
-        "wann": "tag",
+        "wann": "arbeit",
         "von": "31,10",
         "bis": "31,21",
         "sagt": "statist.crossroads.aussen.postbote"

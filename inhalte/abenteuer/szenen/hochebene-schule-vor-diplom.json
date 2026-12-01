@@ -523,7 +523,7 @@
         "von": "36,28",
         "bis": "36,28",
         "tun": "hat Pausenaufsicht",
-        "wann": "tag",
+        "wann": "arbeit",
         "sagt": "statist.hochebene.schule.lehrerin"
       }
     },
@@ -547,7 +547,7 @@
         "von": "45,31",
         "bis": "45,31",
         "tun": "wartet am Schulbus",
-        "wann": "tag",
+        "wann": "arbeit",
         "sagt": "statist.hochebene.schule.busfahrerin"
       }
     },

@@ -189,6 +189,14 @@ Fehler melden.
 
 ### Spiel: überall, nebenbei beim Durchspielen
 
+- [ ] N2874. **Abendlicht (1.12.2026, 0.3.68):** Alle Karten um 19 Uhr angesehen. Abends
+      leuchten jetzt Laternen, Lagerfeuer, Stehlampen, Leuchttürme und Neonschilder mit warmem
+      Schein (ab etwa 18 Uhr, nachts voll); Lichtkegel durch Fenster sind abends aus. Neue
+      Laternen in Summit City, der Capital-Innenstadt und Crossroads. Bauarbeiter, Post, Markt,
+      Hafen und Schule machen um 18 Uhr Feierabend statt um 22 Uhr; Kellner, Eis, Angler und
+      Fotografen bleiben. Im Pinewood Camp liegt der Westweg eine Reihe höher, die rote Hütte
+      steht mit der Tür am Weg. Bekannt: Der Schein geht in Innenräumen noch durch Innenwände.
+      Schon umgesetzt, Widerspruch genügt. **Antwort:** „N2874 ok“ oder was abends stört.
 - [ ] N2873. **Lektorat Akt 2 bis 4 (1.12.2026):** Ganz gelesen, 13 Logikbrüche behoben, unter
       anderem: Juno wartet mit deinem grünen Rad nur, wenn Mrs. Albescu es dir geschenkt hat;
       Ambrose spricht im Wüstenzug nur, wenn der Klavierdeckel offen ist; Henri reagiert anders,

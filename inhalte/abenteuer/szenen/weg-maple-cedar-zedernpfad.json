@@ -2578,7 +2578,7 @@
       "feld": [68, 21],
       "eigenschaften": {
         "tun": "markiert kranke Bäume mit Kreide",
-        "wann": "tag",
+        "wann": "arbeit",
         "sagt": "statist.wegMapleCedar.zedernpfad.foersterin"
       }
     },

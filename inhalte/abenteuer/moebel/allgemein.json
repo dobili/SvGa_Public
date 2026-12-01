@@ -18,6 +18,7 @@
       ]
     },
     "laterne": {
+      "leuchtet": true,
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_5.png",
       "breite": 16,
       "hoehe": 64,
@@ -60,6 +61,7 @@
       "kollision": true
     },
     "stehlampe": {
+      "leuchtet": true,
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/2_LivingRoom_Black_Shadow_Singles_16x16/Living_Room_Black_Shadow_Singles_79.png",
       "breite": 16,
       "hoehe": 48,
@@ -284,6 +286,7 @@
       "kollision": true
     },
     "leselampe": {
+      "leuchtet": true,
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/2_LivingRoom_Black_Shadow_Singles_16x16/Living_Room_Black_Shadow_Singles_79.png",
       "breite": 16,
       "hoehe": 48,

@@ -150,6 +150,7 @@
       "kollision": true
     },
     "ccHaengelampe": {
+      "leuchtet": true,
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Singles/14_Basement_Singles/Basement_Singles_168.png",
       "breite": 16,
       "hoehe": 16,

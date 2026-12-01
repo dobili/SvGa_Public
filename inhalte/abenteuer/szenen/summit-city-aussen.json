@@ -215,6 +215,22 @@
       "feld": [44, 28]
     },
     {
+      "moebel": "laterne",
+      "feld": [36, 18]
+    },
+    {
+      "moebel": "laterne",
+      "feld": [60, 18]
+    },
+    {
+      "moebel": "laterne",
+      "feld": [12, 35]
+    },
+    {
+      "moebel": "laterne",
+      "feld": [37, 48]
+    },
+    {
       "moebel": "sc7Plakat",
       "feld": [42, 53]
     },
@@ -832,7 +848,7 @@
         "von": "66,23",
         "bis": "56,23",
         "tun": "bringt Pakete zur Post",
-        "wann": "tag",
+        "wann": "arbeit",
         "sagt": "statist.summitCity.aussen.brieftraeger"
       }
     },
@@ -844,7 +860,7 @@
         "von": "52,30",
         "bis": "52,30",
         "tun": "erklärt Touristen den Weg zum Gipfel",
-        "wann": "tag",
+        "wann": "arbeit",
         "sagt": "statist.summitCity.aussen.bergfuehrerin"
       }
     },

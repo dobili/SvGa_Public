@@ -13,11 +13,15 @@
  * (tageslicht.ts) von einer Lichtfarbe zur nächsten, wechselt dieselbe Fläche ihre Farbe in zwei
  * Sekunden, ohne Überblenden zweier Flächen (das hätte kurz doppelt gedunkelt). Gleiches Licht
  * wird nicht neu gesetzt.
+ * Abends und nachts geben dieselben Lichtquellen über dem Schleier einen warmen Schein
+ * (lampenschein.ts, Abendfotos 1.12.2026), stärker, je dunkler das Tageslicht.
  * Abhängigkeiten: Phaser, toenung.ts, kameraregie.ts (sichtbare Fläche bei vergrößernder Kamera),
- * lichtkarte.ts, lichtquellen.ts.
+ * lichtkarte.ts, lichtquellen.ts, lampenschein.ts.
  */
 import Phaser from "phaser";
 import { festerPunkt, sichtflaeche } from "./kameraregie";
+import { Lampenschein } from "./lampenschein";
+import { lampenscheinStaerke } from "./lampenscheinstaerke";
 import { Lichtkarte } from "./lichtkarte";
 import type { Lichtquelle } from "./lichtquellen";
 import { DUNKEL_DECKKRAFT, lichtkreis, type Licht, type Schleier } from "./toenung";
@@ -44,11 +48,15 @@ export class Toenungsschicht {
   private lampen: { liste: readonly Lichtquelle[]; breite: number; hoehe: number } | null = null;
   /** Dunkelheit mit Lampen, solange sie gezeigt wird. */
   private lichtkarte: Lichtkarte | null = null;
+  /** Warmer Schein der Lampen am Abend und in der Nacht (lampenschein.ts), über dem Schleier. */
+  private readonly schein: Lampenschein;
 
   constructor(
     private readonly szene: Phaser.Scene,
     private readonly kachel: number,
-  ) {}
+  ) {
+    this.schein = new Lampenschein(szene, TIEFE + 1);
+  }
 
   /** Lichtquellen der Karte (lichtquellen.ts) und ihre Größe in Pixeln; vor dem ersten `setze`. */
   setzeLichtquellen(
@@ -57,6 +65,7 @@ export class Toenungsschicht {
   ): void {
     const [breite, hoehe] = [karte.widthInPixels, karte.heightInPixels];
     this.lampen = liste.length > 0 ? { liste, breite, hoehe } : null;
+    this.schein.setzeLampen(liste, breite, hoehe);
   }
 
   /** Setzt das Licht neu (Tönung und Schleier) und ob der Held eine Laterne trägt. */
@@ -64,6 +73,7 @@ export class Toenungsschicht {
     const vorher = this.zuletzt;
     if (vorher && gleich(vorher.licht, licht) && vorher.laterne === laterne) return;
     this.zuletzt = { licht, laterne };
+    this.schein.zeige(lampenscheinStaerke(licht), !this.gesetzt);
     if (this.gleite(vorher?.licht ?? null, licht)) return;
     const sofort = !this.gesetzt;
     this.gesetzt = true;

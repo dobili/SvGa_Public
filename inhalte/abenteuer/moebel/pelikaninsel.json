@@ -519,6 +519,8 @@
       "begehbar_grund": "liegt im Wasser, dort läuft niemand"
     },
     "n4Leuchtfeuer": {
+      "leuchtet": true,
+      "lichtpunkt": [24, 19],
       "quelle": "spiel/eigene/leuchtfeuer.png",
       "breite": 48,
       "hoehe": 96,

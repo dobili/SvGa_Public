@@ -1410,7 +1410,7 @@
       "feld": [18, 53],
       "eigenschaften": {
         "tun": "verkauft Obst an den beiden linken Ständen",
-        "wann": "tag",
+        "wann": "arbeit",
         "von": "18,53",
         "bis": "18,53"
       }
@@ -1421,7 +1421,7 @@
       "feld": [28, 53],
       "eigenschaften": {
         "tun": "wiegt Möhren ab",
-        "wann": "tag",
+        "wann": "arbeit",
         "von": "28,53",
         "bis": "28,53"
       }
@@ -1432,7 +1432,7 @@
       "feld": [26, 54],
       "eigenschaften": {
         "tun": "Schulklasse mit Tablets auf Besichtigung",
-        "wann": "tag",
+        "wann": "arbeit",
         "von": "22,54",
         "bis": "30,55"
       }

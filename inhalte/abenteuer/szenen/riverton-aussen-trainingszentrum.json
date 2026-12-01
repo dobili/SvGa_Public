@@ -1574,7 +1574,7 @@
         "von": "22,38",
         "bis": "32,38",
         "tun": "trägt die Post die Water Street entlang",
-        "wann": "tag",
+        "wann": "arbeit",
         "sagt": "statist.riverton.aussen.brieftraegerin"
       }
     },
@@ -1611,7 +1611,7 @@
         "von": "59,36",
         "bis": "63,36",
         "tun": "fährt Kisten vom Kai ins Lagerhaus",
-        "wann": "tag",
+        "wann": "arbeit",
         "sagt": "statist.riverton.aussen.gabelstaplerfahrer"
       }
     },
@@ -1708,7 +1708,7 @@
         "von": "20,31",
         "bis": "20,31",
         "tun": "verkauft Obst und Gemüse an beiden Ständen",
-        "wann": "tag",
+        "wann": "arbeit",
         "blick": "links"
       }
     },
@@ -1720,7 +1720,7 @@
         "von": "19,34",
         "bis": "19,34",
         "tun": "wiegt am Obstkarren Trauben ab",
-        "wann": "tag"
+        "wann": "arbeit"
       }
     },
     {

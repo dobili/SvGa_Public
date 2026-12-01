@@ -213,6 +213,7 @@
         "von": "6,6",
         "bis": "6,6",
         "tun": "führt eine Schulklasse durch das Museum",
+        "wann": "arbeit",
         "sagt": "statist.ironwood.museum.lehrer"
       }
     },
@@ -224,7 +225,7 @@
         "von": "5,7",
         "bis": "5,7",
         "tun": "hört dem Lehrer zu",
-        "wann": "tag"
+        "wann": "arbeit"
       }
     },
     {
@@ -235,7 +236,7 @@
         "von": "6,8",
         "bis": "6,8",
         "tun": "hört dem Lehrer zu",
-        "wann": "tag",
+        "wann": "arbeit",
         "blick": "links"
       }
     },
@@ -247,7 +248,7 @@
         "von": "5,8",
         "bis": "5,8",
         "tun": "hört dem Lehrer zu",
-        "wann": "tag",
+        "wann": "arbeit",
         "blick": "rechts"
       }
     }

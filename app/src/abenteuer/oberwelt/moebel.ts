@@ -49,6 +49,8 @@ export interface Moebelangabe {
   readonly art?: string;
   /** Lichtquelle im Dunkeln (lichtquellen.ts): true markiert, false nimmt aus (ausgeschaltete Lampe). */
   readonly leuchtet?: boolean;
+  /** Wo im Bild das Licht sitzt, in Pixeln ab links oben (lichtquellen.ts); sonst die Mitte. */
+  readonly lichtpunkt?: readonly [number, number];
   /** Blickrichtung eines Sitzmöbels („links“, „unten“ …; sitzplatz.ts, blickDesSitzes). */
   readonly blick?: string;
   /** Waagrechte Anlagen: Seite des Endstücks; bei Betten die Seite des Kopfendes (sitzrichtung.ts). */

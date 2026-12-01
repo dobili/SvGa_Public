@@ -1037,7 +1037,7 @@
       "feld": [16, 19],
       "eigenschaften": {
         "tun": "fegt Laub vor dem Tor der Ranger-Station",
-        "wann": "tag",
+        "wann": "arbeit",
         "von": "14,19",
         "bis": "20,20",
         "sagt": "statist.wegSummitCrossroads.geysirbecken.praktikant"

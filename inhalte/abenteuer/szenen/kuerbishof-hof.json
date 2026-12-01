@@ -1555,7 +1555,7 @@
         "von": "41,19",
         "bis": "41,19",
         "tun": "trägt Kürbisse zum Wagen",
-        "wann": "tag",
+        "wann": "arbeit",
         "sagt": "statist.kuerbishof.hof.erntehelfer"
       }
     },
@@ -1592,7 +1592,7 @@
         "von": "35,24",
         "bis": "35,24",
         "tun": "lädt Heu vom Traktor",
-        "wann": "tag",
+        "wann": "arbeit",
         "sagt": "statist.kuerbishof.hof.traktorfahrer",
         "blick": "links",
         "rolle": "fahrer"

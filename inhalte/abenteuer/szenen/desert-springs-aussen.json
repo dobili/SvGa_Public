@@ -852,7 +852,7 @@
         "von": "50,31",
         "bis": "42,31",
         "tun": "trägt Pakete zum Postamt",
-        "wann": "tag",
+        "wann": "arbeit",
         "sagt": "statist.desertSprings.aussen.postbotin"
       }
     },
@@ -926,7 +926,7 @@
         "von": "21,33",
         "bis": "21,33",
         "tun": "schraubt an einem alten Pick-up",
-        "wann": "tag",
+        "wann": "arbeit",
         "blick": "links"
       }
     },

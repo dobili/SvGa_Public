@@ -1854,7 +1854,7 @@
         "von": "69,28",
         "bis": "76,28",
         "tun": "stapelt Fässer neben den Containern",
-        "wann": "tag"
+        "wann": "arbeit"
       }
     },
     {
@@ -1865,7 +1865,7 @@
         "von": "50,52",
         "bis": "60,52",
         "tun": "prüft die Weichen am Gleis",
-        "wann": "tag",
+        "wann": "arbeit",
         "sagt": "statist.ironwood.aussen.rangierer"
       }
     },
@@ -1877,7 +1877,7 @@
         "von": "60,28",
         "bis": "66,28",
         "tun": "wartet am Werkstor auf den Pförtner",
-        "wann": "tag",
+        "wann": "arbeit",
         "sagt": "statist.ironwood.aussen.lieferfahrer"
       }
     },
@@ -1969,7 +1969,7 @@
         "von": "41,39",
         "bis": "41,39",
         "tun": "verkauft Kohl und Kürbisse",
-        "wann": "tag",
+        "wann": "arbeit",
         "blick": "oben"
       }
     },
@@ -1993,7 +1993,7 @@
         "von": "52,39",
         "bis": "52,39",
         "tun": "ruft die Preise für Mais aus",
-        "wann": "tag",
+        "wann": "arbeit",
         "blick": "oben"
       }
     },
@@ -2005,7 +2005,7 @@
         "von": "41,44",
         "bis": "41,44",
         "tun": "stapelt Körbe mit Karotten",
-        "wann": "tag",
+        "wann": "arbeit",
         "blick": "oben"
       }
     },
@@ -2029,7 +2029,7 @@
         "von": "52,44",
         "bis": "52,44",
         "tun": "kassiert bei den Schichtarbeitern",
-        "wann": "tag",
+        "wann": "arbeit",
         "blick": "oben"
       }
     }

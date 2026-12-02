@@ -201,6 +201,19 @@ Fehler melden.
       Tagebuch auf der Gegnerseite: „Herausforderungen: n von 84“. Sie tragen deine
       PixelLab-Figuren aus Mappe 19 und haben eigene Porträts. Schon umgesetzt,
       Widerspruch genügt. **Antwort:** „N2875 ok“ oder was stört.
+- [ ] N2887. **Restbefunde der Karten (2.12.2026, 0.3.77):** Gras läuft jetzt weich und
+      geschwungen in Nadelboden, Sand, Fels und Sinter über statt in Kachelstufen (Pinewood Camp,
+      Hütten, Seeufer, Geysirbecken); die Insel im Pinewood Camp ist rund; Risse im Sinter und
+      Flecken auf den Platten der Capital-Innenstadt liegen nicht mehr in Reihen. Am Ortsausgang
+      von Maple Falls (Park, Flussweg) läuft der Gehweg im Bogen aus, der Stadtasphalt geht weich
+      in die Landstraße über. Der Parkteich ist rund. Logik: Zufahrt zum Lieferwagen am Deich mit
+      Landstraße nach Port Delacroix, gepflasterter Kanalkopf in Port Delacroix, Südstraße vor
+      den Häusern in Ghost Town, Gartenzäune in Maple Falls bis ans Bachufer, Stützrahmen über der
+      Weiche in der Goldmine weg. Lockport hat eine eigene Bäckerei (Fachwerk, Brezelschild). Auf
+      neun Brücken und Schleusentoren sperren die Geländer jetzt (Holzbrücken Maple Falls und
+      Cedar Creek, Brücke Riverton, Schleusen Lockport u. a.); auf schmalen Stegen noch nicht,
+      das braucht eine Änderung der Laufwege in der App. Bitte ansehen. Schon umgesetzt,
+      Widerspruch genügt. **Antwort:** „N2887 ok“ oder was nicht passt.
 - [ ] N2886. **Natürliche Felswände (2.12.2026, 0.3.75):** Die Felswände laufen nicht mehr
       schnurgerade, sondern schräg nach hinten und vorne, mit Vor- und Rücksprüngen; die
       Felsoberfläche ist unruhiger (Felsmassen, Klüfte, oben hell, unten dunkel). Am deutlichsten

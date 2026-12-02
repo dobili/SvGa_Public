@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 295,
+ "nextobjectid": 297,
  "layers": [
   {
    "id": 1,
@@ -9882,6 +9882,29 @@
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 320,
+     "y": 64,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 72
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 68,
+     "name": "mf4ZaunSeite",
+     "type": "moebel",
+     "x": 320,
      "y": 80,
      "width": 16,
      "height": 16,
@@ -9901,7 +9924,7 @@
      ]
     },
     {
-     "id": 68,
+     "id": 69,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 320,
@@ -9924,7 +9947,7 @@
      ]
     },
     {
-     "id": 69,
+     "id": 70,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 320,
@@ -9947,7 +9970,7 @@
      ]
     },
     {
-     "id": 70,
+     "id": 71,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 320,
@@ -9970,7 +9993,7 @@
      ]
     },
     {
-     "id": 71,
+     "id": 72,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 320,
@@ -9993,7 +10016,7 @@
      ]
     },
     {
-     "id": 72,
+     "id": 73,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 320,
@@ -10016,7 +10039,7 @@
      ]
     },
     {
-     "id": 73,
+     "id": 74,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 320,
@@ -10039,7 +10062,7 @@
      ]
     },
     {
-     "id": 74,
+     "id": 75,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 320,
@@ -10062,7 +10085,7 @@
      ]
     },
     {
-     "id": 75,
+     "id": 76,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 320,
@@ -10085,7 +10108,7 @@
      ]
     },
     {
-     "id": 76,
+     "id": 77,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 320,
@@ -10108,7 +10131,7 @@
      ]
     },
     {
-     "id": 77,
+     "id": 78,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 320,
@@ -10131,7 +10154,7 @@
      ]
     },
     {
-     "id": 78,
+     "id": 79,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 320,
@@ -10154,7 +10177,7 @@
      ]
     },
     {
-     "id": 79,
+     "id": 80,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 320,
@@ -10177,7 +10200,7 @@
      ]
     },
     {
-     "id": 80,
+     "id": 81,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 320,
@@ -10200,7 +10223,7 @@
      ]
     },
     {
-     "id": 81,
+     "id": 82,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 320,
@@ -10223,7 +10246,7 @@
      ]
     },
     {
-     "id": 82,
+     "id": 83,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 320,
@@ -10246,7 +10269,7 @@
      ]
     },
     {
-     "id": 83,
+     "id": 84,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 320,
@@ -10269,7 +10292,7 @@
      ]
     },
     {
-     "id": 84,
+     "id": 85,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 320,
@@ -10292,7 +10315,30 @@
      ]
     },
     {
-     "id": 85,
+     "id": 86,
+     "name": "mf4ZaunSeite",
+     "type": "moebel",
+     "x": 480,
+     "y": 64,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 72
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 87,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 480,
@@ -10315,7 +10361,7 @@
      ]
     },
     {
-     "id": 86,
+     "id": 88,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 480,
@@ -10338,7 +10384,7 @@
      ]
     },
     {
-     "id": 87,
+     "id": 89,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 480,
@@ -10361,7 +10407,7 @@
      ]
     },
     {
-     "id": 88,
+     "id": 90,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 480,
@@ -10384,7 +10430,7 @@
      ]
     },
     {
-     "id": 89,
+     "id": 91,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 480,
@@ -10407,7 +10453,7 @@
      ]
     },
     {
-     "id": 90,
+     "id": 92,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 480,
@@ -10430,7 +10476,7 @@
      ]
     },
     {
-     "id": 91,
+     "id": 93,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 480,
@@ -10453,7 +10499,7 @@
      ]
     },
     {
-     "id": 92,
+     "id": 94,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 480,
@@ -10476,7 +10522,7 @@
      ]
     },
     {
-     "id": 93,
+     "id": 95,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 480,
@@ -10499,7 +10545,7 @@
      ]
     },
     {
-     "id": 94,
+     "id": 96,
      "name": "mf4ZaunEckeLinks",
      "type": "moebel",
      "x": 16,
@@ -10522,7 +10568,7 @@
      ]
     },
     {
-     "id": 95,
+     "id": 97,
      "name": "mf4ZaunEckeRechts",
      "type": "moebel",
      "x": 32,
@@ -10545,7 +10591,7 @@
      ]
     },
     {
-     "id": 96,
+     "id": 98,
      "name": "mf4Briefkasten",
      "type": "moebel",
      "x": 80,
@@ -10568,7 +10614,7 @@
      ]
     },
     {
-     "id": 97,
+     "id": 99,
      "name": "mf4ZaunEckeLinks",
      "type": "moebel",
      "x": 96,
@@ -10591,7 +10637,7 @@
      ]
     },
     {
-     "id": 98,
+     "id": 100,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 112,
@@ -10614,7 +10660,7 @@
      ]
     },
     {
-     "id": 99,
+     "id": 101,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 128,
@@ -10637,7 +10683,7 @@
      ]
     },
     {
-     "id": 100,
+     "id": 102,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 144,
@@ -10660,7 +10706,7 @@
      ]
     },
     {
-     "id": 101,
+     "id": 103,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 160,
@@ -10683,7 +10729,7 @@
      ]
     },
     {
-     "id": 102,
+     "id": 104,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 176,
@@ -10706,7 +10752,7 @@
      ]
     },
     {
-     "id": 103,
+     "id": 105,
      "name": "mf4ZaunEckeRechts",
      "type": "moebel",
      "x": 192,
@@ -10729,7 +10775,7 @@
      ]
     },
     {
-     "id": 104,
+     "id": 106,
      "name": "mf4Briefkasten",
      "type": "moebel",
      "x": 240,
@@ -10752,7 +10798,7 @@
      ]
     },
     {
-     "id": 105,
+     "id": 107,
      "name": "mf4ZaunEckeLinks",
      "type": "moebel",
      "x": 256,
@@ -10775,7 +10821,7 @@
      ]
     },
     {
-     "id": 106,
+     "id": 108,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 272,
@@ -10798,7 +10844,7 @@
      ]
     },
     {
-     "id": 107,
+     "id": 109,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 288,
@@ -10821,7 +10867,7 @@
      ]
     },
     {
-     "id": 108,
+     "id": 110,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 304,
@@ -10844,7 +10890,7 @@
      ]
     },
     {
-     "id": 109,
+     "id": 111,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 320,
@@ -10867,7 +10913,7 @@
      ]
     },
     {
-     "id": 110,
+     "id": 112,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 336,
@@ -10890,7 +10936,7 @@
      ]
     },
     {
-     "id": 111,
+     "id": 113,
      "name": "mf4ZaunEckeRechts",
      "type": "moebel",
      "x": 352,
@@ -10913,7 +10959,7 @@
      ]
     },
     {
-     "id": 112,
+     "id": 114,
      "name": "mf4Briefkasten",
      "type": "moebel",
      "x": 400,
@@ -10936,7 +10982,7 @@
      ]
     },
     {
-     "id": 113,
+     "id": 115,
      "name": "mf4ZaunEckeLinks",
      "type": "moebel",
      "x": 416,
@@ -10959,7 +11005,7 @@
      ]
     },
     {
-     "id": 114,
+     "id": 116,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 432,
@@ -10982,7 +11028,7 @@
      ]
     },
     {
-     "id": 115,
+     "id": 117,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 448,
@@ -11005,7 +11051,7 @@
      ]
     },
     {
-     "id": 116,
+     "id": 118,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 464,
@@ -11028,7 +11074,7 @@
      ]
     },
     {
-     "id": 117,
+     "id": 119,
      "name": "mf4ZaunEckeRechts",
      "type": "moebel",
      "x": 480,
@@ -11051,7 +11097,7 @@
      ]
     },
     {
-     "id": 118,
+     "id": 120,
      "name": "mfBushaltestelle",
      "type": "moebel",
      "x": 912,
@@ -11074,7 +11120,7 @@
      ]
     },
     {
-     "id": 119,
+     "id": 121,
      "name": "mf27Parkbank",
      "type": "moebel",
      "x": 884,
@@ -11112,7 +11158,7 @@
      ]
     },
     {
-     "id": 120,
+     "id": 122,
      "name": "mfMuelltonne",
      "type": "moebel",
      "x": 992,
@@ -11135,7 +11181,7 @@
      ]
     },
     {
-     "id": 121,
+     "id": 123,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 128,
@@ -11158,7 +11204,7 @@
      ]
     },
     {
-     "id": 122,
+     "id": 124,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 272,
@@ -11181,7 +11227,7 @@
      ]
     },
     {
-     "id": 123,
+     "id": 125,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 384,
@@ -11204,7 +11250,7 @@
      ]
     },
     {
-     "id": 124,
+     "id": 126,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 528,
@@ -11227,7 +11273,7 @@
      ]
     },
     {
-     "id": 125,
+     "id": 127,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 624,
@@ -11250,7 +11296,7 @@
      ]
     },
     {
-     "id": 126,
+     "id": 128,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 720,
@@ -11273,7 +11319,7 @@
      ]
     },
     {
-     "id": 127,
+     "id": 129,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 816,
@@ -11296,7 +11342,7 @@
      ]
     },
     {
-     "id": 128,
+     "id": 130,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 928,
@@ -11319,7 +11365,7 @@
      ]
     },
     {
-     "id": 129,
+     "id": 131,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 992,
@@ -11342,7 +11388,7 @@
      ]
     },
     {
-     "id": 130,
+     "id": 132,
      "name": "mf4BuschKlein",
      "type": "moebel",
      "x": 448,
@@ -11365,7 +11411,7 @@
      ]
     },
     {
-     "id": 131,
+     "id": 133,
      "name": "mf4BuschKlein",
      "type": "moebel",
      "x": 624,
@@ -11388,7 +11434,7 @@
      ]
     },
     {
-     "id": 132,
+     "id": 134,
      "name": "mf5ZaunEckeObenLinks",
      "type": "moebel",
      "x": 784,
@@ -11411,7 +11457,7 @@
      ]
     },
     {
-     "id": 133,
+     "id": 135,
      "name": "mf5ZaunEckeObenRechts",
      "type": "moebel",
      "x": 896,
@@ -11434,7 +11480,7 @@
      ]
     },
     {
-     "id": 134,
+     "id": 136,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 800,
@@ -11457,7 +11503,7 @@
      ]
     },
     {
-     "id": 135,
+     "id": 137,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 816,
@@ -11480,7 +11526,7 @@
      ]
     },
     {
-     "id": 136,
+     "id": 138,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 832,
@@ -11503,7 +11549,7 @@
      ]
     },
     {
-     "id": 137,
+     "id": 139,
      "name": "mf4ZaunEckeRechts",
      "type": "moebel",
      "x": 848,
@@ -11526,7 +11572,7 @@
      ]
     },
     {
-     "id": 138,
+     "id": 140,
      "name": "mf5ZaunSeiteLinks",
      "type": "moebel",
      "x": 784,
@@ -11540,52 +11586,6 @@
        "name": "tiefe",
        "type": "int",
        "value": 520
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 139,
-     "name": "mf5ZaunSeiteLinks",
-     "type": "moebel",
-     "x": 784,
-     "y": 528,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 536
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 140,
-     "name": "mf5ZaunSeiteLinks",
-     "type": "moebel",
-     "x": 784,
-     "y": 544,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 552
       },
       {
        "name": "kollision",
@@ -11599,6 +11599,52 @@
      "name": "mf5ZaunSeiteLinks",
      "type": "moebel",
      "x": 784,
+     "y": 528,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 536
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 142,
+     "name": "mf5ZaunSeiteLinks",
+     "type": "moebel",
+     "x": 784,
+     "y": 544,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 552
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 143,
+     "name": "mf5ZaunSeiteLinks",
+     "type": "moebel",
+     "x": 784,
      "y": 560,
      "width": 16,
      "height": 16,
@@ -11618,7 +11664,7 @@
      ]
     },
     {
-     "id": 142,
+     "id": 144,
      "name": "mf5ZaunSeiteLinks",
      "type": "moebel",
      "x": 784,
@@ -11641,7 +11687,7 @@
      ]
     },
     {
-     "id": 143,
+     "id": 145,
      "name": "mf5ZaunSeiteLinks",
      "type": "moebel",
      "x": 784,
@@ -11664,7 +11710,7 @@
      ]
     },
     {
-     "id": 144,
+     "id": 146,
      "name": "mf5ZaunSeiteLinks",
      "type": "moebel",
      "x": 784,
@@ -11687,7 +11733,7 @@
      ]
     },
     {
-     "id": 145,
+     "id": 147,
      "name": "mf5ZaunSeiteLinks",
      "type": "moebel",
      "x": 784,
@@ -11710,7 +11756,7 @@
      ]
     },
     {
-     "id": 146,
+     "id": 148,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 896,
@@ -11733,7 +11779,7 @@
      ]
     },
     {
-     "id": 147,
+     "id": 149,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 896,
@@ -11756,7 +11802,7 @@
      ]
     },
     {
-     "id": 148,
+     "id": 150,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 896,
@@ -11779,7 +11825,7 @@
      ]
     },
     {
-     "id": 149,
+     "id": 151,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 896,
@@ -11802,7 +11848,7 @@
      ]
     },
     {
-     "id": 150,
+     "id": 152,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 896,
@@ -11825,7 +11871,7 @@
      ]
     },
     {
-     "id": 151,
+     "id": 153,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 896,
@@ -11848,7 +11894,7 @@
      ]
     },
     {
-     "id": 152,
+     "id": 154,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 896,
@@ -11871,7 +11917,7 @@
      ]
     },
     {
-     "id": 153,
+     "id": 155,
      "name": "mf4ZaunSeite",
      "type": "moebel",
      "x": 896,
@@ -11894,7 +11940,7 @@
      ]
     },
     {
-     "id": 154,
+     "id": 156,
      "name": "mf4ZaunEckeLinks",
      "type": "moebel",
      "x": 784,
@@ -11917,7 +11963,7 @@
      ]
     },
     {
-     "id": 155,
+     "id": 157,
      "name": "mf4ZaunEckeRechts",
      "type": "moebel",
      "x": 896,
@@ -11940,7 +11986,7 @@
      ]
     },
     {
-     "id": 156,
+     "id": 158,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 800,
@@ -11963,7 +12009,7 @@
      ]
     },
     {
-     "id": 157,
+     "id": 159,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 816,
@@ -11986,7 +12032,7 @@
      ]
     },
     {
-     "id": 158,
+     "id": 160,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 832,
@@ -12009,7 +12055,7 @@
      ]
     },
     {
-     "id": 159,
+     "id": 161,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 848,
@@ -12032,7 +12078,7 @@
      ]
     },
     {
-     "id": 160,
+     "id": 162,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 864,
@@ -12055,7 +12101,7 @@
      ]
     },
     {
-     "id": 161,
+     "id": 163,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 880,
@@ -12078,7 +12124,7 @@
      ]
     },
     {
-     "id": 162,
+     "id": 164,
      "name": "mf27Parkbank",
      "type": "moebel",
      "x": 804,
@@ -12116,7 +12162,7 @@
      ]
     },
     {
-     "id": 163,
+     "id": 165,
      "name": "mf4Abfalleimer",
      "type": "moebel",
      "x": 832,
@@ -12139,7 +12185,7 @@
      ]
     },
     {
-     "id": 164,
+     "id": 166,
      "name": "mf4Sandkasten",
      "type": "moebel",
      "x": 800,
@@ -12162,7 +12208,7 @@
      ]
     },
     {
-     "id": 165,
+     "id": 167,
      "name": "mf4Klettergeruest",
      "type": "moebel",
      "x": 848,
@@ -12185,7 +12231,7 @@
      ]
     },
     {
-     "id": 166,
+     "id": 168,
      "name": "mf4Schaukel",
      "type": "moebel",
      "x": 864,
@@ -12208,7 +12254,7 @@
      ]
     },
     {
-     "id": 167,
+     "id": 169,
      "name": "pd6HausGruen2",
      "type": "moebel",
      "x": 496,
@@ -12246,7 +12292,7 @@
      ]
     },
     {
-     "id": 168,
+     "id": 170,
      "name": "mf4ZaunEckeLinks",
      "type": "moebel",
      "x": 112,
@@ -12269,7 +12315,7 @@
      ]
     },
     {
-     "id": 169,
+     "id": 171,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 128,
@@ -12292,7 +12338,7 @@
      ]
     },
     {
-     "id": 170,
+     "id": 172,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 144,
@@ -12315,7 +12361,7 @@
      ]
     },
     {
-     "id": 171,
+     "id": 173,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 160,
@@ -12338,7 +12384,7 @@
      ]
     },
     {
-     "id": 172,
+     "id": 174,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 176,
@@ -12361,7 +12407,7 @@
      ]
     },
     {
-     "id": 173,
+     "id": 175,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 192,
@@ -12384,7 +12430,7 @@
      ]
     },
     {
-     "id": 174,
+     "id": 176,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 208,
@@ -12407,7 +12453,7 @@
      ]
     },
     {
-     "id": 175,
+     "id": 177,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 224,
@@ -12430,7 +12476,7 @@
      ]
     },
     {
-     "id": 176,
+     "id": 178,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 240,
@@ -12453,7 +12499,7 @@
      ]
     },
     {
-     "id": 177,
+     "id": 179,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 256,
@@ -12476,7 +12522,7 @@
      ]
     },
     {
-     "id": 178,
+     "id": 180,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 272,
@@ -12499,7 +12545,7 @@
      ]
     },
     {
-     "id": 179,
+     "id": 181,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 288,
@@ -12522,7 +12568,7 @@
      ]
     },
     {
-     "id": 180,
+     "id": 182,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 304,
@@ -12545,7 +12591,7 @@
      ]
     },
     {
-     "id": 181,
+     "id": 183,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 320,
@@ -12568,7 +12614,7 @@
      ]
     },
     {
-     "id": 182,
+     "id": 184,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 336,
@@ -12591,7 +12637,7 @@
      ]
     },
     {
-     "id": 183,
+     "id": 185,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 352,
@@ -12614,7 +12660,7 @@
      ]
     },
     {
-     "id": 184,
+     "id": 186,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 368,
@@ -12637,7 +12683,7 @@
      ]
     },
     {
-     "id": 185,
+     "id": 187,
      "name": "mf4ZaunEckeRechts",
      "type": "moebel",
      "x": 400,
@@ -12660,7 +12706,7 @@
      ]
     },
     {
-     "id": 186,
+     "id": 188,
      "name": "mf4ZaunEckeLinks",
      "type": "moebel",
      "x": 448,
@@ -12683,7 +12729,7 @@
      ]
     },
     {
-     "id": 187,
+     "id": 189,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 464,
@@ -12706,7 +12752,7 @@
      ]
     },
     {
-     "id": 188,
+     "id": 190,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 480,
@@ -12729,7 +12775,7 @@
      ]
     },
     {
-     "id": 189,
+     "id": 191,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 496,
@@ -12752,7 +12798,7 @@
      ]
     },
     {
-     "id": 190,
+     "id": 192,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 512,
@@ -12775,7 +12821,7 @@
      ]
     },
     {
-     "id": 191,
+     "id": 193,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 528,
@@ -12798,7 +12844,7 @@
      ]
     },
     {
-     "id": 192,
+     "id": 194,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 544,
@@ -12821,7 +12867,7 @@
      ]
     },
     {
-     "id": 193,
+     "id": 195,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 560,
@@ -12844,7 +12890,7 @@
      ]
     },
     {
-     "id": 194,
+     "id": 196,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 576,
@@ -12867,7 +12913,7 @@
      ]
     },
     {
-     "id": 195,
+     "id": 197,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 592,
@@ -12890,7 +12936,7 @@
      ]
     },
     {
-     "id": 196,
+     "id": 198,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 608,
@@ -12913,7 +12959,7 @@
      ]
     },
     {
-     "id": 197,
+     "id": 199,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 624,
@@ -12936,7 +12982,7 @@
      ]
     },
     {
-     "id": 198,
+     "id": 200,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 640,
@@ -12959,7 +13005,7 @@
      ]
     },
     {
-     "id": 199,
+     "id": 201,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 656,
@@ -12982,7 +13028,7 @@
      ]
     },
     {
-     "id": 200,
+     "id": 202,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 672,
@@ -13005,7 +13051,7 @@
      ]
     },
     {
-     "id": 201,
+     "id": 203,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 688,
@@ -13028,7 +13074,7 @@
      ]
     },
     {
-     "id": 202,
+     "id": 204,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 704,
@@ -13051,7 +13097,7 @@
      ]
     },
     {
-     "id": 203,
+     "id": 205,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 720,
@@ -13074,7 +13120,7 @@
      ]
     },
     {
-     "id": 204,
+     "id": 206,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 736,
@@ -13097,7 +13143,7 @@
      ]
     },
     {
-     "id": 205,
+     "id": 207,
      "name": "mf4ZaunEckeRechts",
      "type": "moebel",
      "x": 752,
@@ -13120,7 +13166,7 @@
      ]
     },
     {
-     "id": 206,
+     "id": 208,
      "name": "mf27Parkbank",
      "type": "moebel",
      "x": 868,
@@ -13158,7 +13204,7 @@
      ]
     },
     {
-     "id": 207,
+     "id": 209,
      "name": "mf7Gartenhaus",
      "type": "moebel",
      "x": 224,
@@ -13181,7 +13227,7 @@
      ]
     },
     {
-     "id": 208,
+     "id": 210,
      "name": "mf7Gartenhaus",
      "type": "moebel",
      "x": 48,
@@ -13204,7 +13250,7 @@
      ]
     },
     {
-     "id": 209,
+     "id": 211,
      "name": "mf4Rutsche",
      "type": "moebel",
      "x": 800,
@@ -13227,7 +13273,7 @@
      ]
     },
     {
-     "id": 210,
+     "id": 212,
      "name": "mf10SchildVerkauf",
      "type": "moebel",
      "x": 592,
@@ -13250,7 +13296,7 @@
      ]
     },
     {
-     "id": 211,
+     "id": 213,
      "name": "cc4Hecke",
      "type": "moebel",
      "x": 112,
@@ -13273,7 +13319,7 @@
      ]
     },
     {
-     "id": 212,
+     "id": 214,
      "name": "cc4Hecke",
      "type": "moebel",
      "x": 144,
@@ -13296,7 +13342,7 @@
      ]
     },
     {
-     "id": 213,
+     "id": 215,
      "name": "cc4Hecke",
      "type": "moebel",
      "x": 176,
@@ -13319,7 +13365,7 @@
      ]
     },
     {
-     "id": 214,
+     "id": 216,
      "name": "cc4Hecke",
      "type": "moebel",
      "x": 288,
@@ -13342,7 +13388,7 @@
      ]
     },
     {
-     "id": 215,
+     "id": 217,
      "name": "cc4Hecke",
      "type": "moebel",
      "x": 320,
@@ -13365,7 +13411,7 @@
      ]
     },
     {
-     "id": 216,
+     "id": 218,
      "name": "cc4Hecke",
      "type": "moebel",
      "x": 352,
@@ -13388,7 +13434,7 @@
      ]
     },
     {
-     "id": 217,
+     "id": 219,
      "name": "cc4Hecke",
      "type": "moebel",
      "x": 464,
@@ -13411,7 +13457,7 @@
      ]
     },
     {
-     "id": 218,
+     "id": 220,
      "name": "cc4Hecke",
      "type": "moebel",
      "x": 496,
@@ -13434,7 +13480,7 @@
      ]
     },
     {
-     "id": 219,
+     "id": 221,
      "name": "cc4Hecke",
      "type": "moebel",
      "x": 528,
@@ -13457,7 +13503,7 @@
      ]
     },
     {
-     "id": 220,
+     "id": 222,
      "name": "cc4Hecke",
      "type": "moebel",
      "x": 560,
@@ -13480,7 +13526,7 @@
      ]
     },
     {
-     "id": 221,
+     "id": 223,
      "name": "cc4Hecke",
      "type": "moebel",
      "x": 656,
@@ -13503,7 +13549,7 @@
      ]
     },
     {
-     "id": 222,
+     "id": 224,
      "name": "cc4Hecke",
      "type": "moebel",
      "x": 688,
@@ -13526,7 +13572,7 @@
      ]
     },
     {
-     "id": 223,
+     "id": 225,
      "name": "cc4Hecke",
      "type": "moebel",
      "x": 720,
@@ -13549,7 +13595,7 @@
      ]
     },
     {
-     "id": 224,
+     "id": 226,
      "name": "cc4Hecke",
      "type": "moebel",
      "x": 752,
@@ -13572,7 +13618,7 @@
      ]
     },
     {
-     "id": 225,
+     "id": 227,
      "name": "mf2Blumenbeet",
      "type": "moebel",
      "x": 192,
@@ -13595,7 +13641,7 @@
      ]
     },
     {
-     "id": 226,
+     "id": 228,
      "name": "mf4BaumGruen",
      "type": "moebel",
      "x": 192,
@@ -13618,7 +13664,7 @@
      ]
     },
     {
-     "id": 227,
+     "id": 229,
      "name": "pd6HausGruen",
      "type": "moebel",
      "x": 896,
@@ -13656,7 +13702,7 @@
      ]
     },
     {
-     "id": 228,
+     "id": 230,
      "name": "mf4BaumGruen",
      "type": "moebel",
      "x": 976,
@@ -13679,7 +13725,7 @@
      ]
     },
     {
-     "id": 229,
+     "id": 231,
      "name": "mf10SchildSackgasse",
      "type": "moebel",
      "x": 32,
@@ -13702,7 +13748,7 @@
      ]
     },
     {
-     "id": 230,
+     "id": 232,
      "name": "mf11HausHintenBBlau",
      "type": "moebel",
      "x": 48,
@@ -13740,7 +13786,7 @@
      ]
     },
     {
-     "id": 231,
+     "id": 233,
      "name": "mf11HausHintenBRot",
      "type": "moebel",
      "x": 288,
@@ -13778,7 +13824,7 @@
      ]
     },
     {
-     "id": 232,
+     "id": 234,
      "name": "mf11HausHintenBBraun",
      "type": "moebel",
      "x": 480,
@@ -13816,7 +13862,7 @@
      ]
     },
     {
-     "id": 233,
+     "id": 235,
      "name": "mf01HausHintenBGelb",
      "type": "moebel",
      "x": 656,
@@ -13854,7 +13900,7 @@
      ]
     },
     {
-     "id": 234,
+     "id": 236,
      "name": "mf12Kreidebrett",
      "type": "moebel",
      "x": 240,
@@ -13882,7 +13928,7 @@
      ]
     },
     {
-     "id": 235,
+     "id": 237,
      "name": "mf3StuhlDunkelRechts",
      "type": "moebel",
      "x": 48,
@@ -13905,7 +13951,7 @@
      ]
     },
     {
-     "id": 236,
+     "id": 238,
      "name": "mf3StuhlDunkelLinks",
      "type": "moebel",
      "x": 80,
@@ -13928,7 +13974,7 @@
      ]
     },
     {
-     "id": 237,
+     "id": 239,
      "name": "mf12KreidebrettSpringer",
      "type": "moebel",
      "x": 240,
@@ -13956,7 +14002,7 @@
      ]
     },
     {
-     "id": 238,
+     "id": 240,
      "name": "fz11LkwRechts",
      "type": "moebel",
      "x": 96,
@@ -13999,7 +14045,7 @@
      ]
     },
     {
-     "id": 239,
+     "id": 241,
      "name": "mf12SchachtischVeranda",
      "type": "moebel",
      "x": 64,
@@ -14027,7 +14073,7 @@
      ]
     },
     {
-     "id": 240,
+     "id": 242,
      "name": "mf3BrettKlein",
      "type": "moebel",
      "x": 66,
@@ -14055,7 +14101,7 @@
      ]
     },
     {
-     "id": 241,
+     "id": 243,
      "name": "cc4Hecke",
      "type": "moebel",
      "x": 0,
@@ -14078,7 +14124,7 @@
      ]
     },
     {
-     "id": 242,
+     "id": 244,
      "name": "mf12FahrradKopfueber",
      "type": "moebel",
      "x": 464,
@@ -14106,7 +14152,7 @@
      ]
     },
     {
-     "id": 243,
+     "id": 245,
      "name": "mf12FahrradSteht",
      "type": "moebel",
      "x": 464,
@@ -14134,56 +14180,10 @@
      ]
     },
     {
-     "id": 244,
-     "name": "cc4Hecke",
-     "type": "moebel",
-     "x": 0,
-     "y": 672,
-     "width": 32,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 680
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 245,
-     "name": "cc4Hecke",
-     "type": "moebel",
-     "x": 32,
-     "y": 672,
-     "width": 32,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 680
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
      "id": 246,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 64,
+     "x": 0,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14206,7 +14206,7 @@
      "id": 247,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 96,
+     "x": 32,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14229,7 +14229,7 @@
      "id": 248,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 128,
+     "x": 64,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14252,7 +14252,7 @@
      "id": 249,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 160,
+     "x": 96,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14275,7 +14275,7 @@
      "id": 250,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 192,
+     "x": 128,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14298,7 +14298,7 @@
      "id": 251,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 224,
+     "x": 160,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14321,7 +14321,7 @@
      "id": 252,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 256,
+     "x": 192,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14344,7 +14344,7 @@
      "id": 253,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 288,
+     "x": 224,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14367,7 +14367,7 @@
      "id": 254,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 320,
+     "x": 256,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14390,7 +14390,7 @@
      "id": 255,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 352,
+     "x": 288,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14413,7 +14413,7 @@
      "id": 256,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 384,
+     "x": 320,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14436,7 +14436,7 @@
      "id": 257,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 416,
+     "x": 352,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14459,7 +14459,7 @@
      "id": 258,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 448,
+     "x": 384,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14482,7 +14482,7 @@
      "id": 259,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 480,
+     "x": 416,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14505,7 +14505,7 @@
      "id": 260,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 512,
+     "x": 448,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14528,7 +14528,7 @@
      "id": 261,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 544,
+     "x": 480,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14551,7 +14551,7 @@
      "id": 262,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 576,
+     "x": 512,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14574,7 +14574,7 @@
      "id": 263,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 608,
+     "x": 544,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14597,7 +14597,7 @@
      "id": 264,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 640,
+     "x": 576,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14620,7 +14620,7 @@
      "id": 265,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 672,
+     "x": 608,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14643,7 +14643,7 @@
      "id": 266,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 704,
+     "x": 640,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14666,7 +14666,7 @@
      "id": 267,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 736,
+     "x": 672,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14689,7 +14689,7 @@
      "id": 268,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 768,
+     "x": 704,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14712,7 +14712,7 @@
      "id": 269,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 800,
+     "x": 736,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14735,7 +14735,7 @@
      "id": 270,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 832,
+     "x": 768,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14758,7 +14758,7 @@
      "id": 271,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 864,
+     "x": 800,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14781,7 +14781,7 @@
      "id": 272,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 896,
+     "x": 832,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14804,7 +14804,7 @@
      "id": 273,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 928,
+     "x": 864,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14827,7 +14827,7 @@
      "id": 274,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 960,
+     "x": 896,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14850,7 +14850,7 @@
      "id": 275,
      "name": "cc4Hecke",
      "type": "moebel",
-     "x": 992,
+     "x": 928,
      "y": 672,
      "width": 32,
      "height": 16,
@@ -14871,6 +14871,52 @@
     },
     {
      "id": 276,
+     "name": "cc4Hecke",
+     "type": "moebel",
+     "x": 960,
+     "y": 672,
+     "width": 32,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 680
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 277,
+     "name": "cc4Hecke",
+     "type": "moebel",
+     "x": 992,
+     "y": 672,
+     "width": 32,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 680
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 278,
      "name": "bkAsphalt",
      "type": "moebel",
      "x": 48,
@@ -14893,7 +14939,7 @@
      ]
     },
     {
-     "id": 277,
+     "id": 279,
      "name": "bkAsphalt",
      "type": "moebel",
      "x": 64,
@@ -14916,7 +14962,7 @@
      ]
     },
     {
-     "id": 278,
+     "id": 280,
      "name": "bkAsphalt",
      "type": "moebel",
      "x": 80,
@@ -14939,7 +14985,7 @@
      ]
     },
     {
-     "id": 279,
+     "id": 281,
      "name": "cc4Hecke",
      "type": "moebel",
      "x": 0,
@@ -14962,7 +15008,7 @@
      ]
     },
     {
-     "id": 280,
+     "id": 282,
      "name": "cc4Hecke",
      "type": "moebel",
      "x": 0,
@@ -14985,7 +15031,7 @@
      ]
     },
     {
-     "id": 281,
+     "id": 283,
      "name": "cc4Hecke",
      "type": "moebel",
      "x": 0,
@@ -15008,7 +15054,7 @@
      ]
     },
     {
-     "id": 282,
+     "id": 284,
      "name": "cc4Hecke",
      "type": "moebel",
      "x": 0,
@@ -15031,7 +15077,7 @@
      ]
     },
     {
-     "id": 283,
+     "id": 285,
      "name": "cc4Hecke",
      "type": "moebel",
      "x": 0,
@@ -15054,7 +15100,7 @@
      ]
     },
     {
-     "id": 284,
+     "id": 286,
      "name": "mf20GartentorEisenOffenVorgarten",
      "type": "moebel",
      "x": 46,
@@ -15077,7 +15123,7 @@
      ]
     },
     {
-     "id": 285,
+     "id": 287,
      "name": "mf20GartentorEisenZuVorgarten",
      "type": "moebel",
      "x": 192,
@@ -15100,7 +15146,7 @@
      ]
     },
     {
-     "id": 286,
+     "id": 288,
      "name": "mf20GartentorEisenZuVorgarten",
      "type": "moebel",
      "x": 352,
@@ -15123,7 +15169,7 @@
      ]
     },
     {
-     "id": 287,
+     "id": 289,
      "name": "mf20GartentorEisenOffen",
      "type": "moebel",
      "x": 414,
@@ -15146,7 +15192,7 @@
      ]
     },
     {
-     "id": 288,
+     "id": 290,
      "name": "mf20GartentorEisenOffenSchmal",
      "type": "moebel",
      "x": 862,
@@ -15169,7 +15215,7 @@
      ]
     },
     {
-     "id": 289,
+     "id": 291,
      "name": "mf4ZaunMitte",
      "type": "moebel",
      "x": 384,
@@ -15192,7 +15238,7 @@
      ]
     },
     {
-     "id": 290,
+     "id": 292,
      "name": "mf4BaumRot",
      "type": "moebel",
      "x": 608,
@@ -15215,7 +15261,7 @@
      ]
     },
     {
-     "id": 291,
+     "id": 293,
      "name": "mf4Busch",
      "type": "moebel",
      "x": 368,
@@ -15238,7 +15284,7 @@
      ]
     },
     {
-     "id": 292,
+     "id": 294,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 494,
@@ -15261,7 +15307,7 @@
      ]
     },
     {
-     "id": 293,
+     "id": 295,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 562,
@@ -15284,7 +15330,7 @@
      ]
     },
     {
-     "id": 294,
+     "id": 296,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 582,

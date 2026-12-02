@@ -70,6 +70,13 @@ def gleicher_boden(
     return nachbar == zeichen or nachbar == WASSER or nachbar not in TRENNT
 
 
+def variantenwurf(x: int, y: int) -> int:
+    """Fester, gut gemischter Zufall (0 bis 65535) je Feld für die Wahl einer Bodenvariante."""
+    wert = (x * 374761393 + y * 668265263) & 0xFFFFFFFF
+    wert = ((wert ^ (wert >> 13)) * 1274126177) & 0xFFFFFFFF
+    return (wert ^ (wert >> 16)) & 0xFFFF
+
+
 def bodenfeld(
     art: dict, zeilen: list[str], x: int, y: int, bruecken: frozenset[str] = frozenset()
 ) -> list[int]:
@@ -108,8 +115,10 @@ def bodenfeld(
     if "textur" in art:
         return texturfeld(art, x, y)
     if "varianten" in art:
-        # Fest je Ort (kein echter Zufall), damit das Bild bei jedem Bau gleich bleibt.
-        return art["varianten"][(x * 7349 + y * 1931 + x * y * 13) % len(art["varianten"])]
+        # Fest je Ort (kein echter Zufall), damit das Bild bei jedem Bau gleich bleibt. Gemischt
+        # statt linear: Die frühere Formel ``(7349 x + 1931 y + 13 x y) mod n`` legte bei 16
+        # Varianten dieselbe Kachel in ganze Reihen (Sinter-Risse in Zeilen, Kartenblick 2.12.2026).
+        return art["varianten"][variantenwurf(x, y) % len(art["varianten"])]
     return art["feld"]
 
 

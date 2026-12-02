@@ -90,7 +90,7 @@
       "lauf": "senkrecht",
       "breite": 64,
       "hoehe": 148,
-      "kollision": false,
+      "kollision": true,
       "art": "bruecke",
       "zustand": "alt",
       "stil": "klassisch",
@@ -952,7 +952,7 @@
     },
     "wrSchleusentorZu": {
       "quelle": "spiel/eigene/schleusentor_zu_breit.png",
-      "kollision": false,
+      "kollision": true,
       "art": "bruecke",
       "lauf": "waagrecht",
       "zustand": "gebraucht",
@@ -996,7 +996,8 @@
     },
     "wrSchleusentorOffen": {
       "quelle": "spiel/eigene/schleusentor_offen_breit.png",
-      "kollision": false,
+      "kollision": true,
+      "ebene": "boden",
       "art": "bruecke",
       "lauf": "waagrecht",
       "zustand": "gebraucht",

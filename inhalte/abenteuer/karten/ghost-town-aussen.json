@@ -2022,6 +2022,8 @@
     4,
     4,
     4,
+    4,
+    4,
     1,
     1,
     1,
@@ -2046,40 +2048,38 @@
     1,
     1,
     1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
     1,
     1,
     1,
@@ -8360,7 +8360,7 @@
      "name": "gt7Kaktus",
      "type": "moebel",
      "x": 384,
-     "y": 576,
+     "y": 592,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -8369,7 +8369,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 600
+       "value": 616
       },
       {
        "name": "kollision",
@@ -8451,8 +8451,8 @@
      "id": 81,
      "name": "gt7Saguaro",
      "type": "moebel",
-     "x": 272,
-     "y": 560,
+     "x": 608,
+     "y": 480,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -8461,7 +8461,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 616
+       "value": 536
       },
       {
        "name": "kollision",
@@ -8704,8 +8704,8 @@
      "id": 92,
      "name": "gt7KaktusBluete",
      "type": "moebel",
-     "x": 464,
-     "y": 576,
+     "x": 496,
+     "y": 592,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -8714,7 +8714,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 600
+       "value": 616
       },
       {
        "name": "kollision",
@@ -8728,7 +8728,7 @@
      "name": "gt21WuestensteinRot",
      "type": "moebel",
      "x": 304,
-     "y": 560,
+     "y": 592,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -8737,7 +8737,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 584
+       "value": 616
       },
       {
        "name": "kollision",
@@ -8934,8 +8934,8 @@
      "id": 102,
      "name": "gt7TumbleweedGross",
      "type": "moebel",
-     "x": 624,
-     "y": 528,
+     "x": 608,
+     "y": 592,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -8957,8 +8957,8 @@
      "id": 103,
      "name": "gt21WuestensteinRot",
      "type": "moebel",
-     "x": 176,
-     "y": 560,
+     "x": 224,
+     "y": 592,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -8967,7 +8967,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 584
+       "value": 616
       },
       {
        "name": "kollision",
@@ -9027,7 +9027,7 @@
      "name": "gt7KaktusBluete",
      "type": "moebel",
      "x": 432,
-     "y": 560,
+     "y": 592,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -9036,7 +9036,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 584
+       "value": 616
       },
       {
        "name": "kollision",
@@ -9717,7 +9717,7 @@
      "name": "gt7SteinRot",
      "type": "moebel",
      "x": 128,
-     "y": 576,
+     "y": 592,
      "width": 48,
      "height": 32,
      "rotation": 0,
@@ -9726,7 +9726,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 600
+       "value": 616
       },
       {
        "name": "kollision",
@@ -9739,8 +9739,8 @@
      "id": 137,
      "name": "gt7SteinRot",
      "type": "moebel",
-     "x": 544,
-     "y": 576,
+     "x": 528,
+     "y": 592,
      "width": 48,
      "height": 32,
      "rotation": 0,
@@ -9749,7 +9749,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 600
+       "value": 616
       },
       {
        "name": "kollision",

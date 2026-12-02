@@ -125,6 +125,21 @@ privaten Repository) werden verbaut; ihre Angaben steuern die Regeln.
    Moos auf Kante und Simsen, Canyonfels Schichten. Farben nur aus dem Bogen der Gegend
    (`felsplastik.py`, `felsfuss.py`; Raster und Kollision bleiben). **[auto]**
    `pipeline/tests/test_abenteuer_felsplastik.py`.
+11. Naturböden gehen weich ineinander über (Restbefunde 2.12.2026: Pinewood Camp, Hütten-Lichtung,
+   Leuchtturm): Wo Gras an Nadelstreu, Sand, Felsboden oder Sinter grenzt oder Nadelstreu an einen
+   Erdweg, läuft die Grenze nicht auf den Kachelkanten, sondern geschwungen, mit runden Ecken und
+   Grasbüscheln (`naturkante.py`, im Bild; Begehbarkeit bleibt bei den Feldern). Bodenvarianten
+   (Sinter, Nadelstreu) liegen gestreut, nie in Reihen (`bodenraster.variantenwurf`).
+12. Kleine Teiche sind rund (`randzug.teichrund`): ein geschlossener Teich bis 80 Felder rückt zur
+   Ellipse; im Raster genügt ein Umriss in Stufen von 3, 5, 7, 7, 5, 3 Feldern.
+13. Ortsausgang (Restbefunde 2.12.2026, Maple Falls): Der Gehweg endet vor dem Gras in einem Bogen,
+   der Bordstein biegt zur Fahrbahn ein; der Stadtasphalt verblasst über zwei Felder in die
+   Landstraße, mit ihm die Markierung (`stadtende.py`).
+14. Geländer sperren (Restbefunde 2.12.2026): Brücken, Schleusentore und Bühnen mit `maske_fein`
+   haben `kollision: true` und `ebene: "boden"`; die Maske sperrt nur Geländer und Kanten, das Deck
+   bleibt begehbar und das Bild liegt flach unter den Figuren. Ausgenommen sind Stege und Brücken,
+   deren Deck keine ganze freie Kachelbahn hat (Steg 2 bis 4 Kacheln breit): Ankunft, Tippen und
+   Erreichbarkeit rechnen in ganzen Kacheln, eine Kachel mit Geländerzelle gälte als gesperrt.
 
 ## 7. Bilder (Katalog)
 

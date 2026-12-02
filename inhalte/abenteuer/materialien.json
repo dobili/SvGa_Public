@@ -502,9 +502,10 @@
       "feld": [10, 2],
       "saum": "randstein",
       "variation": {
-        "farbe": 0.2,
+        "angleichen": true,
         "flecken": 0.02,
-        "koernung": 1.5
+        "koernung": 1.5,
+        "wolken": 0.025
       }
     },
     "strand": {

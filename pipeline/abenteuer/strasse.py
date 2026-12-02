@@ -23,7 +23,9 @@ Regeln (Straßen wie in Nordamerika, Schauplatz der Geschichte):
 from PIL import Image, ImageDraw
 
 from pipeline.abenteuer.kehren import Kehre, bogenlinien, finde_kehren, runde
+from pipeline.abenteuer.naturkante import paare
 from pipeline.abenteuer.saum import saeume
+from pipeline.abenteuer.stadtende import stadtenden
 from pipeline.abenteuer.strassenart import belagwechsel, landstrassen
 
 K = 16
@@ -231,7 +233,8 @@ def markiere(
         ohne = (
             frozenset().union(*(k.felder() for k in finde_kehren(zeilen, fahrbahn))) if rund else frozenset()
         )
-        saeume(bild, gezeichnet, boeden, ohne, schraegstrasse(szene, zeilen))
+        natur = paare(szene, gezeichnet, boeden)  # Naturkanten zeichnet naturkante.py
+        saeume(bild, gezeichnet, boeden, ohne, schraegstrasse(szene, zeilen), natur)
         landstrassen(bild, gezeichnet)
         belagwechsel(bild, gezeichnet)
     kehren = runde(bild, zeilen, fahrbahn) if rund else []
@@ -239,3 +242,5 @@ def markiere(
     _buchten(bild, zeilen, szene.get("buchten", {}))
     _buchten_laengs(bild, zeilen, szene.get("buchten_laengs", {}))
     _randlinien(bild, zeilen, set(szene.get("randlinie", [])), set(szene.get("markierung", [])))
+    if gezeichnet is not None:
+        stadtenden(bild, gezeichnet)  # Gehweg läuft aus, Asphalt und Markierung verblassen

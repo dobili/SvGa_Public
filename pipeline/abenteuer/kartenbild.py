@@ -48,6 +48,7 @@ from pipeline.abenteuer.klippe import (
 from pipeline.abenteuer.klippenbild import veredle
 from pipeline.abenteuer.moebelbefunde import bildbefunde, mattenbefunde, moebelbild
 from pipeline.abenteuer.moebelliste import lade_moebel
+from pipeline.abenteuer.naturkante import naturkanten, paare
 from pipeline.abenteuer.objektform import formbild, mit_deckkraft
 from pipeline.abenteuer.randspur import randhang, randluecken
 from pipeline.abenteuer.saum import belaguebergaenge
@@ -347,6 +348,7 @@ def zeichne(szene: dict, privat: Path) -> tuple[Image.Image, Image.Image, dict]:
     grund = hintergrund(szene, privat, gezeichnet)
     mat = lade(INHALTE / "materialien.json")
     grund = variiere(szene, grund, gezeichnet, mat, lade_kachel(privat, mat["boegen"]))
+    grund = naturkanten(grund, szene, gezeichnet, mat["boeden"])  # Gras an Nadelstreu, Sand, Fels
     grund = veredle(szene, grund, privat)  # Felskanten als Gelände (nach der Bodenvariation)
     ergaenzt = randergaenzt(raster(szene), "wandart" in szene)
     markiere(grund, ergaenzt, szene, gezeichnet, mat["boeden"])
@@ -361,7 +363,8 @@ def zeichne(szene: dict, privat: Path) -> tuple[Image.Image, Image.Image, dict]:
         stirnkanten(szene, lade_moebel()),
     )
     # Danach, damit die neu gemalten Randfelder ihre Verzahnung mit dem Nachbarbelag behalten.
-    belaguebergaenge(grund, gezeichnet, boeden, kehrenfelder(szene, ergaenzt))
+    natur = paare(szene, gezeichnet, boeden)
+    belaguebergaenge(grund, gezeichnet, boeden, kehrenfelder(szene, ergaenzt), natur)
     grund = jahreszeitlich(grund, szene, gezeichnet)
     return grund, schleier(vorschau(szene, privat, grund), szene.get("toenung")), gezeichnet
 

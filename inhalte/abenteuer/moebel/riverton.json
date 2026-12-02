@@ -3848,7 +3848,7 @@
       "lauf": "senkrecht",
       "breite": 80,
       "hoehe": 80,
-      "kollision": false,
+      "kollision": true,
       "art": "bruecke",
       "zustand": "alt",
       "stil": "klassisch",

@@ -8186,6 +8186,43 @@
     },
     "nur_pfad": true
   },
+  "spiel/eigene/baeckerei_lockport.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 7,
+      "tiefe": 6,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 4,
+          "bis": 4
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 1,
+            "bis": 1
+          },
+          {
+            "von": 3,
+            "bis": 3
+          },
+          {
+            "von": 5,
+            "bis": 5
+          },
+          {
+            "von": 6,
+            "bis": 6
+          }
+        ]
+      },
+      "hinweis": "Angelladen: Glastür mittig, Schaufenster daneben, kleine Fenster außen, großes Fischschild",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
   "spiel/eigene/altstadt_baeckerei.png": {
     "grundriss": {
       "form": "rechteck",

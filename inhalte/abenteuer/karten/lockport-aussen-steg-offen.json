@@ -12788,7 +12788,7 @@
       {
        "name": "kollision",
        "type": "bool",
-       "value": false
+       "value": true
       }
      ]
     },
@@ -12834,7 +12834,7 @@
       {
        "name": "kollision",
        "type": "bool",
-       "value": false
+       "value": true
       }
      ]
     },
@@ -13959,7 +13959,7 @@
     },
     {
      "id": 111,
-     "name": "rv8Baeckerei",
+     "name": "ld20Dorfbaeckerei",
      "type": "moebel",
      "x": 48,
      "y": 576,

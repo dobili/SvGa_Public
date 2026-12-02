@@ -8391,3 +8391,12 @@ Widerspruch, beantwortet oder überholt):
   felsplastik.py (Abbruchkante, Überhangschatten, Pfeiler aus Blöcken, Licht von oben links,
   Abfall nach unten), felsfuss.py (Geröllkegel mit wechselnder Deckung, Brocken, Pflanzen,
   weicher Schlagschatten), KARTENREGELN 6.10; nur das Bild, Raster und Kollision unverändert.
+
+## Restbefunde der Karten (2.12.2026)
+
+- Weiche Naturkanten (naturkante.py), gestreute Bodenvarianten (bodenraster.variantenwurf), runde
+  Teiche (randzug.teichrund), Ortsausgang (stadtende.py), KARTENREGELN 6.11 bis 6.14.
+- Geländer sperren auf 9 Bauwerken; schmale Stege bleiben offen, weil Ankunft, Tippen und
+  Erreichbarkeit in ganzen Kacheln rechnen (Wunsch: in Zellen rechnen).
+- Eigene Dorfbäckerei für Lockport (ld20Dorfbaeckerei, Gemini mit Rezept GROB).
+- Ghost Town: zwei Pfosten ohne Querholz bleiben (Dialog: „Das Schild dazwischen fehlt.“).

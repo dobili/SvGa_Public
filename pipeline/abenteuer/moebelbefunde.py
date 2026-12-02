@@ -79,8 +79,12 @@ def bildbefunde(szene: dict, privat: Path) -> list[str]:
         befund = None if eigen else katalogbefund(eintrag["moebel"], katalog.get(angabe["quelle"]))
         if befund:
             befunde.append(befund)
-        # Eigene Bilder dürfen offene Ränder haben (Brücken enden am Ufer, werkzeuge/bruecken.py).
-        kanten = [] if eigen else angeschnitten(Image.open(privat / angabe["quelle"]))
+        # Eigene Bilder dürfen offene Ränder haben (Brücken enden am Ufer, werkzeuge/bruecken.py);
+        # ein Katalogeintrag mit Korrektur und leerem „anschnitt“ ist am Bild geprüft (helle Leiste
+        # am Rand statt Schnitt, etwa ca8Hochhaus, Restbefunde 2.12.2026).
+        geprueft = katalog.get(angabe["quelle"], {})
+        ganz = geprueft.get("korrektur") and geprueft.get("anschnitt") == []
+        kanten = [] if eigen or ganz else angeschnitten(Image.open(privat / angabe["quelle"]))
         if kanten:
             befunde.append(f"{eintrag['moebel']} wirkt angeschnitten ({', '.join(kanten)}): Bauteil?")
     return befunde

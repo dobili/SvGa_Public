@@ -18,6 +18,7 @@ Zwei Schranken halten das Bild beim Raster, an dem die Begehbarkeit hängt:
   kleiner Teich schrumpft nicht zusammen.
 """
 
+import math
 from collections.abc import Callable
 
 # Kantenlänge einer Kachel in Pixeln (wie kartenbau.K; hier ohne Import, das Modul bleibt frei).
@@ -30,6 +31,10 @@ AUSSCHLAG = 8.0
 # entsprechen einem Weichzeichner von etwa zwei Kacheln Breite: Stufen bis etwa fünf Kacheln Länge
 # verschwinden in einer Schrägen, längere werden zu flachen S-Bögen.
 DURCHGAENGE = 120
+# Teiche (Kartenblick 2.12.2026: Teich im Stadtpark wirkte achteckig): Ein geschlossener, freier
+# Umriss bis ``TEICH_FELDER`` Felder, der sein umschließendes Rechteck zu ``TEICH_FUELLE`` füllt,
+# rückt zu ``TEICH_ANTEIL`` auf eine Ellipse gleicher Fläche, höchstens ``TEICH_AUSSCHLAG`` Pixel.
+TEICH_FELDER, TEICH_FUELLE, TEICH_ANTEIL, TEICH_AUSSCHLAG = 80, (0.6, 0.9), 0.75, 14.0
 # Die vier Seiten eines Felds im Uhrzeigersinn: Richtung zum Nachbarn → Anfang und Ende der Kante
 # (in Feldecken, Fläche rechts der Laufrichtung).
 SEITEN = {
@@ -184,6 +189,39 @@ def flaechentreu(punkte: list[Punkt], heimat: list[Punkt]) -> list[Punkt]:
     return [_begrenzt(p, h) for p, h in zip(gestreckt, heimat, strict=True)]
 
 
+def teichrund(punkte: list[Punkt], heimat: list[Punkt]) -> list[Punkt]:
+    """Der Zug eines kleinen, rundlichen Teichs, zur Ellipse hin gerundet.
+
+    Warum: Die Glättung zieht Stufen von einer Kachel zu geraden Schrägen; ein Teich aus
+    3, 5, 7, 7, 5, 3 Feldern wurde so ein Sechseck. Echte Teiche sind rund.
+    Eingaben: geglätteter, flächentreuer Zug und seine Punkte auf den Kachelkanten. Ausgabe: neuer
+    Zug gleicher Punktzahl (Winkel je Punkt bleibt). Beispiel: Teich im Park Maple Falls (7 × 6
+    Felder, 30 Felder Wasser) → Oval; ebenso eine kleine Insel (Umriss mit negativer Fläche, Insel im
+    See des Pinewood Camp). Sonderfall: große oder verwinkelte Flächen (Füllgrad außerhalb
+    ``TEICH_FUELLE``) bleiben, wie sie sind.
+    """
+    soll = abs(flaeche(heimat))
+    xs, ys = [p[0] for p in heimat], [p[1] for p in heimat]
+    breite, hoehe = max(xs) - min(xs), max(ys) - min(ys)
+    if not soll or soll > TEICH_FELDER * K * K or not breite or not hoehe:
+        return punkte
+    if not TEICH_FUELLE[0] <= soll / (breite * hoehe) <= TEICH_FUELLE[1]:
+        return punkte
+    mx, my = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
+    faktor = (soll / (math.pi * breite * hoehe / 4)) ** 0.5
+    rx, ry = breite / 2 * faktor, hoehe / 2 * faktor
+    rund = []
+    for (x, y), h in zip(punkte, heimat, strict=True):
+        winkel = math.atan2((y - my) / ry, (x - mx) / rx)
+        ex, ey = mx + rx * math.cos(winkel), my + ry * math.sin(winkel)
+        q = (ex * TEICH_ANTEIL + x * (1 - TEICH_ANTEIL), ey * TEICH_ANTEIL + y * (1 - TEICH_ANTEIL))
+        dx, dy = q[0] - h[0], q[1] - h[1]
+        weite = max((dx * dx + dy * dy) ** 0.5, 1e-9)
+        grenze = min(1.0, TEICH_AUSSCHLAG / weite)
+        rund.append((h[0] + dx * grenze, h[1] + dy * grenze))
+    return rund
+
+
 def randzuege(felder: set[Feld], fest: Callable[[Feld, Feld], bool]) -> list[list[Punkt]]:
     """Die geglätteten Umrisse einer Fläche, größter zuerst (so füllt ``weichrand`` sie: erst die
     Außenumrisse, dann die Inseln darin).
@@ -194,5 +232,5 @@ def randzuege(felder: set[Feld], fest: Callable[[Feld, Feld], bool]) -> list[lis
     for umriss in umrisse(felder, fest):
         heimat, haelt = stuetzpunkte(umriss)
         glatt = glaette((heimat, haelt))
-        zuege.append(glatt if any(haelt) else flaechentreu(glatt, heimat))
+        zuege.append(glatt if any(haelt) else teichrund(flaechentreu(glatt, heimat), heimat))
     return sorted(zuege, key=lambda z: -abs(flaeche(z)))

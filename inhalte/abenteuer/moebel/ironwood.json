@@ -655,7 +655,7 @@
       "lauf": "waagrecht",
       "breite": 160,
       "hoehe": 84,
-      "kollision": false,
+      "kollision": true,
       "art": "bruecke",
       "zustand": "gebraucht",
       "stil": "industrie",

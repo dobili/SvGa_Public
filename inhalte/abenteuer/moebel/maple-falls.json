@@ -6145,7 +6145,7 @@
       "lauf": "waagrecht",
       "breite": 80,
       "hoehe": 48,
-      "kollision": false,
+      "kollision": true,
       "art": "bruecke",
       "zustand": "gebraucht",
       "stil": "klassisch",

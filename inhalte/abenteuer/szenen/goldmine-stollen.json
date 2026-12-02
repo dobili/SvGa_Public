@@ -358,54 +358,6 @@
     },
     {
       "moebel": "n7Stuetze",
-      "feld": [18, 14],
-      "zuschnitt": [0, 0, 24, 0],
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        ".###....",
-        ".###...."
-      ]
-    },
-    {
-      "moebel": "n7Stuetze",
-      "feld": [19, 14],
-      "versatz": [8, 0],
-      "zuschnitt": [16, 0, 16, 36],
-      "kollision": false,
-      "begehbar_grund": "Querbalken über dem Gleis, man geht darunter hindurch; die Pfosten sperren in den Nachbarstücken",
-      "ebene": 36
-    },
-    {
-      "moebel": "n7Stuetze",
-      "feld": [20, 14],
-      "versatz": [8, 0],
-      "zuschnitt": [24, 0, 0, 0],
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "..###...",
-        "..###..."
-      ]
-    },
-    {
-      "moebel": "n7Stuetze",
       "feld": [18, 18],
       "zuschnitt": [0, 0, 24, 0],
       "maske_fein": [

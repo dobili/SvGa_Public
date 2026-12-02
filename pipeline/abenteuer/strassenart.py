@@ -12,7 +12,8 @@ Runde 11, KARTENREGELN 10.73):
 
 Der **Übergang** zwischen zwei Arten liegt auf einer Karte und ist sichtbar: Wo zwei Straßenbeläge
 längs aneinanderstoßen, bricht der festere Belag unregelmäßig ab (ausgefranste Kante mit dunkler
-Bruchlinie), statt mit einem geraden Schnitt zu enden.
+Bruchlinie), statt mit einem geraden Schnitt zu enden. Stadtasphalt an Landstraße verblasst
+stattdessen über zwei Felder (stadtende.py).
 
 Rolle im Gesamtbild: ``strasse.markiere`` ruft ``landstrassen`` und ``belagwechsel`` nach den Säumen
 auf; beide lesen ``gezeichnet`` aus ``kartenbild.hintergrund`` (Feld → Bodenart).
@@ -81,13 +82,17 @@ def belagwechsel(bild, gezeichnet: dict) -> int:
     An der Kante zwischen zwei Belägen aus ``RANG`` greift der weichere Belag unregelmäßig bis zu
     sechs Pixel in den festeren, davor liegt eine dunkle Bruchlinie. Beispiel: Stadtstraße
     („asphalt“) geht am Ortsrand in die Landstraße über → der Asphalt endet ausgefranst.
-    Sonderfall: Gleicher Rang (Erde neben roter Erde) bleibt ohne Bruch.
+    Sonderfall: Gleicher Rang (Erde neben roter Erde) bleibt ohne Bruch; Asphalt neben Landstraße
+    auch: Dort blendet stadtende.py den Stadtasphalt über zwei Felder aus (die Bruchlinie stand als
+    harte senkrechte Naht quer über der Fahrbahn, Kartenblick 2.12.2026).
     """
     px, wechsel = bild.load(), 0
     for (x, y), (art, _) in gezeichnet.items():
         for dx, dy in RICHTUNGEN:
             nachbar = gezeichnet.get((x + dx, y + dy), (None, None))[0]
             if art not in RANG or nachbar not in RANG or RANG[art] <= RANG[nachbar]:
+                continue
+            if {art, nachbar} == {"asphalt", LANDSTRASSE}:
                 continue
             wechsel += 1
             for laengs in range(K):

@@ -2,7 +2,7 @@
   "karte": "hochebene.felsentuerme",
   "datei": "karten/hochebene-felsentuerme.json",
   "art": "aussen",
-  "beschreibung": "Die Hochebene westlich der Bergstraße: roter Boden, weiter Himmel, rote Felstürme. Ein Schotterweg kommt am Ostrand von der Bergstraße und läuft in Bögen nach Westen zur Schule. Unterwegs eine Pferdekoppel mit Wassertrog und ein Wacholder, unter dem ein flacher roter Stein als Tisch dient: Hier spielt Kira Vell nach der Schule. Falken kreisen, Eidechsen sonnen sich. Weg als rote Piste mit Rand in drei weichen Bögen, an beiden Kartenrändern Schotter wie auf Bergstraße und Schulweg, im Norden eine Felswand mit Vor- und Rücksprüngen, im Süden die gerade Kante einer Geländestufe, zwei Felstürme am Ostende, Koppel mit Holzzaun, Gatter zur Piste und Tränke in der Mitte, flacher Steintisch mit Brett neben einem Wacholder, Felsbogen im Westen.",
+  "beschreibung": "Die Hochebene westlich der Bergstraße: roter Boden, weiter Himmel, rote Felstürme. Ein Schotterweg kommt am Ostrand von der Bergstraße und läuft in Bögen nach Westen zur Schule. Unterwegs eine Pferdekoppel mit Wassertrog und ein Wacholder, unter dem ein flacher roter Stein als Tisch dient: Hier spielt Kira Vell nach der Schule. Falken kreisen, Eidechsen sonnen sich. Weg als graubeige Schotterpiste (Boden pisteRot) mit weichem Rand in drei weichen Bögen, hell gegen den roten Boden, an beiden Kartenrändern Schotter wie auf Bergstraße und Schulweg, im Norden eine Felswand mit Vor- und Rücksprüngen, im Süden die gerade Kante einer Geländestufe, zwei Felstürme am Ostende, Koppel mit Holzzaun, Gatter zur Piste und Tränke in der Mitte, flacher Steintisch mit Brett neben einem Wacholder, Felsbogen im Westen.",
   "wand": "felsRot",
   "boden": "sandRot",
   "boeden": {

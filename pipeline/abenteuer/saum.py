@@ -164,7 +164,12 @@ ZEICHNER = {"randstein": _randstein, "bankett": _bankett, "weich": _weich, "fran
 
 
 def saeume(
-    bild, gezeichnet: dict, boeden: dict, ohne: frozenset = frozenset(), unter_bild: dict | None = None
+    bild,
+    gezeichnet: dict,
+    boeden: dict,
+    ohne: frozenset = frozenset(),
+    unter_bild: dict | None = None,
+    natur: frozenset = frozenset(),
 ) -> int:
     """Zeichnet alle Säume ins Bodenbild und gibt die Zahl der gezeichneten Kanten zurück.
 
@@ -174,7 +179,8 @@ def saeume(
     denen ein Bild den Boden weiterführt (Schrägstück der Landstraße, Feld → Bodenart). Sie zählen
     als Nachbar mit diesem Boden, bekommen selbst aber keinen Saum.
     Beispiel: Flohmarktplatz aus Pflaster im Gras → ringsum eine Reihe Kantensteine.
-    Sonderfall: Felder ohne Eintrag in ``gezeichnet`` (Felswand, Klippe) sind kein Nachbar.
+    Sonderfall: Felder ohne Eintrag in ``gezeichnet`` (Felswand, Klippe) sind kein Nachbar; Paare
+    in ``natur`` (Bodenart, Nachbar) hat naturkante.py schon gezeichnet, sie bekommen keinen Saum.
     """
     px, kanten = bild.load(), 0
     nachbarn = {**gezeichnet, **{f: (art, None) for f, art in (unter_bild or {}).items()}}
@@ -185,7 +191,7 @@ def saeume(
                 continue
             for dx, dy in RICHTUNGEN:
                 nachbar = nachbarn.get((x + dx, y + dy), (None, None))[0]
-                if saumart(boeden, art, nachbar) == art_saum:
+                if saumart(boeden, art, nachbar) == art_saum and (art, nachbar) not in natur:
                     ZEICHNER[art_saum](px, x, y, dx, dy)
                     kanten += 1
     return kanten
@@ -244,14 +250,17 @@ def _verzahnt(px, x: int, y: int, dx: int, dy: int) -> None:
             px[_pixel(x, y, dx, dy, tiefe, laengs)] = px[_pixel(x + dx, y + dy, -dx, -dy, tiefe, laengs)]
 
 
-def belaguebergaenge(bild, gezeichnet: dict, boeden: dict, ohne: frozenset = frozenset()) -> int:
+def belaguebergaenge(
+    bild, gezeichnet: dict, boeden: dict, ohne: frozenset = frozenset(), natur: frozenset = frozenset()
+) -> int:
     """Zeichnet die Übergänge Belag an Belag ins Bodenbild; gibt die Zahl der Kanten zurück.
 
     Eingaben wie ``saeume``; aufgerufen nach den Säumen und vor den weichen Rändern (kartenbild).
     Beispiel: Schotterplatz neben Pflaster → der Schotter läuft in kleinen Zähnen auf das Pflaster
     aus, statt mit gerader Kachelkante zu enden.
     Sonderfall: Kanten, an denen ein Boden mit Randkacheln an seinen Grundboden grenzt, zeichnet
-    ``weichrand``; sie kommen hier nicht vor, weil der Grundboden dann Gras ist (``GRUEN``).
+    ``weichrand``; sie kommen hier nicht vor, weil der Grundboden dann Gras ist (``GRUEN``). Paare
+    in ``natur`` zeichnet naturkante.py, Stadtasphalt an Landstraße stadtende.py.
     """
     px, kanten = bild.load(), 0
     for (x, y), (art, _) in sorted(gezeichnet.items()):
@@ -260,7 +269,7 @@ def belaguebergaenge(bild, gezeichnet: dict, boeden: dict, ohne: frozenset = fro
         for dx, dy in RICHTUNGEN:
             nachbar = gezeichnet.get((x + dx, y + dy), (None, None))[0]
             wie = uebergangsart(boeden, art, nachbar)
-            if wie:
+            if wie and (art, nachbar) not in natur and {art, nachbar} != {"asphalt", "landstrasse"}:
                 (_fuge if wie == "fuge" else _verzahnt)(px, x, y, dx, dy)
                 kanten += 1
     return kanten

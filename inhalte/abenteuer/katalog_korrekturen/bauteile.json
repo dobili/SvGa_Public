@@ -9746,6 +9746,36 @@
     ],
     "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
   },
+  "ld20Dorfbaeckerei": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [0, 0, 112, 88],
+        "hinweis": "steiles Satteldach mit grünen Schindeln, Giebel zum Betrachter, Draufsicht"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [6, 38, 104, 140],
+        "hinweis": "Fachwerkgiebel und Ladenfront"
+      },
+      {
+        "typ": "schild",
+        "rahmen": [14, 88, 52, 98],
+        "hinweis": "Tafel BAKERY über dem Schaufenster"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [18, 100, 60, 134],
+        "hinweis": "Schaufenster mit Brot und Blumenkasten"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [74, 104, 98, 140],
+        "hinweis": "Holztür mit Fenster, Stufe davor"
+      }
+    ],
+    "geprueft": "von Hand am vergrößerten Bild, 2.12.2026 (Restbefunde)"
+  },
   "ld5Schleusentor": {
     "bauteile": [
       {

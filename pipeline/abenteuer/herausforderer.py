@@ -33,7 +33,9 @@ APP = INHALTE.parents[1] / "app"
 LISTEN = [APP / "src" / "engine" / f"gegnerliste{n}.ts" for n in ("0", "1", "2")]
 GRUPPEN = APP / "src" / "engine" / "botgruppen-daten.ts"
 DATEI = INHALTE / "herausforderer.json"
-BOT = re.compile(r'(?:bot|spassbot)\(\s*"([a-z-]+)",\s*"([^"]+)",\s*"([a-z-]+)",[^)]*?"([a-z]+)",?\s*(?:[\d.]+,?\s*)?\)')
+BOT = re.compile(
+    r'(?:bot|spassbot)\(\s*"([a-z-]+)",\s*"([^"]+)",\s*"([a-z-]+)",[^)]*?"([a-z]+)",?\s*(?:[\d.]+,?\s*)?\)'
+)
 GRUPPE_SPASS = "spass"  # Spaß-Bots stehen in keiner Gruppe der App
 
 
@@ -206,7 +208,9 @@ def pruefe() -> list[str]:
 def _ersetze(liste: list[dict], neu: dict) -> list[dict]:
     """Eintrag mit gleicher Kennung ersetzen, sonst anhängen."""
     alt = [x for x in liste if x["kennung"] != neu["kennung"]]
-    return alt + [neu] if len(alt) == len(liste) else [neu if x["kennung"] == neu["kennung"] else x for x in liste]
+    if len(alt) == len(liste):
+        return alt + [neu]
+    return [neu if x["kennung"] == neu["kennung"] else x for x in liste]
 
 
 def _schreibe_json(pfad: Path, inhalt: dict) -> None:

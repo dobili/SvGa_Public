@@ -63,7 +63,7 @@ const FAELLE: readonly Fall[] = [
   {
     variante: "koenigsrennen",
     begegnung: "wegDesertSummit.koenigsrennen",
-    position: { karte: "wegDesertSummit.diner", x: 73, y: 10, richtung: "oben" },
+    position: { karte: "wegDesertSummit.diner", x: 75, y: 11, richtung: "oben" },
     variablen: { earlGetroffen: true },
     wahl: "„Ein Königsrennen?“",
     fen: "8/7K/8/8/8/8/k7/8 w - - 0 1",

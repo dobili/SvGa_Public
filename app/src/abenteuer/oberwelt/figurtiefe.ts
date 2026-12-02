@@ -12,8 +12,8 @@
  * ihrer, wenn ihre Tiefe größer ist als sein Punkt (sie steht vor ihm), und knapp darüber, wenn sie
  * kleiner ist (sie steht hinter ihm). Gleiche Tiefe kommt nicht vor: Zwei Fußstreifen von 4 Pixeln
  * auf derselben Höhe stoßen aneinander.
- * Gehobene Stehende (seit 1.12.2026, figurenaufstellung.ts stehtiefe): Eine Figur neben einem Möbel
- * liegt knapp über ihm statt auf ihrem Punkt. Für den Vergleich mit dem Helden zählt dann ihr Punkt
+ * Gehobene Stehende (seit 1.12.2026, stehtiefe.ts; Statisten seit 2.12.2026): Eine Figur neben
+ * einem Möbel liegt knapp über ihm statt auf ihrem Punkt. Für den Vergleich mit dem Helden zählt ihr Punkt
  * (`fuss`): Der Held vor Ada am Marktstand (Punkt 270, Ada 264, gehoben auf 284) liegt vor ihr.
  * Rolle: reine Logik; szene.ts ruft sie jedes Bild nach setzeHeldtiefe. Abhängigkeiten: keine.
  * Beispiel: Held auf y 200 neben einem Zaun auf Tiefe 215 gehoben, Statist darunter auf y 212 →
@@ -114,7 +114,7 @@ export function andereFiguren(
     });
 }
 
-/** Liegt die Figur nach der Möbelregel über ihrem Punkt (figurenaufstellung.ts, stehtiefe)? */
+/** Liegt die Figur nach der Möbelregel über ihrem Punkt (stehtiefe.ts)? */
 function gehoben(s: Bildquelle): boolean {
   return s.getData?.(GEHOBEN) === true;
 }

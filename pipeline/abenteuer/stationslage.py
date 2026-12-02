@@ -12,7 +12,7 @@ Rechnung wie die App (sitzplatz.py wie sitzplatz.ts, heldtiefe.py wie heldtiefe.
 2. Zeichentiefe (``verdeckt``, ``darueber``, ``widerspruch``): Ein Bild mit Sperre, das die Figur
    schneidet, liegt über ihr nur, wenn sie dahinter steht (heldtiefe.steht_dahinter), und unter
    ihr nur, wenn sie davor oder daneben steht. Stehende zeichnet die App seit 1.12.2026 nach der
-   Regel des Helden (figurenaufstellung.ts, stehtiefe), Sitzende knapp über ihrem Möbel
+   Regel des Helden (stehtiefe.ts), Sitzende knapp über ihrem Möbel
    (sitzplatz.ts); über Bildern derselben Reihe (Tisch, an dem sie seitlich sitzt) mit Absicht.
 3. Stehen (``gesperrt``): Der Fußstreifen liegt nicht in einer Sperre (Wand, Wasser, Möbel), außer
    die Figur steht auf ihrem eigenen Platz der Szene (hinter der Theke).

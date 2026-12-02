@@ -84,8 +84,12 @@ def pruefe_belebung(szene: dict, art_des_orts: str | None, stadtkarte: bool, tex
 # Verhalten, die nicht auf begehbarem Boden stehen müssen: Vögel in der Luft, Tiere im Wasser.
 IN_DER_LUFT = {"fliegen"}
 IM_WASSER = {"schwimmen"}
-# Möbel, auf denen Statisten sitzen oder stehen dürfen (Wortteile im Namen, klein geschrieben).
+# Möbel, auf denen Statisten sitzen dürfen (Wortteile im Namen, klein geschrieben).
 SITZPLAETZE = ("bank", "stuhl", "sessel", "sofa", "hocker", "couch", "buehne")
+# Möbel, auf denen Statisten auch stehen dürfen (Bühne, Podest).
+STEHPLAETZE = ("buehne",)
+# Zustände der Szene (figurzustand.ts), in denen ein Statist sitzt oder liegt.
+SITZZUSTAENDE = {"sitzstuhl", "sitzboden", "liegt"}
 
 
 def _standfelder(b: dict) -> list[tuple[int, int]]:
@@ -99,9 +103,32 @@ def _standfelder(b: dict) -> list[tuple[int, int]]:
     return felder
 
 
-def _sitzplatz(b: dict, moebelname: str) -> bool:
-    """Ein Statist auf einer Bank, einem Stuhl oder einer Bühne steht dort mit Absicht."""
-    return b.get("typ") == "statist" and any(w in moebelname.lower() for w in SITZPLAETZE)
+def sitzt(b: dict) -> bool:
+    """Sitzt oder liegt der Statist an seinem Feld (Eigenschaft ``sitzt`` oder ``zustand``)?
+
+    Wie die App (belebung.ts mit haltungAus in figurzustand.ts): ``sitzt`` gilt, außer der Zustand
+    sagt ``stehen``; ``sitzstuhl``, ``sitzboden`` und ``liegt`` gelten auch ohne ``sitzt``.
+    Beispiel: {"sitzt": "unten"} → ja; {"sitzt": "unten", "zustand": "stehen"} → nein.
+    """
+    e = b.get("eigenschaften", {})
+    zustand = e.get("zustand")
+    return zustand in SITZZUSTAENDE or (bool(e.get("sitzt")) and zustand != "stehen")
+
+
+def _sitzplatz(b: dict, moebelname: str, feld: tuple[int, int]) -> bool:
+    """Ein Statist sitzt mit Absicht auf einer Bank oder einem Stuhl, oder steht auf einer Bühne.
+
+    Warum nur Sitzende (Befund des Autors, 2.12.2026, Foto Spielplatz Maple Falls): Das Kind
+    „kinderKreide“ stand ohne ``sitzt`` auf dem Feld einer Parkbank, deren Sitzfläche dieses Feld
+    sperrt; die App zeichnete es hinter der Bank, Füße unter der Sitzfläche. Wer dort steht, steht
+    im Möbel. Sitzende bleiben auf ihrem Startfeld (sie laufen nicht), Wegpunkte zählen nicht.
+    """
+    if b.get("typ") != "statist":
+        return False
+    name = moebelname.lower()
+    if any(w in name for w in STEHPLAETZE):
+        return True
+    return sitzt(b) and feld == tuple(b["feld"]) and any(w in name for w in SITZPLAETZE)
 
 
 def pruefe_standorte(
@@ -115,8 +142,8 @@ def pruefe_standorte(
     Eingaben: Szene, Raster, gesperrte Rasterzeichen (Wand, Wasser, leer), von Möbeln gesperrte
     Felder mit dem Namen des Möbels.
     Ausgabe: Befundliste, je Belebung höchstens ein Befund.
-    Sonderfälle: ``fliegen`` darf überall sein; ``schwimmen`` muss auf Wasser „~“ stehen; Statisten
-    dürfen auf Bänken, Stühlen und Bühnen stehen (``SITZPLAETZE``).
+    Sonderfälle: ``fliegen`` darf überall sein; ``schwimmen`` muss auf Wasser „~“ stehen; sitzende
+    Statisten dürfen auf Bänken und Stühlen sitzen (``SITZPLAETZE``), alle auf Bühnen stehen.
     """
     befunde = []
     for b in szene.get("belebung", []):
@@ -132,7 +159,7 @@ def pruefe_standorte(
                 fehler = "steht im Wasser"
             elif zeichen in gesperrt:
                 fehler = "steht auf Wand oder außerhalb"
-            elif (x, y) in belegt and not _sitzplatz(b, belegt[(x, y)]):
+            elif (x, y) in belegt and not _sitzplatz(b, belegt[(x, y)], (x, y)):
                 fehler = f"steht in {belegt[(x, y)]}"
             else:
                 fehler = None

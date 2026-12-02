@@ -1,3 +1,12 @@
+Stand: 2.12.2026, morgens (Haupt-Chat): **0.3.71 bis 0.3.72.**
+
+- 0.3.71: Die erste Nacht beginnt auch im Bett (regeln/bettszene.ts, N2878).
+- Prüfung auf GitHub wieder grün (Königsrennen-Test vor Earl, Zeilenlängen).
+- 0.3.72: Zeichenreihenfolge (Statisten wie der Held, Basketballkörbe als Aufsätze, N2879) und
+  Natur (Nadelbäume, Graskreis, Nadelstreu, Felskanten, N2880).
+- Offen: Teilbereiche an flachen Bildern wirken nicht (Geländer von Brücken, Stegen, Bühnen);
+  Ergänzung Mappe 19b vom Autor; Gemini-Porträts der Bots; Bot-Welle 2.
+
 Stand: 1.12.2026, abends (Haupt-Chat): **Bots der Schach-App in der Welt (0.3.70), Mappe 19 eingebaut.**
 
 - Abendlicht (0.3.68), Lampenschein endet an Innenwänden (0.3.69), Karteneditor auf 0.3.68.

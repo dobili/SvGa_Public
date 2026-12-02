@@ -270,7 +270,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [4, 14]
+      "feld": [4, 13],
+      "versatz": [-8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -282,7 +284,8 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [14, 13]
+      "feld": [14, 12],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wds6PinieB",
@@ -302,7 +305,8 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [33, 21]
+      "feld": [32, 20],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wds6PinieB",
@@ -318,7 +322,8 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [13, 21]
+      "feld": [12, 20],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wds6PinieB",
@@ -342,7 +347,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [29, 6]
+      "feld": [28, 5],
+      "versatz": [8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6PinieB",
@@ -350,7 +357,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [22, 22]
+      "feld": [22, 21],
+      "versatz": [-8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6PinieB",
@@ -362,7 +371,8 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [34, 3]
+      "feld": [34, 2],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wds6PinieB",
@@ -370,15 +380,19 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [5, 5]
+      "feld": [4, 4],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [4, 20]
+      "feld": [4, 19],
+      "versatz": [-8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [26, 3]
+      "feld": [26, 2],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wds6PinieB",
@@ -390,7 +404,8 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [27, 31]
+      "feld": [26, 30],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wds6PinieB",
@@ -398,15 +413,19 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [35, 7]
+      "feld": [34, 6],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [27, 10]
+      "feld": [26, 9],
+      "versatz": [8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [8, 7]
+      "feld": [8, 6],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -414,15 +433,19 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [22, 12]
+      "feld": [22, 11],
+      "versatz": [-8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [36, 21]
+      "feld": [36, 20],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [32, 31]
+      "feld": [32, 30],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wds6PinieB",
@@ -430,7 +453,8 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [6, 25]
+      "feld": [6, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wds6PinieB",
@@ -446,7 +470,8 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [33, 39]
+      "feld": [32, 38],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wds6Brocken",
@@ -463,11 +488,13 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [9, 41]
+      "feld": [8, 40],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [20, 39]
+      "feld": [20, 38],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wds6Brocken",
@@ -497,7 +524,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [13, 40]
+      "feld": [12, 39],
+      "versatz": [8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Wacholder",
@@ -730,8 +759,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [1, 3],
-      "versatz": [4, 0]
+      "feld": [1, 2],
+      "versatz": [-4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -739,8 +769,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [1, 5],
-      "versatz": [4, 0]
+      "feld": [1, 4],
+      "versatz": [-4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -748,8 +779,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [1, 7],
-      "versatz": [4, 0]
+      "feld": [1, 6],
+      "versatz": [-4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -757,8 +789,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [1, 9],
-      "versatz": [4, 0]
+      "feld": [1, 8],
+      "versatz": [-4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -766,8 +799,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [1, 11],
-      "versatz": [4, 0]
+      "feld": [1, 10],
+      "versatz": [-4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -775,8 +809,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [1, 13],
-      "versatz": [4, 0]
+      "feld": [1, 12],
+      "versatz": [-4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -784,8 +819,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [1, 15],
-      "versatz": [4, 0]
+      "feld": [1, 14],
+      "versatz": [-4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -793,8 +829,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [1, 17],
-      "versatz": [4, 0]
+      "feld": [1, 16],
+      "versatz": [-4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -802,8 +839,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [1, 19],
-      "versatz": [4, 0]
+      "feld": [1, 18],
+      "versatz": [-4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -811,8 +849,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [1, 21],
-      "versatz": [4, 0]
+      "feld": [1, 20],
+      "versatz": [-4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -820,8 +859,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [1, 23],
-      "versatz": [4, 0]
+      "feld": [1, 22],
+      "versatz": [-4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -829,8 +869,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [1, 25],
-      "versatz": [4, 0]
+      "feld": [1, 24],
+      "versatz": [-4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -838,15 +879,16 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [1, 27],
-      "versatz": [4, 0]
+      "feld": [1, 26],
+      "versatz": [-4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
       "feld": [0, 27]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [0, 30]
     },
     {
@@ -855,7 +897,7 @@
       "versatz": [4, 0]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [0, 32]
     },
     {
@@ -864,7 +906,7 @@
       "versatz": [4, 0]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [0, 34]
     },
     {
@@ -873,7 +915,7 @@
       "versatz": [4, 0]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [0, 36]
     },
     {
@@ -882,7 +924,7 @@
       "versatz": [4, 0]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [0, 38]
     },
     {
@@ -891,7 +933,7 @@
       "versatz": [4, 0]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [0, 40]
     },
     {
@@ -900,7 +942,7 @@
       "versatz": [4, 0]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [0, 42]
     },
     {
@@ -909,7 +951,7 @@
       "versatz": [4, 0]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [0, 44]
     },
     {
@@ -918,7 +960,7 @@
       "versatz": [4, 0]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [0, 46]
     },
     {
@@ -927,7 +969,7 @@
       "versatz": [4, 0]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [38, 0]
     },
     {
@@ -936,7 +978,7 @@
       "versatz": [-4, 0]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [38, 2]
     },
     {
@@ -945,7 +987,7 @@
       "versatz": [-4, 0]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [38, 4]
     },
     {
@@ -954,7 +996,7 @@
       "versatz": [-4, 0]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [38, 6]
     },
     {
@@ -963,8 +1005,8 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [37, 9],
-      "versatz": [-4, 0]
+      "feld": [36, 8],
+      "versatz": [4, 0]
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -972,8 +1014,8 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [37, 11],
-      "versatz": [-4, 0]
+      "feld": [36, 10],
+      "versatz": [4, 0]
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -981,8 +1023,8 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [37, 13],
-      "versatz": [-4, 0]
+      "feld": [36, 12],
+      "versatz": [4, 0]
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -990,15 +1032,15 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [37, 15],
-      "versatz": [-4, 0]
+      "feld": [36, 14],
+      "versatz": [4, 0]
     },
     {
       "moebel": "wds6Kegelbaum",
       "feld": [38, 15]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [38, 18]
     },
     {
@@ -1007,7 +1049,7 @@
       "versatz": [-4, 0]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [38, 20]
     },
     {
@@ -1016,15 +1058,15 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [37, 23],
-      "versatz": [-4, 0]
+      "feld": [36, 22],
+      "versatz": [4, 0]
     },
     {
       "moebel": "wds6Kegelbaum",
       "feld": [38, 23]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [38, 26]
     },
     {
@@ -1033,7 +1075,7 @@
       "versatz": [-4, 0]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [38, 28]
     },
     {
@@ -1042,7 +1084,7 @@
       "versatz": [-4, 0]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [38, 30]
     },
     {
@@ -1051,8 +1093,8 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [37, 33],
-      "versatz": [-4, 0]
+      "feld": [36, 32],
+      "versatz": [4, 0]
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -1060,15 +1102,15 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [37, 35],
-      "versatz": [-4, 0]
+      "feld": [36, 34],
+      "versatz": [4, 0]
     },
     {
       "moebel": "wds6Kegelbaum",
       "feld": [38, 35]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [38, 38]
     },
     {
@@ -1077,7 +1119,7 @@
       "versatz": [-4, 0]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [38, 40]
     },
     {
@@ -1086,7 +1128,7 @@
       "versatz": [-4, 0]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [38, 42]
     },
     {
@@ -1095,8 +1137,8 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [37, 45],
-      "versatz": [-4, 0]
+      "feld": [36, 44],
+      "versatz": [4, 0]
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -1104,15 +1146,15 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [37, 47],
-      "versatz": [-4, 0]
+      "feld": [36, 46],
+      "versatz": [4, 0]
     },
     {
       "moebel": "wds6Kegelbaum",
       "feld": [0, 0]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [2, 0]
     },
     {
@@ -1120,7 +1162,7 @@
       "feld": [4, 0]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [6, 0]
     },
     {
@@ -1128,7 +1170,7 @@
       "feld": [7, 1]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [8, 0]
     },
     {
@@ -1137,14 +1179,15 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [21, 1]
+      "feld": [20, 0],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wds6Kegelbaum",
       "feld": [23, 1]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [24, 0]
     },
     {
@@ -1152,7 +1195,7 @@
       "feld": [25, 1]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [26, 0]
     },
     {
@@ -1160,7 +1203,7 @@
       "feld": [27, 1]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [28, 0]
     },
     {
@@ -1168,7 +1211,7 @@
       "feld": [32, 0]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [34, 0]
     },
     {
@@ -1176,7 +1219,7 @@
       "feld": [35, 1]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [36, 0]
     },
     {
@@ -1190,7 +1233,8 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [27, 21]
+      "feld": [26, 20],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -1199,12 +1243,14 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [8, 13],
-      "versatz": [-4, 0]
+      "feld": [7, 12],
+      "versatz": [4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [11, 13]
+      "feld": [10, 12],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -1218,12 +1264,14 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [5, 25],
-      "versatz": [-4, 0]
+      "feld": [4, 24],
+      "versatz": [4, 0]
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [15, 14]
+      "feld": [14, 13],
+      "versatz": [8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -1232,7 +1280,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [24, 18]
+      "feld": [24, 17],
+      "versatz": [-8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -1244,12 +1294,15 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [3, 30]
+      "feld": [2, 29],
+      "versatz": [8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [32, 20],
-      "versatz": [4, 0]
+      "feld": [32, 19],
+      "versatz": [-4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -1257,8 +1310,8 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [30, 8],
-      "versatz": [-4, 0]
+      "feld": [29, 7],
+      "versatz": [4, 0]
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -1267,8 +1320,8 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [12, 20],
-      "versatz": [-4, 0]
+      "feld": [11, 19],
+      "versatz": [4, 0]
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -1277,23 +1330,23 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [12, 26],
-      "versatz": [-4, 0]
-    },
-    {
-      "moebel": "wds6Pinie",
-      "feld": [28, 17],
+      "feld": [11, 25],
       "versatz": [4, 0]
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [24, 27],
-      "versatz": [4, 0]
+      "feld": [28, 16],
+      "versatz": [-4, 0]
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [31, 7],
+      "feld": [24, 26],
       "versatz": [-4, 0]
+    },
+    {
+      "moebel": "wds6Pinie",
+      "feld": [30, 6],
+      "versatz": [4, 0]
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -1306,17 +1359,20 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [37, 25]
+      "feld": [36, 24],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [36, 4],
-      "versatz": [4, 0]
+      "feld": [36, 3],
+      "versatz": [-4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [4, 6],
-      "versatz": [4, 0]
+      "feld": [4, 5],
+      "versatz": [-4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -1328,17 +1384,20 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [3, 19]
+      "feld": [2, 18],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [27, 4],
-      "versatz": [-4, 0]
+      "feld": [26, 3],
+      "versatz": [4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [24, 3],
-      "versatz": [-4, 0]
+      "feld": [23, 2],
+      "versatz": [4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -1347,12 +1406,15 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [34, 18],
-      "versatz": [4, 0]
+      "feld": [34, 17],
+      "versatz": [-4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [29, 32]
+      "feld": [28, 31],
+      "versatz": [8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -1361,8 +1423,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [34, 6],
-      "versatz": [4, 0]
+      "feld": [34, 5],
+      "versatz": [-4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -1380,7 +1443,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [9, 8]
+      "feld": [8, 7],
+      "versatz": [8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -1399,45 +1464,53 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [33, 30]
+      "feld": [32, 29],
+      "versatz": [8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [33, 32],
-      "versatz": [4, 0]
-    },
-    {
-      "moebel": "wds6Pinie",
-      "feld": [7, 10],
-      "versatz": [4, 0]
-    },
-    {
-      "moebel": "wds6Pinie",
-      "feld": [5, 26],
+      "feld": [33, 31],
       "versatz": [-4, 0]
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [30, 12],
+      "feld": [7, 9],
       "versatz": [-4, 0]
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [32, 22]
+      "feld": [4, 25],
+      "versatz": [4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [13, 3],
-      "versatz": [-4, 0]
-    },
-    {
-      "moebel": "wds6Pinie",
-      "feld": [31, 39],
+      "feld": [29, 11],
       "versatz": [4, 0]
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [32, 38]
+      "feld": [32, 21],
+      "versatz": [-8, 0],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wds6Pinie",
+      "feld": [12, 2],
+      "versatz": [4, 0]
+    },
+    {
+      "moebel": "wds6Pinie",
+      "feld": [31, 38],
+      "versatz": [-4, 0],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wds6Pinie",
+      "feld": [32, 37],
+      "versatz": [-8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -1446,12 +1519,15 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [11, 40],
-      "versatz": [-4, 0]
+      "feld": [10, 39],
+      "versatz": [4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [3, 4]
+      "feld": [2, 3],
+      "versatz": [8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -1478,12 +1554,15 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [37, 8],
-      "versatz": [-4, 0]
+      "feld": [36, 7],
+      "versatz": [4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [36, 14]
+      "feld": [36, 13],
+      "versatz": [-8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -1495,8 +1574,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [37, 20],
-      "versatz": [-4, 0]
+      "feld": [36, 19],
+      "versatz": [4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -1514,13 +1594,14 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [36, 34],
-      "versatz": [4, 0]
+      "feld": [36, 33],
+      "versatz": [-4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [36, 36],
-      "versatz": [-4, 0]
+      "feld": [35, 35],
+      "versatz": [4, 0]
     },
     {
       "moebel": "wds6Kegelbaum",
@@ -1528,7 +1609,7 @@
       "versatz": [4, 0]
     },
     {
-      "moebel": "wds6Pinie",
+      "moebel": "wds6PinieB",
       "feld": [12, 0],
       "versatz": [-4, 0]
     },
@@ -1543,13 +1624,14 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [34, 1],
-      "versatz": [4, 0]
+      "feld": [34, 0],
+      "versatz": [-4, 0]
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [33, 2],
-      "versatz": [-4, 0]
+      "feld": [32, 1],
+      "versatz": [4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6KaktusBluehend",

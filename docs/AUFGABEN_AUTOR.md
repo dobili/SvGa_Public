@@ -202,6 +202,26 @@ Fehler melden.
       PixelLab-Figuren aus Mappe 19 (außer Yusuf, siehe N2877); das Porträt im Gespräch ist
       vorerst aus der Figur geschnitten, die Gemini-Porträts folgen. Schon umgesetzt,
       Widerspruch genügt. **Antwort:** „N2875 ok“ oder was stört.
+- [ ] N2880. **Natur in den Karten (2.12.2026, 0.3.72):** Die gekauften „Nadelbäume“ waren
+      glatte Kegel, die wie Büsche aussahen; dazu standen auf dem braunen Nadelboden 900 Bäume,
+      Steine und Pilze mit grünem Graskreis. Jetzt gibt es 21 neue Gemini-Bilder: Fichten,
+      Kiefern, Tannen, Zedern, Bergkiefer, verschneite Tanne, Laubbaum und Birke ohne Graskreis,
+      Farn, Heidelbeere, Sämling, Stamm und Waldsteine. Umgestellt sind Pinewood Camp,
+      Zedernpfad, Zedernwald, Hütten, Riesenbäume, Bergstraße, Canyonrand, Summit City, Flussweg,
+      Riverton und weitere. Der Nadelboden ist heller und hat halb so viele Nadeln. Oben auf den
+      Felskanten läuft der Boden jetzt ohne harte Kante über den Rand. Bitte auf dem Handy
+      ansehen: Pinewood Camp, Zedernpfad, Zedernwald, Summit City; und ob der Erdweg auf dem
+      helleren Nadelboden noch gut zu sehen ist. Schon umgesetzt, Widerspruch genügt.
+      **Antwort:** „N2880 ok“ oder was nicht passt.
+- [ ] N2879. **Zeichenreihenfolge, deine zwei Fotos (2.12.2026, 0.3.72):** (a) Spielplatz in
+      Maple Falls: Das Kind mit der Kreide stand auf der Sitzfläche der Bank und wurde von ihr
+      verdeckt; es steht jetzt zwischen Sandkasten und Schaukel. Grundsätzlich: Stehende
+      Statisten werden jetzt nach derselben Regel gezeichnet wie der Held (vor einem Möbel, wenn
+      sie davor stehen), und eine Prüfung verhindert Statisten auf Bänken, Stühlen und Hockern,
+      wenn sie nicht sitzen (dabei noch die Spielerin in der Raststätte und ein Zuschauer in der
+      Arena verschoben). (b) Basketballplatz im Park: Die Körbe sind eigene Bilder über dem
+      Platz; der Mast sperrt seinen Fuß, und wer nördlich davon steht, erscheint hinter Brett und
+      Ring. Schon umgesetzt, Widerspruch genügt. **Antwort:** „N2879 ok“ oder was stört.
 - [ ] N2878. **Schlafen gehen am ersten Abend (1.12.2026, 0.3.71):** Wenn Mama dich ins Bett
       schickt, kannst du jetzt beides: im Bett „Schlafen bis morgen“ wählen oder am Schreibtisch
       mit Ambrose sprechen. Beides beginnt die Nacht mit Ambrose am Fenster (sie fängt ohnehin

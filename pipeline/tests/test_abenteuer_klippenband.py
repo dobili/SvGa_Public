@@ -222,3 +222,21 @@ def test_stuetzmauer_und_boeschung_werden_gezeichnet(privat: Path):
     assert all(p[1] > p[0] and p[1] > p[2] for p in farben)  # ein Grashang ist grün
     kante = hang.kachel((SPALTEN["gras"][1], REIHE_KANTE))
     assert kante.getpixel((5, 0)) == WIESE  # oben bleibt die Wiese der Hochfläche
+
+
+def test_flaeche_oben_auf_der_kante_zeigt_den_boden_darueber(privat: Path):
+    """Regel: Befund des Autors 02.12.2026 (Felskanten) – über der gewellten Kante setzt sich der
+    Boden der Fläche fort, kein Gras- oder Erdstreifen mit scharfer Kante."""
+    from pipeline.abenteuer.klippenbild import veredle
+
+    raster = ["ssssss", "######", "######", "######", "......"]
+    szene = _szene(raster, boeden={"s": "sand"})
+    bild = veredle(szene, _grund(szene, {".": WIESE, "s": SAND}), privat)
+    # Obere Hälfte der Kantenkachel (im Bogen Wiese): jetzt Sand wie die Fläche darüber.
+    assert bild.getpixel((3 * K + 5, 1 * K + 2)) == SAND
+    # Der Fels darunter bleibt Fels (nicht Sand).
+    assert bild.getpixel((3 * K + 5, 1 * K + K - 2)) != SAND
+    # Über Wiese bleibt die Kante grün.
+    wiese = _szene(["......"] + raster[1:])
+    gruen = veredle(wiese, _grund(wiese, {".": WIESE}), privat).getpixel((3 * K + 5, 1 * K + 2))
+    assert gruen[1] > gruen[0] and gruen[1] > gruen[2]

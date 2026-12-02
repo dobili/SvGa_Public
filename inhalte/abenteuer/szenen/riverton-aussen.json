@@ -560,7 +560,8 @@
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [18, 47]
+      "feld": [18, 46],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "sa8LadenC",
@@ -1510,11 +1511,26 @@
     }
   ],
   "figuren": [
-    { "name": "botElla", "feld": [20, 11] },
-    { "name": "botFrauAlbrecht", "feld": [47, 43] },
-    { "name": "botPia", "feld": [55, 17] },
-    { "name": "botJakob", "feld": [29, 29] },
-    { "name": "botDerya", "feld": [50, 10] },
+    {
+      "name": "botElla",
+      "feld": [20, 11]
+    },
+    {
+      "name": "botFrauAlbrecht",
+      "feld": [47, 43]
+    },
+    {
+      "name": "botPia",
+      "feld": [55, 17]
+    },
+    {
+      "name": "botJakob",
+      "feld": [29, 29]
+    },
+    {
+      "name": "botDerya",
+      "feld": [50, 10]
+    },
     {
       "name": "albescu",
       "feld": [12, 53],

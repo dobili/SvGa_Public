@@ -1,40 +1,50 @@
 {
   "moebel": {
     "wc5Zeder": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Tree_5.png",
-      "breite": 32,
-      "hoehe": 64,
       "kollision": true,
       "art": "baum",
       "zustand": "neu",
       "stil": "einfach",
+      "quelle": "spiel/eigene/natur_rotzeder.png",
+      "breite": 48,
+      "hoehe": 96,
       "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "...##...",
-        "...##..."
-      ]
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "....####....",
+        "....####...."
+      ],
+      "flora": "nadelbaum",
+      "hinweis": "Riesenlebensbaum (rote Zeder) mit hängenden Zweigen und rotem Stamm, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
     },
     "wc5ZederSchmal": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Tree_6.png",
-      "breite": 32,
-      "hoehe": 64,
       "kollision": true,
       "art": "baum",
       "zustand": "neu",
       "stil": "einfach",
+      "quelle": "spiel/eigene/natur_zeder_schmal.png",
+      "breite": 32,
+      "hoehe": 80,
       "maske_fein": [
         "........",
         "........",
@@ -50,19 +60,24 @@
         "........",
         "........",
         "........",
-        "...##...",
-        "...##..."
-      ]
+        "........",
+        "........",
+        "........",
+        "........",
+        "..###...",
+        "..###..."
+      ],
+      "flora": "nadelbaum",
+      "hinweis": "junge rote Zeder, schmal, hängende Zweige, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
     },
     "wc5Kegelbaum": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Tree_206.png",
-      "breite": 32,
-      "hoehe": 64,
       "kollision": true,
       "art": "baum",
       "zustand": "neu",
       "stil": "einfach",
-      "untergrund": "gras",
+      "quelle": "spiel/eigene/natur_fichte_b.png",
+      "breite": 32,
+      "hoehe": 64,
       "maske_fein": [
         "........",
         "........",
@@ -78,9 +93,11 @@
         "........",
         "........",
         "........",
-        "..####..",
-        "..####.."
-      ]
+        "..###...",
+        "..###..."
+      ],
+      "flora": "nadelbaum",
+      "hinweis": "Fichte, etwas schief, hellere Lichtseite, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
     },
     "wc5Farn": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Medium_Sprout_7.png",
@@ -325,14 +342,25 @@
       "untergrund": "gras"
     },
     "wc5Stumpf": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Stump_1.png",
-      "breite": 32,
-      "hoehe": 16,
       "kollision": true,
       "art": "baum",
       "zustand": "neu",
       "stil": "einfach",
-      "maske_fein": ["........", "........", "..###...", "..###..."]
+      "quelle": "spiel/eigene/natur_wurzelstock.png",
+      "breite": 32,
+      "hoehe": 32,
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        ".#####..",
+        ".#####.."
+      ],
+      "flora": "totholz",
+      "hinweis": "Wurzelstock einer gefällten Nadelbaums mit Jahresringen und Moos, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
     },
     "wc5Ast": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/7_Villas_Singles_16x16/ME_Singles_Villas_16x16_Villa_Yard_Props_11.png",
@@ -435,13 +463,13 @@
       ]
     },
     "wc5ToteZeder": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Tree_Dead_15.png",
-      "breite": 48,
-      "hoehe": 48,
       "kollision": true,
       "art": "baum",
       "zustand": "alt",
       "stil": "einfach",
+      "quelle": "spiel/eigene/natur_tote_zeder.png",
+      "breite": 48,
+      "hoehe": 48,
       "maske_fein": [
         "............",
         "............",
@@ -452,10 +480,12 @@
         "............",
         "............",
         "............",
-        "....####....",
+        "............",
         "....####....",
         "....####...."
-      ]
+      ],
+      "flora": "totholz",
+      "hinweis": "abgestorbene Zeder, silbergrauer Stamm ohne Nadeln, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
     },
     "wc5Zelt": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Tent_1.png",

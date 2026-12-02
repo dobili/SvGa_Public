@@ -12,7 +12,14 @@ import pytest
 
 pytest.importorskip("PIL")  # in Actions ohne Pillow übersprungen, wie die übrigen Bildtests
 
-from pipeline.abenteuer import kronenhoehe, proportionen, untergrund, waldrand, wiederholung  # noqa: E402
+from pipeline.abenteuer import (  # noqa: E402
+    kronenhoehe,
+    natur,
+    proportionen,
+    untergrund,
+    waldrand,
+    wiederholung,
+)
 from pipeline.abenteuer import zusammenhang_enden as z  # noqa: E402
 from pipeline.abenteuer.deckrahmen import lade as lade_rahmen  # noqa: E402
 from pipeline.abenteuer.moebelliste import lade_moebel  # noqa: E402
@@ -26,6 +33,9 @@ OBERGRENZE = {
     "untergrund": 0,
     "proportionen_aussen": 0,
     "proportionen_unscharf": 0,
+    # Natur der Außenkarten (Befund des Autors 02.12.2026): vorher 912 Befunde (Graskreis auf Nadelstreu,
+    # Sumpfzypressen und Kakteen am falschen Ort), dazu 1110 gekaufte Kegelbäume im Nadelwald.
+    "natur": 0,
 }
 
 
@@ -41,6 +51,7 @@ PRUEFUNGEN = {
     "waldrand": waldrand.pruefe,
     "wiederholung": wiederholung.pruefe,
     "untergrund": untergrund.pruefe,
+    "natur": natur.pruefe,
     "proportionen_aussen": lambda: proportionen.pruefe_aussen(
         proportionen.lade_szenen(), proportionen.lade_katalog(), lade_rahmen()
     ),

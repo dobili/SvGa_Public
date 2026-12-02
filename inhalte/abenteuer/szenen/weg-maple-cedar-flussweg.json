@@ -174,11 +174,13 @@
     },
     {
       "moebel": "wg4Zeder",
-      "feld": [102, 2]
+      "feld": [102, 0],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wg4Zeder",
-      "feld": [110, 2]
+      "feld": [110, 0],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wg4LaubbaumB",
@@ -230,15 +232,18 @@
     },
     {
       "moebel": "wg4Zeder",
-      "feld": [102, 6]
+      "feld": [102, 4],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wg4Zeder",
-      "feld": [109, 6]
+      "feld": [108, 4],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wg4Zeder",
-      "feld": [114, 6]
+      "feld": [114, 4],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wg4Erle",
@@ -1306,7 +1311,10 @@
     }
   ],
   "figuren": [
-    { "name": "botRonja", "feld": [92, 19] },
+    {
+      "name": "botRonja",
+      "feld": [92, 19]
+    },
     {
       "name": "tessaFluss",
       "feld": [58, 19]

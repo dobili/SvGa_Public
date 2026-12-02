@@ -361,12 +361,12 @@
     {
       "name": "variantenspielerin",
       "typ": "statist",
-      "feld": [17, 5],
+      "feld": [18, 5],
       "eigenschaften": {
         "tun": "baut am Varianten-Tisch Atomschach auf",
         "wann": "tag",
-        "von": "17,5",
-        "bis": "17,5",
+        "von": "18,5",
+        "bis": "18,5",
         "sagt": "statist.crossroads.raststaette.variantenspielerin"
       }
     },

@@ -252,6 +252,16 @@
       "id": "platz"
     },
     {
+      "moebel": "mf6BasketballkorbLinks",
+      "feld": [8, 22],
+      "versatz": [0, 8]
+    },
+    {
+      "moebel": "mf6BasketballkorbRechts",
+      "feld": [19, 22],
+      "versatz": [0, 8]
+    },
+    {
       "moebel": "mf9BankRechts",
       "feld": [7, 22],
       "zu": "platz"
@@ -343,7 +353,8 @@
         "von": "7,12",
         "bis": "7,12",
         "tun": "sitzt auf der Bank und füttert Tauben",
-        "wann": "tag"
+        "wann": "tag",
+        "sitzt": "unten"
       }
     },
     {

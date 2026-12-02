@@ -288,7 +288,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [2, 42]
+      "feld": [2, 41],
+      "versatz": [-8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6PinieB",
@@ -484,7 +486,8 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [44, 41]
+      "feld": [44, 40],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wds6Wacholder",
@@ -568,7 +571,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [1, 16]
+      "feld": [0, 15],
+      "versatz": [8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6PinieB",
@@ -584,7 +589,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [77, 6]
+      "feld": [76, 5],
+      "versatz": [8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6PinieB",
@@ -596,7 +603,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [77, 24]
+      "feld": [76, 23],
+      "versatz": [8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6PinieB",
@@ -608,7 +617,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [77, 42]
+      "feld": [76, 41],
+      "versatz": [8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6PinieB",
@@ -620,7 +631,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [75, 8]
+      "feld": [74, 7],
+      "versatz": [8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6PinieB",
@@ -632,7 +645,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [75, 48]
+      "feld": [74, 47],
+      "versatz": [8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6PinieB",

@@ -25,7 +25,10 @@ Gerechnet wird wie die App (oberwelt/zeichentiefe.ts, heldtiefe.ts) auf Zellen v
 - **Dahinter, aber darunter** (Befund): Ein aufrechtes Bild (kein Boden, keine Markierung) liegt mit
   Tiefe 0 oder 1 (an der Wand, flach, Bodenebene) unter dem Helden, und sein deckender Rahmen reicht
   in seinen Spalten mehr als eine Körperhöhe unter seinen Fuß: Er steht hinter dem Bild und wird
-  darüber gezeichnet. Ausnahmen mit Grund in ``GEPRUEFT`` (Glasbrücke, Deck der Fähre, Spielfeld).
+  darüber gezeichnet. Ausnahmen mit Grund in ``GEPRUEFT`` (Glasbrücke, Deck der Fähre) und flache
+  Bilder mit ``aufsaetze`` (Spielfeld: die Körbe liegen als eigene Bilder darüber, aufsaetze.py).
+- **Aufsatz fehlt** (Befund, seit 2.12.2026): Ein flaches Bild nennt Aufsätze, die Szene setzt einen
+  davon nicht genau auf seine Stelle (aufsaetze.py).
 
 Aufruf: ``python -m pipeline.abenteuer.konturkollision_tiefe [--ort KENNUNG] [--widersprueche] [SZENE …]``
 druckt je Szene und Bild die Zahl der Stellen (Rückgabe 1 bei Befund). Dauertest „0 Befunde“ in
@@ -38,6 +41,7 @@ import re
 import sys
 from dataclasses import dataclass
 
+from pipeline.abenteuer.aufsaetze import aufsaetze, fehlende
 from pipeline.abenteuer.deckrahmen import lade as lade_rahmen
 from pipeline.abenteuer.deckrahmen import rahmen_von
 from pipeline.abenteuer.durchlass import erreichbare_stellen, gesperrte_zellen
@@ -130,7 +134,6 @@ AUFRECHTE_ARTEN = {
 GLASBRUECKE = "liegt unter der Glasbrücke, der Held geht auf dem Glas darüber (begehbar_grund im Katalog)"
 GEPRUEFT: dict[str, str] = {
     "fz9Bug": "Bug der Fähre: das Deck, auf dem der Held steht, liegt richtig unter ihm",
-    "mf6Basketballplatz": "Spielfeld am Boden (Art sport): man läuft darüber",
     **{
         f"weg-ironwood-silicon-glasbruecke:{n}": GLASBRUECKE
         for n in (
@@ -156,17 +159,16 @@ class Zbefund:
 
     szene: str
     name: str
-    art: str  # „darauf“ (liegt über dem Helden) oder „dahinter“ (liegt unter ihm)
+    art: str  # „darauf“ (liegt über dem Helden), „dahinter“ (liegt unter ihm), „aufsatz“ (fehlt)
     stellen: int
     beispiel: tuple[int, int]
 
     def text(self) -> str:
         """Eine Zeile für den Bericht."""
-        was = (
-            "liegt über dem Helden, der darauf steht"
-            if self.art == "darauf"
-            else ("liegt unter dem Helden, der dahinter steht")
-        )
+        was = {
+            "darauf": "liegt über dem Helden, der darauf steht",
+            "dahinter": "liegt unter dem Helden, der dahinter steht",
+        }.get(self.art, "ohne seinen Aufsatz an der Stelle (Katalog aufsaetze, aufsaetze.py)")
         return f"{self.szene}: {self.name} {was} ({self.stellen} Stellen, etwa bei {self.beispiel})"
 
 
@@ -316,6 +318,7 @@ def pruefe_szene(name: str, szene: dict, moebel: dict, rahmen: dict) -> list[Zbe
         if "auf" in stueck or not angabe:
             continue
         geprueft = stueck["name"] in GEPRUEFT or f"{name}:{stueck['name']}" in GEPRUEFT
+        geprueft = geprueft or bool(aufsaetze(angabe))  # aufrechte Teile liegen darüber
         treffer = pruefe_stueck(
             stueck, angabe, stellen, rahmen, held, stueck["id"] in vorn, geprueft, an_sperre
         )
@@ -323,7 +326,7 @@ def pruefe_szene(name: str, szene: dict, moebel: dict, rahmen: dict) -> list[Zbe
             art, falsch = treffer
             x, y = min(falsch, key=lambda p: (p[1], p[0]))
             befunde.append(Zbefund(name, stueck["name"], art, len(falsch), (int(x // K), int(y // K))))
-    return befunde
+    return befunde + [Zbefund(name, f"{b} ({a})", "aufsatz", 1, f) for b, a, f in fehlende(gesetzt, moebel)]
 
 
 def szenen(orte: list[str], namen: list[str]) -> list:

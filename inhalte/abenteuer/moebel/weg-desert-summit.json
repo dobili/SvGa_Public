@@ -1,38 +1,42 @@
 {
   "moebel": {
     "wds6Pinie": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Tree_182.png",
-      "breite": 32,
-      "hoehe": 48,
       "kollision": true,
       "art": "baum",
       "zustand": "neu",
       "stil": "natur",
+      "quelle": "spiel/eigene/natur_bergkiefer.png",
+      "breite": 48,
+      "hoehe": 64,
       "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "..####..",
-        "..####.."
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "....####....",
+        "....####...."
       ],
-      "untergrund": "gras"
+      "flora": "nadelbaum",
+      "hinweis": "windgebeugte Bergkiefer an der Baumgrenze, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
     },
     "wds6PinieB": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Tree_186.png",
+      "kollision": true,
+      "art": "baum",
+      "zustand": "neu",
+      "stil": "natur",
+      "quelle": "spiel/eigene/natur_jungtanne.png",
       "breite": 32,
       "hoehe": 48,
-      "kollision": true,
-      "art": "baum",
-      "zustand": "neu",
-      "stil": "natur",
-      "untergrund": "gras",
       "maske_fein": [
         "........",
         "........",
@@ -44,18 +48,20 @@
         "........",
         "........",
         "........",
-        "..####..",
-        "..####.."
-      ]
+        "..###...",
+        "..###..."
+      ],
+      "flora": "nadelbaum",
+      "hinweis": "junge Tanne, frisches Grün, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
     },
     "wds6Kegelbaum": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Tree_206.png",
-      "breite": 32,
-      "hoehe": 64,
       "kollision": true,
       "art": "baum",
       "zustand": "neu",
       "stil": "natur",
+      "quelle": "spiel/eigene/natur_fichte.png",
+      "breite": 32,
+      "hoehe": 64,
       "maske_fein": [
         "........",
         "........",
@@ -71,10 +77,11 @@
         "........",
         "........",
         "........",
-        "..####..",
-        "..####.."
+        "..###...",
+        "..###..."
       ],
-      "untergrund": "gras"
+      "flora": "nadelbaum",
+      "hinweis": "Fichte mit gezackten Zweigstufen, blaugrün, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
     },
     "wds6Wacholder": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Bush_18.png",

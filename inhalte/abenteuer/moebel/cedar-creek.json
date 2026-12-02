@@ -1344,14 +1344,13 @@
       "sortierlinie": 150
     },
     "cc4Nadelbaum": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Tree_182.png",
-      "breite": 32,
-      "hoehe": 48,
       "kollision": true,
       "art": "baum",
       "zustand": "neu",
       "stil": "natur",
-      "untergrund": "gras",
+      "quelle": "spiel/eigene/natur_jungtanne.png",
+      "breite": 32,
+      "hoehe": 48,
       "maske_fein": [
         "........",
         "........",
@@ -1363,18 +1362,20 @@
         "........",
         "........",
         "........",
-        "..####..",
-        "..####.."
-      ]
+        "..###...",
+        "..###..."
+      ],
+      "flora": "nadelbaum",
+      "hinweis": "junge Tanne, frisches Grün, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
     },
     "cc4NadelbaumB": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Tree_186.png",
-      "breite": 32,
-      "hoehe": 48,
       "kollision": true,
       "art": "baum",
       "zustand": "neu",
       "stil": "natur",
+      "quelle": "spiel/eigene/natur_jungtanne_b.png",
+      "breite": 32,
+      "hoehe": 48,
       "maske_fein": [
         "........",
         "........",
@@ -1386,10 +1387,11 @@
         "........",
         "........",
         "........",
-        "..####..",
-        "..####.."
+        "..###...",
+        "..###..."
       ],
-      "untergrund": "gras"
+      "flora": "nadelbaum",
+      "hinweis": "junge Kiefer mit buschiger Krone, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
     },
     "cc4Holzstapel": {
       "quelle": "modern-farm/Single_Files_16x16/Props_and_Buildings_16x16/Trunk_Load_Big_Vertical_16x16.png",

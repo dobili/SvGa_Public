@@ -8330,3 +8330,24 @@ Widerspruch, beantwortet oder überholt):
   mit Ambrose aber aus, sie kam nur über das Brett. Jetzt startet das Bett die ausstehende Szene
   (app/src/abenteuer/regeln/bettszene.ts, Tabelle für weitere Szenen im Bett), sonst wie bisher
   der Zeitraffer bis morgen. Das Brett bleibt der zweite Weg.
+
+## Zeichenreihenfolge: Statisten wie der Held, Aufsätze flacher Bilder (2.12.2026, Befund des Autors)
+
+- Stehende Statisten bekommen ihre Zeichentiefe nach der Regel des Helden (stehtiefe.ts,
+  `statistentiefe`); Statisten stehen nur sitzend auf Sitzmöbeln (belebung.py, Dauertest).
+- Was aus einem flachen Bodenbild aufragt (Basketballkörbe im Platz Court_5), wird als
+  freigestellter Aufsatz pixelgenau darübergelegt, mit Fußsperre und Sortierlinie (Katalogfeld
+  `aufsaetze`, pipeline/abenteuer/aufsaetze.py, KARTENREGELN 10.95).
+- Offen (eigene Entscheidung, viele Karten): Teilbereiche an flachen Bildern wirken in der App
+  nicht, weil der Kartenbau ihnen Tiefe 1 schreibt (Geländer von Fußbrücken, Stegen, Bühnen).
+
+## Natur passend zum Ort (2.12.2026, Befund des Autors)
+
+- Werkzeug pipeline/abenteuer/natur.py mit Dauertest (Obergrenze 0): Nadelbäume in Nadelwald,
+  Gebirge und am Canyonrand, kein Graskreis auf Nicht-Gras (Katalogfeld `graskreis`; untergrund.py
+  zählte Nadelstreu als Gras), Pflanzen passend zum Klima (Feld `flora`).
+- 21 neue Gemini-Bilder (spiel/eigene/natur_*.png, Katalog moebel/natur.json und umgestellte
+  Einträge), 1009 Objekte in 16 Szenen nachgeführt. Nadelstreu heller, halb so viele Nadeln.
+- Felskanten: Über der Kante setzt sich der Boden darüber fort (klippenbild, KARTENREGELN 6.7
+  und 6.8). Offen: Baumstamm, Moosstein und verschneite Tanne liegen im Katalog, aber in keiner
+  Szene (besser im Karteneditor setzen).

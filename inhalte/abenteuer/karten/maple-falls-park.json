@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 72,
+ "nextobjectid": 74,
  "layers": [
   {
    "id": 1,
@@ -4701,6 +4701,52 @@
     },
     {
      "id": 26,
+     "name": "mf6BasketballkorbLinks",
+     "type": "moebel",
+     "x": 16,
+     "y": 360,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 416
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 27,
+     "name": "mf6BasketballkorbRechts",
+     "type": "moebel",
+     "x": 192,
+     "y": 360,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 416
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 28,
      "name": "mf12Zebrastreifen",
      "type": "moebel",
      "x": 432,
@@ -4723,7 +4769,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 29,
      "name": "mf11HolzbrueckeQuer",
      "type": "moebel",
      "x": 480,
@@ -4746,7 +4792,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 30,
      "name": "mf9FussbrueckeLaengs3",
      "type": "moebel",
      "x": 160,
@@ -4769,7 +4815,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 31,
      "name": "mf4BuschKlein",
      "type": "moebel",
      "x": 192,
@@ -4792,7 +4838,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 32,
      "name": "mf6Busch",
      "type": "moebel",
      "x": 208,
@@ -4815,7 +4861,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 33,
      "name": "mf4Wegweiser",
      "type": "moebel",
      "x": 192,
@@ -4838,7 +4884,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 34,
      "name": "mf14StegMorsch",
      "type": "moebel",
      "x": 80,
@@ -4861,7 +4907,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 35,
      "name": "mf9AbsperrbockBreit",
      "type": "moebel",
      "x": 64,
@@ -4884,7 +4930,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 36,
      "name": "mf27Parkbank",
      "type": "moebel",
      "x": 52,
@@ -4922,7 +4968,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 37,
      "name": "mf27Parkbank",
      "type": "moebel",
      "x": 20,
@@ -4960,7 +5006,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 38,
      "name": "mf4Abfalleimer",
      "type": "moebel",
      "x": 80,
@@ -4983,7 +5029,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 39,
      "name": "mfBaum",
      "type": "moebel",
      "x": 624,
@@ -5006,7 +5052,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 40,
      "name": "mf2BankLang",
      "type": "moebel",
      "x": 272,
@@ -5044,7 +5090,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 41,
      "name": "mf4Abfalleimer",
      "type": "moebel",
      "x": 320,
@@ -5067,7 +5113,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 42,
      "name": "mf9Limowagen",
      "type": "moebel",
      "x": 384,
@@ -5090,7 +5136,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 43,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 32,
@@ -5113,7 +5159,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 44,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 240,
@@ -5136,7 +5182,7 @@
      ]
     },
     {
-     "id": 43,
+     "id": 45,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 384,
@@ -5159,7 +5205,7 @@
      ]
     },
     {
-     "id": 44,
+     "id": 46,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 608,
@@ -5182,7 +5228,7 @@
      ]
     },
     {
-     "id": 45,
+     "id": 47,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 144,
@@ -5205,7 +5251,7 @@
      ]
     },
     {
-     "id": 46,
+     "id": 48,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 272,
@@ -5228,7 +5274,7 @@
      ]
     },
     {
-     "id": 47,
+     "id": 49,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 608,
@@ -5251,7 +5297,7 @@
      ]
     },
     {
-     "id": 48,
+     "id": 50,
      "name": "mf6BankSeiteLinks",
      "type": "moebel",
      "x": 240,
@@ -5274,7 +5320,7 @@
      ]
     },
     {
-     "id": 49,
+     "id": 51,
      "name": "mf6BankSeiteLinks",
      "type": "moebel",
      "x": 240,
@@ -5297,7 +5343,7 @@
      ]
     },
     {
-     "id": 50,
+     "id": 52,
      "name": "mf6BankSeiteLinks",
      "type": "moebel",
      "x": 352,
@@ -5335,7 +5381,7 @@
      ]
     },
     {
-     "id": 51,
+     "id": 53,
      "name": "mf2Blumenbeet",
      "type": "moebel",
      "x": 288,
@@ -5358,7 +5404,7 @@
      ]
     },
     {
-     "id": 52,
+     "id": 54,
      "name": "mf21Wartehaeuschen",
      "type": "moebel",
      "x": 352,
@@ -5381,7 +5427,7 @@
      ]
     },
     {
-     "id": 53,
+     "id": 55,
      "name": "mf4Abfalleimer",
      "type": "moebel",
      "x": 464,
@@ -5404,7 +5450,7 @@
      ]
     },
     {
-     "id": 54,
+     "id": 56,
      "name": "mf27Seerose1",
      "type": "moebel",
      "x": 384,
@@ -5427,7 +5473,7 @@
      ]
     },
     {
-     "id": 55,
+     "id": 57,
      "name": "mf27Seerose2",
      "type": "moebel",
      "x": 416,
@@ -5450,7 +5496,7 @@
      ]
     },
     {
-     "id": 56,
+     "id": 58,
      "name": "mf27Seerose3",
      "type": "moebel",
      "x": 416,
@@ -5473,7 +5519,7 @@
      ]
     },
     {
-     "id": 57,
+     "id": 59,
      "name": "mf3BrettKlein",
      "type": "moebel",
      "x": 355,
@@ -5516,7 +5562,7 @@
      ]
     },
     {
-     "id": 58,
+     "id": 60,
      "name": "mf2Blumenbeet",
      "type": "moebel",
      "x": 160,
@@ -5539,7 +5585,7 @@
      ]
     },
     {
-     "id": 59,
+     "id": 61,
      "name": "mfBaum",
      "type": "moebel",
      "x": 544,
@@ -5562,7 +5608,7 @@
      ]
     },
     {
-     "id": 60,
+     "id": 62,
      "name": "mfAhorn",
      "type": "moebel",
      "x": 608,
@@ -5585,7 +5631,7 @@
      ]
     },
     {
-     "id": 61,
+     "id": 63,
      "name": "mf4Strassenbaum",
      "type": "moebel",
      "x": 528,
@@ -5608,7 +5654,7 @@
      ]
     },
     {
-     "id": 62,
+     "id": 64,
      "name": "mfAhorn",
      "type": "moebel",
      "x": 272,
@@ -5631,7 +5677,7 @@
      ]
     },
     {
-     "id": 63,
+     "id": 65,
      "name": "mf4Strassenbaum",
      "type": "moebel",
      "x": 96,
@@ -5654,7 +5700,7 @@
      ]
     },
     {
-     "id": 64,
+     "id": 66,
      "name": "mf4Strassenbaum",
      "type": "moebel",
      "x": 176,
@@ -5677,7 +5723,7 @@
      ]
     },
     {
-     "id": 65,
+     "id": 67,
      "name": "mf4Strassenbaum",
      "type": "moebel",
      "x": 320,
@@ -5700,7 +5746,7 @@
      ]
     },
     {
-     "id": 66,
+     "id": 68,
      "name": "mf12WasserfallBand",
      "type": "moebel",
      "x": 480,
@@ -5723,7 +5769,7 @@
      ]
     },
     {
-     "id": 67,
+     "id": 69,
      "name": "mf12HalfpipeHolz",
      "type": "moebel",
      "x": 280,
@@ -5746,7 +5792,7 @@
      ]
     },
     {
-     "id": 68,
+     "id": 70,
      "name": "mf4BaumRot",
      "type": "moebel",
      "x": 480,
@@ -5769,7 +5815,7 @@
      ]
     },
     {
-     "id": 69,
+     "id": 71,
      "name": "mf4Busch",
      "type": "moebel",
      "x": 608,
@@ -5792,7 +5838,7 @@
      ]
     },
     {
-     "id": 70,
+     "id": 72,
      "name": "mf6Busch",
      "type": "moebel",
      "x": 528,
@@ -5815,7 +5861,7 @@
      ]
     },
     {
-     "id": 71,
+     "id": 73,
      "name": "mf9Trinkbrunnen",
      "type": "moebel",
      "x": 192,

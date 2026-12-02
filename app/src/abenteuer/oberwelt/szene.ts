@@ -191,7 +191,7 @@ export class Oberweltszene extends Phaser.Scene {
     richteRueckenEin(this, this.frei, KACHEL); // vor einer Sperre: ganze Kachel (figurkoerper.ts)
     this.ausloeser = mitDurchgang(this.ausloeser, this.frei, this.daten.uebergaenge ?? []);
     const stunde = this.daten.stunde ?? new Date().getHours();
-    const angaben = [this.belebung, KACHEL, stunde, "figur", sitze, this.frei] as const;
+    const angaben = [this.belebung, KACHEL, stunde, "figur", lagen, this.frei] as const;
     const schicht = new Belebungsschicht(this, ...angaben);
     this.physics.add.collider(held, schicht.sperren());
     this.belebungsschicht = schicht;

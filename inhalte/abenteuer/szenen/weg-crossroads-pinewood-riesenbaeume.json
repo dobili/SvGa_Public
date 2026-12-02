@@ -158,11 +158,13 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [30, 58]
+      "feld": [30, 56],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [32, 62]
+      "feld": [32, 60],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "n6Tribuene",
@@ -259,7 +261,8 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [1, 23]
+      "feld": [0, 21],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -267,11 +270,13 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [33, 123]
+      "feld": [32, 121],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [34, 63]
+      "feld": [34, 61],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -283,7 +288,8 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [37, 68]
+      "feld": [36, 66],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -291,7 +297,8 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [36, 27]
+      "feld": [36, 25],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -299,7 +306,8 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [5, 66]
+      "feld": [4, 64],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -311,7 +319,8 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [27, 40]
+      "feld": [26, 38],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -331,31 +340,38 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [30, 48]
+      "feld": [30, 46],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [36, 23]
+      "feld": [36, 21],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [37, 35]
+      "feld": [36, 33],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [24, 39]
+      "feld": [24, 37],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [3, 93]
+      "feld": [2, 91],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [18, 32]
+      "feld": [18, 30],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [9, 124]
+      "feld": [8, 122],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -363,7 +379,8 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [15, 102]
+      "feld": [14, 100],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -371,19 +388,23 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [26, 21]
+      "feld": [26, 19],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [37, 43]
+      "feld": [36, 41],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [3, 125]
+      "feld": [2, 123],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [20, 55]
+      "feld": [20, 53],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -395,15 +416,17 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [19, 64]
+      "feld": [18, 62],
+      "versatz": [8, 0]
     },
     {
-      "moebel": "pw7TanneHoch",
+      "moebel": "pw7Tanne",
       "feld": [21, 1]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [31, 119]
+      "feld": [30, 117],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -411,15 +434,18 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [9, 35]
+      "feld": [8, 33],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [3, 66]
+      "feld": [2, 64],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [12, 20]
+      "feld": [12, 18],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -427,7 +453,8 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [29, 107]
+      "feld": [28, 105],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -435,7 +462,8 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [15, 111]
+      "feld": [14, 109],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -447,11 +475,13 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [28, 24]
+      "feld": [28, 22],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [18, 57]
+      "feld": [18, 55],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -459,19 +489,23 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [1, 49]
+      "feld": [0, 47],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [36, 101]
+      "feld": [36, 99],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [5, 93]
+      "feld": [4, 91],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [17, 110]
+      "feld": [16, 108],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -479,11 +513,13 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [37, 90]
+      "feld": [36, 88],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [37, 122]
+      "feld": [36, 120],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -491,15 +527,18 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [6, 35]
+      "feld": [6, 33],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [26, 49]
+      "feld": [26, 47],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [21, 60]
+      "feld": [20, 58],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -507,15 +546,18 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [12, 14]
+      "feld": [12, 12],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [24, 82]
+      "feld": [24, 80],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [1, 19]
+      "feld": [0, 17],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -523,11 +565,13 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [29, 125]
+      "feld": [28, 123],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [10, 30]
+      "feld": [10, 28],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -539,7 +583,8 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [31, 24]
+      "feld": [30, 22],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -547,19 +592,23 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [15, 125]
+      "feld": [14, 123],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [15, 116]
+      "feld": [14, 114],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [22, 34]
+      "feld": [22, 32],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [11, 119]
+      "feld": [10, 117],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -571,27 +620,33 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [25, 15]
+      "feld": [24, 13],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [14, 121]
+      "feld": [14, 119],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [12, 28]
+      "feld": [12, 26],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [1, 12]
+      "feld": [0, 10],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [33, 6]
+      "feld": [32, 4],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [17, 69]
+      "feld": [16, 67],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -603,7 +658,8 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [11, 8]
+      "feld": [10, 6],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -611,15 +667,18 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [15, 73]
+      "feld": [14, 71],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [3, 16]
+      "feld": [2, 14],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [3, 89]
+      "feld": [2, 87],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -635,11 +694,13 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [1, 7]
+      "feld": [0, 5],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [27, 121]
+      "feld": [26, 119],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -651,15 +712,18 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [26, 83]
+      "feld": [26, 81],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [24, 2]
+      "feld": [24, 0],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [34, 28]
+      "feld": [34, 26],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -667,27 +731,33 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [33, 94]
+      "feld": [32, 92],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [4, 85]
+      "feld": [4, 83],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [1, 125]
+      "feld": [0, 123],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [17, 61]
+      "feld": [16, 59],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [10, 3]
+      "feld": [10, 1],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [7, 68]
+      "feld": [6, 66],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -695,23 +765,28 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [28, 96]
+      "feld": [28, 94],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [35, 93]
+      "feld": [34, 91],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [11, 124]
+      "feld": [10, 122],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [34, 101]
+      "feld": [34, 99],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [36, 31]
+      "feld": [36, 29],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -719,19 +794,22 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [20, 33]
+      "feld": [20, 31],
+      "versatz": [-8, 0]
     },
     {
-      "moebel": "pw7TanneHoch",
+      "moebel": "pw7Tanne",
       "feld": [1, 1]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [20, 113]
+      "feld": [20, 111],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [1, 91]
+      "feld": [0, 89],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -743,11 +821,13 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [7, 18]
+      "feld": [6, 16],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [13, 117]
+      "feld": [12, 115],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -759,19 +839,23 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [17, 125]
+      "feld": [16, 123],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [29, 119]
+      "feld": [28, 117],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [6, 14]
+      "feld": [6, 12],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [15, 51]
+      "feld": [14, 49],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -779,7 +863,8 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [1, 110]
+      "feld": [0, 108],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -787,19 +872,23 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [27, 125]
+      "feld": [26, 123],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [7, 125]
+      "feld": [6, 123],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [31, 107]
+      "feld": [30, 105],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [8, 57]
+      "feld": [8, 55],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -807,11 +896,13 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [29, 103]
+      "feld": [28, 101],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [10, 52]
+      "feld": [10, 50],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -823,19 +914,23 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [37, 82]
+      "feld": [36, 80],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [2, 121]
+      "feld": [2, 119],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [1, 32]
+      "feld": [0, 30],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [20, 108]
+      "feld": [20, 106],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -843,47 +938,58 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [22, 109]
+      "feld": [22, 107],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [21, 74]
+      "feld": [20, 72],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [24, 35]
+      "feld": [24, 33],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [33, 33]
+      "feld": [32, 31],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [37, 117]
+      "feld": [36, 115],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [11, 35]
+      "feld": [10, 33],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [12, 3]
+      "feld": [12, 1],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [8, 78]
+      "feld": [8, 76],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [37, 8]
+      "feld": [36, 6],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [17, 100]
+      "feld": [16, 98],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [12, 24]
+      "feld": [12, 22],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -895,7 +1001,8 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [27, 89]
+      "feld": [26, 87],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -903,7 +1010,8 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [10, 102]
+      "feld": [10, 100],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -911,14 +1019,16 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [21, 15]
+      "feld": [20, 13],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [17, 81]
+      "feld": [16, 79],
+      "versatz": [8, 0]
     },
     {
-      "moebel": "pw7TanneHoch",
+      "moebel": "pw7Tanne",
       "feld": [26, 1]
     },
     {
@@ -931,7 +1041,8 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [35, 35]
+      "feld": [34, 33],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -939,11 +1050,13 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [22, 39]
+      "feld": [22, 37],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [1, 27]
+      "feld": [0, 25],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -955,11 +1068,13 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [10, 12]
+      "feld": [10, 10],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [8, 53]
+      "feld": [8, 51],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -967,7 +1082,8 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [17, 65]
+      "feld": [16, 63],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -979,11 +1095,13 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [33, 119]
+      "feld": [32, 117],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [12, 52]
+      "feld": [12, 50],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -991,11 +1109,13 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [36, 86]
+      "feld": [36, 84],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [13, 125]
+      "feld": [12, 123],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -1003,7 +1123,8 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [24, 120]
+      "feld": [24, 118],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -1015,15 +1136,18 @@
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [5, 89]
+      "feld": [4, 87],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [37, 105]
+      "feld": [36, 103],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7TanneHoch",
-      "feld": [21, 5]
+      "feld": [20, 3],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wg4Farn",
@@ -1107,16 +1231,18 @@
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [24, 36]
+      "feld": [24, 35],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [12, 67]
+      "feld": [12, 66],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [2, 81],
-      "versatz": [4, 0]
+      "feld": [2, 80],
+      "versatz": [-4, 0]
     },
     {
       "moebel": "pw7KieferKlein",
@@ -1133,11 +1259,13 @@
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [4, 11]
+      "feld": [4, 10],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [30, 19]
+      "feld": [30, 18],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -1150,8 +1278,8 @@
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [17, 26],
-      "versatz": [4, 0]
+      "feld": [17, 25],
+      "versatz": [-4, 0]
     },
     {
       "moebel": "pw7KieferKlein",
@@ -1160,7 +1288,8 @@
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [8, 48]
+      "feld": [8, 47],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -1182,16 +1311,17 @@
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [10, 64],
-      "versatz": [-4, 0]
+      "feld": [9, 63],
+      "versatz": [4, 0]
     },
     {
-      "moebel": "pw7Kiefer",
+      "moebel": "pw7Tanne",
       "feld": [17, 0]
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [34, 124]
+      "feld": [34, 123],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -1199,18 +1329,18 @@
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [36, 69],
+      "feld": [35, 68],
+      "versatz": [4, 0]
+    },
+    {
+      "moebel": "pw7Kiefer",
+      "feld": [10, 70],
       "versatz": [-4, 0]
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [10, 71],
-      "versatz": [4, 0]
-    },
-    {
-      "moebel": "pw7Kiefer",
-      "feld": [32, 48],
-      "versatz": [4, 0]
+      "feld": [32, 47],
+      "versatz": [-4, 0]
     },
     {
       "moebel": "pw7KieferKlein",
@@ -1218,8 +1348,8 @@
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [16, 2],
-      "versatz": [-4, 0]
+      "feld": [15, 1],
+      "versatz": [4, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -1247,8 +1377,8 @@
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [17, 112],
-      "versatz": [-4, 0]
+      "feld": [16, 111],
+      "versatz": [4, 0]
     },
     {
       "moebel": "pw7KieferKlein",
@@ -1257,8 +1387,8 @@
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [9, 22],
-      "versatz": [-4, 0]
+      "feld": [8, 21],
+      "versatz": [4, 0]
     },
     {
       "moebel": "pw7Tanne",
@@ -1272,22 +1402,23 @@
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [19, 111],
-      "versatz": [-4, 0]
-    },
-    {
-      "moebel": "pw7Kiefer",
-      "feld": [26, 31]
-    },
-    {
-      "moebel": "pw7Kiefer",
-      "feld": [33, 15],
-      "versatz": [-4, 0]
-    },
-    {
-      "moebel": "pw7Kiefer",
-      "feld": [2, 13],
+      "feld": [18, 110],
       "versatz": [4, 0]
+    },
+    {
+      "moebel": "pw7Kiefer",
+      "feld": [26, 30],
+      "versatz": [-8, 0]
+    },
+    {
+      "moebel": "pw7Kiefer",
+      "feld": [32, 14],
+      "versatz": [4, 0]
+    },
+    {
+      "moebel": "pw7Kiefer",
+      "feld": [2, 12],
+      "versatz": [-4, 0]
     },
     {
       "moebel": "pw7KieferKlein",
@@ -1296,8 +1427,8 @@
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [16, 70],
-      "versatz": [-4, 0]
+      "feld": [15, 69],
+      "versatz": [4, 0]
     },
     {
       "moebel": "pw7KieferKlein",
@@ -1306,13 +1437,13 @@
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [10, 9],
-      "versatz": [4, 0]
+      "feld": [10, 8],
+      "versatz": [-4, 0]
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [2, 88],
-      "versatz": [-4, 0]
+      "feld": [1, 87],
+      "versatz": [4, 0]
     },
     {
       "moebel": "pw7KieferKlein",
@@ -1329,13 +1460,13 @@
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [28, 84],
-      "versatz": [-4, 0]
+      "feld": [27, 83],
+      "versatz": [4, 0]
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [32, 28],
-      "versatz": [-4, 0]
+      "feld": [31, 27],
+      "versatz": [4, 0]
     },
     {
       "moebel": "pw7KieferKlein",
@@ -1361,8 +1492,8 @@
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [3, 68],
-      "versatz": [4, 0]
+      "feld": [3, 67],
+      "versatz": [-4, 0]
     },
     {
       "moebel": "pw7KieferKlein",
@@ -1375,12 +1506,13 @@
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [27, 118]
+      "feld": [26, 117],
+      "versatz": [8, 0]
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [10, 58],
-      "versatz": [4, 0]
+      "feld": [10, 57],
+      "versatz": [-4, 0]
     },
     {
       "moebel": "pw7KieferKlein",
@@ -1403,8 +1535,8 @@
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [36, 9],
-      "versatz": [4, 0]
+      "feld": [36, 8],
+      "versatz": [-4, 0]
     },
     {
       "moebel": "pw7KieferKlein",
@@ -1422,8 +1554,8 @@
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [9, 54],
-      "versatz": [-4, 0]
+      "feld": [8, 53],
+      "versatz": [4, 0]
     },
     {
       "moebel": "pw7Tanne",

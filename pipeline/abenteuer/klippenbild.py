@@ -9,7 +9,8 @@ Was dieses Modul am fertigen Hintergrund ändert (nur Szenen mit ``"kante": "kli
 1. Es legt die Wand neu, aus dem geheilten Bogen (``klippenarten``): kein Schrägstrich mehr.
    Gespiegelte Kacheln gibt es bewusst nicht: Nebeneinander ergaben sie Schmetterlingsmuster.
 2. Der Fuß richtet sich nach dem Boden darunter: Liegt dort kein Gras, zeigt der Streifen unter dem
-   Fels diesen Boden statt Grasbüscheln.
+   Fels diesen Boden statt Grasbüscheln. Ebenso die Fläche oben auf der Kante und neben dem Ende
+   eines Bands: Sie zeigt den Boden darüber oder daneben (Befund des Autors 02.12.2026).
 3. Felsvarianten über die Kachelgrenzen hinweg (``klippenfels``).
 4. Umriss, wo Fels seitlich an Boden stößt: Ein Versatz der Wand ist eine Ecke im Fels, kein
    Wandende mit Randkachel.
@@ -29,7 +30,7 @@ from PIL import Image
 
 from pipeline.abenteuer import klippenfels
 from pipeline.abenteuer.bodenraster import randnachbar
-from pipeline.abenteuer.kartenbau import K, raster
+from pipeline.abenteuer.kartenbau import GESPERRT, K, raster
 from pipeline.abenteuer.klippe import (
     HOEHE_STANDARD,
     REIHE_FUSS,
@@ -114,6 +115,44 @@ def _fuss_nach_boden(
                     px[a, b] = boden[a, b + K]
 
 
+def _quelle(zeilen: list[str], x: int, y: int, reihe: int) -> tuple[int, int] | None:
+    """Woher der Boden für die Nicht-Fels-Pixel eines Wandfelds kommt (Versatz in Feldern) oder None.
+
+    Kante: nur von oben (die Fläche über der Wand; seitlich läge dort oft die Hochfläche neben einer
+    Seitenwand, Gipfel Summit City); Wandreihen: vom Nachbarn links oder rechts, wenn dort Boden
+    liegt (das Ende eines Bands). Wand, Wasser, Leere und Kartenrand liefern keinen Boden.
+    """
+    richtungen = ((0, -1),) if reihe == REIHE_KANTE else ((-1, 0), (1, 0))
+    for dx, dy in richtungen:
+        nx, ny = x + dx, y + dy
+        if 0 <= ny < len(zeilen) and 0 <= nx < len(zeilen[ny]) and zeilen[ny][nx] not in GESPERRT:
+            return dx, dy
+    return None
+
+
+def _flaeche_nach_boden(
+    schicht: Image.Image, maske: Image.Image, grund: Image.Image, zeilen: list[str], felder: dict
+) -> None:
+    """Die Fläche oben auf der Kante und neben dem Bandende zeigt den Boden daneben (Befund 02.12.2026).
+
+    Warum: Die Kantenkachel bringt oberhalb ihrer gewellten Felskante ein Stück Gras oder Erde mit.
+    Liegt über der Wand Nadelstreu, Felsboden oder Sand, stand dort ein gerader Streifen fremden
+    Bodens mit scharfer Kante (Zedernpfad, Gipfelplateau Summit City). Jetzt setzt sich der Boden
+    darüber bis an die Felskante fort; die Kante selbst (Wandmaske mit Umriss) bleibt.
+    Beispiel: Wand unter Nadelstreu → über der gewellten Kante Nadelstreu statt eines Erdstreifens.
+    Sonderfall: Fußreihen regelt ``_fuss_nach_boden`` (Boden darunter).
+    """
+    px, wand, boden = schicht.load(), maske.load(), grund.load()
+    for (x, y), feld in felder.items():
+        if feld[1] == REIHE_FUSS or (quelle := _quelle(zeilen, x, y, feld[1])) is None:
+            continue
+        dx, dy = quelle[0] * K, quelle[1] * K
+        for b in range(y * K, y * K + K):
+            for a in range(x * K, x * K + K):
+                if not wand[a, b] and px[a, b][3]:
+                    px[a, b] = boden[a + dx, b + dy]
+
+
 def _umrisse(schicht: Image.Image, maske: Image.Image, felder: dict, umriss: tuple[int, ...]) -> None:
     """Dunkler Umriss an jeder Kachelseite, an der Fels neben Nicht-Fels liegt (Versatz der Wand)."""
     px, wand = schicht.load(), maske.load()
@@ -194,6 +233,7 @@ def veredle(szene: dict, grund: Image.Image, privat: Path) -> Image.Image:
     felder = wandfelder(szene, zeilen, satz)
     schicht, maske = _wandschicht(grund.size, felder, satz)
     _fuss_nach_boden(schicht, maske, grund, zeilen, szene, felder)
+    _flaeche_nach_boden(schicht, maske, grund, zeilen, felder)
     rollen = {ort: ROLLEN[feld[1]] for ort, feld in felder.items()}
     klippenfels.variiere(schicht, maske, rollen, szene["karte"], satz.art, satz.umriss)
     _umrisse(schicht, maske, felder, satz.umriss)

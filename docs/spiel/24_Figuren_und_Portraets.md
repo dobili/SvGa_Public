@@ -111,7 +111,8 @@ Animation). Für rund 100 Figuren reicht die Gratisprobe nicht; das Abo kostet 2
 
 - **Sitzen in den Szenen:** Figur `{ "name": …, "feld": …, "sitzt": "unten" }` (oder `true` für
   unten) auf einem Stuhl-, Bank-, Sessel- oder Sofafeld; Statist mit `"eigenschaften": { "sitzt":
-"unten" }`, er läuft dann nicht. Kartenbau und Regel 10.55 akzeptieren das
+"unten" }`, er läuft dann nicht. Kartenbau und Regel 10.55 akzeptieren das (ein stehender
+Statist auf dem Feld einer Bank oder eines Stuhls ist seit 2.12.2026 ein Befund, belebung.py)
   (`pipeline/abenteuer/kartenbau.py`, `sitzrichtung`), die App liest es in
   `app/src/abenteuer/oberwelt/sitzrichtung.ts`.
 - **Kleinere Leinwand (jüngere Kinder 24×24):** Der Paketbau liest die Leinwand aus

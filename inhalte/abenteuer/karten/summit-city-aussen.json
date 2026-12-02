@@ -16298,10 +16298,10 @@
      "id": 76,
      "name": "wds6Pinie",
      "type": "moebel",
-     "x": 32,
-     "y": 672,
-     "width": 32,
-     "height": 48,
+     "x": 24,
+     "y": 656,
+     "width": 48,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -16314,6 +16314,21 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": ".../.../.../.#."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/............/............/............/............/............/............/............/............/............/............/............/............/............/....####..../....####...."
       }
      ]
     },
@@ -17379,10 +17394,10 @@
      "id": 123,
      "name": "wds6Pinie",
      "type": "moebel",
-     "x": 704,
-     "y": 656,
-     "width": 32,
-     "height": 48,
+     "x": 696,
+     "y": 640,
+     "width": 48,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -17862,10 +17877,10 @@
      "id": 144,
      "name": "wds6Pinie",
      "type": "moebel",
-     "x": 16,
-     "y": 256,
-     "width": 32,
-     "height": 48,
+     "x": 8,
+     "y": 240,
+     "width": 48,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -17878,6 +17893,21 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": ".../.../.../.#."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/............/............/............/............/............/............/............/............/............/............/............/............/............/....####..../....####...."
       }
      ]
     },
@@ -17954,10 +17984,10 @@
      "id": 148,
      "name": "wds6Pinie",
      "type": "moebel",
-     "x": 1232,
-     "y": 96,
-     "width": 32,
-     "height": 48,
+     "x": 1224,
+     "y": 80,
+     "width": 48,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -17970,6 +18000,21 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": ".../.../.../.#."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/............/............/............/............/............/............/............/............/............/............/............/............/............/....####..../....####...."
       }
      ]
     },
@@ -18023,10 +18068,10 @@
      "id": 151,
      "name": "wds6Pinie",
      "type": "moebel",
-     "x": 1232,
-     "y": 384,
-     "width": 32,
-     "height": 48,
+     "x": 1224,
+     "y": 368,
+     "width": 48,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -18039,6 +18084,21 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": ".../.../.../.#."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/............/............/............/............/............/............/............/............/............/............/............/............/............/....####..../....####...."
       }
      ]
     },
@@ -18092,10 +18152,10 @@
      "id": 154,
      "name": "wds6Pinie",
      "type": "moebel",
-     "x": 1232,
-     "y": 672,
-     "width": 32,
-     "height": 48,
+     "x": 1224,
+     "y": 656,
+     "width": 48,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -18108,6 +18168,21 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": ".../.../.../.#."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/............/............/............/............/............/............/............/............/............/............/............/............/............/....####..../....####...."
       }
      ]
     },
@@ -18161,10 +18236,10 @@
      "id": 157,
      "name": "wds6Pinie",
      "type": "moebel",
-     "x": 1200,
-     "y": 128,
-     "width": 32,
-     "height": 48,
+     "x": 1192,
+     "y": 112,
+     "width": 48,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -18177,6 +18252,21 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": ".../.../.../.#."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/............/............/............/............/............/............/............/............/............/............/............/............/............/....####..../....####...."
       }
      ]
     },
@@ -18230,10 +18320,10 @@
      "id": 160,
      "name": "wds6Pinie",
      "type": "moebel",
-     "x": 1200,
-     "y": 768,
-     "width": 32,
-     "height": 48,
+     "x": 1192,
+     "y": 752,
+     "width": 48,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -18246,6 +18336,21 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": ".../.../.../.#."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/............/............/............/............/............/............/............/............/............/............/............/............/............/....####..../....####...."
       }
      ]
     },

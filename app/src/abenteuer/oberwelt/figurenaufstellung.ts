@@ -4,7 +4,7 @@
  *
  * Rolle im Gesamtbild: ausgelagert aus oberwelt/szene.ts (Größengrenze 400 Zeilen, Spieltest
  * „einstieg“: Zielhinweis und Tippschritt kamen dazu). Abhängigkeiten: Phaser, ausloeserebene.ts,
- * figurbilder.ts, figurensitz.ts, geistfigur.ts, heldtiefe.ts, sitzplatz.ts, szenentypen.ts.
+ * figurbilder.ts, figurensitz.ts, geistfigur.ts, stehtiefe.ts, sitzplatz.ts, szenentypen.ts.
  */
 import type Phaser from "phaser";
 import type { Ausloeser } from "./ausloeserebene";
@@ -24,8 +24,8 @@ import {
   type Sitzmoebel,
 } from "./sitzplatz";
 import type { Szenendaten } from "./szenentypen";
-import { heldtiefe, type Tiefenmoebel } from "./heldtiefe";
-import { GEHOBEN } from "./figurtiefe";
+import type { Tiefenmoebel } from "./heldtiefe";
+import { stehtiefe } from "./stehtiefe";
 
 /** Liegend zwei Kacheln tiefer gezeichnet (wie fuehrungsschicht.ts). */
 const LIEGETIEFE_KACHELN = 2;
@@ -97,31 +97,6 @@ export function stelleFigurenAuf(
     if (a.liegt || haltung.liegt) legeHin(figur, eigenes, kachel);
   }
   szene.physics.add.collider(held, gruppe);
-}
-
-/**
- * Zeichentiefe einer Stehenden nach der Regel des Helden (heldtiefe.ts): ihr Punkt, außer ein
- * Möbel mit Sperre, neben oder vor dem sie steht, schneidet ihr Bild; dann knapp darüber.
- * Warum (Befund des Autors, 1.12.2026: Figuren „landen von ihrem Z-Level hinter Assets statt vor
- * ihnen“): Bisher galt nur der Punkt. Marcus stand morgens in der Halle der Arena neben einem Stuhl,
- * dessen Unterkante tiefer reicht als seine Füße; der Stuhl lag über seinem Bein (Tiefe 210 gegen
- * 200). Der Held hat dieselbe Regel seit dem 25.11.2026; geprüft in
- * pipeline/abenteuer/stationslage.py für jede Station der Tagesabläufe.
- * Gehoben trägt sie GEHOBEN (figurtiefe.ts): Für den Helden zählt dann ihr Punkt.
- * Beispiel: Marcus auf (6, 12), Punkt 200, Stuhl 210 daneben → 210,01.
- */
-export function stehtiefe(
-  figur: Phaser.GameObjects.Sprite,
-  tiefen: readonly Tiefenmoebel[],
-  kachel: number,
-): number {
-  if (tiefen.length === 0) return figur.y;
-  const r = figur.getBounds();
-  const bild = { x: r.x, y: r.y, breite: r.width, hoehe: r.height };
-  const tiefe = heldtiefe(figur.x, figur.y, bild, tiefen, kachel).tiefe;
-  // Für den Helden zählt dann ihr Punkt, nicht die Tiefe (figurtiefe.ts, GEHOBEN).
-  if (tiefe > figur.y) figur.setData(GEHOBEN, true);
-  return tiefe;
 }
 
 /**

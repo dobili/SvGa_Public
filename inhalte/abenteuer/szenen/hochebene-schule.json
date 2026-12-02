@@ -126,7 +126,9 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [7, 2]
+      "feld": [6, 1],
+      "versatz": [8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "cc3Busch",
@@ -138,11 +140,14 @@
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [47, 20]
+      "feld": [46, 19],
+      "versatz": [8, 0],
+      "spiegeln": true
     },
     {
       "moebel": "wds6Pinie",
-      "feld": [8, 19]
+      "feld": [8, 18],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wds6Kegelbaum",

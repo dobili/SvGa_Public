@@ -11,15 +11,7 @@
   },
   "bruecken": ["h"],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": [
-    "natur",
-    "rustikal",
-    "klassisch",
-    "laendlich",
-    "landhaus",
-    "einfach",
-    "modern"
-  ],
+  "stil": ["natur", "rustikal", "klassisch", "laendlich", "landhaus", "einfach", "modern"],
   "raster": [
     "###########~~###############################################################################################################################",
     "#nnnnnnnnnn~~nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn........................................#",
@@ -79,7 +71,7 @@
     },
     {
       "moebel": "wc5Stumpf",
-      "feld": [30, 16]
+      "feld": [30, 15]
     },
     {
       "moebel": "wc5ToteZeder",
@@ -130,19 +122,19 @@
       "feld": [122, 2]
     },
     {
-      "moebel": "wc5ZederSchmal",
+      "moebel": "wc5Kegelbaum",
       "feld": [0, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [0, 26]
+      "feld": [0, 25]
     },
     {
       "moebel": "wc5Kegelbaum",
       "feld": [2, 0]
     },
     {
-      "moebel": "wc5ZederSchmal",
+      "moebel": "wc5Kegelbaum",
       "feld": [4, 0]
     },
     {
@@ -150,12 +142,13 @@
       "feld": [4, 26]
     },
     {
-      "moebel": "wc5ZederSchmal",
+      "moebel": "wc5Kegelbaum",
       "feld": [6, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [6, 26]
+      "feld": [6, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -175,31 +168,36 @@
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [16, 26]
+      "feld": [16, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [18, 26]
+      "feld": [18, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [20, 26]
+      "feld": [20, 25]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [22, 26]
+      "feld": [22, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [24, 26]
+      "feld": [24, 25]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [26, 26]
+      "feld": [26, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [28, 26]
+      "feld": [28, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -207,15 +205,17 @@
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [34, 26]
+      "feld": [34, 25]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [36, 26]
+      "feld": [36, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [38, 26]
+      "feld": [38, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -223,62 +223,72 @@
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [42, 26]
+      "feld": [42, 25]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [46, 26]
+      "feld": [46, 25]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [48, 26]
+      "feld": [48, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [50, 26]
+      "feld": [50, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [52, 26]
+      "feld": [52, 25]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [54, 26]
+      "feld": [54, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [56, 26]
+      "feld": [56, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [58, 26]
+      "feld": [58, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [60, 26]
+      "feld": [60, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [62, 26]
+      "feld": [62, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [64, 26]
+      "feld": [64, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [66, 26]
+      "feld": [66, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [68, 26]
+      "feld": [68, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [74, 26]
+      "feld": [74, 25]
     },
     {
-      "moebel": "wc5ZederSchmal",
+      "moebel": "wc5Kegelbaum",
       "feld": [76, 0]
     },
     {
@@ -290,7 +300,7 @@
       "feld": [82, 26]
     },
     {
-      "moebel": "wc5ZederSchmal",
+      "moebel": "wc5Kegelbaum",
       "feld": [86, 0]
     },
     {
@@ -298,20 +308,22 @@
       "feld": [90, 0]
     },
     {
-      "moebel": "wc5Zeder",
+      "moebel": "wc5Kegelbaum",
       "feld": [92, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [92, 26]
+      "feld": [92, 24],
+      "versatz": [-8, 0]
     },
     {
-      "moebel": "wc5ZederSchmal",
+      "moebel": "wc5Kegelbaum",
       "feld": [94, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [94, 26]
+      "feld": [94, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -319,15 +331,17 @@
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [98, 26]
+      "feld": [98, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [102, 26]
+      "feld": [102, 24],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [104, 26]
+      "feld": [104, 25]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -335,10 +349,10 @@
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [106, 26]
+      "feld": [106, 25]
     },
     {
-      "moebel": "wc5Zeder",
+      "moebel": "wc5Kegelbaum",
       "feld": [108, 0]
     },
     {
@@ -346,15 +360,15 @@
       "feld": [108, 26]
     },
     {
-      "moebel": "wc5Zeder",
+      "moebel": "wc5Kegelbaum",
       "feld": [110, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [110, 26]
+      "feld": [110, 25]
     },
     {
-      "moebel": "wc5Zeder",
+      "moebel": "wc5Kegelbaum",
       "feld": [112, 0]
     },
     {
@@ -367,7 +381,7 @@
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [114, 26]
+      "feld": [114, 25]
     },
     {
       "moebel": "wc5BirkeHerbst",
@@ -407,15 +421,17 @@
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [37, 22]
+      "feld": [37, 21]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [3, 22]
+      "feld": [2, 20],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [101, 20]
+      "feld": [100, 18],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -427,7 +443,7 @@
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [109, 19]
+      "feld": [109, 18]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -435,7 +451,8 @@
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [10, 10]
+      "feld": [10, 8],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -443,15 +460,16 @@
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [119, 20]
+      "feld": [119, 19]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [53, 13]
+      "feld": [53, 12]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [101, 15]
+      "feld": [100, 13],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -459,7 +477,8 @@
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [105, 18]
+      "feld": [104, 16],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -479,7 +498,7 @@
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [63, 21]
+      "feld": [63, 20]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -487,7 +506,8 @@
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [40, 7]
+      "feld": [40, 5],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -499,11 +519,11 @@
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [7, 4]
+      "feld": [7, 3]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [3, 10]
+      "feld": [3, 9]
     },
     {
       "moebel": "wc5BirkeHerbst",
@@ -515,11 +535,12 @@
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [116, 21]
+      "feld": [116, 20]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [83, 18]
+      "feld": [82, 16],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -535,7 +556,8 @@
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [50, 20]
+      "feld": [50, 18],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -547,15 +569,17 @@
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [65, 14]
+      "feld": [64, 12],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [14, 17]
+      "feld": [14, 16]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [26, 15]
+      "feld": [26, 13],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Birke",
@@ -563,7 +587,7 @@
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [22, 21]
+      "feld": [22, 20]
     },
     {
       "moebel": "wc5BirkeHerbst",
@@ -571,7 +595,7 @@
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [51, 16]
+      "feld": [51, 15]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -579,7 +603,7 @@
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [20, 23]
+      "feld": [20, 22]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -587,23 +611,25 @@
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [34, 15]
+      "feld": [34, 14]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [63, 18]
+      "feld": [62, 16],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [55, 17]
+      "feld": [55, 16]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [95, 6]
+      "feld": [95, 5]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [102, 23]
+      "feld": [102, 21],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -611,11 +637,12 @@
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [60, 21]
+      "feld": [60, 19],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [60, 17]
+      "feld": [60, 16]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -623,11 +650,12 @@
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [37, 7]
+      "feld": [37, 6]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [97, 23]
+      "feld": [96, 21],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -635,11 +663,11 @@
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [65, 23]
+      "feld": [65, 22]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [26, 9]
+      "feld": [26, 8]
     },
     {
       "moebel": "wc5Birke",
@@ -647,11 +675,12 @@
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [53, 17]
+      "feld": [52, 15],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [125, 19]
+      "feld": [125, 18]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -659,15 +688,18 @@
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [46, 13]
+      "feld": [46, 11],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [7, 13]
+      "feld": [6, 11],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [4, 19]
+      "feld": [4, 17],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -691,11 +723,13 @@
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [51, 12]
+      "feld": [50, 10],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [93, 18]
+      "feld": [92, 16],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5BirkeHerbst",
@@ -703,7 +737,8 @@
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [104, 14]
+      "feld": [104, 12],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5BirkeKlein",
@@ -711,23 +746,26 @@
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [19, 15]
+      "feld": [18, 13],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [69, 15]
+      "feld": [68, 13],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [106, 22]
+      "feld": [106, 20],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [79, 8]
+      "feld": [79, 7]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [41, 14]
+      "feld": [41, 13]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -739,19 +777,21 @@
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [31, 7]
+      "feld": [30, 5],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [48, 22]
+      "feld": [48, 20],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [38, 14]
+      "feld": [38, 13]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [111, 13]
+      "feld": [111, 12]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -767,31 +807,37 @@
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [32, 17]
+      "feld": [32, 15],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [44, 18]
+      "feld": [44, 16],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [24, 14]
+      "feld": [24, 12],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [2, 4]
+      "feld": [2, 2],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [104, 21]
+      "feld": [104, 19],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [22, 14]
+      "feld": [22, 13]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [92, 5]
+      "feld": [92, 3],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -807,23 +853,27 @@
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [10, 21]
+      "feld": [10, 19],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [27, 19]
+      "feld": [27, 18]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [96, 16]
+      "feld": [96, 14],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [41, 23]
+      "feld": [40, 21],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [101, 11]
+      "feld": [100, 9],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -835,43 +885,49 @@
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [97, 8]
+      "feld": [96, 6],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [108, 22]
+      "feld": [108, 21]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [67, 18]
+      "feld": [66, 16],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [106, 9]
+      "feld": [106, 7],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [84, 10]
+      "feld": [84, 8],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [71, 10]
+      "feld": [70, 8],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5Kegelbaum",
       "feld": [28, 8]
     },
     {
-      "moebel": "wc5Zeder",
+      "moebel": "wc5Kegelbaum",
       "feld": [61, 11]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [99, 19]
+      "feld": [99, 18]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [111, 9]
+      "feld": [110, 7],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -879,7 +935,7 @@
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [81, 10]
+      "feld": [81, 9]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -894,11 +950,11 @@
       "feld": [16, 14]
     },
     {
-      "moebel": "wc5SteinB",
+      "moebel": "ntSteinWald",
       "feld": [50, 20]
     },
     {
-      "moebel": "wc5Stein",
+      "moebel": "ntSteinWald",
       "feld": [54, 23]
     },
     {
@@ -922,7 +978,7 @@
       "feld": [131, 22]
     },
     {
-      "moebel": "wc5SteinB",
+      "moebel": "ntSteinWald",
       "feld": [58, 26]
     },
     {
@@ -930,7 +986,7 @@
       "feld": [135, 17]
     },
     {
-      "moebel": "wc5PilzeB",
+      "moebel": "wc5Pilze",
       "feld": [131, 21]
     },
     {
@@ -938,7 +994,7 @@
       "feld": [73, 19]
     },
     {
-      "moebel": "wc5Stein",
+      "moebel": "ntSteinWald",
       "feld": [115, 13]
     },
     {
@@ -954,11 +1010,11 @@
       "feld": [100, 18]
     },
     {
-      "moebel": "wc5SteinB",
+      "moebel": "ntSteinWald",
       "feld": [62, 22]
     },
     {
-      "moebel": "wc5SteinB",
+      "moebel": "ntSteinWald",
       "feld": [128, 10]
     },
     {
@@ -978,11 +1034,11 @@
       "feld": [60, 25]
     },
     {
-      "moebel": "wc5SteinB",
+      "moebel": "ntSteinWald",
       "feld": [26, 26]
     },
     {
-      "moebel": "wc5SteinB",
+      "moebel": "ntSteinWald",
       "feld": [25, 25]
     },
     {
@@ -990,7 +1046,7 @@
       "feld": [38, 22]
     },
     {
-      "moebel": "wc5SteinB",
+      "moebel": "ntSteinWald",
       "feld": [122, 20]
     },
     {
@@ -1006,11 +1062,11 @@
       "feld": [5, 14]
     },
     {
-      "moebel": "wc5PilzeB",
+      "moebel": "wc5Pilze",
       "feld": [58, 24]
     },
     {
-      "moebel": "wc5SteinB",
+      "moebel": "ntSteinWald",
       "feld": [66, 21]
     },
     {
@@ -1022,7 +1078,7 @@
       "feld": [24, 23]
     },
     {
-      "moebel": "wc5PilzeB",
+      "moebel": "wc5Pilze",
       "feld": [54, 17]
     },
     {
@@ -1034,11 +1090,11 @@
       "feld": [127, 26]
     },
     {
-      "moebel": "wc5Stein",
+      "moebel": "ntSteinWald",
       "feld": [35, 9]
     },
     {
-      "moebel": "wc5Stein",
+      "moebel": "ntSteinWald",
       "feld": [34, 9]
     },
     {
@@ -1078,7 +1134,7 @@
       "feld": [28, 26]
     },
     {
-      "moebel": "wc5SteinB",
+      "moebel": "ntSteinWald",
       "feld": [73, 18]
     },
     {
@@ -1102,7 +1158,7 @@
       "feld": [3, 16]
     },
     {
-      "moebel": "wc5SteinB",
+      "moebel": "ntSteinWald",
       "feld": [36, 25]
     },
     {
@@ -1126,7 +1182,7 @@
       "feld": [54, 21]
     },
     {
-      "moebel": "wc5Stein",
+      "moebel": "ntSteinWald",
       "feld": [33, 25]
     },
     {
@@ -1142,11 +1198,11 @@
       "feld": [10, 26]
     },
     {
-      "moebel": "wc5Stein",
+      "moebel": "ntSteinWald",
       "feld": [99, 23]
     },
     {
-      "moebel": "wc5Stein",
+      "moebel": "ntSteinWald",
       "feld": [100, 23]
     },
     {
@@ -1154,19 +1210,19 @@
       "feld": [22, 8]
     },
     {
-      "moebel": "wc5PilzeB",
+      "moebel": "wc5Pilze",
       "feld": [9, 12]
     },
     {
-      "moebel": "wc5Stein",
+      "moebel": "ntSteinWald",
       "feld": [50, 26]
     },
     {
-      "moebel": "wc5Stein",
+      "moebel": "ntSteinWald",
       "feld": [49, 26]
     },
     {
-      "moebel": "wc5Stein",
+      "moebel": "ntSteinWald",
       "feld": [59, 24]
     },
     {
@@ -1206,7 +1262,7 @@
       "feld": [100, 16]
     },
     {
-      "moebel": "wc5Stein",
+      "moebel": "ntSteinWald",
       "feld": [114, 12]
     },
     {
@@ -1218,7 +1274,7 @@
       "feld": [29, 4]
     },
     {
-      "moebel": "wc5Stein",
+      "moebel": "ntSteinWald",
       "feld": [45, 18]
     },
     {
@@ -1258,23 +1314,23 @@
       "feld": [57, 15]
     },
     {
-      "moebel": "wc5PilzeB",
+      "moebel": "wc5Pilze",
       "feld": [21, 23]
     },
     {
-      "moebel": "wc5Stein",
+      "moebel": "ntSteinWald",
       "feld": [73, 11]
     },
     {
-      "moebel": "wc5Stein",
+      "moebel": "ntSteinWald",
       "feld": [73, 12]
     },
     {
-      "moebel": "wc5SteinB",
+      "moebel": "ntSteinWald",
       "feld": [24, 22]
     },
     {
-      "moebel": "wc5SteinB",
+      "moebel": "ntSteinWald",
       "feld": [94, 22]
     },
     {
@@ -1910,7 +1966,7 @@
       "feld": [26, 23]
     },
     {
-      "moebel": "wc5ZederSchmal",
+      "moebel": "wc5Kegelbaum",
       "feld": [38, 0]
     },
     {
@@ -1922,20 +1978,21 @@
       "feld": [28, 0]
     },
     {
-      "moebel": "wc5Zeder",
+      "moebel": "wc5Kegelbaum",
       "feld": [61, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [32, 1]
+      "feld": [32, 0]
     },
     {
-      "moebel": "wc5ZederSchmal",
+      "moebel": "wc5Kegelbaum",
       "feld": [17, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [65, 2]
+      "feld": [64, 0],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -1946,15 +2003,16 @@
       "feld": [13, 1]
     },
     {
-      "moebel": "wc5Zeder",
+      "moebel": "wc5Kegelbaum",
       "feld": [58, 1]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [20, 2]
+      "feld": [20, 0],
+      "versatz": [-8, 0]
     },
     {
-      "moebel": "wc5ZederSchmal",
+      "moebel": "wc5Kegelbaum",
       "feld": [51, 0]
     },
     {
@@ -1975,246 +2033,261 @@
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [32, 25]
+      "feld": [32, 24]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [39, 23],
-      "versatz": [4, 0]
+      "feld": [39, 21],
+      "versatz": [-4, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [8, 9]
+      "feld": [8, 7],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [75, 22]
+      "feld": [75, 21]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [5, 11]
+      "feld": [5, 10]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [49, 16],
+      "feld": [49, 14],
+      "versatz": [-4, 0]
+    },
+    {
+      "moebel": "wc5Zeder",
+      "feld": [58, 18],
       "versatz": [4, 0]
     },
     {
-      "moebel": "wc5Zeder",
-      "feld": [59, 20],
+      "moebel": "wc5ZederSchmal",
+      "feld": [95, 22],
+      "versatz": [4, 0]
+    },
+    {
+      "moebel": "wc5ZederSchmal",
+      "feld": [44, 12],
       "versatz": [-4, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [95, 23],
+      "feld": [6, 19]
+    },
+    {
+      "moebel": "wc5ZederSchmal",
+      "feld": [23, 17],
       "versatz": [4, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [44, 13],
-      "versatz": [-4, 0]
+      "feld": [46, 20]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [6, 20]
-    },
-    {
-      "moebel": "wc5ZederSchmal",
-      "feld": [23, 18],
-      "versatz": [4, 0]
-    },
-    {
-      "moebel": "wc5ZederSchmal",
-      "feld": [46, 21]
-    },
-    {
-      "moebel": "wc5ZederSchmal",
-      "feld": [90, 4]
+      "feld": [90, 3]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [29, 20]
+      "feld": [28, 18],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [18, 22]
+      "feld": [18, 20],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [97, 19]
+      "feld": [97, 18]
     },
     {
-      "moebel": "wc5Zeder",
+      "moebel": "wc5Kegelbaum",
       "feld": [22, 0],
       "versatz": [4, 0]
     },
     {
-      "moebel": "wc5Zeder",
+      "moebel": "wc5Kegelbaum",
       "feld": [70, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [95, 3],
+      "feld": [95, 2],
       "versatz": [4, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [34, 5],
-      "versatz": [4, 0]
-    },
-    {
-      "moebel": "wc5Zeder",
-      "feld": [70, 6],
-      "versatz": [4, 0]
-    },
-    {
-      "moebel": "wc5Zeder",
-      "feld": [74, 6],
-      "versatz": [4, 0]
-    },
-    {
-      "moebel": "wc5Zeder",
-      "feld": [76, 6]
-    },
-    {
-      "moebel": "wc5ZederSchmal",
-      "feld": [80, 5]
-    },
-    {
-      "moebel": "wc5Zeder",
-      "feld": [7, 8],
-      "versatz": [-4, 0]
-    },
-    {
-      "moebel": "wc5ZederSchmal",
-      "feld": [53, 9],
-      "versatz": [4, 0]
-    },
-    {
-      "moebel": "wc5Zeder",
-      "feld": [77, 9],
-      "versatz": [4, 0]
-    },
-    {
-      "moebel": "wc5Zeder",
-      "feld": [48, 12]
-    },
-    {
-      "moebel": "wc5ZederSchmal",
-      "feld": [3, 14]
-    },
-    {
-      "moebel": "wc5Zeder",
-      "feld": [11, 14]
-    },
-    {
-      "moebel": "wc5Zeder",
-      "feld": [63, 15]
-    },
-    {
-      "moebel": "wc5Zeder",
-      "feld": [71, 14]
-    },
-    {
-      "moebel": "wc5ZederSchmal",
-      "feld": [73, 14]
-    },
-    {
-      "moebel": "wc5ZederSchmal",
-      "feld": [77, 14],
-      "versatz": [4, 0]
-    },
-    {
-      "moebel": "wc5Zeder",
-      "feld": [83, 14]
-    },
-    {
-      "moebel": "wc5ZederSchmal",
-      "feld": [91, 14],
-      "versatz": [-4, 0]
-    },
-    {
-      "moebel": "wc5ZederSchmal",
-      "feld": [93, 15]
-    },
-    {
-      "moebel": "wc5Zeder",
-      "feld": [2, 17],
+      "feld": [34, 3],
       "versatz": [-4, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [36, 17],
-      "versatz": [4, 0]
-    },
-    {
-      "moebel": "wc5Zeder",
-      "feld": [38, 17],
-      "versatz": [4, 0]
-    },
-    {
-      "moebel": "wc5Zeder",
-      "feld": [40, 17]
-    },
-    {
-      "moebel": "wc5Zeder",
-      "feld": [58, 17],
+      "feld": [70, 4],
       "versatz": [-4, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [74, 17]
-    },
-    {
-      "moebel": "wc5Zeder",
-      "feld": [76, 17]
-    },
-    {
-      "moebel": "wc5Zeder",
-      "feld": [21, 20],
+      "feld": [74, 4],
       "versatz": [-4, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [33, 20],
+      "feld": [76, 4],
+      "versatz": [-8, 0]
+    },
+    {
+      "moebel": "wc5ZederSchmal",
+      "feld": [80, 4]
+    },
+    {
+      "moebel": "wc5Zeder",
+      "feld": [6, 6],
+      "versatz": [4, 0]
+    },
+    {
+      "moebel": "wc5ZederSchmal",
+      "feld": [53, 8],
+      "versatz": [4, 0]
+    },
+    {
+      "moebel": "wc5Zeder",
+      "feld": [77, 7],
       "versatz": [-4, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [39, 20]
+      "feld": [48, 10],
+      "versatz": [-8, 0]
+    },
+    {
+      "moebel": "wc5ZederSchmal",
+      "feld": [3, 13]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [55, 20],
+      "feld": [10, 12],
+      "versatz": [8, 0]
+    },
+    {
+      "moebel": "wc5Zeder",
+      "feld": [62, 13],
+      "versatz": [8, 0]
+    },
+    {
+      "moebel": "wc5Zeder",
+      "feld": [70, 12],
+      "versatz": [8, 0]
+    },
+    {
+      "moebel": "wc5ZederSchmal",
+      "feld": [73, 13]
+    },
+    {
+      "moebel": "wc5ZederSchmal",
+      "feld": [77, 13],
       "versatz": [4, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [77, 21],
-      "versatz": [4, 0]
+      "feld": [82, 12],
+      "versatz": [8, 0]
     },
     {
-      "moebel": "wc5Zeder",
-      "feld": [93, 21],
+      "moebel": "wc5ZederSchmal",
+      "feld": [91, 13],
       "versatz": [-4, 0]
     },
     {
       "moebel": "wc5ZederSchmal",
-      "feld": [6, 23],
+      "feld": [93, 14]
+    },
+    {
+      "moebel": "wc5Zeder",
+      "feld": [1, 15],
       "versatz": [4, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [14, 23]
+      "feld": [36, 15],
+      "versatz": [-4, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [68, 23],
+      "feld": [38, 15],
+      "versatz": [-4, 0]
+    },
+    {
+      "moebel": "wc5Zeder",
+      "feld": [40, 15],
+      "versatz": [-8, 0]
+    },
+    {
+      "moebel": "wc5Zeder",
+      "feld": [57, 15],
       "versatz": [4, 0]
     },
     {
       "moebel": "wc5Zeder",
-      "feld": [70, 24]
+      "feld": [74, 15],
+      "versatz": [-8, 0]
+    },
+    {
+      "moebel": "wc5Zeder",
+      "feld": [76, 15],
+      "versatz": [-8, 0]
+    },
+    {
+      "moebel": "wc5Zeder",
+      "feld": [20, 18],
+      "versatz": [4, 0]
+    },
+    {
+      "moebel": "wc5Zeder",
+      "feld": [32, 18],
+      "versatz": [4, 0]
+    },
+    {
+      "moebel": "wc5Zeder",
+      "feld": [38, 18],
+      "versatz": [8, 0]
+    },
+    {
+      "moebel": "wc5Zeder",
+      "feld": [55, 18],
+      "versatz": [-4, 0]
+    },
+    {
+      "moebel": "wc5Zeder",
+      "feld": [77, 19],
+      "versatz": [-4, 0]
+    },
+    {
+      "moebel": "wc5Zeder",
+      "feld": [92, 19],
+      "versatz": [4, 0]
+    },
+    {
+      "moebel": "wc5ZederSchmal",
+      "feld": [6, 22],
+      "versatz": [4, 0]
+    },
+    {
+      "moebel": "wc5Zeder",
+      "feld": [14, 21],
+      "versatz": [-8, 0]
+    },
+    {
+      "moebel": "wc5Zeder",
+      "feld": [68, 21],
+      "versatz": [-4, 0]
+    },
+    {
+      "moebel": "wc5Zeder",
+      "feld": [70, 22],
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wc5Wegweiser",
@@ -2260,7 +2333,10 @@
     }
   ],
   "figuren": [
-    { "name": "botRolf", "feld": [63, 12] },
+    {
+      "name": "botRolf",
+      "feld": [63, 12]
+    },
     {
       "name": "fenwick",
       "feld": [29, 16]

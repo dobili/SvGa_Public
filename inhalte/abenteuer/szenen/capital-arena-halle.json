@@ -392,8 +392,8 @@
       "typ": "statist",
       "feld": [3, 17],
       "eigenschaften": {
-        "von": "7,15",
-        "bis": "7,15",
+        "von": "6,15",
+        "bis": "6,15",
         "tun": "schaut gebannt auf die Bretter",
         "wann": "immer",
         "sagt": "statist.capitalArena.halle.zuschauer"

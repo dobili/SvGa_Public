@@ -89,6 +89,19 @@ privaten Repository) werden verbaut; ihre Angaben steuern die Regeln.
    geschlossen. Ufer mit Rand. **[auto]** Ränder.
 5. Stege beginnen am Ufer und ragen ins Wasser; Brücken verbinden zwei Ufer.
 6. Pflanzen und Gegenstände müssen als solche erkennbar sein (keine „grünen Säulen“).
+7. Die Natur passt zur Landschaft (Befund des Autors, 2.12.2026). Im Nadelwald (Zedernpfad,
+   Zedernwald, Pinewood Camp, Weg Crossroads–Pinewood, Geysirbecken), im Gebirge (Summit City,
+   Bergstraße) und am Kiefernrand des Canyons stehen echte Nadelbäume mit Zweigspitzen (Gemini-Bilder
+   in `moebel/natur.json` und die umgestellten Einträge `pw7…`, `wg4Zeder…`, `wc5Zeder…`,
+   `…Kegelbaum`, `wds6Pinie…`, Feld `flora`), keine gekauften Kegelbäume. Ein Bild mit Graskreis
+   (`untergrund: "gras"` oder `graskreis: true`) steht nur auf Gras, nicht auf Nadelstreu, Erde,
+   Sand oder Pflaster; ohne Graskreis gibt es `ntLaubbaum`, `ntBirke`, `ntSteinWald`, `ntMoosstein`.
+   Kakteen nur in Wüste und Hochebene, Sumpfzypressen nur im Bayou und im Delta, Palmen nicht im
+   Norden. Unterholz im Wald: `ntFarn`, `ntHeidelbeere`, `ntSaemling`, `ntBaumstamm`. **[auto]**
+   `pipeline/abenteuer/natur.py` (Dauertest „0 Befunde“ in `test_abenteuer_querschnitt.py`).
+8. Felskanten gehen in den Boden über: Die Fläche oben auf einer Felskante und neben dem Ende eines
+   Bands zeigt den Boden darüber oder daneben, keinen fremden Gras- oder Erdstreifen
+   (`klippenbild._flaeche_nach_boden`, Befund des Autors 2.12.2026).
 
 ## 7. Bilder (Katalog)
 
@@ -1566,6 +1579,16 @@ Dachboden liegt unter dem Helden, wenn er sie betritt. Erweitert 10.88, ersetzt 
   (bauteilregeln.py): Rechtecke im Bild, steht der Fuß des Helden darin, wird er über dem ganzen
   Bild gezeichnet (`heldtiefe.ts`, `teilbereiche.ts bodenbereiche`); einfacher, aber ohne Geländer
   vor dem Helden. Teilbereiche, wo der Held vor einem Teil und hinter einem anderen steht.
+- **Aufsätze flacher Bilder** (`aufsaetze`, Befund des Autors 2.12.2026: der Held stand auf dem
+  Basketballkorb im Park von Maple Falls): Aufrechte Teile in einem flachen, deckenden Bild
+  (Körbe im Spielfeld `mf6Basketballplatz`) liegen als eigene, freigestellte Bilder genau auf
+  ihren Pixeln darüber, mit Sortierlinie und Sperre am Fuß wie eine Laterne
+  (`mf6BasketballkorbLinks`/`Rechts`, privat `werkzeuge/basketballkorb_frei.py`). Teilbereiche
+  taugen dafür nicht: Ein Rechteck um den Korb nähme den deckenden Belag mit. Das flache Bild nennt
+  sie im Katalog: `"aufsaetze": [{"moebel": NAME, "versatz": [dx, dy]}]` (Pixel ab seiner linken
+  oberen Ecke); jede Szene setzt sie genau dorthin. Die Z-Prüfung (`konturkollision_tiefe.py`,
+  `aufsaetze.py`) nimmt ein flaches aufrechtes Bild nur mit Aufsätzen oder Grund in `GEPRUEFT` aus
+  und meldet fehlende oder verrutschte Aufsätze (Dauertest „0 Befunde“).
 - **Probe der Ableitung (28.11.2026, vor dem Ausrollen):** (1) Freistehende sperrende Teile vor
   oder hinter der Linie des Bildes (Geländer und Mauer an der Vorderkante einer Veranda oder eines
   Absatzes, Pfosten, Säulen, Kübel, Zaun vor dem Haus) bekommen einen Teilbereich mit ihrem Fuß als

@@ -1015,7 +1015,7 @@
      "id": 11,
      "name": "variantenspielerin",
      "type": "statist",
-     "x": 272,
+     "x": 288,
      "y": 80,
      "width": 16,
      "height": 16,
@@ -1035,12 +1035,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "17,5"
+       "value": "18,5"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "17,5"
+       "value": "18,5"
       },
       {
        "name": "sagt",

@@ -7,14 +7,15 @@
  * Statisten und 15 Tiere flüssig auf dem Handy): Tiere haben keinen Physikkörper, Statisten nur
  * ein unsichtbares Rechteck, das an- und ausgeschaltet wird; bewegt wird nur, was in der Nähe des
  * Bildausschnitts steht.
- * Abhängigkeiten: Phaser, figurbilder.ts, figurensitz.ts, sitzplatz.ts.
+ * Abhängigkeiten: Phaser, figurbilder.ts, figurensitz.ts, sitzplatz.ts, stehtiefe.ts.
  */
-import { legeHin, sitzlageMitZustand } from "./figurenaufstellung";
+import { legeHin, sitzlageMitZustand, type Aufstellungslagen } from "./figurenaufstellung";
+import { statistentiefe } from "./stehtiefe";
 import { haltungAus, standbildrahmen } from "./figurzustand";
 import { bogenname, geladenerStandbildindex } from "./standbildindex";
 import { setzeSitzend } from "./figurensitz";
 import { erzeugeSchwimmanimationen, schwimmname } from "./schwimmbilder";
-import { sitzlageAuf, sitzsperre, type Sitzlage, type Sitzmoebel } from "./sitzplatz";
+import { sitzlageAuf, sitzsperre, type Sitzlage } from "./sitzplatz";
 import { legeSitzausschnitt } from "./vordergrund";
 import { sperreAus, Tierweg } from "./tierweg";
 import { inDerEnge } from "./heldkoerper";
@@ -103,15 +104,10 @@ const FLUGTIEFE = 100000;
 const LAENGSTER_SCHRITT = 0.1;
 const MS_JE_S = 1000;
 
-function statistenbogen(pfad: string): string {
-  return `statist:${pfad}`;
-}
-function tierbogen(art: string): string {
-  return `tier:${art}`;
-}
-function tierpfad(art: string): string {
-  return `tiere/${art}.png`;
-}
+/** Texturschlüssel und Paketpfade der Bögen („statist:figuren/statist-07.png“, „tier:taube“). */
+const statistenbogen = (pfad: string): string => `statist:${pfad}`;
+const tierbogen = (art: string): string => `tier:${art}`;
+const tierpfad = (art: string): string => `tiere/${art}.png`;
 
 /** Lädt die Bögen der Belebung (in preload der Szene). */
 export function ladeBelebungsbilder(
@@ -157,7 +153,7 @@ export class Belebungsschicht {
     private readonly kachel: number,
     stunde: number,
     platzhalter: string,
-    private readonly sitze: readonly Sitzmoebel[] = [],
+    private readonly lagen: Aufstellungslagen = { sitze: [], tiefen: [] }, // Sitze, Möbeltiefen
     private readonly frei?: Freiabfrage,
   ) {
     const aufgestellt: string[] = [];
@@ -179,7 +175,7 @@ export class Belebungsschicht {
       erzeugeLaufanimationen(this.szene, bogen);
       sprite.setOrigin(0.5, fussUrsprungY(sprite, this.kachel));
     }
-    const sitz = v.sitzt ? sitzlageAuf(this.sitze, v.feld, this.kachel, v.sitzt) : null;
+    const sitz = v.sitzt ? sitzlageAuf(this.lagen.sitze, v.feld, this.kachel, v.sitzt) : null;
     // Zustand an dieser Stelle (Editor 1.9): Stuhl oder Boden statt der Regel aus dem Sitzmöbel.
     const amBoden = haltungAus(v.haltung, v.sitzt, null).amBoden;
     const lage = sitzlageMitZustand(sitz, amBoden);
@@ -258,7 +254,7 @@ export class Belebungsschicht {
    */
   private ruheplatz(v: Belebung): Sitzlage | null {
     if (v.verhalten !== "sitzen" && v.verhalten !== "schlafen") return null;
-    const lage = sitzlageAuf(this.sitze, v.feld, this.kachel);
+    const lage = sitzlageAuf(this.lagen.sitze, v.feld, this.kachel);
     if (lage) legeSitzausschnitt(this.szene, lage, TIERBLICK);
     return lage;
   }
@@ -339,7 +335,7 @@ export class Belebungsschicht {
     // Fliegende Tiere liegen auch im Sitzen über allem: Sie sitzen auf Turm, Dach oder Baum. Mit der
     // Tiefe ihrer Fußlinie verdeckten Wasserturm und Baum Eule und Eichelhäher ganz (Fotos 23.11.2026).
     const fliegt = d.v.verhalten === "fliegen";
-    d.sprite.setDepth(fliegt ? FLUGTIEFE : (d.tiefe ?? d.sprite.y));
+    d.sprite.setDepth(fliegt ? FLUGTIEFE : (d.tiefe ?? statistentiefe(d, this.lagen.tiefen, k)));
     if (!d.bogen) return;
     // Statisten mit Verhalten „rennen“ (Kinder zwischen den Fahnen) rennen auch im Bild; Tiere mit
     // eigenen Schwimmbildern schwimmen mit ihnen (tiere.ts).

@@ -57,6 +57,16 @@
       "id": "platz"
     },
     {
+      "moebel": "mf6BasketballkorbLinks",
+      "feld": [1, 22],
+      "versatz": [0, 8]
+    },
+    {
+      "moebel": "mf6BasketballkorbRechts",
+      "feld": [12, 22],
+      "versatz": [0, 8]
+    },
+    {
       "moebel": "mf12Zebrastreifen",
       "feld": [27, 15]
     },

@@ -8259,10 +8259,10 @@
      "id": 42,
      "name": "wds6Pinie",
      "type": "moebel",
-     "x": 112,
-     "y": 32,
-     "width": 32,
-     "height": 48,
+     "x": 104,
+     "y": 16,
+     "width": 48,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -8275,6 +8275,21 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": ".../.../.../.#."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/............/............/............/............/............/............/............/............/............/............/............/............/............/....####..../....####...."
       }
      ]
     },
@@ -8328,10 +8343,10 @@
      "id": 45,
      "name": "wds6Pinie",
      "type": "moebel",
-     "x": 752,
-     "y": 320,
-     "width": 32,
-     "height": 48,
+     "x": 744,
+     "y": 304,
+     "width": 48,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -8344,6 +8359,21 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": ".../.../.../.#."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/............/............/............/............/............/............/............/............/............/............/............/............/............/....####..../....####...."
       }
      ]
     },
@@ -8351,10 +8381,10 @@
      "id": 46,
      "name": "wds6Pinie",
      "type": "moebel",
-     "x": 128,
-     "y": 304,
-     "width": 32,
-     "height": 48,
+     "x": 120,
+     "y": 288,
+     "width": 48,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [

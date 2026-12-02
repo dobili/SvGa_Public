@@ -21,6 +21,8 @@ der Kachel des Bogens gerechnet (gekaufte Grafik oder die eingebauten Gemini-Bö
 
 Rolle im Gesamtbild: ``felsbahn`` füllt damit den Körper der Felswand (unter der Lichtkante der
 Kante, über dem Fuß); ``klippenfels`` legt danach Flecken, Risse und Simse darüber.
+Seit dem Befund „plastischer“ (02.12.2026) übermalt ``felsplastik`` die Wandflächen der Bahn; das
+Felsbild bleibt Grund für Wandpixel außerhalb der Bahn, ``tonleiter`` liefert die Palette.
 """
 
 from functools import cache

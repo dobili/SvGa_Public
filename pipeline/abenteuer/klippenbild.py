@@ -17,6 +17,9 @@ Was dieses Modul am fertigen Hintergrund ändert (nur Szenen mit ``"kante": "kli
 5. Seitenwand: Die Seitenkante einer Hochfläche (eine Spalte „#“ über dem Wandende, Regel 10.74)
    zeigt auf der tiefen Seite einen schmalen, dunkleren Streifen Fels.
 6. Schatten am Fuß der Wand und neben der Seitenwand auf dem Boden.
+6a. Gewachsener Fels ist plastisch (Befund des Autors 02.12.2026, „wie die Assets eines Waldweges“):
+   Abbruchkante, Pfeiler, Licht von oben links (``felsplastik``), Geröll, Brocken, Pflanzen und ein
+   weicher Schlagschatten am Fuß (``felsfuss``).
 7. Treppen aus demselben Kachelsatz.
 
 Rolle im Gesamtbild: ``kartenbild.zeichne`` ruft ``veredle`` nach der Bodenvariation (die sonst den
@@ -28,7 +31,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from pipeline.abenteuer import felsbahn, felstextur, klippenfels, klippenrolle
+from pipeline.abenteuer import felsbahn, felsfuss, felsplastik, felstextur, klippenfels, klippenrolle
 from pipeline.abenteuer.bodenraster import randnachbar
 from pipeline.abenteuer.kartenbau import GESPERRT, K, raster
 from pipeline.abenteuer.klippe import (
@@ -59,6 +62,8 @@ SCHATTEN_ZEILEN, SCHATTEN, HALBSCHATTEN = 2, 0.74, 0.86
 # Seitenwand: Breite des Felsstreifens in Pixeln, seine Helligkeit, erste Zeile in der Randkachel
 # (darüber schaut der Boden hinter der Hochfläche durch).
 SEITENWAND, SEITENTON, RAND_AB = 4, 0.76, 7
+# Gesteinsarten mit trockenen Pflanzen am Fuß (Wüste, Canyon); sonst Farn und Gras.
+TROCKENE_GESTEINE = ("rot", "canyon")
 
 
 def gezeichnetes_raster(szene: dict) -> list[str]:
@@ -251,12 +256,20 @@ def _gewachsener_fels(
     # Auch die Nachbarfelder, in die eine schräge Wand hineinreicht, bekommen Flecken und Simse.
     erweitert = {(x, y + d): "wand" for (x, y) in rollen for d in (-1, 1)} | rollen
     klippenfels.variiere(schicht, maske, erweitert, szene["karte"], satz.art, satz.umriss)
+    # Plastik (Befund des Autors 2.12.2026): Lippe, Pfeiler, Licht von oben links, Geröll am Fuß.
+    saat = szene["karte"]
+    leiter = felsplastik.rampe(felstextur.tonleiter(satz.kachel(wand)), satz.umriss)
+    stuecke = felsplastik.wandspalten(maske, liste)
+    pfeiler = felsplastik.pfeilerplan(grund.width, saat, gestein)
+    plan = felsfuss.fussplan(stuecke, pfeiler, saat)
+    felsplastik.male(schicht, stuecke, plan, leiter, saat, gestein)
     _harte_umrisse(schicht, maske, liste, satz.umriss)
     grund.alpha_composite(schicht)
     _seitenwaende(grund, zeilen, szene, satz)
-    for a, linien in felsbahn.fusslinien(maske, liste).items():
-        for fuss in linien:
-            _bahnschatten(grund, maske, a, fuss)
+    felsfuss.geroell(grund, maske, stuecke, plan, leiter, saat)
+    felsfuss.schatten(grund, maske, stuecke, saat)
+    felsfuss.brocken(grund, stuecke, leiter, saat)
+    felsfuss.pflanzen(grund, stuecke, plan, pfeiler, saat, gestein in TROCKENE_GESTEINE)
 
 
 def _harte_umrisse(schicht: Image.Image, maske: Image.Image, liste: list, umriss: tuple) -> None:
@@ -269,19 +282,6 @@ def _harte_umrisse(schicht: Image.Image, maske: Image.Image, liste: list, umriss
             for y in range(sp.oben, sp.unten):
                 if wand[sp.a, y] and not wand[aussen, y]:
                     px[sp.a, y] = umriss
-
-
-def _bahnschatten(grund: Image.Image, maske: Image.Image, a: int, fuss: int) -> None:
-    """Schatten unter der untersten Wandzeile einer Pixelspalte: zwei Zeilen, eine dritte gerastert."""
-    wand = maske.load()
-    for i in range(1, SCHATTEN_ZEILEN + 2):
-        y = fuss + i
-        if y >= grund.height or wand[a, y]:
-            return
-        if i <= SCHATTEN_ZEILEN:
-            _dunkle(grund, a, y, SCHATTEN)
-        elif a % 2 == 0:
-            _dunkle(grund, a, y, HALBSCHATTEN)
 
 
 def veredle(szene: dict, grund: Image.Image, privat: Path) -> Image.Image:

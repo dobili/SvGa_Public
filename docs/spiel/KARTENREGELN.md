@@ -114,6 +114,17 @@ privaten Repository) werden verbaut; ihre Angaben steuern die Regeln.
    `python -m pipeline.abenteuer.felsumlegen SZENE [FASSUNG …]` (Wege, Figuren, Auslöser, Laufwege,
    an die Wand gebundene Dinge wie Seil, Gleis, Wasserfall und die Kartenränder bleiben). **[auto]**
    `pipeline/abenteuer/felsgerade.py` (Dauertest mit Obergrenzen je Szene, die nur sinken).
+10. Felswände sind plastisch (Befund des Autors 2.12.2026: „sieht aus wie die Assets eines
+   Waldweges statt tatsächlicher Felsen“). Eine gewachsene Felswand liest sich als senkrechte Stufe
+   mit Höhe, im Blick von schräg oben wie die Klippen in Pokémon und Stardew Valley: oben eine helle
+   Abbruchkante mit dunklem Überhangschatten darunter; die Wand aus senkrechten Pfeilern mit
+   gestapelten Blöcken, Klüften, Westseite hell und Ostseite dunkel (Licht von oben links), nach
+   unten dunkler; schräge Abschnitte nach rechts steigend heller, fallend dunkler, harte Enden mit
+   Seitenfläche; am Fuß Geröllkegel, die die Wand verschieden hoch verdecken, Brocken, Farn und Gras
+   (Wüste und Canyon trocken), ein weicher Schlagschatten von etwa einem Feld. Grauer Fels trägt
+   Moos auf Kante und Simsen, Canyonfels Schichten. Farben nur aus dem Bogen der Gegend
+   (`felsplastik.py`, `felsfuss.py`; Raster und Kollision bleiben). **[auto]**
+   `pipeline/tests/test_abenteuer_felsplastik.py`.
 
 ## 7. Bilder (Katalog)
 

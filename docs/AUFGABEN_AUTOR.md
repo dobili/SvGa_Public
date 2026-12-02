@@ -207,7 +207,10 @@ Fehler melden.
       im Zedernpfad (längste gerade Strecke 68 → 9 Felder), dazu Summit City, Canyonrand,
       Canyonpfad, Felsbogen, Diner, Ghost Town, Hochebene, Sternwarte, Steinbruch und Stadtpark.
       Wo Gleis, Straße oder Ufer direkt an der Wand liegen (Desert Springs, Bergstraße), bleibt
-      sie gerade. Bitte den Zedernpfad ansehen: Wirkt das untere Band zu gleichmäßig wellig?
+      sie gerade. Seit 0.3.76 plastisch (deine Rückmeldung „sieht aus wie ein Waldweg“): helle
+      Abbruchkante oben mit Schatten darunter, Pfeiler aus Felsblöcken mit Licht- und
+      Schattenseite, nach unten dunkler, Geröll, Brocken, Farn und Schlagschatten am Fuß.
+      Bitte den Zedernpfad ansehen: Liest es sich jetzt als Fels?
       Schon umgesetzt, Widerspruch genügt. **Antwort:** „N2886 ok“ oder was nicht passt.
 - [ ] N2884. **Kartenblick Region 1 und bessere Gemini-Bilder (2.12.2026, 0.3.74):** Maple Falls bis
       Ironwood, Steinbruch, Sternwarte, Goldmine, Kürbishof und London angesehen; verbessert:

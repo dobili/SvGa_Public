@@ -180,7 +180,8 @@ def _ist_fels(p) -> bool:
 
 
 def test_fuss_richtet_sich_nach_dem_boden_darunter_und_wirft_schatten(privat: Path):
-    """Regel: Befund des Autors 2.12.2026 – Schatten unter der wirklichen Fußlinie, kein Grasfuß auf Sand."""
+    """Regel: Befund des Autors 2.12.2026 – Schatten unter der wirklichen Fußlinie, kein Grasfuß auf Sand;
+    der Schlagschatten ist weich und reicht ein bis zwei Felder weit (Plastik, felsfuss)."""
     from pipeline.abenteuer.klippenbild import veredle
 
     raster = ["......", "######", "######", "######", "ssssss", "ssssss"]
@@ -192,7 +193,8 @@ def test_fuss_richtet_sich_nach_dem_boden_darunter_und_wirft_schatten(privat: Pa
     # Unter dem Fels: kein Grasbüschel, sondern Sand im Schatten, weiter unten Sand.
     unter = bild.getpixel((x, fuss + 1))
     assert not (unter[1] > unter[0]) and sum(unter[:3]) < sum(SAND[:3])
-    assert bild.getpixel((x, 4 * K + 8)) == SAND
+    assert sum(bild.getpixel((x, 4 * K + 8))[:3]) < sum(SAND[:3])  # noch im weichen Schatten
+    assert bild.getpixel((x, 5 * K + 8)) == SAND
     # Über einer Wiese bleibt der Boden unter dem Fels grün.
     wiese = _szene(raster[:4] + ["......", "......"])
     gruen = veredle(wiese, _grund(wiese, {".": WIESE}), privat)

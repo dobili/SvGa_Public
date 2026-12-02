@@ -8387,3 +8387,7 @@ Widerspruch, beantwortet oder überholt):
   Grund). Treppen nur noch in echten Lücken zwischen zwei Bändern (klippe.treppenfeld).
 - Offen: NO-Ecke des Plateaus Summit City ohne Seitenwand; grüne Randdreiecke am Sandsaum des
   Canyonrands; kachelgestufte Oberkante dicker Felsblöcke.
+- Plastische Felswände (Rückmeldung des Autors, 2.12.2026: „sieht aus wie ein Waldweg“):
+  felsplastik.py (Abbruchkante, Überhangschatten, Pfeiler aus Blöcken, Licht von oben links,
+  Abfall nach unten), felsfuss.py (Geröllkegel mit wechselnder Deckung, Brocken, Pflanzen,
+  weicher Schlagschatten), KARTENREGELN 6.10; nur das Bild, Raster und Kollision unverändert.

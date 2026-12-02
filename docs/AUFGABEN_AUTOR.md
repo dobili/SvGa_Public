@@ -198,10 +198,24 @@ Fehler melden.
       Lockport (Philipp, Svenja), Kanalweg (Yusuf). Jeder erzählt von sich und seiner
       Schachgeschichte; Familien und Freunde erwähnen einander. Ambrose sagt vorher in seiner
       Art, ob du ihnen gewachsen bist. Der erste Sieg je Bot bringt 5 Münzen je Gruppe. Im
-      Tagebuch auf der Gegnerseite: „Herausforderungen: n von 84“. Sie tragen schon deine
-      PixelLab-Figuren aus Mappe 19 (außer Yusuf, siehe N2877); das Porträt im Gespräch ist
-      vorerst aus der Figur geschnitten, die Gemini-Porträts folgen. Schon umgesetzt,
+      Tagebuch auf der Gegnerseite: „Herausforderungen: n von 84“. Sie tragen deine
+      PixelLab-Figuren aus Mappe 19 und haben eigene Porträts. Schon umgesetzt,
       Widerspruch genügt. **Antwort:** „N2875 ok“ oder was stört.
+- [ ] N2884. **Kartenblick Region 1 und bessere Gemini-Bilder (2.12.2026, 0.3.74):** Maple Falls bis
+      Ironwood, Steinbruch, Sternwarte, Goldmine, Kürbishof und London angesehen; verbessert:
+      Feldweg zum Gatter an der Landstraße, natürliche Grenze Nadelboden/Gras im Zedernwald,
+      Hecke und Birken am Bahndamm ohne Reihen, Kanalufer in Riverton ohne eckige Bucht, Bäume
+      in Lockport nicht mehr in einer Reihe, Seerosen im Steinbruch ohne Wasserquadrat, Ufer am
+      Kanalweg mit lockeren Bäumen, Brückenwärterhaus in Figurengröße. Alle Gemini-Bilder sind
+      neu gemessen und sauber aufs Pixelraster gebracht (62 Bilder schärfer, vor allem Bäume);
+      neu gezeichnet: Mammutbäume mit Zweigen statt Blasen, gelbe Wildblumen statt „Flamme“,
+      staubiger Wüstenstrauch an Bergstraße, Diner und Felstürmen, eine lesbare Parkbank überall
+      statt des Kastens, Kiefer, Jungtanne, zwei Fahrräder. Bitte ansehen. Schon umgesetzt,
+      Widerspruch genügt. **Antwort:** „N2884 ok“ oder was nicht passt.
+- [ ] N2885. **PixelLab-Ergänzung eingebaut (2.12.2026, 0.3.74):** Yusuf (neu im Chibi-Stil), Luis
+      (Kinderhöhe), Frau Wagner, Herr Kühn und Bodo (alle Gehrichtungen) sind im Spiel; Yusuf
+      und Luis haben Porträts. Damit haben alle 84 Bots eigene Figur und Porträt. **Antwort:**
+      „N2885 ok“ oder was auffällt.
 - [ ] N2881. **Porträts der Bots (2.12.2026, 0.3.73):** Die 82 Bots (ohne Yusuf und Luis, die
       nach deiner Neuzeichnung folgen) und die sechs neuen Statisten (Bademeister, Anglerin,
       Hofhelfer, Holzfäller, Radlerin, Radler) haben jetzt Gemini-Porträts mit sechs Stimmungen,
@@ -247,17 +261,6 @@ Fehler melden.
       mit Ambrose sprechen. Beides beginnt die Nacht mit Ambrose am Fenster (sie fängt ohnehin
       im Bett an). Erst nach dieser Nacht schläft das Bett einfach bis zum Morgen. Schon
       umgesetzt, Widerspruch genügt. **Antwort:** „N2878 ok“ oder was stört.
-- [ ] N2877. **PixelLab Mappe 19 eingebaut (1.12.2026):** Alle 84 Bots und die sechs Statisten
-      sind im Spielpaket, mit Höhe nach Alter (Kinder kleiner, Alte leicht gebeugt). Die neuen
-      Statisten stehen über ihre Rolle: Bademeister am Badestrand im Pinewood Camp, Anglerin an
-      Bach und Ufer (neben dem Angler), Hofhelfer neben den Bauern mit Strohhut, Holzfäller am
-      Hackklotz, Radlerin und Radler bei den Radfahrern. Deine Ergänzung (morgen): Yusuf neu auf
-      32×32 im Chibi-Stil (bis dahin trägt er die Jugendfigur), Luis neu auf 24×24 (er ist bis
-      dahin etwas verkleinert), Gehen nach Westen für Frau Wagner und Bodo, nach Norden für
-      Herr Kühn. Die drei stehen erst ab der nächsten Welle in der Welt. Die ZIPs heißen jetzt
-      mappe19*.zip; die alten selected_characters*.zip sind wiederhergestellt. Für die Ergänzung
-      bitte einen neuen Namen nehmen, etwa mappe19b.zip. **Antwort:** „N2877 ok“, sobald die
-      Ergänzung im Ordner ki-roh liegt, oder was an den Figuren stört.
 - [ ] N2876. **Bots, Namensvettern (Empfehlung):** Kiki (Spaß-Bot) heißt wie Kiki Blitz;
       Empfehlung: Namensvetterin am Jahrmarkt, die darüber einen Witz macht. WIM Okafor wird
       Nichte von Mrs. Okafor, GM Okoro Verwandter von Mr. Okoro. Kommt mit den späteren Wellen

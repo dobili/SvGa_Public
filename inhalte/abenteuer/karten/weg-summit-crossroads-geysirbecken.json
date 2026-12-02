@@ -16574,7 +16574,7 @@
     },
     {
      "id": 55,
-     "name": "mfBank",
+     "name": "bqParkbank",
      "type": "moebel",
      "x": 324,
      "y": 264,
@@ -16612,7 +16612,7 @@
     },
     {
      "id": 56,
-     "name": "mfBank",
+     "name": "bqParkbank",
      "type": "moebel",
      "x": 324,
      "y": 968,
@@ -16650,7 +16650,7 @@
     },
     {
      "id": 57,
-     "name": "mfBank",
+     "name": "bqParkbank",
      "type": "moebel",
      "x": 356,
      "y": 968,
@@ -16711,7 +16711,7 @@
     },
     {
      "id": 59,
-     "name": "mfBank",
+     "name": "bqParkbank",
      "type": "moebel",
      "x": 260,
      "y": 2504,
@@ -16749,7 +16749,7 @@
     },
     {
      "id": 60,
-     "name": "mfBank",
+     "name": "bqParkbank",
      "type": "moebel",
      "x": 148,
      "y": 2568,

@@ -297,7 +297,7 @@
       "feld": [19, 40]
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [30, 37],
       "versatz": [4, 8],
       "massstab": 0.75
@@ -320,43 +320,53 @@
     },
     {
       "moebel": "mf4BaumRot",
-      "feld": [2, 47]
+      "feld": [2, 47],
+      "versatz": [-4, 1]
     },
     {
       "moebel": "mf4BaumRot",
-      "feld": [29, 47]
+      "feld": [29, 47],
+      "versatz": [0, 1]
     },
     {
       "moebel": "mf4BaumRot",
-      "feld": [61, 47]
+      "feld": [61, 47],
+      "versatz": [7, 7]
     },
     {
       "moebel": "mf4BaumRot",
-      "feld": [5, 47]
+      "feld": [5, 47],
+      "versatz": [7, 6]
     },
     {
       "moebel": "wg4Erle",
-      "feld": [11, 47]
+      "feld": [11, 47],
+      "versatz": [-2, 1]
     },
     {
       "moebel": "mf4BaumRot",
-      "feld": [19, 47]
+      "feld": [19, 47],
+      "versatz": [7, 0]
     },
     {
       "moebel": "mf4BaumRot",
-      "feld": [24, 47]
+      "feld": [24, 47],
+      "versatz": [4, 6]
     },
     {
       "moebel": "wg4Erle",
-      "feld": [57, 47]
+      "feld": [57, 47],
+      "versatz": [-8, 7]
     },
     {
       "moebel": "wg4Erle",
-      "feld": [65, 47]
+      "feld": [65, 47],
+      "versatz": [0, 3]
     },
     {
       "moebel": "wg4Erle",
-      "feld": [69, 47]
+      "feld": [69, 47],
+      "versatz": [-5, 5]
     },
     {
       "moebel": "mf4BaumRot",
@@ -596,8 +606,14 @@
     }
   ],
   "figuren": [
-    { "name": "botPhilipp", "feld": [37, 11] },
-    { "name": "botSvenja", "feld": [22, 11] }
+    {
+      "name": "botPhilipp",
+      "feld": [37, 11]
+    },
+    {
+      "name": "botSvenja",
+      "feld": [22, 11]
+    }
   ],
   "belebung": [
     {

@@ -8363,3 +8363,17 @@ Widerspruch, beantwortet oder überholt):
   Offene Restbefunde (Renderer: stufige Graskanten auf Nadelstreu/Erde/Fels, Sinterrisse in Reihen,
   Plattenraster Capital; Logik: Lieferwagen am Deich ohne Zufahrt, Kanalende Port Delacroix,
   Hausfronten Ghost Town; veraltete Beschreibungen) gehen an die nächste Runde.
+
+## Runde 2.12.2026, Teil 2: Region 1, Bildqualität, Mappe 19b
+
+- Kartenblick Region 1 (19 Szenen). Offene Restbefunde: Naht Stadtstraße/Landstraße (Park,
+  Flussweg), achteckiger Teich im Park, offene Gartenzäune Maple Falls, Gleis hinter Stützbalken
+  (Goldmine), Bäckerei-Bild in Riverton und Lockport gleich.
+- Bildqualität: Werkzeug bildqualitaet.py mit Dauertest (Obergrenze 52), Pixelraster-Verfahren
+  pixelraster.py (Gemini-Raster erkennen, Modus je Zelle, Umriss, Palette). Rezept für neue
+  Gemini-Aufträge: Block GROB in ki-roh/gemini-api_02-12_bildqualitaet/auftraege_q.py.
+  Szenen umgestellt: ntWildblumenGelb (statt wg4BlumeGelb), ntMammutbaumZweige (statt
+  cp7Mammutbaum), ntWuestenstrauch (statt wds6Wacholder in Wüste und Hochebene), bqParkbank (statt
+  mfBank). Die neue Kreidezeichnung wurde verworfen (las sich als abgebrochener Rahmen).
+- Mappe 19b (N2877 erledigt): fünf Einzelexporte, werkzeuge/pixellab_lieferung_0212.py,
+  zuordnung_02-12.json; Porträts für Yusuf und Luis.

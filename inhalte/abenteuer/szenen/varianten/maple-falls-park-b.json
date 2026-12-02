@@ -173,12 +173,12 @@
       "feld": [12, 6]
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [3, 11],
       "id": "bank"
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [6, 11]
     },
     {

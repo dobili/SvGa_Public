@@ -521,13 +521,13 @@
       "feld": [38, 18]
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [30, 31],
       "versatz": [16, 0],
       "massstab": 0.75
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [34, 31],
       "versatz": [4, 8],
       "massstab": 0.75
@@ -689,7 +689,7 @@
       "vorn": true
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [7, 30],
       "versatz": [4, 0],
       "massstab": 0.75

@@ -383,7 +383,7 @@
       "massstab": 0.75
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [30, 46],
       "versatz": [4, 8],
       "massstab": 0.75
@@ -401,7 +401,7 @@
       "feld": [16, 55]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [18, 55]
     },
     {
@@ -437,11 +437,11 @@
       "feld": [27, 55]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [31, 55]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [31, 57]
     },
     {

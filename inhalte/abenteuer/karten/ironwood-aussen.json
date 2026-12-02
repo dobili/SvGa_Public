@@ -16870,7 +16870,7 @@
     },
     {
      "id": 102,
-     "name": "mfBank",
+     "name": "bqParkbank",
      "type": "moebel",
      "x": 484,
      "y": 744,
@@ -16977,7 +16977,7 @@
     },
     {
      "id": 106,
-     "name": "wg4BlumeGelb",
+     "name": "ntWildblumenGelb",
      "type": "moebel",
      "x": 288,
      "y": 880,
@@ -17184,7 +17184,7 @@
     },
     {
      "id": 115,
-     "name": "wg4BlumeGelb",
+     "name": "ntWildblumenGelb",
      "type": "moebel",
      "x": 496,
      "y": 880,
@@ -17207,7 +17207,7 @@
     },
     {
      "id": 116,
-     "name": "wg4BlumeGelb",
+     "name": "ntWildblumenGelb",
      "type": "moebel",
      "x": 496,
      "y": 912,

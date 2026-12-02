@@ -149,11 +149,11 @@
       "feld": [28, 19]
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [32, 24]
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [27, 25]
     },
     {
@@ -592,19 +592,19 @@
       "feld": [70, 35]
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [38, 38]
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [48, 38]
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [56, 36]
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [40, 43]
     },
     {

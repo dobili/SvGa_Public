@@ -184,7 +184,8 @@
     },
     {
       "moebel": "svHausRot",
-      "feld": [9, 14]
+      "feld": [8, 12],
+      "massstab": 1.5
     },
     {
       "moebel": "gt7Laterne",
@@ -1269,7 +1270,7 @@
       "feld": [25, 125]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [27, 127]
     },
     {
@@ -1277,7 +1278,7 @@
       "feld": [26, 123]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [19, 125]
     },
     {
@@ -1305,7 +1306,7 @@
       "feld": [21, 141]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [28, 141]
     },
     {
@@ -1429,7 +1430,7 @@
       "feld": [11, 6]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [13, 8]
     },
     {
@@ -1457,7 +1458,7 @@
       "feld": [2, 10]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [8, 44]
     },
     {
@@ -1465,11 +1466,11 @@
       "feld": [3, 49]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [7, 22]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [2, 43]
     },
     {

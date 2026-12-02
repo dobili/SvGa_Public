@@ -212,13 +212,13 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [30, 27],
       "versatz": [4, 8],
       "massstab": 0.75
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [38, 27],
       "versatz": [4, 8],
       "massstab": 0.75
@@ -921,13 +921,13 @@
       "feld": [44, 27]
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [22, 27],
       "versatz": [4, 8],
       "massstab": 0.75
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [14, 27],
       "versatz": [4, 8],
       "massstab": 0.75

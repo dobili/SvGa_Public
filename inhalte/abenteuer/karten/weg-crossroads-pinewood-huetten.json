@@ -14172,7 +14172,7 @@
     },
     {
      "id": 25,
-     "name": "mfBank",
+     "name": "bqParkbank",
      "type": "moebel",
      "x": 948,
      "y": 360,
@@ -20236,7 +20236,7 @@
     },
     {
      "id": 288,
-     "name": "mfBank",
+     "name": "bqParkbank",
      "type": "moebel",
      "x": 1012,
      "y": 424,

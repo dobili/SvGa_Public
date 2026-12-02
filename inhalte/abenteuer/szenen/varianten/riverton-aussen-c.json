@@ -548,7 +548,7 @@
       "feld": [64, 31]
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [3, 36],
       "vorn": true
     },

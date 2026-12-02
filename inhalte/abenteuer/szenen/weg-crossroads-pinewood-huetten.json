@@ -66,7 +66,7 @@
       "feld": [59, 24]
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [59, 22],
       "versatz": [4, 8],
       "massstab": 0.75
@@ -1207,7 +1207,7 @@
       "feld": [63, 23]
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [63, 26],
       "versatz": [4, 8],
       "massstab": 0.75

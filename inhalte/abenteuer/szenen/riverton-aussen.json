@@ -59,7 +59,7 @@
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~hhhhh~~~~~~~~~~~~~~~~~",
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...............~hhhhh~~~~~~~~~~~~~~~~~",
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.................hhhhh~~~~~~~~~~~~~~~~~",
-    "#eeeeeeeeeeeeeeeeeeeee~~~~~~~~~~~.............eeeppppppppppp~~~~~~~~~..#",
+    "#eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.............eeeppppppppppp~~~~~~~~~..#",
     "#eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee...........eeeppppppppppp~~~~~~~~~..#",
     "#...................eeeeeeeeeeeeeeee..........ee.........ppp~~~~~~~~~..#",
     "#...................ee............ee..........ee.........ppp~~~~~~~~~..#",
@@ -733,25 +733,25 @@
       "feld": [48, 34]
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [8, 36],
       "versatz": [4, 8],
       "massstab": 0.75
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [20, 36],
       "versatz": [4, 8],
       "massstab": 0.75
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [33, 36],
       "versatz": [4, 8],
       "massstab": 0.75
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [45, 36],
       "versatz": [4, 8],
       "massstab": 0.75

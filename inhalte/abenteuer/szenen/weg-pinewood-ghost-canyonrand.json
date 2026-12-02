@@ -72,13 +72,13 @@
       "feld": [70, 10]
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [39, 7],
       "versatz": [4, 8],
       "massstab": 0.75
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [93, 8],
       "versatz": [4, 8],
       "massstab": 0.75
@@ -363,7 +363,7 @@
       "spiegeln": true
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [11, 1]
     },
     {
@@ -371,7 +371,7 @@
       "feld": [27, 3]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [33, 4]
     },
     {
@@ -379,7 +379,7 @@
       "feld": [34, 1]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [53, 4]
     },
     {
@@ -387,7 +387,7 @@
       "feld": [57, 5]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [60, 1]
     },
     {
@@ -408,7 +408,7 @@
       "feld": [11, 6]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [26, 6]
     },
     {
@@ -416,7 +416,7 @@
       "feld": [37, 7]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [55, 7]
     },
     {
@@ -424,7 +424,7 @@
       "feld": [59, 9]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [61, 6]
     },
     {
@@ -432,7 +432,7 @@
       "feld": [64, 6]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [69, 8]
     },
     {
@@ -444,7 +444,7 @@
       "feld": [22, 8]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [46, 10]
     },
     {
@@ -452,7 +452,7 @@
       "feld": [54, 11]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [57, 10]
     },
     {
@@ -469,7 +469,7 @@
       "feld": [5, 12]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [3, 12]
     },
     {
@@ -477,7 +477,7 @@
       "feld": [38, 12]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [51, 11]
     },
     {
@@ -485,7 +485,7 @@
       "feld": [82, 11]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [17, 12]
     },
     {
@@ -493,7 +493,7 @@
       "feld": [24, 12]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [48, 11]
     },
     {
@@ -501,7 +501,7 @@
       "feld": [72, 11]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [11, 10]
     },
     {
@@ -509,7 +509,7 @@
       "feld": [20, 12]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [38, 14]
     },
     {
@@ -517,7 +517,7 @@
       "feld": [32, 8]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [66, 10]
     },
     {
@@ -525,7 +525,7 @@
       "feld": [59, 15]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [84, 10]
     },
     {

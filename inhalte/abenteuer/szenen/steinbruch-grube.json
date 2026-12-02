@@ -86,7 +86,7 @@
       "feld": [40, 1]
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [26, 9],
       "versatz": [4, 8],
       "massstab": 0.75
@@ -183,7 +183,7 @@
       "feld": [36, 5]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [14, 2]
     },
     {
@@ -416,28 +416,34 @@
       "feld": [21, 33]
     },
     {
-      "moebel": "mf6Seerose1",
-      "feld": [25, 35]
+      "moebel": "mf27Seerose1",
+      "feld": [25, 35],
+      "versatz": [-3, 4]
     },
     {
-      "moebel": "mf6Seerose3",
-      "feld": [26, 36]
+      "moebel": "mf27Seerose3",
+      "feld": [26, 36],
+      "versatz": [-4, -1]
     },
     {
-      "moebel": "mf6Seerose1",
-      "feld": [31, 36]
+      "moebel": "mf27Seerose1",
+      "feld": [31, 36],
+      "versatz": [-4, 2]
     },
     {
-      "moebel": "mf6Seerose2",
-      "feld": [27, 36]
+      "moebel": "mf27Seerose2",
+      "feld": [27, 36],
+      "versatz": [2, 2]
     },
     {
-      "moebel": "mf6Seerose3",
-      "feld": [32, 37]
+      "moebel": "mf27Seerose3",
+      "feld": [32, 37],
+      "versatz": [5, 1]
     },
     {
-      "moebel": "mf6Seerose1",
-      "feld": [29, 37]
+      "moebel": "mf27Seerose1",
+      "feld": [29, 37],
+      "versatz": [-2, -4]
     },
     {
       "moebel": "st5GraffitiKrone",

@@ -797,7 +797,7 @@
       "feld": [4, 29]
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [12, 33]
     },
     {
@@ -833,11 +833,11 @@
       "feld": [42, 35]
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [38, 42]
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [46, 42]
     },
     {

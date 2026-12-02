@@ -600,7 +600,7 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "mfBank",
+      "moebel": "bqParkbank",
       "feld": [14, 153]
     },
     {
@@ -876,7 +876,7 @@
       "feld": [9, 26]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [8, 26]
     },
     {
@@ -900,7 +900,7 @@
       "feld": [12, 24]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [7, 24]
     },
     {
@@ -940,7 +940,7 @@
       "feld": [6, 53]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [5, 53]
     },
     {
@@ -952,7 +952,7 @@
       "feld": [6, 53]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [5, 52]
     },
     {
@@ -976,7 +976,7 @@
       "feld": [10, 53]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [13, 57]
     },
     {
@@ -988,7 +988,7 @@
       "feld": [14, 54]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [15, 54]
     },
     {
@@ -1032,11 +1032,11 @@
       "feld": [8, 81]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [11, 82]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [12, 74]
     },
     {
@@ -1048,7 +1048,7 @@
       "feld": [11, 74]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [11, 74]
     },
     {
@@ -1092,7 +1092,7 @@
       "feld": [2, 106]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [1, 105]
     },
     {
@@ -1136,7 +1136,7 @@
       "feld": [1, 162]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [1, 162]
     },
     {
@@ -1188,7 +1188,7 @@
       "feld": [10, 179]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [3, 187]
     },
     {
@@ -1196,7 +1196,7 @@
       "feld": [4, 187]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [8, 179]
     },
     {
@@ -1208,11 +1208,11 @@
       "feld": [9, 179]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [2, 185]
     },
     {
-      "moebel": "wg4BlumeGelb",
+      "moebel": "ntWildblumenGelb",
       "feld": [2, 180]
     }
   ],

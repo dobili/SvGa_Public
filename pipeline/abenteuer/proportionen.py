@@ -135,6 +135,7 @@ AUSSEN_BAENDER: dict[str, tuple[float, float]] = {
 }
 AUSSEN_AUSNAHMEN: dict[str, str] = {
     "cp7Mammutbaum": "Mammutbaum am Riesenbaumweg: soll riesig sein (Name des Wegs)",
+    "ntMammutbaumZweige": "Mammutbaum mit Zweigen (Gemini, Ersatz für cp7Mammutbaum): soll riesig sein",
     "sx7RangerTor": "Torbogen mit Schild am Eingang des Nationalparks, kein Weidetor",
 }
 # Unter diesem Maßstab wird Pixelkunst unscharf (Bildpunkte fallen weg oder verschmieren).

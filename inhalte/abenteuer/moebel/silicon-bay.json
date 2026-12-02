@@ -6249,6 +6249,19 @@
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)",
       "maske": [".....", "#####", "#####", "#####", "#####", "#####"],
       "sortierlinie": 88
+    },
+    "sbKreidezeichnung": {
+      "quelle": "spiel/eigene/kreidezeichnung_platz.png",
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "deko",
+      "blick": "unten",
+      "zustand": "neu",
+      "stil": "einfach",
+      "begehbar": true,
+      "begehbar_grund": "liegt flach am Boden",
+      "hinweis": "bunte Kreidezeichnung (Kästchen, Springer, Sonne) auf dem Pflaster, Ersatz für sb8Kreidespringer auf dem Altstadtplatz (sah wie ein grüner Fleck aus) (Gemini, ki-roh/gemini-api_02-12_bildqualitaet, werkzeuge/bildqualitaet_0212.py; Wunsch Kartenblick 2.12.2026)"
     }
   }
 }

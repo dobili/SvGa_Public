@@ -1015,159 +1015,143 @@
     },
     {
       "moebel": "wc5Busch",
-      "feld": [3, 0]
+      "feld": [5, 0],
+      "versatz": [6, 0]
     },
     {
       "moebel": "wc5BuschB",
-      "feld": [5, 0]
-    },
-    {
-      "moebel": "wc5BuschB",
-      "feld": [9, 0]
-    },
-    {
-      "moebel": "wc5BuschB",
-      "feld": [21, 0]
-    },
-    {
-      "moebel": "wc5BuschB",
-      "feld": [23, 0]
-    },
-    {
-      "moebel": "wc5BuschB",
-      "feld": [27, 0]
+      "feld": [9, 0],
+      "versatz": [1, 3]
     },
     {
       "moebel": "wc5Busch",
-      "feld": [29, 0]
+      "feld": [21, 0],
+      "versatz": [-5, 3]
     },
     {
       "moebel": "wc5BuschB",
-      "feld": [33, 0]
+      "feld": [23, 0],
+      "versatz": [0, 4]
     },
     {
       "moebel": "wc5Busch",
-      "feld": [35, 0]
-    },
-    {
-      "moebel": "wc5BuschB",
-      "feld": [41, 0]
-    },
-    {
-      "moebel": "wc5BuschB",
-      "feld": [43, 0]
-    },
-    {
-      "moebel": "wc5BuschB",
-      "feld": [47, 0]
+      "feld": [29, 0],
+      "versatz": [5, 1]
     },
     {
       "moebel": "wc5Busch",
-      "feld": [49, 0]
+      "feld": [35, 0],
+      "versatz": [-6, 0]
+    },
+    {
+      "moebel": "wc5BuschB",
+      "feld": [43, 0],
+      "versatz": [4, 1]
+    },
+    {
+      "moebel": "wc5BuschB",
+      "feld": [47, 0],
+      "versatz": [2, 1]
+    },
+    {
+      "moebel": "wc5BuschB",
+      "feld": [49, 0],
+      "versatz": [2, 1]
     },
     {
       "moebel": "wc5Busch",
-      "feld": [53, 0]
+      "feld": [53, 0],
+      "versatz": [6, 3]
     },
     {
       "moebel": "wc5BuschB",
-      "feld": [75, 0]
-    },
-    {
-      "moebel": "wc5BuschB",
-      "feld": [79, 0]
-    },
-    {
-      "moebel": "wc5BuschB",
-      "feld": [81, 0]
+      "feld": [75, 0],
+      "versatz": [0, 4]
     },
     {
       "moebel": "wc5Busch",
-      "feld": [85, 0]
+      "feld": [81, 0],
+      "versatz": [5, 2]
     },
     {
       "moebel": "wc5Busch",
-      "feld": [87, 0]
+      "feld": [85, 0],
+      "versatz": [5, 5]
     },
     {
       "moebel": "wc5BuschB",
-      "feld": [91, 0]
+      "feld": [87, 0],
+      "versatz": [2, 5]
     },
     {
       "moebel": "wc5Busch",
-      "feld": [93, 0]
-    },
-    {
-      "moebel": "wc5BuschB",
-      "feld": [97, 0]
-    },
-    {
-      "moebel": "wc5BuschB",
-      "feld": [99, 0]
-    },
-    {
-      "moebel": "wc5BuschB",
-      "feld": [103, 0]
+      "feld": [91, 0],
+      "versatz": [1, 4]
     },
     {
       "moebel": "wc5Busch",
-      "feld": [105, 0]
-    },
-    {
-      "moebel": "wc5BuschB",
-      "feld": [109, 0]
+      "feld": [93, 0],
+      "versatz": [1, 1]
     },
     {
       "moebel": "wc5Busch",
-      "feld": [111, 0]
+      "feld": [97, 0],
+      "versatz": [4, 1]
+    },
+    {
+      "moebel": "wc5BuschB",
+      "feld": [99, 0],
+      "versatz": [6, 5]
     },
     {
       "moebel": "wc5Busch",
-      "feld": [115, 0]
-    },
-    {
-      "moebel": "wc5BuschB",
-      "feld": [117, 0]
+      "feld": [105, 0],
+      "versatz": [-5, 1]
     },
     {
       "moebel": "wc5Busch",
-      "feld": [121, 0]
-    },
-    {
-      "moebel": "wc5BuschB",
-      "feld": [123, 0]
+      "feld": [109, 0],
+      "versatz": [1, 5]
     },
     {
       "moebel": "wc5Busch",
-      "feld": [127, 0]
+      "feld": [115, 0],
+      "versatz": [3, 4]
+    },
+    {
+      "moebel": "wc5Busch",
+      "feld": [118, 0],
+      "versatz": [2, 3]
+    },
+    {
+      "moebel": "wc5Busch",
+      "feld": [127, 0],
+      "versatz": [2, 1]
     },
     {
       "moebel": "wc5BuschB",
-      "feld": [129, 0]
+      "feld": [129, 0],
+      "versatz": [3, 2]
     },
     {
       "moebel": "wc5BuschB",
-      "feld": [133, 0]
+      "feld": [133, 0],
+      "versatz": [2, 4]
     },
     {
       "moebel": "wc5BuschB",
-      "feld": [135, 0]
+      "feld": [139, 0],
+      "versatz": [5, 4]
     },
     {
       "moebel": "wc5BuschB",
-      "feld": [139, 0]
+      "feld": [141, 0],
+      "versatz": [2, 1]
     },
     {
-      "moebel": "wc5BuschB",
-      "feld": [141, 0]
-    },
-    {
-      "moebel": "wc5BuschB",
-      "feld": [145, 0]
-    },
-    {
-      "moebel": "wc5BuschB",
-      "feld": [147, 0]
+      "moebel": "wc5Busch",
+      "feld": [147, 0],
+      "versatz": [3, 4]
     },
     {
       "moebel": "wc5Signal",
@@ -1497,19 +1481,23 @@
     },
     {
       "moebel": "wc5BirkeHerbst",
-      "feld": [11, 27]
+      "feld": [11, 27],
+      "versatz": [0, -6]
     },
     {
       "moebel": "wc5BirkeHerbst",
-      "feld": [12, 22]
+      "feld": [12, 21],
+      "versatz": [-3, -3]
     },
     {
       "moebel": "wc5BirkeKlein",
-      "feld": [5, 26]
+      "feld": [5, 25],
+      "versatz": [-2, -2]
     },
     {
       "moebel": "wc5BirkeKlein",
-      "feld": [1, 25]
+      "feld": [1, 25],
+      "versatz": [-3, 2]
     },
     {
       "moebel": "wc5LaubbaumB",
@@ -2161,35 +2149,43 @@
     },
     {
       "moebel": "wc5Birke",
-      "feld": [6, 21]
+      "feld": [6, 21],
+      "versatz": [3, -2]
     },
     {
       "moebel": "wc5BirkeHerbst",
-      "feld": [19, 22]
+      "feld": [19, 22],
+      "versatz": [-3, 1]
     },
     {
       "moebel": "wc5Birke",
-      "feld": [23, 22]
+      "feld": [23, 23],
+      "versatz": [0, 1]
     },
     {
       "moebel": "wc5BirkeHerbst",
-      "feld": [27, 21]
+      "feld": [27, 20],
+      "versatz": [-1, -1]
     },
     {
       "moebel": "wc5Birke",
-      "feld": [14, 27]
+      "feld": [14, 26],
+      "versatz": [-3, -5]
     },
     {
       "moebel": "wc5BirkeHerbst",
-      "feld": [19, 28]
+      "feld": [19, 28],
+      "versatz": [2, 0]
     },
     {
       "moebel": "wc5Birke",
-      "feld": [22, 28]
+      "feld": [22, 27],
+      "versatz": [-7, -3]
     },
     {
       "moebel": "wc5Birke",
-      "feld": [27, 28]
+      "feld": [27, 28],
+      "versatz": [-7, 5]
     },
     {
       "moebel": "wc5BirkeKlein",
@@ -2219,15 +2215,18 @@
     },
     {
       "moebel": "wc5Birke",
-      "feld": [16, 22]
+      "feld": [16, 22],
+      "versatz": [0, 5]
     },
     {
       "moebel": "wc5BirkeHerbst",
-      "feld": [8, 26]
+      "feld": [8, 26],
+      "versatz": [-1, 2]
     },
     {
       "moebel": "wc5BirkeKlein",
-      "feld": [2, 30]
+      "feld": [2, 30],
+      "versatz": [3, 6]
     },
     {
       "moebel": "wc5ZaunML",
@@ -2630,19 +2629,32 @@
     },
     {
       "moebel": "wc5Birke",
-      "feld": [4, 3]
+      "feld": [4, 3],
+      "versatz": [0, -3]
     },
     {
       "moebel": "wc5BirkeHerbst",
-      "feld": [8, 1]
+      "feld": [8, 1],
+      "versatz": [-7, 0]
     },
     {
       "moebel": "wc5BirkeKlein",
-      "feld": [2, 7]
+      "feld": [2, 7],
+      "versatz": [5, -1]
     },
     {
       "moebel": "wc5BuschB",
       "feld": [18, 1]
+    },
+    {
+      "moebel": "wc5BuschB",
+      "feld": [40, 0],
+      "versatz": [3, 4]
+    },
+    {
+      "moebel": "wc5Busch",
+      "feld": [136, 0],
+      "versatz": [-3, 0]
     }
   ],
   "ausloeser": [
@@ -2687,7 +2699,10 @@
     }
   ],
   "figuren": [
-    { "name": "botLina", "feld": [100, 16] },
+    {
+      "name": "botLina",
+      "feld": [100, 16]
+    },
     {
       "name": "schaffner",
       "feld": [57, 10]

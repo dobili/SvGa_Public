@@ -1,0 +1,111 @@
+{
+  "karte": "wegDelacroixDesert.wartesaal",
+  "datei": "karten/weg-delacroix-desert-wartesaal.json",
+  "art": "innen",
+  "beschreibung": "Der Wartesaal des kleinen Wüstenbahnhofs aus Lehm (Schild DEPOT) am Canyonpfad: cremefarbener Putz, alte Dielen, es ist kühl. Die Tür liegt links in der Südwand wie außen. In der Nordwestecke ein Kanonenofen für die kalten Wüstennächte, daneben die Fahrplantafel und ein Fenster zu den Gleisen, rechts gestapelte Gepäckkisten. Vor dem Fenster der Fahrkartenschalter mit einer Petroleumlampe, hinter dem Amaya steht. Zwei Wartebänke, ein Fass und eine Pflanze.",
+  "wand": "creme",
+  "boden": "dielen",
+  "raster": [
+    "#############",
+    "#############",
+    "#############",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "##.##########"
+  ],
+  "objekte": [
+    {
+      "moebel": "ld11Kanonenofen",
+      "feld": [1, 1]
+    },
+    {
+      "moebel": "rv5Fahrplantafel",
+      "feld": [4, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "es7Fenster",
+      "feld": [7, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "pd6Kistenstapel",
+      "feld": [10, 1]
+    },
+    {
+      "moebel": "rv8SchalterA",
+      "feld": [7, 5],
+      "id": "schalter",
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "rv8SchalterEnde",
+      "feld": [9, 5],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "rv5Zeitungsregal",
+      "feld": [11, 4]
+    },
+    {
+      "moebel": "es7Petroleumlampe",
+      "auf": "schalter"
+    },
+    {
+      "moebel": "rv8Wartebank",
+      "feld": [1, 5]
+    },
+    {
+      "moebel": "cc11BahnsteigbankHinten",
+      "feld": [4, 8]
+    },
+    {
+      "moebel": "gt7FassKlein",
+      "feld": [10, 9]
+    },
+    {
+      "moebel": "ld5Seil",
+      "feld": [1, 9]
+    },
+    {
+      "moebel": "gt7Fass",
+      "feld": [10, 7]
+    },
+    {
+      "moebel": "pd6Pflanze",
+      "feld": [8, 8]
+    },
+    {
+      "moebel": "es7Fussmatte",
+      "feld": [2, 9],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "rv5TuerSuedHolz",
+      "feld": [2, 10],
+      "an_wand": true,
+      "deckkraft": 75
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [2, 9],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "wartesaalAusgang",
+      "feld": [2, 10]
+    }
+  ],
+  "figuren": [{ "name": "botAmaya", "feld": [8, 4] }],
+  "zustand": ["neu", "gebraucht", "alt"]
+}

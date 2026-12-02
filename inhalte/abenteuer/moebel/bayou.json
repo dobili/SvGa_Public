@@ -259,6 +259,7 @@
       "sortierlinie": 66
     },
     "by9HuetteKrebs": {
+      "tuer": [[2, 5]],
       "quelle": "spiel/eigene/huette_bretter_b.png",
       "breite": 80,
       "hoehe": 80,

@@ -1,0 +1,148 @@
+{
+  "karte": "capitalArena.hochhaus",
+  "datei": "karten/capital-arena-hochhaus.json",
+  "art": "innen",
+  "beschreibung": "Die Wohnung von GM Ivanova im vierstöckigen Stadthaus der Innenstadt (ca8Hochhaus46) (Bot-Welle 8, 2.12.2026): ein aufgeräumtes Zimmer mit grünen Wänden. An der Nordwand zwei Bücherregale voller Endspielbücher zwischen zwei Fenstern, rechts unter dem Fenster der Schreibtisch mit Lampe und Stuhl, links der kleine Spieltisch mit Brett und zwei Stühlen. In der Ecke eine Stehlampe, an der Tür eine Pflanze. Die Tür liegt in der Mitte der Südwand wie außen (Spalte 4 von 7).",
+  "wand": "gruen",
+  "boden": "holzDunkel",
+  "zustand": ["neu", "gebraucht"],
+  "stil": ["klassisch", "modern", "rustikal"],
+  "raster": [
+    "############",
+    "############",
+    "############",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "######.#####"
+  ],
+  "objekte": [
+    {
+      "moebel": "rv5TuerSuedHell",
+      "feld": [6, 10],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "cc5Fussmatte",
+      "feld": [6, 9],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "wzFenster",
+      "feld": [1, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "rv5Buecherregal",
+      "feld": [3, 1]
+    },
+    {
+      "moebel": "mf7Buecherregal",
+      "feld": [5, 1]
+    },
+    {
+      "moebel": "wzFenster",
+      "feld": [8, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "mf14SchreibtischLeer",
+      "feld": [8, 4],
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "########",
+        "########",
+        "########",
+        ".#....#."
+      ],
+      "id": "schreibtisch"
+    },
+    {
+      "moebel": "cc4StuhlVorn",
+      "feld": [8, 3],
+      "zu": "schreibtisch",
+      "versatz": [8, 0]
+    },
+    {
+      "moebel": "cc4Leselampe",
+      "auf": "schreibtisch",
+      "versatz": [8, 0]
+    },
+    {
+      "moebel": "mf7TeppichRund",
+      "feld": [2, 6]
+    },
+    {
+      "moebel": "cc6TischHell",
+      "feld": [2, 6],
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".##..##."
+      ],
+      "id": "brett"
+    },
+    {
+      "moebel": "cc4StuhlVorn",
+      "feld": [2, 5],
+      "zu": "brett"
+    },
+    {
+      "moebel": "cc4StuhlRuecken",
+      "feld": [2, 7],
+      "zu": "brett"
+    },
+    {
+      "moebel": "cc4Brett",
+      "auf": "brett",
+      "versatz": [0, 2]
+    },
+    {
+      "moebel": "mf4SesselHinten",
+      "feld": [8, 8]
+    },
+    {
+      "moebel": "mf7Stehlampe",
+      "feld": [10, 7]
+    },
+    {
+      "moebel": "cc4PflanzeK",
+      "feld": [1, 8]
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [6, 9],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "hochhausAusgang",
+      "feld": [6, 10]
+    }
+  ],
+  "figuren": [
+    {
+      "name": "botGmIvanova",
+      "feld": [6, 6],
+      "blick": "unten"
+    }
+  ],
+  "belebung": []
+}

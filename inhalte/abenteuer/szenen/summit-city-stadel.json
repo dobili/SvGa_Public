@@ -1,0 +1,120 @@
+{
+  "karte": "summitCity.stadel",
+  "datei": "karten/summit-city-stadel.json",
+  "art": "innen",
+  "beschreibung": "Der Heustadel am Südweg von Summit City, innen eine Schachstube (Bot-Welle 6, GM Novak): Lärchenbretter, alte Dielen, es riecht nach Heu und Ofenrauch. Der Großmeister im Ruhestand hat den Stadel ausgebaut und nur zwei Heuhaufen an der Ostwand gelassen, „damit er nicht vergisst, wo er wohnt“, rechts vorn. An der Nordwand zwei Bücherregale mit Turnierbüchern, dazwischen zwei gerahmte Endspieldiagramme, rechts der Kanonenofen. In der Mitte auf dem Teppich der runde Tisch mit Brett und Figuren zwischen zwei grünen Ohrensesseln, links die Stehlampe und eine Truhe. Die Tür liegt wie außen in der Mitte der Südwand.",
+  "wand": "holz",
+  "boden": "dielen",
+  "zustand": ["gebraucht", "alt", "neu"],
+  "stil": ["rustikal", "laendlich", "klassisch", "natur", "einfach", "modern"],
+  "raster": [
+    "############",
+    "############",
+    "############",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "######.#####"
+  ],
+  "objekte": [
+    {
+      "moebel": "cc8TuerSuedHolz",
+      "feld": [6, 9],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "cc5Fussmatte",
+      "feld": [6, 8],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "mf2Buecherregal",
+      "feld": [1, 1]
+    },
+    {
+      "moebel": "cc4RegalA",
+      "feld": [3, 1]
+    },
+    {
+      "moebel": "sc9EndspieldiagrammA",
+      "feld": [5, 1],
+      "an_wand": true,
+      "versatz": [0, 4]
+    },
+    {
+      "moebel": "sc9EndspieldiagrammB",
+      "feld": [7, 1],
+      "an_wand": true,
+      "versatz": [0, 4]
+    },
+    {
+      "moebel": "ld11Kanonenofen",
+      "feld": [10, 1]
+    },
+    {
+      "moebel": "hb7Heu",
+      "feld": [9, 7]
+    },
+    {
+      "moebel": "hb7Heu",
+      "feld": [9, 8]
+    },
+    {
+      "moebel": "wzTeppich",
+      "feld": [4, 4]
+    },
+    {
+      "moebel": "sc27OhrensesselBlickRechts",
+      "feld": [3, 4],
+      "zu": "novak"
+    },
+    {
+      "moebel": "mf3Rundtisch",
+      "feld": [5, 4],
+      "id": "novak"
+    },
+    {
+      "moebel": "mf2SchachbrettFiguren",
+      "auf": "novak",
+      "versatz": [0, 5]
+    },
+    {
+      "moebel": "sc27OhrensesselBlickLinks",
+      "feld": [7, 4],
+      "zu": "novak"
+    },
+    {
+      "moebel": "mf2Stehlampe",
+      "feld": [1, 4]
+    },
+    {
+      "moebel": "mf7Truhe",
+      "feld": [1, 6]
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [6, 8],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "stadelAusgang",
+      "feld": [6, 9]
+    }
+  ],
+  "figuren": [
+    {
+      "name": "botGmNovak",
+      "feld": [9, 4]
+    }
+  ],
+  "belebung": []
+}

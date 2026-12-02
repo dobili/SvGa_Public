@@ -106,17 +106,26 @@ const KACHEL_VOR: Readonly<Record<string, { readonly x: number; readonly y: numb
  * Sonderfall: Liegt der Auslöser frei im Raum, zählen die Richtungen zu den Nachbarfeldern
  * desselben Auslösers (man geht tiefer hinein); hat er auch die nicht, zählt jede Richtung, und
  * der Lauftest meldet ihn, damit die Szene `durchgang` nennt.
+ * `durchlass` (optional, standlage.ts): Eine Kachel mit feinen Sperren, durch die der Held in
+ * dieser Richtung weitergeht (Deck eines Stegs zwischen Geländern), ist keine Wand; ohne die Angabe
+ * zählte das Steggeländer neben dem Auslöser am Stegende als Wand, und der Schritt zurück auf den
+ * Steg löste den Übergang aus (Auftrag 2.12.2026). Eine Nische in der Hauswand über einer Tür
+ * bleibt Wand: Durch sie geht es nicht weiter.
  * Beispiel: Türfeld (5, 9) mit Hauswand auf (5, 8) → durchgang [„oben“].
  */
 export function mitDurchgang(
   alle: readonly Ausloeser[],
   frei: (x: number, y: number) => boolean,
   uebergaenge: readonly string[],
+  durchlass: (von: Ausloeser, d: { readonly x: number; readonly y: number }) => boolean = () =>
+    false,
 ): Ausloeser[] {
   return alle.map((a) => {
     if (a.typ !== "ausloeser" || a.durchgang || !uebergaenge.includes(a.name)) return a;
     const richtungen = Object.entries(KACHEL_VOR);
-    const wand = richtungen.filter(([, v]) => !frei(a.x + v.x, a.y + v.y)).map(([r]) => r);
+    const zu = (v: { readonly x: number; readonly y: number }) =>
+      !frei(a.x + v.x, a.y + v.y) && !durchlass(a, v);
+    const wand = richtungen.filter(([, v]) => zu(v)).map(([r]) => r);
     if (wand.length > 0) return { ...a, durchgang: wand };
     const gleich = (v: { readonly x: number; readonly y: number }) =>
       alle.some((b) => b.name === a.name && b.x === a.x + v.x && b.y === a.y + v.y);

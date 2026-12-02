@@ -928,6 +928,10 @@
     {
       "name": "spurPM3",
       "feld": [144, 15]
+    },
+    {
+      "name": "huetteTuer",
+      "feld": [192, 27]
     }
   ],
   "figuren": [

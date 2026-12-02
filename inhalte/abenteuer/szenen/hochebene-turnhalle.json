@@ -1,0 +1,221 @@
+{
+  "karte": "hochebene.turnhalle",
+  "datei": "karten/hochebene-turnhalle.json",
+  "art": "innen",
+  "beschreibung": "Die Turnhalle der Schule auf der Hochebene (Bot-Welle 6, Trainer Maier), 20 × 14: helle Wände, Hallenboden, vier hohe Fenster in der Nordwand und dazwischen ein Basketballkorb. Trainer Maier gibt hier nachmittags Schachtraining: zwei Klapptische mit Brettern und je zwei Stühlen in der Mitte, rechts der Lehrertisch, das Regal mit Schachbrettern und die Figurenkiste. Links an der Wand die Turnmatten und ein Ball, vorn zwei Bänke. Die Doppeltür liegt wie außen links der Mitte in der Südwand.",
+  "wand": "hellgrau",
+  "boden": "hallenboden",
+  "zustand": ["gebraucht", "neu", "alt"],
+  "stil": ["klassisch", "modern", "schule", "rustikal"],
+  "raster": [
+    "####################",
+    "####################",
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "#..................#",
+    "########..##########"
+  ],
+  "objekte": [
+    {
+      "moebel": "rv5TuerSuedHell",
+      "feld": [8, 13],
+      "deckkraft": 75
+    },
+    {
+      "moebel": "rv5TuerSuedHell",
+      "feld": [9, 13],
+      "deckkraft": 75
+    },
+    {
+      "moebel": "pd6Fussmatte",
+      "feld": [8, 12],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "pd6Fussmatte",
+      "feld": [9, 12],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "pd6Fenster",
+      "feld": [2, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "pd6Fenster",
+      "feld": [6, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "pd6Basketballkorb",
+      "feld": [9, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "pd6Fenster",
+      "feld": [12, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "pd6Fenster",
+      "feld": [16, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "pd6Klapptisch",
+      "feld": [3, 7],
+      "id": "t0"
+    },
+    {
+      "moebel": "pd6Brett",
+      "auf": "t0",
+      "versatz": [0, 6]
+    },
+    {
+      "moebel": "pd6StuhlVorn",
+      "feld": [3, 6],
+      "zu": "t0"
+    },
+    {
+      "moebel": "pd6StuhlRuecken",
+      "feld": [3, 8],
+      "zu": "t0"
+    },
+    {
+      "moebel": "pd6Klapptisch",
+      "feld": [6, 7],
+      "id": "t1"
+    },
+    {
+      "moebel": "pd6Brett",
+      "auf": "t1",
+      "versatz": [0, 6]
+    },
+    {
+      "moebel": "pd6StuhlVorn",
+      "feld": [6, 6],
+      "zu": "t1"
+    },
+    {
+      "moebel": "pd6StuhlRuecken",
+      "feld": [6, 8],
+      "zu": "t1"
+    },
+    {
+      "moebel": "pd6Klapptisch",
+      "feld": [11, 7],
+      "id": "t2"
+    },
+    {
+      "moebel": "pd6Brett",
+      "auf": "t2",
+      "versatz": [0, 6]
+    },
+    {
+      "moebel": "pd6StuhlVorn",
+      "feld": [11, 6],
+      "zu": "t2"
+    },
+    {
+      "moebel": "pd6StuhlRuecken",
+      "feld": [11, 8],
+      "zu": "t2"
+    },
+    {
+      "moebel": "pd6Klapptisch",
+      "feld": [14, 7],
+      "id": "t3"
+    },
+    {
+      "moebel": "pd6Brett",
+      "auf": "t3",
+      "versatz": [0, 6]
+    },
+    {
+      "moebel": "pd6StuhlVorn",
+      "feld": [14, 6],
+      "zu": "t3"
+    },
+    {
+      "moebel": "pd6StuhlRuecken",
+      "feld": [14, 8],
+      "zu": "t3"
+    },
+    {
+      "moebel": "pd9Lehrertisch",
+      "feld": [14, 3],
+      "id": "lehrertisch"
+    },
+    {
+      "moebel": "pd27Schachregal",
+      "feld": [17, 2]
+    },
+    {
+      "moebel": "pd6Figurenkiste",
+      "feld": [17, 6]
+    },
+    {
+      "moebel": "pd6Kistenstapel",
+      "feld": [1, 3]
+    },
+    {
+      "moebel": "pd6TurnmatteLinks",
+      "feld": [1, 10],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "pd6Turnmatte",
+      "feld": [2, 10],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "pd6Ball",
+      "feld": [4, 11]
+    },
+    {
+      "moebel": "pd6Ball",
+      "feld": [5, 11]
+    },
+    {
+      "moebel": "pd6Kiste",
+      "feld": [16, 9]
+    },
+    {
+      "moebel": "pd6Bank",
+      "feld": [12, 11]
+    },
+    {
+      "moebel": "pd6Bank",
+      "feld": [16, 11]
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [8, 12],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "turnhalleAusgang",
+      "feld": [8, 13]
+    },
+    {
+      "name": "turnhalleAusgang",
+      "feld": [9, 13]
+    }
+  ],
+  "figuren": [{ "name": "botTrainerMaier", "feld": [9, 4] }],
+  "belebung": []
+}

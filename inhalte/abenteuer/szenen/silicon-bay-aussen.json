@@ -1231,6 +1231,7 @@
     }
   ],
   "figuren": [
+    { "name": "botGuenter", "feld": [60, 65] },
     {
       "name": "rosie",
       "feld": [12, 64]

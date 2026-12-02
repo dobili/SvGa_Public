@@ -1,0 +1,118 @@
+{
+  "karte": "steinbruch.bude",
+  "datei": "karten/steinbruch-bude.json",
+  "art": "innen",
+  "beschreibung": "Die Wellblechbude am Rand der Grube, das Büro von Lars, dem Vorarbeiter im Steinbruch und Zwillingsbruder von Holger: 10 × 6 Kacheln (Bude außen 6 breit, R065). Holzwände, Betonboden. Links an der Nordwand die Spinde und die Garderobe mit den Helmen, darüber der Sprengplan an der Pinnwand, in der Mitte eine Kommode mit der Kaffeemaschine, rechts der Kanonenofen. In der Mitte der Tisch mit der Karte der Grube und zwei Hockern, vorn links die Werkzeugkiste, rechts ein Fass. Die Blechtür liegt im rechten Drittel der Südwand, wie außen.",
+  "wand": "holz",
+  "boden": "stein",
+  "raster": [
+    "############",
+    "############",
+    "############",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "########.###"
+  ],
+  "objekte": [
+    {
+      "moebel": "mf13SpindeGrau",
+      "feld": [1, 2]
+    },
+    {
+      "moebel": "iw9GarderobeHelm",
+      "feld": [3, 2]
+    },
+    {
+      "moebel": "mf4Pinnwand",
+      "feld": [3, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "pd6Kommode",
+      "feld": [6, 2],
+      "id": "kommode"
+    },
+    {
+      "moebel": "mf5Kaffeemaschine",
+      "auf": "kommode"
+    },
+    {
+      "moebel": "ld11Kanonenofen",
+      "feld": [9, 1]
+    },
+    {
+      "moebel": "cc5Tisch",
+      "feld": [3, 5],
+      "id": "plan"
+    },
+    {
+      "moebel": "sc9Wanderkarte",
+      "auf": "plan",
+      "versatz": [0, 3],
+      "massstab": 0.75
+    },
+    {
+      "moebel": "cc4Hocker",
+      "feld": [2, 6]
+    },
+    {
+      "moebel": "cc4Hocker",
+      "feld": [5, 6]
+    },
+    {
+      "moebel": "rv8Werkzeugkiste",
+      "feld": [1, 7]
+    },
+    {
+      "moebel": "iwFass",
+      "feld": [10, 7]
+    },
+    {
+      "moebel": "cc6TuerSued",
+      "feld": [8, 9],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "gt7Fussmatte",
+      "feld": [8, 8],
+      "versatz": [0, 9],
+      "ebene": -2
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [8, 8],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "budeAusgang",
+      "feld": [8, 9]
+    }
+  ],
+  "figuren": [
+    {
+      "name": "botLars",
+      "feld": [7, 5],
+      "blick": "links"
+    }
+  ],
+  "zustand": ["neu", "gebraucht", "alt"],
+  "stil": [
+    "klassisch",
+    "laendlich",
+    "rustikal",
+    "einfach",
+    "modern",
+    "industrie",
+    "natur",
+    "schule"
+  ]
+}

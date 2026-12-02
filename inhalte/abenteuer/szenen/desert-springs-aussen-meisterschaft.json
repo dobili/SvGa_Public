@@ -832,9 +832,14 @@
     {
       "name": "bahnhof",
       "feld": [32, 7]
+    },
+    {
+      "name": "tankstelleTuer",
+      "feld": [40, 12]
     }
   ],
   "figuren": [
+    { "name": "botFrauSommer", "feld": [41, 31] },
     {
       "name": "buck",
       "feld": [34, 17]

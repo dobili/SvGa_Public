@@ -69,16 +69,20 @@ export interface Tiefenquelle {
 
 /**
  * Die Quellen eines Möbels: eine je Bildteil (teilbereiche.ts), sonst das ganze Bild mit seiner Tiefe.
+ * Bodenbereiche gelten für alle Teile außer Teilbereichen mit eigener Linie (Restbefund 2.12.2026,
+ * Saloontreppe gt27SaloonTreppe): Ein aufrechtes Teil wie der vordere Handlauf steht vor dem Helden
+ * auf den Stufen und deckt ihn nach seiner Linie, statt mit dem ganzen Bild unter ihn zu rutschen.
  * Beispiel: Villa mit Teilbereich Haus über der Veranda → vier Quellen (Teil, drei Restteile).
  */
 export function tiefenquellen(m: Moebel, kachel: number): Tiefenquelle[] {
   const boden = bodenbereiche(m);
   const mitBoden = boden.length > 0 ? { boden } : {};
-  return bildteile(m, kachel).map((t) =>
-    t.ganz
-      ? { ...m, tiefe: t.tiefe, ...mitBoden }
-      : { ...m, tiefe: t.tiefe, ausschnitt: t.ausschnitt, ...mitBoden },
-  );
+  return bildteile(m, kachel).map((t) => {
+    const b = t.linie ? {} : mitBoden;
+    return t.ganz
+      ? { ...m, tiefe: t.tiefe, ...b }
+      : { ...m, tiefe: t.tiefe, ausschnitt: t.ausschnitt, ...b };
+  });
 }
 
 /** Liegt die Mitte der Zelle (sx, sy) im Ausschnitt (Weltpixel)? Ohne Ausschnitt immer. */

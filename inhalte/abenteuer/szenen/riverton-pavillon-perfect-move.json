@@ -486,6 +486,7 @@
     }
   ],
   "figuren": [
+    { "name": "botSimon", "feld": [16, 14] },
     {
       "name": "tamsin",
       "feld": [9, 19],

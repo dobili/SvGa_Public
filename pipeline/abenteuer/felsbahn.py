@@ -27,9 +27,9 @@ from typing import NamedTuple
 from PIL import Image
 
 from pipeline.abenteuer.felstextur import BREITE, HOEHE
-from pipeline.abenteuer.kartenbau import K
+from pipeline.abenteuer.kartenbau import GESPERRT, K
 from pipeline.abenteuer.klippenfels import rauschen, streuwert
-from pipeline.abenteuer.klippenrolle import Stapel
+from pipeline.abenteuer.klippenrolle import WASSER, Stapel
 
 # Sprünge bis zu so vielen Reihen zwischen Nachbarspalten zeichnet die Bahn schräg.
 WEICH_REIHEN = 2
@@ -43,6 +43,8 @@ AUSLAUF = K // 2
 MINDESTHOEHE = K + 4
 # Lichtkante unter der Oberkante (bleibt aus der Kachel) und unterste Wandzeile (Fußlinie), Pixel.
 LICHTKANTE, FUSSLINIE = 3, 1
+# Wasser unter dem Fuß: so viele Felder weit sucht ``_landquelle`` daneben Land.
+LANDSUCHE = 6
 
 
 class Spalte(NamedTuple):
@@ -133,12 +135,34 @@ def bahnspalten(baender: list[tuple[Stapel, ...]], saat: str) -> list[tuple[Spal
     return alle
 
 
-def ziehe(schicht: Image.Image, maske: Image.Image, grund: Image.Image, liste: list) -> None:
+def _landquelle(zeilen: list[str] | None, a: int, y: int) -> tuple[int, int]:
+    """Der Pixel, dessen Boden unter einem zurückweichenden Fuß durchscheint.
+
+    Warum (Restbefund 2.12.2026, Canyonrand): Liegt unter dem Fuß Wasser, zeigten die frei
+    werdenden Pixel kleine blaue Wasserstücke unter dem Fels. Dann gilt das nächste Landfeld neben
+    dem Fuß in seiner Reihe (der Felsboden zwischen Wand und Fluss), bis ``LANDSUCHE`` Felder weit.
+    Eingaben: Raster (oder None), Pixel im Feld unter dem Stapel. Ausgabe: Pixel der Quelle.
+    Beispiel: Fuß über „~“, links daneben „f“ → derselbe Pixel im Feld links neben dem Fuß.
+    """
+    x, ry = a // K, y // K - 1
+    if zeilen is None or not 0 <= ry + 1 < len(zeilen) or zeilen[ry + 1][x] != WASSER:
+        return a, y
+    for abstand in range(1, LANDSUCHE + 1):
+        for nx in (x - abstand, x + abstand):
+            if 0 <= nx < len(zeilen[ry]) and zeilen[ry][nx] not in GESPERRT:
+                return nx * K + a % K, ry * K + y % K
+    return a, y
+
+
+def ziehe(
+    schicht: Image.Image, maske: Image.Image, grund: Image.Image, liste: list, zeilen: list[str] | None = None
+) -> None:
     """Die Wandschicht spaltenweise verschieben (ändert ``schicht`` und ``maske``).
 
     Das obere Stück (Kante) folgt der Oberkante, das untere (Fuß) dem Fuß; reicht die Wand weiter
     als vorher, füllt das Mittelstück die Lücke (``fuelle`` malt dort den Fels). Frei werdende
-    Pixel im alten Bereich zeigen den Boden darüber bzw. darunter (aus ``grund``).
+    Pixel im alten Bereich zeigen den Boden darüber bzw. darunter (aus ``grund``); unter dem Fuß
+    nie Wasser (``_landquelle``, mit dem Raster ``zeilen``).
     """
     alt, alte_maske = schicht.copy(), maske.copy()
     px, wand, quelle, qwand, boden = schicht.load(), maske.load(), alt.load(), alte_maske.load(), grund.load()
@@ -157,11 +181,13 @@ def ziehe(schicht: Image.Image, maske: Image.Image, grund: Image.Image, liste: l
             else:
                 q = sp.oben + laenge // 2
             px[a, y], wand[a, y] = quelle[a, q], qwand[a, q]
-        # Frei gewordene Pixel: Boden aus dem Feld über bzw. unter dem Stapel (dort liegt kein Fels).
+        # Frei gewordene Pixel: Boden aus dem Feld über bzw. unter dem Stapel (dort liegt kein Fels),
+        # an der Feldgrenze gespiegelt: Der Rand des Nachbarfelds auf seiner fernen Seite (Grasfransen
+        # eines Sandsaums, Canyonrand 2.12.2026) kommt so nicht an die Felskante.
         for y in range(sp.oben, min(ziel_o, sp.unten)):
-            px[a, y] = boden[a, max(0, sp.oben - K + (y - sp.oben) % K)]
+            px[a, y] = boden[a, max(0, sp.oben - 1 - (y - sp.oben) % K)]
         for y in range(max(ziel_u, sp.oben), sp.unten):
-            px[a, y] = boden[a, min(grund.height - 1, sp.unten + (y - sp.unten) % K)]
+            px[a, y] = boden[_landquelle(zeilen, a, min(grund.height - 1, sp.unten + (sp.unten - 1 - y) % K))]
 
 
 def fuelle(schicht: Image.Image, maske: Image.Image, liste: list, fels: Image.Image, saat: str) -> None:

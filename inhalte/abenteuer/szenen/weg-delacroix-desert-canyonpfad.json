@@ -777,6 +777,10 @@
     {
       "name": "fundEidechsenhaut",
       "feld": [84, 21]
+    },
+    {
+      "name": "wartesaalTuer",
+      "feld": [142, 16]
     }
   ],
   "figuren": [
@@ -900,7 +904,14 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": ["natur", "einfach", "industrie", "klassisch", "laendlich", "landhaus"],
+  "stil": [
+    "natur",
+    "einfach",
+    "industrie",
+    "klassisch",
+    "laendlich",
+    "landhaus"
+  ],
   "kante": "klippe",
   "fels": "canyon",
   "sperren": [

@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 136,
+ "nextobjectid": 140,
  "layers": [
   {
    "id": 1,
@@ -653,7 +653,7 @@
     1,
     1,
     1,
-    1,
+    4,
     1,
     1,
     1,
@@ -683,7 +683,7 @@
     1,
     1,
     1,
-    1,
+    4,
     1,
     1,
     1,
@@ -1943,8 +1943,8 @@
     1,
     1,
     1,
-    1,
-    1,
+    4,
+    4,
     1,
     1,
     1,
@@ -6784,6 +6784,78 @@
    "objects": [
     {
      "id": 1,
+     "name": "hotelTuer",
+     "type": "ausloeser",
+     "x": 240,
+     "y": 544,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "durchgang",
+       "type": "string",
+       "value": "oben"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "name": "hotelTuer",
+     "type": "ausloeser",
+     "x": 256,
+     "y": 544,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "durchgang",
+       "type": "string",
+       "value": "oben"
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "name": "postTuer",
+     "type": "ausloeser",
+     "x": 208,
+     "y": 176,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "durchgang",
+       "type": "string",
+       "value": "oben"
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "name": "barbierTuer",
+     "type": "ausloeser",
+     "x": 688,
+     "y": 176,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "durchgang",
+       "type": "string",
+       "value": "oben"
+      }
+     ]
+    },
+    {
+     "id": 5,
      "name": "start",
      "type": "ausloeser",
      "x": 16,
@@ -6801,51 +6873,51 @@
      ]
     },
     {
-     "id": 2,
-     "name": "wegPinewood",
-     "type": "ausloeser",
-     "x": 0,
-     "y": 336,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true
-    },
-    {
-     "id": 3,
-     "name": "wegPinewood",
-     "type": "ausloeser",
-     "x": 0,
-     "y": 352,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true
-    },
-    {
-     "id": 4,
-     "name": "wegCapital",
-     "type": "ausloeser",
-     "x": 880,
-     "y": 336,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true
-    },
-    {
-     "id": 5,
-     "name": "wegCapital",
-     "type": "ausloeser",
-     "x": 880,
-     "y": 352,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true
-    },
-    {
      "id": 6,
+     "name": "wegPinewood",
+     "type": "ausloeser",
+     "x": 0,
+     "y": 336,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 7,
+     "name": "wegPinewood",
+     "type": "ausloeser",
+     "x": 0,
+     "y": 352,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 8,
+     "name": "wegCapital",
+     "type": "ausloeser",
+     "x": 880,
+     "y": 336,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 9,
+     "name": "wegCapital",
+     "type": "ausloeser",
+     "x": 880,
+     "y": 352,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 10,
      "name": "saloonTuer",
      "type": "ausloeser",
      "x": 352,
@@ -6856,7 +6928,7 @@
      "visible": true
     },
     {
-     "id": 7,
+     "id": 11,
      "name": "saloonTuer",
      "type": "ausloeser",
      "x": 368,
@@ -6867,7 +6939,7 @@
      "visible": true
     },
     {
-     "id": 8,
+     "id": 12,
      "name": "grab",
      "type": "ausloeser",
      "x": 800,
@@ -6878,7 +6950,7 @@
      "visible": true
     },
     {
-     "id": 9,
+     "id": 13,
      "name": "sternenhimmel",
      "type": "ausloeser",
      "x": 752,
@@ -6889,7 +6961,7 @@
      "visible": true
     },
     {
-     "id": 10,
+     "id": 14,
      "name": "goldmine",
      "type": "ausloeser",
      "x": 464,
@@ -6900,7 +6972,7 @@
      "visible": true
     },
     {
-     "id": 11,
+     "id": 15,
      "name": "goldmine",
      "type": "ausloeser",
      "x": 480,
@@ -6911,7 +6983,7 @@
      "visible": true
     },
     {
-     "id": 12,
+     "id": 16,
      "name": "ortsschild",
      "type": "ausloeser",
      "x": 48,
@@ -6922,7 +6994,7 @@
      "visible": true
     },
     {
-     "id": 13,
+     "id": 17,
      "name": "steckbrief",
      "type": "ausloeser",
      "x": 544,
@@ -6933,7 +7005,7 @@
      "visible": true
     },
     {
-     "id": 14,
+     "id": 18,
      "name": "amboss",
      "type": "ausloeser",
      "x": 176,
@@ -6944,7 +7016,7 @@
      "visible": true
     },
     {
-     "id": 15,
+     "id": 19,
      "name": "ladenTuer",
      "type": "ausloeser",
      "x": 64,
@@ -6955,7 +7027,7 @@
      "visible": true
     },
     {
-     "id": 16,
+     "id": 20,
      "name": "geier",
      "type": "tier",
      "x": 656,
@@ -6973,7 +7045,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 21,
      "name": "eule",
      "type": "tier",
      "x": 784,
@@ -6996,7 +7068,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 22,
      "name": "echse",
      "type": "tier",
      "x": 48,
@@ -7029,7 +7101,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 23,
      "name": "alterHund",
      "type": "tier",
      "x": 576,
@@ -7057,7 +7129,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 24,
      "name": "pferdAmStall",
      "type": "tier",
      "x": 400,
@@ -7085,7 +7157,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 25,
      "name": "gt7FassadeLaden",
      "type": "moebel",
      "x": 16,
@@ -7108,7 +7180,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 26,
      "name": "gt7FassadeSchmiede",
      "type": "moebel",
      "x": 144,
@@ -7131,7 +7203,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 27,
      "name": "gt7SaloonFassade",
      "type": "moebel",
      "x": 288,
@@ -7154,7 +7226,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 28,
      "name": "gt7FassadeSheriff",
      "type": "moebel",
      "x": 512,
@@ -7177,7 +7249,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 29,
      "name": "gt7FassadePruefamt",
      "type": "moebel",
      "x": 640,
@@ -7200,7 +7272,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 30,
      "name": "gt7Wagenrad",
      "type": "moebel",
      "x": 256,
@@ -7223,7 +7295,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 31,
      "name": "gt8HuetteA",
      "type": "moebel",
      "x": 32,
@@ -7246,7 +7318,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 32,
      "name": "gt8Post",
      "type": "moebel",
      "x": 160,
@@ -7269,7 +7341,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 33,
      "name": "gt8HuetteB",
      "type": "moebel",
      "x": 528,
@@ -7292,7 +7364,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 34,
      "name": "gt8Barbier",
      "type": "moebel",
      "x": 640,
@@ -7315,7 +7387,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 35,
      "name": "gt8Hotel",
      "type": "moebel",
      "x": 192,
@@ -7338,7 +7410,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 36,
      "name": "gt8Mietstall",
      "type": "moebel",
      "x": 320,
@@ -7361,7 +7433,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 37,
      "name": "gt7Wasserturm",
      "type": "moebel",
      "x": 768,
@@ -7384,7 +7456,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 38,
      "name": "gt10Traenke",
      "type": "moebel",
      "x": 336,
@@ -7407,7 +7479,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 39,
      "name": "gt7PlanwagenKaputt",
      "type": "moebel",
      "x": 608,
@@ -7430,7 +7502,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 40,
      "name": "gt9StollenOffen",
      "type": "moebel",
      "x": 448,
@@ -7453,7 +7525,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 41,
      "name": "gt7Lore",
      "type": "moebel",
      "x": 496,
@@ -7476,102 +7548,10 @@
      ]
     },
     {
-     "id": 38,
-     "name": "gt27HolzZaunUM",
-     "type": "moebel",
-     "x": 656,
-     "y": 592,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 600
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 39,
-     "name": "gt27HolzZaunUM",
-     "type": "moebel",
-     "x": 672,
-     "y": 592,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 600
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 40,
-     "name": "gt27HolzZaunUM",
-     "type": "moebel",
-     "x": 688,
-     "y": 592,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 600
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 41,
-     "name": "gt27HolzZaunUM",
-     "type": "moebel",
-     "x": 704,
-     "y": 592,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 600
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
      "id": 42,
      "name": "gt27HolzZaunUM",
      "type": "moebel",
-     "x": 720,
+     "x": 656,
      "y": 592,
      "width": 16,
      "height": 16,
@@ -7594,7 +7574,7 @@
      "id": 43,
      "name": "gt27HolzZaunUM",
      "type": "moebel",
-     "x": 736,
+     "x": 672,
      "y": 592,
      "width": 16,
      "height": 16,
@@ -7615,10 +7595,10 @@
     },
     {
      "id": 44,
-     "name": "gt27HolzZaunOM",
+     "name": "gt27HolzZaunUM",
      "type": "moebel",
-     "x": 736,
-     "y": 464,
+     "x": 688,
+     "y": 592,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -7627,7 +7607,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 472
+       "value": 600
       },
       {
        "name": "kollision",
@@ -7640,7 +7620,7 @@
      "id": 45,
      "name": "gt27HolzZaunUM",
      "type": "moebel",
-     "x": 752,
+     "x": 704,
      "y": 592,
      "width": 16,
      "height": 16,
@@ -7661,10 +7641,10 @@
     },
     {
      "id": 46,
-     "name": "gt27HolzZaunOM",
+     "name": "gt27HolzZaunUM",
      "type": "moebel",
-     "x": 752,
-     "y": 464,
+     "x": 720,
+     "y": 592,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -7673,7 +7653,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 472
+       "value": 600
       },
       {
        "name": "kollision",
@@ -7686,7 +7666,7 @@
      "id": 47,
      "name": "gt27HolzZaunUM",
      "type": "moebel",
-     "x": 768,
+     "x": 736,
      "y": 592,
      "width": 16,
      "height": 16,
@@ -7709,7 +7689,7 @@
      "id": 48,
      "name": "gt27HolzZaunOM",
      "type": "moebel",
-     "x": 768,
+     "x": 736,
      "y": 464,
      "width": 16,
      "height": 16,
@@ -7732,7 +7712,7 @@
      "id": 49,
      "name": "gt27HolzZaunUM",
      "type": "moebel",
-     "x": 784,
+     "x": 752,
      "y": 592,
      "width": 16,
      "height": 16,
@@ -7755,7 +7735,7 @@
      "id": 50,
      "name": "gt27HolzZaunOM",
      "type": "moebel",
-     "x": 784,
+     "x": 752,
      "y": 464,
      "width": 16,
      "height": 16,
@@ -7778,7 +7758,7 @@
      "id": 51,
      "name": "gt27HolzZaunUM",
      "type": "moebel",
-     "x": 800,
+     "x": 768,
      "y": 592,
      "width": 16,
      "height": 16,
@@ -7801,7 +7781,7 @@
      "id": 52,
      "name": "gt27HolzZaunOM",
      "type": "moebel",
-     "x": 800,
+     "x": 768,
      "y": 464,
      "width": 16,
      "height": 16,
@@ -7824,7 +7804,7 @@
      "id": 53,
      "name": "gt27HolzZaunUM",
      "type": "moebel",
-     "x": 816,
+     "x": 784,
      "y": 592,
      "width": 16,
      "height": 16,
@@ -7847,7 +7827,7 @@
      "id": 54,
      "name": "gt27HolzZaunOM",
      "type": "moebel",
-     "x": 816,
+     "x": 784,
      "y": 464,
      "width": 16,
      "height": 16,
@@ -7868,6 +7848,98 @@
     },
     {
      "id": 55,
+     "name": "gt27HolzZaunUM",
+     "type": "moebel",
+     "x": 800,
+     "y": 592,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 600
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 56,
+     "name": "gt27HolzZaunOM",
+     "type": "moebel",
+     "x": 800,
+     "y": 464,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 472
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 57,
+     "name": "gt27HolzZaunUM",
+     "type": "moebel",
+     "x": 816,
+     "y": 592,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 600
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 58,
+     "name": "gt27HolzZaunOM",
+     "type": "moebel",
+     "x": 816,
+     "y": 464,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 472
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 59,
      "name": "gt27HolzZaunUR",
      "type": "moebel",
      "x": 832,
@@ -7890,7 +7962,7 @@
      ]
     },
     {
-     "id": 56,
+     "id": 60,
      "name": "gt27HolzZaunOR",
      "type": "moebel",
      "x": 832,
@@ -7913,7 +7985,7 @@
      ]
     },
     {
-     "id": 57,
+     "id": 61,
      "name": "gt27HolzZaunMR",
      "type": "moebel",
      "x": 832,
@@ -7936,7 +8008,7 @@
      ]
     },
     {
-     "id": 58,
+     "id": 62,
      "name": "gt27HolzZaunMR",
      "type": "moebel",
      "x": 832,
@@ -7959,7 +8031,7 @@
      ]
     },
     {
-     "id": 59,
+     "id": 63,
      "name": "gt27HolzZaunMR",
      "type": "moebel",
      "x": 832,
@@ -7982,7 +8054,7 @@
      ]
     },
     {
-     "id": 60,
+     "id": 64,
      "name": "gt27HolzZaunMR",
      "type": "moebel",
      "x": 832,
@@ -8005,7 +8077,7 @@
      ]
     },
     {
-     "id": 61,
+     "id": 65,
      "name": "gt27HolzZaunMR",
      "type": "moebel",
      "x": 832,
@@ -8028,7 +8100,7 @@
      ]
     },
     {
-     "id": 62,
+     "id": 66,
      "name": "gt27HolzZaunMR",
      "type": "moebel",
      "x": 832,
@@ -8051,7 +8123,7 @@
      ]
     },
     {
-     "id": 63,
+     "id": 67,
      "name": "gt27HolzZaunMR",
      "type": "moebel",
      "x": 832,
@@ -8074,7 +8146,7 @@
      ]
     },
     {
-     "id": 64,
+     "id": 68,
      "name": "gt7Grabstein",
      "type": "moebel",
      "x": 736,
@@ -8097,7 +8169,7 @@
      ]
     },
     {
-     "id": 65,
+     "id": 69,
      "name": "gt7GrabOffen",
      "type": "moebel",
      "x": 656,
@@ -8120,7 +8192,7 @@
      ]
     },
     {
-     "id": 66,
+     "id": 70,
      "name": "gt7GrabsteinB",
      "type": "moebel",
      "x": 736,
@@ -8143,7 +8215,7 @@
      ]
     },
     {
-     "id": 67,
+     "id": 71,
      "name": "gt7GrabsteinGrau",
      "type": "moebel",
      "x": 704,
@@ -8166,7 +8238,7 @@
      ]
     },
     {
-     "id": 68,
+     "id": 72,
      "name": "gt7GrabsteinB",
      "type": "moebel",
      "x": 752,
@@ -8189,7 +8261,7 @@
      ]
     },
     {
-     "id": 69,
+     "id": 73,
      "name": "gt7Grabstein",
      "type": "moebel",
      "x": 688,
@@ -8212,7 +8284,7 @@
      ]
     },
     {
-     "id": 70,
+     "id": 74,
      "name": "gt7GrabsteinGrau",
      "type": "moebel",
      "x": 720,
@@ -8235,7 +8307,7 @@
      ]
     },
     {
-     "id": 71,
+     "id": 75,
      "name": "gt7GrabsteinGrau",
      "type": "moebel",
      "x": 784,
@@ -8258,7 +8330,7 @@
      ]
     },
     {
-     "id": 72,
+     "id": 76,
      "name": "gt7Kreuz",
      "type": "moebel",
      "x": 752,
@@ -8281,7 +8353,7 @@
      ]
     },
     {
-     "id": 73,
+     "id": 77,
      "name": "gt7Geierkreis",
      "type": "moebel",
      "x": 656,
@@ -8304,7 +8376,7 @@
      ]
     },
     {
-     "id": 74,
+     "id": 78,
      "name": "gt7Haltestelle",
      "type": "moebel",
      "x": 832,
@@ -8327,7 +8399,7 @@
      ]
     },
     {
-     "id": 75,
+     "id": 79,
      "name": "gt7Kaktus",
      "type": "moebel",
      "x": 384,
@@ -8350,7 +8422,7 @@
      ]
     },
     {
-     "id": 76,
+     "id": 80,
      "name": "gt7Tumbleweed",
      "type": "moebel",
      "x": 64,
@@ -8373,7 +8445,7 @@
      ]
     },
     {
-     "id": 77,
+     "id": 81,
      "name": "gt21WuestensteinRotGross",
      "type": "moebel",
      "x": 608,
@@ -8396,7 +8468,7 @@
      ]
     },
     {
-     "id": 78,
+     "id": 82,
      "name": "gt7KaktusBluete",
      "type": "moebel",
      "x": 112,
@@ -8419,7 +8491,7 @@
      ]
     },
     {
-     "id": 79,
+     "id": 83,
      "name": "gt7Saguaro",
      "type": "moebel",
      "x": 608,
@@ -8442,7 +8514,7 @@
      ]
     },
     {
-     "id": 80,
+     "id": 84,
      "name": "gt7Kaktus",
      "type": "moebel",
      "x": 320,
@@ -8465,7 +8537,7 @@
      ]
     },
     {
-     "id": 81,
+     "id": 85,
      "name": "gt7Tumbleweed",
      "type": "moebel",
      "x": 416,
@@ -8488,7 +8560,7 @@
      ]
     },
     {
-     "id": 82,
+     "id": 86,
      "name": "gt7KaktusBluete",
      "type": "moebel",
      "x": 416,
@@ -8511,7 +8583,7 @@
      ]
     },
     {
-     "id": 83,
+     "id": 87,
      "name": "gt7Tumbleweed",
      "type": "moebel",
      "x": 832,
@@ -8534,7 +8606,7 @@
      ]
     },
     {
-     "id": 84,
+     "id": 88,
      "name": "gt7Tumbleweed",
      "type": "moebel",
      "x": 800,
@@ -8557,7 +8629,7 @@
      ]
     },
     {
-     "id": 85,
+     "id": 89,
      "name": "gt7Tumbleweed",
      "type": "moebel",
      "x": 736,
@@ -8580,7 +8652,7 @@
      ]
     },
     {
-     "id": 86,
+     "id": 90,
      "name": "gt21Kieshaufen",
      "type": "moebel",
      "x": 384,
@@ -8603,7 +8675,7 @@
      ]
     },
     {
-     "id": 87,
+     "id": 91,
      "name": "gt7Wagenrad",
      "type": "moebel",
      "x": 96,
@@ -8626,7 +8698,7 @@
      ]
     },
     {
-     "id": 88,
+     "id": 92,
      "name": "gt7Tumbleweed",
      "type": "moebel",
      "x": 400,
@@ -8649,7 +8721,7 @@
      ]
     },
     {
-     "id": 89,
+     "id": 93,
      "name": "gt7Saguaro",
      "type": "moebel",
      "x": 256,
@@ -8672,7 +8744,7 @@
      ]
     },
     {
-     "id": 90,
+     "id": 94,
      "name": "gt7KaktusBluete",
      "type": "moebel",
      "x": 496,
@@ -8695,7 +8767,7 @@
      ]
     },
     {
-     "id": 91,
+     "id": 95,
      "name": "gt21WuestensteinRot",
      "type": "moebel",
      "x": 304,
@@ -8718,7 +8790,7 @@
      ]
     },
     {
-     "id": 92,
+     "id": 96,
      "name": "gt7Tumbleweed",
      "type": "moebel",
      "x": 784,
@@ -8741,7 +8813,7 @@
      ]
     },
     {
-     "id": 93,
+     "id": 97,
      "name": "gt21WuestensteinRotGross",
      "type": "moebel",
      "x": 784,
@@ -8764,7 +8836,7 @@
      ]
     },
     {
-     "id": 94,
+     "id": 98,
      "name": "gt7FassKlein",
      "type": "moebel",
      "x": 528,
@@ -8787,7 +8859,7 @@
      ]
     },
     {
-     "id": 95,
+     "id": 99,
      "name": "gt7Tumbleweed",
      "type": "moebel",
      "x": 800,
@@ -8810,7 +8882,7 @@
      ]
     },
     {
-     "id": 96,
+     "id": 100,
      "name": "gt7Tumbleweed",
      "type": "moebel",
      "x": 32,
@@ -8833,7 +8905,7 @@
      ]
     },
     {
-     "id": 97,
+     "id": 101,
      "name": "gt7TumbleweedGross",
      "type": "moebel",
      "x": 16,
@@ -8856,7 +8928,7 @@
      ]
     },
     {
-     "id": 98,
+     "id": 102,
      "name": "gt7FassKlein",
      "type": "moebel",
      "x": 80,
@@ -8879,7 +8951,7 @@
      ]
     },
     {
-     "id": 99,
+     "id": 103,
      "name": "gt7Kaktus",
      "type": "moebel",
      "x": 336,
@@ -8902,7 +8974,7 @@
      ]
     },
     {
-     "id": 100,
+     "id": 104,
      "name": "gt7TumbleweedGross",
      "type": "moebel",
      "x": 608,
@@ -8925,7 +8997,7 @@
      ]
     },
     {
-     "id": 101,
+     "id": 105,
      "name": "gt21WuestensteinRot",
      "type": "moebel",
      "x": 224,
@@ -8948,7 +9020,7 @@
      ]
     },
     {
-     "id": 102,
+     "id": 106,
      "name": "gt7KaktusBluete",
      "type": "moebel",
      "x": 752,
@@ -8971,7 +9043,7 @@
      ]
     },
     {
-     "id": 103,
+     "id": 107,
      "name": "gt7Tumbleweed",
      "type": "moebel",
      "x": 176,
@@ -8994,7 +9066,7 @@
      ]
     },
     {
-     "id": 104,
+     "id": 108,
      "name": "gt7KaktusBluete",
      "type": "moebel",
      "x": 432,
@@ -9017,7 +9089,7 @@
      ]
     },
     {
-     "id": 105,
+     "id": 109,
      "name": "gt7KaktusBluete",
      "type": "moebel",
      "x": 288,
@@ -9040,7 +9112,7 @@
      ]
     },
     {
-     "id": 106,
+     "id": 110,
      "name": "gt27HolzZaunOL",
      "type": "moebel",
      "x": 640,
@@ -9063,7 +9135,7 @@
      ]
     },
     {
-     "id": 107,
+     "id": 111,
      "name": "gt27HolzZaunOM",
      "type": "moebel",
      "x": 656,
@@ -9086,7 +9158,7 @@
      ]
     },
     {
-     "id": 108,
+     "id": 112,
      "name": "gt27HolzZaunEndeLinks",
      "type": "moebel",
      "x": 672,
@@ -9109,7 +9181,7 @@
      ]
     },
     {
-     "id": 109,
+     "id": 113,
      "name": "gt27HolzZaunEndeRechts",
      "type": "moebel",
      "x": 720,
@@ -9132,7 +9204,7 @@
      ]
     },
     {
-     "id": 110,
+     "id": 114,
      "name": "gt27HolzZaunUL",
      "type": "moebel",
      "x": 640,
@@ -9155,7 +9227,7 @@
      ]
     },
     {
-     "id": 111,
+     "id": 115,
      "name": "gt27HolzZaunML",
      "type": "moebel",
      "x": 640,
@@ -9178,7 +9250,7 @@
      ]
     },
     {
-     "id": 112,
+     "id": 116,
      "name": "gt27HolzZaunML",
      "type": "moebel",
      "x": 640,
@@ -9201,7 +9273,7 @@
      ]
     },
     {
-     "id": 113,
+     "id": 117,
      "name": "gt27HolzZaunML",
      "type": "moebel",
      "x": 640,
@@ -9224,7 +9296,7 @@
      ]
     },
     {
-     "id": 114,
+     "id": 118,
      "name": "gt27HolzZaunML",
      "type": "moebel",
      "x": 640,
@@ -9247,7 +9319,7 @@
      ]
     },
     {
-     "id": 115,
+     "id": 119,
      "name": "gt27HolzZaunML",
      "type": "moebel",
      "x": 640,
@@ -9270,7 +9342,7 @@
      ]
     },
     {
-     "id": 116,
+     "id": 120,
      "name": "gt27HolzZaunML",
      "type": "moebel",
      "x": 640,
@@ -9293,7 +9365,7 @@
      ]
     },
     {
-     "id": 117,
+     "id": 121,
      "name": "gt27HolzZaunML",
      "type": "moebel",
      "x": 640,
@@ -9316,7 +9388,7 @@
      ]
     },
     {
-     "id": 118,
+     "id": 122,
      "name": "gt8Bestatter",
      "type": "moebel",
      "x": 496,
@@ -9339,7 +9411,7 @@
      ]
     },
     {
-     "id": 119,
+     "id": 123,
      "name": "gtHeu",
      "type": "moebel",
      "x": 32,
@@ -9362,7 +9434,7 @@
      ]
     },
     {
-     "id": 120,
+     "id": 124,
      "name": "gtHeu",
      "type": "moebel",
      "x": 32,
@@ -9385,7 +9457,7 @@
      ]
     },
     {
-     "id": 121,
+     "id": 125,
      "name": "gt27TraenkeTrocken",
      "type": "moebel",
      "x": 80,
@@ -9408,7 +9480,7 @@
      ]
     },
     {
-     "id": 122,
+     "id": 126,
      "name": "gt7Fass",
      "type": "moebel",
      "x": 64,
@@ -9431,7 +9503,7 @@
      ]
     },
     {
-     "id": 123,
+     "id": 127,
      "name": "gt7Windrad",
      "type": "moebel",
      "x": 816,
@@ -9454,7 +9526,7 @@
      ]
     },
     {
-     "id": 124,
+     "id": 128,
      "name": "gt7Kreuz",
      "type": "moebel",
      "x": 688,
@@ -9477,7 +9549,7 @@
      ]
     },
     {
-     "id": 125,
+     "id": 129,
      "name": "gt7Grabstein",
      "type": "moebel",
      "x": 720,
@@ -9500,7 +9572,7 @@
      ]
     },
     {
-     "id": 126,
+     "id": 130,
      "name": "gt7Saguaro",
      "type": "moebel",
      "x": 48,
@@ -9523,7 +9595,7 @@
      ]
     },
     {
-     "id": 127,
+     "id": 131,
      "name": "gt21Kieshaufen",
      "type": "moebel",
      "x": 176,
@@ -9546,7 +9618,7 @@
      ]
     },
     {
-     "id": 128,
+     "id": 132,
      "name": "gt7KaktusBluete",
      "type": "moebel",
      "x": 576,
@@ -9569,7 +9641,7 @@
      ]
     },
     {
-     "id": 129,
+     "id": 133,
      "name": "gt12PlanwagenVorn",
      "type": "moebel",
      "x": 448,
@@ -9592,7 +9664,7 @@
      ]
     },
     {
-     "id": 130,
+     "id": 134,
      "name": "gt12Anbindebalken",
      "type": "moebel",
      "x": 384,
@@ -9615,7 +9687,7 @@
      ]
     },
     {
-     "id": 131,
+     "id": 135,
      "name": "gt13PfostenOhneSchild",
      "type": "moebel",
      "x": 32,
@@ -9638,7 +9710,7 @@
      ]
     },
     {
-     "id": 132,
+     "id": 136,
      "name": "gt13SteinOhneNamen",
      "type": "moebel",
      "x": 784,
@@ -9661,7 +9733,7 @@
      ]
     },
     {
-     "id": 133,
+     "id": 137,
      "name": "gt7SteinRot",
      "type": "moebel",
      "x": 752,
@@ -9684,7 +9756,7 @@
      ]
     },
     {
-     "id": 134,
+     "id": 138,
      "name": "gt7SteinRot",
      "type": "moebel",
      "x": 128,
@@ -9707,7 +9779,7 @@
      ]
     },
     {
-     "id": 135,
+     "id": 139,
      "name": "gt7SteinRot",
      "type": "moebel",
      "x": 528,

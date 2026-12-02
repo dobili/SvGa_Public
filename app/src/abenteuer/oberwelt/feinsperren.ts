@@ -9,9 +9,10 @@
  * - Möbel `maske_fein`: „..##/..##/…“, je Kachel 4 Zeichen und 4 Zeilen, schon gedreht und
  *   gespiegelt; dazu steht die grobe `maske` am Objekt.
  * Rolle: Die Szene legt daraus Physik-Rechtecke an (moebel.ts, szene.ts), der Held stößt genau an der
- * Kante an. Wer in ganzen Kacheln rechnet (begehbar.ts, sperrkarte.ts: Ankunft, Tiere, Statisten,
- * Tippschritt, Lauftest), zählt eine Kachel bei irgendeiner gesperrten Zelle als gesperrt (zur
- * sicheren Seite; der Held stößt seit dem 30.11.2026 nur mit dem Fußkörper an, heldkoerper.ts).
+ * Kante an. Wer in ganzen Kacheln rechnet (begehbar.ts, sperrkarte.ts: Tiere, Statisten), zählt eine
+ * Kachel bei irgendeiner gesperrten Zelle als gesperrt (zur sicheren Seite; der Held stößt seit dem
+ * 30.11.2026 nur mit dem Fußkörper an, heldkoerper.ts). Für den Helden (Ankunft, Tippschritt,
+ * geführte Wege, Durchgang, Lauftests) gelten seit dem 2.12.2026 Standkacheln (standlage.ts).
  * Gleiche Fälle wie die Pipeline: feinsperren.faelle.json (feinsperren.test.ts,
  * pipeline/tests/test_abenteuer_kollisionfein.py).
  * Abhängigkeiten: keine.

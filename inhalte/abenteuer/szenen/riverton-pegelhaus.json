@@ -1,0 +1,134 @@
+{
+  "karte": "riverton.pegelhaus",
+  "datei": "karten/riverton-pegelhaus.json",
+  "art": "innen",
+  "beschreibung": "Das weiße Pegelhaus am Flussufer von Riverton, in dem Mara den Wasserstand misst: ein kleiner Raum, 8 × 6 Kacheln (Haus außen 3 breit, kleinste Größe nach R065). Helle Wände, Dielen. An der Nordwand links das Pult mit dem Funkgerät und dem Stuhl davor, darüber die Wanduhr, rechts ein Fenster zum Fluss, das Thermometer und ein schmales Regal mit Messbüchern. An der Ostwand eine Kommode mit der Kaffeemaschine, links ein aufgerolltes Seil und eine Pflanze. Alles hat seinen Platz, nichts liegt herum. Die Tür liegt mittig in der Südwand, wie außen.",
+  "wand": "creme",
+  "boden": "dielen",
+  "raster": [
+    "##########",
+    "##########",
+    "##########",
+    "#........#",
+    "#........#",
+    "#........#",
+    "#........#",
+    "#........#",
+    "#........#",
+    "#####.####"
+  ],
+  "objekte": [
+    {
+      "moebel": "mf14SchreibtischLeer",
+      "feld": [1, 2],
+      "id": "pult"
+    },
+    {
+      "moebel": "sc8Funkgeraet",
+      "auf": "pult",
+      "versatz": [-6, 0]
+    },
+    {
+      "moebel": "cc4StuhlRuecken",
+      "feld": [1, 3],
+      "zu": "pult",
+      "versatz": [8, 0]
+    },
+    {
+      "moebel": "mfc9Wanduhr",
+      "feld": [3, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "wzFenster",
+      "feld": [4, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "scThermometer",
+      "feld": [6, 1],
+      "an_wand": true,
+      "versatz": [0, 6]
+    },
+    {
+      "moebel": "mf4RegalSchmal",
+      "feld": [8, 1]
+    },
+    {
+      "moebel": "pd6Kommode",
+      "feld": [7, 5],
+      "id": "kommode"
+    },
+    {
+      "moebel": "mf5Kaffeemaschine",
+      "auf": "kommode"
+    },
+    {
+      "moebel": "ld5Seil",
+      "feld": [1, 7]
+    },
+    {
+      "moebel": "ld5Rettungsring",
+      "feld": [1, 5]
+    },
+    {
+      "moebel": "iwFass",
+      "feld": [2, 8]
+    },
+    {
+      "moebel": "iwFass",
+      "feld": [3, 8]
+    },
+    {
+      "moebel": "cc4Hocker",
+      "feld": [7, 8]
+    },
+    {
+      "moebel": "rv8Pflanze",
+      "feld": [8, 7]
+    },
+    {
+      "moebel": "rv5TuerSuedHolz",
+      "feld": [5, 9],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "mf4Fussmatte",
+      "feld": [5, 8],
+      "versatz": [0, 9],
+      "ebene": -2
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [5, 8],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "pegelhausAusgang",
+      "feld": [5, 9]
+    }
+  ],
+  "figuren": [
+    {
+      "name": "botMara",
+      "feld": [4, 5],
+      "blick": "links"
+    }
+  ],
+  "zustand": ["neu", "gebraucht", "alt"],
+  "stil": [
+    "klassisch",
+    "laendlich",
+    "rustikal",
+    "einfach",
+    "modern",
+    "industrie",
+    "natur",
+    "schule"
+  ]
+}

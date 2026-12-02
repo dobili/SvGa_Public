@@ -14,7 +14,6 @@ import {
   liesAusloeser,
   MELDE_START,
   meldeschritt,
-  mitDurchgang,
   type Ausloeser,
   type Meldezustand,
 } from "./ausloeserebene";
@@ -50,7 +49,8 @@ import { erscheineAlsGeist } from "./geisterscheinung";
 import type { Fuehrungszugang, Heldfuehrung } from "./fuehrungsschicht";
 import { Gangartsteuerung } from "./gangart";
 import { EINGABEPAUSE_MS, gegenrichtung, pausenschritt } from "./eingabepause";
-import { baueSperrkarte } from "./sperrkarte";
+import { baueSperrkarte, LEERE_SPERRKARTE, type Sperrkarte } from "./sperrkarte";
+import { stelleAuf } from "./standlage";
 import { lichtAus, type Licht } from "./toenung";
 import { zeigeTeilchen } from "./teilchen";
 import { Toenungsschicht } from "./toenungsschicht";
@@ -96,10 +96,7 @@ export class Oberweltszene extends Phaser.Scene {
   private belebung: Belebung[] = [];
   belebungsschicht: Belebungsschicht | null = null; // öffentlich: Verscheuchen (useVerscheuchen.ts)
   private toenungsschicht: Toenungsschicht | null = null;
-  /** Ist eine Kachel für Tiere begehbar (sperrkarte.ts)? Vor create() ist nichts frei. */
-  private frei: (x: number, y: number) => boolean = () => false;
-  /** Dasselbe für Zellen von 4 Pixeln (Laufhilfe an feinen Sperren, laufhilfe.ts). */
-  private zellfrei: (x: number, y: number) => boolean = () => true;
+  private sperren: Sperrkarte = LEERE_SPERRKARTE; // Tiere, Laufhilfe, Held (sperrkarte.ts)
   private tiefen: Tiefenmoebel[] = []; // feste Möbel: Held daneben davor (heldtiefe.ts)
   /** Zielhinweis (zielmarker.ts) und das Ziel, das schon vor create() kommen kann. */
   private zielmarker: Zielmarker | null = null;
@@ -187,11 +184,12 @@ export class Oberweltszene extends Phaser.Scene {
     stelleFigurenAuf(this, held, this.ausloeser, this.daten, KACHEL, BILD_JE_RICHTUNG.unten, lagen);
     this.physics.add.collider(held, moebel);
     const sperrkarte = baueSperrkarte(karte, feste, moebel, KACHEL);
-    [this.frei, this.zellfrei] = [sperrkarte.kachel, sperrkarte.zelle];
-    richteRueckenEin(this, this.frei, KACHEL); // vor einer Sperre: ganze Kachel (figurkoerper.ts)
-    this.ausloeser = mitDurchgang(this.ausloeser, this.frei, this.daten.uebergaenge ?? []);
+    this.sperren = sperrkarte;
+    stelleAuf(held, sperrkarte.stand, this.daten.start, KACHEL); // frei zwischen Geländern
+    richteRueckenEin(this, sperrkarte.kachel, KACHEL); // vor Sperren: ganze Kachel (figurkoerper.ts)
+    this.ausloeser = sperrkarte.durchgaenge(this.ausloeser, this.daten.uebergaenge ?? []);
     const stunde = this.daten.stunde ?? new Date().getHours();
-    const angaben = [this.belebung, KACHEL, stunde, "figur", lagen, this.frei] as const;
+    const angaben = [this.belebung, KACHEL, stunde, "figur", lagen, this.sperren.kachel] as const;
     const schicht = new Belebungsschicht(this, ...angaben);
     this.physics.add.collider(held, schicht.sperren());
     this.belebungsschicht = schicht;
@@ -224,7 +222,7 @@ export class Oberweltszene extends Phaser.Scene {
   setzeSteuerung(eingabe: Steuereingabe | null): void {
     const mitte = this.held ? { x: this.held.x, y: this.held.y } : null;
     const gilt = this.laufen && this.pause === 0;
-    this.steuerung.setze(eingabe, mitte, gilt, KACHEL, this.frei);
+    this.steuerung.setze(eingabe, mitte, gilt, KACHEL, this.sperren.stand);
   }
 
   /** Neue Größe des Bildes (Gerät gedreht, oberweltspiel.ts): Kamera neu einrichten. */
@@ -266,7 +264,7 @@ export class Oberweltszene extends Phaser.Scene {
    */
   versetze(x: number, y: number): void {
     if (!this.held) return;
-    this.held.setPosition((x + 0.5) * KACHEL, (y + 0.5) * KACHEL);
+    stelleAuf(this.held, this.sperren.stand, { x, y }, KACHEL); // Standpunkt (standlage.ts)
     this.meldezustand = MELDE_START;
     this.pause = EINGABEPAUSE_MS;
   }
@@ -292,7 +290,8 @@ export class Oberweltszene extends Phaser.Scene {
       szene: this,
       held,
       kachel: KACHEL,
-      frei: this.frei,
+      frei: this.sperren.kachel,
+      weg: this.sperren.stand,
       ausloeser: this.ausloeser,
       uebergaenge: this.daten.uebergaenge ?? [],
       moebel: this.daten.moebel ?? [],
@@ -305,7 +304,7 @@ export class Oberweltszene extends Phaser.Scene {
     if (!this.held) return;
     const heldfeld: Feld = { x: this.held.x / KACHEL - 0.5, y: this.held.y / KACHEL - 0.5 };
     const blick = { heldBlick: this.blick, heldGeht: this.geht }; // wen er ansieht, bleibt stehen
-    this.belebungsschicht?.aktualisiere(delta, heldfeld, this.frei, blick);
+    this.belebungsschicht?.aktualisiere(delta, heldfeld, this.sperren.kachel, blick);
     const gewuenscht = this.steuerung.wunsch(this.blick) ?? this.tippschritt();
     // Der Held kommt mit Blick vom Durchgang weg an; die Gegenrichtung führte zurück hinein.
     const zurueck = gewuenscht?.blick === gegenrichtung(this.daten.start.richtung);
@@ -320,7 +319,7 @@ export class Oberweltszene extends Phaser.Scene {
     if (zug) {
       this.blick = zug.blick;
       const tempo = TEMPO * (this.daten.tempofaktor ?? 1) * this.gangart.faktor();
-      bewegeHeld(this.held, zug.richtung, tempo, delta, KACHEL, this.zellfrei);
+      bewegeHeld(this.held, zug.richtung, tempo, delta, KACHEL, this.sperren.zelle);
     }
     const richtung = zug?.blick ?? null;
     if (!this.held.getData(LIEGT)) setzeHeldtiefe(this.held, this.tiefen, KACHEL); // liegend: Führung

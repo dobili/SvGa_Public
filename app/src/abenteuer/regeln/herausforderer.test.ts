@@ -6,6 +6,7 @@ import { partieeinstellungAus } from "../anbindung/partiestart";
 import type { Partieauftrag } from "../schnittstelle/partie";
 import { zielElo } from "./gegnerstaerke";
 import {
+  alleHerausforderer,
   begegnungDesBots,
   bildDesBots,
   botDerBegegnung,
@@ -13,6 +14,7 @@ import {
   einschaetzung,
   figurDesBots,
   grob,
+  gruppeDesHerausforderers,
   herausfordererMuenzen,
   herausfordererVariablen,
   herausforderungen,
@@ -135,6 +137,22 @@ describe("Münzen und Liste", () => {
     expect(herausfordererMuenzen([sieg], "herausforderer.yusuf", "sieg")).toBe(0);
     expect(herausfordererMuenzen([], "herausforderer.yusuf", "niederlage")).toBe(0);
     expect(herausfordererMuenzen([], "mapleFalls.skaterJo", "sieg")).toBe(0);
+  });
+
+  it("zahlt in jeder Gruppe 5 Münzen je Gruppennummer, Spaß-Bots wie Gruppe 1", () => {
+    // Bot-Welle 8 und 9 (2.12.2026): alle 84 Bots stehen in der Welt; Gruppe 10 bringt 50.
+    expect(alleHerausforderer()).toBe(84);
+    const jeGruppe = new Map<number, number>();
+    for (const bot of GEGNER) {
+      const gruppe = gruppeDesHerausforderers(bot);
+      jeGruppe.set(gruppe, (jeGruppe.get(gruppe) ?? 0) + 1);
+      const muenzen = herausfordererMuenzen([], begegnungDesBots(bot.kennung), "sieg");
+      expect(muenzen).toBe(5 * gruppe);
+    }
+    expect([...jeGruppe.keys()].sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(jeGruppe.get(1)).toBe(12);
+    expect(herausfordererMuenzen([], "herausforderer.gmBerglund", "sieg")).toBe(50);
+    expect(herausfordererMuenzen([], "herausforderer.kiki", "sieg")).toBe(5);
   });
 
   it("listet getroffene Bots mit Siegen, nach Stärke", () => {

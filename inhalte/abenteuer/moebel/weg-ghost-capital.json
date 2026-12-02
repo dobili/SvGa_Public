@@ -45,7 +45,7 @@
       "lauf": "senkrecht",
       "breite": 32,
       "hoehe": 116,
-      "kollision": false,
+      "kollision": true,
       "art": "bruecke",
       "zustand": "gebraucht",
       "stil": "natur",
@@ -563,6 +563,7 @@
       "blick": "unten"
     },
     "gc7Waerterhaus2": {
+      "tuer": [[5, 10]],
       "quelle": "modern-farm/Single_Files_16x16/0_Complete_Tileset_Singles_16x16/Farmer_House_1_16x16.png",
       "breite": 128,
       "hoehe": 160,

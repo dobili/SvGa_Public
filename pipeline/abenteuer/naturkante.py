@@ -129,12 +129,38 @@ def _verschoben(feld: np.ndarray, dx: int, dy: int) -> np.ndarray:
     return neu
 
 
+def _gespiegelt(laenge: int, schritt: int) -> np.ndarray:
+    """Quellindex je Pixel einer Achse: an der Kachelgrenze in Richtung ``schritt`` gespiegelt.
+
+    Warum (Restbefund 2.12.2026, Canyonrand): Mit gleicher Lage im Kachelraster holte ein Pixel am
+    oberen Rand eines Felds die oberste Zeile der Kachel darüber, und trug dieses Feld oben einen
+    Grasrand (roter Sandsaum), stand ein grüner Strich mitten im Sand. Gespiegelt kommt ein Pixel
+    d Zeilen unter der Grenze von d Zeilen darüber, also aus der Nähe der gemeinsamen Grenze.
+    Ausgabe: Indizes (außerhalb des Bilds −1). Beispiel: K = 16, schritt −16, Pixel 18 → 13.
+    """
+    pos = np.arange(laenge)
+    if schritt == 0:
+        return pos
+    weite = abs(schritt) // K
+    lage = pos % K
+    if schritt < 0:
+        quelle = pos - lage - 1 - lage - (weite - 1) * K
+    else:
+        quelle = pos - lage + K + (K - 1 - lage) + (weite - 1) * K
+    return np.where((quelle >= 0) & (quelle < laenge), quelle, -1)
+
+
 def textur(pixel: np.ndarray, bekannt: np.ndarray) -> np.ndarray:
-    """Pixelbild, in dem unbekannte Pixel die Farbe aus einer Kachel daneben tragen (``QUELLEN``)."""
+    """Pixelbild, in dem unbekannte Pixel die Farbe aus einer Kachel daneben tragen (``QUELLEN``),
+    an der Kachelgrenze gespiegelt (``_gespiegelt``)."""
     ergebnis, gefuellt = pixel.copy(), bekannt.copy()
+    hoehe, breite = bekannt.shape
     for dx, dy in QUELLEN:
-        holen = ~gefuellt & _verschoben(bekannt, dx, dy)
-        ergebnis[holen] = _verschoben(pixel, dx, dy)[holen]
+        qy, qx = _gespiegelt(hoehe, dy)[:, None], _gespiegelt(breite, dx)[None, :]
+        innen = (qy >= 0) & (qx >= 0)
+        qy, qx = np.maximum(qy, 0), np.maximum(qx, 0)
+        holen = ~gefuellt & innen & bekannt[qy, qx]
+        ergebnis[holen] = pixel[qy, qx][holen]
         gefuellt |= holen
     return ergebnis
 

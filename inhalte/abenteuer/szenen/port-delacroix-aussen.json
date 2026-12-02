@@ -1170,9 +1170,18 @@
     {
       "name": "bauzaun",
       "feld": [40, 42]
+    },
+    {
+      "name": "villaTuer",
+      "feld": [68, 31]
+    },
+    {
+      "name": "kaffeeladenTuer",
+      "feld": [69, 43]
     }
   ],
   "figuren": [
+    { "name": "botElias", "feld": [55, 17] },
     {
       "name": "batiste",
       "feld": [54, 30]

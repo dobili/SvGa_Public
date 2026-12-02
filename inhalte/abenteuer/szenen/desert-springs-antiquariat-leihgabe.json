@@ -187,6 +187,7 @@
     }
   ],
   "figuren": [
+    { "name": "botJuna", "feld": [6, 9] },
     {
       "name": "okoro",
       "feld": [16, 5]

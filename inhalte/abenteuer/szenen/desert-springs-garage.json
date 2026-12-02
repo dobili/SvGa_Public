@@ -172,7 +172,15 @@
     }
   ],
   "zustand": ["gebraucht", "alt", "neu"],
-  "stil": ["industrie", "einfach", "klassisch", "modern", "rustikal", "laendlich", "schule"],
+  "stil": [
+    "industrie",
+    "einfach",
+    "klassisch",
+    "modern",
+    "rustikal",
+    "laendlich",
+    "schule"
+  ],
   "sperren": [
     [2, 9],
     [3, 9]

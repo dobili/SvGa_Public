@@ -5,7 +5,8 @@
  *
  * Rolle im Gesamtbild: reine Logik für oberwelt/kern.ts (Kartenwechsel) und den Lauftest
  * (uebergangslauf.test.ts). Früher kam der Held auf dem ersten Feld des Zielauslösers an.
- * Abhängigkeiten: ausloeserebene.ts (Auslöser lesen), begehbar.ts (Kollision der Karte).
+ * Abhängigkeiten: ausloeserebene.ts (Auslöser lesen), begehbar.ts (Kollision der Karte),
+ * mittenkacheln.ts (Standkacheln zwischen feinen Sperren).
  * Beispiel: Dachboden, Auslöser „treppe“ auf (1..2, 3..4): frei daneben sind (3, 3), (3, 4),
  * (1, 5), (2, 5) → der Held steht auf dem Feld mit dem meisten Platz ringsum und schaut von der
  * Luke weg.
@@ -15,6 +16,7 @@
  */
 import { liesAusloeser, type Ausloeser } from "./ausloeserebene";
 import { begehbar, sperrkacheln, type Sperrangabe, type Tiledkarte } from "./begehbar";
+import { freiMitMitte } from "./mittenkacheln";
 import { geformtAusObjekt } from "./moebelform";
 
 /** Ankunft in Kachelkoordinaten mit Blickrichtung. */
@@ -60,6 +62,9 @@ function platz(frei: (x: number, y: number) => boolean, x: number, y: number): n
  * Felder, auf denen ein Möbelbild den Helden verdeckt (verdeckendesMoebel), kommen nur in Frage,
  * wenn sonst keins frei ist (Funktionstests 15.11.2026: Bus nach Cedar Creek, Held hinter dem
  * Wartehäuschen; Uhr in der Bahnhofshalle, Held hinter der Wartebank).
+ * Liegt keine ganz freie Kachel daneben, zählen Standkacheln (standlage.ts): Kacheln mit feinen
+ * Sperren, auf denen der Fußkörper steht (Steg mit Geländern, Auftrag 2.12.2026); die Szene stellt
+ * den Helden dort auf den freien Punkt der Kachel (standpunkt).
  * Sonderfall: Liegt nichts Freies daneben (enger Steg), bleibt es beim ersten Auslöserfeld mit
  * `aufAusloeser: true`; der Auslöser zählt dann wie bisher erst nach dem Verlassen.
  */
@@ -79,9 +84,30 @@ export function ankunftsort(
   if (!erstes) return null;
   const fest = festeAnkunft(karte, name, felder);
   if (fest) return fest;
-  const frei = begehbar(karte, sperrkacheln(karte, moebel, kachel));
+  const gesperrt = sperrkacheln(karte, moebel, kachel);
   // „start“ ist nur der Einstieg in die Karte und löst nichts aus: Dort darf der Held ankommen.
   const belegt = new Set(alle.filter((a) => a.name !== START).map((a) => `${a.x},${a.y}`));
+  const bewerte = (frei: (x: number, y: number) => boolean) =>
+    besteNachbarn(karte, moebel, kachel, felder, frei, belegt);
+  // Erst ganz freie Kacheln (wie bisher); sonst Standkacheln zwischen feinen Sperren, etwa auf
+  // einem Steg mit Geländern (standlage.ts, Auftrag 2.12.2026).
+  const beste =
+    bewerte(begehbar(karte, gesperrt)) ?? bewerte(freiMitMitte(karte, moebel, kachel, gesperrt));
+  return beste ?? { x: erstes.x, y: erstes.y, richtung: "unten", aufAusloeser: true };
+}
+
+/**
+ * Das freie Nachbarfeld eines Auslöserfelds mit dem meisten Platz (verdeckte zählen weniger), auf
+ * dem kein Auslöser liegt, oder null.
+ */
+function besteNachbarn(
+  karte: Tiledkarte,
+  moebel: Readonly<Record<string, Sperrangabe>>,
+  kachel: number,
+  felder: readonly { readonly x: number; readonly y: number }[],
+  frei: (x: number, y: number) => boolean,
+  belegt: ReadonlySet<string>,
+): Ankunft | null {
   let beste: Ankunft | null = null;
   let bestwert = Number.NEGATIVE_INFINITY;
   for (const f of felder) {
@@ -98,7 +124,7 @@ export function ankunftsort(
       }
     }
   }
-  return beste ?? { x: erstes.x, y: erstes.y, richtung: "unten", aufAusloeser: true };
+  return beste;
 }
 
 /** Ein Feld als Text „x,y“ in Kachelkoordinaten, sonst null. Beispiel: „3,5“ → { x: 3, y: 5 }. */

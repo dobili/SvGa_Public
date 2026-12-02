@@ -570,7 +570,7 @@
       "lauf": "waagrecht",
       "breite": 48,
       "hoehe": 36,
-      "kollision": false,
+      "kollision": true,
       "art": "bruecke",
       "zustand": "gebraucht",
       "stil": "rustikal",

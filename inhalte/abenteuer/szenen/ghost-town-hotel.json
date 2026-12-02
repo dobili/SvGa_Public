@@ -1,0 +1,131 @@
+{
+  "karte": "ghostTown.hotel",
+  "datei": "karten/ghost-town-hotel.json",
+  "art": "innen",
+  "beschreibung": "Die Halle des alten Hotels von Ghost Town (Bot-Welle 7, Nora), 14 × 12: Nora richtet das Haus Zimmer für Zimmer wieder her und hat unten angefangen. Bretterwände, Dielen; ein Fenster ist noch vernagelt, das andere neu verglast. Links die Rezeption mit Kasse und Lampe, rechts hinten die Treppe zu den Zimmern, die noch warten. In der Mitte der runde Tisch mit Brett zwischen zwei Stühlen, an der Wand ein Bild. Rechts vorn Leiter, Bretter und Farbdosen. Die Doppeltür liegt wie außen in der Mitte der Südwand.",
+  "wand": "holz",
+  "boden": "dielen",
+  "zustand": ["alt", "verwittert", "gebraucht"],
+  "stil": ["rustikal", "klassisch", "laendlich", "einfach"],
+  "raster": [
+    "##############",
+    "##############",
+    "##############",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "######..######"
+  ],
+  "objekte": [
+    {
+      "moebel": "ccDoppeltuerSuedHolz",
+      "feld": [6, 11],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "cc5Fussmatte",
+      "feld": [6, 10],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "cc5Fussmatte",
+      "feld": [7, 10],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "gt21FensterVernagelt",
+      "feld": [2, 1],
+      "an_wand": true,
+      "massstab": 0.75,
+      "versatz": [4, 6]
+    },
+    {
+      "moebel": "gt7Bild",
+      "feld": [4, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "cc4Fenster",
+      "feld": [6, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "gt27SaloonTreppe",
+      "feld": [9, 2]
+    },
+    {
+      "moebel": "gt14Theke5",
+      "feld": [1, 4],
+      "id": "rezeption"
+    },
+    {
+      "moebel": "cc4Kasse",
+      "auf": "rezeption",
+      "versatz": [-24, 0]
+    },
+    {
+      "moebel": "es7Petroleumlampe",
+      "auf": "rezeption",
+      "versatz": [20, 0]
+    },
+    {
+      "moebel": "ld5Rundtisch",
+      "feld": [6, 7],
+      "id": "nora"
+    },
+    {
+      "moebel": "ld5StuhlDunkelR",
+      "feld": [5, 7],
+      "zu": "nora"
+    },
+    {
+      "moebel": "ld5StuhlDunkelL",
+      "feld": [8, 7],
+      "zu": "nora"
+    },
+    {
+      "moebel": "gt7Brett",
+      "auf": "nora",
+      "versatz": [0, 2]
+    },
+    {
+      "moebel": "rv5Leiter",
+      "feld": [12, 6]
+    },
+    {
+      "moebel": "rv8Bretterstapel",
+      "feld": [11, 9]
+    },
+    {
+      "moebel": "rv8Farbdose",
+      "feld": [10, 9]
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [6, 10],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "hotelAusgang",
+      "feld": [6, 11]
+    },
+    {
+      "name": "hotelAusgang",
+      "feld": [7, 11]
+    }
+  ],
+  "figuren": [{ "name": "botNora", "feld": [3, 7] }],
+  "belebung": []
+}

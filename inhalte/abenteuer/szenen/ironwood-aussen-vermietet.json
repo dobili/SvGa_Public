@@ -62,9 +62,9 @@
     "##~~~~~~~~pp................pp........ppppppppppppppppppppppp..................#",
     "##~~~~~~~~pp......pp........pp........ppppppppppppppppppppppp..................#",
     "##~~~~~~~~pp......pp........pp........ppppppppppppppppppppppp..................#",
-    "##~~~~~~~~pp......pp........pp........ppppppppppppppppppppppp..................#",
-    "##~~~~~~~~pp......pp........pp........ppppppppppppppppppppppp...........pp.....#",
-    "##~~~~~~~~pp......pp........pp........ppppppppppppppppppppppp...........pp.....#",
+    "##~~~~~~~~pp......pp........pp..p.....ppppppppppppppppppppppp..................#",
+    "##~~~~~~~~pp......pp........pp..p.....ppppppppppppppppppppppp...........pp.....#",
+    "##~~~~~~~~pp......pp........pp..p.....ppppppppppppppppppppppp...........pp.....#",
     "##~~~~~~~~ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
     "##~~~~~~~~ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
     "##~~~~~~~~ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
@@ -1672,6 +1672,12 @@
     }
   ],
   "ausloeser": [
+    { "name": "pfoertnerTuer", "feld": [62, 26] },
+    { "name": "wohnungBlauTuer", "feld": [14, 11] },
+    { "name": "wohnungBlauTuer", "feld": [15, 11] },
+    { "name": "wohnungGrauTuer", "feld": [23, 46] },
+    { "name": "wohnungGrauTuer", "feld": [24, 46] },
+    { "name": "werkstattTuer", "feld": [32, 43] },
     {
       "name": "start",
       "feld": [15, 28],
@@ -1751,6 +1757,7 @@
     }
   ],
   "figuren": [
+    { "name": "botJohanna", "feld": [66, 22] },
     {
       "name": "gus",
       "feld": [58, 55]

@@ -149,6 +149,7 @@ nur das Bild (oberwelt/figurversatz.ts), die Karte trägt ihn als Eigenschaft `v
 
 Zustand und Standbild an dieser Stelle (Karteneditor 1.9, Wunsch des Autors vom 23.11.2026,
 optional, leer heißt Regel wie bisher):
+
 - Figur: `"zustand"` = `stehen`, `sitzstuhl`, `sitzboden` oder `liegt` (statt der Regel aus
   Sitzmöbel und `sitzt`; die Blickrichtung kommt weiter aus `sitzt` oder `blick`) und
   `"standbild"` = Kennung eines weiteren Standbilds aus PixelLab (etwa `ohne-teleskop`; die Liste je

@@ -41,6 +41,7 @@ import {
   type Wegauftrag,
 } from "./gefuehrterweg";
 import { fusskachel } from "./heldkoerper";
+import { mitSchritt, punktAuf, stelleAuf, type Begehbar } from "./standlage";
 
 /** So nah (Pixel) an der Mitte einer Kachel gilt sie als erreicht. */
 const NAH = 1.5;
@@ -65,6 +66,11 @@ export interface Fuehrungszugang {
   /** Begehbar für Figuren (Wände und Möbel, sperrkarte.ts). */
   readonly frei: (x: number, y: number) => boolean;
   /**
+   * Standkacheln für Wege (sperrkarte.ts, standlage.ts): mit Schritten und Standpunkt, damit Wege
+   * über Stege zwischen Geländern führen; ohne Angabe gilt `frei` mit der Kachelmitte.
+   */
+  readonly weg?: Begehbar;
+  /**
    * Die Auslöser der Szene, dieselbe Liste wie in szene.ts. Veränderlich nur für eine Figur, die
    * auf den Helden zugegangen ist (ansprechschicht.ts): Ihr Auslöser rückt mit ihr.
    */
@@ -87,6 +93,7 @@ export class Heldfuehrung {
     private readonly weg: readonly Feld[],
     private readonly kachel: number,
     private readonly fertig: () => void,
+    private readonly frei: Begehbar = () => true,
   ) {}
 
   /** Das letzte Feld des Wegs (für die gesicherte Position beim Neuladen). */
@@ -98,7 +105,7 @@ export class Heldfuehrung {
   richtung(held: Phaser.GameObjects.Sprite, deltaMs: number): Blick | null {
     const naechstes = this.weg[this.index];
     if (!naechstes) return this.beende();
-    const mitte = { x: (naechstes.x + 0.5) * this.kachel, y: (naechstes.y + 0.5) * this.kachel };
+    const mitte = punktAuf(this.frei, naechstes, this.kachel); // Steg: zwischen den Geländern
     const dx = mitte.x - held.x;
     const dy = mitte.y - held.y;
     const bewegt = held.x !== this.letzte.x || held.y !== this.letzte.y;
@@ -153,10 +160,7 @@ function ziele(
 }
 
 /** Begehbar für diesen Weg: frei und nicht unter einer anderen Figur (oder dem Helden). */
-export function freiFuer(
-  z: Fuehrungszugang,
-  wer: Phaser.GameObjects.Sprite,
-): (x: number, y: number) => boolean {
+export function freiFuer(z: Fuehrungszugang, wer: Phaser.GameObjects.Sprite): Begehbar {
   const besetzt = new Set<string>();
   // Andere Figuren und, wenn eine Figur geht, auch der Held stehen im Weg.
   for (const kind of z.szene.children.list) {
@@ -165,7 +169,9 @@ export function freiFuer(
     const f = kachelVon(kind, z.kachel);
     besetzt.add(`${f.x},${f.y}`);
   }
-  return (x, y) => z.frei(x, y) && !besetzt.has(`${x},${y}`);
+  const weg: Begehbar = z.weg ?? z.frei;
+  const frei = (x: number, y: number) => weg(x, y) && !besetzt.has(`${x},${y}`);
+  return weg.schritt ? mitSchritt(frei, weg.schritt, weg.punkt) : frei;
 }
 
 /**
@@ -198,11 +204,12 @@ function fuehreHeld(z: Fuehrungszugang, weg: readonly Feld[], blick: Blick | nul
   // Wer im Bett lag (`#stelle … >liegt`), steht auf und bekommt seinen Körper zurück.
   if (z.held.getData(LIEGT)) aufstehen(z);
   return new Promise((fertig) => {
-    const fuehrung = new Heldfuehrung(weg, z.kachel, () => {
+    const ende = () => {
       z.setzeFuehrung(null);
       if (blick) z.blicke(blick);
       fertig();
-    });
+    };
+    const fuehrung = new Heldfuehrung(weg, z.kachel, ende, z.weg ?? z.frei);
     z.setzeFuehrung(fuehrung);
   });
 }
@@ -222,8 +229,7 @@ function fuehreFigur(
   if (weg.length > 0) figur.setData(GEFUEHRT, true).setData(GRUNDBILD, undefined);
   return new Promise((fertig) => {
     const schritte = weg.map((f) => ({
-      x: (f.x + MITTE) * z.kachel,
-      y: (f.y + MITTE) * z.kachel,
+      ...punktAuf(z.weg ?? z.frei, f, z.kachel),
       duration: gang.rennt ? RENN_MS_JE_KACHEL : FIGUR_MS_JE_KACHEL,
       onStart: () => laufe(z, figur, gang, f),
       onUpdate: () => figur.setDepth(figur.y),
@@ -337,7 +343,7 @@ export function stelle(z: Fuehrungszugang, auftrag: Stellauftrag): void {
 export function stehAuf(z: Fuehrungszugang): void {
   if (!z.held.getData(LIEGT)) return;
   const hier = kachelVon(z.held, z.kachel);
-  const neben = endfelder(hier, true, z.frei)[0] ?? hier;
-  z.held.setPosition((neben.x + MITTE) * z.kachel, (neben.y + MITTE) * z.kachel);
+  const neben = endfelder(hier, true, z.weg ?? z.frei)[0] ?? hier;
+  stelleAuf(z.held, z.weg ?? z.frei, neben, z.kachel);
   aufstehen(z);
 }

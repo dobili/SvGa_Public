@@ -789,6 +789,7 @@
     }
   ],
   "ausloeser": [
+    { "name": "budeTuer", "feld": [44, 7] },
     {
       "name": "start",
       "feld": [1, 7],

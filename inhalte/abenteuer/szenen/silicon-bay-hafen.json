@@ -1045,6 +1045,10 @@
     {
       "name": "netze",
       "feld": [8, 16]
+    },
+    {
+      "name": "hafenmeistereiTuer",
+      "feld": [39, 16]
     }
   ],
   "figuren": [],

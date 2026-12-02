@@ -371,7 +371,7 @@
       "lauf": "senkrecht",
       "breite": 32,
       "hoehe": 68,
-      "kollision": false,
+      "kollision": true,
       "art": "bruecke",
       "zustand": "gebraucht",
       "stil": "rustikal",

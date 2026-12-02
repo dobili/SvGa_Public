@@ -209,6 +209,7 @@
     }
   ],
   "figuren": [
+    { "name": "botDoktorFalk", "feld": [10, 11] },
     {
       "name": "victor",
       "feld": [6, 5],

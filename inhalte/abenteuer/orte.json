@@ -558,9 +558,14 @@
       ],
       "club": {
         "name": "club.mapleFalls.name",
-        "kapitel": [0, 1],
+        "kapitel": [
+          0,
+          1
+        ],
         "chef": "mapleFalls.coachDelgado",
-        "mitglieder": ["mapleFalls.sam"],
+        "mitglieder": [
+          "mapleFalls.sam"
+        ],
         "aufgaben": {
           "minuten": 12,
           "buchuebungen": [
@@ -568,7 +573,11 @@
             "ueb:zaehlen-vorstoss",
             "ueb:angriff-zaehlen"
           ],
-          "themen": ["zaehlen", "haengend", "matt1"]
+          "themen": [
+            "zaehlen",
+            "haengend",
+            "matt1"
+          ]
         }
       }
     },
@@ -1025,9 +1034,15 @@
       ],
       "club": {
         "name": "club.cedarCreek.name",
-        "kapitel": [7, 8],
+        "kapitel": [
+          7,
+          8
+        ],
         "chef": "cedarCreek.okafor",
-        "mitglieder": ["cedarCreek.dex", "cedarCreek.mae"],
+        "mitglieder": [
+          "cedarCreek.dex",
+          "cedarCreek.mae"
+        ],
         "aufgaben": {
           "minuten": 15,
           "buchuebungen": [
@@ -1041,7 +1056,12 @@
             "ueb:damenmatt",
             "ueb:turmmatt"
           ],
-          "themen": ["matt1", "matt2", "mattbilder", "grundreihenmatt"]
+          "themen": [
+            "matt1",
+            "matt2",
+            "mattbilder",
+            "grundreihenmatt"
+          ]
         }
       }
     },
@@ -1512,6 +1532,22 @@
           "zustaende": {
             "fahrradErhalten": "karten/riverton-schuppen-ohne-fahrrad.json"
           }
+        },
+        {
+          "kennung": "riverton.pegelhaus",
+          "datei": "karten/riverton-pegelhaus.json",
+          "name": "ort.riverton.pegelhaus",
+          "innen": true,
+          "musik": "musik/riverton.m4a",
+          "musik_nacht": "musik/riverton.nacht.m4a"
+        },
+        {
+          "kennung": "riverton.spielwarenladen",
+          "datei": "karten/riverton-spielwarenladen.json",
+          "name": "ort.riverton.spielwarenladen",
+          "innen": true,
+          "musik": "musik/riverton.m4a",
+          "musik_nacht": "musik/riverton.nacht.m4a"
         }
       ],
       "figuren": [
@@ -1619,6 +1655,30 @@
           "name": "figur.botElla.name",
           "sprite": "figuren/bot-ella.png",
           "dialog": "herausforderer-3.bot_ella"
+        },
+        {
+          "kennung": "riverton.botLeyla",
+          "name": "figur.botLeyla.name",
+          "sprite": "figuren/bot-leyla.png",
+          "dialog": "herausforderer-4.bot_leyla"
+        },
+        {
+          "kennung": "riverton.botMara",
+          "name": "figur.botMara.name",
+          "sprite": "figuren/bot-mara.png",
+          "dialog": "herausforderer-4.bot_mara"
+        },
+        {
+          "kennung": "riverton.botSimon",
+          "name": "figur.botSimon.name",
+          "sprite": "figuren/bot-simon.png",
+          "dialog": "herausforderer-4.bot_simon"
+        },
+        {
+          "kennung": "riverton.botLuca",
+          "name": "figur.botLuca.name",
+          "sprite": "figuren/bot-luca.png",
+          "dialog": "herausforderer-4.bot_luca"
         }
       ],
       "ausloeser": [
@@ -1777,13 +1837,55 @@
           "name": "anlegerSchild",
           "art": "gegenstand",
           "dialog": "riverton-aussen.anleger_schild"
+        },
+        {
+          "name": "pegelhausTuer",
+          "karte": "riverton.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "riverton.pegelhaus",
+            "ausloeser": "pegelhausAusgang"
+          }
+        },
+        {
+          "name": "pegelhausAusgang",
+          "karte": "riverton.pegelhaus",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "riverton.aussen",
+            "ausloeser": "pegelhausTuer"
+          }
+        },
+        {
+          "name": "ladenTuer",
+          "karte": "riverton.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "riverton.spielwarenladen",
+            "ausloeser": "ladenAusgang"
+          }
+        },
+        {
+          "name": "ladenAusgang",
+          "karte": "riverton.spielwarenladen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "riverton.aussen",
+            "ausloeser": "ladenTuer"
+          }
         }
       ],
       "club": {
         "name": "club.riverton.name",
-        "kapitel": [7, 4],
+        "kapitel": [
+          7,
+          4
+        ],
         "chef": "riverton.slick",
-        "mitglieder": ["riverton.tamsin", "riverton.ray"],
+        "mitglieder": [
+          "riverton.tamsin",
+          "riverton.ray"
+        ],
         "aufgaben": {
           "minuten": 15,
           "buchuebungen": [
@@ -1792,7 +1894,9 @@
             "ueb:droh-ignorieren",
             "ueb:k2-zweispringer-la4"
           ],
-          "themen": ["doppelangriff"]
+          "themen": [
+            "doppelangriff"
+          ]
         }
       }
     },
@@ -1828,6 +1932,13 @@
           "zustaende": {
             "nadelIronwood >= 1": "karten/weg-riverton-ironwood-2-ohne-tische.json"
           }
+        },
+        {
+          "kennung": "wegRivertonIronwood.scheune",
+          "datei": "karten/weg-riverton-ironwood-scheune.json",
+          "name": "ort.wegRivertonIronwood.scheune",
+          "innen": true,
+          "musik": "musik/weg.fahrrad.m4a"
         }
       ],
       "figuren": [
@@ -1849,6 +1960,18 @@
           "name": "figur.botYusuf.name",
           "sprite": "figuren/bot-yusuf.png",
           "dialog": "herausforderer-3.bot_yusuf"
+        },
+        {
+          "kennung": "wegRivertonIronwood.botErik",
+          "name": "figur.botErik.name",
+          "sprite": "figuren/bot-erik.png",
+          "dialog": "herausforderer-4.bot_erik"
+        },
+        {
+          "kennung": "wegRivertonIronwood.botHolger",
+          "name": "figur.botHolger.name",
+          "sprite": "figuren/bot-holger.png",
+          "dialog": "herausforderer-4.bot_holger"
         }
       ],
       "ausloeser": [
@@ -1968,6 +2091,24 @@
           "name": "finchLaeuferA",
           "art": "gegenstand",
           "dialog": "weg-riverton-ironwood.finch_laeufer_a"
+        },
+        {
+          "name": "scheuneTuer",
+          "karte": "wegRivertonIronwood.kanalweg",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "wegRivertonIronwood.scheune",
+            "ausloeser": "scheuneAusgang"
+          }
+        },
+        {
+          "name": "scheuneAusgang",
+          "karte": "wegRivertonIronwood.scheune",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "wegRivertonIronwood.kanalweg",
+            "ausloeser": "scheuneTuer"
+          }
         }
       ]
     },
@@ -1996,6 +2137,20 @@
           "name": "ort.lockport.gasthaus",
           "innen": true,
           "musik": "musik/weg.fahrrad.m4a"
+        },
+        {
+          "kennung": "lockport.bauernhaus",
+          "datei": "karten/lockport-bauernhaus.json",
+          "name": "ort.lockport.bauernhaus",
+          "innen": true,
+          "musik": "musik/weg.fahrrad.m4a"
+        },
+        {
+          "kennung": "lockport.huette",
+          "datei": "karten/lockport-huette.json",
+          "name": "ort.lockport.huette",
+          "innen": true,
+          "musik": "musik/weg.fahrrad.m4a"
         }
       ],
       "figuren": [
@@ -2010,6 +2165,18 @@
           "name": "figur.botPhilipp.name",
           "sprite": "figuren/bot-philipp.png",
           "dialog": "herausforderer-3.bot_philipp"
+        },
+        {
+          "kennung": "lockport.botDennis",
+          "name": "figur.botDennis.name",
+          "sprite": "figuren/bot-dennis.png",
+          "dialog": "herausforderer-4.bot_dennis"
+        },
+        {
+          "kennung": "lockport.botOpaHeinz",
+          "name": "figur.botOpaHeinz.name",
+          "sprite": "figuren/bot-opa-heinz.png",
+          "dialog": "herausforderer-4.bot_opa_heinz"
         }
       ],
       "ausloeser": [
@@ -2130,6 +2297,42 @@
           "karte": "lockport.aussen",
           "art": "dialog",
           "dialog": "lockport-aussen.lastkahn"
+        },
+        {
+          "name": "bauernhausTuer",
+          "karte": "lockport.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "lockport.bauernhaus",
+            "ausloeser": "bauernhausAusgang"
+          }
+        },
+        {
+          "name": "bauernhausAusgang",
+          "karte": "lockport.bauernhaus",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "lockport.aussen",
+            "ausloeser": "bauernhausTuer"
+          }
+        },
+        {
+          "name": "huetteTuer",
+          "karte": "lockport.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "lockport.huette",
+            "ausloeser": "huetteAusgang"
+          }
+        },
+        {
+          "name": "huetteAusgang",
+          "karte": "lockport.huette",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "lockport.aussen",
+            "ausloeser": "huetteTuer"
+          }
         }
       ]
     },
@@ -2193,6 +2396,38 @@
           "kennung": "ironwood.museum",
           "datei": "karten/ironwood-museum.json",
           "name": "ort.ironwood.museum",
+          "innen": true,
+          "musik": "musik/ironwood.m4a",
+          "musik_nacht": "musik/ironwood.nacht.m4a"
+        },
+        {
+          "kennung": "ironwood.pfoertnerhaus",
+          "datei": "karten/ironwood-pfoertnerhaus.json",
+          "name": "ort.ironwood.pfoertnerhaus",
+          "innen": true,
+          "musik": "musik/ironwood.m4a",
+          "musik_nacht": "musik/ironwood.nacht.m4a"
+        },
+        {
+          "kennung": "ironwood.wohnungBlau",
+          "datei": "karten/ironwood-wohnung-blau.json",
+          "name": "ort.ironwood.wohnungBlau",
+          "innen": true,
+          "musik": "musik/ironwood.m4a",
+          "musik_nacht": "musik/ironwood.nacht.m4a"
+        },
+        {
+          "kennung": "ironwood.wohnungGrau",
+          "datei": "karten/ironwood-wohnung-grau.json",
+          "name": "ort.ironwood.wohnungGrau",
+          "innen": true,
+          "musik": "musik/ironwood.m4a",
+          "musik_nacht": "musik/ironwood.nacht.m4a"
+        },
+        {
+          "kennung": "ironwood.werkstatt",
+          "datei": "karten/ironwood-werkstatt.json",
+          "name": "ort.ironwood.werkstatt",
           "innen": true,
           "musik": "musik/ironwood.m4a",
           "musik_nacht": "musik/ironwood.nacht.m4a"
@@ -2324,6 +2559,48 @@
           "sprite": "figuren/graham-hale.png",
           "dialog": "ironwood-aussen.graham_hale",
           "wenn": "nadelIronwood > 0"
+        },
+        {
+          "kennung": "ironwood.botKatrin",
+          "name": "figur.botKatrin.name",
+          "sprite": "figuren/bot-katrin.png",
+          "dialog": "herausforderer-5.bot_katrin"
+        },
+        {
+          "kennung": "ironwood.botMarco",
+          "name": "figur.botMarco.name",
+          "sprite": "figuren/bot-marco.png",
+          "dialog": "herausforderer-5.bot_marco"
+        },
+        {
+          "kennung": "ironwood.botFrauRomero",
+          "name": "figur.botFrauRomero.name",
+          "sprite": "figuren/bot-frau-romero.png",
+          "dialog": "herausforderer-5.bot_frau_romero"
+        },
+        {
+          "kennung": "ironwood.botNele",
+          "name": "figur.botNele.name",
+          "sprite": "figuren/bot-nele.png",
+          "dialog": "herausforderer-5.bot_nele"
+        },
+        {
+          "kennung": "ironwood.botJohanna",
+          "name": "figur.botJohanna.name",
+          "sprite": "figuren/bot-johanna.png",
+          "dialog": "herausforderer-5.bot_johanna"
+        },
+        {
+          "kennung": "ironwood.botFrauDemir",
+          "name": "figur.botFrauDemir.name",
+          "sprite": "figuren/bot-frau-demir.png",
+          "dialog": "herausforderer-5.bot_frau_demir"
+        },
+        {
+          "kennung": "ironwood.botJana",
+          "name": "figur.botJana.name",
+          "sprite": "figuren/bot-jana.png",
+          "dialog": "herausforderer-5.bot_jana"
         }
       ],
       "ausloeser": [
@@ -2481,13 +2758,91 @@
           "name": "anleger",
           "art": "gegenstand",
           "dialog": "ironwood-aussen.anleger"
+        },
+        {
+          "name": "pfoertnerTuer",
+          "karte": "ironwood.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "ironwood.pfoertnerhaus",
+            "ausloeser": "pfoertnerAusgang"
+          }
+        },
+        {
+          "name": "pfoertnerAusgang",
+          "karte": "ironwood.pfoertnerhaus",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "ironwood.aussen",
+            "ausloeser": "pfoertnerTuer"
+          }
+        },
+        {
+          "name": "wohnungBlauTuer",
+          "karte": "ironwood.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "ironwood.wohnungBlau",
+            "ausloeser": "wohnungBlauAusgang"
+          }
+        },
+        {
+          "name": "wohnungBlauAusgang",
+          "karte": "ironwood.wohnungBlau",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "ironwood.aussen",
+            "ausloeser": "wohnungBlauTuer"
+          }
+        },
+        {
+          "name": "wohnungGrauTuer",
+          "karte": "ironwood.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "ironwood.wohnungGrau",
+            "ausloeser": "wohnungGrauAusgang"
+          }
+        },
+        {
+          "name": "wohnungGrauAusgang",
+          "karte": "ironwood.wohnungGrau",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "ironwood.aussen",
+            "ausloeser": "wohnungGrauTuer"
+          }
+        },
+        {
+          "name": "werkstattTuer",
+          "karte": "ironwood.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "ironwood.werkstatt",
+            "ausloeser": "werkstattAusgang"
+          }
+        },
+        {
+          "name": "werkstattAusgang",
+          "karte": "ironwood.werkstatt",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "ironwood.aussen",
+            "ausloeser": "werkstattTuer"
+          }
         }
       ],
       "club": {
         "name": "club.ironwood.name",
-        "kapitel": [7, 4],
+        "kapitel": [
+          7,
+          4
+        ],
         "chef": "ironwood.bigJoe",
-        "mitglieder": ["ironwood.hank", "ironwood.priya"],
+        "mitglieder": [
+          "ironwood.hank",
+          "ironwood.priya"
+        ],
         "aufgaben": {
           "minuten": 15,
           "buchuebungen": [
@@ -2496,7 +2851,10 @@
             "ueb:elefant",
             "ueb:legal-verteidigung"
           ],
-          "themen": ["fesselung", "spiess"]
+          "themen": [
+            "fesselung",
+            "spiess"
+          ]
         }
       }
     },
@@ -2518,9 +2876,22 @@
           "datei": "karten/steinbruch-stollen.json",
           "name": "ort.steinbruch.stollen",
           "innen": true
+        },
+        {
+          "kennung": "steinbruch.bude",
+          "datei": "karten/steinbruch-bude.json",
+          "name": "ort.steinbruch.bude",
+          "innen": true
         }
       ],
-      "figuren": [],
+      "figuren": [
+        {
+          "kennung": "steinbruch.botLars",
+          "name": "figur.botLars.name",
+          "sprite": "figuren/bot-lars.png",
+          "dialog": "herausforderer-5.bot_lars"
+        }
+      ],
       "ausloeser": [
         {
           "name": "start",
@@ -2570,6 +2941,24 @@
           "karte": "steinbruch.grube",
           "art": "dialog",
           "dialog": "steinbruch.bagger"
+        },
+        {
+          "name": "budeTuer",
+          "karte": "steinbruch.grube",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "steinbruch.bude",
+            "ausloeser": "budeAusgang"
+          }
+        },
+        {
+          "name": "budeAusgang",
+          "karte": "steinbruch.bude",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "steinbruch.grube",
+            "ausloeser": "budeTuer"
+          }
         }
       ]
     },
@@ -2606,6 +2995,12 @@
           "name": "figur.lucia.name",
           "sprite": "figuren/lucia.png",
           "dialog": "sternwarte.lucia"
+        },
+        {
+          "kennung": "sternwarte.botFrauProfReich",
+          "name": "figur.botFrauProfReich.name",
+          "sprite": "figuren/bot-frau-prof-reich.png",
+          "dialog": "herausforderer-8.bot_frau_prof_reich"
         }
       ],
       "ausloeser": [
@@ -2832,6 +3227,12 @@
           "name": "ort.wegIronwoodSilicon.glasbruecke",
           "innen": false,
           "musik": "musik/silicon-bay.m4a"
+        },
+        {
+          "kennung": "wegIronwoodSilicon.rasthaus",
+          "datei": "karten/weg-ironwood-silicon-rasthaus.json",
+          "name": "ort.wegIronwoodSilicon.rasthaus",
+          "innen": true
         }
       ],
       "figuren": [
@@ -2875,6 +3276,12 @@
           "dialog": "weg-ironwood-silicon.testteam_bruecke",
           "wenn": "einladungGesehen und nicht ankunftSiliconBayGesehen",
           "gegner": "wegIronwoodSilicon.testteam"
+        },
+        {
+          "kennung": "wegIronwoodSilicon.botFrauWagner",
+          "name": "figur.botFrauWagner.name",
+          "sprite": "figuren/bot-frau-wagner.png",
+          "dialog": "herausforderer-6.bot_frau_wagner"
         }
       ],
       "ausloeser": [
@@ -2976,6 +3383,24 @@
           "karte": "wegIronwoodSilicon.glasbruecke",
           "art": "dialog",
           "dialog": "weg-ironwood-silicon.schild_smart_city"
+        },
+        {
+          "name": "rasthausTuer",
+          "karte": "wegIronwoodSilicon.raststaette",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "wegIronwoodSilicon.rasthaus",
+            "ausloeser": "rasthausAusgang"
+          }
+        },
+        {
+          "name": "rasthausAusgang",
+          "karte": "wegIronwoodSilicon.rasthaus",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "wegIronwoodSilicon.raststaette",
+            "ausloeser": "rasthausTuer"
+          }
         }
       ]
     },
@@ -3036,6 +3461,24 @@
           "name": "ort.siliconBay.lobby",
           "innen": true,
           "musik": "musik/silicon-bay.akademie.m4a"
+        },
+        {
+          "kennung": "siliconBay.plattenladen",
+          "datei": "karten/silicon-bay-plattenladen.json",
+          "name": "ort.siliconBay.plattenladen",
+          "innen": true
+        },
+        {
+          "kennung": "siliconBay.angelladen",
+          "datei": "karten/silicon-bay-angelladen.json",
+          "name": "ort.siliconBay.angelladen",
+          "innen": true
+        },
+        {
+          "kennung": "siliconBay.hafenmeisterei",
+          "datei": "karten/silicon-bay-hafenmeisterei.json",
+          "name": "ort.siliconBay.hafenmeisterei",
+          "innen": true
         }
       ],
       "figuren": [
@@ -3107,6 +3550,42 @@
           "name": "figur.empfangsroboter.name",
           "sprite": "figuren/empfangsroboter.png",
           "dialog": "silicon-bay-lobby.empfangsroboter"
+        },
+        {
+          "kennung": "siliconBay.botGuenter",
+          "name": "figur.botGuenter.name",
+          "sprite": "figuren/bot-guenter.png",
+          "dialog": "herausforderer-6.bot_guenter"
+        },
+        {
+          "kennung": "siliconBay.botIgor",
+          "name": "figur.botIgor.name",
+          "sprite": "figuren/bot-igor.png",
+          "dialog": "herausforderer-6.bot_igor"
+        },
+        {
+          "kennung": "siliconBay.botMiriam",
+          "name": "figur.botMiriam.name",
+          "sprite": "figuren/bot-miriam.png",
+          "dialog": "herausforderer-6.bot_miriam"
+        },
+        {
+          "kennung": "siliconBay.botSamira",
+          "name": "figur.botSamira.name",
+          "sprite": "figuren/bot-samira.png",
+          "dialog": "herausforderer-6.bot_samira"
+        },
+        {
+          "kennung": "siliconBay.botHerrHartmann",
+          "name": "figur.botHerrHartmann.name",
+          "sprite": "figuren/bot-herr-hartmann.png",
+          "dialog": "herausforderer-6.bot_herr_hartmann"
+        },
+        {
+          "kennung": "siliconBay.botDavid",
+          "name": "figur.botDavid.name",
+          "sprite": "figuren/bot-david.png",
+          "dialog": "herausforderer-6.bot_david"
         }
       ],
       "ausloeser": [
@@ -3281,13 +3760,74 @@
           "karte": "siliconBay.altstadt",
           "art": "dialog",
           "dialog": "silicon-bay-aussen.eisenwaren"
+        },
+        {
+          "name": "plattenladenTuer",
+          "karte": "siliconBay.altstadt",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "siliconBay.plattenladen",
+            "ausloeser": "plattenladenAusgang"
+          }
+        },
+        {
+          "name": "plattenladenAusgang",
+          "karte": "siliconBay.plattenladen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "siliconBay.altstadt",
+            "ausloeser": "plattenladenTuer"
+          }
+        },
+        {
+          "name": "angelladenTuer",
+          "karte": "siliconBay.altstadt",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "siliconBay.angelladen",
+            "ausloeser": "angelladenAusgang"
+          }
+        },
+        {
+          "name": "angelladenAusgang",
+          "karte": "siliconBay.angelladen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "siliconBay.altstadt",
+            "ausloeser": "angelladenTuer"
+          }
+        },
+        {
+          "name": "hafenmeistereiTuer",
+          "karte": "siliconBay.hafen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "siliconBay.hafenmeisterei",
+            "ausloeser": "hafenmeistereiAusgang"
+          }
+        },
+        {
+          "name": "hafenmeistereiAusgang",
+          "karte": "siliconBay.hafenmeisterei",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "siliconBay.hafen",
+            "ausloeser": "hafenmeistereiTuer"
+          }
         }
       ],
       "club": {
         "name": "club.siliconBay.name",
-        "kapitel": [1, 2, 4],
+        "kapitel": [
+          1,
+          2,
+          4
+        ],
         "chef": "siliconBay.lin",
-        "mitglieder": ["siliconBay.theo", "siliconBay.nova"],
+        "mitglieder": [
+          "siliconBay.theo",
+          "siliconBay.nova"
+        ],
         "aufgaben": {
           "minuten": 15,
           "buchuebungen": [
@@ -3296,7 +3836,10 @@
             "ueb:k2-carokann-h4",
             "ueb:lasker-falle"
           ],
-          "themen": ["haengend", "gefangen"]
+          "themen": [
+            "haengend",
+            "gefangen"
+          ]
         }
       }
     },
@@ -3333,6 +3876,12 @@
           "name": "figur.coral.name",
           "sprite": "figuren/coral.png",
           "dialog": "pelikaninsel.coral"
+        },
+        {
+          "kennung": "pelikaninsel.botHerrVogel",
+          "name": "figur.botHerrVogel.name",
+          "sprite": "figuren/bot-herr-vogel.png",
+          "dialog": "herausforderer-6.bot_herr_vogel"
         }
       ],
       "ausloeser": [
@@ -3401,6 +3950,12 @@
           "name": "ort.wegSiliconDelacroix.deich",
           "innen": false,
           "musik": "musik/faehre.m4a"
+        },
+        {
+          "kennung": "wegSiliconDelacroix.deichhuette",
+          "datei": "karten/weg-silicon-delacroix-deichhuette.json",
+          "name": "ort.wegSiliconDelacroix.deichhuette",
+          "innen": true
         }
       ],
       "figuren": [
@@ -3422,6 +3977,12 @@
           "name": "figur.kapitaen.name",
           "sprite": "figuren/kapitaen.png",
           "dialog": "weg-silicon-delacroix.kapitaen"
+        },
+        {
+          "kennung": "wegSiliconDelacroix.botHerrLorenz",
+          "name": "figur.botHerrLorenz.name",
+          "sprite": "figuren/bot-herr-lorenz.png",
+          "dialog": "herausforderer-7.bot_herr_lorenz"
         }
       ],
       "ausloeser": [
@@ -3528,6 +4089,24 @@
           "karte": "wegSiliconDelacroix.deich",
           "art": "gegenstand",
           "dialog": "weg-silicon-delacroix.spur_pm3"
+        },
+        {
+          "name": "huetteTuer",
+          "karte": "wegSiliconDelacroix.deich",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "wegSiliconDelacroix.deichhuette",
+            "ausloeser": "huetteAusgang"
+          }
+        },
+        {
+          "name": "huetteAusgang",
+          "karte": "wegSiliconDelacroix.deichhuette",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "wegSiliconDelacroix.deich",
+            "ausloeser": "huetteTuer"
+          }
         }
       ]
     },
@@ -3582,6 +4161,20 @@
           "zustaende": {
             "musikhausOffen": "karten/port-delacroix-musikhaus-neu.json"
           }
+        },
+        {
+          "kennung": "portDelacroix.villa",
+          "datei": "karten/port-delacroix-villa.json",
+          "name": "ort.portDelacroix.villa",
+          "innen": true,
+          "musik": "musik/port-delacroix.innen.m4a"
+        },
+        {
+          "kennung": "portDelacroix.kaffeeladen",
+          "datei": "karten/port-delacroix-kaffeeladen.json",
+          "name": "ort.portDelacroix.kaffeeladen",
+          "innen": true,
+          "musik": "musik/port-delacroix.innen.m4a"
         }
       ],
       "figuren": [
@@ -3651,6 +4244,24 @@
           "sprite": "figuren/mutter.png",
           "dialog": "port-delacroix-aussen.wuestenzug",
           "wenn": "(nadelPortDelacroix > 0 oder clubkampfPortDelacroixGewertet) und nicht abschiedPortDelacroixGesehen"
+        },
+        {
+          "kennung": "portDelacroix.botHerrKuehn",
+          "name": "figur.botHerrKuehn.name",
+          "sprite": "figuren/bot-herr-kuehn.png",
+          "dialog": "herausforderer-7.bot_herr_kuehn"
+        },
+        {
+          "kennung": "portDelacroix.botElias",
+          "name": "figur.botElias.name",
+          "sprite": "figuren/bot-elias.png",
+          "dialog": "herausforderer-7.bot_elias"
+        },
+        {
+          "kennung": "portDelacroix.botFiona",
+          "name": "figur.botFiona.name",
+          "sprite": "figuren/bot-fiona.png",
+          "dialog": "herausforderer-7.bot_fiona"
         }
       ],
       "ausloeser": [
@@ -3823,13 +4434,55 @@
           "karte": "portDelacroix.aussen",
           "art": "dialog",
           "dialog": "port-delacroix-aussen.bauzaun"
+        },
+        {
+          "name": "villaTuer",
+          "karte": "portDelacroix.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "portDelacroix.villa",
+            "ausloeser": "villaAusgang"
+          }
+        },
+        {
+          "name": "villaAusgang",
+          "karte": "portDelacroix.villa",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "portDelacroix.aussen",
+            "ausloeser": "villaTuer"
+          }
+        },
+        {
+          "name": "kaffeeladenTuer",
+          "karte": "portDelacroix.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "portDelacroix.kaffeeladen",
+            "ausloeser": "kaffeeladenAusgang"
+          }
+        },
+        {
+          "name": "kaffeeladenAusgang",
+          "karte": "portDelacroix.kaffeeladen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "portDelacroix.aussen",
+            "ausloeser": "kaffeeladenTuer"
+          }
         }
       ],
       "club": {
         "name": "club.portDelacroix.name",
-        "kapitel": [5, 6],
+        "kapitel": [
+          5,
+          6
+        ],
         "chef": "portDelacroix.odile",
-        "mitglieder": ["portDelacroix.remy", "portDelacroix.lou"],
+        "mitglieder": [
+          "portDelacroix.remy",
+          "portDelacroix.lou"
+        ],
         "aufgaben": {
           "minuten": 15,
           "buchuebungen": [
@@ -3838,7 +4491,9 @@
             "ueb:skelett-roentgen",
             "ueb:lap-spanisch"
           ],
-          "themen": ["umwandlung"]
+          "themen": [
+            "umwandlung"
+          ]
         }
       }
     },
@@ -3862,6 +4517,12 @@
           "name": "ort.wegDelacroixDesert.felsbogen",
           "innen": false,
           "musik": "musik/weg.wueste.m4a"
+        },
+        {
+          "kennung": "wegDelacroixDesert.wartesaal",
+          "datei": "karten/weg-delacroix-desert-wartesaal.json",
+          "name": "ort.wegDelacroixDesert.wartesaal",
+          "innen": true
         }
       ],
       "figuren": [
@@ -3877,6 +4538,12 @@
           "sprite": "figuren/mira.png",
           "dialog": "weg-delacroix-desert.mira_stein",
           "wenn": "nicht miraSteinGesehen"
+        },
+        {
+          "kennung": "wegDelacroixDesert.botAmaya",
+          "name": "figur.botAmaya.name",
+          "sprite": "figuren/bot-amaya.png",
+          "dialog": "herausforderer-7.bot_amaya"
         }
       ],
       "ausloeser": [
@@ -3981,6 +4648,24 @@
             "karte": "sternwarte.felsnase",
             "ausloeser": "zurueckCanyon"
           }
+        },
+        {
+          "name": "wartesaalTuer",
+          "karte": "wegDelacroixDesert.canyonpfad",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "wegDelacroixDesert.wartesaal",
+            "ausloeser": "wartesaalAusgang"
+          }
+        },
+        {
+          "name": "wartesaalAusgang",
+          "karte": "wegDelacroixDesert.wartesaal",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "wegDelacroixDesert.canyonpfad",
+            "ausloeser": "wartesaalTuer"
+          }
         }
       ]
     },
@@ -4029,6 +4714,13 @@
           "name": "ort.desertSprings.antiquariat",
           "innen": true,
           "musik": "musik/desert-springs.innen.m4a"
+        },
+        {
+          "kennung": "desertSprings.tankstelle",
+          "datei": "karten/desert-springs-tankstelle.json",
+          "name": "ort.desertSprings.tankstelle",
+          "innen": true,
+          "musik": "musik/desert-springs.innen.m4a"
         }
       ],
       "figuren": [
@@ -4066,6 +4758,24 @@
           "name": "figur.okoro.name",
           "sprite": "figuren/okoro.png",
           "dialog": "desert-springs-antiquariat.okoro"
+        },
+        {
+          "kennung": "desertSprings.botFrauSommer",
+          "name": "figur.botFrauSommer.name",
+          "sprite": "figuren/bot-frau-sommer.png",
+          "dialog": "herausforderer-7.bot_frau_sommer"
+        },
+        {
+          "kennung": "desertSprings.botDefne",
+          "name": "figur.botDefne.name",
+          "sprite": "figuren/bot-defne.png",
+          "dialog": "herausforderer-7.bot_defne"
+        },
+        {
+          "kennung": "desertSprings.botJuna",
+          "name": "figur.botJuna.name",
+          "sprite": "figuren/bot-juna.png",
+          "dialog": "herausforderer-7.bot_juna"
         }
       ],
       "ausloeser": [
@@ -4137,13 +4847,37 @@
             "karte": "wegDesertSummit.diner",
             "ausloeser": "zurueckDesert"
           }
+        },
+        {
+          "name": "tankstelleTuer",
+          "karte": "desertSprings.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "desertSprings.tankstelle",
+            "ausloeser": "tankstelleAusgang"
+          }
+        },
+        {
+          "name": "tankstelleAusgang",
+          "karte": "desertSprings.tankstelle",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "desertSprings.aussen",
+            "ausloeser": "tankstelleTuer"
+          }
         }
       ],
       "club": {
         "name": "club.desertSprings.name",
-        "kapitel": [7, 1],
+        "kapitel": [
+          7,
+          1
+        ],
         "chef": "desertSprings.mira",
-        "mitglieder": ["desertSprings.tomas", "desertSprings.dot"],
+        "mitglieder": [
+          "desertSprings.tomas",
+          "desertSprings.dot"
+        ],
         "aufgaben": {
           "minuten": 15,
           "buchuebungen": [
@@ -4152,7 +4886,12 @@
             "ueb:taktik-a11",
             "ueb:taktik-a14"
           ],
-          "themen": ["hinlenkung", "beseitigung", "abzug", "doppelschach"]
+          "themen": [
+            "hinlenkung",
+            "beseitigung",
+            "abzug",
+            "doppelschach"
+          ]
         }
       }
     },
@@ -4415,6 +5154,13 @@
           "zustaende": {
             "nicht annekSchachGelernt": "karten/hochebene-schule-vor-diplom.json"
           }
+        },
+        {
+          "kennung": "hochebene.turnhalle",
+          "datei": "karten/hochebene-turnhalle.json",
+          "name": "ort.hochebene.turnhalle",
+          "innen": true,
+          "musik": "musik/hochebene.m4a"
         }
       ],
       "figuren": [
@@ -4442,6 +5188,18 @@
           "name": "figur.joss.name",
           "sprite": "figuren/joss.png",
           "dialog": "hochebene.joss"
+        },
+        {
+          "kennung": "hochebene.botTrainerMaier",
+          "name": "figur.botTrainerMaier.name",
+          "sprite": "figuren/bot-trainer-maier.png",
+          "dialog": "herausforderer-8.bot_trainer_maier"
+        },
+        {
+          "kennung": "hochebene.botWgmTanaka",
+          "name": "figur.botWgmTanaka.name",
+          "sprite": "figuren/bot-wgm-tanaka.png",
+          "dialog": "herausforderer-8.bot_wgm_tanaka"
         }
       ],
       "ausloeser": [
@@ -4530,6 +5288,24 @@
           "karte": "hochebene.schule",
           "art": "gegenstand",
           "dialog": "hochebene.finch_turm_b"
+        },
+        {
+          "name": "turnhalleTuer",
+          "karte": "hochebene.schule",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "hochebene.turnhalle",
+            "ausloeser": "turnhalleAusgang"
+          }
+        },
+        {
+          "name": "turnhalleAusgang",
+          "karte": "hochebene.turnhalle",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "hochebene.schule",
+            "ausloeser": "turnhalleTuer"
+          }
         }
       ]
     },
@@ -4583,6 +5359,34 @@
           "kennung": "summitCity.bergladen",
           "datei": "karten/summit-city-bergladen.json",
           "name": "ort.summitCity.bergladen",
+          "innen": true,
+          "musik": "musik/summit-city.m4a"
+        },
+        {
+          "kennung": "summitCity.stadel",
+          "datei": "karten/summit-city-stadel.json",
+          "name": "ort.summitCity.stadel",
+          "innen": true,
+          "musik": "musik/summit-city.m4a"
+        },
+        {
+          "kennung": "summitCity.holzhuette",
+          "datei": "karten/summit-city-holzhuette.json",
+          "name": "ort.summitCity.holzhuette",
+          "innen": true,
+          "musik": "musik/summit-city.m4a"
+        },
+        {
+          "kennung": "summitCity.ferienhuette",
+          "datei": "karten/summit-city-ferienhuette.json",
+          "name": "ort.summitCity.ferienhuette",
+          "innen": true,
+          "musik": "musik/summit-city.m4a"
+        },
+        {
+          "kennung": "summitCity.ferienhuetteB",
+          "datei": "karten/summit-city-ferienhuette-b.json",
+          "name": "ort.summitCity.ferienhuetteB",
           "innen": true,
           "musik": "musik/summit-city.m4a"
         }
@@ -4642,6 +5446,36 @@
           "dialog": "summit-city-bergstation.victor",
           "wenn": "endeAkt3Gesehen und nicht grabGesehen",
           "gegner": "summitCity.victor"
+        },
+        {
+          "kennung": "summitCity.botDoktorFalk",
+          "name": "figur.botDoktorFalk.name",
+          "sprite": "figuren/bot-doktor-falk.png",
+          "dialog": "herausforderer-8.bot_doktor_falk"
+        },
+        {
+          "kennung": "summitCity.botGmNovak",
+          "name": "figur.botGmNovak.name",
+          "sprite": "figuren/bot-gm-novak.png",
+          "dialog": "herausforderer-8.bot_gm_novak"
+        },
+        {
+          "kennung": "summitCity.botImBecker",
+          "name": "figur.botImBecker.name",
+          "sprite": "figuren/bot-im-becker.png",
+          "dialog": "herausforderer-8.bot_im_becker"
+        },
+        {
+          "kennung": "summitCity.botGmOkoro",
+          "name": "figur.botGmOkoro.name",
+          "sprite": "figuren/bot-gm-okoro.png",
+          "dialog": "herausforderer-8.bot_gm_okoro"
+        },
+        {
+          "kennung": "summitCity.botImLindgren",
+          "name": "figur.botImLindgren.name",
+          "sprite": "figuren/bot-im-lindgren.png",
+          "dialog": "herausforderer-8.bot_im_lindgren"
         }
       ],
       "ausloeser": [
@@ -4796,13 +5630,91 @@
           "karte": "summitCity.bergstation",
           "art": "dialog",
           "dialog": "summit-city-bergstation.aussicht"
+        },
+        {
+          "name": "stadelTuer",
+          "karte": "summitCity.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "summitCity.stadel",
+            "ausloeser": "stadelAusgang"
+          }
+        },
+        {
+          "name": "stadelAusgang",
+          "karte": "summitCity.stadel",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "summitCity.aussen",
+            "ausloeser": "stadelTuer"
+          }
+        },
+        {
+          "name": "holzhuetteTuer",
+          "karte": "summitCity.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "summitCity.holzhuette",
+            "ausloeser": "holzhuetteAusgang"
+          }
+        },
+        {
+          "name": "holzhuetteAusgang",
+          "karte": "summitCity.holzhuette",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "summitCity.aussen",
+            "ausloeser": "holzhuetteTuer"
+          }
+        },
+        {
+          "name": "ferienhuetteTuer",
+          "karte": "summitCity.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "summitCity.ferienhuette",
+            "ausloeser": "ferienhuetteAusgang"
+          }
+        },
+        {
+          "name": "ferienhuetteAusgang",
+          "karte": "summitCity.ferienhuette",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "summitCity.aussen",
+            "ausloeser": "ferienhuetteTuer"
+          }
+        },
+        {
+          "name": "ferienhuetteBTuer",
+          "karte": "summitCity.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "summitCity.ferienhuetteB",
+            "ausloeser": "ferienhuetteBAusgang"
+          }
+        },
+        {
+          "name": "ferienhuetteBAusgang",
+          "karte": "summitCity.ferienhuetteB",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "summitCity.aussen",
+            "ausloeser": "ferienhuetteBTuer"
+          }
         }
       ],
       "club": {
         "name": "club.summitCity.name",
-        "kapitel": [8, 9],
+        "kapitel": [
+          8,
+          9
+        ],
         "chef": "summitCity.ward",
-        "mitglieder": ["summitCity.kit", "summitCity.haraldsen"],
+        "mitglieder": [
+          "summitCity.kit",
+          "summitCity.haraldsen"
+        ],
         "aufgaben": {
           "minuten": 15,
           "buchuebungen": [
@@ -4819,7 +5731,10 @@
             "ueb:abschneiden-reihe",
             "ueb:falscher-laeufer"
           ],
-          "themen": ["endspiel", "umwandlung"]
+          "themen": [
+            "endspiel",
+            "umwandlung"
+          ]
         }
       }
     },
@@ -5013,6 +5928,20 @@
           },
           "innen": true,
           "musik": "musik/crossroads.m4a"
+        },
+        {
+          "kennung": "crossroads.motel",
+          "datei": "karten/crossroads-motel.json",
+          "name": "ort.crossroads.motel",
+          "innen": true,
+          "musik": "musik/crossroads.m4a"
+        },
+        {
+          "kennung": "crossroads.eisenwaren",
+          "datei": "karten/crossroads-eisenwaren.json",
+          "name": "ort.crossroads.eisenwaren",
+          "innen": true,
+          "musik": "musik/crossroads.m4a"
         }
       ],
       "figuren": [
@@ -5070,6 +5999,18 @@
           "name": "figur.theo.name",
           "sprite": "figuren/theo.png",
           "dialog": "crossroads-raststaette.theo"
+        },
+        {
+          "kennung": "crossroads.botBastian",
+          "name": "figur.botBastian.name",
+          "sprite": "figuren/bot-bastian.png",
+          "dialog": "herausforderer-9.bot_bastian"
+        },
+        {
+          "kennung": "crossroads.botHerrYilmaz",
+          "name": "figur.botHerrYilmaz.name",
+          "sprite": "figuren/bot-herr-yilmaz.png",
+          "dialog": "herausforderer-9.bot_herr_yilmaz"
         }
       ],
       "ausloeser": [
@@ -5149,6 +6090,42 @@
           "karte": "crossroads.aussen",
           "art": "dialog",
           "dialog": "crossroads-aussen.fernbus"
+        },
+        {
+          "name": "motelTuer",
+          "karte": "crossroads.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "crossroads.motel",
+            "ausloeser": "motelAusgang"
+          }
+        },
+        {
+          "name": "motelAusgang",
+          "karte": "crossroads.motel",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "crossroads.aussen",
+            "ausloeser": "motelTuer"
+          }
+        },
+        {
+          "name": "eisenwarenTuer",
+          "karte": "crossroads.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "crossroads.eisenwaren",
+            "ausloeser": "eisenwarenAusgang"
+          }
+        },
+        {
+          "name": "eisenwarenAusgang",
+          "karte": "crossroads.eisenwaren",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "crossroads.aussen",
+            "ausloeser": "eisenwarenTuer"
+          }
         }
       ]
     },
@@ -5172,6 +6149,30 @@
           "name": "figur.dolores.name",
           "sprite": "figuren/dolores.png",
           "dialog": "jahrmarkt.dolores"
+        },
+        {
+          "kennung": "jahrmarkt.botKiki",
+          "name": "figur.botKiki.name",
+          "sprite": "figuren/bot-kiki.png",
+          "dialog": "herausforderer-spass.bot_kiki"
+        },
+        {
+          "kennung": "jahrmarkt.botOnkelOtto",
+          "name": "figur.botOnkelOtto.name",
+          "sprite": "figuren/bot-onkel-otto.png",
+          "dialog": "herausforderer-spass.bot_onkel_otto"
+        },
+        {
+          "kennung": "jahrmarkt.botTanteHilde",
+          "name": "figur.botTanteHilde.name",
+          "sprite": "figuren/bot-tante-hilde.png",
+          "dialog": "herausforderer-spass.bot_tante_hilde"
+        },
+        {
+          "kennung": "jahrmarkt.botBodo",
+          "name": "figur.botBodo.name",
+          "sprite": "figuren/bot-bodo.png",
+          "dialog": "herausforderer-spass.bot_bodo"
         }
       ],
       "ausloeser": [
@@ -5408,6 +6409,12 @@
           "name": "figur.tamsin.name",
           "sprite": "figuren/tamsin.png",
           "dialog": "pinewood-camp-aussen.tamsin"
+        },
+        {
+          "kennung": "pinewoodCamp.botOle",
+          "name": "figur.botOle.name",
+          "sprite": "figuren/bot-ole.png",
+          "dialog": "herausforderer-9.bot_ole"
         }
       ],
       "ausloeser": [
@@ -5503,6 +6510,12 @@
           "name": "figur.juniper.name",
           "sprite": "figuren/juniper.png",
           "dialog": "weg-pinewood-ghost.juniper"
+        },
+        {
+          "kennung": "wegPinewoodGhost.botMelek",
+          "name": "figur.botMelek.name",
+          "sprite": "figuren/bot-melek.png",
+          "dialog": "herausforderer-9.bot_melek"
         }
       ],
       "ausloeser": [
@@ -5655,6 +6668,24 @@
           "datei": "karten/ghost-town-laden.json",
           "name": "ort.ghostTown.laden",
           "innen": true
+        },
+        {
+          "kennung": "ghostTown.barbier",
+          "datei": "karten/ghost-town-barbier.json",
+          "name": "ort.ghostTown.barbier",
+          "innen": true
+        },
+        {
+          "kennung": "ghostTown.post",
+          "datei": "karten/ghost-town-post.json",
+          "name": "ort.ghostTown.post",
+          "innen": true
+        },
+        {
+          "kennung": "ghostTown.hotel",
+          "datei": "karten/ghost-town-hotel.json",
+          "name": "ort.ghostTown.hotel",
+          "innen": true
         }
       ],
       "figuren": [
@@ -5692,6 +6723,24 @@
           "dialog": "ghost-town-saloon.victor",
           "wenn": "grabGesehen und nicht ankunftCapitalArenaGesehen",
           "gegner": "ghostTown.victor"
+        },
+        {
+          "kennung": "ghostTown.botArjun",
+          "name": "figur.botArjun.name",
+          "sprite": "figuren/bot-arjun.png",
+          "dialog": "herausforderer-9.bot_arjun"
+        },
+        {
+          "kennung": "ghostTown.botNora",
+          "name": "figur.botNora.name",
+          "sprite": "figuren/bot-nora.png",
+          "dialog": "herausforderer-9.bot_nora"
+        },
+        {
+          "kennung": "ghostTown.botTarik",
+          "name": "figur.botTarik.name",
+          "sprite": "figuren/bot-tarik.png",
+          "dialog": "herausforderer-9.bot_tarik"
         }
       ],
       "ausloeser": [
@@ -5821,6 +6870,60 @@
           "karte": "ghostTown.saloon",
           "art": "dialog",
           "dialog": "ghost-town-saloon.klavier"
+        },
+        {
+          "name": "barbierTuer",
+          "karte": "ghostTown.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "ghostTown.barbier",
+            "ausloeser": "barbierAusgang"
+          }
+        },
+        {
+          "name": "barbierAusgang",
+          "karte": "ghostTown.barbier",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "ghostTown.aussen",
+            "ausloeser": "barbierTuer"
+          }
+        },
+        {
+          "name": "postTuer",
+          "karte": "ghostTown.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "ghostTown.post",
+            "ausloeser": "postAusgang"
+          }
+        },
+        {
+          "name": "postAusgang",
+          "karte": "ghostTown.post",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "ghostTown.aussen",
+            "ausloeser": "postTuer"
+          }
+        },
+        {
+          "name": "hotelTuer",
+          "karte": "ghostTown.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "ghostTown.hotel",
+            "ausloeser": "hotelAusgang"
+          }
+        },
+        {
+          "name": "hotelAusgang",
+          "karte": "ghostTown.hotel",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "ghostTown.aussen",
+            "ausloeser": "hotelTuer"
+          }
         }
       ]
     },
@@ -5902,6 +7005,13 @@
           "name": "ort.wegGhostCapital.leuchtturm",
           "innen": false,
           "musik": "musik/seeufer.m4a"
+        },
+        {
+          "kennung": "wegGhostCapital.waerterhaus",
+          "datei": "karten/weg-ghost-capital-waerterhaus.json",
+          "name": "ort.wegGhostCapital.waerterhaus",
+          "innen": true,
+          "musik": "musik/seeufer.m4a"
         }
       ],
       "figuren": [
@@ -5929,6 +7039,12 @@
           "name": "figur.wanderer.name",
           "sprite": "figuren/wanderer.png",
           "dialog": "weg-ghost-capital.wanderer"
+        },
+        {
+          "kennung": "wegGhostCapital.botMats",
+          "name": "figur.botMats.name",
+          "sprite": "figuren/bot-mats.png",
+          "dialog": "herausforderer-10.bot_mats"
         }
       ],
       "ausloeser": [
@@ -6013,6 +7129,24 @@
           "karte": "wegGhostCapital.seeufer",
           "art": "dialog",
           "dialog": "weg-ghost-capital.faehrterminal"
+        },
+        {
+          "name": "waerterhausTuer",
+          "karte": "wegGhostCapital.leuchtturm",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "wegGhostCapital.waerterhaus",
+            "ausloeser": "waerterhausAusgang"
+          }
+        },
+        {
+          "name": "waerterhausAusgang",
+          "karte": "wegGhostCapital.waerterhaus",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "wegGhostCapital.leuchtturm",
+            "ausloeser": "waerterhausTuer"
+          }
         }
       ]
     },
@@ -6061,6 +7195,48 @@
           "name": "ort.capitalArena.halle",
           "innen": true,
           "musik": "musik/arena.halle.m4a"
+        },
+        {
+          "kennung": "capitalArena.stadthaus",
+          "datei": "karten/capital-arena-stadthaus.json",
+          "name": "ort.capitalArena.stadthaus",
+          "innen": true,
+          "musik": "musik/arena.m4a"
+        },
+        {
+          "kennung": "capitalArena.hochhaus",
+          "datei": "karten/capital-arena-hochhaus.json",
+          "name": "ort.capitalArena.hochhaus",
+          "innen": true,
+          "musik": "musik/arena.m4a"
+        },
+        {
+          "kennung": "capitalArena.cafe",
+          "datei": "karten/capital-arena-cafe.json",
+          "name": "ort.capitalArena.cafe",
+          "innen": true,
+          "musik": "musik/arena.m4a"
+        },
+        {
+          "kennung": "capitalArena.post",
+          "datei": "karten/capital-arena-post.json",
+          "name": "ort.capitalArena.post",
+          "innen": true,
+          "musik": "musik/arena.m4a"
+        },
+        {
+          "kennung": "capitalArena.polizei",
+          "datei": "karten/capital-arena-polizei.json",
+          "name": "ort.capitalArena.polizei",
+          "innen": true,
+          "musik": "musik/arena.m4a"
+        },
+        {
+          "kennung": "capitalArena.feuerwache",
+          "datei": "karten/capital-arena-feuerwache.json",
+          "name": "ort.capitalArena.feuerwache",
+          "innen": true,
+          "musik": "musik/arena.m4a"
         }
       ],
       "figuren": [
@@ -6300,6 +7476,48 @@
           "auftritt": {
             "von": "halleTuer"
           }
+        },
+        {
+          "kennung": "capitalArena.botFmDuarte",
+          "name": "figur.botFmDuarte.name",
+          "sprite": "figuren/bot-fm-duarte.png",
+          "dialog": "herausforderer-10.bot_fm_duarte"
+        },
+        {
+          "kennung": "capitalArena.botImKraft",
+          "name": "figur.botImKraft.name",
+          "sprite": "figuren/bot-im-kraft.png",
+          "dialog": "herausforderer-10.bot_im_kraft"
+        },
+        {
+          "kennung": "capitalArena.botOpaWalter",
+          "name": "figur.botOpaWalter.name",
+          "sprite": "figuren/bot-opa-walter.png",
+          "dialog": "herausforderer-10.bot_opa_walter"
+        },
+        {
+          "kennung": "capitalArena.botWimOkafor",
+          "name": "figur.botWimOkafor.name",
+          "sprite": "figuren/bot-wim-okafor.png",
+          "dialog": "herausforderer-10.bot_wim_okafor"
+        },
+        {
+          "kennung": "capitalArena.botFrauHoffmann",
+          "name": "figur.botFrauHoffmann.name",
+          "sprite": "figuren/bot-frau-hoffmann.png",
+          "dialog": "herausforderer-10.bot_frau_hoffmann"
+        },
+        {
+          "kennung": "capitalArena.botGmIvanova",
+          "name": "figur.botGmIvanova.name",
+          "sprite": "figuren/bot-gm-ivanova.png",
+          "dialog": "herausforderer-10.bot_gm_ivanova"
+        },
+        {
+          "kennung": "capitalArena.botOmaIlse",
+          "name": "figur.botOmaIlse.name",
+          "sprite": "figuren/bot-oma-ilse.png",
+          "dialog": "herausforderer-9.bot_oma_ilse"
         }
       ],
       "ausloeser": [
@@ -6419,6 +7637,114 @@
           "karte": "capitalArena.halle",
           "art": "dialog",
           "dialog": "capital-arena-halle.banner"
+        },
+        {
+          "name": "stadthausTuer",
+          "karte": "capitalArena.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "capitalArena.stadthaus",
+            "ausloeser": "stadthausAusgang"
+          }
+        },
+        {
+          "name": "stadthausAusgang",
+          "karte": "capitalArena.stadthaus",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "capitalArena.aussen",
+            "ausloeser": "stadthausTuer"
+          }
+        },
+        {
+          "name": "hochhausTuer",
+          "karte": "capitalArena.innenstadt",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "capitalArena.hochhaus",
+            "ausloeser": "hochhausAusgang"
+          }
+        },
+        {
+          "name": "hochhausAusgang",
+          "karte": "capitalArena.hochhaus",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "capitalArena.innenstadt",
+            "ausloeser": "hochhausTuer"
+          }
+        },
+        {
+          "name": "cafeTuer",
+          "karte": "capitalArena.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "capitalArena.cafe",
+            "ausloeser": "cafeAusgang"
+          }
+        },
+        {
+          "name": "cafeAusgang",
+          "karte": "capitalArena.cafe",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "capitalArena.aussen",
+            "ausloeser": "cafeTuer"
+          }
+        },
+        {
+          "name": "postTuer",
+          "karte": "capitalArena.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "capitalArena.post",
+            "ausloeser": "postAusgang"
+          }
+        },
+        {
+          "name": "postAusgang",
+          "karte": "capitalArena.post",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "capitalArena.aussen",
+            "ausloeser": "postTuer"
+          }
+        },
+        {
+          "name": "polizeiTuer",
+          "karte": "capitalArena.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "capitalArena.polizei",
+            "ausloeser": "polizeiAusgang"
+          }
+        },
+        {
+          "name": "polizeiAusgang",
+          "karte": "capitalArena.polizei",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "capitalArena.aussen",
+            "ausloeser": "polizeiTuer"
+          }
+        },
+        {
+          "name": "feuerwacheTuer",
+          "karte": "capitalArena.aussen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "capitalArena.feuerwache",
+            "ausloeser": "feuerwacheAusgang"
+          }
+        },
+        {
+          "name": "feuerwacheAusgang",
+          "karte": "capitalArena.feuerwache",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "capitalArena.aussen",
+            "ausloeser": "feuerwacheTuer"
+          }
         }
       ]
     },
@@ -6436,6 +7762,12 @@
           "datei": "karten/bayou-steg.json",
           "name": "ort.bayou.steg",
           "innen": false
+        },
+        {
+          "kennung": "bayou.krebshuette",
+          "datei": "karten/bayou-krebshuette.json",
+          "name": "ort.bayou.krebshuette",
+          "innen": true
         }
       ],
       "figuren": [
@@ -6450,6 +7782,12 @@
           "name": "figur.pepe.name",
           "sprite": "figuren/pepe.png",
           "dialog": "bayou.pepe"
+        },
+        {
+          "kennung": "bayou.botGmBerglund",
+          "name": "figur.botGmBerglund.name",
+          "sprite": "figuren/bot-gm-berglund.png",
+          "dialog": "herausforderer-10.bot_gm_berglund"
         }
       ],
       "ausloeser": [
@@ -6502,6 +7840,24 @@
           "karte": "bayou.steg",
           "art": "gegenstand",
           "dialog": "bayou.finch_bauer_c"
+        },
+        {
+          "name": "krebshuetteTuer",
+          "karte": "bayou.steg",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "bayou.krebshuette",
+            "ausloeser": "huetteAusgang"
+          }
+        },
+        {
+          "name": "huetteAusgang",
+          "karte": "bayou.krebshuette",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "bayou.steg",
+            "ausloeser": "krebshuetteTuer"
+          }
         }
       ]
     },

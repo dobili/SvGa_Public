@@ -1,3 +1,13 @@
+Stand: 2.12.2026, abends (Haupt-Chat): **0.3.79: alle 84 Bots, Stege, Restbefunde 2.**
+
+- Bot-Wellen 2 bis 9: 60 Bots, 37 neue Innenräume (N2891, Dokument 33).
+- Geländer der Stege über Standkacheln (N2890), Restbefunde der Karten Runde 2 (N2889).
+- Alle Karten neu gebaut, alle Hintergründe neu gezeichnet, Editor neu gebaut.
+- Offen: Spieler-Durchlauf aller Akte (Helfer läuft), Revisionsseite mit Vorher-Nachher,
+  Teilbereiche an flachen Bildern (Held auf der unteren Stegbahn fast verdeckt).
+
+**Nächster Schritt:** Bericht des Spieler-Durchlaufs einarbeiten, Revisionsseite bauen.
+
 Stand: 2.12.2026, morgens (Haupt-Chat): **0.3.71 bis 0.3.72.**
 
 - 0.3.71: Die erste Nacht beginnt auch im Bett (regeln/bettszene.ts, N2878).

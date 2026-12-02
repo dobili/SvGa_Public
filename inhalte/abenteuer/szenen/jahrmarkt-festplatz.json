@@ -1034,6 +1034,10 @@
     }
   ],
   "figuren": [
+    { "name": "botBodo", "feld": [17, 10] },
+    { "name": "botTanteHilde", "feld": [15, 19] },
+    { "name": "botOnkelOtto", "feld": [29, 15] },
+    { "name": "botKiki", "feld": [7, 22] },
     {
       "name": "dolores",
       "feld": [22, 16],
@@ -1346,7 +1350,15 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": ["einfach", "modern", "laendlich", "natur", "klassisch", "rustikal", "landhaus"],
+  "stil": [
+    "einfach",
+    "modern",
+    "laendlich",
+    "natur",
+    "klassisch",
+    "rustikal",
+    "landhaus"
+  ],
   "datei": "karten/jahrmarkt-festplatz.json",
   "toenung": "abend"
 }

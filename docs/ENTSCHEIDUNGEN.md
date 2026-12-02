@@ -8408,3 +8408,18 @@ Widerspruch, beantwortet oder überholt):
 - 175 Einträge nachgezogen (Sortierlinien explizit, 17 feine Sperren, Gebäude über bauteilregeln,
   ntMammutbaumZweige mit ganzem Stammfuß, ca27Kordel durchgehend, 38 flache Dinge mit ebene).
 - Offen: die neun gelaenderHolz-Teilbilder (Größen nicht im 16-px-Raster) beim Einbau einstellen.
+
+## Runde 2.12.2026, abends: alle Bots, Stege, Restbefunde 2 (0.3.79)
+
+- Bot-Wellen 2 bis 9 parallel in vier Helfern (Auftrag des Autors: „Mach ruhig die restlichen
+  Botwellen parallel mit“): 60 Bots, 37 neue Innenräume; jede Gruppe eigene Ink-Datei
+  (`herausforderer-4.ink` bis `-10.ink`, `-spass.ink`), Zusammenführung der gemeinsamen Dateien
+  semantisch (Gegner, Begegnungen, Tagesabläufe, Texte, Tabelle in Dokument 33). Abweichungen,
+  wo ein Haus keine Tür hat, stehen in Dokument 33 Abschnitt 8 (N2891).
+- Laufwege des Helden in Standkacheln (`oberwelt/standlage.ts`): Eine Kachel zählt, wenn der
+  Fußkörper auf ihr frei steht; geteilte Kacheln zählen mit ihrem größeren Teil, ein Schritt nur,
+  wenn an der Grenze beide Lagen frei sind. Damit sperren die Geländer der neun Stege; Kartenbau
+  und Eingangsgang rechnen gleich (N2890, KARTENREGELN 6.14).
+- Restbefunde 2 (N2889): Felswände ohne Grasrand, Spiegelung an Feldgrenzen, `felsdecke.py` für
+  weiche Stufen, Bodenbereich hebt den Helden nicht über Teilbereiche mit eigener Sortierlinie
+  (`heldtiefe.ts`, `heldtiefe.py`), Geländer mit `maske_fein`, Ghost-Town-Wege aus roter Erde.

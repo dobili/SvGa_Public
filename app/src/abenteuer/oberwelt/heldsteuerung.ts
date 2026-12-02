@@ -19,6 +19,7 @@ import type Phaser from "phaser";
 import { ausTasten, blickZu, type Achtrichtung, type Hauptrichtung } from "./achtrichtung";
 import { pfeiltasten } from "./eingabepause";
 import { gehaltenerJoystick, richtungGehalten } from "./gehalteneeingabe";
+import type { Begehbar } from "./standlage";
 import { kachelVon, tippschrittBeimLoslassen, type Punkt, type Tippschritt } from "./tippschritt";
 
 /** Was der Spieler will: Laufrichtung (acht) und Blick (vier, für Ansprechen und Auslöser). */
@@ -70,14 +71,15 @@ export class Heldsteuerung {
 
   /**
    * Der Joystick meldet eine neue Eingabe (null: Daumen weg). Eingaben: Mitte des Helden, ob
-   * Eingaben gerade gelten (kein Dialog, keine Eingabepause), Kachelgröße, Abfrage „Kachel frei?“.
+   * Eingaben gerade gelten (kein Dialog, keine Eingabepause), Kachelgröße, Abfrage „Kachel frei?“
+   * (Standkacheln mit Schritt und Standpunkt, standlage.ts).
    */
   setze(
     eingabe: Steuereingabe | null,
     mitte: Punkt | null,
     gilt: boolean,
     kachel: number,
-    frei: (x: number, y: number) => boolean,
+    frei: Begehbar,
   ): void {
     const vorher = this.eingabe;
     this.eingabe = eingabe;

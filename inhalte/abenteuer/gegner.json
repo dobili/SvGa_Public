@@ -17,7 +17,10 @@
       "stil": "angreifer",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": ["praxis:King's Gambit", "praxis:Italian Game"],
+        "eroeffnungen": [
+          "praxis:King's Gambit",
+          "praxis:Italian Game"
+        ],
         "abweichung": 30
       },
       "steckbrief": [
@@ -47,7 +50,9 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": ["praxis:Italian Game"],
+        "eroeffnungen": [
+          "praxis:Italian Game"
+        ],
         "abweichung": 20
       },
       "steckbrief": [
@@ -129,7 +134,9 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": ["praxis:Ruy Lopez"],
+        "eroeffnungen": [
+          "praxis:Ruy Lopez"
+        ],
         "abweichung": 0
       },
       "menschlich": true,
@@ -284,7 +291,10 @@
       "name": "figur.rosa.name",
       "rolle": "strasse",
       "portraet": "portraets/rosa.svg",
-      "immunGegen": ["grossesMaul", "gruebelfalle"],
+      "immunGegen": [
+        "grossesMaul",
+        "gruebelfalle"
+      ],
       "staerke": {
         "art": "aktuell",
         "versatz": -50
@@ -469,7 +479,9 @@
       "name": "figur.harlan.name",
       "rolle": "strasse",
       "portraet": "portraets/harlan.svg",
-      "immunGegen": ["grossesMaul"],
+      "immunGegen": [
+        "grossesMaul"
+      ],
       "staerke": {
         "art": "aktuell",
         "versatz": 0
@@ -629,7 +641,9 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": ["praxis:Queen's Gambit Declined"],
+        "eroeffnungen": [
+          "praxis:Queen's Gambit Declined"
+        ],
         "abweichung": 10
       },
       "menschlich": true,
@@ -649,7 +663,9 @@
       "name": "figur.joggerin.name",
       "rolle": "strasse",
       "portraet": "portraets/joggerin.svg",
-      "immunGegen": ["grossesMaul"],
+      "immunGegen": [
+        "grossesMaul"
+      ],
       "staerke": {
         "art": "aktuell",
         "versatz": -100
@@ -677,7 +693,10 @@
       "name": "figur.dash.name",
       "rolle": "strasse",
       "portraet": "portraets/dash.svg",
-      "immunGegen": ["grossesMaul", "ablenkung"],
+      "immunGegen": [
+        "grossesMaul",
+        "ablenkung"
+      ],
       "staerke": {
         "art": "aktuell",
         "versatz": -50
@@ -720,7 +739,9 @@
       "stil": "universell",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": ["praxis:Sicilian Defense"],
+        "eroeffnungen": [
+          "praxis:Sicilian Defense"
+        ],
         "abweichung": 10
       },
       "steckbrief": [
@@ -767,7 +788,9 @@
       "name": "figur.schiffskoch.name",
       "rolle": "strasse",
       "portraet": "portraets/schiffskoch.svg",
-      "immunGegen": ["ablenkung"],
+      "immunGegen": [
+        "ablenkung"
+      ],
       "staerke": {
         "art": "aktuell",
         "versatz": -50
@@ -795,7 +818,12 @@
       "name": "figur.batiste.name",
       "rolle": "strasse",
       "portraet": "portraets/batiste.svg",
-      "immunGegen": ["kuehlerKopf", "gruebelfalle", "grossesMaul", "ablenkung"],
+      "immunGegen": [
+        "kuehlerKopf",
+        "gruebelfalle",
+        "grossesMaul",
+        "ablenkung"
+      ],
       "staerke": {
         "art": "aktuell",
         "versatz": 0
@@ -834,7 +862,9 @@
       "stil": "angreifer",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": ["praxis:King's Gambit"],
+        "eroeffnungen": [
+          "praxis:King's Gambit"
+        ],
         "abweichung": 20
       },
       "steckbrief": [
@@ -973,7 +1003,9 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": ["praxis:Queen's Gambit Declined"],
+        "eroeffnungen": [
+          "praxis:Queen's Gambit Declined"
+        ],
         "abweichung": 10
       },
       "steckbrief": [
@@ -1045,7 +1077,10 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": ["praxis:French Defense", "praxis:English Opening"],
+        "eroeffnungen": [
+          "praxis:French Defense",
+          "praxis:English Opening"
+        ],
         "abweichung": 15
       },
       "steckbrief": [
@@ -1076,7 +1111,9 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": ["praxis:Italian Game: Evans Gambit"],
+        "eroeffnungen": [
+          "praxis:Italian Game: Evans Gambit"
+        ],
         "abweichung": 0
       },
       "menschlich": true,
@@ -1151,7 +1188,9 @@
       },
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": ["praxis:Queen's Gambit Declined"],
+        "eroeffnungen": [
+          "praxis:Queen's Gambit Declined"
+        ],
         "abweichung": 25
       },
       "steckbrief": [
@@ -1273,7 +1312,9 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": ["praxis:Ruy Lopez"],
+        "eroeffnungen": [
+          "praxis:Ruy Lopez"
+        ],
         "abweichung": 20
       },
       "steckbrief": [
@@ -1304,7 +1345,9 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": ["praxis:Ruy Lopez"],
+        "eroeffnungen": [
+          "praxis:Ruy Lopez"
+        ],
         "abweichung": 20
       },
       "steckbrief": [
@@ -1363,7 +1406,9 @@
       "stil": "verteidiger",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": ["praxis:French Defense"],
+        "eroeffnungen": [
+          "praxis:French Defense"
+        ],
         "abweichung": 15
       },
       "steckbrief": [
@@ -1395,7 +1440,9 @@
       "stil": "taktiker",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": ["praxis:Sicilian Defense"],
+        "eroeffnungen": [
+          "praxis:Sicilian Defense"
+        ],
         "abweichung": 15
       },
       "steckbrief": [
@@ -1424,7 +1471,9 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": ["praxis:Sicilian Defense"],
+        "eroeffnungen": [
+          "praxis:Sicilian Defense"
+        ],
         "abweichung": 10
       },
       "steckbrief": [
@@ -1456,7 +1505,9 @@
       "stil": "draufgaenger",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": ["praxis:Scotch Game"],
+        "eroeffnungen": [
+          "praxis:Scotch Game"
+        ],
         "abweichung": 15
       },
       "steckbrief": [
@@ -1490,7 +1541,9 @@
       "stil": "universell",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": ["praxis:Queen's Pawn Game: London System"],
+        "eroeffnungen": [
+          "praxis:Queen's Pawn Game: London System"
+        ],
         "abweichung": 5
       },
       "steckbrief": [
@@ -1521,7 +1574,9 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": ["praxis:Ruy Lopez"],
+        "eroeffnungen": [
+          "praxis:Ruy Lopez"
+        ],
         "abweichung": 10
       },
       "steckbrief": [
@@ -1552,7 +1607,9 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": ["praxis:Ruy Lopez"],
+        "eroeffnungen": [
+          "praxis:Ruy Lopez"
+        ],
         "abweichung": 10
       },
       "steckbrief": [
@@ -1693,7 +1750,9 @@
       },
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": ["praxis:Italian Game"],
+        "eroeffnungen": [
+          "praxis:Italian Game"
+        ],
         "abweichung": 0
       },
       "steckbrief": [
@@ -2587,6 +2646,1266 @@
       "staerke": {
         "art": "bot",
         "bot": "ella"
+      },
+      "stil": "universell",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "universell"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.guenter",
+      "name": "figur.botGuenter.name",
+      "rolle": "herausforderer",
+      "temperament": "ehrgeizig",
+      "portraet": "portraets/bot-guenter.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "guenter"
+      },
+      "stil": "angreifer",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "angreifer"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.herrKuehn",
+      "name": "figur.botHerrKuehn.name",
+      "rolle": "herausforderer",
+      "temperament": "trocken",
+      "portraet": "portraets/bot-herr-kuehn.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "herr-kuehn"
+      },
+      "stil": "positionsspieler",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "positionsspieler"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.igor",
+      "name": "figur.botIgor.name",
+      "rolle": "herausforderer",
+      "temperament": "trocken",
+      "portraet": "portraets/bot-igor.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "igor"
+      },
+      "stil": "taktiker",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "taktiker"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.miriam",
+      "name": "figur.botMiriam.name",
+      "rolle": "herausforderer",
+      "temperament": "kuehl",
+      "portraet": "portraets/bot-miriam.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "miriam"
+      },
+      "stil": "verteidiger",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "verteidiger"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.samira",
+      "name": "figur.botSamira.name",
+      "rolle": "herausforderer",
+      "temperament": "frech",
+      "portraet": "portraets/bot-samira.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "samira"
+      },
+      "stil": "draufgaenger",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "draufgaenger"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.herrVogel",
+      "name": "figur.botHerrVogel.name",
+      "rolle": "herausforderer",
+      "temperament": "herzlich",
+      "portraet": "portraets/bot-herr-vogel.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "herr-vogel"
+      },
+      "stil": "vereinfacher",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "vereinfacher"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.herrHartmann",
+      "name": "figur.botHerrHartmann.name",
+      "rolle": "herausforderer",
+      "temperament": "kuehl",
+      "portraet": "portraets/bot-herr-hartmann.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "herr-hartmann"
+      },
+      "stil": "universell",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "universell"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.david",
+      "name": "figur.botDavid.name",
+      "rolle": "herausforderer",
+      "temperament": "herzlich",
+      "portraet": "portraets/bot-david.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "david"
+      },
+      "stil": "universell",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "universell"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.frauSommer",
+      "name": "figur.botFrauSommer.name",
+      "rolle": "herausforderer",
+      "temperament": "ehrgeizig",
+      "portraet": "portraets/bot-frau-sommer.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "frau-sommer"
+      },
+      "stil": "angreifer",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "angreifer"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.herrLorenz",
+      "name": "figur.botHerrLorenz.name",
+      "rolle": "herausforderer",
+      "temperament": "trocken",
+      "portraet": "portraets/bot-herr-lorenz.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "herr-lorenz"
+      },
+      "stil": "positionsspieler",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "positionsspieler"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.defne",
+      "name": "figur.botDefne.name",
+      "rolle": "herausforderer",
+      "temperament": "ehrgeizig",
+      "portraet": "portraets/bot-defne.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "defne"
+      },
+      "stil": "taktiker",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "taktiker"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.amaya",
+      "name": "figur.botAmaya.name",
+      "rolle": "herausforderer",
+      "temperament": "herzlich",
+      "portraet": "portraets/bot-amaya.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "amaya"
+      },
+      "stil": "verteidiger",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "verteidiger"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.elias",
+      "name": "figur.botElias.name",
+      "rolle": "herausforderer",
+      "temperament": "frech",
+      "portraet": "portraets/bot-elias.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "elias"
+      },
+      "stil": "draufgaenger",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "draufgaenger"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.frauWagner",
+      "name": "figur.botFrauWagner.name",
+      "rolle": "herausforderer",
+      "temperament": "trocken",
+      "portraet": "portraets/bot-frau-wagner.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "frau-wagner"
+      },
+      "stil": "vereinfacher",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "vereinfacher"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.fiona",
+      "name": "figur.botFiona.name",
+      "rolle": "herausforderer",
+      "temperament": "verschmitzt",
+      "portraet": "portraets/bot-fiona.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "fiona"
+      },
+      "stil": "universell",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "universell"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.juna",
+      "name": "figur.botJuna.name",
+      "rolle": "herausforderer",
+      "temperament": "kuehl",
+      "portraet": "portraets/bot-juna.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "juna"
+      },
+      "stil": "universell",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "universell"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.kiki",
+      "name": "figur.botKiki.name",
+      "rolle": "herausforderer",
+      "temperament": "frech",
+      "portraet": "portraets/bot-kiki.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "kiki"
+      },
+      "stil": "taktiker",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "taktiker"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.onkelOtto",
+      "name": "figur.botOnkelOtto.name",
+      "rolle": "herausforderer",
+      "temperament": "verschmitzt",
+      "portraet": "portraets/bot-onkel-otto.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "onkel-otto"
+      },
+      "stil": "taktiker",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "taktiker"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.tanteHilde",
+      "name": "figur.botTanteHilde.name",
+      "rolle": "herausforderer",
+      "temperament": "herzlich",
+      "portraet": "portraets/bot-tante-hilde.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "tante-hilde"
+      },
+      "stil": "verteidiger",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "verteidiger"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.bodo",
+      "name": "figur.botBodo.name",
+      "rolle": "herausforderer",
+      "temperament": "frech",
+      "portraet": "portraets/bot-bodo.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "bodo"
+      },
+      "stil": "angreifer",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "angreifer"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.mats",
+      "name": "figur.botMats.name",
+      "rolle": "herausforderer",
+      "temperament": "trocken",
+      "portraet": "portraets/bot-mats.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "mats"
+      },
+      "stil": "positionsspieler",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "positionsspieler"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.fmDuarte",
+      "name": "figur.botFmDuarte.name",
+      "rolle": "herausforderer",
+      "temperament": "ehrgeizig",
+      "portraet": "portraets/bot-fm-duarte.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "fm-duarte"
+      },
+      "stil": "angreifer",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "angreifer"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.imKraft",
+      "name": "figur.botImKraft.name",
+      "rolle": "herausforderer",
+      "temperament": "trocken",
+      "portraet": "portraets/bot-im-kraft.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "im-kraft"
+      },
+      "stil": "positionsspieler",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "positionsspieler"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.opaWalter",
+      "name": "figur.botOpaWalter.name",
+      "rolle": "herausforderer",
+      "temperament": "verschmitzt",
+      "portraet": "portraets/bot-opa-walter.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "opa-walter"
+      },
+      "stil": "taktiker",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "taktiker"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.wimOkafor",
+      "name": "figur.botWimOkafor.name",
+      "rolle": "herausforderer",
+      "temperament": "trocken",
+      "portraet": "portraets/bot-wim-okafor.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "wim-okafor"
+      },
+      "stil": "verteidiger",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "verteidiger"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.frauHoffmann",
+      "name": "figur.botFrauHoffmann.name",
+      "rolle": "herausforderer",
+      "temperament": "herzlich",
+      "portraet": "portraets/bot-frau-hoffmann.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "frau-hoffmann"
+      },
+      "stil": "draufgaenger",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "draufgaenger"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.gmIvanova",
+      "name": "figur.botGmIvanova.name",
+      "rolle": "herausforderer",
+      "temperament": "kuehl",
+      "portraet": "portraets/bot-gm-ivanova.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "gm-ivanova"
+      },
+      "stil": "vereinfacher",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "vereinfacher"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.gmBerglund",
+      "name": "figur.botGmBerglund.name",
+      "rolle": "herausforderer",
+      "temperament": "kuehl",
+      "portraet": "portraets/bot-gm-berglund.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "gm-berglund"
+      },
+      "stil": "universell",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "universell"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.doktorFalk",
+      "name": "figur.botDoktorFalk.name",
+      "rolle": "herausforderer",
+      "temperament": "ehrgeizig",
+      "portraet": "portraets/bot-doktor-falk.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "doktor-falk"
+      },
+      "stil": "angreifer",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "angreifer"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.gmNovak",
+      "name": "figur.botGmNovak.name",
+      "rolle": "herausforderer",
+      "temperament": "trocken",
+      "portraet": "portraets/bot-gm-novak.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "gm-novak"
+      },
+      "stil": "positionsspieler",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "positionsspieler"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.trainerMaier",
+      "name": "figur.botTrainerMaier.name",
+      "rolle": "herausforderer",
+      "temperament": "ehrgeizig",
+      "portraet": "portraets/bot-trainer-maier.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "trainer-maier"
+      },
+      "stil": "taktiker",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "taktiker"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.imBecker",
+      "name": "figur.botImBecker.name",
+      "rolle": "herausforderer",
+      "temperament": "trocken",
+      "portraet": "portraets/bot-im-becker.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "im-becker"
+      },
+      "stil": "verteidiger",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "verteidiger"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.wgmTanaka",
+      "name": "figur.botWgmTanaka.name",
+      "rolle": "herausforderer",
+      "temperament": "verschmitzt",
+      "portraet": "portraets/bot-wgm-tanaka.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "wgm-tanaka"
+      },
+      "stil": "draufgaenger",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "draufgaenger"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.frauProfReich",
+      "name": "figur.botFrauProfReich.name",
+      "rolle": "herausforderer",
+      "temperament": "trocken",
+      "portraet": "portraets/bot-frau-prof-reich.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "frau-prof-reich"
+      },
+      "stil": "vereinfacher",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "vereinfacher"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.gmOkoro",
+      "name": "figur.botGmOkoro.name",
+      "rolle": "herausforderer",
+      "temperament": "kuehl",
+      "portraet": "portraets/bot-gm-okoro.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "gm-okoro"
+      },
+      "stil": "universell",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "universell"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.imLindgren",
+      "name": "figur.botImLindgren.name",
+      "rolle": "herausforderer",
+      "temperament": "kuehl",
+      "portraet": "portraets/bot-im-lindgren.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "im-lindgren"
+      },
+      "stil": "universell",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "universell"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.ole",
+      "name": "figur.botOle.name",
+      "rolle": "herausforderer",
+      "temperament": "frech",
+      "portraet": "portraets/bot-ole.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "ole"
+      },
+      "stil": "angreifer",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "angreifer"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.arjun",
+      "name": "figur.botArjun.name",
+      "rolle": "herausforderer",
+      "temperament": "kuehl",
+      "portraet": "portraets/bot-arjun.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "arjun"
+      },
+      "stil": "taktiker",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "taktiker"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.nora",
+      "name": "figur.botNora.name",
+      "rolle": "herausforderer",
+      "temperament": "herzlich",
+      "portraet": "portraets/bot-nora.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "nora"
+      },
+      "stil": "verteidiger",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "verteidiger"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.melek",
+      "name": "figur.botMelek.name",
+      "rolle": "herausforderer",
+      "temperament": "frech",
+      "portraet": "portraets/bot-melek.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "melek"
+      },
+      "stil": "draufgaenger",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "draufgaenger"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.tarik",
+      "name": "figur.botTarik.name",
+      "rolle": "herausforderer",
+      "temperament": "trocken",
+      "portraet": "portraets/bot-tarik.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "tarik"
+      },
+      "stil": "vereinfacher",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "vereinfacher"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.bastian",
+      "name": "figur.botBastian.name",
+      "rolle": "herausforderer",
+      "temperament": "trocken",
+      "portraet": "portraets/bot-bastian.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "bastian"
+      },
+      "stil": "universell",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "universell"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.omaIlse",
+      "name": "figur.botOmaIlse.name",
+      "rolle": "herausforderer",
+      "temperament": "herzlich",
+      "portraet": "portraets/bot-oma-ilse.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "oma-ilse"
+      },
+      "stil": "universell",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "universell"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.herrYilmaz",
+      "name": "figur.botHerrYilmaz.name",
+      "rolle": "herausforderer",
+      "temperament": "verschmitzt",
+      "portraet": "portraets/bot-herr-yilmaz.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "herr-yilmaz"
+      },
+      "stil": "universell",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "universell"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.erik",
+      "name": "figur.botErik.name",
+      "rolle": "herausforderer",
+      "temperament": "frech",
+      "portraet": "portraets/bot-erik.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "erik"
+      },
+      "stil": "angreifer",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "angreifer"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.dennis",
+      "name": "figur.botDennis.name",
+      "rolle": "herausforderer",
+      "temperament": "kuehl",
+      "portraet": "portraets/bot-dennis.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "dennis"
+      },
+      "stil": "positionsspieler",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "positionsspieler"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.leyla",
+      "name": "figur.botLeyla.name",
+      "rolle": "herausforderer",
+      "temperament": "verschmitzt",
+      "portraet": "portraets/bot-leyla.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "leyla"
+      },
+      "stil": "taktiker",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "taktiker"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.mara",
+      "name": "figur.botMara.name",
+      "rolle": "herausforderer",
+      "temperament": "trocken",
+      "portraet": "portraets/bot-mara.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "mara"
+      },
+      "stil": "verteidiger",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "verteidiger"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.simon",
+      "name": "figur.botSimon.name",
+      "rolle": "herausforderer",
+      "temperament": "herzlich",
+      "portraet": "portraets/bot-simon.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "simon"
+      },
+      "stil": "draufgaenger",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "draufgaenger"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.opaHeinz",
+      "name": "figur.botOpaHeinz.name",
+      "rolle": "herausforderer",
+      "temperament": "herzlich",
+      "portraet": "portraets/bot-opa-heinz.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "opa-heinz"
+      },
+      "stil": "vereinfacher",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "vereinfacher"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.holger",
+      "name": "figur.botHolger.name",
+      "rolle": "herausforderer",
+      "temperament": "trocken",
+      "portraet": "portraets/bot-holger.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "holger"
+      },
+      "stil": "universell",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "universell"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.lars",
+      "name": "figur.botLars.name",
+      "rolle": "herausforderer",
+      "temperament": "trocken",
+      "portraet": "portraets/bot-lars.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "lars"
+      },
+      "stil": "universell",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "universell"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.katrin",
+      "name": "figur.botKatrin.name",
+      "rolle": "herausforderer",
+      "temperament": "frech",
+      "portraet": "portraets/bot-katrin.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "katrin"
+      },
+      "stil": "angreifer",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "angreifer"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.marco",
+      "name": "figur.botMarco.name",
+      "rolle": "herausforderer",
+      "temperament": "ehrgeizig",
+      "portraet": "portraets/bot-marco.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "marco"
+      },
+      "stil": "positionsspieler",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "positionsspieler"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.frauRomero",
+      "name": "figur.botFrauRomero.name",
+      "rolle": "herausforderer",
+      "temperament": "herzlich",
+      "portraet": "portraets/bot-frau-romero.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "frau-romero"
+      },
+      "stil": "taktiker",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "taktiker"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.nele",
+      "name": "figur.botNele.name",
+      "rolle": "herausforderer",
+      "temperament": "kuehl",
+      "portraet": "portraets/bot-nele.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "nele"
+      },
+      "stil": "verteidiger",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "verteidiger"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.johanna",
+      "name": "figur.botJohanna.name",
+      "rolle": "herausforderer",
+      "temperament": "frech",
+      "portraet": "portraets/bot-johanna.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "johanna"
+      },
+      "stil": "draufgaenger",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "draufgaenger"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.frauDemir",
+      "name": "figur.botFrauDemir.name",
+      "rolle": "herausforderer",
+      "temperament": "ehrgeizig",
+      "portraet": "portraets/bot-frau-demir.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "frau-demir"
+      },
+      "stil": "vereinfacher",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "vereinfacher"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.jana",
+      "name": "figur.botJana.name",
+      "rolle": "herausforderer",
+      "temperament": "herzlich",
+      "portraet": "portraets/bot-jana.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "jana"
+      },
+      "stil": "universell",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "universell"
+        }
+      ]
+    },
+    {
+      "kennung": "herausforderer.luca",
+      "name": "figur.botLuca.name",
+      "rolle": "herausforderer",
+      "temperament": "ehrgeizig",
+      "portraet": "portraets/bot-luca.svg",
+      "staerke": {
+        "art": "bot",
+        "bot": "luca"
       },
       "stil": "universell",
       "eroeffnung": {

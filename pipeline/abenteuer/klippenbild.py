@@ -31,8 +31,17 @@ from pathlib import Path
 
 from PIL import Image
 
-from pipeline.abenteuer import felsbahn, felsfuss, felsplastik, felstextur, klippenfels, klippenrolle
+from pipeline.abenteuer import (
+    felsbahn,
+    felsdecke,
+    felsfuss,
+    felsplastik,
+    felstextur,
+    klippenfels,
+    klippenrolle,
+)
 from pipeline.abenteuer.bodenraster import randnachbar
+from pipeline.abenteuer.felsbahn import WEICH_REIHEN
 from pipeline.abenteuer.kartenbau import GESPERRT, K, raster
 from pipeline.abenteuer.klippe import (
     HOEHE_STANDARD,
@@ -129,6 +138,9 @@ def _quelle(zeilen: list[str], x: int, y: int, reihe: int) -> tuple[int, int] | 
     liegt (das Ende eines Bands). Wand, Wasser, Leere und Kartenrand liefern keinen Boden.
     """
     richtungen = ((0, -1),) if reihe == REIHE_KANTE else ((-1, 0), (1, 0))
+    if reihe == REIHE_KANTE and y > 0 and zeilen[y - 1][x] == WAND and (hoch := hochseite(zeilen, x, y - 1)):
+        # Kante unter einer Seitenkante (Ende eines Plateaus, Summit City): Boden der Hochfläche daneben.
+        richtungen = ((-1 if hoch == "links" else 1, 0),)
     for dx, dy in richtungen:
         nx, ny = x + dx, y + dy
         if 0 <= ny < len(zeilen) and 0 <= nx < len(zeilen[ny]) and zeilen[ny][nx] not in GESPERRT:
@@ -147,16 +159,27 @@ def _flaeche_nach_boden(
     darüber bis an die Felskante fort; die Kante selbst (Wandmaske mit Umriss) bleibt.
     Beispiel: Wand unter Nadelstreu → über der gewellten Kante Nadelstreu statt eines Erdstreifens.
     Sonderfall: Fußreihen regelt ``_fuss_nach_boden`` (Boden darunter).
+    Gespiegelt an der Feldgrenze: Ein Pixel d Zeilen unter der Grenze zeigt den Boden d Zeilen
+    darüber. So kommt der ferne Rand des Nachbarfelds (Grasfransen eines Sandsaums, Canyonrand) nicht
+    an die Felskante.
     """
     px, wand, boden = schicht.load(), maske.load(), grund.load()
     for (x, y), feld in felder.items():
         if feld[1] == REIHE_FUSS or (quelle := _quelle(zeilen, x, y, feld[1])) is None:
             continue
-        dx, dy = quelle[0] * K, quelle[1] * K
         for b in range(y * K, y * K + K):
             for a in range(x * K, x * K + K):
                 if not wand[a, b] and px[a, b][3]:
-                    px[a, b] = boden[a + dx, b + dy]
+                    px[a, b] = boden[_gespiegelt(a, x, quelle[0]), _gespiegelt(b, y, quelle[1])]
+
+
+def _gespiegelt(wert: int, feld: int, richtung: int) -> int:
+    """Pixel im Nachbarfeld (Richtung -1, 0, 1), an der gemeinsamen Feldgrenze gespiegelt."""
+    if richtung < 0:
+        return feld * K - 1 - (wert - feld * K)
+    if richtung > 0:
+        return (feld + 1) * K + (feld * K + K - 1 - wert)
+    return wert
 
 
 def _umrisse(schicht: Image.Image, maske: Image.Image, felder: dict, umriss: tuple[int, ...]) -> None:
@@ -199,14 +222,54 @@ def _seitenwaende(grund: Image.Image, zeilen: list[str], szene: dict, satz: Kach
     for y, zeile in enumerate(zeilen):
         for x, z in enumerate(zeile):
             # Die Randspalten sind Kollision, keine Seitenkante im Bild.
-            hoch = hochseite(zeilen, x, y) if z == WAND and 0 < x < len(zeile) - 1 else None
+            seite = z == WAND and 0 < x < len(zeile) - 1 and not _weiche_stufe(zeilen, x, y)
+            hoch = hochseite(zeilen, x, y) if seite else None
             feld = klippenfeld(zeilen, x, y, gras, hoehe) if hoch else None
             if feld is None or feld[1] not in (REIHE_OBEN, REIHE_RAND):
                 continue
             variante = "gras" if feld[0] in SPALTEN["gras"] else "erde"
             fels = satz.kachel(vorhandene_fassung((SPALTEN[variante][1], REIHE_WAND), satz.hat))
             oben = RAND_AB if feld[1] == REIHE_RAND else 0
+            if oben and zeilen[y - 1][x + (1 if hoch == "links" else -1)] == WAND:
+                # Ecke unter einer Wand (Summit City, Plateau bei (25, 6)): Neben dem Bodenfeld über
+                # der Kante steht tief die Wand; die Seitenwand läuft bis an deren Fuß hinauf.
+                oben = 0
+                _seitenstreifen(grund, fels, (x, y - 1), hoch == "links", 0, satz.umriss)
+            _hochboden(grund, (x, y), -1 if hoch == "links" else 1, oben)
             _seitenstreifen(grund, fels, (x, y), hoch == "links", oben, satz.umriss)
+
+
+def _weiche_stufe(zeilen: list[str], x: int, y: int) -> bool:
+    """Ob (x, y) eine weiche Stufe der Hinterkante eines Blocks ist, keine Seitenkante.
+
+    Weich: Boden darüber, daneben Wand, deren Hinterkante höchstens ``felsbahn.WEICH_REIHEN`` Reihen
+    höher liegt. ``felsdecke`` zeichnet dort eine schräge Kante; ein Felsstreifen stand sonst als
+    Strich an jeder Stufe (Diner-Riegel, Restbefund 2.12.2026). Höhere Sprünge bleiben Ecken.
+    """
+    if y == 0 or zeilen[y - 1][x] == WAND:
+        return False
+    for n in (x - 1, x + 1):
+        hoehe = 0
+        while y - hoehe >= 0 and zeilen[y - hoehe][n] == WAND:
+            hoehe += 1
+        if 0 < hoehe <= WEICH_REIHEN and y - hoehe >= 0:
+            return True
+    return False
+
+
+def _hochboden(grund: Image.Image, feld: tuple[int, int], richtung: int, oben: int) -> None:
+    """Die Seitenkante zeigt oben den Boden der Hochfläche daneben, gespiegelt an der Feldgrenze.
+
+    Warum (Restbefund 2.12.2026, Summit City): Die Seitenkante zeigte die Hochfläche der Szene
+    (Wiese), auch wenn das Plateau daneben Felsboden ist; das Plateau ging so ohne Felswand in die
+    Wiese über. Jetzt reicht der Boden des Plateaus bis an den Felsstreifen der Seitenwand.
+    """
+    x0, y0, px = feld[0] * K, feld[1] * K, grund.load()
+    for b in range(y0 + oben, y0 + K):
+        for a in range(x0, x0 + K):
+            quelle = x0 - 1 - (a - x0) if richtung < 0 else x0 + K + (x0 + K - 1 - a)
+            if 0 <= quelle < grund.width:
+                px[a, b] = px[quelle, b]
 
 
 def _seitenstreifen(
@@ -248,7 +311,7 @@ def _gewachsener_fels(
         for band in klippenrolle.baender(tuple(zeilen), hoehe)
     ]
     liste = felsbahn.bahnspalten([b for b in baender if b], szene["karte"])
-    felsbahn.ziehe(schicht, maske, grund, liste)
+    felsbahn.ziehe(schicht, maske, grund, liste, zeilen)
     wand = vorhandene_fassung((SPALTEN["erde"][1], REIHE_WAND), satz.hat)
     gestein = felstextur.GESTEIN_JE_BOGEN.get(klippenbogen(szene, privat), "erde")
     fels = felstextur.felsbild(gestein, szene["karte"], satz.kachel(wand), satz.umriss)
@@ -295,6 +358,9 @@ def veredle(szene: dict, grund: Image.Image, privat: Path) -> Image.Image:
     if szene.get("kante") != "klippe":
         return grund
     zeilen, satz = gezeichnetes_raster(szene), kachelsatz(szene, privat)
+    if satz.art == "fels":  # Hinterkante dicker Blöcke schräg (Restbefund 2.12.2026)
+        hoehe = int(szene.get("klippenhoehe", HOEHE_STANDARD))
+        felsdecke.glaette(grund, zeilen, grasboden(szene), hoehe, szene["karte"])
     felder = wandfelder(szene, zeilen, satz)
     schicht, maske = _wandschicht(grund.size, felder, satz)
     _fuss_nach_boden(schicht, maske, grund, zeilen, szene, felder)
@@ -308,6 +374,8 @@ def veredle(szene: dict, grund: Image.Image, privat: Path) -> Image.Image:
         _fussschatten(grund, zeilen, felder)
     else:
         _gewachsener_fels(szene, grund, (schicht, maske), zeilen, (felder, rollen), satz, privat)
+    gras = grasboden(szene)
     for x, y, feld in treppenfelder(zeilen, strassenzeichen(szene)):
-        grund.alpha_composite(satz.kachel(feld), (x * K, y * K))
+        kachel = satz.kachel(feld) if zeilen[y][x] in gras else felsfuss.ohne_grasfuss(satz.kachel(feld))
+        grund.alpha_composite(kachel, (x * K, y * K))
     return grund

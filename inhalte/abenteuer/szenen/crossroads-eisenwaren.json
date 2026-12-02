@@ -1,0 +1,127 @@
+{
+  "karte": "crossroads.eisenwaren",
+  "datei": "karten/crossroads-eisenwaren.json",
+  "art": "innen",
+  "beschreibung": "Der Eisenwarenladen an der Kreuzung (Bot-Welle 7, Bastian), 14 × 11: helle Wände, Dielen. An der Nordwand der Werkzeugschrank, die Lochwand mit Säge und Hammer, drei Lagerregale mit Schrauben und Dosen und der zweite Werkzeugschrank. Rechts die Theke mit der Kasse, dahinter Bastian, der zwischen zwei Kunden Varianten im Kopf nachspielt. Links vorn die Werkzeugkiste und Kartons der neuen Lieferung, rechts vorn eine Leiter und Farbdosen. Die gläserne Doppeltür liegt wie außen im linken Drittel der Südwand.",
+  "wand": "hellgrau",
+  "boden": "dielen",
+  "zustand": ["gebraucht", "neu"],
+  "stil": ["einfach", "industrie", "rustikal", "klassisch", "modern"],
+  "raster": [
+    "##############",
+    "##############",
+    "##############",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "###..#########"
+  ],
+  "objekte": [
+    {
+      "moebel": "cc13GlastuerSuedDoppel",
+      "feld": [3, 10],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "cc4Fussmatte",
+      "feld": [3, 9],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "cc4Fussmatte",
+      "feld": [4, 9],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "pd6Werkzeugschrank",
+      "feld": [1, 1]
+    },
+    {
+      "moebel": "rv27Lochwand",
+      "feld": [3, 1],
+      "an_wand": true,
+      "versatz": [0, 2],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "mf9Vorrat100",
+      "feld": [7, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "mf9Vorrat105",
+      "feld": [8, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "mf9Vorrat99",
+      "feld": [9, 1],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "pd9Werkzeugschrank2",
+      "feld": [11, 2]
+    },
+    {
+      "moebel": "sc7Theke",
+      "feld": [9, 5],
+      "id": "tresen"
+    },
+    {
+      "moebel": "rv5Kasse",
+      "auf": "tresen",
+      "versatz": [12, 0]
+    },
+    {
+      "moebel": "rv8Werkzeugkiste",
+      "feld": [1, 7]
+    },
+    {
+      "moebel": "cc4Karton",
+      "feld": [1, 5]
+    },
+    {
+      "moebel": "rv5Leiter",
+      "feld": [12, 6]
+    },
+    {
+      "moebel": "rv8Farbdose",
+      "feld": [11, 9]
+    },
+    {
+      "moebel": "rv8Farbdose",
+      "feld": [12, 9]
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [3, 9],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "eisenwarenAusgang",
+      "feld": [3, 10]
+    },
+    {
+      "name": "eisenwarenAusgang",
+      "feld": [4, 10]
+    }
+  ],
+  "figuren": [
+    {
+      "name": "botBastian",
+      "feld": [10, 3]
+    }
+  ],
+  "belebung": []
+}

@@ -24,6 +24,7 @@ from typing import NamedTuple
 
 from PIL import Image
 
+from pipeline.abenteuer.kartenbau import K
 from pipeline.abenteuer.klippenfels import getoent, rauschen, streuwert
 
 TAUSEND = 1000
@@ -55,6 +56,9 @@ PFLANZEN = (
 RITZE = ("H.H", ".M.", "DM.")
 GRUEN = {"H": (128, 160, 72, 255), "M": (88, 124, 56, 255), "D": (56, 84, 44, 255)}
 TROCKEN = {"H": (184, 164, 96, 255), "M": (146, 126, 70, 255), "D": (104, 88, 52, 255)}
+# Grasfuß der Treppenkachel (``ohne_grasfuss``): so viel heller als Rot muss Grün sein, damit ein
+# Pixel als Gras gilt; so viele Pixelzeilen unten können Grasfuß sein.
+GRUENABSTAND, GRASFUSS = 15, 5
 
 
 class Fuss(NamedTuple):
@@ -199,3 +203,24 @@ def _setze(px, grund: Image.Image, bild: tuple[str, ...], fuss: tuple[int, int],
             x, y = x0 + dx, y0 + dy
             if z in farben and 0 <= x < grund.width and 0 <= y < grund.height:
                 px[x, y] = farben[z]
+
+
+def ohne_grasfuss(kachel: Image.Image) -> Image.Image:
+    """Die Treppenkachel ohne ihren Grasfuß (Restbefund 2.12.2026, Zedernpfad).
+
+    Warum: Die unterste Treppenkachel des Bogens steht auf einem Grasbüschel mit dunklem Umriss.
+    Führt die Treppe einen Erdweg durch eine Wand im Nadelwald, standen so grüne Büschel an den
+    Treppenwangen. Ohne Gras im Treppenfeld werden die grünen Pixel und ihr Umriss im Fußstreifen
+    durchsichtig; dort zeigt sich der Weg darunter.
+    Beispiel: Zedernpfad (109, 12), Erdweg → Stufen ohne Grasfuß.
+    """
+    neu = kachel.copy()
+    px = neu.load()
+    for b in range(K):
+        for a in range(K):
+            r, g, bl, alpha = px[a, b]
+            gruen = alpha and g > r + GRUENABSTAND and g > bl
+            umriss = alpha and b >= K - GRASFUSS and bl > r and bl > g - GRUENABSTAND
+            if gruen or umriss:
+                px[a, b] = (0, 0, 0, 0)
+    return neu

@@ -427,6 +427,7 @@
     }
   ],
   "figuren": [
+    { "name": "botHerrVogel", "feld": [27, 20] },
     {
       "name": "delphine",
       "feld": [9, 24],

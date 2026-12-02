@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 115,
+ "nextobjectid": 116,
  "layers": [
   {
    "id": 1,
@@ -1831,6 +1831,17 @@
     },
     {
      "id": 5,
+     "name": "botSimon",
+     "type": "figur",
+     "x": 256,
+     "y": 224,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 6,
      "name": "slick",
      "type": "figur",
      "x": 96,
@@ -1841,7 +1852,7 @@
      "visible": true
     },
     {
-     "id": 6,
+     "id": 7,
      "name": "ray",
      "type": "figur",
      "x": 304,
@@ -1852,7 +1863,7 @@
      "visible": true
     },
     {
-     "id": 7,
+     "id": 8,
      "name": "tamsin",
      "type": "figur",
      "x": 144,
@@ -1875,7 +1886,7 @@
      ]
     },
     {
-     "id": 8,
+     "id": 9,
      "name": "zuschauer",
      "type": "statist",
      "x": 160,
@@ -1908,7 +1919,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 10,
      "name": "wettender",
      "type": "statist",
      "x": 336,
@@ -1941,7 +1952,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 11,
      "name": "rv18GelaenderOben",
      "type": "moebel",
      "x": 80,
@@ -1955,29 +1966,6 @@
        "name": "tiefe",
        "type": "int",
        "value": 72
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 11,
-     "name": "rv18GelaenderUnten",
-     "type": "moebel",
-     "x": 80,
-     "y": 336,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 344
       },
       {
        "name": "kollision",
@@ -1988,10 +1976,10 @@
     },
     {
      "id": 12,
-     "name": "rv18GelaenderOben",
+     "name": "rv18GelaenderUnten",
      "type": "moebel",
-     "x": 96,
-     "y": 64,
+     "x": 80,
+     "y": 336,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2000,7 +1988,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 344
       },
       {
        "name": "kollision",
@@ -2011,6 +1999,29 @@
     },
     {
      "id": 13,
+     "name": "rv18GelaenderOben",
+     "type": "moebel",
+     "x": 96,
+     "y": 64,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 72
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 14,
      "name": "rv18GelaenderUnten",
      "type": "moebel",
      "x": 96,
@@ -2033,7 +2044,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "rv18GelaenderOben",
      "type": "moebel",
      "x": 112,
@@ -2047,29 +2058,6 @@
        "name": "tiefe",
        "type": "int",
        "value": 72
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 15,
-     "name": "rv18GelaenderUnten",
-     "type": "moebel",
-     "x": 112,
-     "y": 336,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 344
       },
       {
        "name": "kollision",
@@ -2080,10 +2068,10 @@
     },
     {
      "id": 16,
-     "name": "rv18GelaenderOben",
+     "name": "rv18GelaenderUnten",
      "type": "moebel",
-     "x": 128,
-     "y": 64,
+     "x": 112,
+     "y": 336,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2092,7 +2080,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 344
       },
       {
        "name": "kollision",
@@ -2103,6 +2091,29 @@
     },
     {
      "id": 17,
+     "name": "rv18GelaenderOben",
+     "type": "moebel",
+     "x": 128,
+     "y": 64,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 72
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 18,
      "name": "rv18GelaenderUnten",
      "type": "moebel",
      "x": 128,
@@ -2125,7 +2136,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 19,
      "name": "rv18GelaenderOben",
      "type": "moebel",
      "x": 144,
@@ -2139,29 +2150,6 @@
        "name": "tiefe",
        "type": "int",
        "value": 72
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 19,
-     "name": "rv18GelaenderUnten",
-     "type": "moebel",
-     "x": 144,
-     "y": 336,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 344
       },
       {
        "name": "kollision",
@@ -2172,10 +2160,10 @@
     },
     {
      "id": 20,
-     "name": "rv18GelaenderOben",
+     "name": "rv18GelaenderUnten",
      "type": "moebel",
-     "x": 160,
-     "y": 64,
+     "x": 144,
+     "y": 336,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2184,7 +2172,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 344
       },
       {
        "name": "kollision",
@@ -2195,6 +2183,29 @@
     },
     {
      "id": 21,
+     "name": "rv18GelaenderOben",
+     "type": "moebel",
+     "x": 160,
+     "y": 64,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 72
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 22,
      "name": "rv18GelaenderUnten",
      "type": "moebel",
      "x": 160,
@@ -2217,7 +2228,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 23,
      "name": "rv18GelaenderOben",
      "type": "moebel",
      "x": 176,
@@ -2240,7 +2251,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 24,
      "name": "rv18GelaenderUnten",
      "type": "moebel",
      "x": 176,
@@ -2254,29 +2265,6 @@
        "name": "tiefe",
        "type": "int",
        "value": 344
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 24,
-     "name": "rv18GelaenderOben",
-     "type": "moebel",
-     "x": 192,
-     "y": 64,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 72
       },
       {
        "name": "kollision",
@@ -2289,7 +2277,7 @@
      "id": 25,
      "name": "rv18GelaenderOben",
      "type": "moebel",
-     "x": 208,
+     "x": 192,
      "y": 64,
      "width": 16,
      "height": 16,
@@ -2312,7 +2300,7 @@
      "id": 26,
      "name": "rv18GelaenderOben",
      "type": "moebel",
-     "x": 224,
+     "x": 208,
      "y": 64,
      "width": 16,
      "height": 16,
@@ -2335,7 +2323,7 @@
      "id": 27,
      "name": "rv18GelaenderOben",
      "type": "moebel",
-     "x": 240,
+     "x": 224,
      "y": 64,
      "width": 16,
      "height": 16,
@@ -2356,6 +2344,29 @@
     },
     {
      "id": 28,
+     "name": "rv18GelaenderOben",
+     "type": "moebel",
+     "x": 240,
+     "y": 64,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 72
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 29,
      "name": "rv18GelaenderUnten",
      "type": "moebel",
      "x": 240,
@@ -2378,7 +2389,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 30,
      "name": "rv18GelaenderOben",
      "type": "moebel",
      "x": 256,
@@ -2392,29 +2403,6 @@
        "name": "tiefe",
        "type": "int",
        "value": 72
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 30,
-     "name": "rv18GelaenderUnten",
-     "type": "moebel",
-     "x": 256,
-     "y": 336,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 344
       },
       {
        "name": "kollision",
@@ -2425,10 +2413,10 @@
     },
     {
      "id": 31,
-     "name": "rv18GelaenderOben",
+     "name": "rv18GelaenderUnten",
      "type": "moebel",
-     "x": 272,
-     "y": 64,
+     "x": 256,
+     "y": 336,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2437,7 +2425,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 344
       },
       {
        "name": "kollision",
@@ -2448,6 +2436,29 @@
     },
     {
      "id": 32,
+     "name": "rv18GelaenderOben",
+     "type": "moebel",
+     "x": 272,
+     "y": 64,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 72
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 33,
      "name": "rv18GelaenderUnten",
      "type": "moebel",
      "x": 272,
@@ -2470,7 +2481,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 34,
      "name": "rv18GelaenderOben",
      "type": "moebel",
      "x": 288,
@@ -2484,29 +2495,6 @@
        "name": "tiefe",
        "type": "int",
        "value": 72
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 34,
-     "name": "rv18GelaenderUnten",
-     "type": "moebel",
-     "x": 288,
-     "y": 336,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 344
       },
       {
        "name": "kollision",
@@ -2517,10 +2505,10 @@
     },
     {
      "id": 35,
-     "name": "rv18GelaenderOben",
+     "name": "rv18GelaenderUnten",
      "type": "moebel",
-     "x": 304,
-     "y": 64,
+     "x": 288,
+     "y": 336,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2529,7 +2517,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 344
       },
       {
        "name": "kollision",
@@ -2540,6 +2528,29 @@
     },
     {
      "id": 36,
+     "name": "rv18GelaenderOben",
+     "type": "moebel",
+     "x": 304,
+     "y": 64,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 72
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 37,
      "name": "rv18GelaenderUnten",
      "type": "moebel",
      "x": 304,
@@ -2562,7 +2573,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 38,
      "name": "rv18GelaenderOben",
      "type": "moebel",
      "x": 320,
@@ -2585,7 +2596,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 39,
      "name": "rv18GelaenderUnten",
      "type": "moebel",
      "x": 320,
@@ -2608,33 +2619,10 @@
      ]
     },
     {
-     "id": 39,
+     "id": 40,
      "name": "sd6RelingSeiteLinks",
      "type": "moebel",
      "x": 0,
-     "y": 160,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 168
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 40,
-     "name": "sd6RelingSeiteRechts",
-     "type": "moebel",
-     "x": 400,
      "y": 160,
      "width": 16,
      "height": 16,
@@ -2655,10 +2643,10 @@
     },
     {
      "id": 41,
-     "name": "sd6RelingSeiteLinks",
+     "name": "sd6RelingSeiteRechts",
      "type": "moebel",
-     "x": 0,
-     "y": 176,
+     "x": 400,
+     "y": 160,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2667,7 +2655,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 184
+       "value": 168
       },
       {
        "name": "kollision",
@@ -2678,9 +2666,9 @@
     },
     {
      "id": 42,
-     "name": "sd6RelingSeiteRechts",
+     "name": "sd6RelingSeiteLinks",
      "type": "moebel",
-     "x": 400,
+     "x": 0,
      "y": 176,
      "width": 16,
      "height": 16,
@@ -2701,10 +2689,10 @@
     },
     {
      "id": 43,
-     "name": "sd6RelingSeiteLinks",
+     "name": "sd6RelingSeiteRechts",
      "type": "moebel",
-     "x": 0,
-     "y": 192,
+     "x": 400,
+     "y": 176,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2713,7 +2701,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 200
+       "value": 184
       },
       {
        "name": "kollision",
@@ -2724,9 +2712,9 @@
     },
     {
      "id": 44,
-     "name": "sd6RelingSeiteRechts",
+     "name": "sd6RelingSeiteLinks",
      "type": "moebel",
-     "x": 400,
+     "x": 0,
      "y": 192,
      "width": 16,
      "height": 16,
@@ -2747,10 +2735,10 @@
     },
     {
      "id": 45,
-     "name": "sd6RelingSeiteLinks",
+     "name": "sd6RelingSeiteRechts",
      "type": "moebel",
-     "x": 0,
-     "y": 208,
+     "x": 400,
+     "y": 192,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2759,7 +2747,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 216
+       "value": 200
       },
       {
        "name": "kollision",
@@ -2770,9 +2758,9 @@
     },
     {
      "id": 46,
-     "name": "sd6RelingSeiteRechts",
+     "name": "sd6RelingSeiteLinks",
      "type": "moebel",
-     "x": 400,
+     "x": 0,
      "y": 208,
      "width": 16,
      "height": 16,
@@ -2793,10 +2781,10 @@
     },
     {
      "id": 47,
-     "name": "sd6RelingSeiteLinks",
+     "name": "sd6RelingSeiteRechts",
      "type": "moebel",
-     "x": 0,
-     "y": 224,
+     "x": 400,
+     "y": 208,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2805,7 +2793,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 232
+       "value": 216
       },
       {
        "name": "kollision",
@@ -2816,9 +2804,9 @@
     },
     {
      "id": 48,
-     "name": "sd6RelingSeiteRechts",
+     "name": "sd6RelingSeiteLinks",
      "type": "moebel",
-     "x": 400,
+     "x": 0,
      "y": 224,
      "width": 16,
      "height": 16,
@@ -2839,6 +2827,29 @@
     },
     {
      "id": 49,
+     "name": "sd6RelingSeiteRechts",
+     "type": "moebel",
+     "x": 400,
+     "y": 224,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 232
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 50,
      "name": "sd6RelingSeiteLinks",
      "type": "moebel",
      "x": 0,
@@ -2861,7 +2872,7 @@
      ]
     },
     {
-     "id": 50,
+     "id": 51,
      "name": "sd6RelingSeiteRechts",
      "type": "moebel",
      "x": 400,
@@ -2884,7 +2895,7 @@
      ]
     },
     {
-     "id": 51,
+     "id": 52,
      "name": "rv18SchraegzaunObenLinks",
      "type": "moebel",
      "x": 0,
@@ -2907,7 +2918,7 @@
      ]
     },
     {
-     "id": 52,
+     "id": 53,
      "name": "rv18SchraegzaunObenRechts",
      "type": "moebel",
      "x": 336,
@@ -2930,7 +2941,7 @@
      ]
     },
     {
-     "id": 53,
+     "id": 54,
      "name": "rv18SchraegzaunUntenLinks",
      "type": "moebel",
      "x": 0,
@@ -2953,7 +2964,7 @@
      ]
     },
     {
-     "id": 54,
+     "id": 55,
      "name": "rv18SchraegzaunUntenRechts",
      "type": "moebel",
      "x": 336,
@@ -2976,7 +2987,7 @@
      ]
     },
     {
-     "id": 55,
+     "id": 56,
      "name": "rv27Gedenktafel",
      "type": "moebel",
      "x": 192,
@@ -2999,7 +3010,7 @@
      ]
     },
     {
-     "id": 56,
+     "id": 57,
      "name": "rv5BankLang",
      "type": "moebel",
      "x": 144,
@@ -3022,7 +3033,7 @@
      ]
     },
     {
-     "id": 57,
+     "id": 58,
      "name": "rv5BankLang",
      "type": "moebel",
      "x": 224,
@@ -3045,7 +3056,7 @@
      ]
     },
     {
-     "id": 58,
+     "id": 59,
      "name": "rv8Holztisch",
      "type": "moebel",
      "x": 48,
@@ -3078,33 +3089,10 @@
      ]
     },
     {
-     "id": 59,
-     "name": "rv5Brett",
-     "type": "moebel",
-     "x": 59,
-     "y": 141,
-     "width": 12,
-     "height": 9,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 153
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
      "id": 60,
      "name": "rv5Brett",
      "type": "moebel",
-     "x": 86,
+     "x": 59,
      "y": 141,
      "width": 12,
      "height": 9,
@@ -3125,6 +3113,29 @@
     },
     {
      "id": 61,
+     "name": "rv5Brett",
+     "type": "moebel",
+     "x": 86,
+     "y": 141,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 153
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 62,
      "name": "rv5StuhlVorn",
      "type": "moebel",
      "x": 56,
@@ -3138,29 +3149,6 @@
        "name": "tiefe",
        "type": "int",
        "value": 136
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 62,
-     "name": "rv5StuhlRuecken",
-     "type": "moebel",
-     "x": 56,
-     "y": 144,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 168
       },
       {
        "name": "kollision",
@@ -3171,6 +3159,29 @@
     },
     {
      "id": 63,
+     "name": "rv5StuhlRuecken",
+     "type": "moebel",
+     "x": 56,
+     "y": 144,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 168
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 64,
      "name": "rv5StuhlVorn",
      "type": "moebel",
      "x": 84,
@@ -3193,7 +3204,7 @@
      ]
     },
     {
-     "id": 64,
+     "id": 65,
      "name": "rv5StuhlRuecken",
      "type": "moebel",
      "x": 84,
@@ -3216,7 +3227,7 @@
      ]
     },
     {
-     "id": 65,
+     "id": 66,
      "name": "rv8Holztisch",
      "type": "moebel",
      "x": 304,
@@ -3249,7 +3260,7 @@
      ]
     },
     {
-     "id": 66,
+     "id": 67,
      "name": "rv5Brett",
      "type": "moebel",
      "x": 315,
@@ -3272,7 +3283,7 @@
      ]
     },
     {
-     "id": 67,
+     "id": 68,
      "name": "rv5Brett",
      "type": "moebel",
      "x": 342,
@@ -3295,7 +3306,7 @@
      ]
     },
     {
-     "id": 68,
+     "id": 69,
      "name": "rv5StuhlVorn",
      "type": "moebel",
      "x": 312,
@@ -3309,29 +3320,6 @@
        "name": "tiefe",
        "type": "int",
        "value": 136
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 69,
-     "name": "rv5StuhlRuecken",
-     "type": "moebel",
-     "x": 312,
-     "y": 144,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 168
       },
       {
        "name": "kollision",
@@ -3342,6 +3330,29 @@
     },
     {
      "id": 70,
+     "name": "rv5StuhlRuecken",
+     "type": "moebel",
+     "x": 312,
+     "y": 144,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 168
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 71,
      "name": "rv5StuhlVorn",
      "type": "moebel",
      "x": 340,
@@ -3364,7 +3375,7 @@
      ]
     },
     {
-     "id": 71,
+     "id": 72,
      "name": "rv5StuhlRuecken",
      "type": "moebel",
      "x": 340,
@@ -3387,7 +3398,7 @@
      ]
     },
     {
-     "id": 72,
+     "id": 73,
      "name": "rv8Holztisch",
      "type": "moebel",
      "x": 48,
@@ -3420,7 +3431,7 @@
      ]
     },
     {
-     "id": 73,
+     "id": 74,
      "name": "rv5Brett",
      "type": "moebel",
      "x": 59,
@@ -3443,7 +3454,7 @@
      ]
     },
     {
-     "id": 74,
+     "id": 75,
      "name": "rv5Brett",
      "type": "moebel",
      "x": 86,
@@ -3466,7 +3477,7 @@
      ]
     },
     {
-     "id": 75,
+     "id": 76,
      "name": "rv5StuhlVorn",
      "type": "moebel",
      "x": 56,
@@ -3480,29 +3491,6 @@
        "name": "tiefe",
        "type": "int",
        "value": 264
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 76,
-     "name": "rv5StuhlRuecken",
-     "type": "moebel",
-     "x": 56,
-     "y": 272,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 296
       },
       {
        "name": "kollision",
@@ -3513,6 +3501,29 @@
     },
     {
      "id": 77,
+     "name": "rv5StuhlRuecken",
+     "type": "moebel",
+     "x": 56,
+     "y": 272,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 296
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 78,
      "name": "rv5StuhlVorn",
      "type": "moebel",
      "x": 84,
@@ -3535,7 +3546,7 @@
      ]
     },
     {
-     "id": 78,
+     "id": 79,
      "name": "rv5StuhlRuecken",
      "type": "moebel",
      "x": 84,
@@ -3558,7 +3569,7 @@
      ]
     },
     {
-     "id": 79,
+     "id": 80,
      "name": "rv8Holztisch",
      "type": "moebel",
      "x": 304,
@@ -3591,7 +3602,7 @@
      ]
     },
     {
-     "id": 80,
+     "id": 81,
      "name": "rv5Brett",
      "type": "moebel",
      "x": 315,
@@ -3614,7 +3625,7 @@
      ]
     },
     {
-     "id": 81,
+     "id": 82,
      "name": "rv5Brett",
      "type": "moebel",
      "x": 342,
@@ -3637,7 +3648,7 @@
      ]
     },
     {
-     "id": 82,
+     "id": 83,
      "name": "rv5StuhlVorn",
      "type": "moebel",
      "x": 312,
@@ -3651,29 +3662,6 @@
        "name": "tiefe",
        "type": "int",
        "value": 264
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 83,
-     "name": "rv5StuhlRuecken",
-     "type": "moebel",
-     "x": 312,
-     "y": 272,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 296
       },
       {
        "name": "kollision",
@@ -3684,6 +3672,29 @@
     },
     {
      "id": 84,
+     "name": "rv5StuhlRuecken",
+     "type": "moebel",
+     "x": 312,
+     "y": 272,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 296
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 85,
      "name": "rv5StuhlVorn",
      "type": "moebel",
      "x": 340,
@@ -3706,7 +3717,7 @@
      ]
     },
     {
-     "id": 85,
+     "id": 86,
      "name": "rv5StuhlRuecken",
      "type": "moebel",
      "x": 340,
@@ -3729,7 +3740,7 @@
      ]
     },
     {
-     "id": 86,
+     "id": 87,
      "name": "rv5Limonade",
      "type": "moebel",
      "x": 192,
@@ -3752,33 +3763,10 @@
      ]
     },
     {
-     "id": 87,
-     "name": "wzPflanze",
-     "type": "moebel",
-     "x": 304,
-     "y": 288,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 312
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
      "id": 88,
      "name": "wzPflanze",
      "type": "moebel",
-     "x": 96,
+     "x": 304,
      "y": 288,
      "width": 16,
      "height": 32,
@@ -3802,6 +3790,29 @@
      "name": "wzPflanze",
      "type": "moebel",
      "x": 96,
+     "y": 288,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 312
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 90,
+     "name": "wzPflanze",
+     "type": "moebel",
+     "x": 96,
      "y": 96,
      "width": 16,
      "height": 32,
@@ -3821,7 +3832,7 @@
      ]
     },
     {
-     "id": 90,
+     "id": 91,
      "name": "wzPflanze",
      "type": "moebel",
      "x": 304,
@@ -3844,7 +3855,7 @@
      ]
     },
     {
-     "id": 91,
+     "id": 92,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 208,
@@ -3867,7 +3878,7 @@
      ]
     },
     {
-     "id": 92,
+     "id": 93,
      "name": "rv14FigurWeissTurm",
      "type": "moebel",
      "x": 144,
@@ -3890,7 +3901,7 @@
      ]
     },
     {
-     "id": 93,
+     "id": 94,
      "name": "rv14FigurWeissKoenig",
      "type": "moebel",
      "x": 176,
@@ -3913,7 +3924,7 @@
      ]
     },
     {
-     "id": 94,
+     "id": 95,
      "name": "rv14FigurWeissBauer",
      "type": "moebel",
      "x": 160,
@@ -3936,7 +3947,7 @@
      ]
     },
     {
-     "id": 95,
+     "id": 96,
      "name": "rv14FigurWeissBauer",
      "type": "moebel",
      "x": 192,
@@ -3959,7 +3970,7 @@
      ]
     },
     {
-     "id": 96,
+     "id": 97,
      "name": "rv14FigurWeissSpringer",
      "type": "moebel",
      "x": 208,
@@ -3982,7 +3993,7 @@
      ]
     },
     {
-     "id": 97,
+     "id": 98,
      "name": "rv14FigurWeissBauer",
      "type": "moebel",
      "x": 176,
@@ -4005,7 +4016,7 @@
      ]
     },
     {
-     "id": 98,
+     "id": 99,
      "name": "rv14FigurSchwarzTurm",
      "type": "moebel",
      "x": 160,
@@ -4028,7 +4039,7 @@
      ]
     },
     {
-     "id": 99,
+     "id": 100,
      "name": "rv14FigurSchwarzKoenig",
      "type": "moebel",
      "x": 192,
@@ -4051,7 +4062,7 @@
      ]
     },
     {
-     "id": 100,
+     "id": 101,
      "name": "rv14FigurSchwarzBauer",
      "type": "moebel",
      "x": 176,
@@ -4074,7 +4085,7 @@
      ]
     },
     {
-     "id": 101,
+     "id": 102,
      "name": "rv14FigurSchwarzBauer",
      "type": "moebel",
      "x": 208,
@@ -4097,7 +4108,7 @@
      ]
     },
     {
-     "id": 102,
+     "id": 103,
      "name": "rv14FigurSchwarzBauer",
      "type": "moebel",
      "x": 192,
@@ -4120,7 +4131,7 @@
      ]
     },
     {
-     "id": 103,
+     "id": 104,
      "name": "rv14FigurSchwarzLaeufer",
      "type": "moebel",
      "x": 224,
@@ -4143,7 +4154,7 @@
      ]
     },
     {
-     "id": 104,
+     "id": 105,
      "name": "rv15BankLangSenkrecht",
      "type": "moebel",
      "x": 48,
@@ -4166,7 +4177,7 @@
      ]
     },
     {
-     "id": 105,
+     "id": 106,
      "name": "rv15BankLangSenkrecht",
      "type": "moebel",
      "x": 352,
@@ -4189,7 +4200,7 @@
      ]
     },
     {
-     "id": 106,
+     "id": 107,
      "name": "rv14FigurWeissLaeufer",
      "type": "moebel",
      "x": 224,
@@ -4212,7 +4223,7 @@
      ]
     },
     {
-     "id": 107,
+     "id": 108,
      "name": "rv14FigurSchwarzSpringer",
      "type": "moebel",
      "x": 240,
@@ -4235,7 +4246,7 @@
      ]
     },
     {
-     "id": 108,
+     "id": 109,
      "name": "rv14FigurentruheA",
      "type": "moebel",
      "x": 112,
@@ -4258,7 +4269,7 @@
      ]
     },
     {
-     "id": 109,
+     "id": 110,
      "name": "rv14FigurentruheB",
      "type": "moebel",
      "x": 272,
@@ -4281,7 +4292,7 @@
      ]
     },
     {
-     "id": 110,
+     "id": 111,
      "name": "rv18PavillonEingang",
      "type": "moebel",
      "x": 192,
@@ -4309,33 +4320,10 @@
      ]
     },
     {
-     "id": 111,
-     "name": "wzPflanze",
-     "type": "moebel",
-     "x": 32,
-     "y": 144,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 168
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
      "id": 112,
      "name": "wzPflanze",
      "type": "moebel",
-     "x": 368,
+     "x": 32,
      "y": 144,
      "width": 16,
      "height": 32,
@@ -4358,6 +4346,29 @@
      "id": 113,
      "name": "wzPflanze",
      "type": "moebel",
+     "x": 368,
+     "y": 144,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 168
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 114,
+     "name": "wzPflanze",
+     "type": "moebel",
      "x": 32,
      "y": 256,
      "width": 16,
@@ -4378,7 +4389,7 @@
      ]
     },
     {
-     "id": 114,
+     "id": 115,
      "name": "wzPflanze",
      "type": "moebel",
      "x": 368,

@@ -1,0 +1,162 @@
+{
+  "karte": "ironwood.wohnungGrau",
+  "datei": "karten/ironwood-wohnung-grau.json",
+  "art": "innen",
+  "beschreibung": "Die Wohnküche im Erdgeschoss des grauen Stadthauses im Süden von Ironwood, in der Frau Demir wohnt, Ingenieurin im Werk: 11 × 7 Kacheln (Haus außen 6 breit, R065). Helle Wände, Dielen. Links an der Nordwand ihr Zeichenpult mit der Lampe und dem Stuhl, darüber die Pinnwand mit Plänen der Walzstraße, in der Mitte die Tür zum Treppenhaus, rechts Kühlschrank, Herd und die Arbeitsplatte mit der Spüle, davor eine Kommode mit dem Obstkorb. An der Westwand ein schmales Regal mit Handbüchern, links der eckige Esstisch mit einem Brett und zwei Stühlen, Pflanzen neben der Tür und in der Ecke. Die gläserne Doppeltür liegt mittig in der Südwand, wie außen.",
+  "wand": "creme",
+  "boden": "dielen",
+  "raster": [
+    "#############",
+    "#############",
+    "#############",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#####..######"
+  ],
+  "objekte": [
+    {
+      "moebel": "mf14SchreibtischLeer",
+      "feld": [1, 2],
+      "id": "pult"
+    },
+    {
+      "moebel": "ccBankerlampe",
+      "auf": "pult",
+      "versatz": [8, 0]
+    },
+    {
+      "moebel": "cc4StuhlRuecken",
+      "feld": [1, 3],
+      "zu": "pult",
+      "versatz": [8, 0]
+    },
+    {
+      "moebel": "mf4Pinnwand",
+      "feld": [3, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "mf12InnentuerHolz",
+      "feld": [6, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "mf8KuehlschrankWeiss",
+      "feld": [8, 1]
+    },
+    {
+      "moebel": "mf8Herd",
+      "feld": [9, 2]
+    },
+    {
+      "moebel": "rv8Arbeitsplatte",
+      "feld": [10, 2],
+      "id": "platte"
+    },
+    {
+      "moebel": "mf5Spuele",
+      "auf": "platte"
+    },
+    {
+      "moebel": "cc6RegalSeiteDunkel",
+      "feld": [1, 6]
+    },
+    {
+      "moebel": "cc5Tisch",
+      "feld": [3, 6],
+      "id": "tisch"
+    },
+    {
+      "moebel": "cc4StuhlVorn",
+      "feld": [3, 5],
+      "zu": "tisch",
+      "versatz": [8, 0]
+    },
+    {
+      "moebel": "cc4StuhlRuecken",
+      "feld": [3, 7],
+      "zu": "tisch",
+      "versatz": [8, 6]
+    },
+    {
+      "moebel": "cc4Brett",
+      "auf": "tisch",
+      "versatz": [0, 3]
+    },
+    {
+      "moebel": "pd6Kommode",
+      "feld": [10, 4],
+      "id": "kommode"
+    },
+    {
+      "moebel": "mf7Obstkorb",
+      "auf": "kommode"
+    },
+    {
+      "moebel": "cc4PflanzeK",
+      "feld": [9, 8]
+    },
+    {
+      "moebel": "rv8Pflanze",
+      "feld": [11, 7]
+    },
+    {
+      "moebel": "rv8GlastuerSued",
+      "feld": [5, 10],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "mf4Fussmatte",
+      "feld": [5, 9],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "mf4Fussmatte",
+      "feld": [6, 9],
+      "versatz": [0, 9],
+      "ebene": -2
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [5, 9],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "wohnungGrauAusgang",
+      "feld": [5, 10]
+    },
+    {
+      "name": "wohnungGrauAusgang",
+      "feld": [6, 10]
+    }
+  ],
+  "figuren": [
+    {
+      "name": "botFrauDemir",
+      "feld": [8, 6],
+      "blick": "links"
+    }
+  ],
+  "zustand": ["neu", "gebraucht", "alt"],
+  "stil": [
+    "klassisch",
+    "laendlich",
+    "rustikal",
+    "einfach",
+    "modern",
+    "industrie",
+    "natur",
+    "schule"
+  ]
+}

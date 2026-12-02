@@ -1,0 +1,108 @@
+{
+  "karte": "ironwood.pfoertnerhaus",
+  "datei": "karten/ironwood-pfoertnerhaus.json",
+  "art": "innen",
+  "beschreibung": "Das Pförtnerhaus am Werkstor von Ironwood, Neles Arbeitsplatz in der Nachtschicht: 8 × 6 Kacheln (Häuschen außen 4 breit, R065). Graue Wände, graue Fliesen. An der Nordwand das Pult mit den Bildschirmen der Torkameras und der Stuhl davor, darüber die Pinnwand mit dem Schichtplan, rechts das Schalterfenster, die Wanduhr und die grauen Spinde. An der Ostwand eine Kommode mit der Kaffeemaschine, vorn links eine Pflanze. Die Tür liegt im mittleren Drittel der Südwand, wie außen.",
+  "wand": "hellgrau",
+  "boden": "fliesenGrau",
+  "raster": [
+    "##########",
+    "##########",
+    "##########",
+    "#........#",
+    "#........#",
+    "#........#",
+    "#........#",
+    "#........#",
+    "#........#",
+    "####.#####"
+  ],
+  "objekte": [
+    {
+      "moebel": "sb8Bildschirmtisch",
+      "feld": [1, 2],
+      "id": "pult"
+    },
+    {
+      "moebel": "cc4StuhlRuecken",
+      "feld": [2, 3],
+      "zu": "pult",
+      "versatz": [8, 0]
+    },
+    {
+      "moebel": "mf4Pinnwand",
+      "feld": [1, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "wzFenster",
+      "feld": [5, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "mfc9Wanduhr",
+      "feld": [7, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "mf13SpindeGrau",
+      "feld": [7, 2]
+    },
+    {
+      "moebel": "pd6Kommode",
+      "feld": [7, 5],
+      "id": "kommode"
+    },
+    {
+      "moebel": "mf5Kaffeemaschine",
+      "auf": "kommode"
+    },
+    {
+      "moebel": "rv8Pflanze",
+      "feld": [1, 7]
+    },
+    {
+      "moebel": "rv5TuerSuedHell",
+      "feld": [4, 9],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "gt7Fussmatte",
+      "feld": [4, 8],
+      "versatz": [0, 9],
+      "ebene": -2
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [4, 8],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "pfoertnerAusgang",
+      "feld": [4, 9]
+    }
+  ],
+  "figuren": [
+    {
+      "name": "botNele",
+      "feld": [5, 5],
+      "blick": "unten"
+    }
+  ],
+  "zustand": ["neu", "gebraucht", "alt"],
+  "stil": [
+    "klassisch",
+    "laendlich",
+    "rustikal",
+    "einfach",
+    "modern",
+    "industrie",
+    "natur",
+    "schule"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "karte": "desertSprings.tankstelle",
+  "datei": "karten/desert-springs-tankstelle.json",
+  "art": "innen",
+  "beschreibung": "Der Laden der großen Tankstelle von Desert Springs, nachts hell erleuchtet: graue Fliesen, hellgraue Wände, Neonlicht. Die Glastür liegt links in der Südwand wie außen. An der Nordwand ein Getränke- und ein Kaffeeautomat, zwei Kühlschränke, die Tür zum Lager und ein Zeitungsregal. Links zwei Regale mit Proviant für die Wüste und ein alter Spielautomat, rechts die Theke mit der Kasse, hinter der Defne ihre Nachtschicht macht; in der Ecke eine Kiste mit Wasserflaschen.",
+  "wand": "hellgrau",
+  "boden": "fliesenGrau",
+  "raster": [
+    "##############",
+    "##############",
+    "##############",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "###.##########"
+  ],
+  "objekte": [
+    {
+      "moebel": "rv5Getraenkeautomat",
+      "feld": [1, 1]
+    },
+    {
+      "moebel": "rv5Kaffeeautomat",
+      "feld": [3, 1]
+    },
+    {
+      "moebel": "wzKuehlschrank",
+      "feld": [5, 1]
+    },
+    {
+      "moebel": "wzKuehlschrank",
+      "feld": [6, 1]
+    },
+    {
+      "moebel": "wzTuer",
+      "feld": [8, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "cc12Zeitungsregal",
+      "feld": [10, 1]
+    },
+    {
+      "moebel": "ccRegalA",
+      "feld": [4, 5]
+    },
+    {
+      "moebel": "ccRegalB",
+      "feld": [6, 5]
+    },
+    {
+      "moebel": "iw8Theke4",
+      "feld": [8, 6],
+      "id": "theke"
+    },
+    {
+      "moebel": "rv5Kasse",
+      "auf": "theke",
+      "versatz": [16, 0]
+    },
+    {
+      "moebel": "mf8Spielautomat",
+      "feld": [1, 6]
+    },
+    {
+      "moebel": "pd6Kiste",
+      "feld": [12, 9]
+    },
+    {
+      "moebel": "rv5Topfpflanze",
+      "feld": [12, 3]
+    },
+    {
+      "moebel": "cc4Fussmatte",
+      "feld": [3, 10],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "cc8TuerSuedGlas",
+      "feld": [3, 11],
+      "an_wand": true,
+      "deckkraft": 75
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [3, 10],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "tankstelleAusgang",
+      "feld": [3, 11]
+    }
+  ],
+  "figuren": [{ "name": "botDefne", "feld": [10, 5] }],
+  "zustand": ["neu", "gebraucht", "alt"]
+}

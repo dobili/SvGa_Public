@@ -150,9 +150,18 @@ def pruefe_woerter(ort: str, text: str) -> list[Fund]:
 
 
 def ohne_akzente(wort: str) -> str:
-    """Das Wort ohne Akzente: „Tomás“ → „Tomas“, „Pépé“ → „Pepe“."""
+    """Das Wort ohne Akzente: „Tomás“ → „Tomas“, „Pépé“ → „Pepe“.
+
+    Deutsche Umlaute bleiben: Sie sind eigene Buchstaben, kein Akzent („Vögel“ ist nicht „Vogel“,
+    Bot Herr Vogel, Welle 4, 2.12.2026).
+    """
     zerlegt = unicodedata.normalize("NFD", wort)
-    return "".join(z for z in zerlegt if unicodedata.category(z) != "Mn")
+    ergebnis = []
+    for i, z in enumerate(zerlegt):
+        umlaut = z == "̈" and i > 0 and zerlegt[i - 1] in "aouAOU"
+        if unicodedata.category(z) != "Mn" or umlaut:
+            ergebnis.append(z)
+    return unicodedata.normalize("NFC", "".join(ergebnis))
 
 
 def figurennamen(datei: Path = TEXTE) -> set[str]:

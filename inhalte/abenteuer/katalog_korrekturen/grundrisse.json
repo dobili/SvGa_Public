@@ -8046,31 +8046,19 @@
       "geschosse": 1,
       "tueren": [
         {
-          "von": 4,
-          "bis": 4
+          "von": 6,
+          "bis": 6
         }
       ],
       "fenster": {
         "EG": [
           {
             "von": 1,
-            "bis": 1
-          },
-          {
-            "von": 3,
-            "bis": 3
-          },
-          {
-            "von": 5,
-            "bis": 5
-          },
-          {
-            "von": 6,
-            "bis": 6
+            "bis": 4
           }
         ]
       },
-      "hinweis": "Angelladen: Glastür mittig, Schaufenster daneben, kleine Fenster außen, großes Fischschild",
+      "hinweis": "Spielwarenladen „Bim Bum“: großes Schaufenster mit drei Kostümen links (Spalten 1 bis 4), gläserne Doppeltür rechts (Spalte 6, nachgemessen am Bild 2.12.2026; vorher stand hier die Beschreibung eines Angelladens), Schild darüber",
       "aufgang": null
     },
     "nur_pfad": true
@@ -12436,6 +12424,58 @@
     },
     "nur_pfad": true
   },
+  "spiel/eigene/stadel.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 5,
+      "tiefe": 3,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 3,
+          "bis": 3
+        }
+      ],
+      "fenster": {
+        "EG": []
+      },
+      "hinweis": "Heustadel aus Lärchenbrettern, Tür mittig mit Steinstufe davor (Bot-Welle 6, 2.12.2026: innen Schachstube von GM Novak)",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
+  "spiel/eigene/motel_lodge.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 14,
+      "tiefe": 4,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 3,
+          "bis": 3
+        },
+        {
+          "von": 6,
+          "bis": 6
+        },
+        {
+          "von": 9,
+          "bis": 10
+        },
+        {
+          "von": 12,
+          "bis": 13
+        }
+      ],
+      "fenster": {
+        "EG": []
+      },
+      "hinweis": "Motel als Holzlodge mit Veranda, vier rote Zimmertüren (Bauteile); die zweite führt in die Rezeption (Bot-Welle 7, 2.12.2026)",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
   "spiel/eigene/wuestenbahnhof.png": {
     "grundriss": {
       "form": "rechteck",
@@ -12723,6 +12763,118 @@
         "lage": "hinten links, hinter der Tür",
         "hinweis": "Holztreppe; oben Zugang zum Balkon rechts"
       }
+    },
+    "nur_pfad": true
+  },
+  "spiel/eigene/altstadt_vinyl.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 7,
+      "tiefe": 5,
+      "geschosse": 2,
+      "tueren": [
+        {
+          "von": 6,
+          "bis": 6
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 1,
+            "bis": 4
+          }
+        ]
+      },
+      "hinweis": "Plattenladen VINYL RECORDS: Schaufenster links, Tür Spalte 6, oben vier Bogenfenster der Wohnung (Bot-Welle 4, 2.12.2026)",
+      "aufgang": {
+        "art": "treppe",
+        "lage": "hinten rechts",
+        "hinweis": "Wohnung über dem Laden, nicht begehbar"
+      }
+    },
+    "nur_pfad": true
+  },
+  "spiel/eigene/kreolladen_minze.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 7,
+      "tiefe": 5,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 4,
+          "bis": 4
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 1,
+            "bis": 2
+          },
+          {
+            "von": 6,
+            "bis": 7
+          }
+        ]
+      },
+      "hinweis": "Holzladen mit Veranda und Blechdach, Schild COFFEE: Tür Spalte 4, Fenster links und rechts (Bot-Welle 5, 2.12.2026)",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
+  "spiel/eigene/wuestenbahnhof_adobe.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 6,
+      "tiefe": 3,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 2,
+          "bis": 2
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 4,
+            "bis": 5
+          }
+        ]
+      },
+      "hinweis": "Wüstenbahnhof aus Lehm, Schild DEPOT: Tür Spalte 2 unter dem Vordach, Fenster mit Gitter rechts (Bot-Welle 5, 2.12.2026)",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
+  "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Gas_Station_2.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 17,
+      "tiefe": 4,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 4,
+          "bis": 4
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 1,
+            "bis": 3
+          },
+          {
+            "von": 5,
+            "bis": 5
+          }
+        ]
+      },
+      "hinweis": "Tankstelle mit Laden links (Glastür Spalte 4), Zapfinsel unter dem Vordach in der Mitte, Waschanlage rechts ohne Tür (Bot-Welle 5, 2.12.2026)",
+      "aufgang": null
     },
     "nur_pfad": true
   }

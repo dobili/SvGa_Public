@@ -10,12 +10,16 @@
  * die Luke → Meldung { name: "treppe", darauf: true }.
  */
 import { MELDE_START, meldeschritt, type Ausloeser, type Meldung } from "./ausloeserebene";
+import type { Begehbar, Schritt } from "./standlage";
 
 /** Eine Kachel der Karte. */
 export interface Kachelort {
   readonly x: number;
   readonly y: number;
 }
+
+/** Ohne Angabe gilt jeder Schritt zwischen zwei freien Kacheln. */
+const IMMER: Schritt = () => true;
 
 const SCHRITTE = [
   { x: 0, y: -1, richtung: "oben" },
@@ -28,11 +32,14 @@ const SCHRITTE = [
  * Kürzester Weg über freie Kacheln (vier Richtungen) vom Start zu einem der Ziele; die Liste
  * beginnt mit dem Start. null, wenn kein Ziel erreichbar ist. Start und Ziele müssen selbst nicht
  * frei sein: Der Held steht nach einem Kartenwechsel dort, wo der Auslöser liegt.
+ * `schritt` (standlage.ts; Vorgabe: der an `frei` gehängte): Kommt der Held von einer Kachel zur
+ * Nachbarkachel? Auf Kacheln mit feinen Sperren (Geländer am Steg) genügt nicht, dass beide frei sind.
  */
 export function kuerzesterWeg(
-  frei: (x: number, y: number) => boolean,
+  frei: Begehbar,
   start: Kachelort,
   ziele: readonly Kachelort[],
+  schritt: Schritt = frei.schritt ?? IMMER,
 ): Kachelort[] | null {
   const ziel = new Set(ziele.map((z) => `${z.x},${z.y}`));
   const woher = new Map<string, Kachelort | null>([[`${start.x},${start.y}`, null]]);
@@ -44,6 +51,7 @@ export function kuerzesterWeg(
       const naechste = { x: hier.x + s.x, y: hier.y + s.y };
       const schluessel = `${naechste.x},${naechste.y}`;
       if (woher.has(schluessel) || !frei(naechste.x, naechste.y)) continue;
+      if (!schritt(hier, naechste)) continue;
       woher.set(schluessel, hier);
       offen.push(naechste);
     }
@@ -100,11 +108,13 @@ export function loestAus(meldungen: readonly Meldung[], name: string): boolean {
 
 /**
  * Alle Kacheln, die der Held von den Startfeldern aus zu Fuß erreicht („x,y“). Die Startfelder
- * zählen mit, auch wenn sie selbst gesperrt sind (der Held steht dort schon).
+ * zählen mit, auch wenn sie selbst gesperrt sind (der Held steht dort schon). `schritt` wie bei
+ * kuerzesterWeg.
  */
 export function erreichbar(
-  frei: (x: number, y: number) => boolean,
+  frei: Begehbar,
   starts: readonly Kachelort[],
+  schritt: Schritt = frei.schritt ?? IMMER,
 ): Set<string> {
   const gesehen = new Set(starts.map((s) => `${s.x},${s.y}`));
   const offen = [...starts];
@@ -113,7 +123,7 @@ export function erreichbar(
     for (const s of SCHRITTE) {
       const x = hier.x + s.x;
       const y = hier.y + s.y;
-      if (gesehen.has(`${x},${y}`) || !frei(x, y)) continue;
+      if (gesehen.has(`${x},${y}`) || !frei(x, y) || !schritt(hier, { x, y })) continue;
       gesehen.add(`${x},${y}`);
       offen.push({ x, y });
     }

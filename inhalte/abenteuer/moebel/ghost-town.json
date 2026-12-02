@@ -1297,11 +1297,11 @@
         "###########################.",
         "###########################.",
         "###########################.",
-        "###########...#############.",
-        "###########...#############.",
+        "############....###########.",
+        "############....###########.",
         "............................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Türlücke auf die Kachel der Tür gerückt (Pixel 48 bis 63), damit der Eingang begehbar ist (Bot-Welle 7, 2.12.2026)",
       "maske": [".......", "#######", "#######", "#######", "#######", "#######", "#######"],
       "sortierlinie": 102
     },
@@ -1972,7 +1972,12 @@
       "maske": ["....", "....", "....", "####"],
       "sortierlinie": 64,
       "boden_bereiche": [[0, 8, 64, 48]],
-      "teilbereiche": [{"rechteck": [0, 0, 64, 20], "sortierlinie": 12}]
+      "teilbereiche": [
+        {"rechteck": [0, 0, 64, 20], "sortierlinie": 12},
+        {"rechteck": [0, 20, 64, 40], "ebene": "boden"},
+        {"rechteck": [0, 40, 64, 64], "sortierlinie": 64}
+      ],
+      "teilbereiche_grund": "Restbefund 2.12.2026: hinterer Handlauf (Linie 12), Stufen und Wange flach (Boden), vorderer Handlauf mit Sockel (Linie 64) deckt den Helden auf den Stufen"
     },
     "gt27HolzZaunOL": {
       "quelle": "spiel/eigene/friedhofszaun_holz_ol.png",

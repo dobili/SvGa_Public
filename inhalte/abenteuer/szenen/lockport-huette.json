@@ -1,0 +1,115 @@
+{
+  "karte": "lockport.huette",
+  "datei": "karten/lockport-huette.json",
+  "art": "innen",
+  "beschreibung": "Die Hütte am Südkai von Lockport, in der Opa Heinz wohnt, der alte Schiffer und Vater von Frau Schulz aus Cedar Creek: ein einziger Raum, 9 × 6 Kacheln (Hütte außen 5 breit, R065). Holzwände, Dielen. Links an der Nordwand der Kanonenofen und daneben das Brennholz, in der Mitte ein Fenster zum Kanal und ein altes Bild, rechts das Bett mit dem Kopf an der Ostwand. In der Mitte der runde Tisch mit dem Brett und einem Ohrensessel, auf dem Heinz seine Endspiele nachspielt. Rechts an der Ostwand ein Rettungsring und ein Tau, Andenken an den Lastkahn. Die Tür liegt mittig in der Südwand, wie außen.",
+  "wand": "holz",
+  "boden": "dielen",
+  "raster": [
+    "###########",
+    "###########",
+    "###########",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#####.#####"
+  ],
+  "objekte": [
+    {
+      "moebel": "ld11Kanonenofen",
+      "feld": [1, 1]
+    },
+    {
+      "moebel": "cc4Holzstapel",
+      "feld": [2, 2]
+    },
+    {
+      "moebel": "wzFenster",
+      "feld": [4, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "ldBild",
+      "feld": [6, 1],
+      "an_wand": true,
+      "versatz": [0, -8]
+    },
+    {
+      "moebel": "rv5BettKopfRechts",
+      "feld": [7, 2]
+    },
+    {
+      "moebel": "sc27OhrensesselBlickRechts",
+      "feld": [1, 5],
+      "zu": "tisch"
+    },
+    {
+      "moebel": "mf2Rundtisch",
+      "feld": [3, 5],
+      "id": "tisch"
+    },
+    {
+      "moebel": "mf2SchachbrettFiguren",
+      "auf": "tisch",
+      "versatz": [0, 5]
+    },
+    {
+      "moebel": "ld5Rettungsring",
+      "feld": [9, 6]
+    },
+    {
+      "moebel": "ld5Seil",
+      "feld": [8, 7]
+    },
+    {
+      "moebel": "cc4PflanzeK",
+      "feld": [1, 7]
+    },
+    {
+      "moebel": "cc8TuerSuedHolz",
+      "feld": [5, 9],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "cc4Fussmatte",
+      "feld": [5, 8],
+      "versatz": [0, 9],
+      "ebene": -2
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [5, 8],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "huetteAusgang",
+      "feld": [5, 9]
+    }
+  ],
+  "figuren": [
+    {
+      "name": "botOpaHeinz",
+      "feld": [6, 6],
+      "blick": "links"
+    }
+  ],
+  "zustand": ["neu", "gebraucht", "alt"],
+  "stil": [
+    "klassisch",
+    "laendlich",
+    "rustikal",
+    "einfach",
+    "modern",
+    "industrie",
+    "natur",
+    "schule"
+  ]
+}

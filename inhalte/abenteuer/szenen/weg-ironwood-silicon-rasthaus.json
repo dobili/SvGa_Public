@@ -1,0 +1,127 @@
+{
+  "karte": "wegIronwoodSilicon.rasthaus",
+  "datei": "karten/weg-ironwood-silicon-rasthaus.json",
+  "art": "innen",
+  "beschreibung": "Das Rasthaus REST STOP an der Schnellstraße, Kasse und Laden der Tankstelle, die Frau Wagner gepachtet hat: weiße Fliesen, hellgraue Wände, Neonlicht. Die Glas-Doppeltür liegt links in der Südwand wie außen. An der Nordwand drei Kühlschränke mit Getränken, ein Fenster, ein Getränke- und ein Kaffeeautomat und ein Zeitungsregal. In der Mitte zwei Regale mit Reiseproviant und Autopflege, rechts die Theke mit der Kasse, hinter der Frau Wagner steht; davor ein Stehtisch mit zwei Stühlen und einem Kaffeebecher für Fernfahrer.",
+  "wand": "hellgrau",
+  "boden": "fliesenWeiss",
+  "raster": [
+    "################",
+    "################",
+    "################",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "##..############"
+  ],
+  "objekte": [
+    {
+      "moebel": "mf5Kuehlschrank",
+      "feld": [1, 1]
+    },
+    {
+      "moebel": "mf5Kuehlschrank",
+      "feld": [2, 1]
+    },
+    {
+      "moebel": "mf5Kuehlschrank",
+      "feld": [3, 1]
+    },
+    {
+      "moebel": "sb8Fenster",
+      "feld": [5, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "sb8Getraenkeautomat",
+      "feld": [7, 1]
+    },
+    {
+      "moebel": "sb8KaffeeautomatVorn",
+      "feld": [9, 1]
+    },
+    {
+      "moebel": "cc12Zeitungsregal",
+      "feld": [13, 1]
+    },
+    {
+      "moebel": "ccRegalA",
+      "feld": [5, 6]
+    },
+    {
+      "moebel": "ccRegalB",
+      "feld": [7, 6]
+    },
+    {
+      "moebel": "iw8Theke4",
+      "feld": [9, 5],
+      "id": "theke"
+    },
+    {
+      "moebel": "rv5Kasse",
+      "auf": "theke",
+      "versatz": [16, 0]
+    },
+    {
+      "moebel": "ca7Tisch",
+      "feld": [11, 8],
+      "id": "bistro"
+    },
+    {
+      "moebel": "ca7StuhlRechts",
+      "feld": [10, 8],
+      "zu": "bistro"
+    },
+    {
+      "moebel": "ca7StuhlLinks",
+      "feld": [13, 8],
+      "zu": "bistro"
+    },
+    {
+      "moebel": "sb8Pflanze",
+      "feld": [14, 9]
+    },
+    {
+      "moebel": "cc4Fussmatte",
+      "feld": [2, 10],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "cc4Fussmatte",
+      "feld": [3, 10],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "cc13GlastuerSuedDoppel",
+      "feld": [2, 11],
+      "an_wand": true,
+      "deckkraft": 75
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [2, 10],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "rasthausAusgang",
+      "feld": [2, 11]
+    },
+    {
+      "name": "rasthausAusgang",
+      "feld": [3, 11]
+    }
+  ],
+  "figuren": [{ "name": "botFrauWagner", "feld": [11, 4] }],
+  "zustand": ["neu", "gebraucht", "alt"]
+}

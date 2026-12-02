@@ -35,7 +35,16 @@ TUER = re.compile(r"(Tuer|Eingang)\d*$")
 TOR = re.compile(r"tor(Offen|\d|$|Links|Rechts)", re.I)
 BAHNHOF = re.compile(r"Bahnhof|Bahnsteig")
 # (Szenenanfang, Stelle) → Grund.
-AUSNAHMEN: dict[tuple[str, str], str] = {}
+AUSNAHMEN: dict[tuple[str, str], str] = {
+    ("port-delacroix-aussen", "villaTuer"): (
+        "Bot-Welle 5 (2.12.2026): Die Haustür der Villa liegt hinter der Veranda; deren Dielen und "
+        "Stufen gehören zum Gebäudebild pd7Villa2 und führen vom Gehweg bis an die Tür."
+    ),
+    ("port-delacroix-aussen", "kaffeeladenTuer"): (
+        "Bot-Welle 5 (2.12.2026): Vor der Tür des Cafés liegen Veranda und Holzstufen des "
+        "Gebäudebilds pd01KreolladenMinze; sie verbinden den Gehweg mit der Tür."
+    ),
+}
 
 
 def felder_von(stueck: dict) -> set[Feld]:

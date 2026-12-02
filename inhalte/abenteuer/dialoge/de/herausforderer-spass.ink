@@ -1,0 +1,342 @@
+// Herausforderer, Spaß-Bots: Bots der Schach-App als Figuren der Welt
+// (docs/spiel/33_Botbegegnungen.md; Wunsch des Autors, 1.12.2026; Bot-Welle 8 und 9, 2.12.2026).
+//
+// Zweck: Jeder Bot der App wohnt irgendwo im Abenteuer und spielt so stark wie in der App, fest,
+// ohne sich dem Helden anzupassen (regeln/herausforderer.ts). Hier stehen die Bots
+// Kiki, Onkel Otto, Tante Hilde, Bodo.
+// Aufbau je Bot wie in herausforderer-1.ink: beim ersten Treffen Erzählzeile und Vorstellung
+// (wie der Bot spielt, seine Schachgeschichte), dann Ambroses Einschätzung, dann das Angebot.
+// Nach der Partie öffnet die App denselben Knoten wieder; `spieltBot…` sagt, dass das Ergebnis
+// noch nicht besprochen ist, die Hülle setzt `ausgangHerausforderer…` und `siegeHerausforderer…`
+// (regeln/dialogvariablen.ts). `getroffenBot…` füllt die Liste „Herausforderungen“ im Tagebuch.
+// Ambroses Einschätzung (Story-Bibel 5.3, keine Zahlen): `einschaetzung` und `einschaetzungGrob`
+// setzt die App beim Ansprechen; Ambrose spricht nur, wenn er da ist (`ambroseFehlt`) und nennt
+// {held} hier nicht beim Namen. Die Zeilen nennen keine Uhrzeit und keine Möbel (Ortstreue).
+
+EXTERNAL beginnePartie(begegnung)
+
+VAR held = "Du"
+// Aus maple-falls-dachboden.ink, port-delacroix-turnhalle.ink, weg-delacroix-desert.ink und
+// capital-arena-aussen.ink: Wann Ambrose da ist. Hier nur gelesen.
+VAR ersteLektionBesprochen = false
+VAR tiefpunktGesehen = false
+VAR versoehnungGesehen = false
+VAR abschiedGesehen = false
+// Die App setzt beim Ansprechen eines Bots (regeln/herausforderer.ts, herausfordererVariablen).
+VAR einschaetzung = "ebenbuertig"
+VAR einschaetzungGrob = "gleich"
+// Je Bot: getroffen, spielt (Ergebnis offen), Ausgang und Siege (von der Hülle).
+VAR getroffenBotKiki = false
+VAR spieltBotKiki = false
+VAR ausgangHerausfordererKiki = ""
+VAR siegeHerausfordererKiki = 0
+VAR getroffenBotOnkelOtto = false
+VAR spieltBotOnkelOtto = false
+VAR ausgangHerausfordererOnkelOtto = ""
+VAR siegeHerausfordererOnkelOtto = 0
+VAR getroffenBotTanteHilde = false
+VAR spieltBotTanteHilde = false
+VAR ausgangHerausfordererTanteHilde = ""
+VAR siegeHerausfordererTanteHilde = 0
+VAR getroffenBotBodo = false
+VAR spieltBotBodo = false
+VAR ausgangHerausfordererBodo = ""
+VAR siegeHerausfordererBodo = 0
+
+// ---------------------------------------------------------------- gemeinsam
+
+=== function ambroseFehlt() ===
+~ return not ersteLektionBesprochen or abschiedGesehen or (tiefpunktGesehen and not versoehnungGesehen)
+
+
+// ---------------------------------------------------------------- Kiki
+
+=== bot_kiki ===
+{
+- spieltBotKiki: -> bot_kiki_nachher
+- not getroffenBotKiki: -> bot_kiki_erst
+- else: -> bot_kiki_wieder
+}
+
+=== bot_kiki_erst ===
+~ getroffenBotKiki = true
+Ein Mädchen mit Zuckerwatte im Haar hüpft auf und ab. #sprecher:erzaehler
+Ich bin Kiki! Nein, nicht die Kiki mit dem Stream. Die andere. Die ohne Ringlicht. #sprecher:botKiki #stimmung:laechelt
+Alle fragen, ob ich berühmt bin. Ich sag dann: Noch nicht! #sprecher:botKiki #stimmung:laechelt
+Beim Schach ziehe ich einfach irgendwas. Onkel Otto sagt, das ist wie ein Los: Manchmal gewinnt man. #sprecher:botKiki #stimmung:laechelt
+-> bot_kiki_rat ->
+-> bot_kiki_angebot
+
+=== bot_kiki_wieder ===
+Noch ein Los? Äh, eine Partie? #sprecher:botKiki #stimmung:laechelt
+{siegeHerausfordererKiki == 0: -> bot_kiki_rat ->}
+-> bot_kiki_angebot
+
+=== bot_kiki_rat ===
+{ambroseFehlt(): ->->}
+{
+- einschaetzungGrob == "leichter":
+    Sie zieht, wie man Lose zieht: blind und fröhlich. Pass auf deine Figuren auf, der Rest kommt von selbst. #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzungGrob == "gleich":
+    Ein Kind am Losstand, das jeden Zug aus dem Eimer fischt. Bleib wach, manchmal zieht sie den Hauptgewinn. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    Sie zieht wild, aber heute ist das Glück auf ihrer Seite. Halte deine Figuren beisammen. #sprecher:ambrose #stimmung:nachdenklich
+}
+{
+- einschaetzung == "leicht":
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
+- einschaetzung == "sehrSchwer":
+    {~Heute wärst du ein Ruderboot neben einem Raddampfer. Lernen kann man trotzdem dabei.|Das wird eine Lehrstunde, keine Partie. Auch Lehrstunden haben ihren Wert.} #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzung == "aussichtslos":
+    {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
+}
+->->
+
+=== bot_kiki_angebot ===
++ [„Spielen wir.“]
+    -> bot_kiki_partie
++ [„Nicht jetzt.“]
+    Dann zieh ich eben ein Los! #sprecher:botKiki #stimmung:neutral
+    -> END
+
+=== bot_kiki_partie ===
+~ spieltBotKiki = true
+~ beginnePartie("herausforderer.kiki")
+-> END
+
+=== bot_kiki_nachher ===
+~ spieltBotKiki = false
+{
+- ausgangHerausfordererKiki == "sieg":
+    Niete! Na gut, beim nächsten Mal. #sprecher:botKiki #stimmung:ueberrascht
+- ausgangHerausfordererKiki == "niederlage":
+    Hauptgewinn! Ich hab gewonnen! #sprecher:botKiki #stimmung:lacht
+- ausgangHerausfordererKiki == "remis":
+    Remis! Ist das ein Trostpreis? #sprecher:botKiki #stimmung:laechelt
+- else:
+    Dann zieh ich eben ein Los! #sprecher:botKiki #stimmung:neutral
+    -> END
+}
++ [„Noch eine.“]
+    -> bot_kiki_partie
++ [„Gleich.“]
+    -> END
+
+// ---------------------------------------------------------------- Onkel Otto
+
+=== bot_onkel_otto ===
+{
+- spieltBotOnkelOtto: -> bot_onkel_otto_nachher
+- not getroffenBotOnkelOtto: -> bot_onkel_otto_erst
+- else: -> bot_onkel_otto_wieder
+}
+
+=== bot_onkel_otto_erst ===
+~ getroffenBotOnkelOtto = true
+Ein dicker Mann mit rosa Fingern lacht laut über einen Witz, den nur er gehört hat. #sprecher:erzaehler
+Onkel Otto, so nennen mich hier alle, nicht nur Kiki und Bodo. Zuckerwatte gefällig? #sprecher:botOnkelOtto #stimmung:laechelt
+Beim Schach nehme ich, was ich kriegen kann. Und wenn nichts zu nehmen ist, zieh ich irgendwas. Hauptsache, es dreht sich. #sprecher:botOnkelOtto #stimmung:laechelt
+Meine Hilde sagt, ich spiele, wie ich Zuckerwatte mache: viel Luft, wenig drin. #sprecher:botOnkelOtto #stimmung:laechelt
+-> bot_onkel_otto_rat ->
+-> bot_onkel_otto_angebot
+
+=== bot_onkel_otto_wieder ===
+Ah, mein Lieblingskunde! Noch eine Runde? #sprecher:botOnkelOtto #stimmung:laechelt
+{siegeHerausfordererOnkelOtto == 0: -> bot_onkel_otto_rat ->}
+-> bot_onkel_otto_angebot
+
+=== bot_onkel_otto_rat ===
+{ambroseFehlt(): ->->}
+{
+- einschaetzungGrob == "leichter":
+    Er schnappt nach allem wie ein Kind nach Süßem. Biete ihm nichts Ungedecktes an. #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzungGrob == "gleich":
+    Ein Zuckerbäcker am Brett: Er nimmt alles, was süß aussieht. Und manchmal greift er blind daneben. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    Er nascht dir die Figuren weg, eine nach der anderen. Halte sie heute fester. #sprecher:ambrose #stimmung:nachdenklich
+}
+{
+- einschaetzung == "leicht":
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
+- einschaetzung == "sehrSchwer":
+    {~Heute wärst du ein Ruderboot neben einem Raddampfer. Lernen kann man trotzdem dabei.|Das wird eine Lehrstunde, keine Partie. Auch Lehrstunden haben ihren Wert.} #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzung == "aussichtslos":
+    {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
+}
+->->
+
+=== bot_onkel_otto_angebot ===
++ [„Spielen wir.“]
+    -> bot_onkel_otto_partie
++ [„Nicht jetzt.“]
+    Dann eben Zuckerwatte. #sprecher:botOnkelOtto #stimmung:neutral
+    -> END
+
+=== bot_onkel_otto_partie ===
+~ spieltBotOnkelOtto = true
+~ beginnePartie("herausforderer.onkelOtto")
+-> END
+
+=== bot_onkel_otto_nachher ===
+~ spieltBotOnkelOtto = false
+{
+- ausgangHerausfordererOnkelOtto == "sieg":
+    Ausverkauft! Na, war trotzdem lecker. #sprecher:botOnkelOtto #stimmung:ueberrascht
+- ausgangHerausfordererOnkelOtto == "niederlage":
+    Alles eingesackt, was herumlag. Wie am Stand! #sprecher:botOnkelOtto #stimmung:lacht
+- ausgangHerausfordererOnkelOtto == "remis":
+    Remis. Eine halbe Portion für jeden. #sprecher:botOnkelOtto #stimmung:laechelt
+- else:
+    Dann eben Zuckerwatte. #sprecher:botOnkelOtto #stimmung:neutral
+    -> END
+}
++ [„Noch eine.“]
+    -> bot_onkel_otto_partie
++ [„Gleich.“]
+    -> END
+
+// ---------------------------------------------------------------- Tante Hilde
+
+=== bot_tante_hilde ===
+{
+- spieltBotTanteHilde: -> bot_tante_hilde_nachher
+- not getroffenBotTanteHilde: -> bot_tante_hilde_erst
+- else: -> bot_tante_hilde_wieder
+}
+
+=== bot_tante_hilde_erst ===
+~ getroffenBotTanteHilde = true
+Eine ältere Frau mit Kittelschürze und einem Kopftuch voller Blumen lächelt freundlich. #sprecher:erzaehler
+Tante Hilde. Mein Otto macht die Zuckerwatte, ich passe auf, dass keiner zu viele Dosen umwirft. #sprecher:botTanteHilde #stimmung:laechelt
+Beim Schach bin ich vorsichtig. Erst gut aufpassen, dann noch mal aufpassen, und dann zieh ich doch irgendwas Verrücktes. Weiß selbst nicht, warum. #sprecher:botTanteHilde #stimmung:laechelt
+Kiki und Bodo, unsere Nichte und unser Neffe, spielen noch wilder als ich. #sprecher:botTanteHilde #stimmung:laechelt
+-> bot_tante_hilde_rat ->
+-> bot_tante_hilde_angebot
+
+=== bot_tante_hilde_wieder ===
+Na, noch einmal? Ich pass diesmal auch gut auf. #sprecher:botTanteHilde #stimmung:laechelt
+{siegeHerausfordererTanteHilde == 0: -> bot_tante_hilde_rat ->}
+-> bot_tante_hilde_angebot
+
+=== bot_tante_hilde_rat ===
+{ambroseFehlt(): ->->}
+{
+- einschaetzungGrob == "leichter":
+    Sie passt auf und vergisst dann, worauf. Warte geduldig, ihre Fehler kommen von allein. #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzungGrob == "gleich":
+    Eine vorsichtige Dame mit einem Würfel in der Schürze. Spiel solide; irgendwann rollt der Würfel gegen sie. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    Heute rollt ihr Würfel öfter richtig, als dir lieb ist. Pass gut auf. #sprecher:ambrose #stimmung:nachdenklich
+}
+{
+- einschaetzung == "leicht":
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
+- einschaetzung == "sehrSchwer":
+    {~Heute wärst du ein Ruderboot neben einem Raddampfer. Lernen kann man trotzdem dabei.|Das wird eine Lehrstunde, keine Partie. Auch Lehrstunden haben ihren Wert.} #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzung == "aussichtslos":
+    {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
+}
+->->
+
+=== bot_tante_hilde_angebot ===
++ [„Spielen wir.“]
+    -> bot_tante_hilde_partie
++ [„Nicht jetzt.“]
+    Dann pass ich weiter auf die Dosen auf. #sprecher:botTanteHilde #stimmung:neutral
+    -> END
+
+=== bot_tante_hilde_partie ===
+~ spieltBotTanteHilde = true
+~ beginnePartie("herausforderer.tanteHilde")
+-> END
+
+=== bot_tante_hilde_nachher ===
+~ spieltBotTanteHilde = false
+{
+- ausgangHerausfordererTanteHilde == "sieg":
+    Ach je, da hab ich mal wieder nicht aufgepasst. #sprecher:botTanteHilde #stimmung:ueberrascht
+- ausgangHerausfordererTanteHilde == "niederlage":
+    Gewonnen! Und ich weiß nicht mal, wie. #sprecher:botTanteHilde #stimmung:lacht
+- ausgangHerausfordererTanteHilde == "remis":
+    Remis. Wie schön, keiner muss traurig sein. #sprecher:botTanteHilde #stimmung:laechelt
+- else:
+    Dann pass ich weiter auf die Dosen auf. #sprecher:botTanteHilde #stimmung:neutral
+    -> END
+}
++ [„Noch eine.“]
+    -> bot_tante_hilde_partie
++ [„Gleich.“]
+    -> END
+
+// ---------------------------------------------------------------- Bodo
+
+=== bot_bodo ===
+{
+- spieltBotBodo: -> bot_bodo_nachher
+- not getroffenBotBodo: -> bot_bodo_erst
+- else: -> bot_bodo_wieder
+}
+
+=== bot_bodo_erst ===
+~ getroffenBotBodo = true
+Ein großer Kerl in Lederweste pfeift die Musik von der Bühne mit. #sprecher:erzaehler
+Bodo! Ich wär lieber beim Autoscooter, aber den gibt's hier nicht. Also das Karussell. Viel zu langsam. #sprecher:botBodo #stimmung:laechelt
+Beim Schach heißt es: Vollgas auf den König! Und wenn mir nichts einfällt, rumms, irgendein Zug. #sprecher:botBodo #stimmung:laechelt
+Tante Hilde sagt, ich hab das Tempo von Onkel Otto geerbt. Und Kiki das Glück. #sprecher:botBodo #stimmung:laechelt
+-> bot_bodo_rat ->
+-> bot_bodo_angebot
+
+=== bot_bodo_wieder ===
+Noch eine Runde? Diesmal schneller! #sprecher:botBodo #stimmung:laechelt
+{siegeHerausfordererBodo == 0: -> bot_bodo_rat ->}
+-> bot_bodo_angebot
+
+=== bot_bodo_rat ===
+{ambroseFehlt(): ->->}
+{
+- einschaetzungGrob == "leichter":
+    Er greift an wie ein Bock, der durch den Zaun will, mal hier, mal da. Bleib ruhig, der Zaun hält. #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzungGrob == "gleich":
+    Ein Raufbold vom Rummelplatz, wie zu meiner Zeit. Er stürmt und zieht dann blind daneben. Halte deinen König geschützt. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    Er rumpelt drauflos, und heute trifft er oft. Bau erst deinen Schutz, dann sehen wir weiter. #sprecher:ambrose #stimmung:nachdenklich
+}
+{
+- einschaetzung == "leicht":
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
+- einschaetzung == "sehrSchwer":
+    {~Heute wärst du ein Ruderboot neben einem Raddampfer. Lernen kann man trotzdem dabei.|Das wird eine Lehrstunde, keine Partie. Auch Lehrstunden haben ihren Wert.} #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzung == "aussichtslos":
+    {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
+}
+->->
+
+=== bot_bodo_angebot ===
++ [„Spielen wir.“]
+    -> bot_bodo_partie
++ [„Nicht jetzt.“]
+    Dann eben nicht. Brumm, brumm. #sprecher:botBodo #stimmung:neutral
+    -> END
+
+=== bot_bodo_partie ===
+~ spieltBotBodo = true
+~ beginnePartie("herausforderer.bodo")
+-> END
+
+=== bot_bodo_nachher ===
+~ spieltBotBodo = false
+{
+- ausgangHerausfordererBodo == "sieg":
+    Rumms, Totalschaden! Nochmal? #sprecher:botBodo #stimmung:ueberrascht
+- ausgangHerausfordererBodo == "niederlage":
+    Vollgas und Matt! So geht das! #sprecher:botBodo #stimmung:lacht
+- ausgangHerausfordererBodo == "remis":
+    Remis? Langweilig. Wie das Karussell. #sprecher:botBodo #stimmung:laechelt
+- else:
+    Dann eben nicht. Brumm, brumm. #sprecher:botBodo #stimmung:neutral
+    -> END
+}
++ [„Noch eine.“]
+    -> bot_bodo_partie
++ [„Gleich.“]
+    -> END

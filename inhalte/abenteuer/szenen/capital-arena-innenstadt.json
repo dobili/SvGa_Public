@@ -701,6 +701,7 @@
     }
   ],
   "ausloeser": [
+    { "name": "hochhausTuer", "feld": [4, 56] },
     {
       "name": "start",
       "feld": [1, 57],
@@ -733,7 +734,7 @@
       "feld": [38, 47]
     }
   ],
-  "figuren": [],
+  "figuren": [{ "name": "botOpaWalter", "feld": [46, 20] }],
   "belebung": [
     {
       "name": "zeitungsverkaeuferin",

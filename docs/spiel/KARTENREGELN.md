@@ -101,7 +101,12 @@ privaten Repository) werden verbaut; ihre Angaben steuern die Regeln.
    `pipeline/abenteuer/natur.py` (Dauertest „0 Befunde“ in `test_abenteuer_querschnitt.py`).
 8. Felskanten gehen in den Boden über: Die Fläche oben auf einer Felskante und neben dem Ende eines
    Bands zeigt den Boden darüber oder daneben, keinen fremden Gras- oder Erdstreifen
-   (`klippenbild._flaeche_nach_boden`, Befund des Autors 2.12.2026).
+   (`klippenbild._flaeche_nach_boden`, Befund des Autors 2.12.2026). Böden mit Rand (Erde, roter
+   Sandsaum) zeigen an gewachsenem Fels keinen Grasrand (`bodenraster.randsichten` mit `fels`),
+   Kopien des Nachbarbodens werden an der Feldgrenze gespiegelt (kein fremder Rand an der Kante),
+   unter dem Fuß nie Wasser (`felsbahn._landquelle`), Treppen ohne Gras im Feld ohne Grasfuß
+   (`felsfuss.ohne_grasfuss`). Die Seitenkante eines Plateaus zeigt oben den Boden des Plateaus
+   (`klippenbild._hochboden`, Summit City). Restbefunde 2.12.2026.
 9. Felswände laufen nicht gerade (Befund des Autors 2.12.2026, Zedernpfad): Eine gewachsene
    Felswand läuft schräg nach hinten und vorn, mit Nasen und Buchten; keine Wand läuft länger als
    8 Felder mit nur einer Reihe Spielraum am Fuß. Im Raster springt die Wand dafür je Spalte um eine
@@ -114,6 +119,8 @@ privaten Repository) werden verbaut; ihre Angaben steuern die Regeln.
    `python -m pipeline.abenteuer.felsumlegen SZENE [FASSUNG …]` (Wege, Figuren, Auslöser, Laufwege,
    an die Wand gebundene Dinge wie Seil, Gleis, Wasserfall und die Kartenränder bleiben). **[auto]**
    `pipeline/abenteuer/felsgerade.py` (Dauertest mit Obergrenzen je Szene, die nur sinken).
+   Auch die Hinterkante dicker Blöcke (Hochfläche mehrere Reihen tief) läuft schräg statt in
+   Kachelstufen, ohne Strich an jeder Stufe (`felsdecke.py`, Diner-Riegel, Felsbogen, 2.12.2026).
 10. Felswände sind plastisch (Befund des Autors 2.12.2026: „sieht aus wie die Assets eines
    Waldweges statt tatsächlicher Felsen“). Eine gewachsene Felswand liest sich als senkrechte Stufe
    mit Höhe, im Blick von schräg oben wie die Klippen in Pokémon und Stardew Valley: oben eine helle
@@ -137,9 +144,13 @@ privaten Repository) werden verbaut; ihre Angaben steuern die Regeln.
    Landstraße, mit ihm die Markierung (`stadtende.py`).
 14. Geländer sperren (Restbefunde 2.12.2026): Brücken, Schleusentore und Bühnen mit `maske_fein`
    haben `kollision: true` und `ebene: "boden"`; die Maske sperrt nur Geländer und Kanten, das Deck
-   bleibt begehbar und das Bild liegt flach unter den Figuren. Ausgenommen sind Stege und Brücken,
-   deren Deck keine ganze freie Kachelbahn hat (Steg 2 bis 4 Kacheln breit): Ankunft, Tippen und
-   Erreichbarkeit rechnen in ganzen Kacheln, eine Kachel mit Geländerzelle gälte als gesperrt.
+   bleibt begehbar und das Bild liegt flach unter den Figuren. Das gilt auch für schmale Stege und
+   Brücken (2 bis 4 Kacheln breit, seit 2.12.2026 abends): Ankunft, Tippschritt, geführte Wege,
+   Durchgang und Lauftests rechnen in Standkacheln (`oberwelt/standlage.ts`): Eine Kachel mit
+   Geländerzelle zählt, wenn der Fußkörper (12 × 4) darauf frei steht; ein Schritt zur Nachbarkachel
+   nur, wenn der Körper an der Grenze frei ist (nicht über das Geländer). Die Pipeline rechnet gleich
+   (`durchgang.betretbare_kacheln`: Eingangsgang, Standorte). Eine Brücke, deren Fahrbahn man von
+   der Seite betritt, lässt sie in der Maske über die Widerlager offen (`wr9EisenbrueckeHoch`).
 
 ## 7. Bilder (Katalog)
 

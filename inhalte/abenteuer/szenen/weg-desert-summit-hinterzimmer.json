@@ -202,5 +202,13 @@
     }
   ],
   "zustand": ["gebraucht", "alt", "neu"],
-  "stil": ["einfach", "klassisch", "industrie", "rustikal", "modern", "laendlich", "schule"]
+  "stil": [
+    "einfach",
+    "klassisch",
+    "industrie",
+    "rustikal",
+    "modern",
+    "laendlich",
+    "schule"
+  ]
 }

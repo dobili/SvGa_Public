@@ -49,23 +49,6 @@ AUSNAHMEN: dict[str, str] = {
     "mf12SchaukelstuhlSchraeg": "19 × 26, nicht im Kachelraster (noch in keiner Karte): grobe Regel",
     "mf12TreppenlochDachboden": "nicht mehr verwendet (Hinweis im Katalog)",
     "mf12TreppenlochZimmer": "nicht mehr verwendet (Hinweis im Katalog)",
-    **{
-        f"gelaenderHolz{teil}": (
-            "Teilbild für zusammengesetzte Geländer (nicht im Kachelraster, noch in keiner Karte): "
-            "Sperre und Tiefe stellt der Bereich Geländer beim Einbau ein"
-        )
-        for teil in (
-            "AntrittLinks",
-            "LaufPfostenLinks",
-            "LaufPfostenRechts",
-            "Pfosten",
-            "SchraegPfostenLinks",
-            "SchraegPfostenRechts",
-            "Senkrecht",
-            "Waagrecht",
-            "WaagrechtKurz",
-        )
-    },
 }
 
 

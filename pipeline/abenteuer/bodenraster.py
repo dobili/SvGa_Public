@@ -13,6 +13,8 @@ HOLZ_BOEDEN = frozenset({"dielen", "holzDunkel", "holzHell"})
 # Nachbarn, an denen ein Weg oder Belag seinen Grasrand zeigt: Gras („.“), Hecke oder Wand, Wasser,
 # Leere. An anderen Belägen (Pflaster, Sand, Brücke) läuft er ohne Naht weiter (KARTENREGELN 10.3).
 TRENNT = {".", WAND, WASSER, LEER}
+# Felswand in der Sicht eines Bodens (randsichten mit ``fels``): kein Trenner, also kein Rand dorthin.
+FELS_OHNE_RAND = "\u00a6"
 # Innenecken im Bogen von LimeZu: rechts neben dem 3×3-Block, je nach der abweichenden Diagonale.
 INNENECKEN = {(1, 1): (3, 0), (-1, 1): (4, 0), (1, -1): (3, 1), (-1, -1): (4, 1)}
 # Schrägkacheln (Raute rechts neben den Innenecken, Rand +5/+6): Außenecke (Spalte, Reihe im
@@ -247,7 +249,9 @@ def randergaenzt(zeilen: list[str], aussen: bool = True) -> list[str]:
     return ["".join(zeile) for zeile in neu]
 
 
-def randsichten(roh: list[str], sonder: dict[str, str], grund: str, boeden: dict) -> dict[str, list[str]]:
+def randsichten(
+    roh: list[str], sonder: dict[str, str], grund: str, boeden: dict, fels: bool = False
+) -> dict[str, list[str]]:
     """Je Boden mit ``rand_gegen`` das Raster, wie dieser Boden es für seinen Rand sieht.
 
     Warum: Ränder entstehen sonst nur zum Grundboden „.“ (TRENNT). Ein Erdweg, der aus der Wiese in
@@ -259,11 +263,29 @@ def randsichten(roh: list[str], sonder: dict[str, str], grund: str, boeden: dict
     Raster unverändert).
     Beispiel: „erdeRot“ mit ``rand_gegen`` [„sandRot“] in einer Szene mit „s“: „sandRot“ → alle
     „s“ werden für diesen Boden zu „.“.
+    Mit ``fels`` (Szene mit gewachsener Felswand, ``"kante": "klippe"``) zählt die Wand „#“ für
+    keinen Boden als Grenze: Die Wand ist eine Höhenstufe im selben Boden, kein Grasstreifen. Sonst
+    zeigte jeder Boden mit Rand (Erde, roter Sandsaum) über und unter der Felswand und an jedem
+    Einschnitt einen grünen Saum (Bergstraße, Canyonrand; KARTENREGELN 6.8, Restbefund 2.12.2026).
+    Randwände vor einem Boden (``randnachbar``) bleiben, was sie zeigen (``wirksames_zeichen``).
     """
+    # Felswand: jedes „#“, das nicht als Kartenrand den Boden dahinter zeigt.
+    felswand = {
+        (x, y)
+        for y, zeile in enumerate(roh)
+        for x, z in enumerate(zeile)
+        if fels and z == WAND and randnachbar(roh, x, y) is None
+    }
     sichten = {}
     for name in {grund, *sonder.values()}:
         gegen = set(boeden.get(name, {}).get("rand_gegen", []))
         zeichen = {z for z, art in sonder.items() if art in gegen}
-        if zeichen:
-            sichten[name] = ["".join("." if z in zeichen else z for z in zeile) for zeile in roh]
+        if zeichen or felswand:
+            sichten[name] = [
+                "".join(
+                    FELS_OHNE_RAND if (x, y) in felswand else "." if z in zeichen else z
+                    for x, z in enumerate(zeile)
+                )
+                for y, zeile in enumerate(roh)
+            ]
     return sichten

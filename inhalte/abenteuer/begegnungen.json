@@ -982,7 +982,9 @@
         "art": "grundstellung"
       },
       "kartenErlaubt": true,
-      "freieKarten": ["mentorzug"],
+      "freieKarten": [
+        "mentorzug"
+      ],
       "abgelenktAb": {
         "halbzug": 40,
         "faktor": 1.5
@@ -1340,7 +1342,11 @@
         "sekunden": 180,
         "zuschlag": 2
       },
-      "kandidaten": ["g6", "Qe7", "Nf6"]
+      "kandidaten": [
+        "g6",
+        "Qe7",
+        "Nf6"
+      ]
     },
     {
       "kennung": "wegRivertonIronwood.dime",
@@ -1367,9 +1373,42 @@
           "c5"
         ],
         "alternativen": [
-          ["e4", "e6", "d4", "d5", "e5", "c5", "c3", "Nc6", "Nf3", "Qb6"],
-          ["c4", "e5", "Nc3", "Nf6", "Nf3", "Nc6", "g3", "d5", "cxd5", "Nxd5"],
-          ["e4", "d5", "exd5", "Qxd5", "Nc3", "Qa5", "d4", "Nf6", "Nf3", "Bf5"]
+          [
+            "e4",
+            "e6",
+            "d4",
+            "d5",
+            "e5",
+            "c5",
+            "c3",
+            "Nc6",
+            "Nf3",
+            "Qb6"
+          ],
+          [
+            "c4",
+            "e5",
+            "Nc3",
+            "Nf6",
+            "Nf3",
+            "Nc6",
+            "g3",
+            "d5",
+            "cxd5",
+            "Nxd5"
+          ],
+          [
+            "e4",
+            "d5",
+            "exd5",
+            "Qxd5",
+            "Nc3",
+            "Qa5",
+            "d4",
+            "Nf6",
+            "Nf3",
+            "Bf5"
+          ]
         ]
       },
       "kartenErlaubt": true,
@@ -1512,7 +1551,16 @@
       },
       "startstellung": {
         "art": "eroeffnung",
-        "zuege": ["e4", "e5", "Nf3", "Nf6", "Nxe5", "d6", "Nf3", "Nxe4"]
+        "zuege": [
+          "e4",
+          "e5",
+          "Nf3",
+          "Nf6",
+          "Nxe5",
+          "d6",
+          "Nf3",
+          "Nxe4"
+        ]
       },
       "kartenErlaubt": true,
       "erzaehlung": {
@@ -2149,6 +2197,786 @@
     {
       "kennung": "herausforderer.ella",
       "gegner": "herausforderer.ella",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.guenter",
+      "gegner": "herausforderer.guenter",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.herrKuehn",
+      "gegner": "herausforderer.herrKuehn",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.igor",
+      "gegner": "herausforderer.igor",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.miriam",
+      "gegner": "herausforderer.miriam",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.samira",
+      "gegner": "herausforderer.samira",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.herrVogel",
+      "gegner": "herausforderer.herrVogel",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.herrHartmann",
+      "gegner": "herausforderer.herrHartmann",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.david",
+      "gegner": "herausforderer.david",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.frauSommer",
+      "gegner": "herausforderer.frauSommer",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.herrLorenz",
+      "gegner": "herausforderer.herrLorenz",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.defne",
+      "gegner": "herausforderer.defne",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.amaya",
+      "gegner": "herausforderer.amaya",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.elias",
+      "gegner": "herausforderer.elias",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.frauWagner",
+      "gegner": "herausforderer.frauWagner",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.fiona",
+      "gegner": "herausforderer.fiona",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.juna",
+      "gegner": "herausforderer.juna",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.kiki",
+      "gegner": "herausforderer.kiki",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.onkelOtto",
+      "gegner": "herausforderer.onkelOtto",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.tanteHilde",
+      "gegner": "herausforderer.tanteHilde",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.bodo",
+      "gegner": "herausforderer.bodo",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.mats",
+      "gegner": "herausforderer.mats",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.fmDuarte",
+      "gegner": "herausforderer.fmDuarte",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.imKraft",
+      "gegner": "herausforderer.imKraft",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.opaWalter",
+      "gegner": "herausforderer.opaWalter",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.wimOkafor",
+      "gegner": "herausforderer.wimOkafor",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.frauHoffmann",
+      "gegner": "herausforderer.frauHoffmann",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.gmIvanova",
+      "gegner": "herausforderer.gmIvanova",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.gmBerglund",
+      "gegner": "herausforderer.gmBerglund",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.doktorFalk",
+      "gegner": "herausforderer.doktorFalk",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.gmNovak",
+      "gegner": "herausforderer.gmNovak",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.trainerMaier",
+      "gegner": "herausforderer.trainerMaier",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.imBecker",
+      "gegner": "herausforderer.imBecker",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.wgmTanaka",
+      "gegner": "herausforderer.wgmTanaka",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.frauProfReich",
+      "gegner": "herausforderer.frauProfReich",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.gmOkoro",
+      "gegner": "herausforderer.gmOkoro",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.imLindgren",
+      "gegner": "herausforderer.imLindgren",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.ole",
+      "gegner": "herausforderer.ole",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.arjun",
+      "gegner": "herausforderer.arjun",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.nora",
+      "gegner": "herausforderer.nora",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.melek",
+      "gegner": "herausforderer.melek",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.tarik",
+      "gegner": "herausforderer.tarik",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.bastian",
+      "gegner": "herausforderer.bastian",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.omaIlse",
+      "gegner": "herausforderer.omaIlse",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.herrYilmaz",
+      "gegner": "herausforderer.herrYilmaz",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.erik",
+      "gegner": "herausforderer.erik",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.dennis",
+      "gegner": "herausforderer.dennis",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.leyla",
+      "gegner": "herausforderer.leyla",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.mara",
+      "gegner": "herausforderer.mara",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.simon",
+      "gegner": "herausforderer.simon",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.opaHeinz",
+      "gegner": "herausforderer.opaHeinz",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.holger",
+      "gegner": "herausforderer.holger",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.lars",
+      "gegner": "herausforderer.lars",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.katrin",
+      "gegner": "herausforderer.katrin",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.marco",
+      "gegner": "herausforderer.marco",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.frauRomero",
+      "gegner": "herausforderer.frauRomero",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.nele",
+      "gegner": "herausforderer.nele",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.johanna",
+      "gegner": "herausforderer.johanna",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.frauDemir",
+      "gegner": "herausforderer.frauDemir",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.jana",
+      "gegner": "herausforderer.jana",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "zeit": "wahl"
+    },
+    {
+      "kennung": "herausforderer.luca",
+      "gegner": "herausforderer.luca",
       "farbe": "zufall",
       "format": {
         "art": "partie"

@@ -1160,7 +1160,15 @@
       "art": "zaun",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "hinweis": "Holzgeländer aus Geminis Geländersatz (16.11.2026), passend zur Holztreppe: gerades Stück waagrecht, Handlauf mit sieben Stäben; noch in keiner Karte"
+      "hinweis": "Holzgeländer aus Geminis Geländersatz (16.11.2026), passend zur Holztreppe: gerades Stück waagrecht, Handlauf mit sieben Stäben; noch in keiner Karte",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "########"
+      ],
+      "maske_fein_von_hand": "Je Zellspalte die unterste deckende Zelle (Fuß des Geländers) im Maskenmaß ganzer Kacheln (Teile unter der letzten ganzen Kachel zählen zur untersten Zellreihe), Bild vergrößert angesehen, 2.12.2026 (Restbefunde Karten 2, Punkt 9)",
+      "sortierlinie": 15
     },
     "gelaenderHolzWaagrechtKurz": {
       "quelle": "spiel/eigene/gelaender_holz_waagrecht_kurz.png",
@@ -1170,7 +1178,15 @@
       "art": "zaun",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "hinweis": "Holzgeländer aus Geminis Geländersatz (16.11.2026), passend zur Holztreppe: kurzes gerades Stück waagrecht, drei Stäbe; noch in keiner Karte"
+      "hinweis": "Holzgeländer aus Geminis Geländersatz (16.11.2026), passend zur Holztreppe: kurzes gerades Stück waagrecht, drei Stäbe; noch in keiner Karte",
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "####"
+      ],
+      "maske_fein_von_hand": "Je Zellspalte die unterste deckende Zelle (Fuß des Geländers) im Maskenmaß ganzer Kacheln (Teile unter der letzten ganzen Kachel zählen zur untersten Zellreihe), Bild vergrößert angesehen, 2.12.2026 (Restbefunde Karten 2, Punkt 9)",
+      "sortierlinie": 17
     },
     "gelaenderHolzSenkrecht": {
       "quelle": "spiel/eigene/gelaender_holz_senkrecht.png",
@@ -1180,7 +1196,23 @@
       "art": "zaun",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "hinweis": "Holzgeländer aus Geminis Geländersatz (16.11.2026), passend zur Holztreppe: gerades Stück senkrecht (Seitenansicht), etwa drei Kacheln lang; noch in keiner Karte"
+      "hinweis": "Holzgeländer aus Geminis Geländersatz (16.11.2026), passend zur Holztreppe: gerades Stück senkrecht (Seitenansicht), etwa drei Kacheln lang; noch in keiner Karte",
+      "maske_fein": [
+        "....",
+        ".##.",
+        ".##.",
+        "###.",
+        "###.",
+        "###.",
+        "###.",
+        "##..",
+        "##..",
+        "##..",
+        "##..",
+        "##.."
+      ],
+      "maske_fein_von_hand": "Je Zellspalte die unterste deckende Zelle (Fuß des Geländers) im Maskenmaß ganzer Kacheln (Teile unter der letzten ganzen Kachel zählen zur untersten Zellreihe), Bild vergrößert angesehen, 2.12.2026 (Restbefunde Karten 2, Punkt 9)",
+      "sortierlinie": 53
     },
     "gelaenderHolzPfosten": {
       "quelle": "spiel/eigene/gelaender_holz_pfosten.png",
@@ -1190,7 +1222,15 @@
       "art": "zaun",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "hinweis": "Holzgeländer aus Geminis Geländersatz (16.11.2026), passend zur Holztreppe: Endpfosten mit Kugel; noch in keiner Karte"
+      "hinweis": "Holzgeländer aus Geminis Geländersatz (16.11.2026), passend zur Holztreppe: Endpfosten mit Kugel; noch in keiner Karte",
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "##.."
+      ],
+      "maske_fein_von_hand": "Je Zellspalte die unterste deckende Zelle (Fuß des Geländers) im Maskenmaß ganzer Kacheln (Teile unter der letzten ganzen Kachel zählen zur untersten Zellreihe), Bild vergrößert angesehen, 2.12.2026 (Restbefunde Karten 2, Punkt 9)",
+      "sortierlinie": 19
     },
     "gelaenderHolzSchraegPfostenLinks": {
       "quelle": "spiel/eigene/gelaender_holz_schraeg_pfosten_links.png",
@@ -1200,7 +1240,15 @@
       "art": "zaun",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "hinweis": "Holzgeländer aus Geminis Geländersatz (16.11.2026), passend zur Holztreppe: kurzes schräges Stück, Pfosten links unten, steigt nach rechts; noch in keiner Karte"
+      "hinweis": "Holzgeländer aus Geminis Geländersatz (16.11.2026), passend zur Holztreppe: kurzes schräges Stück, Pfosten links unten, steigt nach rechts; noch in keiner Karte",
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "####"
+      ],
+      "maske_fein_von_hand": "Je Zellspalte die unterste deckende Zelle (Fuß des Geländers) im Maskenmaß ganzer Kacheln (Teile unter der letzten ganzen Kachel zählen zur untersten Zellreihe), Bild vergrößert angesehen, 2.12.2026 (Restbefunde Karten 2, Punkt 9)",
+      "sortierlinie": 22
     },
     "gelaenderHolzSchraegPfostenRechts": {
       "quelle": "spiel/eigene/gelaender_holz_schraeg_pfosten_rechts.png",
@@ -1210,7 +1258,15 @@
       "art": "zaun",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "hinweis": "Holzgeländer aus Geminis Geländersatz (16.11.2026), passend zur Holztreppe: kurzes schräges Stück, Pfosten rechts unten, steigt nach links; noch in keiner Karte"
+      "hinweis": "Holzgeländer aus Geminis Geländersatz (16.11.2026), passend zur Holztreppe: kurzes schräges Stück, Pfosten rechts unten, steigt nach links; noch in keiner Karte",
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "####"
+      ],
+      "maske_fein_von_hand": "Je Zellspalte die unterste deckende Zelle (Fuß des Geländers) im Maskenmaß ganzer Kacheln (Teile unter der letzten ganzen Kachel zählen zur untersten Zellreihe), Bild vergrößert angesehen, 2.12.2026 (Restbefunde Karten 2, Punkt 9)",
+      "sortierlinie": 22
     },
     "gelaenderHolzAntrittLinks": {
       "quelle": "spiel/eigene/gelaender_holz_antritt_links.png",
@@ -1220,7 +1276,15 @@
       "art": "zaun",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "hinweis": "Holzgeländer aus Geminis Geländersatz (16.11.2026), passend zur Holztreppe: Antritt: Pfosten links unten, schräg hoch, dann waagrecht weiter (Ecke oben); noch in keiner Karte"
+      "hinweis": "Holzgeländer aus Geminis Geländersatz (16.11.2026), passend zur Holztreppe: Antritt: Pfosten links unten, schräg hoch, dann waagrecht weiter (Ecke oben); noch in keiner Karte",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "########"
+      ],
+      "maske_fein_von_hand": "Je Zellspalte die unterste deckende Zelle (Fuß des Geländers) im Maskenmaß ganzer Kacheln (Teile unter der letzten ganzen Kachel zählen zur untersten Zellreihe), Bild vergrößert angesehen, 2.12.2026 (Restbefunde Karten 2, Punkt 9)",
+      "sortierlinie": 27
     },
     "gelaenderHolzLaufPfostenLinks": {
       "quelle": "spiel/eigene/gelaender_holz_lauf_pfosten_links.png",
@@ -1230,7 +1294,15 @@
       "art": "zaun",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "hinweis": "Holzgeländer aus Geminis Geländersatz (16.11.2026), passend zur Holztreppe: schräger Treppenlauf, Pfosten links unten, steigt nach rechts; noch in keiner Karte"
+      "hinweis": "Holzgeländer aus Geminis Geländersatz (16.11.2026), passend zur Holztreppe: schräger Treppenlauf, Pfosten links unten, steigt nach rechts; noch in keiner Karte",
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "####"
+      ],
+      "maske_fein_von_hand": "Je Zellspalte die unterste deckende Zelle (Fuß des Geländers) im Maskenmaß ganzer Kacheln (Teile unter der letzten ganzen Kachel zählen zur untersten Zellreihe), Bild vergrößert angesehen, 2.12.2026 (Restbefunde Karten 2, Punkt 9)",
+      "sortierlinie": 28
     },
     "gelaenderHolzLaufPfostenRechts": {
       "quelle": "spiel/eigene/gelaender_holz_lauf_pfosten_rechts.png",
@@ -1240,7 +1312,15 @@
       "art": "zaun",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "hinweis": "Holzgeländer aus Geminis Geländersatz (16.11.2026), passend zur Holztreppe: schräger Treppenlauf, Pfosten rechts unten, steigt nach links; noch in keiner Karte"
+      "hinweis": "Holzgeländer aus Geminis Geländersatz (16.11.2026), passend zur Holztreppe: schräger Treppenlauf, Pfosten rechts unten, steigt nach links; noch in keiner Karte",
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "####"
+      ],
+      "maske_fein_von_hand": "Je Zellspalte die unterste deckende Zelle (Fuß des Geländers) im Maskenmaß ganzer Kacheln (Teile unter der letzten ganzen Kachel zählen zur untersten Zellreihe), Bild vergrößert angesehen, 2.12.2026 (Restbefunde Karten 2, Punkt 9)",
+      "sortierlinie": 28
     },
     "treppeZumBetrachter": {
       "quelle": "spiel/eigene/treppe_zum_betrachter.png",

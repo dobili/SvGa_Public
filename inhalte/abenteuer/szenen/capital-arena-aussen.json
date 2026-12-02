@@ -686,6 +686,16 @@
     }
   ],
   "ausloeser": [
+    { "name": "cafeTuer", "feld": [35, 57] },
+    { "name": "feuerwacheTuer", "feld": [3, 32] },
+    { "name": "feuerwacheTuer", "feld": [4, 32] },
+    { "name": "polizeiTuer", "feld": [57, 31] },
+    { "name": "postTuer", "feld": [3, 14] },
+    { "name": "postTuer", "feld": [4, 14] },
+    { "name": "postTuer", "feld": [5, 14] },
+    { "name": "postTuer", "feld": [6, 14] },
+    { "name": "cafeTuer", "feld": [36, 57] },
+    { "name": "stadthausTuer", "feld": [30, 57] },
     {
       "name": "start",
       "feld": [1, 40],

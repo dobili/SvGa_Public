@@ -41,8 +41,8 @@
     "#..........pp............pp...................................ppppppppppq#",
     "#..........pp............pp..............................................#",
     "#..........pp............pp..............................................#",
-    "#..........pp............pp..............................................#",
-    "#..........pp............pp..............................................#",
+    "#..........pp............pp..........................p...................#",
+    "#..........pp............pp..........................p...................#",
     "#.ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp..#",
     "#.ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp..#",
     "#.ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp..#",
@@ -533,6 +533,8 @@
     }
   ],
   "ausloeser": [
+    { "name": "bauernhausTuer", "feld": [9, 10] },
+    { "name": "huetteTuer", "feld": [53, 30] },
     {
       "name": "start",
       "feld": [72, 10],
@@ -823,7 +825,15 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": ["rustikal", "klassisch", "natur", "einfach", "laendlich", "landhaus", "modern"],
+  "stil": [
+    "rustikal",
+    "klassisch",
+    "natur",
+    "einfach",
+    "laendlich",
+    "landhaus",
+    "modern"
+  ],
   "ufer": "stein",
   "datei": "karten/lockport-aussen-steg-offen.json",
   "zustand_der_karte": "lockportSteg",

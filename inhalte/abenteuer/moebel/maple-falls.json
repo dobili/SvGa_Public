@@ -2231,6 +2231,7 @@
       "teilbereiche": [{"rechteck": [112, 352, 272, 368], "sortierlinie": 360}]
     },
     "mf4Bauernhaus": {
+      "tuer": [[5, 10]],
       "quelle": "modern-farm/Single_Files_16x16/0_Complete_Tileset_Singles_16x16/Farmer_House_1_16x16.png",
       "breite": 128,
       "hoehe": 160,
@@ -4930,7 +4931,7 @@
       "lauf": "senkrecht",
       "breite": 32,
       "hoehe": 52,
-      "kollision": false,
+      "kollision": true,
       "art": "bruecke",
       "zustand": "gebraucht",
       "stil": "klassisch",

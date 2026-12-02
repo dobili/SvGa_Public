@@ -1,0 +1,127 @@
+{
+  "karte": "riverton.spielwarenladen",
+  "datei": "karten/riverton-spielwarenladen.json",
+  "art": "innen",
+  "beschreibung": "Der Spielwarenladen „Bim Bum“ an der Hauptstraße von Riverton, den Leyla führt: 11 × 7 Kacheln (Laden außen 7 breit, R065). Helle Wände, heller Holzboden. Links die Theke mit der Kasse, an der Nordwand ein Regal mit Schachfiguren, das Schachregal mit Brettern und Uhren, ein Fenster und ein Bücherregal mit Kinderbüchern, rechts ein großer Teddy und eine Pflanze. In der Mitte der Spieltisch mit einem Brett, an dem Leyla Kindern Taktik zeigt, zwei Hocker davor; rechts ein offener Karton mit neuer Ware. Die gläserne Tür liegt im rechten Drittel der Südwand, wie außen.",
+  "wand": "creme",
+  "boden": "holzHell",
+  "raster": [
+    "#############",
+    "#############",
+    "#############",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#...........#",
+    "#########.###"
+  ],
+  "objekte": [
+    {
+      "moebel": "cc27RegalFiguren",
+      "feld": [1, 1]
+    },
+    {
+      "moebel": "pd27Schachregal",
+      "feld": [3, 1]
+    },
+    {
+      "moebel": "wzFenster",
+      "feld": [5, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "cc4RegalB",
+      "feld": [8, 1]
+    },
+    {
+      "moebel": "mf7Teddy",
+      "feld": [10, 2]
+    },
+    {
+      "moebel": "rv8Pflanze",
+      "feld": [11, 2]
+    },
+    {
+      "moebel": "sc7Theke",
+      "feld": [1, 5],
+      "id": "theke"
+    },
+    {
+      "moebel": "cc4Kasse",
+      "auf": "theke",
+      "versatz": [4, 0]
+    },
+    {
+      "moebel": "cc5Tisch",
+      "feld": [6, 5],
+      "id": "spieltisch"
+    },
+    {
+      "moebel": "cc4Brett",
+      "auf": "spieltisch",
+      "versatz": [0, 3]
+    },
+    {
+      "moebel": "cc4Hocker",
+      "feld": [5, 7]
+    },
+    {
+      "moebel": "cc4Hocker",
+      "feld": [8, 7]
+    },
+    {
+      "moebel": "mf2KartonOffen",
+      "feld": [10, 6]
+    },
+    {
+      "moebel": "cc4PflanzeK",
+      "feld": [1, 8]
+    },
+    {
+      "moebel": "rv5TuerSuedGlas",
+      "feld": [9, 10],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "mf4Fussmatte",
+      "feld": [9, 9],
+      "versatz": [0, 9],
+      "ebene": -2
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [9, 9],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "ladenAusgang",
+      "feld": [9, 10]
+    }
+  ],
+  "figuren": [
+    {
+      "name": "botLeyla",
+      "feld": [6, 4],
+      "blick": "unten"
+    }
+  ],
+  "zustand": ["neu", "gebraucht", "alt"],
+  "stil": [
+    "klassisch",
+    "laendlich",
+    "rustikal",
+    "einfach",
+    "modern",
+    "industrie",
+    "natur",
+    "schule"
+  ]
+}

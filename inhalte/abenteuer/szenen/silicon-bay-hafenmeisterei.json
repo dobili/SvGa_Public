@@ -1,0 +1,105 @@
+{
+  "karte": "siliconBay.hafenmeisterei",
+  "datei": "karten/silicon-bay-hafenmeisterei.json",
+  "art": "innen",
+  "beschreibung": "Die Hafenmeisterei am alten Hafen von Silicon Bay, das Büro im Erdgeschoss: helle Dielen, cremefarbene Wände. Die Tür liegt links der Mitte in der Südwand wie außen. An der Nordwand eine Seekarte, ein Fenster zum Hafen und ein Regal mit Frachtbüchern. Vor dem Fenster der Schreibtisch mit dem Funkgerät, hinter dem Igor steht und Fracht zählt; daneben ein Fernrohr auf dem Dreibein. Links gestapelte Frachtkisten, eine Kiste und ein Fass.",
+  "wand": "creme",
+  "boden": "holzHell",
+  "raster": [
+    "############",
+    "############",
+    "############",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#####.######"
+  ],
+  "objekte": [
+    {
+      "moebel": "cc3OrdnerregalB",
+      "feld": [1, 1]
+    },
+    {
+      "moebel": "ccWeltkarte",
+      "feld": [3, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "pd6Kistenstapel",
+      "feld": [3, 5]
+    },
+    {
+      "moebel": "sb5Fischkiste",
+      "feld": [8, 7]
+    },
+    {
+      "moebel": "pd6Kiste",
+      "feld": [4, 8]
+    },
+    {
+      "moebel": "cc4Fenster",
+      "feld": [6, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "cc3Ordnerregal",
+      "feld": [9, 1]
+    },
+    {
+      "moebel": "cc6TischHell",
+      "feld": [6, 4],
+      "id": "pult"
+    },
+    {
+      "moebel": "sc8Funkgeraet",
+      "auf": "pult"
+    },
+    {
+      "moebel": "pd6Kistenstapel",
+      "feld": [1, 5]
+    },
+    {
+      "moebel": "pd6Fass",
+      "feld": [1, 8]
+    },
+    {
+      "moebel": "fz10Fernglas",
+      "feld": [10, 4]
+    },
+    {
+      "moebel": "cc4PflanzeK",
+      "feld": [10, 8]
+    },
+    {
+      "moebel": "cc4Fussmatte",
+      "feld": [5, 9],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "cc8TuerSuedHolz",
+      "feld": [5, 10],
+      "an_wand": true,
+      "deckkraft": 75
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [5, 9],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "hafenmeistereiAusgang",
+      "feld": [5, 10]
+    }
+  ],
+  "figuren": [{ "name": "botIgor", "feld": [7, 3] }],
+  "zustand": ["neu", "gebraucht", "alt"]
+}

@@ -4398,15 +4398,30 @@
       "fest_wenn": "nicht glasfunkeGefunden"
     },
     "testteamBenji": {
-      "orte": ["capitalArena", "wegCedarRiverton", "wegDesertSummit", "wegIronwoodSilicon"],
+      "orte": [
+        "capitalArena",
+        "wegCedarRiverton",
+        "wegDesertSummit",
+        "wegIronwoodSilicon"
+      ],
       "folgt_geschichte": true
     },
     "testteamImani": {
-      "orte": ["capitalArena", "wegCedarRiverton", "wegDesertSummit", "wegIronwoodSilicon"],
+      "orte": [
+        "capitalArena",
+        "wegCedarRiverton",
+        "wegDesertSummit",
+        "wegIronwoodSilicon"
+      ],
       "folgt_geschichte": true
     },
     "testteamZoe": {
-      "orte": ["capitalArena", "wegCedarRiverton", "wegDesertSummit", "wegIronwoodSilicon"],
+      "orte": [
+        "capitalArena",
+        "wegCedarRiverton",
+        "wegDesertSummit",
+        "wegIronwoodSilicon"
+      ],
       "folgt_geschichte": true,
       "questorte": [
         "wegCedarRiverton.zedernwald",
@@ -4824,6 +4839,1992 @@
         }
       ],
       "fest_wenn": "nicht ankunftCedarCreekGesehen"
+    },
+    "botGuenter": {
+      "ort": "siliconBay",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 1,
+          "bis": 6,
+          "karte": "siliconBay.aussen",
+          "feld": [60, 65],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "siliconBay.aussen",
+          "feld": [60, 65],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 22,
+          "karte": "siliconBay.aussen",
+          "feld": [60, 65],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 22,
+          "bis": 1
+        }
+      ]
+    },
+    "botHerrKuehn": {
+      "ort": "portDelacroix",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 0,
+          "bis": 6,
+          "karte": "portDelacroix.villa",
+          "feld": [14, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "portDelacroix.villa",
+          "feld": [14, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 21,
+          "bis": 0
+        }
+      ]
+    },
+    "botIgor": {
+      "ort": "siliconBay",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 1,
+          "bis": 6,
+          "karte": "siliconBay.hafenmeisterei",
+          "feld": [7, 3],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "siliconBay.hafenmeisterei",
+          "feld": [7, 3],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 22,
+          "karte": "siliconBay.hafenmeisterei",
+          "feld": [7, 3],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 22,
+          "bis": 1
+        }
+      ]
+    },
+    "botMiriam": {
+      "ort": "siliconBay",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 3,
+          "bis": 6,
+          "karte": "siliconBay.angelladen",
+          "feld": [3, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "siliconBay.angelladen",
+          "feld": [3, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 0,
+          "karte": "siliconBay.angelladen",
+          "feld": [3, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 0,
+          "bis": 3
+        }
+      ]
+    },
+    "botSamira": {
+      "ort": "siliconBay",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 4,
+          "bis": 6,
+          "karte": "siliconBay.altstadt",
+          "feld": [54, 44],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "siliconBay.altstadt",
+          "feld": [54, 44],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 1,
+          "karte": "siliconBay.altstadt",
+          "feld": [54, 44],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 1,
+          "bis": 4
+        }
+      ]
+    },
+    "botHerrVogel": {
+      "ort": "pelikaninsel",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 3,
+          "bis": 6,
+          "karte": "pelikaninsel.dorf",
+          "feld": [27, 20],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "pelikaninsel.dorf",
+          "feld": [27, 20],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 0,
+          "karte": "pelikaninsel.dorf",
+          "feld": [27, 20],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 0,
+          "bis": 3
+        }
+      ]
+    },
+    "botHerrHartmann": {
+      "ort": "siliconBay",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 1,
+          "bis": 6,
+          "karte": "siliconBay.akademie",
+          "feld": [16, 3],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "siliconBay.akademie",
+          "feld": [16, 3],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 22,
+          "karte": "siliconBay.akademie",
+          "feld": [16, 3],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 22,
+          "bis": 1
+        }
+      ]
+    },
+    "botDavid": {
+      "ort": "siliconBay",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 4,
+          "bis": 6,
+          "karte": "siliconBay.plattenladen",
+          "feld": [10, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "siliconBay.plattenladen",
+          "feld": [10, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 1,
+          "karte": "siliconBay.plattenladen",
+          "feld": [10, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 1,
+          "bis": 4
+        }
+      ]
+    },
+    "botFrauSommer": {
+      "ort": "desertSprings",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 1,
+          "bis": 6,
+          "karte": "desertSprings.aussen",
+          "feld": [41, 31],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "desertSprings.aussen",
+          "feld": [41, 31],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 22,
+          "karte": "desertSprings.aussen",
+          "feld": [41, 31],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 22,
+          "bis": 1
+        }
+      ]
+    },
+    "botHerrLorenz": {
+      "ort": "wegSiliconDelacroix",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 3,
+          "bis": 6,
+          "karte": "wegSiliconDelacroix.deichhuette",
+          "feld": [8, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "wegSiliconDelacroix.deichhuette",
+          "feld": [8, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 0,
+          "karte": "wegSiliconDelacroix.deichhuette",
+          "feld": [8, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 0,
+          "bis": 3
+        }
+      ]
+    },
+    "botDefne": {
+      "ort": "desertSprings",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 3,
+          "bis": 6,
+          "karte": "desertSprings.tankstelle",
+          "feld": [10, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "desertSprings.tankstelle",
+          "feld": [10, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 0,
+          "karte": "desertSprings.tankstelle",
+          "feld": [10, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 0,
+          "bis": 3
+        }
+      ]
+    },
+    "botAmaya": {
+      "ort": "wegDelacroixDesert",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 5,
+          "bis": 6,
+          "karte": "wegDelacroixDesert.wartesaal",
+          "feld": [8, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "wegDelacroixDesert.wartesaal",
+          "feld": [8, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 2,
+          "karte": "wegDelacroixDesert.wartesaal",
+          "feld": [8, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 2,
+          "bis": 5
+        }
+      ]
+    },
+    "botElias": {
+      "ort": "portDelacroix",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 3,
+          "bis": 6,
+          "karte": "portDelacroix.aussen",
+          "feld": [55, 17],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "portDelacroix.aussen",
+          "feld": [55, 17],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 0,
+          "karte": "portDelacroix.aussen",
+          "feld": [55, 17],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 0,
+          "bis": 3
+        }
+      ]
+    },
+    "botFrauWagner": {
+      "ort": "wegIronwoodSilicon",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 1,
+          "bis": 6,
+          "karte": "wegIronwoodSilicon.rasthaus",
+          "feld": [11, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "wegIronwoodSilicon.rasthaus",
+          "feld": [11, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 22,
+          "karte": "wegIronwoodSilicon.rasthaus",
+          "feld": [11, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 22,
+          "bis": 1
+        }
+      ]
+    },
+    "botFiona": {
+      "ort": "portDelacroix",
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [6, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 3,
+          "karte": "portDelacroix.kaffeeladen",
+          "feld": [6, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 3,
+          "bis": 6
+        }
+      ]
+    },
+    "botJuna": {
+      "ort": "desertSprings",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 3,
+          "bis": 6,
+          "karte": "desertSprings.antiquariat",
+          "feld": [6, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "desertSprings.antiquariat",
+          "feld": [6, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 0,
+          "karte": "desertSprings.antiquariat",
+          "feld": [6, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 0,
+          "bis": 3
+        }
+      ]
+    },
+    "botMats": {
+      "ort": "wegGhostCapital",
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 10,
+          "karte": "wegGhostCapital.waerterhaus",
+          "feld": [8, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 10,
+          "bis": 13
+        },
+        {
+          "art": "freizeit",
+          "von": 13,
+          "bis": 21,
+          "karte": "wegGhostCapital.waerterhaus",
+          "feld": [8, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 6,
+          "karte": "wegGhostCapital.waerterhaus",
+          "feld": [8, 6],
+          "tut": "steht"
+        }
+      ]
+    },
+    "botFmDuarte": {
+      "ort": "capitalArena",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 3,
+          "bis": 6,
+          "karte": "capitalArena.feuerwache",
+          "feld": [6, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "capitalArena.feuerwache",
+          "feld": [6, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 0,
+          "karte": "capitalArena.feuerwache",
+          "feld": [6, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 0,
+          "bis": 3
+        }
+      ]
+    },
+    "botGmIvanova": {
+      "ort": "capitalArena",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 3,
+          "bis": 6,
+          "karte": "capitalArena.hochhaus",
+          "feld": [6, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "capitalArena.hochhaus",
+          "feld": [6, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 0,
+          "karte": "capitalArena.hochhaus",
+          "feld": [6, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 0,
+          "bis": 3
+        }
+      ]
+    },
+    "botImKraft": {
+      "ort": "capitalArena",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 4,
+          "bis": 6,
+          "karte": "capitalArena.post",
+          "feld": [11, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "capitalArena.post",
+          "feld": [11, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 1,
+          "karte": "capitalArena.post",
+          "feld": [11, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 1,
+          "bis": 4
+        }
+      ]
+    },
+    "botFrauHoffmann": {
+      "ort": "capitalArena",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 3,
+          "bis": 6,
+          "karte": "capitalArena.cafe",
+          "feld": [3, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "capitalArena.cafe",
+          "feld": [3, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 0,
+          "karte": "capitalArena.cafe",
+          "feld": [3, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 0,
+          "bis": 3
+        }
+      ]
+    },
+    "botWimOkafor": {
+      "ort": "capitalArena",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 4,
+          "bis": 6,
+          "karte": "capitalArena.polizei",
+          "feld": [6, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "capitalArena.polizei",
+          "feld": [6, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 1,
+          "karte": "capitalArena.polizei",
+          "feld": [6, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 1,
+          "bis": 4
+        }
+      ]
+    },
+    "botGmBerglund": {
+      "ort": "bayou",
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 10,
+          "karte": "bayou.krebshuette",
+          "feld": [3, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 10,
+          "bis": 13
+        },
+        {
+          "art": "freizeit",
+          "von": 13,
+          "bis": 21,
+          "karte": "bayou.krebshuette",
+          "feld": [3, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 6,
+          "karte": "bayou.krebshuette",
+          "feld": [3, 6],
+          "tut": "steht"
+        }
+      ]
+    },
+    "botOnkelOtto": {
+      "ort": "jahrmarkt",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 3,
+          "bis": 6,
+          "karte": "jahrmarkt.festplatz",
+          "feld": [29, 15],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "jahrmarkt.festplatz",
+          "feld": [29, 15],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 0,
+          "karte": "jahrmarkt.festplatz",
+          "feld": [29, 15],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 0,
+          "bis": 3
+        }
+      ]
+    },
+    "botTanteHilde": {
+      "ort": "jahrmarkt",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 5,
+          "bis": 6,
+          "karte": "jahrmarkt.festplatz",
+          "feld": [15, 19],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "jahrmarkt.festplatz",
+          "feld": [15, 19],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 2,
+          "karte": "jahrmarkt.festplatz",
+          "feld": [15, 19],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 2,
+          "bis": 5
+        }
+      ]
+    },
+    "botBodo": {
+      "ort": "jahrmarkt",
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 9,
+          "karte": "jahrmarkt.festplatz",
+          "feld": [17, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 9,
+          "bis": 12
+        },
+        {
+          "art": "freizeit",
+          "von": 12,
+          "bis": 21,
+          "karte": "jahrmarkt.festplatz",
+          "feld": [17, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 6,
+          "karte": "jahrmarkt.festplatz",
+          "feld": [17, 10],
+          "tut": "steht"
+        }
+      ]
+    },
+    "botOpaWalter": {
+      "ort": "capitalArena",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 1,
+          "bis": 6,
+          "karte": "capitalArena.stadthaus",
+          "feld": [4, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 19,
+          "karte": "capitalArena.innenstadt",
+          "feld": [46, 20],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 19,
+          "bis": 21,
+          "karte": "capitalArena.stadthaus",
+          "feld": [4, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 22,
+          "karte": "capitalArena.stadthaus",
+          "feld": [4, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 22,
+          "bis": 1
+        }
+      ]
+    },
+    "botKiki": {
+      "ort": "jahrmarkt",
+      "kind": true,
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 7,
+          "bis": 21,
+          "karte": "jahrmarkt.festplatz",
+          "feld": [7, 22],
+          "tut": "steht"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 7
+        }
+      ]
+    },
+    "botDoktorFalk": {
+      "ort": "summitCity",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 1,
+          "bis": 6,
+          "karte": "summitCity.bergstation",
+          "feld": [10, 11],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "summitCity.bergstation",
+          "feld": [10, 11],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 22,
+          "karte": "summitCity.bergstation",
+          "feld": [10, 11],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 22,
+          "bis": 1
+        }
+      ]
+    },
+    "botGmNovak": {
+      "ort": "summitCity",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 1,
+          "bis": 6,
+          "karte": "summitCity.stadel",
+          "feld": [9, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "summitCity.stadel",
+          "feld": [9, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 22,
+          "karte": "summitCity.stadel",
+          "feld": [9, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 22,
+          "bis": 1
+        }
+      ]
+    },
+    "botTrainerMaier": {
+      "ort": "hochebene",
+      "bloecke": [
+        {
+          "art": "schlaf",
+          "von": 0,
+          "bis": 3
+        },
+        {
+          "art": "nacht",
+          "von": 3,
+          "bis": 6,
+          "karte": "hochebene.turnhalle",
+          "feld": [9, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "hochebene.turnhalle",
+          "feld": [9, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 0,
+          "karte": "hochebene.turnhalle",
+          "feld": [9, 4],
+          "tut": "steht"
+        }
+      ]
+    },
+    "botImBecker": {
+      "ort": "summitCity",
+      "bloecke": [
+        {
+          "art": "schlaf",
+          "von": 0,
+          "bis": 3
+        },
+        {
+          "art": "nacht",
+          "von": 3,
+          "bis": 6,
+          "karte": "summitCity.ferienhuetteB",
+          "feld": [4, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "summitCity.ferienhuetteB",
+          "feld": [4, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 0,
+          "karte": "summitCity.ferienhuetteB",
+          "feld": [4, 7],
+          "tut": "steht"
+        }
+      ]
+    },
+    "botWgmTanaka": {
+      "ort": "hochebene",
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 20,
+          "karte": "hochebene.felsentuerme",
+          "feld": [86, 22],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 20,
+          "bis": 23
+        },
+        {
+          "art": "nacht",
+          "von": 23,
+          "bis": 6,
+          "karte": "hochebene.felsentuerme",
+          "feld": [86, 22],
+          "tut": "steht"
+        }
+      ]
+    },
+    "botFrauProfReich": {
+      "ort": "sternwarte",
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 13,
+          "karte": "sternwarte.kuppel",
+          "feld": [3, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 13,
+          "bis": 16
+        },
+        {
+          "art": "freizeit",
+          "von": 16,
+          "bis": 21,
+          "karte": "sternwarte.kuppel",
+          "feld": [3, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 6,
+          "karte": "sternwarte.kuppel",
+          "feld": [3, 4],
+          "tut": "steht"
+        }
+      ]
+    },
+    "botGmOkoro": {
+      "ort": "summitCity",
+      "bloecke": [
+        {
+          "art": "schlaf",
+          "von": 1,
+          "bis": 4
+        },
+        {
+          "art": "nacht",
+          "von": 4,
+          "bis": 6,
+          "karte": "summitCity.holzhuette",
+          "feld": [7, 5],
+          "tut": "steht",
+          "blick": "links"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "summitCity.holzhuette",
+          "feld": [7, 5],
+          "tut": "steht",
+          "blick": "links"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 1,
+          "karte": "summitCity.holzhuette",
+          "feld": [7, 5],
+          "tut": "steht",
+          "blick": "links"
+        }
+      ]
+    },
+    "botImLindgren": {
+      "ort": "summitCity",
+      "bloecke": [
+        {
+          "art": "schlaf",
+          "von": 1,
+          "bis": 4
+        },
+        {
+          "art": "nacht",
+          "von": 4,
+          "bis": 6,
+          "karte": "summitCity.ferienhuette",
+          "feld": [4, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "summitCity.ferienhuette",
+          "feld": [4, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 1,
+          "karte": "summitCity.ferienhuette",
+          "feld": [4, 7],
+          "tut": "steht"
+        }
+      ]
+    },
+    "botOle": {
+      "ort": "pinewoodCamp",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 1,
+          "bis": 6,
+          "karte": "pinewoodCamp.aussen",
+          "feld": [41, 31],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "pinewoodCamp.aussen",
+          "feld": [41, 31],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 22,
+          "karte": "pinewoodCamp.aussen",
+          "feld": [41, 31],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 22,
+          "bis": 1
+        }
+      ]
+    },
+    "botArjun": {
+      "ort": "ghostTown",
+      "bloecke": [
+        {
+          "art": "schlaf",
+          "von": 0,
+          "bis": 3
+        },
+        {
+          "art": "nacht",
+          "von": 3,
+          "bis": 6,
+          "karte": "ghostTown.post",
+          "feld": [7, 5],
+          "tut": "steht",
+          "blick": "rechts"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "ghostTown.post",
+          "feld": [7, 5],
+          "tut": "steht",
+          "blick": "rechts"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 0,
+          "karte": "ghostTown.post",
+          "feld": [7, 5],
+          "tut": "steht",
+          "blick": "rechts"
+        }
+      ]
+    },
+    "botNora": {
+      "ort": "ghostTown",
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 14,
+          "karte": "ghostTown.hotel",
+          "feld": [3, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 14,
+          "bis": 17
+        },
+        {
+          "art": "freizeit",
+          "von": 17,
+          "bis": 21,
+          "karte": "ghostTown.hotel",
+          "feld": [3, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 6,
+          "karte": "ghostTown.hotel",
+          "feld": [3, 7],
+          "tut": "steht"
+        }
+      ]
+    },
+    "botMelek": {
+      "ort": "wegPinewoodGhost",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 1,
+          "bis": 6,
+          "karte": "wegPinewoodGhost.staubstrasse",
+          "feld": [108, 11],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "wegPinewoodGhost.staubstrasse",
+          "feld": [108, 11],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 22,
+          "karte": "wegPinewoodGhost.staubstrasse",
+          "feld": [108, 11],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 22,
+          "bis": 1
+        }
+      ]
+    },
+    "botTarik": {
+      "ort": "ghostTown",
+      "bloecke": [
+        {
+          "art": "schlaf",
+          "von": 2,
+          "bis": 5
+        },
+        {
+          "art": "nacht",
+          "von": 5,
+          "bis": 6,
+          "karte": "ghostTown.barbier",
+          "feld": [4, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "ghostTown.barbier",
+          "feld": [4, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 2,
+          "karte": "ghostTown.barbier",
+          "feld": [4, 5],
+          "tut": "steht"
+        }
+      ]
+    },
+    "botBastian": {
+      "ort": "crossroads",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 1,
+          "bis": 6,
+          "karte": "crossroads.eisenwaren",
+          "feld": [10, 3],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "crossroads.eisenwaren",
+          "feld": [10, 3],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 22,
+          "karte": "crossroads.eisenwaren",
+          "feld": [10, 3],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 22,
+          "bis": 1
+        }
+      ]
+    },
+    "botOmaIlse": {
+      "ort": "capitalArena",
+      "bloecke": [
+        {
+          "art": "schlaf",
+          "von": 0,
+          "bis": 3
+        },
+        {
+          "art": "nacht",
+          "von": 3,
+          "bis": 6,
+          "karte": "capitalArena.stadthaus",
+          "feld": [8, 4],
+          "tut": "steht",
+          "blick": "unten"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "capitalArena.stadthaus",
+          "feld": [8, 4],
+          "tut": "steht",
+          "blick": "unten"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 0,
+          "karte": "capitalArena.stadthaus",
+          "feld": [8, 4],
+          "tut": "steht",
+          "blick": "unten"
+        }
+      ]
+    },
+    "botHerrYilmaz": {
+      "ort": "crossroads",
+      "bloecke": [
+        {
+          "art": "schlaf",
+          "von": 0,
+          "bis": 3
+        },
+        {
+          "art": "nacht",
+          "von": 3,
+          "bis": 6,
+          "karte": "crossroads.motel",
+          "feld": [7, 3],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "crossroads.motel",
+          "feld": [7, 3],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 0,
+          "karte": "crossroads.motel",
+          "feld": [7, 3],
+          "tut": "steht"
+        }
+      ]
+    },
+    "botDennis": {
+      "ort": "lockport",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 4,
+          "bis": 6,
+          "karte": "lockport.bauernhaus",
+          "feld": [7, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "lockport.bauernhaus",
+          "feld": [7, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 1,
+          "karte": "lockport.bauernhaus",
+          "feld": [7, 7],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 1,
+          "bis": 4
+        }
+      ]
+    },
+    "botOpaHeinz": {
+      "ort": "lockport",
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 8,
+          "bis": 21,
+          "karte": "lockport.huette",
+          "feld": [6, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 5,
+          "karte": "lockport.huette",
+          "feld": [6, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 5,
+          "bis": 8
+        }
+      ]
+    },
+    "botMara": {
+      "ort": "riverton",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 1,
+          "bis": 6,
+          "karte": "riverton.pegelhaus",
+          "feld": [4, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "riverton.pegelhaus",
+          "feld": [4, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 22,
+          "karte": "riverton.pegelhaus",
+          "feld": [4, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 22,
+          "bis": 1
+        }
+      ]
+    },
+    "botLeyla": {
+      "ort": "riverton",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 3,
+          "bis": 6,
+          "karte": "riverton.spielwarenladen",
+          "feld": [6, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "riverton.spielwarenladen",
+          "feld": [6, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 0,
+          "karte": "riverton.spielwarenladen",
+          "feld": [6, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 0,
+          "bis": 3
+        }
+      ]
+    },
+    "botSimon": {
+      "ort": "riverton",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 4,
+          "bis": 6,
+          "karte": "riverton.pavillon",
+          "feld": [16, 14],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "riverton.pavillon",
+          "feld": [16, 14],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 1,
+          "karte": "riverton.pavillon",
+          "feld": [16, 14],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 1,
+          "bis": 4
+        }
+      ]
+    },
+    "botLuca": {
+      "ort": "riverton",
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "riverton.bahnhofshalle",
+          "feld": [4, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 3,
+          "karte": "riverton.bahnhofshalle",
+          "feld": [4, 10],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 3,
+          "bis": 6
+        }
+      ]
+    },
+    "botErik": {
+      "ort": "wegRivertonIronwood",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 0,
+          "bis": 6,
+          "karte": "wegRivertonIronwood.bruecke",
+          "feld": [16, 45],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "wegRivertonIronwood.bruecke",
+          "feld": [16, 45],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 21,
+          "bis": 0
+        }
+      ]
+    },
+    "botHolger": {
+      "ort": "wegRivertonIronwood",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 1,
+          "bis": 6,
+          "karte": "wegRivertonIronwood.scheune",
+          "feld": [5, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "wegRivertonIronwood.scheune",
+          "feld": [5, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 22,
+          "karte": "wegRivertonIronwood.scheune",
+          "feld": [5, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 22,
+          "bis": 1
+        }
+      ]
+    },
+    "botNele": {
+      "ort": "ironwood",
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 16,
+          "bis": 21,
+          "karte": "ironwood.pfoertnerhaus",
+          "feld": [5, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 6,
+          "karte": "ironwood.pfoertnerhaus",
+          "feld": [5, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 13,
+          "karte": "ironwood.pfoertnerhaus",
+          "feld": [5, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 13,
+          "bis": 16
+        }
+      ]
+    },
+    "botLars": {
+      "ort": "steinbruch",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 1,
+          "bis": 6,
+          "karte": "steinbruch.bude",
+          "feld": [7, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "steinbruch.bude",
+          "feld": [7, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 22,
+          "karte": "steinbruch.bude",
+          "feld": [7, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 22,
+          "bis": 1
+        }
+      ]
+    },
+    "botJana": {
+      "ort": "ironwood",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 3,
+          "bis": 6,
+          "karte": "ironwood.wohnungBlau",
+          "feld": [8, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "ironwood.wohnungBlau",
+          "feld": [8, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 0,
+          "karte": "ironwood.wohnungBlau",
+          "feld": [8, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 0,
+          "bis": 3
+        }
+      ]
+    },
+    "botJohanna": {
+      "ort": "ironwood",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 5,
+          "bis": 6,
+          "karte": "ironwood.aussen",
+          "feld": [66, 22],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "ironwood.aussen",
+          "feld": [66, 22],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 2,
+          "karte": "ironwood.aussen",
+          "feld": [66, 22],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 2,
+          "bis": 5
+        }
+      ]
+    },
+    "botFrauDemir": {
+      "ort": "ironwood",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 2,
+          "bis": 6,
+          "karte": "ironwood.wohnungGrau",
+          "feld": [8, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "ironwood.wohnungGrau",
+          "feld": [8, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 23,
+          "karte": "ironwood.wohnungGrau",
+          "feld": [8, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 2
+        }
+      ]
+    },
+    "botKatrin": {
+      "ort": "ironwood",
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "ironwood.werkstatt",
+          "feld": [5, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 3,
+          "karte": "ironwood.werkstatt",
+          "feld": [5, 5],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 3,
+          "bis": 6
+        }
+      ]
+    },
+    "botMarco": {
+      "ort": "ironwood",
+      "bloecke": [
+        {
+          "art": "nacht",
+          "von": 1,
+          "bis": 6,
+          "karte": "ironwood.museum",
+          "feld": [21, 8],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 21,
+          "karte": "ironwood.museum",
+          "feld": [21, 8],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 22,
+          "karte": "ironwood.museum",
+          "feld": [21, 8],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 22,
+          "bis": 1
+        }
+      ]
+    },
+    "botFrauRomero": {
+      "ort": "ironwood",
+      "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 20,
+          "bis": 21,
+          "karte": "ironwood.kantine",
+          "feld": [3, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 6,
+          "karte": "ironwood.kantine",
+          "feld": [3, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 6,
+          "bis": 17,
+          "karte": "ironwood.kantine",
+          "feld": [3, 6],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 17,
+          "bis": 20
+        }
+      ]
     }
   }
 }

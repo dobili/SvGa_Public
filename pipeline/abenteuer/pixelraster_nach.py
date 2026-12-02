@@ -10,7 +10,8 @@ Schritte von ``nacharbeiten`` (Reihenfolge zählt):
    4er-Nachbarn) mit der häufigsten Nachbarfarbe füllen. Spitzen mit einem Nachbarn bleiben: Das sind
    oft gewollte Enden dünner Teile (Stäbe, Zweigspitzen).
 3. Sprenkel: Pixel ohne ähnlichen 8er-Nachbarn, deren Nachbarn mehrheitlich (``SPRENKEL_MEHRHEIT``)
-   eine Farbe haben, bekommen diese Farbe. Dunkle Pixel am Rand bleiben (Umriss).
+   eine Farbe haben, bekommen diese Farbe; danach helle Einzelpixel in bunter Umgebung
+   (``helle_sprenkel_weg``). Dunkle Pixel am Rand bleiben (Umriss).
 4. Umriss: Randpunkte (deckend neben durchsichtig), die nicht schon dunkel sind, werden auf
    ``UMRISS_DUNKEL`` ihrer Helligkeit abgedunkelt (in Lab, nicht unter ``UMRISS_L_MIN``); schwarze
    Randpunkte bekommen die abgedunkelte Farbe ihrer farbigen Nachbarn im Umkreis ``UMKREIS``
@@ -46,6 +47,9 @@ FARBEN_JE_HUNDERT, FARBEN_MIN, FARBEN_MAX = (
 SCHWARZ_HELL = 0.09  # wie die Messung: darunter gilt ein Randpunkt als schwarz
 UMKREIS = 2  # so weit sucht ein schwarzer Randpunkt nach der Farbe seiner Nachbarn
 VIER = ((-1, 0), (1, 0), (0, -1), (0, 1))
+# Helle Sprenkel (``helle_sprenkel_weg``): so viel heller als der Median der Nachbarn (Lab-L) und
+# höchstens so viele ähnliche Nachbarn.
+HELL_SPRUNG, HELL_GLEICHE = 18.0, 0
 
 
 def _nachbarzahl(deckend: np.ndarray) -> np.ndarray:
@@ -101,6 +105,37 @@ def sprenkel_weg(feld: np.ndarray) -> np.ndarray:
         farbe, zahl = _haeufigste_nachbarfarbe(feld, y, x, NACHBARN8)
         if zahl >= SPRENKEL_MEHRHEIT:
             aus[y, x, :3] = farbe
+    return aus
+
+
+def helle_sprenkel_weg(feld: np.ndarray) -> np.ndarray:
+    """Helle Einzelpixel in dunkler oder mittlerer Umgebung bekommen die häufigste Nachbarfarbe.
+
+    Warum (Restbefund 2.12.2026, Lockport-Bäckerei ld20Dorfbaeckerei): ``sprenkel_weg`` greift nur,
+    wenn ``SPRENKEL_MEHRHEIT`` Nachbarn genau eine Farbe haben. Auf Fachwerkbalken, Fensterscheiben
+    und dem Schild liegen die Nachbarn in zwei, drei Tönen; die hellen Sprenkel blieben stehen. Hier
+    zählt ein Pixel als Sprenkel, wenn er um mehr als ``HELL_SPRUNG`` (Lab-L) heller ist als der
+    Median seiner 8 Nachbarn und höchstens ``HELL_GLEICHE`` ähnliche Nachbarn hat (ein Lichtstrich
+    auf der Scheibe hat zwei, bleibt also).
+    Beispiel: Ein beiger Punkt mitten im dunkelbraunen Balken → Balkenbraun.
+    Sonderfall: Randpunkte bleiben (Umriss).
+    """
+    aus = feld.copy()
+    deckend = feld[..., 3] > 0
+    lab_feld = lab(feld[..., :3])
+    hell = np.stack([_verschoben(lab_feld[..., 0], dy, dx, np.nan) for dy, dx in NACHBARN8])
+    gleiche = np.zeros(deckend.shape, np.int8)
+    for dy, dx in NACHBARN8:
+        nb = _verschoben(lab_feld, dy, dx, 1e6)
+        nah = np.sqrt(((lab_feld - nb) ** 2).sum(-1)) <= AEHNLICH
+        gleiche += (_verschoben(deckend, dy, dx, False) & nah).astype(np.int8)
+    with np.errstate(all="ignore"):
+        median = np.nanmedian(hell, axis=0)
+    sprenkel = deckend & ~rand_maske(deckend) & (gleiche <= HELL_GLEICHE)
+    sprenkel &= np.nan_to_num(lab_feld[..., 0] - median, nan=0.0) > HELL_SPRUNG
+    for y, x in zip(*np.nonzero(sprenkel), strict=False):
+        farbe, _ = _haeufigste_nachbarfarbe(feld, y, x, NACHBARN8)
+        aus[y, x, :3] = farbe
     return aus
 
 
@@ -194,7 +229,7 @@ def nacharbeiten(
     """
     aus = farben_begrenzen(kante_glaetten(alpha_hart(feld)))
     if sprenkel:
-        aus = sprenkel_weg(aus)
+        aus = helle_sprenkel_weg(sprenkel_weg(aus))
     if umriss:
         aus = umriss_dunkel(aus)
     if palette_rgb is not None:

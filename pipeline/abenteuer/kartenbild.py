@@ -45,6 +45,7 @@ from pipeline.abenteuer.klippe import (
     klippenfeld,
     vorhandene_fassung,
 )
+from pipeline.abenteuer.klippe import klippenart as felsart
 from pipeline.abenteuer.klippenbild import veredle
 from pipeline.abenteuer.moebelbefunde import bildbefunde, mattenbefunde, moebelbild
 from pipeline.abenteuer.moebelliste import lade_moebel
@@ -170,7 +171,8 @@ def hintergrund(szene: dict, privat: Path, gezeichnet: dict | None = None) -> Im
     klippe, klippenhoehe = szene.get("kante") == "klippe", szene.get("klippenhoehe", HOEHE_STANDARD)
     gras, klippenart = grasboden(szene), {"bogen": klippenbogen(szene, privat)}
     ueber = brueckenzeichen(szene)  # Holzböden, unter denen das Wasser weiterläuft
-    sichten = randsichten(roh, sonder, grund, boeden)  # Böden mit „rand_gegen“ (Weg im roten Sand)
+    # Böden mit „rand_gegen“ (Weg im Sand); an gewachsenem Fels kein Rand (KARTENREGELN 6.8).
+    sichten = randsichten(roh, sonder, grund, boeden, klippe and felsart(szene) == "fels")
     for y, zeile in enumerate(zeilen):
         for x, z in enumerate(zeile):
             ort = (x * K, y * K)
@@ -203,7 +205,9 @@ def hintergrund(szene: dict, privat: Path, gezeichnet: dict | None = None) -> Im
                 # Wasser dahinter behält das Ufer der Szene (bodenraster.randkachel).
                 innenart = sonder.get(zeilen[innen[1]][innen[0]], grund)
                 ufer = uferbogen(szene, ansicht, x, y)
-                artname, bogen, feld, eigen = randkachel(boeden, ufer, (zeilen, roh), innen, innenart, ueber)
+                artname, bogen, feld, eigen = randkachel(
+                    boeden, ufer, (zeilen, sichten.get(innenart, roh)), innen, innenart, ueber
+                )
                 bild.alpha_composite(kachel(privat, boegen, boeden[bogen], eigen), ort)
                 if gezeichnet is not None:
                     gezeichnet[(x, y)] = (artname, feld)
@@ -323,7 +327,9 @@ def randspur(szene: dict, gezeichnet: dict) -> list[str]:
         return []
     boeden = lade(INHALTE / "materialien.json")["boeden"]
     raender = {name: boeden[name]["rand"] for name in ("wasser", "erde")}
-    trennt = {szene.get("boden", "gras"), szene.get("wandart", "hecke")}
+    # Wandart, die zugleich Boden ist (Zedernpfad: Nadelstreu), trennt nicht (bodenraster.TRENNT).
+    grund = szene.get("boden", "gras")
+    trennt = {grund, szene.get("wandart", "hecke")} - (set(szene.get("boeden", {}).values()) - {grund})
     return randluecken(gezeichnet, raender, trennt, frozenset(HOLZ))
 
 

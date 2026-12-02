@@ -32,7 +32,7 @@
     "#..........................................pppppppppppppppR#",
     "#..........................................pppppppppppppppR#",
     "#..........................................pppppppppppppppR#",
-    "#..........................................pppppppppppppppR#",
+    "#.........pp...............................pppppppppppppppR#",
     "#..........pp..............................pppppppppppppppR#",
     "#..........pp..............................pppppppppppppppR#",
     "#..........pp...............................pp.........gRRR#",
@@ -490,6 +490,16 @@
     }
   ],
   "ausloeser": [
+    {
+      "name": "turnhalleTuer",
+      "feld": [10, 15],
+      "eigenschaften": { "durchgang": "oben" }
+    },
+    {
+      "name": "turnhalleTuer",
+      "feld": [11, 15],
+      "eigenschaften": { "durchgang": "oben" }
+    },
     {
       "name": "start",
       "feld": [58, 19],

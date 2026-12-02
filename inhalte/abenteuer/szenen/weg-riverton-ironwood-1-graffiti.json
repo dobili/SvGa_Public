@@ -2385,6 +2385,8 @@
     }
   ],
   "ausloeser": [
+    { "name": "scheuneTuer", "feld": [3, 142] },
+    { "name": "scheuneTuer", "feld": [4, 142] },
     {
       "name": "start",
       "feld": [17, 1],

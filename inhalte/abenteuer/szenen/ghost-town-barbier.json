@@ -1,0 +1,120 @@
+{
+  "karte": "ghostTown.barbier",
+  "datei": "karten/ghost-town-barbier.json",
+  "art": "innen",
+  "beschreibung": "Der Barbierladen von Ghost Town hinter der Fassade „Barber“ (Bot-Welle 7, Tarik), 12 × 11: grobe Bretter, alte Dielen, aber gefegt. Tarik hat den Laden gemietet, weil es hier still ist. Links der Standspiegel neben dem alten Rasiersessel und einem Hocker, an der Nordwand ein Regal mit Flaschen Haarwasser, ein Fenster und der Ofen. Rechts der dunkle Spieltisch mit Brett zwischen zwei Stühlen, links die Wartebank, rechts vorn ein Wasserfass und eine Kiste mit Handtüchern. Die Tür liegt wie außen in der Mitte der Südwand.",
+  "wand": "holz",
+  "boden": "dielen",
+  "zustand": ["alt", "verwittert", "gebraucht"],
+  "stil": ["rustikal", "klassisch", "laendlich", "einfach"],
+  "raster": [
+    "############",
+    "############",
+    "############",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "######.#####"
+  ],
+  "objekte": [
+    {
+      "moebel": "gt7TuerHolz",
+      "feld": [6, 10],
+      "deckkraft": 75
+    },
+    {
+      "moebel": "gt7Fussmatte",
+      "feld": [6, 9],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "mf2Standspiegel",
+      "feld": [1, 2]
+    },
+    {
+      "moebel": "mf7SesselAlt",
+      "feld": [2, 3]
+    },
+    {
+      "moebel": "ld5Flaschenregal",
+      "feld": [4, 1]
+    },
+    {
+      "moebel": "gt21FensterVernagelt",
+      "feld": [7, 1],
+      "an_wand": true,
+      "massstab": 0.75,
+      "versatz": [4, 6]
+    },
+    {
+      "moebel": "ld5Ofen",
+      "feld": [9, 1]
+    },
+    {
+      "moebel": "gt10TischDunkel",
+      "feld": [7, 6],
+      "id": "tarik"
+    },
+    {
+      "moebel": "gt7StuhlR",
+      "feld": [6, 6]
+    },
+    {
+      "moebel": "gt7StuhlL",
+      "feld": [9, 6]
+    },
+    {
+      "moebel": "gt7Brett",
+      "auf": "tarik",
+      "versatz": [0, 2]
+    },
+    {
+      "moebel": "el7Lederbank3",
+      "feld": [1, 6]
+    },
+    {
+      "moebel": "gt7FassKlein",
+      "feld": [10, 9]
+    },
+    {
+      "moebel": "es7Kiste",
+      "feld": [10, 8]
+    },
+    {
+      "moebel": "cc4Hocker",
+      "feld": [4, 4]
+    },
+    {
+      "moebel": "gt7Bild",
+      "feld": [6, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "gt14Spinnennetz",
+      "feld": [10, 1],
+      "an_wand": true,
+      "versatz": [0, 4],
+      "spiegeln": true
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [6, 9],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "barbierAusgang",
+      "feld": [6, 10]
+    }
+  ],
+  "figuren": [{ "name": "botTarik", "feld": [4, 5] }],
+  "belebung": []
+}

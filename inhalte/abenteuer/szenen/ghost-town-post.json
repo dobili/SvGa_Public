@@ -1,0 +1,107 @@
+{
+  "karte": "ghostTown.post",
+  "datei": "karten/ghost-town-post.json",
+  "art": "innen",
+  "beschreibung": "Die alte Post- und Telegrafenstation von Ghost Town hinter der Fassade „Stage & Mail“ (Bot-Welle 7, Arjun), 12 × 11: Bretter und Dielen, eine Bahnhofsuhr an der Nordwand, die noch geht. Links zwei Fächerregale für Briefe, rechts ein Fenster. Links vorn der Schalter mit Briefwaage und Petroleumlampe, dahinter die Kiste mit alten Briefen. Rechts der Schreibtisch mit dem alten Funkgerät, auf dem Arjun Morsezeichen hört, rechts vorn Postsäcke. Die Tür liegt wie außen in der Mitte der Südwand.",
+  "wand": "holz",
+  "boden": "dielen",
+  "zustand": ["alt", "verwittert", "gebraucht"],
+  "stil": ["rustikal", "klassisch", "laendlich", "einfach"],
+  "raster": [
+    "############",
+    "############",
+    "############",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "######.#####"
+  ],
+  "objekte": [
+    {
+      "moebel": "gt7TuerHolz",
+      "feld": [6, 10],
+      "deckkraft": 75
+    },
+    {
+      "moebel": "gt7Fussmatte",
+      "feld": [6, 9],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "cc4Archivregal",
+      "feld": [1, 1]
+    },
+    {
+      "moebel": "cc4ArchivregalB",
+      "feld": [3, 1]
+    },
+    {
+      "moebel": "rv5Bahnhofsuhr",
+      "feld": [5, 1],
+      "an_wand": true,
+      "versatz": [0, 2]
+    },
+    {
+      "moebel": "cc4Fenster",
+      "feld": [8, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "gt14Theke5",
+      "feld": [1, 6],
+      "id": "schalter"
+    },
+    {
+      "moebel": "gt14Waage",
+      "auf": "schalter",
+      "versatz": [-24, 0]
+    },
+    {
+      "moebel": "es7Petroleumlampe",
+      "auf": "schalter",
+      "versatz": [24, 0]
+    },
+    {
+      "moebel": "ds6KisteBriefe",
+      "feld": [1, 4]
+    },
+    {
+      "moebel": "mf14SchreibtischLeer",
+      "feld": [8, 5],
+      "id": "funk",
+      "versatz": [8, 0]
+    },
+    {
+      "moebel": "mf9RadioAlt",
+      "auf": "funk"
+    },
+    {
+      "moebel": "gt14SaeckeA",
+      "feld": [9, 8]
+    },
+    {
+      "moebel": "es7Fass",
+      "feld": [10, 4]
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [6, 9],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "postAusgang",
+      "feld": [6, 10]
+    }
+  ],
+  "figuren": [{ "name": "botArjun", "feld": [7, 5], "blick": "rechts" }],
+  "belebung": []
+}

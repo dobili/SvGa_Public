@@ -187,6 +187,7 @@
     }
   ],
   "figuren": [
+    { "name": "botMarco", "feld": [21, 8] },
     {
       "name": "teague",
       "feld": [12, 6]

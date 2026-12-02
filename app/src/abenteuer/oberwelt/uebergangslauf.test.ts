@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import { liesAusloeser, mitDurchgang, type Ausloeser } from "./ausloeserebene";
 import { ankunftsfehler, ankunftsort } from "./ankunft";
 import { begehbar, laufwege, sperrkacheln, type Sperrangabe, type Tiledkarte } from "./begehbar";
-import { freiMitMitte } from "./mittenkacheln";
+import { freiMitMitte, mitDurchgaengen } from "./mittenkacheln";
 import { erreichbar, gehe, kuerzesterWeg, loestAus, type Kachelort } from "./uebergangslauf";
 
 const KACHEL = 16;
@@ -90,12 +90,12 @@ function pruefeKarte(
     karte.layers.flatMap((e) => e.objects ?? []),
     KACHEL,
   );
-  // Durchgang wie in der Szene: nur Wände und Möbel zählen, Figuren können weggehen (R060).
-  const statisch = begehbar(karte, sperrkacheln(karte, moebel, KACHEL, false));
+  // Durchgang wie in der Szene: nur Wände und Möbel zählen, Figuren können weggehen (R060); das
+  // Deck eines Stegs zwischen Geländern ist keine Wand (mittenkacheln.ts, mitDurchgaengen).
   const uebergaenge = [...new Set(roh.map((a) => a.name))].filter(
     (name) => regel(ort, kennung, name)?.art === "uebergang",
   );
-  const alle = mitDurchgang(roh, statisch, uebergaenge);
+  const alle = mitDurchgaengen(karte, moebel, KACHEL, roh, uebergaenge);
   // Statisten und Tiere stehen an ihrem Platz (auch die, die später loslaufen).
   const gesperrt = sperrkacheln(karte, moebel, KACHEL);
   for (const w of laufwege(karte, KACHEL)) gesperrt.add(`${w.start.x},${w.start.y}`);

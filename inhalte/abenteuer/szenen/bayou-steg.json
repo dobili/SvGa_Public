@@ -352,6 +352,7 @@
     }
   ],
   "ausloeser": [
+    { "name": "krebshuetteTuer", "feld": [33, 30] },
     {
       "name": "start",
       "feld": [1, 17],

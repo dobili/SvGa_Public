@@ -1,0 +1,125 @@
+{
+  "karte": "capitalArena.post",
+  "datei": "karten/capital-arena-post.json",
+  "art": "innen",
+  "beschreibung": "Das Postamt der Hauptstadt (ca10Post) von innen (Bot-Welle 8, 2.12.2026): IM Kraft arbeitet hier am Schalter und rechnet jedes Porto im Kopf. Quer durch den Raum der lange Holzschalter, dahinter Aktenschränke, ein Ordnerregal, die Wanduhr und zwei Postsäcke. Vorn links eine Wartebank unter dem Fenster, rechts ein Postkartenständer, ein Stapel Pakete und eine Pflanze. Die gläserne Doppeltür liegt in der Mitte der Südwand wie außen (Spalten 3 bis 6 von 8).",
+  "wand": "hellgrau",
+  "boden": "fliesenGrau",
+  "zustand": ["neu", "gebraucht", "alt"],
+  "stil": ["klassisch", "modern", "industrie", "schule"],
+  "raster": [
+    "################",
+    "################",
+    "################",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#######..#######"
+  ],
+  "objekte": [
+    {
+      "moebel": "rv8GlastuerSued",
+      "feld": [7, 11],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "cc5Fussmatte",
+      "feld": [7, 10],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "cc5Fussmatte",
+      "feld": [8, 10],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "wzFenster",
+      "feld": [1, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "cc4Archivregal",
+      "feld": [3, 1]
+    },
+    {
+      "moebel": "cc3Ordnerregal",
+      "feld": [6, 1]
+    },
+    {
+      "moebel": "mfc9Wanduhr",
+      "feld": [8, 1],
+      "an_wand": true,
+      "versatz": [0, 6]
+    },
+    {
+      "moebel": "iw27Postsaecke",
+      "feld": [9, 2]
+    },
+    {
+      "moebel": "wzFenster",
+      "feld": [13, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "iw8Theke8",
+      "feld": [4, 4]
+    },
+    {
+      "moebel": "ds6KisteBriefe",
+      "feld": [12, 2]
+    },
+    {
+      "moebel": "rv8Wartebank",
+      "feld": [1, 8]
+    },
+    {
+      "moebel": "rv8Wartebank",
+      "feld": [4, 8]
+    },
+    {
+      "moebel": "cr9Postkartenstaender",
+      "feld": [14, 6]
+    },
+    {
+      "moebel": "mf4KartonStapel",
+      "feld": [13, 8]
+    },
+    {
+      "moebel": "cc4PflanzeK",
+      "feld": [14, 9]
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [7, 10],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "postAusgang",
+      "feld": [7, 11]
+    },
+    {
+      "name": "postAusgang",
+      "feld": [8, 11]
+    }
+  ],
+  "figuren": [
+    {
+      "name": "botImKraft",
+      "feld": [11, 7],
+      "blick": "unten"
+    }
+  ],
+  "belebung": []
+}

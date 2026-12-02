@@ -1,0 +1,283 @@
+{
+  "karte": "capitalArena.cafe",
+  "datei": "karten/capital-arena-cafe.json",
+  "art": "innen",
+  "beschreibung": "Das Café am Markt der Hauptstadt (ca10Cafe) von innen (Bot-Welle 8, 2.12.2026): Frau Hoffmann führt es und spielt zwischen zwei Bestellungen. Hinten links die Anrichte mit der Kaffeemaschine und die Kuchenvitrine, rechts vier runde Tische mit je zwei Stühlen, Kaffee und Kuchen auf zwei Tischen. An den Wänden Teller und Bilder, in den vorderen Ecken zwei Palmen. Die gläserne Doppeltür liegt links in der Südwand wie außen (Spalten 2 bis 3 von 8).",
+  "wand": "creme",
+  "boden": "fliesenGrau",
+  "zustand": ["neu", "gebraucht"],
+  "stil": ["klassisch", "modern", "industrie"],
+  "raster": [
+    "################",
+    "################",
+    "################",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "#..............#",
+    "####..##########"
+  ],
+  "objekte": [
+    {
+      "moebel": "rv8GlastuerSued",
+      "feld": [4, 11],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "mf4Fussmatte",
+      "feld": [4, 10],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "mf4Fussmatte",
+      "feld": [5, 10],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "mf8BildTeller",
+      "feld": [1, 1],
+      "an_wand": true,
+      "versatz": [6, 4]
+    },
+    {
+      "moebel": "mf5Buffet",
+      "feld": [2, 2],
+      "id": "anrichte",
+      "versatz": [0, 3]
+    },
+    {
+      "moebel": "mf5Kaffeemaschine",
+      "auf": "anrichte",
+      "versatz": [-7, -7]
+    },
+    {
+      "moebel": "mf5Kuchenvitrine",
+      "feld": [4, 2],
+      "versatz": [0, 3]
+    },
+    {
+      "moebel": "mf8BildPflanze",
+      "feld": [7, 1],
+      "an_wand": true,
+      "versatz": [0, 4]
+    },
+    {
+      "moebel": "wzBild",
+      "feld": [10, 1],
+      "an_wand": true,
+      "versatz": [0, 4]
+    },
+    {
+      "moebel": "mf4BildKueche",
+      "feld": [13, 1],
+      "an_wand": true,
+      "versatz": [6, 4]
+    },
+    {
+      "moebel": "mf9Rundtisch",
+      "feld": [9, 3],
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".##..##."
+      ],
+      "id": "t1",
+      "versatz": [0, 16]
+    },
+    {
+      "moebel": "ca7StuhlVorn",
+      "feld": [10, 2],
+      "versatz": [-8, 18]
+    },
+    {
+      "moebel": "ca7StuhlRuecken",
+      "feld": [9, 5],
+      "versatz": [7, 5]
+    },
+    {
+      "moebel": "mf16TellerBenutzt",
+      "auf": "t1",
+      "versatz": [4, 6]
+    },
+    {
+      "moebel": "mf9Rundtisch",
+      "feld": [12, 3],
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".##..##."
+      ],
+      "id": "t2",
+      "versatz": [0, 16]
+    },
+    {
+      "moebel": "ca7StuhlVorn",
+      "feld": [13, 2],
+      "versatz": [-8, 18]
+    },
+    {
+      "moebel": "ca7StuhlRuecken",
+      "feld": [12, 5],
+      "versatz": [7, 5]
+    },
+    {
+      "moebel": "mf9Rundtisch",
+      "feld": [9, 7],
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".##..##."
+      ],
+      "id": "t3",
+      "versatz": [0, 16]
+    },
+    {
+      "moebel": "ca7StuhlVorn",
+      "feld": [10, 6],
+      "versatz": [-8, 18]
+    },
+    {
+      "moebel": "ca7StuhlRuecken",
+      "feld": [9, 9],
+      "versatz": [7, 5]
+    },
+    {
+      "moebel": "mf9Rundtisch",
+      "feld": [12, 7],
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".##..##."
+      ],
+      "id": "t4",
+      "versatz": [0, 16]
+    },
+    {
+      "moebel": "ca7StuhlVorn",
+      "feld": [13, 6],
+      "versatz": [-8, 18]
+    },
+    {
+      "moebel": "ca7StuhlRuecken",
+      "feld": [12, 9],
+      "versatz": [7, 5]
+    },
+    {
+      "moebel": "mf16TellerBenutzt",
+      "auf": "t4",
+      "versatz": [-5, 6]
+    },
+    {
+      "moebel": "mf4Palme",
+      "feld": [1, 9]
+    },
+    {
+      "moebel": "mf9Rundtisch",
+      "feld": [6, 3],
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".##..##."
+      ],
+      "id": "t5",
+      "versatz": [0, 16]
+    },
+    {
+      "moebel": "ca7StuhlVorn",
+      "feld": [7, 2],
+      "versatz": [-8, 18]
+    },
+    {
+      "moebel": "ca7StuhlRuecken",
+      "feld": [6, 5],
+      "versatz": [7, 5]
+    },
+    {
+      "moebel": "mf9Rundtisch",
+      "feld": [6, 7],
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".##..##."
+      ],
+      "id": "t6",
+      "versatz": [0, 16]
+    },
+    {
+      "moebel": "ca7StuhlVorn",
+      "feld": [7, 6],
+      "versatz": [-8, 18]
+    },
+    {
+      "moebel": "ca7StuhlRuecken",
+      "feld": [6, 9],
+      "versatz": [7, 5]
+    },
+    {
+      "moebel": "cc4PflanzeK",
+      "feld": [14, 8]
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [4, 10],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "cafeAusgang",
+      "feld": [4, 11]
+    },
+    {
+      "name": "cafeAusgang",
+      "feld": [5, 11]
+    }
+  ],
+  "figuren": [
+    {
+      "name": "botFrauHoffmann",
+      "feld": [3, 6],
+      "blick": "unten"
+    }
+  ],
+  "belebung": []
+}

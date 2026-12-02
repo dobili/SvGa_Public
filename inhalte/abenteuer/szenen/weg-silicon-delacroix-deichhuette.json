@@ -1,0 +1,101 @@
+{
+  "karte": "wegSiliconDelacroix.deichhuette",
+  "datei": "karten/weg-silicon-delacroix-deichhuette.json",
+  "art": "innen",
+  "beschreibung": "Die Bretterhütte des Deichwärters Herrn Lorenz am Rand der Marsch: Holzwände, alte Dielen, ein Raum. Die Tür liegt in der Mitte der Südwand wie außen. Links das Bett, daneben ein Regal, ein Fenster zum Deich und rechts der Ofen. In der Mitte ein Tisch mit zwei Stühlen und einer Petroleumlampe, am Ofen ein Fernrohr, mit dem er die Deichkrone absucht; ein Seil, eine Kiste und ein Fass.",
+  "wand": "holz",
+  "boden": "dielen",
+  "raster": [
+    "############",
+    "############",
+    "############",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#####.######"
+  ],
+  "objekte": [
+    {
+      "moebel": "es15BettKopfWest",
+      "feld": [1, 2]
+    },
+    {
+      "moebel": "es7Regal",
+      "feld": [4, 1]
+    },
+    {
+      "moebel": "es7Fenster",
+      "feld": [7, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "ld5Ofen",
+      "feld": [9, 1]
+    },
+    {
+      "moebel": "gt7Tisch",
+      "feld": [5, 5],
+      "id": "tisch"
+    },
+    {
+      "moebel": "es7StuhlR",
+      "feld": [4, 5],
+      "zu": "tisch"
+    },
+    {
+      "moebel": "es7StuhlL",
+      "feld": [7, 5],
+      "zu": "tisch"
+    },
+    {
+      "moebel": "es7Petroleumlampe",
+      "auf": "tisch"
+    },
+    {
+      "moebel": "fz10Fernglas",
+      "feld": [10, 4]
+    },
+    {
+      "moebel": "ld5Seil",
+      "feld": [9, 7]
+    },
+    {
+      "moebel": "pd6Kiste",
+      "feld": [1, 7]
+    },
+    {
+      "moebel": "pd6Fass",
+      "feld": [2, 7]
+    },
+    {
+      "moebel": "es7Fussmatte",
+      "feld": [5, 8],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "es7Tuer",
+      "feld": [5, 9],
+      "an_wand": true,
+      "deckkraft": 75
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [5, 8],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "huetteAusgang",
+      "feld": [5, 9]
+    }
+  ],
+  "figuren": [{ "name": "botHerrLorenz", "feld": [8, 7] }],
+  "zustand": ["neu", "gebraucht", "alt"]
+}

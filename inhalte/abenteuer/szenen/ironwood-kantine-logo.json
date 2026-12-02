@@ -437,6 +437,7 @@
     }
   ],
   "figuren": [
+    { "name": "botFrauRomero", "feld": [3, 6] },
     {
       "name": "bigJoe",
       "feld": [33, 6],

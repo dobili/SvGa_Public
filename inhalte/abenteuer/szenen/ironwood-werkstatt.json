@@ -1,0 +1,108 @@
+{
+  "karte": "ironwood.werkstatt",
+  "datei": "karten/ironwood-werkstatt.json",
+  "art": "innen",
+  "beschreibung": "Die kleine Werkstatt am Werksgelände von Ironwood, in der Katrin Maschinen und Fahrräder repariert: 9 × 6 Kacheln (Bau außen 4 breit, R065). Backsteinwände, Betonboden. An der Nordwand links die Lochwand mit Werkzeug über der Werkzeugkiste, in der Mitte die Werkbank, rechts der Werkzeugschrank. Vorn links ein Stapel alter Reifen, rechts ein Kanister und ein Fass, auf dem Boden eine Farbdose. Die Tür liegt im mittleren Drittel der Südwand, wie außen.",
+  "wand": "backstein",
+  "boden": "stein",
+  "raster": [
+    "###########",
+    "###########",
+    "###########",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#####.#####"
+  ],
+  "objekte": [
+    {
+      "moebel": "rv27Lochwand",
+      "feld": [1, 1],
+      "an_wand": true,
+      "versatz": [0, 2],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "rv8Werkzeugkiste",
+      "feld": [1, 2]
+    },
+    {
+      "moebel": "rv5Werkbank",
+      "feld": [4, 1]
+    },
+    {
+      "moebel": "pd6Werkzeugschrank",
+      "feld": [8, 1]
+    },
+    {
+      "moebel": "rv8Farbdose",
+      "feld": [7, 4]
+    },
+    {
+      "moebel": "dsReifen",
+      "feld": [1, 7]
+    },
+    {
+      "moebel": "dsReifen",
+      "feld": [1, 8]
+    },
+    {
+      "moebel": "dsReifen",
+      "feld": [2, 8]
+    },
+    {
+      "moebel": "rv5Kanister",
+      "feld": [9, 5]
+    },
+    {
+      "moebel": "iwFass",
+      "feld": [9, 8]
+    },
+    {
+      "moebel": "cc6TuerSued",
+      "feld": [5, 9],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "gt7Fussmatte",
+      "feld": [5, 8],
+      "versatz": [0, 9],
+      "ebene": -2
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [5, 8],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "werkstattAusgang",
+      "feld": [5, 9]
+    }
+  ],
+  "figuren": [
+    {
+      "name": "botKatrin",
+      "feld": [5, 5],
+      "blick": "oben"
+    }
+  ],
+  "zustand": ["neu", "gebraucht", "alt"],
+  "stil": [
+    "klassisch",
+    "laendlich",
+    "rustikal",
+    "einfach",
+    "modern",
+    "industrie",
+    "natur",
+    "schule"
+  ]
+}

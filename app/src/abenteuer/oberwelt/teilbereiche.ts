@@ -35,11 +35,15 @@ export interface Bildausschnitt {
   readonly hoehe: number;
 }
 
-/** Ein Teil des Bildes mit seiner Zeichentiefe; `ganz` für das ungeteilte Bild. */
+/**
+ * Ein Teil des Bildes mit seiner Zeichentiefe; `ganz` für das ungeteilte Bild, `linie` für einen
+ * Teilbereich mit eigener Sortierlinie (aufrechtes Teil: Geländer, Handlauf, Hauswand).
+ */
 export interface Bildteil {
   readonly ausschnitt: Bildausschnitt;
   readonly tiefe: number;
   readonly ganz: boolean;
+  readonly linie?: boolean;
 }
 
 type Rechteck = readonly [number, number, number, number];
@@ -122,7 +126,13 @@ export function bildteile(m: Moebel, kachel: number): Bildteil[] {
         : typeof b.sortierlinie === "number"
           ? m.y + b.sortierlinie
           : tiefe;
-    teile.push({ ausschnitt: ausschnitt(r), tiefe: eigene, ganz: false });
+    const linie = b.ebene !== "boden" && typeof b.sortierlinie === "number";
+    teile.push({
+      ausschnitt: ausschnitt(r),
+      tiefe: eigene,
+      ganz: false,
+      ...(linie ? { linie } : {}),
+    });
   }
   return [...teile, ...rest.map((r) => ({ ausschnitt: ausschnitt(r), tiefe, ganz: false }))];
 }

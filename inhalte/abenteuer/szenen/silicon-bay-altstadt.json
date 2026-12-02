@@ -1233,9 +1233,17 @@
     {
       "name": "eisenwaren",
       "feld": [25, 41]
+    },
+    {
+      "name": "plattenladenTuer",
+      "feld": [55, 21]
+    },
+    {
+      "name": "angelladenTuer",
+      "feld": [4, 41]
     }
   ],
-  "figuren": [],
+  "figuren": [{ "name": "botSamira", "feld": [54, 44] }],
   "belebung": [
     {
       "name": "drohne",
@@ -1309,7 +1317,7 @@
         "tun": "stimmt eine Gitarre vor der Tür",
         "wann": "tag",
         "von": "50,21",
-        "bis": "56,21",
+        "bis": "53,21",
         "sagt": "statist.siliconBay.altstadt.musikhaendler"
       }
     },

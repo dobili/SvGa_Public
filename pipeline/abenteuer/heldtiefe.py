@@ -195,7 +195,9 @@ def tiefenmoebel(stueck: dict, katalog: dict, zellen: set[Zelle] | None = None) 
             if teil.ganz or (bild[0] <= mx < bild[2] and bild[1] <= my < bild[3]):
                 unten[sx] = max(unten.get(sx, 0), (sy + 1) * ZP)
         if unten:
-            ergebnis.append(Tiefenmoebel(stueck["name"], teil.tiefe, bild, unten, oberkante, boden))
+            # Teilbereiche mit eigener Linie (vorderer Handlauf) ohne Bodenbereich, wie heldtiefe.ts.
+            eigener_boden = [] if teil.linie else boden
+            ergebnis.append(Tiefenmoebel(stueck["name"], teil.tiefe, bild, unten, oberkante, eigener_boden))
     return ergebnis
 
 

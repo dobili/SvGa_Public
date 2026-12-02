@@ -14,6 +14,10 @@ GEPRUEFT: dict[str, str] = {
         "Wie bei tessa: Der Steg am Flussweg ist ihr Laufziel, nicht der Ort des Gesprächs."
     ),
     # Prüfung „abschied“
+    "abschied:desertSprings.botFrauSommer:desert-springs-aussen.highway": (
+        "Gefunden ist die Jahreszeit („Es ist Sommer“), nicht die Läuferin Frau Sommer (Bot-Welle 5); "
+        "sie bleibt in Desert Springs, nur die Familie fährt ab."
+    ),
     "abschied:ironwood.mamaKauf:ironwood-aussen.bus_silicon_bay_abfahrt": (
         "mamaKauf steht nur bis zum Verkauf (nicht kaufGesehen) auf dem Platz; an der Haltestelle "
         "steht Mama als mamaBus, die mit abfahrtSiliconGesehen geht (Anwesenheit, 28.11.2026)."

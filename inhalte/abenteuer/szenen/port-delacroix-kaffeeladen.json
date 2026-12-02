@@ -1,0 +1,145 @@
+{
+  "karte": "portDelacroix.kaffeeladen",
+  "datei": "karten/port-delacroix-kaffeeladen.json",
+  "art": "innen",
+  "beschreibung": "Das kleine Café im mintgrünen Holzladen mit Veranda in Port Delacroix (Schild COFFEE): grüne Wände, alte Dielen, es riecht nach Kaffee und Zichorie. Die Tür liegt in der Mitte der Südwand wie außen. An der Nordwand zwei Fenster, dazwischen die Anrichte mit der Kaffeemaschine, rechts ein Regal mit Hutschachteln: Fiona näht abends Hüte und verkauft sie hier. Davor die Theke mit der Kasse, hinter der Fiona steht. Vorn zwei Tische mit je zwei Stühlen, eine Tasse und ein Stück Kuchen, Pflanzen in zwei Ecken.",
+  "wand": "gruen",
+  "boden": "dielen",
+  "raster": [
+    "##############",
+    "##############",
+    "##############",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#######.######"
+  ],
+  "objekte": [
+    {
+      "moebel": "cc4Fenster",
+      "feld": [2, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "mf5Buffet",
+      "feld": [5, 2],
+      "id": "anrichte",
+      "versatz": [0, 3]
+    },
+    {
+      "moebel": "mf5Kaffeemaschine",
+      "auf": "anrichte",
+      "versatz": [-7, -7]
+    },
+    {
+      "moebel": "cc4Fenster",
+      "feld": [8, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "gt7Regal",
+      "feld": [11, 1],
+      "id": "hutregal"
+    },
+    {
+      "moebel": "mf12Hutschachtel",
+      "auf": "hutregal"
+    },
+    {
+      "moebel": "mf2Hutschachtel",
+      "feld": [11, 4]
+    },
+    {
+      "moebel": "ca7Pflanze",
+      "feld": [1, 5]
+    },
+    {
+      "moebel": "cc4Hocker",
+      "feld": [3, 4]
+    },
+    {
+      "moebel": "sc7Theke",
+      "feld": [5, 5],
+      "id": "theke"
+    },
+    {
+      "moebel": "rv5Kasse",
+      "auf": "theke",
+      "versatz": [8, 0]
+    },
+    {
+      "moebel": "gt7Tisch",
+      "feld": [2, 8],
+      "id": "t1"
+    },
+    {
+      "moebel": "gt7StuhlR",
+      "feld": [1, 8],
+      "zu": "t1"
+    },
+    {
+      "moebel": "gt7StuhlL",
+      "feld": [4, 8],
+      "zu": "t1"
+    },
+    {
+      "moebel": "mf16TellerBenutzt",
+      "auf": "t1"
+    },
+    {
+      "moebel": "gt7Tisch",
+      "feld": [9, 8],
+      "id": "t2"
+    },
+    {
+      "moebel": "gt7StuhlR",
+      "feld": [8, 8],
+      "zu": "t2"
+    },
+    {
+      "moebel": "gt7StuhlL",
+      "feld": [11, 8],
+      "zu": "t2"
+    },
+    {
+      "moebel": "pd6Pflanze",
+      "feld": [1, 3]
+    },
+    {
+      "moebel": "pd6Pflanze",
+      "feld": [12, 9]
+    },
+    {
+      "moebel": "pd6Fussmatte",
+      "feld": [7, 10],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "pd6Tuer",
+      "feld": [7, 11],
+      "an_wand": true,
+      "deckkraft": 75
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [7, 10],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "kaffeeladenAusgang",
+      "feld": [7, 11]
+    }
+  ],
+  "figuren": [{ "name": "botFiona", "feld": [6, 3] }],
+  "zustand": ["neu", "gebraucht", "alt"]
+}

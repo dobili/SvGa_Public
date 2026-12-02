@@ -220,23 +220,19 @@ def pruefe_belegung(
 def _nach_innen(zeilen: list[str], x: int, y: int) -> tuple[int, int] | None:
     """Richtung vom Kartenrand ins Innere für ein Randfeld, sonst None."""
     hoehe, breite = len(zeilen), len(zeilen[0])
-    if y == hoehe - 1:
-        return (0, -1)
-    if y == 0:
-        return (0, 1)
-    if x == 0:
-        return (1, 0)
-    if x == breite - 1:
-        return (-1, 0)
-    return None
+    raender = ((y == hoehe - 1, (0, -1)), (y == 0, (0, 1)), (x == 0, (1, 0)), (x == breite - 1, (-1, 0)))
+    return next((richtung for am_rand, richtung in raender if am_rand), None)
 
 
 def pruefe_eingaenge(szene: dict, zeilen: list[str], gesetzt: list[dict]) -> list[str]:
     """Vor jedem Eingang am Kartenrand liegen zwei freie Kacheln Boden (Gang, 8.2.1).
 
-    Beispiel: Eisdiele des Zeichners, Gang drei Kacheln breit von der Tür zur Theke.
+    Beispiel: Eisdiele des Zeichners, Gang drei Kacheln breit von der Tür zur Theke. Frei ist auch eine
+    Kachel, auf der der Fußkörper zwischen feinen Sperren steht (Steg, durchgang.betretbare_kacheln).
     """
-    befunde, zu = [], _zu(szene, zeilen, gesetzt)
+    from pipeline.abenteuer.durchgang import betretbare_kacheln  # hier: durchgang braucht kartenbau
+
+    befunde, zu, steht = [], _zu(szene, zeilen, gesetzt), betretbare_kacheln(zeilen, gesetzt, szene)
     for a in szene.get("ausloeser", []):
         x, y = a["feld"]
         richtung = _nach_innen(zeilen, x, y)
@@ -244,7 +240,7 @@ def pruefe_eingaenge(szene: dict, zeilen: list[str], gesetzt: list[dict]) -> lis
             continue
         for schritt in range(1, GANG_TIEFE + 1):
             fx, fy = x + richtung[0] * schritt, y + richtung[1] * schritt
-            if zu(fx, fy):
+            if zu(fx, fy) and (fx, fy) not in steht:
                 befunde.append(f"Eingang {a['name']}: kein freier Gang von {GANG_TIEFE} Kacheln")
                 break
     return befunde

@@ -1,0 +1,117 @@
+{
+  "karte": "crossroads.motel",
+  "datei": "karten/crossroads-motel.json",
+  "art": "innen",
+  "beschreibung": "Die Rezeption der Motel-Lodge an der Kreuzung (Bot-Welle 7, Herr Yılmaz, Nachtportier), 12 × 10: hinter der zweiten der vier roten Türen. Holzwände, dunkle Dielen. Quer im Raum die Theke mit Kasse und altem Radio, dahinter Herr Yılmaz; rechts in der Nordwand die Tür zum Flur mit den Zimmern, daneben eine Pflanze. Links das Zeitungsregal und ein Fenster, darunter die Anrichte und ein vergessener Koffer; rechts vorn der runde Tisch mit einem kleinen Brett und zwei Stühlen. Die Tür liegt wie außen links der Mitte in der Südwand.",
+  "wand": "holz",
+  "boden": "holzDunkel",
+  "zustand": ["gebraucht", "neu", "alt"],
+  "stil": ["rustikal", "klassisch", "modern", "einfach", "laendlich"],
+  "raster": [
+    "############",
+    "############",
+    "############",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "#####.######"
+  ],
+  "objekte": [
+    {
+      "moebel": "rv5TuerSuedHolz",
+      "feld": [5, 9],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "cc4Fussmatte",
+      "feld": [5, 8],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "cc12Zeitungsregal",
+      "feld": [1, 1]
+    },
+    {
+      "moebel": "cc4Fenster",
+      "feld": [3, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "mf12InnentuerHolz",
+      "feld": [9, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "sc7Theke",
+      "feld": [6, 4],
+      "id": "rezeption"
+    },
+    {
+      "moebel": "cc4Kasse",
+      "auf": "rezeption",
+      "versatz": [-16, 0]
+    },
+    {
+      "moebel": "mf9RadioAlt",
+      "auf": "rezeption",
+      "versatz": [14, 0]
+    },
+    {
+      "moebel": "mf8RundtischDunkel",
+      "feld": [8, 7],
+      "id": "yilmaz"
+    },
+    {
+      "moebel": "mf3StuhlDunkelRechts",
+      "feld": [7, 7],
+      "zu": "yilmaz"
+    },
+    {
+      "moebel": "mf3StuhlDunkelLinks",
+      "feld": [10, 7],
+      "zu": "yilmaz"
+    },
+    {
+      "moebel": "mf3BrettKleinFiguren",
+      "auf": "yilmaz",
+      "versatz": [0, 2]
+    },
+    {
+      "moebel": "wzPflanze",
+      "feld": [10, 4]
+    },
+    {
+      "moebel": "mf8Sideboard",
+      "feld": [1, 4]
+    },
+    {
+      "moebel": "rv8Koffer",
+      "feld": [1, 7]
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [5, 8],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "motelAusgang",
+      "feld": [5, 9]
+    }
+  ],
+  "figuren": [
+    {
+      "name": "botHerrYilmaz",
+      "feld": [7, 3]
+    }
+  ],
+  "belebung": []
+}

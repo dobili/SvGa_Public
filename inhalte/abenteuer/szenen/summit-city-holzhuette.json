@@ -1,0 +1,96 @@
+{
+  "karte": "summitCity.holzhuette",
+  "datei": "karten/summit-city-holzhuette.json",
+  "art": "innen",
+  "beschreibung": "Die Holzfällerhütte über dem Marktplatz von Summit City, Gastzimmer von GM Okoro (Bot-Welle 6): ein einziger Raum aus Rundholz und Dielen. In der Nordwestecke das alte Bett, daneben zwei Regale voller Eröffnungsbücher, die der Gast mitgebracht hat, rechts der Ofen. In der Mitte der dunkle Tisch mit einem kleinen Brett und der Petroleumlampe, ein Stuhl davor. Am Ofen ein Holzstapel, vorn links der Koffer des Gastes. Die Tür liegt wie außen in der Mitte der Südwand.",
+  "wand": "holz",
+  "boden": "dielen",
+  "zustand": ["gebraucht", "alt", "neu"],
+  "stil": ["rustikal", "laendlich", "klassisch", "einfach"],
+  "raster": [
+    "###########",
+    "###########",
+    "###########",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#####.#####"
+  ],
+  "objekte": [
+    {
+      "moebel": "cc8TuerSuedHolz",
+      "feld": [5, 9],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "cc5Fussmatte",
+      "feld": [5, 8],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "es15BettKopfWest",
+      "feld": [1, 2],
+      "versatz": [0, 3]
+    },
+    {
+      "moebel": "mf2Buecherregal",
+      "feld": [4, 1]
+    },
+    {
+      "moebel": "cc4RegalB",
+      "feld": [6, 1]
+    },
+    {
+      "moebel": "ld5Ofen",
+      "feld": [8, 1]
+    },
+    {
+      "moebel": "es9TischDunkel",
+      "feld": [5, 5],
+      "id": "okoro"
+    },
+    {
+      "moebel": "es7StuhlR",
+      "feld": [4, 5],
+      "zu": "okoro"
+    },
+    {
+      "moebel": "es7Brett",
+      "auf": "okoro",
+      "versatz": [0, 2]
+    },
+    {
+      "moebel": "es7Petroleumlampe",
+      "auf": "okoro",
+      "versatz": [8, -7]
+    },
+    {
+      "moebel": "cc4Holzstapel",
+      "feld": [8, 5]
+    },
+    {
+      "moebel": "rv8Koffer",
+      "feld": [1, 7]
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [5, 8],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "holzhuetteAusgang",
+      "feld": [5, 9]
+    }
+  ],
+  "figuren": [{ "name": "botGmOkoro", "feld": [7, 5], "blick": "links" }],
+  "belebung": []
+}

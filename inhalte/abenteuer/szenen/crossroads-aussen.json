@@ -43,7 +43,7 @@
     "#.aaaaaaaaaaaaaaaaaaaaaaaaa.......kk...........................#",
     "#.aaaaaaaaaaaaaaaaaaaaaaaaa.......kk...........................#",
     "#.aaaaaaaaaaaaaaaaaaaaaaaaa.......kk...........................#",
-    "#.aaaaaaaaaaaaaaaaaaaaaaaaa.......kk...........................#",
+    "#.aaaaaaaaaaaaaaaaaaaaaaaaa.......kk.............k.............#",
     "#.aaaaaaaaaaaaaaaaaaaaaaaaa.......kkkkkkkkkkkkkkkkkkkkkkkk.....#",
     "#.aaaaaaaaaaaaaaaaaaaaaaaaa.......kkkkkkkkkkkkkkkkkkkkkkkk.....#",
     "#.aaaaaaaaaaaaaaaaaaaaaaaaa.......kk...........................#",
@@ -1109,6 +1109,21 @@
     }
   ],
   "ausloeser": [
+    {
+      "name": "eisenwarenTuer",
+      "feld": [39, 45],
+      "eigenschaften": { "durchgang": "oben" }
+    },
+    {
+      "name": "eisenwarenTuer",
+      "feld": [40, 45],
+      "eigenschaften": { "durchgang": "oben" }
+    },
+    {
+      "name": "motelTuer",
+      "feld": [49, 32],
+      "eigenschaften": { "durchgang": "oben" }
+    },
     {
       "name": "start",
       "feld": [31, 1],

@@ -762,7 +762,7 @@
     },
     {
       "moebel": "caKisten",
-      "feld": [66, 36]
+      "feld": [50, 36]
     },
     {
       "moebel": "sb5Fass",
@@ -795,7 +795,7 @@
     },
     {
       "moebel": "rv8Poller",
-      "feld": [66, 38],
+      "feld": [62, 38],
       "bauteil_ok": true
     },
     {
@@ -1442,6 +1442,8 @@
     }
   ],
   "ausloeser": [
+    { "name": "pegelhausTuer", "feld": [69, 38] },
+    { "name": "ladenTuer", "feld": [6, 22] },
     {
       "name": "start",
       "feld": [36, 19],

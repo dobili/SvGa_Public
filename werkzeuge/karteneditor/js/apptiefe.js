@@ -450,7 +450,13 @@ var KE_APP = (() => {
       if (r[2] <= r[0] || r[3] <= r[1]) continue;
       rest = rest.flatMap((s) => abziehen(s, r));
       const eigene = b.ebene === "boden" ? BODENTIEFE : typeof b.sortierlinie === "number" ? m.y + b.sortierlinie : tiefe;
-      teile.push({ ausschnitt: ausschnitt(r), tiefe: eigene, ganz: false });
+      const linie = b.ebene !== "boden" && typeof b.sortierlinie === "number";
+      teile.push({
+        ausschnitt: ausschnitt(r),
+        tiefe: eigene,
+        ganz: false,
+        ...linie ? { linie } : {}
+      });
     }
     return [...teile, ...rest.map((r) => ({ ausschnitt: ausschnitt(r), tiefe, ganz: false }))];
   }
@@ -471,9 +477,10 @@ var KE_APP = (() => {
   function tiefenquellen(m, kachel) {
     const boden = bodenbereiche(m);
     const mitBoden = boden.length > 0 ? { boden } : {};
-    return bildteile(m, kachel).map(
-      (t) => t.ganz ? { ...m, tiefe: t.tiefe, ...mitBoden } : { ...m, tiefe: t.tiefe, ausschnitt: t.ausschnitt, ...mitBoden }
-    );
+    return bildteile(m, kachel).map((t) => {
+      const b = t.linie ? {} : mitBoden;
+      return t.ganz ? { ...m, tiefe: t.tiefe, ...b } : { ...m, tiefe: t.tiefe, ausschnitt: t.ausschnitt, ...b };
+    });
   }
   function imAusschnitt(sx, sy, zelle, r) {
     if (!r) return true;

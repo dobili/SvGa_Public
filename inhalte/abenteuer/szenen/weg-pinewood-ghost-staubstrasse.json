@@ -968,7 +968,7 @@
       "feld": [63, 9]
     }
   ],
-  "figuren": [],
+  "figuren": [{ "name": "botMelek", "feld": [108, 11] }],
   "belebung": [
     {
       "name": "staubteufel",
@@ -1089,7 +1089,15 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt", "verwittert"],
-  "stil": ["natur", "einfach", "laendlich", "klassisch", "industrie", "modern", "rustikal"],
+  "stil": [
+    "natur",
+    "einfach",
+    "laendlich",
+    "klassisch",
+    "industrie",
+    "modern",
+    "rustikal"
+  ],
   "toenung": "sepia",
   "abkuerzung_ok": "offenesGelaende"
 }

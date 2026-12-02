@@ -144,6 +144,20 @@ def _eingaben() -> list[dict]:
             },
             "punkte": _punkte((116, 120, "im Bodenbereich"), (100, 150, "davor")),
         },
+        {
+            # Restbefund 2.12.2026: Auf den Stufen (Bodenbereich) deckt der vordere Handlauf, ein
+            # Teilbereich mit eigener Linie, den Helden; der Bodenbereich hebt ihn nicht darüber.
+            "name": "gt27SaloonTreppe",
+            "x": 240,
+            "y": 32,
+            "angabe": _katalog("gt27SaloonTreppe"),
+            "punkte": _punkte(
+                (280, 60, "auf den Stufen"),
+                (288, 76, "am vorderen Handlauf"),
+                (280, 104, "davor"),
+                (264, 44, "oben am hinteren Handlauf"),
+            ),
+        },
     ]
 
 
@@ -184,3 +198,10 @@ def test_vordach_ueber_dem_helden_darunter():
 
 def test_bodenbereich_hebt_den_helden_ueber_das_bild():
     assert _tiefe("probeBoden", "im Bodenbereich") > 132
+
+
+def test_vorderer_handlauf_deckt_den_helden_auf_den_stufen():
+    """Restbefund 2.12.2026: Bodenbereich hebt nicht über Teilbereiche mit eigener Linie (Saloontreppe)."""
+    handlauf = 32 + 64  # Linie des vorderen Handlaufs in Weltpixeln
+    assert _tiefe("gt27SaloonTreppe", "am vorderen Handlauf") < handlauf
+    assert _tiefe("gt27SaloonTreppe", "oben am hinteren Handlauf") > 32 + 12

@@ -149,6 +149,7 @@
     }
   ],
   "figuren": [
+    { "name": "botFrauProfReich", "feld": [3, 3] },
     {
       "name": "ngata",
       "feld": [10, 5]

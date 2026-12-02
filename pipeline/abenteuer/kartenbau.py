@@ -314,7 +314,7 @@ def baue(pfad: Path) -> list[str]:
         ort = ortseintrag(szene["karte"]) or {}
         stadt = zaehlt_als_stadtkarte(szene) and "groesse" in ort
         befunde += pruefe_belebung(szene, ort.get("art", "stadt"), stadt, lade_texte())
-        belegt = {feld: s["name"] for s in gesetzt for feld in sperrfelder(s)}
+        belegt = {f: s["name"] for s in gesetzt for f in sperrfelder(s) if f not in betretbar}  # Steg
         belegt |= {feld: "gemalter Sperre" for feld in pinselfelder(szene)[0] | set(feinlisten(szene)[0])}
         befunde += pruefe_standorte(szene, zeilen, GESPERRT, belegt)
     if pfad.parent.name != "varianten":

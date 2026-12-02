@@ -3818,6 +3818,7 @@
       "stil": "rustikal"
     },
     "rv14Pegelhaus": {
+      "tuer": [[1, 5]],
       "quelle": "spiel/eigene/schuppen_weiss.png",
       "breite": 48,
       "hoehe": 72,

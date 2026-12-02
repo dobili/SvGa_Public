@@ -1,0 +1,94 @@
+{
+  "karte": "summitCity.ferienhuette",
+  "datei": "karten/summit-city-ferienhuette.json",
+  "art": "innen",
+  "beschreibung": "Die rechte der beiden Ferienhütten am Südweg von Summit City, gemietet von IM Lindgren (Bot-Welle 6): eine Einzimmerhütte mit Holzwänden und Dielen. Zwei Fenster in der Nordwand wie außen, dazwischen der Kleiderschrank, rechts der Kanonenofen. Links der Tisch mit der aufgefalteten Wanderkarte und einem Stuhl, rechts vorn das Bett, vorn links der Rucksack. Die Tür liegt wie außen in der Mitte der Südwand.",
+  "wand": "holz",
+  "boden": "dielen",
+  "zustand": ["gebraucht", "neu", "alt"],
+  "stil": ["rustikal", "laendlich", "klassisch", "modern", "natur", "einfach"],
+  "raster": [
+    "###########",
+    "###########",
+    "###########",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#####.#####"
+  ],
+  "objekte": [
+    {
+      "moebel": "cc8TuerSuedHolz",
+      "feld": [5, 9],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "cc4Fussmatte",
+      "feld": [5, 8],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "cc4Fenster",
+      "feld": [2, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "cc4Fenster",
+      "feld": [7, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "mf2Kleiderschrank",
+      "feld": [4, 1]
+    },
+    {
+      "moebel": "ld11Kanonenofen",
+      "feld": [9, 1]
+    },
+    {
+      "moebel": "cc5Tisch",
+      "feld": [2, 5],
+      "id": "lindgren"
+    },
+    {
+      "moebel": "cc4StuhlVorn",
+      "feld": [2, 4],
+      "zu": "lindgren",
+      "versatz": [8, 0]
+    },
+    {
+      "moebel": "sc9Wanderkarte",
+      "auf": "lindgren",
+      "versatz": [0, 3],
+      "massstab": 0.75
+    },
+    {
+      "moebel": "rv5BettKopfRechts",
+      "feld": [7, 6]
+    },
+    {
+      "moebel": "scRucksack",
+      "feld": [1, 7]
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [5, 8],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "ferienhuetteAusgang",
+      "feld": [5, 9]
+    }
+  ],
+  "figuren": [{ "name": "botImLindgren", "feld": [4, 7] }],
+  "belebung": []
+}

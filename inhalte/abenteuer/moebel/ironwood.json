@@ -1094,6 +1094,7 @@
       "teilbereiche": [{"rechteck": [30, 10, 78, 42], "sortierlinie": 34}]
     },
     "iw5Pfoertner": {
+      "tuer": [[1, 5]],
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/15_Police_Station_Singles_16x16/ME_Singles_Police_Station_16x16_Parking_Booth_1.png",
       "breite": 64,
       "hoehe": 80,
@@ -1827,6 +1828,7 @@
       ]
     },
     "iw5StadthausBlau": {
+      "tuer": [[2, 11], [3, 11]],
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_5_1.png",
       "breite": 96,
       "hoehe": 176,
@@ -2046,6 +2048,7 @@
       "stil": "industrie"
     },
     "iw8Werkstatt": {
+      "tuer": [[1, 5]],
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Orange_Structure.png",
       "breite": 64,
       "hoehe": 80,

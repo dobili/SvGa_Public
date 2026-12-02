@@ -401,6 +401,7 @@
     }
   ],
   "figuren": [
+    { "name": "botWgmTanaka", "feld": [86, 22] },
     {
       "name": "kira",
       "feld": [44, 16],

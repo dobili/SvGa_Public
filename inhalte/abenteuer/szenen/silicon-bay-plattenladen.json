@@ -1,0 +1,120 @@
+{
+  "karte": "siliconBay.plattenladen",
+  "datei": "karten/silicon-bay-plattenladen.json",
+  "art": "innen",
+  "beschreibung": "Davids Plattenladen VINYL RECORDS in der Altstadt von Silicon Bay, im Erdgeschoss des Ziegelhauses: dunkle Dielen, Backsteinwände, warmes Licht. Die Tür liegt rechts in der Südwand wie außen. An der Nordwand ein Fenster, eine Wand mit Instrumenten und zwei hohe Regale voller Plattenhüllen, davor rechts die Theke mit der Kasse, hinter der David steht. In der Westecke eine leuchtende Jukebox und ein Regal, in der Mitte ein Teppich und ein kleines Sofa zum Probehören, in der Südostecke Kisten mit neuen Platten.",
+  "wand": "backstein",
+  "boden": "holzDunkel",
+  "raster": [
+    "##############",
+    "##############",
+    "##############",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "##########.###"
+  ],
+  "objekte": [
+    {
+      "moebel": "pd6Notenregal",
+      "feld": [1, 1]
+    },
+    {
+      "moebel": "pd27Instrumentenwand",
+      "feld": [3, 1],
+      "an_wand": true,
+      "versatz": [0, 4]
+    },
+    {
+      "moebel": "pd6Fenster",
+      "feld": [6, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "rv5SesselGelb",
+      "feld": [8, 8]
+    },
+    {
+      "moebel": "cc4Hocker",
+      "feld": [2, 5]
+    },
+    {
+      "moebel": "pd6Notenregal",
+      "feld": [8, 1]
+    },
+    {
+      "moebel": "pd6Notenregal",
+      "feld": [11, 1]
+    },
+    {
+      "moebel": "sc7Theke",
+      "feld": [9, 5],
+      "id": "theke"
+    },
+    {
+      "moebel": "rv5Kasse",
+      "auf": "theke",
+      "versatz": [8, 0]
+    },
+    {
+      "moebel": "mf12JukeboxAn",
+      "feld": [1, 4]
+    },
+    {
+      "moebel": "pd6Regal",
+      "feld": [1, 7]
+    },
+    {
+      "moebel": "pd6Teppich",
+      "feld": [4, 5]
+    },
+    {
+      "moebel": "sb8Sofa",
+      "feld": [5, 8]
+    },
+    {
+      "moebel": "pd6Kiste",
+      "feld": [12, 8]
+    },
+    {
+      "moebel": "pd6Kiste",
+      "feld": [12, 9]
+    },
+    {
+      "moebel": "pd6Pflanze",
+      "feld": [12, 3]
+    },
+    {
+      "moebel": "cc4Fussmatte",
+      "feld": [10, 10],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "cc8TuerSuedHolz",
+      "feld": [10, 11],
+      "an_wand": true,
+      "deckkraft": 75
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [10, 10],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "plattenladenAusgang",
+      "feld": [10, 11]
+    }
+  ],
+  "figuren": [{ "name": "botDavid", "feld": [10, 3] }],
+  "zustand": ["neu", "gebraucht", "alt"]
+}

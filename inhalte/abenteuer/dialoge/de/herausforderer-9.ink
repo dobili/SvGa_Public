@@ -1,0 +1,658 @@
+// Herausforderer, Gruppe 9: Bots der Schach-App als Figuren der Welt
+// (docs/spiel/33_Botbegegnungen.md; Wunsch des Autors, 1.12.2026; Bot-Welle 7, 2.12.2026).
+//
+// Zweck: Jeder Bot der App wohnt irgendwo im Abenteuer und spielt so stark wie in der App, fest,
+// ohne sich dem Helden anzupassen (regeln/herausforderer.ts). Hier stehen die Bots der Gruppe
+// 9: Oma Ilse, Tarik, Ole, Herr Yılmaz, Melek, Arjun, Nora, Bastian.
+// Wo: Capital Arena (Stadthaus neben dem Café), Ghost Town (Barbier, Post, Hotel), Crossroads (Motel,
+// Eisenwaren), Pinewood Camp (Strand), Staubstraße.
+// Aufbau je Bot (Knoten = Figurname in orte.json, etwa `botGmNovak`): beim ersten Treffen Erzählzeile
+// und Vorstellung (wie der Bot spielt, seine Schachgeschichte), dann Ambroses Einschätzung, dann
+// das Angebot. Nach der Partie öffnet die App denselben Knoten wieder; `spieltBot…` sagt, dass das
+// Ergebnis noch nicht besprochen ist, die Hülle setzt `ausgangHerausforderer…` und
+// `siegeHerausforderer…` (regeln/dialogvariablen.ts). `getroffenBot…` füllt die Liste
+// „Herausforderungen“ im Tagebuch.
+// Ambroses Einschätzung (Story-Bibel 5.3, keine Zahlen): Die App setzt beim Ansprechen
+// `einschaetzung` (leicht, machbar, ebenbuertig, schwer, sehrSchwer, aussichtslos) aus der
+// Abenteuerwertung des Lesers gegen die Zahl des Bots und `einschaetzungGrob` (leichter, gleich,
+// staerker). Die Zeile je Bot greift auf, was der Bot von sich erzählt hat; an den Rändern sagt
+// Ambrose noch einen Satz dazu. Ambrose spricht nur, wenn er da ist
+// (`ambroseFehlt`, wie ambrose-blick.ink und regeln/abwesenheit.ts). Er nennt {held} hier nicht
+// beim Namen (Story-Bibel 5.2).
+// Querbezüge (nur im eigenen Dialog, Abschnitt 2a): Oma Ilse und Opa Walter (Capital Arena, Welle 8) sind ein Ehepaar.
+
+EXTERNAL beginnePartie(begegnung)
+
+VAR held = "Du"
+// Aus maple-falls-dachboden.ink, port-delacroix-turnhalle.ink, weg-delacroix-desert.ink und
+// capital-arena-aussen.ink: Wann Ambrose da ist. Hier nur gelesen.
+VAR ersteLektionBesprochen = false
+VAR tiefpunktGesehen = false
+VAR versoehnungGesehen = false
+VAR abschiedGesehen = false
+// Die App setzt beim Ansprechen eines Bots (regeln/herausforderer.ts, herausfordererVariablen).
+VAR einschaetzung = "ebenbuertig"
+VAR einschaetzungGrob = "gleich"
+// Je Bot: getroffen, spielt (Ergebnis offen), Ausgang und Siege (von der Hülle).
+VAR getroffenBotOmaIlse = false
+VAR spieltBotOmaIlse = false
+VAR ausgangHerausfordererOmaIlse = ""
+VAR siegeHerausfordererOmaIlse = 0
+VAR getroffenBotTarik = false
+VAR spieltBotTarik = false
+VAR ausgangHerausfordererTarik = ""
+VAR siegeHerausfordererTarik = 0
+VAR getroffenBotOle = false
+VAR spieltBotOle = false
+VAR ausgangHerausfordererOle = ""
+VAR siegeHerausfordererOle = 0
+VAR getroffenBotHerrYilmaz = false
+VAR spieltBotHerrYilmaz = false
+VAR ausgangHerausfordererHerrYilmaz = ""
+VAR siegeHerausfordererHerrYilmaz = 0
+VAR getroffenBotMelek = false
+VAR spieltBotMelek = false
+VAR ausgangHerausfordererMelek = ""
+VAR siegeHerausfordererMelek = 0
+VAR getroffenBotArjun = false
+VAR spieltBotArjun = false
+VAR ausgangHerausfordererArjun = ""
+VAR siegeHerausfordererArjun = 0
+VAR getroffenBotNora = false
+VAR spieltBotNora = false
+VAR ausgangHerausfordererNora = ""
+VAR siegeHerausfordererNora = 0
+VAR getroffenBotBastian = false
+VAR spieltBotBastian = false
+VAR ausgangHerausfordererBastian = ""
+VAR siegeHerausfordererBastian = 0
+
+// ---------------------------------------------------------------- gemeinsam
+
+=== function ambroseFehlt() ===
+~ return not ersteLektionBesprochen or abschiedGesehen or (tiefpunktGesehen and not versoehnungGesehen)
+
+
+// ---------------------------------------------------------------- Oma Ilse
+
+=== bot_oma_ilse ===
+{
+- spieltBotOmaIlse: -> bot_oma_ilse_nachher
+- not getroffenBotOmaIlse: -> bot_oma_ilse_erst
+- else: -> bot_oma_ilse_wieder
+}
+
+=== bot_oma_ilse_erst ===
+~ getroffenBotOmaIlse = true
+Eine alte Dame mit Perlenkette lächelt dich an, als hätte sie dich erwartet. #sprecher:erzaehler
+Ich bin Ilse. Ich spiele seit sechzig Jahren und suche immer noch den schönen Zug. #sprecher:botOmaIlse #stimmung:laechelt
+Meistens finde ich ihn. Und wenn nicht, dann träume ich mir einen, der fast so schön ist. #sprecher:botOmaIlse #stimmung:laechelt
+Mein Walter zieht schnell wie der Wind, ich nehme mir Zeit. Darum spielen wir seit sechzig Jahren gegeneinander und reden immer noch miteinander. #sprecher:botOmaIlse #stimmung:laechelt
+-> bot_oma_ilse_rat ->
+-> bot_oma_ilse_angebot
+
+=== bot_oma_ilse_wieder ===
+Ich habe einen schönen Zug gefunden. Möchtest du ihn sehen? #sprecher:botOmaIlse #stimmung:laechelt
+{siegeHerausfordererOmaIlse == 0: -> bot_oma_ilse_rat ->}
+-> bot_oma_ilse_angebot
+
+=== bot_oma_ilse_rat ===
+{ambroseFehlt(): ->->}
+{
+- einschaetzungGrob == "leichter":
+    Sie sucht den schönen Zug und übersieht dabei den einfachen. Bleib schlicht. #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzungGrob == "gleich":
+    Sechzig Jahre am Brett, so lange wie meine Briefe übers Land. Sie träumt, aber ihre Träume sind gefährlich. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    Sie findet Züge, die ich in einem ganzen Leben nicht gefunden habe. Schau gut hin, das lohnt sich auch als Verlierer. #sprecher:ambrose #stimmung:nachdenklich
+}
+{
+- einschaetzung == "leicht":
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
+- einschaetzung == "sehrSchwer":
+    {~Heute wärst du ein Ruderboot neben einem Raddampfer. Lernen kann man trotzdem dabei.|Das wird eine Lehrstunde, keine Partie. Auch Lehrstunden haben ihren Wert.} #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzung == "aussichtslos":
+    {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
+}
+->->
+
+=== bot_oma_ilse_angebot ===
++ [„Spielen wir.“]
+    -> bot_oma_ilse_partie
++ [„Nicht jetzt.“]
+    Dann ein andermal. Ich laufe nicht weg. #sprecher:botOmaIlse #stimmung:neutral
+    -> END
+
+=== bot_oma_ilse_partie ===
+~ spieltBotOmaIlse = true
+~ beginnePartie("herausforderer.omaIlse")
+-> END
+
+=== bot_oma_ilse_nachher ===
+~ spieltBotOmaIlse = false
+{
+- ausgangHerausfordererOmaIlse == "sieg":
+    Ach, das war schön von dir. Das erzähle ich Walter. #sprecher:botOmaIlse #stimmung:ueberrascht
+- ausgangHerausfordererOmaIlse == "niederlage":
+    Hast du den Läuferzug gesehen? Den habe ich sechzig Jahre gesucht. #sprecher:botOmaIlse #stimmung:lacht
+- ausgangHerausfordererOmaIlse == "remis":
+    Remis. Walter würde sagen: weiterspielen. Ich sage: schön so. #sprecher:botOmaIlse #stimmung:laechelt
+- else:
+    Dann ein andermal. Ich laufe nicht weg. #sprecher:botOmaIlse #stimmung:neutral
+    -> END
+}
++ [„Noch eine.“]
+    -> bot_oma_ilse_partie
++ [„Gleich.“]
+    -> END
+
+// ---------------------------------------------------------------- Tarik
+
+=== bot_tarik ===
+{
+- spieltBotTarik: -> bot_tarik_nachher
+- not getroffenBotTarik: -> bot_tarik_erst
+- else: -> bot_tarik_wieder
+}
+
+=== bot_tarik_erst ===
+~ getroffenBotTarik = true
+Ein Mann mit einer Schere in der Brusttasche wischt sorgfältig den Staub von seinen Schuhen. #sprecher:erzaehler
+Tarik. Ich bin Barbier. Hier kommt selten jemand vorbei, deshalb habe ich viel Zeit für Endspiele. #sprecher:botTarik #stimmung:laechelt
+Ich tausche gern ab. Was du mir in der Eröffnung nicht nimmst, hole ich mir im Endspiel zurück. #sprecher:botTarik #stimmung:laechelt
+Ein Endspiel ist wie eine Rasur: ruhig, Zug um Zug, und am Ende bleibt nichts übrig. #sprecher:botTarik #stimmung:laechelt
+-> bot_tarik_rat ->
+-> bot_tarik_angebot
+
+=== bot_tarik_wieder ===
+Rasur oder Endspiel? Ich biete beides. #sprecher:botTarik #stimmung:laechelt
+{siegeHerausfordererTarik == 0: -> bot_tarik_rat ->}
+-> bot_tarik_angebot
+
+=== bot_tarik_rat ===
+{ambroseFehlt(): ->->}
+{
+- einschaetzungGrob == "leichter":
+    Er räumt das Brett ab wie ein Barbier den Bart. Lass genug stehen, dann fehlt ihm sein Endspiel. #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzungGrob == "gleich":
+    Ein geduldiger Mann mit scharfem Messer. Vermeide den Abtausch, wo du kannst. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    Im Endspiel schneidet er sauberer als der Barbier meiner Jugend. Halt die Figuren auf dem Brett, so lange es geht. #sprecher:ambrose #stimmung:nachdenklich
+}
+{
+- einschaetzung == "leicht":
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
+- einschaetzung == "sehrSchwer":
+    {~Heute wärst du ein Ruderboot neben einem Raddampfer. Lernen kann man trotzdem dabei.|Das wird eine Lehrstunde, keine Partie. Auch Lehrstunden haben ihren Wert.} #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzung == "aussichtslos":
+    {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
+}
+->->
+
+=== bot_tarik_angebot ===
++ [„Spielen wir.“]
+    -> bot_tarik_partie
++ [„Nicht jetzt.“]
+    Gut. Ich schärfe solange die Schere. #sprecher:botTarik #stimmung:neutral
+    -> END
+
+=== bot_tarik_partie ===
+~ spieltBotTarik = true
+~ beginnePartie("herausforderer.tarik")
+-> END
+
+=== bot_tarik_nachher ===
+~ spieltBotTarik = false
+{
+- ausgangHerausfordererTarik == "sieg":
+    Nicht glatt geworden. Das kommt bei mir selten vor. #sprecher:botTarik #stimmung:ueberrascht
+- ausgangHerausfordererTarik == "niederlage":
+    König und Turm. Sauber ausrasiert. #sprecher:botTarik #stimmung:lacht
+- ausgangHerausfordererTarik == "remis":
+    Remis. Ein halber Schnitt. #sprecher:botTarik #stimmung:laechelt
+- else:
+    Gut. Ich schärfe solange die Schere. #sprecher:botTarik #stimmung:neutral
+    -> END
+}
++ [„Noch eine.“]
+    -> bot_tarik_partie
++ [„Gleich.“]
+    -> END
+
+// ---------------------------------------------------------------- Ole
+
+=== bot_ole ===
+{
+- spieltBotOle: -> bot_ole_nachher
+- not getroffenBotOle: -> bot_ole_erst
+- else: -> bot_ole_wieder
+}
+
+=== bot_ole_erst ===
+~ getroffenBotOle = true
+Ein Mann mit nassen Hosenbeinen zieht ein Paddel durch den Sand. #sprecher:erzaehler
+Ole! Kanus, Paddel, Schwimmwesten, alles zu verleihen. Und eine Partie gibt es gratis dazu. #sprecher:botOle #stimmung:laechelt
+Ich gehe nach vorn und greife den König an. Nicht wild, genau. Wie beim Paddeln: Jeder Schlag sitzt. #sprecher:botOle #stimmung:laechelt
+Mein Mut ist gerechnet, nicht geraten. #sprecher:botOle #stimmung:laechelt
+-> bot_ole_rat ->
+-> bot_ole_angebot
+
+=== bot_ole_wieder ===
+Das Wasser ist ruhig. Eine Runde am Brett? #sprecher:botOle #stimmung:laechelt
+{siegeHerausfordererOle == 0: -> bot_ole_rat ->}
+-> bot_ole_angebot
+
+=== bot_ole_rat ===
+{ambroseFehlt(): ->->}
+{
+- einschaetzungGrob == "leichter":
+    Er paddelt stürmisch auf deinen König zu. Halte die Ufer dicht, dann treibt er ab. #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzungGrob == "gleich":
+    Er greift an wie ein Ruderer im Wettrennen, Schlag um Schlag. Bring deinen König früh in Sicherheit. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    Jeder seiner Schläge sitzt, wie bei den Ruderern auf der Themse. Heute holt er dich ein, aber lerne seinen Takt. #sprecher:ambrose #stimmung:nachdenklich
+}
+{
+- einschaetzung == "leicht":
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
+- einschaetzung == "sehrSchwer":
+    {~Heute wärst du ein Ruderboot neben einem Raddampfer. Lernen kann man trotzdem dabei.|Das wird eine Lehrstunde, keine Partie. Auch Lehrstunden haben ihren Wert.} #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzung == "aussichtslos":
+    {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
+}
+->->
+
+=== bot_ole_angebot ===
++ [„Spielen wir.“]
+    -> bot_ole_partie
++ [„Nicht jetzt.“]
+    In Ordnung! Ich bin hier, falls du ein Kanu brauchst. #sprecher:botOle #stimmung:neutral
+    -> END
+
+=== bot_ole_partie ===
+~ spieltBotOle = true
+~ beginnePartie("herausforderer.ole")
+-> END
+
+=== bot_ole_nachher ===
+~ spieltBotOle = false
+{
+- ausgangHerausfordererOle == "sieg":
+    Gekentert. Ich trockne mich, und dann noch mal. #sprecher:botOle #stimmung:ueberrascht
+- ausgangHerausfordererOle == "niederlage":
+    Schlag, Schlag, Matt! Hab ich doch gesagt. #sprecher:botOle #stimmung:lacht
+- ausgangHerausfordererOle == "remis":
+    Remis. Beide im Kreis gepaddelt. #sprecher:botOle #stimmung:laechelt
+- else:
+    In Ordnung! Ich bin hier, falls du ein Kanu brauchst. #sprecher:botOle #stimmung:neutral
+    -> END
+}
++ [„Noch eine.“]
+    -> bot_ole_partie
++ [„Gleich.“]
+    -> END
+
+// ---------------------------------------------------------------- Herr Yılmaz
+
+=== bot_herr_yilmaz ===
+{
+- spieltBotHerrYilmaz: -> bot_herr_yilmaz_nachher
+- not getroffenBotHerrYilmaz: -> bot_herr_yilmaz_erst
+- else: -> bot_herr_yilmaz_wieder
+}
+
+=== bot_herr_yilmaz_erst ===
+~ getroffenBotHerrYilmaz = true
+Ein Mann mit Krawatte rückt seinen Kragen zurecht und lächelt verschmitzt. #sprecher:erzaehler
+Yılmaz, Portier. Ich wache, wenn die Gäste schlafen. Dann habe ich Zeit für schöne Züge. #sprecher:botHerrYilmaz #stimmung:laechelt
+Ich spiele alles, aber am liebsten den Zug, den die Maschine erst beim zweiten Blick findet. #sprecher:botHerrYilmaz #stimmung:laechelt
+Meine Fehler sind die eines Träumers. Ich verzeihe sie mir, du darfst sie ausnutzen. #sprecher:botHerrYilmaz #stimmung:laechelt
+-> bot_herr_yilmaz_rat ->
+-> bot_herr_yilmaz_angebot
+
+=== bot_herr_yilmaz_wieder ===
+Willkommen zurück. Ein Zimmer oder eine Partie? #sprecher:botHerrYilmaz #stimmung:laechelt
+{siegeHerausfordererHerrYilmaz == 0: -> bot_herr_yilmaz_rat ->}
+-> bot_herr_yilmaz_angebot
+
+=== bot_herr_yilmaz_rat ===
+{ambroseFehlt(): ->->}
+{
+- einschaetzungGrob == "leichter":
+    Ein Träumer, der dem schönen Zug nachläuft. Spiel einfach und fest, dann träumt er ins Leere. #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzungGrob == "gleich":
+    Er sucht die Schönheit wie die Dichter in meinem Club. Pass auf deine Figuren auf, wenn er lächelt. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    Seine schönen Züge sehe ich selbst erst beim zweiten Blick. Heute bist du der Gast und er der Gastgeber. #sprecher:ambrose #stimmung:nachdenklich
+}
+{
+- einschaetzung == "leicht":
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
+- einschaetzung == "sehrSchwer":
+    {~Heute wärst du ein Ruderboot neben einem Raddampfer. Lernen kann man trotzdem dabei.|Das wird eine Lehrstunde, keine Partie. Auch Lehrstunden haben ihren Wert.} #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzung == "aussichtslos":
+    {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
+}
+->->
+
+=== bot_herr_yilmaz_angebot ===
++ [„Spielen wir.“]
+    -> bot_herr_yilmaz_partie
++ [„Nicht jetzt.“]
+    Gut. Die Tür steht offen. #sprecher:botHerrYilmaz #stimmung:neutral
+    -> END
+
+=== bot_herr_yilmaz_partie ===
+~ spieltBotHerrYilmaz = true
+~ beginnePartie("herausforderer.herrYilmaz")
+-> END
+
+=== bot_herr_yilmaz_nachher ===
+~ spieltBotHerrYilmaz = false
+{
+- ausgangHerausfordererHerrYilmaz == "sieg":
+    Bravo. Da hat ein anderer geträumt, und es war schöner. #sprecher:botHerrYilmaz #stimmung:ueberrascht
+- ausgangHerausfordererHerrYilmaz == "niederlage":
+    Hast du den Springer gesehen? Der zweite Blick lohnt sich. #sprecher:botHerrYilmaz #stimmung:lacht
+- ausgangHerausfordererHerrYilmaz == "remis":
+    Remis. Ein Gleichgewicht wie eine gute Rechnung. #sprecher:botHerrYilmaz #stimmung:laechelt
+- else:
+    Gut. Die Tür steht offen. #sprecher:botHerrYilmaz #stimmung:neutral
+    -> END
+}
++ [„Noch eine.“]
+    -> bot_herr_yilmaz_partie
++ [„Gleich.“]
+    -> END
+
+// ---------------------------------------------------------------- Melek
+
+=== bot_melek ===
+{
+- spieltBotMelek: -> bot_melek_nachher
+- not getroffenBotMelek: -> bot_melek_erst
+- else: -> bot_melek_wieder
+}
+
+=== bot_melek_erst ===
+~ getroffenBotMelek = true
+Eine Frau in Lederjacke klopft den Staub von ihrem Helm. #sprecher:erzaehler
+Melek. Ich fahre, und ich greife an. Beides am liebsten auf freier Strecke. #sprecher:botMelek #stimmung:laechelt
+Sobald eine Linie offen ist, bin ich durch. Turm, Dame, egal, Hauptsache vorwärts. #sprecher:botMelek #stimmung:laechelt
+Mein Mut ist gerechnet. Gegen eine ruhige Verteidigung muss ich mich trotzdem anstrengen. #sprecher:botMelek #stimmung:laechelt
+-> bot_melek_rat ->
+-> bot_melek_angebot
+
+=== bot_melek_wieder ===
+Motor warm. Noch eine Runde? #sprecher:botMelek #stimmung:laechelt
+{siegeHerausfordererMelek == 0: -> bot_melek_rat ->}
+-> bot_melek_angebot
+
+=== bot_melek_rat ===
+{ambroseFehlt(): ->->}
+{
+- einschaetzungGrob == "leichter":
+    Sie rast los, sobald ein Weg frei ist. Halte die Linien zu, dann bleibt sie im Staub stecken. #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzungGrob == "gleich":
+    Schnell wie eine Lokomotive auf gerader Strecke. Mach die Linien zu, bevor sie Fahrt aufnimmt. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    Sie fährt schneller als jeder Zug, den ich kannte. Heute siehst du nur ihre Staubwolke. #sprecher:ambrose #stimmung:nachdenklich
+}
+{
+- einschaetzung == "leicht":
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
+- einschaetzung == "sehrSchwer":
+    {~Heute wärst du ein Ruderboot neben einem Raddampfer. Lernen kann man trotzdem dabei.|Das wird eine Lehrstunde, keine Partie. Auch Lehrstunden haben ihren Wert.} #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzung == "aussichtslos":
+    {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
+}
+->->
+
+=== bot_melek_angebot ===
++ [„Spielen wir.“]
+    -> bot_melek_partie
++ [„Nicht jetzt.“]
+    Dann fahre ich weiter. Vielleicht. #sprecher:botMelek #stimmung:neutral
+    -> END
+
+=== bot_melek_partie ===
+~ spieltBotMelek = true
+~ beginnePartie("herausforderer.melek")
+-> END
+
+=== bot_melek_nachher ===
+~ spieltBotMelek = false
+{
+- ausgangHerausfordererMelek == "sieg":
+    Ausgebremst. Respekt. #sprecher:botMelek #stimmung:ueberrascht
+- ausgangHerausfordererMelek == "niederlage":
+    Freie Linie, Vollgas, Matt. #sprecher:botMelek #stimmung:lacht
+- ausgangHerausfordererMelek == "remis":
+    Remis. Kopf an Kopf ins Ziel. #sprecher:botMelek #stimmung:laechelt
+- else:
+    Dann fahre ich weiter. Vielleicht. #sprecher:botMelek #stimmung:neutral
+    -> END
+}
++ [„Noch eine.“]
+    -> bot_melek_partie
++ [„Gleich.“]
+    -> END
+
+// ---------------------------------------------------------------- Arjun
+
+=== bot_arjun ===
+{
+- spieltBotArjun: -> bot_arjun_nachher
+- not getroffenBotArjun: -> bot_arjun_erst
+- else: -> bot_arjun_wieder
+}
+
+=== bot_arjun_erst ===
+~ getroffenBotArjun = true
+Ein junger Mann mit Kopfhörern tippt mit dem Finger einen schnellen Takt auf sein Knie. #sprecher:erzaehler
+Arjun. Ich funke. Kurz, lang, kurz. Ich spiele Fernpartien mit Leuten, die ich nie gesehen habe. #sprecher:botArjun #stimmung:laechelt
+Ich rechne Taktik wie eine Maschine. Fast nie ein Fehler. #sprecher:botArjun #stimmung:laechelt
+Meine einzige Schwäche: Ich mag es, wenn es scharf wird. Dann rechne ich manchmal einen Zug zu weit. #sprecher:botArjun #stimmung:laechelt
+-> bot_arjun_rat ->
+-> bot_arjun_angebot
+
+=== bot_arjun_wieder ===
+Neue Nachricht empfangen: Du willst spielen? #sprecher:botArjun #stimmung:laechelt
+{siegeHerausfordererArjun == 0: -> bot_arjun_rat ->}
+-> bot_arjun_angebot
+
+=== bot_arjun_rat ===
+{ambroseFehlt(): ->->}
+{
+- einschaetzungGrob == "leichter":
+    Er rechnet wie ein Telegraf, aber er liebt den Funkenflug. Spiel ruhig, dann verpufft seine Spannung. #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzungGrob == "gleich":
+    Ein Fernspieler wie ich, nur schneller als jede Post. Halte die Stellung geschlossen, dann hat er nichts zu rechnen. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    Er rechnet schneller als jeder Telegraf meiner Zeit. Heute kommen seine Züge an, bevor deine abgeschickt sind. #sprecher:ambrose #stimmung:nachdenklich
+}
+{
+- einschaetzung == "leicht":
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
+- einschaetzung == "sehrSchwer":
+    {~Heute wärst du ein Ruderboot neben einem Raddampfer. Lernen kann man trotzdem dabei.|Das wird eine Lehrstunde, keine Partie. Auch Lehrstunden haben ihren Wert.} #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzung == "aussichtslos":
+    {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
+}
+->->
+
+=== bot_arjun_angebot ===
++ [„Spielen wir.“]
+    -> bot_arjun_partie
++ [„Nicht jetzt.“]
+    Verstanden. Ende. #sprecher:botArjun #stimmung:neutral
+    -> END
+
+=== bot_arjun_partie ===
+~ spieltBotArjun = true
+~ beginnePartie("herausforderer.arjun")
+-> END
+
+=== bot_arjun_nachher ===
+~ spieltBotArjun = false
+{
+- ausgangHerausfordererArjun == "sieg":
+    Fehler im Signal. Gut empfangen. #sprecher:botArjun #stimmung:ueberrascht
+- ausgangHerausfordererArjun == "niederlage":
+    Kurz, lang, kurz: Matt. #sprecher:botArjun #stimmung:lacht
+- ausgangHerausfordererArjun == "remis":
+    Remis. Rauschen auf beiden Seiten. #sprecher:botArjun #stimmung:laechelt
+- else:
+    Verstanden. Ende. #sprecher:botArjun #stimmung:neutral
+    -> END
+}
++ [„Noch eine.“]
+    -> bot_arjun_partie
++ [„Gleich.“]
+    -> END
+
+// ---------------------------------------------------------------- Nora
+
+=== bot_nora ===
+{
+- spieltBotNora: -> bot_nora_nachher
+- not getroffenBotNora: -> bot_nora_erst
+- else: -> bot_nora_wieder
+}
+
+=== bot_nora_erst ===
+~ getroffenBotNora = true
+Eine Frau mit Farbspritzern auf den Ärmeln wischt sich die Hände an einem Lappen ab. #sprecher:erzaehler
+Nora. Ich richte das alte Hotel wieder her, Zimmer für Zimmer. Erst das Dach, dann die Fenster, dann die Gäste. #sprecher:botNora #stimmung:laechelt
+So spiele ich auch. Erst steht alles sicher, dann greife ich an. Vorher nie. #sprecher:botNora #stimmung:laechelt
+Meine Fehler kann man an einer Hand abzählen. Ich zähle sie trotzdem nach. #sprecher:botNora #stimmung:laechelt
+-> bot_nora_rat ->
+-> bot_nora_angebot
+
+=== bot_nora_wieder ===
+Ein Zimmer ist fertig. Zeit für eine Partie. #sprecher:botNora #stimmung:laechelt
+{siegeHerausfordererNora == 0: -> bot_nora_rat ->}
+-> bot_nora_angebot
+
+=== bot_nora_rat ===
+{ambroseFehlt(): ->->}
+{
+- einschaetzungGrob == "leichter":
+    Sie baut sicher, aber langsam wie ein Maurer im Regen. Greif an, bevor ihr Haus steht. #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzungGrob == "gleich":
+    Sie greift erst an, wenn das Dach dicht ist. Lass ihr keine Ruhe zum Bauen. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    Sie baut so sorgfältig wie die besten Baumeister meiner Zeit. Da findest du heute keinen Riss. #sprecher:ambrose #stimmung:nachdenklich
+}
+{
+- einschaetzung == "leicht":
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
+- einschaetzung == "sehrSchwer":
+    {~Heute wärst du ein Ruderboot neben einem Raddampfer. Lernen kann man trotzdem dabei.|Das wird eine Lehrstunde, keine Partie. Auch Lehrstunden haben ihren Wert.} #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzung == "aussichtslos":
+    {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
+}
+->->
+
+=== bot_nora_angebot ===
++ [„Spielen wir.“]
+    -> bot_nora_partie
++ [„Nicht jetzt.“]
+    Gut. Ich streiche weiter. #sprecher:botNora #stimmung:neutral
+    -> END
+
+=== bot_nora_partie ===
+~ spieltBotNora = true
+~ beginnePartie("herausforderer.nora")
+-> END
+
+=== bot_nora_nachher ===
+~ spieltBotNora = false
+{
+- ausgangHerausfordererNora == "sieg":
+    Da war ein Riss im Mauerwerk. Den finde ich. #sprecher:botNora #stimmung:ueberrascht
+- ausgangHerausfordererNora == "niederlage":
+    Erst sicher, dann Angriff. Hat gehalten. #sprecher:botNora #stimmung:lacht
+- ausgangHerausfordererNora == "remis":
+    Remis. Der Rohbau steht. #sprecher:botNora #stimmung:laechelt
+- else:
+    Gut. Ich streiche weiter. #sprecher:botNora #stimmung:neutral
+    -> END
+}
++ [„Noch eine.“]
+    -> bot_nora_partie
++ [„Gleich.“]
+    -> END
+
+// ---------------------------------------------------------------- Bastian
+
+=== bot_bastian ===
+{
+- spieltBotBastian: -> bot_bastian_nachher
+- not getroffenBotBastian: -> bot_bastian_erst
+- else: -> bot_bastian_wieder
+}
+
+=== bot_bastian_erst ===
+~ getroffenBotBastian = true
+Ein Mann mit einem Bleistift hinter dem Ohr murmelt Zugnummern wie eine Bestellliste. #sprecher:erzaehler
+Bastian, Eisenwaren. Jede Schraube hat ihr Fach, und jede Variante auch. #sprecher:botBastian #stimmung:laechelt
+Ich kenne die Theorie bis in die Nebenvarianten. Wer mich aus der Theorie locken will, braucht eine sehr seltene Schraube. #sprecher:botBastian #stimmung:laechelt
+Das gelingt selten. Aber wenn, dann freue ich mich fast mehr als über einen Sieg. #sprecher:botBastian #stimmung:laechelt
+-> bot_bastian_rat ->
+-> bot_bastian_angebot
+
+=== bot_bastian_wieder ===
+Neue Lieferung Theorie. Schauen wir rein? #sprecher:botBastian #stimmung:laechelt
+{siegeHerausfordererBastian == 0: -> bot_bastian_rat ->}
+-> bot_bastian_angebot
+
+=== bot_bastian_rat ===
+{ambroseFehlt(): ->->}
+{
+- einschaetzungGrob == "leichter":
+    Er hat für jede Variante ein Fach. Greif in eins, das er nicht kennt. #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzungGrob == "gleich":
+    Ein Händler mit gut sortiertem Lager. Spiel etwas Abseitiges, dann muss er suchen. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    Sein Lager ist größer als jede Eisenhandlung meiner Zeit. Heute findet er für jeden Zug das passende Stück. #sprecher:ambrose #stimmung:nachdenklich
+}
+{
+- einschaetzung == "leicht":
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
+- einschaetzung == "sehrSchwer":
+    {~Heute wärst du ein Ruderboot neben einem Raddampfer. Lernen kann man trotzdem dabei.|Das wird eine Lehrstunde, keine Partie. Auch Lehrstunden haben ihren Wert.} #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzung == "aussichtslos":
+    {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
+}
+->->
+
+=== bot_bastian_angebot ===
++ [„Spielen wir.“]
+    -> bot_bastian_partie
++ [„Nicht jetzt.“]
+    Gut. Ich räume weiter ein. #sprecher:botBastian #stimmung:neutral
+    -> END
+
+=== bot_bastian_partie ===
+~ spieltBotBastian = true
+~ beginnePartie("herausforderer.bastian")
+-> END
+
+=== bot_bastian_nachher ===
+~ spieltBotBastian = false
+{
+- ausgangHerausfordererBastian == "sieg":
+    Diese Schraube hatte ich nicht im Fach. Wunderbar. #sprecher:botBastian #stimmung:ueberrascht
+- ausgangHerausfordererBastian == "niederlage":
+    Nebenvariante zwölf. Stand im Katalog. #sprecher:botBastian #stimmung:lacht
+- ausgangHerausfordererBastian == "remis":
+    Remis. Passt wie die Mutter auf die Schraube. #sprecher:botBastian #stimmung:laechelt
+- else:
+    Gut. Ich räume weiter ein. #sprecher:botBastian #stimmung:neutral
+    -> END
+}
++ [„Noch eine.“]
+    -> bot_bastian_partie
++ [„Gleich.“]
+    -> END

@@ -66,6 +66,18 @@ def beruehrt(stueck: dict, feld: Feld) -> bool:
     return any(links <= x + dx <= rechts and oben <= y + dy <= unten for dx, dy in schritte)
 
 
+def abstand(stueck: dict, feld: Feld) -> int:
+    """Kacheln vom Feld bis zum Bild des Möbels (0, wenn das Feld auf dem Bild liegt).
+
+    Beispiel: Barbier in Ghost Town bis Reihe 11, Auslöser (43, 11) → 0; Prüfamt ab Reihe 12 → 1.
+    """
+    links, oben = stueck["x"] // K, stueck["y"] // K
+    rechts = (stueck["x"] + stueck["breite"] - 1) // K
+    unten = (stueck["y"] + stueck["hoehe"] - 1) // K
+    x, y = feld
+    return max(links - x, 0, x - rechts) + max(oben - y, 0, y - unten)
+
+
 def richtung_ins_gebaeude(stueck: dict, feld: Feld) -> str:
     """Die Richtung vom Feld zur Mitte des Gebäudebilds, entlang der stärkeren Achse.
 
@@ -97,7 +109,9 @@ def richtungsbefunde(szene: dict, name: str, moebel: dict) -> list[str]:
         haeuser = [s for s in gesetzt if ist_gebaeude(s) and beruehrt(s, feld)]
         if not haeuser:
             continue
-        haus = min(haeuser, key=lambda s: s["breite"] * s["hoehe"])
+        # Das Gebäude, auf dessen Bild das Feld liegt, vor dem kleinsten, das nur in der Nähe liegt
+        # (Bot-Welle 7, 2.12.2026: Tür des Barbiers in Ghost Town, gegenüber das Prüfamt).
+        haus = min(haeuser, key=lambda s: (abstand(s, feld), s["breite"] * s["hoehe"]))
         soll = richtung_ins_gebaeude(haus, feld)
         ist = app_durchgang(feld, a.get("eigenschaften", {}).get("durchgang"), frei, gleiche)
         if soll not in ist:

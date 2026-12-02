@@ -1,0 +1,103 @@
+{
+  "karte": "bayou.krebshuette",
+  "datei": "karten/bayou-krebshuette.json",
+  "art": "innen",
+  "beschreibung": "Die Krebshütte im Bayou von innen (Bot-Welle 8, 2.12.2026): eine verfallene Bretterhütte, in der GM Berglund als Einsiedler lebt. Links das alte Bett, rechts der kleine Kanonenofen, dazwischen unter dem Fenster ein dunkler Tisch mit einem Brett, einer Kerze und einem Stuhl (Berglund braucht nur einen). Vorn links trocknet ein Netz, rechts stehen ein Fass und eine Kiste. Die Tür liegt in der Mitte der Südwand, das Fenster rechts wie außen.",
+  "wand": "holz",
+  "boden": "dielen",
+  "zustand": ["alt", "gebraucht"],
+  "stil": ["rustikal", "einfach", "klassisch", "maritim"],
+  "raster": [
+    "###########",
+    "###########",
+    "###########",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#####.#####"
+  ],
+  "objekte": [
+    {
+      "moebel": "es7Tuer",
+      "feld": [5, 9],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "es7Fussmatte",
+      "feld": [5, 8],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "es15BettKopfWest",
+      "feld": [1, 2],
+      "versatz": [0, 3]
+    },
+    {
+      "moebel": "es9FensterNacht",
+      "feld": [6, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "ld11Kanonenofen",
+      "feld": [9, 1]
+    },
+    {
+      "moebel": "es9TischDunkel",
+      "feld": [5, 4],
+      "id": "tisch"
+    },
+    {
+      "moebel": "es7StuhlL",
+      "feld": [7, 4],
+      "zu": "tisch"
+    },
+    {
+      "moebel": "es7Brett",
+      "auf": "tisch",
+      "versatz": [0, 2]
+    },
+    {
+      "moebel": "es7Kerze",
+      "auf": "tisch",
+      "versatz": [8, -7]
+    },
+    {
+      "moebel": "pk9Netztrockner",
+      "feld": [1, 7]
+    },
+    {
+      "moebel": "es7Fass",
+      "feld": [9, 7]
+    },
+    {
+      "moebel": "es7Kiste",
+      "feld": [9, 8]
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [5, 8],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "huetteAusgang",
+      "feld": [5, 9]
+    }
+  ],
+  "figuren": [
+    {
+      "name": "botGmBerglund",
+      "feld": [3, 6],
+      "blick": "unten"
+    }
+  ],
+  "belebung": []
+}

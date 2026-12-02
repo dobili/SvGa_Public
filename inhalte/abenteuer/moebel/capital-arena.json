@@ -2759,6 +2759,7 @@
       "sortierlinie": 248
     },
     "ca8Hochhaus46": {
+      "tuer": [[3, 18]],
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_3_46.png",
       "breite": 112,
       "hoehe": 288,
@@ -2914,6 +2915,7 @@
       "sortierlinie": 120
     },
     "ca8Stadthaus45": {
+      "tuer": [[2, 10]],
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_3_45.png",
       "breite": 96,
       "hoehe": 160,
@@ -4817,6 +4819,7 @@
       "teilbereiche": [{"rechteck": [98, 226, 130, 246], "sortierlinie": 238}]
     },
     "ca10Feuerwache": {
+      "tuer": [[2, 13], [3, 13]],
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/18_Fire_Station_Singles_16x16/ME_Singles_Fire_Station_16x16_Building.png",
       "breite": 256,
       "hoehe": 240,
@@ -4910,6 +4913,7 @@
       "boden_bereiche": [[24, 200, 72, 206]]
     },
     "ca10Polizei": {
+      "tuer": [[3, 15]],
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/15_Police_Station_Singles_16x16/ME_Singles_Police_Station_16x16_Police_Station_1.png",
       "breite": 336,
       "hoehe": 288,
@@ -5025,6 +5029,7 @@
       ]
     },
     "ca10Post": {
+      "tuer": [[2, 13], [3, 13], [4, 13], [5, 13]],
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/22_Post_Office_Singles_16x16/22_Post_Office_16x16_Building_1.png",
       "breite": 128,
       "hoehe": 208,
@@ -5189,6 +5194,7 @@
       "sortierlinie": 200
     },
     "ca10Cafe": {
+      "tuer": [[1, 9], [2, 9]],
       "quelle": "spiel/eigene/fassade_cafe.png",
       "breite": 128,
       "hoehe": 144,

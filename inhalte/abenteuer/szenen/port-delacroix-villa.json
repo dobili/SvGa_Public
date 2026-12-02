@@ -1,0 +1,153 @@
+{
+  "karte": "portDelacroix.villa",
+  "datei": "karten/port-delacroix-villa.json",
+  "art": "innen",
+  "beschreibung": "Die Villa von Herrn Kühn in Port Delacroix, Wohnzimmer und Arbeitsraum des Architekten im Erdgeschoss: helle Dielen, cremefarbene Wände. Die Haustür liegt links in der Südwand wie außen hinter der Veranda. An der Nordwand ein Bücherregal, ein Bild, zwei Fenster mit Bücherregalen dazwischen und eine Kommode. Links eine Sitzecke mit Teppich, zwei Sesseln, einem runden Tisch und einer Stehlampe; rechts der dunkle Tisch mit dem ausgebreiteten Bauplan, an dem Herr Kühn steht, in der Südostecke eine große Pflanze.",
+  "wand": "creme",
+  "boden": "holzHell",
+  "raster": [
+    "##################",
+    "##################",
+    "##################",
+    "#................#",
+    "#................#",
+    "#................#",
+    "#................#",
+    "#................#",
+    "#................#",
+    "#................#",
+    "#................#",
+    "#................#",
+    "####.#############"
+  ],
+  "objekte": [
+    {
+      "moebel": "mf2Buecherregal",
+      "feld": [1, 1]
+    },
+    {
+      "moebel": "wzBild",
+      "feld": [4, 1],
+      "an_wand": true,
+      "versatz": [0, 4]
+    },
+    {
+      "moebel": "wzFenster",
+      "feld": [6, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "cc4RegalA",
+      "feld": [8, 1]
+    },
+    {
+      "moebel": "cc4RegalB",
+      "feld": [10, 1]
+    },
+    {
+      "moebel": "wzFenster",
+      "feld": [12, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "mf8Kommode",
+      "feld": [15, 2],
+      "id": "kommode"
+    },
+    {
+      "moebel": "cc4Leselampe",
+      "auf": "kommode",
+      "versatz": [-6, 0]
+    },
+    {
+      "moebel": "wzTeppich",
+      "feld": [4, 6]
+    },
+    {
+      "moebel": "mf7CouchtischRund",
+      "feld": [5, 7],
+      "id": "couch"
+    },
+    {
+      "moebel": "cc6SesselRechts",
+      "feld": [3, 7],
+      "zu": "couch"
+    },
+    {
+      "moebel": "cc6SesselLinks",
+      "feld": [7, 7],
+      "zu": "couch"
+    },
+    {
+      "moebel": "mf2Stehlampe",
+      "feld": [1, 4]
+    },
+    {
+      "moebel": "cc6TischDunkel",
+      "feld": [12, 5],
+      "id": "zeichentisch"
+    },
+    {
+      "moebel": "sc9Wanderkarte",
+      "auf": "zeichentisch",
+      "versatz": [0, 3],
+      "massstab": 0.75
+    },
+    {
+      "moebel": "pd6PflanzeGross",
+      "feld": [15, 9]
+    },
+    {
+      "moebel": "mf8Sideboard",
+      "feld": [11, 9],
+      "id": "sideboard"
+    },
+    {
+      "moebel": "cc4RegalC",
+      "feld": [1, 8]
+    },
+    {
+      "moebel": "mf4Palme",
+      "feld": [7, 10]
+    },
+    {
+      "moebel": "mf7Obstkorb",
+      "auf": "sideboard"
+    },
+    {
+      "moebel": "wzPflanze",
+      "feld": [16, 4]
+    },
+    {
+      "moebel": "rv5Teppich",
+      "feld": [11, 4]
+    },
+    {
+      "moebel": "mf4Fussmatte",
+      "feld": [4, 11],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "mf5TuerSuedHolz",
+      "feld": [4, 12],
+      "an_wand": true,
+      "deckkraft": 75
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [4, 11],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "villaAusgang",
+      "feld": [4, 12]
+    }
+  ],
+  "figuren": [{ "name": "botHerrKuehn", "feld": [14, 5] }],
+  "zustand": ["neu", "gebraucht", "alt"]
+}

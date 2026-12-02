@@ -1777,6 +1777,7 @@
     }
   ],
   "ausloeser": [
+    { "name": "waerterhausTuer", "feld": [72, 13] },
     {
       "name": "start",
       "feld": [1, 16],

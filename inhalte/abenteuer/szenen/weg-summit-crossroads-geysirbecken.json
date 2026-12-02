@@ -1290,7 +1290,15 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": ["natur", "rustikal", "einfach", "klassisch", "laendlich", "landhaus", "modern"],
+  "stil": [
+    "natur",
+    "rustikal",
+    "einfach",
+    "klassisch",
+    "laendlich",
+    "landhaus",
+    "modern"
+  ],
   "datei": "karten/weg-summit-crossroads-geysirbecken.json",
   "wasserton": "quelle"
 }

@@ -1,0 +1,119 @@
+{
+  "karte": "wegGhostCapital.waerterhaus",
+  "datei": "karten/weg-ghost-capital-waerterhaus.json",
+  "art": "innen",
+  "beschreibung": "Das Wärterhaus am Leuchtturm von innen (Bot-Welle 8, 2.12.2026): eine niedrige Stube mit Holzwänden, in der Mats wohnt, der Nachtwärter, der nachts auf das Feuer achtet, wenn Abe schläft. Links unter dem Fenster der dunkle Tisch mit einem kleinen Brett und einer Kerze, zwei Stühle; in der Ecke darunter sein Bett. An der Nordwand der Kleiderschrank und die Seekarte, rechts der Kanonenofen. An der Ostwand ein Rettungsring, eine Kiste und ein Fass. Die Tür liegt rechts in der Südwand wie außen (Spalte 6 von 8).",
+  "wand": "holz",
+  "boden": "dielen",
+  "zustand": ["gebraucht", "alt"],
+  "stil": ["rustikal", "klassisch", "einfach"],
+  "raster": [
+    "##############",
+    "##############",
+    "##############",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#............#",
+    "#########.####"
+  ],
+  "objekte": [
+    {
+      "moebel": "es7Tuer",
+      "feld": [9, 10],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "es7Fussmatte",
+      "feld": [9, 9],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "es15BettKopfWest",
+      "feld": [1, 2],
+      "versatz": [0, 3]
+    },
+    {
+      "moebel": "es9FensterNacht",
+      "feld": [4, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "mf2Kleiderschrank",
+      "feld": [6, 1],
+      "versatz": [0, 6]
+    },
+    {
+      "moebel": "mf2Weltkarte",
+      "feld": [8, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "es7Ofen",
+      "feld": [11, 1]
+    },
+    {
+      "moebel": "es9TischDunkel",
+      "feld": [3, 6],
+      "id": "tisch"
+    },
+    {
+      "moebel": "es7StuhlR",
+      "feld": [2, 6],
+      "zu": "tisch"
+    },
+    {
+      "moebel": "es7StuhlL",
+      "feld": [5, 6],
+      "zu": "tisch"
+    },
+    {
+      "moebel": "es7Brett",
+      "auf": "tisch",
+      "versatz": [0, 2]
+    },
+    {
+      "moebel": "es7Kerze",
+      "auf": "tisch",
+      "versatz": [8, -7]
+    },
+    {
+      "moebel": "ld5Rettungsring",
+      "feld": [12, 5]
+    },
+    {
+      "moebel": "es7Kiste",
+      "feld": [12, 8]
+    },
+    {
+      "moebel": "es7Fass",
+      "feld": [1, 9]
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [9, 9],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "waerterhausAusgang",
+      "feld": [9, 10]
+    }
+  ],
+  "figuren": [
+    {
+      "name": "botMats",
+      "feld": [8, 6],
+      "blick": "unten"
+    }
+  ],
+  "belebung": []
+}

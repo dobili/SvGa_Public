@@ -1,19 +1,22 @@
 /**
  * Kollision fein in den Lauftests: Auf welchen Kacheln kann die Mitte des Helden stehen?
  *
- * Rolle im Gesamtbild: Reine Logik für uebergangslauf.test.ts und reiseankunft.test.ts. Die Rechner
- * in ganzen Kacheln (begehbar.ts) zählen eine Kachel mit einer gesperrten Zelle als gesperrt. Der
- * Held stößt nur mit seinem Fußkörper an (12 × 4 Pixel, heldkoerper.ts). Im Spiel stößt der Held aber genau an den
- * Physik-Rechtecken der Zellen an (moebel.ts, szene.ts) und löst einen Übergang aus, sobald seine
- * Mitte auf dem Auslöser steht. Der Autor baut Treppenlöcher mit fein gesetzten Geländerkanten
- * (Karteneditor 1.6, 16.11.2026): Die Auslöser liegen zwischen den Kanten auf Kacheln, die in
- * ganzen Kacheln gesperrt sind. Dieselbe Rechnung macht die Pipeline
+ * Rolle im Gesamtbild: Reine Logik für ankunft.ts, uebergangslauf.test.ts, reiseankunft.test.ts und
+ * den Spieler-Durchlauf (tests/durchlauf/welt.ts). Die Rechner in ganzen Kacheln (begehbar.ts)
+ * zählen eine Kachel mit einer gesperrten Zelle als gesperrt. Der Held stößt nur mit seinem
+ * Fußkörper an (12 × 4 Pixel, heldkoerper.ts), genau an den Physik-Rechtecken der Zellen
+ * (moebel.ts, szene.ts), und löst einen Übergang aus, sobald seine Mitte auf dem Auslöser steht.
+ * Der Autor baut Treppenlöcher mit fein gesetzten Geländerkanten (Karteneditor 1.6, 16.11.2026):
+ * Die Auslöser liegen zwischen den Kanten auf Kacheln, die in ganzen Kacheln gesperrt sind.
+ * Dieselbe Rechnung macht die Pipeline
  * (pipeline/abenteuer/durchgang.py, betretbare_kacheln; engstelle.py, stellplaetze).
- * Abhängigkeiten: begehbar.ts, feinsperren.ts, heldkoerper.ts, koerpertiefe.ts, moebelform.ts.
+ * Abhängigkeiten: ausloeserebene.ts, begehbar.ts, feinsperren.ts, heldkoerper.ts, koerpertiefe.ts,
+ * moebelform.ts, standlage.ts.
  * Beispiel: Wohnzimmer, Treppe zwischen zwei Holmen, je ein Viertel breit: Die Kacheln (1, 4) und
  * (2, 4) sind in ganzen Kacheln gesperrt, die Mitte des Helden passt aber zwischen die Holme.
  */
 import {
+  begehbar,
   hatKollision,
   pinselkacheln,
   sitzkacheln,
@@ -27,6 +30,8 @@ import { ZELLEN, feinsperrenAus } from "./feinsperren";
 import { inDerEnge, KOERPER_ZELLEN, kachelDerLage } from "./heldkoerper";
 import { tiefeReichtLage } from "./koerpertiefe";
 import { geformtAusObjekt } from "./moebelform";
+import { mitDurchgang, type Ausloeser } from "./ausloeserebene";
+import { gehtDurch, mitSchritt, standlagenAus, type Begehbar, type Standlagen } from "./standlage";
 
 /** Der Fußkörper des Helden in Zellen (12 × 4 Pixel, heldkoerper.ts). */
 const { breite: KB, hoehe: KH } = KOERPER_ZELLEN;
@@ -111,24 +116,79 @@ export function mittenkacheln(
 }
 
 /**
- * Abfrage „ist diese Kachel frei?“ mit Kollision fein: frei in ganzen Kacheln oder eine Kachel, auf
- * der die Mitte des Helden stehen kann und auf der keine Figur steht. `gesperrt`: die gesperrten
- * Kacheln des Lauftests (mit Figuren und Statisten).
+ * Die Standlagen einer Tiled-Karte für die Lauftests (standlage.ts): Kachel frei in ganzen Kacheln
+ * oder eine Kachel, auf der der Fußkörper des Helden steht und auf der keine Figur steht; Schritte
+ * zwischen Nachbarkacheln in Zellen. `gesperrt`: die gesperrten Kacheln des Lauftests (mit Figuren
+ * und Statisten). Gerechnet wird nur, wo gefragt wird (große Außenkarten, Leistung).
+ * Beispiel: Steg mit Geländern in den Zellreihen 1 und 7 → beide Deckkacheln sind Standkacheln.
+ */
+export function standlagenKarte(
+  karte: Tiledkarte,
+  moebel: Readonly<Record<string, Sperrangabe>>,
+  kachel: number,
+  gesperrt: ReadonlySet<string>,
+): Standlagen {
+  // Erst bei der ersten Frage nach einer nicht ganz freien Kachel gerechnet (Ankunft im Spiel).
+  let zu: Set<string> | null = null;
+  let ohneFiguren: Set<string> | null = null;
+  const breite = karte.width * ZELLEN;
+  const hoehe = karte.height * ZELLEN;
+  const zellfrei = (x: number, y: number) =>
+    x >= 0 &&
+    y >= 0 &&
+    x < breite &&
+    y < hoehe &&
+    !(zu ??= sperrzellen(karte, moebel, kachel)).has(`${x},${y}`);
+  const innen = (x: number, y: number) => x >= 0 && y >= 0 && x < karte.width && y < karte.height;
+  const ganz = (x: number, y: number) => innen(x, y) && !gesperrt.has(`${x},${y}`);
+  const lagen = standlagenAus(zellfrei, kachel, ganz);
+  const steht = (x: number, y: number) => {
+    if (!innen(x, y)) return false;
+    const k = `${x},${y}`;
+    if (!gesperrt.has(k)) return true;
+    ohneFiguren ??= sperrkacheln(karte, moebel, kachel, false);
+    return ohneFiguren.has(k) && lagen.kachel(x, y);
+  };
+  return {
+    kachel: steht,
+    schritt: (von, nach) => steht(nach.x, nach.y) && lagen.schritt(von, nach),
+    punkt: lagen.punkt,
+  };
+}
+
+/**
+ * Die Auslöser einer Tiled-Karte mit den Richtungen ihres Durchgangs wie in der Szene
+ * (sperrkarte.ts, durchgaenge): Wand ist, was ohne Figuren in ganzen Kacheln gesperrt ist, außer
+ * dem Deck eines Stegs zwischen Geländern (standlage.ts, gehtDurch). Für Lauftest und
+ * Spieler-Durchlauf (uebergangslauf.test.ts, tests/durchlauf/welt.ts).
+ */
+export function mitDurchgaengen(
+  karte: Tiledkarte,
+  moebel: Readonly<Record<string, Sperrangabe>>,
+  kachel: number,
+  roh: readonly Ausloeser[],
+  uebergaenge: readonly string[],
+): Ausloeser[] {
+  const ohneFiguren = sperrkacheln(karte, moebel, kachel, false);
+  const stand = standlagenKarte(karte, moebel, kachel, ohneFiguren);
+  const durch = (a: Ausloeser, d: { readonly x: number; readonly y: number }) =>
+    gehtDurch(stand, a, d);
+  return mitDurchgang(roh, begehbar(karte, ohneFiguren), uebergaenge, durch);
+}
+
+/**
+ * Abfrage „ist diese Kachel frei?“ mit Kollision fein (standlagenKarte), mit der Schrittabfrage
+ * (Wegsuchen der Lauftests nehmen sie mit, uebergangslauf.ts).
+ * Beispiel: Treppe zwischen zwei Holmen, je ein Viertel breit → die Kacheln der Treppe sind frei.
  */
 export function freiMitMitte(
   karte: Tiledkarte,
   moebel: Readonly<Record<string, Sperrangabe>>,
   kachel: number,
   gesperrt: ReadonlySet<string>,
-): (x: number, y: number) => boolean {
-  const ohneFiguren = sperrkacheln(karte, moebel, kachel, false);
-  const mitten = mittenkacheln(karte, moebel, kachel);
-  return (x, y) => {
-    if (x < 0 || y < 0 || x >= karte.width || y >= karte.height) return false;
-    const k = `${x},${y}`;
-    const figur = gesperrt.has(k) && !ohneFiguren.has(k);
-    return !gesperrt.has(k) || (mitten.has(k) && !figur);
-  };
+): Begehbar {
+  const lagen = standlagenKarte(karte, moebel, kachel, gesperrt);
+  return mitSchritt(lagen.kachel, lagen.schritt);
 }
 
 /** Die vier Zellen der untersten Zellreihe einer Kachel: dort liegt der Fußstreifen einer Figur. */

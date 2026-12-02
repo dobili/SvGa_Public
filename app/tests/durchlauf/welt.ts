@@ -11,20 +11,15 @@
  * frei(x, y) ohne den Tisch und ohne Ambrose.
  */
 import { readdirSync, readFileSync } from "node:fs";
+import { liesAusloeser, type Ausloeser } from "../../src/abenteuer/oberwelt/ausloeserebene";
 import {
-  liesAusloeser,
-  mitDurchgang,
-  type Ausloeser,
-} from "../../src/abenteuer/oberwelt/ausloeserebene";
-import {
-  begehbar,
   laufwege,
   sperrkacheln,
   type Sperrangabe,
   type Tiledkarte,
 } from "../../src/abenteuer/oberwelt/begehbar";
 import { kartenfassung } from "../../src/abenteuer/oberwelt/kartenfassung";
-import { freiMitMitte } from "../../src/abenteuer/oberwelt/mittenkacheln";
+import { freiMitMitte, mitDurchgaengen } from "../../src/abenteuer/oberwelt/mittenkacheln";
 import { ohneAbwesende } from "../../src/abenteuer/regeln/abwesenheit";
 import { erfuellt } from "../../src/abenteuer/regeln/bedingung";
 import { variablenAusBesitz } from "../../src/abenteuer/regeln/dialogvariablen";
@@ -255,10 +250,9 @@ export function kartenwissen(
     karte.layers.flatMap((e) => e.objects ?? []),
     KACHEL,
   );
-  const statisch = begehbar(karte, sperrkacheln(karte, daten.moebel, KACHEL, false));
   const namen = [...new Set(roh.map((a) => a.name))];
   const uebergaenge = namen.filter((n) => regelFuer(fund.ort, kennung, n)?.art === "uebergang");
-  const ausloeser = mitDurchgang(roh, statisch, uebergaenge);
+  const ausloeser = mitDurchgaengen(karte, daten.moebel, KACHEL, roh, uebergaenge); // wie die Szene
   const gesperrt = sperrkacheln(karte, daten.moebel, KACHEL);
   const frei = freiMitMitte(karte, daten.moebel, KACHEL, gesperrt);
   const belebt = new Set(

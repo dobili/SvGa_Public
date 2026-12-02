@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 158,
+ "nextobjectid": 160,
  "layers": [
   {
    "id": 1,
@@ -14464,6 +14464,17 @@
    "objects": [
     {
      "id": 1,
+     "name": "hochhausTuer",
+     "type": "ausloeser",
+     "x": 64,
+     "y": 896,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 2,
      "name": "start",
      "type": "ausloeser",
      "x": 16,
@@ -14481,7 +14492,7 @@
      ]
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "arena",
      "type": "ausloeser",
      "x": 0,
@@ -14492,7 +14503,7 @@
      "visible": true
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "arena",
      "type": "ausloeser",
      "x": 0,
@@ -14503,7 +14514,7 @@
      "visible": true
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "ubahn",
      "type": "ausloeser",
      "x": 640,
@@ -14514,7 +14525,7 @@
      "visible": true
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "ubahn",
      "type": "ausloeser",
      "x": 624,
@@ -14525,7 +14536,7 @@
      "visible": true
     },
     {
-     "id": 6,
+     "id": 7,
      "name": "ubahn",
      "type": "ausloeser",
      "x": 656,
@@ -14536,7 +14547,7 @@
      "visible": true
     },
     {
-     "id": 7,
+     "id": 8,
      "name": "kreide5",
      "type": "ausloeser",
      "x": 608,
@@ -14547,7 +14558,18 @@
      "visible": true
     },
     {
-     "id": 8,
+     "id": 9,
+     "name": "botOpaWalter",
+     "type": "figur",
+     "x": 736,
+     "y": 320,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 10,
      "name": "zeitungsverkaeuferin",
      "type": "statist",
      "x": 160,
@@ -14585,7 +14607,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 11,
      "name": "kellner",
      "type": "statist",
      "x": 640,
@@ -14623,7 +14645,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 12,
      "name": "bauarbeiter",
      "type": "statist",
      "x": 1024,
@@ -14661,7 +14683,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 13,
      "name": "hundefrau",
      "type": "statist",
      "x": 480,
@@ -14699,7 +14721,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 14,
      "name": "sprayer",
      "type": "statist",
      "x": 384,
@@ -14737,7 +14759,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 15,
      "name": "geschaeftsfrau",
      "type": "statist",
      "x": 960,
@@ -14775,7 +14797,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 16,
      "name": "schueler",
      "type": "statist",
      "x": 192,
@@ -14813,7 +14835,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 17,
      "name": "strassenkehrer",
      "type": "statist",
      "x": 800,
@@ -14851,7 +14873,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 18,
      "name": "taxifahrer",
      "type": "statist",
      "x": 1168,
@@ -14889,7 +14911,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 19,
      "name": "touristen",
      "type": "statist",
      "x": 1056,
@@ -14922,7 +14944,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 20,
      "name": "jogger",
      "type": "statist",
      "x": 640,
@@ -14955,7 +14977,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 21,
      "name": "lieferfahrer",
      "type": "statist",
      "x": 848,
@@ -14988,7 +15010,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 22,
      "name": "tauben",
      "type": "tier",
      "x": 720,
@@ -15016,7 +15038,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 23,
      "name": "dackel",
      "type": "tier",
      "x": 512,
@@ -15044,7 +15066,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 24,
      "name": "katze",
      "type": "tier",
      "x": 400,
@@ -15072,7 +15094,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 25,
      "name": "spatzen",
      "type": "tier",
      "x": 128,
@@ -15100,7 +15122,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 26,
      "name": "kraehen",
      "type": "tier",
      "x": 544,
@@ -15128,7 +15150,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 27,
      "name": "eichhoernchen",
      "type": "tier",
      "x": 864,
@@ -15156,7 +15178,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 28,
      "name": "ca9BordQ16",
      "type": "moebel",
      "x": 16,
@@ -15179,7 +15201,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 29,
      "name": "ca9BordQ7",
      "type": "moebel",
      "x": 272,
@@ -15202,7 +15224,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 30,
      "name": "ca9BordQ16",
      "type": "moebel",
      "x": 416,
@@ -15225,7 +15247,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 31,
      "name": "ca9BordQ12",
      "type": "moebel",
      "x": 672,
@@ -15248,57 +15270,11 @@
      ]
     },
     {
-     "id": 30,
+     "id": 32,
      "name": "ca9BordQ16",
      "type": "moebel",
      "x": 896,
      "y": 527,
-     "width": 256,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 31,
-     "name": "ca9BordQ7",
-     "type": "moebel",
-     "x": 1152,
-     "y": 527,
-     "width": 112,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 32,
-     "name": "ca9BordQ16",
-     "type": "moebel",
-     "x": 16,
-     "y": 574,
      "width": 256,
      "height": 16,
      "rotation": 0,
@@ -15320,6 +15296,52 @@
      "id": 33,
      "name": "ca9BordQ7",
      "type": "moebel",
+     "x": 1152,
+     "y": 527,
+     "width": 112,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 34,
+     "name": "ca9BordQ16",
+     "type": "moebel",
+     "x": 16,
+     "y": 574,
+     "width": 256,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 35,
+     "name": "ca9BordQ7",
+     "type": "moebel",
      "x": 272,
      "y": 574,
      "width": 112,
@@ -15340,7 +15362,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 36,
      "name": "ca9BordQ16",
      "type": "moebel",
      "x": 416,
@@ -15363,7 +15385,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 37,
      "name": "ca9BordQ12",
      "type": "moebel",
      "x": 672,
@@ -15386,7 +15408,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 38,
      "name": "ca9BordQ16",
      "type": "moebel",
      "x": 896,
@@ -15409,7 +15431,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 39,
      "name": "ca9BordQ7",
      "type": "moebel",
      "x": 1152,
@@ -15432,7 +15454,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 40,
      "name": "ca9BordL3",
      "type": "moebel",
      "x": 415,
@@ -15455,7 +15477,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 41,
      "name": "ca9BordL3",
      "type": "moebel",
      "x": 895,
@@ -15478,7 +15500,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 42,
      "name": "ca9BordL3",
      "type": "moebel",
      "x": 382,
@@ -15501,7 +15523,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 43,
      "name": "ca9BordL3",
      "type": "moebel",
      "x": 862,
@@ -15524,7 +15546,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 44,
      "name": "ca9UbahnSchacht",
      "type": "moebel",
      "x": 600,
@@ -15547,7 +15569,7 @@
      ]
     },
     {
-     "id": 43,
+     "id": 45,
      "name": "ca10Post4",
      "type": "moebel",
      "x": 16,
@@ -15570,7 +15592,7 @@
      ]
     },
     {
-     "id": 44,
+     "id": 46,
      "name": "ca8Kaufhaus2",
      "type": "moebel",
      "x": 144,
@@ -15593,7 +15615,7 @@
      ]
     },
     {
-     "id": 45,
+     "id": 47,
      "name": "ca8Wohnhaus5_1",
      "type": "moebel",
      "x": 256,
@@ -15616,7 +15638,7 @@
      ]
     },
     {
-     "id": 46,
+     "id": 48,
      "name": "ca9Wohnhaus",
      "type": "moebel",
      "x": 416,
@@ -15639,7 +15661,7 @@
      ]
     },
     {
-     "id": 47,
+     "id": 49,
      "name": "ca8Kaufhaus6",
      "type": "moebel",
      "x": 528,
@@ -15662,7 +15684,7 @@
      ]
     },
     {
-     "id": 48,
+     "id": 50,
      "name": "ca8Wohnhaus9B",
      "type": "moebel",
      "x": 640,
@@ -15685,7 +15707,7 @@
      ]
     },
     {
-     "id": 49,
+     "id": 51,
      "name": "ca8Laden4",
      "type": "moebel",
      "x": 736,
@@ -15708,7 +15730,7 @@
      ]
     },
     {
-     "id": 50,
+     "id": 52,
      "name": "ca8Reihenhaus3",
      "type": "moebel",
      "x": 816,
@@ -15731,7 +15753,7 @@
      ]
     },
     {
-     "id": 51,
+     "id": 53,
      "name": "ca8Kaufhaus3",
      "type": "moebel",
      "x": 896,
@@ -15754,7 +15776,7 @@
      ]
     },
     {
-     "id": 52,
+     "id": 54,
      "name": "ca8Wohnhaus5_3",
      "type": "moebel",
      "x": 1008,
@@ -15777,7 +15799,7 @@
      ]
     },
     {
-     "id": 53,
+     "id": 55,
      "name": "ca8Laden8",
      "type": "moebel",
      "x": 1104,
@@ -15800,7 +15822,7 @@
      ]
     },
     {
-     "id": 54,
+     "id": 56,
      "name": "ca8Reihenhaus2",
      "type": "moebel",
      "x": 1184,
@@ -15823,7 +15845,7 @@
      ]
     },
     {
-     "id": 55,
+     "id": 57,
      "name": "ca8Wohnhaus8",
      "type": "moebel",
      "x": 16,
@@ -15846,7 +15868,7 @@
      ]
     },
     {
-     "id": 56,
+     "id": 58,
      "name": "ca8Kaufhaus1",
      "type": "moebel",
      "x": 96,
@@ -15869,7 +15891,7 @@
      ]
     },
     {
-     "id": 57,
+     "id": 59,
      "name": "ca8Kaufhaus5",
      "type": "moebel",
      "x": 208,
@@ -15892,7 +15914,7 @@
      ]
     },
     {
-     "id": 58,
+     "id": 60,
      "name": "ca8Reihenhaus2",
      "type": "moebel",
      "x": 320,
@@ -15915,7 +15937,7 @@
      ]
     },
     {
-     "id": 59,
+     "id": 61,
      "name": "ca10Stadthaus",
      "type": "moebel",
      "x": 432,
@@ -15938,7 +15960,7 @@
      ]
     },
     {
-     "id": 60,
+     "id": 62,
      "name": "ca21StadthausBackstein",
      "type": "moebel",
      "x": 672,
@@ -15961,7 +15983,7 @@
      ]
     },
     {
-     "id": 61,
+     "id": 63,
      "name": "ca8Laden10",
      "type": "moebel",
      "x": 768,
@@ -15984,7 +16006,7 @@
      ]
     },
     {
-     "id": 62,
+     "id": 64,
      "name": "ca8Kaufhaus4",
      "type": "moebel",
      "x": 896,
@@ -16007,7 +16029,7 @@
      ]
     },
     {
-     "id": 63,
+     "id": 65,
      "name": "ca8Wohnhaus9B",
      "type": "moebel",
      "x": 1008,
@@ -16030,7 +16052,7 @@
      ]
     },
     {
-     "id": 64,
+     "id": 66,
      "name": "ca8Markt1",
      "type": "moebel",
      "x": 1104,
@@ -16053,7 +16075,7 @@
      ]
     },
     {
-     "id": 65,
+     "id": 67,
      "name": "ca8Reihenhaus3",
      "type": "moebel",
      "x": 1216,
@@ -16076,7 +16098,7 @@
      ]
     },
     {
-     "id": 66,
+     "id": 68,
      "name": "ca8Hochhaus46",
      "type": "moebel",
      "x": 16,
@@ -16099,7 +16121,7 @@
      ]
     },
     {
-     "id": 67,
+     "id": 69,
      "name": "ca8Hochhaus",
      "type": "moebel",
      "x": 128,
@@ -16122,7 +16144,7 @@
      ]
     },
     {
-     "id": 68,
+     "id": 70,
      "name": "ca8Wohnhaus8",
      "type": "moebel",
      "x": 224,
@@ -16145,7 +16167,7 @@
      ]
     },
     {
-     "id": 69,
+     "id": 71,
      "name": "ca9BeetBaum",
      "type": "moebel",
      "x": 336,
@@ -16168,7 +16190,7 @@
      ]
     },
     {
-     "id": 70,
+     "id": 72,
      "name": "ca7Bank",
      "type": "moebel",
      "x": 326,
@@ -16206,7 +16228,7 @@
      ]
     },
     {
-     "id": 71,
+     "id": 73,
      "name": "ca10Buero",
      "type": "moebel",
      "x": 912,
@@ -16229,7 +16251,7 @@
      ]
     },
     {
-     "id": 72,
+     "id": 74,
      "name": "ci8Gitter",
      "type": "moebel",
      "x": 624,
@@ -16252,7 +16274,7 @@
      ]
     },
     {
-     "id": 73,
+     "id": 75,
      "name": "ci8Kreidespringer",
      "type": "moebel",
      "x": 608,
@@ -16275,7 +16297,7 @@
      ]
     },
     {
-     "id": 74,
+     "id": 76,
      "name": "ci8PlakatBald",
      "type": "moebel",
      "x": 688,
@@ -16298,7 +16320,7 @@
      ]
     },
     {
-     "id": 75,
+     "id": 77,
      "name": "ci8Kaffeekiosk",
      "type": "moebel",
      "x": 432,
@@ -16321,7 +16343,7 @@
      ]
     },
     {
-     "id": 76,
+     "id": 78,
      "name": "mf6Haltestelle",
      "type": "moebel",
      "x": 752,
@@ -16344,7 +16366,7 @@
      ]
     },
     {
-     "id": 77,
+     "id": 79,
      "name": "ca7Bank",
      "type": "moebel",
      "x": 486,
@@ -16382,7 +16404,7 @@
      ]
     },
     {
-     "id": 78,
+     "id": 80,
      "name": "ca7Bank",
      "type": "moebel",
      "x": 742,
@@ -16420,7 +16442,7 @@
      ]
     },
     {
-     "id": 79,
+     "id": 81,
      "name": "ntLaubbaum",
      "type": "moebel",
      "x": 432,
@@ -16443,7 +16465,7 @@
      ]
     },
     {
-     "id": 80,
+     "id": 82,
      "name": "ntLaubbaum",
      "type": "moebel",
      "x": 784,
@@ -16466,7 +16488,7 @@
      ]
     },
     {
-     "id": 81,
+     "id": 83,
      "name": "ca7Laterne",
      "type": "moebel",
      "x": 576,
@@ -16489,7 +16511,7 @@
      ]
     },
     {
-     "id": 82,
+     "id": 84,
      "name": "ca7Laterne",
      "type": "moebel",
      "x": 720,
@@ -16512,7 +16534,7 @@
      ]
     },
     {
-     "id": 83,
+     "id": 85,
      "name": "ca7Laterne",
      "type": "moebel",
      "x": 160,
@@ -16535,7 +16557,7 @@
      ]
     },
     {
-     "id": 84,
+     "id": 86,
      "name": "ca7Laterne",
      "type": "moebel",
      "x": 480,
@@ -16558,7 +16580,7 @@
      ]
     },
     {
-     "id": 85,
+     "id": 87,
      "name": "ca7Laterne",
      "type": "moebel",
      "x": 768,
@@ -16581,7 +16603,7 @@
      ]
     },
     {
-     "id": 86,
+     "id": 88,
      "name": "ca7Laterne",
      "type": "moebel",
      "x": 1120,
@@ -16604,7 +16626,7 @@
      ]
     },
     {
-     "id": 87,
+     "id": 89,
      "name": "ca7Laterne",
      "type": "moebel",
      "x": 288,
@@ -16627,7 +16649,7 @@
      ]
     },
     {
-     "id": 88,
+     "id": 90,
      "name": "ca7Laterne",
      "type": "moebel",
      "x": 992,
@@ -16650,7 +16672,7 @@
      ]
     },
     {
-     "id": 89,
+     "id": 91,
      "name": "ca7Blumenbeet",
      "type": "moebel",
      "x": 512,
@@ -16673,7 +16695,7 @@
      ]
     },
     {
-     "id": 90,
+     "id": 92,
      "name": "ca7Blumenbeet",
      "type": "moebel",
      "x": 704,
@@ -16696,7 +16718,7 @@
      ]
     },
     {
-     "id": 91,
+     "id": 93,
      "name": "ca9StrichQ16",
      "type": "moebel",
      "x": 16,
@@ -16719,7 +16741,7 @@
      ]
     },
     {
-     "id": 92,
+     "id": 94,
      "name": "ca9StrichQ7",
      "type": "moebel",
      "x": 272,
@@ -16742,7 +16764,7 @@
      ]
     },
     {
-     "id": 93,
+     "id": 95,
      "name": "ca9StrichQ16",
      "type": "moebel",
      "x": 416,
@@ -16765,7 +16787,7 @@
      ]
     },
     {
-     "id": 94,
+     "id": 96,
      "name": "ca9StrichQ12",
      "type": "moebel",
      "x": 672,
@@ -16788,7 +16810,7 @@
      ]
     },
     {
-     "id": 95,
+     "id": 97,
      "name": "ca9StrichQ16",
      "type": "moebel",
      "x": 896,
@@ -16811,7 +16833,7 @@
      ]
     },
     {
-     "id": 96,
+     "id": 98,
      "name": "ca9StrichQ7",
      "type": "moebel",
      "x": 1152,
@@ -16834,7 +16856,7 @@
      ]
     },
     {
-     "id": 97,
+     "id": 99,
      "name": "ca9BeetBaum",
      "type": "moebel",
      "x": 128,
@@ -16857,7 +16879,7 @@
      ]
     },
     {
-     "id": 98,
+     "id": 100,
      "name": "ca9BeetBaum",
      "type": "moebel",
      "x": 1056,
@@ -16880,7 +16902,7 @@
      ]
     },
     {
-     "id": 99,
+     "id": 101,
      "name": "ca9BeetZypresse",
      "type": "moebel",
      "x": 352,
@@ -16903,7 +16925,7 @@
      ]
     },
     {
-     "id": 100,
+     "id": 102,
      "name": "ca9BeetBaum",
      "type": "moebel",
      "x": 1120,
@@ -16926,7 +16948,7 @@
      ]
     },
     {
-     "id": 101,
+     "id": 103,
      "name": "ca10Zebrastreifen",
      "type": "moebel",
      "x": 384,
@@ -16949,7 +16971,7 @@
      ]
     },
     {
-     "id": 102,
+     "id": 104,
      "name": "ca10Zebrastreifen",
      "type": "moebel",
      "x": 864,
@@ -16972,7 +16994,7 @@
      ]
     },
     {
-     "id": 103,
+     "id": 105,
      "name": "ci15Taxi",
      "type": "moebel",
      "x": 1088,
@@ -16995,7 +17017,7 @@
      ]
     },
     {
-     "id": 104,
+     "id": 106,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 538,
@@ -17018,7 +17040,7 @@
      ]
     },
     {
-     "id": 105,
+     "id": 107,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 584,
@@ -17041,7 +17063,7 @@
      ]
     },
     {
-     "id": 106,
+     "id": 108,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 542,
@@ -17064,7 +17086,7 @@
      ]
     },
     {
-     "id": 107,
+     "id": 109,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 608,
@@ -17087,7 +17109,7 @@
      ]
     },
     {
-     "id": 108,
+     "id": 110,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 748,
@@ -17110,7 +17132,7 @@
      ]
     },
     {
-     "id": 109,
+     "id": 111,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 788,
@@ -17133,7 +17155,7 @@
      ]
     },
     {
-     "id": 110,
+     "id": 112,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 776,
@@ -17156,7 +17178,7 @@
      ]
     },
     {
-     "id": 111,
+     "id": 113,
      "name": "sb27DachLueftung",
      "type": "moebel",
      "x": 910,
@@ -17179,7 +17201,7 @@
      ]
     },
     {
-     "id": 112,
+     "id": 114,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 962,
@@ -17202,7 +17224,7 @@
      ]
     },
     {
-     "id": 113,
+     "id": 115,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 926,
@@ -17225,7 +17247,7 @@
      ]
     },
     {
-     "id": 114,
+     "id": 116,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 976,
@@ -17248,7 +17270,7 @@
      ]
     },
     {
-     "id": 115,
+     "id": 117,
      "name": "sb27DachPflanzkaesten",
      "type": "moebel",
      "x": 1118,
@@ -17271,7 +17293,7 @@
      ]
     },
     {
-     "id": 116,
+     "id": 118,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 1128,
@@ -17294,7 +17316,7 @@
      ]
     },
     {
-     "id": 117,
+     "id": 119,
      "name": "sb27DachLueftung",
      "type": "moebel",
      "x": 110,
@@ -17317,7 +17339,7 @@
      ]
     },
     {
-     "id": 118,
+     "id": 120,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 162,
@@ -17340,7 +17362,7 @@
      ]
     },
     {
-     "id": 119,
+     "id": 121,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 126,
@@ -17363,7 +17385,7 @@
      ]
     },
     {
-     "id": 120,
+     "id": 122,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 176,
@@ -17386,7 +17408,7 @@
      ]
     },
     {
-     "id": 121,
+     "id": 123,
      "name": "sb27DachPflanzkaesten",
      "type": "moebel",
      "x": 220,
@@ -17409,7 +17431,7 @@
      ]
     },
     {
-     "id": 122,
+     "id": 124,
      "name": "sb27DachPflanzkaesten",
      "type": "moebel",
      "x": 220,
@@ -17432,7 +17454,7 @@
      ]
     },
     {
-     "id": 123,
+     "id": 125,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 270,
@@ -17455,7 +17477,7 @@
      ]
     },
     {
-     "id": 124,
+     "id": 126,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 290,
@@ -17478,7 +17500,7 @@
      ]
     },
     {
-     "id": 125,
+     "id": 127,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 268,
@@ -17501,7 +17523,7 @@
      ]
     },
     {
-     "id": 126,
+     "id": 128,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 782,
@@ -17524,7 +17546,7 @@
      ]
     },
     {
-     "id": 127,
+     "id": 129,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 824,
@@ -17547,7 +17569,7 @@
      ]
     },
     {
-     "id": 128,
+     "id": 130,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 906,
@@ -17570,7 +17592,7 @@
      ]
     },
     {
-     "id": 129,
+     "id": 131,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 952,
@@ -17593,7 +17615,7 @@
      ]
     },
     {
-     "id": 130,
+     "id": 132,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 910,
@@ -17616,7 +17638,7 @@
      ]
     },
     {
-     "id": 131,
+     "id": 133,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 976,
@@ -17639,7 +17661,7 @@
      ]
     },
     {
-     "id": 132,
+     "id": 134,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 1118,
@@ -17662,7 +17684,7 @@
      ]
     },
     {
-     "id": 133,
+     "id": 135,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 1164,
@@ -17685,7 +17707,7 @@
      ]
     },
     {
-     "id": 134,
+     "id": 136,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 1140,
@@ -17708,7 +17730,7 @@
      ]
     },
     {
-     "id": 135,
+     "id": 137,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 1190,
@@ -17731,7 +17753,7 @@
      ]
     },
     {
-     "id": 136,
+     "id": 138,
      "name": "ca27Cafetisch",
      "type": "moebel",
      "x": 496,
@@ -17754,7 +17776,7 @@
      ]
     },
     {
-     "id": 137,
+     "id": 139,
      "name": "ca27Cafetisch",
      "type": "moebel",
      "x": 720,
@@ -17777,7 +17799,7 @@
      ]
     },
     {
-     "id": 138,
+     "id": 140,
      "name": "sb27DachLueftung",
      "type": "moebel",
      "x": 992,
@@ -17800,7 +17822,7 @@
      ]
     },
     {
-     "id": 139,
+     "id": 141,
      "name": "sb27DachLueftung",
      "type": "moebel",
      "x": 1062,
@@ -17823,7 +17845,7 @@
      ]
     },
     {
-     "id": 140,
+     "id": 142,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 1126,
@@ -17846,7 +17868,7 @@
      ]
     },
     {
-     "id": 141,
+     "id": 143,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 1126,
@@ -17869,7 +17891,7 @@
      ]
     },
     {
-     "id": 142,
+     "id": 144,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 992,
@@ -17892,7 +17914,7 @@
      ]
     },
     {
-     "id": 143,
+     "id": 145,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 1062,
@@ -17915,7 +17937,7 @@
      ]
     },
     {
-     "id": 144,
+     "id": 146,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 936,
@@ -17938,7 +17960,7 @@
      ]
     },
     {
-     "id": 145,
+     "id": 147,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 952,
@@ -17961,7 +17983,7 @@
      ]
     },
     {
-     "id": 146,
+     "id": 148,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 268,
@@ -17984,7 +18006,7 @@
      ]
     },
     {
-     "id": 147,
+     "id": 149,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 318,
@@ -18007,7 +18029,7 @@
      ]
     },
     {
-     "id": 148,
+     "id": 150,
      "name": "sb27DachPflanzkaesten",
      "type": "moebel",
      "x": 1018,
@@ -18030,7 +18052,7 @@
      ]
     },
     {
-     "id": 149,
+     "id": 151,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 1078,
@@ -18053,7 +18075,7 @@
      ]
     },
     {
-     "id": 150,
+     "id": 152,
      "name": "sb27DachSolar",
      "type": "moebel",
      "x": 200,
@@ -18076,7 +18098,7 @@
      ]
     },
     {
-     "id": 151,
+     "id": 153,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 158,
@@ -18099,7 +18121,7 @@
      ]
     },
     {
-     "id": 152,
+     "id": 154,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 224,
@@ -18122,7 +18144,7 @@
      ]
     },
     {
-     "id": 153,
+     "id": 155,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 164,
@@ -18145,7 +18167,7 @@
      ]
     },
     {
-     "id": 154,
+     "id": 156,
      "name": "ntLaubbaum",
      "type": "moebel",
      "x": 664,
@@ -18168,7 +18190,7 @@
      ]
     },
     {
-     "id": 155,
+     "id": 157,
      "name": "ntLaubbaum",
      "type": "moebel",
      "x": 752,
@@ -18206,7 +18228,7 @@
      ]
     },
     {
-     "id": 156,
+     "id": 158,
      "name": "ca7Bank",
      "type": "moebel",
      "x": 694,
@@ -18244,7 +18266,7 @@
      ]
     },
     {
-     "id": 157,
+     "id": 159,
      "name": "ca7Blumenbeet",
      "type": "moebel",
      "x": 768,

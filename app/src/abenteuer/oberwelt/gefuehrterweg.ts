@@ -12,8 +12,9 @@
  * Rolle im Gesamtbild: reine Funktionen ohne Phaser für fuehrungsschicht.ts (Szene) und
  * useBuehne.ts (Dialog). Der Weg folgt den Kacheln (vier Richtungen, kürzester Weg), wie Statisten
  * und Tiere (belebungsbewegung.ts); Wände und Möbel kommen aus der Sperrkarte der Szene.
- * Abhängigkeiten: keine.
+ * Abhängigkeiten: standlage.ts (nur der Typ der Abfrage mit Schritten).
  */
+import type { Begehbar } from "./standlage";
 
 /** Ein Feld in Kachelkoordinaten. */
 export interface Feld {
@@ -106,11 +107,13 @@ const schluessel = (f: Feld) => `${f.x},${f.y}`;
  * Kürzester Weg in vier Richtungen vom Start zu einem der Ziele (Breitensuche). Ausgabe: die Felder
  * nach dem Start bis zum erreichten Ziel; [] wenn der Start schon ein Ziel ist; null ohne Weg.
  * Der Start selbst darf gesperrt sein (der Held steht im Bett); die Ziele müssen frei sein.
+ * Hängt an `frei` eine Schrittabfrage (standlage.ts), gilt sie zwischen Nachbarfeldern: Über ein
+ * Steggeländer führt kein Weg, auch wenn Wiese und Deck beide frei sind.
  */
 export function wegZu(
   start: Feld,
   ziele: readonly Feld[],
-  frei: (x: number, y: number) => boolean,
+  frei: Begehbar,
   grenze = SUCHGRENZE,
 ): Feld[] | null {
   const zielmenge = new Set(ziele.map(schluessel));
@@ -122,7 +125,7 @@ export function wegZu(
     for (const { d } of NACHBARN) {
       const n = { x: jetzt.x + d.x, y: jetzt.y + d.y };
       const k = schluessel(n);
-      if (vorher.has(k) || !frei(n.x, n.y)) continue;
+      if (vorher.has(k) || !frei(n.x, n.y) || !(frei.schritt?.(jetzt, n) ?? true)) continue;
       vorher.set(k, jetzt);
       if (zielmenge.has(k)) return rueckweg(vorher, n);
       schlange.push(n);

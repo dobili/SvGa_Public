@@ -1,0 +1,101 @@
+{
+  "karte": "summitCity.ferienhuetteB",
+  "datei": "karten/summit-city-ferienhuette-b.json",
+  "art": "innen",
+  "beschreibung": "Die linke der beiden Ferienhütten am Südweg von Summit City, gemietet von IM Becker (Bot-Welle 6): eine Einzimmerhütte mit Holzwänden und Dielen. Zwei Fenster in der Nordwand wie außen, dazwischen die Kommode mit einer Tischlampe, rechts der Kanonenofen und die Stehlampe. Links das Bett, rechts der runde Tisch mit einem kleinen Brett und einem Stuhl, vorn links der Koffer. Die Tür liegt wie außen in der Mitte der Südwand.",
+  "wand": "holz",
+  "boden": "dielen",
+  "zustand": ["gebraucht", "neu", "alt"],
+  "stil": ["rustikal", "laendlich", "klassisch", "modern", "natur", "einfach"],
+  "raster": [
+    "###########",
+    "###########",
+    "###########",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#####.#####"
+  ],
+  "objekte": [
+    {
+      "moebel": "cc8TuerSuedHolz",
+      "feld": [5, 9],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "cc4Fussmatte",
+      "feld": [5, 8],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "cc4Fenster",
+      "feld": [2, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "cc4Fenster",
+      "feld": [7, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "mf4Kommode",
+      "feld": [4, 2],
+      "id": "kommode"
+    },
+    {
+      "moebel": "mf7Tischlampe",
+      "auf": "kommode"
+    },
+    {
+      "moebel": "ld11Kanonenofen",
+      "feld": [9, 1]
+    },
+    {
+      "moebel": "es15BettKopfWest",
+      "feld": [1, 4]
+    },
+    {
+      "moebel": "mf3Rundtisch",
+      "feld": [6, 5],
+      "id": "becker"
+    },
+    {
+      "moebel": "mf3BrettKleinFiguren",
+      "auf": "becker",
+      "versatz": [0, 2]
+    },
+    {
+      "moebel": "mf3StuhlDunkelLinks",
+      "feld": [8, 5],
+      "zu": "becker"
+    },
+    {
+      "moebel": "cc4Stehlampe",
+      "feld": [9, 4]
+    },
+    {
+      "moebel": "rv8Koffer",
+      "feld": [1, 8]
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [5, 8],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "ferienhuetteBAusgang",
+      "feld": [5, 9]
+    }
+  ],
+  "figuren": [{ "name": "botImBecker", "feld": [4, 7] }],
+  "belebung": []
+}

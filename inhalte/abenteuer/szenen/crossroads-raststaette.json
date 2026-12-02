@@ -384,7 +384,14 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": ["klassisch", "modern", "rustikal", "einfach", "laendlich", "industrie"],
+  "stil": [
+    "klassisch",
+    "modern",
+    "rustikal",
+    "einfach",
+    "laendlich",
+    "industrie"
+  ],
   "datei": "karten/crossroads-raststaette.json",
   "boeden": {
     "f": "fliesenWeiss"

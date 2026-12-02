@@ -704,6 +704,7 @@
     }
   ],
   "figuren": [
+    { "name": "botSimon", "feld": [16, 14] },
     {
       "name": "slick",
       "feld": [6, 11]

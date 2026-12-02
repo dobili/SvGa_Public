@@ -1,0 +1,185 @@
+{
+  "karte": "capitalArena.feuerwache",
+  "datei": "karten/capital-arena-feuerwache.json",
+  "art": "innen",
+  "beschreibung": "Die Feuerwache der Hauptstadt (ca10Feuerwache) von innen (Bot-Welle 8, 2.12.2026): links der Aufenthaltsraum mit Pinnwand, Küchentresen und Kaffeemaschine und dem Tisch, an dem FM Duarte zwischen zwei Einsätzen Schach spielt; rechts die Fahrzeughalle mit Spinden, zwei Garderoben mit Helmen und einem Werkzeugschrank. Das Löschfahrzeug ist gerade draußen, die Halle steht leer. In der Südwand rechts die zwei Rolltore wie außen (Spalten 8 bis 10 und 12 bis 14), links die Doppeltür (Spalten 2 bis 4 von 16).",
+  "wand": "backstein",
+  "boden": "hallenboden",
+  "zustand": ["gebraucht", "neu"],
+  "stil": ["industrie", "modern", "klassisch", "schule", "einfach"],
+  "raster": [
+    "##################",
+    "##################",
+    "##################",
+    "#................#",
+    "#................#",
+    "#................#",
+    "#................#",
+    "#................#",
+    "#................#",
+    "#................#",
+    "#................#",
+    "##...#############"
+  ],
+  "objekte": [
+    {
+      "moebel": "caGlastuerDreifach",
+      "feld": [2, 11],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "cc5Fussmatte",
+      "feld": [2, 10],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "cc5Fussmatte",
+      "feld": [3, 10],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "cc5Fussmatte",
+      "feld": [4, 10],
+      "versatz": [0, 9],
+      "ebene": -2
+    },
+    {
+      "moebel": "cc4Pinnwand",
+      "feld": [1, 1],
+      "an_wand": true,
+      "versatz": [0, 6]
+    },
+    {
+      "moebel": "iw8Theke4",
+      "feld": [3, 3],
+      "id": "kueche"
+    },
+    {
+      "moebel": "mf5Kaffeemaschine",
+      "auf": "kueche",
+      "versatz": [-16, -7]
+    },
+    {
+      "moebel": "cc6TischHell",
+      "feld": [2, 6],
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".##..##."
+      ],
+      "id": "tisch"
+    },
+    {
+      "moebel": "cc4Brett",
+      "auf": "tisch",
+      "versatz": [0, 2]
+    },
+    {
+      "moebel": "cc4StuhlVorn",
+      "feld": [2, 5],
+      "zu": "tisch"
+    },
+    {
+      "moebel": "cc4StuhlVorn",
+      "feld": [3, 5],
+      "zu": "tisch"
+    },
+    {
+      "moebel": "cc4StuhlRuecken",
+      "feld": [2, 7],
+      "zu": "tisch"
+    },
+    {
+      "moebel": "cc4StuhlRuecken",
+      "feld": [3, 7],
+      "zu": "tisch"
+    },
+    {
+      "moebel": "mf13SpindeGrau",
+      "feld": [8, 2]
+    },
+    {
+      "moebel": "mf13SpindeGrau",
+      "feld": [10, 2]
+    },
+    {
+      "moebel": "iw9GarderobeHelm",
+      "feld": [12, 2]
+    },
+    {
+      "moebel": "iw9GarderobeHelm",
+      "feld": [14, 2]
+    },
+    {
+      "moebel": "pd9Werkzeugschrank2",
+      "feld": [15, 5]
+    },
+    {
+      "moebel": "rv5Kanister",
+      "feld": [16, 8]
+    },
+    {
+      "moebel": "rv5ReifenLiegend",
+      "feld": [15, 9]
+    },
+    {
+      "moebel": "mf2BankLang",
+      "feld": [10, 8]
+    },
+    {
+      "moebel": "mf2BankLang",
+      "feld": [6, 8]
+    },
+    {
+      "moebel": "mf13SpindeGrau",
+      "feld": [6, 2]
+    },
+    {
+      "moebel": "ds20RolltorInnen",
+      "feld": [8, 11],
+      "an_wand": true
+    },
+    {
+      "moebel": "ds20RolltorInnen",
+      "feld": [12, 11],
+      "an_wand": true
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [2, 10],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "feuerwacheAusgang",
+      "feld": [2, 11]
+    },
+    {
+      "name": "feuerwacheAusgang",
+      "feld": [3, 11]
+    },
+    {
+      "name": "feuerwacheAusgang",
+      "feld": [4, 11]
+    }
+  ],
+  "figuren": [
+    {
+      "name": "botFmDuarte",
+      "feld": [6, 6],
+      "blick": "unten"
+    }
+  ],
+  "belebung": []
+}

@@ -395,6 +395,7 @@
       ]
     },
     "cr8Holzfaellerhuette": {
+      "tuer": [[2, 5]],
       "quelle": "spiel/eigene/holzfaellerhuette.png",
       "breite": 80,
       "hoehe": 80,
@@ -1625,12 +1626,12 @@
         "#######################################################.",
         "#######################################################.",
         "#######################################################.",
-        "#######################################################.",
+        "####################....###############################.",
         "#######....#########....##########...##########...#####.",
         "........................................................",
         "........................................................"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung); Reihe 24 an der zweiten Tür (Pixel 80 bis 95) frei, damit die Rezeption begehbar ist (Bot-Welle 7, 2.12.2026)",
       "maske": [
         "..............",
         "##############",

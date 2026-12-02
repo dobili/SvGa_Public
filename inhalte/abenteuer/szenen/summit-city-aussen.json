@@ -52,7 +52,7 @@
     "#.........................pppppppppppppppppppppeeeeeeeeeeeeeeeeeeeeeeeeeeeee...#",
     "#.........................ppppppppppppppppppppp.........ee.....................#",
     "#.........................ppppppppppppppppppppp.........ee.....................#",
-    "#.........................ppppppppppppppppppppp.........ee.....................#",
+    "#....................p....ppppppppppppppppppppp.........ee.....................#",
     "#...................pp....ppppppppppppppppppppp.........ee.....................#",
     "kkkkppppppppppppppppppppppppppppppppppppppppppp.........ee.....................#",
     "kkkkppppppppppppppppppppppppppppppppppppppppppp.........ee.....................#",
@@ -60,7 +60,7 @@
     "#.................................ppp...................ee.....................#",
     "#.................................ppp...................ee.....................#",
     "#.................................ppp...................ee.....................#",
-    "#.................................ppp...................ee.....................#",
+    "#.......ee......ee................ppp...................ee.....................#",
     "#....eeeeeeeeeeeeeeeeeeeeeeeeeeeeepppeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..#",
     "#....eeeeeeeeeeeeeeeeeeeeeeeeeeeeepppeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..#",
     "#....ee...........................ppp...................ee.....................#",
@@ -70,7 +70,7 @@
     "#....ee...........................ppp...................ee.....................#",
     "#....ee...........................ppp...................ee.....................#",
     "#....ee...........................pppsssss..............ee.....................#",
-    "#....ee...........................pppsssss..............ee.....................#",
+    "#....ee...........................pppsssss..............ee....p................#",
     "#....ee...........................pppsssss.......ee.....ee...pp........ee......#",
     "#....ee.............eeeeeeeeeeeeeeeeeeesss.......eeeeeeeeeeeeeeeeeeeeeeeeee....#",
     "#....ee.............eeeeeeeeeeeeeeeeeeesss.......eeeeeeeeeeeeeeeeeeeeeeeeee....#",
@@ -1083,6 +1083,26 @@
     }
   ],
   "ausloeser": [
+    {
+      "name": "ferienhuetteBTuer",
+      "feld": [8, 45],
+      "eigenschaften": { "durchgang": "oben" }
+    },
+    {
+      "name": "ferienhuetteTuer",
+      "feld": [16, 45],
+      "eigenschaften": { "durchgang": "oben" }
+    },
+    {
+      "name": "holzhuetteTuer",
+      "feld": [21, 38],
+      "eigenschaften": { "durchgang": "oben" }
+    },
+    {
+      "name": "stadelTuer",
+      "feld": [62, 55],
+      "eigenschaften": { "durchgang": "oben" }
+    },
     {
       "name": "bergladenTuer",
       "feld": [21, 24]

@@ -52,6 +52,11 @@ interface Stelle {
   readonly kacheln?: number;
   /** Feste Lage des Helden (Fußmatten: auf der Matte vor der Tür); ohne Angabe heldfeld. */
   readonly held?: { readonly x: number; readonly y: number; readonly richtung: Richtung };
+  /**
+   * Tasten, die vor dem Foto nacheinander gehalten werden (Stege, 2.12.2026: der Held läuft über
+   * den Steg und gegen das Geländer); der Ausschnitt folgt ihm, wenn x und y seine Startlage sind.
+   */
+  readonly lauf?: readonly { readonly taste: string; readonly ms: number }[];
 }
 
 /** Blickrichtung des Helden in einer festen Lage. */
@@ -198,6 +203,11 @@ test("Verdeckungsfotos an Sitz-, Liege- und Thekenstellen", async () => {
       });
       await schliesseHinweise(seite);
       await seite.waitForTimeout(WARTEN_MS);
+      for (const { taste, ms } of s.lauf ?? []) {
+        await seite.keyboard.down(taste);
+        await seite.waitForTimeout(ms);
+        await seite.keyboard.up(taste);
+      }
       await fotografiere(seite, s.datei, s.x - held.x, s.y - held.y, s.kacheln);
     } catch (fehler) {
       // Eine Stelle, die nicht lädt, steht im Bericht; die übrigen gehen weiter.

@@ -1366,7 +1366,8 @@
         "..###..."
       ],
       "flora": "nadelbaum",
-      "hinweis": "junge Tanne, frisches Grün, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "junge Tanne, frisches Grün, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 40
     },
     "cc4NadelbaumB": {
       "kollision": true,
@@ -1391,7 +1392,8 @@
         "..###..."
       ],
       "flora": "nadelbaum",
-      "hinweis": "junge Kiefer mit buschiger Krone, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "junge Kiefer mit buschiger Krone, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 40
     },
     "cc4Holzstapel": {
       "quelle": "modern-farm/Single_Files_16x16/Props_and_Buildings_16x16/Trunk_Load_Big_Vertical_16x16.png",
@@ -3386,7 +3388,8 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "hinweis": "grüne Bankerlampe, an (Gemini 15.11.2026); steht auf einem Lesetisch",
-      "maske_fein": ["....", ".##.", ".#..", ".##."]
+      "maske_fein": ["....", ".##.", ".#..", ".##."],
+      "sortierlinie": 7
     },
     "ccBankerlampeAus": {
       "quelle": "spiel/eigene/bankerlampe_aus.png",
@@ -3398,7 +3401,9 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "hinweis": "grüne Bankerlampe, aus (Gemini 15.11.2026)"
+      "hinweis": "grüne Bankerlampe, aus (Gemini 15.11.2026)",
+      "maske_fein": ["....", ".##.", ".#..", ".##."],
+      "sortierlinie": 7
     },
     "ccBankerlampeSteh": {
       "quelle": "spiel/eigene/bankerlampe_steh.png",
@@ -3409,7 +3414,8 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "hinweis": "Stehlampe mit grünem Glasschirm wie die Bankerlampen (Gemini 15.11.2026)",
-      "maske_fein": ["....", "....", "....", "....", "....", "....", ".##.", ".##."]
+      "maske_fein": ["....", "....", "....", "....", "....", "....", ".##.", ".##."],
+      "sortierlinie": 24
     },
     "ccDrehbank": {
       "quelle": "spiel/eigene/drehbank_gemini.png",
@@ -3435,7 +3441,8 @@
         ".##############.",
         ".##############.",
         ".##..........##."
-      ]
+      ],
+      "sortierlinie": 40
     },
     "cc15GelaenderPfostenLinks": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Fence_6_Top_Left_16x16.png",
@@ -3519,7 +3526,8 @@
       "stil": "einfach",
       "begehbar": true,
       "begehbar_grund": "Wasserlache am Fuß des Wasserflecks im Keller, man tritt hinein",
-      "hinweis": "R068: macht den Wasserfleck in Springerform als Wasser lesbar"
+      "hinweis": "R068: macht den Wasserfleck in Springerform als Wasser lesbar",
+      "ebene": "boden"
     },
     "cc24Clubtisch": {
       "quelle": "spiel/eigene/pavillon_holztisch.png",
@@ -3617,7 +3625,8 @@
       "art": "teppich",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "hinweis": "Schlafsack grün mit Kissen von oben, für die Nacht im Lesesaal (Kartenblick B15) (Gemini C1, 27.11.2026, werkzeuge/gemini_cedar_2711.py)"
+      "hinweis": "Schlafsack grün mit Kissen von oben, für die Nacht im Lesesaal (Kartenblick B15) (Gemini C1, 27.11.2026, werkzeuge/gemini_cedar_2711.py)",
+      "ebene": "boden"
     },
     "cc27SchlafsackGrau": {
       "quelle": "spiel/eigene/schlafsack_grau.png",
@@ -3627,7 +3636,8 @@
       "art": "teppich",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "hinweis": "Schlafsack grau mit Kissen von oben, für die Nacht im Lesesaal (Kartenblick B15) (Gemini C1, 27.11.2026, werkzeuge/gemini_cedar_2711.py)"
+      "hinweis": "Schlafsack grau mit Kissen von oben, für die Nacht im Lesesaal (Kartenblick B15) (Gemini C1, 27.11.2026, werkzeuge/gemini_cedar_2711.py)",
+      "ebene": "boden"
     },
     "cc27Rucksack": {
       "quelle": "spiel/eigene/rucksack_rot.png",
@@ -3639,7 +3649,8 @@
       "stil": "klassisch",
       "begehbar": true,
       "begehbar_grund": "klein, liegt am Boden neben dem Schlafsack",
-      "hinweis": "kleiner roter Rucksack (Gemini C1, 27.11.2026, werkzeuge/gemini_cedar_2711.py)"
+      "hinweis": "kleiner roter Rucksack (Gemini C1, 27.11.2026, werkzeuge/gemini_cedar_2711.py)",
+      "ebene": "boden"
     },
     "cc27Taschenlampe": {
       "quelle": "spiel/eigene/taschenlampe.png",
@@ -3651,7 +3662,8 @@
       "stil": "klassisch",
       "begehbar": true,
       "begehbar_grund": "liegt flach am Boden",
-      "hinweis": "Taschenlampe am Boden (Gemini C1, 27.11.2026, werkzeuge/gemini_cedar_2711.py)"
+      "hinweis": "Taschenlampe am Boden (Gemini C1, 27.11.2026, werkzeuge/gemini_cedar_2711.py)",
+      "ebene": "boden"
     },
     "cc27SpaeneGross": {
       "quelle": "spiel/eigene/spaene_gross.png",
@@ -3663,7 +3675,8 @@
       "stil": "rustikal",
       "begehbar": true,
       "begehbar_grund": "liegt flach am Boden",
-      "hinweis": "helle Drechselspäne in Locken (Kartenblick D6) (Gemini C4, 27.11.2026, werkzeuge/gemini_cedar_2711.py)"
+      "hinweis": "helle Drechselspäne in Locken (Kartenblick D6) (Gemini C4, 27.11.2026, werkzeuge/gemini_cedar_2711.py)",
+      "ebene": "boden"
     },
     "cc27SpaeneMittel": {
       "quelle": "spiel/eigene/spaene_mittel.png",
@@ -3675,7 +3688,8 @@
       "stil": "rustikal",
       "begehbar": true,
       "begehbar_grund": "liegt flach am Boden",
-      "hinweis": "helle Drechselspäne in Locken (Kartenblick D6) (Gemini C4, 27.11.2026, werkzeuge/gemini_cedar_2711.py)"
+      "hinweis": "helle Drechselspäne in Locken (Kartenblick D6) (Gemini C4, 27.11.2026, werkzeuge/gemini_cedar_2711.py)",
+      "ebene": "boden"
     },
     "cc27SpaeneKlein": {
       "quelle": "spiel/eigene/spaene_klein.png",
@@ -3687,7 +3701,8 @@
       "stil": "rustikal",
       "begehbar": true,
       "begehbar_grund": "liegt flach am Boden",
-      "hinweis": "helle Drechselspäne in Locken (Kartenblick D6) (Gemini C4, 27.11.2026, werkzeuge/gemini_cedar_2711.py)"
+      "hinweis": "helle Drechselspäne in Locken (Kartenblick D6) (Gemini C4, 27.11.2026, werkzeuge/gemini_cedar_2711.py)",
+      "ebene": "boden"
     },
     "cc27RegalFiguren": {
       "quelle": "spiel/eigene/regal_figuren.png",
@@ -3712,7 +3727,8 @@
         "########",
         "########"
       ],
-      "hinweis": "niedriges Holzregal mit gedrechselten Schalen und halbfertigen Schachfiguren (Kartenblick D7) (Gemini C5, 27.11.2026, werkzeuge/gemini_cedar_2711.py)"
+      "hinweis": "niedriges Holzregal mit gedrechselten Schalen und halbfertigen Schachfiguren (Kartenblick D7) (Gemini C5, 27.11.2026, werkzeuge/gemini_cedar_2711.py)",
+      "sortierlinie": 40
     },
     "cc27OhrensesselLinks": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/14_Basement_Black_Shadow_Singles_16x16/Basement_Shadow_Singles_213.png",
@@ -3737,7 +3753,8 @@
         "...####.",
         "...#...."
       ],
-      "hinweis": "roter Ohrensessel, Blick nach links, für die Leseecke am Ende des Flurs der Bibliothek (Kartenblick B8)"
+      "hinweis": "roter Ohrensessel, Blick nach links, für die Leseecke am Ende des Flurs der Bibliothek (Kartenblick B8)",
+      "sortierlinie": 24
     },
     "cc01WohnhausGiebel": {
       "quelle": "spiel/eigene/wohnhaus_giebel_gruen.png",

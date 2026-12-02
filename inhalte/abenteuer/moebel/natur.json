@@ -27,7 +27,8 @@
         "..###..."
       ],
       "flora": "nadelbaum",
-      "hinweis": "Fichte mit gezackten Zweigstufen, ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "Fichte mit gezackten Zweigstufen, ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 56
     },
     "ntFichteGross": {
       "quelle": "spiel/eigene/natur_fichte_gross.png",
@@ -64,7 +65,8 @@
         ".....##....."
       ],
       "flora": "nadelbaum",
-      "hinweis": "hohe alte Fichte, ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "hohe alte Fichte, ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 88
     },
     "ntKiefer": {
       "quelle": "spiel/eigene/natur_kiefer.png",
@@ -97,7 +99,8 @@
         "....####...."
       ],
       "flora": "nadelbaum",
-      "hinweis": "Gelbkiefer mit rotem Stamm, ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "Gelbkiefer mit rotem Stamm, ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 72
     },
     "ntTanneSchnee": {
       "quelle": "spiel/eigene/natur_tanne_schnee.png",
@@ -126,7 +129,8 @@
         "..####.."
       ],
       "flora": "nadelbaum",
-      "hinweis": "Tanne mit Schnee auf den Zweigen (Winterkarten), ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "Tanne mit Schnee auf den Zweigen (Winterkarten), ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 56
     },
     "ntLaubbaum": {
       "quelle": "spiel/eigene/natur_laubbaum_ohne.png",
@@ -155,7 +159,8 @@
         ".....#####......"
       ],
       "flora": "laubbaum",
-      "hinweis": "runder Laubbaum (wie wg4LaubbaumC), ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "runder Laubbaum (wie wg4LaubbaumC), ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 56
     },
     "ntBirke": {
       "quelle": "spiel/eigene/natur_birke_ohne.png",
@@ -188,7 +193,8 @@
         "....###....."
       ],
       "flora": "laubbaum",
-      "hinweis": "schlanke Birke für Waldränder, ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "schlanke Birke für Waldränder, ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 72
     },
     "ntSteinWald": {
       "quelle": "spiel/eigene/natur_stein_wald.png",
@@ -199,7 +205,8 @@
       "zustand": "neu",
       "stil": "natur",
       "maske_fein": ["....", ".##.", "####", "####"],
-      "hinweis": "kleiner grauer Stein mit Moosfleck, ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "kleiner grauer Stein mit Moosfleck, ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 8
     },
     "ntMoosstein": {
       "quelle": "spiel/eigene/natur_moosstein.png",
@@ -219,7 +226,8 @@
         ".######.",
         ".######."
       ],
-      "hinweis": "Granitblock, halb bemoost, ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "Granitblock, halb bemoost, ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 24
     },
     "ntBaumstamm": {
       "quelle": "spiel/eigene/natur_baumstamm.png",
@@ -240,7 +248,8 @@
         "................"
       ],
       "flora": "totholz",
-      "hinweis": "liegender, bemooster Baumstamm, ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "liegender, bemooster Baumstamm, ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 24
     },
     "ntHeidelbeere": {
       "quelle": "spiel/eigene/natur_heidelbeere.png",
@@ -252,7 +261,8 @@
       "stil": "natur",
       "begehbar": true,
       "begehbar_grund": "niedrige Pflanze, man geht hindurch",
-      "hinweis": "niedriger Heidelbeerstrauch, ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "niedriger Heidelbeerstrauch, ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)",
+      "ebene": "boden"
     },
     "ntFarn": {
       "quelle": "spiel/eigene/natur_farn.png",
@@ -264,7 +274,8 @@
       "stil": "natur",
       "begehbar": true,
       "begehbar_grund": "niedrige Pflanze, man geht hindurch",
-      "hinweis": "Farnbüschel, ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "Farnbüschel, ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)",
+      "ebene": "boden"
     },
     "ntSaemling": {
       "quelle": "spiel/eigene/natur_saemling.png",
@@ -276,7 +287,8 @@
       "stil": "natur",
       "begehbar": true,
       "begehbar_grund": "niedrige Pflanze, man geht hindurch",
-      "hinweis": "Fichtensämling, ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "Fichtensämling, ohne Graskreis, passt auf Gras, Erde und Nadelstreu (Befund des Autors 02.12.2026, Gemini, werkzeuge/gemini_natur_0212.py)",
+      "ebene": "boden"
     },
     "ntWildblumenGelb": {
       "quelle": "spiel/eigene/natur_wildblumen_gelb.png",
@@ -289,7 +301,8 @@
       "begehbar": true,
       "begehbar_grund": "niedrige Pflanze, man geht hindurch",
       "untergrund": "gras",
-      "hinweis": "flacher Wildblumenbusch mit fünf gelben Blüten, Ersatz für wg4BlumeGelb (sah aus der Ferne wie eine Flamme aus) (Gemini, ki-roh/gemini-api_02-12_bildqualitaet, werkzeuge/bildqualitaet_0212.py; Wunsch Kartenblick 2.12.2026)"
+      "hinweis": "flacher Wildblumenbusch mit fünf gelben Blüten, Ersatz für wg4BlumeGelb (sah aus der Ferne wie eine Flamme aus) (Gemini, ki-roh/gemini-api_02-12_bildqualitaet, werkzeuge/bildqualitaet_0212.py; Wunsch Kartenblick 2.12.2026)",
+      "ebene": "boden"
     },
     "ntMammutbaumZweige": {
       "quelle": "spiel/eigene/natur_mammutbaum_zweige.png",
@@ -313,6 +326,7 @@
       "art": "baum",
       "zustand": "neu",
       "stil": "natur",
+      "hinweis": "Riesenmammutbaum mit offener Krone aus Zweigen, Ersatz für cp7Mammutbaum (Krone wie gestapelte Blasen) (Gemini, ki-roh/gemini-api_02-12_bildqualitaet, werkzeuge/bildqualitaet_0212.py; Wunsch Kartenblick 2.12.2026)",
       "maske_fein": [
         "............................",
         "............................",
@@ -356,14 +370,15 @@
         "............................",
         "............................",
         "............................",
+        "........#############.......",
+        "........#############.......",
+        "........#############.......",
         "............................",
         "............................",
-        "............................",
-        "............##.##...........",
-        "............##..#...........",
-        "............##..#..........."
+        "............................"
       ],
-      "hinweis": "Riesenmammutbaum mit offener Krone aus Zweigen, Ersatz für cp7Mammutbaum (Krone wie gestapelte Blasen) (Gemini, ki-roh/gemini-api_02-12_bildqualitaet, werkzeuge/bildqualitaet_0212.py; Wunsch Kartenblick 2.12.2026)"
+      "maske_fein_von_hand": "Kollision und Tiefe neuer Bilder (katalogeinstellung.py, 2.12.2026): Stammfuß über die ganze Stammbreite (vorher nur Wurzelspitzen unter dem Stamm)",
+      "sortierlinie": 174
     },
     "ntWuestenstrauch": {
       "quelle": "spiel/eigene/natur_wuestenstrauch.png",
@@ -374,7 +389,8 @@
       "zustand": "neu",
       "stil": "natur",
       "maske_fein": ["........", "........", "........", "........", "########", "########", ".######.", "..####.."],
-      "hinweis": "staubig graugrüner Wüstenstrauch (Beifuß), Ersatz für wds6Wacholder in der Wüste (zu sattgrün und rund) (Gemini, ki-roh/gemini-api_02-12_bildqualitaet, werkzeuge/bildqualitaet_0212.py; Wunsch Kartenblick 2.12.2026)"
+      "hinweis": "staubig graugrüner Wüstenstrauch (Beifuß), Ersatz für wds6Wacholder in der Wüste (zu sattgrün und rund) (Gemini, ki-roh/gemini-api_02-12_bildqualitaet, werkzeuge/bildqualitaet_0212.py; Wunsch Kartenblick 2.12.2026)",
+      "sortierlinie": 24
     }
   }
 }

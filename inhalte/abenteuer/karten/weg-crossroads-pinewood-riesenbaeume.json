@@ -20951,7 +20951,7 @@
      "id": 228,
      "name": "pw7Tanne",
      "type": "moebel",
-     "x": 288,
+     "x": 256,
      "y": 1888,
      "width": 32,
      "height": 64,
@@ -21964,7 +21964,7 @@
      "name": "pw7KieferKlein",
      "type": "moebel",
      "x": 396,
-     "y": 1248,
+     "y": 1280,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -21973,7 +21973,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1288
+       "value": 1320
       },
       {
        "name": "kollision",
@@ -22125,7 +22125,7 @@
      "name": "pw7KieferKlein",
      "type": "moebel",
      "x": 492,
-     "y": 1440,
+     "y": 1472,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -22134,7 +22134,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1480
+       "value": 1512
       },
       {
        "name": "kollision",
@@ -22148,7 +22148,7 @@
      "name": "pw7Kiefer",
      "type": "moebel",
      "x": 120,
-     "y": 752,
+     "y": 784,
      "width": 48,
      "height": 80,
      "rotation": 0,
@@ -22157,7 +22157,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 824
+       "value": 856
       },
       {
        "name": "kollision",
@@ -22171,7 +22171,7 @@
      "name": "pw7Tanne",
      "type": "moebel",
      "x": 176,
-     "y": 752,
+     "y": 848,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -22180,7 +22180,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 808
+       "value": 904
       },
       {
        "name": "kollision",
@@ -22194,7 +22194,7 @@
      "name": "pw7KieferKlein",
      "type": "moebel",
      "x": 540,
-     "y": 912,
+     "y": 944,
      "width": 32,
      "height": 48,
      "rotation": 0,
@@ -22203,7 +22203,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 952
+       "value": 984
       },
       {
        "name": "kollision",

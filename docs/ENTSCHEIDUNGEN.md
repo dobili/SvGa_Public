@@ -8400,3 +8400,11 @@ Widerspruch, beantwortet oder überholt):
   Erreichbarkeit in ganzen Kacheln rechnen (Wunsch: in Zellen rechnen).
 - Eigene Dorfbäckerei für Lockport (ld20Dorfbaeckerei, Gemini mit Rezept GROB).
 - Ghost Town: zwei Pfosten ohne Querholz bleiben (Dialog: „Das Schild dazwischen fehlt.“).
+
+## Kollision und Tiefe neuer Bilder (2.12.2026, Wunsch des Autors)
+
+- katalogeinstellung.py mit Dauertest: Gemini- und neue Einträge (nicht im Altbestand vom 25.11.,
+  katalog_korrekturen/altbestand.json) brauchen Sperre und Sortierlinie bzw. ebene "boden".
+- 175 Einträge nachgezogen (Sortierlinien explizit, 17 feine Sperren, Gebäude über bauteilregeln,
+  ntMammutbaumZweige mit ganzem Stammfuß, ca27Kordel durchgehend, 38 flache Dinge mit ebene).
+- Offen: die neun gelaenderHolz-Teilbilder (Größen nicht im 16-px-Raster) beim Einbau einstellen.

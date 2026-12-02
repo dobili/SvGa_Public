@@ -71,7 +71,8 @@
         "########",
         "########"
       ],
-      "hinweis": "Vitrine mit drei alten Fahrkarten (creme, grün, rosa) auf rotem Samt statt des Stücks, das wie eine Brille aussah (Sichtprüfung g5, Antiquariat 2); Karten von Hand nachgezeichnet (werkzeuge/vitrine_fahrkarten_karten.py) (Sichtprüfung 01.12.2026, Gemini G4, werkzeuge/gemini_gegenstaende_0112.py)"
+      "hinweis": "Vitrine mit drei alten Fahrkarten (creme, grün, rosa) auf rotem Samt statt des Stücks, das wie eine Brille aussah (Sichtprüfung g5, Antiquariat 2); Karten von Hand nachgezeichnet (werkzeuge/vitrine_fahrkarten_karten.py) (Sichtprüfung 01.12.2026, Gemini G4, werkzeuge/gemini_gegenstaende_0112.py)",
+      "sortierlinie": 40
     },
     "iw30MuelleimerDeckel": {
       "quelle": "spiel/eigene/muelleimer_deckel.png",
@@ -82,7 +83,8 @@
       "zustand": "gebraucht",
       "stil": "industrie",
       "maske_fein": ["....", "....", ".##.", ".##."],
-      "hinweis": "Treteimer mit gewölbtem Deckel für die Umkleide statt des Mülleimers, der wie ein Hydrant aussah (Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G8, werkzeuge/gemini_gegenstaende_0112.py)"
+      "hinweis": "Treteimer mit gewölbtem Deckel für die Umkleide statt des Mülleimers, der wie ein Hydrant aussah (Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G8, werkzeuge/gemini_gegenstaende_0112.py)",
+      "sortierlinie": 8
     },
     "iw30Kuechenschrank": {
       "quelle": "spiel/eigene/kuechenschrank.png",
@@ -103,7 +105,8 @@
         "########",
         "########"
       ],
-      "hinweis": "Küchenunterschrank von vorn, zwei cremeweiße Türen, Schublade, helle Arbeitsplatte mit Glas (Mamas Zimmer; vorher ein Kasten wie eine Bank, Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G9, werkzeuge/gemini_gegenstaende_0112.py)"
+      "hinweis": "Küchenunterschrank von vorn, zwei cremeweiße Türen, Schublade, helle Arbeitsplatte mit Glas (Mamas Zimmer; vorher ein Kasten wie eine Bank, Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G9, werkzeuge/gemini_gegenstaende_0112.py)",
+      "sortierlinie": 24
     },
     "iw30DuschkabinenVorhang": {
       "quelle": "spiel/eigene/duschkabinen_vorhang.png",
@@ -128,7 +131,8 @@
         "############",
         "############"
       ],
-      "hinweis": "zwei helle gekachelte Duschkabinen mit Brause und gelbem Vorhang (vorher dunkle Rohre wie Gitterstäbe, „wie ein Käfig“, Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G13, werkzeuge/gemini_gegenstaende_0112.py)"
+      "hinweis": "zwei helle gekachelte Duschkabinen mit Brause und gelbem Vorhang (vorher dunkle Rohre wie Gitterstäbe, „wie ein Käfig“, Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G13, werkzeuge/gemini_gegenstaende_0112.py)",
+      "sortierlinie": 40
     },
     "iw9FotoBrueckeA": {
       "quelle": "spiel/eigene/foto_bruecke_a.png",
@@ -1431,7 +1435,8 @@
       "zustand": "gebraucht",
       "stil": "einfach",
       "begehbar": true,
-      "begehbar_grund": "liegt flach am Boden"
+      "begehbar_grund": "liegt flach am Boden",
+      "ebene": "boden"
     },
     "iw5StrassenbrueckeGehwegQuer6": {
       "quelle": "spiel/eigene/bruecke_strasse_gehweg_quer_6.png",
@@ -2362,7 +2367,8 @@
         "########",
         "########"
       ],
-      "hinweis": "zwei Postsäcke von 1866 auf einem Holzsockel (Kartenblick Mu4) (Gemini D6, 27.11.2026, werkzeuge/gemini_riverton_2711.py)"
+      "hinweis": "zwei Postsäcke von 1866 auf einem Holzsockel (Kartenblick Mu4) (Gemini D6, 27.11.2026, werkzeuge/gemini_riverton_2711.py)",
+      "sortierlinie": 24
     },
     "iw27Duschkabinen": {
       "quelle": "spiel/eigene/duschkabinen.png",
@@ -2387,7 +2393,8 @@
         "############",
         "############"
       ],
-      "hinweis": "zwei Duschkabinen mit Trennwand und Vorhang (Kartenblick U1) (Gemini D8, 27.11.2026, werkzeuge/gemini_riverton_2711.py)"
+      "hinweis": "zwei Duschkabinen mit Trennwand und Vorhang (Kartenblick U1) (Gemini D8, 27.11.2026, werkzeuge/gemini_riverton_2711.py)",
+      "sortierlinie": 40
     },
     "iw27Partieformular": {
       "quelle": "spiel/eigene/partieformular_rahmen.png",

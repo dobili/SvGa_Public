@@ -35,7 +35,8 @@
         "....####...."
       ],
       "flora": "nadelbaum",
-      "hinweis": "Riesenlebensbaum (rote Zeder) mit hängenden Zweigen und rotem Stamm, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "Riesenlebensbaum (rote Zeder) mit hängenden Zweigen und rotem Stamm, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 88
     },
     "wc5ZederSchmal": {
       "kollision": true,
@@ -68,7 +69,8 @@
         "..###..."
       ],
       "flora": "nadelbaum",
-      "hinweis": "junge rote Zeder, schmal, hängende Zweige, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "junge rote Zeder, schmal, hängende Zweige, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 72
     },
     "wc5Kegelbaum": {
       "kollision": true,
@@ -97,7 +99,8 @@
         "..###..."
       ],
       "flora": "nadelbaum",
-      "hinweis": "Fichte, etwas schief, hellere Lichtseite, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "Fichte, etwas schief, hellere Lichtseite, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 56
     },
     "wc5Farn": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Medium_Sprout_7.png",
@@ -360,7 +363,8 @@
         ".#####.."
       ],
       "flora": "totholz",
-      "hinweis": "Wurzelstock einer gefällten Nadelbaums mit Jahresringen und Moos, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "Wurzelstock einer gefällten Nadelbaums mit Jahresringen und Moos, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 24
     },
     "wc5Ast": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/7_Villas_Singles_16x16/ME_Singles_Villas_16x16_Villa_Yard_Props_11.png",
@@ -485,7 +489,8 @@
         "....####...."
       ],
       "flora": "totholz",
-      "hinweis": "abgestorbene Zeder, silbergrauer Stamm ohne Nadeln, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "abgestorbene Zeder, silbergrauer Stamm ohne Nadeln, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 40
     },
     "wc5Zelt": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Tent_1.png",
@@ -1259,7 +1264,8 @@
       "art": "boden",
       "zustand": "gebraucht",
       "stil": "laendlich",
-      "hinweis": "Endstück links der Nordböschung: läuft schräg zum Boden aus statt senkrecht abzubrechen (Sichtprüfung g2, werkzeuge/boeschung_ende_0112.py)"
+      "hinweis": "Endstück links der Nordböschung: läuft schräg zum Boden aus statt senkrecht abzubrechen (Sichtprüfung g2, werkzeuge/boeschung_ende_0112.py)",
+      "ebene": "boden"
     },
     "wc30BoeschungNordEndeRechts": {
       "quelle": "spiel/eigene/boeschung_nord_ende_rechts.png",
@@ -1269,7 +1275,8 @@
       "art": "boden",
       "zustand": "gebraucht",
       "stil": "laendlich",
-      "hinweis": "Endstück rechts der Nordböschung: läuft schräg zum Boden aus statt senkrecht abzubrechen (Sichtprüfung g2, werkzeuge/boeschung_ende_0112.py)"
+      "hinweis": "Endstück rechts der Nordböschung: läuft schräg zum Boden aus statt senkrecht abzubrechen (Sichtprüfung g2, werkzeuge/boeschung_ende_0112.py)",
+      "ebene": "boden"
     },
     "wc11BahnsteigbankHinten": {
       "quelle": "spiel/eigene/bahnsteigbank_hinten.png",

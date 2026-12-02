@@ -1073,7 +1073,8 @@
       "zustand": "gebraucht",
       "stil": "rustikal",
       "maske_fein": ["........", "........", "........", "........", "..#####.", "..#####.", "..#####.", "..#####."],
-      "beschreibung": "Kurbelwinde eines Schleusentors: eiserner Rahmen, Seiltrommel, Kurbel (Gemini k2, 26.11.2026)"
+      "beschreibung": "Kurbelwinde eines Schleusentors: eiserner Rahmen, Seiltrommel, Kurbel (Gemini k2, 26.11.2026)",
+      "sortierlinie": 24
     },
     "ld18Steigleiter": {
       "quelle": "spiel/eigene/schleuse_leiter.png",

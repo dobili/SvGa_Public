@@ -1657,7 +1657,8 @@
       "art": "zaun",
       "zustand": "alt",
       "stil": "rustikal",
-      "maske_fein": ["#..######..#", "#.########.#", ".##......##.", ".#........#."]
+      "maske_fein": ["#..######..#", "#.########.#", ".##......##.", ".#........#."],
+      "sortierlinie": 8
     },
     "gt12Weiche": {
       "quelle": "spiel/eigene/weiche_stollen.png",
@@ -1668,7 +1669,8 @@
       "kollision": false,
       "art": "gleis",
       "zustand": "alt",
-      "stil": "industrie"
+      "stil": "industrie",
+      "ebene": "boden"
     },
     "gt13PfostenOhneSchild": {
       "quelle": "spiel/eigene/pfosten_ohne_schild.png",
@@ -1845,7 +1847,8 @@
         "########",
         "########",
         "########"
-      ]
+      ],
+      "sortierlinie": 40
     },
     "gt21WuestensteinRot": {
       "quelle": "spiel/eigene/wuestenstein_rot.png",
@@ -1865,7 +1868,8 @@
         ".######.",
         "........"
       ],
-      "hinweis": "roter Wüstenstein ohne Grasfuß für roten Sand; ersetzt die Felsgruppe mit Grasbüscheln (gt7Felsgruppe) in Ghost Town (Gemini K27, Schnittstelle 26.11.2026)"
+      "hinweis": "roter Wüstenstein ohne Grasfuß für roten Sand; ersetzt die Felsgruppe mit Grasbüscheln (gt7Felsgruppe) in Ghost Town (Gemini K27, Schnittstelle 26.11.2026)",
+      "sortierlinie": 24
     },
     "gt21WuestensteinRotGross": {
       "quelle": "spiel/eigene/wuestenstein_rot_gross.png",
@@ -1885,7 +1889,8 @@
         ".######.",
         "........"
       ],
-      "hinweis": "zwei rote Wüstensteine ohne Grasfuß (Gemini K27, Schnittstelle 26.11.2026)"
+      "hinweis": "zwei rote Wüstensteine ohne Grasfuß (Gemini K27, Schnittstelle 26.11.2026)",
+      "sortierlinie": 24
     },
     "gt21Kieshaufen": {
       "quelle": "spiel/eigene/kieshaufen.png",
@@ -1905,7 +1910,8 @@
         ".######.",
         "........"
       ],
-      "hinweis": "grauer Kieshaufen ohne Grasfuß, Abraum der Mine (Gemini K27, Schnittstelle 26.11.2026)"
+      "hinweis": "grauer Kieshaufen ohne Grasfuß, Abraum der Mine (Gemini K27, Schnittstelle 26.11.2026)",
+      "sortierlinie": 24
     },
     "gt21FensterVernagelt": {
       "quelle": "spiel/eigene/fenster_vernagelt.png",
@@ -1928,7 +1934,9 @@
       "art": "geraet",
       "zustand": "alt",
       "stil": "rustikal",
-      "hinweis": "versandete, trockene Tränke mit gebrochenem Brett statt Wasser (Kartenblick G8) (Gemini F7, 27.11.2026, werkzeuge/gemini_akt4_2711.py)"
+      "hinweis": "versandete, trockene Tränke mit gebrochenem Brett statt Wasser (Kartenblick G8) (Gemini F7, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
+      "maske_fein": ["########", "########", "########", "########"],
+      "sortierlinie": 8
     },
     "gt27SaloonTreppe": {
       "quelle": "spiel/eigene/saloontreppe_alt.png",
@@ -1975,7 +1983,8 @@
       "zustand": "alt",
       "stil": "rustikal",
       "maske_fein": ["....", "....", "####", "####"],
-      "hinweis": "Friedhofszaun aus grauem, altem Holz statt blaugrauem Stahlrohr (Kartenblick G7) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)"
+      "hinweis": "Friedhofszaun aus grauem, altem Holz statt blaugrauem Stahlrohr (Kartenblick G7) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
+      "sortierlinie": 8
     },
     "gt27HolzZaunOM": {
       "quelle": "spiel/eigene/friedhofszaun_holz_om.png",
@@ -1986,7 +1995,8 @@
       "stil": "rustikal",
       "zustand": "alt",
       "maske_fein": ["....", "....", "####", "####"],
-      "hinweis": "Friedhofszaun aus grauem, altem Holz statt blaugrauem Stahlrohr (Kartenblick G7) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)"
+      "hinweis": "Friedhofszaun aus grauem, altem Holz statt blaugrauem Stahlrohr (Kartenblick G7) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
+      "sortierlinie": 8
     },
     "gt27HolzZaunOR": {
       "quelle": "spiel/eigene/friedhofszaun_holz_or.png",
@@ -1997,7 +2007,8 @@
       "zustand": "alt",
       "stil": "rustikal",
       "maske_fein": ["....", "....", "####", "####"],
-      "hinweis": "Friedhofszaun aus grauem, altem Holz statt blaugrauem Stahlrohr (Kartenblick G7) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)"
+      "hinweis": "Friedhofszaun aus grauem, altem Holz statt blaugrauem Stahlrohr (Kartenblick G7) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
+      "sortierlinie": 8
     },
     "gt27HolzZaunML": {
       "quelle": "spiel/eigene/friedhofszaun_holz_ml.png",
@@ -2034,7 +2045,8 @@
       "zustand": "alt",
       "stil": "rustikal",
       "maske_fein": ["....", "....", "####", "####"],
-      "hinweis": "Friedhofszaun aus grauem, altem Holz statt blaugrauem Stahlrohr (Kartenblick G7) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)"
+      "hinweis": "Friedhofszaun aus grauem, altem Holz statt blaugrauem Stahlrohr (Kartenblick G7) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
+      "sortierlinie": 8
     },
     "gt27HolzZaunUM": {
       "quelle": "spiel/eigene/friedhofszaun_holz_um.png",
@@ -2045,7 +2057,8 @@
       "zustand": "alt",
       "stil": "rustikal",
       "maske_fein": ["....", "....", "####", "####"],
-      "hinweis": "Friedhofszaun aus grauem, altem Holz statt blaugrauem Stahlrohr (Kartenblick G7) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)"
+      "hinweis": "Friedhofszaun aus grauem, altem Holz statt blaugrauem Stahlrohr (Kartenblick G7) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
+      "sortierlinie": 8
     },
     "gt27HolzZaunUR": {
       "quelle": "spiel/eigene/friedhofszaun_holz_ur.png",
@@ -2056,7 +2069,8 @@
       "zustand": "alt",
       "stil": "rustikal",
       "maske_fein": ["....", "....", "####", "####"],
-      "hinweis": "Friedhofszaun aus grauem, altem Holz statt blaugrauem Stahlrohr (Kartenblick G7) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)"
+      "hinweis": "Friedhofszaun aus grauem, altem Holz statt blaugrauem Stahlrohr (Kartenblick G7) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
+      "sortierlinie": 8
     },
     "gt27HolzZaunEndeLinks": {
       "quelle": "spiel/eigene/friedhofszaun_holz_ur.png",
@@ -2067,7 +2081,8 @@
       "zustand": "alt",
       "stil": "rustikal",
       "maske_fein": ["....", "....", "####", "####"],
-      "hinweis": "Ende des Friedhofszauns aus altem Holz (Kartenblick G7) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)"
+      "hinweis": "Ende des Friedhofszauns aus altem Holz (Kartenblick G7) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
+      "sortierlinie": 8
     },
     "gt27HolzZaunEndeRechts": {
       "quelle": "spiel/eigene/friedhofszaun_holz_ul.png",
@@ -2078,7 +2093,8 @@
       "zustand": "alt",
       "stil": "rustikal",
       "maske_fein": ["....", "....", "####", "####"],
-      "hinweis": "Ende des Friedhofszauns aus altem Holz (Kartenblick G7) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)"
+      "hinweis": "Ende des Friedhofszauns aus altem Holz (Kartenblick G7) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
+      "sortierlinie": 8
     }
   }
 }

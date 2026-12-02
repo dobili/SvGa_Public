@@ -197,7 +197,8 @@
         "..###..."
       ],
       "flora": "nadelbaum",
-      "hinweis": "Fichte, etwas schief, hellere Lichtseite, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "Fichte, etwas schief, hellere Lichtseite, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 56
     },
     "wg4Erle": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Tree_170.png",
@@ -789,7 +790,8 @@
         "....####...."
       ],
       "flora": "nadelbaum",
-      "hinweis": "Riesenlebensbaum (rote Zeder) mit hängenden Zweigen und rotem Stamm, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "Riesenlebensbaum (rote Zeder) mit hängenden Zweigen und rotem Stamm, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 88
     },
     "wg4ZederSchmal": {
       "kollision": true,
@@ -822,7 +824,8 @@
         "..###..."
       ],
       "flora": "nadelbaum",
-      "hinweis": "junge rote Zeder, schmal, hängende Zweige, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "junge rote Zeder, schmal, hängende Zweige, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 72
     },
     "wg4StammPilze": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/7_Villas_Singles_16x16/ME_Singles_Villas_16x16_Villa_Yard_Props_18.png",
@@ -1070,7 +1073,8 @@
         ".#####.."
       ],
       "flora": "totholz",
-      "hinweis": "Wurzelstock einer gefällten Nadelbaums mit Jahresringen und Moos, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "Wurzelstock einer gefällten Nadelbaums mit Jahresringen und Moos, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 24
     },
     "wg6StumpfB": {
       "kollision": true,
@@ -1091,7 +1095,8 @@
         ".#####.."
       ],
       "flora": "totholz",
-      "hinweis": "Wurzelstock einer gefällten Nadelbaums mit Jahresringen und Moos, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "Wurzelstock einer gefällten Nadelbaums mit Jahresringen und Moos, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 24
     },
     "mf8FlohmarktSchild": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/6_Garage_Sales_Singles_16x16/ME_Singles_Garage_Sales_16x16_Signboard_1.png",
@@ -1365,7 +1370,8 @@
       "zustand": "alt",
       "stil": "natur",
       "begehbar": true,
-      "begehbar_grund": "umgestürzter Stamm liegt flach quer über dem Zedernpfad, man steigt darüber (Beschreibung der Szene; Sichtprüfung 30.11.2026: statt drei aufrechter Stümpfe, ohne Grasfuß auf dem Erdweg)"
+      "begehbar_grund": "umgestürzter Stamm liegt flach quer über dem Zedernpfad, man steigt darüber (Beschreibung der Szene; Sichtprüfung 30.11.2026: statt drei aufrechter Stümpfe, ohne Grasfuß auf dem Erdweg)",
+      "ebene": "boden"
     },
     "wg4TorOffen1": {
       "quelle": "modern-farm/Single_Files_16x16/Fences_16x16/Wooden_Fence_Type_4_Brown_Gate_1_16x16.png",
@@ -1416,7 +1422,8 @@
         "############",
         "############"
       ],
-      "maske_fein_von_hand": "Notiz des Autors (20.11.2026, Landstraße): Ist das Tor zu, darf man nicht hindurch. Die Standfläche misst nur die beiden Pfosten (unten ist das Bild dazwischen leer), darum sperrt die untere Hälfte der Torreihe über die ganze Breite wie der Zaun daneben"
+      "maske_fein_von_hand": "Notiz des Autors (20.11.2026, Landstraße): Ist das Tor zu, darf man nicht hindurch. Die Standfläche misst nur die beiden Pfosten (unten ist das Bild dazwischen leer), darum sperrt die untere Hälfte der Torreihe über die ganze Breite wie der Zaun daneben",
+      "sortierlinie": 18
     },
     "wg13HolztorOffenLinks": {
       "quelle": "spiel/eigene/holztor_offen_links.png",
@@ -1517,7 +1524,8 @@
         "########",
         "########",
         ".######."
-      ]
+      ],
+      "sortierlinie": 24
     },
     "wgSteinBrettNass": {
       "quelle": "spiel/eigene/stein_brett_nass.png",
@@ -1528,7 +1536,18 @@
       "art": "stein",
       "zustand": "alt",
       "stil": "natur",
-      "hinweis": "derselbe Stein nass nach Regen (Gemini 15.11.2026); für eine Regenfassung"
+      "hinweis": "derselbe Stein nass nach Regen (Gemini 15.11.2026); für eine Regenfassung",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "########",
+        "########",
+        "########",
+        ".######."
+      ],
+      "sortierlinie": 24
     },
     "wgEhrlichkeitskasse": {
       "quelle": "spiel/eigene/kasse_apfelstand_zettel.png",
@@ -1540,7 +1559,8 @@
       "stil": "rustikal",
       "blick": "unten",
       "hinweis": "verbeulte Blechkasse mit Münzschlitz und Zettel (Gemini 15.11.2026); steht auf dem Apfelstand",
-      "maske_fein": ["###.", "###.", "###.", "###."]
+      "maske_fein": ["###.", "###.", "###.", "###."],
+      "sortierlinie": 6
     },
     "wgEhrlichkeitskasseOhne": {
       "quelle": "spiel/eigene/kasse_apfelstand.png",
@@ -1620,7 +1640,8 @@
         "................"
       ],
       "maske_fein_von_hand": "Rumpf auf den Böcken sperrt (unterer Teil des Bilds), darüber der Kiel in der Draufsicht",
-      "hinweis": "Henriks Ruderboot kieloben auf zwei Böcken an Land, ohne Wassersaum, Ruder daneben; der Dialog sagt „liegt kieloben auf dem Kai“ (Lockport, Sichtprüfung g4) (Sichtprüfung 01.12.2026, Gemini G1, werkzeuge/gemini_gegenstaende_0112.py)"
+      "hinweis": "Henriks Ruderboot kieloben auf zwei Böcken an Land, ohne Wassersaum, Ruder daneben; der Dialog sagt „liegt kieloben auf dem Kai“ (Lockport, Sichtprüfung g4) (Sichtprüfung 01.12.2026, Gemini G1, werkzeuge/gemini_gegenstaende_0112.py)",
+      "sortierlinie": 24
     }
   }
 }

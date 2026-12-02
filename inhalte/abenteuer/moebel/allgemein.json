@@ -1320,8 +1320,19 @@
       "blick": "unten",
       "zustand": "neu",
       "stil": "klassisch",
-      "maske_fein": ["........", "........", "........", "........", "........", "########", "########", ".######."],
-      "hinweis": "Parkbank mit Lehne, Lattenspalt und Gusseisenbeinen, liest sich auch verkleinert als Bank; Ersatz für mfBank (wirkte bei Maßstab 0,75 wie ein Kasten) (Gemini, ki-roh/gemini-api_02-12_bildqualitaet, werkzeuge/bildqualitaet_0212.py; Wunsch Kartenblick 2.12.2026)"
+      "hinweis": "Parkbank mit Lehne, Lattenspalt und Gusseisenbeinen, liest sich auch verkleinert als Bank; Ersatz für mfBank (wirkte bei Maßstab 0,75 wie ein Kasten) (Gemini, ki-roh/gemini-api_02-12_bildqualitaet, werkzeuge/bildqualitaet_0212.py; Wunsch Kartenblick 2.12.2026)",
+      "sortierlinie": 26,
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "########",
+        "########",
+        "##....##"
+      ],
+      "maske_fein_von_hand": "Kontur (konturkollision.py, 28.11.2026): Sitzfläche und Beine ganz, Lehne frei"
     }
   }
 }

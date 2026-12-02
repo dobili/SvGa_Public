@@ -737,7 +737,8 @@
       "art": "zaun",
       "zustand": "gebraucht",
       "stil": "rustikal",
-      "maske_fein": ["....", "....", "####", "####"]
+      "maske_fein": ["....", "....", "####", "####"],
+      "sortierlinie": 8
     },
     "hb9ZaunTopMiddle": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Fence_6_Top_Middle_16x16.png",
@@ -746,7 +747,8 @@
       "kollision": true,
       "art": "zaun",
       "maske_fein": ["....", "....", "####", "####"],
-      "stil": "rustikal"
+      "stil": "rustikal",
+      "sortierlinie": 8
     },
     "hb9ZaunTopRight": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Fence_6_Top_Right_16x16.png",
@@ -756,7 +758,8 @@
       "art": "zaun",
       "zustand": "gebraucht",
       "stil": "rustikal",
-      "maske_fein": ["....", "....", "####", "####"]
+      "maske_fein": ["....", "....", "####", "####"],
+      "sortierlinie": 8
     },
     "hb9ZaunMiddleLeft": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Fence_6_Middle_Left_16x16.png",
@@ -788,7 +791,8 @@
       "art": "zaun",
       "zustand": "gebraucht",
       "stil": "rustikal",
-      "maske_fein": ["....", "....", "####", "####"]
+      "maske_fein": ["....", "....", "####", "####"],
+      "sortierlinie": 8
     },
     "hb9ZaunBottomMiddle": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Fence_6_Bottom_Middle_16x16.png",
@@ -798,7 +802,8 @@
       "art": "zaun",
       "zustand": "gebraucht",
       "stil": "rustikal",
-      "maske_fein": ["....", "....", "####", "####"]
+      "maske_fein": ["....", "....", "####", "####"],
+      "sortierlinie": 8
     },
     "hb9ZaunBottomRight": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Fence_6_Bottom_Right_16x16.png",
@@ -808,7 +813,8 @@
       "art": "zaun",
       "zustand": "gebraucht",
       "stil": "rustikal",
-      "maske_fein": ["....", "....", "####", "####"]
+      "maske_fein": ["....", "....", "####", "####"],
+      "sortierlinie": 8
     },
     "hb9ZaunPass": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Fence_6_Pass_16x16.png",
@@ -823,7 +829,8 @@
         "............",
         "####....####",
         "####....####"
-      ]
+      ],
+      "sortierlinie": 8
     }
   }
 }

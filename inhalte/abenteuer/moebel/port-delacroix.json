@@ -3781,7 +3781,8 @@
       "stil": "natur",
       "begehbar": true,
       "begehbar_grund": "Pfütze auf dem Pflaster, man läuft hindurch",
-      "hinweis": "Regenpfütze mit Lichtreflex (Gemini 15.11.2026, RO21)"
+      "hinweis": "Regenpfütze mit Lichtreflex (Gemini 15.11.2026, RO21)",
+      "ebene": "boden"
     },
     "pdPfuetze2": {
       "quelle": "spiel/eigene/pfuetze_2.png",
@@ -3793,7 +3794,8 @@
       "stil": "natur",
       "begehbar": true,
       "begehbar_grund": "Pfütze auf dem Pflaster, man läuft hindurch",
-      "hinweis": "Regenpfütze mit Lichtreflex (Gemini 15.11.2026, RO21)"
+      "hinweis": "Regenpfütze mit Lichtreflex (Gemini 15.11.2026, RO21)",
+      "ebene": "boden"
     },
     "pdPfuetze3": {
       "quelle": "spiel/eigene/pfuetze_3.png",
@@ -3805,7 +3807,8 @@
       "stil": "natur",
       "begehbar": true,
       "begehbar_grund": "Pfütze auf dem Pflaster, man läuft hindurch",
-      "hinweis": "Regenpfütze mit Lichtreflex (Gemini 15.11.2026, RO21)"
+      "hinweis": "Regenpfütze mit Lichtreflex (Gemini 15.11.2026, RO21)",
+      "ebene": "boden"
     },
     "pdPfuetze4": {
       "quelle": "spiel/eigene/pfuetze_4.png",
@@ -3817,7 +3820,8 @@
       "stil": "natur",
       "begehbar": true,
       "begehbar_grund": "Pfütze auf dem Pflaster, man läuft hindurch",
-      "hinweis": "Regenpfütze mit Lichtreflex (Gemini 15.11.2026, RO21)"
+      "hinweis": "Regenpfütze mit Lichtreflex (Gemini 15.11.2026, RO21)",
+      "ebene": "boden"
     },
     "pd17Turnhalle": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_6.png",
@@ -3928,7 +3932,18 @@
       "art": "kiste",
       "zustand": "gebraucht",
       "stil": "rustikal",
-      "hinweis": "Holzscheite auf einer Bohle, ohne Grasrand für Innenräume (Kartenblick H2, W2) (Gemini E3, 27.11.2026, werkzeuge/gemini_akt3_2711.py)"
+      "hinweis": "Holzscheite auf einer Bohle, ohne Grasrand für Innenräume (Kartenblick H2, W2) (Gemini E3, 27.11.2026, werkzeuge/gemini_akt3_2711.py)",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      "sortierlinie": 24
     },
     "pd27Instrumentenwand": {
       "quelle": "spiel/eigene/instrumentenwand.png",
@@ -3965,7 +3980,8 @@
         "########",
         "########",
         "########"
-      ]
+      ],
+      "sortierlinie": 40
     },
     "pd27Feldlinien": {
       "quelle": "spiel/eigene/turnhalle_feldlinien.png",
@@ -3975,7 +3991,8 @@
       "art": "markierung",
       "zustand": "gebraucht",
       "stil": "modern",
-      "hinweis": "Spielfeldlinien der Turnhalle: Außenlinie eine halbe Kachel vor der Wand, Freiwurfkreis, Dreierlinie und halber Mittelkreis, mit PIL gezeichnet (Kartenblick T2, 27.11.2026)"
+      "hinweis": "Spielfeldlinien der Turnhalle: Außenlinie eine halbe Kachel vor der Wand, Freiwurfkreis, Dreierlinie und halber Mittelkreis, mit PIL gezeichnet (Kartenblick T2, 27.11.2026)",
+      "ebene": "boden"
     },
     "pd01KreolhausGelb": {
       "quelle": "spiel/eigene/kreolhaus_gelb.png",

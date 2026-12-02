@@ -201,6 +201,14 @@ Fehler melden.
       Tagebuch auf der Gegnerseite: „Herausforderungen: n von 84“. Sie tragen deine
       PixelLab-Figuren aus Mappe 19 und haben eigene Porträts. Schon umgesetzt,
       Widerspruch genügt. **Antwort:** „N2875 ok“ oder was stört.
+- [ ] N2888. **Kollision und Tiefe neuer Bilder (2.12.2026, 0.3.78):** Alle 300 Gemini- und neuen
+      Katalogbilder haben jetzt Sperre, Sortierlinie und Ebene bewusst eingestellt. Sichtbar
+      geändert: Mammutbäume sperren den ganzen Stammfuß (man lief vorher in den Stamm; fünf
+      kleine Bäume am Riesenbaumweg sind dafür ein Stück gerückt), die Kordelabsperrung ist
+      durchgehend, der Kiosk im Pinewood Camp sperrt nur den Bretterbau und sein Dach verdeckt
+      dich dahinter, Kanu und Parkbank haben genaue Umrisse. Eine Dauerprüfung meldet künftig
+      jedes neue Bild ohne Einstellung. Schon umgesetzt, Widerspruch genügt. **Antwort:**
+      „N2888 ok“ oder wo du noch hängen bleibst oder durchläufst.
 - [ ] N2887. **Restbefunde der Karten (2.12.2026, 0.3.77):** Gras läuft jetzt weich und
       geschwungen in Nadelboden, Sand, Fels und Sinter über statt in Kachelstufen (Pinewood Camp,
       Hütten, Seeufer, Geysirbecken); die Insel im Pinewood Camp ist rund; Risse im Sinter und

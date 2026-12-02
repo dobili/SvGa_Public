@@ -1151,7 +1151,8 @@
       "zustand": "gebraucht",
       "stil": "laendlich",
       "maske_fein": ["........", "........", "########", "########"],
-      "hinweis": "Weidetor im hellen Lattenzaun (ccZaun), geschlossen; ersetzt die zwei Hälften des braunen Hoftors wc5Tor1/wc5Tor2 (Gemini B24, Schnittstelle 26.11.2026, RO44 Nr. 2)"
+      "hinweis": "Weidetor im hellen Lattenzaun (ccZaun), geschlossen; ersetzt die zwei Hälften des braunen Hoftors wc5Tor1/wc5Tor2 (Gemini B24, Schnittstelle 26.11.2026, RO44 Nr. 2)",
+      "sortierlinie": 8
     },
     "wr20LattentorOffen": {
       "quelle": "spiel/eigene/lattentor_offen.png",

@@ -1967,7 +1967,8 @@
       "zustand": "neu",
       "stil": "modern",
       "begehbar": true,
-      "begehbar_grund": "liegt flach am Boden"
+      "begehbar_grund": "liegt flach am Boden",
+      "ebene": "boden"
     },
     "wsgLaterneModern": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Street_Lamp_3.png",

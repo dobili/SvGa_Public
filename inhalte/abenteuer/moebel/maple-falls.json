@@ -6605,7 +6605,8 @@
         "################",
         "#.############.#",
         "################"
-      ]
+      ],
+      "sortierlinie": 40
     },
     "mf12KreidebrettSpringer": {
       "quelle": "spiel/eigene/kreidebrett_springer.png",
@@ -6685,7 +6686,8 @@
       "stil": "klassisch",
       "hinweis": "Gemini-Bildwunsch 7 (gemini_prompts_7.md)",
       "blick": "rechts",
-      "maske_fein": ["....", "....", "###.", "####"]
+      "maske_fein": ["....", "....", "###.", "####"],
+      "sortierlinie": 20
     },
     "mf12FahrradKopfueber": {
       "quelle": "spiel/eigene/fahrrad_kopfueber.png",
@@ -6696,7 +6698,8 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "hinweis": "Gemini-Bildwunsch 7 (gemini_prompts_7.md)",
-      "maske_fein": ["........", "........", "........", "#######."]
+      "maske_fein": ["........", "........", "........", "#######."],
+      "sortierlinie": 22
     },
     "mf12JukeboxAn": {
       "quelle": "spiel/eigene/jukebox_an.png",
@@ -6708,7 +6711,8 @@
       "stil": "klassisch",
       "hinweis": "Gemini-Bildwunsch 7 (gemini_prompts_7.md)",
       "blick": "unten",
-      "ohne_maske_fein": "Diner: Mit feiner Maske geht neben der Jukebox die Lücke hinter die Theke auf (Gegenprobe feinmasken_pruefung, RO32); vorher schloss sie eine unsichtbare Bodenkachel"
+      "ohne_maske_fein": "Diner: Mit feiner Maske geht neben der Jukebox die Lücke hinter die Theke auf (Gegenprobe feinmasken_pruefung, RO32); vorher schloss sie eine unsichtbare Bodenkachel",
+      "sortierlinie": 18
     },
     "mf12SchaukelstuhlVorn": {
       "quelle": "spiel/eigene/schaukelstuhl_vorn.png",
@@ -6720,7 +6724,8 @@
       "stil": "klassisch",
       "hinweis": "Gemini-Bildwunsch 7 (gemini_prompts_7.md)",
       "blick": "unten",
-      "maske_fein": ["....", "....", "....", "###."]
+      "maske_fein": ["....", "....", "....", "###."],
+      "sortierlinie": 18
     },
     "mf14SchreibtischLeer": {
       "quelle": "spiel/eigene/schreibtisch_leer.png",
@@ -6896,7 +6901,30 @@
       "zustand": "neu",
       "stil": "natur",
       "lauf": "senkrecht",
-      "hinweis": "Wasserfall zwischen grauen Felsen, fällt nach Süden in den Fluss; Gischt in der untersten Reihe liegt auf dem Wasser (Gemini 15.11.2026, Notiz des Autors: kommt zwischen Felsen hervor)"
+      "hinweis": "Wasserfall zwischen grauen Felsen, fällt nach Süden in den Fluss; Gischt in der untersten Reihe liegt auf dem Wasser (Gemini 15.11.2026, Notiz des Autors: kommt zwischen Felsen hervor)",
+      "maske_fein": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "........................",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "sortierlinie": 56
     },
     "mf12WasserfallBand": {
       "quelle": "spiel/eigene/wasserfall_band.png",
@@ -6962,7 +6990,8 @@
       "art": "treppe",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "hinweis": "oberste Stufen von treppeZumBetrachter mit dem rechten Pfosten (über dem Antrittspfosten): die Treppe unter dem Treppenloch im Dachboden, Ausschnitt der Treppe im Zimmer darunter (Regel 10.89). Bis 16.11.2026 ein Ausschnitt der gedrehten mf4Treppe (Karteneditor des Autors; dort Maßstab 110 %, Deckkraft 25 %), umgestellt mit der neuen Zimmertreppe; ungedreht, weil das Bild schon zum Betrachter ansteigt"
+      "hinweis": "oberste Stufen von treppeZumBetrachter mit dem rechten Pfosten (über dem Antrittspfosten): die Treppe unter dem Treppenloch im Dachboden, Ausschnitt der Treppe im Zimmer darunter (Regel 10.89). Bis 16.11.2026 ein Ausschnitt der gedrehten mf4Treppe (Karteneditor des Autors; dort Maßstab 110 %, Deckkraft 25 %), umgestellt mit der neuen Zimmertreppe; ungedreht, weil das Bild schon zum Betrachter ansteigt",
+      "ebene": "boden"
     },
     "mf15GelaenderEckeLinks": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Fence_6_Top_Left_16x16.png",
@@ -7054,7 +7083,8 @@
         "....########...."
       ],
       "maske_fein_von_hand": "geschlossenes Tor sperrt die Zaunreihe (untere Bildhälfte = Kachelreihe des Zauns) wie mf4ZaunMitte, vom linken Pfosten bis zum rechten: Kacheln 2 und 3 des Bildes; die erste Kachel (14 Pixel Rand, 2 Pixel Pfosten) gehört der Zaunecke davor, die vierte (rechter Pfosten, Zaunstück) sperrt schon der Briefkasten (mf4Briefkasten)",
-      "hinweis": "Gartentor für den dunklen Eisenzaun (mf4Zaun), geschlossen (Befund des Autors 30.11.2026: geschlossene Tore überall dort, wo man nicht ins Grundstück gehen kann; das geschlossene sperrt, das offene nicht). Zwei Flügel aus genau den Latten des Zauns (Fence_1_2: Spitze, Kopf, Riegel, Fuß, Schatten), Rahmenstab an Angel und Mitte, Fuge und Riegel in der Mitte; Gestalt nach dem Gemini-Entwurf ki-roh/gartentor_30-11, pixelgenau gebaut mit werkzeuge/gartentor_bau.py. Bild wie mf20GartentorEisenOffenVorgarten (Lücke 53 Pixel, rechter Pfosten vor dem Briefkasten, dahinter ein Zaunstück), aber links 14 Pixel Rand, damit es kachelbündig ohne Versatz eine Kachel weiter links steht (ein sperrendes Bild mit Versatz -2 legte seine Kachelmaske auf die Zaunecke davor); offenes Gegenstück aus denselben Flügeln"
+      "hinweis": "Gartentor für den dunklen Eisenzaun (mf4Zaun), geschlossen (Befund des Autors 30.11.2026: geschlossene Tore überall dort, wo man nicht ins Grundstück gehen kann; das geschlossene sperrt, das offene nicht). Zwei Flügel aus genau den Latten des Zauns (Fence_1_2: Spitze, Kopf, Riegel, Fuß, Schatten), Rahmenstab an Angel und Mitte, Fuge und Riegel in der Mitte; Gestalt nach dem Gemini-Entwurf ki-roh/gartentor_30-11, pixelgenau gebaut mit werkzeuge/gartentor_bau.py. Bild wie mf20GartentorEisenOffenVorgarten (Lücke 53 Pixel, rechter Pfosten vor dem Briefkasten, dahinter ein Zaunstück), aber links 14 Pixel Rand, damit es kachelbündig ohne Versatz eine Kachel weiter links steht (ein sperrendes Bild mit Versatz -2 legte seine Kachelmaske auf die Zaunecke davor); offenes Gegenstück aus denselben Flügeln",
+      "sortierlinie": 24
     },
     "mf20GartentorEisenZu": {
       "quelle": "spiel/eigene/gartentor_eisen_zu.png",
@@ -7065,7 +7095,8 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "maske_fein": ["........", "........", "########", "########"],
-      "hinweis": "das alte Gemini-Tor B23 geschlossen (offen seit 29.11.2026 durch die Zaun-Tore mf20GartentorEisenOffen… ersetzt); noch in keiner Karte"
+      "hinweis": "das alte Gemini-Tor B23 geschlossen (offen seit 29.11.2026 durch die Zaun-Tore mf20GartentorEisenOffen… ersetzt); noch in keiner Karte",
+      "sortierlinie": 8
     },
     "mf21Wartehaeuschen": {
       "quelle": "spiel/eigene/wartehaeuschen_glas.png",
@@ -7098,7 +7129,8 @@
         "....................",
         "...................."
       ],
-      "hinweis": "Wartehäuschen von hinten: Glasrückwand mit Rahmen, Bank innen durch das Glas, Blechdach, auf seiner Betonplatte; offen nach Norden zur Straße; ersetzt mf6Haltestelle im Park; in Cedar Creek stünde der Held an Start und Haltestelle hinter dem höheren Dach (Gemini K21, zweite Fassung, Schnittstelle 26.11.2026)"
+      "hinweis": "Wartehäuschen von hinten: Glasrückwand mit Rahmen, Bank innen durch das Glas, Blechdach, auf seiner Betonplatte; offen nach Norden zur Straße; ersetzt mf6Haltestelle im Park; in Cedar Creek stünde der Held an Start und Haltestelle hinter dem höheren Dach (Gemini K21, zweite Fassung, Schnittstelle 26.11.2026)",
+      "sortierlinie": 72
     },
     "mf27SpueleWeiss": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/12_Kitchen_Black_Shadow_Singles_16x16/Kitchen_Shadow_Singles_141.png",
@@ -7140,7 +7172,8 @@
       "begehbar": true,
       "begehbar_grund": "liegt im Wasser, dort läuft niemand",
       "untergrund": "wasser",
-      "beschreibung": "Seerosenblatt ohne eigenes Wasserquadrat (Wasser des Ausgangsbilds freigestellt, Teich im Park Maple Falls)"
+      "beschreibung": "Seerosenblatt ohne eigenes Wasserquadrat (Wasser des Ausgangsbilds freigestellt, Teich im Park Maple Falls)",
+      "ebene": "boden"
     },
     "mf27Seerose2": {
       "quelle": "spiel/eigene/seerose_frei_2.png",
@@ -7153,7 +7186,8 @@
       "begehbar": true,
       "begehbar_grund": "liegt im Wasser, dort läuft niemand",
       "untergrund": "wasser",
-      "beschreibung": "Seerosenblatt ohne eigenes Wasserquadrat (Wasser des Ausgangsbilds freigestellt, Teich im Park Maple Falls)"
+      "beschreibung": "Seerosenblatt ohne eigenes Wasserquadrat (Wasser des Ausgangsbilds freigestellt, Teich im Park Maple Falls)",
+      "ebene": "boden"
     },
     "mf27Seerose3": {
       "quelle": "spiel/eigene/seerose_frei_3.png",
@@ -7166,7 +7200,8 @@
       "begehbar": true,
       "begehbar_grund": "liegt im Wasser, dort läuft niemand",
       "untergrund": "wasser",
-      "beschreibung": "Seerosenblatt ohne eigenes Wasserquadrat (Wasser des Ausgangsbilds freigestellt, Teich im Park Maple Falls)"
+      "beschreibung": "Seerosenblatt ohne eigenes Wasserquadrat (Wasser des Ausgangsbilds freigestellt, Teich im Park Maple Falls)",
+      "ebene": "boden"
     },
     "mf27Parkbank": {
       "quelle": "spiel/eigene/parkbank_holz.png",

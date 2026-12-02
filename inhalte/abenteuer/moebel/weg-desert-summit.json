@@ -27,7 +27,8 @@
         "....####...."
       ],
       "flora": "nadelbaum",
-      "hinweis": "windgebeugte Bergkiefer an der Baumgrenze, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "windgebeugte Bergkiefer an der Baumgrenze, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 56
     },
     "wds6PinieB": {
       "kollision": true,
@@ -52,7 +53,8 @@
         "..###..."
       ],
       "flora": "nadelbaum",
-      "hinweis": "junge Tanne, frisches Grün, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "junge Tanne, frisches Grün, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 40
     },
     "wds6Kegelbaum": {
       "kollision": true,
@@ -81,7 +83,8 @@
         "..###..."
       ],
       "flora": "nadelbaum",
-      "hinweis": "Fichte mit gezackten Zweigstufen, blaugrün, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "Fichte mit gezackten Zweigstufen, blaugrün, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 56
     },
     "wds6Wacholder": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Bush_18.png",
@@ -699,7 +702,8 @@
         "........####........",
         "........####........",
         ".........##........."
-      ]
+      ],
+      "sortierlinie": 88
     },
     "wds6Tankstelle": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Gas_Station_Petrol_Pump_1.png",
@@ -1265,7 +1269,8 @@
         "########################",
         "########################",
         "########################"
-      ]
+      ],
+      "sortierlinie": 56
     },
     "wdsGeroell": {
       "quelle": "modern-farm/Single_Files_16x16/0_Complete_Tileset_Singles_16x16/Rock_Small_16x16.png",
@@ -1288,7 +1293,8 @@
       "zustand": "gebraucht",
       "stil": "natur",
       "maske_fein": ["........", "........", "........", "........", "........", "........", "...##...", "...##..."],
-      "hinweis": "Holzwegweiser mit zwei leeren Pfeilen, Pfosten in nackter Erde (kein Grasfuß) für Sand und Erde der Hochebene und Bergstraße; steht 8 Pixel links versetzt, damit der Pfosten auf der Kachel des alten Wegweisers bleibt (Gemini K28, Schnittstelle 26.11.2026)"
+      "hinweis": "Holzwegweiser mit zwei leeren Pfeilen, Pfosten in nackter Erde (kein Grasfuß) für Sand und Erde der Hochebene und Bergstraße; steht 8 Pixel links versetzt, damit der Pfosten auf der Kachel des alten Wegweisers bleibt (Gemini K28, Schnittstelle 26.11.2026)",
+      "sortierlinie": 24
     },
     "wds30WegweiserBerg": {
       "quelle": "spiel/eigene/wegweiser_berg.png",
@@ -1309,7 +1315,8 @@
         "...##...",
         "...##..."
       ],
-      "hinweis": "Holzwegweiser mit zwei breiten Pfeilbrettern (gemalte Pfeile, ohne Schrift) auf kleinem Steinfuß, deutlich als Wegweiser zu lesen (vorher wie ein Kringel, Sichtprüfung g5) (Sichtprüfung 01.12.2026, Gemini G11, werkzeuge/gemini_gegenstaende_0112.py)"
+      "hinweis": "Holzwegweiser mit zwei breiten Pfeilbrettern (gemalte Pfeile, ohne Schrift) auf kleinem Steinfuß, deutlich als Wegweiser zu lesen (vorher wie ein Kringel, Sichtprüfung g5) (Sichtprüfung 01.12.2026, Gemini G11, werkzeuge/gemini_gegenstaende_0112.py)",
+      "sortierlinie": 24
     },
     "wds21Viehgitter": {
       "quelle": "spiel/eigene/viehgitter_quer.png",
@@ -1322,7 +1329,8 @@
       "blick": "keine",
       "begehbar": true,
       "begehbar_grund": "Stahlstäbe flach im Asphalt, Autos und Wanderer gehen darüber",
-      "hinweis": "Viehgitter quer über die Straße West–Ost: Stahlstäbe über der Grube, Betonkanten oben und unten, flach (Gemini K23, zweite Fassung, Schnittstelle 26.11.2026, um 90 Grad gedreht)"
+      "hinweis": "Viehgitter quer über die Straße West–Ost: Stahlstäbe über der Grube, Betonkanten oben und unten, flach (Gemini K23, zweite Fassung, Schnittstelle 26.11.2026, um 90 Grad gedreht)",
+      "ebene": "boden"
     },
     "wds01MotelStarlight": {
       "quelle": "spiel/eigene/motel_starlight.png",

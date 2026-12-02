@@ -1587,7 +1587,8 @@
         "########",
         ".######."
       ],
-      "maske_fein_von_hand": "Kontur (konturkollision_tiefe.py, 28.11.2026): geparkt auf dem Parkplatz, die Karosserie sperrt wie ws5AutoBlau; wsgAutoAuf2 fährt ohne Kollision unter der Glasbrücke"
+      "maske_fein_von_hand": "Kontur (konturkollision_tiefe.py, 28.11.2026): geparkt auf dem Parkplatz, die Karosserie sperrt wie ws5AutoBlau; wsgAutoAuf2 fährt ohne Kollision unter der Glasbrücke",
+      "sortierlinie": 56
     },
     "cr01MotelLodge": {
       "quelle": "spiel/eigene/motel_lodge.png",

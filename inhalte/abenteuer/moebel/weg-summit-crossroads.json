@@ -46,7 +46,8 @@
       "begehbar": true,
       "begehbar_grund": "niedrige Pflanze, man geht hindurch",
       "untergrund": "gras",
-      "hinweis": "Büschel gelber Wildblumen mit runden Blüten (vorher spitze Blüten wie Flammen, Sichtprüfung g5, Geysirbecken) (Sichtprüfung 01.12.2026, Gemini G10, werkzeuge/gemini_gegenstaende_0112.py)"
+      "hinweis": "Büschel gelber Wildblumen mit runden Blüten (vorher spitze Blüten wie Flammen, Sichtprüfung g5, Geysirbecken) (Sichtprüfung 01.12.2026, Gemini G10, werkzeuge/gemini_gegenstaende_0112.py)",
+      "ebene": "boden"
     },
     "sx7Sturmkeller": {
       "quelle": "spiel/eigene/sturmkeller.png",
@@ -380,7 +381,8 @@
       "stil": "natur",
       "begehbar": true,
       "begehbar_grund": "liegt flach im Gras",
-      "hinweis": "Drei mal drei Brettfelder mit Gummiente in der Mitte: Rays Entenschach (M4 26.11.), ein Brettfeld je Kachel"
+      "hinweis": "Drei mal drei Brettfelder mit Gummiente in der Mitte: Rays Entenschach (M4 26.11.), ein Brettfeld je Kachel",
+      "ebene": "boden"
     }
   }
 }

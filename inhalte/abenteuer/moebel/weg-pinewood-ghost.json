@@ -233,7 +233,8 @@
       "zustand": "gebraucht",
       "stil": "natur",
       "hinweis": "Fels in der Farbe der Canyonwand mit drei Kreidestrichen: Schachzähler der Kletterer (Drei-Schach, M3 26.11.)",
-      "maske_fein": ["........", "........", "........", "........", ".######.", ".######.", ".######.", "..####.."]
+      "maske_fein": ["........", "........", "........", "........", ".######.", ".######.", ".######.", "..####.."],
+      "sortierlinie": 24
     }
   }
 }

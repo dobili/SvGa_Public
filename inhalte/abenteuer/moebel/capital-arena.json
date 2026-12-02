@@ -5347,7 +5347,8 @@
         "##############.#",
         ".#############..",
         "..############.."
-      ]
+      ],
+      "sortierlinie": 56
     },
     "caGlastuerDreifach": {
       "quelle": "spiel/eigene/glastuer_dreifach.png",
@@ -5387,7 +5388,45 @@
         [1, 8],
         [2, 8]
       ],
-      "hinweis": "Stadthaus streng von vorn: Fachwerk über Backstein, Doppeltür, Blumenkästen; noch in keiner Karte (Gemini K15, neu über die Schnittstelle 26.11.2026, 6 × 8 Kacheln)"
+      "hinweis": "Stadthaus streng von vorn: Fachwerk über Backstein, Doppeltür, Blumenkästen; noch in keiner Karte (Gemini K15, neu über die Schnittstelle 26.11.2026, 6 × 8 Kacheln)",
+      "maske_fein": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "######......###########.",
+        "######......#.########.."
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
+      "maske": ["......", "######", "######", "######", "######", "######", "######", "######"],
+      "sortierlinie": 118,
+      "boden_bereiche": [[22, 122, 52, 126]]
     },
     "ca21StadthausBackstein": {
       "quelle": "spiel/eigene/stadthaus_backstein.png",
@@ -5450,7 +5489,44 @@
       "blick": "unten",
       "gebaeude": true,
       "tuer": [[4, 8]],
-      "hinweis": "Stadthaus streng von vorn: weißer Putz mit Holzbalken, leeres Ladenschild; noch in keiner Karte (an der Stelle von ca8Wohnhaus9B (63, 20) stand der Held neben dem niedrigeren Dach zugleich vor und hinter den Nachbarn, heldtiefe) (Gemini K15, neu über die Schnittstelle 26.11.2026, 6 × 8 Kacheln)"
+      "hinweis": "Stadthaus streng von vorn: weißer Putz mit Holzbalken, leeres Ladenschild; noch in keiner Karte (an der Stelle von ca8Wohnhaus9B (63, 20) stand der Held neben dem niedrigeren Dach zugleich vor und hinter den Nachbarn, heldtiefe) (Gemini K15, neu über die Schnittstelle 26.11.2026, 6 × 8 Kacheln)",
+      "maske_fein": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "################.....##."
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
+      "maske": ["......", "######", "######", "######", "######", "######", "######", "######"],
+      "sortierlinie": 120
     },
     "ca21StadthausOcker": {
       "quelle": "spiel/eigene/stadthaus_ocker.png",
@@ -5463,7 +5539,44 @@
       "blick": "unten",
       "gebaeude": true,
       "tuer": [[2, 8]],
-      "hinweis": "Stadthaus streng von vorn: ockerfarbener Backstein, zwei gestreifte Markisen, Kamin; noch in keiner Karte (Gemini K15, neu über die Schnittstelle 26.11.2026, 6 × 8 Kacheln)"
+      "hinweis": "Stadthaus streng von vorn: ockerfarbener Backstein, zwei gestreifte Markisen, Kamin; noch in keiner Karte (Gemini K15, neu über die Schnittstelle 26.11.2026, 6 × 8 Kacheln)",
+      "maske_fein": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "#########......########.",
+        "#########......########."
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
+      "maske": ["......", "######", "######", "######", "######", "######", "######", "######"],
+      "sortierlinie": 120
     },
     "ca27TribuenePublikum": {
       "quelle": "spiel/eigene/tribuene_publikum.png",
@@ -5515,10 +5628,12 @@
         "............",
         "............",
         "............",
-        "..###..###..",
-        "#....##....#",
-        "##...##...##"
-      ]
+        "############",
+        "############",
+        "############"
+      ],
+      "maske_fein_von_hand": "Kollision und Tiefe neuer Bilder (katalogeinstellung.py, 2.12.2026): Absperrung sperrt durchgehend, die Kordel zwischen den Pfosten ist nicht durchlässig",
+      "sortierlinie": 26
     },
     "ca27TurniertafelGross": {
       "quelle": "spiel/eigene/turniertafel_gross.png",
@@ -5530,7 +5645,22 @@
       "stil": "klassisch",
       "blick": "unten",
       "blickziel": true,
-      "hinweis": "große Turniertafel mit Paarungen in Kreide und goldenem Springer statt kleiner Schultafel (Kartenblick H8) (Gemini F3, 27.11.2026, werkzeuge/gemini_akt4_2711.py)"
+      "hinweis": "große Turniertafel mit Paarungen in Kreide und goldenem Springer statt kleiner Schultafel (Kartenblick H8) (Gemini F3, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
+      "maske_fein": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        ".##############.",
+        ".##############.",
+        ".##############.",
+        ".##############.",
+        ".##############.",
+        "................"
+      ],
+      "sortierlinie": 40
     },
     "ca27FanshopTresen": {
       "quelle": "spiel/eigene/fanshop_tresen.png",
@@ -5559,7 +5689,8 @@
         "##############.#",
         ".#############..",
         "..############.."
-      ]
+      ],
+      "sortierlinie": 56
     },
     "ca27Hotdogkarren": {
       "quelle": "spiel/eigene/hotdogkarren.png",
@@ -5584,7 +5715,8 @@
         "###########.",
         ".##########.",
         "..########.."
-      ]
+      ],
+      "sortierlinie": 40
     },
     "ca27Muell": {
       "quelle": "spiel/eigene/muell_zeitungen.png",
@@ -5596,7 +5728,8 @@
       "stil": "modern",
       "begehbar": true,
       "begehbar_grund": "flacher Abfall am Boden",
-      "hinweis": "zerknüllte Zeitungen, Pappbecher und Laub auf dem Boden des stillgelegten U-Bahnhofs (Kartenblick U3) (Gemini F6, 27.11.2026, werkzeuge/gemini_akt4_2711.py)"
+      "hinweis": "zerknüllte Zeitungen, Pappbecher und Laub auf dem Boden des stillgelegten U-Bahnhofs (Kartenblick U3) (Gemini F6, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
+      "ebene": "boden"
     },
     "ca27Bierkastenhocker": {
       "quelle": "spiel/eigene/bierkasten_hocker.png",
@@ -5621,7 +5754,18 @@
       "zustand": "neu",
       "stil": "modern",
       "blick": "unten",
-      "hinweis": "Bistrotisch mit zwei Stühlen vor dem Café (Kartenblick A8) (Gemini F14, 27.11.2026, werkzeuge/gemini_akt4_2711.py)"
+      "hinweis": "Bistrotisch mit zwei Stühlen vor dem Café (Kartenblick A8) (Gemini F14, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
+      "maske_fein": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "############",
+        "############",
+        "############",
+        "############"
+      ],
+      "sortierlinie": 24
     }
   }
 }

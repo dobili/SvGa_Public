@@ -5756,7 +5756,8 @@
         "########",
         "########",
         "########"
-      ]
+      ],
+      "sortierlinie": 40
     },
     "sb27Loungesofa": {
       "quelle": "spiel/eigene/loungesofa.png",
@@ -5767,7 +5768,18 @@
       "zustand": "neu",
       "stil": "modern",
       "blick": "unten",
-      "hinweis": "Loungesofa von vorn: graublauer Stoff, drei Sitz- und Rückenkissen, Armlehnen, dünne Beine (Kartenblick Ak2, L1) (Gemini E2, 27.11.2026, werkzeuge/gemini_akt3_2711.py)"
+      "hinweis": "Loungesofa von vorn: graublauer Stoff, drei Sitz- und Rückenkissen, Armlehnen, dünne Beine (Kartenblick Ak2, L1) (Gemini E2, 27.11.2026, werkzeuge/gemini_akt3_2711.py)",
+      "maske_fein": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "############",
+        "############",
+        "############",
+        "############"
+      ],
+      "sortierlinie": 24
     },
     "sb27Fahrradstaender": {
       "quelle": "spiel/eigene/fahrradstaender_glas.png",
@@ -5827,7 +5839,8 @@
         "............",
         ".....###....",
         ".....###...."
-      ]
+      ],
+      "sortierlinie": 72
     },
     "sb27Faehrkasse": {
       "quelle": "spiel/eigene/faehrkasse.png",
@@ -5908,7 +5921,8 @@
         "....",
         "####",
         "####"
-      ]
+      ],
+      "sortierlinie": 40
     },
     "sb27DachLueftung": {
       "quelle": "spiel/eigene/dach_lueftung_gross.png",
@@ -5968,7 +5982,8 @@
         "........",
         "...##...",
         "..####.."
-      ]
+      ],
+      "sortierlinie": 40
     },
     "sb7BootAnLand": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Boat_1_Up_2.png",
@@ -5998,7 +6013,8 @@
         ".######.",
         "........"
       ],
-      "maske_fein_von_hand": "Kontur (konturkollision_tiefe.py, 28.11.2026): Beiboot auf dem Kai, der Rumpf sperrt, der Bug darüber verdeckt den Helden dahinter; pd9BootAuf liegt sonst im Wasser"
+      "maske_fein_von_hand": "Kontur (konturkollision_tiefe.py, 28.11.2026): Beiboot auf dem Kai, der Rumpf sperrt, der Bug darüber verdeckt den Helden dahinter; pd9BootAuf liegt sonst im Wasser",
+      "sortierlinie": 56
     },
     "sa01Vinyl": {
       "quelle": "spiel/eigene/altstadt_vinyl.png",
@@ -6261,7 +6277,8 @@
       "stil": "einfach",
       "begehbar": true,
       "begehbar_grund": "liegt flach am Boden",
-      "hinweis": "bunte Kreidezeichnung (Kästchen, Springer, Sonne) auf dem Pflaster, Ersatz für sb8Kreidespringer auf dem Altstadtplatz (sah wie ein grüner Fleck aus) (Gemini, ki-roh/gemini-api_02-12_bildqualitaet, werkzeuge/bildqualitaet_0212.py; Wunsch Kartenblick 2.12.2026)"
+      "hinweis": "bunte Kreidezeichnung (Kästchen, Springer, Sonne) auf dem Pflaster, Ersatz für sb8Kreidespringer auf dem Altstadtplatz (sah wie ein grüner Fleck aus) (Gemini, ki-roh/gemini-api_02-12_bildqualitaet, werkzeuge/bildqualitaet_0212.py; Wunsch Kartenblick 2.12.2026)",
+      "ebene": "boden"
     }
   }
 }

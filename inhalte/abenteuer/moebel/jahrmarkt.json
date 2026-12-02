@@ -503,7 +503,26 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "beschreibung": "Freistehendes Glücksrad auf einem Holzpodest mit gestreifter Schürze, Podest von oben sichtbar (Gemini 17.11.2026, Auftrag 12 Variante B)"
+      "beschreibung": "Freistehendes Glücksrad auf einem Holzpodest mit gestreifter Schürze, Podest von oben sichtbar (Gemini 17.11.2026, Auftrag 12 Variante B)",
+      "maske_fein": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "..########..",
+        "...#######..",
+        "...#######..",
+        "....#####...",
+        "..########..",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "..########..",
+        "....####...."
+      ],
+      "sortierlinie": 56
     },
     "n6Dosenpyramide": {
       "quelle": "spiel/eigene/dosenpyramide.png",
@@ -513,7 +532,9 @@
       "art": "deko",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "beschreibung": "Pyramide aus sechs Blechdosen (rot, silbern, blau) zum Dosenwerfen, ohne Tresen; steht auf dem Tresen der Dosenbude (Gemini 17.11.2026, Auftrag 12)"
+      "beschreibung": "Pyramide aus sechs Blechdosen (rot, silbern, blau) zum Dosenwerfen, ohne Tresen; steht auf dem Tresen der Dosenbude (Gemini 17.11.2026, Auftrag 12)",
+      "maske_fein": [".##.", ".##.", "####", "####"],
+      "sortierlinie": 8
     },
     "n6Zuckerwattewagen": {
       "quelle": "spiel/eigene/zuckerwattewagen.png",
@@ -524,7 +545,18 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "beschreibung": "Zuckerwattewagen von schräg oben mit rosa-weißer Markise, links Zuckerwatte auf Stäbchen, rechts die Trommel (Gemini, ersetzt das Abziehbild n6Zuckerwatte, Regel 10.71)"
+      "beschreibung": "Zuckerwattewagen von schräg oben mit rosa-weißer Markise, links Zuckerwatte auf Stäbchen, rechts die Trommel (Gemini, ersetzt das Abziehbild n6Zuckerwatte, Regel 10.71)",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "########",
+        "########",
+        "########",
+        ".#######"
+      ],
+      "sortierlinie": 32
     },
     "n6Zuckerwatte": {
       "quelle": "spiel/eigene/zuckerwatte.png",

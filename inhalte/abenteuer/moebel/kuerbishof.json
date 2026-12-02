@@ -553,7 +553,8 @@
       "kollision": false,
       "art": "boden",
       "zustand": "gebraucht",
-      "stil": "laendlich"
+      "stil": "laendlich",
+      "ebene": "boden"
     },
     "kh12Windrad": {
       "quelle": "spiel/eigene/windrad.png",
@@ -627,7 +628,8 @@
       "zustand": "gebraucht",
       "stil": "laendlich",
       "hinweis": "Kürbiswaage am Hofladen mit Kürbis auf der Schale (Auslöser kuerbiswaage; Gemini K32, Schnittstelle 26.11.2026, statt der Marktwaage kh13Kuerbiswaage)",
-      "maske_fein": ["....", "....", "....", "....", ".##.", "####", ".###", "####"]
+      "maske_fein": ["....", "....", "....", "....", ".##.", "####", ".###", "####"],
+      "sortierlinie": 24
     }
   }
 }

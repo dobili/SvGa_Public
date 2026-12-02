@@ -1060,7 +1060,7 @@
     },
     {
       "moebel": "pw7Tanne",
-      "feld": [18, 118]
+      "feld": [16, 118]
     },
     {
       "moebel": "pw7Tanne",
@@ -1250,7 +1250,7 @@
     },
     {
       "moebel": "pw7KieferKlein",
-      "feld": [25, 78],
+      "feld": [25, 80],
       "versatz": [-4, 0]
     },
     {
@@ -1283,21 +1283,21 @@
     },
     {
       "moebel": "pw7KieferKlein",
-      "feld": [31, 90],
+      "feld": [31, 92],
       "versatz": [-4, 0]
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [8, 47],
+      "feld": [8, 49],
       "versatz": [-8, 0]
     },
     {
       "moebel": "pw7Tanne",
-      "feld": [11, 47]
+      "feld": [11, 53]
     },
     {
       "moebel": "pw7KieferKlein",
-      "feld": [34, 57],
+      "feld": [34, 59],
       "versatz": [-4, 0]
     },
     {

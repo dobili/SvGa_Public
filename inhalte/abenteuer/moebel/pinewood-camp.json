@@ -10,7 +10,6 @@
       "quelle": "spiel/eigene/campingstuhl.png",
       "breite": 16,
       "hoehe": 32,
-      "kollision": false,
       "art": "stuhl",
       "zustand": "gebraucht",
       "stil": "rustikal",
@@ -60,7 +59,8 @@
         "..###..."
       ],
       "flora": "nadelbaum",
-      "hinweis": "junge Kiefer mit buschiger Krone, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "junge Kiefer mit buschiger Krone, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 40
     },
     "pw7Kiefer": {
       "kollision": true,
@@ -93,7 +93,8 @@
         "....####...."
       ],
       "flora": "nadelbaum",
-      "hinweis": "Gelbkiefer mit rotem Stamm und Nadelbüscheln, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "Gelbkiefer mit rotem Stamm und Nadelbüscheln, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 72
     },
     "pw7KieferHoch": {
       "kollision": true,
@@ -130,7 +131,8 @@
         "....###....."
       ],
       "flora": "nadelbaum",
-      "hinweis": "hohe Gelbkiefer, langer roter Stamm, schmale Krone, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "hohe Gelbkiefer, langer roter Stamm, schmale Krone, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 88
     },
     "pw7Tanne": {
       "kollision": true,
@@ -159,7 +161,8 @@
         "..###..."
       ],
       "flora": "nadelbaum",
-      "hinweis": "Fichte mit gezackten Zweigstufen, blaugrün, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "Fichte mit gezackten Zweigstufen, blaugrün, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 56
     },
     "pw7TanneHoch": {
       "kollision": true,
@@ -196,7 +199,8 @@
         ".....##....."
       ],
       "flora": "nadelbaum",
-      "hinweis": "hohe alte Fichte, dunkel blaugrün, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)"
+      "hinweis": "hohe alte Fichte, dunkel blaugrün, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)",
+      "sortierlinie": 88
     },
     "pw7Feuer": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Campfire_3.png",
@@ -205,7 +209,9 @@
       "kollision": true,
       "art": "feuer",
       "zustand": "neu",
-      "stil": "natur"
+      "stil": "natur",
+      "maske_fein": ["....", "....", "....", "....", "####", "####", "####", "####"],
+      "sortierlinie": 24
     },
     "pw7Tent1": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Tent_1.png",
@@ -215,7 +221,26 @@
       "art": "zelt",
       "zustand": "gebraucht",
       "stil": "natur",
-      "blick": "unten"
+      "blick": "unten",
+      "maske_fein": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "###############.",
+        ".##############.",
+        "..############..",
+        "..############..",
+        "..############..",
+        ".#############..",
+        ".##############.",
+        "###....########."
+      ],
+      "sortierlinie": 56
     },
     "pw7Tent2": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Tent_2.png",
@@ -225,7 +250,26 @@
       "art": "zelt",
       "zustand": "gebraucht",
       "stil": "natur",
-      "blick": "unten"
+      "blick": "unten",
+      "maske_fein": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "###############.",
+        ".##############.",
+        "..############..",
+        "..############..",
+        "..############..",
+        ".#############..",
+        ".##############.",
+        "###....########."
+      ],
+      "sortierlinie": 56
     },
     "pw7Tent4": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Tent_4.png",
@@ -235,7 +279,22 @@
       "art": "zelt",
       "zustand": "gebraucht",
       "stil": "natur",
-      "blick": "unten"
+      "blick": "unten",
+      "maske_fein": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "..############..",
+        "..############..",
+        "..############..",
+        "..############..",
+        ".#############..",
+        ".##.........##.."
+      ],
+      "sortierlinie": 40
     },
     "pw7Boot": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Boat_2_Left_1.png",
@@ -245,7 +304,18 @@
       "kollision": true,
       "art": "boot",
       "zustand": "gebraucht",
-      "stil": "natur"
+      "stil": "natur",
+      "maske_fein": [
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "..#################.",
+        "...################.",
+        "....###############.",
+        ".......###########.."
+      ],
+      "sortierlinie": 24
     },
     "pw7BootB": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Boat_2_Right_1.png",
@@ -255,7 +325,18 @@
       "kollision": true,
       "art": "boot",
       "zustand": "gebraucht",
-      "stil": "natur"
+      "stil": "natur",
+      "maske_fein": [
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        ".#################..",
+        ".################...",
+        ".###############....",
+        "..###########......."
+      ],
+      "sortierlinie": 24
     },
     "pw7Steg": {
       "quelle": "spiel/eigene/bruecke_fuss_laengs_3.png",
@@ -265,7 +346,8 @@
       "kollision": false,
       "art": "steg",
       "zustand": "gebraucht",
-      "stil": "natur"
+      "stil": "natur",
+      "ebene": "boden"
     },
     "pw7Campbude": {
       "quelle": "spiel/eigene/campbude.png",
@@ -345,7 +427,32 @@
       "art": "gebaeude",
       "zustand": "gebraucht",
       "stil": "natur",
-      "blick": "unten"
+      "blick": "unten",
+      "maske_fein": [
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        ".##################.",
+        ".##################.",
+        ".##################.",
+        ".##################.",
+        ".##################.",
+        ".##################.",
+        ".##################.",
+        ".##################.",
+        ".##################.",
+        ".##################.",
+        ".##################.",
+        ".##################.",
+        ".##################.",
+        "...................."
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
+      "maske": [".....", "#####", "#####", "#####", "#####"],
+      "sortierlinie": 68
     },
     "pw7KanuQuer": {
       "quelle": "spiel/eigene/kanu_quer.png",
@@ -366,7 +473,8 @@
         ".##############.",
         "..#########.....",
         "................"
-      ]
+      ],
+      "sortierlinie": 24
     },
     "pw7KanuLaengs": {
       "quelle": "spiel/eigene/kanu_laengs.png",
@@ -376,7 +484,27 @@
       "kollision": true,
       "art": "boot",
       "zustand": "gebraucht",
-      "stil": "natur"
+      "stil": "natur",
+      "maske_fein": [
+        "...##...",
+        "...##...",
+        "..####..",
+        "..####..",
+        "..####..",
+        "..####..",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######.",
+        "..####..",
+        "..####..",
+        "..#####.",
+        "..####..",
+        "...##...",
+        "...##..."
+      ],
+      "maske_fein_von_hand": "Kollision und Tiefe neuer Bilder (katalogeinstellung.py, 2.12.2026): ganzer Rumpf sperrt (vorher drei volle Kachelreihen samt leerem Rand)",
+      "sortierlinie": 56
     },
     "pw7Bootssteg3": {
       "quelle": "spiel/eigene/bootssteg_holz_laengs_3.png",
@@ -386,7 +514,8 @@
       "kollision": false,
       "art": "steg",
       "zustand": "gebraucht",
-      "stil": "natur"
+      "stil": "natur",
+      "ebene": "boden"
     },
     "pw7Feuerstelle": {
       "quelle": "spiel/eigene/feuerstelle_gross.png",
@@ -409,7 +538,8 @@
         "...######...",
         "..########..",
         "...######..."
-      ]
+      ],
+      "sortierlinie": 40
     },
     "cp8Waschhaus": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Container_House_1.png",

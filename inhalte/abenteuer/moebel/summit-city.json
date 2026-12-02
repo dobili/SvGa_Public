@@ -181,7 +181,8 @@
       "zustand": "gebraucht",
       "stil": "modern",
       "maske_fein": ["....", "....", "....", "....", "....", "....", "....", ".##."],
-      "hinweis": "Münzfernrohr auf grauem Stahlpfosten mit Fußplatte und gelbem Münzkasten, Blick ins Tal; am Auslöser fernrohr auf dem Felsplateau (Sichtprüfung g5) (Sichtprüfung 01.12.2026, Gemini G3b, werkzeuge/gemini_gegenstaende_0112.py)"
+      "hinweis": "Münzfernrohr auf grauem Stahlpfosten mit Fußplatte und gelbem Münzkasten, Blick ins Tal; am Auslöser fernrohr auf dem Felsplateau (Sichtprüfung g5) (Sichtprüfung 01.12.2026, Gemini G3b, werkzeuge/gemini_gegenstaende_0112.py)",
+      "sortierlinie": 24
     },
     "sc17SchildBergwacht": {
       "quelle": "spiel/eigene/schild_bergwacht.png",
@@ -1131,7 +1132,8 @@
       "zustand": "alt",
       "stil": "rustikal",
       "hinweis": "altes Außenthermometer auf verwittertem Brett, an der Wand (Gemini 15.11.2026)",
-      "maske_fein": [".##.", ".##.", ".##.", ".##."]
+      "maske_fein": [".##.", ".##.", ".##.", ".##."],
+      "sortierlinie": 8
     },
     "sc16Seilrad": {
       "quelle": "spiel/eigene/seilrad.png",
@@ -1168,7 +1170,8 @@
         "....##.##.##....",
         "....###..###....",
         "....########...."
-      ]
+      ],
+      "sortierlinie": 88
     },
     "sc16Gelaender": {
       "quelle": "spiel/eigene/bergstation_gelaender.png",
@@ -1180,7 +1183,8 @@
       "zustand": "neu",
       "stil": "modern",
       "hinweis": "Stahlgeländer an der Kante der Aussichtsplattform, Handlauf oben in Pixel 1 bis 12; mit versatz [4, 4] schließt es an sc16GelaenderEcke an (Bergstation) (Bild des Autors, 15.11.2026)",
-      "maske_fein": ["............", "............", "############", "############"]
+      "maske_fein": ["............", "............", "############", "############"],
+      "sortierlinie": 8
     },
     "sc16GelaenderEcke": {
       "quelle": "spiel/eigene/bergstation_gelaender_ecke.png",
@@ -1205,7 +1209,8 @@
         "............",
         "..........#.",
         "..........#."
-      ]
+      ],
+      "sortierlinie": 8
     },
     "sc16Wolkenmeer": {
       "quelle": "spiel/eigene/wolkenmeer.png",
@@ -1215,7 +1220,8 @@
       "art": "boden",
       "zustand": "neu",
       "stil": "modern",
-      "hinweis": "Wolkenmeer unter der Bergstation, nahtlos kachelbar (Raster 64 Pixel); liegt auf leeren Feldern („ “), die ohnehin sperren (Bild des Autors, 15.11.2026)"
+      "hinweis": "Wolkenmeer unter der Bergstation, nahtlos kachelbar (Raster 64 Pixel); liegt auf leeren Feldern („ “), die ohnehin sperren (Bild des Autors, 15.11.2026)",
+      "ebene": "boden"
     },
     "sc16WolkenmeerRandOben": {
       "quelle": "spiel/eigene/wolkenmeer_rand_oben.png",
@@ -1288,7 +1294,8 @@
         "########",
         "########",
         ".######."
-      ]
+      ],
+      "sortierlinie": 24
     },
     "sc27RegalSeile": {
       "quelle": "spiel/eigene/bergregal_seile.png",
@@ -1313,7 +1320,8 @@
         "############",
         "############",
         "############"
-      ]
+      ],
+      "sortierlinie": 40
     },
     "sc27RegalSchuhe": {
       "quelle": "spiel/eigene/bergregal_schuhe.png",
@@ -1338,7 +1346,8 @@
         "########",
         "########",
         "########"
-      ]
+      ],
+      "sortierlinie": 40
     },
     "sc27Kartenstaender": {
       "quelle": "spiel/eigene/kartenstaender_wander.png",
@@ -1350,7 +1359,8 @@
       "zustand": "gebraucht",
       "stil": "rustikal",
       "maske_fein": ["....", "....", "....", "....", "####", "####", "####", ".##."],
-      "hinweis": "Drahtständer mit gefalteten Wanderkarten statt sechs Rechtecken (Kartenblick B1) (Gemini F11, 27.11.2026, werkzeuge/gemini_akt4_2711.py)"
+      "hinweis": "Drahtständer mit gefalteten Wanderkarten statt sechs Rechtecken (Kartenblick B1) (Gemini F11, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
+      "sortierlinie": 24
     },
     "sc27BankHolz": {
       "quelle": "spiel/eigene/holzbank_hell.png",
@@ -1447,7 +1457,8 @@
         "links": "spiel/eigene/ohrensessel_gruen_links.png",
         "unten": "spiel/eigene/ohrensessel_gruen_unten.png"
       },
-      "hinweis": "Ohrensessel dunkelgrün statt bonbonrosa (Kartenblick K4) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)"
+      "hinweis": "Ohrensessel dunkelgrün statt bonbonrosa (Kartenblick K4) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
+      "sortierlinie": 24
     },
     "sc27OhrensesselBlickLinks": {
       "quelle": "spiel/eigene/ohrensessel_gruen_links.png",
@@ -1472,7 +1483,8 @@
         "rechts": "spiel/eigene/ohrensessel_gruen_rechts.png",
         "unten": "spiel/eigene/ohrensessel_gruen_unten.png"
       },
-      "hinweis": "Ohrensessel dunkelgrün statt bonbonrosa (Kartenblick K4) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)"
+      "hinweis": "Ohrensessel dunkelgrün statt bonbonrosa (Kartenblick K4) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
+      "sortierlinie": 24
     },
     "sc01Stadel": {
       "quelle": "spiel/eigene/stadel.png",

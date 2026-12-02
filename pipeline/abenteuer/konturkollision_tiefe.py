@@ -27,6 +27,8 @@ Gerechnet wird wie die App (oberwelt/zeichentiefe.ts, heldtiefe.ts) auf Zellen v
   in seinen Spalten mehr als eine Körperhöhe unter seinen Fuß: Er steht hinter dem Bild und wird
   darüber gezeichnet. Ausnahmen mit Grund in ``GEPRUEFT`` (Glasbrücke, Deck der Fähre) und flache
   Bilder mit ``aufsaetze`` (Spielfeld: die Körbe liegen als eigene Bilder darüber, aufsaetze.py).
+- **Geländer darunter** (Befund, seit 2.12.2026, gelaendertiefe.py): Der Held steht auf einem Bild, das
+  man betritt, und ein Geländer südlich seiner Füße liegt unter ihm (Brücke, Steg, Bühne).
 - **Aufsatz fehlt** (Befund, seit 2.12.2026): Ein flaches Bild nennt Aufsätze, die Szene setzt einen
   davon nicht genau auf seine Stelle (aufsaetze.py).
 
@@ -53,6 +55,7 @@ from pipeline.abenteuer.engstelle import (
     an_sperre_darueber,
     stellplaetze,
 )
+from pipeline.abenteuer.gelaendertiefe import gelaender_falsch
 from pipeline.abenteuer.heldtiefe import (
     BILD_HALB,
     BILD_OBEN,
@@ -74,6 +77,7 @@ from pipeline.abenteuer.kollisionfein import K, Z
 from pipeline.abenteuer.moebelliste import lade_moebel
 
 Zelle = tuple[int, int]
+INF = float("inf")
 # Arten und Namensteile, die man betritt (Bodenebene richtig, Tiefe über dem Fuß falsch).
 BETRETBAR_ARTEN = {"treppe", "steg", "bruecke", "boden", "teppich", "fussmatte", "matte", "buehne"}
 BETRETBAR_NAMEN = ("treppe", "stufen", "steg", "bruecke", "rampe", "podest")
@@ -159,7 +163,7 @@ class Zbefund:
 
     szene: str
     name: str
-    art: str  # „darauf“ (liegt über dem Helden), „dahinter“ (liegt unter ihm), „aufsatz“ (fehlt)
+    art: str  # „darauf“ (über dem Helden), „dahinter“, „gelaender“ (unter ihm), „aufsatz“ (fehlt)
     stellen: int
     beispiel: tuple[int, int]
 
@@ -168,6 +172,7 @@ class Zbefund:
         was = {
             "darauf": "liegt über dem Helden, der darauf steht",
             "dahinter": "liegt unter dem Helden, der dahinter steht",
+            "gelaender": "hat ein Geländer vor dem Helden auf dem Deck, das unter ihm liegt",
         }.get(self.art, "ohne seinen Aufsatz an der Stelle (Katalog aufsaetze, aufsaetze.py)")
         return f"{self.szene}: {self.name} {was} ({self.stellen} Stellen, etwa bei {self.beispiel})"
 
@@ -236,25 +241,22 @@ def _darauf(r: tuple, x: float, y: float, unterkante: float) -> bool:
 
 
 def darauf_falsch(
-    stueck: dict,
-    angabe: dict,
-    innen: list,
-    held: Heldtiefen,
-    betreten: bool,
-    unterkante: float = float("inf"),
+    stueck: dict, angabe: dict, innen: list, held: Heldtiefen, betreten: bool, unterkante: float = INF
 ) -> list:
     """Stellen, an denen der Held auf dem Bild steht und ein Teil davon über ihm liegt: Bild, das
     man betritt (Teil unter dem Fuß tiefer als der Held), oder Fuß in einem ``boden_bereich`` (ein
     Teil, das sein Bild schneidet, tiefer als der Held; die App hebt ihn nur über Teile mit Sperre)."""
-    teile = [(in_welt(stueck, t), t.tiefe) for t in bildteile(stueck, angabe)]
+    alle = bildteile(stueck, angabe)
+    # Teilbereiche mit eigener Linie sind aufrechte Teile (Geländer, Kante): wer darin steht, steht dahinter.
+    boden_teile = [(in_welt(stueck, t), t.tiefe) for t in alle if not t.linie]
     boden = bodenbereiche(stueck, angabe)
     falsch = []
     for x, y in innen:
         h = held.tiefe(x, y)
         if any(r[0] <= x < r[2] and r[1] <= y < r[3] for r in boden):
-            if any(t > h and schneiden(r, heldbild(x, y)) for r, t in teile):
+            if any(t > h and schneiden(r, heldbild(x, y)) for r, t in boden_teile):
                 falsch.append((x, y))
-        elif betreten and not boden and any(t > h for r, t in teile if _darauf(r, x, y, unterkante)):
+        elif betreten and not boden and any(t > h for r, t in boden_teile if _darauf(r, x, y, unterkante)):
             # Mit ``boden_bereiche`` (Bauteile, 10.95) steht man nur dort auf dem Bild; dahinter (etwa
             # hinter der Festbühne in Summit City, 28.11.2026) liegt man zu Recht darunter.
             falsch.append((x, y))
@@ -298,6 +300,9 @@ def pruefe_stueck(
         falsch = darauf_falsch(stueck, angabe, innen, held, betreten, deck[3])
         if falsch:
             return ("darauf", falsch)
+        falsch = gelaender_falsch(stueck, angabe, innen, held.tiefe) if betreten else []
+        if falsch:
+            return ("gelaender", falsch)  # gelaendertiefe.py
     if betreten or angabe.get("art") not in AUFRECHTE_ARTEN or geprueft:
         return None
     # Wer mit dem Fuß an einer Sperre direkt darüber steht (an der Wand, unter der Bank), steht davor.

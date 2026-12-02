@@ -15,33 +15,33 @@
   },
   "raster": [
     "######################################################################################################################################################",
-    "#.............................................................................ggsssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
     "#..............................................................................ggssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
     "#...............................................................................ggsssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
     "#................................................................................ggssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
     "#.................................................................................ggsssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
-    "#..................................................................................ggssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
     "#...................................................................................ggsssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
     "#....................................................................................ggssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
-    "#.............eeeeeeeeeeeeeeeeeeeeeeeeeee.............................................ggsssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
-    "#............eeeeeeeeeeeeeeeeeeeeeeeeeeeee.............................................ggsEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEssssssssssssssssssssssss#",
+    "#.....................................................................................ggsssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
+    "#......................................................................................ggssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
+    "#.............eeeeeeeeeeeeeeeeeeeeeeeeeee..............................................ggssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
+    "#............eeeeeeeeeeeeeeeeeeeeeeeeeeeee..............................................ggEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEssssssssssssssssssssssss#",
     "#...........eeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.............................................gEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEsssssssssssssssssssssss#",
     "#..........eee...........................eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEssssssssssssssssssssss#",
-    "#...eeeeeeeee.............................eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeEggsssssssssssssssssssssssssssssssssEEEEEEEEEEEEEEEEEEpppppp#",
-    "eeeeeeeeeeee...............................eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..ggsssssssssssssssssssssssssssssssssEEEEEEEEEEEEEEEEpppppppp",
-    "eeeeeeeeeee................................................................................ggssssssssssssssssssssssssssssssssssEEEEEEEEEEEEEEEEEpppppp",
-    "#.........................................................gggggggggggggggggggggggggggggggggssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
-    "#gggggggggggggggggggggggggggggggggggggggggggggggggggggggggssss##gg###gg####gg###gg###gg###gs#####ss##########ssssssssssssssssssssssssssssssssssssssss#",
-    "####ggg####gg#####gg#####gg#####gg###gg###gg####gg#####ggg##########################################################################ss###ss###########",
+    "#...eeeeeeeee.............................eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeE.ggssssssssssssssssssssssssssssssssEEEEEEEEEEEEEEEEEEpppppp#",
+    "eeeeeeeeeeee...............................eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee...ggssssssssssssssssssssssssssssssssEEEEEEEEEEEEEEEEpppppppp",
+    "eeeeeeeeeee.................................................................................ggsssssssssssssssssssssssssssssssssEEEEEEEEEEEEEEEEEpppppp",
+    "#............................................................ggssssggggggggggggggggggggggggssssssssssssssssssssssssssssssssssssssssssssssssssssssssss#",
+    "#sggggggggggggggggggggggggggggggggggggggggggggggggggggggggssss##ss###ss####ss###ss###ss###ss#####ss##########ssssssssssssssssssssssssssssssssssssssss#",
+    "####sss####ss#####ss#####ss#####ss###ss###ss####ss#####sss##########################################################################ss###ss###########",
     "######################################################################################################################################################",
     "######################################################################################################################################################",
     "######################################################################################################################################################",
     "##############################################################ff##fff##ffff##fff##fff##fff##fffff##ffffffffff#####ff#######fff########################",
-    "#fff###ffff##fffff##fffff##fffff##fff##fff##ffff##fffff###ffffffff~~~~~~~~~~~~~~~~~~~fffffffffffffff~~~~~~~fffffffffffffffffffffffff##fff##fff########",
-    "#ffffffffffffffffff~~~~~~~~~~~~~~~~~~~~~~ffffffffffffffffffffffff~~~~~~~~~~~~~~~~~~~~~fffffffffffff~~~~~~~~~fffffffffffffffffff~~~~~~~~~ffffff########",
-    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ffff########",
-    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~fffffffffffffffffff~~~~~~~~~~~~~~~fffffff~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~fff########",
-    "~~~~~~~~~~~~~~~~~~~ffffffffffffffffffffff~~~~~~~~~~~~~~~~~~~~~~~~fffffffffffffffffffff~~~~~~~~~~~~~fffffffff~~~~~~~~~~~~~~~~~~~fffff~~~~~~~fff########",
+    "#fff###ffff##fffff##fffff##fffff##fff##fff##ffff##fffff###ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff##fff##fff########",
+    "#ffffffffffffff~~~~~~~~~~~~~~fffffffff~~~~~~~~~~~~~~~~ffffffffffffffff~~~~~~~~~~~~fffffffff~~~~~~~~~~~ffffffffffffff~~~~~~~~~~~~ffffffffffffff########",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~fff########",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~fff########",
+    "~~~~~~~~~~~~~~~ffffffffffffff~~~~~~~~~ffffffffffffffff~~~~~~~~~~~~~~~~ffffffffffff~~~~~~~~~fffffffffff~~~~~~~~~~~~~~ffffffffffff~~~~~~~~~~~fff########",
     "#ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff~~~~~~fff########",
     "#####################################################################################################################################~~~~~~###########"
   ],
@@ -368,11 +368,11 @@
     },
     {
       "moebel": "wg4BlumeRot",
-      "feld": [28, 1]
+      "feld": [27, 3]
     },
     {
       "moebel": "wg4BlumeGelb",
-      "feld": [32, 1]
+      "feld": [33, 4]
     },
     {
       "moebel": "wg4BlumeRot",
@@ -380,11 +380,11 @@
     },
     {
       "moebel": "wg4BlumeGelb",
-      "feld": [54, 6]
+      "feld": [53, 4]
     },
     {
       "moebel": "wg4BlumeRot",
-      "feld": [56, 6]
+      "feld": [57, 5]
     },
     {
       "moebel": "wg4BlumeGelb",
@@ -392,7 +392,7 @@
     },
     {
       "moebel": "wg4BlumeRot",
-      "feld": [62, 1]
+      "feld": [63, 3]
     },
     {
       "moebel": "wg4BlumeRot",
@@ -417,15 +417,15 @@
     },
     {
       "moebel": "wg4BlumeGelb",
-      "feld": [54, 8]
+      "feld": [55, 7]
     },
     {
       "moebel": "wg4BlumeRot",
-      "feld": [56, 8]
+      "feld": [59, 9]
     },
     {
       "moebel": "wg4BlumeGelb",
-      "feld": [58, 6]
+      "feld": [61, 6]
     },
     {
       "moebel": "wg4BlumeRot",
@@ -449,11 +449,11 @@
     },
     {
       "moebel": "wg4BlumeRot",
-      "feld": [54, 10]
+      "feld": [54, 11]
     },
     {
       "moebel": "wg4BlumeGelb",
-      "feld": [58, 8]
+      "feld": [57, 10]
     },
     {
       "moebel": "wg4BlumeRot",
@@ -494,7 +494,7 @@
     },
     {
       "moebel": "wg4BlumeGelb",
-      "feld": [58, 10]
+      "feld": [48, 11]
     },
     {
       "moebel": "wg4BlumeRot",
@@ -608,6 +608,360 @@
     {
       "moebel": "mf3BrettKleinFiguren",
       "auf": "spielfels"
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [56, 1],
+      "versatz": [9, 7]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [1, 1],
+      "versatz": [2, 3]
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [40, 2],
+      "versatz": [15, 8]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [7, 1],
+      "versatz": [1, 11]
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [65, 2],
+      "versatz": [12, 11]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [14, 0],
+      "versatz": [0, 1]
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [5, 0],
+      "versatz": [2, 3]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [34, 0],
+      "versatz": [1, 5],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [15, 2],
+      "versatz": [6, 3]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [48, 2],
+      "versatz": [4, 3]
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [41, 0],
+      "versatz": [7, 7],
+      "spiegeln": true
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [37, 0],
+      "versatz": [8, 8]
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [79, 0],
+      "versatz": [12, 8],
+      "spiegeln": true
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [61, 0],
+      "versatz": [0, 8]
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [47, 0],
+      "versatz": [0, 9]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [67, 0],
+      "versatz": [12, 12]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [30, 0],
+      "versatz": [14, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [4, 3],
+      "versatz": [1, 13]
+    },
+    {
+      "moebel": "pw7Kiefer",
+      "feld": [20, 0],
+      "versatz": [4, 0],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [75, 3],
+      "versatz": [1, 0]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [18, 1],
+      "versatz": [8, 2],
+      "spiegeln": true
+    },
+    {
+      "moebel": "pw7Kiefer",
+      "feld": [65, 0],
+      "versatz": [4, 2]
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [66, 4],
+      "versatz": [6, 2]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [29, 3],
+      "versatz": [11, 2]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [46, 3],
+      "versatz": [0, 3]
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [23, 1],
+      "versatz": [3, 12],
+      "spiegeln": true
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [4, 1],
+      "versatz": [5, 13]
+    },
+    {
+      "moebel": "pw7Kiefer",
+      "feld": [53, 1],
+      "versatz": [10, 0]
+    },
+    {
+      "moebel": "pw7TanneHoch",
+      "feld": [41, 0],
+      "versatz": [9, 0],
+      "spiegeln": true
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [70, 2],
+      "versatz": [14, 3],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [37, 4],
+      "versatz": [5, 1]
+    },
+    {
+      "moebel": "pw7TanneHoch",
+      "feld": [33, 0],
+      "versatz": [8, 6],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [41, 5],
+      "versatz": [6, 4]
+    },
+    {
+      "moebel": "pw7TanneHoch",
+      "feld": [17, 0],
+      "versatz": [10, 6],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [30, 2],
+      "versatz": [10, 8],
+      "spiegeln": true
+    },
+    {
+      "moebel": "pw7Kiefer",
+      "feld": [46, 1],
+      "versatz": [3, 9],
+      "spiegeln": true
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [5, 2],
+      "versatz": [12, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [16, 5],
+      "versatz": [13, 12]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [28, 2],
+      "versatz": [3, 15]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [38, 3],
+      "versatz": [7, 1],
+      "spiegeln": true
+    },
+    {
+      "moebel": "pw7TanneHoch",
+      "feld": [57, 1],
+      "versatz": [12, 2],
+      "spiegeln": true
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [76, 3],
+      "versatz": [2, 2],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [4, 5],
+      "versatz": [9, 1]
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [42, 3],
+      "versatz": [13, 3],
+      "spiegeln": true
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [67, 3],
+      "versatz": [12, 4]
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [2, 3],
+      "versatz": [9, 4],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [29, 5],
+      "versatz": [2, 5]
+    },
+    {
+      "moebel": "pw7Kiefer",
+      "feld": [50, 2],
+      "versatz": [6, 9]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [17, 3],
+      "versatz": [2, 10]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [15, 3],
+      "versatz": [4, 12]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [16, 6],
+      "versatz": [10, 1]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [48, 4],
+      "versatz": [11, 3]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [23, 4],
+      "versatz": [10, 3],
+      "spiegeln": true
+    },
+    {
+      "moebel": "pw7Kiefer",
+      "feld": [34, 3],
+      "versatz": [7, 3],
+      "spiegeln": true
+    },
+    {
+      "moebel": "pw7TanneHoch",
+      "feld": [28, 2],
+      "versatz": [7, 5],
+      "spiegeln": true
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [44, 4],
+      "versatz": [7, 5],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [12, 4],
+      "versatz": [13, 5]
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [8, 4],
+      "versatz": [13, 7]
+    },
+    {
+      "moebel": "pw7TanneHoch",
+      "feld": [32, 2],
+      "versatz": [8, 8]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [3, 4],
+      "versatz": [14, 10]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [45, 6],
+      "versatz": [14, 13]
+    },
+    {
+      "moebel": "pw7Kiefer",
+      "feld": [6, 3],
+      "versatz": [3, 15],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [4, 6],
+      "versatz": [15, 14]
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [7, 7],
+      "versatz": [9, 14]
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [14, 5],
+      "versatz": [6, 2]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [8, 7],
+      "versatz": [1, 5]
     }
   ],
   "ausloeser": [

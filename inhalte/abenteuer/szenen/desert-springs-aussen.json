@@ -534,11 +534,11 @@
     },
     {
       "moebel": "dd6KaktusKlein",
-      "feld": [28, 34]
+      "feld": [26, 35]
     },
     {
       "moebel": "dd6KaktusBluehend",
-      "feld": [36, 35]
+      "feld": [37, 34]
     },
     {
       "moebel": "dd6KaktusBluehend",
@@ -627,7 +627,7 @@
     },
     {
       "moebel": "gt21WuestensteinRot",
-      "feld": [24, 34]
+      "feld": [22, 35]
     },
     {
       "moebel": "dd6Saguaro",
@@ -645,7 +645,7 @@
     },
     {
       "moebel": "dd6KaktusKlein",
-      "feld": [45, 35]
+      "feld": [42, 35]
     },
     {
       "moebel": "dd6KaktusBluehend",
@@ -1026,7 +1026,15 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": ["natur", "einfach", "industrie", "klassisch", "modern", "laendlich", "rustikal"],
+  "stil": [
+    "natur",
+    "einfach",
+    "industrie",
+    "klassisch",
+    "modern",
+    "laendlich",
+    "rustikal"
+  ],
   "sperren": [
     [0, 5],
     [59, 5],

@@ -72,17 +72,12 @@
     },
     {
       "moebel": "dz10Boje",
-      "feld": [36, 3],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "dz10Boje",
       "feld": [44, 2],
       "bauteil_ok": true
     },
     {
       "moebel": "dz10Boje",
-      "feld": [56, 2],
+      "feld": [57, 3],
       "bauteil_ok": true
     },
     {
@@ -92,27 +87,12 @@
     },
     {
       "moebel": "dz10Boje",
-      "feld": [71, 2],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "dz10Boje",
-      "feld": [79, 1],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "dz10Boje",
       "feld": [88, 1],
       "bauteil_ok": true
     },
     {
       "moebel": "dz10Boje",
-      "feld": [101, 2],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "dz10Boje",
-      "feld": [110, 2],
+      "feld": [111, 1],
       "bauteil_ok": true
     },
     {
@@ -122,22 +102,7 @@
     },
     {
       "moebel": "dz10Boje",
-      "feld": [125, 2],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "dz10Boje",
-      "feld": [134, 3],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "dz10Boje",
       "feld": [142, 1],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "dz10Boje",
-      "feld": [155, 2],
       "bauteil_ok": true
     },
     {
@@ -152,22 +117,7 @@
     },
     {
       "moebel": "dz10Boje",
-      "feld": [181, 1],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "dz10Boje",
-      "feld": [190, 1],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "dz10Boje",
       "feld": [197, 3],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "dz10Boje",
-      "feld": [205, 2],
       "bauteil_ok": true
     },
     {
@@ -184,7 +134,7 @@
     },
     {
       "moebel": "dz10Pfahl",
-      "feld": [60, 3],
+      "feld": [67, 3],
       "vorn": true,
       "bauteil_ok": true
     },
@@ -196,7 +146,7 @@
     },
     {
       "moebel": "dz10Pfahl",
-      "feld": [140, 3],
+      "feld": [146, 3],
       "vorn": true,
       "bauteil_ok": true
     },
@@ -1096,7 +1046,15 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": ["einfach", "modern", "rustikal", "klassisch", "natur", "laendlich", "landhaus"],
+  "stil": [
+    "einfach",
+    "modern",
+    "rustikal",
+    "klassisch",
+    "natur",
+    "laendlich",
+    "landhaus"
+  ],
   "datei": "karten/weg-silicon-delacroix-deich.json",
   "kante": "klippe",
   "fels": "gras",

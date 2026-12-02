@@ -31,12 +31,12 @@
     "#pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
     "#pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
     "#lllllllllllllllllllllllppllllllllllllllllllllllllllllpplllllllllllllllllllllll#",
-    "#lllllllllllllllllllllllppllllllllllllllllllllllllllllpplllllllllllllllllllllll#",
-    "#lllllllllllllllllllllllppllllllllllllllllllllllllllllpplllllllllllllllllllllll#",
-    "#lllllllllllllllllllllllppllllllllllllllllllllllllllllpplllllllllllllllllllllll#",
-    "#lllllllllllllllllllllllppllllllllllllllllllllllllllllpplllllllllllllllllllllll#",
-    "#lllllllllllllllllllllllppllllllllllllllllllllllllllllpplllllllllllllllllllllll#",
-    "#lllllllllllllllllllllllppllllllllllllllllllllllllllllpplllllllllllllllllllllll#",
+    "#lllllllllllllllllllllllppllllllllllllllll..........llpplllllllllllllllllllllll#",
+    "#lllllllllllllllllllllllppllllllllllllllll..........llpplllllllllllllllllllllll#",
+    "#lllllllllllllllllllllllppllllllllllllllll..........llpplllllllllllllllllllllll#",
+    "#lllllllllllllllllllllllppllllllllllllllll..........llpplllllllllllllllllllllll#",
+    "#lllllllllllllllllllllllppllllllllllllllll..........llpplllllllllllllllllllllll#",
+    "#lllllllllllllllllllllllppllllllllllllllll..........llpplllllllllllllllllllllll#",
     "#lllllllllllllllllllllllppllllllllllllllllllllllllllllpplllllllllllllllllllllll#",
     "#lllllllllllllllllllllllppllllllllllllllllllllllllllllpplllllllllllllllllllllll#",
     "#lllllllllllllllllllllllppllllllllllllllllllllllllllllpplllllllllllllllllllllll#",
@@ -407,10 +407,6 @@
       "feld": [8, 16]
     },
     {
-      "moebel": "ca9BeetZypresse",
-      "feld": [45, 16]
-    },
-    {
       "moebel": "ca9BeetBaum",
       "feld": [66, 16]
     },
@@ -682,6 +678,26 @@
       "moebel": "mf27DachLueftungsrohr",
       "auf": "kaufhausElektro",
       "versatz": [-28, -69]
+    },
+    {
+      "moebel": "ntLaubbaum",
+      "feld": [41, 15],
+      "versatz": [8, 0]
+    },
+    {
+      "moebel": "ntLaubbaum",
+      "feld": [47, 16],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ca7Bank",
+      "feld": [43, 20],
+      "massstab": 0.75,
+      "versatz": [6, 8]
+    },
+    {
+      "moebel": "ca7Blumenbeet",
+      "feld": [48, 21]
     }
   ],
   "ausloeser": [

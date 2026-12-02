@@ -977,19 +977,19 @@
     },
     {
       "moebel": "wg4Laubbaum",
-      "feld": [5, 51]
+      "feld": [3, 51]
     },
     {
       "moebel": "wg4Laubbaum",
-      "feld": [24, 51]
+      "feld": [21, 52]
     },
     {
       "moebel": "wg4Laubbaum",
-      "feld": [50, 51]
+      "feld": [53, 51]
     },
     {
       "moebel": "wg4Laubbaum",
-      "feld": [64, 51]
+      "feld": [66, 52]
     },
     {
       "moebel": "mfBank",
@@ -1011,15 +1011,15 @@
     },
     {
       "moebel": "wg4Busch",
-      "feld": [11, 53]
+      "feld": [7, 53]
     },
     {
       "moebel": "wg4Busch",
-      "feld": [30, 53]
+      "feld": [32, 53]
     },
     {
       "moebel": "wg4Busch",
-      "feld": [58, 53]
+      "feld": [63, 53]
     },
     {
       "moebel": "cr9StrichQ16",
@@ -1069,15 +1069,15 @@
     },
     {
       "moebel": "wg4Busch",
-      "feld": [16, 53]
+      "feld": [24, 53]
     },
     {
       "moebel": "wg4Busch",
-      "feld": [36, 53]
+      "feld": [48, 53]
     },
     {
       "moebel": "wg4Busch",
-      "feld": [42, 53]
+      "feld": [56, 52]
     },
     {
       "moebel": "mf27DachKlimageraet",
@@ -1200,6 +1200,18 @@
     {
       "moebel": "pd6Waescheleine",
       "feld": [30, 3]
+    },
+    {
+      "moebel": "wg4Busch",
+      "feld": [14, 53]
+    },
+    {
+      "moebel": "wg4Gras",
+      "feld": [39, 54]
+    },
+    {
+      "moebel": "wg4Gras",
+      "feld": [43, 54]
     }
   ],
   "ausloeser": [

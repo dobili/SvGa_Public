@@ -39,12 +39,14 @@ BILD_HALB, BILD_OBEN, BILD_UNTEN = 10, 28, 10
 
 @dataclass(frozen=True)
 class Bildteil:
-    """Ein Teil des Bildes (Pixel im Katalogbild) mit Zeichentiefe; ``boden`` für ``ebene: boden``."""
+    """Ein Teil des Bildes (Pixel im Katalogbild) mit Zeichentiefe; ``boden`` für ``ebene: boden``,
+    ``linie`` für einen Teilbereich mit eigener Sortierlinie (Geländer, Holm, Hauswand)."""
 
     rechteck: Rechteck
     tiefe: float
     ganz: bool
     boden: bool = False
+    linie: bool = False
 
 
 @dataclass
@@ -96,10 +98,22 @@ def app_tiefe(stueck: dict, katalog: dict) -> float:
     return maskenregel(stueck)
 
 
+def tiefe_ist_vorgabe(stueck: dict, katalog: dict) -> bool:
+    """Wie ``tiefeIstVorgabe`` in teilbereiche.ts: Die Tiefe der Karte ist eine Vorgabe des Kartenbaus,
+    die Bildunterkante minus halbe Kachel oder bei flachen Bildern (Bodenebene oder ohne Kollision im
+    Katalog) die Bodentiefe 1 (Befund 2.12.2026: Geländer von Brücken und Stegen lagen unter dem Helden).
+    Beispiel: cc7Fussbruecke mit Tiefe 1 → True; dasselbe mit Ebene 2 aus dem Editor (Tiefe 3) → False."""
+    if stueck["tiefe"] == vorgabe(stueck):
+        return True
+    flach = katalog.get("ebene") == "boden" or not katalog.get("kollision")
+    return flach and stueck["tiefe"] == BODENTIEFE
+
+
 def _geltende(stueck: dict, katalog: dict) -> list[dict]:
     """Die Teilbereiche, die gelten: ungeformt und ohne eigene Tiefe der Karte (teilbereiche.ts)."""
-    bereiche = katalogsicht(katalog, stueck.get("objekttiefe") or {}).get("teilbereiche") or []
-    if not bereiche or hat_form(stueck) or stueck["tiefe"] != vorgabe(stueck):
+    katalog = katalogsicht(katalog, stueck.get("objekttiefe") or {})
+    bereiche = katalog.get("teilbereiche") or []
+    if not bereiche or hat_form(stueck) or not tiefe_ist_vorgabe(stueck, katalog):
         return []
     return bereiche
 
@@ -124,7 +138,7 @@ def bildteile(stueck: dict, katalog: dict) -> list[Bildteil]:
         boden = b.get("ebene") == "boden"
         linie = b.get("sortierlinie")
         eigene = BODENTIEFE if boden else stueck["y"] + linie if isinstance(linie, (int, float)) else tiefe
-        teile.append(Bildteil(tuple(r), eigene, False, boden))
+        teile.append(Bildteil(tuple(r), eigene, False, boden, not boden and isinstance(linie, (int, float))))
     return teile + [Bildteil(tuple(r), tiefe, False) for r in rest]
 
 

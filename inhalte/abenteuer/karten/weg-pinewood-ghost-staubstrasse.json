@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 164,
+ "nextobjectid": 186,
  "layers": [
   {
    "id": 1,
@@ -14162,1105 +14162,6 @@
     },
     {
      "id": 28,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 32,
-     "y": 16,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 72
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 29,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 96,
-     "y": 16,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 40
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 30,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 304,
-     "y": 48,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 56
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 31,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 336,
-     "y": 80,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 104
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 32,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 432,
-     "y": 48,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 104
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 33,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 560,
-     "y": 64,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 88
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 34,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 608,
-     "y": 112,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 120
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 35,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 656,
-     "y": 80,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 104
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 36,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 752,
-     "y": 32,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 88
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 37,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 896,
-     "y": 48,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 72
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 38,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 1024,
-     "y": 16,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 24
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 39,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 1280,
-     "y": 80,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 104
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 40,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 1344,
-     "y": 80,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 136
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 41,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 1440,
-     "y": 96,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 120
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 42,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 1520,
-     "y": 32,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 40
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 43,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 1552,
-     "y": 80,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 104
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 44,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 1744,
-     "y": 48,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 72
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 45,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 1792,
-     "y": 48,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 56
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 46,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 1888,
-     "y": 80,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 104
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 47,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 1952,
-     "y": 32,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 88
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 48,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 2128,
-     "y": 32,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 56
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 49,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 2192,
-     "y": 48,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 56
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 50,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 2288,
-     "y": 64,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 88
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 51,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 2336,
-     "y": 32,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 88
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 52,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 80,
-     "y": 80,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 104
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 53,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 144,
-     "y": 128,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 136
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 54,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 224,
-     "y": 128,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 152
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 55,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 320,
-     "y": 96,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 152
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 56,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 368,
-     "y": 128,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 152
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 57,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 544,
-     "y": 96,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 104
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 58,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 592,
-     "y": 80,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 104
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 59,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 720,
-     "y": 112,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 168
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 60,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 784,
-     "y": 96,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 120
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 61,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 816,
-     "y": 128,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 136
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 62,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 912,
-     "y": 80,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 104
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 63,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 1520,
-     "y": 112,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 136
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 64,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 1776,
-     "y": 96,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 152
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 65,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 1888,
-     "y": 128,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 152
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 66,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 1952,
-     "y": 128,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 136
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 67,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 2080,
-     "y": 80,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 104
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 68,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 2160,
-     "y": 96,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 152
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 69,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 2240,
-     "y": 96,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 120
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 70,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 2288,
-     "y": 112,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 120
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 71,
      "name": "dd6KaktusBluehend",
      "type": "moebel",
      "x": 176,
@@ -15283,7 +14184,7 @@
      ]
     },
     {
-     "id": 72,
+     "id": 29,
      "name": "dd6KaktusKlein",
      "type": "moebel",
      "x": 368,
@@ -15306,63 +14207,7 @@
      ]
     },
     {
-     "id": 73,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 480,
-     "y": 160,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 168
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 74,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 528,
-     "y": 144,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 168
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 75,
+     "id": 30,
      "name": "dd6Saguaro",
      "type": "moebel",
      "x": 624,
@@ -15385,96 +14230,7 @@
      ]
     },
     {
-     "id": 76,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 704,
-     "y": 160,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 184
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 77,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 784,
-     "y": 144,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 152
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 78,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 2016,
-     "y": 144,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 152
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 79,
+     "id": 31,
      "name": "dd6KaktusBluehend",
      "type": "moebel",
      "x": 2192,
@@ -15497,1527 +14253,7 @@
      ]
     },
     {
-     "id": 80,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 2320,
-     "y": 144,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 200
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 81,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 2368,
-     "y": 160,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 184
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 82,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 1296,
-     "y": 256,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 312
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 83,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 1728,
-     "y": 96,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 104
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 84,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 1696,
-     "y": 144,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 168
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 85,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 80,
-     "y": 272,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 328
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 86,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 112,
-     "y": 272,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 296
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 87,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 640,
-     "y": 320,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 344
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 88,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 784,
-     "y": 288,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 344
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 89,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 896,
-     "y": 288,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 312
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 90,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 976,
-     "y": 288,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 296
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 91,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 1088,
-     "y": 288,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 312
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 92,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 1184,
-     "y": 272,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 328
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 93,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 1248,
-     "y": 320,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 344
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 94,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 1392,
-     "y": 304,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 312
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 95,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 1488,
-     "y": 320,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 344
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 96,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 1584,
-     "y": 304,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 360
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 97,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 1680,
-     "y": 288,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 312
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 98,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 2160,
-     "y": 288,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 296
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 99,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 2224,
-     "y": 304,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 328
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 100,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 2256,
-     "y": 304,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 360
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 101,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 2336,
-     "y": 304,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 328
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 102,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 64,
-     "y": 336,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 344
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 103,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 144,
-     "y": 368,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 392
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 104,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 288,
-     "y": 368,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 424
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 105,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 352,
-     "y": 368,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 392
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 106,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 464,
-     "y": 368,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 376
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 107,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 608,
-     "y": 336,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 360
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 108,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 864,
-     "y": 352,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 408
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 109,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 896,
-     "y": 368,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 392
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 110,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 1008,
-     "y": 336,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 344
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 111,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 1072,
-     "y": 368,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 392
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 112,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 1152,
-     "y": 336,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 392
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 113,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 1296,
-     "y": 336,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 360
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 114,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 1424,
-     "y": 384,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 392
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 115,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 1568,
-     "y": 384,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 408
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 116,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 1616,
-     "y": 384,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 440
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 117,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 1760,
-     "y": 336,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 360
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 118,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 1792,
-     "y": 336,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 344
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 119,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 1984,
-     "y": 384,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 408
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 120,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 2064,
-     "y": 384,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 440
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 121,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 2160,
-     "y": 352,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 376
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 122,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 2208,
-     "y": 336,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 344
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 123,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 2256,
-     "y": 384,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 408
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 124,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 240,
-     "y": 400,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 456
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 125,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 368,
-     "y": 432,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 456
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 126,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 448,
-     "y": 400,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 408
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 127,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 560,
-     "y": 432,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 456
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 128,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 672,
-     "y": 400,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 456
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 129,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 752,
-     "y": 400,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 424
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 130,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 832,
-     "y": 416,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 424
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 131,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 976,
-     "y": 400,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 424
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 132,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 1104,
-     "y": 400,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 456
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 133,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 1168,
-     "y": 432,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 456
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 134,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 1280,
-     "y": 416,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 424
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 135,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 1488,
-     "y": 432,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 456
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 136,
-     "name": "dd6Saguaro",
-     "type": "moebel",
-     "x": 1872,
-     "y": 400,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 456
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 137,
-     "name": "dd6KaktusKlein",
-     "type": "moebel",
-     "x": 2048,
-     "y": 416,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 440
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 138,
-     "name": "wdsGeroell",
-     "type": "moebel",
-     "x": 2096,
-     "y": 432,
-     "width": 15,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 440
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      }
-     ]
-    },
-    {
-     "id": 139,
-     "name": "dd6KaktusBluehend",
-     "type": "moebel",
-     "x": 2352,
-     "y": 400,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 424
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 140,
+     "id": 32,
      "name": "cp8Solarpaneel",
      "type": "moebel",
      "x": 1584,
@@ -17040,7 +14276,7 @@
      ]
     },
     {
-     "id": 141,
+     "id": 33,
      "name": "cp8Schuppen",
      "type": "moebel",
      "x": 1552,
@@ -17063,7 +14299,7 @@
      ]
     },
     {
-     "id": 142,
+     "id": 34,
      "name": "cc4Kellertuer",
      "type": "moebel",
      "x": 1616,
@@ -17086,7 +14322,7 @@
      ]
     },
     {
-     "id": 143,
+     "id": 35,
      "name": "mf4Wegweiser",
      "type": "moebel",
      "x": 2288,
@@ -17114,7 +14350,7 @@
      ]
     },
     {
-     "id": 144,
+     "id": 36,
      "name": "iwStrommast",
      "type": "moebel",
      "x": 192,
@@ -17137,7 +14373,7 @@
      ]
     },
     {
-     "id": 145,
+     "id": 37,
      "name": "iwStrommast",
      "type": "moebel",
      "x": 416,
@@ -17160,7 +14396,7 @@
      ]
     },
     {
-     "id": 146,
+     "id": 38,
      "name": "iwStrommast",
      "type": "moebel",
      "x": 640,
@@ -17183,7 +14419,7 @@
      ]
     },
     {
-     "id": 147,
+     "id": 39,
      "name": "iwStrommast",
      "type": "moebel",
      "x": 864,
@@ -17206,7 +14442,7 @@
      ]
     },
     {
-     "id": 148,
+     "id": 40,
      "name": "iwStrommast",
      "type": "moebel",
      "x": 1088,
@@ -17229,7 +14465,7 @@
      ]
     },
     {
-     "id": 149,
+     "id": 41,
      "name": "iwStrommast",
      "type": "moebel",
      "x": 1312,
@@ -17252,7 +14488,7 @@
      ]
     },
     {
-     "id": 150,
+     "id": 42,
      "name": "iwStrommast",
      "type": "moebel",
      "x": 1536,
@@ -17275,7 +14511,7 @@
      ]
     },
     {
-     "id": 151,
+     "id": 43,
      "name": "iwStrommast",
      "type": "moebel",
      "x": 1760,
@@ -17298,7 +14534,7 @@
      ]
     },
     {
-     "id": 152,
+     "id": 44,
      "name": "iwStrommast",
      "type": "moebel",
      "x": 1984,
@@ -17321,7 +14557,7 @@
      ]
     },
     {
-     "id": 153,
+     "id": 45,
      "name": "iwStrommast",
      "type": "moebel",
      "x": 2208,
@@ -17344,7 +14580,7 @@
      ]
     },
     {
-     "id": 154,
+     "id": 46,
      "name": "pg9Telegrafenleitung",
      "type": "moebel",
      "x": 200,
@@ -17367,7 +14603,7 @@
      ]
     },
     {
-     "id": 155,
+     "id": 47,
      "name": "pg9Telegrafenleitung",
      "type": "moebel",
      "x": 424,
@@ -17390,7 +14626,7 @@
      ]
     },
     {
-     "id": 156,
+     "id": 48,
      "name": "pg9Telegrafenleitung",
      "type": "moebel",
      "x": 648,
@@ -17413,7 +14649,7 @@
      ]
     },
     {
-     "id": 157,
+     "id": 49,
      "name": "pg9Telegrafenleitung",
      "type": "moebel",
      "x": 872,
@@ -17436,7 +14672,7 @@
      ]
     },
     {
-     "id": 158,
+     "id": 50,
      "name": "pg9Telegrafenleitung",
      "type": "moebel",
      "x": 1096,
@@ -17459,7 +14695,7 @@
      ]
     },
     {
-     "id": 159,
+     "id": 51,
      "name": "pg9Telegrafenleitung",
      "type": "moebel",
      "x": 1320,
@@ -17482,7 +14718,7 @@
      ]
     },
     {
-     "id": 160,
+     "id": 52,
      "name": "pg9Telegrafenleitung",
      "type": "moebel",
      "x": 1544,
@@ -17505,7 +14741,7 @@
      ]
     },
     {
-     "id": 161,
+     "id": 53,
      "name": "pg9Telegrafenleitung",
      "type": "moebel",
      "x": 1768,
@@ -17528,7 +14764,7 @@
      ]
     },
     {
-     "id": 162,
+     "id": 54,
      "name": "pg9Telegrafenleitung",
      "type": "moebel",
      "x": 1992,
@@ -17551,7 +14787,7 @@
      ]
     },
     {
-     "id": 163,
+     "id": 55,
      "name": "pg13TankstelleVerlassen",
      "type": "moebel",
      "x": 1408,
@@ -17565,6 +14801,3911 @@
        "name": "tiefe",
        "type": "int",
        "value": 184
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 56,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 2334,
+     "y": 4,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 28
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../.######./.######./...##..."
+      }
+     ]
+    },
+    {
+     "id": 57,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 129,
+     "y": 6,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 30
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../.######./.######./...##..."
+      }
+     ]
+    },
+    {
+     "id": 58,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 96,
+     "y": 16,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 40
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "./#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../..../..../..../..../####/.##./..#."
+      }
+     ]
+    },
+    {
+     "id": 59,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 46,
+     "y": 30,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 54
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "./#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../..../..../..../..../####/.##./..#."
+      }
+     ]
+    },
+    {
+     "id": 60,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 2268,
+     "y": 31,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 55
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 61,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 2340,
+     "y": 11,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 67
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 62,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 106,
+     "y": 45,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 69
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../.######./.######./...##..."
+      }
+     ]
+    },
+    {
+     "id": 63,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 1151,
+     "y": 57,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 81
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 64,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 27,
+     "y": 68,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 82
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 65,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 2037,
+     "y": 32,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 88
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../..####../..####../..####../...##.../........"
+      }
+     ]
+    },
+    {
+     "id": 66,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 712,
+     "y": 66,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 90
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 67,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 2268,
+     "y": 66,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 90
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 68,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 798,
+     "y": 78,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 92
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 69,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 2079,
+     "y": 37,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 93
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 70,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 2129,
+     "y": 71,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 95
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "./#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../..../..../..../..../####/.##./..#."
+      }
+     ]
+    },
+    {
+     "id": 71,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 287,
+     "y": 41,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 97
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../..####../..####../..####../...##.../........"
+      }
+     ]
+    },
+    {
+     "id": 72,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 1858,
+     "y": 44,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 100
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../..####../..####../..####../...##.../........"
+      }
+     ]
+    },
+    {
+     "id": 73,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 527,
+     "y": 78,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 102
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 74,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 1818,
+     "y": 52,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 108
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 75,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 768,
+     "y": 88,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 112
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 76,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 333,
+     "y": 102,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 116
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 77,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 481,
+     "y": 94,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 118
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../.######./.######./...##..."
+      }
+     ]
+    },
+    {
+     "id": 78,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 2316,
+     "y": 104,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 118
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 79,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 558,
+     "y": 95,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 119
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "./#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../..../..../..../..../####/.##./..#."
+      }
+     ]
+    },
+    {
+     "id": 80,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 16,
+     "y": 111,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 125
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 81,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 120,
+     "y": 107,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 131
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "./#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../..../..../..../..../####/.##./..#."
+      }
+     ]
+    },
+    {
+     "id": 82,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 367,
+     "y": 110,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 134
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "./#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../..../..../..../..../####/.##./..#."
+      }
+     ]
+    },
+    {
+     "id": 83,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 73,
+     "y": 114,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 138
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../.######./.######./...##..."
+      }
+     ]
+    },
+    {
+     "id": 84,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 301,
+     "y": 129,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 143
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 85,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 251,
+     "y": 124,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 148
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "./#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../..../..../..../..../####/.##./..#."
+      }
+     ]
+    },
+    {
+     "id": 86,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 494,
+     "y": 138,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 162
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 87,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 109,
+     "y": 152,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 166
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 88,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 549,
+     "y": 143,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 167
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 89,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 1757,
+     "y": 153,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 167
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 90,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 1823,
+     "y": 154,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 168
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 91,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 2177,
+     "y": 270,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 284
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 92,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 1576,
+     "y": 260,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 284
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "./#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../..../..../..../..../####/.##./..#."
+      }
+     ]
+    },
+    {
+     "id": 93,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 2094,
+     "y": 278,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 292
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 94,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 2253,
+     "y": 269,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 293
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../.######./.######./...##..."
+      }
+     ]
+    },
+    {
+     "id": 95,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 1889,
+     "y": 237,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 293
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../..####../..####../..####../...##.../........"
+      }
+     ]
+    },
+    {
+     "id": 96,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 1646,
+     "y": 244,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 300
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../..####../..####../..####../...##.../........"
+      }
+     ]
+    },
+    {
+     "id": 97,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 1321,
+     "y": 286,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 300
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 98,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 1484,
+     "y": 279,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 303
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 99,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 1529,
+     "y": 279,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 303
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../.######./.######./...##..."
+      }
+     ]
+    },
+    {
+     "id": 100,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 942,
+     "y": 280,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 304
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 101,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 2023,
+     "y": 252,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 308
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../..####../..####../..####../...##.../........"
+      }
+     ]
+    },
+    {
+     "id": 102,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 88,
+     "y": 285,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 309
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 103,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 1687,
+     "y": 285,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 309
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../.######./.######./...##..."
+      }
+     ]
+    },
+    {
+     "id": 104,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 1582,
+     "y": 290,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 314
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 105,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 856,
+     "y": 293,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 317
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 106,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 628,
+     "y": 261,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 317
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../..####../..####../..####../...##.../........"
+      }
+     ]
+    },
+    {
+     "id": 107,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 1079,
+     "y": 303,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 317
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 108,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 391,
+     "y": 295,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 319
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "./#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../..../..../..../..../####/.##./..#."
+      }
+     ]
+    },
+    {
+     "id": 109,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 1009,
+     "y": 296,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 320
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 110,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 1176,
+     "y": 265,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 321
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../..####../..####../..####../...##.../........"
+      }
+     ]
+    },
+    {
+     "id": 111,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 1745,
+     "y": 266,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 322
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../..####../..####../..####../...##.../........"
+      }
+     ]
+    },
+    {
+     "id": 112,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 45,
+     "y": 298,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 322
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 113,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 2352,
+     "y": 299,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 323
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 114,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 589,
+     "y": 311,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 325
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 115,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 910,
+     "y": 304,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 328
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 116,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 1633,
+     "y": 306,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 330
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 117,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 111,
+     "y": 310,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 334
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../.######./.######./...##..."
+      }
+     ]
+    },
+    {
+     "id": 118,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 1511,
+     "y": 313,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 337
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../.######./.######./...##..."
+      }
+     ]
+    },
+    {
+     "id": 119,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 1783,
+     "y": 313,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 337
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 120,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 195,
+     "y": 323,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 337
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 121,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 2241,
+     "y": 313,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 337
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../.######./.######./...##..."
+      }
+     ]
+    },
+    {
+     "id": 122,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 240,
+     "y": 316,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 340
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "./#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../..../..../..../..../####/.##./..#."
+      }
+     ]
+    },
+    {
+     "id": 123,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 1840,
+     "y": 320,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 344
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "./#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../..../..../..../..../####/.##./..#."
+      }
+     ]
+    },
+    {
+     "id": 124,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 1565,
+     "y": 323,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 347
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "./#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../..../..../..../..../####/.##./..#."
+      }
+     ]
+    },
+    {
+     "id": 125,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 377,
+     "y": 294,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 350
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../..####../..####../..####../...##.../........"
+      }
+     ]
+    },
+    {
+     "id": 126,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 153,
+     "y": 331,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 355
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "./#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../..../..../..../..../####/.##./..#."
+      }
+     ]
+    },
+    {
+     "id": 127,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 1754,
+     "y": 334,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 358
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../.######./.######./...##..."
+      }
+     ]
+    },
+    {
+     "id": 128,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 2275,
+     "y": 309,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 365
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 129,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 611,
+     "y": 344,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 368
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 130,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 2004,
+     "y": 313,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 369
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../..####../..####../..####../...##.../........"
+      }
+     ]
+    },
+    {
+     "id": 131,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 1690,
+     "y": 347,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 371
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "./#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../..../..../..../..../####/.##./..#."
+      }
+     ]
+    },
+    {
+     "id": 132,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 60,
+     "y": 360,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 374
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 133,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 903,
+     "y": 356,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 380
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "./#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../..../..../..../..../####/.##./..#."
+      }
+     ]
+    },
+    {
+     "id": 134,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 1243,
+     "y": 358,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 382
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "./#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../..../..../..../..../####/.##./..#."
+      }
+     ]
+    },
+    {
+     "id": 135,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 1100,
+     "y": 359,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 383
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 136,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 102,
+     "y": 328,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 384
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../..####../..####../..####../...##.../........"
+      }
+     ]
+    },
+    {
+     "id": 137,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 305,
+     "y": 328,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 384
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 138,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 862,
+     "y": 375,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 389
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 139,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 379,
+     "y": 333,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 389
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 140,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 139,
+     "y": 335,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 391
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 141,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 805,
+     "y": 380,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 394
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 142,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 20,
+     "y": 370,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 394
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 143,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 1018,
+     "y": 339,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 395
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../..####../..####../..####../...##.../........"
+      }
+     ]
+    },
+    {
+     "id": 144,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 720,
+     "y": 343,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 399
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../..####../..####../..####../...##.../........"
+      }
+     ]
+    },
+    {
+     "id": 145,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 1988,
+     "y": 385,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 399
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 146,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 1815,
+     "y": 387,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 401
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 147,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 2145,
+     "y": 346,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 402
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 148,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 2332,
+     "y": 389,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 403
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 149,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 1421,
+     "y": 380,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 404
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "./#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../..../..../..../..../####/.##./..#."
+      }
+     ]
+    },
+    {
+     "id": 150,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 646,
+     "y": 381,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 405
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 151,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 751,
+     "y": 391,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 415
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 152,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 1678,
+     "y": 360,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 416
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 153,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 1083,
+     "y": 393,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 417
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 154,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 386,
+     "y": 404,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 418
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 155,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 848,
+     "y": 363,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 419
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../..####../..####../..####../...##.../........"
+      }
+     ]
+    },
+    {
+     "id": 156,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 561,
+     "y": 395,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 419
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 157,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 2042,
+     "y": 364,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 420
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../..####../..####../..####../...##.../........"
+      }
+     ]
+    },
+    {
+     "id": 158,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 903,
+     "y": 397,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 421
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 159,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 1267,
+     "y": 411,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 425
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 160,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 1509,
+     "y": 412,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 426
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 161,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 2305,
+     "y": 414,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 428
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 162,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 61,
+     "y": 416,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 430
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 163,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 1165,
+     "y": 375,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 431
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../..####../..####../..####../...##.../........"
+      }
+     ]
+    },
+    {
+     "id": 164,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 1983,
+     "y": 375,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 431
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 165,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 166,
+     "y": 377,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 433
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../..####../..####../..####../...##.../........"
+      }
+     ]
+    },
+    {
+     "id": 166,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 1122,
+     "y": 414,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 438
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../.######./.######./...##..."
+      }
+     ]
+    },
+    {
+     "id": 167,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 2236,
+     "y": 415,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 439
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 168,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 208,
+     "y": 416,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 440
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../.######./.######./...##..."
+      }
+     ]
+    },
+    {
+     "id": 169,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 1546,
+     "y": 427,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 441
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 170,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 2103,
+     "y": 427,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 441
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 171,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 676,
+     "y": 418,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 442
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "./#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../..../..../..../..../####/.##./..#."
+      }
+     ]
+    },
+    {
+     "id": 172,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 1309,
+     "y": 419,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 443
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../.######./.######./...##..."
+      }
+     ]
+    },
+    {
+     "id": 173,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 1822,
+     "y": 430,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 444
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 174,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 631,
+     "y": 421,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 445
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 175,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 1625,
+     "y": 392,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 448
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../..####../..####../..####../...##.../........"
+      }
+     ]
+    },
+    {
+     "id": 176,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 295,
+     "y": 427,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 451
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../.######./.######./...##..."
+      }
+     ]
+    },
+    {
+     "id": 177,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 963,
+     "y": 397,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 453
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 178,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 2150,
+     "y": 397,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 453
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../..####../..####../..####../...##.../........"
+      }
+     ]
+    },
+    {
+     "id": 179,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 336,
+     "y": 439,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 453
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 180,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 402,
+     "y": 440,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 454
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 181,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 1696,
+     "y": 433,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 457
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "./#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../..../..../..../..../####/.##./..#."
+      }
+     ]
+    },
+    {
+     "id": 182,
+     "name": "wdsGeroell",
+     "type": "moebel",
+     "x": 1492,
+     "y": 444,
+     "width": 20,
+     "height": 22,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 458
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 183,
+     "name": "dd6KaktusBluehend",
+     "type": "moebel",
+     "x": 874,
+     "y": 435,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 459
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 184,
+     "name": "dd6Saguaro",
+     "type": "moebel",
+     "x": 129,
+     "y": 404,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 460
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 185,
+     "name": "dd6KaktusKlein",
+     "type": "moebel",
+     "x": 1056,
+     "y": 436,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 460
       },
       {
        "name": "kollision",

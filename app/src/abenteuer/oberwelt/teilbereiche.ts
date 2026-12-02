@@ -12,7 +12,8 @@
  * gilt die Tiefe des ganzen Bildes. Der Rest des Bildes behält die Tiefe des Möbels (zeichentiefe.ts).
  * Die Bereiche überlappen sich nicht. Die Sperre bleibt die Maske des Bildes (`maske_fein`).
  * Sonderfälle: Mit Form aus dem Karteneditor (Drehung, Spiegeln, Maßstab, Zuschnitt) oder eigener
- * Tiefe aus der Karte bleibt das Bild ganz (eine Tiefe), wie bisher.
+ * Tiefe aus der Karte bleibt das Bild ganz (eine Tiefe), wie bisher. Flache Bilder (Tiefe 1 vom
+ * Kartenbau) teilen sich seit 2.12.2026 auch: Geländer von Brücken und Stegen (tiefeIstVorgabe).
  * Beispiel: Villa 144 × 208 auf (0, 0), Sortierlinie 206, Teilbereich [16, 0, 104, 182] mit Linie
  * 170 → Teil (16, 0, 88 × 182) mit Tiefe 170 und drei Restteile mit Tiefe 206.
  */
@@ -65,13 +66,28 @@ function ausschnitt([x0, y0, x1, y1]: Rechteck): Bildausschnitt {
   return { x: x0, y: y0, breite: x1 - x0, hoehe: y1 - y0 };
 }
 
+/**
+ * Ob die Tiefe aus der Karte nur eine Vorgabe des Kartenbaus ist und deshalb wie keine Angabe zählt.
+ * Vorgaben (pipeline/abenteuer/kartenbau.py): die Bildunterkante minus halbe Kachel und, für flache
+ * Bilder (Bodenebene oder ohne Kollision im Katalog), die Bodentiefe 1.
+ * Warum die Bodentiefe (Befund eines Helfers, 2.12.2026): Brücken, Stege und Bühnen liegen auf der
+ * Bodenebene, ihre Geländer und Holme sind Teilbereiche mit eigener Sortierlinie. Der Kartenbau
+ * schreibt solchen Bildern die Tiefe 1; galt nur die Unterkante als Vorgabe, blieben die Teilbereiche
+ * aus, und das südliche Geländer lag unter dem Helden, der auf der Brücke stand.
+ * Sonderfall: eine Ebene aus dem Karteneditor (Tiefe 1 + Ebene) ist eine eigene Tiefe.
+ * Beispiel: cc7Fussbruecke (Bodenebene) mit Tiefe 1 → true; Teppich mit Tiefe 3 → false.
+ */
+export function tiefeIstVorgabe(m: Moebel, kachel: number): boolean {
+  if (m.tiefe === undefined || m.tiefe === m.y + m.angabe.hoehe - kachel / 2) return true;
+  const flach = m.angabe.ebene === "boden" || !m.angabe.kollision;
+  return flach && m.tiefe === BODENTIEFE;
+}
+
 /** Die Teilbereiche, die für dieses Möbel gelten (ungeformt, ohne eigene Tiefe), sonst leer. */
 function geltende(m: Moebel, kachel: number): readonly Teilbereich[] {
   const bereiche = m.angabe.teilbereiche;
   if (!bereiche || bereiche.length === 0 || m.form) return [];
-  const vorgabe = m.y + m.angabe.hoehe - kachel / 2;
-  if (m.tiefe !== undefined && m.tiefe !== vorgabe) return [];
-  return bereiche;
+  return tiefeIstVorgabe(m, kachel) ? bereiche : [];
 }
 
 /**

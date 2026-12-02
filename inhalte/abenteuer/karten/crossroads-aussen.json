@@ -10816,12 +10816,12 @@
     },
     {
      "id": 67,
-     "name": "cr9PicknicktischLang",
+     "name": "rvPicknicktischLang",
      "type": "moebel",
      "x": 456,
-     "y": 465,
+     "y": 477,
      "width": 36,
-     "height": 36,
+     "height": 24,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -10843,18 +10843,23 @@
       {
        "name": "maske",
        "type": "string",
-       "value": ".../##./..."
+       "value": "###/###"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/#########.../#########.../#########.../#########.../#########.../............/............"
       }
      ]
     },
     {
      "id": 68,
-     "name": "cr9PicknicktischLang",
+     "name": "rvPicknicktischLang",
      "type": "moebel",
      "x": 456,
-     "y": 529,
+     "y": 541,
      "width": 36,
-     "height": 36,
+     "height": 24,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -10876,18 +10881,23 @@
       {
        "name": "maske",
        "type": "string",
-       "value": ".../##./..."
+       "value": "###/###"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/#########.../#########.../#########.../#########.../#########.../............/............"
       }
      ]
     },
     {
      "id": 69,
-     "name": "cr9PicknicktischLang",
+     "name": "rvPicknicktischLang",
      "type": "moebel",
      "x": 456,
-     "y": 657,
+     "y": 669,
      "width": 36,
-     "height": 36,
+     "height": 24,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -10909,7 +10919,12 @@
       {
        "name": "maske",
        "type": "string",
-       "value": ".../##./..."
+       "value": "###/###"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/#########.../#########.../#########.../#########.../#########.../............/............"
       }
      ]
     },

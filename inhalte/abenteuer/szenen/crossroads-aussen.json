@@ -200,21 +200,21 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "cr9PicknicktischLang",
-      "feld": [28, 28],
-      "versatz": [8, 17],
+      "moebel": "rvPicknicktischLang",
+      "feld": [28, 29],
+      "versatz": [8, 13],
       "massstab": 0.75
     },
     {
-      "moebel": "cr9PicknicktischLang",
-      "feld": [28, 32],
-      "versatz": [8, 17],
+      "moebel": "rvPicknicktischLang",
+      "feld": [28, 33],
+      "versatz": [8, 13],
       "massstab": 0.75
     },
     {
-      "moebel": "cr9PicknicktischLang",
-      "feld": [28, 40],
-      "versatz": [8, 17],
+      "moebel": "rvPicknicktischLang",
+      "feld": [28, 41],
+      "versatz": [8, 13],
       "massstab": 0.75
     },
     {

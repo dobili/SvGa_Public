@@ -1579,6 +1579,15 @@ Dachboden liegt unter dem Helden, wenn er sie betritt. Erweitert 10.88, ersetzt 
   (bauteilregeln.py): Rechtecke im Bild, steht der Fuß des Helden darin, wird er über dem ganzen
   Bild gezeichnet (`heldtiefe.ts`, `teilbereiche.ts bodenbereiche`); einfacher, aber ohne Geländer
   vor dem Helden. Teilbereiche, wo der Held vor einem Teil und hinter einem anderen steht.
+- **Teilbereiche flacher Bilder** (Befund 2.12.2026): Brücken, Stege und Bühnen der Bodenebene
+  (oder ohne Kollision) bekommen vom Kartenbau die Tiefe 1. Sie zählt wie die Vorgabe der
+  Bildunterkante (`tiefeIstVorgabe` in `teilbereiche.ts`, `heldtiefe.tiefe_ist_vorgabe`), die
+  Teilbereiche gelten also auch hier: Das Deck bleibt unter allen Figuren, das südliche Geländer
+  (Teilbereich mit seinem Fuß als Linie) liegt über dem Helden auf dem Deck, das nördliche (Linie an
+  seiner Oberkante) unter ihm. Eine Ebene aus dem Karteneditor (Tiefe 1 + Ebene) bleibt eine eigene
+  Tiefe, das Bild ganz. Die Z-Prüfung meldet „Geländer darunter“ (`gelaendertiefe.py`): Held auf
+  einem Bild, das man betritt, eine Sperrzelle der `maske_fein` (auch ohne Kollision) in den Spalten
+  seines Fußkörpers reicht bis eine Kachel unter seine Füße, und ihr Bildteil liegt unter ihm.
 - **Aufsätze flacher Bilder** (`aufsaetze`, Befund des Autors 2.12.2026: der Held stand auf dem
   Basketballkorb im Park von Maple Falls): Aufrechte Teile in einem flachen, deckenden Bild
   (Körbe im Spielfeld `mf6Basketballplatz`) liegen als eigene, freigestellte Bilder genau auf

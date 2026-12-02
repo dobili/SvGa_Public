@@ -49,11 +49,11 @@
     "aaaaaaaaaaaaaaaaaaaaa...................aaaaaahhhhaaaaaaaaaaaaaaaa.............aa......aaaa..........sssszzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz#",
     "#.........................................aaaahhhhaaaaaaaaaaaaaa...............aa........aaaaaaaaaaaaaaaaaaaaazzzzzzzzzzzzzzzzzzz...zzzzzzzzzzzzzzzppppppppppp.#",
     "#........................ddddddddd..........dd~~~~dd.........dddddddd..........aa.........aaaaaaaaaaaaaaaaaaaazzzzzzzzzzzzzzzzzzz...zzzzzzzzzzzzzzzppppppppppp.#",
-    "#d........dddddddddddddddddddddddddddd.....ddd~~~~dd.....ddddddddddddddddddaaaaaaddd........ddddddddddddaaaaaazzzzzzzzzzzzzzzzzzz........ppppppppppppppppppppp.#",
-    "#ddddddddddddddddddddddddwwwwwwwwwdddddddddddd~~~~dddddddddddwwwwwwwwddddddaaaaaaddddddddddddddddddddddd......zzzzzzzzzzzzzzzzzzz........ppppppppppppppppppppp.#",
-    "#dddddddddwwwwwwwwwwwwwwwwwwwwwwwwwwwwdddddwww~~~~wddddddwwwwwwwwwwwwwwwwwwwwwwwwwwwddddddddwwwwwwwwwwwww.....zzzzzzzzzzzzzzzzzzz........ppppppppppppppppppppp.#",
-    "#ddwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww~~~~wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.....zzzzzzzzzzzzzzzzzzz.................pppppppppppp.#",
-    "#dwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww~~~~wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.....zzzzzzzzzzzzzzzzzzz.................pppppppppppp.#",
+    "#d........dddddddddddddddddddddddddddd.....ddd~~~~dd.....ddddddddddddddddddaaaaaaddd........dddddddd....aaaaaazzzzzzzzzzzzzzzzzzz........ppppppppppppppppppppp.#",
+    "#ddddddddddddddddddddddddwwwwwwwwwdddddddddddd~~~~dddddddddddwwwwwwwwddddddaaaaaaddddddddddddddddddddd........zzzzzzzzzzzzzzzzzzz........ppppppppppppppppppppp.#",
+    "#dddddddddwwwwwwwwwwwwwwwwwwwwwwwwwwwwdddddwww~~~~wddddddwwwwwwwwwwwwwwwwwwwwwwwwwwwddddddddwwwwwwwwwwwd......zzzzzzzzzzzzzzzzzzz........ppppppppppppppppppppp.#",
+    "#ddwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww~~~~wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdd......zzzzzzzzzzzzzzzzzzz.................pppppppppppp.#",
+    "#dwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww~~~~wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwd.....zzzzzzzzzzzzzzzzzzz.................pppppppppppp.#",
     "#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#######################################################"
   ],
   "objekte": [
@@ -1126,51 +1126,51 @@
     },
     {
       "moebel": "ws5Erle",
-      "feld": [4, 9]
+      "feld": [5, 8]
     },
     {
       "moebel": "ws5BuschB",
-      "feld": [10, 9]
+      "feld": [17, 9]
     },
     {
       "moebel": "wsgBaum1",
-      "feld": [14, 8]
+      "feld": [19, 8]
     },
     {
       "moebel": "wsgBaum2",
-      "feld": [20, 8]
+      "feld": [22, 9]
     },
     {
       "moebel": "ws5BuschB",
-      "feld": [24, 9]
+      "feld": [25, 8]
     },
     {
       "moebel": "wsgBaum2",
-      "feld": [27, 9]
+      "feld": [36, 8]
     },
     {
       "moebel": "ws5BuschBreit",
-      "feld": [32, 9]
+      "feld": [39, 9]
     },
     {
       "moebel": "wsgBaum1",
-      "feld": [38, 8]
+      "feld": [46, 8]
     },
     {
       "moebel": "ws5Busch",
-      "feld": [44, 8]
+      "feld": [48, 9]
     },
     {
       "moebel": "wsgBaum1",
-      "feld": [50, 8]
+      "feld": [58, 8]
     },
     {
       "moebel": "ws5BuschBreit",
-      "feld": [53, 8]
+      "feld": [54, 9]
     },
     {
       "moebel": "ws5BuschBreit",
-      "feld": [58, 9]
+      "feld": [61, 9]
     },
     {
       "moebel": "ws5BuschBreit",

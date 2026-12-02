@@ -53,8 +53,8 @@
     "#tt...............ppppppppppppppppppppp.............pppp~~~~~~~~pp.............#",
     "#tt...............ppppppppppppppppppppp.............pppp~~~~~~~~pp.............#",
     "#tt...............ppppppppppppppppppppp.............pppp~~~~~~~~pp.............#",
-    "#tt...............ppppppppppppppppppppp.............pppp~~~~~~~~pp.............#",
-    "#tt...............ppppppppppppppppppppp.............pppp~~~~~~~~pp.............#",
+    "#tt....p..........ppppppppppppppppppppp.............pppp~~~~~~~~pp.............#",
+    "#tt....p......pp..ppppppppppppppppppppp.............pppp~~~~~~~~pp.............#",
     "#ttppppppppppppppppppppppppppppppppppppppppppppppppppppp~~~~~~~~pp.............#",
     "#ttppppppppppppppppppppppppppppppppppppppppppppppppppppp~~~~~~~~pp.............#",
     "#ttppp............pp................................pppp~~~~~~~~pp.............#",
@@ -515,27 +515,27 @@
     },
     {
       "moebel": "pd6SandsaeckeReihe",
-      "feld": [3, 7]
+      "feld": [5, 7]
     },
     {
       "moebel": "pd6SandsaeckeReihe",
-      "feld": [9, 7]
+      "feld": [15, 7]
     },
     {
       "moebel": "pd6SandsaeckeReihe",
-      "feld": [16, 7]
+      "feld": [17, 7]
     },
     {
       "moebel": "pd6SandsaeckeReihe",
-      "feld": [22, 7]
+      "feld": [19, 7]
     },
     {
       "moebel": "pd6SandsaeckeReihe",
-      "feld": [35, 7]
+      "feld": [37, 7]
     },
     {
       "moebel": "pd6SandsaeckeReihe",
-      "feld": [41, 7]
+      "feld": [45, 7]
     },
     {
       "moebel": "pd6SandsaeckeReihe",

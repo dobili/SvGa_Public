@@ -202,6 +202,26 @@ Fehler melden.
       PixelLab-Figuren aus Mappe 19 (außer Yusuf, siehe N2877); das Porträt im Gespräch ist
       vorerst aus der Figur geschnitten, die Gemini-Porträts folgen. Schon umgesetzt,
       Widerspruch genügt. **Antwort:** „N2875 ok“ oder was stört.
+- [ ] N2881. **Porträts der Bots (2.12.2026, 0.3.73):** Die 82 Bots (ohne Yusuf und Luis, die
+      nach deiner Neuzeichnung folgen) und die sechs neuen Statisten (Bademeister, Anglerin,
+      Hofhelfer, Holzfäller, Radlerin, Radler) haben jetzt Gemini-Porträts mit sechs Stimmungen,
+      passend zu ihrer Figur. Bitte ein paar Bots ansprechen und ansehen. Schon umgesetzt,
+      Widerspruch genügt. **Antwort:** „N2881 ok“ oder welches Porträt nicht passt.
+- [ ] N2882. **Geländer vor dem Helden (2.12.2026, 0.3.73):** Auf Brücken und Stegen (Fußbrücke
+      Cedar Creek, Holzbrücke Maple Falls, Steg Silicon Bay, Eisenbrücke Riverton, Bühnen der
+      Arena und des Jahrmarkts) liegt das vordere Geländer jetzt vor dem Helden, das hintere
+      hinter ihm; vorher stand er darauf. Noch offen: Man kann bis in die Geländerreihen laufen
+      (er steht dann dahinter); sie zu sperren ändert Wege und kommt mit der nächsten Runde.
+      **Antwort:** „N2882 ok“ oder was auffällt.
+- [ ] N2883. **Kartenblick Regionen 2 und 3 (2.12.2026, 0.3.73):** Alle Karten von Silicon Bay bis
+      Hochebene und von Summit City bis Capital Arena angesehen; 25 Karten verbessert: Raster und
+      Reihen aufgelöst (Parks in Silicon Bay, Bojen am Deich, Kakteen in Desert Springs und an
+      der Staubstraße, Wacholder an der Bergstraße), Wälder mit natürlichem Saum (Summit City,
+      Geysirbecken, Seeufer, Leuchtturm, Canyonrand), Ufer mit Buchten (Pelikaninsel, Bayou),
+      Wege zu Ladentüren in Port Delacroix, leere Picknicktische statt gedeckter ohne Gast in
+      Crossroads, Grünanlage in der Capital-Innenstadt, Seerosen ohne Wasserquadrat in Pinewood,
+      Grasinseln am Jahrmarkt abseits des Eingangs. Bitte ansehen. Schon umgesetzt, Widerspruch
+      genügt. **Antwort:** „N2883 ok“ oder was dir an einer Karte noch auffällt.
 - [ ] N2880. **Natur in den Karten (2.12.2026, 0.3.72):** Die gekauften „Nadelbäume“ waren
       glatte Kegel, die wie Büsche aussahen; dazu standen auf dem braunen Nadelboden 900 Bäume,
       Steine und Pilze mit grünem Graskreis. Jetzt gibt es 21 neue Gemini-Bilder: Fichten,

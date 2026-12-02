@@ -126,27 +126,27 @@
       "feld": [46, 32]
     },
     {
-      "moebel": "mf6Seerose1",
+      "moebel": "mf27Seerose1",
       "feld": [23, 37]
     },
     {
-      "moebel": "mf6Seerose2",
+      "moebel": "mf27Seerose2",
       "feld": [24, 38]
     },
     {
-      "moebel": "mf6Seerose3",
+      "moebel": "mf27Seerose3",
       "feld": [50, 36]
     },
     {
-      "moebel": "mf6Seerose1",
+      "moebel": "mf27Seerose1",
       "feld": [51, 37]
     },
     {
-      "moebel": "mf6Seerose2",
+      "moebel": "mf27Seerose2",
       "feld": [52, 36]
     },
     {
-      "moebel": "mf6Seerose3",
+      "moebel": "mf27Seerose3",
       "feld": [33, 41]
     },
     {
@@ -864,14 +864,7 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": [
-    "natur",
-    "einfach",
-    "laendlich",
-    "landhaus",
-    "klassisch",
-    "rustikal"
-  ],
+  "stil": ["natur", "einfach", "laendlich", "landhaus", "klassisch", "rustikal"],
   "ufer": "strand",
   "wasserton": "see",
   "sperren": [

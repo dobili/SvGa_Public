@@ -479,8 +479,7 @@
     },
     {
       "moebel": "wds6Wacholder",
-      "feld": [16, 75],
-      "versatz": [0, 16]
+      "feld": [18, 77]
     },
     {
       "moebel": "wds6PinieB",
@@ -539,7 +538,7 @@
     },
     {
       "moebel": "wds6Wacholder",
-      "feld": [22, 77]
+      "feld": [24, 75]
     },
     {
       "moebel": "wds6Brocken",
@@ -559,8 +558,7 @@
     },
     {
       "moebel": "wds6Wacholder",
-      "feld": [11, 75],
-      "versatz": [0, 16]
+      "feld": [4, 78]
     },
     {
       "moebel": "wds6Brocken",
@@ -639,11 +637,11 @@
     },
     {
       "moebel": "wds6Brocken",
-      "feld": [11, 126]
+      "feld": [13, 124]
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [28, 127],
+      "feld": [30, 124],
       "massstab": 0.75,
       "spiegeln": true
     },
@@ -655,7 +653,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [19, 127],
+      "feld": [16, 127],
       "massstab": 0.75,
       "spiegeln": true
     },
@@ -667,7 +665,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [23, 127],
+      "feld": [21, 124],
       "massstab": 0.75,
       "spiegeln": true
     },
@@ -693,7 +691,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [5, 127],
+      "feld": [4, 126],
       "massstab": 0.75,
       "spiegeln": true
     },
@@ -1645,7 +1643,7 @@
     },
     {
       "moebel": "wds6KaktusBluehend",
-      "feld": [21, 110],
+      "feld": [16, 116],
       "versatz": [-4, 0]
     },
     {
@@ -1702,7 +1700,7 @@
     },
     {
       "moebel": "wds6KaktusKlein",
-      "feld": [1, 126],
+      "feld": [2, 124],
       "versatz": [4, 0]
     },
     {
@@ -1717,7 +1715,7 @@
     },
     {
       "moebel": "wds6KaktusKlein",
-      "feld": [31, 126]
+      "feld": [34, 125]
     },
     {
       "moebel": "wds6KaktusKlein",

@@ -33,15 +33,15 @@
     "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeeennnnnnnnnnnnnnnnnneeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeennnnn~~~nnnnnnnnnneeeeeeenn#",
     "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeeeennnnnnnnnneeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeeeeen~~nnnnnneeeeeeeennnnn#",
     "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeeehhhheeeeeeeeennnnnnnn#",
-    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeeeeeeee....nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneehhhheeeeennnnnnnnnnnn#",
+    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneehhhheeeeennnnnnnnnnnn#",
+    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn..........nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnnnnnnnnnnnnnnn#",
+    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn............nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnnnnnnnnnnnnnnn#",
     "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn................nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnnnnnnnnnnnnnnn#",
-    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...................nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnnnnnnnnnnnnnnn#",
-    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn....................nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnnnnnnnnnnnnnnn#",
-    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...................nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnnnnnnnnnnnnnnn#",
-    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...................nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~~nnnnnnnnnnnnnnnnn#",
-    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn................nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnnnnnnnnnnnnnnnn#",
-    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.............nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~~nnnnnnnnnnnnnnnnnn#",
-    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn............nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~~nnnnnnnnnnnnnnnnnnn#",
+    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn..................nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnnnnnnnnnnnnnnn#",
+    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...................nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~~nnnnnnnnnnnnnnnnn#",
+    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...................nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~nnnnnnnnnnnnnnnnnn#",
+    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.................nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~~nnnnnnnnnnnnnnnnnn#",
+    "#nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...............nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~~nnnnnnnnnnnnnnnnnnn#",
     "###############################################################################################################################~~#####################"
   ],
   "objekte": [
@@ -1635,6 +1635,36 @@
     {
       "moebel": "ntHeidelbeere",
       "feld": [125, 28]
+    },
+    {
+      "moebel": "ntSaemling",
+      "feld": [54, 20],
+      "versatz": [6, 13]
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [62, 21],
+      "versatz": [9, 3]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [51, 22],
+      "versatz": [8, 2]
+    },
+    {
+      "moebel": "ntSaemling",
+      "feld": [52, 23],
+      "versatz": [3, 13]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [68, 22],
+      "versatz": [10, 12]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [69, 23],
+      "versatz": [8, 12]
     }
   ],
   "ausloeser": [
@@ -1813,14 +1843,7 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": [
-    "natur",
-    "einfach",
-    "laendlich",
-    "landhaus",
-    "klassisch",
-    "rustikal"
-  ],
+  "stil": ["natur", "einfach", "laendlich", "landhaus", "klassisch", "rustikal"],
   "wasserton": "bach",
   "sperren": [
     [1, 4],

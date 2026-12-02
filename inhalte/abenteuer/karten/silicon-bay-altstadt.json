@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 221,
+ "nextobjectid": 224,
  "layers": [
   {
    "id": 1,
@@ -16370,7 +16370,7 @@
      "id": 174,
      "name": "wg4Laubbaum",
      "type": "moebel",
-     "x": 80,
+     "x": 48,
      "y": 816,
      "width": 64,
      "height": 64,
@@ -16393,8 +16393,8 @@
      "id": 175,
      "name": "wg4Laubbaum",
      "type": "moebel",
-     "x": 384,
-     "y": 816,
+     "x": 336,
+     "y": 832,
      "width": 64,
      "height": 64,
      "rotation": 0,
@@ -16403,7 +16403,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 872
+       "value": 888
       },
       {
        "name": "kollision",
@@ -16416,7 +16416,7 @@
      "id": 176,
      "name": "wg4Laubbaum",
      "type": "moebel",
-     "x": 800,
+     "x": 848,
      "y": 816,
      "width": 64,
      "height": 64,
@@ -16439,8 +16439,8 @@
      "id": 177,
      "name": "wg4Laubbaum",
      "type": "moebel",
-     "x": 1024,
-     "y": 816,
+     "x": 1056,
+     "y": 832,
      "width": 64,
      "height": 64,
      "rotation": 0,
@@ -16449,7 +16449,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 872
+       "value": 888
       },
       {
        "name": "kollision",
@@ -16576,7 +16576,7 @@
      "id": 181,
      "name": "wg4Busch",
      "type": "moebel",
-     "x": 176,
+     "x": 112,
      "y": 848,
      "width": 32,
      "height": 32,
@@ -16599,7 +16599,7 @@
      "id": 182,
      "name": "wg4Busch",
      "type": "moebel",
-     "x": 480,
+     "x": 512,
      "y": 848,
      "width": 32,
      "height": 32,
@@ -16622,7 +16622,7 @@
      "id": 183,
      "name": "wg4Busch",
      "type": "moebel",
-     "x": 928,
+     "x": 1008,
      "y": 848,
      "width": 32,
      "height": 32,
@@ -16852,7 +16852,7 @@
      "id": 193,
      "name": "wg4Busch",
      "type": "moebel",
-     "x": 256,
+     "x": 384,
      "y": 848,
      "width": 32,
      "height": 32,
@@ -16875,7 +16875,7 @@
      "id": 194,
      "name": "wg4Busch",
      "type": "moebel",
-     "x": 576,
+     "x": 768,
      "y": 848,
      "width": 32,
      "height": 32,
@@ -16898,8 +16898,8 @@
      "id": 195,
      "name": "wg4Busch",
      "type": "moebel",
-     "x": 672,
-     "y": 848,
+     "x": 896,
+     "y": 832,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -16908,7 +16908,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 872
+       "value": 856
       },
       {
        "name": "kollision",
@@ -17489,6 +17489,75 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      }
+     ]
+    },
+    {
+     "id": 221,
+     "name": "wg4Busch",
+     "type": "moebel",
+     "x": 224,
+     "y": 848,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 872
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 222,
+     "name": "wg4Gras",
+     "type": "moebel",
+     "x": 624,
+     "y": 864,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 223,
+     "name": "wg4Gras",
+     "type": "moebel",
+     "x": 688,
+     "y": 864,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
       }
      ]
     }

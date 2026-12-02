@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 196,
+ "nextobjectid": 226,
  "layers": [
   {
    "id": 1,
@@ -16810,29 +16810,6 @@
     },
     {
      "id": 62,
-     "name": "cc4Nadelbaum",
-     "type": "moebel",
-     "x": 320,
-     "y": 16,
-     "width": 32,
-     "height": 48,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 56
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 63,
      "name": "cc4NadelbaumB",
      "type": "moebel",
      "x": 144,
@@ -16855,7 +16832,7 @@
      ]
     },
     {
-     "id": 64,
+     "id": 63,
      "name": "wg4Kegelbaum",
      "type": "moebel",
      "x": 400,
@@ -16878,191 +16855,7 @@
      ]
     },
     {
-     "id": 65,
-     "name": "cc4Nadelbaum",
-     "type": "moebel",
-     "x": 160,
-     "y": 16,
-     "width": 32,
-     "height": 48,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 56
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 66,
-     "name": "cc4NadelbaumB",
-     "type": "moebel",
-     "x": 80,
-     "y": 96,
-     "width": 32,
-     "height": 48,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 136
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 67,
-     "name": "cc4Nadelbaum",
-     "type": "moebel",
-     "x": 32,
-     "y": 48,
-     "width": 32,
-     "height": 48,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 88
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 68,
-     "name": "cc4Nadelbaum",
-     "type": "moebel",
-     "x": 256,
-     "y": 128,
-     "width": 32,
-     "height": 48,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 168
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 69,
-     "name": "cc4NadelbaumB",
-     "type": "moebel",
-     "x": 80,
-     "y": 16,
-     "width": 32,
-     "height": 48,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 56
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 70,
-     "name": "cc4NadelbaumB",
-     "type": "moebel",
-     "x": 288,
-     "y": 80,
-     "width": 32,
-     "height": 48,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 120
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 71,
-     "name": "cc4NadelbaumB",
-     "type": "moebel",
-     "x": 176,
-     "y": 96,
-     "width": 32,
-     "height": 48,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 136
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 72,
-     "name": "cc4NadelbaumB",
-     "type": "moebel",
-     "x": 16,
-     "y": 112,
-     "width": 32,
-     "height": 48,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 152
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 73,
+     "id": 64,
      "name": "wg4Kegelbaum",
      "type": "moebel",
      "x": 256,
@@ -17085,53 +16878,7 @@
      ]
     },
     {
-     "id": 74,
-     "name": "cc4NadelbaumB",
-     "type": "moebel",
-     "x": 352,
-     "y": 64,
-     "width": 32,
-     "height": 48,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 104
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 75,
-     "name": "cc4NadelbaumB",
-     "type": "moebel",
-     "x": 128,
-     "y": 64,
-     "width": 32,
-     "height": 48,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 104
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 76,
+     "id": 65,
      "name": "cc4Nadelbaum",
      "type": "moebel",
      "x": 80,
@@ -17154,7 +16901,7 @@
      ]
     },
     {
-     "id": 77,
+     "id": 66,
      "name": "cc4Nadelbaum",
      "type": "moebel",
      "x": 368,
@@ -17177,7 +16924,7 @@
      ]
     },
     {
-     "id": 78,
+     "id": 67,
      "name": "cc4NadelbaumB",
      "type": "moebel",
      "x": 416,
@@ -17200,7 +16947,7 @@
      ]
     },
     {
-     "id": 79,
+     "id": 68,
      "name": "wg4Kegelbaum",
      "type": "moebel",
      "x": 96,
@@ -17223,7 +16970,7 @@
      ]
     },
     {
-     "id": 80,
+     "id": 69,
      "name": "wg4Kegelbaum",
      "type": "moebel",
      "x": 416,
@@ -17246,7 +16993,7 @@
      ]
     },
     {
-     "id": 81,
+     "id": 70,
      "name": "cc4Nadelbaum",
      "type": "moebel",
      "x": 320,
@@ -17269,7 +17016,7 @@
      ]
     },
     {
-     "id": 82,
+     "id": 71,
      "name": "cc4Nadelbaum",
      "type": "moebel",
      "x": 192,
@@ -17292,7 +17039,7 @@
      ]
     },
     {
-     "id": 83,
+     "id": 72,
      "name": "cc4NadelbaumB",
      "type": "moebel",
      "x": 240,
@@ -17315,7 +17062,7 @@
      ]
     },
     {
-     "id": 84,
+     "id": 73,
      "name": "cc4Nadelbaum",
      "type": "moebel",
      "x": 112,
@@ -17338,7 +17085,7 @@
      ]
     },
     {
-     "id": 85,
+     "id": 74,
      "name": "cc4NadelbaumB",
      "type": "moebel",
      "x": 368,
@@ -17361,7 +17108,7 @@
      ]
     },
     {
-     "id": 86,
+     "id": 75,
      "name": "cc4Nadelbaum",
      "type": "moebel",
      "x": 416,
@@ -17384,7 +17131,7 @@
      ]
     },
     {
-     "id": 87,
+     "id": 76,
      "name": "cc4Nadelbaum",
      "type": "moebel",
      "x": 224,
@@ -17407,7 +17154,7 @@
      ]
     },
     {
-     "id": 88,
+     "id": 77,
      "name": "cc4Nadelbaum",
      "type": "moebel",
      "x": 176,
@@ -17430,7 +17177,7 @@
      ]
     },
     {
-     "id": 89,
+     "id": 78,
      "name": "wg4Kegelbaum",
      "type": "moebel",
      "x": 416,
@@ -17453,7 +17200,7 @@
      ]
     },
     {
-     "id": 90,
+     "id": 79,
      "name": "cc4Nadelbaum",
      "type": "moebel",
      "x": 432,
@@ -17476,7 +17223,7 @@
      ]
     },
     {
-     "id": 91,
+     "id": 80,
      "name": "cc4NadelbaumB",
      "type": "moebel",
      "x": 352,
@@ -17499,7 +17246,7 @@
      ]
     },
     {
-     "id": 92,
+     "id": 81,
      "name": "cc4NadelbaumB",
      "type": "moebel",
      "x": 80,
@@ -17522,7 +17269,7 @@
      ]
     },
     {
-     "id": 93,
+     "id": 82,
      "name": "cc4NadelbaumB",
      "type": "moebel",
      "x": 32,
@@ -17545,7 +17292,7 @@
      ]
     },
     {
-     "id": 94,
+     "id": 83,
      "name": "cc4Nadelbaum",
      "type": "moebel",
      "x": 304,
@@ -17568,7 +17315,7 @@
      ]
     },
     {
-     "id": 95,
+     "id": 84,
      "name": "cc4Nadelbaum",
      "type": "moebel",
      "x": 16,
@@ -17591,7 +17338,7 @@
      ]
     },
     {
-     "id": 96,
+     "id": 85,
      "name": "wg4Kegelbaum",
      "type": "moebel",
      "x": 272,
@@ -17614,7 +17361,7 @@
      ]
     },
     {
-     "id": 97,
+     "id": 86,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 288,
@@ -17637,7 +17384,7 @@
      ]
     },
     {
-     "id": 98,
+     "id": 87,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 432,
@@ -17660,7 +17407,7 @@
      ]
     },
     {
-     "id": 99,
+     "id": 88,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 96,
@@ -17683,7 +17430,7 @@
      ]
     },
     {
-     "id": 100,
+     "id": 89,
      "name": "wg4Wildblumen",
      "type": "moebel",
      "x": 144,
@@ -17706,7 +17453,7 @@
      ]
     },
     {
-     "id": 101,
+     "id": 90,
      "name": "wg4Wildblumen",
      "type": "moebel",
      "x": 192,
@@ -17729,7 +17476,7 @@
      ]
     },
     {
-     "id": 102,
+     "id": 91,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 224,
@@ -17752,7 +17499,7 @@
      ]
     },
     {
-     "id": 103,
+     "id": 92,
      "name": "wg4Wildblumen",
      "type": "moebel",
      "x": 80,
@@ -17775,7 +17522,7 @@
      ]
     },
     {
-     "id": 104,
+     "id": 93,
      "name": "wg4Wildblumen",
      "type": "moebel",
      "x": 80,
@@ -17798,7 +17545,7 @@
      ]
     },
     {
-     "id": 105,
+     "id": 94,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 256,
@@ -17821,7 +17568,7 @@
      ]
     },
     {
-     "id": 106,
+     "id": 95,
      "name": "wg4Wildblumen",
      "type": "moebel",
      "x": 304,
@@ -17844,7 +17591,7 @@
      ]
     },
     {
-     "id": 107,
+     "id": 96,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 144,
@@ -17867,7 +17614,7 @@
      ]
     },
     {
-     "id": 108,
+     "id": 97,
      "name": "sx30WildblumeGelb",
      "type": "moebel",
      "x": 128,
@@ -17890,7 +17637,7 @@
      ]
     },
     {
-     "id": 109,
+     "id": 98,
      "name": "sx30WildblumeGelb",
      "type": "moebel",
      "x": 352,
@@ -17913,7 +17660,7 @@
      ]
     },
     {
-     "id": 110,
+     "id": 99,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 144,
@@ -17936,7 +17683,7 @@
      ]
     },
     {
-     "id": 111,
+     "id": 100,
      "name": "wg4Wildblumen",
      "type": "moebel",
      "x": 112,
@@ -17959,7 +17706,7 @@
      ]
     },
     {
-     "id": 112,
+     "id": 101,
      "name": "wg4Wildblumen",
      "type": "moebel",
      "x": 400,
@@ -17982,7 +17729,7 @@
      ]
     },
     {
-     "id": 113,
+     "id": 102,
      "name": "wg4Wildblumen",
      "type": "moebel",
      "x": 368,
@@ -18005,7 +17752,7 @@
      ]
     },
     {
-     "id": 114,
+     "id": 103,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 256,
@@ -18028,7 +17775,7 @@
      ]
     },
     {
-     "id": 115,
+     "id": 104,
      "name": "wg4Wildblumen",
      "type": "moebel",
      "x": 128,
@@ -18051,7 +17798,7 @@
      ]
     },
     {
-     "id": 116,
+     "id": 105,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 112,
@@ -18074,7 +17821,7 @@
      ]
     },
     {
-     "id": 117,
+     "id": 106,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 112,
@@ -18097,7 +17844,7 @@
      ]
     },
     {
-     "id": 118,
+     "id": 107,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 96,
@@ -18120,7 +17867,7 @@
      ]
     },
     {
-     "id": 119,
+     "id": 108,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 144,
@@ -18143,7 +17890,7 @@
      ]
     },
     {
-     "id": 120,
+     "id": 109,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 176,
@@ -18166,7 +17913,7 @@
      ]
     },
     {
-     "id": 121,
+     "id": 110,
      "name": "wg4Wildblumen",
      "type": "moebel",
      "x": 48,
@@ -18189,7 +17936,7 @@
      ]
     },
     {
-     "id": 122,
+     "id": 111,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 48,
@@ -18212,7 +17959,7 @@
      ]
     },
     {
-     "id": 123,
+     "id": 112,
      "name": "sx30WildblumeGelb",
      "type": "moebel",
      "x": 176,
@@ -18235,7 +17982,7 @@
      ]
     },
     {
-     "id": 124,
+     "id": 113,
      "name": "wg4Wildblumen",
      "type": "moebel",
      "x": 256,
@@ -18258,7 +18005,7 @@
      ]
     },
     {
-     "id": 125,
+     "id": 114,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 336,
@@ -18281,7 +18028,7 @@
      ]
     },
     {
-     "id": 126,
+     "id": 115,
      "name": "sx30WildblumeGelb",
      "type": "moebel",
      "x": 64,
@@ -18304,7 +18051,7 @@
      ]
     },
     {
-     "id": 127,
+     "id": 116,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 352,
@@ -18327,7 +18074,7 @@
      ]
     },
     {
-     "id": 128,
+     "id": 117,
      "name": "sx30WildblumeGelb",
      "type": "moebel",
      "x": 64,
@@ -18350,7 +18097,7 @@
      ]
     },
     {
-     "id": 129,
+     "id": 118,
      "name": "wg4Wildblumen",
      "type": "moebel",
      "x": 160,
@@ -18373,7 +18120,7 @@
      ]
     },
     {
-     "id": 130,
+     "id": 119,
      "name": "sx30WildblumeGelb",
      "type": "moebel",
      "x": 64,
@@ -18396,7 +18143,7 @@
      ]
     },
     {
-     "id": 131,
+     "id": 120,
      "name": "sx30WildblumeGelb",
      "type": "moebel",
      "x": 32,
@@ -18419,7 +18166,7 @@
      ]
     },
     {
-     "id": 132,
+     "id": 121,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 336,
@@ -18442,7 +18189,7 @@
      ]
     },
     {
-     "id": 133,
+     "id": 122,
      "name": "wg4Wildblumen",
      "type": "moebel",
      "x": 64,
@@ -18465,7 +18212,7 @@
      ]
     },
     {
-     "id": 134,
+     "id": 123,
      "name": "wg4Wildblumen",
      "type": "moebel",
      "x": 288,
@@ -18488,7 +18235,7 @@
      ]
     },
     {
-     "id": 135,
+     "id": 124,
      "name": "sx30WildblumeGelb",
      "type": "moebel",
      "x": 416,
@@ -18511,7 +18258,7 @@
      ]
     },
     {
-     "id": 136,
+     "id": 125,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 64,
@@ -18534,7 +18281,7 @@
      ]
     },
     {
-     "id": 137,
+     "id": 126,
      "name": "sx30WildblumeGelb",
      "type": "moebel",
      "x": 144,
@@ -18557,7 +18304,7 @@
      ]
     },
     {
-     "id": 138,
+     "id": 127,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 448,
@@ -18580,7 +18327,7 @@
      ]
     },
     {
-     "id": 139,
+     "id": 128,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 256,
@@ -18603,7 +18350,7 @@
      ]
     },
     {
-     "id": 140,
+     "id": 129,
      "name": "sx30WildblumeGelb",
      "type": "moebel",
      "x": 176,
@@ -18626,7 +18373,7 @@
      ]
     },
     {
-     "id": 141,
+     "id": 130,
      "name": "wg4Wildblumen",
      "type": "moebel",
      "x": 288,
@@ -18649,7 +18396,7 @@
      ]
     },
     {
-     "id": 142,
+     "id": 131,
      "name": "sx30WildblumeGelb",
      "type": "moebel",
      "x": 256,
@@ -18672,7 +18419,7 @@
      ]
     },
     {
-     "id": 143,
+     "id": 132,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 352,
@@ -18695,7 +18442,7 @@
      ]
     },
     {
-     "id": 144,
+     "id": 133,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 96,
@@ -18718,7 +18465,7 @@
      ]
     },
     {
-     "id": 145,
+     "id": 134,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 304,
@@ -18741,7 +18488,7 @@
      ]
     },
     {
-     "id": 146,
+     "id": 135,
      "name": "wg4Wildblumen",
      "type": "moebel",
      "x": 432,
@@ -18764,7 +18511,7 @@
      ]
     },
     {
-     "id": 147,
+     "id": 136,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 448,
@@ -18787,7 +18534,7 @@
      ]
     },
     {
-     "id": 148,
+     "id": 137,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 288,
@@ -18810,7 +18557,7 @@
      ]
     },
     {
-     "id": 149,
+     "id": 138,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 304,
@@ -18833,7 +18580,7 @@
      ]
     },
     {
-     "id": 150,
+     "id": 139,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 448,
@@ -18856,7 +18603,7 @@
      ]
     },
     {
-     "id": 151,
+     "id": 140,
      "name": "sx30WildblumeGelb",
      "type": "moebel",
      "x": 416,
@@ -18879,7 +18626,7 @@
      ]
     },
     {
-     "id": 152,
+     "id": 141,
      "name": "wg4Wildblumen",
      "type": "moebel",
      "x": 432,
@@ -18902,7 +18649,7 @@
      ]
     },
     {
-     "id": 153,
+     "id": 142,
      "name": "sx30WildblumeGelb",
      "type": "moebel",
      "x": 288,
@@ -18925,7 +18672,7 @@
      ]
     },
     {
-     "id": 154,
+     "id": 143,
      "name": "cr8Finkenzeichen",
      "type": "moebel",
      "x": 240,
@@ -18948,7 +18695,7 @@
      ]
     },
     {
-     "id": 155,
+     "id": 144,
      "name": "by6StegLaengs3",
      "type": "moebel",
      "x": 160,
@@ -18971,7 +18718,7 @@
      ]
     },
     {
-     "id": 156,
+     "id": 145,
      "name": "by6StegLaengs3",
      "type": "moebel",
      "x": 192,
@@ -18994,7 +18741,7 @@
      ]
     },
     {
-     "id": 157,
+     "id": 146,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 160,
@@ -19017,7 +18764,7 @@
      ]
     },
     {
-     "id": 158,
+     "id": 147,
      "name": "sx9GeysirKlein",
      "type": "moebel",
      "x": 160,
@@ -19040,7 +18787,7 @@
      ]
     },
     {
-     "id": 159,
+     "id": 148,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 256,
@@ -19063,7 +18810,7 @@
      ]
     },
     {
-     "id": 160,
+     "id": 149,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 64,
@@ -19086,7 +18833,7 @@
      ]
     },
     {
-     "id": 161,
+     "id": 150,
      "name": "sx9GeysirKlein",
      "type": "moebel",
      "x": 128,
@@ -19109,7 +18856,7 @@
      ]
     },
     {
-     "id": 162,
+     "id": 151,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 336,
@@ -19132,7 +18879,7 @@
      ]
     },
     {
-     "id": 163,
+     "id": 152,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 96,
@@ -19155,7 +18902,7 @@
      ]
     },
     {
-     "id": 164,
+     "id": 153,
      "name": "sx9GeysirKlein",
      "type": "moebel",
      "x": 32,
@@ -19178,7 +18925,7 @@
      ]
     },
     {
-     "id": 165,
+     "id": 154,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 176,
@@ -19201,7 +18948,7 @@
      ]
     },
     {
-     "id": 166,
+     "id": 155,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 288,
@@ -19224,7 +18971,7 @@
      ]
     },
     {
-     "id": 167,
+     "id": 156,
      "name": "sx9GeysirKlein",
      "type": "moebel",
      "x": 224,
@@ -19247,7 +18994,7 @@
      ]
     },
     {
-     "id": 168,
+     "id": 157,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 144,
@@ -19270,7 +19017,7 @@
      ]
     },
     {
-     "id": 169,
+     "id": 158,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 64,
@@ -19293,7 +19040,7 @@
      ]
     },
     {
-     "id": 170,
+     "id": 159,
      "name": "sx9GeysirKlein",
      "type": "moebel",
      "x": 32,
@@ -19316,7 +19063,7 @@
      ]
     },
     {
-     "id": 171,
+     "id": 160,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 96,
@@ -19339,7 +19086,7 @@
      ]
     },
     {
-     "id": 172,
+     "id": 161,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 32,
@@ -19362,7 +19109,7 @@
      ]
     },
     {
-     "id": 173,
+     "id": 162,
      "name": "sx9GeysirKlein",
      "type": "moebel",
      "x": 112,
@@ -19385,7 +19132,7 @@
      ]
     },
     {
-     "id": 174,
+     "id": 163,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 144,
@@ -19408,7 +19155,7 @@
      ]
     },
     {
-     "id": 175,
+     "id": 164,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 400,
@@ -19431,7 +19178,7 @@
      ]
     },
     {
-     "id": 176,
+     "id": 165,
      "name": "sx9GeysirKlein",
      "type": "moebel",
      "x": 336,
@@ -19454,7 +19201,7 @@
      ]
     },
     {
-     "id": 177,
+     "id": 166,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 80,
@@ -19477,7 +19224,7 @@
      ]
     },
     {
-     "id": 178,
+     "id": 167,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 256,
@@ -19500,7 +19247,7 @@
      ]
     },
     {
-     "id": 179,
+     "id": 168,
      "name": "sx9GeysirKlein",
      "type": "moebel",
      "x": 384,
@@ -19523,7 +19270,7 @@
      ]
     },
     {
-     "id": 180,
+     "id": 169,
      "name": "sx7Geysir",
      "type": "moebel",
      "x": 32,
@@ -19546,7 +19293,7 @@
      ]
     },
     {
-     "id": 181,
+     "id": 170,
      "name": "sx9Bison",
      "type": "moebel",
      "x": 240,
@@ -19569,7 +19316,7 @@
      ]
     },
     {
-     "id": 182,
+     "id": 171,
      "name": "sx9BisonLiegend",
      "type": "moebel",
      "x": 304,
@@ -19592,7 +19339,7 @@
      ]
     },
     {
-     "id": 183,
+     "id": 172,
      "name": "sx9Bison",
      "type": "moebel",
      "x": 368,
@@ -19615,7 +19362,7 @@
      ]
     },
     {
-     "id": 184,
+     "id": 173,
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 64,
@@ -19653,7 +19400,7 @@
      ]
     },
     {
-     "id": 185,
+     "id": 174,
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 48,
@@ -19691,7 +19438,7 @@
      ]
     },
     {
-     "id": 186,
+     "id": 175,
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 48,
@@ -19729,7 +19476,7 @@
      ]
     },
     {
-     "id": 187,
+     "id": 176,
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 112,
@@ -19767,7 +19514,7 @@
      ]
     },
     {
-     "id": 188,
+     "id": 177,
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 48,
@@ -19805,7 +19552,7 @@
      ]
     },
     {
-     "id": 189,
+     "id": 178,
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 128,
@@ -19843,7 +19590,7 @@
      ]
     },
     {
-     "id": 190,
+     "id": 179,
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 128,
@@ -19881,7 +19628,7 @@
      ]
     },
     {
-     "id": 191,
+     "id": 180,
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 96,
@@ -19919,7 +19666,7 @@
      ]
     },
     {
-     "id": 192,
+     "id": 181,
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 128,
@@ -19957,7 +19704,7 @@
      ]
     },
     {
-     "id": 193,
+     "id": 182,
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 336,
@@ -19995,7 +19742,7 @@
      ]
     },
     {
-     "id": 194,
+     "id": 183,
      "name": "sx9BisonLiegend",
      "type": "moebel",
      "x": 64,
@@ -20018,7 +19765,7 @@
      ]
     },
     {
-     "id": 195,
+     "id": 184,
      "name": "sx9Bison",
      "type": "moebel",
      "x": 96,
@@ -20037,6 +19784,1204 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      }
+     ]
+    },
+    {
+     "id": 185,
+     "name": "ntFarn",
+     "type": "moebel",
+     "x": 99,
+     "y": 8,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 186,
+     "name": "ntHeidelbeere",
+     "type": "moebel",
+     "x": 52,
+     "y": 30,
+     "width": 32,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 187,
+     "name": "ntHeidelbeere",
+     "type": "moebel",
+     "x": 439,
+     "y": 35,
+     "width": 32,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 188,
+     "name": "cc4Nadelbaum",
+     "type": "moebel",
+     "x": 90,
+     "y": 9,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 49
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../...###../...###.."
+      }
+     ]
+    },
+    {
+     "id": 189,
+     "name": "ntFarn",
+     "type": "moebel",
+     "x": 288,
+     "y": 30,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 190,
+     "name": "ntFarn",
+     "type": "moebel",
+     "x": 145,
+     "y": 32,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 191,
+     "name": "ntFichte",
+     "type": "moebel",
+     "x": 65,
+     "y": 5,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 61
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
+      }
+     ]
+    },
+    {
+     "id": 192,
+     "name": "pw7Tanne",
+     "type": "moebel",
+     "x": 186,
+     "y": 6,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 62
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
+      }
+     ]
+    },
+    {
+     "id": 193,
+     "name": "ntFichte",
+     "type": "moebel",
+     "x": 405,
+     "y": 8,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 64
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 194,
+     "name": "ntFichte",
+     "type": "moebel",
+     "x": 294,
+     "y": 8,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 64
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
+      }
+     ]
+    },
+    {
+     "id": 195,
+     "name": "ntHeidelbeere",
+     "type": "moebel",
+     "x": 276,
+     "y": 58,
+     "width": 32,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 196,
+     "name": "ntHeidelbeere",
+     "type": "moebel",
+     "x": 123,
+     "y": 59,
+     "width": 32,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 197,
+     "name": "pw7Tanne",
+     "type": "moebel",
+     "x": 379,
+     "y": 14,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 70
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
+      }
+     ]
+    },
+    {
+     "id": 198,
+     "name": "ntFichte",
+     "type": "moebel",
+     "x": 106,
+     "y": 19,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 75
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 199,
+     "name": "ntHeidelbeere",
+     "type": "moebel",
+     "x": 29,
+     "y": 65,
+     "width": 32,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 200,
+     "name": "pw7Tanne",
+     "type": "moebel",
+     "x": 79,
+     "y": 19,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 75
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
+      }
+     ]
+    },
+    {
+     "id": 201,
+     "name": "ntKiefer",
+     "type": "moebel",
+     "x": 427,
+     "y": 11,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 83
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": ".../.../.../.../.#."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/....####..../....####...."
+      }
+     ]
+    },
+    {
+     "id": 202,
+     "name": "ntFichte",
+     "type": "moebel",
+     "x": 184,
+     "y": 27,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 83
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
+      }
+     ]
+    },
+    {
+     "id": 203,
+     "name": "pw7Tanne",
+     "type": "moebel",
+     "x": 124,
+     "y": 38,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 94
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 204,
+     "name": "cc4Nadelbaum",
+     "type": "moebel",
+     "x": 23,
+     "y": 61,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 101
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../...###../...###.."
+      }
+     ]
+    },
+    {
+     "id": 205,
+     "name": "pw7Tanne",
+     "type": "moebel",
+     "x": 164,
+     "y": 46,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 102
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 206,
+     "name": "ntFichteGross",
+     "type": "moebel",
+     "x": 236,
+     "y": 15,
+     "width": 48,
+     "height": 96,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 103
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 207,
+     "name": "ntFarn",
+     "type": "moebel",
+     "x": 115,
+     "y": 79,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 208,
+     "name": "ntKiefer",
+     "type": "moebel",
+     "x": 192,
+     "y": 41,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 113
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 209,
+     "name": "ntFichteGross",
+     "type": "moebel",
+     "x": 50,
+     "y": 30,
+     "width": 48,
+     "height": 96,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 118
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": ".../.../.../.../.../.#."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/.....##...../.....##....."
+      }
+     ]
+    },
+    {
+     "id": 210,
+     "name": "ntKiefer",
+     "type": "moebel",
+     "x": 74,
+     "y": 47,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 119
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": ".../.../.../.../.#."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/....####..../....####...."
+      }
+     ]
+    },
+    {
+     "id": 211,
+     "name": "pw7Tanne",
+     "type": "moebel",
+     "x": 138,
+     "y": 65,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 121
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
+      }
+     ]
+    },
+    {
+     "id": 212,
+     "name": "ntFarn",
+     "type": "moebel",
+     "x": 104,
+     "y": 95,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 213,
+     "name": "cc4Nadelbaum",
+     "type": "moebel",
+     "x": 445,
+     "y": 83,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 123
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 214,
+     "name": "pw7Tanne",
+     "type": "moebel",
+     "x": 245,
+     "y": 69,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 125
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
+      }
+     ]
+    },
+    {
+     "id": 215,
+     "name": "ntFarn",
+     "type": "moebel",
+     "x": 136,
+     "y": 100,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 216,
+     "name": "ntKiefer",
+     "type": "moebel",
+     "x": 193,
+     "y": 59,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 131
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 217,
+     "name": "ntFichte",
+     "type": "moebel",
+     "x": 167,
+     "y": 85,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 141
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
+      }
+     ]
+    },
+    {
+     "id": 218,
+     "name": "pw7Tanne",
+     "type": "moebel",
+     "x": 62,
+     "y": 87,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 143
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 219,
+     "name": "ntHeidelbeere",
+     "type": "moebel",
+     "x": 44,
+     "y": 135,
+     "width": 32,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 220,
+     "name": "pw7Tanne",
+     "type": "moebel",
+     "x": 440,
+     "y": 90,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 146
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
+      }
+     ]
+    },
+    {
+     "id": 221,
+     "name": "pw7Tanne",
+     "type": "moebel",
+     "x": 133,
+     "y": 91,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 147
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 222,
+     "name": "ntFarn",
+     "type": "moebel",
+     "x": 182,
+     "y": 122,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 223,
+     "name": "ntFichteGross",
+     "type": "moebel",
+     "x": 86,
+     "y": 64,
+     "width": 48,
+     "height": 96,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 152
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 224,
+     "name": "ntFichteGross",
+     "type": "moebel",
+     "x": 198,
+     "y": 65,
+     "width": 48,
+     "height": 96,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 153
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": ".../.../.../.../.../.#."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/.....##...../.....##....."
+      }
+     ]
+    },
+    {
+     "id": 225,
+     "name": "ntFichteGross",
+     "type": "moebel",
+     "x": 236,
+     "y": 74,
+     "width": 48,
+     "height": 96,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 162
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": ".../.../.../.../.../.#."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/.....##...../.....##....."
       }
      ]
     }

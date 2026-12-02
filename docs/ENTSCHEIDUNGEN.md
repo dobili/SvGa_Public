@@ -8351,3 +8351,15 @@ Widerspruch, beantwortet oder überholt):
 - Felskanten: Über der Kante setzt sich der Boden darüber fort (klippenbild, KARTENREGELN 6.7
   und 6.8). Offen: Baumstamm, Moosstein und verschneite Tanne liegen im Katalog, aber in keiner
   Szene (besser im Karteneditor setzen).
+
+## Runde 2.12.2026: Porträts, Geländer, Kartenblick (Wunsch des Autors: Karten fertig machen)
+
+- Porträtblätter für 82 Bots und 6 Statisten (Gemini, 187 Aufrufe, Verfahren ki-roh/portraets_bots_02-12/,
+  Prompt „genau 3 je Reihe“; Notweg Einzelbild bei Ablehnung).
+- Teilbereiche wirken an flachen Bildern (teilbereiche.ts `tiefeIstVorgabe`, heldtiefe.py); neue
+  Prüfung gelaendertiefe.py in konturkollision_tiefe. Offen: Geländer nicht gesperrt;
+  gt27SaloonTreppe (boden_bereich hebt den Helden über den vorderen Handlauf, 23 Einträge betroffen).
+- Kartenblick Regionen 2 und 3: Szenenänderungen ohne Felsbänder (die macht der Helfer Felswände).
+  Offene Restbefunde (Renderer: stufige Graskanten auf Nadelstreu/Erde/Fels, Sinterrisse in Reihen,
+  Plattenraster Capital; Logik: Lieferwagen am Deich ohne Zufahrt, Kanalende Port Delacroix,
+  Hausfronten Ghost Town; veraltete Beschreibungen) gehen an die nächste Runde.

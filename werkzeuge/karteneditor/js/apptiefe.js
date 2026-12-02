@@ -420,12 +420,15 @@ var KE_APP = (() => {
   function ausschnitt([x0, y0, x1, y1]) {
     return { x: x0, y: y0, breite: x1 - x0, hoehe: y1 - y0 };
   }
+  function tiefeIstVorgabe(m, kachel) {
+    if (m.tiefe === void 0 || m.tiefe === m.y + m.angabe.hoehe - kachel / 2) return true;
+    const flach = m.angabe.ebene === "boden" || !m.angabe.kollision;
+    return flach && m.tiefe === BODENTIEFE;
+  }
   function geltende(m, kachel) {
     const bereiche = m.angabe.teilbereiche;
     if (!bereiche || bereiche.length === 0 || m.form) return [];
-    const vorgabe = m.y + m.angabe.hoehe - kachel / 2;
-    if (m.tiefe !== void 0 && m.tiefe !== vorgabe) return [];
-    return bereiche;
+    return tiefeIstVorgabe(m, kachel) ? bereiche : [];
   }
   function bildteile(m, kachel) {
     const tiefe = moebeltiefe(m, kachel);

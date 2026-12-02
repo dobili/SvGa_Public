@@ -19563,8 +19563,8 @@
      "id": 194,
      "name": "rvLaubbaum",
      "type": "moebel",
-     "x": 280,
-     "y": 96,
+     "x": 248,
+     "y": 80,
      "width": 64,
      "height": 64,
      "rotation": 0,
@@ -19573,7 +19573,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 152
+       "value": 136
       },
       {
        "name": "kollision",
@@ -19586,8 +19586,8 @@
      "id": 195,
      "name": "rvLaubbaumDunkel",
      "type": "moebel",
-     "x": 376,
-     "y": 80,
+     "x": 296,
+     "y": 32,
      "width": 64,
      "height": 64,
      "rotation": 0,
@@ -19596,7 +19596,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 136
+       "value": 88
       },
       {
        "name": "kollision",
@@ -19609,8 +19609,8 @@
      "id": 196,
      "name": "rvLaubbaum",
      "type": "moebel",
-     "x": 472,
-     "y": 96,
+     "x": 456,
+     "y": 48,
      "width": 64,
      "height": 64,
      "rotation": 0,
@@ -19619,7 +19619,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 152
+       "value": 104
       },
       {
        "name": "kollision",
@@ -19632,8 +19632,8 @@
      "id": 197,
      "name": "rvLaubbaum",
      "type": "moebel",
-     "x": 568,
-     "y": 80,
+     "x": 584,
+     "y": 48,
      "width": 64,
      "height": 64,
      "rotation": 0,
@@ -19642,7 +19642,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 136
+       "value": 104
       },
       {
        "name": "kollision",
@@ -19655,8 +19655,8 @@
      "id": 198,
      "name": "rvLaubbaumDunkel",
      "type": "moebel",
-     "x": 952,
-     "y": 80,
+     "x": 840,
+     "y": 48,
      "width": 64,
      "height": 64,
      "rotation": 0,
@@ -19665,7 +19665,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 136
+       "value": 104
       },
       {
        "name": "kollision",
@@ -19678,7 +19678,7 @@
      "id": 199,
      "name": "rvLaubbaum",
      "type": "moebel",
-     "x": 1048,
+     "x": 984,
      "y": 96,
      "width": 64,
      "height": 64,
@@ -19908,7 +19908,7 @@
      "id": 209,
      "name": "rvLaubbaum",
      "type": "moebel",
-     "x": 328,
+     "x": 296,
      "y": 128,
      "width": 64,
      "height": 64,
@@ -19954,8 +19954,8 @@
      "id": 211,
      "name": "rvLaubbaum",
      "type": "moebel",
-     "x": 520,
-     "y": 128,
+     "x": 536,
+     "y": 96,
      "width": 64,
      "height": 64,
      "rotation": 0,
@@ -19964,7 +19964,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 184
+       "value": 152
       },
       {
        "name": "kollision",
@@ -19977,8 +19977,8 @@
      "id": 212,
      "name": "rvLaubbaum",
      "type": "moebel",
-     "x": 616,
-     "y": 128,
+     "x": 632,
+     "y": 112,
      "width": 64,
      "height": 64,
      "rotation": 0,
@@ -19987,7 +19987,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 184
+       "value": 168
       },
       {
        "name": "kollision",
@@ -20024,7 +20024,7 @@
      "name": "cc3Busch",
      "type": "moebel",
      "x": 256,
-     "y": 48,
+     "y": 176,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -20033,7 +20033,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 200
       },
       {
        "name": "kollision",
@@ -20046,7 +20046,7 @@
      "id": 215,
      "name": "cc3Busch",
      "type": "moebel",
-     "x": 448,
+     "x": 352,
      "y": 48,
      "width": 32,
      "height": 32,
@@ -20069,8 +20069,8 @@
      "id": 216,
      "name": "cc3Busch",
      "type": "moebel",
-     "x": 640,
-     "y": 48,
+     "x": 512,
+     "y": 144,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -20079,7 +20079,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 168
       },
       {
        "name": "kollision",
@@ -20092,8 +20092,8 @@
      "id": 217,
      "name": "cc3Busch",
      "type": "moebel",
-     "x": 832,
-     "y": 48,
+     "x": 752,
+     "y": 80,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -20102,7 +20102,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 104
       },
       {
        "name": "kollision",
@@ -20115,7 +20115,7 @@
      "id": 218,
      "name": "cc3Busch",
      "type": "moebel",
-     "x": 1024,
+     "x": 1040,
      "y": 48,
      "width": 32,
      "height": 32,
@@ -20138,8 +20138,8 @@
      "id": 219,
      "name": "cc3BuschB",
      "type": "moebel",
-     "x": 384,
-     "y": 160,
+     "x": 400,
+     "y": 96,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -20148,7 +20148,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 184
+       "value": 120
       },
       {
        "name": "kollision",
@@ -20161,8 +20161,8 @@
      "id": 220,
      "name": "cc3BuschB",
      "type": "moebel",
-     "x": 576,
-     "y": 160,
+     "x": 704,
+     "y": 80,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -20171,7 +20171,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 184
+       "value": 104
       },
       {
        "name": "kollision",
@@ -20401,7 +20401,7 @@
      "id": 230,
      "name": "rvLaubbaum",
      "type": "moebel",
-     "x": 1080,
+     "x": 1064,
      "y": 128,
      "width": 64,
      "height": 64,

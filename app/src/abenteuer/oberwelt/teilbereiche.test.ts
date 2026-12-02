@@ -12,7 +12,7 @@ import { describe, expect, it } from "vitest";
 import { moebelRechtecke, type Rechteck } from "./feinsperren";
 import { heldtiefe, tiefenmoebelAus } from "./heldtiefe";
 import type { Moebel, Moebelangabe } from "./moebel";
-import { abziehen, bildteile, bodenbereiche } from "./teilbereiche";
+import { abziehen, bildteile, bodenbereiche, tiefeIstVorgabe } from "./teilbereiche";
 
 const KACHEL = 16;
 const KOERPER_HALB = 6;
@@ -131,5 +131,30 @@ describe("Teilbereiche: Musikhaus mit Veranda (pd18MusikhausNeu)", () => {
   });
   it("sperrt das Geländer neben der Tür", () => {
     expect(stoesst(haus, 60, 400 + 140)).toBe(true);
+  });
+});
+
+describe("Teilbereiche an flachen Bildern (Fußbrücke cc7Fussbruecke, Befund 2.12.2026)", () => {
+  // Der Kartenbau schreibt Bildern der Bodenebene die Tiefe 1; sie zählt wie keine Angabe.
+  const bruecke: Moebel = { ...moebel("cc7Fussbruecke", 816, 128), tiefe: 1 };
+  const teile = bildteile(bruecke, KACHEL);
+  it("teilt die Brücke: Geländer mit eigener Linie, Deck auf der Bodenebene", () => {
+    expect(tiefeIstVorgabe(bruecke, KACHEL)).toBe(true);
+    const tiefen = teile.map((t) => t.tiefe);
+    expect(tiefen).toContain(128 + 24); // Südgeländer
+    expect(tiefen).toContain(128); // Nordgeländer
+    expect(tiefen).toContain(1); // Deck und Rest
+  });
+  it("legt das Südgeländer über den Helden auf dem Deck, das Nordgeländer unter ihn", () => {
+    const y = 128 + 16; // Punkt des Helden mitten auf dem Deck
+    const sued = teile.find((t) => t.ausschnitt.y === 24);
+    const nord = teile.find((t) => t.ausschnitt.y === 0 && t.ausschnitt.hoehe === 8);
+    expect(sued?.tiefe).toBeGreaterThan(y);
+    expect(nord?.tiefe).toBeLessThan(y);
+  });
+  it("bleibt ganz mit einer Ebene aus dem Karteneditor (eigene Tiefe)", () => {
+    const gehoben = { ...bruecke, tiefe: 3 };
+    expect(tiefeIstVorgabe(gehoben, KACHEL)).toBe(false);
+    expect(bildteile(gehoben, KACHEL)).toHaveLength(1);
   });
 });

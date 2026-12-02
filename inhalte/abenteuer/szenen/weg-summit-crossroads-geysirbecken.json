@@ -370,10 +370,6 @@
       "feld": [19, 9]
     },
     {
-      "moebel": "cc4Nadelbaum",
-      "feld": [20, 1]
-    },
-    {
       "moebel": "cc4NadelbaumB",
       "feld": [9, 9]
     },
@@ -382,48 +378,8 @@
       "feld": [25, 2]
     },
     {
-      "moebel": "cc4Nadelbaum",
-      "feld": [10, 1]
-    },
-    {
-      "moebel": "cc4NadelbaumB",
-      "feld": [5, 6]
-    },
-    {
-      "moebel": "cc4Nadelbaum",
-      "feld": [2, 3]
-    },
-    {
-      "moebel": "cc4Nadelbaum",
-      "feld": [16, 8]
-    },
-    {
-      "moebel": "cc4NadelbaumB",
-      "feld": [5, 1]
-    },
-    {
-      "moebel": "cc4NadelbaumB",
-      "feld": [18, 5]
-    },
-    {
-      "moebel": "cc4NadelbaumB",
-      "feld": [11, 6]
-    },
-    {
-      "moebel": "cc4NadelbaumB",
-      "feld": [1, 7]
-    },
-    {
       "moebel": "wg4Kegelbaum",
       "feld": [16, 1]
-    },
-    {
-      "moebel": "cc4NadelbaumB",
-      "feld": [22, 4]
-    },
-    {
-      "moebel": "cc4NadelbaumB",
-      "feld": [8, 4]
     },
     {
       "moebel": "cc4Nadelbaum",
@@ -926,6 +882,228 @@
     {
       "moebel": "sx9Bison",
       "feld": [6, 135]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [6, 0],
+      "versatz": [3, 8]
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [3, 1],
+      "versatz": [4, 14]
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [27, 2],
+      "versatz": [7, 3]
+    },
+    {
+      "moebel": "cc4Nadelbaum",
+      "feld": [5, 0],
+      "versatz": [10, 9],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [18, 1],
+      "versatz": [0, 14]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [9, 2],
+      "versatz": [1, 0]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [4, 0],
+      "versatz": [1, 5],
+      "spiegeln": true
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [11, 0],
+      "versatz": [10, 6],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [25, 0],
+      "versatz": [5, 8]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [18, 0],
+      "versatz": [6, 8],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [17, 3],
+      "versatz": [4, 10]
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [7, 3],
+      "versatz": [11, 11]
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [23, 0],
+      "versatz": [11, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [6, 1],
+      "versatz": [10, 3]
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [1, 4],
+      "versatz": [13, 1]
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [4, 1],
+      "versatz": [15, 3],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [26, 0],
+      "versatz": [11, 11],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [11, 1],
+      "versatz": [8, 11],
+      "spiegeln": true
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [7, 2],
+      "versatz": [12, 6]
+    },
+    {
+      "moebel": "cc4Nadelbaum",
+      "feld": [1, 3],
+      "versatz": [7, 13],
+      "spiegeln": true
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [10, 2],
+      "versatz": [4, 14]
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [14, 0],
+      "versatz": [12, 15]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [7, 4],
+      "versatz": [3, 15]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [12, 2],
+      "versatz": [0, 9]
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [3, 1],
+      "versatz": [2, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [4, 2],
+      "versatz": [10, 15],
+      "spiegeln": true
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [8, 4],
+      "versatz": [10, 1],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [6, 5],
+      "versatz": [8, 15]
+    },
+    {
+      "moebel": "cc4Nadelbaum",
+      "feld": [27, 5],
+      "versatz": [13, 3]
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [15, 4],
+      "versatz": [5, 5],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [8, 6],
+      "versatz": [8, 4]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [12, 3],
+      "versatz": [1, 11]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [10, 5],
+      "versatz": [7, 5],
+      "spiegeln": true
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [3, 5],
+      "versatz": [14, 7]
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [2, 8],
+      "versatz": [12, 7]
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [27, 5],
+      "versatz": [8, 10],
+      "spiegeln": true
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [8, 5],
+      "versatz": [5, 11]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [11, 7],
+      "versatz": [6, 10]
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [5, 4],
+      "versatz": [6, 0]
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [12, 4],
+      "versatz": [6, 1],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [14, 4],
+      "versatz": [12, 10],
+      "spiegeln": true
     }
   ],
   "ausloeser": [

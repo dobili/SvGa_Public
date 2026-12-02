@@ -196,262 +196,6 @@
       "feld": [118, 9]
     },
     {
-      "moebel": "gc7Kiefer",
-      "feld": [83, 21]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [102, 26]
-    },
-    {
-      "moebel": "gc7KieferB",
-      "feld": [13, 20]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [25, 22]
-    },
-    {
-      "moebel": "gc7KieferB",
-      "feld": [15, 24]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [51, 19]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [108, 23]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [65, 21]
-    },
-    {
-      "moebel": "gc7KieferB",
-      "feld": [32, 22]
-    },
-    {
-      "moebel": "gc7KieferB",
-      "feld": [102, 21]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [35, 23]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [47, 21]
-    },
-    {
-      "moebel": "gc7KieferB",
-      "feld": [49, 23]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [25, 25]
-    },
-    {
-      "moebel": "gc7KieferB",
-      "feld": [53, 25]
-    },
-    {
-      "moebel": "gc7KieferB",
-      "feld": [137, 25]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [81, 23]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [117, 26]
-    },
-    {
-      "moebel": "gc7KieferB",
-      "feld": [77, 22]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [47, 26]
-    },
-    {
-      "moebel": "gc7KieferB",
-      "feld": [77, 25]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [127, 24]
-    },
-    {
-      "moebel": "gc7KieferB",
-      "feld": [19, 20]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [132, 25]
-    },
-    {
-      "moebel": "gc7KieferB",
-      "feld": [43, 26]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [88, 22]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [90, 25]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [122, 26]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [99, 25]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [30, 25]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [16, 21]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [74, 21]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [64, 24]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [111, 25]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [98, 21]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [39, 20]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [60, 22]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [4, 24]
-    },
-    {
-      "moebel": "gc7KieferB",
-      "feld": [38, 25]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [42, 20]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [1, 24]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [94, 24]
-    },
-    {
-      "moebel": "gc7KieferB",
-      "feld": [7, 20]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [80, 20]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [68, 24]
-    },
-    {
-      "moebel": "gc7KieferB",
-      "feld": [58, 26]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [72, 26]
-    },
-    {
-      "moebel": "gc7KieferB",
-      "feld": [67, 20]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [21, 22]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [27, 20]
-    },
-    {
-      "moebel": "gc7KieferB",
-      "feld": [124, 23]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [22, 19]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [33, 19]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [50, 26]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [84, 25]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [8, 26]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [114, 25]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [19, 25]
-    },
-    {
-      "moebel": "gc7KieferB",
-      "feld": [58, 20]
-    },
-    {
-      "moebel": "gc7KieferB",
-      "feld": [94, 20]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [87, 25]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [70, 21]
-    },
-    {
-      "moebel": "gc7Kiefer",
-      "feld": [135, 23]
-    },
-    {
-      "moebel": "gc7KieferB",
-      "feld": [53, 22]
-    },
-    {
       "moebel": "gc7FelsFlach",
       "feld": [20, 9]
     },
@@ -472,6 +216,1564 @@
     {
       "moebel": "gc7FelsFlach",
       "feld": [100, 14]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [104, 17],
+      "versatz": [12, 7]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [114, 18],
+      "versatz": [11, 10],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [110, 19],
+      "versatz": [13, 11],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [107, 16],
+      "versatz": [0, 13],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [27, 16],
+      "versatz": [5, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [31, 17],
+      "versatz": [14, 15]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [112, 18],
+      "versatz": [3, 1],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [102, 17],
+      "versatz": [9, 2],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntSaemling",
+      "feld": [31, 22],
+      "versatz": [9, 1]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [21, 18],
+      "versatz": [5, 4],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [118, 19],
+      "versatz": [2, 5],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [123, 17],
+      "versatz": [7, 6]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [25, 20],
+      "versatz": [5, 6]
+    },
+    {
+      "moebel": "gc7KieferB",
+      "feld": [116, 20],
+      "versatz": [4, 7],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntSaemling",
+      "feld": [29, 22],
+      "versatz": [4, 6]
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [125, 22],
+      "versatz": [4, 6]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [29, 19],
+      "versatz": [7, 8]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [100, 19],
+      "versatz": [7, 10],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [105, 18],
+      "versatz": [13, 10]
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [125, 17],
+      "versatz": [2, 11]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [120, 19],
+      "versatz": [2, 11]
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [22, 22],
+      "versatz": [12, 12]
+    },
+    {
+      "moebel": "ntSaemling",
+      "feld": [117, 22],
+      "versatz": [6, 13]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [104, 19],
+      "versatz": [10, 15],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [110, 21],
+      "versatz": [2, 1],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [122, 20],
+      "versatz": [14, 2],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [19, 19],
+      "versatz": [13, 3]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [114, 19],
+      "versatz": [2, 4]
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [0, 18],
+      "versatz": [11, 4],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [137, 20],
+      "versatz": [10, 6]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [102, 20],
+      "versatz": [2, 6]
+    },
+    {
+      "moebel": "ntSaemling",
+      "feld": [121, 23],
+      "versatz": [14, 4]
+    },
+    {
+      "moebel": "gc7KieferB",
+      "feld": [118, 21],
+      "versatz": [12, 7],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [87, 18],
+      "versatz": [15, 8]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [36, 20],
+      "versatz": [6, 9],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [33, 19],
+      "versatz": [10, 9]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [134, 20],
+      "versatz": [6, 9]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [107, 19],
+      "versatz": [2, 10],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [32, 20],
+      "versatz": [4, 11]
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [25, 18],
+      "versatz": [4, 12],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [92, 21],
+      "versatz": [7, 12],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [126, 19],
+      "versatz": [5, 13],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [22, 20],
+      "versatz": [15, 13],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [95, 20],
+      "versatz": [5, 14]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [99, 21],
+      "versatz": [7, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [112, 21],
+      "versatz": [3, 15]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [116, 20],
+      "versatz": [14, 15],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [123, 18],
+      "versatz": [10, 15]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [35, 22],
+      "versatz": [2, 14]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [89, 23],
+      "versatz": [15, 2]
+    },
+    {
+      "moebel": "ntSaemling",
+      "feld": [123, 24],
+      "versatz": [4, 2]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [24, 22],
+      "versatz": [6, 4],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [56, 21],
+      "versatz": [6, 4]
+    },
+    {
+      "moebel": "gc7KieferB",
+      "feld": [19, 22],
+      "versatz": [2, 4]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [47, 20],
+      "versatz": [12, 5]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [21, 23],
+      "versatz": [10, 3]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [54, 22],
+      "versatz": [7, 5]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [11, 22],
+      "versatz": [14, 6],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [104, 21],
+      "versatz": [14, 6]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [121, 20],
+      "versatz": [3, 6],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [27, 20],
+      "versatz": [2, 6]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [129, 22],
+      "versatz": [11, 6],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [96, 20],
+      "versatz": [6, 7],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7KieferB",
+      "feld": [84, 22],
+      "versatz": [4, 7]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [51, 21],
+      "versatz": [2, 7],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7KieferB",
+      "feld": [60, 22],
+      "versatz": [9, 7]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [90, 20],
+      "versatz": [8, 8]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [29, 21],
+      "versatz": [3, 8]
+    },
+    {
+      "moebel": "ntSaemling",
+      "feld": [18, 24],
+      "versatz": [11, 6]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [118, 20],
+      "versatz": [4, 8]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [58, 21],
+      "versatz": [4, 8]
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [43, 19],
+      "versatz": [15, 8],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [16, 21],
+      "versatz": [11, 8]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [62, 21],
+      "versatz": [12, 8]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [4, 21],
+      "versatz": [8, 9],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [80, 22],
+      "versatz": [12, 9],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [137, 22],
+      "versatz": [13, 9]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [86, 21],
+      "versatz": [13, 9],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [21, 21],
+      "versatz": [15, 9],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [69, 20],
+      "versatz": [2, 10],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [26, 24],
+      "versatz": [7, 8]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [106, 22],
+      "versatz": [7, 10],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [132, 20],
+      "versatz": [14, 11]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [89, 23],
+      "versatz": [11, 10]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [1, 22],
+      "versatz": [8, 12],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [114, 20],
+      "versatz": [1, 13]
+    },
+    {
+      "moebel": "ntSaemling",
+      "feld": [55, 24],
+      "versatz": [8, 11]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [103, 23],
+      "versatz": [9, 11]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [110, 20],
+      "versatz": [14, 13],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [64, 22],
+      "versatz": [12, 13]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [107, 20],
+      "versatz": [8, 13]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [87, 20],
+      "versatz": [11, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [126, 21],
+      "versatz": [4, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [25, 23],
+      "versatz": [10, 12]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [72, 20],
+      "versatz": [14, 14]
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [0, 24],
+      "versatz": [3, 12]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [94, 20],
+      "versatz": [1, 15]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [102, 20],
+      "versatz": [3, 15]
+    },
+    {
+      "moebel": "ntSaemling",
+      "feld": [23, 24],
+      "versatz": [9, 14]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [100, 21],
+      "versatz": [6, 0],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [56, 24],
+      "versatz": [13, 15]
+    },
+    {
+      "moebel": "gc7KieferB",
+      "feld": [123, 23],
+      "versatz": [12, 1],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [76, 23],
+      "versatz": [12, 2],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [52, 24]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [115, 21],
+      "versatz": [15, 3]
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [42, 20],
+      "versatz": [3, 3],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [74, 25],
+      "versatz": [9, 1]
+    },
+    {
+      "moebel": "gc7KieferB",
+      "feld": [23, 23],
+      "versatz": [4, 3]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [38, 21],
+      "versatz": [6, 4],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [32, 23],
+      "versatz": [2, 4],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [46, 22],
+      "versatz": [0, 4]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [112, 21],
+      "versatz": [6, 4],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [48, 21],
+      "versatz": [13, 4],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [120, 22],
+      "versatz": [9, 4]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [53, 22],
+      "versatz": [8, 5]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [40, 21],
+      "versatz": [5, 5],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [134, 23],
+      "versatz": [14, 5]
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [5, 20],
+      "versatz": [13, 5]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [117, 24],
+      "versatz": [11, 4]
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [105, 25],
+      "versatz": [9, 4]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [131, 21],
+      "versatz": [10, 7],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [59, 22],
+      "versatz": [2, 7]
+    },
+    {
+      "moebel": "gc7KieferB",
+      "feld": [127, 23],
+      "versatz": [12, 8]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [109, 21],
+      "versatz": [5, 8]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [24, 24],
+      "versatz": [5, 6]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [34, 22],
+      "versatz": [3, 8]
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [113, 25],
+      "versatz": [6, 6]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [92, 22],
+      "versatz": [8, 9],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [13, 23],
+      "versatz": [3, 10]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [47, 21],
+      "versatz": [5, 10],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [130, 22],
+      "versatz": [8, 10]
+    },
+    {
+      "moebel": "ntSaemling",
+      "feld": [58, 25],
+      "versatz": [4, 8]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [9, 23],
+      "versatz": [9, 11],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [26, 23],
+      "versatz": [3, 11],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [121, 20],
+      "versatz": [10, 11],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [105, 22],
+      "versatz": [11, 11]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [48, 24],
+      "versatz": [2, 10]
+    },
+    {
+      "moebel": "ntSaemling",
+      "feld": [44, 25],
+      "versatz": [7, 10]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [29, 21],
+      "versatz": [5, 12]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [18, 21],
+      "versatz": [1, 13]
+    },
+    {
+      "moebel": "gc7KieferB",
+      "feld": [99, 23],
+      "versatz": [9, 13],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntSaemling",
+      "feld": [133, 25],
+      "versatz": [9, 11]
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [108, 25],
+      "versatz": [6, 11]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [97, 22],
+      "versatz": [0, 13],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [108, 21],
+      "versatz": [1, 13]
+    },
+    {
+      "moebel": "gc7KieferB",
+      "feld": [36, 23],
+      "versatz": [9, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [73, 21],
+      "versatz": [9, 15]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [62, 21],
+      "versatz": [0, 15],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [94, 23],
+      "versatz": [13, 15],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [33, 25],
+      "versatz": [1, 13]
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [114, 21],
+      "versatz": [9, 0]
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [52, 25],
+      "versatz": [7, 14]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [124, 22],
+      "versatz": [3, 0],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [117, 22],
+      "versatz": [5, 0],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [55, 22],
+      "versatz": [9, 0]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [78, 23],
+      "versatz": [6, 0],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [80, 23],
+      "versatz": [6, 0]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [125, 22],
+      "versatz": [11, 0],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [103, 24],
+      "versatz": [15, 1]
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [70, 21],
+      "versatz": [10, 1],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7KieferB",
+      "feld": [137, 24],
+      "versatz": [10, 1]
+    },
+    {
+      "moebel": "gc7KieferB",
+      "feld": [66, 24],
+      "versatz": [1, 1],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [83, 23],
+      "versatz": [8, 2],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [46, 26],
+      "versatz": [12, 1]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [86, 22],
+      "versatz": [0, 3],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [21, 21],
+      "versatz": [11, 4]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [114, 25],
+      "versatz": [2, 2]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [112, 24],
+      "versatz": [7, 4],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [8, 26],
+      "versatz": [9, 2]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [11, 24],
+      "versatz": [0, 5],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [16, 23],
+      "versatz": [2, 5],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [100, 22],
+      "versatz": [6, 5]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [68, 24],
+      "versatz": [4, 5],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [44, 21],
+      "versatz": [14, 5]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [61, 23],
+      "versatz": [0, 6],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [50, 21],
+      "versatz": [15, 6],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [87, 22],
+      "versatz": [12, 7]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [135, 22],
+      "versatz": [3, 7],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [75, 23],
+      "versatz": [15, 7]
+    },
+    {
+      "moebel": "gc7KieferB",
+      "feld": [14, 24],
+      "versatz": [5, 7]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [19, 22],
+      "versatz": [11, 7]
+    },
+    {
+      "moebel": "gc7KieferB",
+      "feld": [7, 24],
+      "versatz": [5, 8]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [93, 24],
+      "versatz": [11, 9],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [28, 23],
+      "versatz": [6, 10],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [69, 25],
+      "versatz": [4, 8]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [19, 25],
+      "versatz": [1, 8]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [21, 25],
+      "versatz": [3, 8]
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [72, 21],
+      "versatz": [3, 10],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [131, 23],
+      "versatz": [4, 10],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [116, 23],
+      "versatz": [7, 10],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [57, 26],
+      "versatz": [1, 9]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [23, 23],
+      "versatz": [14, 11]
+    },
+    {
+      "moebel": "ntSaemling",
+      "feld": [79, 26],
+      "versatz": [7, 9]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [91, 22],
+      "versatz": [3, 11],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [120, 21],
+      "versatz": [4, 12],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [48, 24],
+      "versatz": [12, 12],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [109, 22],
+      "versatz": [9, 12]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [42, 22],
+      "versatz": [0, 12],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [15, 26],
+      "versatz": [0, 10]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [3, 24],
+      "versatz": [13, 12]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [89, 24],
+      "versatz": [11, 12]
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [133, 21],
+      "versatz": [5, 13],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [106, 23],
+      "versatz": [13, 13]
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [73, 26],
+      "versatz": [11, 11]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [123, 23],
+      "versatz": [5, 13],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [118, 22],
+      "versatz": [10, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [33, 23],
+      "versatz": [10, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [63, 24],
+      "versatz": [10, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [97, 22],
+      "versatz": [2, 15],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [57, 22],
+      "versatz": [6, 15],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [40, 23],
+      "versatz": [5, 15]
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [129, 21],
+      "versatz": [6, 15]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [12, 22],
+      "versatz": [1, 15],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [81, 24],
+      "versatz": [4, 0],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntSaemling",
+      "feld": [30, 26],
+      "versatz": [5, 14]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [98, 23],
+      "versatz": [15, 0],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [26, 24],
+      "versatz": [10, 1],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [105, 24],
+      "versatz": [2, 1]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [102, 23],
+      "versatz": [11, 2],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [126, 24],
+      "versatz": [12, 2],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [35, 22],
+      "versatz": [8, 3]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [1, 26],
+      "versatz": [11, 1]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [95, 25],
+      "versatz": [4, 3],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [1, 24],
+      "versatz": [12, 3],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [85, 23],
+      "versatz": [7, 4]
+    },
+    {
+      "moebel": "ntSaemling",
+      "feld": [135, 27],
+      "versatz": [4, 2]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [47, 25],
+      "versatz": [4, 4]
+    },
+    {
+      "moebel": "gc7KieferB",
+      "feld": [78, 25],
+      "versatz": [3, 5]
+    },
+    {
+      "moebel": "gc7KieferB",
+      "feld": [9, 25],
+      "versatz": [13, 5],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [124, 25],
+      "versatz": [15, 5],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [110, 26],
+      "versatz": [0, 4]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [83, 23],
+      "versatz": [4, 6]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [65, 23],
+      "versatz": [4, 6],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7KieferB",
+      "feld": [31, 25],
+      "versatz": [0, 7],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [74, 25],
+      "versatz": [9, 8],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7KieferB",
+      "feld": [6, 25],
+      "versatz": [5, 8],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [55, 23],
+      "versatz": [1, 8],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntSaemling",
+      "feld": [94, 27],
+      "versatz": [11, 6]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [113, 23],
+      "versatz": [5, 9],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [53, 24],
+      "versatz": [10, 9]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [128, 26],
+      "versatz": [2, 7]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [60, 24],
+      "versatz": [5, 10]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [72, 25],
+      "versatz": [8, 10]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [117, 24],
+      "versatz": [8, 10]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [43, 23],
+      "versatz": [3, 11],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [103, 27],
+      "versatz": [14, 9]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [68, 23],
+      "versatz": [4, 12]
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [108, 22],
+      "versatz": [7, 12],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [132, 23],
+      "versatz": [0, 13],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [137, 25],
+      "versatz": [3, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [93, 24],
+      "versatz": [5, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [54, 27],
+      "versatz": [6, 12]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [11, 25],
+      "versatz": [6, 15]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [38, 24],
+      "versatz": [5, 15],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [16, 22],
+      "versatz": [5, 15],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [41, 24],
+      "versatz": [0, 15]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [135, 24],
+      "versatz": [11, 15],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [28, 25],
+      "versatz": [5, 0]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [76, 25],
+      "versatz": [15, 0],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [69, 23],
+      "versatz": [13, 0],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [25, 24],
+      "versatz": [1, 0],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [61, 25],
+      "versatz": [13, 0],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [45, 25],
+      "versatz": [4, 0]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [112, 25],
+      "versatz": [3, 0],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [3, 23],
+      "versatz": [13, 0]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [115, 26],
+      "versatz": [15, 1],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [8, 26],
+      "versatz": [8, 1]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [12, 24],
+      "versatz": [13, 1]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [51, 25],
+      "versatz": [7, 1],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7KieferB",
+      "feld": [90, 26],
+      "versatz": [13, 1],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [58, 26],
+      "versatz": [9, 1]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [22, 26],
+      "versatz": [5, 1]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [128, 25],
+      "versatz": [15, 1],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [96, 24],
+      "versatz": [13, 1],
+      "spiegeln": true
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [104, 26],
+      "versatz": [0, 1],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [130, 25],
+      "versatz": [14, 2]
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [100, 23],
+      "versatz": [13, 2],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [118, 24],
+      "versatz": [10, 2],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [87, 25],
+      "versatz": [14, 2]
+    },
+    {
+      "moebel": "ntHeidelbeere",
+      "feld": [71, 28],
+      "versatz": [10, 0]
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [121, 23],
+      "versatz": [9, 2],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [81, 25],
+      "versatz": [10, 2]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [18, 25],
+      "versatz": [14, 3]
+    },
+    {
+      "moebel": "ntFarn",
+      "feld": [48, 27],
+      "versatz": [0, 1]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [107, 26],
+      "versatz": [0, 3]
+    },
+    {
+      "moebel": "gc7Kiefer",
+      "feld": [14, 26],
+      "versatz": [15, 3]
     }
   ],
   "ausloeser": [

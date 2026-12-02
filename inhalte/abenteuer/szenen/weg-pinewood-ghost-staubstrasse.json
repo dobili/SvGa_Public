@@ -66,189 +66,6 @@
       "feld": [120, 5]
     },
     {
-      "moebel": "dd6Saguaro",
-      "feld": [2, 1]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [6, 1]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [19, 3],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [21, 5]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [27, 3]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [35, 4]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [38, 7],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [41, 5]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [47, 2]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [56, 3]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [64, 1],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [80, 5]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [84, 5]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [90, 6]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [95, 2],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [97, 5]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [109, 3]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [112, 3],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [118, 5]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [122, 2]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [133, 2]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [137, 3],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [143, 4]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [146, 2]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [5, 5]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [9, 8],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [14, 8]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [20, 6]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [23, 8]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [34, 6],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [37, 5]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [45, 7]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [49, 6]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [51, 8],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [57, 5]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [95, 7]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [111, 6]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [118, 8]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [122, 8],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [130, 5]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [135, 6]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [140, 6]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [143, 7],
-      "massstab": 0.75
-    },
-    {
       "moebel": "dd6KaktusBluehend",
       "feld": [11, 11]
     },
@@ -257,289 +74,12 @@
       "feld": [23, 11]
     },
     {
-      "moebel": "wdsGeroell",
-      "feld": [30, 10],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [33, 9]
-    },
-    {
       "moebel": "dd6Saguaro",
       "feld": [39, 9]
     },
     {
-      "moebel": "dd6KaktusKlein",
-      "feld": [44, 10]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [49, 9],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [126, 9],
-      "massstab": 0.75
-    },
-    {
       "moebel": "dd6KaktusBluehend",
       "feld": [137, 11]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [145, 9]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [148, 10]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [81, 16]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [108, 6],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [106, 9]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [5, 17]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [7, 17]
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [40, 20]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [49, 18]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [56, 18]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [61, 18],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [68, 18]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [74, 17]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [78, 20]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [87, 19],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [93, 20]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [99, 19]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [105, 18]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [135, 18],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [139, 19]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [141, 19]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [146, 19]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [4, 21],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [9, 23]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [18, 23]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [22, 23]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [29, 23],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [38, 21]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [54, 22]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [56, 23]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [63, 21],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [67, 23]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [72, 21]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [81, 21]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [89, 24],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [98, 24]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [101, 24]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [110, 21]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [112, 21],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [124, 24]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [129, 24]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [135, 22]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [138, 21],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [141, 24]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [15, 25]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [23, 27]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [28, 25],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [35, 27]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [42, 25]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [47, 25]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [52, 26],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [61, 25]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [69, 25]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [73, 27]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [80, 26],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [93, 27]
-    },
-    {
-      "moebel": "dd6Saguaro",
-      "feld": [117, 25]
-    },
-    {
-      "moebel": "dd6KaktusKlein",
-      "feld": [128, 26]
-    },
-    {
-      "moebel": "wdsGeroell",
-      "feld": [131, 27],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "dd6KaktusBluehend",
-      "feld": [147, 25]
     },
     {
       "moebel": "cp8Solarpaneel",
@@ -661,6 +201,726 @@
       "moebel": "pg13TankstelleVerlassen",
       "feld": [88, 6],
       "id": "ereignis187"
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [145, 0],
+      "versatz": [14, 4],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [8, 0],
+      "versatz": [1, 6],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [6, 1],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [2, 1],
+      "versatz": [14, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [141, 1],
+      "versatz": [12, 15]
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [146, 0],
+      "versatz": [4, 11]
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [6, 2],
+      "versatz": [10, 13],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [71, 3],
+      "versatz": [15, 9]
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [1, 4],
+      "versatz": [11, 4]
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [127, 2],
+      "versatz": [5, 0],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [44, 4],
+      "versatz": [8, 2]
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [141, 4],
+      "versatz": [12, 2]
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [49, 4],
+      "versatz": [14, 14]
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [129, 2],
+      "versatz": [15, 5]
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [133, 4],
+      "versatz": [1, 7],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [17, 2],
+      "versatz": [15, 9],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [116, 2],
+      "versatz": [2, 12],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [32, 4],
+      "versatz": [15, 14]
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [113, 3],
+      "versatz": [10, 4]
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [48, 5],
+      "versatz": [0, 8]
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [20, 6],
+      "versatz": [13, 6],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [30, 5],
+      "versatz": [1, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [144, 6],
+      "versatz": [12, 8],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [34, 5],
+      "versatz": [14, 15],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [1, 6],
+      "versatz": [0, 15],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [7, 6],
+      "versatz": [8, 11],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [22, 6],
+      "versatz": [15, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [4, 7],
+      "versatz": [9, 2],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [18, 8],
+      "versatz": [13, 1]
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [15, 7],
+      "versatz": [11, 12],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [30, 8],
+      "versatz": [14, 10]
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [6, 9],
+      "versatz": [13, 8],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [34, 8],
+      "versatz": [5, 15]
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [109, 9],
+      "versatz": [13, 9]
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [113, 9],
+      "versatz": [15, 10]
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [136, 16],
+      "versatz": [1, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [98, 16],
+      "versatz": [8, 4],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [130, 17],
+      "versatz": [14, 6],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [140, 16],
+      "versatz": [13, 13],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [118, 14],
+      "versatz": [1, 13],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [102, 15],
+      "versatz": [14, 4],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [82, 17],
+      "versatz": [9, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [92, 17],
+      "versatz": [12, 7]
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [95, 17],
+      "versatz": [9, 7],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [58, 17],
+      "versatz": [14, 8]
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [126, 15],
+      "versatz": [7, 12],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [5, 17],
+      "versatz": [8, 13]
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [105, 17],
+      "versatz": [7, 13],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [98, 18],
+      "versatz": [14, 2]
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [53, 18],
+      "versatz": [8, 5]
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [39, 16],
+      "versatz": [4, 5],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [67, 18],
+      "versatz": [7, 15]
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [24, 18],
+      "versatz": [7, 7],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [63, 18],
+      "versatz": [1, 8]
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [73, 16],
+      "versatz": [8, 9],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [109, 16],
+      "versatz": [1, 10],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [2, 18],
+      "versatz": [13, 10]
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [147, 18],
+      "versatz": [0, 11]
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [36, 19],
+      "versatz": [13, 7],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [56, 19],
+      "versatz": [14, 0]
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [102, 19],
+      "versatz": [1, 2]
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [6, 19],
+      "versatz": [15, 6],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [94, 19],
+      "versatz": [7, 9],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [111, 19],
+      "versatz": [7, 9]
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [12, 20],
+      "versatz": [3, 3],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [140, 19],
+      "versatz": [1, 9],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [15, 19],
+      "versatz": [0, 12],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [115, 20],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [97, 20],
+      "versatz": [13, 3],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [23, 18],
+      "versatz": [9, 6],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [9, 20],
+      "versatz": [9, 11],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [109, 20],
+      "versatz": [10, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [142, 19],
+      "versatz": [3, 5]
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [38, 21],
+      "versatz": [3, 8]
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [125, 19],
+      "versatz": [4, 9],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [105, 21],
+      "versatz": [10, 11],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [3, 22],
+      "versatz": [12, 8]
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [56, 22],
+      "versatz": [7, 4],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [77, 22],
+      "versatz": [11, 6],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [68, 22],
+      "versatz": [12, 7]
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [6, 20],
+      "versatz": [6, 8],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [19, 20],
+      "versatz": [1, 8]
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [53, 23],
+      "versatz": [14, 7]
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [23, 20],
+      "versatz": [11, 13]
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [8, 20],
+      "versatz": [11, 15]
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [50, 23],
+      "versatz": [5, 12],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [1, 23],
+      "versatz": [4, 2]
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [63, 21],
+      "versatz": [10, 3],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [45, 21],
+      "versatz": [0, 7],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [124, 24],
+      "versatz": [4, 1],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [113, 24],
+      "versatz": [7, 3],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [134, 21],
+      "versatz": [1, 10]
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [145, 24],
+      "versatz": [12, 5]
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [88, 23],
+      "versatz": [13, 12],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [40, 23],
+      "versatz": [6, 13]
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [46, 24],
+      "versatz": [15, 7]
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [104, 22],
+      "versatz": [14, 8]
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [67, 24],
+      "versatz": [11, 9]
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [24, 25],
+      "versatz": [2, 4],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [53, 22],
+      "versatz": [0, 11],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [35, 24],
+      "versatz": [1, 11]
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [127, 22],
+      "versatz": [10, 12],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [56, 24],
+      "versatz": [7, 13]
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [79, 25],
+      "versatz": [3, 11]
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [94, 25],
+      "versatz": [5, 12],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [144, 25],
+      "versatz": [1, 14]
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [3, 26],
+      "versatz": [13, 0]
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [72, 23],
+      "versatz": [13, 7],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [123, 23],
+      "versatz": [15, 7]
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [10, 23],
+      "versatz": [6, 9],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [70, 25],
+      "versatz": [2, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [139, 25],
+      "versatz": [12, 15]
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [13, 26],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [96, 26],
+      "versatz": [10, 11],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [131, 26],
+      "versatz": [7, 11],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [42, 26],
+      "versatz": [4, 2],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [81, 26],
+      "versatz": [13, 3],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [113, 26],
+      "versatz": [14, 14]
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [39, 26],
+      "versatz": [7, 5]
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [101, 24],
+      "versatz": [9, 8],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [18, 26],
+      "versatz": [7, 11],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [60, 24],
+      "versatz": [3, 13]
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [134, 24],
+      "versatz": [6, 13],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [21, 27],
+      "versatz": [0, 7],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [25, 27],
+      "versatz": [2, 8],
+      "spiegeln": true
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [106, 27],
+      "versatz": [0, 1],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wdsGeroell",
+      "feld": [93, 27],
+      "versatz": [4, 12]
+    },
+    {
+      "moebel": "dd6KaktusBluehend",
+      "feld": [54, 27],
+      "versatz": [10, 3]
+    },
+    {
+      "moebel": "dd6Saguaro",
+      "feld": [8, 25],
+      "versatz": [1, 4]
+    },
+    {
+      "moebel": "dd6KaktusKlein",
+      "feld": [66, 27],
+      "versatz": [0, 4]
     }
   ],
   "ausloeser": [
@@ -829,15 +1089,7 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt", "verwittert"],
-  "stil": [
-    "natur",
-    "einfach",
-    "laendlich",
-    "klassisch",
-    "industrie",
-    "modern",
-    "rustikal"
-  ],
+  "stil": ["natur", "einfach", "laendlich", "klassisch", "industrie", "modern", "rustikal"],
   "toenung": "sepia",
   "abkuerzung_ok": "offenesGelaende"
 }

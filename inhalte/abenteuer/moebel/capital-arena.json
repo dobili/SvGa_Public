@@ -363,9 +363,10 @@
       "maske": ["......", "#....#", "##..##"],
       "ebene": "boden",
       "teilbereiche": [
-        {"rechteck": [0, 34, 24, 41], "sortierlinie": 33},
-        {"rechteck": [72, 34, 96, 41], "sortierlinie": 33}
-      ]
+        {"rechteck": [0, 28, 28, 41], "sortierlinie": 33},
+        {"rechteck": [68, 28, 96, 41], "sortierlinie": 33}
+      ],
+      "tiefe_von_hand": "Claude, Ansicht 2.12.2026: Kante der flachen Bühne als Teilbereich mit ihrem Fuß als Linie (die Ableitung kennt flache Bilder nicht; Geländer/Teilbereiche, KARTENREGELN 10.95)"
     },
     "ca7Banner": {
       "quelle": "spiel/eigene/banner_meisterschaft.png",

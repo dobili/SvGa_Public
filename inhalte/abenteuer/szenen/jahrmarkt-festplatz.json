@@ -17,25 +17,25 @@
     "#.....ddddddddddd...dddddddddddddddddddddd.....#",
     "#....dddddddddddddddddddddddddddddddddddddd....#",
     "#...dddddddddddddddddddddddddddddddddddddddd...#",
+    "#...dd...dddddddddddddddddddddddddddddddddddd..#",
+    "#...dd....ddddddddddddddddddddddddddddddddddd..#",
+    "#...dd...dddddddddddddddddddddddddddddddddddd..#",
+    "#...ddddddddddddddddddddddddddddddddddddddddd..#",
+    "#..dddddddddddddddddddddddddddddddddddddddddd..#",
+    "#..dddddddddddddddddddddddddddddddddddddddddd..#",
+    "#..dddddddddddddddddddddddddddddddddddddddddd..#",
+    "#...ddddddddddddddddddddddddddddddddddddddddd..#",
+    "#...ddddddddddddddddddddddddddddddddddddddddd..#",
+    "#...ddddddddddddddddddddddddddddddddddddddddd..#",
+    "#...ddddddddddddddddddddddddddddddddddddddddd..#",
+    "#..dddddddddddddddddddddddddddddddddddddddddd..#",
+    "#..dddddddddddddddddddddddddddddddddddddddddd..#",
+    "#..dddddddddddddddddddddddddddddddddddddddddd..#",
+    "#...ddddddddddddddddddddddddddddddddddddddddd..#",
+    "#...ddddddddddddddddddddddddddddddddddddddddd..#",
     "#...dd..ddddddddddddddddddddddddddddddddddddd..#",
     "#...dd...dddddddddddddddddddddddddddddddddddd..#",
-    "#...ddd..dddddddddddddddddddddddddddddddddddd..#",
-    "#...ddddddddddddddddddddddddddddddddddddddddd..#",
-    "#..dddddddddddddddddddddddddddddddddddddddddd..#",
-    "#..dddddddddddddddddddddddddddddddddddddddddd..#",
-    "#..dddddddddddddddddddddddddddddddddddddddddd..#",
-    "#...ddddddddddddddddddddddddddddddddddddddddd..#",
-    "#...ddddddddddddddddddddddddddddddddddddddddd..#",
-    "#...ddddddddddddddddddddddddddddddddddddddddd..#",
-    "#...ddddddddddddddddddddddddddddddddddddddddd..#",
-    "#..dddddddddddddddddddddddddddddddddddddddddd..#",
-    "#..dddddddddddddddddddddddddddddddddddddddddd..#",
-    "#..dddddddddddddddddddddddddddddddddddddddddd..#",
-    "#...ddddddddddddddddddddddddddddddddddddddddd..#",
-    "#...ddddddddddddddddddddddddddddddddddddddddd..#",
-    "#...ddddddddddddddddddddd..dddddddddddddddddd..#",
-    "#...dddddddddddddddddddd...dddddddddddddddddd..#",
-    "#...ddddddddddddddddddddddddddddddddddddddddd..#",
+    "#...dd..ddddddddddddddddddddddddddddddddddddd..#",
     "#...dddddddddddddddddddddddddddddddddddddddd...#",
     "#....dddddddddddddddddddddddddddddddddddddd....#",
     "#.....ddddd..ddddddd..ddddddd..ddddddd..dd.....#",
@@ -994,6 +994,14 @@
       "moebel": "wr14ZaunSenkrecht",
       "feld": [46, 29],
       "bauteil_ok": true
+    },
+    {
+      "moebel": "sc27Bierbank",
+      "feld": [6, 11]
+    },
+    {
+      "moebel": "sc27Bierbank",
+      "feld": [33, 24]
     }
   ],
   "ausloeser": [
@@ -1338,15 +1346,7 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": [
-    "einfach",
-    "modern",
-    "laendlich",
-    "natur",
-    "klassisch",
-    "rustikal",
-    "landhaus"
-  ],
+  "stil": ["einfach", "modern", "laendlich", "natur", "klassisch", "rustikal", "landhaus"],
   "datei": "karten/jahrmarkt-festplatz.json",
   "toenung": "abend"
 }

@@ -41,6 +41,7 @@ from pipeline.abenteuer.klippenrolle import (
     WASSER,
     band_daneben,
     bandnummern,
+    durchgang,
 )
 from pipeline.abenteuer.klippenrolle import ist_wand as _ist_wand
 from pipeline.abenteuer.klippenrolle import rolle as _rolle
@@ -281,11 +282,15 @@ def treppenfeld(zeilen: list[str], x: int, y: int, strasse: set[str] | None = No
     for reihe in (y - 1, y + 1):
         if all(_ist_wand(zeilen, a, reihe) for a in (x - 1, x, x + 1)):
             return None
-    links = next((r for d in range(1, BREITE_RAMPE + 1) if (r := _rolle_wand(zeilen, x - d, y))), None)
-    rechts = next((r for d in range(1, BREITE_RAMPE + 1) if (r := _rolle_wand(zeilen, x + d, y))), None)
-    if links is None or rechts is None:
+    links = next(
+        ((r, x - d) for d in range(1, BREITE_RAMPE + 1) if (r := _rolle_wand(zeilen, x - d, y))), None
+    )
+    rechts = next(
+        ((r, x + d) for d in range(1, BREITE_RAMPE + 1) if (r := _rolle_wand(zeilen, x + d, y))), None
+    )
+    if links is None or rechts is None or not durchgang(zeilen, (x, y), links[1], rechts[1]):
         return None
-    return TREPPE[{"kante": "oben", "wand": "mitte", "fuss": "unten"}[links]]
+    return TREPPE[{"kante": "oben", "wand": "mitte", "fuss": "unten"}[links[0]]]
 
 
 def treppenfelder(zeilen: list[str], strasse: set[str]) -> list[tuple[int, int, tuple[int, int]]]:

@@ -28,7 +28,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from pipeline.abenteuer import klippenfels
+from pipeline.abenteuer import felsbahn, felstextur, klippenfels, klippenrolle
 from pipeline.abenteuer.bodenraster import randnachbar
 from pipeline.abenteuer.kartenbau import GESPERRT, K, raster
 from pipeline.abenteuer.klippe import (
@@ -43,6 +43,7 @@ from pipeline.abenteuer.klippe import (
     WASSER,
     grasboden,
     hochseite,
+    klippenbogen,
     klippenfeld,
     strassenzeichen,
     treppenfelder,
@@ -219,6 +220,70 @@ def _seitenstreifen(
             _dunkle(grund, x0 + K + i if tief_rechts else x0 - 1 - i, y0 + b, SCHATTEN)
 
 
+def _gewachsener_fels(
+    szene: dict,
+    grund: Image.Image,
+    ebenen: tuple,
+    zeilen: list[str],
+    felder_rollen: tuple,
+    satz,
+    privat: Path,
+) -> None:
+    """Gewachsener Fels als Bahn: schräge Abschnitte, unruhige Kanten, Felsbild (Befund 2.12.2026).
+
+    Die Wandschicht aus Kacheln wird spaltenweise verschoben (``felsbahn.ziehe``), ihr Körper mit
+    dem Felsbild der Gesteinsart gefüllt (``felstextur``); Umriss nur an harten Enden, Schatten
+    unter der wirklichen Fußlinie.
+    """
+    schicht, maske = ebenen
+    felder, rollen = felder_rollen
+    hoehe = int(szene.get("klippenhoehe", HOEHE_STANDARD))
+    baender = [
+        tuple(s for s in band if all((s.x, y) in felder for y in range(s.oben, s.unten + 1)))
+        for band in klippenrolle.baender(tuple(zeilen), hoehe)
+    ]
+    liste = felsbahn.bahnspalten([b for b in baender if b], szene["karte"])
+    felsbahn.ziehe(schicht, maske, grund, liste)
+    wand = vorhandene_fassung((SPALTEN["erde"][1], REIHE_WAND), satz.hat)
+    gestein = felstextur.GESTEIN_JE_BOGEN.get(klippenbogen(szene, privat), "erde")
+    fels = felstextur.felsbild(gestein, szene["karte"], satz.kachel(wand), satz.umriss)
+    felsbahn.fuelle(schicht, maske, liste, fels, szene["karte"])
+    # Auch die Nachbarfelder, in die eine schräge Wand hineinreicht, bekommen Flecken und Simse.
+    erweitert = {(x, y + d): "wand" for (x, y) in rollen for d in (-1, 1)} | rollen
+    klippenfels.variiere(schicht, maske, erweitert, szene["karte"], satz.art, satz.umriss)
+    _harte_umrisse(schicht, maske, liste, satz.umriss)
+    grund.alpha_composite(schicht)
+    _seitenwaende(grund, zeilen, szene, satz)
+    for a, linien in felsbahn.fusslinien(maske, liste).items():
+        for fuss in linien:
+            _bahnschatten(grund, maske, a, fuss)
+
+
+def _harte_umrisse(schicht: Image.Image, maske: Image.Image, liste: list, umriss: tuple) -> None:
+    """Senkrechter Umriss nur an harten Enden der Bahn (Bandende, großer Vor- oder Rücksprung)."""
+    px, wand = schicht.load(), maske.load()
+    for sp, links, rechts in liste:
+        for hart, aussen in ((links, sp.a - 1), (rechts, sp.a + 1)):
+            if not hart or not 0 <= aussen < schicht.width:
+                continue
+            for y in range(sp.oben, sp.unten):
+                if wand[sp.a, y] and not wand[aussen, y]:
+                    px[sp.a, y] = umriss
+
+
+def _bahnschatten(grund: Image.Image, maske: Image.Image, a: int, fuss: int) -> None:
+    """Schatten unter der untersten Wandzeile einer Pixelspalte: zwei Zeilen, eine dritte gerastert."""
+    wand = maske.load()
+    for i in range(1, SCHATTEN_ZEILEN + 2):
+        y = fuss + i
+        if y >= grund.height or wand[a, y]:
+            return
+        if i <= SCHATTEN_ZEILEN:
+            _dunkle(grund, a, y, SCHATTEN)
+        elif a % 2 == 0:
+            _dunkle(grund, a, y, HALBSCHATTEN)
+
+
 def veredle(szene: dict, grund: Image.Image, privat: Path) -> Image.Image:
     """Der Hintergrund mit Felskanten als Gelände (ändert und liefert ``grund``).
 
@@ -235,11 +300,14 @@ def veredle(szene: dict, grund: Image.Image, privat: Path) -> Image.Image:
     _fuss_nach_boden(schicht, maske, grund, zeilen, szene, felder)
     _flaeche_nach_boden(schicht, maske, grund, zeilen, felder)
     rollen = {ort: ROLLEN[feld[1]] for ort, feld in felder.items()}
-    klippenfels.variiere(schicht, maske, rollen, szene["karte"], satz.art, satz.umriss)
-    _umrisse(schicht, maske, felder, satz.umriss)
-    grund.alpha_composite(schicht)
-    _seitenwaende(grund, zeilen, szene, satz)
-    _fussschatten(grund, zeilen, felder)
+    if satz.art != "fels":  # Deich und Stützmauer sind gebaut: gerade, kachelgenau
+        klippenfels.variiere(schicht, maske, rollen, szene["karte"], satz.art, satz.umriss)
+        _umrisse(schicht, maske, felder, satz.umriss)
+        grund.alpha_composite(schicht)
+        _seitenwaende(grund, zeilen, szene, satz)
+        _fussschatten(grund, zeilen, felder)
+    else:
+        _gewachsener_fels(szene, grund, (schicht, maske), zeilen, (felder, rollen), satz, privat)
     for x, y, feld in treppenfelder(zeilen, strassenzeichen(szene)):
         grund.alpha_composite(satz.kachel(feld), (x * K, y * K))
     return grund

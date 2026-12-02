@@ -8377,3 +8377,13 @@ Widerspruch, beantwortet oder überholt):
   mfBank). Die neue Kreidezeichnung wurde verworfen (las sich als abgebrochener Rahmen).
 - Mappe 19b (N2877 erledigt): fünf Einzelexporte, werkzeuge/pixellab_lieferung_0212.py,
   zuordnung_02-12.json; Porträts für Yusuf und Luis.
+
+## Natürliche Felswände (2.12.2026, Befund des Autors)
+
+- Zeichnung: felsbahn.py (Sprünge von 1–2 Reihen als schräge Wand, wackelnde Kanten), felstextur.py
+  (Felsmassen mit eigenem Versatz, Klüfte, je Gesteinsart); Gemini-Felsbilder waren unbrauchbar
+  (zu grob, gespiegelt), die Textur ist aus der Palette gerechnet.
+- Verlauf: felsumlegen.py legt Bänder neu, Prüfung felsgerade.py (Ziel 8 Felder, OBERGRENZEN mit
+  Grund). Treppen nur noch in echten Lücken zwischen zwei Bändern (klippe.treppenfeld).
+- Offen: NO-Ecke des Plateaus Summit City ohne Seitenwand; grüne Randdreiecke am Sandsaum des
+  Canyonrands; kachelgestufte Oberkante dicker Felsblöcke.

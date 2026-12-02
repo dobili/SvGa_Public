@@ -145,6 +145,8 @@ python -m pipeline.abenteuer.bodenflaeche [--privat PRIVAT] [--alle] [SZENE …]
 python -m pipeline.abenteuer.uferart [--alle] [--muster M]   # Ufer nach Nachbarboden (Holz ohne Rand, Pflaster mit Kaimauer, Sand mit Saum); Dauertest „0 Befunde“
 python -m pipeline.abenteuer.treppenrand [--hinweise] [--muster M]   # Ufer und Wegränder ohne Kacheltreppen und Pfeilspitzen, Stichwege enden gerade an Tür und Tor; Dauertest „0 Befunde“
 python -m pipeline.abenteuer.klippenband [--alle] [--muster M]   # Klippen als Gelände (Band, Seitenwand, Fuß nach Boden, Böschung/Stützmauer); offene Liste OFFEN für die Szenen, schrumpft nur
+python -m pipeline.abenteuer.felsgerade [--alle]   # natürliche Felswände (Befund des Autors 2.12.2026): längste gerade Strecke je Felsband (Fuß mit höchstens 1 Reihe Spielraum), Ziel höchstens 8 Felder, Ausnahmen mit Grund in OBERGRENZEN (nur sinken); Dauertest
+python -m pipeline.abenteuer.felsumlegen SZENE [FASSUNG …] [--trocken] [--zeigen]   # Felsbänder einer Szene natürlich umlegen (schräg, vor und zurück), schont Wege, Wasser, Auslöser, Figuren, Kartenränder; danach kartenbau und kartenbild
 python -m pipeline.abenteuer.statistenrolle [--alle] [--privat PRIVAT] [--probe]   # Statistenbild nach Rolle (statistenrollen.json, gleiche Wahl in App und Vorschau), Bauhelm nur bei Bauarbeit; Dauertest „0 Befunde“
 python -m pipeline.abenteuer.tunplatz [--muster MUSTER] [--bericht DATEI]   # Statisten, deren `tun` Sitzen sagt, ohne Eigenschaft `sitzt`; Obergrenze schrumpft nur
 # Querschnitt AP8a: Obergrenzen je Prüfung in pipeline/tests/test_abenteuer_querschnitt.py, dürfen nur sinken (Ziel 0)

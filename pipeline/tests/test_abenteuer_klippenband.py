@@ -169,37 +169,64 @@ def test_kein_schwarzer_schraegstrich_am_wandfuss(privat: Path):
     assert dunkel == []  # weder Bildgrund noch Schrägstrich scheint durch
 
 
+def _unterste_felszeile(bild, x: int, von: int, bis: int) -> int:
+    """Unterste Zeile zwischen ``von`` und ``bis`` in Spalte x, die Fels ist (Farbe FELS oder getönt)."""
+    fels = [y for y in range(von, bis) if _ist_fels(bild.getpixel((x, y)))]
+    return fels[-1] if fels else -1
+
+
+def _ist_fels(p) -> bool:
+    return p[0] > p[1] + 25 and p[0] > p[2] + 40  # rotbraun wie FELS (auch heller oder dunkler)
+
+
 def test_fuss_richtet_sich_nach_dem_boden_darunter_und_wirft_schatten(privat: Path):
+    """Regel: Befund des Autors 2.12.2026 – Schatten unter der wirklichen Fußlinie, kein Grasfuß auf Sand."""
     from pipeline.abenteuer.klippenbild import veredle
 
     raster = ["......", "######", "######", "######", "ssssss", "ssssss"]
     szene = _szene(raster, boeden={"s": "sand"})
     bild = veredle(szene, _grund(szene, {".": WIESE, "s": SAND}), privat)
-    # Unterste Zeile der Fußkachel: Sand statt Grasbüschel.
-    assert bild.getpixel((3 * K + 5, 4 * K - 1)) == SAND
-    # Auf dem Sand davor liegt Schatten, weiter unten nicht mehr.
-    assert sum(bild.getpixel((3 * K + 5, 4 * K))[:3]) < sum(SAND[:3])
-    assert bild.getpixel((3 * K + 5, 4 * K + 8)) == SAND
-    # Über einer Wiese bleibt der Grasfuß.
+    x = 3 * K + 5
+    fuss = _unterste_felszeile(bild, x, 2 * K, 5 * K)
+    assert 3 * K < fuss < 4 * K + 3
+    # Unter dem Fels: kein Grasbüschel, sondern Sand im Schatten, weiter unten Sand.
+    unter = bild.getpixel((x, fuss + 1))
+    assert not (unter[1] > unter[0]) and sum(unter[:3]) < sum(SAND[:3])
+    assert bild.getpixel((x, 4 * K + 8)) == SAND
+    # Über einer Wiese bleibt der Boden unter dem Fels grün.
     wiese = _szene(raster[:4] + ["......", "......"])
-    gruen = veredle(wiese, _grund(wiese, {".": WIESE}), privat).getpixel((3 * K + 5, 4 * K - 1))
-    assert gruen[1] > gruen[0] and gruen[1] > gruen[2]
+    gruen = veredle(wiese, _grund(wiese, {".": WIESE}), privat)
+    p = gruen.getpixel((x, _unterste_felszeile(gruen, x, 2 * K, 5 * K) + 4))
+    assert p[1] > p[0] and p[1] > p[2]
 
 
-def test_versatz_bekommt_einen_umriss_und_felsflaechen_variieren(privat: Path):
+def test_versatz_wird_schraeg_gezeichnet_und_felsflaechen_variieren(privat: Path):
+    """Regel: Befund des Autors 2.12.2026 – ein Versatz um eine Reihe ist eine schräge Wand, keine Stufe."""
     from pipeline.abenteuer.klippenbild import veredle
 
     szene = _szene(VERSATZ, boeden={"s": "sand"})
     bild = veredle(szene, _grund(szene, {".": WIESE, "s": SAND}), privat)
-    # Spalte 4 reicht eine Reihe tiefer als Spalte 3: Am Fuß (Reihe 4) stößt Fels links an Sand.
-    assert bild.getpixel((4 * K, 4 * K + 4)) == UMRISS
-    assert bild.getpixel((4 * K + 6, 4 * K + 4)) != UMRISS
+    # Spalte 4 reicht eine Reihe tiefer als Spalte 3: Der Fuß steigt dazwischen gleichmäßig.
+    fuesse = [_unterste_felszeile(bild, a, 0, 6 * K) for a in range(2 * K, 6 * K, 4)]
+    assert fuesse == sorted(fuesse) and fuesse[-1] - fuesse[0] >= K - 4
+    assert max(b - a for a, b in zip(fuesse, fuesse[1:], strict=False)) <= K // 2  # keine senkrechte Stufe
+    assert UMRISS not in {bild.getpixel((4 * K, y)) for y in range(4 * K, 5 * K)}
     lang = _szene(["." * 40, "#" * 40, "#" * 40, "#" * 40, "." * 40])
     wand = veredle(lang, _grund(lang, {".": WIESE}), privat).crop((0, 2 * K, 40 * K, 3 * K))
     assert len(set(wand.get_flattened_data())) >= 3  # nicht mehr eine Farbe über 40 Felder
     # Gleiches Bild bei jedem Bau.
     nochmal = veredle(lang, _grund(lang, {".": WIESE}), privat).crop((0, 2 * K, 40 * K, 3 * K))
     assert list(wand.get_flattened_data()) == list(nochmal.get_flattened_data())
+
+
+def test_grosser_vorsprung_behaelt_seine_ecke(privat: Path):
+    """Ein Sprung um mehr als zwei Reihen ist eine Ecke im Fels (Vor- oder Rücksprung) mit Umriss."""
+    from pipeline.abenteuer.klippenbild import veredle
+
+    raster = ["........", "########", "########", "########", "....####", "....####", "....####", "........"]
+    szene = _szene(raster)
+    bild = veredle(szene, _grund(szene, {".": WIESE}), privat)
+    assert UMRISS in {bild.getpixel((4 * K - 1, y)) for y in range(2 * K, 4 * K)}
 
 
 def test_ohne_klippe_bleibt_das_bild_unveraendert(privat: Path):

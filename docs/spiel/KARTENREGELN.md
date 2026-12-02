@@ -102,6 +102,18 @@ privaten Repository) werden verbaut; ihre Angaben steuern die Regeln.
 8. Felskanten gehen in den Boden über: Die Fläche oben auf einer Felskante und neben dem Ende eines
    Bands zeigt den Boden darüber oder daneben, keinen fremden Gras- oder Erdstreifen
    (`klippenbild._flaeche_nach_boden`, Befund des Autors 2.12.2026).
+9. Felswände laufen nicht gerade (Befund des Autors 2.12.2026, Zedernpfad): Eine gewachsene
+   Felswand läuft schräg nach hinten und vorn, mit Nasen und Buchten; keine Wand läuft länger als
+   8 Felder mit nur einer Reihe Spielraum am Fuß. Im Raster springt die Wand dafür je Spalte um eine
+   oder zwei Reihen; das Bild zeichnet daraus eine schräge Wand statt einer Kacheltreppe
+   (`felsbahn.py`), mit unruhiger Ober- und Unterkante und einem Felsbild aus Massen, Klüften,
+   Lichtkanten und (grauer Fels) Moos in der Palette des Bogens (`felstextur.py`). Sprünge um drei
+   und mehr Reihen bleiben Ecken mit Umriss (Vor- und Rücksprünge). Buchten einer schrägen Wand
+   bekommen keine Treppe; Treppen nur in Lücken zwischen zwei Bändern (`klippe._durchgang`).
+   Gebaute Höhen (Deich, Bahndamm, Stützmauer) dürfen gerade sein. Umlegen:
+   `python -m pipeline.abenteuer.felsumlegen SZENE [FASSUNG …]` (Wege, Figuren, Auslöser, Laufwege,
+   an die Wand gebundene Dinge wie Seil, Gleis, Wasserfall und die Kartenränder bleiben). **[auto]**
+   `pipeline/abenteuer/felsgerade.py` (Dauertest mit Obergrenzen je Szene, die nur sinken).
 
 ## 7. Bilder (Katalog)
 

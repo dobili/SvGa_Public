@@ -26,6 +26,8 @@ WASSER = "~"
 HOEHE_STANDARD = 3
 # Breiteste Rampe, die als Treppe durch eine Kante gilt (Grube: vier Felder).
 BREITE_RAMPE = 4
+# So viele Reihen Fels am Kartenrand gelten als Rahmen (dahinter verlässt ein Weg die Karte).
+RANDRAHMEN = 3
 # So viele Raster merkt sich der Zwischenspeicher (eine Szene wird Feld für Feld gefragt).
 RASTER_IM_SPEICHER = 8
 
@@ -170,3 +172,44 @@ def band_daneben(zeilen: tuple[str, ...], x: int, y: int, dx: int, hoehe: int = 
     je_spalte = _stapel_je_spalte(zeilen, hoehe)
     eigener = next((s for s in je_spalte.get(x, ()) if s.oben <= y <= s.unten), None)
     return eigener is not None and any(_beruehrt(eigener, s) for s in je_spalte.get(x + dx, ()))
+
+
+def _frei(zeilen: list[str], x: int, y: int, richtung: int) -> bool:
+    """Ob über (−1) oder unter (1) dem Feld eine Kantenhöhe lang kein Fels liegt; der schmale Rahmen
+    am Kartenrand (``RANDRAHMEN`` Reihen) zählt als frei: dahinter geht es aus der Karte (Mine,
+    Ausgang). Eine dicke Felsmasse bis zum Rand dagegen nicht (Bucht im Canyon)."""
+    for i in range(1, HOEHE_STANDARD + 1):
+        r = y + richtung * i
+        if ist_wand(zeilen, x, r):
+            rand = 0 if richtung < 0 else len(zeilen) - 1
+            schmal = abs(rand - r) < RANDRAHMEN
+            return schmal and all(ist_wand(zeilen, x, q) for q in range(r, rand + richtung, richtung))
+    return True
+
+
+def durchgang(zeilen: list[str], feld: tuple[int, int], links: int, rechts: int) -> bool:
+    """Ob die Wände links und rechts des Bodenfelds zu verschiedenen Bändern gehören: Dann ist das
+    Feld eine Lücke im Fels (Rampe), sonst eine Bucht derselben Wand.
+
+    Warum: Eine Felswand, die schräg vor- und zurückläuft (Befund des Autors 2.12.2026), hat Buchten
+    und Nasen; deren Boden liegt zwischen Wandfeldern derselben Reihe und galt bisher als Rampe, dort
+    stand dann eine Treppe ins Nichts. Um eine Bucht läuft dieselbe Wand herum (``klippenrolle``).
+    Beispiel: Rampe durch ein Band aus drei Reihen → True; Bucht unter einer Nase → False.
+    """
+    nummern = bandnummern(tuple(zeilen))
+    if nummern.get((links, feld[1])) == nummern.get((rechts, feld[1])):
+        return False
+    # Eine Bucht unter einer dicken Wand trennt deren Stapel, die Hochfläche darüber aber nicht:
+    # Der Weg muss nach oben und nach unten ins Freie führen (je eine Kantenhöhe ohne Fels).
+    gesehen, offen, ueber, unter = {feld}, [feld], False, False
+    while offen and not (ueber and unter):
+        a, b = offen.pop()
+        # Nach oben frei zählt nur auf oder über dem Feld, nach unten frei nur auf oder unter ihm.
+        ueber = ueber or b <= feld[1] and _frei(zeilen, a, b, -1)
+        unter = unter or b >= feld[1] and _frei(zeilen, a, b, 1)
+        for na, nb in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+            nah = abs(nb - feld[1]) <= 2 * HOEHE_STANDARD
+            if links < na < rechts and nah and (na, nb) not in gesehen and not ist_wand(zeilen, na, nb):
+                gesehen.add((na, nb))
+                offen.append((na, nb))
+    return ueber and unter

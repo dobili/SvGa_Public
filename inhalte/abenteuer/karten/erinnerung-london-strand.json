@@ -1029,7 +1029,7 @@
     0,
     0,
     0,
-    0,
+    2,
     0,
     0,
     0,
@@ -2638,6 +2638,11 @@
    "name": "toenung",
    "type": "string",
    "value": "sepia"
+  },
+  {
+   "name": "sperren",
+   "type": "string",
+   "value": "8,16"
   }
  ]
 }

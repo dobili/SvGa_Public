@@ -8607,3 +8607,12 @@ bei denen nichts „nicht geprüft“ ist. App-Punkte mit „nicht geprüft“ b
   Widersprüche 2512 → 866; der Rest sind echte Nachbarschaften, die nur ein Umstellen der Szene
   löst.
 
+## Nischen hinter Figuren und eingeklemmte Tierwege auf 0 (3.12.2026)
+
+- Leere Nischen hinter Figuren 42 → 0 und eingeklemmte Tierwegfelder 11 → 0; beide Obergrenzen
+  (fussstreifen 43, tierweg.karten 18) stehen auf 0. Nischen, die nicht begehbar aussehen (Tür,
+  Theke, Tisch, Fahrzeugseite, Reling), sind mit `sperren` geschlossen. Wo der Boden offen aussieht,
+  ist die Figur gerückt: Lobby Silicon Bay, Lucia in der Sternwarte (auch im Tagesablauf auf 4,10),
+  Trainspotter am Bahndamm. Tierwege aus den Engstellen genommen: Pelikane, Ringelgänse, Reiher,
+  Staubteufel. Der Laster in Maple Falls steht 8 px höher, damit die Fußgängerreihe frei ist.
+

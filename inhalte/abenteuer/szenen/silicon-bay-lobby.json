@@ -179,10 +179,10 @@
     {
       "name": "besucherin",
       "typ": "statist",
-      "feld": [18, 9],
+      "feld": [18, 10],
       "eigenschaften": {
-        "von": "18,9",
-        "bis": "18,9",
+        "von": "18,10",
+        "bis": "18,10",
         "tun": "wartet mit Namensschild am Empfang auf die Führung",
         "wann": "tag",
         "blick": "oben"
@@ -191,10 +191,10 @@
     {
       "name": "besucher",
       "typ": "statist",
-      "feld": [19, 10],
+      "feld": [19, 11],
       "eigenschaften": {
-        "von": "19,10",
-        "bis": "19,10",
+        "von": "19,11",
+        "bis": "19,11",
         "tun": "liest den Besucherausweis",
         "wann": "tag"
       }
@@ -202,10 +202,10 @@
     {
       "name": "besucherMitTasche",
       "typ": "statist",
-      "feld": [20, 9],
+      "feld": [20, 10],
       "eigenschaften": {
-        "von": "20,9",
-        "bis": "20,9",
+        "von": "20,10",
+        "bis": "20,10",
         "tun": "schaut zur Zeitleiste an der Wand",
         "wann": "tag",
         "blick": "oben"

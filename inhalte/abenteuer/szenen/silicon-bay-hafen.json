@@ -1133,5 +1133,8 @@
     }
   ],
   "wasserton": "meer",
-  "jahreszeit": "winter_mild"
+  "jahreszeit": "winter_mild",
+  "sperren": [
+    [26, 15]
+  ]
 }

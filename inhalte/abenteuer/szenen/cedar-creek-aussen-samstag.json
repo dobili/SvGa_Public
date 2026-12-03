@@ -1377,6 +1377,8 @@
   "zustand_der_karte": "teamAngekommen und nicht endeAkt1Gesehen",
   "wasserton": "bach",
   "sperren": [
+    [8, 14],
+    [16, 18],
     [57, 12],
     [57, 13],
     [58, 13]

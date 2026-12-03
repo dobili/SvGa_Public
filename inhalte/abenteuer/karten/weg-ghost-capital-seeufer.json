@@ -6591,7 +6591,7 @@
     0,
     0,
     0,
-    0,
+    2,
     0,
     0,
     0,
@@ -27704,6 +27704,11 @@
    "name": "wasserton",
    "type": "string",
    "value": "see"
+  },
+  {
+   "name": "sperren",
+   "type": "string",
+   "value": "104,13"
   }
  ]
 }

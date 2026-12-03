@@ -961,6 +961,7 @@
   },
   "zustand_der_karte": "nadelMapleFalls >= 1",
   "sperren": [
+    [18, 4],
     [12, 3],
     [13, 3],
     [14, 3],

@@ -499,5 +499,8 @@
   "stil": ["industrie", "klassisch", "einfach", "rustikal", "modern", "schule"],
   "boeden": {
     "d": "dielen"
-  }
+  },
+  "sperren": [
+    [30, 7]
+  ]
 }

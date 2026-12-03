@@ -1354,7 +1354,7 @@
       "typ": "tier",
       "feld": [55, 20],
       "eigenschaften": {
-        "von": "55,18",
+        "von": "55,19",
         "bis": "55,24",
         "verhalten": "sitzen"
       }
@@ -1406,6 +1406,7 @@
   "fels": "gras",
   "bruecken": ["h"],
   "sperren": [
+    [18, 24],
     [0, 26],
     [0, 27],
     [0, 28],

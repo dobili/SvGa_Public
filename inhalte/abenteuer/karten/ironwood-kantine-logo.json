@@ -1039,7 +1039,7 @@
     0,
     0,
     0,
-    0,
+    2,
     0,
     0,
     0,
@@ -4384,6 +4384,11 @@
    "name": "zustand_der_karte",
    "type": "string",
    "value": "kaufGesehen"
+  },
+  {
+   "name": "sperren",
+   "type": "string",
+   "value": "30,7"
   }
  ]
 }

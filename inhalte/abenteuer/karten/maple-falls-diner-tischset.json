@@ -352,9 +352,9 @@
     0,
     0,
     0,
-    0,
-    0,
-    0,
+    2,
+    2,
+    2,
     0,
     2,
     2,
@@ -2350,6 +2350,11 @@
    "name": "zustand_der_karte",
    "type": "string",
    "value": "nadelMapleFalls >= 1 und dinerAbendGesehen"
+  },
+  {
+   "name": "sperren",
+   "type": "string",
+   "value": "11,6;12,6;13,6"
   },
   {
    "name": "geraeuschquellen",

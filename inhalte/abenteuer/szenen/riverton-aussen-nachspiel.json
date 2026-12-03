@@ -1802,5 +1802,8 @@
   "ufer": "stein",
   "zustand_der_karte": "nicht ausgangCapitalArenaFinale == \"\"",
   "markierung": ["s"],
-  "wasserton": "kanal"
+  "wasserton": "kanal",
+  "sperren": [
+    [33, 17]
+  ]
 }

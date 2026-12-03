@@ -2805,5 +2805,8 @@
   ],
   "zustand": ["neu", "gebraucht"],
   "stil": ["natur", "modern", "klassisch"],
-  "wasserton": "see"
+  "wasserton": "see",
+  "sperren": [
+    [104, 13]
+  ]
 }

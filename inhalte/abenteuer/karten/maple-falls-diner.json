@@ -352,9 +352,9 @@
     0,
     0,
     0,
-    0,
-    0,
-    0,
+    2,
+    2,
+    2,
     0,
     2,
     2,
@@ -2322,6 +2322,11 @@
    "name": "kennung",
    "type": "string",
    "value": "mapleFalls.diner"
+  },
+  {
+   "name": "sperren",
+   "type": "string",
+   "value": "11,6;12,6;13,6"
   },
   {
    "name": "geraeuschquellen",

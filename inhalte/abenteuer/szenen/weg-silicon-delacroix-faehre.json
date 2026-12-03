@@ -1454,5 +1454,9 @@
   "zustand": ["neu", "gebraucht", "alt"],
   "stil": ["einfach", "modern", "rustikal", "klassisch", "natur", "laendlich"],
   "datei": "karten/weg-silicon-delacroix-faehre.json",
-  "wasserton": "meer"
+  "wasserton": "meer",
+  "sperren": [
+    [7, 26],
+    [18, 25]
+  ]
 }

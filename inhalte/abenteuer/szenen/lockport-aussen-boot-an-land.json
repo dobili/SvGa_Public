@@ -837,5 +837,8 @@
   "ufer": "stein",
   "datei": "karten/lockport-aussen-boot-an-land.json",
   "zustand_der_karte": "taueErledigt",
-  "wasserton": "kanal"
+  "wasserton": "kanal",
+  "sperren": [
+    [26, 9]
+  ]
 }

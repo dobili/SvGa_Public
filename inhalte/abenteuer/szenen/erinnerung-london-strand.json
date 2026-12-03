@@ -228,5 +228,8 @@
       }
     }
   ],
-  "toenung": "sepia"
+  "toenung": "sepia",
+  "sperren": [
+    [8, 16]
+  ]
 }

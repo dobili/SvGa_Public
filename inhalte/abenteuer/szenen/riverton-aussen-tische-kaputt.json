@@ -1776,5 +1776,8 @@
   "zustand_der_karte": "slickAbschiedGesehen und nadelIronwood >= 1",
   "markierung": ["s"],
   "jahreszeit": "winter",
-  "wasserton": "kanal"
+  "wasserton": "kanal",
+  "sperren": [
+    [33, 17]
+  ]
 }

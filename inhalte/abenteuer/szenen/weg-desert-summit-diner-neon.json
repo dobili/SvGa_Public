@@ -626,5 +626,12 @@
   "zustand_der_karte": "neonRepariert",
   "buchten_laengs": {
     "b": 4
-  }
+  },
+  "sperren": [
+    [2, 13],
+    [3, 13],
+    [5, 13],
+    [59, 27],
+    [75, 9]
+  ]
 }

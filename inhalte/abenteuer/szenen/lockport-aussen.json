@@ -850,5 +850,8 @@
   ],
   "ufer": "stein",
   "datei": "karten/lockport-aussen.json",
-  "wasserton": "kanal"
+  "wasserton": "kanal",
+  "sperren": [
+    [26, 9]
+  ]
 }

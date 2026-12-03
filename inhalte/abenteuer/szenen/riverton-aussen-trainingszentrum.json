@@ -1779,5 +1779,8 @@
   "ufer": "stein",
   "zustand_der_karte": "slickAbschiedGesehen",
   "markierung": ["s"],
-  "wasserton": "kanal"
+  "wasserton": "kanal",
+  "sperren": [
+    [33, 17]
+  ]
 }

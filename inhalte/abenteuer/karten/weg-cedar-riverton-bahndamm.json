@@ -6694,7 +6694,7 @@
     0,
     0,
     0,
-    0,
+    2,
     0,
     0,
     0,
@@ -16158,7 +16158,7 @@
      "id": 20,
      "name": "trainspotter",
      "type": "statist",
-     "x": 896,
+     "x": 880,
      "y": 144,
      "width": 16,
      "height": 16,
@@ -29731,6 +29731,11 @@
    "name": "wasserton",
    "type": "string",
    "value": "bach"
+  },
+  {
+   "name": "sperren",
+   "type": "string",
+   "value": "57,9"
   }
  ]
 }

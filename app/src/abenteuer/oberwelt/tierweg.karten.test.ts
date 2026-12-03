@@ -4,7 +4,7 @@
  *    für den Helden auf jedem freien Nachbarfeld ein freies Feld (2 bis 4 weiter, eng eins), wohin
  *    es beim Verscheuchen oder Drängen ausweicht (tierweg.ts, verscheuchziel). Eingeklemmt (rundum
  *    Busch, Wasser, Zaun) lässt es den Helden durch (DURCHLASS_S); solche Wegfelder zählt
- *    EINGEKLEMMT_HOECHSTENS (Stand 25.11.2026, darf nur sinken).
+ *    EINGEKLEMMT_HOECHSTENS (Stand 25.11.2026: 18, seit 3.12.2026: 0; darf nur sinken).
  * 2. Kein Tier beginnt oder endet seinen Weg auf einem Feld mit Sitz- oder Liegestelle oder Figur.
  *    Ausnahmen mit Grund in AUSNAHMEN.
  */
@@ -31,8 +31,12 @@ const AUSNAHMEN: Readonly<Record<string, string>> = {
   "silicon-bay-aussen.json:staubsaugerroboter":
     "Weg beginnt an Rosies Platz (12, 64): der Roboter kehrt vor ihr um (belegt, tierweg.ts)",
 };
-/** Wegfelder, auf denen ein Tier nur noch durchlassen kann (Stand 25.11.2026, darf nur sinken). */
-const EINGEKLEMMT_HOECHSTENS = 18;
+/**
+ * Wegfelder, auf denen ein Tier nur noch durchlassen kann. Stand 25.11.2026: 18; seit 3.12.2026
+ * keine mehr (Laufwege in den Szenen aus Engstellen genommen, Laster in Maple Falls von der
+ * Fußgängerreihe gerückt). Darf nur sinken: einen neuen Fall in der Szene beheben.
+ */
+const EINGEKLEMMT_HOECHSTENS = 0;
 
 type Katalogangabe = Sperrangabe & { readonly art?: string };
 const katalog: Record<string, Katalogangabe> = {};

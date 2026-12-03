@@ -837,5 +837,8 @@
   "ufer": "stein",
   "datei": "karten/lockport-aussen-steg-offen.json",
   "zustand_der_karte": "lockportSteg",
-  "wasserton": "kanal"
+  "wasserton": "kanal",
+  "sperren": [
+    [26, 9]
+  ]
 }

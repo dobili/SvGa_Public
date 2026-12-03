@@ -408,6 +408,7 @@
   "markierung": ["s"],
   "zustand_der_karte": "nadelMapleFalls >= 1",
   "sperren": [
+    [17, 24],
     [43, 18],
     [43, 19]
   ],

@@ -2518,7 +2518,7 @@
     0,
     0,
     0,
-    0,
+    2,
     0,
     0,
     0,
@@ -5960,7 +5960,7 @@
   {
    "name": "sperren",
    "type": "string",
-   "value": "43,18;43,19"
+   "value": "43,18;43,19;17,24"
   },
   {
    "name": "geraeuschquellen",

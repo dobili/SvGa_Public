@@ -16,9 +16,11 @@ from pipeline.abenteuer.fussstreifen import bericht, pruefe, pruefe_szene
 from pipeline.abenteuer.kartenbau import INHALTE
 from pipeline.abenteuer.kollisionfein import kachelzellen, sperrzellen
 
-# Stand 30.11.2026: Szenen mit leeren Nischen hinter einer Figur (meist ein Feld, kein Ziel darin).
-# Darf nur sinken; eine neue Nische ansehen und, wenn sie stört, mit ``sperren`` schließen.
-NISCHEN_HOECHSTENS = 43
+# Szenen mit leeren Nischen hinter einer Figur. Stand 30.11.2026: 43; seit 3.12.2026 keine mehr
+# (Türen, Theken, Tische, Fahrzeugseiten mit ``sperren`` geschlossen, sichtbarer Boden durch
+# Rücken von Figur oder Möbel offen). Eine neue Nische ansehen: Sieht sie begehbar aus, Figur oder
+# Möbel rücken (keine tote Ecke), sonst mit ``sperren`` schließen.
+NISCHEN_HOECHSTENS = 0
 
 # Zwei Räume, dazwischen eine Lücke von einer Kachel Höhe in Reihe 2 (Spalte 4). Oben Reihe 1 frei.
 LUECKE = [

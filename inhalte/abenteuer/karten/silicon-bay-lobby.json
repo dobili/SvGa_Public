@@ -1166,7 +1166,7 @@
      "name": "besucherin",
      "type": "statist",
      "x": 288,
-     "y": 144,
+     "y": 160,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1175,12 +1175,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "18,9"
+       "value": "18,10"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "18,9"
+       "value": "18,10"
       },
       {
        "name": "tun",
@@ -1204,7 +1204,7 @@
      "name": "besucher",
      "type": "statist",
      "x": 304,
-     "y": 160,
+     "y": 176,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1213,12 +1213,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "19,10"
+       "value": "19,11"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "19,10"
+       "value": "19,11"
       },
       {
        "name": "tun",
@@ -1237,7 +1237,7 @@
      "name": "besucherMitTasche",
      "type": "statist",
      "x": 320,
-     "y": 144,
+     "y": 160,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1246,12 +1246,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "20,9"
+       "value": "20,10"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "20,9"
+       "value": "20,10"
       },
       {
        "name": "tun",

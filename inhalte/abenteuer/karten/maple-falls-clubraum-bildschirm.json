@@ -549,7 +549,7 @@
     0,
     0,
     0,
-    0,
+    2,
     0,
     0,
     0,
@@ -5928,6 +5928,11 @@
    "name": "zustand_der_karte",
    "type": "string",
    "value": "victorGesehen"
+  },
+  {
+   "name": "sperren",
+   "type": "string",
+   "value": "18,4"
   }
  ]
 }

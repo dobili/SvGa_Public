@@ -1344,10 +1344,10 @@
     {
       "name": "reiher",
       "typ": "tier",
-      "feld": [30, 18],
+      "feld": [35, 19],
       "eigenschaften": {
-        "von": "30,18",
-        "bis": "30,18",
+        "von": "35,19",
+        "bis": "35,19",
         "verhalten": "sitzen"
       }
     },

@@ -4199,7 +4199,7 @@
     0,
     0,
     0,
-    0,
+    2,
     0,
     0,
     0,
@@ -10581,6 +10581,11 @@
    "name": "kennung",
    "type": "string",
    "value": "hochebene.schule"
+  },
+  {
+   "name": "sperren",
+   "type": "string",
+   "value": "22,29"
   }
  ]
 }

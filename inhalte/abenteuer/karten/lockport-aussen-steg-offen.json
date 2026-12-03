@@ -4503,7 +4503,7 @@
     0,
     0,
     0,
-    0,
+    2,
     0,
     0,
     0,
@@ -14524,6 +14524,11 @@
    "name": "wasserton",
    "type": "string",
    "value": "kanal"
+  },
+  {
+   "name": "sperren",
+   "type": "string",
+   "value": "26,9"
   }
  ]
 }

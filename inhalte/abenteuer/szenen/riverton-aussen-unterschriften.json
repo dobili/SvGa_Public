@@ -1796,5 +1796,8 @@
   "ufer": "stein",
   "zustand_der_karte": "slickAbschiedGesehen und nadelDesertSprings >= 1",
   "markierung": ["s"],
-  "wasserton": "kanal"
+  "wasserton": "kanal",
+  "sperren": [
+    [33, 17]
+  ]
 }

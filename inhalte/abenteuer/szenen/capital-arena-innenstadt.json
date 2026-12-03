@@ -939,5 +939,8 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": ["modern", "industrie", "klassisch", "natur"]
+  "stil": ["modern", "industrie", "klassisch", "natur"],
+  "sperren": [
+    [10, 31]
+  ]
 }

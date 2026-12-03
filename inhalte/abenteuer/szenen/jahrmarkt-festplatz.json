@@ -1360,5 +1360,10 @@
     "landhaus"
   ],
   "datei": "karten/jahrmarkt-festplatz.json",
-  "toenung": "abend"
+  "toenung": "abend",
+  "sperren": [
+    [22, 10],
+    [22, 11],
+    [39, 23]
+  ]
 }

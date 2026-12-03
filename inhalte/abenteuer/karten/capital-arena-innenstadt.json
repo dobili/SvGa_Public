@@ -7327,7 +7327,7 @@
     0,
     0,
     0,
-    0,
+    2,
     0,
     0,
     0,
@@ -18363,6 +18363,11 @@
    "name": "kennung",
    "type": "string",
    "value": "capitalArena.innenstadt"
+  },
+  {
+   "name": "sperren",
+   "type": "string",
+   "value": "10,31"
   }
  ]
 }

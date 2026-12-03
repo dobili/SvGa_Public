@@ -2009,5 +2009,9 @@
   "kante": "klippe",
   "hochflaeche": "gras",
   "fels": "stuetzmauer",
-  "wasserton": "kanal"
+  "wasserton": "kanal",
+  "sperren": [
+    [21, 65],
+    [22, 65]
+  ]
 }

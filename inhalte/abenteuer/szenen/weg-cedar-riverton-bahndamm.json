@@ -2790,7 +2790,7 @@
     {
       "name": "trainspotter",
       "typ": "statist",
-      "feld": [56, 9],
+      "feld": [55, 9],
       "eigenschaften": {
         "tun": "notiert die Nummern der Güterwagen",
         "wann": "tag",
@@ -2833,5 +2833,8 @@
   "hang_bis_rand": true,
   "kante": "klippe",
   "fels": "boeschung",
-  "wasserton": "bach"
+  "wasserton": "bach",
+  "sperren": [
+    [57, 9]
+  ]
 }

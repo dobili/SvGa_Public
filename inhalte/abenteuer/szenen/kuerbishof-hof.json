@@ -1680,5 +1680,8 @@
         "verhalten": "schlafen"
       }
     }
+  ],
+  "sperren": [
+    [5, 24]
   ]
 }

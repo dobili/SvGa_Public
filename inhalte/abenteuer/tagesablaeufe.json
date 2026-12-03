@@ -2947,7 +2947,7 @@
           "von": 6,
           "bis": 10,
           "karte": "sternwarte.kuppel",
-          "feld": [5, 10],
+          "feld": [4, 10],
           "tut": "steht"
         },
         {
@@ -2955,7 +2955,7 @@
           "von": 10,
           "bis": 18,
           "karte": "sternwarte.kuppel",
-          "feld": [5, 10],
+          "feld": [4, 10],
           "tut": "steht"
         },
         {

@@ -1767,5 +1767,8 @@
   ],
   "ufer": "stein",
   "markierung": ["s"],
-  "wasserton": "kanal"
+  "wasserton": "kanal",
+  "sperren": [
+    [33, 17]
+  ]
 }

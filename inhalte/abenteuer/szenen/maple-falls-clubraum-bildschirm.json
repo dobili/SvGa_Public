@@ -969,5 +969,8 @@
   "boeden": {
     "t": "teppichBlau"
   },
-  "zustand_der_karte": "victorGesehen"
+  "zustand_der_karte": "victorGesehen",
+  "sperren": [
+    [18, 4]
+  ]
 }

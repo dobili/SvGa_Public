@@ -79,6 +79,31 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon bundleRelease assembleRelease
+      # Test-APK zum direkten Installieren (Wunsch des Autors, 3.12.2026): Android installiert keine
+      # unsignierte App, auch nicht im Entwicklermodus. Der Schlüssel entsteht in jedem Lauf neu und
+      # wird nirgends gespeichert; er ist nicht der Upload-Schlüssel für den Play Store. Folgen: Ein
+      # neuer Bau ersetzt den alten erst nach Deinstallieren, und ohne passenden Fingerabdruck in
+      # assetlinks.json zeigt die App oben eine schmale Adresszeile.
+      - name: Test-APK signieren
+        working-directory: android/projekt-${{ matrix.fassung }}/app/build/outputs/apk/release
+        run: |
+          WERKZEUGE=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          PASSWORT=$(openssl rand -hex 16)
+          keytool -genkeypair -keystore "$RUNNER_TEMP/test.jks" -alias test -keyalg RSA \
+            -keysize 2048 -validity 365 -storepass "$PASSWORT" -keypass "$PASSWORT" \
+            -dname "CN=Testbau ${{ matrix.fassung }}"
+          APK=$(ls *.apk | head -1)
+          "$WERKZEUGE/zipalign" -f -p 4 "$APK" ausgerichtet.apk
+          "$WERKZEUGE/apksigner" sign --ks "$RUNNER_TEMP/test.jks" --ks-pass "pass:$PASSWORT" \
+            --out "$GITHUB_WORKSPACE/${{ matrix.fassung }}-test.apk" ausgerichtet.apk
+          rm -f "$RUNNER_TEMP/test.jks" ausgerichtet.apk
+          "$WERKZEUGE/apksigner" verify "$GITHUB_WORKSPACE/${{ matrix.fassung }}-test.apk"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: android-${{ matrix.fassung }}-testinstallation
+          path: ${{ matrix.fassung }}-test.apk
+          if-no-files-found: error
+          retention-days: 30
       - uses: actions/upload-artifact@v5
         with:
           name: android-${{ matrix.fassung }}-unsigniert

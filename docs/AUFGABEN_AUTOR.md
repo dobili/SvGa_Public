@@ -50,6 +50,14 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Zuerst: die 15 wichtigsten
 
+- [ ] N2903. **Android-Apps zum Ausprobieren (3.12.2026):** Auf GitHub unter Actions › „Android
+      bauen“ › letzter grüner Lauf › Artifacts gibt es jetzt „android-buch-testinstallation“ und
+      „android-spiel-testinstallation“. Zip am Handy laden, entpacken, die APK antippen, „Aus
+      dieser Quelle zulassen“ erlauben, installieren. Die Buch-App öffnet schach-von-grund-auf.com
+      ohne Spiel; die Spiel-App Chessfare funktioniert erst, wenn die Spielseite in Cloudflare
+      eingerichtet ist (N2899). Oben steht vorerst eine schmale Adresszeile; die verschwindet erst
+      mit dem Fingerabdruck aus dem Play Store. Ein neuer Testbau lässt sich erst nach dem
+      Deinstallieren des alten installieren. **Antwort:** „N2903 ok“ oder was auffällt.
 - [ ] N2901. **Karten als Sammelbilder, Ambroses Gespür (0.3.86, dein Wunsch):** Neues Spiel bis
       zur ersten Lektion auf dem Dachboden: Ambrose zeigt auf ein vergilbtes Sammelbild bei seinen
       Sachen („Ein Sammelbild. Solche gab es schon zu meiner Zeit, bei jedem Kaufmann am Hafen.“

@@ -194,3 +194,14 @@ danach die Einträge beider Apps.
     voraussichtlich (keine Werbung, keine Daten), das lässt sich nach dem Start nachziehen.
 11. Weitere Pflichtangaben der Play Console: keine Werbung, App-Zugriff ohne Anmeldung,
     Nachrichten-App nein, Gesundheits- und Finanzfunktionen nein, Behördenbezug nein.
+
+## Test-APK zum direkten Installieren (3.12.2026)
+
+Android installiert keine unsignierte App, auch nicht im Entwicklermodus. Jeder Lauf von „Android
+bauen“ legt deshalb zusätzlich je App das Artefakt `android-<fassung>-testinstallation` ab: eine APK,
+signiert mit einem Schlüssel, der im Lauf entsteht und danach verworfen wird (nicht der
+Upload-Schlüssel). Installation: Zip aus Actions laden, die APK aufs Handy, öffnen, „Aus dieser
+Quelle zulassen“. Ein neuer Testbau ersetzt den alten erst nach dem Deinstallieren (anderer
+Schlüssel). Ohne passenden Fingerabdruck in assetlinks.json zeigt die App oben eine schmale
+Adresszeile; sonst verhält sie sich wie die spätere Store-App. Die Spiel-App braucht die Spielseite
+(chessfare.schach-von-grund-auf.com) erst eingerichtet.

@@ -79,3 +79,20 @@
 .abenteuer-joystick-marke[data-richtung="rechts"] {
   left: calc(50% - var(--marke) / 2 + var(--abstand));
 }
+
+/* Beschriftung bleibt im Knopf (Befund des Autors, 3.12.2026: „Verscheuchen“ ragte rechts
+   hinaus). Die Schrift kommt aus aktionsknopf.ts (--aktion-schrift, kleiner für lange Wörter); der
+   Knopf wächst bis 104 px mit dem Text (Zahl wie KNOPF_HOECHSTBREITE_PX, Innenrand 2 × 4 px wie
+   KNOPF_INNENRAND_PX), mehrere Wörter brechen um, und ein Wort, das trotzdem zu lang wäre, bricht
+   im Knopf statt hinauszuragen. */
+.bildschirm-abenteuer .abenteuer-aktion {
+  width: max-content;
+  min-width: var(--aktion-groesse);
+  max-width: 104px;
+  padding-inline: 4px;
+  font-size: var(--aktion-schrift, var(--groesse-gross));
+  line-height: 1.15;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  hyphens: manual;
+}

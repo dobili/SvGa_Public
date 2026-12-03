@@ -99,7 +99,7 @@
       "maske": ["##", ".."]
     },
     {
-      "moebel": "wzArbeitsplatte",
+      "moebel": "wzSpuelenschrank",
       "feld": [15, 2],
       "versatz": [0, 6],
       "maske": ["##", ".."],
@@ -193,11 +193,6 @@
       "ebene": -1,
       "versatz": [16, -15],
       "deckkraft": 50
-    },
-    {
-      "moebel": "mf27SpueleWeiss",
-      "auf": "spuelplatte",
-      "versatz": [0, -4]
     }
   ],
   "ausloeser": [

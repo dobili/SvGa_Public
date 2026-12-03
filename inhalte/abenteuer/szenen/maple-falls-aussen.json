@@ -1222,15 +1222,13 @@
     {
       "moebel": "mf12FahrradKopfueber",
       "feld": [29, 24],
-      "versatz": [0, -14],
-      "vorn": true,
+      "versatz": [6, 0],
       "wenn": "nadelMapleFalls < 1"
     },
     {
       "moebel": "mf12FahrradSteht",
-      "feld": [29, 23],
-      "versatz": [0, 4],
-      "vorn": true,
+      "feld": [26, 24],
+      "versatz": [2, 0],
       "wenn": "nadelMapleFalls >= 1 und nicht endeAkt1Gesehen"
     },
     {

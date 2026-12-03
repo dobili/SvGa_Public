@@ -887,8 +887,8 @@
     },
     {
       "moebel": "mf12FahrradSteht",
-      "feld": [19, 20],
-      "versatz": [2, 2]
+      "feld": [18, 21],
+      "versatz": [15, -2]
     }
   ],
   "ausloeser": [

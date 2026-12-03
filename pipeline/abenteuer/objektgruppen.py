@@ -78,7 +78,7 @@ GEPRUEFT: dict[tuple[str, str, str, str], str] = {
 }
 # Stellen, die ``--beheben`` nicht anfasst (Szenenanfang, Auflage): ein anderer Helfer behebt sie
 # zugleich als Einzelbefund (Auftrag 3.12.2026, „Spüle auf Unterschrank“).
-NICHT_BEHEBEN = {("maple-falls-wohnzimmer", "mf27SpueleWeiss"), ("crossroads-raststaette", "mf5Spuele")}
+NICHT_BEHEBEN = {("crossroads-raststaette", "mf5Spuele")}
 
 Rechteck = tuple[float, float, float, float]
 

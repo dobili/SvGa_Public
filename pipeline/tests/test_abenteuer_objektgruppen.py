@@ -7,12 +7,12 @@ from pipeline.abenteuer import aufrecht, objektgruppen
 from pipeline.abenteuer.objektgruppen import Paar, fussbefunde, setze_versatz
 
 # Befundart → höchstens so viele (Stand 3.12.2026). Vorher: 64 „vorn“ (Auflage deckte den Kopf einer
-# Figur vor der Unterlage), 47 „haengt“, 3 „schwebt“, 2 „verdeckt“, 2 „platte“. Offen: die drei Spülen
-# im Whitlock-Haus und die Spüle der Raststätte Crossroads (Einzelbefund eines anderen Helfers).
-OBERGRENZE = {"vorn": 0, "haengt": 3, "schwebt": 0, "verdeckt": 1, "platte": 0}
+# Figur vor der Unterlage), 47 „haengt“, 3 „schwebt“, 2 „verdeckt“, 2 „platte“. Die Spülen im
+# Whitlock-Haus stehen seit 3.12.2026 als eigener Spülenschrank da; offen die Spüle der Raststätte Crossroads.
+OBERGRENZE = {"vorn": 0, "haengt": 0, "schwebt": 0, "verdeckt": 1, "platte": 0}
 # Aufrecht und durchlaufbar: vorher 7 (Kartons im Whitlock-Haus frei gepinselt, rotes Fahrrad);
-# offen das Fahrrad mf12FahrradSteht (Einzelbefund eines anderen Helfers).
-OBERGRENZE_AUFRECHT = 3
+# das Fahrrad mf12FahrradSteht sperrt seit 3.12.2026 seinen Fuß (neues Bild mit maske_fein).
+OBERGRENZE_AUFRECHT = 0
 
 THEKE = {"breite": 48, "hoehe": 32, "art": "theke", "kollision": True}
 KASSE = {"breite": 16, "hoehe": 16, "art": "geraet", "kollision": False}

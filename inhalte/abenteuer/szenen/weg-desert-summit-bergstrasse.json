@@ -1732,13 +1732,13 @@
     },
     {
       "moebel": "mf12FahrradSteht",
-      "feld": [24, 9],
-      "versatz": [0, 2]
+      "feld": [24, 10],
+      "versatz": [4, -2]
     },
     {
       "moebel": "mf12FahrradSteht",
-      "feld": [22, 31],
-      "versatz": [0, 2]
+      "feld": [22, 32],
+      "versatz": [4, -2]
     }
   ],
   "ausloeser": [

@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 45,
+ "nextobjectid": 44,
  "layers": [
   {
    "id": 1,
@@ -1342,7 +1342,7 @@
     },
     {
      "id": 23,
-     "name": "wzArbeitsplatte",
+     "name": "wzSpuelenschrank",
      "type": "moebel",
      "x": 240,
      "y": 38,
@@ -1895,29 +1895,6 @@
        "name": "deckkraft",
        "type": "int",
        "value": 50
-      }
-     ]
-    },
-    {
-     "id": 44,
-     "name": "mf27SpueleWeiss",
-     "type": "moebel",
-     "x": 240,
-     "y": 37,
-     "width": 32,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "float",
-       "value": 54.001
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
       }
      ]
     }

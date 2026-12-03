@@ -59,6 +59,29 @@
       ],
       "maske_fein_von_hand": "Kontur (konturkollision_arten.py, 28.11.2026): Platte oder Oberseite in der Draufsicht sperrt ab der Zelle unter der hinteren Kante, man steht nicht hinter der Platte im Möbel"
     },
+    "wzSpuelenschrank": {
+      "quelle": "spiel/eigene/kueche_spuelenschrank.png",
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "spuele",
+      "blick": "unten",
+      "zustand": "neu",
+      "stil": "modern",
+      "sortierlinie": 16,
+      "maske_fein": [
+        "........",
+        "........",
+        "########",
+        "########",
+        "########",
+        "........",
+        "........",
+        "........"
+      ],
+      "maske_fein_von_hand": "Wie wzArbeitsplatte: Platte in der Draufsicht sperrt ab der Zelle unter der hinteren Kante; der Hahn über der Hinterkante steht vor der Wand",
+      "beschreibung": "Spüle mit Unterschrank: Unterschrank wzArbeitsplatte mit weißem Becken in der Arbeitsplatte und Hahn an der Hinterkante, Türen und Schublade frei (Befund des Autors 3.12.2026: das aufgesetzte Becken mf27SpueleWeiss deckte die Türen; aus den Paketpixeln von Kitchen 121 und 141 zusammengesetzt)"
+    },
     "wzEsstisch": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/14_Basement_Black_Shadow_Singles_16x16/Basement_Shadow_Singles_3.png",
       "breite": 32,
@@ -6678,29 +6701,33 @@
       "blick": "rechts"
     },
     "mf12FahrradSteht": {
-      "quelle": "spiel/eigene/fahrrad_steht.png",
-      "breite": 30,
-      "hoehe": 28,
+      "quelle": "spiel/eigene/fahrrad_steht_klein.png",
+      "breite": 32,
+      "hoehe": 16,
+      "sichtbar_breite": 21,
       "kollision": true,
       "art": "fahrrad",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "hinweis": "Gemini-Bildwunsch 7 (gemini_prompts_7.md)",
+      "hinweis": "Pixelbild 21 × 12 (links unten auf 32 × 16, Raster der feinen Maske) im Maßstab der Figur außen (20 px, Regel 10.93), Farben aus der Gemini-Probe vom 3.12.2026; ersetzt das hochskalierte Bild aus Gemini-Bildwunsch 7 (Befund des Autors 3.12.2026)",
       "blick": "rechts",
-      "maske_fein": ["....", "....", "###.", "####"],
-      "sortierlinie": 20
+      "maske_fein": ["........", "........", "######..", "######.."],
+      "maske_fein_von_hand": "Fahrrad von der Seite: Räder und Rahmen sperren ab der Nabenhöhe bis zum Boden",
+      "sortierlinie": 15
     },
     "mf12FahrradKopfueber": {
-      "quelle": "spiel/eigene/fahrrad_kopfueber.png",
-      "breite": 34,
-      "hoehe": 30,
+      "quelle": "spiel/eigene/fahrrad_kopfueber_klein.png",
+      "breite": 32,
+      "hoehe": 16,
+      "sichtbar_breite": 21,
       "kollision": true,
       "art": "fahrrad",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "hinweis": "Gemini-Bildwunsch 7 (gemini_prompts_7.md)",
-      "maske_fein": ["........", "........", "........", "#######."],
-      "sortierlinie": 22
+      "hinweis": "dasselbe Fahrrad wie mf12FahrradSteht, kopfüber auf Sattel und Lenker (Pixelbild 21 × 12, Befund des Autors 3.12.2026: das alte Bild war hochskaliert und doppelt so groß wie die Figur)",
+      "maske_fein": ["........", "........", "######..", "######.."],
+      "maske_fein_von_hand": "Fahrrad kopfüber: Rahmen, Sattel und Lenker am Boden sperren, die Räder darüber auch (man läuft nicht durch die Speichen)",
+      "sortierlinie": 15
     },
     "mf12JukeboxAn": {
       "quelle": "spiel/eigene/jukebox_an.png",

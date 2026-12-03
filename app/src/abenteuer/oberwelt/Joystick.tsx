@@ -26,6 +26,7 @@ import {
   type PointerEvent,
 } from "react";
 import { tSpiel } from "../texte/texte";
+import { aktionsschrift } from "./aktionsknopf";
 import type { Hauptrichtung } from "./achtrichtung";
 import { merkeJoystick } from "./gehalteneeingabe";
 import type { Steuereingabe } from "./heldsteuerung";
@@ -33,6 +34,11 @@ import { joystickLage, RUHE, type Joysticklage } from "./joystick";
 import "./joystick.css";
 
 const MARKEN: readonly Hauptrichtung[] = ["oben", "links", "rechts", "unten"];
+
+/** Schrift des Aktionsknopfs als CSS-Variable (aktionsknopf.ts): lange Wörter bleiben im Knopf. */
+function schriftFuer(text: string): CSSProperties {
+  return { "--aktion-schrift": `${aktionsschrift(text)}px` } as CSSProperties;
+}
 
 /** Mitte des Joysticks (Bildschirmkoordinaten) aus seinem Rechteck. */
 function mitteVon(feld: HTMLElement): { readonly x: number; readonly y: number } {
@@ -157,6 +163,7 @@ export function Joystick({
         className="abenteuer-aktion"
         hidden={aktion === null}
         onClick={beiAktion}
+        style={schriftFuer(aktion ?? "")}
         data-testid="abenteuer-aktion"
       >
         {aktion ?? ""}
@@ -166,6 +173,7 @@ export function Joystick({
           type="button"
           className="abenteuer-aktion abenteuer-aktion-zweite"
           onClick={zweiteAktion.tu}
+          style={schriftFuer(zweiteAktion.text)}
           data-testid="abenteuer-aktion-zweite"
         >
           {zweiteAktion.text}

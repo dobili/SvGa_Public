@@ -1760,3 +1760,11 @@ Claude am Bild abgelesen (katalog_korrekturen/platten.json). Neue Prüfung aufre
 Gegenstände sperren ihren Fuß in der fertigen Karte; die frei gepinselten Umzugskartons im
 Whitlock-Haus sperren wieder.
 
+3.12.2026, vier Befunde des Autors (0.3.87): (1) Der Aktionsknopf wächst mit dem längsten Wort
+(72 bis 104 px, Schrift 18 bis 12 px, aktionsknopf.ts), damit „Verscheuchen“ nicht übersteht.
+(2) Die Spüle auf dem Unterschrank im Whitlock-Haus ist ein eigenes Bild (`wzSpuelenschrank`,
+Becken in der Platte, Türen frei) statt zweier gestapelter Teile. (3) Das Tuch auf dem Tisch liegt
+nach der Auflagenregel über dem Tisch und unter Figuren davor. (4) Die Fahrräder in Maple Falls und
+an drei Wegen haben neue, schärfere Bilder (21 × 12 px) mit Sperre am Fuß; durch das stehende Rad
+auf der Straße läuft man nicht mehr. Obergrenzen „haengt“ und „aufrecht“ auf 0.
+

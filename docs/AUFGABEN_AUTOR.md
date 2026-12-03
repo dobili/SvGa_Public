@@ -50,6 +50,13 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Zuerst: die 15 wichtigsten
 
+- [ ] N2904. **Vier Befunde aus deinen Fotos (0.3.87):** (1) Vor einem Tier am Boden, das du
+      verscheuchen kannst: Die Schrift „Verscheuchen“ passt in den runden Knopf. (2) Küche im Whitlock-Haus: Die
+      Spüle ist jetzt ein Spülenschrank aus einem Guss, das Becken verdeckt die Schranktüren nicht
+      mehr. (3) Das Tuch auf dem Tisch im Wohnzimmer liegt sichtbar auf dem Tisch, wenn du davor
+      stehst, und deckt dich nicht. (4) Maple Falls, Straße: Durch das stehende Fahrrad kommst du
+      nicht mehr hindurch, und beide Räder sind schärfer gezeichnet. **Antwort:** „N2904 ok“ oder
+      was auffällt.
 - [ ] N2903. **Android-Apps zum Ausprobieren (3.12.2026):** Auf GitHub unter Actions › „Android
       bauen“ › letzter grüner Lauf › Artifacts gibt es jetzt „android-buch-testinstallation“ und
       „android-spiel-testinstallation“. Zip am Handy laden, entpacken, die APK antippen, „Aus

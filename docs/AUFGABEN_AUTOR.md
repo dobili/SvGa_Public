@@ -50,6 +50,21 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Zuerst: die 15 wichtigsten
 
+- [ ] N2898. **Zwei Android-Apps statt einer (3.12.2026, dein Wunsch):** „Schach von Grund auf“
+      (Buch-App, das Spiel ist darin nirgends zu sehen) und „Chessfare“ (startet direkt im
+      Schach-Abenteuer über Titelbild und Hauptmenü, ohne Leiste und ohne „Zurück zur App“; die
+      Zurück-Taste schließt die App). Beide sind dieselbe Web-App mit einem Parameter in der
+      Startadresse; Browser und installierte Web-App bleiben wie bisher. Beide Apps teilen sich auf
+      dem Gerät den Speicher (Spielstände, Lernstand, Einstellungen sind in beiden dieselben). Schon
+      umgesetzt, GitHub baut beide nebeneinander. Wichtig: Chessfare zeigt nur, was auf
+      schach-von-grund-auf.com/app/ (main) liegt; vor dem Store-Eintrag des Spiels muss das Spiel
+      auf main sein (hängt mit N2896 zusammen; die Buch-App blendet das Spiel ohnehin aus). In der
+      Play Console zwei Apps anlegen; bei einem privaten Konto braucht jede ihren eigenen
+      geschlossenen Test (12 Tester, 14 Tage). Die Fingerabdrücke danach je App an Claude
+      schicken. **Rückfrage 1:** Paketname der Spiel-App com.schachvongrundauf.chessfare?
+      Empfehlung: so lassen; nach der ersten Veröffentlichung nicht mehr änderbar. **Rückfrage 2:**
+      Bisher tragen beide Apps das Buchsymbol; Empfehlung: ein eigenes Spielsymbol. **Antwort:**
+      „N2898 ok“ oder andere Namen.
 - [ ] N2897. **Held vor und hinter Pavillon und Bahnhof Riverton (0.3.85):** Am Pavillon in
       Riverton innen am schrägen Geländer entlanggehen, dann am Bahnhof hinter dem Uhrturm
       vorbei. Der Held verschwindet nicht unter Zaun oder Turm, wenn er davor steht, und liegt
@@ -70,10 +85,10 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Test mit mindestens 12 Testern über 14 Tage). (2) App anlegen: „Schach von Grund auf“,
       Deutsch, kostenlos. (3) Upload-Schlüssel auf deinem Rechner erzeugen (Java 17):
       `keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 2048
-  -validity 10000`; Datei und Passwort an zwei getrennten sicheren Orten aufbewahren, nie ins
+-validity 10000`; Datei und Passwort an zwei getrennten sicheren Orten aufbewahren, nie ins
       Repository, nie in den Chat. (4) Das Artefakt „android-unsigniert“ aus Actions laden, das
       AAB signieren (`jarsigner -keystore upload.jks -signedjar schach-signiert.aab
-  app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen. (5) Die
+app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen. (5) Die
       beiden SHA-256-Fingerabdrücke (App-Integrität, App-Signatur) an Claude schicken; sie sind
       öffentlich. Claude trägt sie ein, danach öffnet die App ohne Adressleiste. (6) Datenschutz:
       Claude ergänzt einen Satz zur Android-App. (7) Datensicherheit: keine Weitergabe; erhoben

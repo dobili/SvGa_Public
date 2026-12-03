@@ -5,17 +5,20 @@
  * Rolle im Gesamtbild: App.tsx kennt fest #lizenzen, #aufgaben, #abb-… und #trainer-…; was Pakete
  * oder spätere Werkzeuge an Sprüngen brauchen, tragen sie hier mit einer Zeile ein: ein Muster und
  * die Ansicht dazu. Der erste passende Eintrag gewinnt; der Bereich bestimmt, wohin „Zurück“ führt.
- * Abhängigkeiten: app/stapel.ts (Typen), ui/komponenten/teilen/herausforderungen.ts.
+ * Abhängigkeiten: app/stapel.ts (Typen), ui/komponenten/teilen/herausforderungen.ts,
+ * pwa/fassung.ts.
  */
 import { HERAUSFORDERUNGSSPRUNG } from "../ui/komponenten/teilen/herausforderungen";
 import { ANSICHT_ABENTEUER } from "../abenteuer/schnittstelle/modul";
+import { mitSpiel } from "../pwa/fassung";
 import type { Ansicht, Bereich } from "./stapel";
 
 /** Schach-Abenteuer (Schritt 5): „#abenteuer“ öffnet die Startkarte des Spiels im Bereich Spielen. */
 const ABENTEUERSPRUNG: Sprung = {
   muster: /^#abenteuer$/,
   bereich: "spielen",
-  ansicht: () => ({ bildschirm: "zusatz", kennung: ANSICHT_ABENTEUER }),
+  // Die Buch-App ohne Spiel (Android, pwa/fassung.ts) öffnet nichts; die App startet normal.
+  ansicht: () => (mitSpiel() ? { bildschirm: "zusatz", kennung: ANSICHT_ABENTEUER } : null),
 };
 
 /** Ein Sprungziel: Muster der Adresse und die Ansicht aus dem Treffer. */

@@ -37,6 +37,7 @@ import { Kopfzeile } from "../komponenten/rahmen/Kopfzeile";
 import { AbzeichenProbe } from "../komponenten/fortschritt/AbzeichenProbe";
 import { OrdenProbe } from "../komponenten/fortschritt/OrdenProbe";
 import { AbenteuerAdmin } from "../../abenteuer/anbindung/AbenteuerAdmin";
+import { mitSpiel } from "../../pwa/fassung";
 import { RueckblickProbe } from "../komponenten/rueckblick/RueckblickKarten";
 import { ThemenProbe } from "../komponenten/themen/ThemenProbe";
 import { useDaten } from "../komponenten/bausteine/useDaten";
@@ -219,7 +220,8 @@ function Inhalt({ datei }: { datei: Aufgabendatei }) {
   }, []);
   return (
     <>
-      <AbenteuerAdmin />
+      {/* Nicht in der Buch-App ohne Spiel (Android, pwa/fassung.ts). */}
+      {mitSpiel() && <AbenteuerAdmin />}
       <OrdenProbe />
       <AbzeichenProbe />
       <RueckblickProbe />

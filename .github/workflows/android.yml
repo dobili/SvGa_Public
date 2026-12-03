@@ -1,9 +1,12 @@
-# Android-Fassung bauen (Trusted Web Activity mit Bubblewrap, docs/ANDROID.md).
+# Beide Android-Apps bauen (Trusted Web Activity mit Bubblewrap, docs/ANDROID.md): „buch“
+# (Schach von Grund auf ohne Spiel) und „spiel“ (Chessfare, das Spiel allein), als Matrix.
 #
-# Von Hand (Actions, „Android bauen“, Run workflow) und bei Änderungen an der Hülle auf beta: Die Hülle ändert sich selten, und ein
-# Bau gehört zu einer Version, die der Autor in den Play Store laden will.
-# Ergebnis ist das Artefakt „android-unsigniert“ mit app-release.aab (für die Play Console) und
-# app-release-unsigned.apk (zum Ausprobieren nach eigenem Signieren). Beides ist unsigniert:
+# Von Hand (Actions, „Android bauen“, Run workflow) und bei Änderungen an den Hüllen auf beta: Die
+# Hüllen ändern sich selten, und ein Bau gehört zu einer Version, die der Autor in den Play Store
+# laden will.
+# Ergebnis sind die Artefakte „android-buch-unsigniert“ und „android-spiel-unsigniert“, je mit
+# app-release.aab (für die Play Console) und app-release-unsigned.apk (zum Ausprobieren nach
+# eigenem Signieren). Alles ist unsigniert:
 # Der Workflow kennt keine Schlüssel und keine Geheimnisse. Der Autor signiert das AAB mit seinem
 # Upload-Schlüssel, Google signiert die ausgelieferte App mit Play App Signing.
 name: Android bauen
@@ -29,8 +32,13 @@ env:
 
 jobs:
   bauen:
-    name: AAB und APK (unsigniert)
+    name: AAB und APK ${{ matrix.fassung }} (unsigniert)
     runs-on: ubuntu-latest
+    strategy:
+      # Scheitert eine App, baut die andere trotzdem fertig (getrennte Store-Einträge).
+      fail-fast: false
+      matrix:
+        fassung: [buch, spiel]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -58,24 +66,24 @@ jobs:
         working-directory: app
         run: |
           npm ci --ignore-scripts
-          node skripte/android.mjs beschreibung
+          node skripte/android.mjs beschreibung --fassung ${{ matrix.fassung }}
       - name: Bubblewrap
         working-directory: android
         run: npm ci
       - name: Projekt erzeugen
         working-directory: android
-        run: node projekt.mjs
+        run: node projekt.mjs --fassung ${{ matrix.fassung }}
       - name: Bauen (Gradle)
-        working-directory: android/projekt
+        working-directory: android/projekt-${{ matrix.fassung }}
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon bundleRelease assembleRelease
       - uses: actions/upload-artifact@v5
         with:
-          name: android-unsigniert
+          name: android-${{ matrix.fassung }}-unsigniert
           path: |
-            android/twa-manifest.json
-            android/projekt/app/build/outputs/bundle/release/*.aab
-            android/projekt/app/build/outputs/apk/release/*.apk
+            android/twa-manifest-${{ matrix.fassung }}.json
+            android/projekt-${{ matrix.fassung }}/app/build/outputs/bundle/release/*.aab
+            android/projekt-${{ matrix.fassung }}/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 30

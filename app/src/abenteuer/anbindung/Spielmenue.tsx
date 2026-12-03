@@ -42,7 +42,8 @@ export function Spielmenue({
   /** Der gespielte Stand in der Welt; null außerhalb (dann ohne Name, Speichern und Hauptmenü). */
   stand: Abenteuerstand | null;
   beiSchliessen: () => void;
-  beiZurueck: () => void;
+  /** Rückweg in die App; fehlt im Spiel allein (Android-App „Chessfare“, pwa/fassung.ts). */
+  beiZurueck?: () => void;
   /** Sichert den Stand von jetzt (Sicherung des Lesers). */
   beiSpeichern: (stand: Abenteuerstand) => Promise<Sicherungsergebnis>;
   /** Öffnet die Ladeliste (verlässt die Welt; der Stand ist schon gespeichert). */
@@ -61,9 +62,11 @@ export function Spielmenue({
     >
       <h2>{t("abenteuer.menue")}</h2>
       <p>{t("abenteuer.menueSpeichern")}</p>
-      <button type="button" className="knopf-haupt" onClick={beiZurueck}>
-        {t("abenteuer.zurueckZurApp")}
-      </button>
+      {beiZurueck && (
+        <button type="button" className="knopf-haupt" onClick={beiZurueck}>
+          {t("abenteuer.zurueckZurApp")}
+        </button>
+      )}
       {stand !== null && (
         <>
           <p data-testid="abenteuer-wahlanzeige">{wahlsatz(stand)}</p>

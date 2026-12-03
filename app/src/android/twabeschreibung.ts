@@ -1,22 +1,34 @@
-// Beschreibung der Android-Fassung (Trusted Web Activity) aus dem Web-App-Manifest.
+// Beschreibung der Android-Apps (Trusted Web Activity) aus dem Web-App-Manifest.
 //
-// Rolle im Gesamtbild: Die Android-App im Play Store ist eine schmale Hülle um die Web-App unter
-// https://schach-von-grund-auf.com/app/ (Entscheidung 3.12.2026, docs/ANDROID.md). Bubblewrap
-// baut die Hülle aus einer Projektbeschreibung, android/twa-manifest.json. Diese Datei rechnet die
-// Beschreibung aus dem Manifest der App (src/pwa/manifest.ts) und der Version aus package.json,
-// damit Name, Farben, Symbole und Version nie von Hand nachgezogen werden müssen. Dazu kommt die
-// Datei /.well-known/assetlinks.json, mit der die Domain der App die Hülle als ihre eigene
-// ausweist (Digital Asset Links); ohne sie zeigt Android eine Adressleiste über der App.
-// Aufruf über skripte/android.mjs; der Test twabeschreibung.test.ts prüft die eingecheckte
-// Beschreibung.
+// Rolle im Gesamtbild: Im Play Store stehen zwei Apps, beide schmale Hüllen um die Web-App unter
+// https://schach-von-grund-auf.com/app/ (Entscheidungen 3.12.2026, docs/ANDROID.md): die Buch-App
+// „Schach von Grund auf“ ohne das Spiel und „Chessfare“, das Schach-Abenteuer allein. Sie
+// unterscheiden sich durch die Fassung in der Startadresse (pwa/fassung.ts, /app/?fassung=spiel).
+// Bubblewrap baut jede Hülle aus einer Projektbeschreibung, android/twa-manifest-<fassung>.json.
+// Diese Datei rechnet sie aus dem Manifest der App (src/pwa/manifest.ts) und der Version aus
+// package.json, damit Name, Farben, Symbole und Version nie von Hand nachgezogen werden müssen.
+// Dazu kommt die Datei /.well-known/assetlinks.json, mit der die Domain beide Hüllen als ihre
+// eigenen ausweist (Digital Asset Links); ohne sie zeigt Android eine Adressleiste über der App.
+// Aufruf über skripte/android.mjs; der Test twabeschreibung.test.ts prüft die eingecheckten
+// Beschreibungen.
 
+import { FASSUNG_PARAMETER, PAKETNAMEN, type Appfassung } from "../pwa/fassung";
 import { pwaManifest, type ManifestSymbol, type PwaManifest } from "../pwa/manifest";
 
 /** Domain, unter der die App ausgeliefert wird (Wurzel mit Startseite, App unter /app/). */
 export const DOMAIN = "schach-von-grund-auf.com";
 
-/** Vorgeschlagener Paketname im Play Store; nach der ersten Veröffentlichung unveränderlich. */
-export const PAKETNAME = "com.schachvongrundauf.app";
+/** Paketnamen im Play Store je App (pwa/fassung.ts); nach der ersten Veröffentlichung unveränderlich. */
+export { PAKETNAMEN };
+
+/** Die beiden Android-Apps in fester Reihenfolge (Bau, assetlinks.json). */
+export const APPFASSUNGEN: readonly Appfassung[] = ["buch", "spiel"];
+
+/**
+ * Name des Spiels, wie er in der App steht (de.json „abenteuer.titel“), für Store-Eintrag und
+ * Startbildschirm der Spiel-App. Die Buch-App heißt wie das Manifest.
+ */
+export const SPIELNAME = "Chessfare";
 
 /** Kleinste Android-Version (API 24 = Android 7), Untergrenze von Bubblewrap. */
 export const KLEINSTE_ANDROID_API = 24;
@@ -56,7 +68,11 @@ export interface TwaBeschreibung {
   maskableIconUrl: string;
   splashScreenFadeOutDuration: number;
   signingKey: { path: string; alias: string };
-  appVersionName: string;
+  /**
+   * Versionsname für Android. Bubblewrap 1.28 liest ihn unter „appVersion“ (TwaManifest.js); unter
+   * „appVersionName“ blieb er leer (versionName "" im Gradle-Projekt, gefunden 3.12.2026).
+   */
+  appVersion: string;
   appVersionCode: number;
   shortcuts: never[];
   generatorApp: string;
@@ -114,29 +130,41 @@ function symbol(symbole: ManifestSymbol[], zweck: "any" | "maskable"): ManifestS
 }
 
 /**
+ * Startadresse einer App: die des Manifests mit der Fassung als Parameter.
+ * Beispiel: („spiel“, „/app/“) → „/app/?fassung=spiel“.
+ */
+export function startadresse(fassung: Appfassung, start: string): string {
+  return `${start}?${new URLSearchParams({ [FASSUNG_PARAMETER]: fassung }).toString()}`;
+}
+
+/**
  * Die Projektbeschreibung für Bubblewrap.
  *
- * Zweck: android/twa-manifest.json aus dem Manifest der App und ihrer Version rechnen.
- * Warum: Eine Codebasis; die Hülle übernimmt Name, Farben, Symbole und Ausrichtung der Web-App.
- * Eingaben: Version aus package.json, bisherige Fingerabdrücke (bleiben erhalten), auf Wunsch ein
- * anderes Manifest (Tests).
+ * Zweck: android/twa-manifest-<fassung>.json aus dem Manifest der App und ihrer Version rechnen.
+ * Warum: Eine Codebasis; beide Hüllen übernehmen Farben, Symbole und Ausrichtung der Web-App und
+ * unterscheiden sich nur in Paketname, Name und Fassung der Startadresse.
+ * Eingaben: Fassung der App („buch“ oder „spiel“), Version aus package.json, bisherige
+ * Fingerabdrücke dieser App (bleiben erhalten), auf Wunsch ein anderes Manifest (Tests).
  * Ausgabe: die Beschreibung, bereit für JSON.stringify.
- * Beispiel: Version „0.3.84“ ergibt appVersionName „0.3.84“ und appVersionCode 3084, Name
- * „Schach von Grund auf“, Startadresse „/app/“.
+ * Beispiel: („spiel“, „0.3.84“) ergibt Paket „com.schachvongrundauf.chessfare“, Name „Chessfare“,
+ * Startadresse „/app/?fassung=spiel“, appVersionCode 3084.
  * Sonderfälle: Immer das Manifest der Leserfassung, nie das der Beta. Benachrichtigungen bleiben
  * aus, weil die App keine sendet (sonst fragte Android nach einer Berechtigung, die
- * Datensicherheitsangabe im Play Store würde länger).
+ * Datensicherheitsangabe im Play Store würde länger). Beide Apps teilen das Symbol, bis es ein
+ * eigenes für das Spiel gibt.
  */
 export function twaBeschreibung(
+  fassung: Appfassung,
   version: string,
   fingerabdruecke: Fingerabdruck[] = [],
   manifest: PwaManifest = pwaManifest(false),
 ): TwaBeschreibung {
+  const spiel = fassung === "spiel";
   return {
-    packageId: PAKETNAME,
+    packageId: PAKETNAMEN[fassung],
     host: DOMAIN,
-    name: manifest.name,
-    launcherName: manifest.short_name,
+    name: spiel ? SPIELNAME : manifest.name,
+    launcherName: spiel ? SPIELNAME : manifest.short_name,
     display: manifest.display,
     themeColor: manifest.theme_color,
     themeColorDark: manifest.theme_color,
@@ -146,13 +174,13 @@ export function twaBeschreibung(
     navigationDividerColorDark: OHNE_TRENNLINIE,
     backgroundColor: manifest.background_color,
     enableNotifications: false,
-    startUrl: manifest.start_url,
+    startUrl: startadresse(fassung, manifest.start_url),
     iconUrl: adresse(symbol(manifest.icons, "any").src),
     maskableIconUrl: adresse(symbol(manifest.icons, "maskable").src),
     splashScreenFadeOutDuration: AUSBLENDEN_MS,
     // Nur ein Vorschlag für lokale Bauten des Autors; der Schlüssel selbst liegt nie im Repository.
     signingKey: { path: "./android.keystore", alias: "android" },
-    appVersionName: version,
+    appVersion: version,
     appVersionCode: versionscode(version),
     shortcuts: [],
     generatorApp: "app/skripte/android.mjs",
@@ -200,27 +228,35 @@ export interface AssetLink {
   target: { namespace: "android_app"; package_name: string; sha256_cert_fingerprints: string[] };
 }
 
+/** Eine App mit ihren Fingerabdrücken, für assetlinks.json. */
+export interface Appzertifikate {
+  readonly paketname: string;
+  readonly fingerabdruecke: readonly string[];
+}
+
 /**
  * Inhalt von /.well-known/assetlinks.json.
  *
- * Zweck: Die Domain erklärt, dass die Android-App mit diesen Zertifikaten zu ihr gehört.
+ * Zweck: Die Domain erklärt, dass die Android-Apps mit diesen Zertifikaten zu ihr gehören.
  * Warum: Nur dann öffnet Android die Web-App in der Hülle ohne Adressleiste (Trusted Web
- * Activity); ohne Datei läuft sie wie ein Browser-Tab.
- * Eingaben: Paketname und die Fingerabdrücke (Play App Signing und Upload-Schlüssel).
- * Ausgabe: die Liste mit einem Eintrag.
- * Beispiel: `assetLinks(PAKETNAME, ["AB:…"])` ergibt einen Eintrag „handle_all_urls“.
- * Sonderfälle: Ohne Fingerabdruck ein Fehler; die Datei soll dann gar nicht ausgeliefert werden.
+ * Activity); ohne Datei läuft sie wie ein Browser-Tab. Es gibt eine Datei je Domain, deshalb
+ * stehen beide Apps darin, jede mit eigenem Eintrag.
+ * Eingaben: je App Paketname und Fingerabdrücke (Play App Signing und Upload-Schlüssel).
+ * Ausgabe: ein Eintrag je App mit mindestens einem Fingerabdruck, in der gegebenen Reihenfolge.
+ * Beispiel: `assetLinks([{ paketname: PAKETNAMEN.buch, fingerabdruecke: ["AB:…"] }])` ergibt
+ * einen Eintrag „handle_all_urls“.
+ * Sonderfälle: Eine App ohne Fingerabdruck fehlt (noch nicht im Store); hat keine einen, ist das
+ * ein Fehler, denn die Datei soll dann gar nicht ausgeliefert werden.
  */
-export function assetLinks(paketname: string, fingerabdruecke: string[]): AssetLink[] {
-  if (fingerabdruecke.length === 0) throw new Error("assetlinks.json braucht einen Fingerabdruck");
-  return [
-    {
-      relation: ["delegate_permission/common.handle_all_urls"],
-      target: {
-        namespace: "android_app",
-        package_name: paketname,
-        sha256_cert_fingerprints: fingerabdruecke.map(normiereFingerabdruck),
-      },
+export function assetLinks(apps: readonly Appzertifikate[]): AssetLink[] {
+  const mit = apps.filter((app) => app.fingerabdruecke.length > 0);
+  if (mit.length === 0) throw new Error("assetlinks.json braucht einen Fingerabdruck");
+  return mit.map((app) => ({
+    relation: ["delegate_permission/common.handle_all_urls"],
+    target: {
+      namespace: "android_app",
+      package_name: app.paketname,
+      sha256_cert_fingerprints: app.fingerabdruecke.map(normiereFingerabdruck),
     },
-  ];
+  }));
 }

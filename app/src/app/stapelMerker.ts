@@ -11,9 +11,10 @@
  * auf „Spielen“ mit „Weiterspielen“), damit die Uhr nicht ohne Zutun des Lesers weiterläuft.
  * Die Nutzerdaten in IndexedDB bleiben unberührt; der Merker ist eine Bequemlichkeit, die
  * verloren gehen darf (app/merker.ts).
- * Abhängigkeiten: app/merker.ts, app/stapel.ts, training/trainer.ts.
+ * Abhängigkeiten: app/merker.ts, app/stapel.ts, training/trainer.ts, pwa/fassung.ts.
  */
 import { TRAINER } from "../training/trainer";
+import { nurSpiel } from "../pwa/fassung";
 import { liesMerker, schreibeMerker } from "./merker";
 import type { Ansicht, Bereich, Stapel, Uebungsverweis } from "./stapel";
 
@@ -194,8 +195,14 @@ export function stapelAlsMerker(stapel: Stapel, jetzt: Date): string {
   return JSON.stringify({ format: STAPEL_FORMAT, zeit: jetzt.getTime(), stapel });
 }
 
-/** Sichert den Stapel auf dem Gerät (nach jedem Schritt der Navigation). */
+/**
+ * Sichert den Stapel auf dem Gerät (nach jedem Schritt der Navigation).
+ * Sonderfall: Das Spiel allein (Android-App „Chessfare“, pwa/fassung.ts) sichert nichts. Beide
+ * Android-Apps teilen sich den Gerätespeicher; sonst stünde die Buch-App nach dem Spielen nicht
+ * mehr dort, wo der Leser war. Das Spiel beginnt ohnehin immer bei sich (app/fassungsstapel.ts).
+ */
 export function sichereStapel(stapel: Stapel, jetzt: Date = new Date()): void {
+  if (nurSpiel()) return;
   schreibeMerker(MERKER, stapelAlsMerker(stapel, jetzt));
 }
 

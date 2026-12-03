@@ -1,5 +1,7 @@
 # Erzeugnisse der Android-Fassung (docs/ANDROID.md): nie ins Repository
 /projekt/
+/projekt-buch/
+/projekt-spiel/
 # Signaturschlüssel gehören nie ins Repository (CLAUDE.md, Regel 7)
 *.keystore
 *.jks

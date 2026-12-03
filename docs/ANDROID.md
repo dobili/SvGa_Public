@@ -1,9 +1,46 @@
-# Android-Fassung (Play Store)
+# Android-Apps (Play Store)
 
-Stand 3.12.2026. Die App „Schach von Grund auf“ kommt als **Trusted Web Activity (TWA)** in den
-Play Store, gebaut mit **Bubblewrap** (Google Chrome Labs). Die Android-App ist eine schmale Hülle:
-Sie öffnet `https://schach-von-grund-auf.com/app/` in Chrome im Vollbild, ohne Adressleiste. Alles
-Übrige (Offline-Betrieb über den Service Worker, Speicher, Engine, Abenteuer) ist die Web-App selbst.
+Stand 3.12.2026. Aus der einen Web-App entstehen **zwei Android-Apps** im Play Store, beide als
+**Trusted Web Activity (TWA)**, gebaut mit **Bubblewrap** (Google Chrome Labs):
+
+| App                        | Paketname                         | Startadresse          | Inhalt                                                             |
+| -------------------------- | --------------------------------- | --------------------- | ------------------------------------------------------------------ |
+| „Schach von Grund auf“     | `com.schachvongrundauf.app`       | `/app/?fassung=buch`  | die Buch-App; das Spiel ist nirgends zu sehen und nicht erreichbar |
+| „Chessfare“ (Spiel allein) | `com.schachvongrundauf.chessfare` | `/app/?fassung=spiel` | startet gleich im Schach-Abenteuer, ohne Leiste der Buch-App       |
+
+Jede Android-App ist eine schmale Hülle: Sie öffnet ihre Startadresse auf
+`https://schach-von-grund-auf.com` in Chrome im Vollbild, ohne Adressleiste. Alles Übrige
+(Offline-Betrieb über den Service Worker, Speicher, Engine, Abenteuer) ist die Web-App selbst. Im
+Browser und in der installierten PWA gilt ohne Parameter die Fassung `voll` wie bisher.
+
+### Die Fassung
+
+`app/src/pwa/fassung.ts` erkennt sie beim Start: zuerst der Parameter `fassung` der Adresse, nach
+einem Neuladen ohne Parameter der im Sitzungsspeicher des Tabs gemerkte Wert, sonst der Verweis
+`android-app://<Paketname>`, den Android beim Start aus einer Hülle setzt; ohne alles `voll`.
+Gemerkt wird im Sitzungsspeicher (sessionStorage), nicht im Gerätespeicher: Beide Hüllen teilen
+sich die Herkunft und damit den Gerätespeicher, die Fassung darf nicht in die andere App überlaufen.
+
+- `buch`: Kein Reiter „Abenteuer“, keine Karte auf „Spielen“, kein Sprung `#abenteuer`, kein
+  Abenteuer im Adminmenü. Ein gesicherter Navigationsstapel endet vor der ersten Ansicht des Spiels.
+  Das Spielpaket lädt die App ohnehin nur auf Wunsch, hier also nie.
+- `spiel`: Ganz unten im Navigationsstapel liegt die Abenteuer-Ansicht (`app/fassungsstapel.ts`).
+  Jeder Start beginnt mit Startbild und Hauptmenü des Spiels; „Zurück zur App“ fehlt in Haupt- und
+  Spielmenü. Die Zurück-Taste auf der untersten Ansicht schließt die Android-App, statt in die
+  Buch-App zu führen. Der Navigationsstapel wird nicht gesichert, damit die Buch-App nach dem
+  Spielen dort weitermacht, wo der Leser war.
+- `voll`: unverändert (Reiter „Abenteuer“ nur in der Beta, solange der Autor das so will).
+
+**Gemeinsamer Speicher:** Beide Apps laufen in Chrome auf derselben Herkunft
+(`schach-von-grund-auf.com`) und teilen sich deshalb IndexedDB, Gerätespeicher und Offline-Dateien,
+auch mit der Website in Chrome. Spielstände, Wertung und Fortschritt sind in beiden Apps dieselben.
+Das ist gewollt: Es bleibt ein Leser mit einem Stand (Spielstände, Lernstand, Einstellungen), eine
+Datensicherung umfasst alles, und wer beide Apps hat, lädt Engine und Daten nur einmal. „Alle Daten löschen“ in einer App
+löscht sie deshalb auch in der anderen.
+
+**Links:** Beide Apps melden sich für alle Adressen der Domain an. Tippt man auf dem Handy einen
+Link zu `schach-von-grund-auf.com`, fragt Android bei zwei installierten Apps, womit er öffnen soll.
+Öffnet ihn die Spiel-App, bleibt sie im Spiel (die gemerkte oder am Verweis erkannte Fassung).
 
 ## 1. Die Wahl: Bubblewrap statt Capacitor
 
@@ -26,20 +63,26 @@ zeigt Android ebenfalls eine Adressleiste; die App läuft dann trotzdem.
 
 ## 2. Aufbau
 
-| Datei                                         | Inhalt                                                                                                    |
-| --------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `app/src/pwa/manifest.ts`                     | das Web-App-Manifest, eine Quelle für die PWA (vite.config.ts) und die Hülle                              |
-| `app/src/android/twabeschreibung.ts`          | rechnet daraus die Beschreibung für Bubblewrap, den Versionscode und `assetlinks.json` (mit Test)         |
-| `app/skripte/android.mjs`                     | schreibt `android/twa-manifest.json` und, nur mit Fingerabdruck, `app/public/.well-known/assetlinks.json` |
-| `android/twa-manifest.json`                   | Beschreibung der Hülle (Paketname, Name, Farben, Symbole, Version, Fingerabdrücke)                        |
-| `android/projekt.mjs`, `android/package.json` | erzeugt mit `@bubblewrap/core` das Gradle-Projekt nach `android/projekt/` (nie im Repository)             |
-| `.github/workflows/android.yml`               | baut auf Knopfdruck ein unsigniertes AAB und APK und lädt sie als Artefakt hoch                           |
+| Datei                                           | Inhalt                                                                                                              |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `app/src/pwa/manifest.ts`                       | das Web-App-Manifest, eine Quelle für die PWA (vite.config.ts) und die Hüllen                                       |
+| `app/src/pwa/fassung.ts`                        | Fassung `voll`, `buch`, `spiel` erkennen; Paketnamen beider Apps (mit Test)                                         |
+| `app/src/app/fassungsstapel.ts`                 | Anfangsstapel je Fassung und das Netz, das ihn hält (mit Test; e2e `abenteuer-fassung.spec.ts`)                     |
+| `app/src/android/twabeschreibung.ts`            | rechnet je App die Beschreibung für Bubblewrap, den Versionscode und `assetlinks.json` (mit Test)                   |
+| `app/skripte/android.mjs`                       | schreibt `android/twa-manifest-<fassung>.json` und, nur mit Fingerabdruck, `app/public/.well-known/assetlinks.json` |
+| `android/twa-manifest-buch.json`, `-spiel.json` | Beschreibung je Hülle (Paketname, Name, Startadresse, Farben, Symbole, Version, Fingerabdrücke)                     |
+| `android/projekt.mjs`, `android/package.json`   | erzeugt mit `@bubblewrap/core` das Gradle-Projekt nach `android/projekt-<fassung>/` (nie im Repository)             |
+| `.github/workflows/android.yml`                 | baut auf Knopfdruck beide Apps (Matrix) als unsignierte AAB und APK und lädt sie als Artefakte hoch                 |
 
 Festgelegt:
 
-- Paketname `com.schachvongrundauf.app`; nach der ersten Veröffentlichung nicht mehr änderbar.
-- Startadresse `/app/`, Gültigkeitsbereich die ganze Domain (Startseite, Impressum, Datenschutz
-  bleiben in der Hülle). Immer die Leserfassung, nie die Beta.
+- Paketnamen `com.schachvongrundauf.app` (Buch-App, der bisherige Name) und
+  `com.schachvongrundauf.chessfare` (Spiel); nach der ersten Veröffentlichung nicht mehr änderbar.
+- Startadressen `/app/?fassung=buch` und `/app/?fassung=spiel`, Gültigkeitsbereich die ganze
+  Domain (Startseite, Impressum, Datenschutz bleiben in der Hülle). Immer die Leserfassung (`main`),
+  nie die Beta: Die Spiel-App zeigt nur, was auf schach-von-grund-auf.com/app/ ausgeliefert ist.
+- Name der Spiel-App „Chessfare“ (wie „abenteuer.titel“ in der App). Beide Apps haben vorerst
+  dasselbe Symbol und dieselben Farben; ein eigenes Symbol für das Spiel gibt es noch nicht.
 - Versionscode aus der App-Version: Haupt·1000000 + Neben·1000 + Fehler, also 0.3.84 → 3084,
   1.0.0 → 1000000. Er wächst mit jeder Version; Neben- und Fehlerteil müssen unter 1000 bleiben.
 - Kleinste Android-Version 7 (API 24), Ziel-API wie Bubblewrap 1.28 (API 36).
@@ -54,7 +97,9 @@ und Wrangler lädt versteckte Ordner mit hoch (es lässt nur `.assetsignore`, `_
 `_redirects` aus). `app/public/_headers` setzt für die Datei `Content-Type: application/json` und
 eine Stunde Zwischenspeicher; der Service Worker nimmt sie nicht in den Offline-Speicher.
 
-Die Datei entsteht nur mit einem Fingerabdruck (`node skripte/android.mjs fingerabdruck …`). Ohne sie
+Es gibt eine Datei für die ganze Domain; sie enthält einen Eintrag je App mit deren
+Fingerabdrücken (eine App ohne eingetragenen Fingerabdruck fehlt darin noch). Die Datei entsteht
+nur mit einem Fingerabdruck (`node skripte/android.mjs fingerabdruck …`). Ohne sie
 liefert Cloudflare unter der Adresse die Startseite aus (`not_found_handling`); Android erkennt das
 als fehlende Verknüpfung und zeigt die Adressleiste. Nach dem Eintragen prüfen:
 `https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://schach-von-grund-auf.com&relation=delegate_permission/common.handle_all_urls`
@@ -69,8 +114,8 @@ Repository. Schlüssel, Keystores und Passwörter nie (`android/.gitignore` sper
 neue Version wie im Browser.
 
 **Manifest geändert** (Name, Farben, Symbole, Ausrichtung): im Ordner `app/`
-`node skripte/android.mjs beschreibung` ausführen und die geänderte `android/twa-manifest.json`
-mitcommitten. Der Test `src/android/twabeschreibung.test.ts` schlägt fehl, solange die Datei nicht
+`node skripte/android.mjs beschreibung` ausführen (schreibt beide Beschreibungen; einzeln mit
+`--fassung buch|spiel`) und die geänderten `android/twa-manifest-*.json` mitcommitten. Der Test `src/android/twabeschreibung.test.ts` schlägt fehl, solange die Datei nicht
 zum Manifest passt. Ein neuer Store-Upload ist nur nötig, wenn sich etwas an der Hülle selbst ändern
 soll (Symbol auf dem Startbildschirm, Startbildschirm, Farben der Leisten).
 
@@ -78,17 +123,22 @@ soll (Symbol auf dem Startbildschirm, Startbildschirm, Farben der Leisten).
 verlangt, meist bis Ende August; dann vorher `@bubblewrap/core` in `android/package.json` anheben):
 
 1. Auf GitHub unter Actions den Workflow „Android bauen“ von Hand starten (Zweig `main`). Er
-   schreibt die Beschreibung frisch mit der Version aus `app/package.json`, erzeugt das Projekt
-   und baut. Der Versionscode muss höher sein als der zuletzt hochgeladene; sonst vorher die
+   baut beide Apps nebeneinander: schreibt je die Beschreibung frisch mit der Version aus
+   `app/package.json`, erzeugt das Projekt und baut. Beide Apps tragen denselben Versionscode;
+   er muss höher sein als der zuletzt hochgeladene der jeweiligen App, sonst vorher die
    App-Version erhöhen.
-2. Das Artefakt „android-unsigniert“ herunterladen (`app-release.aab`).
-3. Das AAB mit dem Upload-Schlüssel signieren (auf dem eigenen Rechner, JDK 17 genügt):
-   `jarsigner -keystore upload.jks -signedjar schach-signiert.aab app-release.aab upload`
-4. In der Play Console hochladen, zuerst im internen Test, dann in Produktion.
+2. Die Artefakte „android-buch-unsigniert“ und „android-spiel-unsigniert“ herunterladen (je
+   `app-release.aab`).
+3. Jedes AAB mit dem Upload-Schlüssel signieren (auf dem eigenen Rechner, JDK 17 genügt), etwa
+   `jarsigner -keystore upload.jks -signedjar chessfare-signiert.aab app-release.aab upload`.
+   Ein Upload-Schlüssel darf für beide Apps gelten; Google signiert jede App mit eigenem Schlüssel.
+4. In der Play Console in den richtigen App-Eintrag hochladen (Paketname prüfen), zuerst im
+   internen Test, dann in Produktion.
 
 Neue Fingerabdrücke (etwa ein neuer Upload-Schlüssel): im Ordner `app/`
-`node skripte/android.mjs fingerabdruck NAME SHA256` (gleicher NAME ersetzt den alten), dann
-committen; mit dem nächsten Deploy der Website gilt er.
+`node skripte/android.mjs fingerabdruck buch|spiel NAME SHA256` (gleicher NAME ersetzt den alten
+dieser App), dann committen; mit dem nächsten Deploy der Website gilt er. `assetlinks.json` enthält
+danach die Einträge beider Apps.
 
 ## 4. Schritte des Autors
 
@@ -96,18 +146,23 @@ committen; mit dem nächsten Deploy der Website gilt er.
    Identitätsprüfung mit Ausweis). Privates Konto: Vor der ersten Veröffentlichung verlangt Google
    einen geschlossenen Test mit mindestens 12 Testern über 14 Tage. Ein Organisationskonto braucht
    stattdessen eine D-U-N-S-Nummer.
-2. **App anlegen:** Name „Schach von Grund auf“, Sprache Deutsch, App (nicht Spiel), kostenlos.
+2. **Zwei Apps anlegen:** „Schach von Grund auf“ (Sprache Deutsch, App, nicht Spiel, kostenlos)
+   und „Chessfare“ (Spiel, Kategorie etwa „Brettspiele“ oder „Lernspiele“, kostenlos). Jede hat
+   einen eigenen Store-Eintrag mit Beschreibung, Bildern, Inhaltseinstufung und Formular
+   Datensicherheit; die Angaben unten gelten für beide. Bei einem privaten Konto braucht jede App
+   ihren eigenen geschlossenen Test (12 Tester, 14 Tage).
 3. **Upload-Schlüssel erzeugen** (eigener Rechner mit JDK):
    `keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000`.
    Datei und Passwort an zwei getrennten sicheren Orten aufbewahren (Passwortmanager und Kopie
    außerhalb des Rechners), nie ins Repository, nie in den Chat. Geht er verloren, kann Google ihn
    auf Antrag zurücksetzen; die App selbst signiert Google (Play App Signing, beim ersten Upload
    annehmen).
-4. **Erster Upload** wie in Abschnitt 3 (Workflow, signieren, interner Test).
-5. **Fingerabdrücke eintragen:** Play Console, „Testen und veröffentlichen“, „App-Integrität“,
-   „App-Signatur“: die SHA-256-Werte von App-Signaturschlüssel und Upload-Schlüssel an Claude
-   schicken (sie sind öffentlich). Claude trägt sie mit `fingerabdruck play …` und
-   `fingerabdruck upload …` ein. Danach öffnet die App ohne Adressleiste.
+4. **Erster Upload** wie in Abschnitt 3 (Workflow, signieren, interner Test), je App.
+5. **Fingerabdrücke eintragen:** Play Console, je App „Testen und veröffentlichen“,
+   „App-Integrität“, „App-Signatur“: die SHA-256-Werte von App-Signaturschlüssel und
+   Upload-Schlüssel an Claude schicken, mit dem Namen der App (sie sind öffentlich). Claude trägt
+   sie mit `fingerabdruck buch play …`, `fingerabdruck spiel play …` usw. ein. Danach öffnen beide
+   Apps ohne Adressleiste.
 6. **Datenschutz:** Adresse der Datenschutzerklärung `https://schach-von-grund-auf.com/datenschutz/`;
    sie bekommt einen Satz zur Android-App (läuft in Chrome, Google Play stellt die App bereit).
 7. **Formular Datensicherheit:** Daten werden nicht weitergegeben. Erhoben nur, was „Fehler melden“
@@ -115,9 +170,10 @@ committen; mit dem nächsten Deploy der Website gilt er.
    -Leistung (Diagnose)“, beide optional, Zweck „App-Funktionen“ (Fehler beheben), keine Analyse,
    verschlüsselt übertragen, Löschung auf Anfrage per E-Mail. Kein Konto, keine Werbung, kein
    Standort.
-8. **Store-Eintrag:** Kurzbeschreibung (80 Zeichen), Beschreibung, Symbol 512 × 512 (aus
-   `app/public/symbole/`), Vorstellungsgrafik 1024 × 500, mindestens zwei Bildschirmfotos vom
-   Handy, Kategorie „Lernen“ (oder „Brettspiele“), Kontakt-E-Mail.
+8. **Store-Einträge:** je App Kurzbeschreibung (80 Zeichen), Beschreibung, Symbol 512 × 512 (vorerst
+   für beide aus `app/public/symbole/`; für Chessfare besser ein eigenes), Vorstellungsgrafik
+   1024 × 500, mindestens zwei Bildschirmfotos vom Handy, Kategorie (Buch-App „Lernen“, Chessfare
+   „Brettspiele“), Kontakt-E-Mail.
 9. **Inhaltseinstufung** (IARC-Fragebogen): keine Gewalt, keine Käufe, kein Austausch zwischen
    Nutzern; ergibt voraussichtlich „USK ab 0“ bzw. „PEGI 3“.
 10. **Zielgruppe:** Empfehlung zuerst 13 Jahre und älter. Wer jüngere Kinder wählt, fällt unter die

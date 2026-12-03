@@ -9,7 +9,8 @@
  * (Fußzeile der Startseite) öffnet gleich die Lizenzen, /app/#abb-6.20 (Trainingsseiten der
  * Website) gleich die Abbildung, /app/#trainer-koordinaten einen Trainer, /app/#aufgaben die
  * Aufgabenseite des Autors. Ohne solches Sprungziel macht die App dort weiter, wo der Leser war
- * (V2, app/stapelMerker.ts).
+ * (V2, app/stapelMerker.ts). Die Android-Apps starten als Buch-App ohne Spiel oder als Spiel
+ * allein (pwa/fassung.ts, app/fassungsstapel.ts, seit 3.12.2026).
  * Hier liegen auch die Tour-Ebene und der Hinweis beim ersten Start (tour/, P8, R52), unter der
  * Startanimation, damit die Frage nach dem Rundgang erst nach ihr zu sehen ist.
  * Jeder Bildschirm steht in einer eigenen Fehlergrenze (app/Bildschirmgrenze.tsx, V7,
@@ -62,6 +63,8 @@ import { useTageswechsel } from "./tageswechsel";
 import { useUebungszeit } from "./uebungszeit";
 import { useBuchkuerzelNachtrag } from "../ui/komponenten/auswertung/useBuchkuerzelNachtrag";
 import { zusatzansicht } from "./zusatzansichten";
+import { fassung } from "../pwa/fassung";
+import { anfangsstapelDerFassung, useFassungHalten } from "./fassungsstapel";
 import { findePartie } from "../speicher/partien";
 import { useSpeicher } from "../speicher/speicher";
 
@@ -250,8 +253,9 @@ function bereichZumSprung(hash: string): Bereich | null {
  */
 function anfangsstapel(): Stapel {
   const bereich = bereichZumSprung(window.location.hash);
-  if (bereich) return neuerStapel(bereich);
-  return gesicherterStapel() ?? neuerStapel("buch");
+  const ohneFassung = bereich ? neuerStapel(bereich) : gesicherterStapel();
+  // Buch-App ohne Spiel, Spiel allein (Android, app/fassungsstapel.ts).
+  return anfangsstapelDerFassung(fassung(), ohneFassung) ?? neuerStapel("buch");
 }
 
 /**
@@ -308,6 +312,7 @@ function useSprungAusDerAdresse() {
 function Hauptrahmen() {
   useTonEntsperren();
   useSprungAusDerAdresse();
+  useFassungHalten(fassung());
   // Neuer Tag bei offener App: neu zeichnen, damit „Heute“ und Co. nicht beim alten Tag bleiben.
   useTageswechsel();
   useUebungszeit();

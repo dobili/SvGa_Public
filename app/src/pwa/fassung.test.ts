@@ -1,0 +1,59 @@
+// Tests der Fassungserkennung (Buch-App, Spiel allein, beides; Android-Apps seit 3.12.2026).
+import { afterEach, describe, expect, it } from "vitest";
+import { fassung, fassungAus, mitSpiel, nurSpiel, PAKETNAMEN, vergissFassung } from "./fassung";
+
+/** Quellen ohne jede Angabe. */
+const LEER = { suche: "", gemerkt: null, verweis: "" } as const;
+
+describe("fassungAus", () => {
+  it("ohne Angabe gilt „voll“ wie bisher", () => {
+    expect(fassungAus(LEER)).toBe("voll");
+    expect(fassungAus({ ...LEER, verweis: "https://schach-von-grund-auf.com/" })).toBe("voll");
+  });
+
+  it("nimmt den Parameter der Startadresse", () => {
+    expect(fassungAus({ ...LEER, suche: "?fassung=spiel" })).toBe("spiel");
+    expect(fassungAus({ ...LEER, suche: "?start=buch&fassung=buch" })).toBe("buch");
+    expect(fassungAus({ ...LEER, suche: "?fassung=voll", gemerkt: "spiel" })).toBe("voll");
+  });
+
+  it("die Adresse geht vor Merker und Verweis", () => {
+    const verweis = `android-app://${PAKETNAMEN.buch}/`;
+    expect(fassungAus({ suche: "?fassung=spiel", gemerkt: "buch", verweis })).toBe("spiel");
+  });
+
+  it("nach dem Neuladen ohne Parameter gilt der Merker des Tabs", () => {
+    expect(fassungAus({ ...LEER, gemerkt: "spiel" })).toBe("spiel");
+  });
+
+  it("erkennt die Hülle am Verweis von Android", () => {
+    expect(fassungAus({ ...LEER, verweis: `android-app://${PAKETNAMEN.spiel}/` })).toBe("spiel");
+    expect(fassungAus({ ...LEER, verweis: `android-app://${PAKETNAMEN.buch}` })).toBe("buch");
+    expect(fassungAus({ ...LEER, verweis: "android-app://com.android.chrome/" })).toBe("voll");
+  });
+
+  it("übergeht unbekannte Werte", () => {
+    expect(fassungAus({ ...LEER, suche: "?fassung=zauber", gemerkt: "buch" })).toBe("buch");
+    expect(fassungAus({ ...LEER, gemerkt: "zauber" })).toBe("voll");
+  });
+});
+
+describe("mitSpiel und nurSpiel", () => {
+  it("nur die Buch-App ist ohne Spiel, nur „spiel“ ist Spiel allein", () => {
+    expect([mitSpiel("voll"), mitSpiel("buch"), mitSpiel("spiel")]).toEqual([true, false, true]);
+    expect([nurSpiel("voll"), nurSpiel("buch"), nurSpiel("spiel")]).toEqual([false, false, true]);
+  });
+
+  it("die Paketnamen sind verschieden, der der Buch-App bleibt der bisherige", () => {
+    expect(PAKETNAMEN.buch).toBe("com.schachvongrundauf.app");
+    expect(PAKETNAMEN.spiel).not.toBe(PAKETNAMEN.buch);
+  });
+});
+
+describe("fassung", () => {
+  afterEach(() => vergissFassung());
+
+  it("ohne Angabe in Adresse, Tab und Verweis „voll“", () => {
+    expect(fassung()).toBe("voll");
+  });
+});

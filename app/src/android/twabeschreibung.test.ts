@@ -1,22 +1,26 @@
 // Tests der Android-Beschreibung (Trusted Web Activity, docs/ANDROID.md).
 //
-// Neben der Rechnung prüft der Test die eingecheckten Dateien: android/twa-manifest.json muss zum
-// Manifest der App passen (sonst `node skripte/android.mjs beschreibung` ausführen), und
-// assetlinks.json gibt es genau dann, wenn ein Fingerabdruck eingetragen ist.
+// Neben der Rechnung prüft der Test die eingecheckten Dateien: android/twa-manifest-buch.json und
+// -spiel.json müssen zum Manifest der App passen (sonst `node skripte/android.mjs beschreibung`
+// ausführen), und assetlinks.json gibt es genau dann, wenn ein Fingerabdruck eingetragen ist.
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { pwaManifest } from "../pwa/manifest";
+import type { Appfassung } from "../pwa/fassung";
 import {
+  APPFASSUNGEN,
   assetLinks,
   normiereFingerabdruck,
-  PAKETNAME,
+  PAKETNAMEN,
   twaBeschreibung,
   versionscode,
   type TwaBeschreibung,
 } from "./twabeschreibung";
 
-const BESCHREIBUNG = fileURLToPath(new URL("../../../android/twa-manifest.json", import.meta.url));
+/** Pfad der eingecheckten Beschreibung einer App. */
+const beschreibungspfad = (fassung: Appfassung) =>
+  fileURLToPath(new URL(`../../../android/twa-manifest-${fassung}.json`, import.meta.url));
 const ASSETLINKS = fileURLToPath(
   new URL("../../public/.well-known/assetlinks.json", import.meta.url),
 );
@@ -60,32 +64,59 @@ describe("normiereFingerabdruck", () => {
 
 describe("assetLinks", () => {
   it("erlaubt der App mit diesem Zertifikat alle Adressen der Domain", () => {
-    const [eintrag] = assetLinks(PAKETNAME, [BEISPIEL_ROH]);
+    const [eintrag] = assetLinks([{ paketname: PAKETNAMEN.buch, fingerabdruecke: [BEISPIEL_ROH] }]);
     expect(eintrag?.relation).toEqual(["delegate_permission/common.handle_all_urls"]);
     expect(eintrag?.target).toEqual({
       namespace: "android_app",
-      package_name: PAKETNAME,
+      package_name: PAKETNAMEN.buch,
       sha256_cert_fingerprints: [BEISPIEL],
     });
   });
 
+  it("nimmt beide Apps in eine Datei auf, eine ohne Fingerabdruck fehlt noch", () => {
+    const beide = assetLinks([
+      { paketname: PAKETNAMEN.buch, fingerabdruecke: [BEISPIEL_ROH] },
+      { paketname: PAKETNAMEN.spiel, fingerabdruecke: [BEISPIEL] },
+    ]);
+    expect(beide.map((e) => e.target.package_name)).toEqual([PAKETNAMEN.buch, PAKETNAMEN.spiel]);
+    const eine = assetLinks([
+      { paketname: PAKETNAMEN.buch, fingerabdruecke: [] },
+      { paketname: PAKETNAMEN.spiel, fingerabdruecke: [BEISPIEL] },
+    ]);
+    expect(eine.map((e) => e.target.package_name)).toEqual([PAKETNAMEN.spiel]);
+  });
+
   it("verlangt einen Fingerabdruck", () => {
-    expect(() => assetLinks(PAKETNAME, [])).toThrow();
+    expect(() => assetLinks([{ paketname: PAKETNAMEN.buch, fingerabdruecke: [] }])).toThrow();
   });
 });
 
 describe("twaBeschreibung", () => {
-  const beschreibung = twaBeschreibung("0.3.84");
+  const beschreibung = twaBeschreibung("buch", "0.3.84");
+  const spiel = twaBeschreibung("spiel", "0.3.84");
   const manifest = pwaManifest(false);
 
-  it("übernimmt Name, Farben, Start und Ausrichtung der Leserfassung", () => {
+  it("Buch-App: Name, Farben und Ausrichtung der Leserfassung, Start in der Fassung „buch“", () => {
+    expect(beschreibung.packageId).toBe("com.schachvongrundauf.app");
     expect(beschreibung.name).toBe("Schach von Grund auf");
     expect(beschreibung.launcherName).toBe(manifest.short_name);
     expect(beschreibung.themeColor).toBe(manifest.theme_color);
     expect(beschreibung.backgroundColor).toBe(manifest.background_color);
-    expect(beschreibung.startUrl).toBe("/app/");
+    expect(beschreibung.startUrl).toBe("/app/?fassung=buch");
     expect(beschreibung.orientation).toBe("any");
     expect(beschreibung.appVersionCode).toBe(3084);
+    // Bubblewrap liest den Versionsnamen unter „appVersion“ (sonst versionName "").
+    expect(beschreibung.appVersion).toBe("0.3.84");
+  });
+
+  it("Spiel-App: eigenes Paket, Name des Spiels, Start in der Fassung „spiel“", () => {
+    expect(spiel.packageId).toBe("com.schachvongrundauf.chessfare");
+    expect(spiel.name).toBe("Chessfare");
+    expect(spiel.launcherName).toBe("Chessfare");
+    expect(spiel.startUrl).toBe("/app/?fassung=spiel");
+    expect(spiel.host).toBe(beschreibung.host);
+    expect(spiel.fullScopeUrl).toBe(beschreibung.fullScopeUrl);
+    expect(spiel.appVersionCode).toBe(beschreibung.appVersionCode);
   });
 
   it("zeigt auf Symbole, die die Website ausliefert", () => {
@@ -99,20 +130,31 @@ describe("twaBeschreibung", () => {
 });
 
 describe("eingecheckte Dateien", () => {
-  const datei = JSON.parse(readFileSync(BESCHREIBUNG, "utf8")) as TwaBeschreibung;
+  const dateien = APPFASSUNGEN.map(
+    (fassung) =>
+      [
+        fassung,
+        JSON.parse(readFileSync(beschreibungspfad(fassung), "utf8")) as TwaBeschreibung,
+      ] as const,
+  );
 
-  it("android/twa-manifest.json passt zum Manifest der App", () => {
-    const erwartet = twaBeschreibung(datei.appVersionName, datei.fingerprints);
-    expect(datei, "Bitte `node skripte/android.mjs beschreibung` ausführen").toEqual(erwartet);
-  });
+  for (const [fassung, datei] of dateien) {
+    it(`android/twa-manifest-${fassung}.json passt zum Manifest der App`, () => {
+      const erwartet = twaBeschreibung(fassung, datei.appVersion, datei.fingerprints);
+      expect(datei, "Bitte `node skripte/android.mjs beschreibung` ausführen").toEqual(erwartet);
+    });
+  }
 
-  it("assetlinks.json gibt es genau mit Fingerabdruck, mit denselben Werten", () => {
-    const werte = datei.fingerprints.map((f) => f.value);
-    if (werte.length === 0) {
+  it("assetlinks.json gibt es genau mit Fingerabdruck, mit denselben Werten für beide Apps", () => {
+    const apps = dateien.map(([, datei]) => ({
+      paketname: datei.packageId,
+      fingerabdruecke: datei.fingerprints.map((f) => f.value),
+    }));
+    if (apps.every((app) => app.fingerabdruecke.length === 0)) {
       expect(existsSync(ASSETLINKS)).toBe(false);
       return;
     }
     const inhalt: unknown = JSON.parse(readFileSync(ASSETLINKS, "utf8"));
-    expect(inhalt).toEqual(assetLinks(datei.packageId, werte));
+    expect(inhalt).toEqual(assetLinks(apps));
   });
 });

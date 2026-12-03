@@ -8616,3 +8616,13 @@ bei denen nichts „nicht geprüft“ ist. App-Punkte mit „nicht geprüft“ b
   Trainspotter am Bahndamm. Tierwege aus den Engstellen genommen: Pelikane, Ringelgänse, Reiher,
   Staubteufel. Der Laster in Maple Falls steht 8 px höher, damit die Fußgängerreihe frei ist.
 
+## Zwei Android-Apps aus einer Web-App (3.12.2026, Wunsch des Autors)
+
+- „Schach von Grund auf“ (com.schachvongrundauf.app, Start /app/?fassung=buch, ohne Spiel) und
+  „Chessfare“ (com.schachvongrundauf.chessfare, Start /app/?fassung=spiel, nur das Spiel). Die
+  Fassung erkennt `app/src/pwa/fassung.ts` aus dem Parameter, dem Sitzungsspeicher des Tabs und dem
+  Verweis android-app://<paket>; gemerkt wird sie im sessionStorage, weil beide Hüllen sich als
+  gleiche Herkunft den Gerätespeicher teilen. Ohne Parameter gilt „voll“ wie bisher. Der gemeinsame
+  Speicher ist gewollt: ein Leser, ein Stand, eine Datensicherung. assetlinks.json enthält einen
+  Eintrag je App; der Workflow „Android bauen“ baut beide als Matrix. Nebenbei behoben: Bubblewrap
+  liest den Versionsnamen unter `appVersion` (vorher blieb versionName leer).

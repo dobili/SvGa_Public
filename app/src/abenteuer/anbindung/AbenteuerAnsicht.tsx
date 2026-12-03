@@ -41,6 +41,7 @@ import type { Abenteuermodul, Appdienste } from "../schnittstelle/modul";
 import { useAbenteuerton } from "../ton/useAbenteuerton";
 import { useTitelmusik } from "../ton/useTitelmusik";
 import { useAktton } from "../paket/aktton";
+import { nurSpiel } from "../../pwa/fassung";
 import { useAbenteuerstand, useAppdienste } from "./dienste";
 import { Spielmenue } from "./Spielmenue";
 import { NAME_HOECHSTENS, Startkarte } from "./Startkarte";
@@ -232,10 +233,13 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
     einstieg.zumHauptmenue();
   };
 
-  const zurApp = () => {
-    beendeSitzung();
-    zurueck();
-  };
+  // Im Spiel allein (Android-App „Chessfare“) gibt es keine App dahinter: kein Knopf dorthin.
+  const zurApp = nurSpiel()
+    ? undefined
+    : () => {
+        beendeSitzung();
+        zurueck();
+      };
 
   const loesche = () => {
     void loeschePaket()

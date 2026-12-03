@@ -79,7 +79,8 @@ export interface Hauptmenuewege extends Sicherungswege {
   readonly beiNeu: () => void;
   readonly beiLoeschen: (kennung: string) => void;
   readonly beiEinstellungen: () => void;
-  readonly beiZurApp: () => void;
+  /** Fehlt im Spiel allein (Android-App „Chessfare“, pwa/fassung.ts): Dort gibt es keine App dahinter. */
+  readonly beiZurApp?: () => void;
 }
 
 /** Ein Eintrag der Ladeliste mit Laden, Löschen und der Rückfrage. */
@@ -313,14 +314,16 @@ export function Hauptmenue({
       >
         {t("abenteuer.hauptmenue.einstellungen")}
       </button>
-      <button
-        type="button"
-        className="knopf-zweit"
-        data-testid="abenteuer-hauptmenue-zurapp"
-        onClick={wege.beiZurApp}
-      >
-        {t("abenteuer.zurueckZurApp")}
-      </button>
+      {wege.beiZurApp && (
+        <button
+          type="button"
+          className="knopf-zweit"
+          data-testid="abenteuer-hauptmenue-zurapp"
+          onClick={wege.beiZurApp}
+        >
+          {t("abenteuer.zurueckZurApp")}
+        </button>
+      )}
     </section>
   );
 }

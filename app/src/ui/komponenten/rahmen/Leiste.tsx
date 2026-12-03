@@ -19,13 +19,14 @@
  * dem gerade offenen Bildschirm, wie die Karte auf „Spielen“ (Zusatzansicht „abenteuer“, Vollbild
  * ohne Leiste). So führen „Zurück zur App“ im Spielmenü und die Zurück-Taste genau dorthin, wo der
  * Leser war. Das Spiel selbst lädt erst beim Öffnen (AbenteuerAnsicht.tsx, dynamischer Import).
- * In der Fassung für die Leser (1.0) fehlt der Reiter, bis der Autor dort über das Spiel entscheidet.
+ * In der Fassung für die Leser (1.0) fehlt der Reiter, bis der Autor dort über das Spiel entscheidet,
+ * ebenso in der Android-App ohne Spiel (Fassung „buch“, pwa/fassung.ts, 3.12.2026).
  * Sechs Reiter mit Wort passen in gleich breiten Spalten nicht (Messung 27.11.2026: „Nachschlagen“
  * 70 px in Spalten von 53 px bei 320 und 60 px bei 360 Pixeln); deshalb ist jede Spalte mindestens
  * so breit wie ihr Wort (basis.css), und unter 300 Pixeln (Browser-Zoom 200 %) stehen nur Symbole.
  * Abhängigkeiten: Navigation, i18n, leistenreiter.ts (Reiter und Symbole), useLangerDruck,
  * nachDemNaechstenBild, ordenkunst/startorden.ts, abenteuer/schnittstelle/modul.ts (nur die
- * Kennung der Ansicht).
+ * Kennung der Ansicht), pwa/fassung.ts.
  */
 import { useEffect, useState } from "react";
 import { useNavigation } from "../../../app/navigationsKontext";
@@ -35,6 +36,7 @@ import { nachDemNaechstenBild } from "../bausteine/nachDemNaechstenBild";
 import { useLangerDruck } from "../bausteine/useLangerDruck";
 import { loescheUngesehen, useOrdenUngesehen } from "../ordenkunst/startorden";
 import { ANSICHT_ABENTEUER } from "../../../abenteuer/schnittstelle/modul";
+import { mitSpiel } from "../../../pwa/fassung";
 import { ABENTEUERREITER, reiterDerLeiste } from "./leistenreiter";
 
 /**
@@ -93,7 +95,7 @@ export function Leiste() {
   });
   return (
     <nav className="leiste" aria-label={t("leiste.titel")}>
-      {reiterDerLeiste(!__VEROEFFENTLICHUNG__).map((reiter) => {
+      {reiterDerLeiste(!__VEROEFFENTLICHUNG__ && mitSpiel()).map((reiter) => {
         if (reiter === "abenteuer") return <AbenteuerKnopf key={reiter} />;
         const { bereich, symbol: Symbol, text, tour } = reiter;
         const mitDruck = bereich === "ich";

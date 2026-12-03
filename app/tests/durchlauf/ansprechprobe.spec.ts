@@ -15,14 +15,15 @@
  * Übergänge ohne Dialog (PROBE_DING=dinerTuer: geht hin und drückt in den Durchgang). Führt ein
  * Ding von der Karte fort (Gondel, Tür), bleiben die übrigen ungeprüft und werden so gemeldet.
  * Bots herausfordern: PROBE_HERAUSFORDERN=1 wählt bei jeder Figur `bot…` „Spielen wir.“ und
- * prüft, dass Partie oder Vorwahl erscheint (herausforderung.ts; Spieler-Durchlauf 2.12.2026).
+ * prüft, dass Partie oder Vorwahl erscheint und sich die Partie wieder verlassen lässt
+ * (herausforderung.ts; Spieler-Durchlauf 2.12.2026, Nachlauf 3.12.2026).
  * Ergebnis: eine Zeile je Ding im Testbericht; der Test scheitert, wenn ein Ding ohne Knopf bleibt.
  * Abhängigkeiten: probe.ts, welt.ts, laufen.ts, eingabe.ts, lage.ts, herausforderung.ts.
  */
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { tippe, type Lauf } from "./eingabe";
-import { fordereHeraus } from "./herausforderung";
+import { fordereHeraus, verlassePartie } from "./herausforderung";
 import { geheAn, geheDurch } from "./laufen";
 import { liesLage, liesStand } from "./lage";
 import { KARTE, PROBE_MS, schliesseDialog, STAND, starteProbe, zurueckAufKarte } from "./probe";
@@ -57,7 +58,11 @@ async function nachAktion(
   }
   const ergebnis = await fordereHeraus(lauf);
   const gestartet = ergebnis === "partie" || ergebnis === "vorwahl";
-  return { text: `Herausforderung: ${ergebnis}`, neu: true, fund: !gestartet };
+  if (!gestartet) return { text: `Herausforderung: ${ergebnis}`, neu: true, fund: true };
+  // Die Partie auch wieder verlassen (aufgeben, „Weiter“, Nachgespräch) bis zurück in die Welt.
+  const zurueck = await verlassePartie(lauf);
+  const text = `Herausforderung: ${ergebnis}, verlassen: ${zurueck}`;
+  return { text, neu: true, fund: zurueck !== "welt" };
 }
 
 test("Ansprechprobe einer Karte", async () => {

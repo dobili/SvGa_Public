@@ -40,6 +40,13 @@ const RUHE_MS = 500;
 /** So viele Plätze an einem Ding versucht der Held, so oft sieht er je Platz nach dem Aktionsknopf. */
 const PLAETZE_VERSUCHEN = 3;
 const AKTION_WARTEN = 6;
+/**
+ * Knopftexte ohne Auslöser (Bank, Bett, Tier: useVerscheuchen.ts). Sie zählen beim Herangehen nicht:
+ * Neben der Bank hinter Doktor Falk (Bergstation Summit City) stand „Ausruhen“, der Held drehte
+ * sich nicht zu ihm, und der Tipp öffnete „Warten …“ (Botprobe, 3.12.2026).
+ */
+const NEBENAKTIONEN = new Set(["Ausruhen", "Schlafen bis morgen", "Verscheuchen"]);
+export const hauptaktion = (text: string | null) => text !== null && !NEBENAKTIONEN.has(text);
 /** So lange drückt der Held höchstens in einen Durchgang (ms). */
 const DURCHGANG_MS = 2500;
 /** Richtung von einem Feld zum Nachbarfeld, oder null. */
@@ -309,11 +316,11 @@ export async function geheAn(
     const lage = await liesLage(lauf.seite);
     const blick = offen.get(lage.kachel)?.blick ?? null;
     offen.delete(lage.kachel);
-    if (blick && lage.aktion === null) await dreheZu(lauf, blick);
+    if (blick && !hauptaktion(lage.aktion)) await dreheZu(lauf, blick);
     for (let i = 0; i < AKTION_WARTEN; i++) {
       const jetzt = await liesLage(lauf.seite);
       if (jetzt.dialog || !jetzt.kreuz) return "fenster";
-      if (jetzt.aktion !== null) return "aktion";
+      if (hauptaktion(jetzt.aktion)) return "aktion";
       await lauf.seite.waitForTimeout(100);
     }
   }

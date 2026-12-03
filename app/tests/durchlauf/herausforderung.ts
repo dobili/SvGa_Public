@@ -11,8 +11,12 @@
  * Ausgabe: "partie" (Brett offen), "vorwahl" (Bedenkzeit und Farbe), "keinAngebot" (Dialog ging
  * zu Ende ohne „Spielen wir.“), "keinStart" (gewählt, aber nichts erschien).
  * Beispiel: Tom vor der Schule in Maple Falls (`botTom`) → "vorwahl".
+ * Danach verlässt `verlassePartie` die Partie wie ein Spieler (Vorwahl „Los“, „Aufgeben“, „Weiter“,
+ * Nachgespräch) und meldet, ob die Welt mit Steuerkreuz zurückkommt (Nachlauf 3.12.2026: „Partie
+ * lässt sich verlassen“ gehört zur Botprobe).
  * Abhängigkeiten: lage.ts, eingabe.ts.
  */
+import type { Locator } from "@playwright/test";
 import type { Lauf } from "./eingabe";
 import { liesLage } from "./lage";
 
@@ -22,6 +26,8 @@ const ANGEBOT = "„Spielen wir.“";
 const DIALOG_FRIST_MS = 20_000;
 /** So lange wartet sie nach der Wahl auf Brett oder Vorwahl (ms). */
 const START_FRIST_MS = 10_000;
+/** So lange darf das Verlassen der Partie bis zurück in die Welt dauern (ms). */
+const VERLASSEN_FRIST_MS = 40_000;
 /** Pause zwischen zwei Tipps (ms). */
 const TAKT_MS = 250;
 
@@ -64,4 +70,44 @@ export async function fordereHeraus(lauf: Lauf): Promise<Herausforderung> {
     await lauf.seite.waitForTimeout(TAKT_MS);
   }
   return "keinAngebot";
+}
+
+/** Nach dem Verlassen: zurück in der Welt mit Steuerkreuz, oder hängen geblieben. */
+export type Verlassen = "welt" | "haengt";
+
+/** Der erste sichtbare und freie Knopf der Liste, sonst null. */
+async function ersterFreier(knoepfe: readonly Locator[]): Promise<Locator | null> {
+  for (const knopf of knoepfe) {
+    const da = await knopf.isVisible().catch(() => false);
+    if (da && (await knopf.isEnabled().catch(() => false))) return knopf;
+  }
+  return null;
+}
+
+/**
+ * Verlässt die eben gestartete Herausforderung wie ein Spieler: in der Vorwahl „Los“, in der
+ * Partie „Aufgeben“ und „Ja, aufgeben“, danach „Weiter“ und die Dialoge bis zurück in die Welt.
+ * Ausgabe: "welt" (Karte mit Steuerkreuz, kein Dialog), "haengt" (Frist abgelaufen).
+ * Sonderfall: Vor der Partie eine Erzählung (Sonderformen) wird mit „Weiter“ übersprungen.
+ */
+export async function verlassePartie(lauf: Lauf): Promise<Verlassen> {
+  const seite = lauf.seite;
+  const knoepfe = [
+    seite.getByTestId("abenteuer-deck-los"),
+    seite.getByTestId("abenteuer-erzaehlung-weiter"),
+    seite.getByRole("button", { name: "Ja, aufgeben" }),
+    seite.getByTestId("abenteuer-partie-aufgeben"),
+    seite.getByTestId("partie-zurueck-zur-stadt"),
+    seite.getByTestId("abenteuer-dialog").getByRole("button").last(),
+    seite.getByRole("button", { name: /^(Weiter|Schließen|Fertig)$/ }).first(),
+  ];
+  const ende = Date.now() + VERLASSEN_FRIST_MS;
+  while (Date.now() < ende) {
+    const lage = await liesLage(seite);
+    if (lage.bild === "welt" && !lage.dialog && lage.kreuz) return "welt";
+    const knopf = await ersterFreier(knoepfe);
+    if (knopf) await knopf.click({ timeout: 2000 }).catch(() => undefined);
+    await seite.waitForTimeout(TAKT_MS);
+  }
+  return "haengt";
 }

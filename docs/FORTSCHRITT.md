@@ -2,7 +2,10 @@ Stand: 3.12.2026, mittags (Haupt-Chat): **0.3.81: Engstellen, Pfahlhaus, Waschha
 
 - Engstellen des Durchlaufs (Canyonpfad, Kantine, Cedar Creek, Pavillon) behoben; drei
   Bildwünsche mit Gemini gebaut (N2893).
-- Nachläufe (Sternennacht, alle 84 Bots, schwacher Spieler Akt 2, Querformat Akt 3) laufen.
+- Nachläufe auf 0.3.80 ohne Fehler: Sternennacht im Spiel bestätigt, alle 84 Bots erreichbar,
+  herausforderbar und verlassbar, schwacher Spieler Akt 2 und Querformat Akt 3 je 45 min ohne Fund.
+  Prüfwerkzeug: `hauptaktion` übergeht Ausruhen (laufen.ts), Botprobe prüft das Verlassen der Partie.
+  Hinweis: Silicon Bay `dash_victor`, „Weiter“ 9 s gesperrt (Victor läuft 30 Felder), bleibt.
 
 Stand: 3.12.2026, morgens (Haupt-Chat): **0.3.80: Befunde des Spieler-Durchlaufs.**
 

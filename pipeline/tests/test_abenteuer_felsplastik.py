@@ -46,6 +46,7 @@ def _felsspalte(bild, x: int) -> list[int]:
 
 
 def test_rampe_bleibt_in_der_palette_und_steigt():
+    pytest.importorskip("PIL")  # felsplastik zeichnet mit Pillow
     from pipeline.abenteuer.felsplastik import rampe
 
     leiter = ((60, 40, 30, 255), (90, 122, 58, 255), (120, 80, 60, 255), (180, 130, 90, 255))

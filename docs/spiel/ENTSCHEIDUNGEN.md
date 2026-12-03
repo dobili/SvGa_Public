@@ -1734,3 +1734,19 @@ Rückfragen ohne nötige Antwort (umgesetzt, Widerspruch genügt seit Wochen, od
 - Q22-4 Englische Schilder: überholt durch RO53.6 (Namen englisch, Hinweise deutsch, `schildsprache`).
 - Q17-1 Kacheln und Figuren kaufen: erledigt (LimeZu-Pakete und privates Repository schach-abenteuer-inhalte da, `hole-privatgrafik.mjs`).
 - Q17-2 Porträts mit DiceBear: überholt durch die Gemini- und PixelLab-Porträts (N2739, N2737).
+
+3.12.2026: Karten als Sammelbilder, Ambroses Gespür (Wunsch des Autors: erklären, warum Karten
+Karten sind und man sie kaufen kann, und woher Ambroses Einschätzung der Herausforderer kommt). Die
+Hilfskarten sind Sammelbilder einer alten Bilderserie mit Schachmotiven; es gab sie schon zu
+Ambroses Zeit beim Kaufmann, heute druckt man sie weiter und verkauft sie an Kiosken. Ambrose kann
+nichts anfassen, er erreicht {held} über ein Bild, das beide ansehen („ein Bild, das wir beide
+ansehen, ist eine Tür“). Verbrauchskarten verblassen, weil er seine Kraft daraus zieht; dauerhafte
+bleiben. Spruchkarten gehören zur selben Serie, den Spruch sagt {held} selbst. Erzählt an vier
+Stellen: Dachboden (der Fingerzeig liegt bei Ambroses Sachen), Kiosk Patel beim ersten Besuch, erste
+Spruchkarte (einmal, `spruchkarteErklaert`), Kartenfächer beim Antippen einer verbrauchten Karte.
+Ambroses Einschätzung: Beim ersten Herausforderer, bei dem er da ist, fragt {held} in Gedanken nach;
+Ambrose nennt in drei Zeilen den Blick des Meisters und das Gehör des Geistes („Unter starken
+Händen summt das Brett tiefer“), ohne Zahlen; einmal je Spielstand (`ambroseGespuerErklaert`).
+Folgeänderung am Kanalweg: Ambrose zeigt auf die Karte, statt sie hinzuhalten. Texte gelten nach
+Regel 9 vorerst als abgesegnet.
+

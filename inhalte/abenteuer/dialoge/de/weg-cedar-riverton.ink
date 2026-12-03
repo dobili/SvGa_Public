@@ -46,6 +46,13 @@ VAR gueterzugGesehen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Aus port-delacroix-turnhalle.ink und weg-delacroix-desert.ink: Im Tiefpunkt schweigt Ambrose. Nur gelesen.
+VAR tiefpunktGesehen = false
+VAR versoehnungGesehen = false
+// Spruchkarten (Wunsch des Autors, 3.12.2026): Ambrose sagt bei der ersten Spruchkarte einmal, dass
+// er damit nichts zu tun hat; gesetzt hier, in weg-cedar-riverton.ink, silicon-bay-aussen.ink,
+// desert-springs-aussen.ink und summit-city-aussen.ink, wo die erste kommt.
+VAR spruchkarteErklaert = false
 // Wegsperre S15: endeAkt1Gesehen setzt cedar-creek-aussen.ink, ankunftRivertonGesehen
 // riverton-aussen.ink, den Ausgang die Hülle (R42); die übrigen setzt diese Datei. testteamStand
 // (1 bis 3, je Akt) lesen auch die Wege 5 und 9 und die Capital Arena.
@@ -175,7 +182,14 @@ Ich hab nie verstanden, wofür sie gut ist. #sprecher:schaffner #stimmung:nachde
     Die Schrift auf der Rückseite ist steil und altmodisch. #sprecher:erzaehler
 * [Einstecken]
     Beim Einstecken siehst du die Rückseite: dieselbe steile, altmodische Schrift. #sprecher:erzaehler
-- In der Ferne stehen drei Brücken über einem breiten Fluss. Der Himmel darüber hängt grau und schwer. #sprecher:erzaehler #klang:donner_fern
+-
+// Spruchkarten (Wunsch des Autors, 3.12.2026): Sammelbilder derselben Serie, auf denen der Spruch
+// steht; {held} sagt ihn selbst, Ambrose braucht es dafür nicht. Einmal je Spielstand (spruchkarteErklaert).
+{not spruchkarteErklaert and not abschiedGesehen and not (tiefpunktGesehen and not versoehnungGesehen):
+    ~ spruchkarteErklaert = true
+    Eine Spruchkarte aus derselben Serie wie dein Fingerzeig. Den Spruch sagst du selbst, das ist deine Sache, nicht meine. #sprecher:ambrose #stimmung:laechelt
+}
+In der Ferne stehen drei Brücken über einem breiten Fluss. Der Himmel darüber hängt grau und schwer. #sprecher:erzaehler #klang:donner_fern
 Riverton. Nehmt einen Schirm. #sprecher:schaffner #stimmung:laechelt
 Ihr habt keinen. #sprecher:erzaehler
 -> END

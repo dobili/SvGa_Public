@@ -54,6 +54,10 @@ VAR wardBleibGesehen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Spruchkarten (Wunsch des Autors, 3.12.2026): Ambrose sagt bei der ersten Spruchkarte einmal, dass
+// er damit nichts zu tun hat; gesetzt hier, in weg-cedar-riverton.ink, silicon-bay-aussen.ink,
+// desert-springs-aussen.ink und summit-city-aussen.ink, wo die erste kommt.
+VAR spruchkarteErklaert = false
 
 // ---------------------------------------------------------------- Ankunft (Szene 83)
 
@@ -124,6 +128,12 @@ Bevor die Wolken kommen? #sprecher:sol #stimmung:laechelt
     Gewonnen, und keine Sekunde Panik. So steigt man auf einen Berg. #sprecher:sol #stimmung:froh
     Nimm die. Für die Partie, in der die Uhr dich jagt. #sprecher:sol #stimmung:laechelt
     ~ gibKarte("kuehlerKopf")
+    // Spruchkarten (Wunsch des Autors, 3.12.2026): Sammelbilder derselben Serie, auf denen der Spruch
+    // steht; {held} sagt ihn selbst, Ambrose braucht es dafür nicht. Einmal je Spielstand (spruchkarteErklaert).
+    {not spruchkarteErklaert and not abschiedGesehen:
+        ~ spruchkarteErklaert = true
+        Eine Spruchkarte aus derselben Serie wie dein Fingerzeig. Den Spruch sagst du selbst, das ist deine Sache, nicht meine. #sprecher:ambrose #stimmung:laechelt
+    }
 }
 Noch eine? Die Sonne hält noch eine Weile. #sprecher:sol #stimmung:laechelt
 + [„Noch eine.“]

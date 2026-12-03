@@ -8640,3 +8640,9 @@ bei denen nichts „nicht geprüft“ ist. App-Punkte mit „nicht geprüft“ b
   (/app/ ohne Parameter) und hängt nicht mehr davon ab, dass das Spiel auf main liegt; Folge:
   getrennter Speicher von der Buch-App, Übertrag über die Sicherung. Anleitung
   `docs/spiel/CHESSFARE_WEB.md`.
+
+## Daten und Rechtliches im Spiel allein (3.12.2026, 0.3.86)
+
+- In der Fassung „spiel“ führt „Daten und Rechtliches“ in Hauptmenü und Spielmenü zu Deine Daten,
+  Über die App (Fehler melden), Lizenzen, Impressum und Datenschutz; es sind die Bildschirme der
+  Buch-App, ohne Leiste, Zurück führt ins Spiel. In „voll“ und „buch“ gibt es den Eintrag nicht.

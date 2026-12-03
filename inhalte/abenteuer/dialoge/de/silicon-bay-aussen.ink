@@ -51,6 +51,10 @@ VAR bugGesehen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Spruchkarten (Wunsch des Autors, 3.12.2026): Ambrose sagt bei der ersten Spruchkarte einmal, dass
+// er damit nichts zu tun hat; gesetzt hier, in weg-cedar-riverton.ink, silicon-bay-aussen.ink,
+// desert-springs-aussen.ink und summit-city-aussen.ink, wo die erste kommt.
+VAR spruchkarteErklaert = false
 
 // ---------------------------------------------------------------- Ankunft
 
@@ -193,6 +197,12 @@ Die lag in der Kasse, seit ich den Wagen gekauft hab. Von einem alten Mann in Ri
 Er hat gesagt, die gehört dem, der Dash zum Schweigen bringt. #sprecher:rosie #stimmung:lacht
 * [Die Karte nehmen]
 - ~ gibKarte("gruebelfalle")
+// Spruchkarten (Wunsch des Autors, 3.12.2026): Sammelbilder derselben Serie, auf denen der Spruch
+// steht; {held} sagt ihn selbst, Ambrose braucht es dafür nicht. Einmal je Spielstand (spruchkarteErklaert).
+{not spruchkarteErklaert and not abschiedGesehen and not (tiefpunktGesehen and not versoehnungGesehen):
+    ~ spruchkarteErklaert = true
+    Eine Spruchkarte aus derselben Serie wie dein Fingerzeig. Den Spruch sagst du selbst, das ist deine Sache, nicht meine. #sprecher:ambrose #stimmung:laechelt
+}
 -> dash_victor
 
 // Gehdauer (gehdauer.py, 3.12.2026): {rivale} kommt schon in dash_hm nebenbei über den Platz (gut 30

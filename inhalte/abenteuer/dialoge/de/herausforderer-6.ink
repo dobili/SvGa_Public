@@ -32,6 +32,9 @@ VAR abschiedGesehen = false
 // Die App setzt beim Ansprechen eines Bots (regeln/herausforderer.ts, herausfordererVariablen).
 VAR einschaetzung = "ebenbuertig"
 VAR einschaetzungGrob = "gleich"
+// Ambroses Gespür (Wunsch des Autors, 3.12.2026): Beim ersten Bot, bei dem Ambrose da ist, sagt er
+// einmal, woher seine Einschätzung kommt (Ende jedes *_rat). Gilt für alle herausforderer-*.ink.
+VAR ambroseGespuerErklaert = false
 // Die App setzt beim Ansprechen (regeln/ortstreue.ts), ob die Figur an ihrem Platz steht
 // (amplatz): Frau Wagner ist morgens in der Waschhalle, ab 13 Uhr an der Kasse im Rasthaus.
 VAR amplatz = true
@@ -116,6 +119,18 @@ Ich habe eine neue Variante gelernt, siebenundzwanzig Züge tief. Kennst du sie?
 - einschaetzung == "aussichtslos":
     {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
 }
+// Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
+// Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
+// gemeinsamer Tunnel: Die Prüfwerkzeuge kennen keinen Aufrufstapel (inkfluss.py).
+{not ambroseGespuerErklaert: -> gespuer}
+->->
+
+= gespuer
+~ ambroseGespuerErklaert = true
+* [Woher weißt du das? #gedanke]
+- Ich habe ein Leben lang Gegner gelesen: wie sie eine Figur halten, was sie erzählen und was sie auslassen. #sprecher:ambrose #stimmung:nachdenklich
+Und seit ich tot bin, höre ich mehr. Unter starken Händen summt das Brett tiefer, als Lebende es hören. #sprecher:ambrose #stimmung:nachdenklich
+Zahlen höre ich keine, nur ob es leicht wird oder schwer. Gewiss, mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
 ->->
 
 === bot_herr_hartmann_angebot ===
@@ -189,6 +204,18 @@ Neue Platte, neue Ideen. Spielst du mit? #sprecher:botDavid #stimmung:laechelt
 - einschaetzung == "aussichtslos":
     {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
 }
+// Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
+// Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
+// gemeinsamer Tunnel: Die Prüfwerkzeuge kennen keinen Aufrufstapel (inkfluss.py).
+{not ambroseGespuerErklaert: -> gespuer}
+->->
+
+= gespuer
+~ ambroseGespuerErklaert = true
+* [Woher weißt du das? #gedanke]
+- Ich habe ein Leben lang Gegner gelesen: wie sie eine Figur halten, was sie erzählen und was sie auslassen. #sprecher:ambrose #stimmung:nachdenklich
+Und seit ich tot bin, höre ich mehr. Unter starken Händen summt das Brett tiefer, als Lebende es hören. #sprecher:ambrose #stimmung:nachdenklich
+Zahlen höre ich keine, nur ob es leicht wird oder schwer. Gewiss, mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
 ->->
 
 === bot_david_angebot ===
@@ -262,6 +289,18 @@ Neue Lieferung. Hast du wieder etwas ungedeckt? #sprecher:botIgor #stimmung:laec
 - einschaetzung == "aussichtslos":
     {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
 }
+// Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
+// Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
+// gemeinsamer Tunnel: Die Prüfwerkzeuge kennen keinen Aufrufstapel (inkfluss.py).
+{not ambroseGespuerErklaert: -> gespuer}
+->->
+
+= gespuer
+~ ambroseGespuerErklaert = true
+* [Woher weißt du das? #gedanke]
+- Ich habe ein Leben lang Gegner gelesen: wie sie eine Figur halten, was sie erzählen und was sie auslassen. #sprecher:ambrose #stimmung:nachdenklich
+Und seit ich tot bin, höre ich mehr. Unter starken Händen summt das Brett tiefer, als Lebende es hören. #sprecher:ambrose #stimmung:nachdenklich
+Zahlen höre ich keine, nur ob es leicht wird oder schwer. Gewiss, mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
 ->->
 
 === bot_igor_angebot ===
@@ -335,6 +374,18 @@ Drei Pelikane mehr als beim letzten Mal. Und du? Wieder ein Endspiel? #sprecher:
 - einschaetzung == "aussichtslos":
     {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
 }
+// Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
+// Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
+// gemeinsamer Tunnel: Die Prüfwerkzeuge kennen keinen Aufrufstapel (inkfluss.py).
+{not ambroseGespuerErklaert: -> gespuer}
+->->
+
+= gespuer
+~ ambroseGespuerErklaert = true
+* [Woher weißt du das? #gedanke]
+- Ich habe ein Leben lang Gegner gelesen: wie sie eine Figur halten, was sie erzählen und was sie auslassen. #sprecher:ambrose #stimmung:nachdenklich
+Und seit ich tot bin, höre ich mehr. Unter starken Händen summt das Brett tiefer, als Lebende es hören. #sprecher:ambrose #stimmung:nachdenklich
+Zahlen höre ich keine, nur ob es leicht wird oder schwer. Gewiss, mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
 ->->
 
 === bot_herr_vogel_angebot ===
@@ -408,6 +459,18 @@ Der Köder liegt aus. Beißt du an? #sprecher:botMiriam #stimmung:laechelt
 - einschaetzung == "aussichtslos":
     {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
 }
+// Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
+// Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
+// gemeinsamer Tunnel: Die Prüfwerkzeuge kennen keinen Aufrufstapel (inkfluss.py).
+{not ambroseGespuerErklaert: -> gespuer}
+->->
+
+= gespuer
+~ ambroseGespuerErklaert = true
+* [Woher weißt du das? #gedanke]
+- Ich habe ein Leben lang Gegner gelesen: wie sie eine Figur halten, was sie erzählen und was sie auslassen. #sprecher:ambrose #stimmung:nachdenklich
+Und seit ich tot bin, höre ich mehr. Unter starken Händen summt das Brett tiefer, als Lebende es hören. #sprecher:ambrose #stimmung:nachdenklich
+Zahlen höre ich keine, nur ob es leicht wird oder schwer. Gewiss, mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
 ->->
 
 === bot_miriam_angebot ===
@@ -481,6 +544,18 @@ Neue Farbe, neues Opfer. Bereit? #sprecher:botSamira #stimmung:laechelt
 - einschaetzung == "aussichtslos":
     {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
 }
+// Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
+// Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
+// gemeinsamer Tunnel: Die Prüfwerkzeuge kennen keinen Aufrufstapel (inkfluss.py).
+{not ambroseGespuerErklaert: -> gespuer}
+->->
+
+= gespuer
+~ ambroseGespuerErklaert = true
+* [Woher weißt du das? #gedanke]
+- Ich habe ein Leben lang Gegner gelesen: wie sie eine Figur halten, was sie erzählen und was sie auslassen. #sprecher:ambrose #stimmung:nachdenklich
+Und seit ich tot bin, höre ich mehr. Unter starken Händen summt das Brett tiefer, als Lebende es hören. #sprecher:ambrose #stimmung:nachdenklich
+Zahlen höre ich keine, nur ob es leicht wird oder schwer. Gewiss, mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
 ->->
 
 === bot_samira_angebot ===
@@ -554,6 +629,18 @@ Wieder da? Volltanken oder eine Partie? #sprecher:botFrauWagner #stimmung:laeche
 - einschaetzung == "aussichtslos":
     {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
 }
+// Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
+// Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
+// gemeinsamer Tunnel: Die Prüfwerkzeuge kennen keinen Aufrufstapel (inkfluss.py).
+{not ambroseGespuerErklaert: -> gespuer}
+->->
+
+= gespuer
+~ ambroseGespuerErklaert = true
+* [Woher weißt du das? #gedanke]
+- Ich habe ein Leben lang Gegner gelesen: wie sie eine Figur halten, was sie erzählen und was sie auslassen. #sprecher:ambrose #stimmung:nachdenklich
+Und seit ich tot bin, höre ich mehr. Unter starken Händen summt das Brett tiefer, als Lebende es hören. #sprecher:ambrose #stimmung:nachdenklich
+Zahlen höre ich keine, nur ob es leicht wird oder schwer. Gewiss, mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
 ->->
 
 === bot_frau_wagner_angebot ===
@@ -627,6 +714,18 @@ Noch eine Runde? Ich bin warm! #sprecher:botGuenter #stimmung:laechelt
 - einschaetzung == "aussichtslos":
     {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
 }
+// Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
+// Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
+// gemeinsamer Tunnel: Die Prüfwerkzeuge kennen keinen Aufrufstapel (inkfluss.py).
+{not ambroseGespuerErklaert: -> gespuer}
+->->
+
+= gespuer
+~ ambroseGespuerErklaert = true
+* [Woher weißt du das? #gedanke]
+- Ich habe ein Leben lang Gegner gelesen: wie sie eine Figur halten, was sie erzählen und was sie auslassen. #sprecher:ambrose #stimmung:nachdenklich
+Und seit ich tot bin, höre ich mehr. Unter starken Händen summt das Brett tiefer, als Lebende es hören. #sprecher:ambrose #stimmung:nachdenklich
+Zahlen höre ich keine, nur ob es leicht wird oder schwer. Gewiss, mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
 ->->
 
 === bot_guenter_angebot ===

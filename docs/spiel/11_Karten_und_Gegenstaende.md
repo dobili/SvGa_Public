@@ -19,6 +19,18 @@ Grübelfalle, Großes Maul), Gegenstände Fahrrad und Laterne.
 - **G5 Technik wiederverwenden.** Jede Karte nutzt ein vorhandenes Werkzeug der App (Analyse,
   Engine, Zustand der Gegner), damit sie wenig Code und keine neue Engine braucht.
 
+## 1a. Was die Karten in der Welt sind (3.12.2026)
+
+Wunsch des Autors (3.12.2026): Karten sind **Sammelbilder** einer alten Bilderserie mit
+Schachmotiven (wie Sammelbilder aus Kaufmannsläden, heute an Kiosken); deshalb kann man sie kaufen,
+finden und geschenkt bekommen. Ambrose hilft durch das Bild, das {held} ansieht; bei
+Verbrauchskarten verblasst es danach (Text im Kartenfächer: `faecher.grund.verbraucht`), dauerhafte
+bleiben. **Spruchkarten** (`spruch_art`) gehören zur selben Serie; auf ihnen steht der Spruch, den
+{held} selbst sagt (`faecher.grund.verbrauchtSpruch`: „Derselbe Spruch wirkt nicht zweimal.“).
+Im Spiel erzählt: Dachboden (Fingerzeig liegt bei Ambroses Sachen), Kiosk Mr. Patel (erste
+Begegnung: die Serie wird noch gedruckt), erste Spruchkarte (Quinn, Rosie, Buck oder Sol, einmal
+über `spruchkarteErklaert`).
+
 ## 2. Neue Hilfskarten
 
 | Nr. | Karte               | Stufe  | Wirkung                                                                                                                                                                                                                                                                                                                       | Buch, Werkzeug der App                                      | Woher                     |

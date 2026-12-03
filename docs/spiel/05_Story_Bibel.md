@@ -110,6 +110,18 @@ Kommentator der Schlüsselmomente nach jeder Partie, Geber der Hilfskarten. Auf 
 halb so viel wert; eine Niederlage mit einem kühnen Opfer findet er fast in Ordnung. Genau das
 kollidiert mit dem, was {held} braucht: erst einmal nichts einstellen.
 
+**Karten als Sammelbilder, Ambroses Gespür** (Wunsch des Autors, 3.12.2026). Die Hilfskarten sind
+Sammelbilder einer alten Serie mit Schachmotiven, wie es sie schon zu Ambroses Zeit beim Kaufmann
+gab; die Serie wird noch heute gedruckt, gesammelt und an Kiosken verkauft. Ambrose kann nichts
+anfassen, aber er erreicht {held} über ein Bild, das beide vor Augen haben („ein Bild, das wir
+beide ansehen, ist eine Tür“). Bei Verbrauchskarten verblasst das Bild, weil er seine Kraft daraus
+zieht; dauerhafte Karten bleiben. Sprüche (Kühler Kopf, Grübelfalle, Großes Maul …) sind
+Spruchkarten derselben Serie: Den Spruch sagt {held} selbst, Ambrose hat damit nichts zu tun. Die
+erste Karte, den Fingerzeig, findet {held} auf dem Dachboden bei seinen Sachen (Szene 2). Seine
+Einschätzung der Herausforderer erklärt er einmal, beim ersten Bot, bei dem er da ist: der Blick
+des Meisters für Gegner am Brett und das Gehör des Geistes („Unter starken Händen summt das Brett
+tiefer“), ohne Zahlen. Kein Überbau darüber hinaus.
+
 ### 2.3 Mama (Laura)
 
 **Hintergrund.** Anfang vierzig, Krankenpflegerin im Kreiskrankenhaus, arbeitet im Schichtdienst

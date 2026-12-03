@@ -77,7 +77,12 @@ describe("Kartenzustand im Fächer", () => {
 
   it("dreht Verbrauchskarten um, dauerhafte glänzen nur in ihrer Stellung", () => {
     const waage = kartenzustand(mitGespielt("waage", 2), sorte("waage"), LAGE, PARTIE, null);
-    expect(waage.zustand).toBe("verbraucht");
+    expect(waage).toEqual({ zustand: "verbraucht", grund: "faecher.grund.verbraucht" });
+    const maul = mitGespielt("grossesMaul", 2);
+    expect(kartenzustand(maul, sorte("grossesMaul"), LAGE, PARTIE, null)).toEqual({
+      zustand: "verbraucht",
+      grund: "faecher.grund.verbrauchtSpruch",
+    });
     const jetzt = mitGespielt("fingerzeig", HALBZUG);
     expect(kartenzustand(jetzt, sorte("fingerzeig"), LAGE, PARTIE, null).zustand).toBe("wirkt");
     const frueher = mitGespielt("fingerzeig", 2);
@@ -102,7 +107,7 @@ describe("Kartenzustand im Fächer", () => {
   it("hat für jeden Grund und Zustand einen Text", () => {
     const gruende = [
       "vorher nachher keinSpruch keinRemis ohneUhr beendet nichtAmZug eineJeZug ersterZug",
-      "laeuft sonst verbraucht wirkt einmal",
+      "laeuft sonst verbraucht verbrauchtSpruch wirkt einmal",
     ]
       .join(" ")
       .split(" ")

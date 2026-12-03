@@ -27,6 +27,10 @@ VAR highwayAufbruchGesehen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Spruchkarten (Wunsch des Autors, 3.12.2026): Ambrose sagt bei der ersten Spruchkarte einmal, dass
+// er damit nichts zu tun hat; gesetzt hier, in weg-cedar-riverton.ink, silicon-bay-aussen.ink,
+// desert-springs-aussen.ink und summit-city-aussen.ink, wo die erste kommt.
+VAR spruchkarteErklaert = false
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
@@ -90,6 +94,12 @@ Na, traust du dich? #sprecher:buck #stimmung:laechelt
     Hier, die Karte hab ich mal einem Lkw-Fahrer abgewonnen. Sie heißt Großes Maul, und die hast du dir verdient. #sprecher:buck #stimmung:lacht
     {versoehnungGesehen and not abschiedGesehen: Das war beinahe fein. #sprecher:ambrose #stimmung:laechelt}
     ~ gibKarte("grossesMaul")
+    // Spruchkarten (Wunsch des Autors, 3.12.2026): Sammelbilder derselben Serie, auf denen der Spruch
+    // steht; {held} sagt ihn selbst, Ambrose braucht es dafür nicht. Einmal je Spielstand (spruchkarteErklaert).
+    {not spruchkarteErklaert and versoehnungGesehen and not abschiedGesehen:
+        ~ spruchkarteErklaert = true
+        Eine Spruchkarte aus derselben Serie wie dein Fingerzeig. Den Spruch sagst du selbst, das ist deine Sache, nicht meine. #sprecher:ambrose #stimmung:laechelt
+    }
 }
 Schnell und gut. Das gibt's hier draußen selten – noch eine Runde? #sprecher:buck #stimmung:laechelt
 + [„Noch eine.“]

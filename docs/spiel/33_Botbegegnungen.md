@@ -142,6 +142,12 @@ Beispiele (Oma Erna erzählt von Gabeln und davon, dass Endspiele sie langweilen
   sie laut jubeln.“
 - Zusatz aussichtslos: „Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.“
 
+Woher die Einschätzung kommt (Wunsch des Autors, 3.12.2026): Beim ersten Bot, bei dem Ambrose da
+ist, fragt {held} in Gedanken nach, und Ambrose erklärt es in drei Zeilen (Stitch `gespuer` am Ende
+jedes `bot_…_rat`, einmal je Spielstand über `ambroseGespuerErklaert`): Er hat ein Leben lang Gegner
+gelesen, und als Geist hört er, wie das Brett unter starken Händen tiefer summt; Zahlen hört er
+keine.
+
 Bei Rolf, dem Träumer, erkennt Ambrose sich selbst („Ein Bruder im Geiste.“); bei Ella, dem
 Maßstab, spricht er von der Elle beim Schneider.
 

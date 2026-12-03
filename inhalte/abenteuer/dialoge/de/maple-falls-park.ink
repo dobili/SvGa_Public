@@ -40,6 +40,11 @@ VAR initialenGefunden = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Aus maple-falls-dachboden.ink, port-delacroix-turnhalle.ink und weg-delacroix-desert.ink: Wann
+// Ambrose da ist (wie regeln/abwesenheit.ts). Hier nur gelesen, für seinen Satz am Kiosk.
+VAR ersteLektionBesprochen = false
+VAR tiefpunktGesehen = false
+VAR versoehnungGesehen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
@@ -290,7 +295,12 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
     ~ patelGetroffen = true
     Ein kleiner Verkaufswagen mit bunter Markise. Hinter der Klappe sortiert ein Mann Zeitschriften. #sprecher:erzaehler
     Willkommen bei Patel! Zeitungen, Limo und Schachkarten für unterwegs. #sprecher:patel #stimmung:froh
+    // Karten als Sammelbilder (Wunsch des Autors, 3.12.2026): eine alte Serie, noch heute gedruckt.
+    Die Schachbilder sind eine uralte Serie. Gedruckt wird sie immer noch, und gesammelt auch. #sprecher:patel #stimmung:laechelt
     Münzen gibt es hier fürs Gewinnen. Bei mir wirst du sie wieder los. #sprecher:patel #stimmung:lacht
+    {ersteLektionBesprochen and not abschiedGesehen and not (tiefpunktGesehen and not versoehnungGesehen):
+        Man druckt sie also noch. Fürwahr, dann finde ich den Weg zu dir auch durch die neuen. #sprecher:ambrose #stimmung:laechelt #pause
+    }
 }
 {limoGefragt and not limoGebracht and not hatLimo:
     Schickt dich Jo? Die mit dem zerkratzten Brett? #sprecher:patel #stimmung:laechelt

@@ -50,6 +50,25 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Zuerst: die 15 wichtigsten
 
+- [ ] N2901. **Karten als Sammelbilder, Ambroses Gespür (0.3.86, dein Wunsch):** Neues Spiel bis
+      zur ersten Lektion auf dem Dachboden: Ambrose zeigt auf ein vergilbtes Sammelbild bei seinen
+      Sachen („Ein Sammelbild. Solche gab es schon zu meiner Zeit, bei jedem Kaufmann am Hafen.“
+      und „Anfassen kann ich nichts mehr. Aber ein Bild, das wir beide ansehen, ist eine Tür.“),
+      du nimmst das Kärtchen. Am Kiosk von Mr. Patel beim ersten Besuch: „Die Schachbilder sind
+      eine uralte Serie. Gedruckt wird sie immer noch, und gesammelt auch.“ Beim ersten Bot, bei
+      dem Ambrose da ist, fragst du in Gedanken „Woher weißt du das?“, und er antwortet: „Ich habe
+      ein Leben lang Gegner gelesen: wie sie eine Figur halten, was sie erzählen und was sie
+      auslassen.“ – „Und seit ich tot bin, höre ich mehr. Unter starken Händen summt das Brett
+      tiefer, als Lebende es hören.“ – „Zahlen höre ich keine, nur ob es leicht wird oder schwer.“
+      Bei der ersten Spruchkarte: „Den Spruch sagst du selbst, das ist deine Sache, nicht meine.“
+      Eine verbrauchte Karte im Fächer antippen: „Das Bild ist verblasst. Ambrose hat seine Kraft
+      daraus gezogen.“ Am Kanalweg zeigt Ambrose auf eine Karte, „die zwischen zwei Trägern klemmt“
+      (bitte ansehen, ob das zur Brücke passt). **Antwort:** „N2901 ok“ oder Änderungswünsche.
+- [ ] N2902. **Chessfare: Daten und Rechtliches (0.3.86):** Beta mit /app/?fassung=spiel öffnen.
+      Im Hauptmenü und im Spielmenü (☰) steht „Daten und Rechtliches“. „Deine Daten“ öffnen, eine
+      Sicherung speichern, mit der Zurück-Taste ins Spiel; das Fenster steht wieder offen.
+      Impressum und Datenschutz öffnen sich in einem neuen Tab. In der vollen App gibt es den
+      Eintrag nicht. **Antwort:** „N2902 ok“ oder was auffällt.
 - [ ] N2898. **Zwei Android-Apps statt einer (3.12.2026, dein Wunsch):** „Schach von Grund auf“
       (Buch-App, das Spiel ist darin nirgends zu sehen) und „Chessfare“ (startet direkt im
       Schach-Abenteuer über Titelbild und Hauptmenü, ohne Leiste und ohne „Zurück zur App“; die

@@ -86,6 +86,9 @@ function grundDerSperre(
  * Ausgabe: Zustand und Grund (Textschlüssel) für gesperrte und gespielte dauerhafte Karten.
  * Beispiel: Fingerzeig im selben Halbzug gespielt → „wirkt“ (das goldene Feld steht noch);
  * nach dem nächsten Zug → „gespielt“ mit „Einmal je Partie.“; Waage gespielt → „verbraucht“.
+ * Verbrauchte Karten (Karten als Sammelbilder, Wunsch des Autors, 3.12.2026): Bei einer Hilfskarte
+ * ist das Bild verblasst, weil Ambrose seine Kraft daraus zieht („verbraucht“); ein Spruch
+ * („verbrauchtSpruch“) ist gesagt, Ambrose hat damit nichts zu tun.
  * Sonderfall: Sagt kartenSpielbar nein, ohne dass hier ein Grund passt, steht ein allgemeiner
  * Satz da („Gerade nicht.“); die Regeln selbst bleiben in regeln/karten.ts.
  */
@@ -98,7 +101,10 @@ export function kartenzustand(
 ): Kartenbefund {
   const spiel = karten.gespielt.find((k) => k.kennung === sorte.kennung);
   if (spiel) {
-    if (sorte.art === "verbrauch") return { zustand: "verbraucht", grund: `${GRUND}.verbraucht` };
+    if (sorte.art === "verbrauch") {
+      const grund = sorte.spruch_art === true ? "verbrauchtSpruch" : "verbraucht";
+      return { zustand: "verbraucht", grund: `${GRUND}.${grund}` };
+    }
     const wirkt = spiel.halbzug === lage.halbzug && !lage.beendet;
     return wirkt
       ? { zustand: "wirkt", grund: `${GRUND}.wirkt` }

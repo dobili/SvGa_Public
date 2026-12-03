@@ -132,7 +132,13 @@ Und sag mir: Spielt man noch? Dort draußen? #sprecher:ambrose #stimmung:still #
 * [Nicken]
 - Er schließt die Augen. #sprecher:erzaehler
 Gut. Dann ist nicht alles verloren. #sprecher:ambrose #stimmung:still
-Nimm das hier. Es ist kein Zauber, nur ein Versprechen: Stockst du, so zeige ich dir die Figur, die arbeiten will, ein Fingerzeig. #sprecher:ambrose #stimmung:laechelt #klang:karte
+// Karten als Sammelbilder (Wunsch des Autors, 3.12.2026): Ambrose kann nichts anfassen; er
+// erreicht {held} über ein Bild, das beide vor Augen haben. Die Karte lag bei seinen Sachen.
+Er nickt zu den Kisten. Obenauf liegt ein vergilbtes Kärtchen: eine Hand, die auf einen Springer zeigt. #sprecher:erzaehler
+Ein Sammelbild. Solche gab es schon zu meiner Zeit, bei jedem Kaufmann am Hafen. #sprecher:ambrose #stimmung:laechelt
+Anfassen kann ich nichts mehr. Aber ein Bild, das wir beide ansehen, ist eine Tür. #sprecher:ambrose #stimmung:nachdenklich #pause
+* [Das Kärtchen nehmen]
+- Stockst du, so sieh es an. Dann zeige ich dir die Figur, die arbeiten will: ein Fingerzeig. #sprecher:ambrose #stimmung:laechelt #klang:karte
 // Karte und Szene vergibt die Quest „Das Brett auf dem Dachboden“ (quests.json), sobald dieser
 // Knoten erreicht ist; gibKarte/setzeSzene bleiben für Belohnungen ohne Quest. Der Fingerzeig
 // kommt vor der Partie (Entscheidung 13.11.2026); der Roman erzählt ihn danach.

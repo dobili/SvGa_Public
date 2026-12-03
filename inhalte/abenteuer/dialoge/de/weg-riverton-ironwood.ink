@@ -194,7 +194,8 @@ Man sah darauf. Man seufzte. #sprecher:ambrose #stimmung:laechelt
 Er glaubte es, und er eilte. #sprecher:ambrose #stimmung:laechelt
 * [„Ist das nicht Schummeln?“]
 - Es ist Theater. Der Gegner sieht dieselbe Kerze wie du. #sprecher:ambrose #stimmung:laechelt
-Er hält dir eine Karte hin. Eine Sanduhr darauf, fast leer. #sprecher:erzaehler
+// Ambrose kann nichts anfassen (Karten als Sammelbilder, 3.12.2026): Er zeigt auf die Karte.
+Er zeigt auf eine Karte, die zwischen zwei Trägern klemmt. Eine Sanduhr darauf, fast leer. #sprecher:erzaehler
 ~ gibKarte("grossesMaul")
 Sie ist nicht ganz sauber. Wenn du sie spielst, glänzt deine Nadel weniger. #sprecher:ambrose #stimmung:nachdenklich
 Ich sage es dir, weil ich es früher niemandem gesagt habe. #sprecher:ambrose #stimmung:nachdenklich

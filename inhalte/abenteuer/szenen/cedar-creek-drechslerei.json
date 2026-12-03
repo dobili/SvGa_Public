@@ -29,17 +29,17 @@
     {
       "moebel": "cc4Buegelsaege",
       "auf": "hobelbank",
-      "versatz": [-24, 0]
+      "versatz": [-24, -12]
     },
     {
       "moebel": "cc4Spaene",
       "auf": "hobelbank",
-      "versatz": [0, 0]
+      "versatz": [0, -12]
     },
     {
       "moebel": "cc4FotoRahmen",
       "auf": "hobelbank",
-      "versatz": [24, 0]
+      "versatz": [24, -8]
     },
     {
       "moebel": "cc12Werkstattfenster",

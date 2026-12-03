@@ -14085,8 +14085,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 511
+       "type": "float",
+       "value": 510.001
       },
       {
        "name": "kollision",
@@ -15296,8 +15296,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 361
+       "type": "float",
+       "value": 358.001
       },
       {
        "name": "kollision",
@@ -15319,8 +15319,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 361
+       "type": "float",
+       "value": 358.001
       },
       {
        "name": "kollision",
@@ -15342,8 +15342,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 361
+       "type": "float",
+       "value": 358.001
       },
       {
        "name": "kollision",

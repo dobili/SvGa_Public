@@ -66,13 +66,14 @@
     {
       "moebel": "mf5Spuele",
       "feld": [0, 0],
-      "auf": "spuelplatte"
+      "auf": "spuelplatte",
+      "versatz": [0, -8]
     },
     {
       "moebel": "mf5Geschirr",
       "feld": [2, 0],
       "auf": "spuelplatte",
-      "versatz": [24, 0]
+      "versatz": [24, -6]
     },
     {
       "moebel": "mf8Sideboard",
@@ -97,7 +98,7 @@
       "moebel": "mf5Kaffeemaschine",
       "feld": [0, 0],
       "auf": "ausgabe",
-      "versatz": [-8, 0]
+      "versatz": [-8, -7]
     },
     {
       "moebel": "iw8Theke4",
@@ -107,7 +108,8 @@
     {
       "moebel": "mf5Kuchenvitrine",
       "feld": [0, 0],
-      "auf": "warmhalten"
+      "auf": "warmhalten",
+      "versatz": [0, -7]
     },
     {
       "moebel": "iw10Kasse",
@@ -123,13 +125,13 @@
       "moebel": "mf5Geschirr",
       "feld": [2, 0],
       "auf": "ausgabe",
-      "versatz": [-48, 0]
+      "versatz": [-48, -6]
     },
     {
       "moebel": "mf5Geschirr",
       "feld": [3, 0],
       "auf": "ausgabe",
-      "versatz": [24, 0]
+      "versatz": [24, -6]
     },
     {
       "moebel": "iw10Speiseplan",

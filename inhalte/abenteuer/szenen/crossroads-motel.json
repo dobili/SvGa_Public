@@ -54,12 +54,12 @@
     {
       "moebel": "cc4Kasse",
       "auf": "rezeption",
-      "versatz": [-16, 0]
+      "versatz": [-16, -9]
     },
     {
       "moebel": "mf9RadioAlt",
       "auf": "rezeption",
-      "versatz": [14, 0]
+      "versatz": [14, -9]
     },
     {
       "moebel": "mf8RundtischDunkel",

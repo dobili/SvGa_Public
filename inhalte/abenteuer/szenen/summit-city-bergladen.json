@@ -48,7 +48,7 @@
       "moebel": "cc4Kasse",
       "feld": [0, 0],
       "auf": "theke",
-      "versatz": [4, 0]
+      "versatz": [4, -9]
     },
     {
       "moebel": "sc27RegalSeile",

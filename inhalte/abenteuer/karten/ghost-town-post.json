@@ -676,7 +676,7 @@
      "name": "gt14Waage",
      "type": "moebel",
      "x": 24,
-     "y": 99,
+     "y": 90,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -684,8 +684,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 121
+       "type": "float",
+       "value": 120.001
       },
       {
        "name": "kollision",
@@ -699,7 +699,7 @@
      "name": "es7Petroleumlampe",
      "type": "moebel",
      "x": 72,
-     "y": 99,
+     "y": 90,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -707,8 +707,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 121
+       "type": "float",
+       "value": 120.001
       },
       {
        "name": "kollision",
@@ -776,8 +776,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 105
+       "type": "float",
+       "value": 96.001
       },
       {
        "name": "kollision",

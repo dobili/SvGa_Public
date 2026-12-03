@@ -342,8 +342,7 @@
     {
       "moebel": "mf16TellerBenutzt",
       "auf": "n1_2",
-      "versatz": [-5, 5],
-      "ebene": -1
+      "versatz": [-5, 5]
     },
     {
       "moebel": "mf12NischenbankLinks",

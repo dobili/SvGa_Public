@@ -216,13 +216,21 @@
       });
   };
 
+  /** So knapp liegt eine Auflage über der Unterlage (heldtiefe.AUFLAGE_STUFE, kleiner als KNAPP). */
+  const AUFLAGE_STUFE = 0.001;
+  const TAUSENDSTEL = 1000;
+  const aufTausendstel = (wert) => Math.round(wert * TAUSENDSTEL) / TAUSENDSTEL;
+
   /**
-   * Tiefe eines Gegenstands `auf` einer Unterlage wie der Kartenbau (heldtiefe.auflagetiefe): eine
-   * Stufe über der höchsten Tiefe, mit der die App die Unterlage zeichnet (Sortierlinie,
-   * Teilbereiche). Trifft sie die eigene Vorgabe (Bildunterkante), eine Stufe mehr.
-   * Beispiel: Schild auf der Blockhütte (Linie 76, y 288) → 384 statt 381.
+   * Tiefe eines Gegenstands `auf` einer Unterlage wie der Kartenbau (heldtiefe.auflagetiefe): knapp
+   * (AUFLAGE_STUFE) über der höchsten Tiefe, mit der die App die Unterlage zeichnet (Sortierlinie,
+   * Teilbereiche); mit `fuss` (Fußpunkt der Auflage) nur die Bildteile, in denen er steht. Trifft
+   * sie die eigene Vorgabe (Bildunterkante), eine Stufe mehr. Warum knapp: Eine Figur vor der
+   * Unterlage hebt die App nur um KNAPP (0,01) über sie; mit „+ 1“ deckte die Auflage ihren Kopf
+   * (pipeline/abenteuer/objektgruppen.py, 3.12.2026).
+   * Beispiel: Kaffeemaschine auf dem Buffet (Linie 16, y 35) → 51,001 statt 60.
    */
-  KE.auflagetiefe = function (basis, eigeneVorgabe) {
+  KE.auflagetiefe = function (basis, eigeneVorgabe, fuss = null) {
     let hoechste = basis.tiefe;
     if (app() && !basis.fehlt) {
       const m = app().moebellage(
@@ -230,10 +238,18 @@
         KE.appKatalog(basis.kennung),
         KE.tiledObjekt(basis),
       );
-      for (const t of app().bildteile(m, K)) hoechste = Math.max(hoechste, t.tiefe);
+      const teile = app().bildteile(m, K);
+      const darin = (t) =>
+        fuss !== null &&
+        fuss[0] >= basis.x + t.ausschnitt.x &&
+        fuss[0] < basis.x + t.ausschnitt.x + t.ausschnitt.breite &&
+        fuss[1] >= basis.y + t.ausschnitt.y &&
+        fuss[1] < basis.y + t.ausschnitt.y + t.ausschnitt.hoehe;
+      const unterFuss = teile.filter(darin);
+      hoechste = Math.max(...(unterFuss.length ? unterFuss : teile).map((t) => t.tiefe));
     }
-    const tiefe = Math.floor(hoechste) + 1;
-    return tiefe === eigeneVorgabe ? tiefe + 1 : tiefe;
+    const tiefe = aufTausendstel(hoechste + AUFLAGE_STUFE);
+    return tiefe === eigeneVorgabe ? aufTausendstel(tiefe + AUFLAGE_STUFE) : tiefe;
   };
 
   /** Die Möbel der Szene so, wie die App sie aufstellt (moebellage.ts), je Stück. */

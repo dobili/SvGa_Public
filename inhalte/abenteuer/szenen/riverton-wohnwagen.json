@@ -55,7 +55,8 @@
     },
     {
       "moebel": "mf5Spuele",
-      "auf": "platte"
+      "auf": "platte",
+      "versatz": [0, -9]
     },
     {
       "moebel": "rv17Herd",

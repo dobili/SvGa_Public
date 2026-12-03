@@ -1258,16 +1258,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "./."
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../..../..../..../..../..../..../...."
       }
      ]
     },
@@ -1666,8 +1656,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 57
+       "type": "float",
+       "value": 48.001
       },
       {
        "name": "kollision",
@@ -1724,16 +1714,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "./."
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../..../..../..../..../..../..../...."
       }
      ]
     },
@@ -1931,8 +1911,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 63
+       "type": "float",
+       "value": 54.001
       },
       {
        "name": "kollision",

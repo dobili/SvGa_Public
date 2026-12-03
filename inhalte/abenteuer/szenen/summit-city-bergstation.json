@@ -89,7 +89,7 @@
       "moebel": "rv5Kasse",
       "feld": [0, 0],
       "auf": "schalter",
-      "versatz": [8, 0]
+      "versatz": [8, 8]
     },
     {
       "moebel": "cc4Fahrplan",

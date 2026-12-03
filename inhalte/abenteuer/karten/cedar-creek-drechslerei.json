@@ -691,7 +691,7 @@
      "name": "cc4Buegelsaege",
      "type": "moebel",
      "x": 14,
-     "y": 33,
+     "y": 21,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -699,8 +699,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 62
+       "type": "float",
+       "value": 33.001
       },
       {
        "name": "kollision",
@@ -714,7 +714,7 @@
      "name": "cc4Spaene",
      "type": "moebel",
      "x": 38,
-     "y": 33,
+     "y": 21,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -722,8 +722,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 62
+       "type": "float",
+       "value": 33.001
       },
       {
        "name": "kollision",
@@ -737,7 +737,7 @@
      "name": "cc4FotoRahmen",
      "type": "moebel",
      "x": 62,
-     "y": 33,
+     "y": 25,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -745,8 +745,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 62
+       "type": "float",
+       "value": 33.001
       },
       {
        "name": "kollision",
@@ -814,8 +814,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 1
+       "type": "float",
+       "value": 0.001
       },
       {
        "name": "kollision",
@@ -847,8 +847,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 1
+       "type": "float",
+       "value": 0.001
       },
       {
        "name": "kollision",
@@ -880,8 +880,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 1
+       "type": "float",
+       "value": 0.001
       },
       {
        "name": "kollision",
@@ -1263,8 +1263,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 121
+       "type": "float",
+       "value": 112.001
       },
       {
        "name": "kollision",

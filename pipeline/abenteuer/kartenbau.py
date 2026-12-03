@@ -114,7 +114,8 @@ def platziere(szene: dict, moebel: dict) -> tuple[list[dict], list[str]]:
             y = basis["y"] + basis["hoehe"] * 3 // 5 - angabe["hoehe"] + dy
             # Über der Unterlage, wie die App sie zeichnet (Sortierlinie, Teilbereiche; heldtiefe.py).
             vorgabe = y + angabe["hoehe"] - K // 2 - eintrag.get("ebene", 0)
-            tiefe, kollision = auflagetiefe(basis, moebel[basis["name"]], vorgabe), False
+            fuss = (x + angabe["breite"] / 2, y + angabe["hoehe"] - 1)  # Teil, auf dem sie steht
+            tiefe, kollision = auflagetiefe(basis, moebel[basis["name"]], vorgabe, fuss), False
         else:
             x, y = eintrag["feld"][0] * K + dx, eintrag["feld"][1] * K + dy
             an_wand = eintrag.get("an_wand", False)

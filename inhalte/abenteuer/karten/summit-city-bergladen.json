@@ -682,7 +682,7 @@
      "name": "cc4Kasse",
      "type": "moebel",
      "x": 36,
-     "y": 67,
+     "y": 58,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -690,8 +690,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 89
+       "type": "float",
+       "value": 88.001
       },
       {
        "name": "kollision",
@@ -866,8 +866,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 105
+       "type": "float",
+       "value": 104.001
       },
       {
        "name": "kollision",

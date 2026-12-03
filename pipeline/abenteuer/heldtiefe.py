@@ -29,6 +29,9 @@ Zelle = tuple[int, int]
 Rechteck = tuple[float, float, float, float]  # x0, y0, x1, y1 (Ende ausschließlich)
 # So knapp rückt der Held über eine Möbeltiefe (heldtiefe.ts KNAPP).
 KNAPP = 0.01
+# So knapp liegt eine Auflage über ihrer Unterlage (auflagetiefe): weniger als KNAPP, damit eine Figur
+# vor der Unterlage (ueber + KNAPP) auch vor der Auflage liegt; bis zu neun Auflagen übereinander.
+AUFLAGE_STUFE = 0.001
 # Tiefe der Bodenebene (zeichentiefe.ts BODENTIEFE).
 BODENTIEFE = 1
 # Arten mit der einfachen Regel (Krone über dem Stamm, heldtiefe.ts OHNE_SEITENREGEL).
@@ -142,22 +145,41 @@ def bildteile(stueck: dict, katalog: dict) -> list[Bildteil]:
     return teile + [Bildteil(tuple(r), tiefe, False) for r in rest]
 
 
-def auflagetiefe(basis: dict, katalog: dict, eigene_vorgabe: int) -> int:
+def auflagetiefe(
+    basis: dict, katalog: dict, eigene_vorgabe: float, fuss: tuple[float, float] | None = None
+) -> float:
     """Zeichentiefe eines Gegenstands ``auf`` einer Unterlage (Schild auf dem Pfosten, Korb auf der
-    Theke, Teller auf dem Tisch): eine Stufe über der höchsten Tiefe, mit der die App die Unterlage
-    zeichnet (Tiefe der Karte, Sortierlinie des Katalogs, Teilbereiche; ``bildteile``).
+    Theke, Teller auf dem Tisch): knapp (``AUFLAGE_STUFE``) über der höchsten Tiefe, mit der die App die
+    Unterlage zeichnet (``app_tiefe`` mit Sortierlinie und Teilbereiche; ``bildteile``). Mit ``fuss``
+    (Fußpunkt der Auflage in Kartenpixeln) zählen nur die Bildteile, in denen er steht: Der Teddy auf
+    der Theke der Glücksradbude liegt über der Theke, nicht über dem Dach (Teilbereiche der Bude).
 
     Warum (Sichtprüfung 30.11.2026, 81 Fälle in 16 Szenen): Der Kartenbau gab bisher die Tiefe der
     Unterlage aus der Karte + 1. Die App zeichnet eine Unterlage mit Sortierlinie aber nach dieser
     Linie (zeichentiefe.ts), oft tiefer als die Bildunterkante; die Auflage lag dann hinter ihr.
+    Warum knapp und ohne die Tiefe der Karte (objektgruppen.py, Wunsch des Autors 3.12.2026): Eine
+    Figur vor der Unterlage hebt die App nur um ``KNAPP`` über sie (heldtiefe.ts). Mit „+ 1“ lag die
+    Auflage über der Figur und deckte ihren Kopf (Kaffeemaschine auf dem Buffet im Diner, Leselampe
+    auf dem Schreibtisch, 64 Stellen); die Vorgabe der Karte (Bildunterkante) zählt in der App nicht und
+    hob die Auflage bis zu 8 Pixel zu hoch.
     Eingaben: das gesetzte Stück der Unterlage (``kartenbau.platziere``), ihr Katalogeintrag und die
     Vorgabetiefe des Gegenstands selbst (Bildunterkante minus halbe Kachel, ohne Ebene). Trifft die
     Tiefe zufällig diese Vorgabe, rechnete die App sie neu (``moebeltiefe``); dann eine Stufe mehr.
-    Ausgabe: ganze Zahl für Tiled. Beispiel: Pfosten auf y 100, Höhe 48, Sortierlinie 46 → 147.
+    Ausgabe: Zahl für Tiled (Typ ``float``, wenn nicht ganz). Beispiel: Pfosten auf y 100, Höhe 48,
+    Sortierlinie 46 → 146,001.
     """
-    hoechste = max([basis["tiefe"]] + [t.tiefe for t in bildteile(basis, katalog)])
-    tiefe = int(hoechste // 1) + 1
-    return tiefe + 1 if tiefe == eigene_vorgabe else tiefe
+    teile = bildteile(basis, katalog)
+    if fuss is not None:
+        darin = [t for t in teile if _enthaelt(in_welt(basis, t), fuss)]
+        teile = darin or teile
+    hoechste = max(t.tiefe for t in teile)
+    tiefe = round(hoechste + AUFLAGE_STUFE, 3)
+    return round(tiefe + AUFLAGE_STUFE, 3) if tiefe == eigene_vorgabe else tiefe
+
+
+def _enthaelt(r: Rechteck, punkt: tuple[float, float]) -> bool:
+    """Liegt der Punkt im Rechteck (Ende ausschließlich)?"""
+    return r[0] <= punkt[0] < r[2] and r[1] <= punkt[1] < r[3]
 
 
 def bodenbereiche(stueck: dict, katalog: dict) -> list[Rechteck]:

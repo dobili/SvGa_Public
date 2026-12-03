@@ -54,7 +54,8 @@
     },
     {
       "moebel": "es7Petroleumlampe",
-      "auf": "schalter"
+      "auf": "schalter",
+      "versatz": [0, 8]
     },
     {
       "moebel": "rv8Wartebank",

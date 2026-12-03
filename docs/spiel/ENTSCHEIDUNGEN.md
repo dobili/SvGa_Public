@@ -1750,3 +1750,13 @@ Händen summt das Brett tiefer“), ohne Zahlen; einmal je Spielstand (`ambroseG
 Folgeänderung am Kanalweg: Ambrose zeigt auf die Karte, statt sie hinzuhalten. Texte gelten nach
 Regel 9 vorerst als abgesegnet.
 
+3.12.2026, zusammengesetzte Objekte (Wunsch des Autors): Eine Auflage `auf` einer Unterlage liegt
+jetzt nur 0,001 über der Tiefe, mit der die App die Unterlage zeichnet; bei Teilbereichen zählt der
+Teil unter ihrem Fuß (heldtiefe.auflagetiefe, gleich im Karteneditor). Vorher lag sie eine ganze
+Stufe darüber und deckte den Kopf von Figuren vor dem Möbel (64 Stellen, etwa Kaffeemaschine auf dem
+Buffet im Diner). 46 Auflagen, die über die Front von Theken hingen oder im Schalterfenster
+schwebten, stehen jetzt auf der Platte. Die Platten der Unterlagen ohne Katalogfeld `platte` hat
+Claude am Bild abgelesen (katalog_korrekturen/platten.json). Neue Prüfung aufrecht.py: Aufrechte
+Gegenstände sperren ihren Fuß in der fertigen Karte; die frei gepinselten Umzugskartons im
+Whitlock-Haus sperren wieder.
+

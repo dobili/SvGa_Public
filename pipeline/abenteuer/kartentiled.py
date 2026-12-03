@@ -71,6 +71,12 @@ def figurversatz(eintrag: dict) -> tuple[int, int] | None:
     return (dx, dy) if dx or dy else None
 
 
+def _zahltyp(wert: float) -> str:
+    """Tiled-Typ einer Zahl: „int“ für ganze, „float“ sonst (Auflagen knapp über der Unterlage,
+    heldtiefe.auflagetiefe). Beispiel: 59 → "int", 51.001 → "float"."""
+    return "int" if float(wert).is_integer() else "float"
+
+
 def kachelebenen(zeilen: list[str], szene: dict) -> tuple[list[int], list[int]]:
     """Boden- und Wandebene: Wand, Wasser und Leere sperren, Buchstaben aus ``boeden`` sind Teppich.
 
@@ -147,7 +153,7 @@ def tiled(szene: dict, zeilen: list[str], gesetzt: list[dict], vorlage: dict) ->
     for s in gesetzt:
         eig = (
             [
-                {"name": "tiefe", "type": "int", "value": s["tiefe"]},
+                {"name": "tiefe", "type": _zahltyp(s["tiefe"]), "value": s["tiefe"]},
                 {"name": "kollision", "type": "bool", "value": s["kollision"]},
             ]
             + formeigenschaften(s)

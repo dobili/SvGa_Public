@@ -69,12 +69,12 @@
     {
       "moebel": "cc4Kasse",
       "auf": "rezeption",
-      "versatz": [-24, 0]
+      "versatz": [-24, -9]
     },
     {
       "moebel": "es7Petroleumlampe",
       "auf": "rezeption",
-      "versatz": [20, 0]
+      "versatz": [20, -9]
     },
     {
       "moebel": "ld5Rundtisch",

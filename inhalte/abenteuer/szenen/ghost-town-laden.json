@@ -61,19 +61,19 @@
       "moebel": "cc4Kasse",
       "feld": [0, 0],
       "auf": "theke",
-      "versatz": [-24, 0]
+      "versatz": [-24, -9]
     },
     {
       "moebel": "gt14Waage",
       "feld": [0, 0],
       "auf": "theke",
-      "versatz": [4, 0]
+      "versatz": [4, -9]
     },
     {
       "moebel": "es7Petroleumlampe",
       "feld": [0, 0],
       "auf": "theke",
-      "versatz": [26, 0]
+      "versatz": [26, -9]
     },
     {
       "moebel": "gt14SaeckeA",

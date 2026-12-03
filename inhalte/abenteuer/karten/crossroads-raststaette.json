@@ -1391,7 +1391,7 @@
      "name": "mf5Kaffeemaschine",
      "type": "moebel",
      "x": 44,
-     "y": 68,
+     "y": 60,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -1399,8 +1399,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 105
+       "type": "float",
+       "value": 104.001
       },
       {
        "name": "kollision",
@@ -1414,7 +1414,7 @@
      "name": "ld5Glaeser",
      "type": "moebel",
      "x": 72,
-     "y": 84,
+     "y": 75,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1422,8 +1422,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 105
+       "type": "float",
+       "value": 104.001
       },
       {
        "name": "kollision",
@@ -1437,7 +1437,7 @@
      "name": "ld5Flaschen",
      "type": "moebel",
      "x": 98,
-     "y": 84,
+     "y": 75,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1445,8 +1445,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 105
+       "type": "float",
+       "value": 104.001
       },
       {
        "name": "kollision",
@@ -1460,7 +1460,7 @@
      "name": "ld5Glaeser",
      "type": "moebel",
      "x": 118,
-     "y": 84,
+     "y": 75,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1468,8 +1468,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 105
+       "type": "float",
+       "value": 104.001
       },
       {
        "name": "kollision",
@@ -1483,7 +1483,7 @@
      "name": "cc4Kasse",
      "type": "moebel",
      "x": 140,
-     "y": 84,
+     "y": 74,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1491,8 +1491,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 105
+       "type": "float",
+       "value": 104.001
       },
       {
        "name": "kollision",
@@ -1905,8 +1905,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 121
+       "type": "float",
+       "value": 120.001
       },
       {
        "name": "kollision",
@@ -1928,8 +1928,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 121
+       "type": "float",
+       "value": 120.001
       },
       {
        "name": "kollision",
@@ -1951,8 +1951,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 121
+       "type": "float",
+       "value": 120.001
       },
       {
        "name": "kollision",

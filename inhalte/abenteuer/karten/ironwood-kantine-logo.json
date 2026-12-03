@@ -2656,7 +2656,7 @@
      "name": "mf5Spuele",
      "type": "moebel",
      "x": 144,
-     "y": 35,
+     "y": 27,
      "width": 32,
      "height": 16,
      "rotation": 0,
@@ -2664,8 +2664,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 57
+       "type": "float",
+       "value": 56.001
       },
       {
        "name": "kollision",
@@ -2679,7 +2679,7 @@
      "name": "mf5Geschirr",
      "type": "moebel",
      "x": 176,
-     "y": 35,
+     "y": 29,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2687,8 +2687,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 57
+       "type": "float",
+       "value": 56.001
       },
       {
        "name": "kollision",
@@ -2756,8 +2756,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 89
+       "type": "float",
+       "value": 80.001
       },
       {
        "name": "kollision",
@@ -2794,7 +2794,7 @@
      "name": "mf5Kaffeemaschine",
      "type": "moebel",
      "x": 64,
-     "y": 99,
+     "y": 92,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -2802,8 +2802,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 137
+       "type": "float",
+       "value": 136.001
       },
       {
        "name": "kollision",
@@ -2840,7 +2840,7 @@
      "name": "mf5Kuchenvitrine",
      "type": "moebel",
      "x": 160,
-     "y": 99,
+     "y": 92,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -2848,8 +2848,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 137
+       "type": "float",
+       "value": 136.001
       },
       {
        "name": "kollision",
@@ -2871,8 +2871,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 137
+       "type": "float",
+       "value": 136.001
       },
       {
        "name": "kollision",
@@ -2909,7 +2909,7 @@
      "name": "mf5Geschirr",
      "type": "moebel",
      "x": 24,
-     "y": 115,
+     "y": 109,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2917,8 +2917,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 137
+       "type": "float",
+       "value": 136.001
       },
       {
        "name": "kollision",
@@ -2932,7 +2932,7 @@
      "name": "mf5Geschirr",
      "type": "moebel",
      "x": 96,
-     "y": 115,
+     "y": 109,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2940,8 +2940,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 137
+       "type": "float",
+       "value": 136.001
       },
       {
        "name": "kollision",
@@ -3824,8 +3824,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 281
+       "type": "float",
+       "value": 280.001
       },
       {
        "name": "kollision",
@@ -4064,8 +4064,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 265
+       "type": "float",
+       "value": 256.001
       },
       {
        "name": "kollision",
@@ -4087,8 +4087,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 265
+       "type": "float",
+       "value": 256.001
       },
       {
        "name": "kollision",
@@ -4110,8 +4110,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 201
+       "type": "float",
+       "value": 192.001
       },
       {
        "name": "kollision",

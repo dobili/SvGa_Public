@@ -1558,7 +1558,7 @@
      "name": "rv5Kasse",
      "type": "moebel",
      "x": 32,
-     "y": 227,
+     "y": 235,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1566,8 +1566,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 249
+       "type": "float",
+       "value": 248.001
       },
       {
        "name": "kollision",

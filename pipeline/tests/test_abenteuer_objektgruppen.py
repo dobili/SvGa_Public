@@ -1,0 +1,65 @@
+"""Tests für pipeline/abenteuer/objektgruppen.py und aufrecht.py (Wunsch des Autors, 3.12.2026):
+Auflagen stehen auf der Platte ihrer Unterlage und liegen in der Tiefe unter Figuren davor;
+aufrechte Gegenstände sperren ihren Fuß. Kleine Kunstdaten für die Regeln, dazu die Dauertests mit
+Obergrenzen, die nur sinken dürfen (Ziel 0). Ohne private Bilder (gespeicherte Zahlen)."""
+
+from pipeline.abenteuer import aufrecht, objektgruppen
+from pipeline.abenteuer.objektgruppen import Paar, fussbefunde, setze_versatz
+
+# Befundart → höchstens so viele (Stand 3.12.2026). Vorher: 64 „vorn“ (Auflage deckte den Kopf einer
+# Figur vor der Unterlage), 47 „haengt“, 3 „schwebt“, 2 „verdeckt“, 2 „platte“. Offen: die drei Spülen
+# im Whitlock-Haus und die Spüle der Raststätte Crossroads (Einzelbefund eines anderen Helfers).
+OBERGRENZE = {"vorn": 0, "haengt": 3, "schwebt": 0, "verdeckt": 1, "platte": 0}
+# Aufrecht und durchlaufbar: vorher 7 (Kartons im Whitlock-Haus frei gepinselt, rotes Fahrrad);
+# offen das Fahrrad mf12FahrradSteht (Einzelbefund eines anderen Helfers).
+OBERGRENZE_AUFRECHT = 3
+
+THEKE = {"breite": 48, "hoehe": 32, "art": "theke", "kollision": True}
+KASSE = {"breite": 16, "hoehe": 16, "art": "geraet", "kollision": False}
+
+
+def _paar(fuss_y: int) -> Paar:
+    unterlage = {"name": "theke", "x": 0, "y": 100, "breite": 48, "hoehe": 32, "tiefe": 124}
+    auflage = {"name": "kasse", "x": 16, "y": fuss_y - 16, "breite": 16, "hoehe": 16, "tiefe": 125}
+    return Paar("probe", auflage, unterlage, None, False, 0)
+
+
+def test_kasse_auf_der_platte_ist_in_ordnung():
+    katalog = {"theke": THEKE, "kasse": KASSE}
+    assert fussbefunde(_paar(110), katalog, {}, {"theke": (2, 12)}) == []
+
+
+def test_kasse_ueber_der_front_haengt():
+    katalog = {"theke": THEKE, "kasse": KASSE}
+    befunde = fussbefunde(_paar(119), katalog, {}, {"theke": (2, 12)})
+    assert [art for art, _ in befunde] == ["haengt"]
+
+
+def test_unbekannte_platte_ist_ein_befund():
+    katalog = {"theke": THEKE, "kasse": KASSE}
+    assert [a for a, _ in fussbefunde(_paar(110), katalog, {}, {})] == ["platte"]
+
+
+def test_versatz_wird_nur_an_der_stelle_gesetzt():
+    text = (
+        '{\n  "objekte": [\n    {\n      "moebel": "k",\n      "auf": "t"\n    },\n'
+        '    { "moebel": "k", "auf": "t", "versatz": [1, 2] }\n  ]\n}\n'
+    )
+    objekte = [
+        {"moebel": "k", "auf": "t", "versatz": [0, -9]},
+        {"moebel": "k", "auf": "t", "versatz": [1, -7]},
+    ]
+    neu = setze_versatz(setze_versatz(text, objekte, 0), objekte, 1)
+    assert '"auf": "t",\n      "versatz": [0, -9]' in neu
+    assert '"versatz": [1, -7] }' in neu
+
+
+def test_objektgruppen_obergrenzen():
+    zahlen = objektgruppen.zaehle(objektgruppen.pruefe())
+    zu_viel = {art: n for art, n in zahlen.items() if n > OBERGRENZE.get(art, 0)}
+    assert zu_viel == {}, "\n".join(b.zeile() for b in objektgruppen.pruefe())
+
+
+def test_aufrechte_gegenstaende_sperren_ihren_fuss():
+    befunde = aufrecht.pruefe()
+    assert len(befunde) <= OBERGRENZE_AUFRECHT, "\n".join(b.zeile() for b in befunde)

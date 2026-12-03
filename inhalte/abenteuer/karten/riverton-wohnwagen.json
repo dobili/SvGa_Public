@@ -534,8 +534,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 1
+       "type": "float",
+       "value": 0.001
       },
       {
        "name": "kollision",
@@ -557,8 +557,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 1
+       "type": "float",
+       "value": 0.001
       },
       {
        "name": "kollision",
@@ -603,8 +603,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 89
+       "type": "float",
+       "value": 88.001
       },
       {
        "name": "kollision",
@@ -664,7 +664,7 @@
      "name": "mf5Spuele",
      "type": "moebel",
      "x": 112,
-     "y": 35,
+     "y": 26,
      "width": 32,
      "height": 16,
      "rotation": 0,
@@ -672,8 +672,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 57
+       "type": "float",
+       "value": 56.001
       },
       {
        "name": "kollision",

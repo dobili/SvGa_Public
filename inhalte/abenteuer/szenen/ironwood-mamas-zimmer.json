@@ -49,7 +49,8 @@
     {
       "moebel": "mf5Spuele",
       "feld": [0, 0],
-      "auf": "platte"
+      "auf": "platte",
+      "versatz": [0, -8]
     },
     {
       "moebel": "wzFenster",

@@ -81,31 +81,31 @@
       "moebel": "mf5Kaffeemaschine",
       "feld": [0, 0],
       "auf": "theke",
-      "versatz": [-44, 1]
+      "versatz": [-44, -7]
     },
     {
       "moebel": "ld5Glaeser",
       "feld": [0, 0],
       "auf": "theke",
-      "versatz": [-16, 1]
+      "versatz": [-16, -8]
     },
     {
       "moebel": "ld5Flaschen",
       "feld": [0, 0],
       "auf": "theke",
-      "versatz": [10, 1]
+      "versatz": [10, -8]
     },
     {
       "moebel": "ld5Glaeser",
       "feld": [0, 0],
       "auf": "theke",
-      "versatz": [30, 1]
+      "versatz": [30, -8]
     },
     {
       "moebel": "cc4Kasse",
       "feld": [0, 0],
       "auf": "theke",
-      "versatz": [52, 1]
+      "versatz": [52, -9]
     },
     {
       "moebel": "ld5Barhocker",

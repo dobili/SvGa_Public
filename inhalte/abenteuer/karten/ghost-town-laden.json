@@ -928,7 +928,7 @@
      "name": "cc4Kasse",
      "type": "moebel",
      "x": 24,
-     "y": 83,
+     "y": 74,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -936,8 +936,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 105
+       "type": "float",
+       "value": 104.001
       },
       {
        "name": "kollision",
@@ -951,7 +951,7 @@
      "name": "gt14Waage",
      "type": "moebel",
      "x": 52,
-     "y": 83,
+     "y": 74,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -959,8 +959,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 105
+       "type": "float",
+       "value": 104.001
       },
       {
        "name": "kollision",
@@ -974,7 +974,7 @@
      "name": "es7Petroleumlampe",
      "type": "moebel",
      "x": 74,
-     "y": 83,
+     "y": 74,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -982,8 +982,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 105
+       "type": "float",
+       "value": 104.001
       },
       {
        "name": "kollision",

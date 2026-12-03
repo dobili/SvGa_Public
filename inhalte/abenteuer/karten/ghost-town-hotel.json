@@ -816,7 +816,7 @@
      "name": "cc4Kasse",
      "type": "moebel",
      "x": 24,
-     "y": 67,
+     "y": 58,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -824,8 +824,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 89
+       "type": "float",
+       "value": 88.001
       },
       {
        "name": "kollision",
@@ -839,7 +839,7 @@
      "name": "es7Petroleumlampe",
      "type": "moebel",
      "x": 68,
-     "y": 67,
+     "y": 58,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -847,8 +847,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 89
+       "type": "float",
+       "value": 88.001
       },
       {
        "name": "kollision",
@@ -939,8 +939,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 137
+       "type": "float",
+       "value": 128.001
       },
       {
        "name": "kollision",

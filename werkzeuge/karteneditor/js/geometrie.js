@@ -131,7 +131,8 @@
         x = basis.x + Math.floor((basis.b - angabe.breite) / 2) + dx;
         y = basis.y + Math.floor((basis.h * 3) / 5) - angabe.hoehe + dy;
         const vorgabe = y + angabe.hoehe - K / 2 - (e.ebene || 0); // über der Unterlage (tiefe.js)
-        tiefe = KE.auflagetiefe ? KE.auflagetiefe(basis, vorgabe) : basis.tiefe + 1;
+        const fuss = [x + angabe.breite / 2, y + angabe.hoehe - 1]; // Teil, auf dem sie steht
+        tiefe = KE.auflagetiefe ? KE.auflagetiefe(basis, vorgabe, fuss) : basis.tiefe + 1;
         kollision = false;
       } else {
         const feld = e.feld || [0, 0];

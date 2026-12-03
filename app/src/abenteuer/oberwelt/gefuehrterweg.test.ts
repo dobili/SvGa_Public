@@ -57,6 +57,18 @@ describe("Weg", () => {
     expect(wegZu({ x: 2, y: 0 }, [{ x: 1, y: 0 }], frei)).toEqual([{ x: 1, y: 0 }]);
   });
 
+  it("verlässt das Bett trotz Schrittabfrage (CI 2.12.2026: Held blieb in der ersten Nacht liegen)", () => {
+    // Bett auf 0,0 gesperrt; die Schrittabfrage kennt dort keine Standlage und sagt immer nein.
+    const frei = Object.assign((x: number, y: number) => x >= 0 && x < 4 && y === 0 && x !== 0, {
+      schritt: (von: { x: number; y: number }) => von.x !== 0,
+    });
+    expect(wegZu({ x: 0, y: 0 }, [{ x: 3, y: 0 }], frei)).toEqual([
+      { x: 1, y: 0 },
+      { x: 2, y: 0 },
+      { x: 3, y: 0 },
+    ]);
+  });
+
   it("endet neben einer Figur auf freien Feldern und schaut sie an", () => {
     expect(endfelder({ x: 3, y: 1 }, true, frei)).toEqual([
       { x: 4, y: 1 },

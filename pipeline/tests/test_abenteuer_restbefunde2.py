@@ -5,7 +5,13 @@ Hinterkante dicker Blöcke (Diner-Riegel) und helle Sprenkel in Gemini-Bildern (
 waren Zeichenfehler; diese Tests halten die Logik dahinter fest (ohne privates Paket).
 """
 
-import numpy as np
+import pytest
+
+# Alle Fälle zeichnen mit numpy und Pillow; ohne die Pakete (GitHub Actions) überspringen.
+pytest.importorskip("numpy")
+pytest.importorskip("PIL")
+
+import numpy as np  # noqa: E402
 
 from pipeline.abenteuer.bodenraster import FELS_OHNE_RAND, bodenfeld, randsichten
 from pipeline.abenteuer.felsbahn import _landquelle

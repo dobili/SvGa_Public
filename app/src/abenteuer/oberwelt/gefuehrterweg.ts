@@ -108,7 +108,8 @@ const schluessel = (f: Feld) => `${f.x},${f.y}`;
  * nach dem Start bis zum erreichten Ziel; [] wenn der Start schon ein Ziel ist; null ohne Weg.
  * Der Start selbst darf gesperrt sein (der Held steht im Bett); die Ziele müssen frei sein.
  * Hängt an `frei` eine Schrittabfrage (standlage.ts), gilt sie zwischen Nachbarfeldern: Über ein
- * Steggeländer führt kein Weg, auch wenn Wiese und Deck beide frei sind.
+ * Steggeländer führt kein Weg, auch wenn Wiese und Deck beide frei sind. Vom gesperrten Start
+ * (Bett) gilt sie nicht: Dort gibt es keine Standlage, also auch keinen Schritt hinaus.
  */
 export function wegZu(
   start: Feld,
@@ -120,12 +121,15 @@ export function wegZu(
   if (zielmenge.has(schluessel(start))) return [];
   const vorher = new Map<string, Feld | null>([[schluessel(start), null]]);
   const schlange: Feld[] = [start];
+  const startGesperrt = !frei(start.x, start.y);
+  const schrittFrei = (von: Feld, nach: Feld): boolean =>
+    (startGesperrt && von === start) || (frei.schritt?.(von, nach) ?? true);
   while (schlange.length > 0 && vorher.size < grenze) {
     const jetzt = schlange.shift() as Feld;
     for (const { d } of NACHBARN) {
       const n = { x: jetzt.x + d.x, y: jetzt.y + d.y };
       const k = schluessel(n);
-      if (vorher.has(k) || !frei(n.x, n.y) || !(frei.schritt?.(jetzt, n) ?? true)) continue;
+      if (vorher.has(k) || !frei(n.x, n.y) || !schrittFrei(jetzt, n)) continue;
       vorher.set(k, jetzt);
       if (zielmenge.has(k)) return rueckweg(vorher, n);
       schlange.push(n);

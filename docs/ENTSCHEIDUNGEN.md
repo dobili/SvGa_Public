@@ -8497,3 +8497,11 @@ wenn etwas nicht passt.
   Bahn der Eisenbrücke beim Gehen 8 px ins Geländer.
 - Begleitende Kamera im Spiel geprüft (Kantine Ironwood, Clubraum Maple Falls), ohne Befund.
 
+## Prüfungen auf GitHub wieder grün (3.12.2026)
+
+- Seit dem Stege-Umbau (0.3.79) blieb der Held in der ersten Nacht im Bett: `wegZu` verlangte die
+  Schrittabfrage der Standlage auch vom gesperrten Start (Bett), dort gibt es keine Standlage.
+  Vom gesperrten Start gilt sie jetzt nicht (gefuehrterweg.ts, Test).
+- Pipeline in Actions ohne Pillow und numpy: test_abenteuer_felswand (nur der Bahnfall) und
+  test_abenteuer_restbefunde2 überspringen dort; lokal laufen sie.
+

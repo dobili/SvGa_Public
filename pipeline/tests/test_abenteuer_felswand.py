@@ -11,7 +11,6 @@ import json
 import pytest
 
 from pipeline.abenteuer import felsgerade
-from pipeline.abenteuer.felsbahn import abschnitte, spalten
 from pipeline.abenteuer.felslage import Lage
 from pipeline.abenteuer.felsumlegen import verlauf
 from pipeline.abenteuer.felsumlegen_regeln import erlaubte_schuebe, verschiebe_spalte
@@ -71,6 +70,10 @@ def test_verlauf_kehrt_an_die_enden_zurueck_und_bleibt_nicht_gerade():
 
 
 def test_bahn_glaettet_kleine_spruenge_und_haelt_ecken():
+    pytest.importorskip("PIL")  # felsbahn zeichnet mit Pillow und numpy
+    pytest.importorskip("numpy")
+    from pipeline.abenteuer.felsbahn import abschnitte, spalten
+
     band = (Stapel(0, 10, 12), Stapel(1, 10, 12), Stapel(2, 11, 13), Stapel(3, 11, 13), Stapel(4, 15, 17))
     teile = abschnitte(band)
     assert [len(t) for t in teile] == [4, 1]  # drei Reihen sind eine Ecke

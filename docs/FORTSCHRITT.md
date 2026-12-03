@@ -1,3 +1,9 @@
+Stand: 3.12.2026, morgens (Haupt-Chat): **0.3.80: Befunde des Spieler-Durchlaufs.**
+
+- Durchlauf von Akt 1 bis zum Abspann; Pavillon Riverton und Sternennacht-Hänger behoben (N2892).
+- Zwei Container-Neustarts brachen Läufe ab; offen: Querformat Akt 3, schwacher Spieler Akt 2,
+  Bot-Probe (`werkzeug/botprobe.sh` im Ergebnisordner des Helfers), Revisionsseite.
+
 Stand: 2.12.2026, abends (Haupt-Chat): **0.3.79: alle 84 Bots, Stege, Restbefunde 2.**
 
 - Bot-Wellen 2 bis 9: 60 Bots, 37 neue Innenräume (N2891, Dokument 33).

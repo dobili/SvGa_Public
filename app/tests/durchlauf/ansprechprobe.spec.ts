@@ -14,12 +14,15 @@
  * Nur einzelne Dinge: PROBE_DING=ward,kit (etwa mit PROBE_STUNDE=18 in Summit City), auch
  * Übergänge ohne Dialog (PROBE_DING=dinerTuer: geht hin und drückt in den Durchgang). Führt ein
  * Ding von der Karte fort (Gondel, Tür), bleiben die übrigen ungeprüft und werden so gemeldet.
+ * Bots herausfordern: PROBE_HERAUSFORDERN=1 wählt bei jeder Figur `bot…` „Spielen wir.“ und
+ * prüft, dass Partie oder Vorwahl erscheint (herausforderung.ts; Spieler-Durchlauf 2.12.2026).
  * Ergebnis: eine Zeile je Ding im Testbericht; der Test scheitert, wenn ein Ding ohne Knopf bleibt.
- * Abhängigkeiten: probe.ts, welt.ts, laufen.ts, eingabe.ts, lage.ts.
+ * Abhängigkeiten: probe.ts, welt.ts, laufen.ts, eingabe.ts, lage.ts, herausforderung.ts.
  */
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { tippe } from "./eingabe";
+import { tippe, type Lauf } from "./eingabe";
+import { fordereHeraus } from "./herausforderung";
 import { geheAn, geheDurch } from "./laufen";
 import { liesLage, liesStand } from "./lage";
 import { KARTE, PROBE_MS, schliesseDialog, STAND, starteProbe, zurueckAufKarte } from "./probe";
@@ -37,6 +40,25 @@ function reihenfolge(dinge: readonly Ding[]): Ding[] {
 
 /** Nur diese Dinge (Komma-Liste, PROBE_DING), leer: alle mit Dialog. */
 const NUR = new Set((process.env.PROBE_DING ?? "").split(",").filter(Boolean));
+/** Bots herausfordern statt den Dialog nur durchzutippen (PROBE_HERAUSFORDERN=1). */
+const HERAUSFORDERN = process.env.PROBE_HERAUSFORDERN === "1";
+
+/**
+ * Nach dem Aktionsknopf: Dialog durchtippen, bei einem Bot im Modus HERAUSFORDERN die Partie
+ * anbieten lassen. Ausgabe: erste Zeile oder Ergebnis der Herausforderung, dazu ob die Probe
+ * neu auf die Karte muss (Partie offen) und ob es ein Fund ist.
+ */
+async function nachAktion(
+  lauf: Lauf,
+  ding: Ding,
+): Promise<{ text: string; neu: boolean; fund: boolean }> {
+  if (!HERAUSFORDERN || !ding.name.startsWith("bot")) {
+    return { text: await schliesseDialog(lauf), neu: false, fund: false };
+  }
+  const ergebnis = await fordereHeraus(lauf);
+  const gestartet = ergebnis === "partie" || ergebnis === "vorwahl";
+  return { text: `Herausforderung: ${ergebnis}`, neu: true, fund: !gestartet };
+}
 
 test("Ansprechprobe einer Karte", async () => {
   test.skip(!STAND || !KARTE, "nur mit PROBE_STAND und PROBE_KARTE");
@@ -66,9 +88,16 @@ test("Ansprechprobe einer Karte", async () => {
           ? "fenster"
           : gang;
     let text = "";
+    let neu = false;
     if (ergebnis === "aktion") {
       await tippe(lauf, seite.getByTestId("abenteuer-aktion"), "Aktionsknopf");
-      text = await schliesseDialog(lauf);
+      const nach = await nachAktion(lauf, ding);
+      text = nach.text;
+      neu = nach.neu;
+      if (nach.fund) {
+        ohne.push(`${ding.name}: ${text}`);
+        await seite.screenshot({ path: join(ordner, `${ding.name}.png`) });
+      }
     } else if (ergebnis === "fenster") {
       // Beim Betreten ausgelöst (Haustür am Abend): schließen, sonst bleibt der Rest der Karte zu.
       text = await schliesseDialog(lauf);
@@ -81,7 +110,8 @@ test("Ansprechprobe einer Karte", async () => {
     const ziel = nachher.karte === KARTE ? "" : ` → ${nachher.karte} ${nachher.x},${nachher.y}`;
     console.log(`${KARTE}.${ding.name} ${JSON.stringify(ding.felder)}: ${ergebnis}${ziel} ${text}`);
     // Nach einer Reise (Dialog am Übergang) zurück auf die Karte der Probe.
-    if (nachher.karte !== KARTE) await zurueckAufKarte(seite, stand);
+    // Nach einer Herausforderung (Partie oder Vorwahl offen) ebenso.
+    if (nachher.karte !== KARTE || neu) await zurueckAufKarte(seite, stand);
   }
   console.log(`Bilder und Protokoll: ${ordner}`);
   await browser.close();

@@ -47,6 +47,8 @@ import { mitSchritt, punktAuf, stelleAuf, type Begehbar } from "./standlage";
 const NAH = 1.5;
 /** Kommt der Held so lange nicht weiter (ms), rückt er auf die nächste Kachel (Ecke, Figur). */
 const FESTGEFAHREN_MS = 1000;
+/** Um so viele Pixel muss er dem Ziel näherkommen, damit es als Fortschritt zählt. */
+const FORTSCHRITT_PX = 0.5;
 /** Gehzeit einer Figur je Kachel (ms), etwa so schnell wie der Held. */
 const FIGUR_MS_JE_KACHEL = 260;
 /** Rennzeit je Kachel (ms), `#gehe:…>rennt`. */
@@ -87,7 +89,8 @@ export interface Fuehrungszugang {
 export class Heldfuehrung {
   private index = 0;
   private stillMs = 0;
-  private letzte = { x: 0, y: 0 };
+  /** Der kleinste Abstand zum nächsten Feld bisher (Pixel, waagrecht plus senkrecht). */
+  private naechster = Number.POSITIVE_INFINITY;
 
   constructor(
     private readonly weg: readonly Feld[],
@@ -108,13 +111,22 @@ export class Heldfuehrung {
     const mitte = punktAuf(this.frei, naechstes, this.kachel); // Steg: zwischen den Geländern
     const dx = mitte.x - held.x;
     const dy = mitte.y - held.y;
-    const bewegt = held.x !== this.letzte.x || held.y !== this.letzte.y;
-    this.letzte = { x: held.x, y: held.y };
-    this.stillMs = bewegt ? 0 : this.stillMs + deltaMs;
+    // Festgefahren heißt: dem Feld nicht mehr näher gekommen. Ein Held, der am Geländer eines
+    // Stegs zittert oder unter Last über die Mitte hinaus hin und her pendelt, bewegt sich zwar,
+    // kommt aber nicht an; früher zählte nur Stillstand, und der Dialog wartete ewig (Mrs. Okafor
+    // am Steg von Cedar Creek, Spieler-Durchlauf 3.12.2026).
+    const abstand = Math.abs(dx) + Math.abs(dy);
+    if (abstand < this.naechster - FORTSCHRITT_PX) {
+      this.naechster = abstand;
+      this.stillMs = 0;
+    } else {
+      this.stillMs += deltaMs;
+    }
     if ((Math.abs(dx) <= NAH && Math.abs(dy) <= NAH) || this.stillMs > FESTGEFAHREN_MS) {
       held.setPosition(mitte.x, mitte.y);
       this.index += 1;
       this.stillMs = 0;
+      this.naechster = Number.POSITIVE_INFINITY;
       return this.richtung(held, 0);
     }
     if (Math.abs(dx) > NAH) return dx > 0 ? "rechts" : "links";

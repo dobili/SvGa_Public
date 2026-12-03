@@ -201,6 +201,13 @@ Fehler melden.
       Tagebuch auf der Gegnerseite: „Herausforderungen: n von 84“. Sie tragen deine
       PixelLab-Figuren aus Mappe 19 und haben eigene Porträts. Schon umgesetzt,
       Widerspruch genügt. **Antwort:** „N2875 ok“ oder was stört.
+- [ ] N2892. **Spieler-Durchlauf nach dem Kartenumbau (3.12.2026, 0.3.80):** Ein Spieler-Durchlauf
+      kam von Akt 1 bis zum Abspann. Zwei Hänger sind behoben: Der Pavillon in Riverton war nicht
+      zu betreten (der Auslöser lag im Treppenpfosten; eine neue Dauerprüfung meldet so etwas
+      künftig), und am Ende der Sternennacht in Cedar Creek blieb der Held zwischen den
+      Steggeländern stehen, während Mrs. Okafor vorausging (die Führung setzt ihn jetzt weiter,
+      sobald er nicht vorankommt). Bitte die Sternennacht einmal bis zum Ende spielen. Schon
+      umgesetzt, Widerspruch genügt. **Antwort:** „N2892 ok“ oder wo du hängen bleibst.
 - [ ] N2891. **Alle 84 Bots in der Welt (2.12.2026, 0.3.79):** Die Wellen 2 bis 9 sind
       gebaut: 60 weitere Bots in Lockport, Riverton, am Kanalweg, in Ironwood, im Steinbruch,
       in Silicon Bay, auf der Pelikaninsel, an der Raststätte, in Port Delacroix, Desert

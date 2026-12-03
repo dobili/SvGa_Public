@@ -8423,3 +8423,13 @@ Widerspruch, beantwortet oder überholt):
 - Restbefunde 2 (N2889): Felswände ohne Grasrand, Spiegelung an Feldgrenzen, `felsdecke.py` für
   weiche Stufen, Bodenbereich hebt den Helden nicht über Teilbereiche mit eigener Sortierlinie
   (`heldtiefe.ts`, `heldtiefe.py`), Geländer mit `maske_fein`, Ghost-Town-Wege aus roter Erde.
+
+## Spieler-Durchlauf nach dem Kartenumbau (3.12.2026, 0.3.80)
+
+- Pavillon Riverton: Auslöser auf 40,53 (die Treppenöffnung; Katalog `tuer` [[3.5, 8]], weil die
+  Maske etwa 7 px links vom Pfosten sitzt), neue Dauerprüfung
+  `durchgangsmitte.py`: Der Fußkörper muss mit 4 px Luft auf einem Feld jedes Übergangs stehen.
+- Heldenführung (`fuehrungsschicht.ts`): „festgefahren“ heißt kein Fortschritt zum nächsten Feld,
+  nicht nur Stillstand; zwischen Steggeländern zitterte der Held sonst endlos (Sternennacht).
+- Offen aus dem Durchlauf: Felsplatte am Canyonpfad 63,15, Stuhllücke Kantine Ironwood, Enge
+  Laterne/Figur Cedar Creek 41,18, Pavillonmaske 7 px neben dem Pfosten (N2892).

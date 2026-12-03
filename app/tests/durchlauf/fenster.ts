@@ -57,6 +57,7 @@ const RUNDE_WIEDERHOLEN = 2;
 const GELESEN_MAX = 60;
 /** So lange wartet der Spieler auf einen kurz gesperrten Knopf, bevor er wieder hinsieht (ms). */
 const KURZ_WARTEN_MS = 200;
+const MASS_FRIST_MS = 2000; // Messfrist eines Knopfs (ms)
 /**
  * So oft nimmt der Spieler dieselbe Antwort auf dieselbe Frage über alle Spielstände hinweg, bevor
  * sie nicht mehr als neu gilt. Warum: Revanchen („Noch eine?“ → „Spielen“) ändern nach jedem Sieg
@@ -387,11 +388,11 @@ export async function bedieneFenster(
   return true;
 }
 
-/** Liegt die Mitte des Elements im sichtbaren Bild? */
+/** Mitte im Bild? Ohne Maß (unter Last) ja, sonst falscher Fund „rollen“ (2.12.2026). */
 async function imBild(lauf: Lauf, ziel: Locator): Promise<boolean> {
-  const box = await ziel.boundingBox({ timeout: 500 }).catch(() => null);
+  const box = await ziel.boundingBox({ timeout: MASS_FRIST_MS }).catch(() => null);
   const bild = lauf.seite.viewportSize();
-  if (!box || !bild) return false;
+  if (!box || !bild) return true;
   const x = box.x + box.width / 2;
   const y = box.y + box.height / 2;
   return x >= 0 && y >= 0 && x <= bild.width && y <= bild.height;

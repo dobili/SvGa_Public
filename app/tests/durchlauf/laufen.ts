@@ -241,9 +241,31 @@ export async function geheZu(
         harteKacheln.set(wissen.datei, (harteKacheln.get(wissen.datei) ?? new Set()).add(vor));
       }
       lauf.messung.log(`aufgehalten vor ${vor} (${halt}), plane um`);
+      await fotografiereHalt(lauf, vor, wissen.belebt.has(vor));
     }
   }
   return "aufgehalten";
+}
+
+/** Höchstens so viele Fotos von Halten je Lauf (Platte schonen). */
+const HALTFOTOS_HOECHSTENS = 60;
+/** Schon fotografierte Halte („karte@x,y“). */
+const haltfotos = new Set<string>();
+
+/**
+ * Hält fest, wo der Held vor einer Kachel stehen blieb, die laut Karte frei ist (Spieler-Durchlauf
+ * nach dem Kartenumbau, 2.12.2026): Felsen, Geländer, Bäume oder Figuren? Das Foto zeigt es; der
+ * Dateiname sagt, ob auf der Kachel wandernde Statisten oder Tiere vorbeikommen („belebt“).
+ * Je Kachel einmal, höchstens HALTFOTOS_HOECHSTENS je Lauf.
+ */
+async function fotografiereHalt(lauf: Lauf, vor: string, belebt: boolean): Promise<void> {
+  const name = `${lauf.messung.karte}@${vor}`;
+  if (haltfotos.has(name) || haltfotos.size >= HALTFOTOS_HOECHSTENS) return;
+  haltfotos.add(name);
+  const datei = `halt-${name.replace("@", "-").replace(",", "_")}${belebt ? "-belebt" : ""}.png`;
+  await lauf.seite
+    .screenshot({ path: `${lauf.messung.ordner}/bilder/${datei}` })
+    .catch(() => undefined);
 }
 
 /** Dreht den Helden in eine Richtung (kurzer Druck). */

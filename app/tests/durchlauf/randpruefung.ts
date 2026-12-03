@@ -93,8 +93,18 @@ function pruefeImBrowser(): Befund {
       continue;
     }
     const oben = document.elementFromPoint(x, y);
+    // Ein anderes Fenster, das der Spieler darüber geöffnet hat (Tagebuch oder Menü über dem
+    // Dialog), darf den Dialog verdecken: Er schließt es und ist zurück (Spieler-Durchlauf
+    // 2.12.2026, „Noch eine.“ unter dem Tagebuch gemeldet).
+    const anderesFenster = oben && offen.some((f) => f.contains(oben) && !f.contains(k));
     // Die Startanimation liegt beim Laden kurz über allem; sie zählt nicht.
-    if (oben && !k.contains(oben) && !oben.contains(k) && !name(oben).includes(ANIMATION)) {
+    if (
+      oben &&
+      !anderesFenster &&
+      !k.contains(oben) &&
+      !oben.contains(k) &&
+      !name(oben).includes(ANIMATION)
+    ) {
       auffaellig.push({ text, art: "verdeckt", rollt: rollt(k), von: name(oben).slice(0, 40) });
     }
   }

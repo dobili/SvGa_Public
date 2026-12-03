@@ -12315,7 +12315,7 @@
      "id": 13,
      "name": "pavillonEingang",
      "type": "ausloeser",
-     "x": 656,
+     "x": 640,
      "y": 848,
      "width": 16,
      "height": 16,
@@ -12330,7 +12330,7 @@
       {
        "name": "ankunft",
        "type": "string",
-       "value": "41,54"
+       "value": "40,54"
       },
       {
        "name": "blick",

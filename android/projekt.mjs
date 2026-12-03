@@ -85,6 +85,9 @@ async function erzeugeProjekt(fassung, ziel) {
   try {
     beschreibung.iconUrl = lokal(beschreibung.iconUrl, basis);
     beschreibung.maskableIconUrl = lokal(beschreibung.maskableIconUrl, basis);
+    // Das Web-Manifest braucht Bubblewrap beim Erzeugen nicht (alle Werte stehen in der
+    // Beschreibung); es zu laden scheiterte, solange die Spielseite noch nicht eingerichtet war.
+    beschreibung.webManifestUrl = undefined;
     await new TwaGenerator().createTwaProject(ziel, beschreibung, log);
   } finally {
     server.close();

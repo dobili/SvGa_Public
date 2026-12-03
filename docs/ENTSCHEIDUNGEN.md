@@ -8448,3 +8448,10 @@ Widerspruch, beantwortet oder überholt):
 - `durchgangsrichtung.py`: Ein Feld unter, über oder neben dem Bild zählt zu dieser Seite des
   Gebäudes (breite Gebäude mit Tür am Rand).
 
+## Freigabe N2889 bis N2893 (3.12.2026)
+
+Der Autor gibt N2889 (Restbefunde der Karten, Runde 2), N2890 (Geländer an Stegen), N2891 (alle 84
+Bots), N2892 (Spieler-Durchlauf, Sternennacht) und N2893 (Engstellen, Pfahlhaus, Waschhalle,
+Plattenregal) vorläufig frei („erst einmal okay“); er sieht sie später im Spiel an und meldet sich,
+wenn etwas nicht passt.
+

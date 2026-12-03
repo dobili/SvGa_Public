@@ -201,51 +201,6 @@ Fehler melden.
       Tagebuch auf der Gegnerseite: „Herausforderungen: n von 84“. Sie tragen deine
       PixelLab-Figuren aus Mappe 19 und haben eigene Porträts. Schon umgesetzt,
       Widerspruch genügt. **Antwort:** „N2875 ok“ oder was stört.
-- [ ] N2893. **Engstellen und drei neue Bilder (3.12.2026, 0.3.81):** Vier Stellen, an denen
-      der Held nicht durchkam, sind frei: Felsplatte am Canyonpfad (flach, begehbar), Kantine in
-      Ironwood (Durchgang zwischen den Clubtischen), Laterne an der Bibliotheksecke in Cedar
-      Creek, Treppe des Pavillons in Riverton (Sperre auf den Pfosten, Treppe nicht mehr über dem
-      Helden). Neu mit Gemini (5 Bilder, Nano Banana 2.1, 1K): Herr Vogel wohnt im begehbaren
-      Pfahlhaus auf der Pelikaninsel; die Waschhalle an der Raststätte hat eine Tür und innen
-      eine Halle, Frau Wagner ist vormittags dort und nachmittags an der Kasse im Rasthaus; der
-      Plattenladen in Silicon Bay hat ein Plattenregal. Schon umgesetzt, Widerspruch genügt.
-      **Antwort:** „N2893 ok“ oder was nicht passt.
-- [ ] N2892. **Spieler-Durchlauf nach dem Kartenumbau (3.12.2026, 0.3.80):** Ein Spieler-Durchlauf
-      kam von Akt 1 bis zum Abspann. Zwei Hänger sind behoben: Der Pavillon in Riverton war nicht
-      zu betreten (der Auslöser lag im Treppenpfosten; eine neue Dauerprüfung meldet so etwas
-      künftig), und am Ende der Sternennacht in Cedar Creek blieb der Held zwischen den
-      Steggeländern stehen, während Mrs. Okafor vorausging (die Führung setzt ihn jetzt weiter,
-      sobald er nicht vorankommt). Bitte die Sternennacht einmal bis zum Ende spielen. Schon
-      umgesetzt, Widerspruch genügt. **Antwort:** „N2892 ok“ oder wo du hängen bleibst.
-- [ ] N2891. **Alle 84 Bots in der Welt (2.12.2026, 0.3.79):** Die Wellen 2 bis 9 sind
-      gebaut: 60 weitere Bots in Lockport, Riverton, am Kanalweg, in Ironwood, im Steinbruch,
-      in Silicon Bay, auf der Pelikaninsel, an der Raststätte, in Port Delacroix, Desert
-      Springs, Summit City, auf der Hochebene, an der Sternwarte, in Crossroads, Pinewood,
-      Ghost Town, Capital Arena, im Bayou und auf dem Jahrmarkt. Dafür gibt es 37 neue
-      Innenräume in bisher leeren Häusern (zum Beispiel Plattenladen, Hafenmeisterei, Villa,
-      Heustadel als Schachstube, Turnhalle, Barbier, Motel, Feuerwache, Polizei, Krebshütte).
-      Familien erwähnen einander (Opa Walter und Oma Ilse im Stadthaus, die Zwillinge Holger
-      und Lars, die Schaustellerfamilie am Jahrmarkt). Namensvettern: Kiki am Jahrmarkt („die
-      ohne Ringlicht“), WIM Okafor ist Nichte von Mrs. Okafor, GM Okoro Neffe von Samuel Okoro.
-      Wo ein Haus keine Tür hatte, steht der Bot anders als geplant: Herr Vogel draußen bei den
-      Pelikanen, Frau Wagner an der Kasse im Rasthaus, Fiona im Café mit ihren Hüten, Hilde an
-      der Dosenbude, Bodo am Karussell. Bitte besonders Heustadel und Motel ansehen (neue
-      Grundrisse). Schon umgesetzt, Widerspruch genügt. **Antwort:** „N2891 ok“ oder welcher
-      Raum oder Bot nicht passt.
-- [ ] N2890. **Geländer an Stegen (2.12.2026, 0.3.79):** Der Held rechnet seinen Weg jetzt
-      feiner als in ganzen Kacheln. Dadurch sind die Geländer aller neun schmalen Stege fest:
-      Du bleibst auf dem Deck und stößt am Geländer an (Cedar Creek, Deich, Eisenbrücke,
-      Seeufer, Raststätte, Maple Falls, Zedernpfad). Bekannt: Auf der unteren Bahn eines quer
-      liegenden Stegs sieht man vom Helden fast nur den Kopf. Schon umgesetzt, Widerspruch
-      genügt. **Antwort:** „N2890 ok“ oder an welchem Steg du noch durchläufst.
-- [ ] N2889. **Restbefunde der Karten, Runde 2 (2.12.2026, 0.3.79):** Keine grünen Grassäume
-      mehr an Felswänden (Bergstraße, Canyonrand, Zedernpfad), kein Wasser unter dem Wandfuß,
-      die Nordostecke des Plateaus in Summit City ist geschlossen, dicke Felsblöcke (Diner,
-      Felsbogen) haben eine glatte schräge Hinterkante, die Wege in Ghost Town sind rote Erde
-      mit Rand und heben sich vom Sand ab. An der Saloontreppe und an etwa 26 Veranden,
-      Brücken und Pavillons stehst du richtig hinter dem vorderen Geländer. Die Holzgeländer
-      sperren genau, die Lockport-Bäckerei hat keine hellen Sprenkel mehr und eine Brezel am
-      Schild. Schon umgesetzt, Widerspruch genügt. **Antwort:** „N2889 ok“ oder was nicht passt.
 - [ ] N2888. **Kollision und Tiefe neuer Bilder (2.12.2026, 0.3.78):** Alle 300 Gemini- und neuen
       Katalogbilder haben jetzt Sperre, Sortierlinie und Ebene bewusst eingestellt. Sichtbar
       geändert: Mammutbäume sperren den ganzen Stammfuß (man lief vorher in den Stamm; fünf

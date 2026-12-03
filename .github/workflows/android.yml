@@ -71,6 +71,7 @@ jobs:
         working-directory: android
         run: npm ci
       - name: Projekt erzeugen
+        timeout-minutes: 10
         working-directory: android
         run: node projekt.mjs --fassung ${{ matrix.fassung }}
       - name: Bauen (Gradle)

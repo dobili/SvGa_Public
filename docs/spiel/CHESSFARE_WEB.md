@@ -91,9 +91,11 @@ und umgekehrt. Übertrag über eine Sicherung:
 3. Danach die installierte App oder in einem neuen Tab `https://chessfare.schach-von-grund-auf.com/app/`
    öffnen (der Tab aus Schritt 2 bleibt bei der vollen App).
 
-Im Spiel selbst (Fassung `spiel`) gibt es „Deine Daten“, Impressum, Datenschutz und „Fehler
-melden“ nicht; Android teilt den Speicher zwischen Chrome und installierter Spielseite, das iPhone
-nicht (dort geht der Weg oben nur im Safari-Tab).
+Im Spiel selbst (Fassung `spiel`) führt „Daten und Rechtliches“ (Hauptmenü und Spielmenü, seit
+3.12.2026) zu „Deine Daten“ (Sicherung speichern und einspielen), „Über die App“ (Fehler melden),
+Lizenzen, Impressum und Datenschutz; damit geht Schritt 2 auch ohne `?fassung=voll`.
+Android teilt den Speicher zwischen Chrome und installierter Spielseite, das iPhone nicht (dort geht der Weg oben nur im
+Safari-Tab, die Sicherung über „Daten und Rechtliches“ auch in der installierten Spielseite).
 
 ## Später: eigene Domain
 

@@ -44,6 +44,8 @@ import { useAktton } from "../paket/aktton";
 import { nurSpiel } from "../../pwa/fassung";
 import { useAbenteuerstand, useAppdienste } from "./dienste";
 import { Spielmenue } from "./Spielmenue";
+import { DatenUndRechtliches } from "./DatenUndRechtliches";
+import { mitRechtlichem, rechtlichesBeiRueckkehr } from "./rechtlichesweg";
 import { NAME_HOECHSTENS, Startkarte } from "./Startkarte";
 import type { Abenteuerstand, Heldfigur } from "../schnittstelle/spielstand";
 import { ERSATZFIGUR } from "../regeln/heldfigur";
@@ -186,6 +188,8 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
   const einstieg = useEinstieg(dienste, stand, paket, plaetze);
   const { ansicht, setzeAnsicht, Oberwelt } = einstieg;
   const [menue, setzeMenue] = useState(false);
+  // „Daten und Rechtliches“ (Spiel allein); nach dem Rückweg aus seinen Bildschirmen wieder offen.
+  const [rechtliches, setzeRechtliches] = useState(rechtlichesBeiRueckkehr);
   const [startbild, setzeStartbild] = useState(startbildFaellig);
   const pixelrahmen = usePixelrahmen();
   // Steuerkreuz rechts oder links (docs/spiel/30): bedienung.css legt danach die Knöpfe.
@@ -240,6 +244,14 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
         beendeSitzung();
         zurueck();
       };
+
+  // Nur im Spiel allein: Sicherung, Fehler melden und Rechtliches stehen sonst in der Buch-App.
+  const zumRechtlichen = mitRechtlichem()
+    ? () => {
+        setzeMenue(false);
+        setzeRechtliches(true);
+      }
+    : undefined;
 
   const loesche = () => {
     void loeschePaket()
@@ -297,6 +309,7 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
             beiLoeschen: (kennung) => void plaetze.loesche(kennung),
             beiEinstellungen: () => setzeMenue(true),
             beiZurApp: zurApp,
+            beiRechtliches: zumRechtlichen,
           }}
         />
       ) : (
@@ -322,12 +335,14 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
           stand={inWelt ? stand : null}
           beiSchliessen={() => setzeMenue(false)}
           beiZurueck={zurApp}
+          beiRechtliches={zumRechtlichen}
           beiSpeichern={plaetze.sichere}
           beiLaden={() => verlasseWelt(true)}
           beiHauptmenue={() => verlasseWelt(false)}
           beiLoeschen={loesche}
         />
       )}
+      {rechtliches && <DatenUndRechtliches beiSchliessen={() => setzeRechtliches(false)} />}
       {startbild && (
         <Startbild
           figur={plaetze.plaetze[0]?.stand.held.figur ?? ERSATZFIGUR}

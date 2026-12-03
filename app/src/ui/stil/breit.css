@@ -68,6 +68,12 @@
     box-shadow: none;
   }
 
+  /* Spiel allein (Fassung „spiel“): Die Bildschirme der Buch-App aus „Daten und Rechtliches“
+     stehen ohne Schiene, also ohne Platz für sie. */
+  .rahmen-ohne-leiste:not(.rahmen-vollbild) {
+    padding-left: env(safe-area-inset-left);
+  }
+
   .inhalt {
     padding-bottom: calc(env(safe-area-inset-bottom) + var(--raster) * 2);
   }

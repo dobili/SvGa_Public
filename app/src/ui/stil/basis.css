@@ -179,8 +179,9 @@ h3 {
   padding-bottom: calc(var(--leiste-hoehe) + env(safe-area-inset-bottom) + var(--raster) * 2);
 }
 
-/* Vollbild (Schach-Abenteuer, Entscheidung D1): keine Leiste, also kein Platz dafür. */
-.rahmen-vollbild .inhalt {
+/* Vollbild (Schach-Abenteuer, Entscheidung D1) und Spiel allein (Fassung „spiel“): keine Leiste,
+   also kein Platz dafür. */
+.rahmen-ohne-leiste .inhalt {
   padding-bottom: env(safe-area-inset-bottom);
 }
 

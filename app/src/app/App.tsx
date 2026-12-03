@@ -63,7 +63,7 @@ import { useTageswechsel } from "./tageswechsel";
 import { useUebungszeit } from "./uebungszeit";
 import { useBuchkuerzelNachtrag } from "../ui/komponenten/auswertung/useBuchkuerzelNachtrag";
 import { zusatzansicht } from "./zusatzansichten";
-import { fassung } from "../pwa/fassung";
+import { fassung, nurSpiel } from "../pwa/fassung";
 import { anfangsstapelDerFassung, useFassungHalten } from "./fassungsstapel";
 import { findePartie } from "../speicher/partien";
 import { useSpeicher } from "../speicher/speicher";
@@ -320,9 +320,17 @@ function Hauptrahmen() {
   useBuchkuerzelNachtrag();
   const vollbild = useVollbild();
   const blind = useBlindschach();
+  // Spiel allein: auch über den Bildschirmen der Buch-App, die „Daten und Rechtliches“ öffnet
+  // (abenteuer/anbindung/DatenUndRechtliches.tsx), keine Leiste; ihr Zurück führt ins Spiel.
+  const ohneLeiste = vollbild || nurSpiel();
   return (
     <div
-      className={["rahmen", vollbild && "rahmen-vollbild", blind && "rahmen-blindschach"]
+      className={[
+        "rahmen",
+        vollbild && "rahmen-vollbild",
+        ohneLeiste && "rahmen-ohne-leiste",
+        blind && "rahmen-blindschach",
+      ]
         .filter(Boolean)
         .join(" ")}
       // Im Spiel kein Kontextmenü des Browsers beim langen Druck (19.11.2026); Eingabefelder
@@ -343,7 +351,7 @@ function Hauptrahmen() {
       {!vollbild && <AufgabenRueckweg />}
       {/* Im Schach-Abenteuer (Zusatzansicht mit „vollbild“ und seine Partien) tritt die
           Oberfläche der App zurück (Entscheidung D1 des Autors, 07.11.2026). */}
-      {!vollbild && <Leiste />}
+      {!ohneLeiste && <Leiste />}
       {/* Gratulation bei einem vollen Ring des Fortschritts (seit 0.2.144). Nicht über dem
           Schach-Abenteuer (Spieltest „einstieg“, 15.11.2026, R6): Sie kommt zurück in der App. */}
       {!vollbild && <Ringfeier />}

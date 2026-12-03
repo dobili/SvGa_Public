@@ -9,6 +9,7 @@
 import { ChevronRight } from "lucide-react";
 import { useNavigation } from "../../../app/navigationsKontext";
 import { t } from "../../../i18n/sprache";
+import { nurSpiel } from "../../../pwa/fassung";
 import { Kopfzeile } from "../rahmen/Kopfzeile";
 import { EINSTELLUNGSSEITEN, type Einstellungsseite } from "./einstellungsseiten";
 
@@ -54,13 +55,18 @@ export function Seitenliste() {
 /**
  * Eine Unterseite als Bildschirm: Kopfzeile mit „Einstellungen“ zurück, dann ihr Inhalt.
  * Beispiel: Kennung „einstellungen-daten“ → „Deine Daten“ mit Sicherung und Löschen.
- * Sonderfall: unbekannte Kennung zeigt nur die Kopfzeile der Einstellungen.
+ * Sonderfall: unbekannte Kennung zeigt nur die Kopfzeile der Einstellungen. Im Spiel allein
+ * (Fassung „spiel“, geöffnet über „Daten und Rechtliches“) heißt der Knopf „Zurück“, denn darunter
+ * liegt das Spiel, kein Profil.
  */
 export function Unterseite({ kennung }: { readonly kennung: string }) {
   const seite = EINSTELLUNGSSEITEN.find((s) => s.kennung === kennung);
   return (
     <div className="bildschirm einstellungen-neu">
-      <Kopfzeile titel={seite ? t(seite.name) : t("ich.titel")} zurueckText={t("ich.titel")} />
+      <Kopfzeile
+        titel={seite ? t(seite.name) : t("ich.titel")}
+        zurueckText={nurSpiel() ? t("lizenzen.zurueck") : t("ich.titel")}
+      />
       {seite && <seite.Inhalt />}
     </div>
   );

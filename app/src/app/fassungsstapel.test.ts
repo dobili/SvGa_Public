@@ -57,6 +57,13 @@ describe("korrekturDerFassung", () => {
     expect(korrekturDerFassung("spiel", stapel("spielen", ABENTEUERANSICHT, PARTIE))).toBeNull();
   });
 
+  it("„spiel“ lässt die Bildschirme aus „Daten und Rechtliches“ über dem Abenteuer stehen", () => {
+    const daten: Ansicht = { bildschirm: "zusatz", kennung: "einstellungen-daten" };
+    const lizenzen: Ansicht = { bildschirm: "lizenzen" };
+    expect(korrekturDerFassung("spiel", stapel("spielen", ABENTEUERANSICHT, daten))).toBeNull();
+    expect(korrekturDerFassung("spiel", stapel("spielen", ABENTEUERANSICHT, lizenzen))).toBeNull();
+  });
+
   it("„buch“ geht aus jeder Ansicht des Spiels heraus", () => {
     expect(korrekturDerFassung("buch", stapel("buch", BUCH, ABENTEUERANSICHT))).toBe("zurueck");
     expect(korrekturDerFassung("buch", spielstapel())).toBe("bereich");

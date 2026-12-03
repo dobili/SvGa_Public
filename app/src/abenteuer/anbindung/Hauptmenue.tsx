@@ -6,7 +6,8 @@
  * Aufbau: Titel, groß „Fortsetzen“ mit dem zuletzt gespielten Stand (Figur, Name, Akt, Ort,
  * Spielzeit), darunter „Neues Spiel“ (führt in die Wahl von Name und Held oder Heldin; der Rivale
  * wird ausgelost, Startkarte.tsx), „Spielstand laden“ (Ladeliste mit Laden und Löschen, Löschen mit
- * Rückfrage; unter jedem Spielstand seine Sicherungen, Sicherungsliste.tsx, 28.11.2026), „Einstellungen“ (das Spielmenü mit Ton, Steuerkreuz und Paket) und „Zurück zur App“.
+ * Rückfrage; unter jedem Spielstand seine Sicherungen, Sicherungsliste.tsx, 28.11.2026), „Einstellungen“ (das Spielmenü mit Ton, Steuerkreuz und Paket) und „Zurück zur App“, im Spiel
+ * allein statt dessen „Daten und Rechtliches“ (DatenUndRechtliches.tsx, 3.12.2026).
  * Bedienung wie die übrigen Fenster des Spiels: Pixelknöpfe, hoch und quer (hauptmenue.css), für
  * Bildschirmleser eine Region mit Überschrift, die Rückfrage als Warnung, die Bestätigung des
  * Löschens als Statusmeldung.
@@ -81,6 +82,11 @@ export interface Hauptmenuewege extends Sicherungswege {
   readonly beiEinstellungen: () => void;
   /** Fehlt im Spiel allein (Android-App „Chessfare“, pwa/fassung.ts): Dort gibt es keine App dahinter. */
   readonly beiZurApp?: () => void;
+  /**
+   * „Daten und Rechtliches“ (Sicherung, Fehler melden, Lizenzen, Impressum, Datenschutz); nur im
+   * Spiel allein, in der Fassung „voll“ hat man die Buch-App (DatenUndRechtliches.tsx).
+   */
+  readonly beiRechtliches?: () => void;
 }
 
 /** Ein Eintrag der Ladeliste mit Laden, Löschen und der Rückfrage. */
@@ -314,6 +320,16 @@ export function Hauptmenue({
       >
         {t("abenteuer.hauptmenue.einstellungen")}
       </button>
+      {wege.beiRechtliches && (
+        <button
+          type="button"
+          className="knopf-zweit"
+          data-testid="abenteuer-hauptmenue-rechtliches"
+          onClick={wege.beiRechtliches}
+        >
+          {t("abenteuer.rechtliches.titel")}
+        </button>
+      )}
       {wege.beiZurApp && (
         <button
           type="button"

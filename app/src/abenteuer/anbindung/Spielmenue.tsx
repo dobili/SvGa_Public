@@ -8,7 +8,8 @@
  * „Speichern“ legt eine Sicherung an, „Laden“ öffnet die Ladeliste (Sicherungsknopf.tsx).
  * „Von vorn beginnen“ (löschte den einen Spielstand) ist seit den Speicherplätzen (27.11.2026) der
  * Punkt „Hauptmenü“: Dort beginnt ein neues Spiel auf einem neuen Platz, und Löschen geht in der
- * Ladeliste.
+ * Ladeliste. Im Spiel allein steht statt „Zurück zur App“ unten „Daten und Rechtliches“
+ * (DatenUndRechtliches.tsx, 3.12.2026).
  * Abhängigkeiten: app/blattstapel.ts (Zurück-Taste schließt das Menü), i18n,
  * Menueeinstellungen.tsx, Sicherungsknopf.tsx.
  */
@@ -29,11 +30,12 @@ function wahlsatz(stand: Abenteuerstand): string {
   return t("abenteuer.wahlAnzeige", { name: stand.held.name, figur: t(figur) });
 }
 
-/** Das Spielmenü: Rückweg in die App, Name und Figur (nur Ansicht), Speichern, Laden, Hauptmenü, Warten, Steuerkreuz, Ton, Paket löschen. */
+/** Das Spielmenü: Rückweg in die App (oder Daten und Rechtliches), Name und Figur (nur Ansicht), Speichern, Laden, Hauptmenü, Warten, Steuerkreuz, Ton, Paket löschen. */
 export function Spielmenue({
   stand,
   beiSchliessen,
   beiZurueck,
+  beiRechtliches,
   beiSpeichern,
   beiLaden,
   beiHauptmenue,
@@ -44,6 +46,8 @@ export function Spielmenue({
   beiSchliessen: () => void;
   /** Rückweg in die App; fehlt im Spiel allein (Android-App „Chessfare“, pwa/fassung.ts). */
   beiZurueck?: () => void;
+  /** „Daten und Rechtliches“; nur im Spiel allein (DatenUndRechtliches.tsx). */
+  beiRechtliches?: () => void;
   /** Sichert den Stand von jetzt (Sicherung des Lesers). */
   beiSpeichern: (stand: Abenteuerstand) => Promise<Sicherungsergebnis>;
   /** Öffnet die Ladeliste (verlässt die Welt; der Stand ist schon gespeichert). */
@@ -82,6 +86,16 @@ export function Spielmenue({
         </>
       )}
       <Menueeinstellungen beiSchliessen={beiSchliessen} />
+      {beiRechtliches && (
+        <button
+          type="button"
+          className="knopf-zweit"
+          data-testid="abenteuer-menue-rechtliches"
+          onClick={beiRechtliches}
+        >
+          {t("abenteuer.rechtliches.titel")}
+        </button>
+      )}
       <button type="button" className="knopf-zweit" onClick={beiLoeschen}>
         {t("abenteuer.paketLoeschen")}
       </button>

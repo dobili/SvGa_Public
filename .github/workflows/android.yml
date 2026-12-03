@@ -46,7 +46,11 @@ jobs:
           distribution: temurin
           java-version: "17"
       # Android-SDK mit angenommenen Lizenzen; Plattform und Build-Tools lädt Gradle selbst nach.
+      # Ohne `packages` lädt die Aktion das alte Paket „tools“, das es im SDK-Verzeichnis nicht mehr
+      # gibt (Bau 3.12.2026 scheiterte daran); platform-tools genügt.
       - uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools"
 
       # Die Beschreibung immer frisch aus dem Manifest der App und der Version in package.json,
       # damit ein vergessener Lauf von skripte/android.mjs keine alte Version in den Store bringt.

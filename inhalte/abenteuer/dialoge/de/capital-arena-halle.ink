@@ -236,7 +236,7 @@ Ich hab seit zwei Jahren keine Turnierpartie allein gespielt. Ich weiß nicht, w
 ~ temp halbzeit = punkt(ausgangCapitalArenaRunde1) + punkt(ausgangCapitalArenaRunde2)
 Die Turnierleiterin ruft eine Pause aus. Sofort wird die Halle laut, wie eine Klasse, wenn die Lehrerin hinausgeht. #sprecher:erzaehler
 // Lektorat 1.12.2026: Juno sitzt auf der Karte (19, 18) neben der Glastür am Boden, nicht auf der Tribüne.
-Juno sitzt neben der Glastür auf dem Boden, auf jedem Knie ein Tagebuch. #sprecher:erzaehler
+Juno sitzt neben der Glastür auf dem Boden, auf jedem Knie ein Tagebuch. #sprecher:erzaehler #schwenk:juno
 {
 - halbzeit >= 2:
     Zwei aus zwei. Ich schreib es in beide. #sprecher:juno #stimmung:froh

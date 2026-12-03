@@ -8589,3 +8589,12 @@ bei denen nichts „nicht geprüft“ ist. App-Punkte mit „nicht geprüft“ b
   öffnet alle 765 Nummern wie ein Leser und prüft Titel und Stellung (Abnahme 1.0, Punkt 10).
 - Vor-main-Checkliste und Versionsnotizen auf Stand 0.3.84; Spielpaket jetzt rund 361 MB (Musik
   doppelt als AAC und Opus, ein Gerät lädt eine Fassung, rund 300 MB je Leser).
+
+## Schwenkstellen-Inventur (3.12.2026)
+
+- Die 317 offenen Erzählzeilen mit Sichtbarem sind angesehen. 2 bekommen einen Schwenk (Juno an
+  der Glastür in der Arena, Kreidepfeil zum U-Bahnhof). Die übrigen stehen mit Grund in
+  `pipeline/abenteuer/schwenkstellen_geprueft.py`; die Gruppe „im Bild“ ist nach der
+  Kamerarechnung von sichtbarkeit.py gemessen. Die Obergrenze im Dauertest ist jetzt 0: Neue
+  Stellen bekommen einen Schwenk oder einen Grund.
+

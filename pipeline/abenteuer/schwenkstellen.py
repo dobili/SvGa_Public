@@ -21,7 +21,8 @@ Was es tut:
 Ausgabe: Liste je Zeile (Datei:Zeile, Karte, Status, Vorschlag). Rückgabe 1 bei Befunden.
 Dauertest: pipeline/tests/test_abenteuer_schwenkstellen.py (Befunde 0, offene Vorschläge unter einer
 Obergrenze, die nur sinkt). Aufruf: ``python -m pipeline.abenteuer.schwenkstellen [--alle]``.
-Abhängigkeiten: nur die Standardbibliothek.
+Ausnahmen mit Grund (Figur schon im Bild, Schachbegriff, nur zu hören …): schwenkstellen_geprueft.py.
+Abhängigkeiten: ortstreue_ink.py, schwenkstellen_geprueft.py, sonst die Standardbibliothek.
 """
 
 import json
@@ -31,6 +32,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from pipeline.abenteuer.ortstreue_ink import ist_abseits
+from pipeline.abenteuer.schwenkstellen_geprueft import GEPRUEFT
 
 DATEN = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer"
 DIALOGE = DATEN / "dialoge" / "de"
@@ -87,34 +89,6 @@ STICHWORTE: dict[str, tuple[str, ...]] = {
     "Markt": ("markt", "stand"),
     "Laden": ("laden",),
     "Café": ("cafe",),
-}
-
-
-# Angesehen, ohne Schwenk: „datei:Zeilenanfang“ → Grund. Der Dauertest zählt sie nicht als offen.
-GEPRUEFT: dict[str, str] = {
-    "capital-arena-aussen:Am Abend fahrt ihr in die Hauptstadt": "Das Hotel steht nicht auf der Karte; "
-    "der Schwenk folgt zwei Zeilen später zur Arena.",
-    "capital-arena-aussen:Nova dreht sich um. Sie sieht dich über die ganze Halle": "Spielt seit dem "
-    "28.11.2026 in der Halle (halleTuer mit nachher); der Blick geht von Nova zu dir, die Kamera "
-    "bleibt beim Helden.",
-    "capital-arena-aussen:Du gehst durch die Glastür in die Halle": "Kurzer Satz nach dem Betreten "
-    "(halleTuer mit nachher); der Held steht an der Glastür, die Kamera ist schon dort.",
-    "port-delacroix-aussen:„Dach haben wir, Wände nicht": "Text der Postkarte aus Riverton; der "
-    "Pavillon ist dort, nicht hier.",
-    "cedar-creek-aussen:{not schildCedarGesehen: Zwischen den Bäumen schlägt eine Uhr": "Nur zu hören "
-    "(Klang turmuhr4), zu sehen ist die Uhr nicht.",
-    "ironwood-aussen:Der Abhang von der Brücke führt hinunter nach Ironwood": "Kurzfassung beim "
-    "zweiten Mal; beschreibt den Weg, den der Held gerade gekommen ist.",
-    "ironwood-aussen:Über den Hallen leuchtet der Himmel orange auf": "Die Hallen des Werks liegen "
-    "außerhalb der Karte; das Leuchten zeigt die Tönung (#licht:ironwood).",
-    "maple-falls-wohnzimmer:Mama fragt nicht, wie es dir geht": "Die Kamera steht seit zwei Zeilen bei Mama.",
-    "cedar-creek-aussen:Der Flussweg endet an der Bushaltestelle von Cedar Creek": "Kurze Zeile vor "
-    "dem Wechsel; die Ankunft selbst läuft als Eingang von Cedar Creek (mittel-4, 25.11.2026).",
-    "maple-falls-wohnzimmer:{hectorGetroffen:Hector ruft es in die Küche": "Die Kamera steht seit "
-    "der Zeile davor bei Hector.",
-    "maple-falls-wohnzimmer:Hector hält das Set ins Licht": "Die Kamera steht bei Hector.",
-    "maple-falls-wohnzimmer:Die Pommes kommen. Hector bleibt am Tisch stehen": "Hector steht am "
-    "Tisch des Helden; die Kamera ist dort.",
 }
 
 

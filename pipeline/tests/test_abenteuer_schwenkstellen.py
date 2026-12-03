@@ -14,7 +14,9 @@ from pipeline.abenteuer.schwenkstellen import DATEN, GEPRUEFT, Kartenobjekte, au
 # Vorschläge und Stellen ohne Ziel in allen Dialogen (--alle), Stand 26.11.2026; darf nur sinken.
 # 28.11.2026: 321 (Abseits-Fassungen der Ortstreue zählen nicht, sie spielen am Platz des Ablaufs).
 # 30.11.2026: 318 (Zeilen mit Szenenbild zählen nicht, das Bild deckt die Karte).
-OBERGRENZE_ALLE = 318
+# 3.12.2026: 0 (Inventur: 2 Schwenks gesetzt, die übrigen Stellen mit Grund in
+# schwenkstellen_geprueft.py). Neue Stellen bekommen einen Schwenk oder einen Grund.
+OBERGRENZE_ALLE = 0
 
 
 def test_jeder_schwenk_trifft_ein_ziel():
@@ -40,10 +42,14 @@ def test_uebrige_vorschlaege_werden_nicht_mehr():
 
 
 def test_gepruefte_gibt_es_noch():
-    """Jeder Eintrag in GEPRUEFT trifft noch eine Zeile (sonst ist er veraltet)."""
-    gesehen = {s.datei for s in stellen(False) if s.status == "geprueft"}
-    for schluessel in GEPRUEFT:
-        assert schluessel.split(":", 1)[0] in gesehen, schluessel
+    """Jeder Eintrag in GEPRUEFT trifft noch eine Zeile (sonst ist er veraltet).
+
+    Seit 3.12.2026 je Schlüssel und über alle Dialoge (``--alle``): Die Inventur trägt auch Zeilen
+    außerhalb der Ankunftsknoten ein; vorher genügte eine geprüfte Zeile in derselben Datei.
+    """
+    gesehen = {f"{s.datei}:{s.text.lstrip('-*+ ').strip()}" for s in stellen(True) if s.status == "geprueft"}
+    veraltet = [k for k in GEPRUEFT if not any(z.startswith(k) for z in gesehen)]
+    assert veraltet == [], "GEPRUEFT trifft keine Zeile mehr:\n" + "\n".join(veraltet)
 
 
 def test_ankunft_zu_fuss_laeuft_nach_dem_wechsel():

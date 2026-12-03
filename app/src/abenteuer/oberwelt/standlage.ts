@@ -64,7 +64,55 @@ export function mitSchritt(
  * Kachelmitte. Beispiel: ohne Standpunkt, Kachel (3, 13) → (56, 216).
  */
 export function punktAuf(frei: Begehbar, feld: Ort, kachel: number): Ort {
-  return frei.punkt?.(feld) ?? { x: (feld.x + 0.5) * kachel, y: (feld.y + 0.5) * kachel };
+  return kachelpunkt(frei.punkt, feld, kachel);
+}
+
+/** Die Abfrage „wo steht eine Figur auf dieser Kachel?“ (Standlagen.punkt). */
+export type Punktabfrage = (feld: Ort) => Ort;
+
+/**
+ * Der Punkt einer Figur auf der Kachel `feld` nach der Abfrage `punkt` (Standlagen.punkt), ohne
+ * Abfrage die Kachelmitte. Die eine Regel für alle Figurenarten (Held, Figuren der Karte, Statisten,
+ * Begleiter, geführte Wege), damit auf einem Steg alle zwischen den Geländern stehen.
+ * Beispiel: Steg der Eisenbrücke, Kachel (21, 51) → (344, 816) statt der Mitte (344, 824).
+ */
+export function kachelpunkt(punkt: Punktabfrage | undefined, feld: Ort, kachel: number): Ort {
+  return punkt?.(feld) ?? { x: (feld.x + 0.5) * kachel, y: (feld.y + 0.5) * kachel };
+}
+
+/**
+ * Der Punkt einer Figur zwischen Kacheln (x, y in Kacheln, die Kachelmitte ganzzahlig, wie die
+ * Bewegung der Statisten, belebungsbewegung.ts): die Mitte plus der Versatz des Standpunkts,
+ * zwischen den Nachbarkacheln gleitend gemischt (bilinear), damit eine Gehende auf dem Steg nicht
+ * an jeder Kachelgrenze um 4 Pixel springt.
+ * Warum (Befund 3.12.2026): Statisten auf Stegen gingen in der Kachelmitte und damit im Geländer.
+ * Beispiel: Eisenbrücke, x 21,5 auf Reihe 51 → y 816 (beide Kacheln 8 Pixel über der Mitte).
+ * Sonderfall: ohne Abfrage oder auf ganz freien Kacheln die Mitte wie bisher.
+ */
+export function punktZwischen(
+  punkt: Punktabfrage | undefined,
+  x: number,
+  y: number,
+  kachel: number,
+): Ort {
+  const mitte = { x: (x + 0.5) * kachel, y: (y + 0.5) * kachel };
+  if (!punkt) return mitte;
+  const [x0, y0] = [Math.floor(x), Math.floor(y)];
+  const [ax, ay] = [x - x0, y - y0];
+  let [vx, vy] = [0, 0];
+  for (const [dx, dy, gewicht] of [
+    [0, 0, (1 - ax) * (1 - ay)],
+    [1, 0, ax * (1 - ay)],
+    [0, 1, (1 - ax) * ay],
+    [1, 1, ax * ay],
+  ] as const) {
+    if (gewicht === 0) continue;
+    const feld = { x: x0 + dx, y: y0 + dy };
+    const p = punkt(feld);
+    vx += gewicht * (p.x - (feld.x + 0.5) * kachel);
+    vy += gewicht * (p.y - (feld.y + 0.5) * kachel);
+  }
+  return { x: mitte.x + vx, y: mitte.y + vy };
 }
 
 /** Setzt eine Figur (etwa den Helden) auf ihren Punkt der Kachel `feld` (punktAuf). */
@@ -263,13 +311,21 @@ export function standlagenAus(
     if (wert === undefined) teile.set(k, (wert = hauptteil(lage, x, y)));
     return wert;
   };
+  const punkte = new Map<string, Ort>();
   return {
     kachel: (x, y) => ganzFrei?.(x, y) === true || teil(x, y).size > 0,
     schritt: (von, nach) => {
       if (ganzFrei?.(von.x, von.y) && ganzFrei(nach.x, nach.y)) return true;
       return schrittFrei(teil, von, nach);
     },
-    punkt: (feld) => punktImTeil(feld, kachel, frei, teil(feld.x, feld.y)),
+    punkt: (feld) => {
+      // Zwischengespeichert: Statisten fragen in jedem Bild bis zu vier Kacheln (punktZwischen).
+      const k = schluessel(feld.x, feld.y);
+      let wert = punkte.get(k);
+      if (wert === undefined)
+        punkte.set(k, (wert = punktImTeil(feld, kachel, frei, teil(feld.x, feld.y))));
+      return wert;
+    },
   };
 }
 

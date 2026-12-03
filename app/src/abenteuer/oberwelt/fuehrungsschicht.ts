@@ -18,7 +18,7 @@
  * ihrem `#gehe` hervor; am Ziel rückt ihr Auslöser mit; ein `#gehe` in einen Übergang (Name oder
  * Feld) lässt sie dort hinausgehen, statt davor stehen zu bleiben.
  * Abhängigkeiten: phaser, gefuehrterweg.ts, figurbilder.ts, figurensitz.ts, sitzrichtung.ts,
- * auftrittsbild.ts.
+ * auftrittsbild.ts, standlage.ts, stehtiefe.ts.
  */
 import Phaser from "phaser";
 import { laufname, rennname, standbild, stelleAufKachel } from "./figurbilder";
@@ -42,6 +42,8 @@ import {
 } from "./gefuehrterweg";
 import { fusskachel } from "./heldkoerper";
 import { mitSchritt, punktAuf, stelleAuf, type Begehbar } from "./standlage";
+import { tiefeIn } from "./stehtiefe";
+import type { Tiefenmoebel } from "./heldtiefe";
 
 /** So nah (Pixel) an der Mitte einer Kachel gilt sie als erreicht. */
 const NAH = 1.5;
@@ -72,6 +74,12 @@ export interface Fuehrungszugang {
    * über Stege zwischen Geländern führen; ohne Angabe gilt `frei` mit der Kachelmitte.
    */
   readonly weg?: Begehbar;
+  /**
+   * Möbel mit Zeichentiefe (heldtiefe.ts, tiefenmoebelAus): Gehende und Begleiter bekommen ihre Tiefe
+   * nach der Regel des Helden (stehtiefe.ts), damit das vordere Geländer eines Stegs sie deckt wie
+   * ihn; ohne Angabe ihr Punkt.
+   */
+  readonly tiefen?: readonly Tiefenmoebel[];
   /**
    * Die Auslöser der Szene, dieselbe Liste wie in szene.ts. Veränderlich nur für eine Figur, die
    * auf den Helden zugegangen ist (ansprechschicht.ts): Ihr Auslöser rückt mit ihr.
@@ -244,7 +252,7 @@ function fuehreFigur(
       ...punktAuf(z.weg ?? z.frei, f, z.kachel),
       duration: gang.rennt ? RENN_MS_JE_KACHEL : FIGUR_MS_JE_KACHEL,
       onStart: () => laufe(z, figur, gang, f),
-      onUpdate: () => figur.setDepth(figur.y),
+      onUpdate: () => figur.setDepth(tiefeIn(z, figur)),
     }));
     const ende = () => {
       steheStill(z, figur, name, blick);
@@ -278,7 +286,7 @@ function steheStill(
   figur.anims.stop();
   figur.setData(GEFUEHRT, false);
   if (blick && z.szene.textures.exists(`figur:${name}`)) figur.setFrame(standbild(blick));
-  figur.setDepth(figur.y);
+  figur.setDepth(tiefeIn(z, figur));
   pruefeRuecken(figur, z.frei, z.kachel); // Fußstreifen oder Kachel (figurkoerper.ts)
 }
 
@@ -340,9 +348,13 @@ function aufstehen(z: Fuehrungszugang): void {
 export function stelle(z: Fuehrungszugang, auftrag: Stellauftrag): void {
   const figur = figurNamens(z, auftrag.wer);
   if (!figur) return;
-  figur.setPosition((auftrag.feld.x + MITTE) * z.kachel, (auftrag.feld.y + MITTE) * z.kachel);
+  // Stehend auf den Standpunkt (Steg: zwischen den Geländern), liegend auf die Mitte (Bett).
+  const ort = auftrag.liegt
+    ? { x: (auftrag.feld.x + MITTE) * z.kachel, y: (auftrag.feld.y + MITTE) * z.kachel }
+    : punktAuf(z.weg ?? z.frei, auftrag.feld, z.kachel);
+  figur.setPosition(ort.x, ort.y);
   if (auftrag.liegt) legeHin(z, figur, auftrag.feld);
-  else nimmDeckeWeg(figur.setDepth(figur.y));
+  else nimmDeckeWeg(figur.setDepth(tiefeIn(z, figur)));
   if (figur.body instanceof Phaser.Physics.Arcade.Body) figur.body.enable = !auftrag.liegt;
   pruefeRuecken(figur, z.frei, z.kachel); // Fußstreifen oder Kachel (figurkoerper.ts)
 }

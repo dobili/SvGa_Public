@@ -9,9 +9,13 @@
  * Schräg (Joystick, 26.11.2026): Die Spur nimmt Stufen heraus, wo die Schräge frei ist, und legt
  * an Wandecken das freie Eckfeld dazwischen (regeln/gefolge.ts). Der Begleiter zeigt dann seine
  * Schrägbilder (Juno und Mama haben welche, figurbilder.ts); ohne sie die nächste Hauptrichtung.
+ * Stege (Befund 3.12.2026): Begleiter rechnen in Standkacheln (standlage.ts), stehen und gehen auf
+ * dem Standpunkt zwischen den Geländern wie der Held und nehmen auf einem Steg mit zwei Bahnen die
+ * andere (gefolgebahn.ts); ihre Zeichentiefe folgt der Regel des Helden (stehtiefe.ts).
  * Für die Oberflächentests steht die Lage am Attribut `data-gefolge` der Spielfläche
  * („juno@6,5“, mehrere mit Semikolon); im Spiel ohne Wirkung.
- * Abhängigkeiten: Phaser, figurbilder.ts, regeln/begleiter.ts, regeln/gefolge.ts.
+ * Abhängigkeiten: Phaser, figurbilder.ts, gefolgebahn.ts, standlage.ts, stehtiefe.ts,
+ * regeln/begleiter.ts, regeln/gefolge.ts.
  */
 import Phaser from "phaser";
 import { begleiterfeld, type Blick, type Kachelfeld } from "../regeln/begleiter";
@@ -21,6 +25,10 @@ import { sektorZu, winkelVon } from "./joystick";
 import { erzeugeLaufanimationen, fussUrsprungY, laufname, standbild } from "./figurbilder";
 import { PLATZHALTER_BILD } from "./zuwendung";
 import { fusskachel } from "./heldkoerper";
+import { folgefeld } from "./gefolgebahn";
+import type { Fuehrungszugang } from "./fuehrungsschicht";
+import { tiefeIn } from "./stehtiefe";
+import { punktAuf, type Begehbar } from "./standlage";
 
 /** Grundtempo in Kartenpixeln je Sekunde (wie der Held zu Fuß, szene.ts TEMPO). */
 const GRUNDTEMPO = 56;
@@ -43,17 +51,18 @@ interface Glied {
   richtung: Achtrichtung | null;
 }
 
-/** Was die Schicht von der Szene braucht (Teil von fuehrungsschicht.ts, Fuehrungszugang). */
-interface Gefolgezugang {
+/**
+ * Was die Schicht von der Szene braucht (Teil von fuehrungsschicht.ts, Fuehrungszugang): `frei`
+ * (ganze Kacheln), `weg` (Standkacheln mit Standpunkt, standlage.ts) und `tiefen` (heldtiefe.ts).
+ */
+type Gefolgezugang = Pick<Fuehrungszugang, "kachel" | "frei" | "weg" | "tiefen"> & {
   readonly szene: Phaser.Scene;
   readonly held: Phaser.GameObjects.Sprite;
-  readonly kachel: number;
-  /** Begehbar für Figuren (Sperrkarte der Szene). */
-  readonly frei: (x: number, y: number) => boolean;
-}
+};
 
-function feldVon(punkt: { readonly x: number; readonly y: number }, kachel: number): Kachelfeld {
-  return { x: Math.floor(punkt.x / kachel), y: Math.floor(punkt.y / kachel) };
+/** Standkacheln der Karte (auf einem Steg das Deck zwischen den Geländern), sonst `frei`. */
+function standVon(z: Gefolgezugang): Begehbar {
+  return z.weg ?? z.frei;
 }
 
 /** Ein Begleiter auf ein Feld neben dem Helden (oder auf das Feld des Helden, wenn keins frei ist). */
@@ -68,13 +77,19 @@ function stelleNeben(
   // Ohne eigenen Bogen (Paket ohne gekaufte Grafik): die Platzhalterfigur, wie bei Ambrose.
   const eigen = z.szene.textures.exists(schluessel);
   const held = fusskachel(z.held, z.kachel);
-  const frei = (x: number, y: number) => z.frei(x, y) && !besetzt.has(`${x},${y}`);
+  const stand = standVon(z);
+  const frei = (x: number, y: number) => stand(x, y) && !besetzt.has(`${x},${y}`);
   // Stand er bis eben an seinem Platz auf dieser Karte, geht er von dort los (nie zwei zugleich).
-  const feld = start && frei(start.x, start.y) ? start : (begleiterfeld(held, blick, frei) ?? held);
+  const neben =
+    start && frei(start.x, start.y) ? start : (begleiterfeld(held, blick, frei) ?? held);
+  // Auf einem Steg gleich auf der anderen Bahn (gefolgebahn.ts), sonst ginge sie erst hinüber und
+  // stünde danach mit dem Rücken zum Bild.
+  const feld = folgefeld(neben, held, stand, z.frei, (x, y) => besetzt.has(`${x},${y}`));
   besetzt.add(`${feld.x},${feld.y}`);
+  const ort = punktAuf(stand, feld, z.kachel); // Steg: zwischen den Geländern
   const sprite = z.szene.add.sprite(
-    (feld.x + 0.5) * z.kachel,
-    (feld.y + 0.5) * z.kachel,
+    ort.x,
+    ort.y,
     eigen ? schluessel : PLATZHALTER,
     eigen ? standbild(blick) : PLATZHALTER_BILD[blick],
   );
@@ -98,10 +113,10 @@ function sichtbareFiguren(z: Gefolgezugang): string[] {
   );
 }
 
-/** Bewegt ein Glied in diesem Bild auf sein Ziel zu; Ausgabe: ob es geht. */
-function gehe(g: Glied, ziel: Kachelfeld, kachel: number, delta: number): boolean {
-  const zx = (ziel.x + 0.5) * kachel;
-  const zy = (ziel.y + 0.5) * kachel;
+/** Bewegt ein Glied in diesem Bild auf sein Ziel zu (Standpunkt der Kachel); Ausgabe: ob es geht. */
+function gehe(g: Glied, ziel: Kachelfeld, z: Gefolgezugang, delta: number): boolean {
+  const kachel = z.kachel;
+  const { x: zx, y: zy } = punktAuf(standVon(z), ziel, kachel);
   const dx = zx - g.sprite.x;
   const dy = zy - g.sprite.y;
   const weite = Math.hypot(dx, dy);
@@ -127,7 +142,7 @@ function bildrichtung(g: Glied): Achtrichtung {
 }
 
 /** Bild eines Glieds: Laufanimation in Bewegung, sonst Standbild seines Blicks. */
-function zeige(g: Glied, geht: boolean): void {
+function zeige(g: Glied, geht: boolean, z: Gefolgezugang): void {
   const schluessel = `figur:${g.name}`;
   if (!g.eigen) g.sprite.setFrame(PLATZHALTER_BILD[g.blick]);
   else if (geht) g.sprite.anims.play(laufname(schluessel, bildrichtung(g)), true);
@@ -136,7 +151,24 @@ function zeige(g: Glied, geht: boolean): void {
     g.sprite.anims.stop();
     g.sprite.setFrame(standbild(g.blick));
   }
-  g.sprite.setDepth(g.sprite.y);
+  g.sprite.setDepth(tiefeIn(z, g.sprite)); // wie der Held (stehtiefe.ts): Geländer deckt richtig
+}
+
+/**
+ * Die Felder der Glieder in diesem Bild: ihr Platz auf der Spur, auf einem Steg mit zwei Bahnen
+ * die andere Bahn (gefolgebahn.ts). Jedes Glied schaut auf das Feld davor auf der Spur.
+ */
+function folgefelder(z: Gefolgezugang, spur: Spur, anzahl: number): Kachelfeld[] {
+  const belegt = new Set<string>();
+  const felder: Kachelfeld[] = [];
+  for (let i = 0; i < anzahl; i++) {
+    const ziel = spur.ziel(FOLGEABSTAND + i);
+    const vorne = spur.ziel(FOLGEABSTAND + i - 1);
+    const feld = folgefeld(ziel, vorne, standVon(z), z.frei, (x, y) => belegt.has(`${x},${y}`));
+    belegt.add(`${feld.x},${feld.y}`);
+    felder.push(feld);
+  }
+  return felder;
 }
 
 /**
@@ -164,14 +196,17 @@ export function richteGefolgeEin(
   if (!glieder.length) return;
   const spur = new Spur(
     fusskachel(z.held, z.kachel),
-    glieder.map((g) => feldVon(g.sprite, z.kachel)),
+    glieder.map((g) => fusskachel(g.sprite, z.kachel)),
   );
   const laenge = FOLGEABSTAND + glieder.length;
   z.szene.events.on(Phaser.Scenes.Events.UPDATE, (_zeit: number, delta: number) => {
     spur.merke(fusskachel(z.held, z.kachel), laenge, z.frei); // schräg, wo frei (regeln/gefolge.ts)
-    glieder.forEach((g, i) => zeige(g, gehe(g, spur.ziel(FOLGEABSTAND + i), z.kachel, delta)));
+    const felder = folgefelder(z, spur, glieder.length);
+    glieder.forEach((g, i) =>
+      zeige(g, gehe(g, felder[i] ?? spur.ziel(FOLGEABSTAND + i), z, delta), z),
+    );
     const lage = glieder.map((g) => {
-      const f = feldVon(g.sprite, z.kachel);
+      const f = fusskachel(g.sprite, z.kachel);
       return `${g.name}@${f.x},${f.y}`;
     });
     z.szene.game.canvas?.setAttribute("data-gefolge", lage.join(";"));

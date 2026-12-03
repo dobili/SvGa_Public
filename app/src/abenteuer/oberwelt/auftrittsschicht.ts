@@ -12,7 +12,7 @@
  * Sonderfälle: Sitzende und Liegende gehen nicht; sie blenden an ihrem Platz ein oder aus. Ohne
  * Übergang auf der Karte ebenso.
  * Rolle im Gesamtbild: Teil der Szene (szene.ts). Abhängigkeiten: Phaser, auftrittsbild.ts,
- * fuehrungsschicht.ts, regeln/auftritt.ts, sitzrichtung.ts, zuwendungsschicht.ts.
+ * fuehrungsschicht.ts, standlage.ts, regeln/auftritt.ts, sitzrichtung.ts, zuwendungsschicht.ts.
  */
 import Phaser from "phaser";
 import { eingangsfeld, type Auftrittsfeld, type Auftrittsplan } from "../regeln/auftritt";
@@ -27,6 +27,8 @@ import {
   uebergangsfelder,
 } from "./auftrittsbild";
 import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
+import { tiefeIn } from "./stehtiefe";
+import { punktAuf } from "./standlage";
 import { LIEGT } from "./sitzrichtung";
 import { pruefeRuecken } from "./figurkoerper";
 import { SITZT } from "./zuwendungsschicht";
@@ -142,8 +144,9 @@ export class Auftrittsschicht {
 
   /** Stellt eine Figur auf ein Feld, mit Körper und (mit Namen) Auslöser. */
   private stelle(figur: Phaser.Physics.Arcade.Sprite, feld: Auftrittsfeld, name?: string): void {
-    figur.setPosition((feld.x + 0.5) * this.z.kachel, (feld.y + 0.5) * this.z.kachel);
-    figur.setDepth(figur.y);
+    const ort = punktAuf(this.z.weg ?? this.z.frei, feld, this.z.kachel); // Steg: Standpunkt
+    figur.setPosition(ort.x, ort.y);
+    figur.setDepth(tiefeIn(this.z, figur));
     pruefeRuecken(figur, this.z.frei, this.z.kachel); // Fußstreifen oder Kachel
     if (name) rueckeAusloeser(this.z, name, feld);
   }

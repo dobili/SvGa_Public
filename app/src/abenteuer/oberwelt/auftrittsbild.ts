@@ -7,13 +7,15 @@
  * standen nach der Partie vor der Tür des Clubraums und versperrten sie).
  * Rolle im Gesamtbild: Werkzeug für fuehrungsschicht.ts (`#gehe`) und auftrittsschicht.ts (Aufbau);
  * ohne Abhängigkeit von der Führung, damit beide es nutzen können.
- * Abhängigkeiten: Phaser, auftrittsziele.ts, gefuehrterweg.ts und fuehrungsschicht.ts (nur Typen).
+ * Abhängigkeiten: Phaser, auftrittsziele.ts, standlage.ts, gefuehrterweg.ts und fuehrungsschicht.ts
+ * (nur Typen).
  */
 import type Phaser from "phaser";
 import type { Feld } from "./gefuehrterweg";
 import type { Fuehrungszugang } from "./fuehrungsschicht";
 import { rueckeAusloeser } from "./auftrittsziele";
 import { pruefeRuecken } from "./figurkoerper";
+import { punktAuf } from "./standlage";
 export { istAusgang, rueckeAusloeser, uebergangsfelder } from "./auftrittsziele";
 
 /** Datenschlüssel am Sprite: „wartet“ (unsichtbar am Übergang) oder „kommt“ (geht herein). */
@@ -41,7 +43,8 @@ export function lasseWarten(
   figur: Phaser.Physics.Arcade.Sprite,
   feld: Feld,
 ): void {
-  figur.setPosition((feld.x + 0.5) * z.kachel, (feld.y + 0.5) * z.kachel).setDepth(figur.y);
+  const ort = punktAuf(z.weg ?? z.frei, feld, z.kachel); // Steg: zwischen den Geländern
+  figur.setPosition(ort.x, ort.y).setDepth(figur.y);
   figur.setVisible(false).setAlpha(0).setData(AUFTRITT, "wartet");
   koerper(z, figur, false);
   rueckeAusloeser(z, figur.name, NIRGENDS);

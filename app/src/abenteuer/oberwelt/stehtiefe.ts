@@ -10,11 +10,14 @@
  * Stehende kosten so nach dem ersten Bild nichts, Gehende einmal je Bild.
  * Sonderfälle: Tiere, Sitzende (feste Tiefe aus sitzplatz.ts), Liegende und Flieger behalten ihre
  * Regel (belebungsschicht.ts); ohne Möbel mit Sperre bleibt der Punkt.
- * Abhängigkeiten: heldtiefe.ts, figurtiefe.ts (GEHOBEN).
+ * Dazu der Punkt der Statisten (statistenpunkt): auf einem Steg zwischen den Geländern wie der Held
+ * (standlage.ts, Befund 3.12.2026), und dieselbe Tiefe für Gehende und Begleiter (tiefeIn).
+ * Abhängigkeiten: heldtiefe.ts, figurtiefe.ts (GEHOBEN), standlage.ts.
  */
 import type Phaser from "phaser";
 import { GEHOBEN } from "./figurtiefe";
 import { heldtiefe, type Tiefenmoebel } from "./heldtiefe";
+import { punktZwischen, type Ort, type Punktabfrage } from "./standlage";
 
 /**
  * Zeichentiefe einer Stehenden nach der Regel des Helden (heldtiefe.ts): ihr Punkt, außer ein
@@ -41,6 +44,21 @@ export function stehtiefe(
   return tiefe;
 }
 
+/**
+ * Zeichentiefe einer Stehenden oder Gehenden (Figur mit `#gehe`, Begleiter, Auftritt) nach der
+ * Regel des Helden (stehtiefe), ohne Möbel mit Tiefe ihr Punkt. Eingaben: `tiefen` (heldtiefe.ts,
+ * tiefenmoebelAus; im Führungszugang der Szene) und die Kachelgröße.
+ * Warum (Befund 3.12.2026): Gehende und Begleiter hatten nur ihren Punkt als Tiefe; auf einem Steg
+ * deckte das vordere Geländer sie anders als den Helden daneben.
+ * Beispiel: Juno auf dem Standpunkt der Eisenbrücke → dieselbe Tiefe wie der Held dort.
+ */
+export function tiefeIn(
+  z: { readonly tiefen?: readonly Tiefenmoebel[] | undefined; readonly kachel: number },
+  figur: Phaser.GameObjects.Sprite,
+): number {
+  return z.tiefen ? stehtiefe(figur, z.tiefen, z.kachel) : figur.y;
+}
+
 /** Datenschlüssel am Sprite: Stelle („x,y“) und Tiefe der letzten Rechnung. */
 const STELLE = "statistentiefeStelle";
 const TIEFE = "statistentiefeWert";
@@ -51,6 +69,25 @@ export interface Tiefendarsteller {
   /** Gesetzt bei Tieren (tiere.ts): Sie behalten ihren Punkt. */
   readonly tier?: object;
   readonly v: { readonly haltung?: string | null };
+}
+
+/**
+ * Der Punkt eines Statisten (Pixel) zu seiner Bewegung (x, y in Kacheln, belebungsbewegung.ts):
+ * Stehende und Gehende auf dem Standpunkt der Kachel (`punkt`, Sperrkarte, standlage.ts), zwischen
+ * zwei Kacheln gleitend; Tiere, Sitzende und Liegende auf der Mitte (sie rücken von dort aufs Möbel).
+ * Warum (Befund 3.12.2026): Der Brückenwärter stand auf der Eisenbrücke in der Kachelmitte und
+ * damit im unteren Geländer. Beispiel: auf (21, 51) → (344, 816) statt (344, 824).
+ */
+export function statistenpunkt(
+  d: Pick<Tiefendarsteller, "tier"> & {
+    readonly v: { readonly haltung?: string | null; readonly sitzt: unknown };
+    readonly b: Ort;
+  },
+  punkt: Punktabfrage | undefined,
+  kachel: number,
+): Ort {
+  const steht = !d.tier && !d.v.sitzt && d.v.haltung !== "liegt";
+  return punktZwischen(steht ? punkt : undefined, d.b.x, d.b.y, kachel);
 }
 
 /**

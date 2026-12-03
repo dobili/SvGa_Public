@@ -178,13 +178,13 @@ export class Oberweltszene extends Phaser.Scene {
     richteMoebelrahmenEin(this, liste);
     const sitze = sitzmoebelAus(liste, KACHEL, sichtbarMesser(this)); // sitzplatz.ts, sitzumriss.ts
     this.tiefen = tiefenmoebelAus(liste, KACHEL); // Held und Stehende (figurenaufstellung.ts)
-    const lagen = { sitze, tiefen: this.tiefen };
     // Mit den feinen Sperren der Karte (feinsperren.ts); vor den Figuren, für den Vordergrund.
     const moebel = stelleMoebelAuf(this, liste, KACHEL, this.daten.karte, moebelbildMerker(this));
+    const sperrkarte = baueSperrkarte(karte, feste, moebel, KACHEL);
+    this.sperren = sperrkarte; // vor den Figuren: Standpunkt auf Stegen (standlage.ts)
+    const lagen = { sitze, tiefen: this.tiefen, punkt: sperrkarte.stand.punkt };
     stelleFigurenAuf(this, held, this.ausloeser, this.daten, KACHEL, BILD_JE_RICHTUNG.unten, lagen);
     this.physics.add.collider(held, moebel);
-    const sperrkarte = baueSperrkarte(karte, feste, moebel, KACHEL);
-    this.sperren = sperrkarte;
     stelleAuf(held, sperrkarte.stand, this.daten.start, KACHEL); // frei zwischen Geländern
     richteRueckenEin(this, sperrkarte.kachel, KACHEL); // vor Sperren: ganze Kachel (figurkoerper.ts)
     this.ausloeser = sperrkarte.durchgaenge(this.ausloeser, this.daten.uebergaenge ?? []);
@@ -292,6 +292,7 @@ export class Oberweltszene extends Phaser.Scene {
       kachel: KACHEL,
       frei: this.sperren.kachel,
       weg: this.sperren.stand,
+      tiefen: this.tiefen,
       ausloeser: this.ausloeser,
       uebergaenge: this.daten.uebergaenge ?? [],
       moebel: this.daten.moebel ?? [],

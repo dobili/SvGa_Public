@@ -10,7 +10,7 @@
  * Abhängigkeiten: Phaser, figurbilder.ts, figurensitz.ts, sitzplatz.ts, stehtiefe.ts.
  */
 import { legeHin, sitzlageMitZustand, type Aufstellungslagen } from "./figurenaufstellung";
-import { statistentiefe } from "./stehtiefe";
+import { statistenpunkt, statistentiefe } from "./stehtiefe";
 import { haltungAus, standbildrahmen } from "./figurzustand";
 import { bogenname, geladenerStandbildindex } from "./standbildindex";
 import { setzeSitzend } from "./figurensitz";
@@ -331,7 +331,8 @@ export class Belebungsschicht {
   /** Lage, Tiefe und Bild eines Darstellers nach seinem Zustand. */
   private zeige(d: Darsteller): void {
     const k = this.kachel;
-    d.sprite.setPosition(d.b.x * k + k / 2, d.b.y * k + k / 2);
+    const p = statistenpunkt(d, this.lagen.punkt, k); // Steg: zwischen den Geländern (standlage.ts)
+    d.sprite.setPosition(p.x, p.y);
     // Fliegende Tiere liegen auch im Sitzen über allem: Sie sitzen auf Turm, Dach oder Baum. Mit der
     // Tiefe ihrer Fußlinie verdeckten Wasserturm und Baum Eule und Eichelhäher ganz (Fotos 23.11.2026).
     const fliegt = d.v.verhalten === "fliegen";
@@ -382,8 +383,7 @@ export class Belebungsschicht {
     const f = sitzsperre(d.versatz?.dx ?? 0, d.versatz?.dy ?? 0, !eng);
     const inKacheln = { x: f.x / k, y: f.y / k, breite: f.breite / k, hoehe: f.hoehe / k };
     const an = sperreAn(held, d.b.x, d.b.y, inKacheln) && !sperreAus(d.v, d.b); // eingeklemmt, im Flug
-    const mx = d.b.x * k + k / 2;
-    const my = d.b.y * k + k / 2;
+    const { x: mx, y: my } = statistenpunkt(d, this.lagen.punkt, k); // wie das Bild (zeige)
     const groesse = sperre.width !== f.breite || sperre.height !== f.hoehe;
     if (an && (sperre.x !== mx || sperre.y !== my || groesse || !koerper.enable)) {
       sperre.setSize(f.breite, f.hoehe).setOrigin(-f.x / f.breite, -f.y / f.hoehe);

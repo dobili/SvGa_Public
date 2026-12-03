@@ -10,7 +10,10 @@
  * Figur) ihn nicht anfassen.
  * Für die Oberflächentests steht der Zustand am Attribut `data-begleiter` der Spielfläche
  * („ambrose@6,5“, nach dem Gespräch „weg“); im Spiel ohne Wirkung.
- * Abhängigkeiten: Phaser, geistfigur.ts, figurbilder.ts, regeln/begleiter.ts.
+ * Auf einem Steg steht er auf dem Standpunkt zwischen den Geländern (standlage.ts) und bekommt die
+ * Zeichentiefe nach der Regel des Helden (stehtiefe.ts, Befund 3.12.2026).
+ * Abhängigkeiten: Phaser, geistfigur.ts, figurbilder.ts, standlage.ts, stehtiefe.ts,
+ * regeln/begleiter.ts.
  */
 import Phaser from "phaser";
 import {
@@ -23,9 +26,11 @@ import {
 } from "../regeln/begleiter";
 import { fussUrsprungY, standbild } from "./figurbilder";
 import type { Fuehrungszugang } from "./fuehrungsschicht";
+import { tiefeIn } from "./stehtiefe";
 import { lasseGeistErscheinen } from "./geistfigur";
 import { PLATZHALTER_BILD } from "./zuwendung";
 import { fusskachel } from "./heldkoerper";
+import { punktAuf } from "./standlage";
 
 /** Texturschlüssel des Platzhalterbogens (szene.ts lädt ihn als „figur“), Ursprung in der Mitte. */
 const PLATZHALTER = "figur";
@@ -37,17 +42,12 @@ const begleiter = new WeakMap<
   { sprite: Phaser.GameObjects.Sprite; feld: Kachelfeld }
 >();
 
-/** Kachelfeld eines Punktes in Pixeln. */
-function feldVon(punkt: { readonly x: number; readonly y: number }, kachel: number): Kachelfeld {
-  return { x: Math.floor(punkt.x / kachel), y: Math.floor(punkt.y / kachel) };
-}
-
 /** Felder, auf denen eine Figur, ein Statist oder ein Tier steht (alle Sprites außer dem Helden). */
 function besetzteFelder(z: Fuehrungszugang): ReadonlySet<string> {
   const felder = new Set<string>();
   for (const ding of z.szene.children.list) {
     if (!(ding instanceof Phaser.GameObjects.Sprite) || ding === z.held || !ding.visible) continue;
-    const feld = feldVon(ding, z.kachel);
+    const feld = fusskachel(ding, z.kachel); // auch auf dem Standpunkt eines Stegs (standlage.ts)
     felder.add(`${feld.x},${feld.y}`);
   }
   return felder;
@@ -81,9 +81,12 @@ export function zeigeBegleiter(z: Fuehrungszugang, name: string, blick: Blick): 
   if (alt?.sprite.active && nebenDemHelden(alt.feld, held)) return true;
   entferne(z.szene);
   const besetzt = besetzteFelder(z);
-  const feld = begleiterfeld(held, blick, (x, y) => z.frei(x, y) && !besetzt.has(`${x},${y}`));
+  // Standkacheln (standlage.ts): Auf einem Steg zählt das Deck zwischen den Geländern als frei, und
+  // der Begleiter steht dort auf dem Standpunkt wie der Held, nicht in der Kachelmitte (Geländer).
+  const stand = z.weg ?? z.frei;
+  const feld = begleiterfeld(held, blick, (x, y) => stand(x, y) && !besetzt.has(`${x},${y}`));
   if (!feld) return false;
-  const mitte = { x: (feld.x + 0.5) * z.kachel, y: (feld.y + 0.5) * z.kachel };
+  const mitte = punktAuf(stand, feld, z.kachel);
   const richtung = begleiterblick(feld, held, blick);
   // Ohne eigenen Bogen (Paket ohne gekaufte Grafik): die Platzhalterfigur, damit er zu sehen ist.
   const eigen = z.szene.textures.exists(`figur:${name}`);
@@ -99,6 +102,7 @@ export function zeigeBegleiter(z: Fuehrungszugang, name: string, blick: Blick): 
     ursprung,
     BEGLEITER_BLENDE_MS,
   );
+  sprite.setDepth(tiefeIn(z, sprite)); // wie der Held: vorderes Geländer deckt ihn (stehtiefe.ts)
   begleiter.set(z.szene, { sprite, feld });
   meldeFuerTests(z.szene, `${name}@${feld.x},${feld.y}`);
   return true;

@@ -1,3 +1,10 @@
+Stand: 3.12.2026, abends (Haupt-Chat): **0.3.83: Figuren auf Stegen zwischen den Geländern.**
+
+- Statisten, Kartenfiguren, Begleiter und Wartende stehen und gehen auf Stegen am Standpunkt
+  (standlage.ts, gefolgebahn.ts, stegfiguren.test.ts); Juno nimmt die andere Bahn.
+- Offen: Beim Gehen nach links auf der unteren Bahn der Eisenbrücke sieht man vom Helden nur den
+  Kopf (er wirkt etwa 8 px tiefer als im Stand; Laufhilfe oder Tiefe des Helden).
+
 Stand: 3.12.2026, nachmittags (Haupt-Chat): **0.3.82: Stege, begleitende Kamera, Gehdauer.**
 
 - Held auf der unteren Stegbahn sichtbar (Geländer sperren bis knapp unter die Oberkante, Prüfung

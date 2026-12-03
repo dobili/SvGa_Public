@@ -26,16 +26,21 @@ import {
 import type { Szenendaten } from "./szenentypen";
 import type { Tiefenmoebel } from "./heldtiefe";
 import { stehtiefe } from "./stehtiefe";
+import { kachelpunkt, type Punktabfrage } from "./standlage";
 
 /** Liegend zwei Kacheln tiefer gezeichnet (wie fuehrungsschicht.ts). */
 const LIEGETIEFE_KACHELN = 2;
 /** Ursprung des Liegebilds in seiner Mitte (wie fuehrungsschicht.ts). */
 const MITTE = 0.5;
 
-/** Was die Aufstellung von den Möbeln braucht: Sitzmöbel (sitzplatz.ts) und Bildteile (heldtiefe.ts). */
+/**
+ * Was die Aufstellung von der Karte braucht: Sitzmöbel (sitzplatz.ts), Bildteile (heldtiefe.ts) und
+ * den Standpunkt auf einer Kachel (standlage.ts, Sperrkarte `stand.punkt`; fehlt er, die Mitte).
+ */
 export interface Aufstellungslagen {
   readonly sitze: readonly Sitzmoebel[];
   readonly tiefen: readonly Tiefenmoebel[];
+  readonly punkt?: Punktabfrage;
 }
 
 /**
@@ -49,7 +54,8 @@ export interface Aufstellungslagen {
  * feiner `versatz` (figurversatz.ts, Editor) rückt danach nur das Bild, stehend wie sitzend.
  * `zustand` und `standbild` (Karteneditor 1.9, figurzustand.ts) wählen an dieser Stelle Haltung
  * und Standbild statt der Regel. Stehende bekommen ihre Tiefe nach der Regel des Helden
- * (stehtiefe, `lagen.tiefen` aus heldtiefe.ts, tiefenmoebelAus).
+ * (stehtiefe, `lagen.tiefen` aus heldtiefe.ts, tiefenmoebelAus) und stehen auf dem Standpunkt
+ * der Kachel (`lagen.punkt`, standlage.ts): auf einem Steg zwischen den Geländern.
  */
 export function stelleFigurenAuf(
   szene: Phaser.Scene,
@@ -71,9 +77,13 @@ export function stelleFigurenAuf(
     const haltung = haltungAus(a.zustand, sitzblick ?? a.sitzt, a.blick);
     const richtung = haltung.sitzt ?? a.blick ?? a.sitzt ?? "unten";
     const weiteres = standbildrahmen(daten.figurstandbilder?.[a.name], a.standbild, richtung);
+    // Stehende auf ihrem Standpunkt (auf einem Steg zwischen den Geländern wie der Held, Befund
+    // 3.12.2026); Sitzende und Liegende rücken von der Mitte aus auf ihr Möbel.
+    const steht = !haltung.sitzt && !a.liegt && !haltung.liegt;
+    const ort = kachelpunkt(steht ? lagen.punkt : undefined, a, kachel);
     const figur = gruppe.create(
-      a.x * kachel + kachel / 2,
-      a.y * kachel + kachel / 2,
+      ort.x,
+      ort.y,
       eigenes ? `figur:${a.name}` : "figur",
       // Stehende schauen nach `blick` (R008), sonst nach unten; der Platzhalter immer nach unten.
       eigenes ? (weiteres ?? standbild(richtung)) : platzhalterUnten,

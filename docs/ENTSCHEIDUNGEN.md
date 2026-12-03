@@ -8486,6 +8486,6 @@ wenn etwas nicht passt.
   ws5Steg6, wc5Steg3, mf11, wc11, iw8 neu geschrieben, wr9EisenbrueckeHoch, gt27SaloonTreppe und
   ca7Buehne von Hand. Eisenbrücke mit `versatz [0,12]` auf die Brückenkacheln.
 - Dauerprüfung „deckt“ in konturkollision_tiefe (alter Katalog 20 Befunde, jetzt 0).
-- Offen: Statisten, Begleiter und Tagesablauf-Figuren stehen auf Stegkacheln in der Kachelmitte
-  statt auf dem Standpunkt aus `standlage.ts`.
-
+- Statisten, Kartenfiguren, Begleiter und Wartende stehen seit 0.3.83 auf dem Standpunkt aus
+  `standlage.ts` (`kachelpunkt`, `punktZwischen`); Begleiter nehmen auf zweibahnigen Stegen die
+  andere Bahn (`gefolgebahn.ts`), Tiefe nach der Regel des Helden (`tiefeIn`).

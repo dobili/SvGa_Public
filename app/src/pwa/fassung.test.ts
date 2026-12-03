@@ -1,6 +1,14 @@
 // Tests der Fassungserkennung (Buch-App, Spiel allein, beides; Android-Apps seit 3.12.2026).
 import { afterEach, describe, expect, it } from "vitest";
-import { fassung, fassungAus, mitSpiel, nurSpiel, PAKETNAMEN, vergissFassung } from "./fassung";
+import {
+  fassung,
+  fassungAus,
+  mitSpiel,
+  nurSpiel,
+  PAKETNAMEN,
+  STANDARDFASSUNG,
+  vergissFassung,
+} from "./fassung";
 
 /** Quellen ohne jede Angabe. */
 const LEER = { suche: "", gemerkt: null, verweis: "" } as const;
@@ -32,6 +40,16 @@ describe("fassungAus", () => {
     expect(fassungAus({ ...LEER, verweis: "android-app://com.android.chrome/" })).toBe("voll");
   });
 
+  it("ohne Angabe gilt die Standardfassung des Baus (Spielseite Chessfare: „spiel“)", () => {
+    expect(fassungAus(LEER, "spiel")).toBe("spiel");
+    // Adresse, Merker und Verweis gehen weiter vor.
+    expect(fassungAus({ ...LEER, suche: "?fassung=voll" }, "spiel")).toBe("voll");
+    expect(fassungAus({ ...LEER, gemerkt: "buch" }, "spiel")).toBe("buch");
+    expect(fassungAus({ ...LEER, verweis: `android-app://${PAKETNAMEN.buch}/` }, "spiel")).toBe(
+      "buch",
+    );
+  });
+
   it("übergeht unbekannte Werte", () => {
     expect(fassungAus({ ...LEER, suche: "?fassung=zauber", gemerkt: "buch" })).toBe("buch");
     expect(fassungAus({ ...LEER, gemerkt: "zauber" })).toBe("voll");
@@ -53,7 +71,8 @@ describe("mitSpiel und nurSpiel", () => {
 describe("fassung", () => {
   afterEach(() => vergissFassung());
 
-  it("ohne Angabe in Adresse, Tab und Verweis „voll“", () => {
+  it("ohne Angabe in Adresse, Tab und Verweis die Standardfassung, im Test „voll“", () => {
+    expect(STANDARDFASSUNG).toBe("voll");
     expect(fassung()).toBe("voll");
   });
 });

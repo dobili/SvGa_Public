@@ -40,3 +40,5 @@ fertig ist.
 - Testpunkte der Beta stehen wie immer in `docs/AUFGABEN_AUTOR.md` („Neu in 0.3.5x: Schach-
   Abenteuer“); die Aufgabenseite in der Beta (drei Sekunden auf das Zahnrad) zeigt sie.
 - Meldungen aus der Beta („Fehler melden“) landen im selben Dashboard wie die der App.
+- Seit 3.12.2026 baut derselbe Zweig auch die eigene Spielseite Chessfare (Worker `chessfare`,
+  `npm run build:chessfare`, Einrichtung in `docs/spiel/CHESSFARE_WEB.md`).

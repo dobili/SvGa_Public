@@ -1,0 +1,68 @@
+<!doctype html>
+<!--
+  Wurzel der eigenen Spielseite Chessfare (Bau mit APP_FASSUNG=spiel, Wunsch des Autors 3.12.2026,
+  docs/spiel/CHESSFARE_WEB.md). Im Spielbau ersetzt vite.config.ts (Plugin „spielseiten“) die
+  Startseite des Buches unter / durch diese Seite: Symbol, Name, Knopf „Spielen“ nach /app/, kurzer
+  Hinweis zum Installieren, unten Impressum und Datenschutz (Pflicht). Buchseiten wie /training/
+  oder /installieren/ verlinkt sie nicht. Die installierte App geht sofort nach /app/, wie auf der
+  Startseite des Buches. Texte aus src/i18n/de.json (texteInHtml), Stil wie Impressum und
+  Datenschutz (rechtliches.ts).
+-->
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="text-scale" content="scale" />
+    <meta name="theme-color" content="#16253D" />
+    <meta name="description" content="{{chessfareseite.meta}}" />
+    <meta name="robots" content="noindex" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="{{abenteuer.titel}}" />
+    <link rel="icon" href="/symbole/chessfare-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/symbole/chessfare-apple-touch-icon.png" />
+    <title>{{abenteuer.titel}}</title>
+    <script>
+      // Die installierte App startet direkt im Spiel, auch wenn sie sich / gemerkt hat.
+      if (
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true
+      ) {
+        window.location.replace("/app/");
+      }
+    </script>
+    <script type="module" src="/src/startseite/rechtliches.ts"></script>
+  </head>
+  <body>
+    <div class="startseite">
+      <header class="startseite-kopf">
+        <img src="/symbole/chessfare-192.png" alt="" width="140" height="140" />
+        <div>
+          <h1>{{abenteuer.titel}}</h1>
+          <p class="startseite-untertitel">{{chessfareseite.untertitel}}</p>
+        </div>
+        <nav class="startseite-aktionen" aria-label="{{startseite.aktionen}}">
+          <a class="startseite-aktion-haupt" href="/app/" data-testid="chessfare-spielen"
+            >{{chessfareseite.spielen}}</a
+          >
+        </nav>
+      </header>
+      <main class="startseite-inhalt">
+        <section class="karte" aria-labelledby="chessfare-installieren">
+          <h2 id="chessfare-installieren" class="karte-titel">
+            {{chessfareseite.installieren.titel}}
+          </h2>
+          <p>{{chessfareseite.installieren.text}}</p>
+          <p>{{chessfareseite.speicher}}</p>
+        </section>
+      </main>
+      <footer class="startseite-fuss">
+        <a class="knopf-link klein" href="/impressum/">{{installation.impressum}}</a>
+        <a class="knopf-link klein" href="/datenschutz/">{{installation.datenschutz}}</a>
+        <a class="knopf-link klein" href="https://schach-von-grund-auf.com/"
+          >{{chessfareseite.zumBuch}}</a
+        >
+      </footer>
+    </div>
+  </body>
+</html>

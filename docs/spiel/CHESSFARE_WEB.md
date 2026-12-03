@@ -1,0 +1,105 @@
+# Chessfare als eigene Web-App (Spielseite)
+
+Stand: 3.12.2026 abends (Wunsch des Autors: „Standalone-Version des Spiels, die technologisch
+genauso funktioniert wie bisher auf Beta, mit eigener Internetadresse“).
+
+Chessfare läuft zusätzlich als eigene installierbare Web-App (PWA, offline, Updates wie die Beta)
+unter einer eigenen Adresse. Sie entsteht aus derselben Codebasis wie die Buch-App und die Beta;
+nur der Bau ist ein anderer:
+
+| Was                    | Buch-App und Beta (`wrangler.jsonc`) | Spielseite Chessfare (`wrangler.chessfare.jsonc`)                                         |
+| ---------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------- |
+| Worker bei Cloudflare  | `schach-von-grund-auf`               | `chessfare`                                                                               |
+| Bau                    | `npm run build`                      | `npm run build:chessfare` (`APP_FASSUNG=spiel`)                                           |
+| Adresse                | `schach-von-grund-auf.com`           | `chessfare.schach-von-grund-auf.com` (vorerst)                                            |
+| `/`                    | Startseite des Buches                | schlichte Spielseite: Symbol, „Spielen“, Hinweis zum Installieren, Impressum, Datenschutz |
+| `/app/` ohne Parameter | Buch-App (Fassung `voll`)            | gleich das Schach-Abenteuer (Fassung `spiel`)                                             |
+| Manifest               | „Schach von Grund auf“, Springer     | „Chessfare“ (aus `beta` gebaut: „Chessfare (Beta)“), Monogramm „C“                        |
+| Zweig                  | `main` (App), `beta` (Vorschau)      | vorerst `beta`, später `main`                                                             |
+
+Im Code:
+
+- `app/vite.config.ts`: `APP_FASSUNG` (voll, buch, spiel; ein Tippfehler bricht den Bau ab) wird
+  zu `__STANDARDFASSUNG__`; das Plugin „spielseiten“ ersetzt im Spielbau `/` durch
+  `app/src/startseite/chessfare.html` und stellt Titel und Symbole von `/app/` auf Chessfare
+  (`app/src/startseite/spielbau.ts`). Das Manifest kommt aus `pwaManifest(BETA, FASSUNG)`
+  (`app/src/pwa/manifest.ts`).
+- `app/src/pwa/fassung.ts`: Adresse (`?fassung=`), Sitzungsspeicher und Android-Verweis gehen
+  weiter vor; erst ohne alles gilt die Standardfassung des Baus.
+- Symbole: `app/public/symbole/chessfare-192.png` (aus 512 verkleinert),
+  `chessfare-512.png`, `chessfare-maskierbar-512.png`, `chessfare-apple-touch-icon.png` (180),
+  alle aus der gewählten Fassung „holz weich“ (28.11.2026).
+- Prüfung: `src/pwa/manifest.test.ts`, `src/startseite/spielbau.test.ts`, `src/pwa/fassung.test.ts`;
+  Oberfläche `tests/e2e/abenteuer-chessfare.spec.ts`, nur gegen den Spielbau
+  (`APP_FASSUNG=spiel npm run build`, dann `CHESSFARE_BAU=1 npx playwright test abenteuer-chessfare`);
+  CI baut die Buch-App und überspringt die Datei.
+
+## Einmalig einrichten (Autor, Cloudflare-Dashboard)
+
+1. **Worker anlegen:** Workers & Pages › „Create“ › „Import a repository“ › GitHub
+   `dobili/SvGa_Public` wählen.
+2. **Bauwerte:**
+   - Project name: `chessfare` (muss zum Namen in `wrangler.chessfare.jsonc` passen).
+   - Production branch: `beta` (die Spielseite folgt technisch der Beta; später auf `main`
+     umstellbar, dann heißt sie ohne „(Beta)“).
+   - Path (Root directory): `app`
+   - Build command: `npm ci && npm run build:chessfare`
+   - Deploy command: `npx wrangler deploy --config wrangler.chessfare.jsonc`
+   - Vorschau-Builds anderer Zweige („Non-production branch builds“): aus. Nicht nötig, und jeder
+     Push auf andere Zweige baute sonst ein zweites Mal.
+3. **Variablen und Geheimnisse** (Settings › Variables and Secrets, und für den Bau unter
+   Settings › Build › Variables): dieselben Namen wie beim Worker `schach-von-grund-auf`, mit
+   denselben Werten:
+   - für den Bau: `NODE_VERSION` (= 22) und `GRAFIK_TOKEN` (ohne ihn baut die Spielseite mit
+     Platzhaltergrafik);
+   - für den Worker: `TURNSTILE_SECRET`, `RESEND_KEY`, `MAIL_AN`, `MAIL_VON`,
+     `BERICHT_SCHLUESSEL` (soweit beim Buch-Worker gesetzt).
+     Datenbank (`svga-admin`) und Access-Werte stehen schon in `wrangler.chessfare.jsonc`: „Fehler
+     melden“ und Absturzberichte der Spielseite landen im selben Dashboard.
+4. **Adresse:** Workers & Pages › `chessfare` › Settings › „Domains & Routes“ › „Add“ › „Custom
+   domain“ › `chessfare.schach-von-grund-auf.com`. Cloudflare legt den DNS-Eintrag selbst an (die
+   Domain liegt schon bei Cloudflare); das Zertifikat kommt nach wenigen Minuten.
+5. **Optional, solange das Spiel nicht öffentlich sein soll:** Zero Trust › Access › Applications ›
+   „Add an application“ › Self-hosted, Domain `chessfare.schach-von-grund-auf.com`, Policy Allow
+   mit deiner E-Mail, Session duration ein Monat (wie bei der Beta). Achtung: Eine Android-App
+   (Chessfare im Play Store) kommt durch Access nicht durch; vor der Veröffentlichung Access
+   wieder entfernen.
+6. **Prüfen:** `https://chessfare.schach-von-grund-auf.com/` zeigt die Spielseite mit „Spielen“;
+   `/app/` beginnt mit dem Titelbild von Chessfare; `/manifest.webmanifest` heißt „Chessfare“.
+   Am Handy „Zum Startbildschirm“: Das Symbol ist das „C“ mit dem goldenen Bauern.
+
+## Laufender Betrieb
+
+- Jeder Push auf `beta` baut die Beta und die Spielseite neu; die installierte Spielseite meldet
+  das Update wie die App („Neue Version“).
+- Kein Cron-Auslöser im Worker `chessfare`: Das tägliche Aufräumen der gemeinsamen Datenbank macht
+  der Buch-Worker; ein zweiter Lauf schickte montags die Wochenübersicht doppelt.
+- `/admin` bleibt auf `schach-von-grund-auf.com/admin/`; auf der Spielseite ist es gesperrt.
+- Die Android-App Chessfare (`docs/ANDROID.md`) zeigt auf diese Adresse (`/app/`).
+  `/.well-known/assetlinks.json` kommt aus demselben `dist/` und liegt damit auf beiden Adressen.
+- Buchseiten (`/training/`, `/installieren/`, `/messplan/`) sind im Spielbau noch vorhanden, aber
+  nirgends verlinkt.
+
+## Speicher
+
+Die Spielseite ist eine eigene Herkunft: Spielstände der Beta oder der Buch-App sind dort nicht,
+und umgekehrt. Übertrag über eine Sicherung:
+
+1. In der Beta (oder Buch-App): Profil › Einstellungen › „Deine Daten“ › Sicherung speichern.
+2. Im Browser `https://chessfare.schach-von-grund-auf.com/app/?fassung=voll` öffnen (die volle App
+   auf der Spielseite, mit Leiste), Profil › Einstellungen › „Deine Daten“ › Sicherung einspielen.
+3. Danach die installierte App oder in einem neuen Tab `https://chessfare.schach-von-grund-auf.com/app/`
+   öffnen (der Tab aus Schritt 2 bleibt bei der vollen App).
+
+Im Spiel selbst (Fassung `spiel`) gibt es „Deine Daten“, Impressum, Datenschutz und „Fehler
+melden“ nicht; Android teilt den Speicher zwischen Chrome und installierter Spielseite, das iPhone
+nicht (dort geht der Weg oben nur im Safari-Tab).
+
+## Später: eigene Domain
+
+Eine eigene Domain (etwa `chessfare.de` oder `chessfare.com`) geht jederzeit: kaufen (bei
+Cloudflare oder anderswo, dann die Nameserver zu Cloudflare), in Schritt 4 als zweite Custom Domain
+eintragen und `SPIELDOMAIN` in `app/src/android/twabeschreibung.ts` ändern, danach
+`node skripte/android.mjs beschreibung`. Eine schon installierte Spielseite unter der alten Adresse
+bleibt eine eigene App mit eigenem Speicher; deshalb die Adresse am besten vor dem ersten Leser
+festlegen.

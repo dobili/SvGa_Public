@@ -1,0 +1,59 @@
+// Tests der Seiten im Spielbau (Chessfare, APP_FASSUNG=spiel): Die Einstiegsseite der App heißt
+// Chessfare, / zeigt die Spielseite, alle anderen Seiten und Bauten bleiben unverändert.
+import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import { alsSpielAppseite, APPSEITE_PFAD, seiteImBau, STARTSEITE_PFAD } from "./spielbau";
+
+const lies = (pfad: string) => readFileSync(new URL(pfad, import.meta.url), "utf8");
+const APPSEITE = lies("../../app/index.html");
+const SPIELSTARTSEITE = lies("./chessfare.html");
+const OEFFENTLICH = fileURLToPath(new URL("../../public", import.meta.url));
+
+describe("alsSpielAppseite", () => {
+  const seite = alsSpielAppseite(APPSEITE);
+
+  it("setzt Titel, iPhone-Name und Beschreibung auf Chessfare", () => {
+    expect(seite).toContain("<title>Chessfare</title>");
+    expect(seite).toContain('<meta name="apple-mobile-web-app-title" content="Chessfare" />');
+    expect(seite).not.toContain("Die App zum Buch");
+  });
+
+  it("nimmt die Chessfare-Symbole, die die Seite ausliefert", () => {
+    const symbole = [...seite.matchAll(/<link rel="(?:apple-touch-)?icon" href="([^"]+)"/g)].map(
+      (m) => m[1] ?? "",
+    );
+    expect(symbole).toHaveLength(2);
+    for (const symbol of symbole) {
+      expect(symbol).toContain("/symbole/chessfare-");
+      expect(existsSync(`${OEFFENTLICH}${symbol}`), symbol).toBe(true);
+    }
+  });
+
+  it("bricht ab, wenn eine Stelle fehlt", () => {
+    expect(() => alsSpielAppseite("<html></html>")).toThrow(/Spielbau/);
+  });
+});
+
+describe("seiteImBau", () => {
+  const vorlage = () => SPIELSTARTSEITE;
+
+  it("ändert im gewöhnlichen Bau nichts", () => {
+    expect(seiteImBau("voll", STARTSEITE_PFAD, "<buch/>", vorlage)).toBe("<buch/>");
+    expect(seiteImBau("buch", APPSEITE_PFAD, APPSEITE, vorlage)).toBe(APPSEITE);
+  });
+
+  it("zeigt im Spielbau unter / die Spielseite mit Spielen, Impressum und Datenschutz", () => {
+    const wurzel = seiteImBau("spiel", STARTSEITE_PFAD, "<buch/>", vorlage);
+    expect(wurzel).toBe(SPIELSTARTSEITE);
+    for (const ziel of ['href="/app/"', 'href="/impressum/"', 'href="/datenschutz/"']) {
+      expect(wurzel).toContain(ziel);
+    }
+    // Keine Buchseiten derselben Adresse (Training, Installation, Messplan).
+    expect(wurzel).not.toMatch(/href="\/(training|installieren|messplan)/);
+  });
+
+  it("lässt im Spielbau Impressum und Datenschutz, wie sie sind", () => {
+    expect(seiteImBau("spiel", "/impressum/index.html", "<recht/>", vorlage)).toBe("<recht/>");
+  });
+});

@@ -1,0 +1,56 @@
+// Cloudflare: die eigene Spielseite Chessfare (Wunsch des Autors, 3.12.2026), ein zweiter Worker
+// neben „schach-von-grund-auf“ (wrangler.jsonc), aus derselben Codebasis gebaut mit
+// `npm run build:chessfare` (APP_FASSUNG=spiel: / zeigt die Spielseite, /app/ beginnt gleich im
+// Schach-Abenteuer, Manifest und Symbole von Chessfare). Einrichtung durch den Autor:
+// docs/spiel/CHESSFARE_WEB.md; Adresse bis zu seiner Wahl chessfare.schach-von-grund-auf.com
+// (eine Stelle im Code: src/android/twabeschreibung.ts, SPIELDOMAIN).
+// Gleich wie beim Buch-Worker: worker/index.ts, Datenbank des Dashboards und Access-Werte, damit
+// „Fehler melden“ und Absturzberichte im selben Dashboard landen. Secrets (TURNSTILE_SECRET,
+// RESEND_KEY, MAIL_AN, MAIL_VON, BERICHT_SCHLUESSEL) trägt der Autor bei diesem Worker eigens ein.
+// Anders: kein Cron-Auslöser. Der tägliche Lauf (worker/woche.ts) räumt zwar wiederholbar auf,
+// schickt montags aber die Wochenübersicht per Mail; zwei Worker schickten sie doppelt. Das
+// Aufräumen derselben Datenbank macht der Buch-Worker für beide.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chessfare",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Eine unbekannte Adresse liefert die Wurzel aus, im Spielbau die Spielseite mit „Spielen“.
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/admin", "/admin/*"],
+  },
+  // Dieselbe Datenbank wie der Buch-Worker (die ID ist kein Geheimnis).
+  "d1_databases": [
+    {
+      "binding": "ADMIN_DB",
+      "database_name": "svga-admin",
+      "database_id": "eee93b47-008d-4d08-875d-a9a73aa98b32",
+    },
+  ],
+  // Team und Zielgruppe von Cloudflare Access wie beim Buch-Worker (kein Geheimnis). Ohne eigene
+  // Access-Anwendung auf dieser Adresse bleibt /admin hier gesperrt (worker/zugang.ts prüft das
+  // Zeichen von Access selbst); das Dashboard bleibt unter schach-von-grund-auf.com/admin/.
+  "vars": {
+    "ACCESS_TEAM": "wild-thunder-31ee.cloudflareaccess.com",
+    "ACCESS_AUD": "17695deb8d7418e3f5078ee155779c71532644bc756c2271dc7f4dbcfdad78a0",
+  },
+  // Vorschau-Fassungen anderer Zweige („wrangler preview“), falls der Autor sie einschaltet; sonst
+  // ungenutzt. Gleiche Werte wie oben.
+  "previews": {
+    "vars": {
+      "ACCESS_TEAM": "wild-thunder-31ee.cloudflareaccess.com",
+      "ACCESS_AUD": "17695deb8d7418e3f5078ee155779c71532644bc756c2271dc7f4dbcfdad78a0",
+    },
+    "d1_databases": [
+      {
+        "binding": "ADMIN_DB",
+        "database_name": "svga-admin",
+        "database_id": "eee93b47-008d-4d08-875d-a9a73aa98b32",
+      },
+    ],
+  },
+  "observability": { "enabled": true },
+}

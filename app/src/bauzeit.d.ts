@@ -7,3 +7,9 @@
  * Abhängigkeiten: keine.
  */
 declare const __VEROEFFENTLICHUNG__: boolean;
+/**
+ * Die Fassung, die ohne Angabe in Adresse, Tab und Verweis gilt (pwa/fassung.ts): „voll“ im
+ * gewöhnlichen Bau, „spiel“ im Bau der eigenen Spielseite Chessfare (APP_FASSUNG=spiel, npm-Skript
+ * build:chessfare, docs/spiel/CHESSFARE_WEB.md, Wunsch des Autors 3.12.2026).
+ */
+declare const __STANDARDFASSUNG__: "voll" | "buch" | "spiel";

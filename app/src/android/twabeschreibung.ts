@@ -1,22 +1,35 @@
 // Beschreibung der Android-Apps (Trusted Web Activity) aus dem Web-App-Manifest.
 //
-// Rolle im Gesamtbild: Im Play Store stehen zwei Apps, beide schmale Hüllen um die Web-App unter
-// https://schach-von-grund-auf.com/app/ (Entscheidungen 3.12.2026, docs/ANDROID.md): die Buch-App
-// „Schach von Grund auf“ ohne das Spiel und „Chessfare“, das Schach-Abenteuer allein. Sie
-// unterscheiden sich durch die Fassung in der Startadresse (pwa/fassung.ts, /app/?fassung=spiel).
+// Rolle im Gesamtbild: Im Play Store stehen zwei Apps, beide schmale Hüllen um die Web-App
+// (Entscheidungen 3.12.2026, docs/ANDROID.md): die Buch-App „Schach von Grund auf“ ohne das Spiel
+// unter https://schach-von-grund-auf.com/app/?fassung=buch und „Chessfare“, das Schach-Abenteuer
+// allein, unter der eigenen Spielseite https://chessfare.schach-von-grund-auf.com/app/ (seit
+// 3.12.2026 abends, docs/spiel/CHESSFARE_WEB.md; dort ist „spiel“ die Standardfassung des Baus,
+// pwa/fassung.ts). So hängt Chessfare nicht davon ab, dass das Spiel auf main liegt.
 // Bubblewrap baut jede Hülle aus einer Projektbeschreibung, android/twa-manifest-<fassung>.json.
 // Diese Datei rechnet sie aus dem Manifest der App (src/pwa/manifest.ts) und der Version aus
 // package.json, damit Name, Farben, Symbole und Version nie von Hand nachgezogen werden müssen.
 // Dazu kommt die Datei /.well-known/assetlinks.json, mit der die Domain beide Hüllen als ihre
 // eigenen ausweist (Digital Asset Links); ohne sie zeigt Android eine Adressleiste über der App.
+// Beide Seiten liefern dasselbe dist/ aus, also auch dieselbe Datei mit beiden Apps.
 // Aufruf über skripte/android.mjs; der Test twabeschreibung.test.ts prüft die eingecheckten
 // Beschreibungen.
 
 import { FASSUNG_PARAMETER, PAKETNAMEN, type Appfassung } from "../pwa/fassung";
-import { pwaManifest, type ManifestSymbol, type PwaManifest } from "../pwa/manifest";
+import { pwaManifest, SPIELNAME, type ManifestSymbol, type PwaManifest } from "../pwa/manifest";
 
 /** Domain, unter der die App ausgeliefert wird (Wurzel mit Startseite, App unter /app/). */
 export const DOMAIN = "schach-von-grund-auf.com";
+
+/**
+ * Domain der eigenen Spielseite Chessfare (Worker „chessfare“, wrangler.chessfare.jsonc). Die
+ * einzige Stelle mit dieser Adresse im Code: Bis der Autor eine eigene Domain wählt (etwa
+ * chessfare.de), gilt die kostenlose Subdomain der Buch-Domain (Empfehlung 3.12.2026).
+ */
+export const SPIELDOMAIN = "chessfare.schach-von-grund-auf.com";
+
+/** Domain je App. */
+export const DOMAINS: Readonly<Record<Appfassung, string>> = { buch: DOMAIN, spiel: SPIELDOMAIN };
 
 /** Paketnamen im Play Store je App (pwa/fassung.ts); nach der ersten Veröffentlichung unveränderlich. */
 export { PAKETNAMEN };
@@ -24,11 +37,8 @@ export { PAKETNAMEN };
 /** Die beiden Android-Apps in fester Reihenfolge (Bau, assetlinks.json). */
 export const APPFASSUNGEN: readonly Appfassung[] = ["buch", "spiel"];
 
-/**
- * Name des Spiels, wie er in der App steht (de.json „abenteuer.titel“), für Store-Eintrag und
- * Startbildschirm der Spiel-App. Die Buch-App heißt wie das Manifest.
- */
-export const SPIELNAME = "Chessfare";
+/** Name des Spiels (pwa/manifest.ts), für Store-Eintrag und Startbildschirm der Spiel-App. */
+export { SPIELNAME };
 
 /** Kleinste Android-Version (API 24 = Android 7), Untergrenze von Bubblewrap. */
 export const KLEINSTE_ANDROID_API = 24;
@@ -114,16 +124,9 @@ export function versionscode(version: string): number {
   return code;
 }
 
-/**
- * Symbole der Spiel-App: das Monogramm „C“ aus Ahorn- und Nussbaumfeldern mit goldenem Bauern
- * (Wahl des Autors 28.11.2026, docs/spiel/ENTSCHEIDUNGEN.md), Fassung „holz weich“.
- */
-const SPIELSYMBOL = "/symbole/chessfare-512.png";
-const SPIELSYMBOL_MASKIERBAR = "/symbole/chessfare-maskierbar-512.png";
-
-/** Ganze Adresse eines Pfads der Domain. */
-function adresse(pfad: string): string {
-  return new URL(pfad, `https://${DOMAIN}/`).toString();
+/** Ganze Adresse eines Pfads einer Domain. */
+function adresse(domain: string, pfad: string): string {
+  return new URL(pfad, `https://${domain}/`).toString();
 }
 
 /** Größtes Symbol mit dem gewünschten Zweck („any“ steht auch für ein Symbol ohne Zweck). */
@@ -137,11 +140,18 @@ function symbol(symbole: ManifestSymbol[], zweck: "any" | "maskable"): ManifestS
 }
 
 /**
- * Startadresse einer App: die des Manifests mit der Fassung als Parameter.
- * Beispiel: („spiel“, „/app/“) → „/app/?fassung=spiel“.
+ * Startadresse einer App: die des Manifests, bei der Buch-App mit der Fassung als Parameter.
+ * Beispiel: („buch“, „/app/“) → „/app/?fassung=buch“; („spiel“, „/app/“) → „/app/“, weil die
+ * Spielseite ohne Parameter im Spiel beginnt (Standardfassung ihres Baus).
  */
 export function startadresse(fassung: Appfassung, start: string): string {
+  if (fassung === "spiel") return start;
   return `${start}?${new URLSearchParams({ [FASSUNG_PARAMETER]: fassung }).toString()}`;
+}
+
+/** Das Manifest, aus dem eine App ihre Werte nimmt: Buch-App das der App, Spiel das der Spielseite. */
+function manifestDerApp(fassung: Appfassung): PwaManifest {
+  return pwaManifest(false, fassung === "spiel" ? "spiel" : "voll");
 }
 
 /**
@@ -149,29 +159,29 @@ export function startadresse(fassung: Appfassung, start: string): string {
  *
  * Zweck: android/twa-manifest-<fassung>.json aus dem Manifest der App und ihrer Version rechnen.
  * Warum: Eine Codebasis; beide Hüllen übernehmen Farben, Symbole und Ausrichtung der Web-App und
- * unterscheiden sich nur in Paketname, Name und Fassung der Startadresse.
+ * unterscheiden sich in Paketname, Domain, Manifest (Name, Symbole) und Startadresse.
  * Eingaben: Fassung der App („buch“ oder „spiel“), Version aus package.json, bisherige
  * Fingerabdrücke dieser App (bleiben erhalten), auf Wunsch ein anderes Manifest (Tests).
  * Ausgabe: die Beschreibung, bereit für JSON.stringify.
- * Beispiel: („spiel“, „0.3.84“) ergibt Paket „com.schachvongrundauf.chessfare“, Name „Chessfare“,
- * Startadresse „/app/?fassung=spiel“, appVersionCode 3084.
+ * Beispiel: („spiel“, „0.3.84“) ergibt Paket „com.schachvongrundauf.chessfare“, Host
+ * „chessfare.schach-von-grund-auf.com“, Name „Chessfare“, Startadresse „/app/“, appVersionCode 3084.
  * Sonderfälle: Immer das Manifest der Leserfassung, nie das der Beta. Benachrichtigungen bleiben
  * aus, weil die App keine sendet (sonst fragte Android nach einer Berechtigung, die
- * Datensicherheitsangabe im Play Store würde länger). Die Spiel-App trägt ihr eigenes Symbol
- * (Chessfare-Monogramm), die Buch-App das des Manifests.
+ * Datensicherheitsangabe im Play Store würde länger). Die Spiel-App trägt die Symbole der
+ * Spielseite (Chessfare-Monogramm), die Buch-App die der App.
  */
 export function twaBeschreibung(
   fassung: Appfassung,
   version: string,
   fingerabdruecke: Fingerabdruck[] = [],
-  manifest: PwaManifest = pwaManifest(false),
+  manifest: PwaManifest = manifestDerApp(fassung),
 ): TwaBeschreibung {
-  const spiel = fassung === "spiel";
+  const domain = DOMAINS[fassung];
   return {
     packageId: PAKETNAMEN[fassung],
-    host: DOMAIN,
-    name: spiel ? SPIELNAME : manifest.name,
-    launcherName: spiel ? SPIELNAME : manifest.short_name,
+    host: domain,
+    name: manifest.name,
+    launcherName: manifest.short_name,
     display: manifest.display,
     themeColor: manifest.theme_color,
     themeColorDark: manifest.theme_color,
@@ -182,10 +192,8 @@ export function twaBeschreibung(
     backgroundColor: manifest.background_color,
     enableNotifications: false,
     startUrl: startadresse(fassung, manifest.start_url),
-    iconUrl: adresse(spiel ? SPIELSYMBOL : symbol(manifest.icons, "any").src),
-    maskableIconUrl: adresse(
-      spiel ? SPIELSYMBOL_MASKIERBAR : symbol(manifest.icons, "maskable").src,
-    ),
+    iconUrl: adresse(domain, symbol(manifest.icons, "any").src),
+    maskableIconUrl: adresse(domain, symbol(manifest.icons, "maskable").src),
     splashScreenFadeOutDuration: AUSBLENDEN_MS,
     // Nur ein Vorschlag für lokale Bauten des Autors; der Schlüssel selbst liegt nie im Repository.
     signingKey: { path: "./android.keystore", alias: "android" },
@@ -193,14 +201,14 @@ export function twaBeschreibung(
     appVersionCode: versionscode(version),
     shortcuts: [],
     generatorApp: "app/skripte/android.mjs",
-    webManifestUrl: adresse("/manifest.webmanifest"),
+    webManifestUrl: adresse(domain, "/manifest.webmanifest"),
     fallbackType: "customtabs",
     features: {},
     alphaDependencies: { enabled: false },
     enableSiteSettingsShortcut: true,
     isChromeOSOnly: false,
     isMetaQuest: false,
-    fullScopeUrl: adresse(manifest.scope),
+    fullScopeUrl: adresse(domain, manifest.scope),
     minSdkVersion: KLEINSTE_ANDROID_API,
     orientation: manifest.orientation,
     fingerprints: fingerabdruecke,

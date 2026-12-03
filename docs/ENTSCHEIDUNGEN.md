@@ -8626,3 +8626,17 @@ bei denen nichts „nicht geprüft“ ist. App-Punkte mit „nicht geprüft“ b
   Speicher ist gewollt: ein Leser, ein Stand, eine Datensicherung. assetlinks.json enthält einen
   Eintrag je App; der Workflow „Android bauen“ baut beide als Matrix. Nebenbei behoben: Bubblewrap
   liest den Versionsnamen unter `appVersion` (vorher blieb versionName leer).
+
+## Chessfare als eigene Web-App (3.12.2026 abends, Wunsch des Autors)
+
+- Zweiter Cloudflare-Worker „chessfare“ aus derselben Codebasis (`app/wrangler.chessfare.jsonc`,
+  `npm run build:chessfare` mit `APP_FASSUNG=spiel`). Dort ist „spiel“ die Fassung ohne Parameter;
+  Manifest, Titel und Symbole sind die von Chessfare („holz weich“). Unter / steht eine schlichte
+  Spielseite mit „Spielen“, Impressum und Datenschutz statt einer reinen Weiterleitung
+  (Pflichtangaben erreichbar). Gleiche Datenbank und gleiches Access wie die App, damit Meldungen im
+  selben Dashboard landen; kein Cron im zweiten Worker (die Wochenmail käme sonst doppelt).
+  Produktionszweig vorerst beta. Adresse vorerst chessfare.schach-von-grund-auf.com (Rückfrage
+  N2900, eine Stelle: `SPIELDOMAIN`). Die Android-App Chessfare zeigt seither auf diese Adresse
+  (/app/ ohne Parameter) und hängt nicht mehr davon ab, dass das Spiel auf main liegt; Folge:
+  getrennter Speicher von der Buch-App, Übertrag über die Sicherung. Anleitung
+  `docs/spiel/CHESSFARE_WEB.md`.

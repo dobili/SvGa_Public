@@ -53,18 +53,40 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 - [ ] N2898. **Zwei Android-Apps statt einer (3.12.2026, dein Wunsch):** „Schach von Grund auf“
       (Buch-App, das Spiel ist darin nirgends zu sehen) und „Chessfare“ (startet direkt im
       Schach-Abenteuer über Titelbild und Hauptmenü, ohne Leiste und ohne „Zurück zur App“; die
-      Zurück-Taste schließt die App). Beide sind dieselbe Web-App mit einem Parameter in der
-      Startadresse; Browser und installierte Web-App bleiben wie bisher. Beide Apps teilen sich auf
-      dem Gerät den Speicher (Spielstände, Lernstand, Einstellungen sind in beiden dieselben). Schon
-      umgesetzt, GitHub baut beide nebeneinander. Wichtig: Chessfare zeigt nur, was auf
-      schach-von-grund-auf.com/app/ (main) liegt; vor dem Store-Eintrag des Spiels muss das Spiel
-      auf main sein (hängt mit N2896 zusammen; die Buch-App blendet das Spiel ohnehin aus). In der
+      Zurück-Taste schließt die App; Symbol: dein „C“ aus Holzfeldern mit goldenem Bauern). Die
+      Buch-App zeigt auf schach-von-grund-auf.com, Chessfare auf die eigene Spielseite (siehe
+      N2899, N2900); damit muss das Spiel für den Store-Eintrag nicht auf main sein, und beide
+      Apps haben getrennte Spielstände. Schon umgesetzt, GitHub baut beide nebeneinander. In der
       Play Console zwei Apps anlegen; bei einem privaten Konto braucht jede ihren eigenen
       geschlossenen Test (12 Tester, 14 Tage). Die Fingerabdrücke danach je App an Claude
-      schicken. **Rückfrage 1:** Paketname der Spiel-App com.schachvongrundauf.chessfare?
-      Empfehlung: so lassen; nach der ersten Veröffentlichung nicht mehr änderbar. Chessfare trägt
-      dein gewähltes Symbol vom 28.11. (Monogramm „C“ aus Holzfeldern mit goldenem Bauern). **Antwort:**
-      „N2898 ok“ oder andere Namen.
+      schicken. **Rückfrage:** Paketname der Spiel-App com.schachvongrundauf.chessfare?
+      Empfehlung: so lassen; nach der ersten Veröffentlichung nicht mehr änderbar. **Antwort:**
+      „N2898 ok“ oder ein anderer Name.
+- [ ] N2899. **Chessfare als eigene Web-App einrichten (Cloudflare, einmalig, etwa 10 Minuten):**
+      (1) Cloudflare › Workers & Pages › „Create“ › „Import a repository“ › dobili/SvGa_Public.
+      (2) Project name „chessfare“, Production branch „beta“, Path „app“, Build command
+      „npm ci && npm run build:chessfare“, Deploy command „npx wrangler deploy --config
+      wrangler.chessfare.jsonc“; Builds anderer Zweige aus. (3) Unter Settings dieselben Variablen
+      und Geheimnisse wie beim Worker „schach-von-grund-auf“ eintragen, mit denselben Werten: für
+      den Bau NODE_VERSION und GRAFIK_TOKEN, für den Worker TURNSTILE_SECRET, RESEND_KEY, MAIL_AN,
+      MAIL_VON, BERICHT_SCHLUESSEL (soweit dort gesetzt). (4) Settings › „Domains & Routes“ ›
+      „Add“ › „Custom domain“: chessfare.schach-von-grund-auf.com. (5) Soll das Spiel noch nicht
+      öffentlich sein: Zero Trust › Access › Application für diese Adresse, nur deine E-Mail (wie
+      bei der Beta); vor dem Play Store wieder entfernen, sonst kommt die Android-App nicht durch.
+      (6) Prüfen: Die Adresse zeigt eine Seite mit dem „C“ und „Spielen“; „Spielen“ startet das
+      Titelbild von Chessfare. Am Handy „Zum Startbildschirm“: Name „Chessfare Beta“ (solange sie
+      aus beta baut). Eigener Speicher: Spielstände der Beta sind dort nicht. Übertrag: in der
+      Beta Profil › Einstellungen › „Deine Daten“ › Sicherung speichern; im Browser
+      chessfare.schach-von-grund-auf.com/app/?fassung=voll öffnen, dort Profil › Einstellungen ›
+      „Deine Daten“ › einspielen. Jeder Push auf beta aktualisiert die Spielseite wie die Beta.
+      **Antwort:** „N2899 ok“ oder was nicht klappt.
+- [ ] N2900. **Adresse der Spielseite:** chessfare.schach-von-grund-auf.com oder eigene Domain?
+      Empfehlung: die Unteradresse; sie kostet nichts, ist sofort eingerichtet und braucht keine
+      zweite Domainverwaltung. Schon umgesetzt: Spielseite und Android-App Chessfare zeigen
+      darauf; Widerspruch genügt. Eine eigene Domain wie chessfare.de geht später (kaufen, bei
+      Cloudflare eintragen, eine Zeile im Code). Aber jede Adresse ist für Browser und Handy eine
+      eigene App mit eigenem Speicher; wer unter der alten installiert hat, müsste umziehen. Am
+      besten festlegen, bevor echte Leser spielen. **Antwort:** „N2900 ok“ oder die Domain.
 - [ ] N2897. **Held vor und hinter Pavillon und Bahnhof Riverton (0.3.85):** Am Pavillon in
       Riverton innen am schrägen Geländer entlanggehen, dann am Bahnhof hinter dem Uhrturm
       vorbei. Der Held verschwindet nicht unter Zaun oder Turm, wenn er davor steht, und liegt

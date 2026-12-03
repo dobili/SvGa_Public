@@ -11,8 +11,10 @@ import type { Appfassung } from "../pwa/fassung";
 import {
   APPFASSUNGEN,
   assetLinks,
+  DOMAIN,
   normiereFingerabdruck,
   PAKETNAMEN,
+  SPIELDOMAIN,
   twaBeschreibung,
   versionscode,
   type TwaBeschreibung,
@@ -109,26 +111,26 @@ describe("twaBeschreibung", () => {
     expect(beschreibung.appVersion).toBe("0.3.84");
   });
 
-  it("Spiel-App: eigenes Paket, Name des Spiels, Start in der Fassung „spiel“", () => {
+  it("Spiel-App: eigenes Paket, Name des Spiels, Start auf der eigenen Spielseite", () => {
     expect(spiel.packageId).toBe("com.schachvongrundauf.chessfare");
     expect(spiel.name).toBe("Chessfare");
     expect(spiel.launcherName).toBe("Chessfare");
-    expect(spiel.startUrl).toBe("/app/?fassung=spiel");
-    expect(spiel.host).toBe(beschreibung.host);
-    expect(spiel.fullScopeUrl).toBe(beschreibung.fullScopeUrl);
+    // Die Spielseite beginnt ohne Parameter im Spiel (Standardfassung ihres Baus).
+    expect(spiel.startUrl).toBe("/app/");
+    expect(spiel.host).toBe(SPIELDOMAIN);
+    expect(beschreibung.host).toBe(DOMAIN);
+    expect(spiel.fullScopeUrl).toBe(`https://${SPIELDOMAIN}/`);
+    expect(spiel.webManifestUrl).toBe(`https://${SPIELDOMAIN}/manifest.webmanifest`);
     expect(spiel.appVersionCode).toBe(beschreibung.appVersionCode);
   });
 
   it("zeigt auf Symbole, die die Website ausliefert", () => {
-    for (const adresse of [
-      beschreibung.iconUrl,
-      beschreibung.maskableIconUrl,
-      spiel.iconUrl,
-      spiel.maskableIconUrl,
-    ]) {
-      const url = new URL(adresse);
-      expect(url.host).toBe(beschreibung.host);
-      expect(existsSync(`${OEFFENTLICH}${url.pathname}`), url.pathname).toBe(true);
+    for (const app of [beschreibung, spiel]) {
+      for (const adresse of [app.iconUrl, app.maskableIconUrl]) {
+        const url = new URL(adresse);
+        expect(url.host).toBe(app.host);
+        expect(existsSync(`${OEFFENTLICH}${url.pathname}`), url.pathname).toBe(true);
+      }
     }
     expect(beschreibung.maskableIconUrl).toContain("maskierbar");
     // Die Spiel-App trägt das Chessfare-Monogramm (Wahl des Autors 28.11.2026), nicht den Springer.

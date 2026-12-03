@@ -9,7 +9,9 @@
 //   1. Parameter der Startadresse, etwa /app/?fassung=spiel (startUrl der Hülle);
 //   2. die im Sitzungsspeicher des Tabs gemerkte Fassung (nach einem Neuladen, wenn ein Sprung
 //      wie „#abb-6.20“ die Adresse schon gekürzt hat);
-//   3. der Verweis `android-app://<Paketname>`, den Android beim Start aus einer Hülle setzt.
+//   3. der Verweis `android-app://<Paketname>`, den Android beim Start aus einer Hülle setzt;
+//   4. die Standardfassung des Baus: „voll“, auf der eigenen Spielseite Chessfare „spiel“
+//      (Bau mit APP_FASSUNG=spiel, docs/spiel/CHESSFARE_WEB.md, seit 3.12.2026 abends).
 // Warum sessionStorage und nicht localStorage: Beide Hüllen laufen in Chrome auf derselben
 // Herkunft und teilen sich den Gerätespeicher; eine dort gemerkte Fassung liefe in die andere App
 // über. Der Sitzungsspeicher gehört nur zum Tab der jeweiligen Hülle.
@@ -40,6 +42,14 @@ const SITZUNGSSCHLUESSEL = "svga.fassung";
 const ANDROID_VERWEIS = "android-app://";
 
 const FASSUNGEN: readonly Fassung[] = ["voll", "buch", "spiel"];
+
+/**
+ * Fassung ohne jede Angabe: im gewöhnlichen Bau „voll“, im Bau der Spielseite „spiel“ (Vite setzt
+ * `__STANDARDFASSUNG__` aus APP_FASSUNG, vite.config.ts). Ohne Vite (skripte/android.mjs bündelt
+ * diese Datei mit esbuild) fehlt die Konstante; dann „voll“.
+ */
+export const STANDARDFASSUNG: Fassung =
+  typeof __STANDARDFASSUNG__ === "undefined" ? "voll" : __STANDARDFASSUNG__;
 
 /** Ist der Text eine bekannte Fassung? */
 function istFassung(wert: string | null): wert is Fassung {
@@ -75,13 +85,14 @@ export interface Fassungsquellen {
  * Beispiel: `{ suche: "?fassung=spiel", gemerkt: null, verweis: "" }` → „spiel“;
  * `{ suche: "", gemerkt: null, verweis: "android-app://com.schachvongrundauf.app/" }` → „buch“.
  * Sonderfälle: Ein unbekannter Wert („?fassung=zauber“) zählt nicht, die nächste Quelle gilt;
- * ohne jede Angabe „voll“ wie bisher.
+ * ohne jede Angabe die Standardfassung (`standard`, sonst „voll“ wie bisher; auf der Spielseite
+ * Chessfare „spiel“, damit /app/ dort ohne Parameter gleich ins Abenteuer führt).
  */
-export function fassungAus(quellen: Fassungsquellen): Fassung {
+export function fassungAus(quellen: Fassungsquellen, standard: Fassung = "voll"): Fassung {
   const ausAdresse = new URLSearchParams(quellen.suche).get(FASSUNG_PARAMETER);
   if (istFassung(ausAdresse)) return ausAdresse;
   if (istFassung(quellen.gemerkt)) return quellen.gemerkt;
-  return fassungAusVerweis(quellen.verweis) ?? "voll";
+  return fassungAusVerweis(quellen.verweis) ?? standard;
 }
 
 /** Liest den Sitzungsspeicher; gesperrt (privates Fenster, Test) → null. */
@@ -108,18 +119,23 @@ let erkannt: Fassung | null = null;
 
 /**
  * Die Fassung dieser Seite, beim ersten Aufruf erkannt und gemerkt.
- * Beispiel: in der Hülle „Chessfare“ (Start /app/?fassung=spiel) → „spiel“.
- * Sonderfall: ohne Browser (Node-Tests ohne window) „voll“.
+ * Beispiel: in der Hülle „Chessfare“ (Start /app/?fassung=spiel) → „spiel“; auf der Spielseite
+ * Chessfare unter /app/ ohne Parameter ebenfalls „spiel“.
+ * Sonderfall: ohne Browser (Node-Tests ohne window) die Standardfassung des Baus. Gemerkt wird
+ * nur eine Fassung, die von ihr abweicht (sonst trüge sie nichts bei).
  */
 export function fassung(): Fassung {
   if (erkannt) return erkannt;
-  if (typeof window === "undefined") return "voll";
-  erkannt = fassungAus({
-    suche: window.location.search,
-    gemerkt: liesGemerkt(),
-    verweis: typeof document === "undefined" ? "" : document.referrer,
-  });
-  if (erkannt !== "voll") merke(erkannt);
+  if (typeof window === "undefined") return STANDARDFASSUNG;
+  erkannt = fassungAus(
+    {
+      suche: window.location.search,
+      gemerkt: liesGemerkt(),
+      verweis: typeof document === "undefined" ? "" : document.referrer,
+    },
+    STANDARDFASSUNG,
+  );
+  if (erkannt !== STANDARDFASSUNG) merke(erkannt);
   return erkannt;
 }
 

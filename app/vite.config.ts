@@ -19,6 +19,8 @@ import {
 import type { Trainingsseite } from "./src/startseite/trainingsseiten";
 import { eingebetteteSkripte, sicherheitsregel } from "./src/startseite/csp";
 import { pwaManifest } from "./src/pwa/manifest";
+import type { Fassung } from "./src/pwa/fassung";
+import { seiteImBau } from "./src/startseite/spielbau";
 
 /** App-Version aus package.json, sichtbar in den Einstellungen (Konzept Abschnitt 14.1). */
 const paket = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")) as {
@@ -196,11 +198,41 @@ function ohneOrtWasm(): Plugin {
 const BETA =
   typeof process.env.WORKERS_CI_BRANCH === "string" && process.env.WORKERS_CI_BRANCH !== "main";
 
+/**
+ * Standardfassung des Baus (pwa/fassung.ts): ohne Angabe „voll“; APP_FASSUNG=spiel baut die eigene
+ * Spielseite Chessfare (npm run build:chessfare, docs/spiel/CHESSFARE_WEB.md, Wunsch des Autors
+ * 3.12.2026). Ein Tippfehler bricht den Bau ab, statt still die Buch-App zu bauen.
+ */
+function standardfassung(): Fassung {
+  const wert = process.env.APP_FASSUNG ?? "voll";
+  if (wert === "voll" || wert === "buch" || wert === "spiel") return wert;
+  throw new Error(`APP_FASSUNG „${wert}“ unbekannt (erlaubt: voll, buch, spiel)`);
+}
+const FASSUNG = standardfassung();
+
+/**
+ * Im Spielbau: / zeigt die Spielseite Chessfare, /app/ heißt Chessfare (src/startseite/spielbau.ts).
+ * Läuft vor texteInHtml, damit die Texte der Vorlage aus de.json eingesetzt werden.
+ */
+function spielseiten(): Plugin {
+  const vorlage = new URL("./src/startseite/chessfare.html", import.meta.url);
+  return {
+    name: "spielseiten",
+    transformIndexHtml: {
+      order: "pre",
+      handler: (html, kontext) =>
+        seiteImBau(FASSUNG, kontext.path, html, () => readFileSync(vorlage, "utf8")),
+    },
+  };
+}
+
 export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify(paket.version),
     // Fassung für die Leser (AP 17): ohne Aufgabenseite des Autors und ohne englische Vorschau.
     __VEROEFFENTLICHUNG__: JSON.stringify(process.env.VEROEFFENTLICHUNG === "1"),
+    // Fassung ohne Angabe in der Adresse: „spiel“ auf der Spielseite Chessfare (APP_FASSUNG).
+    __STANDARDFASSUNG__: JSON.stringify(FASSUNG),
   },
   // Maia rechnet seit 0.3.39 in einem eigenen Worker (engine/maiaWorker.ts). Er lädt
   // onnxruntime-web erst bei Bedarf nach (dynamischer Import), das geht nur als ES-Modul; die
@@ -229,6 +261,7 @@ export default defineConfig({
   },
   plugins: [
     ohneOrtWasm(),
+    spielseiten(),
     texteInHtml(),
     versionsdatei(),
     sicherheitsregelDatei(),
@@ -262,8 +295,8 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: GROESSTE_DATEI_BYTES,
       },
       // Das Manifest steht seit 3.12.2026 in src/pwa/manifest.ts, weil die Android-Fassung
-      // (docs/ANDROID.md) dieselben Werte nutzt.
-      manifest: pwaManifest(BETA),
+      // (docs/ANDROID.md) dieselben Werte nutzt; im Spielbau das Manifest von Chessfare.
+      manifest: pwaManifest(BETA, FASSUNG),
       devOptions: { enabled: false },
     }),
   ],

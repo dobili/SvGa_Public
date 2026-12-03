@@ -3,7 +3,9 @@
 Warum: Die Prüfung ``pipeline.abenteuer.inkbesuche`` muss wissen, welche Zeilen eines Dialogs von
 einem Startknoten aus vor einer Bedingung durchlaufen sein können. Dafür genügt ein einfacher Leser,
 kein voller Ink-Parser: Er kennt Knoten (``== name ==``), Stitches (``= name``), Labels
-(``- (name)``, ``* (name)``), Wahlen, Sammler, mehrzeilige Blöcke in geschweiften Klammern,
+(``- (name)``, ``* (name)``), Wahlen, Sammler, mehrzeilige Blöcke in geschweiften Klammern mit
+ihren Zweigen (``{bed: … - else: … }``, ``{ - a: … - b: … }``, ``{x: - 1: … - 2: … }``, auch
+verschachtelt: jeder Zweig läuft an seinem Ende hinter das ``}``, nicht in den nächsten Zweig),
 Umleitungen (``-> ziel``), Tunnel (``-> ziel ->`` und ``->->``) und Aufrufe von Ink-Funktionen.
 
 Der Fluss ist ein Graph über die Zeilen einer Datei (Nachfolger je Zeile). Er ist bewusst einfach:
@@ -32,6 +34,9 @@ KETTE = re.compile(r"(?:->\s*(?:[\w.]+(?:\([^()]*\))?)?\s*)+")
 KETTENGLIED = re.compile(r"->\s*([\w.]+)?")
 FADEN = re.compile(r"<-\s*([\w.]+)")
 AUFRUF = re.compile(r"\b(\w+)\s*\(")
+# Zweig eines mehrzeiligen Blocks („- bedingung:“, „- else:“, „- 1:“), keine Umleitung „->“.
+FALL = re.compile(r"^\s*-(?!>)")
+SONST = re.compile(r"^\s*-\s*else\s*:")
 ENDEN = ("END", "DONE")
 
 
@@ -61,6 +66,7 @@ class Fluss:
     funktionen: set[str] = field(default_factory=set)  # Ink-Funktionen und EXTERNAL
     namen: dict[tuple[str, ...], int] = field(default_factory=dict)  # (knoten[, stitch][, label])
     luecken: list[str] = field(default_factory=list)  # was der Leser nicht versteht
+    bloecke: dict[int, int] = field(default_factory=dict)  # Kopf eines Blocks → Zeile mit „}“
 
 
 def ohne_kommentar(text: str) -> str:
@@ -80,6 +86,9 @@ def lies(quelle: str) -> Fluss:
     """
     fluss = Fluss()
     _lies_zeilen(quelle, fluss)
+    for index, zeile in enumerate(fluss.zeilen):
+        if zeile.kopf is not None:
+            fluss.bloecke[zeile.kopf] = index  # die letzte Zeile mit diesem Kopf trägt das „}“
     for index in range(len(fluss.zeilen)):
         fluss.nachfolger[index] = _nachfolger(fluss, index)
     _verbinde_bloecke(fluss)
@@ -264,9 +273,13 @@ def _im_selben_abschnitt(a: Zeile, b: Zeile) -> bool:
 def weiter(fluss: Fluss, index: int) -> set[int]:
     """Wohin der Fluss läuft, wenn der Inhalt der Zeile zu Ende ist.
 
-    Ausgabe: höchstens eine Zeile. Am Ende eines Wahlinhalts ist das der nächste Sammler, sonst
-    die nächste Zeile. Sonderfälle: Nur ein leerer Knotenkopf läuft in seinen ersten Stitch; am
-    Ende eines Stitches oder Knotens endet der Fluss.
+    Ausgabe: höchstens eine Zeile. Am Ende eines Wahlinhalts ist das der nächste Sammler, am Ende
+    eines Zweigs in einem mehrzeiligen Block (die nächste Zeile ist ``- else:`` oder ein anderer
+    Fall desselben Blocks) die Zeile mit dem schließenden ``}``, sonst die nächste Zeile.
+    Beispiel: In ghost-town-aussen.ink (``grab_erstes``) läuft „Pruitt. Ich bin die
+    Einwohnerzahl.“ nicht in den Zweig ``- else:``, sondern hinter den Block.
+    Sonderfälle: Nur ein leerer Knotenkopf läuft in seinen ersten Stitch; am Ende eines Stitches
+    oder Knotens endet der Fluss.
     """
     zeilen = fluss.zeilen
     if index + 1 >= len(zeilen):
@@ -274,6 +287,8 @@ def weiter(fluss: Fluss, index: int) -> set[int]:
     zeile, naechste = zeilen[index], zeilen[index + 1]
     if naechste.art == "knoten" or (naechste.art == "stitch" and zeile.art != "knoten"):
         return set()
+    if naechste.kopf not in (None, index) and FALL.match(naechste.text):
+        return {fluss.bloecke[naechste.kopf]}
     if naechste.art == "wahl" and zeile.ebene >= naechste.tiefe:
         return _naechster_sammler(fluss, index + 1)
     return {index + 1}
@@ -308,13 +323,18 @@ def _naechste_wahl(fluss: Fluss, index: int) -> int | None:
 
 
 def _verbinde_bloecke(fluss: Fluss) -> None:
-    """Der Kopf eines mehrzeiligen Blocks führt zu jedem Fall (``- bedingung:``) und zum Ende."""
+    """Der Kopf eines mehrzeiligen Blocks führt zu jedem Fall (``- bedingung:``) und zum Ende.
+
+    Warum: Ink nimmt genau einen Zweig, dessen Bedingung zutrifft, oder keinen. Mit ``- else:``
+    gibt es keinen Weg am Block vorbei, der Kopf führt dann nicht direkt zum ``}``. Der erste
+    Zweig von ``{bedingung:`` steht ohne Strich gleich unter dem Kopf (Nachfolger über weiter).
+    """
+    mit_sonst = {z.kopf for z in fluss.zeilen if z.kopf is not None and SONST.match(z.text)}
     for index, zeile in enumerate(fluss.zeilen):
         if zeile.kopf is None:
             continue
-        ist_fall = re.match(r"^\s*-(?!>)", zeile.text) is not None
-        ist_ende = index + 1 >= len(fluss.zeilen) or fluss.zeilen[index + 1].kopf != zeile.kopf
-        if ist_fall or ist_ende:
+        ist_ende = fluss.bloecke[zeile.kopf] == index
+        if FALL.match(zeile.text) or (ist_ende and zeile.kopf not in mit_sonst):
             fluss.nachfolger[zeile.kopf].add(index)
 
 

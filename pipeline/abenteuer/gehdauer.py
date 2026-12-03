@@ -62,12 +62,9 @@ HINWEIS_MS = 8000
 UEBERSICHT_MS = 5000
 
 # Schlüssel „Datei.Knoten:wer>ziel@Karte“ → Grund.
-GEPRUEFT: dict[str, str] = {
-    "ghost-town-aussen.grab_erstes:pruittAussen>held@ghostTown.aussen": (
-        "Beide Zweige von {not pruittGetroffen: … - else: …} bringen Pruitt rennend her (je 6 s); "
-        "der Ink-Leser (inkfluss.py) kennt kein „- else:“ und rechnet auch den Weg an beiden vorbei"
-    ),
-}
+# Der frühere Eintrag zu Pruitt am Grab (ghost-town-aussen.grab_erstes) entfiel am 3.12.2026: Der
+# Ink-Leser trennt die Zweige von {… - else: …} und führt nicht mehr am Block vorbei.
+GEPRUEFT: dict[str, str] = {}
 
 
 @dataclass

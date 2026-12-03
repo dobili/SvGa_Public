@@ -25,7 +25,7 @@ import sys
 from dataclasses import dataclass
 
 from pipeline.abenteuer.ansprechziel import Ziel, alle_ziele, ist_figur, lies
-from pipeline.abenteuer.inkfluss import Fluss
+from pipeline.abenteuer.inkfluss import FALL, Fluss, Zeile
 from pipeline.abenteuer.inkfluss import lies as lies_ink
 from pipeline.abenteuer.kartenbau import INHALTE
 from pipeline.abenteuer.ortstreue_ink import ist_abseits
@@ -70,6 +70,9 @@ GEPRUEFT: dict[str, str] = {
     "Zeile stimmt also auch, wenn er den Helden anspricht.",
     "riverton-pavillon:slick_nach_sieg:Eine bessere Nadel": "„Die Treppe zählt genauso“ heißt: Sie "
     "gilt so viel wie der Pavillon; keine Tätigkeit an einem Platz.",
+    "capital-arena-halle:finale_angebot:Auf der Bühne steht ein einziger Tisch": "Auf der Bühne steht "
+    "ein Tisch, keine Figur; {rivale} kommt erst in der nächsten Zeile dazu (gefunden, seit der "
+    "Ink-Leser die Zweige trennt, 3.12.2026).",
 }
 
 
@@ -119,6 +122,17 @@ def erledigt(fluss: Fluss, index: int) -> bool:
     return any(VARIABLE in t for t in (zeile.text, vorher, kopf))
 
 
+def fallinhalt(zeile: Zeile) -> str:
+    """Der Text einer Zeile ohne die Bedingung eines Zweigs (``- bedingung: Text`` → ``Text``).
+
+    Warum: Die Bedingung liest der Spieler nicht; sonst zählte ``- nadelRiverton > …: -> …`` als
+    Textzeile (riverton-pavillon.ink, ``slick``), seit der Ink-Leser die Zweige trennt (3.12.2026).
+    """
+    if zeile.kopf is not None and FALL.match(zeile.text):
+        return zeile.text.partition(":")[2]
+    return zeile.text
+
+
 def erste_zeilen(fluss: Fluss, start: int) -> set[int]:
     """Die ersten ``ERSTE_ZEILEN`` Textzeilen je Weg ab ``start``, bis zur ersten Wahl."""
     gefunden: set[int] = set()
@@ -132,7 +146,7 @@ def erste_zeilen(fluss: Fluss, start: int) -> set[int]:
         zeile = fluss.zeilen[index]
         if zeile.art == "wahl":
             continue
-        text = ist_text(zeile.text) and zeile.art not in ("knoten", "stitch", "deklaration")
+        text = ist_text(fallinhalt(zeile)) and zeile.art not in ("knoten", "stitch", "deklaration")
         if text:
             gefunden.add(index)
         offen += [(folge, zahl + int(text)) for folge in fluss.nachfolger.get(index, set())]

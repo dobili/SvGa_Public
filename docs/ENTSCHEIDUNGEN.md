@@ -8598,3 +8598,12 @@ bei denen nichts „nicht geprüft“ ist. App-Punkte mit „nicht geprüft“ b
   Kamerarechnung von sichtbarkeit.py gemessen. Die Obergrenze im Dauertest ist jetzt 0: Neue
   Stellen bekommen einen Schwenk oder einen Grund.
 
+## Heldtiefe nach sichtbaren Umrissen (3.12.2026, 0.3.85)
+
+- Ob ein Möbel den Helden deckt, entscheiden die sichtbaren Umrisse von Möbelbild und Heldenbild,
+  nicht ihre Rahmen mit durchsichtigem Rand (Spiel: sitzumriss.ts; Test: deckrahmen.json). Ein
+  Restteil neben Teilbereichen ohne Sperre in den Spalten des Helden urteilt mit dem ganzen Bild.
+  Die schrägen Pavillongeländer in Riverton haben Teilbereiche entlang der Schräge.
+  Widersprüche 2512 → 866; der Rest sind echte Nachbarschaften, die nur ein Umstellen der Szene
+  löst.
+

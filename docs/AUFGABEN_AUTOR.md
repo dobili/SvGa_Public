@@ -50,6 +50,10 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Zuerst: die 15 wichtigsten
 
+- [ ] N2897. **Held vor und hinter Pavillon und Bahnhof Riverton (0.3.85):** Am Pavillon in
+      Riverton innen am schrägen Geländer entlanggehen, dann am Bahnhof hinter dem Uhrturm
+      vorbei. Der Held verschwindet nicht unter Zaun oder Turm, wenn er davor steht, und liegt
+      nicht über dem Turm, wenn er dahinter steht. **Antwort:** „N2897 ok“ oder was auffällt.
 - [ ] N2896. **Reiter „Abenteuer“ vor dem Schritt nach main (3.12.2026):** Seit dem 27.11. steht
       der Reiter „Abenteuer“ in jeder Fassung außer der Leserfassung in der Leiste, also auch in
       dem Bau, den main bei Cloudflare erzeugt. Kommt beta so nach main, sieht jeder Leser das

@@ -44,7 +44,7 @@ import { stelleFigurenAuf } from "./figurenaufstellung";
 import { richteGefolgeEin } from "./gefolgeschicht";
 import { sitzmoebelAus } from "./sitzplatz";
 import { LIEGT } from "./sitzrichtung";
-import { moebelbildMerker, sichtbarMesser } from "./sitzumriss";
+import { moebelbildMerker, sichtbarImSprite, sichtbarMesser } from "./sitzumriss";
 import { erscheineAlsGeist } from "./geisterscheinung";
 import type { Fuehrungszugang, Heldfuehrung } from "./fuehrungsschicht";
 import { Gangartsteuerung } from "./gangart";
@@ -177,7 +177,7 @@ export class Oberweltszene extends Phaser.Scene {
     faerbeJahreszeitlich(this, teileJeTextur(liste), this.daten.jahreszeit ?? null, tiledkarte);
     richteMoebelrahmenEin(this, liste);
     const sitze = sitzmoebelAus(liste, KACHEL, sichtbarMesser(this)); // sitzplatz.ts, sitzumriss.ts
-    this.tiefen = tiefenmoebelAus(liste, KACHEL); // Held und Stehende (figurenaufstellung.ts)
+    this.tiefen = tiefenmoebelAus(liste, KACHEL, sichtbarMesser(this)); // Held, Stehende (sichtbar)
     // Mit den feinen Sperren der Karte (feinsperren.ts); vor den Figuren, für den Vordergrund.
     const moebel = stelleMoebelAuf(this, liste, KACHEL, this.daten.karte, moebelbildMerker(this));
     const sperrkarte = baueSperrkarte(karte, feste, moebel, KACHEL);
@@ -322,9 +322,9 @@ export class Oberweltszene extends Phaser.Scene {
       const { zelle, stand } = this.sperren;
       bewegeHeld(this.held, zug.richtung, tempo, delta, KACHEL, zelle, stand.punkt);
     }
-    const richtung = zug?.blick ?? null;
-    if (!this.held.getData(LIEGT)) setzeHeldtiefe(this.held, this.tiefen, KACHEL); // liegend: Führung
-    this.kamerafuehrung?.schritt(delta, richtung, { x: this.held.x, y: this.held.y });
+    const umriss = sichtbarImSprite(this.held); // liegend: Führung, sonst sichtbarer Held
+    if (!this.held.getData(LIEGT)) setzeHeldtiefe(this.held, this.tiefen, KACHEL, umriss);
+    this.kamerafuehrung?.schritt(delta, zug?.blick ?? null, { x: this.held.x, y: this.held.y });
     this.toenungsschicht?.folge(this.held.x, this.held.y);
     // Während eines geführten Wegs löst der Held nichts aus (keine Tür, kein Gespräch).
     if (!this.fuehrung) this.meldeAusloeser();

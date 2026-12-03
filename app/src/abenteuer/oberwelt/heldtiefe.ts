@@ -15,8 +15,11 @@
  * und bleibt unter denen, hinter denen er steht.
  * Bäume (Krone über dem Stamm) und Möbel ohne Kollision behalten die einfache Regel: Neben dem
  * Stamm unter der Krone gehört der Held unter die Krone.
+ * Sichtbar (Inventur 3.12.2026): Ob ein Möbel den Helden überhaupt berührt, entscheiden die
+ * sichtbaren Umrisse beider Bilder (sitzumriss.ts), nicht ihre Rahmen mit durchsichtigem Rand; ein
+ * Restteil neben Teilbereichen ohne Sperre in den Spalten des Helden urteilt mit dem ganzen Bild.
  * Abhängigkeiten: begehbar.ts (sperreMoebel), feinsperren.ts (Zellen), heldkoerper.ts,
- * zeichentiefe.ts.
+ * teilbereiche.ts, zeichentiefe.ts; die Umrisse misst die Szene (sitzumriss.ts).
  * Beispiel: Zaunpfahl (160, 320) mit Tiefe 328, Held daneben auf (168, 326): keine Sperrzelle des
  * Pfahls in seinen Spalten → Tiefe knapp über 328 statt 326.
  */
@@ -49,6 +52,12 @@ export interface Tiefenmoebel {
   readonly unterkante: ReadonlyMap<number, number>;
   /** Oberkante der obersten gesperrten Zelle in Pixeln. */
   readonly oberkante: number;
+  /**
+   * Bei einem Restteil neben Teilbereichen (teilbereiche.ts): die Unterkanten des ganzen Bildes. Sie
+   * gelten, wo das Restteil in den Spalten des Helden keine Sperre hat (Bahnhof Riverton: neben dem
+   * Turmdach hinter dem Flügel). Teile mit eigener Linie (Pfosten, Handlauf) zählen nur für sich.
+   */
+  readonly ganzUnterkante?: ReadonlyMap<number, number>;
   /** Bodenbereiche in Weltpixeln (teilbereiche.ts): Fuß darin → der Held liegt über dem Bild. */
   readonly boden?: readonly Bildrechteck[];
 }
@@ -65,6 +74,10 @@ export interface Tiefenquelle {
   readonly ausschnitt?: Bildausschnitt;
   /** Bodenbereiche des Bildes in Weltpixeln (Katalogfeld `boden_bereiche`, bodenbereiche()). */
   readonly boden?: readonly Bildrechteck[];
+  /** Restteil neben Teilbereichen (Tiefe des ganzen Bildes, keine eigene Linie). */
+  readonly rest?: boolean;
+  /** Sichtbarer Umriss des ganzen Bildes in Weltpixeln (ohne durchsichtigen Rand, sitzumriss.ts). */
+  readonly sichtbar?: Bildrechteck;
 }
 
 /**
@@ -74,14 +87,24 @@ export interface Tiefenquelle {
  * auf den Stufen und deckt ihn nach seiner Linie, statt mit dem ganzen Bild unter ihn zu rutschen.
  * Beispiel: Villa mit Teilbereich Haus über der Veranda → vier Quellen (Teil, drei Restteile).
  */
-export function tiefenquellen(m: Moebel, kachel: number): Tiefenquelle[] {
+export function tiefenquellen(
+  m: Moebel,
+  kachel: number,
+  sichtbar?: Bildrechteck | null,
+): Tiefenquelle[] {
   const boden = bodenbereiche(m);
-  const mitBoden = boden.length > 0 ? { boden } : {};
+  const mitBoden = { ...(boden.length > 0 ? { boden } : {}), ...(sichtbar ? { sichtbar } : {}) };
   return bildteile(m, kachel).map((t) => {
-    const b = t.linie ? {} : mitBoden;
+    const b = t.linie ? (sichtbar ? { sichtbar } : {}) : mitBoden;
     return t.ganz
       ? { ...m, tiefe: t.tiefe, ...b }
-      : { ...m, tiefe: t.tiefe, ausschnitt: t.ausschnitt, ...b };
+      : {
+          ...m,
+          tiefe: t.tiefe,
+          ausschnitt: t.ausschnitt,
+          ...b,
+          ...(t.linie ? {} : { rest: true }),
+        };
   });
 }
 
@@ -106,24 +129,39 @@ export function tiefenmoebel(quellen: readonly Tiefenquelle[], kachel: number): 
     const zellen = new Set<string>();
     sperreMoebel(zellen, q, q.angabe, kachel, zelle);
     const a = q.ausschnitt;
-    const bild = a
+    const rahmen = a
       ? { x: q.x + a.x, y: q.y + a.y, breite: a.breite, hoehe: a.hoehe }
       : { x: q.x, y: q.y, breite: q.angabe.breite, hoehe: q.angabe.hoehe };
+    // Nur der sichtbare Teil deckt den Helden: Der leere Rand eines Bildes (Bahnhofsdach, Hütte
+    // neben dem Wohnwagen, Prüfung 3.12.2026) zählt nicht als „neben“ oder „hinter“.
+    const bild = q.sichtbar ? schnitt(rahmen, q.sichtbar) : rahmen;
+    if (!bild) continue;
     const unterkante = new Map<number, number>();
+    const ganz = new Map<number, number>();
     let oberkante = Infinity;
     for (const k of zellen) {
       const [sx, sy] = k.split(",").map(Number) as [number, number];
       // Die Oberkante gilt für das ganze Möbel: Nördlich eines Bildteils (neben der Kirche, auf
       // Höhe ihres Dachs) steht der Held nicht hinter dem Teil, nur nördlich des ganzen Möbels.
       oberkante = Math.min(oberkante, sy * zelle);
-      if (!imAusschnitt(sx, sy, zelle, a && bild)) continue;
+      ganz.set(sx, Math.max(ganz.get(sx) ?? 0, (sy + 1) * zelle));
+      if (!imAusschnitt(sx, sy, zelle, a && rahmen)) continue;
       unterkante.set(sx, Math.max(unterkante.get(sx) ?? 0, (sy + 1) * zelle));
     }
     if (unterkante.size === 0) continue;
     const boden = q.boden ? { boden: q.boden } : {};
-    ergebnis.push({ name: q.name, tiefe: q.tiefe, bild, unterkante, oberkante, ...boden });
+    const teil = a && q.rest ? { ganzUnterkante: ganz } : {};
+    ergebnis.push({ name: q.name, tiefe: q.tiefe, bild, unterkante, oberkante, ...boden, ...teil });
   }
   return ergebnis;
+}
+
+/** Die Schnittfläche zweier Rechtecke, oder null, wenn sie sich nicht überlappen. */
+function schnitt(a: Bildrechteck, b: Bildrechteck): Bildrechteck | null {
+  const [x, y] = [Math.max(a.x, b.x), Math.max(a.y, b.y)];
+  const breite = Math.min(a.x + a.breite, b.x + b.breite) - x;
+  const hoehe = Math.min(a.y + a.hoehe, b.y + b.hoehe) - y;
+  return breite > 0 && hoehe > 0 ? { x, y, breite, hoehe } : null;
 }
 
 function schneiden(a: Bildrechteck, b: Bildrechteck): boolean {
@@ -139,10 +177,15 @@ export function stehtDahinter(m: Tiefenmoebel, x: number, y: number, kachel: num
   const zelle = kachel / ZELLEN;
   const unten = y + KOERPER_UNTEN; // Unterkante des Fußkörpers (heldkoerper.ts)
   if (unten <= m.oberkante) return true;
+  const spalten: number[] = [];
   for (let s = Math.floor((x - KOERPER_HALB) / zelle); s * zelle < x + KOERPER_HALB; s++) {
-    if ((m.unterkante.get(s) ?? -Infinity) > unten) return true;
+    spalten.push(s);
   }
-  return false;
+  // Ein Restteil ohne Sperre in diesen Spalten ist nur ein Ausschnitt des ganzen Körpers: Dann zählt
+  // das ganze Bild (hinter dem Bahnhof neben dem Turmdach steht der Held hinter dem Flügel).
+  const eigen = spalten.some((s) => m.unterkante.has(s));
+  const kanten = eigen || !m.ganzUnterkante ? m.unterkante : m.ganzUnterkante;
+  return spalten.some((s) => (kanten.get(s) ?? -Infinity) > unten);
 }
 
 /** Steht der Fuß (x, y) in einem Bodenbereich des Möbels (Katalogfeld `boden_bereiche`)? */
@@ -203,10 +246,18 @@ export function heldtiefe(
   return { tiefe: Math.min(ueber + KNAPP, (ueber + unter) / 2), widerspruch: false };
 }
 
-/** Die Angaben aus den Möbeln der Szene (moebel.ts) mit ihrer Zeichentiefe (zeichentiefe.ts). */
-export function tiefenmoebelAus(moebel: readonly Moebel[], kachel: number): Tiefenmoebel[] {
+/**
+ * Die Angaben aus den Möbeln der Szene (moebel.ts) mit ihrer Zeichentiefe (zeichentiefe.ts).
+ * `sichtbar` misst den sichtbaren Umriss eines Möbelbilds in Weltpixeln (sitzumriss.ts,
+ * sichtbarMesser); ohne Messung (null) gilt das ganze Bildrechteck.
+ */
+export function tiefenmoebelAus(
+  moebel: readonly Moebel[],
+  kachel: number,
+  sichtbar?: (m: Moebel) => Bildrechteck | null,
+): Tiefenmoebel[] {
   return tiefenmoebel(
-    moebel.flatMap((m) => tiefenquellen(m, kachel)),
+    moebel.flatMap((m) => tiefenquellen(m, kachel, sichtbar?.(m))),
     kachel,
   );
 }
@@ -221,20 +272,53 @@ interface Heldbild {
   readonly scene?: { readonly children: { readonly list: readonly { readonly type?: string }[] } };
   getBounds(): { x: number; y: number; width: number; height: number };
   setDepth(tiefe: number): unknown;
+  /** Rahmen und Spiegelung des Bildes (Phaser-Sprite); fehlen im Test. */
+  readonly frame?: { readonly width: number; readonly height: number };
+  readonly flipX?: boolean;
+}
+
+/**
+ * Der sichtbare Teil des Heldenbildes in Weltpixeln. Warum: Der Rahmen des PixelLab-Bogens ist
+ * 32 Pixel breit, der Held selbst nur etwa 21 (Spalten 5 bis 26, gezeichnet mit 2/3: 14 statt
+ * 21 Pixel). Mit dem ganzen Rahmen streifte er neben einem Haus dessen Rand, obwohl ihn dort kein
+ * Pixel deckt (Prüfung 3.12.2026). Eingaben: Grenzen des Sprites, sichtbarer Umriss im Rahmen
+ * (sitzumriss.ts, sichtbarImSprite). Ohne Umriss oder Rahmen bleiben die Grenzen.
+ * Beispiel: Grenzen 100, 200, 21 × 21 (Rahmen 32), Umriss 5, 0, 21 × 32 → 103,3, 200, 13,8 × 21.
+ */
+export function sichtbaresHeldbild(
+  held: Heldbild,
+  umriss: Bildrechteck | null | undefined,
+): Bildrechteck {
+  const r = held.getBounds();
+  const rahmen = held.frame;
+  if (!umriss || !rahmen || rahmen.width <= 0 || rahmen.height <= 0) {
+    return { x: r.x, y: r.y, breite: r.width, hoehe: r.height };
+  }
+  const [sx, sy] = [r.width / rahmen.width, r.height / rahmen.height];
+  const links = held.flipX ? rahmen.width - umriss.x - umriss.breite : umriss.x;
+  return {
+    x: r.x + links * sx,
+    y: r.y + umriss.y * sy,
+    breite: umriss.breite * sx,
+    hoehe: umriss.hoehe * sy,
+  };
 }
 
 /**
  * Setzt die Tiefe des Helden nach der Regel (szene.ts, jedes Bild): erst nach den Möbeln, dann nach
  * den Figuren, deren Bild er überlappt (figurtiefe.ts: wer weiter unten steht, liegt davor).
+ * `umriss`: sichtbarer Teil des aktuellen Rahmens (sitzumriss.ts); gegen die Möbel zählt nur er.
  */
 export function setzeHeldtiefe(
   held: Heldbild,
   moebel: readonly Tiefenmoebel[],
   kachel: number,
+  umriss?: Bildrechteck | null,
 ): void {
   const r = held.getBounds();
   const bild = { x: r.x, y: r.y, breite: r.width, hoehe: r.height };
-  const tiefe = heldtiefe(held.x, held.y, bild, moebel, kachel).tiefe;
+  const sichtbar = sichtbaresHeldbild(held, umriss);
+  const tiefe = heldtiefe(held.x, held.y, sichtbar, moebel, kachel).tiefe;
   const andere = andereFiguren(held, held.scene?.children.list ?? [], kachel);
   held.setDepth(tiefeBeiFiguren(tiefe, held.y, bild, andere));
 }

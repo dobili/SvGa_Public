@@ -4231,7 +4231,8 @@
       ],
       "maske_fein_von_hand": "Schräges Geländer: gesperrt nur das Band über den Dielen (schraegzaun.feinmaske), die Wiese sperrt das Raster",
       "beschreibung": "Weißes Metallgeländer unter 45° an der Schräge oben links des achteckigen Pavillons, mit Eckpfosten an der Seite und Wiese außen (eigenes Bild aus LimeZus Fence_2, schraegzaun.py)",
-      "sortierlinie": 80
+      "sortierlinie": 80,
+      "teilbereiche": [{"rechteck": [64, 0, 80, 96], "sortierlinie": 32}, {"rechteck": [48, 0, 64, 96], "sortierlinie": 48}, {"rechteck": [32, 0, 48, 96], "sortierlinie": 64}]
     },
     "rv18SchraegzaunObenRechts": {
       "quelle": "spiel/eigene/schraegzaun_oben_rechts.png",
@@ -4269,7 +4270,8 @@
       ],
       "maske_fein_von_hand": "Schräges Geländer: gesperrt nur das Band über den Dielen (schraegzaun.feinmaske), die Wiese sperrt das Raster",
       "beschreibung": "Weißes Metallgeländer unter 45° an der Schräge oben rechts des achteckigen Pavillons, mit Eckpfosten an der Seite und Wiese außen (eigenes Bild aus LimeZus Fence_2, schraegzaun.py)",
-      "sortierlinie": 80
+      "sortierlinie": 80,
+      "teilbereiche": [{"rechteck": [0, 0, 16, 96], "sortierlinie": 32}, {"rechteck": [16, 0, 32, 96], "sortierlinie": 48}, {"rechteck": [32, 0, 48, 96], "sortierlinie": 64}]
     },
     "rv18SchraegzaunUntenLinks": {
       "quelle": "spiel/eigene/schraegzaun_unten_links.png",

@@ -1,6 +1,12 @@
 /** Tests der Zeichentiefe des Helden neben, vor und hinter festen Möbeln (heldtiefe.ts). */
 import { describe, expect, it } from "vitest";
-import { heldtiefe, stehtDahinter, tiefenmoebel } from "./heldtiefe";
+import {
+  heldtiefe,
+  sichtbaresHeldbild,
+  stehtDahinter,
+  tiefenmoebel,
+  type Tiefenquelle,
+} from "./heldtiefe";
 
 const KACHEL = 16;
 /** Ein Haus 64 × 64 auf (0, 0), gesperrt ab der zweiten Reihe; Tiefe 56 (Mitte der letzten Reihe). */
@@ -50,5 +56,44 @@ describe("Zeichentiefe des Helden", () => {
   it("Bäume behalten die einfache Regel (Krone über dem Stamm)", () => {
     const baum = { ...HAUS, name: "baum", angabe: { ...HAUS.angabe, art: "baum" } };
     expect(tiefenmoebel([baum], KACHEL)).toEqual([]);
+  });
+
+  it("nur der sichtbare Umriss zählt: leerer Rand des Hauses deckt nicht", () => {
+    // Sichtbar nur x 0 bis 56: Rechts daneben (Bild 62 bis 82) berührt der Held das Haus nicht.
+    const sichtbar = { x: 0, y: 0, breite: 56, hoehe: 64 };
+    const [haus] = tiefenmoebel([{ ...HAUS, sichtbar }], KACHEL);
+    expect(haus?.bild).toEqual(sichtbar);
+    expect(heldtiefe(72, 36, bild(72, 36), haus ? [haus] : [], KACHEL).tiefe).toBe(36);
+  });
+
+  it("Restteil ohne eigene Sperre in den Spalten urteilt mit dem ganzen Bild", () => {
+    // Oberer Streifen eines Hauses als Restteil (wie der Bahnhof Riverton neben dem Turmdach).
+    const streifen: Tiefenquelle = {
+      ...HAUS,
+      angabe: { ...HAUS.angabe, maske: ["##..", "####", "####", "####"] },
+      ausschnitt: { x: 0, y: 0, breite: 64, hoehe: 16 },
+      rest: true,
+    };
+    const [teil] = tiefenmoebel([streifen], KACHEL);
+    // Held bei x 48 über der zweiten Reihe: im Streifen keine Sperre, darunter das Haus.
+    expect(teil && stehtDahinter(teil, 48, 4, KACHEL)).toBe(true);
+    const ohneRest = tiefenmoebel([{ ...streifen, rest: false }], KACHEL)[0];
+    expect(ohneRest && stehtDahinter(ohneRest, 48, 4, KACHEL)).toBe(false);
+  });
+
+  it("sichtbares Heldbild: Rahmen 32, Held in den Spalten 5 bis 26, gespiegelt", () => {
+    const held = {
+      x: 0,
+      y: 0,
+      depth: 0,
+      visible: true,
+      frame: { width: 32, height: 32 },
+      getBounds: () => ({ x: 100, y: 200, width: 64, height: 64 }),
+      setDepth: () => undefined,
+    };
+    const umriss = { x: 5, y: 0, breite: 21, hoehe: 32 };
+    expect(sichtbaresHeldbild(held, umriss)).toEqual({ x: 110, y: 200, breite: 42, hoehe: 64 });
+    expect(sichtbaresHeldbild({ ...held, flipX: true }, umriss).x).toBe(112);
+    expect(sichtbaresHeldbild(held, null)).toEqual({ x: 100, y: 200, breite: 64, hoehe: 64 });
   });
 });

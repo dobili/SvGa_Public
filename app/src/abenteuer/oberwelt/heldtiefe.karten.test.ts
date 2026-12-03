@@ -27,13 +27,19 @@ import { KOERPER_HALB, KOERPER_OBEN, KOERPER_ZELLEN } from "./heldkoerper";
 import { tiefeReichtLage } from "./koerpertiefe";
 import { sperrzellen } from "./mittenkacheln";
 import type { Moebel } from "./moebel";
-import { formAus, geformtAusObjekt, hatForm } from "./moebelform";
+import { formAus, geformtAusObjekt, hatForm, type Moebelform } from "./moebelform";
+import { umrissInWelt } from "./sitzplatz";
 
 const KACHEL = 16;
 const ZELLE = KACHEL / ZELLEN;
-/** Der Fußkörper in Zellen (12 × 4 Pixel, heldkoerper.ts) und das Bild um den Punkt (PixelLab 2/3). */
+/**
+ * Der Fußkörper in Zellen (12 × 4 Pixel, heldkoerper.ts) und das Bild um den Punkt (PixelLab 2/3).
+ * Breite: der sichtbare Held (heldtiefe.ts, sichtbaresHeldbild; held-0 Spalten 5 bis 26 von 32,
+ * mit 2/3 gut 14 Pixel); der ganze Rahmen (getBounds) ist 21 Pixel breit.
+ */
 const { breite: KB, hoehe: KH } = KOERPER_ZELLEN;
-const BILD_HALB = 10;
+const BILD_HALB = 7;
+const RAHMEN_HALB = 10;
 const BILD_OBEN = 28;
 const BILD_UNTEN = 10;
 /** Der Lauf über alle Karten braucht einige Sekunden. */
@@ -54,6 +60,34 @@ for (const datei of readdirSync(new URL("moebel/", INHALTE))) {
   Object.assign(katalog, (JSON.parse(inhalt) as { moebel: Record<string, Katalogangabe> }).moebel);
 }
 
+/**
+ * Deckende Ränder je Katalogbild (pipeline/abenteuer/deckrahmen.py, [links, oben, rechts, unten]),
+ * gemessen wie in der App (sitzumriss.ts, Deckkraft ab 40). Die Szene misst das geladene Bild.
+ */
+const DECKRAHMEN = JSON.parse(
+  readFileSync(new URL("katalog_korrekturen/deckrahmen.json", INHALTE), "utf8"),
+) as Readonly<Record<string, readonly [number, number, number, number]>>;
+
+/** Sichtbarer Umriss in Weltpixeln wie sichtbarMesser (sitzumriss.ts); mit Zuschnitt das ganze Bild. */
+function sichtbarDes(
+  name: string,
+  roh: Katalogangabe,
+  lage: { readonly x: number; readonly y: number; readonly angabe: Katalogangabe },
+  form: Moebelform | undefined,
+): Bildrechteck | null {
+  const r = DECKRAHMEN[name];
+  if (!r || form?.zuschnitt) return null;
+  const innen = { x: r[0], y: r[1], breite: r[2] - r[0], hoehe: r[3] - r[1] };
+  const bildlage = form && {
+    mitteX: lage.x + lage.angabe.breite / 2,
+    mitteY: lage.y + lage.angabe.hoehe / 2,
+    massstab: form.massstab,
+    spiegeln: form.spiegeln,
+    drehung: form.drehung,
+  };
+  return umrissInWelt(innen, roh.breite, roh.hoehe, lage, bildlage);
+}
+
 /** Die festen Möbel einer Karte mit ihrer Tiefe wie in der Szene (moebel.ts, ladeMoebel). */
 function moebelDer(karte: Tiledkarte): Tiefenmoebel[] {
   const quellen = karte.layers.flatMap((e) =>
@@ -69,18 +103,19 @@ function moebelDer(karte: Tiledkarte): Tiefenmoebel[] {
       return tiefenquellen(
         { ...lage, ...(typeof eigen === "number" ? { tiefe: eigen } : {}) } as Moebel,
         KACHEL,
+        sichtbarDes(o.name, roh, lage, form.form),
       ).map((q) => ({ ...q, ...(kollision === undefined ? {} : { kollision }) }));
     }),
   );
   return tiefenmoebel(quellen, KACHEL);
 }
 
-/** Bild des Helden um seinen Fußpunkt. */
-function heldbild(x: number, y: number): Bildrechteck {
+/** Bild des Helden um seinen Fußpunkt (sichtbarer Teil, oder mit `halb` eine andere Breite). */
+function heldbild(x: number, y: number, halb = BILD_HALB): Bildrechteck {
   return {
-    x: x - BILD_HALB,
+    x: x - halb,
     y: y - BILD_OBEN,
-    breite: 2 * BILD_HALB,
+    breite: 2 * halb,
     hoehe: BILD_OBEN + BILD_UNTEN,
   };
 }
@@ -159,6 +194,9 @@ describe("Zeichentiefe des Helden über alle Karten", () => {
     expect(pfahl?.tiefe).toBe(328);
     if (!pfahl) return;
     expect(stehtDahinter(pfahl, x, y, KACHEL)).toBe(false);
-    expect(heldtiefe(x, y, heldbild(x, y), moebel, KACHEL).tiefe).toBeGreaterThan(pfahl.tiefe);
+    // Mit dem ganzen Rahmen (ohne gemessenen Umriss) streift das Bild den Pfahl: darüber. Sichtbar
+    // endet der Held bei 169, der Pfahl beginnt bei 170 (deckrahmen.json): Er deckt ihn nicht.
+    const rahmen = heldbild(x, y, RAHMEN_HALB);
+    expect(heldtiefe(x, y, rahmen, moebel, KACHEL).tiefe).toBeGreaterThan(pfahl.tiefe);
   });
 });

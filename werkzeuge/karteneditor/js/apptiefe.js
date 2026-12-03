@@ -474,12 +474,18 @@ var KE_APP = (() => {
   // src/abenteuer/oberwelt/heldtiefe.ts
   var KNAPP = 0.01;
   var OHNE_SEITENREGEL = /* @__PURE__ */ new Set(["baum"]);
-  function tiefenquellen(m, kachel) {
+  function tiefenquellen(m, kachel, sichtbar) {
     const boden = bodenbereiche(m);
-    const mitBoden = boden.length > 0 ? { boden } : {};
+    const mitBoden = { ...boden.length > 0 ? { boden } : {}, ...sichtbar ? { sichtbar } : {} };
     return bildteile(m, kachel).map((t) => {
-      const b = t.linie ? {} : mitBoden;
-      return t.ganz ? { ...m, tiefe: t.tiefe, ...b } : { ...m, tiefe: t.tiefe, ausschnitt: t.ausschnitt, ...b };
+      const b = t.linie ? sichtbar ? { sichtbar } : {} : mitBoden;
+      return t.ganz ? { ...m, tiefe: t.tiefe, ...b } : {
+        ...m,
+        tiefe: t.tiefe,
+        ausschnitt: t.ausschnitt,
+        ...b,
+        ...t.linie ? {} : { rest: true }
+      };
     });
   }
   function imAusschnitt(sx, sy, zelle, r) {
@@ -496,20 +502,31 @@ var KE_APP = (() => {
       const zellen = /* @__PURE__ */ new Set();
       sperreMoebel(zellen, q, q.angabe, kachel, zelle);
       const a = q.ausschnitt;
-      const bild = a ? { x: q.x + a.x, y: q.y + a.y, breite: a.breite, hoehe: a.hoehe } : { x: q.x, y: q.y, breite: q.angabe.breite, hoehe: q.angabe.hoehe };
+      const rahmen = a ? { x: q.x + a.x, y: q.y + a.y, breite: a.breite, hoehe: a.hoehe } : { x: q.x, y: q.y, breite: q.angabe.breite, hoehe: q.angabe.hoehe };
+      const bild = q.sichtbar ? schnitt(rahmen, q.sichtbar) : rahmen;
+      if (!bild) continue;
       const unterkante = /* @__PURE__ */ new Map();
+      const ganz = /* @__PURE__ */ new Map();
       let oberkante = Infinity;
       for (const k of zellen) {
         const [sx, sy] = k.split(",").map(Number);
         oberkante = Math.min(oberkante, sy * zelle);
-        if (!imAusschnitt(sx, sy, zelle, a && bild)) continue;
+        ganz.set(sx, Math.max(ganz.get(sx) ?? 0, (sy + 1) * zelle));
+        if (!imAusschnitt(sx, sy, zelle, a && rahmen)) continue;
         unterkante.set(sx, Math.max(unterkante.get(sx) ?? 0, (sy + 1) * zelle));
       }
       if (unterkante.size === 0) continue;
       const boden = q.boden ? { boden: q.boden } : {};
-      ergebnis.push({ name: q.name, tiefe: q.tiefe, bild, unterkante, oberkante, ...boden });
+      const teil = a && q.rest ? { ganzUnterkante: ganz } : {};
+      ergebnis.push({ name: q.name, tiefe: q.tiefe, bild, unterkante, oberkante, ...boden, ...teil });
     }
     return ergebnis;
+  }
+  function schnitt(a, b) {
+    const [x, y] = [Math.max(a.x, b.x), Math.max(a.y, b.y)];
+    const breite = Math.min(a.x + a.breite, b.x + b.breite) - x;
+    const hoehe = Math.min(a.y + a.hoehe, b.y + b.hoehe) - y;
+    return breite > 0 && hoehe > 0 ? { x, y, breite, hoehe } : null;
   }
   function schneiden(a, b) {
     return a.x < b.x + b.breite && b.x < a.x + a.breite && a.y < b.y + b.hoehe && b.y < a.y + a.hoehe;
@@ -518,10 +535,13 @@ var KE_APP = (() => {
     const zelle = kachel / ZELLEN;
     const unten = y + KOERPER_UNTEN;
     if (unten <= m.oberkante) return true;
+    const spalten = [];
     for (let s = Math.floor((x - KOERPER_HALB) / zelle); s * zelle < x + KOERPER_HALB; s++) {
-      if ((m.unterkante.get(s) ?? -Infinity) > unten) return true;
+      spalten.push(s);
     }
-    return false;
+    const eigen = spalten.some((s) => m.unterkante.has(s));
+    const kanten = eigen || !m.ganzUnterkante ? m.unterkante : m.ganzUnterkante;
+    return spalten.some((s) => (kanten.get(s) ?? -Infinity) > unten);
   }
   function aufDemBoden(m, x, y) {
     return (m.boden ?? []).some(

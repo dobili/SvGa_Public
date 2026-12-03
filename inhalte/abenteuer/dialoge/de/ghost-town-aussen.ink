@@ -112,6 +112,10 @@ Die meisten fragen nach dem Gold. #sprecher:pruitt #stimmung:laechelt
     ~ pruittGetroffen = true
     Ein alter Mann mit Strohhut und einem Metalldetektor eilt zwischen den Kreuzen heran, so schnell es seine Knie erlauben. #sprecher:erzaehler #klang:metalldetektor #gehe:pruittAussen>held>rennt
     Pruitt. Ich bin die Einwohnerzahl. #sprecher:pruitt #stimmung:laechelt
+- else:
+    // Gehdauer (gehdauer.py, 3.12.2026): Wer Pruitt schon kennt, wartete sonst 12 s, bis er gehend
+    // die 37 Felder vom Saloon zum Grab geschafft hatte; jetzt eilt er auch hier.
+    Mr. Pruitt eilt mit seinem Metalldetektor zwischen den Kreuzen heran, so schnell es seine Knie erlauben. #sprecher:erzaehler #klang:metalldetektor #gehe:pruittAussen>held>rennt
 }
 Ganz hinten, wo der Zaun aufhört und die Wüste anfängt, liegt ein niedriger Stein ohne Namen. Eingeritzt: acht mal acht Vierecke. #sprecher:erzaehler #bild:stein_brett #gehe:pruittAussen>held
 Mr. Pruitt nimmt den Hut ab. #sprecher:erzaehler #bild:aus

@@ -12,6 +12,9 @@
  * ersetzt die Fahrt den Vorausversatz, bis die Kamera wieder beim Helden ist. Die Szene bleibt
  * unberührt (sie ist an ihrer Größengrenze): Jede Kameraführung meldet sich unter ihrer Szene an
  * (kamerafuehrungVon), dort findet sie oberwelt/schwenkschicht.ts.
+ * Begleiten (Vorschlag des Autors, 3.12.2026): Das Ziel kann auch eine Abfrage sein, die in jedem
+ * Bild die Lage einer gehenden Figur liefert; dann fährt die Kamera weich hin und bleibt bei ihr,
+ * bis der Dialog sie zum Helden zurückholt (schwenkschicht.ts, begleitkamera.ts).
  * Abhängigkeiten: Phaser (Typen), kamera.ts, kameraregie.ts, kameravoraus.ts, heldhaelfte.ts,
  * schwenk.ts.
  */
@@ -38,9 +41,15 @@ export function kamerafuehrungVon(szene: object): Kamerafuehrung | null {
   return fuehrungen.get(szene) ?? null;
 }
 
-/** Ein Schwenk: Ziel in Kartenpixeln (null: zurück zum Helden), Ränder mit Dialog, Fahrt. */
+/**
+ * Ziel eines Schwenks: ein Punkt in Kartenpixeln, eine Abfrage, die in jedem Bild den Punkt einer
+ * gehenden Figur liefert (null: sie ist fort, die Kamera hält beim Helden), oder null (zurück).
+ */
+export type Kameraziel = Versatz | (() => Versatz | null) | null;
+
+/** Ein Schwenk: Ziel (siehe Kameraziel), Ränder mit Dialog, Fahrt. */
 interface Schwenkstand {
-  readonly ziel: Versatz | null;
+  readonly ziel: Kameraziel;
   readonly raender: Raender;
   fahrt: Fahrt;
   /** Wird einmal gerufen, wenn die Fahrt ankommt (der Dialog zeigt dann seine Zeile). */
@@ -77,7 +86,7 @@ export class Kamerafuehrung {
    * Ausgabe: false ohne Fahrt (Kamera noch nicht eingerichtet, oder zurück ohne Schwenk).
    */
   schwenke(
-    ziel: Versatz | null,
+    ziel: Kameraziel,
     raender: Raender,
     sofort: boolean,
     beiZiel: (() => void) | null = null,
@@ -104,9 +113,10 @@ export class Kamerafuehrung {
     return this.schwenkstand !== null;
   }
 
-  /** Folgeversatz für das Ziel; zurück zum Helden ist es der Grundversatz. */
-  private schwenkziel(ziel: Versatz | null, raender: Raender): Versatz {
-    return ziel ? schwenkversatz(this.held, ziel, raender) : this.grund;
+  /** Folgeversatz für das Ziel (eine Abfrage jetzt gefragt); zurück zum Helden der Grundversatz. */
+  private schwenkziel(ziel: Kameraziel, raender: Raender): Versatz {
+    const punkt = typeof ziel === "function" ? ziel() : ziel;
+    return punkt ? schwenkversatz(this.held, punkt, raender) : this.grund;
   }
 
   /** Ein Bild der Fahrt; am Helden angekommen, endet der Schwenk. */

@@ -184,7 +184,7 @@ Mitten in der Partie hast du gezogen und dann lange aufs Brett gesehen, als hät
 - Was, hm? Was hast du gesehen? #sprecher:dash #stimmung:ueberrascht
 Da ist doch nichts. Oder? #sprecher:dash #stimmung:ueberrascht
 Seine Uhr lief. Er hat vierzig Sekunden lang etwas gesucht, das es nicht gab. #sprecher:erzaehler
-Nach der Partie lacht er, laut und ohne Groll. #sprecher:erzaehler
+Nach der Partie lacht er, laut und ohne Groll. #sprecher:erzaehler #gehe:victor>held>nebenbei
 Das war nicht fein. #sprecher:ambrose #stimmung:nachdenklich
 * [„Du hast gesagt, im Park redet man.“]
 - Ich habe nicht gesagt, dass es fein ist. #sprecher:ambrose #stimmung:laechelt
@@ -195,8 +195,10 @@ Er hat gesagt, die gehört dem, der Dash zum Schweigen bringt. #sprecher:rosie #
 - ~ gibKarte("gruebelfalle")
 -> dash_victor
 
+// Gehdauer (gehdauer.py, 3.12.2026): {rivale} kommt schon in dash_hm nebenbei über den Platz (gut 30
+// Felder, mit Warten war „Weiter“ hier 9 s gesperrt); die Zeile erzählt, dass {rv_er} da ist.
 === dash_victor ===
-{rivale} ist über den Platz gekommen und hat die letzten Züge gesehen. {rv_Er} hat nichts gegessen. #sprecher:erzaehler #gehe:victor>held
+{rivale} ist über den Platz gekommen und hat die letzten Züge gesehen. {rv_Er} hat nichts gegessen. #sprecher:erzaehler
 Er verliert jeden Tag. Seine Genauigkeit liegt bei sechzig Prozent. #sprecher:victor #stimmung:nachdenklich
 Warum kommt er wieder? #sprecher:victor #stimmung:nachdenklich
 Es ist keine Verachtung in der Frage. {rv_Er} will es wissen. #sprecher:erzaehler

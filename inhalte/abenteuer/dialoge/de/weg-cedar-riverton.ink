@@ -253,17 +253,20 @@ Im Schotter steckt eine vergilbte Pappkarte: „Riverton, einfache Fahrt, 1958�
 // Vorbeifahrt. Heute hat sie sich die Hand verstaucht. {held} findet, warum ihr erster Einfall
 // eine Figur einstellt (Kapitel 1, was hängt?), und hängt einen besseren Zug ans Signal.
 === ereignis_zugpartie ===
+// Gehdauer (gehdauer.py, 3.12.2026): Marian sitzt jenseits des Gleises vor dem Stellwerk, das Gleis
+// sperrt. `#gehe:held>rosalind` führte 55 Felder außen herum (gut 15 s „Weiter“ gesperrt); der Held
+// tritt auf dem Bahnsteig ihr gegenüber (38,9), man spricht über das Gleis.
 {zugpartieErledigt: -> zugpartie_danach}
 {wegCedarRivertonZugpartieBestanden: -> zugpartie_geloest}
 {rosalindGetroffen: -> zugpartie_angebot}
 ~ rosalindGetroffen = true
-Vor dem Stellwerk sitzt eine ältere Frau auf der Bank, die rechte Hand im Verband. #sprecher:erzaehler #gehe:held>rosalind
+Vor dem Stellwerk sitzt eine ältere Frau auf der Bank, die rechte Hand im Verband. #sprecher:erzaehler #gehe:held>38,9
 Marian Shaw. Seit dreiundzwanzig Jahren spiele ich mit Clyde, dem Lokführer vom Güterzug. #sprecher:rosalind #stimmung:nachdenklich
 Ein Zug pro Vorbeifahrt. #sprecher:rosalind #stimmung:nachdenklich
 -> zugpartie_angebot
 
 === zugpartie_angebot ===
-Er hält seinen Zug auf einer Tafel aus dem Fenster, ich hänge meine Antwort ans Signal. Heute krieg ich die Tafel nicht hoch, und der Zug kommt gleich. #sprecher:rosalind #stimmung:nachdenklich #gehe:held>rosalind
+Er hält seinen Zug auf einer Tafel aus dem Fenster, ich hänge meine Antwort ans Signal. Heute krieg ich die Tafel nicht hoch, und der Zug kommt gleich. #sprecher:rosalind #stimmung:nachdenklich #gehe:held>38,9
 Mein erster Einfall ist der Läufer nach vorn. Schaust du drauf, bevor wir ihn aufhängen? #sprecher:rosalind #stimmung:nachdenklich
 + [Die Stellung ansehen]
     ~ beginneAufgaben("wegCedarRiverton.zugpartie")
@@ -274,7 +277,7 @@ Mein erster Einfall ist der Läufer nach vorn. Schaust du drauf, bevor wir ihn a
 
 === zugpartie_geloest ===
 ~ zugpartieErledigt = true
-Marian sieht auf das Brett. #sprecher:erzaehler #gehe:held>rosalind
+Marian sieht auf das Brett. #sprecher:erzaehler #gehe:held>38,9
 Der Läufer hätte gehangen. Und Clyde sieht so etwas sofort. #sprecher:rosalind #stimmung:nachdenklich
 Du hängst den besseren Zug ans Signal. Der Güterzug rattert vorbei, aus dem Führerhaus winkt eine Hand mit einer Tafel. #sprecher:erzaehler
 Hier, die alte Signalkelle aus dem Stellwerk. Die brauch ich nicht mehr, seit es Strom gibt. #sprecher:rosalind #stimmung:nachdenklich

@@ -1,0 +1,56 @@
+"""Dauertest der Gehdauer im Gespräch (pipeline/abenteuer/gehdauer.py).
+
+Warum: Spieler-Durchlauf (2.12.2026): Ein ``#gehe`` ohne ``>nebenbei`` sperrt „Weiter“, bis die Figur
+ankommt; {rivale} brauchte in Silicon Bay 9 s über den Platz, Mama, der Weg zum Wirt in der Kantine
+Ironwood und Mr. Pruitt je um 8 s. Das fühlt sich wie ein Hänger an. Seit die Kamera die Figur
+begleitet (Vorschlag des Autors, 3.12.2026), gilt GRENZE_MS (12 s): Jeder längere Weg ist behoben
+oder steht mit Grund in GEPRUEFT, „0 Befunde“; ab 8 s meldet das Werkzeug Hinweise.
+"""
+
+from pathlib import Path
+
+from pipeline.abenteuer import gehdauer
+from pipeline.abenteuer.gehdauer import GEPRUEFT, GRENZE_MS, alle_wege, befunde, hinweise, weglaenge
+from pipeline.abenteuer.sichtbarkeit_karte import Karte
+
+INK = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer" / "dialoge" / "de"
+
+
+def test_keine_befunde():
+    """Kein wartender Weg ab zwölf Sekunden ohne Grund."""
+    offen = [gehdauer.zeile_fuer(f) for f in befunde()]
+    assert offen == [], "beheben (näher, >nebenbei, kürzeres Ziel) oder GEPRUEFT:\n" + "\n".join(offen)
+
+
+def test_eintraege_gibt_es_noch():
+    """Jeder Eintrag in GEPRUEFT trifft noch einen langen Weg (sonst veraltet)."""
+    lang = {f.schluessel for f in alle_wege() if f.ms >= GRENZE_MS}
+    assert [s for s in GEPRUEFT if s not in lang] == []
+
+
+def test_victor_ohne_nebenbei_waere_ein_hinweis(monkeypatch):
+    """Der Fund aus dem Durchlauf: Ohne den Weg nebenbei käme {rivale} erst in dash_victor, gut 30 Felder."""
+    from pipeline.abenteuer.inkfluss import lies
+
+    echt = gehdauer._fluss
+
+    def wie_vorher(daten, datei):
+        if datei != "silicon-bay-aussen":
+            return echt(daten, datei)
+        text = (INK / f"{datei}.ink").read_text(encoding="utf-8")
+        text = text.replace(" #gehe:victor>held>nebenbei", "")
+        zeile = "{rv_Er} hat nichts gegessen. #sprecher:erzaehler"
+        text = text.replace(zeile, zeile + " #gehe:victor>held")
+        return lies(text)
+
+    monkeypatch.setattr(gehdauer, "_fluss", wie_vorher)
+    stellen = {(f.datei, f.knoten, f.wer) for f in hinweise()}
+    assert ("silicon-bay-aussen", "dash_victor", "victor") in stellen
+
+
+def test_weglaenge_um_die_sperre():
+    """Kürzester Weg in vier Richtungen um eine Wand; ohne Weg die Manhattan-Strecke."""
+    karte = Karte("probe", "probe", groesse=(5, 5), gesperrt={(2, 0), (2, 1), (2, 2), (2, 3)})
+    assert weglaenge(karte, frozenset({(0, 0)}), frozenset({(4, 0)})) == 12
+    zu = Karte("probe", "probe", groesse=(5, 1), gesperrt={(2, 0)})
+    assert weglaenge(zu, frozenset({(0, 0)}), frozenset({(4, 0)})) == 4

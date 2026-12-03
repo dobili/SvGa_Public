@@ -5,7 +5,8 @@ Figur im Bild steht, hängt am Ausschnitt der Kamera: Sie folgt dem Helden, häl
 und fährt bei ``#schwenk`` zu einem Ziel. Diese Datei rechnet den Ausschnitt wie
 app/src/abenteuer/oberwelt/kamera.ts (verdeckte Ränder, Grenzen), kameraregie.ts (Folgeversatz),
 schwenk.ts (Versatz zum Ziel mit Dialogfenster) und weltmassstab.ts (ZOOM 3) nach. Änderungen dort
-gehören auch hierher.
+gehören auch hierher. Die begleitende Kamera bei wartenden Wegen (Vorschlag des Autors, 3.12.2026)
+wählt ihre Figur wie begleitkamera.ts (begleitfigur).
 
 Zwei Formate: Hochformat (Handy 390 × 844 CSS-Pixel, maßgeblich) und Querformat (844 × 390). Im
 Gespräch deckt das Dialogfenster hoch den unteren Teil (etwa ab y 520), quer die Textspalte rechts.
@@ -133,3 +134,31 @@ def im_bild(a: Ansicht, ecke: tuple[float, float], feld: tuple[int, int]) -> boo
 def kachelmitte(feld: tuple[int, int]) -> tuple[float, float]:
     """Mitte einer Kachel in Kartenpixeln."""
     return feld[0] * KACHEL + KACHEL / 2, feld[1] * KACHEL + KACHEL / 2
+
+
+def mitte(felder) -> tuple[float, float]:
+    """Mitte der Felder (Kacheln), wie die Auflösung eines Schwenkziels."""
+    xs, ys = [f[0] for f in felder], [f[1] for f in felder]
+    return ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
+
+
+def begleitfigur(tags: list[tuple[str, str]], lage, held) -> str | None:
+    """Wen die Kamera begleitet, wie app/src/abenteuer/oberwelt/begleitkamera.ts.
+
+    Zeile ohne ``#schwenk``, wartender Weg (ohne ``nebenbei``), der Held geht nicht selbst wartend;
+    von den Figuren mit Lage (``lage(name)`` → Felder, leer: fort) die vom Helden entfernteste.
+    Beispiel: ``[("gehe", "victor>held")]`` → „victor“; mit ``("schwenk", "dash")`` → None.
+    """
+    if any(name == "schwenk" for name, _ in tags):
+        return None
+    wartend = []
+    for name, wert in tags:
+        for teil in wert.split(";") if name == "gehe" else []:
+            stuecke = [t.strip() for t in teil.split(">")]
+            if len(stuecke) >= 2 and "nebenbei" not in stuecke[2:]:
+                wartend.append(stuecke[0])
+    if "held" in wartend:
+        return None
+    hx, hy = mitte(held)
+    punkte = {w: mitte(lage(w)) for w in wartend if lage(w)}
+    return max(punkte, key=lambda w: abs(punkte[w][0] - hx) + abs(punkte[w][1] - hy), default=None)

@@ -11,7 +11,9 @@
  * als Begleiter neben dem Helden und blendet am Dialogende aus (begleiterschicht.ts).
  * `#schwenk:ZIEL` (26.11.2026, schwenk.ts) fährt die Kamera zu dem, was die Zeile beschreibt; der
  * Held bleibt stehen. Jede neue Zeile lässt einen laufenden Schwenk ans Ziel springen; `#gehe`,
- * `#stelle` und das Dialogende holen die Kamera zum Helden zurück.
+ * `#stelle` und das Dialogende holen die Kamera zum Helden zurück, außer die Zeile hat selbst ein
+ * `#schwenk` (Vorrang). Wartet die Zeile auf eine gehende Figur, begleitet die Kamera sie bis zur
+ * Ankunft und kehrt dann zum Helden zurück (Vorschlag des Autors, 3.12.2026, begleitkamera.ts).
  * Abhängigkeiten: kern.ts, buehne.ts, figurblende.ts, gefuehrterweg.ts, fuehrungsschicht.ts,
  * begleiterschicht.ts, schwenkschicht.ts, regeln/begleiter.ts.
  */
@@ -31,7 +33,15 @@ import { begleiterErscheint } from "../regeln/begleiter";
 import { geistsprecher } from "../regeln/geist";
 import { ambroseNichtDa } from "../regeln/abwesenheit";
 import { setzeFahrt } from "./schwenkfahrt";
-import { schwenkAmZiel, schwenkeKamera, schwenkeZurueck, type Dialoglage } from "./schwenkschicht";
+import {
+  begleiteFigur,
+  figurlage,
+  schwenkAmZiel,
+  schwenkeKamera,
+  schwenkeZurueck,
+  type Dialoglage,
+} from "./schwenkschicht";
+import { begleitfigur } from "./begleitkamera";
 import type { Fuehrungszugang } from "./fuehrungsschicht";
 
 /** Bewegung reduziert (Systemeinstellung)? Dann springt die Kamera statt zu fahren. */
@@ -66,7 +76,8 @@ function schwenkeZurZeile(
 ): void {
   const jetzt = zugang();
   if (jetzt) schwenkAmZiel(jetzt);
-  if (tags.gehe !== undefined || tags.stelle !== undefined) {
+  // Ein `#schwenk` der Zeile hat Vorrang, auch wenn jemand geht (Vorschlag des Autors, 3.12.2026).
+  if ((tags.gehe !== undefined || tags.stelle !== undefined) && tags.schwenk === undefined) {
     if (jetzt) schwenkeZurueck(jetzt, ruhig());
     return;
   }
@@ -146,11 +157,18 @@ export function useBuehne(k: Oberweltkern): Buehne {
     const fertig = Promise.all(
       wege.map((w) => (w.nebenbei ? void fuehre(zugang, w) : fuehre(zugang, w))),
     );
+    // Wartet die Zeile auf eine gehende Figur, begleitet die Kamera sie (begleitkamera.ts).
+    const held = { x: zugang.held.x, y: zugang.held.y };
+    const name = begleitfigur(wege, tags.schwenk !== undefined, (n) => figurlage(zugang, n), held);
+    if (name) begleiteFigur(zugang, name, dialoglage(), ruhig());
     // Gleich sichern: Die Szene nennt mitten im Weg schon das Ziel als Position. Wer jetzt neu
     // lädt, steht danach dort (ein Neuladen sichert die Sitzung nicht zuverlässig, useWeltladen.ts).
     const aktuell = k.standRef.current;
     if (aktuell) k.schreibe({ ...aktuell, position: k.position(aktuell) });
-    void fertig.then(() => setzeLaeuft(false));
+    void fertig.then(() => {
+      setzeLaeuft(false);
+      if (name) schwenkeZurueck(zugang, ruhig());
+    });
   };
   return {
     laeuft,

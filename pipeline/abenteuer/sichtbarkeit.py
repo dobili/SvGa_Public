@@ -73,6 +73,8 @@ class Stand:
     lagen: dict[str, frozenset[Feld]] = field(default_factory=dict)  # Objekt → Felder (leer: fort)
     schwenk: tuple[float, float] | None = None
     letzte: str | None = None
+    # Nur für die Zeile selbst: Punkt, bei dem die begleitende Kamera ankommt (begleitkamera.ts).
+    begleitet: tuple[float, float] | None = None
 
 
 @dataclass
@@ -172,7 +174,16 @@ def _lage(karte: Karte, stand: Stand, objekt: str) -> frozenset[Feld]:
 
 
 def _bewege(lauf: Lauf, stand: Stand, tags: list[tuple[str, str]]) -> Stand:
-    """Wirkung von ``#gehe``, ``#stelle`` und ``#schwenk`` auf den Stand (vor der Prüfung der Zeile)."""
+    """Wirkung von ``#gehe``, ``#stelle`` und ``#schwenk`` auf den Stand (vor der Prüfung der Zeile).
+
+    Wie useBuehne.ts: Eine Zeile mit Weg und ohne eigenes ``#schwenk`` holt die Kamera zum Helden;
+    wartet sie auf eine Figur, begleitet die Kamera diese bis an ihr Ziel (``begleitet``).
+    """
+    namen = {n for n, _ in tags}
+    stand = replace(stand, begleitet=None)
+    if namen & {"gehe", "stelle"} and "schwenk" not in namen:
+        stand = replace(stand, schwenk=None)
+    begleiter = kamera.begleitfigur(tags, lambda w: _lage(lauf.karte, stand, w), stand.held)
     for name, wert in tags:
         if name not in ("gehe", "stelle"):
             continue
@@ -187,6 +198,8 @@ def _bewege(lauf: Lauf, stand: Stand, tags: list[tuple[str, str]]) -> Stand:
     for name, wert in tags:
         if name == "schwenk":
             stand = replace(stand, schwenk=_schwenkpunkt(lauf, stand, wert))
+    if begleiter and (ziel := _lage(lauf.karte, stand, begleiter)):
+        stand = replace(stand, begleitet=kamera.kachelmitte(kamera.mitte(ziel)))
     return stand
 
 
@@ -251,10 +264,13 @@ def _naehe(text: str) -> bool:
 def _sichtbar(lauf: Lauf, stand: Stand, felder: set[Feld], format_: str) -> bool:
     """Steht die Figur in irgendeiner Lage (Held, Figur) im Ausschnitt dieses Formats?"""
     ansicht = lauf.ansichten[format_]
+    # Mit begleitender Kamera ist die Zeile auch bei der Figur an ihrem Ziel zu sehen.
+    schwenks = [stand.schwenk] + ([stand.begleitet] if stand.begleitet else [])
     for held in stand.held:
-        ecke = kamera.ausschnitt(ansicht, lauf.karte.groesse, kamera.kachelmitte(held), stand.schwenk)
-        if any(kamera.im_bild(ansicht, ecke, f) for f in felder):
-            return True
+        for schwenk in schwenks:
+            ecke = kamera.ausschnitt(ansicht, lauf.karte.groesse, kamera.kachelmitte(held), schwenk)
+            if any(kamera.im_bild(ansicht, ecke, f) for f in felder):
+                return True
     return False
 
 

@@ -1,3 +1,11 @@
+Stand: 3.12.2026, nachmittags (Helfer, nicht committet): **Gehdauer im Gespräch, begleitende Kamera.**
+
+- Vorschlag des Autors: Wartet „Weiter“ auf eine gehende Figur, begleitet die Kamera sie und kehrt
+  danach zum Helden zurück (begleitkamera.ts); `#schwenk` der Zeile hat Vorrang, auch mit `#gehe`.
+- Werkzeug `gehdauer.py` (Befund ab 12 s, Hinweis ab 8 s): alle Stellen über 8 s behoben (Victor
+  Silicon Bay, Mama und Held Kantine Ironwood, Bus und Team Cedar Creek, Pruitt, Marian Shaw).
+- Laterne 24,16 in Cedar Creek an den Bordstein, Gehweg frei.
+
 Stand: 3.12.2026, mittags (Haupt-Chat): **0.3.81: Engstellen, Pfahlhaus, Waschhalle, Plattenregal.**
 
 - Engstellen des Durchlaufs (Canyonpfad, Kantine, Cedar Creek, Pavillon) behoben; drei

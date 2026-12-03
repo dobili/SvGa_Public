@@ -291,9 +291,11 @@ Ein Kind mit einem Radiergummi als Dame. #sprecher:ambrose #stimmung:lacht
 -> ende_akt1_bus
 
 === ende_akt1_bus ===
+// Gehdauer (gehdauer.py, 3.12.2026): Der Weg zum Bus ist lang; die nächste Zeile legt das Szenenbild
+// der Fahrt darüber, also wartet der Dialog nicht auf den Weg (`>nebenbei`).
 // Juno fährt mit im Bus; zu Hause steht sie wieder an ihren Plätzen (regeln/gefolge.ts).
 ~ begleiter = ""
-Hinter euch hupt der Bus. Mr. Kettering fährt, wie er seit einunddreißig Jahren fährt. #sprecher:erzaehler #klang:bus_hupe #gehe:held>kettering
+Hinter euch hupt der Bus. Mr. Kettering fährt, wie er seit einunddreißig Jahren fährt. #sprecher:erzaehler #klang:bus_hupe #gehe:held>kettering>nebenbei
 // Szenenbild (Befund des Autors 29.11.2026): Die Fahrt steht als Bild über der Karte, statt dass alle an
 // der Haltestelle warten, bis der Dialog mit der Reise endet (dialog/szenenbild.ts).
 Die Witwe. – Der Hühnerstall. – Achtung, der lange Otis. #sprecher:kettering #stimmung:laechelt #musik:busfahrt #geraeusch:bus_innen #szenenbild:busfahrt
@@ -613,7 +615,9 @@ Ich hab im Bus geschlafen. Mit dem Kopf auf dem Schachkoffer, der ist hart. #spr
 }
 Der Bus wartet bis heute Abend. Mr. Kettering fährt uns zurück. #sprecher:coachDelgado #stimmung:neutral
 ~ teamAngekommen = true
-Der Coach und Sam gehen voraus zur Bibliothek. #sprecher:erzaehler #gehe:coachCedar>bibliothekTuer;samCedar>bibliothekTuer
+// Gehdauer (gehdauer.py, 3.12.2026): Der Weg zur Bibliothekstür ist bis zu 32 Felder lang; als letzte
+// Zeile wartet der Dialog nicht darauf, der Held kann gleich weitergehen.
+Der Coach und Sam gehen voraus zur Bibliothek. #sprecher:erzaehler #gehe:coachCedar>bibliothekTuer>nebenbei;samCedar>bibliothekTuer>nebenbei
 -> END
 
 // ---------------------------------------------------------------- Mr. Kettering, der Busfahrer

@@ -180,8 +180,8 @@
     },
     {
       "moebel": "mfLaterne",
-      "feld": [24, 16],
-      "versatz": [13, 0]
+      "feld": [24, 17],
+      "versatz": [13, -4]
     },
     {
       "moebel": "mf6Haltestelle",

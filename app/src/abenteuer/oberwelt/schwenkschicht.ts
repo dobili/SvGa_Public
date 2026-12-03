@@ -7,6 +7,8 @@
  * (fuehrungsschicht.ts, wie für `#gehe`). Die Szene selbst bleibt unverändert.
  * Ablauf (Wunsch des Autors, 26.11.2026): hinschwenken; erst am Ziel erscheint die Zeile; die
  * Kamera verweilt, bis weitergetippt wird. Ob gerade eine Fahrt läuft, hält schwenkfahrt.ts.
+ * Begleiten (Vorschlag des Autors, 3.12.2026, begleitkamera.ts): Wartet eine Zeile auf eine gehende
+ * Figur, fährt die Kamera weich zu ihr und bleibt bei ihr, bis der Weg endet; dann zurück zum Helden.
  * Abhängigkeiten: Phaser, fuehrungsschicht.ts (Typ), kamerafuehrung.ts, schwenk.ts,
  * schwenkfahrt.ts.
  */
@@ -71,7 +73,33 @@ export function schwenkeKamera(
   return "faehrt";
 }
 
-/** Zurück zum Helden (Dialogende oder Zeile mit `#gehe`). */
+/** Lage einer sichtbaren Figur der Szene in Kartenpixeln, oder null. */
+export function figurlage(z: Fuehrungszugang, name: string): { x: number; y: number } | null {
+  return karteVon(z).figur(name);
+}
+
+/**
+ * Die Kamera begleitet die Figur `name`, solange ihr Weg läuft (Vorschlag des Autors, 3.12.2026):
+ * weiche Fahrt zu ihr, danach in jedem Bild bei ihr. Die Zeile wartet nicht auf die Fahrt (sie
+ * wartet ohnehin auf den Weg). Zurück holt sie schwenkeZurueck, wenn der Weg endet.
+ * Beispiel: Silicon Bay, {rivale} kommt über den Platz zum Helden.
+ */
+export function begleiteFigur(
+  z: Fuehrungszugang,
+  name: string,
+  dialog: Dialoglage,
+  sofort: boolean,
+): void {
+  const fuehrung = kamerafuehrungVon(z.szene);
+  const verdeckt = fuehrung?.verdeckt;
+  if (!fuehrung || !verdeckt) return;
+  const kamera = z.szene.cameras.main;
+  const bild = { breite: kamera.width, hoehe: kamera.height };
+  const raender = raenderMitDialog(verdeckt, dialog, bild, kamera.zoomX || 1);
+  fuehrung.schwenke(() => figurlage(z, name), raender, sofort);
+}
+
+/** Zurück zum Helden (Dialogende, Zeile mit `#gehe`, Ende einer Begleitung). */
 export function schwenkeZurueck(z: Fuehrungszugang, sofort: boolean): void {
   const fuehrung = kamerafuehrungVon(z.szene);
   const verdeckt = fuehrung?.verdeckt;

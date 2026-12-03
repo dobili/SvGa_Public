@@ -86,6 +86,30 @@ describe("Kameraschwenk", () => {
     expect(kamera.followOffset).toEqual(grund);
   });
 
+  it("begleitet eine gehende Figur weich und kommt danach zurück (Vorschlag 3.12.2026)", () => {
+    const { kamera, fuehrung, raender } = aufbau();
+    const grund = { ...kamera.followOffset };
+    fuehrung.schritt(16, null, HELD);
+    const figur = { x: 900, y: 500 };
+    fuehrung.schwenke(() => ({ ...figur }), raender, false);
+    // Kein Ruck: Nach einem Bild hat die Kamera sich kaum bewegt.
+    fuehrung.schritt(16, null, HELD);
+    expect(Math.abs(kamera.followOffset.x - grund.x)).toBeLessThan(5);
+    fuehrung.schritt(LANGE_MS, null, HELD);
+    expect(kamera.followOffset).toEqual({ x: grund.x - 400, y: grund.y });
+    // Die Figur geht weiter: Die Kamera bleibt bei ihr.
+    figur.x = 700;
+    fuehrung.schritt(16, null, HELD);
+    expect(kamera.followOffset).toEqual({ x: grund.x - 200, y: grund.y });
+    // Angekommen: zurück zum Helden, wieder weich.
+    fuehrung.schwenke(null, raender, false);
+    fuehrung.schritt(16, null, HELD);
+    expect(kamera.followOffset.x).toBeLessThan(grund.x - 190);
+    fuehrung.schritt(LANGE_MS, null, HELD);
+    expect(kamera.followOffset).toEqual(grund);
+    expect(fuehrung.schwenkt).toBe(false);
+  });
+
   it("zurück ohne Schwenk tut nichts", () => {
     const { kamera, fuehrung, raender } = aufbau();
     const vorher = { ...kamera.followOffset };

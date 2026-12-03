@@ -8455,3 +8455,25 @@ Bots), N2892 (Spieler-Durchlauf, Sternennacht) und N2893 (Engstellen, Pfahlhaus,
 Plattenregal) vorläufig frei („erst einmal okay“); er sieht sie später im Spiel an und meldet sich,
 wenn etwas nicht passt.
 
+
+## Gehdauer im Gespräch und begleitende Kamera (3.12.2026, Vorschlag des Autors)
+
+- **Begleitende Kamera (Vorschlag des Autors):** Wartet „Weiter“ auf eine Figur, die mit `#gehe`
+  (ohne `>nebenbei`) läuft, fährt die Kamera weich zu ihr, begleitet sie und kehrt nach der Ankunft
+  zum Helden zurück (oberwelt/begleitkamera.ts, schwenkschicht.ts `begleiteFigur`, Kameraziel als
+  Abfrage in kamerafuehrung.ts). Ein `#schwenk` der Zeile hat Vorrang, jetzt auch in Zeilen mit
+  `#gehe` (vorher holte jedes `#gehe` die Kamera zum Helden zurück); geht der Held selbst, folgt sie
+  ihm wie bisher. Von mehreren wartenden Figuren begleitet sie die vom Helden entfernteste.
+  sichtbarkeit.py rechnet dasselbe nach (auch: jede Zeile mit Weg und ohne `#schwenk` holt die
+  Kamera zum Helden, wie die App); dadurch fiel Nova in der Aussage (Capital Arena) aus dem Bild,
+  behoben mit `#schwenk:nova` in der Zeile mit Lins Weg.
+- **Werkzeug gehdauer.py:** schätzt je wartendem Weg die Sperrzeit (Kachelsuche, Tempo der App,
+  Umwegfaktor 1,25 geeicht an Silicon Bay). Befund ab 12 s (mit begleitender Kamera erträglich),
+  Hinweis ab 8 s; Dauertest „0 Befunde“.
+- **Behoben (alle über 8 s):** Silicon Bay: {rivale} kommt in `dash_hm` nebenbei über den Platz;
+  Kantine Ironwood: Mama nebenbei durch den Raum, Held nebenbei zum Stahlbrett auch beim Wiederkommen;
+  Cedar Creek: Weg zum Bus und Coach und Sam zur Bibliothek nebenbei; Ghost Town: wer Pruitt schon
+  kennt, sieht ihn ebenso herbeieilen (rennend); Bahndamm: Marian Shaw sitzt jenseits des Gleises,
+  der Held tritt auf dem Bahnsteig ihr gegenüber (38,9) statt 55 Felder außen herum.
+- **Cedar Creek:** Laterne 24,16 an den Bordstein (Feld 24,17, Versatz 13,−4, beide Fassungen);
+  der einreihige Gehweg unter der Bibliothek ist frei (Lücke 20 px statt 8 px).

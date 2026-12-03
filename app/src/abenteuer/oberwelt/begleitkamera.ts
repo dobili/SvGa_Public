@@ -1,0 +1,47 @@
+/**
+ * Begleitende Kamera bei geführten Wegen (Vorschlag des Autors, 3.12.2026): Lässt eine Dialogzeile
+ * eine Figur mit `#gehe` laufen und wartet „Weiter“ auf sie, sieht man sonst nur den stehenden
+ * Helden, und das Warten wirkt wie ein Hänger. Dann schwenkt die Kamera weich zu der Figur, begleitet
+ * sie und kehrt nach ihrer Ankunft zur üblichen Gesprächsregie zurück (zum Helden; eine Zeile mit
+ * `#schwenk` fährt von dort weiter).
+ *
+ * Diese Datei entscheidet nur, wen die Kamera begleitet. Regeln:
+ * - Ein `#schwenk` der Zeile hat Vorrang: keine Begleitung.
+ * - Geht der Held selbst auf einem wartenden Weg, folgt die Kamera ihm wie bisher: keine Begleitung.
+ * - Wege mit `>nebenbei` lassen den Dialog nicht warten und zählen nicht.
+ * - Von mehreren wartenden Figuren die, die am weitesten vom Helden entfernt steht (ihr Weg ist
+ *   vermutlich der längste, auf sie wartet die Zeile).
+ * Rolle im Gesamtbild: useBuehne.ts fragt hier, schwenkschicht.ts fährt (kamerafuehrung.ts).
+ * Das Prüfwerkzeug pipeline/abenteuer/sichtbarkeit.py rechnet denselben Ausschnitt nach.
+ * Abhängigkeiten: gefuehrterweg.ts (Typ der Wege), kameravoraus.ts (Typ Versatz).
+ */
+import type { Wegauftrag } from "./gefuehrterweg";
+import type { Versatz } from "./kameravoraus";
+
+/** Der Held heißt in `#gehe` so. */
+const HELD = "held";
+
+/**
+ * Wen die Kamera begleitet, oder null. Eingaben: Wege der Zeile, ob die Zeile ein `#schwenk` hat,
+ * Lage einer Figur in Kartenpixeln (null: nicht auf der Karte), Lage des Helden.
+ * Beispiel aus dem Spiel: Silicon Bay, `#gehe:victor>held` über gut 30 Felder → „victor“.
+ * Sonderfälle: `#gehe:held>bigJoe` (wartend) → null; nur `>nebenbei` → null.
+ */
+export function begleitfigur(
+  wege: readonly Wegauftrag[],
+  mitSchwenk: boolean,
+  lage: (name: string) => Versatz | null,
+  held: Versatz,
+): string | null {
+  if (mitSchwenk) return null;
+  const wartend = wege.filter((w) => !w.nebenbei);
+  if (wartend.some((w) => w.wer === HELD)) return null;
+  let beste: { name: string; abstand: number } | null = null;
+  for (const weg of wartend) {
+    const punkt = lage(weg.wer);
+    if (!punkt) continue;
+    const abstand = Math.abs(punkt.x - held.x) + Math.abs(punkt.y - held.y);
+    if (!beste || abstand > beste.abstand) beste = { name: weg.wer, abstand };
+  }
+  return beste?.name ?? null;
+}

@@ -8505,3 +8505,70 @@ wenn etwas nicht passt.
 - Pipeline in Actions ohne Pillow und numpy: test_abenteuer_felswand (nur der Bahnfall) und
   test_abenteuer_restbefunde2 überspringen dort; lokal laufen sie.
 
+
+## Aufräumen der Autorenliste (3.12.2026)
+
+Inventur von `docs/AUFGABEN_AUTOR.md` (Regel 8: der Autor liest auf dem Handy). Vorher 426
+offene Punkte (Teil 1: 410, Teil 2: 16), nachher 404 (Teil 1: 388, Teil 2: 16 unverändert). Jeder
+Punkt ist eingeordnet: (a) überholt, (b) doppelt, (c) automatisch vorgeprüft, (d) echt offen.
+Gelöscht wurde nur, was eindeutig in einem neueren Punkt aufgeht; der neuere Punkt nennt dann
+„früher N…“ und übernimmt das Wesentliche. Buchbefunde und Teil 2 sind unverändert.
+
+Neu geordnet: oben „So gehst du vor“ (kurz) und „Zuerst: die 15 wichtigsten“ (N2647, N2830,
+N2745, N2840, N2750, N2878, N2844, N2732, N2645, N2743, N2854, N2846, N2847, N2859, N2657: was
+Spieler zuerst und am stärksten merken, Start, Spielstände, erste Stunde, Steuerung, iPhone,
+Kollision, Partie, oder wo eine Antwort des Autors etwas aufhält: Leserfassung, Kartenbefunde,
+Szenenbilder), dann der Rest nach Ort und Akt wie bisher, am Ende „Nur noch kurz ansehen
+(vorgeprüft)“ mit 120 Punkten. N2861 (Karteneditor 2.0) steht jetzt im Abschnitt Karteneditor.
+
+(a) Überholt, 10 Punkte:
+
+- N2638 (Anmerkungen vom 19.11.): Blasen über dem Brett gibt es in der Partie seit N2846 nicht
+  mehr; der Rest der Rätselrunde steht in N2846, der lange Druck auf die Pfeiltasten in N2645
+  (Unterpunkt 12), „wohin als Nächstes“ in N2872 (Dauerprüfung naechsterschritt).
+- N2723 (Knöpfe Tagebuch und Menü, 25.11.): Knöpfe stehen seit 30.11. oben links (N2864); die
+  Frage nach Treffen und Größe steht dort.
+- N2744 (Hauptmenü und Startbild, 27.11.): Startbild in N2830 (Länge und Figuren seit N2761 neu),
+  Hauptmenü und Spielstände in N2750.
+- N2862 (Licht und Sonnenstand, 30.11.): Sonnenstand neu gezeichnet in N2864; Lichtkurve dort.
+- N2882 (Geländer vor dem Helden, 2.12.): Das „Noch offen“ ist seit 0.3.82 erledigt (Geländer
+  sperren, N2887, N2894); Rest in N2894.
+- N2831 (Ahorn & Nussbaum als Standardbrett): An sieben der genannten Orte gilt seit N2832 ein
+  eigenes Brett; der Rest steht in N2832.
+- N2727 (Das Brett steht still): Sprechblasen in der Partie ersetzt durch den Kopf der Partie
+  (N2846); Brett und Uhren dort.
+- N2860 (verkleinerte Möbel): aufgegangen in N2865 (Sperren von unten, gleicher Test an der Bank).
+- N2729 (Porträts für alle, 25.11.): Seit N2850 hat jede sprechende Figur ein Gemini-Porträt;
+  der Fehler nach der Partie steht dort.
+- N2671 (Figuren kommen sichtbar herüber): seit 3.12. begleitet die Kamera wartende Figuren
+  (N2894); die Stellen stehen dort.
+
+(b) Doppelt, 12 Punkte:
+
+- N2649 Tagebuchpuls → N2648 (derselbe Hinweis).
+- N2653 Schlafen gehen und zur Schule, N2669 erste Nacht → N2878 (erster Abend und erste Nacht).
+- N2667 Figur vor dem Haus → N2854 (Hinter Häusern und Dächern).
+- N2675 Figuren sitzen, wo der Text es sagt → N2718 (gleiche Prüfung, weitere Orte).
+- N2682 Spieluhr und Warten → N2726 (Warten und Schlafen mit Zeitraffer).
+- N2690 Tagesabläufe → N2851 (Dialoge passen zum Ort im Tagesablauf).
+- N2738 Figuren kommen herein (Clubkampf) → N2845 (dieselbe Szene nach dem Fehlerbericht).
+- N2760 Lektorat des ganzen Spieltexts → N2873 (Lektorat Akt 2 bis 4).
+- N2866 Kartenprüfung, erste Behebungen → N2870 (Kartenprüfung abgeschlossen).
+- N2881 Porträts der Bots → N2885 (PixelLab-Ergänzung, alle 84 Bots).
+- N2883 Kartenblick Regionen 2 und 3 → N2884 (Kartenblick Region 1).
+
+Teile aus Punkten, die bleiben: N2637 ohne „Figuren sperren nur die Kachel“ (überholt durch
+N2869, Fußstreifen) und ohne „Sitzende sitzen sichtbar“ (→ N2718, „Stehende schauen“ → N2680);
+N2732 ohne die alte Lage von 📖 und ☰ (→ N2864); N2858 ohne die Gartentore (→ N2868); N2677
+ohne Tessa (→ N2853, seit 29.11. läuft sie vorbei); N2716 ohne den Rivalen an der Haltestelle
+(→ N2852).
+
+(c) Vorgeprüft, 120 Punkte, unten unter „Nur noch kurz ansehen“: Spiel N2640 (Gesamtsimulation
+Rückmeldung), N2662 (Spieler-Durchlauf „eilig“ mit Wache), N2705 (Blickprobe), N2689
+(Dauerprüfung Brettbeispiel), N2696 (Dauerprüfung Verdeckung), N2703 (Dauerprüfung Fußmatte),
+N2717 (Dauerprüfung Ansprechzeile), je mit dem Vermerk „Vorgeprüft: …“; dazu 113 App-Punkte, die
+seit dem 17.11. „Von Claude vorgeprüft: bestanden“ tragen (oder nur eine Abweichung im Text) und
+bei denen nichts „nicht geprüft“ ist. App-Punkte mit „nicht geprüft“ bleiben an ihrem Platz.
+
+(d) Echt offen: 268 Punkte in Teil 1 (Auge, Ohr, Gerät oder Entscheidung des Autors), dazu die
+16 Rückfragen in Teil 2.

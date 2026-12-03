@@ -1,8 +1,8 @@
 # Was noch zu tun ist (für den Autor)
 
-Stand: 29.11.2026, Version 0.3.58 (aufgeräumt: Überholtes und Doppeltes ist gelöscht und in
-`docs/ENTSCHEIDUNGEN.md` bzw. `docs/spiel/ENTSCHEIDUNGEN.md` festgehalten, der Rest nach Ort und
-Bereich geordnet). **Diese Datei ist die einzige, die du brauchst:** Hier steht
+Stand: 3.12.2026, Version 0.3.84 (aufgeräumt am 3.12.: Überholtes und Doppeltes ist in den
+neueren Punkt gewandert, er nennt dann „früher N…“; die 15 wichtigsten stehen vorn, was eine
+automatische Prüfung schon bestätigt hat, steht unten unter „Nur noch kurz ansehen“). **Diese Datei ist die einzige, die du brauchst:** Hier steht
 alles, was du testen oder entscheiden sollst, mit allen Informationen dazu, und nur, was noch
 offen ist. Erledigtes wandert nach `docs/ENTSCHEIDUNGEN.md` (musst du nicht lesen).
 
@@ -31,52 +31,26 @@ Entscheidungen, die noch eine Antwort von dir brauchen.
 
 ### So gehst du vor
 
-**Runde 1 bis 4: das Spiel durchspielen.** Die Abschnitte „Spiel“ folgen dem Weg durch die
-Geschichte: erst Start und Hauptmenü, dann Akt 1 in Maple Falls, die Landstraße und Cedar Creek,
-Akt 2 (Riverton, Kanalweg, Ironwood), Akt 3 (Silicon Bay, Port Delacroix, Desert Springs) und
-Akt 4 (Summit City bis Capital Arena). Spiel einen Akt je Runde und hake ab, was dir unterwegs
-begegnet. Der Abschnitt „überall“ gilt für das ganze Spiel: Lies ihn vorher einmal und melde,
-was dir irgendwo auffällt.
+1. **Zuerst die 15 wichtigsten Punkte** im nächsten Abschnitt: was Spieler am stärksten merken
+   (Start, Spielstände, erste Stunde, Steuerung, iPhone) oder wo eine Entscheidung von dir
+   etwas aufhält. Sie stehen in der Reihenfolge, in der du beim Spielen hinkommst.
+2. **Dann der Rest nach Ort:** erst „Spiel: Start“ und „überall“ (nebenbei), dann Akt 1 bis 4
+   in der Reihenfolge der Geschichte, Gerät und Karteneditor nebenbei, danach die App von vorn
+   nach hinten. Ein Akt je Runde genügt.
+3. **Zum Schluss „Nur noch kurz ansehen (vorgeprüft)“:** Dort hat eine automatische Prüfung
+   die Funktion schon bestätigt; offen ist nur dein Eindruck. Ein kurzer Blick genügt.
 
-**Nebenbei: Gerät und Karteneditor.** iPhone, Querformat und Dunkelmodus prüfst du am besten
-während Runde 1 in Maple Falls; den Karteneditor am PC, wenn du ohnehin Karten änderst.
+**Rückmeldung:** mit der Nummer, etwa „N2647 ok“, „N2648: Hinweis kam zweimal“ oder bei Punkten
+mit Unterpunkten „N2645.4: Blase hinter der Insel“, gern mit Ort und Bildschirmfoto. Steht in
+einem Punkt „früher N…“, ist der alte Punkt darin aufgegangen. Du musst nicht alles auf einmal
+schicken. Proben ohne echten Fortschritt gibt es auf der Aufgabenseite („Orden testen“,
+„Abzeichen testen“, „Themen testen“, „Monatsrückblick testen“; „Probe beenden“ stellt alles
+zurück). Im Spiel kommst du schnell hin mit der Monatskarte (Pops in Riverton) oder dem Fernbus an
+der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
-**Runde 5 und später: die App.** Die Abschnitte „App“ gehen die App von vorn nach hinten durch
-(Website und erster Start, Buch und Karte „Heute“, Training, Spielen und Auswertung, Varianten,
-Nachschlagen, Profil, Einstellungen, Dashboard). Punkte mit „Von Claude vorgeprüft: bestanden“
-musst du nur kurz am Handy ansehen; offen ist dort meist nur der Eindruck oder der genannte Rest.
-Proben ohne echten Fortschritt gibt es auf der Aufgabenseite („Orden testen“, „Abzeichen
-testen“, „Themen testen“, „Monatsrückblick testen“; „Probe beenden“ stellt alles zurück).
+### Zuerst: die 15 wichtigsten
 
-**Rückmeldung:** mit der Nummer, etwa „N2643 ok“, „N2648: Hinweis kam zweimal“ oder bei Punkten
-mit Unterpunkten „N2646.5: Henri spricht noch von der Eröffnung“, gern mit Ort und
-Bildschirmfoto. Du musst nicht alles auf einmal schicken.
-
-### Spiel: Start, Hauptmenü und Spielstände
-
-- [ ] N2894. **Stege, wartende Wege, Laterne (3.12.2026, 0.3.82):** Auf der unteren Bahn quer
-      liegender Stege und Brücken (Cedar Creek, Raststätte, Maple Falls, Zedernwald, Pinewood,
-      Eisenbrücke) siehst du den Helden jetzt ganz; das vordere Geländer deckt höchstens die
-      Füße. Die Eisenbrücke liegt 12 px tiefer, damit die Fahrbahn stimmt. Dein Vorschlag ist
-      umgesetzt: Musst du im Gespräch auf eine laufende Figur warten, schwenkt die Kamera auf sie
-      und begleitet sie. Lange Wartewege (Victor in Silicon Bay, Mama und Held in der Kantine,
-      Pruitt, Bahndamm, Coach und Sam) sind kürzer oder laufen nebenbei. Die zweite Laterne an
-      der Bibliothek in Cedar Creek steht am Bordstein. Seit 0.3.83 stehen auch Statisten und
-      Begleiter auf Stegen zwischen den Geländern; Juno geht auf der anderen Bahn neben dir.
-      Schon umgesetzt, Widerspruch genügt. **Antwort:** „N2894 ok“ oder was nicht passt.
-- [ ] N2857. **Porträt des Helden im Hauptmenü (29.11.2026):** „Fortsetzen“, die Ladeliste und die
-      Wahl Held oder Heldin zeigen jetzt ein Porträt im Gemini-Stil statt der kleinen Spielfigur.
-      Die Heldin hat beide Augen frei (beim Standbild hängt der Pony über einem Auge; mit
-      verdecktem Auge lassen sich die Stimmungen schlecht lesen). Passen beide Porträts?
-      **Antwort:** „N2857 ok“ oder was anders sein soll (etwa Pony über dem Auge).
-      **Starten:** unten in der Leiste „Abenteuer“, im Hauptmenü „Neues Spiel“. Am besten von vorn
-      beginnen; ein alter Spielstand darf in der Beta verloren gehen.
-
-**Schnell hinkommen:** Monatskarte (Pops in Riverton) oder Fernbus an der Kreuzung in Crossroads.
-Im Tagebuch steht die laufende Quest. Fehler im Spiel am schnellsten über Profil › Einstellungen ›
-Fehler melden.
-
-- [ ] N2647. **Schneller Start des Spiels:** Neues Spiel laden (Admin-Menü › Spiel öffnen). Die
+- [ ] N2647. **Schneller Start des Spiels:** Neues Spiel laden (unten der Reiter „Abenteuer“). Die
       Welt erscheint nach wenigen Sekunden, Maia (92 MB) und die Geräusche laden im Hintergrund
       weiter; „Spiel geladen“ steht erst da, wenn alles da ist, danach geht es auch offline. Im
       Spiel spielen alle Gegner menschlich mit Maia, egal was in den App-Einstellungen steht (ohne
@@ -86,27 +60,6 @@ Fehler melden.
       etwas leichter, nie schwerer; bei normalem Netz ist Maia vor der ersten Partie auf dem
       Dachboden fertig). Wenn dir das nicht recht ist: „N2647: erste Partie wartet auf Maia“.
       **Rückmeldung:** „N2647 ok, 6 s“ oder eine Notiz.
-- [ ] N2648. **Hinweise zur Steuerung beim ersten Gebrauch:** Im neuen Spiel erscheint je eine
-      kurze Zeile, wenn du etwas zum ersten Mal brauchst: zum Steuerkreuz („Mit dem Steuerkreuz
-      gehst du“), zum Aktionsknopf, sobald du vor etwas stehst, zum Tagebuch mit dem Pfeil und zum
-      Menü (Ton, Steuerkreuz, Speichern von selbst). Antippen schließt die Zeile; jede kommt nur
-      einmal, auch nach Neuladen. Kommen sie zur richtigen Zeit, sind sie zu viel oder fehlt einer?
-      **Rückmeldung:** „N2648 ok“ oder eine Notiz.
-- [ ] N2649. **Tagebuchpuls:** Beim Hinweis zum Tagebuch pulsiert der Tagebuchknopf, bis du ihn
-      öffnest. Mit „Bewegung reduzieren“ im Handy bleibt er ruhig. Fällt er auf, ohne zu stören?
-      **Rückmeldung:** „N2649 ok“ oder eine Notiz.
-- [ ] N2744. **Hauptmenü, Spielstände und Startbild (27.11.2026):** Abenteuer neu öffnen (App ganz
-      schließen oder neuer Tab). Erst läuft das Startbild (knapp 8 s, auf deinen Wunsch doppelt so lang wie der erste Entwurf; Tippen überspringt es; am Ende bleibt das Bild mit dem Titel stehen, bis du auf das blinkende „Weiter“ tippst): Ein
-      Schachbrett wird zum Weg, Held und Ambrose ziehen los, Ortsschilder ziehen vorbei, dahinter
-      schwenkt ein gemaltes Panorama (Gemini) von Maple Falls bis zur Arena, am Ende steht der
-      Titel. Danach kommt das Hauptmenü mit „Fortsetzen“ (Figur, Name, Akt, Ort, Spielzeit), „Neues
-      Spiel“, „Spielstand laden“, „Einstellungen“ und „Zurück zur App“. Dein bisheriger Spielstand
-      ist der erste Platz. Bitte ein zweites Spiel beginnen, über ☰ → „Hauptmenü“ zurückgehen, in
-      „Spielstand laden“ zwischen beiden wechseln und einen davon löschen (mit Rückfrage). Nach
-      einer Partie und nach dem Neuladen bleibst du in der Welt; nur ein neuer Start zeigt wieder
-      das Hauptmenü. „Von vorn beginnen“ gibt es nicht mehr, ein neues Spiel löscht nichts. Gefallen
-      dir Startbild, Panorama und Länge? Schon umgesetzt, Widerspruch genügt.
-      **Antwort:** „N2744 ok“ oder was am Menü, Laden oder Startbild nicht passt.
 - [ ] N2830. **Chessfare, Schriftzug und Holz (28.11.2026):** Das Spiel heißt jetzt Chessfare (deine
       Wahl). Auf dem Startbild, im Hauptmenü und auf der Startkarte steht ein Schriftzug: goldener
       Pixel-Bauer, „Chess“ in Gold, „fare“ hell, darunter ein Band aus Schachfeldern; auf dem
@@ -115,23 +68,9 @@ Fehler melden.
       steht „Weiter“ tiefer. Öffne das Abenteuer in einem neuen Tab: Ruckelt noch etwas, passt der
       Schriftzug, ist das Holz auf dem Weg gut zu erkennen?
       Dazu (früher N2761): Das Startbild dauert gut 9 s, auf dem Weg ziehen Schachfiguren im Stil des Dachbodenbretts vorbei, am Ende bleibt das Bild mit dem Titel stehen, bis du auf das blinkende „Weiter“ tippst; vorher überspringt ein Tipp. Passen Tempo, Figuren und „Weiter“?
+      Dazu (früher N2744): Hinter dem Brett, das zum Weg wird, schwenkt ein gemaltes Panorama von
+      Maple Falls bis zur Arena, Ortsschilder ziehen vorbei. Gefallen dir Panorama und Länge?
       **Antwort:** „N2830 ok“ oder was stört.
-- [ ] N2843. **Musik bei Startbild und Hauptmenü (28.11.2026, dein Wunsch):** Unter dem Startbild,
-      im Hauptmenü und bei der Wahl für ein neues Spiel läuft jetzt das Titelstück, schon
-      umgesetzt, Widerspruch genügt. Es ist das Stück „Titel“ aus dem Klangplan (57 s, Schleife):
-      zuerst nur die gezupfte Gitarre, nach gut 6 s setzt das Thema von Maple Falls ein (etwa
-      dann, wenn „Chessfare“ erscheint), dann Ambroses vier Töne auf dem alten Klavier, zum
-      Schluss das Glockenspiel-Aha. Die Musik läuft beim Übergang vom Startbild ins Hauptmenü
-      ohne Neubeginn weiter; bei „Fortsetzen“, „Laden“ oder „Spielen“ blendet sie in 1 s aus,
-      dann kommt die Musik der Karte. Zurück im Hauptmenü kommt das Titelstück wieder. Es gilt
-      dein Regler „Musik“ und der Stummschalter des Abenteuers; auf deinen Wunsch klingt das
-      Abenteuer von Anfang an, auch wenn der Ton der App aus ist. Ohne geladenes Spiel (allererster Start) bleibt es still; die Musik
-      gehört bewusst nicht in die App selbst, sondern wie alle Musik ins Spielpaket. Startet die
-      App direkt im Abenteuer (Neuladen), beginnt die Musik mit dem ersten Tipp, das verlangt der
-      Browser. Bitte zweimal starten: über den Reiter „Abenteuer“ und nach dem Schließen der
-      App. Passt das Stück zum Startbild, setzt es zur rechten Zeit ein, ist der Übergang ins
-      Spiel weich?
-      **Antwort:** „N2843 ok“ oder was stört (etwa ein anderes Stück oder lauter/leiser).
 - [ ] N2745. **Reiter „Abenteuer“ in der Leiste unten (27.11.2026):** Unten steht jetzt hinter
       „Spielen“ ein sechster Reiter „Abenteuer“ mit einer Landkarte. Alle sechs Wörter bleiben
       stehen; „Nachschlagen“ bekommt dafür etwas mehr Platz, die übrigen Spalten sind gleich breit
@@ -142,19 +81,6 @@ Fehler melden.
       Widerspruch genügt. Offen: Soll der Reiter auch in der Fassung für die Leser (1.0) erscheinen?
       Dort fehlt er bis zu deiner Antwort.
       **Antwort:** „N2745 ok“, und zur Leserfassung „ja“ oder „nein“.
-- [ ] N2841. **Rivale oder Rivalin per Zufall (28.11.2026, dein Wunsch):** Beim Start eines
-      neuen Spiels wählst du nur noch Name und Held oder Heldin; ob Victor oder Victoria dein
-      Gegenüber ist, entscheidet der Zufall (halb und halb), schon umgesetzt. Das Spielmenü nennt
-      nur dich („Du spielst als Kim (Heldin)“), der Rivale bleibt eine Überraschung bis zur
-      ersten Begegnung. Bitte zwei oder drei neue Spiele beginnen und bis zur ersten Begegnung
-      spielen: Kommen beide vor?
-      **Antwort:** „N2841 ok“ oder was stört.
-- [ ] N2842. **Name nur beim Start (28.11.2026, dein Wunsch):** Den Namen deines Helden gibst du
-      nur noch beim Start eines neuen Spiels ein; das Namensfeld und „Namen speichern“ im
-      Spielmenü sind weg, schon umgesetzt. Sonst ließ sich der Name nirgends ändern (Tagebuch und
-      Einstellungen zeigen ihn nur). Das Spielmenü zeigt ihn weiter an. Bitte das Spielmenü
-      öffnen: Steht dein Name da, und gibt es kein Eingabefeld mehr?
-      **Antwort:** „N2842 ok“ oder was stört.
 - [ ] N2840. **Selbst speichern und laden (28.11.2026, dein Wunsch):** Im Spielmenü der Welt
       gibt es jetzt „Speichern“ und „Laden“, schon umgesetzt, Widerspruch genügt. „Speichern“
       legt eine Sicherung des Stands von genau jetzt an (mit der Stelle, an der dein Held steht)
@@ -178,7 +104,217 @@ Fehler melden.
       Begleiterin, Figuren, die plötzlich hereinkommen, Münzen, Musik)? Danach zurück zum zweiten:
       Steht der Held dort, wo du ihn verlassen hast? Behoben wurden dafür drei Fehler, bei denen ein
       Stand Teile des anderen überschreiben konnte. Schon umgesetzt, Widerspruch genügt.
+      Dazu (früher N2744): Abenteuer neu öffnen (App ganz schließen oder neuer Tab): Nach dem
+      Startbild kommt das Hauptmenü mit „Fortsetzen“ (Figur, Name, Akt, Ort, Spielzeit), „Neues
+      Spiel“, „Spielstand laden“, „Einstellungen“ und „Zurück zur App“. Einen Spielstand löschen
+      fragt nach. Nach einer Partie und nach dem Neuladen bleibst du in der Welt; nur ein neuer
+      Start zeigt wieder das Hauptmenü. Ein neues Spiel löscht nichts.
       **Antwort:** „N2750 ok“ oder was vom anderen Stand übrig blieb.
+- [ ] N2878. **Schlafen gehen am ersten Abend (1.12.2026, 0.3.71):** Wenn Mama dich ins Bett
+      schickt, kannst du jetzt beides: im Bett „Schlafen bis morgen“ wählen oder am Schreibtisch
+      mit Ambrose sprechen. Beides beginnt die Nacht mit Ambrose am Fenster (sie fängt ohnehin
+      im Bett an). Erst nach dieser Nacht schläft das Bett einfach bis zum Morgen. Schon
+      umgesetzt, Widerspruch genügt.
+      Dazu (früher N2669): Die erste Nacht beginnt mit dem Helden im Bett; nach „Bist du wach?“
+      steht er von selbst auf und geht zu Ambrose ans Fenster, erst dann geht „Weiter“; vor dem
+      Einschlafen liegt er wieder im Bett, am Morgen steht er daneben. Passt das Tempo, liegt die
+      Figur gut im Bett?
+      Dazu (früher N2653): Die Quest „Ein Abend im neuen Haus“ geht weiter mit „Schlafen gehen“ (das
+      Brett steht jetzt auf deinem Schreibtisch) und am Morgen „Zur Schule“ (die Straße hinunter,
+      das Schachteam suchen); der Dachboden erzählt den Morgen, Mama nennt Schule, Schachteam und
+      Coach Delgado. Weißt du nach der ersten Nacht immer, wohin?
+      **Antwort:** „N2878 ok“ oder was stört.
+- [ ] N2844. **Juno ansprechen führt zu Juno, Mrs. Calloway ruft vor der Haustür (28.11.2026,
+      dein Fehlerbericht):** Wer nach der ersten Nacht Juno ansprach, bekam das Gespräch mit Mrs.
+      Calloway und stand danach wieder vor der Haustür. Zwei Ursachen, beide behoben, schon
+      umgesetzt, Widerspruch genügt. Erstens der Sprung: Das Gespräch mit Juno setzt „Juno
+      getroffen“; davon hängt Juno im Clubraum ab, also baute das Spiel die Karte neu auf und
+      stellte den Helden dorthin, wo er die Straße betreten hatte (die Haustür). Jetzt behält
+      jeder Neuaufbau nach einem Gespräch oder beim Warten das Feld, auf dem der Held gerade
+      steht, überall im Spiel. Zweitens die Reihenfolge: Mrs. Calloway (Pflicht vor Juno) lief
+      bisher in Junos Gespräch hinein. Jetzt ruft sie von ihrer Veranda gegenüber, sobald du am
+      ersten Morgen aus der Haustür trittst („Kaum stehst du vor der Tür, ruft jemand von
+      gegenüber …“, „Kind! Ja, du.“). Sie bleibt sitzen, du bleibst stehen, die Kamera fährt zu
+      ihr und am Ende zur Bushaltestelle, wo dir jemand winkt. Wer Juno danach anspricht, redet
+      mit Juno. Wer Mrs. Calloway auf anderem Weg verpasst, findet ihr erstes Gespräch später auf
+      ihrer Veranda. Bitte: neues Spiel bis zum ersten Morgen, aus der Haustür treten, das
+      Gespräch lesen, dann zu Juno an der Haltestelle. Stimmt die Reihenfolge, bleibt der Held
+      nach beiden Gesprächen, wo er stand, klingt der Ruf über die Straße natürlich?
+      **Antwort:** „N2844 ok“ oder was stört.
+- [ ] N2732. **Joystick und schräges Laufen (26.11.2026):** Draußen (etwa im Park von Maple
+      Falls) den Daumen auf den Joystick unten rechts legen und schräg ziehen. Der Held läuft
+      schräg, so schnell wie geradeaus, und zeigt das schräge Laufbild; ganz an den Ring gezogen
+      rennt er. Schräg gegen eine Wand oder einen Zaun ziehen: Er rutscht an ihr entlang, statt
+      stehen zu bleiben. Mit Juno als Begleiterin (Weg nach Cedar Creek) schräg laufen: Juno folgt
+      schräg und geht nicht durch Ecken. Im Menü „Joystick links“ wählen: Joystick links, Aktionsknopf und Knöpfe rechts.
+      Quer liegt der Joystick immer links.
+      In einem Haus geht er nur, auf dem Fahrrad gilt das Fahrradtempo, am Rechner rennt er mit gehaltener Umschalttaste, und ab Akt 2 erklärt beim ersten Mal draußen ein Hinweis das Rennen (früher N2676).
+      **Antwort:** „N2732 ok“ oder ob Größe, Lage oder Rennschwelle (80 % Ausschlag) stören.
+- [ ] N2645. **Am iPhone (nur mit echtem Gerät prüfbar, mittel-2, 20.11.):** 1. Ton an, Spiel neu öffnen, als Allererstes mit dem Steuerkreuz laufen: Erklingt die Musik
+      nach dem ersten Loslassen? 2. Während Musik läuft kurz eine andere App öffnen oder anrufen lassen, zurück, einmal
+      tippen: Kommt die Musik wieder? 3. Im Dialog schnell zweimal auf „Weiter“, im Laden zweimal auf eine Ware: Die Seite darf
+      sich nicht vergrößern. 4. Hochkant in einer Partie: Liegen Partiemoment und obere Sprechblase ganz unter der
+      Statusleiste (nicht hinter Notch oder Dynamic Island)? 5. Quer, Handy in beide Richtungen gedreht: Steuerkreuz, Aktionsknopf, Blasen und Knöpfe
+      frei von der Kamera-Aussparung? 6. Im Browser (nicht als App): Bleibt das Steuerkreuz im Bild, wenn Safari die Leiste ein-
+      und ausblendet? 7. Daumen auf ▼, auf ▶ gleiten, dann vom Rand ins Kontrollzentrum wischen: Bleibt der Held
+      danach stehen? 8. Langer Druck auf Steuerkreuz und Dialogtext: kein Markieren, kein Kopiermenü, keine Lupe. 9. Name des Helden eingeben: Springt die Seite größer? Verdeckt die Tastatur das Feld? 10. Quer in der Partie: Porträts oben und in den Blasen scharf und richtig gesetzt? 11. Die Musik läuft an der Naht der Schleife ohne Klicken weiter, der Wasserfall rauscht ohne Bruch, und nach einer Erinnerung (Archiv in Cedar Creek) hört die Musik auf, statt sich zu wiederholen (früher N2631).
+      12. Langer Druck auf die Pfeiltasten: kein markierter Text, kein Menü mit Kopieren oder
+      Ausschneiden (früher N2638.1).
+      **Rückmeldung:** „N2645 ok“ oder die Nummern, die nicht passen, etwa „N2645.4: Blase hinter
+      der Insel“.
+- [ ] N2743. **Schnellerer Kartenwechsel, ein Spiel für die ganze Oberwelt (27.11.2026):** Beim
+      Wechsel von Karte zu Karte wird nicht mehr das ganze Spiel neu aufgebaut, nur die Karte;
+      Figuren, Kacheln und Bilder, die schon da waren, bleiben geladen. Am Rechner war die neue
+      Karte etwa doppelt so schnell da (gedrosselt wie ein schwaches Handy 1,8 s → 0,8 s), und der
+      Held läuft sofort flüssig. Bitte auf dem iPhone in Maple Falls ein paar Mal Haus, Park und
+      Clubraum wechseln, dann eine Partie spielen und zurück in die Stadt: Kommt jede Karte schnell
+      und richtig (Hintergrund, Figuren, Winterfarben), stockt oder flackert etwas, oder bleibt ein
+      Bild der alten Karte stehen? Nach längerem Spielen (eine halbe Stunde) bitte darauf achten,
+      ob Safari die Seite neu lädt (Speicher).
+      Gleich nach jedem Wechsel loslaufen: Der Held läuft sofort in normalem Tempo, auch wenn das erste Bild kurz hakt (früher N2733).
+      **Antwort:** „N2743 ok“ oder welche Karte falsch oder langsam kam.
+- [ ] N2854. **Hinter Häusern und Dächern (29.11.2026):** Die Kollision aller Gebäude kommt jetzt
+      aus ihren Bauteilen (Wände, Treppen, Veranden, Geländer, Dächer), in allen vier Akten. Du
+      kannst auf Veranden und Treppen, hinter Zäune und Stände; der Held wird hinter Dächern
+      verdeckt und vor Treppen gezeichnet. Bitte achten: Läufst du irgendwo durch eine Wand,
+      bleibst du vor etwas Begehbarem hängen, oder steht der Held sichtbar falsch vor oder
+      hinter einem Haus?
+      Dazu (früher N2667): Aus der eigenen Haustür treten und auf Veranda und Stufen hin und her
+      gehen: Die Figur ist immer vor dem Haus zu sehen, nie dahinter; ebenso kurz vor anderen
+      Häusern mit Veranda.
+      **Antwort:** „N2854 ok“ oder Ort und Haus.
+- [ ] N2846. **Sätze im Kopf der Partie statt Fenster über dem Brett (28.11.2026, dein Wunsch):**
+      Was während einer Partie gesagt wird, steht jetzt oben rechts neben dem Porträt, wo sonst
+      Name und Ort stehen: der Name klein darüber, der Satz darunter, sanft eingeblendet. Spricht
+      der Gegner, bleibt sein Porträt (in der Stimmung des Satzes); spricht jemand anderes, etwa
+      Ambrose, steht für diesen Satz dessen Porträt da (Ambrose leicht durchsichtig wie im
+      Dialog), danach wieder der Gegner und der Ort. Erzählzeilen („Jo dreht das Brett …“) stehen
+      kursiv neben dem Gegner; deine eigenen Sätze (Sprüche) ohne Porträt mit „Du“. Kommen mehrere
+      Sätze kurz hintereinander, kommen sie nacheinander dran, keiner geht verloren. Ein Satz
+      bleibt so lange, wie man zum Lesen braucht, oder bis du ziehst (frühestens nach zwei
+      Sekunden); Tippen auf den Satz springt zum nächsten. Die Höhe des Kopfs bleibt fest (hoch
+      vier Zeilen, quer drei), ein sehr langer Satz blättert weiter, das Brett rückt nie. Die
+      Fenster über und unter dem Brett gibt es in der Partie nicht mehr (in der Rätselrunde noch).
+      Bitte: gegen Skater Jo mit „Großes Maul“ spielen und die Karte ausspielen (du, dann Jo,
+      dann Ambrose), hoch und quer. Passt die Lesezeit, ist der Wechsel der Porträts ruhig genug?
+      In der Rätselrunde liegt keine Sprechblase auf dem Brett: Ambrose und der Gegner sprechen
+      ober- oder unterhalb, fehlt Platz, rückt die Blase direkt über oder unter das Brett, eine sehr
+      lange Blase lässt sich rollen (früher N2638.2).
+      Dazu (früher N2727): Das Brett bleibt an seiner Stelle, wenn der erzählte Einstieg nach dem
+      ersten Zug verschwindet, du eine Karte spielst, „… überlegt“ erscheint und am Ende „Weiter“
+      statt der Knöpfe dasteht. Hoch steht oben die Uhr des Gegners, darunter das Brett, nur der
+      Bereich darunter (eigene Uhr, Karten, Knöpfe) rollt; quer steht die Uhr des Gegners rechts
+      oben neben seinem Namen.
+      **Antwort:** „N2846 ok“ oder was stört (etwa länger stehen lassen, Ort ganz weglassen).
+- [ ] N2847. **Wer im Dialog spricht oder dich berührt, steht im Bild (28.11.2026, deine Befunde
+      „Juno umarmt mich, ist aber nicht im Bild“ und „Victoria etc. sind nicht im Bild, wenn sie
+      hereinkommen und jedem die Hand geben“):** Die bisherige Prüfung fragte nur, ob eine Figur
+      auf der Karte steht. Die neue Prüfung rechnet für jede Dialogzeile den Bildausschnitt wie das
+      Spiel auf dem Handy hoch (390 × 844, Kamera folgt dir, hält am Kartenrand, Dialogfenster
+      unten, Schwenks) und meldet zwei Fälle: Wer spricht oder handelt, steht außerhalb des
+      Ausschnitts; wer dich umarmt, dir die Hand gibt, etwas ansteckt, reicht oder zuflüstert, steht
+      mehr als zwei Felder weg. Vorher 112 solche Stellen, jetzt keine offene mehr. Behoben im Text:
+      Die Figur kommt zu dir (etwa Juno beim Apfel und beim Abklatschen, {rivale} vor der
+      Herausforderung, Hale und {rivale} nach der Partie, Kade beim Händeschütteln, Mama mit der
+      Holzkiste, Remy beim Vorwurf, Odile mit der Karte, Zoe, Abe, Tomás), du gehst zu ihr (Juno vom
+      Nebentisch, Mae und Dex am Steg, Mr. Kettering am Bus, Big Joes Stahlbrett, Marian Shaw, Remy
+      beim Simultan, Kade nach dem Halbfinale), oder die Kamera schwenkt kurz hin (Coach „Fast
+      immer“, Mr. Pratt an der Tür, Turnierleiterin und Nova bei der Aussage, Hale im Gang, Rosa am
+      Steg, Mr. Teague, Henrik, Pops, Tamsin, Oma Ruth an der Tür). Darlenes Satz am Varianten-Tisch
+      ist jetzt Erzählung (sie steht zwölf Felder weit am Tresen). Offen als Kartenbefund (die
+      Figur steht zu weit weg, um im Gespräch herzulaufen): Rangerin Bell (46 bis 48 Felder vom
+      Geysir), Sol (26 Felder von den Drachentischen), Silas (der Auslöser „rast“ liegt 30 Felder
+      vom Fährstein), Earl am Diner (13 und 21 Felder), Pops (16 Felder vom Zeitungsausschnitt),
+      Delphine am Leuchtfeuer (27 Felder). Schon umgesetzt, Widerspruch genügt. Bitte: Clubkampf
+      gewinnen (Juno kommt zum Umarmen, Sam gratuliert), danach Hale und {rivale} (Hale gibt dir die
+      Hand im Bild, {rivale} kommt herüber), die Partie gegen {rivale} und das Nachgespräch; dazu
+      eine Stelle nach Wahl aus der Liste. Sag mir bei den Kartenbefunden, ob die Figur an die
+      Stelle des Gesprächs ziehen soll.
+      **Antwort:** „N2847 ok“ oder was stört.
+- [ ] N2859. **Szenenbild statt Herumstehen (30.11.2026, dein Befund Busfahrt):** Erzählt der Text
+      eine Fahrt oder eine Nacht an einem anderen Ort, deckt jetzt ein Bild die Karte, bis die
+      Szene vorbei ist; der Text liegt darüber, quer steht das Bild links. Eingebaut: Busfahrt am
+      Ende von Akt 1 und Bus Maple Falls → Cedar Creek, Wüstenzug (Port Delacroix), Autofahrt nach
+      Ironwood, Wüstenhighway (Desert Springs), Hotelzimmer abends und nachts (Silicon Bay), Hotel
+      an der Arena. Bitte ansehen, ob Bild und Text zusammenpassen (im Hotelbild nachts sieht das
+      Tablet eher wie ein Notebook aus). Noch ohne Bild, nur ein Satz vor dem Kartenwechsel:
+      weitere Busse und Züge, der Kahn in Lockport, der Epilog auf dem Dachboden. Soll dort auch
+      ein Bild hin?
+      **Antwort:** „N2859 ok“, „N2859 auch die kurzen“ oder was nicht passt.
+- [ ] N2657. **Schwierigkeit ab Akt 3 strenger:** Gemessen über alle Clubchefs mit Lesern von 800,
+      1200 und 1600 Punkten: Akt 1 und 2 passten, ab Akt 3 waren die Gegner zu leicht (Miss Odile,
+      Mira und Ward so leicht wie Club 3 und 4, das Halbfinale leichter als Victor in Akt 4). Jetzt
+      wird es bis zum Finale stetig schwerer: Odile und Mira spielen das Endspiel nicht mehr
+      schwächer, Ward und Kade (Halbfinale) spielen ein stärkeres Mittelspiel; Wards schwache
+      Eröffnung bleibt. Ein Leser mit 800 schafft Ward und das Finale mit Hilfen trotzdem: gemessen
+      im dritten Versuch 35 Prozent bei Ward (Springervorgabe, Ward nach der Studiennacht) und 22
+      Prozent im Finale. Das Finale bleibt bei deiner Wertung + 700 (die Werte der Bronze-Liga, die
+      Ligen kommen erst mit Staffel 2). Schon umgesetzt, Widerspruch genügt.
+      **Rückmeldung:** „N2657 ok“ oder eine Notiz, etwa „N2657: Mira zu schwer“.
+
+### Spiel: Start, Hauptmenü und Spielstände
+
+- [ ] N2894. **Stege, wartende Wege, Laterne (3.12.2026, 0.3.82):** Auf der unteren Bahn quer
+      liegender Stege und Brücken (Cedar Creek, Raststätte, Maple Falls, Zedernwald, Pinewood,
+      Eisenbrücke) siehst du den Helden jetzt ganz; das vordere Geländer deckt höchstens die
+      Füße. Die Eisenbrücke liegt 12 px tiefer, damit die Fahrbahn stimmt. Dein Vorschlag ist
+      umgesetzt: Musst du im Gespräch auf eine laufende Figur warten, schwenkt die Kamera auf sie
+      und begleitet sie. Lange Wartewege (Victor in Silicon Bay, Mama und Held in der Kantine,
+      Pruitt, Bahndamm, Coach und Sam) sind kürzer oder laufen nebenbei. Die zweite Laterne an
+      der Bibliothek in Cedar Creek steht am Bordstein. Seit 0.3.83 stehen auch Statisten und
+      Begleiter auf Stegen zwischen den Geländern; Juno geht auf der anderen Bahn neben dir.
+      Schon umgesetzt, Widerspruch genügt.
+      Ansehen etwa (früher N2671): Victor geht vor dem Finale in der Arena zu Nova und Mama, Teague
+      im Museum, Dr. Lin in der Akademie, Mama zum Fenster im Wohnzimmer; einmal mitten im Weg neu
+      laden: Der Held steht danach am Ziel.
+      Dazu (früher N2882): Auf Brücken und Stegen (Fußbrücke Cedar Creek, Holzbrücke Maple Falls,
+      Steg Silicon Bay, Eisenbrücke Riverton, Bühnen der Arena und des Jahrmarkts) liegt das vordere
+      Geländer vor dem Helden, das hintere hinter ihm.
+      **Antwort:** „N2894 ok“ oder was nicht passt.
+- [ ] N2857. **Porträt des Helden im Hauptmenü (29.11.2026):** „Fortsetzen“, die Ladeliste und die
+      Wahl Held oder Heldin zeigen jetzt ein Porträt im Gemini-Stil statt der kleinen Spielfigur.
+      Die Heldin hat beide Augen frei (beim Standbild hängt der Pony über einem Auge; mit
+      verdecktem Auge lassen sich die Stimmungen schlecht lesen). Passen beide Porträts?
+      **Antwort:** „N2857 ok“ oder was anders sein soll (etwa Pony über dem Auge).
+      **Starten:** unten in der Leiste „Abenteuer“, im Hauptmenü „Neues Spiel“. Am besten von vorn
+      beginnen; ein alter Spielstand darf in der Beta verloren gehen.
+- [ ] N2648. **Hinweise zur Steuerung beim ersten Gebrauch:** Im neuen Spiel erscheint je eine
+      kurze Zeile, wenn du etwas zum ersten Mal brauchst: zum Steuerkreuz („Mit dem Steuerkreuz
+      gehst du“), zum Aktionsknopf, sobald du vor etwas stehst, zum Tagebuch mit dem Pfeil und zum
+      Menü (Ton, Steuerkreuz, Speichern von selbst). Antippen schließt die Zeile; jede kommt nur
+      einmal, auch nach Neuladen. Kommen sie zur richtigen Zeit, sind sie zu viel oder fehlt einer?
+      Dazu (früher N2649): Beim Hinweis zum Tagebuch pulsiert der Tagebuchknopf, bis du ihn öffnest;
+      mit „Bewegung reduzieren“ im Handy bleibt er ruhig. Fällt er auf, ohne zu stören?
+      **Rückmeldung:** „N2648 ok“ oder eine Notiz.
+- [ ] N2843. **Musik bei Startbild und Hauptmenü (28.11.2026, dein Wunsch):** Unter dem Startbild,
+      im Hauptmenü und bei der Wahl für ein neues Spiel läuft jetzt das Titelstück, schon
+      umgesetzt, Widerspruch genügt. Es ist das Stück „Titel“ aus dem Klangplan (57 s, Schleife):
+      zuerst nur die gezupfte Gitarre, nach gut 6 s setzt das Thema von Maple Falls ein (etwa
+      dann, wenn „Chessfare“ erscheint), dann Ambroses vier Töne auf dem alten Klavier, zum
+      Schluss das Glockenspiel-Aha. Die Musik läuft beim Übergang vom Startbild ins Hauptmenü
+      ohne Neubeginn weiter; bei „Fortsetzen“, „Laden“ oder „Spielen“ blendet sie in 1 s aus,
+      dann kommt die Musik der Karte. Zurück im Hauptmenü kommt das Titelstück wieder. Es gilt
+      dein Regler „Musik“ und der Stummschalter des Abenteuers; auf deinen Wunsch klingt das
+      Abenteuer von Anfang an, auch wenn der Ton der App aus ist. Ohne geladenes Spiel (allererster Start) bleibt es still; die Musik
+      gehört bewusst nicht in die App selbst, sondern wie alle Musik ins Spielpaket. Startet die
+      App direkt im Abenteuer (Neuladen), beginnt die Musik mit dem ersten Tipp, das verlangt der
+      Browser. Bitte zweimal starten: über den Reiter „Abenteuer“ und nach dem Schließen der
+      App. Passt das Stück zum Startbild, setzt es zur rechten Zeit ein, ist der Übergang ins
+      Spiel weich?
+      **Antwort:** „N2843 ok“ oder was stört (etwa ein anderes Stück oder lauter/leiser).
+- [ ] N2841. **Rivale oder Rivalin per Zufall (28.11.2026, dein Wunsch):** Beim Start eines
+      neuen Spiels wählst du nur noch Name und Held oder Heldin; ob Victor oder Victoria dein
+      Gegenüber ist, entscheidet der Zufall (halb und halb), schon umgesetzt. Das Spielmenü nennt
+      nur dich („Du spielst als Kim (Heldin)“), der Rivale bleibt eine Überraschung bis zur
+      ersten Begegnung. Bitte zwei oder drei neue Spiele beginnen und bis zur ersten Begegnung
+      spielen: Kommen beide vor?
+      **Antwort:** „N2841 ok“ oder was stört.
+- [ ] N2842. **Name nur beim Start (28.11.2026, dein Wunsch):** Den Namen deines Helden gibst du
+      nur noch beim Start eines neuen Spiels ein; das Namensfeld und „Namen speichern“ im
+      Spielmenü sind weg, schon umgesetzt. Sonst ließ sich der Name nirgends ändern (Tagebuch und
+      Einstellungen zeigen ihn nur). Das Spielmenü zeigt ihn weiter an. Bitte das Spielmenü
+      öffnen: Steht dein Name da, und gibt es kein Eingabefeld mehr?
+      **Antwort:** „N2842 ok“ oder was stört.
 - [ ] N2751. **„Weiter“ nach der Partie führt in die Welt (27.11.2026):** Beginne im Abenteuer eine
       Partie. Schließe die App ganz (aus der Liste der offenen Apps wischen) und öffne sie wieder:
       Sie zeigt die Partie. Spiele sie zu Ende oder gib auf und tippe „Weiter“. Du solltest gleich
@@ -253,31 +389,23 @@ Fehler melden.
       neu gezeichnet: Mammutbäume mit Zweigen statt Blasen, gelbe Wildblumen statt „Flamme“,
       staubiger Wüstenstrauch an Bergstraße, Diner und Felstürmen, eine lesbare Parkbank überall
       statt des Kastens, Kiefer, Jungtanne, zwei Fahrräder. Bitte ansehen. Schon umgesetzt,
-      Widerspruch genügt. **Antwort:** „N2884 ok“ oder was nicht passt.
+      Widerspruch genügt.
+      Dazu (früher N2883, Regionen 2 und 3): alle Karten von Silicon Bay bis Hochebene und von
+      Summit City bis Capital Arena angesehen, 25 verbessert: Raster und Reihen aufgelöst (Parks in
+      Silicon Bay, Bojen am Deich, Kakteen in Desert Springs und an der Staubstraße, Wacholder an
+      der Bergstraße), Wälder mit natürlichem Saum (Summit City, Geysirbecken, Seeufer, Leuchtturm,
+      Canyonrand), Ufer mit Buchten (Pelikaninsel, Bayou), Wege zu Ladentüren in Port Delacroix,
+      leere Picknicktische in Crossroads, Grünanlage in der Capital-Innenstadt, Seerosen in
+      Pinewood, Grasinseln am Jahrmarkt abseits des Eingangs.
+      **Antwort:** „N2884 ok“ oder was nicht passt.
 - [ ] N2885. **PixelLab-Ergänzung eingebaut (2.12.2026, 0.3.74):** Yusuf (neu im Chibi-Stil), Luis
       (Kinderhöhe), Frau Wagner, Herr Kühn und Bodo (alle Gehrichtungen) sind im Spiel; Yusuf
-      und Luis haben Porträts. Damit haben alle 84 Bots eigene Figur und Porträt. **Antwort:**
+      und Luis haben Porträts. Damit haben alle 84 Bots eigene Figur und Porträt.
+      Dazu (früher N2881): Die übrigen 82 Bots und die sechs neuen Statisten (Bademeister, Anglerin,
+      Hofhelfer, Holzfäller, Radlerin, Radler) haben Gemini-Porträts mit sechs Stimmungen. Bitte ein
+      paar Bots ansprechen: Passt jedes Porträt zur Figur?
+      **Antwort:**
       „N2885 ok“ oder was auffällt.
-- [ ] N2881. **Porträts der Bots (2.12.2026, 0.3.73):** Die 82 Bots (ohne Yusuf und Luis, die
-      nach deiner Neuzeichnung folgen) und die sechs neuen Statisten (Bademeister, Anglerin,
-      Hofhelfer, Holzfäller, Radlerin, Radler) haben jetzt Gemini-Porträts mit sechs Stimmungen,
-      passend zu ihrer Figur. Bitte ein paar Bots ansprechen und ansehen. Schon umgesetzt,
-      Widerspruch genügt. **Antwort:** „N2881 ok“ oder welches Porträt nicht passt.
-- [ ] N2882. **Geländer vor dem Helden (2.12.2026, 0.3.73):** Auf Brücken und Stegen (Fußbrücke
-      Cedar Creek, Holzbrücke Maple Falls, Steg Silicon Bay, Eisenbrücke Riverton, Bühnen der
-      Arena und des Jahrmarkts) liegt das vordere Geländer jetzt vor dem Helden, das hintere
-      hinter ihm; vorher stand er darauf. Noch offen: Man kann bis in die Geländerreihen laufen
-      (er steht dann dahinter); sie zu sperren ändert Wege und kommt mit der nächsten Runde.
-      **Antwort:** „N2882 ok“ oder was auffällt.
-- [ ] N2883. **Kartenblick Regionen 2 und 3 (2.12.2026, 0.3.73):** Alle Karten von Silicon Bay bis
-      Hochebene und von Summit City bis Capital Arena angesehen; 25 Karten verbessert: Raster und
-      Reihen aufgelöst (Parks in Silicon Bay, Bojen am Deich, Kakteen in Desert Springs und an
-      der Staubstraße, Wacholder an der Bergstraße), Wälder mit natürlichem Saum (Summit City,
-      Geysirbecken, Seeufer, Leuchtturm, Canyonrand), Ufer mit Buchten (Pelikaninsel, Bayou),
-      Wege zu Ladentüren in Port Delacroix, leere Picknicktische statt gedeckter ohne Gast in
-      Crossroads, Grünanlage in der Capital-Innenstadt, Seerosen ohne Wasserquadrat in Pinewood,
-      Grasinseln am Jahrmarkt abseits des Eingangs. Bitte ansehen. Schon umgesetzt, Widerspruch
-      genügt. **Antwort:** „N2883 ok“ oder was dir an einer Karte noch auffällt.
 - [ ] N2880. **Natur in den Karten (2.12.2026, 0.3.72):** Die gekauften „Nadelbäume“ waren
       glatte Kegel, die wie Büsche aussahen; dazu standen auf dem braunen Nadelboden 900 Bäume,
       Steine und Pilze mit grünem Graskreis. Jetzt gibt es 21 neue Gemini-Bilder: Fichten,
@@ -298,11 +426,6 @@ Fehler melden.
       Arena verschoben). (b) Basketballplatz im Park: Die Körbe sind eigene Bilder über dem
       Platz; der Mast sperrt seinen Fuß, und wer nördlich davon steht, erscheint hinter Brett und
       Ring. Schon umgesetzt, Widerspruch genügt. **Antwort:** „N2879 ok“ oder was stört.
-- [ ] N2878. **Schlafen gehen am ersten Abend (1.12.2026, 0.3.71):** Wenn Mama dich ins Bett
-      schickt, kannst du jetzt beides: im Bett „Schlafen bis morgen“ wählen oder am Schreibtisch
-      mit Ambrose sprechen. Beides beginnt die Nacht mit Ambrose am Fenster (sie fängt ohnehin
-      im Bett an). Erst nach dieser Nacht schläft das Bett einfach bis zum Morgen. Schon
-      umgesetzt, Widerspruch genügt. **Antwort:** „N2878 ok“ oder was stört.
 - [ ] N2876. **Bots, Namensvettern (Empfehlung):** Kiki (Spaß-Bot) heißt wie Kiki Blitz;
       Empfehlung: Namensvetterin am Jahrmarkt, die darüber einen Witz macht. WIM Okafor wird
       Nichte von Mrs. Okafor, GM Okoro Verwandter von Mr. Okoro. Kommt mit den späteren Wellen
@@ -322,7 +445,15 @@ Fehler melden.
       wenn du nach der Versöhnung zu ihm kommst; der Brief im Antiquariat setzt den Postsack nicht
       mehr voraus; Ward lebt dreißig Jahre oben (wie Haraldsens Studie); Juno sitzt in der Arena
       neben der Glastür; Big Joes Foto hängt in seiner Garage; im Bayou ohne Gummistiefel ist von
-      Schuhen die Rede. Schon umgesetzt, Widerspruch genügt. **Antwort:** „N2873 ok“ oder was
+      Schuhen die Rede. Schon umgesetzt, Widerspruch genügt.
+      Dazu (früher N2760, Lektorat des ganzen Spieltexts am 27.11.), Stichproben: In Cedar Creek
+      zuerst zu Mrs. Okafor gehen und spielen, dann zur Haltestelle: Der Coach sagt „Ihr habt schon
+      gespielt? Ohne Pfiff?“. Zu Hause nach dem Zettel aus Ironwood: „Sie hat Nein zu Ironwood
+      gesagt. Nicht zum Turnier.“. Am Felsbogen ohne den Postsack: „Erzähl mir von deiner Reise nach
+      Norden.“. In der Klavierwerkstatt heißen Henri und Céleste erst nach dem Kennenlernen beim
+      Namen. Mit Rivalin Victoria bei Mrs. Ward: „die Begabteste, die ich …“. Gefällt dir die
+      Sprache?
+      **Antwort:** „N2873 ok“ oder was
       stört.
 - [ ] N2872. **Großer Durchgang (1.12.2026), alles ohne PixelLab:**
       (a) Stadtpark: Abernathys Schachbrett liegt jetzt auf der Bank am Teich, nicht mehr neben
@@ -338,7 +469,10 @@ Fehler melden.
       Pick-up in Desert Springs, Vitrinen, Fahrkartenschalter, Schilder CANTEEN und MUSEUM.
       (f) Porträts von Calloway (mit Brille), Mae und Graham Hale passen zur Figur. (g) 31
       kleinere Stellen (Rettungsring an der Wand, Radler mit Rad, Zaun um die Weide …). Schon
-      umgesetzt, Widerspruch genügt. **Antwort:** „N2872 ok“ oder was stört.
+      umgesetzt, Widerspruch genügt.
+      Nach jedem Questschritt sagt eine Figur im Dialog, wohin es als Nächstes geht, etwa Juno in
+      Riverton: Slick spielt im Parkpavillon (früher N2638.3; eine Dauerprüfung hält das fest).
+      **Antwort:** „N2872 ok“ oder was stört.
 - [ ] N2871. **Reste der Kartenprüfung (1.12.2026):** Gegenstände auf Ständen, Häusern und
       Tischen liegen jetzt immer über ihrer Unterlage (der Kartenbau rechnete die Tiefe anders als
       die App; 20 Karten neu). In der Hütte in Summit City sitzen Kit und Haraldsen an den
@@ -358,7 +492,14 @@ Fehler melden.
       Wege am See, Gäste in Gruppen), die Wüste (Reklametafel „are you“ statt „are yuo“, Schilder
       von Bergladen und Bergwacht sichtbar, Nova sitzt am Tisch in der Raststätte). Tiere stehen
       überall locker statt im Raster. Grubenlampen in den Stollen geben Licht. Schon umgesetzt,
-      Widerspruch genügt. **Antwort:** „N2870 ok“ oder was stört.
+      Widerspruch genügt.
+      Dazu (früher N2866, erste Behebungen nach den Fotos aller 128 Karten): kein Kachelraster im
+      Waldboden, der Fluss in Riverton ist im Winter Wasser, Seerosen und Stegenden ohne helle
+      Flecken, Zuschauer in der Turnhalle nicht in den Stühlen, Laptop nicht auf den Klaviersaiten,
+      Akademie-Stühle nicht über der Wand, Boote ohne Wassersaum an Land, Pumpenhaus am Deich mit
+      Weg und Zufahrt, keine doppelten Ladenfassaden in Silicon Bay und Port Delacroix, Möwen auf
+      dem Dach, Silicon Bay Innenstadt und Hafen mild winterlich wie die Altstadt.
+      **Antwort:** „N2870 ok“ oder was stört.
 - [ ] N2869. **An Figuren vorbeigehen (30.11.2026, dein Befund):** Figuren, Statisten und Tiere
       sperren nur noch einen flachen Streifen an ihren Füßen, wie dein Held. Du gehst dicht hinter
       oder vor ihnen vorbei; wer weiter unten steht, wird davor gezeichnet. Ausnahme „Enge“: Steht
@@ -366,6 +507,7 @@ Fehler melden.
       sie ihre ganze Kachel, sonst käme man hinter Tresen (etwa hinter Hector im Diner). Bitte auf
       dem Gehweg in Maple Falls hinter einer Figur vorbeigehen und im Diner prüfen, dass du nicht
       hinter den Tresen kommst. Schon umgesetzt, Widerspruch genügt.
+      Bleibst du irgendwo an Statisten oder Tieren hängen (früher Teil von N2637)?
       **Antwort:** „N2869 ok“ oder was stört.
 - [ ] N2868. **Gartentore in der Birch Lane (30.11.2026, dein Befund):** Neues geschlossenes Tor
       aus den Latten des Zauns; das offene ist daraus abgeleitet, jeder Flügel genau halb so breit
@@ -373,30 +515,24 @@ Fehler melden.
       den Martínez (dort führte die Lücke nur vor die gesperrte Veranda). Offen: vor deinem Haus,
       am Weg nach Süden und am Spielplatz. In Cedar Creek stehen die Häuser ohne Zaun und Tor;
       falls du dort bestimmte Häuser meintest, nenn sie bitte. Schon umgesetzt, Widerspruch
-      genügt. **Antwort:** „N2868 ok“ oder was stört.
+      genügt.
+      Die Tore schließen ohne Lücke an den Zaun an, so fein wie der Zaun (früher Teil von N2858).
+      **Antwort:** „N2868 ok“ oder was stört.
 - [ ] N2867. **Mama mit offenem Haar (30.11.2026, dein Befund):** Alle sechs Porträts von Mama
       zeigen jetzt das offene, schulterlange Haar mit Seitenscheitel wie die Spielfigur und das
       Bild bei „Wo hast du das her?“, gleiche Strickjacke, gleiches Gesicht (neu erzeugt, von mir
       am vergrößerten Bild geprüft). Im Roman heißt es jetzt „einen Stift hinter dem Ohr“ statt
       „Haare mit einem Stift hochgesteckt“. Bitte ein Gespräch mit Mama ansehen.
       **Antwort:** „N2867 ok“ oder was stört.
-- [ ] N2866. **Kartenprüfung wie ein Spieler, erste Behebungen (30.11.2026):** Alle 128 Karten
-      wurden im Spiel fotografiert und Stück für Stück angesehen. Behoben bisher: Kachelraster im
-      Waldboden (Zedernpfad, Zedernwald, Pinewood, Hütten, Riesenbäume), Fluss im Winter von
-      Riverton wieder Wasser statt Schneewiese, Seerosen und Stegenden ohne helle Wasserflecken,
-      Zuschauer in der Turnhalle nicht mehr in den Stühlen, Laptop nicht mehr auf den
-      Klaviersaiten (Werkstatt), Akademie-Stühle nicht über der Wand, Boote nicht mehr mit
-      Wassersaum auf Pflaster oder Sand, Pumpenhaus am Deich mit Weg zur Tür und Zufahrt für den
-      Messwagen, doppelte Ladenfassaden in Silicon Bay und Port Delacroix durch andere Läden
-      ersetzt, Möwen auf dem Dach. Silicon Bay Innenstadt und Hafen sind jetzt mild winterlich
-      wie die Altstadt daneben (vorher sattgrün neben Winter). Schon umgesetzt, Widerspruch
-      genügt. **Antwort:** „N2866 ok“ oder was stört.
 - [ ] N2865. **Parkbank und alle Sperren von unten (30.11.2026, dein Befund):** Der Held stößt
       jetzt nur noch mit den Füßen an, nicht mehr mit der Brust. An der Bank in Maple Falls stehen
       seine Füße 4 px unter den Bankfüßen (vorher 14), der Oberkörper ragt über die Bank und wird
       davor gezeichnet. Gleich an Hauswänden, Zäunen, Theken. Gassen und Durchgänge bleiben so
       breit wie vorher; durch schmale Ritzen kommt er weiterhin nicht. Bitte im Park von unten an
       die Bank laufen, dazu an einer Hauswand und einem Zaun. Schon umgesetzt, Widerspruch genügt.
+      Dazu (früher N2860): Bei verkleinerten Möbeln (Bänke, Picknicktische, Kohlköpfe …) lag die
+      Sperre bis 8 px unter den sichtbaren Füßen; 171 Stellen in allen Akten sind frei. Von unten an
+      eine Parkbank: Du kommst bis an die Füße, „Ausruhen“ erscheint.
       **Antwort:** „N2865 ok“ oder was stört.
 - [ ] N2864. **Knöpfe oben links, schönerer Sonnenstand (30.11.2026, dein Wunsch):** Menü ☰,
       Tagebuch 📖 und der Sonnenstand stehen jetzt in einer Reihe oben links, hoch und quer;
@@ -405,6 +541,13 @@ Fehler melden.
       Landschaftsbild: Himmel je Tageszeit (Morgenrot, Blau, Abendglühen, Nacht mit Sternen),
       Sonne mit Strahlen, tief stehend größer und rot, nachts der Mond mit Phase, Hügel, Tannen
       und ein Häuschen, dessen Fenster abends leuchtet. Schon umgesetzt, Widerspruch genügt.
+      Dazu (früher N2862): Draußen wird es ab etwa 15 Uhr langsam wärmer und dunkler, ab 17 Uhr
+      deutlich, 18 bis 20 Uhr Abendlicht, danach Nacht; drinnen nur leicht. Antippen des
+      Sonnenstands zeigt kurz die Tageszeit in Worten („Später Nachmittag: Viele machen jetzt
+      Feierabend.“), im Gespräch ist er ausgeblendet.
+      Dazu (früher N2723 und Teil von N2732): Lassen sich ☰, 📖, ♞ Übungspartie und 🎫 Reisen hoch und
+      quer mit dem Daumen gut treffen, sind sie groß genug und liegen sie nicht in der runden Ecke
+      des iPhones? Antwort auch „heller“ oder „dunkler“ zum Licht.
       **Antwort:** „N2864 ok“ oder was stört.
 - [ ] N2863. **Cedar Creek, deine drei Befunde (30.11.2026):**
       · Sternennacht: „Laut antworten kannst du ihm nicht, nicht vor den anderen. In Gedanken
@@ -418,47 +561,7 @@ Fehler melden.
       am Geländer, du kannst sofort hin oder erst noch etwas anderes tun. Die Szene stellt die Uhr
       auf Abend („Ihr bleibt am Bach, bis der Nachmittag vergeht …“).
       **Antwort:** „N2863 ok“ oder was noch nicht stimmt.
-- [ ] N2862. **Licht über den Tag und Sonnenstand (30.11.2026, dein Wunsch):** Draußen wird es ab
-      etwa 15 Uhr langsam wärmer und dunkler, ab 17 Uhr deutlich (dann haben die meisten
-      Figuren Feierabend), 18 bis 20 Uhr Abendlicht, danach Nacht wie bisher; drinnen nur leicht.
-      Oben links ein kleines Fenster: Himmel, Horizont und ein Bogen, auf dem die Sonne wandert,
-      nachts der Mond; keine Uhr. Antippen zeigt kurz die Tageszeit in Worten, z. B. „Später
-      Nachmittag: Viele machen jetzt Feierabend.“ Im Gespräch ist es ausgeblendet. Schon
-      umgesetzt, Widerspruch genügt.
-      **Antwort:** „N2862 ok“, „heller/dunkler“ oder was stört.
-- [ ] N2861. **Karteneditor 2.0: Heldenprobe und Zeichentiefe (30.11.2026, dein Wunsch):** Neues
-      Paket aus dem privaten Repository (Ordner editor) laden, im Editor „Verwerfen“, Karte Maple
-      Falls Hauptstraße. Taste J: Der Held steht in der Mitte; zieh ihn vor das Diner (er steht
-      davor), hinter den großen Baum oben (er verschwindet, ein gestrichelter Umriss bleibt) und auf
-      eine Parkbank (rotes Kästchen: hier kann er nicht stehen). Rechts steht, was ihn verdeckt.
-      Dann ein Haus anklicken, Taste T: Rot sperrt, gelb verdeckt den Helden, grün liegt unter ihm;
-      die türkise Linie (Sortierlinie) nach oben ziehen und den Helden davor und dahinter stellen.
-      „+ Teilbereich“: ein Rechteck aufziehen, es bekommt eine eigene Linie (so sind Häuser mit
-      Vordach oder Veranda gemacht: je Bereich eine Linie; steht der Fuß des Helden unter der
-      Linie, ist er davor). Oben „Nur hier“ oder „Katalog (alle Karten)“ wählen; Strg+Z nimmt
-      alles zurück. Eine Maske je Pixel gibt es bewusst nicht: Ob ein Pixel den Helden verdeckt,
-      hängt davon ab, wo er steht; die feinste Stufe sind pixelgenaue Teilbereiche. Der Editor
-      rechnet mit demselben Code wie das Spiel.
-      **Antwort:** „N2861 ok“ oder was nicht wie im Spiel aussieht.
-- [ ] N2859. **Szenenbild statt Herumstehen (30.11.2026, dein Befund Busfahrt):** Erzählt der Text
-      eine Fahrt oder eine Nacht an einem anderen Ort, deckt jetzt ein Bild die Karte, bis die
-      Szene vorbei ist; der Text liegt darüber, quer steht das Bild links. Eingebaut: Busfahrt am
-      Ende von Akt 1 und Bus Maple Falls → Cedar Creek, Wüstenzug (Port Delacroix), Autofahrt nach
-      Ironwood, Wüstenhighway (Desert Springs), Hotelzimmer abends und nachts (Silicon Bay), Hotel
-      an der Arena. Bitte ansehen, ob Bild und Text zusammenpassen (im Hotelbild nachts sieht das
-      Tablet eher wie ein Notebook aus). Noch ohne Bild, nur ein Satz vor dem Kartenwechsel:
-      weitere Busse und Züge, der Kahn in Lockport, der Epilog auf dem Dachboden. Soll dort auch
-      ein Bild hin?
-      **Antwort:** „N2859 ok“, „N2859 auch die kurzen“ oder was nicht passt.
-- [ ] N2860. **Parkbänke und andere verkleinerte Möbel (30.11.2026, dein Befund):** Ursache war
-      zentral: Bei verkleinerten Bildern (Maßstab) nahm der Kartenbau statt der Kontur ganze
-      Kacheln ab der Bildecke; die Sperre lag bis 8 px unter den sichtbaren Füßen. Jetzt wird die
-      Kontur mitverkleinert; 171 solcher Stellen in allen Akten sind frei (Bänke, Picknicktische,
-      Kohlköpfe …). Im Park von Maple Falls von unten an die Bänke gehen: Du kommst bis an die
-      Füße heran, „Ausruhen“ erscheint.
-      **Antwort:** „N2860 ok“ oder wo es noch klemmt.
 - [ ] N2858. **Deine Befunde vom 29.11.2026 (Bilder):** Bitte nachsehen, ob es jetzt passt:
-      · Gartentore in Maple Falls: schließen ohne Lücke an den Zaun an, so fein wie der Zaun.
       · Kühe und Pferde stehen in ihren Gattern, nicht auf dem Zaun; Tiere laufen nicht mehr durch
       Zäune. Enten schwimmen nicht mehr über Boote, Stege und Bojen.
       · Vorführung (kleines Brett): ◀ ▶ sind ganz zu sehen, „Weiter“ hat wieder seinen Rahmen.
@@ -482,6 +585,9 @@ Fehler melden.
       Angler, Gärtnerin, Kind). Bitte beim Durchspielen achten: Kommt irgendwo noch das graue
       Ersatzbild? Passt das Porträt zur Figur auf der Karte (Haar, Kleidung, Hautton; besonders
       Earl und Mr. Ngata)?
+      Dazu (früher N2729): Auch nach einer Partie (etwa gegen Victor) zeigen Ambrose und alle
+      Sprecher ihr Porträt; vorher fehlte es, wenn das Spiel nach der Partie eine neue Version
+      nachlud.
       **Antwort:** „N2850 ok“ oder Name der Figur mit dem falschen oder fehlenden Porträt.
 - [ ] N2851. **Dialoge passen zum Ort im Tagesablauf (29.11.2026):** Wer nach Tagesablauf
       unterwegs ist (Mr. Dunmore auf der Bank am Fluss statt in der Werkstatt, die Zwillinge,
@@ -489,34 +595,29 @@ Fehler melden.
       Tageszeit passt (kein „Guten Morgen“ am Abend, keine Drechselbank auf der Parkbank). Bitte
       Personen zu verschiedenen Uhrzeiten ansprechen: Passt, was sie sagen, zu dem, wo sie
       gerade stehen oder sitzen?
+      Dazu (früher N2690): Mit „Warten“ zu Abend und Nacht: Coach Delgado sitzt abends im Park,
+      nachts im Diner; Big Joe abends auf der Bank vor der Kantine; Kinder sind nachts zu Hause;
+      Mags ist im Diner immer da. Wer für den nächsten Schritt einer Aufgabe gebraucht wird, steht
+      immer an seinem Platz.
       **Antwort:** „N2851 ok“ oder Person, Uhrzeit und Ort, an dem es nicht passt.
 - [ ] N2852. **Victor (oder Victoria) an der Haltestelle in Cedar Creek (29.11.2026):** Der Rivale
       steht jetzt an der Bushaltestelle unter dem Plakat, so wie sein Dialog es erzählt; in
       Maple Falls wartet Juno an der Haltestelle. Stimmt das Bild mit dem Text?
+      Er hält das Tablet in beiden Händen, und der Text sagt „steht“ (früher Teil von N2716).
       **Antwort:** „N2852 ok“ oder was nicht passt.
 - [ ] N2853. **Tessa läuft vorbei, Juno nur einmal (29.11.2026):** Tessa, die Läuferin, steht
       nicht mehr herum und springt nicht mehr weg: Sie kommt ins Bild gelaufen, wenn du in ihre
       Nähe kommst, spricht dich an und läuft zum Kartenrand weiter; du kannst gleich weitergehen.
       Juno ist beim Kartenwechsel am Ortsschild nicht mehr kurz doppelt zu sehen, sie geht als
       Begleiterin mit.
+      Rennt Tessa sichtbar (früher Teil von N2677)?
       **Antwort:** „N2853 ok“ oder was bei Tessa oder Juno noch springt.
-- [ ] N2854. **Hinter Häusern und Dächern (29.11.2026):** Die Kollision aller Gebäude kommt jetzt
-      aus ihren Bauteilen (Wände, Treppen, Veranden, Geländer, Dächer), in allen vier Akten. Du
-      kannst auf Veranden und Treppen, hinter Zäune und Stände; der Held wird hinter Dächern
-      verdeckt und vor Treppen gezeichnet. Bitte achten: Läufst du irgendwo durch eine Wand,
-      bleibst du vor etwas Begehbarem hängen, oder steht der Held sichtbar falsch vor oder
-      hinter einem Haus?
-      **Antwort:** „N2854 ok“ oder Ort und Haus.
 - [ ] N2637. **Was überall gilt (Spielhilfe, Teil 1):** Die Hinweise je Akt stehen jetzt in den
       Abschnitten Akt 1 bis Akt 4 darunter (N2654 bis N2658).
       · Karte dreifach, Figuren zweifach vergrößert: Figuren kleiner und schärfer. Alle Türen haben
       Figurgröße (nur das Diner in Maple Falls ist etwas niedrig). Passt die Figur überall durch?
       · Innenräume sind so groß wie ihr Haus außen (Garage, Hütte, Wohnwagen, Bibliothek, Akademie,
       Museum, Turnhalle). Wirkt ein Raum zu groß oder zu eng?
-      · Statisten und Tiere sind echte Hindernisse (vorher lief man durch sie hindurch); Figuren
-      sperren nur die Kachel unter ihren Füßen. Bleibst du irgendwo hängen?
-      · Sitzende sitzen sichtbar auf Stuhl oder Bank (Carla, Dash, Slick in Lockport, Akademie);
-      Stehende schauen zum Tresen, Brett oder Gesprächspartner.
       · Nach einer Partie genügt ein Schritt in den Ausgang. Meldungen wie „Neu im Tagebuch“ kommen
       erst nach dem Dialog, nacheinander.
       · Alle Dialoge sind geprüft und lektoriert (über 300 Stellen: erste Treffen, Reihenfolge,
@@ -527,17 +628,6 @@ Fehler melden.
       durch, Abbruch zählt nicht. Ist dir eine zu schwer, sag welche: Dann senkt Claude zuerst die
       Stärke, nicht die Versuche.
       **Rückmeldung:** „N2637 ok“ oder eine Notiz, etwa „N2637: hänge im Museum fest“.
-- [ ] N2638. **Deine Anmerkungen vom 19.11. (Beta):** 1. Lange auf die Pfeiltasten drücken: Es wird kein Text mehr markiert, und kein Menü mit
-      Kopieren oder Ausschneiden erscheint. 2. Während einer Partie oder eines Rätsels liegt keine Sprechblase mehr auf dem Brett.
-      Ambrose und der Gegner sprechen ober- oder unterhalb. Ist dort zu wenig Platz, rückt die
-      Blase direkt über oder unter das Brett, und eine sehr lange Blase lässt sich rollen. 3. Nach jedem Questschritt sagt eine Figur im Dialog, wohin es als Nächstes geht, zum Beispiel
-      Juno in Riverton: Slick spielt im Parkpavillon. Neun Stellen hatten das vorher nicht.
-      **Rückmeldung:** „N2638 ok“ oder die Nummer mit Notiz, etwa „N2638.2: Blase verdeckt die Uhr“.
-- [ ] N2640. **Reaktion nach jeder Partie und jedem Rätsel:** Nach der Ergebniskarte öffnet sich
-      von selbst das Gespräch mit dem, der die Partie oder das Rätsel angeboten hat, etwa Ambrose
-      nach der ersten Partie auf dem Dachboden („Du hast gewonnen …“). Wo der Ort danach wechselt,
-      sagt das Gespräch, wohin. Fehlt eine Reaktion, oder passt sie nicht zum Ergebnis?
-      **Rückmeldung:** „N2640 ok“ oder Ort und Notiz.
 - [ ] N2641. **Zielpfeil nur auf Wunsch:** Ohne Zutun erscheint kein Pfeil. Im Tagebuch steht vor
       jeder laufenden Aufgabe mit Ziel ein kleines goldenes Dreieck. Antippen zeigt den Pfeil zum
       Ziel (etwa zu Mama), nochmal antippen blendet ihn aus. Geht die Aufgabe einen Schritt
@@ -581,27 +671,6 @@ Fehler melden.
       was du schon gespielt hast. Ein Akt gilt erst mit seiner letzten Hauptquest als
       abgeschlossen. Liest es sich richtig, verrät es nichts zu früh?
       **Rückmeldung:** „N2652 ok“ oder Akt und Notiz.
-- [ ] N2662. **Schnell tippen:** Im Gespräch zweimal schnell auf „Weiter“ tippen. Erscheint gerade
-      eine Wahl, wird sie nicht aus Versehen mitgewählt (neue Antworten sind einen Moment
-      gesperrt). „Neu im Tagebuch“ wartet, bis kein Fenster mehr offen ist.
-      **Rückmeldung:** „N2662 ok“ oder Ort und Notiz.
-- [ ] N2760. **Lektorat des ganzen Spieltexts (27.11.2026):** Alle vier Akte und die Nebenpfade
-      wurden gelesen und kleine Fehler behoben, ohne neue Szenen (Logik, Namen vor der Vorstellung,
-      Wiederholungen, Satzbau, ein Schachfehler beim Damengambit). Stichproben: In Cedar Creek
-      zuerst zu Mrs. Okafor gehen und spielen, dann zur Haltestelle: Der Coach sagt „Ihr habt schon
-      gespielt? Ohne Pfiff?“. Zu Hause nach dem Zettel aus Ironwood lautet die Antwort „Sie hat Nein
-      zu Ironwood gesagt. Nicht zum Turnier.“. Am Felsbogen ohne den Postsack aus Ironwood heißt die
-      Frage „Erzähl mir von deiner Reise nach Norden.“. In der Klavierwerkstatt heißen Henri und
-      Céleste erst nach dem Kennenlernen beim Namen. Mit Rivalin Victoria bei Mrs. Ward: „die
-      Begabteste, die ich …“. Gefällt dir die Sprache, stimmt irgendwo etwas nicht mehr?
-      **Antwort:** „N2760 ok“ oder die Stelle, die nicht passt.
-- [ ] N2705. **Ambrose als Begleiter (24.11.2026):** Geh im Park von Maple Falls zu den Skatern
-      (nach der ersten Lektion auf dem Dachboden). Ambrose erscheint durchsichtig neben dir, sagt
-      etwas, du antwortest in Gedanken (kursiv, Gedankenzeichen), danach ist er wieder weg; an
-      derselben Stelle kommt er nicht noch einmal. Auf 86 Karten gibt es 126 solcher Stellen,
-      höchstens eine alle 30 Sekunden. In Gesprächen mit anderen steht er bei jeder Zeile neben
-      dir, seine Zeilen sind kursiv mit „nur du hörst ihn“. Bitte im Hoch- und Querformat ansehen.
-      **Antwort:** „N2705 ok“ oder was stört.
 - [ ] N2713. **Hauptfiguren sprechen dich an (25.11.2026):** Nach der ersten Nacht auf dem
       Dachboden zur Bushaltestelle in der Straße von Maple Falls gehen und auf der Straße an Juno
       vorbeilaufen, ohne sie anzutippen. Erwartet: Der Held bleibt stehen, über Juno erscheint kurz
@@ -616,53 +685,24 @@ Fehler melden.
       wieder wie vorher. In Gesprächen mit mehreren schaut, wer gerade spricht. Statisten schauen
       den Helden an, solange er still vor ihnen steht, und gehen danach weiter. Sitzende
       Schachspieler bleiben zum Brett gewandt.
-- [ ] N2671. **Figuren kommen sichtbar herüber:** Wo jemand „herüberkommt“, geht die Figur jetzt
-      selbst dorthin: Victor zu Nova und Mama vor dem Finale in der Arena, Teague im Museum, Dr. Lin
-      in der Akademie, Mama zum Fenster im Wohnzimmer. Während des Wegs ist „Weiter“ gesperrt.
-      Einmal mitten im Weg neu laden: Der Held steht danach am Ziel.
-- [ ] N2675. **Figuren sitzen, wo der Text es sagt:** Riverton außen: Mrs. Albescu sitzt vor der
-      Werkstatt auf einem Klapphocker, Nova auf der Kante des Podiums. Cedar Creek, Bibliothek: Jonah
-      und Dex sitzen sich am Brett gegenüber, Ivy am Nachbartisch. Ironwood, Kantine: Mama sitzt
-      beim Clubkampf auf einem Stuhl, nach dem Kauf auch Big Joe. Summit City, Hütte: Ward im
-      Ohrensessel am Feuer. Silicon Bay, Akademie: Theo am Bildschirmtisch. Arena, Halle: Juno in
-      der Pause nach Runde 2 am Boden. Sieht das natürlich aus, lassen sich alle ansprechen?
+      Stehende schauen zum Tresen, Brett oder Gesprächspartner (früher Teil von N2637).
 - [ ] N2677. **Figuren rennen in der Geschichte:** Arena-Finale nach Sieg oder Niederlage: Victor
       rennt durch den Mittelgang zum Ausgang, Juno rennt zum Helden. Hochebene: Kira kommt beim
-      Falken-Geschenk von links herangerannt. Landstraße Maple Falls–Cedar Creek: Die Joggerin Tessa
-      rennt heran, keucht am Gatter und rennt weiter. Vor der Arena rennen zwei Kinder zwischen den
+      Falken-Geschenk von links herangerannt. Vor der Arena rennen zwei Kinder zwischen den
       Fahnenmasten. Bis deine Rennbilder da sind, laufen die Gehbilder schneller.
-- [ ] N2682. **Spieluhr und Warten:** Neuer Spielstand: Es ist Morgen, draußen leicht dämmrig. Im
-      Spielmenü (☰) steht oben „Tag 1, Morgen, 8 Uhr“ mit „Warten … bis Morgen, Mittag, Abend,
-      Nacht“. „bis Nacht“ antippen: Die Welt wird kurz dunkel, dann ist es 22 Uhr, draußen
-      nachtblau, die Leute vom Tag sind fort. An einer Bank bietet der Aktionsknopf „Ausruhen“
-      dieselbe Wahl, am eigenen Bett „Schlafen bis morgen“. Im Tagebuch steht die Tageszeit. Ein
-      Spieltag dauert etwa 2 Stunden Spielzeit; in Gesprächen, Partien, Läden und im Tagebuch steht
-      die Uhr. Wo die Geschichte „Am Abend …“ oder „Nacht.“ erzählt, springt die Uhr dorthin.
 - [ ] N2726. **Warten und Schlafen mit Zeitraffer (25.11.2026):** Im Menü „Warten …“ bis Nacht
       wählen, an einer Bank „Ausruhen“ und im eigenen Bett „Schlafen“. Gut zwei Sekunden lang zieht
       die Sonne über einen Bogen über dem Horizont, der Himmel wird golden, rot, dann dunkel, der
       Mond geht auf, Sterne erscheinen, und die Zeiger der Uhr laufen zur Zielzeit (Uhrzeit
       darunter). Beim Schlafen steht „Du schläfst …“, und es wird Morgen. Zum Ende blendet es aus,
       und die Karte steht schon im neuen Licht. Ein Tippen überspringt.
+      Dazu (früher N2682): Ein neuer Spielstand beginnt am Morgen; im Spielmenü (☰) steht oben „Tag
+      1, Morgen, 8 Uhr“ mit „Warten … bis Morgen, Mittag, Abend, Nacht“, nach „bis Nacht“ sind die
+      Leute vom Tag fort. An einer Bank bietet der Aktionsknopf „Ausruhen“, am eigenen Bett
+      „Schlafen bis morgen“. Ein Spieltag dauert etwa 2 Stunden Spielzeit; in Gesprächen, Partien,
+      Läden und im Tagebuch steht die Uhr. Wo die Geschichte „Am Abend …“ oder „Nacht.“ erzählt,
+      springt die Uhr dorthin.
       **Antwort:** „N2726 ok“ oder was zu schnell, zu langsam oder unschön ist.
-- [ ] N2690. **Tagesabläufe:** Die Figuren haben jetzt einen Tagesablauf nach der Spieluhr. Mit
-      „Warten“ zu Abend und Nacht: Coach Delgado sitzt abends im Park, nachts im Diner; Big Joe
-      abends auf der Bank vor der Kantine; Kinder sind nachts zu Hause; Mags ist im Diner immer
-      da. Wer für den nächsten Schritt einer Aufgabe gebraucht wird, steht immer an seinem Platz.
-- [ ] N2689. **Schach am Brett erklärt:** Bei Lily (nach ihrer Springerrunde) erscheint zu „das ist
-      die Gabel“ ein kleines Brett mit zwei Pfeilen vom Springer. Bei Mrs. Calloway sind die acht
-      Springerziele markiert. Im Wohnzimmer zeigt Mama ihren Spieß in drei Bildern. In der Hütte
-      zeigt Ward die Opposition, Kit das Quadrat. Insgesamt 15 Beispiele, wo möglich aus deinem
-      Buch (7.1, 7.2, 7.6, 7.37, 8.35); für Fesselung und Opposition einfache Stellungen mit wenigen
-      Steinen, weil das Buch dort volle Bretter zeigt. Das Brett verdeckt nie den Text; „Weiter“
-      schließt es.
-- [ ] N2696. **Möbel verdecken Sitzende und Liegende (23.11.):** Beim Hinsetzen legt das Spiel den
-      vorderen Teil des Möbels noch einmal über die Figur, im Bett die Decke bis auf den Kopf.
-      Ansehen: Diner-Tresen, Clubraum, Wohnzimmersofa, Parkbank, Wards Sessel, nachts Oma Ruth in
-      Ironwood und der Held in der ersten Nacht in seinem Zimmer (Kopf frei, Körper unter der
-      Decke). Verdeckt die Vorderkante die Beine richtig, von hinten auch die Lehne? Wer mit dem
-      Gesicht zu dir sitzt, bekommt nichts davor (Füße baumeln vorn). Notiz je Möbelart, falls die
-      Grenze höher oder tiefer soll.
 - [ ] N2737. **Deine Lieferung vom 26.11. ist eingebaut:** Das Testteam sind jetzt Zoe (mit
       Weste), Imani und Benji mit eigenen Figuren statt drei gleicher Statisten. Nia, Kira, Theo,
       Victor und Ezra halten, was ihr Dialog erzählt (Buch, Brett, Laptop, Schachuhr). Alle
@@ -694,17 +734,6 @@ Fehler melden.
       Bäumen). Behoben: Die Tageszeit ging beim Neuladen verloren (immer wieder erster Morgen);
       bitte einmal am Abend neu laden, die Uhrzeit bleibt.
       Dazu (früher N2695): Die PixelLab-Tiere stehen in ihrem passenden Zustand (Vierbeiner auf allen vieren, Präriehund und Murmeltier aufrecht, Katze schläft), Schwimmer mit Wellen in unserer Wasserfarbe (im Bayou Moorfarbe); Übersicht im privaten Repository unter tierprobe/index.html.
-- [ ] N2703. **Fußmatten hinter den Türen, spielweit:** Nach deinem Vorbild im Diner und Clubraum
-      liegen jetzt alle 118 Fußmatten in 97 Innenräumen perspektivisch direkt hinter der Tür in der
-      Südwand, und die Tür ist dort zu 75 % deckend, damit man die Matte dahinter erkennt (wie deine
-      Notiz im Clubraum; umgesetzt, Widerspruch genügt). Ansehen: Laden in Ghost Town, Bahnhofshalle
-      Riverton, Arena-Halle, Kantine Ironwood (drei Matten vor zwei Flügeln).
-- [ ] N2729. **Porträts für alle (25.11.2026):** Nach einer Partie (etwa gegen Victor) zeigen
-      Ambrose („Bin ich das.“) und alle Sprecher wieder ihr Porträt; vorher fehlte es, wenn das
-      Spiel nach der Partie eine neue Version nachlud. Figuren ohne eigenes Porträt zeigen ihr
-      eigenes Gesicht aus der Figur: der Wanderer auf der Landstraße mit gelbem Hut und grauem
-      Bart, Statisten wie der Lkw-Fahrer im Diner in ihrer Sprechblase.
-      **Antwort:** „N2729 ok“ oder wo ein Porträt fehlt oder nicht passt.
 - [ ] N2739. **Neue Gemini-Bilder (26.11.2026, erstmals über die Schnittstelle):** Im Gespräch
       zeigen Wren, Ike, der Fährmann, Gideon, die Bläserin, Odile, Dot und die Turnierleiterin
       jetzt echte Porträts mit Mienen. In der Raststätte (Akt 4) erscheint bei Novas erstem
@@ -727,18 +756,6 @@ Fehler melden.
       neue Kegelbahn (zeigt modernes Bowling mit zehn Kegeln), der Bildschirmtisch (zu klein
       gezeichnet), die Kellertreppe (muss zur Treppe im Archiv passen).
       **Antwort:** „N2741 ok“ oder Ort und was nicht passt.
-- [ ] N2831. **Ahorn & Nussbaum als Standardbrett (28.11.2026, dein Wunsch):** Auf allen Wegen
-      und an Orten ohne eigenes Brett (Lockport, Steinbruch, Sternwarte, Goldmine, Pelikaninsel,
-      Hochebene, Crossroads, Jahrmarkt, Pinewood Camp, Ghost Town, Bayou, Kürbishof) spielst du
-      jetzt auf „Ahorn & Nussbaum“ in den Farben des Holzbretts der App, mit Holzfiguren und
-      feiner Maserung. Die Städte behalten ihr Brett. Das abgegriffene Holz bleibt nur dort, wo
-      die Geschichte es trägt: Jos zerkratztes Brett im Park, Junos Reisebrett und die
-      Kreidespringer (Dime unter der Brücke, Mags im Hinterzimmer des Diners, Kreidenacht im
-      U-Bahnhof). Victors Partie im Clubraum hatte das abgegriffene Holz ohne Grund
-      und spielt jetzt auf dem Turnier-Vinyl des Clubs von Maple Falls. Bitte eine Partie an einem
-      Weg spielen (etwa auf dem ersten Weg nach Cedar Creek): Wirkt das Brett wie das Holzbrett
-      der App, sind Figuren und Pfeile gut zu sehen?
-      **Antwort:** „N2831 ok“ oder was stört.
 - [ ] N2832. **Bretter nach Atmosphäre (28.11.2026, deine Leitidee):** Orte mit eigener Stimmung
       haben jetzt ein eigenes Brett, schon umgesetzt, Widerspruch genügt. Neu: Lockport →
       Kreidetafel (grün, Kreidewischer, Holzrahmen); Sternwarte → Sternenhimmel (Nachtblau mit
@@ -754,6 +771,13 @@ Fehler melden.
       spielen oder eine Rätselrunde lösen (etwa Lockport-Tafel, Sternwarte, Crossroads): Passt
       das Brett zum Ort, sind Figuren, letzter Zug und Pfeile gut zu sehen?
       In der Rätselrunde steht die Aufgabe auf Pergament (bei Buchübungen mit ihrer eigenen Frage), Ambrose antwortet in einer Sprechblase, der Fortschritt ist eine Reihe kleiner Figuren, am Ende „Das war die Runde. N von M“ (früher N2633).
+      Dazu (früher N2831): Auf allen Wegen und an Orten ohne eigenes Brett (Steinbruch, Jahrmarkt)
+      spielst du auf „Ahorn & Nussbaum“ in den Farben des Holzbretts der App, mit Holzfiguren und
+      feiner Maserung. Das abgegriffene Holz bleibt nur, wo die Geschichte es trägt: Jos zerkratztes
+      Brett im Park, Junos Reisebrett und die Kreidespringer (Dime unter der Brücke, Mags im
+      Hinterzimmer des Diners, Kreidenacht im U-Bahnhof). Victors Partie im Clubraum spielt auf dem
+      Turnier-Vinyl des Clubs von Maple Falls. Bitte auch eine Partie an einem Weg spielen (etwa auf
+      dem ersten Weg nach Cedar Creek): Wirkt das Brett wie das Holzbrett der App?
       **Antwort:** „N2832 ok“ oder was stört.
 - [ ] N2728. **Fenster mit Weiter-Knopf (25.11.2026):** Einen Fund mit Bild aufheben (etwa auf
       dem Weg von Maple Falls nach Cedar Creek). Das Fenster füllt jetzt fast den ganzen
@@ -775,29 +799,6 @@ Fehler melden.
       zuletzt angetippten Karte; der Knopf „Mit N Karten spielen“ bleibt erreichbar. Hoch und quer.
       Quer steht die Bedenkzeit ganz im Bild, nur der Inhalt rollt, „Ohne Karten spielen“ und Start stehen darunter nebeneinander, die Lupe in einer Zeile (früher N2660).
       **Antwort:** „N2706 ok“ oder was stört.
-- [ ] N2727. **Das Brett steht still (25.11.2026):** Eine Partie mit Uhr und Karten spielen,
-      im Hoch- und im Querformat, am besten eine Begegnung mit erzähltem Einstieg (etwa Jo im
-      Park). Das Brett bleibt an seiner Stelle, wenn der Einstieg nach dem ersten Zug
-      verschwindet, Sprechblasen kommen, du eine Karte spielst, „… überlegt“ erscheint und am
-      Ende „Weiter“ statt der Knöpfe dasteht. Hoch steht oben die Uhr des Gegners, darunter das
-      Brett, und nur der Bereich darunter (eigene Uhr, Karten, Knöpfe) lässt sich rollen. Quer
-      steht die Uhr des Gegners rechts oben neben seinem Namen.
-      **Antwort:** „N2727 ok“ oder wann das Brett noch springt.
-- [ ] N2846. **Sätze im Kopf der Partie statt Fenster über dem Brett (28.11.2026, dein Wunsch):**
-      Was während einer Partie gesagt wird, steht jetzt oben rechts neben dem Porträt, wo sonst
-      Name und Ort stehen: der Name klein darüber, der Satz darunter, sanft eingeblendet. Spricht
-      der Gegner, bleibt sein Porträt (in der Stimmung des Satzes); spricht jemand anderes, etwa
-      Ambrose, steht für diesen Satz dessen Porträt da (Ambrose leicht durchsichtig wie im
-      Dialog), danach wieder der Gegner und der Ort. Erzählzeilen („Jo dreht das Brett …“) stehen
-      kursiv neben dem Gegner; deine eigenen Sätze (Sprüche) ohne Porträt mit „Du“. Kommen mehrere
-      Sätze kurz hintereinander, kommen sie nacheinander dran, keiner geht verloren. Ein Satz
-      bleibt so lange, wie man zum Lesen braucht, oder bis du ziehst (frühestens nach zwei
-      Sekunden); Tippen auf den Satz springt zum nächsten. Die Höhe des Kopfs bleibt fest (hoch
-      vier Zeilen, quer drei), ein sehr langer Satz blättert weiter, das Brett rückt nie. Die
-      Fenster über und unter dem Brett gibt es in der Partie nicht mehr (in der Rätselrunde noch).
-      Bitte: gegen Skater Jo mit „Großes Maul“ spielen und die Karte ausspielen (du, dann Jo,
-      dann Ambrose), hoch und quer. Passt die Lesezeit, ist der Wechsel der Porträts ruhig genug?
-      **Antwort:** „N2846 ok“ oder was stört (etwa länger stehen lassen, Ort ganz weglassen).
 - [ ] N2692. **Szenenmusik mit gleichmäßiger Lautheit:** Stichproben aus allen Akten, etwa Titel,
       Ambroses Thema, das Nachtstück, Rosies Wagen, Port Delacroix Trauer (neu mit leisem zweitem
       Ansatz auf den langen Tönen), Nova, Abschied an der Treppe, Abspann. Klingt etwas zu platt
@@ -809,42 +810,11 @@ Fehler melden.
       dann geht es ins Wohnzimmer (kein Hineinbeamen mehr). Am Bordstein steht der Umzugswagen,
       bis ihr im Haus angekommen seid.
       Dazu (früher N2639): Im Tagebuch steht die Quest „Einzug an der Birch Lane“; im Wohnzimmer folgt am Abend die Ankunft mit der Kiste von Mrs. Whitlock, Mama sagt, wo die Treppe zum Dachboden ist, und bricht man die Einleitung ab, wartet Mama vor dem Haus.
-- [ ] N2669. **Erste Nacht im Zimmer (geführter Weg):** Die Nacht beginnt mit dem Helden im Bett.
-      Nach „Bist du wach?“ steht er von selbst auf und geht zu Ambrose ans Fenster; erst dann geht
-      „Weiter“. Vor dem Einschlafen liegt er wieder im Bett, am Morgen steht er daneben. Passt das
-      Tempo, und liegt die Figur gut im Bett?
 - [ ] N2642. **Erzählungen zur richtigen Zeit:** Kommst du nach der ersten Lektion mit dem Brett
       die Treppe herunter, hält das Spiel kurz an: Die neunte Stufe knarrt, und unten sitzt Mama
       zwischen den Kartons. Das Gespräch mit ihr beginnt danach ohne die Treppe. Ebenso beim ersten
       Betreten von Darlenes Raststätte (Akt 3) und Wards Hütte (Akt 4).
       **Rückmeldung:** „N2642 ok“ oder Stellen, an denen noch etwas zur falschen Zeit erzählt wird.
-- [ ] N2653. **Schlafen gehen und zur Schule:** Nach dem ersten Abend läuft die Quest „Ein Abend
-      im neuen Haus“ weiter: „Schlafen gehen“ (die Treppe hinauf in dein Zimmer, das Brett steht
-      jetzt auf deinem Schreibtisch) und am Morgen „Zur Schule“ (die Straße hinunter, das
-      Schachteam suchen). Der Dachboden erzählt den Morgen, Mama nennt Schule und Schachteam und
-      Coach Delgado. Weißt du nach der ersten Nacht immer, wohin?
-      **Rückmeldung:** „N2653 ok“ oder eine Notiz.
-- [ ] N2844. **Juno ansprechen führt zu Juno, Mrs. Calloway ruft vor der Haustür (28.11.2026,
-      dein Fehlerbericht):** Wer nach der ersten Nacht Juno ansprach, bekam das Gespräch mit Mrs.
-      Calloway und stand danach wieder vor der Haustür. Zwei Ursachen, beide behoben, schon
-      umgesetzt, Widerspruch genügt. Erstens der Sprung: Das Gespräch mit Juno setzt „Juno
-      getroffen“; davon hängt Juno im Clubraum ab, also baute das Spiel die Karte neu auf und
-      stellte den Helden dorthin, wo er die Straße betreten hatte (die Haustür). Jetzt behält
-      jeder Neuaufbau nach einem Gespräch oder beim Warten das Feld, auf dem der Held gerade
-      steht, überall im Spiel. Zweitens die Reihenfolge: Mrs. Calloway (Pflicht vor Juno) lief
-      bisher in Junos Gespräch hinein. Jetzt ruft sie von ihrer Veranda gegenüber, sobald du am
-      ersten Morgen aus der Haustür trittst („Kaum stehst du vor der Tür, ruft jemand von
-      gegenüber …“, „Kind! Ja, du.“). Sie bleibt sitzen, du bleibst stehen, die Kamera fährt zu
-      ihr und am Ende zur Bushaltestelle, wo dir jemand winkt. Wer Juno danach anspricht, redet
-      mit Juno. Wer Mrs. Calloway auf anderem Weg verpasst, findet ihr erstes Gespräch später auf
-      ihrer Veranda. Bitte: neues Spiel bis zum ersten Morgen, aus der Haustür treten, das
-      Gespräch lesen, dann zu Juno an der Haltestelle. Stimmt die Reihenfolge, bleibt der Held
-      nach beiden Gesprächen, wo er stand, klingt der Ruf über die Straße natürlich?
-      **Antwort:** „N2844 ok“ oder was stört.
-- [ ] N2667. **Haus des Helden, Figur vor dem Haus:** Aus der Haustür treten und auf der Veranda
-      und den Stufen hin und her gehen. Die Figur muss immer vor dem Haus zu sehen sein, nie
-      dahinter (vorher lag das Haus über ihr). Bitte auch an anderen Häusern mit Veranda kurz vor
-      der Tür stehen.
 - [ ] N2714. **Häuser und Tiere (25.11.2026):** 1. In Maple Falls durch die schmale Lücke
       zwischen den Villen laufen, dann zwischen Diner und Schule hoch: Der Held bleibt ganz
       sichtbar, Zaunpfahl und Hauswand decken ihn nicht mehr. Hinter den Häusern verschwindet er
@@ -861,6 +831,12 @@ Fehler melden.
       Lehne, nicht auf der Armlehne; Jo auf der Bank an der Hauswand schaut von der Lehne weg;
       Abernathy sitzt tagsüber auf der Schachbank. 5. Capital Arena, Raststätte, Akademie, Hütte,
       Seeufer: Victor, Nova, Kade, Lin, Haraldsen, Kit und der Wanderer sitzen, wo der Text es sagt.
+      Dazu (früher N2675 und Teil von N2637): Riverton außen: Mrs. Albescu sitzt vor der Werkstatt
+      auf einem Klapphocker. Cedar Creek, Bibliothek: Jonah und Dex sitzen sich am Brett gegenüber,
+      Ivy am Nachbartisch. Ironwood, Kantine: Mama sitzt beim Clubkampf auf einem Stuhl, nach dem
+      Kauf auch Big Joe. Summit City, Hütte: Ward im Ohrensessel am Feuer. Silicon Bay, Akademie:
+      Theo am Bildschirmtisch. Arena, Halle: Juno in der Pause nach Runde 2 am Boden. Dazu Carla,
+      Dash und die Akademie. Sieht das natürlich aus, lassen sich alle ansprechen?
       **Antwort:** „N2718 ok“ oder was auffällt.
 - [ ] N2770. **Maple Falls aufgeräumt für den ersten Eindruck (27.11.2026):** (1) Küche im Whitlock-
       Haus: In der rechten Arbeitsplatte sitzt ein Spülbecken; die Stehlampe steht links neben den
@@ -952,21 +928,6 @@ Fehler melden.
       an der Haltestelle und beim Clubkampf im Lesesaal; Mrs. Okafor wartet im Archiv. Im Epilog
       schickt das Brett im Zimmer den Helden auf den Dachboden, wo Lily an der Treppe steht.
       **Antwort:** „N2730 ok“ oder wer spricht, ohne da zu sein.
-- [ ] N2738. **Figuren kommen sichtbar herein und gehen sichtbar hinaus (26.11.2026):** Den
-      Clubkampf gegen Coach Delgado gewinnen. Nach der Ergebniskarte kommt Mr. Pratt durch die
-      Tür herein; Hale und {rivale} stehen noch nicht im Raum. Direkt nach der Nadel und Pratts
-      Heimweg erzählt der Dialog den schwarzen Wagen, ohne dass du den Coach noch einmal
-      ansprechen musst. Bei „Dann steht er in der Tür und kommt herein“ treten Hale und {rivale}
-      in der Tür auf; Hale geht zum Coach, {rivale} ans Fenster. Pratt geht bei „Dann geht er
-      wieder.“ hinaus. Nach der Partie gegen {rivale} gehen beide zur Tür und verschwinden dort,
-      die Tür ist danach frei. Allgemein: Wer nach einer Partie oder einem Gespräch neu auf eine
-      Karte kommt, erscheint am nächsten Eingang und läuft zu seinem Platz; wer geht, geht
-      sichtbar hinaus. Außerdem: Beim ersten Clubbesuch kommt Juno bei „Aufstellung! Juno …“ mit
-      herein; in Ironwood kommt Mama bei „Als Mama in der Tür steht …“ durch die Tür zu Big Joe;
-      nach der Sternennacht in Cedar Creek bringt „Dann geht ihr hinüber in den Lesesaal“ dich in
-      den Lesesaal. Hale sagte bisher „Wir haben um vier den Termin“, obwohl es nach Pratts
-      Heimweg schon Abend ist; jetzt „Wir haben heute Abend noch einen Termin“ (Widerspruch genügt).
-      **Antwort:** „N2738 ok“ oder Ort, Figur und was nicht passt.
 - [ ] N2845. **Hale und Victor oder Victoria kommen nach dem Clubkampf herein, der Coach bleibt da (28.11.2026,
       dein Fehlerbericht mit Foto):** Nach dem Sieg gegen Coach Delgado sprach Graham Hale, aber
       weder er noch {rivale} (noch Mr. Pratt) waren im Clubraum zu sehen. Ursache: Nach jeder
@@ -988,32 +949,13 @@ Fehler melden.
       {rivale} kommen durch die Tür herein und stellen sich hin (Hale zum Coach, {rivale} ans
       Fenster); nach der Partie gegen {rivale} stehen Coach, Hale und {rivale} noch da, und nach dem
       Nachgespräch gehen Hale und {rivale} durch die Tür hinaus.
+      Dazu (früher N2738): Direkt nach der Nadel und Pratts Heimweg erzählt der Dialog den schwarzen
+      Wagen, ohne dass du den Coach noch einmal ansprechen musst. Hale sagt jetzt „Wir haben heute
+      Abend noch einen Termin“ (vorher „um vier“). Beim ersten Clubbesuch kommt Juno bei
+      „Aufstellung! Juno …“ mit herein; in Ironwood kommt Mama bei „Als Mama in der Tür steht …“
+      durch die Tür zu Big Joe; nach der Sternennacht in Cedar Creek bringt „Dann geht ihr hinüber
+      in den Lesesaal“ dich in den Lesesaal.
       **Antwort:** „N2845 ok“ oder was stört.
-- [ ] N2847. **Wer im Dialog spricht oder dich berührt, steht im Bild (28.11.2026, deine Befunde
-      „Juno umarmt mich, ist aber nicht im Bild“ und „Victoria etc. sind nicht im Bild, wenn sie
-      hereinkommen und jedem die Hand geben“):** Die bisherige Prüfung fragte nur, ob eine Figur
-      auf der Karte steht. Die neue Prüfung rechnet für jede Dialogzeile den Bildausschnitt wie das
-      Spiel auf dem Handy hoch (390 × 844, Kamera folgt dir, hält am Kartenrand, Dialogfenster
-      unten, Schwenks) und meldet zwei Fälle: Wer spricht oder handelt, steht außerhalb des
-      Ausschnitts; wer dich umarmt, dir die Hand gibt, etwas ansteckt, reicht oder zuflüstert, steht
-      mehr als zwei Felder weg. Vorher 112 solche Stellen, jetzt keine offene mehr. Behoben im Text:
-      Die Figur kommt zu dir (etwa Juno beim Apfel und beim Abklatschen, {rivale} vor der
-      Herausforderung, Hale und {rivale} nach der Partie, Kade beim Händeschütteln, Mama mit der
-      Holzkiste, Remy beim Vorwurf, Odile mit der Karte, Zoe, Abe, Tomás), du gehst zu ihr (Juno vom
-      Nebentisch, Mae und Dex am Steg, Mr. Kettering am Bus, Big Joes Stahlbrett, Marian Shaw, Remy
-      beim Simultan, Kade nach dem Halbfinale), oder die Kamera schwenkt kurz hin (Coach „Fast
-      immer“, Mr. Pratt an der Tür, Turnierleiterin und Nova bei der Aussage, Hale im Gang, Rosa am
-      Steg, Mr. Teague, Henrik, Pops, Tamsin, Oma Ruth an der Tür). Darlenes Satz am Varianten-Tisch
-      ist jetzt Erzählung (sie steht zwölf Felder weit am Tresen). Offen als Kartenbefund (die
-      Figur steht zu weit weg, um im Gespräch herzulaufen): Rangerin Bell (46 bis 48 Felder vom
-      Geysir), Sol (26 Felder von den Drachentischen), Silas (der Auslöser „rast“ liegt 30 Felder
-      vom Fährstein), Earl am Diner (13 und 21 Felder), Pops (16 Felder vom Zeitungsausschnitt),
-      Delphine am Leuchtfeuer (27 Felder). Schon umgesetzt, Widerspruch genügt. Bitte: Clubkampf
-      gewinnen (Juno kommt zum Umarmen, Sam gratuliert), danach Hale und {rivale} (Hale gibt dir die
-      Hand im Bild, {rivale} kommt herüber), die Partie gegen {rivale} und das Nachgespräch; dazu
-      eine Stelle nach Wahl aus der Liste. Sag mir bei den Kartenbefunden, ob die Figur an die
-      Stelle des Gesprächs ziehen soll.
-      **Antwort:** „N2847 ok“ oder was stört.
 - [ ] N2848. **Bücherbasar in Cedar Creek, Angriffsregel in Ironwood, zwei Namen, Mira (28.11.2026,
       Fragen Q27-3 und Q27-5, dein Befund zu Tomás):** In Cedar Creek steht neben der
       Bushaltestelle ein Verkaufstisch der Bibliothek mit einem offenen Karton daneben. Tritt von
@@ -1130,8 +1072,7 @@ Fehler melden.
       gehen. Das Mädchen mit dem Stirnband (Nia) steht halb auf der Landstraße, in der oberen Spur;
       unten kommt man an ihr vorbei, und ihr erster Satz „versperrt halb den Weg“ passt zum Bild.
       Der Wanderer mit dem gelben Hut steht am Wegrand im Gras, nicht mehr mitten auf der Straße,
-      und der Text sagt „steht am Wegrand“. In Cedar Creek an der Haltestelle (Samstag) steht dein
-      Rivale mit dem Tablet in beiden Händen, und der Text sagt „steht“. Am Varianten-Tisch in
+      und der Text sagt „steht am Wegrand“. Am Varianten-Tisch in
       Crossroads gibt es jetzt auch Falke und Bison und den Drachen; nach Nebel, Ente und Tandem dort
       kommt eine Rückmeldung.
       **Antwort:** „N2716 ok“ oder was nicht passt.
@@ -1151,13 +1092,6 @@ Fehler melden.
       Town, Capital Arena), beim Einzug in Birch Lane, im Wohnzimmer am ersten Abend, im Park bei
       Mr. Abernathy und am Steg, im Clubraum bei Sam und in der Kantine von Ironwood.
       **Antwort:** „N2734 ok“, oder „schneller“/„langsamer“, oder Ort, Zeile und was nicht passt.
-- [ ] N2717. **Drechslerei und Waschsalon, wer auf dich zukommt (25.11.2026):** In Cedar Creek steht
-      Mr. Dunmore in der Drechslerei vor der Drechselbank (rechts im Raum), nicht mehr mitten im
-      Raum; der erste Satz „dreht ein Stück Ahorn auf der Drechselbank“ passt. Im Waschsalon sagt der
-      erste Satz „Am Ladentisch neben dem Automaten steht ein alter Mann …, einen Korb voll bunter
-      Wäsche im Arm“. Wer auf dich zukommt (Turnierleiterin, Dot, Lou, Tamsin, Ray, Haraldsen), wird
-      im ersten Satz als kommend beschrieben, nicht bei der Arbeit an seinem Platz.
-      **Antwort:** „N2717 ok“ oder was nicht passt.
 - [ ] N2742. **Archiv in Cedar Creek und Preise (27.11.2026):** Im Archiv zuerst Mrs. Okafor
       ansprechen, nicht den Karton, dann den Karton öffnen und die Erzählung von 1858 hören. Die
       Quest „Ein Name im Archiv“ ist danach abgeschlossen, und das Programmheft führt zur
@@ -1227,16 +1161,6 @@ Fehler melden.
       Fähre: Endspiel Remis halten. „Es ist Sommer, und du bist fünfzehn“ kommt jetzt auf der Fahrt
       zum Diner.
       **Rückmeldung:** „N2656 ok“ oder eine Notiz.
-- [ ] N2657. **Schwierigkeit ab Akt 3 strenger:** Gemessen über alle Clubchefs mit Lesern von 800,
-      1200 und 1600 Punkten: Akt 1 und 2 passten, ab Akt 3 waren die Gegner zu leicht (Miss Odile,
-      Mira und Ward so leicht wie Club 3 und 4, das Halbfinale leichter als Victor in Akt 4). Jetzt
-      wird es bis zum Finale stetig schwerer: Odile und Mira spielen das Endspiel nicht mehr
-      schwächer, Ward und Kade (Halbfinale) spielen ein stärkeres Mittelspiel; Wards schwache
-      Eröffnung bleibt. Ein Leser mit 800 schafft Ward und das Finale mit Hilfen trotzdem: gemessen
-      im dritten Versuch 35 Prozent bei Ward (Springervorgabe, Ward nach der Studiennacht) und 22
-      Prozent im Finale. Das Finale bleibt bei deiner Wertung + 700 (die Werte der Bronze-Liga, die
-      Ligen kommen erst mit Staffel 2). Schon umgesetzt, Widerspruch genügt.
-      **Rückmeldung:** „N2657 ok“ oder eine Notiz, etwa „N2657: Mira zu schwer“.
 - [ ] N2687. **Musik Akt 3:** Silicon Bay (Tag, Nacht, Akademie), Port Delacroix (Tag, Nacht,
       drinnen), Fähre, Desert Springs (Tag, Nacht, drinnen), Wüstenzug, Busfahrt, die beiden
       Clubkämpfe. Erkennst du in Port Delacroix Miss Odiles Lied und in Desert Springs Miras reine
@@ -1353,27 +1277,6 @@ Fehler melden.
 
 ### Spiel: iPhone, Querformat, Dunkelmodus und Bedienung
 
-- [ ] N2645. **Am iPhone (nur mit echtem Gerät prüfbar, mittel-2, 20.11.):** 1. Ton an, Spiel neu öffnen, als Allererstes mit dem Steuerkreuz laufen: Erklingt die Musik
-      nach dem ersten Loslassen? 2. Während Musik läuft kurz eine andere App öffnen oder anrufen lassen, zurück, einmal
-      tippen: Kommt die Musik wieder? 3. Im Dialog schnell zweimal auf „Weiter“, im Laden zweimal auf eine Ware: Die Seite darf
-      sich nicht vergrößern. 4. Hochkant in einer Partie: Liegen Partiemoment und obere Sprechblase ganz unter der
-      Statusleiste (nicht hinter Notch oder Dynamic Island)? 5. Quer, Handy in beide Richtungen gedreht: Steuerkreuz, Aktionsknopf, Blasen und Knöpfe
-      frei von der Kamera-Aussparung? 6. Im Browser (nicht als App): Bleibt das Steuerkreuz im Bild, wenn Safari die Leiste ein-
-      und ausblendet? 7. Daumen auf ▼, auf ▶ gleiten, dann vom Rand ins Kontrollzentrum wischen: Bleibt der Held
-      danach stehen? 8. Langer Druck auf Steuerkreuz und Dialogtext: kein Markieren, kein Kopiermenü, keine Lupe. 9. Name des Helden eingeben: Springt die Seite größer? Verdeckt die Tastatur das Feld? 10. Quer in der Partie: Porträts oben und in den Blasen scharf und richtig gesetzt? 11. Die Musik läuft an der Naht der Schleife ohne Klicken weiter, der Wasserfall rauscht ohne Bruch, und nach einer Erinnerung (Archiv in Cedar Creek) hört die Musik auf, statt sich zu wiederholen (früher N2631).
-      **Rückmeldung:** „N2645 ok“ oder die Nummern, die nicht passen, etwa „N2645.4: Blase hinter
-      der Insel“.
-- [ ] N2732. **Joystick und schräges Laufen (26.11.2026):** Draußen (etwa im Park von Maple
-      Falls) den Daumen auf den Joystick unten rechts legen und schräg ziehen. Der Held läuft
-      schräg, so schnell wie geradeaus, und zeigt das schräge Laufbild; ganz an den Ring gezogen
-      rennt er. Schräg gegen eine Wand oder einen Zaun ziehen: Er rutscht an ihr entlang, statt
-      stehen zu bleiben. Mit Juno als Begleiterin (Weg nach Cedar Creek) schräg laufen: Juno folgt
-      schräg und geht nicht durch Ecken. Tagebuch 📖 und Menü ☰ liegen unten links nebeneinander,
-      hoch und quer. Im Menü „Joystick links“ wählen: Joystick links, Aktionsknopf und Knöpfe rechts.
-      Quer liegt der Joystick immer links.
-      Neben 📖 und ☰ stehen ♞ Übungspartie und 🎫 Reisen: Lassen sich alle gut treffen, und sind sie groß genug (früher N2673)?
-      In einem Haus geht er nur, auf dem Fahrrad gilt das Fahrradtempo, am Rechner rennt er mit gehaltener Umschalttaste, und ab Akt 2 erklärt beim ersten Mal draußen ein Hinweis das Rennen (früher N2676).
-      **Antwort:** „N2732 ok“ oder ob Größe, Lage oder Rennschwelle (80 % Ausschlag) stören.
 - [ ] N2740. **Gehaltener Joystick über den Kartenwechsel und Brett in Safari (26.11.2026):**
       (1) Draußen in Maple Falls den Joystick nach rechts halten und über den rechten Rand in den
       Park laufen, ohne loszulassen: Auf der neuen Karte bleibt der Held einen Augenblick stehen
@@ -1382,24 +1285,6 @@ Fehler melden.
       (2) Auf dem iPhone in Safari (nicht als installierte App) eine Partie beginnen und den
       ersten Zug machen: Das Brett springt nicht mehr nach oben, es steht vom ersten Zug an still.
       **Antwort:** „N2740 ok“ oder was springt oder stockt.
-- [ ] N2743. **Schnellerer Kartenwechsel, ein Spiel für die ganze Oberwelt (27.11.2026):** Beim
-      Wechsel von Karte zu Karte wird nicht mehr das ganze Spiel neu aufgebaut, nur die Karte;
-      Figuren, Kacheln und Bilder, die schon da waren, bleiben geladen. Am Rechner war die neue
-      Karte etwa doppelt so schnell da (gedrosselt wie ein schwaches Handy 1,8 s → 0,8 s), und der
-      Held läuft sofort flüssig. Bitte auf dem iPhone in Maple Falls ein paar Mal Haus, Park und
-      Clubraum wechseln, dann eine Partie spielen und zurück in die Stadt: Kommt jede Karte schnell
-      und richtig (Hintergrund, Figuren, Winterfarben), stockt oder flackert etwas, oder bleibt ein
-      Bild der alten Karte stehen? Nach längerem Spielen (eine halbe Stunde) bitte darauf achten,
-      ob Safari die Seite neu lädt (Speicher).
-      Gleich nach jedem Wechsel loslaufen: Der Held läuft sofort in normalem Tempo, auch wenn das erste Bild kurz hakt (früher N2733).
-      **Antwort:** „N2743 ok“ oder welche Karte falsch oder langsam kam.
-- [ ] N2723. **Knöpfe Tagebuch und Menü (25.11.2026):** Im Hochformat und im Querformat stehen
-      📖 und ☰ weiter vom Rand und vom Steuerkreuz weg, etwas tiefer, und nicht mehr in der runden
-      Ecke des iPhones. Beide lassen sich mit dem Daumen treffen, ohne das Steuerkreuz zu
-      berühren. Im Gespräch stehen 📖 und ☰ oben rechts nebeneinander auf einer Höhe, die Münzen
-      in derselben Zeile links daneben (vorher saß 📖 am iPhone eine Notch-Höhe tiefer und weiter
-      links). Auch Meldungen und das Ortsschild rücken oben näher an den Rand.
-      **Antwort:** „N2723 ok“ oder Format und was stört.
 - [ ] N2674. **Hinweise nicht über dem Helden:** Im Park ganz nach oben an den Rand laufen: Hinweise
       wie „Mit dem Steuerkreuz gehst du“ und Meldungen wie „Neu im Tagebuch“ stehen dann unten über
       dem Kreuz. Steht der Held weiter unten, stehen sie oben. Sie verdecken weder den Helden noch
@@ -1430,6 +1315,20 @@ Fehler melden.
 
 ### Spiel: Karteneditor am PC
 
+- [ ] N2861. **Karteneditor 2.0: Heldenprobe und Zeichentiefe (30.11.2026, dein Wunsch):** Neues
+      Paket aus dem privaten Repository (Ordner editor) laden, im Editor „Verwerfen“, Karte Maple
+      Falls Hauptstraße. Taste J: Der Held steht in der Mitte; zieh ihn vor das Diner (er steht
+      davor), hinter den großen Baum oben (er verschwindet, ein gestrichelter Umriss bleibt) und auf
+      eine Parkbank (rotes Kästchen: hier kann er nicht stehen). Rechts steht, was ihn verdeckt.
+      Dann ein Haus anklicken, Taste T: Rot sperrt, gelb verdeckt den Helden, grün liegt unter ihm;
+      die türkise Linie (Sortierlinie) nach oben ziehen und den Helden davor und dahinter stellen.
+      „+ Teilbereich“: ein Rechteck aufziehen, es bekommt eine eigene Linie (so sind Häuser mit
+      Vordach oder Veranda gemacht: je Bereich eine Linie; steht der Fuß des Helden unter der
+      Linie, ist er davor). Oben „Nur hier“ oder „Katalog (alle Karten)“ wählen; Strg+Z nimmt
+      alles zurück. Eine Maske je Pixel gibt es bewusst nicht: Ob ein Pixel den Helden verdeckt,
+      hängt davon ab, wo er steht; die feinste Stufe sind pixelgenaue Teilbereiche. Der Editor
+      rechnet mit demselben Code wie das Spiel.
+      **Antwort:** „N2861 ok“ oder was nicht wie im Spiel aussieht.
 - [ ] N2681. **Figuren fein verschieben im Karteneditor (Editor 1.8, Paket neu holen):** Eine Figur
       anklicken und mit den Pfeiltasten verschieben: 1 Pixel je Druck, mit Umschalt 4 Pixel. Auf
       dem Handy stehen im Eigenschaftenfeld die Pfeile für 1 Pixel und darunter eine Reihe für
@@ -1453,54 +1352,10 @@ Fehler melden.
 - [ ] N2607. Startseite schach-von-grund-auf.com öffnen: Unter „Das Buch erhältst du“ stehen jetzt die Knöpfe „bei Thalia“
       und „bei Amazon“; beide öffnen die Seite des Buches im jeweiligen Shop. Darunter steht „In jeder Buchhandlung
       bestellbar: ISBN 978-3-9824715-8-7.“ Stimmt die ISBN, und fehlt ein Shop (etwa der Verlag selbst)?
-- [ ] N2370. **Startwahl:** Am besten in einem privaten Browserfenster schach-von-grund-auf.com/app/
-      öffnen (wie eine frische Installation). Nach der Startanimation fragt die App „Willkommen! Wie
-      möchtest du starten?“ mit drei Knöpfen: „Ich lese das Buch“, „Ich will spielen und Partien
-      auswerten“, „Erst einmal umsehen“, darunter „Später“.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2371. **Buch-Weg:** „Ich lese das Buch“: Die Tour zeigt Willkommen, die Karte „Heute“, das
-      Weg-Symbol („Dein Weg durchs Buch“), das Nummernfeld, die Kapitel (mit „Schon weiter? Hake
-      Gelesenes ab“), die Leiste, das Toursymbol, im Browser den Tipp zum Installieren und am Ende
-      „Los: Kapitel 0“. Der Knopf öffnet Kapitel 0. Nimmt dich das an die Hand?
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Schritte und „Los: Kapitel 0“); offen für dich: Nimmt dich das an die Hand?
-- [ ] N2372. **Spielen-Weg:** In einem neuen privaten Fenster „Ich will spielen …“ wählen: Die App
-      wechselt zu Spielen und zeigt „Schnell eine Partie“, die Kacheln, die Auswertung und das
-      Einlesen einer Partie von Lichess oder chess.com mit dem Knopf „Partie einlesen“ (springt ins
-      Profil zu „Deine Partien“).
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2373. **QR-Adresse:** schach-von-grund-auf.com/app/?start=buch in einem privaten Fenster:
-      Die Frage entfällt, die Buch-Tour beginnt gleich. Profil › Einstellungen › Hilfe › „Rundgang
-      durch die App“ öffnet die Startwahl jederzeit wieder.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2497. Handy auf Englisch stellen, App-Daten löschen, App über den QR-Code des Buches
-      (…/app/?start=buch) öffnen: Zuerst kommt die Frage nach der Sprache, die Tour „Mit dem Buch
-      starten“ erst danach.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2491. Profil › Einstellungen › Hilfe › „Rundgang durch die App“ › „Ich will spielen und
-      Partien auswerten“: Die Tour läuft auf „Spielen“, unten ist „Spielen“ golden markiert (nicht
-      mehr „Profil“).
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2492. Rundgang aus den Einstellungen öffnen und, solange die Frage „Wie möchtest du
-      starten?“ zu sehen ist, die Zurück-Taste (Android) drücken: Die Frage schließt sich.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2559. Während einer Tour (Einstellungen › Hilfe › Rundgang) die Zurück-Taste drücken: Die
-      Tour endet, die Seite darunter bleibt stehen (früher ging die App zusätzlich zurück).
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2490. Geteilten Link bei offener App öffnen: App offen lassen, dann im selben Browser-Tab
-      die Adresse schach-von-grund-auf.com/app/#aufgabe-taktik-l-1Vybh eingeben. Die Aufgabe
-      „Herausforderung“ öffnet sich sofort; „Training“ oben links führt zur Trainingsübersicht.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2557. Einen Link `schach-von-grund-auf.com/app/#aufgabe-taktik-` (abgeschnitten) öffnen:
-      Es erscheint „Dieser Link ist ungültig oder unvollständig.“ (nicht still das Buch). Ein Link mit
-      angehängtem `?fbclid=abc` hinter der Kennung öffnet die Aufgabe normal.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
 - [ ] N2422. Impressum (Startseite unten): Abschnitt „Quelltext und Rechte“ nennt „Version 3
       oder (nach deiner Wahl) jeder späteren Version“, den Link zum Quelltext und „Einstellungen ›
       Lizenzen“; der Link „Lizenzen“ unten führt zur Lizenzseite der App.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) für „GNU GPL 3.0 oder neuer“, Link zum Quelltext und Lizenzseite; nicht geprüft: genauer Wortlaut im Impressum.
-- [ ] N2423. Eine Trainingsseite (schach-von-grund-auf.com/training/) und die Datenschutzseite
-      zeigen unten den Link „Lizenzen“.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Fußzeile von /training/ und /datenschutz/ mit „Lizenzen“; neuer Test).
 - [ ] N2156. **Datenschutz:** schach-von-grund-auf.com/datenschutz/ › „Speicher auf deinem
       Gerät“: Ein neuer Absatz erklärt das Teilen (Bild entsteht auf dem Gerät, Link enthält nur
       die Kennung der Aufgabe, sonst verschickt die App nichts). Stand: 31. Oktober 2026. Passt
@@ -1538,28 +1393,6 @@ Ablaufdatum, nicht erreichte Ziele zählt die App nirgends.
       (Taktik) erscheint erst, wenn Kapitel 0 zu 80 % gelesen oder ein Trainer geschafft ist. Gibt
       es keine Alternativen, steht das Kreuz „Nicht jetzt“ rechts neben der großen Kachel.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) für „Anfangen · Kapitel 0 · Abb. 0.1“ ohne Tagesaufgabe; nicht geprüft: kurz geöffnete Abbildung, 80-%-Grenze, Lage des Kreuzes.
-- [ ] N2440. Karte „Heute“ mitten im Buch: Lies in Kapitel 6 ein paar Abbildungen (Kapitel 0 bis
-      5 abgehakt, Übungen offen). Die Übungskachel nennt jetzt Kapitel 5 (das zuletzt gelesene
-      fertige Kapitel), nicht mehr Kapitel 0.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Kapitel 0 bis 5 gelesen, Kapitel 6 begonnen: Übungskachel „Kapitel 5“; neuer Test).
-- [ ] N2441. Karte „Heute“ mit eigenem Ziel: Hefte unter „Ziele“ das Ziel „Übungen von Kapitel 3“
-      an. Die Übungskachel nennt jetzt Kapitel 3, auch wenn du dort noch nicht fertig gelesen hast.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (angeheftetes Ziel Kapitel 3; neuer Test).
-- [ ] N2442. Karte „Heute“ mit sehr vielen fälligen Karten (über 20): Statt „etwa 134 Minuten“
-      steht „Fang mit 20 an, das dauert etwa 14 Minuten“; die Kachel zeigt „200 fällig · 20 in etwa
-      14 Min“.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (200 fällige Karten: „200 fällig · 20 in etwa 14 Min“, Vorlesetext „Fang mit 20 an, das dauert etwa 14 Minuten“; neuer Test).
-- [ ] N2443. Karte „Heute“, alles erledigt (Tagesaufgabe gelöst, Kapitel gelesen): Als letzte
-      Kachel steht „Partie · Gegen die Engine“; ein Tipp öffnet Spielen. Neulinge vor Kapitel 0
-      sehen sie nicht.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (alles erledigt: letzte Kachel „Partie · Gegen die Engine“; neuer Test).
-- [ ] N2498. App am Abend auf „Buch“ offen lassen, am nächsten Morgen wieder nach vorn holen:
-      „Heute“ zeigt den neuen Tag (am 1. eines Monats steht „Dein … ist fertig“), ohne etwas
-      anzutippen.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2590. Startseite, Karte „Heute“: Wer schon Aufgaben am Brett lösen kann, sieht unter den Vorschlägen
-      jetzt auch „Kurzplan“ (etwa 15 Minuten, fertig zusammengestellt); Tipp öffnet die Kurzpläne.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Kurzplan unter den Vorschlägen, Tipp öffnet die Kurzpläne; neuer Test).
 - [ ] N2591. Einstellungen › Bedienung, ganz unten „Was zuerst kommt“: Buch / Spielen / Umsehen. Auf „Spielen“
       stellen: Die Karte „Heute“ schlägt nach fälligen Wiederholungen zuerst Partie, Taktikthema und
       Kurzplan vor. Die Startwahl der ersten Tour (Einstellungen › Hilfe › Rundgang) stellt das
@@ -1597,9 +1430,6 @@ Ablaufdatum, nicht erreichte Ziele zählt die App nirgends.
       deinem stärksten besiegten Bot. Passt diese Stufe für dich?
 - [ ] N2230. **Zielvorschläge:** Buch › Karte „Heute“ › Reiter „Ziele“. Klingt jeder Vorschlag
       natürlich?
-- [ ] N2137. **Übungsplan ändern:** Buch › Karte „Heute“ › Reiter „Plan“: einen gespeicherten Plan
-      ändern und dann „Plan entfernen“. Klappt beides?
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße): Plan ändern (Freitag dazu) und „Plan entfernen“ (neuer Test).
 - [ ] N2257. **Lernpfad, Landschaften:** Weg-Symbol oben rechts im Buch. Fünf Bänder: Grundlagen
       auf Schachbrettmuster, Eröffnung in der Morgendämmerung, Mittelspiel über Hügeln mit Türmen,
       Endspiel unter Nachthimmel, Praxis im Turniersaal. Gefallen dir die Bilder, hell wie dunkel?
@@ -1609,10 +1439,6 @@ Ablaufdatum, nicht erreichte Ziele zählt die App nirgends.
       sie erst, wenn auch Warum-Fragen und Lernziele erledigt sind. Ein Orden, den du schon hast, bleibt
       golden (im ⓘ: „Den Orden „Teil …“ hast du schon.“); er zählt weiter nur Abbildungen und Übungen.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Kapitel 1: eine Warum-Frage und ein Lernziel, „18 Warum-Fragen“ → 17, „6 Lernziele“ → 5, die Station steigt; neuer Test); nicht geprüft: goldene Station und Orden.
-- [ ] N2404. **Nebenaufgaben auf dem Weg:** Dein Weg durchs Buch: Neben jeder Station steht ein
-      kleines Feld mit Stern oder Bild und „0/5“. Nichts ragt über den Rand. Wirkt der Weg noch
-      ruhig?
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, 360 px breit): 13 Felder, keines ragt über den Rand; offen für dich: Wirkt der Weg noch ruhig?
 - [ ] N2405. **Liste je Kapitel:** Tippe auf ein Feld: „Nebenaufgaben · Kapitel N“ mit Übungen,
       Lernzielen, Trainern des Kapitels und passenden Abzeichen und Orden. Passen die Stücke vom
       Niveau her zu den Kapiteln (etwa „Kurzer Prozess“ bei Kapitel 4, Kapitel 12 mit 11 Stücken)?
@@ -1620,20 +1446,6 @@ Ablaufdatum, nicht erreichte Ziele zählt die App nirgends.
       ungelöste Übung; „Trainer Kapitel 0“ den Koordinatentrainer (nach einer Runde 1/1 mit Haken,
       das Feld an Station 0 wird farbig); „Lernziele Kapitel 2“ die Checkliste.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) für „Trainer Kapitel 0“ (öffnet den Koordinatentrainer); nicht geprüft: Übungen Kapitel 1, Lernziele Kapitel 2, Feld nach der Runde.
-- [ ] N2410. **Dunkel:** Felder, Liste und Fenster der Nebenaufgaben sind im Dunkelmodus gut lesbar.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (axe dunkel ohne schweren Befund); offen für dich: Lesbarkeit nach Gefühl.
-- [ ] N2555. Buch › „Dein Weg durchs Buch“ › ein Bündel „Nebenaufgaben“ antippen, dann die
-      Zurück-Taste (Android) oder die Zurück-Geste: Nur das Fenster schließt sich, der Lernpfad
-      bleibt. Ein zweites Zurück führt zum Buch.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2589. Kapitelseite (etwa Kapitel 0), Karte „Dein Fortschritt“: Tipp auf den Ring Abbildungen oder
-      Warum-Fragen rollt zu den Abbildungen, Tipp auf den Ring Lernziele öffnet die Checkliste mit der
-      aufgeklappten Karte dieses Kapitels, Tipp auf Übungen rollt zu den Übungen.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (geprüft an Kapitel 1).
-- [ ] N2446. Kapitelseite bei großer Schrift (Einstellungen › Schriftgröße 150 %) auf dem Handy:
-      nichts ragt über den Rand, „Alle abhaken“ und „Alle zurücksetzen“ stehen bei Platzmangel
-      untereinander.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Kapitel 0 bei 150 %: nichts breiter als das Fenster, beide Knöpfe im Bild; neuer Test).
 - [ ] N2266. **Link zur Trainingsseite:** Der Link „Training zu diesem Kapitel (Website)“ steht
       jetzt im Buch in jedem Kapitel in der Karte „Training und Übungen“. Ist der Platz recht?
 - [ ] N2363. **Texte nennen nur, was es gibt:** Kapitel- und Denkroutine-Tour sprechen vom „i“ und
@@ -1672,22 +1484,8 @@ Kombo nicht, weil sie ohne diesen Rundenrahmen laufen.
 
 - [ ] N2540. Training öffnen: Direkt unter „Dein Stapel für heute“ stehen drei Kacheln: Lernsammlung, Fehlerdatenbank (Datenbank-Symbol) und Alle Kapitel. Die Kachel Fehlerdatenbank zeigt „noch leer“ bzw. die Zahl der Einträge und öffnet die Fehlerdatenbank.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) für die Kachel Fehlerdatenbank („noch leer“, öffnet sie); nicht geprüft: Reihenfolge der drei Kacheln.
-- [ ] N2541. Eine Partie spielen, in der Auswertung auf einen Zug gehen, „Merken“, dann „Fehler“, dann „In die Fehlerdatenbank“: Es erscheint „In der Fehlerdatenbank gespeichert. Zur Fehlerdatenbank“. Der Link führt hin, und der Eintrag steht dort.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2542. Dasselbe mit „Lernen“ und „Speichern“: „In der Lernsammlung gespeichert. Zur Lernsammlung“ führt in die Lernsammlung.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2543. Lernsammlung: einen Eintrag aufklappen. Hat er keinen Plan, heißt der Knopf „Plan ergänzen“, sonst „Bearbeiten“. Die Felder Plan, Notiz und Eröffnung sind beschriftet wie beim Anlegen. Plan ändern und „Änderung speichern“: Der neue Plan steht in der Zeile, und „Abfragen“ zeigt ihn.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2544. Lernsammlung: Eine geänderte Eröffnung verschiebt den Eintrag in die passende Gruppe.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
 - [ ] N2545. Lernsammlung: „Löschen“ entfernt den Eintrag sofort. Unten schwebt „Gelöscht. Rückgängig“; ein Tipp holt ihn an dieselbe Stelle zurück. Nach etwa 10 Sekunden verschwindet die Leiste.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße); nicht geprüft: Leiste verschwindet nach etwa 10 Sekunden.
-- [ ] N2546. Fehlerdatenbank: einen Eintrag aufklappen, „Bearbeiten“, Fehlerart und Satz ändern, „Änderung speichern“. Die Zeile und die Auswertung je Fehlerart zählen den Fehler jetzt beim neuen Kapitel.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2547. Fehlerdatenbank: „Eintrag löschen“, dann „Rückgängig“: Der Eintrag ist wieder da, die Auswertung zählt ihn wieder.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2548. Tour im Training (Kompass oben rechts): Nach der Lernsammlung kommt ein Schritt zur Fehlerdatenbank.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Schritt „Fehlerdatenbank“ folgt in der Tour auf die Lernsammlung).
 - [ ] N2261. **Durchgehen:** Unter „Dein Stapel für heute“ steht kurz, wann Gelöstes wiederkommt;
       ein Tipp zeigt die ganze Erklärung. Passt das so?
 - [ ] N2263. **Trainer-Karte:** Unten „Training“: Jede Karte zeigt ein kleines Brett mit einer
@@ -1697,15 +1495,6 @@ Kombo nicht, weil sie ohne diesen Rundenrahmen laufen.
       liest sich alles ohne Erklärung?
 - [ ] N2284. **So funktioniert:** Unten auf der Startkarte „So funktioniert dieser Trainer“
       antippen. Reicht das, oder fehlt dir etwas, das vorher sichtbar war?
-- [ ] N2594. Training → Taktiktrainer, Motiv „Hinlenkung“ oder gemischt: Aufgabe lösen (etwa Abb. 7.14:
-      Th8+ Kxh8 Sxf7+), dann bei „Welches Motiv war es?“ „Doppelangriff“ wählen. Erwartet: „Richtig.
-      Ebenfalls dabei: Hinlenkung.“ Bei einer anderen Aufgabe ein falsches Motiv wählen: „Falsch.
-      Zutreffend waren: …“ mit allen passenden Motiven.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Abb. 7.14 lösen, „Doppelangriff“: „Richtig! Ebenfalls dabei: Hinlenkung.“; neuer Test). Wortlaut bei falschem Motiv mit nur einem zutreffenden: „Nicht ganz. Das Motiv: Doppelschach.“ (bei mehreren „Zutreffend waren: …“).
-- [ ] N2595. Abb. 7.60 (Damiano-Matt, gemischt oder Mattbilder): nach 1. Th8+ Kxh8 statt 2. Dh5+ den Zug 2. Dh1+
-      spielen. Erwartet: kein „falsch“, Schwarz antwortet Kg8, 3. Dh7# löst die Aufgabe. Ein
-      langsameres Matt (Abb. 7.11: Sc5+ statt Sd6+) bleibt falsch.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Abb. 7.60: 2. Dh1+ Kg8 3. Dh7# löst die Aufgabe; Abb. 7.11: Sc5+ bleibt falsch mit „laut Engine schwächer“; neuer Test).
 - [ ] N2221. **Serie wird schwerer:** Taktiktrainer › „Serie ohne Fehler“, einige Aufgaben lösen.
       Steigt die Schwierigkeit ab Stufe 2 spürbar?
 - [ ] N2224. **Serie beenden:** Ab der ersten gelösten Aufgabe gibt es „Serie beenden“. Brauchst du
@@ -1717,84 +1506,27 @@ Kombo nicht, weil sie ohne diesen Rundenrahmen laufen.
       Stufe 5 schwer an?
 - [ ] N1074. **Gegnerzug vorgespielt:** Ist die Pause von 0,7 Sekunden vor dem Zug des Gegners
       angenehm?
-- [ ] N1075. **Lichess-Aufgabe, falscher Zug:** Roter Pfeil und Verlust laut Engine wie bei den
-      Buchaufgaben?
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Lichess-Zusatzaufgabe, falscher Zug: „Nicht ganz“, roter Pfeil, „laut Engine“; neuer Test).
 - [ ] N1076. **Motivfrage:** Einverstanden mit der Zuordnung der Lichess-Themen zu den zwölf
       Grundmotiven (Räumung zur Hinlenkung, Ablenkung zur Überlastung)?
-- [ ] N1078. **Offline:** Die App einmal online öffnen, dann im Flugmodus den Taktiktrainer und
-      „Zusatzaufgaben (Lichess)“ öffnen. Die Themen erscheinen und die Runde läuft.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Flugmodus: Zusatzaufgaben von Lichess, Runde startet; neuer Test).
 - [ ] N1023. **Taktik auf Zeit:** „Zeitrunde starten“: drei Minuten leichte Taktikaufgaben, Ende
       nach drei Fehlern oder wenn die Zeit um ist; am Ende „X richtig, Y falsch“ und deine beste
       Runde. Prüfe, ob sich die Aufgaben auf dem Handy flott bedienen lassen und ob das Ende
       auch mitten in einer Aufgabe sauber kommt.
-- [ ] N2444. Zähltrainer: Unter dem Brett steht immer die Seite am Zug, die auf dem rot
-      markierten Feld schlagen würde (fünf Aufgaben durchtippen).
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (fünf Aufgaben: Die Rechnung nennt jeweils die Seite unter dem Brett als angreifende Seite; neuer Test).
 - [ ] N2002. **Zähltrainer, Stufen:** Passen „leicht“ (höchstens drei beteiligte Figuren) und
       „schwer“ (viele Figuren, Batterie oder Fesselung)? Zu wählen in der Zeile „Stufe“.
-- [ ] N2586. Röntgentrainer, Schritt 1 (Schachs): Ein Schach übersehen, das zugleich ein Verlustschlag ist (wie
-      Lxf7+ auf deinem Bildschirmfoto). Unter „Übersehen“ steht jetzt „Lxf7+ gibt Schach und gehört deshalb
-      dazu, auch wenn der Schlag Material kostet (Lxf7+ …: −2 Bauerneinheiten).“ In Schritt 2 (Schläge)
-      musst du diesen Schlag nicht markieren. Zu deiner Frage: Die Markierung war richtig verlangt, aber
-      als Schach, nicht als Schlag; nur der Satz war irreführend.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Meldung „Lxf7+ gibt Schach und gehört deshalb dazu, auch wenn der Schlag Material kostet (Lxf7+ Kxf7: −2 Bauerneinheiten).“; in Schritt 2 nicht verlangt). Gefunden durch Durchspielen zufälliger Runden, deshalb kein dauerhafter Test.
 - [ ] N2006. **Röntgen-Trainer:** Sind Aufgaben der Stufe „schwer“ (7 bis 10 Pfeile) schwer genug?
 - [ ] N2007. **Strukturerkenner:** Passen die Pläne jetzt zum Buch (107 Aufgaben; Abb. 5.28, 5.7,
       5.12, 5.19, 5.31, 5.37 sind keine Aufgaben mehr)?
 - [ ] N2012. **Abweichungsmodus:** Wählt die Engine Abweichungen, auf die du reagieren musst, und
       hilft „Hinweis: Was will … mit …?“?
-- [ ] N1013. **Zügeraten, Pfeile:** Trainer „Zug erraten“: Hast du den Partiezug selbst
-      gefunden (auch mit Hinweis), erscheint kein Pfeil. Bei einem falschen Zug bleiben der
-      goldene (Partiezug) und der rote Pfeil (dein Zug).
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Treffer: kein Pfeil; falscher Zug: roter und goldener Pfeil; neuer Test).
 - [ ] N1061. **Berühmte Partien:** Bitte ein paar Kurztexte lesen: Stimmen sie, klingen sie gut?
-- [ ] N1064. **Offline:** Ohne Netz „Berühmte Partien“ und „Aktuelle Turniere“ öffnen: Die Listen
-      kommen.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Flugmodus: „Berühmte Partien“ und „Aktuelle Turniere“ zeigen ihre Listen; neuer Test).
-- [ ] N2530. Repertoire-Trainer (Training › Repertoire-Trainer): Unter „Deine Runde“ steht die Zeile
-      „Aus“. Tippe sie an und wähle „Gambits (Kapitel 3)“. Unter „Eröffnung“ stehen jetzt die Gambits des
-      Buches mit kurzem Namen (Königsgambit, Evans-Gambit, Dänisches Gambit, …, Damengambit). Wähle
-      „Königsgambit“, Seite Weiß, „Runde starten“: Nach 1. e4 e5 ziehst du 2. f4, die App antwortet exf4.
-      Stimmen die Varianten mit Kapitel 3 überein?
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Gambits mit kurzem Namen, Königsgambit 2. f4 exf4); offen für dich: Stimmen die Varianten mit Kapitel 3 überein?
-- [ ] N2531. Zurück zur Auswahl, „Aus“ auf „Eröffnungen (Kapitel 2)“: Die zuletzt gewählte Eröffnung aus
-      Kapitel 2 ist noch da, und beim Wechsel auf Gambits das zuletzt gewählte Gambit.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Kapitel 2 und Gambits behalten je ihre zuletzt gewählte Eröffnung; neuer Test).
 - [ ] N2532. Der Repertoire-Trainer steht jetzt auch bei Kapitel 3 unter „Die Trainer zu diesem
       Kapitel“. Passt das so?
-- [ ] N2533. Hake „Auch Eröffnungen aus der Praxis (Lichess)“ an: „Aus“ springt auf „Praxis (Lichess)“,
-      darunter der Hinweis, dass die Züge nicht aus dem Buch stammen, „Noch nichts gewählt.“ und ein
-      gesperrter Knopf „Runde starten · keine Variante“; darunter die offene Klappe „Eröffnungen nach
-      Spielstärke“. Öffne bei „Italienische Partie“ die „Varianten“ und tippe „Die häufigsten 3“: Über dem
-      Knopf steht „3 gewählt“, der Knopf heißt „Runde starten · 3 Varianten“.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2534. Starte die Runde als Weiß: Über dem Brett steht der Name der Variante, „wie echte Spieler
-      sie auf Lichess am häufigsten spielen“ und „Aus der Praxis, Lichess (nicht aus dem Buch)“. Ein falscher
-      Zug zeigt „Nicht der Zug dieser Variante“ und den richtigen Zug als Pfeil.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2535. Schließe die App und öffne den Trainer wieder: Schalter, Quelle und die gewählten Varianten
-      sind noch da. Haken weg: zurück auf „Eröffnungen (Kapitel 2)“, die Lichess-Liste verschwindet.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Neuladen statt App schließen).
-- [ ] N2536. Rundgang im Repertoire-Trainer (Kompass oben rechts): Ein Schritt erklärt die Zeile „Aus“,
-      ein weiterer den Schalter „Praxis“; der Schritt zum Ziehen erwähnt keine Warum-Fragen mehr.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Texte der Tour).
 - [ ] N2550. Repertoire-Trainer, Haken „Auch Eröffnungen aus der Praxis (Lichess)“: Unter dem
       Hinweis „nicht aus dem Buch“ steht jetzt ein Satz: „Nach dem Namen geht jede Variante mit den
       häufigsten Zügen von Spielern um 1200 weiter …“. Hast du schon gewertete Partien gegen die Bots
       gespielt, steht dort dein Band („dein Band nach deiner Wertung“). Ist der Satz verständlich?
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) für den Satz „um 1200“; nicht geprüft: „dein Band“ mit Wertung; offen für dich: Ist der Satz verständlich?
-- [ ] N2551. Wähle bei „Sizilianische Verteidigung“ unter „Varianten“ nur „Old Sicilian“, Seite
-      Weiß, „Runde starten“. Die Variante endet nicht mehr nach 2… Sc6, sondern geht weiter: 3. Lc4 e6 4. O-O d5 5. exd5 exd5 6. Lb5 Ld7 7. Te1+ (ohne Wertung, Band 1200). Fühlt sich die Länge
-      richtig an?
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße); offen für dich: Fühlt sich die Länge richtig an?
-- [ ] N2552. Dasselbe als Schwarz mit „Englische Eröffnung“ (1. c4): Früher gab es als Schwarz
-      keine Aufgabe, jetzt ziehst du die häufigsten Antworten (etwa 1… e5 …). Startknopf: „1 Variante“.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (King's English Variation als Schwarz, Knopf „1 Variante“, die App zieht 1. c4).
-- [ ] N2553. Ohne Netz (Flugmodus, App schon installiert): Die Runde aus der Praxis ist trotzdem
-      verlängert.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Flugmodus: Old Sicilian aus der Praxis geht über 2... Sc6 hinaus; neuer Test).
 - [ ] N2160. **Kombo:** Feld finden, drei richtige in Folge: Schild „3 in Folge“. Gut sichtbar,
       aber nicht störend?
 - [ ] N2163. **Ton:** Mit Ton an (Einstellungen) klingt ab der dritten richtigen Antwort in Folge
@@ -1862,12 +1594,6 @@ unter dem Brett, „Ja, aufgeben“) oder gewinnen. Die Engine rechnet danach ei
       Erklärungen zu Spielhilfen und Eröffnung jetzt hinter einem „i“ an ihrer Überschrift, die zu
       Bedenkzeit und Wertung im „i“ bei „Gewertete Partie“.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (jeder Schritt auf Spielen und den vier Unterseiten hebt ein Ziel hervor; neuer Test); nicht geprüft: ⓘ im Blatt „Partie einstellen“.
-- [ ] N2461. Spielen → Eigene Bots ohne eigenen Gegner: Über „Eigene Bots verwalten“ steht keine
-      leere Fläche mit Trennlinie mehr.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Bildschirmfoto: über „Eigene Bots verwalten“ keine leere Fläche).
-- [ ] N2466. Blitzpartie 3 + 2 bis kurz vor 0:00 laufen lassen und genau beim Ablauf ziehen:
-      Die Partie endet auf Zeit, der Zug wird nicht mehr ausgeführt.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Blitz 3 + 2, Zug nach Ablauf der Zeit: „Deine Zeit ist abgelaufen“, der Zug wird nicht ausgeführt; neuer Test).
 - [ ] N2316. **Kein Stocken mehr beim Rechnen des Bots:** Auf dem älteren Handy (Redmi) mit
       eingeschaltetem Maia eine Blitzpartie gegen einen Bot spielen und schnell ziehen. Deine
       Figur gleitet ohne Hänger, und auch die Uhr zählt gleichmäßig weiter, während der Bot
@@ -1892,9 +1618,6 @@ unter dem Brett, „Ja, aufgeben“) oder gewinnen. Die Engine rechnet danach ei
       verworfen und neu angefangen; jetzt wird das Ergebnis behalten und eine laufende Rechnung
       weiterverwendet.
       Auf dem älteren Handy (Redmi) darauf achten, ob es beim Rechnen spürbar wärmer wird oder der Akku schneller sinkt (früher N2317).
-- [ ] N2588. Auswertung, Zeitleiste: Kacheln „Absichtlicher Fehler der Engine“ erscheinen nur noch, wenn der Zug
-      wirklich ein Fehler, Patzer oder verpasster Gewinn war, nicht bei kleinen Ungenauigkeiten.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (nur der echte Patzer der Engine 12... Td8 hat eine Kachel, die zwei Kleinigkeiten nicht).
 - [ ] N2482. Die Partie in Momenten wischen: In der Auswertung stehen die Momente nebeneinander.
       Wische mit dem Daumen nach links: Die Karten rasten ein, rechts schaut die nächste heraus, oben
       zählt „2 von 7“ usw. mit. Jede Phase beginnt mit einer schmalen Karte „Mittelspiel · Zug … · %“.
@@ -1903,39 +1626,14 @@ unter dem Brett, „Ja, aufgeben“) oder gewinnen. Die Engine rechnet danach ei
 - [ ] N2483. Blättern mit Knöpfen: Die Pfeile neben „1 von 7“ gehen einen Moment weiter oder
       zurück, auch bei zwei schnellen Tipps; am Anfang ist der linke Pfeil grau, am Ende der rechte.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße); nicht geprüft: zwei schnelle Tipps.
-- [ ] N2484. Phasenknöpfe: Tippe unter der Kurve auf „Mittelspiel“: Kurve zoomt wie bisher und die
-      Reihe rückt die Karte „Mittelspiel“ nach vorn; „Ganze Partie“ springt an den Anfang.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2485. Zur Stellung: Tippe in einer Karte auf „Zur Stellung“. Das Brett oben ist danach ganz
-      zu sehen (auf kleinem Handy samt „Merken“ darunter), nicht mehr unten angeschnitten.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (393 × 851 und 320 × 568).
-- [ ] N2486. Bewegung reduzieren: Stelle am Handy „Bewegung reduzieren“ ein. Blättern in den
-      Momenten und „Zur Stellung“ springen ohne Gleiten.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Bewegung reduzieren nachgestellt).
 - [ ] N2487. Hell und dunkel, Querformat, Tablet: Die Momente sehen in hellem und dunklem Design
       gut aus; im Querformat steht das Brett links und „Zur Stellung“ scrollt nicht unnötig.
-- [ ] N2481. Bester Zug ohne „?“: Öffne die Auswertung einer Partie, in der du schon klar
-      verloren standest. Züge mit dem Stern „Bester Zug“ tragen nirgends „?!“, „?“ oder „??“ (Zugliste,
-      Momente, Zahlen „Deine Züge“), auch wenn die Gewinnchance dabei weiter fällt.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Partie, in der Weiß klar verloren stand und nur beste Züge spielte: kein „?“, „Gut gespielt!“; neuer Test).
-- [ ] N2325. **Verlaufskurve:** Finger auf der Kurve halten und fahren zeigt den Zug, Loslassen
-      springt dorthin, zwei Finger zoomen: alles wie vor dem Umbau?
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (ein Finger zeigt den Zug über der Kurve, Loslassen springt dorthin, zwei Finger zoomen; neuer Test).
 - [ ] N2329. **Nichts verloren:** Zugliste mit Zeichen und „Alle Züge zeigen“, Pfeile zum Blättern,
       Uhren, Bewertungsbalken links am Brett, Drehen, Ruhige Ansicht (blendet die Auswertung aus,
       Ergebnis und „Neue Partie“ bleiben), „Besserer Zug“/„Bestrafung“ abspielen, Nebenzweig,
       „Zurücknehmen“ nach dem Ende (nur in ungewerteten Partien), die Meldung „Gruppenmodus frei“ und während der Rechnung
       „Die Engine wertet die Partie aus …“ mit Balken: alles noch da?
       Vorgeprüft: Abweichung, nur im Text: „Zurücknehmen“ nach dem Ende gibt es seit 0.3.45 nicht mehr (N2480), „Besserer Zug“/„Bestrafung“ wählt man über die Linienknöpfe (N2599). Zugliste mit Zeichen, Balken, ruhige Ansicht, Nebenzweig und Folgen sind in Tests grün; nicht geprüft: Uhren, Drehen, „Gruppenmodus frei“, Rechenmeldung.
-- [ ] N2599. Eine ausgewertete Partie auf dem Handy öffnen und mit Vor/Zurück (oder den Pfeiltasten) ganz durchgehen,
-      einmal einzeilig und einmal aufgeklappt. Über der Zugnavigation steht immer die Zeile „Linie:“ mit drei
-      Symbolen (Partie, Glühbirne, Schwerter) in einer Zeile; Glühbirne und Schwerter sind nur an Fehlern
-      antippbar, sonst ausgegraut. Brett und Weiter-Knopf bleiben genau an ihrem Platz. Unter dem Brett gibt es
-      keine Knöpfe „Besserer Zug“ und „Bestrafung“ mehr. An einem Fehler spielt ein Tipp auf Glühbirne oder
-      Schwerter die Folge Zug für Zug vor (nochmal tippen hält an); danach geht man mit Vor/Zurück selbst durch,
-      „Partie“ (erstes Symbol) führt zurück.
-      Die Folge steht in Klammern hinter dem Fehler; Brett und markierter Zug passen dabei immer zusammen (früher N2596).
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
 - [ ] N2602. Partie auswerten, in der Zeitleiste eine Fehlerkarte (oder die erste klare Abweichung) suchen: Unter „Besser
       war …“ steht eine Zeile mit Glühbirne, etwa „Guter Schlag ausgelassen (Kapitel 1)“. Antippen klappt den Satz mit
       der ganzen Fundstelle auf, „Üben“ öffnet den passenden Trainer. Bei „Verpasst“ steht nur diese Zeile. Sagen Warum-
@@ -1945,14 +1643,6 @@ unter dem Brett, „Ja, aufgeben“) oder gewinnen. Die Engine rechnet danach ei
 - [ ] N2603. Im Rückblick Zug für Zug zu einem Zug mit „?!“ oder „?“ gehen: Unter „Besser war …“ steht die Glühbirnen-
       Zeile mit Kapitel; aufgeklappt gibt es einen eigenen Knopf „Üben“. Bei „gut“ und „sehr gut“ erscheint sie nie.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (an 8. Sc3? „Guter Schlag ausgelassen (Kapitel 1)“ mit eigenem „Üben“; am Theoriezug keine Zeile; neuer Test); nicht geprüft: „?!“.
-- [ ] N2549. **„Zur Stellung“ an einem Fehler:** In der Auswertung am Moment eines Patzers „Zur
-      Stellung“ tippen. Das große Brett zeigt die Stellung nach dem Fehlerzug (der Zug ist in der
-      Zugliste markiert); „Merken“ trägt genau diesen Zug in die Fehlerdatenbank ein.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Brett nach 12. O-O-O??, „Merken“ trägt genau diesen Zug ein).
-- [ ] N2460. Auswertung einer Partie gegen einen Bot: Unter „In Zahlen“ auf „Schwarz (Botname)“
-      tippen. Die Karte heißt jetzt „Züge von Botname“ statt „Deine Züge“; auf der eigenen Seite
-      weiter „Deine Züge“.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
 - [ ] N1044. **Mittelspiel beginnt später:** Spiele eine Partie gegen einen Bot und öffne danach
       den Rückblick. Der Hinweis „Mittelspiel“ kommt jetzt erst, wenn beide Seiten entwickelt sind
       und rochiert haben (Glossar), oder vorher, wenn schon viel passiert ist: vier Figuren
@@ -1980,67 +1670,18 @@ unter dem Brett, „Ja, aufgeben“) oder gewinnen. Die Engine rechnet danach ei
 - [ ] N2558. Eine Partie aus dem Profil öffnen › „Neue Partie“: Spielen öffnet, unten ist
       „Spielen“ golden markiert. Training › 30-Minuten-Plan › Partietag › „Zum Spielen“: ebenso.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) für die Partie aus dem Profil; nicht geprüft: 30-Minuten-Plan.
-- [ ] N2556. Profil › ein Abzeichen antippen › Zurück-Taste: Das Fenster schließt sich, die App
-      bleibt offen. Dasselbe mit „Teilen“ unter einer ausgewerteten Partie und mit „Partie
-      einstellen“ auf Spielen.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2462. Profil → Partie einlesen (PGN): „1. e4 e5 2. Lc4 Sc6 3. Dh5 Sf6 4. Dxf7# 1-0“
-      einfügen (deutsche Notation) und doppelt auf „Einlesen und auswerten“ tippen. Erwartet: Schäfermatt
-      wird erkannt, in der Partienliste steht die Partie genau einmal.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2463. Partie einlesen mit einer Crazyhouse- oder Chess960-PGN von Lichess: Meldung „Das ist
-      eine Schachvariante …“ statt einer kaputten Partie.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
 
 ### App: Varianten
 
-- [ ] N2500. Training: Kachel „Varianten“ (noch leer) öffnen; „Neue Variante“ zeigt sieben Kacheln.
-      Vorgeprüft: Abweichung, nur im Text: „Neue Variante“ zeigt heute neun Kacheln (dazu „Ganze Eröffnung“ und „Meisterpartie“); sonst wie beschrieben.
-- [ ] N2501. Abb. 2.40 → Brettschalter „Variante“: Zugleiste mit Gabel „2“ nach 3. Sxe5, Chips „★ 3... d6!“ und „2 3... Sxe4?!“, auf dem Brett zwei blaue gepunktete Pfeile mit Stern und „2“.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
 - [ ] N2503. Langer Druck auf einen Zug öffnet das Menü (Zugzeichen, Zur Hauptvariante machen, Kommentar, Ab hier löschen); nach „Ab hier löschen“ holt „Rückgängig“ die Züge zurück.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße); nicht geprüft: langer Druck selbst (geprüft über den Knopf „Menü am Zug“), Zugzeichen.
 - [ ] N2504. „+ Notiz zu diesem Zug“: Text schreiben, App schließen und neu öffnen – der Kommentar ist da, der Zug hat einen goldenen Punkt.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Neuladen statt App schließen); nicht geprüft: goldener Punkt.
 - [ ] N2505. Titel antippen: umbenennen, Kommentar zur Variante (erscheint eingeklappt oben), PGN in Lichess als Studie einfügen (Varianten, Kommentare, Zeichen kommen an), Variante löschen mit Rückfrage.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) für Umbenennen und Löschen; nicht geprüft: Kommentar oben, Einfügen in Lichess.
-- [ ] N2506. Abb. 2.2 mit „Ziehen“ eigene Züge spielen, in „Deine Züge“ „Als Variante speichern“: Variante öffnet am letzten eigenen Zug; an der Abbildung steht danach „1 eigene Variante ›“.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (neuer Test).
-- [ ] N2507. Liste: „PGN“ → eine Lichess-PGN mit Varianten einfügen → Variante öffnet mit allen Abzweigen; FEN einfügen öffnet die Stellung.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2508. Neue Variante aus Partie, Fehlerdatenbank, Lernsammlung und „Stellung aufbauen“ ausprobieren (Titel, Kommentare aus Satz bzw. Plan).
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2510. Partienliste und Auswertung zeigen die Zahl eigener Varianten einer Partie.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Chip „1 eigene Variante“ in der Auswertung, Marke in der Partienliste; neuer Test).
 - [ ] N2511. „Von hier spielen“ in einer Variante: Spielen zeigt „Probepartie: zählt nicht“, Partie gegen einen Bot, „Probepartie beenden“ → „Als Variante speichern“ → Züge als Abzweig mit Kommentar; Partienliste, Wertung, Rekorde und Tagesziel unverändert.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße); nicht geprüft: Wertung, Rekorde und Tagesziel bleiben unverändert (geprüft nur die Partienliste).
-- [ ] N2512. „Von hier spielen“ aus dem Gabel-Blatt der Auswertung: Farbe wie in der Partie; nach „Verwerfen“ bleibt nichts gespeichert.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Probepartie mit Weiß wie in der Partie; nach „Verwerfen“ keine Variante; neuer Test).
-- [ ] N2513. Datensicherung mit Varianten: Rückfrage nennt „Varianten: n“; Einspielen auf einem zweiten Gerät bringt sie mit.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Einspielen einer Sicherung mit Varianten).
-- [ ] N2514. Tour auf beiden neuen Bildschirmen (Kompass oben rechts).
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
 - [ ] N2515. Englisch: beide Bildschirme in englischer Sprache ansehen.
-- [ ] N2516. Abb. 2.40 → „Variante“ → Schalter „Stift“: Gold wählen, d8 und h4 antippen (Pfeil mit „1“), e5 zweimal antippen
-      (goldener Rahmen mit „2“ in der Ecke), Rot f6–e4 (rot „1“). Status „Gespeichert unter Varianten“, die blauen Pfeile sind
-      weg, solange der Stift an ist.
-      Vorgeprüft: Abweichung, nur im Text: Der Status heißt zuerst „Geändert · nicht gespeichert“, „Gespeichert“ erst nach „Speichern“ (seit N2572); Pfeil, Rahmen, Nummern und Ausblenden der blauen Pfeile wie beschrieben.
-- [ ] N2517. Denselben Pfeil noch einmal setzen nimmt ihn weg, die Nummern rücken nach. Radierer leert die Stellung,
-      „Rückgängig“ holt alles zurück.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2518. Legende: Goldzeile beschriften („Druck“), Rot aufklappen und „Rot 1“ beschriften; „Fertig“ – die Legende zeigt
-      nur das Beschriftete; App schließen und neu öffnen, alles ist noch da.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Neuladen statt App schließen).
-- [ ] N2519. Eigenen Zug 3... De7 ziehen, „Baum“: Karte „nach 3. Sxe5“ mit Mini-Brett, Pfeilen ★/2/3 und drei Knöpfen
-      (Hauptvariante, „7 Züge · 1 Abzweig“, „1 Zug · eigene“), darunter eingerückt „in 3... Sxe4?!“. Tipp auf „3... Sxe4?!“
-      springt dorthin.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2520. „Karte“: ganze Variante als Karte, Hauptvariante oben gold, De7 in Gold; mit einem Finger in alle Richtungen
-      schieben, mit zwei Fingern zoomen, −/+/„Alles zeigen“/„Zur Stellung“ ausprobieren.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2521. Auf der Karte einen Zug antippen: Die Variante öffnet genau an dieser Stellung; „Zurück“ in der Variante führt
-      zur Abbildung (kein zweiter Entwurf).
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
 - [ ] N2522. Karte „Als Liste“: alle Züge, Abzweige eingerückt; mit VoiceOver/TalkBack bedienbar.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) für die Liste; nicht geprüft: VoiceOver/TalkBack.
 - [ ] N2523. Titel antippen → „PGN kopieren“ und in Lichess als Studie einfügen: Pfeile und Rahmen erscheinen (Gold als
@@ -2050,47 +1691,17 @@ unter dem Brett, „Ja, aufgeben“) oder gewinnen. Die Engine rechnet danach ei
 - [ ] N2524. Eine Lichess-Studie mit Pfeilen als PGN einlesen: Pfeile und Felder in Gold/Rot/Grün/Blau sind da; Englisch
       einstellen und Stift, Legende, Baum und Karte ansehen; Tour auf Variante und Karte (Kompass).
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) für Pfeile und Felder; nicht geprüft: Englisch und Tour.
-- [ ] N2560. Varianten → PGN: „1. e4 e5 2. Sf3 Sf6 3. Sxe5 Sxe4 4. De2 Sf6 5. Sc6+“ einlesen, „Analyse“ antippen: oben
-      läuft „Analyse … von … Stellungen“, du kannst dabei weiter blättern und ziehen.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2561. Nach der Analyse: hinter jedem Zug ein Symbol (4... Sf6 rotes „??“, 5. Sc6+ grüner Stern), am Brett
-      dieselbe Marke am Zielfeld, links der Balken mit Zahl, ein grüner Pfeil zeigt den besten Zug der gezeigten Stellung.
-      Vorgeprüft: Abweichung, nur im Text: Statt des grünen Pfeils zeigt seit 0.3.49 ein goldener Pfeil den besseren Zug (N2581); Symbole, Marke und Balken wie beschrieben.
-- [ ] N2562. Die Chips „Symbole“, „Balken“, „Engine-Pfeil“ blenden je ihr Teil aus und ein; App schließen und neu öffnen:
-      die Wahl ist gemerkt, die Werte sind noch da (keine neue Analyse).
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2563. In der analysierten Variante einen neuen Zug ziehen: nur er wird nachgerechnet („Analyse 1 von 1“), danach
-      hat er Symbol und Balken.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
 - [ ] N2564. Analyse einer langen Variante starten und „Abbrechen“ tippen: Der Knopf ist wieder aus, fertige Stellungen
       behalten ihre Symbole; „Analyse“ noch einmal rechnet nur den Rest.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße); nicht geprüft: zweite Analyse rechnet nur den Rest.
-- [ ] N2565. Analyse starten und die Variante verlassen (etwa ins Buch): später zurück – die Analyse ist im Hintergrund
-      fertig geworden.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Analyse gestartet, ins Buch gewechselt, später zurück: fertig, mit Zugarten; neuer Test).
 - [ ] N2566. Titel → „Als PGN-Datei sichern“ und in Lichess als Studie einfügen: Lichess zeigt die Bewertungen
       (`[%eval]`). Dieselbe Datei in der App einlesen: Symbole und Balken sind sofort da.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) für das Einlesen in der App; nicht geprüft: Lichess zeigt die Bewertungen.
-- [ ] N2567. Eine Lichess-Studie mit Engine-Bewertungen als PGN einlesen: Balken sofort; Symbole erst nach „Analyse“.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (PGN mit „[%eval]“: Balken sofort, Zugarten erst nach „Analyse“; neuer Test).
-- [ ] N2568. „Von hier spielen“, ein paar Züge, dann über die Leiste zu „Spielen“: oben die Karte „Probepartie läuft“
-      („zählt nicht · gegen …“); „Weiterspielen“ führt zurück, „Beenden“ bietet „Als Variante speichern“ und „Verwerfen“.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
 - [ ] N2569. Englisch einstellen und Analyse, Chips, ⓘ und die Probekarte ansehen; Tour der Variante (Kompass) zeigt den
       Schritt „Analysis“.
-- [ ] N2525. Varianten → Neue Variante → „Ganze Eröffnung“: Italienische Partie, „Aus der Praxis“ anhaken, Band
-      wählen, Vorschau „Buch … · Praxis … Züge“ → Öffnen: Variante öffnet nach 3. Lc4 mit vielen Fortsetzungen; nach
-      3... Lc5 stehen auch 4. Sg5 (Übung 8) und 4. b4 (Evans); erster Praxiszug hinter dem Buch mit „Praxis (Lichess)“.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2526. Steckbrief (z. B. Spanische Partie) → „Ganze Eröffnung als Variante“; außerdem „Nur Praxis“ (z. B.
-      Wiener Partie) ausprobieren.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Steckbrief Spanische Partie › „Ganze Eröffnung als Variante“; „Nur Praxis (Lichess)“ › Wiener Partie: „Buch 0 · Praxis … Züge“; neuer Test).
 - [ ] N2527. Übung 8 (Abb. 2.148): vor dem Lösen kein „Als Variante öffnen“, nach „Lösung zeigen“ schon; die
       Variante steht nach 4. Sg5, dahinter 4... Dxg5. Ebenso nach einer Taktik- oder Repertoire-Aufgabe (mit Lösung).
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) für Übung 8; nicht geprüft: Taktik- und Repertoire-Aufgabe.
-- [ ] N2528. Variante (etwa aus Abb. 2.40) → „Abfragen“: Seite wählen, „Ab dem Anfang“, falscher Zug zeigt den
-      Pfeil, ein Zug aus einem anderen Abzweig gilt nicht als Fehler, Linien nacheinander, Ergebnis am Ende.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
 - [ ] N2529. Lernsammlung: beim Anlegen (oder Bearbeiten) unter „Notiz“ eine Variante wählen bzw. „Neue Variante
       aus dieser Stellung“; am Eintrag „Varianten abfragen (1)“; in „Abfragen“ nach „Plan zeigen“ „Varianten abfragen“.
       Dasselbe beim Bearbeiten eines Fehlereintrags; „lösen“ nimmt die Verknüpfung wieder weg.
@@ -2102,11 +1713,6 @@ unter dem Brett, „Ja, aufgeben“) oder gewinnen. Die Engine rechnet danach ei
       „Anderssen – Kieseritzky, Freie Partie, London 1851“ öffnet die Unsterbliche Partie als Variante ab der
       Grundstellung. Schon umgesetzt, Widerspruch genügt.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße); nicht geprüft: „Aktuelle Turniere“.
-- [ ] N2571. Eine ausgewertete Partie → Moment „Als Variante“ (oder Gabel in der Auswertung) → in der
-      Variante „Analyse“ einschalten: Die Partiezüge haben sofort ihre Symbole und Werte (aus der
-      Auswertung übernommen); gerechnet wird nur, was neu dazukommt (eigene Abzweige). Der Zähler
-      „läuft … von …“ zählt nur diese.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Zugarten sofort da; „Analyse“ rechnet nur die 3 neuen Stellungen der Abzweige; neuer Test).
 - [ ] N2572. **Speichern nur per Abfrage:** Neue Variante aus der Grundstellung, 1. e4 ziehen: oben steht
       „Geändert · nicht gespeichert“ mit dem Knopf „Speichern“; in der Liste „Varianten“ ist noch nichts.
       „Zurück“ (oben, Zurück-Taste oder untere Leiste) fragt „Variante speichern?“ mit Speichern, Nicht
@@ -2117,20 +1723,6 @@ unter dem Brett, „Ja, aufgeben“) oder gewinnen. Die Engine rechnet danach ei
       Änderungen weiter von selbst. Schon umgesetzt, Widerspruch genügt.
       Danach wie früher an Abb. 2.40 nach 3... De7: Gabel „3“, De7 in Gold (früher N2502).
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße); nicht geprüft: Nachfrage bei Karte, Von hier spielen, Abfragen und am Gabel-Knopf einer Abbildung.
-- [ ] N2573. **Bretter in der Karte:** Abb. 2.40 als Variante → „Karte“: Unter „3. Sxe5“ und „4. De2!“ steht je
-      ein kleines Brett mit der Stellung am Abzweig und den blauen gepunkteten Pfeilen (Stern am
-      Hauptzug, „2“, „3“ …); die Nebenäste beginnen darunter. Ein Tipp aufs Brett springt zu diesem
-      Abzweig. Zoomen macht die Bretter größer. Schon umgesetzt, Widerspruch genügt.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2574. Training › Varianten: Neben jeder Variante stehen ein Stift und ein Papierkorb. Der Stift öffnet
-      Name und Kommentar („Speichern“ übernimmt, „Abbrechen“ nicht), der Papierkorb fragt „„…“ endgültig
-      löschen?“. In einer geöffneten Variante steht hinter dem Titel ein goldener Stift; Antippen öffnet
-      Name, Kommentar, Teilen und Löschen. Schon umgesetzt, Widerspruch genügt.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2575. Touren (Kompass): Die Tour der Variante beginnt mit dem Titel (Bearbeiten, Löschen), die Tour der
-      Liste nennt Stift und Papierkorb, die Touren von Lernsammlung und Fehlerdatenbank sagen, dass ein
-      aufgeklappter Eintrag „Bearbeiten“ und „Löschen“ (mit „Rückgängig“) hat.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Texte und Durchlauf aller Touren).
 - [ ] N2576. **Engine-Folgen vorab an:** Eine ausgewertete Partie mit mindestens einem eigenen Fehler, Patzer oder
       verpassten Gewinn öffnen → Gabel-Knopf am Brett: Der Schalter „Engine-Folgen übernehmen („Besser
       war …“, „So wird bestraft“)“ ist jetzt schon angehakt → „Öffnen“. An jedem eigenen Fehler zweigt
@@ -2139,38 +1731,6 @@ unter dem Brett, „Ja, aufgeben“) oder gewinnen. Die Engine rechnet danach ei
       Partie. Schon umgesetzt, Widerspruch genügt.
       Die Abzweige stehen kursiv mit Chip-Zeichen und lassen sich einzeln löschen (früher N2509).
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Haken vorab an); nicht geprüft: Abzweige an den Fehlern einer ausgewerteten Partie.
-- [ ] N2577. **Fehler des Gegners:** Am Gabel-Knopf einer ausgewerteten Partie steht unter „Engine-Folgen
-      übernehmen“ der Haken „Auch an Fehlern des Gegners“ (vorab an). Mit beiden Haken bekommen auch die
-      Fehler des Gegners „Besser war (Engine)“ und „So wird bestraft (Engine)“. Ebenso unter Neue Variante ›
-      Partie. Schon umgesetzt, Widerspruch genügt.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Haken vorab an).
-- [ ] N2578. **Engine-Folgen nach der Analyse einer Variante:** Variante mit einem Fehler (etwa PGN „1. e4 e5 2. Dh5 Sc6 3. Lc4 Sf6 4. Dxf7#“ einlesen) → „Analyse“ → wenn sie fertig ist, erscheint oben „Engine-
-      Folgen übernehmen (+… Züge)“. Antippen legt an Fehlern, Patzern und verpassten Gewinnen beider Seiten
-      „Besser war“ und „So wird bestraft“ als Abzweige an (Züge mit Chip-Zeichen „Engine“); danach
-      verschwindet der Knopf. Ungenauigkeiten bekommen nichts.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2579. **Karte:** Rechts neben dem letzten Zug jeder Linie steht ihre Endstellung als kleines Brett.
-      Nach der Analyse steht neben jedem Brett der Karte (Abzweige und Endstellungen) ein schmaler
-      Bewertungsbalken (unten Weiß, oben Schwarz): So sieht man beim Scrollen, welche Linie wem liegt.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2580. **Baumansicht:** Nach der Analyse steht links an jedem kleinen Brett der Abzweig-Karten der
-      Bewertungsbalken mit Zahl.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (nach der Analyse drei Balken mit Zahl, etwa +1,6, an den Abzweig-Karten; neuer Test).
-- [ ] N2581. Analysierte Variante: Steht ein Zug am Brett, der nicht der beste war (etwa 3... Sf6?? im Schäfermatt),
-      zeigt ein goldener Pfeil den besseren Zug, wie in der Partieauswertung. Der grüne Pfeil für den
-      besten nächsten Zug ist weg. Der Schalter „Engine-Pfeil“ blendet den goldenen Pfeil aus und ein.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2582. Variante → Stift: drei goldene Felder nebeneinander (je zweimal antippen) und ein roter Pfeil. In der
-      Legende „Nummern von Gold“ aufklappen: Jede Nummer hat „ohne Nummer“. Zweimal antippen (an 2 und 3) → am
-      Brett nur noch Gold 1, die Felder bleiben markiert; die beiden stehen in der Liste als „– Feld e4“ mit
-      „Nummer geben“. Beschriftete Nummern behalten ihren Text, auch wenn sie dadurch eine neue Nummer
-      bekommen.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2583. „Nummern von Rot“ aufklappen, Haken „Nummern“ weg: Alle roten Marken der ganzen Variante sind ohne
-      Nummer, der Text bei „Rot“ in der Legende gilt für alle. Haken wieder an: Die Nummern sind zurück.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2584. PGN der Variante sichern und wieder einlesen: Marken ohne Nummer bleiben ohne Nummer.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
 
 ### App: Nachschlagen
 
@@ -2201,9 +1761,6 @@ Bündel des Kapitels, etwa „Denkroutine“ oder „Planfindung“; ein Tipp ö
 - [ ] N2341. **Legende bei weiteren Werkzeugen:** Sicherheitsblick, Planbilanz und Warnsignale sind
       vorgeprüft. Wenn dir bei einem der übrigen Werkzeuge ein Stichwort der Legende nicht zu dem
       passt, was am Brett markiert ist: bitte mit Werkzeug melden.
-- [ ] N2344. **Kandidaten als Zeilen:** Abb. 12.1, Werkzeug „Kandidaten“: Bekommen nach einigen
-      Sekunden alle drei Zeilen eine Zahl (in der Prüfung stand bei Db1 einmal noch „–“)?
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (alle Kandidaten bekommen eine Bewertung).
 - [ ] N2356. **Denkroutine als Karten:** Nachschlagen, „Denkroutine“: Treffen die fünf Kurzzeilen
       („Was hat sich verändert?“, „Schach, Schlag, Drohung zuerst“, „Nicht die bequemste“, „Bis zur
       Ruhe, dann zählen“, „König sicher? Figur gedeckt?“) den Schritt, und sind die Titel die des
@@ -2257,30 +1814,11 @@ Rekorden (Taktik auf Zeit, beste Tagesserie, richtige Trainerantworten an einem 
 einer Woche, Trefferquote „Zug erraten“, höchste Wertung, stärkster besiegter Bot, längste Partie
 ohne Patzer), je mit Wert, Datum und Knopf „Versuchen“. Ein neuer Rekord erscheint als Meldung.
 
-- [ ] N2600. Profil → Einstellungen: Oben gibt es keine Brettvorschau mehr, nur die Zeile „Aussehen (Brett, Figuren,
-      Rahmen) im Profil wählen“. Ein Tipp führt zur Profilkarte „Dein Aussehen“ (bisher „Deine Extras“), Reiter
-      „Brett“ offen. Dort stehen alle Bretter, die freischaltbaren mit Schloss und Bedingung („Nacht und Gold“: „Mit
-      allen Orden der Buchteile“). „Grün“ antippen: Vorschau und jede Abbildung im Buch werden grün. Reiter „Figuren“
-      ebenso (etwa „Merida“; „Gold“ mit Schloss „Ab Stufe 5“). Der Schalter „Koordinaten“ steht unter den Brettern.
-      Wirkt der Kasten „So siehst du gerade aus“ einladend, und ist bei gesperrten Stücken (abgedunkelt, Schloss, Bedingung, kleiner Balken) klar, was man tun muss (früher N2270 und N2274)?
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2374. **Kennzahlen im Profil:** Unter Stufe und Erfahrung stehen drei Kacheln: ✓ Übungen
-      gelöst, Hantel Trainer-Durchgänge, Sprechblase Warum-Fragen, je mit großer Zahl. Eine Null
-      steht blass. Die alten Zeilen unter den Orden sind weg.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (drei Kacheln, die Null blass; neuer Test).
-- [ ] N2361. **Tour im Profil:** Profil öffnen, Toursymbol oben rechts. Die Tour zeigt jetzt auch
-      Erfolge (Orden und Abzeichen), den Weg durchs Buch, Themen, Rekorde und Extras; der Schritt
-      zur Wertung spricht von Kacheln je Zeitklasse und dem „i“, nicht mehr von Reitern.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Tour nennt Erfolge, Weg, Themen, Rekorde und Aussehen, Wertung „als Kacheln“ mit ⓘ; neuer Test).
 - [ ] N2350. **Leere Abschnitte (Wertung, Themen, Partien):** Im Profil ohne Daten: Wirken die
       gestrichelten Kacheln (Blitz, Stoppuhr, Tasse), die grauen Medaillenumrisse und die leere
       gestrichelte Liste klar als „hier ist noch nichts“? (Texte und Knöpfe sind vorgeprüft.)
 - [ ] N2352. **Wertungsregeln hinter ⓘ:** Im Profil das ⓘ neben „Deine Wertung“: Fehlt dir in den
       beiden Sätzen etwas?
-- [ ] N2310. **Verlauf je Phase:** Erst nach einigen ausgewerteten gewerteten Partien: In „Deine
-      Wertung“ unter „Nach Phasen“ einen Balken antippen: Die Kurve dieser Phase erscheint mit
-      „Spanne …“; ein zweiter Tipp schließt sie.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Balken „Eröffnung“ öffnet die Kurve mit „Spanne …“, zweiter Tipp schließt sie; neuer Test).
 - [ ] N2246. **Wertung, Schätzung:** Eine Kachel mit „≈ 1460 geschätzt“ antippen: Ist der Satz
       darunter verständlich?
 - [ ] N2240. **Erfolge, Glanzstück:** Profil › „Deine Erfolge“: Der flache Streifen „Zuletzt
@@ -2289,11 +1827,6 @@ ohne Patzer), je mit Wert, Datum und Knopf „Versuchen“. Ein neuer Rekord ers
       wartet: Erste Partie. …“ mit Silhouette. Freundlich genug?
 - [ ] N2243. **Regale:** Die Regale in „Deine Erfolge“ (Buch, Teile, Bots, Abzeichen) seitlich
       wischen. Lässt es sich gut wischen?
-- [ ] N2400. **Infofenster der Orden:** Profil › „Deine Erfolge“: Tippe auf einen Orden oder ein
-      Abzeichen. Ein Fenster geht von unten auf: Bild, ein Satz, was man dafür tun muss, und der
-      Stand („3 von 10“) oder „Geschafft am …“ mit „Teilen“. Ein offenes Stück zeigt das Bild blass
-      in Farbe („so sieht es aus, wenn du es hast“). Kreuz oder Tipp daneben schließt.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
 - [ ] N2401. **Ringe:** Profil, „Dein Fortschritt“: Ein Tipp auf einen Ring (Abbildungen, Übungen,
       Lernziele, Trainer) öffnet dasselbe Fenster mit der Bedingung des Ordens. Auch Glanzstück und
       „Als Nächstes“ öffnen es. Bei einem offenen Abzeichen wie „Erste Partie“ führt „Los geht's“
@@ -2340,9 +1873,6 @@ ohne Patzer), je mit Wert, Datum und Knopf „Versuchen“. Ein neuer Rekord ers
       (Banner mit 10, hellblau). Gefällt das Bild?
 - [ ] N2136. **Wochenabzeichen:** „Vier gute Wochen“ (Sechseck mit 4) und „Zwölf gute Wochen“
       (Strahlenkranz mit 12) im Regal „Abzeichen“. Gefallen Namen und Bilder?
-- [ ] N2145. **Partie-Rekorde:** Eine gewertete Partie gegen einen Bot gewinnen und auswerten
-      lassen. Zählt sie ohne Patzer für „Längste Partie ohne Patzer“ (in Halbzügen)?
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (30 Halbzüge ohne Patzer stehen in „Deine Rekorde“; neuer Test).
 - [ ] N2147. **Abzeichen „Drei Rekorde“:** goldener Stern mit der 3. Gefällt das Bild?
 - [ ] N2150. **Abzeichen teilen am Handy:** Aufgabenseite › „Abzeichen testen“ › „Erster Sieg:
       verdienen“, in der Meldung „Teilen“. Öffnet sich das Teilen-Menü, und gefällt dir das Bild?
@@ -2350,13 +1880,6 @@ ohne Patzer), je mit Wert, Datum und Knopf „Versuchen“. Ein neuer Rekord ers
       goldenen Lerntage mit deinem Gefühl überein?
 - [ ] N2218. **Rückblick teilen:** „Rückblick teilen“ am Handy. Öffnet sich das Teilen-Menü, und
       gefällt dir das Bild?
-- [ ] N2496. Orden-Probe (Aufgabenseite › Orden testen › ein Ring auf 100 %): Die Gratulation hat
-      den Fokus auf „Weiter“ (Tastatur am Rechner: Tab bleibt in der Karte, Esc schließt sie).
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2495. Datensicherung von einem Gerät mit verdienten Abzeichen auf einem zweiten Gerät (oder
-      nach „Alle Daten löschen“) einspielen: Es kommen keine Gratulationen zu alten Ringen oder
-      Abzeichen.
-      Vorgeprüft: Abweichung gefunden und behoben. Nach dem Einspielen kam „Neue Stufe erreicht“ zur alten Stufe der Sicherung (die Stufe merkte sich das Gerät, nicht die Sicherung). Seit dieser Fassung vergisst die App nach dem Einspielen die gemerkte Stufe; keine Gratulation zu Ringen, Abzeichen oder Stufe mehr (neuer Test).
 - [ ] N1034. **Bot stellt sich vor:** Klingen die Sätze unter „So stellt er sich vor:“ gut?
 - [ ] N1083. **Abweichung:** Ist die Vorgabe 0 % richtig, oder lieber etwa 20 %?
 - [ ] N1084. **Beschreibung:** „Eröffnet gern: Italienische Partie oder London-System.“, ab drei
@@ -2376,19 +1899,6 @@ die App“. Bitte im dunklen und im hellen Modus ansehen.
       das es vorher gab?
 - [ ] N2309. **Tour der Einstellungen:** Kompass oben rechts: Stimmen die sieben Texte zu dem, was
       du siehst?
-- [ ] N2494. Ohne Internet (Flugmodus) Profil › Einstellungen › Bots und Wertung › „Maia laden“:
-      Es erscheint „Ohne Internetverbindung lässt sich Maia nicht laden …“ (kein „Failed to fetch“).
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2464. Zwei Tabs (oder installierte App und Browser-Tab) offen: im einen den Namen im Profil
-      ändern, im anderen eine Übung lösen oder Partie einlesen; danach beide neu laden. Erwartet: Name
-      und die andere Änderung sind beide da.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (zwei Tabs, beide Änderungen bleiben).
-- [ ] N2465. Datensicherung → „Sicherung einspielen“: Die Rückfrage nennt jetzt auch die Zahl der
-      Partien.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Rückfrage nennt „Partien: 1“; neuer Test).
-- [ ] N2467. Nach Mitternacht (0–1 Uhr) eine Partie als PGN herunterladen bzw. eine Sicherung
-      anlegen: Datei- und PGN-Datum zeigen den heutigen Tag, nicht gestern.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Ortszeit Berlin, 0:30 Uhr: Sicherung „…-2026-11-18.json“, PGN mit Datum 2026.11.18; neuer Test).
 - [ ] N2420. Einstellungen (Zahnrad) › Lizenzen: Neu sind „In onnxruntime-web enthalten:
       protobuf.js, long.js, FlatBuffers, guid-typescript“, „Bibliotheken in der
       WebAssembly-Laufzeit von onnxruntime“, „Schrift Source Serif 4 (Adobe)“, „Häufige
@@ -2398,8 +1908,6 @@ die App“. Bitte im dunklen und im hellen Modus ansehen.
 - [ ] N2421. Lizenzen, Eintrag „Zusatzpartien für ‚Zug erraten‘“: „Lizenztext“ öffnet den Text
       der CC BY-SA 4.0, auch im Flugmodus.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Lizenztext CC BY-SA 4.0 liegt in der App); nicht geprüft: Flugmodus.
-- [ ] N2424. Sprache Englisch: Die Lizenzseite zeigt auch die neuen Einträge auf Englisch.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (die fünf neuen Einträge auf Englisch; neuer Test).
 
 ### App: Dashboard und Unterlagen (am Rechner)
 
@@ -2428,14 +1936,502 @@ die App“. Bitte im dunklen und im hellen Modus ansehen.
       darunter „Belohnungen“ und „Der erste Start: Startwahl und Touren“. Verständlich ohne
       Programmierkenntnisse? Notiz, was unklar ist.
       Von Claude vorgeprüft am 17.11.: Die Seite enthält „Belohnungen“ und „Der erste Start: Startwahl und Touren“; offen für dich: Ist sie ohne Programmierkenntnisse verständlich?
-- [ ] N2432. Dashboard › Wiki: Suche nach „Buchbefund B7“ und nach „Zeit-Zählhilfe“. Erwartet:
-      kein Treffer (Buchbefunde bleiben aus dem Wiki).
-      Von Claude vorgeprüft am 17.11.: bestanden (keine der 336 Wikiseiten enthält „Buchbefund B7“ oder „Zeit-Zählhilfe“).
 - [ ] N2433. Konzeptkarte (docs/konzeptkarte.html auf GitHub über „Raw“ oder lokal) auf dem
       Handy öffnen. Erwartet: neue Kreise wie „lernpfad“, „erfolge“, „start“; ein Tipp zeigt einen
       kurzen Text ohne abgeschnittenes „:“ am Ende.
 - [ ] N2434. Codeführer „Woher die Zahlen kommen“: Stimmen die Zahlen in „Die App in Zahlen“ mit
       deinem Eindruck überein (765 Abbildungen, 16 Trainer, 84 Bots)?
+
+### Nur noch kurz ansehen (vorgeprüft): Spiel: überall, nebenbei beim Durchspielen
+
+Hier hat eine automatische Prüfung (Komponenten- oder Browsertest, Dauerprüfung der Pipeline,
+Spieler-Durchlauf oder Probe) die Funktion schon bestätigt; der Vermerk „vorgeprüft“ im Punkt nennt
+sie. Offen ist nur, ob es dir am Handy gefällt.
+
+- [ ] N2640. **Reaktion nach jeder Partie und jedem Rätsel:** Nach der Ergebniskarte öffnet sich
+      von selbst das Gespräch mit dem, der die Partie oder das Rätsel angeboten hat, etwa Ambrose
+      nach der ersten Partie auf dem Dachboden („Du hast gewonnen …“). Wo der Ort danach wechselt,
+      sagt das Gespräch, wohin. Fehlt eine Reaktion, oder passt sie nicht zum Ergebnis?
+      Vorgeprüft: Die Gesamtsimulation prüft, dass jede Partie, Runde, jedes Rätsel und jede
+      Gedächtnisstellung aus einem Gespräch danach eine Reaktion bekommt, die das Ergebnis aufgreift
+      (0 Funde). Offen nur, ob dir die Sätze gefallen.
+      **Rückmeldung:** „N2640 ok“ oder Ort und Notiz.
+- [ ] N2662. **Schnell tippen:** Im Gespräch zweimal schnell auf „Weiter“ tippen. Erscheint gerade
+      eine Wahl, wird sie nicht aus Versehen mitgewählt (neue Antworten sind einen Moment
+      gesperrt). „Neu im Tagebuch“ wartet, bis kein Fenster mehr offen ist.
+      Vorgeprüft: Der Spieler-Durchlauf „eilig“ tippt in jedem Gespräch doppelt und nimmt die erste
+      Antwort; eine Wache meldet jede Wahl, die dabei aus Versehen mitgewählt wird. Offen nur der
+      Eindruck am Handy.
+      **Rückmeldung:** „N2662 ok“ oder Ort und Notiz.
+- [ ] N2705. **Ambrose als Begleiter (24.11.2026):** Geh im Park von Maple Falls zu den Skatern
+      (nach der ersten Lektion auf dem Dachboden). Ambrose erscheint durchsichtig neben dir, sagt
+      etwas, du antwortest in Gedanken (kursiv, Gedankenzeichen), danach ist er wieder weg; an
+      derselben Stelle kommt er nicht noch einmal. Auf 86 Karten gibt es 126 solcher Stellen,
+      höchstens eine alle 30 Sekunden. In Gesprächen mit anderen steht er bei jeder Zeile neben
+      dir, seine Zeilen sind kursiv mit „nur du hörst ihn“. Bitte im Hoch- und Querformat ansehen.
+      Vorgeprüft: Die Blickprobe läuft jede Stelle im Spiel ab (löst im Vorbeigehen aus, Geist neben
+      dem Helden, Gedanken, danach weg, nicht doppelt) und fotografiert sie. Offen nur der Eindruck
+      hoch und quer.
+      **Antwort:** „N2705 ok“ oder was stört.
+- [ ] N2689. **Schach am Brett erklärt:** Bei Lily (nach ihrer Springerrunde) erscheint zu „das ist
+      die Gabel“ ein kleines Brett mit zwei Pfeilen vom Springer. Bei Mrs. Calloway sind die acht
+      Springerziele markiert. Im Wohnzimmer zeigt Mama ihren Spieß in drei Bildern. In der Hütte
+      zeigt Ward die Opposition, Kit das Quadrat. Insgesamt 15 Beispiele, wo möglich aus deinem
+      Buch (7.1, 7.2, 7.6, 7.37, 8.35); für Fesselung und Opposition einfache Stellungen mit wenigen
+      Steinen, weil das Buch dort volle Bretter zeigt. Das Brett verdeckt nie den Text; „Weiter“
+      schließt es.
+      Vorgeprüft: Eine Dauerprüfung verlangt an jeder Erklärstelle im Dialog ein Brettbeispiel und
+      prüft jedes Beispiel schachlich (0 Befunde). Offen nur, ob die Beispiele gut zu lesen sind.
+- [ ] N2696. **Möbel verdecken Sitzende und Liegende (23.11.):** Beim Hinsetzen legt das Spiel den
+      vorderen Teil des Möbels noch einmal über die Figur, im Bett die Decke bis auf den Kopf.
+      Ansehen: Diner-Tresen, Clubraum, Wohnzimmersofa, Parkbank, Wards Sessel, nachts Oma Ruth in
+      Ironwood und der Held in der ersten Nacht in seinem Zimmer (Kopf frei, Körper unter der
+      Decke). Verdeckt die Vorderkante die Beine richtig, von hinten auch die Lehne? Wer mit dem
+      Gesicht zu dir sitzt, bekommt nichts davor (Füße baumeln vorn). Notiz je Möbelart, falls die
+      Grenze höher oder tiefer soll.
+      Vorgeprüft: Eine Dauerprüfung findet alle Sitz- und Liegestellen und verlangt für jede einen
+      Vordergrund oder einen Grund (0 Befunde). Offen nur, ob die Grenze je Möbelart stimmt.
+- [ ] N2703. **Fußmatten hinter den Türen, spielweit:** Nach deinem Vorbild im Diner und Clubraum
+      liegen jetzt alle 118 Fußmatten in 97 Innenräumen perspektivisch direkt hinter der Tür in der
+      Südwand, und die Tür ist dort zu 75 % deckend, damit man die Matte dahinter erkennt (wie deine
+      Notiz im Clubraum; umgesetzt, Widerspruch genügt). Ansehen: Laden in Ghost Town, Bahnhofshalle
+      Riverton, Arena-Halle, Kantine Ironwood (drei Matten vor zwei Flügeln).
+      Vorgeprüft: Eine Dauerprüfung misst jede Fußmatte gegen ihre Tür (0 Befunde). Offen nur der
+      Eindruck.
+
+### Nur noch kurz ansehen (vorgeprüft): Spiel, Akt 1: Landstraße und Cedar Creek
+
+- [ ] N2717. **Drechslerei und Waschsalon, wer auf dich zukommt (25.11.2026):** In Cedar Creek steht
+      Mr. Dunmore in der Drechslerei vor der Drechselbank (rechts im Raum), nicht mehr mitten im
+      Raum; der erste Satz „dreht ein Stück Ahorn auf der Drechselbank“ passt. Im Waschsalon sagt der
+      erste Satz „Am Ladentisch neben dem Automaten steht ein alter Mann …, einen Korb voll bunter
+      Wäsche im Arm“. Wer auf dich zukommt (Turnierleiterin, Dot, Lou, Tamsin, Ray, Haraldsen), wird
+      im ersten Satz als kommend beschrieben, nicht bei der Arbeit an seinem Platz.
+      Vorgeprüft: Eine Dauerprüfung findet erste Zeilen, die das Ansprechen voraussetzen oder die
+      Figur bei der Arbeit an ihrem Platz zeigen, und verlangt dafür eine eigene Fassung (0 offen).
+      Offen nur, ob Mr. Dunmore an der Drechselbank steht.
+      **Antwort:** „N2717 ok“ oder was nicht passt.
+
+### Nur noch kurz ansehen (vorgeprüft): App: Website, erster Start und Rundgang
+
+- [ ] N2370. **Startwahl:** Am besten in einem privaten Browserfenster schach-von-grund-auf.com/app/
+      öffnen (wie eine frische Installation). Nach der Startanimation fragt die App „Willkommen! Wie
+      möchtest du starten?“ mit drei Knöpfen: „Ich lese das Buch“, „Ich will spielen und Partien
+      auswerten“, „Erst einmal umsehen“, darunter „Später“.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2371. **Buch-Weg:** „Ich lese das Buch“: Die Tour zeigt Willkommen, die Karte „Heute“, das
+      Weg-Symbol („Dein Weg durchs Buch“), das Nummernfeld, die Kapitel (mit „Schon weiter? Hake
+      Gelesenes ab“), die Leiste, das Toursymbol, im Browser den Tipp zum Installieren und am Ende
+      „Los: Kapitel 0“. Der Knopf öffnet Kapitel 0. Nimmt dich das an die Hand?
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Schritte und „Los: Kapitel 0“); offen für dich: Nimmt dich das an die Hand?
+- [ ] N2372. **Spielen-Weg:** In einem neuen privaten Fenster „Ich will spielen …“ wählen: Die App
+      wechselt zu Spielen und zeigt „Schnell eine Partie“, die Kacheln, die Auswertung und das
+      Einlesen einer Partie von Lichess oder chess.com mit dem Knopf „Partie einlesen“ (springt ins
+      Profil zu „Deine Partien“).
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2373. **QR-Adresse:** schach-von-grund-auf.com/app/?start=buch in einem privaten Fenster:
+      Die Frage entfällt, die Buch-Tour beginnt gleich. Profil › Einstellungen › Hilfe › „Rundgang
+      durch die App“ öffnet die Startwahl jederzeit wieder.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2497. Handy auf Englisch stellen, App-Daten löschen, App über den QR-Code des Buches
+      (…/app/?start=buch) öffnen: Zuerst kommt die Frage nach der Sprache, die Tour „Mit dem Buch
+      starten“ erst danach.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2491. Profil › Einstellungen › Hilfe › „Rundgang durch die App“ › „Ich will spielen und
+      Partien auswerten“: Die Tour läuft auf „Spielen“, unten ist „Spielen“ golden markiert (nicht
+      mehr „Profil“).
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2492. Rundgang aus den Einstellungen öffnen und, solange die Frage „Wie möchtest du
+      starten?“ zu sehen ist, die Zurück-Taste (Android) drücken: Die Frage schließt sich.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2559. Während einer Tour (Einstellungen › Hilfe › Rundgang) die Zurück-Taste drücken: Die
+      Tour endet, die Seite darunter bleibt stehen (früher ging die App zusätzlich zurück).
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2490. Geteilten Link bei offener App öffnen: App offen lassen, dann im selben Browser-Tab
+      die Adresse schach-von-grund-auf.com/app/#aufgabe-taktik-l-1Vybh eingeben. Die Aufgabe
+      „Herausforderung“ öffnet sich sofort; „Training“ oben links führt zur Trainingsübersicht.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2557. Einen Link `schach-von-grund-auf.com/app/#aufgabe-taktik-` (abgeschnitten) öffnen:
+      Es erscheint „Dieser Link ist ungültig oder unvollständig.“ (nicht still das Buch). Ein Link mit
+      angehängtem `?fbclid=abc` hinter der Kennung öffnet die Aufgabe normal.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2423. Eine Trainingsseite (schach-von-grund-auf.com/training/) und die Datenschutzseite
+      zeigen unten den Link „Lizenzen“.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Fußzeile von /training/ und /datenschutz/ mit „Lizenzen“; neuer Test).
+
+### Nur noch kurz ansehen (vorgeprüft): App: Buch, Karte „Heute“ und Lernpfad
+
+- [ ] N2440. Karte „Heute“ mitten im Buch: Lies in Kapitel 6 ein paar Abbildungen (Kapitel 0 bis
+      5 abgehakt, Übungen offen). Die Übungskachel nennt jetzt Kapitel 5 (das zuletzt gelesene
+      fertige Kapitel), nicht mehr Kapitel 0.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Kapitel 0 bis 5 gelesen, Kapitel 6 begonnen: Übungskachel „Kapitel 5“; neuer Test).
+- [ ] N2441. Karte „Heute“ mit eigenem Ziel: Hefte unter „Ziele“ das Ziel „Übungen von Kapitel 3“
+      an. Die Übungskachel nennt jetzt Kapitel 3, auch wenn du dort noch nicht fertig gelesen hast.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (angeheftetes Ziel Kapitel 3; neuer Test).
+- [ ] N2442. Karte „Heute“ mit sehr vielen fälligen Karten (über 20): Statt „etwa 134 Minuten“
+      steht „Fang mit 20 an, das dauert etwa 14 Minuten“; die Kachel zeigt „200 fällig · 20 in etwa
+      14 Min“.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (200 fällige Karten: „200 fällig · 20 in etwa 14 Min“, Vorlesetext „Fang mit 20 an, das dauert etwa 14 Minuten“; neuer Test).
+- [ ] N2443. Karte „Heute“, alles erledigt (Tagesaufgabe gelöst, Kapitel gelesen): Als letzte
+      Kachel steht „Partie · Gegen die Engine“; ein Tipp öffnet Spielen. Neulinge vor Kapitel 0
+      sehen sie nicht.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (alles erledigt: letzte Kachel „Partie · Gegen die Engine“; neuer Test).
+- [ ] N2498. App am Abend auf „Buch“ offen lassen, am nächsten Morgen wieder nach vorn holen:
+      „Heute“ zeigt den neuen Tag (am 1. eines Monats steht „Dein … ist fertig“), ohne etwas
+      anzutippen.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2590. Startseite, Karte „Heute“: Wer schon Aufgaben am Brett lösen kann, sieht unter den Vorschlägen
+      jetzt auch „Kurzplan“ (etwa 15 Minuten, fertig zusammengestellt); Tipp öffnet die Kurzpläne.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Kurzplan unter den Vorschlägen, Tipp öffnet die Kurzpläne; neuer Test).
+- [ ] N2137. **Übungsplan ändern:** Buch › Karte „Heute“ › Reiter „Plan“: einen gespeicherten Plan
+      ändern und dann „Plan entfernen“. Klappt beides?
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße): Plan ändern (Freitag dazu) und „Plan entfernen“ (neuer Test).
+- [ ] N2404. **Nebenaufgaben auf dem Weg:** Dein Weg durchs Buch: Neben jeder Station steht ein
+      kleines Feld mit Stern oder Bild und „0/5“. Nichts ragt über den Rand. Wirkt der Weg noch
+      ruhig?
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, 360 px breit): 13 Felder, keines ragt über den Rand; offen für dich: Wirkt der Weg noch ruhig?
+- [ ] N2410. **Dunkel:** Felder, Liste und Fenster der Nebenaufgaben sind im Dunkelmodus gut lesbar.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (axe dunkel ohne schweren Befund); offen für dich: Lesbarkeit nach Gefühl.
+- [ ] N2555. Buch › „Dein Weg durchs Buch“ › ein Bündel „Nebenaufgaben“ antippen, dann die
+      Zurück-Taste (Android) oder die Zurück-Geste: Nur das Fenster schließt sich, der Lernpfad
+      bleibt. Ein zweites Zurück führt zum Buch.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2589. Kapitelseite (etwa Kapitel 0), Karte „Dein Fortschritt“: Tipp auf den Ring Abbildungen oder
+      Warum-Fragen rollt zu den Abbildungen, Tipp auf den Ring Lernziele öffnet die Checkliste mit der
+      aufgeklappten Karte dieses Kapitels, Tipp auf Übungen rollt zu den Übungen.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (geprüft an Kapitel 1).
+- [ ] N2446. Kapitelseite bei großer Schrift (Einstellungen › Schriftgröße 150 %) auf dem Handy:
+      nichts ragt über den Rand, „Alle abhaken“ und „Alle zurücksetzen“ stehen bei Platzmangel
+      untereinander.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Kapitel 0 bei 150 %: nichts breiter als das Fenster, beide Knöpfe im Bild; neuer Test).
+
+### Nur noch kurz ansehen (vorgeprüft): App: Training und Trainer
+
+- [ ] N2541. Eine Partie spielen, in der Auswertung auf einen Zug gehen, „Merken“, dann „Fehler“, dann „In die Fehlerdatenbank“: Es erscheint „In der Fehlerdatenbank gespeichert. Zur Fehlerdatenbank“. Der Link führt hin, und der Eintrag steht dort.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2542. Dasselbe mit „Lernen“ und „Speichern“: „In der Lernsammlung gespeichert. Zur Lernsammlung“ führt in die Lernsammlung.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2543. Lernsammlung: einen Eintrag aufklappen. Hat er keinen Plan, heißt der Knopf „Plan ergänzen“, sonst „Bearbeiten“. Die Felder Plan, Notiz und Eröffnung sind beschriftet wie beim Anlegen. Plan ändern und „Änderung speichern“: Der neue Plan steht in der Zeile, und „Abfragen“ zeigt ihn.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2544. Lernsammlung: Eine geänderte Eröffnung verschiebt den Eintrag in die passende Gruppe.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2546. Fehlerdatenbank: einen Eintrag aufklappen, „Bearbeiten“, Fehlerart und Satz ändern, „Änderung speichern“. Die Zeile und die Auswertung je Fehlerart zählen den Fehler jetzt beim neuen Kapitel.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2547. Fehlerdatenbank: „Eintrag löschen“, dann „Rückgängig“: Der Eintrag ist wieder da, die Auswertung zählt ihn wieder.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2548. Tour im Training (Kompass oben rechts): Nach der Lernsammlung kommt ein Schritt zur Fehlerdatenbank.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Schritt „Fehlerdatenbank“ folgt in der Tour auf die Lernsammlung).
+- [ ] N2594. Training → Taktiktrainer, Motiv „Hinlenkung“ oder gemischt: Aufgabe lösen (etwa Abb. 7.14:
+      Th8+ Kxh8 Sxf7+), dann bei „Welches Motiv war es?“ „Doppelangriff“ wählen. Erwartet: „Richtig.
+      Ebenfalls dabei: Hinlenkung.“ Bei einer anderen Aufgabe ein falsches Motiv wählen: „Falsch.
+      Zutreffend waren: …“ mit allen passenden Motiven.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Abb. 7.14 lösen, „Doppelangriff“: „Richtig! Ebenfalls dabei: Hinlenkung.“; neuer Test). Wortlaut bei falschem Motiv mit nur einem zutreffenden: „Nicht ganz. Das Motiv: Doppelschach.“ (bei mehreren „Zutreffend waren: …“).
+- [ ] N2595. Abb. 7.60 (Damiano-Matt, gemischt oder Mattbilder): nach 1. Th8+ Kxh8 statt 2. Dh5+ den Zug 2. Dh1+
+      spielen. Erwartet: kein „falsch“, Schwarz antwortet Kg8, 3. Dh7# löst die Aufgabe. Ein
+      langsameres Matt (Abb. 7.11: Sc5+ statt Sd6+) bleibt falsch.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Abb. 7.60: 2. Dh1+ Kg8 3. Dh7# löst die Aufgabe; Abb. 7.11: Sc5+ bleibt falsch mit „laut Engine schwächer“; neuer Test).
+- [ ] N1075. **Lichess-Aufgabe, falscher Zug:** Roter Pfeil und Verlust laut Engine wie bei den
+      Buchaufgaben?
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Lichess-Zusatzaufgabe, falscher Zug: „Nicht ganz“, roter Pfeil, „laut Engine“; neuer Test).
+- [ ] N1078. **Offline:** Die App einmal online öffnen, dann im Flugmodus den Taktiktrainer und
+      „Zusatzaufgaben (Lichess)“ öffnen. Die Themen erscheinen und die Runde läuft.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Flugmodus: Zusatzaufgaben von Lichess, Runde startet; neuer Test).
+- [ ] N2444. Zähltrainer: Unter dem Brett steht immer die Seite am Zug, die auf dem rot
+      markierten Feld schlagen würde (fünf Aufgaben durchtippen).
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (fünf Aufgaben: Die Rechnung nennt jeweils die Seite unter dem Brett als angreifende Seite; neuer Test).
+- [ ] N2586. Röntgentrainer, Schritt 1 (Schachs): Ein Schach übersehen, das zugleich ein Verlustschlag ist (wie
+      Lxf7+ auf deinem Bildschirmfoto). Unter „Übersehen“ steht jetzt „Lxf7+ gibt Schach und gehört deshalb
+      dazu, auch wenn der Schlag Material kostet (Lxf7+ …: −2 Bauerneinheiten).“ In Schritt 2 (Schläge)
+      musst du diesen Schlag nicht markieren. Zu deiner Frage: Die Markierung war richtig verlangt, aber
+      als Schach, nicht als Schlag; nur der Satz war irreführend.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Meldung „Lxf7+ gibt Schach und gehört deshalb dazu, auch wenn der Schlag Material kostet (Lxf7+ Kxf7: −2 Bauerneinheiten).“; in Schritt 2 nicht verlangt). Gefunden durch Durchspielen zufälliger Runden, deshalb kein dauerhafter Test.
+- [ ] N1013. **Zügeraten, Pfeile:** Trainer „Zug erraten“: Hast du den Partiezug selbst
+      gefunden (auch mit Hinweis), erscheint kein Pfeil. Bei einem falschen Zug bleiben der
+      goldene (Partiezug) und der rote Pfeil (dein Zug).
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Treffer: kein Pfeil; falscher Zug: roter und goldener Pfeil; neuer Test).
+- [ ] N1064. **Offline:** Ohne Netz „Berühmte Partien“ und „Aktuelle Turniere“ öffnen: Die Listen
+      kommen.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Flugmodus: „Berühmte Partien“ und „Aktuelle Turniere“ zeigen ihre Listen; neuer Test).
+- [ ] N2530. Repertoire-Trainer (Training › Repertoire-Trainer): Unter „Deine Runde“ steht die Zeile
+      „Aus“. Tippe sie an und wähle „Gambits (Kapitel 3)“. Unter „Eröffnung“ stehen jetzt die Gambits des
+      Buches mit kurzem Namen (Königsgambit, Evans-Gambit, Dänisches Gambit, …, Damengambit). Wähle
+      „Königsgambit“, Seite Weiß, „Runde starten“: Nach 1. e4 e5 ziehst du 2. f4, die App antwortet exf4.
+      Stimmen die Varianten mit Kapitel 3 überein?
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Gambits mit kurzem Namen, Königsgambit 2. f4 exf4); offen für dich: Stimmen die Varianten mit Kapitel 3 überein?
+- [ ] N2531. Zurück zur Auswahl, „Aus“ auf „Eröffnungen (Kapitel 2)“: Die zuletzt gewählte Eröffnung aus
+      Kapitel 2 ist noch da, und beim Wechsel auf Gambits das zuletzt gewählte Gambit.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Kapitel 2 und Gambits behalten je ihre zuletzt gewählte Eröffnung; neuer Test).
+- [ ] N2533. Hake „Auch Eröffnungen aus der Praxis (Lichess)“ an: „Aus“ springt auf „Praxis (Lichess)“,
+      darunter der Hinweis, dass die Züge nicht aus dem Buch stammen, „Noch nichts gewählt.“ und ein
+      gesperrter Knopf „Runde starten · keine Variante“; darunter die offene Klappe „Eröffnungen nach
+      Spielstärke“. Öffne bei „Italienische Partie“ die „Varianten“ und tippe „Die häufigsten 3“: Über dem
+      Knopf steht „3 gewählt“, der Knopf heißt „Runde starten · 3 Varianten“.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2534. Starte die Runde als Weiß: Über dem Brett steht der Name der Variante, „wie echte Spieler
+      sie auf Lichess am häufigsten spielen“ und „Aus der Praxis, Lichess (nicht aus dem Buch)“. Ein falscher
+      Zug zeigt „Nicht der Zug dieser Variante“ und den richtigen Zug als Pfeil.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2535. Schließe die App und öffne den Trainer wieder: Schalter, Quelle und die gewählten Varianten
+      sind noch da. Haken weg: zurück auf „Eröffnungen (Kapitel 2)“, die Lichess-Liste verschwindet.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Neuladen statt App schließen).
+- [ ] N2536. Rundgang im Repertoire-Trainer (Kompass oben rechts): Ein Schritt erklärt die Zeile „Aus“,
+      ein weiterer den Schalter „Praxis“; der Schritt zum Ziehen erwähnt keine Warum-Fragen mehr.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Texte der Tour).
+- [ ] N2551. Wähle bei „Sizilianische Verteidigung“ unter „Varianten“ nur „Old Sicilian“, Seite
+      Weiß, „Runde starten“. Die Variante endet nicht mehr nach 2… Sc6, sondern geht weiter: 3. Lc4 e6 4. O-O d5 5. exd5 exd5 6. Lb5 Ld7 7. Te1+ (ohne Wertung, Band 1200). Fühlt sich die Länge
+      richtig an?
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße); offen für dich: Fühlt sich die Länge richtig an?
+- [ ] N2552. Dasselbe als Schwarz mit „Englische Eröffnung“ (1. c4): Früher gab es als Schwarz
+      keine Aufgabe, jetzt ziehst du die häufigsten Antworten (etwa 1… e5 …). Startknopf: „1 Variante“.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (King's English Variation als Schwarz, Knopf „1 Variante“, die App zieht 1. c4).
+- [ ] N2553. Ohne Netz (Flugmodus, App schon installiert): Die Runde aus der Praxis ist trotzdem
+      verlängert.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Flugmodus: Old Sicilian aus der Praxis geht über 2... Sc6 hinaus; neuer Test).
+
+### Nur noch kurz ansehen (vorgeprüft): App: Spielen und Auswertung
+
+- [ ] N2461. Spielen → Eigene Bots ohne eigenen Gegner: Über „Eigene Bots verwalten“ steht keine
+      leere Fläche mit Trennlinie mehr.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Bildschirmfoto: über „Eigene Bots verwalten“ keine leere Fläche).
+- [ ] N2466. Blitzpartie 3 + 2 bis kurz vor 0:00 laufen lassen und genau beim Ablauf ziehen:
+      Die Partie endet auf Zeit, der Zug wird nicht mehr ausgeführt.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Blitz 3 + 2, Zug nach Ablauf der Zeit: „Deine Zeit ist abgelaufen“, der Zug wird nicht ausgeführt; neuer Test).
+- [ ] N2588. Auswertung, Zeitleiste: Kacheln „Absichtlicher Fehler der Engine“ erscheinen nur noch, wenn der Zug
+      wirklich ein Fehler, Patzer oder verpasster Gewinn war, nicht bei kleinen Ungenauigkeiten.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (nur der echte Patzer der Engine 12... Td8 hat eine Kachel, die zwei Kleinigkeiten nicht).
+- [ ] N2484. Phasenknöpfe: Tippe unter der Kurve auf „Mittelspiel“: Kurve zoomt wie bisher und die
+      Reihe rückt die Karte „Mittelspiel“ nach vorn; „Ganze Partie“ springt an den Anfang.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2485. Zur Stellung: Tippe in einer Karte auf „Zur Stellung“. Das Brett oben ist danach ganz
+      zu sehen (auf kleinem Handy samt „Merken“ darunter), nicht mehr unten angeschnitten.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (393 × 851 und 320 × 568).
+- [ ] N2486. Bewegung reduzieren: Stelle am Handy „Bewegung reduzieren“ ein. Blättern in den
+      Momenten und „Zur Stellung“ springen ohne Gleiten.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Bewegung reduzieren nachgestellt).
+- [ ] N2481. Bester Zug ohne „?“: Öffne die Auswertung einer Partie, in der du schon klar
+      verloren standest. Züge mit dem Stern „Bester Zug“ tragen nirgends „?!“, „?“ oder „??“ (Zugliste,
+      Momente, Zahlen „Deine Züge“), auch wenn die Gewinnchance dabei weiter fällt.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Partie, in der Weiß klar verloren stand und nur beste Züge spielte: kein „?“, „Gut gespielt!“; neuer Test).
+- [ ] N2325. **Verlaufskurve:** Finger auf der Kurve halten und fahren zeigt den Zug, Loslassen
+      springt dorthin, zwei Finger zoomen: alles wie vor dem Umbau?
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (ein Finger zeigt den Zug über der Kurve, Loslassen springt dorthin, zwei Finger zoomen; neuer Test).
+- [ ] N2599. Eine ausgewertete Partie auf dem Handy öffnen und mit Vor/Zurück (oder den Pfeiltasten) ganz durchgehen,
+      einmal einzeilig und einmal aufgeklappt. Über der Zugnavigation steht immer die Zeile „Linie:“ mit drei
+      Symbolen (Partie, Glühbirne, Schwerter) in einer Zeile; Glühbirne und Schwerter sind nur an Fehlern
+      antippbar, sonst ausgegraut. Brett und Weiter-Knopf bleiben genau an ihrem Platz. Unter dem Brett gibt es
+      keine Knöpfe „Besserer Zug“ und „Bestrafung“ mehr. An einem Fehler spielt ein Tipp auf Glühbirne oder
+      Schwerter die Folge Zug für Zug vor (nochmal tippen hält an); danach geht man mit Vor/Zurück selbst durch,
+      „Partie“ (erstes Symbol) führt zurück.
+      Die Folge steht in Klammern hinter dem Fehler; Brett und markierter Zug passen dabei immer zusammen (früher N2596).
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2549. **„Zur Stellung“ an einem Fehler:** In der Auswertung am Moment eines Patzers „Zur
+      Stellung“ tippen. Das große Brett zeigt die Stellung nach dem Fehlerzug (der Zug ist in der
+      Zugliste markiert); „Merken“ trägt genau diesen Zug in die Fehlerdatenbank ein.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Brett nach 12. O-O-O??, „Merken“ trägt genau diesen Zug ein).
+- [ ] N2460. Auswertung einer Partie gegen einen Bot: Unter „In Zahlen“ auf „Schwarz (Botname)“
+      tippen. Die Karte heißt jetzt „Züge von Botname“ statt „Deine Züge“; auf der eigenen Seite
+      weiter „Deine Züge“.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2556. Profil › ein Abzeichen antippen › Zurück-Taste: Das Fenster schließt sich, die App
+      bleibt offen. Dasselbe mit „Teilen“ unter einer ausgewerteten Partie und mit „Partie
+      einstellen“ auf Spielen.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2462. Profil → Partie einlesen (PGN): „1. e4 e5 2. Lc4 Sc6 3. Dh5 Sf6 4. Dxf7# 1-0“
+      einfügen (deutsche Notation) und doppelt auf „Einlesen und auswerten“ tippen. Erwartet: Schäfermatt
+      wird erkannt, in der Partienliste steht die Partie genau einmal.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2463. Partie einlesen mit einer Crazyhouse- oder Chess960-PGN von Lichess: Meldung „Das ist
+      eine Schachvariante …“ statt einer kaputten Partie.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+
+### Nur noch kurz ansehen (vorgeprüft): App: Varianten
+
+- [ ] N2500. Training: Kachel „Varianten“ (noch leer) öffnen; „Neue Variante“ zeigt sieben Kacheln.
+      Vorgeprüft: Abweichung, nur im Text: „Neue Variante“ zeigt heute neun Kacheln (dazu „Ganze Eröffnung“ und „Meisterpartie“); sonst wie beschrieben.
+- [ ] N2501. Abb. 2.40 → Brettschalter „Variante“: Zugleiste mit Gabel „2“ nach 3. Sxe5, Chips „★ 3... d6!“ und „2 3... Sxe4?!“, auf dem Brett zwei blaue gepunktete Pfeile mit Stern und „2“.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2506. Abb. 2.2 mit „Ziehen“ eigene Züge spielen, in „Deine Züge“ „Als Variante speichern“: Variante öffnet am letzten eigenen Zug; an der Abbildung steht danach „1 eigene Variante ›“.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (neuer Test).
+- [ ] N2507. Liste: „PGN“ → eine Lichess-PGN mit Varianten einfügen → Variante öffnet mit allen Abzweigen; FEN einfügen öffnet die Stellung.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2508. Neue Variante aus Partie, Fehlerdatenbank, Lernsammlung und „Stellung aufbauen“ ausprobieren (Titel, Kommentare aus Satz bzw. Plan).
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2510. Partienliste und Auswertung zeigen die Zahl eigener Varianten einer Partie.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Chip „1 eigene Variante“ in der Auswertung, Marke in der Partienliste; neuer Test).
+- [ ] N2512. „Von hier spielen“ aus dem Gabel-Blatt der Auswertung: Farbe wie in der Partie; nach „Verwerfen“ bleibt nichts gespeichert.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Probepartie mit Weiß wie in der Partie; nach „Verwerfen“ keine Variante; neuer Test).
+- [ ] N2513. Datensicherung mit Varianten: Rückfrage nennt „Varianten: n“; Einspielen auf einem zweiten Gerät bringt sie mit.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Einspielen einer Sicherung mit Varianten).
+- [ ] N2514. Tour auf beiden neuen Bildschirmen (Kompass oben rechts).
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2516. Abb. 2.40 → „Variante“ → Schalter „Stift“: Gold wählen, d8 und h4 antippen (Pfeil mit „1“), e5 zweimal antippen
+      (goldener Rahmen mit „2“ in der Ecke), Rot f6–e4 (rot „1“). Status „Gespeichert unter Varianten“, die blauen Pfeile sind
+      weg, solange der Stift an ist.
+      Vorgeprüft: Abweichung, nur im Text: Der Status heißt zuerst „Geändert · nicht gespeichert“, „Gespeichert“ erst nach „Speichern“ (seit N2572); Pfeil, Rahmen, Nummern und Ausblenden der blauen Pfeile wie beschrieben.
+- [ ] N2517. Denselben Pfeil noch einmal setzen nimmt ihn weg, die Nummern rücken nach. Radierer leert die Stellung,
+      „Rückgängig“ holt alles zurück.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2518. Legende: Goldzeile beschriften („Druck“), Rot aufklappen und „Rot 1“ beschriften; „Fertig“ – die Legende zeigt
+      nur das Beschriftete; App schließen und neu öffnen, alles ist noch da.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Neuladen statt App schließen).
+- [ ] N2519. Eigenen Zug 3... De7 ziehen, „Baum“: Karte „nach 3. Sxe5“ mit Mini-Brett, Pfeilen ★/2/3 und drei Knöpfen
+      (Hauptvariante, „7 Züge · 1 Abzweig“, „1 Zug · eigene“), darunter eingerückt „in 3... Sxe4?!“. Tipp auf „3... Sxe4?!“
+      springt dorthin.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2520. „Karte“: ganze Variante als Karte, Hauptvariante oben gold, De7 in Gold; mit einem Finger in alle Richtungen
+      schieben, mit zwei Fingern zoomen, −/+/„Alles zeigen“/„Zur Stellung“ ausprobieren.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2521. Auf der Karte einen Zug antippen: Die Variante öffnet genau an dieser Stellung; „Zurück“ in der Variante führt
+      zur Abbildung (kein zweiter Entwurf).
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2560. Varianten → PGN: „1. e4 e5 2. Sf3 Sf6 3. Sxe5 Sxe4 4. De2 Sf6 5. Sc6+“ einlesen, „Analyse“ antippen: oben
+      läuft „Analyse … von … Stellungen“, du kannst dabei weiter blättern und ziehen.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2561. Nach der Analyse: hinter jedem Zug ein Symbol (4... Sf6 rotes „??“, 5. Sc6+ grüner Stern), am Brett
+      dieselbe Marke am Zielfeld, links der Balken mit Zahl, ein grüner Pfeil zeigt den besten Zug der gezeigten Stellung.
+      Vorgeprüft: Abweichung, nur im Text: Statt des grünen Pfeils zeigt seit 0.3.49 ein goldener Pfeil den besseren Zug (N2581); Symbole, Marke und Balken wie beschrieben.
+- [ ] N2562. Die Chips „Symbole“, „Balken“, „Engine-Pfeil“ blenden je ihr Teil aus und ein; App schließen und neu öffnen:
+      die Wahl ist gemerkt, die Werte sind noch da (keine neue Analyse).
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2563. In der analysierten Variante einen neuen Zug ziehen: nur er wird nachgerechnet („Analyse 1 von 1“), danach
+      hat er Symbol und Balken.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2565. Analyse starten und die Variante verlassen (etwa ins Buch): später zurück – die Analyse ist im Hintergrund
+      fertig geworden.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Analyse gestartet, ins Buch gewechselt, später zurück: fertig, mit Zugarten; neuer Test).
+- [ ] N2567. Eine Lichess-Studie mit Engine-Bewertungen als PGN einlesen: Balken sofort; Symbole erst nach „Analyse“.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (PGN mit „[%eval]“: Balken sofort, Zugarten erst nach „Analyse“; neuer Test).
+- [ ] N2568. „Von hier spielen“, ein paar Züge, dann über die Leiste zu „Spielen“: oben die Karte „Probepartie läuft“
+      („zählt nicht · gegen …“); „Weiterspielen“ führt zurück, „Beenden“ bietet „Als Variante speichern“ und „Verwerfen“.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2525. Varianten → Neue Variante → „Ganze Eröffnung“: Italienische Partie, „Aus der Praxis“ anhaken, Band
+      wählen, Vorschau „Buch … · Praxis … Züge“ → Öffnen: Variante öffnet nach 3. Lc4 mit vielen Fortsetzungen; nach
+      3... Lc5 stehen auch 4. Sg5 (Übung 8) und 4. b4 (Evans); erster Praxiszug hinter dem Buch mit „Praxis (Lichess)“.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2526. Steckbrief (z. B. Spanische Partie) → „Ganze Eröffnung als Variante“; außerdem „Nur Praxis“ (z. B.
+      Wiener Partie) ausprobieren.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Steckbrief Spanische Partie › „Ganze Eröffnung als Variante“; „Nur Praxis (Lichess)“ › Wiener Partie: „Buch 0 · Praxis … Züge“; neuer Test).
+- [ ] N2528. Variante (etwa aus Abb. 2.40) → „Abfragen“: Seite wählen, „Ab dem Anfang“, falscher Zug zeigt den
+      Pfeil, ein Zug aus einem anderen Abzweig gilt nicht als Fehler, Linien nacheinander, Ergebnis am Ende.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2571. Eine ausgewertete Partie → Moment „Als Variante“ (oder Gabel in der Auswertung) → in der
+      Variante „Analyse“ einschalten: Die Partiezüge haben sofort ihre Symbole und Werte (aus der
+      Auswertung übernommen); gerechnet wird nur, was neu dazukommt (eigene Abzweige). Der Zähler
+      „läuft … von …“ zählt nur diese.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Zugarten sofort da; „Analyse“ rechnet nur die 3 neuen Stellungen der Abzweige; neuer Test).
+- [ ] N2573. **Bretter in der Karte:** Abb. 2.40 als Variante → „Karte“: Unter „3. Sxe5“ und „4. De2!“ steht je
+      ein kleines Brett mit der Stellung am Abzweig und den blauen gepunkteten Pfeilen (Stern am
+      Hauptzug, „2“, „3“ …); die Nebenäste beginnen darunter. Ein Tipp aufs Brett springt zu diesem
+      Abzweig. Zoomen macht die Bretter größer. Schon umgesetzt, Widerspruch genügt.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2574. Training › Varianten: Neben jeder Variante stehen ein Stift und ein Papierkorb. Der Stift öffnet
+      Name und Kommentar („Speichern“ übernimmt, „Abbrechen“ nicht), der Papierkorb fragt „„…“ endgültig
+      löschen?“. In einer geöffneten Variante steht hinter dem Titel ein goldener Stift; Antippen öffnet
+      Name, Kommentar, Teilen und Löschen. Schon umgesetzt, Widerspruch genügt.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2575. Touren (Kompass): Die Tour der Variante beginnt mit dem Titel (Bearbeiten, Löschen), die Tour der
+      Liste nennt Stift und Papierkorb, die Touren von Lernsammlung und Fehlerdatenbank sagen, dass ein
+      aufgeklappter Eintrag „Bearbeiten“ und „Löschen“ (mit „Rückgängig“) hat.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Texte und Durchlauf aller Touren).
+- [ ] N2577. **Fehler des Gegners:** Am Gabel-Knopf einer ausgewerteten Partie steht unter „Engine-Folgen
+      übernehmen“ der Haken „Auch an Fehlern des Gegners“ (vorab an). Mit beiden Haken bekommen auch die
+      Fehler des Gegners „Besser war (Engine)“ und „So wird bestraft (Engine)“. Ebenso unter Neue Variante ›
+      Partie. Schon umgesetzt, Widerspruch genügt.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Haken vorab an).
+- [ ] N2578. **Engine-Folgen nach der Analyse einer Variante:** Variante mit einem Fehler (etwa PGN „1. e4 e5 2. Dh5 Sc6 3. Lc4 Sf6 4. Dxf7#“ einlesen) → „Analyse“ → wenn sie fertig ist, erscheint oben „Engine-
+      Folgen übernehmen (+… Züge)“. Antippen legt an Fehlern, Patzern und verpassten Gewinnen beider Seiten
+      „Besser war“ und „So wird bestraft“ als Abzweige an (Züge mit Chip-Zeichen „Engine“); danach
+      verschwindet der Knopf. Ungenauigkeiten bekommen nichts.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2579. **Karte:** Rechts neben dem letzten Zug jeder Linie steht ihre Endstellung als kleines Brett.
+      Nach der Analyse steht neben jedem Brett der Karte (Abzweige und Endstellungen) ein schmaler
+      Bewertungsbalken (unten Weiß, oben Schwarz): So sieht man beim Scrollen, welche Linie wem liegt.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2580. **Baumansicht:** Nach der Analyse steht links an jedem kleinen Brett der Abzweig-Karten der
+      Bewertungsbalken mit Zahl.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (nach der Analyse drei Balken mit Zahl, etwa +1,6, an den Abzweig-Karten; neuer Test).
+- [ ] N2581. Analysierte Variante: Steht ein Zug am Brett, der nicht der beste war (etwa 3... Sf6?? im Schäfermatt),
+      zeigt ein goldener Pfeil den besseren Zug, wie in der Partieauswertung. Der grüne Pfeil für den
+      besten nächsten Zug ist weg. Der Schalter „Engine-Pfeil“ blendet den goldenen Pfeil aus und ein.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2582. Variante → Stift: drei goldene Felder nebeneinander (je zweimal antippen) und ein roter Pfeil. In der
+      Legende „Nummern von Gold“ aufklappen: Jede Nummer hat „ohne Nummer“. Zweimal antippen (an 2 und 3) → am
+      Brett nur noch Gold 1, die Felder bleiben markiert; die beiden stehen in der Liste als „– Feld e4“ mit
+      „Nummer geben“. Beschriftete Nummern behalten ihren Text, auch wenn sie dadurch eine neue Nummer
+      bekommen.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2583. „Nummern von Rot“ aufklappen, Haken „Nummern“ weg: Alle roten Marken der ganzen Variante sind ohne
+      Nummer, der Text bei „Rot“ in der Legende gilt für alle. Haken wieder an: Die Nummern sind zurück.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2584. PGN der Variante sichern und wieder einlesen: Marken ohne Nummer bleiben ohne Nummer.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+
+### Nur noch kurz ansehen (vorgeprüft): App: Nachschlagen
+
+- [ ] N2344. **Kandidaten als Zeilen:** Abb. 12.1, Werkzeug „Kandidaten“: Bekommen nach einigen
+      Sekunden alle drei Zeilen eine Zahl (in der Prüfung stand bei Db1 einmal noch „–“)?
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (alle Kandidaten bekommen eine Bewertung).
+
+### Nur noch kurz ansehen (vorgeprüft): App: Profil, Erfolge und Aussehen
+
+- [ ] N2600. Profil → Einstellungen: Oben gibt es keine Brettvorschau mehr, nur die Zeile „Aussehen (Brett, Figuren,
+      Rahmen) im Profil wählen“. Ein Tipp führt zur Profilkarte „Dein Aussehen“ (bisher „Deine Extras“), Reiter
+      „Brett“ offen. Dort stehen alle Bretter, die freischaltbaren mit Schloss und Bedingung („Nacht und Gold“: „Mit
+      allen Orden der Buchteile“). „Grün“ antippen: Vorschau und jede Abbildung im Buch werden grün. Reiter „Figuren“
+      ebenso (etwa „Merida“; „Gold“ mit Schloss „Ab Stufe 5“). Der Schalter „Koordinaten“ steht unter den Brettern.
+      Wirkt der Kasten „So siehst du gerade aus“ einladend, und ist bei gesperrten Stücken (abgedunkelt, Schloss, Bedingung, kleiner Balken) klar, was man tun muss (früher N2270 und N2274)?
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2374. **Kennzahlen im Profil:** Unter Stufe und Erfahrung stehen drei Kacheln: ✓ Übungen
+      gelöst, Hantel Trainer-Durchgänge, Sprechblase Warum-Fragen, je mit großer Zahl. Eine Null
+      steht blass. Die alten Zeilen unter den Orden sind weg.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (drei Kacheln, die Null blass; neuer Test).
+- [ ] N2361. **Tour im Profil:** Profil öffnen, Toursymbol oben rechts. Die Tour zeigt jetzt auch
+      Erfolge (Orden und Abzeichen), den Weg durchs Buch, Themen, Rekorde und Extras; der Schritt
+      zur Wertung spricht von Kacheln je Zeitklasse und dem „i“, nicht mehr von Reitern.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Tour nennt Erfolge, Weg, Themen, Rekorde und Aussehen, Wertung „als Kacheln“ mit ⓘ; neuer Test).
+- [ ] N2310. **Verlauf je Phase:** Erst nach einigen ausgewerteten gewerteten Partien: In „Deine
+      Wertung“ unter „Nach Phasen“ einen Balken antippen: Die Kurve dieser Phase erscheint mit
+      „Spanne …“; ein zweiter Tipp schließt sie.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Balken „Eröffnung“ öffnet die Kurve mit „Spanne …“, zweiter Tipp schließt sie; neuer Test).
+- [ ] N2400. **Infofenster der Orden:** Profil › „Deine Erfolge“: Tippe auf einen Orden oder ein
+      Abzeichen. Ein Fenster geht von unten auf: Bild, ein Satz, was man dafür tun muss, und der
+      Stand („3 von 10“) oder „Geschafft am …“ mit „Teilen“. Ein offenes Stück zeigt das Bild blass
+      in Farbe („so sieht es aus, wenn du es hast“). Kreuz oder Tipp daneben schließt.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2145. **Partie-Rekorde:** Eine gewertete Partie gegen einen Bot gewinnen und auswerten
+      lassen. Zählt sie ohne Patzer für „Längste Partie ohne Patzer“ (in Halbzügen)?
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (30 Halbzüge ohne Patzer stehen in „Deine Rekorde“; neuer Test).
+- [ ] N2496. Orden-Probe (Aufgabenseite › Orden testen › ein Ring auf 100 %): Die Gratulation hat
+      den Fokus auf „Weiter“ (Tastatur am Rechner: Tab bleibt in der Karte, Esc schließt sie).
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2495. Datensicherung von einem Gerät mit verdienten Abzeichen auf einem zweiten Gerät (oder
+      nach „Alle Daten löschen“) einspielen: Es kommen keine Gratulationen zu alten Ringen oder
+      Abzeichen.
+      Vorgeprüft: Abweichung gefunden und behoben. Nach dem Einspielen kam „Neue Stufe erreicht“ zur alten Stufe der Sicherung (die Stufe merkte sich das Gerät, nicht die Sicherung). Seit dieser Fassung vergisst die App nach dem Einspielen die gemerkte Stufe; keine Gratulation zu Ringen, Abzeichen oder Stufe mehr (neuer Test).
+
+### Nur noch kurz ansehen (vorgeprüft): App: Einstellungen, Daten und Lizenzen
+
+- [ ] N2494. Ohne Internet (Flugmodus) Profil › Einstellungen › Bots und Wertung › „Maia laden“:
+      Es erscheint „Ohne Internetverbindung lässt sich Maia nicht laden …“ (kein „Failed to fetch“).
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
+- [ ] N2464. Zwei Tabs (oder installierte App und Browser-Tab) offen: im einen den Namen im Profil
+      ändern, im anderen eine Übung lösen oder Partie einlesen; danach beide neu laden. Erwartet: Name
+      und die andere Änderung sind beide da.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (zwei Tabs, beide Änderungen bleiben).
+- [ ] N2465. Datensicherung → „Sicherung einspielen“: Die Rückfrage nennt jetzt auch die Zahl der
+      Partien.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Rückfrage nennt „Partien: 1“; neuer Test).
+- [ ] N2467. Nach Mitternacht (0–1 Uhr) eine Partie als PGN herunterladen bzw. eine Sicherung
+      anlegen: Datei- und PGN-Datum zeigen den heutigen Tag, nicht gestern.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Ortszeit Berlin, 0:30 Uhr: Sicherung „…-2026-11-18.json“, PGN mit Datum 2026.11.18; neuer Test).
+- [ ] N2424. Sprache Englisch: Die Lizenzseite zeigt auch die neuen Einträge auf Englisch.
+      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (die fünf neuen Einträge auf Englisch; neuer Test).
+
+### Nur noch kurz ansehen (vorgeprüft): App: Dashboard und Unterlagen (am Rechner)
+
+- [ ] N2432. Dashboard › Wiki: Suche nach „Buchbefund B7“ und nach „Zeit-Zählhilfe“. Erwartet:
+      kein Treffer (Buchbefunde bleiben aus dem Wiki).
+      Von Claude vorgeprüft am 17.11.: bestanden (keine der 336 Wikiseiten enthält „Buchbefund B7“ oder „Zeit-Zählhilfe“).
 
 ## Teil 2: Entscheiden
 

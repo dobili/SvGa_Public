@@ -1,0 +1,77 @@
+# Android-Fassung bauen (Trusted Web Activity mit Bubblewrap, docs/ANDROID.md).
+#
+# Von Hand (Actions, „Android bauen“, Run workflow) und bei Änderungen an der Hülle auf beta: Die Hülle ändert sich selten, und ein
+# Bau gehört zu einer Version, die der Autor in den Play Store laden will.
+# Ergebnis ist das Artefakt „android-unsigniert“ mit app-release.aab (für die Play Console) und
+# app-release-unsigned.apk (zum Ausprobieren nach eigenem Signieren). Beides ist unsigniert:
+# Der Workflow kennt keine Schlüssel und keine Geheimnisse. Der Autor signiert das AAB mit seinem
+# Upload-Schlüssel, Google signiert die ausgelieferte App mit Play App Signing.
+name: Android bauen
+
+on:
+  workflow_dispatch:
+  # Außerdem bei Änderungen an der Hülle auf beta: so prüft jeder Umbau, dass der Bau noch läuft
+  # (workflow_dispatch startet nur, wenn die Datei auch auf main liegt).
+  push:
+    branches: [beta]
+    paths:
+      - "android/**"
+      - "app/src/android/**"
+      - "app/src/pwa/**"
+      - ".github/workflows/android.yml"
+
+permissions:
+  contents: read
+
+# Wie in pruefen.yml: onnxruntime-node lädt sonst CUDA-Bibliotheken von einer toten Adresse.
+env:
+  ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+
+jobs:
+  bauen:
+    name: AAB und APK (unsigniert)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            app/package-lock.json
+            android/package-lock.json
+      # Das Gradle-Projekt von Bubblewrap 1.28 (Android Gradle Plugin 8.9) verlangt JDK 17.
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      # Android-SDK mit angenommenen Lizenzen; Plattform und Build-Tools lädt Gradle selbst nach.
+      - uses: android-actions/setup-android@v3
+
+      # Die Beschreibung immer frisch aus dem Manifest der App und der Version in package.json,
+      # damit ein vergessener Lauf von skripte/android.mjs keine alte Version in den Store bringt.
+      - name: Beschreibung aus dem Manifest der App
+        working-directory: app
+        run: |
+          npm ci --ignore-scripts
+          node skripte/android.mjs beschreibung
+      - name: Bubblewrap
+        working-directory: android
+        run: npm ci
+      - name: Projekt erzeugen
+        working-directory: android
+        run: node projekt.mjs
+      - name: Bauen (Gradle)
+        working-directory: android/projekt
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon bundleRelease assembleRelease
+      - uses: actions/upload-artifact@v5
+        with:
+          name: android-unsigniert
+          path: |
+            android/twa-manifest.json
+            android/projekt/app/build/outputs/bundle/release/*.aab
+            android/projekt/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 30

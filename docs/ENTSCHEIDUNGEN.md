@@ -8308,7 +8308,6 @@ Widerspruch, beantwortet oder überholt):
 - Wirtschaft: Obergrenze für den Rest des sparsamen Spielers 500 statt 400, weil er die Turmregel
   jetzt geschenkt bekommt, bevor er sie kauft (vorher doppelt bezahlt).
 
-
 ## PixelLab Mappe 19 eingebaut (1.12.2026)
 
 - Lieferung in ki-roh als Sammelexporte, die die Namen der Lieferung vom 23.11. trugen
@@ -8455,7 +8454,6 @@ Bots), N2892 (Spieler-Durchlauf, Sternennacht) und N2893 (Engstellen, Pfahlhaus,
 Plattenregal) vorläufig frei („erst einmal okay“); er sieht sie später im Spiel an und meldet sich,
 wenn etwas nicht passt.
 
-
 ## Gehdauer im Gespräch und begleitende Kamera (3.12.2026, Vorschlag des Autors)
 
 - **Begleitende Kamera (Vorschlag des Autors):** Wartet „Weiter“ auf eine Figur, die mit `#gehe`
@@ -8504,7 +8502,6 @@ wenn etwas nicht passt.
   Vom gesperrten Start gilt sie jetzt nicht (gefuehrterweg.ts, Test).
 - Pipeline in Actions ohne Pillow und numpy: test_abenteuer_felswand (nur der Bahnfall) und
   test_abenteuer_restbefunde2 überspringen dort; lokal laufen sie.
-
 
 ## Aufräumen der Autorenliste (3.12.2026)
 
@@ -8572,3 +8569,23 @@ bei denen nichts „nicht geprüft“ ist. App-Punkte mit „nicht geprüft“ b
 
 (d) Echt offen: 268 Punkte in Teil 1 (Auge, Ohr, Gerät oder Entscheidung des Autors), dazu die
 16 Rückfragen in Teil 2.
+
+## Android-Fassung als Trusted Web Activity (3.12.2026, Wunsch des Autors)
+
+- Bubblewrap statt Capacitor: eine Codebasis (Hülle aus dem Web-Manifest, `app/src/pwa/manifest.ts`,
+  `app/src/android/twabeschreibung.ts`, `app/skripte/android.mjs`), neue Versionen ohne
+  Store-Upload, dieselbe Laufzeit wie die geprüfte PWA (Chrome, Service Worker offline), Hülle unter
+  2 MB. Capacitor lohnt erst bei nativen Schnittstellen (Käufe, Push), die die App nicht braucht.
+- Paketname `com.schachvongrundauf.app` (Rückfrage N2895), Versionscode aus der App-Version
+  (0.3.84 → 3084), Start `/app/`. Unsignierter Bau in Actions (`android.yml`, von Hand und bei
+  Änderungen an der Hülle auf beta); signiert wird mit dem Upload-Schlüssel des Autors und Play App
+  Signing, keine Geheimnisse in Actions. `assetlinks.json` entsteht erst mit Fingerabdruck
+  (`node skripte/android.mjs fingerabdruck …`). Anleitung: docs/ANDROID.md.
+
+## Abb. 0.2 und Prüfung aller Abbildungsnummern (3.12.2026)
+
+- Abb. 0.2 ist im Buch ein Foto und hat keine Abbildung in der App; die Eingabe „0.2“ zeigt die
+  Meldung „gibt es nicht“ mit den Vorschlägen 0.1, 0.3, 0.4. `app/tests/e2e/abbildungsnummern.spec.ts`
+  öffnet alle 765 Nummern wie ein Leser und prüft Titel und Stellung (Abnahme 1.0, Punkt 10).
+- Vor-main-Checkliste und Versionsnotizen auf Stand 0.3.84; Spielpaket jetzt rund 361 MB (Musik
+  doppelt als AAC und Opus, ein Gerät lädt eine Fassung, rund 300 MB je Leser).

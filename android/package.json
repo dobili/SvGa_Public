@@ -1,0 +1,17 @@
+{
+  "name": "schach-von-grund-auf-android",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Android-Hülle (Trusted Web Activity) der App „Schach von Grund auf“, gebaut mit Bubblewrap",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "projekt": "node projekt.mjs"
+  },
+  "dependencies": {
+    "@bubblewrap/core": "1.28.1"
+  }
+}

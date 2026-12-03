@@ -1,14 +1,53 @@
-# Vor dem Schritt nach main: Prüfung der Leserfassung und Checkliste (20.11.2026)
+# Vor dem Schritt nach main: Prüfung der Leserfassung und Checkliste (20.11.2026, nachgeprüft 3.12.2026)
 
 Auftrag des Hauptchats vom 20.11.2026 (Vorbereitung, nichts nach main). Das Spiel geht auf main,
-wenn der Autor nach seinem Durchspielen freigibt. Dieses Blatt hat zwei Teile:
+wenn der Autor nach seinem Durchspielen freigibt. Dieses Blatt hat drei Teile:
 
-- A: Was ich am Bau für die Leser geprüft habe.
+- Neu vorn: Nachprüfung am 3.12.2026 auf Stand 0.3.84, Ergebnis je Punkt.
+- A: Was ich am 20.11.2026 am Bau für die Leser geprüft habe (Stand 0.3.56).
 - B: Die Checkliste für den Schritt selbst.
 
 Die Versionsnotizen stehen in `versionsnotizen_entwurf.md`.
 
-## A Befunde
+## Nachprüfung 3.12.2026 (beta 0.3.84, Commit 86a87e4a)
+
+Ausgeführt im eigenen Klon von beta mit dem privaten Paket:
+
+- `npm run build:veroeffentlichung`: grün. Größenbudget eingehalten: 27,7 MB von 35 MB (vorab
+  geladen höchstens 21,2 MB, Sprachpakete 6,5 MB). Zusatzpakete: Maia 91,7 MB, Schach-Abenteuer
+  361 MB. `pruefe-veroeffentlichung.mjs`: „ohne Aufgabenseite und ohne Testhilfen des Spiels“.
+- `python -m pipeline.pruefen.daten --veroeffentlichung app/public/daten/de/a1`: grün, keine
+  Entwürfe.
+- `LESERFASSUNG=1 … npx playwright test abenteuer-leserfassung` nach dem Leserbau: 2 von 2 grün
+  (keine Aufgabenseite, keine Spielkarte vor dem Laden; Partie über `#abenteuer` ohne
+  Testleiste).
+- `node skripte/pruefe-vor-main.mjs` nach `git fetch origin main`: Versionsnummer steigt (0.3.84
+  gegen 0.3.55 auf main), alles von main enthalten (`git log HEAD..origin/main` leer), Spielpaket
+  `0.3.84-37fcf7f3` mit 2899 Dateien passend zur App-Version, echte Grafik. Einziges „FEHLT“:
+  ungespeicherte Änderungen (dieser Auftrag), auf dem Freigabestand erneut ausführen.
+- Lizenzen gegen die Neuzugänge seit dem 19.11.2026 geprüft (siehe A7 unten).
+
+| Punkt | Stand 3.12.2026 | Ergebnis |
+| ----- | --------------- | -------- |
+| A1 Testhilfen | erledigt | Leserfassung ohne Testleiste und ohne „Bestehen“/„Verfehlen“ (Bündelprüfung und Browsertest grün). |
+| A2 Zugang | offen (F1) | Leserfassung: kein Reiter, keine Karte, keine Aufgabenseite. **Neu seit 27.11.:** Der Reiter „Abenteuer“ in der Leiste erscheint in jeder Fassung außer der Leserfassung (`reiterDerLeiste(!__VEROEFFENTLICHUNG__)`, `Leiste.tsx`). Baut Cloudflare main weiter mit `npm run build`, sieht jeder Leser den Reiter: Das Spiel wäre damit nicht mehr verborgen. Vor dem Schritt entscheiden (F1, A3). |
+| A3 Fassung auf main | offen (Autor) | main baut weiter die Fassung des Autors. Testleiste nur am Autorgerät (F2, umgesetzt). Siehe A2: Mit dem Reiter reicht „Fassung des Autors“ nicht mehr, um das Spiel zu verbergen. |
+| A4 Spielpaket | erledigt, Größe neu bewerten | 2899 Dateien, 361 MB (20.11.: 1394 Dateien, 126 MB). Musik 276 MB, davon jedes Stück doppelt (AAC 189 MB, Opus 147 MB; ein Gerät lädt nur eine Fassung). Geräusche 47 MB, Grafik 12 MB, Porträts 9 MB. Ein Leser lädt mit Maia rund 280 bis 320 MB. Ganzer Bau 3336 Dateien, größte Datei 15 MB (Maia-Teile), Grenzen von Cloudflare passen. `GRAFIK_TOKEN` für die Produktion sieht nur der Autor (B4). |
+| A5 beta gegen main | erledigt | main steht weiter auf 0.3.55 (7bae5b35, „Das Buch ist erschienen“) und ist in beta enthalten. Versionsnummer: beta 0.3.84; Empfehlung für den Schritt weiter 0.4.0. |
+| A6 Speicherstände | erledigt | main Format 10, beta Format 11; `format10.test.ts` (Übernahme ohne Verlust) liegt vor, grün im Lauf vom 3.12. |
+| A7 Lizenzen (neu) | erledigt bis auf Nennungstext | Neue Bibliotheken seit 19.11.: nur `ffish-es6` 0.7.10 und Fairy-Stockfish (beide GPL-3.0, in `docs/LIZENZEN.md`, `lizenzbausteine.ts`, Lizenzseite, Lizenztext im Bau unter `engine-varianten/`). PixelLab (neue Figuren, 61 Tierarten, Bots): gleiche Bedingungen, Zeile ergänzt. Gemini über die Schnittstelle (seit 26.11.) hat eigene Bedingungen (Gemini API Additional Terms): Zeile neu in `docs/spiel/LIZENZEN.md`; die Lizenzseite der App nennt als Herkunft bisher nur gemini.google.com. Geräusche: alle 221 seit 15.11. neu hinzugekommenen Dateien stehen in `HERKUNFT.md` (Opus-Fassungen bekannter Geräusche). Musik: weiter nur eigene Stücke mit CC0-Instrumenten (VCSL, VSCO 2, FreePats). Offen wie bisher: Winterwald (Maru) ohne Lizenzangabe (Autor fragt beim Urheber). |
+| B1 Freigabe | beim Autor | Durchspielen des Autors steht aus. |
+| B2 F1 und F2 | F2 erledigt, F1 beim Autor | F1 jetzt dringlicher wegen des Reiters (A2). |
+| B3 main nach beta | erledigt | `git log HEAD..origin/main` leer (3.12.2026). |
+| B4 Cloudflare | beim Autor | `GRAFIK_TOKEN` für die Produktion, Build-Befehl je nach F1, `NODE_VERSION` 22. |
+| B5 Versionsnummer | offen | beim Schritt 0.4.0 setzen; Versionsnotizen bis 0.3.84 im Entwurf. |
+| B6 Prüfungen | offen (CI) | Leserbau und Leserfassungstest grün. `npm run pruefen` am 3.12.: Typen, ESLint, Prettier grün; in Vitest nur Zeitgrenzen gerissen (Last 15 auf 4 Kernen durch parallele Helfer, einzeln alle grün bis auf die 50-ms-Grenze von k4-prueffragen in `alleAbbildungen.test.ts`). Auf dem Freigabestand CI ganz grün abwarten. |
+| B7 Werkzeug | erledigt bis auf den sauberen Stand | alle Punkte „ok“ außer dem eingecheckten Arbeitsstand (siehe oben). |
+| B8 Update am Handy | beim Autor | nach dem Push. |
+| B9 Spiel auf main | beim Autor | nach dem Push. |
+| B10 Nachher | offen | nach dem Schritt. |
+
+## A Befunde (20.11.2026, Stand 0.3.56)
 
 Grundlage: Stand `uebergabe/innenraeume` nach dem Merge mit beta (20.11.2026, Version 0.3.56).
 Seitdem ist dort auch main eingemischt (Commit „Das Buch ist erschienen“), siehe A5.
@@ -96,7 +135,7 @@ Gebaut habe ich beide Fassungen:
 - Neu: `app/src/speicher/format10.test.ts` prüft, dass Daten aus Format 10 verlustfrei
   übernommen werden. Nur der leere Spielstand und die Vorgaben des Spiels kommen dazu. Grün.
 
-## B Checkliste „Vor dem Schritt nach main“
+## B Checkliste „Vor dem Schritt nach main“ (Stand je Punkt: Tabelle oben)
 
 In dieser Reihenfolge. **(Autor)** heißt: nur der Autor kann es tun.
 

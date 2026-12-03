@@ -18,6 +18,7 @@ import {
 } from "./src/startseite/trainingsrahmen";
 import type { Trainingsseite } from "./src/startseite/trainingsseiten";
 import { eingebetteteSkripte, sicherheitsregel } from "./src/startseite/csp";
+import { pwaManifest } from "./src/pwa/manifest";
 
 /** App-Version aus package.json, sichtbar in den Einstellungen (Konzept Abschnitt 14.1). */
 const paket = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")) as {
@@ -173,10 +174,6 @@ function sicherheitsregelDatei(): Plugin {
   };
 }
 
-/** Farben aus dem Buch für Startbildschirm und Statusleiste (Konzept Abschnitt 10.3). */
-const NAVY = "#16253D";
-const CREME = "#F5F0E6";
-
 /**
  * Lässt die WebAssembly-Datei von onnxruntime-web aus dem Bündel (Maia, 0.2.143). Das Bündel der
  * Bibliothek verweist auf sie, die App übergibt sie aber selbst aus dem Maia-Paket
@@ -254,39 +251,19 @@ export default defineConfig({
         // seine Daten selbst in einen eigenen Cache (src/abenteuer/paket/paketlader.ts).
         // Die Variantenengine (engine-varianten/, Fairy-Stockfish einkernig, 26.11.2026) braucht nur das
         // Abenteuer und gehört wie seine Daten zum Zusatzpaket.
-        globIgnores: ["admin/**", "maia/**", "abenteuer/**", "engine-varianten/**"],
+        // .well-known: assetlinks.json der Android-Fassung gehört nicht in den Offline-Speicher.
+        globIgnores: [
+          "admin/**",
+          "maia/**",
+          "abenteuer/**",
+          "engine-varianten/**",
+          ".well-known/**",
+        ],
         maximumFileSizeToCacheInBytes: GROESSTE_DATEI_BYTES,
       },
-      manifest: {
-        id: "/",
-        // Vorschau-Builds anderer Zweige (Cloudflare Workers Builds setzt WORKERS_CI_BRANCH) heißen
-        // „Beta“, damit der Autor sie neben der richtigen App installieren und unterscheiden kann
-        // (Wunsch des Autors, 07.11.2026: Entwicklerversion für das Schach-Abenteuer).
-        name: BETA ? "Schach von Grund auf (Beta)" : "Schach von Grund auf",
-        short_name: BETA ? "Schach Beta" : "Schach",
-        description: "Die App zum Buch „Schach von Grund auf“",
-        lang: "de",
-        // Die App liegt unter /app/; die Kennung bleibt „/“, damit bestehende Installationen
-        // dieselbe App bleiben (Entscheidung 15.10.2026).
-        start_url: "/app/",
-        scope: "/",
-        display: "standalone",
-        // DS57 (0.2.131): Die App folgt der Drehung des Geräts. „portrait“ sperrte die
-        // installierte Android-App im Hochformat, obwohl es seit DS2 ein Querformat gibt.
-        orientation: "any",
-        theme_color: NAVY,
-        background_color: CREME,
-        icons: [
-          { src: "/symbole/symbol-192.png", sizes: "192x192", type: "image/png" },
-          { src: "/symbole/symbol-512.png", sizes: "512x512", type: "image/png" },
-          {
-            src: "/symbole/symbol-maskierbar-512.png",
-            sizes: "512x512",
-            type: "image/png",
-            purpose: "maskable",
-          },
-        ],
-      },
+      // Das Manifest steht seit 3.12.2026 in src/pwa/manifest.ts, weil die Android-Fassung
+      // (docs/ANDROID.md) dieselben Werte nutzt.
+      manifest: pwaManifest(BETA),
       devOptions: { enabled: false },
     }),
   ],

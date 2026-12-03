@@ -3499,7 +3499,7 @@
   "lizenzen.abenteuergrafik.herkunft": "limezu.itch.io, widseylabs.itch.io, comshadow.itch.io, maru-98.itch.io; gekauft, zugeschnitten und nachgefärbt, nur im Zusatzpaket des Spiels",
   "lizenzen.abenteuerki.name": "Figuren auf der Karte (PixelLab) sowie Porträts und weitere Bilder im Schach-Abenteuer (Gemini, etwa Fotos, Bretter und Figuren), mit KI erzeugt",
   "lizenzen.abenteuerki.lizenz": "Nutzung nach den Bedingungen von PixelLab und Google erlaubt; von KI erzeugt, ausgesucht und nachbearbeitet",
-  "lizenzen.abenteuerki.herkunft": "pixellab.ai, gemini.google.com; Vorgaben je Figur in docs/spiel/25_Figurenprompts.md",
+  "lizenzen.abenteuerki.herkunft": "pixellab.ai, gemini.google.com, aistudio.google.com (Gemini-Schnittstelle); Vorgaben je Figur in docs/spiel/25_Figurenprompts.md",
   "lizenzen.abenteuerton.name": "Musik und Geräusche des Schach-Abenteuers: eigene Stücke mit Instrumentenaufnahmen von Versilian Studios (VCSL, VSCO 2) und FreePats; Geräusche aus dem Sonniss #GameAudioGDC Bundle, von Freesound und OpenGameArt",
   "lizenzen.abenteuerton.lizenz": "Instrumente sowie Freesound und OpenGameArt CC0 1.0; Sonniss lizenzfrei ohne Pflicht zur Nennung; Stücke eigene Arbeit",
   "lizenzen.abenteuerton.herkunft": "versilian.com, freepats.zenvoid.org, sonniss.com, freesound.org, opengameart.org; geschnitten und angepasst, nur im Zusatzpaket des Spiels",

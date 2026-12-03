@@ -3,7 +3,9 @@ Stand: 3.12.2026, abends (Haupt-Chat): **Autorenliste aufgeräumt, GitHub-Prüfu
 - Autorenliste aufgeräumt: 426 → 404 offene Punkte, 22 zusammengelegt, 120 vorgeprüft nach unten,
   15 wichtigste nach oben (ENTSCHEIDUNGEN „Aufräumen der Autorenliste“).
 - Held verlässt in der ersten Nacht wieder das Bett (wegZu), Pipeline-Tests ohne Pillow in Actions.
-- Laufen: Android-Vorbereitung (TWA), Spieler-Durchlauf 0.3.84, Nischen/Tierwege, Heldtiefe,
+- Android-Fassung vorbereitet (docs/ANDROID.md, android/, Workflow „Android bauen“, N2895);
+  offen: erster Bau in Actions, Schritte des Autors, Fingerabdrücke, Satz im Datenschutz.
+- Laufen: Spieler-Durchlauf 0.3.84, Nischen/Tierwege, Heldtiefe,
   Schwenkstellen, Vor-main-Checkliste.
 
 Stand: 3.12.2026, abends (Haupt-Chat): **0.3.83: Figuren auf Stegen zwischen den Geländern.**

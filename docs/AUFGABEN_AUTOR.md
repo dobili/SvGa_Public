@@ -50,6 +50,35 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Zuerst: die 15 wichtigsten
 
+- [ ] N2896. **Reiter „Abenteuer“ vor dem Schritt nach main (3.12.2026):** Seit dem 27.11. steht
+      der Reiter „Abenteuer“ in jeder Fassung außer der Leserfassung in der Leiste, also auch in
+      dem Bau, den main bei Cloudflare erzeugt. Kommt beta so nach main, sieht jeder Leser das
+      Spiel, obwohl es bisher verborgen bleiben sollte. Empfehlung: verborgen lassen (Reiter nur
+      auf deinem Gerät, wie die Testleiste), bis Sensibilitätslesung und Lizenzfragen geklärt
+      sind. Nicht schon umgesetzt, weil es die Veröffentlichung betrifft und du auf beta weiter
+      testest. **Antwort:** „N2896 verborgen“ oder „N2896 sichtbar“.
+- [ ] N2895. **Android-App im Play Store (3.12.2026):** Die App kommt als „Trusted Web Activity“
+      in den Play Store: eine kleine Android-Hülle, die die Web-App in Chrome ohne Adressleiste
+      öffnet. Neue Versionen kommen darin von selbst an, ohne neuen Upload. Gebaut wird sie auf
+      GitHub (Actions, „Android bauen“), unsigniert. Schon vorbereitet, Widerspruch genügt.
+      Deine Schritte, wenn du so weit bist: (1) Play-Console-Konto anlegen (25 US-Dollar,
+      Ausweisprüfung; bei einem privaten Konto verlangt Google vor dem Start einen geschlossenen
+      Test mit mindestens 12 Testern über 14 Tage). (2) App anlegen: „Schach von Grund auf“,
+      Deutsch, kostenlos. (3) Upload-Schlüssel auf deinem Rechner erzeugen (Java 17):
+      `keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 2048
+  -validity 10000`; Datei und Passwort an zwei getrennten sicheren Orten aufbewahren, nie ins
+      Repository, nie in den Chat. (4) Das Artefakt „android-unsigniert“ aus Actions laden, das
+      AAB signieren (`jarsigner -keystore upload.jks -signedjar schach-signiert.aab
+  app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen. (5) Die
+      beiden SHA-256-Fingerabdrücke (App-Integrität, App-Signatur) an Claude schicken; sie sind
+      öffentlich. Claude trägt sie ein, danach öffnet die App ohne Adressleiste. (6) Datenschutz:
+      Claude ergänzt einen Satz zur Android-App. (7) Datensicherheit: keine Weitergabe; erhoben
+      wird nur, was „Fehler melden“ freiwillig sendet. Kein Konto, keine Werbung, kein Standort.
+      (8) Store-Eintrag: Kurzbeschreibung, Beschreibung, Symbol 512 × 512, Grafik 1024 × 500,
+      zwei Bildschirmfotos vom Handy, Kategorie Lernen. (9) Inhaltseinstufung: voraussichtlich
+      USK 0 / PEGI 3. (10) Zielgruppe: Empfehlung zuerst ab 13 Jahren. **Rückfrage:** Passt der
+      Paketname com.schachvongrundauf.app? Nach der ersten Veröffentlichung ist er nicht mehr
+      änderbar. **Antwort:** „N2895 ok“ oder ein anderer Paketname.
 - [ ] N2647. **Schneller Start des Spiels:** Neues Spiel laden (unten der Reiter „Abenteuer“). Die
       Welt erscheint nach wenigen Sekunden, Maia (92 MB) und die Geräusche laden im Hintergrund
       weiter; „Spiel geladen“ steht erst da, wenn alles da ist, danach geht es auch offline. Im
@@ -157,8 +186,7 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Statusleiste (nicht hinter Notch oder Dynamic Island)? 5. Quer, Handy in beide Richtungen gedreht: Steuerkreuz, Aktionsknopf, Blasen und Knöpfe
       frei von der Kamera-Aussparung? 6. Im Browser (nicht als App): Bleibt das Steuerkreuz im Bild, wenn Safari die Leiste ein-
       und ausblendet? 7. Daumen auf ▼, auf ▶ gleiten, dann vom Rand ins Kontrollzentrum wischen: Bleibt der Held
-      danach stehen? 8. Langer Druck auf Steuerkreuz und Dialogtext: kein Markieren, kein Kopiermenü, keine Lupe. 9. Name des Helden eingeben: Springt die Seite größer? Verdeckt die Tastatur das Feld? 10. Quer in der Partie: Porträts oben und in den Blasen scharf und richtig gesetzt? 11. Die Musik läuft an der Naht der Schleife ohne Klicken weiter, der Wasserfall rauscht ohne Bruch, und nach einer Erinnerung (Archiv in Cedar Creek) hört die Musik auf, statt sich zu wiederholen (früher N2631).
-      12. Langer Druck auf die Pfeiltasten: kein markierter Text, kein Menü mit Kopieren oder
+      danach stehen? 8. Langer Druck auf Steuerkreuz und Dialogtext: kein Markieren, kein Kopiermenü, keine Lupe. 9. Name des Helden eingeben: Springt die Seite größer? Verdeckt die Tastatur das Feld? 10. Quer in der Partie: Porträts oben und in den Blasen scharf und richtig gesetzt? 11. Die Musik läuft an der Naht der Schleife ohne Klicken weiter, der Wasserfall rauscht ohne Bruch, und nach einer Erinnerung (Archiv in Cedar Creek) hört die Musik auf, statt sich zu wiederholen (früher N2631). 12. Langer Druck auf die Pfeiltasten: kein markierter Text, kein Menü mit Kopieren oder
       Ausschneiden (früher N2638.1).
       **Rückmeldung:** „N2645 ok“ oder die Nummern, die nicht passen, etwa „N2645.4: Blase hinter
       der Insel“.

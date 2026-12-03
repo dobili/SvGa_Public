@@ -5009,24 +5009,24 @@
           "art": "nacht",
           "von": 3,
           "bis": 6,
-          "karte": "pelikaninsel.dorf",
-          "feld": [27, 20],
+          "karte": "pelikaninsel.pfahlhaus",
+          "feld": [5, 4],
           "tut": "steht"
         },
         {
           "art": "freizeit",
           "von": 6,
           "bis": 21,
-          "karte": "pelikaninsel.dorf",
-          "feld": [27, 20],
+          "karte": "pelikaninsel.pfahlhaus",
+          "feld": [5, 4],
           "tut": "steht"
         },
         {
           "art": "nacht",
           "von": 21,
           "bis": 0,
-          "karte": "pelikaninsel.dorf",
-          "feld": [27, 20],
+          "karte": "pelikaninsel.pfahlhaus",
+          "feld": [5, 4],
           "tut": "steht"
         },
         {
@@ -5288,6 +5288,14 @@
         {
           "art": "freizeit",
           "von": 6,
+          "bis": 13,
+          "karte": "wegIronwoodSilicon.waschhalle",
+          "feld": [8, 4],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 13,
           "bis": 21,
           "karte": "wegIronwoodSilicon.rasthaus",
           "feld": [11, 4],

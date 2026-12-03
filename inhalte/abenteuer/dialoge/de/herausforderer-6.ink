@@ -32,6 +32,9 @@ VAR abschiedGesehen = false
 // Die App setzt beim Ansprechen eines Bots (regeln/herausforderer.ts, herausfordererVariablen).
 VAR einschaetzung = "ebenbuertig"
 VAR einschaetzungGrob = "gleich"
+// Die App setzt beim Ansprechen (regeln/ortstreue.ts), ob die Figur an ihrem Platz steht
+// (amplatz): Frau Wagner ist morgens in der Waschhalle, ab 13 Uhr an der Kasse im Rasthaus.
+VAR amplatz = true
 // Je Bot: getroffen, spielt (Ergebnis offen), Ausgang und Siege (von der Hülle).
 VAR getroffenBotHerrHartmann = false
 VAR spieltBotHerrHartmann = false
@@ -302,7 +305,7 @@ Neue Lieferung. Hast du wieder etwas ungedeckt? #sprecher:botIgor #stimmung:laec
 
 === bot_herr_vogel_erst ===
 ~ getroffenBotHerrVogel = true
-Ein alter Herr mit Fernglas und Notizbuch schaut den Pelikanen nach. #sprecher:erzaehler
+Ein alter Herr mit Fernglas und Notizbuch steht in seinem Pfahlhaus und zählt durchs Fenster die Pelikane auf den Pfählen. #sprecher:erzaehler
 Vogel heiße ich, und Pelikane zähle ich. Passt fast, nicht wahr? #sprecher:botHerrVogel #stimmung:laechelt
 Am Brett tausche ich ab, bis nur noch wenige Figuren übrig sind. Dann wird es ruhig, wie auf dieser Insel. #sprecher:botHerrVogel #stimmung:laechelt
 In der Eröffnung bin ich zu schlagen, das gebe ich zu. Mein alter Freund Günter läuft drüben in der Stadt und greift jeden an. Ich warte lieber. #sprecher:botHerrVogel #stimmung:laechelt
@@ -521,7 +524,7 @@ Neue Farbe, neues Opfer. Bereit? #sprecher:botSamira #stimmung:laechelt
 
 === bot_frau_wagner_erst ===
 ~ getroffenBotFrauWagner = true
-Eine Frau mit hochgekrempelten Ärmeln zählt Wechselgeld ab, ohne aufzusehen. #sprecher:erzaehler
+{amplatz:Eine Frau mit hochgekrempelten Ärmeln zählt die Münzen aus dem Waschautomaten ab, ohne aufzusehen.|Eine Frau mit hochgekrempelten Ärmeln zählt an der Kasse Wechselgeld ab, ohne aufzusehen.} #sprecher:erzaehler
 Wagner. Die Tankstelle habe ich gepachtet, seit zwanzig Jahren. #sprecher:botFrauWagner #stimmung:laechelt
 Am Brett tausche ich ab, was mir nicht passt, und steuere ins Endspiel. Da kenne ich mich aus wie auf der Schnellstraße. #sprecher:botFrauWagner #stimmung:laechelt
 Fallen stellen? Nein. Fallen umfahre ich lieber, wie Baustellen. #sprecher:botFrauWagner #stimmung:laechelt

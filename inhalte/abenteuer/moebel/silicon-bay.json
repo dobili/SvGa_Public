@@ -3040,6 +3040,33 @@
         "########"
       ]
     },
+    "sb9Plattenregal": {
+      "quelle": "spiel/eigene/plattenregal.png",
+      "breite": 32,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "regal",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "blick": "unten",
+      "beschreibung": "Hohes Holzregal voller Schallplatten: oben zwei Hüllen von vorn, zwei Reihen Hüllen von der Kante, unten eine Plattenkiste (Gemini B3, 3.12.2026, Plattenladen Silicon Bay)",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######."
+      ],
+      "maske_fein_von_hand": "Claude, Ansicht 3.12.2026: Standfläche des Regals (unterste 12 Pixel, Rahmen x 4 bis 28), steht an der Nordwand",
+      "sortierlinie": 47
+    },
     "sb8Couchtisch": {
       "quelle": "spiel/eigene/akademie_couchtisch.png",
       "breite": 32,

@@ -1,3 +1,9 @@
+Stand: 3.12.2026, mittags (Haupt-Chat): **0.3.81: Engstellen, Pfahlhaus, Waschhalle, Plattenregal.**
+
+- Engstellen des Durchlaufs (Canyonpfad, Kantine, Cedar Creek, Pavillon) behoben; drei
+  Bildwünsche mit Gemini gebaut (N2893).
+- Nachläufe (Sternennacht, alle 84 Bots, schwacher Spieler Akt 2, Querformat Akt 3) laufen.
+
 Stand: 3.12.2026, morgens (Haupt-Chat): **0.3.80: Befunde des Spieler-Durchlaufs.**
 
 - Durchlauf von Akt 1 bis zum Abspann; Pavillon Riverton und Sternennacht-Hänger behoben (N2892).

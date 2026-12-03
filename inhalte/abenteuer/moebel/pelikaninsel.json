@@ -477,6 +477,50 @@
         {"rechteck": [19, 58, 23, 76], "sortierlinie": 68}
       ]
     },
+    "n4PfahlhausVogel": {
+      "quelle": "spiel/eigene/pfahlhaus_vogelwarte.png",
+      "breite": 64,
+      "hoehe": 80,
+      "kollision": false,
+      "art": "gebaeude",
+      "stil": "maritim",
+      "zustand": "alt",
+      "blick": "unten",
+      "begehbar": true,
+      "begehbar_grund": "steht auf Pfählen im Wasser, dort läuft niemand; man betritt es über die Treppe vom Steg (Auslöser am Treppenfuß)",
+      "kleinbau": "Pfahlhaus des Vogelbeobachters mit einem Raum (Innenraum pelikaninsel.pfahlhaus); bewusst kleiner als ein Wohnhaus (10.85)",
+      "beschreibung": "Pfahlhaus des Vogelbeobachters Herr Vogel: salbeigrüne Bretter, Pappdach mit Vogelhaus am First, Fernrohr auf dem Deck, rote Tür, Treppe vom Deck auf den Steg (Gemini B1, 3.12.2026)",
+      "maske_fein": [
+        "................",
+        "................",
+        "................",
+        "................",
+        ".##############.",
+        ".##############.",
+        ".##############.",
+        ".##############.",
+        ".##############.",
+        ".##############.",
+        ".##############.",
+        ".##############.",
+        "#..............#",
+        "#..............#",
+        "########....####",
+        "................",
+        "................",
+        "................",
+        "................",
+        "##..##........##"
+      ],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 3.12.2026 (Gemini B1)",
+      "maske": ["....", "####", "####", "#..#", "...."],
+      "sortierlinie": 42,
+      "teilbereiche": [
+        {"rechteck": [1, 62, 7, 80], "sortierlinie": 72},
+        {"rechteck": [18, 62, 24, 80], "sortierlinie": 72},
+        {"rechteck": [58, 62, 63, 80], "sortierlinie": 72}
+      ]
+    },
     "n4Netzgestell": {
       "quelle": "spiel/eigene/netzgestell.png",
       "breite": 48,

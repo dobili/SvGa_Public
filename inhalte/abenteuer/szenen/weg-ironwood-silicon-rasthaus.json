@@ -2,7 +2,7 @@
   "karte": "wegIronwoodSilicon.rasthaus",
   "datei": "karten/weg-ironwood-silicon-rasthaus.json",
   "art": "innen",
-  "beschreibung": "Das Rasthaus REST STOP an der Schnellstraße, Kasse und Laden der Tankstelle, die Frau Wagner gepachtet hat: weiße Fliesen, hellgraue Wände, Neonlicht. Die Glas-Doppeltür liegt links in der Südwand wie außen. An der Nordwand drei Kühlschränke mit Getränken, ein Fenster, ein Getränke- und ein Kaffeeautomat und ein Zeitungsregal. In der Mitte zwei Regale mit Reiseproviant und Autopflege, rechts die Theke mit der Kasse, hinter der Frau Wagner steht; davor ein Stehtisch mit zwei Stühlen und einem Kaffeebecher für Fernfahrer.",
+  "beschreibung": "Das Rasthaus REST STOP an der Schnellstraße, Kasse und Laden der Tankstelle, die Frau Wagner gepachtet hat: weiße Fliesen, hellgraue Wände, Neonlicht. Die Glas-Doppeltür liegt links in der Südwand wie außen. An der Nordwand drei Kühlschränke mit Getränken, ein Fenster, ein Getränke- und ein Kaffeeautomat und ein Zeitungsregal. In der Mitte zwei Regale mit Reiseproviant und Autopflege, rechts die Theke mit der Kasse, hinter der Frau Wagner ab Mittag steht (morgens zählt sie in der Waschhalle nebenan die Münzen, Tagesablauf); davor ein Stehtisch mit zwei Stühlen und einem Kaffeebecher für Fernfahrer.",
   "wand": "hellgrau",
   "boden": "fliesenWeiss",
   "raster": [
@@ -122,6 +122,6 @@
       "feld": [3, 11]
     }
   ],
-  "figuren": [{ "name": "botFrauWagner", "feld": [11, 4] }],
+  "figuren": [],
   "zustand": ["neu", "gebraucht", "alt"]
 }

@@ -2351,7 +2351,7 @@
       "stil": "modern"
     },
     "ws01TankstelleWaschanlage": {
-      "quelle": "spiel/eigene/tankstelle_waschanlage.png",
+      "quelle": "spiel/eigene/tankstelle_waschanlage_tuer.png",
       "breite": 192,
       "hoehe": 112,
       "kollision": true,
@@ -2359,7 +2359,7 @@
       "zustand": "gebraucht",
       "stil": "modern",
       "blick": "unten",
-      "hinweis": "Tankstelle mit blauem Vordach, zwei alten Zapfsäulen und Waschhalle WASH (Gemini 1.12.2026, Sichtprüfung: zweite Tankstelle)",
+      "hinweis": "Tankstelle mit blauem Vordach, zwei alten Zapfsäulen und Waschhalle WASH (Gemini 1.12.2026, Sichtprüfung: zweite Tankstelle); seit 3.12.2026 mit Personaltür rechts an der Waschhalle (Gemini B2), Eingang zu wegIronwoodSilicon.waschhalle",
       "maske_fein": [
         "................................................",
         "................................................",
@@ -2388,9 +2388,9 @@
         ".########################.#####################.",
         "#########################.#####################.",
         "#########################.#####################.",
-        "..........................#####################."
+        "..........................##############....###."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 3.12.2026 (Wand der Waschhalle aus Gemini B2)",
       "maske": [
         "............",
         "............",

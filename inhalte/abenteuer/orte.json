@@ -3233,6 +3233,12 @@
           "datei": "karten/weg-ironwood-silicon-rasthaus.json",
           "name": "ort.wegIronwoodSilicon.rasthaus",
           "innen": true
+        },
+        {
+          "kennung": "wegIronwoodSilicon.waschhalle",
+          "datei": "karten/weg-ironwood-silicon-waschhalle.json",
+          "name": "ort.wegIronwoodSilicon.waschhalle",
+          "innen": true
         }
       ],
       "figuren": [
@@ -3400,6 +3406,24 @@
           "ziel": {
             "karte": "wegIronwoodSilicon.raststaette",
             "ausloeser": "rasthausTuer"
+          }
+        },
+        {
+          "name": "waschhalleTuer",
+          "karte": "wegIronwoodSilicon.raststaette",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "wegIronwoodSilicon.waschhalle",
+            "ausloeser": "waschhalleAusgang"
+          }
+        },
+        {
+          "name": "waschhalleAusgang",
+          "karte": "wegIronwoodSilicon.waschhalle",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "wegIronwoodSilicon.raststaette",
+            "ausloeser": "waschhalleTuer"
           }
         }
       ]
@@ -3856,6 +3880,12 @@
           "datei": "karten/pelikaninsel-dorf.json",
           "name": "ort.pelikaninsel.dorf",
           "innen": false
+        },
+        {
+          "kennung": "pelikaninsel.pfahlhaus",
+          "datei": "karten/pelikaninsel-pfahlhaus.json",
+          "name": "ort.pelikaninsel.pfahlhaus",
+          "innen": true
         }
       ],
       "figuren": [
@@ -3921,6 +3951,24 @@
           "karte": "pelikaninsel.dorf",
           "art": "gegenstand",
           "dialog": "pelikaninsel.finch_bauer_h"
+        },
+        {
+          "name": "pfahlhausTuer",
+          "karte": "pelikaninsel.dorf",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "pelikaninsel.pfahlhaus",
+            "ausloeser": "pfahlhausAusgang"
+          }
+        },
+        {
+          "name": "pfahlhausAusgang",
+          "karte": "pelikaninsel.pfahlhaus",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "pelikaninsel.dorf",
+            "ausloeser": "pfahlhausTuer"
+          }
         }
       ]
     },

@@ -14,8 +14,8 @@ keine, die Richtungen zu Nachbarfeldern desselben Auslösers; sonst jede Richtun
 Geprüft werden Übergänge von draußen in einen Innenraum, deren Feld an einem Gebäude liegt
 (gesetztes Möbel mit Kollision, mindestens GEBAEUDE_MIN Kacheln breit und hoch, dessen Bild das
 Feld berührt oder höchstens ABSTAND Kacheln geradeaus davon liegt, etwa hinter Stufen). Die
-Richtung ins Gebäude zeigt zur Mitte seines Bildes, entlang der stärkeren Achse. Befund, wenn sie
-nicht unter den Durchgangsrichtungen ist.
+Richtung ins Gebäude zeigt zur Seite des Bildes, neben der das Feld liegt, sonst zu seiner Mitte.
+Befund, wenn sie nicht unter den Durchgangsrichtungen ist.
 Aufruf: Teil von ``python -m pipeline.abenteuer.uebergaenge``.
 """
 
@@ -79,10 +79,23 @@ def abstand(stueck: dict, feld: Feld) -> int:
 
 
 def richtung_ins_gebaeude(stueck: dict, feld: Feld) -> str:
-    """Die Richtung vom Feld zur Mitte des Gebäudebilds, entlang der stärkeren Achse.
+    """Die Richtung vom Feld ins Gebäudebild.
 
-    Beispiel: Villa auf (1, 9), 9 × 14 Kacheln, Tür (3, 20) → Mitte (5.5, 16) → „oben“.
+    Liegt das Feld neben dem Bild (genau unter, über, links oder rechts davon), zeigt sie zu dieser
+    Seite; sonst zur Mitte des Bildes, entlang der stärkeren Achse.
+    Warum die Seite zuerst: Bei breiten Häusern mit der Tür am Rand (Waschhalle der Raststätte,
+    3.12.2026: 12 × 7 Kacheln, Tür unten rechts) liegt die Mitte waagrecht weiter weg als
+    senkrecht, hinein geht es trotzdem nur nach oben.
+    Beispiel: Villa auf (1, 9), 9 × 14 Kacheln, Tür (3, 20) → unter dem Bild → „oben“.
     """
+    links, oben = stueck["x"] // K, stueck["y"] // K
+    rechts = (stueck["x"] + stueck["breite"] - 1) // K
+    unten = (stueck["y"] + stueck["hoehe"] - 1) // K
+    x, y = feld
+    if links <= x <= rechts and not oben <= y <= unten:
+        return "oben" if y > unten else "unten"
+    if oben <= y <= unten and not links <= x <= rechts:
+        return "links" if x > rechts else "rechts"
     mx = (stueck["x"] + stueck["breite"] / 2) / K
     my = (stueck["y"] + stueck["hoehe"] / 2) / K
     dx, dy = mx - (feld[0] + 0.5), my - (feld[1] + 0.5)

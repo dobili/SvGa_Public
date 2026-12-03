@@ -225,12 +225,12 @@ Zahl: gemessene Stärke der App (Schnellschach). Welle 1 ist gebaut, Welle 2 bis
 | 5      | Katrin           | 1251 | 3     | `ironwood.werkstatt`              | neuer Innenraum in `iw8Werkstatt` (gebaut), Feld 5,5         | tag        | Greift mit der Dame vorneweg an: Mechanikerin in der Werkstatt.                                                                                                        |
 | 5      | Frau Romero      | 1257 | 3     | `ironwood.kantine`                | Innenraum (besteht), Feld 3,6                                | mittag     | Nimmt, was auf dem Brett liegt: Köchin in der Kantine, Mutter von Marco aus dem Museum.                                                                                |
 | 6      | Herr Hartmann    | 1361 | 4     | `siliconBay.akademie`             | Innenraum (besteht), Feld 16,3                               | tag        | Kennt die Theorie bis weit in die Variante: Dozent an der Akademie, vor der Tafel mit dem Brett.                                                                       |
-| 6      | David            | 1370 | 4     | `siliconBay.plattenladen`         | neuer Innenraum in `sa01Vinyl`, Feld 10,4                    | abend      | Sucht den schönen Zug: hinter der Theke seines Plattenladens; Bruder von Samira (`geschwisterAltstadt`).                                                               |
+| 6      | David            | 1370 | 4     | `siliconBay.plattenladen`         | neuer Innenraum in `sa01Vinyl`, Feld 10,4                    | abend      | Sucht den schönen Zug: hinter der Theke seines Plattenladens mit zwei Plattenregalen (`sb9Plattenregal`, Gemini 3.12.); Bruder von Samira (`geschwisterAltstadt`).    |
 | 6      | Igor             | 1392 | 4     | `siliconBay.hafenmeisterei`       | neuer Innenraum in `sb5Hafenmeisterei`, Feld 7,3             | tag        | Nimmt jeden ungedeckten Bauern: Hafenmeister am Schreibtisch; Mann von Miriam (`hafenpaar`).                                                                           |
-| 6      | Herr Vogel       | 1403 | 4     | `pelikaninsel.dorf`               | draußen, Feld 27,20                                          | morgen     | Tauscht ab und freut sich aufs Endspiel: Vogelbeobachter bei den Pelikanen (das Pfahlhaus steht im Wasser, nicht zu betreten); Freund von Günter (`alteFreundeBucht`). |
+| 6      | Herr Vogel       | 1403 | 4     | `pelikaninsel.pfahlhaus`          | neuer Innenraum in `n4PfahlhausVogel` (Gemini, 3.12.), Feld 5,4 | morgen     | Tauscht ab und freut sich aufs Endspiel: Vogelbeobachter im grünen Pfahlhaus mit Fernrohr am südlichen Steg, zählt durchs Fenster die Pelikane; Freund von Günter (`alteFreundeBucht`). |
 | 6      | Miriam           | 1449 | 4     | `siliconBay.angelladen`           | neuer Innenraum in `sa8Angelladen`, Feld 3,4                 | tag        | Verteidigt mit kühlem Kopf: führt den Angelladen; Frau von Igor (`hafenpaar`).                                                                                         |
 | 6      | Samira           | 1457 | 4     | `siliconBay.altstadt`             | draußen, Feld 54,44                                          | abend      | Liebt das Opfer, das die Stellung aufreißt: Straßenmalerin auf dem Platz der Altstadt; Schwester von David.                                                            |
-| 6      | Frau Wagner      | 1473 | 4     | `wegIronwoodSilicon.rasthaus`     | neuer Innenraum in `ws5Rasthaus`, Feld 11,4                  | tag        | Tauscht ab, was ihr nicht passt: Pächterin der Tankstelle, an der Kasse im Rasthaus (die Waschhalle hat keine Tür).                                                    |
+| 6      | Frau Wagner      | 1473 | 4     | `wegIronwoodSilicon.waschhalle`   | neuer Innenraum in `ws01TankstelleWaschanlage` (Personaltür, Gemini 3.12.), Feld 8,4 | tag        | Tauscht ab, was ihr nicht passt: Pächterin der Tankstelle, morgens bis 13 Uhr in der Waschhalle, danach an der Kasse im Rasthaus (`wegIronwoodSilicon.rasthaus`, Feld 11,4). |
 | 6      | Günter           | 1474 | 4     | `siliconBay.aussen`               | draußen, Feld 60,65                                          | morgen     | Zieht zügig und greift an: Jogger an der Uferpromenade; Freund von Herrn Vogel.                                                                                        |
 | 7      | Herr Kühn        | 1474 | 5     | `portDelacroix.villa`             | neuer Innenraum in `pd7Villa2`, Feld 14,5                    | tag        | Plant Zug um Zug: Architekt am Bauplan in seiner Villa; Vater von Fiona (`familieKuehn`).                                                                              |
 | 7      | Fiona            | 1649 | 5     | `portDelacroix.kaffeeladen`       | neuer Innenraum in `pd01KreolladenMinze`, Feld 6,4           | abend      | Sucht den eleganten Zug: hilft abends im Café (Schild COFFEE) und verkauft ihre selbst genähten Hüte; Tochter von Herrn Kühn.                                          |
@@ -275,7 +275,7 @@ Zahl: gemessene Stärke der App (Schnellschach). Welle 1 ist gebaut, Welle 2 bis
 | ----- | ------ | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2     | 4      | Dennis, Mara, Erik, Opa Heinz, Leyla, Simon, Luca, Holger                                            | Lockport, Riverton, Weg Riverton–Ironwood                                                   | gebaut (2.12.2026): 5 (`lockport.bauernhaus`, `lockport.huette`, `riverton.pegelhaus`, `riverton.spielwarenladen`, `wegRivertonIronwood.scheune`) |
 | 3     | 5      | Nele, Lars, Jana, Frau Demir, Johanna, Marco, Katrin, Frau Romero                                    | Ironwood, Steinbruch                                                                        | gebaut (2.12.2026): 5 (`ironwood.pfoertnerhaus`, `ironwood.wohnungBlau`, `ironwood.wohnungGrau`, `ironwood.werkstatt`, `steinbruch.bude`)         |
-| 4     | 6      | Herr Hartmann, David, Igor, Herr Vogel, Miriam, Samira, Frau Wagner, Günter                          | Silicon Bay, Pelikaninsel, Raststätte                                                       | 4 gebaut: Plattenladen, Angelladen, Hafenmeisterei, Rasthaus (Herr Vogel draußen)                                                                 |
+| 4     | 6      | Herr Hartmann, David, Igor, Herr Vogel, Miriam, Samira, Frau Wagner, Günter                          | Silicon Bay, Pelikaninsel, Raststätte                                                       | 6 gebaut: Plattenladen, Angelladen, Hafenmeisterei, Rasthaus; seit 3.12. Pfahlhaus und Waschhalle                                                     |
 | 5     | 7      | Herr Kühn, Fiona, Defne, Elias, Juna, Amaya, Frau Sommer, Herr Lorenz                                | Port Delacroix, Desert Springs, Canyonpfad, Deich                                           | 5 gebaut: Villa, Café, Tankstellenladen, Wartesaal, Deichhütte                                                                                    |
 | 6     | 8      | GM Novak, Trainer Maier, GM Okoro, IM Lindgren, IM Becker, Frau Prof. Reich, Doktor Falk, WGM Tanaka | Summit City, Hochebene, Sternwarte                                                          | 5 (Stadel, Holzfällerhütte, zwei Ferienhütten in Summit City; Turnhalle der Schule), gebaut 2.12.                                                 |
 | 7     | 9      | Oma Ilse, Tarik, Ole, Herr Yılmaz, Melek, Arjun, Nora, Bastian                                       | Crossroads, Pinewood, Ghost Town, Staubstraße; Oma Ilse in der Capital Arena bei Opa Walter | 5 (Barbier, Post, Hotel in Ghost Town; Motel, Eisenwaren in Crossroads), gebaut 2.12.                                                             |
@@ -295,8 +295,23 @@ dann die Dauertests wie in Welle 1.
   Okoro und Wren Okoro: kleine Hintergrundgeschichten, die die Namensgleichheit erklären.
 - **Tageszeiten** stehen in der Zuordnung, aber noch nicht als eigene Plätze im Tagesablauf.
 - **Umgesetzt (2.12.2026):** Kiki ist Namensvetterin am Jahrmarkt, WIM Okafor Nichte von Mrs.
-  Okafor, GM Okoro Neffe von Samuel Okoro. Abweichungen vom Plan: Herr Vogel draußen (Pfahlhaus im
-  Wasser), Frau Wagner im Rasthaus (Waschhalle ohne Tür), Fiona im Café mit Hüten, GM Ivanova im
-  Hochhaus der Innenstadt, Opa Walter im Park der Innenstadt, Tante Hilde an der Dosenbude, Bodo am
-  Karussell, Ole am Strand von Pinewood. Bildwünsche: begehbares Pfahlhaus, Waschhalle mit Tür,
-  Plattenregal.
+  Okafor, GM Okoro Neffe von Samuel Okoro. Abweichungen vom Plan: Fiona im Café mit Hüten, GM
+  Ivanova im Hochhaus der Innenstadt, Opa Walter im Park der Innenstadt, Tante Hilde an der
+  Dosenbude, Bodo am Karussell, Ole am Strand von Pinewood.
+- **Bildwünsche umgesetzt (3.12.2026, Gemini nur zum Zeichnen, Regel 7a):** (1) Begehbares
+  Pfahlhaus `n4PfahlhausVogel` (`spiel/eigene/pfahlhaus_vogelwarte.png`, 64 × 80): grüne Bretter,
+  Pappdach mit Vogelhaus, Fernrohr auf dem Deck, rote Tür, Treppe vom Deck auf den Steg. Es ersetzt
+  das zweite blaue Pfahlhaus am südlichen Steg (Feld 35,25; weniger Wiederholung). Der Übergang
+  `pfahlhausTuer` liegt auf dem Steg am Fuß der Treppe (37,30): Der Held geht hinauf und ist drin
+  (das Haus selbst steht über Wasser, Deck und Treppe sind nicht begehbar). Innenraum
+  `pelikaninsel.pfahlhaus` (9 × 6, Ofen, Fenster, Seekarte, Bett, Tisch mit Brett, Vogelbücher);
+  Herr Vogel steht dort statt auf der Wiese. (2) Waschhalle mit Personaltür: das Tankstellenbild
+  `ws01TankstelleWaschanlage` (`tankstelle_waschanlage_tuer.png`) behält Zapfinsel, Dach und Schild
+  pixelgleich, nur die Vorderwand der Halle kommt neu (Einfahrt mit Bürsten schmaler, graue Tür mit
+  Fenster und Lampe rechts). Übergang `waschhalleTuer` (124,14), Innenraum
+  `wegIronwoodSilicon.waschhalle` (10 × 6: Auto vor dem Rolltor, Waschmittelregal, Münzautomat,
+  Spind, Tresen mit Kasse). Frau Wagner zieht nach dem Plan in die Waschhalle, aber nur morgens
+  (6 bis 13 Uhr, zählt die Münzen); danach steht sie wie bisher an der Kasse im Rasthaus, weil dort
+  die Kasse der Tankstelle ist. (3) Plattenregal `sb9Plattenregal` (`plattenregal.png`, sichtbar
+  26 × 37 auf 32 × 48, so hoch wie die Bücherregale daneben plus eine Reihe Hüllen) ersetzt im
+  Plattenladen die zwei Notenregale an der Nordwand; das Notenregal in der Westecke bleibt.

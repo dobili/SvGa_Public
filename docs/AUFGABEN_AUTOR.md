@@ -201,6 +201,15 @@ Fehler melden.
       Tagebuch auf der Gegnerseite: „Herausforderungen: n von 84“. Sie tragen deine
       PixelLab-Figuren aus Mappe 19 und haben eigene Porträts. Schon umgesetzt,
       Widerspruch genügt. **Antwort:** „N2875 ok“ oder was stört.
+- [ ] N2893. **Engstellen und drei neue Bilder (3.12.2026, 0.3.81):** Vier Stellen, an denen
+      der Held nicht durchkam, sind frei: Felsplatte am Canyonpfad (flach, begehbar), Kantine in
+      Ironwood (Durchgang zwischen den Clubtischen), Laterne an der Bibliotheksecke in Cedar
+      Creek, Treppe des Pavillons in Riverton (Sperre auf den Pfosten, Treppe nicht mehr über dem
+      Helden). Neu mit Gemini (5 Bilder, Nano Banana 2.1, 1K): Herr Vogel wohnt im begehbaren
+      Pfahlhaus auf der Pelikaninsel; die Waschhalle an der Raststätte hat eine Tür und innen
+      eine Halle, Frau Wagner ist vormittags dort und nachmittags an der Kasse im Rasthaus; der
+      Plattenladen in Silicon Bay hat ein Plattenregal. Schon umgesetzt, Widerspruch genügt.
+      **Antwort:** „N2893 ok“ oder was nicht passt.
 - [ ] N2892. **Spieler-Durchlauf nach dem Kartenumbau (3.12.2026, 0.3.80):** Ein Spieler-Durchlauf
       kam von Akt 1 bis zum Abspann. Zwei Hänger sind behoben: Der Pavillon in Riverton war nicht
       zu betreten (der Auslöser lag im Treppenpfosten; eine neue Dauerprüfung meldet so etwas

@@ -266,6 +266,10 @@
     "rahmen": [32, 27, 49, 52],
     "herkunft": "von Hand"
   },
+  "spiel/eigene/pfahlhaus_vogelwarte.png": {
+    "rahmen": [33, 29, 48, 52],
+    "herkunft": "von Hand"
+  },
   "spiel/eigene/pfahlhaus_weiss.png": {
     "rahmen": [32, 28, 48, 52],
     "herkunft": "von Hand"
@@ -889,6 +893,10 @@
   "spiel/eigene/tankstelle_waschanlage.png": {
     "herkunft": "nicht messbar",
     "grund": "keine Tür: offene Einfahrt der Waschhalle und Zapfinsel unter dem Vordach, im Bild geprüft"
+  },
+  "spiel/eigene/tankstelle_waschanlage_tuer.png": {
+    "rahmen": [160, 82, 178, 112],
+    "herkunft": "von Hand"
   },
   "spiel/eigene/altstadt_vinyl.png": {
     "rahmen": [76, 162, 98, 208],

@@ -6748,10 +6748,10 @@
     },
     {
      "id": 8,
-     "name": "botHerrVogel",
-     "type": "figur",
-     "x": 432,
-     "y": 320,
+     "name": "pfahlhausTuer",
+     "type": "ausloeser",
+     "x": 592,
+     "y": 480,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -7314,7 +7314,7 @@
     },
     {
      "id": 32,
-     "name": "n4PfahlhausBlau",
+     "name": "n4PfahlhausVogel",
      "type": "moebel",
      "x": 560,
      "y": 400,

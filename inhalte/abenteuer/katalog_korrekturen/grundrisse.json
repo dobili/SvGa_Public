@@ -11227,6 +11227,51 @@
     },
     "nur_pfad": true
   },
+  "spiel/eigene/pfahlhaus_vogelwarte.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 4,
+      "tiefe": 2,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 3,
+          "bis": 3
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 1,
+            "bis": 2
+          }
+        ]
+      },
+      "hinweis": "Pfahlhaus des Vogelbeobachters: steht auf Pfählen, Treppe Spalte 3 hinauf zur Tür, ein Raum",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
+  "spiel/eigene/tankstelle_waschanlage_tuer.png": {
+    "grundriss": {
+      "form": "sonder",
+      "breite": 5,
+      "tiefe": 3,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 5,
+          "bis": 5
+        }
+      ],
+      "fenster": {
+        "EG": []
+      },
+      "hinweis": "Sonderform: Maße nur der Waschhalle rechts (die Zapfinsel links ist ein Vordach, kein Raum), deshalb passen die Spalten nicht zum ganzen Bild; Personaltür in Spalte 5 der Halle (Bildspalte 11, Pixel 160 bis 177), Einfahrt mit Bürsten links daneben",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
   "spiel/eigene/pfahlhaus_rot.png": {
     "grundriss": {
       "form": "rechteck",

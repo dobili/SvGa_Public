@@ -8433,3 +8433,18 @@ Widerspruch, beantwortet oder überholt):
   nicht nur Stillstand; zwischen Steggeländern zitterte der Held sonst endlos (Sternennacht).
 - Offen aus dem Durchlauf: Felsplatte am Canyonpfad 63,15, Stuhllücke Kantine Ironwood, Enge
   Laterne/Figur Cedar Creek 41,18, Pavillonmaske 7 px neben dem Pfosten (N2892).
+
+## Engstellen und Bildwünsche der Bots (3.12.2026, 0.3.81)
+
+- Felsplatte `dd6SteinFlach`: `kollision: false`, `ebene: "boden"` (Canyonpfad, Sternwarte, Felsbogen).
+- Kantine Ironwood: Gruppe `clubtisch3` eine Kachel nach rechts, Durchgang 16 px.
+- Cedar Creek (beide Fassungen): Laterne auf 41,16 mit Versatz und gespiegelt, Gehweg unter der
+  Bibliotheksecke frei. Gleiches Muster bei der Laterne 24,16 bleibt vorerst.
+- `rvPavillonAchteck`: Treppenrahmen [48,130,80,144], Masken mit `bauteilregeln` neu.
+- Gemini (Regel 7a, 5 Probeaufrufe): `n4PfahlhausVogel` mit Innenraum `pelikaninsel.pfahlhaus`
+  (Herr Vogel wohnt dort), Waschhalle mit Tür und Innenraum `wegIronwoodSilicon.waschhalle`
+  (Frau Wagner 6 bis 13 Uhr dort, danach Kasse Rasthaus, Ink `{amplatz:…}`), `sb9Plattenregal`
+  im Plattenladen.
+- `durchgangsrichtung.py`: Ein Feld unter, über oder neben dem Bild zählt zu dieser Seite des
+  Gebäudes (breite Gebäude mit Tür am Rand).
+

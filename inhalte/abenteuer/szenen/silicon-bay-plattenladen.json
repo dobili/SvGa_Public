@@ -2,7 +2,7 @@
   "karte": "siliconBay.plattenladen",
   "datei": "karten/silicon-bay-plattenladen.json",
   "art": "innen",
-  "beschreibung": "Davids Plattenladen VINYL RECORDS in der Altstadt von Silicon Bay, im Erdgeschoss des Ziegelhauses: dunkle Dielen, Backsteinwände, warmes Licht. Die Tür liegt rechts in der Südwand wie außen. An der Nordwand ein Fenster, eine Wand mit Instrumenten und zwei hohe Regale voller Plattenhüllen, davor rechts die Theke mit der Kasse, hinter der David steht. In der Westecke eine leuchtende Jukebox und ein Regal, in der Mitte ein Teppich und ein kleines Sofa zum Probehören, in der Südostecke Kisten mit neuen Platten.",
+  "beschreibung": "Davids Plattenladen VINYL RECORDS in der Altstadt von Silicon Bay, im Erdgeschoss des Ziegelhauses: dunkle Dielen, Backsteinwände, warmes Licht. Die Tür liegt rechts in der Südwand wie außen. An der Nordwand ein Fenster, eine Wand mit Instrumenten und zwei hohe Plattenregale voller Hüllen, oben je zwei Cover nach vorn, unten eine Plattenkiste (links in der Ecke ein Notenregal), davor rechts die Theke mit der Kasse, hinter der David steht. In der Westecke eine leuchtende Jukebox und ein Regal, in der Mitte ein Teppich und ein kleines Sofa zum Probehören, in der Südostecke Kisten mit neuen Platten.",
   "wand": "backstein",
   "boden": "holzDunkel",
   "raster": [
@@ -44,11 +44,11 @@
       "feld": [2, 5]
     },
     {
-      "moebel": "pd6Notenregal",
+      "moebel": "sb9Plattenregal",
       "feld": [8, 1]
     },
     {
-      "moebel": "pd6Notenregal",
+      "moebel": "sb9Plattenregal",
       "feld": [11, 1]
     },
     {

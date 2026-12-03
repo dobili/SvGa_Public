@@ -12572,6 +12572,66 @@
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
   },
+  "n4PfahlhausVogel": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [0, 0, 64, 32],
+        "hinweis": "Satteldach aus Dachpappe, Giebel zum Betrachter"
+      },
+      {
+        "typ": "schornstein",
+        "rahmen": [28, 0, 36, 12],
+        "hinweis": "Vogelhaus am First"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [4, 18, 60, 50],
+        "hinweis": "Giebelwand aus senkrechten Brettern"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [9, 31, 31, 44],
+        "hinweis": "breites Beobachtungsfenster"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [33, 29, 48, 52]
+      },
+      {
+        "typ": "sonstiges",
+        "rahmen": [7, 42, 18, 52],
+        "hinweis": "Fernrohr auf Stativ auf dem Deck"
+      },
+      {
+        "typ": "veranda",
+        "rahmen": [0, 50, 64, 62],
+        "hinweis": "Holzdeck vor der Tür mit Geländer, begehbar"
+      },
+      {
+        "typ": "treppe",
+        "rahmen": [32, 60, 50, 80],
+        "richtung": "unten",
+        "hinweis": "Treppe vom Deck hinunter auf den Steg"
+      },
+      {
+        "typ": "saeule",
+        "rahmen": [1, 62, 7, 80],
+        "hinweis": "Pfahl"
+      },
+      {
+        "typ": "saeule",
+        "rahmen": [18, 62, 24, 80],
+        "hinweis": "Pfahl"
+      },
+      {
+        "typ": "saeule",
+        "rahmen": [58, 62, 63, 80],
+        "hinweis": "Pfahl"
+      }
+    ],
+    "geprueft": "Claude, Ansicht 3.12.2026 (Gemini B1)"
+  },
   "n5Sternwarte": {
     "bauteile": [
       {
@@ -25276,10 +25336,15 @@
       {
         "typ": "wand",
         "rahmen": [104, 58, 190, 112],
-        "hinweis": "Waschhalle mit offener Einfahrt und Bürsten"
+        "hinweis": "Waschhalle: offene Einfahrt mit Bürsten links (nicht begehbar, die Anlage steht darin), Personaltür rechts"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [160, 82, 178, 112],
+        "hinweis": "graue Personaltür mit Fenster und Lampe, Eingang zur Waschhalle"
       }
     ],
-    "geprueft": "Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)"
+    "geprueft": "Claude, Ansicht 3.12.2026 (Wand der Waschhalle aus Gemini B2)"
   },
   "sa01Vinyl": {
     "bauteile": [

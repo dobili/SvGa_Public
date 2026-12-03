@@ -1,0 +1,101 @@
+{
+  "karte": "pelikaninsel.pfahlhaus",
+  "datei": "karten/pelikaninsel-pfahlhaus.json",
+  "art": "innen",
+  "beschreibung": "Das Pfahlhaus des Vogelbeobachters Herr Vogel auf der Pelikaninsel, das grüne Haus mit dem Fernrohr auf dem Deck am südlichen Steg: ein einziger Raum, 9 × 6 Kacheln (Pfahlhaus außen 4 breit, R065). Holzwände, Dielen. Links an der Nordwand der Kanonenofen mit Brennholz, in der Mitte das große Fenster zum Wasser, durch das er die Pelikane auf den Pfählen zählt, daneben die Seekarte der Bucht, rechts das Bett mit dem Kopf an der Ostwand. In der Mitte der runde Tisch mit dem Brett, auf dem er Endspiele nachspielt, davor sein Ohrensessel. An der Ostwand ein Regal mit Vogelbüchern und Zählheften, in der Ecke eine Pflanze. Die Tür liegt in der Südwand rechts der Mitte, wie außen über der Treppe zum Steg.",
+  "wand": "holz",
+  "boden": "dielen",
+  "raster": [
+    "###########",
+    "###########",
+    "###########",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "######.####"
+  ],
+  "objekte": [
+    {
+      "moebel": "ld11Kanonenofen",
+      "feld": [1, 1]
+    },
+    {
+      "moebel": "cc4Holzstapel",
+      "feld": [2, 2]
+    },
+    {
+      "moebel": "wzFenster",
+      "feld": [4, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "mf2Weltkarte",
+      "feld": [6, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "rv5BettKopfRechts",
+      "feld": [7, 2]
+    },
+    {
+      "moebel": "sc27OhrensesselBlickRechts",
+      "feld": [2, 5],
+      "zu": "tisch"
+    },
+    {
+      "moebel": "mf2Rundtisch",
+      "feld": [4, 5],
+      "id": "tisch"
+    },
+    {
+      "moebel": "mf2SchachbrettFiguren",
+      "auf": "tisch",
+      "versatz": [0, 5]
+    },
+    {
+      "moebel": "pd6Regal",
+      "feld": [8, 5]
+    },
+    {
+      "moebel": "cc4PflanzeK",
+      "feld": [1, 7]
+    },
+    {
+      "moebel": "cc8TuerSuedHolz",
+      "feld": [6, 9],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "cc4Fussmatte",
+      "feld": [6, 8],
+      "versatz": [0, 9],
+      "ebene": -2
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [6, 8],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "pfahlhausAusgang",
+      "feld": [6, 9]
+    }
+  ],
+  "figuren": [
+    {
+      "name": "botHerrVogel",
+      "feld": [5, 4],
+      "blick": "unten"
+    }
+  ],
+  "zustand": ["neu", "gebraucht", "alt"],
+  "stil": ["klassisch", "laendlich", "rustikal", "einfach", "modern", "industrie", "natur", "schule", "maritim"]
+}

@@ -2,8 +2,9 @@ Stand: 3.12.2026, abends (Haupt-Chat): **0.3.83: Figuren auf Stegen zwischen den
 
 - Statisten, Kartenfiguren, Begleiter und Wartende stehen und gehen auf Stegen am Standpunkt
   (standlage.ts, gefolgebahn.ts, stegfiguren.test.ts); Juno nimmt die andere Bahn.
-- Offen: Beim Gehen nach links auf der unteren Bahn der Eisenbrücke sieht man vom Helden nur den
-  Kopf (er wirkt etwa 8 px tiefer als im Stand; Laufhilfe oder Tiefe des Helden).
+- 0.3.84: Laufhilfe zieht den Helden zum Standpunkt statt zur Kachelmitte (Eisenbrücke untere
+  Bahn beim Gehen sichtbar, laufhilfe.ts); begleitende Kamera im Spiel geprüft (Kantine,
+  Clubraum: weich hin, begleitet, weich zurück); Ink-Leser trennt else-Zweige (inkfluss.py).
 
 Stand: 3.12.2026, nachmittags (Haupt-Chat): **0.3.82: Stege, begleitende Kamera, Gehdauer.**
 

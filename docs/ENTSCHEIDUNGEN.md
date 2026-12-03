@@ -8489,3 +8489,11 @@ wenn etwas nicht passt.
 - Statisten, Kartenfiguren, Begleiter und Wartende stehen seit 0.3.83 auf dem Standpunkt aus
   `standlage.ts` (`kachelpunkt`, `punktZwischen`); Begleiter nehmen auf zweibahnigen Stegen die
   andere Bahn (`gefolgebahn.ts`), Tiefe nach der Regel des Helden (`tiefeIn`).
+
+## Laufhilfe nach dem Standpunkt (3.12.2026, 0.3.84)
+
+- `laufhilfe.ts` (`querziel`, `ruhelage`): Die Ruhelage quer zur Laufrichtung ist der Standpunkt
+  der Kachel aus `standlage.ts`, nicht die Kachelmitte; vorher schob sie den Helden auf der unteren
+  Bahn der Eisenbrücke beim Gehen 8 px ins Geländer.
+- Begleitende Kamera im Spiel geprüft (Kantine Ironwood, Clubraum Maple Falls), ohne Befund.
+

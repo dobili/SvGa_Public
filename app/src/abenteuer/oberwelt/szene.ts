@@ -314,13 +314,13 @@ export class Oberweltszene extends Phaser.Scene {
     const frei = this.laufen && this.pause === 0 ? gewuenscht : null;
     const zug = gefuehrt === undefined ? frei : gefuehrt && { richtung: gefuehrt, blick: gefuehrt };
     this.geht = zug !== null;
-    const koerper = this.held.body as Phaser.Physics.Arcade.Body;
-    koerper.setVelocity(0, 0);
+    (this.held.body as Phaser.Physics.Arcade.Body).setVelocity(0, 0);
     this.zeigeHeld(zug);
     if (zug) {
       this.blick = zug.blick;
       const tempo = TEMPO * (this.daten.tempofaktor ?? 1) * this.gangart.faktor();
-      bewegeHeld(this.held, zug.richtung, tempo, delta, KACHEL, this.sperren.zelle);
+      const { zelle, stand } = this.sperren;
+      bewegeHeld(this.held, zug.richtung, tempo, delta, KACHEL, zelle, stand.punkt);
     }
     const richtung = zug?.blick ?? null;
     if (!this.held.getData(LIEGT)) setzeHeldtiefe(this.held, this.tiefen, KACHEL); // liegend: Führung

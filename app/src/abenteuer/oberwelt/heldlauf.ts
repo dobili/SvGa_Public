@@ -15,6 +15,7 @@ import { geschwindigkeit, istSchraege, type Achtrichtung } from "./achtrichtung"
 import { tiefeReicht } from "./koerpertiefe";
 import { querziel } from "./laufhilfe";
 import { schraegschritt } from "./schraeglauf";
+import type { Punktabfrage } from "./standlage";
 import { zielErreicht, type Tippschritt } from "./tippschritt";
 
 type Richtung = Tippschritt["richtung"];
@@ -43,16 +44,19 @@ export function tippRichtung(
  * Laufhilfe: Beim Gehen rückt der Held quer zur Richtung sanft zur Mitte seiner Kachel, damit er
  * an Ecken von Möbeln und Wänden nicht hängen bleibt (auf dem Handy trifft man selten genau);
  * vor einer schmalen Lücke neben der Mitte bis zu 4 Pixel daneben (laufhilfe.ts, Editor 1.6).
+ * Mit `punkt` (Standpunkt, standlage.ts) ist die Mitte der Standpunkt der Kachel: auf Stegen
+ * zwischen den Geländern statt mit dem Fuß im vorderen Geländer (Befund Eisenbrücke, 3.12.2026).
  */
 export function rueckeZurMitte(
   held: Phaser.Physics.Arcade.Sprite,
   richtung: Richtung,
   kachel: number,
   zellfrei: (x: number, y: number) => boolean,
+  punkt?: Punktabfrage,
 ): void {
   const quer = richtung === "oben" || richtung === "unten" ? "x" : "y";
   const koerper = (held.body as Phaser.Physics.Arcade.Body).center;
-  const abstand = querziel(koerper, richtung, kachel, zellfrei) - koerper[quer];
+  const abstand = querziel(koerper, richtung, kachel, zellfrei, punkt) - koerper[quer];
   held[quer] += Math.sign(abstand) * Math.min(Math.abs(abstand), MITTENSCHRITT);
 }
 
@@ -62,7 +66,8 @@ const MS_JE_SEKUNDE = 1000;
  * Setzt die Geschwindigkeit des Helden für ein Bild in einer der acht Richtungen.
  * Geradeaus mit Laufhilfe (rueckeZurMitte); schräg normiert, an Wänden rutschend und in Durchlässe
  * von Körperbreite einrastend (schraeglauf.ts). Eingaben: Held, Richtung, Tempo in Kartenpixeln je
- * Sekunde, Dauer des Bildes in Millisekunden, Kachelgröße, Abfrage „Zelle frei?“ (4 Pixel).
+ * Sekunde, Dauer des Bildes in Millisekunden, Kachelgröße, Abfrage „Zelle frei?“ (4 Pixel),
+ * optional der Standpunkt der Kacheln (standlage.ts) als Ziel der Laufhilfe.
  * Beispiel: rechtsOben bei 56 im Freien → (39,6; −39,6); an einer Wand oben → (56, 0).
  */
 export function bewegeHeld(
@@ -72,10 +77,11 @@ export function bewegeHeld(
   delta: number,
   kachel: number,
   zellfrei: (x: number, y: number) => boolean,
+  punkt?: Punktabfrage,
 ): void {
   const koerper = held.body as Phaser.Physics.Arcade.Body;
   if (!istSchraege(richtung)) {
-    rueckeZurMitte(held, richtung, kachel, zellfrei);
+    rueckeZurMitte(held, richtung, kachel, zellfrei, punkt);
     const v = geschwindigkeit(richtung, tempo);
     koerper.setVelocity(v.x, v.y);
   } else {
@@ -85,7 +91,7 @@ export function bewegeHeld(
       const { achse, wert } = schritt.einrasten;
       held[achse] += wert - koerper.center[achse];
     }
-    if (schritt.rutscht) rueckeZurMitte(held, schritt.rutscht, kachel, zellfrei);
+    if (schritt.rutscht) rueckeZurMitte(held, schritt.rutscht, kachel, zellfrei, punkt);
     koerper.setVelocity(schritt.vx, schritt.vy);
   }
   halteVorEngstelle(held, koerper, delta, zellfrei);

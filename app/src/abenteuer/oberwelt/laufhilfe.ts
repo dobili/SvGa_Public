@@ -11,11 +11,16 @@
  * Seit dem 30.11.2026 ist der Körper ein Fußstreifen von 12 × 4 Pixeln (heldkoerper.ts): Quer und
  * längs gelten deshalb verschiedene halbe Maße, und die Ruhelage seiner Mitte liegt in y nicht auf
  * der Kachelmitte, sondern im untersten Zellstreifen der Kachel.
- * Abhängigkeiten: heldkoerper.ts.
+ * Seit dem 3.12.2026 ist die Ruhelage der Standpunkt der Kachel (standlage.ts), wenn die Szene ihn
+ * mitgibt: Auf der unteren Bahn der Eisenbrücke (wegRivertonIronwood.bruecke) steht der Held 8 Pixel
+ * über der Kachelmitte; die Laufhilfe zog ihn beim Gehen zur Kachelmitte zurück, mit dem Fuß ins
+ * vordere Geländer, und man sah nur noch seinen Kopf (Befund 3.12.2026).
+ * Abhängigkeiten: heldkoerper.ts, standlage.ts (kachelpunkt).
  * Beispiel: Kachel 6 (96..112) mit gesperrtem rechten Viertel (108..112) vor dem Helden, Mitte 104 →
  * Ziel 102 (Körper 96..108).
  */
-import { KOERPER_HALB, KOERPER_HOEHE, KOERPER_MITTE } from "./heldkoerper";
+import { KOERPER_HALB, KOERPER_HOEHE, KOERPER_MITTE, KOERPER_OBEN } from "./heldkoerper";
+import { kachelpunkt, type Punktabfrage } from "./standlage";
 
 /** Halbe Höhe des Fußstreifens in Pixeln. */
 const HALBE_HOEHE = KOERPER_HOEHE / 2;
@@ -29,30 +34,55 @@ type Richtung = "oben" | "unten" | "links" | "rechts";
 /**
  * Die Querlage, zu der der Held rücken soll (x beim Gehen nach oben oder unten, sonst y).
  * Eingaben: Mitte des Körpers in Pixeln, Laufrichtung, Kachelgröße, Abfrage „ist diese Zelle frei?“
- * (Zellen von 4 Pixeln). Ausgabe: die Ruhelage (x: Kachelmitte; y: Mitte des Fußstreifens, wenn der
- * Punkt der Figur auf der Kachelmitte steht), wenn der Körper dort vor sich frei hat, sonst die
- * nächste Lage höchstens 4 Pixel daneben, die frei ist; ohne solche wieder die Ruhelage.
- * Sonderfall: Ohne Sperren vor dem Helden ändert sich nichts gegenüber der alten Laufhilfe.
+ * (Zellen von 4 Pixeln), optional die Abfrage des Standpunkts (standlage.ts, Standlagen.punkt).
+ * Ausgabe: die Ruhelage (der Standpunkt der Kachel, ohne Abfrage x: Kachelmitte, y: Mitte des
+ * Fußstreifens, wenn der Punkt der Figur auf der Kachelmitte steht), wenn der Körper dort vor sich
+ * frei hat, sonst die nächste Lage höchstens 4 Pixel daneben, die frei ist; ohne solche wieder die
+ * Ruhelage.
+ * Sonderfall: Ohne Sperren vor dem Helden ändert sich nichts gegenüber der alten Laufhilfe; auf ganz
+ * freien Kacheln ist der Standpunkt die Kachelmitte.
+ * Beispiel (Steg): untere Bahn, Standpunkt 8 Pixel über der Kachelmitte → Ziel dort, nicht die Mitte.
  */
 export function querziel(
   mitte: { readonly x: number; readonly y: number },
   richtung: Richtung,
   kachel: number,
   frei: (zx: number, zy: number) => boolean,
+  punkt?: Punktabfrage,
 ): number {
   const senkrecht = richtung === "oben" || richtung === "unten";
-  const quer = senkrecht ? mitte.x : mitte.y;
   const passt = (q: number): boolean => passtVor(mitte, richtung, q, frei);
-  // Ruhelage der Körpermitte: in x die Kachelmitte, in y die Mitte des Fußstreifens, wenn der Punkt
-  // auf der Kachelmitte steht. Die Kachel zählt nach dem Punkt (Körpermitte minus Versatz), sonst
-  // zöge die Hilfe den Helden schon 2 Pixel unter der Ruhelage eine ganze Kachel tiefer.
-  const versatz = senkrecht ? 0 : KOERPER_MITTE;
-  const kachelmitte = Math.floor((quer - versatz) / kachel) * kachel + kachel / 2 + versatz;
-  if (passt(kachelmitte)) return kachelmitte;
+  const ruhe = ruhelage(mitte, senkrecht, kachel, punkt);
+  if (passt(ruhe)) return ruhe;
   for (let d = 1; d <= SPIEL; d++) {
-    for (const q of [kachelmitte - d, kachelmitte + d]) if (passt(q)) return q;
+    for (const q of [ruhe - d, ruhe + d]) if (passt(q)) return q;
   }
-  return kachelmitte;
+  return ruhe;
+}
+
+/**
+ * Ruhelage der Körpermitte quer zur Laufrichtung: der Standpunkt der Kachel, ohne Abfrage in x die
+ * Kachelmitte, in y die Mitte des Fußstreifens über der Kachelmitte. In y kommen zwei Kacheln in
+ * Frage, die des Punkts (Körpermitte minus Versatz des Fußstreifens) und die des Fußstreifens
+ * (heldkoerper.ts, fusskachel); es gilt die nähere Ruhelage, bei Gleichstand die der Fußkachel.
+ * Warum: Nach dem Punkt allein zöge die Hilfe den Helden schon 2 Pixel über seinem Standpunkt
+ * oben auf einer Kachel (untere Stegbahn) auf die Bahn darüber; nach dem Fuß allein schon 4 Pixel
+ * unter der Kachelmitte eine Kachel tiefer.
+ * Beispiel: Körpermitte (24, 62), Kachel 16, ohne Abfrage, waagerecht → 62.
+ */
+function ruhelage(
+  mitte: { readonly x: number; readonly y: number },
+  senkrecht: boolean,
+  kachel: number,
+  punkt: Punktabfrage | undefined,
+): number {
+  const x = Math.floor(mitte.x / kachel);
+  const oben = mitte.y - KOERPER_MITTE;
+  const reihen = [Math.floor((oben + KOERPER_OBEN) / kachel), Math.floor(oben / kachel)];
+  const lagen = reihen.map((y) => kachelpunkt(punkt, { x, y }, kachel));
+  if (senkrecht) return lagen[0]?.x ?? mitte.x;
+  const quer = lagen.map((p) => p.y + KOERPER_MITTE);
+  return quer.reduce((beste, q) => (Math.abs(q - mitte.y) < Math.abs(beste - mitte.y) ? q : beste));
 }
 
 /**

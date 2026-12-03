@@ -55,7 +55,7 @@ from pipeline.abenteuer.engstelle import (
     an_sperre_darueber,
     stellplaetze,
 )
-from pipeline.abenteuer.gelaendertiefe import gelaender_falsch
+from pipeline.abenteuer.gelaendertiefe import gelaender_befund
 from pipeline.abenteuer.heldtiefe import (
     BILD_HALB,
     BILD_OBEN,
@@ -163,7 +163,7 @@ class Zbefund:
 
     szene: str
     name: str
-    art: str  # „darauf“ (über dem Helden), „dahinter“, „gelaender“ (unter ihm), „aufsatz“ (fehlt)
+    art: str  # „darauf“, „dahinter“, „gelaender“ (unter ihm), „deckt“ (zu viel), „aufsatz“ (fehlt)
     stellen: int
     beispiel: tuple[int, int]
 
@@ -173,6 +173,7 @@ class Zbefund:
             "darauf": "liegt über dem Helden, der darauf steht",
             "dahinter": "liegt unter dem Helden, der dahinter steht",
             "gelaender": "hat ein Geländer vor dem Helden auf dem Deck, das unter ihm liegt",
+            "deckt": "hat ein Geländer vor dem Helden auf dem Deck, das mehr als seine Füße deckt",
         }.get(self.art, "ohne seinen Aufsatz an der Stelle (Katalog aufsaetze, aufsaetze.py)")
         return f"{self.szene}: {self.name} {was} ({self.stellen} Stellen, etwa bei {self.beispiel})"
 
@@ -300,9 +301,9 @@ def pruefe_stueck(
         falsch = darauf_falsch(stueck, angabe, innen, held, betreten, deck[3])
         if falsch:
             return ("darauf", falsch)
-        falsch = gelaender_falsch(stueck, angabe, innen, held.tiefe) if betreten else []
-        if falsch:
-            return ("gelaender", falsch)  # gelaendertiefe.py
+        befund = gelaender_befund(stueck, angabe, innen, held.tiefe) if betreten else None
+        if befund:
+            return befund  # gelaendertiefe.py: Geländer darunter oder deckt mehr als die Füße
     if betreten or angabe.get("art") not in AUFRECHTE_ARTEN or geprueft:
         return None
     # Wer mit dem Fuß an einer Sperre direkt darüber steht (an der Wand, unter der Bank), steht davor.

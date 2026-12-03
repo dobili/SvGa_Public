@@ -1,6 +1,6 @@
 """Tests für pipeline/abenteuer/bauteilregeln.py (Regel 10.95, Bauteile):
 Körper sperrt seinen Grundriss, Dach verdeckt nur, Treppen begehbar mit Wangen, Absatz mit Mauer vorn,
-Tür als Zugang, Bodenebene für Stege,
+Tür als Zugang, Bodenebene für Stege, Geländer vorn am Steg sperrt bis knapp unter die Oberkante,
 von Hand geht vor Gemini. Beispiel ist die Schule (mf4Schule), an der Treppen und Mauer vertauscht waren.
 """
 
@@ -8,6 +8,7 @@ from pipeline.abenteuer.bauteilausgabe import katalogfelder, pixelklassen
 from pipeline.abenteuer.bauteilpruefung import nachbessern, verdacht
 from pipeline.abenteuer.bauteilregeln import (
     ableiten,
+    gelaender_vorn,
     koerper,
     liegt_an,
     richtung,
@@ -80,6 +81,23 @@ def test_steg_mit_gelaender_liegt_auf_der_bodenebene():
     )
     assert erg.ebene == "boden"
     assert erg.sortierlinie is None
+
+
+def test_gelaender_vorn_am_steg_sperrt_bis_knapp_unter_die_oberkante():
+    # Befund N2890 (2.12.2026): Auf der unteren Bahn stand der Held mit den Füßen im gezeichneten
+    # Geländer und war bis zum Kopf verdeckt. Das Geländer vorn sperrt jetzt ab seiner Oberkante.
+    steg = {"typ": "bruecke", "rahmen": [0, 0, 64, 32]}
+    hinten = {"typ": "gelaender", "rahmen": [0, 0, 64, 8]}
+    vorn = {"typ": "gelaender", "rahmen": [0, 24, 64, 32]}
+    assert gelaender_vorn(vorn, [steg, hinten, vorn]) == [0, 24, 64, 32]
+    assert gelaender_vorn(hinten, [steg, hinten, vorn]) is None  # hinten: nur der Fuß
+    erg = ableiten([steg, hinten, vorn])
+    assert {y for _, y in erg.sperre} == {1, 6, 7}
+    # Oberkante zwischen zwei Zellen (ws5Steg6): ab der nächsten Zelle, die Füße höchstens 2 px gedeckt.
+    schraeg = {"typ": "gelaender", "rahmen": [0, 22, 64, 32]}
+    assert gelaender_vorn(schraeg, [steg, schraeg]) == [0, 24, 64, 32]
+    # Ohne Deck (Geländer an der Treppe, Zaun) bleibt es beim schmalen Fuß.
+    assert gelaender_vorn(vorn, [vorn]) is None
 
 
 def test_treppe_ohne_richtung_oeffnet_sich_vom_absatz_weg():

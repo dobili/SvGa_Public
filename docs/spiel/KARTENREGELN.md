@@ -151,6 +151,14 @@ privaten Repository) werden verbaut; ihre Angaben steuern die Regeln.
    nur, wenn der Körper an der Grenze frei ist (nicht über das Geländer). Die Pipeline rechnet gleich
    (`durchgang.betretbare_kacheln`: Eingangsgang, Standorte). Eine Brücke, deren Fahrbahn man von
    der Seite betritt, lässt sie in der Maske über die Widerlager offen (`wr9EisenbrueckeHoch`).
+   Das Geländer vorn an einem Deck (Steg, Brücke) sperrt bis höchstens 3 Pixel unter seine Oberkante
+   (`bauteilregeln.gelaender_vorn`, Befund N2890, 3.12.2026): Mit nur dem schmalen Fuß stand der Held auf
+   der unteren Bahn mit den Füßen im gezeichneten Geländer, das als Teilbereich über ihm liegt, und man
+   sah nur seinen Kopf. Jetzt deckt das Geländer höchstens seine Füße; die Z-Prüfung meldet „Geländer
+   deckt“ (`gelaendertiefe.gelaender_deckt`). Gleiches gilt für die Kante einer Bühne und den vorderen
+   Handlauf einer Treppe (`ca7Buehne`, `gt27SaloonTreppe`). Die Eisenbrücke (`wr9EisenbrueckeHoch`)
+   liegt mit `versatz` [0, 12] so, dass ihre Fahrbahn (Bildpixel 20 bis 44) auf den Brückenkacheln
+   des Rasters liegt; vorher lief der Held auf den Kacheln unter der Fahrbahn im Fachwerk vorn.
 
 ## 7. Bilder (Katalog)
 
@@ -1636,7 +1644,9 @@ Dachboden liegt unter dem Helden, wenn er sie betritt. Erweitert 10.88, ersetzt 
   seiner Oberkante) unter ihm. Eine Ebene aus dem Karteneditor (Tiefe 1 + Ebene) bleibt eine eigene
   Tiefe, das Bild ganz. Die Z-Prüfung meldet „Geländer darunter“ (`gelaendertiefe.py`): Held auf
   einem Bild, das man betritt, eine Sperrzelle der `maske_fein` (auch ohne Kollision) in den Spalten
-  seines Fußkörpers reicht bis eine Kachel unter seine Füße, und ihr Bildteil liegt unter ihm.
+  seines Fußkörpers reicht bis eine Kachel unter seine Füße, und ihr Bildteil liegt unter ihm. Und sie
+  meldet „Geländer deckt“: Held auf dem Deck (Sperre darüber und darunter), ein quer liegender
+  Teilbereich mit Linie über ihm beginnt mehr als 3 Pixel über seiner Fußlinie (6.14).
 - **Aufsätze flacher Bilder** (`aufsaetze`, Befund des Autors 2.12.2026: der Held stand auf dem
   Basketballkorb im Park von Maple Falls): Aufrechte Teile in einem flachen, deckenden Bild
   (Körbe im Spielfeld `mf6Basketballplatz`) liegen als eigene, freigestellte Bilder genau auf

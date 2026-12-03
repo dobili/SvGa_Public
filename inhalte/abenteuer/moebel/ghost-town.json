@@ -1961,15 +1961,15 @@
         "................",
         "................",
         "................",
-        "................",
+        "################",
         "################",
         "................",
         "................",
         "################",
         "################"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand, 28.11.2026 (Helfer C, Bild vergrößert angesehen)",
-      "maske": ["....", "....", "....", "####"],
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand, 28.11.2026 (Helfer C, Bild vergrößert angesehen); Zellreihe 10 dazu: der vordere Handlauf deckt die Füße höchstens knapp (Geländer deckt, N2890, 3.12.2026)",
+      "maske": ["....", "....", "####", "####"],
       "sortierlinie": 64,
       "boden_bereiche": [[0, 8, 64, 48]],
       "teilbereiche": [

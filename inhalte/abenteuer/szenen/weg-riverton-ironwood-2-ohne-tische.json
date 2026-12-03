@@ -175,7 +175,8 @@
   "objekte": [
     {
       "moebel": "wr9EisenbrueckeHoch",
-      "feld": [18, 48]
+      "feld": [18, 48],
+      "versatz": [0, 12]
     },
     {
       "moebel": "ri8Finkenzeichen",

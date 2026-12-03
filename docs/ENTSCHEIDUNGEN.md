@@ -8477,3 +8477,15 @@ wenn etwas nicht passt.
   der Held tritt auf dem Bahnsteig ihr gegenüber (38,9) statt 55 Felder außen herum.
 - **Cedar Creek:** Laterne 24,16 an den Bordstein (Feld 24,17, Versatz 13,−4, beide Fassungen);
   der einreihige Gehweg unter der Bibliothek ist frei (Lücke 20 px statt 8 px).
+
+## Geländer quer liegender Stege sperren bis knapp unter die Oberkante (3.12.2026, 0.3.82)
+
+- Ursache des verdeckten Helden auf der unteren Stegbahn: Das Geländer sperrte nur seinen 4 px
+  schmalen Fuß, der Held stand im gezeichneten Geländer. Regel `bauteilregeln.gelaender_vorn`
+  (`GELAENDER_KNAPP = 3`): Sperre vom Fuß bis 3 px unter die Oberkante; Katalog für cc7, cp7Steg,
+  ws5Steg6, wc5Steg3, mf11, wc11, iw8 neu geschrieben, wr9EisenbrueckeHoch, gt27SaloonTreppe und
+  ca7Buehne von Hand. Eisenbrücke mit `versatz [0,12]` auf die Brückenkacheln.
+- Dauerprüfung „deckt“ in konturkollision_tiefe (alter Katalog 20 Befunde, jetzt 0).
+- Offen: Statisten, Begleiter und Tagesablauf-Figuren stehen auf Stegkacheln in der Kachelmitte
+  statt auf dem Standpunkt aus `standlage.ts`.
+

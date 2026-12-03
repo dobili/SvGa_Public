@@ -21,6 +21,9 @@ ausschließlich), in ``katalog_korrekturen/bauteile.json``, von Claude am vergr�
 - **Fuß:** freistehende Wand, Sockel, Mauer, Zaun sperren nur ihren Bodenstreifen (FUSS Pixel unten);
   Geländer, Säule, Pflanze einen schmalen (FUSS_SCHMAL); Geländer, Zaun und Mauer, die hoch und
   schmal im Bild stehen, laufen in die Tiefe und sperren ganz; sonstiges die untere Hälfte.
+- **Geländer vorn an einem Deck** (Steg, Brücke; N2890, KARTENREGELN 6.14): sperrt sein ganzes Bild bis
+  auf GELAENDER_KNAPP Pixel unter der Oberkante. Mit nur dem schmalen Fuß stand der Held mit den
+  Füßen im gezeichneten Geländer, und der Teilbereich des Geländers deckte ihn bis zur Brust zu.
 - **Grundfläche:** ``massiv`` (Denkmal, Lok auf Sockel, Fels, Brunnenbecken von vorn) sperrt vom Fuß
   bis ``tiefe`` Pixel darüber (ohne Angabe die halbe Breite); ``flaeche`` (Becken, Sitzinsel,
   Brunnen von oben) sperrt den ganzen Rahmen; mit ``form: "ellipse"`` beide nur die Ellipse.
@@ -62,9 +65,11 @@ from pipeline.abenteuer.bauteilkanten import kanten, richtung, zugaenge
 from pipeline.abenteuer.bauteiltiefe import HALBE_KACHEL
 from pipeline.abenteuer.bauteiltypen import (
     BEGEHBAR,
+    DECKS,
     FUSS,
     FUSS_SCHMAL,
     FUSSTEILE,
+    GELAENDER_KNAPP,
     GRUNDFLAECHE,
     HOHE_WAND,
     KOERPERWAND,
@@ -201,6 +206,29 @@ def fussrahmen(teil: dict) -> Rahmen | None:
     return None
 
 
+def gelaender_vorn(teil: dict, teile: list[dict]) -> Rahmen | None:
+    """Die Sperre eines Geländers an der Vorderkante eines Decks (Steg, Brücke), sonst None.
+
+    Warum (Befund N2890, 2.12.2026): Ein Geländer sperrt sonst nur seinen schmalen Fuß (FUSS_SCHMAL).
+    Auf der unteren Bahn eines quer liegenden Stegs stand der Held dann mit den Füßen im gezeichneten
+    Geländer; dessen Teilbereich (Linie am Fuß) liegt über ihm und deckte Beine und Rumpf, man sah nur
+    den Kopf. Regel: Das Geländer sperrt von GELAENDER_KNAPP Pixeln unter seiner Oberkante (auf eine
+    Zelle abgerundet) bis zu seinem Fuß; es deckt die Füße des Helden höchstens knapp.
+    Erkannt: quer liegendes Geländer (nicht in die Tiefe), waagerecht über einem Deck, sein Fuß an
+    dessen Unterkante (höchstens NAEHE darüber), seine Oberkante unter der des Decks (nicht hinten).
+    Beispiel: cc7Fussbruecke, Deck [0,0,112,32], Geländer vorn [0,24,112,32] → [0,24,112,32];
+    ws5Steg6, Geländer [0,22,96,32] → [0,24,96,32] (deckt die Füße 2 Pixel).
+    """
+    x0, y0, x1, y1 = teil["rahmen"]
+    if teil["typ"] != "gelaender" or y1 - y0 >= LINIE_VERHAELTNIS * (x1 - x0):
+        return None
+    for deck in (d["rahmen"] for d in teile if d["typ"] in DECKS):
+        if spannen(teil["rahmen"], deck) and y1 >= deck[3] - NAEHE and y0 > deck[1]:
+            oben = (y0 + GELAENDER_KNAPP) // ZP * ZP
+            return [x0, min(oben, y1 - ZP), x1, y1]
+    return None
+
+
 def grundzellen(teil: dict) -> set[Zelle]:
     """Die Sperre eines ``massiv`` oder einer ``flaeche``: Grundfläche in Draufsicht.
 
@@ -243,7 +271,7 @@ def ableiten(teile: list[dict], deckend: set[Zelle] | None = None) -> Ableitung:
     erg.sperre -= erg.boden
     erg.sperre |= kanten(teile, erg.koerper)
     for t in (t for t in teile if t["typ"] in SCHMAL):
-        erg.sperre |= zellen(fussrahmen(t) or t["rahmen"])
+        erg.sperre |= zellen(gelaender_vorn(t, teile) or fussrahmen(t) or t["rahmen"])
     flaechen = set()
     for t in (t for t in teile if t["typ"] in GRUNDFLAECHE):
         erg.sperre |= grundzellen(t)

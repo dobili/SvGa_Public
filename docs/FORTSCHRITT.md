@@ -1,3 +1,10 @@
+Stand: 3.12.2026, nachmittags (Haupt-Chat): **0.3.82: Stege, begleitende Kamera, Gehdauer.**
+
+- Held auf der unteren Stegbahn sichtbar (Geländer sperren bis knapp unter die Oberkante, Prüfung
+  „deckt“); offener Punkt „Teilbereiche an flachen Bildern“ damit erledigt.
+- Begleitende Kamera bei wartenden Wegen (Vorschlag des Autors), Werkzeug gehdauer.py, N2894.
+- Offen: Figuren auf Stegen in der Kachelmitte statt am Standpunkt (standlage.ts).
+
 Stand: 3.12.2026, nachmittags (Helfer, nicht committet): **Gehdauer im Gespräch, begleitende Kamera.**
 
 - Vorschlag des Autors: Wartet „Weiter“ auf eine gehende Figur, begleitet die Kamera sie und kehrt

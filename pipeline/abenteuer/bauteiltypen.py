@@ -41,6 +41,10 @@ RUECKEN = K  # hinter dem First: eine Kachel, in der der Held verdeckt steht
 SCHWELLE = ZP  # die Tür ist ab einer Zelle über ihrer Unterkante Zugang
 TUER_HOEHE = K  # Unterkante der Tür höchstens so weit über dem Fuß des Körpers: Zugang
 LINIE_VERHAELTNIS = 2  # Höhe ≥ 2 × Breite: Geländer oder Zaun in die Tiefe
+DECKS = {"steg", "bruecke"}  # Decks mit Geländer vorn (Steg, Brücke; KARTENREGELN 6.14)
+# So viele Pixel darf ein Geländer vorn am Deck die Füße des Helden höchstens decken (weniger als eine
+# Zelle): Es sperrt ab dieser Höhe unter seiner Oberkante (bauteilregeln.gelaender_vorn, N2890).
+GELAENDER_KNAPP = 3
 GEGENSEITE = {"unten": "oben", "oben": "unten", "links": "rechts", "rechts": "links"}
 QUER, LAENGS = ("links", "rechts"), ("oben", "unten")
 NACHBARSEITEN = {"unten": QUER, "oben": QUER, "links": LAENGS, "rechts": LAENGS}

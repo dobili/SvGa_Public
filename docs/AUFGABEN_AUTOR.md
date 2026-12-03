@@ -54,6 +54,15 @@ Bildschirmfoto. Du musst nicht alles auf einmal schicken.
 
 ### Spiel: Start, Hauptmenü und Spielstände
 
+- [ ] N2894. **Stege, wartende Wege, Laterne (3.12.2026, 0.3.82):** Auf der unteren Bahn quer
+      liegender Stege und Brücken (Cedar Creek, Raststätte, Maple Falls, Zedernwald, Pinewood,
+      Eisenbrücke) siehst du den Helden jetzt ganz; das vordere Geländer deckt höchstens die
+      Füße. Die Eisenbrücke liegt 12 px tiefer, damit die Fahrbahn stimmt. Dein Vorschlag ist
+      umgesetzt: Musst du im Gespräch auf eine laufende Figur warten, schwenkt die Kamera auf sie
+      und begleitet sie. Lange Wartewege (Victor in Silicon Bay, Mama und Held in der Kantine,
+      Pruitt, Bahndamm, Coach und Sam) sind kürzer oder laufen nebenbei. Die zweite Laterne an
+      der Bibliothek in Cedar Creek steht am Bordstein. Schon umgesetzt, Widerspruch genügt.
+      **Antwort:** „N2894 ok“ oder was nicht passt.
 - [ ] N2857. **Porträt des Helden im Hauptmenü (29.11.2026):** „Fortsetzen“, die Ladeliste und die
       Wahl Held oder Heldin zeigen jetzt ein Porträt im Gemini-Stil statt der kleinen Spielfigur.
       Die Heldin hat beide Augen frei (beim Standbild hängt der Pony über einem Auge; mit

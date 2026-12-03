@@ -15976,12 +15976,12 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 280
+       "value": 1
       },
       {
        "name": "kollision",
        "type": "bool",
-       "value": true
+       "value": false
       }
      ]
     },

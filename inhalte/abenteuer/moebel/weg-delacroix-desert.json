@@ -266,20 +266,13 @@
       "quelle": "spiel/eigene/stein_flach_rot.png",
       "breite": 48,
       "hoehe": 32,
-      "kollision": true,
+      "kollision": false,
       "art": "stein",
       "zustand": "alt",
       "stil": "natur",
-      "maske_fein": [
-        "............",
-        "............",
-        "............",
-        "............",
-        ".###########",
-        "############",
-        ".##########.",
-        "............"
-      ]
+      "ebene": "boden",
+      "begehbar": true,
+      "begehbar_grund": "flache Felsplatte, kniehoch: man steigt hinauf (Spieler-Durchlauf 2.12.2026, H1: die Sperre ließ die Oberseite frei, der Held stand darauf und wurde hinter ihr gezeichnet)"
     },
     "dd6Geierkreis": {
       "quelle": "spiel/eigene/geierkreis.png",

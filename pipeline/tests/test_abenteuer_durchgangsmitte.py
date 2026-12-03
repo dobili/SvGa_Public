@@ -23,11 +23,22 @@ def test_jeder_durchgang_ist_mittig_betretbar():
 
 
 def test_pavillon_vor_der_behebung_wird_gemeldet():
-    """pavillonEingang auf (41, 53): Der rechte Pfosten der Treppe ragt in die Kachel."""
+    """pavillonEingang auf (41, 53) mit der alten Treppenmaske: Der rechte Pfosten ragt in die Kachel.
+
+    Die alte Maske hatte die rechte Wange in Zelle 26 statt am gezeichneten Pfosten (Zellen 27 und
+    28, seit 3.12.2026); der Test setzt sie wieder, damit er den damaligen Fehler nachstellt.
+    """
     szene = _szene("riverton-aussen")
     for a in szene["ausloeser"]:
         if a["name"] == "pavillonEingang":
             a["feld"] = [41, 53]
+    pavillon = next(o for o in szene["objekte"] if o["moebel"] == "rvPavillonAchteck")
+    pavillon["maske_fein"][-6:] = [
+        ".........##########.......###########...........",
+        "...........########.......########..............",
+        "...........########.......########..............",
+        *[".................##.......#....................."] * 3,
+    ]
     befunde = pruefe_szene("riverton-aussen", szene, lade_moebel())
     assert any("pavillonEingang auf 41,53" in b for b in befunde)
 

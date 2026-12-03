@@ -18128,9 +18128,9 @@
       },
       {
         "typ": "treppe",
-        "rahmen": [50, 130, 78, 144],
+        "rahmen": [48, 130, 80, 144],
         "richtung": "unten",
-        "hinweis": "Stufe am Eingang, führt zum Betrachter hinunter"
+        "hinweis": "Stufe am Eingang, führt zum Betrachter hinunter; Wangen sind die beiden Pfosten (x 48 bis 51 und 77 bis 80), Spieler-Durchlauf 3.12.2026: mit [50, 78) lag die rechte Wange in Zelle 18, 4 px links vom gezeichneten Pfosten"
       }
     ],
     "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Geländer als schräge Stücke, Boden als Schwelle 28.11.2026 (Rollout Akt 2: die breiten Geländerrahmen sperrten nur ihren leeren Fuß, man kam seitlich hinein)"

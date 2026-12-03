@@ -600,7 +600,9 @@
     },
     {
       "moebel": "mfLaterne",
-      "feld": [40, 16]
+      "feld": [41, 16],
+      "versatz": [4, 0],
+      "spiegeln": true
     },
     {
       "moebel": "mf2Zeder",

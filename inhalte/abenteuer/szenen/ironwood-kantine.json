@@ -907,21 +907,21 @@
     },
     {
       "moebel": "rv5Teppich",
-      "feld": [30, 10]
+      "feld": [31, 10]
     },
     {
       "moebel": "cc6TischDunkel",
-      "feld": [31, 11],
+      "feld": [32, 11],
       "id": "clubtisch3"
     },
     {
       "moebel": "wzStuhlRechts",
-      "feld": [30, 11],
+      "feld": [31, 11],
       "zu": "clubtisch3"
     },
     {
       "moebel": "mf3StuhlDunkelLinks",
-      "feld": [33, 11],
+      "feld": [34, 11],
       "zu": "clubtisch3"
     },
     {

@@ -114,6 +114,13 @@ export function versionscode(version: string): number {
   return code;
 }
 
+/**
+ * Symbole der Spiel-App: das Monogramm „C“ aus Ahorn- und Nussbaumfeldern mit goldenem Bauern
+ * (Wahl des Autors 28.11.2026, docs/spiel/ENTSCHEIDUNGEN.md), Fassung „holz weich“.
+ */
+const SPIELSYMBOL = "/symbole/chessfare-512.png";
+const SPIELSYMBOL_MASKIERBAR = "/symbole/chessfare-maskierbar-512.png";
+
 /** Ganze Adresse eines Pfads der Domain. */
 function adresse(pfad: string): string {
   return new URL(pfad, `https://${DOMAIN}/`).toString();
@@ -150,8 +157,8 @@ export function startadresse(fassung: Appfassung, start: string): string {
  * Startadresse „/app/?fassung=spiel“, appVersionCode 3084.
  * Sonderfälle: Immer das Manifest der Leserfassung, nie das der Beta. Benachrichtigungen bleiben
  * aus, weil die App keine sendet (sonst fragte Android nach einer Berechtigung, die
- * Datensicherheitsangabe im Play Store würde länger). Beide Apps teilen das Symbol, bis es ein
- * eigenes für das Spiel gibt.
+ * Datensicherheitsangabe im Play Store würde länger). Die Spiel-App trägt ihr eigenes Symbol
+ * (Chessfare-Monogramm), die Buch-App das des Manifests.
  */
 export function twaBeschreibung(
   fassung: Appfassung,
@@ -175,8 +182,10 @@ export function twaBeschreibung(
     backgroundColor: manifest.background_color,
     enableNotifications: false,
     startUrl: startadresse(fassung, manifest.start_url),
-    iconUrl: adresse(symbol(manifest.icons, "any").src),
-    maskableIconUrl: adresse(symbol(manifest.icons, "maskable").src),
+    iconUrl: adresse(spiel ? SPIELSYMBOL : symbol(manifest.icons, "any").src),
+    maskableIconUrl: adresse(
+      spiel ? SPIELSYMBOL_MASKIERBAR : symbol(manifest.icons, "maskable").src,
+    ),
     splashScreenFadeOutDuration: AUSBLENDEN_MS,
     // Nur ein Vorschlag für lokale Bauten des Autors; der Schlüssel selbst liegt nie im Repository.
     signingKey: { path: "./android.keystore", alias: "android" },

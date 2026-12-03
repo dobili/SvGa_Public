@@ -62,8 +62,8 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Play Console zwei Apps anlegen; bei einem privaten Konto braucht jede ihren eigenen
       geschlossenen Test (12 Tester, 14 Tage). Die Fingerabdrücke danach je App an Claude
       schicken. **Rückfrage 1:** Paketname der Spiel-App com.schachvongrundauf.chessfare?
-      Empfehlung: so lassen; nach der ersten Veröffentlichung nicht mehr änderbar. **Rückfrage 2:**
-      Bisher tragen beide Apps das Buchsymbol; Empfehlung: ein eigenes Spielsymbol. **Antwort:**
+      Empfehlung: so lassen; nach der ersten Veröffentlichung nicht mehr änderbar. Chessfare trägt
+      dein gewähltes Symbol vom 28.11. (Monogramm „C“ aus Holzfeldern mit goldenem Bauern). **Antwort:**
       „N2898 ok“ oder andere Namen.
 - [ ] N2897. **Held vor und hinter Pavillon und Bahnhof Riverton (0.3.85):** Am Pavillon in
       Riverton innen am schrägen Geländer entlanggehen, dann am Bahnhof hinter dem Uhrturm

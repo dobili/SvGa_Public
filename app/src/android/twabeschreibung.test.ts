@@ -120,12 +120,20 @@ describe("twaBeschreibung", () => {
   });
 
   it("zeigt auf Symbole, die die Website ausliefert", () => {
-    for (const adresse of [beschreibung.iconUrl, beschreibung.maskableIconUrl]) {
+    for (const adresse of [
+      beschreibung.iconUrl,
+      beschreibung.maskableIconUrl,
+      spiel.iconUrl,
+      spiel.maskableIconUrl,
+    ]) {
       const url = new URL(adresse);
       expect(url.host).toBe(beschreibung.host);
       expect(existsSync(`${OEFFENTLICH}${url.pathname}`), url.pathname).toBe(true);
     }
     expect(beschreibung.maskableIconUrl).toContain("maskierbar");
+    // Die Spiel-App trägt das Chessfare-Monogramm (Wahl des Autors 28.11.2026), nicht den Springer.
+    expect(spiel.iconUrl).toContain("chessfare");
+    expect(spiel.maskableIconUrl).toContain("chessfare-maskierbar");
   });
 });
 

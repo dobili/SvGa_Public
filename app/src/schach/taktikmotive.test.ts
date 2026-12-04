@@ -1,6 +1,6 @@
 /**
  * Tests der Motiverkennung (taktikmotive.ts): Spätere eigene Züge zählen nur, solange die Folge
- * erzwungen ist (Schach oder Schlag in der Antwort).
+ * erzwungen ist (Schach, Drohung oder Schlag in der Antwort).
  */
 import { describe, expect, it } from "vitest";
 import { regelstellung } from "../spiel/zuege";
@@ -23,5 +23,13 @@ describe("erkenneMotive, spätere Züge", () => {
     if (!regeln) throw new Error("Stellung");
     const befund = erkenneMotive(regeln, ["Rh8+", "Kxh8", "Nxf7+"]);
     expect(befund?.motive).toContain("gabel");
+  });
+
+  it("zählt die Gabel nach einer Drohung (Kapitel 7, Schritt 2: auch Drohungen zwingen)", () => {
+    // Dh5 droht Dxe5+ und Dxf7+; nach g6 gabelt Dxe5+ König und Turm h8.
+    const regeln = regelstellung("rnb1kb1r/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 0 4");
+    if (!regeln) throw new Error("Stellung");
+    const befund = erkenneMotive(regeln, ["Qh5", "g6", "Qxe5+"]);
+    expect(befund?.motive).toContain("doppelangriff");
   });
 });

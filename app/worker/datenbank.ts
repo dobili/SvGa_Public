@@ -65,13 +65,15 @@ const SCHEMA = [
 
 /**
  * Migration der Tabelle „wiki“ (bis 17.11.2026, nur das Wiki der App, Pfad als Schlüssel) in
- * „wikiseiten“: alle Seiten als Wiki „app“ übernehmen, dann die alte Tabelle löschen. So bleiben
- * die App-Seiten erreichbar, bis der nächste Lauf „Wartung“ sie ohnehin neu schickt.
+ * „wikiseiten“: alle Seiten als Wiki „app“ übernehmen. So bleiben die App-Seiten erreichbar, bis
+ * der nächste Lauf „Wartung“ sie ohnehin neu schickt.
+ * Die alte Tabelle bleibt stehen (Prüfung 4.12.2026): Beta-Vorschau und Chessfare-Worker teilen
+ * die Datenbank mit main, und der Worker von main liest und schreibt „wiki“ noch. Löschen erst,
+ * wenn main diesen Stand hat.
  */
 const MIGRATION_WIKI = [
   `INSERT OR IGNORE INTO wikiseiten (wiki, pfad, bereich, titel, inhalt, quelle, stand, zeit)
     SELECT 'app', pfad, bereich, titel, inhalt, quelle, stand, zeit FROM wiki`,
-  "DROP TABLE wiki",
 ];
 
 let angelegt = false;

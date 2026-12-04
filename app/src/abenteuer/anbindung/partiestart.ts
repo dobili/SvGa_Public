@@ -155,6 +155,7 @@ export function partieeinstellungAus(
     gewertet: false,
     abenteuer: {
       kennung: auftrag.kennung,
+      zaehltFuerApp: auftrag.zaehltFuerApp,
       ...(auftrag.abgelenktAb ? { abgelenktAb: auftrag.abgelenktAb } : {}),
       ...(auftrag.variante ? { variante: auftrag.variante } : {}),
       ...(auftrag.kandidaten ? { kandidaten: auftrag.kandidaten } : {}),

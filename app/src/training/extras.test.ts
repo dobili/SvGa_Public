@@ -104,7 +104,10 @@ describe("Titel aus der Meisterschaft (P3)", () => {
 
   it("Silber reicht nicht", () => {
     const silber = { ...gold("taktik", 4), "taktik:x": "silber" as const };
-    expect(bedingungErfuellt(EXTRAS[6].bedingung, lage(1, [], silber))).toBe(false);
+    // Über die Kennung, nicht die Position: Neue Einträge (brett-pavillon) verschieben die Liste.
+    const taktiker = EXTRAS.find((e) => e.kennung === "titel-taktiker");
+    if (!taktiker) throw new Error("titel-taktiker fehlt");
+    expect(bedingungErfuellt(taktiker.bedingung, lage(1, [], silber))).toBe(false);
   });
 
   it("ein Fund im Schach-Abenteuer schaltet den Pavillon frei", () => {

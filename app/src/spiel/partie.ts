@@ -127,6 +127,12 @@ export interface Partieeinstellung {
      * Rückweg zählen so nur die Partien des eigenen Platzes; fehlt bei älteren Partien.
      */
     readonly spielstand?: string;
+    /**
+     * Zählt die Partie für Tagesprotokoll, Rekorde und Ziele der App (Partieauftrag.zaehltFuerApp,
+     * Entscheidung A2)? Fehlt bei älteren Abenteuerpartien: dann zählt sie nicht. Für Wertung,
+     * Rivalen und Duelle zählt eine Abenteuerpartie nie (training/duelle.ts).
+     */
+    readonly zaehltFuerApp?: boolean;
     readonly zeitnotBis?: number;
     /**
      * Stärkewechsel mitten in der Partie (Halbfinale des Abenteuers, Konzern-Junior ohne Gerät):

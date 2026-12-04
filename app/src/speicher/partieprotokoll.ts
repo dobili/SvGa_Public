@@ -70,8 +70,10 @@ export function nachPartieende(
   vorherBeendet: boolean,
   jetzt: Date,
 ): Nutzerdaten {
-  // Eingelesene Partien und Probepartien (Format 8) zählen nicht.
-  const zaehlt = !partie.einstellung.importiert && !partie.einstellung.probe;
+  // Eingelesene Partien und Probepartien (Format 8) zählen nicht, Abenteuerpartien nur mit
+  // zaehltFuerApp (Entscheidung A2; Prüfung 4.12.2026: vorher zählte jede Begegnung).
+  const e = partie.einstellung;
+  const zaehlt = !e.importiert && !e.probe && (!e.abenteuer || e.abenteuer.zaehltFuerApp === true);
   if (!partie.ende || vorherBeendet || !zaehlt) return daten;
   return NACH_PARTIEENDE.reduce((d, folge) => folge(d, partie, jetzt), daten);
 }

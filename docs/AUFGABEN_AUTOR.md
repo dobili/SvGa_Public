@@ -50,6 +50,10 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Zuerst: die 15 wichtigsten
 
+- [ ] N2965. **Verscheuchen (0.3.109, dein Befund mit dem Hasen):** Stell dich vor ein Tier,
+      das vor einem Hindernis steht, und tipp „Verscheuchen“. Es sollte jetzt zur Seite weglaufen.
+      Ist rundherum kein Platz, kannst du drei Sekunden lang durch das Tier hindurchgehen.
+      Klappt es irgendwo nicht, schick mir Ort und Tier.
 - [ ] N2964. **Farbwahl und Karten mehrfach (0.3.107, deine Wünsche):** (1) Vor einer Partie
       mit ausgeloster Farbe die Karte Farbwahl antippen: Darunter erscheint der Kasten „Deine
       Farbe“ mit großen Knöpfen ♔ Weiß und ♚ Schwarz, die gewählte golden. (2) Eine Karte, die du

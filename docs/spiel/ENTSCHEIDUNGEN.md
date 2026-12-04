@@ -1912,3 +1912,11 @@ Creek) schauen wieder nach unten, jetzt ausdrücklich. 0.3.105 hatte sie zu Nach
 gedreht; beide sprechen den Helden aber im Vorbeigehen an (regeln/ansprechen.ts), und ihr Kegel
 zeigte danach vom Weg weg (Oberflächentest „Juno spricht den Helden an“ rot). Hauptfiguren, die
 ansprechen, behalten den Blick zum Weg; der Statist neben Juno schaut weiter zu ihr.
+
+4.12.2026, Version 0.3.109: Verscheuchen wirkt (Befund des Autors: Hase zwischen Held und Stein
+blieb stehen). Das verscheuchte Tier behielt seinen alten Blick; `versperrt` prüfte deshalb das
+Feld des Helden oder den Stein, das Tier wartete 1,5 s und kehrte auf seinen Weg zurück. Jetzt
+dreht es sich beim Verscheuchen zum Ziel. Findet es kein freies Feld, lässt es den Helden 3 s
+durch (`durchlass`, war beschrieben, aber nie gesetzt). Dazu: Ab jetzt pushen wir nur auf `beta`;
+der gleichzeitige Push auf den Arbeitszweig ließ Cloudflare einen zweiten Build anlegen und
+verwerfen, GitHub zeigte ihn als Fehler. Der Autor hat bei chessfare die Vorschau-Builds abgeschaltet.

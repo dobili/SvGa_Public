@@ -109,6 +109,43 @@ describe("Tiere im Weg", () => {
     expect(Math.round(darsteller[0]?.b.y ?? 0)).toBeGreaterThanOrEqual(26);
   });
 
+  it("Hase zwischen Held und Stein läuft verscheucht zur Seite (Befund 4.12.2026)", () => {
+    const v = tier("sitzen", { x: 4, y: 24 }, { x: 4, y: 24 });
+    const b = neueBewegung(v.feld);
+    b.richtung = "oben"; // schaut den Helden an
+    const darsteller = [{ v, b }];
+    const weg = new Tierweg(() => darsteller);
+    const held = { x: 4, y: 23 };
+    const stein = (x: number, y: number) => !(x === 4 && y === 25);
+    const u: Umgebung = {
+      held,
+      frei: (x, y) => stein(x, y) && !(x === held.x && y === held.y),
+      zufall: () => 0,
+      heldBlick: "unten",
+      heldGeht: false,
+    };
+    weg.nachBild(u, SCHRITT_S);
+    expect(weg.verscheuche()).toBe(true);
+    laufe(b, v, 2, u);
+    expect(Math.abs(Math.round(b.x) - 4)).toBeGreaterThanOrEqual(2);
+  });
+
+  it("ohne freies Feld lässt das Tier den Helden durch", () => {
+    const v = tier("sitzen", { x: 4, y: 24 }, { x: 4, y: 24 });
+    const b = neueBewegung(v.feld);
+    const weg = new Tierweg(() => [{ v, b }]);
+    const u: Umgebung = {
+      held: { x: 4, y: 23 },
+      frei: () => false,
+      zufall: () => 0,
+      heldBlick: "unten",
+      heldGeht: false,
+    };
+    weg.nachBild(u, SCHRITT_S);
+    expect(weg.verscheuche()).toBe(false);
+    expect(sperreAus(v, b)).toBe(true);
+  });
+
   it("drängt der Held eine Sekunde gegen ein Tier, weicht es aus", () => {
     const v = tier("sitzen", { x: 4, y: 24 }, { x: 4, y: 24 });
     const darsteller = [{ v, b: neueBewegung(v.feld) }];

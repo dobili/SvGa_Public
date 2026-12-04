@@ -15,6 +15,9 @@ Stand: 4.12.2026, nachmittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Ha
 - 0.3.106: Laufhilfe rückt nie mehr in Sperren (Befund des Autors: durch den Zaun gelaufen),
   „Zum Kartenanfang (Test)“ im Spielmenü der Beta (N2963).
 - 0.3.107: Farbknöpfe deutlicher, dieselbe Karte mehrfach im Deck (N2964).
+- 0.3.108: Juno und Victor schauen wieder zum Weg. 0.3.109: Verscheuchen wirkt (Tier dreht
+  sich zum Ziel, ohne Platz lässt es den Helden durch, N2965). Pushes nur noch auf `beta`
+  (Cloudflare meldete den doppelten Build als Fehler; Vorschau-Builds bei chessfare aus).
 - Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,
   Taschenlampe, Schaukelstuhl, kurzes Geländer, Fahrrad klein).
 

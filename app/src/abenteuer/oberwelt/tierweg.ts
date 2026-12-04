@@ -156,7 +156,19 @@ export function verscheuchziel(
   return eng ? { x: start.x + eng.x * WEITE_ENG, y: start.y + eng.y * WEITE_ENG } : null;
 }
 
-/** Schickt das Tier zum Ziel weg vom Helden; false, wenn es keins gibt (dann bleibt es). */
+/** Blickrichtung vom Tier zum Ziel, auf der Achse, die geheZu zuerst läuft (erst x, dann y). */
+function richtungZu(b: Pick<Bewegung, "x" | "y">, ziel: Feld): Richtung {
+  const dx = ziel.x - Math.round(b.x);
+  if (dx !== 0) return dx > 0 ? "rechts" : "links";
+  return ziel.y > Math.round(b.y) ? "unten" : "oben";
+}
+
+/**
+ * Schickt das Tier zum Ziel weg vom Helden. Es dreht sich sofort zum Ziel: Mit dem alten Blick
+ * prüfte `versperrt` das Feld des Helden oder den Stein dahinter, das Tier wartete und kehrte auf
+ * seinen alten Weg zurück (Befund des Autors, 4.12.2026: Hase zwischen Held und Stein blieb stehen).
+ * Findet es kein freies Feld, lässt es den Helden DURCHLASS_S Sekunden durch; false.
+ */
 export function scheuche(
   b: Bewegung,
   held: Feld,
@@ -164,8 +176,12 @@ export function scheuche(
   zufall: () => number,
 ) {
   const ziel = verscheuchziel(b, held, frei, zufall);
-  if (!ziel) return false;
+  if (!ziel) {
+    b.durchlass = DURCHLASS_S;
+    return false;
+  }
   b.ziel = ziel;
+  b.richtung = richtungZu(b, ziel);
   b.flieht = true;
   b.verscheucht = true;
   b.pause = 0;

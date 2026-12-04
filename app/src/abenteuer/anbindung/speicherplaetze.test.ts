@@ -118,6 +118,22 @@ describe("Speicherplätze", () => {
     expect(mitNeuemSpiel(daten, ALEX).spiel.laufend?.id).toBe("frei");
   });
 
+  it("stellt eine freie App-Partie zurück, wenn der geladene Platz eine Partie mitbringt", () => {
+    const offen = partie("p1", "mapleFalls.skaterJo", platzkennung(KIM));
+    const basis = leereDaten(JETZT);
+    const daten = { ...basis, abenteuer: KIM, spiel: { ...basis.spiel, laufend: offen } };
+    const ruht = mitNeuemSpiel(daten, ALEX);
+    const app = partie("app", "x");
+    const frei: Partie = { ...app, einstellung: { ...app.einstellung, abenteuer: undefined } };
+    const mitApp = { ...ruht, spiel: { ...ruht.spiel, laufend: frei } };
+    const geladen = mitGeladenemPlatz(mitApp, platzkennung(KIM));
+    expect(geladen.spiel.laufend?.id).toBe("p1");
+    expect(geladen.spiel.zurueckgestellt?.id).toBe("app");
+    // Ruht der Platz wieder, kommt die App-Partie zurück.
+    const wieder = mitNeuemSpiel(geladen, stand("Sam", "2026-11-23T08:00:00.000Z"));
+    expect(wieder.spiel.laufend?.id).toBe("app");
+  });
+
   it("ordnet eine ältere Partie ohne Platzangabe dem Stand zu, der ihre Begegnung spielt", () => {
     const alt = partie("alt", "cedarCreek.juno");
     const mitte = { ...KIM, laufendePartie: "cedarCreek.juno" };

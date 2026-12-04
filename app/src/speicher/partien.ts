@@ -24,7 +24,7 @@ import type { Uhreinstellung } from "../spiel/uhr";
 import { mitGewerteterPartie, type Wertungspunkt } from "../spiel/wertung";
 import { KEINE_BESIEGTEN, mitBesiegtem, type Besiegte } from "./besiegt";
 import type { Partieeintrag } from "./partieeintrag";
-import { holeZurueck } from "./zurueckstellen";
+import { holeZurueck, ohneZweiteApppartie } from "./zurueckstellen";
 export type { Partieeintrag } from "./partieeintrag";
 
 /** So viele beendete Partien bleiben gespeichert; ältere fallen weg. */
@@ -136,7 +136,8 @@ export function mitProbe(stand: Spielstand, partie: Partie | null): Spielstand {
 
 /** Merkt die laufende Partie (null: keine mehr). */
 export function mitLaufender(stand: Spielstand, partie: Partie | null): Spielstand {
-  // Wird die laufende Partie frei (Abbruch), kommt eine zurückgestellte App-Partie zurück.
+  // holeZurueck greift nur bei null: Wird die laufende Partie frei (Abbruch), kommt eine
+  // zurückgestellte App-Partie zurück; mit einer Partie bleibt alles, wie es ist.
   return holeZurueck({ ...stand, laufend: partie });
 }
 
@@ -180,7 +181,7 @@ export function mitPartie(stand: Spielstand, partie: Partie): Spielstand {
   if (partie.ende) return legeAb(stand, partie);
   if (stand.partien.some((e) => e.partie.id === partie.id && e.partie.ende)) return stand;
   const partien = stand.partien.filter((e) => e.partie.id !== partie.id);
-  return { ...stand, laufend: partie, partien };
+  return ohneZweiteApppartie({ ...stand, laufend: partie, partien }, partie);
 }
 
 /**

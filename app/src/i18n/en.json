@@ -5035,6 +5035,7 @@
   "spielenneu.blatt.schliessen": "Close",
   "spielenneu.laufend.titel": "Game in progress",
   "spielenneu.laufend.zeile": "against {gegner} · {uhr}",
+  "spielenneu.laufend.wartet": "Your game {zeile} is waiting until this adventure encounter is over.",
   "spielenneu.einstellen.titel": "Game settings",
   "spielenneu.einstellen.zurueck": "Back to the settings",
   "spielenneu.einstellen.hilfenNurUngewertet": "Playing aids are only available in unrated games.",

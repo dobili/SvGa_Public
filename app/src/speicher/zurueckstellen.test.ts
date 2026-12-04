@@ -7,9 +7,10 @@ import { describe, expect, it } from "vitest";
 import { gibAuf, leserzug, neuePartie, ziehe, type Partie } from "../spiel/partie";
 import { neueUhr, starte } from "../spiel/uhr";
 import { leereDaten } from "./format";
-import { legeAb, mitLaufender, type Spielstand } from "./partien";
+import { legeAb, mitLaufender, mitPartie, type Spielstand } from "./partien";
+import { nachPartieende } from "./partieprotokoll";
 import { spielstandAus } from "./partienLesen";
-import { holeZurueck, stelleZurueck } from "./zurueckstellen";
+import { holeZurueck, kannWeichen, stelleZurueck } from "./zurueckstellen";
 
 const GRUNDSTELLUNG = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 const JETZT = new Date("2026-12-04T10:00:00.000Z");
@@ -96,5 +97,44 @@ describe("Zurückgestellte App-Partie", () => {
     const doppelt = { ...mitAppPartie(), zurueckgestellt: partie("aelter", false) };
     expect(stelleZurueck(doppelt, JETZT.getTime())).toBe(doppelt);
     expect(holeZurueck(doppelt)).toBe(doppelt);
+  });
+
+  it("verbietet das Weichen, wenn der Platz belegt ist und eine App-Partie läuft", () => {
+    expect(kannWeichen(mitAppPartie())).toBe(true);
+    expect(kannWeichen({ ...mitAppPartie(), zurueckgestellt: partie("aelter", false) })).toBe(
+      false,
+    );
+    const abenteuer = { ...leereDaten(JETZT).spiel, laufend: partie("alt", true) };
+    expect(kannWeichen({ ...abenteuer, zurueckgestellt: partie("aelter", false) })).toBe(true);
+  });
+
+  it("hält höchstens eine offene App-Partie: eine neue App-Partie verwirft die zurückgestellte", () => {
+    const waehrend = mitLaufender(
+      stelleZurueck(mitAppPartie(), JETZT.getTime()),
+      partie("abenteuer", true),
+    );
+    const neu = mitPartie(waehrend, partie("neu", false));
+    expect(neu.laufend?.id).toBe("neu");
+    expect(neu.zurueckgestellt ?? null).toBeNull();
+    // Ein Zug der Abenteuerpartie lässt die zurückgestellte stehen.
+    expect(mitPartie(waehrend, partie("abenteuer", true)).zurueckgestellt?.id).toBe("app");
+  });
+
+  it("zählt die zurückgeholte App-Partie nach Aufgabe im Abenteuer nicht als beendet", () => {
+    const daten = leereDaten(JETZT);
+    const laufend = partie("abenteuer", true);
+    const spiel = mitLaufender(
+      stelleZurueck({ ...daten.spiel, laufend: partie("app", false) }, JETZT.getTime()),
+      laufend,
+    );
+    const ende = {
+      ...gibAuf(laufend),
+      ende: { art: "aufgabe" as const, sieger: "black" as const },
+    };
+    const mit = { ...daten, spiel: mitPartie(spiel, ende) };
+    const nachher = nachPartieende(mit, ende, false, JETZT);
+    expect(nachher.spiel.laufend?.id).toBe("app");
+    expect(nachher.spiel.laufend?.ende).toBeNull();
+    expect(nachher.spiel.partien.map((e) => e.partie.id)).toEqual(["abenteuer"]);
   });
 });

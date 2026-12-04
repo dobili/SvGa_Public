@@ -10,12 +10,12 @@
  * anbindung/partiestart.ts, anbindung/partieergebnis.ts, regeln/gegnerstaerke.ts, daten/laden.ts,
  * anbindung/speicherplaetze.ts (Platz einer Partie), anbindung/kipppunktbewerter.ts.
  */
-import { stelleZurueck } from "../../speicher/zurueckstellen";
 import { useMemo } from "react";
 import { ladeKapitel } from "../../daten/laden";
 import { useNavigation } from "../../app/navigationsKontext";
 import { findePartie, mitLaufender } from "../../speicher/partien";
 import { aendere, speicherzustand, useSpeicher } from "../../speicher/speicher";
+import { kannWeichen, stelleZurueck } from "../../speicher/zurueckstellen";
 import { neuePartie, type Partie } from "../../spiel/partie";
 import { varianteVon } from "../../spiel/varianten/alle";
 import { variantenengine } from "../../spiel/varianten/variantenengine";
@@ -112,13 +112,21 @@ async function legePartieAn(auftrag: Partieauftrag, mitMaia: boolean): Promise<s
   };
   const partie = neuePartie(einstellung, neueKennung(), new Date().toISOString());
   if (!partie) return null;
-  await aendere((d) => ({
-    ...d,
-    // Eine offene Partie der App wird zurückgestellt, nicht überschrieben (zurueckstellen.ts).
-    spiel: mitLaufender(stelleZurueck(d.spiel, Date.now()), partie),
-    abenteuer: d.abenteuer ? { ...d.abenteuer, laufendePartie: auftrag.kennung } : d.abenteuer,
-  }));
-  return partie.id;
+  // Eine offene Partie der App wird zurückgestellt, nie überschrieben (zurueckstellen.ts). Ist
+  // der Platz dafür belegt, beginnt die Begegnung nicht.
+  if (!kannWeichen(speicherzustand().daten.spiel)) return null;
+  await aendere((d) =>
+    kannWeichen(d.spiel)
+      ? {
+          ...d,
+          spiel: mitLaufender(stelleZurueck(d.spiel, Date.now()), partie),
+          abenteuer: d.abenteuer
+            ? { ...d.abenteuer, laufendePartie: auftrag.kennung }
+            : d.abenteuer,
+        }
+      : d,
+  );
+  return speicherzustand().daten.spiel.laufend?.id === partie.id ? partie.id : null;
 }
 
 /**

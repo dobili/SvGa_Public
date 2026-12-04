@@ -92,6 +92,8 @@ function gegenzeile(partie: Partie, eigene: Parameters<typeof gegnername>[2]): s
 export function LaufendeKarte({ partie }: { partie: Partie }) {
   const { navigiere } = useNavigation();
   const eigene = useSpeicher((z) => z.daten.spiel.eigeneGegner);
+  // Eine App-Partie, die einer Begegnung im Abenteuer gewichen ist (speicher/zurueckstellen.ts).
+  const wartet = useSpeicher((z) => z.daten.spiel.zurueckgestellt ?? null);
   return (
     <section
       className="karte laufende-karte"
@@ -102,6 +104,11 @@ export function LaufendeKarte({ partie }: { partie: Partie }) {
       <div className="laufende-text">
         <h2 className="karte-titel">{t("spielenneu.laufend.titel")}</h2>
         <p>{gegenzeile(partie, eigene)}</p>
+        {wartet && (
+          <p className="hinweis" data-testid="zurueckgestellt">
+            {t("spielenneu.laufend.wartet", { zeile: gegenzeile(wartet, eigene) })}
+          </p>
+        )}
       </div>
       <button
         type="button"

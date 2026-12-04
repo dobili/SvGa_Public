@@ -18,6 +18,7 @@
 import type { Nutzerdaten } from "../../speicher/format";
 import type { Partie } from "../../spiel/partie";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
+import { holeZurueck, stelleZurueck } from "../../speicher/zurueckstellen";
 
 /** Der Teil der Nutzerdaten, den ein Wechsel des Platzes ändert. */
 export type Platzdaten = Pick<Nutzerdaten, "abenteuer" | "abenteuerplaetze" | "spiel">;
@@ -77,7 +78,8 @@ export function mitRuhendemStand<T extends Platzdaten>(d: T): T {
     ...d,
     abenteuer: null,
     abenteuerplaetze: [{ stand: aktiv, laufend: seine }, ...andere],
-    spiel: seine ? { ...d.spiel, laufend: null } : d.spiel,
+    // Wird `laufend` frei, kommt eine zurückgestellte App-Partie zurück (zurueckstellen.ts).
+    spiel: seine ? holeZurueck({ ...d.spiel, laufend: null }) : d.spiel,
   };
 }
 
@@ -85,20 +87,24 @@ export function mitRuhendemStand<T extends Platzdaten>(d: T): T {
  * Lädt einen ruhenden Platz: Der gespielte Stand ruht, der gewählte wird gespielt, seine Partie
  * wird wieder die laufende der App.
  * Sonderfälle: Unbekannte Kennung oder schon gespielt: unverändert. Läuft in der App gerade eine
- * freie Partie (ohne Abenteuer), bleibt sie, und die Partie des Platzes entfällt; die Oberwelt
- * bietet dann wie nach einer verlorenen Partie die Aufgabe an (Fortsetzungen.tsx).
+ * freie Partie (ohne Abenteuer), wird sie zurückgestellt (zurueckstellen.ts, seit 0.3.91); ist
+ * der Platz dafür belegt, bleibt sie, und die Partie des Platzes entfällt; die Oberwelt bietet
+ * dann wie nach einer verlorenen Partie die Aufgabe an (Fortsetzungen.tsx).
  */
 export function mitGeladenemPlatz<T extends Platzdaten>(d: T, kennung: string): T {
   if (d.abenteuer && platzkennung(d.abenteuer) === kennung) return d;
   const ruhend = mitRuhendemStand(d);
   const platz = ruhend.abenteuerplaetze.find((p) => platzkennung(p.stand) === kennung);
   if (!platz) return d;
-  const laufend = ruhend.spiel.laufend ?? platz.laufend;
+  // Bringt der Platz eine Partie mit, weicht eine offene App-Partie wie beim Start einer
+  // Begegnung in `zurueckgestellt` (zurueckstellen.ts); geht das nicht, bleibt sie.
+  const frei = platz.laufend ? stelleZurueck(ruhend.spiel, Date.now()) : ruhend.spiel;
+  const laufend = frei.laufend ?? platz.laufend;
   return {
     ...ruhend,
     abenteuer: platz.stand,
     abenteuerplaetze: ruhend.abenteuerplaetze.filter((p) => p !== platz),
-    spiel: laufend === ruhend.spiel.laufend ? ruhend.spiel : { ...ruhend.spiel, laufend },
+    spiel: laufend === frei.laufend ? ruhend.spiel : { ...frei, laufend },
   };
 }
 

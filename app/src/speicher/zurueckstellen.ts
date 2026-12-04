@@ -43,6 +43,27 @@ export function stelleZurueck<T extends MitLaufender>(stand: T, jetztMs: number)
  * Beispiel: laufend = null, zurueckgestellt = App-Partie → laufend = App-Partie.
  * Sonderfall: Läuft noch eine Partie (die Abenteuerpartie), bleibt alles, wie es ist.
  */
+/**
+ * Kann die laufende Partie einer Abenteuerpartie weichen, ohne verloren zu gehen?
+ * Nein nur, wenn eine offene App-Partie läuft und der Platz für die zurückgestellte schon belegt
+ * ist (Durchsicht des Schach-App-Chats, 4.12.2026); dann darf nichts überschrieben werden.
+ */
+export function kannWeichen(stand: MitLaufender): boolean {
+  return !istOffeneApppartie(stand.laufend) || !stand.zurueckgestellt;
+}
+
+/**
+ * Höchstens eine offene App-Partie: Beginnt der Leser in der App eine neue eigene Partie (nach der
+ * Rückfrage „ersetzen?“), entfällt eine zurückgestellte. Abenteuerpartien und die zurückgestellte
+ * Partie selbst ändern nichts.
+ * Beispiel: zurueckgestellt = Partie gegen Lotte, neue App-Partie gegen Tom → zurueckgestellt null.
+ */
+export function ohneZweiteApppartie<T extends MitLaufender>(stand: T, partie: Partie): T {
+  const alt = stand.zurueckgestellt;
+  if (!alt || partie.einstellung.abenteuer || partie.id === alt.id) return stand;
+  return { ...stand, zurueckgestellt: null };
+}
+
 export function holeZurueck<T extends MitLaufender>(stand: T): T {
   if (stand.laufend !== null || !stand.zurueckgestellt) return stand;
   return { ...stand, laufend: stand.zurueckgestellt, zurueckgestellt: null };

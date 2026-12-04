@@ -12,7 +12,13 @@
 import type { Move, Role } from "chessops/types";
 import { makeUci } from "chessops/util";
 import type { Crazyhouse } from "chessops/variant";
-import { waehle, type Bewerteterzug, type Botstil, type Zugbewerter } from "./botwahl";
+import {
+  spieltAnfaengerzug,
+  waehle,
+  type Bewerteterzug,
+  type Botstil,
+  type Zugbewerter,
+} from "./botwahl";
 import { normalisiert, tandemFen, tandemzugAus, type Brettname, type Tandempartie } from "./tandem";
 
 const WERT: Record<Role, number> = { pawn: 1, knight: 3, bishop: 3, rook: 5, queen: 9, king: 0 };
@@ -70,10 +76,13 @@ export async function tandembotZug(
   stil: Botstil,
 ): Promise<Move> {
   const pos = p[brett];
-  const liste = await bewerter(tandemFen(p, brett), stil.varianten).catch((fehler: unknown) => {
-    console.warn("Tandembot: Engine ohne Antwort, Notplan.", fehler);
-    return [];
-  });
+  if (spieltAnfaengerzug(stil)) return tandemNotzug(pos, stil);
+  const liste = await bewerter(tandemFen(p, brett), stil.varianten, stil.tiefe).catch(
+    (fehler: unknown) => {
+      console.warn("Tandembot: Engine ohne Antwort, Notplan.", fehler);
+      return [];
+    },
+  );
   const gute = liste.filter((b) => {
     const zug = tandemzugAus(b.zug);
     return zug !== null && pos.isLegal(normalisiert(pos, zug));

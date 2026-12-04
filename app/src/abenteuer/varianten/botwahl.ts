@@ -14,8 +14,15 @@ export interface Bewerteterzug {
   readonly wert: number;
 }
 
-/** Die Engine von außen: FEN und Zahl der Varianten → die besten Züge, bester zuerst. */
-export type Zugbewerter = (fen: string, varianten: number) => Promise<readonly Bewerteterzug[]>;
+/**
+ * Die Engine von außen: FEN, Zahl der Varianten und Suchtiefe (fehlt sie: nur die Rechenzeit
+ * begrenzt) → die besten Züge, bester zuerst.
+ */
+export type Zugbewerter = (
+  fen: string,
+  varianten: number,
+  tiefe?: number,
+) => Promise<readonly Bewerteterzug[]>;
 
 /** Wie der Bot spielt: Zahl der Varianten, erlaubter Abstand zum besten Zug, Zufallsquelle. */
 export interface Botstil {
@@ -24,6 +31,22 @@ export interface Botstil {
   readonly spielraumCp: number;
   /** Zufallszahl in [0, 1), für Tests fest. */
   readonly zufall: () => number;
+  /** Suchtiefe der Engine; fehlt sie, rechnet die Engine bis zur Rechenzeit. */
+  readonly tiefe?: number;
+  /**
+   * Anteil der Anfängerzüge ohne Engine (Ente: irgendein Zug, Ente irgendwohin; Nebel und
+   * Tandem: ihr Notplan, den wertvollsten Stein schlagen, sonst irgendein Zug). 0 oder fehlend: nie.
+   */
+  readonly zufallsanteil?: number;
+}
+
+/**
+ * Spielt der Bot diesen Zug nach dem Notplan (Anfängerzug statt Engine)? Zieht nur dann eine
+ * Zufallszahl, wenn der Stil einen Anteil hat (Tests mit festem Zufall bleiben unberührt).
+ */
+export function spieltAnfaengerzug(stil: Botstil): boolean {
+  const anteil = stil.zufallsanteil ?? 0;
+  return anteil > 0 && stil.zufall() < anteil;
 }
 
 /**
@@ -42,23 +65,53 @@ export function waehle(liste: readonly Bewerteterzug[], stil: Botstil): number {
   return 0;
 }
 
-/** Spielraum in Centipawns bei sehr schwachem und bei starkem Gegner. */
-const SPIELRAUM_SCHWACH = 250;
-const SPIELRAUM_STARK = 15;
-/** Elo, ab der der Bot nur noch fast beste Züge spielt, und darunter die schwächste. */
-const ELO_STARK = 2000;
-const ELO_SCHWACH = 600;
-const VARIANTEN = 4;
+/**
+ * Staffel der Sonderformen (Ente, Tandem, Nebel) je Elo der Begegnung: Zahl der Varianten,
+ * Spielraum in Centipawns, Suchtiefe und Anteil der Anfängerzüge. Geeicht am 4.12.2026 im
+ * Entenschach (Partien gegen einen Zufallsspieler und untereinander, docs/MESSUNG_VARIANTENBOTS.md):
+ * Vorher spielte der Bot in jeder Stufe mit voller Tiefe unter den vier besten Zügen und war
+ * schon auf 600 Elo fast so stark wie auf 2000. Zwischen den Punkten linear, außerhalb der Rand.
+ */
+export const STAFFEL_SONDERFORMEN: readonly (readonly [
+  elo: number,
+  varianten: number,
+  spielraumCp: number,
+  tiefe: number,
+  zufallsanteil: number,
+])[] = [
+  [300, 8, 400, 1, 0.95],
+  [500, 8, 300, 1, 0.75],
+  [700, 6, 200, 2, 0.35],
+  [900, 5, 150, 3, 0.15],
+  [1100, 4, 100, 4, 0.05],
+  [1300, 4, 70, 5, 0],
+  [1600, 4, 40, 7, 0],
+  [2000, 4, 15, 10, 0],
+];
+/** Hundertstel für den gerundeten Anteil der Anfängerzüge. */
+const ANTEIL_RUNDUNG = 100;
 
 /**
- * Stil eines Varianten-Bots aus der Stärke des Gegners (Elo der Begegnung): Je schwächer, desto
- * größer der Spielraum, aus dem er zufällig wählt. Linear zwischen 600 (250 cp) und 2000 (15 cp).
- * Beispiel: 1200 → etwa 150 cp. Sonderfall: außerhalb begrenzt.
+ * Stil eines Varianten-Bots aus der Stärke des Gegners (Elo der Begegnung), nach der Staffel.
+ * Beispiel: 500 → 8 Varianten, 300 cp, Tiefe 1, 75 % Anfängerzüge; 2000 → 4, 15 cp, Tiefe 10.
+ * Sonderfall: unter 300 und über 2000 der Rand der Staffel.
  */
 export function botstilFuer(elo: number, zufall: () => number = Math.random): Botstil {
-  const anteil = Math.min(1, Math.max(0, (elo - ELO_SCHWACH) / (ELO_STARK - ELO_SCHWACH)));
-  const spielraumCp = Math.round(
-    SPIELRAUM_SCHWACH - anteil * (SPIELRAUM_SCHWACH - SPIELRAUM_STARK),
-  );
-  return { varianten: VARIANTEN, spielraumCp, zufall };
+  const erster = STAFFEL_SONDERFORMEN[0] as (typeof STAFFEL_SONDERFORMEN)[number];
+  const oben = STAFFEL_SONDERFORMEN.findIndex(([e]) => e >= elo);
+  const b = oben < 0 ? STAFFEL_SONDERFORMEN.at(-1) : STAFFEL_SONDERFORMEN[oben];
+  const a = oben <= 0 ? (b ?? erster) : (STAFFEL_SONDERFORMEN[oben - 1] ?? erster);
+  const [eloA, ...werteA] = a;
+  const [eloB, ...werteB] = b ?? erster;
+  const t = eloB === eloA ? 0 : Math.min(1, Math.max(0, (elo - eloA) / (eloB - eloA)));
+  const [varianten, spielraumCp, tiefe, anteil] = werteA.map(
+    (w, i) => w + ((werteB[i] ?? w) - w) * t,
+  ) as [number, number, number, number];
+  return {
+    varianten: Math.round(varianten),
+    spielraumCp: Math.round(spielraumCp),
+    tiefe: Math.round(tiefe),
+    zufallsanteil: Math.round(anteil * ANTEIL_RUNDUNG) / ANTEIL_RUNDUNG,
+    zufall,
+  };
 }

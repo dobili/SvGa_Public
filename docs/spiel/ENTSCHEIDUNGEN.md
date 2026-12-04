@@ -1906,3 +1906,9 @@ nächste Tipp alle heraus. Nur Verbrauchskarten für die Partie („während“)
 (Farbwahl, Vorgaben, Schmeichelei) und dauerhafte wirken einmal. In der Partie zählt jede Kopie
 einzeln (höchstens eine Karte je Zug, Anzeige „× 2“), der Wiedereinstieg zieht Kopie für Kopie ab.
 Jede gespielte Kopie zählt für die Clubnadel wie eine eigene Karte.
+
+4.12.2026, Version 0.3.108: Juno (Bushaltestelle Maple Falls) und Victor (Anschlagtafel Cedar
+Creek) schauen wieder nach unten, jetzt ausdrücklich. 0.3.105 hatte sie zu Nachbar und Tafel
+gedreht; beide sprechen den Helden aber im Vorbeigehen an (regeln/ansprechen.ts), und ihr Kegel
+zeigte danach vom Weg weg (Oberflächentest „Juno spricht den Helden an“ rot). Hauptfiguren, die
+ansprechen, behalten den Blick zum Weg; der Statist neben Juno schaut weiter zu ihr.

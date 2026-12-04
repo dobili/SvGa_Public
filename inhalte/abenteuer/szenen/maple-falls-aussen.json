@@ -1502,7 +1502,7 @@
     {
       "name": "juno",
       "feld": [55, 24],
-      "blick": "rechts"
+      "blick": "unten"
     },
     {
       "name": "lily",

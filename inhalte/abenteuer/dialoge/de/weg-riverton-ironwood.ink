@@ -160,7 +160,7 @@ Ambrose sieht auf die Buchstaben. Sein Gesicht ist leer. #sprecher:erzaehler #bi
 Wie ein Zimmer, aus dem gerade jemand hinausgegangen ist. #sprecher:erzaehler
 * [„Ambrose?“]
 - Ein Brückenbauer. Es gibt viele. #sprecher:ambrose #stimmung:still
-* [„Du sagtest, er war Brückenbauer. Aus dem Norden.“]
+* [„Du hast gesagt, er war Brückenbauer. Aus dem Norden.“]
 - Es gibt viele Brücken. #sprecher:ambrose #stimmung:still
 Der Wind pfeift durch die Dreiecke. #sprecher:erzaehler #pause
 Ambrose steht noch einen Augenblick am Geländer. Eine Hand ausgestreckt, dicht über dem Eisen, ohne es zu berühren. #sprecher:erzaehler

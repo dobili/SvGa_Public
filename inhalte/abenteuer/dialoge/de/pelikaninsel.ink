@@ -54,7 +54,7 @@ Hilf mir suchen: Wo ist das Loch? Welche Figur hängt? #sprecher:oldPete #stimmu
 
 === netze ===
 {netzeBestanden:
-    Das Netz ist geflickt. Old Pete hat einen kleinen Turm aus Treibholz daneben gelegt. #sprecher:erzaehler
+    Das Netz ist geflickt. Old Pete hat einen kleinen Turm aus Treibholz danebengelegt. #sprecher:erzaehler
     ~ gibFund("treibholzTurm")
     -> END
 }

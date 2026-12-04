@@ -39,11 +39,15 @@ export function ausEvaluation(e: Evaluation): number {
 
 /**
  * Die Befehle zu den Werten einer Stellung: „[%eval 0.35] [%svgb e2e4,12]“; leer ohne Wert.
- * Sonderfall: Ohne besten Zug (Endstellung, fremde PGN) nur „%eval“.
+ * Sonderfall: Ohne besten Zug (Endstellung, fremde PGN) nur „%eval“; die Mattstellung ohne Befehl.
  */
 export function evalbefehle(daten: Knotendaten): string {
   if (daten.w === undefined) return "";
-  const evaluation = makeComment({ evaluation: alsEvaluation(daten.w) });
+  const bewertung = alsEvaluation(daten.w);
+  // Mattstellung (seit RV2 Wert ±100 Bauern, also „#0“): „#0“ hätte kein Vorzeichen und läse sich
+  // als 0 zurück; Lichess schreibt dort keinen Wert, die App rechnet ihn ohne Engine (endwert).
+  if ("mate" in bewertung && bewertung.mate === 0) return "";
+  const evaluation = makeComment({ evaluation: bewertung });
   return daten.b ? `${evaluation} [%svgb ${daten.b},${daten.a ?? 0}]` : evaluation;
 }
 

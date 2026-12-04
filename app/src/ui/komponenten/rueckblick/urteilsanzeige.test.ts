@@ -15,7 +15,11 @@ describe("aenderungstext", () => {
     expect(aenderungstext(0.31, 0.33, true)).toEqual({ pfeil: "gleich", text: "± 0,0" });
   });
   it("mit Matt: M statt Zahl", () => {
-    expect(aenderungstext(0.5, 12, true).text).toBe("▲ M");
+    // Matt in 3 für Weiß wird als 97 gespeichert (seit RV2 gilt „M“ erst ab 50; vorher ab 10).
+    expect(aenderungstext(0.5, 97, true).text).toBe("▲ M");
+  });
+  it("großer Vorteil ohne Matt: eine Zahl, kein M (RV2, Befund 2)", () => {
+    expect(aenderungstext(4, 12, true)).toEqual({ pfeil: "auf", text: "▲ 8,0" });
   });
   it("beste Züge zeigen nur die Marke, Fehler behalten ihren Satz", () => {
     expect(NUR_MARKE.has("bester")).toBe(true);

@@ -290,6 +290,27 @@ export function amZug(partie: Partie): Color {
   return aktuelleFen(partie).split(" ")[1] === "b" ? "black" : "white";
 }
 
+/** Halbzüge je Zugpaar: Gerade Halbzüge zieht die Seite, die in der Startstellung am Zug ist. */
+const HALBZUEGE_JE_PAAR = 2;
+
+/**
+ * Ist der Halbzug ein eigener Zug des Lesers, der in seine Bilanz zählt?
+ *
+ * Warum: Eine eingelesene Partie führt beide Seiten als „leser“ (spiel/pgnimport.ts), weil die
+ * Auswertung beide zeigt. In Bilanzen über die eigenen Partien („Muster aus deinen Partien“)
+ * zählten so die Fehler des Gegners mit (Prüfung RV2, Befund 5). Dort zählt nur die gewählte
+ * Farbe. Mensch gegen Mensch am selben Gerät: beide Seiten, wie bisher.
+ * Beispiel: eingelesen als Weiß, Index 3 (2... g5) → nein; Index 2 (2. d4) → ja; Zug der Engine → nein.
+ */
+export function zugDesLesers(partie: Partie, index: number): boolean {
+  if (partie.zuege[index]?.von !== "leser") return false;
+  const { importiert, startFen, eigeneFarbe } = partie.einstellung;
+  if (!importiert) return true;
+  const startWeiss = startFen.split(" ")[1] !== "b";
+  const weiss = (index % HALBZUEGE_JE_PAAR === 0) === startWeiss;
+  return (weiss ? "white" : "black") === eigeneFarbe;
+}
+
 /** Ist der Leser am Zug und läuft die Partie noch? */
 export function leserAmZug(partie: Partie): boolean {
   if (partie.ende) return false;

@@ -36,7 +36,7 @@ export interface Zugwahl {
 }
 
 /** Ein Matt zählt wie dieser Wert (in Bauerneinheiten), minus der Züge bis zum Matt. */
-const MATTWERT = 100;
+export const MATTWERT = 100;
 
 /**
  * Wert aus Sicht der Seite am Zug in Bauerneinheiten (Matt als großer Wert).

@@ -219,6 +219,29 @@ function speichere(id: string, werte: readonly Stellungswert[]): void {
   zwischenspeicher.delete(id);
 }
 
+/** Enden, bei denen die letzte Stellung remis ist, ohne dass die Stellung allein es zeigt. */
+const REMIS_DURCH_ZAEHLUNG: ReadonlySet<string> = new Set(["wiederholung", "fuenfzigZuege"]);
+
+/**
+ * Setzt den Wert der Endstellung auf 0, wenn die Partie durch dreifache Wiederholung oder die
+ * 50-Züge-Regel endete (Regel: Kapitel 0, Remisregeln).
+ *
+ * Warum: Die Engine bekommt nur die FEN der Stellung, ohne die Züge davor (engineDienst.ts,
+ * „position fen …“). Wiederholung und 50-Züge-Zähler sieht sie darin nicht und bewertete die
+ * Endstellung einer Remispartie etwa mit +9 für die Seite mit der Mehrdame (Prüfung RV2,
+ * Befund 1). Die bessere Lösung, der Engine „position fen START moves …“ zu geben, damit sie
+ * Wiederholungen auch unterwegs erkennt (dann hieße auch der Zug, der das Remis zulässt, „??“),
+ * berührte Engine-Dienst, Zwischenspeicher je FEN und Nachprüfung; sie ist bewusst zurückgestellt.
+ * Beispiel: Weiß mit Mehrdame wiederholt dreimal → letzter Wert 0 statt +9, bester Zug leer.
+ * Sonderfall: Andere Enden bleiben, wie die Engine oder endwert sie liefert.
+ */
+export function mitRemisende(partie: Partie, werte: readonly Stellungswert[]): Stellungswert[] {
+  const letzter = werte.at(-1);
+  if (!letzter || !partie.ende || !REMIS_DURCH_ZAEHLUNG.has(partie.ende.art)) return [...werte];
+  const remis: Stellungswert = { ...letzter, wert: 0, bester: "", abstand: 0, variante: [] };
+  return [...werte.slice(0, -1), remis];
+}
+
 /** Wie eine Rechnung über alle Stellungen einer Partie läuft (Hook und Nachlauf). */
 export interface Rechenlauf {
   /** Nach dem Ende: kürzere Rechenzeit, Nachprüfung und Speichern am Schluss. */
@@ -250,7 +273,10 @@ export async function werteAus(partie: Partie, lauf: Rechenlauf): Promise<boolea
   }
   if (!lauf.nachher) return true;
   if (!(await nachpruefen(werte, lauf.laeuft))) return false;
-  const fertig = werte.flatMap((w) => (w ? [w] : []));
+  const fertig = mitRemisende(
+    partie,
+    werte.flatMap((w) => (w ? [w] : [])),
+  );
   if (!lauf.laeuft() || fertig.length !== alle.length) return false;
   speichere(id, fertig);
   return true;

@@ -71,7 +71,25 @@ function verlaufAus(roh: unknown): Sammelverlauf | null {
   }
   const zuege = roh.zuege.filter((z): z is string => typeof z === "string");
   if (zuege.length !== roh.zuege.length) return null;
-  return { startFen: roh.startFen, zuege: zuege.slice(0, VERLAUF_HOECHSTENS) };
+  return begrenzterVerlauf({ startFen: roh.startFen, zuege });
+}
+
+/**
+ * Der Weg zur Stellung mit höchstens 300 Halbzügen: die letzten 300, der Start rückt auf die
+ * Stellung davor.
+ *
+ * Warum: Der Weg endet an der gesammelten Stellung. Bis 0.3.110 blieben beim Lesen die ersten 300
+ * Züge; nach einer langen Partie endete die PGN für Lichess dann an einer früheren Stellung, und
+ * Plan und Notiz standen am falschen Zug (Prüfung RV2, Befund 6).
+ * Beispiel: 321 Halbzüge ab der Grundstellung → Start nach 21 Halbzügen, die letzten 300 Züge.
+ * Sonderfall: Passt ein Zug nicht zur Stellung, gibt es keinen Weg (null); die PGN beginnt dann
+ * mit der gesammelten Stellung.
+ */
+export function begrenzterVerlauf(verlauf: Sammelverlauf): Sammelverlauf | null {
+  const weg = verlauf.zuege.length - VERLAUF_HOECHSTENS;
+  if (weg <= 0) return verlauf;
+  const startFen = fenNachZuegen(verlauf.startFen, verlauf.zuege, weg);
+  return startFen ? { startFen, zuege: verlauf.zuege.slice(weg) } : null;
 }
 
 /** Ein Eintrag aus Rohdaten, oder null, wenn Kennung, Datum oder Stellung fehlen. */
@@ -102,12 +120,18 @@ export function sammlungAus(roh: unknown): Sammeleintrag[] {
   return roh.flatMap((r) => eintragAus(r) ?? []).slice(-HOECHSTENS_SAMMLUNG);
 }
 
-/** Hängt einen Eintrag an; der älteste fällt weg, wenn die Sammlung voll ist. */
+/**
+ * Hängt einen Eintrag an; der älteste fällt weg, wenn die Sammlung voll ist. Ein Weg über 300
+ * Halbzüge wird dabei gekürzt (begrenzterVerlauf), damit der Speicher klein bleibt.
+ */
 export function mitSammeleintrag(
   liste: readonly Sammeleintrag[],
   eintrag: Sammeleintrag,
 ): Sammeleintrag[] {
-  return [...liste, eintrag].slice(-HOECHSTENS_SAMMLUNG);
+  const { verlauf, ...ohneVerlauf } = eintrag;
+  const kurz = verlauf ? begrenzterVerlauf(verlauf) : null;
+  const neu: Sammeleintrag = kurz ? { ...ohneVerlauf, verlauf: kurz } : ohneVerlauf;
+  return [...liste, neu].slice(-HOECHSTENS_SAMMLUNG);
 }
 
 /** Was sich an einem Eintrag nachträglich ändern lässt: die Felder des Formulars beim Anlegen. */

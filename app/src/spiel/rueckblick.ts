@@ -10,17 +10,16 @@
  * Nach „Besser war …“ nennt die Karte auch die nächsten Züge der Hauptvariante der Engine
  * (Empfehlung R5), als antippbaren Nebenzweig (spiel/nebenzweig.ts).
  * Abhängigkeiten: analyse/werkzeug.ts (Markierung), schach/weiterspielen.ts,
- * spiel/auswertung.ts, spiel/zuege.ts.
+ * spiel/auswertung.ts, spiel/mattwert.ts, spiel/zuege.ts.
  */
 import type { Markierung, Markierungsfarbe } from "../analyse/werkzeug";
 import { zugFelder } from "../schach/weiterspielen";
 import type { Zugklasse, Zugurteil } from "./auswertung";
 import { zahlText } from "../i18n/sprache";
+import { istMattwert } from "./mattwert";
 
 /** Der Balken und die Kurve reichen bis ±5 Bauern; mehr (auch Matt) steht am Rand. */
 export const ANZEIGEGRENZE = 5;
-/** Ab diesem Wert (Matt in der Auswertung) zeigt der Balken „M“ statt einer Zahl. */
-const MATTWERT = 10;
 /** UCI: zwei Zeichen Startfeld, zwei Zeichen Zielfeld. */
 const FELDLAENGE = 2;
 
@@ -93,9 +92,11 @@ export function balkenanteil(wert: number): number {
 
 /**
  * Die Zahl am Balken, wie im Buch mit Komma: „+1,3“, „−0,4“, „0,0“; Matt „M“ mit Vorzeichen.
+ * Sonderfall: „M“ nur bei einem Mattwert (ab 50, spiel/mattwert.ts); ein Mehrturm (+12,5) bleibt
+ * eine Zahl (Prüfung RV2, Befund 2).
  */
 export function balkentext(wert: number): string {
-  if (Math.abs(wert) >= MATTWERT) return wert > 0 ? "+M" : "−M";
+  if (istMattwert(wert)) return wert > 0 ? "+M" : "−M";
   const text = zahlText(Math.abs(wert), 1);
   if (text === "0,0") return text;
   return `${wert > 0 ? "+" : "−"}${text}`;

@@ -12,10 +12,12 @@
  * Werten wieder rechnen; der Zusatz ist also jederzeit verzichtbar.
  * Gespeichert werden nur Züge des Lesers mit ungenau, Fehler, Patzer oder Verpasst und
  * mindestens einem Kürzel, höchstens zwei Kürzel je Zug (wie die Karte: Warum, Finden).
- * Abhängigkeiten: spiel/buchzuege.ts, spiel/auswertung.ts (Typen), spiel/buchbezug.ts.
+ * Abhängigkeiten: spiel/buchzuege.ts, spiel/auswertung.ts (Typen), spiel/buchbezug.ts,
+ * spiel/partie.ts (zugDesLesers).
  */
 import type { Zugklasse, Zugurteil } from "./auswertung";
 import { BUCHBEZUG, type Buchkennung } from "./buchbezug";
+import { zugDesLesers } from "./partie";
 import {
   buchbefundeFuer,
   FINDE_KLASSEN,
@@ -28,8 +30,10 @@ import {
  * Version der Regeln und Schwellen. Jede Änderung an Erkennung, Schwellen oder Auswahl erhöht sie;
  * gespeicherte Kürzel einer älteren Version werden nachgerechnet.
  * 1: erste Fassung (7.11.2026, Schwellen nach dem Messlauf, docs/MESSUNG_BUCHBEZUG.md).
+ * 2: In eingelesenen Partien zählen nur die Züge der eigenen Farbe (Prüfung RV2, Befund 5);
+ *    ältere Kürzel enthielten Fehler des Gegners und werden nachgerechnet.
  */
-export const BUCHBEZUG_REGELN = 1;
+export const BUCHBEZUG_REGELN = 2;
 
 /** Die Kürzel eines Halbzuges. */
 export interface Buchkuerzelzug {
@@ -62,7 +66,8 @@ export function istBuchkennung(text: unknown): text is Buchkennung {
  * Ausgabe: Stand mit der aktuellen Regelversion; nur Züge des Lesers mit Kürzel.
  * Beispiel: Opernpartie gegen Derya → { regeln: 1, zuege: [{ index: 22, klasse: „patzer“,
  * kuerzel: [„W3“] }, …] }.
- * Sonderfall: Gegen einen Menschen am selben Gerät zählen die Züge beider Seiten (beide „leser“).
+ * Sonderfall: Gegen einen Menschen am selben Gerät zählen die Züge beider Seiten (beide „leser“),
+ * in einer eingelesenen Partie nur die der gewählten Farbe.
  */
 export function buchkuerzelDerPartie(
   d: Auswertungsdaten,
@@ -82,7 +87,8 @@ export function buchkuerzelDesZuges(
   urteil: Zugurteil,
   kontext: Buchkontextdaten = {},
 ): Buchkuerzelzug | null {
-  if (d.partie.zuege[urteil.index]?.von !== "leser") return null;
+  // Eingelesene Partien: nur die gewählte Farbe (RV2, Befund 5; spiel/partie.ts, zugDesLesers).
+  if (!zugDesLesers(d.partie, urteil.index)) return null;
   if (!FINDE_KLASSEN.has(urteil.klasse)) return null;
   const { warum, finde } = buchbefundeFuer(d, urteil, WARUM_STATISTIK, kontext);
   const kuerzel = [warum?.kennung, finde?.kennung].filter(istBuchkennung);

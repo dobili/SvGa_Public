@@ -38,6 +38,7 @@ import { meldeFigurenblick } from "./figurenblick";
 import { begleiterStart } from "./gefolgedaten";
 import { INNEN_FIGURFAKTOR } from "./weltmassstab";
 import { meldeStandquelle } from "./sicherungswunsch";
+import { anfangsausloeser, meldeKartenanfang } from "./kartenanfang";
 
 /** Gegenstand für den Lichtkreis auf dunklen Karten (Sperren S4, S9, S11, S14). */
 const LATERNE = "laterne";
@@ -245,6 +246,15 @@ function standMitSitzung(
   };
 }
 
+/** „Zum Kartenanfang“ im Spielmenü der Testfassung (kartenanfang.ts): Start oder erster Übergang. */
+function meldeRettung(k: Oberweltkern, w: Weltdaten): void {
+  const uebergaenge = w.ort.ausloeser
+    .filter((x) => x.art === "uebergang" && (!x.karte || x.karte === w.kennung))
+    .map((x) => x.name);
+  const ziel = anfangsausloeser(w.karte as Tiledkarte, uebergaenge);
+  meldeKartenanfang(ziel === null ? null : () => k.wechsleKarte(w.kennung, ziel));
+}
+
 /**
  * Lädt die Welt zur Karte des Spielstands; gibt einen Ladefehler zurück (oder null).
  * Beispiel: Kartenwechsel von „mapleFalls.aussen“ nach „mapleFalls.club“ baut die Szene ab, sichert
@@ -298,12 +308,14 @@ export function useWeltladen(k: Oberweltkern, a: Weltanschluss): string | null {
         k.melde({ art: "ort", karte: w.kennung }, w);
         a.beiWelt(w);
         abmelden = starteSpiel(k, a, w, stand, moebel, vorher);
+        meldeRettung(k, w);
       })
       .catch((f: unknown) => setzeFehler(fehlertext(f)));
     return () => {
       aktiv = false;
       document.removeEventListener("visibilitychange", beiSichtwechsel);
       meldeStandquelle(null);
+      meldeKartenanfang(null);
       sichereSitzung(k, karte, begonnen, stand.begonnen);
       merkeAbbau(k, karte, stand.begonnen, geladen);
       abmelden?.();

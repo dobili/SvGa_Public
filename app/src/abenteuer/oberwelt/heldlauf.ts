@@ -13,7 +13,7 @@
 import type Phaser from "phaser";
 import { geschwindigkeit, istSchraege, type Achtrichtung } from "./achtrichtung";
 import { tiefeReicht } from "./koerpertiefe";
-import { querziel } from "./laufhilfe";
+import { koerperFrei, querziel } from "./laufhilfe";
 import { schraegschritt } from "./schraeglauf";
 import type { Punktabfrage } from "./standlage";
 import { zielErreicht, type Tippschritt } from "./tippschritt";
@@ -57,7 +57,25 @@ export function rueckeZurMitte(
   const quer = richtung === "oben" || richtung === "unten" ? "x" : "y";
   const koerper = (held.body as Phaser.Physics.Arcade.Body).center;
   const abstand = querziel(koerper, richtung, kachel, zellfrei, punkt) - koerper[quer];
-  held[quer] += Math.sign(abstand) * Math.min(Math.abs(abstand), MITTENSCHRITT);
+  const schritt = Math.sign(abstand) * Math.min(Math.abs(abstand), MITTENSCHRITT);
+  rueckeFrei(held, koerper, quer, schritt, zellfrei);
+}
+
+/**
+ * Rückt den Helden auf einer Achse um `schritt` Pixel, aber nur, wenn sein Fußstreifen danach ganz
+ * frei steht (koerperFrei, laufhilfe.ts): Die Lage wird an der Physik vorbei gesetzt, und in einer
+ * Sperre trennt sie ihn nicht mehr heraus (Befund des Autors, 4.12.2026: durch den Zaun gelaufen).
+ */
+function rueckeFrei(
+  held: Phaser.Physics.Arcade.Sprite,
+  koerper: { readonly x: number; readonly y: number },
+  achse: "x" | "y",
+  schritt: number,
+  zellfrei: (x: number, y: number) => boolean,
+): void {
+  if (schritt === 0) return;
+  const ziel = { x: koerper.x, y: koerper.y, [achse]: koerper[achse] + schritt };
+  if (koerperFrei(ziel, zellfrei)) held[achse] += schritt;
 }
 
 const MS_JE_SEKUNDE = 1000;
@@ -89,7 +107,7 @@ export function bewegeHeld(
     const schritt = schraegschritt(koerper.center, richtung, tempo, weg, zellfrei);
     if (schritt.einrasten) {
       const { achse, wert } = schritt.einrasten;
-      held[achse] += wert - koerper.center[achse];
+      rueckeFrei(held, koerper.center, achse, wert - koerper.center[achse], zellfrei);
     }
     if (schritt.rutscht) rueckeZurMitte(held, schritt.rutscht, kachel, zellfrei, punkt);
     koerper.setVelocity(schritt.vx, schritt.vy);

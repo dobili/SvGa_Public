@@ -12,6 +12,8 @@ Stand: 4.12.2026, nachmittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Ha
 - 0.3.105: Blickrichtung (18 Personen gedreht, Dauertest 0 offen, angegebener Blick gilt als
   bewusst, damit auch Oma Ruth erledigt), `konturkollision --schreiben` stabil (Teilbereiche und
   Stühle der Hütte bleiben), Test Wiederaufnahme Spielpaket.
+- 0.3.106: Laufhilfe rückt nie mehr in Sperren (Befund des Autors: durch den Zaun gelaufen),
+  „Zum Kartenanfang (Test)“ im Spielmenü der Beta (N2963).
 - Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,
   Taschenlampe, Schaukelstuhl, kurzes Geländer, Fahrrad klein).
 

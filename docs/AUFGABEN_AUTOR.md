@@ -50,6 +50,14 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Zuerst: die 15 wichtigsten
 
+- [ ] N2963. **Durch den Zaun gelaufen, Rettungsknopf (0.3.106, dein Befund 4.12.):** (1) Im
+      Spielmenü steht in der Beta „Zum Kartenanfang (Test)“. Tippen setzt den Helden an den Start
+      der Karte oder vor ihren ersten Durchgang; damit kommst du aus der Klemme am Zaun heraus.
+      (2) Ursache des Durchlaufens: Die Laufhilfe rückte den Helden beim Gehen an einer Sperre
+      entlang Pixel für Pixel zur Kachelmitte, auch in den Zaun hinein, und die Physik schob ihn
+      dann nicht mehr zurück. Jetzt rückt sie ihn nur noch dorthin, wo sein Fuß ganz frei steht.
+      Bitte an derselben Stelle noch einmal schräg und gerade am Zaun entlanglaufen: Du solltest
+      nirgends mehr hindurchkommen.
 - [ ] N2904. **Vier Befunde aus deinen Fotos (0.3.87):** (1) Vor einem Tier am Boden, das du
       verscheuchen kannst: Die Schrift „Verscheuchen“ passt in den runden Knopf. (2) Küche im Whitlock-Haus: Die
       Spüle ist jetzt ein Spülenschrank aus einem Guss, das Becken verdeckt die Schranktüren nicht

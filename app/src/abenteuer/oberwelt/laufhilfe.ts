@@ -111,3 +111,32 @@ export function passtVor(
   }
   return true;
 }
+
+/**
+ * Steht der Fußstreifen (12 × 4 Pixel) mit der Mitte `mitte` ganz auf freien Zellen?
+ * Warum (Befund des Autors, 4.12.2026, durch den Zaun gelaufen): Laufhilfe und Einrasten setzen
+ * die Lage des Helden direkt, an der Physik vorbei. Rückte er so in eine Sperre, trennte die Physik
+ * ihn nicht mehr heraus (sie trennt nur, was die Bewegung des Bildes überlappt), und er lief durch.
+ * Deshalb rückt er nur dorthin, wo dieser Test gilt.
+ * Beispiel: Zaun in Zellreihe 25 (y 100..104), Mitte (40, 106) → Streifen 104..108 frei → true;
+ * Mitte (40, 105) → Streifen 103..107 berührt Reihe 25 → false.
+ */
+export function koerperFrei(
+  mitte: { readonly x: number; readonly y: number },
+  frei: (zx: number, zy: number) => boolean,
+): boolean {
+  for (
+    let zy = Math.floor((mitte.y - HALBE_HOEHE) / ZELLE);
+    zy * ZELLE < mitte.y + HALBE_HOEHE;
+    zy++
+  ) {
+    for (
+      let zx = Math.floor((mitte.x - KOERPER_HALB) / ZELLE);
+      zx * ZELLE < mitte.x + KOERPER_HALB;
+      zx++
+    ) {
+      if (!frei(zx, zy)) return false;
+    }
+  }
+  return true;
+}

@@ -1885,3 +1885,14 @@ bleibt ein Befund; Dauertest „0 offen“. `konturkollision --schreiben` lässt
 (Saloontreppe Ghost Town) und die Stühle der Hütte in Summit City in Ruhe: mit Sortierlinie 18
 säßen die Spieler unter dem Schachtisch (stationslage). Dazu ein Test für die Wiederaufnahme des
 Spielpakets nach einem Abbruch.
+
+4.12.2026, Version 0.3.106: Durch den Zaun gelaufen (Befund des Autors, Foto). Ursache: Die
+Laufhilfe (heldlauf.ts, rueckeZurMitte) und das Einrasten beim Schräglaufen setzen die Lage des
+Helden an der Physik vorbei. Lag die Ruhelage der Nachbarkachel im Zaun, rückte sie ihn Pixel um
+Pixel hinein; die Physik trennt nur Überlappungen aus der Bewegung des Bildes und ließ ihn dort
+stehen, also lief er hindurch. Jetzt rückt der Held nur noch, wenn sein Fußstreifen danach ganz
+frei steht (laufhilfe.ts, koerperFrei; Test heldlauf.test.ts, der ohne die Korrektur auf der
+anderen Zaunseite endet). Dazu in der Testfassung „Zum Kartenanfang (Test)“ im Spielmenü
+(kartenanfang.ts): Start der Karte, sonst vor dem ersten Übergang, über den normalen
+Kartenwechsel. Empfehlung nach Regel 9: auch für Leser anbieten (übliche Rettung in Spielen);
+vorerst nur Beta wie gewünscht.

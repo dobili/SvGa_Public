@@ -16,6 +16,7 @@
 import { useZurueckSchliesst } from "../../app/blattstapel";
 import { t } from "../../i18n/sprache";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
+import { zumKartenanfang } from "../oberwelt/kartenanfang";
 import { Menueeinstellungen } from "./Menueeinstellungen";
 import { Sicherungsknopf } from "./Sicherungsknopf";
 import type { Sicherungsergebnis } from "./useSpeicherplaetze";
@@ -83,6 +84,7 @@ export function Spielmenue({
           >
             {t("abenteuer.hauptmenue")}
           </button>
+          <Kartenanfangsknopf beiSchliessen={beiSchliessen} />
         </>
       )}
       <Menueeinstellungen beiSchliessen={beiSchliessen} />
@@ -103,5 +105,27 @@ export function Spielmenue({
         {t("abenteuer.menueSchliessen")}
       </button>
     </section>
+  );
+}
+
+/**
+ * „Zum Kartenanfang“ (Wunsch des Autors, 4.12.2026): rettet aus einer Klemme, etwa nach einem
+ * Lauf durch eine Kollision. Nur in der Testfassung (Beta); der Text steht fest auf Deutsch wie
+ * in der Testleiste, weil der Knopf nie an Leser ausgeliefert wird.
+ */
+function Kartenanfangsknopf({ beiSchliessen }: { readonly beiSchliessen: () => void }) {
+  // Die feste Bauzeit-Zahl zuerst: Nur so lässt der Bundler den Knopf in der Leserfassung weg.
+  if (__VEROEFFENTLICHUNG__) return null;
+  return (
+    <button
+      type="button"
+      className="knopf-zweit"
+      data-testid="abenteuer-kartenanfang"
+      onClick={() => {
+        if (zumKartenanfang()) beiSchliessen();
+      }}
+    >
+      Zum Kartenanfang (Test)
+    </button>
   );
 }

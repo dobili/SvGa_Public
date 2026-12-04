@@ -671,6 +671,7 @@
   "sicherung.importieren": "Sicherung einspielen",
   "sicherung.frage": "Sicherung vom {datum} (App {version}) mit Abbildungen angesehen: {abbildungen}, Lernziele abgehakt: {lernziele}, Übungen gelöst: {uebungen}, Partien: {partien}, Varianten: {varianten}. Sie ersetzt alle Daten auf diesem Gerät.",
   "sicherung.ersetzen": "Ja, Daten ersetzen",
+  "sicherung.ohneAbenteuer": "Achtung: Diese Sicherung enthält kein Schach-Abenteuer. Deine Spielstände im Abenteuer auf diesem Gerät gehen verloren. Sichere sie vorher, wenn du sie behalten willst.",
   "sicherung.abbrechen": "Abbrechen",
   "sicherung.eingespielt": "Sicherung eingespielt.",
   "sicherung.nichtGespeichert": "Die Sicherung ließ sich nicht speichern (siehe Hinweis oben).",

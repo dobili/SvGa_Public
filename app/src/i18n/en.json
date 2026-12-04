@@ -671,6 +671,7 @@
   "sicherung.importieren": "Restore backup",
   "sicherung.frage": "Backup from {datum} (app {version}) with figures viewed: {abbildungen}, learning goals checked: {lernziele}, exercises solved: {uebungen}, games: {partien}, variations: {varianten}. It replaces all data on this device.",
   "sicherung.ersetzen": "Yes, replace data",
+  "sicherung.ohneAbenteuer": "Warning: this backup contains no chess adventure. Your adventure saves on this device will be lost. Back them up first if you want to keep them.",
   "sicherung.abbrechen": "Cancel",
   "sicherung.eingespielt": "Backup restored.",
   "sicherung.nichtGespeichert": "The backup could not be saved (see the note above).",

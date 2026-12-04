@@ -64,7 +64,16 @@ function useDauerhaft(): boolean | null {
   return dauerhaft;
 }
 
-/** Rückfrage vor dem Einspielen mit der Inhaltsangabe der Sicherung. */
+/** Hat der Stand ein Schach-Abenteuer (gespielt oder ruhend)? */
+function mitAbenteuer(d: Pick<Gepruefte["daten"], "abenteuer" | "abenteuerplaetze">): boolean {
+  return d.abenteuer !== null || d.abenteuerplaetze.length > 0;
+}
+
+/**
+ * Rückfrage vor dem Einspielen mit der Inhaltsangabe der Sicherung. Fehlt der Sicherung das
+ * Schach-Abenteuer, das auf diesem Gerät liegt, warnt ein eigener Satz (Bericht des
+ * Schach-App-Chats, 4.12.2026: ältere Sicherungen löschten den Spielstand ohne Hinweis).
+ */
 function Rueckfrage({
   sicherung,
   ersetzen,
@@ -76,6 +85,8 @@ function Rueckfrage({
 }) {
   useZurueckSchliesst(true, abbrechen);
   const angabe = inhaltsangabe(sicherung.daten);
+  const abenteuerGehtVerloren =
+    useSpeicher((z) => mitAbenteuer(z.daten)) && !mitAbenteuer(sicherung.daten);
   return (
     <div className="nachfrage" role="alertdialog" aria-label={t("sicherung.importieren")}>
       <p>
@@ -85,6 +96,11 @@ function Rueckfrage({
           ...angabe,
         })}
       </p>
+      {abenteuerGehtVerloren && (
+        <p className="fehlertext" data-testid="sicherung-ohne-abenteuer">
+          {t("sicherung.ohneAbenteuer")}
+        </p>
+      )}
       <div className="knopfreihe">
         <button type="button" className="knopf-gefahr" onClick={ersetzen}>
           {t("sicherung.ersetzen")}

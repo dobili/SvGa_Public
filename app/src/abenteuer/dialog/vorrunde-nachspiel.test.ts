@@ -124,6 +124,29 @@ describe("Vorrunde: Nachspielregel nach sechs Niederlagen", () => {
     expect(letzte?.variablen).toMatchObject({ vorrundeNiederlagen: 0 });
   });
 
+  it("nach einem Abbruch bietet die Turnierleiterin dieselbe Runde wieder an", () => {
+    // Runde 1 verloren, Runde 2 begonnen und abgebrochen: in der App die offene Partie aufgegeben
+    // (keine Rückmeldung, kein Ausgang) oder ein Ausgang „abgebrochen“. Beides darf die Vorrunde
+    // nicht festhalten (Befund ambrose-danach.cjs, 4.12.2026).
+    const [erste] = vorrunde(["niederlage"]);
+    const begonnen = spreche("turnierleiterin", erste?.variablen ?? {}, true);
+    expect(begonnen.partie).toBe("capitalArena.runde2");
+    expect(begonnen.variablen).toMatchObject({ vorrundePartieLaeuft: true });
+    for (const abbruch of [{}, { ausgangCapitalArenaRunde2: "abgebrochen" }]) {
+      const wieder = spreche("turnierleiterin", { ...begonnen.variablen, ...abbruch }, false);
+      expect(wieder.text).toContain("Runde 2 gegen Marcus");
+      expect(wieder.partie).toBeNull();
+      expect(wieder.variablen).toMatchObject({ vorrundePartieLaeuft: false });
+      // Die Runde lässt sich wieder aufnehmen und zählt ihre Niederlage genau einmal.
+      const danach = runde(wieder.variablen, "niederlage");
+      expect(danach.variablen).toMatchObject({
+        ausgangCapitalArenaRunde2: "niederlage",
+        vorrundePartieLaeuft: false,
+        vorrundeNiederlagen: 2,
+      });
+    }
+  });
+
   it("nach der sechsten Niederlage genügen 1,5, einmal angesagt", () => {
     const gespraeche = vorrunde([...Array<string>(NACHSPIEL).fill("niederlage"), "sieg", "remis"]);
     const regel = gespraeche.map((g) => g.text.includes(REGEL_SATZ));

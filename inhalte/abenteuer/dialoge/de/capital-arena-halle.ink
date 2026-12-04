@@ -10,7 +10,8 @@
 // Partien für die Vorrunde. Nach der sechsten Niederlage genügen 1,5 Punkte; die Turnierleiterin
 // sagt es einmal an (ergebnis_eintragen). Die Niederlagen zählt eine Variable (vorrundeNiederlagen),
 // je Partie einmal: vorrundePartieLaeuft wird vor beginnePartie gesetzt und in der Rückmeldung
-// gelesen. Ein Abbruch zählt nicht.
+// gelesen. Ein Abbruch zählt nicht; die Turnierleiterin setzt die Marke vor der nächsten Runde
+// zurück (vorrunde_naechste), und die abgebrochene Runde gilt als nicht gespielt (gespielt()).
 // Danach 105 Die Aussage am Pressetisch, 106 Halbfinale gegen Kade (freier Mentor-Zug, Stärkewechsel
 // über abgelenktAb), 107 Vor dem Finale, 108 Finale gegen Victor (keine Karten, R28). Keine Sprüche
 // im ganzen Turnier (S2). Einstiege wie in orte.json: turnierleiterin, lin, graham_hale, bea,
@@ -145,6 +146,9 @@ CONST NACHSPIEL_NACH_NIEDERLAGEN = 6
 }
 
 === vorrunde_naechste ===
+// Wer hier steht, hat keine Vorrundenpartie am Laufen: Eine abgebrochene oder aufgegebene Partie
+// (offene Partie aufgegeben, ohne Rückmeldung) ließ die Marke sonst bis zur nächsten stehen.
+~ vorrundePartieLaeuft = false
 {alleGespielt():
     Du hast {punktetext()} von 4 Punkten. Für das Halbfinale brauchst du {schwellentext()}. #sprecher:turnierleiterin #stimmung:neutral
     Du darfst eine Runde, die du nicht gewonnen hast, noch einmal spielen. #sprecher:turnierleiterin #stimmung:neutral

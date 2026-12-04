@@ -45,7 +45,11 @@ const {
 } = require("./gesamtsimulation-regeln.cjs");
 const { erkunde, SCHRITTE } = require("./gesamtsimulation.cjs");
 const { dialog, wendeFolgenAn } = require("./gesamtsimulation-dialoge.cjs");
-const { nachbarorte } = require("./gesamtsimulation-rueckkehr.cjs");
+const {
+  nachbarorte,
+  rueckkehr,
+  bereit,
+} = require("./gesamtsimulation-rueckkehr.cjs");
 const {
   neuerBeobachter,
   reisebrettNachAbschied,
@@ -217,6 +221,27 @@ function geheWeltAb(welt, st, beobachter, frist) {
   return DURCHGAENGE;
 }
 
+/**
+ * Rückkehr zu offenen Hauptquests, bis der Abschied gesehen ist (wie die Gesamtsimulation nach dem
+ * Erkunden, gesamtsimulation-rueckkehr.cjs), je Quest einzeln und nur, solange er fehlt.
+ * Warum: Das Erkunden zieht nach RUHE_NAECHSTES_GEBIET Schritten ohne Fortschritt ins nächste
+ * Gebiet weiter, auch wenn eine Hauptquest im alten offen ist. Startwert 1 (4.12.2026): Die
+ * Vorrunde der Meisterschaft stand nach einer abgebrochenen Partie, die Simulation antwortete der
+ * Turnierleiterin bei den wenigen Versuchen jedes Mal „Noch einen Moment.“ und zog ins Bayou; das
+ * Erkunden endete dort, der Abschied kam nie. Ein Mensch folgt dem Pfeil zurück in die Halle.
+ * Eine Quest nach der anderen, damit nach dem Abschied nichts mehr vor dem Beobachter läuft.
+ * Beispiel: capitalArena.meisterschaft auf Schritt 2 → mit der Monatskarte in die Capital Arena,
+ * dort bleiben, bis die Quest (letzter Schritt: abschied_ende) fertig ist.
+ */
+function zurueckZumAbschied(welt, st, frist) {
+  const fertig = (k) => st.staende.some((s) => s.k === k && s.fertig);
+  for (const q of welt.quests) {
+    if (st.vars[ABSCHIED] === true || Date.now() > frist) return;
+    if (!q.haupt || fertig(q.kennung) || !bereit(st, q)) continue;
+    rueckkehr(welt, st, frist, SCHRITTE, new Set([q.kennung]));
+  }
+}
+
 /** Stellt den Spieler bis zum Abschied ein; Ausgabe: Funktion, die ihn danach zurückstellt. */
 function spielerFuer(spieler, welt, st, startwert) {
   if (spieler === "eilig") return eiligerSpieler(welt, st);
@@ -237,6 +262,7 @@ function lauf(spieler, startwert, sekunden) {
   const frist = Date.now() + sekunden * MILLISEKUNDEN;
   const oeffne = spielerFuer(spieler, welt, st, startwert);
   erkunde(welt, st, frist, 0, (s) => s.vars[ABSCHIED] === true);
+  zurueckZumAbschied(welt, st, frist);
   oeffne();
   st.meldungen.delete(
     "Zeitbudget erreicht (der Lauf ist nicht zu Ende gekommen)",

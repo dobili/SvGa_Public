@@ -5,7 +5,7 @@
  * übernimmt unveränderte Dateien aus der alten (20.11.2026).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { uebernimmAusAlterFassung } from "./dateiladen";
+import { ladeDatei, uebernimmAusAlterFassung } from "./dateiladen";
 import { paketdateiAlsAdresse, paketpfad } from "./paketlader";
 
 describe("Abenteuerpaket: Pfad im Paket", () => {
@@ -118,5 +118,18 @@ describe("Abenteuerpaket: neue Fassung übernimmt Gleiches aus der alten", () =>
     alt.clear();
     expect(await uebernimmAusAlterFassung(cache(neu), await datei("bild"))).toBe(false);
     expect(neu.size).toBe(0);
+  });
+
+  // Wiederaufnahme nach einem Abbruch (Offline-Prüfung des Schach-App-Chats, 4.12.2026): Was schon
+  // im Cache liegt, kommt ohne Netz und zählt sofort voll, damit der Balken nicht bei 0 % beginnt.
+  it("zählt eine schon geladene Datei nach einem Abbruch voll, ohne sie neu zu holen", async () => {
+    neu.set(ADRESSE, new Response("bild"));
+    const abruf = vi.fn();
+    vi.stubGlobal("fetch", abruf);
+    const gemeldet: number[] = [];
+    const eintrag = await datei("bild");
+    await ladeDatei(cache(neu), eintrag, (bytes) => gemeldet.push(bytes));
+    expect(abruf).not.toHaveBeenCalled();
+    expect(gemeldet).toEqual([eintrag.bytes]);
   });
 });

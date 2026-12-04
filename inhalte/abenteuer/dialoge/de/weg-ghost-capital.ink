@@ -271,7 +271,7 @@ Odette Finch. Mein Wohnmobil heißt Gambit, und ich warte hier auf jemanden, der
 {finchGefunden() == 0:
     Sechzehn weiße Figuren aus Buchsbaum, fünfzehn davon liegen an den Wegen. Wo ein kleiner Fink sitzt, lohnt sich ein Blick. #sprecher:odette #stimmung:laechelt
 - else:
-    {finchGefunden()} von fünfzehn hast du. Ich verrate dir eine: Sie steckt {finchVersteck()}. #sprecher:odette #stimmung:laechelt
+    {finchGefunden()} von 15 hast du. Ich verrate dir eine: Sie steckt {finchVersteck()}. #sprecher:odette #stimmung:laechelt
 }
 -> END
 
@@ -387,7 +387,7 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     Alle dreizehn. Jetzt lasse ich sie binden. #sprecher:wanderer #stimmung:laechelt
     Komm mich auf dem Vorplatz der Capital Arena besuchen. #sprecher:wanderer #stimmung:laechelt
 - else:
-    {buchseiten} von dreizehn. Der Rest liegt noch irgendwo zwischen hier und Maple Falls. #sprecher:wanderer #stimmung:laechelt
+    {buchseiten} von 13. Der Rest liegt noch irgendwo zwischen hier und Maple Falls. #sprecher:wanderer #stimmung:laechelt
 }
 -> END
 

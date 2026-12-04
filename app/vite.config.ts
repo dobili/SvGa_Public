@@ -294,6 +294,9 @@ export default defineConfig({
           // (Bericht des Schach-App-Chats, 4.12.2026); der Service Worker legt es beim Laden des
           // Pakets ab wie die Variantenengine (sw/variantenengine.ts).
           "assets/ffish-*",
+          // Gezeichnete Extrabilder (Gemini, 4.12.2026) kommen erst beim Ansehen in den
+          // Laufzeitspeicher (sw/extrabilder.ts); offline vorher gilt das eigene SVG.
+          "extras/bilder/**",
           ".well-known/**",
         ],
         maximumFileSizeToCacheInBytes: GROESSTE_DATEI_BYTES,

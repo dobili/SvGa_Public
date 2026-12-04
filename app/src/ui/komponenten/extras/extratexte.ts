@@ -6,18 +6,14 @@
  * „extrasneu.“ (Kurznamen der Kacheln, Reiter; Gestaltung vom 31.10.2026) in den Sprachdateien.
  * Fehlt einem neuen Extra der Kurzname oder einer neuen Art der Reitertext, gilt der lange Name
  * bzw. die Kennung der Art: Neues erscheint also auch ohne Text, nur weniger schön.
- * Abhängigkeiten: training/extras.ts, training/themennamen.ts (Trainer der Meisterschaft),
+ * Seit 4.12.2026 dazu Abzeichen, Akt, Liga, Dialogvariablen und Clubnadeln als Bedingung.
+ * Abhängigkeiten: fortschritt/abzeichen.ts (Namen der Abzeichen), training/extras.ts, training/themennamen.ts (Trainer der Meisterschaft),
  * extrawahl.ts, i18n.
  */
-import { istTextschluessel, t } from "../../../i18n/sprache";
-import {
-  extraZu,
-  type Bedingung,
-  type Extra,
-  type Extraart,
-  type Extrakennung,
-} from "../../../training/extras";
+import { istTextschluessel, t, tZahl } from "../../../i18n/sprache";
+import { extraZu, type Bedingung, type Extra, type Extraart } from "../../../training/extras";
 import { trainerZumThema } from "../../../training/themennamen";
+import { abzeichenname } from "../fortschritt/abzeichen";
 import { extrawahl } from "./extrawahl";
 
 /** Je Bedingungsart ein Text; eine neue Art bekommt hier eine Zeile. */
@@ -27,8 +23,21 @@ const BEDINGUNGSTEXTE: {
   stufe: (b) => t("extras.bedingung.stufe", { stufe: b.ab }),
   orden: (b) => t(`extras.bedingung.orden.${b.gruppe}`),
   meisterschaft: (b) => meisterschaftstext(b),
-  abenteuer: (b) => t("extras.bedingung.abenteuer", { anzahl: b.funde.length }),
+  abenteuer: (b) => tZahl("extras.bedingung.abenteuer", b.funde.length, { anzahl: b.funde.length }),
+  abzeichen: (b) => t("extras.bedingung.abzeichen", { name: abzeichenname(b.kennung) }),
+  akt: (b) => t("extras.bedingung.akt", { akt: b.ab }),
+  liga: (b) => t("extras.bedingung.liga", { liga: t(`themen.stufe.${b.stufe}`) }),
+  dialog: (b) => textOderAllgemein(`extras.bedingung.dialog.${b.variable}`),
+  nadeln: (b) => t("extras.bedingung.nadeln", { anzahl: b.anzahl }),
 };
+
+/**
+ * Text einer Bedingung über eine Dialogvariable; ohne eigenen Text der allgemeine
+ * („Ein Erlebnis im Schach-Abenteuer“). Beispiel: „victorGesehen“ → „Den Rivalen getroffen“.
+ */
+function textOderAllgemein(schluessel: string): string {
+  return istTextschluessel(schluessel) ? t(schluessel) : t("extras.bedingung.dialog");
+}
 
 /**
  * Text einer Bedingung der Meisterschaft (P3). Beispiel: 5 Taktikmotive in Gold →
@@ -55,7 +64,8 @@ export function bedingungstext(bedingung: Bedingung): string {
 
 /** Name eines Extras. Beispiel: „figuren-gold“ → „Figurensatz Gold“. */
 export function extraname(extra: Extra): string {
-  return t(`extras.name.${extra.kennung as Extrakennung}`);
+  const schluessel = `extras.name.${extra.kennung}`;
+  return istTextschluessel(schluessel) ? t(schluessel) : extra.kennung;
 }
 
 /** Kurzname auf der Kachel. Beispiel: „rahmen-bronze“ → „Bronze“; ohne Kurznamen der lange Name. */

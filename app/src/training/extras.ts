@@ -11,138 +11,77 @@
  * Extra bleibt gewählt, auch wenn seine Bedingung (etwa nach dem Laden einer Sicherung) nicht
  * erfüllt ist.
  * Die Oberfläche (Profilkarte „Dein Aussehen“, seit 7.11.2026 die einzige Wahl von Brett und
- * Figuren) liest diese Datei
- * über ui/komponenten/extras/.
- * Abhängigkeiten: training/meisterschaft.ts, training/meisterschaftsstand.ts (Meisterschaft, P3).
+ * Figuren) liest diese Datei über ui/komponenten/extras/. Seit 4.12.2026 stehen Typen und Listen
+ * in eigenen Dateien (extratypen.ts, extraliste.ts, extraliste-spiel.ts); diese Datei reicht die
+ * Typen weiter und hält die Regeln.
+ * Abhängigkeiten: extratypen.ts, extraliste.ts, extraliste-spiel.ts, meisterschaftsstand.ts.
  */
-import type { Medaillenstufe } from "./meisterschaft";
+import { APP_EXTRAS } from "./extraliste";
+import { SPIEL_EXTRAS } from "./extraliste-spiel";
+import {
+  LIGEN,
+  SPIELBEDINGUNGEN,
+  type Bedingung,
+  type Extra,
+  type Extraart,
+  type Extralage,
+  type Liga,
+} from "./extratypen";
 import { zaehleThemen } from "./meisterschaftsstand";
 
-/** Die Arten von Extras; je Art eine Zeile, neue Arten (Titel, Zubehör) kommen dazu. */
-export const EXTRAARTEN = ["rahmen", "brett", "figuren", "konfetti", "titel"] as const;
-export type Extraart = (typeof EXTRAARTEN)[number];
-
-/** Gruppen von Orden, die zusammen eine Bedingung bilden (Ringe des Profils). */
-export const ORDENGRUPPEN = ["buchteile"] as const;
-export type Ordengruppe = (typeof ORDENGRUPPEN)[number];
-
-/**
- * Wann ein Extra frei ist: ab einer Stufe der Erfahrung, mit allen Orden einer Gruppe oder mit
- * einer Zahl von Themen in einer Stufe der Meisterschaft (P3; `praefix` null: alle Trainer).
- */
-export type Bedingung =
-  | { readonly art: "stufe"; readonly ab: number }
-  | { readonly art: "orden"; readonly gruppe: Ordengruppe }
-  | {
-      readonly art: "meisterschaft";
-      readonly stufe: Medaillenstufe;
-      readonly anzahl: number;
-      readonly praefix: string | null;
-    }
-  /** Funde im Schach-Abenteuer (docs/spiel/08, E3): alle genannten Funde im Spielstand. */
-  | { readonly art: "abenteuer"; readonly funde: readonly string[] };
-
-/** Was die Regeln über den Leser wissen müssen; die Oberfläche rechnet es aus. */
-export interface Extralage {
-  /** Stufe der Erfahrung, 1 bis 10 (mit Probe der Aufgabenseite). */
-  readonly stufe: number;
-  /** Ordengruppen, deren Orden alle verdient sind. */
-  readonly volleOrdengruppen: ReadonlySet<Ordengruppe>;
-  /** Thema → erreichte Stufe der Meisterschaft (mit Probe der Aufgabenseite). */
-  readonly themenstufen: Readonly<Record<string, Medaillenstufe>>;
-  /** Kennungen der Funde im Schach-Abenteuer (leer ohne Spielstand). */
-  readonly abenteuerfunde: ReadonlySet<string>;
-  /**
-   * Gibt es einen Spielstand des Schach-Abenteuers? Ohne ihn bleiben dessen Extras unsichtbar,
-   * damit die App ohne das Spiel aussieht wie bisher (Wunsch des Autors, 8.11.2026).
-   */
-  readonly abenteuerAktiv?: boolean;
-}
-
-/** Ein Extra: Kennung, Art, Wert in der Wahl seiner Art, Bedingung und Bild (Pfad in der App). */
-export interface Extra {
-  readonly kennung: string;
-  readonly art: Extraart;
-  /** Der Wert, den die Wahl der Art bekommt (Brettfarben, Figurensatz, Rahmen, Konfetti). */
-  readonly wert: string;
-  readonly bedingung: Bedingung;
-  /** Bild der Kachel, relativ zur App; gesperrt erscheint es als Silhouette. */
-  readonly bild: string;
-}
+export {
+  EXTRAARTEN,
+  LIGEN,
+  ORDENGRUPPEN,
+  SPIELBEDINGUNGEN,
+  type Bedingung,
+  type Extra,
+  type Extraart,
+  type Extralage,
+  type Liga,
+  type Ordengruppe,
+  type Spielmerkmale,
+} from "./extratypen";
 
 /**
- * Alle Extras (Auswahl E8 nach Empfehlung). Stufen nach dem Vorschlag der Vorrecherche:
- * Rahmen Bronze, Silber, Gold ab Stufe 3, 6, 9; Konfettifarben ab Stufe 2; Figurensatz „Gold“
- * ab Stufe 5; Brett „Nacht und Gold“ mit allen Orden der Buchteile.
+ * Alle Extras: erst die der App (extraliste.ts), dann die des Schach-Abenteuers
+ * (extraliste-spiel.ts). Seit 4.12.2026 in zwei Listen, weil es viele mehr wurden.
  */
-export const EXTRAS = [
-  {
-    kennung: "rahmen-bronze",
-    art: "rahmen",
-    wert: "bronze",
-    bedingung: { art: "stufe", ab: 3 },
-    bild: "extras/rahmen-bronze.svg",
-  },
-  {
-    kennung: "rahmen-silber",
-    art: "rahmen",
-    wert: "silber",
-    bedingung: { art: "stufe", ab: 6 },
-    bild: "extras/rahmen-silber.svg",
-  },
-  {
-    kennung: "rahmen-gold",
-    art: "rahmen",
-    wert: "gold",
-    bedingung: { art: "stufe", ab: 9 },
-    bild: "extras/rahmen-gold.svg",
-  },
-  {
-    kennung: "brett-nacht-gold",
-    art: "brett",
-    wert: "nacht-gold",
-    bedingung: { art: "orden", gruppe: "buchteile" },
-    bild: "extras/brett-nacht-gold.svg",
-  },
-  {
-    kennung: "figuren-gold",
-    art: "figuren",
-    wert: "gold",
-    bedingung: { art: "stufe", ab: 5 },
-    bild: "figuren/gold/wK.svg",
-  },
-  {
-    kennung: "konfetti-bunt",
-    art: "konfetti",
-    wert: "bunt",
-    bedingung: { art: "stufe", ab: 2 },
-    bild: "extras/konfetti-bunt.svg",
-  },
-  // Schach-Abenteuer (docs/spiel/08, E3): Bretthintergrund für den Springer aus dem Pavillon.
-  {
-    kennung: "brett-pavillon",
-    art: "brett",
-    wert: "pavillon",
-    bedingung: { art: "abenteuer", funde: ["pavillonspringer"] },
-    bild: "extras/brett-pavillon.svg",
-  },
-  // P3 Meisterschaft: Titel unter dem Namen im Profil.
-  {
-    kennung: "titel-taktiker",
-    art: "titel",
-    wert: "taktiker",
-    bedingung: { art: "meisterschaft", stufe: "gold", anzahl: 5, praefix: "taktik" },
-    bild: "extras/titel-taktiker.svg",
-  },
-  {
-    kennung: "titel-endspielkenner",
-    art: "titel",
-    wert: "endspielkenner",
-    bedingung: { art: "meisterschaft", stufe: "gold", anzahl: 3, praefix: "endspiel" },
-    bild: "extras/titel-endspielkenner.svg",
-  },
-] as const satisfies readonly Extra[];
-export type Extrakennung = (typeof EXTRAS)[number]["kennung"];
+export const EXTRAS: readonly Extra[] = [...APP_EXTRAS, ...SPIEL_EXTRAS];
+/** Kennung eines Extras (Schlüssel der Texte „extras.name.<kennung>“). */
+export type Extrakennung = string;
+
+/**
+ * Die Clubnadeln des Abenteuers als Dialogvariablen (eine je Club, Wert über 0: Nadel verdient).
+ * Ortsnamen englisch (RO53.6).
+ */
+export const NADELVARIABLEN = [
+  "nadelMapleFalls",
+  "nadelCedarCreek",
+  "nadelRiverton",
+  "nadelIronwood",
+  "nadelPortDelacroix",
+  "nadelDesertSprings",
+  "nadelSiliconBay",
+  "nadelSummitCity",
+] as const;
+
+/** Ist eine Dialogvariable gesetzt? true, eine Zahl über 0 oder ein nicht leerer Text. */
+function gesetzt(wert: number | string | boolean | undefined): boolean {
+  if (typeof wert === "number") return wert > 0;
+  return wert === true || (typeof wert === "string" && wert.length > 0);
+}
+
+/** Zahl der verdienten Clubnadeln. Beispiel: nadelRiverton 2, nadelIronwood 0 → 1. */
+export function zaehleNadeln(lage: Extralage): number {
+  const variablen = lage.spiel?.variablen ?? {};
+  return NADELVARIABLEN.filter((n) => gesetzt(variablen[n])).length;
+}
+
+/** Rang einer Liga (bronze 1 … gold 3), ohne Liga 0. */
+export function ligarang(liga: Liga | null | undefined): number {
+  return liga ? LIGEN.indexOf(liga) + 1 : 0;
+}
 
 /** Je Bedingungsart eine Prüfung; eine neue Art (etwa Meisterschaft) bekommt hier eine Zeile. */
 const PRUEFUNGEN: {
@@ -154,7 +93,12 @@ const PRUEFUNGEN: {
   stufe: (b, lage) => lage.stufe >= b.ab,
   orden: (b, lage) => lage.volleOrdengruppen.has(b.gruppe),
   meisterschaft: (b, lage) => zaehleThemen(lage.themenstufen, b.stufe, b.praefix) >= b.anzahl,
+  abzeichen: (b, lage) => lage.abzeichen?.has(b.kennung) ?? false,
   abenteuer: (b, lage) => b.funde.every((f) => lage.abenteuerfunde.has(f)),
+  akt: (b, lage) => (lage.spiel?.akt ?? 0) >= b.ab,
+  liga: (b, lage) => ligarang(lage.spiel?.liga) >= ligarang(b.stufe),
+  dialog: (b, lage) => gesetzt(lage.spiel?.variablen[b.variable]),
+  nadeln: (b, lage) => zaehleNadeln(lage) >= b.anzahl,
 };
 
 /**
@@ -168,10 +112,13 @@ export function bedingungErfuellt(bedingung: Bedingung, lage: Extralage): boolea
 
 /**
  * Die Extras, die die App zeigt: alle, außer denen des Schach-Abenteuers, solange es keinen
- * Spielstand gibt. Beispiel: ohne Spielstand fehlt das Brett „Riverton-Pavillon“, auch im Zähler.
+ * Spielstand gibt (alle Bedingungsarten aus SPIELBEDINGUNGEN). Beispiel: ohne Spielstand fehlt
+ * das Brett „Riverton-Pavillon“, auch im Zähler.
  */
 export function sichtbareExtras(lage: Extralage, extras: readonly Extra[] = EXTRAS): readonly Extra[] {
-  return lage.abenteuerAktiv ? extras : extras.filter((e) => e.bedingung.art !== "abenteuer");
+  return lage.abenteuerAktiv
+    ? extras
+    : extras.filter((e) => !SPIELBEDINGUNGEN.has(e.bedingung.art));
 }
 
 /** Die Kennungen aller freien Extras. Beispiel: Stufe 3 → Konfetti und Rahmen Bronze. */

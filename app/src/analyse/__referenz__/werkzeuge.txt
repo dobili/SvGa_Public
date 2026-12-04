@@ -1024,7 +1024,7 @@
 4.25 k2-zielbilanz: N [white:E black:N] {gold d4 gold e4 grau d5 grau e5 rot b8 rot c8 rot e8 rot f8}
 4.25 k3-faktorenbilanz: N [material:E zeit:E/gold koenig:N/rot aktivitaet:N haltbarkeit:V] {gold e4 grau a8 grau a8-a2 grau b8 grau c8 grau d8 grau e4-f2 grau e8 grau f8 grau h8}
 4.25 k4-warnsignale: E [eigen:E/rot gegner:E/gold w5:E/gold] {gold a1 gold h1 rot a8 rot e4 rot e8 rot h8}
-4.25 k4-prueffragen: E [f1:E f3:E/grau f3-nach:E/rot] {gold e4-f6 grau e2-e8 rot e2-e8}
+4.25 k4-prueffragen: E [f1:E f3:E/grau f3-nach:E/rot] {gold e4-f6 rot e2-e8}
 4.26 k1-roentgen: E [schachs:E/gold schachs-gegner:E/rot schlaege:E/gold schlaege-gegner:E/rot drohungen:E/gold drohungen-gegner:E/rot optimierung:N] {}
 4.26 k1-angriffsregel: N [eigen:N/gold gegner:N/rot] {gold f6 grau c2 grau c3 grau c4 grau d4 grau e4 grau f2 grau f3 grau f4 rot c1 rot e2 rot f1}
 4.26 k2-zielbilanz: N [white:E black:N] {gold d4 gold d5 gold f6 grau e4 grau e5 rot b8 rot c8 rot e8 rot f8}
@@ -1066,7 +1066,7 @@
 4.32 k2-zielbilanz: E [white:E black:E] {gold c6 gold e5 grau d4 grau d5 grau e4 rot c8 rot e8 rot f8 rot g8}
 4.32 k3-faktorenbilanz: N [material:E zeit:E/gold koenig:N/rot aktivitaet:N haltbarkeit:V] {gold c6 grau a8 grau c8 grau d8 grau e8 grau f8 grau g8 grau h8}
 4.32 k4-warnsignale: E [eigen:E/rot gegner:E/gold w5:E/gold] {gold a1 gold a4 gold h1 rot a8 rot h8}
-4.32 k4-prueffragen: E [f1:E f3:E/grau f3-nach:E/rot] {gold d7-d6 grau a4-e8 rot a4-e8}
+4.32 k4-prueffragen: E [f1:E f3:E/grau f3-nach:E/rot] {gold d7-d6 rot a4-e8}
 4.33 k1-roentgen: E [schachs:E/gold schachs-gegner:E/rot schlaege:E/gold schlaege-gegner:E/rot drohungen:E/gold drohungen-gegner:E/rot optimierung:N] {gold c8-f5 gold c8-h3 gold d6-d5 gold d8-g5 gold d8-h4 gold f7-f5 grau c6-d4 grau e5-d4 rot b3-f7}
 4.33 k1-angriffsregel: N [eigen:N/gold gegner:N/rot] {gold c6 grau c2 grau c3 grau c4 grau d4 grau e4 grau f1 grau f2 grau f4 rot c1 rot d1 rot f3}
 4.33 k2-zielbilanz: E [white:E black:E] {gold c6 gold e5 grau d4 grau d5 grau e4 rot c8 rot e8 rot f8 rot g8}
@@ -4147,7 +4147,7 @@
 8.48 k6-gegner: N [plan:N/rot droht:E sichern:N mittel:N] {}
 8.48 k6-lap: N [zaehlung:E tausch:N] {}
 8.48 k7-warnsignale: E [eigen:E/rot gegner:E/gold w5:E/gold motive:E] {grau f5 rot a7 rot e4 rot g4}
-8.48 k7-erzwingend: E [schach:E/gold schlag:E/gold drohung:E/gold] {gold a7-a8 gold a7-a8 gold a8 gold g4-g5 gold g5}
+8.48 k7-erzwingend: E [schach:E/gold schlag:E/gold drohung:E/gold] {gold a7-a8 gold a8 gold g4-g5 gold g5}
 8.48 k7-ruhe: N [punkte:N abwehr:N/rot] {rot b7-a7}
 8.48 k8-regeln: N [regel1:N/gold regel2:N regel3:N regel4:N regel5:N regel6:N] {}
 8.48 k8-opposition: E [lage:E/grau zuege:N/gold] {gold d5 gold f3}
@@ -4887,7 +4887,7 @@
 9.14 k6-gegner: N [plan:N/rot droht:E sichern:N mittel:N] {}
 9.14 k6-lap: N [zaehlung:E tausch:N] {}
 9.14 k7-warnsignale: E [eigen:E/rot gegner:E/gold w5:E/gold motive:E] {rot e7}
-9.14 k7-erzwingend: E [schach:E/gold schlag:E/gold drohung:E/gold] {gold e7-e8 gold e7-e8 gold e8}
+9.14 k7-erzwingend: E [schach:E/gold schlag:E/gold drohung:E/gold] {gold e7-e8 gold e8}
 9.14 k7-ruhe: N [punkte:N abwehr:N/rot] {rot f7-e7}
 9.14 k8-regeln: N [regel1:N/gold regel2:N regel3:N regel4:N regel5:N regel6:N] {}
 9.14 k8-opposition: E [lage:E/grau zuege:E/gold] {}
@@ -6313,7 +6313,7 @@
 10.23 k6-gegner: N [plan:N/rot droht:E sichern:N mittel:N] {}
 10.23 k6-lap: N [zaehlung:E lap:E/rot vorschlag:N/gold tausch:N] {rot e6}
 10.23 k7-warnsignale: E [eigen:E/rot gegner:E/gold w5:E/gold motive:E] {gold h7}
-10.23 k7-erzwingend: E [schach:E/gold schlag:E/gold drohung:E/gold] {gold f7-f8 gold f7-f8 gold f7-f8 gold f8}
+10.23 k7-erzwingend: E [schach:E/gold schlag:E/gold drohung:E/gold] {gold f7-f8 gold f8}
 10.23 k7-ruhe: N [punkte:N] {}
 10.23 k8-regeln: N [regel1:N/gold regel2:N regel3:N regel4:N regel5:N regel6:N] {gold f6-e5}
 10.23 k8-opposition: E [lage:E/grau zuege:E/gold] {}
@@ -6336,7 +6336,7 @@
 10.24 k6-gegner: N [plan:N/rot droht:E sichern:N mittel:N] {}
 10.24 k6-lap: N [zaehlung:E tausch:N] {}
 10.24 k7-warnsignale: E [eigen:E/rot gegner:E/gold w5:E/gold motive:E] {}
-10.24 k7-erzwingend: E [schach:E/gold schlag:E/gold drohung:E/gold] {gold b7-b8 gold b7-b8 gold b8}
+10.24 k7-erzwingend: E [schach:E/gold schlag:E/gold drohung:E/gold] {gold b7-b8 gold b8}
 10.24 k7-ruhe: N [punkte:N] {}
 10.24 k8-regeln: N [regel1:N/gold regel2:N regel3:N regel4:N regel5:N regel6:N] {gold e3-d4 gold f2-e3}
 10.24 k8-opposition: E [lage:E/grau zuege:E/gold] {gold f1 gold f3}
@@ -6405,7 +6405,7 @@
 10.27 k6-gegner: N [plan:N/rot droht:E sichern:N mittel:N] {}
 10.27 k6-lap: N [zaehlung:E lap:E/rot vorschlag:N/gold tausch:N] {rot g3}
 10.27 k7-warnsignale: E [eigen:E/rot gegner:E/gold w5:E/gold motive:E] {gold h8 rot g3}
-10.27 k7-erzwingend: E [schach:E/gold schlag:E/gold drohung:E/gold] {gold a7-a8 gold a7-a8 gold a8 gold e5 gold g3-e5}
+10.27 k7-erzwingend: E [schach:E/gold schlag:E/gold drohung:E/gold] {gold a7-a8 gold a8 gold e5 gold g3-e5}
 10.27 k7-ruhe: N [punkte:N] {}
 10.27 k8-regeln: N [regel1:N/gold regel2:N regel3:N regel4:N regel5:N regel6:N] {gold b6-b7 gold c5-b6 gold d4-c5 gold e3-d4 gold f2-e3 gold g1-f2}
 10.27 k8-opposition: E [lage:E/grau zuege:E/gold] {}
@@ -7210,7 +7210,7 @@
 11.33 k2-zielbilanz: N [white:E black:N] {gold d7 gold e5 gold f6 gold f7 gold g6 gold g7 gold g8 gold h7 grau d4 grau d5 grau e4}
 11.33 k3-faktorenbilanz: N [material:E zeit:E/gold koenig:N/rot aktivitaet:N haltbarkeit:V] {gold c8 gold d7 gold e5 gold f6 gold f8 gold g7 gold g8 grau c8-c3 grau d8 grau e5-f3 grau f6-e4 rot f7}
 11.33 k4-warnsignale: E [eigen:E/rot gegner:E/gold w5:E/gold] {rot b3-g8 rot g8}
-11.33 k4-prueffragen: E [f1:E f3:E/grau f3-nach:E/rot] {gold e5-c4 grau b3-g8 grau c8-c1 rot b3-g8}
+11.33 k4-prueffragen: E [f1:E f3:E/grau f3-nach:E/rot] {gold e5-c4 grau c8-c1 rot b3-g8}
 11.33 k5-felder: E [loecher:E/rot sichere:E/gold koenig:E] {gold c5 gold e5 gold h5}
 11.33 k5-bauern: E [black:E white:E/gold] {grau c4 grau c5 grau c6 grau c7}
 11.33 k5-richtung: E [black:E] {gold d6-d5 gold f7-f5 gold g6-g5}
@@ -7330,7 +7330,7 @@
 11.38 k2-zielbilanz: N [white:E black:N] {gold b2 gold c1 gold c2 gold c3 gold e2 gold e4 grau d4 grau d5 grau e5}
 11.38 k3-faktorenbilanz: N [material:E zeit:E/gold koenig:N/rot aktivitaet:N haltbarkeit:V] {gold c3 gold c3-d5 gold e2 gold e4-d5 gold h6 grau c1 grau h1 grau h6-g6 grau h6-h7 rot d1 rot d2 rot d5-d1}
 11.38 k4-warnsignale: E [eigen:E/rot gegner:E/gold w5:E/gold] {gold c3-d5 gold d5 gold e4-d5}
-11.38 k4-prueffragen: E [f1:V f2:V f3:E/grau f3-nach:E/rot] {gold c3-d5 grau c8-c1 rot c8-c1}
+11.38 k4-prueffragen: E [f1:V f2:V f3:E/grau f3-nach:E/rot] {gold c3-d5 rot c8-c1}
 11.38 k5-felder: E [loecher:E/rot sichere:E/gold koenig:E] {gold d5 gold g4 rot h5}
 11.38 k5-bauern: E [white:E black:E/gold] {grau d1 grau d2 grau d3 grau d4 grau d8 grau g1 grau g2 grau g3 grau g4 grau g5 grau g7 grau h2 grau h3 grau h4 grau h5 grau h8 rot f3}
 11.38 k5-richtung: E [white:E] {gold c2-c5 gold e4-e5 gold f3-f5}
@@ -7498,7 +7498,7 @@
 11.45 k2-zielbilanz: N [white:N black:E] {gold d5 gold e7 gold f6 grau d4 grau e4 grau e5 rot c8 rot e8}
 11.45 k3-faktorenbilanz: N [material:E zeit:E/gold koenig:N/rot aktivitaet:N haltbarkeit:V] {gold e8 gold f6 grau a8 grau c8 grau h8 rot e1-e8 rot e7}
 11.45 k4-warnsignale: E [eigen:E/rot gegner:E/gold w5:E/gold] {gold a1 gold a4 gold d3 gold e1 rot a8 rot e1-e8 rot e8 rot h8}
-11.45 k4-prueffragen: E [f1:E f3:E/grau f3-nach:E/rot] {gold c8-e6 grau e1-e8 rot e1-e8}
+11.45 k4-prueffragen: E [f1:E f3:E/grau f3-nach:E/rot] {gold c8-e6 rot e1-e8}
 11.45 k5-felder: E [loecher:E/rot sichere:E/gold koenig:E] {gold b5 gold c4 gold e4 rot b6}
 11.45 k5-bauern: E [black:E white:E/gold] {grau b1 grau b3 grau b4 grau b5 grau b6 grau b7 grau b8 grau c2 grau c3 grau c4 grau c5 grau c6 grau c7 grau e2 grau e3 grau e4 grau e5 grau e6 rot a6 rot d5}
 11.45 k5-richtung: E [black:E] {}
@@ -8938,7 +8938,7 @@
 12.3 k9-erkennungsbilder: N [keins:N] {}
 12.3 k11-phase: N [phase:N werkzeuge:V/gold] {}
 12.3 k12-kandidaten: E [sammeln:E/gold antwort:N/rot bewerten:N] {gold f7-f5 gold g6-g5 gold g6-h5 gold g6-h6 rot g5-e6}
-12.3 k12-sicherheitsblick: E [koenig:E figur:E/rot schach:E/rot] {gold f7-f5 rot d3-f5 rot d3-f5 rot e5-f6 rot f6 rot f7 rot h7}
+12.3 k12-sicherheitsblick: E [koenig:E figur:E/rot schach:E/rot] {gold f7-f5 rot d3-f5 rot e5-f6 rot f6 rot f7 rot h7}
 12.4 k1-roentgen: E [schachs:E/gold schachs-gegner:E/rot schlaege:E/gold schlaege-gegner:E/rot drohungen:E/gold drohungen-gegner:E/rot optimierung:N] {gold d8-d1 gold d8-d2 gold f8-b4 rot c4-b5 rot c4-f7 rot f3-f7}
 12.4 k1-angriffsregel: N [eigen:N/gold gegner:N/rot] {gold d8 grau c2 grau c3 grau d4 grau e4 grau f1 grau f2 grau f4 rot c1 rot c4 rot f3}
 12.4 k2-zielbilanz: E [white:E black:E] {gold e5 grau d4 grau d5 grau e4 rot b8 rot e8 rot f8 rot g8}

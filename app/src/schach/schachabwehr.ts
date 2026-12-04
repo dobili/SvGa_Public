@@ -15,7 +15,7 @@ import type { Chess } from "chessops/chess";
 import { makeSan } from "chessops/san";
 import type { Color, NormalMove } from "chessops/types";
 import { makeUci, squareRank } from "chessops/util";
-import { legaleZuege, schachs, schlaege, type Zugangabe } from "./drohungen";
+import { schachs, schlaege, werkzeugzuege, type Zugangabe } from "./drohungen";
 
 /** Die drei Arten, ein Schach abzuwehren, in der Reihenfolge des Glossars. */
 export type Abwehrart = "wegziehen" | "schlagen" | "dazwischenstellen";
@@ -45,7 +45,7 @@ function abwehrart(regeln: Chess, zug: NormalMove): Abwehrart {
  */
 export function abwehrzuege(regeln: Chess): Abwehrzug[] {
   if (!regeln.isCheck()) return [];
-  const zuege = legaleZuege(regeln).map((zug): Abwehrzug => ({
+  const zuege = werkzeugzuege(regeln).map((zug): Abwehrzug => ({
     von: zug.from,
     nach: zug.to,
     san: makeSan(regeln, zug),
@@ -78,7 +78,7 @@ function entwickelt(regeln: Chess, zug: NormalMove): boolean {
  * wehren ab, b5 nicht.
  */
 export function mattAbwehrende(regeln: Chess): NormalMove[] {
-  return legaleZuege(regeln).filter((zug) => {
+  return werkzeugzuege(regeln).filter((zug) => {
     const danach = regeln.clone();
     danach.play(zug);
     return !danach.isCheck() && !schachs(danach).some((schach) => schach.matt);

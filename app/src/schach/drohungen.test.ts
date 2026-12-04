@@ -16,6 +16,7 @@ import {
   nullzug,
   schachs,
   schlaege,
+  werkzeugzuege,
 } from "./drohungen";
 import { stellungAusFen } from "./stellung";
 
@@ -89,8 +90,8 @@ describe("Vorprüfung der Schachs", () => {
       if (!stellung.ok || !stellung.wert.regeln) continue;
       const r = stellung.wert.regeln;
       const erwartet: string[] = [];
-      // Alle legalen Züge, Umwandlungen mit allen vier Figuren (Abb. 0.19: a8=D+ und a8=T+).
-      for (const zug of legaleZuege(r)) {
+      // Die Züge der Werkzeuge, Umwandlungen eingeschlossen (Abb. 0.19: a8=D+).
+      for (const zug of werkzeugzuege(r)) {
         const kopie = r.clone();
         kopie.play(zug);
         if (kopie.isCheck()) erwartet.push(makeUci(zug));
@@ -119,6 +120,23 @@ describe("Sonderzüge: Umwandlung und en passant", () => {
   it("Umwandlung: vier Züge je Feld, die Dame zuerst", () => {
     const zuege = legaleZuege(aus("6k1/4P3/6K1/8/8/8/8/8 w - - 0 1")).filter((z) => z.to === 60);
     expect(zuege.map((z) => z.promotion)).toEqual(["queen", "rook", "bishop", "knight"]);
+  });
+
+  it("Unterverwandlung nur, wenn sie mehr erreicht als die Dame (Abb. 7.26: e8=S+)", () => {
+    const r = aus("8/pb2P1kp/5q2/8/8/B7/6PP/7K w - - 0 1");
+    const sans = werkzeugzuege(r)
+      .filter((z) => z.from === 52)
+      .map((z) => z.promotion);
+    expect(sans).toEqual(["queen", "knight"]);
+    expect(schachs(r).map((s) => s.san)).toEqual(["e8=N+"]);
+  });
+
+  it("Unterverwandlung, wenn die Dame patt setzt: c8=D patt, alle anderen nicht", () => {
+    const r = aus("8/k1P5/2K5/8/8/8/8/8 w - - 0 1");
+    const rollen = werkzeugzuege(r)
+      .filter((z) => z.from === 50)
+      .map((z) => z.promotion);
+    expect(rollen).toEqual(["queen", "rook", "bishop", "knight"]);
   });
 
   it("Schlag mit Umwandlung: bxa8=Q+ mit Turm und Umwandlungsgewinn", () => {

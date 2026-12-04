@@ -20,7 +20,6 @@ import { SquareSet } from "chessops/squareSet";
 import type { Color, Move, NormalMove, Role, Square } from "chessops/types";
 import { makeUci, opposite, squareRank } from "chessops/util";
 import { abtausch } from "./abtausch";
-import { direkteAngreifer } from "./angreifer";
 import { FIGURENWERT } from "./stellung";
 
 /** Ein Zug mit Herkunft, Ziel und Schreibweise (SAN englisch wie in den Daten, dazu UCI). */
@@ -107,6 +106,36 @@ export function legaleZuege(regeln: Chess): NormalMove[] {
 }
 
 /**
+ * Lohnt eine Unterverwandlung? Sie erreicht etwas, das die Damenumwandlung desselben Zuges nicht
+ * erreicht: Schach, wo die Dame keins gibt, Matt, wo die Dame nicht mattsetzt, oder die
+ * Damenumwandlung wäre Patt. Alle anderen Züge lohnen immer.
+ *
+ * Regel: Kapitel 7, Motiv Umwandlung (Abb. 7.26: e8=S+ statt e8=D, weil nur der Springer Schach
+ * gibt); Kapitel 10, Abb. 10.23: f8=S#. Sonst ist die Dame immer mindestens so stark.
+ */
+function umwandlungLohnt(regeln: Chess, zug: NormalMove): boolean {
+  if (zug.promotion === undefined || zug.promotion === "queen") return true;
+  const mitDame = nachZug(regeln, { ...zug, promotion: "queen" });
+  if (mitDame.isStalemate()) return true;
+  const unter = nachZug(regeln, zug);
+  if (unter.isCheckmate()) return !mitDame.isCheckmate();
+  return unter.isCheck() && !mitDame.isCheck();
+}
+
+/**
+ * Die Züge, die die Werkzeuge nennen (Kandidaten, Schachs, Schläge, Drohungen): alle legalen
+ * Züge, Unterverwandlungen aber nur, wenn sie sich lohnen (umwandlungLohnt).
+ *
+ * Warum: legaleZuege bleibt vollständig (Regelprüfung, Engine, Ergebnisprüfung). In den Listen
+ * der Werkzeuge stünde sonst neben a8=D+ auch a8=L+ als eigener Kandidat (Abb. 8.48).
+ * Eingaben: Regeln (Seite am Zug). Ausgabe: Züge in der Reihenfolge von legaleZuege.
+ * Beispiel: Abb. 7.26: e8=D und e8=S+ (nur der Springer gibt Schach), nicht e8=T und e8=L.
+ */
+export function werkzeugzuege(regeln: Chess): NormalMove[] {
+  return legaleZuege(regeln).filter((zug) => umwandlungLohnt(regeln, zug));
+}
+
+/**
  * Vorprüfung, ob ein Zug Schach geben kann, ohne ihn zu spielen.
  *
  * Warum: Die Drohungssuche spielt sonst für jeden Kandidaten jeden Folgezug (über tausend Kopien
@@ -182,15 +211,17 @@ function schlagsperre(danach: Chess, feld: Square): Schlagsperre {
   const brett = danach.board;
   let gesperrt = SquareSet.empty();
   const fesselnde = new Map<Square, Square>();
-  for (const farbe of [danach.turn, opposite(danach.turn)]) {
-    for (const figur of direkteAngreifer(brett, feld, farbe, brett.occupied, SquareSet.empty())) {
-      if (figur.rolle === "king") continue;
-      const fessler = fesselndeFigur(brett, figur.feld, feld);
-      const illegal = farbe === danach.turn && !danach.dests(figur.feld).has(feld);
-      if (fessler === null && !illegal) continue;
-      gesperrt = gesperrt.with(figur.feld);
-      if (fessler !== null) fesselnde.set(figur.feld, fessler);
-    }
+  const gegnerisch = danach.kingAttackers(feld, danach.turn, brett.occupied).diff(brett.king);
+  // Kein Rückschlag möglich: Nichts ist zu sperren (der häufigste Fall, ohne Zugberechnung).
+  if (gegnerisch.isEmpty()) return { gesperrt, fessler: fesselnde };
+  const lage = danach.ctx(); // einmal je Stellung statt je Figur
+  const eigen = danach.kingAttackers(feld, opposite(danach.turn), brett.occupied).diff(brett.king);
+  for (const stand of gegnerisch.union(eigen)) {
+    const fessler = fesselndeFigur(brett, stand, feld);
+    const illegal = gegnerisch.has(stand) && !danach.dests(stand, lage).has(feld);
+    if (fessler === null && !illegal) continue;
+    gesperrt = gesperrt.with(stand);
+    if (fessler !== null) fesselnde.set(stand, fessler);
   }
   return { gesperrt, fessler: fesselnde };
 }
@@ -233,7 +264,7 @@ function geschlageneRolle(regeln: Chess, zug: NormalMove): Role | null {
  */
 export function schlaege(regeln: Chess): Schlagzug[] {
   const ergebnis: Schlagzug[] = [];
-  for (const zug of legaleZuege(regeln)) {
+  for (const zug of werkzeugzuege(regeln)) {
     const geschlagen = geschlageneRolle(regeln, zug);
     if (geschlagen === null) continue;
     ergebnis.push({
@@ -249,7 +280,7 @@ export function schlaege(regeln: Chess): Schlagzug[] {
 export function schachs(regeln: Chess): Schachzug[] {
   const ergebnis: Schachzug[] = [];
   const koenig = regeln.board.kingOf(opposite(regeln.turn));
-  for (const zug of legaleZuege(regeln)) {
+  for (const zug of werkzeugzuege(regeln)) {
     if (koenig !== undefined && !kannSchachGeben(regeln, zug, koenig)) continue;
     const danach = nachZug(regeln, zug);
     if (!danach.isCheck()) continue;
@@ -307,7 +338,7 @@ export function drohungenVon(regeln: Chess, farbe: Color): Drohung[] | null {
 export function drohendeZuege(regeln: Chess): DrohenderZug[] {
   const vorher = new Set((drohungenVon(regeln, regeln.turn) ?? []).map(schluessel));
   const ergebnis: DrohenderZug[] = [];
-  for (const zug of legaleZuege(regeln)) {
+  for (const zug of werkzeugzuege(regeln)) {
     if (geschlageneRolle(regeln, zug) !== null) continue;
     const danach = nachZug(regeln, zug);
     if (danach.isCheck()) continue;

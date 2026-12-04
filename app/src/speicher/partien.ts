@@ -23,7 +23,7 @@ import type { Gegnerart, Partie, Spielhilfen } from "../spiel/partie";
 import type { Uhreinstellung } from "../spiel/uhr";
 import { mitGewerteterPartie, type Wertungspunkt } from "../spiel/wertung";
 import { KEINE_BESIEGTEN, mitBesiegtem, type Besiegte } from "./besiegt";
-import type { Partieeintrag } from "./partieeintrag";
+import { gekuerzt, type Partieeintrag } from "./partieeintrag";
 import { holeZurueck, ohneZweiteApppartie } from "./zurueckstellen";
 export type { Partieeintrag } from "./partieeintrag";
 
@@ -162,7 +162,8 @@ export function legeAb(stand: Spielstand, partie: Partie): Spielstand {
     alt && gleicheZuege(alt.partie, partie)
       ? { ...alt, partie }
       : { partie, werte: [], beste: [], abstaende: [], varianten: [] };
-  const partien = [neu, ...andere].slice(0, MAX_PARTIEN);
+  // Abenteuerpartien fallen zuerst (partieeintrag.ts, gekuerzt).
+  const partien = gekuerzt([neu, ...andere], MAX_PARTIEN);
   // Ist die laufende Partie damit frei, kommt eine zurückgestellte App-Partie zurück.
   return holeZurueck({ ...stand, laufend, partien, besiegt: mitBesiegtem(stand.besiegt, partie) });
 }

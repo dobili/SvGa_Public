@@ -1796,3 +1796,12 @@ zurückgestellte. Ist der Platz doch belegt, beginnt die Begegnung nicht, statt 
 App-Partie ebenso, statt dass die Partie des Platzes entfällt. Die Karte „Partie läuft“ nennt die
 wartende Partie. Keine Rückfrage im Spiel, weil sie die Geschichte unterbräche und der Leser der
 Spiel-App die App-Partie oft nicht kennt.
+
+4.12.2026, Version 0.3.92, zwei Risiken aus dem Bericht des Schach-App-Chats: (1) Die Partienliste
+(höchstens 50) kürzt zuerst die ältesten Abenteuerpartien (speicher/partieeintrag.ts, gekuerzt),
+damit viele kurze Begegnungen die eigenen Partien des Lesers samt Auswertung, „Muster aus Partien“
+und Phasenschwäche nicht verdrängen; eine eigene Grenze je Art wäre ein neues Speicherformat ohne
+Mehrwert. (2) Die Auswertung der App startet nur für Partien nach den normalen Regeln (ohne
+Variante, blind, nach Gehör); Atom-, Räuber- und Märchenstellungen gingen sonst an Stockfish. Die
+Regel `besprechbarePartie` steht dafür jetzt in spiel/besprechbar.ts, ohne Abhängigkeit vom
+Spielcode.

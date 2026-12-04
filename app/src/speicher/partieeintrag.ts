@@ -35,3 +35,28 @@ export interface Partieeintrag {
    */
   readonly buchbezug?: Buchkuerzelstand;
 }
+
+/**
+ * Kürzt die Liste auf `grenze` Einträge, Abenteuerpartien zuerst (Bericht des Schach-App-Chats,
+ * 4.12.2026: viele kurze Begegnungen verdrängten sonst die eigenen Partien des Lesers samt
+ * Auswertung, „Muster aus Partien“ und Phasenschwäche).
+ * Eingaben: Liste, neueste zuerst; Grenze. Ausgabe: höchstens `grenze` Einträge in alter Reihenfolge.
+ * Beispiel: 50 Einträge, davon 30 Begegnungen, eine neue eigene Partie → die älteste Begegnung fällt.
+ * Sonderfall: Ohne Abenteuerpartien fallen wie bisher die ältesten eigenen.
+ */
+export function gekuerzt(
+  liste: readonly Partieeintrag[],
+  grenze: number,
+): readonly Partieeintrag[] {
+  let zuViel = liste.length - grenze;
+  if (zuViel <= 0) return liste;
+  const weg = new Set<Partieeintrag>();
+  for (let i = liste.length - 1; i >= 0 && zuViel > 0; i--) {
+    const eintrag = liste[i];
+    if (eintrag?.partie.einstellung.abenteuer) {
+      weg.add(eintrag);
+      zuViel--;
+    }
+  }
+  return liste.filter((e) => !weg.has(e)).slice(0, grenze);
+}

@@ -25,6 +25,7 @@ import {
 import { wertFuer } from "../../../engine/spielbewerter";
 import { ausreisser } from "../../../spiel/ausreisser";
 import { endwert } from "../../../spiel/auswertung";
+import { besprechbarePartie } from "../../../spiel/besprechbar";
 import { stellungen, type Partie } from "../../../spiel/partie";
 import { mitWerten, type Partieeintrag } from "../../../speicher/partien";
 import { aendere } from "../../../speicher/speicher";
@@ -268,7 +269,9 @@ export function useAuswertung(
   imHintergrund: boolean,
 ): Auswertungsstand {
   const nachher = partie.ende !== null && eintrag !== null && eintrag.werte.length === 0;
-  const aktivieren = imHintergrund || nachher;
+  // Partien mit eigenen Regeln (Atom, Räuber, Märchenfiguren …) wertet Stockfish nicht aus: Ihre
+  // Stellungen (etwa ohne König) sind für die Engine ungültig (spiel/besprechbar.ts).
+  const aktivieren = besprechbarePartie(partie.einstellung) && (imHintergrund || nachher);
   const id = partie.id;
   const halbzuege = partie.zuege.length;
   const [stand, setzeStand] = useState<Auswertungsstand>({ art: "fertig" });

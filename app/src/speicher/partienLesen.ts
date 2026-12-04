@@ -7,6 +7,7 @@
  * Abhängigkeiten: speicher/partien.ts (Typen, Vorgaben), spiel/partie.ts, spiel/uhr.ts,
  * spiel/wertung.ts, engine/fehlerart.ts, engine/stufen.ts.
  */
+import { gekuerzt } from "./partieeintrag";
 import { holeZurueck } from "./zurueckstellen";
 import { buchkuerzelAus } from "../spiel/buchkuerzel";
 import { probeherkunftAus, type Probeherkunft } from "../spiel/probepartie";
@@ -362,9 +363,10 @@ export function spielstandAus(roh: unknown): Spielstand {
   if (!istObjekt(roh)) return LEERER_SPIELSTAND;
   const partien = Array.isArray(roh.partien) ? roh.partien.map(eintragAus) : [];
   const wertung = Array.isArray(roh.wertung) ? roh.wertung.map(wertungspunktAus) : [];
-  const gueltige = partien
-    .filter((e): e is Partieeintrag => e !== null && !e.partie.einstellung.probe)
-    .slice(0, MAX_PARTIEN);
+  const gueltige = gekuerzt(
+    partien.filter((e): e is Partieeintrag => e !== null && !e.partie.einstellung.probe),
+    MAX_PARTIEN,
+  );
   const zurueckgestellt = ohneProbe(partieAus(roh.zurueckgestellt));
   // Holt eine zurückgestellte App-Partie zurück, wenn beim Lesen keine Partie läuft (Absturz oder
   // Schließen mitten im Übergang, zurueckstellen.ts).

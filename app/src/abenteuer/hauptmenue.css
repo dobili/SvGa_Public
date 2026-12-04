@@ -14,7 +14,7 @@
   width: min(100%, 30rem);
   max-height: 100dvh;
   margin: 0 auto;
-  padding: calc(var(--abenteuer-oben, env(safe-area-inset-top)) + var(--raster) * 7) 16px
+  padding: calc(var(--sicher-oben) + var(--raster) * 7) 16px
     calc(env(safe-area-inset-bottom) + var(--raster) * 2);
   overflow-y: auto;
   color: var(--spiel-creme);
@@ -179,7 +179,7 @@
     align-content: center;
     column-gap: calc(var(--raster) * 3);
     width: min(100%, 52rem);
-    padding-top: calc(var(--abenteuer-oben, env(safe-area-inset-top)) + var(--raster) * 2);
+    padding-top: calc(var(--sicher-oben) + var(--raster) * 2);
     padding-left: calc(env(safe-area-inset-left) + 16px);
     padding-right: calc(env(safe-area-inset-right) + 56px);
   }
@@ -204,7 +204,7 @@
 
   .abenteuer-ladeliste {
     width: min(100%, 52rem);
-    padding-top: calc(var(--abenteuer-oben, env(safe-area-inset-top)) + var(--raster) * 2);
+    padding-top: calc(var(--sicher-oben) + var(--raster) * 2);
     padding-right: calc(env(safe-area-inset-right) + 56px);
   }
 

@@ -90,7 +90,7 @@
     grid-auto-rows: min-content;
     align-content: start;
     gap: var(--raster);
-    padding: calc(env(safe-area-inset-top) + var(--raster)) 0 env(safe-area-inset-bottom)
+    padding: calc(var(--sicher-oben) + var(--raster)) 0 env(safe-area-inset-bottom)
       env(safe-area-inset-left);
     border-top: none;
     border-right: 1px solid var(--linie);
@@ -163,7 +163,7 @@
     grid-column: 1;
     grid-row: 1 / -1;
     position: sticky;
-    top: calc(env(safe-area-inset-top) + var(--raster) * 2);
+    top: calc(var(--sicher-oben) + var(--raster) * 2);
     margin: 0;
   }
 

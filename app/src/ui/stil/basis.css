@@ -10,6 +10,11 @@
  * auf Android über das Meta-Tag „text-scale“ in index.html. Abstände bleiben in Pixeln.
  */
 :root {
+  /* Abstand oben (Befund des Autors 4.12.2026, iPhone 17 Pro mit iOS 26): iOS legt unter die
+     Statusleiste einen Unschärfe-Verlauf, der etwa ein Drittel der Leistenhöhe tiefer reicht und
+     über Knöpfe und Text lief. Die Seite kann ihn nicht abschalten; App und Spiel rücken deshalb
+     um 40 % der Leistenhöhe weiter nach unten. Ohne Leiste (Querformat, Rechner) bleibt es 0. */
+  --sicher-oben: calc(env(safe-area-inset-top) * 1.4);
   --navy: #16253d;
   --navy-tief: #0b1424;
   --creme: #f5f0e6;
@@ -190,7 +195,7 @@ h3 {
   flex-direction: column;
   gap: calc(var(--raster) * 2);
   padding: calc(var(--raster) * 2);
-  padding-top: calc(env(safe-area-inset-top) + var(--raster) * 2);
+  padding-top: calc(var(--sicher-oben) + var(--raster) * 2);
 }
 
 .seitenkopf {
@@ -545,7 +550,7 @@ a.knopf-zweit {
   justify-content: space-between;
   gap: var(--raster);
   padding: var(--raster) calc(var(--raster) * 2);
-  padding-top: calc(env(safe-area-inset-top) + var(--raster));
+  padding-top: calc(var(--sicher-oben) + var(--raster));
   background: var(--navy);
   color: var(--creme);
   font-weight: 600;
@@ -580,7 +585,7 @@ a.knopf-zweit {
   align-items: center;
   min-height: 52px;
   margin: calc(var(--raster) * -2) calc(var(--raster) * -1) 0;
-  padding-top: env(safe-area-inset-top);
+  padding-top: var(--sicher-oben);
 }
 
 .kopfzeile-titel {

@@ -16,7 +16,7 @@
   justify-content: space-between;
   gap: var(--raster);
   padding: var(--raster) calc(var(--raster) * 2);
-  padding-top: calc(env(safe-area-inset-top) + var(--raster));
+  padding-top: calc(var(--sicher-oben) + var(--raster));
   background: var(--flaeche);
   border-bottom: 2px solid var(--rot-text);
   color: var(--rot-text);

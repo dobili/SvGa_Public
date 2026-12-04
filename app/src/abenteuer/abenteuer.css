@@ -1,13 +1,5 @@
 /* Schach-Abenteuer: Oberwelt, Joystick, Dialogfenster, Startkarte (docs/spiel/04_Architektur.md 8). */
 
-/* Abstand oben (Befund des Autors 4.12.2026, iPhone 17 Pro mit iOS 26): iOS legt unter die
-   Statusleiste einen Unschärfe-Verlauf, der etwa ein Drittel der Leistenhöhe tiefer reicht und
-   über Knöpfe und Text lief. Die Seite kann ihn nicht abschalten; das Spiel rückt deshalb um
-   40 % der Leistenhöhe weiter nach unten. Ohne Leiste (Querformat, Rechner) bleibt es bei 0. */
-:root {
-  --abenteuer-oben: calc(env(safe-area-inset-top) * 1.4);
-}
-
 /* Erinnerungen Ambroses (docs/spiel/08, F1): die Welt in Sepia, wie ein altes Foto. */
 .abenteuer-welt-erinnerung canvas {
   filter: sepia(0.85) contrast(0.95) brightness(1.05);
@@ -17,9 +9,7 @@
   position: relative;
   width: 100%;
   /* Vollbild (Entscheidung D1): die Oberwelt füllt den Bildschirm; die App zeigt keine Leiste. */
-  height: calc(
-    100dvh - var(--abenteuer-oben, env(safe-area-inset-top)) - env(safe-area-inset-bottom)
-  );
+  height: calc(100dvh - var(--sicher-oben) - env(safe-area-inset-bottom));
   min-height: 240px;
   border-radius: 0;
   overflow: hidden;
@@ -168,7 +158,7 @@
 /* Die Ansicht selbst ohne Ränder; die Startkarte bekommt ihre Ränder zurück. */
 .bildschirm-abenteuer {
   padding: 0;
-  padding-top: var(--abenteuer-oben, env(safe-area-inset-top));
+  padding-top: var(--sicher-oben);
   gap: 0;
   position: relative;
 }
@@ -199,7 +189,7 @@ body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
    Karte über der Welt. */
 .abenteuer-menueknopf {
   position: absolute;
-  top: calc(var(--abenteuer-oben, env(safe-area-inset-top)) + var(--raster));
+  top: calc(var(--sicher-oben) + var(--raster));
   right: var(--raster);
   /* Über Meldungen und Ergebniskarten (z-index 3): das Menü ist der einzige Rückweg in die App. */
   z-index: 4;
@@ -211,7 +201,7 @@ body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
 /* Ton lädt im Hintergrund (anbindung/Ladestand.tsx): schmale Zeile oben, fängt keine Tipps ab. */
 .abenteuer-ladestand {
   position: absolute;
-  top: calc(var(--abenteuer-oben, env(safe-area-inset-top)) + var(--raster));
+  top: calc(var(--sicher-oben) + var(--raster));
   left: 50%;
   transform: translateX(-50%);
   z-index: 3;

@@ -70,8 +70,8 @@
   max-width: min(
     480px,
     calc(
-      100dvh - var(--abenteuer-oben, env(safe-area-inset-top)) - var(--kopf-hoch) -
-        var(--uhr-platz) - var(--spalte-mindestens) - var(--raster) * 3
+      100dvh - var(--sicher-oben) - var(--kopf-hoch) - var(--uhr-platz) - var(--spalte-mindestens) -
+        var(--raster) * 3
     )
   );
 }
@@ -125,10 +125,7 @@
   .abenteuer-huelle {
     /* Kantenlänge des Bretts: volle Höhe ohne Ränder, höchstens gut die halbe Breite. */
     --brettmass: min(
-      calc(
-        100dvh - var(--abenteuer-oben, env(safe-area-inset-top)) - env(safe-area-inset-bottom) -
-          var(--raster) * 2
-      ),
+      calc(100dvh - var(--sicher-oben) - env(safe-area-inset-bottom) - var(--raster) * 2),
       58vw
     );
     --brett-links: calc(env(safe-area-inset-left) + var(--raster));
@@ -305,7 +302,7 @@
      passt (sonst lag „Ausspielen“ unter dem Rand). */
   .abenteuer-huelle .abenteuer-kartenblick-grund {
     align-items: center;
-    padding-top: calc(var(--abenteuer-oben, env(safe-area-inset-top)) + var(--raster));
+    padding-top: calc(var(--sicher-oben) + var(--raster));
   }
 
   .abenteuer-huelle .abenteuer-kartenblick {

@@ -106,7 +106,7 @@
 }
 
 .tour-karte-oben {
-  top: calc(env(safe-area-inset-top) + var(--raster) * 2);
+  top: calc(var(--sicher-oben) + var(--raster) * 2);
 }
 
 /* Querformat: neben dem Ziel, halb so breit wie der Bildschirm. */

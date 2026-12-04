@@ -1856,3 +1856,8 @@ oben lief; die Seite kann ihn nicht abschalten. Alle Abstände oben im Spiel rec
 `--abenteuer-oben` = 1,4 × Leistenhöhe (abenteuer.css), ohne Leiste bleibt es 0. Dazu in dieser
 Fassung: Profil-Aussehen und gezeichnete Profilbilder des Schach-App-Chats, 54 Engstellennischen
 gesperrt, Sprachpolitur der Dialoge, 32 Gemini-Bilder nachgearbeitet (Obergrenze 52 → 19).
+
+4.12.2026, Version 0.3.102: Der größere Abstand oben gilt jetzt in der ganzen App (Wunsch des
+Autors): eine Variable `--sicher-oben` in ui/stil/basis.css (1,4 × Leistenhöhe) ersetzt jedes
+`env(safe-area-inset-top)` in den Stildateien, auch im Spiel (vorher `--abenteuer-oben`). In neuem
+CSS nur noch `var(--sicher-oben)`.

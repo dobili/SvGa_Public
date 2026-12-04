@@ -15,7 +15,7 @@
 .startseite-kopf {
   background: var(--navy);
   color: var(--creme);
-  padding: calc(env(safe-area-inset-top) + 32px) 24px 28px;
+  padding: calc(var(--sicher-oben) + 32px) 24px 28px;
   display: flex;
   flex-wrap: wrap;
   gap: 20px;

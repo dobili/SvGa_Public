@@ -7,7 +7,7 @@
 
 .bildschirm:has(> .buchkopf) {
   gap: calc(var(--raster) * 1.5);
-  padding-top: calc(env(safe-area-inset-top) + var(--raster));
+  padding-top: calc(var(--sicher-oben) + var(--raster));
 }
 
 .buchkopf {

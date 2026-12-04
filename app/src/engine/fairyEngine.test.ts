@@ -77,4 +77,25 @@ describe("Fairy-Stockfish", () => {
     const perft = gesendet.indexOf("go perft 1");
     expect(gesendet.indexOf("setoption name UCI_Variant value 3check")).toBeGreaterThan(perft);
   });
+
+  it("startet den Worker nach einem Absturz neu", async () => {
+    const erster = probeworker();
+    let beendet = false;
+    const kaputt: Fairyworker = {
+      onmessage: null,
+      onerror: null,
+      postMessage(nachricht) {
+        if (nachricht === "uci") queueMicrotask(() => kaputt.onerror?.(new Error("wasm")));
+      },
+      terminate() {
+        beendet = true;
+      },
+    };
+    const worker = [kaputt, erster.worker];
+    const engine = new FairyEngine(() => worker.shift() ?? erster.worker);
+    await expect(engine.legaleZuege("x", DREISCHACH)).rejects.toThrow("abgestürzt");
+    expect(beendet).toBe(true);
+    await expect(engine.legaleZuege("x", DREISCHACH)).resolves.toEqual(["e2e4", "d2d4"]);
+    expect(erster.gesendet[0]).toBe("uci");
+  });
 });

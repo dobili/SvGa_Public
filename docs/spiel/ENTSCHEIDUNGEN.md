@@ -1811,3 +1811,9 @@ und Drache endeten nur durch Matt, Patt und das Ende der Regelschicht; Wiederhol
 Ende weiter. Jetzt gelten dieselben Remisregeln wie im normalen Schach (spiel/ergebnis.ts,
 remisDurchZaehlung): dreifache Wiederholung (Stellung, Zugrecht, Rochade- und Einsetzrechte,
 Vorrat) und 50 Züge nach dem Halbzugzähler der FEN von ffish.
+
+4.12.2026, Version 0.3.94, Variantenengine nach einem Fehler neu starten (Bericht des
+Schach-App-Chats): Scheiterte Fairy-Stockfish beim Laden oder stürzte ab, wartete jeder Botzug
+15 Sekunden, und ein verspätetes „bestmove“ konnte die nächste Frage beantworten. Jetzt verwirft
+engine/fairyEngine.ts den Worker bei `onerror` oder abgelaufener Frist; der nächste Auftrag startet
+einen neuen. Offen bleibt, die Dateien der Engine mit ihrer Fassung im Namen auszuliefern.

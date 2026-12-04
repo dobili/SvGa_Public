@@ -29,6 +29,9 @@ const ZUSCHLAG_MS = 15000;
 export interface Fairyworker {
   postMessage(nachricht: string | { datei: string; inhalt: string }): void;
   onmessage: ((ereignis: { data: unknown }) => void) | null;
+  /** Fehler im Worker (Laden gescheitert, Absturz der WebAssembly). */
+  onerror?: ((ereignis: unknown) => void) | null;
+  terminate?(): void;
 }
 
 /**
@@ -73,7 +76,11 @@ export class FairyEngine implements Variantenengine {
   private reihe: Promise<unknown> = Promise.resolve();
   private vorbereitet = "";
   private zeilen: string[] = [];
-  private warten: { bis: (zeile: string) => boolean; fertig: () => void } | null = null;
+  private warten: {
+    bis: (zeile: string) => boolean;
+    fertig: () => void;
+    fehler: (grund: Error) => void;
+  } | null = null;
 
   constructor(private readonly erzeuge: () => Fairyworker) {}
 
@@ -116,6 +123,7 @@ export class FairyEngine implements Variantenengine {
     if (!this.worker) {
       this.worker = this.erzeuge();
       this.worker.onmessage = (e) => this.empfange(String(e.data));
+      this.worker.onerror = () => this.verwirf(new Error("Fairy-Stockfish ist abgestürzt"));
       await this.bis("uci", (z) => z === "uciok", 0);
     }
     const k = schluessel(angabe);
@@ -126,6 +134,25 @@ export class FairyEngine implements Variantenengine {
     this.sende("ucinewgame");
     await this.bis("isready", (z) => z === "readyok", 0);
     this.vorbereitet = k;
+  }
+
+  /**
+   * Verwirft den Worker nach einem Fehler oder einer Frist (Bericht des Schach-App-Chats,
+   * 4.12.2026): Der nächste Auftrag startet ihn neu, statt bei jedem Botzug 15 s zu warten, und
+   * ein verspätetes „bestmove“ des alten Workers beantwortet keine neue Frage.
+   */
+  private verwirf(grund: Error): void {
+    const alt = this.worker;
+    this.worker = null;
+    this.vorbereitet = "";
+    if (alt) {
+      alt.onmessage = null;
+      alt.onerror = null;
+      alt.terminate?.();
+    }
+    const warten = this.warten;
+    this.warten = null;
+    warten?.fehler(grund);
   }
 
   private sende(befehl: string): void {
@@ -142,11 +169,14 @@ export class FairyEngine implements Variantenengine {
     this.zeilen = [];
     return new Promise((fertig, fehler) => {
       const uhr = setTimeout(() => {
-        this.warten = null;
-        fehler(new Error(`Fairy-Stockfish antwortet nicht auf „${befehl}“`));
+        this.verwirf(new Error(`Fairy-Stockfish antwortet nicht auf „${befehl}“`));
       }, ms + ZUSCHLAG_MS);
       this.warten = {
         bis: ende,
+        fehler: (grund) => {
+          clearTimeout(uhr);
+          fehler(grund);
+        },
         fertig: () => {
           clearTimeout(uhr);
           this.warten = null;

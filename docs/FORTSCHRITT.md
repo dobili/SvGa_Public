@@ -1,4 +1,4 @@
-Stand: 4.12.2026, morgens (Haupt-Chat): **0.3.93: Zurückstellen der App-Partie, Partienliste, Auswertung nur nach normalen Regeln.**
+Stand: 4.12.2026, morgens (Haupt-Chat): **0.3.94: Zurückstellen der App-Partie, Partienliste, Auswertung nur nach normalen Regeln.**
 
 - 0.3.87 bis 0.3.89: Knopfschrift, Spülenschrank, Tuch, Fahrrad (Gemini, doppelte Auflösung über
   `quelle_fein`/`fein`), Chalet-Veranda Summit City, Deckwahl quer mit Knöpfen rechts.
@@ -9,8 +9,9 @@ Stand: 4.12.2026, morgens (Haupt-Chat): **0.3.93: Zurückstellen der App-Partie,
   eine offene App-Partie, Speicherplatzwechsel, Hinweis auf der Karte „Partie läuft“, Tests).
 - 0.3.92: Partienliste kürzt Abenteuerpartien zuerst; Auswertung der App nur für besprechbare Partien.
 - 0.3.93: Märchenpartien enden remis durch Wiederholung und 50 Züge.
-- **Nächster Schritt:** Risiken aus dem Bericht (Variantenbots unter 600 Elo, fairyEngine ohne
-  Neustart, nebel.ts, ffish im Precache, Sicherung löscht Abenteuerstand ohne Hinweis),
+- 0.3.94: Variantenengine startet nach Absturz oder Frist neu.
+- **Nächster Schritt:** Risiken aus dem Bericht (Variantenbots unter 600 Elo, Dateinamen der
+  Variantenengine ohne Fassung, nebel.ts, ffish im Precache, Sicherung löscht Abenteuerstand ohne Hinweis),
   Riesenbäume-Halte (Spieler-Durchlauf).
 
 Stand: 3.12.2026, abends (Haupt-Chat): **Autorenliste aufgeräumt, GitHub-Prüfungen grün.**

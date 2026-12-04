@@ -1,4 +1,4 @@
-Stand: 4.12.2026, morgens (Haupt-Chat): **0.3.99: Zurückstellen der App-Partie, Partienliste, Auswertung nur nach normalen Regeln.**
+Stand: 4.12.2026, morgens (Haupt-Chat): **0.3.100: Schach-App-Zweig Dezember, Zurückstellen der App-Partie, Partienliste, Auswertung nur nach normalen Regeln.**
 
 - 0.3.87 bis 0.3.89: Knopfschrift, Spülenschrank, Tuch, Fahrrad (Gemini, doppelte Auflösung über
   `quelle_fein`/`fein`), Chalet-Veranda Summit City, Deckwahl quer mit Knöpfen rechts.
@@ -15,10 +15,11 @@ Stand: 4.12.2026, morgens (Haupt-Chat): **0.3.99: Zurückstellen der App-Partie,
 - 0.3.97: Variantenbots unter 600 Elo mit negativen Skill-Stufen (Staffel noch messen).
 - 0.3.98: ffish nicht mehr im Kern-Precache, sondern mit dem Abenteuer-Paket.
 - 0.3.99: Rückfrage „Partie ersetzen?“ nennt die wartende Partie (Hinweis des Schach-App-Chats).
+- 0.3.100: Zweig `schachapp-dezember` des Schach-App-Chats zusammengeführt (Nochmal versuchen, Phasenkarten, Abbildung mit Ziel, neue Fallen, Maia-Messung ohne Änderung; Testpunkte N2910 bis N2940).
 - **Nächster Schritt:** Risiken aus dem Bericht (Messstaffel Variantenbots, Dateinamen der
   Variantenengine ohne Fassung),
-  Riesenbäume-Halte (Spieler-Durchlauf). Maia-Eichung vor Halbzug 10 übernimmt der Schach-App-Chat
-  (Stufenmessung), wenn der Autor zustimmt. Vorschlag des Schach-App-Chats zur Kopplung: Prüfung,
+  Riesenbäume-Halte (Spieler-Durchlauf). Maia-Eichung vor Halbzug 10: gemessen, passt
+  (docs/MESSUNG_MAIA_FRUEH.md). Vorschlag des Schach-App-Chats zur Kopplung: Prüfung,
   dass der Startpfad der Buch-Fassung keinen Code aus abenteuer/ statisch lädt (die Fassung wird zur
   Laufzeit gewählt, Bündel gleich; also Abhängigkeitsgraph der Startbausteine im Bau prüfen).
 

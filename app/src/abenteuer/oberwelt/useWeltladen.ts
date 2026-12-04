@@ -246,7 +246,7 @@ function standMitSitzung(
   };
 }
 
-/** „Zum Kartenanfang“ im Spielmenü der Testfassung (kartenanfang.ts): Start oder erster Übergang. */
+/** „Zum Kartenanfang“ im Spielmenü (kartenanfang.ts): Start oder erster Übergang. */
 function meldeRettung(k: Oberweltkern, w: Weltdaten): void {
   const uebergaenge = w.ort.ausloeser
     .filter((x) => x.art === "uebergang" && (!x.karte || x.karte === w.kennung))

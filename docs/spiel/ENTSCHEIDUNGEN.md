@@ -1924,3 +1924,8 @@ verwerfen, GitHub zeigte ihn als Fehler. Der Autor hat bei chessfare die Vorscha
 4.12.2026, Version 0.3.110: Zweig `app-dezember-4` des Schach-App-Chats übernommen (Speicher,
 Bot-Partien, Wiederholung, Analyse; Einzelheiten in docs/ENTSCHEIDUNGEN.md). Im Konflikt um den
 Kommentar in test_abenteuer_bildqualitaet.py gilt unsere gleichwertige Fassung.
+
+4.12.2026, Version 0.3.111: „Zum Kartenanfang“ gibt es auch für Leser (Entscheidung des Autors).
+Der Knopf heißt „Feststecken? Zum Kartenanfang“ (englisch „Stuck? Back to the start of the map“)
+und setzt den Helden an den Start der Karte oder vor ihren ersten Durchgang. Grund: Wer durch
+einen Kartenfehler festsitzt, soll nie einen neuen Spielstand beginnen müssen.

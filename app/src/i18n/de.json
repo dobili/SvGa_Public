@@ -50,6 +50,7 @@
   "abenteuer.wahlFest": "Name und Figur gelten für das ganze Spiel. Anders wählen kannst du später in einem weiteren Spiel (Hauptmenü, „Neues Spiel“).",
   "abenteuer.wahlAnzeige": "Du spielst als {name} ({figur}). Name und Figur gelten für das ganze Spiel; anders wählen kannst du in einem neuen Spiel (Hauptmenü, „Neues Spiel“).",
   "abenteuer.hauptmenue": "Hauptmenü",
+  "abenteuer.kartenanfang": "Feststecken? Zum Kartenanfang",
   "abenteuer.hauptmenue.fortsetzen": "Fortsetzen",
   "abenteuer.hauptmenue.neu": "Neues Spiel",
   "abenteuer.hauptmenue.laden": "Spielstand laden ({anzahl})",

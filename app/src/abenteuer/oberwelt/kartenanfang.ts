@@ -1,6 +1,6 @@
 /**
  * Rettung aus einer Klemme (Wunsch des Autors, 4.12.2026): Der Autor lief am Zaun durch die
- * Kollision und steckte danach fest. Ein Knopf im Spielmenü der Testfassung setzt den Helden an den
+ * Kollision und steckte danach fest. Ein Knopf im Spielmenü setzt den Helden an den
  * Anfang der Karte, auf der er steht, damit der Spielstand nicht verloren ist.
  *
  * Warum ein eigenes Bindeglied: Das Spielmenü (anbindung/Spielmenue.tsx) kennt die Oberwelt nicht;

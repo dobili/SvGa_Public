@@ -20,6 +20,7 @@ Stand: 4.12.2026, nachmittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Ha
   (Cloudflare meldete den doppelten Build als Fehler; Vorschau-Builds bei chessfare aus).
 - 0.3.110: Zweig app-dezember-4 des Schach-App-Chats (Speicher löscht nie bei Fehlern oder
   anderem Tab, Bot-Bedenkzeit, Wiederholung ab 0:00, Analyse: Umwandlung, e.p.-Abzug; N2966, N2967).
+- 0.3.111: „Feststecken? Zum Kartenanfang“ im Spielmenü auch für Leser (Entscheidung des Autors).
 - Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,
   Taschenlampe, Schaukelstuhl, kurzes Geländer, Fahrrad klein).
 

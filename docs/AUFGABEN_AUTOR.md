@@ -70,7 +70,7 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       spielen, höchstens eine Karte je Zug. Karten vor der Partie (Farbwahl, Vorgaben) gehen nur
       einmal.
 - [ ] N2963. **Durch den Zaun gelaufen, Rettungsknopf (0.3.106, dein Befund 4.12.):** (1) Im
-      Spielmenü steht in der Beta „Zum Kartenanfang (Test)“. Tippen setzt den Helden an den Start
+      Spielmenü steht „Feststecken? Zum Kartenanfang“ (seit 0.3.111 auch für Leser). Tippen setzt den Helden an den Start
       der Karte oder vor ihren ersten Durchgang; damit kommst du aus der Klemme am Zaun heraus.
       (2) Ursache des Durchlaufens: Die Laufhilfe rückte den Helden beim Gehen an einer Sperre
       entlang Pixel für Pixel zur Kachelmitte, auch in den Zaun hinein, und die Physik schob ihn

@@ -50,6 +50,7 @@
   "abenteuer.wahlFest": "Name and character hold for the whole game. You can choose differently later in another game (main menu, “New game”).",
   "abenteuer.wahlAnzeige": "You play as {name} ({figur}). Name and character hold for the whole game; you can choose differently in a new game (main menu, “New game”).",
   "abenteuer.hauptmenue": "Main menu",
+  "abenteuer.kartenanfang": "Stuck? Back to the start of the map",
   "abenteuer.hauptmenue.fortsetzen": "Continue",
   "abenteuer.hauptmenue.neu": "New game",
   "abenteuer.hauptmenue.laden": "Load game ({anzahl})",

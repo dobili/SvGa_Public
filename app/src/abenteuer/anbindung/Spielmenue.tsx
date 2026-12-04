@@ -110,12 +110,10 @@ export function Spielmenue({
 
 /**
  * „Zum Kartenanfang“ (Wunsch des Autors, 4.12.2026): rettet aus einer Klemme, etwa nach einem
- * Lauf durch eine Kollision. Nur in der Testfassung (Beta); der Text steht fest auf Deutsch wie
- * in der Testleiste, weil der Knopf nie an Leser ausgeliefert wird.
+ * Lauf durch eine Kollision. Erst nur in der Testfassung; seit 0.3.111 auch für Leser (Entscheidung
+ * des Autors, 4.12.2026 abends), damit niemand seinen Spielstand verliert, weil er feststeckt.
  */
 function Kartenanfangsknopf({ beiSchliessen }: { readonly beiSchliessen: () => void }) {
-  // Die feste Bauzeit-Zahl zuerst: Nur so lässt der Bundler den Knopf in der Leserfassung weg.
-  if (__VEROEFFENTLICHUNG__) return null;
   return (
     <button
       type="button"
@@ -125,7 +123,7 @@ function Kartenanfangsknopf({ beiSchliessen }: { readonly beiSchliessen: () => v
         if (zumKartenanfang()) beiSchliessen();
       }}
     >
-      Zum Kartenanfang (Test)
+      {t("abenteuer.kartenanfang")}
     </button>
   );
 }

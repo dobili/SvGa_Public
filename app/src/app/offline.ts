@@ -9,7 +9,13 @@
 import { useSyncExternalStore } from "react";
 import { abonniereOffline, offlineStand, type OfflineStand } from "./offlineKern";
 
-export { aktualisiereJetzt, starteOffline, sucheUpdate, type OfflineStand } from "./offlineKern";
+export {
+  aktualisiereJetzt,
+  ladeNeu,
+  starteOffline,
+  sucheUpdate,
+  type OfflineStand,
+} from "./offlineKern";
 
 /** Abonniert den Offline-Stand in einer Komponente. */
 export function useOfflineStand(): OfflineStand {

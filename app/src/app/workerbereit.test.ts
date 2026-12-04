@@ -1,9 +1,15 @@
 /**
  * Tests für das Warten auf einen wirklich aktiven Service Worker (V1) und den Takt der
- * Update-Suche (V3, beide Nutzungsprüfung 25.10.2026).
+ * Update-Suche (V3, beide Nutzungsprüfung 25.10.2026), dazu wann ein Tab nach einem Update
+ * neu lädt (Prüfbericht PWA, 4.12.2026).
  */
 import { describe, expect, it } from "vitest";
-import { updateFaellig, warteAufAktivenWorker, type WorkerContainer } from "./workerbereit";
+import {
+  sofortNeuLaden,
+  updateFaellig,
+  warteAufAktivenWorker,
+  type WorkerContainer,
+} from "./workerbereit";
 
 /** Ein nachgebildeter Worker, dessen Zustand der Test weiterschaltet. */
 function falscherWorker(anfang: ServiceWorkerState) {
@@ -68,5 +74,19 @@ describe("updateFaellig", () => {
 
   it("zählt eine zurückgestellte Uhr als fällig", () => {
     expect(updateFaellig(NEUN_UHR, NEUN_UHR - MINUTE)).toBe(true);
+  });
+});
+
+describe("Neuladen nach einem Update", () => {
+  it("lädt den Tab sofort neu, in dem der Leser getippt hat", () => {
+    expect(sofortNeuLaden(true, "visible")).toBe(true);
+  });
+
+  it("lädt einen anderen sichtbaren Tab nicht ungefragt neu (etwa mitten in einer Partie)", () => {
+    expect(sofortNeuLaden(false, "visible")).toBe(false);
+  });
+
+  it("lädt einen unsichtbaren Tab gleich neu", () => {
+    expect(sofortNeuLaden(false, "hidden")).toBe(true);
   });
 });

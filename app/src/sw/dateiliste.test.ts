@@ -15,6 +15,12 @@ describe("Sprachpaket einer Datei", () => {
     expect(sprachpaketVon("/assets/abenteuer-Cx9f_2.js")).toBe("abenteuer");
   });
 
+  it("legt alle drei Teile von ffish ins Paket des Abenteuers (Prüfbericht 4.12.2026)", () => {
+    expect(sprachpaketVon("assets/ffish-code-D953IwtZ.js")).toBe("abenteuer");
+    expect(sprachpaketVon("assets/ffish-adresse-BOm-esEl.js")).toBe("abenteuer");
+    expect(sprachpaketVon("assets/ffish-Db2b2Aks.wasm")).toBe("abenteuer");
+  });
+
   it("lässt Deutsches und Gemeinsames im Kern", () => {
     expect(sprachpaketVon("daten/de/a1/kap01.json")).toBeNull();
     expect(sprachpaketVon("daten/praxisbuch.json")).toBeNull();

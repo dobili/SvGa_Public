@@ -10,6 +10,9 @@
  * Sprache kommen als Sprachpaket erst auf Wahl des Lesers (sw/sprachpakete.ts).
  * Die Variantenengine (engine-varianten/) hält er beim ersten Abruf vor (sw/variantenengine.ts),
  * ebenso die gezeichneten Extrabilder (extras/bilder/, sw/extrabilder.ts).
+ * Bei einem Update holt er beim Installieren die geänderten Dateien der Pakete nach, die schon auf
+ * dem Gerät lagen (Sprachpakete samt Abenteuer-Code und ffish, Variantenengine; Prüfbericht PWA,
+ * 4.12.2026), damit sie nach dem Update auch ohne Netz da sind.
  * Abhängigkeiten: Workbox (precaching, routing), sw/dateiliste.ts, sw/sprachpakete.ts,
  * sw/variantenengine.ts, sw/extrabilder.ts.
  */

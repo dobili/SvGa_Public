@@ -16,6 +16,7 @@ import { beobachte, GRUNDSTAND, schreibeStandImBrowser, starteMitStand } from ".
 import { ohneHauptmenue, PAKET_FRIST_MS, warteAufHintergrund } from "./abenteuer-paket";
 import { starteImBrowser, warteAufOffline } from "./hilfen";
 import { gibNetzFrei, netzGesperrtFuerWorker, sperreNetz } from "./offlinehilfen";
+import { MAIA_LAUFZEIT } from "../../src/daten/generiert/maialaufzeit";
 
 /** So oft fragt der Test den Ladestand ab, um „lädt“ nicht zu verpassen (ms). */
 const ABFRAGE_MS = 20;
@@ -32,7 +33,7 @@ const WEBKIT_ABBRUCH = /Context is stopped|Cache API operation failed/;
 
 /** Liegt Maia vollständig im Speicher „maia-1“ (wie maiaGeladen in app/maiapaket.ts)? */
 function maiaImSpeicher(seite: Page): Promise<boolean> {
-  return seite.evaluate(async () => {
+  return seite.evaluate(async (laufzeit) => {
     const speicher = await caches.open("maia-1");
     const basis = new URL("/maia/", window.location.href).href;
     const verzeichnis = await speicher.match(`${basis}maia.json`);
@@ -40,13 +41,10 @@ function maiaImSpeicher(seite: Page): Promise<boolean> {
     const inhalt = (await verzeichnis.json()) as {
       modelle: Record<string, { teile: string[] }>;
     };
-    const dateien = [
-      ...Object.values(inhalt.modelle).flatMap((m) => m.teile),
-      "ort/ort-wasm-simd-threaded.wasm",
-    ];
+    const dateien = [...Object.values(inhalt.modelle).flatMap((m) => m.teile), laufzeit];
     const da = await Promise.all(dateien.map((d) => speicher.match(`${basis}${d}`)));
     return da.every((antwort) => antwort !== undefined);
-  });
+  }, MAIA_LAUFZEIT);
 }
 
 /** Schreibt jeden Ladestand am Wurzelelement mit (auch die kurzen), über Neuladen hinweg. */

@@ -43,6 +43,12 @@ const SPRACHBAUSTEIN = /^\/?assets\/sprachpaket-([a-z]{2})-[\w-]+\.js$/;
  * offline), damit der Kern um 1,5 MB kleiner bleibt (docs/spiel/04_Architektur.md, Abschnitt 7).
  */
 const ABENTEUERBAUSTEIN = /^\/?assets\/abenteuer-[\w-]+\.js$/;
+/**
+ * ffish (Regeln der Märchenfiguren: Code, Adress-Baustein, WebAssembly; src/bau/bausteinnamen.ts)
+ * braucht nur das Abenteuer und gehört seit dem Prüfbericht vom 4.12.2026 zu dessen Paket: So kennt
+ * der Service Worker die Namen jeder Fassung und lädt sie nach einem Update nach.
+ */
+const FFISH = /^\/?assets\/ffish-[\w-]+\.(js|wasm)$/;
 export const PAKET_ABENTEUER = "abenteuer";
 
 /**
@@ -54,10 +60,10 @@ export const PAKET_ABENTEUER = "abenteuer";
  * Ausgabe: Sprachcode des Pakets oder null für den Kern.
  * Beispiel: "daten/en/a1/kap01.json" → "en"; "assets/sprachpaket-en-Bx3f.js" → "en";
  * "bilder/werkzeuge/en/k1-zaehlen.webp" → "en"; "daten/de/a1/kap01.json" → null;
- * "daten/praxisbuch.json" → null (gilt für alle Sprachen).
+ * "daten/praxisbuch.json" → null (gilt für alle Sprachen); "assets/ffish-code-Ab12.js" → "abenteuer".
  */
 export function sprachpaketVon(pfad: string): string | null {
-  if (ABENTEUERBAUSTEIN.test(pfad)) return PAKET_ABENTEUER;
+  if (ABENTEUERBAUSTEIN.test(pfad) || FFISH.test(pfad)) return PAKET_ABENTEUER;
   const code =
     DATENORDNER.exec(pfad)?.[1] ??
     WERKZEUGBILDER.exec(pfad)?.[1] ??

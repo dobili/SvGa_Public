@@ -8,7 +8,14 @@ import { describe, expect, it } from "vitest";
 import { fassungVon, mitWasmName, STAMM } from "../../skripte/kopiere-variantenengine.mjs";
 import { FAIRY_FASSUNG, FAIRY_JS, FAIRY_WASM } from "../daten/generiert/fairyfassung";
 import { FAIRY_DATEIEN } from "../engine/fairyEngine";
-import { aeltereFassungen, fremdeEnginefassungen, istVariantenengine } from "./variantenfassungen";
+import {
+  aeltereFassungen,
+  alteFfishEintraege,
+  engineInGebrauch,
+  fehlendeEnginedateien,
+  fremdeEnginefassungen,
+  istVariantenengine,
+} from "./variantenfassungen";
 
 const BASIS = "https://beispiel.de/engine-varianten/";
 const QUELLE = new URL("../../engine-quelle/", import.meta.url);
@@ -52,9 +59,9 @@ describe("Speicher des Service Workers", () => {
     "https://beispiel.de/assets/ffish-Alt12345.js",
   ];
 
-  it("erkennt Engine und ffish", () => {
+  it("erkennt die Engine; ffish gehört seit 4.12.2026 zum Paket des Abenteuers", () => {
     expect(istVariantenengine(`/engine-varianten/${FAIRY_JS}`)).toBe(true);
-    expect(istVariantenengine("/assets/ffish-Db2b2Aks.wasm")).toBe(true);
+    expect(istVariantenengine("/assets/ffish-code-Db2b2Aks.js")).toBe(false);
     expect(istVariantenengine("/assets/app-x.js")).toBe(false);
   });
 
@@ -64,10 +71,9 @@ describe("Speicher des Service Workers", () => {
       `${BASIS}${STAMM}.wasm`,
       `${BASIS}${STAMM}-0123456789ab.wasm`,
     ]);
+    // Prüfbericht PWA (4.12.2026): Zwei verschiedene Bausteine von ffish löschten sich gegenseitig.
     const ffish = "https://beispiel.de/assets/ffish-Neu67890.js";
-    expect(aeltereFassungen(gespeichert, ffish)).toEqual([
-      "https://beispiel.de/assets/ffish-Alt12345.js",
-    ]);
+    expect(aeltereFassungen(gespeichert, ffish)).toEqual([]);
     expect(aeltereFassungen(gespeichert, `${BASIS}AUTOREN-fairy-stockfish.txt`)).toEqual([]);
   });
 
@@ -78,5 +84,25 @@ describe("Speicher des Service Workers", () => {
       `${BASIS}${STAMM}.wasm`,
       `${BASIS}${STAMM}-0123456789ab.wasm`,
     ]);
+  });
+
+  it("räumt alte ffish-Einträge aus der Zeit im Speicher der Engine weg", () => {
+    expect(alteFfishEintraege(gespeichert)).toEqual([
+      "https://beispiel.de/assets/ffish-Alt12345.wasm",
+      "https://beispiel.de/assets/ffish-Alt12345.js",
+    ]);
+  });
+
+  it("erkennt nach einem Update, was von der neuen Fassung fehlt", () => {
+    const alt = [`${BASIS}${STAMM}-0123456789ab.js`, `${BASIS}${STAMM}-0123456789ab.wasm`];
+    expect(engineInGebrauch(alt)).toBe(true);
+    expect(engineInGebrauch([`${BASIS}LIZENZ-fairy-stockfish.txt`])).toBe(false);
+    expect(fehlendeEnginedateien(alt)).toEqual([
+      `/engine-varianten/${FAIRY_JS}`,
+      `/engine-varianten/${FAIRY_WASM}`,
+    ]);
+    expect(fehlendeEnginedateien([...alt, `${BASIS}${FAIRY_JS}`, `${BASIS}${FAIRY_WASM}`])).toEqual(
+      [],
+    );
   });
 });

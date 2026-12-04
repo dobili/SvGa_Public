@@ -1392,6 +1392,8 @@
   "einstellungen.ton.hinweis": "Ein leises Klacken bei jedem Zug, ein kräftigeres bei einem Schlag (beim Ziehen, Nachspielen und in der Partie). Am iPhone muss der Stummschalter aus sein.",
   "update.text": "Neue Version verfügbar",
   "update.knopf": "Jetzt aktualisieren",
+  "update.aktivText": "Neue Version aktiv, bitte neu laden",
+  "update.neuLaden": "Neu laden",
   "speicher.fehler.laden": "Der Speicher dieses Geräts ist nicht erreichbar. Einstellungen und Fortschritt gehen beim Schließen der App verloren. Hilft ein Neustart nicht, bitte unter Profil › Einstellungen „Fehler melden“.",
   "speicher.fehler.speichern": "Dein letzter Stand konnte nicht gespeichert werden. Bitte unter Profil › Einstellungen eine Datensicherung anlegen und „Fehler melden“.",
   "speicher.fehler.voll": "Der Speicher dieses Geräts ist voll, dein letzter Stand konnte nicht gespeichert werden. Bitte Platz schaffen (etwa alte Fotos oder Apps löschen) und unter Profil › Einstellungen eine Datensicherung anlegen. Sobald wieder Platz ist, speichert die App alles nach.",

@@ -2,10 +2,12 @@
  * Hinweis „Neue Version verfügbar – Jetzt aktualisieren“.
  *
  * Rolle im Gesamtbild: Erscheint erst, wenn die neue Version vollständig geladen ist, und
- * aktualisiert nur nach Tippen (Konzept 11.3).
+ * aktualisiert nur nach Tippen (Konzept 11.3). Hat ein anderer Tab aktualisiert, zeigt er statt
+ * dessen „Neue Version aktiv, bitte neu laden“ (Prüfbericht PWA, 4.12.2026): Die Seite lädt dann
+ * nicht ungefragt mitten in einer Partie neu.
  * Abhängigkeiten: app/offline.ts, i18n.
  */
-import { aktualisiereJetzt, useOfflineStand } from "../../../app/offline";
+import { aktualisiereJetzt, ladeNeu, useOfflineStand } from "../../../app/offline";
 import { t } from "../../../i18n/sprache";
 
 /**
@@ -13,7 +15,17 @@ import { t } from "../../../i18n/sprache";
  * aktualisiert erst nach Tippen.
  */
 export function UpdateHinweis() {
-  const { updateVerfuegbar } = useOfflineStand();
+  const { updateVerfuegbar, neuLadenNoetig } = useOfflineStand();
+  if (neuLadenNoetig) {
+    return (
+      <div className="update-hinweis" role="status">
+        <span>{t("update.aktivText")}</span>
+        <button type="button" onClick={ladeNeu}>
+          {t("update.neuLaden")}
+        </button>
+      </div>
+    );
+  }
   if (!updateVerfuegbar) {
     return null;
   }

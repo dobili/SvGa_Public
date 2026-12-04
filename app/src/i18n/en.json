@@ -1392,6 +1392,8 @@
   "einstellungen.ton.hinweis": "A soft click with every move, a louder one with a capture (when moving, replaying and in a game). On the iPhone the silent switch must be off.",
   "update.text": "New version available",
   "update.knopf": "Update now",
+  "update.aktivText": "New version active, please reload",
+  "update.neuLaden": "Reload",
   "speicher.fehler.laden": "This device's storage cannot be reached. Settings and progress will be lost when you close the app. If restarting does not help, please use “Report a bug” under Profile › Settings.",
   "speicher.fehler.speichern": "Your latest progress could not be saved. Please create a backup under Profile › Settings and use “Report a bug”.",
   "speicher.fehler.voll": "This device's storage is full, so your latest progress could not be saved. Please free up some space (for example old photos or apps) and make a backup under Profile › Settings. As soon as there is room again, the app saves everything.",

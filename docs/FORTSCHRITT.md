@@ -9,11 +9,11 @@ Stand: 4.12.2026, nachmittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Ha
   leeren den Ausgang beim Partiebeginn, Gemini-Neuerzeugung (Bildqualität 52 → 9), Abstand oben
   für iOS 26 in App und Spiel, Zweige app-dezember-2 und tour-profil des Schach-App-Chats.
   Spieler-Durchlauf Akt 1 und Akt 3 bis Abspann ohne echten Befund.
-- Offen: `konturkollision --schreiben` will an gt27SaloonTreppe `ebene: boden` setzen (würde die
-  Teilbereiche vom 2.12. überdecken) und an mf2StuhlL/R die Kontur vom 28.11. zurückbringen;
-  nicht übernommen. Klären, ob die Handangaben in kontur_hand.json gehören. Dazu 9 Gemini-Bilder
-  ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore, Taschenlampe, Schaukelstuhl,
-  kurzes Geländer, Fahrrad klein) und Oma Ruth (Blick zum Tisch gegen Ansprechen).
+- 0.3.105: Blickrichtung (18 Personen gedreht, Dauertest 0 offen, angegebener Blick gilt als
+  bewusst, damit auch Oma Ruth erledigt), `konturkollision --schreiben` stabil (Teilbereiche und
+  Stühle der Hütte bleiben), Test Wiederaufnahme Spielpaket.
+- Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,
+  Taschenlampe, Schaukelstuhl, kurzes Geländer, Fahrrad klein).
 
 Stand: 4.12.2026, morgens (Haupt-Chat): **0.3.100: Schach-App-Zweig Dezember, Zurückstellen der App-Partie, Partienliste, Auswertung nur nach normalen Regeln.**
 
@@ -33,9 +33,7 @@ Stand: 4.12.2026, morgens (Haupt-Chat): **0.3.100: Schach-App-Zweig Dezember, Zu
 - 0.3.98: ffish nicht mehr im Kern-Precache, sondern mit dem Abenteuer-Paket.
 - 0.3.99: Rückfrage „Partie ersetzen?“ nennt die wartende Partie (Hinweis des Schach-App-Chats).
 - 0.3.100: Zweig `schachapp-dezember` des Schach-App-Chats zusammengeführt (Nochmal versuchen, Phasenkarten, Abbildung mit Ziel, neue Fallen, Maia-Messung ohne Änderung; Testpunkte N2910 bis N2940).
-- **Nächster Schritt:** Risiken aus dem Bericht (Messstaffel Variantenbots, Dateinamen der
-  Variantenengine ohne Fassung),
-  Riesenbäume-Halte (Spieler-Durchlauf). Maia-Eichung vor Halbzug 10: gemessen, passt
+- **Nächster Schritt:** Riesenbäume-Halte (Spieler-Durchlauf). Maia-Eichung vor Halbzug 10: gemessen, passt
   (docs/MESSUNG_MAIA_FRUEH.md). Vorschlag des Schach-App-Chats zur Kopplung: Prüfung,
   dass der Startpfad der Buch-Fassung keinen Code aus abenteuer/ statisch lädt (die Fassung wird zur
   Laufzeit gewählt, Bündel gleich; also Abhängigkeitsgraph der Startbausteine im Bau prüfen).

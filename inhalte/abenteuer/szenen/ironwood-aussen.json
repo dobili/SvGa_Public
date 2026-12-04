@@ -1767,19 +1767,23 @@
     },
     {
       "name": "bigJoeKauf",
-      "feld": [65, 19]
+      "feld": [65, 19],
+      "blick": "links"
     },
     {
       "name": "hankKauf",
-      "feld": [64, 19]
+      "feld": [64, 19],
+      "blick": "rechts"
     },
     {
       "name": "priyaKauf",
-      "feld": [66, 19]
+      "feld": [66, 19],
+      "blick": "rechts"
     },
     {
       "name": "mamaKauf",
-      "feld": [67, 19]
+      "feld": [67, 19],
+      "blick": "links"
     },
     {
       "name": "mamaBus",
@@ -1929,6 +1933,7 @@
       "typ": "statist",
       "feld": [16, 28],
       "eigenschaften": {
+        "blick": "rechts",
         "von": "16,28",
         "bis": "16,28",
         "tun": "macht Pause an der Haltestelle",

@@ -13863,6 +13863,11 @@
      "visible": true,
      "properties": [
       {
+       "name": "blick",
+       "type": "string",
+       "value": "rechts"
+      },
+      {
        "name": "von",
        "type": "string",
        "value": "59,21"

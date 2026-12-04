@@ -1501,7 +1501,8 @@
     { "name": "botTom", "feld": [50, 28] },
     {
       "name": "juno",
-      "feld": [55, 24]
+      "feld": [55, 24],
+      "blick": "rechts"
     },
     {
       "name": "lily",
@@ -1605,6 +1606,7 @@
       "typ": "statist",
       "feld": [56, 24],
       "eigenschaften": {
+        "blick": "links",
         "tun": "wartet an der Haltestelle auf den Bus",
         "wann": "tag",
         "sagt": "statist.mapleFalls.aussen.rentnerHaltestelle"

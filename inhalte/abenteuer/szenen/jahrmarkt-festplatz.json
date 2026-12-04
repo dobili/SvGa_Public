@@ -1037,7 +1037,7 @@
     { "name": "botBodo", "feld": [17, 10] },
     { "name": "botTanteHilde", "feld": [15, 19] },
     { "name": "botOnkelOtto", "feld": [29, 15] },
-    { "name": "botKiki", "feld": [7, 22] },
+    { "name": "botKiki", "feld": [7, 22], "blick": "oben" },
     {
       "name": "dolores",
       "feld": [22, 16],

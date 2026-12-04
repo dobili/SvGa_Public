@@ -917,7 +917,8 @@
       "kollision": true,
       "art": "stuhl",
       "blick": "rechts",
-      "maske_fein": ["....", "....", "....", "....", "####", ".###", "....", "...."]
+      "maske_fein": ["....", "....", "....", "....", "####", ".###", "....", "...."],
+      "maske_fein_von_hand": "Sitzfläche nur unten (4.12.2026): Mit Sortierlinie 18 aus der Kontur säßen die Spieler in der Hütte von Summit City unter dem Schachtisch (stationslage)"
     },
     "mf2StuhlR": {
       "quelle": "spiel/generic/generic_115.png",
@@ -926,7 +927,8 @@
       "kollision": true,
       "art": "stuhl",
       "blick": "links",
-      "maske_fein": ["....", "....", "....", "....", "###.", "##..", "....", "...."]
+      "maske_fein": ["....", "....", "....", "....", "###.", "##..", "....", "...."],
+      "maske_fein_von_hand": "Sitzfläche nur unten (4.12.2026): Mit Sortierlinie 18 aus der Kontur säßen die Spieler in der Hütte von Summit City unter dem Schachtisch (stationslage)"
     },
     "mf2Spind": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_40.png",

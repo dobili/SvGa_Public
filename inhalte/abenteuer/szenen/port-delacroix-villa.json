@@ -148,6 +148,6 @@
       "feld": [4, 12]
     }
   ],
-  "figuren": [{ "name": "botHerrKuehn", "feld": [14, 5] }],
+  "figuren": [{ "name": "botHerrKuehn", "feld": [14, 5], "blick": "links" }],
   "zustand": ["neu", "gebraucht", "alt"]
 }

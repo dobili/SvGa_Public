@@ -2683,6 +2683,7 @@
       "typ": "statist",
       "feld": [59, 21],
       "eigenschaften": {
+        "blick": "rechts",
         "von": "59,21",
         "bis": "59,21",
         "tun": "packt einen Korb aus",

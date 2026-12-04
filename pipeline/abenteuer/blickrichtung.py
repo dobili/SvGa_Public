@@ -190,8 +190,8 @@ def pruefe_person(p: Person, karte: str, zeilen: list[str], kontext: tuple) -> B
         (tueren, "Tür"),
     ):
         richtungen = [r for r, f in nachbar.items() if f in quelle]
-        if not richtungen:
-            continue
+        if not richtungen or p.angegeben:
+            continue  # mit „blick“ hat die Szene die Richtung bewusst gewählt (Lin schaut zu Big Joe)
         if p.blick in richtungen:
             return None
         r = richtungen[0]

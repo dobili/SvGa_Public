@@ -1875,3 +1875,13 @@ Vorrunde nach Abbruch (Simulation), Typfehler im Vorrundentest behoben.
 (useDaten merkt geladene Werte, CLS auf gedrosseltem Pixel 5 von 0,14 auf 0,017), Profil-Tour
 nennt alle Arten von Aussehen. Dazu: Herausforderer leeren den letzten Ausgang beim
 Partiebeginn, 9 Sackgassen-Wege auf 10 Karten behoben.
+
+4.12.2026, Version 0.3.105: Blickrichtung und Kontur. 18 stehende Figuren und Statisten ohne
+eigene Angabe schauen jetzt zu ihrem Tisch, ihrer Vitrine oder ihrem Gesprächspartner (Kauffamilie
+in Ironwood, Victor an der Anschlagtafel, Busfahrerin, Juno an der Haltestelle, Bots an Kasse und
+Tisch, Schaffner zum Zug). Eine ausdrücklich gesetzte Richtung gilt als bewusst gewählt (Lin schaut
+auf der Arenatreppe zu Big Joe, Big Joe zum Helden; Oma Ruth zum Tisch), nur der Blick zur Wand
+bleibt ein Befund; Dauertest „0 offen“. `konturkollision --schreiben` lässt Bilder mit Teilbereichen
+(Saloontreppe Ghost Town) und die Stühle der Hütte in Summit City in Ruhe: mit Sortierlinie 18
+säßen die Spieler unter dem Schachtisch (stationslage). Dazu ein Test für die Wiederaufnahme des
+Spielpakets nach einem Abbruch.

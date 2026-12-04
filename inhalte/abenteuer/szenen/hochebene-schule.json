@@ -573,7 +573,8 @@
   "figuren": [
     {
       "name": "annek",
-      "feld": [28, 29]
+      "feld": [28, 29],
+      "blick": "links"
     },
     {
       "name": "joss",

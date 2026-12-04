@@ -94,3 +94,19 @@ def test_tiled_traegt_blick_der_figur():
 def test_unbekannte_blickrichtung():
     szene = {"figuren": [{"name": "jo", "feld": [1, 1], "blick": "quer"}], "belebung": []}
     assert [b.text for b in ungueltige_angaben("test.raum", szene)] == ["unbekannte Blickrichtung „quer“"]
+
+
+def test_angegebener_blick_ist_bewusst():
+    # Lin schaut auf der Arenatreppe zu Big Joe, Big Joe mit „blick“: „unten“ zum Helden (4.12.2026):
+    # Eine ausdrücklich gesetzte Richtung gilt als gewählt, nur zur Wand bleibt sie ein Befund.
+    person = Person("bigJoe", (1, 1), False, blick="unten", angegeben=True)
+    assert _pruefe(person, andere={(2, 1)}) is None
+    assert _pruefe(Person("koch", (2, 2), False, blick="unten", angegeben=True)).text.startswith("schaut")
+
+
+def test_alle_szenen_ohne_offenen_befund():
+    # Dauertest (4.12.2026): Wer neben Tisch, Tresen oder Gesprächspartner steht, schaut hin; nur
+    # Personal mit eigener Tätigkeit („fegt vor der Kneipe“) bleibt als Hinweis stehen.
+    _, befunde = pruefe()
+    offen = [b.zeile() for b in befunde if not b.vorschlag.startswith("bleibt")]
+    assert offen == []

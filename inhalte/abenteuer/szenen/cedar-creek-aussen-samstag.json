@@ -1170,7 +1170,8 @@
     },
     {
       "name": "victor",
-      "feld": [37, 29]
+      "feld": [37, 29],
+      "blick": "oben"
     },
     {
       "name": "zwillinge",

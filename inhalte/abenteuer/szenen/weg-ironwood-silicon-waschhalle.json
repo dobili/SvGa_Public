@@ -94,7 +94,8 @@
   "figuren": [
     {
       "name": "botFrauWagner",
-      "feld": [8, 4]
+      "feld": [8, 4],
+      "blick": "rechts"
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],

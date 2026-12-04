@@ -110,7 +110,8 @@
   "figuren": [
     {
       "name": "botHerrYilmaz",
-      "feld": [7, 3]
+      "feld": [7, 3],
+      "blick": "links"
     }
   ],
   "belebung": []

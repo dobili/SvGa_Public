@@ -257,7 +257,7 @@ def vorschlag(name: str, angabe: dict, alpha: bytes | None = None) -> Kontur:
         kontur.befunde.append(art.befund)
         return kontur
     if ist_boden(name, angabe):
-        if angabe.get("kollision") and angabe.get("ebene") != BODEN:
+        if angabe.get("kollision") and angabe.get("ebene") != BODEN and not angabe.get("teilbereiche"):
             kontur.ebene = BODEN
             kontur.befunde.append("Boden: wird betreten, liegt aber über dem Helden")
         return kontur

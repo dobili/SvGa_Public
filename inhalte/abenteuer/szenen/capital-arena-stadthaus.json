@@ -125,6 +125,6 @@
       "feld": [5, 10]
     }
   ],
-  "figuren": [{ "name": "botOmaIlse", "feld": [6, 4] }],
+  "figuren": [{ "name": "botOmaIlse", "feld": [6, 4], "blick": "oben" }],
   "belebung": []
 }

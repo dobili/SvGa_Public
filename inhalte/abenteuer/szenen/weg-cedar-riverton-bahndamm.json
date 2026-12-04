@@ -2705,7 +2705,8 @@
     },
     {
       "name": "schaffner",
-      "feld": [57, 10]
+      "feld": [57, 10],
+      "blick": "oben"
     }
   ],
   "belebung": [

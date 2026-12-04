@@ -1918,6 +1918,7 @@
       "typ": "statist",
       "feld": [16, 28],
       "eigenschaften": {
+        "blick": "rechts",
         "von": "16,28",
         "bis": "16,28",
         "tun": "macht Pause an der Haltestelle",

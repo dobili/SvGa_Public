@@ -163,7 +163,8 @@
     },
     {
       "name": "celeste",
-      "feld": [14, 9]
+      "feld": [14, 9],
+      "blick": "rechts"
     }
   ],
   "belebung": [],

@@ -2,8 +2,9 @@
 
 Dauertest: Zahl der Gemini-Bilder, die zwei oder mehr LimeZu-Grenzen überschreiten, höchstens
 ``OBERGRENZE`` (2.12.2026: vorher 85, nach Nacharbeit und Neuerzeugung 52; 4.12.2026: vorher 52,
-nach der Nacharbeit je Bild mit Sichtprüfung, ``werkzeuge/bildqualitaet_0412.py`` im privaten Paket, 19;
-4.12.2026: vorher 19, nach der Neuerzeugung mit Gemini und Sichtprüfung, ``werkzeuge/neuerzeugung_0412.py``, 9).
+nach der Nacharbeit je Bild mit Sichtprüfung, ``werkzeuge/bildqualitaet_0412.py`` im privaten Paket,
+19; 4.12.2026: vorher 19, nach der Neuerzeugung mit Gemini und Sichtprüfung,
+``werkzeuge/neuerzeugung_0412.py``, 9).
 Die Grenze darf nur sinken. Braucht das private Paket (``SVGA_PRIVAT``); die Verfahrenstests laufen
 mit gebauten Bildern.
 """

@@ -10,7 +10,7 @@
  */
 import type { Engineangabe } from "./variante";
 
-/** Eine Frage an die Engine. Stärke frei: Skill Level 0 bis 20 und/oder höchste Tiefe. */
+/** Eine Frage an die Engine. Stärke frei: Skill Level −20 bis 20 und/oder höchste Tiefe. */
 export interface Variantenanfrage {
   readonly fen: string;
   readonly engine: Engineangabe;

@@ -121,7 +121,11 @@ describe("Vorläufiger Gegner und Stärke", () => {
   });
 
   it("Stärke: Skill Level und Tiefe wachsen mit der Elo", () => {
-    expect(variantenstaerke(500)).toEqual({ skill: 0, tiefe: 2 });
+    expect(variantenstaerke(600)).toEqual({ skill: 0, tiefe: 2 });
+    // Unter 600 Elo die negativen Stufen, damit Einsteigerbots verschieden stark sind.
+    expect(variantenstaerke(500)).toEqual({ skill: -5, tiefe: 1 });
+    expect(variantenstaerke(400)).toEqual({ skill: -10, tiefe: 1 });
+    expect(variantenstaerke(100)).toEqual({ skill: -20, tiefe: 1 });
     expect(variantenstaerke(1200)).toEqual({ skill: 9, tiefe: 5 });
     expect(variantenstaerke(2500)).toEqual({ skill: 20, tiefe: 9 });
   });

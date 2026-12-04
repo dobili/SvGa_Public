@@ -30,6 +30,14 @@ const BEDENKZEIT_VORLAEUFIG_MS = 700;
 const ELO_SKILL_0 = 600;
 const ELO_JE_SKILL = 70;
 const SKILL_MAX = 20;
+/**
+ * Unter 600 Elo die negativen Stufen von Fairy-Stockfish (Skill Level bis −20, Bericht des
+ * Schach-App-Chats 4.12.2026: vorher spielten alle Bots bis 600 Elo gleich). 20 Elo je Stufe:
+ * 400 → −10, 200 → −20. Grob wie die Spanne darüber; Staffel noch zu messen.
+ */
+const SKILL_MIN = -20;
+const ELO_JE_SKILL_UNTEN = 20;
+const TIEFE_EINSTEIGER = 1;
 const TIEFE_SCHWACH = 2;
 const TIEFE_MITTEL = 5;
 const TIEFE_STARK = 9;
@@ -49,10 +57,22 @@ export function brauchtVariantenbot(variante: string | undefined): boolean {
   return varianteVon(variante)?.engine.engine === "fairy";
 }
 
-/** Skill Level und Tiefe aus einer Elo-Schätzung. Beispiel: 800 → Skill 3, Tiefe 2. */
+/**
+ * Skill Level und Tiefe aus einer Elo-Schätzung.
+ * Beispiel: 800 → Skill 3, Tiefe 2; 400 → Skill −10, Tiefe 1.
+ */
 export function variantenstaerke(elo: number): { skill: number; tiefe: number } {
-  const skill = Math.max(0, Math.min(SKILL_MAX, Math.round((elo - ELO_SKILL_0) / ELO_JE_SKILL)));
-  const tiefe = elo < ELO_MITTEL ? TIEFE_SCHWACH : elo < ELO_STARK ? TIEFE_MITTEL : TIEFE_STARK;
+  const ueber = elo - ELO_SKILL_0;
+  const roh = Math.round(ueber / (ueber < 0 ? ELO_JE_SKILL_UNTEN : ELO_JE_SKILL));
+  const skill = Math.max(SKILL_MIN, Math.min(SKILL_MAX, roh)) || 0;
+  const tiefe =
+    elo < ELO_SKILL_0
+      ? TIEFE_EINSTEIGER
+      : elo < ELO_MITTEL
+        ? TIEFE_SCHWACH
+        : elo < ELO_STARK
+          ? TIEFE_MITTEL
+          : TIEFE_STARK;
   return { skill, tiefe };
 }
 

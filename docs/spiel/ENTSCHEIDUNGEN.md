@@ -1829,3 +1829,10 @@ Schach-App-Chats): Der vermutete fremde König konnte in der Sichtstellung auf e
 das die Seite am Zug angreift (verdeckte Figuren fehlen, Bauern sehen leere Schrägfelder nicht).
 Jetzt kommt er dann auf das nächste freie, nicht angegriffene Feld (abenteuer/varianten/nebel.ts,
 sicheresFeld). Der Bot rechnet weiter nur mit dem, was er sieht.
+
+4.12.2026, Version 0.3.97, Variantenbots unter 600 Elo (Bericht des Schach-App-Chats): Bisher
+spielten alle Bots bis 600 Elo mit Skill 0 und Tiefe 2 gleich stark. Jetzt nutzt
+ui/komponenten/partie/variantenbotzug.ts die negativen Stufen von Fairy-Stockfish (20 Elo je
+Stufe, 400 → −10, ab 200 → −20) und unter 600 Elo Tiefe 1. Die Spanne ist geschätzt wie die
+darüber; eine Messstaffel gegen Bots fester Stärke steht noch aus. Ente, Tandem und Nebel haben
+eigene Bots und bleiben unverändert.

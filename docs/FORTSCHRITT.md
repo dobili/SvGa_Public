@@ -1,4 +1,4 @@
-Stand: 4.12.2026, morgens (Haupt-Chat): **0.3.96: Zurückstellen der App-Partie, Partienliste, Auswertung nur nach normalen Regeln.**
+Stand: 4.12.2026, morgens (Haupt-Chat): **0.3.97: Zurückstellen der App-Partie, Partienliste, Auswertung nur nach normalen Regeln.**
 
 - 0.3.87 bis 0.3.89: Knopfschrift, Spülenschrank, Tuch, Fahrrad (Gemini, doppelte Auflösung über
   `quelle_fein`/`fein`), Chalet-Veranda Summit City, Deckwahl quer mit Knöpfen rechts.
@@ -12,7 +12,8 @@ Stand: 4.12.2026, morgens (Haupt-Chat): **0.3.96: Zurückstellen der App-Partie,
 - 0.3.94: Variantenengine startet nach Absturz oder Frist neu.
 - 0.3.95: Rückfrage beim Einspielen warnt, wenn der Sicherung das Abenteuer fehlt.
 - 0.3.96: Nebelschach setzt den vermuteten König nie auf ein angegriffenes Feld.
-- **Nächster Schritt:** Risiken aus dem Bericht (Variantenbots unter 600 Elo, Dateinamen der
+- 0.3.97: Variantenbots unter 600 Elo mit negativen Skill-Stufen (Staffel noch messen).
+- **Nächster Schritt:** Risiken aus dem Bericht (Messstaffel Variantenbots, Dateinamen der
   Variantenengine ohne Fassung, ffish im Precache),
   Riesenbäume-Halte (Spieler-Durchlauf).
 

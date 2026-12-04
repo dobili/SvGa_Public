@@ -22,6 +22,7 @@ import { trainerZuKapitel } from "../../training/trainer";
 import { Trainerkarte } from "../komponenten/training/Trainerkarte";
 import { Titelsymbol } from "../komponenten/bausteine/Titelsymbol";
 import { kapiteladresse } from "../../startseite/trainingsseiten";
+import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 /**
  * Trainer und Übungen des Kapitels in einer Karte (Konzept 10.1: „Trainer des Kapitels“; seit
@@ -75,9 +76,7 @@ export function Kapitel({ nummer }: { nummer: number }) {
     <div className="bildschirm">
       <Kopfzeile titel={t("buch.kapitel", { nummer })} zurueckText={t("buch.titel")} />
       {kapitel.art === "laedt" && <p className="lade">…</p>}
-      {kapitel.art === "fehler" && (
-        <p className="fehlertext">{t("buch.ladefehler", { fehler: kapitel.meldung })}</p>
-      )}
+      {kapitel.art === "fehler" && <Ladefehler meldung={kapitel.meldung} />}
       {kapitel.art === "fertig" && <Inhalt kapitel={kapitel.wert} />}
     </div>
   );

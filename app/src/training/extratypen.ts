@@ -69,7 +69,7 @@ export const SPIELBEDINGUNGEN: ReadonlySet<Bedingung["art"]> = new Set([
   "nadeln",
 ]);
 
-/** Was die Regeln aus dem Spielstand des Abenteuers brauchen (abenteuer/anbindung/extramerkmale.ts). */
+/** Was die Regeln aus dem Spielstand des Abenteuers brauchen (training/extramerkmale.ts). */
 export interface Spielmerkmale {
   /** Akt der Haupthandlung, 1 bis 4. */
   readonly akt: number;

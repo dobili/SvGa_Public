@@ -4,7 +4,7 @@
  *
  * Rolle im Gesamtbild: Ohne Spielstand bleiben alle unsichtbar (sichtbareExtras in extras.ts,
  * Wunsch des Autors, 8.11.2026). Freigeschaltet werden sie durch Funde (funde.json), den Akt und
- * die Liga der Handlung, Dialogvariablen und Clubnadeln; abenteuer/anbindung/extramerkmale.ts
+ * die Liga der Handlung, Dialogvariablen und Clubnadeln; training/extramerkmale.ts
  * liest sie aus dem Spielstand. Rahmen- und Hintergrundbilder sind eigene SVG unter
  * public/extras/; die Porträts liegen nur im privaten Abenteuer-Paket (`bild` ist dort der Pfad),
  * gespeichert wird nur die Kennung. Ortsnamen englisch (Regel RO53.6).

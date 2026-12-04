@@ -138,6 +138,7 @@ function Zeile({
     <p
       ref={behaelter}
       className="zugzeile"
+      role="group"
       aria-label={t("zugleiste.zeile")}
       data-testid="variantenzeile"
     >

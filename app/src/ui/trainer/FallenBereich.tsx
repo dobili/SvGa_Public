@@ -17,6 +17,7 @@ import { useFaelligeAufgaben } from "./kartenantwort";
 import { aufgabenzahl, stufenzeile, wiederholung } from "./startkarte/einstellung";
 import { Startkarte } from "./startkarte/Startkarte";
 import { useGemerkteStufe } from "./startkarte/useGemerkt";
+import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 const AUFGABEN_JE_RUNDE = 8;
 
@@ -29,8 +30,7 @@ export function FallenBereich() {
   const [laeuft, setzeLaeuft] = useState<readonly string[] | null>(null);
   const [durchlauf, setzeDurchlauf] = useState(0);
   if (daten.art === "laedt") return <p className="lade">…</p>;
-  if (daten.art === "fehler")
-    return <p className="fehlertext">{t("buch.ladefehler", { fehler: daten.meldung })}</p>;
+  if (daten.art === "fehler") return <Ladefehler meldung={daten.meldung} />;
   const aufgaben = daten.wert.aufgaben;
   const vorhanden = faellig.filter((id) => aufgaben.some((a) => a.id === id));
   if (!laeuft)

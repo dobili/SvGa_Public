@@ -31,6 +31,7 @@ import { useFaelligeAufgaben } from "./kartenantwort";
 import type { Runde } from "./useRunde";
 import { TaktikSerie } from "./TaktikSerie";
 import { TaktikStart } from "./TaktikStart";
+import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 const AUFGABEN_JE_RUNDE = 8;
 
@@ -86,8 +87,7 @@ export function TaktikBereich() {
   const [wahl, setzeWahl] = useState<Rundenwahl | null>(null);
   const [durchlauf, setzeDurchlauf] = useState(0);
   if (daten.art === "laedt") return <p className="lade">…</p>;
-  if (daten.art === "fehler")
-    return <p className="fehlertext">{t("buch.ladefehler", { fehler: daten.meldung })}</p>;
+  if (daten.art === "fehler") return <Ladefehler meldung={daten.meldung} />;
   const aufgaben = daten.wert.aufgaben;
   const zusaetze = zusatzdaten.art === "fertig" ? zusatzdaten.wert : [];
   const bekannt = new Set([...aufgaben.map((a) => a.id), ...zusaetze.map((z) => z.aufgabe.id)]);

@@ -27,6 +27,7 @@ import {
   type Eroeffnungsdaten,
 } from "./eroeffnungsentwurf";
 import { alsWert, varianteAnsicht } from "./variantenwert";
+import { Ladefehler } from "../bausteine/Ladefehler";
 
 /** Die Eröffnungen, die nur die Praxis kennt, als Gruppe der Auswahl. */
 function PraxisGruppe({ daten }: { daten: Eroeffnungsdaten }) {
@@ -191,8 +192,7 @@ export function EroeffnungWahl() {
   const daten = useDaten(ladeEroeffnungsdaten, "varianten-eroeffnungen-1");
   const wertung = useSpeicher((z) => eigeneWertung(z.daten)?.wert ?? null);
   if (daten.art === "laedt") return <p className="lade">…</p>;
-  if (daten.art === "fehler")
-    return <p className="fehlertext">{t("buch.ladefehler", { fehler: daten.meldung })}</p>;
+  if (daten.art === "fehler") return <Ladefehler meldung={daten.meldung} />;
   const band = bandindexFuer(daten.wert.fortsetzungen, wertung ?? WERTUNG_OHNE_PARTIEN);
   return <EroeffnungsForm daten={daten.wert} band={band} />;
 }

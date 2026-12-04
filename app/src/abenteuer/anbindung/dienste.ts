@@ -17,7 +17,7 @@ import { findePartie, mitLaufender } from "../../speicher/partien";
 import { aendere, speicherzustand, useSpeicher } from "../../speicher/speicher";
 import { kannWeichen, stelleZurueck } from "../../speicher/zurueckstellen";
 import { neuePartie, type Partie } from "../../spiel/partie";
-import { varianteVon } from "../../spiel/varianten/alle";
+import { varianteVon } from "../varianten/alle";
 import { variantenengine } from "../../spiel/varianten/variantenengine";
 import { aktuelleWertung } from "../../spiel/wertung";
 import { useMaiaBereit } from "../../ui/komponenten/einstellungen/maiastand";

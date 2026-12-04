@@ -74,7 +74,8 @@ Stand von beta selbst: `npm run pruefen` grün (639 Testdateien, 4175 Tests), `t
   `isGameOver()` ohne Remisanspruch).
 - **Größe:** ffish (0,9 MB WASM) liegt im Kern-Precache für alle Buchleser
   (`vite.config.ts` globIgnores); Kern etwa 30,2 von 35 MB.
-- **Testpunkte doppelt:** N2638 und N2645 stehen zweimal in `docs/AUFGABEN_AUTOR.md`.
+- **Testpunkte doppelt:** N2638 und N2645 standen zweimal in `docs/AUFGABEN_AUTOR.md`; erledigt
+  (zusammengelegt, nur noch je einmal, geprüft 4.12.2026).
 
 ## 5. Geprüft und in Ordnung
 

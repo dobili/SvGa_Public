@@ -8,7 +8,9 @@ Entenschach, Crazyhouse/Tandem, Falke und Bison (seirawan) und den Drachen (eige
   Funktion `uci_befehl` statt ASYNCIFY, Stapel 8 MB (die Suche ist tief rekursiv), ohne NNUE
   (klassische Bewertung, etwa 1 MB), ohne große Bretter.
 - Bau: `source …/emsdk_env.sh && werkzeuge/fairy_einkernig/bauen.sh` (emscripten 7.0.1 am
-  25.11.2026). Ergebnis in `app/public/engine-varianten/`.
+  25.11.2026). Ergebnis in `app/engine-quelle/`; die App legt JS und WebAssembly beim Bauen mit
+  ihrer Fassung (Inhaltshash) im Namen nach `app/public/engine-varianten/`
+  (`app/skripte/kopiere-variantenengine.mjs`, seit 4.12.2026).
 - Benutzung wie `stockfish-19-lite-single.js`: `new Worker(".../fairy-stockfish-einkernig.js")`,
   Befehle als Text; `{datei: "/varianten.ini", inhalt}` schreibt eine Datei, danach
   `setoption name VariantPath value /varianten.ini` und `setoption name UCI_Variant value <name>`.

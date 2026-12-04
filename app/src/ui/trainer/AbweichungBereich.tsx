@@ -10,7 +10,6 @@
  */
 import { useState } from "react";
 import { ladeKapitel } from "../../daten/laden";
-import { t } from "../../i18n/sprache";
 import { abweichungsrunde, gambitsAus } from "../../training/abweichungstrainer";
 import { eroeffnungenAus } from "../../training/repertoiretrainer";
 import { ZUFALL } from "../../training/zufall";
@@ -23,6 +22,7 @@ import { Eroeffnungsstart, type Eroeffnungswahl } from "./Eroeffnungsstart";
 import { BUCHQUELLEN, quellenzeile, type Eroeffnungsquelle } from "./eroeffnungsquelle";
 import { aufgabenzahl } from "./startkarte/einstellung";
 import { useGemerkt } from "./startkarte/useGemerkt";
+import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 const KAPITEL_EROEFFNUNGEN = 2;
 /**
@@ -53,8 +53,7 @@ export function AbweichungBereich() {
   const [wahl, setzeWahl] = useState<Eroeffnungswahl | null>(null);
   const [durchlauf, setzeDurchlauf] = useState(0);
   if (daten.art === "laedt") return <p className="lade">…</p>;
-  if (daten.art === "fehler")
-    return <p className="fehlertext">{t("buch.ladefehler", { fehler: daten.meldung })}</p>;
+  if (daten.art === "fehler") return <Ladefehler meldung={daten.meldung} />;
   if (!wahl) {
     const gambits = gambitdaten.art === "fertig" ? gambitsAus(gambitdaten.wert, daten.wert) : [];
     const liste = quelle === "kapitel3" ? gambits : eroeffnungenAus(daten.wert);

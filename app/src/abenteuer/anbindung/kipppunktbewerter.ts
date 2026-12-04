@@ -14,7 +14,7 @@
 import type { EngineDienst } from "../../engine/engineDienst";
 import { wertFuer } from "../../engine/fallenurteil";
 import type { Wert } from "../../engine/uci";
-import { varianteVon } from "../../spiel/varianten/alle";
+import { varianteVon } from "../varianten/alle";
 import type { Engineangabe } from "../../spiel/varianten/variante";
 import type { Variantenengine, Variantenkandidat } from "../../spiel/varianten/variantenengine";
 import type { Bewerter } from "./kipppunkt";

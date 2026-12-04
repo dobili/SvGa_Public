@@ -21,6 +21,7 @@ import { eingebetteteSkripte, sicherheitsregel } from "./src/startseite/csp";
 import { pwaManifest } from "./src/pwa/manifest";
 import type { Fassung } from "./src/pwa/fassung";
 import { seiteImBau } from "./src/startseite/spielbau";
+import { startpfadPruefung } from "./src/bau/startpfad";
 
 /** App-Version aus package.json, sichtbar in den Einstellungen (Konzept Abschnitt 14.1). */
 const paket = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")) as {
@@ -265,6 +266,8 @@ export default defineConfig({
     texteInHtml(),
     versionsdatei(),
     sicherheitsregelDatei(),
+    // Buch-Fassung: kein Code aus src/abenteuer/ beim Start (Auftrag 4.12.2026).
+    startpfadPruefung(FASSUNG),
     react(),
     VitePWA({
       // Eigener Service Worker (src/sw.ts), damit die Installationsseite den Ladefortschritt

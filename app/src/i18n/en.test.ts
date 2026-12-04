@@ -53,6 +53,18 @@ describe("englische Sprachdatei", () => {
     );
     expect(auffaellig.map(([k]) => k)).toEqual([]);
   });
+  it("schreibt einheitlich amerikanisch und nennt Abbildungen „figure“ (Politur 12/2026)", () => {
+    // Außerhalb des Spiels (abenteuer.*) und der zweisprachigen Sprachauswahl (sprachangebot.*).
+    const britisch =
+      /\b(centre|colour|grey|defence|analys(e|ed|ing)|recognis\w*|practis\w*|licence|memoris\w*|Mrs? [A-Z])\b/i;
+    const gemischt = Object.entries(ENGLISCH).filter(
+      ([k, v]) =>
+        !k.startsWith("abenteuer.") &&
+        !k.startsWith("sprachangebot.") &&
+        (britisch.test(v) || (/\bdiagrams?\b/i.test(v) && /Abbildung/.test(DEUTSCH[k] ?? ""))),
+    );
+    expect(gemischt.map(([k]) => k)).toEqual([]);
+  });
 });
 
 describe("Wechsel auf Englisch", () => {

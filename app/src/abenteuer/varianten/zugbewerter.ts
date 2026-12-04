@@ -7,7 +7,7 @@
  * Bewerter ab, und die Bots spielen ihren Notplan; die Partie bleibt spielbar.
  * Abhängigkeiten: spiel/varianten/variantenengine.ts, engine/engineDienst.ts, botwahl.ts.
  */
-import { engine } from "../../engine/engineDienst";
+import { engine, VOLLE_STAERKE, type Staerke } from "../../engine/engineDienst";
 import type { Wert } from "../../engine/uci";
 import type { Engineangabe } from "../../spiel/varianten/variante";
 import { variantenengine, type Variantenkandidat } from "../../spiel/varianten/variantenengine";
@@ -29,10 +29,11 @@ function centipawns(k: Variantenkandidat): number {
  * Sonderfall: ohne angemeldete Variantenengine ein abgelehntes Versprechen (Notplan des Bots).
  */
 export function fairyZugbewerter(angabe: Engineangabe, ms = RECHENZEIT_MS): Zugbewerter {
-  return async (fen, kandidaten) => {
+  return async (fen, kandidaten, tiefe) => {
     const e = variantenengine();
     if (!e) throw new Error("Die Variantenengine ist nicht geladen.");
-    const liste = await e.analysiere({ fen, engine: angabe, ms, kandidaten });
+    const staerke = tiefe === undefined ? undefined : { tiefe };
+    const liste = await e.analysiere({ fen, engine: angabe, ms, kandidaten, staerke });
     return liste.map((k) => ({ zug: k.zug, wert: centipawns(k) }));
   };
 }
@@ -48,8 +49,9 @@ function ausSichtAmZug(wert: Wert, weissAmZug: boolean): number {
 
 /** Zugbewerter über die gewöhnliche Engine der App (für den Nebelbot, normales Schach). */
 export function stockfishZugbewerter(ms = RECHENZEIT_MS): Zugbewerter {
-  return async (fen, kandidaten) => {
-    const bewertung = await engine.bewerte(fen, ms, kandidaten);
+  return async (fen, kandidaten, tiefe) => {
+    const staerke: Staerke = tiefe === undefined ? VOLLE_STAERKE : { art: "tiefe", tiefe };
+    const bewertung = await engine.bewerte(fen, ms, kandidaten, staerke);
     const weissAmZug = fen.split(" ")[1] !== "b";
     return bewertung.varianten
       .filter((v) => v.zuege.length > 0)

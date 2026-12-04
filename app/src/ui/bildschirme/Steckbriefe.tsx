@@ -36,6 +36,7 @@ import {
 import { ersteAbbildung, ladeAlleKapitel } from "../komponenten/nachschlagen/steckbriefdaten";
 import { GabelKnopf } from "../komponenten/varianten/VariantenHinweis";
 import { alsWert } from "../komponenten/varianten/variantenwert";
+import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 /** Kennungen der Seiten in ZUSATZANSICHTEN (app/zusatzansichten.ts). */
 export const ANSICHT_STECKBRIEF = "steckbrief";
@@ -49,7 +50,7 @@ function MitKapiteln({ inhalt }: { inhalt: (kapitel: readonly Kapitel[]) => Reac
   const kapitel = useDaten(ladeAlleKapitel, "alle-kapitel");
   if (kapitel.art === "laedt") return <p className="lade">…</p>;
   if (kapitel.art === "fehler") {
-    return <p className="fehlertext">{t("buch.ladefehler", { fehler: kapitel.meldung })}</p>;
+    return <Ladefehler meldung={kapitel.meldung} />;
   }
   return <>{inhalt(kapitel.wert)}</>;
 }

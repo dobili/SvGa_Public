@@ -9,7 +9,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "vorbereiten": "node skripte/erzeuge-typen.mjs && node skripte/kopiere-engine.mjs && node skripte/kopiere-maia-laufzeit.mjs && node skripte/kopiere-trainerdaten.mjs && node skripte/hole-privatgrafik.mjs && node skripte/baue-abenteuerpaket.mjs",
+    "vorbereiten": "node skripte/erzeuge-typen.mjs && node skripte/kopiere-engine.mjs && node skripte/kopiere-variantenengine.mjs && node skripte/kopiere-maia-laufzeit.mjs && node skripte/kopiere-trainerdaten.mjs && node skripte/hole-privatgrafik.mjs && node skripte/baue-abenteuerpaket.mjs",
     "dev": "npm run vorbereiten && vite",
     "typen": "npm run vorbereiten && tsc --noEmit",
     "stil": "eslint . --max-warnings 0 && prettier --check .",
@@ -18,6 +18,7 @@
     "pruefen": "npm run typen && npm run stil && vitest run",
     "build": "npm run vorbereiten && tsc --noEmit && vite build && node skripte/pruefe-groesse.mjs",
     "build:chessfare": "APP_FASSUNG=spiel npm run build",
+    "pruefen:startpfad": "APP_FASSUNG=buch npm run build",
     "build:veroeffentlichung": "VEROEFFENTLICHUNG=1 npm run build && node skripte/pruefe-veroeffentlichung.mjs",
     "vorschau": "vite preview --port 4173 --strictPort",
     "test:e2e": "playwright test",

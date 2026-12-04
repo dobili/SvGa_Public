@@ -40,6 +40,7 @@ import { Weg } from "../komponenten/lernpfad/Weg";
 import { Kopfzeile } from "../komponenten/rahmen/Kopfzeile";
 import "../stil/lernpfad.css";
 import "../stil/lernpfad-land.css";
+import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 /** Ob das Gerät „Bewegung reduzieren“ wünscht (dann springt die Ansicht ohne Gleiten). */
 function bewegungReduziert(): boolean {
@@ -90,9 +91,7 @@ export function Lernpfad() {
     <div className="bildschirm bildschirm-lernpfad">
       <Kopfzeile titel={t("lernpfad.titel")} zurueckText={t("lernpfad.zurueck")} />
       {index.art !== "fehler" && !bereit && <p className="lade">…</p>}
-      {index.art === "fehler" && (
-        <p className="fehlertext">{t("buch.ladefehler", { fehler: index.meldung })}</p>
-      )}
+      {index.art === "fehler" && <Ladefehler meldung={index.meldung} />}
       {index.art === "fertig" && lernziele !== null && (
         <Pfad index={index.wert} quelle={{ fortschritt, lernstand, lernziele }} />
       )}

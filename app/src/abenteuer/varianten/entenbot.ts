@@ -11,7 +11,13 @@
 import { SquareSet } from "chessops/squareSet";
 import type { Role, Square } from "chessops/types";
 import { opposite } from "chessops/util";
-import { waehle, type Bewerteterzug, type Botstil, type Zugbewerter } from "./botwahl";
+import {
+  spieltAnfaengerzug,
+  waehle,
+  type Bewerteterzug,
+  type Botstil,
+  type Zugbewerter,
+} from "./botwahl";
 import {
   ausEntenUci,
   entenFen,
@@ -70,6 +76,20 @@ export function notplan(p: Entenpartie, stil: Botstil): Entenbotzug {
   return { zug, ente: nach.ende ? -1 : besteEnte(nach, stil) };
 }
 
+/**
+ * Anfängerzug (untere Stufen, Anteil aus botwahl.ts): irgendein Figurenzug, die Ente auf irgendein
+ * freies Feld. Warum nicht der Notplan: Dessen Ente verstellt gezielt die Schläge des Gegners; so
+ * setzen Anfänger sie nicht, und der Bot wäre ganz unten zu stark (Messung 4.12.2026).
+ */
+export function anfaengerzug(p: Entenpartie, stil: Botstil): Entenbotzug {
+  const zuege = entenzuege(p);
+  const zug = zuege[Math.floor(stil.zufall() * zuege.length)];
+  if (!zug) throw new Error("Der Entenbot hat keinen Zug.");
+  const nach = zieheFigur(p, zug);
+  const felder = entenfelder(nach);
+  return { zug, ente: nach.ende ? -1 : (felder[Math.floor(stil.zufall() * felder.length)] ?? -1) };
+}
+
 /** Geht dieser Engine-Zug nach unseren Regeln (Figurenzug und Entenfeld)? */
 function passt(p: Entenpartie, b: Bewerteterzug): boolean {
   const teile = ausEntenUci(b.zug);
@@ -79,7 +99,8 @@ function passt(p: Entenpartie, b: Bewerteterzug): boolean {
 }
 
 /**
- * Der Zug des Bots: Fairy-Stockfish mit Wahl unter den guten Zügen, sonst der Notplan.
+ * Der Zug des Bots: Fairy-Stockfish mit Wahl unter den guten Zügen, sonst der Notplan; in den
+ * unteren Stufen ist ein Teil der Züge ein Anfängerzug (anfaengerzug, Anteil aus botwahl.ts).
  * Ausgabe: Figurenzug und Entenfeld (-1, wenn der Zug den König schlägt und die Partie endet).
  */
 export async function entenbotZug(
@@ -90,7 +111,8 @@ export async function entenbotZug(
   const koenig = p.stellung.brett.kingOf(opposite(p.stellung.amZug));
   const fang = entenzuege(p).find((z) => z.nach === koenig);
   if (fang) return { zug: fang, ente: -1 };
-  const liste = await bewerter(entenFen(p), stil.varianten).catch((fehler: unknown) => {
+  if (spieltAnfaengerzug(stil)) return anfaengerzug(p, stil);
+  const liste = await bewerter(entenFen(p), stil.varianten, stil.tiefe).catch((fehler: unknown) => {
     console.warn("Entenbot: Engine ohne Antwort, Notplan.", fehler);
     return [];
   });

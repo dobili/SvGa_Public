@@ -422,6 +422,23 @@ a.knopf-zweit {
   color: var(--text-leise);
 }
 
+/* Ladehinweis nachgeladener Vollbilder (app/nachladen.tsx): erst nach 0,4 s sichtbar. */
+.nachladehinweis {
+  padding: var(--sicher-oben, 0) 1rem 0;
+  margin-top: 2rem;
+  text-align: center;
+  animation: nachladen-ein 0.2s ease-out 0.4s both;
+}
+
+@keyframes nachladen-ein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .fehlertext {
   margin: 0;
   color: var(--rot-text);

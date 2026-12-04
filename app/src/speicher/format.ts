@@ -33,7 +33,7 @@
  *   „neuer“ ab und hebt die Daten auf.
  * - Format 11: dazu „abenteuer“, der Spielstand des Schach-Abenteuers (app/src/abenteuer/,
  *   Entscheidung A3 des Autors, 07.11.2026). Format 10 ist eine Teilmenge: Fehlt das Feld, gibt
- *   es keinen Spielstand (null). Der Stand hat eine eigene Version (abenteuer/regeln/spielstand.ts).
+ *   es keinen Spielstand (null). Der Stand hat eine eigene Version (speicher/abenteuerstandLesen.ts).
  *   Seit 27.11.2026 ruhen weitere Spielstände in „abenteuerplaetze“ (abenteuerplaetzeLesen.ts),
  *   seit 28.11.2026 liegen Sicherungen des Lesers in „abenteuersicherungen“.
  * Abhängigkeiten: speicher/stufenskala.ts, training/trainer (Kennungen der Trainer), training/wiederholung (Karten),
@@ -54,7 +54,7 @@ import { figurensatzAus } from "./format0";
 import { planstandTextAus, rateverlaufAus, type Rateverlauf } from "./trainerverlauf";
 import type { Variation } from "../training/variationen";
 import { variationenAus } from "../training/variationenLesen";
-import { abenteuerstandAus } from "../abenteuer/regeln/spielstand";
+import { abenteuerstandAus } from "./abenteuerstandLesen";
 import type { Abenteuerstand, Ruheplatz, Sicherung } from "../abenteuer/schnittstelle/spielstand";
 import { abenteuerplaetzeAus, abenteuersicherungenAus } from "./abenteuerplaetzeLesen";
 

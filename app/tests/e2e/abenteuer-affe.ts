@@ -204,6 +204,7 @@ export async function ort(seite: Page): Promise<string> {
   return seite
     .evaluate(() => {
       const da = (s: string) => document.querySelector(`[data-testid='${s}']`) !== null;
+      if (da("nachladen")) return "laedt";
       if (da("partie")) return "partie";
       if (da("abenteuer-aufgaben")) return "aufgaben";
       if (da("abenteuer-welt")) return "welt";

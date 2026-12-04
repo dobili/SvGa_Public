@@ -2129,6 +2129,21 @@ die App“. Bitte im dunklen und im hellen Modus ansehen.
       der CC BY-SA 4.0, auch im Flugmodus.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (Lizenztext CC BY-SA 4.0 liegt in der App); nicht geprüft: Flugmodus.
 
+- [ ] N2961. **Englisch einheitlich (Politur, 4.12.):** Profil › Einstellungen › Sprache auf
+      Englisch, dann Buch, eine Abbildung, Training, Spielen, Profil durchblättern. Erwartet:
+      überall amerikanische Schreibung (center, color, gray, practice, analyze), Abbildungen
+      heißen „figure“ (ein Lehrbild ohne König heißt „teaching diagram“), Gegner „Mr. Krause“,
+      „Mrs. Schulz“. Fällt dir ein deutsches Wort oder ein holpriger Satz auf, schick die Stelle.
+- [ ] N2962. **Fehlermeldungen mit nächstem Schritt (Politur, 4.12.):** Flugmodus an, App im
+      Browser in einem privaten Fenster öffnen (dann fehlen die Buchdaten noch) und eine
+      Abbildung öffnen. Erwartet statt „… konnten nicht geladen werden: TypeError …“ ein Satz:
+      „Die Buchdaten ließen sich nicht laden. Meist fehlt beim ersten Öffnen die
+      Internetverbindung: Verbindung prüfen, dann ‚Neu laden‘ …“, darunter der Knopf „Neu laden“
+      und klein „Technische Angabe: …“. Flugmodus aus, „Neu laden“: Die Abbildung erscheint.
+      Ebenso sagen Engine-Meldungen jetzt „Lade die App neu; hilft das nicht, melde es unter
+      Profil › Einstellungen › Über die App („Fehler melden“)“. Leere Varianten-Liste:
+      „Noch keine Varianten. Tippe oben auf ‚Neue Variante‘.“
+
 ### App: Dashboard und Unterlagen (am Rechner)
 
 - [ ] N1040. **Wiki:** schach-von-grund-auf.com/admin/ öffnen (wie immer mit dem Einmalcode).

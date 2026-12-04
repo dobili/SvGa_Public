@@ -25,6 +25,7 @@ import {
 import { Startkarte } from "./startkarte/Startkarte";
 import { useGemerkteWortstufe } from "./startkarte/useGemerkt";
 import { Haengeaufgabe, Zaehlaufgabe } from "./Zaehltrainer";
+import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 /** Aufgaben je Runde (wie bisher). */
 const AUFGABEN_JE_RUNDE = 8;
@@ -54,8 +55,7 @@ export function ZaehlBereich() {
     [daten, faellig],
   );
   if (daten.art === "laedt") return <p className="lade">…</p>;
-  if (daten.art === "fehler")
-    return <p className="fehlertext">{t("buch.ladefehler", { fehler: daten.meldung })}</p>;
+  if (daten.art === "fehler") return <Ladefehler meldung={daten.meldung} />;
   if (art === null)
     return (
       <Startkarte

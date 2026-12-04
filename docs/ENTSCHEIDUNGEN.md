@@ -4,6 +4,32 @@ Protokoll aller Entscheidungen mit Datum und Begründung. Die Entscheidungen bis
 stehen ausführlich im Pflichtenheft (Abschnitt „Entscheidungen vom 13.10.2026“) und im
 technischen Konzept; hier nur die Kurzfassung und alles, was danach dazukam.
 
+## 4.12.2026 – Politur der Schach-App (Englisch, Barrierefreiheit, Fehlermeldungen)
+
+- **Englisch einheitlich:** en.json mischte britische und amerikanische Schreibung. Jetzt
+  durchgehend amerikanisch (die Mehrheit im Bestand: center, color, gray, defense, practice,
+  analyze, recognize, license), „Mr.“/„Mrs.“ mit Punkt, Abbildung heißt immer „figure“ (wie
+  „Fig.“ im Buch; ein Lehrbild bleibt „teaching diagram“), ein „und“ in den Lizenzen übersetzt.
+  140 Texte außerhalb des Spiels; die Sprachauswahl (sprachangebot.*) bleibt zweisprachig, der
+  Buchtitel deutsch. Dauertest in en.test.ts.
+- **Barrierefreiheit:** Neuer Oberflächentest barrierefreiheit-alle.spec.ts: axe mit allen
+  Schweregraden auf Start, Buch, Abbildung, Training, Trainer, Spielen, Partie, Auswertung,
+  Nachschlagen, Profil, Einstellungen, je hell und dunkel; dazu unentschiedene Fälle außer
+  Kontrast, sichtbarer Fokus beim Durchtabben, ein Zug mit der Tastatur. Befund vorher: eine
+  Regel (aria-label auf einem Absatz, Zugzeile in Abbildung, Varianten, Zug erraten), sonst
+  0 Verstöße. Behoben mit role=group. Kontraste, die axe wegen Verlauf oder Überlagerung nicht
+  entscheiden kann, von Hand nachgerechnet („Schnell eine Partie“ 6,8 : 1 hell, 6,7 : 1 dunkel).
+  Ausnahmeliste leer; sie darf nur schrumpfen.
+- **Fehlermeldungen mit nächstem Schritt:** 25 Stellen zeigten „Die Buchdaten konnten nicht
+  geladen werden: TypeError …“. Neuer Baustein Ladefehler: Satz mit dem häufigsten Grund (erster
+  Start ohne Netz), Knopf „Neu laden“, technische Angabe klein darunter. Engine-Meldungen (sechs
+  Werkzeuge, Partie, Variantenanalyse) und Zusatzpartien nennen den nächsten Schritt; leere
+  Varianten-Liste und leere Quellen (Fehlerdatenbank, Lernsammlung) sagen, wie sie sich füllen.
+  Die übrigen leeren Zustände (Partien, Stapel, Themen, Wertung, eigene Bots, Lernsammlung,
+  Fehlerdatenbank) hatten schon Satz und Knopf; Speicher voll und „App startet nicht“ ebenso.
+- **Testpunkte N2638/N2645:** waren schon vor dieser Runde zusammengelegt (nur noch je einmal,
+  „früher N2638.x“ in N2645 und anderen); keine Umnummerierung nötig.
+
 ## 4.12.2026 – Aussehen im Profilkopf, mehr Extras (Zweig profil-aussehen)
 
 - **Profilkopf wie die Vorschau:** Profilkarte und „So siehst du gerade aus“ teilen eine Komponente
@@ -8765,6 +8791,38 @@ bei denen nichts „nicht geprüft“ ist. App-Punkte mit „nicht geprüft“ b
   `buch/arbeit/praxisbuch/`) oder stille naheliegende Antworten (übersehene Gabel ohne Schlag);
   dafür müsste der Trainer statt „Nehmen“ auch „Spielen“ fragen.
 
+
+## Buch-Fassung ohne Spielcode beim Start, Variantenengine mit Fassung im Namen (4.12.2026)
+
+- **Startpfad-Prüfung:** Der Bau der Buch-Fassung (`APP_FASSUNG=buch npm run build`, auch in
+  GitHub Actions) bricht ab, sobald ein Modul aus `app/src/abenteuer/` mit Code in einem Baustein
+  steckt, den `app/index.html` statisch lädt (Vite-Plugin `app/src/bau/startpfad.ts`, Meldung mit
+  Importweg). Ausnahmen nur mit Grund in `app/src/bau/startpfadAusnahmen.ts`; eine Ausnahme, die
+  nicht mehr gebraucht wird, lässt den Bau ebenfalls scheitern.
+- **Entkopplung:** Vorher lagen rund 470 KB Spielcode im Startbündel (die Bildschirme des
+  Abenteuers in `app/zusatzansichten.ts`, Karte auf „Spielen“, Kartenleiste der Partie,
+  Abenteuer-Schalter des Autors, die Sonderformen über `spiel/varianten/alle.ts`, das Lesen des
+  Spielstands). Die Einhängepunkte laden jetzt nach (`app/nachladen.tsx`, React.lazy ohne
+  Platzhalter). Die Sonderformen Nebel, Ente, Tandem melden sich erst mit dem Spielcode an
+  (`abenteuer/varianten/alle.ts`); der Speicher kennt ihre Kennungen vorab
+  (`NACHGELADENE_VARIANTEN`) und lädt sie in Fassungen mit Spiel beim Laden der Nutzerdaten
+  dynamisch nach, damit gespeicherte Partien wie bisher mit ihren Regeln rechnen. Das Lesen des
+  Spielstands steht jetzt in `speicher/abenteuerstandLesen.ts`, mit Startposition, Startwertung
+  und Heldfiguren aus `abenteuer/schnittstelle/spielstand.ts`.
+- **Einzige Ausnahme:** `abenteuer/schnittstelle/` (etwa 0,5 KB): Vertrag zwischen App und Spiel
+  mit Typen, Kennungen der Ansichten und den Vorgaben zum Lesen des Spielstands. Die Buch-App teilt
+  sich auf Android den Gerätespeicher mit Chessfare und darf dessen Spielstand nicht verlieren.
+- **Stile:** Die Stile des Abenteuers kommen jetzt mit den nachgeladenen Bausteinen; die
+  Kartenleiste bringt `abenteuer.css` und `abenteuer-atmosphaere.css` selbst mit (Partien des
+  Abenteuers in der Partieansicht der App, Blindschach).
+- **Variantenengine:** JS und WebAssembly von Fairy-Stockfish liegen ohne Fassung in
+  `app/engine-quelle/` und werden beim Bauen als `fairy-stockfish-einkernig-<hash>.{js,wasm}`
+  nach `public/engine-varianten/` gelegt (gemeinsamer Inhaltshash beider Dateien; die JS-Datei lädt
+  genau ihre WebAssembly-Datei; `skripte/kopiere-variantenengine.mjs`). Nach einem Update kommt so
+  nie altes JS mit neuer WebAssembly zusammen. Der Service Worker (`sw/variantenengine.ts`, Speicher
+  `engine-varianten-2`) liefert diese Dateien ohne Nachladen im Hintergrund, löscht beim Ablegen
+  ältere Fassungen derselben Datei (auch von ffish) und beim Aktivieren den alten Speicher und
+  Engine-Dateien fremder Fassungen.
 
 ## Gezeichneter Profilschmuck über die Gemini-Schnittstelle (4.12.2026, Erlaubnis des Autors)
 

@@ -53,6 +53,7 @@ import { Zugleiste } from "../komponenten/brettbedienung/Zugleiste";
 import { GabelSchalter, Variantenzahl } from "../komponenten/varianten/VariantenHinweis";
 import { EigeneZuegeFrage } from "../komponenten/varianten/EigeneZuegeFrage";
 import { useAbbildungsvariante } from "../komponenten/varianten/useAbbildungsvariante";
+import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 /** Knöpfe für die vorige und nächste Abbildung im selben Kapitel. */
 function Blaettern({ kapitel, nummer }: { kapitel: Kapitel; nummer: string }) {
@@ -290,9 +291,7 @@ export function Abbildung({ nummer }: { nummer: string }) {
       />
       {sprung && <Nummernfeld beiSchliessen={() => setzeSprung(false)} />}
       {kapitel.art === "laedt" && <p className="lade">…</p>}
-      {kapitel.art === "fehler" && !unbekanntesKapitel && (
-        <p className="fehlertext">{t("buch.ladefehler", { fehler: kapitel.meldung })}</p>
-      )}
+      {kapitel.art === "fehler" && !unbekanntesKapitel && <Ladefehler meldung={kapitel.meldung} />}
       {nichtGefunden && (
         <p className="fehlertext">{t("buch.nichtGefunden", { eingabe: nummer })}</p>
       )}

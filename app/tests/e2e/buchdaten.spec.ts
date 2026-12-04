@@ -152,5 +152,20 @@ test("Sprung auf eine Abbildung aus einem Kapitel, das es nicht gibt, nennt die 
   await starteImBrowser(page);
   await ladeMitSprung(page, "/app/#abb-99.99");
   await expect(page.getByText("Abbildung 99.99 gibt es nicht.")).toBeVisible();
-  await expect(page.getByText(/konnten nicht geladen werden/)).toHaveCount(0);
+  await expect(page.getByTestId("ladefehler")).toHaveCount(0);
+});
+
+test("Kapiteldaten fehlen (erster Start ohne Netz): Satz mit nächstem Schritt und „Neu laden“", async ({
+  page,
+  context,
+}) => {
+  // Politur 12/2026: vorher nur „… konnten nicht geladen werden: TypeError: Failed to fetch“.
+  await context.route("**/daten/de/a1/kap01.json", (route) => route.abort());
+  await starteImBrowser(page);
+  await page.getByLabel("Abbildung öffnen").fill("1.26");
+  await page.getByRole("button", { name: "Öffnen", exact: true }).click();
+  const meldung = page.getByTestId("ladefehler");
+  await expect(meldung).toContainText("Internetverbindung");
+  await expect(meldung.getByRole("button", { name: "Neu laden" })).toBeVisible();
+  await expect(meldung).toContainText("Technische Angabe");
 });

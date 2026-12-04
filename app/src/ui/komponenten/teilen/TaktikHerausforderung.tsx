@@ -18,6 +18,7 @@ import { useFreieRunde } from "../../trainer/useFreieRunde";
 import { useDaten } from "../bausteine/useDaten";
 import { Herausforderungsknopf } from "./Herausforderungsknopf";
 import { findeFreieTaktik, taktikFrei, taktikKurz } from "./taktikherausforderung";
+import { Ladefehler } from "../bausteine/Ladefehler";
 
 /** Kennung des Trainers in Adresse und Liste. */
 const TRAINER = "taktik";
@@ -63,8 +64,7 @@ function Herausforderungsrunde({ aufgabe }: { aufgabe: Taktikaufgabe }) {
 export function TaktikHerausforderung({ aufgabe: kurz }: { aufgabe: string }) {
   const daten = useDaten(ladeTaktik, "trainer-taktik");
   if (daten.art === "laedt") return <p className="lade">…</p>;
-  if (daten.art === "fehler")
-    return <p className="fehlertext">{t("buch.ladefehler", { fehler: daten.meldung })}</p>;
+  if (daten.art === "fehler") return <Ladefehler meldung={daten.meldung} />;
   const aufgabe = findeFreieTaktik(daten.wert.aufgaben, kurz);
   if (!aufgabe) return <p className="hinweis">{t("teilen.unbekannt")}</p>;
   return <Herausforderungsrunde aufgabe={aufgabe} />;

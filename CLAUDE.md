@@ -248,6 +248,13 @@ Netzzugang der Cloud-Umgebung: „Voll“. npm und PyPI sind erreichbar, es gilt
    liegen oder übergeben sie und melden Dateien und Prüfergebnis. Der Hauptchat führt alles zusammen,
    prüft das Ganze und pusht.
 
+7. **Schach-App und Spiel tauschen sich direkt aus** (Wunsch des Autors, 4.12.2026): Der Chat der
+   Schach-App und der Chat des Schach-Abenteuers („SA Storyspiel“) schicken sich Befunde, Fragen
+   und geplante Änderungen am gemeinsamen Code (Regeln, Engine, Stufen, Trainer, Speicher,
+   Fassungen) direkt per send_message, statt den Umweg über den Autor zu nehmen. Wer am Bereich
+   des anderen etwas ändert, meldet es vorher; Korrekturen kommen auf einen eigenen Zweig, der
+   andere führt sie zusammen.
+
 ## Wann Fable sinnvoll ist
 
 Den Autor vor diesen Arbeitspaketen an den Wechsel erinnern:

@@ -8,7 +8,17 @@ Stand: 4.12.2026, morgens (Haupt-Chat): **0.3.90: Prüfung der Schach-App zusamm
   ohne Rückfrage. Plan: App-Partie zurückstellen und zurückholen. Hinweise des Schach-App-Chats:
   (1) Leser in speicher/partienLesen.ts, Sicherung/Wiederherstellung mit; (2) zurückholen an jedem
   Ausgang (Abbruch, Kipppunkt/Wiedereinstieg, Speicherplatzwechsel, legePartieAn gibt null);
-  (3) Uhr der zurückgestellten Partie darf nicht weiterlaufen. Entwurf vorher an ihn schicken.
+  (3) Uhr der zurückgestellten Partie darf nicht weiterlaufen.
+  **Entwurf fertig:** docs/entwuerfe/zurueckstellen.patch (git apply; Feld `spiel.zurueckgestellt`,
+  speicher/zurueckstellen.ts, Tests grün). Durchsicht des Schach-App-Chats (4.12.2026): Ansatz gut,
+  vor dem Push noch: (b) Schutz in legePartieAn: Kann stelleZurueck nicht parken (Platz belegt und
+  `laufend` offene App-Partie), nichts überschreiben, null zurückgeben mit Meldung im Spiel („Du hast
+  noch eine offene Partie in der App“), Test dazu; in der App beim Start einer neuen Partie die
+  zurückgestellte in die Rückfrage „Partie ersetzen?“ einbeziehen (höchstens eine offene App-Partie).
+  (a) prüfen, dass mitGeladenemPlatz (speicherplaetze.ts) über mitLaufender(…, null) geht.
+  Kleinigkeiten: Kommentar in mitLaufender (greift nur bei null); sichtbarer Hinweis auf die
+  wartende Partie (Karte „Weiterspielen“ oder beim Start der Begegnung); Test über nachPartieende
+  mit Aufgabe/Zeit (zurückgeholte App-Partie darf nicht als beendet gelten).
 - Danach: Risiken aus dem Bericht (Variantenbots unter 600 Elo, Märchenremis, fairyEngine ohne
   Neustart, nebel.ts, ffish im Precache, Partienliste 50), Riesenbäume-Halte (Spieler-Durchlauf).
 

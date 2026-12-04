@@ -1861,3 +1861,11 @@ gesperrt, Sprachpolitur der Dialoge, 32 Gemini-Bilder nachgearbeitet (Obergrenze
 Autors): eine Variable `--sicher-oben` in ui/stil/basis.css (1,4 × Leistenhöhe) ersetzt jedes
 `env(safe-area-inset-top)` in den Stildateien, auch im Spiel (vorher `--abenteuer-oben`). In neuem
 CSS nur noch `var(--sicher-oben)`.
+
+4.12.2026, Version 0.3.103: Zweig `app-dezember-2` des Schach-App-Chats zusammengeführt:
+Englisch in amerikanischer Schreibweise, Barrierefreiheitsprüfung (axe) auf 11 Bildschirmen,
+einheitliche Ladefehler und leere Zustände, „Wird geladen …“ nach 0,4 s in nachgeladenen
+Vollbildern, Eichung der Variantenbots je Variante (docs/MESSUNG_VARIANTENBOTS.md), Buch-Fassung
+ohne Abenteuer-Code im Startpfad (Prüfung `pruefen:startpfad` in Actions), Variantenengine mit
+Hash im Namen. Dazu im Spiel: Querformat-Schwenks, Erzählzeilen nach dem Kartenwechsel,
+Vorrunde nach Abbruch (Simulation), Typfehler im Vorrundentest behoben.

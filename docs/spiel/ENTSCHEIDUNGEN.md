@@ -1836,3 +1836,11 @@ ui/komponenten/partie/variantenbotzug.ts die negativen Stufen von Fairy-Stockfis
 Stufe, 400 → −10, ab 200 → −20) und unter 600 Elo Tiefe 1. Die Spanne ist geschätzt wie die
 darüber; eine Messstaffel gegen Bots fester Stärke steht noch aus. Ente, Tandem und Nebel haben
 eigene Bots und bleiben unverändert.
+
+4.12.2026, Version 0.3.98, ffish aus dem Kern-Precache (Bericht des Schach-App-Chats): Die Regeln
+der Märchenfiguren (ffish, 0,9 MB WebAssembly) lagen in der Installation für alle Buchleser, obwohl
+nur das Abenteuer sie braucht. Jetzt schließt vite.config.ts „assets/ffish-*“ aus; der Service
+Worker legt die Dateien wie die Variantenengine beim ersten Abruf ab (sw/variantenengine.ts), und
+das Laden des Abenteuer-Pakets ruft sie einmal ab (maerchenregeln.ts, ladeMaerchenregelnVorab).
+Vorab geladen sind jetzt 28,4 MB. Wer das Paket schon hatte, bekommt ffish beim nächsten Abruf mit
+Netz in den Speicher.

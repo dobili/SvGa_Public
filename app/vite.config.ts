@@ -290,6 +290,10 @@ export default defineConfig({
           "maia/**",
           "abenteuer/**",
           "engine-varianten/**",
+          // ffish (Regeln der Märchenfiguren, 0,9 MB WebAssembly) braucht nur das Abenteuer
+          // (Bericht des Schach-App-Chats, 4.12.2026); der Service Worker legt es beim Laden des
+          // Pakets ab wie die Variantenengine (sw/variantenengine.ts).
+          "assets/ffish-*",
           ".well-known/**",
         ],
         maximumFileSizeToCacheInBytes: GROESSTE_DATEI_BYTES,

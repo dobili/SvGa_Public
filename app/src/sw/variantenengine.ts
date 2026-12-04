@@ -20,9 +20,15 @@ declare const self: ServiceWorkerGlobalScope;
 export const VARIANTENENGINE_SPEICHER = "engine-varianten-1";
 const ORDNER = "/engine-varianten/";
 
-/** Gehört die Adresse zur Variantenengine? Beispiel: /app/engine-varianten/x.wasm → ja. */
+/** Die Regeln der Märchenfiguren (ffish, Name mit Hash), seit 4.12.2026 nicht mehr im Precache. */
+const FFISH = "/assets/ffish-";
+
+/**
+ * Gehört die Adresse zur Variantenengine oder zu ffish?
+ * Beispiel: /app/engine-varianten/x.wasm → ja; /app/assets/ffish-Db2b2Aks.wasm → ja.
+ */
 export function istVariantenengine(pfad: string): boolean {
-  return pfad.includes(ORDNER);
+  return pfad.includes(ORDNER) || pfad.includes(FFISH);
 }
 
 /** Holt die Datei vom Server und legt eine gute Antwort ab. */

@@ -60,6 +60,19 @@ export async function ladeMaerchenregeln(weg: Maerchenladeweg = {}): Promise<voi
   }
 }
 
+/**
+ * Ruft Code und WebAssembly von ffish einmal ab, ohne sie zu starten, damit der Service Worker sie
+ * für offline ablegt (sw/variantenengine.ts). Aufruf beim Laden des Abenteuer-Pakets; ffish liegt
+ * seit 4.12.2026 nicht mehr im Precache der App. Wirft bei Netzfehlern.
+ */
+export async function ladeMaerchenregelnVorab(): Promise<void> {
+  await import("ffish-es6");
+  const { default: adresse } = await import("ffish-es6/ffish.wasm?url");
+  const antwort = await fetch(adresse);
+  if (!antwort.ok) throw new Error(`ffish nicht geladen (${antwort.status})`);
+  await antwort.arrayBuffer();
+}
+
 /** Ob die Regeln schon geladen sind (die Hülle zeigt sonst „Brett wird vorbereitet“). */
 export function maerchenregelnGeladen(): boolean {
   return geladen !== null;

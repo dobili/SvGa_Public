@@ -40,6 +40,7 @@ import {
   protokollVon,
 } from "./ladehilfen";
 import { ladeFairyVorab } from "../../engine/fairyEngine";
+import { ladeMaerchenregelnVorab } from "../../spiel/varianten/maerchenregeln";
 import { adresse, cachename, CACHE_PRAEFIX, mitCache } from "./paketadresse";
 import { passtZurFassung, tonfassung, tonpfad } from "./tonfassung";
 
@@ -193,6 +194,9 @@ export async function ladePaket(fortschritt: Ladefortschritt): Promise<void> {
   await ladeSprachpaket(PAKET_ABENTEUER);
   // Die Variantenengine gehört zum Paket (offline); ohne sie spielt der vorläufige Gegner.
   await ladeFairyVorab().catch((fehler: unknown) => console.warn("Variantenengine fehlt", fehler));
+  await ladeMaerchenregelnVorab().catch((fehler: unknown) =>
+    console.warn("Märchenregeln fehlen", fehler),
+  );
   melde();
 }
 

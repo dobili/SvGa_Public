@@ -206,6 +206,20 @@
   box-shadow: 0 0 0 1px var(--linie-stark);
 }
 
+/* Karten „Mittelspiel“ und „Endspiel“ (Q15-1): das Zeichen der Phase auf ruhigem Grund. */
+.klassenmarke-phase {
+  background: var(--navy);
+  box-shadow: 0 0 0 1px var(--linie-stark);
+}
+
+.klassenmarke-phase .phasenzeichen {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  vertical-align: 0;
+  color: #ffffff;
+}
+
 .zeitleiste-titel {
   margin: 0;
   font-family: var(--schrift-titel);

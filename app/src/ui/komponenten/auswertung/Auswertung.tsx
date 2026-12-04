@@ -90,7 +90,7 @@ interface AuswertungEigenschaften {
 function Momente(p: AuswertungEigenschaften & { seite: Color; beiSeite: (s: Color) => void }) {
   const partie = p.eintrag.partie;
   const [phasenwahl, setzePhasenwahl] = useState<Phasenwahl | null>(null);
-  const kontext: Momentkontext = { partie, urteile: p.urteile, seite: p.seite };
+  const kontext: Momentkontext = { partie, urteile: p.urteile, seite: p.seite, phasen: p.phasen };
   const alle = momente(kontext);
   const zeichenAn = (index: number) => p.urteile.find((u) => u.index === index)?.zeichen ?? "";
   return (

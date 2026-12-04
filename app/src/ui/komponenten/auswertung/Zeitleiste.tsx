@@ -15,7 +15,9 @@
  * Buchbezug“); „Verpasst“ nur die Findezeile. Über der Reihe steht der Stand („3 von 12“) mit
  * Knöpfen zum Blättern für Tastatur und Maus; die Reihe selbst ist mit Tab erreichbar und blättert
  * mit den Pfeiltasten, Pos1 und Ende. Die Knöpfe „Ganze Partie“ und je Phase an der Kurve rücken den Abschnitt
- * nach vorn (`phasenwahl`). Ohne klare Abweichung steht oben „Gut gespielt!“.
+ * nach vorn (`phasenwahl`). Ohne klare Abweichung steht oben „Gut gespielt!“. Seit 4.12.2026
+ * (Q15-1) beginnt der Abschnitt von Mittel- und Endspiel mit einer Karte zum Typ der Stellung
+ * (Struktur bzw. Material) mit „Typischer Plan“, Buchstelle und „Üben“ (Phasenverweise.tsx).
  * Abhängigkeiten: momente.ts, zeitleiste.ts, momentdarstellung.ts, useWischreihe.ts,
  * Buchzeilen.tsx, buchzeilen.ts, spiel/buchzuege.ts, ui/brett/Brett.tsx, i18n, lucide.
  */
@@ -33,6 +35,8 @@ import type { Sprung } from "./sprung";
 import { useWischreihe } from "./useWischreihe";
 import { WARUM_KLASSEN } from "../../../spiel/buchzuege";
 import { Buchzeiletext, Uebenknopf } from "./Buchzeilen";
+import { Phasenverweise } from "./Phasenverweise";
+import { Phasenzeichen } from "./Phasenzeichen";
 import { gleichesUeben, useBuchzeilen } from "./buchzeilen";
 import type { Phasenabschnitt } from "./zeitleiste";
 import "../../stil/zeitleiste.css";
@@ -48,6 +52,7 @@ export interface Phasenwahl {
 
 /** Marke vor dem Zug; Zugklassen mit ihrem Zeichen, dazu der Name für Bildschirmleser. */
 function Marke({ marke }: { marke: Momentmarke }) {
+  if (marke === "mittelspiel" || marke === "endspiel") return <Phasenmarke phase={marke} />;
   const name =
     marke === "engine" || marke === "ende"
       ? t(`auswertungneu.marke.${marke}`)
@@ -66,6 +71,18 @@ function Marke({ marke }: { marke: Momentmarke }) {
       )}
       {marke !== "engine" && marke !== "ende" && <Klassenmarke klasse={marke} />}
       <span className="nur-vorlesen">{name}</span>
+    </span>
+  );
+}
+
+/** Marke der Karten „Mittelspiel“ und „Endspiel“: das Zeichen der Phase (Q15-1). */
+function Phasenmarke({ phase }: { phase: Phase }) {
+  return (
+    <span className={`zeitleiste-marke zeitleiste-marke-${phase}`}>
+      <span className="klassenmarke klassenmarke-phase" aria-hidden="true">
+        <Phasenzeichen phase={phase} />
+      </span>
+      <span className="nur-vorlesen">{t(`phase.name.${phase}`)}</span>
     </span>
   );
 }
@@ -164,6 +181,7 @@ function Momentkarte({
             {t("auswertung.zurStellung")}
           </button>
           {erste && <Uebenknopf zeile={erste} />}
+          {bild.phasenkarte && <Phasenverweise karte={bild.phasenkarte} />}
         </div>
       )}
     </li>

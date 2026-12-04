@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import type { Zugklasse, Zugurteil } from "../../../spiel/auswertung";
+import type { Phase } from "../../../spiel/phasen";
 import { leserzug, neuePartie, ziehe, type Partie, type Partiezug } from "../../../spiel/partie";
 import { gutGespielt, momente } from "./momente";
 import { phasenabschnitte } from "./zeitleiste";
@@ -122,5 +123,50 @@ describe("Momente der Zeitleiste", () => {
       "endspiel 4-4",
     ]);
     expect(abschnitte[1]?.momente.map((x) => x.art)).toEqual(["fehler", "engine"]);
+  });
+
+  it("Phasenkarten am ersten Zug von Mittel- und Endspiel, zuerst im Abschnitt (Q15-1)", () => {
+    const u = urteile(["buch", "buch", "fehler", "gut", "patzer", "fehler", "bester"]);
+    const phasen = [
+      "eroeffnung",
+      "eroeffnung",
+      "eroeffnung",
+      "eroeffnung",
+      "mittelspiel",
+      "mittelspiel",
+      "endspiel",
+      "endspiel",
+    ] as const;
+    const m = momente({ partie: p, urteile: u, seite: "white", phasen });
+    expect(m.map((x) => `${x.art}@${x.index}`)).toEqual([
+      "theorie@1",
+      "abweichung@2",
+      "mittelspiel@4",
+      "fehler@4",
+      "engine@5",
+      "endspiel@6",
+      "ende@6",
+    ]);
+    // Eine Phase, die erst mit der Schlussstellung beginnt, hat keinen Zug und keine Karte.
+    const spaet = [...phasen.slice(0, 6), "mittelspiel", "endspiel"] as const;
+    const arten = momente({ partie: p, urteile: u, seite: "white", phasen: spaet }).map(
+      (x) => x.art,
+    );
+    expect(arten).not.toContain("endspiel");
+  });
+
+  it("Variantenpartien (Schach960) bekommen keine Phasenkarten", () => {
+    const u = urteile(["buch", "buch", "fehler", "gut", "patzer", "fehler", "bester"]);
+    const phasen: Phase[] = Array.from({ length: 8 }, (_, i) =>
+      i < 4 ? "eroeffnung" : "mittelspiel",
+    );
+    const variante: Partie = {
+      ...p,
+      einstellung: { ...p.einstellung, abenteuer: { kennung: "probe", variante: "schach960" } },
+    };
+    const arten = momente({ partie: variante, urteile: u, seite: "white", phasen }).map(
+      (x) => x.art,
+    );
+    expect(arten).not.toContain("mittelspiel");
   });
 });

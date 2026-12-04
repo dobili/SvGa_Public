@@ -1,21 +1,27 @@
 /**
- * Typen von Endspiel und Mittelspiel, die sich zuverlässig aus der Stellung ablesen lassen: das
- * Endspiel nach dem Material, das Mittelspiel nach der Bauernstruktur und wenigen Merkmalen
- * (Rochaden, Läufer).
+ * Typen des Endspiels, die sich zuverlässig aus der Stellung ablesen lassen: nach dem Material.
+ * Das Mittelspiel nach der Bauernstruktur steht in mittelspieltypen.ts, die Merkmale des
+ * Endspiels (Mehrbauer, Freibauer, Opposition) in endspielmerkmale.ts.
  *
  * Rolle im Gesamtbild: Wunsch des Autors (6.11.2026, Q15-1): Karten für Mittel- und Endspiel wie
- * die Eröffnungskarte, dort, wo die Phase beginnt. Nur Einordnungen, die eine Rechnung sicher
- * trifft; Pläne („Angriff am Damenflügel“) bleiben weg, weil sie sich nicht zuverlässig ablesen
- * lassen. Reine Funktionen; die Auswertung zeigt das Ergebnis als Karte.
- * Abhängigkeiten: chessops (Board, SquareSet).
- * Buchbezug: Kapitel 5 (Bauernstruktur als Skelett der Stellung), Kapitel 8 bis 10 (Endspiele nach
- * Material: Bauern-, Turm-, Leichtfiguren- und Damenendspiele).
+ * die Eröffnungskarte, dort, wo die Phase beginnt (ui/komponenten/auswertung, spiel/phasenkarte.ts).
+ * Nur Einordnungen, die eine Rechnung sicher trifft; Pläne („Angriff am Damenflügel“) bleiben weg,
+ * wo sie sich nicht zuverlässig ablesen lassen. Reine Funktionen.
+ * Schachliche Prüfung (4.12.2026): Bis dahin hieß jedes Endspiel nur mit Türmen „Turmendspiel“,
+ * auch Turm gegen nichts; zwei Läufer gegen einen hießen „gleichfarbige Läufer“, Turm und Läufer
+ * gegen Turm und Springer „Turm gegen Leichtfigur“. Jetzt verlangen die reinen Typen gleiches
+ * Material je Figurenart; Turm gegen Leichtfigur und „Qualität mehr“ sind eigene Typen, alles
+ * andere ist „gemischt“ (die Karte zeigt dann die allgemeinen Endspielregeln).
+ * Abhängigkeiten: chessops (Board).
+ * Buchbezug: Kapitel 8 (Endspiel-Fundament: Bauernendspiele, sechs goldene Endspielregeln),
+ * Kapitel 9 (Turmendspiele, Läufer- und Springerendspiele, Turm gegen Läufer), Kapitel 1
+ * (Qualität: Turm gegen Leichtfigur).
  */
 import type { Board } from "chessops/board";
 import type { Color, Role, Square } from "chessops/types";
 import { parseSquare, squareFile, squareRank } from "chessops/util";
 
-/** Endspieltypen nach Material (ohne Könige). */
+/** Endspieltypen nach Material (ohne Könige und Bauern). */
 export type Endspieltyp =
   | "bauern"
   | "turm"
@@ -24,190 +30,114 @@ export type Endspieltyp =
   | "laeuferUngleich"
   | "springer"
   | "laeuferSpringer"
+  | "leichtfiguren"
   | "turmLeichtfigur"
+  | "qualitaet"
   | "gemischt";
 
-/** Mittelspielmerkmale nach Bauernstruktur und Figuren. */
-export type Mittelspielmerkmal =
-  | "isolani"
-  | "haengendeBauern"
-  | "karlsbad"
-  | "maroczy"
-  | "igel"
-  | "stonewall"
-  | "franzoesischeKette"
-  | "koenigsindischeKette"
-  | "entgegengesetzteRochaden"
-  | "ungleichfarbigeLaeufer"
-  | "laeuferpaar";
-
-const FARBEN: readonly Color[] = ["white", "black"];
+export const FARBEN: readonly Color[] = ["white", "black"];
 const FIGUREN: readonly Role[] = ["knight", "bishop", "rook", "queen"];
-/** Linien a bis h als Zahlen 0 bis 7 (chessops). */
-const LINIE_C = 2;
-const LINIE_D = 3;
-const LINIE_E = 4;
-const LINIE_B = 1;
-/** König auf diesen Linien: Damenflügel (a bis c) bzw. Königsflügel (g, h). */
-const DAMENFLUEGEL_BIS = 2;
-const KOENIGSFLUEGEL_AB = 6;
+const LEICHTFIGUREN: readonly Role[] = ["knight", "bishop"];
 
 /** Wie viele Figuren einer Art eine Seite hat. */
-function anzahl(brett: Board, farbe: Color, rolle: Role): number {
+export function anzahl(brett: Board, farbe: Color, rolle: Role): number {
   return brett.pieces(farbe, rolle).size();
 }
 
 /** Steht ein Bauer der Farbe auf dem Feld („d4“)? */
-function bauer(brett: Board, farbe: Color, feld: string): boolean {
+export function bauer(brett: Board, farbe: Color, feld: string): boolean {
   const f = parseSquare(feld);
   return f !== undefined && brett.pieces(farbe, "pawn").has(f);
 }
 
 /** Hat die Farbe Bauern auf dieser Linie (0 = a)? */
-function aufLinie(brett: Board, farbe: Color, linie: number): boolean {
+export function aufLinie(brett: Board, farbe: Color, linie: number): boolean {
   for (const f of brett.pieces(farbe, "pawn")) if (squareFile(f) === linie) return true;
   return false;
 }
 
-/** Die Feldfarbe (0 dunkel, 1 hell) eines Läufers. */
+/** Die Feldfarbe (0 dunkel, 1 hell) eines Feldes. */
 function feldfarbe(feld: Square): number {
   return (squareFile(feld) + squareRank(feld)) % 2;
 }
 
 /** Feldfarben der Läufer einer Seite. */
-function laeuferfarben(brett: Board, farbe: Color): number[] {
+export function laeuferfarben(brett: Board, farbe: Color): number[] {
   return [...brett.pieces(farbe, "bishop")].map(feldfarbe);
 }
 
-/** Je Seite: welche Figurenarten (ohne Bauern und König) sie hat. */
-function figurenarten(brett: Board): Set<Role> {
-  const arten = new Set<Role>();
-  for (const farbe of FARBEN)
-    for (const rolle of FIGUREN) if (anzahl(brett, farbe, rolle) > 0) arten.add(rolle);
-  return arten;
+/** Zahl der Figuren einer Seite aus den genannten Arten. */
+function summe(brett: Board, farbe: Color, rollen: readonly Role[]): number {
+  return rollen.reduce((s, r) => s + anzahl(brett, farbe, r), 0);
+}
+
+/** Haben beide Seiten von jeder Figurenart gleich viele? */
+function gleichesMaterial(brett: Board): boolean {
+  return FIGUREN.every((r) => anzahl(brett, "white", r) === anzahl(brett, "black", r));
+}
+
+/** Haben nur Figuren dieser Arten auf dem Brett (beide Seiten zusammen)? */
+function nurArten(brett: Board, erlaubt: readonly Role[]): boolean {
+  return FIGUREN.every(
+    (r) => erlaubt.includes(r) || summe(brett, "white", [r]) + summe(brett, "black", [r]) === 0,
+  );
 }
 
 /**
- * Der Endspieltyp nach Material. Beispiel: nur Türme und Bauern → „turm“; je ein Läufer auf
- * verschiedenen Feldfarben → „laeuferUngleich“.
- * Sonderfall: Mehrere Figurenarten ohne klare Gruppe → „gemischt“.
+ * Die Seite mit der Qualität mehr: ein Turm mehr und eine Leichtfigur weniger, Damen gleich.
+ * Regel: Kapitel 1, Qualität (Turm gegen Leichtfigur). Beispiel: T+L gegen L+L → Weiß.
+ */
+export function qualitaetMehr(brett: Board): Color | null {
+  for (const [a, b] of [
+    ["white", "black"],
+    ["black", "white"],
+  ] as const) {
+    const turm = anzahl(brett, a, "rook") === anzahl(brett, b, "rook") + 1;
+    const leicht = summe(brett, a, LEICHTFIGUREN) + 1 === summe(brett, b, LEICHTFIGUREN);
+    const dame = anzahl(brett, a, "queen") === anzahl(brett, b, "queen");
+    if (turm && leicht && dame) return a;
+  }
+  return null;
+}
+
+/** Endspiele nur mit Leichtfiguren: Läufer gleich/ungleich, Springer, Läufer gegen Springer. */
+function leichtfigurentyp(brett: Board): Endspieltyp {
+  const [w = [], s = []] = FARBEN.map((f) => laeuferfarben(brett, f));
+  const springer = FARBEN.map((f) => anzahl(brett, f, "knight"));
+  const einzeln = FARBEN.every((f) => summe(brett, f, LEICHTFIGUREN) === 1);
+  if (einzeln && w.length === 1 && s.length === 1)
+    return w[0] === s[0] ? "laeuferGleich" : "laeuferUngleich";
+  if (einzeln && springer[0] === 1 && springer[1] === 1) return "springer";
+  if (einzeln) return "laeuferSpringer";
+  const gleichViele = summe(brett, "white", LEICHTFIGUREN) === summe(brett, "black", LEICHTFIGUREN);
+  return gleichViele ? "leichtfiguren" : "gemischt";
+}
+
+/** Turm gegen Leichtfigur: eine Seite nur ein Turm, die andere nur eine Leichtfigur. */
+function turmGegenLeichtfigur(brett: Board): boolean {
+  const nurTurm = (f: Color) =>
+    anzahl(brett, f, "rook") === 1 && summe(brett, f, ["knight", "bishop", "queen"]) === 0;
+  const nurLeicht = (f: Color) =>
+    summe(brett, f, LEICHTFIGUREN) === 1 && summe(brett, f, ["rook", "queen"]) === 0;
+  return (nurTurm("white") && nurLeicht("black")) || (nurTurm("black") && nurLeicht("white"));
+}
+
+/**
+ * Der Endspieltyp nach Material.
+ * Eingabe: Brett. Ausgabe: Typ; die reinen Typen verlangen gleiches Material je Figurenart.
+ * Beispiel: nur Türme und Bauern, je ein Turm → „turm“ (Kapitel 9); je ein Läufer auf
+ * verschiedenen Feldfarben → „laeuferUngleich“ (Abb. 9.35); Turm gegen Läufer → „turmLeichtfigur“
+ * (Kapitel 9, Turm gegen Läufer).
+ * Sonderfall: Ungleiches Material ohne eigenen Typ (Turm gegen nichts, Dame und Turm gegen Dame)
+ * → „gemischt“.
  */
 export function endspieltyp(brett: Board): Endspieltyp {
-  const arten = figurenarten(brett);
-  if (arten.size === 0) return "bauern";
-  const nur = (...r: Role[]) => [...arten].every((a) => r.includes(a));
-  if (nur("rook")) return "turm";
-  if (nur("queen")) return "dame";
-  if (nur("bishop")) {
-    const [w, s] = FARBEN.map((f) => laeuferfarben(brett, f));
-    const eins = w?.length === 1 && s?.length === 1;
-    return eins && w[0] !== s[0] ? "laeuferUngleich" : "laeuferGleich";
-  }
-  if (nur("knight")) return "springer";
-  if (nur("bishop", "knight")) return "laeuferSpringer";
-  if (nur("rook", "bishop", "knight") && arten.has("rook")) return "turmLeichtfigur";
+  if (nurArten(brett, [])) return "bauern";
+  if (turmGegenLeichtfigur(brett)) return "turmLeichtfigur";
+  if (qualitaetMehr(brett)) return "qualitaet";
+  if (nurArten(brett, LEICHTFIGUREN)) return leichtfigurentyp(brett);
+  if (!gleichesMaterial(brett)) return "gemischt";
+  if (nurArten(brett, ["rook"])) return "turm";
+  if (nurArten(brett, ["queen"])) return "dame";
   return "gemischt";
-}
-
-/** Isolani: d-Bauer ohne Bauern auf c- und e-Linie derselben Seite. */
-function isolani(brett: Board, farbe: Color): boolean {
-  return (
-    aufLinie(brett, farbe, LINIE_D) &&
-    !aufLinie(brett, farbe, LINIE_C) &&
-    !aufLinie(brett, farbe, LINIE_E)
-  );
-}
-
-/** Hängende Bauern: c- und d-Bauer nebeneinander, ohne b- und e-Bauern. */
-function haengend(brett: Board, farbe: Color): boolean {
-  const reihe = farbe === "white" ? "4" : "5";
-  return (
-    bauer(brett, farbe, `c${reihe}`) &&
-    bauer(brett, farbe, `d${reihe}`) &&
-    !aufLinie(brett, farbe, LINIE_B) &&
-    !aufLinie(brett, farbe, LINIE_E)
-  );
-}
-
-/** Feste Muster aus Bauernfeldern beider Seiten. */
-const MUSTER: readonly {
-  readonly merkmal: Mittelspielmerkmal;
-  readonly passt: (b: Board) => boolean;
-}[] = [
-  {
-    merkmal: "karlsbad",
-    passt: (b) =>
-      bauer(b, "white", "d4") &&
-      bauer(b, "black", "d5") &&
-      bauer(b, "black", "c6") &&
-      !aufLinie(b, "white", LINIE_C) &&
-      !aufLinie(b, "black", LINIE_E),
-  },
-  {
-    merkmal: "maroczy",
-    passt: (b) =>
-      bauer(b, "white", "c4") &&
-      bauer(b, "white", "e4") &&
-      !aufLinie(b, "white", LINIE_D) &&
-      !aufLinie(b, "black", LINIE_C),
-  },
-  {
-    merkmal: "igel",
-    passt: (b) =>
-      ["a6", "b6", "d6", "e6"].every((f) => bauer(b, "black", f)) && !aufLinie(b, "black", LINIE_C),
-  },
-  {
-    merkmal: "stonewall",
-    passt: (b) =>
-      ["c3", "d4", "e3", "f4"].every((f) => bauer(b, "white", f)) ||
-      ["c6", "d5", "e6", "f5"].every((f) => bauer(b, "black", f)),
-  },
-  {
-    merkmal: "franzoesischeKette",
-    passt: (b) =>
-      ["d4", "e5"].every((f) => bauer(b, "white", f)) &&
-      ["d5", "e6"].every((f) => bauer(b, "black", f)),
-  },
-  {
-    merkmal: "koenigsindischeKette",
-    passt: (b) =>
-      ["d5", "e4"].every((f) => bauer(b, "white", f)) &&
-      ["d6", "e5"].every((f) => bauer(b, "black", f)),
-  },
-];
-
-/** Stehen die Könige auf verschiedenen Flügeln (einer a bis c, der andere g oder h)? */
-function entgegengesetzt(brett: Board): boolean {
-  const linien = FARBEN.map((f) => {
-    const k = brett.kingOf(f);
-    return k === undefined ? null : squareFile(k);
-  });
-  const [w, s] = linien;
-  if (w === null || s === null || w === undefined || s === undefined) return false;
-  const dame = (l: number) => l <= DAMENFLUEGEL_BIS;
-  const koenig = (l: number) => l >= KOENIGSFLUEGEL_AB;
-  return (dame(w) && koenig(s)) || (koenig(w) && dame(s));
-}
-
-/** Läufermerkmale: ungleichfarbige Einzelläufer, oder eine Seite mit Läuferpaar gegen keins. */
-function laeufermerkmale(brett: Board): Mittelspielmerkmal[] {
-  const [w = [], s = []] = FARBEN.map((f) => laeuferfarben(brett, f));
-  const ergebnis: Mittelspielmerkmal[] = [];
-  if (w.length === 1 && s.length === 1 && w[0] !== s[0]) ergebnis.push("ungleichfarbigeLaeufer");
-  if ((w.length === 2) !== (s.length === 2)) ergebnis.push("laeuferpaar");
-  return ergebnis;
-}
-
-/**
- * Die Merkmale einer Mittelspielstellung, in fester Reihenfolge.
- * Beispiel: Damengambit, Abtauschvariante (W d4, S c6 d5, ohne weißen c- und schwarzen e-Bauern)
- * → „karlsbad“. Sonderfall: keine passende Struktur → leere Liste (die Karte entfällt).
- */
-export function mittelspielmerkmale(brett: Board): Mittelspielmerkmal[] {
-  const ergebnis: Mittelspielmerkmal[] = [];
-  if (FARBEN.some((f) => isolani(brett, f))) ergebnis.push("isolani");
-  if (FARBEN.some((f) => haengend(brett, f))) ergebnis.push("haengendeBauern");
-  for (const m of MUSTER) if (m.passt(brett)) ergebnis.push(m.merkmal);
-  if (entgegengesetzt(brett)) ergebnis.push("entgegengesetzteRochaden");
-  return [...ergebnis, ...laeufermerkmale(brett)];
 }

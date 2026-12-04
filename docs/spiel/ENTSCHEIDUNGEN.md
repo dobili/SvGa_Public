@@ -1823,3 +1823,9 @@ Leser eine Sicherung ohne Schach-Abenteuer ein (etwa eine ältere), verschwanden
 ohne Hinweis. Die Rückfrage nennt das jetzt in einem eigenen Satz in Warnfarbe, wenn auf dem Gerät
 ein Abenteuer liegt und der Sicherung eines fehlt. Kein Zusammenführen: Einspielen ersetzt weiter
 alles, wie die Erklärung sagt.
+
+4.12.2026, Version 0.3.96, Nebelschach gibt Stockfish nur gültige Stellungen (Bericht des
+Schach-App-Chats): Der vermutete fremde König konnte in der Sichtstellung auf einem Feld stehen,
+das die Seite am Zug angreift (verdeckte Figuren fehlen, Bauern sehen leere Schrägfelder nicht).
+Jetzt kommt er dann auf das nächste freie, nicht angegriffene Feld (abenteuer/varianten/nebel.ts,
+sicheresFeld). Der Bot rechnet weiter nur mit dem, was er sieht.

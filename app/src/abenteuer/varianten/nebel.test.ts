@@ -64,6 +64,16 @@ describe("Nebel: Sicht und Ende", () => {
     expect(v.brett.has(feld("h7"))).toBe(false);
     expect(v.brett.get(feld("e8"))?.role).toBe("king");
   });
+
+  it("setzt den vermuteten König nie auf ein angegriffenes Feld (gültige Stellung für die Engine)", () => {
+    // Schwarzer König in Wahrheit auf h8, zuletzt auf e8 gesehen. Der Bauer d7 greift e8 an, sieht
+    // es aber nicht (leeres Schrägfeld); auf e8 stünde der König im Schach der Seite am Zug.
+    const s = ausFen("7k/3P4/8/8/8/8/8/6K1 w - - 0 1");
+    const v = sichtstellung(s, "white", feld("e8"));
+    expect(v.brett.get(feld("e8"))).toBeUndefined();
+    const koenig = v.brett.kingOf("black");
+    expect([feld("e7"), feld("f7"), feld("d8"), feld("f8")]).toContain(koenig);
+  });
 });
 
 describe("Nebelbot", () => {

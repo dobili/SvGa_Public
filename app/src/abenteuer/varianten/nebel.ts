@@ -12,10 +12,11 @@
  * ist, und schräg nur, wo er schlagen kann (auch en passant). Patt (kein Zug) ist remis, ebenso
  * fünfzig Züge ohne Bauernzug und Schlag.
  */
+import { attacks } from "chessops/attacks";
 import { Board } from "chessops/board";
 import { SquareSet } from "chessops/squareSet";
 import type { Color, Square } from "chessops/types";
-import { opposite } from "chessops/util";
+import { opposite, squareFile, squareRank } from "chessops/util";
 import {
   ausFen,
   freizuege,
@@ -119,11 +120,46 @@ export function sichtstellung(s: Freistellung, farbe: Color, koenigVermutet: Squ
   }
   const fremd = opposite(farbe);
   const wahr = s.brett.kingOf(fremd);
-  const koenigFeld = sichtbar.has(wahr ?? -1) || brett.has(koenigVermutet) ? wahr : koenigVermutet;
+  const gewuenscht = sichtbar.has(wahr ?? -1) || brett.has(koenigVermutet) ? wahr : koenigVermutet;
+  const koenigFeld = gewuenscht === undefined ? undefined : sicheresFeld(brett, farbe, gewuenscht);
   if (koenigFeld !== undefined) brett.set(koenigFeld, { color: fremd, role: "king" });
   const rochaden = s.rochaden.intersect(SquareSet.backrank(farbe));
   const ep = s.enPassant !== undefined && sichtbar.has(s.enPassant) ? s.enPassant : undefined;
   return mitEnPassant({ ...s, brett, rochaden }, ep);
+}
+
+/** Alle Felder, die `farbe` auf diesem Brett angreift (eigener König eingeschlossen). */
+function angegriffen(brett: Board, farbe: Color): SquareSet {
+  let felder = SquareSet.empty();
+  for (const feld of brett[farbe]) {
+    const figur = brett.get(feld);
+    if (figur) felder = felder.union(attacks(figur, feld, brett.occupied));
+  }
+  return felder;
+}
+
+/**
+ * Ein Feld für den vermuteten fremden König, das `farbe` (am Zug) nicht angreift (Bericht des
+ * Schach-App-Chats, 4.12.2026): Sonst stünde er im Schach der Seite am Zug, und Stockfish bekäme
+ * eine ungültige Stellung. Das kommt vor, weil die Sicht verdeckte Figuren weglässt (Linien
+ * scheinen offen) und Bauern ein leeres Schrägfeld nicht sehen. Wunschfeld, sonst das nächste
+ * freie, sichere Feld; gibt es keines, bleibt das Wunschfeld.
+ * Beispiel: vermutet e8, weißer Turm auf e1 bei verdeckter Figur auf e5 → d8 oder f8.
+ */
+function sicheresFeld(brett: Board, farbe: Color, wunsch: Square): Square {
+  const gefaehrlich = angegriffen(brett, farbe);
+  if (!gefaehrlich.has(wunsch)) return wunsch;
+  const frei = SquareSet.full().diff(brett.occupied).diff(gefaehrlich);
+  let bestes: Square | undefined;
+  let abstand = Infinity;
+  for (const feld of frei) {
+    const d = Math.max(
+      Math.abs(squareFile(feld) - squareFile(wunsch)),
+      Math.abs(squareRank(feld) - squareRank(wunsch)),
+    );
+    if (d < abstand) [bestes, abstand] = [feld, d];
+  }
+  return bestes ?? wunsch;
 }
 
 /** Wo `farbe` den fremden König jetzt vermutet: sichtbar → sein Feld, sonst wie bisher. */

@@ -15,6 +15,7 @@ import {
   zieheImNotmodus,
 } from "./notmodus";
 import { leserzug, neuePartie, type Partie, type Partiezug } from "./partie";
+import { halte } from "./uhr";
 
 const GRUNDSTELLUNG = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 const NACH_E4 = "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1";
@@ -50,6 +51,12 @@ function nachE4(restBotMs: number): Partie {
     seitMs: 0,
   };
   return { ...gezogen, uhr };
+}
+
+/** Dieselbe Partie mit angehaltener Uhr (App im Hintergrund, seit Zeitpunkt 0). */
+function angehalten(p: Partie): Partie {
+  if (!p.uhr) throw new Error("Uhr fehlt");
+  return { ...p, uhr: halte(p.uhr, 0) };
 }
 
 const E5: Partiezug = { san: "e5", von: "engine", quelle: "engine", fehler: null, verlust: 0 };
@@ -106,6 +113,33 @@ describe("Notmodus", () => {
   it("Vorzug kostet eine Zehntelsekunde, egal wie lange die App rechnet", () => {
     const p = zieheImNotmodus(nachE4(3000), E5, 7000, false);
     expect(p?.uhr?.restMs.black).toBe(3000 - VORZUG_MS + ZUSCHLAG);
+  });
+
+  // Zieht der Bot im Hintergrund (Uhr angehalten), gilt dieselbe Uhr wie sonst; die Uhr des
+  // Lesers bleibt danach stehen. Regel: Kapitel 12, Zeiteinteilung (Fischer-Uhr mit Zuschlag).
+  it("Eintritt bei angehaltener Uhr: eine Sekunde plus Zuschlag, Uhr bleibt stehen", () => {
+    const p = zieheImNotmodus(angehalten(nachE4(3000)), E5, 5000, true, false);
+    expect(p?.uhr?.restMs.black).toBe(NOTMODUS_REST_MS + ZUSCHLAG);
+    expect(p?.uhr?.laeuft).toBeNull();
+  });
+
+  it("Vorzug bei angehaltener Uhr kostet ebenfalls eine Zehntelsekunde", () => {
+    const p = zieheImNotmodus(angehalten(nachE4(3000)), E5, 7000, false, false);
+    expect(p?.uhr?.restMs.black).toBe(3000 - VORZUG_MS + ZUSCHLAG);
+    expect(p?.uhr?.laeuft).toBeNull();
+  });
+
+  it("Vorzug bei angehaltener Uhr ohne Zeit dafür: die Zeit ist um", () => {
+    const p = zieheImNotmodus(angehalten(nachE4(VORZUG_MS)), E5, 500, false, false);
+    expect(p?.ende).toEqual({ art: "zeit", sieger: "white" });
+  });
+
+  it("vor dem ersten Zug der Partie steht die Uhr noch: nichts wird abgezogen", () => {
+    const p = angehalten(nachE4(3000));
+    const ohneZug = { ...p, zuege: [] };
+    const start = { ...ohneZug, einstellung: { ...p.einstellung, startFen: NACH_E4 } };
+    const danach = zieheImNotmodus(start, E5, 500, false);
+    expect(danach?.uhr?.restMs.black).toBe(3000);
   });
 
   it("ohne Zeit für einen Vorzug oder ohne passenden Vorzug ist die Zeit um", () => {

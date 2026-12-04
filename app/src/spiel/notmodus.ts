@@ -13,12 +13,13 @@
  * Die App (ui/komponenten/usePartie.ts) und die Messung (engine/stufen.messung.ts) nutzen
  * dieselben Funktionen.
  * Abhängigkeiten: engine/spielbewerter.ts, engine/engineDienst.ts (Typ), spiel/partie.ts,
- * spiel/ablauf.ts, spiel/uhr.ts, spiel/zuege.ts.
+ * spiel/ablauf.ts, spiel/botzeit.ts, spiel/uhr.ts, spiel/zuege.ts.
  */
 import type { Color } from "chessops/types";
 import type { Staerke } from "../engine/engineDienst";
 import type { Spielbewerter } from "../engine/spielbewerter";
 import { zieheMitUhr } from "./ablauf";
+import { botzeitZaehlt } from "./botzeit";
 import { amZug, mitUhr, zeitUeberschritten, type Partie, type Partiezug } from "./partie";
 import { halte } from "./uhr";
 import { fenNach, uciZuSan } from "./zuege";
@@ -105,9 +106,15 @@ export async function waehleVorzug(
  * Spielt den Zug des Bots mit der Uhr des Notmodus.
  *
  * Eintritt: Die Uhr des Bots steht danach auf einer Sekunde (plus Zuschlag), statt dass er auf
- * Zeit verliert; hatte er weniger, bleibt es bei seiner Restzeit. Vorzug: Er verbraucht eine Zehntelsekunde von der Zeit, die er zu Beginn seines
- * Zuges hatte (Rechenzeit der App zählt nicht); hat er nicht mehr, ist seine Zeit um.
- * Ausgabe: neue Partie oder null, wenn der Zug nicht geht. Ohne laufende Uhr wie zieheMitUhr.
+ * Zeit verliert; hatte er weniger, bleibt es bei seiner Restzeit. Vorzug: Er verbraucht eine
+ * Zehntelsekunde von der Zeit, die er zu Beginn seines Zuges hatte (Rechenzeit der App zählt
+ * nicht); hat er nicht mehr, ist seine Zeit um.
+ * Warum auch bei angehaltener Uhr (App im Hintergrund): wie bei der Bedenkzeit außerhalb des
+ * Notmodus (spiel/botzeit.ts, botzeitZaehlt); sonst kostete ihn ein Zug im Hintergrund nichts.
+ * Die Uhr des Lesers bleibt danach angehalten, solange die App nicht sichtbar ist (zieheMitUhr).
+ * Ausgabe: neue Partie oder null, wenn der Zug nicht geht. Ohne Uhr oder vor dem ersten Zug der
+ * Partie wie zieheMitUhr.
+ * Beispiel: 3 + 2, Vorzug mit 3,0 s, App im Hintergrund → 2,9 s und der Zuschlag, also 4,9 s.
  */
 export function zieheImNotmodus(
   partie: Partie,
@@ -118,18 +125,22 @@ export function zieheImNotmodus(
 ): Partie | null {
   const uhr = partie.uhr;
   const gezogen: Color = amZug(partie);
-  if (!uhr || uhr.laeuft !== gezogen) return zieheMitUhr(partie, zug, jetztMs, appSichtbar);
+  if (!uhr || !botzeitZaehlt(partie, gezogen)) {
+    return zieheMitUhr(partie, zug, jetztMs, appSichtbar);
+  }
   if (eintritt) {
     const gestellt = {
       ...uhr,
       // Höchstens eine Sekunde: Mit weniger Zeit (etwa nach einem Neuladen, das den Plan
       // verliert) gewänne der Bot sonst Zeit (Befund der Engine-Prüfung, 4.12.2026).
       restMs: { ...uhr.restMs, [gezogen]: Math.min(uhr.restMs[gezogen], NOTMODUS_REST_MS) },
+      laeuft: gezogen,
       seitMs: jetztMs,
     };
     return zieheMitUhr(mitUhr(partie, gestellt), zug, jetztMs, appSichtbar);
   }
-  const simuliert = { ...uhr, seitMs: jetztMs - VORZUG_MS };
+  // Angehalten oder laufend: Die Uhr des Bots läuft rechnerisch die Zehntelsekunde bis jetzt.
+  const simuliert = { ...uhr, laeuft: gezogen, seitMs: jetztMs - VORZUG_MS };
   if (uhr.restMs[gezogen] <= VORZUG_MS) {
     return mitUhr(zeitUeberschritten(partie, gezogen), halte(simuliert, jetztMs));
   }

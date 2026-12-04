@@ -143,14 +143,16 @@ export function botBedenkzeit(
 }
 
 /**
- * Zählt die Bedenkzeit des Bots auf seiner Uhr? Ja, wenn seine Uhr läuft, und auch, wenn sie nur
- * angehalten ist (App im Hintergrund, Bildschirm verlassen, Dialog). Nein ohne Uhr, ohne
- * simulierte Bedenkzeit, vor dem ersten Zug der Partie (die Uhr ist noch nicht gestartet) und wenn
- * die Uhr der Gegenseite läuft.
+ * Zählt die Zeit eines Botzuges auf seiner Uhr (simulierte Bedenkzeit, auch die Zehntelsekunde
+ * eines Vorzugs im Notmodus, spiel/notmodus.ts)?
+ * Ja, wenn seine Uhr läuft, und auch, wenn sie nur angehalten ist (App im Hintergrund, Bildschirm
+ * verlassen, Dialog): Die Bedenkzeit gehört zum Zug, nicht zur Uhrzeit. Nein ohne Uhr, vor dem
+ * ersten Zug der Partie (die Uhr ist noch nicht gestartet) und wenn die Uhr der Gegenseite läuft.
+ * Beispiel: 1. e4 gespielt, App im Hintergrund (Uhr steht), Schwarz zieht → true.
  */
-function bedenkzeitZaehlt(partie: Partie, bedenkMs: number | null, gezogen: Color): boolean {
+export function botzeitZaehlt(partie: Partie, gezogen: Color): boolean {
   const uhr = partie.uhr;
-  if (bedenkMs === null || !uhr) return false;
+  if (!uhr) return false;
   if (uhr.laeuft === null) return partie.zuege.length > 0;
   return uhr.laeuft === gezogen;
 }
@@ -177,7 +179,7 @@ export function zieheBotMitUhr(
 ): Partie | null {
   const uhr = partie.uhr;
   const gezogen: Color = amZug(partie);
-  if (!uhr || bedenkMs === null || !bedenkzeitZaehlt(partie, bedenkMs, gezogen)) {
+  if (!uhr || bedenkMs === null || !botzeitZaehlt(partie, gezogen)) {
     return zieheMitUhr(partie, zug, jetztMs, appSichtbar);
   }
   // Angehaltene Uhr: restMs ist die Restzeit jetzt; laufende: die Restzeit bei seitMs. In beiden

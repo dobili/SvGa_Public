@@ -40,6 +40,16 @@ function heute(seite: Page): Promise<string> {
   });
 }
 
+/**
+ * Kennungen echter Taktikaufgaben (Trainerdaten). Karten ohne Aufgabe zählen seit der
+ * Trainer-Prüfung (4.12.2026) nicht mehr als fällig.
+ */
+function taktikkennungen(anzahl: number): string[] {
+  const datei = new URL("../../public/daten/de/trainer/taktik.json", import.meta.url);
+  const daten = JSON.parse(readFileSync(datei, "utf-8")) as { aufgaben: { id: string }[] };
+  return daten.aufgaben.slice(0, anzahl).map((aufgabe) => aufgabe.id);
+}
+
 /** Alle Übungen der Kapitel als gelöst. */
 function geloesteUebungen(kapitel: readonly number[]) {
   const ergebnis: Record<string, unknown> = {};
@@ -124,9 +134,7 @@ test("Heute mitten im Buch, mit eigenem Ziel und mit 200 fälligen Karten (N2440
   await expect(kachel(page, "uebungen")).toContainText("Kapitel 3");
   // 200 fällige Karten: eine Portion von 20 statt der ganzen Dauer.
   const faellig = { kasten: 1, faellig: GESTERN, verlauf: [] };
-  const karten = Object.fromEntries(
-    Array.from({ length: 200 }, (_, i) => [`taktik:t-${i}`, faellig]),
-  );
+  const karten = Object.fromEntries(taktikkennungen(200).map((id) => [`taktik:${id}`, faellig]));
   await setzeDaten(page, { ziele: { angeheftet: [] }, karten });
   const gross = karte(page).getByTestId("heute-vorschlag");
   await expect(gross).toContainText("200 fällig · 20 in etwa 14 Min");

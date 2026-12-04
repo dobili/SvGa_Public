@@ -9,7 +9,7 @@
  * Buchbezug: Kapitel 6, „Frage 3: Welche Figur bringe ich dorthin?“ (Abb. 6.16, freie Felder
  * zählen) und Abb. 6.20 (der Läufer c1 noch zu Hause).
  */
-import { t } from "../i18n/sprache";
+import { t, tZahl } from "../i18n/sprache";
 import { ROLLENBUCHSTABE } from "../schach/stellung";
 import type { Lapaufgabe, Lapfigur } from "./planbilanztrainer";
 
@@ -33,7 +33,7 @@ function grundGegen(lap: Lapfigur, deine: Lapfigur): string {
     return t("planuebung.lapGrund.leichtVorTurm", { lap: name(lap), deine: name(deine) });
   }
   if (lap.freie < deine.freie) {
-    return t("planuebung.lapGrund.weniger", {
+    return tZahl("planuebung.lapGrund.weniger", lap.freie, {
       lap: name(lap),
       n: lap.freie,
       deine: name(deine),

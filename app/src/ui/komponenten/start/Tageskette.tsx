@@ -9,7 +9,7 @@
  * steht hinter „Wochenziel?“. Vorlesehilfen hören je Tag „Montag: gelernt“ bzw. „noch nicht“.
  * Abhängigkeiten: training/wochenziel.ts, Speicher, i18n.
  */
-import { t, type Textschluessel } from "../../../i18n/sprache";
+import { t, type Textschluessel, tZahl } from "../../../i18n/sprache";
 import { aendere } from "../../../speicher/speicher";
 import {
   mitWochenziel,
@@ -64,7 +64,7 @@ export function Tageswahl({ aendern, fertig }: { aendern: boolean; fertig: () =>
             className={
               ziel === VORGESCHLAGENES_ZIEL ? "tageswahl-knopf vorschlag" : "tageswahl-knopf"
             }
-            aria-label={t("woche.tage", { n: ziel })}
+            aria-label={tZahl("woche.tage", ziel, { n: ziel })}
             onClick={() => waehle(ziel, fertig)}
           >
             {ziel}

@@ -9,12 +9,11 @@
  * Anzeige. Die Gratulation erscheint einmal je Gruppe (Merker auf dem Gerät, app/merker.ts) nach
  * dem Ende der Partie, die den letzten Bot der Stufe besiegt hat, und feiert mit Feuerwerk
  * (Feuerwerk.tsx) und Feierton (app/ton.ts).
- * Abhängigkeiten: app/blattstapel.ts, engine/gruppe.ts, engine/gegner.ts, gegnerportraet.ts, app/merker.ts,
+ * Abhängigkeiten: bausteine/useFeierdialog.ts, engine/gruppe.ts, engine/gegner.ts, gegnerportraet.ts, app/merker.ts,
  * app/ton.ts, app/einstellungen.ts, Feuerwerk.tsx, speicher, i18n, lucide-react.
  */
 import { Users } from "lucide-react";
-import { useEffect, useState, type CSSProperties } from "react";
-import { useZurueckSchliesst } from "../../../app/blattstapel";
+import { useEffect, useId, useState, type CSSProperties } from "react";
 import { liesMerker, schreibeMerker } from "../../../app/merker";
 import {
   freieGruppen,
@@ -28,6 +27,7 @@ import { t } from "../../../i18n/sprache";
 import type { Besiegte } from "../../../speicher/besiegt";
 import { MitInfo } from "../bausteine/InfoKnopf";
 import { Feuerwerk } from "../bausteine/Feuerwerk";
+import { useFeierdialog } from "../bausteine/useFeierdialog";
 import { useEinstellungen } from "../../../app/einstellungen";
 import { spieleKlang } from "../../../app/ton";
 import { useSpeicher } from "../../../speicher/speicher";
@@ -136,26 +136,30 @@ export function Gruppenfreischaltung({ gegnerBot }: { gegnerBot: string | null }
     merkeGratuliert([erste]);
     setzeGeschlossen([...geschlossen, erste]);
   };
-  // Die Zurück-Taste wirkt wie „Weiter“ (app/blattstapel.ts).
-  useZurueckSchliesst(erste !== undefined, weiter);
+  // Fokus auf „Weiter“, Tab bleibt in der Karte, Esc und Zurück-Taste wie „Weiter“ (Prüfung rv2,
+  // 12/2026: vorher ohne Namen und ohne Fokusführung).
+  const titelId = useId();
+  const { knopf, tasten } = useFeierdialog(erste === undefined ? null : String(erste), weiter);
   if (erste === undefined) return null;
   return (
     <div
       className="gruppen-gratulation"
       role="dialog"
       aria-modal="true"
+      aria-labelledby={titelId}
       data-testid="gruppen-gratulation"
+      onKeyDown={tasten}
     >
       <Feuerwerk />
       <Feierton />
       <div className="gruppen-gratulation-karte">
         <Users size={SYMBOL_GROSS} aria-hidden="true" className="gruppen-gratulation-symbol" />
-        <h2>{t("gruppe.gratulation.titel")}</h2>
+        <h2 id={titelId}>{t("gruppe.gratulation.titel")}</h2>
         <p>{t("gruppe.gratulation.text", { nummer: String(erste) })}</p>
         <span className="gruppen-gratulation-bild">
           <Gruppenbild stufe={erste} />
         </span>
-        <button type="button" className="knopf-haupt" onClick={weiter}>
+        <button ref={knopf} type="button" className="knopf-haupt" onClick={weiter}>
           {t("gruppe.gratulation.weiter")}
         </button>
       </div>

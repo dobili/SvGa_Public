@@ -14,7 +14,7 @@
  */
 import { Cpu, GitFork, Undo2 } from "lucide-react";
 import { Fragment, useEffect, useRef } from "react";
-import { sprache, t } from "../../../i18n/sprache";
+import { sprache, t, tZahl } from "../../../i18n/sprache";
 import {
   hauptvariantenAnteil,
   zeileDurch,
@@ -92,9 +92,9 @@ function Zugknopf({
 /** Gabel mit Zahl hinter einem Zug mit mehreren Fortsetzungen. */
 function Gabel({ anzahl }: { anzahl: number }) {
   return (
-    <span className="gabelmarke" title={t("varianten.abzweige", { anzahl })}>
+    <span className="gabelmarke" title={tZahl("varianten.abzweige", anzahl, { anzahl })}>
       <GitFork size={SYMBOL} aria-hidden="true" />
-      <span aria-label={t("varianten.abzweige", { anzahl })}>{anzahl}</span>
+      <span aria-label={tZahl("varianten.abzweige", anzahl, { anzahl })}>{anzahl}</span>
     </span>
   );
 }

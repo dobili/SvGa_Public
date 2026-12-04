@@ -8,7 +8,7 @@
  * Oben steht eine kurze Zeile mit Fragezeichen (Wunsch des Autors); dahinter die Erklärung, auch
  * dass auf dem iPhone App und Safari-Tab getrennte Speicher haben.
  * Die Zurück-Taste beantwortet die Rückfrage mit „Nein“ (app/blattstapel.ts).
- * Abhängigkeiten: app/blattstapel.ts, app/loeschen.ts, speicher/speicher.ts, Datensicherung, InfoKnopf, i18n.
+ * Abhängigkeiten: app/blattstapel.ts, bausteine/useRueckfrage.ts, app/loeschen.ts, speicher/speicher.ts, Datensicherung, InfoKnopf, i18n.
  */
 import { useState } from "react";
 import { useZurueckSchliesst } from "../../../app/blattstapel";
@@ -19,6 +19,7 @@ import { Datensicherung } from "./Datensicherung";
 import { MitInfo } from "../bausteine/InfoKnopf";
 import { Knopfsymbol } from "../bausteine/Knopfsymbol";
 import { Titelsymbol } from "../bausteine/Titelsymbol";
+import { useRueckfrage } from "../bausteine/useRueckfrage";
 
 type Stand = "ruhe" | "nachfrage" | "laeuft" | "fertig" | "teilweise";
 
@@ -47,6 +48,7 @@ function Anleitung() {
  */
 export function DatenLoeschen() {
   const [stand, setzeStand] = useState<Stand>("ruhe");
+  const { abbrechen, ausloeser } = useRueckfrage(stand === "nachfrage" ? "loeschen" : null);
   useZurueckSchliesst(stand === "nachfrage", () => setzeStand("ruhe"));
   const loesche = async () => {
     setzeStand("laeuft");
@@ -72,7 +74,12 @@ export function DatenLoeschen() {
       />
       <Datensicherung />
       {stand === "ruhe" && (
-        <button type="button" className="knopf-zweit" onClick={() => setzeStand("nachfrage")}>
+        <button
+          ref={ausloeser("loeschen")}
+          type="button"
+          className="knopf-zweit"
+          onClick={() => setzeStand("nachfrage")}
+        >
           <Knopfsymbol art="loeschen" />
           {t("loeschen.knopf")}
         </button>
@@ -85,7 +92,12 @@ export function DatenLoeschen() {
               <Knopfsymbol art="loeschen" />
               {t("loeschen.ja")}
             </button>
-            <button type="button" className="knopf-zweit" onClick={() => setzeStand("ruhe")}>
+            <button
+              ref={abbrechen}
+              type="button"
+              className="knopf-zweit"
+              onClick={() => setzeStand("ruhe")}
+            >
               {t("loeschen.nein")}
             </button>
           </div>

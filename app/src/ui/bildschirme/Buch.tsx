@@ -14,7 +14,7 @@ import { liesMerker } from "../../app/merker";
 import { useNavigation } from "../../app/navigationsKontext";
 import { findeAbbildung, type Fundergebnis } from "../../daten/finde";
 import { ladeIndex, type Datenverzeichnis } from "../../daten/laden";
-import { t } from "../../i18n/sprache";
+import { t, tZahl } from "../../i18n/sprache";
 import { kapitelfortschritt, type Anteil } from "../../speicher/fortschritt";
 import { useSpeicher } from "../../speicher/speicher";
 import { Kapitelnummer } from "../komponenten/kapitel/Kapitelnummer";
@@ -120,8 +120,11 @@ function Kapitelzusatz({
   const anteil = useGesehen(nummer, abbildungen);
   const text =
     anteil.erreicht > 0
-      ? t("buch.abbildungenGesehen", { gesehen: anteil.erreicht, anzahl: anteil.gesamt })
-      : t("buch.abbildungen", { anzahl: anteil.gesamt });
+      ? tZahl("buch.abbildungenGesehen", anteil.gesamt, {
+          gesehen: anteil.erreicht,
+          anzahl: anteil.gesamt,
+        })
+      : tZahl("buch.abbildungen", anteil.gesamt, { anzahl: anteil.gesamt });
   return (
     <span className="kapitel-zusatz">
       <span>

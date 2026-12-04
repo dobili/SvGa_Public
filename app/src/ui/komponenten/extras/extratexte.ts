@@ -28,7 +28,7 @@ const BEDINGUNGSTEXTE: {
   akt: (b) => t("extras.bedingung.akt", { akt: b.ab }),
   liga: (b) => t("extras.bedingung.liga", { liga: t(`themen.stufe.${b.stufe}`) }),
   dialog: (b) => textOderAllgemein(`extras.bedingung.dialog.${b.variable}`),
-  nadeln: (b) => t("extras.bedingung.nadeln", { anzahl: b.anzahl }),
+  nadeln: (b) => tZahl("extras.bedingung.nadeln", b.anzahl, { anzahl: b.anzahl }),
 };
 
 /**
@@ -47,12 +47,12 @@ function meisterschaftstext(b: Extract<Bedingung, { art: "meisterschaft" }>): st
   const stufe = t(`themen.stufe.${b.stufe}`);
   const trainer = b.praefix ? trainerZumThema(b.praefix) : null;
   return trainer
-    ? t("themen.bedingung.extraTrainer", {
+    ? tZahl("themen.bedingung.extraTrainer", b.anzahl, {
         anzahl: b.anzahl,
         stufe,
         trainer: t(`trainer.${trainer}.name`),
       })
-    : t("themen.bedingung.extra", { anzahl: b.anzahl, stufe });
+    : tZahl("themen.bedingung.extra", b.anzahl, { anzahl: b.anzahl, stufe });
 }
 
 /** Text einer Bedingung. Beispiel: { art: "stufe", ab: 5 } → „Ab Stufe 5“. */

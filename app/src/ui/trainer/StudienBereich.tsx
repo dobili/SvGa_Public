@@ -9,7 +9,7 @@
  */
 import { useState } from "react";
 import { ladeKapitel } from "../../daten/laden";
-import { t } from "../../i18n/sprache";
+import { t, tZahl } from "../../i18n/sprache";
 import type { Repertoireaufgabe as Aufgabe } from "../../training/repertoiretrainer";
 import { partienAus, studienAus, type Ratepartie } from "../../training/studientrainer";
 import { PARTIEQUELLEN, type Partiequelle } from "../../training/zusatzpartien";
@@ -70,7 +70,7 @@ function Studienrunde({ studien }: { studien: readonly Aufgabe[] }) {
         kennung="studien"
         testkennung="studien-wahl"
         start={{
-          zusatz: t("trainerstart.stellungen", { anzahl: studien.length }),
+          zusatz: tZahl("trainerstart.stellungen", studien.length, { anzahl: studien.length }),
           starte: () => setzeLaeuft(true),
         }}
       />

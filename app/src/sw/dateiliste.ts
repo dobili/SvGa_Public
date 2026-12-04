@@ -30,6 +30,11 @@ export interface Paketstand {
 const KERNSPRACHE = "de";
 /** Buch- und Trainerdaten einer Sprache: daten/<sprache>/… */
 const DATENORDNER = /^\/?daten\/([a-z]{2})\//;
+/**
+ * Bildschirmfotos der Werkzeuge in einer weiteren Sprache: bilder/werkzeuge/<sprache>/… (seit der
+ * Prüfung rv2, 12/2026; die deutschen liegen im Ordner selbst und gehören zum Kern).
+ */
+const WERKZEUGBILDER = /^\/?bilder\/werkzeuge\/([a-z]{2})\//;
 /** Sprachdatei der Oberfläche als eigener Baustein: assets/sprachpaket-<sprache>-<hash>.js */
 const SPRACHBAUSTEIN = /^\/?assets\/sprachpaket-([a-z]{2})-[\w-]+\.js$/;
 /**
@@ -48,11 +53,16 @@ export const PAKET_ABENTEUER = "abenteuer";
  * Eingabe: Pfad wie in der Dateiliste, mit oder ohne führenden Schrägstrich.
  * Ausgabe: Sprachcode des Pakets oder null für den Kern.
  * Beispiel: "daten/en/a1/kap01.json" → "en"; "assets/sprachpaket-en-Bx3f.js" → "en";
- * "daten/de/a1/kap01.json" → null; "daten/praxisbuch.json" → null (gilt für alle Sprachen).
+ * "bilder/werkzeuge/en/k1-zaehlen.webp" → "en"; "daten/de/a1/kap01.json" → null;
+ * "daten/praxisbuch.json" → null (gilt für alle Sprachen).
  */
 export function sprachpaketVon(pfad: string): string | null {
   if (ABENTEUERBAUSTEIN.test(pfad)) return PAKET_ABENTEUER;
-  const code = DATENORDNER.exec(pfad)?.[1] ?? SPRACHBAUSTEIN.exec(pfad)?.[1] ?? null;
+  const code =
+    DATENORDNER.exec(pfad)?.[1] ??
+    WERKZEUGBILDER.exec(pfad)?.[1] ??
+    SPRACHBAUSTEIN.exec(pfad)?.[1] ??
+    null;
   return code === KERNSPRACHE ? null : code;
 }
 

@@ -6,7 +6,7 @@
  * Wunsch des Autors zu Frage g: Varianten sind editierbar und löschbar; Löschen fragt einmal nach.
  * Texte speichern nach der Tipp-Pause (useVariantenspeicher.ts).
  * Die Zurück-Taste beantwortet die Nachfrage zum Löschen mit „Nein“ (app/blattstapel.ts).
- * Abhängigkeiten: app/blattstapel.ts, training/variationen.ts, spiel/variationspgn.ts, PgnTeilen.tsx, Blatt, i18n.
+ * Abhängigkeiten: app/blattstapel.ts, bausteine/useRueckfrage.ts, training/variationen.ts, spiel/variationspgn.ts, PgnTeilen.tsx, Blatt, i18n.
  */
 import { useState } from "react";
 import { useZurueckSchliesst } from "../../../app/blattstapel";
@@ -14,6 +14,7 @@ import { t } from "../../../i18n/sprache";
 import { KOMMENTAR_HOECHSTENS, TITEL_HOECHSTENS } from "../../../training/variationen";
 import { variationAlsPgn } from "../../../spiel/variationspgn";
 import { Knopfsymbol } from "../bausteine/Knopfsymbol";
+import { useRueckfrage } from "../bausteine/useRueckfrage";
 import { Blatt } from "../spielstart/Blatt";
 import { PgnTeilen } from "./PgnTeilen";
 import type { Variantenstand } from "./useVariante";
@@ -22,9 +23,15 @@ import type { Variantenstand } from "./useVariante";
 function Loeschen({ beiLoeschen }: { beiLoeschen: () => void }) {
   const [frage, setzeFrage] = useState(false);
   useZurueckSchliesst(frage, () => setzeFrage(false));
+  const { abbrechen, ausloeser } = useRueckfrage(frage ? "loeschen" : null);
   if (!frage) {
     return (
-      <button type="button" className="knopf-gefahr" onClick={() => setzeFrage(true)}>
+      <button
+        ref={ausloeser("loeschen")}
+        type="button"
+        className="knopf-gefahr"
+        onClick={() => setzeFrage(true)}
+      >
         <Knopfsymbol art="loeschen" />
         {t("varianten.loeschen")}
       </button>
@@ -37,7 +44,12 @@ function Loeschen({ beiLoeschen }: { beiLoeschen: () => void }) {
         <button type="button" className="knopf-gefahr" onClick={beiLoeschen}>
           {t("varianten.loeschenJa")}
         </button>
-        <button type="button" className="knopf-zweit" onClick={() => setzeFrage(false)}>
+        <button
+          ref={abbrechen}
+          type="button"
+          className="knopf-zweit"
+          onClick={() => setzeFrage(false)}
+        >
           {t("loeschen.nein")}
         </button>
       </div>

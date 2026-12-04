@@ -7,7 +7,7 @@
  * Eintrag ✎ und 🗑; beide öffnen dieses Blatt. „Bearbeiten“ ändert Name und Kommentar erst mit
  * „Speichern“ (nichts wird nebenbei gespeichert), „Löschen“ fragt einmal nach. Geschrieben wird
  * über `aendere` mit dem aktuellen Stand (Abgleich der Tabs, speicher.ts).
- * Abhängigkeiten: spielstart/Blatt.tsx, training/variationen.ts, speicher, i18n.
+ * Abhängigkeiten: spielstart/Blatt.tsx, bausteine/useRueckfrage.ts, training/variationen.ts, speicher, i18n.
  */
 import { useState } from "react";
 import { t } from "../../../i18n/sprache";
@@ -20,6 +20,7 @@ import {
   type Variation,
 } from "../../../training/variationen";
 import { Knopfsymbol } from "../bausteine/Knopfsymbol";
+import { useRueckfrage } from "../bausteine/useRueckfrage";
 import { Blatt } from "../spielstart/Blatt";
 
 /** Was das Blatt gerade zeigt. */
@@ -83,6 +84,8 @@ function Bearbeiten({ v, fertig }: { v: Variation; fertig: () => void }) {
 
 /** Die Nachfrage vor dem Löschen. */
 function Loeschfrage({ v, fertig }: { v: Variation; fertig: () => void }) {
+  // Fokus auf „Nein“; zurück gibt ihn das native Blatt (spielstart/Blatt.tsx) beim Schließen.
+  const { abbrechen } = useRueckfrage("loeschen");
   return (
     <div className="nachfrage" role="alertdialog" aria-label={t("varianten.loeschen")}>
       <p>{t("varianten.loeschenFrageTitel", { titel: v.titel || t("varianten.ohneTitel") })}</p>
@@ -98,7 +101,7 @@ function Loeschfrage({ v, fertig }: { v: Variation; fertig: () => void }) {
           <Knopfsymbol art="loeschen" />
           {t("varianten.loeschenJa")}
         </button>
-        <button type="button" className="knopf-zweit" onClick={fertig}>
+        <button ref={abbrechen} type="button" className="knopf-zweit" onClick={fertig}>
           {t("loeschen.nein")}
         </button>
       </div>

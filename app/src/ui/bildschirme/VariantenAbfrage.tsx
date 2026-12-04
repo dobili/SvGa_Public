@@ -14,7 +14,7 @@
 import type { Color } from "chessops/types";
 import { useMemo, useState } from "react";
 import { useNavigation } from "../../app/navigationsKontext";
-import { t } from "../../i18n/sprache";
+import { t, tZahl } from "../../i18n/sprache";
 import { fenAm, type Pfad } from "../../schach/variationsbaum";
 import { useSpeicher } from "../../speicher/speicher";
 import { variationenZu, type Variation } from "../../training/variationen";
@@ -108,7 +108,10 @@ function Ende({ ergebnis, nochmal }: { ergebnis: Abfrageergebnis; nochmal: () =>
     <section className="karte" data-testid="abfrage-ende">
       <h2 className="karte-titel">{t("variantenabfrage.ende")}</h2>
       <p>
-        {t("variantenabfrage.ergebnis", { richtig: ergebnis.richtig, anzahl: ergebnis.gefragt })}
+        {tZahl("variantenabfrage.ergebnis", ergebnis.gefragt, {
+          richtig: ergebnis.richtig,
+          anzahl: ergebnis.gefragt,
+        })}
       </p>
       <div className="knopfreihe">
         <button type="button" className="knopf-haupt" onClick={nochmal}>

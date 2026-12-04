@@ -14,7 +14,7 @@ import { useState } from "react";
 import { useNavigation } from "../../app/navigationsKontext";
 import { suche } from "../../daten/glossarsuche";
 import { ladeGlossar, type Abbildung, type Glossareintrag } from "../../daten/laden";
-import { t } from "../../i18n/sprache";
+import { t, tZahl } from "../../i18n/sprache";
 import { Kopfzeile } from "../komponenten/rahmen/Kopfzeile";
 import { Buchtext } from "../komponenten/abbildung/Unterschrift";
 import { useDaten } from "../komponenten/bausteine/useDaten";
@@ -83,7 +83,9 @@ function Suchtreffer({ treffer }: { treffer: readonly Glossareintrag[] }) {
   return (
     <section className="lexikon-seite">
       <p className="lexikon-leitwoerter" role="status">
-        <span>{t("nachschlagenneu.glossar.treffer", { anzahl: treffer.length })}</span>
+        <span>
+          {tZahl("nachschlagenneu.glossar.treffer", treffer.length, { anzahl: treffer.length })}
+        </span>
       </p>
       <Lexikonliste eintraege={treffer} bildZu={bildZu} />
     </section>

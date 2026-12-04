@@ -13,7 +13,7 @@
  */
 import { RotateCcw } from "lucide-react";
 import { Fragment, useCallback, useState } from "react";
-import { t } from "../../i18n/sprache";
+import { t, tZahl } from "../../i18n/sprache";
 import type { TrainerKennung } from "../../training/trainer";
 import { Fortschrittsbalken } from "../komponenten/bausteine/Fortschrittsbalken";
 import { Kombo } from "../komponenten/bausteine/Kombo";
@@ -64,8 +64,12 @@ function Ende({
   return (
     <section className="karte" data-testid="runde-ende">
       <h2 className="karte-titel">{t("trainer.rundeFertig")}</h2>
-      <p>{t("trainer.ergebnis", { richtig: runde.richtig, anzahl: runde.anzahl })}</p>
-      {runde.sekunden !== null && <p>{t("trainer.zeit", { sekunden: runde.sekunden })}</p>}
+      <p>
+        {tZahl("trainer.ergebnis", runde.anzahl, { richtig: runde.richtig, anzahl: runde.anzahl })}
+      </p>
+      {runde.sekunden !== null && (
+        <p>{tZahl("trainer.zeit", runde.sekunden, { sekunden: runde.sekunden })}</p>
+      )}
       {/* Gamifizierung G4: Meldungen der Pakete (Rekord, Fundstück …), je eine Zeile in nachDerRunde.ts. */}
       {NACH_DER_RUNDE.map(({ kennung: k, Meldung }) => (
         <Meldung key={k} ergebnis={ergebnis} />

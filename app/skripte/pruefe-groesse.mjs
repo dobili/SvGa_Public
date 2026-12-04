@@ -22,7 +22,8 @@ const OBERGRENZE_BYTES = OBERGRENZE_MB * 1024 * 1024;
 const BYTES_JE_MB = 1024 * 1024;
 
 /** Dateien eines Sprachpakets, wie in src/sw/dateiliste.ts (Deutsch gehört zum Kern). */
-const SPRACHPAKET = /^(daten\/(?!de\/)[a-z]{2}\/|assets\/sprachpaket-(?!de-)[a-z]{2}-)/;
+const SPRACHPAKET =
+  /^(daten\/(?!de\/)[a-z]{2}\/|bilder\/werkzeuge\/(?!de\/)[a-z]{2}\/|assets\/sprachpaket-(?!de-)[a-z]{2}-)/;
 /**
  * Nicht in der Dateiliste des Service Workers (vite.config.ts, globIgnores); die gezeichneten
  * Extrabilder (4.12.2026) kommen erst beim Ansehen in den Laufzeitspeicher (sw/extrabilder.ts).

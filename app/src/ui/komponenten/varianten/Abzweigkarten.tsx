@@ -173,7 +173,9 @@ export function Abzweigkarten({
       </ul>
       {karten.length > gezeigt.length && (
         <button type="button" className="knopf-zweit" onClick={() => setzeAlle(true)}>
-          {t("varianten.baum.mehr", { anzahl: karten.length - gezeigt.length })}
+          {tZahl("varianten.baum.mehr", karten.length - gezeigt.length, {
+            anzahl: karten.length - gezeigt.length,
+          })}
         </button>
       )}
     </section>

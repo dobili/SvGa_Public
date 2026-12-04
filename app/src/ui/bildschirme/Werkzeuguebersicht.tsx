@@ -20,7 +20,7 @@ import { werkzeugeFuer } from "../../analyse/register";
 import type { Werkzeug } from "../../analyse/werkzeug";
 import { useNavigation } from "../../app/navigationsKontext";
 import { ladeIndex } from "../../daten/laden";
-import { t } from "../../i18n/sprache";
+import { sprache, t } from "../../i18n/sprache";
 import { Kopfzeile } from "../komponenten/rahmen/Kopfzeile";
 import { useDaten } from "../komponenten/bausteine/useDaten";
 import { BUENDELSYMBOL } from "../komponenten/werkzeugwahl/buendelsymbole";
@@ -68,7 +68,7 @@ function Werkzeugbild({
   return (
     <figure className="werkzeugbild" data-testid="werkzeugbild">
       <img
-        src={`${import.meta.env.BASE_URL}${werkzeugbildpfad(werkzeug.id)}`}
+        src={`${import.meta.env.BASE_URL}${werkzeugbildpfad(werkzeug.id, sprache())}`}
         alt={t("werkzeuge.bildAlt", { name, nummer: beispiel.abbildung })}
         loading="lazy"
         decoding="async"

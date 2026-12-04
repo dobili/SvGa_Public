@@ -5,6 +5,8 @@
  * antippt, in dieser Reihenfolge (Bündel, Reiter, bei „Zählen“ das Feld); gold umrandet ohne
  * Nummer: Brett und Karte mit dem Ergebnis. Aufruf: `npm run bilder:werkzeuge`
  * (playwright.bilder.config.ts). Die Bilder landen als WebP in public/bilder/werkzeuge/.
+ * Mit BILDSPRACHE=en entstehen dieselben Bilder in der englischen Oberfläche unter
+ * public/bilder/werkzeuge/en/ (Prüfung rv2, 12/2026: vorher sah man in Englisch deutsche Fotos).
  */
 import { mkdirSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
@@ -14,7 +16,83 @@ import {
   werkzeugbildpfad,
 } from "../../src/ui/komponenten/nachschlagen/werkzeugbeispiele";
 import de from "../../src/i18n/de.json" with { type: "json" };
-import { oeffneAbbildung, starteImBrowser, waehleWerkzeug } from "../e2e/hilfen";
+import en from "../../src/i18n/en.json" with { type: "json" };
+import {
+  BUENDEL_DES_WERKZEUGS,
+  oeffneAbbildung,
+  starteImBrowser,
+  waehleWerkzeug,
+} from "../e2e/hilfen";
+
+/** Sprache der Bilder: „de“ (Vorgabe) oder „en“. */
+const SPRACHE = process.env.BILDSPRACHE === "en" ? "en" : "de";
+const deutsch: Readonly<Record<string, string>> = de;
+const englisch: Readonly<Record<string, string>> = en;
+/** Texte der Bildsprache, Schlüssel → Text. */
+const texte = SPRACHE === "en" ? englisch : deutsch;
+/**
+ * Was die Engine-Karte auf Englisch zeigt, sobald das Bild fertig ist (die deutschen Texte stehen
+ * in werkzeugbeispiele.ts).
+ */
+const ENGINE_TEXT_EN: Readonly<Record<string, string>> = {
+  "k4-falle": "Trap: axb4 is followed by mate.",
+  "k6-gegner": "Prevention: the move for Black (engine)",
+  "k7-ruhe": "Balance: before 0",
+  "k12-kandidaten": "Position now",
+};
+
+/** Ein deutscher Oberflächentext in der Bildsprache (über seinen Schlüssel in de.json). */
+function uebersetzt(deutscherText: string): string {
+  const schluessel = Object.keys(deutsch).find(
+    (k) => deutsch[k] === deutscherText && !k.startsWith("abenteuer."),
+  );
+  return (schluessel && texte[schluessel]) ?? deutscherText;
+}
+
+/** Start in der Bildsprache: Deutsch wie in den Tests, Englisch über den gemerkten Wunsch. */
+async function starte(page: Page): Promise<void> {
+  await starteImBrowser(page);
+  if (SPRACHE === "de") return;
+  await page.evaluate((code) => window.localStorage.setItem("svga.sprache", code), SPRACHE);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: texte["buch.titel"] })).toBeVisible();
+}
+
+/** Öffnet die Beispielabbildung in der Bildsprache. */
+async function oeffne(page: Page, nummer: string): Promise<void> {
+  if (SPRACHE === "de") return oeffneAbbildung(page, nummer, nummer);
+  await page.getByLabel(texte["buch.abbildungOeffnen"] ?? "").fill(nummer);
+  await page.getByRole("button", { name: texte["buch.oeffnen"], exact: true }).click();
+  await expect(page.locator(".bildschirm-abbildung .brettbereich")).toBeVisible();
+}
+
+/** Wählt das Werkzeug wie ein Leser, in der Bildsprache. */
+async function waehle(page: Page, deutscherName: string, name: string): Promise<void> {
+  if (SPRACHE === "de") return waehleWerkzeug(page, deutscherName);
+  const buendelDeutsch = BUENDEL_DES_WERKZEUGS[deutscherName];
+  if (!buendelDeutsch) {
+    await page.getByRole("button", { name, exact: true }).click();
+    return;
+  }
+  const knopf = page.getByRole("button", { name: uebersetzt(buendelDeutsch) }).first();
+  for (const zuschalter of ["werkzeug.frueherName", "werkzeug.spaeterName"]) {
+    if ((await knopf.count()) > 0) break;
+    const z = page.getByRole("button", { name: texte[zuschalter] });
+    if ((await z.count()) > 0 && (await z.getAttribute("aria-pressed")) !== "true") await z.click();
+  }
+  if ((await knopf.getAttribute("aria-pressed")) !== "true") await knopf.click();
+  const reiter = page.getByRole("tab", { name });
+  if ((await reiter.count()) > 0) await reiter.first().click();
+}
+
+/** Name eines Feldes mit Figur in der Bildsprache, etwa „d4, Pawn (White)“. */
+function feldname(deutsch: string): string {
+  if (SPRACHE === "de") return deutsch;
+  const [feld, rest] = deutsch.split(", ");
+  const treffer = /^(\S+) \((\S+)\)$/.exec(rest ?? "");
+  if (!treffer) return deutsch;
+  return `${feld}, ${uebersetzt(treffer[1] ?? "")} (${uebersetzt(treffer[2] ?? "")})`;
+}
 
 /** Zielbreite der Bilder in Bildpunkten. */
 const BILDBREITE = 480;
@@ -165,28 +243,34 @@ function markiere(seite: Page, feld: string | null, engine: string | null) {
 
 for (const [kennung, beispiel] of Object.entries(WERKZEUGBEISPIELE)) {
   const name = de[`werkzeug.${kennung}.name` as keyof typeof de];
-  test(`Bild ${kennung} (${name}) an Abb. ${beispiel.abbildung}`, async ({ page }) => {
+  const nameInSprache = texte[`werkzeug.${kennung}.name`] ?? name;
+  const feld = beispiel.feld ? feldname(beispiel.feld) : null;
+  test(`Bild ${kennung} (${name}, ${SPRACHE}) an Abb. ${beispiel.abbildung}`, async ({ page }) => {
     test.setTimeout(ENGINE_FRIST_MS * 2);
-    await starteImBrowser(page);
-    await oeffneAbbildung(page, beispiel.abbildung, beispiel.abbildung);
-    if (beispiel.feld) {
-      const amBrett = page.getByRole("group", { name: "Werkzeuge am Brett" });
-      await amBrett.getByRole("button", { name, exact: true }).click();
-      await page.getByRole("button", { name: beispiel.feld }).click();
+    await starte(page);
+    await oeffne(page, beispiel.abbildung);
+    if (feld) {
+      const amBrett = page.getByRole("group", { name: texte["abbildung.brettwerkzeuge"] });
+      await amBrett.getByRole("button", { name: nameInSprache, exact: true }).click();
+      await page.getByRole("button", { name: feld }).click();
     } else {
-      await waehleWerkzeug(page, name);
+      await waehle(page, name, nameInSprache);
     }
     const karte = page.getByTestId("werkzeugkarte");
     await expect(karte).toBeVisible();
     if (beispiel.engine) {
-      await expect(page.getByTestId(beispiel.engine.karte)).toContainText(beispiel.engine.text, {
+      const text = SPRACHE === "en" ? (ENGINE_TEXT_EN[kennung] ?? "") : beispiel.engine.text;
+      await expect(page.getByTestId(beispiel.engine.karte)).toContainText(text, {
         timeout: ENGINE_FRIST_MS,
       });
     }
     await page.waitForTimeout(RUHE_MS);
-    const ausschnitt = await markiere(page, beispiel.feld ?? null, beispiel.engine?.karte ?? null);
+    const ausschnitt = await markiere(page, feld, beispiel.engine?.karte ?? null);
     const roh = await page.screenshot({ clip: ausschnitt, fullPage: true });
-    const ziel = new URL(werkzeugbildpfad(kennung as keyof typeof WERKZEUGBEISPIELE), OEFFENTLICH);
+    const ziel = new URL(
+      werkzeugbildpfad(kennung as keyof typeof WERKZEUGBEISPIELE, SPRACHE),
+      OEFFENTLICH,
+    );
     mkdirSync(new URL(".", ziel), { recursive: true });
     await sharp(roh)
       .resize({ width: BILDBREITE })

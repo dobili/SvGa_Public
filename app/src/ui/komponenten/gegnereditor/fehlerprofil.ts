@@ -16,7 +16,7 @@ import { wertungEigenerPersoenlichkeit } from "../../../engine/persoenlichkeitsw
 import { naechsteStufe, REGLERARTEN, type Reglerstufen } from "../../../engine/eigenstufen";
 import { FEHLERARTEN, type Fehlerart } from "../../../engine/fehlerart";
 import type { EigenerGegner } from "../../../engine/gegner";
-import { t, type Textschluessel } from "../../../i18n/sprache";
+import { t, type Textschluessel, tZahl } from "../../../i18n/sprache";
 
 export type Profilart = Fehlerart | BlinderFleck;
 
@@ -126,5 +126,5 @@ export function stufenwort(stufe: number | null): string {
 export function verlusttext(bauern: number | null): string {
   return bauern === null
     ? t("spielen.eigene.unbegrenzt")
-    : t("spielen.eigene.bauern", { wert: String(bauern).replace(".", ",") });
+    : tZahl("spielen.eigene.bauern", bauern, { wert: String(bauern).replace(".", ",") });
 }

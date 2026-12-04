@@ -10,7 +10,7 @@
 import { useMemo, useState } from "react";
 import type { Markierung } from "../../analyse/werkzeug";
 import type { Endspielaufgabe as Aufgabe } from "../../daten/trainerdaten";
-import { sprache, t } from "../../i18n/sprache";
+import { sprache, t, tZahl } from "../../i18n/sprache";
 import { sanInSprache } from "../../schach/notation";
 import { uciZuSan } from "../../spiel/zuege";
 import { stellungAusFen } from "../../schach/stellung";
@@ -173,7 +173,7 @@ export function Endspielaufgabe({
           {t("taktiktrainer.stufe", { stufe: aufgabe.schwierigkeit })}
           {aufgabe.pruefung.mattIn !== null &&
             aufgabe.ziel === "gewinn" &&
-            ` · ${t("endspiel.mattIn", { zuege: aufgabe.pruefung.mattIn })}`}
+            ` · ${tZahl("endspiel.mattIn", aufgabe.pruefung.mattIn, { zuege: aufgabe.pruefung.mattIn })}`}
         </p>
       )}
       {!fertig && (!imSpiel || stand.fehler) && (

@@ -5,17 +5,19 @@
  * als Datei sichern, Partieabschluss.tsx) und „Merken“ am Brett (Rueckblickkarte.tsx) ein Blatt,
  * statt die Seite zu verlängern. Barrierefreiheit: Dialog mit Titel, der Fokus springt hinein und
  * beim Schließen zurück, Escape und ein Tipp auf den abgedunkelten Grund schließen, dazu ein
- * sichtbarer Knopf „Schließen“. Gezeigt über ein Portal am Ende der Seite, damit kein Elternteil
+ * sichtbarer Knopf „Schließen“; Tab bleibt im Blatt (tour/haltFokus.ts, Prüfung rv2, 12/2026).
+ * Gezeigt über ein Portal am Ende der Seite, damit kein Elternteil
  * die feste Lage stört. Klasse `auswertungsblatt` (seit 0.3.43), weil `.blatt` aus spielenneu.css
  * sonst den Innenabstand auf null setzte (Befund der Vorprüfung, 31.10.2026).
  * Die Zurück-Taste des Geräts schließt nur das Blatt (app/blattstapel.ts, Fehlertest f3).
- * Abhängigkeiten: react-dom (Portal), app/blattstapel.ts, i18n, lucide.
+ * Abhängigkeiten: react-dom (Portal), app/blattstapel.ts, tour/haltFokus.ts, i18n, lucide.
  */
 import { X } from "lucide-react";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useZurueckSchliesst } from "../../../app/blattstapel";
 import { t } from "../../../i18n/sprache";
+import { haltFokus } from "../../../tour/haltFokus";
 
 const SYMBOLGROESSE = 20;
 
@@ -63,6 +65,9 @@ export function Blatt({
         tabIndex={-1}
         ref={flaeche}
         onClick={(e) => e.stopPropagation()}
+        onKeyDown={(e) => {
+          if (e.key === "Tab") haltFokus(e);
+        }}
       >
         <span className="blatt-griff" aria-hidden="true" />
         <div className="blatt-kopf">

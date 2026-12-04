@@ -11,7 +11,7 @@
  */
 import { useState } from "react";
 import { gegnerVon, type Gegner } from "../../../engine/gegner";
-import { t } from "../../../i18n/sprache";
+import { t, tZahl } from "../../../i18n/sprache";
 import type { Nutzerdaten } from "../../../speicher/format";
 import { aendere, useSpeicher } from "../../../speicher/speicher";
 import { LEERES_DUELL, letztesErgebnis, partienImDuell } from "../../../training/duelle";
@@ -60,7 +60,7 @@ function Bilanz({ daten, bot }: { daten: Nutzerdaten; bot: Gegner }) {
   return (
     <p className="rivale-bilanz" data-testid="rivale-bilanz">
       {t("rivale.bilanz", { du: duell.siege, bot: duell.niederlagen })}
-      {duell.remis > 0 ? ` ${t("rivale.bilanzRemis", { n: duell.remis })}` : ""}
+      {duell.remis > 0 ? ` ${tZahl("rivale.bilanzRemis", duell.remis, { n: duell.remis })}` : ""}
     </p>
   );
 }

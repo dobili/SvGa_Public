@@ -29,6 +29,12 @@ export interface Werkzeugbeispiel {
   readonly engine?: Engineergebnis;
 }
 
+/**
+ * Sprache der Bilder im Ordner selbst (wie GRUNDSPRACHE in i18n/sprache.ts; nicht von dort
+ * geholt, weil der Bild-Erzeuger diese Datei ohne die Sprachdateien lädt).
+ */
+const BILDGRUNDSPRACHE = "de";
+
 /** Ordner der Bilder unter public/ (ohne Schrägstrich am Anfang, für BASE_URL). */
 export const WERKZEUGBILD_ORDNER = "bilder/werkzeuge";
 
@@ -80,9 +86,19 @@ export const WERKZEUGBEISPIELE: Readonly<Record<Werkzeug["id"], Werkzeugbeispiel
 };
 
 /**
- * Pfad des Bildes zu einem Werkzeug, relativ zur Adresse der App.
- * Beispiel: werkzeugbildpfad("k6-lap") → „bilder/werkzeuge/k6-lap.webp“.
+ * Pfad des Bildes zu einem Werkzeug, relativ zur Adresse der App, je Sprache der Oberfläche.
+ *
+ * Warum: Die Bilder sind Bildschirmfotos der App; in der englischen Oberfläche zeigten sie vorher
+ * deutsche Knöpfe und Karten (Prüfung rv2, 12/2026). Deutsch liegt im Ordner selbst, jede weitere
+ * Sprache in einem Unterordner, den der Service Worker zum Sprachpaket zählt (sw/dateiliste.ts).
+ * Beispiel: werkzeugbildpfad("k6-lap") → „bilder/werkzeuge/k6-lap.webp“;
+ * werkzeugbildpfad("k6-lap", "en") → „bilder/werkzeuge/en/k6-lap.webp“.
  */
-export function werkzeugbildpfad(id: Werkzeug["id"]): string {
-  return `${WERKZEUGBILD_ORDNER}/${id}.webp`;
+export function werkzeugbildpfad(
+  id: Werkzeug["id"],
+  sprachcode: string = BILDGRUNDSPRACHE,
+): string {
+  const ordner =
+    sprachcode === BILDGRUNDSPRACHE ? WERKZEUGBILD_ORDNER : `${WERKZEUGBILD_ORDNER}/${sprachcode}`;
+  return `${ordner}/${id}.webp`;
 }

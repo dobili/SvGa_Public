@@ -8,10 +8,10 @@
  * Neben der Überschrift steht ein Fragezeichen (Erklärung anfangs eingeklappt).
  * Die Zurück-Taste bricht die Rückfrage vor dem Einspielen ab (app/blattstapel.ts). Nach dem
  * Einspielen vergisst sie die gemerkte Stufe, damit keine Gratulation zu einer alten Stufe kommt.
- * Abhängigkeiten: app/blattstapel.ts, speicher/sicherung.ts, speicher/speicher.ts, app/version.ts, InfoKnopf, i18n,
+ * Abhängigkeiten: app/blattstapel.ts, bausteine/useRueckfrage.ts, speicher/sicherung.ts, speicher/speicher.ts, app/version.ts, InfoKnopf, i18n,
  * fortschritt/abzeichenstand.ts.
  */
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type RefObject } from "react";
 import { useZurueckSchliesst } from "../../../app/blattstapel";
 import { APP_VERSION } from "../../../app/version";
 import { datumText, t } from "../../../i18n/sprache";
@@ -28,6 +28,7 @@ import { useSpeicher } from "../../../speicher/speicher";
 import { bieteDateiAn, kannDateiTeilen, teileDatei } from "../bausteine/dateiAnbieten";
 import { MitInfo } from "../bausteine/InfoKnopf";
 import { Knopfsymbol } from "../bausteine/Knopfsymbol";
+import { useRueckfrage } from "../bausteine/useRueckfrage";
 import { vergissGefeierteStufe } from "../fortschritt/abzeichenstand";
 import { geraet, istInstalliert } from "../../../app/geraet";
 import { safariHinweisNoetig } from "../../../app/safarihinweis";
@@ -78,10 +79,12 @@ function Rueckfrage({
   sicherung,
   ersetzen,
   abbrechen,
+  abbrechenKnopf,
 }: {
   sicherung: Gepruefte;
   ersetzen: () => void;
   abbrechen: () => void;
+  abbrechenKnopf: RefObject<HTMLButtonElement | null>;
 }) {
   useZurueckSchliesst(true, abbrechen);
   const angabe = inhaltsangabe(sicherung.daten);
@@ -105,7 +108,7 @@ function Rueckfrage({
         <button type="button" className="knopf-gefahr" onClick={ersetzen}>
           {t("sicherung.ersetzen")}
         </button>
-        <button type="button" className="knopf-zweit" onClick={abbrechen}>
+        <button ref={abbrechenKnopf} type="button" className="knopf-zweit" onClick={abbrechen}>
           {t("sicherung.abbrechen")}
         </button>
       </div>
@@ -151,6 +154,7 @@ export function Datensicherung() {
   const [stand, setzeStand] = useState<Stand>({ art: "ruhe" });
   const auswahl = useRef<HTMLInputElement>(null);
   const melde = (text: string, fehler: boolean) => setzeStand({ art: "meldung", text, fehler });
+  const { abbrechen, ausloeser } = useRueckfrage(stand.art === "frage" ? "einspielen" : null);
 
   const sichere = async () => {
     try {
@@ -215,7 +219,12 @@ export function Datensicherung() {
             {t("sicherung.teilen")}
           </button>
         )}
-        <button type="button" className="knopf-zweit" onClick={() => auswahl.current?.click()}>
+        <button
+          ref={ausloeser("einspielen")}
+          type="button"
+          className="knopf-zweit"
+          onClick={() => auswahl.current?.click()}
+        >
           <Knopfsymbol art="einspielen" />
           {t("sicherung.importieren")}
         </button>
@@ -233,6 +242,7 @@ export function Datensicherung() {
           sicherung={stand.sicherung}
           ersetzen={() => void ersetze(stand.sicherung)}
           abbrechen={() => setzeStand({ art: "ruhe" })}
+          abbrechenKnopf={abbrechen}
         />
       )}
       {stand.art === "meldung" && (

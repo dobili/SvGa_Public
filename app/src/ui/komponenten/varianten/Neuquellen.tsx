@@ -11,7 +11,7 @@
  */
 import { useState } from "react";
 import { useNavigation } from "../../../app/navigationsKontext";
-import { datumText, t } from "../../../i18n/sprache";
+import { datumText, t, tZahl } from "../../../i18n/sprache";
 import { stellungAusFen } from "../../../schach/stellung";
 import { aendere, speicherzustand, useSpeicher } from "../../../speicher/speicher";
 import { variationAusPgn } from "../../../spiel/variationspgn";
@@ -82,7 +82,7 @@ export function PartieWahl() {
               className="knopf-zweit"
               onClick={() => oeffne({ art: "partie", id: e.partie.id, stelle: 0, ...folgen })}
             >
-              {t("varianten.neu.partieZeile", {
+              {tZahl("varianten.neu.partieZeile", e.partie.zuege.length, {
                 datum: datumText(new Date(e.partie.begonnen)),
                 zuege: e.partie.zuege.length,
               })}

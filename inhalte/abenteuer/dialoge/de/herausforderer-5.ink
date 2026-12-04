@@ -126,7 +126,7 @@ Tor zu, Brett auf. Bereit? #sprecher:botNele #stimmung:laechelt
 * [Woher weißt du das? #gedanke]
 - Ich habe ein Leben lang Gegner gelesen: wie sie eine Figur halten, was sie erzählen und was sie auslassen. #sprecher:ambrose #stimmung:nachdenklich
 Und seit ich tot bin, höre ich mehr. Unter starken Händen summt das Brett tiefer, als Lebende es hören. #sprecher:ambrose #stimmung:nachdenklich
-Zahlen höre ich keine, nur ob es leicht wird oder schwer. Gewiss, mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
+Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
 ->->
 
 === bot_nele_angebot ===
@@ -211,7 +211,7 @@ Schicht ist vorbei. Eine Partie? #sprecher:botLars #stimmung:laechelt
 * [Woher weißt du das? #gedanke]
 - Ich habe ein Leben lang Gegner gelesen: wie sie eine Figur halten, was sie erzählen und was sie auslassen. #sprecher:ambrose #stimmung:nachdenklich
 Und seit ich tot bin, höre ich mehr. Unter starken Händen summt das Brett tiefer, als Lebende es hören. #sprecher:ambrose #stimmung:nachdenklich
-Zahlen höre ich keine, nur ob es leicht wird oder schwer. Gewiss, mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
+Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
 ->->
 
 === bot_lars_angebot ===
@@ -296,7 +296,7 @@ Ich habe eine neue Idee. Magst du sie prüfen? #sprecher:botJana #stimmung:laech
 * [Woher weißt du das? #gedanke]
 - Ich habe ein Leben lang Gegner gelesen: wie sie eine Figur halten, was sie erzählen und was sie auslassen. #sprecher:ambrose #stimmung:nachdenklich
 Und seit ich tot bin, höre ich mehr. Unter starken Händen summt das Brett tiefer, als Lebende es hören. #sprecher:ambrose #stimmung:nachdenklich
-Zahlen höre ich keine, nur ob es leicht wird oder schwer. Gewiss, mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
+Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
 ->->
 
 === bot_jana_angebot ===
@@ -381,7 +381,7 @@ Der Plan ist fertig. Spielen wir ihn durch? #sprecher:botFrauDemir #stimmung:lae
 * [Woher weißt du das? #gedanke]
 - Ich habe ein Leben lang Gegner gelesen: wie sie eine Figur halten, was sie erzählen und was sie auslassen. #sprecher:ambrose #stimmung:nachdenklich
 Und seit ich tot bin, höre ich mehr. Unter starken Händen summt das Brett tiefer, als Lebende es hören. #sprecher:ambrose #stimmung:nachdenklich
-Zahlen höre ich keine, nur ob es leicht wird oder schwer. Gewiss, mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
+Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
 ->->
 
 === bot_frau_demir_angebot ===
@@ -466,7 +466,7 @@ Noch ein Ritt übers Brett? #sprecher:botJohanna #stimmung:laechelt
 * [Woher weißt du das? #gedanke]
 - Ich habe ein Leben lang Gegner gelesen: wie sie eine Figur halten, was sie erzählen und was sie auslassen. #sprecher:ambrose #stimmung:nachdenklich
 Und seit ich tot bin, höre ich mehr. Unter starken Händen summt das Brett tiefer, als Lebende es hören. #sprecher:ambrose #stimmung:nachdenklich
-Zahlen höre ich keine, nur ob es leicht wird oder schwer. Gewiss, mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
+Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
 ->->
 
 === bot_johanna_angebot ===
@@ -551,7 +551,7 @@ Die nächste Führung beginnt gleich. Vorher eine Partie? #sprecher:botMarco #st
 * [Woher weißt du das? #gedanke]
 - Ich habe ein Leben lang Gegner gelesen: wie sie eine Figur halten, was sie erzählen und was sie auslassen. #sprecher:ambrose #stimmung:nachdenklich
 Und seit ich tot bin, höre ich mehr. Unter starken Händen summt das Brett tiefer, als Lebende es hören. #sprecher:ambrose #stimmung:nachdenklich
-Zahlen höre ich keine, nur ob es leicht wird oder schwer. Gewiss, mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
+Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
 ->->
 
 === bot_marco_angebot ===
@@ -636,7 +636,7 @@ Die Dame ist geölt. Los? #sprecher:botKatrin #stimmung:laechelt
 * [Woher weißt du das? #gedanke]
 - Ich habe ein Leben lang Gegner gelesen: wie sie eine Figur halten, was sie erzählen und was sie auslassen. #sprecher:ambrose #stimmung:nachdenklich
 Und seit ich tot bin, höre ich mehr. Unter starken Händen summt das Brett tiefer, als Lebende es hören. #sprecher:ambrose #stimmung:nachdenklich
-Zahlen höre ich keine, nur ob es leicht wird oder schwer. Gewiss, mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
+Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
 ->->
 
 === bot_katrin_angebot ===
@@ -721,7 +721,7 @@ Eintopf ist fertig. Eine Partie noch dazu? #sprecher:botFrauRomero #stimmung:lae
 * [Woher weißt du das? #gedanke]
 - Ich habe ein Leben lang Gegner gelesen: wie sie eine Figur halten, was sie erzählen und was sie auslassen. #sprecher:ambrose #stimmung:nachdenklich
 Und seit ich tot bin, höre ich mehr. Unter starken Händen summt das Brett tiefer, als Lebende es hören. #sprecher:ambrose #stimmung:nachdenklich
-Zahlen höre ich keine, nur ob es leicht wird oder schwer. Gewiss, mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
+Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich darin selten geirrt. #sprecher:ambrose #stimmung:laechelt
 ->->
 
 === bot_frau_romero_angebot ===

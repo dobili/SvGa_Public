@@ -4199,7 +4199,7 @@
           "von": 21,
           "bis": 22,
           "karte": "mapleFalls.diner",
-          "feld": [14, 9],
+          "feld": [11, 7],
           "tut": "sitzt"
         },
         {
@@ -4212,7 +4212,7 @@
           "von": 1,
           "bis": 6,
           "karte": "mapleFalls.diner",
-          "feld": [14, 9],
+          "feld": [11, 7],
           "tut": "sitzt"
         }
       ],

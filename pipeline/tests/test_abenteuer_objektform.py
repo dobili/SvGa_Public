@@ -76,7 +76,9 @@ def test_gegenstand_auf_dem_tisch_folgt_der_ebene_des_tisches():
         ]
     }
     tisch, vase = platziere(szene, MOEBEL)[0]
-    assert vase["tiefe"] == tisch["tiefe"] + 1
+    # Knapp über der Unterlage, nicht eine ganze Stufe (sonst deckt sie den Kopf von Figuren davor,
+    # Entscheidung 3.12.2026, objektgruppen.py).
+    assert tisch["tiefe"] < vase["tiefe"] < tisch["tiefe"] + 0.01
 
 
 def test_tiled_traegt_die_form_als_eigenschaften():

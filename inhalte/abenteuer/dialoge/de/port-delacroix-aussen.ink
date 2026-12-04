@@ -164,7 +164,7 @@ Jemand reicht dir im Vorbeigehen etwas Heißes in einer Serviette, Teig mit Zuck
 === brett_gezaehlt ===
 ~ bretterGesammelt = bretterGesammelt + 1
 {bretterGesammelt >= 4: -> bretter_vollstaendig}
-{bretterGesammelt} von vier Häusern. Aus jedem zweiten Haus kommt Hämmern. #sprecher:erzaehler
+{bretterGesammelt} von 4 Häusern. Aus jedem zweiten Haus kommt Hämmern. #sprecher:erzaehler
 {bretterGesammelt == 1: -> brett_erstes}
 -> END
 

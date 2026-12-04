@@ -47,6 +47,24 @@ describe("Fehler beim Schreiben des umgewandelten Standes", () => {
   });
 });
 
+describe("Voller Speicher schon beim ersten Start", () => {
+  it("meldet „voll“ ohne Schreibsperre; das nächste Speichern holt alles nach", async () => {
+    frischeUmgebung();
+    const datenbank = await import("./datenbank");
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.spyOn(datenbank, "schreibeRoh").mockRejectedValueOnce(
+      Object.assign(new Error("voll"), { name: "QuotaExceededError" }),
+    );
+    const speicher = await import("./speicher");
+    await speicher.lade(JETZT);
+    expect(speicher.speicherzustand().fehler?.art).toBe("voll");
+    expect(await speicher.aendere(mitStrenge)).toBe(true);
+    const gespeichert = (await datenbank.liesRoh()) as Nutzerdaten;
+    expect(gespeichert.einstellungen.strenge).toBe("streng");
+    expect(speicher.speicherzustand().fehler).toBeNull();
+  });
+});
+
 describe("Schreibsperre nach einem Ladefehler", () => {
   it("lässt die gespeicherten Daten unberührt", async () => {
     frischeUmgebung();

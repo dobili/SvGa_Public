@@ -75,11 +75,7 @@ const offeneAenderungen: Aenderung[] = [];
 let fremdVerpasst = false;
 /** Die Schreibmarke des zuletzt gelesenen oder geschriebenen Standes (datenbank.ts). */
 let bekannteMarke: unknown = undefined;
-/**
- * Gesperrt nach einem Ladefehler oder einem neueren Stand aus einem anderen Tab: Der Tab schreibt
- * nicht mehr, damit sein vorläufiger Stand die echten Daten nicht überschreibt (Speicherprüfung,
- * 4.12.2026: vorher löschte die nächste Änderung nach einem Ladefehler alle Daten).
- */
+/** Nach einem Lesefehler oder neuerem fremdem Stand schreibt der Tab nicht (Prüfung 4.12.2026). */
 let schreibsperre = false;
 
 function setze(teil: Partial<Speicherzustand>): void {
@@ -87,15 +83,18 @@ function setze(teil: Partial<Speicherzustand>): void {
   abonnenten.forEach((abonnent) => abonnent());
 }
 
-/** Erster Start: die alten Merker übernehmen, schreiben, danach die Merker entfernen. */
-async function ersterStart(jetzt: Date): Promise<Nutzerdaten> {
+/**
+ * Erster Start: die alten Merker übernehmen, schreiben, danach die Merker entfernen.
+ * Sonderfall: Ist der Speicher schon voll, bleiben die Merker, und der Fehler gilt als Fehler
+ * beim Speichern (keine Schreibsperre), damit das nächste Speichern alles nachholt.
+ */
+async function ersterStart(jetzt: Date): Promise<Pick<Speicherzustand, "daten" | "fehler">> {
   const roh = merkerAlsFormat0(liesMerker("einstellungen"), liesMerker("lernstand"));
   const ergebnis = wandleUm(roh, jetzt);
   const daten = ergebnis.ok ? ergebnis.daten : leereDaten(jetzt);
-  bekannteMarke = await schreibeRoh(daten);
-  bestaetigt = daten;
-  ALTE_MERKER.forEach(entferneMerker);
-  return daten;
+  const fehler = await schreibeGeladen(daten, false);
+  if (!fehler) ALTE_MERKER.forEach(entferneMerker);
+  return { daten, fehler };
 }
 
 /**
@@ -114,9 +113,9 @@ async function liesMitNotstand(): Promise<{ roh: unknown; gerettet: boolean }> {
 }
 
 /**
- * Schreibt einen umgewandelten oder geretteten Stand gleich nach dem Laden.
- * Ausgabe: null, oder der Fehler beim Schreiben; der gelesene Stand gilt dann trotzdem, und das
- * nächste Speichern holt das Schreiben nach (vorher ging der Stand verloren, Speicherprüfung).
+ * Schreibt den Stand gleich nach dem Laden (erster Start, umgewandelt oder gerettet).
+ * Ausgabe: null, oder der Fehler beim Schreiben; der Stand gilt trotzdem, das nächste Speichern
+ * holt das Schreiben nach (vorher ging er verloren, Speicherprüfung 4.12.2026).
  */
 async function schreibeGeladen(
   daten: Nutzerdaten,
@@ -137,7 +136,7 @@ async function ladeJetzt(jetzt: Date): Promise<void> {
   try {
     const [{ roh, gerettet }] = await Promise.all([liesMitNotstand(), ladeSpielvarianten()]);
     if (roh === undefined) {
-      setze({ daten: await ersterStart(jetzt), geladen: true });
+      setze({ ...(await ersterStart(jetzt)), geladen: true });
       tabkanal();
       return;
     }

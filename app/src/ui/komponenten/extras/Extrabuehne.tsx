@@ -2,24 +2,24 @@
  * Vorschau „So siehst du gerade aus“ oben in der Profilkarte „Deine Extras“ (Entwurf E1
  * „Ankleide“, 31.10.2026): Porträt mit Rahmen, Name, Titel, Stufe, darunter ein Mini-Brett in den
  * eigenen Brettfarben mit dem eigenen Figurensatz und eine Zeile je weiterer Art; im Hintergrund
- * Konfetti in den gewählten Farben.
+ * der gewählte Hintergrund (Vorgabe: Konfetti in den gewählten Farben). Seit 4.12.2026 teilen
+ * Vorschau und Profilkopf den Kopf (Aussehenskopf.tsx) und den Hintergrund
+ * (Aussehenshintergrund.tsx).
  *
  * Rolle im Gesamtbild: Wer eine Kachel antippt, sieht hier sofort die Wirkung. Welche Arten am
  * Porträt und welche als Zeile erscheinen, sagt `ort` in extrawahl.ts; eine neue Art erscheint
  * als Zeile von selbst. Das Konfetti steht still (kein Effekt, daher ohne Schalter
  * „Feiereffekte“).
- * Abhängigkeiten: extrawahl.ts, extratexte.ts, Extravorschau.tsx, profil/Spielerbild,
- * profil/spieler.ts, fortschritt/abzeichenstand.ts, bausteine/Vorschauwahl, i18n.
+ * Abhängigkeiten: extrawahl.ts, extratexte.ts, Aussehenskopf.tsx, Aussehenshintergrund.tsx,
+ * bausteine/Vorschauwahl, i18n.
  */
 import { useEinstellungen } from "../../../app/einstellungen";
 import { t } from "../../../i18n/sprache";
-import { Spielerbild } from "../../profil/Spielerbild";
-import { useSpielerprofil } from "../../profil/spieler";
 import { Brettausschnitt, type Vorschaufeld } from "../bausteine/Vorschauwahl";
-import { useAbzeichenstand } from "../fortschritt/abzeichenstand";
+import { Aussehenshintergrund } from "./Aussehenshintergrund";
+import { Aussehenskopf } from "./Aussehenskopf";
 import { reitertext, wertname } from "./extratexte";
-import { EXTRAWAHL } from "./extrawahl";
-import { Konfettibild, Titelband } from "./Extravorschau";
+import { EXTRAWAHL, HINTERGRUND_KONFETTI } from "./extrawahl";
 
 /** Seitenlänge des Mini-Bretts in Feldern. */
 const SEITE = 4;
@@ -42,41 +42,18 @@ const FELDER: readonly Vorschaufeld[] = Array.from({ length: SEITE * SEITE }, (_
   };
 });
 
-/** Name, Titel und Stufe neben dem Porträt. */
-function Kopfzeilen({ titel }: { titel: string }) {
-  const profil = useSpielerprofil();
-  const stand = useAbzeichenstand();
-  return (
-    <div className="extrabuehne-text">
-      <strong className="extrabuehne-name">{profil.name || t("profil.ohneName")}</strong>
-      <Titelband wert={titel} />
-      {stand && (
-        <span className="hinweis">
-          {t("extrasneu.stufe", {
-            nummer: stand.stufe.nummer,
-            name: t(`erfahrung.stufe.${stand.stufe.kennung}`),
-          })}
-        </span>
-      )}
-    </div>
-  );
-}
-
 /** Die Vorschau; `gewaehlt` ist der gewählte Wert je Art (useGewaehlteExtras). */
 export function Extrabuehne({ gewaehlt }: { gewaehlt: Readonly<Record<string, string>> }) {
-  const profil = useSpielerprofil();
   const einstellungen = useEinstellungen();
   const zeilen = EXTRAWAHL.filter((w) => w.ort === "zeile");
   return (
     <div className="extrabuehne" data-testid="extras-buehne">
-      <Konfettibild palette={gewaehlt.konfetti ?? "app"} className="extrabuehne-konfetti" />
+      <Aussehenshintergrund
+        wert={gewaehlt.hintergrund ?? HINTERGRUND_KONFETTI}
+        konfetti={gewaehlt.konfetti ?? "app"}
+      />
       <span className="extrabuehne-marke">{t("extrasneu.buehne")}</span>
-      <div className="extrabuehne-kopf">
-        <span className="extrabuehne-portraet">
-          <Spielerbild profil={profil} />
-        </span>
-        <Kopfzeilen titel={gewaehlt.titel ?? ""} />
-      </div>
+      <Aussehenskopf titel={gewaehlt.titel ?? ""} />
       <div className="extrabuehne-brett">
         <span className="extrabuehne-minibrett">
           <Brettausschnitt

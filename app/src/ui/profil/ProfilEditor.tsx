@@ -3,7 +3,8 @@
  *
  * Rolle im Gesamtbild: Öffnet sich in der Profilkarte (ProfilKarte.tsx). Oben die Vorschau mit
  * Name (bleibt beim Scrollen stehen), darunter die Porträtwahl (Portraetwahl.tsx, dieselbe wie
- * bei eigenen Bots). Erst „Speichern“ schreibt in den Speicher; „Abbrechen“ verwirft den Entwurf.
+ * bei eigenen Bots; die Vorschau zeigt das Grundporträt, auch wenn ein Porträt aus dem
+ * Schach-Abenteuer angelegt ist, seit 4.12.2026). Erst „Speichern“ schreibt in den Speicher; „Abbrechen“ verwirft den Entwurf.
  * Abhängigkeiten: speicher/profil.ts, Portraetwahl, Spielerbild, i18n.
  */
 import { useState } from "react";
@@ -39,7 +40,7 @@ export function ProfilEditor({
   return (
     <div className="profileditor" data-testid="profileditor">
       <div className="profileditor-vorschau">
-        <Spielerbild profil={entwurf} />
+        <Spielerbild profil={entwurf} portraet="ohne" />
         <label className="profileditor-name">
           <span className="einstellung-name">{t("profil.name")}</span>
           <input

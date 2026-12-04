@@ -33,9 +33,12 @@ describe("Freischaltregeln", () => {
     expect([...freieExtras(lage(3))].sort()).toEqual(["konfetti-bunt", "rahmen-bronze"]);
   });
 
-  it("Rahmen kommen bei Stufe 3, 6 und 9", () => {
-    const ab = extrasDerArt("rahmen").map((e) => (e.bedingung.art === "stufe" ? e.bedingung.ab : 0));
+  it("Ringe kommen bei Stufe 3, 6 und 9, der Königsrahmen bei 10", () => {
+    const ab = extrasDerArt("rahmen")
+      .filter((e) => e.bedingung.art === "stufe" && !e.schmuck)
+      .map((e) => (e.bedingung.art === "stufe" ? e.bedingung.ab : 0));
     expect(ab).toEqual([3, 6, 9]);
+    expect(freieExtras(lage(10)).has("rahmen-krone")).toBe(true);
     expect(freieExtras(lage(9)).has("rahmen-gold")).toBe(true);
     expect(freieExtras(lage(8)).has("rahmen-gold")).toBe(false);
   });
@@ -47,7 +50,9 @@ describe("Freischaltregeln", () => {
 
   it("Brett Nacht und Gold nur mit allen Orden der Buchteile, nicht über die Stufe", () => {
     expect(freieExtras(lage(10)).has("brett-nacht-gold")).toBe(false);
-    expect(freieExtras(lage(1, ["buchteile"]))).toEqual(new Set(["brett-nacht-gold"]));
+    expect(freieExtras(lage(1, ["buchteile"]))).toEqual(
+      new Set(["brett-nacht-gold", "titel-buecherwurm"]),
+    );
     expect(bedingungErfuellt({ art: "orden", gruppe: "buchteile" }, lage(1, ["buchteile"]))).toBe(
       true,
     );
@@ -82,7 +87,8 @@ describe("Liste der Extras", () => {
 
   it("jede Art hat mindestens ein Extra und jedes Extra ein Bild", () => {
     for (const art of EXTRAARTEN) expect(extrasDerArt(art).length).toBeGreaterThan(0);
-    for (const e of EXTRAS) expect(e.bild).toMatch(/\.svg$/);
+    // Porträts liegen im privaten Paket (PNG), alle anderen Bilder sind eigene SVG.
+    for (const e of EXTRAS) expect(e.bild).toMatch(e.art === "portraet" ? /\.png$/ : /\.svg$/);
   });
 });
 

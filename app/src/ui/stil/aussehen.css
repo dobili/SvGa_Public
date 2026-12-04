@@ -1,0 +1,206 @@
+/*
+ * Aussehen im Profilkopf (Wunsch des Autors, 4.12.2026): gemeinsamer Kopf von Profilkarte und
+ * Vorschau „So siehst du gerade aus“ (Aussehenskopf.tsx), der Hintergrund hinter beiden
+ * (Aussehenshintergrund.tsx), Rahmen mit Schmuck, Goldglanz und Anstecker am Porträt
+ * (profil/Spielerbild.tsx), Titelband in den Farben der Ligen. Farben über die Tokens aus
+ * basis.css; eine Schicht in der Kartenfarbe hält Text auf jedem Hintergrund lesbar, hell wie
+ * dunkel. Bewegung nur ohne „Bewegung reduzieren“ (prefers-reduced-motion).
+ */
+
+/* ---------- Fläche mit Hintergrund (Profilkarte, Vorschau) ---------- */
+
+.aussehensflaeche,
+.extrabuehne {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.aussehensflaeche > :not(.aussehen-hintergrund),
+.extrabuehne > :not(.aussehen-hintergrund) {
+  position: relative;
+  z-index: 1;
+}
+
+.aussehen-hintergrund {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.aussehen-hintergrund > img,
+.aussehen-hintergrund > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Konfetti wie bisher leicht durchscheinend, ohne Schicht darüber. */
+.aussehen-konfetti {
+  opacity: 0.35;
+}
+
+/* Bildhintergründe: links (wo der Text steht) stark in der Kartenfarbe abgedeckt. */
+.aussehen-hintergrund:not([data-hintergrund="konfetti"])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--flaeche) 30%, transparent) 0%,
+    color-mix(in srgb, var(--flaeche) 78%, transparent) 30%,
+    color-mix(in srgb, var(--flaeche) 60%, transparent) 100%
+  );
+}
+
+/* Bewegte Hintergründe: langsames Atmen von Licht und Sternen. */
+@media (prefers-reduced-motion: no-preference) {
+  .aussehen-bewegt > img {
+    animation: aussehen-atmen 7s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes aussehen-atmen {
+  from {
+    filter: brightness(0.9);
+    transform: scale(1);
+  }
+  to {
+    filter: brightness(1.15);
+    transform: scale(1.04);
+  }
+}
+
+/* ---------- Kopf: Porträt, Name, Titel, Stufe ---------- */
+
+.aussehenskopf {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--raster) * 2);
+}
+
+.aussehenskopf-portraet {
+  flex: none;
+  width: 84px;
+  margin: 8px;
+  --rahmenbreite: 5px;
+}
+
+.aussehenskopf-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.aussehenskopf-name {
+  font-family: var(--schrift-titel);
+  font-size: var(--groesse-titel-gross);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.aussehenskopf-stufe {
+  font-size: var(--groesse-klein);
+  color: var(--text-leise);
+}
+
+/* ---------- Porträt: Rahmenfarbe, Schmuck, Glanz, Anstecker ---------- */
+
+.spielerbild-schmuck {
+  position: absolute;
+  inset: -18%;
+  width: 136%;
+  height: 136%;
+  max-width: none;
+  pointer-events: none;
+}
+
+.spielerbild-anstecker {
+  position: absolute;
+  right: -8%;
+  bottom: -8%;
+  width: 40%;
+  height: 40%;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 35%));
+}
+
+/* Porträts aus dem Schach-Abenteuer sind Pixelbilder (64 × 64): scharf vergrößern. */
+.spielerbild-pixel {
+  image-rendering: pixelated;
+  object-fit: cover;
+}
+
+.spielerbild-rahmen-glanz > .gegner-portraet {
+  box-shadow:
+    0 0 0 var(--rahmenbreite, 3px) var(--rahmenfarbe),
+    0 0 12px 3px rgb(255 214 90 / 55%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spielerbild-bewegt > .gegner-portraet {
+    animation: aussehen-glanz 3.5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes aussehen-glanz {
+  from {
+    box-shadow:
+      0 0 0 var(--rahmenbreite, 3px) var(--rahmenfarbe),
+      0 0 6px 1px rgb(255 214 90 / 35%);
+  }
+  to {
+    box-shadow:
+      0 0 0 var(--rahmenbreite, 3px) #f5d76e,
+      0 0 16px 4px rgb(255 214 90 / 70%);
+  }
+}
+
+/* ---------- Titelband der Ligen ---------- */
+
+.titelband-bronze {
+  border-color: #b87333;
+  background: color-mix(in srgb, #b87333 14%, transparent);
+  color: var(--text);
+}
+
+.titelband-silber {
+  border-color: #9aa3b0;
+  background: color-mix(in srgb, #9aa3b0 16%, transparent);
+  color: var(--text);
+}
+
+/* ---------- Kachel eines Hintergrunds ---------- */
+
+.extravorschau-hintergrund {
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--flaeche);
+}
+
+.extravorschau-hintergrund .aussehen-hintergrund::after {
+  content: none;
+}
+
+/* Sieben Arten passen bei 393 px nicht in eine Zeile: umbrechen statt verdeckt scrollen. */
+.extrasneu-reiter .reiterzeile {
+  flex-wrap: wrap;
+  overflow: visible;
+  row-gap: 4px;
+}
+
+/* Auf der Kachel eines Ansteckers ist er die Hauptsache: größer als am Profilkopf. */
+.extravorschau-portraet .spielerbild-anstecker {
+  width: 52%;
+  height: 52%;
+}

@@ -1,5 +1,6 @@
 /* Meisterschaft je Thema (Gamifizierung P3): Raster der Profilkarte „Deine Themen“ (Themenkarte.tsx),
-   Meldung am Rundenende (Meisterschaftsmeldung.tsx) und Titel unter dem Namen (Titelzeile.tsx). */
+   Meldung am Rundenende (Meisterschaftsmeldung.tsx). Den Titel unter dem Namen zeigt seit 4.12.2026
+   das Titelband (extras.css). */
 .themenmedaille {
   display: inline-block;
   width: 56px;
@@ -120,10 +121,4 @@
   .themenmeldung-glanz .themenmedaille {
     animation: none;
   }
-}
-
-.profiltitel {
-  color: var(--gold-strich, var(--text-leise));
-  font-size: var(--groesse-klein);
-  font-weight: 600;
 }

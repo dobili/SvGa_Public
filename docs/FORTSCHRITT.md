@@ -1,3 +1,17 @@
+Stand: 4.12.2026, morgens (Haupt-Chat): **0.3.90: Prüfung der Schach-App zusammengeführt.**
+
+- 0.3.87 bis 0.3.89: Knopfschrift, Spülenschrank, Tuch, Fahrrad (Gemini, doppelte Auflösung über
+  `quelle_fein`/`fein`), Chalet-Veranda Summit City, Deckwahl quer mit Knöpfen rechts.
+- 0.3.90: Zweig `pruefung-schachapp` des Schach-App-Chats (Sitzung session_016FuzDrkBYXaBu8bDMDppH2,
+  Austausch direkt per send_message), Bericht docs/PRUEFUNG_SCHACHAPP_2026-12-04.md.
+- **Nächster Schritt:** abenteuer/anbindung/dienste.ts legePartieAn überschreibt `spiel.laufend`
+  ohne Rückfrage. Plan: App-Partie zurückstellen und zurückholen. Hinweise des Schach-App-Chats:
+  (1) Leser in speicher/partienLesen.ts, Sicherung/Wiederherstellung mit; (2) zurückholen an jedem
+  Ausgang (Abbruch, Kipppunkt/Wiedereinstieg, Speicherplatzwechsel, legePartieAn gibt null);
+  (3) Uhr der zurückgestellten Partie darf nicht weiterlaufen. Entwurf vorher an ihn schicken.
+- Danach: Risiken aus dem Bericht (Variantenbots unter 600 Elo, Märchenremis, fairyEngine ohne
+  Neustart, nebel.ts, ffish im Precache, Partienliste 50), Riesenbäume-Halte (Spieler-Durchlauf).
+
 Stand: 3.12.2026, abends (Haupt-Chat): **Autorenliste aufgeräumt, GitHub-Prüfungen grün.**
 
 - Autorenliste aufgeräumt: 426 → 404 offene Punkte, 22 zusammengelegt, 120 vorgeprüft nach unten,

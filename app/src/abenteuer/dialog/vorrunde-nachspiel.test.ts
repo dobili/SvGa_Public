@@ -132,7 +132,11 @@ describe("Vorrunde: Nachspielregel nach sechs Niederlagen", () => {
     const begonnen = spreche("turnierleiterin", erste?.variablen ?? {}, true);
     expect(begonnen.partie).toBe("capitalArena.runde2");
     expect(begonnen.variablen).toMatchObject({ vorrundePartieLaeuft: true });
-    for (const abbruch of [{}, { ausgangCapitalArenaRunde2: "abgebrochen" }]) {
+    const abbrueche: readonly Readonly<Record<string, string>>[] = [
+      {},
+      { ausgangCapitalArenaRunde2: "abgebrochen" },
+    ];
+    for (const abbruch of abbrueche) {
       const wieder = spreche("turnierleiterin", { ...begonnen.variablen, ...abbruch }, false);
       expect(wieder.text).toContain("Runde 2 gegen Marcus");
       expect(wieder.partie).toBeNull();

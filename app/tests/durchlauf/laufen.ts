@@ -266,6 +266,9 @@ const haltfotos = new Set<string>();
  * Je Kachel einmal, höchstens HALTFOTOS_HOECHSTENS je Lauf.
  */
 async function fotografiereHalt(lauf: Lauf, vor: string, belebt: boolean): Promise<void> {
+  // Ohne Ordner (stiller Platzhalter der Ausdauertests) kein Foto, sonst legte playwright einen
+  // Ordner „() => undefined“ im Arbeitsbaum an (Hinweis des Schach-App-Chats, 4.12.2026).
+  if (typeof lauf.messung.ordner !== "string") return;
   const name = `${lauf.messung.karte}@${vor}`;
   if (haltfotos.has(name) || haltfotos.size >= HALTFOTOS_HOECHSTENS) return;
   haltfotos.add(name);

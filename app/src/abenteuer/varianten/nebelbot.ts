@@ -12,7 +12,13 @@
 import type { Color, Square } from "chessops/types";
 import { opposite } from "chessops/util";
 import { alsFen, ausUci, gleich, type Freizug } from "./freistellung";
-import { waehle, type Bewerteterzug, type Botstil, type Zugbewerter } from "./botwahl";
+import {
+  spieltAnfaengerzug,
+  waehle,
+  type Bewerteterzug,
+  type Botstil,
+  type Zugbewerter,
+} from "./botwahl";
 import { koenigGesehen, nebelzuege, sichtstellung, type Nebelpartie } from "./nebel";
 
 /** Was der Bot sich merkt: das Feld, auf dem er den fremden König zuletzt sah. */
@@ -63,11 +69,14 @@ export async function nebelbotZug(
   if (erlaubt.length === 0) throw new Error("Der Bot hat keinen Zug.");
   const fang = koenigsfang(p);
   if (fang) return fang;
+  if (spieltAnfaengerzug(stil)) return notzug(erlaubt, p, stil);
   const sicht = sichtstellung(p.stellung, p.stellung.amZug, g.koenigZuletzt);
-  const liste = await bewerter(alsFen(sicht), stil.varianten).catch((fehler: unknown) => {
-    console.warn("Nebelbot: Engine ohne Antwort, Notzug.", fehler);
-    return [];
-  });
+  const liste = await bewerter(alsFen(sicht), stil.varianten, stil.tiefe).catch(
+    (fehler: unknown) => {
+      console.warn("Nebelbot: Engine ohne Antwort, Notzug.", fehler);
+      return [];
+    },
+  );
   const passend = liste.filter((b) => {
     const zug = ausUci(b.zug);
     return zug !== null && erlaubt.some((e) => gleich(e, zug));

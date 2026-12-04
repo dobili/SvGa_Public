@@ -114,7 +114,7 @@ describe("Nebelbot", () => {
 describe("Stil der Varianten-Bots", () => {
   it("schwächer heißt größerer Spielraum", async () => {
     const { botstilFuer } = await import("./botwahl");
-    expect(botstilFuer(600).spielraumCp).toBe(250);
+    expect(botstilFuer(100).spielraumCp).toBe(botstilFuer(300).spielraumCp);
     expect(botstilFuer(2400).spielraumCp).toBe(15);
     expect(botstilFuer(1200).spielraumCp).toBeGreaterThan(botstilFuer(1600).spielraumCp);
   });

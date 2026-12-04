@@ -15,14 +15,14 @@ const ORDNER = new URL("../../../public/engine-varianten/", import.meta.url).pat
 /** Wert für ein Matt in Centipawns (weit über jeder Bewertung). */
 const MATTWERT = 100000;
 
-interface Fairy {
+export interface Fairy {
   postMessage(befehl: string): void;
   addMessageListener(empfaenger: (zeile: string) => void): void;
 }
 type Fabrik = (optionen: { locateFile: () => string }) => Promise<Fairy>;
 
 /** Lädt die Engine (einmal je Aufruf; ein „go“ blockiert, deshalb nacheinander fragen). */
-async function ladeFairy(): Promise<Fairy> {
+export async function ladeFairy(): Promise<Fairy> {
   const quelle = readFileSync(`${ORDNER}fairy-stockfish-einkernig.js`, "utf8");
   const baue = new Function("require", "process", "__dirname", `${quelle}\n;return Stockfish;`) as (
     r: NodeJS.Require,

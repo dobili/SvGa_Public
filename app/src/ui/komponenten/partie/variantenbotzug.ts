@@ -7,8 +7,9 @@
  * (spiel/varianten/variantenengine.ts, engine/fairyEngine.ts); fehlt die Engine (Test ohne
  * Worker) oder versagt sie, spielt ein vorläufiger Gegner: Er nimmt einen Zug, der sofort gewinnt, meidet Züge, nach denen der Leser sofort gewinnt,
  * und wählt sonst zufällig. So lassen sich Orte, Dialoge und Ergebnisse schon testen.
- * Stärke über Fairy-Stockfish: Skill Level und Tiefe aus der Elo-Schätzung der Stufe; für die
- * Begegnungen der Wege (A − 100, wie beim Schach960) wird das nach dem Bau gemessen.
+ * Stärke über Fairy-Stockfish: Die Engine bewertet in begrenzter Tiefe alle Züge, der Bot wählt
+ * gewichtet nach Verlust (spiel/varianten/variantenstaerke.ts, gemessen am 4.12.2026,
+ * docs/MESSUNG_VARIANTENBOTS.md); bis 0.3.97 war es das Skill Level der Engine.
  * Abhängigkeiten: spiel/varianten/, spiel/botzeit.ts, ui/komponenten/partie/botzug.ts (Speicher).
  */
 import { fairyEngine } from "../../../engine/fairyEngine";
@@ -19,30 +20,20 @@ import { aktuelleFen, type Partiezug } from "../../../spiel/partie";
 import { varianteVon } from "../../../spiel/varianten/alle";
 import type { Variantendefinition } from "../../../spiel/varianten/variante";
 import { meldeVariantenengineAn, variantenengine } from "../../../spiel/varianten/variantenengine";
+import {
+  variantengrundschicht,
+  waehleVariantenzug,
+} from "../../../spiel/varianten/variantenstaerke";
 import { uciZuSan } from "../../../spiel/zuege";
 import { animationsverzugMs } from "../../brett/useZuganimation";
 import { aendereNeueste, neueste } from "./botzug";
 
-/** Rechenzeit der Variantenengine je Zug (ms) und Bedenkzeit des vorläufigen Gegners. */
-const RECHENZEIT_MS = 600;
-const BEDENKZEIT_VORLAEUFIG_MS = 700;
-/** Elo-Spanne für Skill Level 0 bis 20 (grob, nach dem Bau zu messen). */
-const ELO_SKILL_0 = 600;
-const ELO_JE_SKILL = 70;
-const SKILL_MAX = 20;
 /**
- * Unter 600 Elo die negativen Stufen von Fairy-Stockfish (Skill Level bis −20, Bericht des
- * Schach-App-Chats 4.12.2026: vorher spielten alle Bots bis 600 Elo gleich). 20 Elo je Stufe:
- * 400 → −10, 200 → −20. Grob wie die Spanne darüber; Staffel noch zu messen.
+ * Rechenzeit der Variantenengine je Zug (ms, Notanker: die Tiefe der Grundschicht begrenzt die
+ * Suche; wie die Schachstufen, engine/stufen.ts) und Bedenkzeit des vorläufigen Gegners.
  */
-const SKILL_MIN = -20;
-const ELO_JE_SKILL_UNTEN = 20;
-const TIEFE_EINSTEIGER = 1;
-const TIEFE_SCHWACH = 2;
-const TIEFE_MITTEL = 5;
-const TIEFE_STARK = 9;
-const ELO_MITTEL = 1100;
-const ELO_STARK = 1600;
+const RECHENZEIT_MS = 1500;
+const BEDENKZEIT_VORLAEUFIG_MS = 700;
 
 // Fairy-Stockfish meldet sich hier an; der Worker startet erst beim ersten Zug des Bots.
 if (typeof Worker !== "undefined") meldeVariantenengineAn(fairyEngine);
@@ -55,25 +46,6 @@ export function hatEigenenAblauf(variante: string | undefined): boolean {
 /** Braucht die Partie den Variantenbot (Variante mit Fairy-Stockfish)? */
 export function brauchtVariantenbot(variante: string | undefined): boolean {
   return varianteVon(variante)?.engine.engine === "fairy";
-}
-
-/**
- * Skill Level und Tiefe aus einer Elo-Schätzung.
- * Beispiel: 800 → Skill 3, Tiefe 2; 400 → Skill −10, Tiefe 1.
- */
-export function variantenstaerke(elo: number): { skill: number; tiefe: number } {
-  const ueber = elo - ELO_SKILL_0;
-  const roh = Math.round(ueber / (ueber < 0 ? ELO_JE_SKILL_UNTEN : ELO_JE_SKILL));
-  const skill = Math.max(SKILL_MIN, Math.min(SKILL_MAX, roh)) || 0;
-  const tiefe =
-    elo < ELO_SKILL_0
-      ? TIEFE_EINSTEIGER
-      : elo < ELO_MITTEL
-        ? TIEFE_SCHWACH
-        : elo < ELO_STARK
-          ? TIEFE_MITTEL
-          : TIEFE_STARK;
-  return { skill, tiefe };
 }
 
 /**
@@ -108,14 +80,15 @@ async function waehleZug(v: Variantendefinition, fen: string, elo: number): Prom
   const engine = variantenengine();
   if (engine) {
     try {
+      const grund = variantengrundschicht(elo, v.engine.uciVariante);
       const kandidaten = await engine.analysiere({
         fen,
         engine: v.engine,
         ms: RECHENZEIT_MS,
-        kandidaten: 1,
-        staerke: variantenstaerke(elo),
+        kandidaten: grund.breite,
+        staerke: { tiefe: grund.tiefe },
       });
-      const zug = kandidaten[0]?.zug;
+      const zug = waehleVariantenzug(kandidaten, grund, Math.random);
       // Nur einen Zug nehmen, den auch die Regelschicht kennt (Schreibweise wie chessops).
       if (zug && v.regeln.ziehe(fen, zug)) return zug;
     } catch (fehler) {

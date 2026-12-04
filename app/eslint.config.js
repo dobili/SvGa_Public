@@ -12,6 +12,8 @@ export default tseslint.config(
       "dist",
       "dev-dist",
       "public",
+      // Fremder Bau der Variantenengine (werkzeuge/fairy_einkernig/bauen.sh)
+      "engine-quelle",
       "src/daten/generiert",
       "playwright-report",
       "test-results",

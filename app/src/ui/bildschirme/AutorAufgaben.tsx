@@ -36,11 +36,16 @@ import { Aufgabenpunkt, Aufgabentext } from "../komponenten/rahmen/Aufgabenpunkt
 import { Kopfzeile } from "../komponenten/rahmen/Kopfzeile";
 import { AbzeichenProbe } from "../komponenten/fortschritt/AbzeichenProbe";
 import { OrdenProbe } from "../komponenten/fortschritt/OrdenProbe";
-import { AbenteuerAdmin } from "../../abenteuer/anbindung/AbenteuerAdmin";
+import { nachgeladen } from "../../app/nachladen";
 import { mitSpiel } from "../../pwa/fassung";
 import { RueckblickProbe } from "../komponenten/rueckblick/RueckblickKarten";
 import { ThemenProbe } from "../komponenten/themen/ThemenProbe";
 import { useDaten } from "../komponenten/bausteine/useDaten";
+
+/** Schalter des Abenteuers für den Autor, nachgeladen (kein Spielcode im Startpfad). */
+const AbenteuerAdmin = nachgeladen(() =>
+  import("../../abenteuer/anbindung/AbenteuerAdmin").then((m) => m.AbenteuerAdmin),
+);
 
 const MERKER = "autorAufgaben";
 

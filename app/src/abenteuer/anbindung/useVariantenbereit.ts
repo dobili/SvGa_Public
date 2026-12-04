@@ -9,7 +9,7 @@
  * Ausgabe: "bereit", "laedt" oder "fehler" (Laden gescheitert, etwa ohne Netz und ohne Paket).
  */
 import { useEffect, useState } from "react";
-import { varianteVon } from "../../spiel/varianten/alle";
+import { varianteVon } from "../varianten/alle";
 
 export type Variantenbereitschaft = "bereit" | "laedt" | "fehler";
 

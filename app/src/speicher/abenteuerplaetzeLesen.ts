@@ -9,9 +9,9 @@
  * Beta darf eine ältere App das Feld beim Speichern verlieren (Wunsch des Autors, 6.11.2026).
  * Ebenso die Sicherungen des Lesers im Feld `abenteuersicherungen` (seit 28.11.2026,
  * abenteuer/anbindung/sicherungen.ts).
- * Abhängigkeiten: abenteuer/regeln/spielstand.ts (ein Stand), speicher/partienLesen.ts (Partie).
+ * Abhängigkeiten: abenteuerstandLesen.ts (ein Stand), speicher/partienLesen.ts (Partie).
  */
-import { abenteuerstandAus } from "../abenteuer/regeln/spielstand";
+import { abenteuerstandAus } from "./abenteuerstandLesen";
 import type { Ruheplatz, Sicherung } from "../abenteuer/schnittstelle/spielstand";
 import { partieAus } from "./partienLesen";
 

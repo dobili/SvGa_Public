@@ -29,16 +29,28 @@ import { ANSICHT_ZIELPARTIE, Zielpartie } from "../ui/bildschirme/Zielpartie";
 import { Varianten } from "../ui/bildschirme/Varianten";
 import { VariantenAbfrage } from "../ui/bildschirme/VariantenAbfrage";
 import { ANSICHT_VARIANTENKARTE, Variantenkarte } from "../ui/bildschirme/Variantenkarte";
-import { AbenteuerAnsicht } from "../abenteuer/anbindung/AbenteuerAnsicht";
-import { AufgabenAnsicht } from "../abenteuer/anbindung/AufgabenAnsicht";
-import { PartieHuelle } from "../abenteuer/anbindung/PartieHuelle";
-import { Besprechung } from "../abenteuer/anbindung/Besprechung";
+import { nachgeladen } from "./nachladen";
 import {
   ANSICHT_ABENTEUER,
   ANSICHT_AUFGABEN,
   ANSICHT_BESPRECHUNG,
   ANSICHT_PARTIE,
 } from "../abenteuer/schnittstelle/modul";
+
+// Bildschirme des Schach-Abenteuers nur nachgeladen: kein Spielcode im Startpfad der Buch-Fassung
+// (app/nachladen.tsx, bau/startpfad.ts, Auftrag 4.12.2026).
+const AbenteuerAnsicht = nachgeladen(() =>
+  import("../abenteuer/anbindung/AbenteuerAnsicht").then((m) => m.AbenteuerAnsicht),
+);
+const AufgabenAnsicht = nachgeladen(() =>
+  import("../abenteuer/anbindung/AufgabenAnsicht").then((m) => m.AufgabenAnsicht),
+);
+const PartieHuelle = nachgeladen(() =>
+  import("../abenteuer/anbindung/PartieHuelle").then((m) => m.PartieHuelle),
+);
+const Besprechung = nachgeladen(() =>
+  import("../abenteuer/anbindung/Besprechung").then((m) => m.Besprechung),
+);
 
 /** Ein Bildschirm eines Pakets. */
 export interface Zusatzansicht {

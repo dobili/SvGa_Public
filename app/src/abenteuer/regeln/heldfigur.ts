@@ -12,20 +12,8 @@
  */
 import type { Heldfigur } from "../schnittstelle/spielstand";
 
-/** Die wählbaren Figuren in der Reihenfolge der Wahl. */
-export const HELDFIGUREN: readonly Heldfigur[] = ["held-0", "heldin-0"];
-
-/** Figur ohne Wahl und Ersatz, solange ein Bogen fehlt. */
-export const ERSATZFIGUR: Heldfigur = "held-0";
-
-/**
- * Die Figur aus Rohdaten des Spielstands. Sonderfall: Ältere Stände hatten `variante: 0` statt
- * `figur`; sie und alles Unbekannte werden zum Helden.
- * Beispiel: heldfigurAus("heldin-0") → "heldin-0"; heldfigurAus(undefined) → "held-0".
- */
-export function heldfigurAus(roh: unknown): Heldfigur {
-  return HELDFIGUREN.find((f) => f === roh) ?? ERSATZFIGUR;
-}
+// Seit 4.12.2026 in schnittstelle/spielstand.ts, weil der Speicher sie beim Lesen braucht.
+export { ERSATZFIGUR, HELDFIGUREN, heldfigurAus } from "../schnittstelle/spielstand";
 
 /**
  * Pfad des Bogens im Paket (alter Ordner; figurbogen.ts sucht zuerst unter figuren32/).

@@ -244,11 +244,13 @@ def test_doppelter_moebelname_bricht_ab(tmp_path: Path):
 
 
 def test_startposition_der_app_ist_der_start_ihrer_karte():
-    """Die App beginnt ein neues Abenteuer an STARTPOSITION (app/src/abenteuer/regeln/spielstand.ts),
+    """Die App beginnt ein neues Abenteuer an STARTPOSITION
+    (app/src/abenteuer/schnittstelle/spielstand.ts, bis 4.12.2026 regeln/spielstand.ts),
     seit der Einleitung (19.11.2026) vor dem Haus in Maple Falls, vorher auf dem Dachboden.
     Warum: Nach dem Umbau des Dachbodens in Runde 4 stand der Held dort noch an der alten Stelle;
     die Stelle muss der Auslöser „start“ der Karte sein, mit seiner Blickrichtung."""
-    quelle = (HAUPTORDNER / "app/src/abenteuer/regeln/spielstand.ts").read_text(encoding="utf-8")
+    datei = HAUPTORDNER / "app/src/abenteuer/schnittstelle/spielstand.ts"
+    quelle = datei.read_text(encoding="utf-8")
     block = re.search(r"STARTPOSITION: Weltposition = \{(.*?)\};", quelle, re.S)
     assert block, "STARTPOSITION nicht gefunden"
     werte = dict(re.findall(r"(\w+): \"?([\w.]+)\"?,", block.group(1)))

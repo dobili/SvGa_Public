@@ -8742,3 +8742,35 @@ bei denen nichts „nicht geprüft“ ist. App-Punkte mit „nicht geprüft“ b
   `buch/arbeit/praxisbuch/`) oder stille naheliegende Antworten (übersehene Gabel ohne Schlag);
   dafür müsste der Trainer statt „Nehmen“ auch „Spielen“ fragen.
 
+
+## Buch-Fassung ohne Spielcode beim Start, Variantenengine mit Fassung im Namen (4.12.2026)
+
+- **Startpfad-Prüfung:** Der Bau der Buch-Fassung (`APP_FASSUNG=buch npm run build`, auch in
+  GitHub Actions) bricht ab, sobald ein Modul aus `app/src/abenteuer/` mit Code in einem Baustein
+  steckt, den `app/index.html` statisch lädt (Vite-Plugin `app/src/bau/startpfad.ts`, Meldung mit
+  Importweg). Ausnahmen nur mit Grund in `app/src/bau/startpfadAusnahmen.ts`; eine Ausnahme, die
+  nicht mehr gebraucht wird, lässt den Bau ebenfalls scheitern.
+- **Entkopplung:** Vorher lagen rund 470 KB Spielcode im Startbündel (die Bildschirme des
+  Abenteuers in `app/zusatzansichten.ts`, Karte auf „Spielen“, Kartenleiste der Partie,
+  Abenteuer-Schalter des Autors, die Sonderformen über `spiel/varianten/alle.ts`, das Lesen des
+  Spielstands). Die Einhängepunkte laden jetzt nach (`app/nachladen.tsx`, React.lazy ohne
+  Platzhalter). Die Sonderformen Nebel, Ente, Tandem melden sich erst mit dem Spielcode an
+  (`abenteuer/varianten/alle.ts`); der Speicher kennt ihre Kennungen vorab
+  (`NACHGELADENE_VARIANTEN`) und lädt sie in Fassungen mit Spiel beim Laden der Nutzerdaten
+  dynamisch nach, damit gespeicherte Partien wie bisher mit ihren Regeln rechnen. Das Lesen des
+  Spielstands steht jetzt in `speicher/abenteuerstandLesen.ts`, mit Startposition, Startwertung
+  und Heldfiguren aus `abenteuer/schnittstelle/spielstand.ts`.
+- **Einzige Ausnahme:** `abenteuer/schnittstelle/` (etwa 0,5 KB): Vertrag zwischen App und Spiel
+  mit Typen, Kennungen der Ansichten und den Vorgaben zum Lesen des Spielstands. Die Buch-App teilt
+  sich auf Android den Gerätespeicher mit Chessfare und darf dessen Spielstand nicht verlieren.
+- **Stile:** Die Stile des Abenteuers kommen jetzt mit den nachgeladenen Bausteinen; die
+  Kartenleiste bringt `abenteuer.css` und `abenteuer-atmosphaere.css` selbst mit (Partien des
+  Abenteuers in der Partieansicht der App, Blindschach).
+- **Variantenengine:** JS und WebAssembly von Fairy-Stockfish liegen ohne Fassung in
+  `app/engine-quelle/` und werden beim Bauen als `fairy-stockfish-einkernig-<hash>.{js,wasm}`
+  nach `public/engine-varianten/` gelegt (gemeinsamer Inhaltshash beider Dateien; die JS-Datei lädt
+  genau ihre WebAssembly-Datei; `skripte/kopiere-variantenengine.mjs`). Nach einem Update kommt so
+  nie altes JS mit neuer WebAssembly zusammen. Der Service Worker (`sw/variantenengine.ts`, Speicher
+  `engine-varianten-2`) liefert diese Dateien ohne Nachladen im Hintergrund, löscht beim Ablegen
+  ältere Fassungen derselben Datei (auch von ffish) und beim Aktivieren den alten Speicher und
+  Engine-Dateien fremder Fassungen.

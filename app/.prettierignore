@@ -5,6 +5,8 @@ node_modules/
 public/daten/
 public/engine/
 public/engine-varianten/
+# Fremder Bau der Variantenengine (werkzeuge/fairy_einkernig/bauen.sh)
+engine-quelle/
 public/maia/ort/
 src/daten/generiert/
 src/ui/brett/figurenpfade.generiert.ts

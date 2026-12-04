@@ -18,6 +18,11 @@
  * spiel/zuege.ts, speicher (Spielstand), daten/laden.ts (Kartensorten), regeln/karten.ts, i18n.
  */
 import { useEffect, useState } from "react";
+// Die Stile des Spiels (Pixelrahmen, Blindschach am Rahmen der App): Seit die Leiste nachgeladen
+// wird (4.12.2026), liegen sie nicht mehr im Startbündel; die Partieansicht der App braucht sie
+// für Partien des Abenteuers auch ohne die Spielhülle.
+import "../abenteuer.css";
+import "../abenteuer-atmosphaere.css";
 import type { Markierung } from "../../analyse/werkzeug";
 import { AuftragAbgebrochen, engine } from "../../engine/engineDienst";
 import { t } from "../../i18n/sprache";

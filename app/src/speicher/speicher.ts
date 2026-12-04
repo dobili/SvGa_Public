@@ -5,18 +5,18 @@
  * exportiere und importiere stehen in sicherung.ts). Einstellungen, Lernstand und Fortschritt
  * lesen und schreiben ausschließlich hierüber. Regeln aus Konzept 9.4: speichern nach jeder
  * Antwort, um dauerhaften Speicher bitten (seit V8, Nutzungsprüfung 25.10.2026, bei jedem Start,
- * solange der Browser ihn nicht gewährt hat), Fehler dem Leser zeigen, ältere Formate umwandeln. Komponenten abonnieren den Stand mit useSpeicher.
- * Ein Schreibvorgang, der beim Verlassen der Seite noch läuft, wird als Notstand gesichert
- * (speicher/notstand.ts) und beim nächsten Laden nachgeholt. Schreibt ein anderer Tab mitten im
- * eigenen Schreiben, setzt der nächste Schreibvorgang die offenen Änderungen auf dessen Stand.
- * Abhängigkeiten: speicher/datenbank.ts, speicher/format.ts, speicher/notstand.ts, app/merker.ts,
- * React.
+ * solange der Browser ihn nicht gewährt hat), Fehler dem Leser zeigen, ältere Formate umwandeln.
+ * Komponenten abonnieren den Stand mit useSpeicher. Ein Schreibvorgang, der beim Verlassen der
+ * Seite noch läuft, wird als Notstand gesichert (notstand.ts) und beim nächsten Laden nachgeholt;
+ * schreibt ein anderer Tab mitten im eigenen Schreiben, gelten die offenen Änderungen auf dessen
+ * Stand. Abhängigkeiten: datenbank.ts, format.ts, notstand.ts, merker.ts, React, varianten/alle.ts.
  */
 import { useSyncExternalStore } from "react";
 import { entferneMerker, liesMerker } from "../app/merker";
 import { hebeAuf, liesMitMarke, schreibeAbgeglichen, schreibeRoh } from "./datenbank";
 import { leereDaten, wandleUm, type Nutzerdaten } from "./format";
 import { merkerAlsFormat0 } from "./format0";
+import { ladeSpielvarianten } from "../spiel/varianten/alle";
 import { nimmNotstand, sichereNotstand, verwirfNotstand } from "./notstand";
 import { mitMerkerRekorden } from "./rekordmerker";
 import { alsMeldung, speicherfehlerArt } from "./speicherfehler";
@@ -154,7 +154,7 @@ async function liesMitNotstand(): Promise<{ roh: unknown; gerettet: boolean }> {
 
 async function ladeJetzt(jetzt: Date): Promise<void> {
   try {
-    const { roh, gerettet } = await liesMitNotstand();
+    const [{ roh, gerettet }] = await Promise.all([liesMitNotstand(), ladeSpielvarianten()]);
     if (roh === undefined) {
       setze({ daten: await ersterStart(jetzt), geladen: true });
       tabkanal();

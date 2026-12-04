@@ -48,7 +48,7 @@ export function Zugerratenleiste({
   const amEnde = stelle === null;
   return (
     <div className="zugleiste" data-testid="zugerraten-navigation">
-      <p ref={behaelter} className="zugzeile" aria-label={t("zugerraten.navigation")}>
+      <p ref={behaelter} className="zugzeile" role="group" aria-label={t("zugerraten.navigation")}>
         {texte.length === 0 && t("repertoiretrainer.nochKeinZug")}
         {texte.map((text, index) => (
           <Fragment key={`${index}-${text}`}>

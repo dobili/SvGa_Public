@@ -122,7 +122,7 @@ function Zuege({ halbzuege, pfad, beiPfad }: ZeilenEigenschaften) {
     zeigeImBehaelter(behaelter.current, aktuell.current);
   }, [pfad]);
   return (
-    <p ref={behaelter} className="zugzeile" aria-label={t("zugleiste.zeile")}>
+    <p ref={behaelter} className="zugzeile" role="group" aria-label={t("zugleiste.zeile")}>
       {halbzuege.map((halbzug, index) => {
         const istAktuell = index === pfad.length - 1;
         return (

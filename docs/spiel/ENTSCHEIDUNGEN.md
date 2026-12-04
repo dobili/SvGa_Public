@@ -1869,3 +1869,9 @@ Vollbildern, Eichung der Variantenbots je Variante (docs/MESSUNG_VARIANTENBOTS.m
 ohne Abenteuer-Code im Startpfad (Prüfung `pruefen:startpfad` in Actions), Variantenengine mit
 Hash im Namen. Dazu im Spiel: Querformat-Schwenks, Erzählzeilen nach dem Kartenwechsel,
 Vorrunde nach Abbruch (Simulation), Typfehler im Vorrundentest behoben.
+
+4.12.2026, Version 0.3.104: Zweig `tour-profil` des Schach-App-Chats: roter Job „App“ behoben
+(`/* @__PURE__ */` vor dem nachgeladenen Admin-Teil), Buchseite springt beim Start nicht mehr
+(useDaten merkt geladene Werte, CLS auf gedrosseltem Pixel 5 von 0,14 auf 0,017), Profil-Tour
+nennt alle Arten von Aussehen. Dazu: Herausforderer leeren den letzten Ausgang beim
+Partiebeginn, 9 Sackgassen-Wege auf 10 Karten behoben.

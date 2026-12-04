@@ -1,25 +1,13 @@
-Stand: 4.12.2026, morgens (Haupt-Chat): **0.3.90: Prüfung der Schach-App zusammengeführt.**
+Stand: 4.12.2026, morgens (Haupt-Chat): **0.3.91: Zurückstellen der App-Partie.**
 
 - 0.3.87 bis 0.3.89: Knopfschrift, Spülenschrank, Tuch, Fahrrad (Gemini, doppelte Auflösung über
   `quelle_fein`/`fein`), Chalet-Veranda Summit City, Deckwahl quer mit Knöpfen rechts.
 - 0.3.90: Zweig `pruefung-schachapp` des Schach-App-Chats (Sitzung session_016FuzDrkBYXaBu8bDMDppH2,
   Austausch direkt per send_message), Bericht docs/PRUEFUNG_SCHACHAPP_2026-12-04.md.
-- **Nächster Schritt:** abenteuer/anbindung/dienste.ts legePartieAn überschreibt `spiel.laufend`
-  ohne Rückfrage. Plan: App-Partie zurückstellen und zurückholen. Hinweise des Schach-App-Chats:
-  (1) Leser in speicher/partienLesen.ts, Sicherung/Wiederherstellung mit; (2) zurückholen an jedem
-  Ausgang (Abbruch, Kipppunkt/Wiedereinstieg, Speicherplatzwechsel, legePartieAn gibt null);
-  (3) Uhr der zurückgestellten Partie darf nicht weiterlaufen.
-  **Entwurf fertig:** docs/entwuerfe/zurueckstellen.patch (git apply; Feld `spiel.zurueckgestellt`,
-  speicher/zurueckstellen.ts, Tests grün). Durchsicht des Schach-App-Chats (4.12.2026): Ansatz gut,
-  vor dem Push noch: (b) Schutz in legePartieAn: Kann stelleZurueck nicht parken (Platz belegt und
-  `laufend` offene App-Partie), nichts überschreiben, null zurückgeben mit Meldung im Spiel („Du hast
-  noch eine offene Partie in der App“), Test dazu; in der App beim Start einer neuen Partie die
-  zurückgestellte in die Rückfrage „Partie ersetzen?“ einbeziehen (höchstens eine offene App-Partie).
-  (a) prüfen, dass mitGeladenemPlatz (speicherplaetze.ts) über mitLaufender(…, null) geht.
-  Kleinigkeiten: Kommentar in mitLaufender (greift nur bei null); sichtbarer Hinweis auf die
-  wartende Partie (Karte „Weiterspielen“ oder beim Start der Begegnung); Test über nachPartieende
-  mit Aufgabe/Zeit (zurückgeholte App-Partie darf nicht als beendet gelten).
-- Danach: Risiken aus dem Bericht (Variantenbots unter 600 Elo, Märchenremis, fairyEngine ohne
+- 0.3.91: Offene App-Partie wird vor einer Begegnung zurückgestellt (speicher/zurueckstellen.ts),
+  mit allen Punkten aus der Durchsicht des Schach-App-Chats (Schutz bei belegtem Platz, höchstens
+  eine offene App-Partie, Speicherplatzwechsel, Hinweis auf der Karte „Partie läuft“, Tests).
+- **Nächster Schritt:** Risiken aus dem Bericht (Variantenbots unter 600 Elo, Märchenremis, fairyEngine ohne
   Neustart, nebel.ts, ffish im Precache, Partienliste 50), Riesenbäume-Halte (Spieler-Durchlauf).
 
 Stand: 3.12.2026, abends (Haupt-Chat): **Autorenliste aufgeräumt, GitHub-Prüfungen grün.**

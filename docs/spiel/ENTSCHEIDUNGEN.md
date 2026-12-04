@@ -1784,3 +1784,15 @@ untereinander (auch im Laden und im Abspann), die Überschrift der Deckwahl blei
 Vorleseprogramme, die Karten sind quer 72 bis 80 px breit. Der Oberflächentest prüft, dass die
 erste Karte ohne Rollen ganz im Bild steht.
 
+
+4.12.2026, Version 0.3.91, offene App-Partie vor einer Begegnung (Befund und Durchsicht des
+Schach-App-Chats): Begann der Leser im Abenteuer eine Partie, während in der App eine eigene lief,
+ging diese verloren. Jetzt wandert sie mit angehaltener Uhr in das neue Feld `spiel.zurueckgestellt`
+(speicher/zurueckstellen.ts) und kommt zurück, sobald `laufend` frei ist: Ende, Abbruch, Ruhen des
+Speicherplatzes oder beim Lesen des Spielstands; Sicherung und Wiederherstellung tragen das Feld
+mit. Höchstens eine offene App-Partie: Eine neue App-Partie (nach „Partie ersetzen?“) verwirft eine
+zurückgestellte. Ist der Platz doch belegt, beginnt die Begegnung nicht, statt etwas zu
+überschreiben. Lädt der Leser einen Speicherplatz mit offener Begegnung, weicht eine freie
+App-Partie ebenso, statt dass die Partie des Platzes entfällt. Die Karte „Partie läuft“ nennt die
+wartende Partie. Keine Rückfrage im Spiel, weil sie die Geschichte unterbräche und der Leser der
+Spiel-App die App-Partie oft nicht kennt.

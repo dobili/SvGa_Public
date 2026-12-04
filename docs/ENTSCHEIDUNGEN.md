@@ -8706,3 +8706,39 @@ bei denen nichts „nicht geprüft“ ist. App-Punkte mit „nicht geprüft“ b
   (Gewinn 2,0, Remis 0,8). Die App hat offline keine Tablebase; „Tablebase-genau“ gilt für das Ziel,
   gespielt wird gegen Stockfish.
 
+## Praxisfallen für „Falle oder Köder“ (4.12.2026, Q3-2, Empfehlung vom Autor freigegeben)
+
+- **Definition (verbindlich):** Eine Falle ist ein Köderzug, der nicht der beste ist und die
+  Stellung deutlich verschlechtert, es sei denn, der Gegner antwortet mit dem naheliegenden falschen
+  Zug; „naheliegend“ heißt: Menschen seiner Stärke spielen ihn laut Lichess häufig.
+- **Daten:** die Zählungen des Praxisbuchs (`app/public/daten/praxisbuch.json`, Lichess September
+  2026, CC0, Züge ab 2 % einer Stelle, 20 Halbzüge), Zeitklassen je 200er-Band zusammengezählt.
+  Generator `python -m pipeline.trainer.falle_praxis` (`pipeline/trainer/praxisbaum.py` liest den
+  Baum), Stockfish 19 lite wie die übrigen Trainerdaten (Tiefe 18, Vorsieb Tiefe 10, etwa
+  3 Minuten auf freiem Rechner).
+- **Schwellen** (benannte Konstanten in `falle_praxis.py`, auch unter `massstab.praxis` in
+  `falle.json`): Bänder 600 bis 1799; Schlag ab 20 % der Antworten eines Bandes mit mindestens 200
+  Antworten; Köderzug mindestens 0,5 Bauern hinter dem besten Zug; Schlag mindestens 2 Bauern
+  hinter dem besten Zug und zusätzlich der Maßstab R50 (Leser danach höchstens −0,8); höchstens
+  Zug 15, kein Schach nach dem Köder. Nur Schläge als naheliegende Antwort, weil der Trainer
+  „Nehmen oder nicht?“ fragt.
+- **Warum lockerer als vorgeschlagen (30 %, 1 Bauer):** Mit den Vorschlagswerten blieb im ganzen
+  Baum (586 Kandidaten) eine Falle übrig, mit 20 % und 0,7 ebenfalls. Köder, die einen ganzen
+  Bauern kosten, spielen Menschen zu selten, um im Praxisbuch (ab 2 %) zu stehen. Mit 0,5 kommen
+  drei klassische Fallen dazu; darunter wäre der „Köder“ ein normaler Zug und der Schlag ein bloßer
+  Fehler (1. e4 e5 2. d4 f6 3. dxe5 fxe5??: Köder nur 0,1).
+- **Ergebnis:** 4 Praxisfallen (Herkunft `praxis`, Kennung `falle-p-…`): 2. f4 d6 3. fxe5?? und
+  2. f4 Sc6 3. fxe5?? (Dh4+, Dxe4+; als „imBuch 4.38“ markiert, weil Schlag und Widerlegung der
+  Falle aus Abb. 4.38 gleichen), Englund-artig 4. exd6 Se7 5. dxe7?? Lxf2+ und Zweispringerspiel
+  4. Sg5 Sxe4 5. Sxe4?? d5. Alle vier selbst begutachtet: echte Fallen mit klarer Lehre
+  (Schachgebot mit Doppelangriff, Abzug auf die Dame, Gabeltrick); keine aussortiert. Mehr gibt
+  der Baum nicht her; die Stichprobe von zehn war deshalb nicht möglich.
+- **App:** Vor der Entscheidung zeigt die Herkunftszeile nur „Aus der freien Lichess-Datenbank“
+  (jede Praxisfalle ist eine Falle, die Herkunft soll nichts verraten), danach Anteil und Band und
+  gegebenenfalls „Auch im Buch: Abb. …“. Schema: `trainer-falle.schema.json` (`praxisherkunft`,
+  `massstab.praxis`), Quelle `praxis` in `trainer-gemeinsam.schema.json`. `falle.py` behält beim
+  Neubau die Praxisfallen. Lizenz: CC0, in `docs/LIZENZEN.md` und auf der Lizenzseite genannt.
+- **Offen:** Mehr Fallen bräuchten tiefere Zählungen (die vollen Zählungen liegen nur lokal in
+  `buch/arbeit/praxisbuch/`) oder stille naheliegende Antworten (übersehene Gabel ohne Schlag);
+  dafür müsste der Trainer statt „Nehmen“ auch „Spielen“ fragen.
+

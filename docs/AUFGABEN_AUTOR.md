@@ -1559,6 +1559,21 @@ Ablaufdatum, nicht erreichte Ziele zählt die App nirgends.
 
 ### App: Training und Trainer
 
+- [ ] N2940. **Praxisfallen in „Falle oder Köder“ (Q3-2, deine Freigabe):** Vier neue Fallen aus
+      echten Lichess-Partien, in die Spieler von 600 bis 1799 Elo häufig hineinlaufen. Öffnen:
+      unten „Training“ › „Falle oder Köder“ › „Runde starten“ (die vier sind Stufe 3 und 5; bis
+      eine kommt, evtl. zwei, drei Runden). Erkennbar an „Aus der freien Lichess-Datenbank“ ohne
+      Wertung; nach der Entscheidung steht dort etwa „Aus der Praxis: 24 % der Spieler mit 600 bis
+      799 Elo nehmen hier (Lichess)“ und bei zweien „(Auch im Buch: Abb. 4.38)“. Die vier:
+      1. e4 e5 2. f4 d6 3. fxe5?? Dh4+ und 2... Sc6 3. fxe5?? Dh4+ (die Falle aus Abb. 4.38 mit
+      anderem Köder, deshalb markiert), 1. d4 e5 2. dxe5 Lc5 3. Sf3 d6 4. exd6 Se7 5. dxe7?? Lxf2+
+      6. Kxf2 Dxd1, 1. e4 e5 2. Sf3 Sc6 3. Lc4 Sf6 4. Sg5 Sxe4 5. Sxe4?? d5 (Gabel).
+      Definition: Der Köderzug ist nicht der beste (mindestens einen halben Bauern schlechter),
+      mindestens jeder fünfte Spieler eines Bandes nimmt, das Nehmen kostet mindestens zwei Bauern.
+      Mit deinen Vorschlagswerten (30 %, ein Bauer) blieb im ganzen Eröffnungsbaum nur die letzte
+      übrig; schon umgesetzt mit den lockeren Werten, Widerspruch genügt. Sind es echte,
+      lehrreiche Fallen, und verrät die Herkunftszeile vor der Entscheidung nichts?
+
 Alle Trainer mit Runden beginnen jetzt mit derselben Startkarte (dein Entwurf G1): oben ein
 kleines Beispielbrett mit einem Satz, worum es geht; darunter „Deine Runde“ als antippbare Zeilen
 mit den Werten deiner letzten Runde; ein großer Knopf „Runde starten“; darunter weitere Modi als

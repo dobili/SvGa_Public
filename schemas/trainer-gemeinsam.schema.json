@@ -44,7 +44,7 @@
             "additionalProperties": false,
             "required": ["kennung", "name", "lizenz", "anzahl"],
             "properties": {
-              "kennung": { "enum": ["buch", "lichess"] },
+              "kennung": { "enum": ["buch", "lichess", "praxis"] },
               "name": { "type": "string" },
               "lizenz": { "type": "string" },
               "adresse": { "type": "string" },

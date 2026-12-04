@@ -59,6 +59,45 @@
         "falleSchlechterAb": {
           "description": "Falle: Nach dem Nehmen steht der Leser außerdem mindestens so weit im Minus; Geschenk: nicht so weit im Minus",
           "type": "number"
+        },
+        "praxis": {
+          "description": "Schwellen der Praxisfallen (pipeline/trainer/falle_praxis.py, Q3-2)",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "haeufigAb",
+            "bandVon",
+            "bandBis",
+            "koederVerlustAb",
+            "falleVerlustAb",
+            "hoechstensZug"
+          ],
+          "properties": {
+            "haeufigAb": {
+              "description": "Mindestanteil des Schlags unter den Antworten eines Bandes",
+              "type": "number"
+            },
+            "bandVon": {
+              "description": "Unterste Bandgrenze (Elo)",
+              "type": "integer"
+            },
+            "bandBis": {
+              "description": "Obere Grenze der Bänder, ausschließlich (Elo)",
+              "type": "integer"
+            },
+            "koederVerlustAb": {
+              "description": "Köderzug mindestens so viele Bauern hinter dem besten Zug",
+              "type": "number"
+            },
+            "falleVerlustAb": {
+              "description": "Der häufige Schlag kostet mindestens so viele Bauern",
+              "type": "number"
+            },
+            "hoechstensZug": {
+              "description": "Köderzug spätestens in diesem Zug",
+              "type": "integer"
+            }
+          }
         }
       }
     },
@@ -70,6 +109,49 @@
     }
   },
   "$defs": {
+    "praxisherkunft": {
+      "description": "Praxisfalle: Köderzug aus dem Zugbaum echter Lichess-Partien (CC0), auf den Spieler eines Bandes häufig mit dem Schlag antworten",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "quelle",
+        "zugfolge",
+        "band",
+        "anteil",
+        "antworten",
+        "koederVerlust"
+      ],
+      "properties": {
+        "quelle": { "const": "praxis" },
+        "zugfolge": {
+          "description": "Zugfolge ab der Grundstellung bis einschließlich Köderzug (englisch, SAN)",
+          "type": "string"
+        },
+        "band": {
+          "description": "Untere Grenze des 200er-Bandes, in dem der Schlag am häufigsten ist",
+          "type": "integer"
+        },
+        "anteil": {
+          "description": "Anteil des Schlags an allen Antworten dieses Bandes (0 bis 1)",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "antworten": {
+          "description": "Gezählte Antworten dieses Bandes",
+          "type": "integer",
+          "minimum": 1
+        },
+        "koederVerlust": {
+          "description": "So viele Bauern ist der Köderzug schlechter als der beste Zug des Fallenstellers",
+          "type": "number"
+        },
+        "imBuch": {
+          "description": "Abbildung des Fallenkabinetts (Kapitel 4), die diese Stellung schon zeigt",
+          "type": "string"
+        }
+      }
+    },
     "aufgabe": {
       "type": "object",
       "additionalProperties": false,
@@ -93,7 +175,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^falle-(b|l)-[0-9A-Za-z.-]+$"
+          "pattern": "^falle-(b|l|p)-[0-9A-Za-z.-]+$"
         },
         "fenVorher": {
           "description": "Die Stellung vor dem Köder-Zug (der Gegner des Lesers am Zug)",
@@ -147,7 +229,10 @@
           "$ref": "trainer-gemeinsam.schema.json#/$defs/schwierigkeit"
         },
         "herkunft": {
-          "$ref": "trainer-gemeinsam.schema.json#/$defs/herkunft"
+          "oneOf": [
+            { "$ref": "trainer-gemeinsam.schema.json#/$defs/herkunft" },
+            { "$ref": "#/$defs/praxisherkunft" }
+          ]
         },
         "messung": {
           "$ref": "trainer-gemeinsam.schema.json#/$defs/messung"

@@ -19,13 +19,28 @@
    "lizenz": "CC0 1.0",
    "adresse": "https://database.lichess.org/#puzzles",
    "anzahl": 120
+  },
+  {
+   "kennung": "praxis",
+   "name": "Lichess-Datenbank 2026-09, gewertete Partien Blitz, Schnellschach, Klassisch (CC0), Zählungen des Praxisbuchs",
+   "lizenz": "CC0 1.0",
+   "adresse": "https://database.lichess.org/",
+   "anzahl": 4
   }
  ],
  "massstab": {
   "falleAbVerlust": 1.5,
   "falleSchlechterAb": 0.8,
   "geschenkBisVerlust": 0.3,
-  "tiefe": 18
+  "tiefe": 18,
+  "praxis": {
+   "haeufigAb": 0.2,
+   "bandVon": 600,
+   "bandBis": 1800,
+   "koederVerlustAb": 0.5,
+   "falleVerlustAb": 2.0,
+   "hoechstensZug": 15
+  }
  },
  "eichung": {
   "t0-l0": 3,
@@ -5237,6 +5252,148 @@
     "tiefe": 8,
     "laenge": 1,
     "klasse": "t2-l0"
+   },
+   "schwierigkeit": 5
+  },
+  {
+   "id": "falle-p-e4-e5-f4-Nc6-fxe5",
+   "fenVorher": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+   "vorzug": "Nc6",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 1 3",
+   "amZug": "w",
+   "angebot": "fxe5",
+   "antwort": "falle",
+   "wertVorher": 0.21,
+   "wertNachher": -6.27,
+   "verlustBeimNehmen": 6.48,
+   "bester": "Nf3",
+   "fortsetzung": [
+    "fxe5",
+    "Qh4+",
+    "g3",
+    "Qxe4+",
+    "Qe2",
+    "Qxh1"
+   ],
+   "herkunft": {
+    "quelle": "praxis",
+    "zugfolge": "e4 e5 f4 Nc6",
+    "band": 600,
+    "anteil": 0.221,
+    "antworten": 560,
+    "koederVerlust": 0.66,
+    "imBuch": "4.38"
+   },
+   "messung": {
+    "tiefe": 2,
+    "laenge": 1,
+    "klasse": "t0-l0"
+   },
+   "schwierigkeit": 3
+  },
+  {
+   "id": "falle-p-e4-e5-f4-d6-fxe5",
+   "fenVorher": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+   "vorzug": "d6",
+   "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 0 3",
+   "amZug": "w",
+   "angebot": "fxe5",
+   "antwort": "falle",
+   "wertVorher": 0.22,
+   "wertNachher": -3.76,
+   "verlustBeimNehmen": 3.98,
+   "bester": "d3",
+   "fortsetzung": [
+    "fxe5",
+    "Qh4+",
+    "Ke2",
+    "Qxe4+",
+    "Kf2",
+    "Qd4+"
+   ],
+   "herkunft": {
+    "quelle": "praxis",
+    "zugfolge": "e4 e5 f4 d6",
+    "band": 600,
+    "anteil": 0.244,
+    "antworten": 209,
+    "koederVerlust": 0.67,
+    "imBuch": "4.38"
+   },
+   "messung": {
+    "tiefe": 1,
+    "laenge": 1,
+    "klasse": "t0-l0"
+   },
+   "schwierigkeit": 3
+  },
+  {
+   "id": "falle-p-d4-e5-dxe5-Bc5-Nf3-d6-exd6-Ne7-dxe7",
+   "fenVorher": "rnbqk1nr/ppp2ppp/3P4/2b5/8/5N2/PPP1PPPP/RNBQKB1R b KQkq - 0 4",
+   "vorzug": "Ne7",
+   "fen": "rnbqk2r/ppp1nppp/3P4/2b5/8/5N2/PPP1PPPP/RNBQKB1R w KQkq - 1 5",
+   "amZug": "w",
+   "angebot": "dxe7",
+   "antwort": "falle",
+   "wertVorher": 1.98,
+   "wertNachher": -3.83,
+   "verlustBeimNehmen": 5.81,
+   "bester": "Nc3",
+   "fortsetzung": [
+    "dxe7",
+    "Bxf2+",
+    "Kxf2",
+    "Qxd1",
+    "Nc3",
+    "Qxc2"
+   ],
+   "herkunft": {
+    "quelle": "praxis",
+    "zugfolge": "d4 e5 dxe5 Bc5 Nf3 d6 exd6 Ne7",
+    "band": 1200,
+    "anteil": 0.381,
+    "antworten": 1997,
+    "koederVerlust": 0.57
+   },
+   "messung": {
+    "tiefe": 5,
+    "laenge": 1,
+    "klasse": "t1-l0"
+   },
+   "schwierigkeit": 5
+  },
+  {
+   "id": "falle-p-e4-e5-Nf3-Nc6-Bc4-Nf6-Ng5-Nxe4-Nxe4",
+   "fenVorher": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+   "vorzug": "Nxe4",
+   "fen": "r1bqkb1r/pppp1ppp/2n5/4p1N1/2B1n3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+   "amZug": "w",
+   "angebot": "Nxe4",
+   "antwort": "falle",
+   "wertVorher": 2.02,
+   "wertNachher": -1.48,
+   "verlustBeimNehmen": 3.5,
+   "bester": "Bxf7+",
+   "fortsetzung": [
+    "Nxe4",
+    "d5",
+    "Bd3",
+    "dxe4",
+    "Bxe4",
+    "Bd7"
+   ],
+   "herkunft": {
+    "quelle": "praxis",
+    "zugfolge": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Nxe4",
+    "band": 1000,
+    "anteil": 0.36,
+    "antworten": 2233,
+    "koederVerlust": 2.01
+   },
+   "messung": {
+    "tiefe": 4,
+    "laenge": 1,
+    "klasse": "t1-l0"
    },
    "schwierigkeit": 5
   }

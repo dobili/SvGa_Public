@@ -403,6 +403,15 @@ def schreibe(buch: list[dict], lichess: list[dict], ziel: Path = ZIELDATEI) -> d
         "eichung": dict(sorted(eichung.items())),
         "aufgaben": buch + lichess,
     }
+    # Die Praxisfallen (falle_praxis.py, eigener Befehl) aus der vorhandenen Datei behalten.
+    from pipeline.trainer.falle_praxis import eintragen
+
+    praxis = (
+        [a for a in lies_json(ziel)["aufgaben"] if a["herkunft"]["quelle"] == "praxis"]
+        if ziel.exists()
+        else []
+    )
+    daten = eintragen(daten, praxis)
     schreibe_daten(ziel, daten, SCHEMA)
     return daten
 

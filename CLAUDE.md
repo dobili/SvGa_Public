@@ -104,6 +104,7 @@ python -m pipeline.zugfolgen.konstruieren --engine PFAD   # konstruierte Partien
 python -m pipeline.pruefen.tablebase   # Endspielabbildungen bis 7 Steine gegen die Lichess-Tablebase (Netz, Zwischenspeicher in buch/arbeit)
 python -m pipeline.trainer.abbildungsziele   # Ziele „Gewinne“, „Halte Remis“, „Setze matt in N“ je Abbildung (Q5-1c): Tablebase bis 7 Steine (Netz), sonst Stockfish; nach inhalte/de/trainer/abbildungsziele.json
 python -m pipeline.praxisbuch.baender app/public/daten/eroeffnungsbaender.json buch/arbeit/praxisbuch/voll.tsv buch/arbeit/praxisbuch/voll2.tsv   # Eröffnungen je Elo-Band (Zählungen nur lokal)
+python -m pipeline.trainer.falle_praxis [--trocken]   # Praxisfallen für „Falle oder Köder“ (Q3-2): Köderzüge im Praxisbuch, auf die 600er bis 1600er häufig (ab 20 %) mit einem verlierenden Schlag antworten, Stockfish prüft (etwa 15 Minuten), schreibt inhalte/de/trainer/falle.json
 python -m pipeline.abenteuer.weltpuzzle --bild /tmp/welt.png   # Schach-Abenteuer: Außenkarten über ihre Zugänge aneinanderlegen (Überlappungen, offene Ringe, Randbrüche); --ort KENNUNG grenzt ein
 python -m pipeline.abenteuer.weltkarte PRIVAT ZIEL --orte mapleFalls,cedarCreek   # Weltkarte: Kartenbilder, daten.json und weltkarte.html mit Ausgängen und Reisen (nichts ins private Paket)
 python -m pipeline.abenteuer.portraetblatt EINGABE.png AUSGABE.png --raster 3x2   # Porträtblatt aus einem Gemini-Blatt (grüner Grund): Felder, Pixelraster, 3×2 à 64

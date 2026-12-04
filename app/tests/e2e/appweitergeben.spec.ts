@@ -19,12 +19,23 @@ async function oeffneBlatt(page: Page) {
   return blatt;
 }
 
-test("App weitergeben: QR-Code, Link kopieren, WhatsApp und Mail", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("App weitergeben: QR-Code, Link kopieren, WhatsApp und Mail", async ({ page }) => {
   // Ohne Teilen-Menü (wie Firefox am Rechner): nur WhatsApp, Mail und Kopieren. Die
-  // Init-Skripte stehen vor dem ersten Laden, damit sie schon beim Start gelten.
+  // Init-Skripte stehen vor dem ersten Laden, damit sie schon beim Start gelten. Die
+  // Zwischenablage ist eine Attrappe: WebKit kennt die Berechtigung „clipboard-write“ nicht.
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "share", { value: undefined, configurable: true });
+    let inhalt = "";
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: {
+        writeText: (text: string) => {
+          inhalt = text;
+          return Promise.resolve();
+        },
+        readText: () => Promise.resolve(inhalt),
+      },
+    });
   });
   await starteImBrowser(page);
   const blatt = await oeffneBlatt(page);

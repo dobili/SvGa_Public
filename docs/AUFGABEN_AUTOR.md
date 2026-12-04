@@ -1959,6 +1959,42 @@ Bündel des Kapitels, etwa „Denkroutine“ oder „Planfindung“; ein Tipp ö
 - [ ] N2906. Zwei Kleinigkeiten fürs Auge: Im Steckbrief überdeckt der Pfeil der eingeklappten
       Kommentarzeile womöglich das Textende („…aus Kap“), und im Rückblick Zug für Zug wirkt der Pfeil
       neben der Glühbirnen-Zeile verzerrt. Siehst du das auf deinem Handy auch?
+- [ ] N2950. **Aussehen im Profilkopf und viel mehr Extras (dein Wunsch vom 4.12.2026):** Oben im
+      Profil steht dein Aussehen jetzt genau wie in „Dein Aussehen“ › „So siehst du gerade aus“:
+      Porträt mit Rahmen, darunter der Titel als goldenes Band mit Zeichen und die Zeile „Stufe 3 ·
+      Zentrum“, dahinter dein Hintergrund (ohne Wahl wie bisher Konfetti). Der Stift zum Bearbeiten
+      bleibt oben rechts. Neu in „Dein Aussehen“: Reiter „Hintergrund“ (Konfetti, Schlicht und zehn
+      freischaltbare: Schachmuster, Pergament, Holzbrett, Garten, Abendrot, Bibliothek, Turniersaal,
+      Küste, Sternenhimmel, Nordlicht), Reiter „Anstecker“ (sechs kleine Abzeichen unten rechts am
+      Porträt: Bauer, Flamme, Springer, Turm, Dame, König), dazu zehn neue Rahmen (Eichenlaub,
+      Schachbrettkante, Feder, Springer-Ornament, Lorbeerkranz, Rubine, Türme, Sternenrahmen,
+      Goldglanz, Königsrahmen) und dreizehn neue Titel (Lehrling, Fragensteller, Sammler,
+      Eröffnungskenner, Strukturdenker, Zielstrebig, Rekordjäger, Bot-Bezwinger, Ausdauernd,
+      Rechner, Endspielkünstler, Bücherwurm, Meisterplaner). Freigeschaltet wird über das, was die
+      App schon zählt: Stufe, Orden der Buchteile, Themen in Gold und deine Abzeichen; früh gibt es
+      Kleines (erste Partie, erste Übung), spät Seltenes (Stufe 10, zehn Themen in Gold). Die Reiter
+      brechen jetzt in zwei Zeilen um, damit keiner verdeckt ist. Bitte prüfen: (1) Stufe 4 über die
+      Probe der Aufgabenseite, dann „Schachbrettkante“ und „Holzbrett“ anlegen: Sieht der Profilkopf
+      aus wie die Vorschau, hell und dunkel? (2) Ist der Text auf jedem Hintergrund gut lesbar?
+      (3) Der Goldglanz und der Sternenhimmel bewegen sich ganz ruhig; mit „Bewegung reduzieren“ im
+      Handy stehen sie still. Zu ruhig, zu unruhig? (4) Passen die Namen und Bedingungen, gefällt
+      dir die Verteilung über die Lernreise? Ohne Spielstand im Schach-Abenteuer sieht man von den
+      Spiel-Extras (N2951) nichts, auch nicht im Zähler „x von y Extras“.
+- [ ] N2951. **Extras aus dem Schach-Abenteuer (Liste des Spiel-Chats vom 4.12.2026):** Mit einem
+      Spielstand erscheinen in „Dein Aussehen“ zusätzlich: Rahmen „Holzfiguren“ (Holzspringer,
+      -läufer, -turm und Pavillon-Springer gefunden), „Drache“, „Bison“, „Falke“ (Drachenschuppe,
+      Bisonhaar, Falke aus Holz), „Neon-K“ (Fund Neon-K), „Clubnadeln“ (ab 4 Nadeln) und „Alle
+      Nadeln“ (alle 8); Hintergründe Maple Falls, Port Delacroix, Summit City und Capital (Akt 1
+      bis 4), „Leuchtturm“ mit Lichtstrahl (Leuchtturmlinse) und „Arena“ (Teilnehmerausweis); Titel
+      Postreiter, 960-Spieler, Problemlöser (Funde), Bronze-, Silber- und Goldliga (in der Farbe
+      der Liga), „Ebenbürtiger Rivale“ (Rivale getroffen), „Hat Ambrose zugehört“ (Abschied),
+      „Champion von Capital“ (Finale besprochen); dazu der Reiter „Porträt“ mit zehn Figuren aus
+      dem Spiel (Held, Heldin, Ambrose, Mira, Victor, Juno, Kira, Nova, Okafor, Coach Delgado), frei,
+      sobald du die Figur im Spiel getroffen hast. Das Porträt erscheint im Profil und an der Uhr
+      nur, wenn das Spielpaket geladen ist; sonst steht dein eigenes Porträt da. Bitte prüfen: Mit
+      einem Spielstand (etwa aus Akt 2) die Reiter durchsehen, ein Porträt anlegen (scharfe Pixel?)
+      und das Spielpaket einmal löschen: Fällt das Profil auf dein Porträt zurück? Passen Namen und
+      Bedingungen?
 Nach deiner Wahl („alle 15 Punkte umsetzen“) stehen auf vielen Seiten weniger Sätze: Bildzeichen
 sagen dasselbe, und die Erklärungen stehen vollständig hinter einem ⓘ (Kreis mit kleinem i). Ein
 Tipp auf ⓘ öffnet darunter eine Sprechblase, ein zweiter Tipp schließt sie. Bitte jeden Punkt im

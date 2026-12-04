@@ -4,6 +4,29 @@ Protokoll aller Entscheidungen mit Datum und Begründung. Die Entscheidungen bis
 stehen ausführlich im Pflichtenheft (Abschnitt „Entscheidungen vom 13.10.2026“) und im
 technischen Konzept; hier nur die Kurzfassung und alles, was danach dazukam.
 
+## 4.12.2026 – Aussehen im Profilkopf, mehr Extras (Zweig profil-aussehen)
+
+- **Profilkopf wie die Vorschau:** Profilkarte und „So siehst du gerade aus“ teilen eine Komponente
+  (`extras/Aussehenskopf.tsx`: Porträt mit Rahmen und Anstecker, Name, Titelband, „Stufe N · Name“)
+  und eine Hintergrundebene (`extras/Aussehenshintergrund.tsx`). Die alte Titelzeile ist entfallen.
+- **Konfetti bleibt eine eigene Art,** weil es die Farben der Feiern bestimmt; der Hintergrund ist
+  eine neue Art mit den immer freien Werten „Konfetti“ (Vorgabe, zeigt das Konfetti in den
+  gewählten Farben wie bisher) und „Schlicht“. Deshalb muss keine gespeicherte Wahl umgestellt
+  werden: Ohne neuen Merker sieht jeder dasselbe wie vorher (Test in `extrawahl.test.ts`).
+- **Neue Arten** Hintergrund, Anstecker und Porträt (aus dem Schach-Abenteuer), je als Merker auf
+  dem Gerät wie Rahmen und Titel (kein neues Speicherfeld). Das Porträt speichert nur die Kennung;
+  das Bild kommt aus dem privaten Paket über einen dynamischen Import, ohne Paket gilt das
+  Grundporträt. Die Buch-Fassung lädt den Paketlader dafür nicht mit (eigener Chunk, geprüft am Bau
+  mit `APP_FASSUNG=buch`).
+- **Bedingungen nur aus vorhandenen Zählern:** neu ist die Bedingungsart „abzeichen“ (verdientes
+  Abzeichen des Profils, mit Probe); dazu für das Spiel „akt“, „liga“, „dialog“ und „nadeln“, gelesen
+  über `abenteuer/anbindung/extramerkmale.ts`. Alle Spiel-Extras bleiben ohne Spielstand unsichtbar.
+- **Umfang allein mit der App** (Wunsch des Autors): 13 Rahmen, 10 Hintergründe, 15 Titel,
+  6 Anstecker. Alle Bilder sind eigene, kleine SVG unter `app/public/extras/` (kein fremdes Werk,
+  keine Lizenzfrage).
+- **Bewegung:** Goldglanz, Sternenhimmel, Nordlicht und Leuchtturm atmen langsam, nur ohne
+  „Bewegung reduzieren“.
+
 ## 17.11.2026 – Version 0.3.55: Das Buch ist erschienen
 
 - **Startseite:** Die Platzhalter „ISBN folgt“ und „Links folgen“ sind ersetzt durch Links zu Thalia
@@ -8774,3 +8797,29 @@ bei denen nichts „nicht geprüft“ ist. App-Punkte mit „nicht geprüft“ b
   `engine-varianten-2`) liefert diese Dateien ohne Nachladen im Hintergrund, löscht beim Ablegen
   ältere Fassungen derselben Datei (auch von ffish) und beim Aktivieren den alten Speicher und
   Engine-Dateien fremder Fassungen.
+
+## Gezeichneter Profilschmuck über die Gemini-Schnittstelle (4.12.2026, Erlaubnis des Autors)
+
+- **Warum:** Die neuen Extras im Profilkopf (Rahmen, Hintergründe, Anstecker) waren schlichte,
+  selbst gezeichnete SVG. Der Autor erlaubte, schönere Fassungen mit der Gemini-Schnittstelle zu
+  erzeugen, wo sie besser aussehen. Nur die App-eigenen Extras (`extraliste.ts`); die Spiel-Extras
+  zeigen die Chessfare-Welt und behalten ihre SVG.
+- **Erzeugt:** 24 Bilder (1 Probe zum vollen Preis, 23 im Stapel zum halben), Modell
+  `gemini-nano-banana-2.1`, 1K, einheitlicher Stil („flat illustration, warme Buchfarben, dezentes
+  Gold“, ohne Schrift, Menschen, Wasserzeichen). Gemini erzeugt nur (Regel 7a); Auswahl, Prüfung
+  und Nacharbeit machte Claude am vergrößerten Bild. Übernommen: 9 Rahmen (Eiche, Schachbrett,
+  Feder, Springer, Lorbeer, Rubin, Turm, Sterne, Krone), 9 Hintergründe (Pergament, Holzbrett,
+  Garten, Abendrot, Bibliothek, Turniersaal, Küste, Sternenhimmel, Nordlicht), 6 Anstecker.
+  Schlicht blieben die Ringe Bronze/Silber/Gold, der Goldglanz (CSS) und das Schachmuster.
+- **Nacharbeit:** Rahmen und Anstecker auf einfarbigem Grund (Grün, bei grünem Laub Magenta)
+  erzeugt, freigestellt (Farbsaum herausgerechnet), um das Loch zentriert, Loch auf 54 bis 60 %
+  der Breite, 256 px (Anstecker 128 px); Hintergründe auf 2 : 1 zugeschnitten (Nordlicht ohne
+  hellen Rand), 800 × 400. WebP: Rahmen 17 bis 28 KB, Hintergründe 8 bis 22 KB, Anstecker 4 bis
+  5 KB, zusammen etwa 0,4 MB.
+- **Einbau:** Dateien unter `app/public/extras/bilder/`, nicht im Vorab-Speicher (globIgnores),
+  sondern beim ersten Ansehen im Laufzeitspeicher `extrabilder-1` (`sw/extrabilder.ts`, wie die
+  Variantenengine). Das eigene SVG bleibt als `rueckfall`: Lädt das WebP nicht (offline vor dem
+  ersten Ansehen), tauscht `extrabild.ts` die Quelle einmal gegen das SVG. Gezeichnete Rahmen
+  liegen mit 148 % statt 136 % über dem Porträt (Stil über `[src$=".webp"]`, der Rückfall behält
+  die alten Maße). Lizenz: `docs/LIZENZEN.md` und Lizenzseite (`profilschmuck`, de/en):
+  KI-erzeugt, nicht unter der GPL, Google beansprucht kein Eigentum.

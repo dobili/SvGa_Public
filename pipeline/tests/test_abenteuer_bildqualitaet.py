@@ -1,8 +1,10 @@
 """Tests der Bildqualität der Gemini-Bilder (bildqualitaet.py) und des Rasterverfahrens (pixelraster.py).
 
 Dauertest: Zahl der Gemini-Bilder, die zwei oder mehr LimeZu-Grenzen überschreiten, höchstens
-``OBERGRENZE`` (2.12.2026: vorher 85, nach Nacharbeit und Neuerzeugung 52). Die Grenze darf nur
-sinken. Braucht das private Paket (``SVGA_PRIVAT``); die Verfahrenstests laufen mit gebauten Bildern.
+``OBERGRENZE`` (2.12.2026: vorher 85, nach Nacharbeit und Neuerzeugung 52; 4.12.2026: vorher 52,
+nach der Nacharbeit je Bild mit Sichtprüfung, ``werkzeuge/bildqualitaet_0412.py`` im privaten Paket, 19).
+Die Grenze darf nur sinken. Braucht das private Paket (``SVGA_PRIVAT``); die Verfahrenstests laufen
+mit gebauten Bildern.
 """
 
 import json
@@ -24,7 +26,7 @@ from pipeline.abenteuer.pixelraster import (  # noqa: E402
 )
 from pipeline.abenteuer.pixelraster_nach import kante_glaetten, nacharbeiten, umriss_dunkel  # noqa: E402
 
-OBERGRENZE = 52
+OBERGRENZE = 19
 PALETTE = np.array([[40, 60, 40], [80, 140, 70], [120, 180, 90], [90, 60, 40]], np.uint8)
 
 
@@ -140,6 +142,6 @@ def test_gemini_bilder_nur_weniger_befunde():
     befunde = B.pruefe()
     assert len(befunde) <= OBERGRENZE, (
         f"{len(befunde)} Gemini-Bilder passen schlechter zu LimeZu als erlaubt ({OBERGRENZE}). "
-        "Neue Bilder mit werkzeuge/bildqualitaet_0212.py nacharbeiten oder neu erzeugen:\n"
-        + "\n".join(befunde[:20])
+        "Neue Bilder mit werkzeuge/bildqualitaet_0212.py und bildqualitaet_0412.py nacharbeiten "
+        "oder neu erzeugen:\n" + "\n".join(befunde[:20])
     )

@@ -120,5 +120,7 @@ export const BAUSTEINE: readonly Lizenzbaustein[] = [
   { kennung: "abenteuergrafik", quelle: "https://limezu.itch.io/" },
   { kennung: "abenteuerki" },
   { kennung: "abenteuerton" },
+  // Gezeichneter Profilschmuck (Rahmen, Hintergründe, Anstecker, 4.12.2026): KI-Hinweis.
+  { kennung: "profilschmuck" },
   { kennung: "badrap", text: PAKETTEXTE, pakete: ["@badrap/result"] },
 ];

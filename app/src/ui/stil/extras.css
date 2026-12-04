@@ -36,52 +36,12 @@
   );
 }
 
-/* Konfetti im Hintergrund: Schmuck, unter allem anderen, leicht durchscheinend. */
-.extrabuehne-konfetti {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.35;
-  pointer-events: none;
-}
-
-.extrabuehne > :not(.extrabuehne-konfetti) {
-  position: relative;
-}
-
 .extrabuehne-marke {
   font-size: var(--groesse-fein);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-leise);
-}
-
-.extrabuehne-kopf {
-  display: flex;
-  align-items: center;
-  gap: calc(var(--raster) * 2);
-}
-
-.extrabuehne-portraet {
-  flex: none;
-  width: 84px;
-  --rahmenbreite: 5px;
-}
-
-.extrabuehne-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  min-width: 0;
-}
-
-.extrabuehne-name {
-  font-family: var(--schrift-titel);
-  font-size: var(--groesse-titel);
-  overflow-wrap: anywhere;
 }
 
 .extrabuehne-brett {
@@ -267,9 +227,10 @@
   height: 100%;
 }
 
+/* 48 px, damit der Schmuck eines Rahmens (über den Rand hinaus) in die Kachel passt. */
 .extravorschau-portraet {
   display: block;
-  width: 56px;
+  width: 48px;
 }
 
 .extravorschau-konfetti,
@@ -371,6 +332,11 @@
 .spielerbild-rahmen > .gegner-portraet {
   border-radius: 50%;
   box-shadow: 0 0 0 var(--rahmenbreite, 3px) var(--rahmenfarbe);
+}
+
+/* Gezeichnete Rahmen bringen ihren Ring im Bild mit (Spielerbild.tsx, rahmenklassen). */
+.spielerbild-rahmen.spielerbild-gemalt > .gegner-portraet {
+  box-shadow: none;
 }
 
 .spielerbild-rahmen-bronze {

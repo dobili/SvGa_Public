@@ -131,7 +131,10 @@ export function Deckwahl({
     >
       {/* Nur der Inhalt rollt, die Knöpfe stehen darunter (Querformat, 19.11.2026): Der am Rand
           feststehende Hauptknopf verdeckte sonst die Bedenkzeit-Knöpfe. */}
-      <div className="abenteuer-menue-inhalt" data-testid="abenteuer-deckwahl-inhalt">
+      <div
+        className="abenteuer-menue-inhalt abenteuer-deckwahl-inhalt"
+        data-testid="abenteuer-deckwahl-inhalt"
+      >
         <h2>{tSpiel("deck.titel")}</h2>
         {steckbrief.zeilen.length > 0 && (
           <div className="abenteuer-steckbrief" data-testid="abenteuer-lupe">

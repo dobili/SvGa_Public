@@ -1778,3 +1778,9 @@ verkleinerte Fassung. Das umgedrehte Rad ist dasselbe Bild, senkrecht gespiegelt
 verlängerter Sattelstütze. Gemini statt PixelLab, weil Gemini hier über die Schnittstelle läuft und
 im Stil der Karte malt; PixelLab bleibt für Figuren und Tiere mit Bewegung.
 
+4.12.2026, Deckwahl quer (Hinweis aus dem Spieler-Durchlauf 3.12.2026): Mit Lupe, Bedenkzeit und
+Hinweis lag die Kartenreihe quer halb unter der Knopfleiste. Quer stehen die Knöpfe jetzt rechts
+untereinander (auch im Laden und im Abspann), die Überschrift der Deckwahl bleibt nur für
+Vorleseprogramme, die Karten sind quer 72 bis 80 px breit. Der Oberflächentest prüft, dass die
+erste Karte ohne Rollen ganz im Bild steht.
+

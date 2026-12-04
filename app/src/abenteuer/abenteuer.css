@@ -284,12 +284,22 @@ body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
 }
 
 @media (orientation: landscape) and (max-height: 500px) {
+  /* Quer stehen die Knöpfe rechts untereinander statt unter dem Inhalt: Mit Lupe und Hinweis
+     darüber lag die Kartenreihe sonst halb unter der Knopfleiste und war nur durch Rollen ganz zu
+     sehen (Spieler-Durchlauf quer, 3.12.2026). Die Spalte rechts kostet Breite, die quer übrig ist. */
+  .abenteuer-menue:has(> .abenteuer-menue-inhalt) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(140px, 22vw, 200px);
+    grid-template-rows: minmax(0, 1fr);
+    column-gap: calc(var(--raster) * 2);
+  }
+
   .abenteuer-menue-fuss {
-    flex-direction: row;
+    justify-content: flex-end;
   }
 
   .abenteuer-menue-fuss > * {
-    flex: 1 1 0;
+    flex: 0 0 auto;
   }
 
   /* Quer steht der Steckbrief der Lupe in einer Zeile neben seiner Überschrift: Mit ihm
@@ -321,6 +331,27 @@ body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+
+  /* Deckwahl quer mit Lupe und Bedenkzeit (3.12.2026): Auch mit den Knöpfen rechts lag die
+     Kartenreihe noch halb unter dem Rand. Die Überschrift sagt dasselbe wie der Hinweis darunter
+     („Tippe die Karten an …“) und bleibt nur für Vorleseprogramme; die Karten werden etwas schmaler. */
+  .abenteuer-deckwahl-inhalt > h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .abenteuer-deckwahl-inhalt > .abenteuer-faecher {
+    --karte-schmal: 72px;
+    --karte-breit: 80px;
+  }
+
+  .abenteuer-deckwahl-inhalt > p {
+    margin-block: 0;
   }
 
   /* Quer fehlt Höhe: Das Fenster beginnt oben statt unter der Münzanzeige. */

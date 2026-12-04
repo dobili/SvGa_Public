@@ -55,6 +55,11 @@ for (const name of ["Pixel 7", "iPhone 15 landscape"] as const) {
       await expect(erklaerung).toContainText("Tippe eine Karte an");
       const vorher = await kartenhoehe(page);
       expect(vorher).toBeGreaterThan(60);
+      // Die Kartenreihe steht ohne Rollen ganz im Bild (quer lag sie halb unter den Knöpfen,
+      // Spieler-Durchlauf 3.12.2026; seitdem stehen die Knöpfe quer rechts).
+      await expect(page.getByTestId(`abenteuer-deckkarte-${KARTEN[0]}`)).toBeInViewport({
+        ratio: 0.95,
+      });
       for (const kennung of KARTEN.slice(0, 3)) {
         await page.getByTestId(`abenteuer-deckkarte-${kennung}`).click();
       }

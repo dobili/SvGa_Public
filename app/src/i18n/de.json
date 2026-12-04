@@ -5035,6 +5035,7 @@
   "spielenneu.blatt.schliessen": "Schließen",
   "spielenneu.laufend.titel": "Partie läuft",
   "spielenneu.laufend.zeile": "gegen {gegner} · {uhr}",
+  "spielenneu.laufend.wartet": "Deine Partie {zeile} wartet, bis diese Begegnung im Abenteuer vorbei ist.",
   "spielenneu.einstellen.titel": "Partie einstellen",
   "spielenneu.einstellen.zurueck": "Zurück zu den Einstellungen",
   "spielenneu.einstellen.hilfenNurUngewertet": "Spielhilfen gehen nur in ungewerteten Partien.",

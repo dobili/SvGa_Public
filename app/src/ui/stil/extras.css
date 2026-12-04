@@ -334,6 +334,11 @@
   box-shadow: 0 0 0 var(--rahmenbreite, 3px) var(--rahmenfarbe);
 }
 
+/* Gezeichnete Rahmen bringen ihren Ring im Bild mit (Spielerbild.tsx, rahmenklassen). */
+.spielerbild-rahmen.spielerbild-gemalt > .gegner-portraet {
+  box-shadow: none;
+}
+
 .spielerbild-rahmen-bronze {
   --rahmenfarbe: #b87333;
 }

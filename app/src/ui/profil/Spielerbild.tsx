@@ -31,7 +31,10 @@ const OHNE = "ohne";
 function rahmenklassen(rahmen: string, extra: Extra | undefined): string {
   if (rahmen === OHNE) return "";
   const bewegt = extra?.bewegt ? " spielerbild-bewegt" : "";
-  return ` spielerbild-rahmen spielerbild-rahmen-${rahmen}${bewegt}`;
+  // Gezeichnete Rahmen (Gemini-Bild mit SVG-Rückfall) bringen ihren Ring selbst mit; der Ring per
+  // CSS schiene sonst in Lücken durch (Lorbeerkranz oben, Prüfung 4.12.2026).
+  const gemalt = extra?.rueckfall ? " spielerbild-gemalt" : "";
+  return ` spielerbild-rahmen spielerbild-rahmen-${rahmen}${bewegt}${gemalt}`;
 }
 
 /** Eigene Ringfarbe eines Rahmens als CSS-Variable; ohne Farbe gilt der Stil (Bronze …). */

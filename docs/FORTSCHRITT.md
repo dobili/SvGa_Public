@@ -17,7 +17,10 @@ Stand: 4.12.2026, morgens (Haupt-Chat): **0.3.99: Zurückstellen der App-Partie,
 - 0.3.99: Rückfrage „Partie ersetzen?“ nennt die wartende Partie (Hinweis des Schach-App-Chats).
 - **Nächster Schritt:** Risiken aus dem Bericht (Messstaffel Variantenbots, Dateinamen der
   Variantenengine ohne Fassung),
-  Riesenbäume-Halte (Spieler-Durchlauf).
+  Riesenbäume-Halte (Spieler-Durchlauf). Maia-Eichung vor Halbzug 10 übernimmt der Schach-App-Chat
+  (Stufenmessung), wenn der Autor zustimmt. Vorschlag des Schach-App-Chats zur Kopplung: Prüfung,
+  dass der Startpfad der Buch-Fassung keinen Code aus abenteuer/ statisch lädt (die Fassung wird zur
+  Laufzeit gewählt, Bündel gleich; also Abhängigkeitsgraph der Startbausteine im Bau prüfen).
 
 Stand: 3.12.2026, abends (Haupt-Chat): **Autorenliste aufgeräumt, GitHub-Prüfungen grün.**
 

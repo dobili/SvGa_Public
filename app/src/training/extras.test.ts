@@ -2,6 +2,7 @@
  * Tests der Freischaltregeln für Extras (training/extras.ts, Gamifizierung P7): Stufen, Orden,
  * „nie wegnehmen“ und Vollständigkeit der Liste.
  */
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   bedingungErfuellt,
@@ -87,8 +88,23 @@ describe("Liste der Extras", () => {
 
   it("jede Art hat mindestens ein Extra und jedes Extra ein Bild", () => {
     for (const art of EXTRAARTEN) expect(extrasDerArt(art).length).toBeGreaterThan(0);
-    // Porträts liegen im privaten Paket (PNG), alle anderen Bilder sind eigene SVG.
-    for (const e of EXTRAS) expect(e.bild).toMatch(e.art === "portraet" ? /\.png$/ : /\.svg$/);
+    // Porträts liegen im privaten Paket (PNG), alle anderen Bilder sind eigene SVG oder
+    // gezeichnete WebP (4.12.2026) mit dem eigenen SVG als Rückfall.
+    for (const e of EXTRAS) {
+      if (e.art === "portraet") expect(e.bild).toMatch(/\.png$/);
+      else if (e.rueckfall) expect([e.bild, e.rueckfall]).toEqual([
+        expect.stringMatching(/^extras\/bilder\/.+\.webp$/),
+        expect.stringMatching(/\.svg$/),
+      ]);
+      else expect(e.bild).toMatch(/\.svg$/);
+    }
+  });
+
+  it("jedes Bild und jeder Rückfall liegt unter public/", () => {
+    const fehlend = EXTRAS.filter((e) => e.art !== "portraet")
+      .flatMap((e) => [e.bild, e.rueckfall ?? e.bild])
+      .filter((pfad) => !existsSync(new URL(`../../public/${pfad}`, import.meta.url)));
+    expect(fehlend).toEqual([]);
   });
 });
 

@@ -13,6 +13,50 @@
  */
 import type { Bedingung, Extra } from "./extratypen";
 
+/**
+ * Extras mit gezeichnetem Bild (Gemini-Schnittstelle, KI-erzeugt, 4.12.2026; Auswahl und Prüfung
+ * durch Claude am Bild, Regel 7a). Ihr WebP liegt unter `extras/bilder/`, nicht im Vorab-Speicher
+ * (vite.config.ts), sondern im Laufzeitspeicher nach dem ersten Ansehen (sw/extrabilder.ts); das
+ * eigene SVG bleibt als Rückfall. Fehlt ein Name hier, gilt nur das SVG.
+ */
+const GEZEICHNET: ReadonlySet<string> = new Set([
+  "rahmen-eiche",
+  "rahmen-schachbrett",
+  "rahmen-feder",
+  "rahmen-springer",
+  "rahmen-lorbeer",
+  "rahmen-rubin",
+  "rahmen-turm",
+  "rahmen-sterne",
+  "rahmen-krone",
+  "hintergrund-pergament",
+  "hintergrund-holzbrett",
+  "hintergrund-garten",
+  "hintergrund-abendrot",
+  "hintergrund-bibliothek",
+  "hintergrund-turniersaal",
+  "hintergrund-kueste",
+  "hintergrund-sternenhimmel",
+  "hintergrund-nordlicht",
+  "anstecker-bauer",
+  "anstecker-flamme",
+  "anstecker-springer",
+  "anstecker-turm",
+  "anstecker-dame",
+  "anstecker-koenig",
+]);
+
+/**
+ * Bild und Rückfall zu einer Kennung. Beispiel: „rahmen-lorbeer“ → WebP mit SVG als Rückfall;
+ * „rahmen-bronze“ → nur das SVG.
+ */
+function bildfelder(kennung: string): Pick<Extra, "bild" | "rueckfall"> {
+  const svg = `extras/${kennung}.svg`;
+  return GEZEICHNET.has(kennung)
+    ? { bild: `extras/bilder/${kennung}.webp`, rueckfall: svg }
+    : { bild: svg };
+}
+
 /** Kurzform einer Bedingung über ein Abzeichen des Profils. */
 function abzeichen(kennung: string): Bedingung {
   return { art: "abzeichen", kennung };
@@ -41,7 +85,7 @@ function schmuckrahmen(wert: string, bedingung: Bedingung, farbe: string): Extra
     art: "rahmen",
     wert,
     bedingung,
-    bild: `extras/rahmen-${wert}.svg`,
+    ...bildfelder(`rahmen-${wert}`),
     farbe,
     schmuck: true,
   };
@@ -72,7 +116,7 @@ function hintergrund(wert: string, bedingung: Bedingung, bewegt = false): Extra 
     art: "hintergrund",
     wert,
     bedingung,
-    bild: `extras/hintergrund-${wert}.svg`,
+    ...bildfelder(`hintergrund-${wert}`),
   };
   return bewegt ? { ...extra, bewegt } : extra;
 }
@@ -122,7 +166,7 @@ function anstecker(wert: string, bedingung: Bedingung): Extra {
     art: "anstecker",
     wert,
     bedingung,
-    bild: `extras/anstecker-${wert}.svg`,
+    ...bildfelder(`anstecker-${wert}`),
   };
 }
 

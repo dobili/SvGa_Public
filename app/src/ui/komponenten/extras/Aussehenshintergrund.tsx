@@ -5,12 +5,13 @@
  * Rolle im Gesamtbild: Eine Ebene ganz unten in der Karte, reiner Schmuck (aria-hidden). Immer
  * frei sind „konfetti“ (ruhendes Konfetti in den gewählten Konfettifarben, wie die Vorschau es
  * bisher zeigte) und „schlicht“ (nichts). Jeder andere Wert ist ein Extra mit eigenem SVG unter
- * public/extras/. Bewegte Hintergründe (Sternenhimmel, Lichtstrahl) bewegen sich nur ohne
+ * public/extras/ oder gezeichnetem WebP (extras/bilder/, SVG als Rückfall). Bewegte Hintergründe (Sternenhimmel, Lichtstrahl) bewegen sich nur ohne
  * „Bewegung reduzieren“ (Stil in ui/stil/aussehen.css). Lesbarkeit in Hell und Dunkel: Der Stil
  * legt eine Schicht in der Kartenfarbe darüber.
- * Abhängigkeiten: training/extras.ts, Konfettibild.tsx, extrawahl.ts.
+ * Abhängigkeiten: training/extras.ts, Konfettibild.tsx, extrawahl.ts, extrabild.ts.
  */
 import { extraZu } from "../../../training/extras";
+import { beiFehler, extraquelle } from "./extrabild";
 import { Konfettibild } from "./Konfettibild";
 import { HINTERGRUND_KONFETTI } from "./extrawahl";
 
@@ -44,7 +45,7 @@ export function Aussehenshintergrund({
       data-hintergrund={wert}
       aria-hidden="true"
     >
-      <img src={`${import.meta.env.BASE_URL}${extra.bild}`} alt="" />
+      <img src={extraquelle(extra)} onError={beiFehler(extra)} alt="" />
     </span>
   );
 }

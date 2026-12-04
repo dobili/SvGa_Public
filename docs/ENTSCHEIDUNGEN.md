@@ -8765,3 +8765,29 @@ bei denen nichts „nicht geprüft“ ist. App-Punkte mit „nicht geprüft“ b
   `buch/arbeit/praxisbuch/`) oder stille naheliegende Antworten (übersehene Gabel ohne Schlag);
   dafür müsste der Trainer statt „Nehmen“ auch „Spielen“ fragen.
 
+
+## Gezeichneter Profilschmuck über die Gemini-Schnittstelle (4.12.2026, Erlaubnis des Autors)
+
+- **Warum:** Die neuen Extras im Profilkopf (Rahmen, Hintergründe, Anstecker) waren schlichte,
+  selbst gezeichnete SVG. Der Autor erlaubte, schönere Fassungen mit der Gemini-Schnittstelle zu
+  erzeugen, wo sie besser aussehen. Nur die App-eigenen Extras (`extraliste.ts`); die Spiel-Extras
+  zeigen die Chessfare-Welt und behalten ihre SVG.
+- **Erzeugt:** 24 Bilder (1 Probe zum vollen Preis, 23 im Stapel zum halben), Modell
+  `gemini-nano-banana-2.1`, 1K, einheitlicher Stil („flat illustration, warme Buchfarben, dezentes
+  Gold“, ohne Schrift, Menschen, Wasserzeichen). Gemini erzeugt nur (Regel 7a); Auswahl, Prüfung
+  und Nacharbeit machte Claude am vergrößerten Bild. Übernommen: 9 Rahmen (Eiche, Schachbrett,
+  Feder, Springer, Lorbeer, Rubin, Turm, Sterne, Krone), 9 Hintergründe (Pergament, Holzbrett,
+  Garten, Abendrot, Bibliothek, Turniersaal, Küste, Sternenhimmel, Nordlicht), 6 Anstecker.
+  Schlicht blieben die Ringe Bronze/Silber/Gold, der Goldglanz (CSS) und das Schachmuster.
+- **Nacharbeit:** Rahmen und Anstecker auf einfarbigem Grund (Grün, bei grünem Laub Magenta)
+  erzeugt, freigestellt (Farbsaum herausgerechnet), um das Loch zentriert, Loch auf 54 bis 60 %
+  der Breite, 256 px (Anstecker 128 px); Hintergründe auf 2 : 1 zugeschnitten (Nordlicht ohne
+  hellen Rand), 800 × 400. WebP: Rahmen 17 bis 28 KB, Hintergründe 8 bis 22 KB, Anstecker 4 bis
+  5 KB, zusammen etwa 0,4 MB.
+- **Einbau:** Dateien unter `app/public/extras/bilder/`, nicht im Vorab-Speicher (globIgnores),
+  sondern beim ersten Ansehen im Laufzeitspeicher `extrabilder-1` (`sw/extrabilder.ts`, wie die
+  Variantenengine). Das eigene SVG bleibt als `rueckfall`: Lädt das WebP nicht (offline vor dem
+  ersten Ansehen), tauscht `extrabild.ts` die Quelle einmal gegen das SVG. Gezeichnete Rahmen
+  liegen mit 148 % statt 136 % über dem Porträt (Stil über `[src$=".webp"]`, der Rückfall behält
+  die alten Maße). Lizenz: `docs/LIZENZEN.md` und Lizenzseite (`profilschmuck`, de/en):
+  KI-erzeugt, nicht unter der GPL, Google beansprucht kein Eigentum.

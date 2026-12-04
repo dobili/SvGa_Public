@@ -10,7 +10,7 @@
  * Seit 4.12.2026 auch Hintergrund (die Ebene hinter dem Profilkopf im Kleinen), Anstecker und
  * Porträt aus dem Spiel (beide am eigenen Porträt).
  * Abhängigkeiten: Aussehenshintergrund.tsx, app/konfetti.ts, app/einstellungen.ts, training/extras.ts, profil/Spielerbild,
- * bausteine/Vorschauwahl (Brettausschnitt), i18n, lucide-react, Stil in ui/stil/extras.css.
+ * bausteine/Vorschauwahl (Brettausschnitt), extrabild.ts, i18n, lucide-react, Stil in ui/stil/extras.css.
  */
 import { Award } from "lucide-react";
 import type { ReactNode } from "react";
@@ -22,6 +22,7 @@ import { extraZu, type Extra, type Extraart } from "../../../training/extras";
 import { Spielerbild } from "../../profil/Spielerbild";
 import { Brettausschnitt } from "../bausteine/Vorschauwahl";
 import { Aussehenshintergrund } from "./Aussehenshintergrund";
+import { beiFehler, extraquelle } from "./extrabild";
 import { Konfettibild } from "./Konfettibild";
 
 /** Was eine Vorschau vom Leser braucht: Profil (Porträt) und Einstellungen (Brett, Figuren). */
@@ -123,6 +124,11 @@ export function Extravorschau({ extra, kontext }: { extra: Extra; kontext: Vorsc
   if (VORSCHAUEN[extra.art])
     return <Wertvorschau art={extra.art} wert={extra.wert} kontext={kontext} />;
   return (
-    <img className="extravorschau-bild" src={`${import.meta.env.BASE_URL}${extra.bild}`} alt="" />
+    <img
+      className="extravorschau-bild"
+      src={extraquelle(extra)}
+      onError={beiFehler(extra)}
+      alt=""
+    />
   );
 }

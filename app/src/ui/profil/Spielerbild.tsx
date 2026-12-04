@@ -11,13 +11,14 @@
  * Porträt aus dem Schach-Abenteuer; fehlt dessen Bild (Paket nicht geladen), gilt das
  * Grundporträt. Die Profilkarte „Dein Aussehen“ zeigt mit `rahmen`, `anstecker` und `portraet`
  * jedes Extra zur Probe, ohne es anzulegen.
- * Abhängigkeiten: speicher/profil.ts, training/extras.ts, extras/extrawahl.ts, extraportraet.ts,
+ * Abhängigkeiten: speicher/profil.ts, training/extras.ts, extras/extrawahl.ts, extras/extrabild.ts, extraportraet.ts,
  * lucide-react, Stil in ui/stil/aussehen.css.
  */
 import { CircleUserRound } from "lucide-react";
 import type { CSSProperties } from "react";
 import { bildadresse, type Spielerprofil } from "../../speicher/profil";
 import { extraZu, type Extra } from "../../training/extras";
+import { beiFehler, extraquelle } from "../komponenten/extras/extrabild";
 import { usePortraetrahmen, usePortraetschmuck } from "../komponenten/extras/extrawahl";
 import { useExtraportraet } from "./extraportraet";
 
@@ -36,11 +37,6 @@ function rahmenklassen(rahmen: string, extra: Extra | undefined): string {
 /** Eigene Ringfarbe eines Rahmens als CSS-Variable; ohne Farbe gilt der Stil (Bronze …). */
 function rahmenstil(extra: Extra | undefined): CSSProperties | undefined {
   return extra?.farbe ? ({ "--rahmenfarbe": extra.farbe } as CSSProperties) : undefined;
-}
-
-/** Bild eines Extras relativ zur App. */
-function extrabild(extra: Extra): string {
-  return `${import.meta.env.BASE_URL}${extra.bild}`;
 }
 
 /** Das Grundporträt: eigenes Bild, sonst Anfangsbuchstabe oder Personenzeichen. */
@@ -95,12 +91,18 @@ export function Spielerbild({ profil, ...probe }: { profil: Spielerprofil } & Pr
         <Grundportraet profil={profil} />
       )}
       {rahmenextra?.schmuck && (
-        <img className="spielerbild-schmuck" src={extrabild(rahmenextra)} alt="" />
+        <img
+          className="spielerbild-schmuck"
+          src={extraquelle(rahmenextra)}
+          onError={beiFehler(rahmenextra)}
+          alt=""
+        />
       )}
       {anstecker && (
         <img
           className="spielerbild-anstecker"
-          src={extrabild(anstecker)}
+          src={extraquelle(anstecker)}
+          onError={beiFehler(anstecker)}
           alt=""
           data-testid="anstecker"
         />

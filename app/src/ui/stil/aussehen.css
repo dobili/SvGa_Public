@@ -121,6 +121,18 @@
   pointer-events: none;
 }
 
+/*
+ * Gezeichnete Rahmen (WebP, 4.12.2026): Der Kranz ist breiter als beim eigenen SVG. Die Bilder
+ * sind so zugeschnitten, dass das Loch 54 bis 60 % der Breite misst; bei 148 % deckt der innere
+ * Saum den Rand des Porträts um wenige Pixel (wie ein Bilderrahmen), und der Kranz bleibt in der
+ * Karte (bei 160 % schnitt sie ihn links ab). Der SVG-Rückfall behält die Maße oben.
+ */
+.spielerbild-schmuck[src$=".webp"] {
+  inset: -24%;
+  width: 148%;
+  height: 148%;
+}
+
 .spielerbild-anstecker {
   position: absolute;
   right: -8%;

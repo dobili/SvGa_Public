@@ -113,6 +113,12 @@ export interface Extra {
    * Porträts ein Pfad im privaten Abenteuer-Paket.
    */
   readonly bild: string;
+  /**
+   * Rückfall, wenn `bild` nicht lädt: Gezeichnete Bilder (WebP, Gemini, 4.12.2026) liegen nicht im
+   * Vorab-Speicher und kommen erst beim ersten Ansehen offline; bis dahin zeigt die App offline
+   * das eigene SVG (immer vorab geladen). Fehlt: kein Rückfall nötig.
+   */
+  readonly rueckfall?: string;
   /** Rahmen: Farbe des Rings (CSS); fehlt bei Bronze, Silber, Gold (Farbe im Stil). */
   readonly farbe?: string;
   /** Rahmen mit Schmuck (Lorbeer, Krone …): `bild` liegt über dem Porträt. */

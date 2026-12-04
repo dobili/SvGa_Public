@@ -1879,6 +1879,17 @@ Bündel des Kapitels, etwa „Denkroutine“ oder „Planfindung“; ein Tipp ö
 
 ### App: Profil, Erfolge und Aussehen
 
+- [ ] N2905. **App weitergeben (aus dem Prüfzweig vom 4.12.2026, war seit dem 8.11. liegen geblieben):**
+      Profil › „App weitergeben“ (unter „Einstellungen“; auch unter Einstellungen › Über die App) öffnet
+      ein Blatt mit großem QR-Code. Scanne ihn mit einem zweiten Handy: Es öffnet sich die
+      Installationsseite schach-von-grund-auf.com/installieren/. „Teilen (WhatsApp, Signal, Telegram …)“
+      öffnet das Teilen-Menü des Handys mit dem Satz „Lern Schach mit mir! Die kostenlose App zum Buch
+      „Schach von Grund auf“:“ und der Adresse. Prüfe auch „Über WhatsApp schicken“, „Per E-Mail
+      schicken“ und „Link kopieren“. Der QR-Code erscheint auch im Flugmodus. Passt der Satz, und sitzt
+      der Knopf richtig?
+- [ ] N2906. Zwei Kleinigkeiten fürs Auge: Im Steckbrief überdeckt der Pfeil der eingeklappten
+      Kommentarzeile womöglich das Textende („…aus Kap“), und im Rückblick Zug für Zug wirkt der Pfeil
+      neben der Glühbirnen-Zeile verzerrt. Siehst du das auf deinem Handy auch?
 Nach deiner Wahl („alle 15 Punkte umsetzen“) stehen auf vielen Seiten weniger Sätze: Bildzeichen
 sagen dasselbe, und die Erklärungen stehen vollständig hinter einem ⓘ (Kreis mit kleinem i). Ein
 Tipp auf ⓘ öffnet darunter eine Sprechblase, ein zweiter Tipp schließt sie. Bitte jeden Punkt im

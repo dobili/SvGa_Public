@@ -17,7 +17,7 @@ import type { Color, NormalMove, Piece, Square } from "chessops/types";
 import { Angriffskarte } from "./angriffskarte";
 import { doppelteAufgaben } from "./aufgaben";
 import { istGabelziel } from "./gabeln";
-import { nullzug, schlaege } from "./drohungen";
+import { drohungenVon, nullzug, schlaege } from "./drohungen";
 import { fesselungen, linienmotive, type Linienmotiv } from "./linienmotive";
 import { materialstand, wiederholtMitSchach } from "./dauerschach";
 import { mattbild, type Mattbild } from "./mattbilder";
@@ -347,9 +347,11 @@ function gedrohtesMatt(pos: Chess, farbe: Color): Mattbild | null {
 
 /**
  * Gehört der eigene Zug am Index `i` noch zur Kombination? Nur, wenn der eigene Zug davor Schach
- * gab oder die Antwort des Gegners schlug (Zurückschlagen, Annahme eines Opfers). Antwortet der
- * Gegner frei mit einem ruhigen Zug, ist die Kombination vorbei, und ein späterer Doppelangriff
- * ist ein neuer Gedanke, kein Motiv der Folge.
+ * gab oder etwas drohte (Schlag mit Gewinn oder Matt, wie in der Röntgen-Regel, drohungen.ts),
+ * oder die Antwort des Gegners schlug (Zurückschlagen, Annahme eines Opfers). Antwortet der Gegner frei mit einem ruhigen Zug, ist die Kombination vorbei, und ein
+ * späterer Doppelangriff ist ein neuer Gedanke, kein Motiv der Folge.
+ * Drohung (Prüfung 4.12.2026): „Dh5 g6 Dxe5+“ – Dh5 droht Dxe5+ und Dxf7+, g6 deckt, die Gabel
+ * Dxe5+ gehört zur Folge (vorher ging sie verloren).
  * Regel: Kapitel 7, Schritt 2 (erzwingende Züge: Schachs, Schläge, Drohungen).
  * Beispiel: Abb. 7.14 „Th8+ Kxh8 Sxf7+“: Th8+ gibt Schach → die Gabel Sxf7+ zählt. Messlauf der
  * Besprechung (26.11.2026): „Txg3 a4 Tg4“: Txg3 schlägt die Dame, a4 ist frei → der spätere
@@ -358,7 +360,12 @@ function gedrohtesMatt(pos: Chess, farbe: Color): Mattbild | null {
 function erzwungen(folge: readonly Halbzug[], i: number): boolean {
   const eigener = folge[i - 2];
   const antwort = folge[i - 1];
-  return !!eigener && !!antwort && (eigener.nachher.isCheck() || antwort.geschlagen !== null);
+  if (!eigener || !antwort) return false;
+  return (
+    eigener.nachher.isCheck() ||
+    antwort.geschlagen !== null ||
+    (drohungenVon(eigener.nachher, eigener.figur.color)?.length ?? 0) > 0
+  );
 }
 
 /**

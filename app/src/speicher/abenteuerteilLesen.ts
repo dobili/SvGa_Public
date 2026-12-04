@@ -64,6 +64,7 @@ function formteil(roh: Record<string, unknown>): Partial<Abenteuerteil> {
   if (typeof roh.kulisse === "string") teil.kulisse = roh.kulisse;
   if (typeof roh.portraet === "string") teil.portraet = roh.portraet;
   if (typeof roh.spielstand === "string") teil.spielstand = roh.spielstand;
+  if (typeof roh.zaehltFuerApp === "boolean") teil.zaehltFuerApp = roh.zaehltFuerApp;
   const vorgeschichte = textliste(roh.vorgeschichte);
   if (vorgeschichte) teil.vorgeschichte = vorgeschichte;
   const kurzform = kurzformAus(roh.kurzform);

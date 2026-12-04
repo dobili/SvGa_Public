@@ -28,12 +28,13 @@ const FELD_JE_ERGEBNIS: Readonly<Record<Ergebnis, "siege" | "remis" | "niederlag
 
 /**
  * Der Bot einer Partie, wenn sie für die Bilanz zählt: gegen die Engine, mit gewähltem Bot,
- * beendet und nicht eingelesen. Beispiel: Partie gegen „lotte“, Matt → "lotte"; gegen die
+ * beendet, nicht eingelesen und nicht aus dem Schach-Abenteuer. Beispiel: Partie gegen „lotte“, Matt → "lotte"; gegen die
  * eigene Stufe ohne Bot → null.
  */
 export function duellgegner(partie: Partie): string | null {
   const e = partie.einstellung;
-  if (e.gegner !== "engine" || !e.bot || e.importiert || !partie.ende) return null;
+  // Abenteuerpartien zählen nie für Duelle (Entscheidung A2), auch wenn der Gegner ein Bot der App ist.
+  if (e.gegner !== "engine" || !e.bot || e.importiert || e.abenteuer || !partie.ende) return null;
   return e.bot;
 }
 

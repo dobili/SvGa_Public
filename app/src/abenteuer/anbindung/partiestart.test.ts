@@ -57,6 +57,7 @@ describe("partieeinstellungAus", () => {
     // Das Porträt reist mit, damit die Spielhülle den Gegner im Kopf zeigen kann (docs/spiel/18).
     expect(e.abenteuer).toEqual({
       kennung: "mapleFalls.ersteLektion#1",
+      zaehltFuerApp: true,
       portraet: "portraets/ambrose.webp",
     });
   });

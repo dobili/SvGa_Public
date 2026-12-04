@@ -85,9 +85,11 @@ function figurenziele(s: Freistellung, feld: Square, figur: Piece, sperre: Squar
 function bauernziele(s: Freistellung, feld: Square, farbe: Color, sperre: SquareSet): SquareSet {
   const belegt = s.brett.occupied.union(sperre);
   const gegner = s.brett[opposite(farbe)];
-  let ziele = pawnAttacks(farbe, feld).intersect(
-    s.enPassant === undefined ? gegner : gegner.with(s.enPassant),
-  );
+  // Auch en passant nicht auf ein gesperrtes Feld (Ente; Prüfung 4.12.2026: vorher standen danach
+  // Bauer und Ente auf demselben Feld, Fairy-Stockfish verbietet den Zug).
+  let ziele = pawnAttacks(farbe, feld)
+    .intersect(s.enPassant === undefined ? gegner : gegner.with(s.enPassant))
+    .diff(sperre);
   const eins = feld + RICHTUNG[farbe];
   if (eins >= 0 && eins < BRETTBREITE * BRETTBREITE && !belegt.has(eins)) {
     ziele = ziele.with(eins);

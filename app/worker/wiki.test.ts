@@ -122,6 +122,7 @@ describe("Wiki", () => {
     const alt = await db
       .prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'wiki'")
       .first();
-    expect(alt).toBeNull();
+    // Bleibt stehen, solange main sie noch liest und schreibt (geteilte Datenbank).
+    expect(alt).not.toBeNull();
   });
 });

@@ -9,6 +9,7 @@ describe("abenteuerteil", () => {
   it("behält alle Teile einer Partie des Abenteuers", () => {
     const roh = {
       kennung: "wegIronwoodSilicon.stream",
+      zaehltFuerApp: false,
       zeitnotBis: 20,
       variante: "gehoer",
       kandidaten: ["g6", "d6"],

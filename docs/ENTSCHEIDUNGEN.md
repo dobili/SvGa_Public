@@ -8646,3 +8646,99 @@ bei denen nichts „nicht geprüft“ ist. App-Punkte mit „nicht geprüft“ b
 - In der Fassung „spiel“ führt „Daten und Rechtliches“ in Hauptmenü und Spielmenü zu Deine Daten,
   Über die App (Fehler melden), Lizenzen, Impressum und Datenschutz; es sind die Bildschirme der
   Buch-App, ohne Leiste, Zurück führt ins Spiel. In „voll“ und „buch“ gibt es den Eintrag nicht.
+
+## Nochmal versuchen an den Schlüsselzügen (4.12.2026, Empfehlung Q5-1a, vom Autor freigegeben)
+
+- Auf eigenen Fehler-, Patzer- und Verpasst-Karten der Zeitleiste (auch der ersten klaren
+  Abweichung) ist das kleine Brett der Knopf „Nochmal versuchen“ mit Zeichen in der Ecke; ein
+  Textknopf unter der Karte hätte die Reihe bei 320 px über den Höhentest gehoben. Nur für Partien
+  nach den normalen Regeln (`spiel/besprechbar.ts`), nur für Züge des Lesers, nur wenn der beste
+  Zug ein anderer ist als der gespielte.
+- Das Brett öffnet sich unter der Zeitleiste mit der Stellung vor dem Fehler. Urteil: bester Zug
+  der Auswertung sofort „gefunden“, der Fehlerzug sofort falsch, jeder andere Zug rechnet die
+  Engine wie bei „Zug erraten“ gegen den besten (`vergleicheZuege`, Schwelle „gleichwertig“
+  0,3 Bauern aus `training/rateurteil.ts`). Erster Fehlversuch: Hinweis aus der Denkroutine
+  passend zur Finde-Kategorie F1 bis F10 des besseren Zuges, ohne den Zug zu nennen, mit
+  Fundstelle; ohne Kategorie Kapitel 12, Denkroutine Schritt 2. Zweiter Fehlversuch: Lösung mit
+  goldenem Pfeil. Die gespielte Partie und der Speicher bleiben unverändert.
+- Dateien: `ui/komponenten/auswertung/nochmal.ts` (Regeln), `useNochmal.ts`, `Nochmalversuch.tsx`;
+  Test N2920.
+
+## Karten für Mittelspiel und Endspiel in der Auswertung (4.12.2026, Empfehlung Q15-1)
+
+- Wie die Eröffnungskarte (Name der Eröffnung am Ende der Theorie) beginnt der Abschnitt von
+  Mittel- und Endspiel in der Zeitleiste mit einer eigenen Momentkarte (Momentarten „mittelspiel“
+  und „endspiel“, am ersten Zug der Phase nach `phasenJeStellung`). Inhalt: Typ der Stellung, ein
+  eigener Satz „Typischer Plan: …“, Merkmale als leiser Zusatz, kleines Brett, Knöpfe „Kapitel N“
+  (Abbildung aus den Glossarstellen, sonst das Kapitel) und „Üben“ (Endspiel- bzw.
+  Strukturtrainer mit Thema). Rechnung: `schach/phasentypen.ts` (Endspiel nach Material),
+  `schach/mittelspieltypen.ts` (Struktur), `schach/endspielmerkmale.ts` (Mehrbauer, Freibauer,
+  entfernter Freibauer, Opposition), Zuordnung `spiel/phasenkarte.ts`.
+- Schachliche Prüfung der Einordnung: reine Endspieltypen nur bei gleichem Material je Figurenart
+  (Turm gegen nichts war „Turmendspiel“, zwei Läufer gegen einen „gleichfarbige Läufer“, T+L gegen
+  T+S „Turm gegen Leichtfigur“); neu „Qualität mehr“ und „Leichtfigurenendspiel“, sonst „gemischt“
+  mit allgemeinem Plan. Isolani nur mit halboffener d-Linie für den Gegner, hängende Bauern nur mit
+  halboffener c- und d-Linie; Karlsbad auch spiegelbildlich (Caro-Kann-Abtausch); Maroczy verlangt
+  einen schwarzen d-Bauern, Igel keinen weißen; entgegengesetzte Rochaden nur mit Königen auf den
+  eigenen ersten zwei Reihen. Einordnungen nach Plänen (etwa „Angriff am Damenflügel“ aus der
+  Figurenstellung) bleiben weg, weil sie sich nicht zuverlässig ablesen lassen.
+- Ohne Buchabschnitt (Damenendspiel, Maroczy, Igel, Stonewall, ungleichfarbige Läufer im
+  Mittelspiel) gibt es keinen Kapitelknopf. Variantenpartien (`spiel/besprechbar.ts`) bekommen
+  keine Phasenkarten. Testpunkt N2910.
+
+## Abbildung mit Ziel ausspielen (4.12.2026, Empfehlung Q5-1c, vom Autor zum Bauen freigegeben)
+
+- Knopf „Mit Ziel ausspielen“ an Abbildungen mit eindeutigem Ziel (175 von 765; 107 nach der Tablebase, 68 nach Stockfish): „Gewinne“,
+  „Halte Remis“ oder „Setze matt in N“ gegen die Engine in voller Stärke; der Leser spielt die
+  Seite am Zug. Bildschirm `zielpartie` (ui/bildschirme/Zielpartie.tsx, Zusatzansicht), die Partie
+  spielt derselbe Baustein wie der Endspieltrainer (useEndspielpartie.ts), die Zielregeln stehen
+  in training/zielpartie.ts. Nicht in der Elo-Wertung, nicht in Duellen, nicht in der Partienliste.
+- Ziele offline: `python -m pipeline.trainer.abbildungsziele` → `inhalte/de/trainer/abbildungsziele.json`
+  (Schema `trainer-abbildungsziele.schema.json`). Bis sieben Steine entscheidet die Lichess-Tablebase
+  (nur „win“ und „draw“, „cursed-win“ fällt weg), Stockfish nennt nur die Zugzahl bis zum Matt;
+  sonst Stockfish in Tiefe 12 und 18, beide müssen dasselbe Ziel ergeben. Gewinn ab +3, Matt bis
+  5 Züge als „Setze matt in N“, Remis bis ±0,5 nur im Endspiel (Kapitel 8 bis 10 oder je Seite
+  höchstens 13 Punkte wie schach/phase.ts) und nur für die Seite mit nicht mehr Material, deren
+  Gegner noch gewinnen könnte. Der Abfrage-Kopf an die Tablebase ist allgemein gehalten.
+- Erfolg: Matt; beim Gewinnziel auch Umwandlung oder Aufgabe der Engine (Wert ab +10, nur wenn die
+  Stellung anfangs darunter lag, sonst muss der Leser selbst matt setzen); beim Remisziel Remis oder
+  zwölf gehaltene Züge (wie Endspieltrainer). Kippen nach den Grenzen des Endspieltrainers
+  (Gewinn 2,0, Remis 0,8). Die App hat offline keine Tablebase; „Tablebase-genau“ gilt für das Ziel,
+  gespielt wird gegen Stockfish.
+
+## Praxisfallen für „Falle oder Köder“ (4.12.2026, Q3-2, Empfehlung vom Autor freigegeben)
+
+- **Definition (verbindlich):** Eine Falle ist ein Köderzug, der nicht der beste ist und die
+  Stellung deutlich verschlechtert, es sei denn, der Gegner antwortet mit dem naheliegenden falschen
+  Zug; „naheliegend“ heißt: Menschen seiner Stärke spielen ihn laut Lichess häufig.
+- **Daten:** die Zählungen des Praxisbuchs (`app/public/daten/praxisbuch.json`, Lichess September
+  2026, CC0, Züge ab 2 % einer Stelle, 20 Halbzüge), Zeitklassen je 200er-Band zusammengezählt.
+  Generator `python -m pipeline.trainer.falle_praxis` (`pipeline/trainer/praxisbaum.py` liest den
+  Baum), Stockfish 19 lite wie die übrigen Trainerdaten (Tiefe 18, Vorsieb Tiefe 10, etwa
+  3 Minuten auf freiem Rechner).
+- **Schwellen** (benannte Konstanten in `falle_praxis.py`, auch unter `massstab.praxis` in
+  `falle.json`): Bänder 600 bis 1799; Schlag ab 20 % der Antworten eines Bandes mit mindestens 200
+  Antworten; Köderzug mindestens 0,5 Bauern hinter dem besten Zug; Schlag mindestens 2 Bauern
+  hinter dem besten Zug und zusätzlich der Maßstab R50 (Leser danach höchstens −0,8); höchstens
+  Zug 15, kein Schach nach dem Köder. Nur Schläge als naheliegende Antwort, weil der Trainer
+  „Nehmen oder nicht?“ fragt.
+- **Warum lockerer als vorgeschlagen (30 %, 1 Bauer):** Mit den Vorschlagswerten blieb im ganzen
+  Baum (586 Kandidaten) eine Falle übrig, mit 20 % und 0,7 ebenfalls. Köder, die einen ganzen
+  Bauern kosten, spielen Menschen zu selten, um im Praxisbuch (ab 2 %) zu stehen. Mit 0,5 kommen
+  drei klassische Fallen dazu; darunter wäre der „Köder“ ein normaler Zug und der Schlag ein bloßer
+  Fehler (1. e4 e5 2. d4 f6 3. dxe5 fxe5??: Köder nur 0,1).
+- **Ergebnis:** 4 Praxisfallen (Herkunft `praxis`, Kennung `falle-p-…`): 2. f4 d6 3. fxe5?? und
+  2. f4 Sc6 3. fxe5?? (Dh4+, Dxe4+; als „imBuch 4.38“ markiert, weil Schlag und Widerlegung der
+  Falle aus Abb. 4.38 gleichen), Englund-artig 4. exd6 Se7 5. dxe7?? Lxf2+ und Zweispringerspiel
+  4. Sg5 Sxe4 5. Sxe4?? d5. Alle vier selbst begutachtet: echte Fallen mit klarer Lehre
+  (Schachgebot mit Doppelangriff, Abzug auf die Dame, Gabeltrick); keine aussortiert. Mehr gibt
+  der Baum nicht her; die Stichprobe von zehn war deshalb nicht möglich.
+- **App:** Vor der Entscheidung zeigt die Herkunftszeile nur „Aus der freien Lichess-Datenbank“
+  (jede Praxisfalle ist eine Falle, die Herkunft soll nichts verraten), danach Anteil und Band und
+  gegebenenfalls „Auch im Buch: Abb. …“. Schema: `trainer-falle.schema.json` (`praxisherkunft`,
+  `massstab.praxis`), Quelle `praxis` in `trainer-gemeinsam.schema.json`. `falle.py` behält beim
+  Neubau die Praxisfallen. Lizenz: CC0, in `docs/LIZENZEN.md` und auf der Lizenzseite genannt.
+- **Offen:** Mehr Fallen bräuchten tiefere Zählungen (die vollen Zählungen liegen nur lokal in
+  `buch/arbeit/praxisbuch/`) oder stille naheliegende Antworten (übersehene Gabel ohne Schlag);
+  dafür müsste der Trainer statt „Nehmen“ auch „Spielen“ fragen.
+

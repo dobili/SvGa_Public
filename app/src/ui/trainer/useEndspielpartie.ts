@@ -8,12 +8,14 @@
  * den Zug, der es gehalten hätte (den besten Zug der vorigen Stellung). Ist der Leser am Zug,
  * rechnet die Engine kurz den besten Zug für die Hilfen. Partieende (Matt, Patt, Remis) erkennt
  * spiel/ergebnis.ts; eine Umwandlung bei Gewinnziel und gehaltener Stellung beendet die Aufgabe,
- * ebenso zwölf gehaltene eigene Züge bei Remisziel.
+ * ebenso zwölf gehaltene eigene Züge bei Remisziel. Seit Q5-1c spielt dieselbe Partie auch eine
+ * Abbildung mit Ziel aus (ui/bildschirme/Zielpartie.tsx): Die Regeln des Ziels, auch „Matt in N“
+ * und die Aufgabe der Engine, stehen in training/zielpartie.ts.
  * Abhängigkeiten: engine/engineDienst.ts, engine/spielbewerter.ts, training/endspieltrainer.ts,
- * spiel/ergebnis.ts, spiel/zuege.ts, schach/weiterspielen.ts, training/uebungsaufgabe.ts.
+ * spiel/ergebnis.ts, spiel/zuege.ts, schach/weiterspielen.ts, training/uebungsaufgabe.ts,
+ * training/zielpartie.ts.
  */
 import { useEffect, useMemo, useState } from "react";
-import type { Endspielaufgabe } from "../../daten/trainerdaten";
 import { AuftragAbgebrochen, engine, VOLLE_STAERKE } from "../../engine/engineDienst";
 import { wertFuer } from "../../engine/spielbewerter";
 import type { Rolle } from "../../schach/stellung";
@@ -22,12 +24,10 @@ import { partieendeNach } from "../../spiel/ergebnis";
 import { uciZuSan } from "../../spiel/zuege";
 import {
   ergebnisAusEnde,
-  gekippt,
-  HALTEN_ZUEGE,
-  istUmwandlung,
   type Endspielergebnis,
   type Massstab,
 } from "../../training/endspieltrainer";
+import { urteilNachLeserzug, type Spielauftrag } from "../../training/zielpartie";
 import { stellungNach } from "../../training/uebungsaufgabe";
 
 /** Rechenzeit der Engine für ihren Zug (volle Stärke) und für den Hilfezug des Lesers. */
@@ -54,39 +54,13 @@ function stellungen(start: string, zuege: readonly string[]): string[] {
   return zuege.map((_, i) => stellungNach(start, zuege.slice(0, i + 1)));
 }
 
-/** Zahl der Züge des Lesers: jeder zweite ab dem ersten, wenn er begann. */
-function leserzuege(aufgabe: Endspielaufgabe, zuege: readonly string[]): number {
-  const leserBeginnt = aufgabe.fen.split(" ")[1] === aufgabe.leser;
-  return zuege.filter((_, i) => (i % 2 === 0) === leserBeginnt).length;
-}
-
-/** Ergebnis nach dem Zug des Lesers aus dem Wert der Engine (aus Sicht des Lesers). */
-function urteilNachLeserzug(
-  aufgabe: Endspielaufgabe,
-  massstab: Massstab,
-  wertLeser: number,
-  zuege: readonly string[],
-  gehalten: string | null,
-): Endspielergebnis | null {
-  if (gekippt(aufgabe.ziel, wertLeser, massstab)) {
-    return { art: "verfehlt", grund: "gekippt", gehalten };
-  }
-  if (aufgabe.ziel === "gewinn" && istUmwandlung(zuege[zuege.length - 1])) {
-    return { art: "erreicht", grund: "umwandlung" };
-  }
-  if (aufgabe.ziel === "remis" && leserzuege(aufgabe, zuege) >= HALTEN_ZUEGE) {
-    return { art: "erreicht", grund: "gehalten" };
-  }
-  return null;
-}
-
 /**
- * Spielt die Aufgabe. Eingaben: Aufgabe, Maßstab aus der Datei, Rückruf am Ende (einmal).
+ * Spielt die Aufgabe. Eingaben: Aufgabe (oder Auftrag einer Abbildung), Maßstab aus der Datei, Rückruf am Ende (einmal).
  * Beispiel: Abb. 8.56 (Dame gegen König): Der Leser zieht, die Engine antwortet, nach 3. Dg7#
  * meldet der Stand „erreicht, matt“.
  */
 export function useEndspielpartie(
-  aufgabe: Endspielaufgabe,
+  aufgabe: Spielauftrag,
   massstab: Massstab,
   beiEnde: (ergebnis: Endspielergebnis) => void,
 ): Endspielstand {

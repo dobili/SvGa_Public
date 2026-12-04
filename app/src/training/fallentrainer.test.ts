@@ -14,6 +14,7 @@ import { festerZufall } from "./zufall";
 const DATEI = new URL("../../../inhalte/de/trainer/falle.json", import.meta.url);
 const daten = JSON.parse(readFileSync(DATEI, "utf8")) as Fallendaten;
 const RUNDE = 8;
+const GRUNDSTELLUNG = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 
 function aufgabe(id: string) {
   const a = daten.aufgaben.find((x) => x.id === id);
@@ -65,5 +66,44 @@ describe("Falle oder Köder", () => {
     expect(runde).toHaveLength(RUNDE);
     expect(runde.filter((a) => a.antwort === "falle")).toHaveLength(RUNDE / 2);
     expect(runde.every((a) => Math.abs(a.schwierigkeit - 2) <= 1)).toBe(true);
+  });
+});
+
+describe("Praxisfallen (Q3-2, pipeline/trainer/falle_praxis.py)", () => {
+  const praxis = daten.aufgaben.flatMap((a) =>
+    a.herkunft.quelle === "praxis" ? [{ aufgabe: a, herkunft: a.herkunft }] : [],
+  );
+  const schwellen = daten.massstab.praxis;
+
+  it("es gibt Praxisfallen mit Schwellen, und jede ist eine Falle", () => {
+    expect(praxis.length).toBeGreaterThan(0);
+    expect(schwellen).toBeDefined();
+    for (const { aufgabe: a } of praxis) expect(a.antwort, a.id).toBe("falle");
+  });
+
+  it("jede Zugfolge ist legal und führt aus der Grundstellung zur Aufgabe", () => {
+    const kaputt = praxis.filter(
+      ({ aufgabe: a, herkunft: h }) =>
+        fenNachZuegen(GRUNDSTELLUNG, h.zugfolge.split(" ")) !== a.fen ||
+        fenNachZuegen(a.fenVorher, [a.vorzug]) !== a.fen,
+    );
+    expect(kaputt.map(({ aufgabe: a }) => a.id)).toEqual([]);
+  });
+
+  it("der Köder ist schlechter als der beste Zug, die häufige Antwort verliert", () => {
+    if (!schwellen) throw new Error("massstab.praxis fehlt");
+    for (const { aufgabe: a, herkunft: h } of praxis) {
+      expect(h.koederVerlust, a.id).toBeGreaterThanOrEqual(schwellen.koederVerlustAb);
+      expect(a.verlustBeimNehmen, a.id).toBeGreaterThanOrEqual(schwellen.falleVerlustAb);
+      expect(h.anteil, a.id).toBeGreaterThanOrEqual(schwellen.haeufigAb);
+      expect(a.bester, a.id).not.toBe(a.angebot);
+    }
+  });
+
+  it("keine Aufgabe doppelt (gleiche Stellung, gleicher Schlag)", () => {
+    const schluessel = daten.aufgaben.map(
+      (a) => `${a.fen.split(" ").slice(0, 4).join(" ")} ${a.angebot}`,
+    );
+    expect(new Set(schluessel).size).toBe(schluessel.length);
   });
 });

@@ -1559,6 +1559,21 @@ Ablaufdatum, nicht erreichte Ziele zählt die App nirgends.
 
 ### App: Training und Trainer
 
+- [ ] N2940. **Praxisfallen in „Falle oder Köder“ (Q3-2, deine Freigabe):** Vier neue Fallen aus
+      echten Lichess-Partien, in die Spieler von 600 bis 1799 Elo häufig hineinlaufen. Öffnen:
+      unten „Training“ › „Falle oder Köder“ › „Runde starten“ (die vier sind Stufe 3 und 5; bis
+      eine kommt, evtl. zwei, drei Runden). Erkennbar an „Aus der freien Lichess-Datenbank“ ohne
+      Wertung; nach der Entscheidung steht dort etwa „Aus der Praxis: 24 % der Spieler mit 600 bis
+      799 Elo nehmen hier (Lichess)“ und bei zweien „(Auch im Buch: Abb. 4.38)“. Die vier:
+      1. e4 e5 2. f4 d6 3. fxe5?? Dh4+ und 2... Sc6 3. fxe5?? Dh4+ (die Falle aus Abb. 4.38 mit
+      anderem Köder, deshalb markiert), 1. d4 e5 2. dxe5 Lc5 3. Sf3 d6 4. exd6 Se7 5. dxe7?? Lxf2+
+      6. Kxf2 Dxd1, 1. e4 e5 2. Sf3 Sc6 3. Lc4 Sf6 4. Sg5 Sxe4 5. Sxe4?? d5 (Gabel).
+      Definition: Der Köderzug ist nicht der beste (mindestens einen halben Bauern schlechter),
+      mindestens jeder fünfte Spieler eines Bandes nimmt, das Nehmen kostet mindestens zwei Bauern.
+      Mit deinen Vorschlagswerten (30 %, ein Bauer) blieb im ganzen Eröffnungsbaum nur die letzte
+      übrig; schon umgesetzt mit den lockeren Werten, Widerspruch genügt. Sind es echte,
+      lehrreiche Fallen, und verrät die Herkunftszeile vor der Entscheidung nichts?
+
 Alle Trainer mit Runden beginnen jetzt mit derselben Startkarte (dein Entwurf G1): oben ein
 kleines Beispielbrett mit einem Satz, worum es geht; darunter „Deine Runde“ als antippbare Zeilen
 mit den Werten deiner letzten Runde; ein großer Knopf „Runde starten“; darunter weitere Modi als
@@ -1671,6 +1686,42 @@ schwachen Bot wählen (etwa Derya, Gruppe „Neuling“ oder „Einsteiger“), 
 etwa 15 bis 20 Züge spielen, gern mit einem absichtlich schlechten Zug; dann aufgeben („Aufgeben“
 unter dem Brett, „Ja, aufgeben“) oder gewinnen. Die Engine rechnet danach einige Sekunden.
 
+- [ ] N2920. **Nochmal versuchen** (deine Freigabe zu Q5-1a, Vorbild „Retry“ bei chess.com, aber
+      mit einem Hinweis aus der Denkroutine statt einer KI): Spiel eine Partie gegen einen
+      schwachen Bot mit einem absichtlichen Fehler (etwa die Dame einstellen) und öffne die
+      Auswertung. Auf deinen eigenen Fehler-, Patzer- und Verpasst-Karten (und der ersten klaren
+      Abweichung) trägt das kleine Brett unten rechts ein goldenes Pfeilrund-Zeichen; das kleine
+      Brett ist dort der Knopf „Nochmal versuchen“ (eine eigene Zeile hätte die Reihe bei 320 px zu
+      hoch gemacht). Bei den Fehlern des Bots gibt es ihn nicht. Tipp darauf: Unter der Zeitleiste
+      öffnet sich ein Brett mit der Stellung vor deinem Fehler, „Die Stellung vor … Du bist am Zug“.
+      Zieh denselben Fehler noch einmal: „… ist nicht besser“, roter Pfeil und ein Hinweis aus dem
+      Buch passend zum besseren Zug, etwa „Zähle Angreifer und Verteidiger … (Kapitel 1, Angreifer
+      und Verteidiger zählen)“, sonst „Geh die Denkroutine durch … (Kapitel 12, Denkroutine)“. Ein
+      zweiter falscher Zug zeigt die Lösung mit goldenem Pfeil. „Von vorn“, dann der beste Zug:
+      „Gefunden!“. Ein anderer Zug, den die Engine höchstens 0,3 Bauern schlechter sieht, zählt
+      auch als gefunden („… ist so gut wie der beste Zug …“; die Engine braucht dafür ein, zwei
+      Sekunden). Die Partie, die Karten und die Zahlen bleiben dabei unverändert; „Schließen“ macht
+      das Brett zu. Bitte auch sagen: Ist das Zeichen auf dem kleinen Brett auffindbar genug, oder
+      lieber ein Textknopf unter der Karte (dann wird die Reihe etwas höher)? Und: Die Karte nennt
+      weiter „Besser war …“ offen; soll das bei „Nochmal versuchen“ erst nach dem Versuch erscheinen?
+- [ ] N2930. **Abbildung mit Ziel ausspielen (Empfehlung Q5-1c, schon umgesetzt, Widerspruch
+      genügt):** An 175 Abbildungen des Buches mit eindeutigem Ziel steht unter dem Brett
+      der Knopf „Mit Ziel ausspielen“ (neben „Gegen die Engine spielen“). Er öffnet eine Partie gegen
+      die Engine in voller Stärke mit Auftrag über dem Brett: „Gewinne“ (111 Abbildungen),
+      „Halte Remis“ (34, nur Endspiele, nur für die Seite mit weniger oder gleich viel
+      Material) oder „Setze matt in höchstens N Zügen“ (30). Du spielst immer die Seite am
+      Zug. Das Ziel ist vorab bestimmt: bis sieben Steine aus der Endspieldatenbank (Tablebase),
+      sonst aus der Bewertung von Stockfish (Gewinn ab etwa +3, Remis bis ±0,5, nur wenn zwei
+      Rechentiefen übereinstimmen); unklare Stellungen haben keinen Knopf. Erfolg: Matt; beim
+      Gewinnziel auch Umwandlung oder Aufgabe der Engine (ab einer Dame Vorsprung, nur wenn die
+      Stellung anfangs knapper war); beim Remisziel Remis oder zwölf Züge gehalten. Misserfolg: Die
+      Stellung kippt laut Engine (mit dem Zug, der gehalten hätte), Matt gegen dich, Remis beim
+      Gewinnziel oder kein Matt in der verlangten Zahl Züge. Die Partie zählt nicht zur Wertung und
+      steht nicht in der Partienliste. Bitte prüfen: Abb. 8.6 öffnen (Buch, Nummernfeld „8.6“),
+      „Mit Ziel ausspielen“, Auftrag „Weiß: Setze matt in einem Zug.“, Dg7 spielen → „Matt! Ziel
+      erreicht.“; „Noch einmal“ und Dc8+ → „Kein Matt …“. Dann eine Remisaufgabe aus Kapitel 9
+      (etwa Abb. 9.34) und eine Gewinnaufgabe aus Kapitel 7 ausprobieren. Ist dir die Auswahl zu
+      breit (auch Lehrbilder aus Kapitel 5 mit nur Bauern) oder fehlen dir Abbildungen?
 - [ ] N2585. Zug eingeben: Läufer antippen (Zielfelder erscheinen), dann eine eigene Figur ganz am Rand zu
       einem Zielfeld des Läufers antippen (etwa den Springer direkt neben einem Läuferziel). Jetzt ist
       die neue Figur gewählt, der Läufer zieht nicht. Ein Tipp knapp neben ein Zielfeld auf ein leeres
@@ -1747,6 +1798,24 @@ unter dem Brett, „Ja, aufgeben“) oder gewinnen. Die Engine rechnet danach ei
 - [ ] N2603. Im Rückblick Zug für Zug zu einem Zug mit „?!“ oder „?“ gehen: Unter „Besser war …“ steht die Glühbirnen-
       Zeile mit Kapitel; aufgeklappt gibt es einen eigenen Knopf „Üben“. Bei „gut“ und „sehr gut“ erscheint sie nie.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (an 8. Sc3? „Guter Schlag ausgelassen (Kapitel 1)“ mit eigenem „Üben“; am Theoriezug keine Zeile; neuer Test); nicht geprüft: „?!“.
+- [ ] N2910. **Karten für Mittelspiel und Endspiel (Empfehlung Q15-1):** Spiele eine Partie gegen
+      einen Bot, bis die Damen getauscht sind und nur noch Türme oder Leichtfiguren mit Bauern stehen,
+      und öffne die Auswertung. In der Zeitleiste beginnt der Abschnitt „Mittelspiel“ und der
+      Abschnitt „Endspiel“ jeweils mit einer Karte mit dem Zeichen der Phase: Titel ist der Typ der
+      Stellung (Endspiel nach Material: Bauernendspiel, Turmendspiel, gleich-/ungleichfarbige Läufer,
+      Springerendspiel, Läufer gegen Springer, Damenendspiel, Turm gegen Leichtfigur, Qualität mehr;
+      Mittelspiel nach Bauernstruktur: Isolani, hängende Bauern, Karlsbader Struktur, Igel,
+      Maroczy-Aufbau, Stonewall, französische und königsindische Bauernkette, offenes oder
+      geschlossenes Zentrum, entgegengesetzte Rochaden, Läuferpaar, ungleichfarbige Läufer; ohne
+      erkennbare Struktur „Mittelspiel“ mit den drei Planfragen). Darunter ein Satz „Typischer Plan: …“,
+      leise Marken wie „Mehrbauer Weiß · Entfernter Freibauer Weiß · Opposition Schwarz“, ein kleines
+      Brett mit der ersten Stellung der Phase und die Knöpfe „Zur Stellung“, „Kapitel 9“ (öffnet die
+      passende Abbildung, etwa Abb. 9.23 beim Turmendspiel) und „Üben“ (Endspiel- bzw.
+      Strukturtrainer). Stimmt der Typ? Ist der Plan richtig und kurz genug? Die Pläne sind eigene
+      Sätze, kein Buchtext; Schon umgesetzt, Widerspruch genügt. Partien in Schach960 bekommen keine
+      solche Karte.
+      Von Claude vorgeprüft am 4.12.: Oberflächentest (Chromium, Handygröße) mit einem Turmendspiel
+      nach Damentausch; nicht geprüft: Mittelspielstrukturen in echten Partien.
 - [ ] N1044. **Mittelspiel beginnt später:** Spiele eine Partie gegen einen Bot und öffne danach
       den Rückblick. Der Hinweis „Mittelspiel“ kommt jetzt erst, wenn beide Seiten entwickelt sind
       und rochiert haben (Glossar), oder vorher, wenn schon viel passiert ist: vier Figuren

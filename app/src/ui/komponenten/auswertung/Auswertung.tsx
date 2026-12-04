@@ -12,7 +12,8 @@
  * der Engine, Ende; jeder Moment springt aufs Brett), dann „In Zahlen“ (Seitenwahl,
  * Spielstärke, Deine Züge; Zahlen.tsx). Eine Seitenwahl gilt für beide Teile (Voreinstellung die
  * eigene Seite, R55/R56). Ergebnis oben und Knöpfe unten stehen außerhalb (Ergebniskopf.tsx,
- * Partieabschluss.tsx). Die Werte rechnet useAuswertung im Hintergrund, die Urteile
+ * Partieabschluss.tsx). Unter der Zeitleiste öffnet sich auf Wunsch „Nochmal versuchen“ zu einem
+ * eigenen Fehler (Q5-1a, Nochmalversuch.tsx). Die Werte rechnet useAuswertung im Hintergrund, die Urteile
  * spiel/auswertung.ts, die Kennzahlen seitenzahlen.ts.
  * Abhängigkeiten: momente.ts, zeitleiste.ts, Zeitleiste.tsx, Verlaufskurve.tsx, Zahlen.tsx, i18n.
  */
@@ -24,7 +25,10 @@ import type { Zugurteil } from "../../../spiel/auswertung";
 import { phasenwechsel, type Phase } from "../../../spiel/phasen";
 import type { Partieeintrag } from "../../../speicher/partien";
 import { Fortschrittsbalken } from "../bausteine/Fortschrittsbalken";
-import { gutGespielt, momente, type Momentkontext } from "./momente";
+import type { Darstellungsgrund } from "./momentdarstellung";
+import { gutGespielt, momente, type Moment, type Momentkontext } from "./momente";
+import { nochmalaufgabe } from "./nochmal";
+import { Nochmalversuch } from "./Nochmalversuch";
 import type { Seitenzahlen } from "./seitenzahlen";
 import { zugtext, type Sprung } from "./sprung";
 import type { Auswertungsstand } from "./useAuswertung";
@@ -72,6 +76,28 @@ function OhneEnginefehler({ eintrag, gezeigt }: { eintrag: Partieeintrag; gezeig
   return <p className="hinweis zeitleiste-hinweis">{t("auswertung.engineOhneFehler")}</p>;
 }
 
+/**
+ * Das Brett „Nochmal versuchen“ zum gewählten Fehler (Q5-1a); ohne Wahl oder ohne Aufgabe nichts.
+ * Ein neuer Fehler beginnt einen neuen Versuch (Schlüssel je Halbzug).
+ */
+function Nochmal(p: {
+  versuch: { moment: Moment; titel: string } | null;
+  grund: Darstellungsgrund;
+  beiSchliessen: () => void;
+}) {
+  const aufgabe = p.versuch ? nochmalaufgabe(p.grund.eintrag, p.versuch.moment) : null;
+  if (!p.versuch || !aufgabe) return null;
+  return (
+    <Nochmalversuch
+      key={aufgabe.index}
+      aufgabe={aufgabe}
+      grund={p.grund}
+      titel={p.versuch.titel}
+      beiSchliessen={p.beiSchliessen}
+    />
+  );
+}
+
 /** Eingaben der Auswertung. */
 interface AuswertungEigenschaften {
   eintrag: Partieeintrag;
@@ -90,9 +116,11 @@ interface AuswertungEigenschaften {
 function Momente(p: AuswertungEigenschaften & { seite: Color; beiSeite: (s: Color) => void }) {
   const partie = p.eintrag.partie;
   const [phasenwahl, setzePhasenwahl] = useState<Phasenwahl | null>(null);
-  const kontext: Momentkontext = { partie, urteile: p.urteile, seite: p.seite };
+  const [versuch, setzeVersuch] = useState<{ moment: Moment; titel: string } | null>(null);
+  const kontext: Momentkontext = { partie, urteile: p.urteile, seite: p.seite, phasen: p.phasen };
   const alle = momente(kontext);
   const zeichenAn = (index: number) => p.urteile.find((u) => u.index === index)?.zeichen ?? "";
+  const grund = { eintrag: p.eintrag, urteile: p.urteile, theorie: p.theorie };
   return (
     <section className="auswertung-abschnitt" data-testid="momente">
       {/* Weniger Text P13 (31.10.2026): der Hinweissatz steht im ⓘ der Überschrift. */}
@@ -122,13 +150,15 @@ function Momente(p: AuswertungEigenschaften & { seite: Color; beiSeite: (s: Colo
       <Zeitleiste
         key={p.seite}
         abschnitte={phasenabschnitte(partie, p.phasen, alle)}
-        grund={{ eintrag: p.eintrag, urteile: p.urteile, theorie: p.theorie }}
+        grund={grund}
         jePhase={p.zahlen?.[p.seite].jePhase ?? null}
         gedreht={partie.einstellung.eigeneFarbe === "black"}
         gutGespielt={gutGespielt(kontext)}
         phasenwahl={phasenwahl}
         beiSprung={p.beiSprung}
+        beiNochmal={(moment, titel) => setzeVersuch({ moment, titel })}
       />
+      <Nochmal versuch={versuch} grund={grund} beiSchliessen={() => setzeVersuch(null)} />
       <OhneEnginefehler eintrag={p.eintrag} gezeigt={alle.some((m) => m.art === "engine")} />
     </section>
   );

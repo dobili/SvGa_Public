@@ -6,14 +6,18 @@
  * hier einen Eintrag in MOMENTDARSTELLUNG; TypeScript meldet ihn, wenn er fehlt.
  * Texte kurz und ohne Fachsprache (Wunsch des Autors, 31.10.2026: die alte Auswertung war zu
  * textlastig): Gewinnchance statt Bauerneinheiten (seit 0.2.85), Pfeil „72 % → 31 %“.
- * Abhängigkeiten: momente.ts, sprung.ts, gewinnchance.ts, schach/theorienamen.ts, i18n.
+ * Seit 4.12.2026 (Q15-1) auch die Karten zum Beginn von Mittel- und Endspiel (spiel/phasenkarte.ts).
+ * Abhängigkeiten: momente.ts, sprung.ts, gewinnchance.ts, schach/theorienamen.ts,
+ * spiel/phasenkarte.ts, i18n.
  */
+import type { Color } from "chessops/types";
 import { sprache, t, tZahl } from "../../../i18n/sprache";
 import { sanInSprache } from "../../../schach/notation";
 import type { Theoriequellen } from "../../../schach/theorie";
 import { theorienamen } from "../../../schach/theorienamen";
 import { zugnummer, type Zugklasse, type Zugurteil } from "../../../spiel/auswertung";
 import { stellungen } from "../../../spiel/partie";
+import { phasenkarte, type Kartenmerkmal, type Phasenkarte } from "../../../spiel/phasenkarte";
 import { sanZuUci, uciZuSan } from "../../../spiel/zuege";
 import type { Partieeintrag } from "../../../speicher/partien";
 import { kurzergebnis } from "../partie/partietexte";
@@ -21,8 +25,8 @@ import { gewinnchanceVorNach } from "./gewinnchance";
 import type { Moment, Momentart } from "./momente";
 import { sprungNach, sprungZu, zugtext, type Sprung } from "./sprung";
 
-/** Marke links an der Zeitleiste: eine Zugklasse oder ein eigenes Zeichen. */
-export type Momentmarke = Zugklasse | "engine" | "ende";
+/** Marke links an der Zeitleiste: eine Zugklasse oder ein eigenes Zeichen (auch je Phase). */
+export type Momentmarke = Zugklasse | "engine" | "ende" | "mittelspiel" | "endspiel";
 
 /** Was eine Karte zeigt. */
 export interface Momentbild {
@@ -50,6 +54,8 @@ export interface Momentbild {
    * übrigen Momenten null. Bei „Verpasst“ gibt es nur die Findezeile (spiel/buchzuege.ts).
    */
   readonly buchbezug: Zugurteil | null;
+  /** Bei den Karten „Mittelspiel“ und „Endspiel“: Buchstelle und Trainer (Q15-1), sonst fehlt es. */
+  readonly phasenkarte?: Phasenkarte;
 }
 
 /** Was die Darstellung braucht. */
@@ -119,8 +125,50 @@ function buchbezugVon(g: Darstellungsgrund, m: Moment): Zugurteil | null {
 
 type Darstellung = (g: Darstellungsgrund, m: Moment) => Momentbild;
 
+/** „Weiß“ oder „Schwarz“; leer ohne Seite. */
+function farbname(seite: Color | null): string {
+  return seite === null ? "" : t(seite === "white" ? "farbe.w" : "farbe.b");
+}
+
+/** Eine Marke wie „Mehrbauer Weiß“ oder „2 Mehrbauern Schwarz“. */
+function merkmaltext(m: Kartenmerkmal): string {
+  return tZahl(`phasenkarte.merkmal.${m.merkmal}`, m.zahl, {
+    seite: farbname(m.seite),
+    zahl: m.zahl,
+  });
+}
+
+/**
+ * Karte zum Beginn von Mittel- oder Endspiel (Q15-1): Typ als Titel, „Typischer Plan: …“ als Text,
+ * Merkmale als leiser Zusatz, kleines Brett mit der ersten Stellung der Phase.
+ * Beispiel: Endspiel mit je einem Turm → „Turmendspiel“, „Typischer Plan: Turm aktiv …“.
+ * Sonderfall: Unlesbare Stellung → Titel nur der Name der Phase, ohne Plan.
+ */
+function phasenbild(
+  g: Darstellungsgrund,
+  m: Moment,
+  phase: "mittelspiel" | "endspiel",
+): Momentbild {
+  const karte = phasenkarte(stellungen(g.eintrag.partie)[m.index] ?? "", phase);
+  const basis = { ...LEER, marke: phase, sprung: { stelle: m.index, marken: [] }, brett: true };
+  if (!karte) return { ...basis, titel: t(`phase.name.${phase}`), text: "" };
+  const gegner = karte.seite === null ? null : karte.seite === "white" ? "black" : "white";
+  return {
+    ...basis,
+    titel: t(`phasenkarte.typ.${karte.typ}`, { seite: farbname(karte.seite) }),
+    text: t(`phasenkarte.plan.${karte.typ}`, {
+      seite: farbname(karte.seite),
+      gegner: farbname(gegner),
+    }),
+    zusatz: karte.merkmale.map(merkmaltext).join(" · "),
+    phasenkarte: karte,
+  };
+}
+
 /** Je Momentart die Karte. Neue Art: Eintrag hier und in MOMENTQUELLEN (momente.ts). */
 export const MOMENTDARSTELLUNG: Readonly<Record<Momentart, Darstellung>> = {
+  mittelspiel: (g, m) => phasenbild(g, m, "mittelspiel"),
+  endspiel: (g, m) => phasenbild(g, m, "endspiel"),
   theorie: (g, m) => ({
     ...LEER,
     marke: "buch",

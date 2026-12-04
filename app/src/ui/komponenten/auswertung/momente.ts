@@ -10,7 +10,8 @@
  * Regeln: Die erste klare Abweichung ist der erste Zug des Lesers mit „?“ oder „??“
  * (spiel/auswertung.ts, ersteAbweichung; Konzept 8.3); Fehler sind die Klassen „Fehler“,
  * „Verpasst“ und „Patzer“ (wie bisher in der Liste „Fehler und Patzer“, R55).
- * Abhängigkeiten: spiel/auswertung.ts, spiel/partie.ts (nur Typen und Stellungen).
+ * Abhängigkeiten: spiel/auswertung.ts, spiel/partie.ts (nur Typen und Stellungen), spiel/phasen.ts,
+ * spiel/besprechbar.ts.
  */
 import type { Color } from "chessops/types";
 import {
@@ -19,10 +20,13 @@ import {
   type Zugklasse,
   type Zugurteil,
 } from "../../../spiel/auswertung";
+import { besprechbarePartie } from "../../../spiel/besprechbar";
 import { stellungen, type Partie } from "../../../spiel/partie";
+import { phasenwechsel, type Phase } from "../../../spiel/phasen";
 
 /** Die Arten der Momente; die Reihenfolge entscheidet bei gleichem Zug, was zuerst steht. */
-export type Momentart = "theorie" | "abweichung" | "fehler" | "engine" | "ende";
+export type Momentart =
+  "mittelspiel" | "endspiel" | "theorie" | "abweichung" | "fehler" | "engine" | "ende";
 
 /** Ein Moment: ein Zug der Partie, der in der Zeitleiste eine eigene Karte bekommt. */
 export interface Moment {
@@ -40,6 +44,11 @@ export interface Momentkontext {
   readonly partie: Partie;
   readonly urteile: readonly Zugurteil[];
   readonly seite: Color;
+  /**
+   * Phase je Stellung (spiel/phasen.ts) für die Karten „Mittelspiel“ und „Endspiel“ (Q15-1);
+   * fehlt sie, gibt es diese Karten nicht.
+   */
+  readonly phasen?: readonly Phase[];
 }
 
 /** Eine Momentart mit ihrer Rechnung. */
@@ -124,10 +133,28 @@ function ende(k: Momentkontext): readonly Moment[] {
 }
 
 /**
+ * Beginn einer Phase (Q15-1): der erste Zug, der in ihr gespielt wird; die Karte zeigt die
+ * Stellung davor (spiel/phasenkarte.ts). Variantenpartien (Schach960, spiel/besprechbar.ts)
+ * bekommen keine Karte, ebenso eine Phase, die erst mit der Schlussstellung beginnt.
+ * Beispiel: Endspiel ab Stellung 50 → Moment beim Halbzug 50 (der erste Zug im Endspiel).
+ */
+function phasenbeginn(phase: "mittelspiel" | "endspiel") {
+  return (k: Momentkontext): readonly Moment[] => {
+    if (!k.phasen || !besprechbarePartie(k.partie.einstellung)) return [];
+    const stelle = phasenwechsel(k.phasen)[phase];
+    if (stelle === null || stelle >= k.partie.zuege.length) return [];
+    return [{ art: phase, index: stelle, klasse: null, zahl: 0 }];
+  };
+}
+
+/**
  * Alle Momentarten. Eine neue Art: hier eintragen (mit Rechnung) und in MOMENTDARSTELLUNG
  * (momentdarstellung.ts) mit Titel, Text und Brett.
  */
 export const MOMENTQUELLEN: readonly Momentquelle[] = [
+  // Die Phasenkarten zuerst: Sie eröffnen den Abschnitt ihrer Phase.
+  { art: "mittelspiel", sammle: phasenbeginn("mittelspiel") },
+  { art: "endspiel", sammle: phasenbeginn("endspiel") },
   { art: "theorie", sammle: theorie },
   {
     art: "abweichung",

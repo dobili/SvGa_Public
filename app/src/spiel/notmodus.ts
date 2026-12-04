@@ -105,7 +105,7 @@ export async function waehleVorzug(
  * Spielt den Zug des Bots mit der Uhr des Notmodus.
  *
  * Eintritt: Die Uhr des Bots steht danach auf einer Sekunde (plus Zuschlag), statt dass er auf
- * Zeit verliert. Vorzug: Er verbraucht eine Zehntelsekunde von der Zeit, die er zu Beginn seines
+ * Zeit verliert; hatte er weniger, bleibt es bei seiner Restzeit. Vorzug: Er verbraucht eine Zehntelsekunde von der Zeit, die er zu Beginn seines
  * Zuges hatte (Rechenzeit der App zählt nicht); hat er nicht mehr, ist seine Zeit um.
  * Ausgabe: neue Partie oder null, wenn der Zug nicht geht. Ohne laufende Uhr wie zieheMitUhr.
  */
@@ -122,7 +122,9 @@ export function zieheImNotmodus(
   if (eintritt) {
     const gestellt = {
       ...uhr,
-      restMs: { ...uhr.restMs, [gezogen]: NOTMODUS_REST_MS },
+      // Höchstens eine Sekunde: Mit weniger Zeit (etwa nach einem Neuladen, das den Plan
+      // verliert) gewänne der Bot sonst Zeit (Befund der Engine-Prüfung, 4.12.2026).
+      restMs: { ...uhr.restMs, [gezogen]: Math.min(uhr.restMs[gezogen], NOTMODUS_REST_MS) },
       seitMs: jetztMs,
     };
     return zieheMitUhr(mitUhr(partie, gestellt), zug, jetztMs, appSichtbar);

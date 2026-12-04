@@ -19,6 +19,7 @@ import type { Fehlerart } from "../engine/fehlerart";
 import type { Stufennummer } from "../engine/stufen";
 import type { Phase } from "../schach/phase";
 import { partieendeDurchZeit, partieendeNach, type Partieende } from "./ergebnis";
+import { makeFen } from "chessops/fen";
 import { steineMoeglich } from "./umwandlung";
 import { neueUhr, type Uhreinstellung, type Uhrstand } from "./uhr";
 import { fenNach, regelstellung, regelstellungFuer } from "./zuege";
@@ -251,10 +252,25 @@ export function varianteDer(partie: Partie): string | undefined {
   return partie.einstellung.abenteuer?.variante;
 }
 
+/**
+ * Die Startstellung so geschrieben, wie chessops jede weitere Stellung schreibt.
+ *
+ * Warum: Buch-FENs nennen oft ein en-passant-Feld, auf dem niemand schlagen kann („… b KQkq e3“
+ * nach 1. e4), oder ein Rochaderecht ohne Turm. chessops lässt beides in den folgenden Stellungen
+ * weg; ohne Angleichen zählte die Startstellung bei der dreifachen Wiederholung nicht mit
+ * (Regel: Kapitel 0, Remisregeln; Befund der Engine-Prüfung, 4.12.2026).
+ * Sonderfälle: nur bei Standardregeln (Varianten unverändert); unlesbare FEN bleibt roh.
+ */
+function startstellung(startFen: string, variante: string | undefined): string {
+  if (variante !== undefined) return startFen;
+  const pos = regelstellung(startFen);
+  return pos ? makeFen(pos.toSetup()) : startFen;
+}
+
 /** Alle Stellungen der Partie, von der Startstellung bis zur aktuellen (Regeln der Variante). */
 export function stellungen(partie: Partie): string[] {
-  const liste = [partie.einstellung.startFen];
   const variante = varianteDer(partie);
+  const liste = [startstellung(partie.einstellung.startFen, variante)];
   for (const zug of partie.zuege) {
     const naechste = fenNach(liste[liste.length - 1] ?? "", zug.san, variante);
     if (!naechste) break;

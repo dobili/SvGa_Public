@@ -127,6 +127,23 @@ describe("Partieende", () => {
     expect(p.ende).toEqual({ art: "wiederholung" });
   });
 
+  // Regel: Kapitel 0, Remisregeln. Buch-FENs nennen oft ein en-passant-Feld, auf dem niemand
+  // schlagen kann, oder ein Rochaderecht ohne Turm; die Startstellung zählt trotzdem mit.
+  it("dreifache Wiederholung mit der Startstellung einer Buch-FEN (nicht schlagbares e3)", () => {
+    const start = partie({
+      startFen: "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+      eigeneFarbe: "black",
+    });
+    const p = spiele(start, "Nf6", "Nf3", "Ng8", "Ng1", "Nf6", "Nf3", "Ng8", "Ng1");
+    expect(p.ende).toEqual({ art: "wiederholung" });
+  });
+
+  it("dreifache Wiederholung mit Rochaderecht ohne Turm in der Start-FEN", () => {
+    const start = partie({ startFen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBN1 w KQkq - 0 1" });
+    const p = spiele(start, "Nf3", "Nf6", "Ng1", "Ng8", "Nf3", "Nf6", "Ng1", "Ng8");
+    expect(p.ende).toEqual({ art: "wiederholung" });
+  });
+
   it("Zeit: verloren, außer der Gegner kann nicht mehr mattsetzen", () => {
     expect(partieendeDurchZeit(GRUNDSTELLUNG, "white")).toEqual({ art: "zeit", sieger: "black" });
     expect(partieendeDurchZeit("8/8/4k3/8/8/3RK3/8/8 w - - 0 1", "white")).toEqual({

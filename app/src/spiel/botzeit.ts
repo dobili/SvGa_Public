@@ -143,10 +143,30 @@ export function botBedenkzeit(
 }
 
 /**
+ * Zählt die Bedenkzeit des Bots auf seiner Uhr? Ja, wenn seine Uhr läuft, und auch, wenn sie nur
+ * angehalten ist (App im Hintergrund, Bildschirm verlassen, Dialog). Nein ohne Uhr, ohne
+ * simulierte Bedenkzeit, vor dem ersten Zug der Partie (die Uhr ist noch nicht gestartet) und wenn
+ * die Uhr der Gegenseite läuft.
+ */
+function bedenkzeitZaehlt(partie: Partie, bedenkMs: number | null, gezogen: Color): boolean {
+  const uhr = partie.uhr;
+  if (bedenkMs === null || !uhr) return false;
+  if (uhr.laeuft === null) return partie.zuege.length > 0;
+  return uhr.laeuft === gezogen;
+}
+
+/**
  * Spielt den Zug des Bots und zieht ihm die simulierte Bedenkzeit ab (statt der echten Zeit);
  * reicht seine Restzeit nicht, verliert er auf Zeit, und der Zug wird nicht mehr gespielt.
- * Ohne laufende Uhr der Seite (erster Zug, Pause) wie zieheMitUhr.
- * Beispiel: 5 + 3, Bot mit 4:00, Bedenkzeit 7 s → 3:53 und der Zuschlag, also 3:56.
+ * Warum auch bei angehaltener Uhr: Zieht der Bot, während die App im Hintergrund ist, hätte er
+ * sonst seine Bedenkzeit geschenkt bekommen; wer nach jedem Zug kurz die App wechselte, spielte
+ * gegen einen Bot ohne Zeitverbrauch und ohne Zeitnot (Befund der Engine-Prüfung, 4.12.2026).
+ * Die Bedenkzeit gehört zum Zug, nicht zur Uhrzeit. Die Uhr des Lesers bleibt danach angehalten,
+ * solange die App nicht sichtbar ist (zieheMitUhr); der Zuschlag gilt wie sonst.
+ * Regel: Kapitel 12, Zeiteinteilung (Fischer-Uhr mit Zuschlag je Zug).
+ * Ohne Uhr oder vor dem ersten Zug der Partie wie zieheMitUhr.
+ * Beispiel: 5 + 3, Bot mit 4:00, Bedenkzeit 7 s → 3:53 und der Zuschlag, also 3:56; ebenso,
+ * wenn die App dabei im Hintergrund ist.
  */
 export function zieheBotMitUhr(
   partie: Partie,
@@ -157,11 +177,13 @@ export function zieheBotMitUhr(
 ): Partie | null {
   const uhr = partie.uhr;
   const gezogen: Color = amZug(partie);
-  if (bedenkMs === null || !uhr || uhr.laeuft !== gezogen) {
+  if (!uhr || bedenkMs === null || !bedenkzeitZaehlt(partie, bedenkMs, gezogen)) {
     return zieheMitUhr(partie, zug, jetztMs, appSichtbar);
   }
+  // Angehaltene Uhr: restMs ist die Restzeit jetzt; laufende: die Restzeit bei seitMs. In beiden
+  // Fällen läuft die Uhr des Bots rechnerisch die simulierte Bedenkzeit lang bis jetzt.
   const rest = uhr.restMs[gezogen];
-  const simuliert = { ...uhr, seitMs: jetztMs - bedenkMs };
+  const simuliert = { ...uhr, laeuft: gezogen, seitMs: jetztMs - bedenkMs };
   if (bedenkMs >= rest) {
     return mitUhr(zeitUeberschritten(partie, gezogen), halte(simuliert, jetztMs));
   }

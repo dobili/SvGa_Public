@@ -90,9 +90,17 @@ describe("Notmodus", () => {
   });
 
   it("Eintritt: statt Zeitverlust steht die Uhr danach auf einer Sekunde plus Zuschlag", () => {
-    const p = zieheImNotmodus(nachE4(800), E5, 5000, true);
+    const p = zieheImNotmodus(nachE4(3000), E5, 5000, true);
     expect(p?.ende).toBeNull();
     expect(p?.uhr?.restMs.black).toBe(NOTMODUS_REST_MS + ZUSCHLAG);
+  });
+
+  // Nach einem Neuladen ist der Plan weg, und der Bot kommt erneut in den Modus: Mit weniger als
+  // einer Sekunde darf ihm der Eintritt keine Zeit schenken.
+  it("Eintritt mit weniger als einer Sekunde: die Restzeit bleibt, nur der Zuschlag kommt dazu", () => {
+    const p = zieheImNotmodus(nachE4(800), E5, 5000, true);
+    expect(p?.ende).toBeNull();
+    expect(p?.uhr?.restMs.black).toBe(800 + ZUSCHLAG);
   });
 
   it("Vorzug kostet eine Zehntelsekunde, egal wie lange die App rechnet", () => {

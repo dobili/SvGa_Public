@@ -71,7 +71,12 @@ export function partieendeNach(
 ): Partieende | null {
   const fen = stellungen[stellungen.length - 1];
   const frei = freieRegeln(variante);
-  if (frei) return fen ? freiesPartieende(frei, fen) : null;
+  // Märchenpartien: Ende nach ihrer Regelschicht, sonst dieselben Remisregeln (Bericht des
+  // Schach-App-Chats, 4.12.2026: vorher liefen Wiederholungen ohne Ende weiter).
+  if (frei)
+    return fen
+      ? (freiesPartieende(frei, fen) ?? remisDurchZaehlung(stellungen, fen, halbzuegeAus(fen)))
+      : null;
   const pos = fen ? regelstellungFuer(fen, variante) : null;
   if (!fen || !pos) return null;
   // Varianten mit eigenen Regeln (Drei-Schach, Atom, Hügel, Rennen, Räuber): Ihr Ende geht vor.
@@ -88,10 +93,29 @@ export function partieendeNach(
   }
   if (pos.isStalemate()) return { art: "patt" };
   if (pos.isInsufficientMaterial()) return { art: "material" };
-  if (pos.halfmoves >= FUENFZIG_ZUEGE_HALBZUEGE) return { art: "fuenfzigZuege" };
+  return remisDurchZaehlung(stellungen, fen, pos.halfmoves);
+}
+
+/**
+ * Remis durch Zählen: 50 Züge ohne Bauernzug und Schlag, dreifache Wiederholung.
+ * Regel: Kapitel 0, Remisregeln. Beispiel: dieselbe Stellung zum dritten Mal → „wiederholung“.
+ */
+function remisDurchZaehlung(
+  stellungen: readonly string[],
+  fen: string,
+  halbzuege: number,
+): Partieende | null {
+  if (halbzuege >= FUENFZIG_ZUEGE_HALBZUEGE) return { art: "fuenfzigZuege" };
   const schluessel = stellungsschluessel(fen);
   const gleich = stellungen.filter((s) => stellungsschluessel(s) === schluessel).length;
   return gleich >= WIEDERHOLUNGEN ? { art: "wiederholung" } : null;
+}
+
+/** Halbzugzähler aus dem fünften Feld der FEN; fehlt er, 0. Beispiel: „… w - - 12 40“ → 12. */
+function halbzuegeAus(fen: string): number {
+  const HALBZUG_FELD = 4;
+  const zahl = Number(fen.split(" ")[HALBZUG_FELD]);
+  return Number.isFinite(zahl) ? zahl : 0;
 }
 
 /** Ende einer Partie mit Märchenfiguren (ohne chessops): wie die Regelschicht es sagt. */

@@ -1805,3 +1805,9 @@ Mehrwert. (2) Die Auswertung der App startet nur für Partien nach den normalen 
 Variante, blind, nach Gehör); Atom-, Räuber- und Märchenstellungen gingen sonst an Stockfish. Die
 Regel `besprechbarePartie` steht dafür jetzt in spiel/besprechbar.ts, ohne Abhängigkeit vom
 Spielcode.
+
+4.12.2026, Version 0.3.93, Remis in Märchenpartien (Bericht des Schach-App-Chats): Falke und Bison
+und Drache endeten nur durch Matt, Patt und das Ende der Regelschicht; Wiederholungen liefen ohne
+Ende weiter. Jetzt gelten dieselben Remisregeln wie im normalen Schach (spiel/ergebnis.ts,
+remisDurchZaehlung): dreifache Wiederholung (Stellung, Zugrecht, Rochade- und Einsetzrechte,
+Vorrat) und 50 Züge nach dem Halbzugzähler der FEN von ffish.

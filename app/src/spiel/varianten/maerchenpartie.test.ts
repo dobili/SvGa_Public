@@ -9,6 +9,7 @@ import { createRequire } from "node:module";
 import { beforeAll, describe, expect, it } from "vitest";
 import { spieleZug, zugzusaetze } from "../../schach/weiterspielen";
 import { leserzug, neuePartie, stellungen, ziehe, type Partie } from "../partie";
+import { partieendeNach } from "../ergebnis";
 import { uciZuSan } from "../zuege";
 import { varianteVon } from "./alle";
 import { FALKE_UND_BISON_START } from "./maerchenfiguren";
@@ -94,4 +95,34 @@ describe("Partie mit Falke und Bison", () => {
       console.info(`Nachrechnen von ${p.zuege.length} Halbzügen: ${Math.round(dauer)} ms`);
     },
   );
+});
+
+describe("Remis in Märchenpartien (Bericht 4.12.2026)", () => {
+  /** Spielt UCI-Züge über die Regelschicht und gibt alle Stellungen zurück. */
+  function stellungenNach(zuege: readonly string[]): string[] {
+    const regeln = varianteVon("falkeUndBison")?.regeln;
+    if (!regeln) throw new Error("Regeln fehlen");
+    const liste = [FALKE_UND_BISON_START];
+    for (const uci of zuege) {
+      const neu = regeln.ziehe(liste[liste.length - 1] ?? "", uci);
+      if (!neu) throw new Error(`Zug ${uci} nicht möglich`);
+      liste.push(neu.fen);
+    }
+    return liste;
+  }
+
+  it("endet nach dreifacher Wiederholung", () => {
+    const hin = ["b1c3", "b8c6", "c3b1", "c6b8"];
+    // Der erste Springerzug nimmt das Einsetzrecht auf b1 und b8; erst danach wiederholt sich die
+    // Stellung genau (FEN-Feld der Rochade- und Einsetzrechte).
+    const liste = stellungenNach([...hin, ...hin, ...hin]);
+    // Nach zwei Runden kommt jede Stellung erst zweimal vor.
+    expect(partieendeNach(liste.slice(0, -5), "falkeUndBison")).toBeNull();
+    expect(partieendeNach(liste, "falkeUndBison")).toEqual({ art: "wiederholung" });
+  });
+
+  it("endet nach 50 Zügen ohne Bauernzug und Schlag", () => {
+    const fen = FALKE_UND_BISON_START.replace(/ 0 1$/, " 100 60");
+    expect(partieendeNach([fen], "falkeUndBison")).toEqual({ art: "fuenfzigZuege" });
+  });
 });

@@ -13,7 +13,6 @@
  */
 import { useState } from "react";
 import { ladeKapitel } from "../../daten/laden";
-import { t } from "../../i18n/sprache";
 import { praxisrunde } from "../../training/praxisrepertoire";
 import {
   repertoirerunde,
@@ -24,6 +23,7 @@ import { useDaten } from "../komponenten/bausteine/useDaten";
 import { Repertoireaufgabe } from "./Repertoireaufgabe";
 import { Repertoirestart, type Repertoirewahl } from "./Repertoirestart";
 import { Rundenablauf } from "./Rundenablauf";
+import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 const KAPITEL_EROEFFNUNGEN = 2;
 const KAPITEL_GAMBITS = 3;
@@ -55,8 +55,7 @@ export function RepertoireBereich() {
   const [wahl, setzeWahl] = useState<Repertoirewahl | null>(null);
   const [durchlauf, setzeDurchlauf] = useState(0);
   if (daten.art === "laedt") return <p className="lade">…</p>;
-  if (daten.art === "fehler")
-    return <p className="fehlertext">{t("buch.ladefehler", { fehler: daten.meldung })}</p>;
+  if (daten.art === "fehler") return <Ladefehler meldung={daten.meldung} />;
   if (!wahl)
     return (
       <Repertoirestart

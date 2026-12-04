@@ -43,6 +43,7 @@ import { einstellung, stufenzeile, wiederholung, type Startmodus } from "./start
 import { Startkarte } from "./startkarte/Startkarte";
 import { useGemerkt, useGemerkteStufe } from "./startkarte/useGemerkt";
 import { useTrainerthema } from "./trainerthema";
+import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 /** Endspiele dauern länger als Taktikaufgaben: weniger je Runde. */
 const AUFGABEN_JE_RUNDE = 6;
@@ -138,8 +139,7 @@ export function EndspielBereich() {
   const [kurz, setzeKurz] = useState(false);
   const [durchlauf, setzeDurchlauf] = useState(0);
   if (daten.art === "laedt") return <p className="lade">…</p>;
-  if (daten.art === "fehler")
-    return <p className="fehlertext">{t("buch.ladefehler", { fehler: daten.meldung })}</p>;
+  if (daten.art === "fehler") return <Ladefehler meldung={daten.meldung} />;
   const { aufgaben, massstab } = daten.wert;
   const vorhanden = faellig.filter((id) => aufgaben.some((a) => a.id === id));
   const zurAuswahl = () => {

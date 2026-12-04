@@ -24,6 +24,7 @@ import {
 } from "../../../training/zusatzpartien";
 import { useDaten } from "../bausteine/useDaten";
 import { alsWert, varianteAnsicht } from "./variantenwert";
+import { Ladefehler } from "../bausteine/Ladefehler";
 
 /** Kapitel der Meisterpartien („Meisterpartien“). */
 const KAPITEL_MEISTERPARTIEN = 11;
@@ -70,8 +71,7 @@ function Buchpartien() {
     `kapitel-${KAPITEL_MEISTERPARTIEN}`,
   );
   if (kapitel.art === "laedt") return <p className="lade">…</p>;
-  if (kapitel.art === "fehler")
-    return <p className="fehlertext">{t("buch.ladefehler", { fehler: kapitel.meldung })}</p>;
+  if (kapitel.art === "fehler") return <Ladefehler meldung={kapitel.meldung} />;
   const k = kapitel.wert;
   const zeilen = meisterpartienAus(k).flatMap((b) => {
     const erste = k.abbildungen.find((a) => a.beispiel?.id === b.id);

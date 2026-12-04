@@ -42,6 +42,7 @@ import { useDaten } from "../komponenten/bausteine/useDaten";
 import { Taktikaufgabe } from "./Taktikaufgabe";
 import { useJetzt } from "./usePlanstand";
 import { useFreieRunde } from "./useFreieRunde";
+import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 const MERKER_SERIE = "tagesserie";
 const LEICHTESTE_STUFE = 1;
@@ -118,8 +119,7 @@ export function TaktikAufZeit({ zurueck }: { zurueck: () => void }) {
   const [neue, setzeNeue] = useState<readonly Verbesserung[]>([]);
   const beste = useSpeicher((z) => z.daten.rekorde[REKORD_TAKTIKZEIT]?.wert ?? 0);
   if (daten.art === "laedt") return <p className="lade">…</p>;
-  if (daten.art === "fehler")
-    return <p className="fehlertext">{t("buch.ladefehler", { fehler: daten.meldung })}</p>;
+  if (daten.art === "fehler") return <Ladefehler meldung={daten.meldung} />;
   const starte = () => {
     const wahl = { thema: "gemischt", stufe: LEICHTESTE_STUFE } as const;
     setzeErgebnis(null);
@@ -205,8 +205,7 @@ export function Tagesaufgabe({
     },
   };
   if (daten.art === "laedt") return <p className="lade">…</p>;
-  if (daten.art === "fehler")
-    return <p className="fehlertext">{t("buch.ladefehler", { fehler: daten.meldung })}</p>;
+  if (daten.art === "fehler") return <Ladefehler meldung={daten.meldung} />;
   const leichte = daten.wert.aufgaben.filter((a) => a.schwierigkeit <= ZWEITLEICHTESTE_STUFE);
   const aufgabe = tagesaufgabe(leichte, heute);
   return (

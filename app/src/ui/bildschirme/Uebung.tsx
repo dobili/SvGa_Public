@@ -32,6 +32,7 @@ import { Falschzugmeldung } from "../trainer/Falschzugmeldung";
 import { Knopfsymbol } from "../komponenten/bausteine/Knopfsymbol";
 import { GabelKnopf } from "../komponenten/varianten/VariantenHinweis";
 import { alsWert } from "../komponenten/varianten/variantenwert";
+import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 const OHNE_WAHL = () => undefined;
 
@@ -255,9 +256,7 @@ export function Uebung({
         zurueckText={t("uebung.zurueck")}
       />
       {daten.art === "laedt" && <p className="lade">…</p>}
-      {daten.art === "fehler" && (
-        <p className="fehlertext">{t("buch.ladefehler", { fehler: daten.meldung })}</p>
-      )}
+      {daten.art === "fehler" && <Ladefehler meldung={daten.meldung} />}
       {daten.art === "fertig" && uebung && (
         <Inhalt key={uebung.id} kapitel={daten.wert} uebung={uebung} reihe={reihe} />
       )}

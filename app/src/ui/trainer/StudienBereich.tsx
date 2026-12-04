@@ -20,6 +20,7 @@ import { Zugerratenaufgabe } from "./Zugerratenaufgabe";
 import { Partiewahl } from "./Zugerratenwahl";
 import { Startkarte } from "./startkarte/Startkarte";
 import { useGemerkt } from "./startkarte/useGemerkt";
+import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 const KAPITEL_STUDIEN = 10;
 const KAPITEL_PARTIEN = 11;
@@ -34,8 +35,7 @@ function MitKapitel({
 }) {
   const daten = useDaten(() => ladeKapitel(nummer), `kapitel-${nummer}`);
   if (daten.art === "laedt") return <p className="lade">…</p>;
-  if (daten.art === "fehler")
-    return <p className="fehlertext">{t("buch.ladefehler", { fehler: daten.meldung })}</p>;
+  if (daten.art === "fehler") return <Ladefehler meldung={daten.meldung} />;
   return <>{inhalt(daten.wert)}</>;
 }
 

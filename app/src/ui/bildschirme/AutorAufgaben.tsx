@@ -41,6 +41,7 @@ import { mitSpiel } from "../../pwa/fassung";
 import { RueckblickProbe } from "../komponenten/rueckblick/RueckblickKarten";
 import { ThemenProbe } from "../komponenten/themen/ThemenProbe";
 import { useDaten } from "../komponenten/bausteine/useDaten";
+import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 const MERKER = "autorAufgaben";
 
@@ -264,9 +265,7 @@ export function AutorAufgaben() {
     <div className="bildschirm bildschirm-autor" data-testid="autor-aufgaben">
       <Kopfzeile titel={t("autor.titel")} zurueckText={t("abbildung.zurueck")} />
       {daten.art === "laedt" && <p className="lade">…</p>}
-      {daten.art === "fehler" && (
-        <p className="fehlertext">{t("buch.ladefehler", { fehler: daten.meldung })}</p>
-      )}
+      {daten.art === "fehler" && <Ladefehler meldung={daten.meldung} />}
       {daten.art === "fertig" && <Inhalt datei={daten.wert} />}
     </div>
   );

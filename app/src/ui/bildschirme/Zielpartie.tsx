@@ -26,6 +26,7 @@ import { Brettbereich } from "../komponenten/brettbedienung/Brettbereich";
 import { useBrettbedienung } from "../komponenten/brettbedienung/useBrettbedienung";
 import { Kopfzeile } from "../komponenten/rahmen/Kopfzeile";
 import { useEndspielpartie } from "../trainer/useEndspielpartie";
+import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 /** Kennung in ZUSATZANSICHTEN (app/zusatzansichten.ts). */
 export const ANSICHT_ZIELPARTIE = "zielpartie";
@@ -131,9 +132,7 @@ export function Zielpartie({ wert }: { readonly wert: string | null }) {
     <div className="bildschirm">
       <Kopfzeile titel={t("zielpartie.titel", { nummer })} zurueckText={t("zielpartie.zurueck")} />
       {daten.art === "laedt" && <p className="lade">…</p>}
-      {daten.art === "fehler" && (
-        <p className="fehlertext">{t("buch.ladefehler", { fehler: daten.meldung })}</p>
-      )}
+      {daten.art === "fehler" && <Ladefehler meldung={daten.meldung} />}
       {daten.art === "fertig" && !ziel && <p className="hinweis">{t("zielpartie.keinZiel")}</p>}
       {daten.art === "fertig" && ziel && (
         <Partie

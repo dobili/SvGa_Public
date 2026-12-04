@@ -38,6 +38,7 @@ import {
 import { Startkarte } from "./startkarte/Startkarte";
 import { useGemerkt, useGemerkteStufe } from "./startkarte/useGemerkt";
 import { useTrainerthema } from "./trainerthema";
+import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 const AUFGABEN_JE_RUNDE = 8;
 type Quelle = "buch" | "zusatz";
@@ -221,8 +222,7 @@ export function TaktikStart({
 /** Unter der Runde bei Zusatzaufgaben: Kennzeichnung, Laden oder Ladefehler. */
 function Zusatzhinweis({ zusatz }: { zusatz: Ladezustand<Zusatzaufgabe[]> }) {
   if (zusatz.art === "laedt") return <p className="lade">…</p>;
-  if (zusatz.art === "fehler")
-    return <p className="fehlertext">{t("buch.ladefehler", { fehler: zusatz.meldung })}</p>;
+  if (zusatz.art === "fehler") return <Ladefehler meldung={zusatz.meldung} />;
   return (
     <p className="hinweis" data-testid="taktik-quellenhinweis">
       {t("zusatzaufgaben.kennzeichnung")}

@@ -20,6 +20,7 @@ import { Rundenablauf } from "./Rundenablauf";
 import { aufgabenzahl, wiederholung, wortstufenzeile } from "./startkarte/einstellung";
 import { Startkarte } from "./startkarte/Startkarte";
 import { useGemerkteWortstufe } from "./startkarte/useGemerkt";
+import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 /** Aufgaben je Runde (wie bisher). */
 const AUFGABEN_JE_RUNDE = 5;
@@ -44,8 +45,7 @@ export function RoentgenBereich() {
     [daten, faellig],
   );
   if (daten.art === "laedt") return <p className="lade">…</p>;
-  if (daten.art === "fehler")
-    return <p className="fehlertext">{t("buch.ladefehler", { fehler: daten.meldung })}</p>;
+  if (daten.art === "fehler") return <Ladefehler meldung={daten.meldung} />;
   if (laeuft === null)
     return (
       <Startkarte

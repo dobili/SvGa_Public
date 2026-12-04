@@ -23,6 +23,7 @@ import { Zahlenleiste } from "../komponenten/bausteine/Zahlenleiste";
 import { useDaten } from "../komponenten/bausteine/useDaten";
 import { TourKnopf } from "../../tour/TourKnopf";
 import { LernpfadKnopf } from "../komponenten/lernpfad/LernpfadKnopf";
+import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 /** Kapitel 0 bis 12 des Buches. */
 const ANZAHL_KAPITEL = 13;
@@ -181,9 +182,7 @@ export function Buch() {
         </div>
       </header>
       {index.art === "laedt" && <p className="lade">…</p>}
-      {index.art === "fehler" && (
-        <p className="fehlertext">{t("buch.ladefehler", { fehler: index.meldung })}</p>
-      )}
+      {index.art === "fehler" && <Ladefehler meldung={index.meldung} />}
       {index.art === "fertig" && (
         <>
           {/* Gamifizierung G4: Karten der Pakete („Heute“, Rückblick, Rivale), höchstens zwei. */}

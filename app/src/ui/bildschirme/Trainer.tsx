@@ -65,6 +65,7 @@ import { Zielbilanzaufgabe } from "../trainer/Zielbilanzaufgabe";
 import { Faktorenaufgabe } from "../trainer/Faktorenaufgabe";
 import { Denkroutineaufgabe } from "../trainer/Denkroutineaufgabe";
 import { Lapaufgabe, Planfragenaufgabe, Rennaufgabe } from "../trainer/Planaufgaben";
+import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 export type Uebungsart =
   | "felder"
@@ -255,8 +256,7 @@ function Inhalt({
 function MitBuchstellungen({ kennung }: { kennung: TrainerKennung }) {
   const daten = useDaten(ladeBuchstellungen, "buchstellungen");
   if (daten.art === "laedt") return <p className="lade">…</p>;
-  if (daten.art === "fehler")
-    return <p className="fehlertext">{t("buch.ladefehler", { fehler: daten.meldung })}</p>;
+  if (daten.art === "fehler") return <Ladefehler meldung={daten.meldung} />;
   return <Inhalt kennung={kennung} stellungen={daten.wert} />;
 }
 

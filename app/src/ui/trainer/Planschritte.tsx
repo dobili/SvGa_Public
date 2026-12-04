@@ -27,6 +27,7 @@ import { ZUFALL } from "../../training/zufall";
 import { useDaten } from "../komponenten/bausteine/useDaten";
 import { Rundenablauf } from "./Rundenablauf";
 import { Taktikaufgabe } from "./Taktikaufgabe";
+import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 /** Zwei Aufgaben der leichtesten Stufe (Kapitel 12: „in je etwa zwei Minuten“). */
 const TAKTIK_AUFGABEN = 2;
@@ -37,8 +38,7 @@ function PlanTaktik() {
   const daten = useDaten(ladeTaktik, "trainer-taktik");
   const [durchlauf, setzeDurchlauf] = useState(0);
   if (daten.art === "laedt") return <p className="lade">…</p>;
-  if (daten.art === "fehler")
-    return <p className="fehlertext">{t("buch.ladefehler", { fehler: daten.meldung })}</p>;
+  if (daten.art === "fehler") return <Ladefehler meldung={daten.meldung} />;
   const wahl = { thema: "gemischt", stufe: LEICHTESTE_STUFE } as const;
   return (
     <>

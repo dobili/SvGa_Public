@@ -9,7 +9,7 @@
  * in `RINGE_DER_GRUPPE`. Die Stufen der Meisterschaft (P3) kommen aus den Medaillen der
  * Profilkarte „Deine Themen“, ebenfalls mit Probe. Seit 4.12.2026 dazu die verdienten Abzeichen
  * (abzeichenstand.ts, mit Probe) und Akt, Liga und Dialogvariablen des Schach-Abenteuers
- * (abenteuer/anbindung/extramerkmale.ts, nur Typen und eine Lesefunktion).
+ * (training/extramerkmale.ts, nur Typen und eine Lesefunktion).
  * Abhängigkeiten: training/extras.ts, fortschritt/abzeichenstand.ts, fortschritt/fortschrittsringe.ts,
  * fortschritt/ringrechnung.ts.
  */
@@ -20,7 +20,7 @@ import { useFortschrittsringe } from "../fortschritt/fortschrittsringe";
 import { istVoll } from "../fortschritt/ringrechnung";
 import { useThemenmedaillen } from "../themen/useMeisterschaft";
 import { useSpeicher } from "../../../speicher/speicher";
-import { extramerkmale } from "../../../abenteuer/anbindung/extramerkmale";
+import { extramerkmale } from "../../../training/extramerkmale";
 import type { Medaillenstufe } from "../../../training/meisterschaft";
 import type { Symbolringangabe } from "../fortschritt/Symbolringe";
 

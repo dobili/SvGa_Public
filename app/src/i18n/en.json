@@ -3708,7 +3708,7 @@
   "tour.titel.werkzeuge": "The book’s tools",
   "tour.werkzeuge.kapitel": "The tools in the order of the book, one card per chapter. Tap a name to see what the tool shows and which rule it uses.",
   "tour.titel.ich": "Profile",
-  "tour.ich.profilkarte": "Your name and your portrait, both optional. They appear in your games. The pencil on the right (at first the “Name and portrait” button) opens the choice: pick a picture, design your own or no picture.",
+  "tour.ich.profilkarte": "Your name and your portrait, both optional. They appear in your games. Background, frame, title and pin come from “Your look” further down. The pencil on the right (at first the “Name and portrait” button) opens the choice: pick a picture, design your own or no picture.",
   "tour.ich.wertung": "Your rating per time class (blitz, rapid, classical) as tiles; time classes without a game of your own are estimated. Below, your strength per game phase: tap a bar to see its history. The ⓘ explains which games count; “More” chooses the period and the scale.",
   "tour.ich.fortschritt": "Your progress through the whole book: figures viewed, learning goals ticked, trainers you have done at least once, and ready-made bots beaten per time class. “By chapter” opens the chapter list; tap a chapter to open it.",
   "tour.ich.reiterAnzeige": "Display: night mode, text size and language.",
@@ -4486,7 +4486,7 @@
   "extras.bedingung.stufe": "From level {stufe}",
   "extras.bedingung.orden.buchteile": "With all medals of the book parts",
   "extras.bedingung.abenteuer": "{anzahl} finds in the chess adventure",
-  "extrasneu.einleitung": "Choose frame, board, pieces, confetti and title here. Board and pieces apply to every board in the app. Tap a tile, the preview above shows it right away.",
+  "extrasneu.einleitung": "Choose frame, background, title, pin, board, pieces and confetti here. Board and pieces apply to every board in the app. Tap a tile, the preview above shows it right away.",
   "extrasneu.zaehler": "{frei} of {gesamt} extras",
   "extrasneu.buehne": "This is how you look now",
   "extrasneu.stufe": "Level {nummer} · {name}",
@@ -4512,7 +4512,7 @@
   "extrasneu.ablegen": "Take off {art}",
   "extrasneu.ohne": "none",
   "extrasneu.konfetti.app": "App colors",
-  "extrasneu.hinweis": "Extras with a lock only come from learning; each one says how to earn it. What you have chosen stays yours.",
+  "extrasneu.hinweis": "Extras with a lock only come from achievements; each one says how to earn it. What you have chosen stays yours.",
   "extras.lizenz.gold.name": "Piece set Gold (adaptation of Cburnett, Colin M. L. Burnett)",
   "extras.lizenz.gold.lizenz": "GNU GPL 2.0 or later (used here under GPL 3.0)",
   "extras.lizenz.gold.herkunft": "recolored, shapes unchanged (Dominik Bilitewski, 2026; script pipeline/figuren/gold_umfaerben.py); original via Lichess (github.com/lichess-org/lila, public/piece/cburnett)",
@@ -5574,7 +5574,7 @@
   "tour.lernpfad.orden": "At the end of each part its medal is waiting.",
   "tour.ich.themen": "Your topics: bronze, silver and gold for every motif and every kind of endgame. Tap a medal to open the matching trainer on that topic.",
   "tour.ich.rekorde": "Your records with their date. “Improve” takes you where you can beat it, “Share” turns it into a picture. Without a record you see suggestions for the first one.",
-  "tour.ich.extras": "Your look: frame, board, pieces, confetti and title. Board and pieces are chosen only here and apply to every board in the app; the “Board” tab also switches the coordinates. Tap a tile to put it on; the preview at the top shows it at once. Tiles with a lock show how to earn them.",
+  "tour.ich.extras": "Your look: frame, background, title, pin, board, pieces and confetti. Board and pieces are chosen only here and apply to every board in the app; the “Board” tab also switches the coordinates. Tap a tile to put it on; the preview and your profile at the top show it at once. Tiles with a lock show how to earn them.",
   "varianten.titel": "Variations",
   "varianten.einzeln": "Variation",
   "varianten.zurueck": "Back",
@@ -5921,5 +5921,6 @@
   "abenteuer.admin.erklaerung": "The game for the book. The first time you open it, it is downloaded once (including Maia); after that it also appears under “Play”.",
   "abenteuer.admin.knopf": "Open game",
   "abenteuer.neuerStand": "There is a new version of the game. It is being downloaded now; your progress is kept.",
-  "app.nachladen": "Loading …"
+  "app.nachladen": "Loading …",
+  "extrasneu.spiel": "Some extras are earned in the chess adventure Chessfare, among them portraits of its characters for your profile."
 }

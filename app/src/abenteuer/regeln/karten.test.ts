@@ -101,6 +101,39 @@ describe("Deck und Spielen (R24)", () => {
     expect(deckErlaubt([], "sanduhr", SORTEN)).toBe(false);
   });
 
+  it("dieselbe Karte mehrfach, so oft im Besitz, nur Karten für die Partie (4.12.2026)", () => {
+    const art = (k: string) => SORTEN.find((x) => x.kennung === k);
+    const mehrfach = SORTEN.find((x) => x.zeitpunkt === "waehrend" && x.art === "verbrauch");
+    const vorher = SORTEN.find((x) => x.zeitpunkt === "vorher");
+    if (!mehrfach || !vorher) throw new Error("Kartensorten fehlen");
+    const k = mehrfach.kennung;
+    expect(deckErlaubt([k], k, SORTEN, 3, 2)).toBe(true);
+    expect(deckErlaubt([k, k], k, SORTEN, 3, 2)).toBe(false);
+    expect(deckErlaubt([k, k], k, SORTEN, 3, 3)).toBe(true);
+    expect(deckErlaubt([k, k, k], k, SORTEN, 3, 5)).toBe(false);
+    expect(deckErlaubt([vorher.kennung], vorher.kennung, SORTEN, 3, 3)).toBe(false);
+    expect(art(k)?.art).toBe("verbrauch");
+  });
+
+  it("spielt jede Kopie im Deck einmal (4.12.2026)", () => {
+    const karten: Partiekarten = {
+      deck: ["fingerzeig", "fingerzeig"],
+      gespielt: [spiel("fingerzeig")],
+      wiedereinstieg: false,
+      letzterHalbzug: 1,
+    };
+    const lage = {
+      leserAmZug: true,
+      engineDenkt: false,
+      beendet: false,
+      halbzug: 3,
+      eigeneZuege: 2,
+    };
+    expect(kartenSpielbar(karten, sorte("fingerzeig"), lage)).toBe(true);
+    const beide = { ...karten, gespielt: [spiel("fingerzeig"), spiel("fingerzeig")] };
+    expect(kartenSpielbar(beide, sorte("fingerzeig"), lage)).toBe(false);
+  });
+
   it("spielbar nur am Zug, ohne denkende Engine, einmal je Zug, Zweite Chance erst nach dem ersten Zug", () => {
     const karten: Partiekarten = {
       deck: ["fingerzeig", "zweiteChance"],

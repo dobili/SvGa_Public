@@ -305,7 +305,7 @@ export function KartenleisteAnzeige({
       <Kulisse karte={steuerung.partie?.einstellung.abenteuer?.kulisse ?? null} />
       <Partiefaecher
         karten={karten}
-        sorten={karten.deck.flatMap((kennung) => {
+        sorten={[...new Set(karten.deck)].flatMap((kennung) => {
           const sorte = sorten.find((s) => s.kennung === kennung) as Kartensorte | undefined;
           return sorte ? [sorte] : [];
         })}

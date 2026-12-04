@@ -50,6 +50,14 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Zuerst: die 15 wichtigsten
 
+- [ ] N2964. **Farbwahl und Karten mehrfach (0.3.107, deine Wünsche):** (1) Vor einer Partie
+      mit ausgeloster Farbe die Karte Farbwahl antippen: Darunter erscheint der Kasten „Deine
+      Farbe“ mit großen Knöpfen ♔ Weiß und ♚ Schwarz, die gewählte golden. (2) Eine Karte, die du
+      mehrmals hast (etwa zweimal Fingerzeig), mehrmals antippen: Sie liegt dann „2× im Deck“,
+      insgesamt höchstens 3 Karten (mit Kartentasche 4). Ist keine Kopie mehr frei, nimmt der
+      nächste Tipp sie ganz heraus. In der Partie trägt die Karte „× 2“ und lässt sich zweimal
+      spielen, höchstens eine Karte je Zug. Karten vor der Partie (Farbwahl, Vorgaben) gehen nur
+      einmal.
 - [ ] N2963. **Durch den Zaun gelaufen, Rettungsknopf (0.3.106, dein Befund 4.12.):** (1) Im
       Spielmenü steht in der Beta „Zum Kartenanfang (Test)“. Tippen setzt den Helden an den Start
       der Karte oder vor ihren ersten Durchgang; damit kommst du aus der Klemme am Zaun heraus.

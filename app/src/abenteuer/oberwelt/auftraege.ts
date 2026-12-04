@@ -221,7 +221,9 @@ export function kartenFuerWiedereinstieg(
     .filter((k) => k.halbzug > kipppunkt.halbzug)
     .filter((k) => sorten.find((s) => s.kennung === k.kennung)?.art === "dauerhaft")
     .map((k) => k.kennung);
-  const deck = [...new Set([...(vorherige?.deck ?? []), ...zurueck])];
+  // Kopien bleiben (mehrfach im Deck, 4.12.2026); zurück kommt nur, was noch nicht darin liegt.
+  const alt = vorherige?.deck ?? [];
+  const deck = [...alt, ...[...new Set(zurueck)].filter((k) => !alt.includes(k))];
   return { deck, gespielt: bisKipppunkt };
 }
 

@@ -14,7 +14,7 @@
  */
 import type { Kartensorte } from "../schnittstelle/karten";
 import type { Partiekarten } from "../schnittstelle/spielstand";
-import { kartenSpielbar } from "./karten";
+import { anzahlIn, kartenSpielbar } from "./karten";
 import { passtZurPartie } from "./zeitkarten";
 
 /** Wie eine Karte im Fächer liegt. */
@@ -99,8 +99,15 @@ export function kartenzustand(
   partielage: Partielage,
   laeuft: string | null,
 ): Kartenbefund {
-  const spiel = karten.gespielt.find((k) => k.kennung === sorte.kennung);
-  if (spiel) {
+  const gespielt = karten.gespielt.filter((k) => k.kennung === sorte.kennung);
+  const spiel = gespielt.at(-1);
+  // Liegt noch eine Kopie im Deck (mehrfach im Deck, 4.12.2026), wirkt die eben gespielte nur in
+  // ihrem Zug; danach ist die nächste Kopie wieder spielbar.
+  const nochDa = gespielt.length < anzahlIn(karten.deck, sorte.kennung);
+  if (spiel && nochDa && spiel.halbzug === lage.halbzug && !lage.beendet) {
+    return { zustand: "wirkt", grund: `${GRUND}.wirkt` };
+  }
+  if (spiel && !nochDa) {
     if (sorte.art === "verbrauch") {
       const grund = sorte.spruch_art === true ? "verbrauchtSpruch" : "verbraucht";
       return { zustand: "verbraucht", grund: `${GRUND}.${grund}` };

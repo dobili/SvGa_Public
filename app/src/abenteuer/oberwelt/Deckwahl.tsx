@@ -14,7 +14,7 @@ import { useEffect, useRef, useState } from "react";
 import { useKurzsperre } from "../anbindung/useKurzsperre";
 import { useZurueckSchliesst } from "../../app/blattstapel";
 import type { Kartendaten } from "../daten/laden";
-import { deckErlaubt } from "../regeln/karten";
+import { anzahlIn, deckErlaubt } from "../regeln/karten";
 import { ZEITKLASSEN, type Zeitklasse } from "../regeln/zeitkarten";
 import { DECKGROESSE, type Kartenbesitz, type Kartensorte } from "../schnittstelle/karten";
 import { tSpiel } from "../texte/texte";
@@ -106,14 +106,18 @@ export function Deckwahl({
     if (sorte.wirkung.art === "mentorzug" && mentorGesperrt) return true;
     return sorte.wirkung.art === "schutzengel" && schutzengelGesperrt;
   };
+  /** Wie oft der Leser die Karte besitzt (Grenze für Kopien im Deck). */
+  const bestand = (kennung: string) => besitz.find((k) => k.kennung === kennung)?.anzahl ?? 1;
+  // Tippen legt eine weitere Kopie ins Deck, solange das geht (bis zu 3-mal dieselbe Karte,
+  // Wunsch des Autors, 4.12.2026); geht keine mehr, nimmt der nächste Tipp alle heraus.
   const schalte = (kennung: string) => {
-    if (deck.includes(kennung)) {
+    if (deckErlaubt(deck, kennung, alleSorten, groesse, bestand(kennung))) {
+      setzeDeck([...deck, kennung]);
+      setzeZuletzt(kennung);
+    } else if (deck.includes(kennung)) {
       const rest = deck.filter((k) => k !== kennung);
       setzeDeck(rest);
       setzeZuletzt(rest.at(-1) ?? null);
-    } else if (deckErlaubt(deck, kennung, alleSorten, groesse)) {
-      setzeDeck([...deck, kennung]);
-      setzeZuletzt(kennung);
     }
   };
   const mitFarbwahl = deck.some(
@@ -176,7 +180,8 @@ export function Deckwahl({
             karten={waehlbar.flatMap((k) => {
               const sorte = alleSorten.find((s) => s.kennung === k.kennung);
               if (!sorte) return [];
-              const gewaehlt = deck.includes(k.kennung);
+              const imDeck = anzahlIn(deck, k.kennung);
+              const gewaehlt = imDeck > 0;
               const fehlt = gesperrt(k.kennung);
               const geht = gewaehlt || deckErlaubt(deck, k.kennung, alleSorten, groesse);
               return [
@@ -196,6 +201,11 @@ export function Deckwahl({
                         <>
                           {k.anzahl > 1 && (
                             <small className="abenteuer-spielkarte-anzahl">× {k.anzahl}</small>
+                          )}
+                          {imDeck > 1 && (
+                            <small className="abenteuer-karte-grund">
+                              {tSpiel("deck.kopien", { anzahl: imDeck })}
+                            </small>
                           )}
                           {fehlt && (
                             <small className="abenteuer-karte-grund">
@@ -231,23 +241,7 @@ export function Deckwahl({
             })}
           </p>
         )}
-        {mitFarbwahl && (
-          <div className="abenteuer-deck" role="radiogroup" aria-label={tSpiel("deck.farbe")}>
-            {(["white", "black"] as const).map((f) => (
-              <button
-                key={f}
-                type="button"
-                role="radio"
-                className="abenteuer-karte"
-                aria-checked={farbe === f}
-                data-testid={`abenteuer-farbe-${f}`}
-                onClick={() => setzeFarbe(f)}
-              >
-                {tSpiel(`deck.farbe.${f}`)}
-              </button>
-            ))}
-          </div>
-        )}
+        {mitFarbwahl && <Farbknoepfe farbe={farbe} setzeFarbe={setzeFarbe} />}
       </div>
       <div className="abenteuer-menue-fuss">
         <button
@@ -277,5 +271,48 @@ export function Deckwahl({
         </button>
       </div>
     </section>
+  );
+}
+
+/** Figur je Farbe auf den Farbknöpfen. */
+const FARBFIGUR = { white: "♔", black: "♚" } as const;
+
+/**
+ * Die Farbwahl unter den Karten (Wunsch des Autors, 4.12.2026: „Farbknöpfe deutlicher“): eigener
+ * Kasten mit Überschrift und Satz, große Knöpfe mit König, die gewählte Farbe golden. Der Kasten
+ * rollt beim Erscheinen ins Bild, denn er kommt erst mit der Karte Farbwahl und lag sonst oft unter
+ * dem Rand.
+ */
+function Farbknoepfe({
+  farbe,
+  setzeFarbe,
+}: {
+  readonly farbe: "white" | "black";
+  readonly setzeFarbe: (f: "white" | "black") => void;
+}) {
+  const kasten = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    kasten.current?.scrollIntoView?.({ block: "nearest" });
+  }, []);
+  return (
+    <div className="abenteuer-farbwahl" ref={kasten} data-testid="abenteuer-farbwahl">
+      <h3>{tSpiel("deck.farbe")}</h3>
+      <p>{tSpiel("deck.farbeHinweis")}</p>
+      <div className="abenteuer-deck" role="radiogroup" aria-label={tSpiel("deck.farbe")}>
+        {(["white", "black"] as const).map((f) => (
+          <button
+            key={f}
+            type="button"
+            role="radio"
+            className="abenteuer-karte abenteuer-farbknopf"
+            aria-checked={farbe === f}
+            data-testid={`abenteuer-farbe-${f}`}
+            onClick={() => setzeFarbe(f)}
+          >
+            <span aria-hidden="true">{FARBFIGUR[f]}</span> {tSpiel(`deck.farbe.${f}`)}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }

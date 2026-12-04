@@ -11,7 +11,7 @@
  * regeln/kartenzustand.ts, regeln/karten.ts, texte/texte.ts.
  */
 import { useState } from "react";
-import { nurAnwesenheit } from "../regeln/karten";
+import { anzahlIn, nurAnwesenheit } from "../regeln/karten";
 import {
   kartenzustand,
   zustandsschluessel,
@@ -93,6 +93,7 @@ export function Partiefaecher({
                 testid={`abenteuer-karte-${sorte.kennung}`}
                 frei={nurAnwesenheit(karten, sorte.kennung)}
                 beiTipp={() => setzeOffen(sorte.kennung)}
+                zusatz={<Restzahl karten={karten} kennung={sorte.kennung} />}
               />
             ),
           };
@@ -114,4 +115,21 @@ export function Partiefaecher({
       )}
     </>
   );
+}
+
+/**
+ * „× 2“ auf einer Karte, die mehrfach im Deck liegt (Wunsch des Autors, 4.12.2026): wie viele
+ * Kopien noch zu spielen sind. Bei einer Kopie steht nichts da.
+ */
+function Restzahl({
+  karten,
+  kennung,
+}: {
+  readonly karten: Partiekarten;
+  readonly kennung: string;
+}) {
+  const imDeck = anzahlIn(karten.deck, kennung);
+  const rest = imDeck - karten.gespielt.filter((k) => k.kennung === kennung).length;
+  if (imDeck < 2 || rest < 1) return null;
+  return <small className="abenteuer-spielkarte-anzahl">× {rest}</small>;
 }

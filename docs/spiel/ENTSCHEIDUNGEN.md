@@ -1896,3 +1896,13 @@ anderen Zaunseite endet). Dazu in der Testfassung „Zum Kartenanfang (Test)“ 
 (kartenanfang.ts): Start der Karte, sonst vor dem ersten Übergang, über den normalen
 Kartenwechsel. Empfehlung nach Regel 9: auch für Leser anbieten (übliche Rettung in Spielen);
 vorerst nur Beta wie gewünscht.
+
+4.12.2026, Version 0.3.107 (Wünsche des Autors): (1) Farbwahl deutlicher: Mit der Karte Farbwahl
+im Deck erscheint unter den Karten ein eigener Kasten „Deine Farbe“ mit Satz und großen Knöpfen
+(♔ Weiß, ♚ Schwarz), die gewählte Farbe golden; er rollt ins Bild. Gewählte Zeit- und Farbknöpfe
+waren bisher nicht hervorgehoben. (2) Dieselbe Karte bis zu 3-mal (mit Kartentasche 4) ins Deck,
+so oft der Leser sie besitzt; Tippen legt eine weitere Kopie dazu, ist keine mehr frei, nimmt der
+nächste Tipp alle heraus. Nur Verbrauchskarten für die Partie („während“); Karten vor der Partie
+(Farbwahl, Vorgaben, Schmeichelei) und dauerhafte wirken einmal. In der Partie zählt jede Kopie
+einzeln (höchstens eine Karte je Zug, Anzeige „× 2“), der Wiedereinstieg zieht Kopie für Kopie ab.
+Jede gespielte Kopie zählt für die Clubnadel wie eine eigene Karte.

@@ -90,19 +90,30 @@ export function vorgabeFen(fen: string, feld: string, gegnerfarbe: Color): strin
   return makeFen(setup.value);
 }
 
+/** Wie oft steht `kennung` in der Liste? Beispiel: ["fingerzeig", "fingerzeig"] → 2. */
+export function anzahlIn(liste: readonly string[], kennung: string): number {
+  return liste.filter((k) => k === kennung).length;
+}
+
 /**
- * Darf diese Karte ins Deck (R24: Größe, jede Sorte einmal, höchstens eine Vorgabe)? Die Größe
- * ist 3, mit der Kartentasche 4 (deckgroesse).
+ * Darf diese Karte (noch einmal) ins Deck (R24: Größe, höchstens eine Vorgabe)? Die Größe ist 3,
+ * mit der Kartentasche 4 (deckgroesse). Seit dem 4.12.2026 (Wunsch des Autors) darf eine Karte für
+ * die Partie („während“) mehrfach hinein, so oft der Leser sie besitzt (`bestand`); Karten vor der
+ * Partie (Farbwahl, Vorgaben, Schmeichelei) wirken nur einmal und bleiben einfach.
+ * Beispiel: zwei Fingerzeige im Besitz, Deck ["fingerzeig"] → noch einer erlaubt, ein dritter nicht.
  */
 export function deckErlaubt(
   deck: readonly string[],
   neu: string,
   sorten: readonly Kartensorte[],
   groesse: number = DECKGROESSE,
+  bestand = 1,
 ): boolean {
-  if (deck.length >= groesse || deck.includes(neu)) return false;
+  const schon = anzahlIn(deck, neu);
+  if (deck.length >= groesse || schon >= bestand) return false;
   const sorte = sorten.find((s) => s.kennung === neu);
   if (!sorte || sorte.zeitpunkt === "nachher") return false;
+  if (schon > 0 && (sorte.zeitpunkt !== "waehrend" || sorte.art !== "verbrauch")) return false;
   if (sorte.wirkung.art === "vorgabe") {
     const vorgaben = deck.filter(
       (k) => sorten.find((s) => s.kennung === k)?.wirkung.art === "vorgabe",
@@ -129,8 +140,9 @@ export function kartenSpielbar(
   },
 ): boolean {
   if (sorte.zeitpunkt !== "waehrend") return false;
-  if (!karten.deck.includes(sorte.kennung)) return false;
-  if (karten.gespielt.some((k) => k.kennung === sorte.kennung)) return false;
+  // Jede Kopie im Deck einmal (mehrfach im Deck seit 4.12.2026).
+  const gespielt = karten.gespielt.filter((k) => k.kennung === sorte.kennung).length;
+  if (gespielt >= anzahlIn(karten.deck, sorte.kennung)) return false;
   if (!lage.leserAmZug || lage.engineDenkt || lage.beendet) return false;
   if (karten.letzterHalbzug === lage.halbzug) return false;
   if (sorte.wirkung.art === "zweiteChance" && lage.eigeneZuege === 0) return false;

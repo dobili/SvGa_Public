@@ -530,8 +530,32 @@ body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
   gap: var(--raster);
 }
 
-.abenteuer-deck button[aria-pressed="true"] {
+.abenteuer-deck button[aria-pressed="true"],
+.abenteuer-deck button[aria-checked="true"] {
   background: var(--gold);
+}
+
+/* Farbwahl (Karte „Farbwahl“, Wunsch des Autors 4.12.2026): eigener Kasten, große Knöpfe. */
+.abenteuer-farbwahl {
+  border: 2px solid var(--gold);
+  border-radius: 0.5rem;
+  margin: var(--raster) 0;
+  padding: var(--raster);
+}
+
+.abenteuer-farbwahl h3 {
+  margin-top: 0;
+}
+
+.abenteuer-farbknopf {
+  flex: 1;
+  font-size: 1.2rem;
+  font-weight: bold;
+  min-height: 3rem;
+}
+
+.abenteuer-farbknopf span {
+  font-size: 1.6rem;
 }
 
 /* Namenswahl (Startkarte und Spielmenü, Schritt 8g). */

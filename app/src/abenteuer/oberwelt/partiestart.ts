@@ -94,7 +94,7 @@ export function partiestart(
     },
     partiekarten: {
       deck: [
-        ...deck.filter((k) => !v.gespielt.some((g) => g.kennung === k)),
+        ...ohneGespielte(deck, v.gespielt),
         ...(auftrag.freieKarten ?? []).filter((k) => !deck.includes(k)),
       ],
       ...(auftrag.freieKarten ? { frei: auftrag.freieKarten } : {}),
@@ -106,4 +106,22 @@ export function partiestart(
     },
   };
   return { stand, auftrag: { ...auftrag, startstellung: v.startstellung, deck: { karten: deck } } };
+}
+
+/**
+ * Das Deck ohne die schon gespielten Karten, Kopie für Kopie (Wiedereinstieg; eine Karte kann seit
+ * dem 4.12.2026 mehrfach im Deck liegen). Beispiel: ["fingerzeig", "fingerzeig"], einer gespielt →
+ * ["fingerzeig"].
+ */
+function ohneGespielte(
+  deck: readonly string[],
+  gespielt: readonly { readonly kennung: string }[],
+): string[] {
+  const offen = gespielt.map((g) => g.kennung);
+  return deck.filter((k) => {
+    const i = offen.indexOf(k);
+    if (i < 0) return true;
+    offen.splice(i, 1);
+    return false;
+  });
 }

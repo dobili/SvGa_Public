@@ -1,3 +1,12 @@
+Stand: 4.12.2026, nachmittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Hand des Autors.**
+
+- Profil-Aussehen (Zweige `profil-aussehen`, `profil-bilder` des Schach-App-Chats): Porträt,
+  Rahmen, Anstecker, Titel, Hintergründe, Freischaltungen aus dem Spiel, 24 Gemini-Bilder.
+- Spiel: Abstand oben für iOS 26 (`--abenteuer-oben`), 54 Engstellennischen gesperrt,
+  Dialogpolitur, Bildqualität 52 → 19.
+- Laufen: Spieler-Durchlauf (buch/arbeit/durchlauf-0412), Vorrunde nach Abbruch (Simulation),
+  Querformat-Schwenks und Erzählzeilen vor Kartenwechseln.
+
 Stand: 4.12.2026, morgens (Haupt-Chat): **0.3.100: Schach-App-Zweig Dezember, Zurückstellen der App-Partie, Partienliste, Auswertung nur nach normalen Regeln.**
 
 - 0.3.87 bis 0.3.89: Knopfschrift, Spülenschrank, Tuch, Fahrrad (Gemini, doppelte Auflösung über

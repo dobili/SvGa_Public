@@ -11,7 +11,9 @@
 .abenteuer-steuerhinweis {
   position: absolute;
   z-index: 2;
-  top: calc(env(safe-area-inset-top) + var(--raster) * 5 + var(--leistenknopf) * 2);
+  top: calc(
+    var(--abenteuer-oben, env(safe-area-inset-top)) + var(--raster) * 5 + var(--leistenknopf) * 2
+  );
   left: 50%;
   width: max-content;
   max-width: min(28rem, calc(100% - var(--raster) * 4));
@@ -37,7 +39,7 @@
    Münzen, in der Mitte der Fläche; unten zwischen Kreuz und Aktionsknopf. */
 @media (orientation: landscape) and (max-height: 600px) {
   .abenteuer-steuerhinweis {
-    top: calc(env(safe-area-inset-top) + var(--raster));
+    top: calc(var(--abenteuer-oben, env(safe-area-inset-top)) + var(--raster));
     left: max(calc(var(--kopfreihe-ende) + var(--raster)), calc(50% - 14rem));
     right: max(calc(env(safe-area-inset-right) + var(--raster) * 12), calc(50% - 14rem));
     width: auto;

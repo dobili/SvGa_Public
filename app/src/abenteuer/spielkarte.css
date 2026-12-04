@@ -251,7 +251,8 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: calc(env(safe-area-inset-top) + var(--raster) * 6) calc(var(--raster) * 2) var(--raster);
+  padding: calc(var(--abenteuer-oben, env(safe-area-inset-top)) + var(--raster) * 6)
+    calc(var(--raster) * 2) var(--raster);
   overflow-y: auto;
   background: rgb(11 20 36 / 60%);
   animation: abenteuer-moment-ein 0.25s ease-out;

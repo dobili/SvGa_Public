@@ -5,7 +5,7 @@
  */
 .abenteuer-huelle {
   padding: 0;
-  padding-top: env(safe-area-inset-top);
+  padding-top: var(--abenteuer-oben, env(safe-area-inset-top));
   gap: 0;
   min-height: 100dvh;
   background: var(--navy);
@@ -160,7 +160,7 @@
   z-index: 20;
   /* Mit den sicheren Rändern: Unter Notch und Dynamic Island lag die Zeile sonst unter der
      Statusleiste, quer an der Seite der Kamera (iOS-Durchsicht, 20.11.2026). */
-  top: calc(env(safe-area-inset-top) + var(--raster) * 1.5);
+  top: calc(var(--abenteuer-oben, env(safe-area-inset-top)) + var(--raster) * 1.5);
   left: calc(env(safe-area-inset-left) + var(--raster) * 1.5);
   right: calc(env(safe-area-inset-right) + var(--raster) * 1.5);
   display: flex;
@@ -226,7 +226,7 @@
 }
 
 .abenteuer-tischblase[data-lage="oben"] {
-  top: calc(env(safe-area-inset-top) + var(--raster) * 1.5);
+  top: calc(var(--abenteuer-oben, env(safe-area-inset-top)) + var(--raster) * 1.5);
 }
 
 /* Unten mit dem Porträt rechts, damit man oben und unten auseinanderhält. */

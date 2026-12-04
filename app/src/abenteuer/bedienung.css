@@ -134,7 +134,7 @@
 
 /* In der Welt (auch im Dialog) steht der Menüknopf am Anfang der Reihe oben links. */
 .bildschirm-abenteuer:has(> .abenteuer-welt) > .abenteuer-menueknopf {
-  top: calc(env(safe-area-inset-top) + var(--raster));
+  top: calc(var(--abenteuer-oben, env(safe-area-inset-top)) + var(--raster));
   left: var(--kopfreihe-links);
   right: auto;
   bottom: auto;
@@ -144,7 +144,7 @@
    In der Welt steht er rechts oben, so breit, dass er die Reihe mit Sonnenstand frei lässt
    (Zeilenumbruch statt Überdeckung). */
 .bildschirm-abenteuer:has(> .abenteuer-welt) .abenteuer-ladestand {
-  top: calc(env(safe-area-inset-top) + var(--raster) * 2);
+  top: calc(var(--abenteuer-oben, env(safe-area-inset-top)) + var(--raster) * 2);
   left: auto;
   right: calc(env(safe-area-inset-right) + var(--raster));
   max-width: calc(100% - var(--raster) * 28 - env(safe-area-inset-left));
@@ -368,8 +368,8 @@
 .bildschirm-abenteuer .abenteuer-welt .abenteuer-ergebnis:not(.abenteuer-meldung) {
   top: calc(var(--kopfreihe-unten) + var(--raster));
   max-height: calc(
-    100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--kopfreihe-unten) -
-      var(--raster) * 3
+    100dvh - var(--abenteuer-oben, env(safe-area-inset-top)) - env(safe-area-inset-bottom) -
+      var(--kopfreihe-unten) - var(--raster) * 3
   );
 }
 

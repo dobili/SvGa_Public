@@ -1849,3 +1849,10 @@ Netz in den Speicher.
 mit („Auch deine wartende Partie gegen Lotte · 10 + 0 endet dann.“), denn eine neue App-Partie
 verwirft sie (höchstens eine offene App-Partie). Hinweis des Schach-App-Chats nach der Durchsicht
 von 0.3.91. Die Zeile „gegen … · …“ steht dafür in spielstart/gegenzeile.ts.
+
+4.12.2026, Version 0.3.101: Mehr Abstand oben im Spiel (Befund des Autors, iPhone 17 Pro mit
+iOS 26): iOS legt unter die Statusleiste einen Unschärfe-Verlauf, der über die Knöpfe der Reihe
+oben lief; die Seite kann ihn nicht abschalten. Alle Abstände oben im Spiel rechnen jetzt mit
+`--abenteuer-oben` = 1,4 × Leistenhöhe (abenteuer.css), ohne Leiste bleibt es 0. Dazu in dieser
+Fassung: Profil-Aussehen und gezeichnete Profilbilder des Schach-App-Chats, 54 Engstellennischen
+gesperrt, Sprachpolitur der Dialoge, 32 Gemini-Bilder nachgearbeitet (Obergrenze 52 → 19).

@@ -14,7 +14,7 @@ import { parseFen } from "chessops/fen";
 import { makeSquare } from "chessops/util";
 import type { Markierung } from "../../analyse/werkzeug";
 import { stellungAusFen, type Ergebnis, type Stellung } from "../../schach/stellung";
-import { varianteVon } from "../../spiel/varianten/alle";
+import { varianteVon } from "../varianten/alle";
 import { freieRegeln, freiSanZuUci } from "../../spiel/varianten/freieregeln";
 
 /** Länge eines Feldnamens in UCI („g1“). */

@@ -9,7 +9,9 @@
  * Der Stand hat eine eigene kleine Versionsnummer (`version`), damit das Spiel sein Format ändern
  * kann, ohne das Format der App zu erhöhen; die Umwandlung ist eine reine Funktion in einer
  * späteren Datei (spielstandformat.ts).
- * Hier nur Typen. Zustände der Oberwelt (Ort, Position, offene Quests) liegen auch hier, nicht in
+ * Hier Typen und die Vorgaben, mit denen der Speicher den Stand liest (Version, Startposition,
+ * Startwertung, Figuren; seit 4.12.2026 hier, damit speicher/abenteuerstandLesen.ts ohne Spielcode
+ * auskommt: kein Spielcode im Startpfad der Buch-Fassung, bau/startpfad.ts). Zustände der Oberwelt (Ort, Position, offene Quests) liegen auch hier, nicht in
  * Phaser, damit Zurück-Taste, Neuladen und Gerätewechsel sie behalten.
  * Abhängigkeiten: schnittstelle/partie.ts, schnittstelle/karten.ts.
  */
@@ -310,3 +312,36 @@ export interface Sicherung {
   readonly gesichert: string;
   readonly stand: Abenteuerstand;
 }
+
+/** Die wählbaren Figuren in der Reihenfolge der Wahl (regeln/heldfigur.ts, anbindung/Heldwahl.tsx). */
+export const HELDFIGUREN: readonly Heldfigur[] = ["held-0", "heldin-0"];
+
+/** Figur ohne Wahl und Ersatz, solange ein Bogen fehlt. */
+export const ERSATZFIGUR: Heldfigur = "held-0";
+
+/**
+ * Die Figur aus Rohdaten des Spielstands. Sonderfall: Ältere Stände hatten `variante: 0` statt
+ * `figur`; sie und alles Unbekannte werden zum Helden.
+ * Beispiel: heldfigurAus("heldin-0") → "heldin-0"; heldfigurAus(undefined) → "held-0".
+ */
+export function heldfigurAus(roh: unknown): Heldfigur {
+  return HELDFIGUREN.find((f) => f === roh) ?? ERSATZFIGUR;
+}
+
+/**
+ * Wo das Abenteuer beginnt: vor dem Haus an der Birch Lane in Maple Falls, Blick zur Haustür.
+ * Gleich dem Auslöser „start“ der Karte (Szene maple-falls-aussen.json); ein Test in
+ * pipeline/tests/test_abenteuer_karten.py hält beide gleich, weil Umbauten der Karte die Stelle
+ * sonst unbemerkt in ein Möbel legen können. Seit der Einleitung (Wunsch des Autors, 19.11.2026)
+ * läuft hier von selbst die Einleitung (orte.json, Feld „eingang“), danach geht es mit Mama ins
+ * Wohnzimmer und von dort auf den Dachboden; vorher begann das Spiel auf dem Dachboden auf (2, 9).
+ */
+export const STARTPOSITION: Weltposition = {
+  karte: "mapleFalls.aussen",
+  x: 3,
+  y: 24,
+  richtung: "unten",
+};
+
+/** Startwert der Abenteuerwertung ohne Wertung der App (Regelwerk R2). */
+export const A_START = 600;

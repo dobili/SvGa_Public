@@ -11,7 +11,7 @@
  */
 import type { Stufennummer } from "../engine/stufen";
 import type { Partieeinstellung } from "../spiel/partie";
-import { varianteVon } from "../spiel/varianten/alle";
+import { bekannteVariante } from "../spiel/varianten/alle";
 
 type Abenteuerteil = NonNullable<Partieeinstellung["abenteuer"]>;
 
@@ -55,8 +55,10 @@ function buchbruchAus(roh: unknown): Abenteuerteil["buchbruch"] | undefined {
 /** Form und Bild der Partie: Variante, Kandidaten, Buch und Bruch, Kulisse, Porträt. */
 function formteil(roh: Record<string, unknown>): Partial<Abenteuerteil> {
   const teil: { -readonly [K in keyof Abenteuerteil]?: Abenteuerteil[K] } = {};
-  // Offene Liste (spiel/varianten/alle.ts): jede angemeldete Variante, Unbekanntes fällt weg.
-  if (typeof roh.variante === "string" && varianteVon(roh.variante)) teil.variante = roh.variante;
+  // Offene Liste (spiel/varianten/alle.ts): jede angemeldete oder vom Abenteuer angekündigte
+  // Variante, Unbekanntes fällt weg.
+  if (typeof roh.variante === "string" && bekannteVariante(roh.variante))
+    teil.variante = roh.variante;
   const kandidaten = textliste(roh.kandidaten);
   if (kandidaten) teil.kandidaten = kandidaten;
   const buchbruch = buchbruchAus(roh.buchbruch);

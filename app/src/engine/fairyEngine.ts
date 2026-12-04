@@ -2,8 +2,8 @@
  * Anbindung der einkernigen Fairy-Stockfish (Schachvarianten, Auftrag des Hauptchats, 26.11.2026):
  * Worker starten, Variante vorbereiten, Kandidaten mit Wert und legale Züge rechnen lassen.
  *
- * Warum so: Die Engine (app/public/engine-varianten/fairy-stockfish-einkernig.js, gebaut von
- * werkzeuge/fairy_einkernig/) ist ein Worker mit Text-UCI wie stockfish-19-lite-single.js; mit
+ * Warum so: Die Engine (app/engine-quelle/fairy-stockfish-einkernig.js, gebaut von
+ * werkzeuge/fairy_einkernig/, ausgeliefert mit Fassung im Namen: skripte/kopiere-variantenengine.mjs) ist ein Worker mit Text-UCI wie stockfish-19-lite-single.js; mit
  * {datei, inhalt} schreibt sie eine Datei (variants.ini). Sie rechnet auf einem Kern, und „go“
  * blockiert sie bis zum Ende der Suche: Darum stellt die Anbindung Aufträge in eine Reihe und sucht
  * immer mit Zeit- oder Tiefengrenze, nie „go infinite“. Der Worker entsteht erst beim ersten
@@ -11,6 +11,7 @@
  * der Service Worker aus seinem Speicher (sw/variantenengine.ts).
  * Abhängigkeiten: spiel/varianten/enginebefehle.ts, spiel/varianten/variantenengine.ts (Typen).
  */
+import { FAIRY_JS, FAIRY_WASM } from "../daten/generiert/fairyfassung";
 import { enginevorbereitung } from "../spiel/varianten/enginebefehle";
 import type { Engineangabe } from "../spiel/varianten/variante";
 import type {
@@ -19,8 +20,11 @@ import type {
   Variantenkandidat,
 } from "../spiel/varianten/variantenengine";
 
-/** Pfad der Engine unter der Basis der App. */
-export const FAIRY_PFAD = "engine-varianten/fairy-stockfish-einkernig.js";
+/**
+ * Pfad der Engine unter der Basis der App, mit Fassung im Namen (seit 4.12.2026): Nach einem Update
+ * kommt so nie die alte JS-Datei aus dem Speicher mit der neuen WebAssembly-Datei zusammen.
+ */
+export const FAIRY_PFAD = `engine-varianten/${FAIRY_JS}`;
 const SKILL_MAX = 20;
 /** Längste Wartezeit auf eine Antwort, über die Rechenzeit hinaus (ms). */
 const ZUSCHLAG_MS = 15000;
@@ -195,8 +199,8 @@ export class FairyEngine implements Variantenengine {
   }
 }
 
-/** Die Dateien der Engine (der Worker lädt das WebAssembly neben sich). */
-export const FAIRY_DATEIEN = [FAIRY_PFAD, FAIRY_PFAD.replace(/\.js$/, ".wasm")] as const;
+/** Die Dateien der Engine (der Worker lädt das WebAssembly derselben Fassung neben sich). */
+export const FAIRY_DATEIEN = [FAIRY_PFAD, `engine-varianten/${FAIRY_WASM}`] as const;
 
 /**
  * Ruft beide Dateien einmal ab, damit der Service Worker sie für offline ablegt

@@ -12,6 +12,7 @@ import { expect, test } from "@playwright/test";
 import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
 import { klickeDurch } from "./abenteuer-wegsperren";
 import { liesPartieImBrowser, tippeZug } from "./abenteuer-zugwahl";
+import { FAIRY_JS, FAIRY_WASM } from "../../src/daten/generiert/fairyfassung";
 
 const FRIST_MS = 30000;
 const NACHSEHEN_MS = 250;
@@ -131,9 +132,9 @@ for (const fall of FAELLE) {
 }
 
 /** Startet den Worker der Variantenengine, meldet Atomschach an und gibt ihren besten Zug. */
-function rechneAtomzug(): Promise<string> {
+function rechneAtomzug(js: string): Promise<string> {
   return new Promise<string>((fertig, fehler) => {
-    const worker = new Worker("/engine-varianten/fairy-stockfish-einkernig.js");
+    const worker = new Worker(`/engine-varianten/${js}`);
     const uhr = setTimeout(() => fehler(new Error("keine Antwort")), 20000);
     worker.onerror = (e) => fehler(new Error(e.message));
     worker.onmessage = (e: MessageEvent<string>) => {
@@ -157,7 +158,7 @@ function rechneAtomzug(): Promise<string> {
 // Die echte Variantenengine im Browser: e5f7 oder e5d7 schlägt und sprengt den schwarzen König mit.
 test("Fairy-Stockfish rechnet im Browser einen Zug im Atomschach", async ({ page }) => {
   await page.goto("/app/");
-  expect(["e5f7", "e5d7"]).toContain(await page.evaluate(rechneAtomzug));
+  expect(["e5f7", "e5d7"]).toContain(await page.evaluate(rechneAtomzug, FAIRY_JS));
 });
 
 // Offline: Nach einem Abruf (wie beim Laden des Abenteuer-Pakets) liefert der Service Worker die
@@ -169,12 +170,13 @@ test("Fairy-Stockfish läuft nach dem ersten Abruf auch ohne Netz", async ({ pag
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload();
   expect(await page.evaluate(() => navigator.serviceWorker.controller !== null)).toBe(true);
-  await page.evaluate(async () => {
-    for (const datei of ["fairy-stockfish-einkernig.js", "fairy-stockfish-einkernig.wasm"]) {
-      await (await fetch(`/engine-varianten/${datei}`)).arrayBuffer();
-    }
-  });
+  await page.evaluate(
+    async (dateien) => {
+      for (const datei of dateien) await (await fetch(`/engine-varianten/${datei}`)).arrayBuffer();
+    },
+    [FAIRY_JS, FAIRY_WASM],
+  );
   await context.setOffline(true);
-  expect(["e5f7", "e5d7"]).toContain(await page.evaluate(rechneAtomzug));
+  expect(["e5f7", "e5d7"]).toContain(await page.evaluate(rechneAtomzug, FAIRY_JS));
   await context.setOffline(false);
 });

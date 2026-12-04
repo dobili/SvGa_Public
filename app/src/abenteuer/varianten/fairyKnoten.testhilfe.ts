@@ -1,17 +1,17 @@
 /**
- * Testhilfe: die einkernige Fairy-Stockfish (app/public/engine-varianten, Bau von mittel-3) in Node
+ * Testhilfe: die einkernige Fairy-Stockfish (app/engine-quelle, Bau von mittel-3) in Node
  * als Zugbewerter für die Bots der Sonderformen.
  *
  * Warum: Die Bots sind mit einer Attrappe getestet; ob die echte Engine dieselben Regeln spielt
  * (Entenfeld, Taschen, Rochade-Schreibweise), zeigt erst eine Partie gegen sie. In der App kommt
  * die Anbindung von mittel-3 (Worker); hier läuft dieselbe Datei direkt in Node.
- * Abhängigkeiten: node:fs, die Engine-Dateien unter public/engine-varianten.
+ * Abhängigkeiten: node:fs, die Engine-Dateien unter engine-quelle (ohne Fassung im Namen).
  */
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import type { Bewerteterzug, Zugbewerter } from "./botwahl";
 
-const ORDNER = new URL("../../../public/engine-varianten/", import.meta.url).pathname;
+const ORDNER = new URL("../../../engine-quelle/", import.meta.url).pathname;
 /** Wert für ein Matt in Centipawns (weit über jeder Bewertung). */
 const MATTWERT = 100000;
 

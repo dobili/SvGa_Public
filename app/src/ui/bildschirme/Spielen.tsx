@@ -38,9 +38,14 @@ import { Vorschlagskarte } from "../komponenten/spielstart/Vorschlagskarte";
 import { ZuletztGespielt } from "../komponenten/spielstart/ZuletztGespielt";
 import { probewertAus, type Probeherkunft } from "../../spiel/probepartie";
 import { Probekarte } from "../komponenten/varianten/Probekarte";
-import { Abenteuerkarte } from "../../abenteuer/anbindung/Abenteuerkarte";
+import { nachgeladen } from "../../app/nachladen";
 import { mitSpiel } from "../../pwa/fassung";
 import "../stil/spielenneu.css";
+
+/** Einstieg ins Spiel, nachgeladen (kein Spielcode im Startpfad, app/nachladen.tsx). */
+const Abenteuerkarte = nachgeladen(() =>
+  import("../../abenteuer/anbindung/Abenteuerkarte").then((m) => m.Abenteuerkarte),
+);
 
 /** Die Kacheln zu den Unterseiten; sie reichen eine Stellung aus einer Abbildung weiter. */
 function Spielkacheln({ sw }: { sw: Spielwahl }) {

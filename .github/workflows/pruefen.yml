@@ -84,6 +84,10 @@ jobs:
       # Hochladen gebaut, damit app-dist die Testfassung bleibt.
       - name: Fassung für die Leser
         run: npm run build:veroeffentlichung
+      # Buch-Fassung ohne Spiel: Der Bau scheitert, wenn Code aus src/abenteuer/ statisch im
+      # Startpfad liegt (src/bau/startpfad.ts, Ausnahmen mit Grund in startpfadAusnahmen.ts).
+      - name: Buch-Fassung ohne Spielcode beim Start
+        run: npm run pruefen:startpfad
 
   # In sechs Jobs nebeneinander: 826 Tests mit zwei Workern brauchten am Stück 45 bis 60 Minuten
   # (18.11.2026). Mit --shard allein lagen die langsamen Abenteuerdateien immer zusammen im ersten

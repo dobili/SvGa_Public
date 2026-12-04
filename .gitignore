@@ -9,6 +9,8 @@ app/dev-dist/
 app/test-results/
 app/playwright-report/
 app/public/engine/
+# Variantenengine mit Fassung im Namen, erzeugt aus app/engine-quelle/ (skripte/kopiere-variantenengine.mjs)
+app/public/engine-varianten/fairy-stockfish-einkernig-*
 app/public/maia/ort/
 app/public/daten/de/trainer/
 app/public/daten/en/trainer/

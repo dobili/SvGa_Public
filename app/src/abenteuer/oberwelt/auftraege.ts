@@ -13,7 +13,7 @@
 import type { Stufennummer } from "../../engine/stufen";
 import { farbeAus } from "../anbindung/partiestart";
 import { startFen960, zufallsnummer960 } from "../../schach/chess960";
-import { varianteVon } from "../../spiel/varianten/alle";
+import { varianteVon } from "../varianten/alle";
 import type { Begegnungsdaten, Gegnerdaten, Spieldaten } from "../daten/laden";
 import { motivanzahl, schwierigkeitAus, schwierigkeitDesVersuchs } from "../regeln/aufgaben";
 import { freieRevanche } from "../regeln/freiestart";

@@ -34,6 +34,20 @@ describe("Entenschach: Regeln", () => {
     expect(ziele).not.toContain("e7e5");
   });
 
+  it("en passant nicht auf das Feld der Ente (wie Fairy-Stockfish)", () => {
+    // Schwarz zieht d7-d5, die Ente steht auf d6: exd6 e.p. wäre ein Zug auf die Ente.
+    const p = spieleEntenzug(
+      spieleEntenzug(spieleEntenzug(neueEntenpartie(), "e2e4,a3a4"), "a7a6,h3h4"),
+      "e4e5,h4h3",
+    );
+    const q = spieleEntenzug(p, "d7d5,h3d6");
+    const ziele = entenzuege(q).map(alsUci);
+    expect(ziele).not.toContain("e5d6");
+    // Gegenprobe ohne Ente auf d6: en passant ist erlaubt.
+    const r = spieleEntenzug(p, "d7d5,h3h4");
+    expect(entenzuege(r).map(alsUci)).toContain("e5d6");
+  });
+
   it("die Ente muss das Feld wechseln und darf nicht auf eine Figur", () => {
     const p = zieheFigur(spieleEntenzug(neueEntenpartie(), "e2e4,e4e5"), zug("d7d6"));
     expect(entenfelder(p)).not.toContain(feld("e5"));

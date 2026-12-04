@@ -43,10 +43,11 @@ const MEHR_ALS_BAUER = 1.5;
 /** Zwei Bauern netto. */
 const ZWEI = 2;
 
-/** Ein gespielter Halbzug: Wer zog, was geschlagen wurde, ob Matt. */
+/** Ein gespielter Halbzug: Wer zog, was geschlagen wurde, in was umgewandelt wurde, ob Matt. */
 interface Halbzug {
   readonly farbe: Color;
   readonly geschlagen: Role | null;
+  readonly umwandlung: Role | null;
   readonly matt: boolean;
 }
 
@@ -65,7 +66,7 @@ function nachspielen(fen: string, folge: readonly string[]): Halbzug[] {
     const enPassant = bauer && pos.epSquare === zug.to;
     const geschlagen = ziel && ziel.color !== farbe ? ziel.role : enPassant ? "pawn" : null;
     pos.play(zug);
-    liste.push({ farbe, geschlagen, matt: pos.isCheckmate() });
+    liste.push({ farbe, geschlagen, umwandlung: zug.promotion ?? null, matt: pos.isCheckmate() });
   }
   return liste;
 }
@@ -77,10 +78,16 @@ function nettoVerluste(
   seite: Color,
 ): Map<Role, number> {
   const netto = new Map<Role, number>();
+  const zaehle = (rolle: Role, um: number) => netto.set(rolle, (netto.get(rolle) ?? 0) + um);
   for (const h of halbzuege.slice(0, bis)) {
-    if (!h.geschlagen) continue;
     const vorzeichen = h.farbe === seite ? -1 : 1;
-    netto.set(h.geschlagen, (netto.get(h.geschlagen) ?? 0) + vorzeichen);
+    if (h.geschlagen) zaehle(h.geschlagen, vorzeichen);
+    // Umwandlung (Prüfung 4.12.2026): Der Ziehende gibt einen Bauern und bekommt die neue Figur.
+    // Sonst hieß „e8D?? Txe8“ „kostet dich die Dame“, obwohl nur ein Bauer fehlt.
+    if (h.umwandlung) {
+      zaehle("pawn", -vorzeichen);
+      zaehle(h.umwandlung, vorzeichen);
+    }
   }
   return netto;
 }

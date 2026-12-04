@@ -1844,3 +1844,8 @@ Worker legt die Dateien wie die Variantenengine beim ersten Abruf ab (sw/variant
 das Laden des Abenteuer-Pakets ruft sie einmal ab (maerchenregeln.ts, ladeMaerchenregelnVorab).
 Vorab geladen sind jetzt 28,4 MB. Wer das Paket schon hatte, bekommt ffish beim nächsten Abruf mit
 Netz in den Speicher.
+
+4.12.2026, Version 0.3.99: Die Rückfrage „Partie ersetzen?“ nennt eine zurückgestellte App-Partie
+mit („Auch deine wartende Partie gegen Lotte · 10 + 0 endet dann.“), denn eine neue App-Partie
+verwirft sie (höchstens eine offene App-Partie). Hinweis des Schach-App-Chats nach der Durchsicht
+von 0.3.91. Die Zeile „gegen … · …“ steht dafür in spielstart/gegenzeile.ts.

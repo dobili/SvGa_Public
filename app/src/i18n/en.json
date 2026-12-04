@@ -2699,6 +2699,7 @@
   "spielen.eroeffnungBuch": "The engine plays one of the openings from Chapters 2 and 3, and in roughly every seventh move something of its own.",
   "spielen.ersetzenFrage": "A game is still in progress. It will be lost if you start a new one. Start a new game anyway?",
   "spielen.ersetzenJa": "Yes, new game",
+  "spielen.ersetzenWartet": "Your waiting game {zeile} will end as well.",
   "spielen.fortsetzen": "Continue playing",
   "spielen.partien": "Your games",
   "spielen.partienLeer": "No games played yet. Play under “Play” or import a game; it will then appear here.",

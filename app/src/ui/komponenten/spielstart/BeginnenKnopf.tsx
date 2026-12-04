@@ -6,11 +6,15 @@
  * „beschäftigt“) und beginnt die Partie erst nach diesem Bild (V6, Nutzungsprüfung 25.10.2026);
  * sonst stünde gedrosselt (CPU 4×) gut 0,2 s lang nichts Neues da, bis die Partie fertig
  * gezeichnet ist.
- * Abhängigkeiten: i18n, nachDemNaechstenBild.
+ * Wartet eine zurückgestellte App-Partie (speicher/zurueckstellen.ts), nennt die Rückfrage sie mit:
+ * Eine neue Partie verwirft auch sie (Durchsicht des Schach-App-Chats, 4.12.2026).
+ * Abhängigkeiten: i18n, nachDemNaechstenBild, speicher.ts, gegenzeile.ts.
  */
 import { useState } from "react";
 import { t } from "../../../i18n/sprache";
+import { useSpeicher } from "../../../speicher/speicher";
 import { Knopfsymbol } from "../bausteine/Knopfsymbol";
+import { gegenzeile } from "./gegenzeile";
 import { nachDemNaechstenBild } from "../bausteine/nachDemNaechstenBild";
 
 /**
@@ -39,6 +43,8 @@ export function BeginnenKnopf({
 }) {
   const [ersetzen, setzeErsetzen] = useState(false);
   const [beginnt, setzeBeginnt] = useState(false);
+  const wartet = useSpeicher((z) => z.daten.spiel.zurueckgestellt ?? null);
+  const eigene = useSpeicher((z) => z.daten.spiel.eigeneGegner);
   // Erst die Rückmeldung zeichnen, dann die Partie anlegen und öffnen (V6).
   const beginne = () => {
     if (beginnt) return;
@@ -50,6 +56,11 @@ export function BeginnenKnopf({
       {laufend && ersetzen ? (
         <div className="nachfrage">
           <p>{t("spielen.ersetzenFrage")}</p>
+          {wartet && (
+            <p data-testid="ersetzen-wartet">
+              {t("spielen.ersetzenWartet", { zeile: gegenzeile(wartet, eigene) })}
+            </p>
+          )}
           <div className="knopfreihe">
             <button type="button" className="knopf-gefahr" aria-busy={beginnt} onClick={beginne}>
               {t("spielen.ersetzenJa")}

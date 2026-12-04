@@ -1,4 +1,4 @@
-Stand: 4.12.2026, morgens (Haupt-Chat): **0.3.98: Zurückstellen der App-Partie, Partienliste, Auswertung nur nach normalen Regeln.**
+Stand: 4.12.2026, morgens (Haupt-Chat): **0.3.99: Zurückstellen der App-Partie, Partienliste, Auswertung nur nach normalen Regeln.**
 
 - 0.3.87 bis 0.3.89: Knopfschrift, Spülenschrank, Tuch, Fahrrad (Gemini, doppelte Auflösung über
   `quelle_fein`/`fein`), Chalet-Veranda Summit City, Deckwahl quer mit Knöpfen rechts.
@@ -14,6 +14,7 @@ Stand: 4.12.2026, morgens (Haupt-Chat): **0.3.98: Zurückstellen der App-Partie,
 - 0.3.96: Nebelschach setzt den vermuteten König nie auf ein angegriffenes Feld.
 - 0.3.97: Variantenbots unter 600 Elo mit negativen Skill-Stufen (Staffel noch messen).
 - 0.3.98: ffish nicht mehr im Kern-Precache, sondern mit dem Abenteuer-Paket.
+- 0.3.99: Rückfrage „Partie ersetzen?“ nennt die wartende Partie (Hinweis des Schach-App-Chats).
 - **Nächster Schritt:** Risiken aus dem Bericht (Messstaffel Variantenbots, Dateinamen der
   Variantenengine ohne Fassung),
   Riesenbäume-Halte (Spieler-Durchlauf).

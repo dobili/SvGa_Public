@@ -8,16 +8,14 @@
  * Abhängigkeiten: spiel/partie.ts (aktuelleFen), engine/gegner.ts, Navigation, Speicher, i18n.
  */
 import { useNavigation } from "../../../app/navigationsKontext";
-import { gegnername } from "../../../engine/gegner";
 import { t } from "../../../i18n/sprache";
 import { aktuelleFen, type Partie } from "../../../spiel/partie";
 import { useSpeicher } from "../../../speicher/speicher";
+import { gegenzeile } from "./gegenzeile";
 
 /** Kantenlänge eines Feldes im SVG (Einheiten) und Zahl der Felder je Reihe. */
 const FELD = 10;
 const REIHE = 8;
-const MINUTE_MS = 60_000;
-const SEKUNDE_MS = 1000;
 /** Figurenzeichen nach FEN-Buchstabe (Unicode-Schachfiguren). */
 const FIGUREN: Readonly<Record<string, string>> = {
   K: "♔",
@@ -70,22 +68,6 @@ export function Minibrett({ fen }: { fen: string }) {
       })}
     </svg>
   );
-}
-
-/** „gegen Derya · 10 + 0“ */
-function gegenzeile(partie: Partie, eigene: Parameters<typeof gegnername>[2]): string {
-  const e = partie.einstellung;
-  const gegner =
-    e.gegner === "mensch"
-      ? t("spielen.gegner.mensch")
-      : (gegnername(e.bot, e.botName, eigene) ?? t("spielen.kategorie.stufe"));
-  const uhr = e.uhr
-    ? t("spielen.uhr.kurz", {
-        minuten: e.uhr.grundzeitMs / MINUTE_MS,
-        sekunden: e.uhr.zuschlagMs / SEKUNDE_MS,
-      })
-    : t("spielen.uhr.ohne");
-  return t("spielenneu.laufend.zeile", { gegner, uhr });
 }
 
 /** Die Karte. Beispiel: Partie gegen Derya mit 10 + 0 → Brett, „Partie läuft“, „gegen Derya · 10 + 0“. */

@@ -2699,6 +2699,7 @@
   "spielen.eroeffnungBuch": "Die Engine spielt eine der Eröffnungen aus Kapitel 2 und 3, in etwa jedem siebten Zug auch etwas Eigenes.",
   "spielen.ersetzenFrage": "Es läuft noch eine Partie. Sie geht verloren, wenn du eine neue beginnst. Trotzdem neu beginnen?",
   "spielen.ersetzenJa": "Ja, neue Partie",
+  "spielen.ersetzenWartet": "Auch deine wartende Partie {zeile} endet dann.",
   "spielen.fortsetzen": "Weiterspielen",
   "spielen.partien": "Deine Partien",
   "spielen.partienLeer": "Noch keine Partie gespielt. Spiele unter „Spielen“ oder lies eine Partie ein; sie erscheint dann hier.",

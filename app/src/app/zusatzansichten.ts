@@ -25,6 +25,7 @@ import {
   SteckbriefAnsicht,
 } from "../ui/bildschirme/Steckbriefe";
 import { Variante } from "../ui/bildschirme/Variante";
+import { ANSICHT_ZIELPARTIE, Zielpartie } from "../ui/bildschirme/Zielpartie";
 import { Varianten } from "../ui/bildschirme/Varianten";
 import { VariantenAbfrage } from "../ui/bildschirme/VariantenAbfrage";
 import { ANSICHT_VARIANTENKARTE, Variantenkarte } from "../ui/bildschirme/Variantenkarte";
@@ -74,6 +75,8 @@ export const ZUSATZANSICHTEN: readonly Zusatzansicht[] = [
   { kennung: "variante-abfrage", Bildschirm: VariantenAbfrage },
   // Stufe 2: der ganze Baum als verschiebbare Karte (Wert: Kennung der Variante).
   { kennung: ANSICHT_VARIANTENKARTE, Bildschirm: Variantenkarte },
+  // Q5-1c: eine Abbildung mit Ziel gegen die Engine ausspielen (Wert: Nummer der Abbildung).
+  { kennung: ANSICHT_ZIELPARTIE, Bildschirm: Zielpartie },
   // Schach-Abenteuer (docs/spiel/, Schritt 5): die Hülle lädt das Spiel erst auf Wunsch.
   { kennung: ANSICHT_ABENTEUER, Bildschirm: AbenteuerAnsicht, vollbild: true },
   // Aufgabenrunde des Abenteuers im Trainer der App (Regelwerk R30 bis R32), Wert: Auftragskennung.

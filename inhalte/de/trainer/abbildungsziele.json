@@ -1,0 +1,1598 @@
+{
+ "schemaVersion": 1,
+ "erzeugt": {
+  "datum": "2026-12-04",
+  "engine": "Stockfish 19 lite (ein Kern); Lichess-Tablebase bis 7 Steine",
+  "skript": "pipeline/trainer/abbildungsziele.py"
+ },
+ "auswahl": {
+  "gewinnAb": 3.0,
+  "remisBis": 0.5,
+  "mattBis": 5,
+  "tiefen": [
+   12,
+   18
+  ]
+ },
+ "massstab": {
+  "gewinnAb": 2.0,
+  "remisBis": 0.8
+ },
+ "ziele": [
+  {
+   "abbildung": "0.16",
+   "fen": "4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1",
+   "leser": "b",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 6.05
+  },
+  {
+   "abbildung": "0.17",
+   "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2",
+   "leser": "w",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 0.0
+  },
+  {
+   "abbildung": "0.18",
+   "fen": "4k3/8/3P4/8/8/8/8/4K3 b - - 0 2",
+   "leser": "b",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 0.01
+  },
+  {
+   "abbildung": "0.19",
+   "fen": "4k3/P7/8/8/8/8/8/4K3 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 82.07
+  },
+  {
+   "abbildung": "1.12",
+   "fen": "r3kb1r/ppqb1ppp/2np4/8/2BNn3/2N5/PPP2PPP/R1BQR1K1 w kq - 6 11",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 9.03
+  },
+  {
+   "abbildung": "1.23",
+   "fen": "rnb1k2r/ppp2p1p/4p1p1/2bq4/4N3/3P4/PPP1BPPP/R1BQ1RK1 w kq - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 7.66
+  },
+  {
+   "abbildung": "1.25",
+   "fen": "rnb4r/ppp1kp1p/4pNp1/2bq4/8/3P4/PPP1BPPP/R1BQ1RK1 w - - 2 2",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 7.81
+  },
+  {
+   "abbildung": "1.34",
+   "fen": "r1bq1rk1/pp3ppp/2p1p3/3p2N1/1n6/3Q4/PPP2PPP/R1B2RK1 w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 1,
+   "quelle": "engine",
+   "wert": 99.0
+  },
+  {
+   "abbildung": "1.37",
+   "fen": "r1b2rk1/ppqn1ppp/2n1p3/3pP3/3P4/2NB1N2/PP3PPP/R2Q1RK1 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 5.21
+  },
+  {
+   "abbildung": "1.40",
+   "fen": "rn2kb1r/1p3ppp/p3pn2/1Npq4/3P4/5N2/PPP2PPP/R1BQ1RK1 w kq - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 9.21
+  },
+  {
+   "abbildung": "2.50",
+   "fen": "rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 2 5",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 6.92
+  },
+  {
+   "abbildung": "2.148",
+   "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+   "leser": "b",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 5.35
+  },
+  {
+   "abbildung": "3.33",
+   "fen": "r1b1kbnr/pp3ppp/1q2p3/3pP3/3n4/3B1N2/PP3PPP/RNBQK2R w KQkq - 0 8",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 4.49
+  },
+  {
+   "abbildung": "3.67",
+   "fen": "r1bqk2r/ppp2ppp/2p2n2/2b3B1/4P3/3P4/PPP2PPP/RN1QKB1R b KQkq - 2 6",
+   "leser": "b",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 4.6
+  },
+  {
+   "abbildung": "4.43",
+   "fen": "r1b1kbnr/pppp1Npp/8/8/2BnP3/8/PPPP1PqP/RNBQKR2 b Qkq - 1 6",
+   "leser": "b",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 7.38
+  },
+  {
+   "abbildung": "5.9",
+   "fen": "6k1/5p1p/8/6p1/8/7P/5PP1/6K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 0.0
+  },
+  {
+   "abbildung": "5.10",
+   "fen": "4k3/pppppppp/8/8/4PP2/8/PPPP2PP/4K3 b - - 0 1",
+   "leser": "b",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": -0.07
+  },
+  {
+   "abbildung": "5.27",
+   "fen": "6k1/ppp2p1p/3p2p1/3Pp3/2P1P3/8/PP3PPP/6K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 0.05
+  },
+  {
+   "abbildung": "5.29",
+   "fen": "4k3/1pp5/8/8/8/8/PPP1K3/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 3.17
+  },
+  {
+   "abbildung": "5.35",
+   "fen": "6k1/ppp2p1p/3p2p1/3Pp3/2P1P3/8/PP3PPP/6K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 0.05
+  },
+  {
+   "abbildung": "5.38",
+   "fen": "6k1/ppp2ppp/4p3/8/3PP3/8/PPP2PPP/6K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 3.11
+  },
+  {
+   "abbildung": "6.2",
+   "fen": "6k1/ppp2p1p/3p2p1/3Pp3/2P1P3/8/PP3PPP/6K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 0.05
+  },
+  {
+   "abbildung": "6.7",
+   "fen": "r1b2rk1/ppqn1ppp/2n1p3/3pP3/3P4/2NB1N2/PP3PPP/R2Q1RK1 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 5.21
+  },
+  {
+   "abbildung": "6.31",
+   "fen": "6k1/5r1p/p2N4/nppP2q1/2P5/1P2N3/PQ5P/7K w - - 0 30",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 6.9
+  },
+  {
+   "abbildung": "6.38",
+   "fen": "8/8/6k1/r5p1/7P/5NK1/4R3/8 b - - 0 1",
+   "leser": "b",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": -0.2
+  },
+  {
+   "abbildung": "7.6",
+   "fen": "7r/6k1/8/8/8/8/8/R3K3 b - - 0 1",
+   "leser": "b",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 4.57
+  },
+  {
+   "abbildung": "7.8",
+   "fen": "r2q1rk1/pp2bppp/4pn2/8/3P2P1/2NQ4/PPB2P1P/R4RK1 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 4.89
+  },
+  {
+   "abbildung": "7.9",
+   "fen": "5rk1/pp1qbppp/2n5/8/8/3BQN2/PP3PPP/3R2K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 6.86
+  },
+  {
+   "abbildung": "7.11",
+   "fen": "4k3/pbpp1ppp/1q6/7r/4N3/8/PP3PPP/2BQR1K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 2,
+   "quelle": "engine",
+   "wert": 98.0
+  },
+  {
+   "abbildung": "7.14",
+   "fen": "r5k1/pp3pp1/3q4/6N1/8/2P5/PP3PP1/4R1KR w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 6.54
+  },
+  {
+   "abbildung": "7.16",
+   "fen": "6k1/5r1p/p2N4/nppP2q1/2P5/1P2N3/PQ5P/7K w - - 0 30",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 6.9
+  },
+  {
+   "abbildung": "7.17",
+   "fen": "r6k/1p3pRp/8/5N2/8/q7/P4P1P/6QK w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 2,
+   "quelle": "engine",
+   "wert": 98.0
+  },
+  {
+   "abbildung": "7.18",
+   "fen": "q1r3k1/pp1b1ppp/2n5/1B1N4/8/8/PPQ2PPP/3R2K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 5.07
+  },
+  {
+   "abbildung": "7.20",
+   "fen": "3r2k1/pp3ppp/1q6/3n4/8/1B6/PPQ2PPP/4R1K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 5.43
+  },
+  {
+   "abbildung": "7.21",
+   "fen": "r1bqk2r/ppp2ppp/2p2n2/2b3B1/4P3/3P4/PPP2PPP/RN1QKB1R b KQkq - 2 6",
+   "leser": "b",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 4.6
+  },
+  {
+   "abbildung": "7.23",
+   "fen": "r3r1k1/ppq2ppp/8/8/8/7P/P3QPP1/R1R3K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 6.22
+  },
+  {
+   "abbildung": "7.37",
+   "fen": "1q3r1k/4Nppp/8/7Q/8/3R4/5PPP/6K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 2,
+   "quelle": "engine",
+   "wert": 98.0
+  },
+  {
+   "abbildung": "7.44",
+   "fen": "8/6k1/8/8/8/7p/1q3p1P/4R2K w - - 0 1",
+   "leser": "w",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 0.0
+  },
+  {
+   "abbildung": "7.45",
+   "fen": "6k1/pp3ppp/2n5/8/8/2N4P/1r3PP1/4R1K1 b - - 0 1",
+   "leser": "b",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 4.37
+  },
+  {
+   "abbildung": "7.46",
+   "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 2,
+   "quelle": "engine",
+   "wert": 98.0
+  },
+  {
+   "abbildung": "7.47",
+   "fen": "r1b1k2r/pp1pqppp/5n2/1N2p3/2B1P3/8/PPP1QPPP/R4RK1 w kq - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 5.85
+  },
+  {
+   "abbildung": "7.48",
+   "fen": "6k1/p4ppp/1p6/q3n3/8/1P2Q3/P1r2PPP/3R2K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 1,
+   "quelle": "engine",
+   "wert": 99.0
+  },
+  {
+   "abbildung": "7.49",
+   "fen": "6q1/r7/4k3/1p2p3/8/8/2B2PPP/3R2K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 6.29
+  },
+  {
+   "abbildung": "7.50",
+   "fen": "3r1rk1/pp4pp/2n5/3q4/8/1P6/P1Q1BPPP/R3R1K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 6.69
+  },
+  {
+   "abbildung": "7.51",
+   "fen": "r4rk1/pp4pp/2n2n2/3N4/8/1B4Pq/PP3P1P/R2Q1RK1 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 8.92
+  },
+  {
+   "abbildung": "7.52",
+   "fen": "6k1/pp3ppp/4q3/n2N4/8/8/PP2BPPP/2R3K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 5.74
+  },
+  {
+   "abbildung": "7.53",
+   "fen": "3q2k1/ppn2ppp/8/8/6b1/8/PPQ2PPP/4R1K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 5.88
+  },
+  {
+   "abbildung": "7.54",
+   "fen": "r1r4k/p1pR3p/1p6/8/4N3/8/2P2PPP/6K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 2,
+   "quelle": "engine",
+   "wert": 98.0
+  },
+  {
+   "abbildung": "7.55",
+   "fen": "r3r2k/pp4pp/8/6N1/2Q5/q7/PP3PPP/6K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 4,
+   "quelle": "engine",
+   "wert": 96.0
+  },
+  {
+   "abbildung": "7.57",
+   "fen": "r4rk1/pb2qppp/1p3n2/2p4Q/8/2NB1R2/PP3PPP/R5K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 4.75
+  },
+  {
+   "abbildung": "7.59",
+   "fen": "2kr3r/pp1n1ppp/2n5/8/Q4B2/8/PP2BPPP/2KR4 w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 2,
+   "quelle": "engine",
+   "wert": 98.0
+  },
+  {
+   "abbildung": "7.60",
+   "fen": "r4rk1/pp3pp1/2p3P1/3Q4/8/8/PP6/1K5R w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 3,
+   "quelle": "engine",
+   "wert": 97.0
+  },
+  {
+   "abbildung": "7.61",
+   "fen": "r4rk1/pp3p1p/5Pp1/8/8/8/PP1Q4/1K6 w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 2,
+   "quelle": "engine",
+   "wert": 98.0
+  },
+  {
+   "abbildung": "8.1",
+   "fen": "2rr2k1/pp3ppp/4b3/3p4/8/4PN2/PP3PPP/2RR2K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 0.18
+  },
+  {
+   "abbildung": "8.4",
+   "fen": "8/4k3/2Q5/8/3K4/8/8/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 94.0
+  },
+  {
+   "abbildung": "8.5",
+   "fen": "8/6k1/2Q5/5K2/8/8/8/8 w - - 4 3",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 3,
+   "quelle": "tablebase",
+   "wert": 97.0
+  },
+  {
+   "abbildung": "8.6",
+   "fen": "7k/2Q5/5K2/8/8/8/8/8 w - - 8 5",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 1,
+   "quelle": "tablebase",
+   "wert": 99.0
+  },
+  {
+   "abbildung": "8.11",
+   "fen": "2k5/4R3/3K4/8/8/8/8/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 4,
+   "quelle": "tablebase",
+   "wert": 96.0
+  },
+  {
+   "abbildung": "8.12",
+   "fen": "k7/7R/2K5/8/8/8/8/8 w - - 4 3",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 2,
+   "quelle": "tablebase",
+   "wert": 98.0
+  },
+  {
+   "abbildung": "8.13",
+   "fen": "8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 4.65
+  },
+  {
+   "abbildung": "8.14",
+   "fen": "8/8/8/2k5/R7/8/3K4/8 w - - 4 3",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 5.04
+  },
+  {
+   "abbildung": "8.15",
+   "fen": "8/8/8/k7/7R/2K5/8/8 w - - 8 5",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 93.0
+  },
+  {
+   "abbildung": "8.16",
+   "fen": "6k1/8/5K2/4B3/4B3/8/8/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 4,
+   "quelle": "tablebase",
+   "wert": 96.0
+  },
+  {
+   "abbildung": "8.17",
+   "fen": "6k1/8/3B2K1/8/4B3/8/8/8 w - - 0 3",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 2,
+   "quelle": "tablebase",
+   "wert": 98.0
+  },
+  {
+   "abbildung": "8.20",
+   "fen": "8/4k3/8/5K2/8/4P3/8/8 w - - 0 3",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 6.66
+  },
+  {
+   "abbildung": "8.21",
+   "fen": "4k3/8/3K4/4P3/8/8/8/8 w - - 0 7",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 5.95
+  },
+  {
+   "abbildung": "8.22",
+   "fen": "8/3K1k2/8/4P3/8/8/8/8 w - - 0 9",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 6.07
+  },
+  {
+   "abbildung": "8.23",
+   "fen": "8/5k2/8/8/8/8/3P2K1/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 5.99
+  },
+  {
+   "abbildung": "8.24",
+   "fen": "8/8/8/5k2/8/8/2K1P3/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 5.99
+  },
+  {
+   "abbildung": "8.27",
+   "fen": "8/8/3k4/8/8/3K4/3P4/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 5.89
+  },
+  {
+   "abbildung": "8.28",
+   "fen": "8/8/3k4/8/8/3K4/3P4/8 b - - 0 1",
+   "leser": "b",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": -0.02
+  },
+  {
+   "abbildung": "8.29",
+   "fen": "4k3/8/3KP3/8/8/8/8/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 6.25
+  },
+  {
+   "abbildung": "8.30",
+   "fen": "4k3/8/3KP3/8/8/8/8/8 b - - 0 1",
+   "leser": "b",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 0.0
+  },
+  {
+   "abbildung": "8.32",
+   "fen": "5r2/4k3/8/8/3PKR2/8/8/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 5.99
+  },
+  {
+   "abbildung": "8.33",
+   "fen": "8/4k3/8/3K4/3P4/8/8/8 w - - 2 3",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 5.9
+  },
+  {
+   "abbildung": "8.35",
+   "fen": "8/8/8/6k1/1P6/8/8/7K w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 6.13
+  },
+  {
+   "abbildung": "8.36",
+   "fen": "8/8/8/6k1/1P6/8/8/7K b - - 0 1",
+   "leser": "b",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 0.01
+  },
+  {
+   "abbildung": "8.38",
+   "fen": "8/5k2/8/7p/P7/8/2K5/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 6.41
+  },
+  {
+   "abbildung": "8.39",
+   "fen": "8/5k2/P7/8/8/7p/2K5/8 w - - 0 3",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 7.14
+  },
+  {
+   "abbildung": "8.40",
+   "fen": "8/8/1P6/7k/8/2K4p/8/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 7.12
+  },
+  {
+   "abbildung": "8.41",
+   "fen": "1Q6/8/8/7k/8/2K5/8/7q w - - 0 3",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 10.48
+  },
+  {
+   "abbildung": "8.42",
+   "fen": "4k3/1pp5/8/8/8/8/PPP1K3/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 3.17
+  },
+  {
+   "abbildung": "8.43",
+   "fen": "4k3/1pp5/8/PP6/8/8/2P1K3/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 10.73
+  },
+  {
+   "abbildung": "8.45",
+   "fen": "7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 6.48
+  },
+  {
+   "abbildung": "8.46",
+   "fen": "7k/2p5/1pp5/P7/8/8/8/7K w - - 0 3",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 7.38
+  },
+  {
+   "abbildung": "8.47",
+   "fen": "8/3k3p/5pp1/P7/4K1P1/8/7P/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 6.3
+  },
+  {
+   "abbildung": "8.51",
+   "fen": "8/1p1k4/1P6/2PK4/8/8/8/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 6.32
+  },
+  {
+   "abbildung": "8.52",
+   "fen": "8/1p1k4/1P6/2P5/3K4/8/8/8 w - - 4 3",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 6.15
+  },
+  {
+   "abbildung": "8.53",
+   "fen": "8/8/8/1Kp4p/2Pk4/7P/8/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 7.08
+  },
+  {
+   "abbildung": "8.55",
+   "fen": "k7/8/8/8/8/1Q6/8/7K w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 93.0
+  },
+  {
+   "abbildung": "8.56",
+   "fen": "7k/8/8/8/3K4/8/6Q1/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 3,
+   "quelle": "tablebase",
+   "wert": 97.0
+  },
+  {
+   "abbildung": "8.57",
+   "fen": "k7/1R6/2K5/8/8/8/8/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 4,
+   "quelle": "tablebase",
+   "wert": 96.0
+  },
+  {
+   "abbildung": "8.58",
+   "fen": "8/4k3/8/8/5K2/4P3/8/8 b - - 0 1",
+   "leser": "b",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 0.0
+  },
+  {
+   "abbildung": "8.59",
+   "fen": "8/8/6k1/8/8/8/4PK2/8 b - - 0 1",
+   "leser": "b",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": -0.05
+  },
+  {
+   "abbildung": "8.60",
+   "fen": "8/8/5k2/8/8/3P4/3K4/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 5.99
+  },
+  {
+   "abbildung": "8.61",
+   "fen": "8/8/4k3/2K5/P7/8/8/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 6.08
+  },
+  {
+   "abbildung": "8.62",
+   "fen": "4r3/3k4/8/8/2KP4/8/8/4R3 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 5.96
+  },
+  {
+   "abbildung": "8.63",
+   "fen": "8/8/8/6k1/8/8/P7/7K w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 6.12
+  },
+  {
+   "abbildung": "8.64",
+   "fen": "8/8/7P/8/6K1/p1k5/8/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 6.55
+  },
+  {
+   "abbildung": "8.65",
+   "fen": "8/8/4k1p1/8/4KPP1/8/8/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 6.04
+  },
+  {
+   "abbildung": "8.66",
+   "fen": "8/p7/1p6/3k4/7P/3K4/PP6/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 6.22
+  },
+  {
+   "abbildung": "8.67",
+   "fen": "k7/1p1K4/1P6/2P5/8/8/8/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 5,
+   "quelle": "tablebase",
+   "wert": 95.0
+  },
+  {
+   "abbildung": "8.68",
+   "fen": "8/8/p7/5pK1/4kP2/8/P7/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 7.29
+  },
+  {
+   "abbildung": "9.1",
+   "fen": "8/8/6k1/2P5/2K5/8/r7/4R3 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 4.73
+  },
+  {
+   "abbildung": "9.5",
+   "fen": "r7/4K1k1/4P3/8/8/8/8/3R4 b - - 0 1",
+   "leser": "b",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": -0.2
+  },
+  {
+   "abbildung": "9.6",
+   "fen": "1r1K4/6k1/4P3/8/8/8/8/3R4 w - - 3 3",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 3.69
+  },
+  {
+   "abbildung": "9.8",
+   "fen": "4K3/4P1k1/8/8/8/8/r7/5R2 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 4.65
+  },
+  {
+   "abbildung": "9.10",
+   "fen": "8/3KP2k/8/8/6R1/8/8/3r4 w - - 6 4",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 6.39
+  },
+  {
+   "abbildung": "9.11",
+   "fen": "8/4P2k/3K4/8/6R1/8/8/3r4 w - - 10 6",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 9.75
+  },
+  {
+   "abbildung": "9.13",
+   "fen": "8/4P1k1/8/4K3/4R3/8/8/4r3 b - - 0 1",
+   "leser": "b",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 0.0
+  },
+  {
+   "abbildung": "9.15",
+   "fen": "R7/6k1/P4r2/1K6/8/8/8/8 b - - 0 1",
+   "leser": "b",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": -0.34
+  },
+  {
+   "abbildung": "9.16",
+   "fen": "R7/P4k2/8/8/8/8/r7/6K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 4.81
+  },
+  {
+   "abbildung": "9.19",
+   "fen": "8/8/1K6/4k3/4p3/8/8/7R w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 5.83
+  },
+  {
+   "abbildung": "9.20",
+   "fen": "8/8/1K6/4k3/4p3/8/8/7R b - - 0 1",
+   "leser": "b",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 0.0
+  },
+  {
+   "abbildung": "9.21",
+   "fen": "8/8/8/8/8/2K5/1p2R3/2k5 b - - 0 1",
+   "leser": "b",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": -0.38
+  },
+  {
+   "abbildung": "9.23",
+   "fen": "5rk1/pR3p2/6p1/7p/7P/6P1/5PK1/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 0.25
+  },
+  {
+   "abbildung": "9.25",
+   "fen": "8/r5k1/6p1/P7/8/6P1/6K1/R7 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 5.4
+  },
+  {
+   "abbildung": "9.26",
+   "fen": "1rk5/8/7p/8/P2K4/7P/8/1R6 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 6.0
+  },
+  {
+   "abbildung": "9.27",
+   "fen": "1k6/8/7p/8/P2K4/7P/8/8 w - - 0 2",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 6.35
+  },
+  {
+   "abbildung": "9.28",
+   "fen": "1K6/8/8/8/7Q/8/3pk3/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 6.36
+  },
+  {
+   "abbildung": "9.29",
+   "fen": "1K6/8/8/8/8/3Q4/3p4/4k3 w - - 4 3",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 5.92
+  },
+  {
+   "abbildung": "9.30",
+   "fen": "1K6/8/8/8/8/4Q3/3p4/3k4 w - - 6 4",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 6.13
+  },
+  {
+   "abbildung": "9.32",
+   "fen": "8/8/8/8/8/4K1Q1/5p2/7k w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 94.0
+  },
+  {
+   "abbildung": "9.34",
+   "fen": "8/P6k/8/8/8/5q2/6Q1/7K b - - 0 1",
+   "leser": "b",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 0.0
+  },
+  {
+   "abbildung": "9.37",
+   "fen": "8/2bk4/8/1P4P1/4K3/8/4B3/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 6.34
+  },
+  {
+   "abbildung": "9.38",
+   "fen": "8/3b4/3k4/P5p1/3K2P1/5B2/8/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 7.01
+  },
+  {
+   "abbildung": "9.42",
+   "fen": "8/p5p1/1p1n3p/4k3/8/1P1BK2P/P5P1/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": -0.06
+  },
+  {
+   "abbildung": "9.44",
+   "fen": "7k/5Kb1/8/8/R7/8/8/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 2,
+   "quelle": "tablebase",
+   "wert": 98.0
+  },
+  {
+   "abbildung": "9.45",
+   "fen": "4k3/R7/8/3KP3/8/8/8/7r b - - 0 1",
+   "leser": "b",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": -0.14
+  },
+  {
+   "abbildung": "9.46",
+   "fen": "5k2/1R6/5K2/5P2/8/8/8/r7 b - - 0 1",
+   "leser": "b",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": -0.01
+  },
+  {
+   "abbildung": "9.47",
+   "fen": "2K5/2P3k1/8/8/8/8/1r6/4R3 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 5.69
+  },
+  {
+   "abbildung": "9.48",
+   "fen": "R7/P5k1/5r2/8/8/8/8/1K6 b - - 0 1",
+   "leser": "b",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 0.0
+  },
+  {
+   "abbildung": "9.49",
+   "fen": "8/8/8/1R6/5k2/4p3/8/K7 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 4.79
+  },
+  {
+   "abbildung": "9.50",
+   "fen": "7K/8/2k5/1p6/8/8/8/6R1 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 4.95
+  },
+  {
+   "abbildung": "9.51",
+   "fen": "r6k/8/1P6/2P5/8/8/8/7K b - - 0 1",
+   "leser": "b",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 4.83
+  },
+  {
+   "abbildung": "9.52",
+   "fen": "8/8/8/8/6Q1/3K4/p7/k7 w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 2,
+   "quelle": "tablebase",
+   "wert": 98.0
+  },
+  {
+   "abbildung": "10.1",
+   "fen": "8/8/1KP5/3r4/8/8/8/k7 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 2.57
+  },
+  {
+   "abbildung": "10.2",
+   "fen": "8/2P5/8/1K1r4/8/8/8/k7 w - - 3 3",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 2.64
+  },
+  {
+   "abbildung": "10.3",
+   "fen": "8/2P5/8/8/8/1K1r4/8/k7 w - - 7 5",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 3.03
+  },
+  {
+   "abbildung": "10.4",
+   "fen": "8/2P5/8/2K5/8/8/8/k2r4 w - - 3 3",
+   "leser": "w",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 0.0
+  },
+  {
+   "abbildung": "10.5",
+   "fen": "8/1KPr4/8/8/8/8/8/k7 w - - 3 3",
+   "leser": "w",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": -0.07
+  },
+  {
+   "abbildung": "10.6",
+   "fen": "8/2P5/8/8/3r4/8/2K5/k7 w - - 9 6",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 93.0
+  },
+  {
+   "abbildung": "10.9",
+   "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 0.0
+  },
+  {
+   "abbildung": "10.10",
+   "fen": "8/8/k1P2K2/8/7p/8/8/8 b - - 1 2",
+   "leser": "b",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": -0.01
+  },
+  {
+   "abbildung": "10.11",
+   "fen": "8/8/1kP5/4K3/7p/8/8/8 b - - 3 3",
+   "leser": "b",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 0.0
+  },
+  {
+   "abbildung": "10.12",
+   "fen": "8/2P5/1k1K4/8/8/8/7p/8 b - - 0 5",
+   "leser": "b",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 0.0
+  },
+  {
+   "abbildung": "10.13",
+   "fen": "8/2P1K3/k7/8/8/8/7p/8 b - - 0 4",
+   "leser": "b",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 0.04
+  },
+  {
+   "abbildung": "10.14",
+   "fen": "1B6/8/7P/4p3/3b3k/8/8/2K5 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 0.0
+  },
+  {
+   "abbildung": "10.15",
+   "fen": "8/B7/7P/4p3/7k/2b5/8/1K6 w - - 4 3",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 0.0
+  },
+  {
+   "abbildung": "10.19",
+   "fen": "7k/5K2/8/4N3/7p/7N/8/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 2,
+   "quelle": "tablebase",
+   "wert": 98.0
+  },
+  {
+   "abbildung": "10.21",
+   "fen": "6k1/8/5K2/6N1/7p/7N/8/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 90.0
+  },
+  {
+   "abbildung": "10.23",
+   "fen": "7n/5P1k/4BKpp/8/8/8/8/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 1,
+   "quelle": "tablebase",
+   "wert": 99.0
+  },
+  {
+   "abbildung": "10.24",
+   "fen": "8/1P6/8/8/8/8/5K2/7k w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 2,
+   "quelle": "tablebase",
+   "wert": 98.0
+  },
+  {
+   "abbildung": "10.25",
+   "fen": "1k6/8/K7/8/8/8/8/5R2 w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 2,
+   "quelle": "tablebase",
+   "wert": 98.0
+  },
+  {
+   "abbildung": "10.26",
+   "fen": "7K/1k6/8/3P3p/8/8/8/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "remis",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 0.0
+  },
+  {
+   "abbildung": "10.27",
+   "fen": "7r/P7/4k3/8/8/6B1/8/6K1 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "tablebase",
+   "wert": 6.45
+  },
+  {
+   "abbildung": "10.28",
+   "fen": "k7/2p5/8/K7/2Q5/8/8/8 w - - 0 1",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 2,
+   "quelle": "tablebase",
+   "wert": 98.0
+  },
+  {
+   "abbildung": "11.3",
+   "fen": "rn2kb1r/ppp1qppp/5n2/4p3/2B1P3/1Q6/PPP2PPP/RNB1K2R w KQkq - 4 8",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 3.15
+  },
+  {
+   "abbildung": "11.4",
+   "fen": "rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq - 0 10",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 4.49
+  },
+  {
+   "abbildung": "11.5",
+   "fen": "r3kb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R w KQkq - 1 12",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 6.53
+  },
+  {
+   "abbildung": "11.6",
+   "fen": "3rkb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R w k - 3 13",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 7.55
+  },
+  {
+   "abbildung": "11.7",
+   "fen": "4kb1r/p2r1ppp/4qn2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 2 15",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 11.92
+  },
+  {
+   "abbildung": "11.10",
+   "fen": "r1b2rk1/ppqn1ppp/2n1p3/3pP3/3P4/2NB1N2/PP3PPP/R2Q1RK1 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 5.21
+  },
+  {
+   "abbildung": "11.13",
+   "fen": "r1bq3r/pp3pp1/3bRnk1/6N1/3p3P/2P5/PP3PP1/R1BQ2K1 w - - 1 16",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 7.13
+  },
+  {
+   "abbildung": "11.14",
+   "fen": "r1b4r/pp3pp1/3R1n1k/q5NP/3p4/2P5/PP3PP1/R1BQ2K1 w - - 1 18",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 7.05
+  },
+  {
+   "abbildung": "11.15",
+   "fen": "r1b3kr/pp4p1/3R1n2/q5NP/3p4/2P5/PP3PP1/R1BQ2K1 w - - 3 20",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 94.0
+  },
+  {
+   "abbildung": "11.16",
+   "fen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 6 11",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 93.0
+  },
+  {
+   "abbildung": "11.18",
+   "fen": "rn3r2/pbppq1p1/1p2pN2/6k1/3P2N1/3B4/PPP2PPP/R3K2R w KQ - 3 14",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 94.0
+  },
+  {
+   "abbildung": "11.19",
+   "fen": "rn3r2/pbppq1p1/1p2pN2/8/3P2NP/3B1kP1/PPP2P2/R3K2R w KQ - 1 16",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 2,
+   "quelle": "engine",
+   "wert": 98.0
+  },
+  {
+   "abbildung": "11.20",
+   "fen": "rn3r2/pbppq1p1/1p2pN2/8/3P2NP/6P1/PPP1BPk1/R3K2R w KQ - 3 17",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 2,
+   "quelle": "engine",
+   "wert": 98.0
+  },
+  {
+   "abbildung": "11.26",
+   "fen": "1r2k2r/pbppnppp/1bn5/4P2q/Q3N3/B1PB1N2/P4PPP/R3R1K1 w k - 1 17",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 5.45
+  },
+  {
+   "abbildung": "11.29",
+   "fen": "1r2k1r1/pbppnp1p/1b3P2/8/Q7/B1PB1q2/P4PPP/3R2K1 w - - 0 21",
+   "leser": "w",
+   "ziel": "matt",
+   "mattIn": 4,
+   "quelle": "engine",
+   "wert": 96.0
+  },
+  {
+   "abbildung": "11.39",
+   "fen": "4r1k1/pp2pp1p/2bp1npQ/q2N4/4PN2/5P2/PPP5/2K4R w - - 3 24",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 6.38
+  },
+  {
+   "abbildung": "11.40",
+   "fen": "4r1k1/pp3p1p/3p1ppQ/q2b4/5N2/5P2/PPP5/2K4R w - - 0 26",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 6.11
+  },
+  {
+   "abbildung": "12.1",
+   "fen": "r1b2rk1/ppqn1ppp/2n1p3/3pP3/3P4/2NB1N2/PP3PPP/R2Q1RK1 w - - 0 1",
+   "leser": "w",
+   "ziel": "gewinn",
+   "mattIn": null,
+   "quelle": "engine",
+   "wert": 5.21
+  }
+ ]
+}

@@ -102,6 +102,7 @@ python -m pipeline.wartung   # Wartungsprüfungen des Dashboards (R57): Live-Sei
 python -m pipeline.eroeffnungsliste   # Eröffnungsnamen von Lichess (inhalte/lichess) für das Werkzeug „Eröffnung“
 python -m pipeline.zugfolgen.konstruieren --engine PFAD   # konstruierte Partien zu Abbildungen ohne Zugfolge (schnelle UCI-Engine, nur lokal)
 python -m pipeline.pruefen.tablebase   # Endspielabbildungen bis 7 Steine gegen die Lichess-Tablebase (Netz, Zwischenspeicher in buch/arbeit)
+python -m pipeline.trainer.abbildungsziele   # Ziele „Gewinne“, „Halte Remis“, „Setze matt in N“ je Abbildung (Q5-1c): Tablebase bis 7 Steine (Netz), sonst Stockfish; nach inhalte/de/trainer/abbildungsziele.json
 python -m pipeline.praxisbuch.baender app/public/daten/eroeffnungsbaender.json buch/arbeit/praxisbuch/voll.tsv buch/arbeit/praxisbuch/voll2.tsv   # Eröffnungen je Elo-Band (Zählungen nur lokal)
 python -m pipeline.abenteuer.weltpuzzle --bild /tmp/welt.png   # Schach-Abenteuer: Außenkarten über ihre Zugänge aneinanderlegen (Überlappungen, offene Ringe, Randbrüche); --ort KENNUNG grenzt ein
 python -m pipeline.abenteuer.weltkarte PRIVAT ZIEL --orte mapleFalls,cedarCreek   # Weltkarte: Kartenbilder, daten.json und weltkarte.html mit Ausgängen und Reisen (nichts ins private Paket)

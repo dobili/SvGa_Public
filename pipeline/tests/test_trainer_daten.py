@@ -23,6 +23,7 @@ DATEIEN = {
     "falle.json": "trainer-falle.schema.json",
     "struktur.json": "trainer-struktur.schema.json",
     "endspiel.json": "trainer-endspiel.schema.json",
+    "abbildungsziele.json": "trainer-abbildungsziele.schema.json",
 }
 
 
@@ -121,3 +122,25 @@ def test_endspiel_stellungen_spielbar_und_stimmig():
             # Freie Aufgaben (R47): der Leser ist am Zug, Stufe nach der Lichess-Wertung.
             assert a["id"].startswith("endspiel-l-") and a["leser"] == ("w" if brett.turn else "b"), a["id"]
             assert a["thema"] in {"bauernendspiel", "turmendspiel", "damenendspiel", "leichtfiguren"}, a["id"]
+
+
+def test_abbildungsziele_stimmig():
+    """Q5-1c: Der Leser ist die Seite am Zug, die Stellung ist die der Abbildung, das Ziel passt zum Wert."""
+    from pipeline.trainer.abbildungsziele import abbildungen
+
+    daten = _lies("abbildungsziele.json")
+    buch = {nummer: fen for nummer, fen, _ in abbildungen()}
+    nummern = [z["abbildung"] for z in daten["ziele"]]
+    assert len(nummern) == len(set(nummern)) and len(nummern) >= 50
+    for z in daten["ziele"]:
+        brett = chess.Board(z["fen"])
+        assert z["fen"] == buch[z["abbildung"]], z["abbildung"]
+        assert brett.is_valid() and not brett.is_game_over(), z["abbildung"]
+        assert z["leser"] == ("w" if brett.turn else "b"), z["abbildung"]
+        assert (z["mattIn"] is not None) == (z["ziel"] == "matt"), z["abbildung"]
+        if z["quelle"] == "tablebase":
+            assert len(brett.piece_map()) <= 7, z["abbildung"]
+        elif z["ziel"] == "remis":
+            assert abs(z["wert"]) <= daten["auswahl"]["remisBis"], z["abbildung"]
+        else:
+            assert z["wert"] >= daten["auswahl"]["gewinnAb"], z["abbildung"]

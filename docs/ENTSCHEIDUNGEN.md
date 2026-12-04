@@ -8646,3 +8646,24 @@ bei denen nichts „nicht geprüft“ ist. App-Punkte mit „nicht geprüft“ b
 - In der Fassung „spiel“ führt „Daten und Rechtliches“ in Hauptmenü und Spielmenü zu Deine Daten,
   Über die App (Fehler melden), Lizenzen, Impressum und Datenschutz; es sind die Bildschirme der
   Buch-App, ohne Leiste, Zurück führt ins Spiel. In „voll“ und „buch“ gibt es den Eintrag nicht.
+
+## Abbildung mit Ziel ausspielen (4.12.2026, Empfehlung Q5-1c, vom Autor zum Bauen freigegeben)
+
+- Knopf „Mit Ziel ausspielen“ an Abbildungen mit eindeutigem Ziel (175 von 765; 107 nach der Tablebase, 68 nach Stockfish): „Gewinne“,
+  „Halte Remis“ oder „Setze matt in N“ gegen die Engine in voller Stärke; der Leser spielt die
+  Seite am Zug. Bildschirm `zielpartie` (ui/bildschirme/Zielpartie.tsx, Zusatzansicht), die Partie
+  spielt derselbe Baustein wie der Endspieltrainer (useEndspielpartie.ts), die Zielregeln stehen
+  in training/zielpartie.ts. Nicht in der Elo-Wertung, nicht in Duellen, nicht in der Partienliste.
+- Ziele offline: `python -m pipeline.trainer.abbildungsziele` → `inhalte/de/trainer/abbildungsziele.json`
+  (Schema `trainer-abbildungsziele.schema.json`). Bis sieben Steine entscheidet die Lichess-Tablebase
+  (nur „win“ und „draw“, „cursed-win“ fällt weg), Stockfish nennt nur die Zugzahl bis zum Matt;
+  sonst Stockfish in Tiefe 12 und 18, beide müssen dasselbe Ziel ergeben. Gewinn ab +3, Matt bis
+  5 Züge als „Setze matt in N“, Remis bis ±0,5 nur im Endspiel (Kapitel 8 bis 10 oder je Seite
+  höchstens 13 Punkte wie schach/phase.ts) und nur für die Seite mit nicht mehr Material, deren
+  Gegner noch gewinnen könnte. Der Abfrage-Kopf an die Tablebase ist allgemein gehalten.
+- Erfolg: Matt; beim Gewinnziel auch Umwandlung oder Aufgabe der Engine (Wert ab +10, nur wenn die
+  Stellung anfangs darunter lag, sonst muss der Leser selbst matt setzen); beim Remisziel Remis oder
+  zwölf gehaltene Züge (wie Endspieltrainer). Kippen nach den Grenzen des Endspieltrainers
+  (Gewinn 2,0, Remis 0,8). Die App hat offline keine Tablebase; „Tablebase-genau“ gilt für das Ziel,
+  gespielt wird gegen Stockfish.
+

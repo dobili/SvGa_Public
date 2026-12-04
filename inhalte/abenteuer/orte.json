@@ -3322,6 +3322,7 @@
           "karte": "wegIronwoodSilicon.raststaette",
           "art": "uebergang",
           "dialog": "weg-ironwood-silicon.glasbruecke",
+          "nachher": true,
           "ziel": {
             "karte": "wegIronwoodSilicon.glasbruecke",
             "ausloeser": "zurueckRaststaette"
@@ -5542,6 +5543,7 @@
           "karte": "summitCity.aussen",
           "art": "uebergang",
           "dialog": "summit-city-aussen.weg_hochebene",
+          "nachher": true,
           "ziel": {
             "karte": "hochebene.felsentuerme",
             "ausloeser": "zurueckSummit"

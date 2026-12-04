@@ -48,7 +48,7 @@ Durch das Dach fällt Regen. An der Wand lehnt das Schild vom Eingang, die Buchs
 
 === schild_baustelle ===
 Handwerker decken das Dach. Das Schild lehnt noch an der Wand und wartet. #sprecher:erzaehler
-Das dauert noch, bis zum Frühjahr. Komm wieder, wenn du aus der Wüste zurück bist. #sprecher:odile #stimmung:laechelt
+Das dauert noch, bis zum Frühjahr. Komm wieder, wenn du aus der Wüste zurück bist. #sprecher:odile #stimmung:laechelt #schwenk:11,7
 -> END
 
 === schild_aufhaengen ===

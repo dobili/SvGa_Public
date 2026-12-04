@@ -53,7 +53,7 @@ Säcke aus grauem Segeltuch, steif vom Alter, jeder mit einem Klumpen Wachs vers
 {not teagueGetroffen:
     Ein sehr alter Mann in einer Weste kommt herüber. Er hütet das Museum. #sprecher:erzaehler #gehe:teague>held
 }
-Post von achtzehnhundertsechsundsechzig. Die Strecke war drei Monate zu, und der Postmeister hatte das Fieber. #sprecher:teague #stimmung:nachdenklich
+Post von achtzehnhundertsechsundsechzig. Die Strecke war drei Monate zu, und der Postmeister hatte das Fieber. #sprecher:teague #stimmung:nachdenklich #schwenk:12,8
 Dann kam ein neuer Postmeister, dann eine neue Bahn, dann kam ich. Niemand hat sie je geöffnet. #sprecher:teague #stimmung:nachdenklich
 + [„Warum nicht?“]
 - Weil man ein Siegel nicht bricht, mein Kind. Man löst es. #sprecher:teague #stimmung:laechelt
@@ -75,7 +75,7 @@ Ich bin zu alt für Rätsel. #sprecher:teague #stimmung:laechelt
 // Klangplan S37: Beim Absender fällt auch das Ticken weg; mindestens fünf Sekunden Stille,
 // nicht füllen. Danach Ambroses Thema auf dem Cello (`ambrose.cello`).
 ~ umschlagGeoeffnet = true
-Mr. Teague löst das Wachs mit dem Daumennagel, ganz vorsichtig. Es zerfällt zu Krümeln. #sprecher:erzaehler #klang:wachs
+Mr. Teague löst das Wachs mit dem Daumennagel, ganz vorsichtig. Es zerfällt zu Krümeln. #sprecher:erzaehler #klang:wachs #gehe:teague>held
 Briefe, gebündelt mit Schnur. Rechnungen. #sprecher:erzaehler
 Eine Postkarte mit einem Dampfschiff. #sprecher:erzaehler
 Zuunterst ein Umschlag aus dickem, gelblichem Papier. Die Schrift ist klein und senkrecht, wie mit dem Lineal gezogen. #sprecher:erzaehler #bild:umschlag_hale

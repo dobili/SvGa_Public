@@ -16,6 +16,8 @@ from pipeline.abenteuer.schwenkstellen import DATEN, GEPRUEFT, Kartenobjekte, au
 # 30.11.2026: 318 (Zeilen mit Szenenbild zählen nicht, das Bild deckt die Karte).
 # 3.12.2026: 0 (Inventur: 2 Schwenks gesetzt, die übrigen Stellen mit Grund in
 # schwenkstellen_geprueft.py). Neue Stellen bekommen einen Schwenk oder einen Grund.
+# 4.12.2026: zählt auch „verlegen“ (Übergangsdialog vor dem Wechsel beschreibt die Zielkarte); die 28
+# Stellen sind verlegt (`nachher`) oder mit Grund eingetragen (aufbruch, gesperrt …).
 OBERGRENZE_ALLE = 0
 
 
@@ -37,7 +39,7 @@ def test_ankunftstexte_sind_vollstaendig():
 
 def test_uebrige_vorschlaege_werden_nicht_mehr():
     """Alle anderen Erzählzeilen mit Sichtbarem: die Zahl darf nur sinken."""
-    offen = [s for s in stellen(True) if s.status in ("vorschlag", "ohne_ziel")]
+    offen = [s for s in stellen(True) if s.status in ("vorschlag", "ohne_ziel", "verlegen")]
     assert len(offen) <= OBERGRENZE_ALLE, f"{len(offen)} > {OBERGRENZE_ALLE}: neue Stelle ansehen"
 
 

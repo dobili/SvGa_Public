@@ -127,7 +127,7 @@ Und für die Uhr. #sprecher:mo #stimmung:laechelt
 -> END
 
 === ereignis_kreidenacht ===
-{moGetroffen:An den drei Tischen ticken die Uhren.|Drei Klapptische, drei Bretter, drei Uhren. Um die Tische stehen Leute mit Kapuzen und Kreide an den Ärmeln.} #sprecher:erzaehler
+{moGetroffen:An den drei Tischen ticken die Uhren.|Drei Klapptische, drei Bretter, drei Uhren. Um die Tische stehen Leute mit Kapuzen und Kreide an den Ärmeln.} #sprecher:erzaehler #schwenk:18,12
 -> mo
 
 === ausgang ===

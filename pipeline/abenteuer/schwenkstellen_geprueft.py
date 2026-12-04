@@ -34,6 +34,9 @@ EINZELN: dict[str, str] = {
     "maple-falls-wohnzimmer:Hector hält das Set ins Licht": "Die Kamera steht bei Hector.",
     "maple-falls-wohnzimmer:Die Pommes kommen. Hector bleibt am Tisch stehen": "Hector steht am "
     "Tisch des Helden; die Kamera ist dort.",
+    "desert-springs-aussen:Die Straße flimmert. Nach einer Stunde": "Steht unter dem Szenenbild "
+    "wuestenhighway (ab „Ambrose ist leichter seit dem Canyon“ bis zum Knotenende); die Karte ist nicht "
+    "zu sehen, das Werkzeug wertet nur die Zeile mit der Marke als Bild.",
 }
 
 # Gründe der Gruppen der Inventur vom 3.12.2026.
@@ -86,6 +89,16 @@ GRUENDE: dict[str, str] = {
     "kurz": (
         "Kurze Regung neben dem Gespräch; Slick spricht gleich weiter, ein Schwenk hin und zurück störte."
     ),
+    # Stellen „verlegen“ (Übergangsdialog vor dem Wechsel), angesehen am 4.12.2026: Verlegt sind die
+    # Glasbrücke und der Weg zur Hochebene (`nachher` in orte.json); die übrigen bleiben vor dem Wechsel.
+    "aufbruch": (
+        "Kurze Zeile beim Aufbruch, bevor die Karte wechselt: nennt den Weg und sein Ziel, beschreibt "
+        "nichts, was auf der Zielkarte zu zeigen wäre; den Ort zeigt dort die Ankunft."
+    ),
+    "gesperrt": (
+        "Der Übergang ist zu (Tür, Gitter, Schloss, Stamm, Wegsperre): Die Zeile sagt, warum es nicht "
+        "weitergeht. Die Karte wechselt nicht, der Held steht vor dem, was die Zeile beschreibt."
+    ),
 }
 
 # Stellen je Grund: „Datei:Zeilenanfang“ (eng gesetzt, sonst würde die Datei zu lang).
@@ -133,7 +146,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "ironwood-kantine:Big Joe steckt dir die", "ironwood-kantine:Big Joe sitzt auf einem Stuhl",
         "ironwood-kantine:Big Joe zieht einen", "ironwood-kantine:{kaufGesehen:Big Joe holt",
         "ironwood-museum:Über der Tür ein handgemaltes", "ironwood-museum:Mr. Teague ist da. Achtzig,",
-        "ironwood-museum:Die Postsäcke liegen in der", "ironwood-museum:Mr. Teague löst das Wachs mit",
+        "ironwood-museum:Die Postsäcke liegen in der",
         "ironwood-museum:Mr. Teague sieht dich über", "lockport-aussen:Ein Tau nach dem anderen, und",
         "lockport-aussen:Henriks Boot liegt kieloben", "maple-falls-aussen:Juno sitzt schon auf dem",
         "maple-falls-aussen:Lily sieht dich an, als", "maple-falls-aussen:Auf dem zweiten Stuhl sitzt",
@@ -224,6 +237,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "summit-city-aussen:Sol schiebt den Drachen neben",
     ),
     "am ausloeser": (
+        "riverton-aussen:Die Tür des Wohnwagens steht",
         "capital-arena-aussen:Die breite Treppe vor der", "capital-arena-aussen:Auf der Treppe vor der Arena",
         "cedar-creek-aussen:Der Bücherbasar der", "cedar-creek-aussen:Auf einem Tisch neben der",
         "cedar-creek-aussen:Im Schilf am Steg glänzt", "cedar-creek-aussen:Der Steg liegt still in der",
@@ -241,7 +255,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "capital-arena-halle:Ambrose steht an der Bande", "capital-arena-halle:Einen Turm, und ein Feld",
         "capital-arena-halle:{zugerratenTurm:Ambrose sieht",
         'capital-arena-ubahnhof:"remis": {rv_Er} hält dir die',
-        "capital-arena-ubahnhof:{moGetroffen:An den drei", "cedar-creek-aussen:Die Zwillinge sitzen noch auf",
+        "cedar-creek-aussen:Die Zwillinge sitzen noch auf",
         "cedar-creek-bibliothek:Stille. Die Uhr tickt.", "desert-springs-garage:Gegen einen Läufer und einen",
         "ghost-town-saloon:Ein Turm gegen zwei Springer.", "ghost-town-saloon:{rv_Sein}e Springer decken",
         "ironwood-aussen:Am Güterbahnhof sitzt ein", "ironwood-aussen:Das Kreidebrett ist halb",
@@ -271,6 +285,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "maple-falls-dachboden:Du hörst den Wasserfall noch",
     ),
     "anderer ort": (
+        "weg-ironwood-silicon:Du denkst an eine andere Brücke",
         "capital-arena-aussen:Dann lacht er, laut, von ganz", "cedar-creek-aussen:Unten im Archiv der",
         "crossroads-raststaette:König der Hügel, von Abe am",
         "crossroads-raststaette:Königsrennen, von Earl am",
@@ -288,6 +303,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "summit-city-bergladen:Auf der Theke steht eine",
     ),
     "raum": (
+        "weg-ironwood-silicon:Glas unter den Schuhen. Zwölf", "weg-ironwood-silicon:Die Brücke ist aus Glas.",
         "capital-arena-halle:In der Halle hält jemand die", "capital-arena-halle:Ein Raunen geht durch die",
         "capital-arena-halle:{rivale} legt {rv_sein}en", "cedar-creek-bibliothek:In der Bibliothek flüstert",
         "cedar-creek-bibliothek:Coach Delgado pfeift. In der",
@@ -299,6 +315,8 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "summit-city-huette:{rivale} klatscht, allein,",
     ),
     "erzaehlt": (
+        "cedar-creek-aussen:Es ist Oktober geworden. Ihr", "maple-falls-park:Juno geht neben dir her, den",
+        "maple-falls-park:Juno wartet am Ortsschild. Zwei",
         "capital-arena-halle:Hinter der Halle ist ein", "capital-arena-halle:Als die Halle leer wird,",
         "cedar-creek-aussen:Erst auf dem Weg zum Steg,", "ghost-town-saloon:In der Nacht schlaft ihr im",
         "ironwood-aussen:Im Dezember, auf der Treppe", "maple-falls-park:Ihr geht ein Stück am Teich",
@@ -323,6 +341,19 @@ STELLEN: dict[str, tuple[str, ...]] = {
     ),
     "kurz": (
         "riverton-pavillon:Ein Murmeln geht durch die",
+    ),
+    "aufbruch": (
+        "capital-arena-aussen:Der Weg führt zurück zum", "port-delacroix-aussen:Zurück auf den Deichweg",
+        "port-delacroix-aussen:Am Bahnhof wartet der Wüstenzug", "silicon-bay-aussen:Die Glasbrücke führt",
+        "weg-delacroix-desert:Der Pfad führt zurück zum", "weg-ironwood-silicon:An der Raststätte wartet",
+        "weg-silicon-delacroix:Die Fähre legt bald wieder", "weg-summit-crossroads:Der Steg führt zurück,",
+    ),
+    "gesperrt": (
+        "capital-arena-innenstadt:Das Rollgitter ist zu", "lockport-aussen:Das Geländer des Stegs liegt",
+        "maple-falls-park:Hinter der Brücke liegt eine", "port-delacroix-aussen:Am Bahnhof steht ein Zug",
+        "riverton-aussen:Ein Wohnwagen am Fluss, ein", "riverton-aussen:Slick ist noch drüben im",
+        "riverton-aussen:Ein Holzschuppen hinter der", "silicon-bay-aussen:Am Kai liegt eine Fähre nach",
+        "weg-desert-summit:Eine schmale Tür an der Seite", "weg-desert-summit:Hinter der Tankstelle liegt",
     ),
 }
 # fmt: on

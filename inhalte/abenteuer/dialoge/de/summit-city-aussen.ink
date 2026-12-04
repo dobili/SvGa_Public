@@ -289,7 +289,7 @@ Die Bergstraße windet sich hinunter, Richtung Wüste. #sprecher:erzaehler
 === weg_hochebene ===
 // Seit dem 15.11.2026 beginnt der Weg zur Hochebene am Westrand der Alm statt an der Bergstraße
 // (Weltpuzzle: der Abzweig kreuzte sonst den Weg zu den Geysiren).
-Am Westrand der Alm wird das Pflaster zu Schotter. Ein Schild: „Hochebene. Schule und Werkstatt, 3 Meilen.“ #sprecher:erzaehler
+Am Westrand der Alm wird das Pflaster zu Schotter. Ein Schild: „Hochebene. Schule und Werkstatt, 3 Meilen.“ #sprecher:erzaehler #schwenk:schildSchule
 Rote Felstürme, und darüber kreisen Falken. #sprecher:erzaehler
 -> END
 

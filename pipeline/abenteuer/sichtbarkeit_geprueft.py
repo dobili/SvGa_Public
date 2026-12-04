@@ -29,6 +29,10 @@ GEPRUEFT: dict[str, str] = {
     "ausser_sicht:mutter:ironwood-kantine.mama_karte@ironwood.kantine": NACH_PARTIE_KANTINE,
     "naehe:mutter:ironwood-kantine.mama_karte@ironwood.kantine": NACH_PARTIE_KANTINE,
     "ausser_sicht:mutter:ironwood-kantine.mama_alltag@ironwood.kantine": NACH_PARTIE_KANTINE,
+    "ausser_sicht_quer:mutter:ironwood-kantine.mama_nach_partie@ironwood.kantine": NACH_PARTIE_KANTINE,
+    "ausser_sicht_quer:mutter:ironwood-kantine.heft_satz@ironwood.kantine": NACH_PARTIE_KANTINE,
+    "ausser_sicht_quer:mutter:ironwood-kantine.mama_karte@ironwood.kantine": NACH_PARTIE_KANTINE,
+    "ausser_sicht_quer:mutter:ironwood-kantine.mama_alltag@ironwood.kantine": NACH_PARTIE_KANTINE,
     "ausser_sicht:victor:maple-falls-clubraum.victor_trifft@mapleFalls.clubraum": (
         "victor_trifft läuft nur vom Coach aus (Held beim Coach, {rivale} kommt auf 13,6, im Bild); "
         "vom Dialog Hales aus ist der Knoten vor victorGesehen nicht erreichbar"
@@ -37,11 +41,20 @@ GEPRUEFT: dict[str, str] = {
         "victor_trifft läuft nur vom Coach aus: Hale und {rivale} warten bis victorGesehen unsichtbar "
         "in der Tür (auftritt.wartet), ihr eigener Dialog ist vorher nicht erreichbar"
     ),
+    "ausser_sicht_quer:coachDelgado:maple-falls-clubraum.victor_trifft@mapleFalls.clubraum": (
+        "Wie ausser_sicht: victor_trifft läuft nur vom Coach aus, der Held steht dann beim Coach"
+    ),
     "ausser_sicht:victor:maple-falls-clubraum.victor_weg@mapleFalls.clubraum": (
         "Die Zeile erzählt, dass {rivale} gegangen ist (kenntHale, victorClub steht nicht mehr da)"
     ),
+    "ausser_sicht_quer:victor:maple-falls-clubraum.victor_weg@mapleFalls.clubraum": (
+        "Wie ausser_sicht: Die Zeile erzählt, dass {rivale} gegangen ist"
+    ),
     "ausser_sicht:juno:maple-falls-park.bushaltestelle@mapleFalls.park": (
         "Hinweis, wo Juno wartet (an der Landstraße, dort steht junoLandstrasse); sie handelt hier nicht"
+    ),
+    "ausser_sicht_quer:juno:maple-falls-park.bushaltestelle@mapleFalls.park": (
+        "Wie ausser_sicht: Hinweis, wo Juno wartet; sie handelt hier nicht"
     ),
     "ausser_sicht:ezra:pinewood-camp-aussen.lagerfeuer_abend@pinewoodCamp.aussen": (
         "Ezra steht vier Felder neben dem Feuer am Bildrand (halb im Bild) und ruft über das Feuer"
@@ -51,6 +64,9 @@ GEPRUEFT: dict[str, str] = {
     ),
     "ausser_sicht:harlan:riverton-bahnhofshalle.harlan_erstes_treffen@riverton.bahnhofshalle": (
         "„Der Mann vom Zeitungsstand“ ist Pops, nicht Harlan; die Kamera schwenkt zu Pops"
+    ),
+    "ausser_sicht_quer:harlan:riverton-bahnhofshalle.harlan_erstes_treffen@riverton.bahnhofshalle": (
+        "Wie ausser_sicht: „Der Mann vom Zeitungsstand“ ist Pops, die Kamera schwenkt zu Pops"
     ),
 }
 

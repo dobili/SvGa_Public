@@ -10,6 +10,16 @@ nennt den Vorschlag (Bericht docs/spiel/auftraege/anwesenheit_25-11.md).
 # bleibt, wo sie ist (28.11.2026 angesehen).
 HINWEIS = "Hinweis auf ein Gebäude nebenan (Einladung, Blick, Auskunft); die Szene bleibt hier"
 
+# Übergang weiterGlasbruecke mit `nachher` (4.12.2026, Schwenkstellen „verlegen“): Der Dialog läuft
+# nach dem Wechsel auf der Brücke, aber nur, wenn die Bedingung des Übergangs gilt (eingang.ts,
+# ankunftNachher). Solange das Testteam sperrt (S16), gilt sie nicht: Dann läuft er vorher an der
+# Raststätte und leitet ins Gespräch mit dem Testteam, das dort steht. Die Prüfung kennt nur die
+# Brücke als Ort des Dialogs.
+GLASBRUECKE = (
+    "Läuft nur vor dem Wechsel an der Raststätte (Bedingung des Übergangs weiterGlasbruecke gilt nicht, "
+    "solange das Testteam sperrt); dort steht das Testteam"
+)
+
 GEPRUEFT: dict[str, str] = {
     "ort:Dachboden:maple-falls-wohnzimmer.ankunft@mapleFalls.wohnzimmer": (
         "Mama erzählt vom Dachboden oben; die Szene spielt im Wohnzimmer, kein Schauplatzwechsel"
@@ -81,6 +91,17 @@ GEPRUEFT: dict[str, str] = {
         "Z-1 ist der Greifarm-Automat an der Tankstelle (Möbel cp8Greifarm, Auslöser greifarm); "
         "er zeigt seinen Satz auf der Anzeige"
     ),
+} | {
+    f"{pruefung}:{figur}:weg-ironwood-silicon.{knoten}@wegIronwoodSilicon.glasbruecke": GLASBRUECKE
+    for pruefung, figur, knoten in (
+        ("sprecher", "zoe", "testteam_bruecke"),
+        ("sprecher", "imani", "testteam_bruecke"),
+        ("sprecher", "zoe", "testteam_bruecke_offen"),
+        ("genannt", "zoe", "testteam_bruecke_genug"),
+        ("sprecher", "zoe", "testteam_bruecke_genug"),
+        ("sprecher", "imani", "testteam_bruecke_durch"),
+        ("sprecher", "zoe", "testteam_bruecke_niederlage"),
+    )
 }
 
 # Abhilfe braucht ein Bild oder eine Karte, die es noch nicht gibt (28.11.2026).

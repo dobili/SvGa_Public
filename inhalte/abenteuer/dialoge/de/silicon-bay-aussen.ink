@@ -345,7 +345,7 @@ Zum ersten Mal, seit du die Decke weggezogen hast, fühlst du dich allein. #spre
     Der Fährmann winkt dich an Bord. Seit du die Nadel hast, fährt er für dich jeden Tag. #sprecher:erzaehler
     -> END
 }
-Am Fährhäuschen hängt ein Fahrplan: „Pelikaninsel. Sonntags.“ Der Fährmann flickt ein Tau und schaut nicht auf. #sprecher:erzaehler
+Am Fährhäuschen hängt ein Fahrplan: „Pelikaninsel. Sonntags.“ Der Fährmann flickt ein Tau und schaut nicht auf. #sprecher:erzaehler #schwenk:49,32
 Heute ist nicht Sonntag. Unter der Woche fahr ich nur Leute, die man hier kennt. #sprecher:faehrmann #stimmung:nachdenklich
 Hol dir die Nadel im Club, dann kennt man dich. #sprecher:faehrmann #stimmung:nachdenklich
 -> END

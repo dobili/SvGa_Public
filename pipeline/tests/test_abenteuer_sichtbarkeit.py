@@ -2,8 +2,8 @@
 
 Warum: Befunde des Autors (28.11.2026): Juno umarmte den Helden nach dem Sieg gegen den Coach und
 stand nicht im Bild; Hale gab jedem die Hand, ohne im Bild zu sein. Wer spricht oder handelt, steht
-im Hochformat im Ausschnitt der Kamera, wer dich berührt, steht bei dir. Jeder Fund ist behoben oder
-steht mit Grund in sichtbarkeit_geprueft.py: „0 offen“.
+im Hochformat und (seit 4.12.2026) im Querformat im Ausschnitt der Kamera, wer dich berührt, steht
+bei dir. Jeder Fund ist behoben oder steht mit Grund in sichtbarkeit_geprueft.py: „0 offen“.
 """
 
 from pathlib import Path
@@ -19,6 +19,12 @@ def test_keine_offenen_funde():
     """Hochformat und Nähe: jede Stelle behoben oder mit Grund eingetragen."""
     offen = [sichtbarkeit.zeile_fuer(f, o) for f, o in offene(funde())]
     assert offen == [], "beheben oder in sichtbarkeit_geprueft.py:\n" + "\n".join(offen)
+
+
+def test_keine_offenen_funde_quer():
+    """Querformat (844 × 390, seit 4.12.2026 im Dauertest): jede Stelle behoben oder mit Grund."""
+    offen = [sichtbarkeit.zeile_fuer(f, o) for f, o in offene(funde(), quer=True)]
+    assert offen == [], "beheben (#schwenk, #gehe) oder in sichtbarkeit_geprueft.py:\n" + "\n".join(offen)
 
 
 def test_eintraege_gibt_es_noch():

@@ -16,8 +16,9 @@ Sprecher (``#sprecher``), in Erzählzeilen die Figur, deren Name am Satzanfang s
 „Er“, „Sie“, „Der Mann“ … die zuletzt genannte. Begleiter (sie folgen dem Helden), Ambrose, Held
 und Erzähler sind ausgenommen, Erinnerungen ebenso. Zwei Befunde:
 
-- **ausser_sicht** (Hochformat 390 × 844, maßgeblich) und **ausser_sicht_quer** (844 × 390, nur
-  Bericht): Die Figur spricht oder handelt, steht aber in keiner möglichen Lage im Ausschnitt.
+- **ausser_sicht** (Hochformat 390 × 844, maßgeblich) und **ausser_sicht_quer** (844 × 390, seit
+  4.12.2026 ebenfalls im Dauertest): Die Figur spricht oder handelt, steht aber in keiner möglichen
+  Lage im Ausschnitt.
 - **naehe**: Eine Erzählzeile beschreibt Körperkontakt oder Nähe (umarmt, gibt die Hand, klopft auf
   die Schulter, flüstert, steckt dir … an, reicht dir, zeigt dir …), und die Figur steht mehr als
   NAEHE_FELDER Felder vom Helden entfernt.

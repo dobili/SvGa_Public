@@ -110,7 +110,7 @@ def test_odette_zaehlt_funde_statt_zaehler():
 def test_odette_nennt_fehlendes_versteck():
     alle = {"gefunden" + _gross(f): True for f in _figurenfunde()}
     text = _odette({**alle, "gefundenFinchTurmB": False, "odetteGetroffen": True})
-    assert "14 von fünfzehn" in text
+    assert "14 von 15" in text
     assert "Hochebene" in text
 
 

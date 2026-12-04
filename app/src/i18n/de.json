@@ -5920,5 +5920,6 @@
   "abenteuer.admin.titel": "Chessfare",
   "abenteuer.admin.erklaerung": "Das Spiel zum Buch. Beim ersten Öffnen wird es einmal heruntergeladen (mit Maia), danach steht es auch auf „Spielen“.",
   "abenteuer.admin.knopf": "Spiel öffnen",
-  "abenteuer.neuerStand": "Es gibt eine neue Version des Spiels. Sie wird jetzt geladen; dein Spielstand bleibt erhalten."
+  "abenteuer.neuerStand": "Es gibt eine neue Version des Spiels. Sie wird jetzt geladen; dein Spielstand bleibt erhalten.",
+  "app.nachladen": "Wird geladen …"
 }

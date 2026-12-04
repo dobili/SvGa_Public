@@ -39,17 +39,21 @@ import {
 
 // Bildschirme des Schach-Abenteuers nur nachgeladen: kein Spielcode im Startpfad der Buch-Fassung
 // (app/nachladen.tsx, bau/startpfad.ts, Auftrag 4.12.2026).
-const AbenteuerAnsicht = nachgeladen(() =>
-  import("../abenteuer/anbindung/AbenteuerAnsicht").then((m) => m.AbenteuerAnsicht),
+const AbenteuerAnsicht = nachgeladen(
+  () => import("../abenteuer/anbindung/AbenteuerAnsicht").then((m) => m.AbenteuerAnsicht),
+  true,
 );
-const AufgabenAnsicht = nachgeladen(() =>
-  import("../abenteuer/anbindung/AufgabenAnsicht").then((m) => m.AufgabenAnsicht),
+const AufgabenAnsicht = nachgeladen(
+  () => import("../abenteuer/anbindung/AufgabenAnsicht").then((m) => m.AufgabenAnsicht),
+  true,
 );
-const PartieHuelle = nachgeladen(() =>
-  import("../abenteuer/anbindung/PartieHuelle").then((m) => m.PartieHuelle),
+const PartieHuelle = nachgeladen(
+  () => import("../abenteuer/anbindung/PartieHuelle").then((m) => m.PartieHuelle),
+  true,
 );
-const Besprechung = nachgeladen(() =>
-  import("../abenteuer/anbindung/Besprechung").then((m) => m.Besprechung),
+const Besprechung = nachgeladen(
+  () => import("../abenteuer/anbindung/Besprechung").then((m) => m.Besprechung),
+  true,
 );
 
 /** Ein Bildschirm eines Pakets. */

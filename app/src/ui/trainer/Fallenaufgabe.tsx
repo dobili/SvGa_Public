@@ -45,11 +45,30 @@ const MATT_AB_BAUERN = 50;
 /** Das Angebot vor der Entscheidung: ohne „+“, „#“, „!“ oder „?“, die die Antwort verraten (R31). */
 const angebotszug = (san: string) => buchzug(ohneZugzeichen(san));
 
-/** Herkunft: Fallencheck des Buches oder Lichess-Aufgabe. */
-function herkunftstext(aufgabe: Aufgabe): string {
+/** Prozent ohne Nachkommastellen (Anteil 0 bis 1 → „45“). */
+const PROZENT = 100;
+/** Die Bänder des Praxisbuchs sind 200 Elo breit (1000 heißt 1000 bis 1199). */
+const BANDBREITE = 200;
+
+/**
+ * Herkunft: Fallencheck des Buches, Lichess-Aufgabe oder Praxisfalle (Q3-2). Bei der Praxisfalle
+ * steht erst nach der Entscheidung, wie viele Spieler welcher Stärke hier nehmen, und ob das
+ * Fallenkabinett (Kapitel 4) die Stellung schon zeigt; vorher nur „Lichess-Datenbank“, denn
+ * jede Praxisfalle ist eine Falle, und die Herkunft soll die Antwort nicht verraten.
+ */
+function herkunftstext(aufgabe: Aufgabe, entschieden: boolean): string {
   const h = aufgabe.herkunft;
   if (h.quelle === "buch")
     return t("fallentrainer.ausBuch", { nummer: h.abbildung, name: h.fallencheck ?? "" });
+  if (h.quelle === "praxis") {
+    if (!entschieden) return t("fallentrainer.ausLichessPartien");
+    const text = t("fallentrainer.ausPraxis", {
+      anteil: Math.round(h.anteil * PROZENT),
+      von: h.band,
+      bis: h.band + BANDBREITE - 1,
+    });
+    return h.imBuch ? `${text} ${t("fallentrainer.auchImBuch", { nummer: h.imBuch })}` : text;
+  }
   return t("taktiktrainer.ausLichess", { wertung: h.wertung });
 }
 
@@ -160,7 +179,7 @@ export function Fallenaufgabe({ aufgabe, runde }: { aufgabe: Aufgabe; runde: Run
     ? t("wenigertext.werkzeug.falle.amZug", { farbe })
     : [
         t("wenigertext.werkzeug.falle.amZug", { farbe }),
-        herkunftstext(aufgabe),
+        herkunftstext(aufgabe, entschieden),
         t("taktiktrainer.stufe", { stufe: aufgabe.schwierigkeit }),
       ].join(" · ");
   return (

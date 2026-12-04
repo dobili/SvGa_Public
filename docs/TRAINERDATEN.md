@@ -119,6 +119,9 @@ dem Schlag und der besten Antwort) und mindestens 0,8 im Minus; **Geschenk** = h
 hinter dem besten Zug und nicht im Minus. Lichess-Fallen nur aus Aufgaben ohne „crushing“ und
 Mattthema, und nur, wenn der Köder-Zug das Angebot erst geschaffen hat (`falle.neues_angebot`).
 Buchquellen in `falle_buch.py`. Lauf in vier Teilen: `--teil i/4`, dann `--zusammen`.
+Dazu die Praxisfallen (Herkunft `praxis`, Q3-2): Köderzüge aus dem Praxisbuch, auf die Spieler von
+600 bis 1799 häufig mit einem verlierenden Schlag antworten (`python -m pipeline.trainer.falle_praxis`,
+Schwellen unter `massstab.praxis`); `falle.py` behält sie beim Neubau.
 
 137 Aufgaben: 17 aus dem Buch (12 Fallenchecks, 5 aus den Zugfolgen der Kapitel 2 und 3), 120 aus der Lichess-Datenbank; `python -m pipeline.trainer.falle
 --lichess <Stichprobe> --je-stufe 12` (Dauer etwa zwei Stunden, die Engine siebt dreimal so viele

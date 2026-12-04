@@ -135,6 +135,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_mats_partie ===
 ~ spieltBotMats = true
+~ ausgangHerausfordererMats = ""
 ~ beginnePartie("herausforderer.mats")
 -> END
 
@@ -221,6 +222,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_opa_walter_partie ===
 ~ spieltBotOpaWalter = true
+~ ausgangHerausfordererOpaWalter = ""
 ~ beginnePartie("herausforderer.opaWalter")
 -> END
 
@@ -306,6 +308,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_fm_duarte_partie ===
 ~ spieltBotFmDuarte = true
+~ ausgangHerausfordererFmDuarte = ""
 ~ beginnePartie("herausforderer.fmDuarte")
 -> END
 
@@ -391,6 +394,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_gm_ivanova_partie ===
 ~ spieltBotGmIvanova = true
+~ ausgangHerausfordererGmIvanova = ""
 ~ beginnePartie("herausforderer.gmIvanova")
 -> END
 
@@ -476,6 +480,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_im_kraft_partie ===
 ~ spieltBotImKraft = true
+~ ausgangHerausfordererImKraft = ""
 ~ beginnePartie("herausforderer.imKraft")
 -> END
 
@@ -561,6 +566,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_frau_hoffmann_partie ===
 ~ spieltBotFrauHoffmann = true
+~ ausgangHerausfordererFrauHoffmann = ""
 ~ beginnePartie("herausforderer.frauHoffmann")
 -> END
 
@@ -647,6 +653,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_gm_berglund_partie ===
 ~ spieltBotGmBerglund = true
+~ ausgangHerausfordererGmBerglund = ""
 ~ beginnePartie("herausforderer.gmBerglund")
 -> END
 
@@ -732,6 +739,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_wim_okafor_partie ===
 ~ spieltBotWimOkafor = true
+~ ausgangHerausfordererWimOkafor = ""
 ~ beginnePartie("herausforderer.wimOkafor")
 -> END
 

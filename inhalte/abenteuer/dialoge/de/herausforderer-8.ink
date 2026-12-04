@@ -143,6 +143,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_gm_novak_partie ===
 ~ spieltBotGmNovak = true
+~ ausgangHerausfordererGmNovak = ""
 ~ beginnePartie("herausforderer.gmNovak")
 -> END
 
@@ -228,6 +229,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_trainer_maier_partie ===
 ~ spieltBotTrainerMaier = true
+~ ausgangHerausfordererTrainerMaier = ""
 ~ beginnePartie("herausforderer.trainerMaier")
 -> END
 
@@ -313,6 +315,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_gm_okoro_partie ===
 ~ spieltBotGmOkoro = true
+~ ausgangHerausfordererGmOkoro = ""
 ~ beginnePartie("herausforderer.gmOkoro")
 -> END
 
@@ -398,6 +401,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_im_lindgren_partie ===
 ~ spieltBotImLindgren = true
+~ ausgangHerausfordererImLindgren = ""
 ~ beginnePartie("herausforderer.imLindgren")
 -> END
 
@@ -483,6 +487,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_im_becker_partie ===
 ~ spieltBotImBecker = true
+~ ausgangHerausfordererImBecker = ""
 ~ beginnePartie("herausforderer.imBecker")
 -> END
 
@@ -568,6 +573,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_frau_prof_reich_partie ===
 ~ spieltBotFrauProfReich = true
+~ ausgangHerausfordererFrauProfReich = ""
 ~ beginnePartie("herausforderer.frauProfReich")
 -> END
 
@@ -653,6 +659,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_doktor_falk_partie ===
 ~ spieltBotDoktorFalk = true
+~ ausgangHerausfordererDoktorFalk = ""
 ~ beginnePartie("herausforderer.doktorFalk")
 -> END
 
@@ -738,6 +745,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_wgm_tanaka_partie ===
 ~ spieltBotWgmTanaka = true
+~ ausgangHerausfordererWgmTanaka = ""
 ~ beginnePartie("herausforderer.wgmTanaka")
 -> END
 

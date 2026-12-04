@@ -14,11 +14,14 @@ Wasser und Wegen als geglätteten Umriss. Diese Prüfung hält fest, was davon a
    Übergang (Saum aus saum.py, Bruchkante aus strassenart.py, Randkacheln oder weicher Rand).
 3. **Stichweg** (nur als Hinweis, ``--hinweise``): ein Wegende von höchstens ``STICHBREITE``
    Kacheln ohne Tür, Tor, Haus oder Steg davor. Das ist ein Fehler der Szene, nicht des Zeichners.
+   Wegenden mit einem Ziel, das die Prüfung nicht kennt (Zaunlücke, Denkmal, Tunnel), stehen mit
+   Grund in ``treppenrand_stichwege.py``; die übrigen meldet ``--hinweise`` als offen.
 
 Für den Zeichner liefert ``stirnkanten`` die Wegenden, die an Tür oder Tor gerade abschließen.
 
 Ablauf (im Hauptordner): python -m pipeline.abenteuer.treppenrand [--hinweise] [--muster MUSTER]
-Dauertest (pipeline/tests): „0 Befunde“; Ausnahmen mit Grund in ``GEPRUEFT``.
+Dauertest (pipeline/tests): „0 Befunde“; Ausnahmen mit Grund in ``GEPRUEFT``. Stichwege: kein
+offener Hinweis, Zahl höchstens ``treppenrand_stichwege.OBERGRENZE`` (darf nur sinken).
 """
 
 import argparse
@@ -30,6 +33,7 @@ from pipeline.abenteuer.moebelliste import lade_moebel
 from pipeline.abenteuer.randzug import SEITEN, umrisse
 from pipeline.abenteuer.saum import GLEICHER_BELAG, GRUEN, saumart, uebergangsart
 from pipeline.abenteuer.strassenart import RANG
+from pipeline.abenteuer.treppenrand_stichwege import alle_stellen, geprueft
 from pipeline.abenteuer.uferart import bodenart, gezeichnetes_raster, uferbogen, weich
 
 # Ab so vielen Stufen von einer Kachel Höhe hintereinander ist eine Kachelkante eine Treppe.
@@ -211,6 +215,9 @@ def belagkanten(name: str, szene: dict, boeden: dict) -> list[str]:
 KANTENLAGE = {(bis[0] - von[0], bis[1] - von[1]): (nach, von) for nach, (von, bis) in SEITEN.items()}
 
 
+HINWEIS = re.compile(r"^(?P<szene>\S+): Weg „.“ endet bei \((?P<x>\d+), (?P<y>\d+)\)")
+
+
 def stichwege(name: str, szene: dict, moebel: dict, boeden: dict) -> list[str]:
     """Hinweise zu Punkt 3: Wegenden ohne Ziel (Kappe im Rasen); nur Böden mit Randkacheln."""
     zeilen = gezeichnetes_raster(szene)
@@ -229,6 +236,31 @@ def stichwege(name: str, szene: dict, moebel: dict, boeden: dict) -> list[str]:
                 if kappe and lang and not fest and laenge <= STICHBREITE and (feld, nach) not in stirn:
                     hinweise.append(f"{name}: Weg „{zeichen}“ endet bei {feld} ohne Ziel (Kappe im Rasen)")
     return hinweise
+
+
+def stelle(hinweis: str) -> tuple[str, Feld]:
+    """(Szene, Feld) eines Stichweg-Hinweises.
+
+    Beispiel: "lockport-aussen: Weg „e“ endet bei (7, 46) ohne Ziel …" → ("lockport-aussen", (7, 46)).
+    """
+    treffer = HINWEIS.match(hinweis)
+    if treffer is None:
+        raise ValueError(f"kein Stichweg-Hinweis: {hinweis}")
+    return treffer["szene"], (int(treffer["x"]), int(treffer["y"]))
+
+
+def stichwegbilanz(hinweise: list[str]) -> tuple[list[str], list[tuple[str, Feld]]]:
+    """Offene Hinweise (ohne Eintrag in ``treppenrand_stichwege``) und veraltete Einträge.
+
+    Warum: Geprüfte Wegenden (Zaunlücke, Denkmal …) sollen nicht jedes Mal neu auffallen, neue
+    Sackgassen aber schon; ein Eintrag, dessen Hinweis verschwunden ist, gehört gestrichen.
+    Eingabe: Hinweise aus ``alle_befunde(hinweise=True)``. Ausgabe: (offen, veraltet).
+    Beispiel: ein neuer Weg, der vor dem Zaun im Gras endet → offen; nach dem Kürzen des Wegs vor
+    der Bäckerei auf ein anderes Feld → der alte Eintrag ist veraltet.
+    """
+    offen = [h for h in hinweise if not geprueft(*stelle(h))]
+    gemeldet = {stelle(h) for h in hinweise}
+    return offen, sorted(alle_stellen() - gemeldet)
 
 
 def befunde(name: str, szene: dict, boeden: dict) -> list[str]:
@@ -262,10 +294,11 @@ def main() -> None:
     for meldung in meldungen:
         print(f"- {meldung}")
     if wahl.hinweise:
-        offen = alle_befunde(wahl.muster, hinweise=True)
-        for hinweis in offen:
-            print(f"  Hinweis: {hinweis}")
-        print(f"{len(offen)} Hinweise (Stichwege, Sache der Szenen)")
+        alle = alle_befunde(wahl.muster, hinweise=True)
+        offen, _ = stichwegbilanz(alle)
+        for hinweis in alle:
+            print(f"  Hinweis{'' if hinweis in offen else ' (geprüft)'}: {hinweis}")
+        print(f"{len(alle)} Hinweise (Stichwege, Sache der Szenen), davon {len(offen)} offen")
     for szene, grund in sorted(GEPRUEFT.items()):
         print(f"Ausnahme {szene}: {grund}")
     print(f"{len(meldungen)} Befunde")

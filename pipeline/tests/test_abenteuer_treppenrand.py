@@ -5,6 +5,7 @@ gerade Kanten zwischen zwei Belägen.
 """
 
 from pipeline.abenteuer import treppenrand as T
+from pipeline.abenteuer import treppenrand_stichwege as S
 from pipeline.abenteuer.kartenbau import INHALTE, lade
 from pipeline.abenteuer.randzug import umrisse
 from pipeline.abenteuer.saum import uebergangsart
@@ -87,3 +88,19 @@ def test_gerade_kante_ohne_uebergang_ist_ein_befund():
 def test_keine_kacheltreppen_und_keine_nackten_belagkanten():
     # Dauertest über alle Szenen: „0 Befunde“ (Ausnahmen mit Grund in treppenrand.GEPRUEFT).
     assert T.alle_befunde() == []
+
+
+def test_stichwege_geprueft_und_unter_der_obergrenze():
+    # Dauertest Stichwege (Durchsicht 4.12.2026): Jeder Hinweis hat einen Eintrag mit Grund in
+    # treppenrand_stichwege.py, kein Eintrag ist veraltet, die Zahl sinkt nur.
+    hinweise = T.alle_befunde(hinweise=True)
+    offen, veraltet = T.stichwegbilanz(hinweise)
+    assert offen == [], "Sackgasse beheben oder mit Grund in treppenrand_stichwege.py eintragen"
+    assert veraltet == [], "behobene Stellen aus treppenrand_stichwege.py streichen"
+    assert len(hinweise) <= S.OBERGRENZE
+
+
+def test_stelle_eines_hinweises():
+    hinweis = "lockport-aussen: Weg „e“ endet bei (7, 46) ohne Ziel (Kappe im Rasen)"
+    assert T.stelle(hinweis) == ("lockport-aussen", (7, 46))
+    assert T.stichwegbilanz([hinweis.replace("(7, 46)", "(3, 46)")])[0] != []

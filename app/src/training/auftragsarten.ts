@@ -227,8 +227,9 @@ export const AUFTRAGSARTEN: readonly Auftragsart[] = [
     text: "auftrag.text.karten",
     knopf: "auftrag.knopf.karten",
     zaehlt: "karte",
-    waehle: ({ daten, jetzt }) => {
-      const zahl = faellige(daten.karten, jetzt).length;
+    // Mit faelligAnzahl dieselbe Zahl wie die Übersicht (ohne verwaiste Karten, Prüfung 4.12.2026).
+    waehle: ({ daten, jetzt, faelligAnzahl }) => {
+      const zahl = faelligAnzahl ?? faellige(daten.karten, jetzt).length;
       return zahl >= KARTEN_AB ? { anzahl: Math.min(ZIELZAHL.karten, zahl), wert: null } : null;
     },
     ziel: () => ({

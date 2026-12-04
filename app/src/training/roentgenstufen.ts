@@ -12,9 +12,10 @@
  * Buchbezug: Kapitel 1, „Dein eingebauter Fehler-Radar: die Schach-Röntgen-Regel“.
  */
 import type { Kapitel } from "../daten/generiert/kapitel";
+import { ladeIndex, ladeKapitel } from "../daten/laden";
 import type { Knoten } from "../daten/generiert/beispiel";
 import { stellungAusFen } from "../schach/stellung";
-import type { Buchstellung } from "./buchstellungen";
+import { buchstellungenAus, type Buchstellung } from "./buchstellungen";
 import { roentgenaufgabe, SCHRITTE, type Roentgenaufgabe } from "./roentgentrainer";
 import { stellungNach } from "./uebungsaufgabe";
 import { mische, type Zufall } from "./zufall";
@@ -104,4 +105,16 @@ export function roentgenrundeNachStufe(
     if (runde.length >= anzahl) break;
   }
   return runde;
+}
+
+/**
+ * Alle Stellungen des Röntgen-Trainers: Abbildungen und Zugfolgen aller Kapitel.
+ * Warum hier: Der Trainer (ui/trainer/RoentgenBereich.tsx) und die Zählung der fälligen
+ * Wiederholungen (ui/komponenten/training/vorhandeneAufgaben.ts) müssen dieselben Stellungen
+ * kennen; sonst galten Karten aus Zugfolgen in der Übersicht als verwaist (Prüfung 4.12.2026).
+ */
+export async function ladeRoentgenstellungen(): Promise<Buchstellung[]> {
+  const index = await ladeIndex();
+  const kapitel = await Promise.all(index.kapitel.map((k) => ladeKapitel(k.kapitel)));
+  return [...buchstellungenAus(kapitel), ...zugfolgenstellungen(kapitel)];
 }

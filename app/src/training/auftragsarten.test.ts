@@ -107,4 +107,15 @@ describe("Auftragsarten", () => {
     const gesehen = { ...d, fortschritt: { ...d.fortschritt, gesehen: { "1.1": JETZT.toISOString() } } };
     expect(artMit("abbildungen").waehle(wahllage(gesehen))).toEqual({ anzahl: 1, wert: "1.2" });
   });
+
+  it("„karten“ zählt mit faelligAnzahl nur Karten mit Aufgabe (verwaiste nicht, 4.12.2026)", () => {
+    const alt = { kasten: 1, faellig: new Date(2026, 9, 1).toISOString(), verlauf: [] };
+    const karten = { "struktur:weg-1": alt, "struktur:weg-2": alt, "struktur:weg-3": alt };
+    const lage = wahllage({ ...leereDaten(JETZT), karten });
+    // Ohne Zahl der Übersicht (reine Rechnung): alle fälligen Karten.
+    expect(artMit("karten").waehle(lage)).toEqual({ anzahl: 3, wert: null });
+    // Die Übersicht kennt die Aufgaben nicht mehr: kein Auftrag aus verwaisten Karten.
+    expect(artMit("karten").waehle({ ...lage, faelligAnzahl: 0 })).toBeNull();
+    expect(artMit("karten").waehle({ ...lage, faelligAnzahl: 12 })).toEqual({ anzahl: 10, wert: null });
+  });
 });

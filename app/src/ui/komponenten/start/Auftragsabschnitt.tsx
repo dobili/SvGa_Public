@@ -31,6 +31,7 @@ import {
   type Knopfziel,
 } from "../../../training/wochenauftraege";
 import { useDaten } from "../bausteine/useDaten";
+import { useFaelligeUebersicht } from "../training/vorhandeneAufgaben";
 import { useSpielvorbelegung } from "../spielstart/vorbelegung";
 import { Reiterstand } from "./Reiterstand";
 import "../../stil/auftraege.css";
@@ -45,17 +46,25 @@ function auftragstext(zeile: Pick<Auftragszeile, "art" | "auftrag">): string {
   return t(vorlage, { anzahl: auftrag.anzahl, wert: auftrag.wert ?? "", name });
 }
 
-/** Die Lage aus Speicher und Datenverzeichnis; null, solange das Verzeichnis lädt. */
+/**
+ * Die Lage aus Speicher, Datenverzeichnis und fälligen Wiederholungen; null, solange das
+ * Verzeichnis oder die Aufgabendaten der Wiederholung laden.
+ * Warum warten: Die Wahl der Woche wird gespeichert. Mit halb geladenen Daten zählten verwaiste
+ * Karten mit, und der Auftrag „Wiederhole 3 fällige Karten“ entstünde aus Karten, die kein Trainer
+ * mehr anbietet (Prüfung 4.12.2026).
+ */
 function useAuftragslage(): Auftragslage | null {
   const daten = useSpeicher((z) => z.daten);
   const index = useDaten(ladeIndex, "index");
-  if (index.art === "laedt") return null;
+  const { gesamt, geladen } = useFaelligeUebersicht();
+  if (index.art === "laedt" || !geladen) return null;
   const kapitel = index.art === "fertig" ? index.wert.kapitel : KEINE_KAPITEL;
-  return { daten, kapitel, jetzt: new Date() };
+  return { daten, kapitel, jetzt: new Date(), faelligAnzahl: gesamt };
 }
 
 /** Speichert die Wahl der Woche und erledigte Aufträge, sobald sich daran etwas ändert. */
 function useFesthalten(lage: Auftragslage | null): void {
+  const faelligAnzahl = lage?.faelligAnzahl;
   const stand = lage ? auftraegeDerWoche(lage.daten.wochen.auftraege, lage) : null;
   const gespeichert = lage !== null && stand === lage.daten.wochen.auftraege;
   const neu = lage && stand ? neuErledigte(stand, lage.daten).join(",") : "";
@@ -65,17 +74,17 @@ function useFesthalten(lage: Auftragslage | null): void {
     if (woche === "" || (gespeichert && neu === "")) return;
     void aendere((d) => {
       const jetzt = new Date();
-      const aktuell = { daten: d, kapitel, jetzt };
+      const aktuell = { daten: d, kapitel, jetzt, faelligAnzahl };
       return mitAuftraegen(d, auftraegeDerWoche(d.wochen.auftraege, aktuell), jetzt);
     });
-  }, [woche, gespeichert, neu, kapitel]);
+  }, [woche, gespeichert, neu, kapitel, faelligAnzahl]);
 }
 
 /** Tauscht den Auftrag an einer Stelle und speichert. */
-function tausche(stelle: number, kapitel: readonly Kapitelangabe[]): void {
+function tausche(stelle: number, kapitel: readonly Kapitelangabe[], faelligAnzahl?: number): void {
   void aendere((d: Nutzerdaten) => {
     const jetzt = new Date();
-    const lage = { daten: d, kapitel, jetzt };
+    const lage = { daten: d, kapitel, jetzt, faelligAnzahl };
     return mitAuftraegen(
       d,
       mitTausch(auftraegeDerWoche(d.wochen.auftraege, lage), stelle, lage),
@@ -120,7 +129,7 @@ function Knoepfe({
           type="button"
           className="knopf-link"
           aria-label={t("auftrag.tauschenName", { text })}
-          onClick={() => tausche(stelle, lage.kapitel)}
+          onClick={() => tausche(stelle, lage.kapitel, lage.faelligAnzahl)}
         >
           {t("auftrag.tauschen")}
         </button>

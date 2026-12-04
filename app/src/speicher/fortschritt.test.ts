@@ -118,6 +118,21 @@ describe("Fortschritt", () => {
     const richtig = notiereTrainerantwort(falsch, karte, true, DANN);
     expect(richtig.karten[karte]?.kasten).toBe(2);
   });
+
+  it("T1 (4.12.2026): nur eine fällige Karte zählt als Wiederholung, eine nicht fällige rückt nicht vor", () => {
+    const karte = trainerkarte("taktik", "taktik-b-7.6");
+    const tag = ERST.toISOString().slice(0, "JJJJ-MM-TT".length);
+    let d = notiereTrainerantwort(leereDaten(ERST), karte, false, ERST);
+    // Viermal am selben Tag richtig: noch nicht fällig, also Kasten 1 und keine „karte“.
+    for (let i = 0; i < 4; i++) d = notiereTrainerantwort(d, karte, true, ERST);
+    expect(d.karten[karte]?.kasten).toBe(1);
+    expect(d.aktivitaet[tag]?.karte).toBeUndefined();
+    // Am nächsten Tag fällig: rückt vor und zählt.
+    const dann = notiereTrainerantwort(d, karte, true, DANN);
+    expect(dann.karten[karte]?.kasten).toBe(2);
+    const dannTag = DANN.toISOString().slice(0, "JJJJ-MM-TT".length);
+    expect(dann.aktivitaet[dannTag]?.karte).toBe(1);
+  });
 });
 
 describe("Warum-Fragen im Fortschritt (0.2.99)", () => {

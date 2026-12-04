@@ -6,8 +6,8 @@
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { BOGEN_RAND, baueMoebelboegen, packeRegal } from "../../../skripte/moebelboegen.mjs";
-import { moebelJeOrt } from "../../../skripte/abenteuerpaket-moebel.mjs";
-import { bildquelle, lageFuer, teileJeTextur, type Moebel } from "../oberwelt/moebel";
+import { mitFeinheit, moebelJeOrt } from "../../../skripte/abenteuerpaket-moebel.mjs";
+import { bildquelle, feinheit, lageFuer, teileJeTextur, type Moebel } from "../oberwelt/moebel";
 
 /** Ein einfarbiges PNG. */
 function flaeche(breite: number, hoehe: number, rot: number): Promise<Buffer> {
@@ -175,5 +175,31 @@ describe("Möbelbögen je Ort", () => {
     expect(lageFuer(angabe, "riverton")).toEqual({ bogen: "riverton-1", rahmen: [19, 1, 16, 16] });
     expect(lageFuer(angabe, "cedarCreek").bogen).toBe("mapleFalls-1");
     expect(lageFuer(angabe).bogen).toBe("mapleFalls-1");
+  });
+});
+
+describe("Möbel in doppelter Auflösung (Fahrrad, Wunsch des Autors 4.12.2026)", () => {
+  const fahrrad = {
+    quelle: "spiel/eigene/fahrrad_steht_klein.png",
+    quelle_fein: "spiel/eigene/fahrrad_steht_fein.png",
+    fein: 2,
+    breite: 32,
+    hoehe: 16,
+  };
+
+  it("behält fein nur, wenn die feine Fassung im Bogen liegt", () => {
+    expect(mitFeinheit(fahrrad, true)).toEqual({
+      quelle: fahrrad.quelle,
+      fein: 2,
+      breite: 32,
+      hoehe: 16,
+    });
+    expect(mitFeinheit(fahrrad, false)).toEqual({ quelle: fahrrad.quelle, breite: 32, hoehe: 16 });
+  });
+
+  it("liest die Feinheit, sonst 1", () => {
+    expect(feinheit({ fein: 2 })).toBe(2);
+    expect(feinheit({})).toBe(1);
+    expect(feinheit({ fein: 0 })).toBe(1);
   });
 });

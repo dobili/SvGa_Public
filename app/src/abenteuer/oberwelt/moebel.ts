@@ -28,6 +28,13 @@ import type { Moebelform } from "./moebelform";
 /** Eine Angabe aus daten/moebel.json im Paket. */
 export interface Moebelangabe {
   readonly quelle: string;
+  /**
+   * Bildpunkte je Spielpixel im Bogen (Katalogfeld `quelle_fein`, Wunsch des Autors 4.12.2026):
+   * 2 heißt, das Bild liegt in doppelter Auflösung vor und wird halb so groß gezeichnet, damit ein
+   * kleines Ding wie das Fahrrad seine Einzelheiten behält. Maße, Masken und Tiefe bleiben in
+   * Spielpixeln. Fehlt bei 1.
+   */
+  readonly fein?: number;
   /** Vordergrund eines Sitz- oder Liegemöbels über der Figur (vordergrund.ts): ab, kopf. */
   readonly vordergrund?: { readonly ab?: number; readonly kopf?: number };
   readonly breite: number;
@@ -100,6 +107,11 @@ export interface Moebel {
   readonly kollision?: boolean;
   /** Deckkraft 0,25 bis 1 (Karteneditor 1.5, Eigenschaft `deckkraft`); fehlt bei voller Deckkraft. */
   readonly deckkraft?: number;
+}
+
+/** Bildpunkte je Spielpixel eines Möbels (moebel.json `fein`), sonst 1. */
+export function feinheit(angabe: { readonly fein?: number }): number {
+  return typeof angabe.fein === "number" && angabe.fein > 0 ? angabe.fein : 1;
 }
 
 let angaben: Promise<Readonly<Record<string, Moebelangabe>>> | null = null;
@@ -200,9 +212,18 @@ export function richteMoebelrahmenEin(szene: Phaser.Scene, moebel: readonly Moeb
     const name = rahmenname(m);
     if (!z || !name || textur.has(name)) continue;
     const basis = textur.get(m.rahmen ? m.name : undefined);
-    const breite = Math.max(1, basis.cutWidth - z[0] - z[2]);
-    const hoehe = Math.max(1, basis.cutHeight - z[1] - z[3]);
-    textur.add(name, basis.sourceIndex, basis.cutX + z[0], basis.cutY + z[1], breite, hoehe);
+    // Zuschnitt in Spielpixeln, der Rahmen in Bildpunkten des Bogens (fein)
+    const f = feinheit(m.angabe);
+    const breite = Math.max(1, basis.cutWidth - f * (z[0] + z[2]));
+    const hoehe = Math.max(1, basis.cutHeight - f * (z[1] + z[3]));
+    textur.add(
+      name,
+      basis.sourceIndex,
+      basis.cutX + f * z[0],
+      basis.cutY + f * z[1],
+      breite,
+      hoehe,
+    );
   }
 }
 
@@ -242,17 +263,20 @@ export function stelleMoebelAuf(
     const [erstes, ...weitere] = bildteile(m, kachel);
     const bild = szene.add.image(m.x, m.y, m.schluessel, rahmenname(m));
     bild.setOrigin(0, 0);
+    const fein = feinheit(m.angabe);
+    if (fein !== 1) bild.setScale(1 / fein);
     if (erstes && !erstes.ganz) {
       // Teilbereiche (teilbereiche.ts): je Teil ein beschnittenes Bild mit eigener Tiefe; nur
       // ungeformt, deshalb ohne Ursprung, Maßstab und Spiegeln.
       const a = erstes.ausschnitt;
-      bild.setCrop(a.x, a.y, a.breite, a.hoehe).setDepth(erstes.tiefe);
+      bild.setCrop(a.x * fein, a.y * fein, a.breite * fein, a.hoehe * fein).setDepth(erstes.tiefe);
       for (const t of weitere) {
         const s = t.ausschnitt;
         szene.add
           .image(m.x, m.y, m.schluessel, rahmenname(m))
           .setOrigin(0, 0)
-          .setCrop(s.x, s.y, s.breite, s.hoehe)
+          .setScale(1 / fein)
+          .setCrop(s.x * fein, s.y * fein, s.breite * fein, s.hoehe * fein)
           .setAlpha(m.deckkraft ?? 1)
           .setDepth(t.tiefe);
       }
@@ -262,7 +286,7 @@ export function stelleMoebelAuf(
       // der Zuschnitt steckt schon im Rahmen (richteMoebelrahmenEin).
       bild.setOrigin(0.5, 0.5);
       bild.setPosition(m.x + m.angabe.breite / 2, m.y + m.angabe.hoehe / 2);
-      bild.setScale(m.form.massstab);
+      bild.setScale(m.form.massstab / fein);
       bild.setFlipX(m.form.spiegeln);
       bild.setAngle(m.form.drehung);
     }

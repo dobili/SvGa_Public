@@ -55,7 +55,8 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Spüle ist jetzt ein Spülenschrank aus einem Guss, das Becken verdeckt die Schranktüren nicht
       mehr. (3) Das Tuch auf dem Tisch im Wohnzimmer liegt sichtbar auf dem Tisch, wenn du davor
       stehst, und deckt dich nicht. (4) Maple Falls, Straße: Durch das stehende Fahrrad kommst du
-      nicht mehr hindurch, und beide Räder sind schärfer gezeichnet. **Antwort:** „N2904 ok“ oder
+      nicht mehr hindurch. Beide Räder sind seit 0.3.88 neu von Gemini gezeichnet, in doppelter
+      Auflösung (rotes Stadtrad mit Korb, das zweite liegt kopfüber auf Sattel und Lenker). **Antwort:** „N2904 ok“ oder
       was auffällt.
 - [ ] N2903. **Android-Apps zum Ausprobieren (3.12.2026):** Auf GitHub unter Actions › „Android
       bauen“ › letzter grüner Lauf › Artifacts gibt es jetzt „android-buch-testinstallation“ und

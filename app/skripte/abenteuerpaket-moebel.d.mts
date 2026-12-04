@@ -28,3 +28,9 @@ export function schreibeMoebel(eingaben: {
   readonly schreibe: (pfad: string, inhalt: string | Uint8Array, gruppe: string) => Promise<void>;
   readonly platzhalter: (breite: number, hoehe: number) => Uint8Array;
 }): Promise<{ boegen: number; moebel: number; doppelt: number }>;
+
+/** Angabe für daten/moebel.json: ohne quelle_fein, `fein` nur mit vorhandener feiner Fassung. */
+export function mitFeinheit<T extends { readonly fein?: number; readonly quelle_fein?: string }>(
+  angabe: T,
+  vorhanden: boolean,
+): Omit<T, "quelle_fein">;

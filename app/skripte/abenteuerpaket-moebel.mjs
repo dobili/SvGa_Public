@@ -81,6 +81,11 @@ export function moebelJeOrt(orte, kartentexte, moebel) {
 async function moebelbild(privatWurzel, angabe, platzhalter) {
   // Umgefärbte Fassung zuerst: durchscheinender statt grauer Festschatten (werkzeuge/schatten.py
   // im privaten Repository; Rückmeldung des Autors zum grauen Schleier, 9.11.2026).
+  // Feine Fassung zuerst (Katalogfeld `quelle_fein` mit `fein`, Wunsch des Autors 4.12.2026): das
+  // Bild in doppelter Auflösung, die App zeichnet es halb so groß (moebel.ts, feinheit).
+  if (angabe.quelle_fein && existsSync(join(privatWurzel, angabe.quelle_fein))) {
+    return readFile(join(privatWurzel, angabe.quelle_fein));
+  }
   const umgefaerbt = join(privatWurzel, "spiel/schatten", angabe.quelle);
   const quelle = existsSync(umgefaerbt) ? umgefaerbt : join(privatWurzel, angabe.quelle);
   if (!existsSync(quelle)) return platzhalter(angabe.breite, angabe.hoehe);
@@ -91,6 +96,18 @@ async function moebelbild(privatWurzel, angabe, platzhalter) {
     .extract({ left: links, top: oben, width: rechts - links, height: unten - oben })
     .png()
     .toBuffer();
+}
+
+/**
+ * Die Angabe für daten/moebel.json: ohne `quelle_fein` (Pfad im privaten Paket) und mit `fein`
+ * nur, wenn die feine Fassung im Bogen liegt; sonst zeichnete die App das grobe Bild halb so groß.
+ * Beispiel: { quelle, quelle_fein, fein: 2 } mit vorhanden = false → { quelle }.
+ */
+export function mitFeinheit(angabe, vorhanden) {
+  const rest = { ...angabe };
+  delete rest.quelle_fein;
+  delete rest.fein;
+  return vorhanden && angabe.fein ? { ...rest, fein: angabe.fein } : rest;
 }
 
 /**
@@ -136,7 +153,10 @@ export async function schreibeMoebel({
       const jeOrt = lagen[name] ?? {};
       const erste = Object.values(jeOrt)[0] ?? {};
       const mehrere = Object.keys(jeOrt).length > 1;
-      return [name, { ...angabe, ...erste, ...(mehrere ? { jeOrt } : {}) }];
+      const vorhanden = Boolean(
+        angabe.quelle_fein && existsSync(join(privatWurzel, angabe.quelle_fein)),
+      );
+      return [name, { ...mitFeinheit(angabe, vorhanden), ...erste, ...(mehrere ? { jeOrt } : {}) }];
     }),
   );
   // Ohne Einrückung wie die Karten (abenteuerpaket-auswahl.mjs): eingerückt war die Datei mit

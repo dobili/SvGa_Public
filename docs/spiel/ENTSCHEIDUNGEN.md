@@ -1768,3 +1768,13 @@ nach der Auflagenregel über dem Tisch und unter Figuren davor. (4) Die Fahrräd
 an drei Wegen haben neue, schärfere Bilder (21 × 12 px) mit Sperre am Fuß; durch das stehende Rad
 auf der Straße läuft man nicht mehr. Obergrenzen „haengt“ und „aufrecht“ auf 0.
 
+4.12.2026, Fahrrad aus Gemini in doppelter Auflösung (Wunsch des Autors: „Das Fahrrad sieht ja
+schrecklich aus“): Das Skriptbild vom Vortag ersetzt die Gemini-Probe R3 (ki-roh/gemini-api_04-12_fahrrad,
+zwei Proben je Bild). Gemini zeichnet kleine Dinge feiner als das Spielraster; auf Spielgröße
+verkleinert wurde das Rad matschig. Neues Katalogfeld `quelle_fein` mit `fein: 2`: Der Paketbau legt
+die feine Fassung in den Bogen, die App zeichnet sie halb so groß (moebel.ts, feinheit). Maße,
+Masken, Tiefe und alle Prüfungen bleiben in Spielpixeln und lesen weiter `quelle`, die grob
+verkleinerte Fassung. Das umgedrehte Rad ist dasselbe Bild, senkrecht gespiegelt, ohne Korb, mit
+verlängerter Sattelstütze. Gemini statt PixelLab, weil Gemini hier über die Schnittstelle läuft und
+im Stil der Karte malt; PixelLab bleibt für Figuren und Tiere mit Bewegung.
+

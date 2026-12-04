@@ -44,7 +44,9 @@ import { useDaten } from "../komponenten/bausteine/useDaten";
 import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 /** Schalter des Abenteuers für den Autor, nachgeladen (kein Spielcode im Startpfad). */
-const AbenteuerAdmin = nachgeladen(() =>
+// Ohne Nebenwirkung markiert: Die Leserfassung (__VEROEFFENTLICHUNG__) lässt die Aufgabenseite
+// weg, und nur so darf der Bundler auch den nachgeladenen Spielteil weglassen (pruefe-veroeffentlichung.mjs).
+const AbenteuerAdmin = /* @__PURE__ */ nachgeladen(() =>
   import("../../abenteuer/anbindung/AbenteuerAdmin").then((m) => m.AbenteuerAdmin),
 );
 

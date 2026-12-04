@@ -3708,7 +3708,7 @@
   "tour.titel.werkzeuge": "Werkzeuge des Buches",
   "tour.werkzeuge.kapitel": "Die Werkzeuge in der Reihenfolge des Buches, je Kapitel eine Karte. Ein Tipp auf einen Namen zeigt, was das Werkzeug zeigt und nach welcher Regel es rechnet.",
   "tour.titel.ich": "Profil",
-  "tour.ich.profilkarte": "Dein Name und dein Porträt, beides freiwillig. Sie erscheinen in deinen Partien. Der Stift rechts, am Anfang der Knopf „Name und Porträt“, öffnet die Auswahl: ein Bild auswählen, selbst gestalten oder kein Bild.",
+  "tour.ich.profilkarte": "Dein Name und dein Porträt, beides freiwillig. Sie erscheinen in deinen Partien. Hintergrund, Rahmen, Titel und Anstecker kommen aus „Dein Aussehen“ weiter unten. Der Stift rechts, am Anfang der Knopf „Name und Porträt“, öffnet die Auswahl: ein Bild auswählen, selbst gestalten oder kein Bild.",
   "tour.ich.wertung": "Deine Wertung je Zeitklasse (Blitz, Schnellschach, Klassisch) als Kacheln; Zeitklassen ohne eigene Partie sind geschätzt. Darunter deine Stärke je Partiephase: Ein Tipp auf einen Balken zeigt ihren Verlauf. Das ⓘ sagt, welche Partien zählen; „Mehr“ wählt Ausschnitt und Maßstab.",
   "tour.ich.fortschritt": "Dein Fortschritt im ganzen Buch: angesehene Abbildungen, abgehakte Lernziele, Trainer, die du schon einmal gemacht hast, und besiegte vorgefertigte Bots je Zeitklasse. „Je Kapitel“ klappt die Kapitel auf; ein Tipp auf ein Kapitel öffnet es.",
   "tour.ich.reiterAnzeige": "Anzeige: Nachtmodus, Schriftgröße und Sprache.",
@@ -4486,7 +4486,7 @@
   "extras.bedingung.stufe": "Ab Stufe {stufe}",
   "extras.bedingung.orden.buchteile": "Mit allen Orden der Buchteile",
   "extras.bedingung.abenteuer": "{anzahl} Funde im Schach-Abenteuer",
-  "extrasneu.einleitung": "Hier wählst du Rahmen, Brett, Figuren, Konfetti und Titel. Brett und Figuren gelten für alle Bretter der App. Tippe auf eine Kachel, die Vorschau oben zeigt es sofort.",
+  "extrasneu.einleitung": "Hier wählst du Rahmen, Hintergrund, Titel, Anstecker, Brett, Figuren und Konfetti. Brett und Figuren gelten für alle Bretter der App. Tippe auf eine Kachel, die Vorschau oben zeigt es sofort.",
   "extrasneu.zaehler": "{frei} von {gesamt} Extras",
   "extrasneu.buehne": "So siehst du gerade aus",
   "extrasneu.stufe": "Stufe {nummer} · {name}",
@@ -4512,7 +4512,7 @@
   "extrasneu.ablegen": "{art} ablegen",
   "extrasneu.ohne": "ohne",
   "extrasneu.konfetti.app": "Farben der App",
-  "extrasneu.hinweis": "Die Extras mit Schloss gibt es nur fürs Lernen; unter jedem steht, wie du es verdienst. Was du gewählt hast, bleibt dir.",
+  "extrasneu.hinweis": "Die Extras mit Schloss gibt es nur für Erfolge; unter jedem steht, wie du es verdienst. Was du gewählt hast, bleibt dir.",
   "extras.lizenz.gold.name": "Figurensatz Gold (Bearbeitung von Cburnett, Colin M. L. Burnett)",
   "extras.lizenz.gold.lizenz": "GNU GPL 2.0 oder neuer (hier unter GPL 3.0)",
   "extras.lizenz.gold.herkunft": "Farben umgefärbt, Formen unverändert (Dominik Bilitewski, 2026; Skript pipeline/figuren/gold_umfaerben.py); Original über Lichess (github.com/lichess-org/lila, public/piece/cburnett)",
@@ -5574,7 +5574,7 @@
   "tour.lernpfad.orden": "Am Ende jedes Teils wartet sein Orden.",
   "tour.ich.themen": "Deine Themen: Für jedes Motiv und jede Endspielart gibt es Bronze, Silber und Gold. Ein Tipp auf eine Medaille öffnet den passenden Trainer beim richtigen Thema.",
   "tour.ich.rekorde": "Deine Rekorde mit Datum. „Verbessern“ führt dorthin, wo du ihn brechen kannst, „Teilen“ macht ein Bild daraus. Ohne Rekord stehen hier Vorschläge für den ersten.",
-  "tour.ich.extras": "Dein Aussehen: Rahmen, Brett, Figuren, Konfetti und Titel. Brett und Figuren wählst du nur hier, sie gelten für alle Bretter der App; im Reiter „Brett“ schaltest du auch die Koordinaten. Tippe eine Kachel an, um sie anzulegen; oben siehst du sofort, wie es aussieht. Kacheln mit Schloss zeigen, wie du sie verdienst.",
+  "tour.ich.extras": "Dein Aussehen: Rahmen, Hintergrund, Titel, Anstecker, Brett, Figuren und Konfetti. Brett und Figuren wählst du nur hier, sie gelten für alle Bretter der App; im Reiter „Brett“ schaltest du auch die Koordinaten. Tippe eine Kachel an, um sie anzulegen; die Vorschau und dein Profil oben zeigen es sofort. Kacheln mit Schloss zeigen, wie du sie verdienst.",
   "varianten.titel": "Varianten",
   "varianten.einzeln": "Variante",
   "varianten.zurueck": "Zurück",
@@ -5921,5 +5921,6 @@
   "abenteuer.admin.erklaerung": "Das Spiel zum Buch. Beim ersten Öffnen wird es einmal heruntergeladen (mit Maia), danach steht es auch auf „Spielen“.",
   "abenteuer.admin.knopf": "Spiel öffnen",
   "abenteuer.neuerStand": "Es gibt eine neue Version des Spiels. Sie wird jetzt geladen; dein Spielstand bleibt erhalten.",
-  "app.nachladen": "Wird geladen …"
+  "app.nachladen": "Wird geladen …",
+  "extrasneu.spiel": "Manche Extras verdienst du im Schach-Abenteuer Chessfare, darunter Porträts seiner Figuren für dein Profil."
 }

@@ -18,6 +18,7 @@
 import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useEinstellungen } from "../../../app/einstellungen";
+import { mitSpiel } from "../../../pwa/fassung";
 import { t } from "../../../i18n/sprache";
 import {
   bedingungErfuellt,
@@ -156,6 +157,7 @@ export function ExtrasKarte() {
           <>
             <p>{t("extrasneu.einleitung")}</p>
             <p>{t("extrasneu.hinweis")}</p>
+            {mitSpiel() && <p>{t("extrasneu.spiel")}</p>}
           </>
         }
       />

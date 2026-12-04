@@ -167,6 +167,7 @@ function Kapitelliste({ index }: { index: Datenverzeichnis }) {
  */
 export function Buch() {
   const index = useDaten(ladeIndex, "index");
+  const speicherBereit = useSpeicher((z) => z.geladen);
   return (
     <div className="bildschirm">
       <header className="seitenkopf buchkopf">
@@ -183,7 +184,10 @@ export function Buch() {
       </header>
       {index.art === "laedt" && <p className="lade">…</p>}
       {index.art === "fehler" && <Ladefehler meldung={index.meldung} />}
-      {index.art === "fertig" && (
+      {/* Erst mit dem Speicher zeigen: Sonst schieben die Startkarten die Liste nachträglich um eine
+          Kartenhöhe nach unten (Layoutverschiebung 0,12 beim ersten Start, Messung 4.12.2026). */}
+      {index.art === "fertig" && !speicherBereit && <p className="lade">…</p>}
+      {index.art === "fertig" && speicherBereit && (
         <>
           {/* Gamifizierung G4: Karten der Pakete („Heute“, Rückblick, Rivale), höchstens zwei. */}
           <Startkarten />

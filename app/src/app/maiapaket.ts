@@ -72,13 +72,25 @@ export function paketBytes(verzeichnis: Maiaverzeichnis): number {
   return verzeichnis.modelle.blitz.bytes + verzeichnis.modelle.rapid.bytes + LAUFZEIT_BYTES;
 }
 
-/** Lädt eine Datei mit Fortschritt und legt sie in den Speicher. */
+/** Kopfzeile mit der Größe eines gespeicherten Teils (für den Fortschritt bei Wiederaufnahme). */
+const GROESSE_KOPF = "x-maia-bytes";
+
+/**
+ * Lädt eine Datei mit Fortschritt und legt sie in den Speicher; ein schon gespeicherter Teil
+ * zählt nur mit (Wiederaufnahme, Test tests/e2e/maia-abbruch.spec.ts).
+ */
 async function ladeDatei(
   speicher: Cache,
   datei: string,
   weiter: (bytes: number) => void,
 ): Promise<void> {
-  if (await speicher.match(adresse(datei))) return;
+  const vorhanden = await speicher.match(adresse(datei));
+  if (vorhanden) {
+    // Schon geladen (Wiederaufnahme nach Abbruch): mitzählen, damit der Balken nicht bei 0 %
+    // beginnt und unter 100 % endet. Ältere Einträge ohne Größe zählen 0.
+    weiter(Number(vorhanden.headers.get(GROESSE_KOPF) ?? 0));
+    return;
+  }
   const antwort = await fetch(adresse(datei), { cache: "no-cache" });
   if (!antwort.ok || !antwort.body) throw new Error(`${datei}: ${antwort.status}`);
   const teile: Uint8Array<ArrayBuffer>[] = [];
@@ -90,9 +102,10 @@ async function ladeDatei(
     weiter(value.byteLength);
   }
   const typ = antwort.headers.get("content-type") ?? "application/octet-stream";
+  const inhalt = new Blob(teile);
   await speicher.put(
     adresse(datei),
-    new Response(new Blob(teile), { headers: { "content-type": typ } }),
+    new Response(inhalt, { headers: { "content-type": typ, [GROESSE_KOPF]: String(inhalt.size) } }),
   );
 }
 

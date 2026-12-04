@@ -4570,7 +4570,7 @@
     0,
     0,
     0,
-    0,
+    2,
     0,
     0,
     0,
@@ -29376,6 +29376,11 @@
    "name": "wasserton",
    "type": "string",
    "value": "bach"
+  },
+  {
+   "name": "sperren",
+   "type": "string",
+   "value": "93,7"
   }
  ]
 }

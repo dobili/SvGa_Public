@@ -5179,7 +5179,7 @@
     0,
     0,
     0,
-    0,
+    2,
     0,
     0,
     0,
@@ -5243,7 +5243,7 @@
     0,
     0,
     0,
-    0,
+    2,
     0,
     0,
     0,
@@ -15242,6 +15242,11 @@
    "name": "kennung",
    "type": "string",
    "value": "crossroads.aussen"
+  },
+  {
+   "name": "sperren",
+   "type": "string",
+   "value": "22,32;22,33"
   }
  ]
 }

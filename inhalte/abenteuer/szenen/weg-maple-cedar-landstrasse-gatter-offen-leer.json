@@ -4876,5 +4876,6 @@
     }
   ],
   "zustand_der_karte": "wegMapleCedarTafelBestanden und nadelMapleFalls < 1",
-  "wasserton": "bach"
+  "wasserton": "bach",
+  "sperren": [[93, 7]]
 }

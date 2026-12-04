@@ -1423,5 +1423,9 @@
     "landhaus",
     "industrie"
   ],
-  "datei": "karten/crossroads-aussen-gatter-offen.json"
+  "datei": "karten/crossroads-aussen-gatter-offen.json",
+  "sperren": [
+    [22, 32],
+    [22, 33]
+  ]
 }

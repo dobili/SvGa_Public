@@ -167,7 +167,7 @@ test("2. g4?? erlaubt Matt ohne Rückfrage, Auswertung, nach dem Matt kein Zurü
   await expect(abweichung).toContainText("2. g4??", { timeout: ENGINE_FRIST });
   await expect(abweichung).toContainText(/Erste klare Abweichung: Gewinnchance \d+ % → \d+ %/);
   await expect(abweichung).toContainText("Besser war 2.");
-  await expect(abweichung.locator(".zeitleiste-brett svg")).toBeVisible();
+  await expect(abweichung.locator('.zeitleiste-brett svg[role="img"]')).toBeVisible();
   // Ergebnis als Kopfzeile oben, mit der Genauigkeit nach der Auswertung.
   await expect(page.getByTestId("partieende")).toContainText("Verloren");
   await expect(page.getByTestId("ergebniskopf-genauigkeit")).toContainText("genau");

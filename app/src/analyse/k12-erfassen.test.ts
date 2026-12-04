@@ -38,7 +38,9 @@ describe("k12-erfassen", () => {
   it("Abb. 4.21 (nach 7... Sgxe5): Er droht Sd3#, roter Pfeil e5–d3", () => {
     const e = ergebnis("4.21");
     expect(e.befunde[0]?.zeilen[0]).toBe("Letzter Zug von Schwarz: Sgxe5.");
-    expect(e.befunde[0]?.zeilen[1]).toBe("Er droht: Sd3# setzt matt.");
+    // Dazu Sxc4: Der Springer d2 ist an den König e1 gefesselt (Lb4) und darf nicht
+    // zurückschlagen, der Läufer f1 steht hinter e2 (Kapitel 1, Abb. 1.12).
+    expect(e.befunde[0]?.zeilen[1]).toBe("Er droht: Sd3# setzt matt und Sxc4 gewinnt den Bauern.");
     expect(e.markierungen[0]).toEqual({ typ: "pfeil", farbe: "rot", von: "e5", nach: "d3" });
     // Seit 0.3.14 (Entscheidung 11 des Autors): Beide Könige stehen noch in der Mitte und kaum
     // etwas ist getauscht, also noch Eröffnung; es ist eine Eröffnungsfalle aus Kapitel 4 (vorher,

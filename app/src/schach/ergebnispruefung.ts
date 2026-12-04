@@ -59,15 +59,12 @@ export interface Oppositionspruefung {
 
 /** Umwandlungsfiguren, die gegen den nackten König gewinnen können. */
 const UMWANDLUNGEN: readonly Role[] = ["queen", "rook"];
-const LETZTE_REIHE = 7;
 
-/** Alle legalen Züge, Umwandlungen in Dame und Turm. */
+/** Alle legalen Züge, Umwandlungen nur in Dame und Turm (legaleZuege liefert alle vier). */
 function alleZuege(regeln: Chess): NormalMove[] {
-  return legaleZuege(regeln).flatMap((zug) => {
-    const figur = regeln.board.get(zug.from);
-    const umwandlung = figur?.role === "pawn" && eigeneReihe(zug.to, figur.color) === LETZTE_REIHE;
-    return umwandlung ? UMWANDLUNGEN.map((promotion) => ({ ...zug, promotion })) : [zug];
-  });
+  return legaleZuege(regeln).filter(
+    (zug) => zug.promotion === undefined || UMWANDLUNGEN.includes(zug.promotion),
+  );
 }
 
 /**

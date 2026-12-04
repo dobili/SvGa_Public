@@ -3,6 +3,7 @@
  * Regel: Kapitel 1, „Schlage grundsätzlich zunächst mit deiner billigsten Figur“.
  */
 import { describe, expect, it } from "vitest";
+import { SquareSet } from "chessops/squareSet";
 import { abtausch } from "./abtausch";
 import { feldAusName, stellungAusFen } from "./stellung";
 
@@ -79,5 +80,17 @@ describe("abtausch nach Kapitel 7, „Rechnen statt hoffen“", () => {
     const ergebnis = rechne("3r2k1/pp1r1ppp/5n2/3p4/8/2N4P/PP1R1PP1/3R2K1 w - - 0 1", "d5");
     expect(ergebnis?.bilanz).toBe(-2);
     expect(ergebnis?.lohnendeSchlaege).toBe(0);
+  });
+});
+
+describe("König als Schläger neben gefesselten Figuren", () => {
+  it("Läufer c5 an König h5 gefesselt deckt d6 weiter: Kxd6 ist illegal (Bilanz 0)", () => {
+    const stellung = stellungAusFen("8/4k3/3N4/r1B4K/8/8/8/8 b - - 0 1");
+    const d6 = feldAusName("d6");
+    const c5 = feldAusName("c5");
+    if (!stellung.ok || d6 === null || c5 === null) throw new Error("Testdaten fehlerhaft");
+    const ergebnis = abtausch(stellung.wert.brett, d6, SquareSet.empty().with(c5));
+    expect(ergebnis?.bilanz).toBe(0);
+    expect(ergebnis?.schlagfolge).toHaveLength(0);
   });
 });

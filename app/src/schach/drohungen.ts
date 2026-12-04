@@ -13,12 +13,14 @@
  * Material gewinnen oder mattsetzen würde“); Kapitel 7, Schritt 2.
  */
 import { attacks, ray } from "chessops/attacks";
+import type { Board } from "chessops/board";
 import type { Chess } from "chessops/chess";
 import { makeSan } from "chessops/san";
 import { SquareSet } from "chessops/squareSet";
 import type { Color, Move, NormalMove, Role, Square } from "chessops/types";
 import { makeUci, opposite, squareRank } from "chessops/util";
 import { abtausch } from "./abtausch";
+import { direkteAngreifer } from "./angreifer";
 import { FIGURENWERT } from "./stellung";
 
 /** Ein Zug mit Herkunft, Ziel und Schreibweise (SAN englisch wie in den Daten, dazu UCI). */
@@ -73,12 +75,32 @@ function angabe(regeln: Chess, zug: NormalMove): Zugangabe {
   return { von: zug.from, nach: zug.to, san: makeSan(regeln, zug), uci: makeUci(zug) };
 }
 
-/** Alle legalen Züge der Seite am Zug als NormalMove (ohne Einsetzen, das gibt es nicht). */
+/** Umwandlungsfiguren in der Reihenfolge der Züge: die Dame zuerst (der übliche Zug). */
+const UMWANDLUNGSFIGUREN: readonly Role[] = ["queen", "rook", "bishop", "knight"];
+
+/** Zieht der Zug einen Bauern auf die letzte Reihe? */
+function istUmwandlung(regeln: Chess, von: Square, nach: Square): boolean {
+  return regeln.board.pawn.has(von) && SquareSet.backranks().has(nach);
+}
+
+/**
+ * Alle legalen Züge der Seite am Zug als NormalMove (ohne Einsetzen, das gibt es nicht).
+ *
+ * Regel: Ein Bauer, der die letzte Reihe erreicht, muss sich umwandeln (Kapitel 0, Umwandlung).
+ * Deshalb steht jeder solche Zug viermal in der Liste, mit Dame, Turm, Läufer und Springer, die
+ * Dame zuerst. Ohne Umwandlungsangabe bliebe der Bauer bei chessops ein Bauer auf der letzten
+ * Reihe: Schachs und Matts durch Umwandlung (etwa e8=D#) fehlten, die SAN hieße „bxa8“.
+ * Ausgabe: Züge in der Reihenfolge von chessops, Umwandlungen je Feld Dame, Turm, Läufer, Springer.
+ */
 export function legaleZuege(regeln: Chess): NormalMove[] {
   const zuege: NormalMove[] = [];
   for (const [von, ziele] of regeln.allDests()) {
     for (const nach of ziele) {
-      zuege.push({ from: von, to: nach });
+      if (istUmwandlung(regeln, von, nach)) {
+        for (const promotion of UMWANDLUNGSFIGUREN) zuege.push({ from: von, to: nach, promotion });
+      } else {
+        zuege.push({ from: von, to: nach });
+      }
     }
   }
   return zuege;
@@ -89,9 +111,11 @@ export function legaleZuege(regeln: Chess): NormalMove[] {
  *
  * Warum: Die Drohungssuche spielt sonst für jeden Kandidaten jeden Folgezug (über tausend Kopien
  * je Stellung). Ein Zug kann nur Schach geben, wenn die Figur vom Zielfeld aus den König trifft,
- * das Startfeld auf einer Linie mit dem König liegt (Abzugsschach), ein Bauer umwandelt oder
- * der König rochiert (der Turm könnte Schach geben). Was hier durchkommt, wird gespielt und
- * genau geprüft; die Vorprüfung lässt nie ein Schach aus.
+ * das Startfeld auf einer Linie mit dem König liegt (Abzugsschach), ein Bauer umwandelt, ein
+ * Bauer en passant schlägt (der geschlagene Bauer steht auf keinem der beiden Felder und kann
+ * eine Linie zum König öffnen, etwa exd6 e.p. mit Läufer a2 gegen König g8) oder der König
+ * rochiert (der Turm könnte Schach geben). Was hier durchkommt, wird gespielt und genau
+ * geprüft; die Vorprüfung lässt nie ein Schach aus.
  */
 function kannSchachGeben(regeln: Chess, zug: NormalMove, koenig: Square): boolean {
   const figur = regeln.board.get(zug.from);
@@ -100,6 +124,7 @@ function kannSchachGeben(regeln: Chess, zug: NormalMove, koenig: Square): boolea
   if (attacks(figur, zug.to, belegung).has(koenig)) return true;
   if (ray(zug.from, koenig).nonEmpty()) return true;
   if (figur.role === "pawn" && (squareRank(zug.to) === 0 || squareRank(zug.to) === 7)) return true;
+  if (figur.role === "pawn" && zug.to === regeln.epSquare) return true;
   return figur.role === "king" && regeln.board[regeln.turn].has(zug.to);
 }
 
@@ -111,19 +136,85 @@ function nachZug(regeln: Chess, zug: Move): Chess {
 }
 
 /**
+ * Die Figur, die eine Figur an den eigenen König fesselt, sodass sie nicht auf `ziel` schlagen
+ * darf, oder null.
+ *
+ * Regel: Kapitel 2 (absolute Fesselung): Die Figur steht zwischen dem eigenen König und einer
+ * gegnerischen Langschrittfigur. Schlagen darf sie nur entlang der Fesselungslinie.
+ * Beispiel: Abb. 2.25: Der Springer c3 ist an den König e1 gefesselt (Lb4) und deckt e4 nicht,
+ * deshalb gewinnt 7... Sxe4 den Bauern.
+ */
+function fesselndeFigur(brett: Board, feld: Square, ziel: Square): Square | null {
+  const figur = brett.get(feld);
+  const koenig = figur ? brett.kingOf(figur.color) : undefined;
+  if (!figur || koenig === undefined || figur.role === "king") return null;
+  const linie = ray(koenig, feld);
+  if (linie.isEmpty() || linie.has(ziel)) return null;
+  const ohne = brett.occupied.without(feld);
+  for (const stand of linie.intersect(brett[opposite(figur.color)])) {
+    const fessler = brett.get(stand);
+    if (fessler && attacks(fessler, stand, ohne).has(koenig)) return stand;
+  }
+  return null;
+}
+
+/** Gesperrte Figuren für abtausch(): Felder und, wo es eine Fesselung ist, die fesselnde Figur. */
+interface Schlagsperre {
+  readonly gesperrt: SquareSet;
+  readonly fessler: ReadonlyMap<Square, Square>;
+}
+
+/**
+ * Figuren, die das Feld nach dem Schlag zwar angreifen, aber nicht legal schlagen dürfen.
+ *
+ * Regel: Kapitel 1, Abb. 1.12: „Ein gefesselter … Verteidiger zählt weniger“; an den König
+ * gefesselt zählt er gar nicht, denn der Schlag wäre illegal. Für den Gegner (am Zug) gelten die
+ * legalen Züge: an den König gefesselt, oder der Schlag gab Schach und der Rückschlag wehrt es
+ * nicht ab (Abzugsschach). Für die schlagende Seite gilt die Fesselung an den eigenen König.
+ * Ausgabe: gesperrte Felder für abtausch(): Sie schlagen nicht mit, verstellen aber weiter ihre
+ * Linie. Nur direkte Angreifer: Eine Figur in der Batterie dahinter bleibt frei. Zu jeder
+ * gefesselten Figur die fesselnde: Schlägt diese im Abtausch mit, ist die Fesselung aufgehoben.
+ * Der König bleibt außen vor: Ob er schlagen darf, prüft abtausch() bei jedem Schlag selbst. Darf
+ * er jetzt nicht (Feld gedeckt), kann er es nach weiteren Schlägen dürfen (Abb. 11.3: Lxf7+ Dxf7
+ * Dxf7+ Kxf7).
+ */
+function schlagsperre(danach: Chess, feld: Square): Schlagsperre {
+  const brett = danach.board;
+  let gesperrt = SquareSet.empty();
+  const fesselnde = new Map<Square, Square>();
+  for (const farbe of [danach.turn, opposite(danach.turn)]) {
+    for (const figur of direkteAngreifer(brett, feld, farbe, brett.occupied, SquareSet.empty())) {
+      if (figur.rolle === "king") continue;
+      const fessler = fesselndeFigur(brett, figur.feld, feld);
+      const illegal = farbe === danach.turn && !danach.dests(figur.feld).has(feld);
+      if (fessler === null && !illegal) continue;
+      gesperrt = gesperrt.with(figur.feld);
+      if (fessler !== null) fesselnde.set(figur.feld, fessler);
+    }
+  }
+  return { gesperrt, fessler: fesselnde };
+}
+
+/**
  * Bilanz eines bestimmten Schlages: Der genannte Angreifer schlägt zuerst, danach läuft die
  * Abtauschrechnung mit der billigsten Figur weiter (Kapitel 1).
  *
  * Warum nicht einfach abtausch(): Dort schlägt die billigste Figur zuerst; hier fragt das Buch
  * „Was gewinnt dieser Zug?“ (etwa Sxd3 mit dem Springer, obwohl ein Bauer billiger wäre).
+ * Sonderfälle: Figuren, die nicht legal schlagen dürfen, zählen nicht
+ * (schlagsperre; Beispiel: Läufer e6 an König e8 gefesselt, Lxd5 gewinnt den Springer
+ * d5). Bei einer Umwandlung kommt der Gewinn aus der Umwandlung dazu (bxa8=D: Turm und Dame
+ * statt Bauer); schlägt der Gegner die neue Dame zurück, kostet das ihren vollen Wert.
  */
 function bilanzDesSchlages(regeln: Chess, zug: NormalMove, geschlagen: Role): number {
   const schlaeger = regeln.board.get(zug.from);
   if (!schlaeger) return 0;
   const danach = nachZug(regeln, zug);
-  const rueckschlag = abtausch(danach.board, zug.to);
+  const umwandlung = zug.promotion ? FIGURENWERT[zug.promotion] - FIGURENWERT.pawn : 0;
+  const sperre = schlagsperre(danach, zug.to);
+  const rueckschlag = abtausch(danach.board, zug.to, sperre.gesperrt, sperre.fessler);
   const verlust = rueckschlag ? Math.max(0, rueckschlag.bilanz) : 0;
-  return FIGURENWERT[geschlagen] - verlust;
+  return FIGURENWERT[geschlagen] + umwandlung - verlust;
 }
 
 /** Ob ein Zug die Figur auf dem Zielfeld oder en passant einen Bauern schlägt. */

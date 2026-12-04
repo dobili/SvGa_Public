@@ -54,15 +54,26 @@ export interface Abtausch {
  * Regel: Kapitel 1: „Schlage grundsätzlich zunächst mit deiner billigsten Figur.“ Bei gleichem
  * Wert zuerst der Springer, dann der Läufer (SCHLAGREIHENFOLGE).
  * Der König schlägt nur, wenn das Feld danach von keiner gegnerischen Figur mehr angegriffen wird.
+ * Dabei zählen gefesselte gegnerische Figuren mit: Sie dürfen nicht schlagen, greifen das Feld für
+ * den König aber weiter an (eine gefesselte Figur gibt trotzdem Schach). Nur die schon im Abtausch
+ * verbrauchten Figuren zählen nicht mehr.
+ * Beispiel: Springer d6, König e7, Läufer c5 an König h5 gefesselt (Turm a5): Kxd6 ist illegal.
  */
 function billigsterSchlaeger(
   brett: Board,
   ziel: Square,
   farbe: Color,
   belegung: SquareSet,
-  weg: SquareSet,
+  gesperrt: SquareSet,
+  verbraucht: SquareSet,
 ): Angreifer | null {
-  const kandidaten = direkteAngreifer(brett, ziel, farbe, belegung, weg).sort(
+  const kandidaten = direkteAngreifer(
+    brett,
+    ziel,
+    farbe,
+    belegung,
+    gesperrt.union(verbraucht),
+  ).sort(
     (a, b) =>
       FIGURENWERT[a.rolle] - FIGURENWERT[b.rolle] ||
       SCHLAGREIHENFOLGE[a.rolle] - SCHLAGREIHENFOLGE[b.rolle],
@@ -72,8 +83,29 @@ function billigsterSchlaeger(
     return billigster ?? null;
   }
   const ohneKoenig = belegung.without(billigster.feld);
-  const gegenwehr = direkteAngreifer(brett, ziel, gegner(farbe), ohneKoenig, weg);
+  const gegenwehr = direkteAngreifer(brett, ziel, gegner(farbe), ohneKoenig, verbraucht);
   return gegenwehr.length === 0 ? billigster : null;
+}
+
+/** Gesperrte Figuren und, wo bekannt, die Figur, die sie fesselt. */
+interface Sperre {
+  readonly gesperrt: SquareSet;
+  readonly fessler: ReadonlyMap<Square, Square>;
+}
+
+/**
+ * Die Figuren, die im Augenblick noch gesperrt sind.
+ *
+ * Regel: Kapitel 2 (Fesselung): Zieht die fesselnde Figur weg, ist die Fesselung aufgehoben. Hat
+ * sie im Abtausch selbst geschlagen, darf die gefesselte Figur danach mitschlagen. Beispiel: Dame
+ * g5 fesselt den Bauern g7 an den König g8; nach Txf6 Dxf6 Dxf6 schlägt gxf6 zurück.
+ */
+function nochGesperrt(sperre: Sperre, verbraucht: SquareSet): SquareSet {
+  let gesperrt = sperre.gesperrt;
+  for (const [feld, fessler] of sperre.fessler) {
+    if (verbraucht.has(fessler)) gesperrt = gesperrt.without(feld);
+  }
+  return gesperrt;
 }
 
 /**
@@ -87,22 +119,24 @@ function schlagfolge(
   ziel: Square,
   seite: Color,
   opfer: Role,
-  gesperrt: SquareSet,
+  sperre: Sperre,
 ): Schlag[] {
   const folge: Schlag[] = [];
   let belegung = brett.occupied;
   // Gesperrte Figuren (gefesselt) schlagen nicht mit, verstellen aber weiter ihre Linie.
-  let weg = gesperrt;
+  // Verbrauchte Figuren haben schon geschlagen und stehen nicht mehr auf ihrem Feld.
+  let verbraucht = SquareSet.empty();
   let amZug = seite;
   let aufDemFeld = opfer;
   for (;;) {
-    const figur = billigsterSchlaeger(brett, ziel, amZug, belegung, weg);
+    const gesperrt = nochGesperrt(sperre, verbraucht);
+    const figur = billigsterSchlaeger(brett, ziel, amZug, belegung, gesperrt, verbraucht);
     if (!figur) {
       return folge;
     }
     folge.push({ figur, geschlagen: aufDemFeld });
     belegung = belegung.without(figur.feld);
-    weg = weg.with(figur.feld);
+    verbraucht = verbraucht.with(figur.feld);
     aufDemFeld = figur.rolle;
     amZug = gegner(amZug);
   }
@@ -134,19 +168,21 @@ function gewinneJeStufe(folge: readonly Schlag[]): number[] {
  * Sonderfälle: Fesselungen bleiben unberücksichtigt, wie bei der reinen Zählung im Buch; wer sie
  * berücksichtigen will, gibt die gefesselten Figuren als `gesperrt` an (Zähltrainer, Kapitel 1:
  * „Ein gefesselter … Verteidiger zählt weniger“, Abb. 1.12). Sie schlagen dann nicht mit,
- * verstellen aber weiter ihre Linie.
+ * verstellen aber weiter ihre Linie. `fessler` nennt zu einer gesperrten Figur die Figur, die sie
+ * fesselt: Schlägt diese im Abtausch mit, ist die Sperre danach aufgehoben (nochGesperrt).
  */
 export function abtausch(
   brett: Board,
   ziel: Square,
   gesperrt: SquareSet = SquareSet.empty(),
+  fessler: ReadonlyMap<Square, Square> = new Map(),
 ): Abtausch | null {
   const opfer = brett.get(ziel);
   if (!opfer) {
     return null;
   }
   const seite = gegner(opfer.color);
-  const folge = schlagfolge(brett, ziel, seite, opfer.role, gesperrt);
+  const folge = schlagfolge(brett, ziel, seite, opfer.role, { gesperrt, fessler });
   const gewinne = gewinneJeStufe(folge);
   const bilanz = gewinne[0] ?? 0;
   return { seite, schlagfolge: folge, lohnendeSchlaege: lohnend(gewinne), bilanz };

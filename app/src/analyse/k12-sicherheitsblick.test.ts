@@ -53,7 +53,8 @@ describe("k12-sicherheitsblick", () => {
     expect(e.befunde[0]?.zeilen).toEqual([
       "Nein: König im Freien. Er steht ohne Bauernschild, und der Gegner greift die Nachbarfelder f6, f7 und h7 an (rote Felder).",
       "Der König hat danach 3 freie Nachbarfelder: g5, h5 und h6.",
-      "Der Gegner hat ein Schach, siehe Frage 3.",
+      // Dxf5+ und exf6+ e.p. (Abzugsschach der Dame d3 über f5).
+      "Der Gegner hat 2 Schachs, siehe Frage 3.",
     ]);
     expect(e.fazit).toBe(
       "f5: Der König steht danach im Freien. Rechne die Schachs und Angriffe des Gegners zu Ende.",

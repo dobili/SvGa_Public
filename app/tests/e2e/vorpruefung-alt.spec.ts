@@ -169,7 +169,11 @@ test("N2344: Abb. 12.1, Kandidaten: jede Zeile bekommt einen Wert der Engine", a
   await expect(engine).toContainText("Stellung jetzt", { timeout: ENGINE_FRIST_MS });
   const werte = engine.locator(".kandidat-wert");
   await expect(werte).toHaveCount(KANDIDATEN_12_1);
-  for (const wert of await werte.allTextContents()) expect(wert).toMatch(/\d/);
+  // Auf jeden Wert warten statt einmal auszulesen: Unter Last rechnet die Engine an einzelnen
+  // Zeilen noch (Wackler in WebKit, CI 0.3.100).
+  for (let i = 0; i < KANDIDATEN_12_1; i += 1) {
+    await expect(werte.nth(i)).toHaveText(/\d/, { timeout: ENGINE_FRIST_MS });
+  }
   await engine.screenshot({ path: `${BILD}/n2344-kandidaten.png` });
 });
 

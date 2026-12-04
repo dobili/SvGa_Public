@@ -124,10 +124,15 @@ export function gekippt(ziel: Endspielaufgabe["ziel"], wertLeser: number, m: Mas
 
 /** Wie eine Aufgabe ausging. */
 export type Endspielergebnis =
-  | { readonly art: "erreicht"; readonly grund: "matt" | "umwandlung" | "remis" | "gehalten" }
+  | {
+      readonly art: "erreicht";
+      /** „aufgabe“: Die Engine gibt auf (nur beim Ausspielen einer Abbildung, zielpartie.ts). */
+      readonly grund: "matt" | "umwandlung" | "remis" | "gehalten" | "aufgabe";
+    }
   | {
       readonly art: "verfehlt";
-      readonly grund: "gekippt" | "matt" | "remis" | "aufgegeben";
+      /** „zuLang“: kein Matt in der verlangten Zahl Züge (zielpartie.ts). */
+      readonly grund: "gekippt" | "matt" | "remis" | "aufgegeben" | "zuLang";
       /** Der Zug (SAN), der das Ziel gehalten hätte, falls bekannt. */
       readonly gehalten: string | null;
     };

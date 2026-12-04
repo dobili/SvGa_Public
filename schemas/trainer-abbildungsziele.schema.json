@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schach-von-grund-auf.com/schemas/trainer-abbildungsziele.schema.json",
+  "title": "Ziele der Abbildungen zum Ausspielen",
+  "description": "Empfehlung Q5-1c: Eine Abbildung des Buches mit Ziel gegen die Engine ausspielen („Gewinne“, „Halte Remis“, „Setze matt in N“). Der Leser spielt die Seite am Zug der Abbildung. Das Ziel ist offline bestimmt: bis sieben Steine aus der Lichess-Tablebase, sonst aus Stockfish in zwei Tiefen (nur Stellungen, in denen beide Tiefen dasselbe Ziel ergeben). Nur Abbildungen mit eindeutigem Ziel; unklare fehlen. Nur Nummern, Stellungen und Werte, kein Buchtext.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "erzeugt", "auswahl", "massstab", "ziele"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "erzeugt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["datum", "engine", "skript"],
+      "properties": {
+        "datum": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "engine": { "type": "string" },
+        "skript": { "type": "string" }
+      }
+    },
+    "auswahl": {
+      "description": "Grenzen der Auswahl in der Pipeline (Bauerneinheiten aus Sicht der Seite am Zug)",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gewinnAb", "remisBis", "mattBis", "tiefen"],
+      "properties": {
+        "gewinnAb": { "type": "number" },
+        "remisBis": { "type": "number" },
+        "mattBis": {
+          "description": "Höchstzahl der Züge für das Ziel „Setze matt in N“; längere Matts werden „Gewinne“",
+          "type": "integer"
+        },
+        "tiefen": { "type": "array", "items": { "type": "integer" } }
+      }
+    },
+    "massstab": {
+      "description": "Grenzen der App beim Ausspielen (wie im Endspieltrainer): darunter gilt die Stellung als gekippt",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gewinnAb", "remisBis"],
+      "properties": {
+        "gewinnAb": { "type": "number" },
+        "remisBis": { "type": "number" }
+      }
+    },
+    "ziele": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ziel" }
+    }
+  },
+  "$defs": {
+    "ziel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "abbildung",
+        "fen",
+        "leser",
+        "ziel",
+        "mattIn",
+        "quelle",
+        "wert"
+      ],
+      "properties": {
+        "abbildung": { "type": "string", "pattern": "^[0-9]{1,2}\\.[0-9]+$" },
+        "fen": { "$ref": "trainer-gemeinsam.schema.json#/$defs/fen" },
+        "leser": {
+          "description": "Seite des Lesers: immer die Seite am Zug der Abbildung",
+          "enum": ["w", "b"]
+        },
+        "ziel": { "enum": ["gewinn", "remis", "matt"] },
+        "mattIn": {
+          "description": "Bei „matt“: höchstens so viele eigene Züge bis zum Matt; sonst null",
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "quelle": {
+          "description": "tablebase: Urteil der Lichess-Tablebase (bis sieben Steine); engine: Stockfish",
+          "enum": ["tablebase", "engine"]
+        },
+        "wert": {
+          "description": "Wert der Engine aus Sicht des Lesers in der größten Tiefe (Matt als ±(100 − Züge))",
+          "type": "number"
+        }
+      }
+    }
+  }
+}

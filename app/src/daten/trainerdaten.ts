@@ -1,6 +1,6 @@
 /**
  * Laden der Trainerdaten: Taktiktrainer, „Falle oder Köder“, Strukturerkenner, Endspieltrainer
- * und die Engine-Prüfung der Übungen.
+ * und die Engine-Prüfung der Übungen; dazu die Ziele der Abbildungen zum Ausspielen (Q5-1c).
  *
  * Rolle im Gesamtbild: Zuarbeit von Fable zu AP 13 (docs/TRAINERDATEN.md). Die Pipeline schreibt
  * die Aufgaben nach inhalte/de/trainer/; der Build kopiert sie nach public/daten/de/trainer/
@@ -12,12 +12,15 @@ import type { AufgabenDesEndspieltrainers } from "./generiert/trainer-endspiel";
 import type { AufgabenDesStrukturerkenners } from "./generiert/trainer-struktur";
 import type { AufgabenDesTaktiktrainers } from "./generiert/trainer-taktik";
 import type { EngineGegenprufungDerUbungen } from "./generiert/trainer-uebungen-engine";
+import type { ZieleDerAbbildungenZumAusspielen } from "./generiert/trainer-abbildungsziele";
 
 export type Taktikdaten = AufgabenDesTaktiktrainers;
 export type Fallendaten = AufgabenDesTrainersFalleOderKoder;
 export type Strukturdaten = AufgabenDesStrukturerkenners;
 export type Endspieldaten = AufgabenDesEndspieltrainers;
 export type Uebungspruefung = EngineGegenprufungDerUbungen;
+export type Abbildungsziele = ZieleDerAbbildungenZumAusspielen;
+export type { Ziel as Abbildungsziel } from "./generiert/trainer-abbildungsziele";
 export type { Aufgabe as Taktikaufgabe } from "./generiert/trainer-taktik";
 export type { Aufgabe as Fallenaufgabe } from "./generiert/trainer-falle";
 export type { Aufgabe as Strukturaufgabe } from "./generiert/trainer-struktur";
@@ -63,3 +66,5 @@ export const ladeStrukturen = () => lade<Strukturdaten>("struktur.json");
 export const ladeEndspiele = () => lade<Endspieldaten>("endspiel.json");
 /** Engine-Prüfung der 86 Übungen (einziger Zug, gleichwertige Züge). */
 export const ladeUebungspruefung = () => lade<Uebungspruefung>("uebungen-engine.json");
+/** Ziele der Abbildungen zum Ausspielen (Beispiel: Abb. 8.4, „Setze matt“ oder „Gewinne“). */
+export const ladeAbbildungsziele = () => lade<Abbildungsziele>("abbildungsziele.json");

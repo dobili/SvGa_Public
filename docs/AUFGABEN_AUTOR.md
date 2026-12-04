@@ -1689,6 +1689,24 @@ unter dem Brett, „Ja, aufgeben“) oder gewinnen. Die Engine rechnet danach ei
       das Brett zu. Bitte auch sagen: Ist das Zeichen auf dem kleinen Brett auffindbar genug, oder
       lieber ein Textknopf unter der Karte (dann wird die Reihe etwas höher)? Und: Die Karte nennt
       weiter „Besser war …“ offen; soll das bei „Nochmal versuchen“ erst nach dem Versuch erscheinen?
+- [ ] N2930. **Abbildung mit Ziel ausspielen (Empfehlung Q5-1c, schon umgesetzt, Widerspruch
+      genügt):** An 175 Abbildungen des Buches mit eindeutigem Ziel steht unter dem Brett
+      der Knopf „Mit Ziel ausspielen“ (neben „Gegen die Engine spielen“). Er öffnet eine Partie gegen
+      die Engine in voller Stärke mit Auftrag über dem Brett: „Gewinne“ (111 Abbildungen),
+      „Halte Remis“ (34, nur Endspiele, nur für die Seite mit weniger oder gleich viel
+      Material) oder „Setze matt in höchstens N Zügen“ (30). Du spielst immer die Seite am
+      Zug. Das Ziel ist vorab bestimmt: bis sieben Steine aus der Endspieldatenbank (Tablebase),
+      sonst aus der Bewertung von Stockfish (Gewinn ab etwa +3, Remis bis ±0,5, nur wenn zwei
+      Rechentiefen übereinstimmen); unklare Stellungen haben keinen Knopf. Erfolg: Matt; beim
+      Gewinnziel auch Umwandlung oder Aufgabe der Engine (ab einer Dame Vorsprung, nur wenn die
+      Stellung anfangs knapper war); beim Remisziel Remis oder zwölf Züge gehalten. Misserfolg: Die
+      Stellung kippt laut Engine (mit dem Zug, der gehalten hätte), Matt gegen dich, Remis beim
+      Gewinnziel oder kein Matt in der verlangten Zahl Züge. Die Partie zählt nicht zur Wertung und
+      steht nicht in der Partienliste. Bitte prüfen: Abb. 8.6 öffnen (Buch, Nummernfeld „8.6“),
+      „Mit Ziel ausspielen“, Auftrag „Weiß: Setze matt in einem Zug.“, Dg7 spielen → „Matt! Ziel
+      erreicht.“; „Noch einmal“ und Dc8+ → „Kein Matt …“. Dann eine Remisaufgabe aus Kapitel 9
+      (etwa Abb. 9.34) und eine Gewinnaufgabe aus Kapitel 7 ausprobieren. Ist dir die Auswahl zu
+      breit (auch Lehrbilder aus Kapitel 5 mit nur Bauern) oder fehlen dir Abbildungen?
 - [ ] N2585. Zug eingeben: Läufer antippen (Zielfelder erscheinen), dann eine eigene Figur ganz am Rand zu
       einem Zielfeld des Läufers antippen (etwa den Springer direkt neben einem Läuferziel). Jetzt ist
       die neue Figur gewählt, der Läufer zieht nicht. Ein Tipp knapp neben ein Zielfeld auf ein leeres

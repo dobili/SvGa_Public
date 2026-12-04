@@ -27,6 +27,7 @@ const DATEIEN = [
   "struktur.json",
   "endspiel.json",
   "uebungen-engine.json",
+  "abbildungsziele.json",
 ];
 
 /** Stoppabbildung → englischer Name des Fallenchecks, aus allen englischen Kapiteln. */

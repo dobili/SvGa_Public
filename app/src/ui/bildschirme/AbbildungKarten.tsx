@@ -31,6 +31,9 @@ import { hatSicht } from "../komponenten/werkzeugwahl/werkzeugergebnis";
 import { Meldeformular } from "../komponenten/einstellungen/Meldeformular";
 import { APP_VERSION } from "../../app/version";
 import { useState } from "react";
+import { ladeAbbildungsziele } from "../../daten/trainerdaten";
+import { useDaten } from "../komponenten/bausteine/useDaten";
+import { ANSICHT_ZIELPARTIE } from "./Zielpartie";
 
 /**
  * „Fehler im Buch melden“ unter der Fundstelle (R57, Stufe 2, Punkt 11): schickt Abbildung und
@@ -57,6 +60,34 @@ function BuchfehlerMelden({ nummer, fen }: { nummer: string; fen: string }) {
       ].join("\n")}
       beiSchliessen={() => setzeOffen(false)}
     />
+  );
+}
+
+/**
+ * „Mit Ziel ausspielen“ (Q5-1c): nur an Abbildungen mit eindeutigem Ziel (abbildungsziele.json)
+ * und nur, solange die Stellung des Buches auf dem Brett steht (keine eigenen Züge).
+ */
+/** Stellung ohne Zugzähler: Die Zähler sagen nichts darüber, ob die Buchstellung dasteht. */
+const stellungskern = (fen: string) => fen.split(" ").slice(0, 4).join(" ");
+
+function MitZielKnopf({ nummer, fen }: { nummer: string; fen: string }) {
+  const { navigiere } = useNavigation();
+  const daten = useDaten(ladeAbbildungsziele, "trainer-abbildungsziele");
+  const passt =
+    daten.art === "fertig" &&
+    daten.wert.ziele.some(
+      (z) => z.abbildung === nummer && stellungskern(z.fen) === stellungskern(fen),
+    );
+  if (!passt) return null;
+  return (
+    <button
+      type="button"
+      className="knopf-zweit"
+      data-testid="mit-ziel"
+      onClick={() => navigiere({ bildschirm: "zusatz", kennung: ANSICHT_ZIELPARTIE, wert: nummer })}
+    >
+      {t("abbildung.mitZiel")}
+    </button>
   );
 }
 
@@ -170,6 +201,7 @@ export function Karten({
           {t("abbildung.gegenEngine")}
         </button>
       )}
+      {hier && stellung.regeln && <MitZielKnopf nummer={hier.id} fen={stellung.fen} />}
       {hier && hier.id !== abbildung.id && (
         <button
           type="button"

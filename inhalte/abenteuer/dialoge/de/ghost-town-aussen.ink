@@ -177,7 +177,7 @@ Ich muss dir etwas sagen. Ich glaube, du weißt es schon. #sprecher:ambrose #sti
 }
 Ich bin leichter. Das Brett hält mich nicht mehr so fest. #sprecher:ambrose #stimmung:nachdenklich
 Er betrachtet seine Hand. Sie ist durchsichtiger als sonst. #sprecher:erzaehler
-Ich könnte, glaube ich, ein paar Schritte weiter gehen, als das Brett liegt. Ich habe es nicht versucht. #sprecher:ambrose #stimmung:nachdenklich
+Ich könnte, glaube ich, ein paar Schritte weiter vom Brett weggehen als bisher. Ich habe es nicht versucht. #sprecher:ambrose #stimmung:nachdenklich
 * [„Warum nicht?“]
 - Weil ich nicht weiß, ob ich dann zurückkäme. Und es gibt noch etwas, das ich sehen will. #sprecher:ambrose #stimmung:nachdenklich
 Er setzt sich neben dich, die Füße im Staub. Das vierte Mal. #sprecher:erzaehler

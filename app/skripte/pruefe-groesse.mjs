@@ -23,8 +23,11 @@ const BYTES_JE_MB = 1024 * 1024;
 
 /** Dateien eines Sprachpakets, wie in src/sw/dateiliste.ts (Deutsch gehört zum Kern). */
 const SPRACHPAKET = /^(daten\/(?!de\/)[a-z]{2}\/|assets\/sprachpaket-(?!de-)[a-z]{2}-)/;
-/** Nicht in der Dateiliste des Service Workers (vite.config.ts, globIgnores). */
-const NICHT_IN_DER_LISTE = /^admin\//;
+/**
+ * Nicht in der Dateiliste des Service Workers (vite.config.ts, globIgnores); die gezeichneten
+ * Extrabilder (4.12.2026) kommen erst beim Ansehen in den Laufzeitspeicher (sw/extrabilder.ts).
+ */
+const NICHT_IN_DER_LISTE = /^(admin|extras\/bilder)\//;
 /**
  * Das Maia-Zusatzpaket (0.2.143, Entscheidung des Autors 25.10.2026): auf Wunsch nachgeladen,
  * etwa 96 MB, zählt nicht zur Obergrenze der App; es wird eigens ausgewiesen.

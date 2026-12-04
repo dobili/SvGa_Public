@@ -11,6 +11,8 @@
  * in der Profilkarte: `grundwerte` nennt die immer freien Werte einer Art (alle Brettfarben und
  * Figurensätze, die kein Extra sind), `Zusatz` eine Zeile unter den Kacheln (Koordinaten beim
  * Brett). Ein neues Brett in speicher/format.ts erscheint so von selbst in der Karte.
+ * Seit „Aussehen im Profilkopf“ (Wunsch des Autors, 4.12.2026) dazu Hintergrund, Anstecker und
+ * Porträt aus dem Schach-Abenteuer, je als Merker auf dem Gerät.
  * Abhängigkeiten: training/extras.ts, app/einstellungen.ts, app/merker.ts, app/konfetti.ts,
  * speicher/format.ts (Standard und Listen der Einstellungen), Koordinatenschalter.tsx, i18n.
  */
@@ -34,9 +36,36 @@ import { Koordinatenschalter } from "./Koordinatenschalter";
 export const MERKER_RAHMEN = "portraetrahmen";
 /** Merker des Titels unter dem Namen (P3): „taktiker“ …; fehlt er, steht kein Titel. */
 export const MERKER_TITEL = "profiltitel";
+/**
+ * Merker des Hintergrunds hinter Profilkopf und Vorschau (seit 4.12.2026); fehlt er, gilt
+ * „konfetti“: Konfetti in den gewählten Konfettifarben, genau wie die Vorschau es bisher zeigte.
+ * Deshalb braucht keine gespeicherte Wahl eine Umstellung (die Konfettifarben bleiben im Merker
+ * „konfettifarben“ und färben weiter die Feiern).
+ */
+export const MERKER_HINTERGRUND = "profilhintergrund";
+/** Merker des Ansteckers am Porträt (seit 4.12.2026); fehlt er, steckt keiner. */
+export const MERKER_ANSTECKER = "portraetanstecker";
+/**
+ * Merker des Porträts aus dem Schach-Abenteuer (seit 4.12.2026): nur die Kennung der Figur, nie
+ * das Bild. Fehlt er oder fehlt das Bild (Paket nicht geladen), gilt das eigene Grundporträt.
+ */
+export const MERKER_PORTRAET = "profilportraet";
+/** Die immer freien Hintergründe: Konfetti (Vorgabe, wie bisher) und schlicht ohne Bild. */
+export const HINTERGRUND_KONFETTI = "konfetti";
+export const HINTERGRUND_SCHLICHT = "schlicht";
+/** Alle Merker dieser Datei (für die Beobachtung). */
+const MERKER = new Set<string>([
+  MERKER_RAHMEN,
+  MERKER_TITEL,
+  MERKER_KONFETTI,
+  MERKER_HINTERGRUND,
+  MERKER_ANSTECKER,
+  MERKER_PORTRAET,
+]);
 /** Wert ohne Rahmen bzw. mit den Farben der App (zum Ablegen eines Extras). */
 const OHNE_RAHMEN = "ohne";
 const OHNE_TITEL = "ohne";
+const OHNE = "ohne";
 const KONFETTI_APP = "app";
 
 /**
@@ -120,6 +149,31 @@ export const EXTRAWAHL: readonly Extrawahl[] = [
     waehle: (wert) => schreibeMerker(MERKER_TITEL, wert),
     name: () => t("extrasneu.ohne"),
   },
+  {
+    art: "hintergrund",
+    ohne: HINTERGRUND_KONFETTI,
+    ort: "zeile",
+    lies: () => liesMerker(MERKER_HINTERGRUND) ?? HINTERGRUND_KONFETTI,
+    waehle: (wert) => schreibeMerker(MERKER_HINTERGRUND, wert),
+    name: (wert) => textOder(`extrasneu.hintergrund.${wert}`, wert),
+    grundwerte: [HINTERGRUND_KONFETTI, HINTERGRUND_SCHLICHT],
+  },
+  {
+    art: "anstecker",
+    ohne: OHNE,
+    ort: "portraet",
+    lies: () => liesMerker(MERKER_ANSTECKER) ?? OHNE,
+    waehle: (wert) => schreibeMerker(MERKER_ANSTECKER, wert),
+    name: () => t("extrasneu.ohne"),
+  },
+  {
+    art: "portraet",
+    ohne: OHNE,
+    ort: "portraet",
+    lies: () => liesMerker(MERKER_PORTRAET) ?? OHNE,
+    waehle: (wert) => schreibeMerker(MERKER_PORTRAET, wert),
+    name: () => t("extrasneu.grundportraet"),
+  },
 ];
 
 /** Die Wahl einer Art. */
@@ -131,7 +185,7 @@ export function extrawahl(art: Extraart): Extrawahl | undefined {
 let fassung = 0;
 const zuhoerer = new Set<() => void>();
 beobachteMerker((name) => {
-  if (name !== MERKER_RAHMEN && name !== MERKER_KONFETTI && name !== MERKER_TITEL) return;
+  if (!MERKER.has(name)) return;
   fassung += 1;
   for (const z of zuhoerer) z();
 });
@@ -163,4 +217,19 @@ export function useProfiltitel(): string {
 export function usePortraetrahmen(): string {
   useMerkerfassung();
   return liesMerker(MERKER_RAHMEN) ?? OHNE_RAHMEN;
+}
+
+/** Der gewählte Hintergrund („konfetti“, „schlicht“, „sternenhimmel“ …); für Profilkopf und Vorschau. */
+export function useProfilhintergrund(): string {
+  useMerkerfassung();
+  return liesMerker(MERKER_HINTERGRUND) ?? HINTERGRUND_KONFETTI;
+}
+
+/** Der gewählte Anstecker („ohne“, „bauer“ …) und das Porträt („ohne“, „ambrose“ …); fürs Spielerbild. */
+export function usePortraetschmuck(): { anstecker: string; portraet: string } {
+  useMerkerfassung();
+  return {
+    anstecker: liesMerker(MERKER_ANSTECKER) ?? OHNE,
+    portraet: liesMerker(MERKER_PORTRAET) ?? OHNE,
+  };
 }

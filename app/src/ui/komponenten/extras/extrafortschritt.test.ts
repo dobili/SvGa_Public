@@ -30,4 +30,10 @@ describe("extrafortschritt", () => {
   it("hat für Orden keinen Balken", () => {
     expect(extrafortschritt({ art: "orden", gruppe: "buchteile" }, LAGE)).toBeNull();
   });
+  it("zählt Akt und Clubnadeln des Abenteuers, Abzeichen ohne Balken", () => {
+    const spiel = { ...LAGE, spiel: { akt: 2, liga: null, variablen: { nadelRiverton: 1 } } };
+    expect(extrafortschritt({ art: "akt", ab: 4 }, spiel)).toEqual({ erreicht: 2, ziel: 4 });
+    expect(extrafortschritt({ art: "nadeln", anzahl: 4 }, spiel)).toEqual({ erreicht: 1, ziel: 4 });
+    expect(extrafortschritt({ art: "abzeichen", kennung: "woche" }, spiel)).toBeNull();
+  });
 });

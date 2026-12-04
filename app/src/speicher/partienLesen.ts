@@ -16,6 +16,7 @@ import { BLINDE_FEHLERARTEN, type BlinderFleck } from "../engine/blindeFlecken";
 import { FEHLERARTEN, type Fehlerart } from "../engine/fehlerart";
 import { STIL_MAX, STIL_MIN } from "../engine/stil";
 import { abenteuerteil } from "./abenteuerteilLesen";
+import { gespielteZuege, startLadbar } from "./partieregelnLesen";
 import { besiegtAus } from "./besiegt";
 import {
   blindeFleckenAus,
@@ -30,8 +31,6 @@ import type { Stufennummer } from "../engine/stufen";
 import type { Phase } from "../schach/phase";
 import type { Partieende } from "../spiel/ergebnis";
 import {
-  ladbar,
-  stellungen,
   type Partie,
   type Partieeinstellung,
   type Partiezug,
@@ -148,7 +147,9 @@ function probeteil(roh: unknown): { probe?: Probeherkunft } {
 }
 
 function einstellungAus(roh: unknown): Partie["einstellung"] | null {
-  if (!istObjekt(roh) || typeof roh.startFen !== "string" || !ladbar(roh.startFen)) return null;
+  if (!istObjekt(roh) || typeof roh.startFen !== "string") return null;
+  const teil = abenteuerteil(roh.abenteuer);
+  if (!startLadbar(roh.startFen, teil.abenteuer?.variante)) return null;
   const eigeneFarbe = farbeAus(roh.eigeneFarbe);
   const stufe = auswahl(STUFENNUMMERN, roh.stufe);
   if (!eigeneFarbe || !stufe) return null;
@@ -169,7 +170,7 @@ function einstellungAus(roh: unknown): Partie["einstellung"] | null {
     // Seit 0.2.143: mit Maia nur, wenn so gespeichert (ältere Partien ohne).
     ...(roh.maia === true ? { maia: true } : {}),
     ...probeteil(roh.probe),
-    ...abenteuerteil(roh.abenteuer),
+    ...teil,
     ...gegnerprofilAus(roh),
   };
 }
@@ -245,8 +246,8 @@ export function partieAus(roh: unknown): Partie | null {
     uhr: einstellung.uhr ? (uhrstandAus(roh.uhr) ?? neueUhr(einstellung.uhr)) : null,
     ende: partieendeAus(roh.ende),
   };
-  const gespielt = stellungen(partie).length - 1;
-  if (gespielt === roheZuege.length) return partie;
+  const gespielt = gespielteZuege(partie);
+  if (gespielt === null || gespielt === roheZuege.length) return partie;
   return { ...partie, zuege: zuege.slice(0, gespielt), ende: null };
 }
 

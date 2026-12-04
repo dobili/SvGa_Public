@@ -1920,3 +1920,7 @@ dreht es sich beim Verscheuchen zum Ziel. Findet es kein freies Feld, lässt es 
 durch (`durchlass`, war beschrieben, aber nie gesetzt). Dazu: Ab jetzt pushen wir nur auf `beta`;
 der gleichzeitige Push auf den Arbeitszweig ließ Cloudflare einen zweiten Build anlegen und
 verwerfen, GitHub zeigte ihn als Fehler. Der Autor hat bei chessfare die Vorschau-Builds abgeschaltet.
+
+4.12.2026, Version 0.3.110: Zweig `app-dezember-4` des Schach-App-Chats übernommen (Speicher,
+Bot-Partien, Wiederholung, Analyse; Einzelheiten in docs/ENTSCHEIDUNGEN.md). Im Konflikt um den
+Kommentar in test_abenteuer_bildqualitaet.py gilt unsere gleichwertige Fassung.

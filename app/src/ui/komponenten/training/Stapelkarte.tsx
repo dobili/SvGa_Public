@@ -14,7 +14,6 @@
 import { BookOpen } from "lucide-react";
 import { useNavigation } from "../../../app/navigationsKontext";
 import { datumText, t, tZahl } from "../../../i18n/sprache";
-import { useSpeicher } from "../../../speicher/speicher";
 import { MitInfoblase } from "../bausteine/Infoblase";
 import { useFaelligeUebersicht, type FaelligeUebersicht } from "./vorhandeneAufgaben";
 
@@ -46,13 +45,11 @@ function herkunft({ reihe, trainer }: FaelligeUebersicht): string {
 
 /**
  * Wenn nichts fällig ist: der nächste Termin; ist der Stapel ganz leer, eine kurze Zeile mit
- * „Übungen lösen“ (Weniger Text P1, 31.10.2026), der frühere Satz steht im ⓘ.
+ * „Übungen lösen“ (Weniger Text P1, 31.10.2026), der frühere Satz steht im ⓘ. Der Termin kommt
+ * aus useFaelligeUebersicht, also nur aus Karten mit Aufgabe (Prüfung 4.12.2026).
  */
-function NichtsFaellig() {
+function NichtsFaellig({ naechster }: { readonly naechster: Date | null }) {
   const { wechsleBereich } = useNavigation();
-  const karten = useSpeicher((z) => z.daten.karten);
-  const termine = Object.values(karten).map((k) => Date.parse(k.faellig));
-  const naechster = termine.length > 0 ? new Date(Math.min(...termine)) : null;
   if (naechster)
     return <p className="hinweis">{t("training.naechsteFaellig", { datum: datumText(naechster) })}</p>;
   return (
@@ -101,7 +98,7 @@ export function Stapelkarte() {
             </button>
           </>
         ) : (
-          <NichtsFaellig />
+          <NichtsFaellig naechster={uebersicht.naechster} />
         )}
       </div>
     </section>

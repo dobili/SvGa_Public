@@ -40,7 +40,14 @@ import { k8Regeln } from "./k8-regeln";
 import { k8Schluesselfelder } from "./k8-schluesselfelder";
 import { k9Erkennungsbilder } from "./k9-erkennungsbilder";
 import { k9Turmbegriffe } from "./k9-turmbegriffe";
-import type { Bedarf, Werkzeug, Werkzeugeingabe, Werkzeugergebnis } from "./werkzeug";
+import type {
+  Bedarf,
+  Markierung,
+  Markierungsfarbe,
+  Werkzeug,
+  Werkzeugeingabe,
+  Werkzeugergebnis,
+} from "./werkzeug";
 
 /** Alle Werkzeuge in der Reihenfolge der Werkzeugleiste. */
 /** Was die Abbildung einem Werkzeug mitgeben kann (ohne angetipptes Feld und Engine). */
@@ -125,6 +132,46 @@ export function stellungswerkzeuge(kapitel: number): {
   };
 }
 
+/** Rang der Farben bei doppelten Pfeilen: Rot (Gefahr) vor Gold vor den übrigen, Grau zuletzt. */
+const PFEILRANG: Readonly<Record<Markierungsfarbe, number>> = {
+  rot: 0,
+  gold: 1,
+  gruen: 2,
+  blau: 3,
+  grau: 4,
+};
+
+/**
+ * Markierungen ohne doppelte Pfeile: Jeder Pfeil von einem Feld zu einem Feld steht nur einmal am
+ * Brett, an der Stelle des ersten, in der wichtigsten Farbe (Rot vor Gold vor Grau).
+ *
+ * Warum: Derselbe Zug kann als Schach, Schlag und Drohung zugleich auftauchen, und eine
+ * Umwandlung mit verschiedenen Figuren hat dasselbe Von- und Nach-Feld (Abb. 10.23: f8=S# und
+ * f8=D). Doppelt gezeichnet wäre der Pfeil dicker und täuschte Gewicht vor. Die Farbe mit dem
+ * höheren Rang bleibt, damit etwa die rote neue Fesselung der Prüffrage F3 nicht hinter der grauen
+ * bestehenden verschwindet (Abb. 4.25: e2–e8).
+ * Eingaben: Markierungen. Ausgabe: dieselben, ohne doppelte Pfeile.
+ */
+export function ohneDoppeltePfeile(markierungen: readonly Markierung[]): Markierung[] {
+  const ergebnis: Markierung[] = [];
+  const stelle = new Map<string, number>();
+  for (const m of markierungen) {
+    if (m.typ !== "pfeil") {
+      ergebnis.push(m);
+      continue;
+    }
+    const schluessel = `${m.von}-${m.nach}`;
+    const frueher = stelle.get(schluessel);
+    const alt = frueher === undefined ? undefined : ergebnis[frueher];
+    if (frueher === undefined || !alt) {
+      stelle.set(schluessel, ergebnis.push(m) - 1);
+    } else if (PFEILRANG[m.farbe] < PFEILRANG[alt.farbe]) {
+      ergebnis[frueher] = m;
+    }
+  }
+  return ergebnis;
+}
+
 /**
  * Wendet ein Werkzeug auf eine Eingabe an.
  *
@@ -134,8 +181,10 @@ export function stellungswerkzeuge(kapitel: number): {
 export function wende(id: string, eingabe: Werkzeugeingabe): Werkzeugergebnis | null {
   const werkzeug = WERKZEUGE.find((kandidat) => kandidat.id === id);
   const ergebnis = werkzeug ? werkzeug.berechne(eingabe) : null;
+  if (!ergebnis) return null;
   // Die Sicht wandert mit, damit die Legende der Karte die Farben nennen kann (R41).
-  return ergebnis ? { ...ergebnis, seite: eingabe.perspektive } : null;
+  const markierungen = ohneDoppeltePfeile(ergebnis.markierungen);
+  return { ...ergebnis, markierungen, seite: eingabe.perspektive };
 }
 
 /**

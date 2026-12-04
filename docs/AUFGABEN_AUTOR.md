@@ -50,6 +50,13 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Zuerst: die 15 wichtigsten
 
+- [ ] N2966. **Wiederholung (0.3.110, Schach-App):** Beantworte eine Karte heute Abend; morgen
+      früh ab 0:00 ist sie wieder fällig. Löse eine Karte, die nicht fällig ist, zweimal richtig:
+      Sie bleibt in ihrem Kasten. (Entscheidung: Üben außer der Reihe rückt nicht vor;
+      Widerspruch genügt.)
+- [ ] N2967. **Analyse-Werkzeuge (0.3.110, Schach-App):** Abb. 2.25, 7.26 und 12.3 mit den
+      Werkzeugen ansehen: In 2.25 gewinnt …Sxe4 einen Bauern, in 7.26 erscheint e8=S+, in 12.3
+      gilt exf6+ als Schach (Abzug durch Schlagen en passant).
 - [ ] N2965. **Verscheuchen (0.3.109, dein Befund mit dem Hasen):** Stell dich vor ein Tier,
       das vor einem Hindernis steht, und tipp „Verscheuchen“. Es sollte jetzt zur Seite weglaufen.
       Ist rundherum kein Platz, kannst du drei Sekunden lang durch das Tier hindurchgehen.

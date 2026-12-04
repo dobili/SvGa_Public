@@ -13,7 +13,12 @@ const KARTE = { kasten: 1, faellig: GESTERN, verlauf: [] };
 
 /** Was in den gespeicherten Stand kommt. */
 const STAND = {
-  karten: { "taktik:probe-1": KARTE, "taktik:probe-2": KARTE, "falle:probe-1": KARTE },
+  // Echte Aufgaben aus den Trainerdaten: Karten ohne Aufgabe zählen seit 4.12.2026 nicht mehr.
+  karten: {
+    "taktik:taktik-b-7.6": KARTE,
+    "taktik:taktik-b-7.8": KARTE,
+    "falle:falle-b-4.2": KARTE,
+  },
   trainer: {
     taktik: { durchgaenge: 3, aufgaben: 15, richtig: 12, zuletzt: GESTERN },
     zaehlen: { durchgaenge: 1, aufgaben: 5, richtig: 3, zuletzt: GESTERN },

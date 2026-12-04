@@ -31,7 +31,14 @@ export function engineUci(regeln: Chess, zug: NormalMove): string {
   return makeUci(zug);
 }
 
-/** Alle legalen Züge der Seite am Zug in der UCI-Schreibweise der Engine. */
+/**
+ * Alle legalen Züge der Seite am Zug in der UCI-Schreibweise der Engine.
+ *
+ * Umwandlungen nur in die Dame (wie engineUci): legaleZuege liefert je Umwandlungsfeld vier Züge,
+ * hier bleibt einer, sonst stünde „e7e8q“ viermal in der Liste der Fehlersuche.
+ */
 export function alleZuege(lage: Lage): string[] {
-  return legaleZuege(lage.regeln).map((zug) => engineUci(lage.regeln, zug));
+  return legaleZuege(lage.regeln)
+    .filter((zug) => zug.promotion === undefined || zug.promotion === "queen")
+    .map((zug) => engineUci(lage.regeln, zug));
 }

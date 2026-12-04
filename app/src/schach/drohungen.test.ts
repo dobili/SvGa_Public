@@ -6,7 +6,18 @@ import { describe, expect, it } from "vitest";
 import type { Chess } from "chessops/chess";
 import { makeUci } from "chessops/util";
 import { alleAbbildungen, stellungVon } from "./buchabbildungen.testhilfe";
-import { drohendeZuege, drohungenVon, erzwingendeZuege, nullzug, schachs } from "./drohungen";
+import { Chess as Regeln } from "chessops/chess";
+import { parseFen } from "chessops/fen";
+import {
+  drohendeZuege,
+  drohungenVon,
+  erzwingendeZuege,
+  legaleZuege,
+  nullzug,
+  schachs,
+  schlaege,
+  werkzeugzuege,
+} from "./drohungen";
 import { stellungAusFen } from "./stellung";
 
 function regeln(nummer: string): Chess {
@@ -79,12 +90,11 @@ describe("Vorprüfung der Schachs", () => {
       if (!stellung.ok || !stellung.wert.regeln) continue;
       const r = stellung.wert.regeln;
       const erwartet: string[] = [];
-      for (const [von, ziele] of r.allDests()) {
-        for (const nach of ziele) {
-          const kopie = r.clone();
-          kopie.play({ from: von, to: nach });
-          if (kopie.isCheck()) erwartet.push(makeUci({ from: von, to: nach }));
-        }
+      // Die Züge der Werkzeuge, Umwandlungen eingeschlossen (Abb. 0.19: a8=D+).
+      for (const zug of werkzeugzuege(r)) {
+        const kopie = r.clone();
+        kopie.play(zug);
+        if (kopie.isCheck()) erwartet.push(makeUci(zug));
       }
       expect(
         schachs(r)
@@ -93,5 +103,78 @@ describe("Vorprüfung der Schachs", () => {
         `Abb. ${abbildung.id}`,
       ).toEqual(erwartet.sort());
     }
+  });
+});
+
+/** Regeln zu einer FEN (Teststellungen außerhalb des Buches). */
+function aus(fen: string): Chess {
+  return Regeln.fromSetup(parseFen(fen).unwrap()).unwrap();
+}
+
+describe("Sonderzüge: Umwandlung und en passant", () => {
+  it("Umwandlung mit Matt: e8=Q# steht unter den Schachs (Kapitel 7, Schritt 2)", () => {
+    const e = erzwingendeZuege(aus("6k1/4P3/6K1/8/8/8/8/8 w - - 0 1"));
+    expect(e.schachs.find((s) => s.san === "e8=Q#")?.matt).toBe(true);
+  });
+
+  it("Umwandlung: vier Züge je Feld, die Dame zuerst", () => {
+    const zuege = legaleZuege(aus("6k1/4P3/6K1/8/8/8/8/8 w - - 0 1")).filter((z) => z.to === 60);
+    expect(zuege.map((z) => z.promotion)).toEqual(["queen", "rook", "bishop", "knight"]);
+  });
+
+  it("Unterverwandlung nur, wenn sie mehr erreicht als die Dame (Abb. 7.26: e8=S+)", () => {
+    const r = aus("8/pb2P1kp/5q2/8/8/B7/6PP/7K w - - 0 1");
+    const sans = werkzeugzuege(r)
+      .filter((z) => z.from === 52)
+      .map((z) => z.promotion);
+    expect(sans).toEqual(["queen", "knight"]);
+    expect(schachs(r).map((s) => s.san)).toEqual(["e8=N+"]);
+  });
+
+  it("Unterverwandlung, wenn die Dame patt setzt: c8=D patt, alle anderen nicht", () => {
+    const r = aus("8/k1P5/2K5/8/8/8/8/8 w - - 0 1");
+    const rollen = werkzeugzuege(r)
+      .filter((z) => z.from === 50)
+      .map((z) => z.promotion);
+    expect(rollen).toEqual(["queen", "rook", "bishop", "knight"]);
+  });
+
+  it("Schlag mit Umwandlung: bxa8=Q+ mit Turm und Umwandlungsgewinn", () => {
+    const s = schlaege(aus("r5k1/1P6/8/8/8/8/8/6K1 w - - 0 1"));
+    expect(s.find((z) => z.san === "bxa8=Q+")?.bilanz).toBe(13);
+  });
+
+  it("Abzugsschach durch en passant: exd6+ öffnet die Diagonale a2–g8", () => {
+    const sans = schachs(aus("6k1/8/8/3pP3/8/8/B7/4K3 w - d6 0 1")).map((s) => s.san);
+    expect(sans).toContain("exd6+");
+  });
+});
+
+describe("Rückschlag nur, wenn er legal ist (Kapitel 1, Abb. 1.12)", () => {
+  it("Läufer e6 an König e8 gefesselt: Lxd5 gewinnt den Springer (+3)", () => {
+    const s = schlaege(aus("4k3/5p2/4b3/3n4/8/1B6/8/4RK2 w - - 0 1"));
+    expect(s.find((z) => z.san === "Bxd5")?.bilanz).toBe(3);
+  });
+
+  it("Abzugsschach: Nach Sxc5+ darf b6 nicht zurückschlagen (+3)", () => {
+    const s = schlaege(aus("4k3/8/1p6/2n5/4N3/8/8/4RK2 w - - 0 1"));
+    expect(s.find((z) => z.san === "Nxc5+")?.bilanz).toBe(3);
+  });
+
+  it("Eigene gefesselte Figur schlägt nicht mit: Sc3 an Ke1 gefesselt, exd5 Sxd5 gewinnt nichts", () => {
+    // Abb. 2.35 nach Lb5 (Weiß nochmals am Zug): c6 ist an Ke8 gefesselt, Sc3 an Ke1.
+    const s = schlaege(aus("r1bqk2r/p1p2ppp/2p2n2/1B1p4/1b2P3/2N5/PPP2PPP/R1BQK2R w KQkq - 1 8"));
+    expect(s.find((z) => z.san === "exd5")?.bilanz).toBe(0);
+  });
+
+  it("Fesselung endet, wenn die fesselnde Dame mitschlägt: Txf6 Dxf6 Dxf6 gxf6 (−2)", () => {
+    // Abb. 7.57 nach Dg5: g7 ist an Kg8 gefesselt, bis die Dame g5 auf f6 schlägt.
+    const s = schlaege(aus("r4rk1/pb2qppp/1p3n2/2p3Q1/8/2NB1R2/PP3PPP/R5K1 w - - 1 2"));
+    expect(s.find((z) => z.san === "Rxf6")?.bilanz).toBe(-2);
+  });
+
+  it("Batterie hinter einem legalen Rückschläger zählt weiter (Td8 hinter Td7: −4)", () => {
+    const s = schlaege(aus("3rk3/3r4/8/3p4/8/8/3R4/3RK3 w - - 0 1"));
+    expect(s.find((z) => z.san === "Rxd5")?.bilanz).toBe(-4);
   });
 });

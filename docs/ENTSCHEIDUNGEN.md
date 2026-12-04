@@ -8849,3 +8849,27 @@ bei denen nichts „nicht geprüft“ ist. App-Punkte mit „nicht geprüft“ b
   liegen mit 148 % statt 136 % über dem Porträt (Stil über `[src$=".webp"]`, der Rückfall behält
   die alten Maße). Lizenz: `docs/LIZENZEN.md` und Lizenzseite (`profilschmuck`, de/en):
   KI-erzeugt, nicht unter der GPL, Google beansprucht kein Eigentum.
+
+## Wiederholung: Fälligkeit nach Kalendertag, keine Vorrückung vor der Fälligkeit (4.12.2026, Prüfung des Trainers)
+
+- **Fällig ab Mitternacht (Ortszeit) des Zieltags:** Bisher war eine Karte erst 24 Stunden mal
+  Kastentage nach der Antwort fällig. Wer abends um 21 Uhr falsch löste, hatte die Karte am
+  nächsten Morgen nicht im Stapel, obwohl die Erklärung „morgen wieder fällig“ verspricht, und
+  die Übersicht meldete „Nichts fällig. Als Nächstes am <heute>“. Jetzt setzt jede Antwort den
+  Termin auf 0:00 des Zieltags (Kasten 1 morgen, Kasten 2 am dritten Tag, auch über die
+  Zeitumstellung); `faellige` vergleicht nach Tag, damit auch schon gespeicherte Karten mit
+  Abenduhrzeit am Morgen fällig sind. Das Speicherformat bleibt (ISO-Zeitpunkt).
+- **T1, nicht fällige Karte (Empfehlung des Hauptchats als Vertreter des Autors):** Eine richtige
+  oder mit Hilfe gelöste Antwort auf eine Karte, die noch nicht fällig ist, lässt Kasten und Termin
+  stehen; sonst rückte eine Karte durch mehrfaches Lösen am selben Tag bis Kasten 5 (35 Tage). Eine
+  falsche Antwort setzt sie weiter auf Kasten 1 zurück (der Fehler zählt). Die Antwort steht
+  trotzdem im Verlauf der Karte. „karte“ im Tagesprotokoll (Wochenauftrag „Wiederhole N fällige
+  Karten“, Lerntage) zählt nur bei einer fälligen Karte. Schon umgesetzt, Widerspruch genügt.
+- **Verwaiste Karten überall gleich gezählt:** Wochenauftrag „karten“ und „Als Nächstes am …“
+  (Training, Stapel) rechnen wie die Übersicht nur mit Karten, deren Aufgabe es noch gibt. Die
+  Übersicht prüft jetzt auch Taktik (samt Lichess-Zusatzaufgaben), „Falle oder Köder“ und Endspiel
+  gegen die Trainerdaten und Röntgen gegen die Stellungen aus Zugfolgen (vorher galten
+  Zugfolgen-Karten als verwaist). Daten lädt sie nur, wenn es Karten des Trainers gibt. Die
+  Wochenaufträge warten mit ihrer Wahl, bis diese Daten geladen sind, weil die Wahl für die Woche
+  gespeichert wird; ohne Zahl der Übersicht (reine Rechnung, Tests) zählt der Auftrag wie bisher
+  alle fälligen Karten.

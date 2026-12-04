@@ -7,10 +7,8 @@
  * Abhängigkeiten: training/roentgenstufen.ts, daten/laden.ts, Rundenablauf, Roentgenaufgabe.
  */
 import { useMemo, useState } from "react";
-import { ladeIndex, ladeKapitel } from "../../daten/laden";
 import { t } from "../../i18n/sprache";
-import { buchstellungenAus } from "../../training/buchstellungen";
-import { roentgenrundeNachStufe, zugfolgenstellungen } from "../../training/roentgenstufen";
+import { ladeRoentgenstellungen, roentgenrundeNachStufe } from "../../training/roentgenstufen";
 import { ZUFALL } from "../../training/zufall";
 import { useDaten } from "../komponenten/bausteine/useDaten";
 import { Roentgenaufgabe } from "./Roentgentrainer";
@@ -24,13 +22,6 @@ import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 
 /** Aufgaben je Runde (wie bisher). */
 const AUFGABEN_JE_RUNDE = 5;
-
-/** Alle Stellungen: Abbildungen und Zugfolgen aller Kapitel. */
-async function ladeRoentgenstellungen() {
-  const index = await ladeIndex();
-  const kapitel = await Promise.all(index.kapitel.map((k) => ladeKapitel(k.kapitel)));
-  return [...buchstellungenAus(kapitel), ...zugfolgenstellungen(kapitel)];
-}
 
 /** Der Röntgen-Trainer: Startkarte mit Stufe, dann die Runde. */
 export function RoentgenBereich() {

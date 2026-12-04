@@ -10,7 +10,6 @@
  */
 import { useNavigation } from "../../../app/navigationsKontext";
 import { datumText, t } from "../../../i18n/sprache";
-import { useSpeicher } from "../../../speicher/speicher";
 import { useFaelligeUebersicht } from "./vorhandeneAufgaben";
 
 /**
@@ -22,12 +21,11 @@ import { useFaelligeUebersicht } from "./vorhandeneAufgaben";
  */
 export function FaelligeWiederholungen() {
   const { navigiere } = useNavigation();
-  const karten = useSpeicher((z) => z.daten.karten);
-  const { reihe, trainer, gesamt } = useFaelligeUebersicht();
+  // Der nächste Termin kommt aus der Übersicht: nur Karten mit Aufgabe (Prüfung 4.12.2026,
+  // verwaiste Karten nannten ein vergangenes Datum).
+  const { reihe, trainer, gesamt, naechster } = useFaelligeUebersicht();
   const erste = reihe[0];
   if (gesamt === 0) {
-    const termine = Object.values(karten).map((k) => Date.parse(k.faellig));
-    const naechster = termine.length > 0 ? new Date(Math.min(...termine)) : null;
     return (
       <p className="hinweis" data-testid="faellig">
         {naechster

@@ -9,7 +9,7 @@
  * Komponenten abonnieren den Stand mit useSpeicher. Ein Schreibvorgang, der beim Verlassen der
  * Seite noch läuft, wird als Notstand gesichert (notstand.ts) und beim nächsten Laden nachgeholt;
  * schreibt ein anderer Tab mitten im eigenen Schreiben, gelten die offenen Änderungen auf dessen
- * Stand. Abhängigkeiten: datenbank.ts, format.ts, notstand.ts, merker.ts, React, varianten/alle.ts.
+ * Stand. Abhängigkeiten: datenbank.ts, dauerhaft.ts, format.ts, notstand.ts, merker.ts, React, varianten/alle.ts.
  */
 import { useSyncExternalStore } from "react";
 import { entferneMerker, liesMerker } from "../app/merker";
@@ -20,6 +20,7 @@ import { ladeSpielvarianten } from "../spiel/varianten/alle";
 import { nimmNotstand, sichereNotstand, verwirfNotstand } from "./notstand";
 import { mitMerkerRekorden } from "./rekordmerker";
 import { alsMeldung, speicherfehlerArt } from "./speicherfehler";
+import { sichereDauerhaftenSpeicher } from "./dauerhaft";
 
 export { speicherfehlerArt } from "./speicherfehler";
 
@@ -28,8 +29,9 @@ export interface Speicherfehler {
   /** „laden“: kein Zugriff auf den Speicher; „speichern“: der letzte Stand fehlt auf dem
    * Gerät; „voll“: ebenso, weil der Speicher des Geräts voll ist (QuotaExceededError, eigener
    * Satz mit dem, was hilft); „neuer“ und „kaputt“: gespeicherte Daten unlesbar, aufgehoben,
-   * Neubeginn. */
-  readonly art: "laden" | "speichern" | "voll" | "neuer" | "kaputt";
+   * Neubeginn; „andererTab“: ein anderer Tab hat einen Stand einer neueren App gespeichert, dieser
+   * Tab schreibt nicht mehr. */
+  readonly art: "laden" | "speichern" | "voll" | "neuer" | "kaputt" | "andererTab";
   readonly meldung: string;
 }
 
@@ -73,6 +75,8 @@ const offeneAenderungen: Aenderung[] = [];
 let fremdVerpasst = false;
 /** Die Schreibmarke des zuletzt gelesenen oder geschriebenen Standes (datenbank.ts). */
 let bekannteMarke: unknown = undefined;
+/** Nach einem Lesefehler oder neuerem fremdem Stand schreibt der Tab nicht (Prüfung 4.12.2026). */
+let schreibsperre = false;
 
 function setze(teil: Partial<Speicherzustand>): void {
   zustand = { ...zustand, ...teil };
@@ -80,61 +84,17 @@ function setze(teil: Partial<Speicherzustand>): void {
 }
 
 /**
- * Bittet den Browser, die Daten nicht bei Speichermangel zu löschen.
- *
- * Warum: Ohne diese Bitte darf vor allem Safari die Daten einer Web-App nach Wochen ohne Nutzung
- * entfernen (Konzept 9.4). Ausgabe: true (gewährt), false (abgelehnt), null (nicht möglich).
- * Sonderfall: Chrome entscheidet ohne Rückfrage nach Nutzung und Installation.
+ * Erster Start: die alten Merker übernehmen, schreiben, danach die Merker entfernen.
+ * Sonderfall: Ist der Speicher schon voll, bleiben die Merker, und der Fehler gilt als Fehler
+ * beim Speichern (keine Schreibsperre), damit das nächste Speichern alles nachholt.
  */
-export async function bitteUmDauerhaftenSpeicher(): Promise<boolean | null> {
-  if (typeof navigator === "undefined" || typeof navigator.storage?.persist !== "function") {
-    return null;
-  }
-  try {
-    const gewaehrt = await navigator.storage.persist();
-    setze({ dauerhaft: gewaehrt });
-    return gewaehrt;
-  } catch (fehler) {
-    console.warn("Bitte um dauerhaften Speicher fehlgeschlagen:", fehler);
-    return null;
-  }
-}
-
-/**
- * Bittet bei jedem Start um dauerhaften Speicher, solange der Browser ihn nicht gewährt hat.
- *
- * Warum (V8): Bis 0.2.129 fragte die App nur beim allerersten Start. Lehnte der Browser damals
- * ab (etwa weil die App noch nicht installiert war), blieb es dabei. Chrome und Safari entscheiden
- * nach Nutzung und Installation; eine spätere Bitte hat also oft Erfolg.
- * Ausgabe: true (dauerhaft), false (abgelehnt), null (nicht möglich). Steht auch im Zustand
- * („dauerhaft“), damit die Anzeige in den Einstellungen sich erneuert.
- * Beispiel: App inzwischen auf dem Home-Bildschirm → persisted() false, persist() true.
- * Sonderfall: Ist der Speicher schon dauerhaft, fragt die App nicht noch einmal.
- */
-export async function sichereDauerhaftenSpeicher(): Promise<boolean | null> {
-  if (typeof navigator === "undefined" || typeof navigator.storage?.persisted !== "function") {
-    return bitteUmDauerhaftenSpeicher();
-  }
-  try {
-    if (await navigator.storage.persisted()) {
-      setze({ dauerhaft: true });
-      return true;
-    }
-  } catch (fehler) {
-    console.warn("Dauerhafter Speicher nicht abfragbar:", fehler);
-  }
-  return bitteUmDauerhaftenSpeicher();
-}
-
-/** Erster Start: die alten Merker übernehmen, schreiben, danach die Merker entfernen. */
-async function ersterStart(jetzt: Date): Promise<Nutzerdaten> {
+async function ersterStart(jetzt: Date): Promise<Pick<Speicherzustand, "daten" | "fehler">> {
   const roh = merkerAlsFormat0(liesMerker("einstellungen"), liesMerker("lernstand"));
   const ergebnis = wandleUm(roh, jetzt);
   const daten = ergebnis.ok ? ergebnis.daten : leereDaten(jetzt);
-  bekannteMarke = await schreibeRoh(daten);
-  bestaetigt = daten;
-  ALTE_MERKER.forEach(entferneMerker);
-  return daten;
+  const fehler = await schreibeGeladen(daten, false);
+  if (!fehler) ALTE_MERKER.forEach(entferneMerker);
+  return { daten, fehler };
 }
 
 /**
@@ -152,11 +112,31 @@ async function liesMitNotstand(): Promise<{ roh: unknown; gerettet: boolean }> {
   return { roh: notstand, gerettet: true };
 }
 
+/**
+ * Schreibt den Stand gleich nach dem Laden (erster Start, umgewandelt oder gerettet).
+ * Ausgabe: null, oder der Fehler beim Schreiben; der Stand gilt trotzdem, das nächste Speichern
+ * holt das Schreiben nach (vorher ging er verloren, Speicherprüfung 4.12.2026).
+ */
+async function schreibeGeladen(
+  daten: Nutzerdaten,
+  gerettet: boolean,
+): Promise<Speicherfehler | null> {
+  try {
+    bekannteMarke = await schreibeRoh(daten);
+    bestaetigt = daten;
+    if (gerettet) meldeAndereTabs();
+    return null;
+  } catch (fehler) {
+    console.error("Umgewandelter Stand nicht gespeichert:", fehler);
+    return { art: speicherfehlerArt(fehler), meldung: alsMeldung(fehler) };
+  }
+}
+
 async function ladeJetzt(jetzt: Date): Promise<void> {
   try {
     const [{ roh, gerettet }] = await Promise.all([liesMitNotstand(), ladeSpielvarianten()]);
     if (roh === undefined) {
-      setze({ daten: await ersterStart(jetzt), geladen: true });
+      setze({ ...(await ersterStart(jetzt)), geladen: true });
       tabkanal();
       return;
     }
@@ -171,12 +151,11 @@ async function ladeJetzt(jetzt: Date): Promise<void> {
       );
       // Ein älteres Format, ein neuer Rekord aus den Merkern oder ein Notstand wird sofort
       // gespeichert.
-      if (gerettet || ergebnis.vonVersion !== daten.schemaVersion || daten !== ergebnis.daten) {
-        bekannteMarke = await schreibeRoh(daten);
-        bestaetigt = daten;
-        if (gerettet) meldeAndereTabs();
-      }
-      setze({ daten, geladen: true });
+      const fehler =
+        gerettet || ergebnis.vonVersion !== daten.schemaVersion || daten !== ergebnis.daten
+          ? await schreibeGeladen(daten, gerettet)
+          : null;
+      setze({ daten, geladen: true, fehler });
       tabkanal();
       return;
     }
@@ -185,6 +164,7 @@ async function ladeJetzt(jetzt: Date): Promise<void> {
     setze({ daten: leereDaten(jetzt), geladen: true, fehler: { art: ergebnis.grund, meldung } });
   } catch (fehler) {
     console.error("Speicher nicht lesbar:", fehler);
+    schreibsperre = true;
     setze({ geladen: true, fehler: { art: "laden", meldung: alsMeldung(fehler) } });
   }
 }
@@ -205,7 +185,7 @@ export function lade(jetzt: Date = new Date()): Promise<void> {
     ladevorgang = ladeJetzt(jetzt);
     beobachteVerlassen();
     // Nebenher und ohne zu warten: Firefox fragt den Leser, das darf das Laden nicht aufhalten.
-    void ladevorgang.then(sichereDauerhaftenSpeicher);
+    void ladevorgang.then(() => sichereDauerhaftenSpeicher((dauerhaft) => setze({ dauerhaft })));
   }
   return ladevorgang;
 }
@@ -288,17 +268,34 @@ function meldeAndereTabs(): void {
  * Der Stand, der statt des eigenen geschrieben wird, wenn ein anderer Tab seit dem letzten Lesen
  * geschrieben hat: dessen Stand mit den eigenen offenen Änderungen darauf (Fehlertest „zwei
  * Tabs“, 18.11.2026). Synchron, weil er im Schreibvorgang der Datenbank läuft.
- * Sonderfall: Unlesbare oder neuere fremde Daten → der eigene Stand bleibt.
+ * Sonderfälle: Unlesbare fremde Daten → der eigene Stand bleibt. Daten einer neueren App →
+ * NeuererStand, nichts wird geschrieben (sonst gingen sie ohne Sicherung verloren).
  */
 function aufFremdemStand(fremd: unknown, eigen: Nutzerdaten, enthalten: number): unknown {
   const ergebnis = wandleUm(fremd, new Date());
+  if (!ergebnis.ok && ergebnis.grund === "neuer") throw new NeuererStand();
   if (!ergebnis.ok) return eigen;
   return offeneAenderungen.slice(0, enthalten).reduce((d, f) => f(d), ergebnis.daten);
+}
+
+/** Ein anderer Tab hat einen Stand einer neueren App gespeichert; dieser Tab schreibt nicht. */
+class NeuererStand extends Error {
+  override name = "NeuererStand";
+}
+
+/** Der Fehler eines Schreibvorgangs für den Hinweis; ein neuerer fremder Stand sperrt das Schreiben. */
+function schreibfehler(fehler: unknown): Speicherfehler {
+  if (!(fehler instanceof NeuererStand)) {
+    return { art: speicherfehlerArt(fehler), meldung: alsMeldung(fehler) };
+  }
+  schreibsperre = true;
+  return { art: "andererTab", meldung: "" };
 }
 
 /** Ein Schreibvorgang der Kette: der neueste Stand, abgeglichen mit dem eines anderen Tabs. */
 async function schreibeStand(): Promise<boolean> {
   try {
+    if (schreibsperre) return false;
     const enthalten = offeneAenderungen.length;
     const eigen = zustand.daten;
     inArbeit = eigen;
@@ -320,7 +317,7 @@ async function schreibeStand(): Promise<boolean> {
     return true;
   } catch (fehler) {
     console.error("Speichern fehlgeschlagen:", fehler);
-    setze({ fehler: { art: speicherfehlerArt(fehler), meldung: alsMeldung(fehler) } });
+    setze({ fehler: schreibfehler(fehler) });
     return false;
   } finally {
     inArbeit = undefined;
@@ -375,6 +372,7 @@ export function aendere(aenderung: Aenderung): Promise<boolean> {
  */
 export function vergiss(jetzt: Date = new Date()): void {
   offeneAenderungen.length = 0;
+  schreibsperre = false;
   setze({ daten: leereDaten(jetzt), fehler: null });
 }
 

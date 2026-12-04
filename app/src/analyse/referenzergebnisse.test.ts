@@ -16,7 +16,7 @@ import type { Kapitel } from "../daten/generiert/kapitel";
 import { baueEroeffnungsindex } from "../schach/eroeffnungsindex";
 import { ladeKapitel, naechsterBuchzug } from "../schach/buchabbildungen.testhilfe";
 import { stellungAusFen } from "../schach/stellung";
-import { werkzeugeFuer } from "./register";
+import { wende, werkzeugeFuer } from "./register";
 import type { Bedarf, Markierung, Werkzeugergebnis } from "./werkzeug";
 
 const ORDNER = new URL("../../public/daten/de/a1/", import.meta.url);
@@ -59,7 +59,8 @@ describe("Referenzergebnisse der Werkzeuge an allen Abbildungen", () => {
         );
         for (const w of werkzeuge) {
           const zug = naechsterBuchzug(abbildung.id) ?? undefined;
-          const e = w.berechne({
+          // Über wende(), wie die Oberfläche: ohne doppelte Pfeile.
+          const e = wende(w.id, {
             stellung: stellung.wert,
             perspektive: stellung.wert.amZug,
             ...(zug ? { zug } : {}),

@@ -2,11 +2,13 @@
 import { describe, expect, it } from "vitest";
 import { GEFUEHLTE_ZEITNOT_MS, wahlRestzeit, zieheBotMitUhr, zuglage } from "./botzeit";
 import { leserzug, neuePartie, ziehe, type Partie, type Partiezug } from "./partie";
-import { druecke } from "./uhr";
+import { druecke, halte, neueUhr } from "./uhr";
 
 const GRUNDSTELLUNG = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 const MINUTEN_5 = 300_000;
 const ZUSCHLAG = 3_000;
+const UHR = { grundzeitMs: MINUTEN_5, zuschlagMs: ZUSCHLAG };
+const NACH_E4 = "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1";
 
 function enginezug(san: string): Partiezug {
   return { san, von: "engine", quelle: "engine", fehler: null, verlust: 0 };
@@ -59,6 +61,31 @@ describe("Uhr der Bots", () => {
     const nachher = zieheBotMitUhr(vorher, enginezug("e5"), MINUTEN_5 + 1, 1_000);
     expect(nachher?.ende).not.toBeNull();
     expect(nachher?.zuege).toHaveLength(vorher.zuege.length);
+  });
+
+  // Die Bedenkzeit gehört zum Zug: Zieht der Bot, während die App im Hintergrund ist (Uhr
+  // angehalten), zählt sie genauso; die Uhr des Lesers bleibt danach stehen.
+  // Regel: Kapitel 12, Zeiteinteilung (Fischer-Uhr mit Zuschlag je Zug).
+  it("zieht die Bedenkzeit auch ab, wenn die Uhr im Hintergrund angehalten ist", () => {
+    const vorher = partie();
+    const rest = vorher.uhr?.restMs.black ?? 0;
+    const angehalten = { ...vorher, uhr: halte(vorher.uhr ?? neueUhr(UHR), 0) };
+    const nachher = zieheBotMitUhr(angehalten, enginezug("e5"), 7_000, 1_000, false);
+    expect(nachher?.uhr?.restMs.black).toBe(rest - 7_000 + ZUSCHLAG);
+    expect(nachher?.uhr?.laeuft).toBeNull();
+    expect(nachher?.zuege).toHaveLength(vorher.zuege.length + 1);
+  });
+
+  it("vor dem ersten Zug der Partie steht die Uhr noch: kein Abzug", () => {
+    const start = partie();
+    const ohneZug = {
+      ...start,
+      zuege: [],
+      uhr: neueUhr(UHR),
+      einstellung: { ...start.einstellung, startFen: NACH_E4, eigeneFarbe: "white" as const },
+    };
+    const nachher = zieheBotMitUhr(ohneZug, enginezug("e5"), 7_000, 1_000);
+    expect(nachher?.uhr?.restMs.black).toBe(MINUTEN_5);
   });
 
   it("Wiederschlag erkannt", () => {

@@ -13,7 +13,13 @@ import {
   trainerZuKapitel,
   type TrainerKennung,
 } from "../training/trainer";
-import { beantworte, uebungskarte, type Antwortergebnis } from "../training/wiederholung";
+import {
+  beantworte,
+  istFaellig,
+  uebungskarte,
+  type Antwortergebnis,
+  type Karte,
+} from "../training/wiederholung";
 import { zaehleAktivitaet } from "./aktivitaet";
 import type { Fortschritt, Nutzerdaten, Trainerstand } from "./format";
 
@@ -138,8 +144,7 @@ export function notiereUebungsergebnis(
   const alt = daten.karten[kennung] ?? null;
   const karte = beantworte(alt, uebung.ergebnis, jetzt);
   const neu = { ...mitVersuch, karten: { ...daten.karten, [kennung]: karte } };
-  // Gamifizierung G2: Eine schon vorhandene Karte zu beantworten ist eine Wiederholung.
-  return alt === null ? neu : zaehleAktivitaet(neu, "karte", 1, jetzt);
+  return mitWiederholung(neu, alt, jetzt);
 }
 
 /**
@@ -160,7 +165,20 @@ export function notiereTrainerantwort(
   if (alt === null && richtig) return daten;
   const neu = beantworte(alt, richtig ? "richtig" : "falsch", jetzt);
   const mitKarte = { ...daten, karten: { ...daten.karten, [karte]: neu } };
-  return alt === null ? mitKarte : zaehleAktivitaet(mitKarte, "karte", 1, jetzt);
+  return mitWiederholung(mitKarte, alt, jetzt);
+}
+
+/**
+ * Zählt „karte“ im Tagesprotokoll, wenn die Antwort eine Wiederholung war.
+ * Warum (Gamifizierung G2, Entscheidung T1 vom 4.12.2026): Nur eine fällige Karte ist eine
+ * Wiederholung. Sonst erfüllte mehrmaliges Lösen derselben Aufgabe am selben Tag den Wochenauftrag
+ * „Wiederhole 10 fällige Karten“.
+ * Beispiel: Karte seit gestern fällig → +1; neue Karte oder erst morgen fällig → unverändert.
+ */
+function mitWiederholung(daten: Nutzerdaten, alt: Karte | null, jetzt: Date): Nutzerdaten {
+  return alt !== null && istFaellig(alt, jetzt)
+    ? zaehleAktivitaet(daten, "karte", 1, jetzt)
+    : daten;
 }
 
 /** Notiert einen abgeschlossenen Durchgang eines Trainers (Aufgaben und richtige Antworten). */

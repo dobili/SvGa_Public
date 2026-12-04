@@ -7,6 +7,10 @@
  * mit Hilfe gelöst bleibt sie, wo sie ist. Der Bereich „Training“ zeigt, wie viele Karten fällig
  * sind. Reine Funktionen; gespeichert werden die Karten in den Nutzerdaten (speicher/format.ts,
  * Format 3).
+ * Seit 4.12.2026 (Prüfung des Trainers): Fällig ist eine Karte ab Mitternacht (Ortszeit) ihres
+ * Zieltags, nicht erst zur Uhrzeit der letzten Antwort; „morgen wieder fällig“ gilt also schon am
+ * Morgen. Eine richtige Antwort auf eine noch nicht fällige Karte ändert Kasten und Fälligkeit
+ * nicht (Entscheidung T1, ENTSCHEIDUNGEN.md).
  * Abhängigkeiten: keine.
  */
 
@@ -16,7 +20,6 @@ export const TAGE_JE_KASTEN = [1, 3, 7, 16, 35] as const;
 export const ERSTER_KASTEN = 1;
 /** Nummer des letzten Kastens (5), längster Abstand bis zur nächsten Frage. */
 export const LETZTER_KASTEN = TAGE_JE_KASTEN.length;
-const MS_JE_TAG = 24 * 60 * 60 * 1000;
 /** So viele Einträge merkt sich eine Karte im Verlauf (genug für eine Statistik über Wochen). */
 const VERLAUF_HOECHSTENS = 20;
 
@@ -81,8 +84,26 @@ export function aufgabenAusKarten(
   return kennungen.filter((k) => k.startsWith(vorsatz)).map((k) => k.slice(vorsatz.length));
 }
 
-function plusTage(jetzt: Date, tage: number): string {
-  return new Date(jetzt.getTime() + tage * MS_JE_TAG).toISOString();
+/**
+ * Beginn (Mitternacht, Ortszeit) des Tages, der `tage` Kalendertage nach `datum` liegt.
+ * Warum Kalendertage statt 24 Stunden: Am Tag der Zeitumstellung hat ein Tag 23 oder 25 Stunden;
+ * `new Date(jahr, monat, tag + n)` trifft trotzdem genau Mitternacht.
+ * Beispiel: Do 3.12.2026 21:00, 1 → Fr 4.12.2026 0:00 Ortszeit.
+ */
+function tagesbeginn(datum: Date, tage: number): Date {
+  return new Date(datum.getFullYear(), datum.getMonth(), datum.getDate() + tage);
+}
+
+/**
+ * Ist die Karte fällig? Ja, sobald ihr Fälligkeitstag (Ortszeit) erreicht ist.
+ *
+ * Warum: Karten, die vor 4.12.2026 gespeichert wurden, tragen noch die Uhrzeit der Antwort
+ * („Do 21:00“ + 1 Tag). Der Vergleich mit dem Beginn des nächsten Tages macht auch sie schon am
+ * Morgen ihres Tages fällig, ohne dass sich das Speicherformat ändert.
+ * Beispiel: fällig Fr 4.12. 21:00, jetzt Fr 4.12. 9:00 → ja; jetzt Do 3.12. 23:59 → nein.
+ */
+export function istFaellig(karte: Pick<Karte, "faellig">, jetzt: Date): boolean {
+  return Date.parse(karte.faellig) < tagesbeginn(jetzt, 1).getTime();
 }
 
 function tageFuer(kasten: number): number {
@@ -93,13 +114,21 @@ function tageFuer(kasten: number): number {
  * Neuer Stand einer Karte nach einer Antwort.
  *
  * Warum: Konzept 9.1. Eine neue Karte (alt null) beginnt in Kasten 1: richtig gelöst rückt sie
- * sofort in Kasten 2.
+ * sofort in Kasten 2. Entscheidung T1 (4.12.2026): Ist eine vorhandene Karte noch nicht fällig,
+ * lassen „richtig“ und „mitHilfe“ Kasten und Fälligkeit stehen; sonst rückte eine Karte durch
+ * mehrmaliges Lösen am selben Tag bis in Kasten 5. „falsch“ setzt sie immer zurück.
  * Eingaben: bisherige Karte oder null, Ergebnis, Zeitpunkt.
- * Ausgabe: Karte mit Kasten, nächster Fälligkeit (heute plus Tage des Kastens) und Verlauf.
- * Beispiel: neu, „richtig“ → Kasten 2, fällig in 3 Tagen; Kasten 4, „falsch“ → Kasten 1,
- * fällig morgen; Kasten 3, „mitHilfe“ → bleibt in Kasten 3, fällig in 7 Tagen.
+ * Ausgabe: Karte mit Kasten, nächster Fälligkeit (Mitternacht, Ortszeit, des Tages heute plus
+ * Tage des Kastens) und Verlauf (jede Antwort steht im Verlauf).
+ * Beispiel: neu, „richtig“ → Kasten 2, fällig in 3 Tagen um 0:00; Kasten 4, „falsch“ → Kasten 1,
+ * fällig morgen um 0:00; Kasten 3 fällig, „mitHilfe“ → bleibt in Kasten 3, fällig in 7 Tagen;
+ * Kasten 1 erst morgen fällig, „richtig“ → bleibt Kasten 1, morgen fällig.
  */
 export function beantworte(alt: Karte | null, ergebnis: Antwortergebnis, jetzt: Date): Karte {
+  const verlauf = [...(alt?.verlauf ?? []), { datum: jetzt.toISOString(), ergebnis }].slice(
+    -VERLAUF_HOECHSTENS,
+  );
+  if (alt !== null && ergebnis !== "falsch" && !istFaellig(alt, jetzt)) return { ...alt, verlauf };
   const kasten = alt?.kasten ?? ERSTER_KASTEN;
   const neuerKasten =
     ergebnis === "richtig"
@@ -107,23 +136,22 @@ export function beantworte(alt: Karte | null, ergebnis: Antwortergebnis, jetzt: 
       : ergebnis === "falsch"
         ? ERSTER_KASTEN
         : kasten;
-  const verlauf = [...(alt?.verlauf ?? []), { datum: jetzt.toISOString(), ergebnis }];
   return {
     kasten: neuerKasten,
-    faellig: plusTage(jetzt, tageFuer(neuerKasten)),
-    verlauf: verlauf.slice(-VERLAUF_HOECHSTENS),
+    faellig: tagesbeginn(jetzt, tageFuer(neuerKasten)).toISOString(),
+    verlauf,
   };
 }
 
 /**
  * Die fälligen Karten, die am längsten wartenden zuerst.
  *
- * Beispiel: Karte fällig gestern und Karte fällig nächste Woche → nur die erste.
+ * Beispiel: Karte fällig gestern und Karte fällig nächste Woche → nur die erste; Karte fällig
+ * heute um 21:00 (alter Stand) → schon am Morgen dabei (istFaellig).
  */
 export function faellige(karten: Karten, jetzt: Date): string[] {
-  const grenze = jetzt.getTime();
   return Object.entries(karten)
-    .filter(([, karte]) => Date.parse(karte.faellig) <= grenze)
+    .filter(([, karte]) => istFaellig(karte, jetzt))
     .sort(([, a], [, b]) => Date.parse(a.faellig) - Date.parse(b.faellig))
     .map(([kennung]) => kennung);
 }

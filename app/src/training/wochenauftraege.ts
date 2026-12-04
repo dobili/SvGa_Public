@@ -44,6 +44,11 @@ export interface Auftragslage {
   /** Kapitel aus dem Datenverzeichnis; leer, solange es nicht geladen ist. */
   readonly kapitel: readonly Kapitelangabe[];
   readonly jetzt: Date;
+  /**
+   * Fällige Wiederholungen ohne verwaiste Karten (useFaelligeUebersicht), wie in der Übersicht im
+   * Training. Fehlt sie (Tests, reine Rechnung), zählt der Auftrag „karten“ alle fälligen Karten.
+   */
+  readonly faelligAnzahl?: number;
 }
 
 /** Die Lage mit dem Zufall der Woche (für Arten, die unter mehreren wählen, etwa den Trainer). */

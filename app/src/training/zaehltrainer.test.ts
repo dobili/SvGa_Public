@@ -131,3 +131,12 @@ describe("Zähltrainer: Seite am Zug unter dem Brett", () => {
     expect(zaehlfen({ fen: UNTERDECKT, feld: "e3" })).toBe(UNTERDECKT);
   });
 });
+
+describe("haengendeFiguren: König schlägt nicht auf ein gedecktes Feld", () => {
+  it("Springer d6 hängt nicht: Der gefesselte Läufer c5 deckt ihn gegen den König e7", () => {
+    // Regel: Kapitel 1, Abb. 1.12; eine gefesselte Figur greift für den König weiter an.
+    const s = stellungAusFen("8/4k3/3N4/r1B4K/8/8/8/8 b - - 0 1");
+    if (!s.ok) throw new Error("FEN");
+    expect(haengendeFiguren(s.wert)).toEqual(["c5"]);
+  });
+});

@@ -8663,3 +8663,25 @@ bei denen nichts „nicht geprüft“ ist. App-Punkte mit „nicht geprüft“ b
   goldenem Pfeil. Die gespielte Partie und der Speicher bleiben unverändert.
 - Dateien: `ui/komponenten/auswertung/nochmal.ts` (Regeln), `useNochmal.ts`, `Nochmalversuch.tsx`;
   Test N2920.
+
+## Karten für Mittelspiel und Endspiel in der Auswertung (4.12.2026, Empfehlung Q15-1)
+
+- Wie die Eröffnungskarte (Name der Eröffnung am Ende der Theorie) beginnt der Abschnitt von
+  Mittel- und Endspiel in der Zeitleiste mit einer eigenen Momentkarte (Momentarten „mittelspiel“
+  und „endspiel“, am ersten Zug der Phase nach `phasenJeStellung`). Inhalt: Typ der Stellung, ein
+  eigener Satz „Typischer Plan: …“, Merkmale als leiser Zusatz, kleines Brett, Knöpfe „Kapitel N“
+  (Abbildung aus den Glossarstellen, sonst das Kapitel) und „Üben“ (Endspiel- bzw.
+  Strukturtrainer mit Thema). Rechnung: `schach/phasentypen.ts` (Endspiel nach Material),
+  `schach/mittelspieltypen.ts` (Struktur), `schach/endspielmerkmale.ts` (Mehrbauer, Freibauer,
+  entfernter Freibauer, Opposition), Zuordnung `spiel/phasenkarte.ts`.
+- Schachliche Prüfung der Einordnung: reine Endspieltypen nur bei gleichem Material je Figurenart
+  (Turm gegen nichts war „Turmendspiel“, zwei Läufer gegen einen „gleichfarbige Läufer“, T+L gegen
+  T+S „Turm gegen Leichtfigur“); neu „Qualität mehr“ und „Leichtfigurenendspiel“, sonst „gemischt“
+  mit allgemeinem Plan. Isolani nur mit halboffener d-Linie für den Gegner, hängende Bauern nur mit
+  halboffener c- und d-Linie; Karlsbad auch spiegelbildlich (Caro-Kann-Abtausch); Maroczy verlangt
+  einen schwarzen d-Bauern, Igel keinen weißen; entgegengesetzte Rochaden nur mit Königen auf den
+  eigenen ersten zwei Reihen. Einordnungen nach Plänen (etwa „Angriff am Damenflügel“ aus der
+  Figurenstellung) bleiben weg, weil sie sich nicht zuverlässig ablesen lassen.
+- Ohne Buchabschnitt (Damenendspiel, Maroczy, Igel, Stonewall, ungleichfarbige Läufer im
+  Mittelspiel) gibt es keinen Kapitelknopf. Variantenpartien (`spiel/besprechbar.ts`) bekommen
+  keine Phasenkarten. Testpunkt N2910.

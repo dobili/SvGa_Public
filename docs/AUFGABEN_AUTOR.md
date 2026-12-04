@@ -1765,6 +1765,24 @@ unter dem Brett, „Ja, aufgeben“) oder gewinnen. Die Engine rechnet danach ei
 - [ ] N2603. Im Rückblick Zug für Zug zu einem Zug mit „?!“ oder „?“ gehen: Unter „Besser war …“ steht die Glühbirnen-
       Zeile mit Kapitel; aufgeklappt gibt es einen eigenen Knopf „Üben“. Bei „gut“ und „sehr gut“ erscheint sie nie.
       Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (an 8. Sc3? „Guter Schlag ausgelassen (Kapitel 1)“ mit eigenem „Üben“; am Theoriezug keine Zeile; neuer Test); nicht geprüft: „?!“.
+- [ ] N2910. **Karten für Mittelspiel und Endspiel (Empfehlung Q15-1):** Spiele eine Partie gegen
+      einen Bot, bis die Damen getauscht sind und nur noch Türme oder Leichtfiguren mit Bauern stehen,
+      und öffne die Auswertung. In der Zeitleiste beginnt der Abschnitt „Mittelspiel“ und der
+      Abschnitt „Endspiel“ jeweils mit einer Karte mit dem Zeichen der Phase: Titel ist der Typ der
+      Stellung (Endspiel nach Material: Bauernendspiel, Turmendspiel, gleich-/ungleichfarbige Läufer,
+      Springerendspiel, Läufer gegen Springer, Damenendspiel, Turm gegen Leichtfigur, Qualität mehr;
+      Mittelspiel nach Bauernstruktur: Isolani, hängende Bauern, Karlsbader Struktur, Igel,
+      Maroczy-Aufbau, Stonewall, französische und königsindische Bauernkette, offenes oder
+      geschlossenes Zentrum, entgegengesetzte Rochaden, Läuferpaar, ungleichfarbige Läufer; ohne
+      erkennbare Struktur „Mittelspiel“ mit den drei Planfragen). Darunter ein Satz „Typischer Plan: …“,
+      leise Marken wie „Mehrbauer Weiß · Entfernter Freibauer Weiß · Opposition Schwarz“, ein kleines
+      Brett mit der ersten Stellung der Phase und die Knöpfe „Zur Stellung“, „Kapitel 9“ (öffnet die
+      passende Abbildung, etwa Abb. 9.23 beim Turmendspiel) und „Üben“ (Endspiel- bzw.
+      Strukturtrainer). Stimmt der Typ? Ist der Plan richtig und kurz genug? Die Pläne sind eigene
+      Sätze, kein Buchtext; Schon umgesetzt, Widerspruch genügt. Partien in Schach960 bekommen keine
+      solche Karte.
+      Von Claude vorgeprüft am 4.12.: Oberflächentest (Chromium, Handygröße) mit einem Turmendspiel
+      nach Damentausch; nicht geprüft: Mittelspielstrukturen in echten Partien.
 - [ ] N1044. **Mittelspiel beginnt später:** Spiele eine Partie gegen einen Bot und öffne danach
       den Rückblick. Der Hinweis „Mittelspiel“ kommt jetzt erst, wenn beide Seiten entwickelt sind
       und rochiert haben (Glossar), oder vorher, wenn schon viel passiert ist: vier Figuren

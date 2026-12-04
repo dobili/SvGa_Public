@@ -57,7 +57,7 @@ const KEINE: Buchzeilen = { warum: null, finde: null };
 const ZWISCHENSPEICHER = new WeakMap<readonly number[], Map<string, Buchzeilen>>();
 
 /** Der Name des Trainers oder seines Themas für „Üben: …“. */
-function uebenName(trainer: TrainerKennung, thema: string | null): string {
+export function uebenName(trainer: TrainerKennung, thema: string | null): string {
   const schluessel = thema ? themennameSchluessel(thema) : null;
   return schluessel ? t(schluessel) : t(`trainer.${trainer}.name`);
 }

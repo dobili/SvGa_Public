@@ -14,12 +14,13 @@
  * Warum-Zeile und eine Findezeile mit Kapitel und „Üben“ (Buchzeilen.tsx, Konzept „Fehler mit
  * Buchbezug“); „Verpasst“ nur die Findezeile. Über der Reihe steht der Stand („3 von 12“) mit
  * Knöpfen zum Blättern für Tastatur und Maus; die Reihe selbst ist mit Tab erreichbar und blättert
- * mit den Pfeiltasten, Pos1 und Ende. Die Knöpfe „Ganze Partie“ und je Phase an der Kurve rücken den Abschnitt
+ * mit den Pfeiltasten, Pos1 und Ende. Bei eigenen Fehlern ist das kleine Brett seit dem 4.12.2026
+ * der Knopf „Nochmal versuchen“ (Empfehlung Q5-1a, Nochmalversuch.tsx). Die Knöpfe „Ganze Partie“ und je Phase an der Kurve rücken den Abschnitt
  * nach vorn (`phasenwahl`). Ohne klare Abweichung steht oben „Gut gespielt!“.
  * Abhängigkeiten: momente.ts, zeitleiste.ts, momentdarstellung.ts, useWischreihe.ts,
  * Buchzeilen.tsx, buchzeilen.ts, spiel/buchzuege.ts, ui/brett/Brett.tsx, i18n, lucide.
  */
-import { Bot, ChevronLeft, ChevronRight, Flag, ThumbsUp } from "lucide-react";
+import { Bot, ChevronLeft, ChevronRight, Flag, RotateCcw, ThumbsUp } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { t } from "../../../i18n/sprache";
 import { phasenurteil, type Phasenurteil, type Seitenbilanz } from "../../../spiel/genauigkeit";
@@ -34,6 +35,7 @@ import { useWischreihe } from "./useWischreihe";
 import { WARUM_KLASSEN } from "../../../spiel/buchzuege";
 import { Buchzeiletext, Uebenknopf } from "./Buchzeilen";
 import { gleichesUeben, useBuchzeilen } from "./buchzeilen";
+import { nochmalaufgabe } from "./nochmal";
 import type { Phasenabschnitt } from "./zeitleiste";
 import "../../stil/zeitleiste.css";
 
@@ -70,19 +72,37 @@ function Marke({ marke }: { marke: Momentmarke }) {
   );
 }
 
-/** Das kleine Brett einer Karte mit den Pfeilen des Sprungs; ohne Stellung nichts. */
-function Kleinbrett({ fen, sprung, gedreht, titel }: Kleinbretteingaben) {
+/**
+ * Das kleine Brett einer Karte mit den Pfeilen des Sprungs; ohne Stellung nichts. Bei eigenen
+ * Fehlern ist es der Knopf „Nochmal versuchen“ (Q5-1a) mit einem Zeichen in der Ecke: In der Reihe
+ * ist unten kein Platz mehr, ohne dass sie bei 320 px höher wird (Höhentest der Zeitleiste).
+ */
+function Kleinbrett({ fen, sprung, gedreht, titel, beiNochmal }: Kleinbretteingaben) {
   if (!fen) return null;
+  const brett = (
+    <Brett
+      fen={fen}
+      markierungen={sprung.marken}
+      gedreht={gedreht}
+      koordinaten={false}
+      beschriftung={t("auswertungneu.brett", { zug: titel })}
+    />
+  );
+  if (!beiNochmal) return <div className="zeitleiste-brett">{brett}</div>;
   return (
-    <div className="zeitleiste-brett">
-      <Brett
-        fen={fen}
-        markierungen={sprung.marken}
-        gedreht={gedreht}
-        koordinaten={false}
-        beschriftung={t("auswertungneu.brett", { zug: titel })}
-      />
-    </div>
+    <button
+      type="button"
+      className="zeitleiste-brett zeitleiste-nochmal"
+      aria-label={t("nochmal.knopf")}
+      title={t("nochmal.knopf")}
+      data-testid="nochmal-knopf"
+      onClick={beiNochmal}
+    >
+      {brett}
+      <span className="zeitleiste-nochmal-zeichen" aria-hidden="true">
+        <RotateCcw size={SYMBOLGROESSE} strokeWidth={2.5} />
+      </span>
+    </button>
   );
 }
 
@@ -91,6 +111,8 @@ interface Kleinbretteingaben {
   sprung: Sprung;
   gedreht: boolean;
   titel: string;
+  /** „Nochmal versuchen“ (Q5-1a); null: nur das Brett. */
+  beiNochmal: (() => void) | null;
 }
 
 /** Eingaben einer Momentkarte. */
@@ -104,6 +126,8 @@ interface Momentkarteneingaben {
   farbe: string;
   gedreht: boolean;
   beiSprung: (sprung: Sprung) => void;
+  /** „Nochmal versuchen“ an eigenen Fehlern (Q5-1a); ohne: kein Knopf. */
+  beiNochmal?: ((moment: Moment, titel: string) => void) | undefined;
 }
 
 /**
@@ -118,6 +142,7 @@ function Momentkarte({
   farbe,
   gedreht,
   beiSprung,
+  beiNochmal,
 }: Momentkarteneingaben) {
   const bild = momentbild(grund, moment);
   const { warum, finde } = useBuchzeilen(grund.eintrag, bild.buchbezug, WARUM_KLASSEN);
@@ -143,7 +168,17 @@ function Momentkarte({
           <p className="zeitleiste-text">{bild.text}</p>
         </div>
         {bild.brett && sprung && (
-          <Kleinbrett fen={fen} sprung={sprung} gedreht={gedreht} titel={bild.titel} />
+          <Kleinbrett
+            fen={fen}
+            sprung={sprung}
+            gedreht={gedreht}
+            titel={bild.titel}
+            beiNochmal={
+              beiNochmal && nochmalaufgabe(grund.eintrag, moment)
+                ? () => beiNochmal(moment, bild.titel)
+                : null
+            }
+          />
         )}
       </div>
       {bild.besser && (
@@ -250,6 +285,8 @@ interface ZeitleisteEigenschaften {
   /** Letzter Tipp auf „Ganze Partie“ oder eine Phase an der Kurve; null: noch keiner. */
   phasenwahl?: Phasenwahl | null;
   beiSprung: (sprung: Sprung) => void;
+  /** „Nochmal versuchen“ an eigenen Fehlern (Q5-1a, Nochmalversuch.tsx). */
+  beiNochmal?: (moment: Moment, titel: string) => void;
 }
 
 /**
@@ -302,6 +339,7 @@ export function Zeitleiste(p: ZeitleisteEigenschaften) {
                 farbe={urteilVon(b)}
                 gedreht={p.gedreht}
                 beiSprung={p.beiSprung}
+                beiNochmal={p.beiNochmal}
               />
             )),
           ];

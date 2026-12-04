@@ -303,3 +303,57 @@
 .zeitleiste-hinweis {
   margin: 0;
 }
+
+/* ---------- Nochmal versuchen (Q5-1a, Nochmalversuch.tsx) ---------- */
+.nochmal {
+  margin-top: calc(var(--raster) * 1.5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--raster);
+  scroll-margin-top: var(--raster);
+}
+
+.nochmal-hinweis {
+  margin: 0;
+  padding: var(--raster);
+  border-left: 3px solid var(--gold-text);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--gold-text) 10%, var(--flaeche));
+  font-size: var(--groesse-mittel);
+}
+
+/* Das kleine Brett als Knopf „Nochmal versuchen“: ohne eigene Zeile, Zeichen unten rechts. */
+.zeitleiste-nochmal {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  overflow: visible;
+}
+
+.zeitleiste-nochmal .brett {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.zeitleiste-nochmal:focus-visible {
+  outline: 2px solid var(--gold-text);
+  outline-offset: 2px;
+}
+
+.zeitleiste-nochmal-zeichen {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 2px solid var(--flaeche);
+  background: var(--gold-text);
+  color: var(--flaeche);
+}

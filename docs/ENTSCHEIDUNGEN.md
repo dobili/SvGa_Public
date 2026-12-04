@@ -8646,3 +8646,20 @@ bei denen nichts „nicht geprüft“ ist. App-Punkte mit „nicht geprüft“ b
 - In der Fassung „spiel“ führt „Daten und Rechtliches“ in Hauptmenü und Spielmenü zu Deine Daten,
   Über die App (Fehler melden), Lizenzen, Impressum und Datenschutz; es sind die Bildschirme der
   Buch-App, ohne Leiste, Zurück führt ins Spiel. In „voll“ und „buch“ gibt es den Eintrag nicht.
+
+## Nochmal versuchen an den Schlüsselzügen (4.12.2026, Empfehlung Q5-1a, vom Autor freigegeben)
+
+- Auf eigenen Fehler-, Patzer- und Verpasst-Karten der Zeitleiste (auch der ersten klaren
+  Abweichung) ist das kleine Brett der Knopf „Nochmal versuchen“ mit Zeichen in der Ecke; ein
+  Textknopf unter der Karte hätte die Reihe bei 320 px über den Höhentest gehoben. Nur für Partien
+  nach den normalen Regeln (`spiel/besprechbar.ts`), nur für Züge des Lesers, nur wenn der beste
+  Zug ein anderer ist als der gespielte.
+- Das Brett öffnet sich unter der Zeitleiste mit der Stellung vor dem Fehler. Urteil: bester Zug
+  der Auswertung sofort „gefunden“, der Fehlerzug sofort falsch, jeder andere Zug rechnet die
+  Engine wie bei „Zug erraten“ gegen den besten (`vergleicheZuege`, Schwelle „gleichwertig“
+  0,3 Bauern aus `training/rateurteil.ts`). Erster Fehlversuch: Hinweis aus der Denkroutine
+  passend zur Finde-Kategorie F1 bis F10 des besseren Zuges, ohne den Zug zu nennen, mit
+  Fundstelle; ohne Kategorie Kapitel 12, Denkroutine Schritt 2. Zweiter Fehlversuch: Lösung mit
+  goldenem Pfeil. Die gespielte Partie und der Speicher bleiben unverändert.
+- Dateien: `ui/komponenten/auswertung/nochmal.ts` (Regeln), `useNochmal.ts`, `Nochmalversuch.tsx`;
+  Test N2920.

@@ -1671,6 +1671,24 @@ schwachen Bot wählen (etwa Derya, Gruppe „Neuling“ oder „Einsteiger“), 
 etwa 15 bis 20 Züge spielen, gern mit einem absichtlich schlechten Zug; dann aufgeben („Aufgeben“
 unter dem Brett, „Ja, aufgeben“) oder gewinnen. Die Engine rechnet danach einige Sekunden.
 
+- [ ] N2920. **Nochmal versuchen** (deine Freigabe zu Q5-1a, Vorbild „Retry“ bei chess.com, aber
+      mit einem Hinweis aus der Denkroutine statt einer KI): Spiel eine Partie gegen einen
+      schwachen Bot mit einem absichtlichen Fehler (etwa die Dame einstellen) und öffne die
+      Auswertung. Auf deinen eigenen Fehler-, Patzer- und Verpasst-Karten (und der ersten klaren
+      Abweichung) trägt das kleine Brett unten rechts ein goldenes Pfeilrund-Zeichen; das kleine
+      Brett ist dort der Knopf „Nochmal versuchen“ (eine eigene Zeile hätte die Reihe bei 320 px zu
+      hoch gemacht). Bei den Fehlern des Bots gibt es ihn nicht. Tipp darauf: Unter der Zeitleiste
+      öffnet sich ein Brett mit der Stellung vor deinem Fehler, „Die Stellung vor … Du bist am Zug“.
+      Zieh denselben Fehler noch einmal: „… ist nicht besser“, roter Pfeil und ein Hinweis aus dem
+      Buch passend zum besseren Zug, etwa „Zähle Angreifer und Verteidiger … (Kapitel 1, Angreifer
+      und Verteidiger zählen)“, sonst „Geh die Denkroutine durch … (Kapitel 12, Denkroutine)“. Ein
+      zweiter falscher Zug zeigt die Lösung mit goldenem Pfeil. „Von vorn“, dann der beste Zug:
+      „Gefunden!“. Ein anderer Zug, den die Engine höchstens 0,3 Bauern schlechter sieht, zählt
+      auch als gefunden („… ist so gut wie der beste Zug …“; die Engine braucht dafür ein, zwei
+      Sekunden). Die Partie, die Karten und die Zahlen bleiben dabei unverändert; „Schließen“ macht
+      das Brett zu. Bitte auch sagen: Ist das Zeichen auf dem kleinen Brett auffindbar genug, oder
+      lieber ein Textknopf unter der Karte (dann wird die Reihe etwas höher)? Und: Die Karte nennt
+      weiter „Besser war …“ offen; soll das bei „Nochmal versuchen“ erst nach dem Versuch erscheinen?
 - [ ] N2585. Zug eingeben: Läufer antippen (Zielfelder erscheinen), dann eine eigene Figur ganz am Rand zu
       einem Zielfeld des Läufers antippen (etwa den Springer direkt neben einem Läuferziel). Jetzt ist
       die neue Figur gewählt, der Läufer zieht nicht. Ein Tipp knapp neben ein Zielfeld auf ein leeres

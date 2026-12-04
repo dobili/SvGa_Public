@@ -200,13 +200,16 @@ const SPIELTITEL = [
 ] as const satisfies readonly Extra[];
 
 /**
- * Porträts der Hauptfiguren (große Porträts im Paket, portraets/gross/), frei, sobald der Held
- * die Figur getroffen hat (Dialogvariable aus den Ink-Dialogen); Held und Heldin ab Akt 1.
+ * Porträts der Hauptfiguren (Porträtblätter im Paket, portraets/blatt/, das neutrale Feld schneidet
+ * abenteuer/anbindung/profilportraet.ts aus), frei, sobald der Held die Figur getroffen hat
+ * (Dialogvariable aus den Ink-Dialogen); Held und Heldin ab Akt 1, der Rivale als Victor oder
+ * Victoria nach dem Spielstand.
  */
 const PORTRAETS = [
   ["held-0", { art: "akt", ab: 1 }],
   ["heldin-0", { art: "akt", ab: 1 }],
-  ["ambrose", { art: "dialog", variable: "ambroseGespuerErklaert" }],
+  // Sicheres, festes Ereignis (Spiel-Chat, 4.12.2026): Ende von Akt 1.
+  ["ambrose", { art: "dialog", variable: "endeAkt1Gesehen" }],
   ["mira", { art: "dialog", variable: "miraCrossroadsGetroffen" }],
   ["victor", { art: "dialog", variable: "victorGesehen" }],
   ["juno", { art: "dialog", variable: "junoGetroffen" }],
@@ -222,7 +225,7 @@ const SPIELPORTRAETS = PORTRAETS.map(([figur, bedingung]) => ({
   art: "portraet" as const,
   wert: figur,
   bedingung,
-  bild: `portraets/gross/${figur}.png`,
+  bild: `portraets/blatt/${figur === "victor" ? "{rivale}" : figur}.png`,
 })) satisfies readonly Extra[];
 
 /** Alle Extras aus dem Schach-Abenteuer. */

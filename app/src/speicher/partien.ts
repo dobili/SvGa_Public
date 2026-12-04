@@ -24,6 +24,7 @@ import type { Uhreinstellung } from "../spiel/uhr";
 import { mitGewerteterPartie, type Wertungspunkt } from "../spiel/wertung";
 import { KEINE_BESIEGTEN, mitBesiegtem, type Besiegte } from "./besiegt";
 import type { Partieeintrag } from "./partieeintrag";
+import { holeZurueck } from "./zurueckstellen";
 export type { Partieeintrag } from "./partieeintrag";
 
 /** So viele beendete Partien bleiben gespeichert; ältere fallen weg. */
@@ -79,6 +80,11 @@ export interface Spielstand {
    * zählt deshalb für nichts (Wunsch des Autors, 1.11.2026).
    */
   readonly probe: Partie | null;
+  /**
+   * Eine offene Partie der App, die eine Abenteuerpartie verdrängt hat (zurueckstellen.ts); kommt
+   * zurück, sobald `laufend` frei ist. Fehlt in älteren Spielständen.
+   */
+  readonly zurueckgestellt?: Partie | null;
   /** Neueste zuerst. */
   readonly partien: readonly Partieeintrag[];
   readonly vorlieben: Spielvorlieben;
@@ -130,7 +136,8 @@ export function mitProbe(stand: Spielstand, partie: Partie | null): Spielstand {
 
 /** Merkt die laufende Partie (null: keine mehr). */
 export function mitLaufender(stand: Spielstand, partie: Partie | null): Spielstand {
-  return { ...stand, laufend: partie };
+  // Wird die laufende Partie frei (Abbruch), kommt eine zurückgestellte App-Partie zurück.
+  return holeZurueck({ ...stand, laufend: partie });
 }
 
 /** Hat die Partie dieselben Züge wie die abgelegte? Dann gilt deren Auswertung weiter. */
@@ -155,7 +162,8 @@ export function legeAb(stand: Spielstand, partie: Partie): Spielstand {
       ? { ...alt, partie }
       : { partie, werte: [], beste: [], abstaende: [], varianten: [] };
   const partien = [neu, ...andere].slice(0, MAX_PARTIEN);
-  return { ...stand, laufend, partien, besiegt: mitBesiegtem(stand.besiegt, partie) };
+  // Ist die laufende Partie damit frei, kommt eine zurückgestellte App-Partie zurück.
+  return holeZurueck({ ...stand, laufend, partien, besiegt: mitBesiegtem(stand.besiegt, partie) });
 }
 
 /**

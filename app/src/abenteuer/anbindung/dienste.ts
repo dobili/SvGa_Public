@@ -10,6 +10,7 @@
  * anbindung/partiestart.ts, anbindung/partieergebnis.ts, regeln/gegnerstaerke.ts, daten/laden.ts,
  * anbindung/speicherplaetze.ts (Platz einer Partie), anbindung/kipppunktbewerter.ts.
  */
+import { stelleZurueck } from "../../speicher/zurueckstellen";
 import { useMemo } from "react";
 import { ladeKapitel } from "../../daten/laden";
 import { useNavigation } from "../../app/navigationsKontext";
@@ -113,7 +114,8 @@ async function legePartieAn(auftrag: Partieauftrag, mitMaia: boolean): Promise<s
   if (!partie) return null;
   await aendere((d) => ({
     ...d,
-    spiel: mitLaufender(d.spiel, partie),
+    // Eine offene Partie der App wird zurückgestellt, nicht überschrieben (zurueckstellen.ts).
+    spiel: mitLaufender(stelleZurueck(d.spiel, Date.now()), partie),
     abenteuer: d.abenteuer ? { ...d.abenteuer, laufendePartie: auftrag.kennung } : d.abenteuer,
   }));
   return partie.id;

@@ -7,6 +7,7 @@
  * Abhängigkeiten: speicher/partien.ts (Typen, Vorgaben), spiel/partie.ts, spiel/uhr.ts,
  * spiel/wertung.ts, engine/fehlerart.ts, engine/stufen.ts.
  */
+import { holeZurueck } from "./zurueckstellen";
 import { buchkuerzelAus } from "../spiel/buchkuerzel";
 import { probeherkunftAus, type Probeherkunft } from "../spiel/probepartie";
 import type { Color } from "chessops/types";
@@ -364,7 +365,11 @@ export function spielstandAus(roh: unknown): Spielstand {
   const gueltige = partien
     .filter((e): e is Partieeintrag => e !== null && !e.partie.einstellung.probe)
     .slice(0, MAX_PARTIEN);
-  return {
+  const zurueckgestellt = ohneProbe(partieAus(roh.zurueckgestellt));
+  // Holt eine zurückgestellte App-Partie zurück, wenn beim Lesen keine Partie läuft (Absturz oder
+  // Schließen mitten im Übergang, zurueckstellen.ts).
+  return holeZurueck({
+    ...(zurueckgestellt ? { zurueckgestellt } : {}),
     // Eine Probepartie gehört nie in „laufend“ oder „partien“, nur in „probe“ (Format 8).
     laufend: ohneProbe(partieAus(roh.laufend)),
     probe: nurProbe(partieAus(roh.probe)),
@@ -376,5 +381,5 @@ export function spielstandAus(roh: unknown): Spielstand {
       roh.besiegt,
       gueltige.map((e) => e.partie),
     ),
-  };
+  });
 }

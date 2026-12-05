@@ -8,8 +8,8 @@
  * Wünsche des Autors: je Partie Porträt des Gegners, gespielte Farbe, Zeitart (Zeichen
  * und Name, damit es nicht nur am Zeichen hängt) und die Zahlen beider Seiten; jede Zeile baut
  * Partiezeile.tsx. Filter und Sortierung, mehrere Filter zugleich (Partienfilterleiste.tsx),
- * „Weitere Partien zeigen“ und „Partie einlesen (PGN)“ (PgnImport.tsx), auch wenn noch keine
- * Partie gespielt ist. Ungewertete Partien löscht man im Löschmodus (PartieLoeschen.tsx):
+ * „Weitere Partien zeigen“, „Partie einlesen (PGN)“ (PgnImport.tsx) und „Von Lichess oder
+ * Chess.com holen“ (PartienAbruf.tsx, Funktion E), auch wenn noch keine Partie gespielt ist. Ungewertete Partien löscht man im Löschmodus (PartieLoeschen.tsx):
  * Papierkorb neben Filter und Sortieren, Partien antippen, „Ausgewählte löschen“.
  * Die Karte „Deine Spielstärke“ (LetzteSpielstaerke.tsx) steht unter Spielen.
  * Abhängigkeiten: Partiezeile, PartieLoeschen, spiel/partie.ts, spiel/wertung.ts, speicher/partien.ts,
@@ -33,6 +33,7 @@ import type { Partieeintrag } from "../../../speicher/partien";
 import { Partienfilterleiste } from "./Partienfilterleiste";
 import { Loeschleiste, LoeschmodusKnopf } from "./PartieLoeschen";
 import { Partiezeile } from "./Partiezeile";
+import { PartienAbruf } from "./PartienAbruf";
 import { PgnImport } from "./PgnImport";
 import { Titelsymbol } from "../bausteine/Titelsymbol";
 import { MitInfoblase } from "../bausteine/Infoblase";
@@ -112,7 +113,8 @@ export function Partienliste({ partien }: { partien: readonly Partieeintrag[] })
       <section className="karte partienliste" data-tour="spielen-partien">
         <Partienkopf leer />
         <LeerePartien />
-        <PgnImport />
+        <PgnImport key="pgnimport" />
+        <PartienAbruf key="partienabruf" />
       </section>
     );
   // Ohne sichtbaren Filter (weniger als FILTER_AB Partien) gilt auch keiner, etwa nach dem Löschen.
@@ -142,7 +144,10 @@ export function Partienliste({ partien }: { partien: readonly Partieeintrag[] })
     <>
       <section className="karte partienliste" data-tour="spielen-partien">
         <Partienkopf />
-        <PgnImport />
+        {/* Gleiche Schlüssel wie in der leeren Liste: Nach der ersten übernommenen Partie bleiben
+            beide Aufklapper offen, samt geholter Liste (Funktion E, 5.12.2026). */}
+        <PgnImport key="pgnimport" />
+        <PartienAbruf key="partienabruf" />
         {mitFilter && (
           <Partienfilterleiste
             filter={filter}

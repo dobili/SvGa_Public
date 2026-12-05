@@ -174,3 +174,73 @@
   font-size: var(--groesse-klein);
   color: var(--text-leise);
 }
+
+/* „Von Lichess oder Chess.com holen“ (Funktion E, 5.12.2026): Liste mit Haken, wie die
+   Partienliste, je Zeile Gegner und darunter Ergebnis, Datum, Bedenkzeit, Farbe. */
+.abrufliste {
+  display: grid;
+  gap: calc(var(--raster) / 2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.abrufliste > legend {
+  padding: 0;
+  margin-bottom: calc(var(--raster) / 2);
+}
+
+.abrufliste > .knopf-link {
+  justify-self: start;
+}
+
+.abrufzeilen {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--linie);
+}
+
+.abrufzeile {
+  border-bottom: 1px solid var(--linie);
+}
+
+.abrufzeile > label {
+  display: flex;
+  align-items: center;
+  gap: var(--raster);
+  min-height: var(--tippflaeche);
+  padding: calc(var(--raster) / 2) 0;
+  cursor: pointer;
+}
+
+.abrufzeile input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--gold);
+}
+
+.abrufzeile-text {
+  display: grid;
+  min-width: 0;
+}
+
+.abrufzeile-gegner {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.abrufzeile-angaben {
+  font-size: var(--groesse-klein);
+  color: var(--text-leise);
+}
+
+.abrufzeile.vorhanden > label {
+  cursor: default;
+  opacity: 0.6;
+}

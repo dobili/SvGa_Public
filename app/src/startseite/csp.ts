@@ -7,6 +7,8 @@
  * lahmlegt; ein Oberflächentest (tests/e2e/csp.spec.ts) erzwingt sie probeweise. Die beiden
  * kleinen eingebetteten Skripte der Startseite und der App erlaubt die Regel über ihre Prüfsumme,
  * die vite.config.ts beim Bauen berechnet und mit dieser Regel in dist/_headers schreibt.
+ * Einzige Ausnahme von „nur eigene Dateien“: connect-src erlaubt die Schnittstellen von Lichess
+ * und Chess.com für „Von Lichess oder Chess.com holen“ (Funktion E, 5.12.2026).
  * Abhängigkeiten: keine (reine Textfunktionen, testbar ohne Browser).
  */
 
@@ -17,7 +19,9 @@ const FESTE_REGELN: readonly string[] = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  "connect-src 'self'",
+  // Seit Funktion E (5.12.2026): eigene Partien von Lichess oder Chess.com holen, nur auf
+  // Knopfdruck (app/partienabruf.ts). Genau diese beiden Server, sonst keiner.
+  "connect-src 'self' https://lichess.org https://api.chess.com",
   // Die Engine (Stockfish) läuft als WebAssembly in einem Worker.
   "worker-src 'self' blob:",
   "manifest-src 'self'",

@@ -1,6 +1,7 @@
 /**
  * Karte „Daten auf diesem Gerät“: Datensicherung, alle Daten der App löschen, Anleitung zum
- * Entfernen.
+ * Entfernen, darunter der Datenschutzabsatz zum Holen eigener Partien (DatenschutzAbruf.tsx,
+ * Funktion E, 5.12.2026).
  *
  * Rolle im Gesamtbild: Teil des Bereichs Ich. Löschen braucht eine Bestätigung im zweiten Schritt,
  * weil später auch Trainingsfortschritt dazugehört. Die Anleitung erklärt, wie das Symbol vom
@@ -15,6 +16,7 @@ import { useZurueckSchliesst } from "../../../app/blattstapel";
 import { loescheAlleDaten } from "../../../app/loeschen";
 import { t } from "../../../i18n/sprache";
 import { vergiss } from "../../../speicher/speicher";
+import { DatenschutzAbruf } from "./DatenschutzAbruf";
 import { Datensicherung } from "./Datensicherung";
 import { MitInfo } from "../bausteine/InfoKnopf";
 import { Knopfsymbol } from "../bausteine/Knopfsymbol";
@@ -110,6 +112,7 @@ export function DatenLoeschen() {
         </p>
       )}
       <Anleitung />
+      <DatenschutzAbruf />
     </section>
   );
 }

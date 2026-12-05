@@ -6,7 +6,8 @@
  * darunter die weiteren Modi aus der Liste TAKTIKMODI (Serie ohne Fehler; ein späterer Modus
  * ergänzt eine Zeile) und „Wiederholen“. Früher standen hier Quellenwahl, Aufklappliste, Chips
  * und drei Erklärungen untereinander (ZusatzWahl.tsx, BuchWahl). Zusatzaufgaben tragen ihre
- * Kennzeichnung (Herkunft, Lizenz) sichtbar unter der Runde.
+ * Kennzeichnung (Herkunft, Lizenz) sichtbar unter der Runde. Unter der Karte führt ein Link zur
+ * Druckansicht mit dem gewählten Motiv (Funktion C).
  * Abhängigkeiten: training/taktiktrainer.ts, training/zusatzaufgaben.ts, startkarte/*, i18n.
  */
 import { t } from "../../i18n/sprache";
@@ -39,6 +40,7 @@ import { Startkarte } from "./startkarte/Startkarte";
 import { useGemerkt, useGemerkteStufe } from "./startkarte/useGemerkt";
 import { useTrainerthema } from "./trainerthema";
 import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
+import { Drucklink } from "../komponenten/druck/Druckeinstieg";
 
 const AUFGABEN_JE_RUNDE = 8;
 type Quelle = "buch" | "zusatz";
@@ -197,25 +199,31 @@ export function TaktikStart({
   const stufentext = t(buch ? "stufen.text.geeicht" : "zusatzaufgaben.stufenText");
   const bereit = buch || zusatz.art === "fertig";
   return (
-    <Startkarte
-      kennung="taktik"
-      testkennung="taktik-wahl"
-      zeilen={[
-        quellenzeile(quelle, setzeQuelle),
-        motiv,
-        stufenzeile(w.stufe, w.setzeStufe, stufentext),
-      ]}
-      hinweis={buch ? null : <Zusatzhinweis zusatz={zusatz} />}
-      start={{
-        zusatz: aufgabenzahl(AUFGABEN_JE_RUNDE),
-        gesperrt: !bereit,
-        testkennung: "taktik-start-runde",
-        starte: () =>
-          starte(buch ? { thema, stufe: w.stufe } : { zusatz: { thema: zthema, stufe: w.stufe } }),
-      }}
-      modi={modi}
-      hilfen={[t("zusatzaufgaben.buchHinweis"), t("serie.erklaerung")]}
-    />
+    <>
+      <Startkarte
+        kennung="taktik"
+        testkennung="taktik-wahl"
+        zeilen={[
+          quellenzeile(quelle, setzeQuelle),
+          motiv,
+          stufenzeile(w.stufe, w.setzeStufe, stufentext),
+        ]}
+        hinweis={buch ? null : <Zusatzhinweis zusatz={zusatz} />}
+        start={{
+          zusatz: aufgabenzahl(AUFGABEN_JE_RUNDE),
+          gesperrt: !bereit,
+          testkennung: "taktik-start-runde",
+          starte: () =>
+            starte(
+              buch ? { thema, stufe: w.stufe } : { zusatz: { thema: zthema, stufe: w.stufe } },
+            ),
+        }}
+        modi={modi}
+        hilfen={[t("zusatzaufgaben.buchHinweis"), t("serie.erklaerung")]}
+      />
+      {/* Funktion C (5.12.2026): das gewählte Motiv als Arbeitsblatt mit Lösungsseite drucken. */}
+      {buch && <Drucklink wert={`taktik:${thema}`} text={t("druck.einstieg.taktik")} />}
+    </>
   );
 }
 

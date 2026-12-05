@@ -19,6 +19,7 @@ kennen.
 | `i18n/`       | Alle sichtbaren Texte (`de.json`)                           | `sprache.ts`                   |
 | `speicher/`   | Nutzerdaten auf IndexedDB, Umwandlung, Datensicherung       | `speicher.ts`, `format.ts`     |
 | `ui/`         | Brett, Komponenten, Bildschirme, Stil                       | `bildschirme/Abbildung.tsx`    |
+| `druck/`      | Druckansicht: Auswahl und Aufgaben eines Arbeitsblattes     | `druckwahl.ts`                 |
 | `autor/`      | Aufgabenseite des Autors: Aufgabendatei lesen, Links, Haken | `aufgabendatei.ts`             |
 | `startseite/` | Statische Startseite des Buches (/, /installieren/)         | `startseite.ts`                |
 | `sw.ts`       | Service Worker für die Offline-Nutzung                      | –                              |

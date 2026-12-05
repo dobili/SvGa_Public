@@ -30,12 +30,19 @@ import { Varianten } from "../ui/bildschirme/Varianten";
 import { VariantenAbfrage } from "../ui/bildschirme/VariantenAbfrage";
 import { ANSICHT_VARIANTENKARTE, Variantenkarte } from "../ui/bildschirme/Variantenkarte";
 import { nachgeladen } from "./nachladen";
+import { ANSICHT_DRUCK } from "../druck/druckwahl";
 import {
   ANSICHT_ABENTEUER,
   ANSICHT_AUFGABEN,
   ANSICHT_BESPRECHUNG,
   ANSICHT_PARTIE,
 } from "../abenteuer/schnittstelle/modul";
+
+// Druckansicht (Funktion C, 5.12.2026) nachgeladen: Sie braucht nur, wer ein Arbeitsblatt druckt.
+const Druckansicht = nachgeladen(
+  () => import("../ui/bildschirme/Druckansicht").then((m) => m.Druckansicht),
+  true,
+);
 
 // Bildschirme des Schach-Abenteuers nur nachgeladen: kein Spielcode im Startpfad der Buch-Fassung
 // (app/nachladen.tsx, bau/startpfad.ts, Auftrag 4.12.2026).
@@ -93,6 +100,8 @@ export const ZUSATZANSICHTEN: readonly Zusatzansicht[] = [
   { kennung: ANSICHT_VARIANTENKARTE, Bildschirm: Variantenkarte },
   // Q5-1c: eine Abbildung mit Ziel gegen die Engine ausspielen (Wert: Nummer der Abbildung).
   { kennung: ANSICHT_ZIELPARTIE, Bildschirm: Zielpartie },
+  // Druckansicht: Arbeitsblatt mit Lösungsseite (Wert: „abbildungen:5“, „taktik:spiess“, druckwahl.ts).
+  { kennung: ANSICHT_DRUCK, Bildschirm: Druckansicht },
   // Schach-Abenteuer (docs/spiel/, Schritt 5): die Hülle lädt das Spiel erst auf Wunsch.
   { kennung: ANSICHT_ABENTEUER, Bildschirm: AbenteuerAnsicht, vollbild: true },
   // Aufgabenrunde des Abenteuers im Trainer der App (Regelwerk R30 bis R32), Wert: Auftragskennung.

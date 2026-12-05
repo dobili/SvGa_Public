@@ -1,0 +1,211 @@
+/*
+ * Druckansicht (Funktion C, 5.12.2026): Auswahl, Vorschau des Arbeitsblattes und der Druckstil.
+ *
+ * Rolle im Gesamtbild: Auf dem Bildschirm sieht das Blatt aus wie Papier (weiß, schwarze Schrift,
+ * auch im dunklen Farbschema). Beim Drucken (@media print) bleibt nur das Blatt: Alles, was das
+ * Blatt nicht enthält und nicht selbst das Blatt ist, fällt weg (Leiste, Kopfzeile, Auswahl,
+ * Knöpfe, Hinweise); die Vorfahren des Blattes verlieren Ränder, Höhen und Hintergründe, damit
+ * mehrere Seiten sauber umbrechen. Jede Seite endet mit einem Seitenumbruch, die Lösungsseite
+ * beginnt auf einer neuen Seite.
+ * Abhängigkeiten: ui/bildschirme/Druckansicht.tsx, ui/komponenten/druck/*.
+ */
+
+.druckwahl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--raster);
+}
+
+.druckwahl-zeile {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--raster) / 2);
+}
+
+.druckwahl-titel {
+  font-size: var(--groesse-mittel);
+  font-weight: 600;
+}
+
+.druckwahl-haken {
+  display: flex;
+  align-items: center;
+  gap: var(--raster);
+  min-height: var(--tippflaeche);
+}
+
+.druckknoepfe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--raster);
+}
+
+.druckknoepfe .knopfreihe button,
+.drucklink,
+.kapitel-druck .karte-titel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--raster);
+}
+
+.druckvorschau-titel {
+  margin: 0;
+  font-size: var(--groesse-titel);
+}
+
+/* Das Blatt: auf dem Bildschirm wie Papier, unabhängig vom Farbschema. */
+.druckblatt {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--raster) * 2);
+  color: #000000;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.3;
+}
+
+.druckseite {
+  background: #ffffff;
+  color: #000000;
+  padding: 12mm 10mm;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 4mm;
+}
+
+.druckkopf {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2mm 6mm;
+  border-bottom: 0.4mm solid #000000;
+  padding-bottom: 2mm;
+}
+
+.druckkopf-titel {
+  margin: 0;
+  font-size: 14pt;
+}
+
+.druckkopf-name {
+  margin: 0;
+  white-space: pre;
+}
+
+.druckraster {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6mm 8mm;
+}
+
+.druckseite[data-spalten="3"] .druckraster {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5mm 5mm;
+  font-size: 9pt;
+}
+
+.druckaufgabe {
+  break-inside: avoid;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5mm;
+}
+
+.druckaufgabe-kopf {
+  margin: 0;
+  font-weight: 700;
+}
+
+.druckaufgabe-text {
+  margin: 0;
+}
+
+.druckbrett {
+  display: block;
+  width: 100%;
+  max-width: 75mm;
+  height: auto;
+}
+
+/* Drei Reihen auf A4 (sechs und neun je Seite): kleinere Bretter, damit Seite und Quelle passen. */
+.druckseite[data-jeseite="6"] .druckbrett {
+  max-width: 60mm;
+}
+
+.druckseite[data-jeseite="9"] .druckbrett {
+  max-width: 52mm;
+}
+
+.druckloesungsliste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+}
+
+.druckloesungsliste li {
+  break-inside: avoid;
+}
+
+.druckquelle {
+  margin-top: auto;
+  padding-top: 2mm;
+  border-top: 0.2mm solid #808080;
+  font-size: 8pt;
+  color: #333333;
+}
+
+@page {
+  size: A4;
+  margin: 10mm;
+}
+
+@media print {
+  /* Nur das Blatt: alles, was es nicht enthält und nicht in ihm steht, fällt weg. */
+  body:has(.druckblatt) *:not(:has(.druckblatt), .druckblatt, .druckblatt *) {
+    display: none !important;
+  }
+
+  /* Die Vorfahren des Blattes: keine Ränder, Höhen, Schatten oder Hintergründe. */
+  html:has(.druckblatt),
+  body:has(.druckblatt),
+  body:has(.druckblatt) :has(.druckblatt) {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    gap: 0 !important;
+    display: block !important;
+  }
+
+  .druckblatt {
+    display: block;
+  }
+
+  .druckseite {
+    box-shadow: none;
+    padding: 0;
+    break-after: page;
+    min-height: 0;
+  }
+
+  .druckseite:last-child {
+    break-after: auto;
+  }
+
+  .druckloesungen {
+    break-before: page;
+  }
+}

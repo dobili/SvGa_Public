@@ -7,9 +7,10 @@
  * Das Kapitelbild folgt, sobald die Bilder des Buches final sind. Oben stehen der Fortschritt
  * des Lesers (AP 12), dann Trainer (Pflichtenheft 7) und Übungen in einer Karte, darunter die
  * Galerie der Abbildungen mit den Abhak-Knöpfen (Abbildungsgalerie.tsx).
- * Unter den Trainern führt ein Link zur Trainingsseite des Kapitels auf der Website.
+ * Unter den Trainern führt ein Link zur Trainingsseite des Kapitels auf der Website. Ganz unten
+ * steht die Karte „Arbeitsblatt drucken“ (Druckansicht, Funktion C).
  * Abhängigkeiten: daten/laden.ts, startseite/trainingsseiten.ts, Abbildungsgalerie,
- * Kapitelfortschritt, KapitelUebungen, i18n.
+ * Kapitelfortschritt, KapitelUebungen, druck/Druckeinstieg, i18n.
  */
 import { ladeKapitel, type Kapitel as KapitelDaten } from "../../daten/laden";
 import { t } from "../../i18n/sprache";
@@ -23,6 +24,7 @@ import { Trainerkarte } from "../komponenten/training/Trainerkarte";
 import { Titelsymbol } from "../komponenten/bausteine/Titelsymbol";
 import { kapiteladresse } from "../../startseite/trainingsseiten";
 import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
+import { KapitelDruck } from "../komponenten/druck/Druckeinstieg";
 
 /**
  * Trainer und Übungen des Kapitels in einer Karte (Konzept 10.1: „Trainer des Kapitels“; seit
@@ -61,6 +63,8 @@ function Inhalt({ kapitel }: { kapitel: KapitelDaten }) {
       <Kapitelfortschritt kapitel={kapitel} />
       <TrainingUndUebungen kapitel={kapitel} />
       <Abbildungsgalerie kapitel={kapitel} />
+      {/* Funktion C (5.12.2026): Abbildungen und Übungen als Arbeitsblatt drucken. */}
+      <KapitelDruck kapitel={kapitel} />
     </>
   );
 }

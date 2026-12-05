@@ -9,7 +9,7 @@ import type { Markierung } from "../../../analyse/werkzeug";
 import type { Abbildung } from "../../../daten/laden";
 
 /** Beispiel: Abb. 1.26 → ein rot umrandetes Feld d4 und sechs Pfeile auf d4. */
-export function buchmarkierungen(abbildung: Abbildung): Markierung[] {
+export function buchmarkierungen(abbildung: Pick<Abbildung, "felder" | "pfeile">): Markierung[] {
   return [
     ...abbildung.felder.map((f): Markierung => ({ typ: "feld", farbe: f.farbe, feld: f.feld })),
     ...abbildung.pfeile.map((p): Markierung => ({

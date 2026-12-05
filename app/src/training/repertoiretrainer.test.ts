@@ -18,9 +18,10 @@ const eroeffnungen = eroeffnungenAus(ladeKapitel(2));
 describe("Repertoire-Trainer", () => {
   it("die Eröffnungen sind die Abschnitte mit Steckbrief, ohne Übungen", () => {
     const titel = eroeffnungen.map((e) => e.titel);
-    expect(titel[0]).toBe("Die Spanische Partie (Ruy Lopez)");
+    expect(titel[0]).toBe("Spanische Partie (Ruy Lopez)");
     expect(titel.some((x) => x.startsWith("Übung"))).toBe(false);
-    expect(titel.some((x) => x.includes("1. d4"))).toBe(true);
+    expect(titel).toContain("Nimzo-Indische Verteidigung");
+    expect(titel).toContain("London-System");
     expect(eroeffnungen.length).toBeGreaterThanOrEqual(12);
   });
 

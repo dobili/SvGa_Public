@@ -4,6 +4,100 @@ Protokoll aller Entscheidungen mit Datum und Begründung. Die Entscheidungen bis
 stehen ausführlich im Pflichtenheft (Abschnitt „Entscheidungen vom 13.10.2026“) und im
 technischen Konzept; hier nur die Kurzfassung und alles, was danach dazukam.
 
+## Selbst geprüft (5.12.2026)
+
+Wunsch des Autors (5.12.2026): möglichst viele Punkte in docs/AUFGABEN_AUTOR.md selbst prüfen.
+Vier Prüfhelfer gingen alle App-Abschnitte, „Nur noch kurz ansehen“ (App) und die App-Rückfragen
+in Teil 2 durch: gebaute App, Chromium im Handymaß 390 × 844 (auch 360 und 412), vorhandene
+Oberflächentests, eigene Skripte, Code und Daten. 37 Punkte sind erledigt und entfernt; 61
+Punkte stehen nur noch mit dem Teil da, den allein der Autor prüfen oder entscheiden kann
+(„Vorgeprüft: …“); Q7-1 und DB4 bleiben unverändert.
+
+Entfernt, weil vollständig belegt:
+
+- N2375 Karte „Heute“, Vorschläge: Skript mit Leseständen (Abb. 0.1 bleibt, Tagesaufgabe ab 80 %
+  Kapitel 0), Startweg „spielen“, Grenzen nach stärkstem besiegtem Bot; heute-zustaende,
+  vorpruefung-neu, fehlertest-3.
+- N2597 Übungsplan: Skript mit fester Uhr (Minuten zählen, Schonfrist 3 Minuten), wochenziel.spec.
+- N2356 Denkroutine-Karten: Titel aus den Buchdaten, Kurzzeilen sind Bruchstücke des Buchtexts
+  (Codebeleg Schrittkarten.tsx).
+- N2490 Aufgabenlink im offenen Tab, ungültiger Link, „?fbclid“: Skript, fehlertest-3, teilen.spec.
+- N2137 Karte „Heute“ über Mitternacht, fällige Wiederholung, Kurzplan: heute-zustaende,
+  fehlertest-3, wochenziel.
+- N2446 Kapitelringe springen an die richtige Stelle, 150 % Schrift: Skript, profil-und-seiten.
+- N2344 Kandidaten mit Engine-Wert: vorpruefung-alt, englisches Werkzeugfoto.
+- N2541 Lernsammlung und Fehlerdatenbank bearbeiten, Rückgängig-Leiste verschwindet nach 10 s:
+  sammlung-bearbeiten, lernsammlung, eigener Zeittest.
+- N1075 Lichess-Zusatzaufgaben, roter Pfeil und Verlust: taktik-wiederholung, vorpruefung-alt.
+- N2444 Zähltrainer-Seite unter dem Brett, Verlust-Schach als Schach: trainer-feinheiten,
+  roentgenbegruendung.test.
+- N1013 Zug erraten ohne Pfeil nach Treffer, Listen ohne Netz: trainer-feinheiten, vorpruefung-alt.
+- N2585 Tipp neben das Zielfeld wählt die eigene Figur: Touch-Skript, treffer.ts mit
+  Komponententest.
+- N2353 Kopf mit ⓘ, Porträt über der Auswertung, „i“ im Blatt „Partie einstellen“: echte Partie,
+  spielen, vorpruefung-alt.
+- N2339 Revanche, Ziel „Spielen“, Plan „Zum Spielen“ mit aktiver Leiste: rivale, ziele,
+  dreissigminuten, Skript.
+- N2329 Uhren, Auswertungsbalken, „Zurücknehmen“ nach Partieende weg: echte Partie,
+  Partiestatus.tsx.
+- N2461 Eigene Bots ohne leere Fläche, Blitz auf Zeit, Zurück-Taste: vorpruefung-neu,
+  zeitablauf, zurueck-blatt.
+- N2325 Kurve, „Zur Stellung“, Bot-Karten, Name im Filter, ruhige Auswertung: auswertung-kurve,
+  -zeitleiste, -varianten, -ruhig, auswertungbilder.
+- N2462 PGN in deutscher Notation, Crazyhouse abgelehnt, Chess960: fehlertest-spielen,
+  pgnimport.test.
+- N2511 Probepartie zählt nicht: Speicher vor und nach der Partie verglichen, nur spiel.probe
+  ändert sich.
+- N2564 Analyse abbrechen und fortsetzen: Skript (rechnet nur den Rest), varianten-stufe3.
+- N2527 Übung nach dem Lösen, Variante aus der Fehlerdatenbank: varianten-stufe4, Skript.
+- N2570 Varianten aus Buchpartie und „Aktuelle Turniere“: varianten-stufe4, Skript.
+- N2572 Rückfrage „Variante speichern?“, Gabel an einer Abbildung: Skript, vorpruefung-neu,
+  varianten.
+- N2576 Engine-Folgen: vorpruefung-neu, auswertung-varianten, auswertung-zweige, enginefolgen.test.
+- N2500, N2501, N2519, N2560, N2512, N2528 Varianten (neun Startkacheln, Stift und Legende, Baum
+  und Karte, Analyse, Probepartie, Abfrage): varianten, varianten-stufe2 bis 4,
+  auswertung-varianten, vorpruefung-neu.
+- N2514 Touren nennen Stift, Papierkorb, „Bearbeiten“ und „Löschen“: Codebeleg
+  variantentouren.ts, de.json.
+- N2401 „Los geht's“ im Profil und Glanzstück-Fenster: eigener Oberflächentest, fehlertest-3.
+- N2310 Profil (Kacheln, Tour, Phasen, Fenster, Ring, Sicherung): profil-und-seiten,
+  heute-zustaende, ordenkunst, fehlertest-3, auswertung-varianten, sicherung-zustaende; der Ring
+  zählt seit einem weiteren Trainer bis 18 (Text „bis 17“ war veraltet).
+- N2424 Englische Lizenzseite, Maia ohne Netz, zwei Tabs, Sicherung um Mitternacht:
+  profil-und-seiten, fehlertest-3, maia-abbruch, eigener Zwei-Tab-Test, sicherung-zustaende.
+- N2432 Wiki ohne Buchbefunde: die 386 Seiten aus pipeline/wiki.py nachgesehen.
+- N2363 Pfade in Texten: alle „›“-Pfade in de.json gegen die Seitentitel geprüft; behoben:
+  botstaerke.erklaerung nennt jetzt „Einstellungen › Bots und Wertung“.
+- N2962 Fehlermeldungen nennen den nächsten Schritt: Abb. 1.26 mit gesperrter Kapiteldatei
+  (eigener Test); behoben: auch kandidaten.engine.fehler nennt jetzt „Neu laden“ und „Fehler
+  melden“.
+
+Bei der Prüfung behoben (die Punkte bleiben mit neuem Text, wo noch etwas offen ist):
+
+- Falle oder Köder (N2940): Lichess-Aufgaben zeigen ihre Wertung erst nach der Entscheidung;
+  vorher verriet die fehlende Wertung die Praxisfallen. „(Lichess) (Auch im Buch: …)“ heißt jetzt
+  „(Lichess). Auch im Buch: Abb. …“.
+- Trainingsseite (N2261): lange Kacheltitel („Fehlerdatenbank“) trennen statt über den Rand zu
+  laufen; die Tour folgt der Reihenfolge der Kacheln (Lernsammlung, Varianten, Fehlerdatenbank).
+- Varianten (N2503): Ein langer Druck auf einen Zug öffnet das Menü, das Loslassen schließt es
+  nicht mehr (nur ein Tipp, der auf dem dunklen Rand beginnt, schließt ein Blatt).
+- Zeitleiste und Besprechung: Die Theoriekarte nennt die Eröffnung, in der die Partie ist (nach
+  1. e4 e5 2. Sf3 nicht mehr „Spanische Partie“).
+- Profilkopf (N2950): Die Abdeckung hinter dem Text deckt rechts mit 88 % und 80 % statt 78 % und
+  60 %; damit erreicht der Text auf jedem Hintergrund mindestens 4,5 : 1 (gemessen, hell und
+  dunkel).
+- Lizenztexte (N2420): Der Server schickt /lizenzen/* und /maia/*.txt als UTF-8 (_headers);
+  vorher zeigten Browser „â€˜Sourceâ€™“.
+- Werkzeugfotos (N1036): Das englische Foto „Square“ zeigte den Reiter „Key squares“ (Auswahl
+  ohne exact); beide Fotosätze neu erzeugt, jetzt mit dem Symbol „Variante“ in der Leiste.
+- Repertoire- und Abweichungstrainer: Die Eröffnungen aus Kapitel 2 heißen kurz wie die Gambits
+  („London-System“ statt „Positionelle Systeme: Das London-System“).
+- Werkzeugkarten: Befundtitel ohne Linienfarbe stehen nicht mehr eingerückt (etwa „Steckbrief in
+  Kürze“ an Abb. 2.5).
+- Rückblickkarte: „64 %“ bricht nicht mehr zwischen Zahl und Prozentzeichen um (geschütztes
+  Leerzeichen in engine.urteil.*).
+- Codeführer „Die App in Zahlen“ (N2433): 19 Trainer, Version 0.3.122.
+
 ## 4.12.2026 – Politur der Schach-App (Englisch, Barrierefreiheit, Fehlermeldungen)
 
 - **Englisch einheitlich:** en.json mischte britische und amerikanische Schreibung. Jetzt

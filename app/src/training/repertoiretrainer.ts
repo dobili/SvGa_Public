@@ -17,6 +17,7 @@ import type { Beispiel, Knoten } from "../daten/generiert/beispiel";
 import type { Abbildung, Kapitel } from "../daten/generiert/kapitel";
 import { kanonischeLinie, stellungNach, zuegeAusText } from "./uebungsaufgabe";
 import { buchbeispiele } from "../daten/buchbeispiele";
+import { ohneArtikel } from "../schach/eroeffnungsindex";
 
 /** Kürzere Wege sind Seitenblicke im Text, keine Variante zum Üben. */
 export const MINDESTENS_HALBZUEGE = 8;
@@ -91,9 +92,13 @@ export function schluesselfragen(
   });
 }
 
-/** Titel ohne LaTeX-Abstände („1.\,d4“ → „1. d4“). */
+/**
+ * Titel ohne LaTeX-Abstände („1.\,d4“ → „1. d4“), kurzer Name ohne Vorspann und Artikel wie bei
+ * den Gambits („Positionelle Systeme: Das London-System“ → „London-System“): Auf dem Handy wird
+ * die Auswahlliste sonst sehr breit (Selbstprüfung 5.12.2026).
+ */
 function titelVon(beispiel: Beispiel): string {
-  return beispiel.titel.replace(/\\,/g, " ");
+  return ohneArtikel(beispiel.titel.replace(/\\,/g, " "));
 }
 
 /**

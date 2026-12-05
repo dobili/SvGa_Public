@@ -36,6 +36,12 @@
   Cache-Control: public, max-age=604800
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+# Lizenztexte sind UTF-8 (Anführungszeichen, Namen); ohne charset lesen Browser sie als
+# Windows-1252 und zeigen „â€˜“ statt „‘“ (Selbstprüfung N2420, 5.12.2026).
+/lizenzen/*
+  Content-Type: text/plain; charset=utf-8
+/maia/*.txt
+  Content-Type: text/plain; charset=utf-8
 # Sicherheit für alle Seiten (19.10.2026): kein Raten des Dateityps, keine Einbettung in fremde
 # Seiten, beim Verlassen nur die Domain als Herkunft, keine Kamera, kein Mikrofon, kein Standort.
 # Seit T4 (25.10.2026) dazu HSTS (ein Jahr nur verschlüsselt, ohne Unterdomains); die Content

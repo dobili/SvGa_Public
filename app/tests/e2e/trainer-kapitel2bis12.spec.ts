@@ -20,7 +20,7 @@ test("Repertoire-Trainer: Spanisch als Weiß, falscher Zug zeigt den Buchzug", a
   await starteImBrowser(page);
   await oeffneTrainer(page, "repertoire");
   const wahl = page.getByTestId("repertoire-wahl");
-  await waehleInZeile(page, "zeile-eroeffnung", "Die Spanische Partie (Ruy Lopez)");
+  await waehleInZeile(page, "zeile-eroeffnung", "Spanische Partie (Ruy Lopez)");
   await waehleInZeile(page, "zeile-seite", "Weiß");
   await wahl.getByRole("button", { name: "Runde starten" }).click();
   const runde = page.getByTestId("trainerrunde");
@@ -286,7 +286,7 @@ test("Abweichungsmodus: Spanisch als Weiß, Engine verlässt das Buch, Antwort w
   await starteImBrowser(page);
   await oeffneTrainer(page, "abweichung");
   const wahl = page.getByTestId("abweichung-wahl");
-  await waehleInZeile(page, "zeile-eroeffnung", "Die Spanische Partie (Ruy Lopez)");
+  await waehleInZeile(page, "zeile-eroeffnung", "Spanische Partie (Ruy Lopez)");
   await waehleInZeile(page, "zeile-seite", "Weiß");
   await wahl.getByRole("button", { name: "Runde starten" }).click();
   const runde = page.getByTestId("trainerrunde");

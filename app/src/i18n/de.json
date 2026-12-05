@@ -2873,7 +2873,7 @@
   "botstaerke.bereichEtwa": "etwa {von} bis {bis}",
   "botstaerke.bereich": "{von} bis {bis}",
   "botstaerke.thema": "Stärke der Bots",
-  "botstaerke.erklaerung": "Die Zahl schätzt, welche Wertung auf Lichess ein Mensch hätte, der so spielt wie dieser Bot. Sie stammt aus vielen Testpartien und ist auf etwa 100 Punkte genau. Jeder Bot hat eine Zahl für Blitz, Schnellschach und Klassisch; du siehst die zur gewählten Bedenkzeit. Mit Maia (Einstellungen › Bots) spielen die meisten Bots etwas stärker, die Zahl passt sich dann an. Bei eigener Stufe und eigenen Bots ist die Zahl nur aus den Einstellungen geschätzt.",
+  "botstaerke.erklaerung": "Die Zahl schätzt, welche Wertung auf Lichess ein Mensch hätte, der so spielt wie dieser Bot. Sie stammt aus vielen Testpartien und ist auf etwa 100 Punkte genau. Jeder Bot hat eine Zahl für Blitz, Schnellschach und Klassisch; du siehst die zur gewählten Bedenkzeit. Mit Maia (Einstellungen › Bots und Wertung) spielen die meisten Bots etwas stärker, die Zahl passt sich dann an. Bei eigener Stufe und eigenen Bots ist die Zahl nur aus den Einstellungen geschätzt.",
   "spielen.kategorie.stufe": "Eigene Stufe",
   "spielen.kategorie.eigene": "Eigene Bots",
   "spielen.eigene.verwalten": "Eigene Bots verwalten",

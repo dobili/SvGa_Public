@@ -2873,7 +2873,7 @@
   "botstaerke.bereichEtwa": "about {von} to {bis}",
   "botstaerke.bereich": "{von} to {bis}",
   "botstaerke.thema": "Strength of the bots",
-  "botstaerke.erklaerung": "The number estimates which Lichess rating a person would have who plays like this bot. It comes from many test games and is accurate to about 100 points. Every bot has one number for blitz, rapid and classical; you see the one for the chosen time control. With Maia (Settings › Bots) most bots play somewhat stronger, and the number adjusts. For a custom level and custom bots the number is only estimated from the settings.",
+  "botstaerke.erklaerung": "The number estimates which Lichess rating a person would have who plays like this bot. It comes from many test games and is accurate to about 100 points. Every bot has one number for blitz, rapid and classical; you see the one for the chosen time control. With Maia (Settings › Bots and rating) most bots play somewhat stronger, and the number adjusts. For a custom level and custom bots the number is only estimated from the settings.",
   "spielen.kategorie.stufe": "Custom level",
   "spielen.kategorie.eigene": "Custom bots",
   "spielen.eigene.verwalten": "Manage custom bots",

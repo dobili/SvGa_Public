@@ -2124,3 +2124,18 @@ Durch einen Dauertest gesichert (nur Funktion, kein Urteil des Autors nötig):
 
 - Q23-1 Statisten für PixelLab: geliefert und eingebaut (PixelLab Mappe 19, Statistenrollen
   `bademeister`, `holz`, `rad`, Anglerin und Hofhelfer; Porträts in N2867).
+
+### Optionale Erweiterungen I bis M und Selbstprüfung (Autor, 5.12.2026 abends)
+
+Der Autor nickt alle optionalen Punkte ab, „sofern ihr das alleine machen könnt“:
+- I: englische Fassung des Spiels (Spieltexte `texte/en.json`, Dialoge `dialoge/en/`; die Technik
+  aus mittel-2 steht, Dokument 17). Schilder mit Schrift bleiben vorerst, wie sie sind (Regel 5
+  dort). Übersetzt wird außerhalb des Repositorys und erst vollständig übernommen.
+- J: zweiter Spielstand je Gerät. K: Sammelziele im Tagebuch. L: neues Spiel nach dem Abspann
+  (Geschichte von vorn, stärkere Gegner, Fundstücke und Karten bleiben). M: Messung auf einem
+  schwachen Handy (gedrosselte CPU, vor der Android-Veröffentlichung).
+- Selbstprüfung: Haupt-Chat (Spiel) und App-Chat (App) prüfen die Punkte der Aufgabenliste
+  selbst im Browser und melden dem Autor nur, was seine Entscheidung braucht. Geprüftes wird
+  gelöscht und hier mit „Selbst geprüft“ und Prüfweg vermerkt; Punkte, die nur er beurteilen kann,
+  bekommen „Vorgeprüft: …“.
+

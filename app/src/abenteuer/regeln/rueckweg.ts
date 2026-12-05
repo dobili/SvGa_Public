@@ -19,6 +19,7 @@ import { variablenNachNadel, variablenNachPartie, variablenNachRunde } from "./d
 import { besteNadel, clubnadel } from "./karten";
 import { herausfordererMuenzen } from "./herausforderer";
 import { MUENZEN, strassensiegMuenzen } from "./muenzen";
+import { gegnerDerTagespartie, standNachTagespartie } from "./tagesgegner";
 import { nachStoryPartie } from "./wertung";
 
 /** Ein Club mit geänderten Feldern; fehlt er noch, entsteht er leer. */
@@ -46,13 +47,20 @@ export interface Partierueckweg {
 /**
  * Der Spielstand nach einer beendeten Partie: Clubkampf (Gegner ist der Clubchef des Ortes) →
  * Clubnadel und Versuch; Protokolleintrag; Dialogvariablen; laufende Partie und Karten gelöscht.
+ * Eine Partie gegen den Gegner des Tages (regeln/tagesgegner.ts) schreibt statt der Variablen
+ * einer Begegnung `ausgangTagesgegner` und beim ersten Sieg des Tages den Preis; `zufall` wählt ihn.
  */
 export function standNachPartie(
   stand: Abenteuerstand,
   ergebnis: Partieergebnis,
   daten: Spieldaten,
+  zufall: () => number = Math.random,
 ): Partierueckweg {
   const begegnung = ergebnis.kennung.split("#")[0] ?? "";
+  const tagesgegner = gegnerDerTagespartie(begegnung);
+  if (tagesgegner) {
+    return { begegnung, nadel: null, stand: tagesrueckweg(stand, ergebnis, tagesgegner, zufall) };
+  }
   const b = daten.begegnungen.find((x) => x.kennung === begegnung);
   const ort = daten.orte.find((o) => o.club?.chef === b?.gegner);
   const nadel = ort ? clubnadel(ergebnis.ausgang, stand.partiekarten) : null;
@@ -99,6 +107,40 @@ export function standNachPartie(
       ],
     },
   };
+}
+
+/**
+ * Rückweg einer Partie gegen den Gegner des Tages: Wertung, Protokoll (Gegner aus der Kennung),
+ * laufende Partie gelöscht, dann Ausgang und Preis (regeln/tagesgegner.ts). Keine Nadel, keine
+ * Variablen einer Begegnung. Der Tag des Preises ist der Tag des Partieendes.
+ */
+function tagesrueckweg(
+  stand: Abenteuerstand,
+  ergebnis: Partieergebnis,
+  gegner: string,
+  zufall: () => number,
+): Abenteuerstand {
+  const gewertet = gewerteterStand(stand, ergebnis);
+  const eintrag = {
+    ergebnis,
+    ort: stand.position.karte.split(".")[0] ?? "",
+    gegner,
+    wiedereinstieg: false,
+  };
+  const beendet = new Date(ergebnis.beendet);
+  const tag = Number.isNaN(beendet.getTime()) ? new Date() : beendet;
+  return standNachTagespartie(
+    {
+      ...gewertet,
+      laufendePartie: null,
+      laufendeWertung: null,
+      partiekarten: null,
+      protokoll: [...stand.protokoll, eintrag],
+    },
+    ergebnis.ausgang,
+    tag,
+    zufall(),
+  );
 }
 
 /** Was der Rückweg einer Aufgabenrunde liefert. */

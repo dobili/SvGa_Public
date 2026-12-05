@@ -9,7 +9,7 @@
  * Abhängigkeiten: regeln/quests.ts, regeln/verfolgung.ts, oberwelt/zielsuche.ts, texte/texte.ts,
  * oberwelt/steckbrieftext.ts, oberwelt/notizbuch.ts, oberwelt/FinchKarte.tsx,
  * oberwelt/Tagebuchseite.tsx, oberwelt/WasBisherGeschah.tsx, regeln/rueckblick.ts,
- * oberwelt/Herausforderungen.tsx.
+ * oberwelt/Herausforderungen.tsx, oberwelt/Tagesgegnerzeile.tsx.
  */
 import type { Spieldaten } from "../daten/laden";
 import { naechsterSchritt } from "../regeln/quests";
@@ -22,6 +22,8 @@ import { FinchKarte } from "./FinchKarte";
 import { notizen } from "./notizbuch";
 import { gegnerakten } from "./steckbrieftext";
 import { Herausforderungen } from "./Herausforderungen";
+import { Tagesgegnerzeile } from "./Tagesgegnerzeile";
+import { TAGESGEGNER } from "../regeln/tagesgegner";
 import { EigeneSeiten } from "./Tagebuchseite";
 import { WasBisherGeschah } from "./WasBisherGeschah";
 import { wasJetzt } from "./wasjetzt";
@@ -57,6 +59,18 @@ export function AufgabenSeite({
         />
       )}
       <ul>
+        <Tagesgegnerzeile
+          stand={stand}
+          daten={daten}
+          pfeil={(titel, an) => (
+            <Zielpfeilknopf
+              titel={titel}
+              an={an}
+              kennung={TAGESGEGNER}
+              beiKlick={() => beiZielpfeil(TAGESGEGNER)}
+            />
+          )}
+        />
         {laufend.map((q) => {
           const quest = questdaten(q.kennung);
           const schritt = quest ? naechsterSchritt(quest, q) : null;

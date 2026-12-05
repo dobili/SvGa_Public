@@ -11,15 +11,21 @@
  * Abhängigkeiten: schnittstelle/spielstand.ts.
  */
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
+import { TAGESGEGNER, herausforderungOffen, tagDesGeraets } from "./tagesgegner";
 
 /**
  * Die Kennung der verfolgten Quest, wenn sie noch läuft, sonst null.
  * Beispiel: verfolgteQuest „mapleFalls.ersterAbend“, Quest läuft → „mapleFalls.ersterAbend“;
- * dieselbe Quest erledigt → null.
+ * dieselbe Quest erledigt → null. Sonderfall „tagesgegner“: gilt, solange die Herausforderung des
+ * Tages offen ist (nach dem Abspann, heute noch nicht besiegt).
  */
-export function verfolgteLaufendeQuest(stand: Abenteuerstand): string | null {
+export function verfolgteLaufendeQuest(stand: Abenteuerstand, jetzt = new Date()): string | null {
   const kennung = stand.verfolgteQuest ?? null;
   if (!kennung) return null;
+  // Gegner des Tages (regeln/tagesgegner.ts): keine Quest, verfolgt, solange er heute offen ist.
+  if (kennung === TAGESGEGNER) {
+    return herausforderungOffen(stand.dialogvariablen, tagDesGeraets(jetzt)) ? kennung : null;
+  }
   return stand.quests.some((q) => q.kennung === kennung && !q.erledigt) ? kennung : null;
 }
 

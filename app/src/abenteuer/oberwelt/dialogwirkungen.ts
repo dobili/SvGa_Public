@@ -20,6 +20,7 @@ import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
 import { bildDesFundes } from "./fensterbankfunde";
 import { auftragFuer } from "./auftraege";
+import { auftragDesTages } from "./tagespartie";
 import { toenungsvariable, type Licht } from "./toenung";
 import { lichtJetzt } from "./uhrtoenung";
 import type { Weltdaten } from "./weltdaten";
@@ -121,6 +122,10 @@ export function dialogwirkungen(k: Wirkungskontext): Wirkungen {
     },
     beginnePartie: (begegnung) => {
       if (k.welt) m().auftrag.current = auftragFuer(begegnung, k.welt.daten, k.stand());
+    },
+    // Gegner des Tages nach dem Abspann (regeln/tagesgegner.ts): keine Begegnung der Spieldaten.
+    beginneTagespartie: () => {
+      if (k.welt) m().auftrag.current = auftragDesTages(k.welt.daten, k.stand(), new Date());
     },
     beginneAufgaben: (runde) => {
       m().runde.current = runde;

@@ -1953,3 +1953,25 @@ schließt nur das Blatt. In Chessfare allein (`nurSpiel()`) gibt es keinen Knopf
 `mitSpiel() && !nurSpiel()`, die Komponente lädt dann weder Glossar noch Blatt (eigener Baustein,
 erst beim Öffnen geladen). Ohne Glossareintrag und ohne Abbildung (Mrs. Calloways Springer) gibt
 es keinen Knopf; jedes andere Konzept der Brettbeispiele ist ein Glossarbegriff (Datentest).
+
+5.12.2026, Version 0.3.115 (Auftrag G, vom Autor freigegeben): Gegner des Tages nach dem Abspann.
+Jeden Kalendertag des Geräts (nicht die Spieluhr) fordert ein anderer bekannter Gegner {held} zu
+einer ganzen Partie heraus; ausgewählt der Reihe nach aus dem Datum (regeln/tagesgegner.ts), damit
+zwei Tage hintereinander nie derselbe kommt und jeder nach 15 Tagen wieder dran ist. Kandidaten
+sind 15 Gegner, die nach dem Abschied noch in ihrem Ort stehen (geprüft gegen den Endstand der
+Gesamtsimulation zu jeder Stunde): Coach Delgado, Buck, Mrs. Okafor, Batiste, Harlan, Ward, Skater
+Jo, Dr. Lin, Gus, Miss Odile, Rosa, Slick, Dash, Mira, Hollis. Nicht dabei: Big Joe (verlässt die
+Kantine nach Akt 3), Sol (steht nach Wards Bleiben nur nach dem Drachenfest, einer Nebenquest),
+Victor und die Turniergegner. Stärke: Geschichte plus 300 (R10), höchstens Abenteuerwertung plus
+200 (Erwartung nach Elo etwa 24 %), Zustand normal; Grundstellung, Karten erlaubt, Bedenkzeit nach
+Wahl, zählt für App und Wertung. Der erste Sieg des Tages bringt 40 Münzen oder eine zufällige
+Verbrauchskarte (ohne Ambroses Karten und Vorgaben); Remis und Niederlage lassen den Tag offen, der
+Dialog bietet „Noch einmal.“ an. Wo es erscheint: Das Ansprechen des heutigen Gegners öffnet
+`gegner-des-tages.herausforderung` statt seines eigenen Dialogs; „Erst etwas anderes.“ öffnet beim
+nächsten Ansprechen einmal den eigenen. Nach dem Epilog meldet ein Brief einmal je Tag, wer
+herausfordert, und richtet den Zielpfeil auf ihn, wenn keine Aufgabe verfolgt wird; im Tagebuch
+steht der Gegner oben bei den Aufgaben mit Pfeilknopf. Statt der Anschlagtafel in Cedar Creek
+(Vorschlag des Hauptchats), weil die Tafel kein Auslöser ist und der Brief überall wirkt. Speicher:
+nur Dialogvariablen (`tagesgegnerSiegAm`, `tagesgegnerGemeldet`, `tagesgegnerVertagt` u. a.), kein
+neues Feld; alte Stände laden unverändert. Neue Ink-Funktion `beginneTagespartie()`; die Partie hat
+keine Begegnung in begegnungen.json (Kennung `tagesgegner.<gegner>`, Rückweg in regeln/rueckweg.ts).

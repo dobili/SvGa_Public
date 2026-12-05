@@ -13,7 +13,8 @@
  * Rolle im Gesamtbild: Bindeglied zwischen Spielstand (verfolgte Quest), den Tiled-Karten des
  * Ortes (aus dem Paket, gemerkt) und der Szene (szene.ts, setzeZiel). Die Regeln stehen in
  * zielsuche.ts, das Zeichnen in zielmarker.ts, das Symbol im Tagebuch in Tagebuch.tsx.
- * Abhängigkeiten: kern.ts, zielsuche.ts, zielwege.ts, weltdaten.ts, daten/laden.ts, paket/paketlader.ts.
+ * Abhängigkeiten: kern.ts, zielsuche.ts, zielwege.ts, weltdaten.ts, daten/laden.ts, paket/paketlader.ts,
+ * useTagesbrief.ts.
  */
 import { useEffect, useState } from "react";
 import { findeKarte, type Ortdaten } from "../daten/laden";
@@ -25,6 +26,7 @@ import { verfolgteLaufendeQuest } from "../regeln/verfolgung";
 import { kartenbildAus, verfolgtesZiel, wegweiser, zielkarte, type Feld } from "./zielsuche";
 import type { Kartenbild } from "./zielsuche";
 import { ausgangsziel, ortsstufen } from "./zielwege";
+import { useTagesbrief } from "./useTagesbrief";
 
 /** So oft und so lange wartet der Hinweis auf die Szene, die gerade hochfährt. */
 const VERSUCHE = 25;
@@ -114,6 +116,8 @@ function gibSzene(
  * der Szene gerade zeigt, oder null (für ein verstecktes Testfeld, Orientierung.tsx).
  */
 export function useZielhinweis(k: Oberweltkern): Feld | null {
+  // Brief des Gegners des Tages: richtet den Pfeil auf ihn, einmal je Tag (useTagesbrief.ts).
+  useTagesbrief(k);
   const [gezeigt, setzeGezeigt] = useState<Feld | null>(null);
   const { welt, stand } = k;
   const quests = stand?.quests.map((q) => `${q.kennung}:${q.schritt}:${q.erledigt}`).join(",");

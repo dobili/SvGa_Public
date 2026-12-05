@@ -57,6 +57,14 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 - [ ] N2967. **Analyse-Werkzeuge (0.3.110, Schach-App):** Abb. 2.25, 7.26 und 12.3 mit den
       Werkzeugen ansehen: In 2.25 gewinnt …Sxe4 einen Bauern, in 7.26 erscheint e8=S+, in 12.3
       gilt exf6+ als Schach (Abzug durch Schlagen en passant).
+- [ ] N2974. **Gegner des Tages (0.3.115):** Nach dem Abschied von Ambrose fordert dich jeden Tag
+      ein anderer bekannter Gegner heraus (15 im Wechsel, etwa Delgado, Skater Jo, Dr. Lin, Rosa).
+      Nach dem Epilog meldet ein Brief im Tagebuch, wer heute dran ist, und der Zielpfeil zeigt
+      auf ihn. Sprich ihn an: Er fordert dich in eigener Stimme heraus, eine Stufe stärker als in
+      der Geschichte. Der erste Sieg des Tages bringt 40 Münzen oder eine zufällige Karte; nach
+      Remis oder Niederlage kannst du es gleich noch einmal versuchen. „Erst etwas anderes.“ führt
+      beim nächsten Ansprechen in seinen gewohnten Dialog. Prüfen: Passt die Stärke? Ist der Brief
+      zu aufdringlich oder genau richtig?
 - [ ] N2973. **„Im Buch nachlesen“ (0.3.114):** Zeigt eine Figur im Gespräch ein Konzept am Brett
       (zum Beispiel Lily die Gabel im Park von Maple Falls), steht neben ihrem Namen „Im Buch
       nachlesen“. Der Knopf öffnet ein Blatt mit dem Glossareintrag und der passenden Abbildung

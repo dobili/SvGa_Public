@@ -1382,19 +1382,15 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### App: Website, erster Start und Rundgang
 
-- [ ] N2156. **Website (zusammengefasst aus N2422, N2423, N2607):** Auf schach-von-grund-auf.com
-      prüfen: (1) Startseite, „Das Buch erhältst du“: Die Knöpfe „bei Thalia“ und „bei Amazon“
-      öffnen die Seite des Buches im Shop, darunter „In jeder Buchhandlung bestellbar: ISBN
-      978-3-9824715-8-7.“ Stimmt die ISBN, und fehlt ein Shop (etwa der Verlag selbst)?
-      (2) Impressum, Abschnitt „Quelltext und Rechte“: „Version 3 oder (nach deiner Wahl) jeder
-      späteren Version“, Link zum Quelltext und „Einstellungen › Lizenzen“. Passt der Wortlaut?
-      (3) Datenschutz (/datenschutz/) › „Speicher auf deinem Gerät“: Ein Absatz erklärt das Teilen
-      (Bild entsteht auf dem Gerät, Link enthält nur die Kennung der Aufgabe, sonst verschickt die
-      App nichts), Stand 31. Oktober 2026. Passt der Text für dich? Vorgeprüft: Der Link „Lizenzen“
-      unten auf Startseite, /training/ und /datenschutz/ führt zur Lizenzseite der App.
-- [ ] N924. **Querformat in der installierten App (Android):** Die installierte App dreht sich mit
-      dem Handy; quer erscheint das Querformat mit dem Brett links. (Wirkt erst nach dem
-      nächsten Update der Installation; notfalls die App neu installieren.)
+- [ ] N2156. **Website:** Passen dir auf schach-von-grund-auf.com (1) die Shops „bei Thalia“
+      und „bei Amazon“ (fehlt einer, etwa der Verlag?), (2) im Impressum „Quelltext und
+      Rechte“ der Wortlaut „Version 3 oder (nach deiner Wahl) jeder späteren Version“ und
+      (3) im Datenschutz unter „Speicher auf deinem Gerät“ der Absatz zum Teilen (Stand
+      15. November 2026)? Vorgeprüft: Links, ISBN 978-3-9824715-8-7 (Prüfziffer und Amazon-Link
+      stimmen), Lizenzen-Link in allen Fußzeilen.
+- [ ] N924. **Querformat in der installierten App (Android):** Dreht sich die installierte App
+      mit dem Handy, und erscheint quer das Brett links? (Notfalls die App neu installieren.)
+      Vorgeprüft: Das Manifest erlaubt jede Ausrichtung.
 
 ### App: Buch, Karte „Heute“ und Lernpfad
 
@@ -1402,69 +1398,27 @@ Buch und „Dein Weg durchs Buch“ sind nach deinen Entwürfen A2 „Heute“ u
 neu gebaut: weniger Text, mehr Bild. Bitte hell und dunkel ansehen (Profil › Einstellungen ›
 Anzeige).
 
-- [ ] N2375. **Karte „Heute“: Vorschläge (zusammengefasst aus N2591, N2592):** (1) Frisch
-      installiert steht dort „Anfangen · Kapitel 0 · Abb. 0.1“, auch wenn du vorher kurz in eine
-      andere Abbildung geschaut hast; eine nur kurz geöffnete Abbildung wird selbst vorgeschlagen
-      statt übersprungen. Die Tagesaufgabe (Taktik) erscheint erst, wenn Kapitel 0 zu 80 % gelesen
-      oder ein Trainer geschafft ist. Gibt es keine Alternativen, steht das Kreuz „Nicht jetzt“
-      rechts neben der großen Kachel. (2) Einstellungen › Bedienung, ganz unten „Was zuerst kommt“
-      auf „Spielen“: Nach fälligen Wiederholungen schlägt „Heute“ zuerst Partie, Taktikthema und
-      Kurzplan vor; die Startwahl der ersten Tour (Einstellungen › Hilfe › Rundgang) stellt das
-      ebenfalls ein. (3) „Ziel wählen“ mit einer Wertung um 900: keine Engine-Bots und keine Orden
-      der Stufen 6 bis 10, wohl aber Bots bis etwa 1200 und Kapitelziele; ohne Wertung zählt der
-      stärkste besiegte Bot. Vorgeprüft: der Grundfall von (1), (2) ohne die Startwahl, (3) mit
-      Wertung.
-- [ ] N2597. **Übungszeit:** Karte „Heute“ › „Wann übst du?“ › Übungszeit planen: Wochentage und
-      Dauer wählen (10 bis 60 Minuten), keine Uhrzeit. An einem Plantag steht beim Öffnen „Heute
-      ist dein Übungstag: 0 von 20 Minuten geschafft“ mit Balken und „Jetzt üben“. Ein paar
-      Minuten in der App üben (lesen, ziehen, lösen): Die Zahl steigt etwa jede Minute; wer drei
-      Minuten nichts antippt, zählt nicht weiter. Im Reiter der Karte steht „7/20 Min“.
-      Vorgeprüft bis auf das Zählen beim Üben und „7/20 Min“.
-- [ ] N2598. **Hinweise aus deinen Partien (zusammengefasst aus N2604):** Mindestens 5 gewertete
-      Partien gegen Bots in derselben Zeitart spielen und auswerten lassen. (1) Liegt eine Phase
-      deutlich (mindestens etwa 150 Punkte) unter deiner Schätzung, steht auf der Karte „Heute“ die
-      Kachel „Aus deinen Partien“: „Ein Hinweis aus deinen letzten 8 Partien: Im Endspiel spielst
-      du etwa 250 Punkte schwächer als sonst …“ mit Kapitel und Trainer (Eröffnung: Kapitel 2,
-      Repertoire; Mittelspiel: Kapitel 7, Taktik; Endspiel: Kapitel 8, Endspieltrainer). Bei
-      weniger Partien oder ausgeglichenen Phasen kommt kein Hinweis. (2) Kam derselbe Fehler in 3
-      von 5 ausgewerteten Partien vor, zeigt „Heute“ eine Kachel wie „Drohung stehen gelassen · 3
-      von 5 Partien · Kapitel 1“; der Knopf öffnet den Trainer, nach dem Üben verschwindet die
-      Kachel bis zur nächsten Partie. Vorgeprüft: (1) für die Eröffnung, (2) bis auf das
-      Verschwinden. **Frage an dich:** Für das Endspiel kann der Hinweis nie kommen und im Blitz
-      für keine Phase: Das Elo-Modell gibt dort auch nach zehn Partien eine zu breite Spanne
-      (Endspiel Schnellschach ±954, Grenze 460). So lassen (Endspiel nur als Eindruck) oder die
-      Grenze fürs Endspiel lockern?
-- [ ] N2190. **Deine Woche (zusammengefasst aus N2195, N2196, N2230, N2254):** Die Wochenkarte
-      erscheint nach dem ersten Lerntag und zeigt ihre Abschnitte erst, wenn ein Wochenziel
-      gewählt ist (etwa „3 Tage“). Unten in der Karte „Heute“ stehen drei runde Reiter „Aufträge
-      1/3“, „Plan“ und „Ziele“; ein Tipp klappt auf, ein zweiter zu. „Aufträge“: drei Aufträge
-      von Montag bis Sonntag, je mit „1 von 3“, einem Knopf, der hinführt, und einmal „Tauschen“;
-      erledigt gibt es Haken und „+15 Erfahrung“, Unerledigtes verschwindet am Sonntag ohne
-      Hinweis. „Ziele“: bis zu drei eigene Ziele anheften (etwa „Besiege Lotte in Schnellschach“),
-      ohne Ablaufdatum. Fragen: (1) Sind die Reiter nebeneinander gut bedienbar? (2) Klingen die
-      Aufträge freundlich und freiwillig genug? (3) Genügt einmal Tauschen? (4) „Besiege einen Bot
-      der Stufe N“ nennt eine Stufe über deinem stärksten besiegten Bot: Passt das? (5) Klingt
-      jeder Zielvorschlag natürlich?
-- [ ] N2257. **Lernpfad (zusammengefasst aus N2405, N2406, N2593):** Weg-Symbol oben rechts im
-      Buch („Dein Weg durchs Buch“). (1) Fünf Bänder: Grundlagen auf Schachbrettmuster, Eröffnung
-      in der Morgendämmerung, Mittelspiel über Hügeln mit Türmen, Endspiel unter Nachthimmel,
-      Praxis im Turniersaal. Gefallen dir die Bilder, hell wie dunkel? (2) Unter dem Balken stehen
-      auch „… Warum-Fragen“ und „… Lernziele“. In Kapitel 1 eine Warum-Frage richtig beantworten
-      und in der Gesamt-Checkliste ein Lernziel von Kapitel 1 abhaken: Beide Zahlen sinken um
-      eins. Golden wird die Station erst, wenn auch Warum-Fragen und Lernziele erledigt sind; ein
-      Orden, den du schon hast, bleibt golden (im ⓘ: „Den Orden „Teil …“ hast du schon.“).
-      (3) Tipp auf das Feld neben einer Station: „Nebenaufgaben · Kapitel N“ mit Übungen,
-      Lernzielen, Trainern, Abzeichen und Orden. Passt das Niveau zu den Kapiteln (etwa „Kurzer
-      Prozess“ bei Kapitel 4, Kapitel 12 mit 11 Stücken)? (4) „Los geht's“ öffnet bei „Übungen
-      Kapitel 1“ die erste ungelöste Übung, bei „Lernziele Kapitel 2“ die Checkliste, bei „Trainer
-      Kapitel 0“ den Koordinatentrainer (nach einer Runde 1/1 mit Haken, das Feld an Station 0
-      wird farbig). Vorgeprüft: die Zahlen in (2) und „Trainer Kapitel 0“.
-- [ ] N2266. **Link zur Trainingsseite:** Der Link „Training zu diesem Kapitel (Website)“ steht
-      jetzt im Buch in jedem Kapitel in der Karte „Training und Übungen“. Ist der Platz recht?
-- [ ] N2363. **Texte nennen nur, was es gibt:** Kapitel- und Denkroutine-Tour sprechen vom „i“ und
-      von den Phasenkacheln; der Hinweis zu Maia verweist auf Profil › Einstellungen › „Bots und
-      Wertung“; das Abzeichen „Zehn Ziele“ auf Buch › Karte „Heute“ › Ziele. Wenn dir irgendwo noch
-      ein Text begegnet, der einen Knopf oder Reiter nennt, den es nicht gibt: bitte melden.
+- [ ] N2598. **Hinweis aus deinen Partien fürs Endspiel:** Das Elo-Modell gibt fürs Endspiel
+      auch nach zehn Partien eine zu breite Spanne (Schnellschach ±954, Grenze 460), im Blitz für
+      jede Phase; dort kommt nie ein Phasen-Hinweis. Empfehlung: so lassen (Endspiel nur als
+      Eindruck im Profil, Fehler kommen über die Fehlerkachel). Schon so umgesetzt, Widerspruch
+      genügt. Vorgeprüft: Hinweis für die Eröffnung mit Kapitel und Trainer, Fehlerkachel
+      verschwindet nach dem Üben bis zur nächsten Partie.
+- [ ] N2190. **Deine Woche:** Karte „Heute“, die runden Reiter „Aufträge“, „Plan“, „Ziele“.
+      (1) Sind sie nebeneinander gut bedienbar? (2) Klingen die Aufträge freundlich und
+      freiwillig? (3) Genügt einmal Tauschen? (4) Passt „Besiege einen Bot der Stufe N“ eine
+      Stufe über deinem stärksten besiegten Bot? (5) Klingt jeder Zielvorschlag natürlich?
+      Vorgeprüft: Erscheinen der Wochenkarte, Aufträge mit Haken, „+15 Erfahrung“ und einmal
+      Tauschen, Ziele anheften.
+- [ ] N2257. **Lernpfad:** Weg-Symbol oben rechts im Buch. (1) Gefallen dir die fünf Bänder
+      (Schachbrett, Morgendämmerung, Hügel mit Türmen, Nachthimmel, Turniersaal), hell wie
+      dunkel? (2) Tipp auf das Feld neben einer Station: Passt das Niveau der Nebenaufgaben zu
+      den Kapiteln (etwa „Kurzer Prozess“ bei Kapitel 4, Kapitel 12 mit 11 Stücken)?
+      Vorgeprüft: Zahlen der Warum-Fragen und Lernziele, goldene Station, „Los geht's“ zu
+      Übung, Checkliste und Koordinatentrainer.
+- [ ] N2266. **Link zur Trainingsseite:** Im Buch steht in jedem Kapitel in der Karte „Training
+      und Übungen“ unter den Trainern „Training zu diesem Kapitel (Website)“. Ist der Platz
+      recht? Vorgeprüft: Link in jedem Kapitel, Ziel /training/kapNN/.
 
 ### App: Training und Trainer
 
@@ -1475,80 +1429,54 @@ mit den Werten der letzten Runde, ein großer Knopf „Runde starten“, weitere
 Knöpfe; die frühere Beschreibung steht hinter „So funktioniert dieser Trainer“. Hell und dunkel
 ansehen.
 
-- [ ] N2940. **Praxisfallen in „Falle oder Köder“ (Q3-2, deine Freigabe):** Vier neue Fallen aus
-      echten Lichess-Partien, in die Spieler von 600 bis 1799 Elo häufig hineinlaufen. Öffnen:
-      Training › „Falle oder Köder“ › „Runde starten“ (die vier sind Stufe 3 und 5; bis eine
-      kommt, evtl. zwei, drei Runden). Erkennbar an „Aus der freien Lichess-Datenbank“ ohne
-      Wertung; nach der Entscheidung steht dort etwa „Aus der Praxis: 24 % der Spieler mit 600 bis
-      799 Elo nehmen hier (Lichess)“ und bei zweien „(Auch im Buch: Abb. 4.38)“. Die vier:
-      1. e4 e5 2. f4 d6 3. fxe5?? Dh4+ und 2... Sc6 3. fxe5?? Dh4+ (die Falle aus Abb. 4.38 mit
-      anderem Köder), 1. d4 e5 2. dxe5 Lc5 3. Sf3 d6 4. exd6 Se7 5. dxe7?? Lxf2+ 6. Kxf2 Dxd1,
-      1. e4 e5 2. Sf3 Sc6 3. Lc4 Sf6 4. Sg5 Sxe4 5. Sxe4?? d5 (Gabel). Definition: Der Köderzug
-      ist mindestens einen halben Bauern schlechter als der beste, mindestens jeder fünfte Spieler
-      eines Bandes nimmt, das Nehmen kostet mindestens zwei Bauern. Mit deinen Vorschlagswerten
-      (30 %, ein Bauer) blieb nur die letzte übrig; schon umgesetzt mit den lockeren Werten,
-      Widerspruch genügt. Sind es echte, lehrreiche Fallen, und verrät die Herkunftszeile vor der
-      Entscheidung nichts?
-- [ ] N2261. **Trainingsseite (zusammengefasst aus N2263, N2540):** Unten „Training“: (1) Direkt
-      unter „Dein Stapel für heute“ stehen drei Kacheln: Lernsammlung, Fehlerdatenbank
-      (Datenbank-Symbol, „noch leer“ oder Zahl der Einträge) und Alle Kapitel. Passt die
-      Reihenfolge? (2) Darunter steht kurz, wann Gelöstes wiederkommt; ein Tipp zeigt die ganze
-      Erklärung. Passt das so? (3) Jede Trainerkarte zeigt ein kleines Brett mit einer typischen
-      Stellung. Erkennst du die Trainer an den Bildern?
-- [ ] N2221. **Taktiktrainer: Startkarte und Serie (zusammengefasst aus N2224, N2280, N2284):**
-      (1) Startkarte mit Brett, „Finde den Zug, der gewinnt“, „Deine Runde“ mit drei Zeilen,
-      großem Knopf und „Serie ohne Fehler“: Wirkt das ruhiger als vorher, und liest sich alles
-      ohne Erklärung? (2) „So funktioniert dieser Trainer“ unten auf der Startkarte: Reicht das,
-      oder fehlt dir etwas, das vorher sichtbar war? (3) „Serie ohne Fehler“: Die Aufgaben werden
-      immer schwerer (je drei der Stufen 1 bis 5, danach die schwersten zuerst), keine Uhr; der
-      erste Fehler beendet die Serie, auch eine Hilfe oder „Lösung zeigen“. Das Ergebnis, etwa „12
-      in Folge“, steht als Rekord „Taktikserie ohne Fehler“ in Profil › Deine Rekorde. Steigt die
-      Schwierigkeit ab Stufe 2 spürbar? (4) Ab der ersten gelösten Aufgabe gibt es „Serie
-      beenden“: Brauchst du den Knopf, oder lieber weglassen? Außerdem wählt der Trainer das Motiv
-      vor, wenn „Dein nächster Schritt“ ein unsicheres Taktikthema vorschlägt.
-- [ ] N1072. **Taktiktrainer: Lichess-Themen (zusammengefasst aus N1073, N1074, N1076):**
-      (1) Passen die 20 Themennamen zu deinen Begriffen („Röntgenangriff“ bewusst nicht dabei)?
-      (2) Stufe 1 (Lichess-Wertung unter 1000) bis Stufe 5 (1900 bis 2200), je Thema und Stufe
-      zehn Aufgaben: Fühlen sich Stufe 1 leicht und Stufe 5 schwer an? (3) Ist die Pause von 0,7
-      Sekunden vor dem vorgespielten Zug des Gegners angenehm? (4) Einverstanden mit der Zuordnung
-      der Lichess-Themen zu den zwölf Grundmotiven (Räumung zur Hinlenkung, Ablenkung zur
-      Überlastung)?
-- [ ] N1023. **Taktik auf Zeit:** „Zeitrunde starten“: drei Minuten leichte Taktikaufgaben, Ende
-      nach drei Fehlern oder wenn die Zeit um ist; am Ende „X richtig, Y falsch“ und deine beste
-      Runde. Prüfe, ob sich die Aufgaben auf dem Handy flott bedienen lassen und ob das Ende
-      auch mitten in einer Aufgabe sauber kommt.
-- [ ] N2002. **Aufgaben der Trainer (zusammengefasst aus N2006, N2007):** (1) Zähltrainer, Zeile
-      „Stufe“: Passen „leicht“ (höchstens drei beteiligte Figuren) und „schwer“ (viele Figuren,
-      Batterie oder Fesselung)? (2) Röntgen-Trainer: Sind Aufgaben der Stufe „schwer“ (7 bis 10
-      Pfeile) schwer genug? (3) Strukturerkenner: Passen die Pläne jetzt zum Buch (107 Aufgaben;
-      Abb. 5.28, 5.7, 5.12, 5.19, 5.31, 5.37 sind keine Aufgaben mehr)?
-- [ ] N2012. **Repertoire-Trainer (zusammengefasst aus N2532, N2550):** (1) Abweichungsmodus:
-      Wählt die Engine Abweichungen, auf die du reagieren musst, und hilft „Hinweis: Was will …
-      mit …?“? (2) Der Trainer steht jetzt auch bei Kapitel 3 unter „Die Trainer zu diesem
-      Kapitel“. Passt das so? (3) Haken „Auch Eröffnungen aus der Praxis (Lichess)“: Unter dem
-      Hinweis „nicht aus dem Buch“ steht „Nach dem Namen geht jede Variante mit den häufigsten
-      Zügen von Spielern um 1200 weiter …“; hast du gewertete Partien gegen Bots, steht dort dein
-      Band („dein Band nach deiner Wertung“). Ist der Satz verständlich?
+- [ ] N2940. **Praxisfallen in „Falle oder Köder“ (Q3-2, deine Freigabe):** Vier Fallen aus
+      echten Lichess-Partien (Stufe 3 und 5): 1. e4 e5 2. f4 d6 bzw. 2… Sc6 3. fxe5?? Dh4+, 1. d4
+      e5 2. dxe5 Lc5 3. Sf3 d6 4. exd6 Se7 5. dxe7?? Lxf2+, 1. e4 e5 2. Sf3 Sc6 3. Lc4 Sf6 4. Sg5
+      Sxe4 5. Sxe4?? d5. Definition mit den lockeren Werten (Köder mindestens einen halben Bauern
+      schlechter, mindestens jeder fünfte nimmt, Nehmen kostet mindestens zwei Bauern), Widerspruch
+      genügt. Sind es echte, lehrreiche Fallen? Vorgeprüft: alle vier erscheinen, Daten und
+      Widerlegungen stimmen, die Herkunft steht erst nach der Entscheidung, vorher bei allen
+      Lichess-Aufgaben ohne Wertung.
+- [ ] N2261. **Trainingsseite:** Unten „Training“: (1) Unter „Dein Stapel für heute“ stehen vier
+      Kacheln: Lernsammlung, Varianten, Fehlerdatenbank, Alle Kapitel. Passt die Reihenfolge?
+      (2) Die Kurzzeile, wann Gelöstes wiederkommt (Tipp zeigt die ganze Erklärung): Passt das so?
+      (3) Erkennst du die Trainer an den kleinen Brettern? Vorgeprüft: Kacheln, Kurzzeile, Bretter
+      hell und dunkel in 360 bis 412 px, die Titel bleiben in ihren Kacheln.
+- [ ] N2221. **Taktiktrainer: Startkarte und Serie:** (1) Wirkt die Startkarte ruhig und liest
+      sich alles ohne Erklärung? (2) Fehlt dir etwas, das früher sichtbar war und jetzt hinter
+      „So funktioniert dieser Trainer“ steht? (3) „Serie ohne Fehler“: Steigt die Schwierigkeit
+      ab Stufe 2 spürbar? (4) Brauchst du „Serie beenden“ oder lieber weglassen? Vorgeprüft:
+      Aufbau der Karte hell und dunkel, Reihenfolge je drei Aufgaben je Stufe, Ende beim ersten
+      Fehler, auch bei Hilfe und „Lösung zeigen“, Rekord im Profil.
+- [ ] N1072. **Taktiktrainer: Lichess-Themen:** (1) Passen die 20 Themennamen zu deinen
+      Begriffen? (2) Fühlen sich Stufe 1 leicht und Stufe 5 schwer an? (3) Ist die Pause von 0,7
+      Sekunden vor dem Zug des Gegners angenehm? (4) Einverstanden mit Räumung → Hinlenkung und
+      Ablenkung → Überlastung? Vorgeprüft: 20 Themen, je Thema und Stufe zehn Aufgaben, Pause
+      0,7 s, Zuordnung wie beschrieben.
+- [ ] N1023. **Taktik auf Zeit:** „Zeitrunde starten“ auf dem Handy: Lassen sich die Aufgaben
+      flott bedienen? Vorgeprüft: Ende nach drei Fehlern oder Zeitablauf, auch mitten in einer
+      Aufgabe, mit „X richtig, Y falsch“ und bester Runde.
+- [ ] N2002. **Aufgaben der Trainer:** (1) Zähltrainer: Passen „leicht“ (höchstens drei
+      beteiligte Figuren) und „schwer“ (viele Figuren, Batterie oder Fesselung)? (2) Röntgen,
+      „schwer“ (7 bis 10 Pfeile): schwer genug? (3) Strukturerkenner: Passen die Pläne zum Buch?
+      Vorgeprüft: Stufenregeln wie beschrieben, 107 Aufgaben ohne Abb. 5.7, 5.12, 5.19, 5.28,
+      5.31, 5.37.
+- [ ] N2012. **Repertoire-Trainer:** (1) Abweichungsmodus: Wählt die Engine Abweichungen, auf die
+      du reagieren musst, und hilft „Hinweis: Was will … mit …?“? (2) Passt der Trainer auch bei
+      Kapitel 3? (3) Ist der Satz unter „nicht aus dem Buch“ verständlich („Nach dem Namen geht
+      jede Variante mit den häufigsten Zügen von Spielern um 1200 weiter …“)? Vorgeprüft: Knopf,
+      Kapitelzuordnung und beide Fassungen des Satzes sind da.
 - [ ] N1061. **Berühmte Partien:** Bitte ein paar Kurztexte lesen: Stimmen sie, klingen sie gut?
-- [ ] N2141. **Kleine Momente beim Üben (zusammengefasst aus N2160, N2163):** In jedem Trainer
-      mit Runde (nicht in den Kurzplänen Taktik auf Zeit und Tagesaufgabe): (1) Drei richtige in
-      Folge zeigen das Schild „3 in Folge“: gut sichtbar, aber nicht störend? (2) Mit Ton an
-      (Einstellungen) klingt ab der dritten richtigen Antwort in Folge ein kurzer heller Ton, jedes
-      Mal einen Halbton höher (höchstens eine Oktave); ein Fehler bleibt still. Angenehm oder zu
-      viel? (3) Jede Runde, die die Tagessumme erhöht, meldet einen neuen Rekord „richtige
-      Antworten an einem Tag (vorher …)“. Zu oft oder genau richtig?
-- [ ] N2165. **Fundstücke (zusammengefasst aus N2166, N2167):** (1) Nach einer Runde kommt
-      gelegentlich ein Fundstück: das erste sicher und unangekündigt (Empfehlung, schon umgesetzt,
-      Widerspruch genügt), danach etwa jede zwölfte Runde, nie zweimal am selben Tag, nie nach
-      einer Runde ganz ohne richtige Antwort, keins doppelt. Selten genug, aber nicht zu selten?
-      (2) Nach dem ersten Fund steht im Profil unter „Dein Fortschritt“ die Karte „Fundstücke“ mit
-      „1 von 83 gefunden“ und „Album öffnen“. Das Album zeigt alle 83 Plätze in fester
-      Reihenfolge, die übrigen gestrichelt als „Nr. 12 · Noch nicht gefunden“; vor dem ersten Fund
-      gibt es die Karte nicht. Passt das? (3) Texte lesen: 30 aus der Geschichte, 22
-      Kuriositäten, 31 Merksätze, die den Gedanken eines Kapitels sinngemäß wiedergeben (etwa
-      „Merksatz · Kapitel 7: Wo zwei Figuren ungedeckt stehen, lohnt sich der Blick nach einer
-      Gabel.“), keine Buchsätze. Sie gelten vorerst als abgesegnet; melde, wenn ein Kapitel nicht
-      passt oder ein Satz anders klingen soll.
+      Vorgeprüft: Alle 40 Zugangaben in den Texten der 48 Klassiker passen zu den Partiezügen.
+- [ ] N2141. **Kleine Momente beim Üben:** (1) Ist das Schild „3 in Folge“ gut sichtbar, aber
+      nicht störend? (2) Mit Ton an: Ist der helle Ton ab der dritten richtigen Antwort (jedes
+      Mal einen Halbton höher) angenehm oder zu viel? (3) Meldet „neuer Rekord: richtige Antworten
+      an einem Tag“ zu oft? Vorgeprüft: Schild, Tonhöhe bis eine Oktave, Rekordmeldung.
+- [ ] N2165. **Fundstücke:** (1) Das erste kommt sicher in der dritten Runde, danach etwa jede
+      zwölfte, höchstens eins am Tag: selten genug, aber nicht zu selten? (2) Passt das Album
+      (alle 83 Plätze, Lücken gestrichelt, Karte im Profil erst nach dem ersten Fund)? (3) Texte
+      lesen: 30 Geschichte, 22 Kurioses, 31 Merksätze (keiner zu Kapitel 0, 10, 11); melde, was
+      anders klingen soll. Vorgeprüft: Regeln, Karte und Album wie beschrieben.
 
 ### App: Spielen und Auswertung
 
@@ -1561,198 +1489,84 @@ du so: „Spielen“, einen schwachen Bot wählen (etwa Derya, Gruppe „Neuling
 aufgeben („Aufgeben“ unter dem Brett, „Ja, aufgeben“) oder gewinnen. Die Engine rechnet danach
 einige Sekunden.
 
-- [ ] N2920. **Nochmal versuchen** (deine Freigabe zu Q5-1a, mit einem Hinweis aus der
-      Denkroutine statt einer KI): Partie gegen einen schwachen Bot mit einem absichtlichen Fehler
-      (etwa die Dame einstellen), Auswertung öffnen. Auf deinen Fehler-, Patzer- und
-      Verpasst-Karten (und der ersten klaren Abweichung) trägt das kleine Brett unten rechts ein
-      goldenes Pfeilrund-Zeichen und ist der Knopf „Nochmal versuchen“; bei Fehlern des Bots gibt
-      es ihn nicht. Tipp darauf: Unter der Zeitleiste öffnet sich die Stellung vor deinem Fehler,
-      „Die Stellung vor … Du bist am Zug“. Derselbe Fehler noch einmal: „… ist nicht besser“,
-      roter Pfeil und ein Hinweis aus dem Buch passend zum besseren Zug, etwa „Zähle Angreifer und
-      Verteidiger … (Kapitel 1, Angreifer und Verteidiger zählen)“, sonst „Geh die Denkroutine
-      durch … (Kapitel 12, Denkroutine)“. Ein zweiter falscher Zug zeigt die Lösung mit goldenem
-      Pfeil. „Von vorn“, dann der beste Zug: „Gefunden!“; ein Zug höchstens 0,3 Bauern schlechter
-      zählt auch („… ist so gut wie der beste Zug …“, ein, zwei Sekunden Rechnen). Partie, Karten
-      und Zahlen bleiben unverändert; „Schließen“ macht das Brett zu. Fragen: Ist das Zeichen auf
-      dem kleinen Brett auffindbar genug, oder lieber ein Textknopf unter der Karte (dann wird die
-      Reihe etwas höher)? Soll „Besser war …“ auf der Karte erst nach dem Versuch erscheinen?
-- [ ] N2930. **Abbildung mit Ziel ausspielen (Empfehlung Q5-1c, schon umgesetzt, Widerspruch
-      genügt):** An 175 Abbildungen mit eindeutigem Ziel steht unter dem Brett „Mit Ziel
-      ausspielen“ (neben „Gegen die Engine spielen“): eine Partie gegen die Engine in voller Stärke
-      mit Auftrag über dem Brett, „Gewinne“ (111), „Halte Remis“ (34, nur Endspiele, nur für die
-      Seite mit weniger oder gleich viel Material) oder „Setze matt in höchstens N Zügen“ (30). Du
-      spielst die Seite am Zug. Das Ziel kommt bis sieben Steine aus der Tablebase, sonst aus
-      Stockfish (Gewinn ab etwa +3, Remis bis ±0,5, nur wenn zwei Rechentiefen übereinstimmen);
-      unklare Stellungen haben keinen Knopf. Erfolg: Matt; beim Gewinnziel auch Umwandlung oder
-      Aufgabe der Engine (ab einer Dame Vorsprung, nur wenn die Stellung anfangs knapper war);
-      beim Remisziel Remis oder zwölf Züge gehalten. Misserfolg: Die Stellung kippt laut Engine
-      (mit dem Zug, der gehalten hätte), Matt gegen dich, Remis beim Gewinnziel oder kein Matt in
-      der verlangten Zahl Züge. Zählt nicht zur Wertung, steht nicht in der Partienliste. Prüfen:
-      Abb. 8.6, „Mit Ziel ausspielen“, „Weiß: Setze matt in einem Zug.“, Dg7 → „Matt! Ziel
-      erreicht.“; „Noch einmal“ und Dc8+ → „Kein Matt …“. Dann eine Remisaufgabe aus Kapitel 9
-      (etwa Abb. 9.34) und eine Gewinnaufgabe aus Kapitel 7. Ist dir die Auswahl zu breit (auch
-      Lehrbilder aus Kapitel 5 mit nur Bauern), oder fehlen Abbildungen?
-- [ ] N2585. Zug eingeben: Läufer antippen (Zielfelder erscheinen), dann eine eigene Figur ganz am Rand zu
-      einem Zielfeld des Läufers antippen (etwa den Springer direkt neben einem Läuferziel). Jetzt ist
-      die neue Figur gewählt, der Läufer zieht nicht. Ein Tipp knapp neben ein Zielfeld auf ein leeres
-      Feld zieht weiter dorthin.
-- [ ] N2353. **Partiekopf (zusammengefasst aus N2362):** Partie gegen einen Bot (etwa Frau
-      Schulz). Unter „gegen Frau Schulz“ steht eine Zeile: rundes Porträt mit kleiner
-      Stufennummer, Chip mit König und „Weiß“ (oder „Schwarz“), Chip mit Buch und „Praxis“, „Buch“
-      oder „Gewählt“, rechts ⓘ; Tipp aufs Porträt zeigt den Satz des Bots als Sprechblase
-      (vorgeprüft, wie die Tour auf allen Seiten von Spielen). Offen: (1) ⓘ zeigt „Frau Schulz
-      (Stufe 1 · Neuling) · du spielst Weiß · Eröffnung wie Menschen dieser Stärke“. (2) Nach dem
-      Ende steht derselbe Kopf über der Auswertung; zu zweit oder gegen eine eigene Stufe ohne Bot
-      bleibt die alte Textzeile. (3) Im Blatt „Partie einstellen“ stehen die Erklärungen zu
-      Spielhilfen und Eröffnung hinter einem „i“ an ihrer Überschrift, die zu Bedenkzeit und
-      Wertung im „i“ bei „Gewertete Partie“.
-- [ ] N2339. **Zuletzt gespielt und Revanche (zusammengefasst aus N2558):** Nach ein, zwei Partien
-      gegen Bots stehen sie unten (höchstens drei) mit Porträt, Name, „heute · 10 + 0“ und
-      Ergebnismarke; Tipp auf den Namen öffnet die Partie, „Revanche“ zeigt oben „Schnell eine
-      Partie“ mit diesem Bot („dein gewählter Gegner“) in derselben Zeitklasse (vorgeprüft). Offen:
-      (1) „Revanche“/„Herausfordern“ auf der Rivalenkarte (oben im Buch: ein Bot 50 bis 150 Punkte
-      über deiner Wertung, den du noch nie gewertet besiegt hast) und „Spielen“ an einem
-      angehefteten Ziel („Besiege Lotte in Schnellschach.“) wirken genauso. (2) Training ›
-      30-Minuten-Plan › Partietag › „Zum Spielen“ öffnet Spielen, unten ist „Spielen“ golden
-      markiert (wie „Neue Partie“ an einer Partie aus dem Profil, vorgeprüft).
-- [ ] N935. **Tempo (zusammengefasst aus N2316, N2587):** (1) Unten auf „Spielen“ tippen: Wechsel
-      und Partiebeginn spürbar flott? (2) Auf dem älteren Handy (Redmi) mit eingeschaltetem Maia
-      eine Blitzpartie gegen einen Bot spielen und schnell ziehen: Deine Figur gleitet ohne Hänger,
-      die Uhr zählt gleichmäßig weiter, während der Bot nachdenkt; er spielt so stark wie vorher.
-      (3) Flugmodus, App neu öffnen, wieder gegen einen Bot mit Maia: Es geht auch ohne Netz.
-      (4) Eine 10-Minuten-Partie gegen einen Bot zu Ende spielen: Die Auswertung ist nach wenigen
-      Sekunden fertig (vorher etwa 20). Wird das Redmi dabei spürbar wärmer, oder sinkt der Akku
-      schneller (früher N2317)?
-- [ ] N990. **Gruppenbild als Kreis:** Spielen › Vorgefertigte Bots, eine Stufe aufklappen. Unter
-      den Porträts steht der Knopf „Gruppenmodus“; rechts daneben sitzen die acht Gesichter der
-      Gruppe klein auf einem Kreis, zusammen so groß wie ein Porträt. Dasselbe in der
-      Sprechblase, wenn du den Gruppenmodus wählst, und im Glückwunschfenster. Gut erkennbar?
-- [ ] N1034. **Sätze der Bots (zusammengefasst aus N2208):** (1) Klingen die Sätze unter „So
-      stellt er sich vor:“ gut? (2) Rivalen haben je Charakter vier Sprüche (Begrüßung, nach Sieg
-      des Bots, Remis, nach seiner Niederlage), zwölf Charaktere: Klingen sie freundlich und ohne
-      Druck? Wünsche zu einzelnen Sätzen einfach als Text schicken („N1034: Materialist …“).
-- [ ] N1083. **Eigene Bots mit fester Eröffnung (zusammengefasst aus N1084, N1087):** Spielen ›
-      Eigene Bots, einem Bot Eröffnungen geben. (1) Regler „Abweichung“: Ist die Vorgabe 0 %
-      richtig, oder lieber etwa 20 %? (2) Beschreibung „Eröffnet gern: Italienische Partie oder
-      London-System.“, ab drei „Eröffnet gern: A, B (und 1 weitere).“ Gefällt dir der Satz?
-      (3) Auf 100 % eröffnet er wie ohne Festlegung (meist 1. e4); bei 50 % verlässt er die Linie
-      im Mittel nach ein bis zwei Buchzügen. Fühlt sich das richtig an?
-- [ ] N993. **Nach der Partie:** Gewinnst du eine Partie, leuchtet das Brett golden auf, über dem
-      Schild „Gewonnen!“ sprühen ein paar Funken, dazu ein kurzer Dreiklang (bei Ton an). Bei
-      Remis kommt nur das Schild, bei einer Niederlage wird das Brett kurz grau und das Schild
-      sinkt etwas ab, ohne Ton. Passt das Maß?
-- [ ] N2329. **Nichts verloren (zusammengefasst aus N2480):** In Partie und Auswertung noch da:
-      Uhren, Drehen, die Meldung „Gruppenmodus frei“ und während der Rechnung „Die Engine wertet
-      die Partie aus …“ mit Balken (Zugliste mit Zeichen, Bewertungsbalken, Ruhige Ansicht,
-      Nebenzweig und Folgen sind vorgeprüft). „Zurücknehmen“ gibt es nur während einer
-      ungewerteten Partie mit erlaubter Rücknahme: Nach dem Ende (etwa durch Aufgeben) ist der Knopf
-      weg, auch wenn du die Partie später im Profil unter „Deine Partien“ wieder öffnest
-      (vorgeprüft für das Ende durch Matt).
-- [ ] N2482. **Momente der Zeitleiste (zusammengefasst aus N2483, N2487):** (1) In der Auswertung
-      mit dem Daumen nach links wischen: Die Karten rasten ein, rechts schaut die nächste heraus,
-      oben zählt „2 von 7“ usw. mit; jede Phase beginnt mit einer schmalen Karte „Mittelspiel · Zug
-      … · %“. Wirkt die Zeitleiste so weniger wie ein Formular als früher (früher N2321)? (2) Die
-      Pfeile neben „1 von 7“ gehen auch bei zwei schnellen Tipps je einen Moment weiter; am Anfang
-      ist der linke grau, am Ende der rechte. (3) Hell und dunkel, Querformat (Brett links, „Zur
-      Stellung“ scrollt nicht unnötig) und Tablet.
-- [ ] N2602. **Glühbirnen-Zeile (zusammengefasst aus N2603):** (1) In der Zeitleiste an einer
-      Fehlerkarte (oder der ersten klaren Abweichung) steht unter „Besser war …“ eine Zeile mit
-      Glühbirne, etwa „Guter Schlag ausgelassen (Kapitel 1)“. Antippen klappt den Satz mit der
-      ganzen Fundstelle auf, „Üben“ öffnet den passenden Trainer. Bei „Verpasst“ steht nur diese
-      Zeile; sagen Warum- und Glühbirnen-Zeile dasselbe, steht nur die Warum-Zeile da. (2) Im
-      Rückblick Zug für Zug an einem Zug mit „?!“ oder „?“: dieselbe Zeile mit eigenem „Üben“; bei
-      „gut“ und „sehr gut“ nie. Passt der Grund zum Zug, und fehlt die Zeile irgendwo, wo ein
-      klarer Grund erkennbar ist (früher N2601)?
-- [ ] N2910. **Karten für Mittelspiel und Endspiel (Empfehlung Q15-1, schon umgesetzt,
-      Widerspruch genügt):** Partie gegen einen Bot, bis die Damen getauscht sind und nur noch
-      Türme oder Leichtfiguren mit Bauern stehen, dann die Auswertung. Die Abschnitte
-      „Mittelspiel“ und „Endspiel“ beginnen mit einer Karte mit dem Zeichen der Phase. Titel ist der
-      Typ: Endspiel nach Material (Bauern-, Turm-, Springer-, Damenendspiel, gleich- oder
-      ungleichfarbige Läufer, Läufer gegen Springer, Turm gegen Leichtfigur, Qualität mehr),
-      Mittelspiel nach Bauernstruktur (Isolani, hängende Bauern, Karlsbader Struktur, Igel,
-      Maroczy-Aufbau, Stonewall, französische und königsindische Bauernkette, offenes oder
-      geschlossenes Zentrum, entgegengesetzte Rochaden, Läuferpaar, ungleichfarbige Läufer; ohne
-      erkennbare Struktur „Mittelspiel“ mit den drei Planfragen). Darunter „Typischer Plan: …“
-      (eigene Sätze, kein Buchtext), leise Marken wie „Mehrbauer Weiß · Entfernter Freibauer Weiß ·
-      Opposition Schwarz“, ein kleines Brett mit der ersten Stellung der Phase und die Knöpfe „Zur
-      Stellung“, „Kapitel 9“ (öffnet die passende Abbildung, etwa Abb. 9.23 beim Turmendspiel) und
-      „Üben“ (Endspiel- bzw. Strukturtrainer). Schach960 bekommt keine solche Karte. Stimmt der Typ?
-      Ist der Plan richtig und kurz genug? Vorgeprüft mit einem Turmendspiel; offen sind die
-      Mittelspielstrukturen in echten Partien.
-- [ ] N1044. **Phasen in deinen Partien (zusammengefasst aus N1045, N1046, N1048):** Partie gegen
-      einen Bot, danach den Rückblick öffnen. (1) „Mittelspiel“ beginnt, wenn beide Seiten
-      entwickelt sind und rochiert haben (Glossar), oder vorher, wenn schon viel passiert ist: vier
-      Figuren getauscht, eine Grundreihe fast leer, oder die Figuren beider Seiten stehen eng
-      ineinander (bei Lichess-Partien im Mittel um Zug 10). Wirkt der Wechsel richtig? (2) Beim
-      Wechsel steht „Neue Phase ab hier.“ mit einem Satz zum Grund: verständlich? (3) Tauschen
-      früh die Damen, aber Türme und Leichtfiguren bleiben, heißt das „damenloses Mittelspiel“;
-      Endspiel ist es erst, wenn jede Seite höchstens 13 Punkte Figuren hat (etwa Turm, Turm und
-      Läufer) oder nur noch sechs Figuren am Brett stehen (wie Speelman und Lichess). Passt das zu
-      deinem Gefühl? (4) Fehlerraten der Bots je Phase, Elo-Modell und Zugwahl sind mit dieser
-      Regel neu gerechnet; die Spielstärke blieb gleich (78 Paarungen mit je 24 Partien: +0,2
-      Prozentpunkte, Messgenauigkeit ±1,1). Fällt dir beim Spielen etwas auf?
-- [ ] N1030. **Blatt „Merken“ (zusammengefasst aus N1031):** (1) Passt die Zuordnung der
-      Fehlerarten zu den Kapiteln (hängende Figur → Kapitel 1, Taktik → 7, Schlagreflex → 4,
-      Bauernzüge → 5)? (2) „Merken“ leuchtet nur bei ?? und verpasstem Gewinn. Soll es auch bei
-      einem Fehler (?) leuchten?
+- [ ] N2920. **Nochmal versuchen:** Ist das goldene Pfeilrund-Zeichen unten rechts am kleinen
+      Brett der Fehlerkarte auffindbar genug, oder lieber ein Textknopf unter der Karte (die Reihe
+      wird etwas höher)? Soll „Besser war …“ erst nach dem Versuch erscheinen?
+      Vorgeprüft: Knopf nur an eigenen Fehlern und an der ersten Abweichung, Hinweis, Lösung, „Von
+      vorn“, „Gefunden!“ und die unveränderte Partie (Chromium, Handygröße, echte Partie).
+- [ ] N2930. **Mit Ziel ausspielen:** Ist dir die Auswahl zu breit? Dabei sind auch Lehrbilder
+      mit nur Bauern, etwa Abb. 5.10 („Halte Remis“, 8 gegen 8 Bauern), und Abb. 8.1 (Türme und
+      Leichtfiguren, Remis). Oder fehlen Abbildungen?
+      Vorgeprüft: 175 Ziele (111 Gewinn, 34 Remis, 30 Matt), Abb. 8.6 Matt und Fehlschlag, kein
+      Knopf an Abb. 1.1, Remis immer für die Seite mit weniger oder gleich viel Material.
+- [ ] N935. **Tempo am Gerät:** (1) Unten auf „Spielen“: Wechsel und Partiebeginn flott? (2) Redmi,
+      Maia an, Blitz gegen einen Bot, schnell ziehen: Figur gleitet ohne Hänger, Uhr zählt
+      gleichmäßig, Bot gleich stark? (3) Flugmodus, App neu öffnen, gegen einen Bot mit Maia: geht
+      es ohne Netz? (4) 10-Minuten-Partie zu Ende: Auswertung nach wenigen Sekunden fertig? Wird
+      das Redmi wärmer, sinkt der Akku schneller?
+      Vorgeprüft: Ablauf bis zur Auswertung im Chromium; Tempo und Wärme nur am Gerät.
+- [ ] N990. **Gruppenbild als Kreis:** Die acht Gesichter einer Stufe klein auf einem Kreis
+      (Gegner aussuchen, Sprechblase, Glückwunschfenster): Sind sie gut erkennbar?
+      Vorgeprüft: Kreis an allen drei Stellen mit freigeschalteter Stufe 1 (Chromium, Handygröße).
+- [ ] N1034. **Sätze der Bots:** Klingen die Vorstellungen („So stellt er sich vor:“) und die vier
+      Sprüche je Rivalen-Charakter (Begrüßung, Sieg des Bots, Remis, seine Niederlage; zwölf
+      Charaktere) freundlich und ohne Druck? Wünsche als Text („N1034: Materialist …“).
+      Vorgeprüft: alle 48 Sprüche vorhanden, Anzeige auf Rivalenkarte und Gegnerseite.
+- [ ] N1083. **Eigene Bots mit fester Eröffnung:** (1) Vorgabe „Abweichung“ 0 % lassen oder etwa
+      20 %? (2) Gefällt „Eröffnet gern: Italienische Partie oder London-System.“, ab drei
+      Eröffnungen „… (und 1 weitere)“? (3) Bei 50 % verlässt er die Linie im Mittel nach ein bis
+      zwei Buchzügen: fühlt sich das beim Spielen richtig an?
+      Vorgeprüft: Editor, Vorrang im Spielfenster, Vorgabe 0 %, Rechnung der Abweichung.
+- [ ] N993. **Nach der Partie:** Goldenes Aufleuchten mit Funken und Dreiklang beim Sieg, nur das
+      Schild beim Remis, graues Brett und sinkendes Schild ohne Ton bei einer Niederlage: Passt das
+      Maß? Ist der Dreiklang angenehm (Ton an)?
+      Vorgeprüft: Schild, Funken und graues Brett erscheinen (Chromium, Handygröße).
+- [ ] N2482. **Momente der Zeitleiste:** Wirkt die Zeitleiste mit Daumen-Wischen und Einrasten
+      weniger wie ein Formular als früher? Fühlt sich das Wischen am Handy und am Tablet gut an?
+      Vorgeprüft: Zähler, Pfeile auch bei schnellen Tipps, Phasenkarten, hell, dunkel und quer
+      (Chromium, Handygröße).
+- [ ] N2602. **Glühbirnen-Zeile:** Passt der Grund in der Zeile („Guter Schlag ausgelassen
+      (Kapitel 1)“, „Bauernzug mit Folgen (Kapitel 5)“ …) zum Zug? Und soll sie auch dort kommen,
+      wo sie heute fehlt? In einer Probepartie fehlte sie etwa an „16. Le3?, besser war 16. Lxf8“
+      (ein ausgelassener Schlag), ebenso an 5. Sa3? (besser Sc3), 8. Te1? (besser Se1) und 9. Le3?
+      (besser Lg5). Empfehlung: bei besseren Schlägen, die Material gewinnen, die Zeile ergänzen,
+      sonst lieber keine Zeile als eine falsche; sag „ja“ oder „so lassen“. Vorgeprüft: Zeile mit
+      Kapitel und „Üben“ an Fehlerkarten und im Rückblick, nie bei „gut“ und an Bot-Karten.
+- [ ] N2910. **Karten für Mittelspiel und Endspiel:** Stimmen in deinen Partien der Typ
+      (Bauernstruktur im Mittelspiel, Material im Endspiel), und ist der „Typische Plan“ richtig und
+      kurz genug? Widerspruch genügt.
+      Vorgeprüft: Turmendspiel mit Abb. 9.23, Mittelspiel ohne Struktur mit den drei Planfragen,
+      Knöpfe „Zur Stellung“, „Kapitel …“, „Üben“.
+- [ ] N1044. **Phasen in deinen Partien:** (1) Wirkt der Beginn des Mittelspiels richtig (beide
+      entwickelt und rochiert, oder vorher nach viel Tausch, leerer Grundreihe, verzahnten Figuren)?
+      (2) Ist „Neue Phase ab hier.“ mit dem Satz zum Grund verständlich? (3) „Damenloses
+      Mittelspiel“ und Endspiel erst bei höchstens 13 Punkten Figuren je Seite oder sechs Figuren:
+      passt das zu deinem Gefühl? (4) Fällt dir an der Stärke der Bots etwas auf?
+      Vorgeprüft: Phasen in einer echten Partie (Eröffnung bis Zug 8, Mittelspiel ab 9).
+- [ ] N1030. **Blatt „Merken“:** (1) Passt die Zuordnung der Fehlerarten zu den Kapiteln (hängende
+      Figur → 1, Taktik → 7, Schlagreflex → 4, Bauernzüge → 5)? (2) „Merken“ leuchtet nur bei ??
+      und verpasstem Gewinn; Empfehlung: so lassen (dein Beschluss 26.10.: lieber zu selten).
+      Widerspruch genügt.
+      Vorgeprüft: Regel im Code wie beschrieben.
 
 ### App: Varianten
 
 Varianten öffnest du über Training › Kachel „Varianten“ oder an einer Abbildung mit dem
 Brettschalter „Variante“.
 
-- [ ] N2503. **Zugmenü und Notizen (zusammengefasst aus N2504):** In einer Variante langer Druck
-      auf einen Zug: Menü mit Zugzeichen, Zur Hauptvariante machen, Kommentar, Ab hier löschen
-      („Rückgängig“ nach dem Löschen ist vorgeprüft). Offen: (1) der lange Druck selbst und die
-      Zugzeichen; (2) „+ Notiz zu diesem Zug“: Text schreiben, App ganz schließen und neu öffnen:
-      Der Kommentar ist da, der Zug hat einen goldenen Punkt.
-- [ ] N2505. **Titel, PGN und Lichess (zusammengefasst aus N2523, N2524, N2566):** Titel der
-      Variante antippen (Umbenennen und Löschen mit Rückfrage sind vorgeprüft). (1) Ein Kommentar
-      zur Variante erscheint eingeklappt oben. (2) „PGN kopieren“ und in Lichess als Studie
-      einfügen: Varianten, Kommentare und Zeichen kommen an, Pfeile und Rahmen erscheinen (Gold als
-      Gelb, Grau als Blau), „Gold 2: …“ und „Legende Gold: …“ stehen im Kommentar. (3) Eine
-      analysierte Variante mit „Als PGN-Datei sichern“ in Lichess einfügen: Lichess zeigt die
-      Bewertungen. Das Einlesen in die App (genaue Farben, Nummern, Texte, Symbole und Balken; auch
-      eine Lichess-Studie mit Pfeilen in Gold, Rot, Grün und Blau) ist vorgeprüft.
-- [ ] N2511. **Von hier spielen:** In einer Variante „Von hier spielen“: Spielen zeigt
-      „Probepartie: zählt nicht“, Partie gegen einen Bot, „Probepartie beenden“ → „Als Variante
-      speichern“ → die Züge stehen als Abzweig mit Kommentar. Offen: Wertung, Rekorde und
-      Tagesziel bleiben unverändert (die Partienliste ist vorgeprüft).
-- [ ] N2522. Karte „Als Liste“: alle Züge, Abzweige eingerückt; mit VoiceOver/TalkBack bedienbar.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) für die Liste; nicht geprüft: VoiceOver/TalkBack.
-- [ ] N2564. Analyse einer langen Variante starten und „Abbrechen“ tippen: Der Knopf ist wieder aus, fertige Stellungen
-      behalten ihre Symbole; „Analyse“ noch einmal rechnet nur den Rest.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße); nicht geprüft: zweite Analyse rechnet nur den Rest.
-- [ ] N2527. **Als Variante öffnen (zusammengefasst aus N2529):** (1) Nach „Lösung zeigen“ einer
-      Taktik- oder Repertoire-Aufgabe gibt es „Als Variante öffnen“, vorher nicht (an Übung 8,
-      Abb. 2.148, vorgeprüft: Variante nach 4. Sg5, dahinter 4... Dxg5). (2) Fehlerdatenbank,
-      Eintrag bearbeiten: unter „Notiz“ eine Variante wählen oder „Neue Variante aus dieser
-      Stellung“; am Eintrag steht „Varianten abfragen (1)“; „lösen“ nimmt die Verknüpfung wieder
-      weg (in der Lernsammlung vorgeprüft).
-- [ ] N2570. **Meisterpartie (schon umgesetzt, Widerspruch genügt):** Varianten › Neue Variante:
-      Statt „Studie (Kapitel 10)“ steht die Kachel „Meisterpartie“ (Krone). Oben „Quelle“: „Aus dem
-      Buch“ listet die Meisterpartien aus Kapitel 11 (etwa Morphys Opernpartie) und öffnet sie wie
-      die Abbildung, mit den Varianten des Buches. „Berühmte Partien“ und „Aktuelle Turniere“
-      listen die Zusatzpartien von „Zug erraten“ (Hinweis „Zusatzinhalt“); „Anderssen –
-      Kieseritzky, Freie Partie, London 1851“ öffnet die Unsterbliche Partie als Variante ab der
-      Grundstellung. Offen ist nur „Aktuelle Turniere“.
-- [ ] N2572. **Speichern nur per Abfrage (schon umgesetzt, Widerspruch genügt):** Neue Variante
-      aus der Grundstellung, 1. e4 ziehen: oben „Geändert · nicht gespeichert“ mit „Speichern“, in
-      der Liste „Varianten“ ist noch nichts. „Zurück“ (oben, Zurück-Taste oder untere Leiste) fragt
-      „Variante speichern?“ mit Speichern, Nicht speichern, Abbrechen (vorgeprüft). Offen:
-      (1) „Karte“, „Von hier spielen“ und „Abfragen“ fragen vorher „Dafür muss die Variante
-      gespeichert sein“. (2) An einer Abbildung mit eigenen Zügen fragt der Gabel-Knopf „Deine
-      Züge … speichern?“ (oder „Nur das Buch öffnen“); „Als Variante speichern“ in der Zugleiste
-      und „Einlesen und speichern“ bei PGN sind selbst die Antwort. Eine gespeicherte Variante
-      speichert Änderungen weiter von selbst. Danach wie früher an Abb. 2.40 nach 3... De7: Gabel
-      „3“, De7 in Gold (früher N2502).
-- [ ] N2576. **Engine-Folgen vorab an (schon umgesetzt, Widerspruch genügt):** Eine ausgewertete
-      Partie mit mindestens einem eigenen Fehler, Patzer oder verpassten Gewinn → Gabel-Knopf am
-      Brett: Der Haken „Engine-Folgen übernehmen („Besser war …“, „So wird bestraft“)“ ist vorab
-      an (vorgeprüft) → „Öffnen“. An jedem eigenen Fehler zweigt „Besser war (Engine)“ ab, bei
-      Fehler und Patzer zusätzlich nach deinem Zug „So wird bestraft (Engine)“; Ungenauigkeiten
-      bekommen keine Folgen. Die Abzweige stehen kursiv mit Chip-Zeichen und lassen sich einzeln
-      löschen (früher N2509). Ebenso unter Varianten › Neue Variante › Partie.
+- [ ] N2503. **Langer Druck auf einen Zug:** In einer Variante lange auf einen Zug drücken und
+      loslassen: Bleibt das Menü (Zugzeichen, Zur Hauptvariante, Kommentar, Ab hier löschen)
+      offen? Fühlt sich der Druck richtig an? Vorgeprüft: Menü, Zugzeichen und Notiz mit goldenem
+      Punkt nach Neustart (Chromium). Im nachgestellten Fingerdruck schloss das Loslassen das Menü
+      sofort wieder; das ist behoben (nur ein Tipp, der auf dem dunklen Rand beginnt, schließt).
+- [ ] N2505. **PGN in Lichess:** „PGN kopieren“ einer Variante mit Pfeilen in eine Lichess-Studie
+      einfügen: Kommen Abzweige, Kommentare, Zeichen, Pfeile und Rahmen an (Gold als Gelb, Grau als
+      Blau, „Gold 2: …“ und „Legende Gold: …“ im Kommentar)? Eine analysierte Variante als
+      PGN-Datei: Zeigt Lichess die Bewertungen?
+      Vorgeprüft: Kommentar oben, PGN mit Pfeilen, Legende und Bewertungen hin und zurück.
+- [ ] N2522. Karte „Als Liste“ mit VoiceOver (iPhone) oder TalkBack (Android) bedienen: alle Züge,
+      Abzweige eingerückt, jeder Zug vorgelesen und antippbar?
+      Vorgeprüft: Liste mit Einrückung (Chromium, Handygröße).
 
 ### App: Nachschlagen
 
@@ -1764,27 +1578,19 @@ unter dem Brett das Werkzeug wählen (manche stecken in einem Bündel wie „Den
 „Planfindung“; ein Tipp öffnet die Reiter). Hell und dunkel ansehen; auf dem Handy darf nichts
 seitlich überstehen.
 
-- [ ] N1036. **Werkzeuge des Buches (zusammengefasst aus N2445):** Nachschlagen › Werkzeuge des
-      Buches, ein Werkzeug aufklappen (etwa LAP). Unter Erklärung und Regel steht ein Foto aus der
-      App an einer Abbildung: Gold mit Nummer ist, was du antippst, in dieser Reihenfolge (Bündel in
-      der Leiste, dann der Reiter; bei „Zählen“ der Knopf am Brett und das Feld), gold ohne Nummer
-      sind Brett und Karte mit dem Ergebnis; lange Karten blenden unten weich aus. Der Knopf „An
-      Abb. 6.20 ausprobieren“ öffnet dieselbe Abbildung. Die Fotos (34 Werkzeuge, 1,7 MB, auch
-      offline) macht ein Browser-Test; auf Englisch zeigen sie vorerst die deutsche Oberfläche.
-      Zeigen sie die neue Oberfläche (Leiste mit Symbolen, Bündel als Chips), und sind sie
-      verständlich?
-- [ ] N2341. **Legende bei weiteren Werkzeugen:** Sicherheitsblick, Planbilanz und Warnsignale sind
-      vorgeprüft. Wenn dir bei einem der übrigen Werkzeuge ein Stichwort der Legende nicht zu dem
-      passt, was am Brett markiert ist: bitte mit Werkzeug melden.
-- [ ] N2356. **Denkroutine als Karten:** Nachschlagen, „Denkroutine“: Treffen die fünf Kurzzeilen
-      („Was hat sich verändert?“, „Schach, Schlag, Drohung zuerst“, „Nicht die bequemste“, „Bis zur
-      Ruhe, dann zählen“, „König sicher? Figur gedeckt?“) den Schritt, und sind die Titel die des
-      Buches?
-- [ ] N2290. **Steckbriefe und Glossar (zusammengefasst aus N2292, N2295):** (1) Nachschlagen ›
-      Steckbriefe: die zwei Stämme 1. e4 und 1. d4 mit 13 Karten. Passt die Ordnung so? (2) Ist
-      auf deinem Handy alles lesbar, auch „Zweispringerspiel und Läuferspiel“ ganz rechts (bricht
-      das Wort sauber um)? Die Unterzeilen enden fast alle mit „…“; stört dich, dass „Abschnitt …“
-      dadurch meist fehlt? (3) Nachschlagen › Glossar, Tipp auf „F“: Wirkt es wie ein Lexikon?
+- [ ] N1036. **Werkzeuge des Buches:** Nachschlagen › Werkzeuge des Buches, ein Werkzeug
+      aufklappen (etwa LAP). Sind die Fotos (Gold mit Nummer: was du antippst, gold ohne
+      Nummer: Brett und Karte mit dem Ergebnis) verständlich? Vorgeprüft: 34 Fotos auf Deutsch
+      und Englisch mit der jetzigen Leiste, „An Abb. … ausprobieren“ öffnet die Abbildung.
+- [ ] N2341. **Legende bei weiteren Werkzeugen:** Wenn dir bei einem Werkzeug ein Stichwort der
+      Legende nicht zu dem passt, was am Brett markiert ist: bitte mit Werkzeug melden.
+      Vorgeprüft: an allen 34 Werkzeugfotos passen Farben und Linienarten; die Legende nennt
+      auch Zeichen, die in dieser Stellung gerade fehlen (so gewollt).
+- [ ] N2290. **Steckbriefe und Glossar:** (1) Nachschlagen › Steckbriefe: Passt die Ordnung
+      als zwei Stämme 1. e4 und 1. d4 mit 13 Karten? (2) Die Unterzeilen enden auf dem Handy
+      fast alle mit „…“, „Abschnitt …“ fehlt dadurch meist: Stört dich das? (3) Glossar, Tipp
+      auf „F“: Wirkt es wie ein Lexikon? Vorgeprüft: nichts ragt über den Rand (360 und 390 px),
+      lange Namen trennen an Silbengrenzen.
 
 ### App: Profil, Erfolge und Aussehen
 
@@ -1796,103 +1602,59 @@ ohne echten Fortschritt auf der Aufgabenseite: „Orden testen“, „Abzeichen 
 (Meisterschaft)“, „Monatsrückblick testen“; „Probe beenden“ stellt alles zurück. Hell und dunkel
 ansehen; nichts darf seitlich überstehen.
 
-- [ ] N2905. **App weitergeben (aus dem Prüfzweig vom 4.12.2026, war seit dem 8.11. liegen geblieben):**
-      Profil › „App weitergeben“ (unter „Einstellungen“; auch unter Einstellungen › Über die App) öffnet
-      ein Blatt mit großem QR-Code. Scanne ihn mit einem zweiten Handy: Es öffnet sich die
-      Installationsseite schach-von-grund-auf.com/installieren/. „Teilen (WhatsApp, Signal, Telegram …)“
-      öffnet das Teilen-Menü des Handys mit dem Satz „Lern Schach mit mir! Die kostenlose App zum Buch
-      „Schach von Grund auf“:“ und der Adresse. Prüfe auch „Über WhatsApp schicken“, „Per E-Mail
-      schicken“ und „Link kopieren“. Der QR-Code erscheint auch im Flugmodus. Passt der Satz, und sitzt
-      der Knopf richtig?
-- [ ] N2906. Zwei Kleinigkeiten fürs Auge: Im Steckbrief überdeckt der Pfeil der eingeklappten
-      Kommentarzeile womöglich das Textende („…aus Kap“), und im Rückblick Zug für Zug wirkt der Pfeil
-      neben der Glühbirnen-Zeile verzerrt. Siehst du das auf deinem Handy auch?
-- [ ] N2950. **Aussehen im Profilkopf und viel mehr Extras (dein Wunsch vom 4.12.2026):** Oben im
-      Profil steht dein Aussehen jetzt genau wie in „Dein Aussehen“ › „So siehst du gerade aus“:
-      Porträt mit Rahmen, darunter der Titel als goldenes Band mit Zeichen und die Zeile „Stufe 3 ·
-      Zentrum“, dahinter dein Hintergrund (ohne Wahl wie bisher Konfetti). Der Stift zum Bearbeiten
-      bleibt oben rechts. Neu in „Dein Aussehen“: Reiter „Hintergrund“ (Konfetti, Schlicht und zehn
-      freischaltbare: Schachmuster, Pergament, Holzbrett, Garten, Abendrot, Bibliothek, Turniersaal,
-      Küste, Sternenhimmel, Nordlicht), Reiter „Anstecker“ (sechs kleine Abzeichen unten rechts am
-      Porträt: Bauer, Flamme, Springer, Turm, Dame, König), dazu zehn neue Rahmen (Eichenlaub,
-      Schachbrettkante, Feder, Springer-Ornament, Lorbeerkranz, Rubine, Türme, Sternenrahmen,
-      Goldglanz, Königsrahmen) und dreizehn neue Titel (Lehrling, Fragensteller, Sammler,
-      Eröffnungskenner, Strukturdenker, Zielstrebig, Rekordjäger, Bot-Bezwinger, Ausdauernd,
-      Rechner, Endspielkünstler, Bücherwurm, Meisterplaner). Freigeschaltet wird über das, was die
-      App schon zählt: Stufe, Orden der Buchteile, Themen in Gold und deine Abzeichen; früh gibt es
-      Kleines (erste Partie, erste Übung), spät Seltenes (Stufe 10, zehn Themen in Gold). Die Reiter
-      brechen jetzt in zwei Zeilen um, damit keiner verdeckt ist. Bitte prüfen: (1) Stufe 4 über die
-      Probe der Aufgabenseite, dann „Schachbrettkante“ und „Holzbrett“ anlegen: Sieht der Profilkopf
-      aus wie die Vorschau, hell und dunkel? (2) Ist der Text auf jedem Hintergrund gut lesbar?
-      (3) Der Goldglanz und der Sternenhimmel bewegen sich ganz ruhig; mit „Bewegung reduzieren“ im
-      Handy stehen sie still. Zu ruhig, zu unruhig? (4) Passen die Namen und Bedingungen, gefällt
-      dir die Verteilung über die Lernreise? Ohne Spielstand im Schach-Abenteuer sieht man von den
-      Spiel-Extras (N2951) nichts, auch nicht im Zähler „x von y Extras“.
-- [ ] N2951. **Extras aus dem Schach-Abenteuer (Liste des Spiel-Chats vom 4.12.2026):** Mit einem
-      Spielstand erscheinen in „Dein Aussehen“ zusätzlich: Rahmen „Holzfiguren“ (Holzspringer,
-      -läufer, -turm und Pavillon-Springer gefunden), „Drache“, „Bison“, „Falke“ (Drachenschuppe,
-      Bisonhaar, Falke aus Holz), „Neon-K“ (Fund Neon-K), „Clubnadeln“ (ab 4 Nadeln) und „Alle
-      Nadeln“ (alle 8); Hintergründe Maple Falls, Port Delacroix, Summit City und Capital (Akt 1
-      bis 4), „Leuchtturm“ mit Lichtstrahl (Leuchtturmlinse) und „Arena“ (Teilnehmerausweis); Titel
-      Postreiter, 960-Spieler, Problemlöser (Funde), Bronze-, Silber- und Goldliga (in der Farbe
-      der Liga), „Ebenbürtiger Rivale“ (Rivale getroffen), „Hat Ambrose zugehört“ (Abschied),
-      „Champion von Capital“ (Finale besprochen); dazu der Reiter „Porträt“ mit zehn Figuren aus
-      dem Spiel (Held, Heldin, Ambrose, Mira, Victor, Juno, Kira, Nova, Okafor, Coach Delgado), frei,
-      sobald du die Figur im Spiel getroffen hast. Das Porträt erscheint im Profil und an der Uhr
-      nur, wenn das Spielpaket geladen ist; sonst steht dein eigenes Porträt da. Bitte prüfen: Mit
-      einem Spielstand (etwa aus Akt 2) die Reiter durchsehen, ein Porträt anlegen (scharfe Pixel?)
-      und das Spielpaket einmal löschen: Fällt das Profil auf dein Porträt zurück? Passen Namen und
-      Bedingungen?
-- [ ] N2246. **Wertung und leere Abschnitte (zusammengefasst aus N2350, N2352):** (1) Im Profil
-      ohne Daten: Wirken die gestrichelten Kacheln (Blitz, Stoppuhr, Tasse), die grauen
-      Medaillenumrisse und die leere gestrichelte Liste klar als „hier ist noch nichts“? (Texte und
-      Knöpfe sind vorgeprüft.) (2) Das ⓘ neben „Deine Wertung“: Fehlt dir in den beiden Sätzen
-      etwas? (3) Eine Kachel mit „≈ 1460 geschätzt“ antippen: Ist der Satz darunter verständlich?
-- [ ] N2240. **Deine Erfolge (zusammengefasst aus N2241, N2243):** (1) Der flache Streifen
-      „Zuletzt verdient“ ist etwa halb so hoch wie im Entwurf. Passt die Höhe? (2) Auf einem
-      frischen Gerät steht „Dein erstes Stück wartet: Erste Partie. …“ mit Silhouette. Freundlich
-      genug? (3) Lassen sich die Regale (Buch, Teile, Bots, Abzeichen) gut seitlich wischen?
-- [ ] N2401. **Wege zum Ziel (zusammengefasst aus N2493):** Profil, „Dein Fortschritt“: Ein Tipp
-      auf einen Ring (Abbildungen, Übungen, Lernziele, Trainer) öffnet das Fenster mit der
-      Bedingung des Ordens; beim Abzeichen „Erste Partie“ führt „Los geht's“ zu Spielen, unten ist
-      „Spielen“ markiert (vorgeprüft). Offen: (1) Auch Glanzstück und „Als Nächstes“ öffnen dieses
-      Fenster. (2) Orden „Teil Endspiel“ › „Los geht's“ öffnet Kapitel 8.
-- [ ] N2136. **Abzeichen im Regal (zusammengefasst aus N2147, N2186, N2198, N2207, N2238,
-      N2409):** Profil › Deine Erfolge › Regal „Abzeichen“: Gefallen dir Namen, Bilder und
-      Bedingungen? (1) „Kurzer Prozess“ (Matt in höchstens 15 eigenen Zügen aus der Grundstellung;
-      zählt auch gegen Stufe 1 als Einsteigerziel, sag, falls nur gewertete Partien oder Bots ab
-      Stufe 3 zählen sollen) und „Neue Dame“ (eigenen Bauern umgewandelt). (2) „Vier gute Wochen“
-      (Sechseck mit 4) und „Zwölf gute Wochen“ (Strahlenkranz mit 12). (3) „Drei Rekorde“
-      (goldener Stern mit der 3). (4) „Erstes Gold“, „Fünf Themen in Silber“, „Alle Taktikmotive
-      in Gold“. (5) „Acht Aufträge“ (Raute mit 8). (6) „Drei Rivalen besiegt“ und „Zehn Rivalen
-      besiegt“. (7) „Zehn eigene Ziele“ (Banner mit 10, hellblau).
-- [ ] N1090. **Stufen und Erfahrung (zusammengefasst aus N1091, N1095):** (1) Passen Namen und
-      Reihenfolge der Stufen: Erster Zug, Entwicklung, Zentrum, Rochade, Offene Linie, Vorposten,
-      Freibauer, Kombination, Zugzwang, Meisterplan? (2) Profil › Deine Erfolge › „So bekommst du
-      Orden, Abzeichen und EP“: Passen Gewichte und Schwellen (100, 250, 500, 900, 1400, 2000,
-      2800, 3800, 5000)? (3) Nichts verfällt: Eine Pause nimmt dir kein Abzeichen und keine Stufe;
-      ein gemeldetes Abzeichen bleibt, auch wenn die Partie dazu aus der Liste der letzten 50
-      Partien fällt; keine Bestenliste, nichts verlässt das Gerät. Passt dir der ruhige Ton, oder
-      wünschst du dir bei Abzeichen doch Feuerwerk und Ton wie bei den Orden?
-- [ ] N2181. **Meisterschaft je Thema (zusammengefasst aus N2185, N2188):** Jedes Thema, das du in
-      einem Trainer übst (die zwölf Taktikmotive, Endspielthemen, Bauernstrukturen, Falle oder
-      Köder), bekommt eine Medaille: Bronze für 5 richtige Antworten, Silber für 15 richtige mit
-      mindestens 70 % der letzten 20 richtig, Gold für richtige Antworten an mindestens 3
-      verschiedenen Tagen, zwei davon mindestens 7 Tage auseinander; einmal erreicht, bleibt die
-      Stufe. (1) Fünf Aufgaben eines Motivs richtig lösen: Gefällt dir die Meldung „Fesselung:
-      Bronze!“ mit kurzem Glanz am Rundenende? (2) Aufgabenseite › „Themen testen
-      (Meisterschaft)“, mehrere Themen auf Bronze, Silber und Gold (die Probe zählt nur für „Deine
-      Themen“ und die Titel): Sind die drei Stufen gut zu unterscheiden? (3) Bronze bringt 10,
-      Silber weitere 25, Gold weitere 50 Erfahrungspunkte. Passt die Gewichtung?
-- [ ] N2150. **Teilen am Handy (zusammengefasst aus N2184, N2218):** Öffnet sich jeweils das
-      Teilen-Menü, und gefällt dir das Bild? (1) Aufgabenseite › „Abzeichen testen“ › „Erster
-      Sieg: verdienen“, in der Meldung „Teilen“. (2) Profil › Deine Themen, ein Thema mit Medaille
-      antippen, „Teilen“ (Bild „Meisterschaft“). (3) Im Monatsrückblick „Rückblick teilen“.
-- [ ] N2212. **Monatsrückblick:** Am Anfang jedes Monats schaut die App auf den Vormonat zurück:
-      Kalender mit deinen Lerntagen, was du gemacht hast, Wertung, neue Orden, Abzeichen und
-      Rekorde, dein sicherstes Thema und eins zum Üben, ein nächster Schritt (Probe:
-      Aufgabenseite › „Monatsrückblick testen“ › „Rückblick dieses Monats öffnen“, ändert nichts).
-      Im echten Rückblick des Vormonats: Stimmen die goldenen Lerntage mit deinem Gefühl überein?
+- [ ] N2905. **App weitergeben:** Profil › „App weitergeben“: QR-Code mit einem zweiten Handy
+      scannen (öffnet schach-von-grund-auf.com/installieren/) und „Teilen (WhatsApp, Signal,
+      Telegram …)“ antippen: Öffnet sich das Teilen-Menü des Handys? Passt der Satz „Lern Schach
+      mit mir! Die kostenlose App zum Buch „Schach von Grund auf“:“, und sitzt der Knopf richtig?
+      Vorgeprüft: QR-Code (auch im Flugmodus) dekodiert zur Installationsseite, WhatsApp, Mail,
+      Link kopieren und die Daten fürs Teilen-Menü stimmen; Knopf unter „Einstellungen“.
+- [ ] N2906. Zwei Pfeile auf dem iPhone: Im Steckbrief (Kommentarzeile eingeklappt) und im
+      Rückblick Zug für Zug neben der Glühbirnen-Zeile: Überdeckt ein Pfeil Text oder wirkt er
+      verzerrt? Wenn ja, bitte ein Bildschirmfoto. Vorgeprüft: in Chromium (360 und 390 px)
+      sitzen beide Pfeile sauber, nichts überdeckt.
+- [ ] N2950. **Aussehen im Profilkopf und neue Extras:** Profil › „Dein Aussehen“: (1) Gefallen
+      dir die zehn Hintergründe, sechs Anstecker, zehn neuen Rahmen und dreizehn neuen Titel? (2)
+      Goldglanz, Sternenhimmel und Nordlicht bewegen sich ruhig: zu ruhig, zu unruhig? (3) Passen
+      Namen, Bedingungen und die Verteilung über die Lernreise (früh Kleines wie erste Partie,
+      spät Stufe 10 und zehn Themen in Gold)? Vorgeprüft: Listen und Zähler, Profilkopf gleich der
+      Vorschau (hell, dunkel), Reiter in zwei Zeilen, nichts steht über, mit „Bewegung reduzieren“
+      steht alles still, Text auf jedem Hintergrund mit Kontrast ab 4,5 : 1.
+- [ ] N2951. **Extras aus dem Schach-Abenteuer:** Mit einem Spielstand (etwa Akt 2) im Reiter
+      „Porträt“ ein Porträt anlegen: Sind die Pixel scharf, im Profil und an der Uhr? Spielpaket
+      löschen: Steht wieder dein eigenes Porträt da? Passen Namen und Bedingungen der Spiel-Extras?
+      Vorgeprüft: alle 7 Rahmen, 6 Hintergründe, 9 Titel und 10 Porträts erscheinen nur mit
+      Spielstand und schalten genau nach Funden, Akt, Liga, Nadeln und Gesprächen frei; ohne
+      Porträtbild bleibt das eigene Porträt stehen.
+- [ ] N2246. **Wertung und leere Abschnitte:** (1) Wirken im Profil ohne Daten die gestrichelten
+      Kacheln, grauen Medaillenumrisse und die leere Liste klar als „hier ist noch nichts“? (2)
+      Fehlt dir im ⓘ neben „Deine Wertung“ etwas? (3) Ist der Satz unter einer Kachel mit „≈ 1460
+      geschätzt“ verständlich? Vorgeprüft: Texte, Knöpfe und Kacheln erscheinen wie beschrieben.
+- [ ] N2240. **Deine Erfolge:** (1) Passt die Höhe des flachen Streifens „Zuletzt verdient“
+      (etwa halb so hoch wie im Entwurf)? (2) Ist „Dein erstes Stück wartet: Erste Partie. …“ mit
+      Silhouette freundlich genug? (3) Lassen sich die Regale auf deinem Handy gut seitlich
+      wischen? Vorgeprüft: Satz und Silhouette erscheinen, die Regale scrollen waagerecht.
+- [ ] N2136. **Abzeichen im Regal:** Profil › Deine Erfolge › Regal „Abzeichen“: Gefallen dir
+      Namen, Bilder und Bedingungen von „Kurzer Prozess“ (Matt in höchstens 15 eigenen Zügen, zählt
+      auch gegen Stufe 1; sag, falls nur gewertete Partien oder Bots ab Stufe 3 zählen sollen),
+      „Neue Dame“, „Vier/Zwölf gute Wochen“, „Drei Rekorde“, „Erstes Gold“, „Fünf Themen in
+      Silber“, „Alle Taktikmotive in Gold“, „Acht Aufträge“, „Drei/Zehn Rivalen besiegt“ und
+      „Zehn eigene Ziele“? Vorgeprüft: Namen, Bilder und Bedingungen sind eingebaut und erscheinen.
+- [ ] N1090. **Stufen und Erfahrung:** (1) Passen Namen und Reihenfolge der Stufen (Erster Zug
+      bis Meisterplan)? (2) Passen Gewichte und Schwellen (100, 250, 500, 900, 1400, 2000, 2800,
+      3800, 5000) unter Profil › Deine Erfolge › „So bekommst du Orden, Abzeichen und EP“? (3) Passt
+      der ruhige Ton bei Abzeichen, oder wünschst du Feuerwerk und Ton wie bei den Orden?
+      Vorgeprüft: Schwellen im Code wie beschrieben; nichts verfällt, keine Bestenliste.
+- [ ] N2181. **Meisterschaft je Thema:** (1) Gefällt dir die Meldung „Fesselung: Bronze!“ mit
+      kurzem Glanz am Rundenende? (2) Aufgabenseite › „Themen testen (Meisterschaft)“: Sind
+      Bronze, Silber und Gold gut zu unterscheiden? (3) Passt die Gewichtung 10/25/50 EP?
+      Vorgeprüft: Schwellen (5; 15 mit 70 %; 3 Tage, zwei 7 Tage auseinander), Meldung und Probe.
+- [ ] N2150. **Teilen am Handy:** Öffnet sich das Teilen-Menü, und gefällt dir das Bild? (1)
+      Aufgabenseite › „Abzeichen testen“ › „Erster Sieg: verdienen“, „Teilen“. (2) Profil › Deine
+      Themen › Thema mit Medaille › „Teilen“. (3) Monatsrückblick › „Rückblick teilen“.
+      Vorgeprüft: die Bilder entstehen und werden angeboten (Chromium).
+- [ ] N2212. **Monatsrückblick:** Im echten Rückblick des Vormonats: Stimmen die goldenen
+      Lerntage mit deinem Gefühl überein? Vorgeprüft: Kalender, Rückschau, Startkarte und Probe
+      („Monatsrückblick testen“) funktionieren.
 
 ### App: Einstellungen, Daten und Lizenzen
 
@@ -1900,59 +1662,36 @@ ansehen; nichts darf seitlich überstehen.
 je einer Zeile pro Einstellung, ganz unten die Zeilen „Bots und Wertung“, „Deine Daten“ und „Über
 die App“. Bitte im dunklen und im hellen Modus ansehen.
 
-- [ ] N2304. **Einstellungen (zusammengefasst aus N2308, N2309):** (1) Reiter „Bedienung“: Lassen
-      sich die fünf Schalter mit dem Finger gut treffen? (2) „Bots und Wertung“, „Deine Daten“,
-      „Über die App“: Fehlt dir etwas, das es vorher gab? (3) Tour (Kompass oben rechts): Stimmen
-      die sieben Texte zu dem, was du siehst?
-- [ ] N2420. **Lizenzen (zusammengefasst aus N2421):** Einstellungen › Lizenzen: Bei „Schrift
-      Source Serif 4 (Adobe)“, „Häufige Eröffnungszüge ‚Aus der Praxis‘ …“ und „Bibliotheken in der
-      WebAssembly-Laufzeit von onnxruntime“ (dieser nur mit Internet) öffnet „Lizenztext“ einen
-      lesbaren Text; bei „Zusatzpartien für ‚Zug erraten‘“ der Text der CC BY-SA 4.0 auch im
-      Flugmodus. Die übrigen neuen Einträge (onnxruntime-Bausteine, Hilfscode der Bauwerkzeuge) sind
-      vorgeprüft.
-- [ ] N2515. **Englisch (zusammengefasst aus N2524, N2569, N2961):** Profil › Einstellungen ›
-      Sprache auf Englisch, dann Buch, eine Abbildung, Training, Spielen, Profil und die Varianten
-      durchblättern (Liste und eine Variante mit Stift, Legende, Baum, Karte, Analyse, Chips, ⓘ und
-      Probekarte; die Tour der Variante zeigt den Schritt „Analysis“). Erwartet: überall
-      amerikanische Schreibung (center, color, gray, practice, analyze), Abbildungen heißen
-      „figure“ (ein Lehrbild ohne König heißt „teaching diagram“), Gegner „Mr. Krause“, „Mrs.
-      Schulz“. Fällt dir ein deutsches Wort oder ein holpriger Satz auf, schick die Stelle.
-- [ ] N2962. **Fehlermeldungen mit nächstem Schritt (Politur, 4.12.):** Flugmodus an, App im
-      Browser in einem privaten Fenster öffnen (dann fehlen die Buchdaten noch) und eine
-      Abbildung öffnen. Erwartet statt „… konnten nicht geladen werden: TypeError …“ ein Satz:
-      „Die Buchdaten ließen sich nicht laden. Meist fehlt beim ersten Öffnen die
-      Internetverbindung: Verbindung prüfen, dann ‚Neu laden‘ …“, darunter der Knopf „Neu laden“
-      und klein „Technische Angabe: …“. Flugmodus aus, „Neu laden“: Die Abbildung erscheint.
-      Ebenso sagen Engine-Meldungen jetzt „Lade die App neu; hilft das nicht, melde es unter
-      Profil › Einstellungen › Über die App („Fehler melden“)“. Leere Varianten-Liste:
-      „Noch keine Varianten. Tippe oben auf ‚Neue Variante‘.“
+- [ ] N2304. **Einstellungen:** (1) Lassen sich die fünf Schalter im Reiter „Bedienung“ mit dem
+      Finger gut treffen? (2) Fehlt dir unter „Bots und Wertung“, „Deine Daten“, „Über die App“
+      etwas, das es vorher gab? Vorgeprüft: fünf Schalter mit ausreichender Trefferfläche, Tour
+      mit sieben passenden Texten.
+- [ ] N2420. **Lizenztexte:** Nach dem Update auf diese Version: Profil › Einstellungen ›
+      Lizenzen, „Lizenztext“ bei „Schrift Source Serif 4 (Adobe)“: Steht „‘Source’“ mit richtigen
+      Anführungszeichen da (vorher „â€˜Sourceâ€™“)? Vorgeprüft: Die Texte öffnen (Source Serif 4,
+      onnxruntime-Laufzeit nur mit Internet, CC BY-SA 4.0 auch im Flugmodus); der Server schickt
+      Lizenztexte jetzt als UTF-8; die CC0-Einträge (etwa „Häufige Eröffnungszüge ‚Aus der
+      Praxis‘“) haben keinen eigenen Lizenztext, CC0 verlangt keinen.
+- [ ] N2515. **Englisch:** Profil › Einstellungen › Sprache auf Englisch, dann Buch, eine
+      Abbildung, Training, Spielen, Profil und die Varianten (Liste, Variante mit Stift, Legende,
+      Baum, Karte, Analyse, Tour mit „Analysis“) durchblättern: Fällt dir ein holpriger Satz auf?
+      Schick die Stelle. Vorgeprüft: keine deutschen Reste auf den Hauptbildschirmen, durchgehend
+      amerikanische Schreibung, alle Texte übersetzt.
 
 ### App: Dashboard und Unterlagen (am Rechner)
 
-- [ ] N1040. **Wiki (zusammengefasst aus N2430, N2431):** schach-von-grund-auf.com/admin/ öffnen
-      (wie immer mit dem Einmalcode), oben die Knöpfe „Übersicht“ und „Wiki“. Im Wiki: „Projekt“
-      (Arbeitsregeln, Architektur, Fortschritt mit den 40 neuesten Ständen, Lizenzen, je
-      Entscheidung eine Seite) und „Code“ (Codeführer, Begriffe, je Ordner der App eine Seite mit
-      allen Dateien: Zweck, Rolle, was sie anbietet). „Im Wiki suchen“ sucht im ganzen Text und
-      zeigt die Fundstelle, „Titel filtern“ kürzt die Liste. Die Seiten kommen etwa 15 bis 20
-      Minuten nach jedem Push nach main mit dem Lauf „Wartung“ (vorher „Noch keine Seiten“),
-      gespeichert nur in der Datenbank des Dashboards hinter Cloudflare Access; Buchbefunde sind
-      ausgenommen. (1) Ist das Wiki so brauchbar? (2) Seite „Die Ordner der App“, Suche nach
-      „Lernpfad“: Der Abschnitt „ui/komponenten/lernpfad“ mit Stationen, Landschaften und
-      Nebenaufgaben wird angezeigt. (3) Seite „Acht Wege durch den Code“ (darunter „Belohnungen“
-      und „Der erste Start: Startwahl und Touren“): Verständlich ohne Programmierkenntnisse? Notiz,
-      was unklar ist.
-- [ ] N1052. **Linkprüfung im Dashboard:** Nach dem nächsten Wartungslauf (schach-von-grund-auf.com/admin/,
-      Übersicht, Gruppe „Links“) prüft „App-Texte und Lizenzen“ jetzt auch die Quellen der
-      Lizenzseite, die ohne „https://“ dastehen (etwa github.com/niklasf/chessops). Neu ist
-      außerdem: Leitet eine Adresse auf eine andere Domain weiter (so sieht eine abgelaufene,
-      geparkte Domain aus), wird der Punkt gelb mit „umgeleitet nach …“. Heute sollte alles grün
-      sein. Ist es das?
-- [ ] N2433. **Konzeptkarte und Codeführer (zusammengefasst aus N2434):** (1) Konzeptkarte
-      (docs/konzeptkarte.html auf GitHub über „Raw“ oder lokal) auf dem Handy öffnen: neue Kreise
-      wie „lernpfad“, „erfolge“, „start“; ein Tipp zeigt einen kurzen Text ohne abgeschnittenes
-      „:“ am Ende. (2) Codeführer „Woher die Zahlen kommen“: Stimmen die Zahlen in „Die App in
-      Zahlen“ mit deinem Eindruck überein (765 Abbildungen, 16 Trainer, 84 Bots)?
+- [ ] N1040. **Wiki:** schach-von-grund-auf.com/admin/ › „Wiki“: (1) Ist das Wiki so brauchbar
+      (Projekt, Code, „Im Wiki suchen“, „Titel filtern“)? (2) Ist „Acht Wege durch den Code“
+      (darunter „Belohnungen“ und „Der erste Start“) ohne Programmierkenntnisse verständlich?
+      Notiz, was unklar ist. Vorgeprüft: Seiten und Abschnitte (etwa „ui/komponenten/lernpfad“)
+      sind vorhanden, Suche und Anzeige funktionieren.
+- [ ] N1052. **Linkprüfung im Dashboard:** schach-von-grund-auf.com/admin/ › Übersicht › Gruppe
+      „Links“: Ist nach dem nächsten Wartungslauf alles grün? Vorgeprüft: Die Prüfung erfasst auch
+      Quellen ohne „https://“ und meldet Umleitungen auf fremde Domains gelb.
+- [ ] N2433. **Konzeptkarte und Codeführer:** Stimmen die Zahlen in „Die App in Zahlen“ (765
+      Abbildungen, 19 Trainer, 84 Bots) mit deinem Eindruck überein? Vorgeprüft: Konzeptkarte am
+      Handy mit Kreisen lernpfad, erfolge, start, Texte ohne abgeschnittenes „:“; Zahlen gegen den
+      Code nachgezählt.
 
 ### Nur noch kurz ansehen (vorgeprüft): Spiel: überall, nebenbei beim Durchspielen
 
@@ -2021,233 +1760,31 @@ sie. Offen ist nur, ob es dir am Handy gefällt.
 
 ### Nur noch kurz ansehen (vorgeprüft): App: Website, erster Start und Rundgang
 
-- [ ] N2370. **Startwahl und Touren (zusammengefasst aus N2371, N2372, N2373, N2491, N2492,
-      N2497, N2559):** In einem privaten Browserfenster schach-von-grund-auf.com/app/ öffnen: Nach
-      der Startanimation fragt die App „Willkommen! Wie möchtest du starten?“ mit „Ich lese das
-      Buch“, „Ich will spielen und Partien auswerten“, „Erst einmal umsehen“ und „Später“.
-      Buch-Weg: Die Tour zeigt die Karte „Heute“, das Weg-Symbol, das Nummernfeld, die Kapitel
-      („Schon weiter? Hake Gelesenes ab“), die Leiste, das Toursymbol, im Browser den Tipp zum
-      Installieren und am Ende „Los: Kapitel 0“ (öffnet Kapitel 0). Nimmt dich das an die Hand?
-      Spielen-Weg: Die Tour läuft auf „Spielen“ (unten golden markiert) über „Schnell eine
-      Partie“, die Kacheln, die Auswertung und „Partie einlesen“ (springt zu Profil › Deine
-      Partien). Die Adresse …/app/?start=buch überspringt die Frage; ist das Handy auf Englisch
-      und die App neu, kommt vorher die Frage nach der Sprache. Profil › Einstellungen › Hilfe ›
-      „Rundgang durch die App“ öffnet die Startwahl wieder; die Zurück-Taste (Android) schließt
-      die Frage bzw. beendet eine laufende Tour, die Seite darunter bleibt stehen.
-- [ ] N2490. **Geteilte Links (zusammengefasst aus N2557):** Bei offener App im selben Tab
-      schach-von-grund-auf.com/app/#aufgabe-taktik-l-1Vybh eingeben: Die Aufgabe „Herausforderung“
-      öffnet sich sofort, „Training“ oben links führt zur Trainingsübersicht. Ein abgeschnittener
-      Link (…/app/#aufgabe-taktik-) zeigt „Dieser Link ist ungültig oder unvollständig.“; mit
-      angehängtem `?fbclid=abc` hinter der Kennung öffnet sich die Aufgabe normal.
+- [ ] N2370. **Startwahl und Touren:** In einem privaten Fenster schach-von-grund-auf.com/app/
+      öffnen und „Ich lese das Buch“ wählen: Nimmt dich die Tour an die Hand? Vorgeprüft:
+      Startwahl, beide Wege bis zum Ende, ?start=buch, Sprachfrage auf englischem Gerät, Rundgang
+      aus den Einstellungen, Zurück-Taste schließt Frage und Tour.
 
 ### Nur noch kurz ansehen (vorgeprüft): App: Buch, Karte „Heute“ und Lernpfad
 
-- [ ] N2137. **Karte „Heute“ in vielen Lagen (zusammengefasst aus N2440, N2441, N2442, N2443,
-      N2498, N2590):** (1) Kapitel 0 bis 5 abgehakt, in Kapitel 6 ein paar Abbildungen gelesen:
-      Die Übungskachel nennt Kapitel 5; mit angeheftetem Ziel „Übungen von Kapitel 3“ nennt sie
-      Kapitel 3. (2) Über 20 fällige Karten: „200 fällig · 20 in etwa 14 Min“ (vorgelesen „Fang
-      mit 20 an, das dauert etwa 14 Minuten“). (3) Alles erledigt: Als letzte Kachel steht
-      „Partie · Gegen die Engine“ und öffnet Spielen (nicht für Neulinge vor Kapitel 0). (4) Wer
-      Aufgaben am Brett lösen kann, sieht auch „Kurzplan“ (etwa 15 Minuten). (5) Abends auf „Buch“
-      offen gelassen, morgens nach vorn geholt: „Heute“ zeigt den neuen Tag (am Monatsersten „Dein
-      … ist fertig“). (6) Reiter „Plan“: einen gespeicherten Plan ändern und „Plan entfernen“.
-- [ ] N2404. **Lernpfad (zusammengefasst aus N2410, N2555):** Neben jeder Station ein kleines
-      Feld mit Stern oder Bild und „0/5“, nichts ragt über den Rand; Felder, Liste und Fenster der
-      Nebenaufgaben sind im Dunkelmodus gut lesbar. Ein Bündel „Nebenaufgaben“ öffnen, dann
-      Zurück-Taste oder -Geste: Nur das Fenster schließt sich, ein zweites Zurück führt zum Buch.
-      Wirkt der Weg noch ruhig?
-- [ ] N2446. **Kapitelseite (zusammengefasst aus N2589):** Karte „Dein Fortschritt“: Der Ring
-      Abbildungen oder Warum-Fragen rollt zu den Abbildungen, der Ring Übungen zu den Übungen, der
-      Ring Lernziele öffnet die Checkliste mit der aufgeklappten Karte dieses Kapitels. Bei
-      Schriftgröße 150 % ragt nichts über den Rand, „Alle abhaken“ und „Alle zurücksetzen“ stehen
-      bei Platzmangel untereinander.
+- [ ] N2404. **Lernpfad:** Wirkt der Weg mit den kleinen Feldern neben jeder Station noch ruhig?
+      Vorgeprüft: nichts über den Rand, hell und dunkel lesbar, Zurück schließt erst das Fenster,
+      dann geht es zum Buch.
 
 ### Nur noch kurz ansehen (vorgeprüft): App: Training und Trainer
 
-- [ ] N2541. **Lernsammlung und Fehlerdatenbank (zusammengefasst aus N2542, N2543, N2544, N2545,
-      N2546, N2547, N2548):** (1) In der Auswertung auf einem Zug „Merken“ › „Fehler“ › „In die
-      Fehlerdatenbank“ bzw. „Lernen“ › „Speichern“: Meldung mit Link „Zur Fehlerdatenbank“ bzw.
-      „Zur Lernsammlung“, der Eintrag steht dort. (2) Lernsammlung, Eintrag aufklappen: „Plan
-      ergänzen“ (ohne Plan) oder „Bearbeiten“, Felder Plan, Notiz und Eröffnung beschriftet wie
-      beim Anlegen; „Änderung speichern“ zeigt den neuen Plan in der Zeile und in „Abfragen“; eine
-      geänderte Eröffnung verschiebt den Eintrag in die passende Gruppe. „Löschen“ entfernt
-      sofort, „Gelöscht. Rückgängig“ holt ihn an dieselbe Stelle zurück; nach etwa 10 Sekunden
-      verschwindet die Leiste (das Verschwinden ist nicht vorgeprüft). (3) Fehlerdatenbank:
-      „Bearbeiten“, Fehlerart und Satz ändern: Zeile und Auswertung je Fehlerart zählen ihn beim
-      neuen Kapitel; „Eintrag löschen“ und „Rückgängig“ bringen ihn zurück. (4) Die Tour im
-      Training hat nach der Lernsammlung einen Schritt zur Fehlerdatenbank.
-- [ ] N1075. **Taktiktrainer (zusammengefasst aus N1078, N2594, N2595):** Bei „Welches Motiv war
-      es?“ zählt jedes zutreffende Motiv (gut die Hälfte der Aufgaben hat mehrere, deine Frage):
-      Abb. 7.14 (Th8+ Kxh8 Sxf7+) und „Doppelangriff“ → „Richtig! Ebenfalls dabei: Hinlenkung.“;
-      ein falsches Motiv → „Nicht ganz. Das Motiv: …“ bzw. „Zutreffend waren: …“. Ein ebenso
-      schnelles Matt gilt (Abb. 7.60: 1. Th8+ Kxh8 2. Dh1+ Kg8 3. Dh7#), ein langsameres bleibt
-      falsch (Abb. 7.11: Sc5+ statt Sd6+). Lichess-Aufgabe, falscher Zug: roter Pfeil und „laut
-      Engine“ wie bei den Buchaufgaben. Im Flugmodus erscheinen die „Zusatzaufgaben (Lichess)“,
-      und die Runde läuft.
-- [ ] N2444. **Zähl- und Röntgentrainer (zusammengefasst aus N2586):** Zähltrainer: Unter dem
-      Brett steht immer die Seite am Zug, die auf dem rot markierten Feld schlagen würde.
-      Röntgentrainer, Schritt 1 (Schachs): Ein übersehenes Schach, das zugleich ein Verlustschlag
-      ist, meldet „Lxf7+ gibt Schach und gehört deshalb dazu, auch wenn der Schlag Material kostet
-      (Lxf7+ Kxf7: −2 Bauerneinheiten).“; in Schritt 2 (Schläge) wird der Schlag nicht verlangt.
-      Zu deiner Frage: Die Markierung war als Schach richtig verlangt, nur der Satz war
-      irreführend.
-- [ ] N1013. **Zug erraten (zusammengefasst aus N1064):** Partiezug selbst gefunden (auch mit
-      Hinweis): kein Pfeil; falscher Zug: goldener Pfeil (Partiezug) und roter (dein Zug). Ohne
-      Netz zeigen „Berühmte Partien“ und „Aktuelle Turniere“ ihre Listen.
-- [ ] N2530. **Repertoire-Trainer (zusammengefasst aus N2531, N2533, N2534, N2535, N2536, N2551,
-      N2552, N2553):** (1) Zeile „Aus“ › „Gambits (Kapitel 3)“: Unter „Eröffnung“ die Gambits
-      des Buches mit kurzem Namen (Königsgambit, Evans-Gambit, Dänisches Gambit, …,
-      Damengambit); Königsgambit als Weiß: nach 1. e4 e5 ziehst du 2. f4, die App antwortet exf4.
-      Stimmen die Varianten mit Kapitel 3 überein? Kapitel 2 und Gambits behalten je ihre zuletzt
-      gewählte Eröffnung. (2) Haken „Auch Eröffnungen aus der Praxis (Lichess)“: „Aus“ springt auf
-      „Praxis (Lichess)“ mit dem Hinweis „nicht aus dem Buch“, „Noch nichts gewählt.“, gesperrtem
-      „Runde starten · keine Variante“ und offener Klappe „Eröffnungen nach Spielstärke“; bei
-      „Italienische Partie“ › „Varianten“ › „Die häufigsten 3“: „3 gewählt“, „Runde starten · 3
-      Varianten“. In der Runde über dem Brett der Name der Variante, „wie echte Spieler sie auf
-      Lichess am häufigsten spielen“ und „Aus der Praxis, Lichess (nicht aus dem Buch)“; ein
-      falscher Zug zeigt „Nicht der Zug dieser Variante“ und den richtigen als Pfeil. Nach einem
-      Neustart ist alles noch gewählt; Haken weg: zurück auf „Eröffnungen (Kapitel 2)“.
-      (3) „Sizilianische Verteidigung“, nur „Old Sicilian“, Weiß: Die Variante geht über 2… Sc6
-      hinaus (3. Lc4 e6 4. O-O d5 5. exd5 exd5 6. Lb5 Ld7 7. Te1+, ohne Wertung Band 1200), auch
-      im Flugmodus. Fühlt sich die Länge richtig an? Als Schwarz mit „Englische Eröffnung“ (1. c4)
-      ziehst du die häufigsten Antworten (Knopf „1 Variante“). (4) Die Tour erklärt „Aus“ und
-      „Praxis“ und erwähnt beim Ziehen keine Warum-Fragen mehr.
-
-### Nur noch kurz ansehen (vorgeprüft): App: Spielen und Auswertung
-
-- [ ] N2461. **Spielen (zusammengefasst aus N2466, N2556):** Eigene Bots ohne eigenen Gegner:
-      Über „Eigene Bots verwalten“ steht keine leere Fläche. Blitz 3 + 2, genau beim Ablauf der Zeit
-      ziehen: Die Partie endet auf Zeit, der Zug wird nicht ausgeführt. Die Zurück-Taste schließt
-      Fenster (ein Abzeichen im Profil, „Teilen“ unter einer Auswertung, „Partie einstellen“), die
-      App bleibt offen.
-- [ ] N2325. **Auswertung (zusammengefasst aus N2460, N2481, N2484, N2485, N2486, N2549, N2588,
-      N2599):** (1) Verlaufskurve: Finger halten und fahren zeigt den Zug, Loslassen springt
-      dorthin, zwei Finger zoomen; „Mittelspiel“ unter der Kurve zoomt und rückt die Karte
-      „Mittelspiel“ nach vorn, „Ganze Partie“ springt an den Anfang. (2) „Zur Stellung“ zeigt das
-      Brett ganz (auf kleinem Handy samt „Merken“); an einem Patzer die Stellung nach dem
-      Fehlerzug, „Merken“ trägt genau diesen Zug ein. Mit „Bewegung reduzieren“ springen Blättern
-      und „Zur Stellung“ ohne Gleiten. (3) Kacheln „Absichtlicher Fehler der Engine“ nur bei
-      echten Fehlern, Patzern oder verpassten Gewinnen; Züge mit dem Stern „Bester Zug“ tragen nie
-      „?!“, „?“ oder „??“, auch in klar verlorener Stellung. (4) „In Zahlen“, Tipp auf „Schwarz
-      (Botname)“: Die Karte heißt „Züge von Botname“. (5) Rückblick Zug für Zug, einzeilig und
-      aufgeklappt: über der Zugnavigation die Zeile „Linie:“ mit Partie, Glühbirne und Schwertern
-      (die zwei nur an Fehlern antippbar); Brett und Weiter-Knopf bleiben an ihrem Platz. Ein Tipp
-      auf Glühbirne oder Schwerter spielt die Folge Zug für Zug vor (nochmal tippen hält an); sie
-      steht in Klammern hinter dem Fehler, Brett und markierter Zug passen zusammen (früher N2596);
-      „Partie“ führt zurück. Unter dem Brett gibt es kein „Besserer Zug“ und „Bestrafung“ mehr.
-- [ ] N2462. **Partie einlesen (zusammengefasst aus N2463):** Profil › Partie einlesen (PGN): „1.
-      e4 e5 2. Lc4 Sc6 3. Dh5 Sf6 4. Dxf7# 1-0“ (deutsche Notation) einfügen und doppelt auf
-      „Einlesen und auswerten“ tippen: Schäfermatt erkannt, die Partie steht genau einmal in der
-      Liste. Eine Crazyhouse- oder Chess960-PGN von Lichess: „Das ist eine Schachvariante …“.
-
-### Nur noch kurz ansehen (vorgeprüft): App: Varianten
-
-- [ ] N2500. **Liste und neue Varianten (zusammengefasst aus N2506, N2507, N2508, N2510, N2513,
-      N2525, N2526, N2574):** Training › Kachel „Varianten“: „Neue Variante“ zeigt neun Kacheln
-      (mit „Ganze Eröffnung“ und „Meisterpartie“). (1) Abb. 2.2 mit „Ziehen“ eigene Züge spielen,
-      „Deine Züge“ › „Als Variante speichern“: Die Variante öffnet am letzten eigenen Zug, an der
-      Abbildung steht „1 eigene Variante ›“. (2) „PGN“: eine Lichess-PGN mit Varianten öffnet mit
-      allen Abzweigen, eine FEN die Stellung. (3) Neue Variante aus Partie, Fehlerdatenbank,
-      Lernsammlung und „Stellung aufbauen“ (Titel, Kommentar aus Satz bzw. Plan). (4) „Ganze
-      Eröffnung“: Italienische Partie, „Aus der Praxis“ und Band, Vorschau „Buch … · Praxis …
-      Züge“; öffnet nach 3. Lc4 mit vielen Fortsetzungen, nach 3... Lc5 auch 4. Sg5 (Übung 8) und
-      4. b4 (Evans), erster Praxiszug mit „Praxis (Lichess)“; ebenso vom Steckbrief (Spanische
-      Partie) und „Nur Praxis“ (Wiener Partie). (5) Partienliste und Auswertung zeigen die Zahl
-      eigener Varianten. (6) Neben jeder Variante Stift (Name und Kommentar) und Papierkorb
-      („„…“ endgültig löschen?“), in einer geöffneten Variante ein goldener Stift hinter dem Titel
-      (schon umgesetzt, Widerspruch genügt). (7) Datensicherung: Die Rückfrage nennt „Varianten:
-      n“, Einspielen auf einem zweiten Gerät bringt sie mit.
-- [ ] N2501. **Zugleiste, Stift und Legende (zusammengefasst aus N2516, N2517, N2518, N2582,
-      N2583, N2584):** Abb. 2.40 › Brettschalter „Variante“: Gabel „2“ nach 3. Sxe5, Chips „★ 3...
-      d6!“ und „2 3... Sxe4?!“, zwei blaue gepunktete Pfeile mit Stern und „2“. Schalter „Stift“:
-      Gold d8 und h4 (Pfeil „1“), e5 zweimal (Rahmen „2“), Rot f6–e4 (rot „1“); die blauen Pfeile
-      sind weg, solange der Stift an ist; oben „Geändert · nicht gespeichert“, nach „Speichern“
-      gespeichert. Denselben Pfeil noch einmal setzen nimmt ihn weg, die Nummern rücken nach;
-      Radierer leert, „Rückgängig“ holt alles zurück. Legende beschriften („Druck“, „Rot 1“),
-      „Fertig“ zeigt nur Beschriftetes, nach einem Neustart ist alles da. „Nummern von Gold“:
-      einzelne Marken „ohne Nummer“ (bleiben markiert, in der Liste „– Feld e4“ mit „Nummer
-      geben“; Beschriftungen bleiben); „Nummern von Rot“ ohne Haken nimmt allen roten Marken die
-      Nummer. PGN sichern und wieder einlesen: Marken ohne Nummer bleiben so.
-- [ ] N2519. **Baum und Karte (zusammengefasst aus N2520, N2521, N2573, N2579, N2580):** Eigenen
-      Zug 3... De7 ziehen, „Baum“: Karte „nach 3. Sxe5“ mit Mini-Brett, Pfeilen ★/2/3 und drei
-      Knöpfen (Hauptvariante, „7 Züge · 1 Abzweig“, „1 Zug · eigene“), darunter eingerückt „in
-      3... Sxe4?!“ (Tipp springt hin). „Karte“: ganze Variante, Hauptvariante oben gold, De7 in
-      Gold; mit einem Finger schieben, mit zwei zoomen, −/+/„Alles zeigen“/„Zur Stellung“; ein Tipp
-      auf einen Zug öffnet die Variante dort, „Zurück“ führt zur Abbildung. Unter Abzweigen (3.
-      Sxe5, 4. De2!) kleine Bretter mit den blauen Pfeilen (Tipp springt hin, Zoomen vergrößert;
-      schon umgesetzt, Widerspruch genügt), rechts neben dem letzten Zug jeder Linie ihre
-      Endstellung. Nach einer Analyse schmale Bewertungsbalken neben den Brettern der Karte und mit
-      Zahl an den Brettern des Baums.
-- [ ] N2560. **Analyse (zusammengefasst aus N2561, N2562, N2563, N2565, N2567, N2571, N2577,
-      N2578, N2581):** Varianten › PGN „1. e4 e5 2. Sf3 Sf6 3. Sxe5 Sxe4 4. De2 Sf6 5. Sc6+“
-      einlesen, „Analyse“: oben „Analyse … von … Stellungen“, blättern und ziehen geht weiter.
-      Danach je Zug ein Symbol (4... Sf6 rotes „??“, 5. Sc6+ grüner Stern), dieselbe Marke am
-      Zielfeld, links der Balken mit Zahl; nach einem Zug, der nicht der beste war, zeigt ein
-      goldener Pfeil den besseren. Die Chips „Symbole“, „Balken“, „Engine-Pfeil“ schalten je ihr
-      Teil, Wahl und Werte bleiben nach einem Neustart. Ein neuer Zug wird allein nachgerechnet
-      („Analyse 1 von 1“); wer die Variante verlässt, findet die Analyse später fertig. Eine PGN
-      mit `[%eval]`: Balken sofort, Symbole erst nach „Analyse“. Eine Variante aus einer
-      ausgewerteten Partie übernimmt deren Werte und rechnet nur neue Abzweige. Nach der Analyse
-      einer Variante mit Fehler (etwa „1. e4 e5 2. Dh5 Sc6 3. Lc4 Sf6 4. Dxf7#“) legt „Engine-Folgen
-      übernehmen (+… Züge)“ an Fehlern, Patzern und verpassten Gewinnen beider Seiten „Besser war“
-      und „So wird bestraft“ an (Chip „Engine“), danach ist der Knopf weg. Am Gabel-Knopf einer
-      ausgewerteten Partie (und unter Neue Variante › Partie) steht der Haken „Auch an Fehlern des
-      Gegners“, vorab an (schon umgesetzt, Widerspruch genügt).
-- [ ] N2512. **Probepartie (zusammengefasst aus N2568):** „Von hier spielen“ aus dem Gabel-Blatt
-      der Auswertung: Farbe wie in der Partie; nach „Verwerfen“ bleibt nichts gespeichert. Während
-      einer Probepartie zeigt „Spielen“ oben „Probepartie läuft“ („zählt nicht · gegen …“);
-      „Weiterspielen“ führt zurück, „Beenden“ bietet „Als Variante speichern“ und „Verwerfen“.
-- [ ] N2528. Variante (etwa aus Abb. 2.40) → „Abfragen“: Seite wählen, „Ab dem Anfang“, falscher Zug zeigt den
-      Pfeil, ein Zug aus einem anderen Abzweig gilt nicht als Fehler, Linien nacheinander, Ergebnis am Ende.
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2514. **Touren (zusammengefasst aus N2575):** Kompass oben rechts: Die Tour der Variante
-      beginnt mit dem Titel (Bearbeiten, Löschen), die der Liste nennt Stift und Papierkorb, die von
-      Lernsammlung und Fehlerdatenbank sagen, dass ein aufgeklappter Eintrag „Bearbeiten“ und
-      „Löschen“ (mit „Rückgängig“) hat.
-
-### Nur noch kurz ansehen (vorgeprüft): App: Nachschlagen
-
-- [ ] N2344. **Kandidaten als Zeilen:** Abb. 12.1, Werkzeug „Kandidaten“: Bekommen nach einigen
-      Sekunden alle drei Zeilen eine Zahl (in der Prüfung stand bei Db1 einmal noch „–“)?
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße) (alle Kandidaten bekommen eine Bewertung).
+- [ ] N2530. **Repertoire-Trainer, Old Sicilian:** Die Praxisvariante „Sizilianische
+      Verteidigung › Old Sicilian“ als Weiß geht über 2… Sc6 hinaus bis 7. Te1+ (Band 1200). Fühlt
+      sich die Länge richtig an? Vorgeprüft: Gambits aus Kapitel 3 mit kurzem Namen, Praxisauswahl,
+      Kennzeichnung, Merken nach Neustart, Englisch als Schwarz, Old Sicilian auch im Flugmodus,
+      Tour.
 
 ### Nur noch kurz ansehen (vorgeprüft): App: Profil, Erfolge und Aussehen
 
-- [ ] N2600. Profil → Einstellungen: Oben gibt es keine Brettvorschau mehr, nur die Zeile „Aussehen (Brett, Figuren,
-      Rahmen) im Profil wählen“. Ein Tipp führt zur Profilkarte „Dein Aussehen“ (bisher „Deine Extras“), Reiter
-      „Brett“ offen. Dort stehen alle Bretter, die freischaltbaren mit Schloss und Bedingung („Nacht und Gold“: „Mit
-      allen Orden der Buchteile“). „Grün“ antippen: Vorschau und jede Abbildung im Buch werden grün. Reiter „Figuren“
-      ebenso (etwa „Merida“; „Gold“ mit Schloss „Ab Stufe 5“). Der Schalter „Koordinaten“ steht unter den Brettern.
-      Wirkt der Kasten „So siehst du gerade aus“ einladend, und ist bei gesperrten Stücken (abgedunkelt, Schloss, Bedingung, kleiner Balken) klar, was man tun muss (früher N2270 und N2274)?
-      Von Claude vorgeprüft am 17.11.: bestanden (Chromium, Handygröße).
-- [ ] N2310. **Profilkarten (zusammengefasst aus N2145, N2361, N2374, N2400, N2412, N2495,
-      N2496):** (1) Unter Stufe und Erfahrung drei Kacheln (✓ Übungen gelöst, Hantel
-      Trainer-Durchgänge, Sprechblase Warum-Fragen), eine Null blass. (2) Die Tour im Profil nennt
-      Erfolge, Weg durchs Buch, Themen, Rekorde und Aussehen, die Wertung „als Kacheln“ mit ⓘ.
-      (3) „Deine Wertung“ › „Nach Phasen“ (nach einigen gewerteten Partien): Ein Tipp auf einen
-      Balken zeigt die Kurve mit „Spanne …“, ein zweiter schließt sie. (4) Tipp auf Orden oder
-      Abzeichen: Fenster von unten mit Bild, Satz, Stand („3 von 10“) oder „Geschafft am …“ mit
-      „Teilen“, ein offenes Stück blass in Farbe; eine Gratulation hat den Fokus auf „Weiter“ (am
-      Rechner bleibt Tab in der Karte, Esc schließt). (5) Der Ring „Trainings erstmalig
-      absolviert“ zählt bis 17 (ohne Fehlerdatenbank). (6) Eine gewonnene, gewertete Partie ohne
-      Patzer zählt für „Längste Partie ohne Patzer“ (in Halbzügen). (7) Eine Datensicherung auf
-      einem zweiten Gerät (oder nach „Alle Daten löschen“) einspielen: keine Gratulation zu alten
-      Ringen, Abzeichen oder zur Stufe.
-
-### Nur noch kurz ansehen (vorgeprüft): App: Einstellungen, Daten und Lizenzen
-
-- [ ] N2424. **Daten und Lizenzen (zusammengefasst aus N2464, N2465, N2467, N2494):** Auf
-      Englisch zeigt die Lizenzseite auch die neuen Einträge. Flugmodus › Einstellungen › Bots und
-      Wertung › „Maia laden“: „Ohne Internetverbindung lässt sich Maia nicht laden …“. Zwei Tabs:
-      im einen den Namen ändern, im anderen eine Übung lösen, beide neu laden: Beide Änderungen
-      sind da. „Sicherung einspielen“: Die Rückfrage nennt die Zahl der Partien. Zwischen 0 und 1
-      Uhr eine PGN oder Sicherung herunterladen: Datei- und PGN-Datum zeigen den heutigen Tag.
-
-### Nur noch kurz ansehen (vorgeprüft): App: Dashboard und Unterlagen (am Rechner)
-
-- [ ] N2432. Dashboard › Wiki: Suche nach „Buchbefund B7“ und nach „Zeit-Zählhilfe“. Erwartet:
-      kein Treffer (Buchbefunde bleiben aus dem Wiki).
-      Von Claude vorgeprüft am 17.11.: bestanden (keine der 336 Wikiseiten enthält „Buchbefund B7“ oder „Zeit-Zählhilfe“).
+- [ ] N2600. Profil › Dein Aussehen: Wirkt der Kasten „So siehst du gerade aus“ einladend, und
+      ist bei gesperrten Stücken (abgedunkelt, Schloss, Bedingung, Balken) klar, was man tun
+      muss? Vorgeprüft: Zeile in den Einstellungen führt zur Karte, Brett und Figuren wirken im
+      Buch, Bedingungen stehen an den gesperrten Stücken.
 
 ## Teil 2: Entscheiden
 
@@ -2273,26 +1810,27 @@ nur für dich). Der Spiel-Chat liest die Antworten von dort und arbeitet sie hie
 
 ### Q16 Aussehen im Profil (7.11.2026)
 
-- [ ] Q16-2. Weitere Ideen für die Karte (nicht gebaut, sag Bescheid, was du willst): Farbe der Pfeile und
-      Feldmarkierungen (freischaltbar wie Konfetti), Farbe der Hervorhebung des letzten Zugs, Porträt-Hintergrund,
-      später „Zubehör“ aus der Meisterschaft als eigener Reiter, ein freischaltbares „Klangset“ (Holz, Klick). Nachtmodus,
-      Schriftgröße und Sprache bleiben in den Einstellungen, weil sie die ganze App betreffen.
+- [ ] Q16-2. Weitere Ideen für „Dein Aussehen“ (nicht gebaut): freischaltbare Farbe der Pfeile
+      und Feldmarkierungen, Farbe der Hervorhebung des letzten Zugs, ein Klangset (Holz, Klick).
+      Hintergrund und Anstecker gibt es seit 4.12. Empfehlung: erst nach dem Erscheinen, weil
+      andere Pfeilfarben die Buchpfeile schlechter lesbar machen können. Sag Bescheid, was du
+      willst.
 
 ### Q11 Startwahl und Nebenaufgaben (31.10.2026)
 
-- [ ] Q11-1. **QR-Code im Buch:** Die App versteht jetzt die Adresse
-      `schach-von-grund-auf.com/app/?start=buch`: Wer sie öffnet, landet ohne Frage im Buch-Weg der
-      ersten Tour. Empfehlung: Den QR-Code im Buch auf diese Adresse setzen (wer nur den Link der
-      Website weitergegeben bekommt, sieht dann die Startwahl). Das musst du im Buch ändern.
+- [ ] Q11-1. **QR-Code im Buch:** Die App versteht `schach-von-grund-auf.com/app/?start=buch`:
+      Wer sie öffnet, landet ohne Startwahl im Buch-Weg. Empfehlung: den QR-Code im Buch auf diese
+      Adresse setzen (das ändert nur du im Buch). Wer nur den Link der Website weitergegeben
+      bekommt, sieht weiter die Startwahl.
 
 ### Q10 Kleinigkeiten aus der Gestaltungsrunde (31.10.2026)
 
 Empfehlungen, so belassen oder kleine Änderungen; Widerspruch genügt:
 
-- [ ] Q10-2. **Spielen, „Deine Spielstärke“:** Die Karte zeigt wie bisher Zahl, Spanne und den
-      Maßstab Lichess / chess.com / FIDE als ganze Zeile; im Entwurf war der Maßstab klein oben
-      rechts. Empfehlung: so lassen, bis du sie auf dem Handy gesehen hast; ist sie dir zu wuchtig,
-      wird sie kompakter.
+- [ ] Q10-2. **Spielen, „Deine Spielstärke“ (Karte in der App unter „Spielen“, nicht im
+      Schach-Abenteuer):** Sie zeigt Zahl, Spanne und den Maßstab Lichess / chess.com / FIDE als
+      ganze Zeile; im Entwurf stand der Maßstab klein oben rechts. Empfehlung: so lassen; ist sie
+      dir auf dem Handy zu wuchtig, wird sie kompakter.
 
 ### Q7 Buchbefund Kapitel 8: Wann beginnt das Endspiel? (30.10.2026)
 
@@ -2320,21 +1858,19 @@ weil die App eigene Trainer hat; Studien und Lichess Practice haben keine freie 
 Seiten werden nur verlinkt; die Tablebase passt offline nicht in die App (bis fünf Steine knapp
 1 GB).
 
-- [ ] Q6-4. **Buchbefund, klein:** Der Trainingskasten in Kapitel 0 schreibt
-      „www.schachbund.de“, der Werkzeugkasten in Kapitel 12 „schachbund.de“. Beide Adressen
-      funktionieren. Willst du die Schreibweise im Buch vereinheitlichen? Kein toter Link im Buch.
-- [ ] Q6-5. **Später, nur Empfehlung: Tablebase online im Endspieltrainer.** Ein Knopf
-      „Tablebase“, der eine Endspielstellung mit bis zu sieben Steinen bei der freien
-      Lichess-Tablebase nachschlägt (nur mit Netz). Das ändert die Datenschutzerklärung, weil die
-      Stellung an Lichess geht. Deshalb baue ich es erst nach deinem Ja. Möchtest du das?
+- [ ] Q6-4. **Buchbefund, klein:** Kapitel 0 schreibt „www.schachbund.de“, Kapitel 12
+      „schachbund.de“; beide funktionieren. Empfehlung: im Buch einheitlich „schachbund.de“.
+      Willst du das?
+- [ ] Q6-5. **Später: Tablebase online im Endspieltrainer?** Ein Knopf „Tablebase“ schlüge eine
+      Stellung mit bis zu sieben Steinen bei der freien Lichess-Tablebase nach (nur mit Netz);
+      dafür geht die Stellung an Lichess, die Datenschutzerklärung ändert sich. Empfehlung:
+      vorerst nicht, nach dem Erscheinen des Buches neu entscheiden. Möchtest du es trotzdem?
 
 ### Q2 Eigene Bots: freie Beschreibung? (30.10.2026)
 
-- [ ] Q2-1. **Eigener Text statt Vorschlag:** Die Beschreibung eigener Bots entsteht jetzt bei
-      jedem Zeigen aus den Einstellungen und wird nicht gespeichert. Ein Feld, in dem du den
-      Vorschlag selbst umschreibst, bräuchte ein neues Feld im Speicher deiner Leser; deshalb
-      warte ich damit auf dich. Empfehlung: erst einmal ohne freies Feld, weil der Text sich
-      sonst nicht mehr mit den Reglern ändert. Möchtest du das Feld trotzdem?
+- [ ] Q2-1. **Eigene Bots: freie Beschreibung?** Die Beschreibung eigener Bots entsteht aus den
+      Reglern und ändert sich mit ihnen. Ein Feld zum Umschreiben ginge, der Text folgte dann den
+      Reglern nicht mehr. Empfehlung: ohne freies Feld. Möchtest du es trotzdem?
 
 ### R57 Dashboard: Einrichtung und Empfehlungen (24.10.2026)
 

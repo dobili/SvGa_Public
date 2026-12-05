@@ -103,7 +103,7 @@ function eroeffnungsname(g: Darstellungsgrund, index: number): string | null {
   const p = g.eintrag.partie;
   const fens = stellungen(p).slice(0, index + 2);
   const sans = p.zuege.slice(0, index + 1).map((z) => z.san);
-  return theorienamen(g.theorie, fens, sans).namen[0]?.name ?? null;
+  return theorienamen(g.theorie, fens, sans).aktuell;
 }
 
 /** Hat der Leser den Fehler der Engine genutzt? Nach der Klasse seiner Antwort. */

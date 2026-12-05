@@ -1,12 +1,12 @@
 # Woher die Zahlen kommen
 
-## Die App in Zahlen (Version 0.3.43)
+## Die App in Zahlen (Version 0.3.122)
 
 | Was | Anzahl |
 | --- | --- |
 | Abbildungen des Buches in der App | 765 in 13 Kapiteln (0 bis 12) |
 | Werkzeuge des Buches | 34 |
-| Trainer | 16 |
+| Trainer | 19 (der Ring „Trainings erstmalig absolviert“ im Profil zählt 18, ohne Fehlerdatenbank) |
 | Vorgefertigte Bots | 80 in zehn Stufen (acht je Stufe) und 4 Spaß-Bots |
 | Stufen der Engine | 10 |
 | Stufen der Erfahrung | 10 (von „Erster Zug“ bis „Meisterplan“) |

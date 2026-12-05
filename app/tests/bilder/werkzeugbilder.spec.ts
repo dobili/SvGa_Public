@@ -81,7 +81,7 @@ async function waehle(page: Page, deutscherName: string, name: string): Promise<
     if ((await z.count()) > 0 && (await z.getAttribute("aria-pressed")) !== "true") await z.click();
   }
   if ((await knopf.getAttribute("aria-pressed")) !== "true") await knopf.click();
-  const reiter = page.getByRole("tab", { name });
+  const reiter = page.getByRole("tab", { name, exact: true });
   if ((await reiter.count()) > 0) await reiter.first().click();
 }
 

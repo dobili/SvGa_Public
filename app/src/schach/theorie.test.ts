@@ -119,6 +119,15 @@ describe("theorienamen", () => {
     expect(auskunft.namen[1]?.name).toMatch(/^Spanische Partie: /);
   });
 
+  it("aktuell: die Eröffnung der Stellung, nicht jede Buch-Eröffnung, die durch sie führt", () => {
+    // Nach 2. Sf3 führt die Spanische Partie durch die Stellung, gespielt ist sie noch nicht.
+    const nachSf3 = namen(QUELLEN, ["e4", "e5", "Nf3"]);
+    expect(nachSf3.aktuell).not.toBe("Spanische Partie");
+    expect(nachSf3.aktuell).toBeTruthy();
+    // Kennt das Buch genau eine Eröffnung zur Stellung, ist es ihr Name.
+    expect(namen(QUELLEN, ["e4", "e5", "Nf3", "Nc6", "Bb5"]).aktuell).toBe("Spanische Partie");
+  });
+
   it("2. f4: Teil eines Gambits (Königsgambit)", () => {
     const auskunft = namen(QUELLEN, ["e4", "e5", "f4"]);
     expect(auskunft.gambit).toBe(true);

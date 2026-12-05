@@ -316,6 +316,9 @@ export async function starteRunde(seite: Page): Promise<void> {
  * Beispiel: starteUebung(seite, "Feld finden").
  */
 export async function starteUebung(seite: Page, uebung: string): Promise<void> {
+  // Erst die Startkarte abwarten: Sonst fehlt die Zeile beim Zählen noch, und die Runde startet
+  // mit der ersten Übung (Selbstprüfung 5.12.2026, trainer.spec „Zug aufschreiben“).
+  await expect(seite.getByRole("button", { name: /^Runde starten/ })).toBeVisible();
   if ((await seite.getByTestId("zeile-uebung").count()) > 0)
     await waehleInZeile(seite, "zeile-uebung", uebung);
   await starteRunde(seite);

@@ -83,7 +83,7 @@ function eroeffnungsname(
 ): string | null {
   if (!quellen) return null;
   const auskunft = theorienamen(quellen, g.fens.slice(0, index + 2), g.sans.slice(0, index + 1));
-  return auskunft.namen[0]?.name ?? null;
+  return auskunft.aktuell;
 }
 
 /**

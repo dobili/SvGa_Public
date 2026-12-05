@@ -947,7 +947,9 @@ a.knopf-zweit {
   gap: 6px;
 }
 
-.befund-titel::before {
+/* Linienmuster nur bei Befunden mit Farbe; sonst stand der Titel 24 px eingerückt (Selbstprüfung
+   5.12.2026, Werkzeug „Eröffnung“ an Abb. 2.5). */
+.befund-titel[class*="linie-"]::before {
   content: "";
   display: inline-block;
   width: 18px;

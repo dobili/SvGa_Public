@@ -182,7 +182,7 @@ test("2. g4?? erlaubt Matt ohne Rückfrage, Auswertung, nach dem Matt kein Zurü
   const karte = page.getByTestId("rueckblickkarte");
   // Seit 0.2.85 mit der Gewinnchance statt der Bauerneinheiten der Engine.
   await expect(karte).toContainText(
-    /2\. g4\?\?: Die Gewinnchance von Weiß fällt von \d+ % auf \d+ %/,
+    /2\. g4\?\?: Die Gewinnchance von Weiß fällt von \d+\s% auf \d+\s%/,
   );
   await expect(karte).toContainText("Besser war 2.");
   // Seit 0.2.85 ist die Variante ein Nebenzweig: Ein Tipp zeigt sie am Brett, dann zurück.

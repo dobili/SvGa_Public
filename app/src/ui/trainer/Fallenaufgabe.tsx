@@ -67,8 +67,11 @@ function herkunftstext(aufgabe: Aufgabe, entschieden: boolean): string {
       von: h.band,
       bis: h.band + BANDBREITE - 1,
     });
-    return h.imBuch ? `${text} ${t("fallentrainer.auchImBuch", { nummer: h.imBuch })}` : text;
+    return h.imBuch ? `${text}. ${t("fallentrainer.auchImBuch", { nummer: h.imBuch })}` : text;
   }
+  // Vor der Entscheidung ohne Wertung wie bei den Praxisfallen: Sonst verriete die fehlende
+  // Wertung, dass eine Aufgabe eine Praxisfalle ist (die immer eine Falle ist).
+  if (!entschieden) return t("fallentrainer.ausLichessPartien");
   return t("taktiktrainer.ausLichess", { wertung: h.wertung });
 }
 

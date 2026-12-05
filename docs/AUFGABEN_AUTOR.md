@@ -57,6 +57,22 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 - [ ] N2967. **Analyse-Werkzeuge (0.3.110, Schach-App):** Abb. 2.25, 7.26 und 12.3 mit den
       Werkzeugen ansehen: In 2.25 gewinnt …Sxe4 einen Bauern, in 7.26 erscheint e8=S+, in 12.3
       gilt exf6+ als Schach (Abzug durch Schlagen en passant).
+- [ ] N2968. **Englisch und Einzahl (0.3.112, Schach-App):** (1) Sprache auf Englisch, dann
+      Nachschlagen → Werkzeuge: Die Bilder zeigen englische Texte; zurück auf Deutsch wieder
+      deutsche. (2) Eine Zeitrunde mit 1 Sekunde, „Matt in 1“, „1 Abbildung“: Nirgends darf
+      „1 Sekunden“ oder „Feld(er)“ stehen.
+- [ ] N2969. **Bedienung mit Tastatur und Rückfragen (0.3.112, am Rechner):** (1) Mit Tab auf
+      das Brett, die Pfeiltasten wandern über die Felder (auch bei gedrehtem Brett in
+      Bildschirmrichtung), Enter wählt und zieht. Mit Screenreader wird der Zug angesagt
+      („Schwarz: Sf6, Schach“). Im Spiel bei einem Brett im Dialog: Der Held darf dabei nicht
+      mitlaufen. (2) „Daten löschen“ öffnen: Der Fokus steht auf „Abbrechen“, Escape schließt,
+      der Fokus kehrt auf den Knopf zurück.
+- [ ] N2970. **Partien und PGN (0.3.112):** (1) Eine Partie mit dreimaliger
+      Stellungswiederholung endet als Remis, und die Auswertung zeigt es so. (2) Eine Partie mit
+      Spielernamen als PGN importieren: Die Namen stehen über dem Brett, deine Farbe stimmt.
+- [ ] N2971. **Update und offline (0.3.112):** (1) Mit geladenem Spiel und Englisch auf eine neue
+      Fassung gehen, danach Flugmodus: Spiel (auch Märchenfiguren) und Englisch funktionieren
+      weiter. (2) Update-Hinweis mit zwei offenen Tabs: „Neu laden“ in einem Tab lädt nur diesen.
 - [ ] N2965. **Verscheuchen (0.3.109, dein Befund mit dem Hasen):** Stell dich vor ein Tier,
       das vor einem Hindernis steht, und tipp „Verscheuchen“. Es sollte jetzt zur Seite weglaufen.
       Ist rundherum kein Platz, kannst du drei Sekunden lang durch das Tier hindurchgehen.

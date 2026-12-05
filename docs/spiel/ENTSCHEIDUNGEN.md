@@ -1929,3 +1929,9 @@ Kommentar in test_abenteuer_bildqualitaet.py gilt unsere gleichwertige Fassung.
 Der Knopf heißt „Feststecken? Zum Kartenanfang“ (englisch „Stuck? Back to the start of the map“)
 und setzt den Helden an den Start der Karte oder vor ihren ersten Durchgang. Grund: Wer durch
 einen Kartenfehler festsitzt, soll nie einen neuen Spielstand beginnen müssen.
+
+5.12.2026, Version 0.3.112: Zweig `app-dezember-5` des Schach-App-Chats übernommen (Auswertung und
+PGN, Brett mit Tastatur und Zugansage, Einzahl, englische Werkzeugbilder, Nachladen nach Updates).
+Für das Spiel geprüft: Die Pfeiltasten des Bretts bewegen den Helden nicht, weil die Heldsteuerung
+im Dialog keine Eingaben annimmt; der eigene Mattwert der Märchenbots (varianten/zugbewerter.ts)
+ist unabhängig vom neuen MATTWERT der Auswertung.

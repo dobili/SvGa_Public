@@ -21,6 +21,8 @@ Stand: 4.12.2026, nachmittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Ha
 - 0.3.110: Zweig app-dezember-4 des Schach-App-Chats (Speicher löscht nie bei Fehlern oder
   anderem Tab, Bot-Bedenkzeit, Wiederholung ab 0:00, Analyse: Umwandlung, e.p.-Abzug; N2966, N2967).
 - 0.3.111: „Feststecken? Zum Kartenanfang“ im Spielmenü auch für Leser (Entscheidung des Autors).
+- 0.3.112: Zweig app-dezember-5 (Auswertung und PGN, Barrierefreiheit, Englisch, PWA-Nachladen;
+  N2968 bis N2971). Kartenmappe für den Autor als privates Artifact (40 Karten, Wirkdauer).
 - Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,
   Taschenlampe, Schaukelstuhl, kurzes Geländer, Fahrrad klein).
 

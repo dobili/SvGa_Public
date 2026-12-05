@@ -7,6 +7,11 @@ spät wie möglich spielt.
 """
 
 AUSNAHMEN: dict[str, str] = {
+    "desertSprings.postRivale:1": "Schritt 1 ist kiste_beginn, das erste Gespräch mit {rivale} im "
+    "Antiquariat (setzt kisteBegonnen). kisteSiebenFertig setzt erst kiste_ende, das der Verteiler "
+    "victor nur nach kisteBegonnen, Revanche und Studie erreicht. Wer zuerst bei {rivale} war, liest "
+    "die Karte im Poststapel ohne Auftrag (post_brief_rivale_bekannt); die Quest beginnt dann nicht "
+    "(5.12.2026, Nach dem Abspann).",
     "mapleFalls.dasBrett:1": "Die Zustandskarte ohne Brett gilt ab ersterAbendGesehen; den setzt "
     "maple-falls-wohnzimmer.erster_abend erst nach ersteLektionBesprochen, also nach Schritt 3.",
     "ironwood.mamasFinale:start": "Der Start ist das erste Treffen mit Big Joe (big_joe_erkennt), der "

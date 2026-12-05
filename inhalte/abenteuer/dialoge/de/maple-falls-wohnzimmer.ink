@@ -60,6 +60,26 @@ VAR einladungGesehen = false
 VAR tiefpunktGesehen = false
 VAR endeAkt3Gesehen = false
 VAR abschiedGesehen = false
+// Nach dem Abspann (docs/spiel/34_Nach_dem_Abspann.md, Leitplanke 7): epilogGesehen setzt
+// maple-falls-dachboden.ink; postGesehen und die Briefvariablen setzt diese Datei (post_nach_epilog).
+// steinAuftragGesehen setzt ghost-town-aussen.ink, kisteBegonnen desert-springs-antiquariat.ink:
+// Wer schon bei Mr. Pruitt oder {rivale} war, bekommt den Brief nicht noch einmal als Auftrag.
+VAR epilogGesehen = false
+VAR postGesehen = false
+VAR briefPruittGelesen = false
+VAR briefRivaleGelesen = false
+VAR steinAuftragGesehen = false
+VAR kisteBegonnen = false
+VAR rivalin = false
+VAR rivale = "Victor"
+VAR rv_er = "er"
+VAR rv_Er = "Er"
+VAR rv_ihn = "ihn"
+VAR rv_Ihn = "Ihn"
+VAR rv_ihm = "ihm"
+VAR rv_Ihm = "Ihm"
+VAR rv_sein = "sein"
+VAR rv_Sein = "Sein"
 
 === mutter ===
 {
@@ -78,6 +98,7 @@ VAR abschiedGesehen = false
 - mamaFotoGesehen and not mamaInKantine: -> mama_fahrt
 - nadelRiverton > 0 and not verbotGesehen and not ankunftIronwoodGesehen: -> nicht_ironwood
 - joGetroffen and not dinerAbendGesehen: -> diner_einladung
+- epilogGesehen and not postGesehen: -> post_nach_epilog
 - else: -> mutter_alltag
 }
 
@@ -452,3 +473,55 @@ Zum ersten Mal seit Riverton interessiert ihn etwas mehr als die Tische. #sprech
 Am Samstag klingelt draußen eine Fahrradklingel. Vor der Haustür wartet Juno{fahrradErhalten:, schon neben deinem grünen Rad| mit einem geliehenen grünen Rad}. #sprecher:erzaehler #klang:fahrradklingel #geraeusch:aus
 ~ reise("mapleFalls.aussen", "start")
 -> END
+
+// ---------------------------------------------------------------- Nach dem Abspann: ein Jahr Post
+
+// Dokument 34 (Nach dem Abspann, Leitplanke 7; Konzept vom 5.12.2026): Nach dem Epilog liegt bei
+// Mama ein Stapel Post. Je Brief eine Zeile, eine Variable und eine Quest (quests.json:
+// ghostTown.postPruitt, desertSprings.postRivale); Lily (Abenteuer 1) braucht keinen Brief, Mama
+// nennt sie nur. Wer schon bei Mr. Pruitt oder {rivale} war, liest den Brief ohne neuen Auftrag
+// (steinAuftragGesehen, kisteBegonnen), sonst bliebe die Briefquest offen. Ambrose spricht hier nie
+// (Q21-5), keine Jahreszeit (Leitplanke 6). Quest des Einstiegs: mapleFalls.post.
+=== post_nach_epilog ===
+~ postGesehen = true
+Mama hat einen Stapel Post auf den Tisch gelegt, mit einem Gummiband zusammengehalten. Briefe, Karten, ein Prospekt vom Baumarkt in Riverton. #sprecher:erzaehler
+Ein Jahr Post. Ich hab nichts aufgemacht. Ist alles für dich. #sprecher:mutter #stimmung:laechelt
+Ich wusste nicht, was davon wichtig ist. Bei dir weiß man das ja nie. #sprecher:mutter #stimmung:lacht
+* [Das Gummiband abziehen]
+- -> post_brief_pruitt
+
+=== post_brief_pruitt ===
+{steinAuftragGesehen: -> post_brief_pruitt_bekannt}
+~ briefPruittGelesen = true
+Obenauf ein Umschlag mit Bleistiftschrift. Die Briefmarke klebt schief, als Absender steht nur: Ghost Town. #sprecher:erzaehler
+Aus Ghost Town? Da wohnt doch niemand. #sprecher:mutter #stimmung:ueberrascht
+Ein Bogen, eine Zeile: „Ich bin die Einwohnerzahl. Ich brauche einen Namen. Pruitt.“ #sprecher:erzaehler
+Dann wohnt da also doch einer. Und der braucht dich. #sprecher:mutter #stimmung:laechelt
+-> post_brief_rivale
+
+=== post_brief_pruitt_bekannt ===
+Obenauf ein Umschlag aus Ghost Town, in Bleistift. Mr. Pruitt hat dir also geschrieben, bevor du hingefahren bist. #sprecher:erzaehler
+-> post_brief_rivale
+
+=== post_brief_rivale ===
+{kisteBegonnen: -> post_brief_rivale_bekannt}
+~ briefRivaleGelesen = true
+Darunter eine Karte mit einem Foto von Silicon Bay bei Nacht. Die Schrift ist klein und sehr gerade. #sprecher:erzaehler
+„Ich fahre nach Desert Springs. Der Mann im Antiquariat legt auf, wenn ich anrufe. Kommst du mit? {rivale}“ #sprecher:erzaehler
+Von {rivale}? Aus dem Finale? #sprecher:mutter #stimmung:ueberrascht
+Mama dreht die Karte um und wieder zurück. #sprecher:erzaehler
+Fahr ruhig hin. Wer so gerade schreibt, meint es ernst. #sprecher:mutter #stimmung:laechelt
+-> post_rest
+
+=== post_brief_rivale_bekannt ===
+Darunter eine Karte von {rivale} aus Silicon Bay: Desert Springs, das Antiquariat. Da warst du schon. #sprecher:erzaehler
+-> post_rest
+
+=== post_rest ===
+Der Rest ist Werbung und ein Gutschein für Hectors Diner. #sprecher:erzaehler
+Ach, und Lily von nebenan hat zweimal geklingelt. Sie wollte nicht sagen, warum. Nur, dass es eilt. #sprecher:mutter #stimmung:laechelt
+* [„Ich geh gleich rüber.“]
+    Sie malt bestimmt wieder vor dem Haus auf den Gehweg. #sprecher:mutter #stimmung:laechelt
+* [Die Briefe einstecken]
+    Du steckst die Briefe ein. Die Karte von {rivale} legst du obenauf. #sprecher:erzaehler
+- -> END

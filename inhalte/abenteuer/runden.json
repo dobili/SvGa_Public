@@ -61,6 +61,16 @@
       "buchraetsel": true
     },
     {
+      "kennung": "mapleFalls.lilyLektion",
+      "danach": "maple-falls-aussen.lily_lektion2_danach",
+      "ort": "mapleFalls",
+      "steller": "mapleFalls.lily",
+      "reihe": false,
+      "buchuebungen": ["ueb:zaehlen-vorstoss"],
+      "themen": ["haengend"],
+      "anzahl": 3
+    },
+    {
       "kennung": "cedarCreek.reiheDex",
       "danach": "cedar-creek-bibliothek.dex_reihe_danach",
       "ort": "cedarCreek",
@@ -567,6 +577,16 @@
       "buchuebungen": [],
       "themen": ["doppelangriff"],
       "anzahl": 1
+    },
+    {
+      "kennung": "desertSprings.kisteSieben",
+      "danach": "desert-springs-antiquariat.kiste_keller_danach",
+      "ort": "desertSprings",
+      "steller": "desertSprings.victor",
+      "reihe": false,
+      "buchuebungen": [],
+      "themen": ["endspiel", "umwandlung"],
+      "anzahl": 2
     }
   ]
 }

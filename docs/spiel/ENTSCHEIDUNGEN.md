@@ -1992,3 +1992,24 @@ Runde `buchraetselGeloest`. In Chessfare allein ist sie −1: Hector erwähnt di
 wird geladen oder geschrieben. Ist nichts fällig, sagt er: „Die Sets von dieser Woche hast du mir
 alle gelöst. Neue kommen bald.“ Die Gesamtsimulation kennt kein Buch und läuft wie Chessfare
 allein. Eine unterbrochene Buchrätselrunde beginnt neu (gelöste Karten sind nicht mehr fällig).
+
+5.12.2026, Version (setzt der Hauptchat): Nach dem Abspann, Einstieg und Abenteuer 1 bis 3 aus
+docs/spiel/34_Nach_dem_Abspann.md gebaut. Nach dem Epilog liegt bei Mama ein Stapel Post
+(`post_nach_epilog`, Quest mapleFalls.postStapel): Ein Brief von Mr. Pruitt und eine Karte von
+{rivale} starten je eine kleine Briefquest; Mama erwähnt, dass Lily geklingelt hat. Wer Mr. Pruitt
+oder {rivale} schon getroffen hat, liest den Brief ohne neuen Auftrag. „Was hängt?“
+(mapleFalls.wasHaengt): Lily lernt in einer Runde (Thema hängend, Zählen-Übung aus Kapitel 1), was
+hängt; Caleb spielt ein Stellungsduell gegen {held} (Abbildung 1.41, 8 Züge), danach nimmt Lily im
+zwölften Zug den hängenden Turm (#brett:haengenderturm). „Ein Name für den Stein“
+(ghostTown.steinName): Auftrag bei Mr. Pruitt im Saloon, Gästebuch von 1866 bei Nora im Hotel als
+Gedächtnisstellung (ghostTown.gaestebuch, 8 Sekunden), Schild am Stein mit der Zeile, die {held}
+wählt; keine Münzen, keine Musik. „Kiste sieben“ (desertSprings.kisteSieben): {rivale} wartet im
+Antiquariat (neue Figur desertSprings.victor), Revanche, Studie aus Hales Heft als Aufgabenrunde
+(Endspiel, Umwandlung), Okoro gibt {rivale} das Heft, {held} bekommt Hales Rechenschieber. Alle
+Quests sind kleine Nebenquests vom Typ hilfe mit Zielen je Schritt (Pfeil und „Was jetzt?“ wie bei
+den übrigen Nebenquests). Ambrose spricht in keinem der Abenteuer. Abweichungen vom Konzept: Lily
+spielt an ihrem Kreidebrett statt am Parkbrett, Pruitt gibt den Auftrag im Saloon statt am Stein,
+{rivale} steht im Laden statt davor, die Studie ist eine Aufgabenrunde. Fundbilder vorläufig
+wiederverwendet (Kreide, Logbuch 1866, Zahnrad als Rechenschieber), Caleb mit dem Porträt des
+Zeitungsjungen. Gesamtsimulation: Ein Herausforderer, den der Spieler schon getroffen hat, wird
+wieder angesprochen, wenn er Ziel des laufenden Schritts einer Quest ist (Nora).

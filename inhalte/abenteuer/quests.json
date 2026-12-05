@@ -4265,6 +4265,226 @@
           ]
         }
       ]
+    },
+    {
+      "kennung": "mapleFalls.postStapel",
+      "titel": "quest.postStapel.titel",
+      "typ": "hilfe",
+      "ort": "mapleFalls",
+      "haupt": false,
+      "klein": true,
+      "start": {
+        "art": "ort",
+        "karte": "mapleFalls.wohnzimmer"
+      },
+      "voraussetzung": ["mapleFalls.epilog"],
+      "schritte": [
+        {
+          "text": "quest.postStapel.schritt1",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "maple-falls-wohnzimmer.post_nach_epilog"
+          },
+          "ziel": {
+            "karte": "mapleFalls.wohnzimmer",
+            "objekt": "mutter"
+          }
+        }
+      ]
+    },
+    {
+      "kennung": "ghostTown.postPruitt",
+      "titel": "quest.postPruitt.titel",
+      "typ": "hilfe",
+      "ort": "ghostTown",
+      "haupt": false,
+      "klein": true,
+      "start": {
+        "art": "dialog",
+        "knoten": "maple-falls-wohnzimmer.post_brief_pruitt"
+      },
+      "schritte": [
+        {
+          "text": "quest.postPruitt.schritt1",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "ghost-town-aussen.stein_auftrag"
+          },
+          "ziel": {
+            "karte": "ghostTown.saloon",
+            "objekt": "pruitt"
+          }
+        }
+      ]
+    },
+    {
+      "kennung": "ghostTown.steinName",
+      "titel": "quest.steinName.titel",
+      "typ": "hilfe",
+      "ort": "ghostTown",
+      "haupt": false,
+      "klein": true,
+      "start": {
+        "art": "dialog",
+        "knoten": "ghost-town-aussen.stein_auftrag"
+      },
+      "schritte": [
+        {
+          "text": "quest.steinName.schritt1",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "herausforderer-9.nora_gaestebuch_ende"
+          },
+          "ziel": {
+            "karte": "ghostTown.hotel",
+            "objekt": "botNora"
+          }
+        },
+        {
+          "text": "quest.steinName.schritt2",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "ghost-town-aussen.stein_schild"
+          },
+          "ziel": {
+            "karte": "ghostTown.aussen",
+            "objekt": "grab"
+          }
+        }
+      ]
+    },
+    {
+      "kennung": "desertSprings.postRivale",
+      "titel": "quest.postRivale.titel",
+      "typ": "hilfe",
+      "ort": "desertSprings",
+      "haupt": false,
+      "klein": true,
+      "start": {
+        "art": "dialog",
+        "knoten": "maple-falls-wohnzimmer.post_brief_rivale"
+      },
+      "schritte": [
+        {
+          "text": "quest.postRivale.schritt1",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "desert-springs-antiquariat.kiste_beginn"
+          },
+          "ziel": {
+            "karte": "desertSprings.antiquariat",
+            "objekt": "victor"
+          }
+        }
+      ]
+    },
+    {
+      "kennung": "desertSprings.kisteSieben",
+      "titel": "quest.kisteSieben.titel",
+      "typ": "hilfe",
+      "ort": "desertSprings",
+      "haupt": false,
+      "klein": true,
+      "start": {
+        "art": "dialog",
+        "knoten": "desert-springs-antiquariat.kiste_beginn"
+      },
+      "schritte": [
+        {
+          "text": "quest.kisteSieben.schritt1",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "desertSprings.revanche",
+            "ausgang": ["sieg", "remis", "niederlage"]
+          },
+          "ziel": {
+            "karte": "desertSprings.antiquariat",
+            "objekt": "victor"
+          }
+        },
+        {
+          "text": "quest.kisteSieben.schritt2",
+          "ereignis": {
+            "art": "aufgaben",
+            "runde": "desertSprings.kisteSieben"
+          },
+          "ziel": {
+            "karte": "desertSprings.antiquariat",
+            "objekt": "victor"
+          }
+        },
+        {
+          "text": "quest.kisteSieben.schritt3",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "desert-springs-antiquariat.kiste_ende"
+          },
+          "wirkungen": [
+            {
+              "art": "muenzen",
+              "anzahl": 20
+            }
+          ],
+          "ziel": {
+            "karte": "desertSprings.antiquariat",
+            "objekt": "victor"
+          }
+        }
+      ]
+    },
+    {
+      "kennung": "mapleFalls.wasHaengt",
+      "titel": "quest.wasHaengt.titel",
+      "typ": "hilfe",
+      "ort": "mapleFalls",
+      "haupt": false,
+      "klein": true,
+      "start": {
+        "art": "dialog",
+        "knoten": "maple-falls-aussen.lily_was_haengt"
+      },
+      "schritte": [
+        {
+          "text": "quest.wasHaengt.schritt1",
+          "ereignis": {
+            "art": "aufgaben",
+            "runde": "mapleFalls.lilyLektion"
+          },
+          "ziel": {
+            "karte": "mapleFalls.aussen",
+            "objekt": "lily"
+          }
+        },
+        {
+          "text": "quest.wasHaengt.schritt2",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "mapleFalls.caleb",
+            "ausgang": ["sieg", "remis", "niederlage"]
+          },
+          "ziel": {
+            "karte": "mapleFalls.aussen",
+            "objekt": "lily"
+          }
+        },
+        {
+          "text": "quest.wasHaengt.schritt3",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "maple-falls-aussen.lily_samstag_ende"
+          },
+          "wirkungen": [
+            {
+              "art": "muenzen",
+              "anzahl": 15
+            }
+          ],
+          "ziel": {
+            "karte": "mapleFalls.aussen",
+            "objekt": "lily"
+          }
+        }
+      ]
     }
   ]
 }

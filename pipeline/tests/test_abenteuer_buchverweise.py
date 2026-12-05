@@ -29,6 +29,9 @@ VERWEIS = re.compile(
 )
 # Schlüssel, die das Buch nennen dürfen: der Abspann dankt dem Buch als Quelle.
 AUSNAHMEN = {"abspann.mitwirkende.buch"}
+# Knopf und Blatt „Im Buch nachlesen“ (Erweiterung H, 0.3.114): Bedienung der App neben dem
+# Gespräch, nicht Text der Spielwelt; nur sichtbar, wenn das Buch in der App ist (nie in Chessfare).
+AUSNAHME_BEREICHE = ("abenteuer.buch.",)
 # Zeilen eines Ink-Dialogs ohne gesprochenen Text: Kommentar, Code, Variable, Knoten, Sprung, Weiche.
 KEIN_TEXT = re.compile(r"^\s*(//|~|VAR\b|CONST\b|EXTERNAL\b|INCLUDE\b|=+|->|-\s*\w[^:]*:\s*(->.*)?$|\{[^~])")
 
@@ -38,7 +41,9 @@ def verweise_in_texten(texte: dict[str, str]) -> list[str]:
     return [
         f"{schluessel}: {text}"
         for schluessel, text in texte.items()
-        if schluessel not in AUSNAHMEN and VERWEIS.search(text)
+        if schluessel not in AUSNAHMEN
+        and not schluessel.startswith(AUSNAHME_BEREICHE)
+        and VERWEIS.search(text)
     ]
 
 

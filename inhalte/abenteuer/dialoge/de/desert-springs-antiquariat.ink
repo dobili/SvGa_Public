@@ -11,6 +11,7 @@
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 EXTERNAL oeffneLaden(laden)
+EXTERNAL beginnePartie(begegnung)
 
 VAR okoroGetroffen = false
 VAR dotOkoroErzaehlt = false
@@ -21,9 +22,26 @@ VAR briefGelesen = false
 VAR held = "Du"
 // Gutachten M1.10: Wer „Nicht jetzt“ wählt, hört die Kellerszene nicht noch einmal.
 VAR kisteGesehen = false
+// Nach dem Abspann, Abenteuer 3 „Kiste sieben“ (Abschnitt am Ende der Datei).
+VAR epilogGesehen = false
+VAR kisteBegonnen = false
+VAR kisteSiebenFertig = false
+VAR ausgangDesertSpringsRevanche = ""
+VAR desertSpringsKisteSiebenBestanden = false
+VAR rivalin = false
+VAR rivale = "Victor"
+VAR rv_er = "er"
+VAR rv_Er = "Er"
+VAR rv_ihn = "ihn"
+VAR rv_Ihn = "Ihn"
+VAR rv_ihm = "ihm"
+VAR rv_Ihm = "Ihm"
+VAR rv_sein = "sein"
+VAR rv_Sein = "Sein"
 
 === okoro ===
 {
+- epilogGesehen and not kisteSiebenFertig: -> okoro_kiste_sieben
 - briefGelesen: -> okoro_alltag
 - siegelBestanden: -> okoro_brief
 - dotOkoroErzaehlt: -> okoro_kiste
@@ -129,3 +147,114 @@ Das ist ein Antiquariat. #sprecher:okoro #stimmung:laechelt
 === okoro_laden ===
 ~ oeffneLaden("desertSprings.antiquariat")
 -> END
+
+// ---------------------------------------------------------------- Nach dem Abspann: Kiste sieben
+
+// Abenteuer 3 (docs/spiel/34_Nach_dem_Abspann.md): Der Anrufer aus Silicon Bay, bei dem Mr. Okoro
+// immer auflegt, war {rivale}. {rivale} will nichts kaufen, nur sehen, was der alte Hale
+// hinterlassen hat. Mr. Okoro lässt niemanden in den Keller, der wie ein Vertrag redet, und will
+// die beiden erst spielen sehen. Quest desertSprings.kisteSieben: Revanche (desertSprings.revanche,
+// jeder Ausgang führt weiter), Studie im Keller (Runde desertSprings.kisteSieben, Endspiele),
+// Hales Heft für {rivale}, der Rechenschieber für {held}. Ambrose schweigt (Leitplanke 1).
+// Abweichung vom Konzept: {rivale} wartet im Antiquariat (Figur desertSprings.victor, orte.json),
+// nicht vor der Tür; die Studie ist eine Aufgabenrunde statt Zugerraten aus einer Abbildung.
+// Variablen: ausgangDesertSpringsRevanche und desertSpringsKisteSiebenBestanden setzt die Hülle;
+// epilogGesehen maple-falls-dachboden.ink; kisteBegonnen und kisteSiebenFertig diese Datei.
+=== victor ===
+{
+- not kisteBegonnen: -> kiste_beginn
+- ausgangDesertSpringsRevanche == "" or ausgangDesertSpringsRevanche == "abgebrochen": -> kiste_revanche_angebot
+- not desertSpringsKisteSiebenBestanden: -> kiste_keller_angebot
+- else: -> kiste_ende
+}
+
+=== kiste_beginn ===
+~ kisteBegonnen = true
+{rivale} steht vor dem Tresen, den Rucksack noch auf dem Rücken, und sieht sich nach dir um. #sprecher:erzaehler
+Du bist gekommen. Gut. Allein redet er nicht mit mir. #sprecher:victor #stimmung:froh
+Mr. Okoro sieht von seinem Buchrücken auf, erst zu {rivale}, dann zu dir. #sprecher:erzaehler
+Silicon Bay. Die Stimme am Telefon. Ich dachte, es ist die Firma. #sprecher:okoro #stimmung:nachdenklich
+Die rufen jedes Jahr an und wollen den Keller kaufen. Mit allem drin. #sprecher:okoro #stimmung:nachdenklich
+Ich will nichts kaufen. Ich will nur sehen, was der alte Hale hinterlassen hat. #sprecher:victor #stimmung:ernst
+Das sagen sie alle. Und dann reden sie wie ein Vertrag. #sprecher:okoro #stimmung:nachdenklich
+Mr. Okoro legt den Leimpinsel weg und zeigt auf den Lesetisch. #sprecher:erzaehler
+Spielt eine Partie. Ihr zwei. Dann sehe ich, wer ihr seid. #sprecher:okoro #stimmung:laechelt
+-> kiste_revanche_angebot
+
+=== kiste_revanche_angebot ===
+Revanche. Seit dem Finale schulde ich dir eine. #sprecher:victor #stimmung:laechelt
+* [„Stell auf.“]
+    ~ beginnePartie("desertSprings.revanche")
+    {rivale} stellt die Figuren auf, so gerade wie die Schrift auf der Karte. #sprecher:erzaehler
+    -> END
+* [„Gleich.“]
+    Ich warte. Darin bin ich inzwischen geübt. #sprecher:victor #stimmung:laechelt
+    -> END
+
+// Rückmeldung nach der Revanche (begegnungen.json `danach`, rueckmeldung.cjs): jeder Ausgang führt
+// weiter; Mr. Okoro hat zugesehen.
+=== kiste_nach_revanche ===
+{
+- ausgangDesertSpringsRevanche == "sieg":
+    Schon wieder. Du spielst, als wüsstest du vorher, wo ich hinwill. #sprecher:victor #stimmung:lacht
+- ausgangDesertSpringsRevanche == "remis":
+    Remis. Das trag ich mir ein. Gegen dich ist das ein Ergebnis. #sprecher:victor #stimmung:laechelt
+- else:
+    Revanche geglückt. Aber du hast es mir schwer gemacht. #sprecher:victor #stimmung:laechelt
+}
+Mr. Okoro hat die ganze Zeit hinter seinem Tresen zugesehen. Jetzt nimmt er die Brille ab. #sprecher:erzaehler
+Ihr spielt wie Leute, nicht wie Firmen. #sprecher:okoro #stimmung:laechelt
+Kommt. Die Treppe hinunter und dann links. Kiste sieben. #sprecher:okoro #stimmung:laechelt
+-> kiste_keller
+
+=== kiste_keller_angebot ===
+Kiste sieben. Kommst du mit runter? #sprecher:victor #stimmung:ernst
+-> kiste_keller
+
+=== kiste_keller ===
+Im Keller stehen die sieben Kisten noch so, wie du sie kennst. Die siebte ist die schwerste. #sprecher:erzaehler
+Obenauf liegt ein Heft mit Leineneinband: Brückenrechnungen, Lastfälle, Nieten. Dazwischen Endspielstudien, sauber wie mit dem Lineal gezogen. #sprecher:erzaehler
+Auf einer Seite steht eine Studie ohne Lösung. Nur ein Satz darunter: „Weiß zieht und gewinnt. Für den, der nach mir kommt.“ #sprecher:erzaehler
+{rivale} schiebt dir das Heft hin. Zusammen? #sprecher:erzaehler
++ [Die Studie lösen]
+    ~ beginneAufgaben("desertSprings.kisteSieben")
+    -> END
++ [„Später.“]
+    Das Heft hat lange gewartet. Ein bisschen länger schafft es. #sprecher:victor #stimmung:laechelt
+    -> END
+
+// Rückmeldung nach der Studie (runden.json `danach`): nicht gelöst ein Satz und eine Wahl,
+// gelöst das Ende.
+=== kiste_keller_danach ===
+{desertSpringsKisteSiebenBestanden: -> kiste_ende}
+{rivale} tippt auf das Brett. Da fehlt noch was. Der alte Hale hätte das gesehen. #sprecher:erzaehler
+Noch mal. Mit Lineal, wie er. #sprecher:victor #stimmung:ernst
++ [„Noch einmal.“]
+    ~ beginneAufgaben("desertSprings.kisteSieben")
+    -> END
++ [„Später.“]
+    Ich bleib so lange hier unten. Es ist kühl, und keiner ruft an. #sprecher:victor #stimmung:laechelt
+    -> END
+
+=== kiste_ende ===
+{kisteSiebenFertig: -> END}
+~ kisteSiebenFertig = true
+Gelöst. Der König geht vor, nicht der Bauer. Daneben hat der alte Hale an den Rand geschrieben: Opposition. #sprecher:erzaehler #brett:opposition
+{rivale} blättert bis zur letzten Seite und liest sie. Dann sagt {rivale} lange nichts. #sprecher:erzaehler #pause:3
+Mr. Okoro hat das Heft die ganze Zeit nicht aus den Augen gelassen. #sprecher:erzaehler
+Nimm es mit. Ein Nachlass gehört dem, der weiterspielt. #sprecher:okoro #stimmung:laechelt
+{rivale} drückt das Heft an sich. „Danke.“ Mehr kommt nicht, aber es reicht. #sprecher:erzaehler
+Und für dich lag noch was in der Kiste. Unter dem Heft. #sprecher:okoro #stimmung:laechelt
+Ein Rechenschieber aus Holz, mit einer Kerbe am Rand, wo ein Daumen ihn hundert Jahre lang gehalten hat. #sprecher:erzaehler
+~ gibFund("rechenschieber")
+Ich nehme den Bus zurück nach Silicon Bay. Ich schreib dir wieder eine Karte. #sprecher:victor #stimmung:laechelt
+{rivale} geht mit dem Heft hinaus. #sprecher:erzaehler #gehe:victor>antiquariatAusgang>nebenbei
+-> END
+
+=== okoro_kiste_sieben ===
+// Solange die Kiste offen ist: Mr. Okoro verweist auf {rivale} (Figur im Laden).
+{
+- not kisteBegonnen: Da wartet jemand aus Silicon Bay auf dich. Redet wie ein Vertrag. Oder auch nicht, mal sehen. #sprecher:okoro #stimmung:nachdenklich
+- else: Erst spielen, dann Keller. Sprich mit {rivale}. #sprecher:okoro #stimmung:laechelt
+}
+-> okoro_laden

@@ -30,6 +30,18 @@ VAR esIstStillGesagt = false
 // Minenstraße kam, erlebt die Ankunft zu Fuß vielleicht erst danach.
 VAR abschiedGesehen = false
 VAR seeErreichtGesehen = false
+// Nach dem Abspann, Abenteuer 2 „Ein Name für den Stein“ (docs/spiel/34_Nach_dem_Abspann.md):
+// epilogGesehen setzt maple-falls-dachboden.ink, briefPruittGelesen maple-falls-wohnzimmer.ink
+// (Poststapel), gefundenUmschlag die Hülle (Fund aus Ironwood), gaestebuchGesehen
+// herausforderer-9.ink (Nora im Hotel); steinAuftragGesehen, steinSchildGesehen und steinZeile
+// setzt diese Datei.
+VAR epilogGesehen = false
+VAR briefPruittGelesen = false
+VAR gefundenUmschlag = false
+VAR steinAuftragGesehen = false
+VAR gaestebuchGesehen = false
+VAR steinSchildGesehen = false
+VAR steinZeile = ""
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
@@ -78,6 +90,8 @@ Die Staubstraße führt zurück zum Canyon und weiter zum Camp. #sprecher:erzaeh
 // ---------------------------------------------------------------- Mr. Pruitt
 
 === pruitt ===
+{epilogGesehen and not steinSchildGesehen: -> stein_pruitt}
+{steinSchildGesehen: -> stein_pruitt_alltag}
 {pruittGetroffen:
     {~Hufnagel. Der dreiundvierzigste diese Woche.|Ich bin die Einwohnerzahl.|Die meisten fragen nach dem Gold.} #sprecher:pruitt #stimmung:laechelt
     -> END
@@ -98,6 +112,11 @@ Die meisten fragen nach dem Gold. #sprecher:pruitt #stimmung:laechelt
 // ---------------------------------------------------------------- Das Grab (Szene 98)
 
 === grab ===
+{grabGesehen and gaestebuchGesehen and not steinSchildGesehen: -> stein_schild}
+{steinSchildGesehen:
+    {gefundenUmschlag:Am Stein hängt ein Holzschild: „A. Whitlock, New Orleans. {steinZeile}“|Am Stein hängt ein Holzschild: „A. W., New Orleans. {steinZeile}“} Auf e4 liegt eine gelbe Blume. #sprecher:erzaehler
+    -> END
+}
 {grabGesehen:
     Der Stein ohne Namen. Auf e4 liegt eine gelbe Blume. #sprecher:erzaehler
     -> END
@@ -223,4 +242,75 @@ Am Brett vor dem Sheriffbüro klebt ein Steckbrief, von der Sonne fast weiß: �
 
 === amboss ===
 Ein rostiger Amboss im Sand. Ein Hufeisen liegt noch darauf, als wäre der Schmied nur kurz weg. #sprecher:erzaehler
+-> END
+
+// ---------------------------------------------------------------- Nach dem Abspann: Ein Name für den Stein
+
+// Abenteuer 2 (docs/spiel/34_Nach_dem_Abspann.md): Mr. Pruitt will ein Schild an den Stein ohne
+// Namen nageln, schreibt aber nichts, was er nicht belegen kann. Quest ghostTown.steinName: Auftrag
+// bei Mr. Pruitt im Saloon (stein_auftrag), Gästebuch bei Nora im Hotel (herausforderer-9.ink,
+// Gedächtnisstellung ghostTown.gaestebuch), Schild am Stein (stein_schild). Ambrose schweigt
+// (Leitplanke 1); er ist nur im Stein und im Gästebuch da. Keine Münzen, keine Musik am Stein.
+// Ortsabweichung vom Konzept: Den Auftrag gibt Mr. Pruitt im Saloon, wo er nach dem Akt steht
+// (Tagesablauf); am Stein steht er erst, wenn er das Schild bringt (orte.json, pruittAussen).
+=== stein_pruitt ===
+{
+- not steinAuftragGesehen: -> stein_auftrag
+- gaestebuchGesehen: -> stein_zum_grab
+- else: -> stein_wartet
+}
+
+=== stein_auftrag ===
+~ steinAuftragGesehen = true
+~ pruittGetroffen = true
+{briefPruittGelesen:
+    Du hast meinen Brief gekriegt. Ich hab die Marke selbst angeleckt. #sprecher:pruitt #stimmung:froh
+- else:
+    Besuch! Zweimal in einem Jahr. Das ist ein Rekord für Ghost Town. #sprecher:pruitt #stimmung:froh
+}
+Ich will dem Stein ohne Namen ein Schild geben. Ein Grab ohne Namen ist wie ein Haus ohne Tür. #sprecher:pruitt #stimmung:nachdenklich
+Aber im Kirchenbuch steht „Name unleserlich“. Und ich schreib nichts, was ich nicht belegen kann. #sprecher:pruitt #stimmung:nachdenklich
+* {gefundenUmschlag} [Den leeren Umschlag aus Ironwood zeigen]
+    Du legst den Umschlag vor ihn hin: „An Mr. A. Whitlock, Esq., New Orleans.“ #sprecher:erzaehler
+    Mr. Pruitt hält ihn lange ins Licht. #sprecher:erzaehler
+    New Orleans. Ein Reisender aus dem Süden, sagt das Kirchenbuch. Das passt. #sprecher:pruitt #stimmung:nachdenklich
+    Aber ein leerer Umschlag ist noch kein Mann im Grab. Ich brauch noch einen Beleg. #sprecher:pruitt #stimmung:nachdenklich
+* [„Was bräuchtest du als Beleg?“]
+    Etwas Geschriebenes von damals. Mit Namen, Ort und Zeit. #sprecher:pruitt #stimmung:nachdenklich
+- Nora räumt das alte Hotel aus, Zimmer für Zimmer. Sie hat gerufen, sie hätte ein altes Buch gefunden. #sprecher:pruitt #stimmung:nachdenklich
+Geh zu Nora ins Hotel und frag nach dem Buch. Meine Knie mögen keine Treppen. #sprecher:pruitt #stimmung:laechelt
+-> END
+
+=== stein_wartet ===
+{~Nora ist im Hotel. Frag sie nach dem alten Buch.|Ein Name, ein Ort, eine Zeit. Dann schreib ich. Nora im Hotel hat das Buch.} #sprecher:pruitt #stimmung:laechelt
+-> END
+
+=== stein_zum_grab ===
+Das Gästebuch? Dann hol ich Hammer und Brett. Wir treffen uns am Stein, ganz hinten auf dem Friedhof. #sprecher:pruitt #stimmung:froh
+-> END
+
+=== stein_schild ===
+~ steinSchildGesehen = true
+Mr. Pruitt eilt zwischen den Kreuzen heran, so schnell es seine Knie erlauben, Hammer und Brett unter dem Arm. #sprecher:erzaehler #musik:aus #gehe:pruittAussen>held>rennt
+{gefundenUmschlag:Auf dem Brett steht in frischer Farbe: „A. Whitlock, New Orleans.“|Auf dem Brett steht in frischer Farbe: „A. W., New Orleans.“} #sprecher:erzaehler
+{gefundenUmschlag:
+    Das Gästebuch sagt A. W. aus New Orleans, mit Brett. Dein Umschlag sagt Whitlock. Das reicht mir. #sprecher:pruitt #stimmung:nachdenklich
+- else:
+    Das Gästebuch sagt A. W. aus New Orleans, mit Brett. Mehr weiß ich nicht, also schreib ich nicht mehr. #sprecher:pruitt #stimmung:nachdenklich
+}
+Unter den Namen kommt bei uns noch eine Zeile. Die sollst du sagen. #sprecher:pruitt #stimmung:nachdenklich
+* [„Er kam an.“]
+    ~ steinZeile = "Er kam an."
+* [„Spieler.“]
+    ~ steinZeile = "Spieler."
+* [„Guter Zug.“]
+    ~ steinZeile = "Guter Zug."
+- Mr. Pruitt schreibt die Zeile langsam unter den Namen: „{steinZeile}“ #sprecher:erzaehler
+Drei Schläge mit dem Hammer. Dann ist es sehr still. Nur der Wind geht über den Friedhof. #sprecher:erzaehler #pause:3
+Er setzt den Hut wieder auf. #sprecher:erzaehler
+Jetzt hab ich einen Nachbarn mit Namen. #sprecher:pruitt #stimmung:laechelt
+-> END
+
+=== stein_pruitt_alltag ===
+{~Gestern waren zwei aus Riverton da. Ich hab ihnen den Stein gezeigt.|Den Detektor hab ich in die Ecke gestellt. Ich führ jetzt lieber Besucher.|Ich bin die Einwohnerzahl. Und mein Nachbar hat jetzt einen Namen.} #sprecher:pruitt #stimmung:laechelt
 -> END

@@ -153,7 +153,7 @@ function besucheKarte(welt, st) {
       continue;
     }
     // Haken für Werkzeuge (ambrose-danach.cjs, -eilig.cjs); Herausforderer nur einmal (-uhr.cjs).
-    if (st.auslassen?.(welt, st, hier, o) || schonHerausgefordert(st, o.name)) continue;
+    if (st.auslassen?.(welt, st, hier, o) || schonHerausgefordert(st, o.name, welt)) continue;
     const schl = hier + "." + o.name,
       gleich = st.letzteSig[schl] === jetzt;
     if (gleich && (st.versuche[schl] || 0) >= VERSUCHE_JE_ZUSTAND) continue;

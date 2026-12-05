@@ -32,7 +32,10 @@ Stand: 5.12.2026, mittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Hand d
   einen Pixel, N2976).
 - 0.3.118: Zweige A bis E des Schach-App-Chats: Wochenrückblick „Schwächen“, Eröffnungs-
   abweichungen als Wiederholungskarten (Speicherformat 12), Druckansicht, Trainer Blindschach,
-  Partien von Lichess und Chess.com holen (N2977 bis N2981). In Arbeit: Nachspiel 1–3.
+  Partien von Lichess und Chess.com holen (N2977 bis N2981).
+- 0.3.119: Nach dem Abspann: Poststapel bei Mama und Abenteuer 1 bis 3 (Lily und Caleb, Name
+  für den Stein, Kiste sieben; N2982). Nächster Schritt: Abenteuer 4 und 5 (Teague mit der
+  Sanduhr, Hectors Pacht), danach 6 und 7 (Docs 34).
 - Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,
   Taschenlampe, Schaukelstuhl, kurzes Geländer, Fahrrad klein).
 

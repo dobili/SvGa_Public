@@ -183,10 +183,18 @@
     }
   ],
   "figuren": [
-    { "name": "botJuna", "feld": [6, 9] },
+    {
+      "name": "botJuna",
+      "feld": [6, 9]
+    },
     {
       "name": "okoro",
       "feld": [16, 5]
+    },
+    {
+      "name": "victor",
+      "feld": [13, 8],
+      "blick": "oben"
     }
   ],
   "zustand": ["gebraucht", "alt", "neu"],

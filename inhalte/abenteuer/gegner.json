@@ -319,6 +319,34 @@
       ]
     },
     {
+      "kennung": "mapleFalls.caleb",
+      "name": "figur.caleb.name",
+      "rolle": "strasse",
+      "portraet": "portraets/zeitungsjunge.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -150
+      },
+      "gewichte": {
+        "schlagVerpasst": 1.2,
+        "bauernzugOhneNot": 1.2
+      },
+      "stil": "angreifer",
+      "eroeffnung": {
+        "art": "frei"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "angreifer"
+        },
+        {
+          "art": "fehlerart",
+          "wert": "schlagVerpasst"
+        }
+      ]
+    },
+    {
       "kennung": "wegMapleCedar.nia",
       "name": "figur.nia.name",
       "rolle": "strasse",
@@ -1330,6 +1358,39 @@
     },
     {
       "kennung": "ghostTown.victor",
+      "name": "figur.victor.name",
+      "rolle": "story",
+      "temperament": "kuehl",
+      "portraet": "portraets/victor.svg",
+      "staerke": {
+        "art": "eingang",
+        "versatz": 400
+      },
+      "menschlich": true,
+      "gewichte": {
+        "ungenau": 0.8
+      },
+      "stil": "positionsspieler",
+      "eroeffnung": {
+        "art": "fest",
+        "eroeffnungen": [
+          "praxis:Ruy Lopez"
+        ],
+        "abweichung": 20
+      },
+      "steckbrief": [
+        {
+          "art": "eroeffnung",
+          "wert": "praxis:Ruy Lopez"
+        },
+        {
+          "art": "stil",
+          "wert": "positionsspieler"
+        }
+      ]
+    },
+    {
+      "kennung": "desertSprings.victor",
       "name": "figur.victor.name",
       "rolle": "story",
       "temperament": "kuehl",

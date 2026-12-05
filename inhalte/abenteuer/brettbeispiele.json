@@ -605,6 +605,62 @@
           "verteidiger": 2
         }
       ]
+    },
+    {
+      "kennung": "haengenderturm",
+      "konzept": "Hängen",
+      "fen": "4k2r/ppq2ppp/2n5/3r4/8/2N2N2/PPP2PPP/R2QK2R w KQk - 0 12",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "c3",
+              "nach": "d5",
+              "farbe": "rot"
+            },
+            {
+              "von": "d1",
+              "nach": "d5",
+              "farbe": "rot"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "d5",
+              "farbe": "gold"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "zaehlen",
+          "bild": 0,
+          "feld": "d5",
+          "angreifer": 2,
+          "verteidiger": 0
+        }
+      ]
+    },
+    {
+      "kennung": "gaestebuch",
+      "konzept": "Springer",
+      "fen": "4k3/8/8/3n4/8/2N2N2/8/4K3 w - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
     }
   ]
 }

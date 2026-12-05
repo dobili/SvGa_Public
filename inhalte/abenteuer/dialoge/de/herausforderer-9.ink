@@ -22,6 +22,8 @@
 // Querbezüge (nur im eigenen Dialog, Abschnitt 2a): Oma Ilse und Opa Walter (Capital Arena, Welle 8) sind ein Ehepaar.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneGedaechtnis(kennung)
+EXTERNAL gibFund(fund)
 
 VAR held = "Du"
 // Aus maple-falls-dachboden.ink, port-delacroix-turnhalle.ink, weg-delacroix-desert.ink und
@@ -69,6 +71,15 @@ VAR getroffenBotBastian = false
 VAR spieltBotBastian = false
 VAR ausgangHerausfordererBastian = ""
 VAR siegeHerausfordererBastian = 0
+// Nach dem Abspann, Abenteuer 2 „Ein Name für den Stein“ (docs/spiel/34_Nach_dem_Abspann.md):
+// steinAuftragGesehen setzt ghost-town-aussen.ink (Mr. Pruitt), gaestebuchGesehen diese Datei.
+// Die Gedächtnisstellung ghostTown.gaestebuch (partieformen.json) setzt über die Hülle
+// ghostTownGaestebuchVersucht und ghostTownGaestebuchBestanden (regeln/dialogvariablen.ts).
+VAR steinAuftragGesehen = false
+VAR gaestebuchGesehen = false
+VAR gefundenUmschlag = false
+VAR ghostTownGaestebuchVersucht = false
+VAR ghostTownGaestebuchBestanden = false
 
 // ---------------------------------------------------------------- gemeinsam
 
@@ -597,6 +608,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 === bot_nora ===
 {
 - spieltBotNora: -> bot_nora_nachher
+- steinAuftragGesehen and not gaestebuchGesehen: -> nora_gaestebuch
 - not getroffenBotNora: -> bot_nora_erst
 - else: -> bot_nora_wieder
 }
@@ -677,6 +689,58 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     -> bot_nora_partie
 + [„Gleich.“]
     -> END
+
+// Abenteuer 2 nach dem Abspann: Nora hat beim Ausräumen das Gästebuch von 1866 gefunden. Die Tinte
+// ist blass, die kleine Stellung neben dem Eintrag verschwindet fast im Licht: Gedächtnisstellung
+// (8 Sekunden), eine Springerstellung zu Kapitel 1 (Gangart des Springers). Ohne `danach` öffnet die
+// App nach der Stellung wieder bot_nora; der Verteiler führt hierher zurück.
+=== nora_gaestebuch ===
+{
+- ghostTownGaestebuchBestanden: -> nora_gaestebuch_ende
+- ghostTownGaestebuchVersucht: -> nora_gaestebuch_nochmal
+}
+{getroffenBotNora:
+    Nora legt den Farbroller weg, als sie dich sieht. #sprecher:erzaehler
+- else:
+    ~ getroffenBotNora = true
+    Eine Frau mit Farbspritzern auf den Ärmeln legt den Farbroller weg. Nora, sagt sie, sie richtet das alte Hotel wieder her. #sprecher:erzaehler
+}
+Mr. Pruitt schickt dich? Dann geht es um das Buch. #sprecher:botNora #stimmung:laechelt
+Sie holt ein schweres Buch mit Ledereinband unter einer Plane hervor. Auf dem Rücken: Gästebuch, 1865 bis 1867. #sprecher:erzaehler
+Lag hinter der Wandverkleidung in Zimmer vier. Februar 1866, hier. #sprecher:botNora #stimmung:nachdenklich
+Ein Eintrag in schräger Schrift: „A. W., New Orleans, mit Brett.“ Daneben eine kleine Stellung in Tinte. #sprecher:erzaehler
+Die Tinte ist so blass, dass sie im Licht fast verschwindet. Ich halte die Seite schräg. Merk sie dir schnell. #sprecher:botNora #stimmung:nachdenklich
+-> nora_gaestebuch_runde
+
+=== nora_gaestebuch_runde ===
+* [Genau hinsehen]
+    ~ beginneGedaechtnis("ghostTown.gaestebuch")
+    -> END
+* [„Gleich.“]
+    Das Buch läuft nicht weg. Es lag hundertsechzig Jahre in der Wand. #sprecher:botNora #stimmung:laechelt
+    -> END
+
+// Rückmeldung nach einem Fehlversuch (rueckmeldung.cjs): Ergebnis aufgreifen, neu nur mit Wahl.
+=== nora_gaestebuch_nochmal ===
+Nora sieht auf deine Stellung und dann auf die Seite. Ein Springer steht woanders. #sprecher:erzaehler
+Die Tinte trickst. Noch einmal? Ich halte die Seite ruhiger. #sprecher:botNora #stimmung:nachdenklich
++ [Noch einmal hinsehen]
+    ~ beginneGedaechtnis("ghostTown.gaestebuch")
+    -> END
++ [„Später.“]
+    Gut. Ich streiche weiter. #sprecher:botNora #stimmung:neutral
+    -> END
+
+=== nora_gaestebuch_ende ===
+~ gaestebuchGesehen = true
+Nora vergleicht deine Stellung mit der Seite und nickt. Springer neben Springer, wie ein Schmied sie zum Üben stellt. #sprecher:erzaehler #brett:gaestebuch
+Da stand einer, der Springerzüge geübt hat. Mit einem Schmied, nehme ich an. #sprecher:botNora #stimmung:laechelt
+Nora trennt die Seite vorsichtig aus der Bindung und gibt sie dir. #sprecher:erzaehler
+~ gibFund("gaestebuchseite")
+Für Mr. Pruitt. Er wird sie neben das Kirchenbuch legen. Ich räume weiter. #sprecher:botNora #stimmung:laechelt
+{gefundenUmschlag:„A. W., New Orleans.“ Dazu der Umschlag aus Ironwood: „Mr. A. Whitlock, Esq.“|„A. W., New Orleans, mit Brett.“ Ein Name, ein Ort, eine Zeit.} Das reicht für ein Schild. #sprecher:erzaehler
+Jetzt zum Stein: die Hauptstraße hinunter, ganz hinten auf dem Friedhof. Mr. Pruitt kommt mit dem Hammer nach. #sprecher:erzaehler
+-> END
 
 // ---------------------------------------------------------------- Bastian
 

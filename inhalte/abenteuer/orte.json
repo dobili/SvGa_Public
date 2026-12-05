@@ -4809,6 +4809,14 @@
           "dialog": "desert-springs-antiquariat.okoro"
         },
         {
+          "kennung": "desertSprings.victor",
+          "name": "figur.victor.name",
+          "sprite": "figuren/victor.png",
+          "dialog": "desert-springs-antiquariat.victor",
+          "wenn": "epilogGesehen und nicht kisteSiebenFertig",
+          "gegner": "desertSprings.victor"
+        },
+        {
           "kennung": "desertSprings.botFrauSommer",
           "name": "figur.botFrauSommer.name",
           "sprite": "figuren/bot-frau-sommer.png",
@@ -6744,7 +6752,7 @@
           "name": "figur.pruitt.name",
           "sprite": "figuren/pruitt.png",
           "dialog": "ghost-town-aussen.pruitt",
-          "wenn": "nicht grabGesehen",
+          "wenn": "nicht grabGesehen oder (gaestebuchGesehen und nicht steinSchildGesehen)",
           "auftritt": {
             "von": "saloonTuer"
           }
@@ -6753,7 +6761,8 @@
           "kennung": "ghostTown.pruitt",
           "name": "figur.pruitt.name",
           "sprite": "figuren/pruitt.png",
-          "dialog": "ghost-town-aussen.pruitt"
+          "dialog": "ghost-town-aussen.pruitt",
+          "wenn": "nicht gaestebuchGesehen oder steinSchildGesehen"
         },
         {
           "kennung": "ghostTown.victorBus",

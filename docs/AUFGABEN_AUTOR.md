@@ -57,6 +57,23 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 - [ ] N2967. **Analyse-Werkzeuge (0.3.110, Schach-App):** Abb. 2.25, 7.26 und 12.3 mit den
       Werkzeugen ansehen: In 2.25 gewinnt …Sxe4 einen Bauern, in 7.26 erscheint e8=S+, in 12.3
       gilt exf6+ als Schach (Abzug durch Schlagen en passant).
+- [ ] N2982. **Nach dem Abspann, Abenteuer 1 bis 3 (0.3.119):** Nach dem Epilog liegt bei Mama
+      ein Poststapel: ein Brief von Mr. Pruitt, eine Karte von {rivale}, dazu sagt Mama, Lily habe
+      zweimal angerufen. Daraus drei kleine Abenteuer:
+      1. „Was hängt?“ (Maple Falls): Lily will vor dem Besuch ihres Cousins Caleb lernen, was
+      hängt. Drei Rätsel, dann ein Stellungsduell gegen Caleb, zuletzt erzählt: Lily schlägt
+      gegen Caleb den hängenden Turm.
+      2. „Ein Name für den Stein“ (Ghost Town): Pruitt will dem namenlosen Stein einen Namen
+      geben. Nora zeigt das Gästebuch von 1866 (Gedächtnisstellung), am Ende nagelt Pruitt das
+      Schild an, du wählst die zweite Zeile. Ohne Musik und Münzen.
+      3. „Kiste sieben“ (Desert Springs): {rivale} wartet im Antiquariat. Revanche, dann eine
+      Studie aus Hales Notizbuch im Keller; Okoro gibt {rivale} das Notizbuch, du bekommst den
+      Rechenschieber.
+      Abweichungen vom Konzept (Widerspruch genügt): Lily spielt an ihrer Kreidetafel in der
+      Birch Lane statt an einem neuen Parkbrett; Pruitt gibt den Auftrag im Saloon; {rivale}
+      steht im Antiquariat statt vor der Tür; die Studie ist eine Rätselrunde. Bildwünsche
+      offen: Porträt und Kartenfigur für Caleb, Fundbild Rechenschieber, Schild am Stein.
+      Prüfen: Lesen sich die Geschichten rund, sind sie klein genug?
 - [ ] N2981. **Partien holen (0.3.118, E):** Einstellungen, „Partien holen“: Lichess- und
       Chess.com-Namen eingeben. Erscheinen deine Partien in der Liste und lassen sie sich
       auswerten? Bitte den Datenschutztext dazu lesen („Deine Daten“ und die Datenschutzseite,

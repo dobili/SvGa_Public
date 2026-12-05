@@ -21,8 +21,18 @@
 
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL reise(karte, ausloeser)
+EXTERNAL beginnePartie(begegnung)
+EXTERNAL gibFund(fund)
+EXTERNAL schreibeTagebuch(name)
 
 VAR fahrradErhalten = false
+// Nach dem Abspann, Abenteuer 1 „Was hängt?“ (lily_nachspiel): epilogGesehen setzt
+// maple-falls-dachboden.ink, die übrigen die Hülle (Runde, Duell) und diese Datei.
+VAR epilogGesehen = false
+VAR wasHaengtBegonnen = false
+VAR wasHaengtFertig = false
+VAR mapleFallsLilyLektionBestanden = false
+VAR ausgangMapleFallsCaleb = ""
 VAR ankunftIronwoodGesehen = false
 VAR verbotGesehen = false
 VAR junoFahrradGesehen = false
@@ -175,6 +185,7 @@ Raum 12, Erdgeschoss! Coach Delgado beißt nicht – meistens. #sprecher:juno #s
 
 === lily ===
 {not amplatz: -> lily_unterwegs}
+{epilogGesehen and lilyGeholfen: -> lily_nachspiel}
 {
 - not lilyGetroffen: -> lily_fragt
 - springerLilyBestanden and not lilyGeholfen: -> lily_danke
@@ -497,4 +508,109 @@ Feierabend für das Rad. Für mich noch nicht ganz. #sprecher:carla #stimmung:la
 === lily_unterwegs ===
 Lily sitzt im Park auf einer Bank und malt mit Kreide ein L auf ihre Schuhspitze. #sprecher:erzaehler
 Das Pferd ist zu Hause. Es muss schlafen. #sprecher:lily #stimmung:laechelt
+-> END
+
+// ---------------------------------------------------------------- Nach dem Abspann: Was hängt?
+
+// Abenteuer 1 (docs/spiel/34_Nach_dem_Abspann.md): Nach dem Epilog will Lily ihren Cousin Caleb
+// schlagen und lernt bei {held}, was hängt. {held} sagt keine Züge vor, nur Fragen (Leitplanke 2,
+// der Leitsatz des Epilogs). Quest mapleFalls.wasHaengt: Runde mapleFalls.lilyLektion (Thema
+// „haengend“, Kapitel 1, Zählen von Angreifern und Verteidigern), Stellungsduell gegen Caleb
+// (mapleFalls.caleb, Abbildung 1.41), dann Lily gegen Caleb, erzählt, mit dem hängenden Turm.
+// Alles an Lilys Kreidebrett vor dem Nachbarhaus; das Brett im Park (Konzept) folgt mit der Karte.
+// Caleb spricht nur in Erzählzeilen (kein Porträt, keine Figur auf der Karte). Ambrose schweigt.
+// Variablen: lilyLektionVersucht und mapleFallsLilyLektionBestanden setzt die Hülle nach der Runde,
+// ausgangMapleFallsCaleb nach dem Duell (regeln/dialogvariablen.ts); die übrigen diese Datei.
+=== lily_nachspiel ===
+{
+- wasHaengtFertig: -> lily_nachspiel_alltag
+- not wasHaengtBegonnen: -> lily_was_haengt
+- not mapleFallsLilyLektionBestanden: -> lily_lektion2_wieder
+- ausgangMapleFallsCaleb == "" or ausgangMapleFallsCaleb == "abgebrochen": -> lily_samstag
+- else: -> lily_samstag_ende
+}
+
+=== lily_was_haengt ===
+~ wasHaengtBegonnen = true
+Lily steht vor ihrem Kreidebrett, die Kreide in der Hand. Diesmal hat es acht mal acht Felder, mit dem Lineal gezogen. #sprecher:erzaehler
+Da bist du ja! Ich hab zweimal bei euch geklingelt. #sprecher:lily #stimmung:froh
+Caleb kommt am Samstag. Mein Cousin. Der sagt immer noch, Mädchen können nur das Pferd. #sprecher:lily #stimmung:nachdenklich
+Ich kann jetzt alle Figuren. Aber mir wird trotzdem immer was weggenommen, und ich merk es erst hinterher. #sprecher:lily #stimmung:nachdenklich
+Bringst du mir bei, was hängt? Richtig? #sprecher:lily #stimmung:laechelt
+* [„Ich sag dir keine Züge vor. Ich frag nur.“]
+    Nur fragen? Das ist ja wie Schule. #sprecher:lily #stimmung:nachdenklich
+    Du merkst, dass Fragen schwerer ist als Spielen. Die Antwort liegt dir auf der Zunge, und du schluckst sie runter. #sprecher:erzaehler
+* [„Was hängt, merkst du selbst. Ich zeig dir, wie.“]
+    Selber merken. Okay. Wie? #sprecher:lily #stimmung:nachdenklich
+- Du stellst ihr eine Stellung auf und zeigst auf den schwarzen Turm in der Mitte. Wer greift ihn an? Wer passt auf ihn auf? #sprecher:erzaehler #brett:haengenderturm
+Zwei greifen an, der Springer und die Dame. Und aufpassen tut … keiner! #sprecher:lily #stimmung:ueberrascht #brett:haengenderturm
+Dann hängt er! Den kann man einfach nehmen! #sprecher:lily #stimmung:froh
+Noch mehr! Stell mir noch mehr hin! #sprecher:lily #stimmung:froh
+~ beginneAufgaben("mapleFalls.lilyLektion")
+-> END
+
+=== lily_lektion2_wieder ===
+Lily hat das Kreidebrett nachgezogen. Die Figuren stehen schon bereit. #sprecher:erzaehler
+Noch mal üben? Samstag ist bald. #sprecher:lily #stimmung:nachdenklich
++ [„Los, stell auf.“]
+    ~ beginneAufgaben("mapleFalls.lilyLektion")
+    -> END
++ [„Gleich.“]
+    Ich zähl so lange Angreifer. Und Aufpasser. #sprecher:lily #stimmung:laechelt #brett:haengenderturm
+    -> END
+
+// Rückmeldung nach der Runde (runden.json `danach`, rueckmeldung.cjs): nicht bestanden ein Satz von
+// Lily und eine Wahl; bestanden kommt der Samstag.
+=== lily_lektion2_danach ===
+{mapleFallsLilyLektionBestanden: -> lily_lektion2_gut}
+Lily kaut auf ihrer Kreide. Einmal hat sie zu früh genommen, einmal zu spät gesehen. #sprecher:erzaehler
+Bei der einen hab ich nicht gezählt. Fragst du mich noch mal? #sprecher:lily #stimmung:nachdenklich
++ [„Noch einmal.“]
+    ~ beginneAufgaben("mapleFalls.lilyLektion")
+    -> END
++ [„Später.“]
+    Okay. Ich üb so lange mit meinem Teddy. Der verliert immer. #sprecher:lily #stimmung:laechelt
+    -> END
+
+=== lily_lektion2_gut ===
+Wer greift an, wer passt auf. Wer greift an, wer passt auf. #sprecher:lily #stimmung:froh #klang:aha
+Lily sagt es vor sich hin wie einen Abzählreim. #sprecher:erzaehler
+-> lily_samstag
+
+=== lily_samstag ===
+Am Samstag steht ein Junge mit Kappe neben Lilys Kreidebrett und kickt gegen den Bordstein. Caleb. #sprecher:erzaehler
+Er sieht dich an. „Du bist doch die Person aus der Zeitung. Wenn du so gut bist, spiel erst mal gegen mich.“ #sprecher:erzaehler
+Caleb baut eine Stellung auf, die er aus einem Buch abgeschrieben hat. Du hast Weiß. Acht Züge. #sprecher:erzaehler
+* [„Abgemacht.“]
+    ~ beginnePartie("mapleFalls.caleb")
+    -> END
+* [„Gleich. Erst muss ich noch was erledigen.“]
+    Lily zieht Caleb am Ärmel. „Dann spielen wir erst mal Fangen.“ #sprecher:erzaehler
+    -> END
+
+// Rückmeldung nach dem Duell (begegnungen.json `danach`): Jeder Ausgang führt weiter; danach Lily gegen
+// Caleb, erzählt. {held} sieht zu und sagt nichts.
+=== lily_samstag_ende ===
+~ wasHaengtFertig = true
+{
+- ausgangMapleFallsCaleb == "sieg":
+    Caleb starrt auf das Brett. „Das war Glück.“ Lily kichert hinter vorgehaltener Hand. #sprecher:erzaehler
+- ausgangMapleFallsCaleb == "remis":
+    Caleb zuckt mit den Schultern. „Unentschieden. Gegen mich schafft das nicht jeder.“ #sprecher:erzaehler
+- else:
+    Caleb grinst. „Siehst du. Und jetzt du, Lily.“ #sprecher:erzaehler
+}
+Lily setzt sich ans Kreidebrett. Sie hat Weiß. Du stellst dich daneben, die Hände in den Taschen. #sprecher:erzaehler
+Du sagst nichts. Das ist das Schwerste an diesem Samstag. #sprecher:erzaehler
+Im zwölften Zug zieht Caleb seinen Turm in die Mitte. Lily zählt mit dem Finger, ganz leise. #sprecher:erzaehler #brett:haengenderturm
+Dann nimmt sie den Turm mit dem Springer und schaut kurz zu dir herüber. #sprecher:erzaehler
+Caleb sagt eine Weile gar nichts. Dann: „Noch mal.“ #sprecher:erzaehler
+Der hat gehangen! Ich hab's ganz allein gesehen! #sprecher:lily #stimmung:froh
+Sie drückt dir ein Stück Kreide in die Hand. Für dein Brett. Damit du nicht vergisst, wer's dir beigebracht hat. #sprecher:lily #stimmung:laechelt
+~ gibFund("kreideLily")
+~ schreibeTagebuch("wasHaengt")
+-> END
+
+=== lily_nachspiel_alltag ===
+{~Caleb will jeden Samstag Revanche. Ich lass ihn manchmal gewinnen. Nein, stimmt nicht.|Wer greift an, wer passt auf. Das sag ich jetzt immer.|Ich bring es jetzt meinem Teddy bei. Der ist noch beim Pferd.} #sprecher:lily #stimmung:froh
 -> END

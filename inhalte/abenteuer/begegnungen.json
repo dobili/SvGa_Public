@@ -190,6 +190,23 @@
       "zeit": "wahl"
     },
     {
+      "kennung": "mapleFalls.caleb",
+      "gegner": "mapleFalls.caleb",
+      "farbe": "white",
+      "format": {
+        "art": "stellungsduell",
+        "zuege": 8,
+        "mindestvorteil": 1.0
+      },
+      "startstellung": {
+        "art": "abbildung",
+        "nummer": "1.41"
+      },
+      "kartenErlaubt": true,
+      "zeit": "wahl",
+      "danach": "maple-falls-aussen.lily_samstag_ende"
+    },
+    {
       "kennung": "cedarCreek.clubkampf",
       "gegner": "cedarCreek.okafor",
       "farbe": "zufall",
@@ -844,6 +861,19 @@
           "dialog": "ghost-town-saloon.fernpartie_zaehlen"
         }
       ]
+    },
+    {
+      "kennung": "desertSprings.revanche",
+      "gegner": "desertSprings.victor",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "danach": "desert-springs-antiquariat.kiste_nach_revanche"
     },
     {
       "kennung": "capitalArena.runde1",

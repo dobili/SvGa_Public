@@ -221,6 +221,17 @@ STELLEN: dict[str, tuple[str, ...]] = {
     ),
     "gespraech": (
         "cedar-creek-waschsalon:Maschinen brummen, warme",
+        # Nach dem Abspann (5.12.2026): Okoro, Lily und Mama sprechen mit dem Helden.
+        "desert-springs-antiquariat:Mr. Okoro sieht von",
+        "desert-springs-antiquariat:Mr. Okoro legt den",
+        "desert-springs-antiquariat:Mr. Okoro hat die ganze",
+        "desert-springs-antiquariat:Mr. Okoro hat das Heft",
+        "maple-falls-aussen:Lily steht vor ihrem", "maple-falls-aussen:Lily hat das Kreidebrett",
+        "maple-falls-aussen:Lily kaut auf ihrer", "maple-falls-aussen:Lily sagt es vor sich",
+        "maple-falls-aussen:Lily zieht Caleb am", "maple-falls-aussen:Caleb starrt auf das",
+        "maple-falls-aussen:Caleb grinst. „Siehst", "maple-falls-aussen:Lily setzt sich ans",
+        "maple-falls-aussen:Im zwölften Zug zieht", "maple-falls-wohnzimmer:Mama hat einen Stapel",
+        "maple-falls-wohnzimmer:Mama dreht die Karte",
         "desert-springs-aussen:An der Tankstelle steht ein",
         "desert-springs-garage:In der Garage ist es still.",
         "desert-springs-garage:Mira zieht die Hand zurück", "ironwood-kantine:Am Tisch am Fenster ist ein",
@@ -251,6 +262,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "summit-city-aussen:Über dem Marktplatz hängen", "summit-city-aussen:Am Abend leuchten die",
     ),
     "schachbegriff": (
+        "maple-falls-aussen:Du stellst ihr eine", "maple-falls-aussen:Dann nimmt sie den Turm",
         "capital-arena-halle:Er spielt, als würde das Haus", "capital-arena-halle:Neben der Uhr liegt etwas",
         "capital-arena-halle:Ambrose steht an der Bande", "capital-arena-halle:Einen Turm, und ein Feld",
         "capital-arena-halle:{zugerratenTurm:Ambrose sieht",
@@ -286,6 +298,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
     ),
     "anderer ort": (
         "weg-ironwood-silicon:Du denkst an eine andere Brücke",
+        "maple-falls-wohnzimmer:Der Rest ist Werbung", "desert-springs-antiquariat:Obenauf liegt ein Heft",
         "capital-arena-aussen:Dann lacht er, laut, von ganz", "cedar-creek-aussen:Unten im Archiv der",
         "crossroads-raststaette:König der Hügel, von Abe am",
         "crossroads-raststaette:Königsrennen, von Earl am",

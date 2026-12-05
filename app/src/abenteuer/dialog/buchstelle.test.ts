@@ -19,7 +19,8 @@ const BEISPIELE = lies<BrettbeispieleDesSchachAbenteuers>(
 const GLOSSAR = lies<Glossar>("../../../public/daten/de/a1/glossar.json");
 const BEGRIFFE = new Set(GLOSSAR.eintraege.map((e) => e.begriff));
 /** Beispiele, zu denen das Buch nichts hat (kein Glossareintrag, keine Abbildung): kein Knopf. */
-const OHNE_BUCH = ["springerfarbe"];
+// Ohne Buchstelle: Springerfarbe (Merkregel), Gästebuch (Gedächtnisstellung im Nachspiel).
+const OHNE_BUCH = ["springerfarbe", "gaestebuch"];
 
 function kapitel(nummer: number): Kapitel {
   return lies<Kapitel>(`../../../public/daten/de/a1/kap${String(nummer).padStart(2, "0")}.json`);

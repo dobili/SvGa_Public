@@ -4690,6 +4690,7 @@
       "orte": [
         "capitalArena",
         "cedarCreek",
+        "desertSprings",
         "ghostTown",
         "ironwood",
         "riverton",
@@ -4699,6 +4700,7 @@
       "folgt_geschichte": true,
       "questorte": [
         "capitalArena.halle",
+        "desertSprings.antiquariat",
         "ghostTown.saloon",
         "ironwood.aussen",
         "summitCity.bergstation"

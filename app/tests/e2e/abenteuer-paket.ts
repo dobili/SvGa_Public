@@ -109,6 +109,7 @@ export async function ladeAbenteuerpaket(
   await alsAutorgeraet(seite);
   // Ein neues Spiel hat in den Tests Rivale Victor, außer ein Test wählt mitRivale(seite, true).
   await mitRivale(seite, false);
+  if (!mitHauptmenue) await startbildWeg(seite);
   await (knopf ?? seite.getByTestId("abenteuer-laden")).click();
   const balken = seite.locator(".abenteuer-fortschritt");
   // Aus dem Cache kann das Laden schon vorbei sein, bevor der Balken zu sehen ist.
@@ -116,6 +117,23 @@ export async function ladeAbenteuerpaket(
   await expect(balken).toHaveCount(0, { timeout: PAKET_FRIST_MS });
   await warteAufHintergrund(seite);
 }
+
+/**
+ * Tippt das Startbild weg, falls es noch steht. Warum (CI und lokal 5.12.2026, Patels Kiosk und
+ * Musikhaus): Öffnete ein Test die Spielansicht vor ohneHauptmenue, lief das Startbild schon. Der
+ * eine Tipp aus ohneHauptmenue überspringt nur die Animation; danach wartet es auf „Weiter“ und
+ * lag über „Spiel herunterladen“, bis der Test nach vier Minuten abbrach.
+ */
+async function startbildWeg(seite: Page): Promise<void> {
+  const startbild = seite.getByTestId("abenteuer-startbild");
+  for (let tipp = 0; tipp < STARTBILD_TIPPS && (await startbild.count()) > 0; tipp++) {
+    await startbild.click().catch(() => undefined);
+  }
+  await expect(startbild).toHaveCount(0);
+}
+
+/** Höchstens so oft tippen: Animation überspringen, dann „Weiter“, einer Reserve. */
+const STARTBILD_TIPPS = 3;
 
 /**
  * Wartet, bis Geräusche, Großbilder und (falls nicht abgeschaltet) Maia im Hintergrund geladen sind (paket/aktton.ts schreibt

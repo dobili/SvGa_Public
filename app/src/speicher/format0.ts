@@ -7,7 +7,7 @@
  * Namen der Figurensätze (seit Format 8 hier, damit format.ts unter 400 Zeilen bleibt).
  * Abhängigkeiten: speicher/format.ts (nur Typen und die Liste der Bildsätze).
  */
-import { BILDSAETZE, type Bildsatz, type Figurensatz } from "./format";
+import { BILDSAETZE, type Bildsatz, type Figurensatz } from "./einstellungsformat";
 
 /**
  * Die Merker aus Format 0 als Rohobjekt (ohne schemaVersion).

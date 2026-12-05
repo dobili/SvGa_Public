@@ -64,7 +64,7 @@ export function istBuchkennung(text: unknown): text is Buchkennung {
  * Eingaben: Auswertungsdaten, Urteile je Halbzug (spiel/auswertung.ts, zugurteile), Buchkontext
  * (Fallen, Buchvarianten; fehlt einer, schweigen W1 bzw. F8).
  * Ausgabe: Stand mit der aktuellen Regelversion; nur Züge des Lesers mit Kürzel.
- * Beispiel: Opernpartie gegen Derya → { regeln: 1, zuege: [{ index: 22, klasse: „patzer“,
+ * Beispiel: Opernpartie gegen Derya → { regeln: 2, zuege: [{ index: 22, klasse: „patzer“,
  * kuerzel: [„W3“] }, …] }.
  * Sonderfall: Gegen einen Menschen am selben Gerät zählen die Züge beider Seiten (beide „leser“),
  * in einer eingelesenen Partie nur die der gewählten Farbe.
@@ -124,7 +124,7 @@ function kuerzelzugAus(roh: unknown): Buchkuerzelzug | null {
 
 /**
  * Liest gespeicherte Kürzel (Format 10, speicher/partienLesen.ts); was nicht passt, fällt weg.
- * Beispiel: { regeln: 1, zuege: [{ index: 22, klasse: "patzer", kuerzel: ["W3"] }] } → derselbe
+ * Beispiel: { regeln: 2, zuege: [{ index: 22, klasse: "patzer", kuerzel: ["W3"] }] } → derselbe
  * Stand; ohne Feld oder kaputt → undefined (die App rechnet bei Bedarf nach).
  */
 export function buchkuerzelAus(roh: unknown): Buchkuerzelstand | undefined {

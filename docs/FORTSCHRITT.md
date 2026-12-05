@@ -23,6 +23,7 @@ Stand: 4.12.2026, nachmittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Ha
 - 0.3.111: „Feststecken? Zum Kartenanfang“ im Spielmenü auch für Leser (Entscheidung des Autors).
 - 0.3.112: Zweig app-dezember-5 (Auswertung und PGN, Barrierefreiheit, Englisch, PWA-Nachladen;
   N2968 bis N2971). Kartenmappe für den Autor als privates Artifact (40 Karten, Wirkdauer).
+- 0.3.113: Deckwahl-Hinweis gekürzt, Kartenreihe quer wieder ganz im Bild (CI-Test Deckwahl).
 - Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,
   Taschenlampe, Schaukelstuhl, kurzes Geländer, Fahrrad klein).
 

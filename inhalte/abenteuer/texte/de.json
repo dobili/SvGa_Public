@@ -230,7 +230,7 @@
   "tagebuch.schliessen": "Schließen",
   "deck.ambroseFehlt": "Er ist nicht da.",
   "deck.titel": "Karten für die Partie",
-  "deck.hinweis": "Tippe die Karten an, die dir in der Partie helfen sollen. Bis zu {max} Karten, auch mehrmals dieselbe, wenn du sie so oft hast: Jeder Tipp legt eine weitere dazu, ist keine mehr frei, nimmt der nächste sie heraus. Im Clubkampf gibt es die Goldnadel nur ohne Karten.",
+  "deck.hinweis": "Tippe bis zu {max} Karten an, auch dieselbe mehrmals. Im Clubkampf gibt es Gold nur ohne Karten.",
   "deck.kopien": "{anzahl}× im Deck",
   "deck.keine": "Du hast noch keine Karten.",
   "deck.ohne": "Ohne Karten spielen",

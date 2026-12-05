@@ -1935,3 +1935,8 @@ PGN, Brett mit Tastatur und Zugansage, Einzahl, englische Werkzeugbilder, Nachla
 Für das Spiel geprüft: Die Pfeiltasten des Bretts bewegen den Helden nicht, weil die Heldsteuerung
 im Dialog keine Eingaben annimmt; der eigene Mattwert der Märchenbots (varianten/zugbewerter.ts)
 ist unabhängig vom neuen MATTWERT der Auswertung.
+
+5.12.2026, Version 0.3.113: Kürzerer Hinweis in der Deckwahl („Tippe bis zu 3 Karten an, auch
+dieselbe mehrmals. Im Clubkampf gibt es Gold nur ohne Karten.“). Der lange Text aus 0.3.107 schob
+im Querformat die Kartenreihe teils aus dem Bild (Oberflächentest Deckwahl iPhone quer rot). Dass
+ein weiterer Tipp die Karte wieder herausnimmt, zeigt der Fächer selbst.

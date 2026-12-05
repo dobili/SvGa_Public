@@ -39,6 +39,9 @@ Stand: 5.12.2026, mittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Hand d
 - 0.3.120: CI wieder lauffähig: Der Kalender des Gegners des Tages liegt in
   regeln/tageskalender.ts, damit Zielsuche und Tagebuch nicht Engine und Sprachdateien in die
   Oberflächentests ziehen (dort fehlte der JSON-Importzusatz, alle Abenteuer-Prüfungen brachen ab).
+- 0.3.121: Zweig app-format-teilen (Speicherformat geteilt, Hinweis auf die Grenze von 50 Partien,
+  Mattbild in der Druckansicht; N2983). In Arbeit: Nachspiel 4 und 5 (Helfer), App-Chat dünnt
+  die App-Teile der Aufgabenliste aus und macht wacklige Abenteuer-Tests robust.
 - Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,
   Taschenlampe, Schaukelstuhl, kurzes Geländer, Fahrrad klein).
 

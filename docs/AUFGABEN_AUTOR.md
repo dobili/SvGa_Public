@@ -57,6 +57,10 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 - [ ] N2967. **Analyse-Werkzeuge (0.3.110, Schach-App):** Abb. 2.25, 7.26 und 12.3 mit den
       Werkzeugen ansehen: In 2.25 gewinnt …Sxe4 einen Bauern, in 7.26 erscheint e8=S+, in 12.3
       gilt exf6+ als Schach (Abzug durch Schlagen en passant).
+- [ ] N2983. **Partien holen, Grenze, und Druck der Mattbilder (0.3.121):** Profil, „Partien
+      holen“ mit vielen gespeicherten Partien, alle auswählen: Vor „Übernehmen“ steht, wie viele
+      ältere Partien dafür wegfallen (Begegnungen aus dem Abenteuer zuerst). Taktik, „Drucken“ mit
+      Thema „Mattbilder“: Nach jeder Lösung steht das Mattbild, etwa „(Grundreihenmatt)“.
 - [ ] N2982. **Nach dem Abspann, Abenteuer 1 bis 3 (0.3.119):** Nach dem Epilog liegt bei Mama
       ein Poststapel: ein Brief von Mr. Pruitt, eine Karte von {rivale}, dazu sagt Mama, Lily habe
       zweimal angerufen. Daraus drei kleine Abenteuer:

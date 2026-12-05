@@ -223,6 +223,11 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "cedar-creek-waschsalon:Maschinen brummen, warme",
         # Nach dem Abspann (5.12.2026): Okoro, Lily und Mama sprechen mit dem Helden.
         "desert-springs-antiquariat:Mr. Okoro sieht von",
+        # Abenteuer 4 und 5 (5.12.2026): Teague, Mrs. Calloway und Hector sprechen mit dem Helden.
+        "ironwood-museum:Mr. Teague zieht gerade", "ironwood-museum:Das Wachs hält noch.",
+        "ironwood-museum:Mr. Teague löst das Wachs", "ironwood-museum:Mr. Teague hört zu, als",
+        "maple-falls-aussen:Du gibst Mrs. Calloway", "maple-falls-aussen:{amplatz:Mrs. Calloway sieht",
+        "maple-falls-diner:Hector wischt die Theke. Neben", "maple-falls-diner:Hector nimmt das Bild mit",
         "desert-springs-antiquariat:Mr. Okoro legt den",
         "desert-springs-antiquariat:Mr. Okoro hat die ganze",
         "desert-springs-antiquariat:Mr. Okoro hat das Heft",
@@ -265,7 +270,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "maple-falls-aussen:Du stellst ihr eine", "maple-falls-aussen:Dann nimmt sie den Turm",
         "capital-arena-halle:Er spielt, als würde das Haus", "capital-arena-halle:Neben der Uhr liegt etwas",
         "capital-arena-halle:Ambrose steht an der Bande", "capital-arena-halle:Einen Turm, und ein Feld",
-        "capital-arena-halle:{zugerratenTurm:Ambrose sieht",
+        "capital-arena-halle:{zugerratenTurm:Ambrose sieht", "ironwood-museum:Ins Wachs ist ein Turm",
         'capital-arena-ubahnhof:"remis": {rv_Er} hält dir die',
         "cedar-creek-aussen:Die Zwillinge sitzen noch auf",
         "cedar-creek-bibliothek:Stille. Die Uhr tickt.", "desert-springs-garage:Gegen einen Läufer und einen",
@@ -298,7 +303,10 @@ STELLEN: dict[str, tuple[str, ...]] = {
     ),
     "anderer ort": (
         "weg-ironwood-silicon:Du denkst an eine andere Brücke",
-        "maple-falls-wohnzimmer:Der Rest ist Werbung", "desert-springs-antiquariat:Obenauf liegt ein Heft",
+        "desert-springs-antiquariat:Obenauf liegt ein Heft",
+        # Abenteuer 4 und 5 (5.12.2026): Postkarte von Teague, Tischset von Hector im Poststapel.
+        "maple-falls-wohnzimmer:Eine Postkarte mit einem", "maple-falls-wohnzimmer:Eine Postkarte aus Iron",
+        "maple-falls-wohnzimmer:Ganz unten ein Tischset",
         "capital-arena-aussen:Dann lacht er, laut, von ganz", "cedar-creek-aussen:Unten im Archiv der",
         "crossroads-raststaette:König der Hügel, von Abe am",
         "crossroads-raststaette:Königsrennen, von Earl am",
@@ -316,6 +324,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "summit-city-bergladen:Auf der Theke steht eine",
     ),
     "raum": (
+        "maple-falls-diner:„Schachabend im Diner. Wer", "maple-falls-diner:Am Abend ist das Diner voll",
         "weg-ironwood-silicon:Glas unter den Schuhen. Zwölf", "weg-ironwood-silicon:Die Brücke ist aus Glas.",
         "capital-arena-halle:In der Halle hält jemand die", "capital-arena-halle:Ein Raunen geht durch die",
         "capital-arena-halle:{rivale} legt {rv_sein}en", "cedar-creek-bibliothek:In der Bibliothek flüstert",

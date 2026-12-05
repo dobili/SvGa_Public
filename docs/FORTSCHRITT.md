@@ -39,6 +39,9 @@ Stand: 5.12.2026, mittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Hand d
 - 0.3.120: CI wieder lauffähig: Der Kalender des Gegners des Tages liegt in
   regeln/tageskalender.ts, damit Zielsuche und Tagebuch nicht Engine und Sprachdateien in die
   Oberflächentests ziehen (dort fehlte der JSON-Importzusatz, alle Abenteuer-Prüfungen brachen ab).
+- Nach dem Abspann, Abenteuer 4 und 5 (Version setzt der Hauptchat, N2983): „Die übrigen Säcke“
+  (Teague, Siegelrunde, drei Briefe von 1866, Sanduhr) und „Die Pacht“ (Hector, Tischsets,
+  Schachabend als Simultan). Nächster Schritt: Abenteuer 6 und 7 (Docs 34).
 - Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,
   Taschenlampe, Schaukelstuhl, kurzes Geländer, Fahrrad klein).
 

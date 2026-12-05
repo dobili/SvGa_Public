@@ -4485,6 +4485,178 @@
           }
         }
       ]
+    },
+    {
+      "kennung": "ironwood.postTeague",
+      "titel": "quest.postTeague.titel",
+      "typ": "hilfe",
+      "ort": "ironwood",
+      "haupt": false,
+      "klein": true,
+      "start": {
+        "art": "dialog",
+        "knoten": "maple-falls-wohnzimmer.post_brief_teague"
+      },
+      "schritte": [
+        {
+          "text": "quest.postTeague.schritt1",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "ironwood-museum.saecke_beginn"
+          },
+          "ziel": {
+            "karte": "ironwood.museum",
+            "objekt": "teague"
+          }
+        }
+      ]
+    },
+    {
+      "kennung": "ironwood.uebrigeSaecke",
+      "titel": "quest.uebrigeSaecke.titel",
+      "typ": "hilfe",
+      "ort": "ironwood",
+      "haupt": false,
+      "klein": true,
+      "start": {
+        "art": "dialog",
+        "knoten": "ironwood-museum.saecke_beginn"
+      },
+      "schritte": [
+        {
+          "text": "quest.uebrigeSaecke.schritt1",
+          "ereignis": {
+            "art": "aufgaben",
+            "runde": "ironwood.saeckeSiegel"
+          },
+          "ziel": {
+            "karte": "ironwood.museum",
+            "objekt": "teague"
+          }
+        },
+        {
+          "text": "quest.uebrigeSaecke.schritt2",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "ironwood-museum.saecke_ende"
+          },
+          "wirkungen": [
+            {
+              "art": "karte",
+              "karte": "sanduhr"
+            },
+            {
+              "art": "muenzen",
+              "anzahl": 30
+            }
+          ],
+          "ziel": {
+            "karte": "ironwood.museum",
+            "objekt": "teague"
+          },
+          "umwege": [
+            {
+              "wenn": "nicht briefCallowayZugestellt",
+              "ziel": {
+                "karte": "mapleFalls.aussen",
+                "objekt": "calloway"
+              }
+            },
+            {
+              "wenn": "nicht briefKetteringZugestellt",
+              "ziel": {
+                "karte": "cedarCreek.aussen",
+                "objekt": "kettering"
+              }
+            },
+            {
+              "wenn": "nicht briefHeinzZugestellt",
+              "ziel": {
+                "karte": "lockport.huette",
+                "objekt": "botOpaHeinz"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kennung": "mapleFalls.postHector",
+      "titel": "quest.postHector.titel",
+      "typ": "hilfe",
+      "ort": "mapleFalls",
+      "haupt": false,
+      "klein": true,
+      "start": {
+        "art": "dialog",
+        "knoten": "maple-falls-wohnzimmer.post_brief_hector"
+      },
+      "schritte": [
+        {
+          "text": "quest.postHector.schritt1",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "maple-falls-diner.pacht_beginn"
+          },
+          "ziel": {
+            "karte": "mapleFalls.diner",
+            "objekt": "hector"
+          }
+        }
+      ]
+    },
+    {
+      "kennung": "mapleFalls.pacht",
+      "titel": "quest.pacht.titel",
+      "typ": "hilfe",
+      "ort": "mapleFalls",
+      "haupt": false,
+      "klein": true,
+      "start": {
+        "art": "dialog",
+        "knoten": "maple-falls-diner.pacht_beginn"
+      },
+      "schritte": [
+        {
+          "text": "quest.pacht.schritt1",
+          "ereignis": {
+            "art": "aufgaben",
+            "runde": "mapleFalls.pachtSets"
+          },
+          "ziel": {
+            "karte": "mapleFalls.diner",
+            "objekt": "hector"
+          }
+        },
+        {
+          "text": "quest.pacht.schritt2",
+          "ereignis": {
+            "art": "aufgaben",
+            "runde": "mapleFalls.schachabend"
+          },
+          "ziel": {
+            "karte": "mapleFalls.diner",
+            "objekt": "hector"
+          }
+        },
+        {
+          "text": "quest.pacht.schritt3",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "maple-falls-diner.pacht_ende"
+          },
+          "wirkungen": [
+            {
+              "art": "muenzen",
+              "anzahl": 25
+            }
+          ],
+          "ziel": {
+            "karte": "mapleFalls.diner",
+            "objekt": "hector"
+          }
+        }
+      ]
     }
   ]
 }

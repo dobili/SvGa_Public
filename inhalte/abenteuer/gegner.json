@@ -347,6 +347,35 @@
       ]
     },
     {
+      "kennung": "mapleFalls.abernathy",
+      "name": "figur.abernathy.name",
+      "rolle": "story",
+      "temperament": "verschmitzt",
+      "portraet": "portraets/abernathy.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -50
+      },
+      "gewichte": {
+        "koenigPassiv": 1.3,
+        "tempoverlust": 1.2
+      },
+      "stil": "verteidiger",
+      "eroeffnung": {
+        "art": "praxis"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "verteidiger"
+        },
+        {
+          "art": "fehlerart",
+          "wert": "tempoverlust"
+        }
+      ]
+    },
+    {
       "kennung": "wegMapleCedar.nia",
       "name": "figur.nia.name",
       "rolle": "strasse",

@@ -141,6 +141,45 @@ function umwegkarte(st, q, s) {
   return umweg ? umweg.ziel.karte : null;
 }
 
+/** Höchstzahl der Reisen je Quest und Runde, wenn ein Umweg nach dem anderen gilt. */
+const UMWEG_REISEN = 5;
+
+/**
+ * Zu einer Quest reisen und bleiben, bis sie fertig ist (oder mit `spaeter` begonnen). Wechselt
+ * unterwegs der geltende Umweg, reist der Spieler zum nächsten weiter, wie dem Pfeil folgend.
+ * Beispiel: Die übrigen Säcke (ironwood.uebrigeSaecke), drei Briefe in drei Orten, dann zurück zu
+ * Mr. Teague; ohne Weiterreise blieb die Simulation beim ersten Empfänger stehen.
+ */
+function besucheQuest(welt, st, h, q, ort, spaeter) {
+  const erledigt = () =>
+    st.staende.some((x) => x.k === q.kennung && (x.fertig || spaeter));
+  for (let reise = 0; reise < UMWEG_REISEN && !erledigt(); reise++) {
+    const s = st.staende.find((x) => x.k === q.kennung);
+    const umweg = umwegkarte(st, q, s);
+    st.zielOrte = new Set([q.ort, ...nachbarorte(welt, [q.ort])]);
+    if (umweg) st.zielOrte.add(welt.karteZuOrt[umweg]?.kennung);
+    // Die Startkarte nur, wenn sie im Zielort liegt: Finch-Jagd und verlorene Seiten beginnen
+    // auf der Landstraße bei Maple Falls, ihre Schritte liegen aber auf Weg 12 und in Capital.
+    const imOrt =
+      q.start?.karte && welt.karteZuOrt[q.start.karte]?.kennung === q.ort;
+    const startkarte = umweg || (imOrt ? q.start.karte : ort.karten[0].kennung);
+    hin(welt, st, startkarte);
+    // Quests mit mehreren Partien (drei Sets Schach960) brauchen je Partie mehrere Anläufe.
+    // st.rueckkehrSchritte: kürzer in der Chaos-Prüfung, damit 200 Läufe in die Zeit passen.
+    const gewechselt = () =>
+      umwegkarte(st, q, st.staende.find((x) => x.k === q.kennung)) !== umweg;
+    bleibe(
+      welt,
+      st,
+      h,
+      startkarte,
+      spaeter ? NACHHOLEN_SCHRITTE : st.rueckkehrSchritte || RUECKKEHR_SCHRITTE,
+      () => erledigt() || gewechselt(),
+    );
+    if (!gewechselt()) return;
+  }
+}
+
 /**
  * Mit der Monatskarte zu jedem Ort mit offener Quest, bis sie fertig ist; gibt die Ziele zurück.
  * Mit `nur` (Menge von Quest-Kennungen) nur zu diesen Quests.
@@ -164,27 +203,7 @@ function rueckkehr(welt, st, frist, h, nur = null) {
       const spaeter = !s && !q.haupt && mitUhr(st);
       if (!s && !(q.haupt && bereit(st, q)) && !spaeter) continue;
       if (!spaeter) ziele.push(q.ort);
-      const umweg = umwegkarte(st, q, s);
-      st.zielOrte = new Set([q.ort, ...nachbarorte(welt, [q.ort])]);
-      if (umweg) st.zielOrte.add(welt.karteZuOrt[umweg]?.kennung);
-      // Die Startkarte nur, wenn sie im Zielort liegt: Finch-Jagd und verlorene Seiten beginnen
-      // auf der Landstraße bei Maple Falls, ihre Schritte liegen aber auf Weg 12 und in Capital.
-      const imOrt =
-        q.start?.karte && welt.karteZuOrt[q.start.karte]?.kennung === q.ort;
-      const startkarte =
-        umweg || (imOrt ? q.start.karte : ort.karten[0].kennung);
-      hin(welt, st, startkarte);
-      // Quests mit mehreren Partien (drei Sets Schach960) brauchen je Partie mehrere Anläufe.
-      // st.rueckkehrSchritte: kürzer in der Chaos-Prüfung, damit 200 Läufe in die Zeit passen.
-      bleibe(
-        welt,
-        st,
-        h,
-        startkarte,
-        spaeter ? NACHHOLEN_SCHRITTE : st.rueckkehrSchritte || RUECKKEHR_SCHRITTE,
-        () =>
-          st.staende.some((x) => x.k === q.kennung && (x.fertig || spaeter)),
-      );
+      besucheQuest(welt, st, h, q, ort, spaeter);
     }
   }
   st.zielOrte = null;

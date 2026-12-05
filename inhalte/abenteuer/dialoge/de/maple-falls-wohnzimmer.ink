@@ -70,6 +70,12 @@ VAR briefPruittGelesen = false
 VAR briefRivaleGelesen = false
 VAR steinAuftragGesehen = false
 VAR kisteBegonnen = false
+// Abenteuer 4 und 5 (Postkarte von Mr. Teague, Zettel von Hector): saeckeBegonnen setzt
+// ironwood-museum.ink, pachtBegonnen maple-falls-diner.ink; wer schon dort war, liest ohne Auftrag.
+VAR briefTeagueGelesen = false
+VAR briefHectorGelesen = false
+VAR saeckeBegonnen = false
+VAR pachtBegonnen = false
 VAR rivalin = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
@@ -478,9 +484,9 @@ Am Samstag klingelt draußen eine Fahrradklingel. Vor der Haustür wartet Juno{f
 
 // Dokument 34 (Nach dem Abspann, Leitplanke 7; Konzept vom 5.12.2026): Nach dem Epilog liegt bei
 // Mama ein Stapel Post. Je Brief eine Zeile, eine Variable und eine Quest (quests.json:
-// ghostTown.postPruitt, desertSprings.postRivale); Lily (Abenteuer 1) braucht keinen Brief, Mama
-// nennt sie nur. Wer schon bei Mr. Pruitt oder {rivale} war, liest den Brief ohne neuen Auftrag
-// (steinAuftragGesehen, kisteBegonnen), sonst bliebe die Briefquest offen. Ambrose spricht hier nie
+// ghostTown.postPruitt, desertSprings.postRivale, ironwood.postTeague, mapleFalls.postHector); Lily (Abenteuer 1) braucht keinen Brief, Mama
+// nennt sie nur. Wer schon bei Mr. Pruitt, {rivale}, Mr. Teague oder Hector war, liest den Brief
+// ohne neuen Auftrag (steinAuftragGesehen, kisteBegonnen, saeckeBegonnen, pachtBegonnen), sonst bliebe die Briefquest offen. Ambrose spricht hier nie
 // (Q21-5), keine Jahreszeit (Leitplanke 6). Quest des Einstiegs: mapleFalls.post.
 === post_nach_epilog ===
 ~ postGesehen = true
@@ -511,14 +517,42 @@ Darunter eine Karte mit einem Foto von Silicon Bay bei Nacht. Die Schrift ist kl
 Von {rivale}? Aus dem Finale? #sprecher:mutter #stimmung:ueberrascht
 Mama dreht die Karte um und wieder zurück. #sprecher:erzaehler
 Fahr ruhig hin. Wer so gerade schreibt, meint es ernst. #sprecher:mutter #stimmung:laechelt
--> post_rest
+-> post_brief_teague
 
 === post_brief_rivale_bekannt ===
 Darunter eine Karte von {rivale} aus Silicon Bay: Desert Springs, das Antiquariat. Da warst du schon. #sprecher:erzaehler
+-> post_brief_teague
+
+// Abenteuer 4 „Die übrigen Säcke“: Teagues Satz aus dem Ortsblatt (Ironwood, offene Stufe).
+=== post_brief_teague ===
+{saeckeBegonnen: -> post_brief_teague_bekannt}
+~ briefTeagueGelesen = true
+Eine Postkarte mit einem alten Bahnhof darauf. Die Schrift zittert ein wenig, aber jeder Buchstabe steht gerade. #sprecher:erzaehler
+„Die übrigen Säcke bleiben zu. Ich bin zu alt für Rätsel. Kommst du wieder? – T.“ #sprecher:erzaehler
+Wer ist T.? #sprecher:mutter #stimmung:ueberrascht
+* [„Mr. Teague. Aus dem Museum in Ironwood.“]
+    Dann fahr hin. Wer so fragt, wartet schon lange. #sprecher:mutter #stimmung:laechelt
+- -> post_brief_hector
+
+=== post_brief_teague_bekannt ===
+Eine Postkarte aus Ironwood, mit einem alten Bahnhof darauf. Mr. Teague. Bei dem warst du schon. #sprecher:erzaehler
+-> post_brief_hector
+
+// Abenteuer 5 „Die Pacht“: Hectors Zettel statt des Gutscheins.
+=== post_brief_hector ===
+{pachtBegonnen: -> post_brief_hector_bekannt}
+~ briefHectorGelesen = true
+Ganz unten ein Tischset aus dem Diner, gefaltet. Auf der Rückseite steht mit Kuli: „Schachabend im Diner. Wir brauchen jeden. Dich besonders. – Hector“ #sprecher:erzaehler
+Hector. Der hat Sorgen wegen der Pacht, das sagt hier jeder. #sprecher:mutter #stimmung:nachdenklich
+Wenn es so weit ist, sag mir Bescheid. Ich spiele mit, ich hab ja geübt. #sprecher:mutter #stimmung:lacht
+-> post_rest
+
+=== post_brief_hector_bekannt ===
+Ganz unten ein Tischset aus dem Diner, mit Kuli beschrieben. Hector hat dir den Schachabend also auch noch aufgeschrieben. #sprecher:erzaehler
 -> post_rest
 
 === post_rest ===
-Der Rest ist Werbung und ein Gutschein für Hectors Diner. #sprecher:erzaehler
+Der Rest ist Werbung. #sprecher:erzaehler
 Ach, und Lily von nebenan hat zweimal geklingelt. Sie wollte nicht sagen, warum. Nur, dass es eilt. #sprecher:mutter #stimmung:laechelt
 * [„Ich geh gleich rüber.“]
     Sie malt bestimmt wieder vor dem Haus auf den Gehweg. #sprecher:mutter #stimmung:laechelt

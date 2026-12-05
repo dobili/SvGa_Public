@@ -587,6 +587,26 @@
       "buchuebungen": [],
       "themen": ["endspiel", "umwandlung"],
       "anzahl": 2
+    },
+    {
+      "kennung": "ironwood.saeckeSiegel",
+      "danach": "ironwood-museum.saecke_siegel_danach",
+      "ort": "ironwood",
+      "steller": "ironwood.teague",
+      "reihe": false,
+      "buchuebungen": [],
+      "themen": ["spiess", "abzug"],
+      "anzahl": 3
+    },
+    {
+      "kennung": "mapleFalls.pachtSets",
+      "danach": "maple-falls-diner.pacht_sets_danach",
+      "ort": "mapleFalls",
+      "steller": "mapleFalls.hector",
+      "reihe": false,
+      "buchuebungen": [],
+      "themen": ["matt2", "mattbilder"],
+      "anzahl": 3
     }
   ]
 }

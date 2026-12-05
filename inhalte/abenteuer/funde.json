@@ -837,6 +837,20 @@
       "name": "fund.rechenschieber.name",
       "text": "fund.rechenschieber.text",
       "bild": "bilder/fund-zahnrad.webp"
+    },
+    {
+      "kennung": "siegelwachs",
+      "ort": "ironwood",
+      "name": "fund.siegelwachs.name",
+      "text": "fund.siegelwachs.text",
+      "bild": "bilder/fund-umschlag.webp"
+    },
+    {
+      "kennung": "tischsetNr1",
+      "ort": "mapleFalls",
+      "name": "fund.tischsetNr1.name",
+      "text": "fund.tischsetNr1.text",
+      "bild": "bilder/fund-schlussstellung-fernpartie.webp"
     }
   ]
 }

@@ -2021,3 +2021,28 @@ rastete die bewegte Leinwand in jedem Bild anders ein. 0.3.117 rundet `--sicher-
 round(up, …, 1px). Der Autor bestätigt: Das Ruckeln ist weg. Regel für später: Abstände, die
 Leinwand oder Brett verschieben, immer auf ganze Pixel runden.
 
+5.12.2026, Version (setzt der Hauptchat): Nach dem Abspann, Abenteuer 4 und 5 aus
+docs/spiel/34_Nach_dem_Abspann.md gebaut (N2983). Der Poststapel bei Mama hat zwei weitere Briefe:
+eine Postkarte von Mr. Teague und ein Tischset von Hector; wer das Abenteuer schon begonnen hat,
+liest sie ohne neuen Auftrag. „Die übrigen Säcke“ (ironwood.uebrigeSaecke): Im Wachs des zweiten
+Sacks ein Spieß (#brett:turmspiess, Buch 7.6), Aufgabenrunde ironwood.saeckeSiegel (Spieß und
+Abzug), danach drei Briefe von 1866 an Mrs. Calloway, Mr. Kettering und Opa Heinz in Lockport in
+freier Reihenfolge: ein Questschritt mit drei Umwegen (`umwege`), der Pfeil zeigt auf den ersten
+noch offenen Empfänger, dann zurück zu Teague. Belohnung: Karte Sanduhr (nach dem Abspann sonst
+nicht zu bekommen), 30 Münzen, Fund Siegelwachs; im Museum hängt das Dankschreiben an der Stelle
+der Infotafel (Möbel mit `wenn`, keine neue Kartenfassung). „Die Pacht“ (mapleFalls.pacht):
+Aufgabenrunde mapleFalls.pachtSets (Matt in zwei, Mattbilder), Simultan mapleFalls.schachabend an
+fünf Brettern (Stellungsduelle aus den Abbildungen 3.66, 2.27, 3.71, 5.30, 11.12, mit der Engine
+zwischen +1,2 und +2,4 und ohne kurzes Matt geprüft, mindestens 3 Siege), danach Fund Tischset
+Nr. 1, 25 Münzen und ein zweites gerahmtes Tischset (#brett:anastasia, Buch 7.37). Hectors
+Tischsets (hectorSets) und der Gegner des Tages bleiben unverändert; ohne Buch spielbar (keine
+Buchübungen). Abweichungen vom Konzept: Am Simultan spielen Mama, Juno, Sam, Mr. Abernathy (neues
+Gegnerprofil mapleFalls.abernathy) und Coach Delgado statt Mrs. Calloway, Carla und Mr. Pratt, die
+weder Porträt noch Gegnerprofil haben; der Aushang an der Kasse ist nur erzählt (kein
+Kartenobjekt); das Siegel ist eine Aufgabenrunde statt eines einzelnen Rätsels; die Sanduhr liegt
+als Spielkarte im Postsack. Bilder: Der zweite Rahmen ist neu gezeichnet
+(bildwuensche/tischsets.py, tischset_gerahmt_zwei.png im privaten Paket, Katalog
+mf12TischsetGerahmtZwei), das Dankschreiben nimmt vorläufig das Partieformular, die Fundbilder sind
+vorläufig wiederverwendet (Umschlag, Schlussstellung der Fernpartie). Gesamtsimulation: Ein
+bekannter Herausforderer wird auch angesprochen, wenn er Ziel eines Umwegs ist (Opa Heinz), und die
+Rückkehr reist weiter, sobald ein anderer Umweg gilt (sonst blieb sie beim ersten Empfänger).

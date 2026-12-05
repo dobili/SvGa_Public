@@ -51,6 +51,10 @@ VAR getroffenBotOpaHeinz = false
 VAR spieltBotOpaHeinz = false
 VAR ausgangHerausfordererOpaHeinz = ""
 VAR siegeHerausfordererOpaHeinz = 0
+// Nach dem Abspann, Abenteuer 4 „Die übrigen Säcke“: saeckeBriefe setzt ironwood-museum.ink,
+// briefHeinzZugestellt diese Datei (bot_opa_heinz_brief).
+VAR saeckeBriefe = false
+VAR briefHeinzZugestellt = false
 VAR getroffenBotLeyla = false
 VAR spieltBotLeyla = false
 VAR ausgangHerausfordererLeyla = ""
@@ -337,9 +341,24 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 === bot_opa_heinz ===
 {
 - spieltBotOpaHeinz: -> bot_opa_heinz_nachher
+- saeckeBriefe and not briefHeinzZugestellt: -> bot_opa_heinz_brief
 - not getroffenBotOpaHeinz: -> bot_opa_heinz_erst
 - else: -> bot_opa_heinz_wieder
 }
+
+// Abenteuer 4 (docs/spiel/34_Nach_dem_Abspann.md): Schifferpost aus Mr. Teagues Postsack an den
+// Kahn „Margarethe“, eine Fracht Schachfiguren aus Holz. Auch ohne erstes Treffen: Der Brief kommt
+// vor der Vorstellung; die läuft beim nächsten Ansprechen.
+=== bot_opa_heinz_brief ===
+~ briefHeinzZugestellt = true
+Ein alter Mann mit Schiffermütze nimmt den Brief und hält ihn weit von sich, damit er die Schrift lesen kann. #sprecher:erzaehler
+„An den Schiffer der Margarethe, Lockport.“ Die Margarethe? Das war der Kahn von meinem Urgroßvater! #sprecher:botOpaHeinz #stimmung:ueberrascht
+Er fährt beim Lesen mit dem Finger unter den Zeilen entlang. #sprecher:erzaehler
+„Vierzig Kisten Schachfiguren aus Ahorn, für die Händler in New Orleans. Trocken lagern. Bei der Ankunft fehlte eine Kiste.“ #sprecher:botOpaHeinz #stimmung:nachdenklich
+Eine Kiste fehlt. #sprecher:botOpaHeinz #stimmung:lacht
+Darum hatten wir an Bord immer ein Brett! Und keiner wusste, woher die Figuren kamen. #sprecher:botOpaHeinz #stimmung:lacht
+Sag dem Mann im Museum, die Kiste ist nicht verloren. Die wird seit hundertsechzig Jahren gespielt. #sprecher:botOpaHeinz #stimmung:laechelt
+-> END
 
 === bot_opa_heinz_erst ===
 ~ getroffenBotOpaHeinz = true

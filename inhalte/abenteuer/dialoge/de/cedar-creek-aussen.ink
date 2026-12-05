@@ -65,6 +65,10 @@ VAR basarGesehen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+// Nach dem Abspann, Abenteuer 4 „Die übrigen Säcke“: saeckeBriefe setzt ironwood-museum.ink,
+// briefKetteringZugestellt diese Datei (kettering_brief).
+VAR saeckeBriefe = false
+VAR briefKetteringZugestellt = false
 
 // ---------------------------------------------------------------- Ankunft
 
@@ -629,12 +633,26 @@ Der Coach und Sam gehen voraus zur Bibliothek. #sprecher:erzaehler #gehe:coachCe
 // Lektorat der Lesefassung, 17.11.2026: Am Samstagmorgen kommt zuerst der Bus mit dem Team. Sonst las
 // Mr. Kettering an der Haltestelle Zeitung, und gleich darauf klapperte sein Bus erst heran.
 {nachtImLesesaal and not teamAngekommen: -> team_kommt}
+{saeckeBriefe and not briefKetteringZugestellt: -> kettering_brief}
 {
 - nadelIronwood > 0: -> kettering_d
 - nadelRiverton > 0: -> kettering_c
 - nadelCedarCreek > 0: -> kettering_b
 - else: -> kettering_a
 }
+
+// Abenteuer 4 (docs/spiel/34_Nach_dem_Abspann.md): Der Brief aus Mr. Teagues Postsack ging an
+// Amos Kettering, den Landvermesser, der die Strecke abgesteckt hat. Er wusste schon: „Fährt doch.“
+=== kettering_brief ===
+~ briefKetteringZugestellt = true
+Du hältst Mr. Kettering den Brief hin. Er schiebt die Mütze zurück und liest die Adresse zweimal. #sprecher:erzaehler #gehe:held>kettering
+„An Mr. Amos Kettering, Landvermesser, Cedar Creek.“ Das ist mein Urgroßvater. Der hat die Strecke abgesteckt, Pflock für Pflock. #sprecher:kettering #stimmung:ueberrascht
+Da hatten die Kurven noch keine Namen. #sprecher:kettering #stimmung:laechelt
+Er liest, und beim letzten Satz lacht er, laut und lange. #sprecher:erzaehler
+„Die Herren von der Bahn sagen, auf dieser Strecke fährt nie ein Wagen. Ich sage: Fährt doch.“ #sprecher:kettering #stimmung:lacht
+Hundertsechzig Jahre, und er hatte recht. Der kommt neben den Fahrplan. #sprecher:kettering #stimmung:froh
+Sag dem Mann im Museum, die Linie fährt noch. #sprecher:kettering #stimmung:laechelt
+-> bus_zurueck.wahl
 
 === kettering_a ===
 Der Busfahrer hat die Mütze in den Nacken geschoben und liest Zeitung. #sprecher:erzaehler #gehe:held>kettering

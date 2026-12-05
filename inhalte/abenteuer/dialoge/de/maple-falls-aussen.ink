@@ -32,6 +32,10 @@ VAR epilogGesehen = false
 VAR wasHaengtBegonnen = false
 VAR wasHaengtFertig = false
 VAR mapleFallsLilyLektionBestanden = false
+// Nach dem Abspann, Abenteuer 4 „Die übrigen Säcke“: saeckeBriefe setzt ironwood-museum.ink,
+// briefCallowayZugestellt diese Datei (calloway_brief).
+VAR saeckeBriefe = false
+VAR briefCallowayZugestellt = false
 VAR ausgangMapleFallsCaleb = ""
 VAR ankunftIronwoodGesehen = false
 VAR verbotGesehen = false
@@ -268,6 +272,7 @@ Drüben an der Bushaltestelle winkt dir jemand zu. #sprecher:erzaehler #schwenk:
 -> END
 
 === calloway ===
+{saeckeBriefe and not briefCallowayZugestellt: -> calloway_brief}
 {not amplatz: -> calloway_unterwegs}
 {
 - nadelIronwood > 0: -> calloway_d
@@ -276,6 +281,21 @@ Drüben an der Bushaltestelle winkt dir jemand zu. #sprecher:erzaehler #schwenk:
 - callowayGetroffen: -> calloway_a_wieder
 - else: -> calloway_a -> END
 }
+
+// Abenteuer 4 (docs/spiel/34_Nach_dem_Abspann.md): Der Brief aus Mr. Teagues Postsack ist an
+// Hattie Calloway adressiert, die Urgroßtante. Er kommt an jedem Platz an, auf der Veranda sieht sie
+// dabei auf ihre zwei Stühle (amplatz, Ortstreue).
+=== calloway_brief ===
+~ briefCallowayZugestellt = true
+Du gibst Mrs. Calloway den Brief aus dem Postsack. Das Papier ist gelb, die Schrift schräg und sehr ordentlich. #sprecher:erzaehler
+„An Miss Hattie Calloway, Maple Falls.“ Von achtzehnhundertsechsundsechzig? #sprecher:calloway #stimmung:ueberrascht
+Hattie war die Schwester von meinem Urgroßvater. Auf dem einzigen Foto von ihr guckt sie, als hätte sie es eilig. #sprecher:calloway #stimmung:laechelt
+Sie liest leise. Die Lippen bewegen sich mit. #sprecher:erzaehler #pause
+„Jeden Abend spielen Mutter und ich Schach vor dem Haus. Zwei Stühle, ein Brett. Ich verliere, aber nicht mehr so schnell.“ #sprecher:calloway #stimmung:nachdenklich
+{amplatz:Mrs. Calloway sieht auf ihre beiden Stühle.|Mrs. Calloway faltet den Brief langsam zusammen.} #sprecher:erzaehler
+Zwei Stühle, ein Brett. Das hat hier also schon mal jemand gemacht. #sprecher:calloway #stimmung:laechelt
+Sag Mr. Teague danke. Und sag ihm, ich verliere auch. Aber nicht mehr so schnell. #sprecher:calloway #stimmung:froh
+-> END
 
 === calloway_a ===
 ~ callowayGetroffen = true

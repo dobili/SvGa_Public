@@ -23,6 +23,17 @@
         "wegGhostCapital.simultan5"
       ],
       "mindestens": 3
+    },
+    {
+      "kennung": "mapleFalls.schachabend",
+      "begegnungen": [
+        "mapleFalls.schachabend1",
+        "mapleFalls.schachabend2",
+        "mapleFalls.schachabend3",
+        "mapleFalls.schachabend4",
+        "mapleFalls.schachabend5"
+      ],
+      "mindestens": 3
     }
   ]
 }

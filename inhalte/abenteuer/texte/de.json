@@ -3934,5 +3934,20 @@
   "fund.gaestebuchseite.text": "Hotel Ghost Town, Februar 1866: „A. W., New Orleans, mit Brett.“ Daneben eine Springerstellung in blasser Tinte.",
   "fund.rechenschieber.name": "Hales Rechenschieber",
   "fund.rechenschieber.text": "Aus Kiste sieben im Keller des Antiquariats. Am Rand eine Kerbe, wo ein Daumen ihn hundert Jahre lang gehalten hat.",
-  "tagebuch.eintrag.wasHaengt": "Ich darf nichts vorsagen. Nur fragen: Wer greift an, wer passt auf? Lily hat den Turm ganz allein gesehen."
+  "tagebuch.eintrag.wasHaengt": "Ich darf nichts vorsagen. Nur fragen: Wer greift an, wer passt auf? Lily hat den Turm ganz allein gesehen.",
+  "quest.postTeague.titel": "Eine Postkarte aus Ironwood",
+  "quest.postTeague.schritt1": "Mr. Teague ist zu alt für Rätsel und fragt, ob du wiederkommst. Besuch ihn im Museum von Ironwood.",
+  "quest.uebrigeSaecke.titel": "Die übrigen Säcke",
+  "quest.uebrigeSaecke.schritt1": "Im Wachs des zweiten Postsacks steckt eine Stellung. Löse das Siegel für Mr. Teague.",
+  "quest.uebrigeSaecke.schritt2": "Bring die drei Briefe von 1866 zu Mrs. Calloway in Maple Falls, Mr. Kettering in Cedar Creek und dem alten Schiffer in Lockport. Dann zurück zu Mr. Teague.",
+  "quest.postHector.titel": "Ein Zettel vom Diner",
+  "quest.postHector.schritt1": "Hector plant einen Schachabend im Diner und braucht dich. Sprich mit ihm an der Theke.",
+  "quest.pacht.titel": "Die Pacht",
+  "quest.pacht.schritt1": "Fürs Plakat braucht Hector drei Tischsets, an denen er hängt. Löse sie.",
+  "quest.pacht.schritt2": "Der Schachabend: fünf Bretter, fünf Bekannte. Gewinne mindestens drei.",
+  "quest.pacht.schritt3": "Der Abend ist geschafft. Hector zählt die Dose.",
+  "fund.siegelwachs.name": "Siegelwachs",
+  "fund.siegelwachs.text": "Ein Krümel rotes Wachs vom zweiten Postsack im Museum von Ironwood. Darin noch der Abdruck eines Turms.",
+  "fund.tischsetNr1.name": "Tischset Nr. 1",
+  "fund.tischsetNr1.text": "„Maple Falls Schachabend, Nr. 1“: das erste Tischset, das Hector selbst hat drucken lassen. Mit Kaffeerand."
 }

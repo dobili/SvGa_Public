@@ -260,10 +260,12 @@ function warte(st) {
 function schonHerausgefordert(st, name, welt) {
   if (!/^bot[A-Z]/.test(name) || st.vars["getroffenB" + name.slice(1)] !== true) return false;
   // Ausnahme (Nach dem Abspann, 5.12.2026): Ist der Bot Ziel des laufenden Schritts einer Quest
-  // (Nora und das Gästebuch, ghostTown.steinName), spricht ihn der Spieler wieder an.
+  // (Nora und das Gästebuch, ghostTown.steinName) oder eines seiner Umwege (Die übrigen Säcke:
+  // Brief an Opa Heinz), spricht ihn der Spieler wieder an.
   return !(st.staende || []).some((s) => {
     const q = !s.fertig && welt?.quests.find((x) => x.kennung === s.k);
-    return q && q.schritte[s.i]?.ziel?.objekt === name;
+    const sch = q && q.schritte[s.i];
+    return sch && [sch.ziel, ...(sch.umwege || []).map((u) => u.ziel)].some((z) => z?.objekt === name);
   });
 }
 

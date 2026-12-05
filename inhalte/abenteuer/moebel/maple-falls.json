@@ -6470,6 +6470,18 @@
       "begehbar_grund": "hängt an der Wand",
       "hinweis": "gelöstes Tischset im Rahmen (Hector Stufe B); Bild aus bildwuensche/tischsets.py"
     },
+    "mf12TischsetGerahmtZwei": {
+      "quelle": "spiel/eigene/tischset_gerahmt_zwei.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "bild",
+      "zustand": "neu",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Wand",
+      "hinweis": "zweites Tischset im Rahmen, blaue Kopfzeile (nach dem Schachabend, Abenteuer „Die Pacht“); Bild aus bildwuensche/tischsets.py"
+    },
     "mf12FensterRund": {
       "quelle": "spiel/eigene/fenster_rund.png",
       "breite": 32,

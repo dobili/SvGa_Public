@@ -91,6 +91,8 @@ OHNE: dict[tuple[str, str], str] = {
     ("ironwood-kantine.ink", "priya_reihe"): RAETSEL + " (Spieße)",
     ("ironwood-kantine.ink", "priya_reihe_danach"): NEBENBEI + " (nach der Runde)",
     ("ironwood-museum.ink", "postsack"): RAETSEL + " (Siegelstellung als #bild)",
+    ("ironwood-museum.ink", "saecke_beginn"): RAETSEL
+    + " (Die übrigen Säcke: Fesselung nur als Rückblick, der Spieß steht eine Zeile davor am Brett)",
     ("kuerbishof.ink", "kuerbiswaage"): VERGLEICH + " (Bauer kurz vor der Umwandlung)",
     ("lockport-aussen.ink", "kai_auswahl"): VERGLEICH + " (beim Angeln)",
     ("maple-falls-aussen.ink", "lily_alltag"): ZUFALL,

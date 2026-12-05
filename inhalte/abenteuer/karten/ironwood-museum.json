@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 43,
+ "nextobjectid": 44,
  "layers": [
   {
    "id": 1,
@@ -1788,11 +1788,44 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht saeckeFertig"
       }
      ]
     },
     {
      "id": 32,
+     "name": "iw27Partieformular",
+     "type": "moebel",
+     "x": 336,
+     "y": 22,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 0
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "saeckeFertig"
+      }
+     ]
+    },
+    {
+     "id": 33,
      "name": "iw8Pflanze",
      "type": "moebel",
      "x": 240,
@@ -1815,7 +1848,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 34,
      "name": "iw9VitrineMuetze",
      "type": "moebel",
      "x": 288,
@@ -1838,7 +1871,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 35,
      "name": "iw8Pflanze",
      "type": "moebel",
      "x": 320,
@@ -1861,7 +1894,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 36,
      "name": "iw8Museumsbank",
      "type": "moebel",
      "x": 288,
@@ -1884,7 +1917,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 37,
      "name": "iw9VitrineWerkzeug",
      "type": "moebel",
      "x": 240,
@@ -1907,7 +1940,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 38,
      "name": "iw9VitrineGlasfunke",
      "type": "moebel",
      "x": 272,
@@ -1930,7 +1963,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 39,
      "name": "iw8Schaukasten3",
      "type": "moebel",
      "x": 304,
@@ -1953,7 +1986,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 40,
      "name": "cc6TuerSued",
      "type": "moebel",
      "x": 112,
@@ -1981,7 +2014,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 41,
      "name": "cc5Fussmatte",
      "type": "moebel",
      "x": 112,
@@ -2004,7 +2037,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 42,
      "name": "cc6TuerSued",
      "type": "moebel",
      "x": 128,
@@ -2032,7 +2065,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 43,
      "name": "cc5Fussmatte",
      "type": "moebel",
      "x": 128,

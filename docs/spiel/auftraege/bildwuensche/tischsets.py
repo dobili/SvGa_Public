@@ -8,6 +8,10 @@ es die Regel für eigene Bilder erlaubt.
 - ``tischsets_stapel.png`` (16 × 16): drei leicht versetzte weiße Blätter mit rotem Rand, oben ein
   kleines Brett aus vier mal vier Feldern.
 - ``tischset_gerahmt.png`` (16 × 16): ein Tischset im schmalen Holzrahmen für die Wand.
+- ``tischset_gerahmt_zwei.png`` (16 × 16): das zweite gerahmte Tischset nach dem Schachabend
+  (Abenteuer 5 „Die Pacht“, docs/spiel/34_Nach_dem_Abspann.md): dunkler Rahmen, blaue Kopfzeile,
+  ein roter Pfeil auf dem Brett. Ein eigenes Bild, weil dasselbe Bild zweimal im Raum gegen
+  KARTENREGELN 10.43 verstößt (Einzelstück).
 
 Aufruf: ``python tischsets.py <zielordner>`` (im privaten Repository: spiel/eigene/).
 """
@@ -20,6 +24,7 @@ from PIL import Image, ImageDraw
 RAND = (58, 58, 80, 255)
 PAPIER, SCHATTEN = (246, 244, 236, 255), (210, 206, 196, 255)
 ROT, DUNKEL, HELL = (196, 60, 60, 255), (90, 80, 76, 255), (226, 214, 190, 255)
+BLAU = (64, 92, 168, 255)
 HOLZ, HOLZ_DUNKEL = (160, 110, 64, 255), (112, 74, 42, 255)
 
 
@@ -64,10 +69,26 @@ def gerahmt() -> Image.Image:
     return bild
 
 
+def gerahmt_zwei() -> Image.Image:
+    """Das zweite gerahmte Tischset: dunkler Rahmen, blaue Kopfzeile, roter Pfeil über dem Brett."""
+    bild = Image.new("RGBA", (16, 16))
+    z = ImageDraw.Draw(bild)
+    z.rectangle((1, 2, 14, 13), fill=RAND)
+    z.rectangle((2, 3, 13, 12), fill=HOLZ_DUNKEL)
+    z.rectangle((3, 4, 12, 11), fill=PAPIER)
+    z.rectangle((3, 4, 12, 4), fill=BLAU)
+    brett(z, 4, 6)
+    z.line((5, 9, 7, 7), fill=ROT)
+    z.line((9, 7, 11, 7), fill=DUNKEL)
+    z.line((9, 9, 11, 9), fill=DUNKEL)
+    return bild
+
+
 def main() -> None:
     ziel = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
     stapel().save(ziel / "tischsets_stapel.png")
     gerahmt().save(ziel / "tischset_gerahmt.png")
+    gerahmt_zwei().save(ziel / "tischset_gerahmt_zwei.png")
     print("Tischsets nach", ziel)
 
 

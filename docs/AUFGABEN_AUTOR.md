@@ -74,6 +74,25 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       steht im Antiquariat statt vor der Tür; die Studie ist eine Rätselrunde. Bildwünsche
       offen: Porträt und Kartenfigur für Caleb, Fundbild Rechenschieber, Schild am Stein.
       Prüfen: Lesen sich die Geschichten rund, sind sie klein genug?
+- [ ] N2983. **Nach dem Abspann, Abenteuer 4 und 5:** Im Poststapel bei Mama liegen jetzt
+      zusätzlich eine Postkarte von Mr. Teague („Die übrigen Säcke bleiben zu. Ich bin zu alt für
+      Rätsel.“) und ein Tischset von Hector („Schachabend im Diner. Wir brauchen jeden.“).
+      1. „Die übrigen Säcke“ (Museum Ironwood): Im Wachs des zweiten Sacks steckt ein Spieß
+      (Brett aus Abb. 7.6). Drei Rätsel (Spieß, Abzug) öffnen ihn. Drei Briefe von 1866 gehen an
+      Mrs. Calloway (Maple Falls), Mr. Kettering (Cedar Creek) und Opa Heinz, den Schiffer in
+      Lockport, in beliebiger Reihenfolge. Zurück bei Teague: Dankschreiben an der Wand, die
+      Karte Sanduhr aus dem Sack, 30 Münzen, Fund Siegelwachs.
+      2. „Die Pacht“ (Diner Maple Falls): Die Pacht steigt, eine Burgerkette will das Haus. Drei
+      Matt-Rätsel für das Plakat, dann der Schachabend: Simultan an fünf Brettern gegen Mama,
+      Juno, Sam, Mr. Abernathy und Coach Delgado, mindestens drei Siege. Danach verkauft der
+      Eigentümer nicht, ein zweites gerahmtes Tischset hängt an der Wand (Brett aus Abb. 7.37),
+      25 Münzen, Fund Tischset Nr. 1. Hectors Tischsets und der Gegner des Tages bleiben.
+      Abweichungen vom Konzept (Widerspruch genügt): Am Simultan spielen Mama, Juno, Sam,
+      Abernathy und Delgado statt Mrs. Calloway, Carla und Mr. Pratt (diese haben kein Porträt
+      und keine Spielstärke); der Aushang an der Kasse ist nur erzählt; das Dankschreiben ersetzt
+      die alte Infotafel im Museum. Bildwünsche offen: Fundbild Siegelwachs, Fundbild Tischset
+      Nr. 1, Wandbild Dankschreiben (vorläufig das Partieformular).
+      Prüfen: Lesen sich beide Geschichten rund, ist der Schachabend zu schwer?
 - [ ] N2981. **Partien holen (0.3.118, E):** Einstellungen, „Partien holen“: Lichess- und
       Chess.com-Namen eingeben. Erscheinen deine Partien in der Liste und lassen sie sich
       auswerten? Bitte den Datenschutztext dazu lesen („Deine Daten“ und die Datenschutzseite,

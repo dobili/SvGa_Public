@@ -11,4 +11,11 @@ GEPRUEFT: dict[str, str] = {
         "Nach Hectors Tischset-Runde (Auftrag F, 5.12.2026): Der Knoten läuft direkt nach der Runde,"
         " die Hector im Diner stellt; sein Tagesablauf hält ihn ganztags im Diner (ein Block, Dienst)."
     ),
+    "schwenk:hector:maple-falls-diner.pacht_sets_danach": (
+        "Nach der Runde „Die Pacht“ (Tischsets fürs Plakat, 5.12.2026): Der Knoten läuft direkt nach"
+        " der Runde, die Hector im Diner stellt; sein Tagesablauf hält ihn ganztags im Diner."
+    ),
+    "schwenk:hector:maple-falls-diner.pacht_sets_geloest": (
+        "Folgt auf pacht_sets_danach (Die Pacht, 5.12.2026), gleiche Lage: Hector im Diner, ein Block Dienst."
+    ),
 }

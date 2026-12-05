@@ -1536,6 +1536,86 @@
       "zaehltFuerApp": false
     },
     {
+      "kennung": "mapleFalls.schachabend1",
+      "gegner": "ironwood.mama",
+      "farbe": "white",
+      "format": {
+        "art": "stellungsduell",
+        "zuege": 8,
+        "mindestvorteil": 0.5
+      },
+      "startstellung": {
+        "art": "abbildung",
+        "nummer": "3.66"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false
+    },
+    {
+      "kennung": "mapleFalls.schachabend2",
+      "gegner": "mapleFalls.juno",
+      "farbe": "white",
+      "format": {
+        "art": "stellungsduell",
+        "zuege": 8,
+        "mindestvorteil": 0.5
+      },
+      "startstellung": {
+        "art": "abbildung",
+        "nummer": "2.27"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false
+    },
+    {
+      "kennung": "mapleFalls.schachabend3",
+      "gegner": "mapleFalls.sam",
+      "farbe": "white",
+      "format": {
+        "art": "stellungsduell",
+        "zuege": 8,
+        "mindestvorteil": 0.5
+      },
+      "startstellung": {
+        "art": "abbildung",
+        "nummer": "3.71"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false
+    },
+    {
+      "kennung": "mapleFalls.schachabend4",
+      "gegner": "mapleFalls.abernathy",
+      "farbe": "white",
+      "format": {
+        "art": "stellungsduell",
+        "zuege": 8,
+        "mindestvorteil": 0.5
+      },
+      "startstellung": {
+        "art": "abbildung",
+        "nummer": "5.30"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false
+    },
+    {
+      "kennung": "mapleFalls.schachabend5",
+      "gegner": "mapleFalls.coachDelgado",
+      "farbe": "white",
+      "format": {
+        "art": "stellungsduell",
+        "zuege": 8,
+        "mindestvorteil": 0.5
+      },
+      "startstellung": {
+        "art": "abbildung",
+        "nummer": "11.12"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false
+    },
+    {
       "kennung": "wegCedarRiverton.testteam",
       "gegner": "wegCedarRiverton.testteam",
       "farbe": "white",

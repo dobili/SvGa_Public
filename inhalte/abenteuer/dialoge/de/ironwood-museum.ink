@@ -5,6 +5,7 @@
 // Szenen der Story-Bibel: 41 Der leere Umschlag (E4.3, Auflösung erst in Akt 3), 47 Erinnerung:
 // Die Zeitung von 1858 (Zugerraten Bird gegen Morphy, mit Schwarz).
 // Einstiege wie in orte.json: teague, postsack, vitrine, fund_glasfunke.
+// Nach dem Abspann, Abenteuer 4 „Die übrigen Säcke“ (Abschnitt am Ende der Datei).
 // Variablen: siegelStellungBestanden und erinnerungBirdBestanden setzt die Hülle (R42).
 
 EXTERNAL beginneAufgaben(runde)
@@ -26,9 +27,23 @@ VAR abschiedGesehen = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR ablauf = "szene"
+// Abenteuer 4 (docs/spiel/34_Nach_dem_Abspann.md): epilogGesehen setzt maple-falls-dachboden.ink,
+// ironwoodSaeckeSiegelBestanden die Hülle nach der Runde ironwood.saeckeSiegel; saeckeBegonnen,
+// saeckeBriefe und saeckeFertig diese Datei. Die Briefe stellen maple-falls-aussen.ink (Calloway),
+// cedar-creek-aussen.ink (Kettering) und herausforderer-4.ink (Opa Heinz) zu.
+VAR epilogGesehen = false
+VAR saeckeBegonnen = false
+VAR saeckeBriefe = false
+VAR saeckeFertig = false
+VAR ironwoodSaeckeSiegelBestanden = false
+VAR briefCallowayZugestellt = false
+VAR briefKetteringZugestellt = false
+VAR briefHeinzZugestellt = false
 
 === teague ===
 {not amplatz: -> teague_unterwegs}
+{epilogGesehen and not saeckeFertig: -> saecke}
+{saeckeFertig: -> saecke_danach}
 {teagueGetroffen:
     {~Die Standuhr stelle ich jeden Tag. Sie geht jeden Tag nach.|Joe spielt seit vierzig Jahren das Damengambit. Sag ihm nicht, dass ich das verraten habe.|Ein Siegel bricht man nicht. Man löst es.} #sprecher:teague #stimmung:laechelt
     -> END
@@ -44,6 +59,9 @@ Und das dort in der Ecke ist mein Kummer. #sprecher:teague #stimmung:nachdenklic
 
 === postsack ===
 {
+- saeckeFertig:
+    Zwei Säcke sind offen und sauber zugebunden. Der dritte trägt sein Siegel noch. #sprecher:erzaehler
+    -> END
 - umschlagGeoeffnet:
     Die Postsäcke liegen in der Ecke. Einer ist offen, Mr. Teague hat ihn sorgfältig wieder zugebunden. #sprecher:erzaehler
     -> END
@@ -186,4 +204,90 @@ Nimm dir Zeit, mein Kind. Das Siegel hat so lange gewartet, es wartet auch noch 
 === teague_unterwegs ===
 {ablauf == "nacht": In der Kantine steht Mr. Teague an der Theke, einen Becher Tee in der Hand, und erzählt von früher.|Mr. Teague sitzt draußen auf einer Bank, den Museumsschlüssel an einer Schnur um den Hals.} #sprecher:erzaehler
 Das Museum ist zu. Es hat ja nur geöffnet, wenn ich da bin. #sprecher:teague #stimmung:laechelt
+-> END
+
+// ---------------------------------------------------------------- Nach dem Abspann: die übrigen Säcke
+
+// Abenteuer 4 (docs/spiel/34_Nach_dem_Abspann.md): Mr. Teague will die Post von 1866 endlich
+// zustellen, an die Familien von heute. Quest ironwood.uebrigeSaecke: das Siegel des zweiten Sacks
+// lösen (Runde ironwood.saeckeSiegel, Spieß und Abzug, Kapitel 7), drei Briefe zustellen (Reihenfolge
+// frei, Ziele als Umwege in quests.json), zurück zu Mr. Teague: Dankschreiben an der Wand (Möbel mit
+// wenn saeckeFertig in szenen/ironwood-museum.json), Sanduhr und Siegelwachs. Der dritte Sack bleibt
+// zu, für das nächste Kind. Ambrose schweigt (Leitplanke 1); die Sanduhr liegt nur als Ding im Sack.
+=== saecke ===
+{
+- not saeckeBegonnen: -> saecke_beginn
+- not ironwoodSaeckeSiegelBestanden: -> saecke_siegel_angebot
+- briefCallowayZugestellt and briefKetteringZugestellt and briefHeinzZugestellt: -> saecke_ende
+- else: -> saecke_unterwegs
+}
+
+=== saecke_beginn ===
+~ saeckeBegonnen = true
+~ teagueGetroffen = true
+Mr. Teague zieht gerade seine Taschenuhr auf. Als er dich sieht, klappt er sie zu. #sprecher:erzaehler
+Du bist wiedergekommen. Ich habe es keinem gesagt, aber ich habe gewartet. #sprecher:teague #stimmung:laechelt
+Zwei Säcke sind noch versiegelt. Der Postmeister hat in jedes Wachs eine Stellung gedrückt. #sprecher:teague #stimmung:nachdenklich
+Der erste hatte eine Fesselung. Dieser hier hat etwas Gemeineres. #sprecher:teague #stimmung:nachdenklich
+Ins Wachs ist ein Turm gedrückt, der Schach gibt. Der König muss zur Seite, und dahinter steht der zweite Turm ohne Schutz. #sprecher:erzaehler #brett:turmspiess.1
+Ein Spieß. Vorne das Wertvolle, hinten das, was man eigentlich will. #sprecher:teague #stimmung:laechelt
+Ich will die Briefe zustellen. An die Familien von heute. Hundertsechzig Jahre Verspätung, das ist auch für die Post viel. #sprecher:teague #stimmung:laechelt
+-> saecke_siegel_angebot
+
+=== saecke_siegel_angebot ===
+Löst du es? Ich halte das Licht. #sprecher:teague #stimmung:laechelt
++ [Das Siegel lösen]
+    ~ beginneAufgaben("ironwood.saeckeSiegel")
+    -> END
++ [„Später.“]
+    Das Siegel hat lange gewartet. Ein paar Tage mehr schaden ihm nicht. #sprecher:teague #stimmung:laechelt
+    -> END
+
+// Rückmeldung nach der Runde (runden.json `danach`): nicht gelöst ein Satz und eine Wahl, gelöst
+// öffnet Mr. Teague den Sack und nennt die drei Empfänger (nächste Ziele).
+=== saecke_siegel_danach ===
+{ironwoodSaeckeSiegelBestanden: -> saecke_offen}
+Das Wachs hält noch. Mr. Teague dreht den Sack ein wenig zum Licht. #sprecher:erzaehler
++ [„Noch einmal.“]
+    ~ beginneAufgaben("ironwood.saeckeSiegel")
+    -> END
++ [„Später.“]
+    Nimm dir Zeit, mein Kind. Ich habe sie auch. #sprecher:teague #stimmung:laechelt
+    -> END
+
+=== saecke_offen ===
+~ saeckeBriefe = true
+Mr. Teague löst das Wachs mit dem Daumennagel. Im Sack liegen Rechnungen, Frachtbriefe und drei Briefe mit Adressen, die man noch lesen kann. #sprecher:erzaehler #klang:wachs
+Er hält sie einzeln ins Licht und liest vor. #sprecher:erzaehler
+„An Miss Hattie Calloway, Maple Falls.“ Da wohnt heute noch eine Calloway, gegenüber dem alten Whitlock-Haus. #sprecher:teague #stimmung:nachdenklich
+„An Mr. Amos Kettering, Landvermesser, Cedar Creek.“ In Cedar Creek fährt ein Kettering den Bus. #sprecher:teague #stimmung:nachdenklich
+„An den Schiffer der Margarethe, Lockport.“ Frag in Lockport am Südkai nach einem alten Schiffer. Die wissen, wem welcher Kahn gehörte. #sprecher:teague #stimmung:nachdenklich
+Er legt dir die drei Briefe in die Hand, als wären sie aus Glas. #sprecher:erzaehler
+Ich bin zu alt für die Bahn. Aber nicht zu alt zum Warten. #sprecher:teague #stimmung:laechelt
+-> END
+
+=== saecke_unterwegs ===
+Mr. Teague zählt an den Fingern ab, wer seinen Brief schon hat. #sprecher:erzaehler
+{not briefCallowayZugestellt: Miss Hattie Calloway, Maple Falls. Frag gegenüber dem alten Whitlock-Haus. #sprecher:teague #stimmung:nachdenklich}
+{not briefKetteringZugestellt: Der Landvermesser Kettering, Cedar Creek. Der Busfahrer dort heißt auch so. #sprecher:teague #stimmung:nachdenklich}
+{not briefHeinzZugestellt: Der Schiffer der Margarethe, Lockport. Frag am Südkai. #sprecher:teague #stimmung:nachdenklich}
+Ich warte hier. Das kann ich gut. #sprecher:teague #stimmung:laechelt
+-> END
+
+=== saecke_ende ===
+~ saeckeFertig = true
+Mr. Teague hört zu, als du von den drei Briefen erzählst. Bei der Kiste, die fehlt, muss er lachen. #sprecher:erzaehler
+Eine ganze Kiste Schachfiguren, unterwegs verloren gegangen. Der alte Postmeister hätte sich gefreut. #sprecher:teague #stimmung:lacht
+Gestern kam das hier. Mrs. Calloway hat es aufgesetzt, die anderen beiden haben unterschrieben. #sprecher:teague #stimmung:laechelt
+Er zeigt in den Nebenraum. Wo die alte Infotafel hing, soll der Rahmen hin: ein Brief von heute, drei Unterschriften, und unten „Danke für die Post.“ #sprecher:erzaehler
+Im zweiten Sack lag noch etwas, ganz unten, unter den Frachtbriefen. Eine Spielkarte mit einer Sanduhr, fast leer. #sprecher:erzaehler
+Wer weiß, was die in der Post wollte. Ich glaube, sie gehört zu dir. #sprecher:teague #stimmung:laechelt
+Er schiebt dir dazu einen Krümel rotes Wachs über das Pult. #sprecher:erzaehler
+~ gibFund("siegelwachs")
+Den letzten Sack stellt er zurück in die Ecke, das Siegel unberührt. #sprecher:erzaehler
+Den heben wir auf. Für das nächste Kind. #sprecher:teague #stimmung:laechelt
+-> END
+
+=== saecke_danach ===
+{~Das Dankschreiben hängt gerade. Ich prüfe es jeden Morgen, gleich nach der Standuhr.|Den dritten Sack mache ich nicht auf. Der wartet auf jemanden, der noch nicht weiß, dass er kommt.|Mrs. Calloway hat mir geschrieben. Sie verliert jetzt langsamer, sagt sie.} #sprecher:teague #stimmung:laechelt
 -> END

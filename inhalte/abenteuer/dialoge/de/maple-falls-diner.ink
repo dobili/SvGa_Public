@@ -15,6 +15,8 @@
 // der Runde `buchraetselGeloest` (auf Anhieb gelöst). Münzen je gelöstes Rätsel zahlt die App.
 // Einstieg „hector“. Die Figur steht noch auf keiner Karte; Figur, Stapel und Bilderrahmen
 // kommen mit den Karten. dinerAbendGesehen setzt maple-falls-wohnzimmer.ink.
+// E nach dem Abspann (Abenteuer 5 „Die Pacht“, Abschnitt am Ende der Datei): Schachabend für die
+//    Pacht; danach hängt das zweite gerahmte Tischset, und der Kakao geht aufs Haus.
 
 VAR held = "Du"
 VAR dinerAbendGesehen = false
@@ -27,11 +29,25 @@ VAR hectorGetroffen = false
 VAR abschiedGesehen = false
 VAR buchraetsel = -1
 VAR buchraetselGeloest = 0
+// Abenteuer 5 (docs/spiel/34_Nach_dem_Abspann.md): epilogGesehen setzt maple-falls-dachboden.ink,
+// die Ergebnisse von Runde mapleFalls.pachtSets und Simultan mapleFalls.schachabend die Hülle
+// (regeln/dialogvariablen.ts); pachtBegonnen und pachtFertig diese Datei.
+VAR epilogGesehen = false
+VAR pachtBegonnen = false
+VAR pachtFertig = false
+VAR mapleFallsPachtSetsBestanden = false
+VAR mapleFallsSchachabendBestanden = false
+VAR mapleFallsSchachabendVersucht = false
+VAR schachabendPunkte = 0
 
 EXTERNAL beginneAufgaben(runde)
+EXTERNAL beginneSimultan(kennung)
+EXTERNAL gibFund(kennung)
 
 === hector ===
 {
+- epilogGesehen and not pachtFertig: -> pacht
+- pachtFertig: -> hector_e
 - nadelIronwood > 0: -> hector_d
 - endeAkt1Gesehen: -> hector_c
 - nadelMapleFalls > 0 and dinerAbendGesehen: -> hector_b
@@ -135,3 +151,103 @@ An denen häng ich. Schaust du mal drauf? #sprecher:hector #stimmung:nachdenklic
     Siehst du? Die sind gemein. Die bleiben liegen, bis du wiederkommst. #sprecher:hector #stimmung:laechelt
 }
 -> END
+
+// ---------------------------------------------------------------- Nach dem Abspann: die Pacht
+
+// Abenteuer 5 (docs/spiel/34_Nach_dem_Abspann.md): Der Mann im Anzug kam wegen der Pacht. Der
+// Eigentümer ist alt und will verkaufen, eine Burgerkette hat geboten. Maple Falls macht einen
+// Schachabend. Quest mapleFalls.pacht: drei Tischsets fürs Plakat (Runde mapleFalls.pachtSets, Matt
+// in zwei und Mattbilder, Kapitel 7), Simultan gegen fünf Bekannte (mapleFalls.schachabend,
+// mindestens 3 von 5), Hector zählt die Dose. Danach hängt das zweite gerahmte Tischset statt des
+// Pflanzenbilds (Möbel mit wenn pachtFertig in szenen/maple-falls-diner-tischset.json).
+// Ohne Buch spielbar (Chessfare allein): Motivaufgaben und Abbildungen, keine Buchrätsel.
+// Ambrose schweigt (Leitplanke 1).
+=== pacht ===
+{
+- not pachtBegonnen: -> pacht_beginn
+- not mapleFallsPachtSetsBestanden: -> pacht_sets_angebot
+- mapleFallsSchachabendBestanden: -> pacht_ende
+- mapleFallsSchachabendVersucht: -> pacht_abend_nochmal
+- else: -> pacht_abend_angebot
+}
+
+=== pacht_beginn ===
+~ pachtBegonnen = true
+~ hectorGetroffen = true
+Hector wischt die Theke. Neben der Kasse klebt ein Zettel, mit Kuli geschrieben. #sprecher:erzaehler
+„Schachabend im Diner. Wer gegen {held} verliert, zahlt einen Dollar in die Dose. Wer gewinnt, zwei.“ #sprecher:erzaehler
+Du hast's gelesen. Dann muss ich's nicht erklären. #sprecher:hector #stimmung:laechelt
+* [„Ist es wegen der Pacht?“]
+- Der Mann im Anzug kam wegen des Hauses. Der Eigentümer ist alt und will verkaufen. Eine Burgerkette hat geboten. #sprecher:hector #stimmung:nachdenklich
+Niemand ist böse. Ich hab nur das Geld nicht. #sprecher:hector #stimmung:nachdenklich
+Mrs. Calloway sagt: Wer gewinnt, ist froh genug, um zu zahlen. Und wer verliert, bleibt und bestellt noch was. #sprecher:hector #stimmung:lacht
+Aufs Plakat kommen drei Tischsets, an denen ich seit Wochen hänge. Aber erst musst du sie lösen. Sonst steht da was Falsches. #sprecher:hector #stimmung:laechelt
+-> pacht_sets_angebot
+
+=== pacht_sets_angebot ===
+Hector legt drei Tischsets auf die Theke. Auf jedem ist ein Matt mit Kuli eingekreist. #sprecher:erzaehler #schwenk:hector
++ [Die Tischsets lösen]
+    ~ beginneAufgaben("mapleFalls.pachtSets")
+    -> END
++ [„Später.“]
+    Die laufen nicht weg. Die Pacht leider auch nicht. #sprecher:hector #stimmung:lacht
+    -> END
+
+// Rückmeldung nach der Runde (runden.json `danach`): nicht gelöst ein Satz und eine Wahl, gelöst
+// hängen die Sets aus, und Hector nennt das nächste Ziel (wieder zu ihm an die Theke).
+=== pacht_sets_danach ===
+{mapleFallsPachtSetsBestanden: -> pacht_sets_geloest}
+Hector dreht die Sets zu sich und kratzt sich am Kopf. #sprecher:erzaehler #schwenk:hector
+Siehst du? Gemein. Genau die richtigen fürs Plakat. #sprecher:hector #stimmung:laechelt
++ [„Noch einmal.“]
+    ~ beginneAufgaben("mapleFalls.pachtSets")
+    -> END
++ [„Später.“]
+    -> END
+
+=== pacht_sets_geloest ===
+Hector heftet die drei Sets an die Pinnwand und schreibt darüber: „Schachabend. Heute.“ #sprecher:erzaehler #schwenk:hector
+Ich ruf ein paar Leute an. Deine Mutter, Juno, Sam, Mr. Abernathy und die Trainerin. #sprecher:hector #stimmung:froh
+Komm wieder zu mir an die Theke, wenn du so weit bist. #sprecher:hector #stimmung:froh
+-> END
+
+=== pacht_abend_angebot ===
+Am Abend ist das Diner voll. An fünf Tischen stehen Bretter, neben der Kasse eine leere Kaffeedose mit Schlitz im Deckel. #sprecher:erzaehler #uhr:abend
+Fünf Bretter, fünf Gegner. Du gehst von Tisch zu Tisch, und an jedem steht schon eine Stellung, in der du besser stehst. #sprecher:hector #stimmung:froh
+Drei Siege, und die Leute bleiben bis zum Schluss. Wer bleibt, bestellt. Hab ich ausgerechnet. Ungefähr. #sprecher:hector #stimmung:lacht
++ [Den Schachabend beginnen]
+    ~ beginneSimultan("mapleFalls.schachabend")
+    -> END
++ [„Gleich.“]
+    Die Leute bestellen solange. Das hilft auch. #sprecher:hector #stimmung:lacht
+    -> END
+
+// Rückmeldung nach dem Simultan (die App öffnet den Dialog wieder, der Verteiler pacht kommt
+// hierher): Punkte unter drei, ein Satz je Ergebnis und eine Wahl.
+=== pacht_abend_nochmal ===
+{schachabendPunkte >= 2: Knapp. Die Dose klingelt, aber die ersten sind schon gegangen.|Die Leute haben nett gezahlt und sind früh gegangen. Das reicht nicht.} #sprecher:hector #stimmung:nachdenklich
+Noch eine Runde? Die Bretter stehen noch, und der Kaffee ist frisch. #sprecher:hector #stimmung:laechelt
++ [Noch eine Runde]
+    ~ beginneSimultan("mapleFalls.schachabend")
+    -> END
++ [„Später.“]
+    Ich lass die Bretter stehen. #sprecher:hector #stimmung:laechelt
+    -> END
+
+=== pacht_ende ===
+{pachtFertig: -> END}
+~ pachtFertig = true
+Nach dem letzten Brett klatscht das ganze Diner. Hector schüttet die Dose auf die Theke und zählt, zweimal. #sprecher:erzaehler #schwenk:hector
+{schachabendPunkte >= 4:Du hast fast alle geschlagen, und sie haben trotzdem gezahlt. Doppelt, die meisten.|Drei Siege. Genau wie ausgerechnet.} #sprecher:hector #stimmung:froh
+Mit dem, was heute bestellt wurde, zahl ich die Pacht für ein Jahr im Voraus. Knapp. Aber es reicht. #sprecher:hector #stimmung:froh
+Und der Eigentümer hat angerufen. Er hat von dem Abend gehört. Er verkauft nicht, solange hier jemand Schach spielt. #sprecher:hector #stimmung:laechelt
+Hector nimmt das Bild mit der Pflanze von der Wand und hängt einen zweiten Rahmen hin. Darin ein Tischset, auf dem ein Pfeil eingezeichnet ist. #sprecher:erzaehler
+Das hier hab ich selbst gelöst. Erst die Dame, dann der Turm. Und dann stand er da. #sprecher:hector #stimmung:froh #brett:anastasia
+Er drückt dir ein frisches Tischset in die Hand. Oben steht: „Maple Falls Schachabend, Nr. 1“. #sprecher:erzaehler
+~ gibFund("tischsetNr1")
+Und dein Kakao geht ab jetzt aufs Haus. Für immer. Oder bis zur nächsten Pacht. #sprecher:hector #stimmung:lacht
+-> END
+
+=== hector_e ===
+{~Kakao? Geht aufs Haus, hab ich versprochen.|Nächsten Monat wieder Schachabend. Die Leute fragen schon.|Das zweite Set hängt gerade. Ich hab's mit der Wasserwaage gemacht.} #sprecher:hector #stimmung:froh
+-> hector_sets

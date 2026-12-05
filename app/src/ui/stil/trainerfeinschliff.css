@@ -162,3 +162,25 @@
   gap: calc(var(--raster) / 2);
   margin-top: calc(var(--raster) / 2);
 }
+
+/* Blindschach-Trainer: richtige Antwort grün umrandet, falsche Wahl rot; die Uhr der Merkzeit. */
+.blind-wahl .chip.blind-richtig {
+  border-color: var(--gruen-text);
+  color: var(--gruen-text);
+  font-weight: 700;
+}
+
+.blind-wahl .chip.blind-falsch {
+  border-color: var(--rot-text);
+  color: var(--rot-text);
+  text-decoration: line-through;
+}
+
+.blind-frage {
+  display: grid;
+  gap: 6px;
+}
+
+.blind-uhr {
+  font-variant-numeric: tabular-nums;
+}

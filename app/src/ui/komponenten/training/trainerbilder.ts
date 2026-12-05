@@ -103,6 +103,11 @@ export const TRAINERBILDER: Readonly<Partial<Record<TrainerKennung, Trainerbild>
     fen: "rnbqkb1r/pppp1ppp/5n2/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 2 3",
     markierungen: [pfeil("f6", "e4", "rot"), feld("e4", "rot")],
   },
+  // Blindschach: nur zwei Felder auf dem leeren Brett, eine Diagonale im Kopf.
+  blindschach: {
+    fen: "8/8/8/8/8/8/8/8 w - - 0 1",
+    markierungen: [feld("c1"), feld("h6"), pfeil("c1", "h6", "grau")],
+  },
   denkroutine: {
     fen: ITALIENISCH,
     markierungen: [pfeil("g8", "f6"), pfeil("f8", "c5"), pfeil("f3", "e5", "grau")],

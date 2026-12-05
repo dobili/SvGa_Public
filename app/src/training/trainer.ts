@@ -35,7 +35,8 @@ export type TrainerKennung =
   | "dreissigMinuten"
   | "kurzplaene"
   | "fehlerdatenbank"
-  | "denkroutine";
+  | "denkroutine"
+  | "blindschach";
 
 /** Reihenfolge wie in der Tabelle in Pflichtenheft 7. */
 export const TRAINER: readonly Trainer[] = [
@@ -57,6 +58,9 @@ export const TRAINER: readonly Trainer[] = [
   { kennung: "kurzplaene", kapitel: [12], stufe: 3, fertig: true },
   { kennung: "fehlerdatenbank", kapitel: [12], stufe: 3, fertig: true },
   { kennung: "denkroutine", kapitel: [12], stufe: 3, fertig: true },
+  // Blindschach (freigegeben vom Autor, 12/2026): eine Trainingsform wie die übrigen aus
+  // Kapitel 12; Felder (Kapitel 0) und Taktik (Kapitel 7) sind ihr Stoff.
+  { kennung: "blindschach", kapitel: [12], stufe: 3, fertig: true },
 ];
 
 /**

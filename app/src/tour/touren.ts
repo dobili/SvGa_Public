@@ -253,6 +253,12 @@ export const TOUREN: Readonly<Record<TourKennung, Tour>> = {
     ziel("fehler-neu", "tour.trainer.fehlerdatenbank.neu"),
     ziel("fehler-eintraege", "tour.trainer.fehlerdatenbank.eintraege"),
   ]),
+  "trainer.blindschach": tour("trainer.blindschach.name", [
+    ANFANG,
+    ziel("trainer-wahl", "tour.trainer.blindschach.wahl"),
+    mitte("tour.trainer.blindschach.merken"),
+    ...RUNDE,
+  ]),
   "trainer.denkroutine": tour("trainer.denkroutine.name", [
     ANFANG,
     mitte("tour.trainer.denkroutine.minute"),

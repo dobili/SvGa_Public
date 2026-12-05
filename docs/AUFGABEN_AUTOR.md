@@ -90,11 +90,7 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 - [ ] N2977. **Wochenrückblick (0.3.118, A):** Spiel zwei, drei Partien mit Patzern. Unter
       „Heute“ zeigt die Wochenkarte den Reiter „Schwächen“: „in X von Y Partien“, Fundstelle,
       „Üben“ öffnet den passenden Trainer, danach Haken „geübt“.
-- [ ] N2976. **Bild wackelt beim Laufen (0.3.117):** Lauf in Cedar Creek lange die Straße nach
-      rechts, so dass die Kamera vorauseilt, und bleib dann stehen. Ruht das Bild jetzt? Ursache
-      vermutlich: Der größere Abstand oben (iOS 26) lag auf einem Bruchteil eines Pixels (86,8),
-      iOS rastete die bewegte Leinwand dann in jedem Bild anders ein. Er ist jetzt auf ganze
-      Pixel gerundet. Wackelt es noch, bitte kurz melden, dann messe ich weiter.
+
 - [ ] N2975. **Buchrätsel bei Hector (0.3.116):** Hat das Buch fällige Wiederholungsaufgaben,
       bietet Hector im Diner seine Tischsets damit an (bis zu 3 Rätsel, je 5 Münzen). Ohne
       fällige Aufgaben oder in Chessfare allein bietet er nichts davon an. Prüfen: Taucht das

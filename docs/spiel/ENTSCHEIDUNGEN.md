@@ -2013,3 +2013,11 @@ spielt an ihrem Kreidebrett statt am Parkbrett, Pruitt gibt den Auftrag im Saloo
 wiederverwendet (Kreide, Logbuch 1866, Zahnrad als Rechenschieber), Caleb mit dem Porträt des
 Zeitungsjungen. Gesamtsimulation: Ein Herausforderer, den der Spieler schon getroffen hat, wird
 wieder angesprochen, wenn er Ziel des laufenden Schritts einer Quest ist (Nora).
+
+### N2976 Bild wackelt beim Laufen: behoben (Bestätigung des Autors, 5.12.2026)
+
+Seit 0.3.101 lag das Spielbild auf 1,4 × Leistenhöhe, also einem Bruchteil eines Pixels; iOS
+rastete die bewegte Leinwand in jedem Bild anders ein. 0.3.117 rundet `--sicher-oben` mit
+round(up, …, 1px). Der Autor bestätigt: Das Ruckeln ist weg. Regel für später: Abstände, die
+Leinwand oder Brett verschieben, immer auf ganze Pixel runden.
+

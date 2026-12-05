@@ -1975,3 +1975,20 @@ steht der Gegner oben bei den Aufgaben mit Pfeilknopf. Statt der Anschlagtafel i
 nur Dialogvariablen (`tagesgegnerSiegAm`, `tagesgegnerGemeldet`, `tagesgegnerVertagt` u. a.), kein
 neues Feld; alte Stände laden unverändert. Neue Ink-Funktion `beginneTagespartie()`; die Partie hat
 keine Begegnung in begegnungen.json (Kennung `tagesgegner.<gegner>`, Rückweg in regeln/rueckweg.ts).
+
+5.12.2026, Auftrag F (Version beim Zusammenführen): Fällige Buchrätsel im Spiel. Hector legt im
+Diner von Maple Falls ab dem zweiten Gespräch ein Tischset hin, auf dem die fälligen
+Wiederholungskarten des Taktiktrainers stehen (Runde `mapleFalls.hectorSets`, `buchraetsel` in
+runden.json, bis zu 3 Rätsel, älteste zuerst über training/buchraetsel.ts). Wertung wie mit dem
+App-Chat vereinbart: Richtig beim ersten Versuch und ohne Hilfe zählt in der Wiederholung als
+„richtig“ (werteBuchraetselRichtig der Buch-App, beantworte mit „richtig“); ein
+Fehlversuch oder „Lösung zeigen“ wertet nichts, die Karte bleibt fällig. Dafür reicht die Runde
+der Taktikaufgabe einen eigenen Rückruf herein (KartenwertungKontext in ui/trainer/imSpiel.ts),
+sonst schriebe der Trainer „falsch“ in die Karte. Belohnung: 5 Münzen je gelöstes Rätsel, jedes
+Mal, weil eine gelöste Karte erst nach Tagen wieder fällig wird; die Ergebniskarte zeigt „gelöst
+und Münzen“ statt Bestehen und keine leichtere Runde. Die App setzt beim Ansprechen die
+Dialogvariable `buchraetsel` (Zahl der fälligen, 0 nichts fällig, −1 ohne Buch) und nach der
+Runde `buchraetselGeloest`. In Chessfare allein ist sie −1: Hector erwähnt die Sets nicht, nichts
+wird geladen oder geschrieben. Ist nichts fällig, sagt er: „Die Sets von dieser Woche hast du mir
+alle gelöst. Neue kommen bald.“ Die Gesamtsimulation kennt kein Buch und läuft wie Chessfare
+allein. Eine unterbrochene Buchrätselrunde beginnt neu (gelöste Karten sind nicht mehr fällig).

@@ -57,6 +57,9 @@ function ergebnisvariablen(art, kennung) {
     kurz + "Punkte",
     kurz + "Versucht",
     ort + gross(kurz) + "Versucht",
+    // Buchrätsel (Auftrag F, regeln/buchraetsel.ts): Zahl der auf Anhieb gelösten, nur nach
+    // Runden mit `buchraetsel` gesetzt.
+    "buchraetselGeloest",
   ];
 }
 

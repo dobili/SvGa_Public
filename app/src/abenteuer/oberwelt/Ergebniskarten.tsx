@@ -9,6 +9,7 @@
  * Abhängigkeiten: texte/texte.ts, schnittstelle/partie.ts, regeln/rueckweg.ts.
  */
 import { noetigePunkte, punktetext } from "../regeln/aufgaben";
+import { MUENZEN_JE_BUCHRAETSEL } from "../regeln/buchraetsel";
 import type { Rundenrueckweg } from "../regeln/rueckweg";
 import type { Aufgabenauftrag } from "../schnittstelle/aufgaben";
 import type { Kipppunkt, Nadelstufe, Partieergebnis } from "../schnittstelle/partie";
@@ -90,19 +91,27 @@ export function Rundenergebniskarte(props: {
   readonly beiWeiter: () => void;
 }) {
   const e = props.ergebnis;
+  // Buchrätsel (Auftrag F): kein Bestehen und keine leichtere Runde, nur gelöst und Münzen.
+  const buch = e.auftrag.buchraetsel === true;
   return (
     <section className="abenteuer-ergebnis" role="status" data-testid="abenteuer-rundenergebnis">
       <p>
         <strong>
-          {tSpiel(e.bestanden ? "aufgaben.bestanden" : "aufgaben.nichtBestanden", {
-            punkte: punktetext(e.punkte),
-            moeglich: e.moeglich,
-            noetig: punktetext(noetigePunkte(e.moeglich)),
-          })}
+          {buch
+            ? tSpiel("aufgaben.buchraetsel", {
+                richtig: e.punkte,
+                moeglich: e.moeglich,
+                muenzen: e.punkte * MUENZEN_JE_BUCHRAETSEL,
+              })
+            : tSpiel(e.bestanden ? "aufgaben.bestanden" : "aufgaben.nichtBestanden", {
+                punkte: punktetext(e.punkte),
+                moeglich: e.moeglich,
+                noetig: punktetext(noetigePunkte(e.moeglich)),
+              })}
         </strong>
       </p>
       {e.reiheGeschafft && <p>{tSpiel("aufgaben.reiheBestanden", { club: props.club })}</p>}
-      {!e.bestanden && (
+      {!e.bestanden && !buch && (
         <button
           type="button"
           className="knopf-haupt"
@@ -114,7 +123,7 @@ export function Rundenergebniskarte(props: {
       )}
       <button
         type="button"
-        className={e.bestanden ? "knopf-haupt" : "knopf-zweit"}
+        className={e.bestanden || buch ? "knopf-haupt" : "knopf-zweit"}
         onClick={props.beiWeiter}
       >
         {tSpiel("ergebnis.weiter")}

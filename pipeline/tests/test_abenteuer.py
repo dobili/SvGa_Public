@@ -223,7 +223,8 @@ def test_querverweise_stimmen():
         fremd = set(runde["buchuebungen"]) - erlaubt
         if fremd:
             fehler.append(f"{runde['kennung']}: Buchübungen {sorted(fremd)} nicht beim Club")
-        if not runde["themen"] and not runde["buchuebungen"]:
+        # Buchrätsel (Auftrag F) stellen fällige Wiederholungskarten statt Themen und Übungen.
+        if not runde["themen"] and not runde["buchuebungen"] and not runde.get("buchraetsel"):
             fehler.append(f"{runde['kennung']}: weder Themen noch Buchübungen")
     for quest in quests:
         for schritt in quest["schritte"]:

@@ -16,6 +16,7 @@ import type { Nadelstufe, Partieergebnis } from "../schnittstelle/partie";
 import type { Abenteuerstand, Clubstand } from "../schnittstelle/spielstand";
 import { mitRundenergebnis, reiheBestanden, wertung } from "./aufgaben";
 import { variablenNachNadel, variablenNachPartie, variablenNachRunde } from "./dialogvariablen";
+import { BUCHRAETSEL_GELOEST, buchraetselMuenzen } from "./buchraetsel";
 import { besteNadel, clubnadel } from "./karten";
 import { herausfordererMuenzen } from "./herausforderer";
 import { MUENZEN, strassensiegMuenzen } from "./muenzen";
@@ -154,7 +155,22 @@ export interface Rundenrueckweg {
 }
 
 /**
- * Der Spielstand nach einer Aufgabenrunde: Rundenstand fortschreiben, Aufgabenreihe des Clubs
+ * Münzen einer Aufgabenrunde (G1): jede bestandene Runde einmal, auch nach einem Fehlversuch;
+ * Buchrätsel (Auftrag F) je richtige Antwort, jedes Mal (regeln/buchraetsel.ts).
+ */
+function rundenmuenzen(
+  stand: Abenteuerstand,
+  auftrag: Aufgabenauftrag,
+  ergebnis: Aufgabenergebnis,
+  bestanden: boolean,
+): number {
+  if (auftrag.buchraetsel) return buchraetselMuenzen(ergebnis.ergebnisse);
+  const schon = stand.runden.find((x) => x.kennung === auftrag.runde)?.bestanden ?? false;
+  return bestanden && !schon ? MUENZEN.rundeBestanden : 0;
+}
+
+/**
+ * Der Spielstand nach einer Aufgabenrunde:Rundenstand fortschreiben, Aufgabenreihe des Clubs
  * setzen, wenn alle Reihenblöcke bestanden sind, Dialogvariable, laufende Runde gelöscht.
  */
 export function standNachRunde(
@@ -181,15 +197,11 @@ export function standNachRunde(
       ...stand,
       runden,
       clubs,
-      // Münzen (G1): jede bestandene Runde, auch Wiederholungen nach einem Fehlversuch nur einmal.
-      muenzen:
-        stand.muenzen +
-        (w.bestanden && !stand.runden.find((x) => x.kennung === auftrag.runde)?.bestanden
-          ? MUENZEN.rundeBestanden
-          : 0),
+      muenzen: stand.muenzen + rundenmuenzen(stand, auftrag, ergebnis, w.bestanden),
       dialogvariablen: {
         ...stand.dialogvariablen,
         ...variablenNachRunde(auftrag.runde, w.bestanden),
+        ...(auftrag.buchraetsel ? { [BUCHRAETSEL_GELOEST]: w.punkte } : {}),
       },
       laufendeAufgaben: null,
       aufgabenergebnis: null,

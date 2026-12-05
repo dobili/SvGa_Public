@@ -273,5 +273,6 @@ export function auftragFuerRunde(
     ...(r.figur ? { figur: r.figur } : {}),
     ...(r.erinnerung ? { erinnerung: r.erinnerung } : {}),
     ...(r.kulisse ? { kulisse: r.kulisse } : {}),
+    ...(r.buchraetsel ? { buchraetsel: true } : {}),
   };
 }

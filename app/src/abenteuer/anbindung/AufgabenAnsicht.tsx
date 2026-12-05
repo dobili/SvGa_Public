@@ -20,6 +20,9 @@
  * Seit docs/spiel/30 ohne weiße Trainerkarte: Aufgabe auf Pergament, Rückmeldung als Sprechblase,
  * Fortschritt als Figurenreihe (anbindung/Raetselanzeige.tsx, raetsel.css); quer steht das Brett
  * links in voller Höhe (huellenlage.css).
+ * Buchrätsel (Auftrag F, `buchraetsel` im Auftrag): statt Buchübungen und Themen die fälligen
+ * Wiederholungskarten des Lesers (anbindung/buchraetsel.ts); die Karte wertet nur „richtig auf
+ * Anhieb“ (KartenwertungKontext), ein Fehlversuch wertet nichts.
  * Sonderfall: Taktikaufgaben melden nur richtig oder falsch; „mit Hilfe“ (halber Punkt) bleibt
  * den Buchübungen der App vorbehalten und kommt hier noch nicht vor.
  */
@@ -32,6 +35,7 @@ import type { Antwortergebnis } from "../../training/wiederholung";
 import { useDaten } from "../../ui/komponenten/bausteine/useDaten";
 import {
   HinweisKontext,
+  KartenwertungKontext,
   LoesungGezeigtKontext,
   OhneMentorKontext,
   SpielanzeigeKontext,
@@ -49,6 +53,7 @@ import { useZurWelt } from "./zurWelt";
 import { ambroseNichtDa } from "../regeln/abwesenheit";
 import { tSpiel } from "../texte/texte";
 import { useAbenteuerstand } from "./dienste";
+import { buchraetselaufgaben, useBuchraetsel, werteBuchraetsel } from "./buchraetsel";
 import { ErinnerungsRunde } from "./ErinnerungsRunde";
 import { Huelle } from "./Huelle";
 import { Kulisse } from "./Kulisse";
@@ -227,18 +232,25 @@ export function AufgabenAnsicht({ wert }: { readonly wert: string | null }) {
   const [auftrag] = useState(() =>
     stand?.laufendeAufgaben?.kennung === wert ? stand.laufendeAufgaben : null,
   );
+  // Buchrätsel beginnen immer neu: Gelöste Karten sind nicht mehr fällig, die Liste ändert sich.
   const [bisher] = useState(() =>
-    stand?.aufgabenzwischenstand?.kennung === wert ? stand.aufgabenzwischenstand : null,
+    stand?.aufgabenzwischenstand?.kennung === wert && !auftrag?.buchraetsel
+      ? stand.aufgabenzwischenstand
+      : null,
   );
   const taktik = useDaten(ladeTaktik, "trainer-taktik");
   const zusaetze = useDaten(ladeZusatzaufgaben, "zusatzaufgaben");
   const fallen = useDaten(ladeFallen, "trainer-falle");
   const strukturen = useDaten(ladeStrukturen, "trainer-struktur");
   const endspiele = useDaten(ladeEndspiele, "trainer-endspiel");
+  // Fällige Wiederholungskarten des Buches (Auftrag F, anbindung/buchraetsel.ts).
+  const buchraetsel = useBuchraetsel(auftrag);
   // Brett des Ortes der Runde, Erinnerungen in Sepia (docs/spiel/30, Abschnitt 5).
   useAbenteuerBrettstil(rundenBrettquelle(auftrag));
   const aufgaben = useMemo(() => {
     if (!auftrag || taktik.art !== "fertig" || zusaetze.art !== "fertig") return null;
+    if (auftrag.buchraetsel)
+      return buchraetsel ? buchraetselaufgaben(buchraetsel, taktik.wert.aufgaben) : null;
     if (fallen.art === "laedt" || strukturen.art === "laedt" || endspiele.art === "laedt")
       return null;
     // Fehlen die Daten eines Trainers, fallen nur seine Themen weg (wie unbekannte Themen).
@@ -251,7 +263,7 @@ export function AufgabenAnsicht({ wert }: { readonly wert: string | null }) {
     };
     const zufall = zufallDerRunde(auftrag.kennung);
     return rundenaufgaben(auftrag, taktik.wert.aufgaben, zusaetze.wert, zufall, weitere);
-  }, [auftrag, taktik, zusaetze, fallen, strukturen, endspiele]);
+  }, [auftrag, taktik, zusaetze, fallen, strukturen, endspiele, buchraetsel]);
   const beiEnde = (ergebnisse: readonly Antwortergebnis[], sekunden: number) => {
     if (!auftrag) return;
     void aendere((d) => ({
@@ -322,20 +334,26 @@ export function AufgabenAnsicht({ wert }: { readonly wert: string | null }) {
             )}
           {auftrag && !auftrag.erinnerung && aufgaben && aufgaben.length === 0 && (
             <section className="karte">
-              <p className="hinweis">{t("trainer.keineAufgaben")}</p>
+              <p className="hinweis">
+                {auftrag.buchraetsel
+                  ? tSpiel("aufgaben.buchraetselKeine")
+                  : t("trainer.keineAufgaben")}
+              </p>
               <ZurueckKnopf />
             </section>
           )}
           {auftrag && !auftrag.erinnerung && aufgaben && aufgaben.length > 0 && (
-            <Runde
-              aufgaben={aufgaben}
-              massstab={endspiele.art === "fertig" ? endspiele.wert.massstab : null}
-              beiEnde={beiEnde}
-              steller={auftrag.steller}
-              kennung={auftrag.kennung}
-              bisher={bisher}
-              beiAntwort={sichereZwischenstand}
-            />
+            <KartenwertungKontext value={auftrag.buchraetsel ? werteBuchraetsel : null}>
+              <Runde
+                aufgaben={aufgaben}
+                massstab={endspiele.art === "fertig" ? endspiele.wert.massstab : null}
+                beiEnde={beiEnde}
+                steller={auftrag.steller}
+                kennung={auftrag.kennung}
+                bisher={bisher}
+                beiAntwort={sichereZwischenstand}
+              />
+            </KartenwertungKontext>
           )}
         </Huelle>
       </OhneMentorKontext>

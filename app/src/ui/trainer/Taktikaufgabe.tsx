@@ -41,7 +41,13 @@ import { Falschzugmeldung } from "./Falschzugmeldung";
 import { falschzugpfeile, useFalschzug } from "./useFalschzug";
 import { useVorzug } from "./useVorzug";
 import { Warnhinweis } from "./Warnhinweis";
-import { useHinweismeldung, useHinweistext, useImSpiel, useLoesungGezeigtmeldung } from "./imSpiel";
+import {
+  useHinweismeldung,
+  useHinweistext,
+  useImSpiel,
+  useKartenwertung,
+  useLoesungGezeigtmeldung,
+} from "./imSpiel";
 import { loesungspfeile } from "./loesungspfeile";
 import { Loesungshinweis, Teilzuglob } from "./taktikImSpiel";
 
@@ -220,6 +226,16 @@ export function Taktikaufgabe({
   const fertig = runde.ergebnis !== null;
   // Gamifizierung G1: Grundmotiv als Thema (Zusatzaufgaben ohne Grundmotiv zählen nicht).
   const thema = aufgabe.motiv ? themaTaktik(aufgabe.motiv) : null;
+  // Buchrätsel im Spiel (Auftrag F): Die Runde wertet die Karte selbst (imSpiel.ts).
+  const kartenwertung = useKartenwertung();
+  const melde = (richtig: boolean) => {
+    if (!kartenwertung) {
+      antworteMitKarte(runde, "taktik", aufgabe.id, richtig, thema);
+    } else if (runde.ergebnis === null) {
+      runde.beantworte(richtig);
+      kartenwertung(aufgabe.id, richtig);
+    }
+  };
   const spiele = (von: string, nach: string, umwandlung?: Rolle) => {
     if (!zugaufgabe || fertig || !vorgespielt) return "ungueltig" as const;
     const versuch = spieleZug(fen, von, nach, umwandlung);
@@ -233,8 +249,7 @@ export function Taktikaufgabe({
     }
     const neu = [...zuege, versuch.san, ...(pruefung.antwort ? [pruefung.antwort] : [])];
     setzeZuege(neu);
-    if (pruefung.art === "geloest")
-      antworteMitKarte(runde, "taktik", aufgabe.id, !fehler && stufe === 0, thema);
+    if (pruefung.art === "geloest") melde(!fehler && stufe === 0);
     return "gespielt" as const;
   };
   const zeigeLoesung = () => {
@@ -243,7 +258,7 @@ export function Taktikaufgabe({
     // Im Spiel bleibt die Stellung stehen, die Lösung kommt als Pfeile (loesungspfeile).
     if (!imSpiel) setzeZuege(zugaufgabe?.linien[0] ?? []);
     meldeLoesungGezeigt?.();
-    antworteMitKarte(runde, "taktik", aufgabe.id, false, thema);
+    melde(false);
   };
   const bedienung = useBrettbedienung(
     { fen, spiele },

@@ -83,3 +83,20 @@ export const LoesungGezeigtKontext = createContext<(() => void) | null>(null);
 export function useLoesungGezeigtmeldung(): (() => void) | null {
   return useContext(LoesungGezeigtKontext);
 }
+
+/** Rückruf einer eigenen Kartenwertung: Kennung der Aufgabe, richtig ohne Fehler und Hilfe. */
+export type Kartenwertung = (aufgabe: string, richtig: boolean) => void;
+
+/**
+ * Eigene Wertung der Wiederholungskarte (Auftrag F, 5.12.2026: fällige Buchrätsel im Spiel): Die
+ * Runde des Abenteuers reicht hier einen Rückruf herein, der statt antworteMitKarte
+ * (kartenantwort.ts) entscheidet, was in der Karte landet. Am Rätselbrett zählt nur „richtig beim
+ * ersten Versuch ohne Hilfe“; ein Fehlversuch wertet nichts, die Karte bleibt fällig. Ohne
+ * Rückruf (null: Buch-App und alle übrigen Runden) wertet der Trainer selbst.
+ */
+export const KartenwertungKontext = createContext<Kartenwertung | null>(null);
+
+/** Der Rückruf der eigenen Kartenwertung oder null (dann wertet der Trainer selbst). */
+export function useKartenwertung(): Kartenwertung | null {
+  return useContext(KartenwertungKontext);
+}

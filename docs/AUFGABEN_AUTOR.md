@@ -57,6 +57,15 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 - [ ] N2967. **Analyse-Werkzeuge (0.3.110, Schach-App):** Abb. 2.25, 7.26 und 12.3 mit den
       Werkzeugen ansehen: In 2.25 gewinnt …Sxe4 einen Bauern, in 7.26 erscheint e8=S+, in 12.3
       gilt exf6+ als Schach (Abzug durch Schlagen en passant).
+- [ ] N2976. **Bild wackelt beim Laufen (0.3.117):** Lauf in Cedar Creek lange die Straße nach
+      rechts, so dass die Kamera vorauseilt, und bleib dann stehen. Ruht das Bild jetzt? Ursache
+      vermutlich: Der größere Abstand oben (iOS 26) lag auf einem Bruchteil eines Pixels (86,8),
+      iOS rastete die bewegte Leinwand dann in jedem Bild anders ein. Er ist jetzt auf ganze
+      Pixel gerundet. Wackelt es noch, bitte kurz melden, dann messe ich weiter.
+- [ ] N2975. **Buchrätsel bei Hector (0.3.116):** Hat das Buch fällige Wiederholungsaufgaben,
+      bietet Hector im Diner seine Tischsets damit an (bis zu 3 Rätsel, je 5 Münzen). Ohne
+      fällige Aufgaben oder in Chessfare allein bietet er nichts davon an. Prüfen: Taucht das
+      Angebot auf, zählt die gelöste Aufgabe auch in der Wiederholung der App?
 - [ ] N2974. **Gegner des Tages (0.3.115):** Nach dem Abschied von Ambrose fordert dich jeden Tag
       ein anderer bekannter Gegner heraus (15 im Wechsel, etwa Delgado, Skater Jo, Dr. Lin, Rosa).
       Nach dem Epilog meldet ein Brief im Tagebuch, wer heute dran ist, und der Zielpfeil zeigt

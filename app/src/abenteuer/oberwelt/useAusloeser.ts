@@ -17,6 +17,7 @@ import { WERTUNG_OHNE } from "../regeln/gegnerstaerke";
 import { herausfordererVariablen } from "../regeln/herausforderer";
 import { ansprechenAmTag, tagDesGeraets } from "../regeln/tagesgegner";
 import { variablenAusBesitz } from "../regeln/dialogvariablen";
+import { buchraetselVariablen } from "../regeln/buchraetsel";
 import { ankunftNachher } from "./eingang";
 import { tSpiel } from "../texte/texte";
 import { szeneAus, type Oberweltkern } from "./kern";
@@ -61,7 +62,7 @@ export function useAusloeser(
   const angesprochen = useRef(new Map<string, number>());
 
   /** Schreibt Dialogvariablen in den Stand, nur wenn sich eine ändert. */
-  const setzeVariablen = (werte: { readonly [name: string]: boolean | string }) => {
+  const setzeVariablen = (werte: { readonly [name: string]: boolean | string | number }) => {
     const stand = k.standRef.current;
     if (!stand) return;
     const alt = stand.dialogvariablen;
@@ -121,6 +122,8 @@ export function useAusloeser(
       // Bots der App: Ambroses Einschätzung aus Wertung und Zahl des Bots (regeln/herausforderer.ts).
       ...herausfordererVariablen(name, k.standRef.current?.wertung ?? WERTUNG_OHNE),
       ...tag.variablen,
+      // Fällige Buchrätsel (Auftrag F, regeln/buchraetsel.ts): −1 ohne Buch, Hector bietet dann nichts an.
+      ...buchraetselVariablen(k.dienste.faelligeBuchraetsel),
     });
     dialoge.oeffneDialog(tag.dialog ?? figur.dialog);
   };

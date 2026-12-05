@@ -34,6 +34,7 @@ import type { Paketzustand } from "../schnittstelle/paket";
 import type { Partieauftrag } from "../schnittstelle/partie";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
+import { faelligeBuchraetselJetzt } from "./buchraetsel";
 import { sucheKipppunkt } from "./kipppunkt";
 import { kipppunktBewerter } from "./kipppunktbewerter";
 import { mitMaiaPflicht } from "./maiapflicht";
@@ -204,6 +205,8 @@ export function useAppdienste(): Appdienste {
         const ergebnis = standJetzt()?.aufgabenergebnis ?? null;
         return ergebnis?.kennung === kennung ? ergebnis : null;
       },
+      // Buchrätsel (Auftrag F): fällige Taktikkarten, −1 in Chessfare allein (anbindung/buchraetsel.ts).
+      faelligeBuchraetsel: faelligeBuchraetselJetzt,
       liesStand: standJetzt,
       // Nur in den gespielten Platz (speicherplaetze.ts, verspätetes Schreiben nach einem Wechsel).
       schreibeStand: async (stand) => {

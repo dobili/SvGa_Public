@@ -80,6 +80,12 @@ export interface Appdienste {
   /** Startet eine Aufgabenrunde in der App; das Ergebnis kommt beim Rückweg. */
   readonly starteAufgaben: (auftrag: Aufgabenauftrag) => Promise<void>;
   readonly liesAufgabenergebnis: (kennung: string) => Promise<Aufgabenergebnis | null>;
+  /**
+   * Zahl der fälligen Wiederholungskarten des Taktiktrainers, die das Spiel als Buchrätsel stellen
+   * kann (Auftrag F, 5.12.2026); −1 ohne Buch (Chessfare allein). Synchron, weil der Dialog sie
+   * beim Ansprechen als Variable `buchraetsel` braucht. Fehlt der Dienst (Tests), gilt −1.
+   */
+  readonly faelligeBuchraetsel?: () => number;
   /** Spielstand lesen und als Ganzes schreiben (Feld `abenteuer` der Nutzerdaten). */
   readonly liesStand: () => Abenteuerstand | null;
   readonly schreibeStand: (stand: Abenteuerstand) => Promise<void>;

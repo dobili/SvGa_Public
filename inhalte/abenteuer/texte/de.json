@@ -315,6 +315,8 @@
   "aufgaben.bestanden": "Aufgaben bestanden: {punkte} von {moeglich} Punkten.",
   "aufgaben.nichtBestanden": "{punkte} von {moeglich} Punkten. Zum Bestehen brauchst du {noetig}. Eine Hilfe zählt einen halben Punkt.",
   "aufgaben.nochEinmal": "Noch eine Runde, leichter",
+  "aufgaben.buchraetsel": "{richtig} von {moeglich} Rätseln auf Anhieb gelöst. {muenzen} Münzen.",
+  "aufgaben.buchraetselKeine": "Gerade liegt kein Rätsel bereit. Schau ein andermal wieder vorbei.",
   "aufgaben.reiheBestanden": "Die Aufgabenreihe von {club} ist geschafft. Der Clubkampf wartet.",
   "aufgaben.laeuft": "Deine Aufgabenrunde läuft noch.",
   "aufgaben.weiter": "Weitermachen",

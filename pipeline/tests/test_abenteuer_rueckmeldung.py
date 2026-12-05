@@ -47,6 +47,7 @@ def test_ergebnisvariablen():
         "reiheDexPunkte",
         "reiheDexVersucht",
         "cedarCreekReiheDexVersucht",
+        "buchraetselGeloest",
     ]
 
 

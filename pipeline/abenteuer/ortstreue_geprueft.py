@@ -6,4 +6,9 @@ Figur nach Regel 1 am Platz). Neue Funde erst beheben (Fassung mit ``amplatz``, 
 ``tageszeit`` in Ink, ``fest_wenn`` im Ablauf), sonst hier mit Grund eintragen.
 """
 
-GEPRUEFT: dict[str, str] = {}
+GEPRUEFT: dict[str, str] = {
+    "schwenk:hector:maple-falls-diner.hector_sets_danach": (
+        "Nach Hectors Tischset-Runde (Auftrag F, 5.12.2026): Der Knoten läuft direkt nach der Runde,"
+        " die Hector im Diner stellt; sein Tagesablauf hält ihn ganztags im Diner (ein Block, Dienst)."
+    ),
+}

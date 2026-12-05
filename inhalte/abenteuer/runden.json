@@ -50,6 +50,17 @@
       "anzahl": 3
     },
     {
+      "kennung": "mapleFalls.hectorSets",
+      "danach": "maple-falls-diner.hector_sets_danach",
+      "ort": "mapleFalls",
+      "steller": "mapleFalls.hector",
+      "reihe": false,
+      "buchuebungen": [],
+      "themen": [],
+      "anzahl": 3,
+      "buchraetsel": true
+    },
+    {
       "kennung": "cedarCreek.reiheDex",
       "danach": "cedar-creek-bibliothek.dex_reihe_danach",
       "ort": "cedarCreek",

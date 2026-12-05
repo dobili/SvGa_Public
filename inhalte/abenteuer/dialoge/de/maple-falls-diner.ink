@@ -2,12 +2,17 @@
 //
 // Neu nach dem Roman zu Akt 1 (docs/spiel/roman/akt1_teil2.md, Kapitel 7) und dem Ortsblatt
 // (docs/spiel/20_Ortsblaetter.md, kleine Geschichten): Hector löst das Rätsel auf seinen Tischsets
-// nie. Vier Stufen nach Zuständen, die es gibt; keine eigene Aufgabe, keine Belohnung.
+// nie. Vier Stufen nach Zuständen, die es gibt.
 // A Ankunft: Stapel ungelöster Sets neben der Kasse.
 // B nach der Nadel und dem Abend im Diner: Das Set, das {held} gelöst hat, hängt gerahmt an der Wand.
 // C nach Akt 1: Er hat selbst eines gelöst und erzählt es jedem, dreimal.
 // D nach Akt 2 (Nadel von Ironwood): Der Mann im Anzug war wieder da und hat nach der Pacht gefragt.
 //    Bleibt offen (Leitsatz 5: ernst, nie düster).
+// Tischsets (Auftrag F, 5.12.2026): Ab dem zweiten Gespräch legt Hector die Rätsel hin, an denen er
+// hängt. In der Buch-App sind das die fälligen Wiederholungskarten des Taktiktrainers (Runde
+// „mapleFalls.hectorSets“, runden.json `buchraetsel`); die App setzt `buchraetsel` beim Ansprechen
+// (Zahl der fälligen, 0 nichts fällig, -1 ohne Buch: Chessfare allein, dann kein Angebot) und nach
+// der Runde `buchraetselGeloest` (auf Anhieb gelöst). Münzen je gelöstes Rätsel zahlt die App.
 // Einstieg „hector“. Die Figur steht noch auf keiner Karte; Figur, Stapel und Bilderrahmen
 // kommen mit den Karten. dinerAbendGesehen setzt maple-falls-wohnzimmer.ink.
 
@@ -20,6 +25,10 @@ VAR hectorGetroffen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+VAR buchraetsel = -1
+VAR buchraetselGeloest = 0
+
+EXTERNAL beginneAufgaben(runde)
 
 === hector ===
 {
@@ -38,7 +47,7 @@ VAR abschiedGesehen = false
         Rätsel der Woche. Ich krieg's nicht raus. #sprecher:hector #stimmung:nachdenklich
         Elfte Woche in Folge. #sprecher:hector #stimmung:nachdenklich
     }
-    -> END
+    -> hector_sets
 }
 ~ hectorGetroffen = true
 Bestellung läuft! #sprecher:hector #stimmung:froh
@@ -64,7 +73,7 @@ Die meisten nicken nur. Aber ich weiß, was es heißt. #sprecher:hector #stimmun
     {not abschiedGesehen:
         Ein Gentleman schweigt über Damen. Du hast es dennoch gesagt. #sprecher:ambrose #stimmung:lacht
     }
-- -> END
+- -> hector_sets
 
 === hector_c ===
 Hast du's gehört? Ich hab eins gelöst. #sprecher:hector #stimmung:froh
@@ -82,7 +91,7 @@ Beim Bezahlen hörst du es ein drittes Mal. #sprecher:erzaehler
     {dauer:Drei Wochen für ein Matt in zwei.|Ein Matt in zwei, selbst gefunden.} Ich hätte keinen Tag gebraucht. #sprecher:ambrose #stimmung:still
     Aber ich hätte mich nicht so gefreut. #sprecher:ambrose #stimmung:still
 }
--> END
+-> hector_sets
 
 === hector_d ===
 Hector wischt die Theke. Er wischt sie schon lange, an derselben Stelle. #sprecher:erzaehler
@@ -95,4 +104,34 @@ Er wollte wissen, was ich an Pacht zahle. Und wie lange der Vertrag noch läuft.
     Vielleicht nicht. Aber er hat sich alles aufgeschrieben. #sprecher:hector #stimmung:bitter
 - Er hängt das Geschirrtuch über die Schulter. {dinerAbendGesehen and nadelMapleFalls > 0:Das gerahmte Set an der Wand hängt ein bisschen schief.|Der Stapel Sets neben der Kasse liegt ein bisschen schief.} #sprecher:erzaehler
 Bestellung läuft. #sprecher:hector #stimmung:nachdenklich
+-> hector_sets
+
+// ---------------------------------------------------------------- Tischsets (Buchrätsel)
+
+// Ohne Buch (-1) kein Wort davon; nichts fällig (0): ein freundlicher Satz, keine Runde.
+=== hector_sets ===
+{buchraetsel < 0: -> END}
+{buchraetsel == 0:
+    Die Sets von dieser Woche hast du mir alle gelöst. Neue kommen bald. #sprecher:hector #stimmung:laechelt
+    -> END
+}
+Hector legt dir ein Tischset hin. Ein paar Rätsel darauf sind mit Kuli eingekreist. #sprecher:erzaehler #schwenk:hector
+An denen häng ich. Schaust du mal drauf? #sprecher:hector #stimmung:nachdenklich
+* [Die Rätsel lösen]
+    ~ beginneAufgaben("mapleFalls.hectorSets")
+    -> END
+* [Nicht jetzt.]
+    Die laufen nicht weg. Ich leider auch nicht. #sprecher:hector #stimmung:lacht
+    -> END
+
+// Nach der Runde (runden.json, „danach“): Hector sieht nach, was auf Anhieb gelöst ist.
+=== hector_sets_danach ===
+{buchraetselGeloest > 0:
+    Hector dreht das Set zu sich und nickt langsam. #sprecher:erzaehler #schwenk:hector
+    Wie machst du das? Ich sitz da eine Woche dran. #sprecher:hector #stimmung:froh
+    Hier, für die Mühe. #sprecher:hector #stimmung:lacht
+- else:
+    Hector dreht das Set zu sich und kratzt sich am Kopf. #sprecher:erzaehler #schwenk:hector
+    Siehst du? Die sind gemein. Die bleiben liegen, bis du wiederkommst. #sprecher:hector #stimmung:laechelt
+}
 -> END

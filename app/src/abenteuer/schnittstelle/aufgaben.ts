@@ -47,6 +47,13 @@ export interface Aufgabenauftrag {
    */
   readonly kulisse?: string;
   /**
+   * Buchrätsel (Auftrag F, 5.12.2026; runden.json `buchraetsel`): statt Buchübungen und Themen
+   * bis zu `anzahl` fällige Wiederholungskarten des Taktiktrainers der Buch-App. Die App wertet die
+   * Karte nur bei „richtig beim ersten Versuch ohne Hilfe“; ein Fehlversuch wertet nichts.
+   * Beispiel: Hectors Tischsets im Diner von Maple Falls → buchraetsel true, anzahl 3.
+   */
+  readonly buchraetsel?: boolean;
+  /**
    * Erinnerung Ambroses (docs/spiel/08, F1; Entscheidung C3): statt Motivaufgaben eine
    * Klassikerpartie aus inhalte/zusatzpartien/klassiker.json Zug für Zug erraten, ab `abZug` mit
    * der Seite `seite`, bis `bisZug` (ohne Angabe bis zum Ende der Partie). Beispiel: Paulsen gegen

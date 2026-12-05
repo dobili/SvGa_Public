@@ -1,4 +1,4 @@
-Stand: 4.12.2026, nachmittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Hand des Autors.**
+Stand: 5.12.2026, mittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Hand des Autors.**
 
 - Profil-Aussehen (Zweige `profil-aussehen`, `profil-bilder` des Schach-App-Chats): Porträt,
   Rahmen, Anstecker, Titel, Hintergründe, Freischaltungen aus dem Spiel, 24 Gemini-Bilder.
@@ -26,8 +26,10 @@ Stand: 4.12.2026, nachmittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Ha
 - 0.3.113: Deckwahl-Hinweis gekürzt, Kartenreihe quer wieder ganz im Bild (CI-Test Deckwahl).
 - 0.3.114: „Im Buch nachlesen“ aus Brettbeispielen (Blatt über dem Spiel, nicht in Chessfare
   allein, N2973).
-- 0.3.115: Gegner des Tages nach dem Abspann (N2974). In Arbeit: Wiederholungsrätsel (F),
-  Nachspiel 1–3, Zweige A bis C des App-Chats.
+- 0.3.115: Gegner des Tages nach dem Abspann (N2974).
+- 0.3.116: Hectors Tischsets mit fälligen Buchrätseln (F, N2975; nicht in Chessfare allein).
+- 0.3.117: Abstand oben auf ganze Pixel gerundet (Befund des Autors: Bild wackelte beim Laufen um
+  einen Pixel, N2976). In Arbeit: Nachspiel 1–3, Zweige A bis C des App-Chats.
 - Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,
   Taschenlampe, Schaukelstuhl, kurzes Geländer, Fahrrad klein).
 

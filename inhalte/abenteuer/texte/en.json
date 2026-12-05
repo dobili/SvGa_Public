@@ -391,6 +391,7 @@
   "fund.formular1857.text": "A yellowed scoresheet in a tin, closely written in a hand Ambrose knows but can no longer read.",
   "fund.muenzenFlussweg.name": "Box on the Riverbank",
   "fund.muenzenFlussweg.text": "A small wooden box between two rocks on the river path, with a few coins inside.",
+  "karte.schonDa": "You already have the “{name}” card. You get {anzahl} coins instead.",
   "fund.gefunden": "Found: {name}. It's in the Journal now.",
   "tagebuch.funde": "Finds",
   "tagebuch.gegner": "Opponents",

@@ -60,6 +60,9 @@ Stand: 5.12.2026, mittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Hand d
   Erweiterung K (Sammelziele) und L (neues Spiel nach dem Abspann) durch Helfer.
 - 0.3.125: Erweiterung K, Sammlung im Tagebuch (neues Lesezeichen „Sammlung“: Fundstücke je Ort
   ohne Spoiler, Nadeln, Gegner, Varianten, Karten, Rätselrunden, Orte, Aufgaben; N2987).
+- 0.3.126: Erweiterung L, „Neues Spiel+“ nach dem Abspann (neuer Speicherplatz, Durchlauf 2 mit
+  +300 auf alle Gegner und Aufgabenrunden; Funde, Karten, Wertung bleiben, Münzen und
+  Gegenstände beginnen neu; doppelte dauerhafte Karten werden 25 Münzen; N2986).
 - Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,
   Taschenlampe, Schaukelstuhl, kurzes Geländer, Fahrrad klein).
 

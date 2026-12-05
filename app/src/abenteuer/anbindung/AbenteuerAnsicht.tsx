@@ -12,7 +12,8 @@
  * 28.11.2026) und „Hauptmenü“ (Schritt 8g; Spielmenue.tsx). Bei einem neuen Spiel wählt der Leser
  * Namen und Figur (Startkarte.tsx; Dokument 02: Name wählbar, Dialoge geschlechtsneutral); der
  * Rivale wird ausgelost (rivalzufall.ts); alles bleibt lokal. Name, Figur und Rivale gelten danach
- * für das ganze Spiel (Wunsch des Autors, 24.11.2026 und 28.11.2026).
+ * für das ganze Spiel (Wunsch des Autors, 24.11.2026 und 28.11.2026). Nach dem Abspann beginnt
+ * „Neues Spiel+“ einen neuen Platz im nächsten Durchlauf (regeln/durchlauf.ts, 5.12.2026).
  * Einstieg (27.11.2026): Ein neuer Start der App zeigt Startbild und Hauptmenü; der Rückweg aus
  * Partie, Runde und Besprechung und ein Neuladen im selben Tab führen gleich in die Welt
  * (spielsitzung.ts). Den Reiter „Abenteuer“ der App öffnet diese Ansicht.
@@ -37,6 +38,7 @@ import { useEinstellungen } from "../../app/einstellungen";
 import { usePixelrahmen } from "./pixelrahmen";
 import { loeschePaket } from "../paket/paketlader";
 import { leererAbenteuerstand } from "../regeln/spielstand";
+import { naechsterDurchlauf } from "../regeln/durchlauf";
 import type { Abenteuermodul, Appdienste } from "../schnittstelle/modul";
 import { useAbenteuerton } from "../ton/useAbenteuerton";
 import { useTitelmusik } from "../ton/useTitelmusik";
@@ -237,6 +239,17 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
     einstieg.zumHauptmenue();
   };
 
+  /**
+   * „Neues Spiel+“ (Hauptmenü oder Spielmenü, nach dem Abspann): neuer Platz im nächsten Durchlauf
+   * (regeln/durchlauf.ts); der fertige Stand ruht in der Ladeliste. Aus der Welt erst ins
+   * Hauptmenü, damit die Ansicht den Platzwechsel nicht für einen fremden Tab hält.
+   */
+  const starteDurchlauf = (alt: Abenteuerstand) => {
+    if (ansicht === "welt") verlasseWelt(false);
+    const neu = naechsterDurchlauf(alt, new Date());
+    void plaetze.beginne(neu).then(einstieg.oeffneWelt, einstieg.meldeLadefehler);
+  };
+
   // Im Spiel allein (Android-App „Chessfare“) gibt es keine App dahinter: kein Knopf dorthin.
   const zurApp = nurSpiel()
     ? undefined
@@ -307,6 +320,7 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
               setzeAnsicht("neu");
             },
             beiLoeschen: (kennung) => void plaetze.loesche(kennung),
+            beiNeuesSpielPlus: starteDurchlauf,
             beiEinstellungen: () => setzeMenue(true),
             beiZurApp: zurApp,
             beiRechtliches: zumRechtlichen,
@@ -339,6 +353,7 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
           beiSpeichern={plaetze.sichere}
           beiLaden={() => verlasseWelt(true)}
           beiHauptmenue={() => verlasseWelt(false)}
+          beiNeuesSpielPlus={starteDurchlauf}
           beiLoeschen={loesche}
         />
       )}

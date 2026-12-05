@@ -122,6 +122,7 @@ Mit Zustand „abgelenkt“ 1,4: Clubchef 1 bei E = 800 → h = 0,76 · 1,4 = 1,
 ### R10 Post-Game
 
 - Im zweiten Durchlauf (`handlung.durchlauf` ≥ 2) bekommt jeder Gegner +300 auf Z, auch Straße und Clubmitglieder (`POST_GAME_AUFSCHLAG`, umgesetzt). Zustände und Grenzen gelten weiter.
+- Den zweiten Durchlauf beginnt „Neues Spiel+“ nach dem Abspann (Erweiterung L, 5.12.2026, `regeln/durchlauf.ts`; was bleibt: ENTSCHEIDUNGEN). Ausnahme vom Aufschlag: Herausforderer (Bots der App, fest wie dort). Aufgabenrunden rechnen ihre Schwierigkeit mit A + 300.
 - Clubnadeln des zweiten Durchlaufs werden getrennt geführt (Vorschlag V5, offen bis Staffel 2). Freie Karten im Halbfinale (R29, Vorschlag V6) bleiben offen bis Akt 3.
 
 ### R11 Zustand „analysiert“

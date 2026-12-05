@@ -2222,7 +2222,7 @@ Rückkehr reist weiter, sobald ein anderer Umweg gilt (sonst blieb sie beim erst
   Schlüssel `…vorherFrei` oder gar keinen, nie mehr „Die Stellung steht schon“
   (`einstiegstext`, anbindung/kurzformtexte.ts).
 
-**Sammlung im Tagebuch (Erweiterung K, 5.12.2026, Version setzt der Hauptchat)**
+**Sammlung im Tagebuch (Erweiterung K, 0.3.125, 5.12.2026)**
 - Neues Lesezeichen „Sammlung“ („Collection“) mit Stern hinter den Funden (N2987): je Sammelziel
   „x von y“ mit Balken, volle Sammlungen mit goldenem Rand, Stern und „Vollständig!“ (nur Text und
   Farbe, keine neuen Bilder); darunter die Fundstücke nach Ort zum Aufklappen. Regeln in
@@ -2248,3 +2248,41 @@ Rückkehr reist weiter, sobald ein anderer Umweg gilt (sonst blieb sie beim erst
   Ort. Neue Nachspiel-Funde bekommen das Feld mit.
 - Die Namen aller Funde stehen im Dokument (Suche und Vorleser wie bei allen Seiten des Buchs), die
   Bilder lädt ein Ort erst beim Aufklappen.
+
+**Neues Spiel+ nach dem Abspann (Erweiterung L, 5.12.2026, freigegeben vom Autor)**
+- Weg: Knopf „Neues Spiel+“ („New Game+“) im Hauptmenü unter „Fortsetzen“ und im Spielmenü in
+  der Welt, nur wenn der Stand den Abschied gesehen hat (`abschiedGesehen`, gleich danach läuft
+  der Abspann). Rückfrage nennt, was bleibt und was neu beginnt. Ja legt einen **neuen
+  Speicherplatz** an (`regeln/durchlauf.ts`, `naechsterDurchlauf`); der fertige Stand ruht in der
+  Ladeliste. Grund: Nichts geht verloren, der Leser kann ins Nachspiel des ersten Durchlaufs
+  zurück, und die Clubnadeln des zweiten Durchlaufs stehen getrennt (R10, V5) ohne neues Feld.
+- Entscheidung je Feld des Spielstands:
+  - **Bleiben:** `held` (Name, Figur), Dialogvariable `rivalin` (Rivale oder Rivalin gilt fürs
+    ganze Spiel), `funde` und dazu je Fund `gefunden<Fund>` (sonst böten Dialoge einen Fund
+    erneut an, den `mitFund` nicht mehr gibt; Albescus Schuppen bliebe zu), `karten` (mit
+    Anzahl), Wertungen `wertung`, `eingangswertung`, `eingangPartien`, `wertungPartien`,
+    `appWertungZuletzt` (Verknüpfung mit der Wertung der App), `vorratGenutzt` (keine
+    Wiederholung der Vorratsstellungen).
+  - **Neu:** `begonnen` (neuer Platz), `handlung` (Akt 1, `durchlauf` + 1), `position`, `clubs`,
+    `quests`, `figuren`, `muenzen` (0: mit dem Vermögen nach dem Finale wären alle Läden sofort
+    leer gekauft, die Wirtschaft rechnet ab 0), `gegenstaende` (Fahrrad, Fahrkarte, Taschenlampe,
+    Monatskarte öffnen Wege der Geschichte; behalten, übersprängen sie Akt 1 bis 3; die
+    Kartentasche kommt wie im ersten Durchlauf wieder), `besuchteOrte` (Schnellreise erst nach dem
+    Fußweg, W2), `fragmente`, `eintraege`, `protokoll` (Überheblichkeit zählt neu), `runden`, alle
+    übrigen `dialogvariablen`, `spielzeitSekunden`, `spielzeitJeOrt`, `spieluhr`, `ansprachen`,
+    `verfolgteQuest`, alles Laufende (Partie, Karten, Runde, Ergebniskarte, Rückmeldung).
+- Stärkere Gegner: R10 (+300) über `postGameAufschlag` in `oberwelt/auftraege.ts` für jede
+  Begegnung (Straße, Club, Story, Turnier, Simultan, Wegsperren, Lektion). Neu: Aufgabenrunden
+  rechnen im zweiten Durchlauf die Schwierigkeit mit A + 300. Bewusst ohne Aufschlag: die
+  Herausforderer (Bots der App spielen fest wie dort, Dokument 33); der Gegner des Tages hat den
+  Aufschlag schon immer (Nachspiel).
+- Doppelte Belohnungen: Schenkt im zweiten Durchlauf eine Quest oder ein Dialog (`gibKarte`) eine
+  **dauerhafte** Karte, die der Held schon hat, gibt es statt dessen 25 Münzen
+  (`KARTENERSATZ_MUENZEN`, etwa der Preis der billigsten dauerhaften Karten, halbe erste
+  Clubnadel), beim Dialog mit Meldung „Die Karte … hast du schon“. Verbrauchskarten bleiben
+  Karten (sie werden verbraucht wie im ersten Durchlauf). Funde gibt es ohnehin nur einmal
+  (keine zweite Meldung, keine zweiten Fundmünzen).
+- Anzeige: „Durchlauf 2 · Akt 1 · Maple Falls · …“ in Fortsetzen und Ladeliste (nur ab dem zweiten
+  Durchlauf; das Tagebuch bleibt unberührt). Ältere Stände laden unverändert (`durchlauf` fehlt
+  oder ist kaputt → 1). Im Spiel allein (Chessfare) gleich.
+- Die Gesamtsimulation spielt weiter nur den ersten Durchlauf; einen zweiten stößt sie nicht an.

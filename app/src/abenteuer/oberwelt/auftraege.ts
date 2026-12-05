@@ -20,6 +20,7 @@ import { freieRevanche } from "../regeln/freiestart";
 import { staerkeDesHerausforderers } from "../regeln/herausforderer";
 import { gegnerVon } from "../../engine/gegner";
 import { POST_GAME_AUFSCHLAG, gerechneteStaerke } from "../regeln/gegnerstaerke";
+import { imZweitenDurchlauf } from "../regeln/durchlauf";
 import type { Aufgabenauftrag } from "../schnittstelle/aufgaben";
 import type { Gegnerprofil, Gegnerrolle, Gegnerzustand } from "../schnittstelle/gegnerprofil";
 import type { Kartenspiel, Kartensorte } from "../schnittstelle/karten";
@@ -90,9 +91,18 @@ export function mitSchmeichelei(auftrag: Partieauftrag, stand: Abenteuerstand): 
     auftrag.profil,
     zustand,
     { aktuell: stand.wertung, eingang: stand.eingangswertung },
-    stand.handlung.durchlauf >= 2 ? POST_GAME_AUFSCHLAG : 0,
+    postGameAufschlag(stand),
   );
   return { ...auftrag, zustand, staerke };
+}
+
+/**
+ * Aufschlag auf die Zielstärke im zweiten Durchlauf (R10, +300), sonst 0. Gilt für jede Begegnung
+ * über `auftragFuer` (Straße, Club, Story, Turnier, Simultan, Wegsperren), nicht für die Bots der
+ * App (Herausforderer spielen fest wie dort, regeln/herausforderer.ts).
+ */
+export function postGameAufschlag(stand: Abenteuerstand): number {
+  return imZweitenDurchlauf(stand) ? POST_GAME_AUFSCHLAG : 0;
 }
 
 /** Zustand eines Gegners aus dem Spielstand; ohne Eintrag normal. */
@@ -144,7 +154,7 @@ export function auftragFuer(
         profil,
         zustand,
         { aktuell: stand.wertung, eingang: stand.eingangswertung },
-        stand.handlung.durchlauf >= 2 ? POST_GAME_AUFSCHLAG : 0,
+        postGameAufschlag(stand),
       );
   // Nach dem ersten Sieg gegen einen Straßengegner eine ganze Partie aus der Grundstellung
   // (regeln/freiestart.ts, Wunsch des Autors 25.11.2026).
@@ -244,7 +254,10 @@ export function auftragFuerRunde(
   const club = ort.club ?? null;
   if (!club && r.anzahl === undefined) return null;
   const versuch = (stand.runden.find((x) => x.kennung === runde)?.versuche ?? 0) + 1;
-  const schwierigkeit = schwierigkeitDesVersuchs(schwierigkeitAus(stand.wertung), versuch);
+  // Zweiter Durchlauf (R10): Die Aufgaben rechnen mit A + 300 wie die Gegner (Erweiterung L).
+  const aufschlag = postGameAufschlag(stand);
+  const wertung = aufschlag > 0 ? stand.wertung + aufschlag : stand.wertung;
+  const schwierigkeit = schwierigkeitDesVersuchs(schwierigkeitAus(wertung), versuch);
   const anzahl = motivanzahl(
     {
       buchuebungen: r.buchuebungen,

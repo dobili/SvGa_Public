@@ -4,7 +4,8 @@
  * Speicherstände löscht.“
  *
  * Aufbau: Titel, groß „Fortsetzen“ mit dem zuletzt gespielten Stand (Figur, Name, Akt, Ort,
- * Spielzeit), darunter „Neues Spiel“ (führt in die Wahl von Name und Held oder Heldin; der Rivale
+ * Spielzeit), nach dem Abspann darunter „Neues Spiel+“ (zweiter Durchlauf, NeuesSpielPlus.tsx,
+ * 5.12.2026), dann „Neues Spiel“ (führt in die Wahl von Name und Held oder Heldin; der Rivale
  * wird ausgelost, Startkarte.tsx), „Spielstand laden“ (Ladeliste mit Laden und Löschen, Löschen mit
  * Rückfrage; unter jedem Spielstand seine Sicherungen, Sicherungsliste.tsx, 28.11.2026), „Einstellungen“ (das Spielmenü mit Ton, Steuerkreuz und Paket) und „Zurück zur App“, im Spiel
  * allein statt dessen „Daten und Rechtliches“ (DatenUndRechtliches.tsx, 3.12.2026).
@@ -31,6 +32,7 @@ import { sicherungenDes } from "./sicherungen";
 import { Sicherungsliste, type Sicherungswege } from "./Sicherungsliste";
 import "../hauptmenue.css";
 import { Schriftzug } from "./Schriftzug";
+import { NeuesSpielPlus } from "./NeuesSpielPlus";
 
 /** Vergrößerung der Figur in Fortsetzen und Ladeliste. */
 const FIGUR_GROSS = 3;
@@ -80,6 +82,11 @@ export interface Hauptmenuewege extends Sicherungswege {
   readonly beiNeu: () => void;
   readonly beiLoeschen: (kennung: string) => void;
   readonly beiEinstellungen: () => void;
+  /**
+   * „Neues Spiel+“ nach dem Abspann (NeuesSpielPlus.tsx): neuer Platz im nächsten Durchlauf aus
+   * diesem Stand. Fehlt er, gibt es den Knopf nicht.
+   */
+  readonly beiNeuesSpielPlus?: (stand: Abenteuerstand) => void;
   /** Fehlt im Spiel allein (Android-App „Chessfare“, pwa/fassung.ts): Dort gibt es keine App dahinter. */
   readonly beiZurApp?: () => void;
   /**
@@ -293,6 +300,9 @@ export function Hauptmenue({
             <span>{platzzeile(erster.stand)}</span>
           </span>
         </button>
+      )}
+      {wege.beiNeuesSpielPlus && (
+        <NeuesSpielPlus stand={erster?.stand ?? null} beiStart={wege.beiNeuesSpielPlus} />
       )}
       <button
         type="button"

@@ -6,9 +6,11 @@
  * Rolle im Gesamtbild: reine Funktionen für Hauptmenue.tsx, damit die Liste ohne Oberfläche
  * getestet werden kann. Der Ort ist der Ort der Karte, auf der der Held steht (Kennung vor dem
  * Punkt, „riverton.aussen“ → Riverton), in der Sprache des Spiels.
- * Abhängigkeiten: i18n (Oberflächentexte), texte/texte.ts (Ortsnamen), schnittstelle/spielstand.ts.
+ * Abhängigkeiten: i18n (Oberflächentexte), texte/texte.ts (Ortsnamen), schnittstelle/spielstand.ts,
+ * regeln/durchlauf.ts (Durchlauf ab dem zweiten).
  */
 import { datumText, t, tZahl, uhrzeitText } from "../../i18n/sprache";
+import { durchlaufDes, imZweitenDurchlauf } from "../regeln/durchlauf";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
 
@@ -60,9 +62,26 @@ export function gesichertzeit(iso: string): string {
   return t("abenteuer.sicherung.zeit", { datum: datumText(zeit), uhrzeit: uhrzeitText(zeit) });
 }
 
-/** Die Kurzzeile unter dem Namen. Beispiel: „Akt 2 · Riverton · 3 Std. 5 Min.“. */
+/**
+ * Der Durchlauf als Text, dezent nur ab dem zweiten (Erweiterung L, „Neues Spiel+“); im ersten
+ * nichts, damit die Zeile wie bisher bleibt. Beispiel: 2 → „Durchlauf 2“; 1 → null.
+ */
+export function durchlauftext(stand: Abenteuerstand): string | null {
+  return imZweitenDurchlauf(stand)
+    ? t("abenteuer.platz.durchlauf", { durchlauf: durchlaufDes(stand) })
+    : null;
+}
+
+/**
+ * Die Kurzzeile unter dem Namen. Beispiel: „Akt 2 · Riverton · 3 Std. 5 Min.“; im zweiten
+ * Durchlauf vorn „Durchlauf 2 · Akt 1 · Maple Falls · 5 Min.“.
+ */
 export function platzzeile(stand: Abenteuerstand): string {
-  return [akttext(stand.handlung.akt), orttext(stand), spielzeittext(stand.spielzeitSekunden)].join(
-    " · ",
-  );
+  const teile = [
+    akttext(stand.handlung.akt),
+    orttext(stand),
+    spielzeittext(stand.spielzeitSekunden),
+  ];
+  const durchlauf = durchlauftext(stand);
+  return (durchlauf ? [durchlauf, ...teile] : teile).join(" · ");
 }

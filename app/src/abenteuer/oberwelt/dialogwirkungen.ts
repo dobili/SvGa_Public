@@ -12,6 +12,7 @@
  */
 import type { Wirkungen } from "../dialog/geschichte";
 import { variablenNachFund } from "../regeln/dialogvariablen";
+import { geschenkImDurchlauf } from "../regeln/durchlauf";
 import { mitFund } from "../regeln/funde";
 import { bezahle } from "../regeln/muenzen";
 import { wendeWirkungenAn } from "../regeln/quests";
@@ -76,6 +77,21 @@ function gibFund(k: Wirkungskontext, kennung: string): void {
   );
 }
 
+/**
+ * Eine Karte aus dem Dialog (Ink `gibKarte`). Im zweiten Durchlauf wird eine dauerhafte Karte, die
+ * der Held schon hat, zu Münzen (regeln/durchlauf.ts); dann sagt eine Meldung, wofür sie kamen,
+ * sonst wunderte sich der Leser über Münzen statt der Karte, von der der Dialog spricht.
+ */
+function gibKarte(k: Wirkungskontext, kennung: string): void {
+  const aktuell = k.stand();
+  const sorten = k.welt?.daten.karten ?? [];
+  const wirkung = geschenkImDurchlauf(aktuell, { art: "karte", karte: kennung }, sorten);
+  k.schreibe(wendeWirkungenAn(aktuell, [wirkung], new Date()));
+  if (wirkung.art !== "muenzen") return;
+  const name = sorten.find((s) => s.kennung === kennung)?.name ?? kennung;
+  k.meldung(tSpiel("karte.schonDa", { name: tSpiel(name), anzahl: wirkung.anzahl }));
+}
+
 /** Tönung der aktuellen Karte setzen: Dialogvariable toenung.<karte>, dann anzeigen. */
 function setzeToenung(k: Wirkungskontext, name: string): void {
   const welt = k.welt;
@@ -115,7 +131,7 @@ export function dialogwirkungen(k: Wirkungskontext): Wirkungen {
       m().laden.current = kennung;
     },
     gibFund: (kennung) => gibFund(k, kennung),
-    gibKarte: (kennung) => mitWirkung({ art: "karte", karte: kennung }),
+    gibKarte: (kennung) => gibKarte(k, kennung),
     setzeSzene: (szene) => {
       const aktuell = k.stand();
       k.schreibe({ ...aktuell, handlung: { ...aktuell.handlung, szene } });

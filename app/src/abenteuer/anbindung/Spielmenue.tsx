@@ -9,15 +9,18 @@
  * „Von vorn beginnen“ (löschte den einen Spielstand) ist seit den Speicherplätzen (27.11.2026) der
  * Punkt „Hauptmenü“: Dort beginnt ein neues Spiel auf einem neuen Platz, und Löschen geht in der
  * Ladeliste. Im Spiel allein steht statt „Zurück zur App“ unten „Daten und Rechtliches“
- * (DatenUndRechtliches.tsx, 3.12.2026).
+ * (DatenUndRechtliches.tsx, 3.12.2026). Nach dem Abspann steht hier auch „Neues Spiel+“ (zweiter
+ * Durchlauf, NeuesSpielPlus.tsx, 5.12.2026), damit der Weg aus dem Nachspiel nicht erst übers
+ * Hauptmenü gesucht werden muss.
  * Abhängigkeiten: app/blattstapel.ts (Zurück-Taste schließt das Menü), i18n,
- * Menueeinstellungen.tsx, Sicherungsknopf.tsx.
+ * Menueeinstellungen.tsx, Sicherungsknopf.tsx, NeuesSpielPlus.tsx.
  */
 import { useZurueckSchliesst } from "../../app/blattstapel";
 import { t } from "../../i18n/sprache";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { zumKartenanfang } from "../oberwelt/kartenanfang";
 import { Menueeinstellungen } from "./Menueeinstellungen";
+import { NeuesSpielPlus } from "./NeuesSpielPlus";
 import { Sicherungsknopf } from "./Sicherungsknopf";
 import type { Sicherungsergebnis } from "./useSpeicherplaetze";
 
@@ -40,6 +43,7 @@ export function Spielmenue({
   beiSpeichern,
   beiLaden,
   beiHauptmenue,
+  beiNeuesSpielPlus,
   beiLoeschen,
 }: {
   /** Der gespielte Stand in der Welt; null außerhalb (dann ohne Name, Speichern und Hauptmenü). */
@@ -55,6 +59,8 @@ export function Spielmenue({
   beiLaden: () => void;
   /** Zurück ins Hauptmenü (nur in der Welt); der Stand ist schon gespeichert. */
   beiHauptmenue: () => void;
+  /** „Neues Spiel+“ nach dem Abspann (nur in der Welt, NeuesSpielPlus.tsx). */
+  beiNeuesSpielPlus?: (stand: Abenteuerstand) => void;
   beiLoeschen: () => void;
 }) {
   useZurueckSchliesst(true, beiSchliessen);
@@ -84,6 +90,7 @@ export function Spielmenue({
           >
             {t("abenteuer.hauptmenue")}
           </button>
+          {beiNeuesSpielPlus && <NeuesSpielPlus stand={stand} beiStart={beiNeuesSpielPlus} />}
           <Kartenanfangsknopf beiSchliessen={beiSchliessen} />
         </>
       )}

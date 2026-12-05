@@ -16,6 +16,7 @@ import type Phaser from "phaser";
 import { findeKarte } from "../daten/laden";
 import { appdienste } from "../modul/abenteuer";
 import { liesPaketJson } from "../paket/paketlader";
+import { geschenkeImDurchlauf } from "../regeln/durchlauf";
 import { wendeWirkungenAn, werteEreignisAus, type Questereignis } from "../regeln/quests";
 import { mitAppWertung } from "../regeln/wertung";
 import type { Appdienste } from "../schnittstelle/modul";
@@ -113,7 +114,9 @@ function meldeEreignis(
   if (q.begonnen.length === 0 && q.erledigt.length === 0 && q.fortgeschritten.length === 0) {
     return;
   }
-  k.schreibe(wendeWirkungenAn(q.stand, q.wirkungen, jetzt));
+  // Zweiter Durchlauf: geschenkte dauerhafte Karten, die schon da sind, als Münzen (regeln/durchlauf.ts).
+  const wirkungen = geschenkeImDurchlauf(q.stand, q.wirkungen, welt.daten.karten);
+  k.schreibe(wendeWirkungenAn(q.stand, wirkungen, jetzt));
   const titel = (kennung: string) =>
     tSpiel(welt.daten.quests.find((x) => x.kennung === kennung)?.titel ?? kennung);
   if (q.erledigt.length > 0) {

@@ -39,7 +39,11 @@ describe("Startstellung einer Begegnung", () => {
 
 describe("Auftrag einer Aufgabenrunde", () => {
   const daten = { runden: runden.runden, orte: orte.orte } as unknown as Spieldaten;
-  const stand = { runden: [], wertung: null } as unknown as Abenteuerstand;
+  const stand = {
+    runden: [],
+    wertung: null,
+    handlung: { durchlauf: 1 },
+  } as unknown as Abenteuerstand;
 
   it("Lebendschach bringt die Lichtung unter den Mammutbäumen als Kulisse mit", () => {
     const auftrag = auftragFuerRunde("wegCrossroadsPinewood.lebendschach", daten, stand);
@@ -58,5 +62,20 @@ describe("Auftrag einer Aufgabenrunde", () => {
     const andere = runden.runden.find((r) => r.ort === "mapleFalls");
     expect(auftrag).not.toBeNull();
     expect(andere && auftragFuerRunde(andere.kennung, daten, stand)?.kulisse).toBeUndefined();
+  });
+});
+
+describe("Aufgabenrunde im zweiten Durchlauf (R10, Erweiterung L)", () => {
+  const daten = { runden: runden.runden, orte: orte.orte } as unknown as Spieldaten;
+  const runde = runden.runden.find((r) => r.ort === "mapleFalls")?.kennung ?? "";
+
+  /** Ein Stand mit Wertung 900 im Durchlauf n. */
+  const stand = (durchlauf: number) =>
+    ({ runden: [], wertung: 900, handlung: { durchlauf } }) as unknown as Abenteuerstand;
+
+  it("rechnet die Schwierigkeit mit A + 300", () => {
+    // 900 liegt unter der Grenze 1000 (Schwierigkeit 2), 1200 darüber (3).
+    expect(auftragFuerRunde(runde, daten, stand(1))?.schwierigkeit).toBe(2);
+    expect(auftragFuerRunde(runde, daten, stand(2))?.schwierigkeit).toBe(3);
   });
 });

@@ -86,7 +86,7 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Vorgeprüft (5.12.): Gesamtsimulation und Lesefassung spielen Poststapel und alle drei
       Abenteuer ohne Sackgasse bis „Quest abgeschlossen“. Offen nur: Lesen sie sich rund, sind sie
       klein genug?
-- [ ] N2987. **Sammlung im Tagebuch (Version setzt der Hauptchat):** Tagebuch öffnen, das neue
+- [ ] N2987. **Sammlung im Tagebuch (0.3.125):** Tagebuch öffnen, das neue
       Lesezeichen mit dem Stern („Sammlung“, englisch „Collection“) hinter den Funden. Je
       Sammelziel eine Zeile mit „x von y“ und Balken: Fundstücke, Clubnadeln, Goldnadeln,
       Straßengegner besiegt, Herausforderer besiegt, Schachvarianten gespielt (mit Namen),
@@ -101,6 +101,21 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       sind nach dem Abschied nicht mehr zu holen); kein neues Speicherfeld, alte Stände zeigen
       sofort ihren Stand. Prüfen: Hoch- und Querformat am Handy, passt die Leiste mit jetzt neun
       Lesezeichen, verrät die Seite nichts, was du noch nicht kennst?
+- [ ] N2986. **Neues Spiel+ nach dem Abspann (0.3.126):** Mit einem Stand
+      nach dem Abspann ins Hauptmenü: Unter „Fortsetzen“ steht „Neues Spiel+“ (auch im Spielmenü
+      in der Welt; vor dem Abspann fehlt der Knopf). Antippen zeigt eine Rückfrage: Die Geschichte
+      beginnt von vorn als Durchlauf 2, alle Gegner spielen stärker; es bleiben Fundstücke,
+      Karten, Name, Figur und Wertung; neu beginnen Quests, Clubnadeln, Münzen, Gegenstände und
+      Orte. „Ja, neu beginnen“ startet vor dem Haus in Maple Falls. Im Hauptmenü steht dann
+      „Durchlauf 2 · Akt 1 · Maple Falls“, der fertige Stand bleibt in der Ladeliste.
+      Prüfen: Spielt Jo im Park spürbar stärker (+300)? Schenkt eine Quest eine dauerhafte Karte,
+      die du schon hast (etwa den Fingerzeig bei „Das Brett“), gibt es stattdessen 25 Münzen und
+      die Meldung „Die Karte … hast du schon“; Verbrauchskarten wie die Zweite Chance kommen
+      weiter als Karte. Fundstücke werden nicht noch einmal gemeldet (der rostige Schlüssel im Schilf
+      am Steg in Cedar Creek liegt nicht mehr da). Entscheidungen (Widerspruch genügt): Münzen und
+      Gegenstände beginnen bei null, Rivale oder Rivalin bleibt, die Herausforderer (Bots der App)
+      spielen auch im zweiten Durchlauf genau wie in der App, Aufgabenrunden rechnen mit
+      Wertung + 300.
 - [ ] N2985. **Nach dem Abspann, Abenteuer 4 und 5 (0.3.123):** Im Poststapel bei Mama liegen jetzt
       zusätzlich eine Postkarte von Mr. Teague („Die übrigen Säcke bleiben zu. Ich bin zu alt für
       Rätsel.“) und ein Tischset von Hector („Schachabend im Diner. Wir brauchen jeden.“).

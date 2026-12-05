@@ -13,6 +13,9 @@
  * Bei einem Update holt er beim Installieren die geänderten Dateien der Pakete nach, die schon auf
  * dem Gerät lagen (Sprachpakete samt Abenteuer-Code und ffish, Variantenengine; Prüfbericht PWA,
  * 4.12.2026), damit sie nach dem Update auch ohne Netz da sind.
+ * Anfragen an fremde Server (seit Funktion E, 5.12.2026: Partien von Lichess und Chess.com holen,
+ * app/partienabruf.ts) beantwortet er nicht: Jeder Weg hier prüft die eigene Herkunft, deshalb
+ * gehen sie direkt ins Netz und landen in keinem Zwischenspeicher.
  * Abhängigkeiten: Workbox (precaching, routing), sw/dateiliste.ts, sw/sprachpakete.ts,
  * sw/variantenengine.ts, sw/extrabilder.ts.
  */

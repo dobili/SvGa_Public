@@ -25,6 +25,13 @@ describe("sicherheitsregel", () => {
     expect(regel).toContain("object-src 'none'");
     expect(regel).not.toMatch(/ 'unsafe-eval'/);
   });
+
+  it("verbindet sich nur mit sich selbst, Lichess und Chess.com (Funktion E)", () => {
+    const verbindung = sicherheitsregel([])
+      .split("; ")
+      .find((teil) => teil.startsWith("connect-src"));
+    expect(verbindung).toBe("connect-src 'self' https://lichess.org https://api.chess.com");
+  });
 });
 
 describe("Seiten ohne eingebettete Ereignis-Handler", () => {

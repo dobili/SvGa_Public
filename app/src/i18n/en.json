@@ -2820,6 +2820,8 @@
   "spielen.abruf.ergebnis.niederlage": "Loss",
   "spielen.abruf.fern": "Correspondence",
   "spielen.abruf.schon": "already in your games",
+  "spielen.abruf.grenze": "At most {grenze} games stay saved: {anzahl} older ones will be removed, adventure encounters first.",
+  "spielen.abruf.grenzeEins": "At most {grenze} games stay saved: one older game will be removed, adventure encounters first.",
   "spielen.abruf.uebernehmen": "Add ({anzahl})",
   "spielen.abruf.uebernommen": "{anzahl} games added. Tap one below and the app will analyze it.",
   "spielen.abruf.uebernommenEins": "1 game added. Tap it below and the app will analyze it.",

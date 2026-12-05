@@ -14,7 +14,11 @@
      Statusleiste einen Unschärfe-Verlauf, der etwa ein Drittel der Leistenhöhe tiefer reicht und
      über Knöpfe und Text lief. Die Seite kann ihn nicht abschalten; App und Spiel rücken deshalb
      um 40 % der Leistenhöhe weiter nach unten. Ohne Leiste (Querformat, Rechner) bleibt es 0. */
-  --sicher-oben: calc(env(safe-area-inset-top) * 1.4);
+  /* Auf ganze Pixel gerundet (Befund des Autors 5.12.2026): 1,4 × 62 = 86,8 Pixel legte das
+     Spielbild auf einen Bruchteil eines Pixels; iOS rastete die Leinwand beim Verschieben der
+     Kamera in jedem Bild anders ein, das ganze Bild wackelte um einen Pixel auf und ab. Am
+     Kartenende (Kamera steht) war es ruhig. round() können Safari ab 15.4 und Chrome ab 125. */
+  --sicher-oben: round(up, calc(env(safe-area-inset-top) * 1.4), 1px);
   --navy: #16253d;
   --navy-tief: #0b1424;
   --creme: #f5f0e6;

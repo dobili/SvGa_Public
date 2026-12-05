@@ -1,5 +1,5 @@
 /*
- * Abschnitte der Woche (Aufträge P6, Übungsplan P11, Ziele P13) in der Karte „Heute“; die Karte
+ * Abschnitte der Woche (Aufträge P6, Übungsplan P11, Ziele P13, Schwächen der Woche) in der Karte „Heute“; die Karte
  * selbst steht in heute.css. Farben aus basis.css, damit hell und dunkel stimmen.
  */
 .wochenkarte-erreicht,
@@ -35,4 +35,34 @@
   border-color: var(--gold);
   color: var(--navy);
   font-weight: 700;
+}
+
+/* Schwächen der Woche (Punkt A): Name und Fundstelle links, „Üben“ oder Haken rechts. */
+.schwaechenliste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--raster);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.schwaechenzeile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--raster);
+}
+
+.schwaechenzeile p {
+  margin: 0;
+}
+
+.schwaechenzeile-geuebt {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--raster) / 2);
+  color: var(--gruen-text);
+  font-weight: 600;
+  white-space: nowrap;
 }

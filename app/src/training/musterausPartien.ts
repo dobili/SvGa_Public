@@ -48,8 +48,8 @@ export interface Muster {
   readonly neueste: string;
 }
 
-/** Die Kategorien einer Partie, die zählen (jede einmal). */
-function kategorienDerPartie(e: Partieeintrag): Set<Buchkennung> {
+/** Die Kategorien einer Partie, die zählen (jede einmal); auch für den Wochenrückblick. */
+export function kategorienDerPartie(e: Partieeintrag): Set<Buchkennung> {
   const zuege = e.buchbezug?.zuege ?? [];
   return new Set(zuege.flatMap((z) => (ZAEHLT.has(z.klasse) ? z.kuerzel : [])));
 }
@@ -62,12 +62,20 @@ function rang(kennung: Buchkennung): readonly number[] {
 }
 
 /** Vergleicht zwei Ränge Stelle für Stelle. */
-function vergleiche(a: readonly number[], b: readonly number[]): number {
+function vergleicheRang(a: readonly number[], b: readonly number[]): number {
   for (const [i, wert] of a.entries()) {
     const unterschied = wert - (b[i] ?? 0);
     if (unterschied !== 0) return unterschied;
   }
   return 0;
+}
+
+/**
+ * Reihenfolge bei gleicher Anzahl: hohe Zuverlässigkeit, dann kleineres Kapitel, dann Warum vor
+ * Finden (negativ: a zuerst). Auch für den Wochenrückblick (training/wochenschwaechen.ts).
+ */
+export function vergleicheKategorien(a: Buchkennung, b: Buchkennung): number {
+  return vergleicheRang(rang(a), rang(b));
 }
 
 /** Erreicht die Kategorie ihre Schwelle? */
@@ -97,7 +105,7 @@ export function musterAusPartien(partien: readonly Partieeintrag[]): Muster | nu
     for (const k of kategorienDerPartie(e)) zaehler.set(k, (zaehler.get(k) ?? 0) + 1);
   const kandidaten = [...zaehler]
     .filter(([k, anzahl]) => ueberSchwelle(k, anzahl, betrachtet.length))
-    .sort(([ka, a], [kb, b]) => b - a || vergleiche(rang(ka), rang(kb)));
+    .sort(([ka, a], [kb, b]) => b - a || vergleicheKategorien(ka, kb));
   const [kennung, anzahl] = kandidaten[0] ?? [];
   if (!kennung || anzahl === undefined) return null;
   return { kennung, anzahl, partien: betrachtet.length, neueste: neueste.partie.begonnen };

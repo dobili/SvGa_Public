@@ -283,6 +283,12 @@
   min-width: 0;
 }
 
+/* Lange Titel wie „Fehlerdatenbank“ trennen statt über den Rand zu laufen (360 px). */
+.trainingskachel-text strong {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
 .trainingskachel-text span {
   font-size: var(--groesse-klein);
   color: var(--text-leise);

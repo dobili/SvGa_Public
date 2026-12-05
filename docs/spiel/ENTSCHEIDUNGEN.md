@@ -2139,3 +2139,19 @@ Der Autor nickt alle optionalen Punkte ab, „sofern ihr das alleine machen kön
   gelöscht und hier mit „Selbst geprüft“ und Prüfweg vermerkt; Punkte, die nur er beurteilen kann,
   bekommen „Vorgeprüft: …“.
 
+**Englische Fassung des Spiels (Erweiterung I, 0.3.122, 5.12.2026)**
+- Übersetzt sind alle Spieltexte und 81 von 84 Dialogen; die drei Dialoge von Nachspiel 4 und 5
+  (Diner, Wohnzimmer, Museum) folgen, bis dahin spielt das Spiel sie deutsch (gewollter Rückfall
+  von `ladeDialog`). Die Liste der noch deutschen Dialoge im Dauertest darf nur schrumpfen.
+- Logik bleibt gleich: Knoten, Sprünge, Variablen und Tags sind in beiden Sprachen dieselben
+  (Dauertest `pipeline/tests/test_abenteuer_englisch.py`). Ändert sich ein deutscher Dialog,
+  meldet der Test die englische Datei, bis sie nachzieht.
+- Stimmungen (`.stimmung`) bleiben deutsche Kennungen, weil sie Porträts wählen, kein Text.
+  Rückgabetexte der Ink-Funktionen (Versteck, Kartenname, Stand des Coachs) sind übersetzt, sie
+  werden nur angezeigt.
+- Namen der Varianten: „Losing Chess“ (Räuberschach) und „Fog Chess“ (Nebelschach, passt zum
+  Nebel im Bayou), überall gleich.
+- Buchverweise im Englischen: „lesson“ allein ist eine Stunde in der Spielwelt (wie „Stunde“),
+  verboten bleibt die nummerierte Lektion, „chapter“, „handbook“, „in the book“.
+- Schilder mit Schrift bleiben, wie sie sind (Namen sind ohnehin englisch, Dokument 17, Regel 5).
+

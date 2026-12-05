@@ -1,0 +1,762 @@
+// Herausforderer, Gruppe 2: Bots der Schach-App als Figuren der Welt
+// (docs/spiel/33_Botbegegnungen.md; Wunsch des Autors, 1.12.2026).
+//
+// Zweck: Jeder Bot der App wohnt irgendwo im Abenteuer und spielt so stark wie in der App, fest,
+// ohne sich dem Helden anzupassen (regeln/herausforderer.ts). Hier stehen die Bots der Gruppe
+// 2: Henry, Moritz, Derya, Jakob, Rolf, Herr Wolff, Felix, Ronja.
+// Aufbau je Bot (Knoten = Figurname in orte.json, etwa `botTom`): beim ersten Treffen Erzählzeile
+// und Vorstellung (wie der Bot spielt, seine Schachgeschichte), dann Ambroses Einschätzung, dann
+// das Angebot. Nach der Partie öffnet die App denselben Knoten wieder; `spieltBot…` sagt, dass das
+// Ergebnis noch nicht besprochen ist, die Hülle setzt `ausgangHerausforderer…` und
+// `siegeHerausforderer…` (regeln/dialogvariablen.ts). `getroffenBot…` füllt die Liste
+// „Herausforderungen“ im Tagebuch.
+// Ambroses Einschätzung (Story-Bibel 5.3, keine Zahlen): Die App setzt beim Ansprechen
+// `einschaetzung` (leicht, machbar, ebenbuertig, schwer, sehrSchwer, aussichtslos) aus der
+// Abenteuerwertung des Lesers gegen die Zahl des Bots und `einschaetzungGrob` (leichter, gleich,
+// staerker). Die Zeile je Bot greift auf, was der Bot von sich erzählt hat; an den Rändern sagt
+// Ambrose noch einen Satz dazu. Ambrose spricht nur, wenn er da ist
+// (`ambroseFehlt`, wie ambrose-blick.ink und regeln/abwesenheit.ts). Er nennt {held} hier nicht
+// beim Namen (Akt 1, Story-Bibel 5.2).
+
+EXTERNAL beginnePartie(begegnung)
+
+VAR held = "Du"
+// Aus maple-falls-dachboden.ink, port-delacroix-turnhalle.ink, weg-delacroix-desert.ink und
+// capital-arena-aussen.ink: Wann Ambrose da ist. Hier nur gelesen.
+VAR ersteLektionBesprochen = false
+VAR tiefpunktGesehen = false
+VAR versoehnungGesehen = false
+VAR abschiedGesehen = false
+// Die App setzt beim Ansprechen eines Bots (regeln/herausforderer.ts, herausfordererVariablen).
+VAR einschaetzung = "ebenbuertig"
+VAR einschaetzungGrob = "gleich"
+// Ambroses Gespür (Wunsch des Autors, 3.12.2026): Beim ersten Bot, bei dem Ambrose da ist, sagt er
+// einmal, woher seine Einschätzung kommt (Ende jedes *_rat). Gilt für alle herausforderer-*.ink.
+VAR ambroseGespuerErklaert = false
+// Je Bot: getroffen, spielt (Ergebnis offen), Ausgang und Siege (von der Hülle).
+VAR getroffenBotHenry = false
+VAR spieltBotHenry = false
+VAR ausgangHerausfordererHenry = ""
+VAR siegeHerausfordererHenry = 0
+VAR getroffenBotMoritz = false
+VAR spieltBotMoritz = false
+VAR ausgangHerausfordererMoritz = ""
+VAR siegeHerausfordererMoritz = 0
+VAR getroffenBotDerya = false
+VAR spieltBotDerya = false
+VAR ausgangHerausfordererDerya = ""
+VAR siegeHerausfordererDerya = 0
+VAR getroffenBotJakob = false
+VAR spieltBotJakob = false
+VAR ausgangHerausfordererJakob = ""
+VAR siegeHerausfordererJakob = 0
+VAR getroffenBotRolf = false
+VAR spieltBotRolf = false
+VAR ausgangHerausfordererRolf = ""
+VAR siegeHerausfordererRolf = 0
+VAR getroffenBotHerrWolff = false
+VAR spieltBotHerrWolff = false
+VAR ausgangHerausfordererHerrWolff = ""
+VAR siegeHerausfordererHerrWolff = 0
+VAR getroffenBotFelix = false
+VAR spieltBotFelix = false
+VAR ausgangHerausfordererFelix = ""
+VAR siegeHerausfordererFelix = 0
+VAR getroffenBotRonja = false
+VAR spieltBotRonja = false
+VAR ausgangHerausfordererRonja = ""
+VAR siegeHerausfordererRonja = 0
+
+// ---------------------------------------------------------------- gemeinsam
+
+=== function ambroseFehlt() ===
+~ return not ersteLektionBesprochen or abschiedGesehen or (tiefpunktGesehen and not versoehnungGesehen)
+
+
+// ---------------------------------------------------------------- Henry
+
+=== bot_henry ===
+{
+- spieltBotHenry: -> bot_henry_nachher
+- not getroffenBotHenry: -> bot_henry_erst
+- else: -> bot_henry_wieder
+}
+
+=== bot_henry_erst ===
+~ getroffenBotHenry = true
+On the basketball court a boy is dribbling a ball. When he sees you, he stops. #sprecher:erzaehler
+I'm Henry. My brother Luis takes forever to think; I checkmate you right away. #sprecher:botHenry #stimmung:laechelt
+Check, check, check, and then mate. That's how I do it. #sprecher:botHenry #stimmung:laechelt
+When it doesn't work, my king suddenly stands funny. But mostly it works. Sometimes. #sprecher:botHenry #stimmung:laechelt
+-> bot_henry_rat ->
+-> bot_henry_angebot
+
+=== bot_henry_wieder ===
+Rematch? This time I'll mate you even faster. #sprecher:botHenry #stimmung:laechelt
+{siegeHerausfordererHenry == 0: -> bot_henry_rat ->}
+-> bot_henry_angebot
+
+=== bot_henry_rat ===
+{ambroseFehlt(): ->->}
+{
+- einschaetzungGrob == "leichter":
+    He attacks like a boy throwing stones. Dodge, and look for where his king stands unguarded. #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzungGrob == "gleich":
+    Lots of checks, not much plan. Stay calm, count his attackers, and the storm blows over. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    He storms ahead, and your king is still standing in a draft. Close the door first, then think about the counterattack. #sprecher:ambrose #stimmung:nachdenklich
+}
+{
+- einschaetzung == "leicht":
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+- einschaetzung == "sehrSchwer":
+    {~Today you'd be a rowboat beside a paddle steamer. You can still learn something from it.|This will be a lesson, not a game. Lessons have their value too.} #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzung == "aussichtslos":
+    {~To be honest: this is beyond you today. Come back when you've grown.|Good heavens. Against this opponent you'd be a candle in a storm today. Another time.} #sprecher:ambrose #stimmung:nachdenklich
+}
+// Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
+// Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
+// gemeinsamer Tunnel: Die Prüfwerkzeuge kennen keinen Aufrufstapel (inkfluss.py).
+{not ambroseGespuerErklaert: -> gespuer}
+->->
+
+= gespuer
+~ ambroseGespuerErklaert = true
+* [How do you know that? #gedanke]
+- I've spent a lifetime reading opponents: how they hold a piece, what they tell you and what they leave out. #sprecher:ambrose #stimmung:nachdenklich
+And since I died, I hear more. Under strong hands the board hums deeper than the living can hear. #sprecher:ambrose #stimmung:nachdenklich
+I don't hear numbers, only whether it will be easy or hard. My ear has seldom been wrong about that. #sprecher:ambrose #stimmung:laechelt
+->->
+
+=== bot_henry_angebot ===
++ [“Let's play.”]
+    -> bot_henry_partie
++ [“Not now.”]
+    Then I'll just shoot some hoops. #sprecher:botHenry #stimmung:neutral
+    -> END
+
+=== bot_henry_partie ===
+~ spieltBotHenry = true
+~ ausgangHerausfordererHenry = ""
+~ beginnePartie("herausforderer.henry")
+-> END
+
+=== bot_henry_nachher ===
+~ spieltBotHenry = false
+{
+- ausgangHerausfordererHenry == "sieg":
+    What? Mate? But I was going to mate you! #sprecher:botHenry #stimmung:ueberrascht
+- ausgangHerausfordererHenry == "niederlage":
+    Mate! Told you so. Right away! #sprecher:botHenry #stimmung:lacht
+- ausgangHerausfordererHenry == "remis":
+    A draw? Man. I went too fast. #sprecher:botHenry #stimmung:laechelt
+- else:
+    Then I'll just shoot some hoops. #sprecher:botHenry #stimmung:neutral
+    -> END
+}
++ [“Another one.”]
+    -> bot_henry_partie
++ [“In a bit.”]
+    -> END
+
+// ---------------------------------------------------------------- Moritz
+
+=== bot_moritz ===
+{
+- spieltBotMoritz: -> bot_moritz_nachher
+- not getroffenBotMoritz: -> bot_moritz_erst
+- else: -> bot_moritz_wieder
+}
+
+=== bot_moritz_erst ===
+~ getroffenBotMoritz = true
+A boy holds up a notebook. On the cover, in big letters: TO THE CENTER! #sprecher:erzaehler
+I'm Moritz. I read that you bring your pieces to the center. So that's what I do. #sprecher:botMoritz #stimmung:laechelt
+Knights to the center, bishops to the center, pawns to the center. Everything nicely in the center. #sprecher:botMoritz #stimmung:laechelt
+Then everything's in the center, and I don't know what to do next. Neither does Felix from my chess group. #sprecher:botMoritz #stimmung:laechelt
+-> bot_moritz_rat ->
+-> bot_moritz_angebot
+
+=== bot_moritz_wieder ===
+I've read page two now. It's about plans. #sprecher:botMoritz #stimmung:laechelt
+{siegeHerausfordererMoritz == 0: -> bot_moritz_rat ->}
+-> bot_moritz_angebot
+
+=== bot_moritz_rat ===
+{ambroseFehlt(): ->->}
+{
+- einschaetzungGrob == "leichter":
+    He learned the first half of the rule and not the second. Have a plan for afterward; he doesn't. #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzungGrob == "gleich":
+    Good habits, but no goal. Whoever has a goal after the opening will lead him a merry dance. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    His pieces stand healthier than yours, I think. Copy him and develop everything first. #sprecher:ambrose #stimmung:nachdenklich
+}
+{
+- einschaetzung == "leicht":
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+- einschaetzung == "sehrSchwer":
+    {~Today you'd be a rowboat beside a paddle steamer. You can still learn something from it.|This will be a lesson, not a game. Lessons have their value too.} #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzung == "aussichtslos":
+    {~To be honest: this is beyond you today. Come back when you've grown.|Good heavens. Against this opponent you'd be a candle in a storm today. Another time.} #sprecher:ambrose #stimmung:nachdenklich
+}
+// Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
+// Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
+// gemeinsamer Tunnel: Die Prüfwerkzeuge kennen keinen Aufrufstapel (inkfluss.py).
+{not ambroseGespuerErklaert: -> gespuer}
+->->
+
+= gespuer
+~ ambroseGespuerErklaert = true
+* [How do you know that? #gedanke]
+- I've spent a lifetime reading opponents: how they hold a piece, what they tell you and what they leave out. #sprecher:ambrose #stimmung:nachdenklich
+And since I died, I hear more. Under strong hands the board hums deeper than the living can hear. #sprecher:ambrose #stimmung:nachdenklich
+I don't hear numbers, only whether it will be easy or hard. My ear has seldom been wrong about that. #sprecher:ambrose #stimmung:laechelt
+->->
+
+=== bot_moritz_angebot ===
++ [“Let's play.”]
+    -> bot_moritz_partie
++ [“Not now.”]
+    I'll keep reading in the meantime. #sprecher:botMoritz #stimmung:neutral
+    -> END
+
+=== bot_moritz_partie ===
+~ spieltBotMoritz = true
+~ ausgangHerausfordererMoritz = ""
+~ beginnePartie("herausforderer.moritz")
+-> END
+
+=== bot_moritz_nachher ===
+~ spieltBotMoritz = false
+{
+- ausgangHerausfordererMoritz == "sieg":
+    Everything was in the center. And I still lost. That's not in the notebook. #sprecher:botMoritz #stimmung:ueberrascht
+- ausgangHerausfordererMoritz == "niederlage":
+    Won! See? Center! #sprecher:botMoritz #stimmung:lacht
+- ausgangHerausfordererMoritz == "remis":
+    A draw. Right in the middle between winning and losing. #sprecher:botMoritz #stimmung:laechelt
+- else:
+    I'll keep reading in the meantime. #sprecher:botMoritz #stimmung:neutral
+    -> END
+}
++ [“Another one.”]
+    -> bot_moritz_partie
++ [“In a bit.”]
+    -> END
+
+// ---------------------------------------------------------------- Derya
+
+=== bot_derya ===
+{
+- spieltBotDerya: -> bot_derya_nachher
+- not getroffenBotDerya: -> bot_derya_erst
+- else: -> bot_derya_wieder
+}
+
+=== bot_derya_erst ===
+~ getroffenBotDerya = true
+A girl with headphones around her neck taps her foot to the beat. #sprecher:erzaehler
+Hey. Derya. My train doesn't come for an hour. Chess? #sprecher:botDerya #stimmung:laechelt
+I see forks faster than anyone in my class. Faster than my cousin Yusuf, anyway. #sprecher:botDerya #stimmung:laechelt
+It's just my own mistakes I don't see as fast. They're quieter. #sprecher:botDerya #stimmung:laechelt
+-> bot_derya_rat ->
+-> bot_derya_angebot
+
+=== bot_derya_wieder ===
+My train's late. As always. Another one? #sprecher:botDerya #stimmung:laechelt
+{siegeHerausfordererDerya == 0: -> bot_derya_rat ->}
+-> bot_derya_angebot
+
+=== bot_derya_rat ===
+{ambroseFehlt(): ->->}
+{
+- einschaetzungGrob == "leichter":
+    She sees the fork and not the trap. Let her strike where the flash is only an illusion. #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzungGrob == "gleich":
+    Quick as a telegraph. Watch the squares your pieces stand on, and her lightning strikes nothing. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    She sees tactics faster than you. Leave nothing undefended, or the lightning strikes at once. #sprecher:ambrose #stimmung:nachdenklich
+}
+{
+- einschaetzung == "leicht":
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+- einschaetzung == "sehrSchwer":
+    {~Today you'd be a rowboat beside a paddle steamer. You can still learn something from it.|This will be a lesson, not a game. Lessons have their value too.} #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzung == "aussichtslos":
+    {~To be honest: this is beyond you today. Come back when you've grown.|Good heavens. Against this opponent you'd be a candle in a storm today. Another time.} #sprecher:ambrose #stimmung:nachdenklich
+}
+// Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
+// Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
+// gemeinsamer Tunnel: Die Prüfwerkzeuge kennen keinen Aufrufstapel (inkfluss.py).
+{not ambroseGespuerErklaert: -> gespuer}
+->->
+
+= gespuer
+~ ambroseGespuerErklaert = true
+* [How do you know that? #gedanke]
+- I've spent a lifetime reading opponents: how they hold a piece, what they tell you and what they leave out. #sprecher:ambrose #stimmung:nachdenklich
+And since I died, I hear more. Under strong hands the board hums deeper than the living can hear. #sprecher:ambrose #stimmung:nachdenklich
+I don't hear numbers, only whether it will be easy or hard. My ear has seldom been wrong about that. #sprecher:ambrose #stimmung:laechelt
+->->
+
+=== bot_derya_angebot ===
++ [“Let's play.”]
+    -> bot_derya_partie
++ [“Not now.”]
+    Okay. Back to my music. #sprecher:botDerya #stimmung:neutral
+    -> END
+
+=== bot_derya_partie ===
+~ spieltBotDerya = true
+~ ausgangHerausfordererDerya = ""
+~ beginnePartie("herausforderer.derya")
+-> END
+
+=== bot_derya_nachher ===
+~ spieltBotDerya = false
+{
+- ausgangHerausfordererDerya == "sieg":
+    Oops. Guess my fork was a trap. Good eye. #sprecher:botDerya #stimmung:ueberrascht
+- ausgangHerausfordererDerya == "niederlage":
+    Zap! Fork. Told you so. #sprecher:botDerya #stimmung:lacht
+- ausgangHerausfordererDerya == "remis":
+    A draw. Then one more, until the train comes. #sprecher:botDerya #stimmung:laechelt
+- else:
+    Okay. Back to my music. #sprecher:botDerya #stimmung:neutral
+    -> END
+}
++ [“Another one.”]
+    -> bot_derya_partie
++ [“In a bit.”]
+    -> END
+
+// ---------------------------------------------------------------- Jakob
+
+=== bot_jakob ===
+{
+- spieltBotJakob: -> bot_jakob_nachher
+- not getroffenBotJakob: -> bot_jakob_erst
+- else: -> bot_jakob_wieder
+}
+
+=== bot_jakob_erst ===
+~ getroffenBotJakob = true
+A young man is counting apples at the fruit stand. Then he pulls out a small board. #sprecher:erzaehler
+I'm Jakob, and I live with Pia and Ella by the market. I like it when the board empties out. #sprecher:botJakob #stimmung:laechelt
+Trade, trade, trade, until only kings and pawns are left. Then I'm good. #sprecher:botJakob #stimmung:laechelt
+Until then I sometimes hang a pawn. Doesn't bother me, though. #sprecher:botJakob #stimmung:laechelt
+-> bot_jakob_rat ->
+-> bot_jakob_angebot
+
+=== bot_jakob_wieder ===
+I've practiced not giving away pawns anymore. Almost. #sprecher:botJakob #stimmung:laechelt
+{siegeHerausfordererJakob == 0: -> bot_jakob_rat ->}
+-> bot_jakob_angebot
+
+=== bot_jakob_rat ===
+{ambroseFehlt(): ->->}
+{
+- einschaetzungGrob == "leichter":
+    He clears the board like a merchant packing up his stall in the evening. Hold on to your pawns, and there's nothing left for him. #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzungGrob == "gleich":
+    For him an endgame is a warm room. Take the pawns he drops before he gets there. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    He knows his way around endgames, better than you, I suspect. Better to play for the attack before that. #sprecher:ambrose #stimmung:nachdenklich
+}
+{
+- einschaetzung == "leicht":
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+- einschaetzung == "sehrSchwer":
+    {~Today you'd be a rowboat beside a paddle steamer. You can still learn something from it.|This will be a lesson, not a game. Lessons have their value too.} #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzung == "aussichtslos":
+    {~To be honest: this is beyond you today. Come back when you've grown.|Good heavens. Against this opponent you'd be a candle in a storm today. Another time.} #sprecher:ambrose #stimmung:nachdenklich
+}
+// Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
+// Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
+// gemeinsamer Tunnel: Die Prüfwerkzeuge kennen keinen Aufrufstapel (inkfluss.py).
+{not ambroseGespuerErklaert: -> gespuer}
+->->
+
+= gespuer
+~ ambroseGespuerErklaert = true
+* [How do you know that? #gedanke]
+- I've spent a lifetime reading opponents: how they hold a piece, what they tell you and what they leave out. #sprecher:ambrose #stimmung:nachdenklich
+And since I died, I hear more. Under strong hands the board hums deeper than the living can hear. #sprecher:ambrose #stimmung:nachdenklich
+I don't hear numbers, only whether it will be easy or hard. My ear has seldom been wrong about that. #sprecher:ambrose #stimmung:laechelt
+->->
+
+=== bot_jakob_angebot ===
++ [“Let's play.”]
+    -> bot_jakob_partie
++ [“Not now.”]
+    Okay. I'll keep counting apples. #sprecher:botJakob #stimmung:neutral
+    -> END
+
+=== bot_jakob_partie ===
+~ spieltBotJakob = true
+~ ausgangHerausfordererJakob = ""
+~ beginnePartie("herausforderer.jakob")
+-> END
+
+=== bot_jakob_nachher ===
+~ spieltBotJakob = false
+{
+- ausgangHerausfordererJakob == "sieg":
+    Hm. In the end I was missing exactly that one pawn. #sprecher:botJakob #stimmung:ueberrascht
+- ausgangHerausfordererJakob == "niederlage":
+    King and pawn against king. My favorite ending! #sprecher:botJakob #stimmung:lacht
+- ausgangHerausfordererJakob == "remis":
+    A draw. Two kings alone, that's a nice ending too. #sprecher:botJakob #stimmung:laechelt
+- else:
+    Okay. I'll keep counting apples. #sprecher:botJakob #stimmung:neutral
+    -> END
+}
++ [“Another one.”]
+    -> bot_jakob_partie
++ [“In a bit.”]
+    -> END
+
+// ---------------------------------------------------------------- Rolf
+
+=== bot_rolf ===
+{
+- spieltBotRolf: -> bot_rolf_nachher
+- not getroffenBotRolf: -> bot_rolf_erst
+- else: -> bot_rolf_wieder
+}
+
+=== bot_rolf_erst ===
+~ getroffenBotRolf = true
+Among the trees stands a man with a notebook, gazing up into the treetops. #sprecher:erzaehler
+Ah, company. Rolf. I'm searching for the most beautiful move in the world. #sprecher:botRolf #stimmung:laechelt
+My daughter Lina marches up ahead, and I dream along behind. Of a queen sacrifice and mate with a pawn. #sprecher:botRolf #stimmung:laechelt
+Unfortunately I usually only find the beautiful move. The quiet one that wins, I never see. #sprecher:botRolf #stimmung:laechelt
+-> bot_rolf_rat ->
+-> bot_rolf_angebot
+
+=== bot_rolf_wieder ===
+I've found a new beautiful move. May I try it out on you? #sprecher:botRolf #stimmung:laechelt
+{siegeHerausfordererRolf == 0: -> bot_rolf_rat ->}
+-> bot_rolf_angebot
+
+=== bot_rolf_rat ===
+{ambroseFehlt(): ->->}
+{
+- einschaetzungGrob == "leichter":
+    A kindred spirit. He looks for beauty and forgets the board. Play calmly and let him dream. #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzungGrob == "gleich":
+    A kindred spirit, I'm afraid. Whoever looks only for fireworks overlooks the quiet move. You play the quiet ones. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    A kindred spirit. His sacrifices are bold, and you can't refute them yet. Don't take everything he gives you. #sprecher:ambrose #stimmung:nachdenklich
+}
+{
+- einschaetzung == "leicht":
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+- einschaetzung == "sehrSchwer":
+    {~Today you'd be a rowboat beside a paddle steamer. You can still learn something from it.|This will be a lesson, not a game. Lessons have their value too.} #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzung == "aussichtslos":
+    {~To be honest: this is beyond you today. Come back when you've grown.|Good heavens. Against this opponent you'd be a candle in a storm today. Another time.} #sprecher:ambrose #stimmung:nachdenklich
+}
+// Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
+// Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
+// gemeinsamer Tunnel: Die Prüfwerkzeuge kennen keinen Aufrufstapel (inkfluss.py).
+{not ambroseGespuerErklaert: -> gespuer}
+->->
+
+= gespuer
+~ ambroseGespuerErklaert = true
+* [How do you know that? #gedanke]
+- I've spent a lifetime reading opponents: how they hold a piece, what they tell you and what they leave out. #sprecher:ambrose #stimmung:nachdenklich
+And since I died, I hear more. Under strong hands the board hums deeper than the living can hear. #sprecher:ambrose #stimmung:nachdenklich
+I don't hear numbers, only whether it will be easy or hard. My ear has seldom been wrong about that. #sprecher:ambrose #stimmung:laechelt
+->->
+
+=== bot_rolf_angebot ===
++ [“Let's play.”]
+    -> bot_rolf_partie
++ [“Not now.”]
+    All right. I'll keep looking for the most beautiful move. #sprecher:botRolf #stimmung:neutral
+    -> END
+
+=== bot_rolf_partie ===
+~ spieltBotRolf = true
+~ ausgangHerausfordererRolf = ""
+~ beginnePartie("herausforderer.rolf")
+-> END
+
+=== bot_rolf_nachher ===
+~ spieltBotRolf = false
+{
+- ausgangHerausfordererRolf == "sieg":
+    Ah. Another beautiful move that didn't win. I'll write it down anyway. #sprecher:botRolf #stimmung:ueberrascht
+- ausgangHerausfordererRolf == "niederlage":
+    Did you see that sacrifice? I think it was even sound! #sprecher:botRolf #stimmung:lacht
+- ausgangHerausfordererRolf == "remis":
+    A draw. Not a beautiful finish, but an honest one. #sprecher:botRolf #stimmung:laechelt
+- else:
+    Then I'll keep searching. #sprecher:botRolf #stimmung:neutral
+    -> END
+}
++ [“Another one.”]
+    -> bot_rolf_partie
++ [“In a bit.”]
+    -> END
+
+// ---------------------------------------------------------------- Herr Wolff
+
+=== bot_herr_wolff ===
+{
+- spieltBotHerrWolff: -> bot_herr_wolff_nachher
+- not getroffenBotHerrWolff: -> bot_herr_wolff_erst
+- else: -> bot_herr_wolff_wieder
+}
+
+=== bot_herr_wolff_erst ===
+~ getroffenBotHerrWolff = true
+An elderly gentleman with garden shears nods to you over the hedge. #sprecher:erzaehler
+Wolff, good day. My great-grandfather came here from Germany a hundred years ago. #sprecher:botHerrWolff #stimmung:laechelt
+In his suitcase he had three shirts and a chessboard. I still have the board. #sprecher:botHerrWolff #stimmung:laechelt
+I play without tricks, I just go for it. My grandson Tom charges ahead; I don't. #sprecher:botHerrWolff #stimmung:laechelt
+-> bot_herr_wolff_rat ->
+-> bot_herr_wolff_angebot
+
+=== bot_herr_wolff_wieder ===
+The old board is waiting. Another game? #sprecher:botHerrWolff #stimmung:laechelt
+{siegeHerausfordererHerrWolff == 0: -> bot_herr_wolff_rat ->}
+-> bot_herr_wolff_angebot
+
+=== bot_herr_wolff_rat ===
+{ambroseFehlt(): ->->}
+{
+- einschaetzungGrob == "leichter":
+    An honest player without any tricks. He makes mistakes like every beginner; you just have to take them. #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzungGrob == "gleich":
+    A board that came across the ocean, like so many things. He plays simply. Whoever plays simply and precisely wins. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    He's no magician, but he plays solidly. Anyone who still leaves pieces hanging these days will lose to him too. #sprecher:ambrose #stimmung:nachdenklich
+}
+{
+- einschaetzung == "leicht":
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+- einschaetzung == "sehrSchwer":
+    {~Today you'd be a rowboat beside a paddle steamer. You can still learn something from it.|This will be a lesson, not a game. Lessons have their value too.} #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzung == "aussichtslos":
+    {~To be honest: this is beyond you today. Come back when you've grown.|Good heavens. Against this opponent you'd be a candle in a storm today. Another time.} #sprecher:ambrose #stimmung:nachdenklich
+}
+// Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
+// Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
+// gemeinsamer Tunnel: Die Prüfwerkzeuge kennen keinen Aufrufstapel (inkfluss.py).
+{not ambroseGespuerErklaert: -> gespuer}
+->->
+
+= gespuer
+~ ambroseGespuerErklaert = true
+* [How do you know that? #gedanke]
+- I've spent a lifetime reading opponents: how they hold a piece, what they tell you and what they leave out. #sprecher:ambrose #stimmung:nachdenklich
+And since I died, I hear more. Under strong hands the board hums deeper than the living can hear. #sprecher:ambrose #stimmung:nachdenklich
+I don't hear numbers, only whether it will be easy or hard. My ear has seldom been wrong about that. #sprecher:ambrose #stimmung:laechelt
+->->
+
+=== bot_herr_wolff_angebot ===
++ [“Let's play.”]
+    -> bot_herr_wolff_partie
++ [“Not now.”]
+    All right. The hedge is waiting anyway. #sprecher:botHerrWolff #stimmung:neutral
+    -> END
+
+=== bot_herr_wolff_partie ===
+~ spieltBotHerrWolff = true
+~ ausgangHerausfordererHerrWolff = ""
+~ beginnePartie("herausforderer.herrWolff")
+-> END
+
+=== bot_herr_wolff_nachher ===
+~ spieltBotHerrWolff = false
+{
+- ausgangHerausfordererHerrWolff == "sieg":
+    Well played. My great-grandfather would have nodded. That was all the praise we ever gave. #sprecher:botHerrWolff #stimmung:ueberrascht
+- ausgangHerausfordererHerrWolff == "niederlage":
+    I won. Without tricks. So that works too. #sprecher:botHerrWolff #stimmung:lacht
+- ausgangHerausfordererHerrWolff == "remis":
+    A draw. The board didn't want a winner today. #sprecher:botHerrWolff #stimmung:laechelt
+- else:
+    All right. The hedge is waiting anyway. #sprecher:botHerrWolff #stimmung:neutral
+    -> END
+}
++ [“Another one.”]
+    -> bot_herr_wolff_partie
++ [“In a bit.”]
+    -> END
+
+// ---------------------------------------------------------------- Felix
+
+=== bot_felix ===
+{
+- spieltBotFelix: -> bot_felix_nachher
+- not getroffenBotFelix: -> bot_felix_erst
+- else: -> bot_felix_wieder
+}
+
+=== bot_felix_erst ===
+~ getroffenBotFelix = true
+A boy mutters moves to himself: knight f3, bishop c4, short castling. #sprecher:erzaehler
+Oh, hi. Felix. I'm memorizing openings. Ten moves deep. #sprecher:botFelix #stimmung:laechelt
+The first ten moves I play like a grandmaster. At least that's what Moritz says. #sprecher:botFelix #stimmung:laechelt
+After that I'm not so sure. Then I'd rather play something quiet. #sprecher:botFelix #stimmung:laechelt
+-> bot_felix_rat ->
+-> bot_felix_angebot
+
+=== bot_felix_wieder ===
+I've learned a new opening. Want to try it out? #sprecher:botFelix #stimmung:laechelt
+{siegeHerausfordererFelix == 0: -> bot_felix_rat ->}
+-> bot_felix_angebot
+
+=== bot_felix_rat ===
+{ambroseFehlt(): ->->}
+{
+- einschaetzungGrob == "leichter":
+    He learned ten moves like a poem. Leave the poem early, and he's left without a script. #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzungGrob == "gleich":
+    He knows the start of the song, not the verses. Play solidly; the game begins after move ten. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    He comes out of the opening well, better than you, I'm afraid. Hold out until the middlegame, then he gets unsure. #sprecher:ambrose #stimmung:nachdenklich
+}
+{
+- einschaetzung == "leicht":
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+- einschaetzung == "sehrSchwer":
+    {~Today you'd be a rowboat beside a paddle steamer. You can still learn something from it.|This will be a lesson, not a game. Lessons have their value too.} #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzung == "aussichtslos":
+    {~To be honest: this is beyond you today. Come back when you've grown.|Good heavens. Against this opponent you'd be a candle in a storm today. Another time.} #sprecher:ambrose #stimmung:nachdenklich
+}
+// Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
+// Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
+// gemeinsamer Tunnel: Die Prüfwerkzeuge kennen keinen Aufrufstapel (inkfluss.py).
+{not ambroseGespuerErklaert: -> gespuer}
+->->
+
+= gespuer
+~ ambroseGespuerErklaert = true
+* [How do you know that? #gedanke]
+- I've spent a lifetime reading opponents: how they hold a piece, what they tell you and what they leave out. #sprecher:ambrose #stimmung:nachdenklich
+And since I died, I hear more. Under strong hands the board hums deeper than the living can hear. #sprecher:ambrose #stimmung:nachdenklich
+I don't hear numbers, only whether it will be easy or hard. My ear has seldom been wrong about that. #sprecher:ambrose #stimmung:laechelt
+->->
+
+=== bot_felix_angebot ===
++ [“Let's play.”]
+    -> bot_felix_partie
++ [“Not now.”]
+    Okay, then I'll keep studying. #sprecher:botFelix #stimmung:neutral
+    -> END
+
+=== bot_felix_partie ===
+~ spieltBotFelix = true
+~ ausgangHerausfordererFelix = ""
+~ beginnePartie("herausforderer.felix")
+-> END
+
+=== bot_felix_nachher ===
+~ spieltBotFelix = false
+{
+- ausgangHerausfordererFelix == "sieg":
+    That wasn't in any of my notebooks. I think I need to learn eleven moves. #sprecher:botFelix #stimmung:ueberrascht
+- ausgangHerausfordererFelix == "niederlage":
+    Won! And all according to plan. Well, up to move ten. #sprecher:botFelix #stimmung:lacht
+- ausgangHerausfordererFelix == "remis":
+    A draw. That's one way to survive the opening too. #sprecher:botFelix #stimmung:laechelt
+- else:
+    Okay, then I'll keep studying. #sprecher:botFelix #stimmung:neutral
+    -> END
+}
++ [“Another one.”]
+    -> bot_felix_partie
++ [“In a bit.”]
+    -> END
+
+// ---------------------------------------------------------------- Ronja
+
+=== bot_ronja ===
+{
+- spieltBotRonja: -> bot_ronja_nachher
+- not getroffenBotRonja: -> bot_ronja_erst
+- else: -> bot_ronja_wieder
+}
+
+=== bot_ronja_erst ===
+~ getroffenBotRonja = true
+A young woman holds a fishing rod. The float drifts quietly on the water. #sprecher:erzaehler
+Shh. The fish hear everything. I'm Ronja. #sprecher:botRonja #stimmung:laechelt
+Fishing teaches you to wait. My friend Clara never learns that. #sprecher:botRonja #stimmung:laechelt
+I just defend and wait until you try something. People usually try something. #sprecher:botRonja #stimmung:laechelt
+-> bot_ronja_rat ->
+-> bot_ronja_angebot
+
+=== bot_ronja_wieder ===
+The fish aren't biting. Maybe you will? #sprecher:botRonja #stimmung:laechelt
+{siegeHerausfordererRonja == 0: -> bot_ronja_rat ->}
+-> bot_ronja_angebot
+
+=== bot_ronja_rat ===
+{ambroseFehlt(): ->->}
+{
+- einschaetzungGrob == "leichter":
+    She waits like an angler, but her bait is thin. Play a quiet plan, and she'll have nothing to catch. #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzungGrob == "gleich":
+    Patience is her fishing rod. Don't try anything wild, or you'll end up on her hook. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    She waits for your mistake, and today you still make some. Play simply and check every move. #sprecher:ambrose #stimmung:nachdenklich
+}
+{
+- einschaetzung == "leicht":
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+- einschaetzung == "sehrSchwer":
+    {~Today you'd be a rowboat beside a paddle steamer. You can still learn something from it.|This will be a lesson, not a game. Lessons have their value too.} #sprecher:ambrose #stimmung:nachdenklich
+- einschaetzung == "aussichtslos":
+    {~To be honest: this is beyond you today. Come back when you've grown.|Good heavens. Against this opponent you'd be a candle in a storm today. Another time.} #sprecher:ambrose #stimmung:nachdenklich
+}
+// Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
+// Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
+// gemeinsamer Tunnel: Die Prüfwerkzeuge kennen keinen Aufrufstapel (inkfluss.py).
+{not ambroseGespuerErklaert: -> gespuer}
+->->
+
+= gespuer
+~ ambroseGespuerErklaert = true
+* [How do you know that? #gedanke]
+- I've spent a lifetime reading opponents: how they hold a piece, what they tell you and what they leave out. #sprecher:ambrose #stimmung:nachdenklich
+And since I died, I hear more. Under strong hands the board hums deeper than the living can hear. #sprecher:ambrose #stimmung:nachdenklich
+I don't hear numbers, only whether it will be easy or hard. My ear has seldom been wrong about that. #sprecher:ambrose #stimmung:laechelt
+->->
+
+=== bot_ronja_angebot ===
++ [“Let's play.”]
+    -> bot_ronja_partie
++ [“Not now.”]
+    Okay. Back to fishing. #sprecher:botRonja #stimmung:neutral
+    -> END
+
+=== bot_ronja_partie ===
+~ spieltBotRonja = true
+~ ausgangHerausfordererRonja = ""
+~ beginnePartie("herausforderer.ronja")
+-> END
+
+=== bot_ronja_nachher ===
+~ spieltBotRonja = false
+{
+- ausgangHerausfordererRonja == "sieg":
+    Hm. This time you didn't try anything I could catch. #sprecher:botRonja #stimmung:ueberrascht
+- ausgangHerausfordererRonja == "niederlage":
+    Got a bite! I knew you'd try something. #sprecher:botRonja #stimmung:lacht
+- ausgangHerausfordererRonja == "remis":
+    A draw. No fish today. That's fine too. #sprecher:botRonja #stimmung:laechelt
+- else:
+    Okay. Back to fishing. #sprecher:botRonja #stimmung:neutral
+    -> END
+}
++ [“Another one.”]
+    -> bot_ronja_partie
++ [“In a bit.”]
+    -> END

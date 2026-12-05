@@ -1,0 +1,721 @@
+// Ort: Ortskern von Cedar Creek mit Bushaltestelle und Steg (Akt 1). Figuren: Rosa, Victor.
+// Gegenstände: Plakat, Steg. Dialog-Auslöser: busZurueck.
+//
+// Szenen der Story-Bibel (docs/spiel/05_Story_Bibel.md, Abschnitt 4): 14 Ankunft
+// (akt1.ankunftCedarCreek), 21 Victor in Cedar Creek, 22 Sternennacht (Quest
+// cedarCreek.sternennacht, Okafor abgelenkt), 23 Rosa am Steg (Begegnung cedarCreek.rosaDuell),
+// 25 Ende von Akt 1 (akt1.ende), dazu die Rückfahrt nach Maple Falls.
+// Einstiege wie in orte.json: „rosa“, „victor“, „plakat“, „steg“, „bus_zurueck“, „basar“.
+// Die Ankunft (Coach, Juno, Sam) läuft beim ersten Gespräch mit irgendetwas hier draußen, weil
+// beim Aussteigen kein Dialog von selbst startet (Vorschlag im Bericht mittel-1).
+//
+// Gutachten Teil K (13.11.2026): K1.2, K1.3, K1.9, K1.10, K1.13, K1.14, K1.16 bis K1.20 umgesetzt.
+//
+// Variablen: ausgangCedarCreekRosaDuell und nadelCedarCreek setzt die Hülle (regeln/dialogvariablen.ts);
+// maeEingeladen setzt cedar-creek-bibliothek.ink; die übrigen setzt diese Datei.
+
+EXTERNAL beginnePartie(begegnung)
+EXTERNAL setzeZustand(gegner, faktor, grund)
+EXTERNAL reise(karte, ausloeser)
+EXTERNAL gibFund(kennung)
+EXTERNAL oeffneLaden(laden)
+
+// Wer mit {held} geht (regeln/gefolge.ts); die Heimfahrt im Bus beendet Junos Begleitung.
+VAR begleiter = ""
+VAR rivalin = false
+VAR rivale = "Victor"
+VAR rv_er = "er"
+VAR rv_Er = "Er"
+VAR rv_ihn = "ihn"
+VAR rv_Ihn = "Ihn"
+VAR rv_ihm = "ihm"
+VAR rv_Ihm = "Ihm"
+VAR rv_sein = "sein"
+VAR rv_Sein = "Sein"
+VAR ausgangCedarCreekClubkampf = ""
+VAR held = "Du"
+VAR clubkampfZaehlGesagt = false
+VAR erzaehlung1858Gesehen = false
+VAR ambroseVertrauen = 0
+VAR ankunftCedarCreekGesehen = false
+VAR maeEingeladen = false
+VAR sternennachtGesehen = false
+VAR rosaGetroffen = false
+VAR ausgangCedarCreekRosaDuell = ""
+VAR victorCedarCreekGesehen = false
+VAR nadelCedarCreek = 0
+VAR endeAkt1Gesehen = false
+// Das Gespräch begann von selbst: eine Figur sprach an (regeln/ansprechen.ts) oder ein Auslöser im
+// Vorbeigehen (regeln/ortsvorbei.ts, der Steg am Abend, 30.11.2026).
+VAR angesprochen = false
+VAR aufbruchRivertonGesehen = false
+VAR gefundenSchluessel = false
+VAR okaforGetroffen = false
+VAR nachtImLesesaal = false
+VAR schildCedarGesehen = false
+VAR teamAngekommen = false
+VAR nadelRiverton = 0
+VAR nadelIronwood = 0
+VAR ambroseNenntNamen = false
+// Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
+// (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
+VAR abschiedGesehen = false
+// Bücherbasar (Q27-5, 28.11.2026): erster Besuch erzählt, danach nur der Laden.
+VAR basarGesehen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+
+// ---------------------------------------------------------------- Ankunft
+
+=== ankunft ===
+// Runde 11 (VC26 bis VC30, Roman Kapitel 10 und 11): ein Knoten für beide Wege. {held} und Juno
+// kommen am Freitag still an; Coach und Bus kommen erst am Samstagmorgen (team_kommt). Ambrose
+// spricht in dieser Szene nur am Plakat. Klang: Stille S12 (Turmuhr, vier Schläge), dann die
+// Musik der Karte.
+~ ankunftCedarCreekGesehen = true
+{not schildCedarGesehen: Somewhere between the trees a clock strikes. Four times, slowly. #sprecher:erzaehler #klang:turmuhr4 #musik:aus #pause:3}
+Cedar Creek is smaller than Maple Falls and looks older. In the middle, where other towns have a church, stands the library. #sprecher:erzaehler #musik:karte #schwenk:mf2Bibliothek
+On its steps sit two children who look exactly alike, chess pieces in their hands and no board. #sprecher:erzaehler #schwenk:zwillinge
+I won! #sprecher:ivy #stimmung:laechelt
+You moved the rook when I wasn't looking! #sprecher:jonah #stimmung:bitter
+You never look! #sprecher:ivy #stimmung:lacht
+* [“So who won?”]
+    Both point at themselves. Then at each other. #sprecher:erzaehler
+* [Walk past quietly]
+    They fall silent and watch you go. #sprecher:erzaehler
+- Even the street whispers here. #sprecher:juno #stimmung:laechelt #schwenk:held
+Mrs. Okafor is expecting us. The coach only comes tomorrow, with the bus. #sprecher:juno #stimmung:neutral
+-> END
+
+// ---------------------------------------------------------------- Plakat
+
+=== plakat ===
+{not ankunftCedarCreekGesehen: -> ankunft}
+{nachtImLesesaal and not teamAngekommen: -> team_kommt}
+A big, glossy poster: “Perfect Move – Chess for the Future. Coming soon to your town.” #sprecher:erzaehler
+On it, a child smiling into a screen. It is the only shiny thing for miles. #sprecher:erzaehler
+{abschiedGesehen: -> END}
+A poster that threatens. And smiles while it does. #sprecher:ambrose #stimmung:streng
+* [“That's {rivale}'s father's company.”]
+    I see. Then the threat has a name. #sprecher:ambrose #stimmung:nachdenklich
+* [“Maybe it's not so bad.”]
+    Maybe. #sprecher:ambrose #stimmung:nachdenklich #pause
+- -> END
+
+// ---------------------------------------------------------------- Bücherbasar
+
+// Bücherbasar der Bibliothek (Q27-5, Empfehlung umgesetzt 28.11.2026): ein Tisch neben der
+// Haltestelle mit drei Gegenständen (laeden.json, cedarCreek.basar), bezahlt wird in eine
+// Blechdose. Warum: Wer sparsam spielt, hatte nach Maple Falls alles gekauft und in Cedar Creek
+// keinen Laden; Münzen waren in Akt 1 kaum etwas wert. Die Gegenstände greifen später Mr. Dunmore
+// (Glücksbauer), Mrs. Okafor (Schachbuch) und Mr. Harlan in Riverton (Schachuhr) auf.
+=== basar ===
+{not ankunftCedarCreekGesehen: -> ankunft}
+{basarGesehen:
+    The library's book sale. The tin box rattles softly. #sprecher:erzaehler
+    -> basar_laden
+}
+~ basarGesehen = true
+On a table next to the bus stop sit boxes of books and odds and ends. A cardboard sign: “Library Book Sale. Prices on the slips. Money in the tin.” #sprecher:erzaehler
+Beside it, a tin box with a slot. Nobody is watching. #sprecher:erzaehler
+Among the books lie an old chess clock, a well-thumbed chess book and a small wooden pawn on a leather cord. #sprecher:erzaehler
+{not abschiedGesehen: A till without a cashier. In my day I would have taken it for a trap. #sprecher:ambrose #stimmung:laechelt}
+-> basar_laden
+
+= basar_laden
+~ oeffneLaden("cedarCreek.basar")
+-> END
+
+// ---------------------------------------------------------------- Steg
+
+=== steg ===
+{
+- not ankunftCedarCreekGesehen: -> ankunft
+- nadelCedarCreek > 0 and not endeAkt1Gesehen and not erzaehlung1858Gesehen: -> steg_vor_archiv
+- nadelCedarCreek > 0 and not endeAkt1Gesehen and angesprochen: -> steg_abend
+- nadelCedarCreek > 0 and not endeAkt1Gesehen: -> ende_akt1
+- maeEingeladen and not sternennachtGesehen and not nachtImLesesaal and nadelCedarCreek == 0: -> sterne_angebot
+- not gefundenSchluessel: -> fund_schluessel
+- else: -> steg_alltag
+}
+
+// Gutachten K1.3: Der Abend am Steg setzt die Geschichte von 1858 voraus (Treppe, siebenundzwanzig).
+// Befund des Autors 30.11.2026: Der Steg beginnt im Vorbeigehen (orte.json, `vorbei` am Auslöser
+// „steg“); der Hinweis muss dann allein verständlich sein: wohin und warum erst dorthin. Er kommt
+// wieder, wenn {held} den Steg verlässt und wiederkommt, nicht im Stehen (regeln/vorbeilauf.ts).
+=== steg_vor_archiv ===
+Ambrose stands at the railing, looking at the water. He says nothing. #sprecher:erzaehler #pause:2
+Down in the library archive, the box with the years 1850 to 1859 is still waiting. That first, you think. Then the jetty. #sprecher:erzaehler
+-> END
+
+// Befund des Autors 30.11.2026: Im Vorbeigehen beginnt der Abend am Steg von selbst; wer nur zu Rosa
+// will, darf vorbeigehen (sonst endete Akt 1 mit dem Bus, ehe das Duell gespielt war). Die Antwort
+// ist ein Gedanke: Ambrose hört ihn, Juno nicht. Wer den Steg selbst ansieht (Aktionsknopf), will
+// hin: ohne Frage gleich ende_akt1.
+=== steg_abend ===
+Ambrose is already standing at the railing, looking at the water. He is waiting for you. #sprecher:erzaehler
+* [Join him on the jetty]
+    -> ende_akt1
+* [In a moment. Something else first. #gedanke]
+    He nods without turning around. #sprecher:erzaehler
+    -> END
+
+=== sterne_angebot ===
+// Anwesenheit (25.11.2026): Mae, Dex und Mrs. Okafor stehen jetzt am Steg (cedarCreek.maeSteg,
+// dexSteg, okaforSteg), solange die Sternennacht aussteht; Maes Teleskop steht schon dort.
+It is getting dark. On the jetty, Mae, Dex and Juno are spreading out a blanket. #sprecher:erzaehler #uhr:abend #schwenk:maeSteg
+Mrs. Okafor has brought a thermos. #sprecher:erzaehler
+There you are! It's about to start! #sprecher:mae #stimmung:froh
+* [Sit down with them]
+    -> sterne
+// Nicht zu verpassen (19.11.2026): Die Nacht im Lesesaal beginnt erst nach den Sternen (sterne_ende).
+// Wer müde ist, wird von Mae überredet; vorher ging die Szene hier verloren, in der Simulation in
+// neun von zwölf Läufen.
+* [“I'm too tired. Another time.”]
+    Just a few minutes! The first one's bound to come soon. #sprecher:mae #stimmung:froh
+    Juno shifts over on the blanket and pats the spot beside her. #sprecher:erzaehler
+    -> sterne
+
+=== sterne ===
+// Runde 11 (VC77 bis VC81, Roman Kapitel 14): weit, warm, zärtlich. Keine Erklärung der
+// Spielwirkung; die Müdigkeit zeigt sich erst am Morgen am Brett. Ambroses Erinnerung nur, wenn
+// die Hand auf dem Brett liegt (sterne_ambrose). Klang: Stille S20 bis zur ersten Sternschnuppe,
+// dann das Nachtstück.
+// sternennachtGesehen erst am Ende (sterne_ende): Wer mitten in der Nacht abbricht, bekommt die
+// Sternennacht am Steg wieder angeboten, sonst bliebe die Quest offen (19.11.2026).
+Mae has set up a telescope that is taller than she is. #sprecher:erzaehler #musik:aus #geraeusch:grillen #licht:nacht #teilchen:sternschnuppen #uhr:nacht #gehe:held>maeSteg #schwenk:held
+Dex has rigged up a red lamp, “so your eyes don't get a fright”. Every few minutes it goes out. #sprecher:erzaehler
+That one's Cassiopeia. It looks like a W. #sprecher:mae #stimmung:laechelt
+And that's the Big Dipper, and that … #sprecher:mae #stimmung:laechelt
+Mae. You don't have to name everything. #sprecher:dex #stimmung:laechelt
+Yes, I do. Otherwise you don't know what you're seeing. #sprecher:mae #stimmung:laechelt
+* {not abschiedGesehen} [Put your hand on the board]
+    The board lies beside you on the blanket, wrapped in its towel. #sprecher:erzaehler
+    -> sterne_ambrose ->
+* [Look up]
+    Above the cedars, more stars come out than you have ever seen. #sprecher:erzaehler #bild:sternenhimmel
+- There! #sprecher:mae #stimmung:froh
+That was a plane. #sprecher:dex #stimmung:laechelt
+Then a streak across the sky, bright and already gone. #sprecher:erzaehler #klang:sternschnuppe #pause
+Did you make a wish? #sprecher:juno #stimmung:laechelt #musik:nachtstueck
+* [Nod]
+* [Look up]
+- You're not allowed to say it. #sprecher:mae #stimmung:laechelt
+You did make a wish. It has to do with the board, and with someone who still owes a move. #sprecher:erzaehler #pause
+Mrs. Okafor has got up and stands behind you, the blanket around her shoulders. #sprecher:erzaehler
+When I was your age, my uncle taught me chess. On a rooftop in Lagos. #sprecher:okafor #stimmung:laechelt
+He said: Patience, Grace. The night is long, and your opponent tires before you do. #sprecher:okafor #stimmung:laechelt #pause
+For sixty years I believed that was advice about chess. #sprecher:okafor #stimmung:nachdenklich
+* [Keep looking up]
+* [Close your eyes]
+- -> sterne_ende
+
+// Eigener Knoten, damit die Quest „Sternennacht am Steg“ erst hier endet (sie beginnt bei Maes
+// Einladung): Wer mitten in der Nacht abbricht, bekommt sie am Steg wieder angeboten. Ablehnen geht
+// nicht mehr (sterne_angebot, okafor_bis_morgen; 19.11.2026), deshalb bleibt sie nie offen.
+=== sterne_ende ===
+~ sternennachtGesehen = true
+Mrs. Okafor had said half an hour. She stays until after midnight. #sprecher:erzaehler
+You count eleven shooting stars. #sprecher:erzaehler
+Dex's lamp goes out for good. Nobody misses it. #sprecher:erzaehler
+~ setzeZustand("cedarCreek.okafor", 1.3, "zustand.schlechtGeschlafen")
+// Die Nacht verbringen {held} und Juno im Lesesaal (Roman, Kapitel 10 und 14).
+~ nachtImLesesaal = true
+// Befund des Autors 30.11.2026 („teleportiert“): Der Weg zur Bibliothek ist zu sehen. {held} geht
+// in zwei Zeilen bis vor die Tür (je unter 8 Sekunden; Juno folgt, regeln/gefolge.ts), Mrs. Okafor
+// geht voraus und hinein (`>nebenbei`, ihr Weg ist länger als eine Zeile). Erst dann der Wechsel.
+At some point you roll up the blanket. Mae and Dex pack up the telescope. #sprecher:erzaehler
+Mrs. Okafor walks ahead with the thermos and unlocks the library. #sprecher:erzaehler #gehe:okaforSteg>bibliothekTuer>nebenbei #gehe:held>34,20
+You follow with Juno, across the quiet street to the library. Inside, the mats are waiting between the shelves. #sprecher:erzaehler #gehe:held>23,17
+// Auftritt (26.11.2026): Der Text bringt {held} in den Lesesaal, also geht die Szene dorthin. Sonst
+// stand {held} um Mitternacht noch am Steg, und der Coach und Sam (nachtImLesesaal) kamen dort an,
+// Stunden vor ihrem Bus am Morgen (team_kommt).
+~ reise("cedarCreek.bibliothek", "bibliothekAusgang")
+-> END
+
+=== ende_akt1 ===
+// Runde 11 (VC95 bis VC104, Roman Kapitel 16): leise, entschlossen; am Schluss ein Schatten, den
+// niemand ausdeutet. Erst der Fehler („Lass mich“ kam als Partiemoment im Clubkampf), dann der
+// Wunsch als Folge. Hier fällt das dritte „Später“. Klang nach 21_Klangplan.md (S25, S26).
+// Porträtfassung „lacht ohne Spott“ gibt es noch nicht.
+~ endeAkt1Gesehen = true
+// Befund des Autors 30.11.2026: Es war Tag, der Schritt hieß „Am Abend“. Jetzt wartet {held} hier
+// bis zum Abend (Juno hat es nach dem Clubkampf vorgeschlagen), und die Uhr springt mit dieser Zeile.
+You stay by the creek until the afternoon is gone. Juno has her headphones in and is counting clouds. #sprecher:erzaehler #uhr:abend #licht:abend
+The water is red with the sun. The cedars stand black against it. #sprecher:erzaehler #musik:cedarCreek.steg
+You sit down at the end of the planks and lay the board beside you, without its towel. He stands at the railing. #sprecher:erzaehler #gehe:held>52,15
+-> fehler_am_steg ->
+* [“What is it you actually want?”]
+* [“You find counting boring. What do you want?”]
+- What I want. #sprecher:ambrose #stimmung:nachdenklich
+A fish jumps. The rings spread apart. #sprecher:erzaehler #pause:2
+One game without a flaw. #sprecher:ambrose #stimmung:nachdenklich #musik:ambrose
+He says it just like that. Not proudly. #sprecher:erzaehler
+The way you admit something. #sprecher:erzaehler
+One. Right from beginning to end, and beautiful from beginning to end. #sprecher:ambrose #stimmung:nachdenklich
+All my life I believed you had to choose. Hale played correctly, and I played beautifully. #sprecher:ambrose #stimmung:nachdenklich
+* [Listen]
+- He won. And I told myself it was worth it. #sprecher:ambrose #stimmung:bitter #pause
+I almost had it. The one game – on this board. #sprecher:ambrose #stimmung:nachdenklich
+* [“The correspondence game.”]
+* [Look at the board]
+- Against him. By letter. #sprecher:ambrose #stimmung:nachdenklich
+Every move on the road for days, sometimes weeks. #sprecher:ambrose #stimmung:nachdenklich
+I never played so slowly. So honestly. #sprecher:ambrose #stimmung:laechelt
+All that was missing was his reply. One move. #sprecher:ambrose #stimmung:nachdenklich #pause:2
+* [“And he never replied.”]
+* [Wait]
+- Someone said: Later. #sprecher:ambrose #stimmung:traurig #musik:aus #pause:3
+The word lies between you on the jetty. #sprecher:erzaehler
+* [“Then we'll play it now.”]
+    ~ ambroseVertrauen = ambroseVertrauen + 1
+    Ambrose stares at you. #sprecher:erzaehler
+    You don't know what you're saying. #sprecher:ambrose #stimmung:ueberrascht
+    ** [“No. But I'm saying it anyway.”]
+    ** [“I'll get better. You'll teach me.”]
+    -- -> ende_akt1_lachen
+* [“I'm not good enough. Not yet.”]
+    No. Not yet. #sprecher:ambrose #stimmung:nachdenklich #pause:2
+    ** [“But I'll get better. And then we'll play it.”]
+        ~ ambroseVertrauen = ambroseVertrauen + 1
+        You don't know what you're saying. #sprecher:ambrose #stimmung:ueberrascht
+        -> ende_akt1_lachen
+
+// Gutachten K1.2: Das Lachen ohne Spott fällt in jedem Zweig.
+=== ende_akt1_lachen ===
+Ambrose laughs. For the first time without mockery. #sprecher:erzaehler #musik:aus
+It sounds like someone who has been holding his breath for a very long time. #sprecher:erzaehler #pause:4
+A child. By all the saints. #sprecher:ambrose #stimmung:lacht
+A child with an eraser for a queen. #sprecher:ambrose #stimmung:lacht
+-> ende_akt1_bus
+
+=== ende_akt1_bus ===
+// Gehdauer (gehdauer.py, 3.12.2026): Der Weg zum Bus ist lang; die nächste Zeile legt das Szenenbild
+// der Fahrt darüber, also wartet der Dialog nicht auf den Weg (`>nebenbei`).
+// Juno fährt mit im Bus; zu Hause steht sie wieder an ihren Plätzen (regeln/gefolge.ts).
+~ begleiter = ""
+Behind you, the bus honks. Mr. Kettering drives the way he has driven for thirty-one years. #sprecher:erzaehler #klang:bus_hupe #gehe:held>kettering>nebenbei
+// Szenenbild (Befund des Autors 29.11.2026): Die Fahrt steht als Bild über der Karte, statt dass alle an
+// der Haltestelle warten, bis der Dialog mit der Reise endet (dialog/szenenbild.ts).
+The Widow. – The Henhouse. – Careful, Long Otis. #sprecher:kettering #stimmung:laechelt #musik:busfahrt #geraeusch:bus_innen #szenenbild:busfahrt
+Sam falls asleep after the third bend, head on the chess case. #sprecher:erzaehler
+Up front, the coach is working something out on a score sheet. Not a chess problem: numbers with dollar signs. #sprecher:erzaehler
+* [Ask Juno what the coach is calculating]
+    No idea. She turned the sheet over when I looked. #sprecher:juno #stimmung:nachdenklich
+* [Look out of the window]
+    The cedars fall behind, one after another. #sprecher:erzaehler
+- Two club pins. A maple leaf, a book. {sternennachtGesehen:Shooting stars: eleven.} #sprecher:juno #stimmung:laechelt
+Her phone buzzes. Her face changes. #sprecher:erzaehler #klang:handy
+My cousin. From Riverton. #sprecher:juno #stimmung:laechelt
+They've got a club in the park there, always have. It's being reorganized. #sprecher:juno #stimmung:laechelt
+A photo: a row of tables with screens, and nobody sitting at them. #sprecher:erzaehler #bild:fotoRiverton #musik:aus #klang:konzern
+Underneath: “With Perfect Move. Isn't it great?” #sprecher:erzaehler #pause:2
+The board is in your backpack. Black to move. #sprecher:erzaehler
+Later, you think. But not for much longer. #sprecher:erzaehler
+// Lektorat 19.11.2026: Die Heimfahrt ist erzählt; danach steht {held} in Maple Falls, nicht am Steg.
+~ reise("mapleFalls.park", "bushaltestelle")
+-> END
+
+=== fehler_am_steg ===
+// Lektorat 19.11.2026: Ohne den Moment „Lass mich“ (Partie früher gewonnen) spricht Ambrose nur von
+// dem, was er gesehen hat; nach einem Remis hat {held} niemanden geschlagen.
+{clubkampfZaehlGesagt:I would have cost you the game.|Today I saw a hole in her king's position. I kept quiet.} #sprecher:ambrose #stimmung:bitter
+// Lektorat 27.11.2026: „Hast du aber nicht.“ widersprach der Fassung „Ich habe geschwiegen.“
+* [{clubkampfZaehlGesagt:“But you didn't.”|“Good thing you kept quiet.”}]
+* [“I counted. The way you taught me.”]
+- {clubkampfZaehlGesagt:Because you asked. I would not have asked. I never asked.|Because you counted. I would not have counted. I never counted.} #sprecher:ambrose #stimmung:nachdenklich
+{clubkampfZaehlGesagt:One hole in a king's position, and I am twenty-seven again and want the staircase to applaud.|In the old days I would have thrown the rook in, just so the staircase would applaud.} #sprecher:ambrose #stimmung:bitter
+You don't play beautifully, {ambroseNenntNamen:{held}|apprentice}. I say that without malice. #sprecher:ambrose #stimmung:nachdenklich
+You play like someone who locks up the house before leaving. First the windows, then the door. #sprecher:ambrose #stimmung:laechelt
+In my day I would not even have said good morning to someone like that. #sprecher:ambrose #stimmung:laechelt
+{ausgangCedarCreekClubkampf == "remis":And today you held a woman I would not be sure of beating.|And today you beat a woman I would not be sure of beating.} #sprecher:ambrose #stimmung:stolz
+->->
+
+// Runde 11 (Roman, Kapitel 14): Ambrose in der Sternennacht, nur mit dem Brett. Bereitet Port
+// Delacroix vor (Geburtsort, Vater Klavierbauer; akt1_befunde.md, Abschnitt 7), ohne es zu nennen.
+// Tunnel aus „sterne“.
+=== sterne_ambrose ===
+They are still where they always were. Everything else has changed: lights without flames, carriages without horses. #sprecher:ambrose #stimmung:still
+Where I was born, I used to sit on the quay at night. My father built pianos and delivered them upriver. #sprecher:ambrose #stimmung:nachdenklich
+He came home late. #sprecher:ambrose #stimmung:nachdenklich
+I would look up and think that one day I would be as well known as one of those. One with a name. #sprecher:ambrose #stimmung:nachdenklich
+{okaforGetroffen:A footnote. Six words.|No star bears my name. Not even a newspaper.} #sprecher:ambrose #stimmung:still #pause:2
+// Befund des Autors 30.11.2026: „Antworten kannst du ihm nicht“ widersprach den Gedankenantworten
+// (Blickpunkte, ambrose-blick.ink). Laut nicht, vor den anderen; in Gedanken schon (`#gedanke`).
+You can't answer him out loud, not in front of the others. In your thoughts you can. #sprecher:erzaehler
+* [I know your name. That's one already. #gedanke]
+    He looks up for a long time. #sprecher:erzaehler
+    A child on a blanket knows it. Perhaps that is enough. #sprecher:ambrose #stimmung:still
+* [Keep your hand on the board]
+* [Look up]
+- ->->
+
+=== fund_schluessel ===
+// Übergreifender Fund E4.2 (Bibel, Szene 23): Auflösung in Riverton bei Mrs. Albescu (Szene 33).
+// gefundenSchluessel setzt die Hülle bei gibFund (regeln/dialogvariablen.ts). Runde 11 (VC84,
+// VC85, Roman Kapitel 14): Rosa sagt es einfach, Ambrose schweigt.
+{nachtImLesesaal: In the morning there is mist on the creek. Somewhere a fishing line whirs. #sprecher:erzaehler #klang:angelschnur}
+In the reeds by the jetty something rusty glints: a big key with a round bow. #sprecher:erzaehler
+{not rosaGetroffen: At the end of the jetty sits a woman with a fishing rod. She doesn't turn around. #sprecher:erzaehler}
+An angler lost that. Two years ago already. #sprecher:rosa #stimmung:nachdenklich #schwenk:rosa
+Take it with you. Maybe you'll find the lock. #sprecher:rosa #stimmung:laechelt
+~ gibFund("schluessel")
+-> END
+
+=== steg_alltag ===
+{nadelCedarCreek > 0:
+    The jetty lies quiet in the evening sun. The bus to Maple Falls is waiting at the stop. #sprecher:erzaehler
+- else:
+    The creek glitters under the jetty. {sternennachtGesehen:This is where you counted eleven shooting stars.|You could probably see the stars well from here in the evening.} #sprecher:erzaehler
+}
+-> END
+
+// ---------------------------------------------------------------- Rosa
+
+=== rosa ===
+{not amplatz: -> rosa_unterwegs}
+{
+- not ankunftCedarCreekGesehen: -> ankunft
+- not rosaGetroffen: -> rosa_erstes_treffen
+- ausgangCedarCreekRosaDuell == "" or ausgangCedarCreekRosaDuell == "abgebrochen": -> rosa_angebot
+- ausgangCedarCreekRosaDuell == "remis": -> rosa_nach_remis
+- ausgangCedarCreekRosaDuell == "niederlage": -> rosa_nach_niederlage
+- else: -> rosa_nach_sieg
+}
+
+=== rosa_erstes_treffen ===
+~ rosaGetroffen = true
+{gefundenSchluessel:The woman with the fishing rod does turn around now. Beside her is a board with magnetic pieces.|At the end of the jetty sits a woman with a fishing rod. Beside her is a board with magnetic pieces.} #sprecher:erzaehler
+Easy, easy. The fish can tell when you fidget. #sprecher:rosa #stimmung:laechelt
+So can your opponent. I'm Rosa. #sprecher:rosa #stimmung:laechelt
+-> rosa_angebot
+
+=== rosa_angebot ===
+I'll set something up for you. You have White and get to attack. #sprecher:rosa #stimmung:laechelt
+Ten moves. No fidgeting. #sprecher:rosa #stimmung:laechelt
+* [“Deal.”]
+    -> rosa_duell
+* [“Not now.”]
+    The fish will wait. So will I. #sprecher:rosa #stimmung:laechelt
+    -> END
+
+=== rosa_duell ===
+~ beginnePartie("cedarCreek.rosaDuell")
+Rosa lays the rod across her knees and sets up the pieces. #sprecher:erzaehler
+-> END
+
+=== rosa_nach_sieg ===
+No fidgeting. Good. #sprecher:rosa #stimmung:laechelt
+Another round while the fish are asleep? #sprecher:rosa #stimmung:laechelt
+{not abschiedGesehen:
+    Steady hands, steady head. I didn't have that at your age. #sprecher:ambrose #stimmung:laechelt
+}
++ [“One more.”]
+    -> rosa_duell
++ [“Not now.”]
+    -> END
+
+=== rosa_nach_niederlage ===
+Fidgeted. The advantage swam away – again? #sprecher:rosa #stimmung:laechelt
+Easy, easy. The king isn't going anywhere. #sprecher:rosa #stimmung:laechelt
++ [“Rematch.”]
+    -> rosa_duell
++ [“Not now.”]
+    -> END
+
+// Remis im Stellungsduell oder Endspiel (Regelwerk R13, R13a): Vorteil unter dem Mindest-
+// vorteil. Vorher ging es in rosa_nach_sieg mit „gewonnen“ und Karte (schwacher Spieler im
+// Spieler-Durchlauf, 19.11.2026).
+=== rosa_nach_remis ===
+Held, but not built on. A draw – again? #sprecher:rosa #stimmung:laechelt
++ [“Rematch.”]
+    -> rosa_duell
++ [“Not now.”]
+    -> END
+
+// ---------------------------------------------------------------- Victor
+
+=== victor ===
+{
+- not ankunftCedarCreekGesehen: -> ankunft
+- not victorCedarCreekGesehen: -> victor_tablet
+- else: -> victor_alltag
+}
+
+=== victor_tablet ===
+// Runde 11 (VC74 bis VC76, Roman Kapitel 13): erst sieht man ihn verlieren, dann kommt die Frage;
+// der Riss ist eine gemessene Stille von drei Sekunden (#pause:3). Victor durchgehend kalt; die
+// Porträtfassung „Riss“ für genau eine Zeile gibt es noch nicht (bis dahin muede). Klang: Stillen
+// S18 und S19 (21_Klangplan.md), Victors Thema beim Gehen.
+Someone is standing at the bus stop. Upright, feet together, the tablet in both hands. #sprecher:erzaehler #musik:aus #schwenk:victor
+The poster hangs above {rv_ihm}. #sprecher:erzaehler
+{rv_Er} makes a move. The program answers instantly. #sprecher:erzaehler #klang:tablet
+A soft click, like a fingernail on glass. #sprecher:erzaehler
+* [“Are you playing against that thing?”]
+    I'm training. My father is at the town hall. #sprecher:victor #stimmung:kalt
+    The county has three libraries. He wants all three. #sprecher:victor #stimmung:kalt
+    For screens. It's more efficient. #sprecher:victor #stimmung:kalt
+* [Walk on quietly]
+    {rv_Er} doesn't look up. Click. #sprecher:erzaehler #klang:tablet
+    -> END
+- On the screen it goes very fast and very precisely. {rv_Er} is losing. #sprecher:erzaehler
+Slowly, move by move, against something that never hesitates. #sprecher:erzaehler
+* [“Do you ever win?”]
+    A draw. Once a month. #sprecher:victor #stimmung:kalt
+    My father says a draw against weaker players is a loss. Against this, it's a success. #sprecher:victor #stimmung:bitter
+* [Leave]
+    -> END
+- {rv_Er} taps “New Game”. #sprecher:erzaehler
+* [“Do you actually enjoy it?”]
+    ~ victorCedarCreekGesehen = true
+    {rv_Sein} hand stops above the screen. #sprecher:erzaehler #geraeusch:aus #pause:3
+    That's not a question you ask during training. #sprecher:victor #stimmung:muede
+    {rv_Er} makes a move. The program answers. #sprecher:erzaehler #klang:tablet
+    But {rv_er} needed three seconds. You counted. #sprecher:erzaehler
+    -> victor_weg
+* [Leave]
+    -> END
+
+=== victor_weg ===
+Only on the way to the jetty, between the cedar hedges, do you hear Ambrose again. #sprecher:erzaehler #musik:victor
+{rv_Er} holds {rv_sein} head the way he did. A little to one side – when he was calculating. #sprecher:ambrose #stimmung:nachdenklich
+* [“The way who did?”]
+    No answer. #sprecher:erzaehler #pause:2
+* [Say nothing]
+- -> END
+
+=== victor_alltag ===
+{rivale} keeps playing on {rv_sein} tablet. {rv_Er} doesn't look up. #sprecher:erzaehler
+-> END
+
+// ---------------------------------------------------------------- Rückfahrt
+
+=== bus_zurueck ===
+{
+- not ankunftCedarCreekGesehen: -> ankunft
+- nachtImLesesaal and not teamAngekommen: -> team_kommt
+- endeAkt1Gesehen:
+    The bus to Maple Falls. The windows are golden in the evening light. #sprecher:erzaehler #klang:bus
+- nadelCedarCreek > 0:
+    The bus leaves at seven. At the jetty the water is red with the sun. #sprecher:erzaehler
+- else:
+    // Lektorat der Lesefassung, 17.11.2026: nicht mehr „fährt jede Stunde“; in Maple Falls hängt der
+    // Zettel „Mr. Kettering fährt nach Cedar Creek nur samstags“, deshalb gehen die beiden zu Fuß.
+    The Cedar Creek bus stop. {teamAngekommen:The away match is still on.|Tomorrow is the club match.} #sprecher:erzaehler
+    // Lektorat Akt 1, 17.11.2026: Am Freitag steht Mr. Kettering schon hier, obwohl er „nur samstags“
+    // nach Cedar Creek fährt. Er wohnt im Ort; die Fahrt hinüber am Freitag ist seine Leerfahrt.
+    {not teamAngekommen: Mr. Kettering lives here. Today he drives the bus back to Maple Falls empty; tomorrow morning he brings the team. #sprecher:erzaehler}
+}
+// Lektorat 19.11.2026: Nach dem Gespräch mit Kettering zurück zu den Wahlen, ohne die Einleitung.
+// Lektorat 20.11.2026 (Story-Bibel, Ablauf Akt 1: „Der Bus … bleibt für die Rückfahrt“): Die
+// Vorhut schläft erst im Lesesaal; vorher fährt der Bus ohne {held}.
+{not nachtImLesesaal and not endeAkt1Gesehen: You're not going back yet. You two are the advance party. #sprecher:erzaehler}
+- (wahl)
++ {nachtImLesesaal or endeAkt1Gesehen} [Ride to Maple Falls]
+    The bus rolls along the country road. Behind you the cedars grow smaller. #sprecher:erzaehler #szenenbild:busfahrt
+    ~ reise("mapleFalls.park", "bushaltestelle")
+    -> END
++ [Talk to the bus driver]
+    -> kettering
++ [Stay a while longer]
+    -> END
+
+// ---------------------------------------------------------------- Ankunft zu Fuß (W5)
+// Ankunft über den Flussweg: dieselbe Szene wie „ankunft“ (Runde 11, VC30).
+
+// Anwesenheit (25.11.2026): Die Ankunft lief am Ende des Flusswegs, also auf dessen Karte, und
+// erzählte schon die Zwillinge auf der Bibliothekstreppe. Jetzt spielt sie beim Betreten von Cedar
+// Creek (Eingang der Karte cedarCreek.aussen, orte.json), wo die Zwillinge stehen.
+=== ankunft_zu_fuss ===
+The river path ends at the Cedar Creek bus stop. #sprecher:erzaehler
+-> END
+
+// ---------------------------------------------------------------- Zedernpfad nach Maple Falls
+// Übergang „zedernpfad“ (orte.json, wenn: nadelCedarCreek): Der Pfad ist bis zur zweiten Nadel
+// gesperrt, wie auf der Seite des Parks (maple-falls-park.stamm_s2, Kartengutachten Akt 1).
+
+=== zedernpfad_zu ===
+{nadelCedarCreek >= 1:
+    -> END
+- else:
+    The path leads in among the cedars, toward Maple Falls. A few steps in, a fallen trunk lies across the way. #sprecher:erzaehler
+    You can't get over it from this side. The bus is quicker anyway. #sprecher:erzaehler
+    -> END
+}
+
+// ---------------------------------------------------------------- Aufbruch nach Riverton (Akt 2)
+// Übergang „zedernwald“ am Steg (orte.json, wenn: endeAkt1Gesehen): läuft vor dem Wechsel auf
+// die Route wegCedarRiverton. Erstes Mal: Szene 26 der Bibel (akt2.aufbruch); die Quest
+// riverton.parkclub beginnt danach mit dem Betreten des Zedernwalds.
+
+=== zedernwald ===
+{
+- not endeAkt1Gesehen:
+    A narrow forest track leads in among the cedars. It's too late for that today; the bus is waiting. #sprecher:erzaehler
+    -> END
+- aufbruchRivertonGesehen:
+    The forest track to Riverton. Juno is already walking a little way ahead. #sprecher:erzaehler
+    -> END
+}
+// Runde 11 (Roman, Kapitel 17, Szene 26): Oktober; Juno zeigt jeden Tag dasselbe Foto (die Reihe
+// Bildschirmtische, wie im Bus am Ende von Akt 1); Coach Delgado hat eine Sitzung im Schulamt und
+// sieht dabei zum Bildschirm; Mama fragt weniger. Den Baumwitz sagt Ambrose nur hier (nicht mehr bei
+// der Ankunft in Akt 1). Musik: das Klavier von Cedar Creek mit gehendem Bass (Klangplan Akt 2).
+~ aufbruchRivertonGesehen = true
+It has turned October. You took the bus as far as Cedar Creek and are standing on the jetty, where the creek runs into the forest. #sprecher:erzaehler
+Juno holds out her phone. The same photo as on the bus: a meadow, a row of tables with screens. #sprecher:erzaehler
+She shows it to you every day. As if it might change if you look at it often enough. #sprecher:erzaehler
+We have to go there. Before it's gone. #sprecher:juno #stimmung:ueberrascht
+* [“Before what's gone?”]
+    I don't know. Whatever was there before. #sprecher:juno #stimmung:nachdenklich
+* [Nod]
+- Coach Delgado can't come. A meeting at the school board. #sprecher:erzaehler
+When she said it, she glanced at the screen on her desk. #sprecher:erzaehler
+On your phone, a message from Mom: “Riverton. Take the train back, before it gets dark.” #sprecher:erzaehler
+She didn't ask why. She asks less these days. #sprecher:erzaehler
+* [“Let's go, then. On foot through the forest.”]
+    On foot! We'll take the train back. #sprecher:juno #stimmung:froh
+    An adventure with a return ticket. #sprecher:juno #stimmung:froh
+* [“And what if we're too late?”]
+    Then at least we'll see what's there now. And I'll write it down. #sprecher:juno #stimmung:laechelt
+- Trees older than I am. Finally, someone my own age. #sprecher:ambrose #stimmung:lacht
+-> END
+
+// ================================================================ Runde 11: Roman, Kapitel 10
+// Geänderter Ablauf (docs/spiel/roman/akt1_teil3.md, „Neu gegenüber der Story-Bibel“): {held}
+// und Juno kommen am Freitag zu Fuß an, schlafen im Lesesaal, das Team kommt am Samstag mit dem
+// Bus. Der Bus bleibt für die Rückfahrt und zum Hin- und Herfahren. Die Turmuhr schlägt bei der
+// Ankunft (Klang turmuhr, neu; Dokument 21 ordnet ihn zu); die Ankunft selbst steht im Knoten
+// „ankunft“ oben. Stimmung: still, dann forschend.
+
+// Anwesenheit (25.11.2026): Coach und Sam stehen an der Haltestelle, solange das Team noch nicht
+// angekommen ist (cedarCreek.coachCedar, samCedar); teamAngekommen erst am Ende, sonst verschwänden
+// sie mitten im Gespräch, und am Schluss gehen sie zur Bibliothek.
+=== team_kommt ===
+// Auftragslogik (1.12.2026): Wer den Clubkampf schon gespielt hat, hörte die Uhr dabei zwölf
+// schlagen (okafor_nadel); dann kommt der Bus nicht mehr „um acht“ und nicht mit „Morgen“.
+{nadelCedarCreek > 0:The clock strikes over the town. Out on the street, a bus finally rattles in, hours late.|The clock over the town strikes eight. Out on the street, a bus rattles in.} #sprecher:erzaehler #klang:bus
+Then a two-finger whistle. #sprecher:erzaehler #klang:pfiff_finger #gehe:coachCedar>held;samCedar>held
+{nadelCedarCreek > 0:There you are, advance party! Flat tire just past the Widow. Is the library still standing?|Morning, advance party! Is the library still standing?} #sprecher:coachDelgado #stimmung:laechelt
+I slept on the bus. With my head on the chess case, and that thing is hard. #sprecher:sam #stimmung:laechelt
+* {sternennachtGesehen} [“We saw eleven shooting stars.”]
+    Eleven? And I was asleep – typical. #sprecher:sam #stimmung:ueberrascht
+* [“We slept on mats. Between the shelves.”]
+    Between books? I'd never have fallen asleep there. #sprecher:sam #stimmung:lacht
+    Yes, I would. #sprecher:sam #stimmung:lacht
+// Lektorat 27.11.2026: Wer am Morgen zuerst zu Mrs. Okafor geht, hat den Clubkampf schon gespielt,
+// wenn der Bus kommt (okafor_clubkampf wartet nicht auf das Team). Dann kein „Clubkampf am Vormittag“.
+-
+{nadelCedarCreek > 0:
+    You've already played? Without the whistle? #sprecher:coachDelgado #stimmung:laechelt #klang:pfiff
+    Then you'll show me the game in the library. Move by move. #sprecher:coachDelgado #stimmung:froh
+- else:
+    Club match this morning. Until then: clear heads, pieces sorted. #sprecher:coachDelgado #stimmung:froh #klang:pfiff
+}
+The bus waits until this evening. Mr. Kettering will drive us back. #sprecher:coachDelgado #stimmung:neutral
+~ teamAngekommen = true
+// Gehdauer (gehdauer.py, 3.12.2026): Der Weg zur Bibliothekstür ist bis zu 32 Felder lang; als letzte
+// Zeile wartet der Dialog nicht darauf, der Held kann gleich weitergehen.
+The coach and Sam walk ahead to the library. #sprecher:erzaehler #gehe:coachCedar>bibliothekTuer>nebenbei;samCedar>bibliothekTuer>nebenbei
+-> END
+
+// ---------------------------------------------------------------- Mr. Kettering, der Busfahrer
+// Kleine Geschichte (Dokument 20, Cedar Creek). Stufen wie auf dem Weg: A bis zur Nadel von Cedar
+// Creek, B danach bis zur Nadel von Riverton, C in Akt 2, D nach Akt 2 (nadelIronwood). Spricht
+// mit eigener Kennung „kettering“ (noch ohne Porträt). Einstieg: Wahl in bus_zurueck.
+
+=== kettering ===
+// Lektorat der Lesefassung, 17.11.2026: Am Samstagmorgen kommt zuerst der Bus mit dem Team. Sonst las
+// Mr. Kettering an der Haltestelle Zeitung, und gleich darauf klapperte sein Bus erst heran.
+{nachtImLesesaal and not teamAngekommen: -> team_kommt}
+{
+- nadelIronwood > 0: -> kettering_d
+- nadelRiverton > 0: -> kettering_c
+- nadelCedarCreek > 0: -> kettering_b
+- else: -> kettering_a
+}
+
+=== kettering_a ===
+The bus driver has pushed his cap back and is reading the paper. #sprecher:erzaehler #gehe:held>kettering
+Thirty-one years I've been driving this route. Every bend has a name. #sprecher:kettering #stimmung:laechelt
+Most of them I gave out myself. #sprecher:kettering #stimmung:laechelt
++ [“Which bend is the nicest?”]
+    The Widow. Right after it you can see the waterfall. #sprecher:kettering #stimmung:laechelt
++ [“Doesn't it get boring?”]
+    The bends stay the same. The people don't. #sprecher:kettering #stimmung:laechelt
+- -> bus_zurueck.wahl
+
+=== kettering_b ===
+The line's under review, they told me. What there is to review, I couldn't say. #sprecher:kettering #stimmung:nachdenklich #gehe:held>kettering
+He folds up the newspaper. #sprecher:erzaehler
+I'll keep driving it, anyway, as long as they let me. #sprecher:kettering #stimmung:nachdenklich
+-> bus_zurueck.wahl
+
+=== kettering_c ===
+A new timetable hangs at the bus stop. The columns are shorter than they used to be. #sprecher:erzaehler #gehe:held>kettering
+Mr. Kettering glances over at it and says nothing. He nods to you and starts the engine. #sprecher:erzaehler
+-> bus_zurueck.wahl
+
+=== kettering_d ===
+The new timetable has been pasted over. Written on it in ballpoint pen: “Runs after all.” #sprecher:erzaehler #gehe:held>kettering
+Thirty-one years. And a few months, but who's counting? #sprecher:kettering #stimmung:laechelt
+{not abschiedGesehen:
+    A man who won't give up his route. He would have driven stagecoaches too. #sprecher:ambrose #stimmung:laechelt
+}
+-> bus_zurueck.wahl
+
+// ================================================================ Runde 11: Roman, Kapitel 11
+// Kleine Geschichte der Zwillinge Ivy und Jonah Pell (Dokument 20, Cedar Creek), draußen auf der
+// Bibliothekstreppe: A bis zur Nadel von Cedar Creek, B danach bis zur Nadel von Riverton. Ab
+// Stufe C sitzen sie drinnen (cedar-creek-bibliothek.zwillinge). Kennungen ivy und jonah.
+// Auslöser für die Karte (fehlt noch): zwillinge (Figur auf der Treppe, Stufe A und B).
+
+=== zwillinge ===
+{not amplatz: -> zwillinge_unterwegs}
+{
+- nadelRiverton > 0:
+    The steps are empty. From inside you can hear two voices whispering. #sprecher:erzaehler
+    -> END
+- nadelCedarCreek > 0: -> zwillinge_b
+- else: -> zwillinge_a
+}
+
+=== zwillinge_a ===
+// Gutachten K1 (Nachtrag): Der Streit steht schon in „ankunft“; hier eine neue Runde.
+The twins are still sitting on the steps. Now each of them has a rook in their fist. #sprecher:erzaehler
+This time I'm watching the whole time. #sprecher:jonah #stimmung:nachdenklich
+Then you'll never move! #sprecher:ivy #stimmung:lacht
+* [“So who won?”]
+    Both point at themselves. Then at each other. #sprecher:erzaehler
+    Then at themselves again. #sprecher:erzaehler
+* [Walk past quietly]
+    As you walk past, they fall silent and watch you go. #sprecher:erzaehler
+- Two rooks and no board. That will never come to an end. #sprecher:ambrose #stimmung:lacht
+-> END
+
+=== zwillinge_b ===
+The twins are sitting on the steps again. Between them now lies a slip of paper with tally marks. #sprecher:erzaehler
+Miss Ashby keeps count. She's the referee – she always watches. #sprecher:ivy #stimmung:laechelt
+Thirteen to twelve. For me. #sprecher:jonah #stimmung:laechelt
+For me! #sprecher:ivy #stimmung:bitter
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt zwillinge zu manchen Stunden
+// woanders hin (Ivy und Jonah auf der Bank am Bach, nicht auf der Bibliothekstreppe);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== zwillinge_unterwegs ===
+The twins are sitting on the bench by the creek, swinging their legs. A rook lies between them. #sprecher:erzaehler
+Nobody wins today. We agreed: a draw until tomorrow. #sprecher:ivy #stimmung:lacht
+Until tomorrow morning. #sprecher:jonah #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt rosa zu manchen Stunden
+// woanders hin (Bank am Bach);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== rosa_unterwegs ===
+Rosa is sitting on the bench by the creek, her rod taken apart beside her, tying on a new hook. #sprecher:erzaehler
+The fish are on a break now. So am I. #sprecher:rosa #stimmung:laechelt
+-> END

@@ -29,12 +29,17 @@ export function rivalinGewaehlt(variablen: Readonly<Record<string, unknown>>): b
   return variablen[RIVALIN] === true;
 }
 
+/** Sprachen mit eigenen Formen; jede andere nimmt die deutschen (Rückfall wie bei den Texten). */
+type Formsprache = keyof typeof formen;
+
 /**
- * Die Wörter der gewählten Fassung. Beispiel: rivalformen(true).rv_sein → „ihr“,
- * rivalformen(false).rivale → „Victor“.
+ * Die Wörter der gewählten Fassung in der Sprache des Spiels (englische Fassung seit 5.12.2026:
+ * he/she, his/her). Beispiel: rivalformen(true).rv_sein → „ihr“, rivalformen(true, "en").rv_sein
+ * → „her“, rivalformen(false).rivale → „Victor“. Unbekannte Sprache → Deutsch.
  */
-export function rivalformen(rivalin: boolean): Rivalformen {
-  return rivalin ? formen.de.rivalin : formen.de.rivale;
+export function rivalformen(rivalin: boolean, sprache = "de"): Rivalformen {
+  const satz = sprache in formen ? formen[sprache as Formsprache] : formen.de;
+  return rivalin ? satz.rivalin : satz.rivale;
 }
 
 /**

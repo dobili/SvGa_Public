@@ -1,0 +1,332 @@
+// Weg 5 von Silicon Bay nach Port Delacroix: Karten „Fähre“ und „Deich“ (Akt 3, Szene 62 der
+// Story-Bibel, Abschnitt 19.3).
+//
+// Stationen (W4): Rätseltafel im Salon (Runde wegSiliconDelacroix.tafel), Schiffskoch Mr. Ruiz als
+// Straßengegner mit Uhr (Begegnung wegSiliconDelacroix.schiffskoch, Schnellschach 10 + 5, Sprüche
+// erlaubt), Mr. Guidry am Deich mit einer Weisheit (Kapitel 5), Funde Flaschenpost und Muschel.
+// Mama fährt mit (Helferin im Notzelt). Ambrose wird unruhig, je näher die Küste kommt.
+// Einstiege wie in orte.json: schiffskoch, guidry, zurueck_silicon, tafel, fund_flaschenpost,
+// fund_muschel; seit Runde 6 auch kapitaen, ereignis_kapitaen, ladung, delfin, pumpenhaus, seite02,
+// finch_turm_a und spur_pm3 (Dokument 15, 2.5: das Kapitänsproblem).
+//
+// Funde gibt gibFund; Ink merkt sie sich zusätzlich selbst.
+// Runde 11 (13.11.2026): nach dem Roman (roman/akt3_teil2.md, Kapitel 35): Ambrose am Bug sagt nur
+// noch die Zugnummer („Den, den sie gespielt hätte“), der Delfin, den er nicht sieht (Knoten
+// delfin), am Deich die Kette und „Ich bin hier weggegangen“. Ambrose kommentiert die Funde nicht
+// mehr (die Muschel nur vor dem Vorwurf, als Vorbereitung auf Claire). Klang: ambrose.verzerrt,
+// delfin; „Nicht jetzt.“ statt „Später.“.
+//
+// Variablen: ausgangWegSiliconDelacroixSchiffskoch und wegSiliconDelacroixTafelBestanden setzt die
+// Hülle (R42); „abgebrochen“ zählt wie nicht gespielt (R35).
+
+EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneAufgaben(runde)
+EXTERNAL gibFund(kennung)
+
+VAR ankunftPortDelacroixGesehen = false
+VAR bugGesehen = false
+VAR tiefpunktGesehen = false
+VAR ausgangWegSiliconDelacroixSchiffskoch = ""
+VAR wegSiliconDelacroixTafelBestanden = false
+VAR ruizGetroffen = false
+VAR guidryGetroffen = false
+VAR flaschenpostGefunden = false
+VAR muschelGefunden = false
+VAR kapitaenGetroffen = false
+VAR kapitaensproblemBestanden = false
+VAR kapitaensproblemGeloest = false
+VAR angesehenLadung = false
+VAR angesehenDelfin = false
+VAR angesehenPumpenhaus = false
+VAR seite02Gefunden = false
+VAR finchTurmAGefunden = false
+VAR spurPM3Gefunden = false
+// Zähler der Sammelstränge (Dokument 15, Abschnitt 1), gemeinsam über alle Orte
+VAR buchseiten = 0
+VAR finchFiguren = 0
+VAR spurenPM = 0
+// Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
+// (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
+VAR abschiedGesehen = false
+// Setzt die Hülle nach jeder gespielten Runde, auch ohne Bestehen (regeln/dialogvariablen.ts).
+VAR wegSiliconDelacroixTafelVersucht = false
+
+// ---------------------------------------------------------------- Mr. Ruiz, der Schiffskoch
+
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+=== schiffskoch ===
+{not amplatz: -> schiffskoch_unterwegs}
+{
+- not ruizGetroffen: -> ruiz_erstes_treffen
+- ausgangWegSiliconDelacroixSchiffskoch == "" or ausgangWegSiliconDelacroixSchiffskoch == "abgebrochen": -> ruiz_angebot
+- ausgangWegSiliconDelacroixSchiffskoch == "niederlage": -> ruiz_nach_niederlage
+// „Remis halten“ (Regelwerk R13a): Ein Remis nach den Regeln (Patt, Wiederholung) ist das Ziel.
+- ausgangWegSiliconDelacroixSchiffskoch == "remis": -> ruiz_nach_sieg
+- else: -> ruiz_nach_sieg
+}
+
+=== ruiz_erstes_treffen ===
+~ ruizGetroffen = true
+In the galley a man in a chef's hat is stirring a pot. A board sits on the counter between the onions. #sprecher:erzaehler
+Ruiz, ship's cook. Two days to Port Delacroix, and nobody on board will play with me. #sprecher:schiffskoch #stimmung:laechelt
+// Lektorat 20.11.2026: Nach der Ankunft bleibt Mama im Notzelt; auf späteren Fahrten ist sie nicht an Bord.
+{not ankunftPortDelacroixGesehen: Mama leans in the doorway. #sprecher:erzaehler}
+{not ankunftPortDelacroixGesehen: Go ahead and play. I'll get us some coffee. #sprecher:mutter #stimmung:laechelt}
+-> ruiz_angebot
+
+=== ruiz_angebot ===
+Ten minutes plus five seconds a move, while the soup simmers. An endgame: you have Black, and you hold it. #sprecher:schiffskoch #stimmung:laechelt
++ [“Deal.”]
+    ~ beginnePartie("wegSiliconDelacroix.schiffskoch")
+    -> END
++ [“After dinner.”]
+    Good answer. The soup comes first. #sprecher:schiffskoch #stimmung:laechelt
+    -> END
+
+=== ruiz_nach_sieg ===
+You play the way I cook: not too fast, not too slow. Another one? #sprecher:schiffskoch #stimmung:laechelt
++ [“Another one.”]
+    ~ beginnePartie("wegSiliconDelacroix.schiffskoch")
+    -> END
++ [“Not now.”]
+    -> END
+
+=== ruiz_nach_niederlage ===
+Burnt. It happens. #sprecher:schiffskoch #stimmung:lacht
+Once more, while the sea is calm? #sprecher:schiffskoch #stimmung:lacht
++ [“Rematch.”]
+    ~ beginnePartie("wegSiliconDelacroix.schiffskoch")
+    -> END
++ [“Not now.”]
+    -> END
+
+// ---------------------------------------------------------------- Mr. Guidry am Deich
+
+=== guidry ===
+{not amplatz: -> guidry_unterwegs}
+{guidryGetroffen:
+    {~Every sandbag counts. So does every pawn.|The town is getting back on its feet, slowly. But it's standing.} #sprecher:guidry #stimmung:nachdenklich
+    -> END
+}
+~ guidryGetroffen = true
+On the levee, men and women in rubber boots are stacking sandbags. One straightens up, a hand on the small of his back. #sprecher:erzaehler
+A hole in a levee is like a hole in a pawn chain. You plug it before it gets bigger. #sprecher:guidry #stimmung:nachdenklich
+Hindsight is always twenty-twenty. #sprecher:guidry #stimmung:nachdenklich
+-> END
+
+// ---------------------------------------------------------------- Rätseltafel und Rückweg
+
+=== tafel ===
+{wegSiliconDelacroixTafelBestanden:
+    On the board in the lounge someone has drawn a seagull in chalk. Beneath it: “Solved”. #sprecher:erzaehler
+    -> END
+}
+// Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
+// wortgleich neu an).
+{wegSiliconDelacroixTafelVersucht: Your marks from the last attempt are still on the board. It isn't fully solved. #sprecher:erzaehler}
+In the ferry's lounge hangs a board with three diagrams: “Understand the pawns, and you understand the game.” #sprecher:erzaehler
++ [Solve the puzzles]
+    ~ beginneAufgaben("wegSiliconDelacroix.tafel")
+    -> END
++ [Back on deck]
+    -> END
+
+=== zurueck_silicon ===
+The ferry will cast off again soon, back to Silicon Bay. #sprecher:erzaehler
+-> END
+
+// ---------------------------------------------------------------- Funde
+
+=== fund_flaschenpost ===
+{flaschenpostGefunden:
+    Only spray glitters at the railing now. #sprecher:erzaehler
+    -> END
+}
+~ flaschenpostGefunden = true
+Wedged between two life rings is a bottle with a rolled-up note inside. On it, a chess diagram and “Who can find the move?”. #sprecher:erzaehler
+~ gibFund("flaschenpost")
+-> END
+
+=== fund_muschel ===
+{muschelGefunden:
+    Only pebbles lie on the levee now. #sprecher:erzaehler
+    -> END
+}
+~ muschelGefunden = true
+In the sand by the levee lies a shell with a small round hole, as if made for a necklace. #sprecher:erzaehler
+~ gibFund("muschelMitLoch")
+{not tiefpunktGesehen: My sister collected those. She strung them together and wore them on Sundays. #sprecher:ambrose #stimmung:fern}
+-> END
+
+// ---------------------------------------------------------------- Das Kapitänsproblem (Runde 6)
+// Dokument 15, 2.5. Kapitän Amadou Fall hat das Brett von seinem Vorgänger geerbt. Die Runde
+// wegSiliconDelacroix.kapitaensproblem setzt kapitaensproblemBestanden (Hülle, R42).
+
+=== kapitaen ===
+{
+- kapitaensproblemGeloest: -> kapitaen_danach
+- kapitaensproblemBestanden: -> kapitaen_horn
+- not kapitaenGetroffen: -> kapitaen_erstes
+- else: -> kapitaen_angebot
+}
+
+=== kapitaen_erstes ===
+~ kapitaenGetroffen = true
+At the helm stands a man with a white beard and a blue cap. He nods toward the cabin wall. #sprecher:erzaehler
+Fall, Amadou Fall. You want to see the board. #sprecher:kapitaen #stimmung:laechelt
+Everyone wants to see the board. #sprecher:kapitaen #stimmung:laechelt
+My predecessor left it to me, with four words: White to win. In thirty years nobody has solved it. #sprecher:kapitaen #stimmung:nachdenklich
+Three passengers wrote their solutions on slips of paper and tucked them into the frame. All three wrong. #sprecher:kapitaen #stimmung:lacht
+Whoever solves it gets to blow the horn once. #sprecher:kapitaen #stimmung:lacht
+-> kapitaen_angebot
+
+=== kapitaen_angebot ===
++ [Check the slips and solve the board]
+    ~ beginneAufgaben("wegSiliconDelacroix.kapitaensproblem")
+    -> END
++ [“Not now.”]
+    The board isn't going anywhere. It's nailed down. #sprecher:kapitaen #stimmung:lacht
+    -> END
+
+=== kapitaen_horn ===
+~ kapitaensproblemGeloest = true
+The captain takes the three slips from the frame, folds them and puts them in his breast pocket. “Thirty years.” #sprecher:erzaehler
+He points to the cord above the helm. #sprecher:erzaehler
+Pull. Hard. #sprecher:kapitaen #stimmung:laechelt
+A deep note rolls across the water. On the levee people turn around and wave. #sprecher:erzaehler
+~ gibFund("kapitaensmuetze")
+The cap is yours now. I've got two more, and none fits me as well as this one. #sprecher:kapitaen #stimmung:laechelt
+-> END
+
+=== kapitaen_danach ===
+{~You can hear that horn all the way to Port Delacroix. Now everyone knows someone solved the board.|My predecessor would have laughed. He always said the solution would come aboard one day.|No more slips. I just hang up the board, with your name beside it.} #sprecher:kapitaen #stimmung:laechelt
+-> END
+
+=== ereignis_kapitaen ===
+{kapitaensproblemGeloest:
+    The board hangs on the cabin wall. Under the frame, in chalk: “Solved.” #sprecher:erzaehler
+    -> END
+}
+A framed board hangs on the cabin wall. Three slips of paper are tucked into the frame, each with a different first move. #sprecher:erzaehler
+-> kapitaen
+
+// ---------------------------------------------------------------- Ansehen auf Fähre und Deich
+
+=== ladung ===
+{angesehenLadung:
+    The containers are well lashed down. Flood relief for Port Delacroix. #sprecher:erzaehler
+    -> END
+}
+~ angesehenLadung = true
+On the aft deck stand containers marked “Flood Relief”. One is open: sandbags, blankets, canned food. #sprecher:erzaehler
+-> END
+
+=== delfin ===
+{angesehenDelfin:
+    The water is calm. {(not abschiedGesehen and not ambroseSchweigt()):Ambrose stands at the bow, looking ahead.} #sprecher:erzaehler
+    -> END
+}
+~ angesehenDelfin = true
+Beside the ship a dolphin leaps, gray and gleaming, and is gone again. #sprecher:erzaehler #klang:delfin
+{not ankunftPortDelacroixGesehen: Mama cries out like a child. #sprecher:erzaehler}
+{bugGesehen and (not abschiedGesehen and not ambroseSchweigt()):
+    You turn around to Ambrose. He didn't see it. #sprecher:erzaehler
+    He is looking ahead, at the coast. #sprecher:erzaehler
+}
+-> END
+
+// Gutachten L3.5: Ambrose am Bug als Pflichtereignis beim Übergang auf den Deich (orte.json,
+// weiterDeich); einmal.
+=== bug ===
+{bugGesehen: -> END}
+~ bugGesehen = true
+Mama spends a lot of time at the railing. The two of you play on Juno's travel board, which slides around with every wave – she wins more often. #sprecher:erzaehler
+Ambrose stands at the bow. He used to greet your mistakes with a sigh. #sprecher:erzaehler #musik:ambrose.verzerrt
+Now he says the move number. #sprecher:erzaehler
+Move fourteen. #sprecher:ambrose #stimmung:nachdenklich
+* [“What happened there?”]
+- The bishop. There was a better one. #sprecher:ambrose #stimmung:nachdenklich
+* [“Which one?”]
+- The one she would have played. #sprecher:ambrose #stimmung:fern
+He says “she”. As if about a person. #sprecher:erzaehler #pause
+Up ahead, the coast emerges from the haze as a brown line. #sprecher:erzaehler
+-> END
+
+=== pumpenhaus ===
+{angesehenPumpenhaus:
+    The pump hums. The water flows where it belongs. #sprecher:erzaehler
+    -> END
+}
+~ angesehenPumpenhaus = true
+In the pump house an old pump hums. A note hangs on the door: “Running. Please don't kick.” #sprecher:erzaehler
+-> END
+
+// ---------------------------------------------------------------- Sammelstränge (Dokument 15, Abschnitt 1)
+
+=== seite02 ===
+{seite02Gefunden:
+    Nothing flutters at the railing anymore. #sprecher:erzaehler
+    -> END
+}
+A sheet of paper has caught on the railing, wet with spray. On it, a hand-drawn position. #sprecher:erzaehler
+~ seite02Gefunden = true
+~ buchseiten = buchseiten + 1
+~ gibFund("seite02")
+-> END
+
+=== finch_turm_a ===
+{finchTurmAGefunden:
+    Only the life rings are left in the box. #sprecher:erzaehler
+    -> END
+}
+A little tin finch is stuck to the life-ring box. Behind the lid lies a white boxwood rook. #sprecher:erzaehler
+A square is burned into the bottom of the rook. #sprecher:erzaehler
+~ finchTurmAGefunden = true
+~ finchFiguren = finchFiguren + 1
+~ gibFund("finchTurmA")
+-> END
+
+=== spur_pm3 ===
+{spurPM3Gefunden:
+    The survey van stands locked in the marsh. #sprecher:erzaehler
+    -> END
+}
+Next to the white survey van a folder lies in the grass. On the cover: “Flood relief: 40 screen tables, user data Port Delacroix”. #sprecher:erzaehler
+~ spurPM3Gefunden = true
+~ spurenPM = spurenPM + 1
+~ gibFund("spurPM3")
+-> END
+
+// Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026).
+=== kapitaen_rueckmeldung ===
+{kapitaensproblemBestanden: -> ereignis_kapitaen}
+The slip isn't quite right. The horn stays silent. #sprecher:kapitaen #stimmung:nachdenklich
+Have another look at the three slips. The board's nailed down; it'll wait. #sprecher:kapitaen #stimmung:lacht
+-> END
+
+// Lektorat 19.11.2026: Zwischen Tiefpunkt (Port Delacroix) und Céleste schweigt Ambrose auch hier;
+// wer in dieser Zeit zurückkommt, hörte ihn sonst (wie regeln/abwesenheit.ts, ambroseSprichtJetzt).
+=== function ambroseSchweigt() ===
+~ return tiefpunktGesehen and not ambroseSprichtWieder and not versoehnungGesehen
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt guidry zu manchen Stunden
+// woanders hin (Liegestuhl an der Fähre);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== guidry_unterwegs ===
+Mr. Guidry sits in a deck chair, his rubber boots beside him, rubbing his back. #sprecher:erzaehler
+The sandbags are lying down. Now I'm lying down a bit too. #sprecher:guidry #stimmung:nachdenklich
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt schiffskoch zu manchen Stunden
+// woanders hin (runder Tisch draußen an der Fähre);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== schiffskoch_unterwegs ===
+Mr. Ruiz sits outside at a round table, his chef's hat beside him, eating his own soup. #sprecher:erzaehler
+The galley's closed. The soup simmers overnight. #sprecher:schiffskoch #stimmung:laechelt
+-> END

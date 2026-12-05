@@ -1,0 +1,427 @@
+// Weg 11 von Ghost Town zur Capital Arena: Karten „Seeufer“ und „Leuchtturm“ (Akt 4, Szene 102 der
+// Story-Bibel, Abschnitt 28 und 29; Landschaft L7 König der Hügel).
+//
+// Stationen (W4): Leuchtturmwärter Abe Lindgren mit „König der Hügel“ (Variante, noch ohne Technik:
+// Abe erklärt sie nur), Rätseltafel am Seeufer (Runde wegGhostCapital.tafel, Königsaktivität im
+// Endspiel), Fund Leuchtturmlinse. Einstiege wie in orte.json: abe, zurueck_ghost, tafel,
+// fund_linse. Die Ankunft erzählt capital-arena-aussen.ankunft_zu_fuss.
+// Seit Runde 6 (Dokument 15, 2.13, Weltschachtag; Endpunkte der Sammelstränge 1.1 und 1.2):
+// ereignis_weltschachtag, odette, wanderer, plakat_weltschachtag, seite12, weiter_leuchtturm
+// (Sperre S12: fernpartieGespielt und novaBitteGehoert).
+//
+// Variablen: wegGhostCapitalTafelBestanden setzt die Hülle (R42), die übrigen setzt diese Datei.
+// Den Fund merkt sich Ink zusätzlich selbst.
+
+EXTERNAL beginneAufgaben(runde)
+EXTERNAL beginneSimultan(kennung)
+EXTERNAL zeigeVorfuehrung(kennung)
+EXTERNAL beginnePartie(begegnung)
+EXTERNAL gibFund(kennung)
+
+VAR wegGhostCapitalTafelBestanden = false
+VAR wegGhostCapitalSimultanBestanden = false
+VAR ausgangWegGhostCapitalSimultan5 = ""
+VAR ausgangWegGhostCapitalMeisterproblem = ""
+VAR weltschachtagBegonnen = false
+VAR weltschachtagErledigt = false
+VAR abeFunkpartie = false
+VAR odetteGetroffen = false
+VAR finchKoenigErhalten = false
+VAR finchErledigt = false
+VAR wandererGetroffen = false
+VAR wandererSeitenZurueck = 0
+VAR angesehenPlakatWeltschachtag = false
+VAR seite12Gefunden = false
+VAR fernpartieGespielt = false
+VAR novaBitteGehoert = false
+VAR capitalZugang = false
+VAR buchseiten = 0
+VAR finchFiguren = 0
+// Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
+// (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
+VAR abschiedGesehen = false
+// Funde der fünfzehn Figuren (setzt die Hülle bei gibFund, regeln/dialogvariablen.ts).
+VAR gefundenFinchBauerA = false
+VAR gefundenFinchSpringerA = false
+VAR gefundenFinchLaeuferA = false
+VAR gefundenFinchBauerF = false
+VAR gefundenFinchBauerG = false
+VAR gefundenFinchBauerB = false
+VAR gefundenFinchBauerH = false
+VAR gefundenFinchTurmA = false
+VAR gefundenFinchBauerC = false
+VAR gefundenFinchLaeuferB = false
+VAR gefundenFinchSpringerB = false
+VAR gefundenFinchTurmB = false
+VAR gefundenFinchBauerD = false
+VAR gefundenFinchDame = false
+VAR gefundenFinchBauerE = false
+VAR abeGetroffen = false
+VAR varianteKoenigDerHuegelGelernt = false
+VAR logbuchSeiteGegeben = false
+VAR ausgangWegGhostCapitalKoenigDerHuegel = ""
+// Abe stellt sich beim ersten Auftritt vor, wo immer der ist (Lektorat Akt 4, Frage 4).
+VAR abeVorgestellt = false
+VAR linseGefunden = false
+VAR angesehenFaehrterminal = false
+// Setzt die Hülle nach jeder gespielten Runde, auch ohne Bestehen (regeln/dialogvariablen.ts).
+VAR wegGhostCapitalTafelVersucht = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+
+// ---------------------------------------------------------------- Abe am Leuchtturm
+
+=== abe ===
+{abeGetroffen:
+    {~In a storm the captains look for the light. For you it's the center.|The tower is a hundred years old, and so are the steps. I count them every day.|Good luck in the Arena. Bring the king into harbor.} #sprecher:abe #stimmung:laechelt
+    -> abe_angebot
+}
+~ abeGetroffen = true
+~ varianteKoenigDerHuegelGelernt = true
+// Roman Kapitel 60: König der Hügel; Ambrose: „Wie wir alle.“ Es klingt nicht traurig.
+In front of the lighthouse, white with a red band, {abeVorgestellt:Abe|a man} is mending a net. #sprecher:erzaehler #musik:leuchtturm
+{not abeVorgestellt:
+    ~ abeVorgestellt = true
+    Abe Lindgren. I look after the tower, and the tower looks after the ships. #sprecher:abe #stimmung:laechelt
+}
+King of the Hill. You know it? #sprecher:abe #stimmung:laechelt
+Whoever gets their king to the center first, onto one of the four squares, wins. #sprecher:abe #stimmung:laechelt
+The captains played it here while they waited for better weather. The king has to get into harbor. #sprecher:abe #stimmung:laechelt
+{not abschiedGesehen:
+    The king has to reach the lighthouse. Like all of us. #sprecher:ambrose #stimmung:froh
+    It doesn't sound sad. You act as if you hadn't heard it. #sprecher:erzaehler
+}
+-> abe_angebot
+
+// König der Hügel wirklich spielen (Auftrag des Hauptchats, 26.11.2026; vorher nur erzählt).
+=== abe_angebot ===
++ [Play a game]
+    Abe puts the net aside and sets a board on the crate. #sprecher:erzaehler
+    ~ beginnePartie("wegGhostCapital.koenigDerHuegel")
+    -> END
++ [“Another time.”]
+    The tower will stand a while yet. #sprecher:abe #stimmung:laechelt
+    -> END
+
+=== abe_koenigderhuegel_danach ===
+{ausgangWegGhostCapitalKoenigDerHuegel:
+- "sieg":
+    In harbor. In this weather, respect. #sprecher:abe #stimmung:froh
+    {not logbuchSeiteGegeben:
+        ~ logbuchSeiteGegeben = true
+        He tears a page out of his logbook and writes something on it: “Today the king came into harbor.” #sprecher:erzaehler
+        ~ gibFund("logbuchSeite")
+    }
+    -> END
+- "remis":
+    Nobody in harbor. Then you'll both wait for better weather. #sprecher:abe #stimmung:laechelt
+    -> abe_angebot
+- else:
+    My king reached the center first. Yours waited on the shore too long. #sprecher:abe #stimmung:laechelt
+    -> abe_angebot
+}
+-> END
+
+// ---------------------------------------------------------------- Rätseltafel, Fund und Rückweg
+
+=== tafel ===
+{wegGhostCapitalTafelBestanden:
+    Someone has drawn a lighthouse in chalk on the board at the pier. Below it: “Solved”. #sprecher:erzaehler
+    -> END
+}
+// Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
+// wortgleich neu an).
+{wegGhostCapitalTafelVersucht: Your marks from the last attempt are still on the board. It isn't fully solved. #sprecher:erzaehler}
+A board with three diagrams hangs at the pier: “In the endgame the king is a piece. Bring it forward!” #sprecher:erzaehler
++ [Solve the puzzles]
+    ~ beginneAufgaben("wegGhostCapital.tafel")
+    -> END
++ [Walk on]
+    -> END
+
+=== fund_linse ===
+{linseGefunden:
+    Only an old logbook lies in the keeper's house now. #sprecher:erzaehler
+    -> END
+}
+~ linseGefunden = true
+In the keeper's house lies an old lens of thick glass, as big as a plate. #sprecher:erzaehler
+{not abeVorgestellt:
+    ~ abeVorgestellt = true
+    A man with a netting needle stands in the doorway. Abe Lindgren, I look after the tower here. #sprecher:abe #stimmung:laechelt #gehe:abe>held
+}
+That one brought a hundred ships home. Take it with you. #sprecher:abe #stimmung:laechelt #gehe:abe>held
+I've got a new one. #sprecher:abe #stimmung:laechelt
+~ gibFund("leuchtturmlinse")
+-> END
+
+=== zurueck_ghost ===
+The path leads back south, to Ghost Town. #sprecher:erzaehler
+-> END
+
+// ---------------------------------------------------------------- Sperre S12 am Seeufer (Runde 6)
+
+=== weiter_leuchtturm ===
+~ capitalZugang = fernpartieGespielt and novaBitteGehoert
+{not capitalZugang:
+    The guard pushes a barrier in front of the shore path. #sprecher:erzaehler
+    “Registered players only today. Tomorrow, maybe.” #sprecher:erzaehler
+    You think of Ghost Town. And of Nova. #sprecher:erzaehler
+}
+-> END
+
+// ---------------------------------------------------------------- Der Weltschachtag (Runde 6)
+// Dokument 15, 2.13. Simultan gegen fünf Bekannte (partieformen.json, wegGhostCapital.simultan: fünf
+// Stellungsduelle aus Kapitel 6, Abschnitt 6.8, „Den Vorteil verwerten“; drei Punkte bestehen),
+// Abes Partie gegen das Publikum (erzählt).
+
+=== ereignis_weltschachtag ===
+{
+- weltschachtagErledigt: -> weltschachtag_danach
+- wegGhostCapitalSimultanBestanden: -> weltschachtag_abschluss
+- ausgangWegGhostCapitalSimultan5 != "" and ausgangWegGhostCapitalSimultan5 != "abgebrochen": -> weltschachtag_nochmal
+- weltschachtagBegonnen: -> weltschachtag_angebot
+}
+~ weltschachtagBegonnen = true
+On the shore stands a stage with two flags, black and white. In front of it a long table with five boards, and at each one sits someone you know. #sprecher:erzaehler
+{not abeVorgestellt:
+    ~ abeVorgestellt = true
+    Abe Lindgren, lighthouse keeper. Today I'm also the arbiter. #sprecher:abe #stimmung:laechelt
+}
+World Chess Day! FIDE was founded on July 20, 1924, and today the whole shore is playing. #sprecher:abe #stimmung:laechelt
+Five boards, five opponents, and you go from board to board. Like the great masters. #sprecher:abe #stimmung:laechelt
+There's already a position on every board where you're better. Now you just have to bring it home. #sprecher:abe #stimmung:laechelt
+-> weltschachtag_angebot
+
+=== weltschachtag_angebot ===
++ [Start the simul]
+    ~ beginneSimultan("wegGhostCapital.simultan")
+    -> END
++ [“In a moment. Ice cream first.”]
+    The ice cream melts, the boards don't. We'll wait. #sprecher:abe #stimmung:laechelt
+    -> END
+
+=== weltschachtag_nochmal ===
+Not quite. An advantage is like a fish on the line: you still have to land it – another round? #sprecher:abe #stimmung:laechelt
+-> weltschachtag_angebot
+
+=== weltschachtag_abschluss ===
+~ weltschachtagErledigt = true
+Five boards, five hands over the table. Everyone applauds, even those who lost. #sprecher:erzaehler
+And now the game against the world. I play against everyone here, and everyone votes on the next move. #sprecher:abe #stimmung:laechelt
+You get to make one suggestion. #sprecher:abe #stimmung:laechelt
++ [Suggest the knight to the center]
+    -> weltschachtag_funk
++ [Suggest castling]
+    -> weltschachtag_funk
+
+=== weltschachtag_funk ===
+~ abeFunkpartie = true
+The audience raises their hands. Your move wins the vote. #sprecher:erzaehler
+Abe scratches his head and smiles. #sprecher:erzaehler
+Good vote. That goes in the logbook. #sprecher:abe #stimmung:laechelt
+And a photo for you, so you won't forget the day. #sprecher:abe #stimmung:laechelt
+~ gibFund("fotoWeltschachtag")
+{not abschiedGesehen:
+    So many people at one board. That's how it used to be on the quay, at the barrels. #sprecher:ambrose #stimmung:friedlich
+}
+-> END
+
+=== weltschachtag_danach ===
+{~The stage is being taken down; the boards stay until evening.|The ice cream truck has a “Castling” flavor today: vanilla with a chocolate core.|Abe is still radioing the game against the world across the whole country.} #sprecher:erzaehler
+-> END
+
+=== plakat_weltschachtag ===
+{angesehenPlakatWeltschachtag:
+    “July 20. World Chess Day at the lighthouse.” #sprecher:erzaehler
+    -> END
+}
+~ angesehenPlakatWeltschachtag = true
+At the foot of the lighthouse stands a sign: “July 20. World Chess Day at the lighthouse. All boards welcome.” #sprecher:erzaehler
+-> END
+
+// ---------------------------------------------------------------- Odette Finch (Ende der Finch-Jagd, 15, 1.1)
+// Fünfzehn Figuren: zehn an den Wegen, je eine im Steinbruch, in der Sternwarte, auf der Pelikaninsel,
+// auf der Hochebene und im Bayou; den König gibt Odette selbst. Odette zählt die Funde der Hülle
+// (gefundenFinch…), nicht finchFiguren: Ein Fund steht sofort im Spielstand, so kann kein Neuladen
+// mitten in einem Fund-Dialog die Zählung verstellen (Chaos-Prüfung, 14.11.2026). Ihr Hinweis nennt
+// das Versteck der ersten fehlenden Figur, damit niemand die ganze Welt absuchen muss. Ab 15 Figuren stellt sie Schwarz auf: das Meisterproblem
+// ist die Falle von Légal mit allen 16 weißen Figuren (Vorführung finchFalle, Lösung 5.Sxe5!), hier als
+// Stellungsduell wegGhostCapital.meisterproblem, bis die Form „Weiß zieht und gewinnt“ fertig ist.
+
+=== odette ===
+{not amplatz: -> odette_unterwegs}
+{
+- finchErledigt: -> odette_danach
+- ausgangWegGhostCapitalMeisterproblem == "sieg": -> odette_geloest
+- finchKoenigErhalten: -> odette_nochmal
+- finchGefunden() >= 15: -> odette_koenig
+- not odetteGetroffen: -> odette_erstes
+- else: -> odette_hinweis
+}
+
+=== odette_erstes ===
+~ odetteGetroffen = true
+In front of the RV an old lady sits in a folding chair and laughs when she sees you. #sprecher:erzaehler
+Odette Finch. My RV is called Gambit, and I'm waiting here for someone to find my pieces. #sprecher:odette #stimmung:laechelt
+-> odette_hinweis
+
+=== odette_hinweis ===
+{finchGefunden() == 0:
+    Sixteen white boxwood pieces, fifteen of them lying along the paths. Wherever a little finch sits, it's worth a look. #sprecher:odette #stimmung:laechelt
+- else:
+    You have {finchGefunden()} of 15. I'll give you a hint for one: it's {finchVersteck()}. #sprecher:odette #stimmung:laechelt
+}
+-> END
+
+// Wie viele der fünfzehn Figuren gefunden sind (Funde der Hülle).
+=== function finchGefunden() ===
+~ return eins(gefundenFinchBauerA) + eins(gefundenFinchSpringerA) + eins(gefundenFinchLaeuferA) + eins(gefundenFinchBauerF) + eins(gefundenFinchBauerG) + eins(gefundenFinchBauerB) + eins(gefundenFinchBauerH) + eins(gefundenFinchTurmA) + eins(gefundenFinchBauerC) + eins(gefundenFinchLaeuferB) + eins(gefundenFinchSpringerB) + eins(gefundenFinchTurmB) + eins(gefundenFinchBauerD) + eins(gefundenFinchDame) + eins(gefundenFinchBauerE)
+
+=== function eins(wahr) ===
+{wahr:
+    ~ return 1
+}
+~ return 0
+
+// Das Versteck der ersten fehlenden Figur in der Reihenfolge der Reise.
+=== function finchVersteck() ===
+{
+- not gefundenFinchBauerA:
+    ~ return "at the bench on the river path, just past Maple Falls"
+- not gefundenFinchSpringerA:
+    ~ return "in a hollow log on the road to Riverton"
+- not gefundenFinchLaeuferA:
+    ~ return "at the foot of the bridge on the road to Ironwood"
+- not gefundenFinchBauerF:
+    ~ return "in the Old Quarry"
+- not gefundenFinchBauerG:
+    ~ return "in the observatory by the canyon"
+- not gefundenFinchBauerB:
+    ~ return "in a flower tub at the rest stop on the highway to Silicon Bay"
+- not gefundenFinchBauerH:
+    ~ return "on Pelican Island"
+- not gefundenFinchTurmA:
+    ~ return "in the life-ring box at the ferry landing, on the coast road to Port Delacroix"
+- not gefundenFinchBauerC:
+    ~ return "by a fish trap on the dock in the bayou"
+- not gefundenFinchLaeuferB:
+    ~ return "in a crack by the rock arch in the canyon"
+- not gefundenFinchSpringerB:
+    ~ return "in the window box at the motel on the way up into the mountains"
+- not gefundenFinchTurmB:
+    ~ return "in the sports-equipment crate at the school on the high plateau"
+- not gefundenFinchBauerD:
+    ~ return "under a boardwalk at the geyser basin"
+- not gefundenFinchDame:
+    ~ return "in the fork of a branch by the giant trees on the long trail"
+- not gefundenFinchBauerE:
+    ~ return "at the lookout on the canyon rim on the way to Echo Canyon"
+- else:
+    ~ return "already with you"
+}
+
+=== odette_koenig ===
+~ finchKoenigErhalten = true
+All fifteen! You're faster than the last three put together. #sprecher:odette #stimmung:ueberrascht
+Here's the white king. I had it in my pocket the whole time. #sprecher:odette #stimmung:laechelt
+Now I'll set up Black. #sprecher:odette #stimmung:laechelt
+~ gibFund("finchKoenig")
+White to move and win. Finch's last trap, and the oldest. #sprecher:odette #stimmung:nachdenklich
++ [Solve the master problem]
+    ~ beginnePartie("wegGhostCapital.meisterproblem")
+    -> END
++ [“I'll be back.”]
+    I'm not going anywhere. Neither is my RV, it doesn't start well. #sprecher:odette #stimmung:lacht
+    -> END
+
+=== odette_nochmal ===
+Once more? White to move and win. #sprecher:odette #stimmung:laechelt
+Look at the knight, and then look at my queen. #sprecher:odette #stimmung:laechelt
++ [Try the master problem again]
+    ~ beginnePartie("wegGhostCapital.meisterproblem")
+    -> END
++ [“Another time.”]
+    -> END
+
+=== odette_geloest ===
+~ finchErledigt = true
+Solved! Then the set is yours. #sprecher:odette #stimmung:laechelt
+Finch's boxwood, sixteen white, sixteen black. #sprecher:odette #stimmung:laechelt
+~ gibFund("finchsBuchsbaum")
+And now I'll show you where the trap comes from. Légal set it in Paris around 1750. #sprecher:odette #stimmung:laechelt
+~ zeigeVorfuehrung("finchFalle")
+{not abschiedGesehen:
+    A problem wants to be solved. This one has waited a long time. #sprecher:ambrose #stimmung:friedlich
+}
+-> END
+
+=== odette_danach ===
+{~I'm already composing the next one. This time I'll hide it on the moon.|Gambit's starting again. Maybe I'll drive to the sea.|Whoever builds a trap is happiest when someone finds the way out.} #sprecher:odette #stimmung:laechelt
+-> END
+
+// ---------------------------------------------------------------- Der Wanderer (Buchseiten, 15, 1.2)
+// Er sitzt am Weg neben der Tafel. Für jede Seite fünf Münzen (über den Fund); hier dankt er nur.
+// Das gedruckte Buch schenkt er nach dem Finale in Capital (capital-arena-aussen.wanderer_buch).
+
+=== wanderer ===
+{
+- buchseiten == 0 and not wandererGetroffen: -> wanderer_erstes
+- buchseiten > wandererSeitenZurueck: -> wanderer_seiten
+- else: -> wanderer_danach
+}
+
+=== wanderer_erstes ===
+~ wandererGetroffen = true
+A man with a yellow backpack sits on the bench by the path, counting paper. #sprecher:erzaehler
+My collection. Old sheets with positions; on every path the wind took one from me – I'm missing thirteen. #sprecher:wanderer #stimmung:nachdenklich
+-> END
+
+=== wanderer_seiten ===
+{not wandererGetroffen: A man with a yellow backpack sits on the bench by the path, counting paper. Then he sees what you have in your hand. #sprecher:erzaehler}
+~ wandererGetroffen = true
+~ wandererSeitenZurueck = buchseiten
+You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wanderer #stimmung:ueberrascht
+{buchseiten >= 13:
+    All thirteen. Now I'll have them bound. #sprecher:wanderer #stimmung:laechelt
+    Come visit me on the plaza in front of the Capital Arena. #sprecher:wanderer #stimmung:laechelt
+- else:
+    {buchseiten} of 13. The rest are still somewhere between here and Maple Falls. #sprecher:wanderer #stimmung:laechelt
+}
+-> END
+
+=== wanderer_danach ===
+{~Every page took its own path. I should have tied them down.|I collect positions someone wrote down somewhere. Each one meant something to someone.|The wind here is friendlier. It only takes hats.} #sprecher:wanderer #stimmung:laechelt
+-> END
+
+=== seite12 ===
+{seite12Gefunden:
+    Only the water rocks at the landing now. #sprecher:erzaehler
+    -> END
+}
+A sheet is stuck to a post at the landing. A loose page full of chess diagrams. #sprecher:erzaehler
+~ seite12Gefunden = true
+~ buchseiten = buchseiten + 1
+~ gibFund("seite12")
+-> END
+
+// ---------------------------------------------------------------- Ansehen am Seeufer (Runde 6)
+
+=== faehrterminal ===
+{angesehenFaehrterminal:
+    A note hangs on the timetable: “Special trip on July 20, World Chess Day.” #sprecher:erzaehler
+    -> END
+}
+~ angesehenFaehrterminal = true
+A small ferry terminal with a timetable under glass. The ferry crosses the lake twice a day, three times on Sundays. #sprecher:erzaehler
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt odette zu manchen Stunden
+// woanders hin (Bank am Seeufer);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== odette_unterwegs ===
+Odette Finch sits on a bench by the lake, a blanket over her knees, scattering breadcrumbs in the grass. A finch is already waiting. #sprecher:erzaehler
+Have a seat. The lake is big enough for two. #sprecher:odette #stimmung:laechelt
+-> END

@@ -9,6 +9,7 @@
  * Abhängigkeiten: inkjs (MIT, docs/spiel/LIZENZEN.md).
  */
 import { rivalformen, rivalinGewaehlt } from "../regeln/rivalform";
+import { spielsprache } from "../texte/texte";
 import { Story } from "inkjs";
 import { mitSzenenbild, szenenbildNach } from "./szenenbild";
 
@@ -182,7 +183,7 @@ export class Geschichte {
     for (const [name, wert] of Object.entries(variablen)) this.setzeVariable(name, wert);
     this.setzeVariable("held", heldname);
     // Rivale oder Rivalin (regeln/rivalform.ts): Name und Pronomen als Ink-Variablen.
-    const formen = rivalformen(rivalinGewaehlt(variablen));
+    const formen = rivalformen(rivalinGewaehlt(variablen), spielsprache());
     for (const [name, wert] of Object.entries(formen)) this.setzeVariable(name, wert);
   }
 

@@ -24,7 +24,9 @@ APPBEREICHE = ("abenteuer.", "imSpiel.")
 VERWEIS = re.compile(
     r"Kapitel|Abschnitt|Handbuch|Lehrbuch|\bim Buch\b|\baus dem Buch\b|\b[dm]ein(em|es|e)? Buch\b"
     r"|nachlesen|nachschlagen|\blies nach\b|Lektion|\{kapitel\}|\b\d{1,2}\.\d{1,2}\b"
-    r"|\bchapter\b|\bhandbook\b|\bin the book\b|\blesson\b",
+    # Englisch (Erweiterung I, 5.12.2026): „lesson“ allein ist eine Stunde in der Spielwelt (Lily,
+    # der Coach, wie deutsch „Stunde“); auf das Buch zeigt nur die nummerierte Lektion.
+    r"|\bchapter\b|\bhandbook\b|\bin the book\b|\blesson\s+\d",
     re.IGNORECASE,
 )
 # Schlüssel, die das Buch nennen dürfen: der Abspann dankt dem Buch als Quelle.

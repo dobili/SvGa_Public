@@ -1,0 +1,341 @@
+// Abzweig Hochebene an Weg 7 (Akt 4, Szene 82 der Story-Bibel, Landschaft L9, O5, Weltbeschreibung
+// 5.9): Felstürme und eine gewöhnliche Schule mit Turnhalle, Bushaltestelle und Werkstatt.
+//
+// Die Vell-Familien sind erfunden: Familien, die seit über hundert Jahren auf der Hochebene leben
+// und ein eigenes Spiel auf dem Schachbrett haben, „Falke und Bison“ (V5, Seirawan-Grundlage: Falke
+// = Läufer + Springer, Bison = Turm + Springer). Leitplanken (O5, Antwort des Autors zu Q21-1):
+// keine realen Gemeinschaften, Orte, Zeremonien oder Symbole; keine Federn, Kostüme, „weise Alte“
+// oder Naturmystik; die Figuren sind Menschen von heute mit Berufen, Humor und eigener Meinung.
+// Die Herkunft des Spiels ist Familiengeschichte, kein heiliges Wissen. Vor der Veröffentlichung
+// liest jemand aus einer indigenen Gemeinschaft gegen (Sensibilitätslesung).
+//
+// Figuren: Kira Vell (13, Schülerin, am Steintisch bei den Felstürmen), Annek Vell (Lehrerin) und
+// Joss Vell (Mechaniker) an der Schule. Quest hochebene.falkeUndBison: Kira erklärt das Spiel,
+// {held} bringt Annek Schach bei, Kira schenkt den Falken aus Holz (Fund falkeAusHolz).
+// Variante: „Falke und Bison“ (spiel/varianten/maerchenfiguren.ts, Fairy-Stockfish „seirawan“).
+// Beim ersten Treffen zeigt Kira eine kurze Partie und muss zum Bus; danach spielt sie eine richtige
+// Partie (Begegnung hochebene.falkeUndBison, Ergebnis in kira_danach).
+// Einstiege wie in orte.json: zurueck, kira, annek, joss, steintisch, werkstatt, aushang.
+// Variablen: alle setzt diese Datei; den Fund merkt sie sich selbst (falkeGeschenkt).
+
+// Runde 11 (13.11.2026): Kapitel 47 nach dem Roman (roman/akt4_teil1.md): „Die kennst du nicht“,
+// Kira gewinnt in vierzehn Zügen, Ambrose entzückt („Man lernt sie. Spiel noch eine.“), der Falke
+// als verschnittenes Werkstück.
+
+EXTERNAL gibFund(kennung)
+EXTERNAL beginnePartie(begegnung)
+
+VAR held = "Du"
+VAR kiraGetroffen = false
+VAR annekGetroffen = false
+VAR annekSchachGelernt = false
+VAR jossGetroffen = false
+// Setzt die Hülle nach der Partie gegen Kira (R42).
+VAR ausgangHochebeneFalkeUndBison = ""
+VAR falkeGeschenkt = false
+VAR varianteFalkeUndBisonGelernt = false
+// Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
+// (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
+VAR abschiedGesehen = false
+// Zähl-Merker der Sammelstücke (Chaos-Prüfung, 14.11.2026): gesetzt erst zusammen mit dem
+// Zähler und dem Fund, damit Abbrechen oder Neuladen kein Stück verliert.
+VAR seite03Gezaehlt = false
+VAR finchTurmBGezaehlt = false
+
+// ---------------------------------------------------------------- Kira am Steintisch
+
+=== kira ===
+{
+- not kiraGetroffen: -> kira_regel
+- annekSchachGelernt and not falkeGeschenkt: -> kira_geschenk
+- else: -> kira_alltag
+}
+
+=== kira_regel ===
+~ kiraGetroffen = true
+~ varianteFalkeUndBisonGelernt = true
+At the foot of the rock towers stands a flat stone table. A girl with a school backpack and a basketball under her arm is setting up pieces on a worn board. #sprecher:erzaehler
+You don't know these. This is almost chess, only better. #sprecher:kira #stimmung:froh
+I'm Kira. The bus leaves in half an hour, that's enough for one explanation. #sprecher:kira #stimmung:laechelt
+* [“What kind of pieces are those?”]
+- She holds up two pieces that don't belong in your chess set: a bird with angular wings and a broad animal with its head lowered. #sprecher:erzaehler
+The hawk moves like a bishop or jumps like a knight. The bison moves like a rook or jumps like a knight. #sprecher:kira #stimmung:neutral
+You bring them in when a piece on the back rank moves for the first time. Then they land on the square it leaves. #sprecher:kira #stimmung:neutral
+Here we just call the game Hawk and Bison. My great-grandmother carved those two one winter when the road was snowed in and the school chess set was missing two pieces. #sprecher:kira #stimmung:laechelt
+The hawk, because there's always one circling over the rock towers. The bison, because her brother was so stubborn. #sprecher:kira #stimmung:lacht
+That's what my grandma says, anyway. #sprecher:kira #stimmung:lacht
+-> kira_vorfuehren
+
+=== kira_vorfuehren ===
+Kira shows you in a short game. You move carefully, she moves fast. #sprecher:erzaehler
+She beats you in fourteen moves. The hawk comes from a direction you don't expect, and then from another. #sprecher:erzaehler
+That happens to everyone the first time. Took my cousin a year. #sprecher:kira #stimmung:laechelt
+{not abschiedGesehen:
+    I'd like to explain how to play against it. But I don't know. #sprecher:ambrose #stimmung:froh
+    I'm seeing these pieces for the first time. #sprecher:ambrose #stimmung:froh
+    I've learned that you don't explain games. You learn them. #sprecher:ambrose #stimmung:froh
+    Play another. #sprecher:ambrose #stimmung:froh
+}
+The bus! A real game when you come back. #sprecher:kira #stimmung:ueberrascht
+And ask my aunt at the school, she wants to learn chess. She's been saying so for ten years. #sprecher:kira #stimmung:ueberrascht
+-> END
+
+=== kira_geschenk ===
+~ falkeGeschenkt = true
+// Kira steht an ihrem Platz, wenn du sie ansprichst: nicht wegbeamen und herrennen (auftritt.py, beamt).
+Kira spots you and beams all over her face. #sprecher:erzaehler
+Aunt Annek said you taught her chess. At dinner she talked about nothing but knights. #sprecher:kira #stimmung:lacht
+She presses a hawk into your hand, made of light wood, smaller than the ones on the table. The wings aren't quite finished. #sprecher:erzaehler
+Shop class. I messed up the cut. #sprecher:kira #stimmung:laechelt
+But it still moves. #sprecher:kira #stimmung:laechelt
+~ gibFund("falkeAusHolz")
+-> END
+
+=== kira_alltag ===
+{~My cousin says chess is Hawk and Bison for people with no imagination. I say it's Hawk and Bison with fewer pieces.|I want to be a basketball coach or an engineer. Or both.|When you come back, we'll play for real, with a clock. I've got one.} #sprecher:kira #stimmung:laechelt
++ [“Let's play a real game.”]
+    -> kira_angebot
++ [“Explain the rules again.”]
+    Hawk: bishop or knight. Bison: rook or knight. #sprecher:kira #stimmung:laechelt
+    Bring them in when a piece on the back rank moves for the first time. Done. #sprecher:kira #stimmung:laechelt
+    -> END
++ [“See you soon, Kira.”]
+    -> END
+
+// Angebot der Partie: Start der Nebenquest hochebene.falkeUndBisonPartie (25 Münzen bei Sieg
+// oder Remis; Dokument 10, Abschnitt 3a: Münzen, Funde, ein Extra; der Fund ist Kiras Falke, das
+// Extra die Partie am Varianten-Tisch in Crossroads).
+=== kira_angebot ===
+With a clock? Not today. Clocks are for people in a hurry. #sprecher:kira #stimmung:froh
+She pushes the hawk and the bison over to you. Yours come onto the board when you bring them in. #sprecher:erzaehler
+~ beginnePartie("hochebene.falkeUndBison")
+-> END
+
+// Nach der Partie gegen Kira (Begegnung hochebene.falkeUndBison, „danach“).
+=== kira_danach ===
+{ausgangHochebeneFalkeUndBison:
+- "sieg":
+    // Lektorat 27.11.2026: Der Erzählsatz stand in Kiras Sprechzeile.
+    Kira stares at the board, then laughs out loud. #sprecher:erzaehler
+    You trapped my bison. Only my grandma ever does that. #sprecher:kira #stimmung:lacht
+    {not abschiedGesehen:
+        You learn them, I said. You've learned it. #sprecher:ambrose #stimmung:froh
+    }
+- "remis":
+    A draw. Kira nods. For the second time, that's really good. #sprecher:kira #stimmung:laechelt
+- else:
+    Kira gathers up the pieces. The hawk came from behind again, didn't it? It always does. #sprecher:kira #stimmung:laechelt
+    Next time bring it in earlier. Then you'll have it when you need it. #sprecher:kira #stimmung:neutral
+}
++ [“One more.”]
+    ~ beginnePartie("hochebene.falkeUndBison")
+    -> END
++ [“Thanks, Kira.”]
+    -> END
+
+// ---------------------------------------------------------------- Annek an der Schule
+
+=== annek ===
+{
+- not annekGetroffen: -> annek_erstes_treffen
+- kiraGetroffen and not annekSchachGelernt: -> annek_schach
+- else: -> annek_alltag
+}
+
+=== annek_erstes_treffen ===
+~ annekGetroffen = true
+In front of the school, a woman in a track jacket is shooting hoops. She sinks three in a row and acts like that's normal. #sprecher:erzaehler
+Annek Vell. Math and P.E., and bus duty on Tuesdays – looking for someone? #sprecher:annek #stimmung:laechelt
+{kiraGetroffen:
+    -> annek_schach
+- else:
+    If you've got a board in your backpack, go to the rock towers. My niece sits there every afternoon and beats everybody. #sprecher:annek #stimmung:laechelt
+    -> END
+}
+
+=== annek_schach ===
+~ annekSchachGelernt = true
+So Kira's already made you lose. Good. #sprecher:annek #stimmung:lacht
+Then it's your turn. #sprecher:annek #stimmung:lacht
+I always wanted to learn chess. But everyone who tried to explain it started talking about openings after five minutes. #sprecher:annek #stimmung:nachdenklich
+You sit down in front of the old barn with “Gym” over its door. You set up the pieces and explain them, one after another. #sprecher:erzaehler
+* [Start with the knight]
+- Annek takes the knight in her hand and lets it hop over the pawns. #sprecher:erzaehler
+Your knight jumps like our hawk. Only more cowardly. #sprecher:annek #stimmung:lacht
+It isn't allowed to fly on afterward. #sprecher:annek #stimmung:lacht
+And the rook is a bison that forgot how to jump. Poor thing. #sprecher:annek #stimmung:lacht
+After a quarter of an hour she plays her first game. She loses, laughs and sets up again right away. #sprecher:erzaehler
+{not abschiedGesehen:
+    Two games on the same board. I always thought there was only one. #sprecher:ambrose #stimmung:friedlich
+}
+-> END
+
+=== annek_alltag ===
+// Vor der Schachstunde nur der Hinweis auf Kira: Die übrigen Sätze setzen voraus, dass Annek schon spielt.
+{not annekSchachGelernt:
+    Kira sits by the rock towers until the bus comes. She'll explain the game to you whether you want her to or not. #sprecher:annek #stimmung:laechelt
+    -> END
+}
+{~I gave my class the knight's tour today, every square exactly once. They hate me.|Kira says I play chess like basketball. I think that's a compliment.|If the bus breaks down again, I'll call Joss. He fixes everything except a bad mood.} #sprecher:annek #stimmung:lacht
+-> END
+
+// ---------------------------------------------------------------- Joss in der Werkstatt
+
+=== joss ===
+{jossGetroffen: -> joss_alltag}
+~ jossGetroffen = true
+Next to the school is an open workshop. Two boots stick out from under the school bus. #sprecher:erzaehler
+Just a sec! #sprecher:joss #stimmung:ueberrascht
+A man rolls out on a creeper, oil on his forehead. #sprecher:erzaehler
+Joss Vell. I keep the bus alive, the tractors and the school's heating. #sprecher:joss #stimmung:laechelt
+Everything that's older than me. #sprecher:joss #stimmung:laechelt
+* [Listen]
+- Last year a guy from Perfect Move came up here. Suit, new shoes. #sprecher:joss #stimmung:nachdenklich
+He wanted to turn Hawk and Bison into an app. With a rating after every move. #sprecher:joss #stimmung:nachdenklich
+I told him: around here your great-aunt tells you after every move what you did wrong. That's enough. #sprecher:joss #stimmung:lacht
+He didn't laugh. His shoes weren't new anymore afterward, either. #sprecher:joss #stimmung:lacht
+Up here everything's dust. #sprecher:joss #stimmung:lacht
+{not abschiedGesehen:
+    A man who knows what he won't sell. Rare. #sprecher:ambrose #stimmung:laechelt
+}
+-> END
+
+=== joss_alltag ===
+{annekSchachGelernt:
+    {~Chess has too many rules for too few pieces. But Annek has a board in the teachers' lounge now, and I lose every lunch.|The bus needs a new starter. The starter needs a miracle.|Kira made the hawk in shop class, better than mine back then. Don't tell her.} #sprecher:joss #stimmung:lacht
+- else:
+    {~Chess has too many rules for too few pieces. At least Hawk and Bison has animals.|The bus needs a new starter. The starter needs a miracle.} #sprecher:joss #stimmung:lacht
+}
+-> END
+
+// ---------------------------------------------------------------- Gegenstände
+
+=== steintisch ===
+{kiraGetroffen:
+    The squares are carved into the stone table, half weathered away. Next to them someone has written in chalk: “Kira 14, Cousin 3”. #sprecher:erzaehler
+- else:
+    A flat stone like a table, with carved squares. Eight by eight. #sprecher:erzaehler
+}
+-> END
+
+=== werkstatt ===
+{~In the workshop, wrenches hang sorted by size. A radio plays quietly.|On the workbench a half-carved bison lies next to a carburetor.|On the wall, a calendar with the school team's schedule.} #sprecher:erzaehler
+-> END
+
+=== aushang ===
+Notes hang on the school bulletin board: “Basketball Tuesdays”, “Summer bus schedule” and “School Hawk and Bison tournament, sign up with Ms. Vell”. #sprecher:erzaehler
+{annekSchachGelernt:
+    Below them, brand new and in marker: “Chess club, Fridays. Beginners welcome. The teacher too.” #sprecher:erzaehler
+}
+-> END
+
+// ---------------------------------------------------------------- Rückweg
+
+=== zurueck ===
+The gravel road leads back to Summit City. Behind you a hawk circles over the rock towers. #sprecher:erzaehler
+-> END
+
+// >>> Runde 6 (mittel-4)
+VAR finchFiguren = 0
+VAR buchseiten = 0
+EXTERNAL beginneAufgaben(runde)
+VAR diplomBegonnen = false
+VAR diplomFertig = false
+VAR diplomBestanden = false
+VAR gefundenSeite03 = false
+VAR gefundenFinchTurmB = false
+VAR ambroseSprichtWieder = false
+
+// ---------------------------------------------------------------- Ereignis: Das Bauerndiplom (Dokument 15, 2.9)
+// Nach der Begegnung mit den Vells, sobald Annek Schach gelernt hat. Vorher hängt nur das Plakat
+// „Diplomtag“ auf dem Schulhof. Die Aufgabenwahl je Kind (drei Aufgaben zur Wahl) kommt mit einer
+// eigenen Partieform; bis dahin stellt Annek eine Aufgabenrunde (hochebene.diplom).
+// Buchbezug der Aufgabenwahl: Kapitel 12 (Trainingsmethodik), nicht Kapitel 3 wie in Dokument 15; die
+// Buchseite Kapitel 3 (Gambits) an der Fahnenstange ist ein eigener Fund.
+
+=== ereignis_diplom ===
+{
+- not annekSchachGelernt:
+    The poster says “Diploma Day – coming soon!”. Three stone tables are already waiting with boards. #sprecher:erzaehler
+    -> END
+- diplomFertig:
+    Kira has taped her diploma to the bleachers. With a hawk and a bison. #sprecher:erzaehler
+    -> END
+- diplomBestanden: -> diplom_ende
+- diplomBegonnen: -> diplom_nochmal
+}
+-> diplom_start
+
+=== diplom_start ===
+~ diplomBegonnen = true
+Today is Diploma Day. And I'm still a beginner myself. #sprecher:annek #stimmung:laechelt
+Do you want to be the examiner? #sprecher:annek #stimmung:laechelt
+Three kids, three puzzles. Pick one for each that they can manage, not the hardest one. #sprecher:annek #stimmung:nachdenklich
+I drew the diplomas! With a hawk and a bison. #sprecher:kira #stimmung:laechelt
+-> diplom_runde
+
+// Wiederkehr nach der Runde (Rückmeldung, Wunsch des Autors, 19.11.2026): Vorher startete die Runde
+// ohne Wahl sofort neu, nach einem Fehlversuch also gleich noch einmal.
+=== diplom_nochmal ===
+One kid got stuck on their puzzle. Maybe it was too hard after all. #sprecher:annek #stimmung:nachdenklich
+Pick again. Not the hardest, remember? #sprecher:annek #stimmung:laechelt
++ [Examine again]
+    -> diplom_runde
++ [“Later.”]
+    The kids are waiting. They'll play Hawk and Bison in the meantime. #sprecher:kira #stimmung:lacht
+    -> END
+
+=== diplom_runde ===
+~ beginneAufgaben("hochebene.diplom")
+-> END
+
+=== diplom_ende ===
+{diplomFertig: -> END}
+~ diplomFertig = true
+All three passed. And I learned something too. #sprecher:annek #stimmung:laechelt
+I drew one extra. For the examiner. #sprecher:kira #stimmung:laechelt
+~ gibFund("diplomKira")
+{ambroseSprichtWieder:
+    {not abschiedGesehen:
+        Three diplomas, and the teacher learns along with them. At my school they'd have called that disorder. #sprecher:ambrose #stimmung:lacht
+    }
+}
+-> END
+
+// ---------------------------------------------------------------- Funde und Ansehen
+
+=== seite03 ===
+{seite03Gezaehlt:
+    There's nothing left at the foot of the flagpole. #sprecher:erzaehler
+    -> END
+}
+At the foot of the flagpole a loose page flutters in the wind, full of chess diagrams. #sprecher:erzaehler
+~ seite03Gezaehlt = true
+~ buchseiten = buchseiten + 1
+~ gibFund("seite03")
+-> END
+
+=== finch_turm_b ===
+{finchTurmBGezaehlt:
+    There are only balls and jump ropes in the box. #sprecher:erzaehler
+    -> END
+}
+A chalk finch is drawn on the sports equipment box. Among the balls lies a white boxwood rook. #sprecher:erzaehler
+~ finchTurmBGezaehlt = true
+~ finchFiguren = finchFiguren + 1
+~ gibFund("finchTurmB")
+-> END
+
+=== pferd ===
+A brown horse stands at the fence eating hay. It looks at you as if it's about to jump the fence. #sprecher:erzaehler
+But it doesn't. #sprecher:erzaehler
+-> END
+
+=== schild_schule ===
+A signpost: “School 400 m”. Someone has drawn a little bison underneath. #sprecher:erzaehler
+-> END
+
+=== bus ===
+The yellow school bus. A forgotten pocket chess set lies on the back seat. #sprecher:erzaehler
+-> END
+// <<< Runde 6 (mittel-4)

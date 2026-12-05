@@ -57,6 +57,11 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 - [ ] N2967. **Analyse-Werkzeuge (0.3.110, Schach-App):** Abb. 2.25, 7.26 und 12.3 mit den
       Werkzeugen ansehen: In 2.25 gewinnt …Sxe4 einen Bauern, in 7.26 erscheint e8=S+, in 12.3
       gilt exf6+ als Schach (Abzug durch Schlagen en passant).
+- [ ] N2984. **Spiel auf Englisch (0.3.122):** Einstellungen, Sprache Englisch, dann das Spiel
+      öffnen. Alle Gespräche, Menüs, Tagebuch und Karten sind englisch, Victor/Victoria mit
+      he/she. Diner, Wohnzimmer und Museum (Nachspiel 4 und 5) sind noch deutsch, die kommen
+      nach. Stichprobe genügt, etwa der Anfang in Maple Falls; Ton und Wortwahl sind von Claude,
+      Widerspruch genügt.
 - [ ] N2983. **Partien holen, Grenze, und Druck der Mattbilder (0.3.121):** Profil, „Partien
       holen“ mit vielen gespeicherten Partien, alle auswählen: Vor „Übernehmen“ steht, wie viele
       ältere Partien dafür wegfallen (Begegnungen aus dem Abenteuer zuerst). Taktik, „Drucken“ mit

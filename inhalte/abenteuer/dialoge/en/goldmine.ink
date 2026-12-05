@@ -1,0 +1,88 @@
+// Nebenort N7 Goldmine bei Ghost Town (Akt 4, Sperre S11): Stollen mit Kammer der Bergleute, Lore und Goldader.
+// Nebenquests goldmine.letzteSchicht (Logbuch von 1866) und goldmine.lorenendspiel (Turmendspiele),
+// beide klein. Lichtkreis der Laterne und Tönung kommen von mittel-2.
+
+// >>> Runde 6 (mittel-4)
+EXTERNAL beginneAufgaben(runde)
+EXTERNAL gibFund(kennung)
+VAR held = "Du"
+VAR hatLaterne = false
+VAR grabGesehen = false
+VAR goldmineOffen = false
+VAR logbuchGefunden = false
+VAR lorenBestanden = false
+VAR goldaderGefunden = false
+VAR ambroseSprichtWieder = false
+// Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
+// (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
+VAR abschiedGesehen = false
+// Setzt die Hülle nach jeder gespielten Runde, auch ohne Bestehen (regeln/dialogvariablen.ts).
+VAR lorenVersucht = false
+
+// Sperre S11: Laterne und Pruitts Geschichte (nach dem Grab). Der Dialog setzt goldmineOffen, die Hülle
+// prüft danach `wenn` am Übergang goldmine in Ghost Town.
+=== eingang ===
+{
+- hatLaterne and grabGesehen: -> eingang_offen
+- not grabGesehen:
+    The mine entrance is boarded up. A plank reads: “No trespassing. Pruitt.” #sprecher:erzaehler
+- else:
+    Behind the boards it is pitch dark. Nobody goes in here without a light. #sprecher:erzaehler
+}
+-> END
+
+// Auftragslogik (1.12.2026): Die Quest goldmine.letzteSchicht beginnt hier, nicht in „eingang“ (das
+// läuft auch vor dem vernagelten Stollen). Vorher verlangte sie ein Logbuch, von dem niemand sprach.
+=== eingang_offen ===
+~ goldmineOffen = true
+Mr. Pruitt has taken the boards off the mine entrance. The lantern throws a circle of light onto the rock. #sprecher:erzaehler
+{not logbuchGefunden: A note in Pruitt's handwriting is tucked into the first beam: “The log of the last shift is still lying in the chamber at the back. Read it.” #sprecher:erzaehler}
+-> END
+
+=== logbuch ===
+{logbuchGefunden:
+    On the table, the outline of the logbook shows in the dust. #sprecher:erzaehler
+    -> END
+}
+-> logbuch_gefunden
+
+=== logbuch_gefunden ===
+~ logbuchGefunden = true
+On the table in the chamber lies a logbook, its pages warped by water. The last entry is from 1866. #sprecher:erzaehler
+“February 1866. Gideon the blacksmith fetches two candles for the sick stranger above the store. Says he is still writing a letter.” #sprecher:erzaehler
+~ gibFund("logbuch1866")
+Beside it stands an old miner's lamp. #sprecher:erzaehler
+~ gibFund("grubenlampe1866")
+{ambroseSprichtWieder:
+    {not abschiedGesehen:
+        By candlelight. I remember the smell of wax. #sprecher:ambrose #stimmung:nachdenklich
+    }
+}
+-> END
+
+=== lore ===
+{lorenBestanden:
+    The mine cart stands back on its track. Rook behind the passed pawn, Pruitt always says. #sprecher:erzaehler
+    -> END
+}
+{lorenVersucht:
+    The mine cart still sits crooked on the track. You've smudged a few chalk marks, but the endgames aren't solved. #sprecher:erzaehler
+- else:
+    A mine cart on the track. Mr. Pruitt has chalked lines on the sleepers: lots of little endgames. #sprecher:erzaehler
+}
++ [Solve the endgames.]
+    ~ beginneAufgaben("goldmine.loren")
+    -> END
++ [Move on.]
+    -> END
+
+=== goldader ===
+{goldaderGefunden:
+    The gold vein glitters in the lantern light. It has nothing more to give. #sprecher:erzaehler
+    -> END
+}
+~ goldaderGefunden = true
+A gold vein glitters in the rock face. Under a stone lies a single gold nugget. #sprecher:erzaehler
+~ gibFund("goldkorn")
+-> END
+// <<< Runde 6 (mittel-4)

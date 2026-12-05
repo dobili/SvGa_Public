@@ -1,0 +1,483 @@
+// Ort: Stadtbibliothek von Cedar Creek mit dem Schachclub (Akt 1). Figuren: Mrs. Okafor, Dex, Mae.
+//
+// Szenen der Story-Bibel (docs/spiel/05_Story_Bibel.md, Abschnitt 4): 15 Der Bibliotheksclub
+// (akt1.bibliotheksclub), 16 Aufgabenreihe (Runden cedarCreek.reiheDex, cedarCreek.reiheMae),
+// 22 Einladung zur Sternennacht (Quest cedarCreek.sternennacht), 24 Clubkampf
+// (Begegnung cedarCreek.clubkampf). Einstiege wie in orte.json: „okafor“, „dex“, „mae“.
+// Die Quest-Auswertung meldet den Knoten, in dem die erste Zeile steht; Quests warten deshalb auf
+// die Knoten mit Text (okafor_erstes_treffen, mae_einladung), nicht auf die Verteiler.
+//
+// Variablen: reiheDexBestanden, reiheMaeBestanden, ausgangCedarCreekClubkampf und nadelCedarCreek
+// setzt die Hülle (regeln/dialogvariablen.ts); die übrigen setzt Ink selbst.
+// sternennachtGesehen setzt cedar-creek-aussen.ink.
+
+EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneAufgaben(runde)
+
+VAR held = "Du"
+VAR okaforGetroffen = false
+VAR archivGeordnet = false
+// Gesetzt auch in cedar-creek-archiv.ordnen; mit ihr bietet der Karton das Ordnen nach der Nadel an.
+VAR ordnenAngeboten = false
+VAR erzaehlung1858Gesehen = false
+VAR dexGetroffen = false
+VAR maeGetroffen = false
+VAR maeEingeladen = false
+VAR sternennachtGesehen = false
+VAR reiheDexBestanden = false
+VAR reiheMaeBestanden = false
+VAR ausgangCedarCreekClubkampf = ""
+VAR nadelCedarCreek = 0
+VAR clubkampfCedarCreekBesprochen = 0
+VAR teamAngekommen = false
+VAR nadelRiverton = 0
+VAR nadelIronwood = 0
+// Alltag nach Akt 1 (Querschnitt 17.11.2026): tiefpunktGesehen setzt port-delacroix-turnhalle.ink.
+VAR tiefpunktGesehen = false
+VAR ambroseNenntNamen = false
+VAR clubkampfBauerGesehen = false
+VAR nachtImLesesaal = false
+VAR clubkampfBauerAbgelehnt = false
+VAR clubkampfZaehlGesagt = false
+// Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
+// (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
+VAR abschiedGesehen = false
+// Läuft eine Revanche um eine bessere Nadel? Dann reagiert okafor_nach_revanche auf den Ausgang.
+VAR revancheCedarCreek = false
+// Bücherbasar (Q27-5): den Besitz setzt die Hülle (hat + Gegenstand), den Merker diese Datei.
+VAR hatSchachbuch = false
+VAR schachbuchErkannt = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR ablauf = "szene"
+
+// ---------------------------------------------------------------- Mrs. Okafor
+
+=== okafor ===
+{not amplatz: -> okafor_unterwegs}
+{
+- not okaforGetroffen: -> okafor_erstes_treffen
+- hatSchachbuch and not schachbuchErkannt: -> okafor_schachbuch
+- not (reiheDexBestanden and reiheMaeBestanden): -> okafor_reihe_offen
+- nadelCedarCreek > clubkampfCedarCreekBesprochen: -> okafor_nach_sieg
+- revancheCedarCreek: -> okafor_nach_revanche
+- nadelCedarCreek == 0 and ausgangCedarCreekClubkampf == "niederlage": -> okafor_nach_niederlage
+- nadelCedarCreek == 0 and not nachtImLesesaal: -> okafor_bis_morgen
+- nadelCedarCreek == 0: -> okafor_clubkampf
+// Quests verfehlen (20.11.2026): Wer vor der Nadel nie im Archiv war, bekam das Ordnen nie
+// angeboten (cedarCreek.archivOrdnen). Einmal nach der Nadel bittet Mrs. Okafor darum.
+- not archivGeordnet and not ordnenAngeboten: -> okafor_archiv_bitte
+- else: -> okafor_alltag
+}
+
+// Das Schachbuch vom Bücherbasar (Q27-5): Mrs. Okafor kennt es. Einmal, dann weiter wie sonst.
+=== okafor_schachbuch ===
+~ schachbuchErkannt = true
+Mrs. Okafor notices the dog-eared chess book in your bag. #sprecher:erzaehler
+The one from the sale? That sat in the basement for thirty years, with the donations. #sprecher:okafor #stimmung:laechelt
+There are pencil notes in the margins. I never found out whose. Read them too. #sprecher:okafor #stimmung:nachdenklich
+-> okafor
+
+=== okafor_archiv_bitte ===
+~ ordnenAngeboten = true
+One more request. Down in the archive there are the wet boxes, and I can't manage them alone. #sprecher:okafor #stimmung:nachdenklich
+-> END
+
+=== okafor_erstes_treffen ===
+// Runde 11 (VC33 bis VC39, Roman Kapitel 11): Mrs. Okafor auf der Leiter, ihre Kennfrage an Juno,
+// das lange Ansehen, „Whitlock.“ mit Stille (Klang: alles setzt aus bis auf die Uhr), die sechs
+// Wörter, „Aha.“ und kein Weiterfragen. Klang: Stille S13 bei „Whitlock“.
+~ okaforGetroffen = true
+Tall shelves, green reading lamps, two boards with nobody sitting at them. A small woman is standing on a ladder. #sprecher:erzaehler
+She puts a book back and climbs down without holding on. #sprecher:erzaehler
+{teamAngekommen: The team from Maple Falls. Grace Okafor. #sprecher:okafor #stimmung:laechelt|You're the advance party. Grace Okafor. The mats are in the reading room. #sprecher:okafor #stimmung:laechelt}
+Juno Martínez. This spring against Mae you put your queen on a square where a knight was standing. #sprecher:okafor #stimmung:nachdenklich
+I thought it was mine for the taking. #sprecher:juno #stimmung:ueberrascht
+And why do you suppose it was standing there? #sprecher:okafor #stimmung:nachdenklich
+* [Nudge Juno]
+* [Say nothing]
+- Then she looks at you. Then at your backpack, with a corner of the board sticking out. #sprecher:erzaehler
+For a long time she says nothing. #sprecher:erzaehler #pause:2
+May I? #sprecher:okafor #stimmung:laechelt
+* [Hand her the board]
+* [Nod]
+- She holds it in the light of the green lamp and runs her thumb along the edge. #sprecher:erzaehler
+A. W. #sprecher:okafor #stimmung:nachdenklich
+Eighteen fifty-seven. #sprecher:okafor #stimmung:nachdenklich
+Whitlock. #sprecher:okafor #stimmung:ueberrascht #musik:aus #pause:3
+* [“You know the name?”]
+* [Stay quiet]
+- It's in a footnote. In an old chess almanac, down in the archive. #sprecher:okafor #stimmung:nachdenklich
+Nobody writes about him. A footnote, six words. #sprecher:okafor #stimmung:nachdenklich
+Where did you get this? #sprecher:okafor #stimmung:ueberrascht
+* [“From the attic. We moved into the house.”]
+* [“It was in a box.”]
+- I see. #sprecher:okafor #stimmung:nachdenklich #musik:karte
+She hands the board back to you, with both hands. Then she takes off her glasses and polishes them. #sprecher:erzaehler
+She doesn't ask any more. #sprecher:erzaehler
+Some things you tell when you're ready. #sprecher:okafor #stimmung:laechelt
+Six words. #sprecher:ambrose #stimmung:bitter #pause
+A footnote. #sprecher:ambrose #stimmung:bitter
+{teamAngekommen: After the match we'll go down and have a look. Or right away, if you help me carry things.|After the match tomorrow we'll go down and have a look. Or today, if you help me carry things.} #sprecher:okafor #stimmung:laechelt
+* [“I'll help carry.”]
+    We had water in the basement. The stairs at the back lead down. #sprecher:okafor #stimmung:nachdenklich
+    I'll be right behind you. #sprecher:okafor #stimmung:nachdenklich
+* [“I want to play first.”]
+    First Dex, then Mae. One thing at a time; the basement will wait. #sprecher:okafor #stimmung:laechelt
+- -> END
+
+=== okafor_reihe_offen ===
+{
+- not reiheDexBestanden: Start with Dex. Then Mae. #sprecher:okafor #stimmung:neutral
+One thing at a time. #sprecher:okafor #stimmung:neutral
+- else: You've done Dex. Now Mae. #sprecher:okafor #stimmung:laechelt
+She knows more mating patterns than I do. #sprecher:okafor #stimmung:laechelt
+}
+{not archivGeordnet:
+    And down in the basement the wet boxes are waiting, if you like. #sprecher:okafor #stimmung:laechelt
+}
+-> END
+
+// Ablauf nach dem Roman (Kapitel 10 bis 15): Der Clubkampf ist am Samstag, nach der Nacht im
+// Lesesaal. Geschlafen wird erst nach der Sternennacht (cedar-creek-aussen.sterne_ende): Sie ist
+// nicht zu verpassen (19.11.2026); wer schlafen will, schickt Mrs. Okafor erst zum Steg.
+=== okafor_bis_morgen ===
+The puzzles are solved. The match is tomorrow. Your team is coming on the first bus. #sprecher:okafor #stimmung:laechelt
+{maeEingeladen and not sternennachtGesehen: Tonight the children are watching the stars at the dock. After that: the mats in the reading room. #sprecher:okafor #stimmung:laechelt}
+// Wer schlafen ginge, bevor Mae eingeladen hat, bekäme die Sternennacht nie angeboten (die Quest
+// beginnt in mae_einladung, und nach der Nacht lädt Mae nicht mehr ein). Deshalb schickt
+// Mrs. Okafor erst zu Mae; schlafen geht man danach.
+{not maeEingeladen: Mae is looking for you, by the way. It's about stars, I think. #sprecher:okafor #stimmung:laechelt}
+* {not maeEingeladen} [“I'll ask her.”]
+    Do that. Otherwise she'll burst. #sprecher:okafor #stimmung:laechelt
+    -> END
+* {maeEingeladen} [“I'm going down to the dock.”]
+    Go on. It gets cold by the water in the evening. #sprecher:okafor #stimmung:laechelt
+    -> END
+* {maeEingeladen} [“I'm going to bed.”]
+    Stars first. Mae has talked about nothing else for days, and I've made tea. #sprecher:okafor #stimmung:laechelt
+    The mats aren't going anywhere. #sprecher:okafor #stimmung:laechelt
+    -> END
+
+=== okafor_clubkampf ===
+// Runde 11 (VC86 bis VC88, Roman Kapitel 15): still gespannt, die Uhr zählt mit. Keine Ansage der
+// Falle vor der Partie. Mrs. Okafor nach der Sternennacht in der Fassung „müde“ (gibt es noch
+// nicht). Die Partie spielt cedarCreek.clubkampf; die Momente darin stehen in begegnungen.json.
+In the library you whisper even at chess. The long table has been cleared except for one board. #sprecher:erzaehler
+Next to it lies the pin: a little metal book, open, with a knight on it. #sprecher:erzaehler
+{teamAngekommen: Outside the circle of light they're all sitting. The coach holds his whistle in his fist so it won't blow. #sprecher:erzaehler}
+{sternennachtGesehen:
+    I stayed up too late last night. That's your fault, and the stars'. #sprecher:okafor #stimmung:laechelt
+    I'm not complaining. #sprecher:okafor #stimmung:laechelt
+}
+Sit down. #sprecher:okafor #stimmung:laechelt
+* [“I'm ready.”]
+    The clock in the little tower ticks. You can hear it through the ceiling. #sprecher:erzaehler
+    -> okafor_partie
+* [“Not yet.”]
+    Patience is a move too. #sprecher:okafor #stimmung:laechelt
+    -> END
+
+=== okafor_partie ===
+~ beginnePartie("cedarCreek.clubkampf")
+-> END
+
+=== okafor_nach_sieg ===
+~ revancheCedarCreek = false
+// Runde 11 (VC91, VC92, Roman Kapitel 15): Ambrose schweigt nach der Partie („Er sagt nichts.
+// Aber er ist da.“); die Karte Mentor-Zug vergibt die Quest ohne Kommentar; zum Steg schickt Juno.
+// Klang: Stille S24 (zwölf Uhrschläge), dann die Fanfare.
+// Lektorat 19.11.2026: Eine Revanche, die eine bessere Nadel bringt, spielt nicht die ganze Szene
+// des ersten Siegs noch einmal (Glocken, Kantine, „Noch mal. Jetzt.“).
+{clubkampfCedarCreekBesprochen > 0:
+    ~ clubkampfCedarCreekBesprochen = nadelCedarCreek
+    She hands you the better pin across the board. #sprecher:erzaehler #klang:fanfare
+    You came back. I like that more than the win. #sprecher:okafor #stimmung:laechelt
+    -> END
+}
+~ clubkampfCedarCreekBesprochen = nadelCedarCreek
+{ausgangCedarCreekClubkampf == "remis":
+    A draw. That was close. #sprecher:okafor #stimmung:laechelt
+    The bronze pin is yours. #sprecher:okafor #stimmung:laechelt
+    -> okafor_nadel
+}
+She folds her hands in her lap and looks at you over her glasses. #sprecher:erzaehler
+{clubkampfBauerGesehen and not clubkampfBauerAbgelehnt:You wanted the pawn. Afterward you looked, and that counts.|That wasn't worth a trap. You saw them all.} #sprecher:okafor #stimmung:laechelt
+* [“Not all of them.”]
+* [Nod]
+- Enough of them. #sprecher:okafor #stimmung:laechelt
+-> okafor_nadel
+
+=== okafor_nadel ===
+Above you the clock strikes. Twelve strokes, one after another. #sprecher:erzaehler #klang:turmuhr12 #musik:aus #pause:3
+// Lektorat der Lesefassung, 17.11.2026: Der Erzählsatz stand in Mrs. Okafors Sprechzeile.
+She hands you the pin across the board. #sprecher:erzaehler #klang:fanfare
+{sternennachtGesehen:Rematch, once I've had some sleep.|Again, if you like.} #sprecher:okafor #stimmung:laechelt
+{teamAngekommen:
+    Coach Delgado blows his whistle. In the library. #sprecher:erzaehler #klang:pfiff
+    Miss Ashby drops a stamp. #sprecher:erzaehler
+}
+That thing at the end doesn't have a name. Can I give it one? #sprecher:mae #stimmung:froh
+* [Nod]
+* [Look at the pin]
+- Ambrose says nothing. But he is there. #sprecher:erzaehler #pause:2
+// Lektorat 19.11.2026: Bronze ist 1; bei Silber und Gold fehlte Junos Hinweis auf den Steg.
+// Befund des Autors 30.11.2026: Warum zum Steg, und warum erst am Abend? Der Bus fährt erst um
+// sieben; bis dahin wartet ihr am Steg, wo es still ist.
+The bus doesn't leave till seven. Until then we'll wait at the dock; it's quiet there. #sprecher:juno #stimmung:laechelt
+You've been looking all day like you need to talk to someone. #sprecher:juno #stimmung:laechelt
+-> END
+
+=== okafor_nach_niederlage ===
+Not this time. But you held on a long time – once more? #sprecher:okafor #stimmung:laechelt
+// Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
+// sprach nur der Clubchef). Nach dem Abschied schweigt er.
+{not abschiedGesehen:
+    She waits until you get impatient. Don't, and she'll be waiting for nothing. #sprecher:ambrose #stimmung:nachdenklich
+}
+* [“Once more.”]
+    -> okafor_partie
+* [“Not now.”]
+    The board will wait. So will I. #sprecher:okafor #stimmung:laechelt
+    -> END
+
+=== okafor_alltag ===
+{
+- not erzaehlung1858Gesehen:
+    The box with the years 1850 to 1859 is down in the archive. Feel free to look inside. #sprecher:okafor #stimmung:neutral
+- tiefpunktGesehen:
+    {~I've heard what they're saying about you in Port Delacroix. I have your games here in a binder, every single one.|Whoever plays honestly can explain every move. Explain one to me; I have time.|There's still no screen in here. And your chair is still where it was.} #sprecher:okafor #stimmung:nachdenklich
+- nadelIronwood > 0:
+    {~A gentleman with two phones was at the town hall. There's no screen in here yet, because I have patience and the key.|Juno sends me pictures from her journal. Four pins; I've written it down.|Riverton, Ironwood: I read the papers. I also read what isn't in them.} #sprecher:okafor #stimmung:nachdenklich
+- else:
+    {~Some things you tell when you're ready. Your board tells a lot.|A mate is a picture. Whoever knows many pictures sees them in their own games.|Come back whenever you like. We have time.} #sprecher:okafor #stimmung:laechelt
+}
++ {nadelCedarCreek > 0 and nadelCedarCreek < 3} [“Another game for the pin.”]
+    ~ revancheCedarCreek = true
+    -> okafor_partie
++ [“See you soon, Mrs. Okafor.”]
+    -> END
+
+// ---------------------------------------------------------------- Dex
+
+=== dex ===
+{
+- not dexGetroffen: -> dex_erstes_treffen
+- not reiheDexBestanden: -> dex_reihe
+- else: -> dex_alltag
+}
+
+=== dex_erstes_treffen ===
+~ dexGetroffen = true
+A boy sits among cables and a half-built robot. Next to him, a board. #sprecher:erzaehler
+Dex. Hold this. #sprecher:dex #stimmung:neutral
+He presses a pair of pliers into your hand. #sprecher:erzaehler
+Almost done. It's always almost done. #sprecher:dex #stimmung:nachdenklich
+Chess is like a circuit diagram. If the rook stands here, it's like a short circuit – everything's dead. #sprecher:dex #stimmung:nachdenklich
+-> dex_reihe
+
+=== dex_reihe ===
+See? Short circuit. #sprecher:dex #stimmung:laechelt
+Mate in one. Find it. #sprecher:dex #stimmung:laechelt
+* [“Hand it over.”]
+    ~ beginneAufgaben("cedarCreek.reiheDex")
+    -> END
+* [“In a minute.”]
+    I'll solder in the meantime. #sprecher:dex #stimmung:neutral
+    -> END
+
+=== dex_alltag ===
+{~The robot can push a pawn now, exactly one. Then it falls over.|Mate in one is like a switch. On, off, done.|Grandma says you've got patience. She almost never says that.} #sprecher:dex #stimmung:laechelt
+-> END
+
+// ---------------------------------------------------------------- Mae
+
+=== mae ===
+{
+- not maeGetroffen: -> mae_erstes_treffen
+- not reiheDexBestanden: -> mae_erst_dex
+- not reiheMaeBestanden: -> mae_reihe
+- not maeEingeladen and not nachtImLesesaal: -> mae_einladung
+- else: -> mae_alltag
+}
+
+=== mae_erstes_treffen ===
+~ maeGetroffen = true
+A girl with a telescope badge and a notebook full of drawings waves at you. #sprecher:erzaehler
+I'm Mae! I know all the mating patterns – all of them by name. #sprecher:mae #stimmung:froh
+Anastasia! That's a mate with a name. #sprecher:mae #stimmung:laechelt #brett:anastasia.1
+It sounds like a princess, but it's mean. #sprecher:mae #stimmung:lacht
+{reiheDexBestanden: -> mae_reihe}
+-> mae_erst_dex
+
+=== mae_erst_dex ===
+Dex first, then me. Mine are harder – mate in two! #sprecher:mae #stimmung:laechelt
+-> END
+
+=== mae_reihe ===
+This one is the Arabian. And this … #sprecher:mae #stimmung:laechelt
+She lowers her voice. #sprecher:erzaehler
+This is the smothered mate. The king has so many friends around him that he can't breathe. #sprecher:mae #stimmung:lacht
+{not abschiedGesehen:
+    Mating patterns are like faces. Once you know one, you recognize it in any crowd. #sprecher:ambrose #stimmung:still
+}
+* [“Let's go.”]
+    ~ beginneAufgaben("cedarCreek.reiheMae")
+    -> END
+* [“In a minute.”]
+    I'll wait. I'll count stars in my head meanwhile. #sprecher:mae #stimmung:laechelt
+    -> END
+
+=== mae_einladung ===
+~ maeEingeladen = true
+Tonight there'll be shooting stars! Lots of them. #sprecher:mae #stimmung:froh
+We're watching from the dock. #sprecher:mae #stimmung:froh
+Dex is coming, Juno's coming, Mrs. Okafor is keeping an eye on us. Are you coming too? #sprecher:mae #stimmung:laechelt
+* [“Sounds great.”]
+    Great! When it gets dark, at the dock. #sprecher:mae #stimmung:laechelt
+* [“We'll see.”]
+    Okay. The sky doesn't wait, but it comes back every night. #sprecher:mae #stimmung:laechelt
+- -> END
+
+=== mae_alltag ===
+// Dialogprüfung, 17.11.2026: Wer die Sternennacht verschlafen hat, wird am Morgen nicht mehr
+// zum Steg eingeladen; Mae erzählt stattdessen, wie sie es versprochen hat.
+{
+- sternennachtGesehen:
+    {~I counted fourteen shooting stars! Dex says eleven, but Dex can't count.|Mrs. Okafor yawned three times today. I counted.} #sprecher:mae #stimmung:lacht
+- nachtImLesesaal:
+    {~You missed fourteen shooting stars! Dex says eleven, but Dex can't count.|A smothered mate with the knight. That's my favorite pattern.} #sprecher:mae #stimmung:laechelt
+- else:
+    {~You see the stars best from the dock. Come along!|A smothered mate with the knight. That's my favorite pattern.} #sprecher:mae #stimmung:laechelt
+}
+-> END
+
+
+// ================================================================ Runde 11: Roman, Kapitel 11
+// Kleine Geschichte der Zwillinge Ivy und Jonah Pell (Dokument 20, Cedar Creek), drinnen ab
+// Stufe C: C nach Akt 1 (nadelRiverton > 0), D nach Akt 2 (nadelIronwood > 0). Stufe A und B
+// stehen in cedar-creek-aussen.ink (Treppe). Kennungen ivy und jonah.
+// Auslöser für die Karte (fehlt noch): zwillinge (Figur in der Bibliothek ab Stufe C).
+
+=== zwillinge ===
+{
+- nadelIronwood > 0: -> zwillinge_d
+- nadelRiverton > 0: -> zwillinge_c
+- else:
+    The twins are sitting outside on the steps. In here it's quiet. #sprecher:erzaehler
+    -> END
+}
+
+=== zwillinge_c ===
+A tally sheet in Miss Ashby's handwriting hangs at the desk: Ivy 14, Jonah 14. #sprecher:erzaehler
+The twins are playing at the long table. Quietly. #sprecher:erzaehler
+Neither says who's winning. #sprecher:erzaehler
+{not abschiedGesehen:
+    Fourteen to fourteen. The fairest score there is, and the most boring. #sprecher:ambrose #stimmung:lacht
+}
+-> END
+
+=== zwillinge_d ===
+Jonah sits at a board in the club, playing Dex. Ivy sits beside him, reading. #sprecher:erzaehler
+We don't fight anymore. It's terrible. #sprecher:ivy #stimmung:bitter
+-> END
+
+// ================================================================ Runde 11: Roman, Kapitel 15
+// Zwei geführte Momente mitten im Clubkampf (Technik T11 von mittel-2; begegnungen.json,
+// cedarCreek.clubkampf): clubkampf_bauer beim Köder (Merkmal koeder, ab Zug 12; Rückfall ab Zug
+// 18) und clubkampf_lass_mich beim möglichen Turmopfer mit weniger als vier Minuten (turmopfer,
+// uhrUnter 240; Rückfall ab Zug 26). Jede Szene läuft nur einmal (Variablen unten), auch wenn
+// Merkmal und Rückfall beide auslösen. Die Uhr steht, solange der Dialog offen ist; er führt keinen
+// Zug aus. Die Karte Mentor-Zug vergibt die Quest erst nach dem Clubkampf.
+// Klang (21_Klangplan.md S22, S23): beim Bauern setzt die Musik aus; „Lass mich“ mit
+// ambrose.lassMich, Abriss bei „Ich weiß es nicht“, bei „Zähl“ das Aha.
+
+=== clubkampf_bauer ===
+{clubkampfBauerGesehen: -> END}
+~ clubkampfBauerGesehen = true
+A pawn stands in front of her king. Nobody is guarding it. #sprecher:erzaehler #musik:aus
+You count twice: no defender. #sprecher:erzaehler
+And why do you suppose it's standing there? #sprecher:okafor #stimmung:nachdenklich #pause:2
+* [Pull your hand back]
+    ~ clubkampfBauerAbgelehnt = true
+    You look again. Not at the pawn. #sprecher:erzaehler
+    At your king, behind his three pawns. #sprecher:erzaehler
+    Back rank. The king who can't breathe. #sprecher:erzaehler
+    Patience. Where did you get that from? #sprecher:okafor #stimmung:froh #musik:karte
+* [Want to take the pawn anyway]
+    Well then. #sprecher:okafor #stimmung:nachdenklich #musik:karte
+- -> END
+
+=== clubkampf_lass_mich ===
+{clubkampfZaehlGesagt: -> END}
+~ clubkampfZaehlGesagt = true
+Let me. #sprecher:ambrose #stimmung:nachdenklich #musik:ambrose.lassMich
+Just this once. I can see it. #sprecher:ambrose #stimmung:ueberrascht
+The rook, {ambroseNenntNamen:{held}|apprentice}, the rook, right into the middle. #sprecher:ambrose #stimmung:ueberrascht
+She has to take it, and then … #sprecher:ambrose #stimmung:ueberrascht
+It would be beautiful. It would be so beautiful. #sprecher:ambrose #stimmung:ueberrascht
+{erzaehlung1858Gesehen: A rook, simply put there. You heard the story in the archive. #sprecher:erzaehler}
+// Gutachten K1.4: Die Frage des Helden ist der Wendepunkt; sie fällt immer.
+* [“Is it sound?”]
+- Silence. The clock ticks. #sprecher:erzaehler #pause:2
+I don't know. #sprecher:ambrose #stimmung:traurig #musik:aus #pause:3
+Forgive me. Count. #sprecher:ambrose #stimmung:bitter #klang:aha
+-> END
+
+// Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Dex, sonst wie bisher.
+=== dex_reihe_danach ===
+{not reiheDexBestanden: -> dex}
+Found every short circuit. The robot can't do that yet. #sprecher:dex #stimmung:laechelt
+Mae's waiting with her mating patterns. The ones with names. #sprecher:dex #stimmung:neutral
+-> END
+
+// Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Mae, dann weiter wie bisher (Einladung zum Steg).
+=== mae_reihe_danach ===
+{not reiheMaeBestanden: -> mae}
+You recognized every pattern! Even the smothered one! #sprecher:mae #stimmung:froh
+-> mae
+
+// Revanche um eine bessere Nadel, die keine bessere Nadel brachte (Spieler-Durchlauf mit schwachem
+// Spieler, 19.11.2026): Vorher folgte nur ein Alltagssatz, jetzt geht okafor auf den Ausgang ein.
+// Abgebrochen: keine Reaktion, weiter wie sonst.
+=== okafor_nach_revanche ===
+~ revancheCedarCreek = false
+{
+- ausgangCedarCreekClubkampf == "sieg":
+    Won. The pin stays the same; the game still goes in the binder. #sprecher:okafor #stimmung:laechelt
+- ausgangCedarCreekClubkampf == "remis":
+    A draw. Patience is a result too – your pin stays. #sprecher:okafor #stimmung:neutral
+- ausgangCedarCreekClubkampf == "niederlage":
+    Not this time. You keep your pin. #sprecher:okafor #stimmung:laechelt
+    We have time. #sprecher:okafor #stimmung:laechelt
+- else:
+    -> okafor
+}
++ {nadelCedarCreek < 3} [“Once more.”]
+    ~ revancheCedarCreek = true
+    ~ beginnePartie("cedarCreek.clubkampf")
+    -> END
++ [“Not now.”]
+    -> END
+
+// ---------------------------------------------------------------- Team beim Clubkampf
+// Anwesenheit (25.11.2026): Coach und Sam stehen während des Clubkampfs im Lesesaal
+// (cedarCreek.coachBibliothek, samBibliothek); vorher redeten sie nur im Text.
+
+=== coach_clubkampf ===
+{~Count first, then move. And whisper, we're in a library.|Mrs. Okafor has been playing for sixty years. Don't let the cardigan fool you.} #sprecher:coachDelgado #stimmung:laechelt
+-> END
+
+=== sam_clubkampf ===
+{~Dex checks everything three times. It takes a while, but that's no reason to yawn.|I asked Mae if she's scared. She asked: of what?} #sprecher:sam #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt okafor zu manchen Stunden
+// woanders hin (Stammbank draußen, nicht in der Bibliothek);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== okafor_unterwegs ===
+{ablauf == "nacht": Mrs. Okafor is still sitting outside on her usual bench, her book closed, looking up at the dark windows of the library.|Mrs. Okafor sits outside on her usual bench, a book in her lap, and only briefly looks up.} #sprecher:erzaehler
+The library is closed. I never quite am. #sprecher:okafor #stimmung:laechelt
+-> END

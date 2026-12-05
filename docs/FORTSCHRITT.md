@@ -55,6 +55,9 @@ Stand: 5.12.2026, mittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Hand d
   Dunkeln und Jos Einstieg behoben). Nach dem Abspann, Abenteuer 4 und 5 (N2985), englisch übersetzt: „Die übrigen Säcke“
   (Teague, Siegelrunde, drei Briefe von 1866, Sanduhr) und „Die Pacht“ (Hector, Tischsets,
   Schachabend als Simultan). Nächster Schritt: Abenteuer 6 und 7 (Docs 34).
+- 0.3.124: Zweig app-selbst-geprueft des Schach-App-Chats (37 App-Punkte selbst geprüft und
+  gestrichen, 61 vorgeprüft, kleine Befunde behoben); Aufgabenliste jetzt 146 Punkte. In Arbeit:
+  Erweiterung K (Sammelziele) und L (neues Spiel nach dem Abspann) durch Helfer.
 - Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,
   Taschenlampe, Schaukelstuhl, kurzes Geländer, Fahrrad klein).
 

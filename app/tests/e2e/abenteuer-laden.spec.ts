@@ -294,6 +294,33 @@ test("Tagebuch: Sammelkarte der Finch-Jagd zeigt die gefundene Figur", async ({ 
   await expect(page.getByTestId("abenteuer-tagebuch")).toContainText("1 von 16 Figuren gefunden.");
 });
 
+test("Tagebuch: Sammlung zählt Funde und zeigt Fehlendes nur als Fragezeichen", async ({
+  page,
+}) => {
+  // Erweiterung K (5.12.2026): Lesezeichen „Sammlung“, Zeilen mit „x von y“, Orte zum Aufklappen.
+  const stand = {
+    ...STAND,
+    funde: [{ kennung: "finchLaeuferA", gefunden: "2026-11-10T08:00:00.000Z" }],
+    besuchteOrte: ["mapleFalls", "wegRivertonIronwood"],
+  };
+  await starteImBrowser(page);
+  await expect.poll(() => page.evaluate(schreibeStand, stand)).toBe(true);
+  await page.reload();
+  await page.goto("/app/#abenteuer");
+  await ladeAbenteuerpaket(page);
+  await expect(page.getByTestId("abenteuer-welt")).toBeVisible({ timeout: 30000 });
+  await page.getByTestId("abenteuer-tagebuchknopf").click();
+  await page.getByTestId("abenteuer-tagebuch-reiter-sammlung").click();
+  const seite = page.getByTestId("abenteuer-tagebuch-seite-sammlung");
+  await expect(seite.getByTestId("abenteuer-sammlung-funde")).toContainText("1 von");
+  await expect(seite.getByTestId("abenteuer-sammlung-finch")).toContainText("1 von 16");
+  const ort = seite.getByTestId("abenteuer-sammlung-ort-wegRivertonIronwood");
+  await ort.locator("summary").click();
+  await expect(ort.locator("li.gefunden")).toHaveCount(1);
+  await expect(ort.locator("li.fehlt").first()).toBeVisible();
+  await expect(ort.locator("li.fehlt").first()).toHaveText("?");
+});
+
 test("Weg 3: Kreidespringer an der Brücke, Rätsel lösen, Losungswort", async ({ page }) => {
   // Runde 6, Ereignis „Die Brückenbauern“ (Dokument 15, 2.3): Td8 ist das Wort.
   const stand = {

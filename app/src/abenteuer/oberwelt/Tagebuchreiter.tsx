@@ -71,6 +71,8 @@ const SYMBOLE: Readonly<Record<Tagebuchseitenname, ReactNode>> = {
       <path d="M9.5 9.5 l5 5" stroke="currentColor" strokeWidth="2.5" />
     </>
   ),
+  // Stern: die Sammlung (Erweiterung K, 5.12.2026), fünf Zacken im Pixelraster.
+  sammlung: <path d="M8 1 l2 5 h5 l-4 3 l2 6 l-5 -4 l-5 4 l2 -6 l-4 -3 h5 z" fill="currentColor" />,
   // Bleistift: Notizen, Turnierheft und eigene Seiten.
   notizen: (
     <path

@@ -2221,3 +2221,30 @@ Rückkehr reist weiter, sobald ein anderer Umweg gilt (sonst blieb sie beim erst
   gilt: Spielt eine Begegnung mit eigener Stellung von vorn (freiestart.ts), zeigt der Einstieg den
   Schlüssel `…vorherFrei` oder gar keinen, nie mehr „Die Stellung steht schon“
   (`einstiegstext`, anbindung/kurzformtexte.ts).
+
+**Sammlung im Tagebuch (Erweiterung K, 5.12.2026, Version setzt der Hauptchat)**
+- Neues Lesezeichen „Sammlung“ („Collection“) mit Stern hinter den Funden (N2987): je Sammelziel
+  „x von y“ mit Balken, volle Sammlungen mit goldenem Rand, Stern und „Vollständig!“ (nur Text und
+  Farbe, keine neuen Bilder); darunter die Fundstücke nach Ort zum Aufklappen. Regeln in
+  `app/src/abenteuer/regeln/sammlung.ts` und `sammlungfunde.ts`, Anzeige in
+  `oberwelt/SammlungSeite.tsx`, Aussehen in `sammlung.css`.
+- Alles aus dem vorhandenen Spielstand abgeleitet, kein neues Speicherfeld: Funde, Nadeln (Clubs aus
+  orte.json), Goldnadeln, Straßengegner (gegner.json Rolle „strasse“, ein Sieg im Protokoll),
+  Herausforderer (Siege der getroffenen Bots), Varianten (Feld `variante` der Begegnungen, gespielt
+  heißt: eine ihrer Begegnungen hat einen Ausgang außer „abgebrochen“), dauerhafte Karten, bestandene
+  Rätselrunden, besuchte Orte ohne die beiden Erinnerungen, erledigte Quests. Die Fundreihen
+  Finch-Jagd, verlorene Seiten, Spuren von Perfect Move und Kreidespringer stehen erst da, wenn ihre
+  Suche begonnen hat (Stück gefunden oder Quest angenommen); Herausforderer, Varianten und
+  Goldnadeln erst nach dem ersten Kontakt. Titel der Fundreihen sind die Titel ihrer Quests.
+- Nicht dabei: Gegner des Tages (der Stand merkt nur den Tag des letzten Siegs, das Protokoll
+  unterscheidet Tagespartie und Partie der Geschichte nicht) und Ambroses Blickpunkte (nach dem
+  Abschied nicht mehr zu erreichen, die Sammlung wäre nie vollständig zu machen).
+- Spoiler-Schutz: Fehlende Funde haben weder Namen noch Bild, nur „?“. Der vage Ortshinweis ist die
+  Gruppe selbst („Riverton 3 von 5“), nur für besuchte Orte; Funde an unbesuchten Orten stehen
+  namenlos unter „Orte, an denen du noch nicht warst“. Neues Feld `nachspiel: true` in funde.json
+  (Schema `abenteuer-funde`, optional) für die Funde der Nachspiel-Abenteuer (Kreide von Lily,
+  Gästebuchseite, Rechenschieber, Siegelwachs, Tischset Nr. 1): Sie zählen von Anfang an mit, stehen
+  vor dem Abspann (`abschiedGesehen`) aber ohne Ort unter „Noch nicht zu finden“, danach an ihrem
+  Ort. Neue Nachspiel-Funde bekommen das Feld mit.
+- Die Namen aller Funde stehen im Dokument (Suche und Vorleser wie bei allen Seiten des Buchs), die
+  Bilder lädt ein Ort erst beim Aufklappen.

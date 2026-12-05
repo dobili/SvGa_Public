@@ -1,0 +1,132 @@
+/*
+ * Seite „Sammlung“ des Clubtagebuchs (Erweiterung K, 5.12.2026; oberwelt/SammlungSeite.tsx): je
+ * Sammelziel eine Zeile mit Balken im Pixelstil der Hülle (Navy-Rand, Gold als Fortschritt), volle
+ * Sammlungen mit goldenem Rand und Stern; darunter die Orte zum Aufklappen.
+ * Farben fest aus spielfarben.css: Das Buch bleibt auch im Dunkelmodus des Geräts hell (tagebuch.css).
+ * Tippflächen mindestens 44 px hoch (Daumen), im Hoch- und Querformat gleich.
+ */
+
+/* Ohne Einzug der Tagebuchlisten (abenteuer.css, .abenteuer-tagebuch ul): Die Zeilen sind Kästen. */
+.abenteuer-tagebuch .abenteuer-sammlung,
+.abenteuer-tagebuch .abenteuer-sammlung-funde {
+  padding-left: 0;
+}
+
+.abenteuer-sammlung {
+  display: grid;
+  gap: var(--raster);
+  margin: 0 0 calc(var(--raster) * 2);
+  padding: 0;
+  list-style: none;
+}
+
+.abenteuer-sammlung-ziel {
+  padding: var(--raster) calc(var(--raster) * 1.5);
+  border: 2px solid var(--spiel-pergament-tief);
+  border-radius: 2px;
+  background: rgb(255 255 255 / 35%);
+}
+
+.abenteuer-sammlung-ziel h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--raster);
+  margin: 0 0 calc(var(--raster) / 2);
+  font-size: 1rem;
+}
+
+.abenteuer-sammlung-stand {
+  font-family: var(--spiel-pixelschrift);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Der Balken: Pixelrahmen in Navy, Füllung Gold; voll grün-golden wie eine Nadel. */
+.abenteuer-sammlung-balken {
+  display: block;
+  height: 10px;
+  border: 2px solid var(--spiel-navy);
+  background: var(--spiel-creme);
+}
+
+.abenteuer-sammlung-balken > span {
+  display: block;
+  height: 100%;
+  background: var(--spiel-gold);
+}
+
+/* Glanzpunkt einer vollen Sammlung: goldener Rand, Stern und „Vollständig!“. */
+.abenteuer-sammlung-ziel.voll {
+  border-color: var(--spiel-gold);
+  background: rgb(201 162 39 / 14%);
+  box-shadow: 0 0 0 2px var(--spiel-gold-tief);
+}
+
+.abenteuer-sammlung-ziel.voll .abenteuer-sammlung-balken > span {
+  background: linear-gradient(90deg, var(--spiel-gold), #f2d675, var(--spiel-gold));
+}
+
+.abenteuer-sammlung-glanz {
+  margin: calc(var(--raster) / 2) 0 0;
+  color: var(--spiel-gold-tief);
+  font-family: var(--spiel-pixelschrift);
+}
+
+.abenteuer-sammlung-namen {
+  margin: calc(var(--raster) / 2) 0 0;
+  color: var(--spiel-text-leise);
+  font-size: var(--groesse-klein, 0.9rem);
+}
+
+/* Orte zum Aufklappen: die ganze Zeile ist die Tippfläche. */
+.abenteuer-sammlung-ort {
+  border-bottom: 1px dashed var(--spiel-pergament-tief);
+}
+
+.abenteuer-sammlung-ort > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--raster);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.abenteuer-sammlung-ort > summary:focus-visible {
+  outline: 2px solid var(--spiel-gold-tief);
+  outline-offset: 2px;
+}
+
+.abenteuer-sammlung-ort.voll > summary {
+  color: var(--spiel-gold-tief);
+}
+
+.abenteuer-sammlung-funde {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--raster) / 2) var(--raster);
+  margin: 0 0 var(--raster);
+  padding: 0;
+  list-style: none;
+}
+
+.abenteuer-sammlung-funde > li {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+}
+
+.abenteuer-sammlung-funde > li.gefunden {
+  flex: 1 1 100%;
+}
+
+/* Ein fehlender Fund: nur ein Fragezeichen im gestrichelten Kästchen, ohne Name und Bild. */
+.abenteuer-sammlung-funde > li.fehlt {
+  justify-content: center;
+  width: 36px;
+  border: 2px dashed var(--spiel-pergament-tief);
+  color: var(--spiel-text-leise);
+  font-family: var(--spiel-pixelschrift);
+}

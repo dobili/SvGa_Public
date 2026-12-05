@@ -86,6 +86,21 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Vorgeprüft (5.12.): Gesamtsimulation und Lesefassung spielen Poststapel und alle drei
       Abenteuer ohne Sackgasse bis „Quest abgeschlossen“. Offen nur: Lesen sie sich rund, sind sie
       klein genug?
+- [ ] N2987. **Sammlung im Tagebuch (Version setzt der Hauptchat):** Tagebuch öffnen, das neue
+      Lesezeichen mit dem Stern („Sammlung“, englisch „Collection“) hinter den Funden. Je
+      Sammelziel eine Zeile mit „x von y“ und Balken: Fundstücke, Clubnadeln, Goldnadeln,
+      Straßengegner besiegt, Herausforderer besiegt, Schachvarianten gespielt (mit Namen),
+      dauerhafte Karten, Rätselrunden gelöst, Orte entdeckt, Aufgaben erledigt; dazu Finch-Jagd,
+      verlorene Seiten, Spuren von Perfect Move und Kreidespringer, sobald ihre Suche begonnen hat.
+      Eine volle Sammlung hat goldenen Rand, Stern und „Vollständig!“. Darunter „Fundstücke nach
+      Ort“ zum Aufklappen: Gefundenes mit Bild und Namen, Fehlendes nur als „?“, Orte, an denen du
+      noch nicht warst, ohne Namen in einer Gruppe. Die fünf Funde der Nachspiel-Abenteuer zählen
+      von Anfang an mit, stehen vor dem Abspann aber nur unter „Noch nicht zu finden“, danach an
+      ihrem Ort. Entscheidungen (Widerspruch genügt): Gegner des Tages und Ambroses Blickpunkte
+      fehlen (der Spielstand merkt sich nicht, wen du an welchem Tag besiegt hast; Blickpunkte
+      sind nach dem Abschied nicht mehr zu holen); kein neues Speicherfeld, alte Stände zeigen
+      sofort ihren Stand. Prüfen: Hoch- und Querformat am Handy, passt die Leiste mit jetzt neun
+      Lesezeichen, verrät die Seite nichts, was du noch nicht kennst?
 - [ ] N2985. **Nach dem Abspann, Abenteuer 4 und 5 (0.3.123):** Im Poststapel bei Mama liegen jetzt
       zusätzlich eine Postkarte von Mr. Teague („Die übrigen Säcke bleiben zu. Ich bin zu alt für
       Rätsel.“) und ein Tischset von Hector („Schachabend im Diner. Wir brauchen jeden.“).

@@ -32,6 +32,15 @@ export function siegvariable(begegnung: string): string {
 }
 
 /**
+ * Name der Ausgangsvariable einer Begegnung (wie variablenNachPartie sie schreibt); die Sammlung im
+ * Tagebuch liest daran, welche Varianten der Leser schon gespielt hat (regeln/sammlung.ts).
+ * Beispiel: „crossroads.atomschach“ → „ausgangCrossroadsAtomschach“.
+ */
+export function ausgangvariable(begegnung: string): string {
+  return `ausgang${begegnung.split(".").map(grossAnfang).join("")}`;
+}
+
+/**
  * Variablen zum Ausgang einer Begegnung: `ausgangMapleFallsClubkampf` = „sieg“, dazu bei einem Sieg
  * der Zähler `siegeRivertonHarlan` (wie oft gewonnen; Ink fragt etwa „drei Siege“ ab, Harlans
  * Lupe, docs/spiel/05, Szene 31a). `bisher` sind die Variablen vor der Partie.

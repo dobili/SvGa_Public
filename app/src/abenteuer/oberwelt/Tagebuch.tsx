@@ -11,11 +11,13 @@
  * „Meine Partien“ (docs/spiel/18, Abschnitt 8): die beendeten Partien des Abenteuers, knapp, mit
  * „Ansehen“ zum Nachspielen in der Hülle und „Besprechen“ mit Ambrose (anbindung/Besprechung.tsx,
  * seit 25.11.2026); der Rückruf sichert vorher die Position des Helden.
+ * „Sammlung“ (Erweiterung K, 5.12.2026): Sammelziele mit Fortschritt (oberwelt/SammlungSeite.tsx).
  * Zielpfeil auf Wunsch (Wunsch des Autors, 19.11.2026): auf der Seite „Aufgaben“ (TagebuchSeiten).
  * Münzen stehen oben unter dem Titel (Wunsch des Autors, 20.11.2026): In der Welt erscheint ihre
  * Anzeige nur noch, wenn sich die Zahl ändert (oberwelt/Muenzanzeige.tsx).
  * Abhängigkeiten: texte/texte.ts, app/blattstapel.ts, anbindung/meinePartien.ts,
- * speicher/speicher.ts (Partien der App), regeln/spieluhr.ts, Tagebuchreiter.tsx, TagebuchSeiten.tsx.
+ * speicher/speicher.ts (Partien der App), regeln/spieluhr.ts, Tagebuchreiter.tsx, TagebuchSeiten.tsx,
+ * SammlungSeite.tsx.
  */
 import { useState, type ReactNode } from "react";
 import { useZurueckSchliesst } from "../../app/blattstapel";
@@ -38,6 +40,7 @@ import {
   KartenSeite,
   NotizenSeite,
 } from "./TagebuchSeiten";
+import { SammlungSeite } from "./SammlungSeite";
 import "../tagebuch.css";
 
 /** Die zuletzt aufgeschlagene Seite in dieser Sitzung (beim Öffnen wieder da). */
@@ -74,6 +77,7 @@ export function Tagebuch({
     karten: <KartenSeite stand={stand} daten={daten} />,
     gegner: <GegnerSeite stand={stand} daten={daten} />,
     funde: <FundeSeite stand={stand} daten={daten} />,
+    sammlung: <SammlungSeite stand={stand} daten={daten} />,
     notizen: <NotizenSeite stand={stand} daten={daten} />,
     partien: (
       <MeinePartien

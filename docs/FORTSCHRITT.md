@@ -58,6 +58,8 @@ Stand: 5.12.2026, mittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Hand d
 - 0.3.124: Zweig app-selbst-geprueft des Schach-App-Chats (37 App-Punkte selbst geprüft und
   gestrichen, 61 vorgeprüft, kleine Befunde behoben); Aufgabenliste jetzt 146 Punkte. In Arbeit:
   Erweiterung K (Sammelziele) und L (neues Spiel nach dem Abspann) durch Helfer.
+- 0.3.125: Erweiterung K, Sammlung im Tagebuch (neues Lesezeichen „Sammlung“: Fundstücke je Ort
+  ohne Spoiler, Nadeln, Gegner, Varianten, Karten, Rätselrunden, Orte, Aufgaben; N2987).
 - Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,
   Taschenlampe, Schaukelstuhl, kurzes Geländer, Fahrrad klein).
 

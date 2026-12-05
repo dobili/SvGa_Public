@@ -147,6 +147,10 @@
 .abenteuer-buch-band-funde {
   --band: #8a5a2b;
 }
+/* Sammlung (Erweiterung K, 5.12.2026): Pflaumenblau, damit sie sich von Funden und Clubs abhebt. */
+.abenteuer-buch-band-sammlung {
+  --band: #5b3a6e;
+}
 .abenteuer-buch-band-notizen {
   --band: var(--spiel-rot-tief);
 }

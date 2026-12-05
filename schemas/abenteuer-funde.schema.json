@@ -43,6 +43,10 @@
           "type": "string",
           "pattern": "^bilder/fund-[a-z0-9]+(-[a-z0-9]+)*\\.webp$"
         },
+        "nachspiel": {
+          "description": "Nur nach dem Abspann zu finden (Nachspiel-Abenteuer, docs/spiel/34): Die Sammlung im Tagebuch zählt den Fund mit, verbirgt aber vor dem Abspann seinen Ort (app/src/abenteuer/regeln/sammlungfunde.ts)",
+          "const": true
+        },
         "extra": {
           "description": "Extra der App, das der Fund freischaltet (E3; wirkt, sobald die Extras angebunden sind)",
           "type": "string",

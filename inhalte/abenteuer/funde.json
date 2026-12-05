@@ -822,35 +822,40 @@
       "ort": "mapleFalls",
       "name": "fund.kreideLily.name",
       "text": "fund.kreideLily.text",
-      "bild": "bilder/fund-kreide1.webp"
+      "bild": "bilder/fund-kreide1.webp",
+      "nachspiel": true
     },
     {
       "kennung": "gaestebuchseite",
       "ort": "ghostTown",
       "name": "fund.gaestebuchseite.name",
       "text": "fund.gaestebuchseite.text",
-      "bild": "bilder/fund-logbuch1866.webp"
+      "bild": "bilder/fund-logbuch1866.webp",
+      "nachspiel": true
     },
     {
       "kennung": "rechenschieber",
       "ort": "desertSprings",
       "name": "fund.rechenschieber.name",
       "text": "fund.rechenschieber.text",
-      "bild": "bilder/fund-zahnrad.webp"
+      "bild": "bilder/fund-zahnrad.webp",
+      "nachspiel": true
     },
     {
       "kennung": "siegelwachs",
       "ort": "ironwood",
       "name": "fund.siegelwachs.name",
       "text": "fund.siegelwachs.text",
-      "bild": "bilder/fund-umschlag.webp"
+      "bild": "bilder/fund-umschlag.webp",
+      "nachspiel": true
     },
     {
       "kennung": "tischsetNr1",
       "ort": "mapleFalls",
       "name": "fund.tischsetNr1.name",
       "text": "fund.tischsetNr1.text",
-      "bild": "bilder/fund-schlussstellung-fernpartie.webp"
+      "bild": "bilder/fund-schlussstellung-fernpartie.webp",
+      "nachspiel": true
     }
   ]
 }

@@ -1940,3 +1940,16 @@ ist unabhängig vom neuen MATTWERT der Auswertung.
 dieselbe mehrmals. Im Clubkampf gibt es Gold nur ohne Karten.“). Der lange Text aus 0.3.107 schob
 im Querformat die Kartenreihe teils aus dem Bild (Oberflächentest Deckwahl iPhone quer rot). Dass
 ein weiterer Tipp die Karte wieder herausnimmt, zeigt der Fächer selbst.
+
+5.12.2026, Version 0.3.114: „Im Buch nachlesen“ aus den Erklärungen im Dialog (Auftrag H, vom
+Autor freigegeben). Zeigt eine Figur ein Konzept am Brett (`#brett`), steht im Kopf der Zeile ein
+Knopf; er öffnet ein Blatt über dem Spiel mit dem Glossareintrag des Konzepts und der Abbildung des
+Buches (Feld `buch` des Brettbeispiels, sonst die erste Abbildung des Begriffs), mit Kapitel und
+Bildunterschrift, dazu „Zurück zum Spiel“. Verweise im Buchtext wechseln den Inhalt des Blattes.
+Warum ein Blatt und kein Sprung in die App: Die App zeigt nur die oberste Ansicht ihres Stapels;
+ein `navigiere` zu Glossar oder Abbildung hängte das Spiel ab, und das laufende Gespräch begänne
+beim Zurückkehren neu. Das Blatt lässt das Gespräch an derselben Zeile stehen, die Zurück-Taste
+schließt nur das Blatt. In Chessfare allein (`nurSpiel()`) gibt es keinen Knopf; geprüft wird
+`mitSpiel() && !nurSpiel()`, die Komponente lädt dann weder Glossar noch Blatt (eigener Baustein,
+erst beim Öffnen geladen). Ohne Glossareintrag und ohne Abbildung (Mrs. Calloways Springer) gibt
+es keinen Knopf; jedes andere Konzept der Brettbeispiele ist ein Glossarbegriff (Datentest).

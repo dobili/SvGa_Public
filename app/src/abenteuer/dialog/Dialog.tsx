@@ -7,7 +7,8 @@
  * (app/blattstapel.ts). Sprecher „erzaehler“ hat keinen Namen. Eine Zeile mit `#pause` sperrt
  * „Weiter“ für ihre Dauer (dialog/dialogtakt.ts, T3); `#bild:kennung` zeigt ein Bild groß über der
  * Zeile (dialog/Grossansicht.tsx, T7); `#szenenbild:kennung` bis `#szenenbild:aus` deckt die Karte
- * über mehrere Zeilen mit einem Bild (Fahrten, andere Orte; dialog/Szenenbild.tsx). `#erscheint` blendet das Porträt ein, `#geist` zeigt es halb
+ * über mehrere Zeilen mit einem Bild (Fahrten, andere Orte; dialog/Szenenbild.tsx). Zu `#brett` steht
+ * im Kopf „Im Buch nachlesen“, wenn es das Buch gibt (dialog/ImBuchKnopf.tsx). `#erscheint` blendet das Porträt ein, `#geist` zeigt es halb
  * durchsichtig (T9); Figuren mit geist: true (Ambrose) sind sonst leicht durchsichtig, außer in
  * Erinnerungen (regeln/geist.ts). Nur der Held hört den Geist (regeln/begleiter.ts): Seine Zeilen
  * in Gesprächen mit anderen sind geflüstert (kursiv, „nur du hörst ihn“), `#gedanke` an Zeile oder
@@ -28,6 +29,7 @@ import { Szenenbild } from "./Szenenbild";
 import { szenenbildpfad } from "./szenenbild";
 import { Brettbeispiel } from "./Brettbeispiel";
 import { brettmarke } from "./brettmarke";
+import { ImBuchKnopf } from "./ImBuchKnopf";
 import { Portraet } from "./Portraet";
 import { erscheinungDesPortraets } from "../regeln/geist";
 import { gefluestert, istGedanke, istGegenueber } from "../regeln/begleiter";
@@ -232,6 +234,7 @@ export function Dialog({
                 </span>
               )}
             </p>
+            {brett && <ImBuchKnopf marke={brett} />}
           </div>
         )}
         {gedanke && sprecher === ERZAEHLER && (

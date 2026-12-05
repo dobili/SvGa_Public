@@ -24,6 +24,8 @@ Stand: 4.12.2026, nachmittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Ha
 - 0.3.112: Zweig app-dezember-5 (Auswertung und PGN, Barrierefreiheit, Englisch, PWA-Nachladen;
   N2968 bis N2971). Kartenmappe für den Autor als privates Artifact (40 Karten, Wirkdauer).
 - 0.3.113: Deckwahl-Hinweis gekürzt, Kartenreihe quer wieder ganz im Bild (CI-Test Deckwahl).
+- 0.3.114: „Im Buch nachlesen“ aus Brettbeispielen (Blatt über dem Spiel, nicht in Chessfare
+  allein, N2973). In Arbeit: Gegner des Tages (G), Wiederholungsrätsel (F), Nachspiel 1–3.
 - Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,
   Taschenlampe, Schaukelstuhl, kurzes Geländer, Fahrrad klein).
 

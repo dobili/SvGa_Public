@@ -1,0 +1,46 @@
+/*
+ * „Im Buch nachlesen“ (Auftrag H, 5.12.2026): kleiner Knopf im Kopf der Dialogzeile
+ * (dialog/ImBuchKnopf.tsx) und Inhalt des Blattes über dem Spiel (dialog/Buchblatt.tsx).
+ * Das Blatt selbst (Grund, Lage, Kopf) kommt aus auswertungneu.css (.blatt-grund,
+ * .auswertungsblatt); hier nur Text, Brett und Fundstelle darin.
+ */
+
+/* Rechts im Kopf neben dem Namen, klein genug, dass der Name daneben Platz hat. */
+.abenteuer-dialog-buch {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.3em 0.7em;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.abenteuer-buchblatt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--raster);
+}
+
+.abenteuer-buchblatt-text {
+  margin: 0;
+}
+
+.abenteuer-buchblatt-abbildung {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--raster) / 2);
+}
+
+.abenteuer-buchblatt-abbildung .brett {
+  width: min(80vw, 20rem, 42vh);
+  aspect-ratio: 1;
+}
+
+.abenteuer-buchblatt-fundstelle {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}

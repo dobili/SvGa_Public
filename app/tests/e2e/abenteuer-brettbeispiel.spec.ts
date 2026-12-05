@@ -5,6 +5,9 @@
  * Springer, der immer auf die andere Farbe springt. Geprüft: Das Brett erscheint mit Pfeilen, ganz im
  * Bild, verdeckt weder Text noch Wahlen und verschwindet mit der nächsten Zeile; quer steht es in
  * der freien Fläche neben der Textspalte (iPhone 15 quer).
+ * „Im Buch nachlesen“ (Auftrag H, 5.12.2026): Lilys Gabel öffnet ein Blatt mit Glossareintrag und
+ * Abb. 7.2 über dem Spiel; Zurück-Taste und „Zurück zum Spiel“ führen in dieselbe Zeile zurück. Dass
+ * Chessfare allein keinen Knopf zeigt, prüft dialog/ImBuchKnopf.test.tsx.
  */
 import { expect, test, type Page } from "@playwright/test";
 import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
@@ -67,6 +70,34 @@ test("Lily zeigt die Gabel am Brett, die nächste Zeile schließt es", async ({ 
   await expect(brett).toBeHidden();
 });
 
+test("„Im Buch nachlesen“: Blatt mit Gabel und Abb. 7.2, zurück im selben Gespräch", async ({
+  page,
+}) => {
+  test.slow();
+  await bisZumBrett(page, LILY, "das ist die Gabel");
+  const knopf = page.getByTestId("abenteuer-imbuch");
+  await expect(knopf).toBeVisible({ timeout: 8000 });
+  await expect(knopf).toBeInViewport({ ratio: 1 });
+  await knopf.click();
+  const blatt = page.getByTestId("abenteuer-buchblatt");
+  await expect(blatt.getByRole("heading", { name: "Gabel" })).toBeVisible();
+  await expect(page.getByTestId("abenteuer-buchblatt-text")).not.toBeEmpty();
+  await expect(page.getByTestId("abenteuer-buchblatt-abbildung")).toContainText("Abb. 7.2");
+  await foto(page, "buchblatt-gabel", "hochkant");
+  // Die Zurück-Taste schließt nur das Blatt; das Gespräch steht noch an derselben Zeile.
+  await page.goBack();
+  await expect(blatt).toBeHidden();
+  await expect(page.locator(".abenteuer-dialog-text")).toContainText("das ist die Gabel");
+  // Noch einmal öffnen, dann „Zurück zum Spiel“; „Weiter“ führt das Gespräch fort.
+  await knopf.click();
+  await blatt.getByRole("button", { name: "Zurück zum Spiel" }).click();
+  await expect(blatt).toBeHidden();
+  await expect(page.locator(".abenteuer-dialog-text")).toContainText("das ist die Gabel");
+  await page.locator(".abenteuer-dialog-weiter").click();
+  await expect(page.getByTestId("abenteuer-brettbeispiel")).toBeHidden();
+  await expect(knopf).toBeHidden();
+});
+
 test("Mrs. Calloway: Springer auf die andere Farbe, Brett und Wahlen im Bild", async ({ page }) => {
   test.slow();
   await bisZumBrett(page, CALLOWAY, "andere Farbe");
@@ -76,6 +107,8 @@ test("Mrs. Calloway: Springer auf die andere Farbe, Brett und Wahlen im Bild", a
   );
   expect(await imBild(page, "[data-testid='abenteuer-brettbeispiel'] .brett")).toBe(true);
   expect(await ueberdecktText(page)).toBe(false);
+  // Zum Springer hat das Buch weder Glossareintrag noch Abbildung: kein Buchknopf.
+  await expect(page.getByTestId("abenteuer-imbuch")).toHaveCount(0);
   const wahl = page.locator(".abenteuer-dialog-wahlen button").first();
   await expect(wahl).toBeVisible({ timeout: 8000 });
   await expect(wahl).toBeInViewport({ ratio: 1 });

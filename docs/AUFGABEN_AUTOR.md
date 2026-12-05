@@ -57,6 +57,12 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 - [ ] N2967. **Analyse-Werkzeuge (0.3.110, Schach-App):** Abb. 2.25, 7.26 und 12.3 mit den
       Werkzeugen ansehen: In 2.25 gewinnt …Sxe4 einen Bauern, in 7.26 erscheint e8=S+, in 12.3
       gilt exf6+ als Schach (Abzug durch Schlagen en passant).
+- [ ] N2973. **„Im Buch nachlesen“ (0.3.114):** Zeigt eine Figur im Gespräch ein Konzept am Brett
+      (zum Beispiel Lily die Gabel im Park von Maple Falls), steht neben ihrem Namen „Im Buch
+      nachlesen“. Der Knopf öffnet ein Blatt mit dem Glossareintrag und der passenden Abbildung
+      samt Kapitel; „Zurück zum Spiel“ führt in dieselbe Zeile des Gesprächs. In Chessfare allein
+      gibt es den Knopf nicht. Noch offen: Erklärungen ohne Brett haben keinen Knopf, und in der
+      englischen App fehlt die Zuordnung der Begriffe.
 - [ ] N2972. **Abenteuer nach dem Abspann (deine Freigabe 5.12.):** Geplant sind sieben kleine
       Nebengeschichten nach dem Epilog. Den Anfang macht ein Poststapel bei Mama im Wohnzimmer,
       jeder Brief startet eine. (1) Lily und ihr Cousin, „Was hängt?“, im Park von Maple Falls.

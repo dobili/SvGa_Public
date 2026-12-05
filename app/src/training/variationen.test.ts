@@ -141,6 +141,25 @@ describe("Lesen aus Rohdaten: spätere Stufen", () => {
 
 });
 
+describe("Lesen aus Rohdaten: alte Mattwerte (Prüfung RV2, Befund 2)", () => {
+  it("hebt den Wert einer Mattstellung von ±1000 auf ±10000 Hundertstel, nur bei Matt", () => {
+    // Narrenmatt 1. f3 e5 2. g4 Dh4#: bis 0.3.110 stand die Mattstellung als −1000 (−10 Bauern).
+    const kette = (letzter: string, w: number): Variationsknoten => ({
+      zug: "f3",
+      weiter: [
+        {
+          zug: "e5",
+          weiter: [{ zug: "g4", weiter: [{ zug: letzter, w, weiter: [] }] }],
+        },
+      ],
+    });
+    const roh = [variation("matt", [kette("Qh4#", -1000)]), variation("ohne", [kette("Qe7", -1000)])];
+    const [matt, ohne] = variationenAus(JSON.parse(JSON.stringify(roh)));
+    expect(matt?.zuege[0]?.weiter[0]?.weiter[0]?.weiter[0]?.w).toBe(-10000);
+    expect(ohne?.zuege[0]?.weiter[0]?.weiter[0]?.weiter[0]?.w).toBe(-1000);
+  });
+});
+
 describe("Lesen aus Rohdaten: Grenzen", () => {
   it("liest nicht mehr als die Grenzen und keinen Startpfad außerhalb des Baums", () => {
     const lang = { ...variation("lang", springerkette(700)), startpfad: ["d4"] };

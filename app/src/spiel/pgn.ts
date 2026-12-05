@@ -15,6 +15,33 @@ export interface Pgnkopf {
   readonly ereignis: string;
   readonly leser: string;
   readonly engine: string;
+  /**
+   * Namen nach Brettfarbe; gehen vor `leser` und `engine` (Mensch gegen Mensch, eingelesene
+   * Partie: dort gibt es keinen Leser gegen eine Engine, siehe namenNachFarbe).
+   */
+  readonly namen?: Spielernamen;
+}
+
+/** Die Namen der beiden Spieler nach Brettfarbe. */
+export interface Spielernamen {
+  readonly weiss: string;
+  readonly schwarz: string;
+}
+
+/**
+ * Die Namen nach Brettfarbe für Partien ohne Engine, sonst undefined.
+ *
+ * Warum: Bis 0.3.110 schrieb der Export für Mensch gegen Mensch „Weiß“ als Leser und „Schwarz“ als
+ * Gegner und ordnete beide dann nach der Farbe des Lesers zu; hatte der Leser beim Einlesen
+ * Schwarz gewählt, stand [White "Schwarz"] im Kopf, und die Namen aus der PGN fehlten (Prüfung
+ * RV2, Befund 4). Eingaben: Partie, die Farbnamen der Oberfläche („Weiß“, „Schwarz“).
+ * Beispiel: eingelesen „Anna“ gegen „Ben“ → { weiss: „Anna“, schwarz: „Ben“ }, auch als Schwarz.
+ * Sonderfall: Partie gegen die Engine → undefined (dann gelten Leser und Engine).
+ */
+export function namenNachFarbe(partie: Partie, farbnamen: Spielernamen): Spielernamen | undefined {
+  const { gegner, importiert } = partie.einstellung;
+  if (importiert) return importiert;
+  return gegner === "mensch" ? farbnamen : undefined;
 }
 
 const GRUNDSTELLUNG = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
@@ -91,6 +118,10 @@ export function alsPgn(
   zeichen: ReadonlyMap<number, string> = new Map(),
 ): string {
   const leserWeiss = partie.einstellung.eigeneFarbe === "white";
+  const namen = kopf.namen ?? {
+    weiss: leserWeiss ? kopf.leser : kopf.engine,
+    schwarz: leserWeiss ? kopf.engine : kopf.leser,
+  };
   const datum = pgnDatum(partie.begonnen);
   const ergebnis = pgnErgebnis(partie.ende);
   const start = partie.einstellung.startFen;
@@ -99,8 +130,8 @@ export function alsPgn(
     kopfzeile("Site", "Schach von Grund auf"),
     kopfzeile("Date", datum),
     kopfzeile("Round", "-"),
-    kopfzeile("White", leserWeiss ? kopf.leser : kopf.engine),
-    kopfzeile("Black", leserWeiss ? kopf.engine : kopf.leser),
+    kopfzeile("White", namen.weiss),
+    kopfzeile("Black", namen.schwarz),
     kopfzeile("Result", ergebnis),
     ...(start === GRUNDSTELLUNG ? [] : [kopfzeile("SetUp", "1"), kopfzeile("FEN", start)]),
   ];

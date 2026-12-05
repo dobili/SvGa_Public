@@ -7,6 +7,7 @@ import { baueEroeffnungsindex } from "../schach/eroeffnungsindex";
 import { eroeffnungsnamenAus } from "../schach/eroeffnungsnamen";
 import { fenNachZuegen } from "../schach/weiterspielen";
 import {
+  begrenzterVerlauf,
   eroeffnungsnameFuer,
   geaenderterEintrag,
   GRUNDSTELLUNG,
@@ -163,5 +164,38 @@ describe("PGN für eine Lichess-Studie", () => {
     expect(zweiter).toContain('[White "Ohne Eröffnung"]');
     expect(zweiter).toContain('{Plan: Mit "Opposition"} *');
     expect(sammlungAlsPgn([mitWeg, ohneWeg], TEXTE).split("[Event ").length - 1).toBe(2);
+  });
+});
+
+describe("Weg zur Stellung über 300 Halbzüge (Prüfung RV2, Befund 6)", () => {
+  // 80 Runden Springer hin und her (320 Halbzüge), dann 161. e4: gesammelt nach 321 Halbzügen.
+  const RUNDE = ["Nf3", "Nf6", "Ng1", "Ng8"];
+  const ZUEGE = [...Array.from({ length: 80 }, () => RUNDE).flat(), "e4"];
+  const FEN = fenNachZuegen(GRUNDSTELLUNG, ZUEGE) ?? "";
+
+  it("behält die letzten 300 Züge und rückt den Start vor", () => {
+    const kurz = begrenzterVerlauf({ startFen: GRUNDSTELLUNG, zuege: ZUEGE });
+    expect(kurz?.zuege).toHaveLength(300);
+    expect(kurz?.zuege.at(-1)).toBe("e4");
+    expect(kurz && fenNachZuegen(kurz.startFen, kurz.zuege)).toBe(FEN);
+    expect(begrenzterVerlauf({ startFen: GRUNDSTELLUNG, zuege: SPANISCH })?.zuege).toEqual(SPANISCH);
+  });
+
+  it("beim Anlegen und beim Lesen: Die PGN endet an der gesammelten Stellung", () => {
+    const lang: Sammeleintrag = {
+      ...eintrag("lang", ""),
+      herkunft: "partie",
+      fen: FEN,
+      plan: "Zentrum",
+      verlauf: { startFen: GRUNDSTELLUNG, zuege: ZUEGE },
+    };
+    const [angelegt] = mitSammeleintrag([], lang);
+    expect(angelegt?.verlauf?.zuege).toHaveLength(300);
+    // Ältere Stände mit dem ganzen Weg: Beim Lesen blieben vorher die ersten 300 Züge.
+    const [gelesen] = sammlungAus([JSON.parse(JSON.stringify(lang))]);
+    if (!gelesen) throw new Error("nicht gelesen");
+    const pgn = eintragAlsPgn(gelesen, TEXTE);
+    expect(pgn).toContain("[FEN ");
+    expect(pgn).toContain("161. e4 {Plan: Zentrum} *");
   });
 });

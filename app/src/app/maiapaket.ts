@@ -10,13 +10,22 @@
  * (Cloudflare nimmt höchstens 25 MiB je Datei); public/maia/maia.json nennt Teile und Prüfsummen.
  * Sonderfall: Bricht das Laden ab, bleibt das Paket „unvollständig“ und zählt als nicht geladen;
  * erneutes Laden holt nur, was fehlt.
- * Abhängigkeiten: engine/maia.ts (Typ des Modells), public/maia/maia.json.
+ * Laufzeit und App-Update (Prüfbericht PWA, 4.12.2026): Die WebAssembly von onnxruntime trägt die
+ * Version im Namen (skripte/kopiere-maia-laufzeit.mjs), denn ihr JS-Teil steckt im Bündel der App.
+ * Wechselt die Version, fehlt die passende Laufzeit im Speicher; `pruefeMaia` holt sie dann mit
+ * Netz nach und räumt die alte weg. Ohne Netz zählt Maia bis dahin als nicht geladen, statt mit
+ * unpassender WebAssembly abzustürzen.
+ * Abhängigkeiten: engine/maia.ts (Typ des Modells), public/maia/maia.json,
+ * daten/generiert/maialaufzeit.ts.
  */
+import { MAIA_LAUFZEIT } from "../daten/generiert/maialaufzeit";
 import type { Maiamodell } from "../engine/maia";
 
 const SPEICHER = "maia-1";
-/** Die Laufzeit (Datei aus skripte/kopiere-maia-laufzeit.mjs). */
-export const MAIA_LAUFZEIT = "ort/ort-wasm-simd-threaded.wasm";
+/** Die Laufzeit mit Version im Namen (Datei aus skripte/kopiere-maia-laufzeit.mjs). */
+export { MAIA_LAUFZEIT };
+/** Ordner der Laufzeit unter maia/. */
+const LAUFZEITORDNER = "/maia/ort/";
 
 /** Inhalt von public/maia/maia.json. */
 export interface Maiaverzeichnis {
@@ -109,6 +118,40 @@ async function ladeDatei(
   );
 }
 
+/**
+ * Gespeicherte Laufzeiten, die nicht zur Version dieser App passen.
+ *
+ * Eingaben: alle Adressen im Speicher „maia-1“, die Adresse der aktuellen Laufzeit.
+ * Ausgabe: die zu löschenden Adressen (WebAssembly unter maia/ort/, aber nicht die aktuelle).
+ * Beispiel: …/maia/ort/ort-wasm-simd-threaded.wasm (ohne Version, vor dem 4.12.2026) neben
+ * …-1.20.1.wasm → nur die erste. Netzteile unter maia/ bleiben unberührt.
+ */
+export function veralteteLaufzeiten(adressen: readonly string[], aktuell: string): string[] {
+  return adressen.filter(
+    (a) => a !== aktuell && new URL(a).pathname.includes(LAUFZEITORDNER) && a.endsWith(".wasm"),
+  );
+}
+
+/** Löscht Laufzeiten anderer Versionen aus dem Speicher. */
+async function raeumeLaufzeitenAuf(speicher: Cache): Promise<void> {
+  const adressen = (await speicher.keys()).map((r) => r.url);
+  const alt = veralteteLaufzeiten(adressen, adresse(MAIA_LAUFZEIT));
+  await Promise.all(alt.map((a) => speicher.delete(a)));
+}
+
+/**
+ * Holt nach einem Versionswechsel von onnxruntime die passende Laufzeit nach, wenn das Paket
+ * sonst schon geladen war. Ohne Netz oder ohne Paket geschieht nichts.
+ */
+async function ergaenzeLaufzeit(): Promise<void> {
+  if (!("caches" in window) || !navigator.onLine) return;
+  const speicher = await caches.open(SPEICHER);
+  if (!(await speicher.match(adresse("maia.json")))) return;
+  if (await speicher.match(adresse(MAIA_LAUFZEIT))) return;
+  await ladeDatei(speicher, MAIA_LAUFZEIT, () => undefined);
+  await raeumeLaufzeitenAuf(speicher);
+}
+
 /** Prüfsumme eines Netzes aus seinen Teilen (schützt vor abgebrochenen oder veränderten Teilen). */
 async function pruefeModell(
   speicher: Cache,
@@ -144,6 +187,7 @@ export async function ladeMaia(fortschritt: Ladefortschritt): Promise<void> {
   await pruefeModell(speicher, verzeichnis, "blitz");
   await pruefeModell(speicher, verzeichnis, "rapid");
   await speicher.put(adresse("maia.json"), new Response(JSON.stringify(verzeichnis)));
+  await raeumeLaufzeitenAuf(speicher);
   fortschritt(gesamt, gesamt);
 }
 
@@ -187,6 +231,9 @@ const hoerer = new Set<() => void>();
 
 /** Sieht im Speicher nach, ob das Paket vollständig ist, und benachrichtigt die Oberfläche. */
 export async function pruefeMaia(): Promise<boolean> {
+  await ergaenzeLaufzeit().catch((fehler: unknown) =>
+    console.warn("Maia: neue Laufzeit nicht nachgeladen", fehler),
+  );
   const neu = await maiaGeladen().catch(() => false);
   if (neu !== bereit) {
     bereit = neu;

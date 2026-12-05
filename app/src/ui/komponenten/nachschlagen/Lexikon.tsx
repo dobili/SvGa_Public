@@ -11,7 +11,7 @@
 import { useEffect, useId, useRef } from "react";
 import { useNavigation } from "../../../app/navigationsKontext";
 import type { Abbildung, Glossareintrag } from "../../../daten/laden";
-import { t } from "../../../i18n/sprache";
+import { t, tZahl } from "../../../i18n/sprache";
 import { Brett } from "../../brett/Brett";
 import { buchmarkierungen } from "../abbildung/buchmarkierungen";
 import { kapitelDesBegriffs, lexikontext, type Lexikonseite } from "./lexikon";
@@ -139,7 +139,7 @@ export function LexikonseiteAnsicht({
       <p className="lexikon-leitwoerter">
         <span>{erster}</span>
         <span>
-          {t("nachschlagenneu.glossar.seitenkopf", {
+          {tZahl("nachschlagenneu.glossar.seitenkopf", seite.eintraege.length, {
             buchstabe: seite.buchstabe,
             anzahl: seite.eintraege.length,
           })}

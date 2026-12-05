@@ -6,12 +6,15 @@
  * ungültiger Zug beendet seinen Ast (Entwurf, Abschnitt 5). Die Felder späterer Stufen
  * (Markierungen, Nummerntexte, Legende, Engine-Werte) werden schon gelesen und behalten, damit
  * nichts verloren geht, wenn eine Sicherung aus einer späteren Stufe in diese App kommt.
- * Abhängigkeiten: chessops, schach/variationsbaum.ts, training/variationen.ts.
+ * Abhängigkeiten: chessops, schach/variationsbaum.ts, spiel/mattwert.ts, training/variationen.ts,
+ * training/variationswerte.ts (HUNDERTSTEL).
  */
 import type { Chess } from "chessops/chess";
 import { makeSan, parseSan } from "chessops/san";
 import type { Markierungsfarbe } from "../analyse/werkzeug";
 import { pfadImBaum, stellungAus } from "../schach/variationsbaum";
+import { mattendeNachgefuehrt } from "../spiel/mattwert";
+import { HUNDERTSTEL } from "./variationswerte";
 import {
   HOECHSTENS_FORTSETZUNGEN,
   HOECHSTENS_KNOTEN,
@@ -84,6 +87,17 @@ export function knotendatenAus(roh: Roh): Knotendaten {
   };
 }
 
+/**
+ * Hebt den alten Engine-Wert einer Mattstellung (±1000 Hundertstel, bis 0.3.110) auf ±10000
+ * (Matt in 0, spiel/mattwert.ts), damit das echte Matt am Balken „M“ heißt und nicht „+10,0“.
+ * Beispiel: Zug mit Matt, w 1000 → w 10000; ohne Matt oder ohne Wert unverändert.
+ */
+function mitMattende(daten: Knotendaten, matt: boolean): Knotendaten {
+  if (!matt || daten.w === undefined) return daten;
+  const [w = 0] = mattendeNachgefuehrt([daten.w / HUNDERTSTEL], true);
+  return { ...daten, w: Math.round(w * HUNDERTSTEL) };
+}
+
 /** Zähler, wie viele Knoten noch gelesen werden dürfen (Grenzen je Variante und insgesamt). */
 interface Budget {
   rest: number;
@@ -109,7 +123,7 @@ function knotenAus(roh: unknown, pos: Chess, budget: Budget): Variationsknoten[]
     const herkunft = ZUGHERKUENFTE.find((h) => h === r.herkunft);
     ergebnis.push({
       zug: san,
-      ...knotendatenAus(r),
+      ...mitMattende(knotendatenAus(r), danach.isCheckmate()),
       ...(zeichen ? { zeichen } : {}),
       ...(herkunft ? { herkunft } : {}),
       weiter: knotenAus(r.weiter, danach, budget),
@@ -166,7 +180,7 @@ function variationAus(roh: unknown, gesamt: Budget): Variation | null {
     quelle: quelleAus(roh.quelle),
     startFen: roh.startFen,
     startpfad: pfadImBaum({ startFen: roh.startFen, zuege }, startpfad) ? startpfad : [],
-    start: istObjekt(roh.start) ? knotendatenAus(roh.start) : {},
+    start: istObjekt(roh.start) ? mitMattende(knotendatenAus(roh.start), pos.isCheckmate()) : {},
     zuege,
     kommentar: text(roh.kommentar, KOMMENTAR_HOECHSTENS),
     legende: legendeAus(roh.legende),

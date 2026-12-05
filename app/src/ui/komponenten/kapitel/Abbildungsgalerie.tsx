@@ -12,10 +12,10 @@
  * mit Warum-Fragen tragen oben rechts ein Zeichen (gesperrt, offen, beantwortet), erklärt in der
  * Legende über der Galerie (Zusatzsymbol.tsx).
  * Die Zurück-Taste beantwortet eine Rückfrage mit „Nein“ (app/blattstapel.ts).
- * Abhängigkeiten: app/blattstapel.ts, daten/laden.ts, ui/brett, Navigation, Speicher, MitInfo, Ring, i18n.
+ * Abhängigkeiten: app/blattstapel.ts, bausteine/useRueckfrage.ts, daten/laden.ts, ui/brett, Navigation, Speicher, MitInfo, Ring, i18n.
  */
 import { Check, ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { useState, type RefObject } from "react";
 import { useZurueckSchliesst } from "../../../app/blattstapel";
 import { useNavigation } from "../../../app/navigationsKontext";
 import type { Abbildung, Kapitel, Textteil } from "../../../daten/laden";
@@ -28,6 +28,7 @@ import { MitInfo } from "../bausteine/InfoKnopf";
 import { Ring } from "../bausteine/Kreisanzeige";
 import { Zusatzlegende, Zusatzsymbol } from "./Zusatzsymbol";
 import { Titelsymbol } from "../bausteine/Titelsymbol";
+import { useRueckfrage } from "../bausteine/useRueckfrage";
 
 /** Größe des Hakens im Kästchen an angesehenen Abbildungen. */
 const HAKEN_GROESSE = 15;
@@ -100,10 +101,12 @@ function Nachfrage({
   frage,
   kapitel,
   beiEnde,
+  abbrechen,
 }: {
   frage: "abhaken" | "zuruecksetzen";
   kapitel: Kapitel;
   beiEnde: () => void;
+  abbrechen: RefObject<HTMLButtonElement | null>;
 }) {
   useZurueckSchliesst(true, beiEnde);
   const abhaken = frage === "abhaken";
@@ -132,7 +135,7 @@ function Nachfrage({
         >
           {t(abhaken ? "fortschritt.abhakenJa" : "fortschritt.zuruecksetzenJa")}
         </button>
-        <button type="button" className="knopf-zweit" onClick={beiEnde}>
+        <button ref={abbrechen} type="button" className="knopf-zweit" onClick={beiEnde}>
           {t("loeschen.nein")}
         </button>
       </div>
@@ -147,6 +150,7 @@ function Nachfrage({
  */
 function Galeriekopf({ kapitel }: { kapitel: Kapitel }) {
   const [frage, setzeFrage] = useState<Rueckfrage>(null);
+  const { abbrechen, ausloeser } = useRueckfrage(frage);
   return (
     <div className="galeriekopf">
       <MitInfo
@@ -161,13 +165,28 @@ function Galeriekopf({ kapitel }: { kapitel: Kapitel }) {
       />
       <Zusatzlegende kapitel={kapitel} />
       {frage ? (
-        <Nachfrage frage={frage} kapitel={kapitel} beiEnde={() => setzeFrage(null)} />
+        <Nachfrage
+          frage={frage}
+          kapitel={kapitel}
+          beiEnde={() => setzeFrage(null)}
+          abbrechen={abbrechen}
+        />
       ) : (
         <div className="knopfreihe" data-tour="kapitel-abhaken">
-          <button type="button" className="knopf-zweit" onClick={() => setzeFrage("abhaken")}>
+          <button
+            ref={ausloeser("abhaken")}
+            type="button"
+            className="knopf-zweit"
+            onClick={() => setzeFrage("abhaken")}
+          >
             {t("fortschritt.alleAbhaken")}
           </button>
-          <button type="button" className="knopf-zweit" onClick={() => setzeFrage("zuruecksetzen")}>
+          <button
+            ref={ausloeser("zuruecksetzen")}
+            type="button"
+            className="knopf-zweit"
+            onClick={() => setzeFrage("zuruecksetzen")}
+          >
             {t("fortschritt.alleZuruecksetzen")}
           </button>
         </div>

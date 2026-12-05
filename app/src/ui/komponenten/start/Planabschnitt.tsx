@@ -10,7 +10,7 @@
  */
 import { useState } from "react";
 import { useNavigation } from "../../../app/navigationsKontext";
-import { t, type Textschluessel } from "../../../i18n/sprache";
+import { t, type Textschluessel, tZahl } from "../../../i18n/sprache";
 import type { Uebungsplan } from "../../../speicher/gamifizierung";
 import { useSpeicher } from "../../../speicher/speicher";
 import { planstandHeute, type Planstand } from "../../../training/uebungsplan";
@@ -20,7 +20,7 @@ import { Reiterwort } from "./Reiterstand";
 /** „Mo, Mi, Fr, je 20 Minuten“. */
 function zusammenfassung(plan: Uebungsplan): string {
   const tage = plan.tage.map((tag) => t(`woche.tag.${tag}` as Textschluessel)).join(", ");
-  return t("plan.uebung.zusammenfassung", { tage, minuten: plan.minuten });
+  return tZahl("plan.uebung.zusammenfassung", plan.minuten, { tage, minuten: plan.minuten });
 }
 
 /** Der Stand von heute mit Balken und Knopf zu den Kurzplänen. */

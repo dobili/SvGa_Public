@@ -196,7 +196,7 @@ export async function warteAufOffline(seite: Page): Promise<void> {
 }
 
 /** Bündel je Werkzeug, das nur als Reiter in einem Bündel steht (werkzeugordnung.ts). */
-const BUENDEL_DES_WERKZEUGS: Readonly<Record<string, string>> = {
+export const BUENDEL_DES_WERKZEUGS: Readonly<Record<string, string>> = {
   Todsünden: "Eröffnung prüfen",
   Zielbilanz: "Eröffnung prüfen",
   Faktorenbilanz: "Eröffnung prüfen",

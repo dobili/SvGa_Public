@@ -46,7 +46,7 @@ export const SPIELSEITEN: readonly Spielseite[] = [
     kennung: "gegner",
     titel: () => t("spielenneu.seite.gegner.titel"),
     text: () =>
-      t("spielenneu.seite.gegner.kachel", {
+      tZahl("spielenneu.seite.gegner.kachel", GEGNER.filter((g) => !istSpassbot(g)).length, {
         anzahl: GEGNER.filter((g) => !istSpassbot(g)).length,
         stufen: STUFEN_ZAHL,
       }),

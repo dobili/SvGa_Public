@@ -8,9 +8,17 @@ describe("Sprachpaket einer Datei", () => {
     expect(sprachpaketVon("/daten/en/trainer/taktik.json")).toBe("en");
     expect(sprachpaketVon("daten/en/eroeffnungen-lichess.json")).toBe("en");
     expect(sprachpaketVon("assets/sprachpaket-en-Bx3f_9.js")).toBe("en");
+    // Bildschirmfotos der Werkzeuge auf Englisch (Prüfung rv2, 12/2026).
+    expect(sprachpaketVon("bilder/werkzeuge/en/k1-zaehlen.webp")).toBe("en");
     // Der Code des Schach-Abenteuers geht denselben Weg (Paket „abenteuer“).
     expect(sprachpaketVon("assets/abenteuer-Cx9f_2.js")).toBe("abenteuer");
     expect(sprachpaketVon("/assets/abenteuer-Cx9f_2.js")).toBe("abenteuer");
+  });
+
+  it("legt alle drei Teile von ffish ins Paket des Abenteuers (Prüfbericht 4.12.2026)", () => {
+    expect(sprachpaketVon("assets/ffish-code-D953IwtZ.js")).toBe("abenteuer");
+    expect(sprachpaketVon("assets/ffish-adresse-BOm-esEl.js")).toBe("abenteuer");
+    expect(sprachpaketVon("assets/ffish-Db2b2Aks.wasm")).toBe("abenteuer");
   });
 
   it("lässt Deutsches und Gemeinsames im Kern", () => {
@@ -19,6 +27,7 @@ describe("Sprachpaket einer Datei", () => {
     expect(sprachpaketVon("assets/sprache-CJmRdSmH.js")).toBeNull();
     expect(sprachpaketVon("assets/sprachpaket-de-Ab12.js")).toBeNull();
     expect(sprachpaketVon("app/index.html")).toBeNull();
+    expect(sprachpaketVon("bilder/werkzeuge/k1-zaehlen.webp")).toBeNull();
   });
 });
 

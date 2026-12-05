@@ -13,7 +13,7 @@ import { stufe } from "../../../engine/stufen";
 import { t } from "../../../i18n/sprache";
 import { enginefehler, type Zugurteil } from "../../../spiel/auswertung";
 import type { Partie } from "../../../spiel/partie";
-import { alsPgn, pgnDatum } from "../../../spiel/pgn";
+import { alsPgn, namenNachFarbe, pgnDatum } from "../../../spiel/pgn";
 import { useSpielerprofil } from "../../profil/spieler";
 import { bieteDateiAn } from "../bausteine/dateiAnbieten";
 
@@ -40,6 +40,8 @@ function usePgnText(partie: Partie, urteile: readonly Zugurteil[]): string {
     // Seit 0.2.140 der Name aus dem Profil, sonst „Leser“.
     leser: mensch ? t("pgn.weiss") : profil.name || t("pgn.leser"),
     engine: mensch ? t("pgn.schwarz") : t("pgn.engine", { nummer: s.nummer }),
+    // Ohne Engine nach Brettfarbe, eingelesene Partien mit ihren Namen (RV2, Befund 4).
+    namen: namenNachFarbe(partie, { weiss: t("pgn.weiss"), schwarz: t("pgn.schwarz") }),
   };
   return alsPgn(partie, kopf, kommentare, zeichen);
 }

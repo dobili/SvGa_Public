@@ -7,6 +7,7 @@ import {
   klasseVon,
   zeichenFuer,
   zugnummer,
+  zeilenurteile,
   zugurteile,
 } from "./auswertung";
 import { ausreisser } from "./ausreisser";
@@ -85,7 +86,8 @@ describe("Auswertung", () => {
 
   it("Matt und Patt ohne Engine", () => {
     expect(endwert("k7/P7/1K6/8/8/8/8/8 b - - 0 1")).toBe(0);
-    expect(endwert("rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3")).toBe(-10);
+    // Narrenmatt: Matt in 0 = −100 wie Matt in n = −(100 − n) (seit RV2, Befund 2; vorher −10).
+    expect(endwert("rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3")).toBe(-100);
     expect(endwert(GRUNDSTELLUNG)).toBeNull();
   });
 
@@ -286,5 +288,29 @@ describe("Bester Zug nie ein „?“ (Entscheidung des Autors Q12-3, 1.11.2026)"
     // Ohne Fehler davor ist 4. Dxf7# keine Strafe: kein „stark“ aus dem gemessenen Verlust.
     expect(urteile[6]?.klasse).toBe("bester");
     expect(urteile[2]?.zeichen).toBe("?!");
+  });
+});
+
+describe("Brillant: der zweitbeste Zug mit ungekürzten Werten (Prüfung RV2, Befund 3)", () => {
+  // Weiß stellt die Dame auf d5 ein (exd5 gewinnt sie): ein Opfer laut Abtauschrechnung
+  // (Regel: Kapitel 1, Zählen von Angreifern und Verteidigern). Die Werte sind gesetzt, nicht
+  // gerechnet; geprüft wird nur die Einordnung.
+  const VOR = "6k1/5ppp/4p3/8/8/8/5PPP/3Q2K1 w - - 0 1";
+  const NACH = "6k1/5ppp/4p3/3Q4/8/8/5PPP/6K1 b - - 1 1";
+  const klasse = (wert: number, abstand: number) =>
+    zeilenurteile([VOR, NACH], ["Qd5"], [wert, wert], { beste: ["d1d5"], abstaende: [abstand] })[0]
+      ?.klasse;
+
+  it("Matt in 3 (97), zweitbester +8 (Abstand 89): kein „!!“, der zweitbeste gewinnt ohnehin", () => {
+    // Vorher: 10 (gekürzt) − 89 = −79 galt als zweitbester Wert, also „!!“.
+    expect(klasse(97, 89)).toBe("bester");
+  });
+
+  it("+12, zweitbester +8 (Abstand 4): kein „!!“", () => {
+    expect(klasse(12, 4)).toBe("bester");
+  });
+
+  it("Matt in 3, zweitbester nur +2 (Abstand 95): das Opfer bleibt brillant", () => {
+    expect(klasse(97, 95)).toBe("brillant");
   });
 });

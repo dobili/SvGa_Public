@@ -44,8 +44,15 @@ describe("Rückblick", () => {
     expect(balkentext(1.26)).toBe("+1,3");
     expect(balkentext(-0.4)).toBe("−0,4");
     expect(balkentext(0.01)).toBe("0,0");
-    expect(balkentext(10)).toBe("+M");
-    expect(balkentext(-10)).toBe("−M");
+    // Seit RV2 (Befund 2): „M“ nur bei einem Mattwert (Matt in n = 100 − n, Mattstellung 100).
+    expect(balkentext(98)).toBe("+M");
+    expect(balkentext(-100)).toBe("−M");
+  });
+
+  it("ein großer Vorteil ohne Matt bleibt eine Zahl (RV2, Befund 2)", () => {
+    // Mehrturm ohne Matt: +12,5 ist kein Matt (vorher „+M“ ab 10).
+    expect(balkentext(12.5)).toBe("+12,5");
+    expect(balkentext(-11)).toBe("−11,0");
   });
 
   it("Kurve: gleichmäßige x, +5 oben, −5 unten", () => {

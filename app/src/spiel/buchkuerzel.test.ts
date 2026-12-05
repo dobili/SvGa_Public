@@ -10,8 +10,10 @@ import {
   BUCHBEZUG_REGELN,
   buchkuerzelAus,
   buchkuerzelDerPartie,
+  buchkuerzelDesZuges,
   kuerzelAktuell,
 } from "./buchkuerzel";
+import { partieAusPgn } from "./pgnimport";
 import { opernauswertung, opernurteile, OOO, SC3 } from "./buchzuege.testhilfe";
 
 const OPER = opernauswertung();
@@ -83,5 +85,21 @@ describe("Kürzel im Speicher", () => {
     const mitKuerzeln = { ...daten, spiel: mitBuchkuerzeln(daten.spiel, OPER.partie.id, STAND) };
     const neu = wandleUm(JSON.parse(JSON.stringify(mitKuerzeln)), JETZT);
     expect(neu.ok && neu.daten.spiel.partien[0]?.buchbezug).toEqual(STAND);
+  });
+});
+
+describe("Kürzel einer eingelesenen Partie (Prüfung RV2, Befund 5)", () => {
+  it("Züge des Gegners bekommen keine Kürzel, auch als Patzer", () => {
+    // Der Leser spielte Weiß; 2... g5?? ist ein Zug des Gegners. Vorher zählte er mit, weil eine
+    // eingelesene Partie beide Seiten als „leser“ führt („Muster aus deinen Partien“).
+    const e = partieAusPgn("1. e4 f6 2. d4 g5 3. Qh5# 1-0", "white", "imp", JETZT);
+    if (!e.ok) throw new Error("nicht eingelesen");
+    const d = {
+      partie: e.partie,
+      werte: [0, 0, -1, -1, -100, 100],
+      beste: ["", "", "", "", "", ""],
+    };
+    const urteil = { index: 3, verlust: 99, zeichen: "??" as const, klasse: "patzer" as const };
+    expect(buchkuerzelDesZuges(d, urteil)).toBeNull();
   });
 });

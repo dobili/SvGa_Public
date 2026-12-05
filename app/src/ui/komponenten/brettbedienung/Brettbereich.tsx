@@ -8,7 +8,10 @@
  * „Skelett-Röntgen“. Einen eigenen Hinweis zu den Markierungen des Buches gibt es nicht (Wunsch
  * des Autors: Platz sparen; die Bildunterschrift erklärt sie ohnehin).
  * Beim Weiterspielen fragt hier eine kleine Auswahl nach der Figur für die Umwandlung.
- * Abhängigkeiten: ui/brett, schach/weiterspielen.ts, app/merker.ts, i18n, lucide-react.
+ * Bildschirmleser hören jeden neuen Zug in einer Live-Region („Schwarz: Sf6, Schach“,
+ * schach/zugansage.ts, Prüfung rv2, 12/2026); die Beschriftung des Brettes nennt, wer am Zug ist.
+ * Abhängigkeiten: ui/brett, schach/weiterspielen.ts, schach/zugansage.ts, app/merker.ts, i18n,
+ * lucide-react.
  */
 import { RotateCw } from "lucide-react";
 import { useState } from "react";
@@ -17,6 +20,7 @@ import { liesMerker } from "../../../app/merker";
 import { t } from "../../../i18n/sprache";
 import { farbkuerzel, type Stellung } from "../../../schach/stellung";
 import { skelettFen } from "../../../schach/weiterspielen";
+import { zugansage, zugansageText } from "../../../schach/zugansage";
 import { Umwandlung } from "./Umwandlung";
 import { Zusatzwahl } from "./Zusatzwahl";
 import { Brett } from "../../brett/Brett";
@@ -61,6 +65,21 @@ function Schalter({
 }
 
 /**
+ * Der Satz zum letzten Zug, neu berechnet, sobald sich die Stellung ändert.
+ * Eingaben: Stellung und letzter Zug. Ausgabe: Ansage oder leer (erste Stellung, Sprung).
+ * Beispiel: nach 1. e4 gegen den Bot und seiner Antwort e5 → „Schwarz: e5“.
+ */
+function useZugansage(fen: string, letzterZug: { von: string; nach: string } | null): string {
+  // Vorheriger Wert im Zustand statt im Effekt (React: „Storing information from previous renders“).
+  const [stand, setzeStand] = useState({ fen, ansage: "" });
+  if (stand.fen !== fen) {
+    const ansage = letzterZug ? zugansage(stand.fen, fen, letzterZug.von, letzterZug.nach) : null;
+    setzeStand({ fen, ansage: ansage ? zugansageText(ansage) : "" });
+  }
+  return stand.ansage;
+}
+
+/**
  * Das Brett der Abbildung.
  *
  * Eingaben: Stellung, Markierungen, ob sie aus dem Buch stammen, letzter Zug, Bedienung,
@@ -101,6 +120,7 @@ export function Brettbereich({
   // Die Koordinaten stellt man in den Einstellungen ein; der Bildschirm liest sie beim Öffnen.
   const [koordinaten] = useState(liesMerker("koordinaten") !== "aus");
   const amZug = farbkuerzel(stellung.amZug);
+  const ansage = useZugansage(stellung.fen, letzterZug);
   return (
     <div className="brettbereich">
       <div className={seitenleiste ? "brett-mit-leiste" : undefined} data-tour="brett">
@@ -122,6 +142,9 @@ export function Brettbereich({
           beschriftung={`${beschriftung}, ${t(`abbildung.amZug.${amZug}`)}`}
         />
       </div>
+      <p className="nur-vorlesen" aria-live="polite" data-testid="zugansage">
+        {ansage}
+      </p>
       {bedienung.umwandlungOffen && <Umwandlung beiWahl={bedienung.waehleUmwandlung} />}
       {bedienung.zusatzwahl && bedienung.waehleZusatz && (
         <Zusatzwahl zusaetze={bedienung.zusatzwahl} beiWahl={bedienung.waehleZusatz} />

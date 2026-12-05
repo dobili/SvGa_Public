@@ -8,7 +8,7 @@
  * Buchbezug: Kapitel 8, Elementarmatt mit Dame (Kastenmethode, Abb. 8.4 bis 8.8), mit Turm
  * (Gegenüberstellung und Abwartezug, Abb. 8.9 bis 8.15) und mit zwei Läufern (Abb. 8.16 bis 8.18).
  */
-import { t } from "../i18n/sprache";
+import { t, tZahl } from "../i18n/sprache";
 import { elementarmatt, type Elementarmatt, type Mattzug } from "../schach/elementarmatt";
 import { feldname, type Stellung } from "../schach/stellung";
 import { aufzaehlung, farbname, zugtext } from "./texte";
@@ -24,7 +24,7 @@ function lagezeilen(lage: Elementarmatt): string[] {
   const zeilen: string[] = [];
   if (lage.stand !== "offen") zeilen.push(t(`elementarmatt.${lage.stand}`));
   zeilen.push(
-    t("elementarmatt.kasten", {
+    tZahl("elementarmatt.kasten", lage.kaefig.length, {
       koenig: feldname(lage.schwacherKoenig),
       anzahl: lage.kaefig.length,
       felder: aufzaehlung(lage.kaefig.map(feldname)),
@@ -101,7 +101,7 @@ function fazit(lage: Elementarmatt): string {
     return t("elementarmatt.fazitMatt", { zuege: zugliste(lage.mattzuege) });
   if (lage.pattzuege.length > 0)
     return t("elementarmatt.fazitPatt", { zuege: zugliste(lage.pattzuege) });
-  return t("elementarmatt.fazitKasten", { anzahl: lage.kaefig.length });
+  return tZahl("elementarmatt.fazitKasten", lage.kaefig.length, { anzahl: lage.kaefig.length });
 }
 
 /** Ergebnis, wenn kein Elementarmatt vorliegt. */

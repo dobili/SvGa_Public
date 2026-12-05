@@ -12,7 +12,8 @@
  * Rolle im Gesamtbild: Pflichtenheft 6.2 („Name der Eröffnung und Variante aus den
  * Buchvarianten, auch nach Zugumstellung über den Stellungsvergleich. Sprung zum passenden
  * Steckbrief.“), Art E. Ohne Markierungen am Brett.
- * Abhängigkeiten: schach/eroeffnungsindex.ts, schach/eroeffnungsnamen.ts, schach/notation.ts, i18n.
+ * Abhängigkeiten: schach/eroeffnungsindex.ts, schach/eroeffnungsnamen.ts, schach/notation.ts, i18n,
+ * training/sammlungpgn.ts (zugtext: Zugnummern ab einer Stellung).
  * Buchbezug: Kapitel 2 (Steckbriefe, Abschnitt 2.12 „Zugumstellungen“), Kapitel 3 (Gambits).
  */
 import { sprache, t, type Textschluessel } from "../i18n/sprache";
@@ -25,20 +26,23 @@ import { bekannteEroeffnung, type Fundstelle } from "../schach/eroeffnungsnamen"
 import { sanInSprache } from "../schach/notation";
 import type { Verlauf } from "../schach/todsuenden";
 import type { Stellung } from "../schach/stellung";
+import { zugtext } from "../training/sammlungpgn";
 import { aufzaehlung } from "./texte";
 import type { Befund, Werkzeug, Werkzeugergebnis } from "./werkzeug";
 
-/** So viele Halbzüge hat ein voller Zug. */
-const HALBZUEGE_JE_ZUG = 2;
+/** Die Grundstellung: Dort beginnen die Zugfolgen der Buchvarianten. */
+const GRUNDSTELLUNG = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 
-/** „1. e4 e5 2. Sf3 Sc6 3. Lb5“ aus den englischen Zügen ab der Grundstellung. */
-function zugfolge(zuege: readonly string[]): string {
-  return zuege
-    .map((zug, i) => {
-      const text = sanInSprache(zug, sprache());
-      return i % HALBZUEGE_JE_ZUG === 0 ? `${i / HALBZUEGE_JE_ZUG + 1}. ${text}` : text;
-    })
-    .join(" ");
+/**
+ * „1. e4 e5 2. Sf3 Sc6 3. Lb5“ aus den englischen Zügen ab einer Stellung, in der Sprache der App.
+ * Zugnummer und Seite kommen aus der FEN (training/sammlungpgn.ts, zugtext): Ein Verlauf ab der
+ * Stellung nach 3. Lb5 beginnt mit „3... a6“, nicht mit „1. a6“ (Prüfung RV2, Befund 7).
+ */
+function zugfolge(zuege: readonly string[], startFen = GRUNDSTELLUNG): string {
+  return zugtext(
+    startFen,
+    zuege.map((zug) => sanInSprache(zug, sprache())),
+  );
 }
 
 /**
@@ -141,7 +145,7 @@ function befundBekannt(fund: Fundstelle, verlauf: Verlauf | undefined): Befund {
   const bisher = verlauf ? verlauf.zuege.slice(0, fund.halbzuege) : [];
   const zeile = fund.genau
     ? t("eroeffnung.bekannt", { name, eco })
-    : t("eroeffnung.bekanntBis", { name, eco, zuege: zugfolge(bisher) });
+    : t("eroeffnung.bekanntBis", { name, eco, zuege: zugfolge(bisher, verlauf?.startFen) });
   return {
     kennung: "eroeffnung",
     art: "N",

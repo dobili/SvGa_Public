@@ -18,7 +18,7 @@
 import { ChevronRight, TriangleAlert } from "lucide-react";
 import { useNavigation } from "../../app/navigationsKontext";
 import type { Kapitel } from "../../daten/laden";
-import { sprache, t } from "../../i18n/sprache";
+import { sprache, t, tZahl } from "../../i18n/sprache";
 import { Kopfzeile } from "../komponenten/rahmen/Kopfzeile";
 import { useDaten } from "../komponenten/bausteine/useDaten";
 import { Eroeffnungsbaum } from "../komponenten/nachschlagen/Eroeffnungsbaum";
@@ -72,7 +72,7 @@ function Fallenkarte({ kapitel }: { kapitel: readonly Kapitel[] }) {
       <span>
         <strong>{t("steckbrief.fallen")}</strong>
         <small>
-          {t("nachschlagenneu.steckbriefe.fallenZusatz", {
+          {tZahl("nachschlagenneu.steckbriefe.fallenZusatz", anzahl, {
             anzahl,
             kapitel: mitFallen.map((k) => k.kapitel).join(", "),
           })}
@@ -97,7 +97,9 @@ function Uebersicht({ kapitel }: { kapitel: readonly Kapitel[] }) {
   return (
     <>
       <p className="hinweis">
-        {t("nachschlagenneu.steckbriefe.einleitung", { anzahl: steckbriefe.length })}
+        {tZahl("nachschlagenneu.steckbriefe.einleitung", steckbriefe.length, {
+          anzahl: steckbriefe.length,
+        })}
       </p>
       <h2 className="abschnitt-titel" data-tour="steckbrief-eroeffnungen">
         {t("steckbrief.eroeffnungen")}

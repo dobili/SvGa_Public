@@ -4,12 +4,12 @@
  */
 import { readFileSync } from "node:fs";
 import { Chess } from "chessops/chess";
-import { makeFen } from "chessops/fen";
+import { makeFen, parseFen } from "chessops/fen";
 import { parseSan } from "chessops/san";
 import { describe, expect, it } from "vitest";
 import { ladeKapitel, stellungAus, stellungVon } from "../schach/buchabbildungen.testhilfe";
 import type { Eroeffnungsliste } from "../daten/generiert/eroeffnungsliste";
-import { baueEroeffnungsindex } from "../schach/eroeffnungsindex";
+import { baueEroeffnungsindex, stellungsschluessel } from "../schach/eroeffnungsindex";
 import { eroeffnungsnamenAus } from "../schach/eroeffnungsnamen";
 import { eroeffnung, KURZFASSUNGEN } from "./k2-eroeffnung";
 import type { Werkzeugergebnis } from "./werkzeug";
@@ -121,5 +121,30 @@ describe("k2-eroeffnung außerhalb des Buches (Lichess-Liste, seit 0.2.32)", () 
     const zuege = ["e4", "e5", "Nf3", "Nc6", "Bb5"];
     const auswertung = eroeffnung(nach(...zuege), MIT_LISTE, { startFen: GRUND, zuege });
     expect(titel(auswertung)).toBe("Spanische Partie");
+  });
+});
+
+describe("k2-eroeffnung: Zugnummern ab einer eigenen Stellung (Prüfung RV2, Befund 7)", () => {
+  it("ein Verlauf ab der Stellung nach 3. Lb5 nennt „3... a6 4. La4“, nicht „1. a6“", () => {
+    const start = "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3";
+    const zuege = ["a6", "Ba4", "h6"];
+    const schluessel = (anzahl: number) => {
+      const pos = Chess.fromSetup(parseFen(start).unwrap()).unwrap();
+      for (const san of zuege.slice(0, anzahl)) {
+        const zug = parseSan(pos, san);
+        if (!zug) throw new Error(san);
+        pos.play(zug);
+      }
+      return makeFen(pos.toSetup());
+    };
+    const index = {
+      stellungen: new Map(),
+      buchzuege: new Map(),
+      bekannte: new Map([
+        [stellungsschluessel(schluessel(2)), { eco: "C70", name: "Ruy Lopez: Morphy Defense" }],
+      ]),
+    };
+    const ergebnis = eroeffnung(stellungAus(schluessel(3)), index, { startFen: start, zuege });
+    expect(ergebnis.befunde[0]?.zeilen[0]).toContain("nach 3... a6 4. La4;");
   });
 });

@@ -3,18 +3,18 @@
  *
  * Rolle im Gesamtbild: Zeigt jede Abbildung und jedes Werkzeugergebnis (Konzept 10.2). Ebenen in
  * dieser Reihenfolge: Felder, Feldmarkierungen, Figuren, Pfeile, Beschriftungen.
- * Bedienung: Über dem Bild liegen 64 unsichtbare Knöpfe, einer je Feld. Das ist zuverlässig auf
- * Touchscreens und macht jedes Feld für Bildschirmleser und Tastatur erreichbar. Auf derselben
+ * Bedienung: Über dem Bild liegen 64 unsichtbare Knöpfe, einer je Feld (Knopfschicht.tsx). Das ist
+ * zuverlässig auf Touchscreens und macht jedes Feld für Bildschirmleser und Tastatur erreichbar
+ * (ein Tabstopp, Pfeiltasten wechseln das Feld). Auf derselben
  * Schicht lassen sich Figuren per Wischen ziehen; useZiehen.ts erkennt dort auch das Antippen,
  * mit großzügiger Trefferfläche um die Zielfelder (treffer.ts, R35). Ein neuer Zug gleitet über
  * das Brett (useZuganimation.ts, Zuganimation.tsx, R37).
  * Abhängigkeiten: masse.ts, geometrie.ts, treffer.ts, Brettmarken.tsx, Figur.tsx (Figurensatz),
- * useZugton.ts (Ton), useZiehen.ts, useZuganimation.ts, Zuganimation.tsx, i18n; brettstil.ts
+ * useZugton.ts (Ton), useZiehen.ts, useZuganimation.ts, Zuganimation.tsx, Knopfschicht.tsx; brettstil.ts
  * (Stil von außen, etwa je Ort im Schach-Abenteuer, statt der Wahl des Lesers).
  */
 import { Fragment, useId, useState } from "react";
 import type { Markierung } from "../../analyse/werkzeug";
-import { t } from "../../i18n/sprache";
 import { Beschriftungen } from "./Beschriftung";
 import { useBrettstil } from "./brettstil";
 import { Figur } from "./Figur";
@@ -26,6 +26,7 @@ import { Feldmarken, Pfeil, Schimmer, SPERRFARBE, Zielpunkt, Zielring } from "./
 import { useZiehen, wischenAn, type Ziehbedienung, type Ziehstand } from "./useZiehen";
 import { querversaetze } from "./versatz";
 import { Zuganimation } from "./Zuganimation";
+import { Knopfschicht } from "./Knopfschicht";
 import { useZuganimation, zuganimationAn } from "./useZuganimation";
 import { useEinstellungen, type Figurensatz } from "../../app/einstellungen";
 import { BRETT, BRETTFARBEN, FELD, holzmuster, KOORDINATEN_GROESSE, PFEIL } from "./masse";
@@ -64,14 +65,6 @@ interface BrettEigenschaften {
    * sonst bleiben kleine Bretter ohne Knöpfe schlicht.
    */
   readonly vollbild?: boolean;
-}
-
-/** Name einer Figur für Bildschirmleser, etwa „weißer Springer“. */
-function figurenname(zeichen: string): string {
-  const farbe = zeichen === zeichen.toUpperCase() ? t("farbe.w") : t("farbe.b");
-  // Falke, Bison und Drache (Märchenfiguren des Schach-Abenteuers) haben eigene Namen.
-  const rolle = zeichen.toLowerCase() as "p" | "n" | "b" | "r" | "q" | "k" | "h" | "e" | "d";
-  return `${t(`figur.${rolle}`)} (${farbe})`;
 }
 
 /** Stehen auf zwei Feldern Figuren derselben Farbe? (FEN: Großbuchstaben Weiß.) */
@@ -200,54 +193,6 @@ function GezogeneFigur({
     </g>
   );
 }
-
-/**
- * Die 64 unsichtbaren Knöpfe über dem Bild. Felder mit ziehbaren Figuren bekommen beim Wischen
- * touch-action „none“, damit der Finger dort die Figur nimmt statt die Seite zu scrollen; alle
- * anderen Felder lassen das Scrollen frei. Ist eine Figur gewählt (Klasse „wahl“), scrollt das
- * Brett gar nicht: Sonst brach ein leicht rutschender Finger den Tipp aufs Zielfeld als
- * Scrollen ab (R35).
- */
-function Knopfschicht({
-  felder,
-  figuren,
-  ausgewaehlt,
-  beiFeld,
-  greifbar,
-  wahl,
-  wischen,
-}: {
-  felder: readonly string[];
-  figuren: ReadonlyMap<string, string>;
-  ausgewaehlt: string | null;
-  beiFeld: (feld: string) => void;
-  greifbar: readonly string[];
-  wahl: boolean;
-  wischen: Omit<ReturnType<typeof useZiehen>, "gezogen">;
-}) {
-  const { ereignisse, klickGilt } = wischen;
-  return (
-    <div className={wahl ? "brett-tasten wahl" : "brett-tasten"} {...ereignisse}>
-      {felder.map((feld) => {
-        const figur = figuren.get(feld);
-        const name = figur ? `${feld}, ${figurenname(figur)}` : feld;
-        return (
-          <button
-            key={feld}
-            type="button"
-            aria-label={name}
-            aria-pressed={feld === ausgewaehlt}
-            className={greifbar.includes(feld) ? "greifbar" : undefined}
-            onClick={() => {
-              if (klickGilt()) beiFeld(feld);
-            }}
-          />
-        );
-      })}
-    </div>
-  );
-}
-
 /**
  * Zeichnet ein Brett mit Stellung und Markierungen.
  *
@@ -387,6 +332,7 @@ export function Brett({
           greifbar={zieh?.felder ?? []}
           wahl={ziele.length > 0}
           wischen={wischen}
+          gedreht={gedreht}
         />
       )}
       {ueberlagerung}

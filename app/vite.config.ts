@@ -22,6 +22,7 @@ import { pwaManifest } from "./src/pwa/manifest";
 import type { Fassung } from "./src/pwa/fassung";
 import { seiteImBau } from "./src/startseite/spielbau";
 import { startpfadPruefung } from "./src/bau/startpfad";
+import { bausteinDateiname } from "./src/bau/bausteinnamen";
 
 /** App-Version aus package.json, sichtbar in den Einstellungen (Konzept Abschnitt 14.1). */
 const paket = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")) as {
@@ -254,9 +255,9 @@ export default defineConfig({
       output: {
         // Das Schach-Abenteuer (src/abenteuer/modul/abenteuer.tsx) ist ein eigener Baustein mit
         // festem Namensmuster, damit der Service Worker ihn wie ein Sprachpaket erst auf Wunsch
-        // lädt (src/sw/dateiliste.ts) und das Größenbudget ihn als Zusatzpaket ausweist.
-        chunkFileNames: (baustein) =>
-          baustein.name === "abenteuer" ? "assets/abenteuer-[hash].js" : "assets/[name]-[hash].js",
+        // lädt (src/sw/dateiliste.ts) und das Größenbudget ihn als Zusatzpaket ausweist. Die zwei
+        // Bausteine von ffish heißen verschieden (src/bau/bausteinnamen.ts, Prüfbericht 4.12.2026).
+        chunkFileNames: bausteinDateiname,
       },
     },
   },
@@ -293,10 +294,6 @@ export default defineConfig({
           "maia/**",
           "abenteuer/**",
           "engine-varianten/**",
-          // ffish (Regeln der Märchenfiguren, 0,9 MB WebAssembly) braucht nur das Abenteuer
-          // (Bericht des Schach-App-Chats, 4.12.2026); der Service Worker legt es beim Laden des
-          // Pakets ab wie die Variantenengine (sw/variantenengine.ts).
-          "assets/ffish-*",
           // Gezeichnete Extrabilder (Gemini, 4.12.2026) kommen erst beim Ansehen in den
           // Laufzeitspeicher (sw/extrabilder.ts); offline vorher gilt das eigene SVG.
           "extras/bilder/**",

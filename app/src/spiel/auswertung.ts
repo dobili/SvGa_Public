@@ -9,12 +9,14 @@
  * Die Klasse "buch" heißt auf dem Bildschirm (Wunsch des Autors, 25.10.2026)
  * „Theoriezug“ und umfasst die bekannte Eröffnungstheorie (Regel in schach/theorie.ts), nicht nur
  * die Eröffnungen des Buches. Der interne Schlüssel bleibt "buch" (Texte, Marken, Tests).
- * Abhängigkeiten: spiel/partie.ts, engine/fehlerart.ts.
+ * Abhängigkeiten: spiel/partie.ts, spiel/mattwert.ts (endwert), engine/fehlerart.ts.
  */
 import { lageVon, type Fehlerart } from "../engine/fehlerart";
 import { opferwert } from "../engine/opfer";
 import { stellungen, type Partie } from "./partie";
-import { regelstellung, sanZuUci } from "./zuege";
+import { sanZuUci } from "./zuege";
+
+export { endwert } from "./mattwert"; // Endwert ohne Engine, seit RV2 in spiel/mattwert.ts
 
 /** Zeichen eines Zuges (Konzept 8.3); „!“ seit 0.2.39, „!!“ für ein gutes Opfer seit 0.2.40. */
 export type Zugzeichen = "!!" | "!" | "??" | "?" | "?!";
@@ -93,8 +95,6 @@ const KLAR_GEWONNEN = 5;
  * zu „+8“ wechselt, gewinnt weiter und soll kein „??“ bekommen.
  */
 export const WERTGRENZE = 10;
-/** Wert einer Mattstellung aus Sicht von Weiß (Matt durch Weiß positiv). */
-const MATT = WERTGRENZE;
 
 export interface Zugurteil {
   /** Index des Halbzuges in der Partie. */
@@ -124,6 +124,8 @@ export interface Zugumstaende {
   readonly wertVorher: number;
   /** Abstand des besten zum zweitbesten Zug (0, wenn unbekannt). */
   readonly abstand: number;
+  /** Wert des zweitbesten Zuges aus eigener Sicht, begrenzt (fehlt er: wertVorher − abstand). */
+  readonly zweitbester?: number;
   /** Stand die ziehende Seite vor dem Zug im Schach? */
   readonly imSchach: boolean;
   /** Theoriezug, solange alle Züge davor Theoriezüge waren (Bedingungen 1 und 2, theorie.ts). */
@@ -156,18 +158,6 @@ export function zeichenFuer(verlust: number, wertNachher = 0): Zugzeichen | null
 }
 
 /**
- * Wert einer Endstellung ohne Engine: Matt ±Grenze, Patt und Remis 0; sonst null.
- *
- * Warum: In einer Mattstellung gibt die Engine keinen Zug und keinen Wert her.
- */
-export function endwert(fen: string): number | null {
-  const pos = regelstellung(fen);
-  if (!pos || !pos.isEnd()) return null;
-  if (pos.isCheckmate()) return pos.turn === "white" ? -MATT : MATT;
-  return 0;
-}
-
-/**
  * Verpasst: Der Gegner hat gerade einen Fehler gemacht, und dieser Zug nutzt ihn nicht (Verlust ab
  * 0,5), gibt aber höchstens zurück, was der Gegner geschenkt hat. Man steht also nicht schlechter
  * als vor dem Fehler des Gegners; deshalb zählt das auch bei großem Verlust als „verpasst“ und
@@ -194,7 +184,7 @@ function brillant(verlust: number, u: Zugumstaende): boolean {
     fastBester &&
     nachher >= BRILLANT_NICHT_SCHLECHTER_ALS &&
     !u.imSchach &&
-    u.wertVorher - u.abstand < BRILLANT_ZWEITBESTER_UNTER
+    (u.zweitbester ?? u.wertVorher - u.abstand) < BRILLANT_ZWEITBESTER_UNTER
   );
 }
 
@@ -254,6 +244,8 @@ function schwacheKlasse(verlust: number, u: Zugumstaende): Zugklasse | null {
 /**
  * Die Umstände eines Zuges: bester, einziger (bester mit mindestens 1,2 Abstand zum zweitbesten,
  * wie in der Engine-Karte), Opfer (Abtauschrechnung), Theorie (schon mit der Kette geprüft).
+ * `rohVorher` ist der ungekürzte Wert vor dem Zug aus eigener Sicht (Matt in 3 = 97): Nur so passt
+ * er zum ungekürzten Abstand (RV2, Befund 3: sonst „!!“, obwohl der zweitbeste +8 gewinnt).
  */
 function umstaende(
   fen: string,
@@ -261,7 +253,7 @@ function umstaende(
   bester: string | undefined,
   abstand: number | undefined,
   vorherVerlust: number,
-  wertVorher: number,
+  rohVorher: number,
   theorie: boolean,
   gambit: boolean,
 ): Zugumstaende {
@@ -273,8 +265,9 @@ function umstaende(
     einziger: warBester && abstand !== undefined && abstand >= GRENZE_FEHLER,
     opfer: lage !== null && uci !== null && opferwert(lage, uci) >= OPFER_AB,
     vorherVerlust,
-    wertVorher,
+    wertVorher: begrenzt(rohVorher),
     abstand: abstand ?? 0,
+    zweitbester: begrenzt(rohVorher - (abstand ?? 0)),
     imSchach: lage?.regeln.isCheck() ?? false,
     buch: theorie,
     gambit,
@@ -337,14 +330,13 @@ export function zeilenurteile(
     const vorher = begrenzt(werte[index] ?? 0);
     const nachher = begrenzt(werte[index + 1] ?? 0);
     const verlust = Math.max(0, weiss ? vorher - nachher : nachher - vorher);
-    const wertVorher = weiss ? vorher : -vorher;
     const u = umstaende(
       fen,
       san,
       beste[index],
       abstaende[index],
       vorherVerlust,
-      wertVorher,
+      weiss ? (werte[index] ?? 0) : -(werte[index] ?? 0),
       nochTheorie && theorie[index] === true,
       gambits[index] === true,
     );

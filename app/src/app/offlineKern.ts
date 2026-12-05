@@ -8,12 +8,14 @@
  * „Offline bereit“ gilt erst, wenn der Service Worker wirklich aktiviert ist, nicht schon, wenn
  * er nur installiert ist (app/workerbereit.ts, V1, Nutzungsprüfung 25.10.2026). Die App sucht
  * auch beim Zurückkehren aus dem Hintergrund nach Updates, höchstens einmal je Stunde (V3).
- * Aktiv wird ein Update erst nach Tippen auf den Hinweis.
+ * Aktiv wird ein Update erst nach Tippen auf den Hinweis. Andere offene Tabs laden danach nicht
+ * ungefragt neu, sondern zeigen „Neue Version aktiv“ (Prüfbericht PWA, 4.12.2026); unsichtbare
+ * Tabs laden gleich neu.
  * Abhängigkeiten: vite-plugin-pwa (registerSW), app/workerbereit.ts, app/seitenende.ts.
  */
 import { registerSW } from "virtual:pwa-register";
 import { beobachteSeitenende, seiteWirdVerlassen } from "./seitenende";
-import { updateFaellig, warteAufAktivenWorker } from "./workerbereit";
+import { sofortNeuLaden, updateFaellig, warteAufAktivenWorker } from "./workerbereit";
 
 /** Was die Oberfläche über Offline-Nutzung und Updates weiß. */
 export interface OfflineStand {
@@ -23,6 +25,8 @@ export interface OfflineStand {
   readonly prozent: number;
   readonly bereit: boolean;
   readonly updateVerfuegbar: boolean;
+  /** Eine neue Version hat diesen Tab übernommen (Tippen in einem anderen Tab); neu laden. */
+  readonly neuLadenNoetig: boolean;
 }
 
 /** Abstand der Abfragen, solange noch Dateien laden. */
@@ -31,10 +35,18 @@ const ABFRAGE_ABSTAND_MS = 400;
 const ANTWORT_FRIST_MS = 2000;
 const VOLL = 100;
 
-let stand: OfflineStand = { verfuegbar: false, prozent: 0, bereit: false, updateVerfuegbar: false };
+let stand: OfflineStand = {
+  verfuegbar: false,
+  prozent: 0,
+  bereit: false,
+  updateVerfuegbar: false,
+  neuLadenNoetig: false,
+};
 const abonnenten = new Set<() => void>();
 let aktualisiere: ((neuLaden?: boolean) => Promise<void>) | null = null;
 let registrierung: ServiceWorkerRegistration | null = null;
+/** Hat der Leser in diesem Tab auf „Jetzt aktualisieren“ getippt? Dann lädt er sofort neu. */
+let selbstAktualisiert = false;
 /** Zeitpunkt der letzten Suche nach einem Update (die Anmeldung sucht selbst). */
 let letzteUpdateSuche = Date.now();
 
@@ -101,6 +113,11 @@ async function verfolgeFortschritt(): Promise<void> {
  * nach einer Stunde versucht es wieder.
  */
 function beiSichtbarkeit(): void {
+  // Wartet der Tab auf das Neuladen, geht das unbemerkt, sobald niemand hinsieht.
+  if (stand.neuLadenNoetig && document.visibilityState === "hidden") {
+    window.location.reload();
+    return;
+  }
   const jetzt = Date.now();
   if (document.visibilityState !== "visible" || !registrierung) return;
   if (!updateFaellig(letzteUpdateSuche, jetzt)) return;
@@ -108,6 +125,19 @@ function beiSichtbarkeit(): void {
   registrierung.update().catch((fehler: unknown) => {
     console.warn("Suche nach einem Update fehlgeschlagen:", fehler);
   });
+}
+
+/**
+ * Eine neue Version hat die Seite übernommen. Statt wie vite-plugin-pwa sofort neu zu laden, nur
+ * im Tab, in dem getippt wurde, oder unsichtbar; sonst der Hinweis (workerbereit.ts,
+ * sofortNeuLaden).
+ */
+function beiNeuerVersionAktiv(): void {
+  if (sofortNeuLaden(selbstAktualisiert, document.visibilityState)) {
+    window.location.reload();
+    return;
+  }
+  setze({ neuLadenNoetig: true, updateVerfuegbar: false });
 }
 
 /**
@@ -125,6 +155,7 @@ export function starteOffline(): void {
   aktualisiere = registerSW({
     immediate: true,
     onNeedRefresh: () => setze({ updateVerfuegbar: true }),
+    onNeedReload: beiNeuerVersionAktiv,
     // Kommt schon bei „installed“; bereit erst mit aktiviertem Worker (V1).
     onOfflineReady: meldeBereitWennAktiv,
     onRegisteredSW: (_adresse, reg) => {
@@ -146,6 +177,7 @@ export function starteOffline(): void {
 /** Aktiviert die neue Version und lädt die App neu (nur nach Tippen, Konzept 11.3). */
 export async function aktualisiereJetzt(): Promise<void> {
   if (aktualisiere) {
+    selbstAktualisiert = true;
     await aktualisiere(true);
   }
 }
@@ -161,6 +193,11 @@ export async function sucheUpdate(): Promise<boolean> {
   letzteUpdateSuche = Date.now();
   await registrierung.update();
   return registrierung.waiting !== null || registrierung.installing !== null;
+}
+
+/** Lädt die Seite neu (Knopf im Hinweis „Neue Version aktiv“). */
+export function ladeNeu(): void {
+  window.location.reload();
 }
 
 /** Der aktuelle Stand (für die Startseite und den Hook der App). */

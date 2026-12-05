@@ -14,11 +14,13 @@ import {
   nimmZurueck,
   stellungen,
   ziehe,
+  zugDesLesers,
   type Partie,
   type Partieeinstellung,
   type Partiezug,
 } from "./partie";
-import { alsPgn, pgnDatum } from "./pgn";
+import { alsPgn, namenNachFarbe, pgnDatum } from "./pgn";
+import { partieAusPgn } from "./pgnimport";
 
 const GRUNDSTELLUNG = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 const ABB_1_26 = "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 4 6";
@@ -179,5 +181,61 @@ describe("PGN", () => {
     expect(pgn).toContain(`[FEN "${ABB_1_26}"]`);
     expect(pgn.trim().endsWith("6. a3 {Gut} 6... c4?! *")).toBe(true);
     expect(aktuelleFen(p).split(" ")[1]).toBe("w");
+  });
+});
+
+describe("PGN ohne Engine: Namen nach Brettfarbe (Prüfung RV2, Befund 4)", () => {
+  const FARBEN = { weiss: "Weiß", schwarz: "Schwarz" };
+  const eingelesen = (farbe: "white" | "black") => {
+    const pgn = '[White "Anna"]\n[Black "Ben"]\n[Result "0-1"]\n\n1. f3 e5 2. g4 Qh4# 0-1';
+    const e = partieAusPgn(pgn, farbe, "imp", new Date(BEGINN));
+    if (!e.ok) throw new Error("nicht eingelesen");
+    return e.partie;
+  };
+
+  it("eingelesene Partie behält ihre Namen, auch wenn der Leser Schwarz gewählt hat", () => {
+    const p = eingelesen("black");
+    const namen = namenNachFarbe(p, FARBEN);
+    expect(namen).toEqual({ weiss: "Anna", schwarz: "Ben" });
+    // So baut PgnTeilen.tsx den Kopf; vorher stand dort [White "Schwarz"] [Black "Weiß"].
+    const pgn = alsPgn(p, {
+      ereignis: "Partie Mensch gegen Mensch",
+      leser: "Weiß",
+      engine: "Schwarz",
+      ...(namen ? { namen } : {}),
+    });
+    expect(pgn).toContain('[White "Anna"]');
+    expect(pgn).toContain('[Black "Ben"]');
+  });
+
+  it("Mensch gegen Mensch: Weiß und Schwarz nach Farbe; gegen die Engine keine Namen", () => {
+    const mensch = partie({ gegner: "mensch", eigeneFarbe: "black" });
+    expect(namenNachFarbe(mensch, FARBEN)).toEqual(FARBEN);
+    expect(namenNachFarbe(partie({}), FARBEN)).toBeUndefined();
+  });
+});
+
+describe("Eigene Züge des Lesers (Prüfung RV2, Befund 5)", () => {
+  it("eingelesene Partie: nur die gewählte Farbe; Mensch gegen Mensch: beide", () => {
+    const e = partieAusPgn("1. e4 f6 2. d4 g5 3. Qh5# 1-0", "white", "imp", new Date(BEGINN));
+    if (!e.ok) throw new Error("nicht eingelesen");
+    expect([0, 1, 2, 3, 4].map((i) => zugDesLesers(e.partie, i))).toEqual([
+      true,
+      false,
+      true,
+      false,
+      true,
+    ]);
+    // Ab einer Stellung mit Schwarz am Zug ist der erste Halbzug der von Schwarz.
+    const ab = partieAusPgn(
+      '[FEN "4k3/8/8/8/8/8/4P3/4K3 b - - 0 30"]\n\n30... Kd7 31. e4 1-0',
+      "black",
+      "fen",
+      new Date(BEGINN),
+    );
+    if (!ab.ok) throw new Error("nicht eingelesen");
+    expect([zugDesLesers(ab.partie, 0), zugDesLesers(ab.partie, 1)]).toEqual([true, false]);
+    const mensch = spiele(partie({ gegner: "mensch" }), "e4", "e5");
+    expect([zugDesLesers(mensch, 0), zugDesLesers(mensch, 1)]).toEqual([true, true]);
   });
 });

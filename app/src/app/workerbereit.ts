@@ -2,7 +2,9 @@
  * Kleine Hilfen für den Offline-Kern ohne Abhängigkeit von vite-plugin-pwa, damit sie in Node
  * testbar sind: Warten auf einen wirklich aktiven Service Worker und der Takt der Update-Suche.
  *
- * Rolle im Gesamtbild: app/offlineKern.ts nutzt sie (V1 und V3, Nutzungsprüfung 25.10.2026).
+ * Rolle im Gesamtbild: app/offlineKern.ts nutzt sie (V1 und V3, Nutzungsprüfung 25.10.2026), dazu
+ * die Regel, wann ein Tab nach dem Wechsel auf eine neue Version neu lädt (Prüfbericht PWA,
+ * 4.12.2026).
  * Abhängigkeiten: keine.
  */
 
@@ -63,4 +65,22 @@ export function updateFaellig(
   abstand: number = UPDATE_ABSTAND_MS,
 ): boolean {
   return jetzt < letzteSuche || jetzt - letzteSuche >= abstand;
+}
+
+/**
+ * Soll dieser Tab sofort neu laden, nachdem eine neue Version die Seite übernommen hat?
+ *
+ * Zweck und Warum (Prüfbericht PWA, 4.12.2026): Tippt der Leser in einem Tab auf „Jetzt
+ * aktualisieren“, übernimmt die neue Version alle offenen Tabs. vite-plugin-pwa lud bisher jeden
+ * davon sofort neu, auch einen anderen Tab mitten in einer Partie. Jetzt lädt nur der Tab sofort,
+ * in dem getippt wurde, oder ein Tab, den gerade niemand sieht; die übrigen zeigen einen Hinweis.
+ * Eingaben: ob in diesem Tab getippt wurde, Sichtbarkeit der Seite.
+ * Ausgabe: true für sofortiges Neuladen, false für den Hinweis.
+ * Beispiel: Partie im zweiten Tab, sichtbar → false (Hinweis „Neue Version aktiv“).
+ */
+export function sofortNeuLaden(
+  selbstAktualisiert: boolean,
+  sichtbarkeit: DocumentVisibilityState,
+): boolean {
+  return selbstAktualisiert || sichtbarkeit === "hidden";
 }

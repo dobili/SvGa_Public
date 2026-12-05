@@ -27,7 +27,8 @@ test("Feld finden: sechzehn Felder aus beiden Perspektiven, Ergebnis mit Zeit", 
   }
   const ende = page.getByTestId("runde-ende");
   await expect(ende).toContainText("16 von 16 Aufgaben richtig");
-  await expect(ende).toContainText("Sekunden");
+  // Einzahl seit der Prüfung rv2 (12/2026): eine schnelle Runde zeigt „Zeit: 1 Sekunde“.
+  await expect(ende).toContainText(/Zeit: \d+ Sekunden?\b/);
   await ende.getByRole("button", { name: "Andere Übung" }).click();
   await expect(page.getByTestId("koordinaten-wahl")).toBeVisible();
 });

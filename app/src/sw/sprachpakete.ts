@@ -6,14 +6,19 @@
  * Nutzungsprüfung 25.10.2026). Englisch (Buch- und Trainerdaten, Sprachdatei der Oberfläche, etwa
  * 6 MB) kommt erst, wenn der Leser es wählt: Jede Datei wird beim ersten Abruf gespeichert, und die
  * App bittet nach der Wahl, das ganze Paket nachzuladen (app/sprachpaket.ts), damit Englisch danach
- * auch ohne Netz vollständig ist. Der Speicher hält jede Datei unter Adresse plus Revision; eine
- * neue Fassung der App räumt veraltete Dateien beim Aktivieren weg.
+ * auch ohne Netz vollständig ist. Der Speicher hält jede Datei unter Adresse plus Revision.
+ * Update (Prüfbericht PWA, 4.12.2026): Lag ein Paket schon auf dem Gerät, holt der neue Service
+ * Worker beim Installieren dessen geänderte Dateien nach (höchstens bis zur Frist, sw/nachladen.ts).
+ * Beim Aktivieren räumt er veraltete Dateien nur weg, wenn die neue Fassung des Pakets vollständig
+ * da ist; sonst bleibt die alte stehen (lieber alt und ganz als halb), und eine Datei, die ohne Netz
+ * fehlt, kommt in ihrer älteren Revision. Aufgeräumt wird dann, sobald das Paket vollständig ist.
  * Nachrichten: „SPRACHPAKET_STAND“ und „SPRACHPAKET_LADEN“ mit { sprache }, Antwort über den
  * mitgeschickten Port: { gesamt, vorhanden }.
- * Abhängigkeiten: Workbox (routing), sw/dateiliste.ts.
+ * Abhängigkeiten: Workbox (routing), sw/dateiliste.ts, sw/nachladen.ts.
  */
 /// <reference lib="webworker" />
 import { registerRoute } from "workbox-routing";
+import { mitFrist, NACHLADEN_FRIST_MS, wirdAbgeloest } from "./nachladen";
 import type { Paketdatei, Paketstand } from "./dateiliste";
 
 declare const self: ServiceWorkerGlobalScope;
@@ -43,19 +48,50 @@ function schluessel(datei: Paketdatei): string {
 }
 
 /**
- * Liefert eine Datei des Pakets: aus dem Speicher oder, beim ersten Mal, aus dem Netz (und
- * speichert sie). Dateien ohne Hash im Namen werden beim Server nachgefragt („no-cache“), damit
- * kein veralteter Stand aus dem Zwischenspeicher des Browsers ins Paket gerät.
+ * Eine ältere Revision derselben Datei im Speicher (gleiche Adresse, anderes „__rev“), sonst
+ * undefined. Warum: Nach einem Update ohne Netz ist die alte Fassung besser als keine.
  */
-async function holeDatei(sprache: string, datei: Paketdatei): Promise<Response> {
+async function aeltereRevision(speicher: Cache, datei: Paketdatei): Promise<Response | undefined> {
+  const pfad = adresse(datei).pathname;
+  const alt = (await speicher.keys()).find((anfrage) => new URL(anfrage.url).pathname === pfad);
+  return alt ? speicher.match(alt) : undefined;
+}
+
+/**
+ * Holt eine Datei vom Server und speichert eine gute Antwort. Dateien ohne Hash im Namen werden
+ * beim Server nachgefragt („no-cache“), damit kein veralteter Stand aus dem Zwischenspeicher des
+ * Browsers ins Paket gerät. Ausgabe: die Antwort und ob sie neu gespeichert wurde.
+ */
+async function holeVomServer(
+  speicher: Cache,
+  datei: Paketdatei,
+): Promise<{ antwort: Response; neu: boolean }> {
+  try {
+    const antwort = await fetch(adresse(datei).href, {
+      cache: datei.revision ? "no-cache" : "default",
+    });
+    if (antwort.ok) await speicher.put(schluessel(datei), antwort.clone());
+    return { antwort, neu: antwort.ok };
+  } catch (fehler) {
+    // Ohne Netz: die ältere Revision, falls ein Update sie stehen ließ; sonst der Fehler.
+    const alt = await aeltereRevision(speicher, datei);
+    if (alt) return { antwort: alt, neu: false };
+    throw fehler;
+  }
+}
+
+/**
+ * Liefert eine Datei des Pakets: aus dem Speicher oder, beim ersten Mal, aus dem Netz (und
+ * speichert sie). Ausgabe wie holeVomServer; `neu` ist false, wenn sie schon gespeichert war.
+ */
+async function holeDatei(
+  sprache: string,
+  datei: Paketdatei,
+): Promise<{ antwort: Response; neu: boolean }> {
   const speicher = await caches.open(speichername(sprache));
   const vorhanden = await speicher.match(schluessel(datei));
-  if (vorhanden) return vorhanden;
-  const antwort = await fetch(adresse(datei).href, {
-    cache: datei.revision ? "no-cache" : "default",
-  });
-  if (antwort.ok) await speicher.put(schluessel(datei), antwort.clone());
-  return antwort;
+  if (vorhanden) return { antwort: vorhanden, neu: false };
+  return holeVomServer(speicher, datei);
 }
 
 /** Wie viele Dateien des Pakets schon im Speicher liegen. */
@@ -73,7 +109,7 @@ async function ladePaket(sprache: string, dateien: readonly Paketdatei[]): Promi
   const offen = [...dateien];
   const arbeiter = Array.from({ length: GLEICHZEITIG }, async () => {
     for (let datei = offen.shift(); datei; datei = offen.shift()) {
-      const antwort = await holeDatei(sprache, datei);
+      const { antwort } = await holeDatei(sprache, datei);
       if (!antwort.ok) throw new Error(`${datei.url}: ${antwort.status}`);
     }
   });
@@ -85,20 +121,47 @@ async function ladePaket(sprache: string, dateien: readonly Paketdatei[]): Promi
   return stand(sprache, dateien);
 }
 
-/** Entfernt Dateien, die nicht mehr zu dieser Fassung gehören, und Pakete ohne Sprache. */
+/**
+ * Entfernt veraltete Dateien eines Pakets, aber nur, wenn die aktuelle Fassung vollständig im
+ * Speicher liegt (Prüfbericht PWA, 4.12.2026: lieber alt und ganz als halb) und keine neuere
+ * Fassung des Service Workers schon ihre Dateien ablegt.
+ */
+async function raeumePaketAuf(sprache: string, dateien: readonly Paketdatei[]): Promise<void> {
+  if (wirdAbgeloest(self.registration)) return;
+  const { gesamt, vorhanden } = await stand(sprache, dateien);
+  if (vorhanden < gesamt) return;
+  const gueltig = new Set(dateien.map(schluessel));
+  const speicher = await caches.open(speichername(sprache));
+  for (const anfrage of await speicher.keys()) {
+    if (!gueltig.has(anfrage.url)) await speicher.delete(anfrage);
+  }
+}
+
+/** Beim Aktivieren: Pakete ohne Sprache in dieser Fassung löschen, die übrigen aufräumen. */
 async function raeumeAuf(pakete: Pakete): Promise<void> {
   for (const name of await caches.keys()) {
     if (!name.startsWith(SPEICHER_PRAEFIX)) continue;
-    const dateien = pakete[name.slice(SPEICHER_PRAEFIX.length)];
-    if (!dateien) {
-      await caches.delete(name);
-      continue;
-    }
-    const gueltig = new Set(dateien.map(schluessel));
-    const speicher = await caches.open(name);
-    for (const anfrage of await speicher.keys()) {
-      if (!gueltig.has(anfrage.url)) await speicher.delete(anfrage);
-    }
+    const sprache = name.slice(SPEICHER_PRAEFIX.length);
+    const dateien = pakete[sprache];
+    if (dateien) await raeumePaketAuf(sprache, dateien);
+    else await caches.delete(name);
+  }
+}
+
+/** Liegt schon etwas von diesem Paket auf dem Gerät (der Leser hat es einmal gebraucht)? */
+async function inGebrauch(sprache: string): Promise<boolean> {
+  if (!(await caches.has(speichername(sprache)))) return false;
+  return (await (await caches.open(speichername(sprache))).keys()).length > 0;
+}
+
+/**
+ * Beim Installieren einer neuen Fassung: geänderte Dateien der Pakete nachladen, die schon auf
+ * dem Gerät liegen. Veraltete Dateien bleiben, bis activate die neue Fassung vollständig sieht.
+ * Beispiel: Englisch einmal geladen, Kapitel 3 geändert → nur kap03.json kommt neu.
+ */
+async function ladeNachUpdate(pakete: Pakete): Promise<void> {
+  for (const [sprache, dateien] of Object.entries(pakete)) {
+    if (await inGebrauch(sprache)) await ladePaket(sprache, dateien);
   }
 }
 
@@ -121,6 +184,22 @@ function paketnachricht(daten: unknown): { art: string; sprache: string } | null
  * Sonderfall: Eine Datei, die nicht in der Liste steht, geht wie bisher direkt ans Netz.
  */
 export function richteSprachpaketeEin(pakete: Pakete): void {
+  meldeWegAn(pakete);
+  self.addEventListener("install", (ereignis) => {
+    ereignis.waitUntil(
+      mitFrist(ladeNachUpdate(pakete), NACHLADEN_FRIST_MS).catch((fehler: unknown) =>
+        console.warn("Sprachpakete: Nachladen nach dem Update", fehler),
+      ),
+    );
+  });
+  self.addEventListener("activate", (ereignis) => ereignis.waitUntil(raeumeAuf(pakete)));
+  self.addEventListener("message", (ereignis: ExtendableMessageEvent) =>
+    beantworte(pakete, ereignis),
+  );
+}
+
+/** Der Weg für die Dateien der Pakete: aus dem Speicher, sonst aus dem Netz (und speichern). */
+function meldeWegAn(pakete: Pakete): void {
   const nachPfad = new Map<string, { sprache: string; datei: Paketdatei }>();
   for (const [sprache, dateien] of Object.entries(pakete)) {
     for (const datei of dateien) nachPfad.set(adresse(datei).pathname, { sprache, datei });
@@ -128,21 +207,30 @@ export function richteSprachpaketeEin(pakete: Pakete): void {
   registerRoute(
     ({ url, request }) =>
       request.method === "GET" && url.origin === self.location.origin && nachPfad.has(url.pathname),
-    async ({ url, request }) => {
+    async ({ url, request, event }) => {
       const fund = nachPfad.get(url.pathname);
-      return fund ? holeDatei(fund.sprache, fund.datei) : fetch(request);
+      if (!fund) return fetch(request);
+      const { antwort, neu } = await holeDatei(fund.sprache, fund.datei);
+      // Mit der neuen Datei kann das Paket vollständig sein: dann Veraltetes wegräumen.
+      if (neu) event.waitUntil(raeumePaketAuf(fund.sprache, pakete[fund.sprache] ?? []));
+      return antwort;
     },
   );
-  self.addEventListener("activate", (ereignis) => ereignis.waitUntil(raeumeAuf(pakete)));
-  self.addEventListener("message", (ereignis: ExtendableMessageEvent) => {
-    const nachricht = paketnachricht(ereignis.data);
-    const antwortweg = ereignis.ports[0];
-    if (!nachricht || !antwortweg) return;
-    const dateien = pakete[nachricht.sprache] ?? [];
-    const arbeit =
-      nachricht.art === "SPRACHPAKET_LADEN"
-        ? ladePaket(nachricht.sprache, dateien)
-        : stand(nachricht.sprache, dateien);
-    ereignis.waitUntil(arbeit.then((ergebnis) => antwortweg.postMessage(ergebnis)));
-  });
+}
+
+/** Beantwortet „SPRACHPAKET_STAND“ und „SPRACHPAKET_LADEN“ über den mitgeschickten Port. */
+function beantworte(pakete: Pakete, ereignis: ExtendableMessageEvent): void {
+  const nachricht = paketnachricht(ereignis.data);
+  const antwortweg = ereignis.ports[0];
+  if (!nachricht || !antwortweg) return;
+  const { sprache, art } = nachricht;
+  const dateien = pakete[sprache] ?? [];
+  const arbeit =
+    art === "SPRACHPAKET_LADEN"
+      ? ladePaket(sprache, dateien).then(async (ergebnis) => {
+          await raeumePaketAuf(sprache, dateien);
+          return ergebnis;
+        })
+      : stand(sprache, dateien);
+  ereignis.waitUntil(arbeit.then((ergebnis) => antwortweg.postMessage(ergebnis)));
 }

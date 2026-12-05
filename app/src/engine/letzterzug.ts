@@ -68,7 +68,9 @@ export function letzterZugAus(startFen: string, zuege: readonly string[]): Letzt
  */
 export function wertNachDemZug(varianten: readonly Variante[], fen: string): number | null {
   const beste = varianten[0];
-  return beste ? begrenzt(wertFuer(beste.wert, true)) : endwert(fen);
+  // Der Endwert einer Mattstellung ist seit RV2 ±100 (Matt in 0); begrenzt wie Matt in n.
+  const ende = endwert(fen);
+  return beste ? begrenzt(wertFuer(beste.wert, true)) : ende === null ? null : begrenzt(ende);
 }
 
 /**

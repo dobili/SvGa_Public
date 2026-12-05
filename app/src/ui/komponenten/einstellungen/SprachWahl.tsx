@@ -49,6 +49,7 @@ export function SprachWahl() {
         werte={sprachen}
         gewaehlt={aktuell}
         text={sprachname}
+        sprache={(sprachcode) => sprachcode}
         beiWahl={waehle}
       />
       {/* Nur mit Inhalt im Bild (sonst entstünde eine leere Lücke); die Meldung ohne Netz als

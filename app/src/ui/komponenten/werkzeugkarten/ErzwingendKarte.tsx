@@ -29,7 +29,7 @@ import {
   rechneKandidatenruhe,
   type Kandidatenruhe,
 } from "../../../engine/kandidatenruhe";
-import { t } from "../../../i18n/sprache";
+import { t, tZahl } from "../../../i18n/sprache";
 import type { Stellung } from "../../../schach/stellung";
 import { kandidatenzeile } from "./kandidatenzeile";
 
@@ -130,7 +130,7 @@ function Schluss({
     <p>
       {t(gewinnt ? "erzwingend.engine.bester" : "erzwingend.engine.besterOhneGewinn", werte)}
       {anzahl > fertig.length &&
-        ` ${t("erzwingend.engine.auswahl", { gerechnet: fertig.length, anzahl })}`}
+        ` ${tZahl("erzwingend.engine.auswahl", fertig.length, { gerechnet: fertig.length, anzahl })}`}
     </p>
   );
 }

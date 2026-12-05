@@ -37,8 +37,11 @@ test("„Nicht jetzt“ blendet die Vorschläge bis morgen aus", async ({ page }
   await expect(page.getByTestId("heute-vorschlag")).toBeVisible();
 });
 
-/** Version der Regeln der Kürzel (spiel/buchkuerzel.ts, BUCHBEZUG_REGELN). */
-const REGELN = 1;
+/**
+ * Version der Regeln der Kürzel (spiel/buchkuerzel.ts, BUCHBEZUG_REGELN; seit 4.12.2026 die 2:
+ * nur Züge des Lesers). Ein älterer Stand gilt als veraltet und wird neu berechnet.
+ */
+const REGELN = 2;
 
 /** Fünf ausgewertete Partien, in dreien blieb eine Drohung stehen (W3). */
 function partienMitMuster() {

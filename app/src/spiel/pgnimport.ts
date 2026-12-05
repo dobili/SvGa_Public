@@ -50,7 +50,7 @@ function beginnAus(datum: string | undefined, jetzt: Date): string {
  * Das Ende der Partie: zuerst, was die Stellung selbst sagt (Matt, Patt, zu wenig Material),
  * sonst die Kopfzeilen Result und Termination.
  * Beispiel: „1-0“ ohne Matt mit Termination „Time forfeit“ → Zeit, Weiß gewinnt; „1/2-1/2“ ohne
- * erkennbaren Grund → vereinbart.
+ * erkennbaren Grund → vereinbart, mit „Time forfeit“ → Remis nach Zeit (zeitRemis).
  * Sonderfall: Wiederholung und 50 Züge zählen nur, wenn die PGN Remis meldet.
  */
 function endeAus(
@@ -60,11 +60,13 @@ function endeAus(
 ): Partieende | null {
   const erkannt = partieendeNach(stellungen);
   if (erkannt && "sieger" in erkannt) return erkannt;
-  if (ergebnis === "1/2-1/2") return erkannt ?? { art: "vereinbart" };
+  const zeit = (abbruch ?? "").toLowerCase().includes("time");
+  // Remis nach Zeitüberschreitung: Der Gegner konnte nicht mehr mattsetzen (Kapitel 0; Lichess
+  // schreibt dann „1/2-1/2“ mit „Time forfeit“). Bis 0.3.110 hieß das „vereinbart“ (RV2, Befund 9).
+  if (ergebnis === "1/2-1/2") return erkannt ?? { art: zeit ? "zeitRemis" : "vereinbart" };
   if (erkannt?.art === "patt" || erkannt?.art === "material") return erkannt;
   const sieger: Color | null = ergebnis === "1-0" ? "white" : ergebnis === "0-1" ? "black" : null;
   if (!sieger) return null;
-  const zeit = (abbruch ?? "").toLowerCase().includes("time");
   return { art: zeit ? "zeit" : "aufgabe", sieger };
 }
 
@@ -90,6 +92,12 @@ const FIGURINEN: Readonly<Record<string, string>> = {
 const FIGURINE = /[♔♕♖♗♘♚♛♜♝♞♙♟]/gu;
 /** Umwandlung mit deutschem Buchstaben („e8=D“). */
 const DEUTSCHE_UMWANDLUNG = /=([DTLS])/g;
+/**
+ * Umwandlung ohne „=“ („a8D“, „exd1S“): Bauernzug auf die achte oder erste Reihe, direkt danach
+ * ein deutscher Figurenbuchstabe. Eindeutig, weil kein anderer Zug so endet (eine Figur steht vor
+ * dem Feld, nicht dahinter).
+ */
+const UMWANDLUNG_OHNE_GLEICH = /\b([a-h](?:x[a-h])?[18])([DTLS])(?![\w=])/g;
 /** Figurenbuchstaben, die eine PGN kennt (englisch; P für Bauer kommt selten vor). */
 const ENGLISCHE_FIGUREN = "KQRBNP";
 /** Kopfzeilen und Kommentare: Dort wird nichts übersetzt oder geprüft. */
@@ -130,7 +138,7 @@ function zugnummerVor(zugtext: string, stelle: number): number {
  * L und S nie als Figur, deshalb ist die Übersetzung eindeutig.
  * Ausgabe: der Text mit übersetzten Zügen (Kopfzeilen bleiben), oder der erste Zug mit einem
  * unbekannten Buchstaben („Xf3“), damit er als Fehler gemeldet wird statt als Bauernzug.
- * Beispiel: „1. e4 e5 2. Sf3“ → „1. e4 e5 2. Nf3“, „a8=D“ → „a8=Q“, „2. ♘f3“ → „2. Nf3“.
+ * Beispiel: „1. e4 e5 2. Sf3“ → „1. e4 e5 2. Nf3“, „a8=D“ und „a8D“ → „a8=Q“, „2. ♘f3“ → „2. Nf3“.
  */
 export function inEnglischerNotation(text: string): {
   text: string;
@@ -138,6 +146,7 @@ export function inEnglischerNotation(text: string): {
 } {
   const uebersetzt = ausserhalbVon(text, (teil) =>
     teil
+      .replace(UMWANDLUNG_OHNE_GLEICH, "$1=$2")
       .replace(FIGURINE, (f) => FIGURINEN[f] ?? f)
       .replace(FIGUR_VOR_ZUG, (ganz, vor: string, b: string) =>
         b in DEUTSCHE_FIGUREN ? `${vor}${DEUTSCHE_FIGUREN[b]}` : ganz,
@@ -192,10 +201,8 @@ export function partieAusPgn(
   const zuege = [];
   for (const knoten of spiel.moves.mainline()) {
     const zug = parseSan(pos, knoten.san);
-    if (!zug) {
-      const nummer = Math.floor(zuege.length / 2) + 1;
-      return { ok: false, fehler: { art: "zug", zug: knoten.san, nummer } };
-    }
+    // Die Zugnummer aus der Stellung, auch bei einer Partie ab FEN („30... Kd7“; RV2, Befund 8).
+    if (!zug) return { ok: false, fehler: { art: "zug", zug: knoten.san, nummer: pos.fullmoves } };
     zuege.push(leserzug(makeSan(pos, zug)));
     pos.play(zug);
     stellungen.push(makeFen(pos.toSetup()));

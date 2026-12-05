@@ -10,7 +10,7 @@
  */
 import { useState } from "react";
 import { ladeEndspiele } from "../../daten/trainerdaten";
-import { t } from "../../i18n/sprache";
+import { t, tZahl } from "../../i18n/sprache";
 import {
   anzahlJeGruppe,
   endspielrunde,
@@ -104,7 +104,7 @@ function Wahl({
       testkennung="endspiel-wahl"
       zeilen={[gruppenzeile, stufenzeile(stufe, setzeStufe, t("endspiel.stufenText"))]}
       start={{
-        zusatz: t("trainerstart.stellungen", { anzahl: AUFGABEN_JE_RUNDE }),
+        zusatz: tZahl("trainerstart.stellungen", AUFGABEN_JE_RUNDE, { anzahl: AUFGABEN_JE_RUNDE }),
         starte: () => starte({ gruppe, stufe }),
       }}
       modi={modi}

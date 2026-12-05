@@ -10,6 +10,7 @@
 import { gekuerzt } from "./partieeintrag";
 import { holeZurueck } from "./zurueckstellen";
 import { buchkuerzelAus } from "../spiel/buchkuerzel";
+import { mattendeNachgefuehrt } from "../spiel/mattwert";
 import { probeherkunftAus, type Probeherkunft } from "../spiel/probepartie";
 import type { Color } from "chessops/types";
 import { BLINDE_FEHLERARTEN, type BlinderFleck } from "../engine/blindeFlecken";
@@ -309,7 +310,8 @@ function eintragAus(roh: unknown): Partieeintrag | null {
   const buchbezug = buchkuerzelAus(roh.buchbezug);
   return {
     partie,
-    werte,
+    // Alte Auswertungen (bis 0.3.110): Mattstellung als ±10 statt ±100 (spiel/mattwert.ts).
+    werte: mattendeNachgefuehrt(werte, partie.ende?.art === "matt"),
     beste,
     abstaende: abstaende.length === werte.length ? abstaende : [],
     varianten: varianten.length === werte.length ? varianten : [],

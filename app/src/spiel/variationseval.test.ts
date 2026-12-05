@@ -23,6 +23,9 @@ describe("Werte im PGN-Kommentar", () => {
     expect(evalbefehle({ w: -40, b: "g8f6", a: 25 })).toBe("[%eval -0.40] [%svgb g8f6,25]");
     expect(evalbefehle({ w: 1000 })).toBe("[%eval 10.00]");
     expect(evalbefehle({})).toBe("");
+    // Mattstellung (±100 Bauern, Matt in 0): kein „#0“, das sich ohne Vorzeichen als 0 zurückläse
+    // (Prüfung RV2, Befund 2); die App rechnet den Endwert ohne Engine neu.
+    expect(evalbefehle({ w: -10000 })).toBe("");
     const gelesen = werteAusKommentar("gut [%eval -0.40] [%svgb g8f6,25]");
     expect(gelesen.werte).toEqual({ w: -40, b: "g8f6", a: 25 });
     expect(gelesen.rest).toContain("gut");

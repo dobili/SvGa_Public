@@ -16,6 +16,7 @@ import {
   setzeWertungZurueck,
 } from "./partien";
 import { partieAus, spielstandAus } from "./partienLesen";
+import { partieAusPgn } from "../spiel/pgnimport";
 
 const GRUNDSTELLUNG = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 const JETZT = new Date("2026-10-15T10:00:00.000Z");
@@ -167,6 +168,19 @@ describe("Lesen aus Rohdaten", () => {
     );
     expect(spielstandAus(durchJson(ohne)).partien[0]?.abstaende).toEqual([]);
     expect(spielstandAus(durchJson(ohne)).partien[0]?.werte).toEqual([0, 1, 2, 3]);
+  });
+
+  it("alte Auswertung: die Mattstellung ±10 wird beim Lesen zu ±100 (RV2, Befund 2)", () => {
+    // Narrenmatt (Kapitel 0, Matt): bis 0.3.110 stand die Mattstellung als −10 im Speicher.
+    const matt = partieAusPgn("1. f3 e5 2. g4 Qh4# 0-1", "white", "m", JETZT);
+    if (!matt.ok) throw new Error("nicht eingelesen");
+    const stand = mitWerten(
+      legeAb(LEERER_SPIELSTAND, matt.partie),
+      "m",
+      [0.2, -0.5, -0.4, -10, -10],
+      ["e2e4", "d2d4", "e2e4", "", ""],
+    );
+    expect(spielstandAus(durchJson(stand)).partien[0]?.werte).toEqual([0.2, -0.5, -0.4, -10, -100]);
   });
 
   it("Hauptvarianten (0.2.56) bleiben erhalten; bei falscher Länge oder Unsinn sind sie leer", () => {

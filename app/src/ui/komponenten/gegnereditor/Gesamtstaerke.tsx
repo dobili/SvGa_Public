@@ -12,7 +12,7 @@
 import { staerkeGeschaetzt } from "../../../engine/botstaerke";
 import { menschlichkeit, staerkerichtung } from "../../../engine/eigenstufen";
 import type { EigenerGegner } from "../../../engine/gegner";
-import { t } from "../../../i18n/sprache";
+import { t, tZahl } from "../../../i18n/sprache";
 import { aktuelleStufen } from "./fehlerprofil";
 import { MitInfo } from "../bausteine/InfoKnopf";
 import { staerketext } from "../gegner/staerkeangabe";
@@ -52,7 +52,7 @@ export function Gesamtstaerke({ g }: { g: EigenerGegner }) {
           <>
             <p>
               {m.urteil === "unmenschlich"
-                ? t("spielen.eigene.menschlich.unmenschlichText", {
+                ? tZahl("spielen.eigene.menschlich.unmenschlichText", m.unmenschlich, {
                     anzahl: String(m.unmenschlich),
                   })
                 : m.urteil === "keineNeigung"

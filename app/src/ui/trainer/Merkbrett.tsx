@@ -8,7 +8,7 @@
  * der Figuren in der Notation der Sprache da, denn das Brett selbst ist nur ein Bild.
  * Abhängigkeiten: training/blindstellung.ts (Merkzeit, Figurenliste), Trainerbrett, i18n.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { figurenbuchstaben, sprache, t, tZahl } from "../../i18n/sprache";
 import { stellungAusFen } from "../../schach/stellung";
 import { figurenliste, merksekunden } from "../../training/blindstellung";
@@ -17,22 +17,33 @@ import { Trainerbrett } from "./Trainerbrett";
 const MS_JE_SEKUNDE = 1000;
 
 /**
- * Die Merkzeit einer Stellung: läuft je Sekunde herunter und ruft am Ende `vorbei` auf.
+ * Die Merkzeit einer Stellung: zeigt die Sekunden an und ruft nach der vollen Zeit `vorbei` auf.
  *
  * Eingaben: volle Zeit in Sekunden, Rückruf am Ende. Ausgabe: verbleibende Sekunden, „mehr Zeit“.
  * Sonderfall: Wer „Mehr Zeit“ tippt, bekommt wieder die volle Zeit, nicht nur ein paar Sekunden.
  */
 function useMerkzeit(sekunden: number, vorbei: () => void) {
+  const [runde, setzeRunde] = useState(0);
   const [rest, setzeRest] = useState(sekunden);
+  const vorbeiRef = useRef(vorbei);
   useEffect(() => {
-    if (rest <= 0) {
-      vorbei();
-      return;
-    }
-    const uhr = window.setTimeout(() => setzeRest(rest - 1), MS_JE_SEKUNDE);
-    return () => window.clearTimeout(uhr);
-  }, [rest, vorbei]);
-  return { rest, mehrZeit: () => setzeRest(sekunden) };
+    vorbeiRef.current = vorbei;
+  }, [vorbei]);
+  useEffect(() => {
+    // Warum ein Endzeitpunkt statt eines Timers je Sekunde: Das Ende hängt nicht davon ab, wie
+    // schnell die Anzeige nachzieht (gedrosselte Tabs, Uhr im Oberflächentest).
+    const ende = window.setTimeout(() => vorbeiRef.current(), sekunden * MS_JE_SEKUNDE);
+    const anzeige = window.setInterval(() => setzeRest((r) => Math.max(0, r - 1)), MS_JE_SEKUNDE);
+    return () => {
+      window.clearTimeout(ende);
+      window.clearInterval(anzeige);
+    };
+  }, [runde, sekunden]);
+  const mehrZeit = () => {
+    setzeRest(sekunden);
+    setzeRunde((n) => n + 1);
+  };
+  return { rest, mehrZeit };
 }
 
 /** Die Figuren als Satz für Bildschirmleser: „Weiß: Kg1, Td1, f2. Schwarz: Kg8, f7.“ */

@@ -57,6 +57,22 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 - [ ] N2967. **Analyse-Werkzeuge (0.3.110, Schach-App):** Abb. 2.25, 7.26 und 12.3 mit den
       Werkzeugen ansehen: In 2.25 gewinnt …Sxe4 einen Bauern, in 7.26 erscheint e8=S+, in 12.3
       gilt exf6+ als Schach (Abzug durch Schlagen en passant).
+- [ ] N2981. **Partien holen (0.3.118, E):** Einstellungen, „Partien holen“: Lichess- und
+      Chess.com-Namen eingeben. Erscheinen deine Partien in der Liste und lassen sie sich
+      auswerten? Bitte den Datenschutztext dazu lesen („Deine Daten“ und die Datenschutzseite,
+      Abschnitt „Partien holen“) und die Links darin prüfen. Es werden höchstens 50 Partien
+      geholt; ältere können dabei herausfallen.
+- [ ] N2980. **Blindschach (0.3.118, D):** Neuer Trainer „Blindschach“ (Kapitel 12, Stufe 3):
+      Felder benennen, Stellung merken (die Zeit läuft ab, „Mehr Zeit“), blind ziehen mit
+      Textfeld und Bausteinen. Der Trainerring zählt jetzt 18 Trainer.
+- [ ] N2979. **Druckansicht (0.3.118, C):** Kapitel und Taktik haben einen Knopf „Drucken“. Ist
+      die Vorschau lesbar, wird das PDF vom Handy sauber, stehen die Lösungen am Ende?
+- [ ] N2978. **Eröffnungsabweichungen (0.3.118, B):** Spiel eine Partie, in der du vom
+      Buchrepertoire abweichst. Die Auswertung zeigt die Abweichung; „Merken“ legt sie als Karte
+      in den Trainer Repertoire zur Wiederholung. Alte Speicherstände der Beta werden übernommen.
+- [ ] N2977. **Wochenrückblick (0.3.118, A):** Spiel zwei, drei Partien mit Patzern. Unter
+      „Heute“ zeigt die Wochenkarte den Reiter „Schwächen“: „in X von Y Partien“, Fundstelle,
+      „Üben“ öffnet den passenden Trainer, danach Haken „geübt“.
 - [ ] N2976. **Bild wackelt beim Laufen (0.3.117):** Lauf in Cedar Creek lange die Straße nach
       rechts, so dass die Kamera vorauseilt, und bleib dann stehen. Ruht das Bild jetzt? Ursache
       vermutlich: Der größere Abstand oben (iOS 26) lag auf einem Bruchteil eines Pixels (86,8),

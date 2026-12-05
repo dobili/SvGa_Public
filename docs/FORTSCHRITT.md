@@ -29,7 +29,10 @@ Stand: 5.12.2026, mittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Hand d
 - 0.3.115: Gegner des Tages nach dem Abspann (N2974).
 - 0.3.116: Hectors Tischsets mit fälligen Buchrätseln (F, N2975; nicht in Chessfare allein).
 - 0.3.117: Abstand oben auf ganze Pixel gerundet (Befund des Autors: Bild wackelte beim Laufen um
-  einen Pixel, N2976). In Arbeit: Nachspiel 1–3, Zweige A bis C des App-Chats.
+  einen Pixel, N2976).
+- 0.3.118: Zweige A bis E des Schach-App-Chats: Wochenrückblick „Schwächen“, Eröffnungs-
+  abweichungen als Wiederholungskarten (Speicherformat 12), Druckansicht, Trainer Blindschach,
+  Partien von Lichess und Chess.com holen (N2977 bis N2981). In Arbeit: Nachspiel 1–3.
 - Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,
   Taschenlampe, Schaukelstuhl, kurzes Geländer, Fahrrad klein).
 

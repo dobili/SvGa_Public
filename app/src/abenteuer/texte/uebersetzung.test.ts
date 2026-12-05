@@ -16,7 +16,7 @@ import { pruefeUebersetzung } from "./uebersetzung";
 
 const ORDNER = resolve(__dirname, "../../../../inhalte/abenteuer/texte");
 /** Sprachen, die vollständig sein müssen (Englisch kommt, wenn das Spiel fertig ist). */
-const FERTIGE_SPRACHEN: readonly string[] = [];
+const FERTIGE_SPRACHEN: readonly string[] = ["en"];
 
 describe("Übersetzungen der Spieltexte", () => {
   const sprachen = readdirSync(ORDNER)

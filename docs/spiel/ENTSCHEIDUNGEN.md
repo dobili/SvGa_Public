@@ -2124,3 +2124,34 @@ Durch einen Dauertest gesichert (nur Funktion, kein Urteil des Autors nötig):
 
 - Q23-1 Statisten für PixelLab: geliefert und eingebaut (PixelLab Mappe 19, Statistenrollen
   `bademeister`, `holz`, `rad`, Anglerin und Hofhelfer; Porträts in N2867).
+
+### Optionale Erweiterungen I bis M und Selbstprüfung (Autor, 5.12.2026 abends)
+
+Der Autor nickt alle optionalen Punkte ab, „sofern ihr das alleine machen könnt“:
+- I: englische Fassung des Spiels (Spieltexte `texte/en.json`, Dialoge `dialoge/en/`; die Technik
+  aus mittel-2 steht, Dokument 17). Schilder mit Schrift bleiben vorerst, wie sie sind (Regel 5
+  dort). Übersetzt wird außerhalb des Repositorys und erst vollständig übernommen.
+- J: zweiter Spielstand je Gerät. K: Sammelziele im Tagebuch. L: neues Spiel nach dem Abspann
+  (Geschichte von vorn, stärkere Gegner, Fundstücke und Karten bleiben). M: Messung auf einem
+  schwachen Handy (gedrosselte CPU, vor der Android-Veröffentlichung).
+- Selbstprüfung: Haupt-Chat (Spiel) und App-Chat (App) prüfen die Punkte der Aufgabenliste
+  selbst im Browser und melden dem Autor nur, was seine Entscheidung braucht. Geprüftes wird
+  gelöscht und hier mit „Selbst geprüft“ und Prüfweg vermerkt; Punkte, die nur er beurteilen kann,
+  bekommen „Vorgeprüft: …“.
+
+**Englische Fassung des Spiels (Erweiterung I, 0.3.122, 5.12.2026)**
+- Übersetzt sind alle Spieltexte und 81 von 84 Dialogen; die drei Dialoge von Nachspiel 4 und 5
+  (Diner, Wohnzimmer, Museum) folgen, bis dahin spielt das Spiel sie deutsch (gewollter Rückfall
+  von `ladeDialog`). Die Liste der noch deutschen Dialoge im Dauertest darf nur schrumpfen.
+- Logik bleibt gleich: Knoten, Sprünge, Variablen und Tags sind in beiden Sprachen dieselben
+  (Dauertest `pipeline/tests/test_abenteuer_englisch.py`). Ändert sich ein deutscher Dialog,
+  meldet der Test die englische Datei, bis sie nachzieht.
+- Stimmungen (`.stimmung`) bleiben deutsche Kennungen, weil sie Porträts wählen, kein Text.
+  Rückgabetexte der Ink-Funktionen (Versteck, Kartenname, Stand des Coachs) sind übersetzt, sie
+  werden nur angezeigt.
+- Namen der Varianten: „Losing Chess“ (Räuberschach) und „Fog Chess“ (Nebelschach, passt zum
+  Nebel im Bayou), überall gleich.
+- Buchverweise im Englischen: „lesson“ allein ist eine Stunde in der Spielwelt (wie „Stunde“),
+  verboten bleibt die nummerierte Lektion, „chapter“, „handbook“, „in the book“.
+- Schilder mit Schrift bleiben, wie sie sind (Namen sind ohnehin englisch, Dokument 17, Regel 5).
+

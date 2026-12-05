@@ -10,6 +10,11 @@
  * ausgedünnte Mischung für den Anfang. Jetzt wird der Anfang alle 100 ms abgefragt und der erste
  * gemessene Stand geprüft, und die Form ist doppelt so lang. Die Absenkung unter
  * Dialogzeilen prüft tonspieler.spuren.test.ts.
+ * Wackler in CI (4. und 5.12.2026, erste Messung schon ausgedünnt): Das Stück startet nicht mit dem
+ * Tipp auf die Welt, sondern sobald die Welt steht; der Ton ist seit dem Tipp auf „Spiel
+ * herunterladen“ entsperrt. Bis der Test zu messen begann (Warten auf Geräusche und Großbilder im
+ * Hintergrund, dann die Welt), vergingen in CI mehr als drei Schleifen. Jetzt hält der Test die
+ * Spuren zurück, bis er misst: Erst dann liefert die Route die Testtöne, und das Stück beginnt.
  * Der Ton läuft stumm: Chromium ohne Lautsprecher, die App braucht nur den AudioContext.
  * Unabhängig vom privaten Paket (23.11.2026): Das ausgelieferte Paketverzeichnis lässt
  * musik/spuren.json weg, damit die Testfassung nicht an der Prüfsumme der echten Datei scheitert.
@@ -91,8 +96,15 @@ test("Ortsthema in Spuren: gemeinsamer Start, Ausdünnen nach drei Schleifen, wi
       }),
     }),
   );
+  // Die Spuren kommen erst, wenn der Test misst (freigabe unten): Sonst begänne das Stück, sobald
+  // die Welt steht, und bis zur ersten Messung könnten schon drei Schleifen vorbei sein.
+  let gibSpurenFrei = (): void => undefined;
+  const freigabe = new Promise<void>((frei) => {
+    gibSpurenFrei = frei;
+  });
   // Mit privatem Paket liest Chromium die Opus-Fassung (.webm, paket/tonfassung.ts), sonst m4a.
-  await page.route(/musik\/maple-falls\.(grund|melodie|zusatz)\.(m4a|webm)$/, (r) => {
+  await page.route(/musik\/maple-falls\.(grund|melodie|zusatz)\.(m4a|webm)$/, async (r) => {
+    await freigabe;
     const spur = /\.(grund|melodie|zusatz)\.(m4a|webm)$/.exec(
       r.request().url(),
     )?.[1] as keyof typeof TOENE;
@@ -102,6 +114,9 @@ test("Ortsthema in Spuren: gemeinsamer Start, Ausdünnen nach drei Schleifen, wi
   // Eine Berührung entsperrt den Ton (wie auf dem iPhone). Nicht in die Ecke oben links: Dort liegt
   // seit 30.11.2026 der Sonnenstand über dem Spielfeld.
   await page.locator(".abenteuer-welt canvas").click({ position: { x: 200, y: 200 } });
+  // Noch spielt kein Stück in Spuren; ab jetzt laden sie, und die Messung sieht den Anfang.
+  expect((await miss(page))?.spuren ?? null).toBeNull();
+  gibSpurenFrei();
   const protokoll: string[] = [];
   const zeile = async () => {
     const m = await miss(page);

@@ -1,0 +1,312 @@
+// Ort: Capital Arena außen (Akt 4): Vorplatz mit Treppe und Fahnen, langer Sommerabend (Story-Bibel
+// 27.4 und 28).
+//
+// Szenen der Bibel (Abschnitt 29): Ankunft vom Leuchtturm (Ende von Szene 102), 103 Die Capital
+// Arena (beim ersten Betreten der Halle: Juno liest die Liga vor, Dr. Lin und Nova gehen zur
+// Turnierleitung), 109 Abschied (nach dem Finale auf der Treppe, danach zeigeAbspann()).
+// Einstiege wie in orte.json: ankunft_zu_fuss, mama, juno, weg_ghost, halle_betreten, treppe,
+// testteam (Auflösung der Wegsperren, 32_Wegsperren.md).
+//
+// Die Liga zählt Ink aus den Nadeln der acht Clubs (R22: Gold 3, Silber 2, Bronze 1; Bronze-Liga ab
+// 8, Silber ab 16, Gold ab 22 Punkten). Variablen: nadel<Ort> und ausgangCapitalArenaFinale setzt
+// die Hülle (R42), novaHilfeZugesagt crossroads-raststaette.ink; die übrigen setzt diese Datei.
+
+EXTERNAL gibFund(kennung)
+EXTERNAL zeigeAbspann()
+EXTERNAL reise(karte, ausloeser)
+
+VAR abeGetroffen = false
+VAR ausgangGhostTownFernpartie = ""
+VAR finaleBesprochen = false
+VAR rivalin = false
+VAR rivale = "Victor"
+VAR rv_er = "er"
+VAR rv_Er = "Er"
+VAR rv_ihn = "ihn"
+VAR rv_Ihn = "Ihn"
+VAR rv_ihm = "ihm"
+VAR rv_Ihm = "Ihm"
+VAR rv_sein = "sein"
+VAR rv_Sein = "Sein"
+VAR held = "Du"
+VAR nadelMapleFalls = 0
+VAR nadelCedarCreek = 0
+VAR nadelRiverton = 0
+VAR nadelIronwood = 0
+VAR nadelSiliconBay = 0
+VAR nadelPortDelacroix = 0
+VAR nadelDesertSprings = 0
+VAR nadelSummitCity = 0
+VAR ankunftCapitalArenaGesehen = false
+VAR arenaGesehen = false
+VAR ausgangCapitalArenaFinale = ""
+VAR abschiedGesehen = false
+VAR novaHilfeZugesagt = false
+VAR angesehenFahnen = false
+VAR wandererSeitenZurueck = 0
+VAR buchGeschenkt = false
+VAR wandererCapitalGetroffen = false
+// Aus capital-arena-halle.ink und weg-ghost-capital.ink (nur gelesen).
+VAR zugerratenTurm = false
+VAR wandererGetroffen = false
+// Wegsperren (32_Wegsperren.md): testteamStand setzen die Wege 2, 5 und 9 (3 = Seitenwechsel).
+VAR testteamStand = 0
+VAR testteamArenaGesehen = false
+
+=== function ligapunkte() ===
+~ return nadelMapleFalls + nadelCedarCreek + nadelRiverton + nadelIronwood + nadelSiliconBay + nadelPortDelacroix + nadelDesertSprings + nadelSummitCity
+
+=== function finaleGespielt() ===
+~ return ausgangCapitalArenaFinale != "" and ausgangCapitalArenaFinale != "abgebrochen"
+
+// ---------------------------------------------------------------- Ankunft und Wege
+
+=== ankunft_zu_fuss ===
+{ankunftCapitalArenaGesehen:
+    The path from the lake ends at the forecourt of the Capital Arena. #sprecher:erzaehler #schwenk:ca7Arena
+    -> END
+}
+{not abeGetroffen:
+    The man by the tower has a board. Let's stay a moment. #sprecher:ambrose #stimmung:laechelt
+    -> END
+}
+~ ankunftCapitalArenaGesehen = true
+// Szenenbild (29.11.2026): die Nacht im Hotel mit Blick auf die Arena, am Morgen wieder der Vorplatz.
+That evening you drive into the capital and sleep in a hotel whose window looks out on the arena. #sprecher:erzaehler #pause:2 #uhr:abend #szenenbild:hotelArena
+In the morning you're standing in front of it. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
+// Roman Kapitel 60: die Arena als weiße Muschel, die Busse aller Städte, alle auf der Treppe.
+* [Look]
+- The arena is round and white, with a roof like a seashell. Above the entrance hangs the banner with eight faces. #sprecher:erzaehler #musik:arena #schwenk:ca7Arena
+Yours still has ketchup on the chin. #sprecher:erzaehler
+Buses are parked on the square. The gray one with the rust spots. #sprecher:erzaehler
+A minibus with “RIVERTON” spelled out in tape. #sprecher:erzaehler
+A turquoise truck with steam rising from it. A pickup with a toothpick hanging from the rearview mirror. #sprecher:erzaehler
+They all came. #sprecher:mutter #stimmung:ueberrascht
+* [Look at the steps]
+- Coach Delgado is counting heads. Mrs. Okafor, very upright, next to Mr. Boateng in his best hat. #sprecher:erzaehler #schwenk:held
+Slick on the railing, with three kids. #sprecher:erzaehler
+Big Joe takes up two steps by himself. Dr. Lin without her lab coat. #sprecher:erzaehler
+Miss Odile, Remy, Lou. Mira on Tomás's shoulders – Dot in hair curlers. #sprecher:erzaehler
+Ward stands a little apart and studies everything as if it were a position. #sprecher:erzaehler
+Eight clubs. Eight pins on your jacket, and each one has a face. #sprecher:erzaehler #pause
+This is going in the journal. I brought two. #sprecher:juno #stimmung:froh
+One for the pins, one for the faces. #sprecher:juno #stimmung:froh
+-> END
+
+=== weg_ghost ===
+The path leads back to the lighthouse and on to Ghost Town. #sprecher:erzaehler
+-> END
+
+// ---------------------------------------------------------------- Die Capital Arena (Szene 103)
+
+=== halle_betreten ===
+{arenaGesehen:
+    You go through the glass door into the hall. #sprecher:erzaehler
+    -> END
+}
+-> arena_ankunft
+
+=== arena_ankunft ===
+~ arenaGesehen = true
+Inside it is cool and echoing. Stands in a circle, spotlights, tables in long rows. #sprecher:erzaehler #musik:aus
+Games nobody is playing run across the walls. #sprecher:erzaehler
+Sixteen points for Silver, twenty-two for Gold. You have … {ligapunkte()}. #sprecher:juno #stimmung:neutral
+{
+- ligapunkte() >= 22:
+    Gold League. And I couldn't care less. #sprecher:juno #stimmung:froh
+- ligapunkte() >= 16:
+    You're playing in the Silver League. And I couldn't care less. #sprecher:juno #stimmung:froh
+- else:
+    Bronze League. You're in, and I couldn't care less about anything else. #sprecher:juno #stimmung:froh
+}
+At the tournament desk stand Dr. Lin with a folder and a girl in a sweater that's too big for her. #sprecher:erzaehler
+Nova turns around. She sees you from across the whole hall and nods – once. #sprecher:erzaehler #pause
+The tournament director holds a list above her head. Anyone playing checks in with her; the first round starts soon. #sprecher:erzaehler
+~ gibFund("teilnehmerausweis")
+* [Pin on your player badge]
+- Today there's calm at the board. And today people play honestly. #sprecher:ambrose #stimmung:froh
+It's been a long time since I could say that about a tournament. #sprecher:ambrose #stimmung:froh
+* [“Were you ever at one like this?”]
+- Three hundred people in a hall in New York. I thought it was enormous. #sprecher:ambrose #stimmung:laechelt
+This is three thousand. And not a single one is smoking. #sprecher:ambrose #stimmung:lacht
+-> END
+
+// ---------------------------------------------------------------- Mama und Juno
+
+=== mama ===
+{
+- finaleGespielt():
+    I'm so proud of you, {held}. {ausgangCapitalArenaFinale == "sieg":Not because of the title. }Because of everything. #sprecher:mutter #stimmung:froh
+- arenaGesehen:
+    I've got coffee for everyone. And sandwiches. #sprecher:mutter #stimmung:laechelt
+    And a band-aid, in case you bump yourself on the board. #sprecher:mutter #stimmung:laechelt
+- else:
+    Go on in. I'll wait here with Juno for the others. #sprecher:mutter #stimmung:laechelt
+}
+-> END
+
+=== juno ===
+{
+- finaleGespielt():
+    I wrote everything in the journal. With glitter, a whole lot this time. #sprecher:juno #stimmung:froh
+- else:
+    {~I'm counting your points, out loud. So everyone hears.|Slick gave me an autograph. On my hand.|If you win, I'll jump up and down. If you don't, I'll jump up and down anyway.} #sprecher:juno #stimmung:froh
+}
+-> END
+
+// Anwesenheit (28.11.2026): Die acht Clubs stehen auf der Treppe, bis {held} die Halle betritt
+// (orte.json, capitalArena.<name>Treppe, wenn nicht arenaGesehen).
+=== treppe_gaeste ===
+{~They wave at you. Inside, it's about to start.|Someone pats you on the shoulder. In you go.|On the steps everyone shifts over a little so you can get through.} #sprecher:erzaehler
+-> END
+
+// ---------------------------------------------------------------- Abschied (Szene 109)
+
+=== treppe ===
+{
+- not finaleGespielt():
+    The wide steps in front of the arena. People say there'll be a celebration here tonight. #sprecher:erzaehler
+    -> END
+- not finaleBesprochen:
+    Inside, someone calls your name. {rivale}. #sprecher:erzaehler
+    -> END
+- abschiedGesehen:
+    It has grown quiet on the steps in front of the arena. The flags cast long shadows. #sprecher:erzaehler
+    -> END
+}
+-> abschied
+
+=== abschied ===
+// Roman Kapitel 66: Ambrose sitzt zum fünften Mal auf einer Treppe. Alle drei Wahlen der Bibel
+// kommen nacheinander. Danach Abspann und Reise auf den Dachboden (Epilog in
+// maple-falls-dachboden.epilog). Klang: abschied.treppe, abschied, ambrose.nichtSpaeter.
+// abschiedGesehen setzt erst abschied_ende: Die App sichert die Variablen bei jedem neuen Knoten,
+// Abspann und Reise kommen aber erst am Ende des Gesprächs. Wer mitten im Abschied die App schloss,
+// fand danach nur noch „Auf der Treppe … still geworden“, ohne Abspann und Epilog (schwacher
+// Spieler im Spieler-Durchlauf, 19.11.2026). So beginnt der Abschied nach dem Neuladen von vorn.
+The evening is long and golden. Kids from eight towns are running around between the flagpoles. #sprecher:erzaehler #musik:abschied.treppe
+You sit down on the steps, right at the top. #sprecher:erzaehler
+You lay the old board on the step and set out the pieces from Juno's travel board on it. The final position of the correspondence game, just as it stood in the saloon. #sprecher:erzaehler
+He sits beside you, hands on his knees. You can see the flags through him. #sprecher:erzaehler
+* [“Did you see it?”]
+- Every move. I stood by the wall and bit my tongue. #sprecher:ambrose #stimmung:laechelt
+The grandmaster looked at me as if she knew. #sprecher:ambrose #stimmung:laechelt
+I wished you would notice it. That you would play like that afterwards, I didn't dare to wish. #sprecher:ambrose #stimmung:laechelt
+* [“Was it right?”]
+- I don't know. I didn't calculate it. #sprecher:ambrose #stimmung:lacht
+I didn't want to. #sprecher:ambrose #stimmung:lacht
+Down below, {rivale} and Graham Hale walk side by side, the score sheet between them, each holding one corner. There is no pen in the father's hand. #sprecher:erzaehler
+-> abschied_rede
+
+=== abschied_rede ===
+I have to tell you something. Listen, I'll only say it once. #sprecher:ambrose #stimmung:nachdenklich
+I wanted a flawless game. I didn't get one. #sprecher:ambrose #stimmung:nachdenklich
+{
+- ausgangGhostTownFernpartie == "sieg":
+    You won the correspondence game for us, with a mistake in it. I cheered, with no dignity at all. #sprecher:ambrose #stimmung:froh
+- ausgangGhostTownFernpartie == "remis":
+    The correspondence game is a draw, with a mistake in it. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    The correspondence game had a mistake in it. #sprecher:ambrose #stimmung:nachdenklich
+}
+Until move twenty, the semifinal was a shipwreck. #sprecher:ambrose #stimmung:nachdenklich
+* [“I'm sorry.”]
+- Hush. I'm not finished yet. #sprecher:ambrose #stimmung:froh #musik:abschied
+I got something better. #sprecher:ambrose #stimmung:froh
+* [Listen]
+- A teacher who quit her job. A girl who gives back two titles. {ausgangCapitalArenaFinale == "sieg":{rivalin:A girl who runs off for joy because she lost.|A boy who runs off for joy because he lost.}|{rivalin:A girl who runs to her father with a sheet of paper.|A boy who runs to his father with a sheet of paper.}} #sprecher:ambrose #stimmung:laechelt
+People who fight. Who make mistakes, and grow. #sprecher:ambrose #stimmung:laechelt #pause:2
+That is what's beautiful about this game. Not the moves. #sprecher:ambrose #stimmung:laechelt
+The moves were never the beautiful part. #sprecher:ambrose #stimmung:laechelt
+You showed me that. A child who holds a king like a soup spoon. #sprecher:ambrose #stimmung:lacht
+* [“Thank you.”]
+- What for? #sprecher:ambrose #stimmung:ueberrascht
+* {zugerratenTurm} [“For ‘What's hanging?’ and for the rook today.”]
+* {not zugerratenTurm} [“For ‘What's hanging?’ and for today.”]
+- That was the least of it. Everyone knows that. #sprecher:ambrose #stimmung:lacht
+-> abschied_verbeugung
+
+=== abschied_verbeugung ===
+The sun is low. He is so transparent now that you're no longer sure you can see him. #sprecher:erzaehler
+* [“I'm going to miss you.”]
+- I should hope so. I was a footnote long enough. #sprecher:ambrose #stimmung:laechelt
+I'd like to be missed by at least one person. #sprecher:ambrose #stimmung:laechelt
+And I'll miss you. Wherever one does that, where I'm going. #sprecher:ambrose #stimmung:nachdenklich
+He stands up and makes a small, stiff bow. Like on the first day. #sprecher:erzaehler
+Ambrose Whitlock, at your service. It has been an honor, {held}. #sprecher:ambrose #stimmung:laechelt
+* [“Later?”]
+- He looks at you. #sprecher:erzaehler #musik:aus #pause:2
+Then he laughs, loudly, from deep down. The laugh from the jetty and from the garage. #sprecher:erzaehler
+No. Not later, not this one time. #sprecher:ambrose #stimmung:lacht #musik:ambrose.nichtSpaeter
+-> abschied_ende
+
+=== abschied_ende ===
+~ abschiedGesehen = true
+The light changes, the way it does when a cloud moves on. You are standing alone on the steps. #sprecher:erzaehler #pause:3
+On the step lies a board of old wood, the final position on it. Letters burned into the edge. #sprecher:erzaehler
+The wood is warm from the sun. #sprecher:erzaehler
+Someone sits down next to you. Juno, with two journals on her lap. #sprecher:erzaehler
+The top one is open, at the page with the glitter border. #sprecher:erzaehler
+She holds out the pen. You think for a long time. #sprecher:erzaehler
+Then you write, in your own handwriting: He has arrived. #sprecher:erzaehler #pause:2
+~ zeigeAbspann()
+~ reise("mapleFalls.dachboden", "treppe")
+-> END
+
+// ---------------------------------------------------------------- Ansehen (Runde 6)
+
+=== fahnen ===
+{angesehenFahnen:
+    The flags snap in the wind. On each one a king, black on white. #sprecher:erzaehler
+    -> END
+}
+~ angesehenFahnen = true
+Two flags in front of the grand staircase, each with a king and the year of the first national championship. The pole is freshly painted. #sprecher:erzaehler
+-> END
+
+// ---------------------------------------------------------------- Der Wanderer (Buchseiten, 15, 1.2)
+// Nach dem Finale schenkt er {held} die gebundene Sammlung alter Schachblätter („Sammlung des
+// Wanderers“, Dokument 15, Teil J), wenn alle dreizehn Blätter zurück sind
+// (wandererSeitenZurueck setzt weg-ghost-capital.ink).
+
+=== wanderer ===
+{
+- buchGeschenkt:
+    {~I keep collecting. The wind helps me, whether I like it or not.|When you're stuck: walk a little. Most things come to you on the way.|I'm walking home now. Without wind, I hope.} #sprecher:wanderer #stimmung:laechelt
+- finaleGespielt() and wandererSeitenZurueck >= 13:
+    -> wanderer_buch
+- wandererSeitenZurueck >= 13:
+    All thirteen sheets are at the bookbinder's. Play your final, then we'll meet here. #sprecher:wanderer #stimmung:laechelt
+- else:
+    ~ wandererCapitalGetroffen = true
+    {not wandererGetroffen: A man with a yellow backpack is standing at the edge of the square. He collects old sheets with chess positions, he says, and the wind took thirteen of them. #sprecher:erzaehler}
+    The bookbinder is just around the corner. But without the missing sheets I don't want to go in. #sprecher:wanderer #stimmung:nachdenklich
+}
+-> END
+
+=== wanderer_buch ===
+~ buchGeschenkt = true
+The man with the yellow backpack is holding a bundle of old sheets, freshly bound in a linen cover. #sprecher:erzaehler
+For you. Thirteen sheets were missing, and you've held every one of them in your hands. #sprecher:wanderer #stimmung:laechelt
+~ gibFund("buchVonGrundAuf")
+{not abschiedGesehen:
+    Positions that someone kept. I know that feeling. #sprecher:ambrose #stimmung:froh
+}
+-> END
+
+
+// ---------------------------------------------------------------- Das Testteam vor der Arena
+
+// Auflösung der Wegsperren S15 bis S17 (32_Wegsperren.md, Abschnitt 3): Die drei stehen nur hier,
+// wenn sie am Viehgitter die Seite gewechselt haben (orte.json, wenn: testteamStand >= 3).
+// Szene 105 (Aussage von Dr. Lin) bleibt, wie sie ist.
+=== testteam ===
+{testteamArenaGesehen:
+    {~We're sitting right at the top. You can see every board from there.|The lemonade here is better than any voucher.} #sprecher:benji #stimmung:lacht
+    -> END
+}
+~ testteamArenaGesehen = true
+At the lemonade stand are three people you know. No vests, no tablets. #sprecher:erzaehler
+Dr. Lin has our logs. Twenty thousand games, all ours, none by ZERO. #sprecher:zoe #stimmung:laechelt
+She says that carries weight. #sprecher:imani #stimmung:nachdenklich
+-> END

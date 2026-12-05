@@ -1,0 +1,616 @@
+// Ort: Hauptstraße von Maple Falls (Akt 1). Figuren: Juno, Lily.
+//
+// Szenen der Story-Bibel (docs/spiel/05_Story_Bibel.md, Abschnitt 4): 5 Erster Schultag, erster
+// Teil (Juno an der Bushaltestelle, akt1.ersterSchultag), 8 Lilys Springer (Hilfe-Quest
+// mapleFalls.lilysSpringer). Einstiege: „juno“ und „lily“; beide verzweigen nach dem Spielstand.
+// Einstieg „schultuer“ (Übergang „schule“ in orte.json): Wer Juno noch nicht kennt, trifft sie dort
+// von selbst, bevor er die Schule betritt; im Clubraum gilt sie als bekannt („Juno, wen bringst du
+// mir da?“, maple-falls-clubraum.coach_erstes_treffen).
+// springerLilyBestanden setzt die Hülle nach der Aufgabenrunde mapleFalls.springerLily
+// (regeln/dialogvariablen.ts). Belohnungen stehen in quests.json.
+//
+// Neu nach dem Roman zu Akt 1 (docs/spiel/roman/akt1_teil2.md, Kapitel 5) und dem Ortsblatt
+// (docs/spiel/20_Ortsblaetter.md, kleine Geschichten): Mrs. Calloway, die Nachbarin. Stufe A ist ein
+// Pflichtgespräch auf dem Weg zur Haltestelle; es läuft vor dem ersten Gespräch mit Juno: Sie ruft
+// den Helden an, sobald er nach der ersten Nacht vor die Haustür tritt (Einstieg „eingang“, Feld
+// „eingang“ der Karte in orte.json; Befund des Autors 28.11.2026, siehe calloway_ruft). Die Stufen
+// B bis D (Einstieg „calloway“) brauchen eine Figur auf der Birch Lane und je Stufe ein sichtbares
+// Ding (zweiter Stuhl, Kartenspiel, Tischchen mit Brett); das folgt mit den Karten.
+// Ebenso Carla Martínez, Junos ältere Schwester (Einstieg „carla“, Stufen A bis D), die drei Jahre im
+// Team war und aufgehört hat; Stufe C steht vor dem Fenster des Clubraums, Stufe D im Clubraum.
+
+EXTERNAL beginneAufgaben(runde)
+EXTERNAL reise(karte, ausloeser)
+EXTERNAL beginnePartie(begegnung)
+EXTERNAL gibFund(fund)
+EXTERNAL schreibeTagebuch(name)
+
+VAR fahrradErhalten = false
+// Nach dem Abspann, Abenteuer 1 „Was hängt?“ (lily_nachspiel): epilogGesehen setzt
+// maple-falls-dachboden.ink, die übrigen die Hülle (Runde, Duell) und diese Datei.
+VAR epilogGesehen = false
+VAR wasHaengtBegonnen = false
+VAR wasHaengtFertig = false
+VAR mapleFallsLilyLektionBestanden = false
+VAR ausgangMapleFallsCaleb = ""
+VAR ankunftIronwoodGesehen = false
+VAR verbotGesehen = false
+VAR junoFahrradGesehen = false
+VAR ausgangMapleFallsClubkampf = ""
+VAR junoAnDerSchultuer = false
+VAR nadelRiverton = 0
+VAR einladungGesehen = false
+VAR ausgangMapleFallsErsteLektion = ""
+VAR junoGetroffen = false
+VAR clubBeigetreten = false
+VAR lilyGetroffen = false
+VAR lilyGeholfen = false
+VAR springerLilyBestanden = false
+VAR nadelMapleFalls = 0
+VAR held = "Du"
+VAR callowayGetroffen = false
+VAR endeAkt1Gesehen = false
+VAR nadelIronwood = 0
+// Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
+// (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
+VAR abschiedGesehen = false
+// Einleitung (Wunsch des Autors, 19.11.2026): läuft beim ersten Betreten von selbst (orte.json,
+// Feld „eingang“ der Karte mapleFalls.aussen), solange das Brett noch nicht berührt ist.
+VAR einleitungGesehen = false
+VAR brettBeruehrt = false
+// Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
+VAR angesprochen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR ablauf = "szene"
+VAR tageszeit = "tag"
+
+=== juno ===
+// Alte Spielstände (vor der Schultür, 17.11.2026): Wer schon im Club ist, kennt Juno von dort; das
+// erste Treffen läuft dann nicht mehr nach, auch nicht nach dem Finale.
+{clubBeigetreten:
+    ~ junoGetroffen = true
+}
+// Wer Juno anspricht, redet mit Juno (Befund des Autors 28.11.2026): Mrs. Calloway kommt vorher
+// über den Eingang der Karte (calloway_ruft); wer sie trotzdem nicht getroffen hat, findet sie
+// später auf ihrer Veranda (Einstieg „calloway“, Stufe A).
+{
+- not junoGetroffen and ausgangMapleFallsErsteLektion != "" and ausgangMapleFallsErsteLektion != "abgebrochen": -> juno_trifft
+- not junoGetroffen: -> juno_frueh
+- not clubBeigetreten: -> juno_zum_club
+- verbotGesehen and not ankunftIronwoodGesehen: -> juno_fahrrad
+- else: -> juno_alltag
+}
+
+=== juno_frueh ===
+A girl with a notebook full of stickers waves at you, but her bus is just pulling in. #sprecher:erzaehler
+Morning! I'll explain everything tomorrow! #sprecher:juno #stimmung:froh
+-> END
+
+=== juno_trifft ===
+// Szene 5 nach dem Roman, Kapitel 5, und der Dialogprüfung (VM27 bis VM29). Stimmung: fremd,
+// dann überrumpelt. Juno redet schnell; das Brett steckt im Rucksack.
+~ junoGetroffen = true
+{angesprochen:A girl with two braids comes over to you from the bus stop, a notebook held shut with a rubber band under her arm. Her whole face lights up.|At the bus stop stands a girl with two braids and a notebook held shut with a rubber band. Her whole face lights up.} #sprecher:erzaehler
+You're the kid from the Whitlock house! #sprecher:juno #stimmung:froh
+Juno Martínez. Two houses down, the yellow one. #sprecher:juno #stimmung:laechelt
+Everyone's talking about you. #sprecher:juno #stimmung:laechelt
+Mrs. Whitlock had seventeen cats, people say. It was three. #sprecher:juno #stimmung:lacht
+She sees the corner of the board sticking out of your backpack. #sprecher:erzaehler
+* [“I found it in the attic.”]
+    A real old chessboard? That's just like in a movie! #sprecher:juno #stimmung:ueberrascht
+* [“It's just an old board.”]
+    Just? It's a sign! #sprecher:juno #stimmung:laechelt
+- We need a fourth board, and I need someone to talk to. Do you play chess? #sprecher:juno #stimmung:laechelt
+Say yes. #sprecher:juno #stimmung:laechelt
+* [“A little.”]
+    A little is enough! I only play a little too – I mostly lose. #sprecher:juno #stimmung:froh
+* [“I barely know how to play.”]
+    Me neither. I mostly lose. #sprecher:juno #stimmung:laechelt
+    I don't mind. #sprecher:juno #stimmung:laechelt
+- She taps the notebook. #sprecher:erzaehler
+This is the club journal. Everything goes in here. #sprecher:juno #stimmung:laechelt
+You're going in too. How do you spell your name? #sprecher:juno #stimmung:laechelt
+{junoAnDerSchultuer:Room 12, ground floor. Come on, I'll take you.|After school, Room 12, ground floor. No excuses.} #sprecher:juno #stimmung:laechelt
+{not abschiedGesehen:
+    A young lady with a journal and glitter. She will drag you everywhere. #sprecher:ambrose #stimmung:laechelt
+}
+-> END
+
+// Die Schultür (Übergang „schule“, wenn: junoGetroffen oder clubBeigetreten). Warum: Das Treffen an
+// der Haltestelle war überspringbar; ein Prüfspieler kam ohne es in den Club und bis ins Finale, die
+// Szene lief dann danach (Bericht ambrose_danach_17-11, Nebenbefunde). Die Haltestelle liegt gleich
+// neben der Schule; Juno ruft, die Szene läuft von selbst, danach geht die Tür auf. Die App fragt
+// `wenn` nach dem Dialog mit den neuen Variablen (oberwelt/useDialogende.ts).
+=== schultuer ===
+{junoGetroffen or clubBeigetreten: -> END}
+// Wunsch des Autors (28.11.2026): Juno kommt herüber, die Kamera zeigt zuerst, wer ruft.
+Your hand is already on the school door when someone calls out from the bus stop next door. #sprecher:erzaehler #schwenk:juno
+You turn around. #sprecher:erzaehler #schwenk:held #gehe:juno>held
+~ junoAnDerSchultuer = true
+~ angesprochen = true
+-> juno_trifft
+
+// Aufbruch nach Ironwood (vorher im Wohnzimmer, Anwesenheit 25.11.2026): Juno wartet mit dem Rad
+// vor der Haustür. Spieltest 2 (17.11.2026): Die Reise bringt {held} an den Anfang des Kanalwegs.
+=== juno_fahrrad ===
+// Szenenbild (30.11.2026): Junos grünes Rad im Zug nach Riverton; die Karte beginnt dort am Kanalweg.
+{junoFahrradGesehen:
+    The bike's ready. The train won't wait. #sprecher:juno #stimmung:laechelt
+- else:
+    ~ junoFahrradGesehen = true
+    // Lektorat 1.12.2026: ohne Albescus Geschenk (Nebenquest) ein geliehenes Rad, sonst {held}s eigenes.
+    Juno is already sitting on the rack of {fahrradErhalten:your green bike, one hand on the butterfly bell|a green bike she borrowed from the neighbor}. #sprecher:erzaehler #klang:fahrradklingel
+    I'm not even asking. I'm just coming along. #sprecher:juno #stimmung:froh
+    The train takes us as far as Riverton, bikes are allowed. From there it's along the canal all the way to Ironwood. #sprecher:juno #stimmung:froh
+}
+* [Ride to Riverton with Juno]
+    On the train the green bike leans against the door. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+    ~ reise("riverton.aussen", "kanalweg")
+    -> END
+* [Not yet]
+    I'll wait. So will the bike. #sprecher:juno #stimmung:laechelt
+    -> END
+
+=== juno_zum_club ===
+Room 12, ground floor! Coach Delgado doesn't bite – mostly. #sprecher:juno #stimmung:lacht
+-> END
+
+// Lektorat Akt 2 (17.11.2026): Juno reist mit; zu Hause redet sie über den Stand der Reise.
+=== function junoStand() ===
+{
+- einladungGesehen:
+    ~ return "Silicon Bay! I already cleared a page in the journal. With a glitter border."
+- nadelIronwood > 0:
+    ~ return "Four pins in the journal. And a photo of your mom. With glitter, this time yes."
+// Lektorat 20.11.2026: Junos „Ich warte. Das Rad auch.“ (juno_fahrrad) greift sie hier auf.
+- verbotGesehen and not ankunftIronwoodGesehen:
+    ~ return "The bike's still outside your door. Train to Riverton, then along the canal."
+- nadelRiverton > 0:
+    ~ return "Riverton has seven pages in the journal. One of them is just rain."
+- endeAkt1Gesehen:
+    ~ return "Cedar Creek got four pages in the journal. And a grease stain from the cookies."
+- else:
+    ~ return "Cedar Creek on Saturday! I'm packing cookies. For the nerves."
+}
+
+=== juno_alltag ===
+{nadelMapleFalls > 0:
+    {~The club pin is already in the journal. With glitter, like I promised.|{junoStand()}}  #sprecher:juno #stimmung:froh
+- else:
+    {~I lost my rook, again. It was so young.|The club journal has a page for you now. Still empty, for now!|Sam shows off, but he doesn't mean it. Mostly.} #sprecher:juno #stimmung:lacht
+}
+-> END
+
+=== lily ===
+{not amplatz: -> lily_unterwegs}
+{epilogGesehen and lilyGeholfen: -> lily_nachspiel}
+{
+- not lilyGetroffen: -> lily_fragt
+- springerLilyBestanden and not lilyGeholfen: -> lily_danke
+- lilyGeholfen: -> lily_alltag
+- else: -> lily_wartet
+}
+
+=== lily_fragt ===
+// Szene 8 nach dem Roman, Kapitel 6, und der Dialogprüfung (VM43 bis VM47).
+~ lilyGetroffen = true
+A little girl is sitting on the curb. On the sidewalk, a chessboard drawn in chalk, crooked, nine squares in a row – and on it a plastic horse. #sprecher:erzaehler
+Can you play chess? My cousin says girls can't do the horse. #sprecher:lily #stimmung:nachdenklich
+The horse just hops anywheres, right? #sprecher:lily #stimmung:nachdenklich
+* [“I'll show you.”]
+    -> lily_lektion
+* [“In a minute, I've got something to do first.”]
+    Okay. But don't forget! #sprecher:lily #stimmung:laechelt
+    -> END
+
+=== lily_wartet ===
+Will you show me the horse now? The knight, I mean. #sprecher:lily #stimmung:laechelt
+* [“Let's go.”]
+    -> lily_lektion
+* [“Not yet.”]
+    I'll wait here. I'm good at waiting. #sprecher:lily #stimmung:laechelt
+    -> END
+
+=== lily_lektion ===
+// Nach dem Abschied (abschiedGesehen) fordert Ambrose nicht mehr auf: {held} setzt sich gleich zu Lily.
+{abschiedGesehen: -> erklaeren}
+Explain it to her. #sprecher:ambrose #stimmung:laechelt
+* [“You'd do it better.”]
+    She cannot hear me. And even if she could. #sprecher:ambrose #stimmung:nachdenklich
+    Teach her. Then you will know whether you understand it. #sprecher:ambrose #stimmung:laechelt
+* [Sit down next to her on the curb]
+    Good. Then you will soon know whether you understand it. #sprecher:ambrose #stimmung:laechelt
+-
+-> erklaeren
+
+= erklaeren
+You put the knight on her board and trace with your finger: two squares straight ahead, one to the side. Like an L. #sprecher:erzaehler
+Then you let it jump over a pawn. Only the knight may do that. #sprecher:erzaehler
+* [“And it always lands on the other color.”]
+- Lily looks at you as if you had told her a secret. #sprecher:erzaehler
+With her chalk you draw two crosses on the sidewalk and place the knight so it reaches both. #sprecher:erzaehler
+* [“Now it attacks two at once. That's called a fork.”]
+- Two at once? Then only one can run away! #sprecher:lily #stimmung:froh
+Again! Show me where it catches two! #sprecher:lily #stimmung:froh
+~ beginneAufgaben("mapleFalls.springerLily")
+-> END
+
+=== lily_danke ===
+~ lilyGeholfen = true
+An L! Always onto the other color! #sprecher:lily #stimmung:froh #klang:aha
+And two at once, that's the fork! #sprecher:lily #stimmung:froh #brett:springergabel
+She makes the plastic horse hop along the whole sidewalk, all the way to the corner. #sprecher:erzaehler
+{not abschiedGesehen:
+    Ambrose says nothing. But he watches her go. #sprecher:erzaehler #pause:2
+}
+-> END
+
+=== lily_alltag ===
+{~I showed my cousin a fork with the knight! He was mad.|The knight is my favorite animal. It really is.} #sprecher:lily #stimmung:froh
+-> END
+
+// ---------------------------------------------------------------- Mrs. Calloway
+
+// Stufe A (Ankunft), Pflicht vor Juno: Sie spricht von Margaret Whitlock in der Gegenwart.
+// Stimmung: fremd, dann überrumpelt. Klang: Die Musik nimmt sich zurück, Vögel und Wasserfall.
+// Befund des Autors (28.11.2026): Bisher lief Stufe A, wenn man Juno ansprach; es redete dann
+// Mrs. Calloway statt Juno. Jetzt ruft sie den Helden von ihrer Veranda gegenüber an, sobald er nach
+// der ersten Nacht vor die Haustür tritt (Eingang der Karte, orte.json). Sie bleibt sitzen, der
+// Held bleibt stehen; die Kamera fährt zu ihr (#schwenk) und am Ende zurück. Danach weist sie auf
+// die Haltestelle, wo Juno wartet (nächstes Ziel).
+=== calloway_ruft ===
+~ angesprochen = true
+-> calloway_a ->
+~ angesprochen = false
+Over at the bus stop, someone waves to you. #sprecher:erzaehler #schwenk:mfBushaltestelle
+-> END
+
+=== calloway ===
+{not amplatz: -> calloway_unterwegs}
+{
+- nadelIronwood > 0: -> calloway_d
+- endeAkt1Gesehen: -> calloway_c
+- nadelMapleFalls > 0: -> calloway_b
+- callowayGetroffen: -> calloway_a_wieder
+- else: -> calloway_a -> END
+}
+
+=== calloway_a ===
+~ callowayGetroffen = true
+{angesprochen:You've barely stepped out the door when someone calls from across the street. An old woman is sitting on her porch. She has two chairs.|Across the street an old woman sits on her porch. She has two chairs.} #sprecher:erzaehler #musik:aus #schwenk:calloway
+No one is sitting in the second one. #sprecher:erzaehler
+{angesprochen:Child! Yes, you. You're {held}. I'm Eunice Calloway.|You're {held}. I'm Eunice Calloway.} #sprecher:calloway #stimmung:laechelt
+I've lived here since sixty-four. #sprecher:calloway #stimmung:laechelt
+I watched you all carry the boxes. All at once. #sprecher:calloway #stimmung:nachdenklich
+That's bad for the back. #sprecher:calloway #stimmung:nachdenklich
+* [{tageszeit == "morgen": “Good morning, Mrs. Calloway.”|“Good afternoon, Mrs. Calloway.”}]
+* [“It was only a few boxes.”]
+    Twenty-one. I counted. #sprecher:calloway #stimmung:laechelt
+- Margaret never carries more than one. She says there's time. #sprecher:calloway #stimmung:laechelt
+Every Sunday she plays chess. Against people she has never seen. #sprecher:calloway #stimmung:laechelt
+By mail. One move, one stamp. #sprecher:calloway #stimmung:laechelt
+She says “plays”. Not “played”. #sprecher:erzaehler #pause
+Nobody ever opened the boxes in the attic. Not even her. #sprecher:calloway #stimmung:nachdenklich
+Then she blinks, as if coming back from far away, and smiles. #sprecher:erzaehler
+You'll be late for school, child. #sprecher:calloway #stimmung:froh
+// Roman: Ambrose schweigt, bis sie außer Hörweite sind.
+{not abschiedGesehen:
+    Ambrose stays silent until you are out of earshot. #sprecher:erzaehler #pause:3 #schwenk:held
+    By mail. For sixty years. #sprecher:ambrose #stimmung:still
+    At my table. #sprecher:ambrose #stimmung:still #musik:karte
+}
+->->
+
+=== calloway_a_wieder ===
+{~Margaret says there's time, and she's right. You always have more than you think.|Two boxes at once, at most. Remember that.|The mail comes late here on Sundays. Margaret waits at the window anyway.} #sprecher:calloway #stimmung:laechelt
+-> END
+
+// Stufe B (nach der Clubnadel): Auf dem leeren Stuhl liegt ein Kartenspiel.
+=== calloway_b ===
+There's a deck of cards on the second chair now. Mrs. Calloway shuffles it without looking. #sprecher:erzaehler
+I hear you took a pin off the teacher. #sprecher:calloway #stimmung:laechelt
+* [“It was close.”]
+    Close is good. Close means both sides tried. #sprecher:calloway #stimmung:laechelt
+* [“I counted.”]
+    Margaret would like that. She even counts the stamps. #sprecher:calloway #stimmung:laechelt
+- Margaret would like you. She likes people who know how to lose. #sprecher:calloway #stimmung:froh
+People who know how to lose. Then she would not have liked me. #sprecher:ambrose #stimmung:lacht
+-> END
+
+// Stufe C (nach Akt 1): Owen Fisk sitzt auf dem zweiten Stuhl und lernt Karten. Sie spricht von
+// Margaret zum ersten Mal in der Vergangenheit.
+=== calloway_c ===
+On the second chair sits a boy in a bike helmet, holding five cards like a fan. Owen Fisk from across the street. #sprecher:erzaehler
+I'm teaching him rummy. He's teaching me how to turn up the volume on a phone. #sprecher:calloway #stimmung:froh
+Margaret never played cards. She thought cards were luck, and luck was too loud for her. #sprecher:calloway #stimmung:nachdenklich
+She says “played”. Not “plays” anymore. #sprecher:erzaehler #pause
+* [“You miss her.”]
+    Every Sunday. But at least the chair isn't empty anymore. #sprecher:calloway #stimmung:laechelt
+* [“Owen, you're holding the cards backwards.”]
+    Owen turns the cards around. Mrs. Calloway laughs so loudly that a pigeon flies up. #sprecher:erzaehler
+- -> END
+
+// Stufe D (nach Akt 2): ein kleiner Tisch zwischen den Stühlen, darauf ein Schachbrett. Sie lernt
+// es von Owen. Endet warm.
+=== calloway_d ===
+Between the two chairs stands a small table with a chessboard on it. Owen, the boy from across the street, is explaining. #sprecher:erzaehler
+Mrs. Calloway frowns. #sprecher:erzaehler
+The knight, the boy says, always jumps onto the other color. Is that true? #sprecher:calloway #stimmung:nachdenklich #brett:springerfarbe
+* [“That's true. Always.”]
+    {lilyGeholfen:
+        Then he got it from Lily. And Lily got it from you. #sprecher:calloway #stimmung:froh
+        That's how it goes around here. #sprecher:calloway #stimmung:froh
+    - else:
+        Then he got it from Lily next door. She knows everything about horses. #sprecher:calloway #stimmung:froh
+    }
+* [“Who taught him that?”]
+    {lilyGeholfen:Lily next door. And she says she got it from you.|Lily next door. She knows everything about horses.} #sprecher:calloway #stimmung:froh
+- Since sixty-four I've lived next to a chessboard. Now I'm starting. #sprecher:calloway #stimmung:laechelt
+Margaret would have laughed. She laughed a lot. #sprecher:calloway #stimmung:laechelt
+Hardly anyone knows that. #sprecher:calloway #stimmung:laechelt
+{not abschiedGesehen:
+    I did not know that. #sprecher:ambrose #stimmung:still
+}
+-> END
+
+// ---------------------------------------------------------------- Carla Martínez
+
+// Kleine Geschichte nach dem Ortsblatt: Carla tut, als hätte Schach sie nie interessiert, und kommt
+// über die Akte zurück. Keine Aufgabe, keine Belohnung; jede Stufe ändert etwas Sichtbares.
+=== carla ===
+{not amplatz: -> carla_unterwegs}
+{
+- nadelIronwood > 0: -> carla_d
+- endeAkt1Gesehen: -> carla_c
+- nadelMapleFalls > 0: -> carla_b
+- else: -> carla_a
+}
+
+// Stufe A (Ankunft): Sie repariert ein Fahrrad am Zaun und winkt ab, wenn es um Schach geht.
+=== carla_a ===
+In front of the yellow house a girl, older than Juno, kneels, tinkering with a bike. #sprecher:erzaehler #schwenk:carla
+{junoGetroffen:
+    You're Juno's new fourth board? Good luck. #sprecher:carla #stimmung:laechelt
+    She'll talk until you drop. #sprecher:carla #stimmung:laechelt
+- else:
+    You're from the Whitlock house, right? My sister Juno is looking for a fourth board for the chess team – she'll find you. #sprecher:carla #stimmung:laechelt
+}
+* [“Do you play chess too?”]
+    Used to. Now I've almost got a car. #sprecher:carla #stimmung:laechelt
+* {junoGetroffen} [“Juno says you were good.”]
+    Juno says a lot. #sprecher:carla #stimmung:nachdenklich
+- She waves it off and goes back to turning the chain. #sprecher:erzaehler
+-> END
+
+// Stufe B (nach der Clubnadel): Das Fahrrad ist fertig. Sie kennt die Eröffnung.
+=== carla_b ===
+The bike stands finished by the fence. Carla is just pushing it out onto the street. #sprecher:erzaehler
+So? How was the club match? #sprecher:carla #stimmung:laechelt
+* {ausgangMapleFallsClubkampf != "remis"} [“Won. Against the coach.”]
+    Really? Against Delgado? #sprecher:carla #stimmung:ueberrascht
+* [“Close.”]
+    Against Delgado it's always close. #sprecher:carla #stimmung:laechelt
+- Italian, right? Bishop to c4, and then she just waits for her attack. #sprecher:carla #stimmung:nachdenklich
+She realizes what she just said and gets on the bike. #sprecher:erzaehler
+She knows the opening. And the coach. #sprecher:ambrose #stimmung:nachdenklich
+One does not forget what one has loved. #sprecher:ambrose #stimmung:nachdenklich
+-> END
+
+// Stufe C (nach Akt 1): Sie steht von außen am Fenster des Clubraums und schaut zu. Sie geht,
+// wenn man sie anspricht.
+=== carla_c ===
+Carla is standing at the clubroom window, looking in. Inside, two sixth-graders are playing. #sprecher:erzaehler #schwenk:carla
+* [“Don't you want to come in?”]
+    Just looking. I gotta go. #sprecher:carla #stimmung:nachdenklich
+* [Stand next to her and watch]
+    You watch together. Then she says, “The little one's hanging his bishop.” And leaves. #sprecher:erzaehler
+- Her handprint stays on the window. #sprecher:erzaehler
+-> END
+
+// Stufe D (nach Akt 2): Sie sitzt im Clubraum am Brett mit der fehlenden Dame und bringt Jüngeren
+// das Zählen bei. Gehört dann in den Clubraum.
+=== carla_d ===
+Carla sits at the board with the eraser. In front of her, two sixth-graders. #sprecher:erzaehler
+Who's attacking? Who's defending? #sprecher:carla #stimmung:laechelt
+Count first, then capture. #sprecher:carla #stimmung:laechelt
+She sees you and shrugs. #sprecher:erzaehler
+Delgado asked. And I had nothing going on Saturdays anyway. #sprecher:carla #stimmung:laechelt
+* [“Glad you're here.”]
+    Don't tell Juno. Or it'll be in the journal tomorrow, with glitter. #sprecher:carla #stimmung:laechelt
+* [“The eraser has already won two games.”]
+    Three. One more this morning. #sprecher:carla #stimmung:froh
+- {not abschiedGesehen: She is coming back. That is how it begins. #sprecher:ambrose #stimmung:still}
+-> END
+
+// Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): nicht bestanden ein Satz von Lily; bestanden wie bisher (lily_danke).
+=== lily_lektion_danach ===
+{springerLilyBestanden: -> lily}
+Lily pushes the plastic horse across the sidewalk. Sometimes it hops two squares, sometimes three. #sprecher:erzaehler
+Does it hop straight now or crooked? Show me again, okay? #sprecher:lily #stimmung:nachdenklich
+// Vorher endete das Gespräch mit der Frage, ohne Wahl (rueckmeldung.cjs, 19.11.2026).
++ [“Once more.”]
+    ~ beginneAufgaben("mapleFalls.springerLily")
+    -> END
++ [“Not now.”]
+    Okay. I'll practice with the horse till then. #sprecher:lily #stimmung:laechelt
+    -> END
+
+// ---------------------------------------------------------------- Einleitung
+
+// Eingang der Hauptstraße (orte.json, Feld „eingang“ von mapleFalls.aussen): beim ersten Betreten
+// die Einleitung, nach der ersten Nacht vor der Haustür der Ruf von Mrs. Calloway.
+=== eingang ===
+{
+- not einleitungGesehen and not brettBeruehrt: -> einleitung
+- not callowayGetroffen and not junoGetroffen and not clubBeigetreten: -> calloway_ruft
+- else: -> END
+}
+
+=== einleitung ===
+// Spielbeginn nach dem Roman, Kapitel 1 (docs/spiel/roman/akt1_teil1.md) und der Story-Bibel 2.3:
+// Ende August, Mama hat eine neue Stelle im Kreiskrankenhaus, das Haus an der Birch Lane. Wunsch
+// des Autors (19.11.2026): nicht in die Geschichte geworfen werden, sondern mit Mama ankommen und
+// wissen, warum man auf den Dachboden geht. Die Bilder liefert Gemini (Auftrag
+// docs/spiel/auftraege/gemini_einleitung_19-11.html); bis dahin steht nur der Text.
+// Danach gehen beide hinein: Die Reise ins Wohnzimmer verhindert, dass man vor dem Dachboden
+// schon durch die ganze Stadt läuft (Schule, Juno, Weg nach Cedar Creek).
+~ einleitungGesehen = true
+Late August. Three days of packing, one long day in the car. #sprecher:erzaehler #bild:einzug_fahrt #musik:aus
+Past the Maple Falls town sign, water is rushing somewhere. #sprecher:erzaehler
+Birch Lane. An old wooden house with a porch, a maple in front whose leaves are already red at the edges. #sprecher:erzaehler #bild:einzug_haus #schwenk:haustuer
+The moving truck stands at the curb with its tailgate open. #sprecher:erzaehler #schwenk:fz11LkwRechts
+Mom turns off the engine and stays seated for a moment, her hands still on the wheel. #sprecher:erzaehler #bild:aus #schwenk:held
+This is it. Our house. #sprecher:mutter #stimmung:muede
+I know it's not the old apartment. But it has a yard. #sprecher:mutter #stimmung:laechelt
+And an attic as big as our whole old kitchen. #sprecher:mutter #stimmung:laechelt
+* [“And a school full of people I don't know.”]
+    You'll know them in a week. I start at the hospital on Monday, and I don't know anyone there either. #sprecher:mutter #stimmung:nachdenklich
+* [“Are we staying this time?”]
+    This time we're staying. The house is ours now. #sprecher:mutter #stimmung:laechelt
+The bank sees it a little differently. #sprecher:mutter #stimmung:laechelt
+- The movers carry the sofa inside, crooked, like everything today. #sprecher:erzaehler
+Grab a box, any box. We'll go in together. #sprecher:mutter #stimmung:muede
+-> einleitung_hinein
+
+=== einleitung_hinein ===
+// Geführte Wege (Wunsch des Autors, 20.11.2026): Beide gehen sichtbar zur Haustür, statt ins Haus
+// gebeamt zu werden; Mama zuerst, {held} folgt ihr (#gehe, oberwelt/gefuehrterweg.ts).
+* [Take a box and go inside with Mom]
+    Mom goes ahead and holds the front door open. #sprecher:erzaehler #gehe:mutterAussen>haustuer
+    You take the box on top and follow her. #sprecher:erzaehler #gehe:held>mutterAussen
+    ~ reise("mapleFalls.wohnzimmer", "haustuer")
+    -> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt calloway zu manchen Stunden
+// woanders hin (mit Owen auf der Parkbank unter dem Ahorn, nachts allein im Diner);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== calloway_unterwegs ===
+{ablauf == "nacht": In the diner Mrs. Calloway sits at a round table, laying out solitaire without looking.|On the park bench under the maple, Mrs. Calloway and Owen Fisk are playing cards on their knees.} #sprecher:erzaehler
+On the porch you sit all day. In the evening you sit somewhere else, or you turn into furniture. #sprecher:calloway #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt carla zu manchen Stunden
+// woanders hin (Parkbank an der Bushaltestelle, nachts Diner);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== carla_unterwegs ===
+{ablauf == "nacht": Carla sits in a booth at the diner, a milkshake in front of her, drawing gears on a napkin.|Carla sits on the park bench at the bus stop, her bike leaning beside her, turning a pedal.} #sprecher:erzaehler
+Quitting time for the bike. Not quite for me. #sprecher:carla #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt lily zu manchen Stunden
+// woanders hin (Bank im Park);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== lily_unterwegs ===
+Lily sits on a bench in the park, drawing an L on the toe of her shoe with chalk. #sprecher:erzaehler
+The horse is at home. It has to sleep. #sprecher:lily #stimmung:laechelt
+-> END
+
+// ---------------------------------------------------------------- Nach dem Abspann: Was hängt?
+
+// Abenteuer 1 (docs/spiel/34_Nach_dem_Abspann.md): Nach dem Epilog will Lily ihren Cousin Caleb
+// schlagen und lernt bei {held}, was hängt. {held} sagt keine Züge vor, nur Fragen (Leitplanke 2,
+// der Leitsatz des Epilogs). Quest mapleFalls.wasHaengt: Runde mapleFalls.lilyLektion (Thema
+// „haengend“, Kapitel 1, Zählen von Angreifern und Verteidigern), Stellungsduell gegen Caleb
+// (mapleFalls.caleb, Abbildung 1.41), dann Lily gegen Caleb, erzählt, mit dem hängenden Turm.
+// Alles an Lilys Kreidebrett vor dem Nachbarhaus; das Brett im Park (Konzept) folgt mit der Karte.
+// Caleb spricht nur in Erzählzeilen (kein Porträt, keine Figur auf der Karte). Ambrose schweigt.
+// Variablen: lilyLektionVersucht und mapleFallsLilyLektionBestanden setzt die Hülle nach der Runde,
+// ausgangMapleFallsCaleb nach dem Duell (regeln/dialogvariablen.ts); die übrigen diese Datei.
+=== lily_nachspiel ===
+{
+- wasHaengtFertig: -> lily_nachspiel_alltag
+- not wasHaengtBegonnen: -> lily_was_haengt
+- not mapleFallsLilyLektionBestanden: -> lily_lektion2_wieder
+- ausgangMapleFallsCaleb == "" or ausgangMapleFallsCaleb == "abgebrochen": -> lily_samstag
+- else: -> lily_samstag_ende
+}
+
+=== lily_was_haengt ===
+~ wasHaengtBegonnen = true
+Lily stands in front of her chalk board, chalk in hand. This time it has eight by eight squares, drawn with a ruler. #sprecher:erzaehler
+There you are! I rang your bell twice. #sprecher:lily #stimmung:froh
+Caleb's coming on Saturday. My cousin. He still says girls can only do the horse. #sprecher:lily #stimmung:nachdenklich
+I know all the pieces now. But stuff still keeps getting taken from me, and I only notice after. #sprecher:lily #stimmung:nachdenklich
+Will you teach me what's hanging? For real? #sprecher:lily #stimmung:laechelt
+* [“I won't tell you any moves. I'll only ask.”]
+    Only ask? That's just like school. #sprecher:lily #stimmung:nachdenklich
+    You notice that asking is harder than playing. The answer is on the tip of your tongue, and you swallow it. #sprecher:erzaehler
+* [“You'll spot what's hanging yourself. I'll show you how.”]
+    Spot it myself. Okay. How? #sprecher:lily #stimmung:nachdenklich
+- You set up a position for her and point at the black rook in the middle. Who attacks it? Who's guarding it? #sprecher:erzaehler #brett:haengenderturm
+Two attack it, the knight and the queen. And guarding it is … nobody! #sprecher:lily #stimmung:ueberrascht #brett:haengenderturm
+Then it's hanging! You can just take it! #sprecher:lily #stimmung:froh
+More! Set up more for me! #sprecher:lily #stimmung:froh
+~ beginneAufgaben("mapleFalls.lilyLektion")
+-> END
+
+=== lily_lektion2_wieder ===
+Lily has redrawn the chalk board. The pieces are already set up. #sprecher:erzaehler
+Practice again? Saturday's soon. #sprecher:lily #stimmung:nachdenklich
++ [“Go on, set it up.”]
+    ~ beginneAufgaben("mapleFalls.lilyLektion")
+    -> END
++ [“In a minute.”]
+    I'll count attackers till then. And guarders. #sprecher:lily #stimmung:laechelt #brett:haengenderturm
+    -> END
+
+// Rückmeldung nach der Runde (runden.json `danach`, rueckmeldung.cjs): nicht bestanden ein Satz von
+// Lily und eine Wahl; bestanden kommt der Samstag.
+=== lily_lektion2_danach ===
+{mapleFallsLilyLektionBestanden: -> lily_lektion2_gut}
+Lily chews on her chalk. Once she took too early, once she saw it too late. #sprecher:erzaehler
+On that one I didn't count. Will you ask me again? #sprecher:lily #stimmung:nachdenklich
++ [“Once more.”]
+    ~ beginneAufgaben("mapleFalls.lilyLektion")
+    -> END
++ [“Later.”]
+    Okay. I'll practice with my teddy till then. He always loses. #sprecher:lily #stimmung:laechelt
+    -> END
+
+=== lily_lektion2_gut ===
+Who attacks, who guards. Who attacks, who guards. #sprecher:lily #stimmung:froh #klang:aha
+Lily says it to herself like a counting rhyme. #sprecher:erzaehler
+-> lily_samstag
+
+=== lily_samstag ===
+On Saturday a boy in a cap stands next to Lily's chalk board, kicking the curb. Caleb. #sprecher:erzaehler
+He looks at you. “You're the person from the newspaper. If you're so good, play me first.” #sprecher:erzaehler
+Caleb sets up a position he copied out of a book. You have White. Eight moves. #sprecher:erzaehler
+* [“Deal.”]
+    ~ beginnePartie("mapleFalls.caleb")
+    -> END
+* [“In a minute. I've got something to take care of first.”]
+    Lily tugs Caleb by the sleeve. “Then let's play tag first.” #sprecher:erzaehler
+    -> END
+
+// Rückmeldung nach dem Duell (begegnungen.json `danach`): Jeder Ausgang führt weiter; danach Lily gegen
+// Caleb, erzählt. {held} sieht zu und sagt nichts.
+=== lily_samstag_ende ===
+~ wasHaengtFertig = true
+{
+- ausgangMapleFallsCaleb == "sieg":
+    Caleb stares at the board. “That was luck.” Lily giggles behind her hand. #sprecher:erzaehler
+- ausgangMapleFallsCaleb == "remis":
+    Caleb shrugs. “A draw. Not everyone manages that against me.” #sprecher:erzaehler
+- else:
+    Caleb grins. “See? Now you, Lily.” #sprecher:erzaehler
+}
+Lily sits down at the chalk board. She has White. You stand beside her, hands in your pockets. #sprecher:erzaehler
+You say nothing. That's the hardest part of this Saturday. #sprecher:erzaehler
+On move twelve Caleb puts his rook in the middle. Lily counts with her finger, very quietly. #sprecher:erzaehler #brett:haengenderturm
+Then she takes the rook with her knight and glances over at you. #sprecher:erzaehler
+For a while Caleb says nothing at all. Then: “Again.” #sprecher:erzaehler
+That one was hanging! I saw it all by myself! #sprecher:lily #stimmung:froh
+She presses a piece of chalk into your hand. For your board. So you don't forget who taught you. #sprecher:lily #stimmung:laechelt
+~ gibFund("kreideLily")
+~ schreibeTagebuch("wasHaengt")
+-> END
+
+=== lily_nachspiel_alltag ===
+{~Caleb wants a rematch every Saturday. Sometimes I let him win. No, that's not true.|Who attacks, who guards. I always say that now.|I'm teaching it to my teddy now. He's still on the horse.} #sprecher:lily #stimmung:froh
+-> END

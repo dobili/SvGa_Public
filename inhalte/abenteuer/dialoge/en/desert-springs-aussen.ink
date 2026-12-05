@@ -1,0 +1,236 @@
+// Ort: Desert Springs außen (Akt 3): Hauptstraße mit Motel, Diner, Tankstelle und altem Bahnhof
+// (Story-Bibel 19.6).
+//
+// Szenen der Bibel (Abschnitt 20): Ankunft vom Canyon, 74 Buck an der Tankstelle (Begegnung
+// desertSprings.buck, Blitz, Sprüche erlaubt, beim ersten Sieg die Karte Großes Maul), 79 Abend am
+// Motel (Anruf von Juno, Nachricht von Victor), 80 Rückweg und Ausblick (Ende von Akt 3, Reise
+// nach Port Delacroix oder Maple Falls).
+// Einstiege wie in orte.json: ankunft_zu_fuss, buck, canyon, motel, bahnhof, highway (Akt 4:
+// Aufbruch über Weg 7 nach Summit City, Szene 81 der Bibel).
+//
+// Variablen: ausgangDesertSpringsBuck und nadelDesertSprings setzt die Hülle (R42);
+// versoehnungGesehen setzt weg-delacroix-desert.ink; die übrigen setzt diese Datei.
+
+EXTERNAL beginnePartie(begegnung)
+EXTERNAL gibKarte(kennung)
+EXTERNAL reise(karte, ausloeser)
+
+VAR ankunftDesertSpringsGesehen = false
+VAR versoehnungGesehen = false
+VAR buckGetroffen = false
+VAR buckKarteGegeben = false
+VAR ausgangDesertSpringsBuck = ""
+VAR nadelDesertSprings = 0
+VAR abendMotelGesehen = false
+VAR endeAkt3Gesehen = false
+VAR highwayAufbruchGesehen = false
+// Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
+// (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
+VAR abschiedGesehen = false
+// Spruchkarten (Wunsch des Autors, 3.12.2026): Ambrose sagt bei der ersten Spruchkarte einmal, dass
+// er damit nichts zu tun hat; gesetzt hier, in weg-cedar-riverton.ink, silicon-bay-aussen.ink,
+// desert-springs-aussen.ink und summit-city-aussen.ink, wo die erste kommt.
+VAR spruchkarteErklaert = false
+
+// ---------------------------------------------------------------- Ankunft und Wege
+
+=== ankunft_zu_fuss ===
+{ankunftDesertSpringsGesehen:
+    The path out of the canyon ends at the main street of Desert Springs. #sprecher:erzaehler
+    -> END
+}
+// Kapitel 43 (Roman): Desert Springs ist eine Straße. Musik sparsam, Windspiel.
+~ ankunftDesertSpringsGesehen = true
+Desert Springs is one street. A gas station, a diner whose neon sign is missing three letters. #sprecher:erzaehler #musik:desertSprings #geraeusch:wueste #schwenk:ds6TankstelleGross
+A motel with twelve doors in twelve colors. Someone has planted cacti in the empty swimming pool. #sprecher:erzaehler #schwenk:wds6Motelzeile
+A sign at the town limits: “Desert Springs. Population: 211. Chess players: 211.” #sprecher:erzaehler #bild:ortsschild_211 #schwenk:ds13Ortsschild
+Ambrose says nothing. The sign says it all. #sprecher:erzaehler #bild:aus #schwenk:held
+-> END
+
+=== canyon ===
+The path leads back into the canyon, to the rock arch. #sprecher:erzaehler
+-> END
+
+// ---------------------------------------------------------------- Buck an der Tankstelle
+
+=== buck ===
+{
+- not buckGetroffen: -> buck_erstes_treffen
+- ausgangDesertSpringsBuck == "" or ausgangDesertSpringsBuck == "abgebrochen": -> buck_angebot
+- ausgangDesertSpringsBuck == "remis": -> buck_nach_remis
+- ausgangDesertSpringsBuck == "niederlage": -> buck_nach_niederlage
+- else: -> buck_nach_sieg
+}
+
+=== buck_erstes_treffen ===
+~ buckGetroffen = true
+At the gas station, a board sits on the hood of a pickup. A man with a toothpick leans next to it. #sprecher:erzaehler #klang:zapfsaeule
+The sign at the town limits? Not quite right, that 211. The pastor refuses. #sprecher:buck #stimmung:lacht
+But his wife plays for two. #sprecher:buck #stimmung:lacht
+He spits out the toothpick. #sprecher:erzaehler
+Buck. Out here nobody drives slow. #sprecher:buck #stimmung:laechelt
+Not at the board either. #sprecher:buck #stimmung:laechelt
+-> buck_angebot
+
+=== buck_angebot ===
+Three minutes, two seconds per move. One position, you've got White. #sprecher:buck #stimmung:laechelt
+So, you game? #sprecher:buck #stimmung:laechelt
++ [“Sure.”]
+    {versoehnungGesehen and not abschiedGesehen:
+        He talks as fast as he moves. A chatterbox rarely has time to double-check. #sprecher:ambrose #stimmung:laechelt
+    }
+    ~ beginnePartie("desertSprings.buck")
+    -> END
++ [“Not now.”]
+    The gas station's always open. So am I. #sprecher:buck #stimmung:lacht
+    -> END
+
+=== buck_nach_sieg ===
+{not buckKarteGegeben:
+    ~ buckKarteGegeben = true
+    // Auf den Sieg statt auf einen erfundenen Moment der Partie (Lektorat mittel-1, 19.11.2026).
+    Buck stares at the board, then slams the hood so hard it rattles. #sprecher:erzaehler
+    Beaten! At my own pump! #sprecher:buck #stimmung:lacht
+    Here, I won this card off a trucker once. It's called Big Mouth, and you've earned it. #sprecher:buck #stimmung:lacht
+    {versoehnungGesehen and not abschiedGesehen: That was almost fine. #sprecher:ambrose #stimmung:laechelt}
+    ~ gibKarte("grossesMaul")
+    // Spruchkarten (Wunsch des Autors, 3.12.2026): Sammelbilder derselben Serie, auf denen der Spruch
+    // steht; {held} sagt ihn selbst, Ambrose braucht es dafür nicht. Einmal je Spielstand (spruchkarteErklaert).
+    {not spruchkarteErklaert and versoehnungGesehen and not abschiedGesehen:
+        ~ spruchkarteErklaert = true
+        A saying card from the same series as your Pointer. You say the saying yourself; that's your business, not mine. #sprecher:ambrose #stimmung:laechelt
+    }
+}
+Fast and good. You don't see that much out here – another round? #sprecher:buck #stimmung:laechelt
++ [“One more.”]
+    ~ beginnePartie("desertSprings.buck")
+    -> END
++ [“I have to move on.”]
+    Safe travels! And fill up the tank. #sprecher:buck #stimmung:laechelt
+    -> END
+
+=== buck_nach_niederlage ===
+Too slow at the pump! Again? #sprecher:buck #stimmung:lacht
++ [“Rematch.”]
+    ~ beginnePartie("desertSprings.buck")
+    -> END
++ [“Not now.”]
+    -> END
+
+// Remis im Stellungsduell oder Endspiel (Regelwerk R13, R13a): Vorteil unter dem Mindest-
+// vorteil. Vorher ging es in buck_nach_sieg mit „gewonnen“ und Karte (schwacher Spieler im
+// Spieler-Durchlauf, 19.11.2026).
+=== buck_nach_remis ===
+A draw! Filling up isn't enough, you've got to drive off too – again? #sprecher:buck #stimmung:laechelt
++ [“Rematch.”]
+    ~ beginnePartie("desertSprings.buck")
+    -> END
++ [“Not now.”]
+    -> END
+
+// ---------------------------------------------------------------- Abend am Motel
+
+=== motel ===
+{
+- nadelDesertSprings > 0 and not abendMotelGesehen: -> abend_motel
+- else:
+    {~The neon sign of the “Spring” motel hums. Two letters are missing.|In front of the motel stands a deck chair. On the table next to it, a correspondence chess letter with stamps from all over the world.} #sprecher:erzaehler
+    -> END
+}
+
+=== abend_motel ===
+// Kapitel 46 (Roman): Nacht am Beckenrand, Sternschnuppen (#teilchen), eigenes Stück motel.nacht;
+// Victors Nachricht mit victor.maschine.
+~ abendMotelGesehen = true
+At night you sit at the edge of the pool, feet among the cacti. The stars reach all the way down to the ground. #sprecher:erzaehler #licht:nacht #teilchen:sternschnuppen #musik:motel.nacht #uhr:nacht
+Your phone buzzes. Juno. #sprecher:erzaehler #klang:handy
+Seven! I counted again. #sprecher:juno #stimmung:froh
+Leaf, book, octagon, gear, glass, lyre, cactus. The cactus gets glitter. #sprecher:juno #stimmung:froh
+How is he? #sprecher:juno #stimmung:nachdenklich
+He stands at the edge of the pool and looks up. #sprecher:erzaehler
+* [“He laughed. For a quarter of an hour.”]
+- About what? #sprecher:juno #stimmung:ueberrascht
+* [“About himself.”]
+- Oh. Oh, that's good. #sprecher:juno #stimmung:laechelt
+I'm writing that down. #sprecher:juno #stimmung:laechelt
+After she hangs up, there's one more message. No greeting. #sprecher:erzaehler
+“Word about Port Delacroix got around. Cheaters don't lug an old board around.” #sprecher:erzaehler
+“I believe you. Because of the board.” #sprecher:erzaehler
+A minute later: “State championship in the summer. Nova's playing too.” #sprecher:erzaehler
+“My father got me a trainer. It's not a person.” #sprecher:erzaehler
+You don't like that last sentence. #sprecher:erzaehler #pause
+The glass box from the boy with the numbers. It's in your backpack. #sprecher:ambrose #stimmung:nachdenklich #musik:motel.nacht
+Give it back to him when you see him. #sprecher:ambrose #stimmung:nachdenklich
+I don't need it anymore. #sprecher:ambrose #stimmung:still
+* [“Are you sure?”]
+- No. But I hope so. #sprecher:ambrose #stimmung:lachtOhneSpott
+And I've tested it as well as I can. #sprecher:ambrose #stimmung:lachtOhneSpott
+-> END
+
+// ---------------------------------------------------------------- Bahnhof und Ende von Akt 3
+
+=== bahnhof ===
+{
+- abendMotelGesehen and not endeAkt3Gesehen: -> bahnhof_ende
+- endeAkt3Gesehen: -> bahnhof_fahrten
+- else:
+    Once a day a train stops at the old station. There's a secondhand bookshop in the hall. #sprecher:erzaehler
+    -> END
+}
+
+=== bahnhof_ende ===
+// Kapitel 46, Schluss: Mama holt {held} ab; Mamas Thema, Schluss auf dem Endspielmotiv.
+~ endeAkt3Gesehen = true
+Mom is there. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #musik:mama.schnee
+It's gotten thicker. #sprecher:erzaehler
+Port Delacroix says hello. They're roofing the music house, and Miss Odile says you're hanging the sign. #sprecher:mutter #stimmung:froh
+And after that: Summit City. Grandmaster Ward. #sprecher:mutter #stimmung:laechelt
+I've already put in for vacation. #sprecher:mutter #stimmung:laechelt
+* [“Who's that?”]
+- The best in the state. She once beat me in nineteen moves, when I was sixteen. #sprecher:mutter #stimmung:lacht
+She plays endgames as if she had all the time in the world. Cold as a mountain. #sprecher:mutter #stimmung:nachdenklich
+An endgame. On Juno's travel board stands a position that has waited generations for a single move. #sprecher:erzaehler #musik:endspiel
+Black to move. #sprecher:erzaehler #pause:3
+-> END
+
+=== bahnhof_fahrten ===
+// Szenenbild (30.11.2026): der Zug aus dem Wüstenbahnhof, für beide Ziele; das Bild „wuestenzug“
+// zeigt den Geigenkasten der Fahrt aus Port Delacroix und passt hier nicht.
+The train's about to leave. Where to? #sprecher:erzaehler
++ [“To Port Delacroix.”]
+    The train rolls out of the little station, out into the desert. The mesas stay in the window for a long time. #sprecher:erzaehler #szenenbild:zugWueste
+    ~ reise("portDelacroix.aussen", "wuestenzug")
+    -> END
++ [“Home, to Maple Falls.”]
+    The train rolls out of the little station. The desert shrinks behind you until forests come again. #sprecher:erzaehler #szenenbild:zugWueste
+    ~ reise("mapleFalls.park", "bushaltestelle")
+    -> END
++ [“Not yet.”]
+    -> END
+
+// ---------------------------------------------------------------- Highway nach Summit City (Akt 4)
+
+=== highway ===
+{not endeAkt3Gesehen:
+    At the end of the main street, the highway north begins. The desert is too far to cross on foot. #sprecher:erzaehler
+    -> END
+}
+{highwayAufbruchGesehen:
+    The highway leads north, through the desert, toward the mountains. #sprecher:erzaehler
+    -> END
+}
+~ highwayAufbruchGesehen = true
+It's summer, and you're fifteen. #sprecher:erzaehler
+Juno gave you a page in the journal, empty, with a glitter frame: For what's still to come. #sprecher:erzaehler
+At the end of the main street the highway begins. Mom jingles a car key. #sprecher:erzaehler
+Dot's lending us her car. Three weeks of vacation, and we'll see more than from the train. #sprecher:mutter #stimmung:laechelt
+Juno's joining us in Summit City, by bus. Summer break. #sprecher:mutter #stimmung:froh
+A carriage without horses. In my day you took the stagecoach, and it didn't always take you. #sprecher:ambrose #stimmung:lacht
+* [Drive on]
+// Szenenbild (29.11.2026): die Fahrt auf dem Highway bis zum Diner; danach wechselt der Übergang die Karte.
+- Ambrose has been lighter since the canyon. He praises a pawn that simply moves forward one square. #sprecher:erzaehler #szenenbild:wuestenhighway
+Ugly. And perfectly right. #sprecher:ambrose #stimmung:lacht
+I'm beginning to enjoy ugly moves. Don't tell anyone. #sprecher:ambrose #stimmung:lacht
+The road shimmers. After an hour a diner appears, a neon sign over the door: “ING'S DINER”. #sprecher:erzaehler
+The K is missing. Mom stops for gas. #sprecher:erzaehler
+-> END

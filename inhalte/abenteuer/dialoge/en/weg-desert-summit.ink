@@ -1,0 +1,476 @@
+// Weg 7 von Desert Springs nach Summit City: Karten „Diner“ und „Bergstraße“ (Akt 4, Szene 81 der
+// Story-Bibel, Abschnitt 29; Landschaft L8 Wüstenstraße, Weltbeschreibung 5.9).
+//
+// Stationen (W4): Fernfahrer Earl Dubois am Diner mit der Variante Königsrennen (Buchbezug
+// Kapitel 8, der König muss im Endspiel laufen), Rätseltafel (Runde wegDesertSummit.tafel, Quest
+// wegDesertSummit.tafelDiner), Fund Neonbuchstabe „K“. Die Hochebene (L9) erreicht man
+// seit dem 15.11.2026 vom Westrand von Summit City aus (Weltpuzzle, Ring im Süden).
+// Einstiege wie in orte.json: earl, zurueck_desert, tafel, fund_neon. Die
+// Ankunft in Summit City erzählt summit-city-aussen.ankunft_zu_fuss.
+//
+// Varianten: Königsrennen ist spielbar (Begegnung wegDesertSummit.koenigsrennen, seit 26.11.2026);
+// Earl erklärt die Regel und bietet ein Rennen an.
+// Variablen: wegDesertSummitTafelBestanden setzt die Hülle (R42); die übrigen setzt diese Datei.
+// Der Fund „neonK“ kommt über gibFund; Ink merkt ihn sich selbst (neonGefunden), weil die Hülle
+// beim Dialogende alle Ink-Variablen zurückschreibt. Bringt {held} das K zu Earl zurück, setzt
+// earl_k neonRepariert: orte.json lädt dann die Fassung der Karte mit leuchtendem K
+// (weg-desert-summit-diner-neon.json, zustand_der_karte, Runde 6).
+
+// Runde 11 (13.11.2026): Kapitel 47 nach dem Roman (roman/akt4_teil1.md): Sommer, der Held ist
+// fünfzehn, Mama fährt; Ambrose ist leichter und findet Gefallen an hässlichen Zügen. Earls Regel
+// mit dem Kaffee, Ambrose: „Merk dir, wie der König läuft.“
+
+EXTERNAL beginneAufgaben(runde)
+EXTERNAL gibFund(kennung)
+
+VAR held = "Du"
+VAR wegDesertSummitTafelBestanden = false
+VAR earlGetroffen = false
+VAR varianteKoenigsrennenGelernt = false
+VAR dinerRechnungGegeben = false
+VAR ausgangWegDesertSummitKoenigsrennen = ""
+VAR neonGefunden = false
+VAR neonRepariert = false
+// Zähl-Merker der Sammelstücke (Chaos-Prüfung, 14.11.2026): gesetzt erst zusammen mit dem
+// Zähler und dem Fund, damit Abbrechen oder Neuladen kein Stück verliert.
+VAR kreide3Gezaehlt = false
+VAR finchSpringerBGezaehlt = false
+VAR seite08Gezaehlt = false
+VAR spurPM4Gezaehlt = false
+
+// ---------------------------------------------------------------- Earl und das Königsrennen
+
+=== earl ===
+{not amplatz: -> earl_unterwegs}
+{earlGetroffen: -> earl_alltag}
+-> diner_ankunft
+
+// Gutachten M2.4: Auftakt von Kapitel 47 auf jedem Weg; hängt auch am Übergang weiterBergstrasse.
+=== diner_ankunft ===
+{earlGetroffen: -> END}
+~ earlGetroffen = true
+Through the diner window you can see truckers pushing kings across boards. Outside, a man in a cap with a coffee mug leans against the wall and turns toward you. #sprecher:erzaehler
+{neonGefunden or funkschachBegonnen:We've met already. I'm Earl, been driving this road for thirty years.|Well, headed up the mountain too? I'm Earl, been driving this road for thirty years.} #sprecher:earl #stimmung:froh
+-> earl_regel_erstmals
+
+// Die Regel allein (als Tunnel): Beim Nachfragen kommt nur sie, ohne Ambrose und Vorführung
+// (Lesefassung 18.11.2026: Sonst lief bei jeder Nachfrage der ganze Auftakt noch einmal).
+=== earl_regel ===
+~ varianteKoenigsrennenGelernt = true
+This here's Racing Kings. Both kings run for the last rank, and giving check is forbidden. #sprecher:earl #stimmung:laechelt
+First one there doesn't pay. And whoever only wants to capture along the way usually pays. #sprecher:earl #stimmung:laechelt
+->->
+
+=== earl_regel_erstmals ===
+-> earl_regel ->
+{not abschiedGesehen:
+    A race without an attack. How strange, and yet. #sprecher:ambrose #stimmung:nachdenklich
+    Here too, the one who knows the way wins. Remember how the king walks. #sprecher:ambrose #stimmung:nachdenklich
+    I have a feeling you'll need it. #sprecher:ambrose #stimmung:nachdenklich
+}
+-> earl_angebot
+
+=== earl_angebot ===
+// Königsrennen wirklich spielen (Auftrag des Hauptchats, 26.11.2026; vorher nur eine Vertröstung).
+At the window table two drivers set off. One stubbornly pushes his king forward, the other captures a bishop along the way and pays for the coffee. #sprecher:erzaehler
+See? Run, don't capture. The window seat's free right now. Shall we race? #sprecher:earl #stimmung:laechelt
++ [“Let's race.”]
+    ~ beginnePartie("wegDesertSummit.koenigsrennen")
+    -> END
++ [“Another time.”]
+    I'll have another coffee. The seat stays free. #sprecher:earl #stimmung:laechelt
+    -> END
+
+=== earl_koenigsrennen_danach ===
+{ausgangWegDesertSummitKoenigsrennen:
+- "sieg":
+    First across the finish line. Guess I'm paying, then. #sprecher:earl #stimmung:lacht
+    {not dinerRechnungGegeben:
+        ~ dinerRechnungGegeben = true
+        He writes “The winner doesn't pay” across his bill and pushes it over to you. #sprecher:erzaehler
+        ~ gibFund("dinerRechnung")
+    }
+    -> END
+- "remis":
+    Both kings at the top at the same time. Then everybody pays for their own coffee. #sprecher:earl #stimmung:laechelt
+    -> earl_nochmal
+- else:
+    My king was faster. You captured too much along the way. #sprecher:earl #stimmung:lacht
+    -> earl_nochmal
+}
+-> END
+
+=== earl_nochmal ===
+Another race? #sprecher:earl #stimmung:laechelt
++ [“One more.”]
+    ~ beginnePartie("wegDesertSummit.koenigsrennen")
+    -> END
++ [“Later.”]
+    The road's not going anywhere. Neither am I. #sprecher:earl #stimmung:laechelt
+    -> END
+
+=== earl_alltag ===
+{~The coffee here is as black as a bishop on c8.|I once won a race in eleven moves. Haven't paid since.|It's all uphill from here to Summit City. For trucks and for chess players.} #sprecher:earl #stimmung:laechelt
++ {neonGefunden and not neonRepariert} [“I found your K.”]
+    -> earl_k
++ [“Racing Kings?”]
+    ~ beginnePartie("wegDesertSummit.koenigsrennen")
+    -> END
++ [“Explain Racing Kings to me again.”]
+    -> earl_regel ->
+    -> END
++ [“See you, Earl.”]
+    Safe travels. And don't leave your king in check. #sprecher:earl #stimmung:laechelt
+    -> END
+
+=== earl_k ===
+~ neonRepariert = true
+Earl turns the bent glass tube in his hand. Then he gets a ladder out of the truck. #sprecher:erzaehler
+I said take it with you. And you bring it back to me. #sprecher:earl #stimmung:froh
+A click, a hum. Above the door it glows pink: “KING'S DINER”. #sprecher:erzaehler
+{not abschiedGesehen:
+    Since eighty-nine. And nobody missed it. #sprecher:ambrose #stimmung:nachdenklich
+    I know the feeling. #sprecher:ambrose #stimmung:nachdenklich
+}
+The window seat is yours from today on. #sprecher:earl #stimmung:laechelt
+-> END
+
+// ---------------------------------------------------------------- Rätseltafel
+
+=== tafel ===
+{wegDesertSummitTafelBestanden:
+    On the board next to the register it says in chalk: “Solved. Coffee's on the house.” #sprecher:erzaehler
+    -> END
+}
+// Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
+// wortgleich neu an).
+{wegDesertSummitTafelVersucht: Your marks from the last attempt are still on the board. It isn't fully solved. #sprecher:erzaehler}
+A board hangs next to the register: “Three endgames. Solve them all and the coffee's free.” #sprecher:erzaehler
+{not abschiedGesehen:
+    Only kings and pawns. So little wood, and not one move is easy. #sprecher:ambrose #stimmung:nachdenklich
+}
++ [Solve the puzzles]
+    ~ beginneAufgaben("wegDesertSummit.tafel")
+    -> END
++ [Walk on]
+    -> END
+
+// ---------------------------------------------------------------- Fund
+
+=== fund_neon ===
+{neonGefunden:
+    Empty crates and an old tire lie behind the diner. #sprecher:erzaehler
+    -> END
+}
+~ neonGefunden = true
+Behind the diner, among empty crates, lies a bent glass tube in the shape of a “K”. #sprecher:erzaehler
+// Earl lehnt vorn an der Wand des Diners (Szene); er kommt um die Ecke nach hinten (Sichtprüfung
+// 28.11.2026: Vorher sah er „aus der Hintertür“, stand aber 21 Felder weit auf dem Fernfahrerplatz).
+{earlGetroffen:Earl|A man in a cap} comes around the corner of the diner with his coffee mug. #sprecher:erzaehler #gehe:earl>held
+The K from King's Diner. Been broken since eighty-nine. #sprecher:earl #stimmung:laechelt
+Take it, we've gotten used to it. #sprecher:earl #stimmung:laechelt
+~ gibFund("neonK")
+-> END
+
+// ---------------------------------------------------------------- Wege
+
+=== zurueck_desert ===
+The road leads back to Desert Springs, through shimmering heat. #sprecher:erzaehler
+-> END
+
+// >>> Runde 6 (mittel-4)
+VAR spurenPM = 0
+VAR kreideTreffpunkte = 0
+VAR finchFiguren = 0
+VAR buchseiten = 0
+EXTERNAL beginnePartie(begegnung)
+VAR ambroseSprichtWieder = false
+VAR funkschachBegonnen = false
+VAR funkschachFertig = false
+VAR ausgangWegDesertSummitFunkschach = ""
+VAR gefundenKreide3 = false
+VAR hinterzimmerOffen = false
+VAR gefundenFinchSpringerB = false
+VAR gefundenSeite08 = false
+VAR gefundenSpurPM4 = false
+VAR magsGetroffen = false
+VAR ausgangWegDesertSummitKreideblitz = ""
+VAR ruthGetroffen = false
+// Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
+// (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
+VAR abschiedGesehen = false
+// Wegsperre S17 (32_Wegsperren.md): endeAkt3Gesehen setzt desert-springs-aussen.ink,
+// ankunftSummitGesehen summit-city-aussen.ink, den Ausgang die Hülle (R42), testteamStand auch die
+// Wege 2 und 5; die übrigen setzt diese Datei.
+VAR endeAkt3Gesehen = false
+VAR ankunftSummitGesehen = false
+VAR ausgangWegDesertSummitTestteam = ""
+VAR testteamStand = 0
+VAR testteamGitterGesehen = false
+VAR testteamGitterDurch = false
+VAR testteamGitterSpielt = false
+VAR testteamGitterNiederlagen = 0
+// Setzt die Hülle nach jeder gespielten Runde, auch ohne Bestehen (regeln/dialogvariablen.ts).
+VAR wegDesertSummitTafelVersucht = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+
+// ---------------------------------------------------------------- Ereignis: Schach über Funk (Dokument 15, 2.8)
+// Akt 4. Das CB-Funkgerät im Fenster des Diners. Partie nach Gehör gegen Mama Bear (Begegnung
+// wegDesertSummit.funkschach, variante „gehoer“): Ihr Zug kommt erst als Ansage über Funk, dann auf das
+// Brett. Danach erzählt sie von ihrer summenden Fracht (Spur P4 am Sattelzug auf der Bergstraße).
+
+=== ereignis_funkschach ===
+{funkschachFertig:
+    The radio crackles. #sprecher:erzaehler
+    {held} Junior, you there? We're playing again Tuesday. #sprecher:mamaBear #stimmung:laechelt
+    -> END
+}
+{ausgangWegDesertSummitFunkschach != "" and ausgangWegDesertSummitFunkschach != "abgebrochen": -> funkschach_ende}
+{funkschachBegonnen: -> funkschach_partie}
+-> funkschach_start
+
+=== funkschach_start ===
+~ funkschachBegonnen = true
+An old CB radio sits in the diner window. Letters and numbers come out of the speaker: “Echo four, echo two.” #sprecher:erzaehler
+{not earlGetroffen:A man in a cap|Earl} comes over from the corner of the diner and sets down his coffee mug. #sprecher:erzaehler #gehe:earl>held
+That's the truckers' Tuesday tournament, between the desert and the mountains. One's missing today – want to fill in? #sprecher:earl #stimmung:laechelt
+-> funkschach_partie
+
+=== funkschach_partie ===
+Mama Bear here, on break up at the pull-out. I'll call out my moves, you listen close. #sprecher:mamaBear #stimmung:laechelt
+{earlGetroffen:Earl|The man in the cap} sets a board next to the radio. Whatever comes out of the speaker, he plays on the board for Mama Bear. #sprecher:erzaehler
+~ beginnePartie("wegDesertSummit.funkschach")
+-> END
+
+=== funkschach_ende ===
+{funkschachFertig: -> END}
+~ funkschachFertig = true
+Well played, {held} Junior. From today that's your handle. #sprecher:mamaBear #stimmung:laechelt
+Say, you get around. For three weeks I've been hauling sealed crates from Perfect Move up into the mountains. #sprecher:mamaBear #stimmung:nachdenklich
+They hum. Crates don't hum. #sprecher:mamaBear #stimmung:nachdenklich
+My rig's up at the pull-out on the mountain road. Have a look at it when you pass by. #sprecher:mamaBear #stimmung:nachdenklich
+-> END
+
+// ---------------------------------------------------------------- Funde am Diner
+
+=== kreide3 ===
+{kreide3Gezaehlt:
+    The chalk knight is still there. Next to it, the door to the back room. #sprecher:erzaehler
+    -> END
+}
+A chalk knight is drawn on the side wall of the diner, right next to a narrow door. #sprecher:erzaehler
+Below it, very small: “Knock three times.” #sprecher:erzaehler
+~ kreide3Gezaehlt = true
+~ kreideTreffpunkte = kreideTreffpunkte + 1
+~ gibFund("kreide3")
+{ambroseSprichtWieder:
+    {not abschiedGesehen:
+        No roof, no counter, and still a club. I like that. #sprecher:ambrose #stimmung:laechelt
+        We used to play in coffeehouses. #sprecher:ambrose #stimmung:laechelt
+    }
+}
+-> END
+
+=== finch_springer_b ===
+{finchSpringerBGezaehlt:
+    Only flowers grow in the flower box now. #sprecher:erzaehler
+    -> END
+}
+A little tin finch is stuck in the flower box at the motel. Among the flowers lies a white boxwood knight. #sprecher:erzaehler
+~ finchSpringerBGezaehlt = true
+~ finchFiguren = finchFiguren + 1
+~ gibFund("finchSpringerB")
+-> END
+
+=== seite08 ===
+{seite08Gezaehlt:
+    Only dust lies in the parking lot now. #sprecher:erzaehler
+    -> END
+}
+A loose page full of chess diagrams is stuck under one of the truck's tires. #sprecher:erzaehler
+~ seite08Gezaehlt = true
+~ buchseiten = buchseiten + 1
+~ gibFund("seite08")
+-> END
+
+=== hinterzimmer_tuer ===
+{
+- gefundenKreide3:
+    ~ hinterzimmerOffen = true
+    You knock three times. From inside someone calls: “Come on in, but quietly.” #sprecher:erzaehler
+- else:
+    A narrow door at the side of the diner. It's shut. #sprecher:erzaehler
+    There's a little chalk dust on the handle. #sprecher:erzaehler
+}
+-> END
+
+// ---------------------------------------------------------------- Hinterzimmer (Treffpunkt K3)
+
+=== mags ===
+{
+- ausgangWegDesertSummitKreideblitz == "sieg":
+    You beat me. Come back and I'll get my revenge. #sprecher:mags #stimmung:laechelt
+    -> END
+- ausgangWegDesertSummitKreideblitz != "" and ausgangWegDesertSummitKreideblitz != "abgebrochen":
+    Played is played. That counts with the Chalk Knights. #sprecher:mags #stimmung:laechelt
+    -> END
+- magsGetroffen:
+    -> mags_angebot
+}
+~ magsGetroffen = true
+No screen, no clock on the wall. Just boards, chalk and coffee. #sprecher:erzaehler
+Mags. I drive a reefer truck and play blitz from the center. #sprecher:mags #stimmung:laechelt
+Three minutes, two seconds added. You have to play along. #sprecher:mags #stimmung:laechelt
+-> mags_angebot
+
+=== mags_angebot ===
++ [“One position, three plus two.”]
+    ~ beginnePartie("wegDesertSummit.kreideblitz")
+    -> END
++ [Watch first.]
+    Watching's allowed. Talking isn't. #sprecher:mags #stimmung:nachdenklich
+    -> END
+
+=== ruth_keene ===
+{ruthGetroffen:
+    Mama Bear, over and out. I say that in here too. #sprecher:ruthKeene #stimmung:lacht
+    -> END
+}
+~ ruthGetroffen = true
+{funkschachFertig:Mama Bear, we know each other from the radio. I leave the rig up top and walk down for Earl's coffee.|Mama Bear. That's my name on the radio, and that's my name in here.} #sprecher:ruthKeene #stimmung:laechelt
+Nobody back here knows my real name. I don't need it, either. #sprecher:ruthKeene #stimmung:laechelt
+-> END
+
+// ---------------------------------------------------------------- Ansehen
+
+=== reklame ===
+A big billboard: “King's Diner – 2 miles”. The diner is barely two hundred steps away. #sprecher:erzaehler
+-> END
+
+=== motelschild ===
+The neon sign of the Starlight Motel hums. “VACANCY”, and the V flickers. #sprecher:erzaehler
+-> END
+
+=== aussicht ===
+From the rest bench you can see the first mountains to the north, blue in the haze. Summit City lies up there. #sprecher:erzaehler
+-> END
+
+=== aussicht_berg ===
+Below the bench the slope drops steeply. Far below lies the desert, flat as an empty board. #sprecher:erzaehler
+-> END
+
+=== wegweiser_hochebene ===
+A signpost: “Summit City ↑ 2 miles. Plateau: turn left in Summit City.” #sprecher:erzaehler
+-> END
+
+=== quelle ===
+Cold water trickles from the rock into a stone trough. You take a few sips. #sprecher:erzaehler
+-> END
+
+=== spur_pm4 ===
+{spurPM4Gezaehlt:
+    The semi is still in the pull-out. The crates hum. #sprecher:erzaehler
+    -> END
+}
+A blue semi stands in the pull-out. The crates carry the Perfect Move logo, sealed, destination “Mountains”. #sprecher:erzaehler
+If you put your ear to a crate, it hums. A waybill is tucked under the windshield wiper. #sprecher:erzaehler
+~ spurPM4Gezaehlt = true
+~ spurenPM = spurenPM + 1
+~ gibFund("spurPM4")
+-> END
+// <<< Runde 6 (mittel-4)
+
+// ---------------------------------------------------------------- Wegsperre S17: das Testteam
+
+// 32_Wegsperren.md: Die drei haben die Seite gewechselt, ohne Westen und Tablets. Am Viehgitter
+// hinter der Tankstelle spielt Zoe ein Endspiel mit {held}. Anders als bei S15 und S16 öffnet nur
+// der Sieg (18.11.2026): Ein Remis ist ein Fehlversuch wie die Niederlage, je Ausgang mit eigenem
+// Satz. Der dritte Fehlversuch öffnet auch; testteamGitterNiederlagen zählt beide. Einstiege:
+// testteam_gitter (drei Figuren), testteam_gitter_tor (Übergang weiterBergstrasse).
+// Regel: Kapitel 8, Mehrbauer verwerten (Abb. 8.2: die Startstellung).
+=== testteam_gitter_tor ===
+{testteamGitterDurch or ankunftSummitGesehen or not endeAkt3Gesehen: -> END}
+-> testteam_gitter
+
+=== testteam_gitter ===
+{testteamGitterDurch: -> testteam_gitter_danach}
+{testteamGitterSpielt:
+    ~ testteamGitterSpielt = false
+    {ausgangWegDesertSummitTestteam == "niederlage" or ausgangWegDesertSummitTestteam == "remis":
+        ~ testteamGitterNiederlagen = testteamGitterNiederlagen + 1
+    }
+}
+{
+- ausgangWegDesertSummitTestteam == "sieg": -> testteam_gitter_durch
+- ausgangWegDesertSummitTestteam == "niederlage" or ausgangWegDesertSummitTestteam == "remis": -> testteam_gitter_fehlversuch
+}
+{not testteamGitterGesehen:
+    ~ testteamGitterGesehen = true
+    Behind the gas station a cattle grid is set into the asphalt. Three people stand next to it, waiting for you. {testteamStand >= 1:You know them. The white vests are gone, and so are the tablets.|They wear no vests and carry no tablets.} #sprecher:erzaehler
+    No more test team. We do the testing ourselves now: anyone who wants to go up to the championship plays one position without earpieces. #sprecher:zoe #stimmung:laechelt
+}
+An endgame, fifteen moves. You're a pawn up. #sprecher:zoe #stimmung:laechelt
+Show that it's enough. #sprecher:zoe #stimmung:laechelt
++ [“One position.”]
+    -> testteam_gitter_partie
++ [“Later.”]
+    The grid will still be here tomorrow. #sprecher:zoe #stimmung:laechelt
+    -> END
+
+=== testteam_gitter_partie ===
+~ testteamGitterSpielt = true
+~ beginnePartie("wegDesertSummit.testteam")
+-> END
+
+=== testteam_gitter_fehlversuch ===
+{ausgangWegDesertSummitTestteam == "remis":Holding isn't winning. With an extra pawn, that's not enough for me.|I'm not counting that anymore. I'm just remembering it.} #sprecher:zoe #stimmung:laechelt
+{testteamGitterNiederlagen >= 3: -> testteam_gitter_genug}
+{not abschiedGesehen:
+    {ausgangWegDesertSummitTestteam == "remis":An extra pawn doesn't win by itself. You have to escort it.|Trade what hurts you, and keep what helps you.} #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    {ausgangWegDesertSummitTestteam == "remis":The extra pawn didn't win by itself.|You traded what helped you and kept what hurt you.} #sprecher:erzaehler
+}
+{not wegDesertSummitTafelBestanden:
+    In the diner, next to the register, hangs a board with three endgames. Afterward you'll know better what you can trade. #sprecher:erzaehler
+}
++ [“Once more.”]
+    -> testteam_gitter_partie
++ [“Not now.”]
+    -> END
+
+=== testteam_gitter_genug ===
+Zoe puts the pieces back in the box. #sprecher:erzaehler
+Three honest tries. That's enough for us. #sprecher:zoe #stimmung:laechelt
+Go on through. #sprecher:zoe #stimmung:laechelt
+-> testteam_gitter_offen
+
+=== testteam_gitter_durch ===
+Zoe shakes your hand over the board. #sprecher:erzaehler #gehe:testteamZoe>held
+Played honestly. I'm writing that down. #sprecher:zoe #stimmung:laechelt
+By hand. #sprecher:zoe #stimmung:laechelt
+-> testteam_gitter_offen
+
+=== testteam_gitter_offen ===
+~ testteamGitterDurch = true
+~ testteamStand = 3
+The blue truck up there. Our games are in it. #sprecher:benji #stimmung:nachdenklich
+// Lesefassung 18.11.2026: Die Kündigung erfährt {held} erst von Nova an der Raststätte
+// (crossroads-raststaette.ink); hier nur, wohin die Protokolle gehen.
+In Silicon Bay there's someone who listens. Dr. Lin. #sprecher:imani #stimmung:nachdenklich
+We're taking our logs to her. #sprecher:imani #stimmung:nachdenklich
+-> END
+
+=== testteam_gitter_danach ===
+{~The air is thin up top. Move slowly.|Twenty thousand games. We played every one of them ourselves.} #sprecher:zoe #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt earl zu manchen Stunden
+// woanders hin (Gartenbank vor dem Diner);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== earl_unterwegs ===
+Earl sits on the garden bench in front of the diner, cap pulled low over his face, coffee mug between his hands. #sprecher:erzaehler
+Break. The kings in there push themselves without me. #sprecher:earl #stimmung:laechelt
+-> END

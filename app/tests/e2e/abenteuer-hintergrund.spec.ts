@@ -13,7 +13,12 @@
  */
 import { expect, test, type Page } from "@playwright/test";
 import { beobachte, GRUNDSTAND, schreibeStandImBrowser, starteMitStand } from "./abenteuer-affe";
-import { ohneHauptmenue, PAKET_FRIST_MS, warteAufHintergrund } from "./abenteuer-paket";
+import {
+  ohneHauptmenue,
+  PAKET_FRIST_MS,
+  startbildWeg,
+  warteAufHintergrund,
+} from "./abenteuer-paket";
 import { starteImBrowser, warteAufOffline } from "./hilfen";
 import { gibNetzFrei, netzGesperrtFuerWorker, sperreNetz } from "./offlinehilfen";
 import { MAIA_LAUFZEIT } from "../../src/daten/generiert/maialaufzeit";
@@ -122,7 +127,10 @@ test("Maia im Hintergrund: Neuladen mitten im Laden, keine losen Fehler, danach 
   await page.goto("/app/#abenteuer");
   // Der Test prüft das Nachladen, nicht den Einstieg: gleich in die Welt (seit 27.11.2026).
   await ohneHauptmenue(page);
-  await page.getByTestId("abenteuer-start").getByTestId("abenteuer-laden").click();
+  const laden = page.getByTestId("abenteuer-start").getByTestId("abenteuer-laden");
+  // Lief das Startbild schon vor dem Schalter an, liegt es über dem Knopf (startbildWeg).
+  await startbildWeg(page, laden);
+  await laden.click();
   // Sobald Geräusche und Maia nachladen, neu laden (das Spielpaket ist dann schon da).
   await expect
     .poll(() => page.evaluate(() => document.documentElement.dataset.abenteuerTon ?? ""), {

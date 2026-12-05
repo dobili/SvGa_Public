@@ -57,6 +57,20 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 - [ ] N2967. **Analyse-Werkzeuge (0.3.110, Schach-App):** Abb. 2.25, 7.26 und 12.3 mit den
       Werkzeugen ansehen: In 2.25 gewinnt …Sxe4 einen Bauern, in 7.26 erscheint e8=S+, in 12.3
       gilt exf6+ als Schach (Abzug durch Schlagen en passant).
+- [ ] N2972. **Abenteuer nach dem Abspann (deine Freigabe 5.12.):** Geplant sind sieben kleine
+      Nebengeschichten nach dem Epilog. Den Anfang macht ein Poststapel bei Mama im Wohnzimmer,
+      jeder Brief startet eine. (1) Lily und ihr Cousin, „Was hängt?“, im Park von Maple Falls.
+      (2) „Ein Name für den Stein“ in Ghost Town mit Pruitt und Nora. (3) „Kiste sieben“ im
+      Antiquariat Desert Springs mit Okoro und {rivale}. (4) „Die übrigen Säcke“: Mr. Teague im
+      Museum Ironwood und die Post von 1866, als Belohnung die Sanduhr. (5) „Die Pacht“: Hector,
+      Schachabend und Simultan im Diner. (6) „Bitte klopfen“: das vernagelte Wärterhaus an der
+      Brücke. (7) Dr. Lins Kellerclub in Silicon Bay. Gebaut werden zuerst 1 bis 3, dann 4 und 5,
+      zusammen etwa 75 bis 100 Minuten Spielzeit, fast ohne neue Bilder. Meine Entscheidungen,
+      Widerspruch genügt: Das „Echo des Ingenieurs“ entfällt, stattdessen „Kiste sieben“ (ein
+      Spuk passt nicht zu Ghost Town). Der Kellerclub bekommt einen eigenen Kellereingang am
+      Stadtrand, wie im Wegenetz vorgesehen, nicht Ames' Laden. Einen zweiten Durchlauf und die
+      Weltmeisterschaft gibt es vorerst nicht; die Sanduhr kommt aus Abenteuer 4. Ein Poststapel
+      statt einzelner Briefe im Briefkasten.
 - [ ] N2968. **Englisch und Einzahl (0.3.112, Schach-App):** (1) Sprache auf Englisch, dann
       Nachschlagen → Werkzeuge: Die Bilder zeigen englische Texte; zurück auf Deutsch wieder
       deutsche. (2) Eine Zeitrunde mit 1 Sekunde, „Matt in 1“, „1 Abbildung“: Nirgends darf

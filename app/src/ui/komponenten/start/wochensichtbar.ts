@@ -10,6 +10,7 @@ import { liesMerker, schreibeMerker } from "../../../app/merker";
 import { lerntage, wochenbeginn } from "../../../speicher/aktivitaet";
 import type { Nutzerdaten } from "../../../speicher/format";
 import { tagesschluessel } from "../../../training/kurzplaene";
+import { hatWochenschwaechen } from "../../../training/wochenschwaechen";
 
 /** Merker: Montag der Woche, in der „Später“ getippt wurde. */
 export const MERKER_WOCHENZIEL_SPAETER = "wochenzielSpaeter";
@@ -31,7 +32,7 @@ export function merkeSpaeter(jetzt: Date): void {
 
 /**
  * Soll die Wochenkarte erscheinen? Mit Ziel immer; ohne Ziel nach dem ersten Lerntag und nicht in
- * der Woche, in der „Später“ getippt wurde.
+ * der Woche, in der „Später“ getippt wurde; auch mit Schwächen der Woche aus Partien (Punkt A).
  * Beispiel: frischer Start ohne Lerntag → false; eine Abbildung angesehen → true.
  */
 export function wochenkarteSichtbar(daten: Nutzerdaten, jetzt: Date): boolean {
@@ -40,5 +41,9 @@ export function wochenkarteSichtbar(daten: Nutzerdaten, jetzt: Date): boolean {
   // (beim Übernehmen, 31.10.2026: sonst sah sie nur, wer ein Wochenziel gewählt hatte).
   if (daten.ziele.angeheftet.length > 0) return true;
   if (spaeterDieseWoche(jetzt)) return false;
-  return lerntage(daten.aktivitaet, "", tagesschluessel(jetzt)).length > 0;
+  // Schwächen der Woche (Punkt A, 5.12.2026): auch wer nur Partien spielt, sieht den Rückblick.
+  return (
+    lerntage(daten.aktivitaet, "", tagesschluessel(jetzt)).length > 0 ||
+    hatWochenschwaechen(daten, jetzt)
+  );
 }

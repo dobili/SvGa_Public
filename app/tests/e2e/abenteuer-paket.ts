@@ -109,8 +109,9 @@ export async function ladeAbenteuerpaket(
   await alsAutorgeraet(seite);
   // Ein neues Spiel hat in den Tests Rivale Victor, außer ein Test wählt mitRivale(seite, true).
   await mitRivale(seite, false);
-  if (!mitHauptmenue) await startbildWeg(seite);
-  await (knopf ?? seite.getByTestId("abenteuer-laden")).click();
+  const laden = knopf ?? seite.getByTestId("abenteuer-laden");
+  if (!mitHauptmenue) await startbildWeg(seite, laden);
+  await laden.click();
   const balken = seite.locator(".abenteuer-fortschritt");
   // Aus dem Cache kann das Laden schon vorbei sein, bevor der Balken zu sehen ist.
   await balken.waitFor({ state: "visible", timeout: BEGINN_MS }).catch(() => undefined);
@@ -119,21 +120,34 @@ export async function ladeAbenteuerpaket(
 }
 
 /**
- * Tippt das Startbild weg, falls es noch steht. Warum (CI und lokal 5.12.2026, Patels Kiosk und
- * Musikhaus): Öffnete ein Test die Spielansicht vor ohneHauptmenue, lief das Startbild schon. Der
- * eine Tipp aus ohneHauptmenue überspringt nur die Animation; danach wartet es auf „Weiter“ und
- * lag über „Spiel herunterladen“, bis der Test nach vier Minuten abbrach.
+ * Wartet, bis die Spielansicht steht, und tippt ein Startbild weg, falls es läuft. Danach ist
+ * `ziel` (etwa „Spiel herunterladen“) frei.
+ * Warum (CI 4. und 5.12.2026, Patels Kiosk, Musikhaus, Aufgabenrunde, Stellungsduell, Sprüche und
+ * Maia im Hintergrund, Chromium und WebKit): Die Tests öffnen „#abenteuer“ und setzen den Schalter
+ * ohneHauptmenue erst danach. Die Ansicht (AbenteuerAnsicht.tsx) entscheidet beim ersten Rendern,
+ * ob das Startbild läuft; das Rendern begann oft schon vor dem Schalter, der fertige Baum stand
+ * aber erst danach im DOM. Die frühere Fassung zählte die Startbilder zu
+ * früh, sah keins, und das Startbild erschien erst danach über „Spiel herunterladen“, bis der Test
+ * nach vier Minuten abbrach. Lokal nachgestellt mit sechsfach gedrosselter CPU und 150 ms Abstand
+ * zwischen Adresse und Schalter (4 von 8 Läufen). Startbild und Startkarte gehören zur selben
+ * Ansicht: Ist `ziel` sichtbar, steht auch ein fälliges Startbild schon da. Ein Tipp beendet es
+ * (Startbild.tsx, beiEnde); wiederholt wird nur, falls ein Tipp ins Leere ging, weil das Bild
+ * gerade verschwand.
+ * Eingaben: Seite und der Knopf, der danach getippt wird. Ausgabe: keine.
  */
-async function startbildWeg(seite: Page): Promise<void> {
+export async function startbildWeg(seite: Page, ziel: Locator): Promise<void> {
+  await expect(ziel).toBeVisible({ timeout: ANSICHT_MS });
   const startbild = seite.getByTestId("abenteuer-startbild");
-  for (let tipp = 0; tipp < STARTBILD_TIPPS && (await startbild.count()) > 0; tipp++) {
-    await startbild.click().catch(() => undefined);
-  }
-  await expect(startbild).toHaveCount(0);
+  await expect(async () => {
+    if ((await startbild.count()) > 0) await startbild.click({ timeout: TIPP_MS });
+    await expect(startbild).toHaveCount(0, { timeout: TIPP_MS });
+  }).toPass({ timeout: ANSICHT_MS });
 }
 
-/** Höchstens so oft tippen: Animation überspringen, dann „Weiter“, einer Reserve. */
-const STARTBILD_TIPPS = 3;
+/** So lange darf die Spielansicht brauchen, bis ihr erster Knopf steht (Muster der Tests: 30 s). */
+const ANSICHT_MS = 30_000;
+/** Frist für einen Tipp auf das Startbild und sein Verschwinden. */
+const TIPP_MS = 2000;
 
 /**
  * Wartet, bis Geräusche, Großbilder und (falls nicht abgeschaltet) Maia im Hintergrund geladen sind (paket/aktton.ts schreibt

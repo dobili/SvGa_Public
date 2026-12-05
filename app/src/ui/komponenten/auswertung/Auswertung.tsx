@@ -14,7 +14,8 @@
  * eigene Seite, R55/R56). Ergebnis oben und Knöpfe unten stehen außerhalb (Ergebniskopf.tsx,
  * Partieabschluss.tsx). Unter der Zeitleiste öffnet sich auf Wunsch „Nochmal versuchen“ zu einem
  * eigenen Fehler (Q5-1a, Nochmalversuch.tsx). Die Werte rechnet useAuswertung im Hintergrund, die Urteile
- * spiel/auswertung.ts, die Kennzahlen seitenzahlen.ts.
+ * spiel/auswertung.ts, die Kennzahlen seitenzahlen.ts. Über den Momenten steht, wo der Leser die
+ * Eröffnung des Buches verließ (Buchabweichung.tsx, Funktion B, 5.12.2026).
  * Abhängigkeiten: momente.ts, zeitleiste.ts, Zeitleiste.tsx, Verlaufskurve.tsx, Zahlen.tsx, i18n.
  */
 import type { Color } from "chessops/types";
@@ -38,6 +39,7 @@ import { phasenabschnitte } from "./zeitleiste";
 import { Zeitleiste, type Phasenwahl } from "./Zeitleiste";
 import { MitInfoblase } from "../bausteine/Infoblase";
 import { Variantenzahl } from "../varianten/VariantenHinweis";
+import { Buchabweichung } from "./Buchabweichung";
 
 export type { Sprung } from "./sprung";
 
@@ -187,6 +189,7 @@ export function Auswertung(p: AuswertungEigenschaften) {
           {t("auswertungneu.leer")}
         </p>
       )}
+      {fertig && <Buchabweichung eintrag={p.eintrag} beiSprung={p.beiSprung} />}
       {fertig && <Momente {...p} seite={seite} beiSeite={setzeSeite} />}
       {fertig && p.zahlen && (
         <Zahlen partie={partie} seite={seite} zahlen={p.zahlen} beiSeite={setzeSeite} />

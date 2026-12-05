@@ -16,6 +16,7 @@ import { LEERE_GAMIFIZIERUNG } from "./gamifizierung";
 import { LEERES_PROFIL } from "./profil";
 import { LEERER_SPIELSTAND } from "./partien";
 import { linieAlsKnoten } from "../training/variationsquellen";
+import { LEERER_ABWEICHUNGSSTAND } from "../training/eigeneabweichungen";
 
 const JETZT = new Date("2026-10-15T10:00:00.000Z");
 
@@ -127,6 +128,8 @@ describe("Format 1", () => {
         abenteuer: null,
         abenteuerplaetze: [],
         abenteuersicherungen: [],
+        // Format 12: keine eigenen Eröffnungsabweichungen.
+        eigeneAbweichungen: LEERER_ABWEICHUNGSSTAND,
         // Format 7: Felder der Gamifizierung leer, das Tagesprotokoll aus den Datumsangaben
         // nachgetragen (die Übung hat kein gültiges Datum und zählt nicht).
         ...LEERE_GAMIFIZIERUNG,

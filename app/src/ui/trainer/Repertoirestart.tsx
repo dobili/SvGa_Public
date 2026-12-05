@@ -46,7 +46,7 @@ import {
   type Eroeffnungsquelle,
 } from "./eroeffnungsquelle";
 import { Praxiskopf, Praxisliste, Praxisschalter } from "./Praxiswahl";
-import { seitenzeile, SEITEN, type Einstellung } from "./startkarte/einstellung";
+import { seitenzeile, SEITEN, type Einstellung, type Startmodus } from "./startkarte/einstellung";
 import { Startkarte } from "./startkarte/Startkarte";
 import { useGemerkt, useGemerkterText } from "./startkarte/useGemerkt";
 
@@ -82,11 +82,13 @@ function Praxisstart({
   schalter,
   jeRunde,
   starte,
+  modi,
 }: {
   vorne: Einstellung;
   schalter: ReactNode;
   jeRunde: number;
   starte: (wahl: Repertoirewahl) => void;
+  modi: readonly Startmodus[];
 }) {
   const daten = useDaten(ladeEroeffnungsbaender, "eroeffnungsbaender");
   const [text, setzeText] = useGemerkterText(KENNUNG, "praxiswahl");
@@ -119,6 +121,7 @@ function Praxisstart({
         </>
       }
       nachStart={<Praxisliste werte={werte} setze={setzeWerte} />}
+      modi={modi}
       start={{
         zusatz: variantenzahl(anzahl),
         gesperrt: anzahl === 0,
@@ -131,7 +134,8 @@ function Praxisstart({
 /**
  * Die Startkarte des Repertoire-Trainers.
  *
- * Eingaben: Kapitel 2, Kapitel 3 (null, solange es lädt), Varianten je Runde, Rückruf beim Start.
+ * Eingaben: Kapitel 2, Kapitel 3 (null, solange es lädt), Varianten je Runde, Rückruf beim Start,
+ * weitere Arten zu üben („Wiederholen“ der eigenen Abweichungen, Funktion B).
  * Beispiel: „Aus: Gambits (Kapitel 3) · Eröffnung: Königsgambit · Du spielst: Weiß“.
  * Sonderfall: Ohne den Schalter „Praxis“ gilt eine gemerkte Quelle „praxis“ als Kapitel 2.
  */
@@ -140,11 +144,13 @@ export function Repertoirestart({
   kapitel3,
   jeRunde,
   starte,
+  modi = [],
 }: {
   kapitel2: Kapitel;
   kapitel3: Kapitel | null;
   jeRunde: number;
   starte: (wahl: Repertoirewahl) => void;
+  modi?: readonly Startmodus[];
 }) {
   const [praxis, setzePraxis] = useGemerkt(KENNUNG, "praxis", SCHALTER, "aus");
   const quellen = praxis === "an" ? ALLE_QUELLEN : BUCHQUELLEN;
@@ -162,7 +168,15 @@ export function Repertoirestart({
   const zeile = quellenzeile(quellen, quelle, setzeQuelle, "repertoire-quelle");
   const schalter = <Praxisschalter an={praxis === "an"} setze={schalte} />;
   if (quelle === "praxis")
-    return <Praxisstart vorne={zeile} schalter={schalter} jeRunde={jeRunde} starte={starte} />;
+    return (
+      <Praxisstart
+        vorne={zeile}
+        schalter={schalter}
+        jeRunde={jeRunde}
+        starte={starte}
+        modi={modi}
+      />
+    );
   const gambits = quelle === "kapitel3";
   return (
     <Eroeffnungsstart
@@ -176,6 +190,7 @@ export function Repertoirestart({
       hinweis={schalter}
       zusatz={variantenzahl(jeRunde)}
       starte={(wahl) => starte({ art: "buch", ...wahl })}
+      modi={modi}
     />
   );
 }

@@ -22,5 +22,29 @@
       "rv_sein": "ihr",
       "rv_Sein": "Ihr"
     }
+  },
+  "en": {
+    "rivale": {
+      "rivale": "Victor",
+      "rv_er": "he",
+      "rv_Er": "He",
+      "rv_ihn": "him",
+      "rv_Ihn": "Him",
+      "rv_ihm": "him",
+      "rv_Ihm": "Him",
+      "rv_sein": "his",
+      "rv_Sein": "His"
+    },
+    "rivalin": {
+      "rivale": "Victoria",
+      "rv_er": "she",
+      "rv_Er": "She",
+      "rv_ihn": "her",
+      "rv_Ihn": "Her",
+      "rv_ihm": "her",
+      "rv_Ihm": "Her",
+      "rv_sein": "her",
+      "rv_Sein": "Her"
+    }
   }
 }

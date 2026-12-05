@@ -43,7 +43,11 @@
   color: var(--spiel-creme);
 }
 
-/* Auf hellem Grund (Hauptmenü, Startkarte): „fare“ in Navy, ein Schatten in Navy-Tief. */
+/*
+ * Auf hellem Grund (Startkarte im hellen Farbschema): „fare“ in Navy, ein Schatten in Navy-Tief.
+ * Auf dunklem Grund (Hauptmenü mit Navy-Verlauf, Startkarte im dunklen Schema) bleibt „fare“
+ * creme wie beim großen Schriftzug (Befund der Selbstprüfung 5.12.2026: Navy auf Navy kaum lesbar).
+ */
 .schriftzug-mittel .schriftzug-wort {
   text-shadow: var(--schriftzug-px) var(--schriftzug-px) 0 var(--spiel-navy-tief);
 }
@@ -51,6 +55,17 @@
 .schriftzug-mittel .schriftzug-hinten {
   color: var(--spiel-navy);
   text-shadow: var(--schriftzug-px) var(--schriftzug-px) 0 var(--spiel-gold-tief);
+}
+
+.abenteuer-hauptmenue .schriftzug-mittel .schriftzug-hinten,
+:root[data-farbschema="dunkel"] .schriftzug-mittel .schriftzug-hinten {
+  color: var(--spiel-creme);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-farbschema="hell"]) .schriftzug-mittel .schriftzug-hinten {
+    color: var(--spiel-creme);
+  }
 }
 
 /* Der Bauer steht auf der Grundlinie, etwas größer als die Kleinbuchstaben. */

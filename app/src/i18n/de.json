@@ -2820,6 +2820,8 @@
   "spielen.abruf.ergebnis.niederlage": "Niederlage",
   "spielen.abruf.fern": "Fernschach",
   "spielen.abruf.schon": "schon in deinen Partien",
+  "spielen.abruf.grenze": "Es bleiben höchstens {grenze} Partien gespeichert: Dafür fallen {anzahl} ältere weg, Begegnungen aus dem Abenteuer zuerst.",
+  "spielen.abruf.grenzeEins": "Es bleiben höchstens {grenze} Partien gespeichert: Dafür fällt eine ältere weg, Begegnungen aus dem Abenteuer zuerst.",
   "spielen.abruf.uebernehmen": "Übernehmen ({anzahl})",
   "spielen.abruf.uebernommen": "{anzahl} Partien übernommen. Tippe unten eine an, dann wertet die App sie aus.",
   "spielen.abruf.uebernommenEins": "1 Partie übernommen. Tippe sie unten an, dann wertet die App sie aus.",

@@ -1,0 +1,406 @@
+// Ort: Stadtpark von Maple Falls, Stadtrand mit Weg nach Cedar Creek (Akt 1).
+// Figuren: Mr. Abernathy, Jo. Auslöser: parkbank (orte.json), bushaltestelle (neu, Bericht).
+//
+// Szenen der Story-Bibel (docs/spiel/05_Story_Bibel.md, Abschnitt 4): 7 Das vergessene Brett im
+// Park (Rätsel-Quest mapleFalls.verlorenesBrett, Partiefragment 0), 10 Jo auf der Halfpipe
+// (Straßengegnerin, Stellungsduell), 13 Aufbruch, zweiter Teil (Bus nach Cedar Creek).
+// Einstiege: „bibliothekar“, „parkbank“, „skater_jo“, „bushaltestelle“.
+// parkbankRaetselBestanden und ausgangMapleFallsSkaterJo setzt die Hülle
+// (regeln/dialogvariablen.ts); „abgebrochen“ zählt wie nicht gespielt (Regelwerk R35).
+// Die Bushaltestelle fährt mit reise() nach Cedar Creek und zurück kommt man über
+// cedar-creek-aussen.bus_zurueck an diesem Auslöser an.
+
+EXTERNAL beginneAufgaben(runde)
+EXTERNAL beginnePartie(begegnung)
+EXTERNAL reise(karte, ausloeser)
+EXTERNAL oeffneLaden(laden)
+EXTERNAL gibFund(kennung)
+
+VAR ambroseNenntNamen = false
+VAR held = "Du"
+VAR abernathyGetroffen = false
+VAR parkbankBrettGefunden = false
+VAR parkbankRaetselBestanden = false
+VAR abernathyBrief = false
+VAR joGetroffen = false
+VAR ausgangMapleFallsSkaterJo = ""
+VAR siegeMapleFallsSkaterJo = 0
+VAR aufbruchGesehen = false
+VAR ankunftCedarCreekGesehen = false
+// Wer mit {held} geht (regeln/gefolge.ts): Juno ab dem Ortsschild bis nach Cedar Creek.
+VAR begleiter = ""
+VAR patelGetroffen = false
+VAR hatLimo = false
+VAR limoGefragt = false
+VAR limoGebracht = false
+VAR nadelMapleFalls = 0
+VAR nadelCedarCreek = 0
+VAR stegNeuGesehen = false
+VAR initialenGefunden = false
+// Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
+// (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
+VAR abschiedGesehen = false
+// Aus maple-falls-dachboden.ink, port-delacroix-turnhalle.ink und weg-delacroix-desert.ink: Wann
+// Ambrose da ist (wie regeln/abwesenheit.ts). Hier nur gelesen, für seinen Satz am Kiosk.
+VAR ersteLektionBesprochen = false
+VAR tiefpunktGesehen = false
+VAR versoehnungGesehen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR ablauf = "szene"
+
+// ---------------------------------------------------------------- Mr. Abernathy
+
+=== bibliothekar ===
+{not amplatz: -> bibliothekar_unterwegs}
+{
+- not abernathyGetroffen: -> bibliothekar_sucht
+- parkbankRaetselBestanden and not abernathyBrief: -> bibliothekar_brief
+- abernathyBrief: -> bibliothekar_alltag
+- else: -> bibliothekar_wartet
+}
+
+=== bibliothekar_sucht ===
+// Szene 7 nach dem Roman, Kapitel 6, und der Dialogprüfung (VM37 bis VM42). Mr. Abernathy duzt
+// {held} (Entscheidung mittel-1: ein Schulkind; das „Sie“ klang fremd). Park: Rollen auf Beton,
+// Enten, der Wasserfall lauter als in der Stadt.
+~ abernathyGetroffen = true
+From here you can see the waterfall properly for the first time, a white ribbon between the trees. #sprecher:erzaehler #schwenk:mf12WasserfallBand
+On the next bench a very old man is patting down his pockets. Beside him, a thermos. #sprecher:erzaehler #schwenk:abernathy
+But I had … no, those are my glasses. The board, the board! #sprecher:abernathy #stimmung:ueberrascht
+Abernathy, delighted to meet you. Formerly a librarian, nowadays a searcher for things. #sprecher:abernathy #stimmung:laechelt
+My travel chess set. I left it on a bench, but which one? #sprecher:abernathy #stimmung:nachdenklich
+This morning I was down by the pond counting the ducks. After that I remember nothing. #sprecher:abernathy #stimmung:nachdenklich
+* [“I'll look for it for you.”]
+    How kind. There's a position set up on it – please don't move anything. #sprecher:abernathy #stimmung:laechelt
+* [“What does it look like?”]
+    Small, green, with magnetic pieces. Next to it there's a slip of paper with puzzles I can't solve. #sprecher:abernathy #stimmung:laechelt
+    And there's a position set up on it. Please don't move anything. #sprecher:abernathy #stimmung:laechelt
+- {not abschiedGesehen: A man who keeps positions. I like that. #sprecher:ambrose #stimmung:laechelt}
+-> END
+
+=== bibliothekar_wartet ===
+{parkbankBrettGefunden:
+    Ah, you've seen it? And the slip of paper? #sprecher:abernathy #stimmung:ueberrascht
+    White mates in one, it says. Three times. #sprecher:abernathy #stimmung:ueberrascht
+- else:
+    A bench, a green board. And ducks, I think. I'm afraid that's all I know. #sprecher:abernathy #stimmung:nachdenklich
+}
+-> END
+
+=== bibliothekar_brief ===
+~ abernathyBrief = true
+My board! And you solved the puzzles? #sprecher:abernathy #stimmung:froh
+Wonderful. #sprecher:abernathy #stimmung:froh
+He thanks you three times, each time for something different. #sprecher:erzaehler
+The position on the board comes from a letter. It was lying open on Margaret's kitchen table when we cleared out the house. #sprecher:abernathy #stimmung:nachdenklich
+Nothing but chess moves, line after line. Signed: A. #sprecher:abernathy #stimmung:nachdenklich
+W. #sprecher:abernathy #stimmung:nachdenklich
+You don't just throw something like that away. I copied it out – keep the copy. #sprecher:abernathy #stimmung:laechelt
+// Nach dem Abschied (abschiedGesehen) erkennt {held} die Züge selbst; Ambrose spricht nicht mehr.
+{abschiedGesehen:
+    A. W. #sprecher:erzaehler
+    You recognize the moves. This is how his game against Hale begins. #sprecher:erzaehler
+    -> END
+}
+You walk a little way along the pond. Ambrose is quiet for a long time. #sprecher:erzaehler #pause
+He copied it out. In pencil – on a scrap of paper. #sprecher:ambrose #stimmung:still #pause
+* [“Do you know the position?”]
+    Do I know it. It's mine. #sprecher:ambrose #stimmung:still
+    The beginning. Four moves, and on the fourth, my gambit. #sprecher:ambrose #stimmung:still #pause
+* [“What game is it?”]
+    An old one. Ask me another time, {ambroseNenntNamen:{held}|child}. #sprecher:ambrose #stimmung:still
+- I'm touched. And offended. #sprecher:ambrose #stimmung:lacht
+There's a pawn missing. #sprecher:ambrose #stimmung:lacht
+-> END
+
+=== bibliothekar_alltag ===
+{~Today I only forgot the thermos. A good day.|Margaret played by mail every Sunday. She borrowed all her chess books from me.|A librarian never stops sorting. Now I sort ducks.} #sprecher:abernathy #stimmung:laechelt
+-> END
+
+// ---------------------------------------------------------------- Die Parkbank
+
+=== parkbank ===
+{
+- not abernathyGetroffen:
+    A small green board lies on the bench. It surely belongs to someone. #sprecher:erzaehler
+    -> END
+- not parkbankBrettGefunden: -> parkbank_fund
+- not parkbankRaetselBestanden: -> parkbank_raetsel
+- else:
+    The bench is empty. Mr. Abernathy has his board back. #sprecher:erzaehler
+    -> END
+}
+
+=== parkbank_fund ===
+~ parkbankBrettGefunden = true
+On the bench lies a small green board with magnetic pieces. Next to it, a slip of paper with three little diagrams. #sprecher:erzaehler
+“White to move and mate in one.” #sprecher:erzaehler
+{not abschiedGesehen:
+    One move, {ambroseNenntNamen:{held}|apprentice}. Look where the king can still go. #sprecher:ambrose #stimmung:nachdenklich
+}
+-> parkbank_raetsel
+
+=== parkbank_raetsel ===
+* [Solve the puzzles]
+    ~ beginneAufgaben("mapleFalls.parkbankRaetsel")
+    -> END
+* [Not now]
+    -> END
+
+// ---------------------------------------------------------------- Jo
+
+=== skater_jo ===
+{not amplatz: -> skater_jo_unterwegs}
+{
+- not joGetroffen: -> jo_erstes_treffen
+- limoGefragt and hatLimo and not limoGebracht: -> jo_limo_gebracht
+- ausgangMapleFallsSkaterJo == "" or ausgangMapleFallsSkaterJo == "abgebrochen": -> jo_angebot
+- not limoGefragt: -> jo_limo
+- ausgangMapleFallsSkaterJo == "remis": -> jo_nach_remis
+- ausgangMapleFallsSkaterJo == "niederlage": -> jo_nach_niederlage
+- else: -> jo_nach_sieg
+}
+
+=== jo_erstes_treffen ===
+// Szene 10 nach dem Roman, Kapitel 7, und der Dialogprüfung (VM52 bis VM56).
+~ joGetroffen = true
+On the edge of the half-pipe lies a board so scratched you can only guess where the dark squares are. The pieces are already set up, in the middle of a position. #sprecher:erzaehler
+Jo. I play for lemonade. #sprecher:skaterJo #stimmung:laechelt
+-> jo_angebot
+
+=== jo_angebot ===
+Five minutes. One game. #sprecher:skaterJo #stimmung:laechelt
+// After the first win Jo plays from the start (jo_duell).
+{siegeMapleFallsSkaterJo >= 1: From the start this time. No head start for you. #sprecher:skaterJo #stimmung:laechelt|I don't play from the start, takes too long. #sprecher:skaterJo #stimmung:laechelt}
+{siegeMapleFallsSkaterJo >= 1: Loser gets the lemonade. #sprecher:skaterJo #stimmung:laechelt|You've got the better position. Loser gets the lemonade. #sprecher:skaterJo #stimmung:laechelt}
+* [“Deal.”]
+    -> jo_duell
+* [“Another time.”]
+    I'm here. Always. #sprecher:skaterJo #stimmung:laechelt
+    -> END
+
+=== jo_duell ===
+// Stellungsduell aus Abbildung 1.21 (Regelwerk C1, R13), Begegnung in begegnungen.json.
+// Nach dem ersten Sieg spielt Jo von vorn (regeln/freiestart.ts, Wunsch des Autors 25.11.2026).
+~ beginnePartie("mapleFalls.skaterJo")
+{siegeMapleFallsSkaterJo >= 1:
+    Jo sweeps the position off the board and sets up all the pieces again. Her hands are faster than her eyes. #sprecher:erzaehler
+- else:
+    Jo turns the board toward you. Her hands are faster than her eyes. #sprecher:erzaehler
+}
+-> END
+
+=== jo_nach_sieg ===
+// Jo ist pleite (deshalb holt der Held die Limo); Lektorat mittel-1, 19.11.2026.
+Okay, okay. You won. #sprecher:skaterJo #stimmung:laechelt
+I can't buy you a lemonade, I'm broke. But I'll tell everyone in the park. #sprecher:skaterJo #stimmung:laechelt
+Another one? But this time from the start, with all the pieces. #sprecher:skaterJo #stimmung:laechelt
++ [“Another one.”]
+    -> jo_duell
++ [“In a bit.”]
+    -> END
+
+=== jo_nach_niederlage ===
+{limoGebracht:
+    Won! The lemonade was good, but winning tastes better. #sprecher:skaterJo #stimmung:lacht
+- else:
+    Lemonade, please. With ice. #sprecher:skaterJo #stimmung:lacht
+}
+{not abschiedGesehen:
+    You forgot to ask what's hanging. #sprecher:ambrose #stimmung:nachdenklich
+}
++ [“Rematch.”]
+    -> jo_duell
++ [“In a bit.”]
+    -> END
+
+// Remis im Stellungsduell oder Endspiel (Regelwerk R13, R13a): Vorteil unter dem Mindest-
+// vorteil. Vorher ging es in jo_nach_sieg mit „gewonnen“ und Karte (schwacher Spieler im
+// Spieler-Durchlauf, 19.11.2026).
+=== jo_nach_remis ===
+A draw! That doesn't count – another one? #sprecher:skaterJo #stimmung:laechelt
++ [“Rematch.”]
+    -> jo_duell
++ [“In a bit.”]
+    -> END
+
+// ---------------------------------------------------------------- Limo für Jo (Bibel, Szene 10a)
+// Quest mapleFalls.limo: beginnt mit jo_limo (nach dem ersten Duell, gleich wie es ausging),
+// erledigt mit jo_limo_gebracht (nur mit hatLimo; die Hülle leitet den Besitz ab, die Quest nimmt
+// die Limo wieder weg). Die Limo kauft man im Kiosk von Mr. Patel (laeden.json, 5 Münzen).
+
+=== jo_limo ===
+~ limoGefragt = true
+{ausgangMapleFallsSkaterJo == "niederlage":
+    Loser gets the lemonade. That's how it works here. #sprecher:skaterJo #stimmung:laechelt
+- else:
+    The lemonade's actually on me. But I'm broke. #sprecher:skaterJo #stimmung:laechelt
+    Will you get one? Then I'll tell you something. #sprecher:skaterJo #stimmung:laechelt
+}
+Lemon. Mr. Patel knows; the kiosk is right over there. #sprecher:skaterJo #stimmung:laechelt
++ [“I'll get one.”]
+    I'll wait. #sprecher:skaterJo #stimmung:neutral
+    -> END
++ [“One more game first.”]
+    -> jo_duell
+
+=== jo_limo_gebracht ===
+~ limoGebracht = true
+You hand Jo the cold lemon soda. She drinks half the bottle in one go, sits down on the edge and lets her legs dangle. #sprecher:erzaehler
+{ausgangMapleFallsSkaterJo == "niederlage":
+    I always attack. I don't like moving backward – that's just how it is. #sprecher:skaterJo #stimmung:laechelt #pause
+    Not on the board either. #sprecher:skaterJo #stimmung:laechelt
+- else:
+    Thanks. You already beat me, so I won't give away much more. #sprecher:skaterJo #stimmung:laechelt
+    Just this much: I don't like moving backward. Rematch when I'm full. #sprecher:skaterJo #stimmung:laechelt
+}
+{not abschiedGesehen:
+    A lemonade for a weakness. A good trade. #sprecher:ambrose #stimmung:lacht
+}
+She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehler
+-> END
+
+// ---------------------------------------------------------------- Bushaltestelle
+
+=== bushaltestelle ===
+// Beim ersten Mal geht es nur zu Fuß mit Juno (Roman, Kapitel 10; Entscheidung des Hauptchats
+// 13.11.2026). Der Bus nach Cedar Creek ist erst nach der ersten Ankunft dort frei.
+{
+- not aufbruchGesehen:
+    This is where the bus to Cedar Creek stops. Today it leaves without you. #sprecher:erzaehler
+    -> END
+- not ankunftCedarCreekGesehen:
+    A note on the timetable: “Mr. Kettering only drives to Cedar Creek on Saturdays.” #sprecher:erzaehler
+    Juno is waiting on the country road. On foot, along the river. #sprecher:erzaehler
+    -> END
+- else:
+    The bus to Cedar Creek is at the stop, engine running. The driver nods to you. #sprecher:erzaehler #klang:bus #schwenk:bushaltestelle
+}
+* [Get on]
+    The bus pulls away, along the country road to Cedar Creek. #sprecher:erzaehler #szenenbild:busfahrt
+    ~ reise("cedarCreek.aussen", "bushaltestelle")
+    -> END
+* [Not now]
+    -> END
+
+// ---------------------------------------------------------------- Kiosk (G2) und Ortsausgang (W5)
+// Laden mapleFalls.kiosk mit Mr. Patel; oeffneLaden kommt mit Schritt 12 (laeden.json).
+// Der Ortsausgang „landstrasse“ führt auf die Route nach Cedar Creek (weg-maple-cedar.ink).
+
+=== kiosk ===
+{patelGetroffen:
+    {~Well, back again? Fresh cards just came in, and lemonade, in case Jo's thirsty again.|Welcome back. For coins you can get almost anything here, except victories.} #sprecher:patel #stimmung:laechelt
+- else:
+    ~ patelGetroffen = true
+    A little sales cart with a colorful awning. Behind the hatch a man is sorting magazines. #sprecher:erzaehler
+    Welcome to Patel's! Newspapers, lemonade and chess cards for the road. #sprecher:patel #stimmung:froh
+    // Karten als Sammelbilder (Wunsch des Autors, 3.12.2026): eine alte Serie, noch heute gedruckt.
+    The chess cards are an ancient series. They still print it, and people still collect it. #sprecher:patel #stimmung:laechelt
+    You earn coins by winning. At my place, you get rid of them again. #sprecher:patel #stimmung:lacht
+    {ersteLektionBesprochen and not abschiedGesehen and not (tiefpunktGesehen and not versoehnungGesehen):
+        So they still print them. Well then, I shall find my way to you through the new ones too. #sprecher:ambrose #stimmung:laechelt #pause
+    }
+}
+{limoGefragt and not limoGebracht and not hatLimo:
+    Did Jo send you? The one with the scratched-up board? #sprecher:patel #stimmung:laechelt
+    She only drinks lemon. #sprecher:patel #stimmung:laechelt
+    Jo has sent lots of people to fetch lemonade. But most of them never come back. #sprecher:patel #stimmung:laechelt
+}
+~ oeffneLaden("mapleFalls.kiosk")
+-> END
+
+=== landstrasse ===
+{
+- not aufbruchGesehen:
+    Here begins the country road to Cedar Creek. For today you'd rather stay in town. #sprecher:erzaehler
+- ankunftCedarCreekGesehen:
+    The country road to Cedar Creek. You already know the way. #sprecher:erzaehler
+// Begleiter auf Wegen (Wunsch des Autors, 25.11.2026): Juno steht am Ortsschild
+// (mapleFalls.junoLandstrasse) und geht von hier an mit, eine Kachel hinter {held}, bis Cedar
+// Creek. Vorher wartete sie nur im Text, und am Obststand legte sie einen Dollar in die Dose,
+// ohne da zu sein.
+- begleiter == "juno":
+    Juno walks beside you, backpack on her back. Two hours, along the river. #sprecher:erzaehler
+- else:
+    Juno is waiting at the town sign. Two hours, along the river. #sprecher:erzaehler
+    There you are! I brought cookies. #sprecher:juno #stimmung:froh
+    ~ begleiter = "juno"
+}
+-> END
+
+// ---------------------------------------------------------------- Runde 6: Steg S5
+
+// Morscher Steg zum Wasserfall (13_Wegenetz.md, S5). Nach der ersten Clubnadel hat Mr. Pratt ihn
+// selbst erneuert; dann Aussicht auf den Wasserfall und die Initialen im Geländer (Album).
+=== steg ===
+{nadelMapleFalls < 1:
+    Red-and-white tape in front of the boardwalk. A town sign: “Boardwalk rotten, being replaced.” #sprecher:erzaehler
+    Beneath it someone has written in ballpoint: “The town has no money.” #sprecher:erzaehler
+    -> END
+}
+{stegNeuGesehen:
+    -> steg_aussicht
+}
+~ stegNeuGesehen = true
+The tape is gone. The boards are new and smell of resin. #sprecher:erzaehler
+A note on the post: “For trophies I'll build anything. Pratt.” #sprecher:erzaehler
+-> steg_aussicht
+
+=== steg_aussicht ===
+From the end of the boardwalk you can see the little waterfall behind the maples. #sprecher:erzaehler #schwenk:mf12WasserfallBand
+{initialenGefunden:
+    -> END
+}
+~ initialenGefunden = true
+Someone has carved letters into the railing: “M. W. + E. C. 1952”. #sprecher:erzaehler
+~ gibFund("initialen1952")
+-> END
+
+// ---------------------------------------------------------------- Runde 6: Stamm auf dem Zedernpfad (S2)
+
+// Vor dem Übergang „zedernpfad“ (wenn: nadelCedarCreek).
+=== stamm_s2 ===
+{nadelCedarCreek >= 1:
+    -> END
+- else:
+    Past the bridge a fallen cedar lies across the path. You can't get any further from here. #sprecher:erzaehler
+    Someone will have to haul the trunk away with a rope and pulley. Maybe someone in Cedar Creek needs wood. #sprecher:erzaehler
+    -> END
+}
+
+// Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): Rätsel gelöst oder nicht.
+=== parkbank_danach ===
+{parkbankRaetselBestanden:
+    Three positions, three mates in one. You fold up the green board. #sprecher:erzaehler
+    {not abschiedGesehen:
+        Well counted. The gentleman with the thermos is looking for his board – bring it to him. #sprecher:ambrose #stimmung:laechelt
+    - else:
+        Mr. Abernathy is waiting up on his bench. He's surely looking for his board already. #sprecher:erzaehler
+    }
+- else:
+    In one position the king still slips away. The slip of paper stays on the bench. #sprecher:erzaehler
+    {not abschiedGesehen:
+        One still slips away from you. Count his squares, one after another. #sprecher:ambrose #stimmung:nachdenklich
+    }
+}
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt abernathy zu manchen Stunden
+// woanders hin (Park (Bank) und nachts Diner);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== bibliothekar_unterwegs ===
+{ablauf == "nacht": In the diner Mr. Abernathy sits at a round table, a cup of tea and a book without a cover in front of him.|Mr. Abernathy sits on the long bench in the park, the thermos beside him, reading.} #sprecher:erzaehler
+Reading is a kind of searching too. Just sitting down. #sprecher:abernathy #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt skaterJo zu manchen Stunden
+// woanders hin (Bank am Rand des Parks, nachts Diner);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== skater_jo_unterwegs ===
+{ablauf == "nacht": Jo sits in a booth at the diner, the board under the table, eating fries one at a time.|Jo sits on a bench at the edge of the park, the board across her knees, tightening an axle.} #sprecher:erzaehler
+Quitting time for the wheels. #sprecher:skaterJo #stimmung:laechelt
+-> END

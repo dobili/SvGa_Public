@@ -7,6 +7,7 @@
  * „Deine Daten“ und dass der Service Worker keine Antwort der Plattformen zwischenspeichert.
  */
 import { expect, test, type Page } from "@playwright/test";
+import { eintrag, spielePartienEin } from "./auswertungpartie";
 import { oeffneEinstellungsseite, oeffneProfil, starteImBrowser } from "./hilfen";
 
 const LICHESS = "https://lichess.org/api/games/user/**";
@@ -180,5 +181,35 @@ test("Deine Daten: Datenschutzabsatz zum Holen der Partien mit beiden Links", as
   await expect(absatz.getByRole("link", { name: "Datenschutz bei Chess.com" })).toHaveAttribute(
     "href",
     "https://www.chess.com/legal/privacy",
+  );
+});
+
+test("Grenze von 50 Partien: Hinweis, wenn die Auswahl ältere Partien verdrängt", async ({
+  page,
+}) => {
+  await page.route(LICHESS, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/x-chess-pgn",
+      headers: { "access-control-allow-origin": "*" },
+      body: LICHESS_ANTWORT,
+    }),
+  );
+  await starteImBrowser(page);
+  const SCHON_GESPEICHERT = 49;
+  const alt = Array.from({ length: SCHON_GESPEICHERT }, (_, i) => {
+    const e = eintrag();
+    return { ...e, partie: { ...e.partie, id: `alt-${i}` } };
+  });
+  await spielePartienEin(page, alt);
+  const abruf = await oeffneAbruf(page);
+  await abruf.getByLabel("Dein Benutzername").fill("Probe_Leser");
+  await abruf.getByRole("button", { name: "Partien holen" }).click();
+  const liste = page.getByTestId("abrufliste");
+  await liste.getByRole("checkbox").first().check();
+  await expect(page.getByTestId("abruf-grenze")).toHaveCount(0);
+  await liste.getByRole("button", { name: "Alle wählen" }).click();
+  await expect(page.getByTestId("abruf-grenze")).toContainText(
+    "höchstens 50 Partien gespeichert: Dafür fällt eine ältere weg",
   );
 });

@@ -20,6 +20,7 @@ function aufgabe(nummer: number, lichess = false): Blattaufgabe {
     aufgabe: [],
     loesung: [{ art: "text", text: "1... Th1+ 2. Kd2 Txa1", stil: "fett" }],
     motiv: "spiess",
+    mattbild: null,
     lichess,
   };
 }
@@ -37,6 +38,12 @@ describe("Arbeitsblatt", () => {
     expect(html).toContain('data-testid="druckloesungen"');
     expect(html).toContain("1... Th1+ 2. Kd2 Txa1");
     expect(html).toContain("(Spieß)");
+    // Eine Mattaufgabe ohne Motiv nennt ihr Mattbild.
+    const matt = { ...aufgabe(8), motiv: null, mattbild: "grundreihe" as const };
+    const mitMatt = renderToStaticMarkup(
+      <Arbeitsblatt aufgaben={[matt]} wahl={grundwahl("taktik")} ueberschrift="Taktik" />,
+    );
+    expect(mitMatt).toContain("(Grundreihenmatt)");
     // Quelle auf jeder Seite, mit Lichess-Lizenz, weil eine Aufgabe von dort kommt.
     expect(html.match(/data-testid="druckquelle"/g)).toHaveLength(3);
     expect(html).toContain("Schach von Grund auf");

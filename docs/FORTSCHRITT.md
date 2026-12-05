@@ -39,7 +39,20 @@ Stand: 5.12.2026, mittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Hand d
 - 0.3.120: CI wieder lauffähig: Der Kalender des Gegners des Tages liegt in
   regeln/tageskalender.ts, damit Zielsuche und Tagebuch nicht Engine und Sprachdateien in die
   Oberflächentests ziehen (dort fehlte der JSON-Importzusatz, alle Abenteuer-Prüfungen brachen ab).
-- Nach dem Abspann, Abenteuer 4 und 5 (Version setzt der Hauptchat, N2983): „Die übrigen Säcke“
+- 0.3.121: Zweig app-format-teilen (Speicherformat geteilt, Hinweis auf die Grenze von 50 Partien,
+  Mattbild in der Druckansicht; N2983). In Arbeit: Nachspiel 4 und 5 (Helfer), App-Chat dünnt
+  die App-Teile der Aufgabenliste aus und macht wacklige Abenteuer-Tests robust.
+- 0.3.122: Englische Fassung des Spiels (Erweiterung I): Spieltexte `texte/en.json` (3936
+  Schlüssel), 81 englische Dialoge in `dialoge/en/` (Diner, Wohnzimmer, Museum folgen mit
+  Nachspiel 4 und 5, bis dahin deutsch), Rivale und Rivalin mit englischen Pronomen. Die Sprache
+  folgt der Sprache der App. Dauertest `test_abenteuer_englisch.py`: gleiche Knoten, Sprünge,
+  Variablen und Tags wie deutsch. Varianten heißen „Losing Chess“ und „Fog Chess“.
+- Aufgabenliste 427 → 190 Punkte (App-Chat App-Teile, Helfer Spielteile). Abends: Autor nickt I bis M
+  ab und wünscht Selbstprüfung seiner Punkte. Laufend: Übersetzung Englisch (5 Helfer, Ausgabe
+  im Arbeitsordner, Dialoge in 4 Gruppen ohne Diner, Wohnzimmer, Museum), Selbstprüfung der
+  Spielpunkte (Ergebnisliste, Haupt-Chat trägt ein), Nachspiel 4 und 5. Danach J, K, L, M.
+- 0.3.123: Selbstprüfung der Spielpunkte (192 → 183 Punkte, 73 „Vorgeprüft“, Logo „fare“ im
+  Dunkeln und Jos Einstieg behoben). Nach dem Abspann, Abenteuer 4 und 5 (N2985), englisch übersetzt: „Die übrigen Säcke“
   (Teague, Siegelrunde, drei Briefe von 1866, Sanduhr) und „Die Pacht“ (Hector, Tischsets,
   Schachabend als Simultan). Nächster Schritt: Abenteuer 6 und 7 (Docs 34).
 - Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,

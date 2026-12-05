@@ -15,7 +15,7 @@ import { useMemo, useState } from "react";
 import { useNavigation } from "../../../app/navigationsKontext";
 import { t, tZahl } from "../../../i18n/sprache";
 import type { Abrufliste, Abrufpartie } from "../../../spiel/abrufpartien";
-import { legeAb } from "../../../speicher/partien";
+import { legeAb, MAX_PARTIEN } from "../../../speicher/partien";
 import { aendere, useSpeicher } from "../../../speicher/speicher";
 import { angaben } from "./abruftexte";
 
@@ -62,6 +62,22 @@ function Zeile(props: {
         </span>
       </label>
     </li>
+  );
+}
+
+/**
+ * Hinweis, wenn die Auswahl ältere Partien über die Grenze drängt (speicher/partien.ts,
+ * MAX_PARTIEN). Warum: Wer 20 Partien auf einmal holt, soll nicht still seine eigenen alten
+ * Partien samt Auswertung verlieren.
+ * Beispiel: 45 gespeichert, 10 gewählt → „Dafür fallen 5 ältere weg“.
+ */
+function Grenzhinweis({ gespeichert, gewaehlt }: { gespeichert: number; gewaehlt: number }) {
+  const weg = gespeichert + gewaehlt - MAX_PARTIEN;
+  if (gewaehlt === 0 || weg <= 0) return null;
+  return (
+    <p className="hinweis klein" data-testid="abruf-grenze">
+      {tZahl("spielen.abruf.grenze", weg, { anzahl: weg, grenze: MAX_PARTIEN })}
+    </p>
   );
 }
 
@@ -144,6 +160,7 @@ export function Abrufliste({ liste, plattform }: { liste: Abrufliste; plattform:
           {meldung}
         </p>
       )}
+      <Grenzhinweis gespeichert={gespeichert.length} gewaehlt={auswahl.length} />
       <button
         type="button"
         className="knopf-haupt"

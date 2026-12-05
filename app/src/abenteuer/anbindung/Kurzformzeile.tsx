@@ -15,7 +15,7 @@ import type { Partie } from "../../spiel/partie";
 import type { Begegnungsdaten } from "../daten/laden";
 import { tSpiel } from "../texte/texte";
 import { ausgangAus } from "./partieergebnis";
-import { verlaufAlsText, zieltext } from "./kurzformtexte";
+import { einstiegstext, verlaufAlsText, zieltext } from "./kurzformtexte";
 import type { Kurzformstand } from "./useKurzform";
 
 /** Ziel und restliche Züge, solange die Partie läuft. */
@@ -56,7 +56,7 @@ export function Erzaehlvorhang({
 }) {
   const schonGezogen = partie.zuege.some((z) => z.von === "leser");
   const [zu, setzeZu] = useState(schonGezogen);
-  const vorher = begegnung?.erzaehlung?.vorher;
+  const vorher = begegnung ? einstiegstext(begegnung, partie) : undefined;
   if (!begegnung || !vorher || zu || schonGezogen || partie.ende) return null;
   const verlauf = verlaufAlsText(verlaufDer(begegnung, partie), sprache());
   return (

@@ -1,0 +1,282 @@
+// Weg 9 von Crossroads nach Pinewood Camp: Karten „Schutzhütte“ und „Riesenbäume“ (Akt 4,
+// Szene 94 der Story-Bibel, Abschnitt 29; Landschaft L2 Fernwanderweg, Weltbeschreibung 5.12, O3).
+//
+// Stationen (W4): Hüttenwirtin Greta mit Blindschach (Begegnung wegCrossroadsPinewood.blindschach,
+// Gegner Ambrose; Buchbezug Kapitel 11, Varianten berechnen), Rätseltafel (Runde
+// wegCrossroadsPinewood.tafel, Quest wegCrossroadsPinewood.tafelHuette), Rangerhaus mit
+// Bärenspuren. Einstiege wie in orte.json: greta, zurueck_crossroads, tafel, rangerhaus. Die
+// Ankunft im Camp erzählt pinewood-camp-aussen.ankunft_zu_fuss.
+//
+// Blindschach ist die erste gebaute Variante (Begegnungsfeld variante „blind“); sie zählt nie für
+// Nadeln, Wertung oder die App. Ambrose ist der Gegner, weil er zwölf Jahre Fernpartien gespielt hat
+// (Bibel Szene 94); Greta selbst hat kein Gegnerprofil.
+// Variablen: wegCrossroadsPinewoodTafelBestanden und ausgangWegCrossroadsPinewoodBlindschach setzt
+// die Hülle (R42); die übrigen setzt diese Datei.
+
+EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneAufgaben(runde)
+EXTERNAL gibFund(kennung)
+
+VAR held = "Du"
+VAR buchseiten = 0
+VAR kreideTreffpunkte = 0
+VAR wegCrossroadsPinewoodTafelBestanden = false
+VAR ausgangWegCrossroadsPinewoodBlindschach = ""
+VAR gretaGetroffen = false
+VAR varianteBlindschachGelernt = false
+VAR wegCrossroadsPinewoodLebendschachBestanden = false
+VAR lebendschachGesehen = false
+VAR lebendschachBelohnt = false
+VAR kreide4Gefunden = false
+VAR seite10Gefunden = false
+VAR finchFiguren = 0
+VAR finchDameGefunden = false
+// Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
+// (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
+VAR abschiedGesehen = false
+// Kapitel 54 (Roman): Ambrose sieht die Stellung der Fernpartie nicht mehr im Dunkeln.
+VAR esIstStillGesagt = false
+VAR baeumeGesehen = false
+// Setzt die Hülle nach jeder gespielten Runde, auch ohne Bestehen (regeln/dialogvariablen.ts).
+VAR wegCrossroadsPinewoodTafelVersucht = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR ablauf = "szene"
+
+// ---------------------------------------------------------------- Greta und das Blindschach
+
+=== greta ===
+{not amplatz: -> greta_unterwegs}
+{
+- not gretaGetroffen: -> greta_erstes_treffen
+- ausgangWegCrossroadsPinewoodBlindschach == "sieg" or ausgangWegCrossroadsPinewoodBlindschach == "remis" or ausgangWegCrossroadsPinewoodBlindschach == "niederlage": -> greta_nach_partie
+- else: -> greta_angebot
+}
+
+=== greta_erstes_treffen ===
+// Kapitel 54 (Roman): Blindschach auf der Bank; Ambrose sieht für {held}. Klang: nur Stimmen, die
+// Züge sagen; Ambroses Thema ohne Begleitung.
+~ gretaGetroffen = true
+~ varianteBlindschachGelernt = true
+Hikers with dusty boots sit by a log cabin. They have no board, but they're playing. #sprecher:erzaehler #musik:aus
+Knight f3. #sprecher:greta #stimmung:nachdenklich
+d5. #sprecher:erzaehler
+A man says it without opening his eyes. #sprecher:erzaehler
+Where's the board? #sprecher:juno #stimmung:ueberrascht
+When you walk for three weeks, you don't carry wood you don't need. The board is in here. #sprecher:greta #stimmung:laechelt
+She taps her forehead. #sprecher:erzaehler
+On the first day you see nothing. On the third, the center. #sprecher:greta #stimmung:laechelt
+After a week, everything. Greta. #sprecher:greta #stimmung:laechelt
+I make the coffee around here. #sprecher:greta #stimmung:laechelt
+She lets you join in. After six moves you no longer know where your bishop is. #sprecher:erzaehler #musik:blindschach
+// Nach dem Abschied (abschiedGesehen) sieht Ambrose nicht mehr für {held}: {held} findet den Läufer selbst.
+{abschiedGesehen:
+    You close your eyes and replay the moves in your head. c4. #sprecher:erzaehler
+    -> ansage
+}
+c4. It's on c4. #sprecher:ambrose #stimmung:laechelt
+You put it there on move three. #sprecher:ambrose #stimmung:laechelt
+His eyes are closed, his hands behind his back. His face is calmer than you've ever seen it. #sprecher:erzaehler #musik:ambrose.still
+For twelve years I played games by letter. I got up with the position and went to bed with it. #sprecher:ambrose #stimmung:friedlich
+And afterward I had nothing else. One single position, in the dark. #sprecher:ambrose #stimmung:nachdenklich
+* [“That sounds awful.”]
+- It was awful. But it's also a home. #sprecher:ambrose #stimmung:nachdenklich
+This seeing without eyes. #sprecher:ambrose #stimmung:nachdenklich
+I didn't know you could practice it. On a hiking trail, for fun. #sprecher:ambrose #stimmung:laechelt
+Tell the lady: bishop takes f7, check. #sprecher:ambrose #stimmung:laechelt
+-> ansage
+
+= ansage
+* [“Bishop takes f7, check.”]
+- Greta opens her eyes. #sprecher:erzaehler
+But it isn't even standing … #sprecher:greta #stimmung:ueberrascht
+Her lips move. #sprecher:erzaehler
+Yes. It's standing there. #sprecher:greta #stimmung:laechelt
+Since move three. You see well, for a first day. #sprecher:greta #stimmung:laechelt
+{abschiedGesehen: -> greta_angebot}
+* [“I've got a friend. He sees for me.”]
+- Then hold on to him. You don't find those often. #sprecher:greta #stimmung:laechelt
+-> greta_angebot
+
+=== greta_angebot ===
+// Blindschach an der Hütte ist die Partie gegen Ambrose (Begegnung wegCrossroadsPinewood.blindschach);
+// nach dem Abschied (abschiedGesehen) gibt es sie nicht mehr.
+{abschiedGesehen:
+    Greta pours coffee. The hikers call out their moves, and you listen with your eyes closed. #sprecher:erzaehler
+    -> END
+}
+Your friend plays, doesn't he? Sit down on the bench, the two of you. #sprecher:greta #stimmung:laechelt
+You call the moves, I'll write them down. #sprecher:greta #stimmung:laechelt
++ [Blindfold chess against Ambrose]
+    The pieces vanish. Only the moves remain. #sprecher:erzaehler
+    ~ beginnePartie("wegCrossroadsPinewood.blindschach")
+    -> END
++ [“Not now.”]
+    The cabin's been standing for a hundred years. It's not going anywhere. #sprecher:greta #stimmung:laechelt
+    -> END
+
+=== greta_nach_partie ===
+// Je nach Ausgang (Lektorat mittel-1, 19.11.2026: vorher Zufallssätze, auch nach einer Niederlage).
+{ausgangWegCrossroadsPinewoodBlindschach:
+- "sieg": You won, blind! The hikers over there can't stop talking about you. #sprecher:greta #stimmung:froh
+- "remis": A draw, blind. Not many manage that around here. #sprecher:greta #stimmung:laechelt
+- else:
+    You lost, but you called your moves right to the end. That counts for more than the point. #sprecher:greta #stimmung:laechelt
+    Soup? #sprecher:greta #stimmung:laechelt
+}
+{ausgangWegCrossroadsPinewoodBlindschach == "niederlage":
+    {not abschiedGesehen:
+        Lost against someone who hasn't seen a board in ages. No shame in that. #sprecher:ambrose #stimmung:lacht
+    }
+}
++ {not abschiedGesehen} [Another blindfold game]
+    ~ beginnePartie("wegCrossroadsPinewood.blindschach")
+    -> END
++ [“I'll hike on.”]
+    Happy hiking. The bears are full this time of year – mostly. #sprecher:greta #stimmung:lacht
+    -> END
+
+// ---------------------------------------------------------------- Rätseltafel
+
+=== tafel ===
+{wegCrossroadsPinewoodTafelBestanden:
+    On the cabin wall, written in charcoal: “Solved. Keep it up, hiker.” #sprecher:erzaehler
+    -> END
+}
+// Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
+// wortgleich neu an).
+{wegCrossroadsPinewoodTafelVersucht: Your marks from the last attempt are still on the slate. It isn't fully solved. #sprecher:erzaehler}
+A slate hangs on the cabin wall: “Three positions. Calculate first, then move. Like hiking.” #sprecher:erzaehler
+{not abschiedGesehen:
+    Two moves ahead. What does he answer, what do I play then? #sprecher:ambrose #stimmung:nachdenklich
+    Calculate it to the end, {held}. #sprecher:ambrose #stimmung:nachdenklich
+}
++ [Solve the puzzles]
+    ~ beginneAufgaben("wegCrossroadsPinewood.tafel")
+    -> END
++ [Move on]
+    -> END
+
+// ---------------------------------------------------------------- Rangerhaus und Weg
+
+=== rangerhaus ===
+{not baeumeGesehen:
+    ~ baeumeGesehen = true
+    The trees are so thick that ten people couldn't link arms around them. The bark is red, soft and deeply furrowed. #sprecher:erzaehler #geraeusch:wald_tief #musik:wald.orgelpunkt
+    {not abschiedGesehen:
+        These are older. Older than the ones in Cedar Creek, older than I am, than the land, than the game. #sprecher:ambrose #stimmung:ueberrascht
+        I take back what I said back then. The cedars were children. #sprecher:ambrose #stimmung:lachtOhneSpott
+    }
+    -> END
+}
+{~A note hangs on the ranger station: “Bear tracks by the creek. Don't leave food out.”|In the fog between the giant trees the ranger station looks as tiny as a chess piece.|In front of the ranger station, a print in the mud as big as a frying pan.} #sprecher:erzaehler
+-> END
+
+
+=== zurueck_crossroads ===
+The long-distance trail leads back out of the forest, to the crossroads on the prairie. #sprecher:erzaehler
+-> END
+
+// ---------------------------------------------------------------- Ereignis: Lebendschach
+// Runde 6 (Dokument 15, 2.11): Ezra und die Pfadfinder aus Pinewood Camp üben auf dem Rasenbrett.
+// Bis die Brettansicht mit der Lichtung gebaut ist (mittel-2), eine Aufgabenrunde. Quest
+// wegCrossroadsPinewood.lebendschach; Lohn Fund fotoLebendschach.
+
+=== ereignis_lebendschach ===
+{lebendschachBelohnt: -> lebendschach_danach}
+{wegCrossroadsPinewoodLebendschachBestanden: -> lebendschach_ende}
+{lebendschachGesehen: -> lebendschach_angebot}
+~ lebendschachGesehen = true
+In the clearing a board of lawn and gravel has been laid out. Thirty kids in white and black vests wait along the edges. #sprecher:erzaehler
+Ezra, counselor at the camp. Our commander of the White army is in his tent with a fever. #sprecher:ezra #stimmung:laechelt
+You've come just in time. Can you give commands? #sprecher:ezra #stimmung:laechelt
+-> lebendschach_angebot
+
+=== lebendschach_angebot ===
+The kids only move when they hear the move called out loud. And whoever is about to be captured protests. #sprecher:ezra #stimmung:laechelt
+{not abschiedGesehen:
+    Don't sacrifice anyone without need, {held}. These pieces have a voice. #sprecher:ambrose #stimmung:nachdenklich
+}
++ [“I'll command.”]
+    ~ beginneAufgaben("wegCrossroadsPinewood.lebendschach")
+    -> END
++ [“Not now.”]
+    We're practicing for the summer festival. You'll find us here. #sprecher:ezra #stimmung:laechelt
+    -> END
+
+=== lebendschach_ende ===
+~ lebendschachBelohnt = true
+The white kids throw their arms up. A captured black pawn sits down in the grass and shouts: “I was just getting so far forward!” #sprecher:erzaehler
+Well commanded. The kids want a photo with you. #sprecher:ezra #stimmung:froh
+~ gibFund("fotoLebendschach")
+-> END
+
+=== lebendschach_danach ===
+// Lektorat 19.11.2026: Ezra ist inzwischen im Camp; auf der Lichtung erzählen die Kinder.
+{~A few kids are practicing in the clearing. One shouts: “When are you commanding again?”|The commander of the White army is healthy again and shouts: “You were too hard on the pawns!”|A cardboard sign hangs at the clearing: “Summer festival! Living chess for everyone.”} #sprecher:erzaehler
+-> END
+
+=== seite10 ===
+{seite10Gefunden:
+    This is where the page was. There's nothing between the roots anymore. #sprecher:erzaehler
+    -> END
+}
+Between the roots of a giant sequoia sticks a loose page with a position drawn on it. #sprecher:erzaehler
+{not abschiedGesehen:
+    A sheet of paper on a tree older than any paper. #sprecher:ambrose #stimmung:nachdenklich
+}
+~ seite10Gefunden = true
+~ buchseiten = buchseiten + 1
+~ gibFund("seite10")
+-> END
+
+// ---------------------------------------------------------------- Mammutbaum: Finchs Dame
+
+=== finch_dame ===
+{finchDameGefunden:
+    Only moss sits in the fork of the branch now. #sprecher:erzaehler
+    -> END
+}
+In the fork of a giant sequoia's branch, just within reach, a little tin finch glints. Below it sits a white boxwood queen. #sprecher:erzaehler
+A square is burned into her base. #sprecher:erzaehler
+{not abschiedGesehen:
+    The strongest piece, hidden in the oldest tree. Finch had a sense for that sort of thing. #sprecher:ambrose #stimmung:laechelt
+}
+~ finchDameGefunden = true
+~ finchFiguren = finchFiguren + 1
+~ gibFund("finchDame")
+-> END
+
+// ---------------------------------------------------------------- Holzfällerhütte: Kreidespringer K4
+
+=== kreide4 ===
+{kreide4Gefunden:
+    The chalk knight on the cabin is still there. Someone has gone over it again. #sprecher:erzaehler
+    -> END
+}
+A chalk knight is drawn on the wall of the lumberjack's cabin. Underneath, small: “K4. If you know the word, you're in.” #sprecher:erzaehler
+{not abschiedGesehen:
+    That knight again. It travels faster than we do. #sprecher:ambrose #stimmung:laechelt
+}
+~ kreide4Gefunden = true
+~ kreideTreffpunkte = kreideTreffpunkte + 1
+~ gibFund("kreide4")
+-> END
+
+// Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026).
+=== lebendschach_rueckmeldung ===
+{wegCrossroadsPinewoodLebendschachBestanden: -> ereignis_lebendschach}
+The White army stands on the lawn at a loss; a pawn is protesting loudly. #sprecher:erzaehler
+Not won yet. The kids want to go again right away! #sprecher:ezra #stimmung:lacht
+Let me know when you're commanding again. #sprecher:ezra #stimmung:lacht
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt greta zu manchen Stunden
+// woanders hin (Bank an der Feuerstelle);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== greta_unterwegs ===
+{ablauf == "nacht": Greta is still sitting on the bench by the fire pit, poking at the embers. The hikers are already asleep.|Greta sits on the bench by the fire pit, the coffeepot beside her, poking at the embers.} #sprecher:erzaehler
+Sit down. At a fire you sit, nobody stands. #sprecher:greta #stimmung:laechelt
+-> END

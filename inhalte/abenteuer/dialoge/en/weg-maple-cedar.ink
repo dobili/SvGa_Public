@@ -1,0 +1,580 @@
+// Route 1 von Maple Falls nach Cedar Creek: Karten „Landstraße“ und „Flussweg“ (Akt 1, W5 in
+// docs/spiel/08_Wege_und_Entdeckungen.md).
+//
+// Stationen (W4): Rätseltafel am Ortsausgang (drei Mattaufgaben), Wanderer mit einer Weisheit aus
+// Kapitel 1 bis 3, Straßengegnerin Nia (Jos Freundin, Blitz 3 + 2, Stellungsduell aus
+// Abbildung 3.77), Fund „altes Partieformular“ (E4, wird später im Archiv von Cedar Creek
+// entschlüsselt), Rastbank am Fluss, Ortsschild von Cedar Creek.
+// Einstiege: „tafel“, „wanderer“, „gegnerin“, „fund_formular“, „fund_muenzen“, „rast“,
+// „schild_cedar“.
+//
+// Runde 11 (13.11.2026): Teil B2 der Dialogprüfung (docs/spiel/22_Dialogpruefung.md, VC1 bis
+// VC25) und der Roman zu Akt 1 (roman/akt1_teil3.md, Kapitel 10) eingearbeitet. Maßstab ist der
+// Roman: Auf der Landstraße schweigt Ambrose; sein erster Satz fällt am Stein der Fährstelle
+// (Knoten und Auslöser „faehrstein“; die Rastbank „rast“ zeigt nur hinüber). „Später“ fällt in
+// Akt 1 nur dreimal (erster Tag, Archiv, Steg); hier heißen die Wahlen „Nicht jetzt.“.
+//
+// Kennungen (zweiteilig, wie die Schemas verlangen): Begegnung „wegMapleCedar.nia“ (Variable
+// ausgangWegMapleCedarNia, R42), Runde „wegMapleCedar.tafel“ (runden.json, Variable in der
+// Langform wegMapleCedarTafelBestanden, damit sie nicht mit anderen Tafeln kollidiert). Beide setzt die Hülle (regeln/dialogvariablen.ts); „abgebrochen“ zählt wie
+// nicht gespielt (R35). gibFund kommt mit Schritt 11. Auslöser wie in orte.json: tafel,
+// fundFormular, rast, fundMuenzen, schildCedar; Figuren wanderer und gegnerin.
+
+EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneAufgaben(runde)
+EXTERNAL gibFund(kennung)
+
+VAR ambroseNenntNamen = false
+VAR buchseiten = 0
+VAR finchFiguren = 0
+VAR held = "Du"
+VAR wegMapleCedarTafelBestanden = false
+VAR wandererBesuche = 0
+VAR niaGetroffen = false
+VAR ausgangWegMapleCedarNia = ""
+// Ausgang des Duells mit Jo im Park (setzt die Hülle): Nia spricht nur dann von Jo, wenn {held}
+// wirklich gegen sie gespielt hat (Dialogprüfung, 17.11.2026).
+VAR ausgangMapleFallsSkaterJo = ""
+VAR formularGefunden = false
+VAR muenzenGefunden = false
+VAR nadelMapleFalls = 0
+VAR nadelCedarCreek = 0
+VAR wegMapleCedarFinchFallenBestanden = false
+VAR odetteGetroffen = false
+VAR flohmarktKarteErhalten = false
+VAR seite00Gefunden = false
+VAR finchBauerAGefunden = false
+VAR gatterOffenGesehen = false
+VAR nadelRiverton = 0
+VAR nadelIronwood = 0
+VAR adaGetroffen = false
+VAR faehrsteinGesehen = false
+VAR tafelGesehen = false
+VAR junoWegErzaehlt = false
+VAR schildCedarGesehen = false
+// Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
+// (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
+VAR abschiedGesehen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR ablauf = "szene"
+
+// ---------------------------------------------------------------- Rätseltafel
+
+=== tafel ===
+{not amplatz: -> tafel_unterwegs}
+{wegMapleCedarTafelBestanden:
+    On the board it says in chalk: “Solved!” Someone has drawn a smiley next to it. #sprecher:erzaehler
+    {junoErzaehltNoch(): -> juno_weg}
+    -> END
+}
+// Erster Blick: aus der VAR, nicht aus dem Besuchszähler; die App beginnt jeden Dialog als neue
+// Geschichte, „tafel == 1“ galt deshalb immer (python -m pipeline.abenteuer.inkbesuche, 17.11.2026).
+{not tafelGesehen: Behind the park the town simply stops. A sign: “Maple Falls, pop. 2,140.” #sprecher:erzaehler}
+Below the town sign hangs a tin board with magnetic pieces: “Puzzle at the edge of town. Solve it and you may leave. Don't, and you may too.” #sprecher:erzaehler
+{not tafelGesehen:
+    Mr. Pratt does that. A new one every month – nobody knows why. #sprecher:juno #stimmung:froh
+}
+~ tafelGesehen = true
+* [Solve the puzzles]
+    ~ beginneAufgaben("wegMapleCedar.tafel")
+    -> END
+* [Walk on]
+    {junoErzaehltNoch(): -> juno_weg}
+    -> END
+
+// Nach der Runde an der Tafel (runden.json, „danach“; startet, sobald die Ergebniskarte zu ist):
+// Wer die Aufgaben löst, hört Junos Erzählung hier statt nach „Weitergehen“ (Lektorat Akt 1,
+// 17.11.2026). Eine abgebrochene Runde hat keine Ergebniskarte; dann erzählt Juno beim nächsten
+// Blick auf die Tafel.
+=== tafel_danach ===
+{wegMapleCedarTafelBestanden:
+    The last magnetic piece clacks onto the tin. The puzzle is solved. #sprecher:erzaehler
+- else:
+    The magnetic pieces slide back into place. The puzzle waits. #sprecher:erzaehler
+}
+{junoErzaehltNoch(): -> juno_weg}
+-> END
+
+// Junos Erzählung steht noch aus: genau einmal, und nur auf dem ersten Weg nach Cedar Creek
+// (danach stimmt „noch niemand hat gewonnen“ nicht mehr, und Juno geht nicht mehr mit).
+=== function junoErzaehltNoch() ===
+~ return not junoWegErzaehlt and nadelCedarCreek == 0
+
+// Runde 11 (Dialogprüfung B2, „Fehlt im Spiel“; Roman Kapitel 10): Juno erzählt auf der
+// Landstraße. Läuft genau einmal, beim ersten Verlassen der Tafel, gleich auf welchem Weg
+// (Weitergehen, nach der Runde oder beim Blick auf die gelöste Tafel); merkt es in junoWegErzaehlt.
+=== juno_weg ===
+~ junoWegErzaehlt = true
+The country road runs between fields, straight as if drawn with a ruler. The sky is very big. #sprecher:erzaehler
+My sister Carla was on the team for three years. Then came the car. #sprecher:juno #stimmung:nachdenklich
+Now she acts like she was never interested. #sprecher:juno #stimmung:nachdenklich
+Nobody from Maple Falls has ever beaten Mrs. Okafor. #sprecher:juno #stimmung:nachdenklich
+* [“Nobody?”]
+    The coach did once. Three years ago. #sprecher:juno #stimmung:froh
+    She still talks about it. #sprecher:juno #stimmung:froh
+* [Look at the sky]
+    You keep looking up. In the city you never had this much sky. #sprecher:erzaehler
+- -> END
+
+// ---------------------------------------------------------------- Wanderer
+
+=== wanderer ===
+~ wandererBesuche = wandererBesuche + 1
+{
+- wandererBesuche == 1: -> wanderer_erstes
+- wandererBesuche == 2: -> wanderer_zweites
+- else: -> wanderer_drittes
+}
+
+=== wanderer_erstes ===
+A man with a backpack and a walking stick stands at the roadside, leaning on the stick. A pocket chess set peeks out of his pocket. #sprecher:erzaehler
+To Cedar Creek? Two hours. #sprecher:wanderer #stimmung:laechelt
+I play a game in my head along the way. #sprecher:wanderer #stimmung:laechelt
+By the bridge I'm usually mated. #sprecher:wanderer #stimmung:lacht
+-> END
+
+=== wanderer_zweites ===
+On the road again? #sprecher:wanderer #stimmung:laechelt
+Today I captured a pawn at the gate. By the river I regretted it. #sprecher:wanderer #stimmung:nachdenklich
+-> END
+
+=== wanderer_drittes ===
+{~The road is half the game. The other half is the board.|I'm moving on. Good luck in Cedar Creek!} #sprecher:wanderer #stimmung:laechelt
+-> END
+
+// ---------------------------------------------------------------- Nia
+
+=== gegnerin ===
+{not amplatz: -> gegnerin_unterwegs}
+{
+- not niaGetroffen: -> nia_erstes_treffen
+- ausgangWegMapleCedarNia == "" or ausgangWegMapleCedarNia == "abgebrochen": -> nia_angebot
+- ausgangWegMapleCedarNia == "remis": -> nia_nach_remis
+- ausgangWegMapleCedarNia == "niederlage": -> nia_nach_niederlage
+- else: -> nia_nach_sieg
+}
+
+=== nia_erstes_treffen ===
+~ niaGetroffen = true
+A girl with a skateboard under her arm is half blocking the way. A chessboard is stuck to the board. #sprecher:erzaehler
+{ausgangMapleFallsSkaterJo == "" or ausgangMapleFallsSkaterJo == "abgebrochen":
+    There's a board sticking out of your backpack. So you play. #sprecher:nia #stimmung:laechelt
+    I'm Nia. Usually I play in the park in Maple Falls, with Jo. #sprecher:nia #stimmung:laechelt
+- else:
+    You're the kid who beat Jo in the park? Or the one she beat? #sprecher:nia #stimmung:laechelt
+    Whatever. I'm Nia. #sprecher:nia #stimmung:laechelt
+}
+-> nia_angebot
+
+=== nia_angebot ===
+Blitz. Three minutes. #sprecher:nia #stimmung:laechelt
+You get White and the better position, I'm nice. #sprecher:nia #stimmung:laechelt
+Ten moves. Keep your advantage and you can pass. #sprecher:nia #stimmung:neutral
+Otherwise you carry my board all the way to Cedar Creek. #sprecher:nia #stimmung:lacht
+* [“Deal.”]
+    -> nia_duell
+* [“Not now.”]
+    I'm fast. You're not, see you in a bit. #sprecher:nia #stimmung:laechelt
+    -> END
+
+=== nia_duell ===
+// Ambrose schweigt auf dem ersten Weg bis zum Fluss (Roman, Kapitel 10).
+{faehrsteinGesehen and not abschiedGesehen: She had the pieces set up before I could say “Good day”. #sprecher:ambrose #stimmung:ueberrascht}
+~ beginnePartie("wegMapleCedar.nia")
+Nia sets up the pieces on her board so fast you can barely watch. #sprecher:erzaehler
+-> END
+
+=== nia_nach_sieg ===
+Okay, okay. You're faster than you look – again? #sprecher:nia #stimmung:ueberrascht
+{faehrsteinGesehen and not abschiedGesehen: She was fast. You were there. #sprecher:ambrose #stimmung:laechelt}
++ [“One more.”]
+    -> nia_duell
++ [“I have to move on.”]
+    Tell Jo I played extra slow. It's not true, but tell her. #sprecher:nia #stimmung:lacht
+    -> END
+
+=== nia_nach_niederlage ===
+Carry the board! Just kidding – another round? #sprecher:nia #stimmung:lacht
+{faehrsteinGesehen and not abschiedGesehen: Three minutes. That's how long it took a gentleman to take off his hat. #sprecher:ambrose #stimmung:laechelt}
++ [“Rematch.”]
+    -> nia_duell
++ [“Not now.”]
+    -> END
+
+// Remis im Stellungsduell oder Endspiel (Regelwerk R13, R13a): Vorteil unter dem Mindest-
+// vorteil. Vorher ging es in nia_nach_sieg mit „gewonnen“ und Karte (schwacher Spieler im
+// Spieler-Durchlauf, 19.11.2026).
+=== nia_nach_remis ===
+A draw! Nobody carries the board – another round? #sprecher:nia #stimmung:laechelt
++ [“Rematch.”]
+    -> nia_duell
++ [“Not now.”]
+    -> END
+
+// ---------------------------------------------------------------- Fund
+
+=== fund_formular ===
+{formularGefunden:
+    The old score sheet lay here in the grass. Now there's only grass. #sprecher:erzaehler
+    -> END
+}
+~ formularGefunden = true
+In the grass under a bush, a yellowed sheet is tucked into a tin box. #sprecher:erzaehler
+A score sheet, closely written, the ink faded. #sprecher:erzaehler
+~ gibFund("formular1857")
+// Gutachten K1.11: Vor dem Fluss schweigt Ambrose (Roman Kapitel 10); die Handschrift erkennt er
+// erst beim Entziffern im Waschsalon.
+{faehrsteinGesehen and not abschiedGesehen:
+    Keep it safe, {ambroseNenntNamen:{held}|child}. #sprecher:ambrose #stimmung:traurig
+- else:
+    The backpack stays silent. #sprecher:erzaehler #pause:2
+}
+-> END
+
+=== fund_muenzen ===
+{muenzenGefunden:
+    The old box on the riverbank is empty. #sprecher:erzaehler
+    -> END
+}
+~ muenzenGefunden = true
+A small wooden box is wedged between two stones on the bank. Coins jingle inside. #sprecher:erzaehler
+~ gibFund("muenzenFlussweg")
+// Dialogprüfung, 17.11.2026: Die Kiste liegt vor der Fährstelle; bis dorthin schweigt Ambrose.
+{faehrsteinGesehen and not abschiedGesehen: Coins in the river. Someone made a wish here and then thought better of it. #sprecher:ambrose #stimmung:nachdenklich|Im Rucksack bleibt es still. #sprecher:erzaehler #pause:2}
+-> END
+
+// ---------------------------------------------------------------- Rast und Schild
+
+=== rast ===
+// Rastbank am Flussweg (Auslöser „rast“, 86,13). Die Fährstelle mit Stein und Silas liegt dreißig
+// Felder weiter westlich und hat ihren eigenen Auslöser „faehrstein“ (Knoten faehrstein); bis zum
+// 28.11.2026 spielte auch die Bank den Fährstein-Dialog, Silas stand dabei weit außer Sicht
+// (Sichtprüfung). Die Bank zeigt nur noch hinüber.
+{faehrsteinGesehen:
+    A bench above the river. Further west you can see the dock of the old ferry crossing. #sprecher:erzaehler
+- else:
+    A bench above the river. Further west, where the bank flattens out, a big stone lies in the grass, with a dock next to it. #sprecher:erzaehler
+}
+-> END
+
+=== schild_cedar ===
+// VC19, VC20: Gründungsjahr statt Witz; die Uhr spricht. Am Ende des Flusswegs stehen die Zedern.
+~ schildCedarGesehen = true
+The cedars stand so close that footsteps on the needles no longer make a sound. Even Juno talks more quietly. #sprecher:erzaehler
+A wooden sign: “Cedar Creek. Founded 1851.” #sprecher:erzaehler
+Beyond it, among the trees, a clock strikes. Four times, slowly. #sprecher:erzaehler #klang:turmuhr4
+-> END
+
+// ---------------------------------------------------------------- Runde 6: Gatter S1 (Kürbishof)
+
+// Läuft vor dem Übergang „kuerbishof“ (wenn: wegMapleCedarTafelBestanden). Walt Miller lässt nur
+// herein, wer die Tafel am Ortsausgang gelöst hat (13_Wegenetz.md, S1).
+=== gatter_s1 ===
+{wegMapleCedarTafelBestanden:
+    {gatterOffenGesehen:
+        -> END
+    }
+    ~ gatterOffenGesehen = true
+    The gate stands ajar. Behind it a man in a straw hat waves. #sprecher:erzaehler
+    “You solved the board, didn't you? Come on in, gate shut.” #sprecher:erzaehler
+    -> END
+- else:
+    The gate is shut. A note on the post: “Cows got loose. Out looking. W. Miller.” #sprecher:erzaehler
+    Below it, smaller: “Whoever solved the board at the edge of town may help.” #sprecher:erzaehler
+    -> END
+}
+
+// ---------------------------------------------------------------- Runde 6: Flohmarkt (15, 2.1)
+
+// Odette Finch, Problemkomponistin mit dem Wohnmobil „Gambit“. Erst nach der ersten Clubnadel
+// (Samstag). Drei Finch-Fallen (Runde wegMapleCedar.finchFallen, Matt in eins), Lohn: die Karte
+// der Finch-Jagd und ein Problemheft.
+=== ereignis_flohmarkt ===
+{nadelMapleFalls < 1:
+    The RV “Gambit” is parked in the driveway, the door shut. Blankets lie over the crates on the tables. #sprecher:erzaehler
+    The sign says: “Flea market on the weekend.” #sprecher:erzaehler
+    -> END
+}
+{flohmarktKarteErhalten: -> flohmarkt_spaeter}
+{wegMapleCedarFinchFallenBestanden: -> flohmarkt_karte}
+{odetteGetroffen: -> flohmarkt_angebot}
+~ odetteGetroffen = true
+Lamps, crates and a bicycle without a chain lie on the tables. In front of the RV an old lady sits and laughs. #sprecher:erzaehler
+Odette Finch. Problem booklets, fifty cents apiece. #sprecher:odette #stimmung:laechelt
+But first I'll set you a trap. #sprecher:odette #stimmung:laechelt
+-> flohmarkt_angebot
+
+=== flohmarkt_angebot ===
+Mate in one. Looks like stalemate, but it isn't. #sprecher:odette #stimmung:laechelt
+I've got three of them, each one meaner than the last. #sprecher:odette #stimmung:lacht
+// Dialogprüfung, 17.11.2026: Auf dem ersten Weg schweigt Ambrose bis zur Fährstelle.
+{faehrsteinGesehen and not abschiedGesehen: Puzzles like these used to run in the newspapers. Beautiful and mean. #sprecher:ambrose #stimmung:laechelt}
+* [Solve the traps]
+    ~ beginneAufgaben("wegMapleCedar.finchFallen")
+    -> END
+* [Not now]
+    I'm here all weekend. The traps aren't going anywhere. #sprecher:odette #stimmung:laechelt
+    -> END
+
+=== flohmarkt_karte ===
+~ flohmarktKarteErhalten = true
+Odette claps her hands. #sprecher:erzaehler
+All three! Then you're just right for my last big puzzle. #sprecher:odette #stimmung:froh
+She gives you a chart with sixteen empty boxes. #sprecher:erzaehler
+Sixteen white boxwood pieces. Fifteen lie hidden along the paths, and each one has its square written underneath. #sprecher:odette #stimmung:laechelt
+I'll keep the king until you have them all. #sprecher:odette #stimmung:laechelt
+~ gibFund("finchKarte")
+Wherever one lies, I've painted a finch. And take the booklet with you, three puzzles for the road. #sprecher:odette #stimmung:laechelt
+~ gibFund("problemheft")
+{faehrsteinGesehen and not abschiedGesehen: Fifteen pieces. That'll be a long walk, {ambroseNenntNamen:{held}|apprentice}. A lovely one. #sprecher:ambrose #stimmung:lacht}
+-> END
+
+=== flohmarkt_spaeter ===
+Have you seen a finch yet? The pieces never lie without a sign. #sprecher:odette #stimmung:laechelt
+Odette wraps a lamp in newspaper. #sprecher:erzaehler
+We'll meet again. I drive farther than you think. #sprecher:odette #stimmung:laechelt
+-> END
+
+// ---------------------------------------------------------------- Runde 6: Sammelstellen
+
+=== seite00 ===
+{seite00Gefunden:
+    Only leaves lie in the ditch now. #sprecher:erzaehler
+    -> END
+}
+A sheet of paper is stuck in the ditch next to the farm, damp with dew. #sprecher:erzaehler
+// Runde 11: Kein Buchverweis (Entscheidung vom 10.11.2026, Befund in 22_Dialogpruefung.md); ein
+// loses Blatt mit einer Stellung. Die Sammlung „buchseiten“ bleibt als Zähler bestehen.
+A loose page with a drawn position. Someone has written “White to move” underneath in pencil. #sprecher:erzaehler
+~ seite00Gefunden = true
+~ buchseiten = buchseiten + 1
+~ gibFund("seite00")
+{faehrsteinGesehen and not abschiedGesehen: A position the wind brought. Pick it up, you never know. #sprecher:ambrose #stimmung:nachdenklich|Im Rucksack bleibt es still. #sprecher:erzaehler #pause:2}
+-> END
+
+=== finch_bauer_a ===
+{finchBauerAGefunden:
+    There's nothing under the bench anymore, only the tin sign with the finch on the post. #sprecher:erzaehler
+    -> END
+}
+A tin sign with a finch hangs on the post next to the bench. Something is wedged under the bench. #sprecher:erzaehler
+A white boxwood pawn. A square is burned into the underside of its base. #sprecher:erzaehler
+~ finchBauerAGefunden = true
+~ finchFiguren = finchFiguren + 1
+~ gibFund("finchBauerA")
+-> END
+
+// ---------------------------------------------------------------- Runde 6: Stamm auf dem Zedernpfad (S2)
+
+// Vor dem Übergang „zedernZurueckPark“ (wenn: nadelCedarCreek). Mr. Dunmore räumt den Stamm nach
+// der Clubnadel von Cedar Creek.
+=== stamm_s2 ===
+{nadelCedarCreek >= 1:
+    -> END
+- else:
+    A cedar lies across the path; a storm knocked it down. You can't get over it. #sprecher:erzaehler
+    Beyond the trunk you can already see the park of Maple Falls. #sprecher:erzaehler
+    -> END
+}
+
+// ================================================================ Runde 11: Roman, Kapitel 10
+// Neu gegenüber der Story-Bibel (docs/spiel/roman/akt1_teil3.md, Tabelle am Ende): Ada und die
+// Krähen, die Ehrlichkeitskasse in drei Stufen, Silas am Stein der Fährstelle mit Ambroses erster
+// eigener Erinnerung (nur beim ersten Besuch), Tessa in vier Stufen. Stimmung: frei, Sommerende,
+// Atem holen (Dokument 19, Abschnitt 4; Ortsblatt „Weg“ in Dokument 20).
+//
+// Stufen der kleinen Geschichten (Dokument 20, Ortsblatt Weg). Die Spalte B des Ortsblatts („nach
+// der Nadel von Maple Falls“) liegt vor dem ersten Weg; deshalb zählt hier der erste Weg als A:
+//   A erster Weg (nadelCedarCreek == 0), B nach der Nadel von Cedar Creek (bis zur Nadel von
+//   Riverton), C in Akt 2 (nadelRiverton > 0), D nach Akt 2 (nadelIronwood > 0).
+//
+// Auslöser für die Karten (fehlen noch, Karten baut ein anderer Helfer):
+//   apfelstand  Landstraße, Kasse am Apfelstand (Gegenstand)   → weg-maple-cedar.apfelstand
+//   ada         Landstraße, Figur „Ada“ (heute Statistin apfelverkaeuferin) → weg-maple-cedar.ada
+//   Fährstelle  Flussweg, Stein mit eingeritztem Brett: Auslöser „faehrstein“ auf dem Stein (58,21)
+//   tessa       Landstraße, Flussweg oder Zedernpfad je Stufe (heute Statistin joggerin) → weg-maple-cedar.tessa
+// Ada und Silas sprechen mit eigener Kennung (Namen in texte/de.json); ein Porträt gibt es noch
+// nicht, die App zeigt dann keines.
+
+// ---------------------------------------------------------------- Ehrlichkeitskasse
+
+=== apfelstand ===
+{
+- nadelIronwood > 0: -> apfelstand_d
+- nadelRiverton > 0: -> apfelstand_c
+- nadelCedarCreek > 0: -> apfelstand_b
+- else: -> apfelstand_a
+}
+
+=== apfelstand_a ===
+A table by the gate: apples, bottles of dark syrup and a tin box with a slot. Nobody's there. #sprecher:erzaehler
+A cardboard sign says: “Apples 1 dollar. Syrup 4. Please be honest.” #sprecher:erzaehler
+Juno puts a dollar in the box and takes two apples. She gives you one. #sprecher:erzaehler
+{not adaGetroffen: -> ada}
+-> END
+
+=== apfelstand_b ===
+Now there's a note stuck to the tin box, in big letters. #sprecher:erzaehler
+“Whoever it was can put it back. I won't ask.” #sprecher:erzaehler
+{not abschiedGesehen:
+    A woman who doesn't ask. #sprecher:ambrose #stimmung:nachdenklich
+}
+-> END
+
+=== apfelstand_c ===
+The note is still on the box. Underneath, someone has taped an apple seed. #sprecher:erzaehler
+“All square again,” it says next to it in Ada's handwriting. “With interest.” #sprecher:erzaehler
+{not abschiedGesehen:
+    An apple seed as an apology. I like that. #sprecher:ambrose #stimmung:lacht
+}
+-> END
+
+=== apfelstand_d ===
+The cash box is right, the note still hangs there. Next to it, a newspaper clipping in a plastic sleeve. #sprecher:erzaehler
+A photo of the jogger, arms raised, a finish tape behind her. She herself isn't here today. #sprecher:erzaehler
+-> END
+
+// ---------------------------------------------------------------- Ada und die Krähen
+
+=== ada ===
+{not amplatz: -> ada_unterwegs}
+{adaGetroffen: -> ada_alltag}
+~ adaGetroffen = true
+A woman in rubber boots comes across the meadow, a bucket in each hand. #sprecher:erzaehler
+The cash box is almost always right. Almost. #sprecher:ada #stimmung:laechelt
+She sets the buckets down and looks out at the field. #sprecher:erzaehler
+Three crows, two scarecrows. Who wins? #sprecher:ada #stimmung:laechelt #klang:kraehen
+* [“The crows. Three against two.”]
+    She looks at you, properly, for the first time. #sprecher:erzaehler
+    They teach counting in school these days, huh? #sprecher:ada #stimmung:lacht
+* [“The scarecrows. They don't run away.”]
+    Running away they don't. But it's three against two. #sprecher:ada #stimmung:laechelt
+- She takes the lid off the box, counts with moving lips and sighs. #sprecher:erzaehler #klang:kasse_muenzen
+Six missing again this week. I won't ask who. #sprecher:ada #stimmung:nachdenklich
+I'll just write a note. #sprecher:ada #stimmung:nachdenklich
+A tractor drives past. The man on it lifts two fingers off the steering wheel, and that's all. #sprecher:erzaehler
+Otis. Talks to the cows. #sprecher:ada #stimmung:laechelt
+Gate shut when you leave. #sprecher:ada #stimmung:neutral
+-> END
+
+=== ada_alltag ===
+{
+- nadelRiverton > 0: The cash box is right. I'll leave the note up anyway. #sprecher:ada #stimmung:laechelt
+You never know. #sprecher:ada #stimmung:laechelt
+- nadelCedarCreek > 0: The note's up. Let's see who reads it. #sprecher:ada #stimmung:nachdenklich
+- else: Three crows, two scarecrows. Like I said: the crows win. #sprecher:ada #stimmung:laechelt
+}
+-> END
+
+// ---------------------------------------------------------------- Silas am Stein der Fährstelle
+
+=== faehrstein ===
+{faehrsteinGesehen: -> faehrstein_spaeter}
+~ faehrsteinGesehen = true
+// Gutachten K1.12: Ambroses erster Satz seit dem Aufbruch, mit Porträt und Pause, vor dem Stein.
+It's nicer here. #sprecher:ambrose #stimmung:still
+Since setting out he has hardly said a word. #sprecher:erzaehler #pause:2
+Where the bank is flat, a big stone lies in the grass. Lines are carved into it, eight by eight. #sprecher:erzaehler
+Next to it an old man sits on a folding chair. His fishing line hangs in the water; the bucket is empty. #sprecher:erzaehler
+My grandfather ferried people across here. Back when there was no bridge yet. #sprecher:silas #stimmung:nachdenklich
+The ferrymen played on the stone while they waited. With pebbles – light ones and dark ones. #sprecher:silas #stimmung:laechelt
+* [Put your hand on the stone]
+    The stone is warm from the sun. #sprecher:erzaehler
+* [“Are the fish biting today?”]
+    He pulls in the line. The hook is empty. #sprecher:erzaehler
+    They know when I'm coming. #sprecher:silas #stimmung:laechelt
+- I traveled for weeks on roads like that one up there. In a carriage that felt every rut. #sprecher:ambrose #stimmung:nachdenklich
+By the river, at least, you can think. #sprecher:ambrose #stimmung:nachdenklich
+* [“Where did you travel to?”]
+    He doesn't answer right away. #sprecher:erzaehler #pause:2
+    North. It was a long time ago. #sprecher:ambrose #stimmung:bitter
+* [Say nothing]
+- I played on something like this too. On a quay, on a barrel, with buttons. #sprecher:ambrose #stimmung:laechelt
+I was nine. #sprecher:ambrose #stimmung:laechelt
+I lost to a sailor from Marseille and cried. He gave me an orange. #sprecher:ambrose #stimmung:laechelt
+I haven't thought of that since … I didn't know I still remembered it. #sprecher:ambrose #stimmung:lacht
+Juno didn't hear anything. She's photographing the stone for the journal. #sprecher:erzaehler
+-> END
+
+=== faehrstein_spaeter ===
+The stone with the carved board. You feel the lines more than you see them. #sprecher:erzaehler
+{nadelCedarCreek == 0: Nothing again. The fish know when I'm coming. #sprecher:silas #stimmung:laechelt}
+-> END
+
+// ---------------------------------------------------------------- Tessa, die Joggerin
+
+=== tessa ===
+{
+- nadelIronwood > 0: -> tessa_d
+- nadelRiverton > 0: -> tessa_c
+- nadelCedarCreek > 0: -> tessa_b
+- else: -> tessa_a
+}
+
+// Vorbeilauf (orte.json `auftritt.vorbei`, regeln/vorbeilauf.ts; Befund des Autors 28.11.2026):
+// Tessa wartet unsichtbar außerhalb des Bildes, bis der Held in die Nähe ihres Platzes kommt.
+// Dann beginnt dieses Gespräch von selbst, das erste `#gehe` holt sie herein, das letzte lässt sie
+// zum Kartenrand weiterlaufen (`>nebenbei`: Der Held kann schon wieder gehen). Danach steht sie
+// auf dieser Karte nicht mehr (Merker tessaLandstrasseGesehen, tessaFlussGesehen, tessaZedernGesehen).
+=== tessa_a ===
+A woman comes running along the road, red in the face. She stops next to you, panting. #sprecher:erzaehler #gehe:tessa>held>rennt
+Three – more – kilometers! Half – way! #sprecher:joggerin #stimmung:laechelt
+And off she runs again. #sprecher:erzaehler #gehe:tessa>zurueckPark>rennt>nebenbei
+-> END
+
+=== tessa_b ===
+The jogger comes toward you along the river, without panting this time. #sprecher:erzaehler #gehe:tessaFluss>held>rennt
+To the dock! All the way! #sprecher:joggerin #stimmung:froh
+More tomorrow! #sprecher:joggerin #stimmung:froh
+She runs on. Her water bottle stands at the dock, like a marker. #sprecher:erzaehler #gehe:tessaFluss>zurueckLandstrasse>rennt>nebenbei
+-> END
+
+=== tessa_c ===
+Under the cedars someone runs toward you, steadily, unhurried. The jogger. #sprecher:erzaehler #gehe:tessaZedern>held>rennt
+She just raises a hand and runs on. She no longer needs her breath for talking. #sprecher:erzaehler #gehe:tessaZedern>zedernZurueckPark>rennt>nebenbei
+{not abschiedGesehen:
+    The whole distance. Who would have thought? #sprecher:ambrose #stimmung:laechelt
+    She probably didn't either. #sprecher:ambrose #stimmung:laechelt
+}
+-> END
+
+=== tessa_d ===
+There's no sign of the jogger today. #sprecher:erzaehler
+A newspaper clipping hangs at the apple stand. Maybe Ada knows more. #sprecher:erzaehler
+-> END
+
+// Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026).
+=== flohmarkt_rueckmeldung ===
+{wegMapleCedarFinchFallenBestanden: -> ereignis_flohmarkt}
+One of them got you. It just looks like stalemate. #sprecher:odette #stimmung:lacht
+Come back if you want to see them again. I'm here all weekend. #sprecher:odette #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt ada zu manchen Stunden
+// woanders hin (Bank am Wegrand der Landstraße);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== ada_unterwegs ===
+{ablauf == "nacht": Ada is still sitting on the bench by the roadside, looking into the darkness over the meadow.|Ada sits on the bench by the roadside, the empty buckets beside her, her rubber boots off.} #sprecher:erzaehler
+The buckets are empty for today. You never know what'll come in tomorrow. #sprecher:ada #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt gegnerin zu manchen Stunden
+// woanders hin (Bank am Flussweg);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== gegnerin_unterwegs ===
+Nia sits on a bench by the river path, the skateboard across her knees, tapping on the board stuck to it. #sprecher:erzaehler
+Blitz again tomorrow. Today I'm slow. #sprecher:nia #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt pratt zu manchen Stunden
+// woanders hin (Bank am Steg des Flusswegs);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== tafel_unterwegs ===
+Mr. Pratt, the janitor, sits on a bench by the dock, wiping chalk off his fingers. #sprecher:erzaehler
+He nods to you. The puzzle board hangs below the town sign. #sprecher:erzaehler
+-> END

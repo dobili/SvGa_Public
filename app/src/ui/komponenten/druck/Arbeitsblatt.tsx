@@ -52,6 +52,16 @@ function Quelle({ lichess }: { lichess: boolean }) {
   );
 }
 
+/**
+ * Stichwort hinter einer Lösung: das Motiv, sonst das Mattbild (Thema „Mattbilder“), sonst nichts.
+ * Beispiel: Spieß → „(Spieß)“, Grundreihenmatt ohne Motiv → „(Grundreihenmatt)“.
+ */
+function stichwort(aufgabe: Blattaufgabe): string | null {
+  if (aufgabe.motiv) return t(`taktiktrainer.motiv.${aufgabe.motiv}`);
+  if (aufgabe.mattbild) return t(`mattbild.${aufgabe.mattbild}`);
+  return null;
+}
+
 /** Die Lösungsseite: je Aufgabe Nummer, Kopf, Lösung und bei Taktik das Motiv. */
 function Loesungsseite({
   aufgaben,
@@ -69,7 +79,7 @@ function Loesungsseite({
             <li key={aufgabe.kennung}>
               <strong>{aufgabenkopf(index + 1, aufgabe)}:</strong>{" "}
               <Drucktext teile={aufgabe.loesung} />
-              {aufgabe.motiv && ` (${t(`taktiktrainer.motiv.${aufgabe.motiv}`)})`}
+              {stichwort(aufgabe) && ` (${stichwort(aufgabe)})`}
             </li>
           ),
         )}

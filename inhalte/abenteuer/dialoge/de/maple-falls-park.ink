@@ -172,8 +172,9 @@ Jo. Ich spiele um Limo. #sprecher:skaterJo #stimmung:laechelt
 
 === jo_angebot ===
 Fünf Minuten. Eine Partie. #sprecher:skaterJo #stimmung:laechelt
-Ich spiel nicht von vorn, dauert zu lang. #sprecher:skaterJo #stimmung:laechelt
-Du stehst besser. Wer verliert, holt Limo. #sprecher:skaterJo #stimmung:laechelt
+// Nach dem ersten Sieg spielt Jo von vorn (jo_duell); der Satz folgt dem (Selbstprüfung N2725).
+{siegeMapleFallsSkaterJo >= 1: Diesmal von vorn. Keine Hilfe mehr für dich. #sprecher:skaterJo #stimmung:laechelt|Ich spiel nicht von vorn, dauert zu lang. #sprecher:skaterJo #stimmung:laechelt}
+{siegeMapleFallsSkaterJo >= 1: Wer verliert, holt Limo. #sprecher:skaterJo #stimmung:laechelt|Du stehst besser. Wer verliert, holt Limo. #sprecher:skaterJo #stimmung:laechelt}
 * [„Abgemacht.“]
     -> jo_duell
 * [„Ein andermal.“]

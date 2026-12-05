@@ -3,7 +3,8 @@
 import { describe, expect, it } from "vitest";
 import { abenteuerteil } from "../../speicher/abenteuerteilLesen";
 import { neuePartie, type Partieeinstellung } from "../../spiel/partie";
-import { verlaufAlsText } from "./kurzformtexte";
+import type { Begegnungsdaten } from "../daten/laden";
+import { einstiegstext, verlaufAlsText } from "./kurzformtexte";
 import { ausgangAus } from "./partieergebnis";
 import { GRUNDSTELLUNG, startFenAus } from "./partiestart";
 
@@ -59,5 +60,27 @@ describe("Kurzform im Spielstand", () => {
     expect(ausgangAus({ ...partie, ende: { art: "patt" } })).toBe("sieg");
     expect(ausgangAus({ ...partie, ende: { art: "zielRemis" } })).toBe("sieg");
     expect(ausgangAus({ ...partie, ende: { art: "ziel", sieger: "white" } })).toBe("niederlage");
+  });
+});
+
+describe("Einstieg nach dem ersten Sieg (N2725)", () => {
+  const jo = {
+    startstellung: { art: "fen", fen: "8/8/8/8/8/8/8/8 w - - 0 1" },
+    erzaehlung: { vorher: "erzaehlung.skaterJo.vorher" },
+  } as unknown as Begegnungsdaten;
+  const partie = (startFen: string) => {
+    const p = neuePartie({ ...BASIS, startFen }, "p", "2026-12-05T00:00:00Z");
+    if (!p) throw new Error("Partie nicht spielbar");
+    return p;
+  };
+
+  it("nimmt in der eigenen Stellung den gewohnten Einstieg", () => {
+    const fen = "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1";
+    expect(einstiegstext(jo, partie(fen))).toBe("erzaehlung.skaterJo.vorher");
+  });
+
+  it("nimmt von vorn den Frei-Einstieg oder keinen", () => {
+    const text = einstiegstext(jo, partie(GRUNDSTELLUNG));
+    expect(text === undefined || text === "erzaehlung.skaterJo.vorherFrei").toBe(true);
   });
 });

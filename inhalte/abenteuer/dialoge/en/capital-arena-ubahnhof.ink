@@ -1,0 +1,135 @@
+// Capital, der stillgelegte U-Bahnhof unter der Innenstadt (neuer Innenraum, Runde 6): die Nacht der
+// Kreidespringer, Treffpunkt K5 und Ende des Sammelstrangs (Dokument 15, 1.4 und 2.14).
+//
+// Mo leitet das offene Blitzturnier, drei Runden zu je drei Minuten und zwei Sekunden Zuschlag:
+// Dime (Runde 1), Mama Bear (Runde 2) und in Runde 3 ein Junge mit Kapuze, Victor. Mitspielen
+// reicht, gewinnen muss niemand. Einstiege wie in orte.json: mo, ereignis_kreidenacht, ausgang.
+// Die Ausgänge der drei Begegnungen setzt die Hülle (R42), die übrigen Variablen diese Datei.
+
+EXTERNAL beginnePartie(begegnung)
+EXTERNAL gibFund(kennung)
+EXTERNAL gibKarte(kennung)
+
+VAR rivalin = false
+VAR rivale = "Victor"
+VAR rv_er = "er"
+VAR rv_Er = "Er"
+VAR rv_ihn = "ihn"
+VAR rv_Ihn = "Ihn"
+VAR rv_ihm = "ihm"
+VAR rv_Ihm = "Ihm"
+VAR rv_sein = "sein"
+VAR rv_Sein = "Sein"
+VAR moGetroffen = false
+VAR ausgangCapitalArenaKreidenacht1 = ""
+VAR ausgangCapitalArenaKreidenacht2 = ""
+VAR ausgangCapitalArenaKreidenacht3 = ""
+VAR kreidenachtErledigt = false
+// Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
+// (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
+VAR abschiedGesehen = false
+// Wegsperren (32_Wegsperren.md): testteamStand setzen die Wege 2, 5 und 9; hier nur gelesen.
+VAR testteamStand = 0
+
+=== mo ===
+{
+- kreidenachtErledigt: -> mo_danach
+- not moGetroffen: -> mo_erstes
+- ausgangCapitalArenaKreidenacht1 == "" or ausgangCapitalArenaKreidenacht1 == "abgebrochen": -> mo_runde1
+- ausgangCapitalArenaKreidenacht2 == "" or ausgangCapitalArenaKreidenacht2 == "abgebrochen": -> mo_runde2
+- ausgangCapitalArenaKreidenacht3 == "" or ausgangCapitalArenaKreidenacht3 == "abgebrochen": -> mo_runde3
+- else: -> mo_victor
+}
+
+=== mo_erstes ===
+~ moGetroffen = true
+A woman with chalk on her fingers stands on a bench and claps her hands. #sprecher:erzaehler
+Mo. Welcome to the Night of the Chalk Knights. #sprecher:mo #stimmung:laechelt
+Three rounds of blitz, three minutes, two-second increment. Winning is nice, playing is mandatory. #sprecher:mo #stimmung:laechelt
+Everyone's here: the folks from the bridge, from the rest stop, from the diner, from the woods. #sprecher:mo #stimmung:laechelt
+{testteamStand >= 3:
+    At the back table sit Zoe, Imani and Benji. Benji is losing and laughing about it. #sprecher:erzaehler
+}
+-> mo_runde1
+
+=== mo_runde1 ===
+Round one. Dime is already waiting, with an endgame, and Dime doesn't like waiting. #sprecher:mo #stimmung:laechelt
++ [Play round one]
+    ~ beginnePartie("capitalArena.kreidenacht1")
+    -> END
++ [“In a minute.”]
+    -> END
+
+=== mo_runde2 ===
+// Rückmeldung zu Runde eins (Lektorat mittel-1, 19.11.2026: vorher gleich das nächste Angebot).
+{ausgangCapitalArenaKreidenacht1:
+- "sieg":
+    You beat Dime! That doesn't happen often down here. #sprecher:mo #stimmung:froh
+- "remis":
+    A draw against Dime. Down here, half a point counts as much as a whole handshake. #sprecher:mo #stimmung:laechelt
+- "niederlage":
+    Dime takes the round. Doesn't matter. #sprecher:mo #stimmung:laechelt
+    Playing is mandatory, winning isn't. #sprecher:mo #stimmung:laechelt
+}
+Round two. Mama Bear brought her own clock. #sprecher:mo #stimmung:lacht
+I wouldn't ask why. #sprecher:mo #stimmung:lacht
++ [Play round two]
+    ~ beginnePartie("capitalArena.kreidenacht2")
+    -> END
++ [“In a minute.”]
+    -> END
+
+=== mo_runde3 ===
+// Rückmeldung zu Runde zwei (Lektorat mittel-1, 19.11.2026).
+{ausgangCapitalArenaKreidenacht2:
+- "sieg":
+    Mama Bear congratulates you. With her own clock in her hand, and she never does that. #sprecher:mo #stimmung:froh
+- "remis":
+    A draw against Mama Bear. Her clock doesn't hold it against you. #sprecher:mo #stimmung:laechelt
+- "niederlage":
+    Mama Bear takes the point. She says it's the clock. #sprecher:mo #stimmung:lacht
+}
+Round three. Somebody in a hood is sitting back there. #sprecher:mo #stimmung:nachdenklich
+Hasn't said a word, but their clock is already running. #sprecher:mo #stimmung:nachdenklich
++ [Play round three]
+    ~ beginnePartie("capitalArena.kreidenacht3")
+    -> END
++ [“In a minute.”]
+    -> END
+
+=== mo_victor ===
+~ kreidenachtErledigt = true
+After the last move, your opponent pulls back the hood. It's {rivale}. #sprecher:erzaehler
+{ausgangCapitalArenaKreidenacht3:
+- "sieg": {rivale} lost, and is smiling anyway. #sprecher:erzaehler
+- "remis": {rivale} holds out a hand to you before the clock has fully stopped. #sprecher:erzaehler
+- "niederlage": {rivale} won, and looks like someone who just got a present. #sprecher:erzaehler
+}
+Don't tell anyone. Nobody down here knows who my father is. #sprecher:victor #stimmung:nachdenklich
+Down here I just play. #sprecher:victor #stimmung:nachdenklich
+First time without a camera. That was the best blitz of my life. #sprecher:victor #stimmung:laechelt
+Here, a piece of chalk. For the next wall. #sprecher:mo #stimmung:laechelt
+And for the clock. #sprecher:mo #stimmung:laechelt
+~ gibKarte("sanduhr")
+~ gibFund("fotoKreidenacht")
+{not abschiedGesehen:
+    Nobody here asks for a name. Two people and a board. #sprecher:ambrose #stimmung:friedlich
+    That's how it was in the coffeehouse, too. #sprecher:ambrose #stimmung:friedlich
+}
+-> END
+
+=== mo_danach ===
+{abschiedGesehen:
+    {~Again next year. Different station, same chalk.|{rivale} says there'll be a next time. Because of the lemonade.|Whoever finds a wall paints a knight. That's how we find each other.} #sprecher:mo #stimmung:laechelt
+- else:
+    {~Again next year. Different station, same chalk.|Whoever finds a wall paints a knight. That's how we find each other.} #sprecher:mo #stimmung:laechelt
+}
+-> END
+
+=== ereignis_kreidenacht ===
+{moGetroffen:The clocks are ticking at the three tables.|Three folding tables, three boards, three clocks. Around the tables stand people in hoods with chalk on their sleeves.} #sprecher:erzaehler #schwenk:18,12
+-> mo
+
+=== ausgang ===
+The stairs lead up to the roll-down gate and into downtown. #sprecher:erzaehler
+-> END

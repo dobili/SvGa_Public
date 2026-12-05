@@ -1,0 +1,435 @@
+// Ort: Ironwood außen (Akt 2): Werkstor, Brücke, Elm Street, Kantine, Güterbahnhof,
+// Eisenwarenfenster, alter Bahnhof, Bushaltestelle an der Schnellstraße (Story-Bibel 10.4,
+// Weltbeschreibung 5.5).
+//
+// Szenen der Bibel: 38 Nicht Ironwood (hier als Anruf von Mama bei der Ankunft, akt2.verbot),
+// 39 Weg zu Oma Ruth (Haustür, wenn elmStreetBekannt), 42 Ednas Fenster (Laden ironwood.eisenwaren,
+// hatFahrrad und hatLaterne leitet die Hülle aus dem Besitz ab), 45 Gus am Güterbahnhof (Begegnung ironwood.gus),
+// 49 Der Kauf (akt2.ironwoodVerkauft, Quest ironwood.clubkampf), 50 Einladung nach Silicon Bay
+// (akt2.einladung, Ende der Staffel).
+// Einstiege wie in orte.json: Figuren gus, edna, victor, graham_hale; Übergänge ankunft_zu_fuss,
+// kanalweg, haustuer_ruth; Dialoge bus_riverton, bus_silicon_bay; Gegenstände eisenwarenfenster,
+// kreidebrett.
+//
+// Variablen: ausgangIronwoodGus und nadelIronwood setzt die Hülle (R42); elmStreetBekannt setzt
+// ironwood-kantine.ink (Big Joe nennt die Straße), mamaSpielt setzt die Kantine nach Mamas
+// Partie. kaufGesehen und einladungGesehen setzt diese Datei.
+
+EXTERNAL beginnePartie(begegnung)
+EXTERNAL setzeSzene(kennung)
+EXTERNAL reise(karte, ausloeser)
+EXTERNAL zahle(muenzen)
+EXTERNAL oeffneLaden(laden)
+
+VAR rivalin = false
+VAR rivale = "Victor"
+VAR rv_er = "er"
+VAR rv_Er = "Er"
+VAR rv_ihn = "ihn"
+VAR rv_Ihn = "Ihn"
+VAR rv_ihm = "ihm"
+VAR rv_Ihm = "Ihm"
+VAR rv_sein = "sein"
+VAR rv_Sein = "Sein"
+VAR abfahrtSiliconGesehen = false
+VAR ankunftIronwoodGesehen = false
+VAR elmStreetBekannt = false
+VAR mamaSpielt = false
+VAR gusGetroffen = false
+VAR ausgangIronwoodGus = ""
+VAR ednaGetroffen = false
+VAR hatFahrrad = false
+VAR hatLaterne = false
+// Lastkahn (L3): lastkahnFrei setzt Lockport, wenn Ruben Big Joes Brief liest.
+VAR lastkahnFrei = false
+VAR muenzen = 0
+VAR nadelIronwood = 0
+VAR kaufGesehen = false
+VAR einladungGesehen = false
+VAR kreidebrettGesehen = false
+// Roman, Kapitel 23: Das Verbot kommt zu Hause (maple-falls-wohnzimmer.nicht_ironwood) oder hier.
+VAR verbotGesehen = false
+VAR held = "Du"
+// Gutachten L1.2: „Und er hat mir geschrieben“ nur mit dem Umschlag aus dem Museum.
+VAR umschlagGeoeffnet = false
+// Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
+// (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
+VAR abschiedGesehen = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+VAR ablauf = "szene"
+
+// ---------------------------------------------------------------- Ankunft und Verbot
+
+=== ankunft_zu_fuss ===
+{ankunftIronwoodGesehen:
+    The slope from the bridge leads down to Ironwood. #sprecher:erzaehler
+    -> END
+}
+~ ankunftIronwoodGesehen = true
+// Roman, Kapitel 23 und 25: Wer vorher zu Hause war, kennt das Verbot schon
+// (maple-falls-wohnzimmer.nicht_ironwood); sonst kommt es hier als Anruf, trocken und ohne Pause.
+// Ironwood ist grau, wie Dinge grau sind, die gearbeitet haben. Klang: tiefes Thema mit Blech und
+// einem langsamen Schlag, dazu das Fauchen des Hochofens in Abständen; Lichtwechsel orange.
+Ironwood is gray. Not ugly. #sprecher:erzaehler #musik:ironwood
+Gray, the way things are gray that have worked. #sprecher:erzaehler
+Row houses, one after another, all the same, with narrow stoops and iron railings. #sprecher:erzaehler #schwenk:iw5Reihenhaus
+Above the halls the sky flares orange. A breath later comes the sound, a deep hiss. #sprecher:erzaehler #klang:hochofen #licht:ironwood
+{verbotGesehen:
+    On the sidewalks, kids are drawing chessboards in chalk. Real ones, eight by eight. #sprecher:erzaehler #schwenk:iw5Kreidebrett
+    They can count here. #sprecher:juno #stimmung:laechelt
+    I'm counting the chalk boards. Eleven! Ironwood is one big board. #sprecher:juno #stimmung:laechelt
+    -> END
+}
+~ verbotGesehen = true
+~ setzeSzene("akt2.verbot")
+Coach Delgado signed us up for a friendly tournament here! I told your mom. #sprecher:juno #stimmung:laechelt
+Your phone rings. Mom. #sprecher:erzaehler #schwenk:held
+No. #sprecher:mutter #stimmung:verschlossen
+Not Ironwood. #sprecher:mutter #stimmung:verschlossen
+* [“Why?”]
+* [Say nothing]
+- Don't ask. Please. #sprecher:mutter #stimmung:verschlossen
+Not today. #sprecher:mutter #stimmung:verschlossen
+She's already hung up. #sprecher:erzaehler
+Your mother is afraid. Of a town – that's rare. #sprecher:ambrose #stimmung:nachdenklich
+We're only looking. Looking isn't a tournament. #sprecher:juno #stimmung:laechelt
+That is a distinction lawyers make. #sprecher:ambrose #stimmung:laechelt
+-> END
+
+// ---------------------------------------------------------------- Übergänge und Busse
+
+=== kanalweg ===
+Back to the iron bridge and the canal path to Riverton. #sprecher:erzaehler
+-> END
+
+// Sperre S4 (Runde 6, 13_Wegenetz §3): Zum Alten Steinbruch geht es nur mit Laterne; die Hülle
+// prüft „wenn: hatLaterne“ am Übergang, dieser Knoten nennt den Grund in der Welt.
+=== steinbruch_sperre ===
+{hatLaterne:
+    The path to the Old Quarry runs through a dark sunken lane. You hold the lantern up and set off. #sprecher:erzaehler
+- else:
+    Behind the works a sunken lane leads to the Old Quarry, so dark you can't see your own feet. #sprecher:erzaehler
+    Without light you won't get down there. Edna sells lanterns. #sprecher:erzaehler
+}
+-> END
+
+=== haustuer_ruth ===
+{elmStreetBekannt:
+    Elm Street, number ten. The corner house with the green railing. #sprecher:erzaehler #musik:aus #geraeusch:schritte_pflaster
+    You ring the bell. Inside, slippers shuffle. #sprecher:erzaehler
+- else:
+    Row houses, one after another, all the same. Only the corner house has a green railing. #sprecher:erzaehler
+}
+-> END
+
+=== bus_riverton ===
+The bus to Riverton leaves from the station. It takes twenty minutes. #sprecher:erzaehler
+On foot it's half a day. #sprecher:erzaehler
+* [Get on]
+    The bus rumbles over the bridge. Below, the canal glitters. #sprecher:erzaehler #szenenbild:busKanalbruecke
+    ~ reise("riverton.aussen", "bahnhof")
+    -> END
+* [Stay here]
+    -> END
+
+=== bus_silicon_bay ===
+{
+- not einladungGesehen:
+    A long-distance bus stops at the highway: “Silicon Bay”. What would you want there? #sprecher:erzaehler
+    -> END
+- abfahrtSiliconGesehen:
+    The long-distance bus to Silicon Bay stops at the highway. It goes as far as the rest stop outside the city. #sprecher:erzaehler
+    -> bus_silicon_bay_einsteigen
+}
+-> bus_silicon_bay_abfahrt
+
+// Szene 51 „Abfahrt im Schnee“ und 51a „Das Reisebrett“ (Akt 3).
+=== bus_silicon_bay_abfahrt ===
+// Roman, Kapitel 30 (Außenstelle), erster Teil: Juno weiß seit Dezember von Ambrose; Mama an der
+// Haltestelle; das Reisebrett (Gegenstand gibt die Quest siliconBay, Szene akt3.abfahrt). Der Weg
+// danach (Schnellstraße, Raststätte, Glasbrücke) steht in weg-ironwood-silicon.ink.
+// Klang: Mamas Thema warm mit Schnee (mama.schnee).
+~ abfahrtSiliconGesehen = true
+In December, on the steps outside school, Juno asks for the third time what else happened on the bridge. #sprecher:erzaehler #musik:mama.schnee
+And why you stared at a railing for so long afterward. #sprecher:erzaehler
+* [“Somebody lives in the board.”]
+- She doesn't laugh. She leafs far back in the journal, all the way to September, and turns it around to face you. #sprecher:erzaehler
+In pink ink, between a lost game and a sticker: “{held} talks to the board. Don't ask. Not yet.” #sprecher:erzaehler #bild:tagebuch_september
+I waited. What's his name? #sprecher:juno #stimmung:froh #bild:aus
+Is he nice? Can he see me? #sprecher:juno #stimmung:froh
+Does he think my moves are terrible? #sprecher:juno #stimmung:froh
+Tell her that her rook died an honorable death in Cedar Creek. #sprecher:ambrose #stimmung:lachtOhneSpott
+She beams for a week. #sprecher:erzaehler
+Now it's January. At the stop by the highway the snow is packed hard. #sprecher:erzaehler #geraeusch:schnee_schritte
+The bus to Silicon Bay has its engine running. #sprecher:erzaehler #gehe:mamaBus>held
+I'm on night shift. All week. #sprecher:mutter #stimmung:nachdenklich
+Otherwise I'd come along. Juno, you keep an eye out. #sprecher:mutter #stimmung:nachdenklich
+I always keep an eye out. #sprecher:juno #stimmung:laechelt
+You lose your hat when you're wearing it. #sprecher:mutter #stimmung:lacht
+But I notice. #sprecher:juno #stimmung:laechelt
+Mom pulls you close, short and tight. Since Ironwood she does that more often. #sprecher:erzaehler
+Take a good look at everything. And don't believe everything that glitters. #sprecher:mutter #stimmung:nachdenklich
+I once played a tournament in one of those glass boxes. You freeze in there, and you don't know why. #sprecher:mutter #stimmung:denktNach
+Juno presses a small wooden box with stickers into your hand. On the lid, in pink letters: “Club Journal, Field Office.” #sprecher:erzaehler #bild:reisebrett
+Inside, a fold-out board with magnetic pieces. #sprecher:erzaehler #bild:aus
+I can only come until Wednesday. Then there's school. #sprecher:juno #stimmung:nachdenklich
+So you don't forget how to lose. Play with Ambrose. #sprecher:juno #stimmung:froh
+Or with me, when I call. #sprecher:juno #stimmung:froh
+A board for your pocket. Mine is heavier, and more talkative. #sprecher:ambrose #stimmung:laechelt
+A city made of glass. I wonder how one plays chess in it? #sprecher:ambrose #stimmung:froh
+-> bus_silicon_bay_einsteigen
+
+=== bus_silicon_bay_einsteigen ===
+* [Get on]
+    The bus pulls away, along the highway, to a rest stop outside the city of glass. #sprecher:erzaehler #szenenbild:fernbusWinter
+    ~ reise("wegIronwoodSilicon.raststaette", "start")
+    -> END
+* [Not yet]
+    {not abschiedGesehen:
+        Silicon Bay. We'll go when you're ready, not before. #sprecher:ambrose #stimmung:laechelt
+    }
+    -> END
+
+// ---------------------------------------------------------------- Gus
+
+=== gus ===
+{not amplatz: -> gus_unterwegs}
+{
+- not gusGetroffen: -> gus_erstes_treffen
+- ausgangIronwoodGus == "" or ausgangIronwoodGus == "abgebrochen": -> gus_angebot
+- ausgangIronwoodGus == "remis": -> gus_nach_remis
+- ausgangIronwoodGus == "niederlage": -> gus_nach_niederlage
+- else: -> gus_nach_sieg
+}
+
+=== gus_erstes_treffen ===
+~ gusGetroffen = true
+At the freight yard a switchman sits on an upturned cable drum, a board and a clock in front of him. #sprecher:erzaehler
+Gus. Fifteen-minute break. #sprecher:gus #stimmung:laechelt
+Ten for you, five for my sandwich. #sprecher:gus #stimmung:laechelt
+-> gus_angebot
+
+=== gus_angebot ===
+Ten minutes and five seconds per move, a position with an advantage for White. Seven moves. #sprecher:gus #stimmung:neutral
+Ready? #sprecher:gus #stimmung:laechelt
++ [“Ready.”]
+    {not abschiedGesehen:
+        He plays like a timetable running late: reliable, but not always on time. #sprecher:ambrose #stimmung:lacht
+    }
+    ~ beginnePartie("ironwood.gus")
+    -> END
++ [“After your sandwich.”]
+    Smart person. #sprecher:gus #stimmung:laechelt
+    -> END
+
+=== gus_nach_sieg ===
+Break's over, game lost. Good day for you. #sprecher:gus #stimmung:laechelt
+Another one? I'll borrow five minutes from tomorrow. #sprecher:gus #stimmung:laechelt
++ [“Another one, now.”]
+    ~ beginnePartie("ironwood.gus")
+    -> END
++ [“Enjoy your lunch.”]
+    -> END
+
+=== gus_nach_niederlage ===
+Break's over, game won. By me. #sprecher:gus #stimmung:laechelt
+Rematch? I can stretch the break. #sprecher:gus #stimmung:laechelt
++ [“Rematch.”]
+    ~ beginnePartie("ironwood.gus")
+    -> END
++ [“Tomorrow.”]
+    -> END
+
+// Remis im Stellungsduell oder Endspiel (Regelwerk R13, R13a): Vorteil unter dem Mindest-
+// vorteil. Vorher ging es in gus_nach_sieg mit „gewonnen“ und Karte (schwacher Spieler im
+// Spieler-Durchlauf, 19.11.2026).
+=== gus_nach_remis ===
+A draw. The break wasn't long enough for either of us to win. #sprecher:gus #stimmung:laechelt
++ [“Rematch.”]
+    ~ beginnePartie("ironwood.gus")
+    -> END
++ [“Tomorrow.”]
+    -> END
+
+// ---------------------------------------------------------------- Edna
+
+=== edna ===
+{ednaGetroffen:
+    {~Buy the good stuff. Buy cheap and you buy twice.|Lanterns, screws, bike parts. It holds.|Joe's been buying his screws from me for thirty years. For the steel board, he says.} #sprecher:edna #stimmung:laechelt
+    -> edna_laden
+}
+~ ednaGetroffen = true
+Behind a sales window full of screws, lanterns and bike chains stands an old lady with reading glasses. #sprecher:erzaehler
+Edna. Hardware. #sprecher:edna #stimmung:stolz
+What you buy here holds. #sprecher:edna #stimmung:stolz
+{
+- hatFahrrad and hatLaterne:
+    You've already got a bike and a lantern, I see. Good choice. #sprecher:edna #stimmung:laechelt
+    You always need screws. #sprecher:edna #stimmung:laechelt
+- hatFahrrad:
+    You've already got a bike. But a lantern for dark corners? #sprecher:edna #stimmung:neutral
+    The locker room at the works is pitch dark. #sprecher:edna #stimmung:neutral
+- else:
+    In the window there's a bike for anyone who doesn't have one. And lanterns for dark corners. #sprecher:edna #stimmung:neutral
+}
+-> edna_laden
+
+=== edna_laden ===
+~ oeffneLaden("ironwood.eisenwaren")
+-> END
+
+// ---------------------------------------------------------------- Victor und Graham Hale
+
+=== victor ===
+{
+- nadelIronwood > 0 and not kaufGesehen: -> kauf
+- kaufGesehen and not einladungGesehen: -> einladung
+- einladungGesehen:
+    At the bus stop, a few snowflakes lie on the bench where {rivale} sat. #sprecher:erzaehler
+    -> END
+- else:
+    // Steht erst nach der Nadel am Werkstor (orte.json, wenn; Gutachten L1.3).
+    -> END
+}
+
+=== graham_hale ===
+{not amplatz: -> graham_hale_unterwegs}
+{
+- nadelIronwood > 0 and not kaufGesehen: -> kauf
+- kaufGesehen:
+    Graham Hale is on the phone at the factory gate. #sprecher:erzaehler
+    “Yes, signed. Yes, from Monday.” #sprecher:erzaehler
+    -> END
+- else:
+    // Steht erst nach der Nadel am Werkstor (orte.json, wenn; Gutachten L1.3).
+    -> END
+}
+
+=== kauf ===
+// Kapitel 29 (Roman): kein Thema, nur Wind und fernes Werk; unter Graham Hales Rede der glatte
+// Konzernton. Big Joe kommt heraus: Stille, nur das Klirren der Pokale.
+~ kaufGesehen = true
+// Anwesenheit (28.11.2026): Die Szene spielt vor der Kantine hinter dem Werkstor, damit Big Joe,
+// Hank, Priya und Mama sichtbar aus der Tür kommen (ironwood.bigJoeKauf usw., auftritt.wartet).
+It takes nine days. Then Big Joe calls. #sprecher:erzaehler #musik:aus #stelle:held>64,22
+Not you. Mom. #sprecher:erzaehler #stelle:victor>66,23
+She just listens and picks up her coat. #sprecher:erzaehler #stelle:grahamHale>66,21
+A new sign hangs on the factory gate, white and glossy: “Perfect Move Training Center Ironwood. Opening in January.” #sprecher:erzaehler #musik:aus #bild:schild_werkstor
+Underneath, smaller: “In the premises of the former works canteen.” #sprecher:erzaehler #bild:aus
+The club stays, of course. At the new tables, at the same times, free of charge. #sprecher:grahamHale #stimmung:laechelt #klang:konzern
+With a coach who never gets tired. #sprecher:grahamHale #stimmung:laechelt
+He believes it. That's the terrible part. #sprecher:erzaehler
+He really thinks it's a gift. #sprecher:erzaehler
+Big Joe comes out. He's carrying a cardboard box in front of his belly, the trophies sticking out the top and clinking with every step. #sprecher:erzaehler #geraeusch:pokale #gehe:bigJoeKauf>65,21
+He doesn't look at Graham Hale. Behind him, Hank and Priya carry the steel board, the two of them together. #sprecher:erzaehler #gehe:hankKauf>64,20;priyaKauf>66,20
+{rivale} stands beside Graham Hale, all in white, tablet under one arm, and watches Big Joe go: the big hands holding the box as if it were made of glass. #sprecher:erzaehler
+Father. Maybe … #sprecher:victor #stimmung:nachdenklich #pause
+Graham Hale turns around. Friendly – questioning. #sprecher:erzaehler
+Nothing. #sprecher:victor #stimmung:bitter
+{mamaSpielt:
+    Mom crosses the square, past the black car, and takes the box from Big Joe. Together they lift it into the van. #sprecher:erzaehler #gehe:mamaKauf>bigJoeKauf
+}
+It starts to snow. The first flakes of the year settle on the sign and on the roof of the black car. #sprecher:erzaehler #musik:mama.schnee
+-> END
+
+// Big Joe, Hank, Priya und Mama tragen beim Verkauf die Kisten hinaus (orte.json, ironwood.bigJoeKauf
+// usw.). Sie stehen nur während dieses Gesprächs auf dem Platz; der Knoten ist ihr Pflichtdialog.
+=== kauf_danach ===
+They carry the boxes to the van. #sprecher:erzaehler
+-> END
+
+=== einladung ===
+// Kapitel 29, Ende von Akt 2: Victors Thema zum ersten Mal unsicher; bei „J. H.“ Ambroses und
+// Victors Thema gleichzeitig. Ambrose legt diesmal die Hand auf die Niete (Kapitel 24 nur darüber).
+~ einladungGesehen = true
+At the old steel bridge behind the factory gate. {rivale} comes alone, without the tablet. #sprecher:erzaehler #musik:victor.unsicher
+{rivale} doesn't seem to know what to do with those hands. #sprecher:erzaehler
+{held}. #sprecher:victor #stimmung:nachdenklich
+You've got four. #sprecher:victor #stimmung:nachdenklich
+* [“Yes.”]
+- I played Big Joe once. At an exhibition match. #sprecher:victor #stimmung:nachdenklich
+Afterward he bought me a hot chocolate. I didn't know what to do with it. #sprecher:victor #stimmung:nachdenklich
+I don't drink hot chocolate. #sprecher:victor #stimmung:nachdenklich
+{rivale} holds out a card to you, white with silver lettering: “Perfect Move Academy Youth Tournament. Silicon Bay.” #sprecher:erzaehler #bild:einladung_silber
+Come. Then you'll see what you're playing against. #sprecher:victor #stimmung:nachdenklich
+{rivale} doesn't leave, but looks at the railing between you. #sprecher:erzaehler #bild:aus
+More than three seconds. #sprecher:erzaehler #pause:3
+And maybe then you'll tell me whether I'm on the right side. #sprecher:victor #stimmung:muede
+{rivale} gets on the bus at the highway without looking back. The taillights grow smaller in the driving snow. #sprecher:erzaehler
+{rivalin:A Hale daughter|A Hale son} who asks. That's new. #sprecher:ambrose #stimmung:ueberrascht
+On the first post of the railing, small and neat: J. H. #sprecher:erzaehler
+Ambrose lays his hand on it. This time he leaves it there. #sprecher:erzaehler #musik:ambrose.victor
+He signed everything. Every rivet. #sprecher:ambrose #stimmung:riss
+What an unbearable, conscientious man. #sprecher:ambrose #stimmung:riss
+{umschlagGeoeffnet:
+    His voice breaks. #sprecher:erzaehler #pause:2
+    And he wrote to me. #sprecher:ambrose #stimmung:riss
+}
+Juno comes up onto the bridge, the journal under her jacket. #sprecher:erzaehler
+What did {rivale} want? #sprecher:juno #stimmung:nachdenklich
+* [Show her the card]
+- She reads. She opens the journal and writes across the page: “Silicon Bay”. #sprecher:erzaehler
+After a moment's thought, a question mark after it. In glitter. #sprecher:erzaehler #bild:tagebuch_silicon_bay
+-> END
+
+// ---------------------------------------------------------------- Gegenstände
+
+=== eisenwarenfenster ===
+In the hardware store window: screws in jars, three lanterns, a bike chain and a handwritten sign: “It holds”. #sprecher:erzaehler
+-> END
+
+=== kreidebrett ===
+{kreidebrettGesehen:
+    The chalk board is half smudged. Someone has drawn a new rook next to it. #sprecher:erzaehler
+    -> END
+}
+~ kreidebrettGesehen = true
+One of the chalk boards is freshly drawn, the pieces are pebbles. #sprecher:erzaehler
+The h-file is wider than the a-file. But there are eight. #sprecher:juno #stimmung:laechelt
+{not abschiedGesehen:
+    A board of chalk, pieces of stone. We had no more than that, and it was enough. #sprecher:ambrose #stimmung:laechelt
+}
+-> END
+
+// ---------------------------------------------------------------- Anleger am Kanal (Runde 6)
+
+=== anleger ===
+{lastkahnFrei:
+    The Ashford Belle, the barge from Lockport, is tied up at the landing. Captain Ruben is coiling a rope. #sprecher:erzaehler
+    The trip costs 5 coins. #sprecher:ruben #stimmung:laechelt
+    * {muenzen >= 5} [Take the Ashford Belle to Lockport (5 coins)]
+        ~ zahle(5)
+        // Szenenbild (Wunsch des Autors 30.11.2026): Die Fahrt bekommt einen Satz und ein Bild statt des stummen Sprungs.
+        The Belle casts off. Poplars drift past until the Lockport lock comes into view. #sprecher:erzaehler #szenenbild:kahnPappeln
+        ~ reise("lockport.aussen", "kai")
+        -> END
+    * {muenzen < 5} [Ride along (5 coins)]
+        You don't have enough coins. Ruben shrugs. #sprecher:erzaehler
+        Come back when the cash box adds up. #sprecher:ruben #stimmung:laechelt
+        -> END
+    * [Stay here]
+        -> END
+- else:
+    An empty landing on the black canal. No barge has tied up here in a long time. #sprecher:erzaehler
+}
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt grahamHale zu manchen Stunden
+// woanders hin (Bank am Bahnsteig, nachts Kantine);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== graham_hale_unterwegs ===
+{ablauf == "nacht": In the canteen Graham Hale stands at a table, phone at his ear, looking at the clock above the counter.|Graham Hale sits on a bench on the platform, on the phone. He has loosened his tie, nothing more.} #sprecher:erzaehler
+I don't have time. I only have appointments. #sprecher:grahamHale #stimmung:laechelt
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt gus zu manchen Stunden
+// woanders hin (lange Bank am Zaun, nachts Kantine);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== gus_unterwegs ===
+{ablauf == "nacht": In the canteen Gus stands at a table, a mug in his hand, counting the trains going by outside.|Gus sits on a long bench by the fence, the chess clock on his knee, not letting it run.} #sprecher:erzaehler
+On break. So is the clock. #sprecher:gus #stimmung:laechelt
+-> END

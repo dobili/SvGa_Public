@@ -11,6 +11,7 @@
  */
 import type { Abbildung, Kapitel, Textteil } from "../daten/laden";
 import type { Taktikaufgabe } from "../daten/trainerdaten";
+import type { Mattbild } from "../schach/mattbilder";
 import { sanInSprache } from "../schach/notation";
 import { taktikrunde, type Taktikmotiv } from "../training/taktiktrainer";
 import { festerZufall } from "../training/zufall";
@@ -49,6 +50,8 @@ export interface Blattaufgabe {
   readonly loesung: readonly Druckteil[];
   /** Motiv einer Taktikaufgabe, nur auf der Lösungsseite. */
   readonly motiv: Taktikmotiv | null;
+  /** Mattbild einer Taktikaufgabe ohne Motiv (Thema „Mattbilder“), nur auf der Lösungsseite. */
+  readonly mattbild: Mattbild | null;
   /** Aufgabe aus der Lichess-Datenbank (CC0): Die Quellenzeile nennt sie dann. */
   readonly lichess: boolean;
 }
@@ -117,6 +120,7 @@ export function ausAbbildungen(
         aufgabe: mitLoesungen ? [] : text,
         loesung: mitLoesungen ? text : [],
         motiv: null,
+        mattbild: null,
         lichess: false,
       };
     });
@@ -144,6 +148,7 @@ export function ausUebungen(kapitel: Kapitel, zug?: (text: string) => string): B
       aufgabe: druckteile(u.aufgabe, zug),
       loesung: druckteile(u.loesung, zug),
       motiv: null,
+      mattbild: null,
       lichess: false,
     };
   });
@@ -205,6 +210,7 @@ export function ausTaktik(
     aufgabe: [],
     loesung: [{ art: "text", text: loesungMitNummern(a.fen, a.loesung, sprachcode), stil: "fett" }],
     motiv: a.motiv,
+    mattbild: a.mattbild,
     lichess: a.herkunft.quelle === "lichess",
   }));
 }

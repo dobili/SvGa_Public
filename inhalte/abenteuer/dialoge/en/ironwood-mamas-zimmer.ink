@@ -1,0 +1,133 @@
+// Ort: Mamas altes Zimmer im Reihenhaus von Oma Ruth, Elm Street, Ironwood (Akt 2).
+// Figur: Oma Ruth. Gegenstände: Medaille, Partieformular von 2001 (Auslöser partieformular2001).
+//
+// Szene 39 der Story-Bibel, zweiter Teil (akt2.fotoGefunden): Oma Ruth öffnet Mamas Zimmer; das
+// Foto von 2001 ist der Gegenstand der Hauptquest ironwood.mamasFinale (Wirkung in quests.json)
+// und zugleich ein Fund fürs Album (gibFund). {held} zeigt es Mama zu Hause in der Küche
+// (maple-falls-wohnzimmer.mama_foto, Roman Kapitel 27); danach spielt Mama in der Kantine.
+// Im selben Besuch gibt Oma Ruth Mamas Turnierheft (Szene 39a, oma_ruth_heft; Roman, Kapitel 25).
+// Einstiege wie in orte.json: oma_ruth, medaille, partieformular.
+
+EXTERNAL gibFund(kennung)
+EXTERNAL reise(karte, ausloeser)
+
+VAR held = "Du"
+VAR fotoGefunden = false
+VAR medailleGesehen = false
+VAR partieformular2001Gesehen = false
+VAR turnierheftBekommen = false
+VAR mamaFotoGesehen = false
+// Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
+// (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
+VAR abschiedGesehen = false
+
+=== oma_ruth ===
+// Kapitel 25 (Roman): Oma Ruth kennt {held}, zuletzt gesehen mit sechs (Mama meidet Ironwood;
+// Entscheidung 17.11.2026, Dialogprüfung Akt 2); die Umarmung auf der Schwelle, dann Mamas Thema
+// (Klangplan S36, `mama`), das am leeren Blatt nach vier Tönen abbricht. Das Heft gibt sie im
+// selben Besuch (oma_ruth_heft); wer früher schon hier war, bekommt es beim nächsten Mal.
+{fotoGefunden and not turnierheftBekommen: -> oma_ruth_heft}
+{fotoGefunden and not mamaFotoGesehen:
+    The evening bus leaves soon. Show her the photo. #sprecher:omaRuth #stimmung:laechelt
+    -> oma_ruth_heft.heimfahrt
+}
+{fotoGefunden:
+    {~Your mother was the quietest child on the street. Except when she won.|I've left her room the way it was, in case she ever wants to sleep here again.|You've grown again. That ought to be illegal.} #sprecher:omaRuth #stimmung:laechelt
+    -> END
+}
+~ fotoGefunden = true
+The woman in the doorway is small and has Mom's chin. #sprecher:erzaehler
+She looks at you and says nothing. #sprecher:erzaehler #pause:2
+Then she pulls you close. She smells of Mom's old laundry soap, the one from back then. #sprecher:erzaehler #musik:mama
+The last time you were here, you were six. And look at you now. #sprecher:omaRuth #stimmung:laechelt
+That ought to be illegal. #sprecher:omaRuth #stimmung:laechelt
+She makes hot chocolate and asks Juno questions as if Juno were the guest of honor. Juno answers every one. #sprecher:erzaehler
+Come. I'll show you something. #sprecher:omaRuth #stimmung:laechelt
+She'll be cross with me. Let her. #sprecher:omaRuth #stimmung:laechelt
+A small room under the roof. From back then you only remember the steep stairs, not this door. #sprecher:erzaehler
+Band posters, a crocheted blanket. Through the window you can see the chimneys. #sprecher:erzaehler
+On the wall, a photo: a girl, hands tucked into her sleeves, bent over a board. #sprecher:erzaehler #bild:foto2001
+“State Youth Championship 2001. Final. Laura M., Steelworkers' Club Ironwood.” #sprecher:erzaehler
+~ gibFund("foto2001")
+She looks so sure of herself. #sprecher:erzaehler #bild:aus #pause
+// Lektorat Akt 2 (17.11.2026): Das Formular ist damit gesehen; beim Ansehen danach kommt nur
+// noch der kurze Satz, nicht dieselbe Beschreibung ein zweites Mal.
+~ partieformular2001Gesehen = true
+Next to it, under glass, a score sheet. Move thirty-three is circled, pressed so hard the paper is almost worn through. #sprecher:erzaehler #bild:partieformular2001
+She framed it and never looked at it again. #sprecher:omaRuth #stimmung:nachdenklich #bild:aus
+Your mother was the quietest child on the street. Except when she won. #sprecher:omaRuth #stimmung:laechelt
+Then you could hear her all the way to the factory gate. #sprecher:omaRuth #stimmung:laechelt
+Joe says in thirty years he never had another one like her. Then came the final. #sprecher:omaRuth #stimmung:nachdenklich
+She missed something, a bishop. #sprecher:omaRuth #stimmung:nachdenklich
+She came home and carried the case with the pieces down to the cellar. #sprecher:omaRuth #stimmung:traurig
+* [“And Big Joe?”]
+- Joe waited three days, then he rang the bell. I told him she didn't want to see anyone. #sprecher:omaRuth #stimmung:bitter
+He thought he was giving her time. She thought he was disappointed. #sprecher:omaRuth #stimmung:nachdenklich
+That's how twenty-five years went by. Two stubborn mules. #sprecher:omaRuth #stimmung:nachdenklich
+Take the photo with you. Show it to her. #sprecher:omaRuth #stimmung:nachdenklich
+-> oma_ruth_heft
+
+// Szene 39a: Mamas Turnierheft (Gegenstand notizbuch, Quest ironwood.turnierheft gibt ihn).
+=== oma_ruth_heft ===
+~ turnierheftBekommen = true
+She pulls open the desk drawer. A notebook, thick, blue, its corners worn. #sprecher:erzaehler
+Every page a game. Date, opponent, result. #sprecher:erzaehler #bild:blaues_heft
+Below that, three sentences: “What I learned.” #sprecher:erzaehler
+“Not with the queen first.” #sprecher:erzaehler
+“When I attack, I don't see anything else. Watch out!!” #sprecher:erzaehler
+“Patience isn't waiting. Patience is looking.” #sprecher:erzaehler
+The handwriting grows up. The last page written on: “Final. May 12, 2001.” Below it the heading. #sprecher:erzaehler
+And below that, nothing. After it only empty pages. #sprecher:erzaehler #musik:aus
+More than half the notebook. #sprecher:erzaehler #pause:2
+She left it here with me. I think she wanted someone to keep writing. #sprecher:omaRuth #stimmung:nachdenklich
+Outside, the sky over the steelworks flares orange. The roar arrives a breath later. #sprecher:erzaehler #licht:ironwood #klang:hochofen
+{abschiedGesehen: -> heimfahrt}
+Three sentences after every game. Your mother was a tidy player, {held}. #sprecher:ambrose #stimmung:still
+I never was. I didn't write my defeats down. #sprecher:ambrose #stimmung:nachdenklich
+I learned them by heart. #sprecher:ambrose #stimmung:nachdenklich
+* [“What do you do with it?”]
+- With a half-empty notebook? You write in it. #sprecher:ambrose #stimmung:laechelt
+What else. #sprecher:ambrose #stimmung:laechelt
+-> heimfahrt
+
+// Kapitel 27 beginnt zu Hause: Das Foto gehört auf den Küchentisch (maple-falls-wohnzimmer.mama_foto).
+// Szenenbild (30.11.2026): der Abendbus vor dem Glühen des Werks, dann die Küche zu Hause.
+= heimfahrt
+* [Take the evening bus home]
+    The evening bus rumbles along the country road. The sky over the steelworks glows orange for a long time. #sprecher:erzaehler #szenenbild:abendbusIronwood
+    ~ reise("mapleFalls.wohnzimmer", "haustuer")
+    -> END
+* [Stay a little longer]
+    -> END
+
+=== medaille ===
+// Lektorat 19.11.2026: Vor der Begrüßung führt Oma Ruth erst herein (oma_ruth); vorher wäre die
+// Beschreibung danach doppelt und die Führung ins Zimmer falsch.
+{not fotoGefunden:
+    Grandma Ruth is still standing at the door, waiting. Say hello first. #sprecher:erzaehler #schwenk:omaRuth
+    -> END
+}
+{medailleGesehen:
+    The silver medal turns slowly on its ribbon as you walk past. #sprecher:erzaehler
+    -> END
+}
+~ medailleGesehen = true
+A medal hangs on the wall from a blue ribbon. Silver. #sprecher:erzaehler
+{not abschiedGesehen:
+    Silver. A defeat you hang on the wall is a brave one. #sprecher:ambrose #stimmung:laechelt
+}
+-> END
+
+=== partieformular ===
+{not fotoGefunden:
+    Grandma Ruth is still standing at the door, waiting. Say hello first. #sprecher:erzaehler #schwenk:omaRuth
+    -> END
+}
+{partieformular2001Gesehen:
+    Under the glass, the circle around move thirty-three. #sprecher:erzaehler
+    -> END
+}
+~ partieformular2001Gesehen = true
+Under glass, a score sheet. Moves in two columns, in a handwriting you know, only rounder, younger. #sprecher:erzaehler #bild:partieformular2001
+Move thirty-three is circled. Pressed so hard the paper is almost worn through. #sprecher:erzaehler
+-> END

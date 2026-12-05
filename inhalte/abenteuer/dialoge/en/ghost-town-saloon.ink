@@ -1,0 +1,245 @@
+// Ort: Saloon in Ghost Town (Akt 4): Schwingtür, staubiger Tisch mit dem Brett, das versteckte
+// Postreiterabzeichen hinter dem Tresen (Story-Bibel 28 und 30).
+//
+// Szenen der Bibel (Abschnitt 29): der Auslöser des Flashbacks „Die letzte Kerze“ (Szene 99: nach
+// dem Abzeichen führt die Treppe im Laden in erinnerung-siedlung.ink, ghost-town-laden.ink) und
+// 100 Die Fernpartie (Hauptquest ghostTown.fernpartie, Begegnung ghostTown.fernpartie aus der Duell-Stellung von Abschnitt 35,
+// Karten gesperrt). Einstiege wie in orte.json: victor, brett, fund_abzeichen.
+//
+// Variablen: ausgangGhostTownFernpartie und hatLaterne setzt die Hülle (R42); briefGelesen setzt
+// desert-springs-antiquariat.ink, hatHalesSeite die Hülle aus dem Besitz (Gegenstand halesSeite,
+// Quest siliconBay.fehlendeSeite), victorSeiteGegeben summit-city-bergstation.ink (Szene 88), grabGesehen ghost-town-aussen.ink, kerzeGesehen erinnerung-siedlung.ink; die übrigen
+// setzt diese Datei. Funde merkt sich Ink zusätzlich selbst.
+
+EXTERNAL beginnePartie(begegnung)
+EXTERNAL gibFund(kennung)
+
+VAR rivalin = false
+VAR rivale = "Victor"
+VAR rv_er = "er"
+VAR rv_Er = "Er"
+VAR rv_ihn = "ihn"
+VAR rv_Ihn = "Ihn"
+VAR rv_ihm = "ihm"
+VAR rv_Ihm = "Ihm"
+VAR rv_sein = "sein"
+VAR rv_Sein = "Sein"
+VAR grabGesehen = false
+VAR kerzeGesehen = false
+VAR briefGelesen = false
+VAR hatHalesSeite = false
+VAR victorSeiteGegeben = false
+VAR hatLaterne = false
+VAR abzeichenGefunden = false
+VAR ausgangGhostTownFernpartie = ""
+VAR fernpartieGespielt = false
+VAR victorSaloonGetroffen = false
+VAR ausgangCapitalArenaFinale = ""
+// Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
+// (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
+VAR abschiedGesehen = false
+// Die Fernpartie steht auf dem Brett (Victors b5 ist gezogen). Eine VAR, weil die App jeden Dialog
+// neu beginnt und Besuchszähler von Knoten dann wieder auf null stehen.
+VAR fernpartieAufgebaut = false
+VAR held = "Du"
+
+// ---------------------------------------------------------------- Victor und die Fernpartie
+
+=== victor ===
+{
+// Victor steht erst nach dem Grab im Saloon (orte.json, wenn grabGesehen; sein Bus kommt am Grab).
+- not kerzeGesehen: -> victor_wartet
+- ausgangGhostTownFernpartie == "" or ausgangGhostTownFernpartie == "abgebrochen": -> victor_aufstellen
+- not fernpartieGespielt: -> victor_nach_fernpartie
+- else: -> victor_alltag
+}
+
+=== victor_wartet ===
+~ victorSaloonGetroffen = true
+{rivale} sets up pieces, takes them away again, sets them up anew. #sprecher:erzaehler
+Something's still missing. Whitlock must have written his last move down somewhere. #sprecher:victor #stimmung:nachdenklich
+Behind the bar. The mail rider waited down here. #sprecher:ambrose #stimmung:fern
+-> END
+
+=== victor_aufstellen ===
+// Kapitel 58 (Roman): Aufbau der Fernpartie unter dem Loch im Dach (Musik fernpartie: zu jedem
+// Fragment vier Takte des Fundorts, immer leiser), dann Victors b5 (holz_zug, b5).
+// Zweiter Besuch (nach „Gleich.“ oder abgebrochener Partie): die Stellung steht schon.
+{fernpartieAufgebaut: -> fernpartie_bereit}
+~ victorSaloonGetroffen = true
+In the morning Mr. Pruitt sweeps the saloon, right into the corners, as if company were coming. He moves a table under the hole in the roof, where the sun falls in a slanting column. #sprecher:erzaehler #klang:besen #uhr:morgen
+I spent thirty years here looking for gold. I think the whole time I was waiting for something else. #sprecher:pruitt #stimmung:nachdenklich
+You lay the board on the table. Old wood, dark corners. #sprecher:erzaehler #bild:tagebuch_zettel
+A. W. 1857. Next to it, Juno's journal with eight slips of paper glued in from seven towns. #sprecher:erzaehler
+{briefGelesen:
+    And Hale's letter with the broken seal, four moves on the back in upright handwriting. #sprecher:erzaehler
+}
+{
+- hatHalesSeite:
+    You lay the frayed page beside it, the one {rivale} gave you at the mountain station. #sprecher:erzaehler
+- victorSeiteGegeben:
+    {rivale} opens {rv_sein} book at the back. There lies the page, frayed along one edge. #sprecher:erzaehler
+- else:
+    {rivale} pulls a yellowed page out of {rv_sein} book. For the day someone plays on. #sprecher:erzaehler
+}
+Who sets up? #sprecher:victor #stimmung:nachdenklich #bild:aus
++ [“Both of us.”]
+- From the beginning, move by move, the way you read a story aloud. You move for White, {rivale} for Black. #sprecher:erzaehler #musik:fernpartie
+The pawn offered on move four. My gambit. #sprecher:ambrose #stimmung:froh
+He accepted it. I was so relieved. #sprecher:ambrose #stimmung:froh
+The knight on move twenty-six. I thought about this one for three weeks. #sprecher:ambrose #stimmung:lachtOhneSpott
+Three weeks, over one knight move. Me! #sprecher:ambrose #stimmung:lachtOhneSpott
+Then move thirty-five. A bishop takes the pawn in front of the king. #sprecher:erzaehler
+Right after that, a knight. #sprecher:erzaehler
+Two. He sacrifices two pieces in a row. #sprecher:victor #stimmung:ueberrascht
++ [“Is it sound?”]
+- {rivale} calculates, head tilted, for a long time. #sprecher:erzaehler
+Yes. Just barely. #sprecher:victor #stimmung:laechelt
+But yes. He didn't just hope, did he? #sprecher:victor #stimmung:laechelt
+Checked it three times. And then I hoped. #sprecher:ambrose #stimmung:laechelt
+You know the last moves from a room with roses. The king takes the queen, one step into the open. #sprecher:erzaehler
+It is the position you found one late-summer evening under a blanket. Black to move. #sprecher:erzaehler #musik:aus
+For a hundred and sixty years. #sprecher:erzaehler #pause:3
+{hatHalesSeite:{rivale} takes the page off the table. 40. … b5. {rv_Er} reaches for the pawn.|{rivale} lays the page beside the board. 40. … b5. {rv_Er} reaches for the pawn.} #sprecher:erzaehler
+May I? #sprecher:victor #stimmung:nachdenklich
+{rv_Er} isn't asking you. #sprecher:erzaehler
+Tell {rv_ihm} it would be an honor. #sprecher:ambrose #stimmung:riss
+{rivale} pushes the pawn forward. One square – wood on wood. #sprecher:erzaehler #klang:holz_zug #musik:b5 #pause:3
+There. There. #sprecher:ambrose #stimmung:friedlich
+There it is. #sprecher:ambrose #stimmung:friedlich
+~ fernpartieAufgebaut = true
+This game belongs to you two. No cards. #sprecher:ambrose #stimmung:laechelt
+Not a word from me. The next moves are yours. #sprecher:ambrose #stimmung:laechelt
++ [“I'll play for you.”]
+- No. You play for yourself, with my pieces. #sprecher:ambrose #stimmung:nachdenklich
+That's a difference, and it matters to me. #sprecher:ambrose #stimmung:nachdenklich
+A rook against two knights. You stand better. #sprecher:erzaehler #musik:aus
+But two knights are like two dogs that never take their eyes off a sheep. #sprecher:erzaehler
++ [Make the first move]
+    ~ beginnePartie("ghostTown.fernpartie")
+    -> END
++ [“In a moment.”]
+    A hundred and sixty years. A few more minutes won't hurt. #sprecher:victor #stimmung:laechelt
+    -> END
+
+=== fernpartie_bereit ===
+The position is still set up under the hole in the roof. {rivale}'s pawn stands on b5. #sprecher:erzaehler
+This game belongs to you two. Not a word from me. #sprecher:ambrose #stimmung:laechelt
++ [Make the first move]
+    ~ beginnePartie("ghostTown.fernpartie")
+    -> END
++ [“In a moment.”]
+    I'll wait. I hear my family is good at that. #sprecher:victor #stimmung:laechelt
+    -> END
+
+// ---------------------------------------------------------------- Partiemomente (Kapitel 58)
+// begegnungen.json ghostTown.fernpartie: Ambrose hält sein Schweigen nicht ganz; später zählt
+// {held} dreimal und weiß es nicht. Stellungsneutral.
+
+=== fernpartie_wie_er ===
+{rv_Sein} knights cover each other, chase your rook away, and as soon as it's gone, a pawn moves up. A bridge made of two horses. #sprecher:erzaehler
+Ambrose promised to keep quiet. Now he whispers after all, more to himself than to you. #sprecher:erzaehler
+{rv_Er} plays like him. Exactly like him. #sprecher:ambrose #stimmung:still
+Nothing superfluous. #sprecher:ambrose #stimmung:still
+-> END
+
+=== fernpartie_zaehlen ===
+There might be a way. It's narrow. #sprecher:erzaehler
+You count. Three times. #sprecher:erzaehler
+You don't know. #sprecher:erzaehler #pause:2
+-> END
+
+=== victor_nach_fernpartie ===
+// Kapitel 58, Schluss: jeder Ausgang führt weiter, Ambroses Schlusssatz bleibt derselbe
+// (ambrose.schluss, zum ersten Mal mit Schlusston). Porträt „weint und lächelt“ nur hier.
+~ fernpartieGespielt = true
+// Gutachten M3.7: stellungsneutral; eine Niederlage erzählt das Spiel hier als Remis.
+{ausgangGhostTownFernpartie == "sieg":
+    {rivale} looks at the board for a long time. Then {rv_er} shakes your hand. #sprecher:erzaehler
+- else:
+    There's nothing more to play for. Draw? #sprecher:victor #stimmung:laechelt
+    -> verzaehlt ->
+}
+Ambrose stands beside the table and looks at the whole board. He is crying. #sprecher:erzaehler #stimmung:weintUndLaechelt #musik:aus
+The tears run down his face, and he is smiling. #sprecher:erzaehler #stimmung:weintUndLaechelt #pause:3
+A hundred and sixty years. And it's beautiful. #sprecher:ambrose #stimmung:weintUndLaechelt
+It's finished. Someone played it to the end. #sprecher:ambrose #stimmung:nachdenklich
+A child who counts and hopes, and a Hale. #sprecher:ambrose #stimmung:laechelt
+I wanted a flawless game. My whole life, and just as long again after it. #sprecher:ambrose #stimmung:nachdenklich
+Forty moves of mine. One of his, written to a dead man. #sprecher:ambrose #stimmung:laechelt
+And yours, with everything you dared. #sprecher:ambrose #stimmung:laechelt
+He wipes his eyes. #sprecher:erzaehler #pause:2
+Not flawless. Beautiful. #sprecher:ambrose #stimmung:friedlich #musik:ambrose.schluss
+{ausgangGhostTownFernpartie == "sieg": Won. I never needed it, and still it makes me as happy as a boy on the quay. #sprecher:ambrose #stimmung:froh}
+The best game I've ever played. For a whole hour I thought about nothing else, only that. #sprecher:victor #stimmung:laechelt
+{hatHalesSeite:
+    With Juno's pencil {rivale} writes something beneath the page. You can't see what. #sprecher:erzaehler
+    Then {rv_er} gives it back to you. #sprecher:erzaehler
+- else:
+    With Juno's pencil {rivale} writes something beneath the page. You can't see what. #sprecher:erzaehler
+    {rv_Er} puts it back in {rv_sein} book. #sprecher:erzaehler
+}
+For the day someone plays on again. #sprecher:victor #stimmung:nachdenklich
+In the doorway Mr. Pruitt takes off his hat. #sprecher:erzaehler
+Stay the night. When it's dark, there are more stars over Ghost Town than houses. #sprecher:pruitt #stimmung:laechelt
+~ gibFund("schlussstellungFernpartie")
+-> END
+
+= verzaehlt
+* [“I'm sorry.”]
+* [“It's a draw.”]
+- {held}. #sprecher:ambrose #stimmung:nachdenklich
+->->
+
+=== victor_alltag ===
+{~My father called. I didn't pick up; tomorrow maybe.|The Hales and the Whitlocks at one board. My grandfather would have liked to see that.|{ausgangCapitalArenaFinale != "" and ausgangCapitalArenaFinale != "abgebrochen":The final was the second most beautiful game. The most beautiful one was played here.|If we both make it through, we'll meet in the final. I'm looking forward to it.}} #sprecher:victor #stimmung:laechelt
+-> END
+
+// ---------------------------------------------------------------- Brett und Abzeichen
+
+=== brett ===
+{fernpartieGespielt:
+    The final position of the correspondence game is still on the board. Nobody clears it away. #sprecher:erzaehler
+- else:
+    An old board on a dusty table. One piece is missing, a knight. #sprecher:erzaehler
+}
+-> END
+
+=== fund_abzeichen ===
+// Kapitel 57 (Roman): In der Nacht im Saloon; im Zimmer über dem Laden hängt noch ein Fetzen
+// Rosentapete. Danach führt die Treppe im Laden in die Erinnerung (ghost-town-laden.treppe,
+// erinnerung-siedlung.kerze); das Abzeichen selbst ist nur ein Fund fürs Album.
+{
+- abzeichenGefunden:
+    Behind the bar there's only dust now. You carry the badge with you. #sprecher:erzaehler
+    -> END
+- not grabGesehen:
+    Behind the bar it's dark and dusty. Only junk lies here. #sprecher:erzaehler
+    -> END
+}
+~ abzeichenGefunden = true
+That night you sleep on the saloon floor. Mr. Pruitt has set a lantern on the counter. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
+You can't sleep. #sprecher:erzaehler
+{hatLaterne:
+    You shine your lantern behind the bar. Between the bottles lies a brass badge: a horse and the number 1866. #sprecher:erzaehler
+- else:
+    Behind the bar, between the bottles, lies a brass badge: a horse and the number 1866. #sprecher:erzaehler
+}
+~ gibFund("postreiterabzeichen")
+He carried my letter. #sprecher:ambrose #stimmung:fern #pause
+Through the swinging doors you see the store across the street. At the back of it a staircase leads up to the room. #sprecher:erzaehler
+Three hundred and twelve roses. On one wall. #sprecher:ambrose #stimmung:still #bild:aus
+I never got past the other one. #sprecher:ambrose #stimmung:still
+The moon shines right through him. #sprecher:erzaehler
+At the rock arch I said: another time. This is another time. #sprecher:ambrose #stimmung:friedlich
+-> END
+
+// ---------------------------------------------------------------- Ansehen (Runde 6)
+
+=== klavier ===
+You press a key. Nothing. #sprecher:erzaehler
+The next one sounds out of tune and far too loud in the empty saloon. #sprecher:erzaehler
+{not abschiedGesehen:
+    A piano goes out of tune in the heat. And in the silence. #sprecher:ambrose #stimmung:nachdenklich
+}
+-> END

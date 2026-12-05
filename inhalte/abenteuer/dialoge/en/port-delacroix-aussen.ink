@@ -1,0 +1,352 @@
+// Ort: Port Delacroix außen (Akt 3): Kai mit Booten, Ruine des Musikhauses, Zelte, Turnhalle,
+// Rue des Facteurs (Story-Bibel 19.4). Ambroses Geburtsort.
+//
+// Szenen der Bibel: Ankunft über den Deich (Ende von Szene 62), 64 Bretter sammeln (Quest
+// portDelacroix.wiederaufbau, Besuch 1: vier Häuser), 65 Batiste am Kai (Begegnung
+// portDelacroix.batiste, immun gegen Sprüche; beim ersten Sieg Zweite Chance und Bauernkompass statt
+// Pokerface, das keine eigene Wirkung hat), Gebäckstand von Mrs. Arceneaux (Laden
+// portDelacroix.gebaeckstand), Weiterreise mit dem Wüstenzug (wenn nadelPortDelacroix oder
+// clubkampfPortDelacroixGewertet).
+// Seit Akt 4 führt am Kai ein Luftboot in den Bayou (bayou, wenn musikhausOffen, bayou.ink).
+// Einstiege wie in orte.json: ankunft_zu_fuss, deich, bayou, batiste, arceneaux, brett_haus1 bis
+// brett_haus4, gebaeckstand, wuestenzug.
+//
+// Roman Kapitel 41, Anfang: abschied_mama am Übergang zum Wüstenzug (Mama bleibt, Geigenkasten).
+// Kapitel 37 nach dem Roman: Bretter erbitten (niemand schlägt die Tür zu), Batiste am Boot,
+// Slicks Postkarte am Abend; Ambrose fehlt, in seinem Kopf ist es still „wie wenn ein Zahn fehlt“.
+// Runde 11 (13.11.2026): Ankunft nach dem Roman (roman/akt3_teil2.md, Kapitel 35): die braune
+// Wasserlinie an allen Häusern, die Ruine des Musikhauses, die Trompete zwischen Trauer und Tanz.
+//
+// Ambrose schweigt nach dem Vorwurf (Szene 63) bis zur Familie (Szene 68,
+// ambroseSprichtWieder); seine Zeilen hängen daran. Variablen: ausgangPortDelacroixBatiste und
+// nadelPortDelacroix setzt die Hülle (R42), die übrigen setzt Ink.
+
+EXTERNAL beginnePartie(begegnung)
+EXTERNAL oeffneLaden(laden)
+EXTERNAL gibKarte(kennung)
+EXTERNAL reise(karte, ausloeser)
+
+VAR celesteNachPartieGesehen = false
+VAR held = "Du"
+VAR ankunftPortDelacroixGesehen = false
+// Das Ende des Brettersammelns spielt beim Betreten der Turnhalle (orte.json, Eingang).
+VAR bretterTurnhalleGesehen = false
+VAR ambroseSprichtWieder = false
+VAR brettersammelnBegonnen = false
+VAR bretterGesammelt = 0
+VAR brettHaus1Gesehen = false
+VAR brettHaus2Gesehen = false
+VAR brettHaus3Gesehen = false
+VAR brettHaus4Gesehen = false
+VAR batisteGetroffen = false
+VAR batisteKarteGegeben = false
+VAR ausgangPortDelacroixBatiste = ""
+VAR arceneauxGetroffen = false
+VAR nadelPortDelacroix = 0
+VAR musikhausOffen = false
+VAR bayouOffen = false
+VAR hatGummistiefel = false
+VAR nadelSummitCity = 0
+VAR angesehenBauzaun = false
+VAR abschiedPortDelacroixGesehen = false
+VAR tiefpunktGesehen = false
+// Aus port-delacroix-turnhalle.ink: Clubkampf gewertet (Sieg, Remis oder Notausgang nach drei
+// Niederlagen). Der Wüstenzug fährt auch ohne Nadel. Hier nur gelesen.
+VAR clubkampfPortDelacroixGewertet = false
+// Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
+// (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
+VAR amplatz = true
+
+// ---------------------------------------------------------------- Ankunft und Wege
+
+=== ankunft_zu_fuss ===
+{ankunftPortDelacroixGesehen:
+    The levee path ends at the quay of Port Delacroix. The brown line runs along every house. #sprecher:erzaehler #schwenk:pd9StrichQ16
+    -> END
+}
+~ ankunftPortDelacroixGesehen = true
+This air. Salt and wood. #sprecher:ambrose #stimmung:fern
+And tar. And something sweet that's rotting: the magnolias. #sprecher:ambrose #stimmung:fern
+I know this air. #sprecher:ambrose #stimmung:fern
+* [“You were born here.”]
+- I left here. That's not the same thing. #sprecher:ambrose #stimmung:bitter
+Narrow houses with wrought-iron balconies, shutters in green and blue, palm trees. Tarps cover many of the roofs. #sprecher:erzaehler #schwenk:pd01KreolhausRosa
+Along the walls of the houses, at hip height, runs a brown line, from house to house, dead straight. #sprecher:erzaehler #schwenk:pd9StrichQ16
+* [“What's that?”]
+- That's where the water stood. #sprecher:mutter #stimmung:nachdenklich #pause
+There's a gap on the quay. Walls without a roof; through the empty windows you can see the sky. #sprecher:erzaehler #schwenk:pd18MusikhausRuine
+Above the entrance, a sign hangs from a single screw: “Maison de Musique. Club d'Échecs, depuis 1889.” #sprecher:erzaehler
+The music house. My father tuned the organ in there. #sprecher:ambrose #stimmung:fern
+I used to sit under the gallery and wait until he was finished. #sprecher:ambrose #stimmung:fern
+* [Wait]
+- He takes a step toward it. Then another. #sprecher:erzaehler
+From a tent next to the ruin comes a trumpet, slow at first, then suddenly fast, as if it can't make up its mind. #sprecher:erzaehler #musik:karte #schwenk:pd6Zelt
+I'm going to the relief tent, they need hands there. The tournament is in the gym. #sprecher:mutter #stimmung:ernst
+See you tonight. #sprecher:mutter #stimmung:ernst
+-> END
+
+=== deich ===
+Back onto the levee path to the ferry. #sprecher:erzaehler
+-> END
+
+=== wuestenzug ===
+{(nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet) and not abschiedPortDelacroixGesehen: -> abschied_mama}
+{nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet:
+    The desert train heading west is waiting at the station. Beyond the mountains lies Desert Springs. #sprecher:erzaehler
+- else:
+    A westbound train stands at the station. First you want to finish something here. #sprecher:erzaehler
+}
+-> END
+
+// Roman Kapitel 41, Anfang: Mama bleibt im Notzelt; der Held fährt allein mit dem Geigenkasten.
+=== abschied_mama ===
+~ abschiedPortDelacroixGesehen = true
+The desert train heading west stands at the station. Mom is staying here; the relief tent needs her for two more weeks. #sprecher:erzaehler #gehe:mamaBahnhof>held
+Go, {held}. In six months you've come further than I did in twenty-five years. #sprecher:mutter #stimmung:laechelt
+I'll catch up with you. #sprecher:mutter #stimmung:laechelt
+* [Hug Mom]
+- She smells of disinfectant and the sea. #sprecher:erzaehler
+// Szenenbild (29.11.2026): Die Fahrt im Wüstenzug, bis der Übergang zum Canyonpfad wechselt.
+// Lektorat 1.12.2026: Wer Célestes Partie (Ambrose spricht wieder) noch nicht hatte, fährt mit
+// geschlossenem Deckel; sonst sprach Ambrose im Zug, bevor er bei Henri sein Schweigen bricht.
+{celesteNachPartieGesehen:
+    On the train the violin case lies on the seat beside you. The lid is open. #sprecher:erzaehler #szenenbild:wuestenzug
+    Ambrose and you talk little. It's the silence of two who have quarreled and want to start over. #sprecher:erzaehler
+- else:
+    On the train the violin case lies on the seat beside you. The lid is closed. #sprecher:erzaehler #szenenbild:wuestenzug
+    Not a sound comes from the case. Outside, the land turns flat and then red. #sprecher:erzaehler
+}
+-> END
+
+// ---------------------------------------------------------------- Bretter sammeln (Besuch 1)
+
+=== brett_haus1 ===
+{
+- not brettersammelnBegonnen: -> haus_ohne_auftrag
+- brettHaus1Gesehen: -> haus_schon_besucht
+}
+~ brettHaus1Gesehen = true
+An old man gives you a board with one half lighter than the other. #sprecher:erzaehler
+“The dark side stood in the water. Still plays.” #sprecher:erzaehler
+-> brett_gezaehlt
+
+=== brett_haus2 ===
+{
+- not brettersammelnBegonnen: -> haus_ohne_auftrag
+- brettHaus2Gesehen: -> haus_schon_besucht
+}
+~ brettHaus2Gesehen = true
+A woman with a baby on her arm brings pieces in a jam jar. Two pawns are missing. #sprecher:erzaehler
+She's put seashells in with them. #sprecher:erzaehler
+-> brett_gezaehlt
+
+=== brett_haus3 ===
+{
+- not brettersammelnBegonnen: -> haus_ohne_auftrag
+- brettHaus3Gesehen: -> haus_schon_besucht
+}
+~ brettHaus3Gesehen = true
+On the Rue des Facteurs a board hangs on a living room wall like a picture. A boy climbs on a chair and takes it down. #sprecher:erzaehler
+“My grandfather carved that. Take it.” #sprecher:erzaehler
+“Nobody plays on a wall.” #sprecher:erzaehler
+-> brett_gezaehlt
+
+=== brett_haus4 ===
+{
+- not brettersammelnBegonnen: -> haus_ohne_auftrag
+- brettHaus4Gesehen: -> haus_schon_besucht
+}
+~ brettHaus4Gesehen = true
+In the window of a house with a new door stands a marble board. The owner carries it out to you herself. #sprecher:erzaehler
+As you pass, someone hands you something hot in a napkin, dough with sugar, without asking who you are. #sprecher:erzaehler
+-> brett_gezaehlt
+
+=== brett_gezaehlt ===
+~ bretterGesammelt = bretterGesammelt + 1
+{bretterGesammelt >= 4: -> bretter_vollstaendig}
+{bretterGesammelt} of 4 houses. Hammering comes from every other house. #sprecher:erzaehler
+{bretterGesammelt == 1: -> brett_erstes}
+-> END
+
+// Gutachten L3.10: der Rahmen beim ersten Brett, gleich an welchem Haus.
+=== brett_erstes ===
+Knocking on strangers' doors, in a town where yesterday they said you cheat. Nobody slams the door. #sprecher:erzaehler
+Nobody is talking beside you. Nobody says “move fourteen”. #sprecher:erzaehler
+It's quiet in your head, for the first time since summer. It's good. #sprecher:erzaehler #pause
+And it's like a missing tooth. #sprecher:erzaehler
+-> END
+
+=== bretter_vollstaendig ===
+// Anwesenheit (28.11.2026): Odile und Remy sind in der Turnhalle; das Ende spielt deshalb dort
+// (Eingang der Turnhalle, bretter_turnhalle), nicht vor dem letzten Haus.
+Four boards on the cart. You push it to the gym. #sprecher:erzaehler
+~ reise("portDelacroix.turnhalle", "turnhalleAusgang")
+-> END
+
+=== bretter_turnhalle ===
+~ bretterTurnhalleGesehen = true
+In the gym Miss Odile sorts what you've brought. What doesn't match, she puts together anyway. #sprecher:erzaehler #musik:odile #schwenk:odile
+She sings softly while she works, something in French that sounds very old. #sprecher:erzaehler
+At the other end Remy is tuning his trumpet. He looks at the cart. #sprecher:erzaehler #schwenk:remy
+Then he looks away. #sprecher:erzaehler
+* [Go to the tent]
+- In the evening there's a postcard at your spot in the tent, forwarded by Juno. On the front, a bridge in the rain. #sprecher:erzaehler #musik:riverton.postkarte #uhr:abend #schwenk:held
+“Maple Falls! We play under the old stone bridge now.” #sprecher:erzaehler
+“We've got a roof, no walls. Tamsin says that counts as a pavilion.” #sprecher:erzaehler
+“Eleven kids last Saturday. The stone sits in the middle.” #sprecher:erzaehler
+“Bring the knight by sometime, we miss it. – S.” #sprecher:erzaehler
+You read it three times. #sprecher:erzaehler
+{ausgangPortDelacroixBatiste == "sieg": Then you set up Batiste's position on Juno's travel board and play it through alone until you understand what you did. #sprecher:erzaehler}
+-> END
+
+=== haus_ohne_auftrag ===
+A house with a freshly painted door. Inside, someone is clearing boxes. #sprecher:erzaehler
+-> END
+
+=== haus_schon_besucht ===
+You've been here before. Someone waves to you from the window. #sprecher:erzaehler
+-> END
+
+// ---------------------------------------------------------------- Mr. Batiste am Kai
+
+=== batiste ===
+{not amplatz: -> batiste_unterwegs}
+{
+- not batisteGetroffen: -> batiste_erstes_treffen
+- ausgangPortDelacroixBatiste == "" or ausgangPortDelacroixBatiste == "abgebrochen": -> batiste_angebot
+- ausgangPortDelacroixBatiste == "remis": -> batiste_nach_remis
+- ausgangPortDelacroixBatiste == "niederlage": -> batiste_nach_niederlage
+- else: -> batiste_nach_sieg
+}
+
+=== batiste_erstes_treffen ===
+~ batisteGetroffen = true
+A boat lies keel-up on two trestles on the quay. A man is brushing pitch into the seams. #sprecher:erzaehler
+A board sits on a bucket. #sprecher:erzaehler
+{tiefpunktGesehen:You're the kid with the backpack.|New here, with a backpack. It shows.} #sprecher:batiste #stimmung:nachdenklich
+* [“Yes.”]
+- {tiefpunktGesehen: -> batiste_remy}
+Anyone who's come a long way needs a break. I've got one, right here. #sprecher:batiste #stimmung:laechelt
+-> batiste_setz_dich
+=== batiste_remy ===
+Hm. Remy's a good boy. #sprecher:batiste #stimmung:nachdenklich
+In the storm he held his trumpet over his head, four hours straight. #sprecher:batiste #stimmung:nachdenklich
+Anyone who's done something like that gets touchy when somebody shows up with glass on their jacket. #sprecher:batiste #stimmung:nachdenklich
+-> batiste_setz_dich
+=== batiste_setz_dich ===
+Sit down. No clock. #sprecher:batiste #stimmung:laechelt
+Clocks are for people who have somewhere to be. #sprecher:batiste #stimmung:laechelt
+-> batiste_angebot
+
+=== batiste_angebot ===
+A position where nothing is hanging and everything depends on which pawn goes where. He talks while he plays, about the water. #sprecher:erzaehler
++ [“Okay.”]
+    ~ beginnePartie("portDelacroix.batiste")
+    -> END
++ [“Not now.”]
+    I'm here. So is the boat. #sprecher:batiste #stimmung:laechelt
+    -> END
+
+=== batiste_nach_sieg ===
+{not batisteKarteGegeben:
+    ~ batisteKarteGegeben = true
+    {tiefpunktGesehen:You don't win pretty. But alone.|You don't win pretty. But you win.} #sprecher:erzaehler
+    {tiefpunktGesehen:There you go. And this time nobody heard it.|There you go. No clock at all.} #sprecher:batiste #stimmung:laechelt
+    Make a face like the water. Then nobody knows what's underneath. #sprecher:batiste #stimmung:laechelt
+    Not even you, for a while. #sprecher:batiste #stimmung:laechelt
+    // „Kühler Kopf“ hat schon Mr. Quinn geschenkt; Batiste gibt den Bauernkompass (Bauer um Bauer,
+    // ohne Uhr; Dokument 11 schlug ihn für Port Delacroix vor).
+    He slides two cards across the board to you. One for a second try, one with a pawn and a compass needle. #sprecher:erzaehler
+    Which pawn goes where. That's the whole thing. #sprecher:batiste #stimmung:nachdenklich
+    ~ gibKarte("zweiteChance")
+    ~ gibKarte("bauernkompass")
+- else:
+    Well played. No words, just moves. #sprecher:batiste #stimmung:laechelt
+    That's how I like it. #sprecher:batiste #stimmung:laechelt
+}
++ [“Another game.”]
+    ~ beginnePartie("portDelacroix.batiste")
+    -> END
++ [“Thank you, Mr. Batiste.”]
+    -> END
+
+=== batiste_nach_niederlage ===
+Young folks talk. The water doesn't listen. #sprecher:batiste #stimmung:laechelt
+Once more? #sprecher:batiste #stimmung:laechelt
++ [“Once more.”]
+    ~ beginnePartie("portDelacroix.batiste")
+    -> END
++ [“Not now.”]
+    -> END
+
+// Remis im Stellungsduell oder Endspiel (Regelwerk R13, R13a): Vorteil unter dem Mindest-
+// vorteil. Vorher ging es in batiste_nach_sieg mit „gewonnen“ und Karte (schwacher Spieler im
+// Spieler-Durchlauf, 19.11.2026).
+=== batiste_nach_remis ===
+Level. The water's standing still – once more? #sprecher:batiste #stimmung:laechelt
++ [“Once more.”]
+    ~ beginnePartie("portDelacroix.batiste")
+    -> END
++ [“Not now.”]
+    -> END
+
+// ---------------------------------------------------------------- Mrs. Arceneaux am Gebäckstand
+
+=== arceneaux ===
+{arceneauxGetroffen:
+    {~Beignets, fresh from the fryer! Half price for helpers.|Remy's my grandson. He's hotheaded, but a good boy.|The music house is coming back. I've already ordered the cakes for the opening – from myself.} #sprecher:arceneaux #stimmung:laechelt
+    -> arceneaux_laden
+}
+~ arceneauxGetroffen = true
+In front of the gym there's a pastry stand, powdered sugar everywhere. An old lady wipes her hands on her apron. #sprecher:erzaehler
+Arceneaux. Whoever helps gets pastry. #sprecher:arceneaux #stimmung:lacht
+Whoever doesn't help gets pastry too, but with a guilty conscience. #sprecher:arceneaux #stimmung:lacht
+I've got cards too. The proceeds go to the music house. #sprecher:arceneaux #stimmung:laechelt
+-> arceneaux_laden
+
+=== arceneaux_laden ===
+~ oeffneLaden("portDelacroix.gebaeckstand")
+-> END
+
+=== gebaeckstand ===
+-> arceneaux
+
+// ---------------------------------------------------------------- Luftboot in den Bayou (Akt 4)
+
+=== bayou ===
+// Sperre S8 (13_Wegenetz): offen nach dem Musikhaus, im Winter nur mit Gummistiefeln; im Sommer
+// (Akt 4, erkennbar an der Nadel von Summit City) ohne Stiefel. Der Übergang prüft bayouOffen.
+~ bayouOffen = musikhausOffen and (hatGummistiefel or nadelSummitCity > 0)
+{
+- not musikhausOffen:
+    An airboat lies under a tarp at the quay. A note says: “When the music house is open again.” #sprecher:erzaehler
+- not bayouOffen:
+    The marsh path is under water. Without rubber boots you won't get any further. #sprecher:erzaehler
+- else:
+    // Lektorat 1.12.2026: Im Sommer (Akt 4) geht es auch ohne Henriks Gummistiefel (Nebenquest Lockport).
+    The marsh path leads out into the bayou. The water gurgles around {hatGummistiefel:your boots|your shoes}. #sprecher:erzaehler
+}
+-> END
+
+// ---------------------------------------------------------------- Ansehen (Runde 6)
+
+=== bauzaun ===
+{
+- musikhausOffen:
+    The construction fence is gone. A new sign hangs on the music house, and someone is playing inside. #sprecher:erzaehler
+- angesehenBauzaun:
+    Behind the construction fence someone is hammering. The music house is coming back. #sprecher:erzaehler
+- else:
+    ~ angesehenBauzaun = true
+    A construction fence with blue tarp in front of the music house. A sign: “No entry. Music allowed.” #sprecher:erzaehler
+}
+-> END
+
+// Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt batiste zu manchen Stunden
+// woanders hin (Bank am Rand der Turnhalle);
+// dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
+// (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
+=== batiste_unterwegs ===
+Mr. Batiste sits on the bench at the edge of the gym, watching the games. There's still pitch on his hands. #sprecher:erzaehler
+The boat has to dry overnight. Till then, I'm watching. #sprecher:batiste #stimmung:laechelt
+-> END

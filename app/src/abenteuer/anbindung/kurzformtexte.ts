@@ -6,7 +6,10 @@
  */
 import { sprache } from "../../i18n/sprache";
 import { sanInSprache } from "../../schach/notation";
-import { tSpiel } from "../texte/texte";
+import type { Partie } from "../../spiel/partie";
+import type { Begegnungsdaten } from "../daten/laden";
+import { hatSpieltext, tSpiel } from "../texte/texte";
+import { GRUNDSTELLUNG } from "./partiestart";
 import type { Kurzformstand } from "./useKurzform";
 
 /** Vorteil mit einer Nachkommastelle in der Schreibweise der Sprache („1,5“). */
@@ -44,4 +47,21 @@ export function verlaufAlsText(
     return `${marke}${sanInSprache(san, sprachcode)}`;
   });
   return `${ab > 0 ? "… " : ""}${teile.join(" ")}`;
+}
+
+/**
+ * Der Text des Einstiegs. Spielt eine Begegnung mit eigener Stellung nach dem ersten Sieg von vorn
+ * (regeln/freiestart.ts), passt ihr Einstieg („Die Stellung steht schon“) nicht mehr: Dann gilt
+ * der Schlüssel mit „Frei“ am Ende, ohne ihn kein Einstieg (Befund der Selbstprüfung 5.12.2026,
+ * N2725). Beispiel: Jo nach dem ersten Sieg → „erzaehlung.skaterJo.vorherFrei“.
+ */
+export function einstiegstext(begegnung: Begegnungsdaten, partie: Partie): string | undefined {
+  const vorher = begegnung.erzaehlung?.vorher;
+  if (!vorher) return undefined;
+  const vonVorn =
+    begegnung.startstellung.art !== "grundstellung" &&
+    partie.einstellung.startFen.split(" ")[0] === GRUNDSTELLUNG.split(" ")[0];
+  if (!vonVorn) return vorher;
+  const frei = `${vorher}Frei`;
+  return hatSpieltext(frei) ? frei : undefined;
 }

@@ -8873,3 +8873,212 @@ bei denen nichts „nicht geprüft“ ist. App-Punkte mit „nicht geprüft“ b
   Wochenaufträge warten mit ihrer Wahl, bis diese Daten geladen sind, weil die Wahl für die Woche
   gespeichert wird; ohne Zahl der Übersicht (reine Rechnung, Tests) zählt der Auftrag wie bisher
   alle fälligen Karten.
+
+## Kürzen der App-Punkte in der Autorenliste (5.12.2026)
+
+Wunsch des Autors: zu viele offene Testpunkte (Regel 8, er liest auf dem Handy). Gekürzt wurden
+nur die App-Abschnitte von `docs/AUFGABEN_AUTOR.md` (Teil 1 „App: …“ und „Nur noch kurz ansehen
+(vorgeprüft): App: …“, in Teil 2 die reinen App-Fragen). Der Spielteil, „Zuerst: die 15
+wichtigsten“, der Kopf, Q7 (Buchbefund) und alles zum Schach-Abenteuer sind unverändert.
+
+- **Zahlen:** Teil 1 App vorher 258 offene Punkte, nachher 92 (Hauptteil 145 → 67, vorgeprüft
+  113 → 25); Teil 2 App-Fragen 9 → 7. Keine Nummer ist neu; zusammengelegte Punkte behalten die
+  kleinste Nummer und nennen „zusammengefasst aus …“, damit frühere Notizen des Autors passen.
+- **Keine Bestätigung gefunden:** Für keine der Nummern stand in ENTSCHEIDUNGEN, FORTSCHRITT oder
+  im Git-Verlauf ein „ok“ des Autors; gestrichen ist deshalb nur, was in einem anderen Punkt
+  vollständig aufgeht oder in Teil 2 schon entschieden und gebaut ist.
+- **Text berichtigt beim Zusammenlegen:** N2329 nennt „Zurücknehmen“ nach dem Ende und „Besserer
+  Zug“/„Bestrafung“ nicht mehr (seit 0.3.45 bzw. N2599 überholt); N2500 sagt „neun Kacheln“ statt
+  „sieben“; N2501 nennt den Status „Geändert · nicht gespeichert“ (seit N2572); N2560 den goldenen
+  statt grünen Pfeil (seit N2581). N2165 verweist nicht mehr auf die Katalogdatei (Regel 8). Aus
+  N2412 entfällt „Gratulation nach dem Update“ (einmaliges Ereignis, längst vorbei); die Zählung
+  bis 17 steht in N2310. N2212 fragt nach dem echten Vormonat statt „ab 1. November“.
+- **Einleitungen gekürzt:** Die Erklärtexte über den Punkten (Wochenaufträge, Startkarte,
+  Medaillen, Monatsrückblick, Rivale, Rekorde) stehen nur noch so weit da, wie ein Test sie
+  braucht, meist im Punkt selbst (N2190, N2221, N2181, N2212, N2339). Die Liste möglicher
+  Wochenaufträge steht unter „31.10.2026 – Gamifizierung P6 Wochenaufträge“, die Antwort auf
+  „Können mehrere Motive gleichzeitig zutreffen?“ (jetzt kurz in N1075) unter „6.11.2026 –
+  Taktiktrainer: mehrere Motive, gleich schnelle Matts“.
+- **Teil 2:** Q6 (Webverweise) ist auf einen Absatz gekürzt, die Einzelheiten stehen unter
+  „30.10.2026 – Webverweise der App geprüft“; Q6-4 und Q6-5 unverändert. Q16-2, Q11-1, Q10-2,
+  Q2-1 und DB4 unverändert.
+- **Nicht gestrichen, aber fraglich:** Q2-1 wartet wegen des Speicherformats auf den Autor; seit
+  der Beta-Ausnahme (Regel 9, 6.11.2026) wäre das kein Grund mehr. Die Frage bleibt, weil sie
+  auch eine Gestaltungsfrage ist.
+
+Gestrichen in Teil 2 (vom Autor entschieden und gebaut):
+
+- Q5-1 Zwei weitere Trainingsformen: freigegeben und gebaut am 4.12.2026 (N2920 Nochmal
+  versuchen, N2930 Abbildung mit Ziel ausspielen); die beiden anderen Ideen waren schon gebaut.
+- Q3-2 Rest des Eröffnungspakets (Definition der Falle): vom Autor freigegeben und gebaut am
+  4.12.2026 (N2940); die Einleitung zu Q3 (Zahlen der Lichess-Zählung) steht unter
+  „30.10.2026 – Eröffnungspaket, Stufe 1“.
+
+Zusammengelegt in Teil 1 (je Punkt: Nummer, Kurztitel, wohin):
+
+- N2607 Thalia, Amazon und ISBN auf der Startseite: aufgegangen in N2156.
+- N2422 Impressum, Quelltext und Rechte: aufgegangen in N2156.
+- N2423 Link „Lizenzen“ auf Trainings- und Datenschutzseite: aufgegangen in N2156.
+- N2591 „Was zuerst kommt“ auf Spielen: aufgegangen in N2375.
+- N2592 Zielvorschläge um Wertung 900: aufgegangen in N2375.
+- N2604 Kachel zum häufigsten Fehler: aufgegangen in N2598.
+- N2254 Woche als Reiter: aufgegangen in N2190.
+- N2195 Tauschen: aufgegangen in N2190.
+- N2196 Bot-Stufe im Auftrag: aufgegangen in N2190.
+- N2230 Zielvorschläge: aufgegangen in N2190.
+- N2593 Warum-Fragen und Lernziele im Lernpfad: aufgegangen in N2257.
+- N2405 Nebenaufgaben je Kapitel: aufgegangen in N2257.
+- N2406 „Los geht's“ in den Nebenaufgaben: aufgegangen in N2257.
+- N2540 drei Kacheln unter dem Stapel: aufgegangen in N2261.
+- N2263 Bilder der Trainerkarten: aufgegangen in N2261.
+- N2545 Löschen mit Rückgängig in der Lernsammlung: aufgegangen in N2541.
+- N2542 Lernen und Speichern mit Link: aufgegangen in N2541.
+- N2543 Plan bearbeiten: aufgegangen in N2541.
+- N2544 geänderte Eröffnung verschiebt Eintrag: aufgegangen in N2541.
+- N2546 Fehlereintrag bearbeiten: aufgegangen in N2541.
+- N2547 Fehlereintrag löschen und zurückholen: aufgegangen in N2541.
+- N2548 Tour zur Fehlerdatenbank: aufgegangen in N2541.
+- N2280 Startkarte des Taktiktrainers: aufgegangen in N2221.
+- N2284 „So funktioniert dieser Trainer“: aufgegangen in N2221.
+- N2224 „Serie beenden“: aufgegangen in N2221.
+- N1073 Stufen der Lichess-Aufgaben: aufgegangen in N1072.
+- N1074 Pause vor dem Gegnerzug: aufgegangen in N1072.
+- N1076 Lichess-Themen zu Grundmotiven: aufgegangen in N1072.
+- N2006 Röntgen-Trainer schwer: aufgegangen in N2002.
+- N2007 Strukturerkenner und Buch: aufgegangen in N2002.
+- N2532 Repertoire-Trainer bei Kapitel 3: aufgegangen in N2012.
+- N2550 Satz zu „Aus der Praxis“: aufgegangen in N2012.
+- N2160 Kombo „3 in Folge“: aufgegangen in N2141.
+- N2163 Ton der Kombo: aufgegangen in N2141.
+- N2166 Album der Fundstücke: aufgegangen in N2165.
+- N2167 Texte der Fundstücke: aufgegangen in N2165.
+- N2362 Tour bei Spielen und ⓘ im Blatt: aufgegangen in N2353.
+- N2316 kein Stocken beim Rechnen des Bots: aufgegangen in N935.
+- N2587 schnelle Auswertung: aufgegangen in N935.
+- N2480 kein Zurücknehmen nach dem Ende: aufgegangen in N2329.
+- N2483 Blättern mit Knöpfen: aufgegangen in N2482.
+- N2487 Momente hell, dunkel, quer: aufgegangen in N2482.
+- N2603 Glühbirnen-Zeile im Rückblick: aufgegangen in N2602.
+- N1045 Grund des Phasenwechsels: aufgegangen in N1044.
+- N1046 Endspiel nur mit wenig Material: aufgegangen in N1044.
+- N1048 Bots neu geeicht: aufgegangen in N1044.
+- N1031 Aufleuchten von „Merken“: aufgegangen in N1030.
+- N2558 „Neue Partie“ und Partietag öffnen Spielen: aufgegangen in N2339.
+- N2504 Notiz zu einem Zug: aufgegangen in N2503.
+- N2523 PGN mit Pfeilen nach Lichess und zurück: aufgegangen in N2505.
+- N2566 PGN-Datei mit Bewertungen: aufgegangen in N2505.
+- N2524 Lichess-Studie mit Pfeilen, Englisch, Tour: aufgegangen in N2515.
+- N2569 Variantenanalyse auf Englisch: aufgegangen in N2515.
+- N2961 Englisch einheitlich: aufgegangen in N2515.
+- N2529 Varianten an Lernsammlung und Fehlerdatenbank: aufgegangen in N2527.
+- N2445 Bilder der Werkzeuge: aufgegangen in N1036.
+- N2292 Karten im Eröffnungsbaum: aufgegangen in N2290.
+- N2295 Glossar als Lexikonseite: aufgegangen in N2290.
+- N2350 leere Abschnitte im Profil: aufgegangen in N2246.
+- N2352 Wertungsregeln hinter ⓘ: aufgegangen in N2246.
+- N2241 Erfolge ohne verdientes Stück: aufgegangen in N2240.
+- N2243 Regale wischen: aufgegangen in N2240.
+- N2493 „Los geht's“ an Abzeichen und Orden: aufgegangen in N2401.
+- N2409 Abzeichen „Kurzer Prozess“ und „Neue Dame“: aufgegangen in N2136.
+- N2186 Abzeichen der Meisterschaft: aufgegangen in N2136.
+- N2198 Abzeichen „Acht Aufträge“: aufgegangen in N2136.
+- N2207 Abzeichen der Rivalen: aufgegangen in N2136.
+- N2238 Abzeichen „Zehn eigene Ziele“: aufgegangen in N2136.
+- N2147 Abzeichen „Drei Rekorde“: aufgegangen in N2136.
+- N2412 Trainer-Orden bis 17: aufgegangen in N2310.
+- N2374 Kennzahlen im Profil: aufgegangen in N2310.
+- N2361 Tour im Profil: aufgegangen in N2310.
+- N2400 Infofenster der Orden: aufgegangen in N2310.
+- N2145 Partie-Rekorde: aufgegangen in N2310.
+- N2496 Fokus der Gratulation: aufgegangen in N2310.
+- N2495 keine Gratulation nach Einspielen: aufgegangen in N2310.
+- N1091 Gewichte der EP: aufgegangen in N1090.
+- N1095 Nichts verfällt: aufgegangen in N1090.
+- N2184 Meisterschaft teilen: aufgegangen in N2150.
+- N2218 Rückblick teilen: aufgegangen in N2150.
+- N2185 Medaillenbilder: aufgegangen in N2181.
+- N2188 Erfahrungspunkte der Medaillen: aufgegangen in N2181.
+- N2208 Sprüche der Rivalen: aufgegangen in N1034.
+- N1084 Beschreibung „Eröffnet gern“: aufgegangen in N1083.
+- N1087 Abweichung im Spiel: aufgegangen in N1083.
+- N2308 Unterseiten der Einstellungen: aufgegangen in N2304.
+- N2309 Tour der Einstellungen: aufgegangen in N2304.
+- N2421 Lizenztext der Zusatzpartien: aufgegangen in N2420.
+- N2430 Wiki, Ordner der App: aufgegangen in N1040.
+- N2431 Wiki, Acht Wege durch den Code: aufgegangen in N1040.
+- N2434 Codeführer, App in Zahlen: aufgegangen in N2433.
+- N2371 Buch-Weg der Tour: aufgegangen in N2370.
+- N2372 Spielen-Weg der Tour: aufgegangen in N2370.
+- N2373 QR-Adresse ?start=buch: aufgegangen in N2370.
+- N2497 Sprachfrage vor der Tour: aufgegangen in N2370.
+- N2491 Spielen-Tour aus den Einstellungen: aufgegangen in N2370.
+- N2492 Zurück-Taste schließt die Startwahl: aufgegangen in N2370.
+- N2559 Zurück-Taste beendet die Tour: aufgegangen in N2370.
+- N2557 abgeschnittener Link: aufgegangen in N2490.
+- N2440 Übungskachel mitten im Buch: aufgegangen in N2137.
+- N2441 Übungskachel mit eigenem Ziel: aufgegangen in N2137.
+- N2442 sehr viele fällige Karten: aufgegangen in N2137.
+- N2443 alles erledigt: Partie: aufgegangen in N2137.
+- N2498 neuer Tag ohne Antippen: aufgegangen in N2137.
+- N2590 Kurzplan unter den Vorschlägen: aufgegangen in N2137.
+- N2410 Nebenaufgaben dunkel: aufgegangen in N2404.
+- N2555 Zurück im Lernpfad: aufgegangen in N2404.
+- N2589 Ringe der Kapitelseite: aufgegangen in N2446.
+- N2594 mehrere Motive zählen: aufgegangen in N1075.
+- N2595 gleich schnelles Matt: aufgegangen in N1075.
+- N1078 Lichess-Aufgaben offline: aufgegangen in N1075.
+- N2586 Röntgen: Schach mit Verlustschlag: aufgegangen in N2444.
+- N1064 Zusatzpartien offline: aufgegangen in N1013.
+- N2531 Repertoire merkt Auswahl: aufgegangen in N2530.
+- N2533 Praxis-Schalter im Repertoire: aufgegangen in N2530.
+- N2534 Runde aus der Praxis: aufgegangen in N2530.
+- N2535 Repertoire-Wahl nach Neustart: aufgegangen in N2530.
+- N2536 Tour im Repertoire-Trainer: aufgegangen in N2530.
+- N2551 Old Sicilian verlängert: aufgegangen in N2530.
+- N2552 Englisch als Schwarz: aufgegangen in N2530.
+- N2553 Praxis offline verlängert: aufgegangen in N2530.
+- N2466 Zug genau bei Zeitablauf: aufgegangen in N2461.
+- N2556 Zurück-Taste schließt Fenster: aufgegangen in N2461.
+- N2588 Kacheln „Absichtlicher Fehler der Engine“: aufgegangen in N2325.
+- N2484 Phasenknöpfe: aufgegangen in N2325.
+- N2485 „Zur Stellung“ ganz sichtbar: aufgegangen in N2325.
+- N2486 Bewegung reduzieren: aufgegangen in N2325.
+- N2481 Bester Zug ohne „?“: aufgegangen in N2325.
+- N2599 Linienknöpfe im Rückblick: aufgegangen in N2325.
+- N2549 „Zur Stellung“ an einem Fehler: aufgegangen in N2325.
+- N2460 „Züge von Botname“: aufgegangen in N2325.
+- N2463 Schachvariante beim Einlesen: aufgegangen in N2462.
+- N2506 Abbildung als Variante speichern: aufgegangen in N2500.
+- N2507 PGN und FEN einlesen: aufgegangen in N2500.
+- N2508 Variante aus Partie, Sammlungen, Stellung: aufgegangen in N2500.
+- N2510 Zahl eigener Varianten: aufgegangen in N2500.
+- N2513 Datensicherung mit Varianten: aufgegangen in N2500.
+- N2525 Ganze Eröffnung: aufgegangen in N2500.
+- N2526 Ganze Eröffnung vom Steckbrief: aufgegangen in N2500.
+- N2574 Stift und Papierkorb in der Liste: aufgegangen in N2500.
+- N2516 Stift: Pfeile und Rahmen: aufgegangen in N2501.
+- N2517 Pfeil wegnehmen, Radierer: aufgegangen in N2501.
+- N2518 Legende beschriften: aufgegangen in N2501.
+- N2582 Gold ohne Nummer: aufgegangen in N2501.
+- N2583 Rot ohne Nummern: aufgegangen in N2501.
+- N2584 Marken ohne Nummer in der PGN: aufgegangen in N2501.
+- N2520 Karte schieben und zoomen: aufgegangen in N2519.
+- N2521 Zug auf der Karte antippen: aufgegangen in N2519.
+- N2573 Bretter in der Karte: aufgegangen in N2519.
+- N2579 Endstellungen und Balken in der Karte: aufgegangen in N2519.
+- N2580 Balken im Baum: aufgegangen in N2519.
+- N2561 Symbole nach der Analyse: aufgegangen in N2560.
+- N2562 Chips der Analyse: aufgegangen in N2560.
+- N2563 neuer Zug wird nachgerechnet: aufgegangen in N2560.
+- N2565 Analyse im Hintergrund: aufgegangen in N2560.
+- N2567 Lichess-Bewertungen einlesen: aufgegangen in N2560.
+- N2571 Werte aus der Auswertung übernehmen: aufgegangen in N2560.
+- N2577 Engine-Folgen an Fehlern des Gegners: aufgegangen in N2560.
+- N2578 Engine-Folgen nach der Analyse: aufgegangen in N2560.
+- N2581 goldener Pfeil in Varianten: aufgegangen in N2560.
+- N2568 Probepartie läuft: aufgegangen in N2512.
+- N2575 Touren der Varianten: aufgegangen in N2514.
+- N2494 Maia ohne Netz: aufgegangen in N2424.
+- N2464 zwei Tabs: aufgegangen in N2424.
+- N2465 Zahl der Partien bei der Sicherung: aufgegangen in N2424.
+- N2467 Datum nach Mitternacht: aufgegangen in N2424.

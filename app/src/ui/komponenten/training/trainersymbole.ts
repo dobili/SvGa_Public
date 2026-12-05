@@ -9,6 +9,7 @@ import {
   Brain,
   Calculator,
   Database,
+  EyeOff,
   Fish,
   Flag,
   GitBranch,
@@ -27,7 +28,10 @@ import {
 } from "lucide-react";
 import type { TrainerKennung } from "../../../training/trainer";
 
-/** „Falle oder Köder“: Fisch (Köder); Zug erraten: Puzzle; Studien: Glühbirne (die Idee). */
+/**
+ * „Falle oder Köder“: Fisch (Köder); Zug erraten: Puzzle; Studien: Glühbirne (die Idee);
+ * Blindschach: durchgestrichenes Auge (ohne hinzusehen).
+ */
 export const TRAINERSYMBOL: Readonly<Record<TrainerKennung, LucideIcon>> = {
   koordinaten: Grid3x3,
   roentgen: ScanEye,
@@ -47,4 +51,5 @@ export const TRAINERSYMBOL: Readonly<Record<TrainerKennung, LucideIcon>> = {
   kurzplaene: Hourglass,
   fehlerdatenbank: Database,
   denkroutine: Brain,
+  blindschach: EyeOff,
 };

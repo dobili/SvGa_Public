@@ -81,7 +81,7 @@ test("Lernpfad: Warum-Fragen und Lernziele von Kapitel 1 sinken je um eins (N259
   await expect(kopf).toContainText("5 Lernziele");
 });
 
-test("Profil: Kennzahlen, Ring der Trainer bis 17, Tour mit allen Karten (N2374, N2412, N2361)", async ({
+test("Profil: Kennzahlen, Ring der Trainer bis 18, Tour mit allen Karten (N2374, N2412, N2361)", async ({
   page,
 }) => {
   await starteImBrowser(page);
@@ -104,7 +104,7 @@ test("Profil: Kennzahlen, Ring der Trainer bis 17, Tour mit allen Karten (N2374,
   await expect(
     page
       .getByTestId("ich-fortschritt")
-      .getByRole("button", { name: "Trainings erstmalig absolviert: 0 von 17" }),
+      .getByRole("button", { name: "Trainings erstmalig absolviert: 0 von 18" }),
   ).toBeVisible();
   const texte = (await tourschritte(page)).map((s) => s.text).join(" ");
   for (const teil of [

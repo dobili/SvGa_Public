@@ -318,7 +318,7 @@ export function notiereEinschaetzung(
  * Wie viele Trainer aus „Training“ schon einmal abgeschlossen wurden (mindestens ein Durchgang).
  * Warum: dritter Ring „Trainings erstmalig absolviert“ in „Dein Fortschritt“ (Wunsch des Autors,
  * 25.10.2026, Fortschrittsuebersicht.tsx). Gezählt werden nur fertige Trainer.
- * Beispiel: ein Durchgang „Koordinaten“ und zwei „Zählen“ → 2 von 17 (18 Trainer ohne die
+ * Beispiel: ein Durchgang „Koordinaten“ und zwei „Zählen“ → 2 von 18 (19 Trainer ohne die
  * Fehlerdatenbank).
  */
 export function erstmalsTrainiert(fortschritt: Fortschritt): Anteil {

@@ -61,6 +61,7 @@ import { KurzplanBereich } from "../trainer/KurzplanBereich";
 import { EndspielBereich } from "../trainer/EndspielBereich";
 import { FehlerBereich } from "../trainer/FehlerBereich";
 import { TaktikBereich } from "../trainer/TaktikBereich";
+import { BlindschachBereich } from "../trainer/BlindschachBereich";
 import { Zielbilanzaufgabe } from "../trainer/Zielbilanzaufgabe";
 import { Faktorenaufgabe } from "../trainer/Faktorenaufgabe";
 import { Denkroutineaufgabe } from "../trainer/Denkroutineaufgabe";
@@ -275,6 +276,7 @@ const EIGENE_BEREICHE: Partial<Record<TrainerKennung, () => React.ReactNode>> = 
   roentgen: () => <RoentgenBereich />,
   zaehlen: () => <ZaehlBereich />,
   kurzplaene: () => <KurzplanBereich />,
+  blindschach: () => <BlindschachBereich />,
 };
 
 /**

@@ -170,7 +170,7 @@ describe("Trainings erstmalig absolviert", () => {
       trainer: { koordinaten: { ...stand, durchgaenge: 1 }, zaehlen: stand },
     };
     // Die Fehlerdatenbank hat keine Runde und zählt nicht mit (sonst wäre der Ring nie voll).
-    expect(erstmalsTrainiert(fortschritt)).toEqual({ erreicht: 2, gesamt: 17 });
+    expect(erstmalsTrainiert(fortschritt)).toEqual({ erreicht: 2, gesamt: 18 });
     expect(erstmalsTrainiert(leereDaten(ERST).fortschritt).erreicht).toBe(0);
   });
 });

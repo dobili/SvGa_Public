@@ -115,6 +115,11 @@ export const TRAINERSTARTS: Readonly<Partial<Record<TrainerKennung, Trainerstart
     fen: "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
     markierungen: [{ typ: "pfeil", farbe: "gold", von: "h5", nach: "f7" }],
   },
+  // Blindschach: Grundreihenmatt einprägen, dann ohne Brett Td8 finden.
+  blindschach: {
+    fen: "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+    markierungen: [{ typ: "feld", farbe: "gold", feld: "d8", text: "?" }],
+  },
   // Zwei Kandidaten mit der stärksten Antwort.
   denkroutine: {
     fen: "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 b - - 0 6",

@@ -4,7 +4,8 @@
  *
  * Rolle im Gesamtbild: Lesende Schnittstelle zwischen Buch-App und Spiel. Das Spiel fragt hier,
  * welche Taktikaufgaben der Leser gerade wiederholen sollte, und bekommt Stellung und Lösung.
- * Nichts wird verändert: Die Wiederholung (training/wiederholung.ts) bleibt, wie sie ist. In
+ * Lesen verändert nichts; nur ein im Spiel beim ersten Versuch ohne Hilfe gelöstes Rätsel zählt
+ * als „richtig“ (werteBuchraetselRichtig, Wunsch des Spiel-Chats 5.12.2026: nicht doppelt lösen). In
  * Chessfare allein (ohne Buch, pwa/fassung.ts nurSpiel) meldet die Schnittstelle „nicht
  * vorhanden“, damit das Spiel dort sauber ohne Buch weiterläuft (Bedingung des Autors).
  * Nur Karten des Taktiktrainers („taktik:…“), weil nur sie eindeutig eine Stellung und eine
@@ -14,9 +15,15 @@
  */
 import { ladeTaktik, type Taktikaufgabe, type Taktikdaten } from "../daten/trainerdaten";
 import { nurSpiel } from "../pwa/fassung";
-import { speicherzustand } from "../speicher/speicher";
+import { aendere, speicherzustand } from "../speicher/speicher";
 import { alsZugaufgabe } from "./taktiktrainer";
-import { aufgabenAusKarten, faellige, trainerkarte, type Karten } from "./wiederholung";
+import {
+  aufgabenAusKarten,
+  beantworte,
+  faellige,
+  trainerkarte,
+  type Karten,
+} from "./wiederholung";
 
 /** Ein Rätsel aus einer fälligen Karte. */
 export interface Buchraetsel {
@@ -109,4 +116,31 @@ export async function ladeBuchraetsel(jetzt: Date, hoechstens: number): Promise<
     console.warn("Buchrätsel: Taktikdaten nicht geladen, das Spiel zeigt keine", fehler);
     return { art: "nichtVorhanden" };
   }
+}
+
+/** Ist die Kennung eine Karte des Taktiktrainers („taktik:…“)? */
+function istTaktikkarte(karte: string): boolean {
+  return aufgabenAusKarten([karte], "taktik").length === 1;
+}
+
+/**
+ * Wertet ein im Spiel gelöstes Rätsel als „richtig“ in der Wiederholung.
+ *
+ * Warum: Wer die fällige Karte im Spiel beim ersten Versuch ohne Hilfe löst, soll sie im Buch
+ * nicht noch einmal lösen müssen. Ein Fehlversuch im Spiel wertet nichts (die Karte bleibt
+ * fällig); das entscheidet das Spiel und ruft diese Funktion dann nicht auf.
+ * Eingaben: Kennung der Karte (Buchraetsel.karte), Zeitpunkt.
+ * Ausgabe: true, wenn die Karte gewertet und gespeichert wurde.
+ * Beispiel: „taktik:taktik-b-7.6“ in Kasten 2, fällig → Kasten 3, fällig in 7 Tagen.
+ * Sonderfälle: Chessfare allein, eine Karte, die es nicht gibt, oder keine Taktikkarte → false,
+ * nichts geändert. Eine noch nicht fällige Karte bleibt in Kasten und Fälligkeit (beantworte, T1).
+ */
+export async function werteBuchraetselRichtig(karte: string, jetzt: Date): Promise<boolean> {
+  if (nurSpiel() || !istTaktikkarte(karte)) return false;
+  if (!speicherzustand().daten.karten[karte]) return false;
+  return aendere((d) => {
+    const alt = d.karten[karte];
+    if (!alt) return d;
+    return { ...d, karten: { ...d.karten, [karte]: beantworte(alt, "richtig", jetzt) } };
+  });
 }

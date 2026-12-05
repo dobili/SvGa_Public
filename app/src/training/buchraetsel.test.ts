@@ -2,8 +2,10 @@
  * Tests: fällige Taktikkarten als Rätsel für das Spiel (buchraetsel.ts, Punkt F).
  *
  * Rolle im Gesamtbild: Prüft die reine Auswahl (nur Taktikkarten, nur fällige, älteste zuerst,
- * Grenze, fehlende Aufgaben) und die Hülle (Chessfare allein meldet „nicht vorhanden“).
- * Abhängigkeiten: echte Taktikdaten aus inhalte/de/trainer/taktik.json (Quelle im Repository, auch ohne „vorbereiten“), vitest.
+ * Grenze, fehlende Aufgaben), die Hülle (Chessfare allein meldet „nicht vorhanden“) und die
+ * Wertung eines im Spiel gelösten Rätsels.
+ * Abhängigkeiten: echte Taktikdaten aus inhalte/de/trainer/taktik.json (Quelle im Repository,
+ * auch ohne „vorbereiten“), speicher/testhilfen.ts (fake-indexeddb), vitest.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -80,5 +82,48 @@ describe("ladeBuchraetsel", () => {
     const { ladeBuchraetsel } = await import("./buchraetsel");
     expect(await ladeBuchraetsel(JETZT, 3)).toEqual({ art: "nichtVorhanden" });
     vi.unstubAllGlobals();
+  });
+});
+
+describe("werteBuchraetselRichtig", () => {
+  /** Lädt einen Speicher mit einer fälligen Taktikkarte und einer Fallenkarte. */
+  async function mitKarten() {
+    const { frischeUmgebung } = await import("../speicher/testhilfen");
+    frischeUmgebung();
+    vi.doMock("../pwa/fassung", () => ({ nurSpiel: () => false }));
+    const speicher = await import("../speicher/speicher");
+    await speicher.lade(JETZT);
+    await speicher.aendere((d) => ({
+      ...d,
+      karten: {
+        "taktik:taktik-b-7.6": karte("2026-12-01T00:00:00.000Z"),
+        "falle:falle-1": karte("2026-12-01T00:00:00.000Z"),
+      },
+    }));
+    const { werteBuchraetselRichtig } = await import("./buchraetsel");
+    return { speicher, werteBuchraetselRichtig };
+  }
+
+  it("rückt die fällige Taktikkarte einen Kasten weiter", async () => {
+    const { speicher, werteBuchraetselRichtig } = await mitKarten();
+    expect(await werteBuchraetselRichtig("taktik:taktik-b-7.6", JETZT)).toBe(true);
+    const neu = speicher.speicherzustand().daten.karten["taktik:taktik-b-7.6"];
+    expect(neu?.kasten).toBe(3);
+    expect(neu?.verlauf.at(-1)?.ergebnis).toBe("richtig");
+    vi.unstubAllGlobals();
+  });
+
+  it("lässt andere Karten und unbekannte Kennungen in Ruhe", async () => {
+    const { speicher, werteBuchraetselRichtig } = await mitKarten();
+    expect(await werteBuchraetselRichtig("falle:falle-1", JETZT)).toBe(false);
+    expect(await werteBuchraetselRichtig("taktik:gibt-es-nicht", JETZT)).toBe(false);
+    expect(speicher.speicherzustand().daten.karten["falle:falle-1"]?.kasten).toBe(2);
+    vi.unstubAllGlobals();
+  });
+
+  it("tut in Chessfare allein nichts", async () => {
+    vi.doMock("../pwa/fassung", () => ({ nurSpiel: () => true }));
+    const { werteBuchraetselRichtig } = await import("./buchraetsel");
+    expect(await werteBuchraetselRichtig("taktik:taktik-b-7.6", JETZT)).toBe(false);
   });
 });

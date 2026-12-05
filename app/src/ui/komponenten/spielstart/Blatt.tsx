@@ -34,6 +34,10 @@ export function Blatt({
   testid?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  // Begann der Druck auf dem dunklen Rand? Nur dann schließt der Tipp. Warum: Ein langer Druck auf
+  // einen Zug öffnet das Blatt, und das Loslassen schickt einen Klick auf das Dialogfeld, der es
+  // sonst sofort wieder schlösse (Selbstprüfung N2503, 5.12.2026).
+  const druckAufRand = useRef(false);
   const titelId = useId();
   useZurueckSchliesst(offen, schliessen);
   useEffect(() => {
@@ -54,8 +58,12 @@ export function Blatt({
       data-testid={testid}
       onClose={schliessen}
       // Ein Tipp auf den dunklen Rand trifft das Dialogfeld selbst, nicht seinen Inhalt.
+      onPointerDown={(e) => {
+        druckAufRand.current = e.target === e.currentTarget;
+      }}
       onClick={(e) => {
-        if (e.target === e.currentTarget) schliessen();
+        if (e.target === e.currentTarget && druckAufRand.current) schliessen();
+        druckAufRand.current = false;
       }}
     >
       {offen && (

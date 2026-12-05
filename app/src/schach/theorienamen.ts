@@ -35,6 +35,13 @@ export interface Theorieauskunft {
   readonly weitere: number;
   /** Ist die Eröffnung, in der die Partie gerade ist, ein Gambit? */
   readonly gambit: boolean;
+  /**
+   * Die Eröffnung, in der die Partie gerade ist: der Buchname, wenn das Buch für die Stellung genau
+   * eine Eröffnung kennt, sonst der Lichess-Name der Stellung (oder der zuletzt benannten davor).
+   * Warum: `namen` beginnt mit allen Buch-Eröffnungen, die durch die Stellung führen; nach 2. Sf3
+   * stünde dort „Spanische Partie“, obwohl 3. Lb5 nie kam (Selbstprüfung bei N2482, 5.12.2026).
+   */
+  readonly aktuell: string | null;
 }
 
 /**
@@ -125,6 +132,7 @@ export function theorienamen(
     namen: alle.slice(0, THEORIENAMEN_HOECHSTENS),
     weitere: Math.max(0, alle.length - THEORIENAMEN_HOECHSTENS),
     gambit: gerade.some(istGambit),
+    aktuell: eindeutigImBuch ?? hier ?? null,
   };
 }
 

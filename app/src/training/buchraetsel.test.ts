@@ -3,7 +3,7 @@
  *
  * Rolle im Gesamtbild: Prüft die reine Auswahl (nur Taktikkarten, nur fällige, älteste zuerst,
  * Grenze, fehlende Aufgaben) und die Hülle (Chessfare allein meldet „nicht vorhanden“).
- * Abhängigkeiten: echte Taktikdaten aus public/daten/de/trainer/taktik.json, vitest.
+ * Abhängigkeiten: echte Taktikdaten aus inhalte/de/trainer/taktik.json (Quelle im Repository, auch ohne „vorbereiten“), vitest.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -13,7 +13,7 @@ import { faelligeBuchraetsel } from "./buchraetsel";
 import type { Karte, Karten } from "./wiederholung";
 
 const TAKTIK = JSON.parse(
-  readFileSync(resolve(__dirname, "../../public/daten/de/trainer/taktik.json"), "utf8"),
+  readFileSync(resolve(__dirname, "../../../inhalte/de/trainer/taktik.json"), "utf8"),
 ) as Taktikdaten;
 const JETZT = new Date("2026-12-05T10:00:00.000Z");
 

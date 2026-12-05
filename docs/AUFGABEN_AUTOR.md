@@ -163,111 +163,85 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       dann nicht mehr zurück. Jetzt rückt sie ihn nur noch dorthin, wo sein Fuß ganz frei steht.
       Bitte an derselben Stelle noch einmal schräg und gerade am Zaun entlanglaufen: Du solltest
       nirgends mehr hindurchkommen.
-- [ ] N2904. **Vier Befunde aus deinen Fotos (0.3.87):** (1) Vor einem Tier am Boden, das du
-      verscheuchen kannst: Die Schrift „Verscheuchen“ passt in den runden Knopf. (2) Küche im Whitlock-Haus: Die
-      Spüle ist jetzt ein Spülenschrank aus einem Guss, das Becken verdeckt die Schranktüren nicht
-      mehr. (3) Das Tuch auf dem Tisch im Wohnzimmer liegt sichtbar auf dem Tisch, wenn du davor
-      stehst, und deckt dich nicht. (4) Maple Falls, Straße: Durch das stehende Fahrrad kommst du
-      nicht mehr hindurch. Beide Räder sind seit 0.3.88 neu von Gemini gezeichnet, in doppelter
-      Auflösung (rotes Stadtrad mit Korb, das zweite liegt kopfüber auf Sattel und Lenker). **Antwort:** „N2904 ok“ oder
-      was auffällt.
-- [ ] N2903. **Android-Apps zum Ausprobieren (3.12.2026):** Auf GitHub unter Actions › „Android
-      bauen“ › letzter grüner Lauf › Artifacts gibt es jetzt „android-buch-testinstallation“ und
-      „android-spiel-testinstallation“. Zip am Handy laden, entpacken, die APK antippen, „Aus
-      dieser Quelle zulassen“ erlauben, installieren. Die Buch-App öffnet schach-von-grund-auf.com
-      ohne Spiel; die Spiel-App Chessfare funktioniert erst, wenn die Spielseite in Cloudflare
-      eingerichtet ist (N2899). Oben steht vorerst eine schmale Adresszeile; die verschwindet erst
-      mit dem Fingerabdruck aus dem Play Store. Ein neuer Testbau lässt sich erst nach dem
-      Deinstallieren des alten installieren. **Antwort:** „N2903 ok“ oder was auffällt.
-- [ ] N2901. **Karten als Sammelbilder, Ambroses Gespür (0.3.86, dein Wunsch):** Neues Spiel bis
-      zur ersten Lektion auf dem Dachboden: Ambrose zeigt auf ein vergilbtes Sammelbild bei seinen
-      Sachen („Ein Sammelbild. Solche gab es schon zu meiner Zeit, bei jedem Kaufmann am Hafen.“
-      und „Anfassen kann ich nichts mehr. Aber ein Bild, das wir beide ansehen, ist eine Tür.“),
-      du nimmst das Kärtchen. Am Kiosk von Mr. Patel beim ersten Besuch: „Die Schachbilder sind
-      eine uralte Serie. Gedruckt wird sie immer noch, und gesammelt auch.“ Beim ersten Bot, bei
-      dem Ambrose da ist, fragst du in Gedanken „Woher weißt du das?“, und er antwortet: „Ich habe
-      ein Leben lang Gegner gelesen: wie sie eine Figur halten, was sie erzählen und was sie
-      auslassen.“ – „Und seit ich tot bin, höre ich mehr. Unter starken Händen summt das Brett
-      tiefer, als Lebende es hören.“ – „Zahlen höre ich keine, nur ob es leicht wird oder schwer.“
-      Bei der ersten Spruchkarte: „Den Spruch sagst du selbst, das ist deine Sache, nicht meine.“
-      Eine verbrauchte Karte im Fächer antippen: „Das Bild ist verblasst. Ambrose hat seine Kraft
-      daraus gezogen.“ Am Kanalweg zeigt Ambrose auf eine Karte, „die zwischen zwei Trägern klemmt“
-      (bitte ansehen, ob das zur Brücke passt). **Antwort:** „N2901 ok“ oder Änderungswünsche.
-- [ ] N2902. **Chessfare: Daten und Rechtliches (0.3.86):** Beta mit /app/?fassung=spiel öffnen.
-      Im Hauptmenü und im Spielmenü (☰) steht „Daten und Rechtliches“. „Deine Daten“ öffnen, eine
-      Sicherung speichern, mit der Zurück-Taste ins Spiel; das Fenster steht wieder offen.
-      Impressum und Datenschutz öffnen sich in einem neuen Tab. In der vollen App gibt es den
-      Eintrag nicht. **Antwort:** „N2902 ok“ oder was auffällt.
-- [ ] N2898. **Zwei Android-Apps statt einer (3.12.2026, dein Wunsch):** „Schach von Grund auf“
-      (Buch-App, das Spiel ist darin nirgends zu sehen) und „Chessfare“ (startet direkt im
-      Schach-Abenteuer über Titelbild und Hauptmenü, ohne Leiste und ohne „Zurück zur App“; die
-      Zurück-Taste schließt die App; Symbol: dein „C“ aus Holzfeldern mit goldenem Bauern). Die
-      Buch-App zeigt auf schach-von-grund-auf.com, Chessfare auf die eigene Spielseite (siehe
-      N2899, N2900); damit muss das Spiel für den Store-Eintrag nicht auf main sein, und beide
-      Apps haben getrennte Spielstände. Schon umgesetzt, GitHub baut beide nebeneinander. In der
-      Play Console zwei Apps anlegen; bei einem privaten Konto braucht jede ihren eigenen
-      geschlossenen Test (12 Tester, 14 Tage). Die Fingerabdrücke danach je App an Claude
-      schicken. **Rückfrage:** Paketname der Spiel-App com.schachvongrundauf.chessfare?
-      Empfehlung: so lassen; nach der ersten Veröffentlichung nicht mehr änderbar. **Antwort:**
-      „N2898 ok“ oder ein anderer Name.
-- [ ] N2899. **Chessfare als eigene Web-App einrichten (Cloudflare, einmalig, etwa 10 Minuten):**
-      (1) Cloudflare › Workers & Pages › „Create“ › „Import a repository“ › dobili/SvGa_Public.
-      (2) Project name „chessfare“, Production branch „beta“, Path „app“, Build command
-      „npm ci && npm run build:chessfare“, Deploy command „npx wrangler deploy --config
-      wrangler.chessfare.jsonc“; Builds anderer Zweige aus. (3) Unter Settings dieselben Variablen
-      und Geheimnisse wie beim Worker „schach-von-grund-auf“ eintragen, mit denselben Werten: für
-      den Bau NODE_VERSION und GRAFIK_TOKEN, für den Worker TURNSTILE_SECRET, RESEND_KEY, MAIL_AN,
-      MAIL_VON, BERICHT_SCHLUESSEL (soweit dort gesetzt). (4) Settings › „Domains & Routes“ ›
-      „Add“ › „Custom domain“: chessfare.schach-von-grund-auf.com. (5) Soll das Spiel noch nicht
-      öffentlich sein: Zero Trust › Access › Application für diese Adresse, nur deine E-Mail (wie
-      bei der Beta); vor dem Play Store wieder entfernen, sonst kommt die Android-App nicht durch.
-      (6) Prüfen: Die Adresse zeigt eine Seite mit dem „C“ und „Spielen“; „Spielen“ startet das
-      Titelbild von Chessfare. Am Handy „Zum Startbildschirm“: Name „Chessfare Beta“ (solange sie
-      aus beta baut). Eigener Speicher: Spielstände der Beta sind dort nicht. Übertrag: in der
-      Beta Profil › Einstellungen › „Deine Daten“ › Sicherung speichern; im Browser
+- [ ] N2900. **Chessfare als eigene Web-App einrichten und Adresse der Spielseite (Cloudflare,
+      einmalig, etwa 10 Minuten; früher N2899):** (1) Cloudflare › Workers & Pages › „Create“ ›
+      „Import a repository“ › dobili/SvGa_Public. (2) Project name „chessfare“, Production branch
+      „beta“, Path „app“, Build command „npm ci && npm run build:chessfare“, Deploy command „npx
+      wrangler deploy --config wrangler.chessfare.jsonc“; Builds anderer Zweige aus. (3) Unter
+      Settings dieselben Variablen und Geheimnisse wie beim Worker „schach-von-grund-auf“
+      eintragen, mit denselben Werten: für den Bau NODE_VERSION und GRAFIK_TOKEN, für den Worker
+      TURNSTILE_SECRET, RESEND_KEY, MAIL_AN, MAIL_VON, BERICHT_SCHLUESSEL (soweit dort gesetzt).
+      (4) Settings › „Domains & Routes“ › „Add“ › „Custom domain“:
+      chessfare.schach-von-grund-auf.com. (5) Soll das Spiel noch nicht öffentlich sein: Zero
+      Trust › Access › Application für diese Adresse, nur deine E-Mail (wie bei der Beta); vor dem
+      Play Store wieder entfernen, sonst kommt die Android-App nicht durch. (6) Prüfen: Die Adresse
+      zeigt eine Seite mit dem „C“ und „Spielen“; „Spielen“ startet das Titelbild von Chessfare.
+      Am Handy „Zum Startbildschirm“: Name „Chessfare Beta“ (solange sie aus beta baut). Eigener
+      Speicher: Spielstände der Beta sind dort nicht. Übertrag: in der Beta Profil › Einstellungen
+      › „Deine Daten“ › Sicherung speichern; im Browser
       chessfare.schach-von-grund-auf.com/app/?fassung=voll öffnen, dort Profil › Einstellungen ›
       „Deine Daten“ › einspielen. Jeder Push auf beta aktualisiert die Spielseite wie die Beta.
-      **Antwort:** „N2899 ok“ oder was nicht klappt.
-- [ ] N2900. **Adresse der Spielseite:** chessfare.schach-von-grund-auf.com oder eigene Domain?
+      **Rückfrage zur Adresse:** chessfare.schach-von-grund-auf.com oder eine eigene Domain?
       Empfehlung: die Unteradresse; sie kostet nichts, ist sofort eingerichtet und braucht keine
       zweite Domainverwaltung. Schon umgesetzt: Spielseite und Android-App Chessfare zeigen
       darauf; Widerspruch genügt. Eine eigene Domain wie chessfare.de geht später (kaufen, bei
       Cloudflare eintragen, eine Zeile im Code). Aber jede Adresse ist für Browser und Handy eine
       eigene App mit eigenem Speicher; wer unter der alten installiert hat, müsste umziehen. Am
-      besten festlegen, bevor echte Leser spielen. **Antwort:** „N2900 ok“ oder die Domain.
-- [ ] N2897. **Held vor und hinter Pavillon und Bahnhof Riverton (0.3.85):** Am Pavillon in
-      Riverton innen am schrägen Geländer entlanggehen, dann am Bahnhof hinter dem Uhrturm
-      vorbei. Der Held verschwindet nicht unter Zaun oder Turm, wenn er davor steht, und liegt
-      nicht über dem Turm, wenn er dahinter steht. **Antwort:** „N2897 ok“ oder was auffällt.
-- [ ] N2896. **Reiter „Abenteuer“ vor dem Schritt nach main (3.12.2026):** Seit dem 27.11. steht
-      der Reiter „Abenteuer“ in jeder Fassung außer der Leserfassung in der Leiste, also auch in
-      dem Bau, den main bei Cloudflare erzeugt. Kommt beta so nach main, sieht jeder Leser das
-      Spiel, obwohl es bisher verborgen bleiben sollte. Empfehlung: verborgen lassen (Reiter nur
-      auf deinem Gerät, wie die Testleiste), bis Sensibilitätslesung und Lizenzfragen geklärt
-      sind. Nicht schon umgesetzt, weil es die Veröffentlichung betrifft und du auf beta weiter
-      testest. **Antwort:** „N2896 verborgen“ oder „N2896 sichtbar“.
-- [ ] N2895. **Android-App im Play Store (3.12.2026):** Die App kommt als „Trusted Web Activity“
-      in den Play Store: eine kleine Android-Hülle, die die Web-App in Chrome ohne Adressleiste
-      öffnet. Neue Versionen kommen darin von selbst an, ohne neuen Upload. Gebaut wird sie auf
-      GitHub (Actions, „Android bauen“), unsigniert. Schon vorbereitet, Widerspruch genügt.
-      Deine Schritte, wenn du so weit bist: (1) Play-Console-Konto anlegen (25 US-Dollar,
-      Ausweisprüfung; bei einem privaten Konto verlangt Google vor dem Start einen geschlossenen
-      Test mit mindestens 12 Testern über 14 Tage). (2) App anlegen: „Schach von Grund auf“,
-      Deutsch, kostenlos. (3) Upload-Schlüssel auf deinem Rechner erzeugen (Java 17):
-      `keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 2048
--validity 10000`; Datei und Passwort an zwei getrennten sicheren Orten aufbewahren, nie ins
-      Repository, nie in den Chat. (4) Das Artefakt „android-unsigniert“ aus Actions laden, das
-      AAB signieren (`jarsigner -keystore upload.jks -signedjar schach-signiert.aab
-app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen. (5) Die
-      beiden SHA-256-Fingerabdrücke (App-Integrität, App-Signatur) an Claude schicken; sie sind
+      besten festlegen, bevor echte Leser spielen.
+      **Antwort:** „N2900 ok“ (oder was nicht klappt), zur Adresse „Unteradresse“ oder die Domain.
+- [ ] N2903. **Zwei Android-Apps: ausprobieren und in den Play Store (3.12.2026, dein Wunsch;
+      früher N2898 und N2895):** „Schach von Grund auf“ (Buch-App, das Spiel ist darin nirgends
+      zu sehen) und „Chessfare“ (startet direkt im Schach-Abenteuer über Titelbild und Hauptmenü,
+      ohne Leiste und ohne „Zurück zur App“; die Zurück-Taste schließt die App; Symbol: dein „C“
+      aus Holzfeldern mit goldenem Bauern). Die Buch-App zeigt auf schach-von-grund-auf.com,
+      Chessfare auf die eigene Spielseite (N2900); beide haben getrennte Spielstände. Beide sind
+      „Trusted Web Activity“: eine kleine Android-Hülle, die die Web-App in Chrome ohne
+      Adressleiste öffnet; neue Versionen kommen von selbst an, ohne neuen Upload. Schon umgesetzt,
+      GitHub baut beide nebeneinander (Actions, „Android bauen“), Widerspruch genügt.
+      **Ausprobieren:** Auf GitHub unter Actions › „Android bauen“ › letzter grüner Lauf ›
+      Artifacts gibt es „android-buch-testinstallation“ und „android-spiel-testinstallation“. Zip
+      am Handy laden, entpacken, die APK antippen, „Aus dieser Quelle zulassen“ erlauben,
+      installieren. Die Buch-App öffnet schach-von-grund-auf.com ohne Spiel; Chessfare
+      funktioniert erst, wenn die Spielseite eingerichtet ist (N2900). Oben steht vorerst eine
+      schmale Adresszeile; die verschwindet erst mit dem Fingerabdruck aus dem Play Store. Ein
+      neuer Testbau lässt sich erst nach dem Deinstallieren des alten installieren.
+      **Play Store, deine Schritte, wenn du so weit bist:** (1) Play-Console-Konto anlegen (25
+      US-Dollar, Ausweisprüfung; bei einem privaten Konto braucht jede App vor dem Start einen
+      eigenen geschlossenen Test mit mindestens 12 Testern über 14 Tage). (2) Zwei Apps anlegen:
+      „Schach von Grund auf“ und „Chessfare“, Deutsch, kostenlos. (3) Upload-Schlüssel auf deinem
+      Rechner erzeugen (Java 17):
+      `keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000`;
+      Datei und Passwort an zwei getrennten sicheren Orten aufbewahren, nie ins Repository, nie in
+      den Chat. (4) Das Artefakt „android-unsigniert“ aus Actions laden, das AAB signieren
+      (`jarsigner -keystore upload.jks -signedjar schach-signiert.aab app-release.aab upload`), im
+      internen Test hochladen, Play App Signing annehmen. (5) Je App die beiden
+      SHA-256-Fingerabdrücke (App-Integrität, App-Signatur) an Claude schicken; sie sind
       öffentlich. Claude trägt sie ein, danach öffnet die App ohne Adressleiste. (6) Datenschutz:
       Claude ergänzt einen Satz zur Android-App. (7) Datensicherheit: keine Weitergabe; erhoben
       wird nur, was „Fehler melden“ freiwillig sendet. Kein Konto, keine Werbung, kein Standort.
       (8) Store-Eintrag: Kurzbeschreibung, Beschreibung, Symbol 512 × 512, Grafik 1024 × 500,
       zwei Bildschirmfotos vom Handy, Kategorie Lernen. (9) Inhaltseinstufung: voraussichtlich
-      USK 0 / PEGI 3. (10) Zielgruppe: Empfehlung zuerst ab 13 Jahren. **Rückfrage:** Passt der
-      Paketname com.schachvongrundauf.app? Nach der ersten Veröffentlichung ist er nicht mehr
-      änderbar. **Antwort:** „N2895 ok“ oder ein anderer Paketname.
+      USK 0 / PEGI 3. (10) Zielgruppe: Empfehlung zuerst ab 13 Jahren.
+      **Rückfrage:** Passen die Paketnamen com.schachvongrundauf.app (Buch-App) und
+      com.schachvongrundauf.chessfare (Spiel-App)? Empfehlung: so lassen; nach der ersten
+      Veröffentlichung sind sie nicht mehr änderbar.
+      **Antwort:** „N2903 ok“, was beim Ausprobieren auffällt, oder andere Paketnamen.
+- [ ] N2896. **Reiter „Abenteuer“: wer sieht ihn? (27.11. und 3.12.2026; früher N2745):** Unten
+      steht hinter „Spielen“ ein sechster Reiter „Abenteuer“ mit einer Landkarte. Alle sechs
+      Wörter bleiben stehen; „Nachschlagen“ bekommt dafür etwas mehr Platz, die übrigen Spalten
+      sind gleich breit (unter 300 Pixeln Breite nur Symbole). Bitte auf dem Handy prüfen: Ist
+      alles lesbar, berührt sich nichts? Tippe auf „Abenteuer“: Das Spiel öffnet sich im Vollbild
+      mit Startbild und Hauptmenü (ohne Paket zuerst „Spiel herunterladen“). Die Zurück-Taste,
+      „Zurück zur App“ im Hauptmenü und im Menü ☰ führen zurück zu dem Bildschirm, von dem du
+      kamst. Schon umgesetzt, Widerspruch genügt.
+      **Rückfrage:** Der Reiter steht in jeder Fassung außer der Leserfassung (1.0), also auch in
+      dem Bau, den main bei Cloudflare erzeugt. Kommt beta so nach main, sieht jeder Leser das
+      Spiel, obwohl es bisher verborgen bleiben sollte. Empfehlung: verborgen lassen (Reiter nur
+      auf deinem Gerät, wie die Testleiste), auch in der Leserfassung, bis Sensibilitätslesung und
+      Lizenzfragen geklärt sind. Nicht schon umgesetzt, weil es die Veröffentlichung betrifft und
+      du auf beta weiter testest.
+      **Antwort:** „N2896 verborgen“ oder „N2896 sichtbar“ (dann auch in der Leserfassung, oder
+      sag, wenn nur dort nicht).
 - [ ] N2647. **Schneller Start des Spiels:** Neues Spiel laden (unten der Reiter „Abenteuer“). Die
       Welt erscheint nach wenigen Sekunden, Maia (92 MB) und die Geräusche laden im Hintergrund
       weiter; „Spiel geladen“ steht erst da, wenn alles da ist, danach geht es auch offline. Im
@@ -289,16 +263,6 @@ app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen.
       Dazu (früher N2744): Hinter dem Brett, das zum Weg wird, schwenkt ein gemaltes Panorama von
       Maple Falls bis zur Arena, Ortsschilder ziehen vorbei. Gefallen dir Panorama und Länge?
       **Antwort:** „N2830 ok“ oder was stört.
-- [ ] N2745. **Reiter „Abenteuer“ in der Leiste unten (27.11.2026):** Unten steht jetzt hinter
-      „Spielen“ ein sechster Reiter „Abenteuer“ mit einer Landkarte. Alle sechs Wörter bleiben
-      stehen; „Nachschlagen“ bekommt dafür etwas mehr Platz, die übrigen Spalten sind gleich breit
-      (unter 300 Pixeln Breite nur Symbole). Bitte auf dem Handy prüfen: Ist alles lesbar, berührt
-      sich nichts? Tippe auf „Abenteuer“: Das Spiel öffnet sich im Vollbild mit Startbild und
-      Hauptmenü (ohne Paket zuerst „Spiel herunterladen“). Die Zurück-Taste, „Zurück zur App“ im
-      Hauptmenü und im Menü ☰ führen zurück zu dem Bildschirm, von dem du kamst. Schon umgesetzt,
-      Widerspruch genügt. Offen: Soll der Reiter auch in der Fassung für die Leser (1.0) erscheinen?
-      Dort fehlt er bis zu deiner Antwort.
-      **Antwort:** „N2745 ok“, und zur Leserfassung „ja“ oder „nein“.
 - [ ] N2840. **Selbst speichern und laden (28.11.2026, dein Wunsch):** Im Spielmenü der Welt
       gibt es jetzt „Speichern“ und „Laden“, schon umgesetzt, Widerspruch genügt. „Speichern“
       legt eine Sicherung des Stands von genau jetzt an (mit der Stelle, an der dein Held steht)
@@ -316,18 +280,26 @@ app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen.
       weg (die Rückfrage sagt es). Bitte draußen speichern, ein Stück weiterspielen (etwa eine
       Rätselrunde lösen), dann eine Sicherung laden: Stehst du wieder an der gesicherten Stelle?
       **Antwort:** „N2840 ok“ oder was stört.
-- [ ] N2750. **Zwei Spielstände abwechselnd (27.11.2026):** Lege im Hauptmenü ein zweites Spiel an
-      und spiele es ein paar Minuten, etwa bis ins Haus. Dann ☰ → „Hauptmenü“ → „Spielstand laden“ →
-      den ersten Stand. Bleibt vom zweiten Stand etwas sichtbar (Uhrzeit, Licht, Juno als
-      Begleiterin, Figuren, die plötzlich hereinkommen, Münzen, Musik)? Danach zurück zum zweiten:
-      Steht der Held dort, wo du ihn verlassen hast? Behoben wurden dafür drei Fehler, bei denen ein
-      Stand Teile des anderen überschreiben konnte. Schon umgesetzt, Widerspruch genügt.
-      Dazu (früher N2744): Abenteuer neu öffnen (App ganz schließen oder neuer Tab): Nach dem
+- [ ] N2753. **Spielstände: abwechseln, zwei Tabs, „Weiter“ nach der Partie (27.11.2026; früher
+      N2750 und N2751):** (1) Abenteuer neu öffnen (App ganz schließen oder neuer Tab): Nach dem
       Startbild kommt das Hauptmenü mit „Fortsetzen“ (Figur, Name, Akt, Ort, Spielzeit), „Neues
       Spiel“, „Spielstand laden“, „Einstellungen“ und „Zurück zur App“. Einen Spielstand löschen
       fragt nach. Nach einer Partie und nach dem Neuladen bleibst du in der Welt; nur ein neuer
-      Start zeigt wieder das Hauptmenü. Ein neues Spiel löscht nichts.
-      **Antwort:** „N2750 ok“ oder was vom anderen Stand übrig blieb.
+      Start zeigt wieder das Hauptmenü. Ein neues Spiel löscht nichts. (2) Lege im Hauptmenü ein
+      zweites Spiel an und spiele es ein paar Minuten, etwa bis ins Haus. Dann ☰ → „Hauptmenü“ →
+      „Spielstand laden“ → den ersten Stand. Bleibt vom zweiten Stand etwas sichtbar (Uhrzeit,
+      Licht, Juno als Begleiterin, Figuren, die plötzlich hereinkommen, Münzen, Musik)? Danach
+      zurück zum zweiten: Steht der Held dort, wo du ihn verlassen hast? (3) Am Rechner: Öffne das
+      Abenteuer in zwei Browser-Tabs und lade im zweiten Tab im Hauptmenü einen anderen
+      Spielstand. Der erste Tab soll ins Hauptmenü wechseln und nicht mit fremdem Stand
+      weiterspielen; der Held im zweiten Tab soll dort stehen, wo er in seinem Stand stand.
+      (4) Beginne eine Partie, schließe die App ganz (aus der Liste der offenen Apps wischen) und
+      öffne sie wieder: Sie zeigt die Partie. Spiele sie zu Ende oder gib auf und tippe „Weiter“:
+      Du stehst gleich in der Welt mit dem Ergebnis, nicht im Hauptmenü und ohne Startbild.
+      Behoben wurden dafür vier Fehler, bei denen ein Stand Teile des anderen überschreiben
+      konnte oder „Weiter“ im Hauptmenü landete. Schon umgesetzt, Widerspruch genügt.
+      **Antwort:** „N2753 ok“ oder Unterpunkt und was passierte, etwa „N2753.2: Uhrzeit vom
+      anderen Stand“.
 - [ ] N2878. **Schlafen gehen am ersten Abend (1.12.2026, 0.3.71):** Wenn Mama dich ins Bett
       schickt, kannst du jetzt beides: im Bett „Schlafen bis morgen“ wählen oder am Schreibtisch
       mit Ambrose sprechen. Beides beginnt die Nacht mit Ambrose am Fenster (sie fängt ohnehin
@@ -390,16 +362,18 @@ app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen.
       ob Safari die Seite neu lädt (Speicher).
       Gleich nach jedem Wechsel loslaufen: Der Held läuft sofort in normalem Tempo, auch wenn das erste Bild kurz hakt (früher N2733).
       **Antwort:** „N2743 ok“ oder welche Karte falsch oder langsam kam.
-- [ ] N2854. **Hinter Häusern und Dächern (29.11.2026):** Die Kollision aller Gebäude kommt jetzt
-      aus ihren Bauteilen (Wände, Treppen, Veranden, Geländer, Dächer), in allen vier Akten. Du
-      kannst auf Veranden und Treppen, hinter Zäune und Stände; der Held wird hinter Dächern
-      verdeckt und vor Treppen gezeichnet. Bitte achten: Läufst du irgendwo durch eine Wand,
-      bleibst du vor etwas Begehbarem hängen, oder steht der Held sichtbar falsch vor oder
-      hinter einem Haus?
-      Dazu (früher N2667): Aus der eigenen Haustür treten und auf Veranda und Stufen hin und her
-      gehen: Die Figur ist immer vor dem Haus zu sehen, nie dahinter; ebenso kurz vor anderen
-      Häusern mit Veranda.
-      **Antwort:** „N2854 ok“ oder Ort und Haus.
+- [ ] N2897. **Vor und hinter Häusern, Dächern, Pavillon und Bahnhof (29.11. und 3.12.2026,
+      0.3.85; früher N2854):** Die Kollision aller Gebäude kommt jetzt aus ihren Bauteilen (Wände,
+      Treppen, Veranden, Geländer, Dächer), in allen vier Akten. Du kannst auf Veranden und
+      Treppen, hinter Zäune und Stände; der Held wird hinter Dächern verdeckt und vor Treppen
+      gezeichnet. Bitte ansehen: (1) Aus der eigenen Haustür treten und auf Veranda und Stufen hin
+      und her gehen: Die Figur ist immer vor dem Haus zu sehen, nie dahinter; ebenso kurz vor
+      anderen Häusern mit Veranda. (2) Am Pavillon in Riverton innen am schrägen Geländer
+      entlanggehen, dann am Bahnhof hinter dem Uhrturm vorbei: Der Held verschwindet nicht unter
+      Zaun oder Turm, wenn er davor steht, und liegt nicht über dem Turm, wenn er dahinter steht.
+      (3) Nebenbei überall: Läufst du irgendwo durch eine Wand, bleibst du vor etwas Begehbarem
+      hängen, oder steht der Held sichtbar falsch vor oder hinter einem Haus?
+      **Antwort:** „N2897 ok“ oder Ort und Haus.
 - [ ] N2846. **Sätze im Kopf der Partie statt Fenster über dem Brett (28.11.2026, dein Wunsch):**
       Was während einer Partie gesagt wird, steht jetzt oben rechts neben dem Porträt, wo sonst
       Name und Ort stehen: der Name klein darüber, der Satz darunter, sanft eingeblendet. Spricht
@@ -423,41 +397,6 @@ app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen.
       Bereich darunter (eigene Uhr, Karten, Knöpfe) rollt; quer steht die Uhr des Gegners rechts
       oben neben seinem Namen.
       **Antwort:** „N2846 ok“ oder was stört (etwa länger stehen lassen, Ort ganz weglassen).
-- [ ] N2847. **Wer im Dialog spricht oder dich berührt, steht im Bild (28.11.2026, deine Befunde
-      „Juno umarmt mich, ist aber nicht im Bild“ und „Victoria etc. sind nicht im Bild, wenn sie
-      hereinkommen und jedem die Hand geben“):** Die bisherige Prüfung fragte nur, ob eine Figur
-      auf der Karte steht. Die neue Prüfung rechnet für jede Dialogzeile den Bildausschnitt wie das
-      Spiel auf dem Handy hoch (390 × 844, Kamera folgt dir, hält am Kartenrand, Dialogfenster
-      unten, Schwenks) und meldet zwei Fälle: Wer spricht oder handelt, steht außerhalb des
-      Ausschnitts; wer dich umarmt, dir die Hand gibt, etwas ansteckt, reicht oder zuflüstert, steht
-      mehr als zwei Felder weg. Vorher 112 solche Stellen, jetzt keine offene mehr. Behoben im Text:
-      Die Figur kommt zu dir (etwa Juno beim Apfel und beim Abklatschen, {rivale} vor der
-      Herausforderung, Hale und {rivale} nach der Partie, Kade beim Händeschütteln, Mama mit der
-      Holzkiste, Remy beim Vorwurf, Odile mit der Karte, Zoe, Abe, Tomás), du gehst zu ihr (Juno vom
-      Nebentisch, Mae und Dex am Steg, Mr. Kettering am Bus, Big Joes Stahlbrett, Marian Shaw, Remy
-      beim Simultan, Kade nach dem Halbfinale), oder die Kamera schwenkt kurz hin (Coach „Fast
-      immer“, Mr. Pratt an der Tür, Turnierleiterin und Nova bei der Aussage, Hale im Gang, Rosa am
-      Steg, Mr. Teague, Henrik, Pops, Tamsin, Oma Ruth an der Tür). Darlenes Satz am Varianten-Tisch
-      ist jetzt Erzählung (sie steht zwölf Felder weit am Tresen). Offen als Kartenbefund (die
-      Figur steht zu weit weg, um im Gespräch herzulaufen): Rangerin Bell (46 bis 48 Felder vom
-      Geysir), Sol (26 Felder von den Drachentischen), Silas (der Auslöser „rast“ liegt 30 Felder
-      vom Fährstein), Earl am Diner (13 und 21 Felder), Pops (16 Felder vom Zeitungsausschnitt),
-      Delphine am Leuchtfeuer (27 Felder). Schon umgesetzt, Widerspruch genügt. Bitte: Clubkampf
-      gewinnen (Juno kommt zum Umarmen, Sam gratuliert), danach Hale und {rivale} (Hale gibt dir die
-      Hand im Bild, {rivale} kommt herüber), die Partie gegen {rivale} und das Nachgespräch; dazu
-      eine Stelle nach Wahl aus der Liste. Sag mir bei den Kartenbefunden, ob die Figur an die
-      Stelle des Gesprächs ziehen soll.
-      **Antwort:** „N2847 ok“ oder was stört.
-- [ ] N2859. **Szenenbild statt Herumstehen (30.11.2026, dein Befund Busfahrt):** Erzählt der Text
-      eine Fahrt oder eine Nacht an einem anderen Ort, deckt jetzt ein Bild die Karte, bis die
-      Szene vorbei ist; der Text liegt darüber, quer steht das Bild links. Eingebaut: Busfahrt am
-      Ende von Akt 1 und Bus Maple Falls → Cedar Creek, Wüstenzug (Port Delacroix), Autofahrt nach
-      Ironwood, Wüstenhighway (Desert Springs), Hotelzimmer abends und nachts (Silicon Bay), Hotel
-      an der Arena. Bitte ansehen, ob Bild und Text zusammenpassen (im Hotelbild nachts sieht das
-      Tablet eher wie ein Notebook aus). Noch ohne Bild, nur ein Satz vor dem Kartenwechsel:
-      weitere Busse und Züge, der Kahn in Lockport, der Epilog auf dem Dachboden. Soll dort auch
-      ein Bild hin?
-      **Antwort:** „N2859 ok“, „N2859 auch die kurzen“ oder was nicht passt.
 - [ ] N2657. **Schwierigkeit ab Akt 3 strenger:** Gemessen über alle Clubchefs mit Lesern von 800,
       1200 und 1600 Punkten: Akt 1 und 2 passten, ab Akt 3 waren die Gegner zu leicht (Miss Odile,
       Mira und Ward so leicht wie Club 3 und 4, das Halbfinale leichter als Victor in Akt 4). Jetzt
@@ -471,23 +410,11 @@ app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen.
 
 ### Spiel: Start, Hauptmenü und Spielstände
 
-- [ ] N2894. **Stege, wartende Wege, Laterne (3.12.2026, 0.3.82):** Auf der unteren Bahn quer
-      liegender Stege und Brücken (Cedar Creek, Raststätte, Maple Falls, Zedernwald, Pinewood,
-      Eisenbrücke) siehst du den Helden jetzt ganz; das vordere Geländer deckt höchstens die
-      Füße. Die Eisenbrücke liegt 12 px tiefer, damit die Fahrbahn stimmt. Dein Vorschlag ist
-      umgesetzt: Musst du im Gespräch auf eine laufende Figur warten, schwenkt die Kamera auf sie
-      und begleitet sie. Lange Wartewege (Victor in Silicon Bay, Mama und Held in der Kantine,
-      Pruitt, Bahndamm, Coach und Sam) sind kürzer oder laufen nebenbei. Die zweite Laterne an
-      der Bibliothek in Cedar Creek steht am Bordstein. Seit 0.3.83 stehen auch Statisten und
-      Begleiter auf Stegen zwischen den Geländern; Juno geht auf der anderen Bahn neben dir.
-      Schon umgesetzt, Widerspruch genügt.
-      Ansehen etwa (früher N2671): Victor geht vor dem Finale in der Arena zu Nova und Mama, Teague
-      im Museum, Dr. Lin in der Akademie, Mama zum Fenster im Wohnzimmer; einmal mitten im Weg neu
-      laden: Der Held steht danach am Ziel.
-      Dazu (früher N2882): Auf Brücken und Stegen (Fußbrücke Cedar Creek, Holzbrücke Maple Falls,
-      Steg Silicon Bay, Eisenbrücke Riverton, Bühnen der Arena und des Jahrmarkts) liegt das vordere
-      Geländer vor dem Helden, das hintere hinter ihm.
-      **Antwort:** „N2894 ok“ oder was nicht passt.
+- [ ] N2902. **Chessfare: Daten und Rechtliches (0.3.86):** Beta mit /app/?fassung=spiel öffnen.
+      Im Hauptmenü und im Spielmenü (☰) steht „Daten und Rechtliches“. „Deine Daten“ öffnen, eine
+      Sicherung speichern, mit der Zurück-Taste ins Spiel; das Fenster steht wieder offen.
+      Impressum und Datenschutz öffnen sich in einem neuen Tab. In der vollen App gibt es den
+      Eintrag nicht. **Antwort:** „N2902 ok“ oder was auffällt.
 - [ ] N2857. **Porträt des Helden im Hauptmenü (29.11.2026):** „Fortsetzen“, die Ladeliste und die
       Wahl Held oder Heldin zeigen jetzt ein Porträt im Gemini-Stil statt der kleinen Spielfigur.
       Die Heldin hat beide Augen frei (beim Standbild hängt der Pony über einem Auge; mit
@@ -495,6 +422,16 @@ app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen.
       **Antwort:** „N2857 ok“ oder was anders sein soll (etwa Pony über dem Auge).
       **Starten:** unten in der Leiste „Abenteuer“, im Hauptmenü „Neues Spiel“. Am besten von vorn
       beginnen; ein alter Spielstand darf in der Beta verloren gehen.
+- [ ] N2842. **Neues Spiel: Name nur beim Start, Rivale oder Rivalin per Zufall (28.11.2026,
+      deine Wünsche; früher N2841):** Beim Start eines neuen Spiels wählst du nur noch Name und
+      Held oder Heldin; ob Victor oder Victoria dein Gegenüber ist, entscheidet der Zufall (halb
+      und halb). Das Namensfeld und „Namen speichern“ im Spielmenü sind weg (sonst ließ sich der
+      Name nirgends ändern; Tagebuch und Einstellungen zeigen ihn nur). Das Spielmenü nennt nur
+      dich („Du spielst als Kim (Heldin)“), der Rivale bleibt eine Überraschung bis zur ersten
+      Begegnung. Schon umgesetzt, Widerspruch genügt. Bitte zwei oder drei neue Spiele beginnen
+      und bis zur ersten Begegnung spielen: Kommen beide vor? Steht im Spielmenü dein Name, und
+      gibt es kein Eingabefeld mehr?
+      **Antwort:** „N2842 ok“ oder was stört.
 - [ ] N2648. **Hinweise zur Steuerung beim ersten Gebrauch:** Im neuen Spiel erscheint je eine
       kurze Zeile, wenn du etwas zum ersten Mal brauchst: zum Steuerkreuz („Mit dem Steuerkreuz
       gehst du“), zum Aktionsknopf, sobald du vor etwas stehst, zum Tagebuch mit dem Pfeil und zum
@@ -519,134 +456,220 @@ app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen.
       App. Passt das Stück zum Startbild, setzt es zur rechten Zeit ein, ist der Übergang ins
       Spiel weich?
       **Antwort:** „N2843 ok“ oder was stört (etwa ein anderes Stück oder lauter/leiser).
-- [ ] N2841. **Rivale oder Rivalin per Zufall (28.11.2026, dein Wunsch):** Beim Start eines
-      neuen Spiels wählst du nur noch Name und Held oder Heldin; ob Victor oder Victoria dein
-      Gegenüber ist, entscheidet der Zufall (halb und halb), schon umgesetzt. Das Spielmenü nennt
-      nur dich („Du spielst als Kim (Heldin)“), der Rivale bleibt eine Überraschung bis zur
-      ersten Begegnung. Bitte zwei oder drei neue Spiele beginnen und bis zur ersten Begegnung
-      spielen: Kommen beide vor?
-      **Antwort:** „N2841 ok“ oder was stört.
-- [ ] N2842. **Name nur beim Start (28.11.2026, dein Wunsch):** Den Namen deines Helden gibst du
-      nur noch beim Start eines neuen Spiels ein; das Namensfeld und „Namen speichern“ im
-      Spielmenü sind weg, schon umgesetzt. Sonst ließ sich der Name nirgends ändern (Tagebuch und
-      Einstellungen zeigen ihn nur). Das Spielmenü zeigt ihn weiter an. Bitte das Spielmenü
-      öffnen: Steht dein Name da, und gibt es kein Eingabefeld mehr?
-      **Antwort:** „N2842 ok“ oder was stört.
-- [ ] N2751. **„Weiter“ nach der Partie führt in die Welt (27.11.2026):** Beginne im Abenteuer eine
-      Partie. Schließe die App ganz (aus der Liste der offenen Apps wischen) und öffne sie wieder:
-      Sie zeigt die Partie. Spiele sie zu Ende oder gib auf und tippe „Weiter“. Du solltest gleich
-      in der Welt mit dem Ergebnis stehen, nicht im Hauptmenü und ohne Startbild. Bis heute landete
-      man dort im Hauptmenü. Schon umgesetzt, Widerspruch genügt.
-      **Antwort:** „N2751 ok“ oder wo du gelandet bist.
-- [ ] N2753. **Zwei Tabs, zwei Spielstände (27.11.2026, am Rechner):** Öffne das Abenteuer in zwei
-      Browser-Tabs. Lade im zweiten Tab im Hauptmenü einen anderen Spielstand. Der erste Tab soll
-      ins Hauptmenü wechseln und nicht mit fremdem Stand weiterspielen; der Held im zweiten Tab soll
-      dort stehen, wo er in seinem Stand stand.
-      **Antwort:** „N2753 ok“ oder was passierte.
-- [ ] N2754. **Zurück-Taste in der Ladeliste (27.11.2026):** Im Hauptmenü des Abenteuers „Spielstand
-      laden“ öffnen und die Zurück-Taste des Handys drücken (oder am iPhone vom Rand wischen): Du
-      bist wieder im Hauptmenü, nicht in der App. In der Ladeliste bei einem Stand „Löschen“ tippen
-      und dann Zurück: Die Rückfrage schließt wie mit „Nein“, die Liste bleibt. Erst Zurück im
-      Hauptmenü verlässt das Abenteuer. Schon umgesetzt, Widerspruch genügt.
-      **Antwort:** „N2754 ok“ oder wo du gelandet bist.
 
 ### Spiel: überall, nebenbei beim Durchspielen
 
-- [ ] N2875. **Bots der Schach-App in der Welt, erste Welle (1.12.2026, 0.3.70):** Die 24 Bots
-      der Gruppen 1 bis 3 stehen draußen und spielen mit ihrer festen Stärke aus der App (keine
-      Anpassung an dich, Farbe zufällig, ohne Karten). Wo: Maple Falls (Birch Lane: Tom, Herr
-      Wolff; Park: Oma Erna, Luis, Henry), Cedar Creek (Frau Schulz, Marie, Lotte, Moritz,
-      Felix), Landstraße (Clara), Flussweg (Ronja), Kürbishof (Onkel Bernd, Herr Krause),
-      Zedernwald (Rolf), Bahndamm (Lina), Riverton (Jakob, Pia, Ella, Frau Albrecht, Derya),
-      Lockport (Philipp, Svenja), Kanalweg (Yusuf). Jeder erzählt von sich und seiner
-      Schachgeschichte; Familien und Freunde erwähnen einander. Ambrose sagt vorher in seiner
-      Art, ob du ihnen gewachsen bist. Der erste Sieg je Bot bringt 5 Münzen je Gruppe. Im
-      Tagebuch auf der Gegnerseite: „Herausforderungen: n von 84“. Sie tragen deine
-      PixelLab-Figuren aus Mappe 19 und haben eigene Porträts. Schon umgesetzt,
-      Widerspruch genügt. **Antwort:** „N2875 ok“ oder was stört.
-- [ ] N2888. **Kollision und Tiefe neuer Bilder (2.12.2026, 0.3.78):** Alle 300 Gemini- und neuen
-      Katalogbilder haben jetzt Sperre, Sortierlinie und Ebene bewusst eingestellt. Sichtbar
-      geändert: Mammutbäume sperren den ganzen Stammfuß (man lief vorher in den Stamm; fünf
-      kleine Bäume am Riesenbaumweg sind dafür ein Stück gerückt), die Kordelabsperrung ist
+- [ ] N2901. **Karten als Sammelbilder, Ambroses Gespür (0.3.86, dein Wunsch):** Neues Spiel bis
+      zur ersten Lektion auf dem Dachboden: Ambrose zeigt auf ein vergilbtes Sammelbild bei seinen
+      Sachen („Ein Sammelbild. Solche gab es schon zu meiner Zeit, bei jedem Kaufmann am Hafen.“
+      und „Anfassen kann ich nichts mehr. Aber ein Bild, das wir beide ansehen, ist eine Tür.“),
+      du nimmst das Kärtchen. Am Kiosk von Mr. Patel beim ersten Besuch: „Die Schachbilder sind
+      eine uralte Serie. Gedruckt wird sie immer noch, und gesammelt auch.“ Beim ersten Bot, bei
+      dem Ambrose da ist, fragst du in Gedanken „Woher weißt du das?“, und er antwortet: „Ich habe
+      ein Leben lang Gegner gelesen: wie sie eine Figur halten, was sie erzählen und was sie
+      auslassen.“ – „Und seit ich tot bin, höre ich mehr. Unter starken Händen summt das Brett
+      tiefer, als Lebende es hören.“ – „Zahlen höre ich keine, nur ob es leicht wird oder schwer.“
+      Bei der ersten Spruchkarte: „Den Spruch sagst du selbst, das ist deine Sache, nicht meine.“
+      Eine verbrauchte Karte im Fächer antippen: „Das Bild ist verblasst. Ambrose hat seine Kraft
+      daraus gezogen.“ Am Kanalweg zeigt Ambrose auf eine Karte, „die zwischen zwei Trägern klemmt“
+      (bitte ansehen, ob das zur Brücke passt). **Antwort:** „N2901 ok“ oder Änderungswünsche.
+- [ ] N2849. **Wer spricht oder dich berührt, ist da und im Bild, alle Akte (25. bis 28.11.2026,
+      deine Befunde „Juno umarmt mich, ist aber nicht im Bild“ und „Victoria etc. sind nicht im
+      Bild, wenn sie hereinkommen und jedem die Hand geben“; früher N2847, N2730 und N2735):**
+      Zwei Prüfungen rechnen jede Dialogzeile nach: ob, wer spricht oder erwähnt wird, auf der
+      Karte steht (89 Stellen in Akt 2 bis 4 behoben), und ob er im Bildausschnitt des Handys
+      steht (390 × 844, Kamera folgt dir, hält am Kartenrand, Dialogfenster unten, Schwenks) und
+      beim Umarmen, Handgeben, Anstecken, Reichen oder Zuflüstern höchstens zwei Felder weg ist
+      (112 Stellen behoben). Behoben, indem die Figur zu dir kommt (etwa Juno beim Apfel und beim
+      Abklatschen, Kade beim Händeschütteln, Mama mit der Holzkiste, Remy, Odile mit der Karte),
+      du zu ihr gehst (Mae und Dex am Steg, Mr. Kettering am Bus, Big Joes Stahlbrett, Marian
+      Shaw) oder die Kamera kurz hinschwenkt (Coach „Fast immer“, Mr. Pratt an der Tür, Hale im
+      Gang, Rosa am Steg, Pops, Oma Ruth an der Tür). Darlenes Satz am Varianten-Tisch ist jetzt
+      Erzählung. Zeilen, die beim Aufräumen weggefallen waren, sind zurück, jeweils dort, wo die
+      Figuren stehen. Schon umgesetzt, Widerspruch genügt. Bitte an diesen Stellen ansehen, ob
+      jede Person, die spricht oder erwähnt wird, im Bild steht oder sichtbar hereinkommt:
+      · Akt 1: Mama lädt im Wohnzimmer zum Essen ein, ihr geht ins Diner (Mama an der Theke,
+      Hector dahinter), danach seid ihr zu Hause; am Morgen nach der ersten Nacht ruft Mama von
+      unten herauf (sie nennt dabei den Coach), dann fällt die Haustür zu. Clubkampf gewinnen
+      (Juno kommt zum Umarmen, Sam gratuliert), danach Mr. Pratt und Mr. Hale im Clubraum (Hale
+      gibt dir die Hand im Bild, {rivale} kommt herüber), die Partie gegen {rivale} und das
+      Nachgespräch; beide gehen danach sichtbar zur Tür, der schwarze Wagen steht vor dem Haus.
+      Beim Aufbruch nach Ironwood steht der Held vor dem Haus bei Juno und dem Rad. Cedar Creek:
+      Die Ankunft spielt nach dem Betreten des Orts (Ivy und Jonah sind zu sehen), die
+      Sternennacht hat Mae, Dex und Mrs. Okafor am Steg, Coach und Sam stehen an der Haltestelle
+      und beim Clubkampf im Lesesaal, Mrs. Okafor wartet im Archiv (Wendeltreppe am Eingang),
+      „um acht“ am Abend. Im Epilog schickt das Brett im Zimmer den Helden auf den Dachboden, wo
+      Lily an der Treppe steht.
+      · Akt 2 bis 4: Riverton, Slick im Wohnwagen und Mrs. Albescu, die vorausgeht in den
+      Schuppen und am Rad wartet. Ironwood, beim Verkauf kommen Big Joe, Hank, Priya und Mama aus
+      der Kantine, danach steht Mama am Bus nach Silicon Bay. Port Delacroix, nach dem Vorwurf
+      sitzt Mama draußen auf den Stufen, die Bretter sortiert Odile in der Turnhalle, am
+      Wüstenzug steht Mama neben dir. Ghost Town, Pruitt kommt am Friedhof heran, {rivale} steigt
+      aus dem Bus, geht in den Saloon und steht dort. Hauptstadt, vor der Arenatreppe stehen die
+      Clubs, „Drinnen ist es kühl“ kommt erst in der Halle. Dazu die fernen Figuren: Bell steht
+      zwischen den Geysiren, Delphine am Leuchtfeuer, Earl lehnt an der Wand des Diners, Sol
+      sitzt beim Drachenfest am Drachentisch.
+      · Offen als Kartenbefund: Im U-Bahnhof der Capital sitzt der Kapuzenspieler ({rivale}) am
+      Klapptisch neun Felder vom Ort der Kreidenacht. Vorschlag: die Kreidenacht an seinen Tisch
+      legen. Soll es so werden?
+      **Antwort:** „N2849 ok“ oder die Stelle, an der jemand redet, der nicht zu sehen ist; zum
+      U-Bahnhof „ja“ oder „nein“.
+- [ ] N2859. **Szenenbild statt Herumstehen (30.11.2026, dein Befund Busfahrt):** Erzählt der Text
+      eine Fahrt oder eine Nacht an einem anderen Ort, deckt jetzt ein Bild die Karte, bis die
+      Szene vorbei ist; der Text liegt darüber, quer steht das Bild links. Eingebaut: Busfahrt am
+      Ende von Akt 1 und Bus Maple Falls → Cedar Creek, Wüstenzug (Port Delacroix), Autofahrt nach
+      Ironwood, Wüstenhighway (Desert Springs), Hotelzimmer abends und nachts (Silicon Bay), Hotel
+      an der Arena. Bitte ansehen, ob Bild und Text zusammenpassen (im Hotelbild nachts sieht das
+      Tablet eher wie ein Notebook aus). Noch ohne Bild, nur ein Satz vor dem Kartenwechsel:
+      weitere Busse und Züge, der Kahn in Lockport, der Epilog auf dem Dachboden. Soll dort auch
+      ein Bild hin?
+      **Antwort:** „N2859 ok“, „N2859 auch die kurzen“ oder was nicht passt.
+- [ ] N2713. **Hauptfiguren sprechen dich an (25.11.2026):** Nach der ersten Nacht auf dem
+      Dachboden zur Bushaltestelle in der Straße von Maple Falls gehen und auf der Straße an Juno
+      vorbeilaufen, ohne sie anzutippen. Erwartet: Der Held bleibt stehen, über Juno erscheint kurz
+      ein „!“, sie kommt zu ihm, beide schauen sich an, und ihr Gespräch beginnt von selbst („Ein
+      Mädchen mit zwei Zöpfen kommt von der Bushaltestelle auf dich zu …“). Danach im selben
+      Abschnitt der Geschichte noch einmal vorbeigehen: Sie spricht nicht noch einmal an. Statisten
+      und Figuren aus Nebenaufgaben sprechen nie von selbst an. Fühlt es sich zu aufdringlich oder
+      zu selten an? Hoch und quer.
+      **Antwort:** „N2713 ok“ oder was stört.
+- [ ] N2853. **Figuren bewegen sich sichtbar: Tessa, Juno, Rennen, Hinschauen (25. bis
+      29.11.2026; früher N2677 und N2680):** Tessa, die Läuferin, steht nicht mehr herum und
+      springt nicht mehr weg: Sie kommt ins Bild gelaufen, wenn du in ihre Nähe kommst, spricht
+      dich an und läuft zum Kartenrand weiter; du kannst gleich weitergehen. Juno ist beim
+      Kartenwechsel am Ortsschild nicht mehr kurz doppelt zu sehen, sie geht als Begleiterin mit.
+      Figuren rennen in der Geschichte: Im Arena-Finale nach Sieg oder Niederlage rennt Victor
+      durch den Mittelgang zum Ausgang, Juno rennt zum Helden; auf der Hochebene kommt Kira beim
+      Falken-Geschenk von links herangerannt; vor der Arena rennen zwei Kinder zwischen den
+      Fahnenmasten. Figuren schauen dich an: Eine Figur von der Seite ansprechen (etwa Mama im
+      Wohnzimmer von links): Sie dreht sich zum Helden und schaut etwa eine Sekunde nach dem
+      Gespräch wieder wie vorher. In Gesprächen mit mehreren schaut, wer gerade spricht.
+      Statisten schauen den Helden an, solange er still vor ihnen steht, und gehen danach weiter.
+      Sitzende Schachspieler bleiben zum Brett gewandt, Stehende schauen zum Tresen, Brett oder
+      Gesprächspartner. Rennt Tessa sichtbar, wirkt das Hinschauen natürlich?
+      **Antwort:** „N2853 ok“ oder was bei Tessa, Juno oder den anderen noch springt.
+- [ ] N2851. **Dialoge passen zum Ort im Tagesablauf (29.11.2026):** Wer nach Tagesablauf
+      unterwegs ist (Mr. Dunmore auf der Bank am Fluss statt in der Werkstatt, die Zwillinge,
+      Nia und 36 weitere Personen), sagt jetzt eine eigene Fassung, die zu diesem Ort und zur
+      Tageszeit passt (kein „Guten Morgen“ am Abend, keine Drechselbank auf der Parkbank). Bitte
+      Personen zu verschiedenen Uhrzeiten ansprechen: Passt, was sie sagen, zu dem, wo sie
+      gerade stehen oder sitzen?
+      Dazu (früher N2690): Mit „Warten“ zu Abend und Nacht: Coach Delgado sitzt abends im Park,
+      nachts im Diner; Big Joe abends auf der Bank vor der Kantine; Kinder sind nachts zu Hause;
+      Mags ist im Diner immer da. Wer für den nächsten Schritt einer Aufgabe gebraucht wird, steht
+      immer an seinem Platz.
+      **Antwort:** „N2851 ok“ oder Person, Uhrzeit und Ort, an dem es nicht passt.
+- [ ] N2894. **Laufen, Sperren und Verdecken überall (30.11. bis 3.12.2026, 0.3.72 bis 0.3.83;
+      früher N2865, N2869, N2879, N2888 und Teil von N2714):** Schon umgesetzt, Widerspruch
+      genügt. (1) Stege und Brücken: Auf der unteren Bahn quer liegender Stege und Brücken (Cedar
+      Creek, Raststätte, Maple Falls, Zedernwald, Pinewood, Eisenbrücke) siehst du den Helden
+      ganz; das vordere Geländer deckt höchstens die Füße, das hintere liegt hinter ihm (auch
+      Steg Silicon Bay, Bühnen der Arena und des Jahrmarkts). Die Eisenbrücke liegt 12 px tiefer,
+      damit die Fahrbahn stimmt. Statisten und Begleiter stehen auf Stegen zwischen den
+      Geländern; Juno geht auf der anderen Bahn neben dir. (2) Wartende Wege (dein Vorschlag):
+      Musst du im Gespräch auf eine laufende Figur warten, schwenkt die Kamera auf sie und
+      begleitet sie. Lange Wartewege (Victor in Silicon Bay, Mama und Held in der Kantine, Pruitt,
+      Bahndamm, Coach und Sam) sind kürzer oder laufen nebenbei. Ansehen etwa: Victor geht vor dem
+      Finale in der Arena zu Nova und Mama, Teague im Museum, Dr. Lin in der Akademie, Mama zum
+      Fenster im Wohnzimmer; einmal mitten im Weg neu laden: Der Held steht danach am Ziel.
+      (3) An Figuren vorbei: Figuren, Statisten und Tiere sperren nur einen flachen Streifen an
+      ihren Füßen, wie dein Held. Du gehst dicht hinter oder vor ihnen vorbei; wer weiter unten
+      steht, wird davor gezeichnet. Ausnahme „Enge“: Steht eine Figur direkt vor einer Wand oder
+      einem Tresen, sperrt sie ihre ganze Kachel (sonst käme man hinter Hector im Diner). Bitte auf
+      dem Gehweg in Maple Falls hinter einer Figur vorbeigehen und im Diner prüfen, dass du nicht
+      hinter den Tresen kommst. Bleibst du irgendwo an Statisten oder Tieren hängen? (4) Sperren
+      von unten: Der Held stößt nur noch mit den Füßen an, nicht mit der Brust. An der Parkbank in
+      Maple Falls stehen seine Füße 4 px unter den Bankfüßen, der Oberkörper ragt über die Bank
+      und wird davor gezeichnet, „Ausruhen“ erscheint; gleich an Hauswänden, Zäunen, Theken und
+      verkleinerten Möbeln (Picknicktische, Kohlköpfe …). Gassen bleiben so breit wie vorher,
+      durch schmale Ritzen kommt er nicht. (5) Zeichenreihenfolge (deine zwei Fotos): Das Kind mit
+      der Kreide auf dem Spielplatz steht zwischen Sandkasten und Schaukel statt auf der Bank;
+      stehende Statisten werden nach derselben Regel gezeichnet wie der Held. Die Basketballkörbe
+      im Park sind eigene Bilder: Der Mast sperrt seinen Fuß, wer nördlich davon steht, erscheint
+      hinter Brett und Ring. (6) Neue Bilder: Alle 300 Gemini- und neuen Katalogbilder haben
+      Sperre, Sortierlinie und Ebene bewusst eingestellt. Mammutbäume sperren den ganzen Stammfuß
+      (fünf kleine Bäume am Riesenbaumweg sind dafür gerückt), die Kordelabsperrung ist
       durchgehend, der Kiosk im Pinewood Camp sperrt nur den Bretterbau und sein Dach verdeckt
-      dich dahinter, Kanu und Parkbank haben genaue Umrisse. Eine Dauerprüfung meldet künftig
-      jedes neue Bild ohne Einstellung. Schon umgesetzt, Widerspruch genügt. **Antwort:**
-      „N2888 ok“ oder wo du noch hängen bleibst oder durchläufst.
-- [ ] N2887. **Restbefunde der Karten (2.12.2026, 0.3.77):** Gras läuft jetzt weich und
-      geschwungen in Nadelboden, Sand, Fels und Sinter über statt in Kachelstufen (Pinewood Camp,
-      Hütten, Seeufer, Geysirbecken); die Insel im Pinewood Camp ist rund; Risse im Sinter und
-      Flecken auf den Platten der Capital-Innenstadt liegen nicht mehr in Reihen. Am Ortsausgang
-      von Maple Falls (Park, Flussweg) läuft der Gehweg im Bogen aus, der Stadtasphalt geht weich
-      in die Landstraße über. Der Parkteich ist rund. Logik: Zufahrt zum Lieferwagen am Deich mit
-      Landstraße nach Port Delacroix, gepflasterter Kanalkopf in Port Delacroix, Südstraße vor
-      den Häusern in Ghost Town, Gartenzäune in Maple Falls bis ans Bachufer, Stützrahmen über der
-      Weiche in der Goldmine weg. Lockport hat eine eigene Bäckerei (Fachwerk, Brezelschild). Auf
-      neun Brücken und Schleusentoren sperren die Geländer jetzt (Holzbrücken Maple Falls und
-      Cedar Creek, Brücke Riverton, Schleusen Lockport u. a.); auf schmalen Stegen noch nicht,
-      das braucht eine Änderung der Laufwege in der App. Bitte ansehen. Schon umgesetzt,
-      Widerspruch genügt. **Antwort:** „N2887 ok“ oder was nicht passt.
-- [ ] N2886. **Natürliche Felswände (2.12.2026, 0.3.75):** Die Felswände laufen nicht mehr
-      schnurgerade, sondern schräg nach hinten und vorne, mit Vor- und Rücksprüngen; die
-      Felsoberfläche ist unruhiger (Felsmassen, Klüfte, oben hell, unten dunkel). Am deutlichsten
-      im Zedernpfad (längste gerade Strecke 68 → 9 Felder), dazu Summit City, Canyonrand,
-      Canyonpfad, Felsbogen, Diner, Ghost Town, Hochebene, Sternwarte, Steinbruch und Stadtpark.
-      Wo Gleis, Straße oder Ufer direkt an der Wand liegen (Desert Springs, Bergstraße), bleibt
-      sie gerade. Seit 0.3.76 plastisch (deine Rückmeldung „sieht aus wie ein Waldweg“): helle
-      Abbruchkante oben mit Schatten darunter, Pfeiler aus Felsblöcken mit Licht- und
-      Schattenseite, nach unten dunkler, Geröll, Brocken, Farn und Schlagschatten am Fuß.
-      Bitte den Zedernpfad ansehen: Liest es sich jetzt als Fels?
-      Schon umgesetzt, Widerspruch genügt. **Antwort:** „N2886 ok“ oder was nicht passt.
-- [ ] N2884. **Kartenblick Region 1 und bessere Gemini-Bilder (2.12.2026, 0.3.74):** Maple Falls bis
-      Ironwood, Steinbruch, Sternwarte, Goldmine, Kürbishof und London angesehen; verbessert:
-      Feldweg zum Gatter an der Landstraße, natürliche Grenze Nadelboden/Gras im Zedernwald,
-      Hecke und Birken am Bahndamm ohne Reihen, Kanalufer in Riverton ohne eckige Bucht, Bäume
-      in Lockport nicht mehr in einer Reihe, Seerosen im Steinbruch ohne Wasserquadrat, Ufer am
-      Kanalweg mit lockeren Bäumen, Brückenwärterhaus in Figurengröße. Alle Gemini-Bilder sind
-      neu gemessen und sauber aufs Pixelraster gebracht (62 Bilder schärfer, vor allem Bäume);
-      neu gezeichnet: Mammutbäume mit Zweigen statt Blasen, gelbe Wildblumen statt „Flamme“,
-      staubiger Wüstenstrauch an Bergstraße, Diner und Felstürmen, eine lesbare Parkbank überall
-      statt des Kastens, Kiefer, Jungtanne, zwei Fahrräder. Bitte ansehen. Schon umgesetzt,
-      Widerspruch genügt.
-      Dazu (früher N2883, Regionen 2 und 3): alle Karten von Silicon Bay bis Hochebene und von
-      Summit City bis Capital Arena angesehen, 25 verbessert: Raster und Reihen aufgelöst (Parks in
-      Silicon Bay, Bojen am Deich, Kakteen in Desert Springs und an der Staubstraße, Wacholder an
-      der Bergstraße), Wälder mit natürlichem Saum (Summit City, Geysirbecken, Seeufer, Leuchtturm,
-      Canyonrand), Ufer mit Buchten (Pelikaninsel, Bayou), Wege zu Ladentüren in Port Delacroix,
-      leere Picknicktische in Crossroads, Grünanlage in der Capital-Innenstadt, Seerosen in
-      Pinewood, Grasinseln am Jahrmarkt abseits des Eingangs.
-      **Antwort:** „N2884 ok“ oder was nicht passt.
-- [ ] N2885. **PixelLab-Ergänzung eingebaut (2.12.2026, 0.3.74):** Yusuf (neu im Chibi-Stil), Luis
-      (Kinderhöhe), Frau Wagner, Herr Kühn und Bodo (alle Gehrichtungen) sind im Spiel; Yusuf
-      und Luis haben Porträts. Damit haben alle 84 Bots eigene Figur und Porträt.
-      Dazu (früher N2881): Die übrigen 82 Bots und die sechs neuen Statisten (Bademeister, Anglerin,
-      Hofhelfer, Holzfäller, Radlerin, Radler) haben Gemini-Porträts mit sechs Stimmungen. Bitte ein
-      paar Bots ansprechen: Passt jedes Porträt zur Figur?
-      **Antwort:**
-      „N2885 ok“ oder was auffällt.
-- [ ] N2880. **Natur in den Karten (2.12.2026, 0.3.72):** Die gekauften „Nadelbäume“ waren
-      glatte Kegel, die wie Büsche aussahen; dazu standen auf dem braunen Nadelboden 900 Bäume,
-      Steine und Pilze mit grünem Graskreis. Jetzt gibt es 21 neue Gemini-Bilder: Fichten,
-      Kiefern, Tannen, Zedern, Bergkiefer, verschneite Tanne, Laubbaum und Birke ohne Graskreis,
-      Farn, Heidelbeere, Sämling, Stamm und Waldsteine. Umgestellt sind Pinewood Camp,
-      Zedernpfad, Zedernwald, Hütten, Riesenbäume, Bergstraße, Canyonrand, Summit City, Flussweg,
-      Riverton und weitere. Der Nadelboden ist heller und hat halb so viele Nadeln. Oben auf den
-      Felskanten läuft der Boden jetzt ohne harte Kante über den Rand. Bitte auf dem Handy
-      ansehen: Pinewood Camp, Zedernpfad, Zedernwald, Summit City; und ob der Erdweg auf dem
-      helleren Nadelboden noch gut zu sehen ist. Schon umgesetzt, Widerspruch genügt.
-      **Antwort:** „N2880 ok“ oder was nicht passt.
-- [ ] N2879. **Zeichenreihenfolge, deine zwei Fotos (2.12.2026, 0.3.72):** (a) Spielplatz in
-      Maple Falls: Das Kind mit der Kreide stand auf der Sitzfläche der Bank und wurde von ihr
-      verdeckt; es steht jetzt zwischen Sandkasten und Schaukel. Grundsätzlich: Stehende
-      Statisten werden jetzt nach derselben Regel gezeichnet wie der Held (vor einem Möbel, wenn
-      sie davor stehen), und eine Prüfung verhindert Statisten auf Bänken, Stühlen und Hockern,
-      wenn sie nicht sitzen (dabei noch die Spielerin in der Raststätte und ein Zuschauer in der
-      Arena verschoben). (b) Basketballplatz im Park: Die Körbe sind eigene Bilder über dem
-      Platz; der Mast sperrt seinen Fuß, und wer nördlich davon steht, erscheint hinter Brett und
-      Ring. Schon umgesetzt, Widerspruch genügt. **Antwort:** „N2879 ok“ oder was stört.
-- [ ] N2876. **Bots, Namensvettern (Empfehlung):** Kiki (Spaß-Bot) heißt wie Kiki Blitz;
-      Empfehlung: Namensvetterin am Jahrmarkt, die darüber einen Witz macht. WIM Okafor wird
-      Nichte von Mrs. Okafor, GM Okoro Verwandter von Mr. Okoro. Kommt mit den späteren Wellen
-      so, Widerspruch genügt. **Antwort:** „N2876 ok“ oder anders.
+      dich dahinter, Kanu und Parkbank haben genaue Umrisse. (7) In Maple Falls durch die schmale
+      Lücke zwischen den Villen laufen, dann zwischen Diner und Schule hoch: Der Held bleibt ganz
+      sichtbar, Zaunpfahl und Hauswand decken ihn nicht. Dazu: Die zweite Laterne an der
+      Bibliothek in Cedar Creek steht am Bordstein.
+      **Antwort:** „N2894 ok“ oder Unterpunkt und Ort, wo du hängen bleibst, durchläufst oder
+      falsch verdeckt wirst.
+- [ ] N2887. **Natur, Fels und Übergänge in den Karten (2.12.2026, 0.3.72 bis 0.3.77; früher
+      N2880, N2884 und N2886):** Schon umgesetzt, Widerspruch genügt. (1) Natur: Die gekauften
+      „Nadelbäume“ waren glatte Kegel wie Büsche, auf dem Nadelboden standen 900 Bäume, Steine und
+      Pilze mit grünem Graskreis. Jetzt 21 neue Gemini-Bilder (Fichten, Kiefern, Tannen, Zedern,
+      Bergkiefer, verschneite Tanne, Laubbaum und Birke ohne Graskreis, Farn, Heidelbeere,
+      Sämling, Stamm, Waldsteine) in Pinewood Camp, Zedernpfad, Zedernwald, Hütten, Riesenbäume,
+      Bergstraße, Canyonrand, Summit City, Flussweg, Riverton und weiteren. Der Nadelboden ist
+      heller und hat halb so viele Nadeln; oben auf den Felskanten läuft der Boden ohne harte
+      Kante über den Rand. Ist der Erdweg auf dem helleren Nadelboden noch gut zu sehen?
+      (2) Felswände laufen nicht mehr schnurgerade, sondern schräg nach hinten und vorne, mit Vor-
+      und Rücksprüngen; seit 0.3.76 plastisch (deine Rückmeldung „sieht aus wie ein Waldweg“):
+      helle Abbruchkante oben mit Schatten darunter, Pfeiler aus Felsblöcken mit Licht- und
+      Schattenseite, nach unten dunkler, Geröll, Brocken, Farn und Schlagschatten am Fuß. Am
+      deutlichsten im Zedernpfad (längste gerade Strecke 68 → 9 Felder), dazu Summit City,
+      Canyonrand, Canyonpfad, Felsbogen, Diner, Ghost Town, Hochebene, Sternwarte, Steinbruch und
+      Stadtpark; wo Gleis, Straße oder Ufer direkt an der Wand liegen (Desert Springs,
+      Bergstraße), bleibt sie gerade. Liest sich der Zedernpfad jetzt als Fels? (3) Übergänge:
+      Gras läuft weich und geschwungen in Nadelboden, Sand, Fels und Sinter über statt in
+      Kachelstufen (Pinewood Camp, Hütten, Seeufer, Geysirbecken); die Insel im Pinewood Camp und
+      der Parkteich sind rund; Risse im Sinter und Flecken auf den Platten der Capital-Innenstadt
+      liegen nicht in Reihen; am Ortsausgang von Maple Falls läuft der Gehweg im Bogen aus.
+      (4) Kartenblick aller Regionen: Raster und Reihen aufgelöst (Bäume in Lockport, Hecke und
+      Birken am Bahndamm, Parks in Silicon Bay, Bojen am Deich, Kakteen in Desert Springs,
+      Wacholder an der Bergstraße), Wälder mit natürlichem Saum (Zedernwald, Summit City,
+      Geysirbecken, Seeufer, Leuchtturm, Canyonrand), Ufer mit Buchten (Kanal Riverton,
+      Pelikaninsel, Bayou), Seerosen ohne Wasserquadrat, Feldweg zum Gatter an der Landstraße,
+      Wege zu Ladentüren in Port Delacroix, Brückenwärterhaus in Figurengröße. Alle Gemini-Bilder
+      sind neu aufs Pixelraster gebracht (62 schärfer); neu gezeichnet: Mammutbäume mit Zweigen,
+      gelbe Wildblumen, Wüstenstrauch, eine lesbare Parkbank überall, Kiefer, Jungtanne, zwei
+      Fahrräder. (5) Logik: Zufahrt zum Lieferwagen am Deich, gepflasterter Kanalkopf in Port
+      Delacroix, Südstraße in Ghost Town, Gartenzäune in Maple Falls bis ans Bachufer, Lockport
+      mit eigener Bäckerei (Fachwerk, Brezelschild); auf neun Brücken und Schleusentoren sperren
+      die Geländer. Bitte vor allem Pinewood Camp, Zedernpfad, Zedernwald und Summit City ansehen.
+      **Antwort:** „N2887 ok“ oder Unterpunkt und was nicht passt.
+- [ ] N2871. **Kartenprüfung aller Orte, Ergebnisse (30.11. und 1.12.2026; früher N2870):** Nach
+      den Fotos aller 128 Karten behoben, schon umgesetzt, Widerspruch genügt. Gegenstände auf
+      Ständen, Häusern und Tischen liegen immer über ihrer Unterlage. Wer auf einem Hocker oder
+      Stuhl zu dir hin sitzt, sitzt etwas höher, so dass Sitz und Beine des Möbels sichtbar
+      bleiben (vorher schien etwa Big Joe in der Kantine zu schweben). Kein Kachelraster im
+      Waldboden, Tiere stehen überall locker statt im Raster, Grubenlampen in den Stollen geben
+      Licht. Je Ort: Cedar Creek (Uferweg, Archiv, Zuschauerin sitzt); Weg nach Riverton (Mrs.
+      Fenwick am Wegweiser, Spieler an den Klapptischen gegenüber); Pinewood (verschiedene
+      Statisten statt vier gleicher); Landstraße (Feld ohne Bildrahmen); Riverton (Fluss im
+      Winter als Wasser, Bahnhof auf dem Bahnsteig, Imbiss am Karren, auf dem Vorplatz ein Podium
+      mit Mikrofon, Nova auf der Kante, {rivale} daneben; Slick sitzt tagsüber auf der Bank am
+      Brunnen); Ironwood (Waren auf den Marktständen, Kantine ohne doppelten Stuhl); Turnhalle
+      (Zuschauer nicht in den Stühlen); Klavierwerkstatt (Laptop nicht auf den Saiten); Akademie
+      (Stühle nicht über der Wand); Silicon Bay und Port Delacroix (keine doppelten
+      Ladenfassaden, Innenstadt und Hafen mild winterlich, Möwen auf dem Dach); Deich
+      (Pumpenhaus mit Weg und Zufahrt); Summit City (in der Hütte spielen Kit und Haraldsen an
+      den Clubtischen gegen zwei Clubmitglieder); Steinbruch-Stollen (drei Grubenlampen mehr);
+      Ghost Town bis Capital Arena (Westeingang, Wege am See, Gäste in Gruppen); Wüste
+      (Reklametafel „are you“, Schilder von Bergladen und Bergwacht, Nova sitzt in der
+      Raststätte am Tisch).
+      **Antwort:** „N2871 ok“ oder Ort und was stört.
+- [ ] N2741. **Gemini-Bilder im Gespräch und auf den Karten (26. und 27.11.2026; früher
+      N2739):** Im Gespräch zeigen Wren, Ike, der Fährmann, Gideon, die Bläserin, Odile, Dot und
+      die Turnierleiterin echte Porträts mit Mienen. In der Raststätte (Akt 4) erscheint bei Novas
+      erstem echten Lächeln ein großes Bild. Am Weg Pinewood–Ghost Town zeigen Typenschild Z-1,
+      lose Seite und Metallbauer ein Fundbild. Auf den Karten: offene Eisentore an den Pforten in
+      Maple Falls, helle Lattentore am Weg Riverton–Ironwood, das Schleusentor in Lockport von der
+      Seite, ein Rolltor innen in der Garage von Desert Springs, ein grauer Stolleneingang im
+      Steinbruch, eine Waage mit Kürbis auf dem Kürbishof, Wegweiser ohne Grasfuß auf Sand und
+      Erde. Pinewood: vier der acht Hütten sind neu (zwei mit Veranda und Bank, zwei mit roter Tür
+      und Steinkamin). Capital Innenstadt: ein dunkles Backsteinhaus mit grauer Markise. Park
+      Maple Falls: das Wartehäuschen von hinten mit Glasrückwand und Bank. Bergstraße: ein
+      Viehgitter quer über die Straße. Seeufer: das Fährhaus mit Uhr im Giebel. Ghost Town: rote
+      Steine und Kieshaufen ohne Grasbüschel, im Laden ein verstaubtes Regal und ein vernageltes
+      Fenster. Goldmine: die Goldader als Teil der Stollenwand. Nicht eingebaut (Widerspruch
+      genügt): Rasthaus und Flachdach im Schnee (die Raststätte liegt im milden Winter ohne
+      Schnee), die neue Kegelbahn (modernes Bowling mit zehn Kegeln), der Bildschirmtisch (zu
+      klein gezeichnet), die Kellertreppe (muss zur Treppe im Archiv passen). Passt alles, und
+      lassen sich die Pforten durchgehen?
+      **Antwort:** „N2741 ok“ oder Ort, Bild und was nicht passt.
 - [ ] N2874. **Abendlicht (1.12.2026, 0.3.68 und 0.3.69):** Alle Karten um 19 Uhr angesehen. Abends
       leuchten jetzt Laternen, Lagerfeuer, Stehlampen, Leuchttürme und Neonschilder mit warmem
       Schein (ab etwa 18 Uhr, nachts voll); Lichtkegel durch Fenster sind abends aus. Neue
@@ -656,101 +679,6 @@ app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen.
       steht mit der Tür am Weg. Seit 0.3.69 endet der Schein in Innenräumen an der Wand (fällt
       durch Türen als Kegel), der Lichtkegel durchs Dachbodenfenster verblasst nachts.
       Schon umgesetzt, Widerspruch genügt. **Antwort:** „N2874 ok“ oder was abends stört.
-- [ ] N2873. **Lektorat Akt 2 bis 4 (1.12.2026):** Ganz gelesen, 13 Logikbrüche behoben, unter
-      anderem: Juno wartet mit deinem grünen Rad nur, wenn Mrs. Albescu es dir geschenkt hat;
-      Ambrose spricht im Wüstenzug nur, wenn der Klavierdeckel offen ist; Henri reagiert anders,
-      wenn du nach der Versöhnung zu ihm kommst; der Brief im Antiquariat setzt den Postsack nicht
-      mehr voraus; Ward lebt dreißig Jahre oben (wie Haraldsens Studie); Juno sitzt in der Arena
-      neben der Glastür; Big Joes Foto hängt in seiner Garage; im Bayou ohne Gummistiefel ist von
-      Schuhen die Rede. Schon umgesetzt, Widerspruch genügt.
-      Dazu (früher N2760, Lektorat des ganzen Spieltexts am 27.11.), Stichproben: In Cedar Creek
-      zuerst zu Mrs. Okafor gehen und spielen, dann zur Haltestelle: Der Coach sagt „Ihr habt schon
-      gespielt? Ohne Pfiff?“. Zu Hause nach dem Zettel aus Ironwood: „Sie hat Nein zu Ironwood
-      gesagt. Nicht zum Turnier.“. Am Felsbogen ohne den Postsack: „Erzähl mir von deiner Reise nach
-      Norden.“. In der Klavierwerkstatt heißen Henri und Céleste erst nach dem Kennenlernen beim
-      Namen. Mit Rivalin Victoria bei Mrs. Ward: „die Begabteste, die ich …“. Gefällt dir die
-      Sprache?
-      **Antwort:** „N2873 ok“ oder was
-      stört.
-- [ ] N2872. **Großer Durchgang (1.12.2026), alles ohne PixelLab:**
-      (a) Stadtpark: Abernathys Schachbrett liegt jetzt auf der Bank am Teich, nicht mehr neben
-      ihm; er gibt einen Hinweis. Weitere Logikfehler behoben (Uhr in Cedar Creek, Clubtagebuch,
-      Post für den Kapitän, Logbuch in der Goldmine, Haraldsens Studie). (b) „Was jetzt?“ im
-      Tagebuch zeigt zwischen zwei Hauptaufgaben immer, wohin es weitergeht; nach dem Abspann
-      kommt keine „Erledigt“-Meldung mehr. (c) Sitzende sitzen mittig auf ihrem Platz der Bank,
-      nicht mehr halb daneben; nie mehr zwei auf einem Platz. (d) Neue Gebäude: kreolische
-      Holzhäuser und Läden in Port Delacroix, Starlight Motel an der Bergstraße, Lodge in
-      Crossroads, Tankstelle mit Waschanlage an der Raststätte, Vinyl Records und Gelato in der
-      Altstadt Silicon Bay, Pumpenhaus am Deich, Stadel in Summit City, Lehmbahnhof am
-      Canyonpfad. (e) Neue Gegenstände: Henriks Boot kieloben, Münzfernrohr auf dem Gipfel,
-      Pick-up in Desert Springs, Vitrinen, Fahrkartenschalter, Schilder CANTEEN und MUSEUM.
-      (f) Porträts von Calloway (mit Brille), Mae und Graham Hale passen zur Figur. (g) 31
-      kleinere Stellen (Rettungsring an der Wand, Radler mit Rad, Zaun um die Weide …). Schon
-      umgesetzt, Widerspruch genügt.
-      Nach jedem Questschritt sagt eine Figur im Dialog, wohin es als Nächstes geht, etwa Juno in
-      Riverton: Slick spielt im Parkpavillon (früher N2638.3; eine Dauerprüfung hält das fest).
-      **Antwort:** „N2872 ok“ oder was stört.
-- [ ] N2871. **Reste der Kartenprüfung (1.12.2026):** Gegenstände auf Ständen, Häusern und
-      Tischen liegen jetzt immer über ihrer Unterlage (der Kartenbau rechnete die Tiefe anders als
-      die App; 20 Karten neu). In der Hütte in Summit City sitzen Kit und Haraldsen an den
-      Clubtischen gegen zwei Clubmitglieder. In Riverton steht auf dem Vorplatz ein Podium mit
-      Mikrofon, Nova sitzt auf der Kante, Victor oder Victoria daneben. Im Steinbruch-Stollen hängen
-      drei Grubenlampen mehr. Slick sitzt tagsüber auf der Bank am Brunnen in Riverton statt im
-      übernommenen Pavillon. Wer auf einem Hocker oder Stuhl zu dir hin sitzt, sitzt etwas höher,
-      so dass Sitz und Beine des Möbels sichtbar bleiben (vorher schien die Figur zu schweben,
-      etwa Big Joe in der Kantine). Schon umgesetzt, Widerspruch genügt.
-      **Antwort:** „N2871 ok“ oder was stört.
-- [ ] N2870. **Kartenprüfung abgeschlossen für alle Orte (1.12.2026):** Nach Maple Falls, Silicon
-      Bay bis Lockport jetzt auch behoben: Cedar Creek (Uferweg, Archiv, Zuschauerin sitzt), Weg
-      nach Riverton (Mrs. Fenwick am Wegweiser, Spieler an den Klapptischen gegenüber, Tiere
-      einzeln), Pinewood (verschiedene Statisten statt vier gleicher), Kürbishof, Landstraße (Feld
-      ohne Bildrahmen), Riverton (Bahnhof auf Bahnsteig, Imbiss am Karren), Ironwood (Waren auf
-      den Marktständen, Kantine ohne doppelten Stuhl), Ghost Town bis Capital Arena (Westeingang,
-      Wege am See, Gäste in Gruppen), die Wüste (Reklametafel „are you“ statt „are yuo“, Schilder
-      von Bergladen und Bergwacht sichtbar, Nova sitzt am Tisch in der Raststätte). Tiere stehen
-      überall locker statt im Raster. Grubenlampen in den Stollen geben Licht. Schon umgesetzt,
-      Widerspruch genügt.
-      Dazu (früher N2866, erste Behebungen nach den Fotos aller 128 Karten): kein Kachelraster im
-      Waldboden, der Fluss in Riverton ist im Winter Wasser, Seerosen und Stegenden ohne helle
-      Flecken, Zuschauer in der Turnhalle nicht in den Stühlen, Laptop nicht auf den Klaviersaiten,
-      Akademie-Stühle nicht über der Wand, Boote ohne Wassersaum an Land, Pumpenhaus am Deich mit
-      Weg und Zufahrt, keine doppelten Ladenfassaden in Silicon Bay und Port Delacroix, Möwen auf
-      dem Dach, Silicon Bay Innenstadt und Hafen mild winterlich wie die Altstadt.
-      **Antwort:** „N2870 ok“ oder was stört.
-- [ ] N2869. **An Figuren vorbeigehen (30.11.2026, dein Befund):** Figuren, Statisten und Tiere
-      sperren nur noch einen flachen Streifen an ihren Füßen, wie dein Held. Du gehst dicht hinter
-      oder vor ihnen vorbei; wer weiter unten steht, wird davor gezeichnet. Ausnahme „Enge“: Steht
-      eine Figur direkt vor einer Wand oder einem Tresen und ist darunter auch nichts frei, sperrt
-      sie ihre ganze Kachel, sonst käme man hinter Tresen (etwa hinter Hector im Diner). Bitte auf
-      dem Gehweg in Maple Falls hinter einer Figur vorbeigehen und im Diner prüfen, dass du nicht
-      hinter den Tresen kommst. Schon umgesetzt, Widerspruch genügt.
-      Bleibst du irgendwo an Statisten oder Tieren hängen (früher Teil von N2637)?
-      **Antwort:** „N2869 ok“ oder was stört.
-- [ ] N2868. **Gartentore in der Birch Lane (30.11.2026, dein Befund):** Neues geschlossenes Tor
-      aus den Latten des Zauns; das offene ist daraus abgeleitet, jeder Flügel genau halb so breit
-      wie die Öffnung (sie überlappen geschlossen nicht mehr). Geschlossen: vor Lilys Haus und vor
-      den Martínez (dort führte die Lücke nur vor die gesperrte Veranda). Offen: vor deinem Haus,
-      am Weg nach Süden und am Spielplatz. In Cedar Creek stehen die Häuser ohne Zaun und Tor;
-      falls du dort bestimmte Häuser meintest, nenn sie bitte. Schon umgesetzt, Widerspruch
-      genügt.
-      Die Tore schließen ohne Lücke an den Zaun an, so fein wie der Zaun (früher Teil von N2858).
-      **Antwort:** „N2868 ok“ oder was stört.
-- [ ] N2867. **Mama mit offenem Haar (30.11.2026, dein Befund):** Alle sechs Porträts von Mama
-      zeigen jetzt das offene, schulterlange Haar mit Seitenscheitel wie die Spielfigur und das
-      Bild bei „Wo hast du das her?“, gleiche Strickjacke, gleiches Gesicht (neu erzeugt, von mir
-      am vergrößerten Bild geprüft). Im Roman heißt es jetzt „einen Stift hinter dem Ohr“ statt
-      „Haare mit einem Stift hochgesteckt“. Bitte ein Gespräch mit Mama ansehen.
-      **Antwort:** „N2867 ok“ oder was stört.
-- [ ] N2865. **Parkbank und alle Sperren von unten (30.11.2026, dein Befund):** Der Held stößt
-      jetzt nur noch mit den Füßen an, nicht mehr mit der Brust. An der Bank in Maple Falls stehen
-      seine Füße 4 px unter den Bankfüßen (vorher 14), der Oberkörper ragt über die Bank und wird
-      davor gezeichnet. Gleich an Hauswänden, Zäunen, Theken. Gassen und Durchgänge bleiben so
-      breit wie vorher; durch schmale Ritzen kommt er weiterhin nicht. Bitte im Park von unten an
-      die Bank laufen, dazu an einer Hauswand und einem Zaun. Schon umgesetzt, Widerspruch genügt.
-      Dazu (früher N2860): Bei verkleinerten Möbeln (Bänke, Picknicktische, Kohlköpfe …) lag die
-      Sperre bis 8 px unter den sichtbaren Füßen; 171 Stellen in allen Akten sind frei. Von unten an
-      eine Parkbank: Du kommst bis an die Füße, „Ausruhen“ erscheint.
-      **Antwort:** „N2865 ok“ oder was stört.
 - [ ] N2864. **Knöpfe oben links, schönerer Sonnenstand (30.11.2026, dein Wunsch):** Menü ☰,
       Tagebuch 📖 und der Sonnenstand stehen jetzt in einer Reihe oben links, hoch und quer;
       die Münzen allein oben rechts. Joystick und Aktionsknopf sitzen dadurch etwas tiefer (falls
@@ -766,147 +694,6 @@ app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen.
       quer mit dem Daumen gut treffen, sind sie groß genug und liegen sie nicht in der runden Ecke
       des iPhones? Antwort auch „heller“ oder „dunkler“ zum Licht.
       **Antwort:** „N2864 ok“ oder was stört.
-- [ ] N2863. **Cedar Creek, deine drei Befunde (30.11.2026):**
-      · Sternennacht: „Laut antworten kannst du ihm nicht, nicht vor den anderen. In Gedanken
-      schon.“ Neue Gedankenwahl „Ich kenne deinen Namen. Das ist schon einer.“, Ambrose: „Ein
-      Kind auf einer Decke kennt ihn. Vielleicht genügt das.“
-      · Nach den Sternen kein Sprung mehr: Decke einrollen, Mrs. Okafor schließt die Bibliothek
-      auf, du gehst mit Juno sichtbar hinüber, dann erst der Lesesaal.
-      · Nach der Clubnadel sagt Juno: „Der Bus fährt erst um sieben. Bis dahin warten wir am
-      Steg.“ Aufgabe: „Bis der Bus am Abend fährt: mit Juno am Steg warten.“ Am Steg beginnt die
-      Szene von selbst, sobald du in die Nähe kommst (kein Suchen, kein Antippen); Ambrose wartet
-      am Geländer, du kannst sofort hin oder erst noch etwas anderes tun. Die Szene stellt die Uhr
-      auf Abend („Ihr bleibt am Bach, bis der Nachmittag vergeht …“).
-      **Antwort:** „N2863 ok“ oder was noch nicht stimmt.
-- [ ] N2858. **Deine Befunde vom 29.11.2026 (Bilder):** Bitte nachsehen, ob es jetzt passt:
-      · Kühe und Pferde stehen in ihren Gattern, nicht auf dem Zaun; Tiere laufen nicht mehr durch
-      Zäune. Enten schwimmen nicht mehr über Boote, Stege und Bojen.
-      · Vorführung (kleines Brett): ◀ ▶ sind ganz zu sehen, „Weiter“ hat wieder seinen Rahmen.
-      · „Rubinsteins Unsterbliche, Lodz 1907“ statt „Łódź“.
-      · Zettel an der Haltestelle und andere Dinge: Knopf „Ansehen“ statt „Sprechen“.
-      · Mrs. Calloways Veranda liegt an ihrem Haus gegenüber (blaues Haus), mit kurzem Plattenweg.
-      · Ambrose nach der ersten Partie: „Du hast hingesehen, bevor du gezogen hast“ statt
-      „zweimal gefragt“.
-      **Antwort:** „N2858 ok“ oder der Punkt, der noch nicht passt.
-- [ ] N2856. **Tagebuch als Buch mit Lesezeichen (29.11.2026):** Das Tagebuch ist kein langes
-      Textfenster mehr, sondern ein Buch mit Ledereinband und Papierseite (schwache Maserung).
-      Oben ragen acht Lesezeichen mit Symbol heraus: Aufgaben (Haken), Geschichte (Buch), Clubs
-      (Nadel), Karten, Gegner (Springer), Funde (Lupe), Notizen (Stift), Partien (Brett). Antippen
-      schlägt die Seite auf; Uhrzeit und Münzen stehen immer oben, nur die Seite rollt. Links hält
-      eine Ringbindung Papier und Einband zusammen. Beim
-      nächsten Öffnen ist die zuletzt gewählte Seite wieder da. Passen Symbole, Farben und
-      Aufteilung? Fehlt dir eine Kategorie oder gehört etwas woandershin?
-      **Antwort:** „N2856 ok“ oder was du anders möchtest.
-- [ ] N2850. **Porträts für alle, die sprechen (29.11.2026):** Jede Person mit eigenem Text hat
-      jetzt ein Porträt im Gemini-Stil (67 Figuren), dazu jeder Statistentyp (26 Porträts, etwa
-      Angler, Gärtnerin, Kind). Bitte beim Durchspielen achten: Kommt irgendwo noch das graue
-      Ersatzbild? Passt das Porträt zur Figur auf der Karte (Haar, Kleidung, Hautton; besonders
-      Earl und Mr. Ngata)?
-      Dazu (früher N2729): Auch nach einer Partie (etwa gegen Victor) zeigen Ambrose und alle
-      Sprecher ihr Porträt; vorher fehlte es, wenn das Spiel nach der Partie eine neue Version
-      nachlud.
-      **Antwort:** „N2850 ok“ oder Name der Figur mit dem falschen oder fehlenden Porträt.
-- [ ] N2851. **Dialoge passen zum Ort im Tagesablauf (29.11.2026):** Wer nach Tagesablauf
-      unterwegs ist (Mr. Dunmore auf der Bank am Fluss statt in der Werkstatt, die Zwillinge,
-      Nia und 36 weitere Personen), sagt jetzt eine eigene Fassung, die zu diesem Ort und zur
-      Tageszeit passt (kein „Guten Morgen“ am Abend, keine Drechselbank auf der Parkbank). Bitte
-      Personen zu verschiedenen Uhrzeiten ansprechen: Passt, was sie sagen, zu dem, wo sie
-      gerade stehen oder sitzen?
-      Dazu (früher N2690): Mit „Warten“ zu Abend und Nacht: Coach Delgado sitzt abends im Park,
-      nachts im Diner; Big Joe abends auf der Bank vor der Kantine; Kinder sind nachts zu Hause;
-      Mags ist im Diner immer da. Wer für den nächsten Schritt einer Aufgabe gebraucht wird, steht
-      immer an seinem Platz.
-      **Antwort:** „N2851 ok“ oder Person, Uhrzeit und Ort, an dem es nicht passt.
-- [ ] N2852. **Victor (oder Victoria) an der Haltestelle in Cedar Creek (29.11.2026):** Der Rivale
-      steht jetzt an der Bushaltestelle unter dem Plakat, so wie sein Dialog es erzählt; in
-      Maple Falls wartet Juno an der Haltestelle. Stimmt das Bild mit dem Text?
-      Er hält das Tablet in beiden Händen, und der Text sagt „steht“ (früher Teil von N2716).
-      **Antwort:** „N2852 ok“ oder was nicht passt.
-- [ ] N2853. **Tessa läuft vorbei, Juno nur einmal (29.11.2026):** Tessa, die Läuferin, steht
-      nicht mehr herum und springt nicht mehr weg: Sie kommt ins Bild gelaufen, wenn du in ihre
-      Nähe kommst, spricht dich an und läuft zum Kartenrand weiter; du kannst gleich weitergehen.
-      Juno ist beim Kartenwechsel am Ortsschild nicht mehr kurz doppelt zu sehen, sie geht als
-      Begleiterin mit.
-      Rennt Tessa sichtbar (früher Teil von N2677)?
-      **Antwort:** „N2853 ok“ oder was bei Tessa oder Juno noch springt.
-- [ ] N2637. **Was überall gilt (Spielhilfe, Teil 1):** Die Hinweise je Akt stehen jetzt in den
-      Abschnitten Akt 1 bis Akt 4 darunter (N2654 bis N2658).
-      · Karte dreifach, Figuren zweifach vergrößert: Figuren kleiner und schärfer. Alle Türen haben
-      Figurgröße (nur das Diner in Maple Falls ist etwas niedrig). Passt die Figur überall durch?
-      · Innenräume sind so groß wie ihr Haus außen (Garage, Hütte, Wohnwagen, Bibliothek, Akademie,
-      Museum, Turnhalle). Wirkt ein Raum zu groß oder zu eng?
-      · Nach einer Partie genügt ein Schritt in den Ausgang. Meldungen wie „Neu im Tagebuch“ kommen
-      erst nach dem Dialog, nacheinander.
-      · Alle Dialoge sind geprüft und lektoriert (über 300 Stellen: erste Treffen, Reihenfolge,
-      Rückbezüge, Ausgänge). Nach dem Abschied spricht Ambrose nicht mehr.
-      · Fünf Straßenbegegnungen sind kurze Partien statt ganzer: ein erzählter Einstieg über dem
-      Brett, dann ein Endspiel oder „Vorteil herausarbeiten in N Zügen“.
-      · Bei allen drei Wegsperren (Akt 2 bis 4): Nach dem dritten Fehlversuch lassen sie dich
-      durch, Abbruch zählt nicht. Ist dir eine zu schwer, sag welche: Dann senkt Claude zuerst die
-      Stärke, nicht die Versuche.
-      **Rückmeldung:** „N2637 ok“ oder eine Notiz, etwa „N2637: hänge im Museum fest“.
-- [ ] N2641. **Zielpfeil nur auf Wunsch:** Ohne Zutun erscheint kein Pfeil. Im Tagebuch steht vor
-      jeder laufenden Aufgabe mit Ziel ein kleines goldenes Dreieck. Antippen zeigt den Pfeil zum
-      Ziel (etwa zu Mama), nochmal antippen blendet ihn aus. Geht die Aufgabe einen Schritt
-      weiter, wandert der Pfeil mit; ist sie erledigt, verschwindet er. Der Fehler mit dem Pfeil
-      auf dem Spiegel ist behoben. Entscheidung von mittel-2 (Pfeil wandert mit), Widerspruch
-      genügt.
-      **Rückmeldung:** „N2641 ok“ oder eine Notiz.
-- [ ] N2643. **Bildausschnitt und Blitzwertung:** Auf großen Karten eilt der Ausschnitt beim Laufen
-      etwas voraus und gleitet beim Stehenbleiben zurück, jetzt ohne Ruckeln (vorher Sprünge von
-      drei Bildschirmpixeln). Wirkt es noch unruhig, schalte ich das Vorauseilen ganz ab. Eine
-      Partie mit Zeitwahl, die du durchrauschst oder als Blitz spielst, zählt im Spiel nur halb
-      (Niederlage gegen Clubchef 1 kostet 3 statt 4½ Punkte). Ambrose sagt dir ab dem 10. Zug
-      höchstens zweimal je Partie, wenn du viel zu schnell oder zu langsam spielst (erst nach der
-      ersten Clubnadel).
-      **Rückmeldung:** „N2643 ok“ oder „N2643: Kamera lieber fest“.
-- [ ] N2646. **Was in der Nacht zum 20.11. dazukam (nebenbei, mit Akt):** 1. Akt 1: Die Haustür öffnet erst nach der ersten Nacht (vorher hieß es draußen „Guten
-      Morgen“). 2. Überall: Rund 95 Textstellen im Lektorat geglättet: keine Namen vor der ersten Begegnung,
-      keine doppelten Vorstellungen, Zeit und Ort stimmig (etwa Mira, Lin, Turnierleiterin),
-      Henri siezt nicht mehr. 3. Überall: Nach verlorenem Clubkampf sagt auch Ambrose etwas; nach einer Revanche reagiert
-      der Clubchef auf den Ausgang; ein Remis in kurzen Partien zählt nicht mehr als Sieg (Sol
-      gab nach Remis die Karte „Kühler Kopf“). 4. Akt 4: Neuladen mitten im Abschied von Ambrose: Der Abschied beginnt von vorn, der Abspann
-      kommt (vorher war das Spielende verloren). 5. Akt 3: Henris Werkstatt: Zugerraten der Unsterblichen Partie nur bis Zug 11. Im eröffneten
-      Musikhaus sprechen Remy, Lou und Henri nicht mehr von der kommenden Eröffnung. 6. Akt 4: Nach Crossroads nennt Juno das Pinewood Camp. 7. Ton im Speicher höchstens 160 MB (vorher wuchs er über lange Sitzungen bis 4 GB, am Handy
-      hätte das den Tab beendet). 8. Quer: Umwandlungsauswahl in Kits Runde im Bild, Deckwahl ohne verdeckte Knöpfe. 9. Mit der Tastatur: Leertaste geht in allen Fenstern, Umwandlung hat den Fokus auf der Dame
-      (das gilt auch in der App).
-      **Rückmeldung:** „N2646 ok“ oder Nummer mit Notiz.
-- [ ] N2650. **Münzen nur, wenn sich etwas ändert:** Oben läuft nicht mehr dauernd „0 Münzen“ mit.
-      Die Anzeige erscheint nur, wenn sich die Zahl ändert, zählt beim Bekommen hoch und beim
-      Ausgeben herunter und blendet nach drei Sekunden aus. Im Laden bleibt sie stehen, solange du
-      einkaufst. Wie viele Münzen du hast, steht oben im Tagebuch unter dem Titel. Zum Ausprobieren:
-      die Münzkiste am Flussweg, dann ein Einkauf bei Pops.
-      **Rückmeldung:** „N2650 ok“ oder eine Notiz.
-- [ ] N2651. **Willkommen zurück nach einer Pause:** Spielst du nach mehr als einem Tag weiter,
-      kommt einmal je Sitzung „Willkommen zurück!“ mit der Aufgabe und ihrem nächsten Schritt (die
-      verfolgte Quest, sonst die zuletzt angenommene Hauptquest). Am Anfang von Akt 2 nennt Juno in
-      Riverton jetzt die Nadeln. Prüfen kannst du es, wenn du ohnehin einen Tag Pause machst.
-      **Rückmeldung:** „N2651 ok“ oder eine Notiz.
-- [ ] N2652. **„Was bisher geschah“ im Tagebuch:** Ein eigener Abschnitt im Tagebuch fasst jeden
-      abgeschlossenen Akt in zwei, drei Sätzen zusammen und erzählt den laufenden Akt Satz für
-      Satz nach den erledigten Hauptquests, in der Stimme des Tagebuchs („ich“) und nur mit dem,
-      was du schon gespielt hast. Ein Akt gilt erst mit seiner letzten Hauptquest als
-      abgeschlossen. Liest es sich richtig, verrät es nichts zu früh?
-      **Rückmeldung:** „N2652 ok“ oder Akt und Notiz.
-- [ ] N2713. **Hauptfiguren sprechen dich an (25.11.2026):** Nach der ersten Nacht auf dem
-      Dachboden zur Bushaltestelle in der Straße von Maple Falls gehen und auf der Straße an Juno
-      vorbeilaufen, ohne sie anzutippen. Erwartet: Der Held bleibt stehen, über Juno erscheint kurz
-      ein „!“, sie kommt zu ihm, beide schauen sich an, und ihr Gespräch beginnt von selbst („Ein
-      Mädchen mit zwei Zöpfen kommt von der Bushaltestelle auf dich zu …“). Danach im selben
-      Abschnitt der Geschichte noch einmal vorbeigehen: Sie spricht nicht noch einmal an. Statisten
-      und Figuren aus Nebenaufgaben sprechen nie von selbst an. Fühlt es sich zu aufdringlich oder
-      zu selten an? Hoch und quer.
-      **Antwort:** „N2713 ok“ oder was stört.
-- [ ] N2680. **Figuren schauen dich an:** Eine Figur von der Seite ansprechen (etwa Mama im
-      Wohnzimmer von links): Sie dreht sich zum Helden und schaut etwa eine Sekunde nach dem Gespräch
-      wieder wie vorher. In Gesprächen mit mehreren schaut, wer gerade spricht. Statisten schauen
-      den Helden an, solange er still vor ihnen steht, und gehen danach weiter. Sitzende
-      Schachspieler bleiben zum Brett gewandt.
-      Stehende schauen zum Tresen, Brett oder Gesprächspartner (früher Teil von N2637).
-- [ ] N2677. **Figuren rennen in der Geschichte:** Arena-Finale nach Sieg oder Niederlage: Victor
-      rennt durch den Mittelgang zum Ausgang, Juno rennt zum Helden. Hochebene: Kira kommt beim
-      Falken-Geschenk von links herangerannt. Vor der Arena rennen zwei Kinder zwischen den
-      Fahnenmasten. Bis deine Rennbilder da sind, laufen die Gehbilder schneller.
 - [ ] N2726. **Warten und Schlafen mit Zeitraffer (25.11.2026):** Im Menü „Warten …“ bis Nacht
       wählen, an einer Bank „Ausruhen“ und im eigenen Bett „Schlafen“. Gut zwei Sekunden lang zieht
       die Sonne über einen Bogen über dem Horizont, der Himmel wird golden, rot, dann dunkel, der
@@ -920,25 +707,89 @@ app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen.
       Läden und im Tagebuch steht die Uhr. Wo die Geschichte „Am Abend …“ oder „Nacht.“ erzählt,
       springt die Uhr dorthin.
       **Antwort:** „N2726 ok“ oder was zu schnell, zu langsam oder unschön ist.
-- [ ] N2737. **Deine Lieferung vom 26.11. ist eingebaut:** Das Testteam sind jetzt Zoe (mit
-      Weste), Imani und Benji mit eigenen Figuren statt drei gleicher Statisten. Nia, Kira, Theo,
-      Victor und Ezra halten, was ihr Dialog erzählt (Buch, Brett, Laptop, Schachuhr). Alle
-      sitzenden Figuren haben ein Sitzbild, keine steht mehr neben ihrem Stuhl. Neue Porträts:
-      Zoe mit Weste, Kellner im Kaffeehaus London, Ward, Slick, Big Joe, Nova, Mira, Dr. Lin.
-      Bitte das Testteam in Ironwood und an der Landstraße ansehen und ein Gespräch mit Ward
-      oder Nova führen.
-      Dazu (früher N2678): Der Held liegt nachts im Bett, Kopf zum Kissen; Juno, Lily, Mira und Nova sitzen im Schneidersitz am Boden.
-      **Antwort:** „N2737 ok“ oder Figur und was nicht passt.
-- [ ] N2698. **Nachlieferung 23.11. im Spiel:** Die Drohne schwebt, der Saugroboter fährt (eigenes
-      Tier, Silicon-Bay-Akademie und Altstadt, etwa 8 × 8 Pixel), der Waschbär läuft auf vier Beinen,
-      Owen (deine Lieferung vom Abend, mit Sitzen) und der Bauer sind neu.
-      Dazu (früher N2693): Alle 134 Figuren und die Statisten sind PixelLab-Figuren, je mit dem passendsten Zustand zum Stehen (Abe mit Teleskop, der Bläser mit Posaune, Celeste mit Skateboard); Übersicht im privaten Repository unter figurenprobe/index.html. Passt die Wahl?
-- [ ] N2694. **Figurengrößen:** Jugendliche (Held, Heldin, Juno, Victor, Victoria …) sind auf etwa
-      27,5 Pixel verkleinert, damit Erwachsene sichtbar größer sind; zwölf kleine Erwachsene (Big
-      Joe, Darlene, Dr. Lin, Slick …) leicht vergrößert, Kinder bleiben. Stimmen die Größen
-      nebeneinander, etwa im Clubraum und in der Kantine? Neue Spielstände beginnen jetzt um 8 Uhr
-      (vorher 6), weil Kinder erst ab 7 Uhr draußen sind.
-      Dazu (früher N2666): Innen sind die Figuren um ein Drittel größer, die Möbel unverändert. Passen sie neben Stühlen, Tischen und Theken, sind die Gesichter scharf genug, und passen außen die kleineren Bänke und Picknicktische (Park zu Abernathy, Cedar Creek zu Kettering)?
+- [ ] N2643. **Bildausschnitt und Blitzwertung:** Auf großen Karten eilt der Ausschnitt beim Laufen
+      etwas voraus und gleitet beim Stehenbleiben zurück, jetzt ohne Ruckeln (vorher Sprünge von
+      drei Bildschirmpixeln). Wirkt es noch unruhig, schalte ich das Vorauseilen ganz ab. Eine
+      Partie mit Zeitwahl, die du durchrauschst oder als Blitz spielst, zählt im Spiel nur halb
+      (Niederlage gegen Clubchef 1 kostet 3 statt 4½ Punkte). Ambrose sagt dir ab dem 10. Zug
+      höchstens zweimal je Partie, wenn du viel zu schnell oder zu langsam spielst (erst nach der
+      ersten Clubnadel).
+      **Rückmeldung:** „N2643 ok“ oder „N2643: Kamera lieber fest“.
+- [ ] N2651. **Willkommen zurück nach einer Pause:** Spielst du nach mehr als einem Tag weiter,
+      kommt einmal je Sitzung „Willkommen zurück!“ mit der Aufgabe und ihrem nächsten Schritt (die
+      verfolgte Quest, sonst die zuletzt angenommene Hauptquest). Am Anfang von Akt 2 nennt Juno in
+      Riverton jetzt die Nadeln. Prüfen kannst du es, wenn du ohnehin einen Tag Pause machst.
+      **Rückmeldung:** „N2651 ok“ oder eine Notiz.
+- [ ] N2856. **Tagebuch als Buch mit Lesezeichen, „Was bisher geschah“ (29.11.2026; früher
+      N2652):** Das Tagebuch ist kein langes Textfenster mehr, sondern ein Buch mit Ledereinband
+      und Papierseite (schwache Maserung). Oben ragen acht Lesezeichen mit Symbol heraus: Aufgaben
+      (Haken), Geschichte (Buch), Clubs (Nadel), Karten, Gegner (Springer), Funde (Lupe), Notizen
+      (Stift), Partien (Brett). Antippen schlägt die Seite auf; Uhrzeit und Münzen stehen immer
+      oben, nur die Seite rollt. Links hält eine Ringbindung Papier und Einband zusammen. Beim
+      nächsten Öffnen ist die zuletzt gewählte Seite wieder da. Passen Symbole, Farben und
+      Aufteilung? Fehlt dir eine Kategorie oder gehört etwas woandershin? Unter „Geschichte“
+      („Was bisher geschah“) fasst das Tagebuch jeden abgeschlossenen Akt in zwei, drei Sätzen
+      zusammen und erzählt den laufenden Akt Satz für Satz nach den erledigten Hauptquests, in
+      der Stimme des Tagebuchs („ich“) und nur mit dem, was du schon gespielt hast; ein Akt gilt
+      erst mit seiner letzten Hauptquest als abgeschlossen. Liest es sich richtig, verrät es
+      nichts zu früh?
+      **Antwort:** „N2856 ok“ oder was du anders möchtest.
+- [ ] N2858. **Deine Befunde vom 25. und 29.11.2026 (Bilder; früher N2724, Teile von N2714 und
+      N2718):** Bitte nachsehen, ob es jetzt passt:
+      · Kühe und Pferde stehen in ihren Gattern, nicht auf dem Zaun; Tiere laufen nicht mehr durch
+      Zäune. Enten schwimmen nicht mehr über Boote, Stege und Bojen und bleiben im Parkteich.
+      · Maple Falls, Bushaltestelle: Keine Taube steht auf Juno; sitzende Tauben halten dich auf
+      und lassen sich verscheuchen. Auf Bänken und an Figuren sitzen keine Tiere auf dem Schoß.
+      Gullys liegen am Bordstein, nicht unter der gelben Linie.
+      · Vorführung (kleines Brett): ◀ ▶ sind ganz zu sehen, hell (creme mit goldenem Rand und
+      dunkler Schrift) und auch auf dunklem Grund gut zu erkennen; „Weiter“ hat wieder seinen
+      Rahmen.
+      · „Rubinsteins Unsterbliche, Lodz 1907“ statt „Łódź“.
+      · Zettel an der Haltestelle und andere Dinge: Knopf „Ansehen“ statt „Sprechen“.
+      · Mrs. Calloways Veranda liegt an ihrem Haus gegenüber (blaues Haus), mit kurzem Plattenweg.
+      · Ambrose nach der ersten Partie: „Du hast hingesehen, bevor du gezogen hast“ statt
+      „zweimal gefragt“.
+      **Antwort:** „N2858 ok“ oder der Punkt, der noch nicht passt.
+- [ ] N2867. **Porträts für alle, die sprechen, Mama mit offenem Haar (29. und 30.11.2026;
+      früher N2850 und Teil von N2885):** Jede Person mit eigenem Text hat ein Porträt im
+      Gemini-Stil (67 Figuren), dazu jeder Statistentyp (26 Porträts, etwa Angler, Gärtnerin,
+      Kind) und die sechs neuen Statisten (Bademeister, Anglerin, Hofhelfer, Holzfäller,
+      Radlerin, Radler), je mit sechs Stimmungen. Auch nach einer Partie (etwa gegen Victor)
+      zeigen Ambrose und alle Sprecher ihr Porträt; vorher fehlte es, wenn das Spiel nach der
+      Partie eine neue Version nachlud. Alle sechs Porträts von Mama zeigen das offene,
+      schulterlange Haar mit Seitenscheitel wie die Spielfigur und das Bild bei „Wo hast du das
+      her?“, gleiche Strickjacke, gleiches Gesicht; im Roman heißt es jetzt „einen Stift hinter dem
+      Ohr“. Bitte beim Durchspielen achten: Kommt irgendwo noch das graue Ersatzbild? Passt das
+      Porträt zur Figur auf der Karte (Haar, Kleidung, Hautton; besonders Earl, Mr. Ngata und
+      Mama)?
+      **Antwort:** „N2867 ok“ oder Name der Figur mit dem falschen oder fehlenden Porträt.
+- [ ] N2737. **Figuren: Größen, Zustände, Sitzen (23. bis 26.11.2026; früher N2694, N2698, Teile
+      von N2637 und N2718):** (1) Deine Lieferung vom 26.11.: Das Testteam sind Zoe (mit Weste),
+      Imani und Benji mit eigenen Figuren statt drei gleicher Statisten. Nia, Kira, Theo, Victor
+      und Ezra halten, was ihr Dialog erzählt (Buch, Brett, Laptop, Schachuhr). Alle sitzenden
+      Figuren haben ein Sitzbild, keine steht mehr neben ihrem Stuhl. Neue Porträts: Zoe mit
+      Weste, Kellner im Kaffeehaus London, Ward, Slick, Big Joe, Nova, Mira, Dr. Lin. Der Held
+      liegt nachts im Bett, Kopf zum Kissen; Juno, Lily, Mira und Nova sitzen im Schneidersitz am
+      Boden. Bitte das Testteam in Ironwood und an der Landstraße ansehen. (2) Größen: Jugendliche
+      (Held, Heldin, Juno, Victor, Victoria …) sind auf etwa 27,5 Pixel verkleinert, damit
+      Erwachsene sichtbar größer sind; zwölf kleine Erwachsene (Big Joe, Darlene, Dr. Lin, Slick
+      …) leicht vergrößert, Kinder bleiben. Innen sind die Figuren um ein Drittel größer, die
+      Möbel unverändert. Alle Türen haben Figurgröße (nur das Diner in Maple Falls ist etwas
+      niedrig), Innenräume sind so groß wie ihr Haus außen. Stimmen die Größen nebeneinander (etwa
+      im Clubraum und in der Kantine), passen die Figuren neben Stühlen, Tischen und Theken, und
+      wirkt ein Raum zu groß oder zu eng? (3) Alle 134 Figuren und die Statisten sind
+      PixelLab-Figuren, je im passendsten Zustand zum Stehen (Abe mit Teleskop, der Bläser mit
+      Posaune, Celeste mit Skateboard); die Drohne schwebt, der Saugroboter fährt (Silicon-Bay-
+      Akademie und Altstadt), Owen und der Bauer sind neu. Übersicht im privaten Repository unter
+      figurenprobe/index.html. Passt die Wahl? (4) Sitzen, wo der Text es sagt: Park abends
+      (Coach, Lily, Calloway und Owen vor der Lehne, Jo auf der Bank an der Hauswand schaut von der
+      Lehne weg, Abernathy tagsüber auf der Schachbank), Riverton (Mrs. Albescu auf einem
+      Klapphocker vor der Werkstatt), Bibliothek Cedar Creek (Jonah und Dex am Brett, Ivy am
+      Nachbartisch), Kantine Ironwood (Mama beim Clubkampf, nach dem Kauf auch Big Joe), Wards
+      Hütte (Ohrensessel am Feuer), Akademie (Theo am Bildschirmtisch), Arena (Juno in der Pause
+      nach Runde 2 am Boden), dazu Victor, Nova, Kade, Lin, Haraldsen, Kit und der Wanderer.
+      Sieht das natürlich aus, lassen sich alle ansprechen?
+      **Antwort:** „N2737 ok“ oder Unterpunkt, Figur und was nicht passt.
 - [ ] N2701. **Tiere im Spiel (Nacht 23./24.11. geprüft):** Alle 61 Arten wurden an ihren Stellen im
       Spiel fotografiert. Eidechse, Murmeltier, Bisons und ein Hund standen in Kakteen oder auf
       gesperrten Feldern und sind versetzt. Sehr kleine Tiere (Maus, Spatz, Specht, Libelle, Krebs)
@@ -951,28 +802,61 @@ app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen.
       Bäumen). Behoben: Die Tageszeit ging beim Neuladen verloren (immer wieder erster Morgen);
       bitte einmal am Abend neu laden, die Uhrzeit bleibt.
       Dazu (früher N2695): Die PixelLab-Tiere stehen in ihrem passenden Zustand (Vierbeiner auf allen vieren, Präriehund und Murmeltier aufrecht, Katze schläft), Schwimmer mit Wellen in unserer Wasserfarbe (im Bayou Moorfarbe); Übersicht im privaten Repository unter tierprobe/index.html.
-- [ ] N2739. **Neue Gemini-Bilder (26.11.2026, erstmals über die Schnittstelle):** Im Gespräch
-      zeigen Wren, Ike, der Fährmann, Gideon, die Bläserin, Odile, Dot und die Turnierleiterin
-      jetzt echte Porträts mit Mienen. In der Raststätte (Akt 4) erscheint bei Novas erstem
-      echten Lächeln ein großes Bild. Am Weg Pinewood–Ghost Town zeigen Typenschild Z-1, lose
-      Seite und Metallbauer ein Fundbild. Auf den Karten: offene Eisentore an den Pforten in Maple
-      Falls, helle Lattentore am Weg Riverton–Ironwood, das Schleusentor in Lockport von der
-      Seite, ein Rolltor innen in der Garage von Desert Springs, ein grauer Stolleneingang im
-      Steinbruch, ein verstaubtes Regal im Laden von Ghost Town, eine Waage mit Kürbis auf dem
-      Kürbishof, Wegweiser ohne Grasfuß auf Sand und Erde. Rasthaus und Flachdach im Schnee (B22,
-      K17) sind zurückgezogen: Die Raststätte liegt im milden Winter ohne Schnee (Widerspruch
-      genügt). Passt alles, und lassen sich die Pforten durchgehen?
-      **Antwort:** „N2739 ok“ oder Notiz je Bild.
-- [ ] N2741. **Weitere Gemini-Bilder auf den Karten (27.11.2026):** Pinewood: vier der acht
-      Hütten sind neu (zwei mit Veranda und Bank, zwei mit roter Tür und Steinkamin). Capital
-      Innenstadt: ein dunkles Backsteinhaus mit grauer Markise, streng von vorn, ohne Schrift.
-      Park Maple Falls: das Wartehäuschen von hinten mit Glasrückwand und Bank. Bergstraße: ein
-      Viehgitter quer über die Straße. Seeufer: das Fährhaus mit Uhr im Giebel. Ghost Town: rote
-      Steine und Kieshaufen ohne Grasbüschel. Goldmine: die Goldader als Teil der Stollenwand.
-      Laden in Ghost Town: das Fenster ist vernagelt. Nicht eingebaut (Widerspruch genügt): die
-      neue Kegelbahn (zeigt modernes Bowling mit zehn Kegeln), der Bildschirmtisch (zu klein
-      gezeichnet), die Kellertreppe (muss zur Treppe im Archiv passen).
-      **Antwort:** „N2741 ok“ oder Ort und was nicht passt.
+- [ ] N2876. **Bots der Schach-App in der Welt (1. und 2.12.2026, 0.3.70 bis 0.3.74; früher N2875
+      und N2885):** Die 24 Bots der Gruppen 1 bis 3 stehen draußen und spielen mit ihrer festen
+      Stärke aus der App (keine Anpassung an dich, Farbe zufällig, ohne Karten). Wo: Maple Falls
+      (Birch Lane: Tom, Herr Wolff; Park: Oma Erna, Luis, Henry), Cedar Creek (Frau Schulz, Marie,
+      Lotte, Moritz, Felix), Landstraße (Clara), Flussweg (Ronja), Kürbishof (Onkel Bernd, Herr
+      Krause), Zedernwald (Rolf), Bahndamm (Lina), Riverton (Jakob, Pia, Ella, Frau Albrecht,
+      Derya), Lockport (Philipp, Svenja), Kanalweg (Yusuf). Jeder erzählt von sich und seiner
+      Schachgeschichte; Familien und Freunde erwähnen einander. Ambrose sagt vorher in seiner Art,
+      ob du ihnen gewachsen bist. Der erste Sieg je Bot bringt 5 Münzen je Gruppe. Im Tagebuch auf
+      der Gegnerseite: „Herausforderungen: n von 84“. Alle 84 Bots haben eigene PixelLab-Figur und
+      Gemini-Porträt mit sechs Stimmungen (Yusuf neu im Chibi-Stil, Luis in Kinderhöhe, Frau
+      Wagner, Herr Kühn und Bodo in allen Gehrichtungen). Namensvettern, Empfehlung für die
+      späteren Wellen: Kiki (Spaß-Bot) wird Namensvetterin von Kiki Blitz am Jahrmarkt, die
+      darüber einen Witz macht; WIM Okafor wird Nichte von Mrs. Okafor, GM Okoro Verwandter von Mr.
+      Okoro. Schon umgesetzt beziehungsweise so geplant, Widerspruch genügt. Bitte ein paar Bots
+      ansprechen und spielen: Passt jedes Porträt zur Figur?
+      **Antwort:** „N2876 ok“ oder was stört.
+- [ ] N2873. **Lektorat des Spieltexts (27.11. und 1.12.2026; früher Q27-2):** Ganz gelesen, 13
+      Logikbrüche in Akt 2 bis 4 behoben, unter anderem: Juno wartet mit deinem grünen Rad nur,
+      wenn Mrs. Albescu es dir geschenkt hat; Ambrose spricht im Wüstenzug nur, wenn der
+      Klavierdeckel offen ist; Henri reagiert anders, wenn du nach der Versöhnung zu ihm kommst;
+      der Brief im Antiquariat setzt den Postsack nicht mehr voraus; Ward lebt dreißig Jahre oben
+      (wie Haraldsens Studie); Juno sitzt in der Arena neben der Glastür; Big Joes Foto hängt in
+      seiner Garage; im Bayou ohne Gummistiefel ist von Schuhen die Rede. Schon umgesetzt,
+      Widerspruch genügt. Stichproben: In Cedar Creek zuerst zu Mrs. Okafor gehen und spielen,
+      dann zur Haltestelle: Der Coach sagt „Ihr habt schon gespielt? Ohne Pfiff?“ (man kann den
+      Clubkampf spielen, bevor das Team mit dem Bus kommt; Empfehlung: so lassen, weil eine
+      erzwungene Reihenfolge mehr Wartezeit bringt; Alternative: Mrs. Okafor wartet auf das Team).
+      Zu Hause nach dem Zettel aus Ironwood: „Sie hat Nein zu Ironwood gesagt. Nicht zum
+      Turnier.“. Am Felsbogen ohne den Postsack: „Erzähl mir von deiner Reise nach Norden.“. In der
+      Klavierwerkstatt heißen Henri und Céleste erst nach dem Kennenlernen beim Namen. Mit Rivalin
+      Victoria bei Mrs. Ward: „die Begabteste, die ich …“. Gefällt dir die Sprache?
+      **Antwort:** „N2873 ok“ oder was stört; zum Clubkampf in Cedar Creek „so lassen“ oder
+      „warten“.
+- [ ] N2872. **Großer Durchgang und kleinere Behebungen (20.11. bis 1.12.2026; früher N2646):**
+      Schon umgesetzt, Widerspruch genügt. (a) Stadtpark: Abernathys Schachbrett liegt auf der Bank
+      am Teich, nicht mehr neben ihm; er gibt einen Hinweis. Weitere Logikfehler behoben (Uhr in
+      Cedar Creek, Clubtagebuch, Post für den Kapitän, Logbuch in der Goldmine, Haraldsens
+      Studie). (b) „Was jetzt?“ im Tagebuch zeigt zwischen zwei Hauptaufgaben immer, wohin es
+      weitergeht; nach dem Abspann kommt keine „Erledigt“-Meldung mehr. (c) Sitzende sitzen
+      mittig auf ihrem Platz der Bank, nie mehr zwei auf einem Platz. (d) Neue Gebäude: kreolische
+      Holzhäuser und Läden in Port Delacroix, Starlight Motel an der Bergstraße, Lodge in
+      Crossroads, Tankstelle mit Waschanlage an der Raststätte, Vinyl Records und Gelato in der
+      Altstadt Silicon Bay, Pumpenhaus am Deich, Stadel in Summit City, Lehmbahnhof am
+      Canyonpfad. (e) Neue Gegenstände: Henriks Boot kieloben, Münzfernrohr auf dem Gipfel,
+      Pick-up in Desert Springs, Vitrinen, Fahrkartenschalter, Schilder CANTEEN und MUSEUM.
+      (f) Porträts von Calloway (mit Brille), Mae und Graham Hale passen zur Figur. (g) 31
+      kleinere Stellen (Rettungsring an der Wand, Radler mit Rad, Zaun um die Weide …). (h) Aus
+      der Nacht zum 20.11.: Neuladen mitten im Abschied von Ambrose beginnt den Abschied von vorn,
+      der Abspann kommt; in Henris Werkstatt geht das Zugerraten der Unsterblichen Partie nur bis
+      Zug 11, im eröffneten Musikhaus sprechen Remy, Lou und Henri nicht mehr von der kommenden
+      Eröffnung; der Ton belegt höchstens 160 MB Speicher (vorher wuchs er in langen Sitzungen
+      bis 4 GB, am Handy hätte das den Tab beendet); am Rechner geht die Leertaste in allen
+      Fenstern.
+      **Antwort:** „N2872 ok“ oder Buchstabe und was stört.
 - [ ] N2832. **Bretter nach Atmosphäre (28.11.2026, deine Leitidee):** Orte mit eigener Stimmung
       haben jetzt ein eigenes Brett, schon umgesetzt, Widerspruch genügt. Neu: Lockport →
       Kreidetafel (grün, Kreidewischer, Holzrahmen); Sternwarte → Sternenhimmel (Nachtblau mit
@@ -996,95 +880,63 @@ app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen.
       Turnier-Vinyl des Clubs von Maple Falls. Bitte auch eine Partie an einem Weg spielen (etwa auf
       dem ersten Weg nach Cedar Creek): Wirkt das Brett wie das Holzbrett der App?
       **Antwort:** „N2832 ok“ oder was stört.
-- [ ] N2728. **Fenster mit Weiter-Knopf (25.11.2026):** Einen Fund mit Bild aufheben (etwa auf
-      dem Weg von Maple Falls nach Cedar Creek). Das Fenster füllt jetzt fast den ganzen
-      Bildschirm, das Bild ist ganz zu sehen, darunter Text und ein goldener „Weiter“-Knopf, ohne
-      Rollen, hoch und quer. Steuerkreuz und Aktionsknopf ruhen, solange es offen ist; Tagebuch und
-      Menü bleiben unten frei. Auch Ergebnis, Belohnung, Tagebuchseite, Vorführung und
-      Gedächtnisstellung zeigen ihren Knopf immer: Ist der Text lang, rollt nur der Text, der Knopf
-      bleibt unten stehen.
-      **Antwort:** „N2728 ok“ oder Fenster und was nicht passt.
-- [ ] N2719. **Gefahrenradar (25.11.2026):** In einer Partie mit Karten die Karte „Gefahrenradar“
-      ausspielen. Rot umrandet sind jetzt nur noch eigene Figuren, die der Gegner sofort mit
-      Gewinn schlagen kann (angegriffen und nicht ausreichend gedeckt, gezählt wie in Kapitel 1),
-      dazu der König, wenn Matt droht. In den Feldern steht kein „W1“ mehr. Ein ungedeckter Turm
-      auf h1, den nichts angreift, bleibt ohne Markierung. Unter dem Brett sagt eine Zeile, was Rot
-      bedeutet, oder dass gerade nichts in Gefahr ist.
-      **Antwort:** „N2719 ok“ oder Stellung und was falsch markiert ist.
-- [ ] N2706. **Kartenwahl vor der Partie (25.11.2026):** Wähle vor einer Partie zwei oder drei
-      Karten. Die Kartenreihe bleibt in voller Höhe sichtbar, darunter steht nur die Erklärung der
-      zuletzt angetippten Karte; der Knopf „Mit N Karten spielen“ bleibt erreichbar. Hoch und quer.
-      Quer steht die Bedenkzeit ganz im Bild, nur der Inhalt rollt, „Ohne Karten spielen“ und Start stehen darunter nebeneinander, die Lupe in einer Zeile (früher N2660).
-      **Antwort:** „N2706 ok“ oder was stört.
-- [ ] N2692. **Szenenmusik mit gleichmäßiger Lautheit:** Stichproben aus allen Akten, etwa Titel,
-      Ambroses Thema, das Nachtstück, Rosies Wagen, Port Delacroix Trauer (neu mit leisem zweitem
-      Ansatz auf den langen Tönen), Nova, Abschied an der Treppe, Abspann. Klingt etwas zu platt
-      gedrückt, oder fehlt dir ein Unterschied zwischen leise und laut? „ok“ oder Notiz je Stück.
+- [ ] N2692. **Musik und Geräusche aller Akte (früher N2683, N2685, N2686, N2687 und N2691):**
+      (1) Lautheit: Stichproben aus allen Akten, etwa Titel, Ambroses Thema, das Nachtstück,
+      Rosies Wagen, Port Delacroix Trauer (neu mit leisem zweitem Ansatz auf den langen Tönen),
+      Nova, Abschied an der Treppe, Abspann. Klingt etwas zu platt gedrückt, oder fehlt dir ein
+      Unterschied zwischen leise und laut? (2) Akt 1 und 2: Maple Falls bei Tag und Nacht, das
+      Haus, der Clubraum, das Diner mit der Jukebox, die Wege nach Cedar Creek, Cedar Creek bei Tag
+      und Nacht, Riverton (Tag, Nacht, Pavillon, Schuppen), Ironwood (Tag, Nacht, Kantine, Feier),
+      die Clubkämpfe (mit jedem Sieg kommt eine Stimme dazu). Passen die Köpfe von Riverton (C Es
+      G As, G Es C) und Ironwood (F As C, Des C)? Alt gegen neu im privaten Repository:
+      hoerprobe/akt1/index.html und hoerprobe/akt2/index.html. (3) Akt 3: Silicon Bay (Tag,
+      Nacht, Akademie), Port Delacroix (Tag, Nacht, drinnen), Fähre, Desert Springs (Tag, Nacht,
+      drinnen), Wüstenzug, Busfahrt, die beiden Clubkämpfe. Erkennst du in Port Delacroix Miss
+      Odiles Lied und in Desert Springs Miras reine Quarte? Alt gegen neu: hoerprobe/akt3. (4) Akt
+      4: Summit City (Tag, Nacht, Wards Hütte), Hochebene (Tag, Nacht), Fahrt zur Hochebene,
+      Pinewood, Staubstraße, Seeufer, Herbst, Arena, Clubkampf gegen Ward und das Turnier (mit
+      jedem Sieg eine Stimme mehr). Crossroads, Lagerfeuer und der Abspann zitieren die neuen
+      Köpfe aller Orte: Erkennst du sie wieder? Alt gegen neu: hoerprobe/akt4. (5) Spuren: In
+      Maple Falls drei Minuten stehen bleiben: Nach zwei bis drei Durchgängen spielt eine Runde
+      nur die Begleitung, gleich laut, dann wieder mit Melodie. Im Diner an die Jukebox gehen: die
+      dritte Spur wird lauter. Unter Dialogzeilen ist die Musik etwas leiser, Innenräume spielen
+      2 dB leiser als draußen. (6) Räumliche Geräusche: Im Park von Maple Falls vom Eingang zum
+      Wasserfall gehen: Das Rauschen ist am Eingang leise (deutlich unter der Musik) und wird zum
+      Wasserfall hin gleichmäßig lauter. Aus dem Diner in den Park: kurz laut, dann sinkt es nach
+      etwa 4 Sekunden weich. Ebenso am Flussweg und am Bach in Cedar Creek. Ist der Grundpegel
+      (12 dB unter der Musik) gut?
+      **Antwort:** „N2692 ok“ oder Unterpunkt und Stück mit Notiz, etwa „N2692.3: Odiles Lied
+      nicht erkannt“.
 
 ### Spiel, Akt 1: Maple Falls (Einzug, Haus, Park, Club)
 
-- [ ] N2670. **Einleitung mit Mama und Möbelwagen:** Mama geht zur Haustür, der Held folgt ihr, erst
-      dann geht es ins Wohnzimmer (kein Hineinbeamen mehr). Am Bordstein steht der Umzugswagen,
-      bis ihr im Haus angekommen seid.
-      Dazu (früher N2639): Im Tagebuch steht die Quest „Einzug an der Birch Lane“; im Wohnzimmer folgt am Abend die Ankunft mit der Kiste von Mrs. Whitlock, Mama sagt, wo die Treppe zum Dachboden ist, und bricht man die Einleitung ab, wartet Mama vor dem Haus.
+- [ ] N2904. **Maple Falls ansehen: deine Fotos, Gartentore, aufgeräumt (27.11. bis 3.12.2026,
+      0.3.87; früher N2770 und N2868):** (1) Vor einem Tier am Boden, das du verscheuchen kannst:
+      Die Schrift „Verscheuchen“ passt in den runden Knopf. (2) Küche im Whitlock-Haus: Die Spüle
+      ist ein Spülenschrank aus einem Guss, das Becken verdeckt die Schranktüren nicht mehr; die
+      Stehlampe steht links neben den gelben Sesseln. (3) Das Tuch auf dem Tisch im Wohnzimmer
+      liegt sichtbar auf dem Tisch, wenn du davor stehst, und deckt dich nicht. (4) Straße: Durch
+      das stehende Fahrrad kommst du nicht mehr hindurch. Beide Räder sind seit 0.3.88 neu von
+      Gemini gezeichnet, in doppelter Auflösung (rotes Stadtrad mit Korb, das zweite liegt
+      kopfüber auf Sattel und Lenker). (5) Gartentore in der Birch Lane (dein Befund): neues
+      geschlossenes Tor aus den Latten des Zauns, das offene daraus abgeleitet, jeder Flügel halb
+      so breit wie die Öffnung, ohne Lücke an den Zaun angeschlossen. Geschlossen vor Lilys Haus
+      und vor den Martínez, offen vor deinem Haus, am Weg nach Süden und am Spielplatz. In Cedar
+      Creek stehen die Häuser ohne Zaun und Tor; falls du dort bestimmte Häuser meintest, nenn
+      sie bitte. (6) Aufgeräumt für den ersten Eindruck: In deinem Zimmer steht am Kopfende ein
+      kleiner Nachttisch mit Lampe (die rote Kommode ist weg); auf dem Dachboden ein alter Koffer,
+      ein Spinnennetz links oben, eine Holztruhe und ein alter Karton; im Diner
+      Schachbrettfliesen und ein zweiter Tisch mit zwei Stühlen, auf seinem Flachdach Klimagerät,
+      Luke und Lüftungsrohr; im Clubraum unten dieselben Pflanzen wie oben; im Park ist das
+      Wasser am alten Steg überall gleich blau, die Seerosen haben keine Kästchen, die Bänke sind
+      echte Parkbänke mit Eisenseiten, die Laterne steht am Gehweg statt im Baum. Schon
+      umgesetzt, Widerspruch genügt.
+      **Antwort:** „N2904 ok“ oder Unterpunkt und was auffällt.
 - [ ] N2642. **Erzählungen zur richtigen Zeit:** Kommst du nach der ersten Lektion mit dem Brett
       die Treppe herunter, hält das Spiel kurz an: Die neunte Stufe knarrt, und unten sitzt Mama
       zwischen den Kartons. Das Gespräch mit ihr beginnt danach ohne die Treppe. Ebenso beim ersten
       Betreten von Darlenes Raststätte (Akt 3) und Wards Hütte (Akt 4).
       **Rückmeldung:** „N2642 ok“ oder Stellen, an denen noch etwas zur falschen Zeit erzählt wird.
-- [ ] N2714. **Häuser und Tiere (25.11.2026):** 1. In Maple Falls durch die schmale Lücke
-      zwischen den Villen laufen, dann zwischen Diner und Schule hoch: Der Held bleibt ganz
-      sichtbar, Zaunpfahl und Hauswand decken ihn nicht mehr. Hinter den Häusern verschwindet er
-      wie bisher unter dem Dach. 2. Vor dem Whitlock-Haus sitzt die Katze auf dem Gehweg: direkt
-      vor sie stellen, Knopf „Verscheuchen“, sie läuft ein paar Felder weg. Gegen sie laufen: Nach
-      etwa einer Sekunde weicht sie von selbst aus. 3. Auf Bänken und an Figuren sitzen keine Tiere
-      mehr auf dem Schoß. Fällt dir noch ein Haus auf, hinter dem der Held falsch verschwindet,
-      nenne Karte und Stelle.
-      **Antwort:** „N2714 ok“ oder was auffällt.
-- [ ] N2718. **Tiere, Gullys, Bänke (25.11.2026 abends):** 1. Maple Falls, Bushaltestelle: Keine
-      Taube steht auf Juno; sitzende Tauben halten dich auf und lassen sich verscheuchen. 2. Park:
-      Die Enten bleiben im Teich. 3. Straße: Gullys liegen am Bordstein, nicht unter der gelben
-      Linie. 4. Park abends: Coach, Lily, Calloway und Owen sitzen auf den Seitenbänken vor der
-      Lehne, nicht auf der Armlehne; Jo auf der Bank an der Hauswand schaut von der Lehne weg;
-      Abernathy sitzt tagsüber auf der Schachbank. 5. Capital Arena, Raststätte, Akademie, Hütte,
-      Seeufer: Victor, Nova, Kade, Lin, Haraldsen, Kit und der Wanderer sitzen, wo der Text es sagt.
-      Dazu (früher N2675 und Teil von N2637): Riverton außen: Mrs. Albescu sitzt vor der Werkstatt
-      auf einem Klapphocker. Cedar Creek, Bibliothek: Jonah und Dex sitzen sich am Brett gegenüber,
-      Ivy am Nachbartisch. Ironwood, Kantine: Mama sitzt beim Clubkampf auf einem Stuhl, nach dem
-      Kauf auch Big Joe. Summit City, Hütte: Ward im Ohrensessel am Feuer. Silicon Bay, Akademie:
-      Theo am Bildschirmtisch. Arena, Halle: Juno in der Pause nach Runde 2 am Boden. Dazu Carla,
-      Dash und die Akademie. Sieht das natürlich aus, lassen sich alle ansprechen?
-      **Antwort:** „N2718 ok“ oder was auffällt.
-- [ ] N2770. **Maple Falls aufgeräumt für den ersten Eindruck (27.11.2026):** (1) Küche im Whitlock-
-      Haus: In der rechten Arbeitsplatte sitzt ein Spülbecken; die Stehlampe steht links neben den
-      gelben Sesseln, nicht mehr zwischen Sessel und Fernseher. (2) Dein Zimmer: Am Kopfende des
-      Betts steht ein kleiner Nachttisch mit Lampe, die große rote Kommode ist weg. (3) Dachboden:
-      Statt der neuen Stehlampe liegt ein alter Koffer da, dazu ein Spinnennetz in der Ecke links
-      oben, eine Holztruhe und ein alter Karton unten. (4) Diner: Schachbrettfliesen und in der
-      Mitte ein zweiter Tisch mit zwei Stühlen. (5) Clubraum: In den unteren Ecken stehen dieselben
-      Pflanzen wie oben, keine Palmen. (6) Park: Am alten Steg ist das Wasser überall gleich blau,
-      die Seerosen haben keine Kästchen mehr, die Bänke sind echte Parkbänke mit Eisenseiten (auch
-      die von Mr. Abernathy), die Laterne steht am Gehweg statt im Baum. (7) Birch Lane: Auf dem
-      Flachdach des Diners stehen Klimagerät, Luke und Lüftungsrohr. Wege und Gespräche sind wie
-      vorher.
-      **Antwort:** „N2770 ok“ oder Karte und was stört.
-- [ ] N2683. **Räumliche Geräusche:** Im Park von Maple Falls vom Eingang zum Wasserfall gehen: Das
-      Rauschen ist am Eingang leise (deutlich unter der Musik) und wird zum Wasserfall hin
-      gleichmäßig lauter. Aus dem Diner in den Park: Das Rauschen ist kurz laut und sinkt nach etwa
-      4 Sekunden weich. Von der Birch Lane in den Park: kein Anschwellen. Ebenso am Flussweg und am
-      Bach in Cedar Creek. Ist der Grundpegel (12 dB unter der Musik) gut?
-- [ ] N2685. **Musik in Spuren (sobald die neuen Ortsthemen im Spiel sind):** In Maple Falls drei
-      Minuten stehen bleiben: Nach zwei bis drei Durchgängen spielt eine Runde nur die Begleitung,
-      gleich laut, dann wieder mit Melodie. Im Diner an die Jukebox gehen: die dritte Spur wird
-      lauter. Im Clubkampf kommt nach dem ersten Sieg die Melodie dazu, nach dem zweiten die dritte
-      Stimme. Unter Dialogzeilen ist die Musik etwas leiser. An der Naht der Schleife kein Knacken
-      (iPhone). Innenräume spielen 2 dB leiser als draußen.
-- [ ] N2686. **Neue Musik Akt 1 und 2 im Spiel:** Maple Falls bei Tag und Nacht, das Haus, der
-      Clubraum, das Diner mit der Jukebox, die Wege nach Cedar Creek, Cedar Creek bei Tag und Nacht,
-      Riverton (Tag, Nacht, Pavillon, Schuppen), Ironwood (Tag, Nacht, Kantine, Feier), die
-      Clubkämpfe (mit jedem Sieg kommt eine Stimme dazu). Zum Vergleich alt gegen neu: im privaten
-      Repository hoerprobe/akt1/index.html und hoerprobe/akt2/index.html. Passen die Köpfe von
-      Riverton (C Es G As, G Es C) und Ironwood (F As C, Des C)? „ok“ oder Notiz je Stück.
 - [ ] N2616. Tagebuch im Abenteuer: Unter den offenen Aufgaben steht „Meine Spielstärke im Abenteuer: N“; N ist beim
       Start deine Wertung der App (klassisch) oder 600 ohne Wertung. Schon geprüft (Claude, 15.11.2026): 600 ohne
       App-Wertung, nach einer Niederlage gegen Ambrose 584, ein Wiedereinstieg ändert nichts, ein Sieg in der
@@ -1092,23 +944,28 @@ app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen.
       zweimal gegen Coach Delgado, steht in der dritten Partie in der Leiste unter dem Brett „Coach Delgado ist
       überheblich geworden.“, und er spielt spürbar lockerer (mehr Fehler). Die gelbe Trainerleiste gibt es in der
       Spielhülle nicht mehr; die Zeile steht im Pixelrahmen unter dem Brett, auch ohne Karten im Deck.
-- [ ] N2620. Neue Karten (16 Stück): Die Läden hat Claude am 15.11.2026 geprüft (Kiosk Maple Falls: Ablenkung 10,
-      Röntgenblick 30, Farbwahl 10; Pops in Riverton: Waage, Schmeichelei, Remisangebot, Monatskarte 80; Eisenwaren
-      Ironwood: Auszeit, Was droht? 60, Kartentasche 450, danach passen vier Karten ins Deck). Offen für dich, in
-      einer Partie: Werkzeugkarten nutzen die Werkzeuge des Buches auf der Partiestellung: Abzählen (sucht deine
-      meistbedrohte Figur und zählt), Röntgenblick, Zielkompass, Faktorenwaage, Bauernkompass, Planfinder,
-      Taktikspürnase, Endspielkompass, Turmregel, Phasenblick. „Was droht?“ zeigt als roten Pfeil, was der Gegner
-      spielen würde, wenn er dran wäre (nur Schläge und Schachs zählen als Drohung). „Waage“ sagt, wer besser steht.
-      „Remisangebot“ (nicht im Clubkampf): Der Gegner nimmt bei ausgeglichener Stellung an, sonst lehnt er ab.
-      „Schmeichelei“ vor der Partie macht einen Straßengegner überheblich.
-      Lernkarten gibt es seit 15.11.2026 nicht mehr für Buchkapitel, sondern im Spiel nach der passenden Lektion:
-      Sam gibt Abzählen (nach der Runde „Todsünden“, wenn du ihn wieder ansprichst), Juno-Quest Gefahrenradar, Mama
-      in der Kantine Ironwood die Faktorenwaage (nach eurer Partie, beim nächsten Ansprechen), Theo den Zielkompass
-      und Nova „Was droht?“ (Akademie Silicon Bay, nach ihren Reihen), Batiste den Bauernkompass, Lou den Planfinder
-      (Turnhalle Port Delacroix), Tomás die Taktikspürnase (Garage Desert Springs), Kit den Endspielkompass,
-      Haraldsen die Turmregel und Ward nach Hastings 1895 den Phasenblick (Hütte Summit City). Wer die Karte schon
-      gekauft hat, bekommt keine zweite. Bitte prüfen: Kommt nach Sams Todsünden-Runde seine Karte, und steht
-      Abzählen danach in der Kartentasche? Sprüche erscheinen in der Deckwahl nur vor Partien gegen Straßengegner.
+- [ ] N2720. **Karten und Kiosk (15. bis 25.11.2026; früher N2620):** (1) Bei Mr. Patel etwas
+      kaufen. Unter den Münzen steht danach „Gekauft: … Im Rucksack: 1.“, und die Münzzahl blinkt
+      kurz auf. Jede Ware nennt, wie viele Stück du schon hast. Eine Karte, die man aufbraucht
+      (etwa ein Joker), kauft das erste Tippen nicht noch einmal, wenn du sie schon hast: Der
+      Knopf fragt „Noch eine … ? Zum Kaufen noch einmal tippen.“ Erst das zweite Tippen kauft.
+      Dauerhafte Karten und Dinge (Limo, Gegenstände) gibt es nur einmal. (2) In einer Partie:
+      Werkzeugkarten nutzen die Werkzeuge des Buches auf der Partiestellung: Abzählen (sucht deine
+      meistbedrohte Figur und zählt), Röntgenblick, Zielkompass, Faktorenwaage, Bauernkompass,
+      Planfinder, Taktikspürnase, Endspielkompass, Turmregel, Phasenblick. „Was droht?“ zeigt als
+      roten Pfeil, was der Gegner spielen würde, wenn er dran wäre (nur Schläge und Schachs zählen
+      als Drohung). „Waage“ sagt, wer besser steht. „Remisangebot“ (nicht im Clubkampf): Der
+      Gegner nimmt bei ausgeglichener Stellung an, sonst lehnt er ab. „Schmeichelei“ vor der
+      Partie macht einen Straßengegner überheblich; Sprüche erscheinen in der Deckwahl nur vor
+      Partien gegen Straßengegner. (3) Lernkarten gibt es im Spiel nach der passenden Lektion: Sam
+      gibt Abzählen (nach der Runde „Todsünden“, wenn du ihn wieder ansprichst), Juno-Quest
+      Gefahrenradar, Mama in der Kantine Ironwood die Faktorenwaage, Theo den Zielkompass und Nova
+      „Was droht?“ (Akademie Silicon Bay), Batiste den Bauernkompass, Lou den Planfinder
+      (Turnhalle Port Delacroix), Tomás die Taktikspürnase (Garage Desert Springs), Kit den
+      Endspielkompass, Haraldsen die Turmregel und Ward nach Hastings 1895 den Phasenblick (Hütte
+      Summit City). Wer die Karte schon gekauft hat, bekommt keine zweite. Kommt nach Sams
+      Todsünden-Runde seine Karte, und steht Abzählen danach in der Kartentasche?
+      **Antwort:** „N2720 ok“ oder Unterpunkt und was auffällt.
 - [ ] N2621. Limo für Jo und Steckbriefe: Nach dem ersten Duell mit Skater Jo spricht sie dich noch einmal an und will
       eine Zitronenlimo. Am Kiosk von Mr. Patel kostet die Limo 5 Münzen (Patel: „Die trinkt nur Zitrone.“). Bring
       sie Jo: Sie verrät ihre Schwäche („Rückwärts zieh ich nicht gern“), die Limo ist weg. Neu seit 15.11.2026:
@@ -1119,13 +976,6 @@ app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen.
       Runde „Todsünden“ steht Sam mit seiner Schwäche dort und Coach Delgado als „vorbereitet“. Schon geprüft
       (Claude): Limo 5 Münzen, Patels Satz, Jos Satz, zweiter Straßensieg am selben Tag nur +2. Bitte prüfen: Ist
       der Abschnitt „Gegner“ verständlich, und stört dich, dass „vorbereitet“ sonst noch nichts bewirkt?
-- [ ] N2720. **Kiosk (25.11.2026):** Bei Mr. Patel etwas kaufen. Unter den Münzen steht danach
-      „Gekauft: … Im Rucksack: 1.“, und die Münzzahl blinkt kurz auf. Jede Ware nennt, wie viele
-      Stück du schon hast. Eine Karte, die man aufbraucht (etwa ein Joker), kauft das erste Tippen
-      nicht noch einmal, wenn du sie schon hast: Der Knopf fragt „Noch eine … ? Zum Kaufen noch
-      einmal tippen.“ Erst das zweite Tippen kauft. Dauerhafte Karten und Dinge (Limo, Gegenstände)
-      gibt es weiter nur einmal.
-      **Antwort:** „N2720 ok“ oder was auffällt.
 - [ ] N2725. **Jo spielt nach dem ersten Sieg von vorn (25.11.2026):** Gegen Jo im Park
       gewinnen, dann „Noch eine.“ Jo sagt jetzt „Aber diesmal von vorn, mit allen Figuren“, stellt
       neu auf, und die Partie beginnt aus der Grundstellung als ganze Partie. Dasselbe gilt für
@@ -1135,16 +985,6 @@ app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen.
       Simultan), der Stream (die Zuschauer wählen den Zug) und Gegner, deren Stellung ohnehin
       jedes Mal wechselt (Gus, Joggerin, Hollis, Dime).
       **Antwort:** „N2725 ok“ oder Gegner und was nicht passt.
-- [ ] N2730. **Wer spricht, ist da (Akt 1, 25.11.2026):** Mama lädt im Wohnzimmer zum Essen ein,
-      ihr geht ins Diner, Mama steht an der Theke, Hector dahinter; danach seid ihr zu Hause. Am
-      Morgen nach der ersten Nacht ruft Mama von unten herauf, dann fällt die Haustür zu. Im
-      Clubraum nach der ersten Nadel stehen Victor (oder Victoria) und Graham Hale im Raum und gehen
-      nach der Partie sichtbar zur Tür. Beim Aufbruch nach Ironwood steht der Held vor dem Haus bei
-      Juno und dem Rad. In Cedar Creek spielt die Ankunft nach dem Betreten des Orts (Ivy und Jonah
-      sind zu sehen); die Sternennacht hat Mae, Dex und Mrs. Okafor am Steg; Coach und Sam stehen
-      an der Haltestelle und beim Clubkampf im Lesesaal; Mrs. Okafor wartet im Archiv. Im Epilog
-      schickt das Brett im Zimmer den Helden auf den Dachboden, wo Lily an der Treppe steht.
-      **Antwort:** „N2730 ok“ oder wer spricht, ohne da zu sein.
 - [ ] N2845. **Hale und Victor oder Victoria kommen nach dem Clubkampf herein, der Coach bleibt da (28.11.2026,
       dein Fehlerbericht mit Foto):** Nach dem Sieg gegen Coach Delgado sprach Graham Hale, aber
       weder er noch {rivale} (noch Mr. Pratt) waren im Clubraum zu sehen. Ursache: Nach jeder
@@ -1174,125 +1014,85 @@ app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen.
       in den Lesesaal“ dich in den Lesesaal.
       **Antwort:** „N2845 ok“ oder was stört.
 - [ ] N2848. **Bücherbasar in Cedar Creek, Angriffsregel in Ironwood, zwei Namen, Mira (28.11.2026,
-      Fragen Q27-3 und Q27-5, dein Befund zu Tomás):** In Cedar Creek steht neben der
-      Bushaltestelle ein Verkaufstisch der Bibliothek mit einem offenen Karton daneben. Tritt von
-      unten an den Tisch und tippe: Beim ersten Mal erzählt das Spiel vom Basar und der Blechdose,
-      dann öffnet sich der Laden mit Glücksbauer (15), Schachbuch (30) und Schachuhr (45). Kauf
-      alle drei, wenn die Münzen reichen, und sprich danach mit Mr. Dunmore (Drechslerei) und
-      Mrs. Okafor (Bibliothek); in Riverton richtet Mr. Harlan die Schachuhr und schenkt dir eine
-      „Auszeit“. In Ednas Eisenwaren in Ironwood liegt die „Goldene Angriffsregel“ für 150. Dazu:
-      Marian Shaw spielt jetzt mit dem Lokführer Clyde (nicht mehr Earl), Ruth Keene im
-      Hinterzimmer des Diners heißt nur noch Mama Bear. In der Garage von Desert Springs steht Mira
-      vor der Versöhnung nicht mehr (sie ist im Canyon, wie Tomás sagt); erst nach dem Abend am
-      Felsbogen ist sie da. Tomás sagt beim ersten Treffen nicht mehr „Mira ist im Canyon“, sondern
-      „Mira redet erst, wenn es dunkel wird. Vorher nur mit dem Brett.“ Bitte: Stand ansehen
-      (steht er gut neben Haltestelle und Picknicktisch?), kaufen, die drei Reaktionen lesen; in
-      Desert Springs vor dem Canyon in die Garage gehen.
-      **Antwort:** „N2848 ok“ oder was stört.
-- [ ] N2855. **Bibliothek Cedar Creek, Kellertreppe (29.11.2026):** Wer aus dem Archiv die Treppe
-      hochkam, saß oben fest: Das breite Regal in der Ecke ließ neben der Treppe keinen Platz, man
-      kam nur zurück ins Archiv (gefunden im Spieler-Durchlauf). Dort steht jetzt ein schmales
-      Regal im selben Holz, gespiegelt zur Treppe hin (auch im Lesesaal und beim Clubkampf). Bitte
-      aus dem Archiv hochgehen und zu Dex laufen: Kommst du ohne Hängenbleiben vorbei, und passt
-      das Regal in die Ecke?
-      **Antwort:** „N2855 ok“ oder was nicht passt.
-- [ ] N2849. **Wer spricht, ist im Bild, Akt 2 bis 4 (28.11.2026):** Die Anwesenheitsprüfung hat
-      89 Stellen behoben, an denen jemand sprach, der nicht auf der Karte stand. Bitte an diesen
-      Stellen prüfen, ob jede Person, die spricht oder erwähnt wird, im Bild steht oder sichtbar
-      hereinkommt: Riverton, Slick im Wohnwagen und Mrs. Albescu, die vorausgeht in den Schuppen
-      und am Rad wartet. Ironwood, beim Verkauf kommen Big Joe, Hank, Priya und Mama aus der
-      Kantine, danach steht Mama am Bus nach Silicon Bay. Port Delacroix, nach dem Vorwurf sitzt
-      Mama draußen auf den Stufen, die Bretter sortiert Odile in der Turnhalle, am Wüstenzug steht
-      Mama neben dir. Ghost Town, Pruitt kommt am Friedhof heran, Victor oder Victoria steigt aus
-      dem Bus, geht in den Saloon und steht dort. Hauptstadt, vor der Arenatreppe stehen die Clubs,
-      „Drinnen ist es kühl“ kommt erst in der Halle. Dazu die fernen Figuren: Bell steht zwischen
-      den Geysiren, Delphine am Leuchtfeuer, Earl lehnt an der Wand des Diners, Sol sitzt beim
-      Drachenfest am Drachentisch.
-      **Antwort:** „N2849 ok“ oder die Stelle, an der jemand redet, der nicht zu sehen ist.
-- [ ] N2735. **Keine Dialogzeile gestrichen (26.11.2026):** Die Zeilen, die beim Aufräumen der
-      Anwesenheit weggefallen waren, sind zurück, jeweils dort, wo die Figuren stehen: Mr. Pratt
-      und Mr. Hale im Clubraum, der schwarze Wagen vor dem Haus, das Archiv in Cedar Creek mit der
-      Wendeltreppe am Eingang, Mamas Morgen im Wohnzimmer (sie nennt dabei den Coach), „um acht“
-      am Abend in Cedar Creek. Bitte diese Stellen anspielen: Passt die Zeile zu dem, was du
-      siehst, und fehlt dir eine Zeile, die du von früher kennst?
-      **Antwort:** „N2735 ok“ oder Ort und Zeile, die fehlt oder nicht passt.
-- [ ] N2708. **Partiebesprechung mit Ambrose (25.11.2026):** Spiele den ersten Clubkampf gegen den
-      Coach. Danach kündigt Ambrose an, dass ihr die Partie im Tagebuch besprechen könnt. Im
-      Tagebuch bei der Partie „Besprechen“ antippen: Brett mit Zugmarken, Ambrose darüber, ⏮ und ⏭
-      springen zu den wichtigen Stellen. Am Anfang sagt er nur, wo ein Fehler oder ein guter Zug
-      war; ab Ende Akt 1 nennt er den besseren Zug und Begriffe, die du schon kennst; ab Ende Akt 3
-      auch die Folge. Fehlt Ambrose (Tiefpunkt, nach dem Abschied), erscheinen die Sätze als Notiz.
-      Hoch und quer.
-      **Antwort:** „N2708 ok“ oder was stört.
-- [ ] N2709. **Besprechung sofort bereit (26.11.2026):** Spiel im Abenteuer eine Partie zu Ende
-      (etwa den Clubkampf gegen Coach Delgado in Maple Falls), öffne gleich danach das Tagebuch,
-      „Meine Partien“, und tippe auf „Besprechen“. Erwartet: Ambrose beginnt sofort, ohne den Satz
-      „Einen Augenblick …“. Nur wenn du sehr schnell gezogen hast, rechnet er kurz. Eine
-      Schach960-Partie hat in der Liste nur „Ansehen“, kein „Besprechen“.
-      **Antwort:** „N2709 ok“ oder ob eine Rechenphase kam und wie lange.
-- [ ] N2710. **„Soll ich es dir zeigen?“ (26.11.2026):** Spring in einer Besprechung mit ⏭ zu einem
-      Fehler oder Patzer. Ambroses Satz endet mit einer Frage wie „Soll ich dir den besseren Weg
-      zeigen?“, darunter der Knopf „Zeig es mir.“. Tippe darauf: Das Brett spielt den besseren Weg
-      Zug für Zug vor, die Blase nennt die Züge, unten stehen „Zug 1 von …“ und „Zurück zur Partie“
-      (zurück an dieselbe Stelle). Früh im Spiel zeigt er nur einen Zug, nach dem Ende von Akt 1 bis
-      zu vier, nach Akt 3 bis zu sechs Halbzüge. Ohne Ambrose heißt der Knopf „Besseren Weg zeigen“.
-      **Antwort:** „N2710 ok“ oder was stört.
-- [ ] N2711. **Genauere Sätze (26.11.2026):** Besprich nach dem Ende von Akt 1 eine Partie mit einem
-      Fehler und prüfe am Brett, ob stimmt, was Ambrose sagt: welche Figur auf welchem Feld hing
-      oder was gedroht war („Danach stand dein Läufer auf g5 ohne Schutz.“), was es gekostet hat
-      (immer als Figur, „Das kostet dich den Läufer.“, nie in Bauern), wie es vorher stand („Dabei
-      standest du im Endspiel gut da.“) und beim brillanten Zug, welche Figur geopfert wurde.
-      **Antwort:** „N2711 ok“ oder jeden Satz, der nicht zum Brett passt, mit Zug.
-- [ ] N2712. **Rückbezüge und Geschichte (26.11.2026):** Spiel eine Aufgabenrunde bei einem Lehrer
-      (etwa Sam im Club von Maple Falls) und danach zwei Partien, in denen dir ein ähnlicher Fehler
-      passiert. In der zweiten Besprechung sagt Ambrose höchstens zweimal Sätze wie „Genau das war
-      Thema bei Sam.“ oder „Das ist dir schon in der Partie gegen … passiert.“ und erzählt höchstens
-      eine kurze Geschichte aus seiner Zeit (Kaffeehaus, Dampfer), nur zu einem Begriff, den du schon
-      gelernt hast. Ist Ambrose nicht da (Tiefpunkt), gibt es keine Geschichte.
-      **Antwort:** „N2712 ok“ oder was stört.
-- [ ] N2721. **Tagebuch, Meine Partien (25.11.2026):** Ein neues Spiel beginnen und eine Partie
-      spielen. Im Tagebuch unter „Meine Partien“ stehen nur noch die Partien dieses Spiels, nicht
-      die aus einem früheren Durchlauf. „Gegen Ambrose: gewonnen · 0 Züge“ kam von der Testhilfe
-      „Gewinnen“, die die Partie ohne einen Zug beendet: Solche Partien zeigen jetzt kein
-      „Ansehen“ mehr (es gäbe nichts nachzuspielen). Eine Partie in einer Variante (Ente, Nebel,
-      Tandem) zeigt ihre echte Zugzahl statt „0 Züge“, ebenfalls ohne „Ansehen“. „Besprechen“ erscheint wie bisher erst, nachdem der Coach die
-      Besprechung nach dem ersten Clubkampf angekündigt hat.
-      **Antwort:** „N2721 ok“ oder was auffällt.
-- [ ] N2702. **Deine Kartenänderungen vom 20.11. sind drin:** 20 der 24 Karten waren seitdem
-      unverändert und sind ganz übernommen. In vier Karten (Maple Falls außen, Bibliothek, Landstraße
-      und Landstraße mit offenem Gatter) blieben die Änderungen von später erhalten (Bänke im Maß,
-      Zauntore entfernt, Lastwagen, Stuhl für Dex, Flohmarkttisch mit Fahrrad); veraltet waren nur
-      die alten Tore und Bänke in Maple Falls außen. Deine Notizen: Carla versperrt den Weg zum Club
-      nicht mehr, die Transparenz am Ausgang ist drin, das geschlossene Gatter an der Landstraße
-      sperrt jetzt bis zur Tafel, die Fußmatten liegen direkt hinter den Türen. Nachgebessert, damit
-      alles begehbar bleibt: Treppe im Dachboden, die drei grünen Häuser in Maple Falls (je eine
-      eigene Kollision nach den Wänden, das östliche 7 Pixel nach links, sonst über dem Kartenrand),
-      Hocker in der Drechslerei, Buch im Archiv, Kellerausgang im Archiv nur in der Mitte, Matte am
-      Umzugstag, Vogelscheuche an der Landstraße stand viermal übereinander. Bitte diese Stellen im
-      Spiel ansehen und den neuen Editor laden.
+      dein Befund zu Tomás; früher Q27-3 und Q27-5):** In Cedar Creek steht neben der
+      Bushaltestelle ein Verkaufstisch der Bibliothek mit einem offenen Karton und einer
+      Blechdose als Kasse, ohne Verkäufer. Tritt von unten an den Tisch und tippe: Beim ersten Mal
+      erzählt das Spiel vom Basar und der Blechdose, dann öffnet sich der Laden mit Glücksbauer am
+      Lederband (15), altem Schachbuch mit Randnotizen (30) und gebrauchter Schachuhr (45). Kauf
+      alle drei, wenn die Münzen reichen, und sprich danach mit Mr. Dunmore (Drechslerei, er hat
+      den Bauern gedreht) und Mrs. Okafor (Bibliothek, das Buch stand dreißig Jahre im Keller); in
+      Riverton richtet Mr. Harlan die Schachuhr und schenkt dir eine „Auszeit“. In Ednas
+      Eisenwaren in Ironwood liegt die dauerhafte Karte „Goldene Angriffsregel“ für 150 (in Desert
+      Springs weiter 160). Grund: Wer sparsam spielte, kam mit etwa 470 Münzen nach Ironwood und
+      behielt dort 360. Neue Messung: Der sparsame Spieler verlässt Ironwood mit 210 und endet Akt 2
+      mit 150 bis 275 statt 300 bis 425, der normale endet Akt 2 mit 0 bis 40, der
+      verschwenderische kommt überall durch; alle Ziele der Wirtschaft bleiben erfüllt. Zwei
+      Namen: Marian Shaw spielt seit 23 Jahren mit dem Lokführer Clyde (nicht mehr Earl, wie Earl
+      Dubois am Diner; nicht Walt, weil es Walt Miller am Kürbishof gibt); Clyde kommt nur in
+      Marians vier Sätzen vor. Ruth Keene im Hinterzimmer des Diners heißt nur noch Mama Bear
+      (Oma Ruth bleibt Ruth): „Mama Bear. So heiße ich am Funk, und so heiße ich hier.“ und
+      „Meinen richtigen Namen kennt hier hinten keiner. Den brauche ich auch nicht.“ Achte darauf,
+      ob sie dort ihr neues Gemini-Porträt zeigt (zuletzt kam noch das kleine). In der Garage von
+      Desert Springs steht Mira vor der Versöhnung nicht mehr (sie ist im Canyon); erst nach dem
+      Abend am Felsbogen ist sie da. Tomás sagt beim ersten Treffen: „Mira redet erst, wenn es
+      dunkel wird. Vorher nur mit dem Brett.“ Schon umgesetzt, Widerspruch genügt. Bitte: Stand
+      ansehen (steht er gut neben Haltestelle und Picknicktisch?), kaufen, die drei Reaktionen
+      lesen; in Desert Springs vor dem Canyon in die Garage gehen.
+      **Antwort:** „N2848 ok“, andere Namen, Preise oder Gegenstände, oder „zurück“.
+- [ ] N2721. **Partien im Tagebuch und Besprechung mit Ambrose (25. und 26.11.2026; früher N2708
+      bis N2712):** (1) Ein neues Spiel beginnen und eine Partie spielen. Im Tagebuch unter „Meine
+      Partien“ stehen nur die Partien dieses Spiels. Partien ohne Zug (Testhilfe „Gewinnen“) und
+      Partien in einer Variante (Ente, Nebel, Tandem, mit echter Zugzahl) zeigen kein „Ansehen“;
+      eine Schach960-Partie hat nur „Ansehen“, kein „Besprechen“. (2) Spiele den ersten
+      Clubkampf gegen den Coach. Danach kündigt Ambrose an, dass ihr die Partie im Tagebuch
+      besprechen könnt; erst dann erscheint „Besprechen“. Brett mit Zugmarken, Ambrose darüber, ⏮
+      und ⏭ springen zu den wichtigen Stellen. Am Anfang sagt er nur, wo ein Fehler oder ein guter
+      Zug war; ab Ende Akt 1 nennt er den besseren Zug und Begriffe, die du schon kennst; ab Ende
+      Akt 3 auch die Folge. Fehlt Ambrose (Tiefpunkt, nach dem Abschied), erscheinen die Sätze als
+      Notiz. Hoch und quer. (3) Gleich nach der Partie „Besprechen“: Ambrose beginnt sofort, ohne
+      „Einen Augenblick …“; nur wenn du sehr schnell gezogen hast, rechnet er kurz. (4) Mit ⏭ zu
+      einem Fehler: Der Satz endet mit einer Frage wie „Soll ich dir den besseren Weg zeigen?“,
+      darunter „Zeig es mir.“. Das Brett spielt den besseren Weg Zug für Zug vor, unten „Zug 1 von
+      …“ und „Zurück zur Partie“ (an dieselbe Stelle). Früh zeigt er einen Zug, nach Akt 1 bis zu
+      vier, nach Akt 3 bis zu sechs Halbzüge. Ohne Ambrose heißt der Knopf „Besseren Weg zeigen“.
+      (5) Nach dem Ende von Akt 1 eine Partie mit einem Fehler besprechen und am Brett prüfen, ob
+      stimmt, was Ambrose sagt: welche Figur auf welchem Feld hing oder was gedroht war, was es
+      gekostet hat (immer als Figur, nie in Bauern), wie es vorher stand und beim brillanten Zug,
+      welche Figur geopfert wurde. (6) Eine Aufgabenrunde bei einem Lehrer (etwa Sam) und danach
+      zwei Partien mit einem ähnlichen Fehler: In der zweiten Besprechung sagt Ambrose höchstens
+      zweimal Sätze wie „Genau das war Thema bei Sam.“ und erzählt höchstens eine kurze Geschichte
+      aus seiner Zeit (Kaffeehaus, Dampfer), nur zu einem Begriff, den du schon gelernt hast.
+      **Antwort:** „N2721 ok“ oder Unterpunkt und jeden Satz, der nicht zum Brett passt, mit Zug.
 
 ### Spiel, Akt 1: Landstraße und Cedar Creek
 
-- [ ] N2654. **Akt 1, worauf achten (früher Teil von N2637):** Die Haustür bleibt zu, bis Ambrose
-      auf dem Dachboden erwacht ist. Juno erzählt auf dem Weg nach Cedar Creek von Carla, auch wenn
-      du die Tafel löst. Sternennacht: Mrs. Okafor schickt dich zuerst zu Mae, so kann man sie nicht
-      mehr verpassen. Nach dem Aufbruch steht Juno nicht mehr im Clubraum und an der Haltestelle;
-      nach dem Ende von Akt 1 ist sie wieder zu Hause.
-      Die Sternennacht lässt sich nicht mehr ablehnen (Mae überredet dich), und bricht man mittendrin ab, bietet der Steg sie wieder an (früher N2644).
-      **Rückmeldung:** „N2654 ok“ oder eine Notiz.
-- [ ] N2731. **Juno begleitet dich (25.11.2026):** Juno steht nach dem Aufbruch am Ortsschild im
-      Park. Nach dem Gespräch geht sie hinter dir her, über Landstraße und Flussweg; am Obststand
-      steht sie neben dir, wenn sie den Dollar in die Dose legt, und sie geht bis zur Busfahrt nach
-      Hause mit.
-      **Antwort:** „N2731 ok“ oder wo sie zurückbleibt oder im Weg steht.
-- [ ] N2716. **Lage im Dialog passt zur Karte (25.11.2026):** Nach dem Park Richtung Cedar Creek
-      gehen. Das Mädchen mit dem Stirnband (Nia) steht halb auf der Landstraße, in der oberen Spur;
-      unten kommt man an ihr vorbei, und ihr erster Satz „versperrt halb den Weg“ passt zum Bild.
-      Der Wanderer mit dem gelben Hut steht am Wegrand im Gras, nicht mehr mitten auf der Straße,
-      und der Text sagt „steht am Wegrand“. Am Varianten-Tisch in
-      Crossroads gibt es jetzt auch Falke und Bison und den Drachen; nach Nebel, Ente und Tandem dort
-      kommt eine Rückmeldung.
-      **Antwort:** „N2716 ok“ oder was nicht passt.
+- [ ] N2863. **Akt 1 bis Cedar Creek, worauf achten, und deine drei Befunde (30.11.2026; früher
+      N2654):** Die Haustür bleibt zu, bis Ambrose auf dem Dachboden erwacht ist. Juno erzählt auf
+      dem Weg nach Cedar Creek von Carla, auch wenn du die Tafel löst. Nach dem Aufbruch steht
+      Juno nicht mehr im Clubraum und an der Haltestelle; nach dem Ende von Akt 1 ist sie wieder
+      zu Hause. Sternennacht: Mrs. Okafor schickt dich zuerst zu Mae, so kann man sie nicht
+      verpassen; sie lässt sich nicht ablehnen (Mae überredet dich), und bricht man mittendrin
+      ab, bietet der Steg sie wieder an. Deine drei Befunde:
+      · Sternennacht: „Laut antworten kannst du ihm nicht, nicht vor den anderen. In Gedanken
+      schon.“ Neue Gedankenwahl „Ich kenne deinen Namen. Das ist schon einer.“, Ambrose: „Ein
+      Kind auf einer Decke kennt ihn. Vielleicht genügt das.“
+      · Nach den Sternen kein Sprung mehr: Decke einrollen, Mrs. Okafor schließt die Bibliothek
+      auf, du gehst mit Juno sichtbar hinüber, dann erst der Lesesaal.
+      · Nach der Clubnadel sagt Juno: „Der Bus fährt erst um sieben. Bis dahin warten wir am
+      Steg.“ Aufgabe: „Bis der Bus am Abend fährt: mit Juno am Steg warten.“ Am Steg beginnt die
+      Szene von selbst, sobald du in die Nähe kommst (kein Suchen, kein Antippen); Ambrose wartet
+      am Geländer, du kannst sofort hin oder erst noch etwas anderes tun. Die Szene stellt die Uhr
+      auf Abend („Ihr bleibt am Bach, bis der Nachmittag vergeht …“).
+      **Antwort:** „N2863 ok“ oder was noch nicht stimmt.
+- [ ] N2852. **Lage im Dialog passt zur Karte: Nia, Wanderer, {rivale} an der Haltestelle (25. und
+      29.11.2026; früher N2716):** Nach dem Park Richtung Cedar Creek gehen. Das Mädchen mit dem
+      Stirnband (Nia) steht halb auf der Landstraße, in der oberen Spur; unten kommt man an ihr
+      vorbei, und ihr erster Satz „versperrt halb den Weg“ passt zum Bild. Der Wanderer mit dem
+      gelben Hut steht am Wegrand im Gras, und der Text sagt „steht am Wegrand“. In Cedar Creek
+      steht der Rivale an der Bushaltestelle unter dem Plakat, so wie sein Dialog es erzählt, und
+      hält das Tablet in beiden Händen; in Maple Falls wartet Juno an der Haltestelle. Stimmt das
+      Bild mit dem Text?
+      **Antwort:** „N2852 ok“ oder was nicht passt.
 - [ ] N2734. **Die Kamera zeigt, was der Text beschreibt (26.11.2026):** Zu Fuß am Fluss entlang
       nach Cedar Creek gehen (oder einen Spielstand vor der Ankunft nehmen). Die Ankunft läuft
       jetzt erst, wenn du in Cedar Creek stehst. Bei „In der Mitte … steht die Bibliothek“ fährt
@@ -1317,59 +1117,62 @@ app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen.
       seit Mitte November mehr Belohnungen dazukamen (Widerspruch genügt). Fühlt sich das Sparen
       in Akt 3 und 4 noch gut an?
       **Antwort:** „N2742 ok“ oder was hängt oder zu teuer wirkt.
-- [ ] N2790. **Cedar Creek aufgeräumt, außen (27.11.2026):** Im Ort ankommen und umsehen: Hinter den
+- [ ] N2855. **Cedar Creek ansehen: außen, innen, Kellertreppe (27. und 29.11.2026; früher N2790
+      und N2791):** (1) Bibliothek: Wer aus dem Archiv die Treppe hochkam, saß oben fest (das
+      breite Regal in der Ecke ließ neben der Treppe keinen Platz; gefunden im
+      Spieler-Durchlauf). Dort steht jetzt ein schmales Regal im selben Holz, gespiegelt zur Treppe
+      hin (auch im Lesesaal und beim Clubkampf). Bitte aus dem Archiv hochgehen und zu Dex laufen:
+      Kommst du ohne Hängenbleiben vorbei, und passt das Regal in die Ecke? (2) Außen: Hinter den
       beiden roten Holzhäusern unten liegen Gärten mit Holzzaun, Wäscheleine, Gemüse- und
       Blumenbeet, Sonnenblumen und einem Obstbaum; auf der Wiese Wildblumen, Felsen und Büsche. Auf
-      dem Flachdach des Waschsalons stehen Klimagerät, Dachluke und Lüftungsrohre. Der rote Schuppen
-      neben dem Fernrohr und der braune Schuppen unten rechts haben Schindeldächer (vorher flach).
-      Das Fernrohr (am Sternennacht-Abend) ist so groß wie ein Mensch. Wirkt der Ort belebter, und
-      stört etwas beim Laufen?
-      **Antwort:** „N2790 ok“ oder was stört.
-- [ ] N2791. **Cedar Creek aufgeräumt, innen (27.11.2026):** Bibliothek: am Ende des Flurs rechts
-      unten eine Leseecke mit rotem Ohrensessel unter der Stehlampe, im Treppenraum ein Regal. Nacht
-      im Lesesaal: vor dem Schachtisch zwei Schlafsäcke mit Kissen, ein Rucksack und eine
-      Taschenlampe (vorher zwei Matten). Archiv: ein grüner Lesetisch statt des kleinen runden
-      Tischchens. Drechslerei: ein Holzregal mit Schalen und halbfertigen Schachfiguren statt des
-      orangen Werkzeugschranks, helle Späne in Locken. Waschsalon: Fenster mit hellem Metallrahmen,
-      Mr. Boateng schaut in den Raum. Schon umgesetzt, Widerspruch genügt.
-      **Antwort:** „N2791 ok“ oder Raum und was stört.
+      dem Flachdach des Waschsalons stehen Klimagerät, Dachluke und Lüftungsrohre. Der rote
+      Schuppen neben dem Fernrohr und der braune unten rechts haben Schindeldächer. Das Fernrohr
+      (am Sternennacht-Abend) ist so groß wie ein Mensch. (3) Innen: Bibliothek mit Leseecke
+      (roter Ohrensessel unter der Stehlampe) am Ende des Flurs und einem Regal im Treppenraum;
+      nachts im Lesesaal zwei Schlafsäcke mit Kissen, ein Rucksack und eine Taschenlampe vor dem
+      Schachtisch; im Archiv ein grüner Lesetisch; in der Drechslerei ein Holzregal mit Schalen und
+      halbfertigen Schachfiguren, helle Späne in Locken; im Waschsalon Fenster mit hellem
+      Metallrahmen, Mr. Boateng schaut in den Raum. Schon umgesetzt, Widerspruch genügt. Wirkt der
+      Ort belebter, stört etwas beim Laufen?
+      **Antwort:** „N2855 ok“ oder Unterpunkt, Raum und was stört.
 
 ### Spiel, Akt 2: Riverton, Kanalweg, Ironwood
 
 - [ ] N2655. **Akt 2, worauf achten (früher Teil von N2637):** Sperre im Zedernwald (Weg Cedar
       Creek nach Riverton): Benji vom Testteam von Perfect Move, Vorteil herausarbeiten in 10
-      Zügen. Pavillon Riverton jetzt offen mit Geländer und Fluss, Eingang über die Stufe. Nach
-      Slicks Abschied nennt Juno das Turnier; eine Quest führt nach Hause zu Mamas Nein, erst dann
-      öffnet der Kanalweg nach Ironwood. Dime am Kanalweg ist kurz. In Ironwood steht Mama in der
-      Kantine beim Stahlbrett neben Big Joes Clubtisch (nicht mehr in ihrem alten Zimmer); ihre
-      Ankunft läuft beim Betreten der Kantine. Nach dem Kauf ist die Kantine leer, Big Joe räumt.
+      Zügen. Bei allen drei Wegsperren (Akt 2 bis 4) lassen sie dich nach dem dritten Fehlversuch
+      durch, Abbruch zählt nicht; ist dir eine zu schwer, sag welche: Dann senkt Claude zuerst die
+      Stärke, nicht die Versuche. Fünf Straßenbegegnungen sind kurze Partien: ein erzählter
+      Einstieg über dem Brett, dann ein Endspiel oder „Vorteil herausarbeiten in N Zügen“. Pavillon
+      Riverton jetzt offen mit Geländer und Fluss, Eingang über die Stufe. Nach Slicks Abschied
+      nennt Juno das Turnier; eine Quest führt nach Hause zu Mamas Nein, erst dann öffnet der
+      Kanalweg nach Ironwood. Dime am Kanalweg ist kurz. In Ironwood steht Mama in der Kantine beim
+      Stahlbrett neben Big Joes Clubtisch (nicht mehr in ihrem alten Zimmer); ihre Ankunft läuft
+      beim Betreten der Kantine. Nach dem Kauf ist die Kantine leer, Big Joe räumt.
       **Rückmeldung:** „N2655 ok“ oder eine Notiz, etwa „N2655: Benji zu stark“.
 - [ ] N2736. **Juno und Mama gehen mit (26.11.2026):** Juno folgt dir ab Akt 2 bis zur Arena,
       Mama auf der Fähre und ab Desert Springs. Sie laufen hinter dir her, schräg mit, und stehen
       nach einem Gespräch an der neuen Stelle, wenn sich etwas ändert. Bitte je einen Ort
       ablaufen (Juno etwa in Riverton, Mama in Desert Springs).
       **Antwort:** „N2736 ok“ oder wo sie fehlen, hängen bleiben oder im Weg stehen.
-- [ ] N2800. **Riverton aufgeräumt (27.11.2026):** Am Bahnsteig hinter dem Bahnhof stehen grüne
-      Bänke mit Blick aufs Gleis und zwei blaue Schilder „RIVERTON“; das rote Pumpenhaus am
-      Wasserturm hat ein Schindeldach. Im Park haben die sechs Bildschirmtische ein dunkles
-      Metallgestell, eine bläulich leuchtende Platte und graue Bänke mit Beinen statt weißer
-      Rechtecke. Auf den Flachdächern von Groove, Handyladen, Café und Albescus Werkstatt stehen
-      Klimageräte, Luken und Rohre. In der Bahnhofshalle hat Pops einen echten Kioskstand mit
-      Vitrine, Kasse und Zeitungen, im Westen steht eine Schließfachwand. Im Pavillon ist die Tafel
-      für Elias Odum eine Bronzetafel mit Porträt; nach Perfect Move hängt deren Schild am Geländer.
-      Im Schuppen hängt eine Lochwand mit Werkzeug, in Slicks Wohnwagen liegt ein abgetretener
-      Läufer. Wirkt Riverton fertig und stimmig, stört etwas?
-      **Antwort:** „N2800 ok“ oder was stört.
-- [ ] N2801. **Ironwood, Kanalweg und Landstraße aufgeräumt (27.11.2026):** In Ironwood stehen auf
-      den Flachdächern der Wohnblocks, der Kneipe und des Eisenwarenladens Klimageräte, Luken und
-      Rohre; südlich der Gleise liegen zwei Gemüsebeete mit Kohl statt Fässern auf der Wiese. Im
-      Museum stehen zwei pralle Postsäcke auf einem Holzsockel, in der Umkleide zwei Duschkabinen
-      mit Vorhang, in Mamas Zimmer hängt das Partieformular von 2001 in einem dunklen Holzrahmen. Am
-      Kanalweg stehen die beiden Schornsteine direkt hinter der Werkhalle, die Birken am Rastplatz
-      stehen versetzt; an der Brücke ist der Treidelpfad durchgehend drei Kacheln breit. Auf der
-      Landstraße zwischen Maple Falls und Cedar Creek hat der braune Schuppen ein Schindeldach.
-      Passt das so?
-      **Antwort:** „N2801 ok“ oder was stört.
+- [ ] N2801. **Riverton, Ironwood, Kanalweg und Landstraße aufgeräumt (27.11.2026; früher
+      N2800):** Riverton: Am Bahnsteig hinter dem Bahnhof stehen grüne Bänke mit Blick aufs Gleis
+      und zwei blaue Schilder „RIVERTON“; das rote Pumpenhaus am Wasserturm hat ein Schindeldach.
+      Im Park haben die sechs Bildschirmtische ein dunkles Metallgestell, eine bläulich leuchtende
+      Platte und graue Bänke mit Beinen. Auf den Flachdächern von Groove, Handyladen, Café und
+      Albescus Werkstatt stehen Klimageräte, Luken und Rohre. In der Bahnhofshalle hat Pops einen
+      echten Kioskstand mit Vitrine, Kasse und Zeitungen, im Westen steht eine Schließfachwand. Im
+      Pavillon ist die Tafel für Elias Odum eine Bronzetafel mit Porträt; nach Perfect Move hängt
+      deren Schild am Geländer. Im Schuppen hängt eine Lochwand mit Werkzeug, in Slicks Wohnwagen
+      liegt ein abgetretener Läufer. Ironwood: Auf den Flachdächern der Wohnblocks, der Kneipe und
+      des Eisenwarenladens stehen Klimageräte, Luken und Rohre; südlich der Gleise liegen zwei
+      Gemüsebeete mit Kohl. Im Museum stehen zwei pralle Postsäcke auf einem Holzsockel, in der
+      Umkleide zwei Duschkabinen mit Vorhang, in Mamas Zimmer hängt das Partieformular von 2001 in
+      einem dunklen Holzrahmen. Kanalweg: Die beiden Schornsteine stehen direkt hinter der
+      Werkhalle, die Birken am Rastplatz versetzt; an der Brücke ist der Treidelpfad durchgehend
+      drei Kacheln breit. Landstraße zwischen Maple Falls und Cedar Creek: Der braune Schuppen hat
+      ein Schindeldach. Wirkt das fertig und stimmig, stört etwas?
+      **Antwort:** „N2801 ok“ oder Ort und was stört.
 
 ### Spiel, Akt 3: Silicon Bay, Port Delacroix, Desert Springs
 
@@ -1378,46 +1181,25 @@ app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen.
       Fähre: Endspiel Remis halten. „Es ist Sommer, und du bist fünfzehn“ kommt jetzt auf der Fahrt
       zum Diner.
       **Rückmeldung:** „N2656 ok“ oder eine Notiz.
-- [ ] N2687. **Musik Akt 3:** Silicon Bay (Tag, Nacht, Akademie), Port Delacroix (Tag, Nacht,
-      drinnen), Fähre, Desert Springs (Tag, Nacht, drinnen), Wüstenzug, Busfahrt, die beiden
-      Clubkämpfe. Erkennst du in Port Delacroix Miss Odiles Lied und in Desert Springs Miras reine
-      Quarte? Alt gegen neu im privaten Repository: hoerprobe/akt3/index.html.
-- [ ] N2810. **Silicon Bay und Desert Springs aufgeräumt (27.11.2026):** Auf den Flachdächern stehen
-      jetzt Klimageräte, Lüftungsanlagen, Luken und Rohre, auf manchen Solarmodule oder
-      Pflanzkästen. Im Park von Silicon Bay stehen die Bäume frei im Rasen (zwei haben noch ihre
-      Steineinfassung), auf dem Platz im Südosten runde Sitzinseln, Infostelen und ein
-      Fahrradständer mit Glasdach. In der Altstadt steht ein großer Weihnachtsbaum, hinter den
-      Häusern hängt Wäsche. Am Hafen gibt es eine kleine Fährkasse und an der Hafenmeisterei einen
-      Mast mit bunten Flaggen. Im Serverraum stehen schwarze Serverschränke mit Lämpchen statt
-      Automatenfronten, in Lobby und Akademie ein graublaues Sofa. In Desert Springs liegen rote
-      Wüstensteine ohne Gras, der Hof vor dem Motel ist Schotter, ein Schotterpfad führt zum Canyon.
-      Im Antiquariat hängt eine große Bahnhofsuhr, an der Südwand steht eine alte Wartebank; in der
-      Garage stehen Ölfässer aus Stahl. Wirkt das stimmig, stört etwas?
-      **Antwort:** „N2810 ok“ oder was stört.
-- [ ] N2781. **Ausweg bei Miss Odile (27.11.2026):** Der Clubkampf gegen Miss Odile in der Turnhalle
-      von Port Delacroix ist Pflicht und ohne Karten; ein Leser mit 1200 gewinnt dort je Versuch
-      höchstens etwa jede zehnte Partie. Neu: Nach der dritten Niederlage ohne Nadel stellt Miss
-      Odile die Figuren nicht wieder auf und sagt: „Dreimal hast du gegen mich gespielt. Dreimal
-      deine eigene Partie, ohne ein Wort aus dem Kasten.“, „Dafür hat der Club diesen Kampf
-      angesetzt. Nicht, um zu sehen, wer gewinnt.“ und „Ich schreibe ihn als gespielt ins Buch. Eine
-      Nadel gibt es dafür nicht, die holt man am Brett.“ Spricht Ambrose schon wieder, sagt er: „Sie
-      hat recht. Gegen sie zu verlieren ist eine Lektion. Keine Schande.“ Zum Schluss: „Der Zug nach
-      Westen fährt auch ohne Nadel. Und das Brett hier bleibt aufgebaut, bis du um sie spielen
-      willst.“ Die Hauptquest geht weiter wie nach einem Sieg, um die Nadel spielen bleibt möglich.
-      Nach der zweiten Niederlage sagt sie: „Du hast schneller gespielt als beim ersten Mal. Das war
-      nicht besser.“ Bitte testen: dreimal verlieren (Aufgeben genügt), dann zum Bahnhof. Schon
-      umgesetzt, Widerspruch genügt.
-      **Antwort:** „N2781 ok“ oder eine Notiz.
-- [ ] N2811. **Port Delacroix aufgeräumt (27.11.2026):** Auf den Flachdächern (Turnhalle, Läden am
-      Kai, Books, Music) stehen Klimageräte und Luken. Der weiße Lieferwagen ist kleiner, das grüne
-      Häuschen am Ostkai so groß wie seine Nachbarn, alle Laubbäume sind winterkahl. Im neuen
-      Musikhaus steht links ein Regal mit Schachbrettern und Schachuhren, rechts an der Wand hängen
-      Gitarre, Geige und Trompete statt des zweiten Fensters, vor dem Klavier steht ein Hocker. In
-      der Klavierwerkstatt liegen Späne um Hobelbank und Sägebock, dazu ein hoher Bretterstapel und
-      ein Leimkanister. Die Turnhalle hat Spielfeldlinien über die ganze Halle, die Regale tragen
-      Schachbretter statt Bücher. In der Ruine des Musikhauses liegen die Holzscheite ohne Grasrand.
-      Passt das, und soll im neuen Musikhaus das zweite Fenster zurück?
-      **Antwort:** „N2811 ok“, „Fenster zurück“ oder was stört.
+- [ ] N2811. **Silicon Bay, Port Delacroix und Desert Springs aufgeräumt (27.11.2026; früher
+      N2810):** Auf den Flachdächern stehen Klimageräte, Lüftungsanlagen, Luken und Rohre, auf
+      manchen Solarmodule oder Pflanzkästen. Silicon Bay: Im Park stehen die Bäume frei im Rasen
+      (zwei mit Steineinfassung), auf dem Platz im Südosten runde Sitzinseln, Infostelen und ein
+      Fahrradständer mit Glasdach; in der Altstadt ein großer Weihnachtsbaum und Wäsche hinter den
+      Häusern; am Hafen eine kleine Fährkasse und an der Hafenmeisterei ein Mast mit bunten
+      Flaggen; im Serverraum schwarze Serverschränke mit Lämpchen, in Lobby und Akademie ein
+      graublaues Sofa. Port Delacroix: Der weiße Lieferwagen ist kleiner, das grüne Häuschen am
+      Ostkai so groß wie seine Nachbarn, alle Laubbäume sind winterkahl. Im neuen Musikhaus steht
+      links ein Regal mit Schachbrettern und Schachuhren, rechts hängen Gitarre, Geige und
+      Trompete statt des zweiten Fensters, vor dem Klavier ein Hocker. In der Klavierwerkstatt
+      liegen Späne um Hobelbank und Sägebock, dazu ein hoher Bretterstapel und ein Leimkanister.
+      Die Turnhalle hat Spielfeldlinien über die ganze Halle, die Regale tragen Schachbretter. In
+      der Ruine des Musikhauses liegen die Holzscheite ohne Grasrand. Desert Springs: rote
+      Wüstensteine ohne Gras, der Hof vor dem Motel ist Schotter, ein Schotterpfad führt zum
+      Canyon; im Antiquariat eine große Bahnhofsuhr und an der Südwand eine alte Wartebank; in der
+      Garage Ölfässer aus Stahl. Wirkt das stimmig, und soll im neuen Musikhaus das zweite Fenster
+      zurück?
+      **Antwort:** „N2811 ok“, „Fenster zurück“ oder Ort und was stört.
 - [ ] N2780. **Mira nach „Atme“ in der Revanche (27.11.2026):** Wer im Clubkampf von Desert Springs
       „Mira. Atme.“ sagt, spielt gegen eine Mira, die für den Rest dieser Partie stärker und ruhiger
       wird. Bisher blieb das für jede weitere Partie gegen sie: Nach einer Niederlage war Mira in
@@ -1436,20 +1218,21 @@ app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen.
       (Kreidespringer neben dem Rollgitter) ist erst nach dem Finale. Nach dem Abschied sitzt Juno
       mit dir auf der Treppe und fährt mit nach Hause; vor der Arena steht sie danach nicht mehr.
       **Rückmeldung:** „N2658 ok“ oder eine Notiz, etwa „N2658: hänge am Brunnen fest“.
-- [ ] N2691. **Musik Akt 4:** Summit City (Tag, Nacht, Wards Hütte), Hochebene (Tag, Nacht), Fahrt
-      zur Hochebene, Pinewood, Staubstraße, Seeufer, Herbst, Arena, Clubkampf gegen Ward und das
-      Turnier (mit jedem Sieg eine Stimme mehr). Crossroads, Lagerfeuer und der Abspann zitieren
-      jetzt die neuen Köpfe aller Orte: Erkennst du sie wieder? Alt gegen neu im privaten
-      Repository: hoerprobe/akt4/index.html.
-- [ ] N2821. **Summit City, Ghost Town, U-Bahnhof (27.11.2026):** In Summit City hängen die Wimpel
-      quer über dem Platz, am Nordrand steht eine Festbühne im Aufbau mit zwei Biertischen, auf der
-      Alm wachsen Wildblumen statt Blumenkästen und zwischen den Gipfelfelsen flache Latschen. Im
-      Bergladen stehen Regale mit Helmen, Seilen und Wanderschuhen, in der Bergstation helle
-      Holzbänke, bei Ward dunkelgrüne Ohrensessel. In Ghost Town ist der Friedhofszaun aus altem
-      Holz, die Tränke im Westen trocken, die Saloontreppe verwittert. Im stillgelegten U-Bahnhof
-      liegen Zeitungen und Laub, die Blitzspieler sitzen auf Flaschenkästen. Passt das, wirkt noch
-      etwas fremd?
-      **Antwort:** „N2821 ok“ oder was stört.
+- [ ] N2821. **Summit City, Ghost Town, U-Bahnhof und Capital Arena (27.11.2026; früher N2820):**
+      In Summit City hängen die Wimpel quer über dem Platz, am Nordrand steht eine Festbühne im
+      Aufbau mit zwei Biertischen, auf der Alm wachsen Wildblumen und zwischen den Gipfelfelsen
+      flache Latschen. Im Bergladen stehen Regale mit Helmen, Seilen und Wanderschuhen, in der
+      Bergstation helle Holzbänke, bei Ward dunkelgrüne Ohrensessel. In Ghost Town ist der
+      Friedhofszaun aus altem Holz, die Tränke im Westen trocken, die Saloontreppe verwittert. Im
+      stillgelegten U-Bahnhof liegen Zeitungen und Laub, die Blitzspieler sitzen auf
+      Flaschenkästen. Capital Arena: Draußen hängt über dem Säulenportal das blaue Banner
+      „Landesmeisterschaft“, hinter der Arena stehen Nadelbäume, auf den Flachdächern der Läden
+      Klimageräte, Lüftungen und Solarmodule, links auf dem Platz ein Hotdog-Karren von vorn wie
+      der Limonadenkarren rechts. In der Halle sitzen auf allen vier Tribünen Zuschauer, eine rote
+      Kordel trennt sie vom Spielfeld, die große Tafel zeigt Paarungen, der Fanshop ist ein Tresen
+      mit Trikots, der Reporter steht am Pressetisch. Wirkt das wie ein Finale? Kommst du überall
+      hin (Tür zur Halle, Turniertafel, Pressetisch, Fanshop, Finaltisch)?
+      **Antwort:** „N2821 ok“ oder Ort und was stört.
 - [ ] N2715. **Alle Schachvarianten spielbar (25.11.2026):** Am schnellsten am Varianten-Tisch
       in der Raststätte von Crossroads: Ambrose bietet dort Schach960, Drei-Schach, Atomschach,
       König der Hügel, Königsrennen, Räuberschach, Nebelschach und Entenschach an; Tandem spielst
@@ -1465,104 +1248,56 @@ app-release.aab upload`), im internen Test hochladen, Play App Signing annehmen.
       Königsrennen bei Earl (Weg Wüste–Summit), Räuberschach bei Ezra und Tandem am Lagerfeuer
       (Pinewood Camp), Nebelschach bei Theron (Bayou), Entenschach bei Ray im Sturmkeller (Prärie,
       Entenfeld), Falke und Bison bei Kira (Hochebene), Drache bei Sol am Drachenbrunnen (Summit
-      City, abends). Besprechen kann Ambrose diese Partien nicht, nur die klassischen.
+      City, abends); am Varianten-Tisch gibt es auch Falke und Bison und den Drachen, und nach
+      Nebel, Ente und Tandem dort kommt eine Rückmeldung (früher Teil von N2716). Besprechen kann
+      Ambrose diese Partien nicht, nur die klassischen.
       Schach960 gibt es auch bei der Bläserin Mabel vor dem wiederaufgebauten Musikhaus in Port Delacroix; zur Rochade erst den König, dann den eigenen Turm antippen: Klappt das auf dem Handy (früher N2630)?
       **Antwort:** „N2715 ok“ oder Variante und was nicht stimmt.
-- [ ] N2782. **Nachspielregel in der Vorrunde (27.11.2026):** In der Vorrunde der
-      Landesmeisterschaft braucht man 2 von 4 Punkten; ein Leser mit 1200 brauchte dafür oft sechs
-      bis zehn Partien. Neu: Nach der sechsten verlorenen Vorrundenpartie blättert die
-      Turnierleiterin in der Turnierordnung und sagt: „Sechs Partien verloren, und du sitzt immer
-      noch am Brett. Dafür gibt es die Nachspielregel.“ und „Ab jetzt reichen dir anderthalb Punkte
-      für das Halbfinale.“ Turnierleiterin und Turniertafel nennen danach 1,5 als Schwelle; wer
-      schon 1,5 Punkte hat, steht sofort im Halbfinale. Abgebrochene Partien zählen nicht. Bitte
-      testen: sechs Vorrundenpartien verlieren, dann einen Sieg und ein Remis holen. Schon
-      umgesetzt, Widerspruch genügt.
-      **Antwort:** „N2782 ok“ oder eine Notiz.
-- [ ] N2820. **Finale in der Capital Arena (27.11.2026):** Draußen hängt über dem Säulenportal das
-      blaue Banner „Landesmeisterschaft“, hinter der Arena stehen Nadelbäume, auf den Flachdächern
-      der Läden Klimageräte, Lüftungen und Solarmodule, und links auf dem Platz steht ein Hotdog-
-      Karren von vorn wie der Limonadenkarren rechts. In der Halle sitzen auf allen vier Tribünen
-      Zuschauer, eine rote Kordel trennt sie vom Spielfeld, die große Tafel zeigt Paarungen, der
-      Fanshop ist ein Tresen mit Trikots statt einer Marktbude, der Reporter steht am Pressetisch.
-      Wirkt das wie ein Finale? Kommst du weiter überall hin (Tür zur Halle, Turniertafel,
-      Pressetisch, Fanshop, Finaltisch)?
-      **Antwort:** „N2820 ok“ oder was stört.
-- [ ] N2659. **Abspann ohne doppelte Namen:** Im Abspann steht jede Figur nur einmal (vorher stand
-      „Mama“ dreimal in der Liste und acht Figuren doppelt). Fehlt jemand, oder steht noch jemand
-      doppelt?
-      **Rückmeldung:** „N2659 ok“ oder Namen.
 
 ### Spiel: iPhone, Querformat, Dunkelmodus und Bedienung
 
-- [ ] N2740. **Gehaltener Joystick über den Kartenwechsel und Brett in Safari (26.11.2026):**
-      (1) Draußen in Maple Falls den Joystick nach rechts halten und über den rechten Rand in den
-      Park laufen, ohne loszulassen: Auf der neuen Karte bleibt der Held einen Augenblick stehen
-      (wie bisher, damit niemand gleich in den nächsten Auslöser läuft) und läuft dann von allein
-      weiter. Früher musste man loslassen und neu drücken. Mit der Tastatur genauso.
-      (2) Auf dem iPhone in Safari (nicht als installierte App) eine Partie beginnen und den
-      ersten Zug machen: Das Brett springt nicht mehr nach oben, es steht vom ersten Zug an still.
+- [ ] N2740. **Brett in Safari (26.11.2026):** Auf dem iPhone in Safari (nicht als installierte
+      App) eine Partie beginnen und den ersten Zug machen: Das Brett springt nicht mehr nach oben,
+      es steht vom ersten Zug an still.
       **Antwort:** „N2740 ok“ oder was springt oder stockt.
-- [ ] N2674. **Hinweise nicht über dem Helden:** Im Park ganz nach oben an den Rand laufen: Hinweise
-      wie „Mit dem Steuerkreuz gehst du“ und Meldungen wie „Neu im Tagebuch“ stehen dann unten über
-      dem Kreuz. Steht der Held weiter unten, stehen sie oben. Sie verdecken weder den Helden noch
-      die Knöpfe. Bitte hoch und quer prüfen.
-- [ ] N2724. **Runde Pfeilknöpfe (25.11.2026):** In einer Vorführung oder Zeigefolge (etwa ein
-      Brettbeispiel im Dialog) sind die runden ◀ ▶ hell (creme mit goldenem Rand und dunkler
-      Schrift) und gut zu sehen, auch auf dunklem Grund.
-      **Antwort:** „N2724 ok“ oder wo ein runder Knopf schlecht zu sehen ist.
 - [ ] N2722. **Namensfeld und Eingaben im Dunkelmodus (25.11.2026):** Das Handy auf dunkle
       Darstellung stellen und ein neues Spiel beginnen. Das Namensfeld ist weiß mit dunkler
       Schrift und gut lesbar, ebenso jedes andere Eingabefeld im Spiel. Die Auswahlknöpfe (etwa
       Held oder Heldin) sind cremefarben mit goldenem Rand, der gewählte hebt sich ab.
       Dazu (früher N2661): Menü, Tagebuch, Deckwahl, Laden und Kartenknöpfe sind hell mit dunkler Schrift, Ort und Ziel in der Spielhülle hell auf Dunkelblau.
       **Antwort:** „N2722 ok“ oder Bildschirm und was schlecht lesbar ist.
-- [ ] N2663. **Gespräche quer:** Handy quer halten und mit jemandem sprechen. Das Gespräch steht
-      rechts als Spalte in voller Höhe, gegenüber dem Steuerkreuz; Held und Gesprächspartner
-      stehen links im Bild. Langer Text und viele Antworten lassen sich mit dem Finger rollen,
-      alle Antworten sind erreichbar. Ein Großbild steht daneben in der freien Fläche.
-      **Rückmeldung:** „N2663 ok“ oder Ort und Notiz.
-- [ ] N2664. **Tagebuch, Laden und Abspann quer:** Das Tagebuch nutzt quer die volle Höhe und rollt
-      mit dem Finger. Im Laden und im Abspann rollt nur der Inhalt, „Fertig“ und „Schließen“
-      stehen darunter und verdecken nichts.
-      **Rückmeldung:** „N2664 ok“ oder eine Notiz.
-- [ ] N2665. **Bretter quer:** In Partie, Aufgabenrunde, Vorführung und Gedächtnisstellung ist das
-      Brett quer ganz zu sehen, kein Steuerkreuz liegt darüber. Vor „Ans Brett“ ist das Ziel ganz
-      lesbar.
-      **Rückmeldung:** „N2665 ok“ oder Ort und Notiz.
 
 ### Spiel: Karteneditor am PC
 
-- [ ] N2861. **Karteneditor 2.0: Heldenprobe und Zeichentiefe (30.11.2026, dein Wunsch):** Neues
-      Paket aus dem privaten Repository (Ordner editor) laden, im Editor „Verwerfen“, Karte Maple
-      Falls Hauptstraße. Taste J: Der Held steht in der Mitte; zieh ihn vor das Diner (er steht
-      davor), hinter den großen Baum oben (er verschwindet, ein gestrichelter Umriss bleibt) und auf
-      eine Parkbank (rotes Kästchen: hier kann er nicht stehen). Rechts steht, was ihn verdeckt.
-      Dann ein Haus anklicken, Taste T: Rot sperrt, gelb verdeckt den Helden, grün liegt unter ihm;
-      die türkise Linie (Sortierlinie) nach oben ziehen und den Helden davor und dahinter stellen.
-      „+ Teilbereich“: ein Rechteck aufziehen, es bekommt eine eigene Linie (so sind Häuser mit
-      Vordach oder Veranda gemacht: je Bereich eine Linie; steht der Fuß des Helden unter der
-      Linie, ist er davor). Oben „Nur hier“ oder „Katalog (alle Karten)“ wählen; Strg+Z nimmt
-      alles zurück. Eine Maske je Pixel gibt es bewusst nicht: Ob ein Pixel den Helden verdeckt,
-      hängt davon ab, wo er steht; die feinste Stufe sind pixelgenaue Teilbereiche. Der Editor
-      rechnet mit demselben Code wie das Spiel.
-      **Antwort:** „N2861 ok“ oder was nicht wie im Spiel aussieht.
-- [ ] N2681. **Figuren fein verschieben im Karteneditor (Editor 1.8, Paket neu holen):** Eine Figur
-      anklicken und mit den Pfeiltasten verschieben: 1 Pixel je Druck, mit Umschalt 4 Pixel. Auf
-      dem Handy stehen im Eigenschaftenfeld die Pfeile für 1 Pixel und darunter eine Reihe für
-      4 Pixel. Höchstens 8 Pixel in jede Richtung; „Versatz zurücksetzen“ stellt die Figur wieder
-      genau auf ihr Feld. Sitzende erscheinen wie im Spiel auf ihrem Stuhl. Bitte etwa Sam im
-      Clubraum so stellen, dass die Beine über die Sitzfläche ragen, die Änderungen herunterladen
-      und zurückschicken; danach im Spiel nachsehen, ob Sam genauso sitzt.
-- [ ] N2699. **Karteneditor 1.9, Figuren und Markierungen getrennt:** Editor öffnen (neu aus dem
-      privaten Repository herunterladen). Oben steht „Figuren“ an und „Markierungen“ aus: Die Karte
-      zeigt alle Figuren und Tiere ohne farbige Kreise. P schaltet die Figuren, M die Markierungen,
-      der Browser merkt sich die Wahl.
-- [ ] N2700. **Karteneditor 1.9, Zustand wählen:** Eine sitzende Figur anklicken, im Feld „Zustand an
-      dieser Stelle“ auf „Boden“ tippen: Sie sitzt im Schneidersitz. „Zurück auf Standard“ stellt
-      die Regel wieder her, Strg+Z nimmt zurück. Den Straßenmusiker anklicken und das Standbild
-      „Idle“ wählen (Instrument in der Hand): Er zeigt es im Editor und nach dem Rückweg im Spiel.
-      Tiere haben dort ihre Ruhezustände (sitzen, schlafen, grasen). Tiere in einem Ruhezustand
-      bleiben im Spiel auf ihrem Feld, Schwimmer bewegen sich weiter (umgesetzt, Widerspruch genügt).
+- [ ] N2861. **Karteneditor 2.0: Heldenprobe, Zeichentiefe, Figuren (30.11.2026, dein Wunsch;
+      früher N2681, N2699, N2700 und N2702):** Neues Paket aus dem privaten Repository (Ordner
+      editor) laden, im Editor „Verwerfen“, Karte Maple Falls Hauptstraße. (1) Taste J: Der Held
+      steht in der Mitte; zieh ihn vor das Diner (er steht davor), hinter den großen Baum oben (er
+      verschwindet, ein gestrichelter Umriss bleibt) und auf eine Parkbank (rotes Kästchen: hier
+      kann er nicht stehen). Rechts steht, was ihn verdeckt. (2) Ein Haus anklicken, Taste T: Rot
+      sperrt, gelb verdeckt den Helden, grün liegt unter ihm; die türkise Linie (Sortierlinie) nach
+      oben ziehen und den Helden davor und dahinter stellen. „+ Teilbereich“: ein Rechteck
+      aufziehen, es bekommt eine eigene Linie (so sind Häuser mit Vordach oder Veranda gemacht: je
+      Bereich eine Linie; steht der Fuß des Helden unter der Linie, ist er davor). Oben „Nur hier“
+      oder „Katalog (alle Karten)“ wählen; Strg+Z nimmt alles zurück. Eine Maske je Pixel gibt es
+      bewusst nicht: Ob ein Pixel den Helden verdeckt, hängt davon ab, wo er steht; die feinste
+      Stufe sind pixelgenaue Teilbereiche. Der Editor rechnet mit demselben Code wie das Spiel.
+      (3) Oben stehen „Figuren“ an und „Markierungen“ aus: Die Karte zeigt alle Figuren und Tiere
+      ohne farbige Kreise; P schaltet die Figuren, M die Markierungen, der Browser merkt sich die
+      Wahl. (4) Eine Figur anklicken und mit den Pfeiltasten verschieben: 1 Pixel je Druck, mit
+      Umschalt 4 Pixel (auf dem Handy Pfeile im Eigenschaftenfeld), höchstens 8 Pixel in jede
+      Richtung; „Versatz zurücksetzen“ stellt sie wieder genau auf ihr Feld. Sitzende erscheinen
+      wie im Spiel auf ihrem Stuhl. Etwa Sam im Clubraum so stellen, dass die Beine über die
+      Sitzfläche ragen. (5) Eine sitzende Figur anklicken, im Feld „Zustand an dieser Stelle“ auf
+      „Boden“ tippen: Sie sitzt im Schneidersitz; „Zurück auf Standard“ stellt die Regel wieder
+      her. Den Straßenmusiker anklicken und das Standbild „Idle“ wählen (Instrument in der Hand).
+      Tiere haben dort ihre Ruhezustände (sitzen, schlafen, grasen); Tiere in einem Ruhezustand
+      bleiben im Spiel auf ihrem Feld, Schwimmer bewegen sich weiter (umgesetzt, Widerspruch
+      genügt). (6) Die Änderungen herunterladen und zurückschicken; danach im Spiel nachsehen, ob
+      alles genauso steht. Deine Kartenänderungen vom 20.11. sind übernommen (Carla versperrt den
+      Weg zum Club nicht mehr, Transparenz am Ausgang, das geschlossene Gatter an der Landstraße
+      sperrt bis zur Tafel, Fußmatten direkt hinter den Türen).
+      **Antwort:** „N2861 ok“ oder Unterpunkt und was nicht wie im Spiel aussieht.
 
 ### App: Website, erster Start und Rundgang
 
@@ -2453,18 +2188,6 @@ Zum Abhaken gibt es die Fragen zum Schach-Abenteuer auch als Seite mit „Empfeh
 und Notiz (Wunsch des Autors, 8.11.2026): https://claude.ai/artifact/Kumk513LwSbbDJ3wJ2aJC3 (privat,
 nur für dich). Der Spiel-Chat liest die Antworten von dort und arbeitet sie hier ein.
 
-### Q23 Schach-Abenteuer: Bildwünsche für PixelLab (1.12.2026)
-
-- [ ] Q23-1. **Statisten, die nur PixelLab zeichnen kann:** Die Kartenprüfung fand Stellen, an denen
-      ein passender Statist fehlt. Alles andere (Gebäude, Gegenstände, Porträts) baut Claude gerade
-      mit Gemini. Gebraucht werden: ein Bademeister mit Trillerpfeife, auch sitzend (Badestelle
-      Pinewood), eine Anglerin mit Angel, auch auf dem Klappstuhl (bisher nur Angler), ein zweiter
-      Hofhelfer ohne Strohhut (Kürbishof und Weiden, damit nicht alle gleich aussehen), ein
-      Holzfäller (Pinewood), eine Radfahrerin und ein Radfahrer mit Rad (bisher stehen Radler ohne
-      Rad da). Je Figur 4 Richtungen mit Gehen, beim Bademeister und der Anglerin dazu der Zustand
-      Stuhl. **Antwort:** „Q23-1 ok“ (Claude schreibt dir die Wortlaute für PixelLab in eine
-      Liste) oder welche du weglassen willst.
-
 ### Q22 Schach-Abenteuer: Runde 7 (10.11.2026)
 
 - [ ] Q22-1. **Der Wanderer mit dem gelben Rucksack:** - Wer: Auf jeder Route liegt eine Seite aus seinem Manuskript, Kapitel 0 bis 12. Er ist ein
@@ -2548,44 +2271,9 @@ Seiten werden nur verlinkt; die Tablebase passt offline nicht in die App (bis f�
 
 ### Q27 Name des Spiels und Fragen aus dem Lektorat (27.11.2026)
 
-- [ ] Q27-2. **Clubkampf in Cedar Creek vor dem Bus:** Man kann den Clubkampf bei Mrs. Okafor am
-      Morgen spielen, bevor das Team mit dem Bus ankommt. Schon umgesetzt: Der Coach reagiert darauf
-      („Ihr habt schon gespielt? Ohne Pfiff?“). Empfehlung: so lassen, weil eine erzwungene
-      Reihenfolge mehr Wartezeit bringt. Alternative: Mrs. Okafor wartet auf das Team.
-      **Antwort:** „so lassen“ oder „warten“.
-- [ ] Q27-3. **Doppelte Vornamen:** Es gab zwei Earls (den Lokführer, mit dem Marian Shaw am
-      Stellwerk seit 23 Jahren spielt, und Earl Dubois am Diner in Akt 4) und zwei Ruths (Oma Ruth
-      und Ruth Keene, „Mama Bear“). Schon umgesetzt, Widerspruch genügt: Der Lokführer heißt jetzt
-      **Clyde**, nicht Walt, weil es Walt schon gibt (Walt Miller am Kürbishof, Akt 1). Er kommt nur
-      in Marians vier Sätzen vor („Seit dreiundzwanzig Jahren spiele ich mit Clyde, dem Lokführer
-      vom Güterzug“, „Clyde sieht so etwas sofort“, „Clyde hat geantwortet“, „Clyde würde das
-      sofort sehen“); ein Porträt oder einen Tagebucheintrag hat er nicht. Ruth Keene heißt im
-      ganzen Spiel nur noch „Mama Bear“: Ihr Name über dem Dialog im Hinterzimmer des Diners ist
-      „Mama Bear“, und sie stellt sich so vor: „Mama Bear. So heiße ich am Funk, und so heiße ich
-      hier.“ Statt „Hier hinten darf ich einfach Ruth sein“ sagt sie jetzt „Meinen richtigen Namen
-      kennt hier hinten keiner. Den brauche ich auch nicht.“ Oma Ruth bleibt Ruth. Ein Rest im
-      Spiel: Im Hinterzimmer zeigt sie noch das kleine Porträt, nicht das neue Gemini-Blatt von
-      Mama Bear (das Blatt liegt im privaten Paket nur unter dem Namen mama-bear).
-      **Antwort:** „ok“, andere Namen oder „zurück“.
 - [ ] Q27-4. **Ambroses Fernpartien:** Ambrose sagt „Zwölf Jahre habe ich Partien in Briefen
       gespielt“, die Fernpartie mit Hale lief aber nur etwa 1859 bis 1866. Empfehlung: so lassen und
       so verstehen, dass er mehrere Fernpartien spielte (vor Hale mit anderen). Im Spiel heißt es
       jetzt außerdem „hundertsechzig Jahre lang“ statt „seit New York“ auf das Brett gestarrt; der
       Romantext (akt4_teil1) sagt noch „seit New York“. Soll der Roman angeglichen werden?
       **Antwort:** „so lassen“ oder die Zahl; zum Roman „ja“ oder „nein“.
-- [ ] Q27-5. **Münzen in Akt 1 und 2:** Die Messung zeigte: Wer sparsam spielt, hat nach Maple Falls
-      alles gekauft, Cedar Creek hat keinen Laden und Riverton ist billig; so kam man mit etwa 470
-      Münzen nach Ironwood und behielt dort 360. Schon umgesetzt, Widerspruch genügt (Testpunkt
-      N2848): In Cedar Creek steht auf der Wiese neben der Bushaltestelle der **Bücherbasar der
-      Bibliothek**, ein Tisch mit Kartons und einer Blechdose als Kasse, ohne Verkäufer. Dort gibt
-      es drei Gegenstände: Glücksbauer am Lederband (15 Münzen; Mr. Dunmore in der Drechslerei
-      erkennt ihn, er hat ihn gedreht), altes Schachbuch mit Randnotizen (30; Mrs. Okafor weiß, dass
-      es dreißig Jahre im Keller stand) und gebrauchte Schachuhr (45; Mr. Harlan in Riverton richtet
-      sie und schenkt dir die Karte „Auszeit“). In Ednas Eisenwaren in Ironwood gibt es jetzt die
-      dauerhafte mittlere Karte **Goldene Angriffsregel** für 150 (in Desert Springs weiter 160).
-      Neue Messung (drei Startwerte): Der sparsame Spieler verlässt Ironwood mit 210 statt 360
-      Münzen und endet Akt 2 mit 150 bis 275 statt 300 bis 425; der normale gibt in Akt 1 rund 90
-      Münzen mehr aus und endet Akt 2 mit 0 bis 40; der verschwenderische ist wie vorher meist bei
-      null, kommt aber überall durch. Alle Ziele der Wirtschaft bleiben erfüllt (Silber, eine
-      leichte Karte vor jedem Clubkampf, Rest am Ende 290 bis 365, höchstens 400).
-      **Antwort:** „ok“, „zurück“ oder andere Preise und Gegenstände.

@@ -2021,3 +2021,106 @@ rastete die bewegte Leinwand in jedem Bild anders ein. 0.3.117 rundet `--sicher-
 round(up, …, 1px). Der Autor bestätigt: Das Ruckeln ist weg. Regel für später: Abstände, die
 Leinwand oder Brett verschieben, immer auf ganze Pixel runden.
 
+### Aufgabenliste ausgedünnt (5.12.2026)
+
+Spielteil von `docs/AUFGABEN_AUTOR.md` (Regel 8: der Autor liest auf dem Handy) auf etwa die
+Hälfte gebracht: „Zuerst: die 15 wichtigsten“ ohne die neuen Punkte ab N2963 und alle Abschnitte
+„Spiel: …“ vorher 143 offene Punkte, nachher 71; „Zuerst“ hat wieder genau 15. Teil 2 Spielfragen
+vorher 6, nachher 2 (Q22-1, Q27-4). Bestätigungen des Autors fanden sich für keinen dieser Punkte;
+gestrichen wurde nur, was in einem neueren Punkt aufgeht (der nennt dann „früher N…“), was ein
+späterer Umbau überholt hat oder was ein Dauertest sicherstellt. Was Aussehen, Gefühl, Wortlaut,
+Schwierigkeit oder Klang braucht, bleibt. Die Abschnitte „Nur noch kurz ansehen (vorgeprüft)“
+und „App: …“ sind unverändert.
+
+Zusammengelegt (der neuere Punkt übernimmt den Prüfweg vollständig):
+
+- N2899 Chessfare bei Cloudflare einrichten: in N2900 (Adresse der Spielseite), gleiche Einrichtung.
+- N2895 Play Store, N2898 zwei Android-Apps: in N2903 (Testinstallation), mit beiden Paketnamen.
+- N2745 Reiter „Abenteuer“, Leserfassung: in N2896 (Reiter vor dem Schritt nach main), dieselbe Frage.
+- N2750 zwei Spielstände, N2751 „Weiter“ nach der Partie: in N2753 (Spielstände, zwei Tabs).
+- N2854 Hinter Häusern und Dächern: in N2897 (Pavillon und Bahnhof Riverton), gleiche Prüfung.
+- N2841 Rivale per Zufall: in N2842 (Name nur beim Start), beides die Wahl beim neuen Spiel.
+- N2847 Sichtbarkeit im Dialog, N2730 Wer spricht, ist da (Akt 1), N2735 keine Zeile gestrichen:
+  in N2849 (Wer spricht, ist im Bild, alle Akte). Die Kartenbefunde aus N2847 (Bell, Sol, Silas,
+  Earl, Pops, Delphine) sind erledigt (sichtbarkeit_geprueft.py meldet nur noch den
+  Kapuzenspieler im U-Bahnhof); diese Frage steht jetzt in N2849.
+- N2677 Figuren rennen, N2680 Figuren schauen dich an: in N2853 (Tessa läuft vorbei).
+- N2865 Sperren von unten, N2869 an Figuren vorbei, N2879 Zeichenreihenfolge, N2888 Kollision
+  neuer Bilder, N2714 Teil 1 (Lücke zwischen den Villen): in N2894 (Laufen, Sperren, Verdecken).
+- N2880 Natur, N2884 Kartenblick, N2886 Felswände: in N2887 (Natur, Fels und Übergänge).
+- N2870 Kartenprüfung abgeschlossen: in N2871 (Reste der Kartenprüfung), dieselbe Prüfung.
+- N2739 Gemini-Bilder 26.11.: in N2741 (Gemini-Bilder 27.11.).
+- N2850 Porträts für alle, N2885 Teil Statisten: in N2867 (Mama mit offenem Haar), alles Porträts.
+- N2875 Bots in der Welt, N2885 Teil Bots: in N2876 (Bots, Namensvettern).
+- N2694 Figurengrößen, N2698 PixelLab-Figuren, N2718 Teil Sitzen: in N2737 (Figuren).
+- N2724 runde Pfeilknöpfe, N2718 Teil Tauben, Enten, Gullys, N2714 Teil 3 (keine Tiere auf dem
+  Schoß): in N2858 (Befunde vom 29.11.).
+- N2652 „Was bisher geschah“: in N2856 (Tagebuch als Buch, Lesezeichen „Geschichte“).
+- N2646 Nacht zum 20.11.: Abschied neu laden, Henri, Tonspeicher, Leertaste in N2872 (Großer
+  Durchgang, Unterpunkt h); Haustür doppelt mit N2863, Lektorat überholt durch N2873, Reaktion nach
+  verlorenem Clubkampf und Remis sichert der Dauertest `rueckmeldung.cjs` („0 Funde“), Juno nennt
+  Pinewood sichert `naechsterschritt`, Umwandlung quer mit Fokus `abenteuer-zugang.spec.ts`
+  („Umwandlungsauswahl quer: Fokus auf der Dame“), Deckwahl quer `abenteuer-querformat.spec.ts`.
+- N2683 räumliche Geräusche, N2685 Musik in Spuren, N2686 Musik Akt 1 und 2, N2687 Musik Akt 3,
+  N2691 Musik Akt 4: in N2692 (Musik und Geräusche aller Akte), je ein Unterpunkt.
+- N2770 Maple Falls aufgeräumt, N2868 Gartentore: in N2904 (Befunde aus den Fotos); die Spüle aus
+  N2770 ist durch den Spülenschrank aus N2904 überholt.
+- N2620 neue Karten: in N2720 (Kiosk); die schon geprüften Ladenpreise sind weggelassen.
+- N2708 bis N2712 Partiebesprechung: in N2721 (Meine Partien), je ein Unterpunkt.
+- N2654 Akt 1, worauf achten: in N2863 (Cedar Creek, deine drei Befunde), beide Sternennacht.
+- N2716 Lage im Dialog: in N2852 (Rivale an der Haltestelle); der Satz zum Varianten-Tisch in
+  N2715.
+- N2790 und N2791 Cedar Creek aufgeräumt: in N2855 (Bibliothek, Kellertreppe).
+- N2637 Was überall gilt: Wegsperren und kurze Straßenbegegnungen in N2655, Türen und
+  Innenräume in N2737, Lektorat in N2873; „nach dem Abschied spricht Ambrose nicht mehr“ sichert
+  `ambrose-danach.cjs` („0 Funde“), Meldungen erst nach dem Dialog `abenteuer-querformat.spec.ts`
+  („Meldung wartet, bis die Deckwahl zu ist“).
+- N2800 Riverton aufgeräumt: in N2801 (Ironwood, Kanalweg, Landstraße).
+- N2810 Silicon Bay und Desert Springs: in N2811 (Port Delacroix).
+- N2820 Capital Arena: in N2821 (Summit City, Ghost Town, U-Bahnhof).
+- N2681 Editor 1.8, N2699 und N2700 Editor 1.9, N2702 Kartenänderungen vom 20.11.: in N2861
+  (Karteneditor 2.0), Fassungen 1.x überholt, die Funktionen als Unterpunkte.
+- Q27-2 Clubkampf in Cedar Creek vor dem Bus: in N2873 (die Stichprobe dort ist genau diese
+  Stelle), Empfehlung „so lassen“ umgesetzt.
+- Q27-3 doppelte Vornamen, Q27-5 Münzen in Akt 1 und 2: in N2848 (Basar, zwei Namen), das schon
+  auf beide verwies.
+
+Durch einen Dauertest gesichert (nur Funktion, kein Urteil des Autors nötig):
+
+- N2641 Zielpfeil nur auf Wunsch: `abenteuer-zielpfeil.spec.ts` („Zielpfeil auf Wunsch: aus, im
+  Tagebuch an, zum Ziel, danach zum nächsten Schritt“).
+- N2650 Münzen nur, wenn sich etwas ändert: `abenteuer-laden.spec.ts` („Belohnung: die Münzkiste
+  am Flussweg, die Anzeige zählt hoch und blendet aus“).
+- N2659 Abspann ohne doppelte Namen: `oberwelt/Abspann.test.ts` („nennt jeden Namen genau
+  einmal“, „lässt keine Figur der Welt aus“).
+- N2663 Gespräche quer: `abenteuer-quertext.spec.ts` (Seitenspalte, langes Rollen, Großbild).
+- N2664 Tagebuch, Laden und Abspann quer: `abenteuer-quertext.spec.ts` („Tagebuch in voller
+  Höhe“) und `abenteuer-querformat.spec.ts` („Laden: „Fertig“ steht unter den Waren“).
+- N2665 Bretter quer: `abenteuer-querbretter.spec.ts` und `abenteuer-querformat.spec.ts`
+  („Einstieg der Wegsperre S15: das Ziel steht vor „Ans Brett“ ganz im Bild“).
+- N2670 Einleitung mit Mama: `abenteuer.spec.ts` („Einstieg: Einleitung vor dem Haus, mit Mama
+  hinein, Auftrag für den Dachboden“).
+- N2674 Hinweise nicht über dem Helden: `abenteuer-hinweislage.spec.ts` (hoch und quer, Held
+  oben und unten).
+- N2706 Kartenwahl vor der Partie: `abenteuer-deckwahl.spec.ts` („Karten behalten ihre Höhe, nur
+  eine Erklärung steht da“) und `abenteuer-querformat.spec.ts` (Deckwahl quer).
+- N2714 Teil 2, Katze verscheuchen: `abenteuer-tiere.spec.ts`; das Verscheuchen prüft der
+  Autor ohnehin im neueren N2965.
+- N2719 Gefahrenradar: `anbindung/gefahrenradar.test.ts` (Turm auf h1, ungedeckt rot, gedeckt
+  nicht, drohendes Matt).
+- N2728 Fenster mit Weiter-Knopf: `abenteuer-knopffenster.spec.ts` („Pflichtknöpfe ohne Rollen
+  sichtbar“, hoch und quer).
+- N2731 Juno begleitet dich: `abenteuer-gefolge.spec.ts` (Ortsschild, Kartenwechsel, Obststand).
+- N2754 Zurück-Taste in der Ladeliste: `abenteuer-hauptmenue.spec.ts` (Rückfrage, dann
+  Ladeliste, dann Hauptmenü); dazu steht die Zurück-Taste als „Nein“ in N2840.
+- N2740 Teil 1, gehaltener Joystick über den Kartenwechsel: `abenteuer-gehalten.spec.ts`; Teil 2
+  (Brett in Safari) bleibt als N2740.
+- N2781 Ausweg bei Miss Odile: `dialog/odile-notausgang.test.ts` (dritte Niederlage, Sätze, Ambrose,
+  Wüstenzug ohne Nadel). Die Regel selbst bleibt beschlossen (Regel 9, Widerspruch genügt).
+- N2782 Nachspielregel in der Vorrunde: `dialog/vorrunde-nachspiel.test.ts` (sechs Niederlagen,
+  1,5 Punkte, Abbruch zählt nicht, gleich ins Halbfinale). Die Regel bleibt beschlossen.
+
+Überholt:
+
+- Q23-1 Statisten für PixelLab: geliefert und eingebaut (PixelLab Mappe 19, Statistenrollen
+  `bademeister`, `holz`, `rad`, Anglerin und Hofhelfer; Porträts in N2867).

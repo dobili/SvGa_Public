@@ -371,3 +371,18 @@
   background: var(--gold-text);
   color: var(--flaeche);
 }
+
+/* Zeile „Hier verlässt du das Buch“ über den Momenten (Funktion B, Buchabweichung.tsx). */
+.buchabweichung {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+.buchabweichung > p {
+  flex-basis: 100%;
+  margin: 0;
+}
+.buchabweichung-satz svg {
+  vertical-align: -0.15em;
+}

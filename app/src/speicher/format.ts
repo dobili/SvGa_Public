@@ -36,6 +36,11 @@
  *   es keinen Spielstand (null). Der Stand hat eine eigene Version (speicher/abenteuerstandLesen.ts).
  *   Seit 27.11.2026 ruhen weitere Spielstände in „abenteuerplaetze“ (abenteuerplaetzeLesen.ts),
  *   seit 28.11.2026 liegen Sicherungen des Lesers in „abenteuersicherungen“.
+ * - Format 12: dazu „eigeneAbweichungen“, die eigenen Eröffnungsabweichungen aus Partien mit den
+ *   Angaben ihrer Wiederholungskarten (training/eigeneabweichungen.ts, Funktion B, 5.12.2026).
+ *   Format 11 ist eine Teilmenge: Fehlt das Feld, ist der Stand leer, und die App prüft die
+ *   gespeicherten Partien im Leerlauf nach (useAbweichungsNachtrag). Eine ältere App lehnt
+ *   Format 12 als „neuer“ ab und hebt die Daten auf.
  * Abhängigkeiten: speicher/stufenskala.ts, training/trainer (Kennungen der Trainer), training/wiederholung (Karten),
  * training/fehlerdatenbank (Fehler), training/lernsammlung (Sammlung), training/variationen*
  * (Varianten), speicher/partien.ts.
@@ -57,9 +62,11 @@ import { variationenAus } from "../training/variationenLesen";
 import { abenteuerstandAus } from "./abenteuerstandLesen";
 import type { Abenteuerstand, Ruheplatz, Sicherung } from "../abenteuer/schnittstelle/spielstand";
 import { abenteuerplaetzeAus, abenteuersicherungenAus } from "./abenteuerplaetzeLesen";
+import { abweichungsstandAus } from "./abweichungenLesen";
+import { LEERER_ABWEICHUNGSSTAND, type Abweichungsstand } from "../training/eigeneabweichungen";
 
 /** Aktuelle Version des Formats. Jede Änderung am Aufbau erhöht sie und ergänzt wandleUm. */
-export const SCHEMA_VERSION = 11;
+export const SCHEMA_VERSION = 12;
 /** Bis zu dieser Version gab es acht Stufen (Umrechnung beim Laden). */
 const LETZTE_ACHT_STUFEN = 5;
 /** Bis zu dieser Version gab es kein Tagesprotokoll (Nachtrag beim Laden). */
@@ -270,6 +277,8 @@ export interface Nutzerdaten extends Gamifizierungsdaten {
   readonly abenteuerplaetze: readonly Ruheplatz[];
   /** Sicherungen des Lesers je Platz (anbindung/sicherungen.ts, 28.11.2026); zusätzliches Feld. */
   readonly abenteuersicherungen: readonly Sicherung[];
+  /** Eigene Eröffnungsabweichungen aus Partien (ab Format 12, training/eigeneabweichungen.ts). */
+  readonly eigeneAbweichungen: Abweichungsstand;
 }
 
 /** Ergebnis einer Prüfung: umgewandelte Daten oder ein Grund für den Leser. */
@@ -302,6 +311,7 @@ export function leereDaten(jetzt: Date): Nutzerdaten {
     abenteuer: null,
     abenteuerplaetze: [],
     abenteuersicherungen: [],
+    eigeneAbweichungen: LEERER_ABWEICHUNGSSTAND,
     ...LEERE_GAMIFIZIERUNG,
   };
 }
@@ -427,6 +437,7 @@ function aktuellesFormatAus(roh: Roh, jetzt: Date): Nutzerdaten {
     abenteuer: abenteuerstandAus(roh.abenteuer),
     abenteuerplaetze: abenteuerplaetzeAus(roh.abenteuerplaetze),
     abenteuersicherungen: abenteuersicherungenAus(roh.abenteuersicherungen),
+    eigeneAbweichungen: abweichungsstandAus(roh.eigeneAbweichungen),
     ...gamifizierungAus(roh),
   };
 }
@@ -453,7 +464,7 @@ export function wandleUm(roh: unknown, jetzt: Date): Pruefergebnis {
   if (version > SCHEMA_VERSION) return { ok: false, grund: "neuer", version };
   // Jedes ältere Format ist eine Teilmenge des neueren: Format 0 (Merker) ohne Fortschritt und
   // Version, Format 1 ohne „spiel“, Format 2 ohne „karten“, Format 3 ohne „fehler“, Format 4 ohne
-  // „sammlung“, Format 7 ohne „variationen“. Fehlende Teile ergänzt das Lesen leer. Bis Format 5
+  // „sammlung“, Format 7 ohne „variationen“, Format 11 ohne „eigeneAbweichungen“. Fehlende Teile ergänzt das Lesen leer. Bis Format 5
   // gab es acht Stufen.
   const umgerechnet =
     version <= LETZTE_ACHT_STUFEN ? { ...roh, spiel: stufenUmgerechnet(roh.spiel) } : roh;

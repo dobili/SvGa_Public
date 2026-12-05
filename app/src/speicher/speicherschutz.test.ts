@@ -7,7 +7,7 @@
  * Abhängigkeiten: testhilfen.ts (fake-indexeddb), vitest.
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { Nutzerdaten } from "./format";
+import { SCHEMA_VERSION, type Nutzerdaten } from "./format";
 import { frischeUmgebung } from "./testhilfen";
 
 const JETZT = new Date("2026-12-04T10:00:00.000Z");
@@ -124,7 +124,7 @@ describe("Stand einer neueren App aus einem anderen Tab", () => {
     await speicher.lade(JETZT);
     const fremd = {
       ...((await datenbank.liesRoh()) as object),
-      schemaVersion: 12,
+      schemaVersion: SCHEMA_VERSION + 1,
       neuesFeld: [1, 2, 3],
     };
     await datenbank.schreibeRoh(fremd);

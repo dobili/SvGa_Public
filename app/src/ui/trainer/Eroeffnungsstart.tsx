@@ -12,7 +12,13 @@ import type { ReactNode } from "react";
 import { t } from "../../i18n/sprache";
 import type { TrainerKennung } from "../../training/trainer";
 import type { Repertoireeroeffnung } from "../../training/repertoiretrainer";
-import { einstellung, seitenzeile, SEITEN, type Einstellung } from "./startkarte/einstellung";
+import {
+  einstellung,
+  seitenzeile,
+  SEITEN,
+  type Einstellung,
+  type Startmodus,
+} from "./startkarte/einstellung";
 import { Startkarte } from "./startkarte/Startkarte";
 import { useGemerkt } from "./startkarte/useGemerkt";
 
@@ -38,6 +44,7 @@ export function Eroeffnungsstart({
   hinweis = null,
   zusatz,
   starte,
+  modi = [],
 }: {
   kennung: TrainerKennung;
   eroeffnungen: readonly Repertoireeroeffnung[];
@@ -46,6 +53,8 @@ export function Eroeffnungsstart({
   hinweis?: ReactNode;
   zusatz: string;
   starte: (wahl: Eroeffnungswahl) => void;
+  /** Weitere Arten zu üben (Repertoire-Trainer: „Wiederholen“ der eigenen Abweichungen). */
+  modi?: readonly Startmodus[];
 }) {
   const kennungen = eroeffnungen.map((e) => e.id);
   const [id, setzeId] = useGemerkt(kennung, feld, kennungen, kennungen[0] ?? "");
@@ -66,6 +75,7 @@ export function Eroeffnungsstart({
       testkennung={`${kennung}-wahl`}
       zeilen={[...vorne, ...(gewaehlt ? [eroeffnungszeile] : []), seitenzeile(seite, setzeSeite)]}
       hinweis={hinweis}
+      modi={modi}
       start={{
         zusatz,
         gesperrt: gewaehlt === null,

@@ -11,6 +11,8 @@
  * Seit der Prüfung vom 4.12.2026 zählen auch Taktik, Falle und Endspiel nur vorhandene Aufgaben,
  * Röntgen kennt die Stellungen aus Zugfolgen, und die Übersicht nennt den nächsten Termin nur
  * aus Karten mit Aufgabe. Daten werden nur geladen, wenn es Karten des Trainers gibt.
+ * Seit 5.12.2026 (Funktion B) zählen Karten des Repertoire-Trainers, wenn ihre Stelle in den
+ * eigenen Abweichungen steht und nicht verworfen ist (training/eigeneabweichungen.ts).
  * Abhängigkeiten: training/wiederholbar.ts, training/buchstellungen.ts, training/roentgenstufen.ts,
  * daten/trainerdaten.ts, daten/laden.ts.
  */
@@ -40,6 +42,7 @@ import {
   type Karten,
   type WiederholterTrainer,
 } from "../../../training/wiederholung";
+import type { Abweichungsstand } from "../../../training/eigeneabweichungen";
 import { useDaten } from "../bausteine/useDaten";
 
 /** Trainer, deren Aufgaben feste Kennungen in den Trainerdaten haben. */
@@ -54,6 +57,8 @@ interface Quellen {
   readonly buch: readonly Buchstellung[] | null;
   readonly roentgen: readonly Buchstellung[] | null;
   readonly kennungen: ReadonlyMap<FesterTrainer, ReadonlySet<string>> | null;
+  /** Stellen der eigenen Abweichungen, die geübt werden (nicht verworfen). */
+  readonly eigene: ReadonlySet<string>;
 }
 
 /** Welche der Kennungen gibt es noch? null: Daten fehlen (dann gelten alle). */
@@ -92,6 +97,7 @@ const FILTER: Readonly<Record<WiederholterTrainer, Filter>> = {
   ),
   roentgen: ueber((q) => q.roentgen, roentgenaufgabenAus, roentgenkennung),
   planbilanz: ueber((q) => q.buch, lapaufgabenAus, lapkennung),
+  repertoire: (ids, q) => ids.filter((id) => q.eigene.has(id)),
 };
 
 /** Die Kennungen der Aufgaben mit festen Kennungen; Taktik samt Zusatzaufgaben (Lichess). */
@@ -113,6 +119,15 @@ async function ladeKennungen(): Promise<Map<FesterTrainer, Set<string>>> {
 }
 
 const nichts = () => Promise.resolve(null);
+
+/** Die Stellen der eigenen Abweichungen mit Karte: alle, die nicht verworfen sind. */
+export function geuebteAbweichungen(eintraege: Abweichungsstand["eintraege"]): Set<string> {
+  return new Set(
+    Object.entries(eintraege)
+      .filter(([, e]) => !e.verworfen)
+      .map(([kennung]) => kennung),
+  );
+}
 
 /** Lädt nur, wenn nötig. Ausgabe: Wert (sonst null) und ob noch geladen wird. */
 function useQuelle<T>(noetig: boolean, lade: () => Promise<T>, schluessel: string) {
@@ -154,9 +169,15 @@ export function useVorhandeneAufgaben(): VorhandeneAufgaben {
     "roentgenstellungen",
   );
   const kennungen = useQuelle(hatKarten(karten, FESTE_TRAINER), ladeKennungen, "aufgabenkennungen");
+  const abweichungen = useSpeicher((z) => z.daten.eigeneAbweichungen.eintraege);
   const quellen = useMemo<Quellen>(
-    () => ({ buch: buch.wert, roentgen: roentgen.wert, kennungen: kennungen.wert }),
-    [buch.wert, roentgen.wert, kennungen.wert],
+    () => ({
+      buch: buch.wert,
+      roentgen: roentgen.wert,
+      kennungen: kennungen.wert,
+      eigene: geuebteAbweichungen(abweichungen),
+    }),
+    [buch.wert, roentgen.wert, kennungen.wert, abweichungen],
   );
   return {
     filtere: (trainer, ids) => (ids.length === 0 ? [] : (FILTER[trainer](ids, quellen) ?? ids)),

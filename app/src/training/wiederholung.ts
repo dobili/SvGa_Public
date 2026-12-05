@@ -58,6 +58,9 @@ export function uebungAusKarte(kennung: string): string | null {
  * LAP-Übung der Planbilanz: Ihre Aufgaben bekommen feste Kennungen aus Abbildung und Feld
  * (training/wiederholbar.ts). Koordinaten bleiben draußen (zufällige Felder). Das Speicherformat
  * bleibt gleich: Karten sind nach Kennung abgelegt („struktur:…“, „zaehlen:bilanz-1.26-d4“).
+ * Seit 5.12.2026 (Funktion B) auch der Repertoire-Trainer: Seine Karten sind die eigenen
+ * Eröffnungsabweichungen des Lesers aus Partien, Kennung aus der Stellung
+ * („repertoire:r1bqkbnr/… w KQkq -“, training/eigeneabweichungen.ts).
  */
 export const WIEDERHOLTE_TRAINER = [
   "taktik",
@@ -67,6 +70,7 @@ export const WIEDERHOLTE_TRAINER = [
   "zaehlen",
   "roentgen",
   "planbilanz",
+  "repertoire",
 ] as const;
 export type WiederholterTrainer = (typeof WIEDERHOLTE_TRAINER)[number];
 

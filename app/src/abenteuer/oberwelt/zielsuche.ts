@@ -18,7 +18,7 @@ import type { Questdaten, Spieldaten } from "../daten/laden";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { erfuellt } from "../regeln/bedingung";
 import { verfolgteLaufendeQuest } from "../regeln/verfolgung";
-import { TAGESGEGNER, gegnerDesTages, tagDesGeraets } from "../regeln/tagesgegner";
+import { TAGESGEGNER, gegnerDesTages, tagDesGeraets } from "../regeln/tageskalender";
 import { HAUPTLUECKEN, wasJetzt } from "./wasjetzt";
 
 /** Kantenlänge einer Kachel der Tiled-Karten in Pixeln. */
@@ -164,7 +164,7 @@ export function lueckenziel(
  */
 export function verfolgtesZiel(stand: Abenteuerstand, daten: Spieldaten): Zielangabe | null {
   const kennung = verfolgteLaufendeQuest(stand);
-  // Gegner des Tages (regeln/tagesgegner.ts): der Pfeil zeigt auf die Figur des heutigen Gegners.
+  // Gegner des Tages (regeln/tageskalender.ts): der Pfeil zeigt auf die Figur des heutigen Gegners.
   if (kennung === TAGESGEGNER) return figurangabe(gegnerDesTages(tagDesGeraets(new Date())));
   const q = stand.quests.find((x) => x.kennung === kennung && !x.erledigt);
   const schritt = q ? daten.quests.find((d) => d.kennung === q.kennung)?.schritte[q.schritt] : null;

@@ -11,7 +11,7 @@
  * Abhängigkeiten: schnittstelle/spielstand.ts.
  */
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
-import { TAGESGEGNER, herausforderungOffen, tagDesGeraets } from "./tagesgegner";
+import { TAGESGEGNER, herausforderungOffen, tagDesGeraets } from "./tageskalender";
 
 /**
  * Die Kennung der verfolgten Quest, wenn sie noch läuft, sonst null.

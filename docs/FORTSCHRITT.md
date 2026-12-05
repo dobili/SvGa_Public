@@ -36,6 +36,9 @@ Stand: 5.12.2026, mittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Hand d
 - 0.3.119: Nach dem Abspann: Poststapel bei Mama und Abenteuer 1 bis 3 (Lily und Caleb, Name
   für den Stein, Kiste sieben; N2982). Nächster Schritt: Abenteuer 4 und 5 (Teague mit der
   Sanduhr, Hectors Pacht), danach 6 und 7 (Docs 34).
+- 0.3.120: CI wieder lauffähig: Der Kalender des Gegners des Tages liegt in
+  regeln/tageskalender.ts, damit Zielsuche und Tagebuch nicht Engine und Sprachdateien in die
+  Oberflächentests ziehen (dort fehlte der JSON-Importzusatz, alle Abenteuer-Prüfungen brachen ab).
 - Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,
   Taschenlampe, Schaukelstuhl, kurzes Geländer, Fahrrad klein).
 

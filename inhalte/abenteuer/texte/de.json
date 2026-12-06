@@ -77,7 +77,7 @@
   "oberwelt.aktion.ansehen": "Ansehen",
   "oberwelt.aktion.sprechen": "Sprechen",
   "uhr.morgen": "Morgen",
-  "uhr.tag": "Tag",
+  "uhr.tag": "tagsüber",
   "uhr.abend": "Abend",
   "uhr.nacht": "Nacht",
   "uhr.anzeige": "Tag {tag}, {phase}, {stunde} Uhr",

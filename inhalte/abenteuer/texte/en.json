@@ -77,7 +77,7 @@
   "oberwelt.aktion.ansehen": "Look",
   "oberwelt.aktion.sprechen": "Talk",
   "uhr.morgen": "Morning",
-  "uhr.tag": "Day",
+  "uhr.tag": "daytime",
   "uhr.abend": "Evening",
   "uhr.nacht": "Night",
   "uhr.anzeige": "Day {tag}, {phase}, {stunde}:00",

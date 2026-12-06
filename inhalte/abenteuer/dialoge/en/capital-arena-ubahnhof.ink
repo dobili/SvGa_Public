@@ -89,7 +89,7 @@ I wouldn't ask why. #sprecher:mo #stimmung:lacht
 - "niederlage":
     Mama Bear takes the point. She says it's the clock. #sprecher:mo #stimmung:lacht
 }
-Round three. Somebody in a hood is sitting back there. #sprecher:mo #stimmung:nachdenklich
+Round three. Somebody in a hood is sitting right here at this table. #sprecher:mo #stimmung:nachdenklich
 Hasn't said a word, but their clock is already running. #sprecher:mo #stimmung:nachdenklich
 + [Play round three]
     ~ beginnePartie("capitalArena.kreidenacht3")

@@ -256,7 +256,7 @@ Karten verkauf ich auch. Auf Papier, nicht auf dem Bildschirm. #sprecher:rosie #
 // Szenenbild (29.11.2026): Die Nacht spielt im Hotelzimmer; die Außenkarte vor dem Hotel bleibt verdeckt.
 Du wachst auf, weil es hell ist. Zehn nach drei. #sprecher:erzaehler #musik:zero #geraeusch:aus #szenenbild:hotelzimmerNacht
 Ein weißes, flackerndes Licht läuft über die Decke. #sprecher:erzaehler
-Auf dem Tablet spielt ZERO gegen sich selbst. Zwölf Sekunden, dann die nächste. #sprecher:erzaehler
+Das Tablet steht aufgeklappt in seiner Tastaturhülle auf dem Schreibtisch. ZERO spielt darauf gegen sich selbst, zwölf Sekunden, dann die nächste. #sprecher:erzaehler
 In der Ecke: „Partie 1847“. #sprecher:erzaehler
 Du hast es nicht eingeschaltet. Ambrose sitzt davor, auf der Kante des Stuhls. #sprecher:erzaehler
 Das Licht geht durch ihn hindurch. #sprecher:erzaehler

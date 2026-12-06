@@ -71,15 +71,6 @@ GEPRUEFT: dict[str, str] = {
 }
 
 # Seit 28.11.2026 sind die 15 Kartenbefunde (Bell, Sol, Silas, Earl, Pops, Delphine) auf den Karten
-# behoben; offen ist nur der Kapuzenspieler im U-Bahnhof (Anwesenheit 28.11.2026).
-GEMELDET: dict[str, str] = {
-    # Anwesenheit (28.11.2026): Der Blitzspieler mit Kapuze (Statist „zuschauer“) ist {rivale}.
-    "ausser_sicht:victor:capital-arena-ubahnhof.mo_victor@capitalArena.ubahnhof": (
-        "Kartenbefund: Der Kapuzenspieler sitzt am Klapptisch (9,12), neun Felder vom Ereignisplatz "
-        "(18,14); Vorschlag: ereignisKreidenacht an seinen Tisch legen oder ihn an den Tisch neben dem "
-        "Helden setzen (Statisten lassen sich nicht mit #gehe führen)"
-    ),
-    "ausser_sicht_quer:victor:capital-arena-ubahnhof.mo_victor@capitalArena.ubahnhof": (
-        "Wie ausser_sicht: Kapuzenspieler neun Felder vom Ereignisplatz"
-    ),
-}
+# behoben. Seit 6.12.2026 sitzt auch der Kapuzenspieler ({rivale}) im U-Bahnhof am Klapptisch neben
+# dem Ereignisplatz der Kreidenacht (Feld 16,12 statt 9,12, Empfehlung aus N2849 umgesetzt).
+GEMELDET: dict[str, str] = {}

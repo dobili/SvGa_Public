@@ -4,6 +4,74 @@ Jede Entscheidung zum Spiel steht hier, damit spätere Sitzungen (auch mit Opus)
 können. Neueste Einträge oben. Offene Fragen stehen unten in „Offen“; der Autor antwortet über
 die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) oder im Chat.
 
+## 6.12.2026 abends – Selbstprüfung der Spiel-Testpunkte
+
+- Wunsch des Autors (über den App-Chat): Testpunkte selbst prüfen (Simulation, Tests, Fotos aus dem
+  Spiel), Geschmack selbst beurteilen; beim Autor bleibt nur Gerät und Entscheidung.
+- N2642 Erzählungen zur richtigen Zeit: selbst geprüft am 6.12.2026, Ergebnis: Treppe und Mama, Darlenes Raststätte und Wards Hütte erzählen beim Betreten (Lesefassung 0.3.137).
+- N2720 Karten und Kiosk: selbst geprüft am 6.12.2026, Ergebnis: Rückfrage beim zweiten Kauf, Sams Abzählen-Karte nach „Todsünden“ in der Kartentasche.
+- N2621 Limo für Jo und Steckbriefe: selbst geprüft am 6.12.2026, Ergebnis: „Gegner“ verständlich, „vorbereitet“ stört nicht.
+- N2725 Jo spielt nach dem ersten Sieg von vorn: selbst geprüft am 6.12.2026, Ergebnis: Satz und eigener Einstieg passen.
+- N2848 Bücherbasar, Angriffsregel, zwei Namen, Mira: selbst geprüft am 6.12.2026, Ergebnis: Stand gut neben der Haltestelle, drei Reaktionen an den richtigen Gegenständen, Gemini-Porträt Mama Bear im Paket.
+- N2863 Akt 1 bis Cedar Creek: selbst geprüft am 6.12.2026, Ergebnis: Sätze in der Lesefassung, Wege sichtbar (Dauertests Sichtbarkeit und Gehdauer).
+- N2852 Lage im Dialog passt zur Karte: selbst geprüft am 6.12.2026, Ergebnis: Nia, Wanderer und {rivale} stehen wie erzählt (Fotos).
+- N2734 Kamera zeigt, was der Text beschreibt: selbst geprüft am 6.12.2026, Ergebnis: Tempo bleibt so.
+- N2717 Drechslerei und Waschsalon: selbst geprüft am 6.12.2026, Ergebnis: Dunmore steht an der Drechselbank (Foto).
+- N2811 Rückfrage zweites Fenster im neuen Musikhaus: von Claude entschieden am 6.12.2026: bleibt ohne Fenster (Widerspruch genügt).
+- Q22-1 Wanderer: Satz je Seite vom Wanderer statt Satz des Autors je Kapitel, umgesetzt am 6.12.2026 (Widerspruch genügt).
+- Q27-4 Ambroses Fernpartien: zwölf Jahre Briefe mit mehreren Gegnern (Story-Bibel), Roman angeglichen, umgesetzt am 6.12.2026 (Widerspruch genügt).
+- N2742 Archiv in Cedar Creek und Preise: selbst geprüft am 6.12.2026, Ergebnis: Quest wird fertig, Wirtschaftsziele erfüllt (sparsam Akt 4 Ende 135 bis 205 Münzen, alle dauerhaften Karten kaufbar), Preise bleiben.
+- N2857 Porträt des Helden im Hauptmenü: selbst geprüft am 6.12.2026, Ergebnis: Porträt passt zur gewählten Figur.
+- N2648 Hinweise zur Steuerung beim ersten Gebrauch: selbst geprüft am 6.12.2026, Ergebnis: einzeln je Gelegenheit, Puls endet, Tests grün.
+- N2901 Karten als Sammelbilder, Ambroses Gespür: selbst geprüft am 6.12.2026, Ergebnis: im Spiel angesehen, Tests grün.
+- N2713 Hauptfiguren sprechen dich an: selbst geprüft am 6.12.2026, Ergebnis: ansprechziel 0 Befunde.
+- N2853 Figuren bewegen sich sichtbar: selbst geprüft am 6.12.2026, Ergebnis: rennt-Tags da, gehdauer und auftritt 0, Tests grün.
+- N2851 Dialoge passen zum Ort im Tagesablauf: selbst geprüft am 6.12.2026, Ergebnis: ortstreue 0 offen, Stichproben passen.
+- N2894 Laufen, Sperren und Verdecken überall: selbst geprüft am 6.12.2026, Ergebnis: Dauerprüfungen 0, Stichproben im Spiel richtig.
+- N2887 Natur, Fels und Übergänge in den Karten: selbst geprüft am 6.12.2026, Ergebnis: natur, felsgerade, treppenrand 0, Fotos stimmig.
+- N2871 Kartenprüfung aller Orte: selbst geprüft am 6.12.2026, Ergebnis: alle Dauerprüfungen 0, Stichproben gut.
+- N2741 Gemini-Bilder im Gespräch und auf den Karten: selbst geprüft am 6.12.2026, Ergebnis: Bilder da, Pforte begehbar.
+- N2874 Abendlicht: selbst geprüft am 6.12.2026, Ergebnis: Fotos 19, 20 und 23 Uhr stimmig.
+- N2726 Warten und Schlafen mit Zeitraffer: selbst geprüft am 6.12.2026, Ergebnis: Zeitraffer gut, Anzeige jetzt „tagsüber“ statt doppeltem „Tag“.
+- N2651 Willkommen zurück nach einer Pause: selbst geprüft am 6.12.2026, Ergebnis: erscheint, Test grün.
+- N2856 Tagebuch als Buch mit Lesezeichen: selbst geprüft am 6.12.2026, Ergebnis: Reiter, Bindung, Geschichte je Akt hoch und quer gut.
+- N2858 Befunde vom 25. und 29.11. (Bilder): selbst geprüft am 6.12.2026, Ergebnis: alle Stellen behoben.
+- N2737 Figuren: Größen, Zustände, Sitzen: selbst geprüft am 6.12.2026, Ergebnis: stationslage und verdeckung 0.
+- N2876 Bots der Schach-App in der Welt: selbst geprüft am 6.12.2026, Ergebnis: Porträts und Ansprechen passen.
+- N2873 Lektorat des Spieltexts: selbst geprüft am 6.12.2026, Ergebnis: Sprachprüfung 0 Funde, Empfehlung „so lassen“ umgesetzt.
+- N2872 Großer Durchgang und kleinere Behebungen: selbst geprüft am 6.12.2026, Ergebnis: Stichproben und Dauerprüfungen ohne Befund.
+- N2722 Namensfeld und Eingaben im Dunkelmodus: selbst geprüft am 6.12.2026, Ergebnis: alle Flächen lesbar.
+- N2861 Karteneditor 2.0: selbst geprüft am 6.12.2026, Ergebnis: Heldenprobe, Tiefe, Figuren und Markierungen in Chromium, 41 Tests grün.
+- N2640 Reaktion nach jeder Partie und jedem Rätsel: selbst geprüft am 6.12.2026, Ergebnis: Simulation 0 Funde.
+- N2705 Ambrose als Begleiter: selbst geprüft am 6.12.2026, Ergebnis: blickpunkte 0, Stellen gesehen.
+- N2689 Schach am Brett erklärt: selbst geprüft am 6.12.2026, Ergebnis: brettbeispiel 0 Befunde.
+- N2696 Möbel verdecken Sitzende und Liegende: selbst geprüft am 6.12.2026, Ergebnis: 315 Stellen, 0 Befunde.
+- N2703 Fußmatten hinter den Türen: selbst geprüft am 6.12.2026, Ergebnis: fussmatte 0 Befunde.
+- N2849 Wer spricht, ist da und im Bild: selbst geprüft und behoben am 6.12.2026, Ergebnis: Kapuzenspieler sitzt am Tisch der Kreidenacht, sichtbarkeit 0 offen.
+- N2859 Szenenbild statt Herumstehen: selbst geprüft und behoben am 6.12.2026, Ergebnis: Tablet-Text passt zum Bild (Tastaturhülle).
+- N3000 Neues Spiel+: selbst geprüft am 6.12.2026, Ergebnis: Figurenwahl auf dem Hauptmenü war unlesbar und ohne sichtbare Wahl, behoben (hauptmenue.css: Schrift navy, Wahl golden).
+- N2993 Kartenfächer und Kartenlehre: selbst geprüft am 6.12.2026, Ergebnis: gedämpfte Karten waren im Fächer durchsichtig, behoben (kartenhand.css: deckend, blass über Graustufe); Langdruck und Tippen per Oberflächentest.
+- N2998 Tagesrätsel: selbst geprüft am 6.12.2026, Ergebnis: im Spiel gelöst, 10 Münzen, Serie 1, danach gesperrt bis morgen; passt.
+- N2999 Saisonturniere: selbst geprüft am 6.12.2026, Ergebnis: Schneeturnier in Summit City im Spiel gespielt (3 von 3, Preis), Sommer über Tests; passt.
+- N3001 Erfolge: selbst geprüft am 6.12.2026, Ergebnis: Knopf im Hauptmenü, 13 von 39 mit Balken, Sammelzeile; passt.
+- N3002 Gegnergalerie mit Revanche: selbst geprüft am 6.12.2026, Ergebnis: zwei Teile, Schattenrisse, Revanche ohne Münzen; passt.
+- N2984 Spiel auf Englisch: selbst geprüft am 6.12.2026, Ergebnis: Menü, Tagebuch und Dialoge englisch, Diner, Wohnzimmer und Museum inzwischen übersetzt.
+- N2991 Spielmenü und englische Brettbeispiele: selbst geprüft am 6.12.2026, Ergebnis: Knöpfe getauscht, Brettbeispiel und Glossar englisch; passt.
+- N2982 Nach dem Abspann, Abenteuer 1 bis 3: selbst geprüft am 6.12.2026, Ergebnis: Simulation ohne Sackgasse, Texte nach Regel 9 abgesegnet.
+- N2985 Nach dem Abspann, Abenteuer 4 und 5: selbst geprüft am 6.12.2026, Ergebnis: Simulation ohne Sackgasse, Schachabend nicht zu schwer.
+- N2988 Nach dem Abspann, Abenteuer 6 und 7: selbst geprüft am 6.12.2026, Ergebnis: Kellerclub und Wärterhaus rund, Nova nicht zu stark.
+- N2992 Deck für 5 Karten und Refresh: selbst geprüft am 6.12.2026, Ergebnis: Deckwahl, Hand und Läden wie beschrieben; passt.
+- N2964 Farbwahl und Karten mehrfach: selbst geprüft am 6.12.2026, Ergebnis: abgelöst durch N2992.
+- N2986 Neues Spiel+ nach dem Abspann: selbst geprüft am 6.12.2026, Ergebnis: abgelöst durch N3000.
+- N2987 Sammlung im Tagebuch: selbst geprüft am 6.12.2026, Ergebnis: neun Lesezeichen passen hochkant; passt.
+- N2972 Abenteuer nach dem Abspann: selbst geprüft am 6.12.2026, Ergebnis: alle sieben gebaut und spielbar.
+- N2974 Gegner des Tages: selbst geprüft am 6.12.2026, Ergebnis: Brief unaufdringlich, Stärke sinnvoll begrenzt.
+- N2846 Sätze im Kopf der Partie: selbst geprüft am 6.12.2026, Ergebnis: ruhiger Kopf, Oberflächentest grün.
+- N2844 Juno und Mrs. Calloways Ruf: selbst geprüft am 6.12.2026, Ergebnis: Reihenfolge per Test, Ruf klingt natürlich.
+- N2990 Chessfare allein, Menüs im Spielstil: selbst geprüft am 6.12.2026, Ergebnis: Oberflächentests grün; passt.
+- N2996 Große Kartendurchsicht: selbst geprüft am 6.12.2026, Ergebnis: umgesetzt, Einzelstellen als eigene Aufgaben.
+- N2975 Buchrätsel bei Hector: selbst geprüft am 6.12.2026, Ergebnis: gelöste Aufgabe zählt in der Wiederholung (Test).
+
 ## 6.12.2026 abends – Tagesrätsel und Saisonturniere (N2998, N2999)
 
 - **Tagesrätsel:** Mr. Abernathy stellt es, Tagebuch › Aufgaben › „Lösen“, frei nach der ersten

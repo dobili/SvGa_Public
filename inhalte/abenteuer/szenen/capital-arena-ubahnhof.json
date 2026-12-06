@@ -400,10 +400,10 @@
     {
       "name": "zuschauer",
       "typ": "statist",
-      "feld": [9, 12],
+      "feld": [16, 12],
       "eigenschaften": {
-        "von": "9,12",
-        "bis": "9,12",
+        "von": "16,12",
+        "bis": "16,12",
         "tun": "sitzt mit Kapuze am Klapptisch und spielt Blitz",
         "wann": "abend",
         "sagt": "statist.capitalArena.ubahnhof.zuschauer",
@@ -435,10 +435,10 @@
     {
       "name": "blitzspielerin",
       "typ": "statist",
-      "feld": [16, 12],
+      "feld": [9, 12],
       "eigenschaften": {
-        "von": "16,12",
-        "bis": "16,12",
+        "von": "9,12",
+        "bis": "9,12",
         "tun": "sitzt am Klapptisch und spielt Blitz",
         "wann": "abend",
         "bild": "statist-09",

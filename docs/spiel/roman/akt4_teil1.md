@@ -211,8 +211,8 @@ Züge und die Frage, wer zuerst da ist.
 „Die Fernpartie“, sagte ich am dritten Abend auf dem Weg hinunter. „Das ist auch ein
 Endspiel.“
 
-„Ein Turm gegen zwei Springer“, sagte Ambrose. „Und Bauern. Ich habe seit New York
-darauf gestarrt.“
+„Ein Turm gegen zwei Springer“, sagte Ambrose. „Und Bauern. Ich habe hundertsechzig Jahre
+lang darauf gestarrt.“
 
 „Kannst du es gewinnen?“
 

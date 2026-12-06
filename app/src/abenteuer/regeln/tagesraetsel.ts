@@ -5,8 +5,8 @@
  * App, anbindung/rundenaufgaben.ts), das Thema wechselt täglich, die Wahl ist fest aus dem Datum.
  * Ein Versuch je Tag; gelöst bringt Münzen, jeder siebte Tag einer Serie einen Zuschlag.
  *
- * Rolle im Gesamtbild: reine Regeln. Das Tagebuch zeigt die Zeile mit „Lösen“
- * (oberwelt/Tagesraetselzeile.tsx), oberwelt/auftraege.ts baut mit `auftragDesTagesraetsels` den
+ * Rolle im Gesamtbild: reine Regeln. Das Tagebuch zeigt die Zeile mit „Lösen“ (Tagesraetselzeile in
+ * oberwelt/Tagesraetsel.tsx), oberwelt/auftraege.ts baut mit `auftragDesTagesraetsels` den
  * Auftrag, die Runde spielt die vorhandene Rätselansicht (anbindung/AufgabenAnsicht.tsx), der
  * Rückweg (regeln/rueckweg.ts) schreibt mit `standNachTagesraetsel` Serie und Münzen, die
  * Ergebniskarte zeigt Serie und einen Satz von Ambrose (oder Abernathy, wenn Ambrose fort ist).

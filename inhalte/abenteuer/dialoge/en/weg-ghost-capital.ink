@@ -32,6 +32,36 @@ VAR wandererGetroffen = false
 VAR wandererSeitenZurueck = 0
 VAR angesehenPlakatWeltschachtag = false
 VAR seite12Gefunden = false
+// Q22-1 (6.12.2026): Für jede zurückgegebene Seite sagt der Wanderer einen Satz, wo sie lag oder was
+// ihm an dem Blatt gefällt (Dokument 15, Abschnitt 1.2), höchstens drei je Besuch; gefundenSeiteNN setzt
+// die Hülle beim Fund (regeln/dialogvariablen.ts).
+CONST WANDERER_KOMMENTARE = 3
+VAR gefundenSeite00 = false
+VAR gefundenSeite01 = false
+VAR gefundenSeite02 = false
+VAR gefundenSeite03 = false
+VAR gefundenSeite04 = false
+VAR gefundenSeite05 = false
+VAR gefundenSeite06 = false
+VAR gefundenSeite07 = false
+VAR gefundenSeite08 = false
+VAR gefundenSeite09 = false
+VAR gefundenSeite10 = false
+VAR gefundenSeite11 = false
+VAR gefundenSeite12 = false
+VAR wandererSeite00Gelesen = false
+VAR wandererSeite01Gelesen = false
+VAR wandererSeite02Gelesen = false
+VAR wandererSeite03Gelesen = false
+VAR wandererSeite04Gelesen = false
+VAR wandererSeite05Gelesen = false
+VAR wandererSeite06Gelesen = false
+VAR wandererSeite07Gelesen = false
+VAR wandererSeite08Gelesen = false
+VAR wandererSeite09Gelesen = false
+VAR wandererSeite10Gelesen = false
+VAR wandererSeite11Gelesen = false
+VAR wandererSeite12Gelesen = false
 VAR fernpartieGespielt = false
 VAR novaBitteGehoert = false
 VAR capitalZugang = false
@@ -383,6 +413,141 @@ My collection. Old sheets with positions; on every path the wind took one from m
 ~ wandererGetroffen = true
 ~ wandererSeitenZurueck = buchseiten
 You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wanderer #stimmung:ueberrascht
+~ temp kommentiert = 0
+~ temp uebrig = 0
+{gefundenSeite00 and not wandererSeite00Gelesen:
+    ~ wandererSeite00Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        The one from the ditch by the country road. It was the first to fly off, just past Maple Falls. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite01 and not wandererSeite01Gelesen:
+    ~ wandererSeite01Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        Gravel in the corners. That one lay by the railway embankment, didn't it? The train surely carried it a while. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite02 and not wandererSeite02Gelesen:
+    ~ wandererSeite02Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        Salt on the edge. This one rode the ferry, further than I've ever been. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite03 and not wandererSeite03Gelesen:
+    ~ wandererSeite03Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        The one from the plateau. The wind up there makes you keep every position in your head. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite04 and not wandererSeite04Gelesen:
+    ~ wandererSeite04Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        A coffee ring. Of course, the rest stop. People who wait there like to calculate. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite05 and not wandererSeite05Gelesen:
+    ~ wandererSeite05Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        Moss on the back. Nothing dries in the bayou. I'll put it under the mattress tonight. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite06 and not wandererSeite06Gelesen:
+    ~ wandererSeite06Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        Red dust. That one lay under the rock arch, I can tell by the color. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite07 and not wandererSeite07Gelesen:
+    ~ wandererSeite07Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        The one from the canal, and still dry. I wouldn't have expected that of it. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite08 and not wandererSeite08Gelesen:
+    ~ wandererSeite08Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        A tire print right across the pieces. They're all still standing on their squares. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite09 and not wandererSeite09Gelesen:
+    ~ wandererSeite09Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        This one took shelter in the storm cellar. Clever sheet. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite10 and not wandererSeite10Gelesen:
+    ~ wandererSeite10Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        Among the redwoods? Every position looks small there. Here it's big again. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite11 and not wandererSeite11Gelesen:
+    ~ wandererSeite11Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        Oil stains. This one spent the night in an old workshop. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite12 and not wandererSeite12Gelesen:
+    ~ wandererSeite12Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        Still damp from the lake. I nearly gave up on it. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{uebrig > 0:
+    I'll read the others later, in peace. #sprecher:wanderer #stimmung:laechelt
+}
 {buchseiten >= 13:
     All thirteen. Now I'll have them bound. #sprecher:wanderer #stimmung:laechelt
     Come visit me on the plaza in front of the Capital Arena. #sprecher:wanderer #stimmung:laechelt

@@ -256,7 +256,7 @@ I sell cards too. On paper, not on a screen. #sprecher:rosie #stimmung:laechelt
 // Szenenbild (29.11.2026): Die Nacht spielt im Hotelzimmer; die Außenkarte vor dem Hotel bleibt verdeckt.
 You wake up because it's bright. Ten past three. #sprecher:erzaehler #musik:zero #geraeusch:aus #szenenbild:hotelzimmerNacht
 A white, flickering light runs across the ceiling. #sprecher:erzaehler
-On the tablet ZERO is playing against itself. Twelve seconds, then the next game. #sprecher:erzaehler
+The tablet stands open in its keyboard case on the desk. On it ZERO is playing against itself, twelve seconds, then the next game. #sprecher:erzaehler
 In the corner: “Game 1847”. #sprecher:erzaehler
 You didn't switch it on. Ambrose sits in front of it, on the edge of the chair. #sprecher:erzaehler
 The light passes right through him. #sprecher:erzaehler

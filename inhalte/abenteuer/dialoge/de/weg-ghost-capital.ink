@@ -32,6 +32,36 @@ VAR wandererGetroffen = false
 VAR wandererSeitenZurueck = 0
 VAR angesehenPlakatWeltschachtag = false
 VAR seite12Gefunden = false
+// Q22-1 (6.12.2026): Für jede zurückgegebene Seite sagt der Wanderer einen Satz, wo sie lag oder was
+// ihm an dem Blatt gefällt (Dokument 15, Abschnitt 1.2), höchstens drei je Besuch; gefundenSeiteNN setzt
+// die Hülle beim Fund (regeln/dialogvariablen.ts).
+CONST WANDERER_KOMMENTARE = 3
+VAR gefundenSeite00 = false
+VAR gefundenSeite01 = false
+VAR gefundenSeite02 = false
+VAR gefundenSeite03 = false
+VAR gefundenSeite04 = false
+VAR gefundenSeite05 = false
+VAR gefundenSeite06 = false
+VAR gefundenSeite07 = false
+VAR gefundenSeite08 = false
+VAR gefundenSeite09 = false
+VAR gefundenSeite10 = false
+VAR gefundenSeite11 = false
+VAR gefundenSeite12 = false
+VAR wandererSeite00Gelesen = false
+VAR wandererSeite01Gelesen = false
+VAR wandererSeite02Gelesen = false
+VAR wandererSeite03Gelesen = false
+VAR wandererSeite04Gelesen = false
+VAR wandererSeite05Gelesen = false
+VAR wandererSeite06Gelesen = false
+VAR wandererSeite07Gelesen = false
+VAR wandererSeite08Gelesen = false
+VAR wandererSeite09Gelesen = false
+VAR wandererSeite10Gelesen = false
+VAR wandererSeite11Gelesen = false
+VAR wandererSeite12Gelesen = false
 VAR fernpartieGespielt = false
 VAR novaBitteGehoert = false
 VAR capitalZugang = false
@@ -383,6 +413,141 @@ Meine Sammlung. Alte Blätter mit Stellungen, auf jedem Weg hat der Wind mir ein
 ~ wandererGetroffen = true
 ~ wandererSeitenZurueck = buchseiten
 Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wanderer #stimmung:ueberrascht
+~ temp kommentiert = 0
+~ temp uebrig = 0
+{gefundenSeite00 and not wandererSeite00Gelesen:
+    ~ wandererSeite00Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        Die aus dem Graben an der Landstraße. Sie ist mir als erste davongeflogen, gleich hinter Maple Falls. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite01 and not wandererSeite01Gelesen:
+    ~ wandererSeite01Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        Schotter in den Ecken. Die lag am Bahndamm, oder? Der Zug hat sie sicher ein Stück mitgenommen. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite02 and not wandererSeite02Gelesen:
+    ~ wandererSeite02Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        Salz am Rand. Die ist mit der Fähre gefahren, weiter als ich je gekommen bin. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite03 and not wandererSeite03Gelesen:
+    ~ wandererSeite03Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        Die von der Hochebene. Da oben weht es so, dass man jede Stellung im Kopf behalten muss. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite04 and not wandererSeite04Gelesen:
+    ~ wandererSeite04Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        Ein Kaffeerand. Natürlich, der Rastplatz. Wer dort wartet, rechnet gern. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite05 and not wandererSeite05Gelesen:
+    ~ wandererSeite05Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        Moos auf der Rückseite. Im Bayou trocknet nichts. Die lege ich heute Nacht unter die Matratze. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite06 and not wandererSeite06Gelesen:
+    ~ wandererSeite06Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        Roter Staub. Die hat unter dem Felsbogen gelegen, das sehe ich an der Farbe. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite07 and not wandererSeite07Gelesen:
+    ~ wandererSeite07Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        Die vom Kanal, und trocken geblieben. Das hätte ich ihr nicht zugetraut. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite08 and not wandererSeite08Gelesen:
+    ~ wandererSeite08Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        Ein Reifenabdruck quer über die Figuren. Sie stehen trotzdem alle noch auf ihren Feldern. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite09 and not wandererSeite09Gelesen:
+    ~ wandererSeite09Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        Die hat im Sturmkeller Schutz gesucht. Kluges Blatt. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite10 and not wandererSeite10Gelesen:
+    ~ wandererSeite10Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        Zwischen den Mammutbäumen? Dort sieht jede Stellung klein aus. Hier wieder groß. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite11 and not wandererSeite11Gelesen:
+    ~ wandererSeite11Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        Ölflecken. Die hat in einer alten Werkstatt übernachtet. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{gefundenSeite12 and not wandererSeite12Gelesen:
+    ~ wandererSeite12Gelesen = true
+    {
+    - kommentiert < WANDERER_KOMMENTARE:
+        Noch feucht vom See. Fast hätte ich sie aufgegeben. #sprecher:wanderer #stimmung:laechelt
+        ~ kommentiert = kommentiert + 1
+    - else:
+        ~ uebrig = uebrig + 1
+    }
+}
+{uebrig > 0:
+    Die übrigen lese ich später in Ruhe. #sprecher:wanderer #stimmung:laechelt
+}
 {buchseiten >= 13:
     Alle dreizehn. Jetzt lasse ich sie binden. #sprecher:wanderer #stimmung:laechelt
     Komm mich auf dem Vorplatz der Capital Arena besuchen. #sprecher:wanderer #stimmung:laechelt

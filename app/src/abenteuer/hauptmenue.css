@@ -170,8 +170,26 @@
 }
 
 .abenteuer-platz-frage .knopf-zweit[aria-pressed="true"] {
+  --knopf-grund: var(--spiel-gold);
+  --knopf-schrift: var(--spiel-navy);
   border-width: 3px;
   font-weight: bold;
+}
+
+/* Die Figurenwahl steht hier auf Nachtblau (Hauptmenü), nicht auf der cremefarbenen Startkarte:
+   Schrift sonst creme auf weiß und kaum lesbar, die Wahl ohne sichtbaren Unterschied
+   (Selbstprüfung 6.12.2026). Darum Schrift navy, die gewählte Figur golden wie die Kartenregel. */
+.abenteuer-platz-frage .abenteuer-heldwahl-knopf {
+  color: var(--spiel-navy);
+}
+
+.abenteuer-platz-frage .abenteuer-heldwahl-knopf[aria-pressed="true"] {
+  background: var(--spiel-gold);
+  border-color: var(--spiel-gold-tief);
+}
+
+.abenteuer-platz-frage .abenteuer-heldwahl legend {
+  color: inherit;
 }
 
 .abenteuer-platz-status {

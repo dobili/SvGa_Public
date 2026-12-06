@@ -2277,7 +2277,7 @@
      "id": 5,
      "name": "zuschauer",
      "type": "statist",
-     "x": 144,
+     "x": 256,
      "y": 192,
      "width": 16,
      "height": 16,
@@ -2287,12 +2287,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "9,12"
+       "value": "16,12"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "9,12"
+       "value": "16,12"
       },
       {
        "name": "tun",
@@ -2386,7 +2386,7 @@
      "id": 8,
      "name": "blitzspielerin",
      "type": "statist",
-     "x": 256,
+     "x": 144,
      "y": 192,
      "width": 16,
      "height": 16,
@@ -2396,12 +2396,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "16,12"
+       "value": "9,12"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "16,12"
+       "value": "9,12"
       },
       {
        "name": "tun",

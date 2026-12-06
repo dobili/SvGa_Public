@@ -89,7 +89,7 @@ Ich würde nicht fragen, warum. #sprecher:mo #stimmung:lacht
 - "niederlage":
     Mama Bear nimmt den Punkt mit. Sie sagt, das liegt an der Uhr. #sprecher:mo #stimmung:lacht
 }
-Runde drei. Da hinten sitzt einer mit Kapuze. #sprecher:mo #stimmung:nachdenklich
+Runde drei. Hier am Tisch sitzt einer mit Kapuze. #sprecher:mo #stimmung:nachdenklich
 Hat kein Wort gesagt, aber seine Uhr läuft schon. #sprecher:mo #stimmung:nachdenklich
 + [Runde drei spielen]
     ~ beginnePartie("capitalArena.kreidenacht3")

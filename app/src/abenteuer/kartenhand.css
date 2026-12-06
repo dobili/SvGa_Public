@@ -56,6 +56,14 @@
   padding-left: var(--raster);
 }
 
+/* Gedämpfte Karten im Fächer deckend: Halb durchsichtig schien der Name der Karte darunter durch
+   („Gefahrenradar“ und „Auszeit“ übereinander, Selbstprüfung 6.12.2026). Blass wirken sie über
+   Graustufe und Aufhellung statt über Durchsicht. */
+.abenteuer-faecher[data-lage="faecher"] .abenteuer-spielkarte[data-ansicht="gedaempft"] {
+  opacity: 1;
+  filter: grayscale(0.75) brightness(1.1) contrast(0.7);
+}
+
 /* Die Karte, die gerade herausgehoben, gedrückt oder mit der Tastatur gewählt ist, hebt sich gerade
    aus dem Fächer und liegt obenauf. */
 .abenteuer-faecher[data-lage="faecher"] > li[data-gehoben],

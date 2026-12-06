@@ -55,6 +55,27 @@ test("Profil: ein Porträt aus der Auswahl und wieder kein Bild", async ({ page 
   await expect(page.getByTestId("profilkarte").locator("img")).toHaveCount(0);
 });
 
+test("Profil: Porträt eines besiegten Bots als Belohnung, die übrigen gesperrt", async ({
+  page,
+}) => {
+  await starteImBrowser(page);
+  const besiegt = { blitz: ["ella"], rapid: [], classical: [] };
+  await expect.poll(() => page.evaluate(schreibeSpiel, { besiegt })).toBe(true);
+  await page.reload();
+  await oeffneProfil(page);
+  await page.getByRole("button", { name: "Name und Porträt" }).click();
+  await page.getByRole("radio", { name: "Auswählen" }).click();
+  await page.getByRole("radio", { name: "Besiegte Bots" }).click();
+  await expect(page.getByTestId("botbild-hinweis")).toContainText(/^1 von \d+ Bots besiegt/);
+  await expect(page.locator(".portraetkachel-gesperrt").first()).toBeDisabled();
+  await page.getByRole("radio", { name: "Ella", exact: true }).click();
+  await page.getByRole("button", { name: "Speichern" }).click();
+  await expect(page.getByTestId("profilkarte").locator("img")).toHaveAttribute(
+    "src",
+    /gegner\/bots\/ella\.png$/,
+  );
+});
+
 /** Gewertete Partien zum Einspielen: einmal Klassisch (unter der FIDE-Tabelle), zweimal Schnellschach. */
 const WERTUNGSPUNKTE = [
   { partieId: "w1", zeit: "2026-10-20T10:00:00.000Z", tempo: "classical", wertung: 1500 },
@@ -62,8 +83,11 @@ const WERTUNGSPUNKTE = [
   { partieId: "w3", zeit: "2026-10-22T10:00:00.000Z", tempo: "rapid", wertung: 1680 },
 ].map((p) => ({ ...p, gegner: 1500, ergebnis: 1, phasen: {} }));
 
-/** Schreibt die Punkte in den gespeicherten Stand; false, solange die App ihn nicht gespeichert hat. */
-function schreibePunkte(punkte: typeof WERTUNGSPUNKTE): Promise<boolean> {
+/**
+ * Schreibt Felder in den Spielstand (`spiel`) des gespeicherten Stands; false, solange die App ihn
+ * nicht gespeichert hat. Beispiel: { wertung: WERTUNGSPUNKTE }.
+ */
+function schreibeSpiel(felder: Record<string, unknown>): Promise<boolean> {
   return new Promise<boolean>((fertig, fehler) => {
     const anfrage = indexedDB.open("schach-von-grund-auf");
     anfrage.onerror = () => fehler(anfrage.error);
@@ -79,7 +103,7 @@ function schreibePunkte(punkte: typeof WERTUNGSPUNKTE): Promise<boolean> {
           return;
         }
         const schreiben = bereich.put(
-          { ...stand, spiel: { ...stand.spiel, wertung: punkte } },
+          { ...stand, spiel: { ...stand.spiel, ...felder } },
           "aktuell",
         );
         schreiben.onsuccess = () => {
@@ -94,7 +118,7 @@ function schreibePunkte(punkte: typeof WERTUNGSPUNKTE): Promise<boolean> {
 
 /** Spielt die Wertungspunkte in IndexedDB ein (Eintrag „aktuell“) und lädt neu. */
 async function spieleWertungEin(page: Page): Promise<void> {
-  await expect.poll(() => page.evaluate(schreibePunkte, WERTUNGSPUNKTE)).toBe(true);
+  await expect.poll(() => page.evaluate(schreibeSpiel, { wertung: WERTUNGSPUNKTE })).toBe(true);
   await page.reload();
 }
 

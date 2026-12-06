@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 170,
+ "nextobjectid": 169,
  "layers": [
   {
    "id": 1,
@@ -18229,44 +18229,6 @@
     },
     {
      "id": 166,
-     "name": "ca7Bank",
-     "type": "moebel",
-     "x": 310,
-     "y": 536,
-     "width": 36,
-     "height": 24,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 552
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": ".../###"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "............/............/............/............/#########.../.#######..../............/............"
-      }
-     ]
-    },
-    {
-     "id": 167,
      "name": "ca9BeetBaum",
      "type": "moebel",
      "x": 1136,
@@ -18289,7 +18251,7 @@
      ]
     },
     {
-     "id": 168,
+     "id": 167,
      "name": "ca7Bank",
      "type": "moebel",
      "x": 1174,
@@ -18327,7 +18289,7 @@
      ]
     },
     {
-     "id": 169,
+     "id": 168,
      "name": "ca7Banner",
      "type": "moebel",
      "x": 584,

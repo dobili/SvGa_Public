@@ -664,12 +664,6 @@
       "feld": [52, 10]
     },
     {
-      "moebel": "ca7Bank",
-      "feld": [19, 33],
-      "versatz": [6, 8],
-      "massstab": 0.75
-    },
-    {
       "moebel": "ca9BeetBaum",
       "feld": [71, 32]
     },

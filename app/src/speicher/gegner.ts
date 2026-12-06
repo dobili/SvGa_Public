@@ -9,8 +9,7 @@
 import { BLINDE_FLECKEN, type BlinderFleck } from "../engine/blindeFlecken";
 import { FEHLERARTEN, type Fehlerart } from "../engine/fehlerart";
 import type { EigenerGegner } from "../engine/gegner";
-import { istPortraetwahl } from "../engine/portraetwahl";
-import { gebautesPortraetAus } from "./profil";
+import { portraetwahlAus } from "../engine/portraetwahl";
 import { REGLERARTEN, reglerstufeAus, type Reglerstufen } from "../engine/eigenstufen";
 import { GEGENUEBER, STILNAMEN, STILPROZENTE, type Stilmix, type Stilname } from "../engine/stile";
 import { menschenwerteAus } from "./menschenwerte";
@@ -157,9 +156,13 @@ function eroeffnungsteilAus(roh: Roh): Pick<EigenerGegner, "eroeffnungen" | "abw
   };
 }
 
-function portraetBauAus(roh: unknown): Pick<EigenerGegner, "portraetBau"> {
-  const gebaut = gebautesPortraetAus(roh);
-  return gebaut ? { portraetBau: gebaut } : {};
+/**
+ * Das Porträt eines gespeicherten Gegners: aus der Sammlung, frühere aus der Liste gehen über
+ * (engine/portraetwahl.ts); selbst gebaute aus dem früheren Baukasten fallen weg.
+ */
+function portraetAus(roh: unknown): Pick<EigenerGegner, "portraet"> {
+  const kennung = portraetwahlAus(roh);
+  return kennung ? { portraet: kennung } : {};
 }
 
 /**
@@ -179,10 +182,8 @@ export function eigenerGegnerAus(roh: unknown): EigenerGegner | null {
     fehlerarten: fehlerartenAus(roh.fehlerarten),
     stil: stilAus(roh.stil),
     blindeFlecken: blindeFleckenAus(roh.blindeFlecken),
-    // Porträt nur aus der Liste zur Wahl; ältere Gegner und Unbekanntes ohne Porträt.
-    ...(istPortraetwahl(roh.portraet) ? { portraet: roh.portraet } : {}),
-    // Seit 0.2.140 auch ein selbst gebautes Porträt (gleiche Prüfung wie im Profil).
-    ...portraetBauAus(roh.portraetBau),
+    // Porträt nur aus der Sammlung; Unbekanntes ohne Porträt.
+    ...portraetAus(roh.portraet),
     // Erweiterter Modus, nur wenn gespeichert.
     ...menschenwerteAus(roh),
     // Teil E: Stil und Reglerstufen, nur wenn gespeichert.

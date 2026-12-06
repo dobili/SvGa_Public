@@ -9194,3 +9194,22 @@ Zusammengelegt in Teil 1 (je Punkt: Nummer, Kurztitel, wohin):
   liegen, weil `pipeline/abenteuer/herausforderer.py` sie als Vorlage der Herausforderer prüft.
 - **Nebenbei:** Die Überschrift der Vorstellung in der Sprechblase heißt „Kurz vorgestellt“ statt „So stellt er
   sich vor“ (falsch bei Frauen, und die Texte stehen in der dritten Person).
+
+## Porträtsammlung statt Baukasten für Profil und eigene Bots (6.12.2026, Wunsch des Autors)
+
+- **Was:** Für das eigene Profil und die eigenen Bots gibt es eine Sammlung von 120 fertigen Pixelporträts im
+  Stil der Bot-Porträts (`app/public/gegner/sammlung/bild-001.png` bis `bild-120.png`, 144 × 144). Je 24 Kinder,
+  Jugendliche, junge Erwachsene, Erwachsene und Ältere, je zur Hälfte weiblich und männlich, mit sechs Hauttönen,
+  Brillen, Bärten, Kopftuch, Turban, Patka und Kufi und je einem eigenen Ausdruck. Man wählt erst die
+  Altersgruppe, dann ein Bild (oder kein Bild).
+- **Warum:** Der Autor nahm die Empfehlung an: „eine große Sammlung fertiger Porträts. Für das eigene Profil und die
+  eigenen Bots gilt dieselbe Auswahl“. Ein Baukasten im Pixelstil müsste jedes Teil für jede Kombination passend
+  zeichnen; fertige Bilder sehen so gut aus wie die Bots und kosten einmal etwa 120 Gemini-Aufrufe (im Stapel zum
+  halben Preis).
+- **Weg:** Der Baukasten (DiceBear-„Personas“, seit 0.2.140) und die 30 Porträts zur Wahl (`wahl-01` bis `wahl-30`,
+  seit 0.2.99). Gespeicherte Porträts der früheren Liste gehen auf ein Bild derselben Altersgruppe und desselben
+  Geschlechts über (`portraetwahlAus`); selbst gebaute fallen beim Laden weg (Beta: Speicherformat darf sich
+  ändern, Regel 9).
+- **Wie:** Liste und Beschreibungen aus einem Skript; Gemini zeichnet je Person ein Bild mit vier fertigen
+  Bot-Porträts als Stilvorlage, Claude prüft jedes Bild, stellt frei und tastet auf das 128er-Raster ab (Regel 7a).
+- **Offen, als Idee:** Bot-Porträts als Belohnung nach einem Sieg gegen den Bot freischalten.

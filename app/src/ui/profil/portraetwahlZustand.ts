@@ -1,63 +1,42 @@
 /**
- * Zustand der Porträtwahl: Art (auswählen, selbst gestalten, kein Bild), das gewählte Porträt,
- * die Merkmale des Baukastens und das daraus gebaute SVG.
+ * Zustand der Porträtwahl: Art (auswählen oder kein Bild), die angezeigte Altersgruppe und das
+ * gewählte Porträt der Sammlung.
  *
  * Rolle im Gesamtbild: Gemeinsam für das Profil des Lesers (ProfilEditor.tsx) und eigene Bots
- * (GegnerEditor.tsx), Wunsch des Autors vom 25.10.2026. Das Ergebnis ist ein Profilbild
- * (speicher/profil.ts) oder null; das SVG entsteht nachgeladen (merkmale.ts, baueSvg).
- * Abhängigkeiten: merkmale.ts, speicher/profil.ts, engine/portraetwahl.ts, React.
+ * (GegnerEditor.tsx); seit 6.12.2026 dieselbe Sammlung für beide (Wunsch des Autors). Das
+ * Ergebnis ist ein Profilbild (speicher/profil.ts) oder null.
+ * Abhängigkeiten: speicher/profil.ts, engine/portraetwahl.ts, React.
  */
-import { useEffect, useState } from "react";
-import type { Portraetkennung } from "../../engine/portraetwahl";
+import { useState } from "react";
+import { gruppeVon, type Altersgruppe, type Portraetkennung } from "../../engine/portraetwahl";
 import type { Profilbild } from "../../speicher/profil";
-import { baueSvg, START_MERKMALE, vollstaendig, type Merkmalfeld } from "./merkmale";
 
-export type Bildart = "wahl" | "bau" | "keins";
-export type Werte = Readonly<Record<Merkmalfeld, string>>;
+export type Bildart = "wahl" | "keins";
+
+/** Gruppe, die ohne gewähltes Porträt zuerst offen ist. */
+const ANFANGSGRUPPE: Altersgruppe = "jungErwachsen";
 
 export interface Portraetwahlzustand {
   readonly art: Bildart;
   readonly setzeArt: (art: Bildart) => void;
+  readonly gruppe: Altersgruppe;
+  readonly setzeGruppe: (gruppe: Altersgruppe) => void;
   readonly wahl: Portraetkennung | null;
   readonly setzeWahl: (kennung: Portraetkennung) => void;
-  readonly werte: Werte;
-  readonly setzeWerte: (werte: Werte) => void;
-  /** Das Ergebnis; null bei „kein Bild“, ohne Wahl oder solange das SVG noch entsteht. */
+  /** Das Ergebnis; null bei „kein Bild“ oder ohne Wahl. */
   readonly bild: Profilbild | null;
 }
 
-/** Baut das SVG zu den Merkmalen, sobald sie sich ändern (nur bei „Selbst gestalten“). */
-function useGebautesSvg(aktiv: boolean, werte: Werte, anfang: string | null): string | null {
-  const [svg, setzeSvg] = useState(anfang);
-  useEffect(() => {
-    if (!aktiv) return;
-    let aktuell = true;
-    void baueSvg(werte).then((neu) => aktuell && setzeSvg(neu));
-    return () => {
-      aktuell = false;
-    };
-  }, [aktiv, werte]);
-  return svg;
-}
-
 /**
- * Der Zustand ab einem gespeicherten Bild. Beispiel: Start { art: "wahl", kennung: "wahl-07" } →
- * Art „Auswählen“, wahl-07 markiert; Wechsel zu „Selbst gestalten“ baut ab den Startmerkmalen.
+ * Der Zustand ab einem gespeicherten Bild. Beispiel: Start { art: "wahl", kennung: "bild-025" } →
+ * Art „Auswählen“, Gruppe „Jugendliche“ offen, bild-025 markiert.
  */
 export function usePortraetwahl(start: Profilbild | null): Portraetwahlzustand {
-  const [art, setzeArt] = useState<Bildart>(start?.art ?? "keins");
-  const [wahl, setzeWahl] = useState<Portraetkennung | null>(
-    start?.art === "wahl" ? start.kennung : null,
+  const [art, setzeArt] = useState<Bildart>(start ? "wahl" : "keins");
+  const [wahl, setzeWahl] = useState<Portraetkennung | null>(start?.kennung ?? null);
+  const [gruppe, setzeGruppe] = useState<Altersgruppe>(
+    start ? gruppeVon(start.kennung) : ANFANGSGRUPPE,
   );
-  const [werte, setzeWerte] = useState<Werte>(() =>
-    start?.art === "bau" ? vollstaendig(start.merkmale) : START_MERKMALE,
-  );
-  const svg = useGebautesSvg(art === "bau", werte, start?.art === "bau" ? start.svg : null);
-  const bild: Profilbild | null =
-    art === "wahl" && wahl
-      ? { art: "wahl", kennung: wahl }
-      : art === "bau" && svg
-        ? { art: "bau", merkmale: werte, svg }
-        : null;
-  return { art, setzeArt, wahl, setzeWahl, werte, setzeWerte, bild };
+  const bild: Profilbild | null = art === "wahl" && wahl ? { art: "wahl", kennung: wahl } : null;
+  return { art, setzeArt, gruppe, setzeGruppe, wahl, setzeWahl, bild };
 }

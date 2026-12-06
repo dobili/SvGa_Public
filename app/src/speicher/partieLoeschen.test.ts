@@ -48,7 +48,8 @@ describe("Partie löschen", () => {
 describe("Porträt eigener Gegner", () => {
   const roh = { kennung: "eigen-1", name: "Tante Erna" };
   it("übernimmt ein Porträt aus der Liste zur Wahl", () => {
-    expect(eigenerGegnerAus({ ...roh, portraet: "wahl-25" })?.portraet).toBe("wahl-25");
+    expect(eigenerGegnerAus({ ...roh, portraet: "bild-097" })?.portraet).toBe("bild-097");
+    expect(eigenerGegnerAus({ ...roh, portraet: "wahl-25" })?.portraet).toBe("bild-097");
   });
 
   it("verwirft Unbekanntes und alte Gegner ohne Porträt", () => {

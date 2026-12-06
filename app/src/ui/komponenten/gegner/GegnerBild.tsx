@@ -14,7 +14,6 @@ import { gruppenstufe } from "../../../engine/gruppe";
 import { Gruppenbild } from "./Gruppenmodus";
 import { t } from "../../../i18n/sprache";
 import type { Wertungstempo } from "../../../spiel/elomodell";
-import { svgAdresse } from "../../../speicher/profil";
 import { portraet } from "./gegnerportraet";
 import { ZEITARTZEICHEN, zeitartenText } from "../bausteine/zeitartzeichen";
 
@@ -62,8 +61,6 @@ export function GegnerBild({
 }) {
   const vorgefertigt = gegnerVon(bot);
   const eigener = eigene.find((g) => g.kennung === bot);
-  // Seit 0.2.140 kann ein eigener Bot ein selbst gebautes Porträt tragen (Baukasten).
-  const gebaut = vorgefertigt ? null : (eigener?.portraetBau ?? null);
   const bild = vorgefertigt ? vorgefertigt.kennung : (eigener?.portraet ?? null);
   // Gruppenmodus (Wunsch des Autors, 24.10.2026): die Gesichter der Stufe statt eines Porträts.
   const gruppe = gruppenstufe(bot);
@@ -71,8 +68,6 @@ export function GegnerBild({
     <span className="gegnerbild">
       {gruppe !== null ? (
         <Gruppenbild stufe={gruppe} />
-      ) : gebaut ? (
-        <img className="gegner-portraet" src={svgAdresse(gebaut.svg)} alt="" />
       ) : bild ? (
         <img className="gegner-portraet" src={portraet(bild)} alt="" />
       ) : (

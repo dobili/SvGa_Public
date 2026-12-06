@@ -3,7 +3,6 @@
  * Text und Porträt zu jedem, Stil im erlaubten Bereich; dazu der Schnitt mit der
  * allgemeinen Abhakliste der Fehlerarten (Rückfrage S7) und Gruppen ohne Überschneidung.
  */
-import { NOCH_OHNE_PIXELPORTRAET } from "../ui/komponenten/gegner/gegnerportraet";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -53,9 +52,10 @@ describe("vorgefertigte Gegner", () => {
     for (const g of GEGNER) {
       expect(texte[g.beschreibung], g.kennung).toBeTruthy();
       expect(existsSync(join("public", "gegner", `${g.portraet}.svg`)), g.kennung).toBe(true);
-      // Pixelporträt, das die App zeigt (seit 6.12.2026), außer bei den Bots, deren Bild noch fehlt.
-      const pixel = existsSync(join("public", "gegner", "bots", `${g.kennung}.png`));
-      expect(pixel, g.kennung).toBe(!NOCH_OHNE_PIXELPORTRAET.has(g.kennung));
+      // Pixelporträt, das die App zeigt (seit 6.12.2026, alle 84 Bots).
+      expect(existsSync(join("public", "gegner", "bots", `${g.kennung}.png`)), g.kennung).toBe(
+        true,
+      );
     }
   });
 });

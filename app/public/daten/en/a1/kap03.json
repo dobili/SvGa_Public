@@ -3649,7 +3649,7 @@
     "label": "",
     "titel": "Gambits for Black against 1. d4"
    },
-   "unterabschnitt": "A strategic counterexample: the Volga Gambit",
+   "unterabschnitt": "A strategic counterexample: the Benko Gambit",
    "fen": "rnbqkb1r/pp1ppppp/5n2/2p5/2PP4/8/PP2PPPP/RNBQKBNR w KQkq c6 0 3",
    "pfeile": [
     {
@@ -3704,7 +3704,7 @@
     "label": "",
     "titel": "Gambits for Black against 1. d4"
    },
-   "unterabschnitt": "A strategic counterexample: the Volga Gambit",
+   "unterabschnitt": "A strategic counterexample: the Benko Gambit",
    "fen": "rnbqkb1r/p2ppppp/5n2/1ppP4/2P5/8/PP2PPPP/RNBQKBNR w KQkq b6 0 4",
    "pfeile": [
     {
@@ -3761,7 +3761,7 @@
     "label": "",
     "titel": "Gambits for Black against 1. d4"
    },
-   "unterabschnitt": "A strategic counterexample: the Volga Gambit",
+   "unterabschnitt": "A strategic counterexample: the Benko Gambit",
    "fen": "rn1qkb1r/3ppppp/b4n2/2pP4/8/8/PP2PPPP/RNBQKBNR w KQkq - 0 6",
    "pfeile": [],
    "felder": [
@@ -3777,7 +3777,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "The Volga Gambit after ",
+     "text": "The Benko Gambit after ",
      "stil": "normal"
     },
     {
@@ -3819,7 +3819,7 @@
     "status": "freigegeben",
     "fragen": [
      {
-      "frage": "Why does Black's compensation in the Volga Gambit last longer than in many other gambits?",
+      "frage": "Why does Black's compensation in the Benko Gambit last longer than in many other gambits?",
       "antworten": [
        "Because Black can castle faster.",
        "Because White soon has to give the pawn back.",
@@ -3840,7 +3840,7 @@
     "label": "",
     "titel": "Gambits for Black against 1. d4"
    },
-   "unterabschnitt": "A strategic counterexample: the Volga Gambit",
+   "unterabschnitt": "A strategic counterexample: the Benko Gambit",
    "fen": "rn1qkb1r/4pppp/3p1n2/2pP4/4P3/2N5/PP3PPP/R1BQKbNR w KQkq - 0 8",
    "pfeile": [
     {
@@ -3926,7 +3926,7 @@
     "label": "",
     "titel": "Gambits for Black against 1. d4"
    },
-   "unterabschnitt": "A strategic counterexample: the Volga Gambit",
+   "unterabschnitt": "A strategic counterexample: the Benko Gambit",
    "fen": "rn1qk2r/4ppbp/3p1np1/2pP4/4P3/2N3P1/PP3P1P/R1BQ1KNR w kq - 1 10",
    "pfeile": [
     {
@@ -4000,7 +4000,7 @@
     "label": "",
     "titel": "Gambits for Black against 1. d4"
    },
-   "unterabschnitt": "A strategic counterexample: the Volga Gambit",
+   "unterabschnitt": "A strategic counterexample: the Benko Gambit",
    "fen": "rn1q1rk1/4ppbp/3p1np1/2pP4/4P3/2N3P1/PP3PKP/R1BQ2NR w - - 3 11",
    "pfeile": [
     {
@@ -6098,7 +6098,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "The Volga Gambit after ",
+     "text": "The Benko Gambit after ",
      "stil": "normal"
     },
     {
@@ -6408,7 +6408,7 @@
     },
     {
      "art": "text",
-     "text": " in the Volga Gambit (",
+     "text": " in the Benko Gambit (",
      "stil": "normal"
     },
     {
@@ -6437,7 +6437,7 @@
     },
     {
      "art": "text",
-     "text": "): which factor has been added, and which has stayed the same? And why does that make the Volga Gambit longer-lasting than the King's Gambit?",
+     "text": "): which factor has been added, and which has stayed the same? And why does that make the Benko Gambit longer-lasting than the King's Gambit?",
      "stil": "normal"
     }
    ],
@@ -6502,7 +6502,7 @@
     },
     {
      "art": "text",
-     "text": ". What has stayed the same is the pressure on a2 and b2 and the lead in time: two pieces against none have become three against one. Castling has added the rook on f8, while White has brought only the knight on c3 into play. This is exactly the difference from the King's Gambit: there, the compensation lives on time, which is used up after a few moves, whereas in the Volga Gambit it lives on open files and fixed targets that remain. Remember: compensation from the pawn structure lasts longer than compensation from time.",
+     "text": ". What has stayed the same is the pressure on a2 and b2 and the lead in time: two pieces against none have become three against one. Castling has added the rook on f8, while White has brought only the knight on c3 into play. This is exactly the difference from the King's Gambit: there, the compensation lives on time, which is used up after a few moves, whereas in the Benko Gambit it lives on open files and fixed targets that remain. Remember: compensation from the pawn structure lasts longer than compensation from time.",
      "stil": "normal"
     }
    ],
@@ -8470,7 +8470,7 @@
    "titel": [
     {
      "art": "text",
-     "text": "Volga Gambit after ",
+     "text": "Benko Gambit after ",
      "stil": "normal"
     },
     {
@@ -11271,7 +11271,7 @@
    "id": "k03-a48",
    "kapitel": 3,
    "abschnitt": "3.9",
-   "titel": "A strategic counterexample: the Volga Gambit",
+   "titel": "A strategic counterexample: the Benko Gambit",
    "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
    "zuege": [
     {

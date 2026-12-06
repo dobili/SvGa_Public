@@ -76,6 +76,8 @@ HINWEISE = {
 KEIN_TEXT = {
     "RGBA": "Bildmodus",
     "WEBP": "Dateiformat",
+    "IMAGE": "Antwortart der Gemini-Schnittstelle (responseModalities)",
+    "TEXT": "Antwortart der Gemini-Schnittstelle (responseModalities)",
     "ROPPRWWBBLLLLLLR": "Farbmuster einer Bildzeile",
 }
 # Werkzeuge, die nicht mehr gelten: Ihre Bilder stehen nicht mehr im Katalog.

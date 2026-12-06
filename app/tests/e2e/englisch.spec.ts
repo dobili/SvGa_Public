@@ -42,10 +42,30 @@ async function englischImSpeicher(seite: Page): Promise<number> {
   });
 }
 
+/**
+ * Meldet der Service Worker das englische Paket als vollständig (SPRACHPAKET_STAND, wie
+ * app/sprachpaket.ts)? Warum: Mehr als 20 gespeicherte Dateien hießen nur „Laden hat begonnen“;
+ * offline neu geladen hing WebKit dann manchmal ohne Startbildschirm (CI 6.12.2026).
+ */
+async function englischVollstaendig(seite: Page): Promise<boolean> {
+  return seite.evaluate(async () => {
+    const dienst = (await navigator.serviceWorker.getRegistration())?.active;
+    if (!dienst) return false;
+    return new Promise<boolean>((erfuellen) => {
+      const kanal = new MessageChannel();
+      setTimeout(() => erfuellen(false), 2000);
+      kanal.port1.onmessage = (e: MessageEvent<{ gesamt: number; vorhanden: number }>) =>
+        erfuellen(e.data.gesamt > 0 && e.data.vorhanden === e.data.gesamt);
+      dienst.postMessage({ type: "SPRACHPAKET_STAND", sprache: "en" }, [kanal.port2]);
+    });
+  });
+}
+
 test("Englisch ohne Netz vor dem ersten Laden: Meldung, App bleibt deutsch (V4)", async ({
   page,
   context,
 }) => {
+  test.setTimeout(120_000);
   await starteImBrowser(page);
   await warteAufOffline(page);
   // Der Kern ist vorab geladen, das englische Sprachpaket nicht (V4).
@@ -66,6 +86,7 @@ test("Englisch ohne Netz vor dem ersten Laden: Meldung, App bleibt deutsch (V4)"
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByTestId("sprachwahl-ohne-netz")).toHaveCount(0);
   await expect.poll(() => englischImSpeicher(page), { timeout: 30_000 }).toBeGreaterThan(20);
+  await expect.poll(() => englischVollstaendig(page), { timeout: 40_000 }).toBe(true);
   await context.setOffline(true);
   await page.reload();
   await page.getByLabel("Open figure").fill("1.26");

@@ -304,11 +304,11 @@
     },
     {
       "moebel": "by9HuetteKrebs",
-      "feld": [190, 22]
+      "feld": [190, 21]
     },
     {
       "moebel": "by9HuetteTheron",
-      "feld": [202, 22]
+      "feld": [202, 21]
     },
     {
       "moebel": "sd6SchildPortDelacroix",
@@ -345,7 +345,7 @@
     },
     {
       "moebel": "wg4LaubbaumB",
-      "feld": [109, 24]
+      "feld": [112, 24]
     },
     {
       "moebel": "wg4LaubbaumB",
@@ -931,7 +931,7 @@
     },
     {
       "name": "huetteTuer",
-      "feld": [192, 27]
+      "feld": [192, 26]
     }
   ],
   "figuren": [

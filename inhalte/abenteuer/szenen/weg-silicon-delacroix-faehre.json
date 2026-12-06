@@ -846,6 +846,16 @@
       "bauteil_ok": true
     },
     {
+      "moebel": "sd6RelingSeiteLinks",
+      "feld": [7, 73],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "sd6RelingSeiteRechts",
+      "feld": [22, 73],
+      "bauteil_ok": true
+    },
+    {
       "moebel": "wr5Container",
       "feld": [9, 8]
     },

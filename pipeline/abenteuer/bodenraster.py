@@ -40,7 +40,11 @@ def brueckenzeichen(szene: dict) -> frozenset[str]:
 
     Warum: Brücken sind im Raster ein Holzboden quer über dem Bach; Felder aus „bruecken“ sind
     in ``kartenbild`` schon Wasser. Beispiel: Pelikaninsel „b“ = holzDunkel → {"b"}.
+    Sonderfall: Das Holzdeck der Fähre („ufer“: „rumpf“) ist keine Brücke; das Wasser endet an der
+    Bordwand (ohne sie schwammen die Bullaugen im Wasser, Großkacheln-Durchsicht 6.12.2026).
     """
+    if szene.get("ufer") == "rumpf":
+        return frozenset()
     return frozenset(z for z, art in szene.get("boeden", {}).items() if art in HOLZ_BOEDEN)
 
 

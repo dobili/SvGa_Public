@@ -38,6 +38,8 @@ export const REKORDARTEN: readonly Rekordart[] = [
     kennung: "trainerTag",
     quellen: ["runde"],
     ausDaten: meisteRichtigeAnEinemTag,
+    // Der Tageswert steigt mit jeder Runde; gemeldet wird nur das erste Überholen am Tag (N2141).
+    einmalAmTag: true,
     versuchen: { bildschirm: "training" },
   },
   {

@@ -358,6 +358,21 @@
   outline-offset: 2px;
 }
 
+/* Brett und Zeichen in der Ecke; darunter das Wort „Nochmal“ (N2920). */
+.zeitleiste-nochmal-bild {
+  position: relative;
+  display: block;
+}
+
+.zeitleiste-nochmal-wort {
+  display: block;
+  margin-top: 8px;
+  color: var(--gold-text);
+  font-size: var(--groesse-fein);
+  font-weight: 700;
+  text-align: center;
+}
+
 .zeitleiste-nochmal-zeichen {
   position: absolute;
   right: -6px;
@@ -385,4 +400,14 @@
 }
 .buchabweichung-satz svg {
   vertical-align: -0.15em;
+}
+
+/* Satz und Knopf „Nicht üben“ als zwei Teile nebeneinander, bei Platzmangel der Knopf in eigener
+   Zeile; vorher floss der Knopf mitten in den Satz und brach ungleich um (Selbstprüfung,
+   6.12.2026). */
+.buchabweichung > p.buchabweichung-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--raster) / 2) var(--raster);
 }

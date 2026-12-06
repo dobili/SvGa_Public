@@ -1,19 +1,22 @@
 /**
  * Feste Eröffnungen eigener Bots: Auswahl im Editor (umschalten, Schnellwahl aus dem
- * Variantenbaum), Wahl einer Eröffnung je Partie und die „Abweichung“ je Buchzug.
+ * Variantenbaum), Wahl einer Eröffnung je Partie und die „Abweichung“ (einmal je Partie ausgelost).
  *
  * Rolle im Gesamtbild: Wunsch des Autors (Ideensammlung, freigegeben 30.10.2026): Ein eigener Bot
  * kann eine Liste fester Eröffnungen haben (Werte wie in der Eröffnungswahl: „praxis:Italian Game“
  * oder der Name einer Eröffnung des Buches) und eine Abweichung in Prozent (0: folgt immer, 100:
- * wie ohne Festlegung). Je Partie wählt er zufällig eine der Eröffnungen; je Buchzug verlässt er
- * sie mit der Wahrscheinlichkeit der Abweichung und eröffnet dann wie Menschen seiner Stärke
- * (EROEFFNUNG_PRAXIS, engine/praxisbuch.ts). Die globale Eröffnungswahl im Spielfenster hat
+ * weicht in jeder Partie irgendwann ab). Je Partie wählt er zufällig eine der Eröffnungen und lost
+ * einmal aus, ob und ab welchem Zug er sie verlässt; ab dort eröffnet er wie Menschen seiner Stärke
+ * (EROEFFNUNG_PRAXIS, engine/praxisbuch.ts). Bis 6.12.2026 galt die Abweichung je Buchzug; bei
+ * 50 % verließ der Bot die Linie dann fast immer schon nach ein, zwei Zügen, und der Regler war ab
+ * etwa 30 % kaum von „ohne Festlegung“ zu unterscheiden (Selbstprüfung N1083). Die globale Eröffnungswahl im Spielfenster hat
  * Vorrang, wenn der Leser den Haken „Eröffnung des Bots überschreiben“ setzt.
  * Gespeichert wird beim Gegner (speicher/gegner.ts); die Partie selbst bekommt kein neues Feld.
  * Abhängigkeiten: engine/gegner.ts (Typ), spiel/eroeffnungsbaender.ts (Typen), spiel/partie.ts.
  */
 import type { EigenerGegner } from "../engine/gegner";
 import type { Bandfamilie, Eroeffnungsbaender } from "./eroeffnungsbaender";
+import { festerZufall, type Zufall } from "../training/zufall";
 import { EROEFFNUNG_PRAXIS, PRAXIS_VORSILBE } from "./partie";
 
 /** Höchstens so viele feste Eröffnungen je Bot (die Schnellwahl „alle“ bleibt darunter). */
@@ -24,6 +27,9 @@ export const MAX_EROEFFNUNGSWERT = 120;
 export const ABWEICHUNG_MIN = 0;
 export const ABWEICHUNG_MAX = 100;
 export const ABWEICHUNG_SCHRITT = 10;
+/** Frühester und spätester Zug (Zugnummer der Stellung), ab dem ein Bot abweichen kann. */
+export const ABWEICHUNG_AB_ZUG = 1;
+export const ABWEICHUNG_BIS_ZUG = 8;
 /** Ohne gespeicherte Abweichung folgt der Bot seiner Eröffnung immer. */
 export const ABWEICHUNG_VORGABE = 0;
 /** Die Schnellwahl im Variantenbaum: die häufigsten 3 und 5 (null: alle). */
@@ -108,17 +114,59 @@ export function abweichungDerPartie(
 }
 
 /**
- * Die Eröffnung für einen Buchzug: mit Wahrscheinlichkeit `abweichung` (Prozent) verlässt der Bot
- * seine feste Eröffnung und zieht wie Menschen seiner Stärke, sonst folgt er ihr.
- * Beispiel: Abweichung 0 → immer die Eröffnung; 100 → immer EROEFFNUNG_PRAXIS.
+ * Einmal je Partie: ab welchem Zug der Bot seine feste Eröffnung verlässt, null: nie.
+ *
+ * Warum: Ein Leser liest „50 %“ als „in jeder zweiten Partie“ (Selbstprüfung N1083); je Buchzug
+ * gewürfelt verließ der Bot die Linie schon bei kleinen Werten fast immer sofort.
+ * Eingaben: Abweichung in Prozent, Zufallsquelle. Ausgabe: Zugnummer von ABWEICHUNG_AB_ZUG bis
+ * ABWEICHUNG_BIS_ZUG, gleich verteilt, oder null.
+ * Beispiel: Abweichung 30 → in etwa 3 von 10 Partien ein Zug zwischen 1 und 8, sonst null;
+ * Abweichung 0 → immer null; 100 → immer ein Zug.
+ */
+export function abweichungsZug(abweichung: number, zufall: Zufall): number | null {
+  if (abweichung <= ABWEICHUNG_MIN) return null;
+  if (zufall() * ABWEICHUNG_MAX >= abweichung) return null;
+  const spanne = ABWEICHUNG_BIS_ZUG - ABWEICHUNG_AB_ZUG + 1;
+  return ABWEICHUNG_AB_ZUG + Math.min(spanne - 1, Math.floor(zufall() * spanne));
+}
+
+/** Startwert und Primzahl der Streuung (FNV-1a, 32 Bit) für die Saat aus der Kennung einer Partie. */
+const FNV_START = 0x811c9dc5;
+const FNV_PRIMZAHL = 0x01000193;
+
+/**
+ * Die Zufallsquelle einer Partie, fest nach ihrer Kennung: Die Auslosung der Abweichung bleibt
+ * nach einem Neuladen mitten in der Eröffnung dieselbe. Beispiel: zufallDerPartie("p1") liefert
+ * bei jedem Aufruf dieselbe Folge.
+ */
+export function zufallDerPartie(kennung: string): Zufall {
+  let saat = FNV_START;
+  for (let i = 0; i < kennung.length; i++) {
+    saat ^= kennung.charCodeAt(i);
+    saat = Math.imul(saat, FNV_PRIMZAHL) >>> 0;
+  }
+  return festerZufall(saat);
+}
+
+/** Die Zugnummer einer Stellung (sechstes Feld der FEN). Beispiel: Grundstellung → 1. */
+export function zugnummerDerStellung(fen: string): number {
+  const nummer = Number(fen.split(" ")[5]);
+  return Number.isInteger(nummer) && nummer > 0 ? nummer : 1;
+}
+
+/**
+ * Die Eröffnung für einen Zug des Bots: ab dem ausgelosten Zug (abweichungsZug) zieht er wie
+ * Menschen seiner Stärke, davor folgt er seiner festen Eröffnung.
+ * Beispiel: abZug 4 → Zug 1 bis 3 die Eröffnung, ab Zug 4 EROEFFNUNG_PRAXIS; abZug null → immer
+ * die Eröffnung.
  */
 export function mitAbweichung(
   eroeffnung: string | null,
-  abweichung: number,
-  zufall: () => number,
+  zugnummer: number,
+  abZug: number | null,
 ): string | null {
-  if (eroeffnung === null || abweichung <= ABWEICHUNG_MIN) return eroeffnung;
-  return zufall() * ABWEICHUNG_MAX < abweichung ? EROEFFNUNG_PRAXIS : eroeffnung;
+  if (eroeffnung === null || abZug === null) return eroeffnung;
+  return zugnummer >= abZug ? EROEFFNUNG_PRAXIS : eroeffnung;
 }
 
 /**

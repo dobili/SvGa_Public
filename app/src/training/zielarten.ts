@@ -46,7 +46,7 @@ function botBesiegt(ziel: Extract<Ziel, { art: "bot" }>, daten: Nutzerdaten): bo
 
 /** Name der Zeitart als Textschlüssel; leer bei „egal“. */
 function zeitartname(ziel: Extract<Ziel, { art: "bot" }>): Readonly<Record<string, Textschluessel>> {
-  return ziel.zeitart === "egal" ? {} : { zeitart: `ziel.zeitart.${ziel.zeitart}` };
+  return ziel.zeitart === "egal" ? {} : { zeitart: `ziel.zeitartIm.${ziel.zeitart}` };
 }
 
 const BOT: Zielart = {

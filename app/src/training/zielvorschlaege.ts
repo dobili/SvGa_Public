@@ -53,14 +53,19 @@ function halbBesiegt(kontext: Zielkontext): { bot: string; tempo: (typeof WERTUN
 }
 
 /**
- * Einzelne Bots: der erste fehlende Bot des nächsten Ordens „jeder Bot einmal“ und ein schon
- * besiegter Bot in einer fehlenden Zeitart (für die Orden „in allen Zeitarten“).
- * Beispiel: Lotte in Blitz besiegt → „Besiege Lotte in Schnellschach.“
+ * Einzelne Bots: der erste fehlende Bot des nächsten begonnenen Ordens „jeder Bot einmal“ (ohne
+ * begonnenen der unterste) und ein schon besiegter Bot in einer fehlenden Zeitart (für die Orden
+ * „in allen Zeitarten“).
+ * Beispiel: Lotte im Blitz besiegt → „Besiege Lotte im Schnellschach.“, dazu ein Bot der Stufe
+ * 1–3, nicht Opa Heinz aus Stufe 4–5 (Selbstprüfung N2190).
  */
 function einzelneBots(kontext: Zielkontext): Zielvorschlag[] {
-  const naechster = ringstaende(kontext)
-    .filter((r) => r.ring.startsWith("ich-bots-") && !r.ring.endsWith("-alle") && r.fehlend > 0)
-    .sort((a, b) => a.fehlend - b.fehlend)[0];
+  const offen = ringstaende(kontext).filter(
+    (r) => r.ring.startsWith("ich-bots-") && !r.ring.endsWith("-alle") && r.fehlend > 0,
+  );
+  const begonnen = offen.filter((r) => r.anteil.erreicht > 0);
+  const naechster =
+    begonnen.length > 0 ? [...begonnen].sort((a, b) => a.fehlend - b.fehlend)[0] : offen[0];
   const hin = naechster?.anzeige.hin;
   const einmal: Ziel[] = hin?.art === "spielen" ? [{ art: "bot", bot: hin.bot, zeitart: "egal" }] : [];
   const halb = halbBesiegt(kontext)[0];
@@ -71,7 +76,9 @@ function einzelneBots(kontext: Zielkontext): Zielvorschlag[] {
 /** Ringe, die noch nicht voll sind, als Ringziele. */
 function ringe(kontext: Zielkontext): Zielvorschlag[] {
   return ringstaende(kontext)
-    .filter((r: Ringstand) => r.fehlend > 0 && r.anteil.gesamt > 0)
+    // Nur begonnene Ringe (E11, echte Lücken): kein Orden der Stufe 4–5 für jemanden, der erst
+    // Lotte besiegt hat (Selbstprüfung N2190, 6.12.2026).
+    .filter((r: Ringstand) => r.fehlend > 0 && r.anteil.erreicht > 0)
     .map((r) => ({ ziel: { art: "ring", ring: r.ring }, fehlend: r.fehlend, anzeige: r.anzeige }));
 }
 

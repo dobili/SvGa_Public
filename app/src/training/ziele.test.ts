@@ -19,6 +19,7 @@ import {
   zielErreicht,
   zielschluessel,
 } from "./ziele";
+import { namensliste } from "./zielringe";
 import { zielvorschlaege } from "./zielvorschlaege";
 
 const JETZT = new Date("2026-10-31T12:00:00Z");
@@ -142,5 +143,28 @@ describe("Vorschläge", () => {
     expect(vorschlaege.map((v) => zielschluessel(v.ziel))).not.toContain(
       zielschluessel({ art: "bot", bot: "lotte", zeitart: "blitz" }),
     );
+  });
+
+  it("schlägt nur begonnene Ringe vor, keinen Orden zwei Stufen höher (N2190)", () => {
+    const daten = mitBesiegt(leereDaten(JETZT), { blitz: ["lotte"] });
+    const ringe = zielvorschlaege(kontext(daten))
+      .map((v) => v.ziel)
+      .flatMap((z) => (z.art === "ring" ? [z.ring] : []));
+    expect(ringe).toContain("ich-bots-1-3-einmal");
+    expect(ringe).not.toContain("ich-bots-4-5-einmal");
+    const bots = zielvorschlaege(kontext(daten))
+      .map((v) => v.ziel)
+      .flatMap((z) => (z.art === "bot" && z.zeitart === "egal" ? [z.bot] : []));
+    expect(bots.every((b) => botsDesBuendels("1-3").includes(b))).toBe(true);
+  });
+});
+
+describe("Namensliste", () => {
+  it("endet nach drei Namen mit „und weitere“, nie mit „…“ (N2190)", () => {
+    const bots = botsDesBuendels("4-5");
+    const liste = namensliste(bots);
+    expect(liste).not.toContain("…");
+    expect(liste).toMatch(/und weitere$/);
+    expect(namensliste(bots.slice(0, 2))).not.toContain("weitere");
   });
 });

@@ -58,7 +58,7 @@ function Uebenwahl({ fund, eintrag }: { fund: Eroeffnungsabweichung; eintrag: Pa
     }));
   return (
     <p className="hinweis buchabweichung-status" data-testid="buchabweichung-status">
-      {t(verworfen ? "eigeneabweichung.verworfen" : "eigeneabweichung.inWiederholung")}{" "}
+      <span>{t(verworfen ? "eigeneabweichung.verworfen" : "eigeneabweichung.inWiederholung")}</span>
       <button
         type="button"
         className="zeitleiste-sprung"

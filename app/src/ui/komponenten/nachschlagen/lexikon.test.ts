@@ -49,7 +49,13 @@ describe("Einträge", () => {
         .map((t) => t.text)
         .join("")
         .replace(/→\s*/g, "");
-      expect(voll.startsWith(kurz.replace(/\.$/, "")), e.begriff).toBe(true);
+      expect(voll.startsWith(kurz.replace(/→\s*/g, "").replace(/\.$/, "")), e.begriff).toBe(true);
     }
+  });
+
+  it("ein reiner Verweis behält den Pfeil, ein Verweis mit Definition nicht (N2290)", () => {
+    expect(lexikontext(eintrag("Fallensteller-Test"))).toBe("→ Fallencheck.");
+    expect(lexikontext(eintrag("Tausch"))).toBe("→ Abtausch, → Tauschfrage.");
+    expect(lexikontext(eintrag("Diagonalopposition"))).toMatch(/^Opposition, bei der/);
   });
 });

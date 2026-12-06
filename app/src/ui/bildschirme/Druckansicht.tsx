@@ -47,11 +47,15 @@ function Druckknoepfe({
   setze: (wahl: Druckwahl) => void;
   anzahl: number;
 }) {
-  const seiten = Math.ceil(anzahl / wahl.jeSeite) + (wahl.loesungen && anzahl > 0 ? 1 : 0);
+  // Gezählt werden nur die Aufgabenseiten; wie viele Seiten die Lösungen füllen, weiß erst der
+  // Druck (Kapitel 5: zwei Lösungsseiten, die Vorschau sagte „Seiten: 9“, das PDF hatte 10;
+  // Selbstprüfung N2979, 6.12.2026).
+  const seiten = Math.ceil(anzahl / wahl.jeSeite);
+  const mitLoesungen = wahl.loesungen && anzahl > 0;
   return (
     <div className="karte druckknoepfe">
       <p className="hinweis" data-testid="druck-umfang">
-        {t("druck.umfang", { anzahl, seiten })}
+        {t(mitLoesungen ? "druck.umfangLoesungen" : "druck.umfang", { anzahl, seiten })}
       </p>
       <div className="knopfreihe">
         <button

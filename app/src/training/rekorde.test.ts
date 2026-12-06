@@ -58,6 +58,18 @@ describe("pruefeRekorde", () => {
     expect(daten.verdient["rekord:zeit"]).toBe(HEUTE.toISOString());
   });
 
+  it("Tageswert („einmalAmTag“): zweite Runde am selben Tag meldet nichts, wächst still (N2141)", () => {
+    const tag: Rekordart = { kennung: "tag", quellen: ["runde"], versuchen: null, einmalAmTag: true };
+    const erste = pruefeRekorde(leereDaten(HEUTE), { quelle: "runde", wert: 6 }, HEUTE, [tag]);
+    expect(erste.neue).toEqual([{ kennung: "tag", wert: 6, vorher: null }]);
+    const spaeter = new Date(HEUTE.getTime() + 60 * 60 * 1000);
+    const zweite = pruefeRekorde(erste.daten, { quelle: "runde", wert: 13 }, spaeter, [tag]);
+    expect(zweite.neue).toEqual([]);
+    expect(zweite.daten.rekorde.tag).toEqual({ wert: 13, datum: spaeter.toISOString() });
+    const morgen = pruefeRekorde(zweite.daten, { quelle: "runde", wert: 15 }, MORGEN, [tag]);
+    expect(morgen.neue).toEqual([{ kennung: "tag", wert: 15, vorher: 13 }]);
+  });
+
   it("prüft nur Arten der Quelle; „alle“ prüft nur Werte aus den Nutzerdaten", () => {
     const leer = leereDaten(HEUTE);
     expect(rekordwert(ZEITRUNDE, leer, { quelle: "partie", wert: 5 })).toBeNull();

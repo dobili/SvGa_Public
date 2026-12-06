@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 import { ABZEICHEN } from "../fortschritt/abzeichen";
 import { zielanteil } from "../fortschritt/abzeichenanteil";
 import {
+  erfolgskopf,
   ERFOLGSREGALE,
   naechsteStuecke,
   ordenAusRing,
@@ -91,5 +92,13 @@ describe("Stücke der Karte „Deine Erfolge“", () => {
     const zaehlbar = ABZEICHEN.filter((a) => a.fortschritt).map((a) => a.kennung);
     expect(zaehlbar).toEqual(expect.arrayContaining(["partien50", "woche", "dreiRekorde"]));
     expect(zaehlbar).not.toContain("brillant");
+  });
+});
+
+describe("Kopf der Karte (N2240)", () => {
+  it("verdiente Stücke ohne Datum zeigen nicht „Dein erstes Stück wartet“", () => {
+    expect(erfolgskopf({ zuletzt: null, verdient: 30 })).toBe("nichts");
+    expect(erfolgskopf({ zuletzt: null, verdient: 0 })).toBe("erstes");
+    expect(erfolgskopf({ zuletzt: { datum: "2026-12-06" }, verdient: 1 })).toBe("glanz");
   });
 });

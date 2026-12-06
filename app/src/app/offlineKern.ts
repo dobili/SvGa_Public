@@ -15,7 +15,12 @@
  */
 import { registerSW } from "virtual:pwa-register";
 import { beobachteSeitenende, seiteWirdVerlassen } from "./seitenende";
-import { sofortNeuLaden, updateFaellig, warteAufAktivenWorker } from "./workerbereit";
+import {
+  neuLadenNachAktivierung,
+  sofortNeuLaden,
+  updateFaellig,
+  warteAufAktivenWorker,
+} from "./workerbereit";
 
 /** Was die Oberfläche über Offline-Nutzung und Updates weiß. */
 export interface OfflineStand {
@@ -174,10 +179,19 @@ export function starteOffline(): void {
   });
 }
 
-/** Aktiviert die neue Version und lädt die App neu (nur nach Tippen, Konzept 11.3). */
+/**
+ * Aktiviert die neue Version und lädt die App neu (nur nach Tippen, Konzept 11.3). Beim
+ * allerersten Besuch (Seite noch ungesteuert) lädt sie selbst neu, sobald die neue Fassung aktiv
+ * ist (N2971).
+ */
 export async function aktualisiereJetzt(): Promise<void> {
   if (aktualisiere) {
     selbstAktualisiert = true;
+    neuLadenNachAktivierung(
+      navigator.serviceWorker.controller !== null,
+      registrierung?.waiting ?? null,
+      () => window.location.reload(),
+    );
     await aktualisiere(true);
   }
 }

@@ -1,6 +1,6 @@
 /** Tests des kleinen Markdown-Lesers des Wikis (Paket D). */
 import { describe, expect, it } from "vitest";
-import { bloecke, inline } from "./markdown";
+import { bloecke, inline, seitenbloecke, seitentitel } from "./markdown";
 
 describe("Markdown des Wikis", () => {
   it("Überschrift, Absatz, Liste mit eingerückter Folgezeile", () => {
@@ -8,7 +8,7 @@ describe("Markdown des Wikis", () => {
     expect(bloecke(text)).toEqual([
       { art: "ueberschrift", ebene: 1, text: "Titel" },
       { art: "absatz", text: "Erste Zeile zweite Zeile" },
-      { art: "liste", punkte: ["[ ] N1. Punkt weiter", "b"] },
+      { art: "liste", geordnet: false, punkte: ["[ ] N1. Punkt weiter", "b"] },
     ]);
   });
 
@@ -36,5 +36,17 @@ describe("Markdown des Wikis", () => {
       { art: "link", text: "Lichess", ziel: "https://lichess.org" },
     ]);
     expect(inline("[x](javascript:alert(1))")[0]).toMatchObject({ art: "text" });
+  });
+
+  it("nummerierte Liste, Titel ohne Backticks, kein doppelter Seitentitel (N1040)", () => {
+    expect(bloecke("1. eins\n2. zwei")).toEqual([
+      { art: "liste", geordnet: true, punkte: ["eins", "zwei"] },
+    ]);
+    expect(seitentitel("Die Ordner der App (`app/src/`)")).toBe("Die Ordner der App (app/src/)");
+    const text = "# Die Ordner der App (`app/src/`)\n\nText";
+    expect(seitenbloecke(text, "Die Ordner der App (`app/src/`)")).toEqual([
+      { art: "absatz", text: "Text" },
+    ]);
+    expect(seitenbloecke(text, "Anderes")).toHaveLength(2);
   });
 });

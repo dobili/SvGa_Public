@@ -37,9 +37,13 @@ const INSTALLIEREN: Tourschritt = {
   nurWenn: "nichtInstalliert",
 };
 
-/** Die Leiste und das Toursymbol, gemeinsam für beide Wege. */
+/**
+ * Die Leiste und das Toursymbol, gemeinsam für beide Wege. Der Satz zur Leiste nennt das
+ * Abenteuer nur, wenn die Leiste den Reiter zeigt; je Fassung gilt genau einer der beiden.
+ */
 const LEISTE: readonly Tourschritt[] = [
-  am("leiste-training", "starttour.leiste"),
+  { ...am("leiste-training", "starttour.leiste"), nurWenn: "ohneAbenteuer" },
+  { ...am("leiste-training", "starttour.leisteMitAbenteuer"), nurWenn: "mitAbenteuer" },
   am("tour-symbol", "tour.haupt.symbol"),
 ];
 

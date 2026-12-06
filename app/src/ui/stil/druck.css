@@ -22,6 +22,19 @@
   gap: calc(var(--raster) / 2);
 }
 
+/* Auswahllisten im Stil der App und mit voller Tippfläche (DS8); vorher 21 px im Systemlook
+   (Selbstprüfung N2979, 6.12.2026). */
+.druckwahl-zeile select {
+  width: 100%;
+  min-height: var(--tippflaeche);
+  padding: calc(var(--raster) / 2) var(--raster);
+  border: 1px solid var(--linie-stark);
+  border-radius: var(--radius);
+  background: var(--flaeche);
+  color: var(--text);
+  font-family: inherit;
+}
+
 .druckwahl-titel {
   font-size: var(--groesse-mittel);
   font-weight: 600;
@@ -89,9 +102,11 @@
   font-size: 14pt;
 }
 
+/* Bricht in der schmalen Vorschau um statt über den Blattrand zu laufen (N2979); im A4-Druck
+   passt die Zeile ohnehin. */
 .druckkopf-name {
   margin: 0;
-  white-space: pre;
+  white-space: pre-wrap;
 }
 
 .druckraster {

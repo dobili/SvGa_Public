@@ -30,6 +30,7 @@ import { sanZuUci } from "../../../spiel/zuege";
 import type { Partieeintrag } from "../../../speicher/partien";
 import { useSpeicher } from "../../../speicher/speicher";
 import type { Balkenzeile } from "./Genauigkeitsbalken";
+import { stimmigeSchaetzungen } from "./phasenschaetzung";
 
 /** Ohne jede Schätzung vergleicht „Deine Züge“ mit dieser Stärke (Einsteiger mit Erfahrung). */
 const VERGLEICH_OHNE_SCHAETZUNG = 1200;
@@ -117,13 +118,18 @@ export function useSeitenzahlen(grund: Zahlengrund): Readonly<Record<Color, Seit
       mittelspiel: roh.jePhase.mittelspiel[seite],
       endspiel: roh.jePhase.endspiel[seite],
     };
-    const zeilen: readonly Balkenzeile[] = [
-      { art: "eroeffnung", b: jePhase.eroeffnung },
-      { art: "mittelspiel", b: jePhase.mittelspiel },
-      { art: "endspiel", b: jePhase.endspiel },
-      { art: "strategie", b: roh.mitte.strategie[seite] },
-      { art: "taktik", b: roh.mitte.taktik[seite] },
-    ];
+    // Spielstärke je Zeile nur, wenn sie zur Gesamtzahl und zur Reihenfolge passt (Befund
+    // „In Zahlen“ der Selbstprüfung, 6.12.2026).
+    const zeilen = stimmigeSchaetzungen(
+      [
+        { art: "eroeffnung", b: jePhase.eroeffnung },
+        { art: "mittelspiel", b: jePhase.mittelspiel },
+        { art: "endspiel", b: jePhase.endspiel },
+        { art: "strategie", b: roh.mitte.strategie[seite] },
+        { art: "taktik", b: roh.mitte.taktik[seite] },
+      ],
+      b.schaetzung,
+    );
     return { b, jePhase, zeilen, elo: vergleichsElo(partie, seite, b, eigeneStaerke), tempo };
   };
   return { white: fuer("white"), black: fuer("black") };

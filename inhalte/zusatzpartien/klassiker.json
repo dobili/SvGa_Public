@@ -429,8 +429,8 @@
     "ergebnis": "1-0",
     "zuege": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e6 Nc3 Qc7 g3 Nf6 Ndb5 Qb8 Bf4 Ne5 Be2 Bc5 Bxe5 Qxe5 f4 Qb8 e5 a6 exf6 axb5 fxg7 Rg8 Ne4 Be7 Qd4 Ra4 Nf6+ Bxf6 Qxf6 Qc7 O-O-O Rxa2 Kb1 Ra6 Bxb5 Rb6 Bd3 e5 fxe5 Rxf6 exf6 Qc5 Bxh7 Qg5 Bxg8 Qxf6 Rhf1 Qxg7 Bxf7+ Kd8 Be6 Qh6 Bxd7 Bxd7 Rf7 Qxh2 Rdxd7+ Ke8 Rde7+ Kd8 Rd7+ Kc8 Rc7+ Kd8 Rfd7+ Ke8 Rd1 b5 Rb7 Qh5 g4 Qh3 g5 Qf3 Re1+ Kf8 Rxb5 Kg7 Rb6 Qg3 Rd1 Qc7 Rdd6 Qc8 b3 Kh7 Ra6",
     "text": {
-      "de": "Robert James Fischer spielte diese Sizilianische Partie 1961 in Bled gegen den früheren Weltmeister Michail Tal. Er griff den schwarzen König früh an und gewann Material. Es war Fischers erster Sieg gegen Tal, nachdem er gegen ihn im Kandidatenturnier 1959 dreimal verloren hatte.",
-      "en": "Robert James Fischer played this Sicilian against former world champion Mikhail Tal at Bled in 1961. He attacked the black king early and won material. It was Fischer’s first win against Tal, after losing to him three times in the 1959 Candidates Tournament."
+      "de": "Robert James Fischer spielte diese Sizilianische Partie 1961 in Bled gegen den früheren Weltmeister Michail Tal. Er griff den schwarzen König früh an und gewann Material. Es war Fischers erster Sieg gegen Tal, nachdem er gegen ihn im Kandidatenturnier 1959 alle vier Partien verloren hatte.",
+      "en": "Robert James Fischer played this Sicilian against former world champion Mikhail Tal at Bled in 1961. He attacked the black king early and won material. It was Fischer’s first win against Tal, after losing all four games to him in the 1959 Candidates Tournament."
     },
     "quellen": [
       "https://www.chessgames.com/perl/chessgame?gid=1008404",
@@ -913,7 +913,7 @@
     "ergebnis": "0-1",
     "zuege": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 a6 e4 c5 e5 cxd4 Nxb5 axb5 exf6 gxf6 O-O Qb6 Qe2 Bb7 Bxb5 Bd6 Rd1 Rg8 g3 Rg4 Bf4 Bxf4 Nxd4 h5 Nxe6 fxe6 Rxd7 Kf8 Qd3 Rg7 Rxg7 Kxg7 gxf4 Rd8 Qe2 Kh6 Kf1 Rg8 a4 Bg2+ Ke1 Bh3 Ra3 Rg1+ Kd2 Qd4+ Kc2 Bg4 f3 Bf5+ Bd3 Bh3 a5 Rg2 a6 Rxe2+ Bxe2 Bf5+ Kb3 Qe3+ Ka2 Qxe2 a7 Qc4+ Ka1 Qf1+ Ka2 Bb1+",
     "text": {
-      "de": "In der dritten Partie des Titelkampfs 2008 spielte Viswanathan Anand mit Schwarz eine gut vorbereitete Meraner Variante gegen Wladimir Kramnik. Beide Könige standen unsicher, und Anands Figuren kamen schneller an den weißen König heran. Es war der erste entschiedene Kampf des Wettkampfs, den Anand gewann.",
+      "de": "In der dritten Partie des Titelkampfs 2008 spielte Viswanathan Anand mit Schwarz eine gut vorbereitete Meraner Variante gegen Wladimir Kramnik. Beide Könige standen unsicher, und Anands Figuren kamen schneller an den weißen König heran. Es war die erste entschiedene Partie des Wettkampfs, den Anand gewann.",
       "en": "In the third game of the 2008 title match Viswanathan Anand, with Black, played a well-prepared Meran Variation against Vladimir Kramnik. Both kings were exposed, and Anand’s pieces reached the white king first. It was the first decisive game of the match, which Anand won."
     },
     "quellen": [

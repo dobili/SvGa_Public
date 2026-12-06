@@ -29,8 +29,8 @@ export interface Tourschritt {
   readonly sprung?: { readonly text: Textschluessel; readonly ansicht: Ansicht };
 }
 
-/** Bedingungen für einzelne Schritte. `nichtInstalliert`: Die App läuft im Browser-Tab. */
-export type Tourbedingung = "nichtInstalliert";
+/** Bedingungen für einzelne Schritte (Browser-Tab; Leiste mit oder ohne „Abenteuer“). */
+export type Tourbedingung = "nichtInstalliert" | "mitAbenteuer" | "ohneAbenteuer";
 
 /** Eine Tour: Titel der Karte und ihre Schritte in Reihenfolge. */
 export interface Tour {

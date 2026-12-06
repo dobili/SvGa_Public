@@ -38,6 +38,7 @@
 
 .fundstueck-album {
   display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
   gap: var(--raster);
   margin: var(--raster) 0;
   padding: 0;
@@ -50,11 +51,31 @@
   border-radius: 12px;
 }
 
+/* Funde in voller Breite, Lücken als kleine Kachel mit Nummer (Selbstprüfung N2165, 6.12.2026):
+   83 volle Kästen „Noch nicht gefunden“ waren über 6000 px leeres Album. */
+.fundstueck-album > li:not(:has(.fundstueck-luecke)) {
+  grid-column: 1 / -1;
+}
+
 .fundstueck-album > li:has(.fundstueck-luecke) {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 4px;
   border-style: dashed;
   border-color: var(--text-leise);
 }
 
+.fundstueck-luecke .fundstueck-zeile {
+  white-space: nowrap;
+}
+
+/* Der Satz bleibt für Bildschirmleser („Nr. 7 · Noch nicht gefunden“), sichtbar nur die Nummer. */
 .fundstueck-luecke .fundstueck-text {
-  color: var(--text-leise);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

@@ -41,10 +41,13 @@ test("Abbildungen eines Kapitels als Arbeitsblatt mit Lösungsseite drucken", as
   await page.getByRole("button", { name: "Abbildungen drucken" }).click();
   await expect(page.getByTestId("druckansicht")).toBeVisible();
   await expect(page.locator(".druckkopf-titel").first()).toHaveText("Abbildungen aus Kapitel 5");
-  // Ganzes Kapitel zu vier je Seite: 48 Abbildungen auf 12 Seiten und die Lösungsseite.
+  // Ganzes Kapitel zu vier je Seite: 48 Abbildungen auf 12 Seiten und die Lösungen (wie viele
+  // Seiten die füllen, weiß erst der Druck).
   await page.getByTestId("druck-jeseite").locator("select").selectOption("4");
   await expect(page.getByTestId("druckseite").first().getByTestId("druckaufgabe")).toHaveCount(4);
-  await expect(page.getByTestId("druck-umfang")).toHaveText("Aufgaben: 48 · Seiten: 13");
+  await expect(page.getByTestId("druck-umfang")).toHaveText(
+    "Aufgaben: 48 · Seiten: 12 und die Lösungen",
+  );
   // Nur Abschnitt 5.2: Abb. 5.3 bis 5.5.
   await page.getByTestId("druck-abschnitt").locator("select").selectOption("5.2");
   await expect(page.locator(".druckkopf-titel").first()).toHaveText(
@@ -75,6 +78,8 @@ test("Taktikaufgaben zum Motiv vom Taktiktrainer aus drucken", async ({ page }) 
   );
   await page.getByTestId("druck-anzahl").locator("select").selectOption("6");
   await expect(page.getByTestId("druckaufgabe")).toHaveCount(6);
-  await expect(page.getByTestId("druck-umfang")).toHaveText("Aufgaben: 6 · Seiten: 2");
+  await expect(page.getByTestId("druck-umfang")).toHaveText(
+    "Aufgaben: 6 · Seiten: 1 und die Lösungen",
+  );
   await pruefeDruckmodus(page);
 });

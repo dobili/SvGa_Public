@@ -3,7 +3,7 @@
  * Abhängigkeiten: markdown.ts.
  */
 import { createElement } from "react";
-import { bloecke, inline, type Block } from "./markdown";
+import { inline, seitenbloecke, type Block } from "./markdown";
 
 /** Eine Zeile mit Fett, Code und Links. */
 function Zeile({ text }: { text: string }) {
@@ -25,11 +25,14 @@ function Zeile({ text }: { text: string }) {
   );
 }
 
-/** Ein Block; Überschriften eine Stufe kleiner, weil die Seite selbst schon h2 trägt. */
+/**
+ * Ein Block; Überschriften eine Stufe kleiner, weil die Seite selbst schon h2 trägt: „##“ → h3,
+ * „###“ → h4 (vorher zwei Stufen, „###“ als h5 war kleiner als der Text, N1040).
+ */
 function Blockansicht({ block }: { block: Block }) {
   switch (block.art) {
     case "ueberschrift":
-      return createElement(`h${Math.min(6, block.ebene + 2)}`, null, <Zeile text={block.text} />);
+      return createElement(`h${Math.min(6, block.ebene + 1)}`, null, <Zeile text={block.text} />);
     case "absatz":
       return (
         <p>
@@ -45,14 +48,14 @@ function Blockansicht({ block }: { block: Block }) {
     case "code":
       return <pre className="admin-code">{block.text}</pre>;
     case "liste":
-      return (
-        <ul>
-          {block.punkte.map((punkt, i) => (
-            <li key={i}>
-              <Zeile text={punkt} />
-            </li>
-          ))}
-        </ul>
+      return createElement(
+        block.geordnet ? "ol" : "ul",
+        null,
+        block.punkte.map((punkt, i) => (
+          <li key={i}>
+            <Zeile text={punkt} />
+          </li>
+        )),
       );
     case "tabelle":
       return (
@@ -75,11 +78,11 @@ function Blockansicht({ block }: { block: Block }) {
   }
 }
 
-/** Die ganze Seite. */
-export function Markdown({ text }: { text: string }) {
+/** Die ganze Seite; mit `titel` fällt eine erste Überschrift weg, die ihn wiederholt. */
+export function Markdown({ text, titel = null }: { text: string; titel?: string | null }) {
   return (
     <div className="admin-wikitext">
-      {bloecke(text).map((block, i) => (
+      {seitenbloecke(text, titel).map((block, i) => (
         <Blockansicht key={i} block={block} />
       ))}
     </div>

@@ -11,7 +11,9 @@
  */
 import type { Ansicht } from "../app/stapel";
 import type { Nutzerdaten } from "../speicher/format";
+import type { Rekord } from "../speicher/gamifizierung";
 import { mitVerdient } from "../speicher/verdient";
+import { tagesschluessel } from "./kurzplaene";
 
 /**
  * Anlass einer Prüfung: eine Quelle und, wenn die Quelle den Wert selbst kennt, der Wert.
@@ -36,6 +38,12 @@ export interface Rekordart {
   readonly ausDaten?: (daten: Nutzerdaten) => number | null;
   /** Wohin der Knopf „Versuchen“ führt; null ohne Knopf. */
   readonly versuchen: Ansicht | null;
+  /**
+   * Nur einmal am Tag melden: Ein Tageswert (etwa „Richtige Trainerantworten an einem Tag“)
+   * steigt mit jeder Runde; gemeldet wird nur das erste Überholen am Tag, danach wächst der Wert
+   * still weiter (Selbstprüfung N2141, 6.12.2026: sonst meldete jede Runde einen Rekord).
+   */
+  readonly einmalAmTag?: boolean;
 }
 
 /** Ein neuer Rekord: vorher null, wenn es noch keinen Wert gab. */
@@ -61,6 +69,12 @@ export function rekordwert(
   return alle ? null : (anlass.wert ?? null);
 }
 
+/** Wurde der Rekord dieser Art heute schon gemeldet (nur Arten mit „einmalAmTag“)? */
+function heuteGemeldet(art: Rekordart, alt: Rekord | undefined, jetzt: Date): boolean {
+  if (art.einmalAmTag !== true || alt === undefined) return false;
+  return tagesschluessel(new Date(alt.datum)) === tagesschluessel(jetzt);
+}
+
 /**
  * Prüft die Rekordarten und schreibt jede echte Verbesserung mit Datum.
  *
@@ -68,6 +82,8 @@ export function rekordwert(
  * Eingaben: Daten, Anlass, Zeitpunkt, Liste der Arten. Ausgabe: neue Daten (dieselben, wenn nichts
  * neu ist; der Speicher schreibt dann nichts) und die Verbesserungen in der Reihenfolge der Liste.
  * Beispiel: Rekord taktikZeit 11, Zeitrunde mit 14 → Rekord 14 heute, Verbesserung { 14, vorher 11 }.
+ * Sonderfall: Eine Art mit „einmalAmTag“, deren Rekord heute schon gemeldet wurde, wächst still
+ * (Wert und Datum neu, „vorher“ bleibt der Stand vor heute, keine Verbesserung in „neue“).
  */
 export function pruefeRekorde(
   daten: Nutzerdaten,
@@ -76,16 +92,20 @@ export function pruefeRekorde(
   arten: readonly Rekordart[],
 ): { readonly daten: Nutzerdaten; readonly neue: readonly Verbesserung[] } {
   const neue: Verbesserung[] = [];
+  const still: Verbesserung[] = [];
   for (const art of arten) {
     const wert = rekordwert(art, daten, anlass);
-    const vorher = daten.rekorde[art.kennung]?.wert ?? null;
+    const alt = daten.rekorde[art.kennung];
+    const vorher = alt?.wert ?? null;
     if (wert === null || !Number.isFinite(wert) || wert <= (vorher ?? 0)) continue;
-    neue.push({ kennung: art.kennung, wert, vorher });
+    if (alt !== undefined && heuteGemeldet(art, alt, jetzt))
+      still.push({ kennung: art.kennung, wert, vorher: alt.vorher ?? null });
+    else neue.push({ kennung: art.kennung, wert, vorher });
   }
-  if (neue.length === 0) return { daten, neue };
+  if (neue.length === 0 && still.length === 0) return { daten, neue };
   const datum = jetzt.toISOString();
   const rekorde = { ...daten.rekorde };
-  for (const { kennung, wert, vorher } of neue)
+  for (const { kennung, wert, vorher } of [...neue, ...still])
     rekorde[kennung] = vorher === null ? { wert, datum } : { wert, datum, vorher };
   const schluessel = neue.map((v) => `rekord:${v.kennung}`);
   return { daten: mitVerdient({ ...daten, rekorde }, schluessel, jetzt), neue };

@@ -205,3 +205,17 @@ export function naechsteStuecke(
     })
     .slice(0, hoechstens);
 }
+
+/**
+ * Was oben in der Karte „Deine Erfolge“ steht: das zuletzt verdiente Stück, der Hinweis auf das
+ * erste oder nichts. Warum: Verdiente Stücke ohne Datum (Probe, ältere Stände) sind kein „erstes
+ * Stück wartet“ (Selbstprüfung N2240, 6.12.2026).
+ * Beispiel: 30 verdient, keines mit Datum → „nichts“; 0 verdient → „erstes“.
+ */
+export function erfolgskopf(stand: {
+  readonly zuletzt: unknown;
+  readonly verdient: number;
+}): "glanz" | "erstes" | "nichts" {
+  if (stand.zuletzt) return "glanz";
+  return stand.verdient === 0 ? "erstes" : "nichts";
+}

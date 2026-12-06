@@ -1,6 +1,6 @@
 /**
  * Tests der festen Eröffnungen eigener Bots (Paket 9): Umschalten, Schnellwahl im Variantenbaum,
- * Wahl je Partie mit Vorrang der globalen Wahl, Abweichung je Buchzug, Namen.
+ * Wahl je Partie mit Vorrang der globalen Wahl, Abweichung je Partie, Namen.
  */
 import { describe, expect, it } from "vitest";
 import type { EigenerGegner } from "../engine/gegner";
@@ -11,6 +11,11 @@ import {
   haeufigsteVarianten,
   MAX_BOTEROEFFNUNGEN,
   mitAbweichung,
+  abweichungsZug,
+  ABWEICHUNG_AB_ZUG,
+  ABWEICHUNG_BIS_ZUG,
+  zufallDerPartie,
+  zugnummerDerStellung,
   mitSchnellwahl,
   umgeschaltet,
 } from "./boteroeffnung";
@@ -101,17 +106,34 @@ describe("Feste Eröffnungen eigener Bots: im Spiel", () => {
     expect(eroeffnungFuerPartie({ ...lage, botEroeffnungen: [] }, folge(0))).toBe("praxis");
   });
 
-  it("Abweichung: 0 folgt immer, 100 nie, dazwischen nach dem Wurf", () => {
-    expect(mitAbweichung(GIUOCO, 0, folge(0))).toBe(GIUOCO);
-    expect(mitAbweichung(GIUOCO, 100, folge(0.999))).toBe(EROEFFNUNG_PRAXIS);
-    expect(mitAbweichung(GIUOCO, 30, folge(0.29))).toBe(EROEFFNUNG_PRAXIS);
-    expect(mitAbweichung(GIUOCO, 30, folge(0.31))).toBe(GIUOCO);
-    expect(mitAbweichung(null, 100, folge(0))).toBeNull();
-    // Über viele Buchzüge etwa der eingestellte Anteil
-    const LAEUFE = 1000;
-    const zufall = folge(...Array.from({ length: LAEUFE }, (_, i) => i / LAEUFE));
-    const abweichend = Array.from({ length: LAEUFE }, () => mitAbweichung(GIUOCO, 30, zufall));
-    expect(abweichend.filter((e) => e === EROEFFNUNG_PRAXIS)).toHaveLength(300);
+  it("Abweichung je Partie (N1083): 0 nie, 100 immer, dazwischen etwa der Anteil der Partien", () => {
+    expect(abweichungsZug(0, folge(0))).toBeNull();
+    expect(abweichungsZug(30, folge(0.31))).toBeNull();
+    expect(abweichungsZug(30, folge(0.29, 0))).toBe(ABWEICHUNG_AB_ZUG);
+    expect(abweichungsZug(100, folge(0.999, 0.999))).toBe(ABWEICHUNG_BIS_ZUG);
+    // Über viele Partien etwa der eingestellte Anteil
+    const PARTIEN = 1000;
+    const ausgelost = Array.from({ length: PARTIEN }, (_, i) =>
+      abweichungsZug(50, zufallDerPartie(`partie-${i}`)),
+    );
+    const abweichend = ausgelost.filter((z) => z !== null).length;
+    expect(abweichend).toBeGreaterThan(PARTIEN * 0.45);
+    expect(abweichend).toBeLessThan(PARTIEN * 0.55);
+    // Dieselbe Partie lost immer gleich aus (Neuladen mitten in der Eröffnung)
+    expect(abweichungsZug(50, zufallDerPartie("p7"))).toBe(
+      abweichungsZug(50, zufallDerPartie("p7")),
+    );
+  });
+
+  it("folgt der Eröffnung bis zum ausgelosten Zug, danach wie Menschen", () => {
+    expect(mitAbweichung(GIUOCO, 3, 4)).toBe(GIUOCO);
+    expect(mitAbweichung(GIUOCO, 4, 4)).toBe(EROEFFNUNG_PRAXIS);
+    expect(mitAbweichung(GIUOCO, 12, null)).toBe(GIUOCO);
+    expect(mitAbweichung(null, 5, 1)).toBeNull();
+    expect(zugnummerDerStellung("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1")).toBe(
+      1,
+    );
+    expect(zugnummerDerStellung("8/8/8/8/8/8/8/k6K w - - 0 23")).toBe(23);
   });
 
   it("die Abweichung gilt nur für eine der festen Eröffnungen des Bots", () => {

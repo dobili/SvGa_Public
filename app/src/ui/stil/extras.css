@@ -96,7 +96,9 @@
   padding: 2px 9px;
   border: 1.5px solid var(--gold);
   border-radius: 6px;
-  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  /* Über der Fläche gemischt, nicht durchsichtig: Über den Hintergrundbildern (Bibliothek,
+     Nordlicht, Sternenhimmel) fiel der Kontrast hell unter 4,5 : 1 (Selbstprüfung N2950). */
+  background: color-mix(in srgb, var(--gold) 12%, var(--flaeche));
   color: var(--gold-text);
   font-size: var(--groesse-klein);
   font-weight: 700;
@@ -188,6 +190,12 @@
   line-height: 1.2;
   hyphens: auto;
   overflow-wrap: break-word;
+}
+
+/* Titel trennen nur an den weichen Trennstellen der Texte („Endspiel-kenner“), nicht nach der
+   Silbenregel des Browsers („Endspielken-ner“, Selbstprüfung N2950, 6.12.2026). */
+.extrakachel-art-titel .extrakachel-name {
+  hyphens: manual;
 }
 
 .extrakachel-zeile {

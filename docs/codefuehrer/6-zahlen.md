@@ -13,7 +13,7 @@
 | Texte der Oberfläche | rund 5 000, auf Deutsch und Englisch mit denselben Schlüsseln |
 | Dateien im App-Code (ohne Tests) | rund 940 mit zusammen etwa 117 000 Zeilen |
 | Testdateien | 639 neben dem Code (Vitest) und 153 Oberflächentests (Playwright), Stand 0.3.89 |
-| Datenformat auf dem Gerät | Version 11 (Stand 0.3.89) |
+| Datenformat auf dem Gerät | Version 12 (Stand 0.3.135) |
 
 ## Gemessene Tabellen
 

@@ -111,6 +111,6 @@ test("Probe auf Gold schaltet den Titel „Taktiker“ frei, er steht unter dem 
     .getByTestId("profilkarte")
     .screenshot({ path: "test-results/bilder/meisterschaft-titel.png" });
   await expect(extras.getByTestId("extra-titel-endspielkenner")).toContainText(
-    "3 Themen im Endspieltrainer in Gold",
+    "3 Themen in Gold: Endspieltrainer",
   );
 });

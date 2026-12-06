@@ -139,11 +139,15 @@
 }
 
 .baum-blatt-text small {
+  /* Zwei Zeilen statt „Abschni…“ (Selbstprüfung N2290, 6.12.2026): Der Abschnitt bleibt
+     meist sichtbar. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   color: var(--text-leise);
   font-size: var(--groesse-fein);
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 /* Karte zu den Fallenchecks unter dem Baum. */

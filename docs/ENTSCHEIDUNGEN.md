@@ -9225,3 +9225,17 @@ Zusammengelegt in Teil 1 (je Punkt: Nummer, Kurztitel, wohin):
   den Bots, und ein Sammelziel gibt jedem Sieg ein sichtbares Andenken, ohne neue Bilder. Gespeichert wird die
   Kennung des Bots (`ella`), das Bild kommt aus `gegner/bots/`. Ein einmal gewähltes Bot-Porträt bleibt, auch
   wenn der Sieg später aus der Liste fällt.
+
+## Abweichung eigener Bots je Partie (6.12.2026, Selbstprüfung N1083)
+
+- **Was:** Die „Abweichung“ eines eigenen Bots mit festen Eröffnungen gilt je Partie, nicht mehr je Buchzug. Zu
+  Beginn der Partie wird einmal ausgelost, ob er seine Eröffnung verlässt (Wahrscheinlichkeit = Regler) und ab
+  welchem Zug (1 bis 8, gleich verteilt); ab dort zieht er wie Menschen seiner Stärke.
+- **Warum:** Je Buchzug gewürfelt verließ der Bot die Linie bei 50 % fast immer schon nach ein, zwei Zügen; ab
+  etwa 30 % war der Regler kaum von „ohne Festlegung“ zu unterscheiden. Ein Leser liest „50 %“ als „in jeder
+  zweiten Partie“.
+- **Wie:** `spiel/boteroeffnung.ts` (`abweichungsZug`, `mitAbweichung` mit Zugnummer der Stellung); die Auslosung
+  ist fest nach der Kennung der Partie (`zufallDerPartie`), ein Neuladen mitten in der Eröffnung ändert sie
+  nicht. Kein neues Feld im Speicher. Text am Regler neu.
+- **Grenzen:** Die Abweichung der Gegner im Schach-Abenteuer (`gegner.json`, `eroeffnung.abweichung`) wird von
+  der App bisher nicht angewandt; ihre Beschreibung im Schema sagt noch „je Buchzug“.

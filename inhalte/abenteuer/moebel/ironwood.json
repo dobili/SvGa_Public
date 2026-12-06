@@ -2410,6 +2410,20 @@
       "begehbar": true,
       "begehbar_grund": "hängt an der Wand",
       "hinweis": "Partieformular von 2001 im dunklen Holzrahmen (Kartenblick M1) (Gemini D9, 27.11.2026, werkzeuge/gemini_riverton_2711.py)"
+    },
+    "iw33Dankschreiben": {
+      "quelle": "spiel/eigene/dankschreiben_rahmen.png",
+      "quelle_fein": "spiel/eigene/dankschreiben_rahmen_fein.png",
+      "fein": 2,
+      "breite": 16,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "bild",
+      "zustand": "neu",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Wand",
+      "hinweis": "Dankschreiben im dunklen Rahmen mit drei Unterschriften und rotem Siegel, ersetzt nach Abenteuer 4 „Die übrigen Säcke“ die Infotafel im Nebenraum (Gemini, feine Fassung in doppelter Auflösung, werkzeuge/bildwuensche_0612.py, 6.12.2026)"
     }
   }
 }

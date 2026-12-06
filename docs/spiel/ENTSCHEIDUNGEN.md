@@ -2371,3 +2371,37 @@ Kinder, ein Heizlüfter, kein Bildschirm.“); wer schon dort war, liest sie ohn
   im englischen Glossar für „Im Buch nachlesen“. Kennt das deutsche Glossar das Konzept, ist es
   genau der Begriff der Übersetzungstabelle (test_abenteuer_brettbeispiel_englisch.py). Damit ist
   der offene Punkt „englische Glossar-Zuordnung“ aus Erweiterung H erledigt.
+6.12.2026, Bilder der Nachspiel-Abenteuer aus Gemini (Version setzt der Hauptchat): Der Autor erlaubt
+Gemini ab jetzt generell für Bilder (6.12.2026); Regel 7a bleibt, Gemini erzeugt nur, Freistellen,
+Raster, Zuschnitt, Wahl und Prüfung am vergrößerten Bild macht Claude. Werkzeug im privaten Paket
+werkzeuge/bildwuensche_0612.py (Rohbilder ki-roh/bildwuensche_0612/), 23 Gemini-Aufträge: 5 zum
+vollen Preis (Proben Rechenschieber, Heizlüfter zweimal, Caleb in zwei Schritten), 18 im Stapel zum
+halben Preis (8 + 1 Nachspielbilder, 9 ältere Bilder; jeder Stapel war in wenigen Minuten fertig).
+- Eingebaut: Porträtblätter Caleb (gegner.json mapleFalls.caleb, vorher Zeitungsjunge) und Eli
+  (wegRivertonIronwood.eli, vorher Ike) nach spiel/portraets/blatt/; Elis Blatt kam als 4 × 2 und ist
+  aus sechs Feldern neu gelegt. Fundbilder Rechenschieber, Siegelwachs, Tischset Nr. 1, Kreide vom
+  Wärterfenster, Novas Turnierplakat (funde.json, eigene Dateien statt Zahnrad, Umschlag,
+  Schlussstellung, Kreide 2, Teilnehmerausweis). Kartenbilder iw33Dankschreiben (Museum statt
+  Partieformular), sbKellerPlakat (Kellerclub statt Klassenzimmerplakat pd6Plakat), sbHeizluefter
+  (Kellerclub, Ostwand, Feld 12/6, Sperre und Linie am Fuß) und gtSteinSchild (Ghost Town, am Kopf des
+  Steins ohne Namen, `wenn` steinSchildGesehen, in beiden Fassungen der Außenkarte).
+- Kartenbilder in doppelter Auflösung (`quelle_fein`, `fein: 2` wie das Fahrrad vom 4.12.): Gemini
+  zeichnet etwa doppelt so fein wie verlangt; auf Spielgröße gelesen wurden Schrift, Gitter und
+  Springer zu Klecksen (Probe Heizlüfter). Die grobe Fassung für Prüfungen entsteht durch Halbieren
+  der feinen; Nacharbeit (Farbzahl, farbiger Umriss, Palette) auf beiden, so bleibt die
+  Bildqualitätsgrenze bei 9 (alle vier neuen ohne Befund über der Grenze). Neu in gemini_bilder.json,
+  deckrahmen.json.
+- Bretthintergrund Kellerclub: kein Gemini-Brett. Die Bretter des Abenteuers sind gerechnete Stile
+  (brettstile.ts); es gibt im Paket kein einziges gemaltes Brett, ein einzelnes fiele heraus. Novas
+  Partie (begegnungen.json) trägt jetzt `brett: turniervinyl`, das grün-weiße Clubbrett; vorher galt
+  das Glasbrett von Silicon Bay, das Gegenteil des Kellers ohne Bildschirm. Theos Fallen bleiben auf
+  dem Ortsbrett, weil das Schema der Runden als eigenes Brett bisher nur „kaminholz“ zulässt.
+- Nicht gemacht: Kartenfigur für Caleb. Figuren mit Bewegung kommen von PixelLab (keine Schnittstelle
+  hier); Caleb bleibt erzählt.
+- Dritter Versuch der neun älteren Bilder ohne brauchbare Neufassung (werkzeuge/neuerzeugung_0412.py,
+  `ZUSATZ_D3`, `ABGELEHNT_D3`): keins übernommen. Fichte, Sämling, Taschenlampe ohne Messgewinn;
+  Gartentor schlechter; Jungtanne olivgelb wie ein Busch; Lattentor, Schaukelstuhl und kurzes
+  Geländer wieder mit dunkel gefüllten Lücken (die Messung wurde besser, das Bild nicht);
+  Fahrrad klein ist die Prüffassung der feinen und muss zu ihr passen. Gemini füllt schmale Lücken
+  (ein bis zwei Spielpixel) auch auf ausdrückliche Bitte dunkel; für diese Bilder bleibt nur
+  Handarbeit oder ein Kauf.

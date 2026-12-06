@@ -3130,6 +3130,7 @@
     {
       "kennung": "siliconBay.kellerNova",
       "gegner": "siliconBay.novaKeller",
+      "brett": "turniervinyl",
       "farbe": "zufall",
       "format": {
         "art": "partie"

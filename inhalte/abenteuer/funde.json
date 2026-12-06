@@ -838,7 +838,7 @@
       "ort": "desertSprings",
       "name": "fund.rechenschieber.name",
       "text": "fund.rechenschieber.text",
-      "bild": "bilder/fund-zahnrad.webp",
+      "bild": "bilder/fund-rechenschieber.webp",
       "nachspiel": true
     },
     {
@@ -846,7 +846,7 @@
       "ort": "ironwood",
       "name": "fund.siegelwachs.name",
       "text": "fund.siegelwachs.text",
-      "bild": "bilder/fund-umschlag.webp",
+      "bild": "bilder/fund-siegelwachs.webp",
       "nachspiel": true
     },
     {
@@ -854,7 +854,7 @@
       "ort": "mapleFalls",
       "name": "fund.tischsetNr1.name",
       "text": "fund.tischsetNr1.text",
-      "bild": "bilder/fund-schlussstellung-fernpartie.webp",
+      "bild": "bilder/fund-tischset-nr1.webp",
       "nachspiel": true
     },
     {
@@ -862,7 +862,7 @@
       "ort": "wegRivertonIronwood",
       "name": "fund.kreideFenster.name",
       "text": "fund.kreideFenster.text",
-      "bild": "bilder/fund-kreide2.webp",
+      "bild": "bilder/fund-kreide-fenster.webp",
       "nachspiel": true
     },
     {
@@ -870,7 +870,7 @@
       "ort": "siliconBay",
       "name": "fund.turnierplakatNova.name",
       "text": "fund.turnierplakatNova.text",
-      "bild": "bilder/fund-teilnehmerausweis.webp",
+      "bild": "bilder/fund-turnierplakat-nova.webp",
       "nachspiel": true
     }
   ]

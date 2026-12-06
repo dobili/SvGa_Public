@@ -6308,6 +6308,40 @@
       "begehbar_grund": "liegt flach am Boden",
       "hinweis": "bunte Kreidezeichnung (Kästchen, Springer, Sonne) auf dem Pflaster, Ersatz für sb8Kreidespringer auf dem Altstadtplatz (sah wie ein grüner Fleck aus) (Gemini, ki-roh/gemini-api_02-12_bildqualitaet, werkzeuge/bildqualitaet_0212.py; Wunsch Kartenblick 2.12.2026)",
       "ebene": "boden"
+    },
+    "sbKellerPlakat": {
+      "quelle": "spiel/eigene/turnierplakat_nova.png",
+      "quelle_fein": "spiel/eigene/turnierplakat_nova_fein.png",
+      "fein": 2,
+      "breite": 16,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "bild",
+      "zustand": "gebraucht",
+      "stil": "schule",
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Wand",
+      "hinweis": "Novas Turnierplakat, von Theo mit Lineal gemalt, mit Klebeband an der Kellerwand (Abenteuer 7, kellerclubFertig; Gemini, feine Fassung, werkzeuge/bildwuensche_0612.py, 6.12.2026)"
+    },
+    "sbHeizluefter": {
+      "quelle": "spiel/eigene/heizluefter_keller.png",
+      "quelle_fein": "spiel/eigene/heizluefter_keller_fein.png",
+      "fein": 2,
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "einfach",
+      "blick": "unten",
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        ".##."
+      ],
+      "sortierlinie": 15,
+      "hinweis": "alter Heizlüfter mit glühendem Gitter im Kellerclub, etwa 45 cm hoch, 7 × 12 im Maßstab der Figur innen (Regel 10.93); Sperre und Linie am Fuß, am vergrößerten Bild gesetzt (Gemini, feine Fassung, werkzeuge/bildwuensche_0612.py, 6.12.2026)"
     }
   }
 }

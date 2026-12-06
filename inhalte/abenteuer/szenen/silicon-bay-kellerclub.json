@@ -2,7 +2,7 @@
   "karte": "siliconBay.kellerclub",
   "datei": "karten/silicon-bay-kellerclub.json",
   "art": "innen",
-  "beschreibung": "Dr. Lins Kellerclub unter Ames leerem Kurzwarenladen am Hafen von Silicon Bay (Nachspiel, Abenteuer 7 „Unter dem Heizlüfter“, Dokument 34): ein niedriger Keller mit Steinboden und hell gekalkten Ziegelwänden, nach dem Epilog besuchbar. Rechts an der Nordwand führt die steile Holztreppe hinauf in den Laden und hinaus auf die Hafenstraße. Links an der Nordwand ein Regal mit Kartons voller Bretter und Figuren, daneben die Kreidetafel, vor der Dr. Lin steht. In der Mitte der Nordwand hängt nach dem Abenteuer Novas Turnierplakat (kellerclubFertig). Vier dunkle runde Tische in zwei Reihen zu zwei, an jedem zwei grüne Schulstühle dicht am Tisch und ein aufgebautes Brett, keine Uhr, kein Bildschirm. Vorn links spielt Theo gegen ein Mädchen, hinten an den Tischen spielen vier Kinder, vorn rechts sitzt Nova allein; der Stuhl ihr gegenüber ist frei. Rechts unten in der Ecke Kartons. Der Heizlüfter wird nur erzählt (Bildwunsch). Laufwege: von der Treppe nach unten, nach links an der Tafel vorbei, durch die Gasse zwischen den Tischen (Spalte 5) und rechts an den Tischen entlang (Spalten 10 bis 12).",
+  "beschreibung": "Dr. Lins Kellerclub unter Ames leerem Kurzwarenladen am Hafen von Silicon Bay (Nachspiel, Abenteuer 7 „Unter dem Heizlüfter“, Dokument 34): ein niedriger Keller mit Steinboden und hell gekalkten Ziegelwänden, nach dem Epilog besuchbar. Rechts an der Nordwand führt die steile Holztreppe hinauf in den Laden und hinaus auf die Hafenstraße. Links an der Nordwand ein Regal mit Kartons voller Bretter und Figuren, daneben die Kreidetafel, vor der Dr. Lin steht. In der Mitte der Nordwand hängt nach dem Abenteuer Novas Turnierplakat (kellerclubFertig). Vier dunkle runde Tische in zwei Reihen zu zwei, an jedem zwei grüne Schulstühle dicht am Tisch und ein aufgebautes Brett, keine Uhr, kein Bildschirm. Vorn links spielt Theo gegen ein Mädchen, hinten an den Tischen spielen vier Kinder, vorn rechts sitzt Nova allein; der Stuhl ihr gegenüber ist frei. Rechts unten in der Ecke Kartons; an der Ostwand der alte Heizlüfter, der brummt und nach warmem Staub riecht. Laufwege: von der Treppe nach unten, nach links an der Tafel vorbei, durch die Gasse zwischen den Tischen (Spalte 5) und rechts an den Tischen entlang (Spalten 10 bis 12).",
   "wand": "backstein",
   "boden": "stein",
   "raster": [
@@ -45,7 +45,7 @@
       "versatz": [0, -12]
     },
     {
-      "moebel": "pd6Plakat",
+      "moebel": "sbKellerPlakat",
       "feld": [8, 1],
       "an_wand": true,
       "id": "turnierplakat",
@@ -146,6 +146,10 @@
       "zu": "t4",
       "versatz": [-5, 5],
       "vorn": true
+    },
+    {
+      "moebel": "sbHeizluefter",
+      "feld": [12, 6]
     },
     {
       "moebel": "cc4KartonHoch",

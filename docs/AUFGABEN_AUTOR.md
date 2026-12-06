@@ -80,8 +80,9 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Rechenschieber.
       Abweichungen vom Konzept (Widerspruch genügt): Lily spielt an ihrer Kreidetafel in der
       Birch Lane statt an einem neuen Parkbrett; Pruitt gibt den Auftrag im Saloon; {rivale}
-      steht im Antiquariat statt vor der Tür; die Studie ist eine Rätselrunde. Bildwünsche
-      offen: Porträt und Kartenfigur für Caleb, Fundbild Rechenschieber, Schild am Stein.
+      steht im Antiquariat statt vor der Tür; die Studie ist eine Rätselrunde. Bilder seit 6.12.
+      (N2989): Porträt Caleb, Fundbild Rechenschieber, Schild am Stein. Offen nur die Kartenfigur
+      für Caleb (braucht PixelLab; er bleibt bis dahin erzählt).
       Prüfen: Lesen sich die Geschichten rund, sind sie klein genug?
       Vorgeprüft (5.12.): Gesamtsimulation und Lesefassung spielen Poststapel und alle drei
       Abenteuer ohne Sackgasse bis „Quest abgeschlossen“. Offen nur: Lesen sie sich rund, sind sie
@@ -93,6 +94,25 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Abbildung). Zum Ansehen: Sprache Englisch, in Maple Falls draußen mit Lily sprechen, sie zeigt
       die Gabel.
       **Antwort:** „N2991 ok“ oder was stört.
+- [ ] N2989. **Neue Bilder der Nachspiel-Abenteuer (0.3.130, Gemini):** Schon umgesetzt,
+      Widerspruch genügt. Du hast Gemini für Bilder generell erlaubt; Claude hat erzeugt, am
+      vergrößerten Bild geprüft und eingebaut. Wo du sie siehst (Stand nach dem Abspann):
+      (1) Porträts: Caleb (Lilys Cousin, rote Haare, Kappe verkehrt herum) beim Stellungsduell in
+      „Was hängt?“ in Maple Falls; Eli (stiller Junge, Locken, graublauer Kapuzenpulli) in der
+      Partie am Wärterhaus („Bitte klopfen“), vorher stand dort Ikes Gesicht. (2) Fundbilder im
+      Tagebuch, Lesezeichen Funde oder Sammlung: Hales Rechenschieber, Siegelwachs mit Turm,
+      Tischset Nr. 1 mit Kaffeerand, Kreide vom Wärterfenster, Novas Turnierplakat. (3) In den
+      Karten: das gerahmte Dankschreiben im Nebenraum des Museums Ironwood (nach „Die übrigen
+      Säcke“, statt der Infotafel); das Holzschild am Stein ohne Namen in Ghost Town (nach „Ein
+      Name für den Stein“, oben am Kopf des Steins, Schrift nur angedeutet, weil du die Zeile
+      wählst); im Kellerclub in Silicon Bay der Heizlüfter an der Ostwand und nach dem Abenteuer
+      Novas Plakat an der Nordwand. Diese vier Kartenbilder sind wie das Fahrrad in doppelter
+      Auflösung gezeichnet. (4) Statt eines eigenen Bretthintergrunds spielt Nova im Keller auf dem grün-weißen
+      Clubbrett (Vinyl) statt auf dem Glasbrett von Silicon Bay: Die Bretter im Spiel sind gerechnete Stile, ein einzelnes gemaltes Brett fiele heraus.
+      Nicht gemacht: Kartenfigur für Caleb (braucht PixelLab, er bleibt erzählt). Die neun älteren
+      Bilder (Fichte, Jungtanne, Sämling, zwei Tore, Taschenlampe, Schaukelstuhl, kurzes Geländer,
+      Fahrrad klein) bekamen einen dritten Versuch; keiner war besser, die alten bleiben.
+      **Antwort:** „N2989 ok“ oder Bild und was nicht passt.
 - [ ] N2988. **Nach dem Abspann, Abenteuer 6 und 7 (0.3.127):** Im Poststapel
       bei Mama liegen jetzt zusätzlich eine Karte von Tamsin (Eli traut sich nicht zu schreiben,
       also schreibt sie: „Klopf einfach!“) und eine Postkarte von Theo („Acht Kinder, ein Heizlüfter, kein
@@ -114,13 +134,13 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Karte und spricht nur durch die Kreide; die Karte von Tamsin ist neu, damit man das
       Wärterhaus findet. Beim Kellerclub ein Raum statt zwei (Ladentür, gleich die Treppe
       hinunter); drei Fallen-Rätsel statt des Simultans gegen fünf Kinder, weil die Kinder kein
-      Porträt haben; ein Fundstück statt des Bretthintergrunds; der Heizlüfter wird nur erzählt.
+      Porträt haben; ein Fundstück statt des Bretthintergrunds.
       Dr. Lin, Theo und Nova stehen weiter auch in der Akademie. Die Münzgrenze der
       Wirtschaftsprüfung steigt von 500 auf 600: Der sparsame Spieler endet mit 555 Münzen (am
       Abspann hat er 205, der Rest kommt aus den Nachspielen). Wer bei 500 bleiben will, streicht
       die Belohnungen von 6 und 7.
-      Bildwünsche offen: Porträt Eli (vorläufig das von Ike), Fundbild Kreidestück, Turnierplakat
-      als Fundbild und Wandbild, Heizlüfter, Bretthintergrund Kellerclub.
+      Bilder seit 6.12. (N2989): Porträt Eli, Fundbild Kreidestück, Turnierplakat als Fundbild und
+      Wandbild, Heizlüfter im Keller; Nova spielt auf dem Clubbrett statt dem Glasbrett.
       Prüfen: Lesen sich beide Geschichten rund? Ist der Kellerclub gemütlich genug, ist Nova zu
       stark?
 - [ ] N2987. **Sammlung im Tagebuch (0.3.125):** Tagebuch öffnen, das neue
@@ -169,8 +189,8 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Abweichungen vom Konzept (Widerspruch genügt): Am Simultan spielen Mama, Juno, Sam,
       Abernathy und Delgado statt Mrs. Calloway, Carla und Mr. Pratt (diese haben kein Porträt
       und keine Spielstärke); der Aushang an der Kasse ist nur erzählt; das Dankschreiben ersetzt
-      die alte Infotafel im Museum. Bildwünsche offen: Fundbild Siegelwachs, Fundbild Tischset
-      Nr. 1, Wandbild Dankschreiben (vorläufig das Partieformular).
+      die alte Infotafel im Museum. Fundbild Siegelwachs, Fundbild Tischset Nr. 1 und das gerahmte
+      Dankschreiben sind seit 6.12. eigene Bilder (N2989).
       Prüfen: Lesen sich beide Geschichten rund, ist der Schachabend zu schwer?
 - [ ] N2981. **Partien holen (0.3.118, E):** Einstellungen, „Partien holen“: Lichess- und
       Chess.com-Namen eingeben. Erscheinen deine Partien in der Liste und lassen sie sich

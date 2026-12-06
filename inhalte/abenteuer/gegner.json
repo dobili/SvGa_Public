@@ -322,7 +322,7 @@
       "kennung": "mapleFalls.caleb",
       "name": "figur.caleb.name",
       "rolle": "strasse",
-      "portraet": "portraets/zeitungsjunge.svg",
+      "portraet": "portraets/caleb.svg",
       "staerke": {
         "art": "aktuell",
         "versatz": -150
@@ -4012,7 +4012,7 @@
       "kennung": "wegRivertonIronwood.eli",
       "name": "figur.eli.name",
       "rolle": "strasse",
-      "portraet": "portraets/ike.svg",
+      "portraet": "portraets/eli.svg",
       "staerke": {
         "art": "aktuell",
         "versatz": -150

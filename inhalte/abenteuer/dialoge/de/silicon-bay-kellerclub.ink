@@ -9,8 +9,9 @@
 // Turnier als Plakat an der Wand (Möbel mit wenn kellerclubFertig), Fund turnierplakatNova.
 // Abweichungen vom Konzept: eine Innenkarte statt zwei (die Tür des Ladens führt gleich die Treppe
 // hinunter); eine Aufgabenrunde mit drei Fallen statt eines Simultans gegen fünf Kinder (ein Simultan
-// zeigt für jedes Brett ein Porträt, die Kinder haben keins); ein Fund statt des Bretthintergrunds.
-// Der Heizlüfter wird nur erzählt (kein Bild im Katalog, Bildwunsch). Ambrose schweigt (Leitplanke 1).
+// zeigt für jedes Brett ein Porträt, die Kinder haben keins); ein Fund statt des Bretthintergrunds,
+// Novas Partie läuft auf dem Clubbrett „turniervinyl“ statt dem Glasbrett von Silicon Bay.
+// Der Heizlüfter steht an der Ostwand (sbHeizluefter, Gemini 6.12.2026). Ambrose schweigt (Leitplanke 1).
 // Einstiege wie in orte.json: tuer (Übergang am Hafen), lin, nova, theo.
 // Variablen: siliconBayKellerFallenBestanden und ausgangSiliconBayKellerNova setzt die Hülle
 // (regeln/dialogvariablen.ts), epilogGesehen maple-falls-dachboden.ink, alle übrigen diese Datei.

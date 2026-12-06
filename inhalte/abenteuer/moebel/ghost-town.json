@@ -2100,6 +2100,26 @@
       "maske_fein": ["....", "....", "####", "####"],
       "hinweis": "Ende des Friedhofszauns aus altem Holz (Kartenblick G7) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
       "sortierlinie": 8
+    },
+    "gtSteinSchild": {
+      "quelle": "spiel/eigene/stein_schild.png",
+      "quelle_fein": "spiel/eigene/stein_schild_fein.png",
+      "fein": 2,
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "schild",
+      "zustand": "neu",
+      "stil": "rustikal",
+      "blick": "unten",
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        ".##."
+      ],
+      "sortierlinie": 15,
+      "hinweis": "Holzschild an einem Pflock neben dem Stein ohne Namen, gelbe Blume am Fuß (Abenteuer 2 „Ein Name für den Stein“, steinSchildGesehen); Aufschrift nur angedeutet, weil {held} die zweite Zeile wählt; Sperre und Linie am Pflock (Gemini, feine Fassung, werkzeuge/bildwuensche_0612.py, 6.12.2026)"
     }
   }
 }

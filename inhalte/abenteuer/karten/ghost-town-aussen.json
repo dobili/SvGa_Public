@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 142,
+ "nextobjectid": 143,
  "layers": [
   {
    "id": 1,
@@ -9763,6 +9763,34 @@
     },
     {
      "id": 139,
+     "name": "gtSteinSchild",
+     "type": "moebel",
+     "x": 800,
+     "y": 502,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 510
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "steinSchildGesehen"
+      }
+     ]
+    },
+    {
+     "id": 140,
      "name": "gt7SteinRot",
      "type": "moebel",
      "x": 752,
@@ -9785,7 +9813,7 @@
      ]
     },
     {
-     "id": 140,
+     "id": 141,
      "name": "gt7SteinRot",
      "type": "moebel",
      "x": 128,
@@ -9808,7 +9836,7 @@
      ]
     },
     {
-     "id": 141,
+     "id": 142,
      "name": "gt7SteinRot",
      "type": "moebel",
      "x": 528,

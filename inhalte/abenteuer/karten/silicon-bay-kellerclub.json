@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 37,
+ "nextobjectid": 38,
  "layers": [
   {
    "id": 1,
@@ -999,11 +999,11 @@
     },
     {
      "id": 17,
-     "name": "pd6Plakat",
+     "name": "sbKellerPlakat",
      "type": "moebel",
      "x": 128,
      "y": 16,
-     "width": 32,
+     "width": 16,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -1418,6 +1418,29 @@
     },
     {
      "id": 35,
+     "name": "sbHeizluefter",
+     "type": "moebel",
+     "x": 192,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 104
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 36,
      "name": "cc4KartonHoch",
      "type": "moebel",
      "x": 176,
@@ -1440,7 +1463,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 37,
      "name": "cc4KartonHoch",
      "type": "moebel",
      "x": 176,

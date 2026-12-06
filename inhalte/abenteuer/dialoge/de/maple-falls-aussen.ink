@@ -538,7 +538,7 @@ Das Pferd ist zu Hause. Es muss schlafen. #sprecher:lily #stimmung:laechelt
 // „haengend“, Kapitel 1, Zählen von Angreifern und Verteidigern), Stellungsduell gegen Caleb
 // (mapleFalls.caleb, Abbildung 1.41), dann Lily gegen Caleb, erzählt, mit dem hängenden Turm.
 // Alles an Lilys Kreidebrett vor dem Nachbarhaus; das Brett im Park (Konzept) folgt mit der Karte.
-// Caleb spricht nur in Erzählzeilen (kein Porträt, keine Figur auf der Karte). Ambrose schweigt.
+// Caleb spricht nur in Erzählzeilen (Porträt nur in der Partie, keine Figur auf der Karte). Ambrose schweigt.
 // Variablen: lilyLektionVersucht und mapleFallsLilyLektionBestanden setzt die Hülle nach der Runde,
 // ausgangMapleFallsCaleb nach dem Duell (regeln/dialogvariablen.ts); die übrigen diese Datei.
 === lily_nachspiel ===

@@ -4,6 +4,17 @@ Jede Entscheidung zum Spiel steht hier, damit spätere Sitzungen (auch mit Opus)
 können. Neueste Einträge oben. Offene Fragen stehen unten in „Offen“; der Autor antwortet über
 die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) oder im Chat.
 
+## 6.12.2026 nachts – Wackeln beim Vorauseilen der Kamera (0.3.141)
+
+- Befund des Autors (iPhone 17 Pro, Beta-App und Chessfare, Video): Beim Laufen wackelt das Bild,
+  beim Zurückschwenken der Kamera immer weniger; Fahrbahnstreifen reißen in sich um einen Pixel.
+- Ursache (gemessen in Chromium mit den Maßen des Geräts): Spielfläche 753 px hoch, Ursprung der
+  Kamera 376,5; Phaser rundet bei Zoom 3 nicht, jedes Bild lag auf einem halben Pixel, die
+  Abtastung traf die Grenze zweier Texel und kippte bei jeder Kamerabewegung anders.
+- Behebung: Folgeversatz auf ganze Bildpixel ab dem Ursprung (kamera.ts versatzImBildraster,
+  kamerafuehrung.ts), Dauertests für ungerade Bildgrößen. Regel: Kameraversatz immer so runden,
+  dass Zoom · Versatz + Ursprung ganz ist.
+
 ## 6.12.2026 spätabends – Ambroses Stimme zurückgebaut (N3003)
 
 - Entscheidung des Autors: Ambrose spricht nicht hörbar, auch nicht abschaltbar mit der Stimme des

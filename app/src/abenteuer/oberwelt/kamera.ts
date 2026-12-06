@@ -129,3 +129,24 @@ export function kameragrenzen(
   const [y, hoehe] = achse(kartenHoehe, ansichtHoehe, raender.oben, raender.unten);
   return { x, y, breite, hoehe };
 }
+
+/**
+ * Folgeversatz auf dem Raster der Bildpixel, gemessen ab dem Ursprung der Kamera.
+ *
+ * Zweck: Hintergrund, Kacheln und Möbel (ganze Kartenpixel) sollen auf ganzen Bildpixeln der
+ * Leinwand liegen. Phaser rechnet die Verschiebung als Ursprung − Zoom · (Held − Versatz), der
+ * Ursprung ist die halbe Bildgröße. Bei ungerader Bildhöhe (iPhone 17 Pro als Web-App: 753 Pixel,
+ * Ursprung 376,5) lag das ganze Bild darum immer auf einem halben Pixel; mit Zoom 3 rundet Phaser
+ * nicht (vertexRoundMode „safeAuto“ rundet nur reine Verschiebungen), und die Grafikkarte traf mit
+ * jeder Pixelmitte genau die Grenze zweier Texel. Welcher Texel gewann, hing an Rechenfehlern
+ * entlang des Bildes: Beim Vorauseilen und Zurückschwenken der Kamera stand ein Drittel eines
+ * Fahrbahnstreifens einen Pixel höher als der Rest, das Bild „wackelte“; ruhte die Kamera, stand es
+ * still (Befund des Autors mit Bildschirmaufnahme, 6.12.2026).
+ * Eingaben: gewünschter Versatz in Kartenpixeln, Zoom, Ursprung der Achse in Bildpixeln (Breite oder
+ * Höhe mal originX/originY). Ausgabe: der nächste Versatz, bei dem Zoom · Versatz + Ursprung ganz ist.
+ * Beispiel: Höhe 753, Zoom 3, Versatz −31 → −30,833… (Zoom · Versatz + 376,5 = 284).
+ * Sonderfall: gerade Bildgröße (Ursprung ganz) → wie bisher auf Drittelpixel gerundet.
+ */
+export function versatzImBildraster(versatz: number, zoom: number, ursprung: number): number {
+  return (Math.round(versatz * zoom + ursprung) - ursprung) / zoom;
+}

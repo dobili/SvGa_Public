@@ -118,3 +118,32 @@ describe("Kameraschwenk", () => {
     expect(kamera.followOffset).toEqual(vorher);
   });
 });
+
+describe("Bildraster", () => {
+  /** Befund des Autors 6.12.2026: Bildhöhe 753 (iPhone 17 Pro als Web-App), Zoom 3. */
+  it("hält das Bild bei ungerader Bildhöhe auf ganzen Pixeln, auch beim Vorauseilen", () => {
+    const kamera = { ...nachgebauteKamera(), width: 402, height: 753 };
+    kamera.setFollowOffset = (x: number, y: number) => {
+      kamera.followOffset = { x, y };
+    };
+    kamera.setZoom = (z: number) => {
+      kamera.zoomX = kamera.zoomY = z;
+    };
+    const fuehrung = new Kamerafuehrung(
+      kamera as unknown as Phaser.Cameras.Scene2D.Camera,
+      16,
+      () => [],
+    );
+    fuehrung.richteEin(2000, 2000, 3);
+    const ganz = (wert: number) => Math.abs(wert - Math.round(wert)) < 1e-9;
+    for (const richtung of ["links", "oben", null] as const) {
+      for (let bild = 0; bild < 60; bild++) {
+        fuehrung.schritt(16.7, richtung, HELD);
+        // Verschiebung wie Phaser: Ursprung − Zoom · (Held − Versatz).
+        const y = kamera.height / 2 - 3 * (HELD.y - kamera.followOffset.y);
+        const x = kamera.width / 2 - 3 * (HELD.x - kamera.followOffset.x);
+        expect(ganz(y) && ganz(x)).toBe(true);
+      }
+    }
+  });
+});

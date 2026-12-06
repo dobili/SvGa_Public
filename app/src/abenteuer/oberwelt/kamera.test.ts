@@ -6,6 +6,7 @@ import {
   kameragrenzen,
   verdeckteHoehe,
   verdeckteRaender,
+  versatzImBildraster,
 } from "./kamera";
 
 const unten = (n: number) => ({ oben: 0, unten: n, links: 0, rechts: 0 });
@@ -88,5 +89,39 @@ describe("verdeckte Ränder (Spieltest Variante B, F3 und F4)", () => {
       breite: 267,
       hoehe: 140,
     });
+  });
+});
+
+/**
+ * Befund des Autors 6.12.2026 (iPhone 17 Pro, Bildhöhe 753): Bei ungerader Bildgröße lag das Bild
+ * auf einem halben Pixel und wackelte beim Vorauseilen der Kamera. Phaser verschiebt um
+ * Ursprung − Zoom · (Held − Versatz); für einen Helden auf ganzen Kartenpixeln muss das ganz sein.
+ */
+describe("versatzImBildraster", () => {
+  const MASSE = [753, 718, 844, 811, 402, 411, 1];
+  const ZOOMS = [1, 2, 3, 4];
+  const VERSAETZE = [0, -31, 12.4, -7.83, 0.5, 1 / 6, -400.25];
+
+  it("legt das Bild für jede Bildgröße und jeden Zoom auf ganze Pixel", () => {
+    for (const masz of MASSE) {
+      for (const zoom of ZOOMS) {
+        const ursprung = masz / 2;
+        for (const v of VERSAETZE) {
+          const neu = versatzImBildraster(v, zoom, ursprung);
+          const verschiebung = ursprung - zoom * (500 - neu);
+          expect(Math.abs(verschiebung - Math.round(verschiebung))).toBeLessThan(1e-9);
+          expect(Math.abs(neu - v)).toBeLessThanOrEqual(0.5 / zoom + 1e-9);
+        }
+      }
+    }
+  });
+
+  it("rundet bei gerader Bildgröße wie bisher auf ganze Bildpixel", () => {
+    expect(versatzImBildraster(-31, 3, 422)).toBe(-31);
+    expect(versatzImBildraster(0.4, 3, 422)).toBeCloseTo(1 / 3);
+  });
+
+  it("verschiebt bei ungerader Bildhöhe um einen halben Bildpixel", () => {
+    expect(versatzImBildraster(-31, 3, 376.5)).toBeCloseTo(-30.8333, 4);
   });
 });

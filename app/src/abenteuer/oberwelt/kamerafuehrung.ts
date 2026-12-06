@@ -21,7 +21,7 @@
 import type Phaser from "phaser";
 import type { Ausloeser } from "./ausloeserebene";
 import { heldhaelfte, type Heldhaelfte } from "./heldhaelfte";
-import type { Raender } from "./kamera";
+import { versatzImBildraster, type Raender } from "./kamera";
 import { richteKameraEin, sichtflaeche } from "./kameraregie";
 import {
   naehere,
@@ -215,10 +215,17 @@ export class Kamerafuehrung {
     this.setzeRoh({ x: this.grund.x - this.voraus.x, y: this.grund.y - this.voraus.y });
   }
 
-  /** Setzt einen Folgeversatz, auf ganze Bildschirmpixel gerundet. */
+  /**
+   * Setzt einen Folgeversatz, auf ganze Bildschirmpixel gerundet, und zwar ab dem Ursprung der
+   * Kamera (kamera.ts, versatzImBildraster): Bei ungerader Bildgröße lag das Bild sonst auf einem
+   * halben Pixel und wackelte beim Vorauseilen (Befund des Autors 6.12.2026, iPhone 17 Pro).
+   */
   private setzeRoh(versatz: Versatz): void {
-    const zoom = this.kamera.zoomX || 1;
-    const aufBildpixel = (wert: number) => Math.round(wert * zoom) / zoom;
-    this.kamera.setFollowOffset(aufBildpixel(versatz.x), aufBildpixel(versatz.y));
+    const k = this.kamera;
+    const zoom = k.zoomX || 1;
+    k.setFollowOffset(
+      versatzImBildraster(versatz.x, zoom, k.width * k.originX),
+      versatzImBildraster(versatz.y, zoom, k.height * k.originY),
+    );
   }
 }

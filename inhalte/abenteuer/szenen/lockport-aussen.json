@@ -821,6 +821,7 @@
       "feld": [53, 9],
       "eigenschaften": {
         "tun": "steht mit dem Schlüsselbund an der Tafel",
+        "blick": "rechts",
         "wann": "tag"
       }
     },

@@ -12175,6 +12175,11 @@
        "value": "steht mit dem Schlüsselbund an der Tafel"
       },
       {
+       "name": "blick",
+       "type": "string",
+       "value": "rechts"
+      },
+      {
        "name": "wann",
        "type": "string",
        "value": "tag"

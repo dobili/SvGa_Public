@@ -101,14 +101,14 @@
     "#nnnnnn.nn........nneeennnnnnnnnnnnnnnn#",
     "#nnnnn............nnneennnnnnnnnnnnnnnn#",
     "#nnnnn.............nneennnnnnnnnnnnnnnn#",
-    "#nnnnn....k.k.k.k....eeennnnnnnnnnnnnnn#",
-    "#nnnnn...k.k.k.k......eennnnnnnnnnnnnnn#",
-    "#nnnnnn...k.k.k.k.....eennnnnnnnnnnnnnn#",
-    "#nnn.....k.k.k.k..eeeeeennnnnnnnnnnnnnn#",
-    "#nnnn.n...k.k.k.k.eeeeeeennnnnnnnnnnnnn#",
-    "#nnnnnn..k.k.k.k....nneeennnnnnnnnnnnnn#",
-    "#nnnnnn...k.k.k.k..nnnneennnnnnnnnnnnnn#",
-    "#nnnnnnn.k.k.k.k...nnnneennnnnnnnnnnnnn#",
+    "#nnnnn...k.k.k.k.....eeennnnnnnnnnnnnnn#",
+    "#nnnnn....k.k.k.k.....eennnnnnnnnnnnnnn#",
+    "#nnnnnn..k.k.k.k......eennnnnnnnnnnnnnn#",
+    "#nnn......k.k.k.k.eeeeeennnnnnnnnnnnnnn#",
+    "#nnnn.n..k.k.k.k..eeeeeeennnnnnnnnnnnnn#",
+    "#nnnnnn...k.k.k.k...nneeennnnnnnnnnnnnn#",
+    "#nnnnnn..k.k.k.k...nnnneennnnnnnnnnnnnn#",
+    "#nnnnnnn..k.k.k.k..nnnneennnnnnnnnnnnnn#",
     "#nnnnnnnn.n..nn.nnnnnnneennnnnnnnnnnnnn#",
     "#nnnnnnnnnnnnn~~~nnnnnneennnnnnnnnn~~~n#",
     "#nnnnnnnnnn~~~~~~~~~nnneennnnnnn~~~~~~~~",
@@ -171,7 +171,7 @@
       "feld": [11, 85]
     },
     {
-      "moebel": "cr8FahneWeiss",
+      "moebel": "cr8FahneSchwarz",
       "feld": [8, 87]
     },
     {
@@ -179,7 +179,7 @@
       "feld": [8, 93]
     },
     {
-      "moebel": "cr8FahneSchwarz",
+      "moebel": "cr8FahneWeiss",
       "feld": [17, 93]
     },
     {

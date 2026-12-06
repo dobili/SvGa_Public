@@ -1237,6 +1237,32 @@
       "zustand": "gebraucht",
       "stil": "rustikal"
     },
+    "pdBankKai": {
+      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_4.png",
+      "breite": 16,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "bank",
+      "blick": "rechts",
+      "zustand": "neu",
+      "stil": "klassisch",
+      "sortierlinie": 34,
+      "maske_fein": ["....", "....", "....", "....", "....", "####", "####", "####", "####", "####", "####", "####"],
+      "maske_fein_von_hand": "Kontur (konturkollision.py, 28.11.2026): Sitzfläche und Beine ganz, Lehne frei",
+      "zum_wasser": true,
+      "hinweis": "Bank am Kai mit Blick aufs Hafenbecken (Rentner, Großkacheln p08 6.12.2026); wie mf9BankRechts"
+    },
+    "pdStegPfaehle": {
+      "quelle": "spiel/eigene/stegpfaehle_frei.png",
+      "breite": 32,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "steg",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "ebene": "boden",
+      "hinweis": "Pfahlreihe unter dem Steg ohne das türkise Campingwasser von Pier_15 (werkzeuge/stegpfaehle_frei.py, Großkacheln p08 6.12.2026)"
+    },
     "pd6Rohbau": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/8_Worksite_Singles_16x16/ME_Singles_Worksite_16x16_Building_Skeleton_1.png",
       "breite": 112,

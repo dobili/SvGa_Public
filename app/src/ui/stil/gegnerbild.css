@@ -14,6 +14,13 @@
   display: flex;
 }
 
+/* Pixelporträts der Bots (6.12.2026): vergrößert mit scharfen Pixeln statt weichgezeichnet.
+   Nur an den Porträtkacheln; die kleinen Gesichter in den Stufenzeilen werden verkleinert und
+   bleiben deshalb weich (scharf verkleinert flimmern sie). */
+img.gegner-portraet[src*="/gegner/bots/"] {
+  image-rendering: pixelated;
+}
+
 /* Siegmarken für „schon gewertet besiegt“ (seit 25.10.2026 je Zeitklasse ein Zeichen, bis zu
    drei): gold auf Navy wie der Stern gewerteter Partien, leicht überlappend, damit drei Marken
    auch auf die kleinen Kacheln der Gegnerwahl passen (360 px: etwa 70 px Porträt). */

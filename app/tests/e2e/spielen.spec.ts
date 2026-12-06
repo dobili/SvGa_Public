@@ -478,9 +478,10 @@ test("Unterseiten Eigene Stufe und Gegner aussuchen (J3, vorher drei Kategorien 
   ).toBeVisible();
   await expect(gitter.getByRole("radio", { checked: true })).toContainText(/etwa|unter|über/);
   await expect(staerke).toContainText(/(etwa|unter|über) \d+ \(Stufe 1\)/);
-  // Neu in J3: Stil und „So stellt er sich vor“ in der Sprechblase.
+  // Neu in J3: Stil und Vorstellung in der Sprechblase (seit 6.12.2026 „Kurz vorgestellt“, die
+  // Texte stehen in der dritten Person und gelten für Frauen wie Männer).
   await expect(page.getByTestId("gegner-stil")).toBeVisible();
-  await expect(page.getByTestId("gegner-sprechblase")).toContainText("So stellt er sich vor");
+  await expect(page.getByTestId("gegner-sprechblase")).toContainText("Kurz vorgestellt");
   await page.getByRole("button", { name: "Erklärung: Stärke der Bots" }).click();
   await expect(page.getByTestId("gegner-sprechblase")).toContainText("Wertung auf Lichess");
   // Spaß-Bots (0.2.88): eigene Gruppe mit Bereich, Sprechblase „(zum Spaß)“.

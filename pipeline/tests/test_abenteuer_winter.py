@@ -149,3 +149,18 @@ def test_wasser_bleibt_im_winter_wasser(zeit):
         for r, g, b, _ in set(fertig.get_flattened_data()):
             h, _, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
             assert 0.38 <= h <= 0.66 and s > 0.1, (art, zeit, (r, g, b))
+
+
+def test_dach_begrenzt_die_schneehaube():
+    # Großkacheln Riverton 6.12.2026: Ohne dunkle Linie unter dem Dach lief der Schnee über die
+    # Fassade. Das Katalogfeld ``dach`` begrenzt die Haube auf die Zeilen des Dachs.
+    from pipeline.abenteuer.winter import dachschnee
+
+    ziegel = (180, 60, 50, 255)
+    breite, hoehe = 4, 10
+    pixel = [ziegel] * (breite * hoehe)
+    ohne = dachschnee(breite, hoehe, pixel)
+    mit = dachschnee(breite, hoehe, pixel, 3)
+    assert ohne[5 * breite] != ohne[9 * breite]  # bis 60 % der Höhe Schnee
+    assert mit[2 * breite] == ohne[2 * breite]  # das Dach bleibt verschneit
+    assert mit[5 * breite] == mit[9 * breite]  # darunter keine Haube mehr

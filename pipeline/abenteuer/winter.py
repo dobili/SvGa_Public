@@ -160,8 +160,13 @@ def _hausfarbe(r: int, g: int, b: int) -> tuple[int, int, int]:
     return winterlaub(r, g, b) if _laub(r, g, b)[0] else winterfarbe(r, g, b, wasser=False)
 
 
-def dachschnee(breite: int, hoehe: int, pixel: list[tuple[int, int, int, int]]) -> list:
+def dachschnee(
+    breite: int, hoehe: int, pixel: list[tuple[int, int, int, int]], dach: int | None = None
+) -> list:
     """Schnee auf dem Dach (Regel oben), der Rest wie ``_hausfarbe``.
+    ``dach`` (Katalogfeld, in Zeilen dieses Bilds): Schnee in jeder Spalte genau bis dorthin, ohne die
+    Suche nach der dunklen Linie. Warum (Großkacheln Riverton 6.12.2026): Ohne dunkle Linie unter dem
+    Dach lief der Schnee über die Fassade, auf dunklen Schindeln endete er in weißen Streifen.
     Die Haube endet in keiner Spalte tiefer als in den Spalten bis ``DACH_GLAETTUNG`` daneben (sonst
     liefen in Spalten ohne dunkle Linie weiße Streifen übers Dach, Pavillon Riverton 30.11.2026).
     Beispiel: Spalte aus Umriss, 5 roten Ziegeln, dunkler Traufe, Wand → Umriss, 5 Schnee, Traufe, Wand."""
@@ -169,7 +174,7 @@ def dachschnee(breite: int, hoehe: int, pixel: list[tuple[int, int, int, int]]) 
     hauben = [_haube(pixel, breite, hoehe, x) for x in range(breite)]
     for x, (anfang, ende) in enumerate(hauben):
         nachbarn = hauben[max(0, x - DACH_GLAETTUNG) : x + DACH_GLAETTUNG + 1]
-        ende = min([ende] + [e for a, e in nachbarn if a < e])
+        ende = min([ende] + [e for a, e in nachbarn if a < e]) if dach is None else dach
         for y in range(anfang, ende):
             neu[y * breite + x] = (*_schneeton(*pixel[y * breite + x][:3]), pixel[y * breite + x][3])
     return neu
@@ -212,7 +217,7 @@ def sorte(name: str, art: str | None) -> str:
     return "haus" if art in ("gebaeude", "haus") else "sonst"
 
 
-def faerbe(wie: str, zeit: str, breite: int, hoehe: int, pixel: list) -> list:
+def faerbe(wie: str, zeit: str, breite: int, hoehe: int, pixel: list, dach: int | None = None) -> list:
     """Ein Möbelbild (zeilenweise RGBA) für die Jahreszeit nach seiner ``sorte``."""
     if zeit == "winter_mild":
         if wie == "laubbaum":  # der Schatten am Boden wird fahl wie das Gras
@@ -220,15 +225,21 @@ def faerbe(wie: str, zeit: str, breite: int, hoehe: int, pixel: list) -> list:
         if wie == "pflanze":  # Schilf, Strandgras: fahl wie das Gras
             return [(*fahlfarbe(*p[:3]), p[3]) if p[3] else p for p in pixel]
         return gedaempft(breite, hoehe, pixel) if wie == "busch" else list(pixel)
-    return dachschnee(breite, hoehe, pixel) if wie == "haus" else schneekappen(breite, hoehe, pixel)
+    return dachschnee(breite, hoehe, pixel, dach) if wie == "haus" else schneekappen(breite, hoehe, pixel)
 
 
-def winterliche_moebel(bild: Image.Image, name: str = "", art: str | None = None, szene=None) -> Image.Image:
-    """Ein Möbelbild in der Jahreszeit der Szene (ohne Szene: Schnee wie bisher)."""
+def winterliche_moebel(
+    bild: Image.Image, name: str = "", art: str | None = None, szene=None, angabe: dict | None = None
+) -> Image.Image:
+    """Ein Möbelbild in der Jahreszeit der Szene (ohne Szene: Schnee wie bisher).
+    ``angabe`` (Katalogeintrag): sein ``dach`` in Spielpixeln wird auf die Bildhöhe umgerechnet."""
     rgba = bild.convert("RGBA")
     zeit = jahreszeit(szene) if szene is not None else "winter"
+    dach = (angabe or {}).get("dach")
+    zeilen = round(dach * rgba.height / angabe["hoehe"]) if dach is not None and angabe else None
     neu = Image.new("RGBA", rgba.size)
-    neu.putdata(faerbe(sorte(name, art), zeit or "winter", rgba.width, rgba.height, list(rgba.getdata())))
+    pixel = list(rgba.getdata())
+    neu.putdata(faerbe(sorte(name, art), zeit or "winter", rgba.width, rgba.height, pixel, zeilen))
     return neu
 
 

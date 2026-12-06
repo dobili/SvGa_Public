@@ -300,7 +300,7 @@ def vorschau(szene: dict, privat: Path, grund: Image.Image) -> Image.Image:
     if jahreszeit(szene):
         # Wie die App (oberwelt/winter.ts): je Sorte (Laubbaum, Nadelbaum, Busch, Haus) und Jahreszeit.
         teile = [
-            (t, x, y, winterliche_moebel(b, s["name"], moebel[s["name"]].get("art"), szene))
+            (t, x, y, winterliche_moebel(b, s["name"], (m := moebel[s["name"]]).get("art"), szene, m))
             for (t, x, y, b), s in zip(teile, gesetzt, strict=True)
         ]
     orte = {o["kennung"]: o for o in lade(INHALTE / "orte.json")["orte"]}

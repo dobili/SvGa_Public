@@ -69,6 +69,10 @@ test("Monatsturnier: anmelden, Partie aufgeben, Tabelle zählt sie", async ({ pa
   await expect(page.getByTestId("turnier-eigene-zeile").locator("td").nth(4)).toHaveText("1");
   await fotografiere(page, "tabelle");
   await zuSpielen(page);
-  await page.getByTestId("turnierkarte").scrollIntoViewIfNeeded();
+  // Warten, bis die Karte nach dem Wechsel fertig gezeichnet ist (scrollIntoViewIfNeeded traf
+  // unter Last ein Element, das gerade neu gezeichnet wurde); das Foto nimmt die ganze Seite.
+  await expect(page.getByTestId("turnierkarte").getByTestId("turnier-stand")).toContainText(
+    "1 von 5 gespielt",
+  );
   await fotografiere(page, "spielen");
 });

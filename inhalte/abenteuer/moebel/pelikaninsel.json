@@ -673,6 +673,20 @@
       "begehbar": true,
       "begehbar_grund": "liegt im Wasser, dort läuft niemand",
       "untergrund": "wasser"
+    },
+    "n4FinkenzeichenPfahl": {
+      "quelle": "spiel/eigene/finkenzeichen_pfosten.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "schild",
+      "blick": "unten",
+      "zustand": "gebraucht",
+      "stil": "natur",
+      "hinweis": "Pfahl mit kleiner blauer Finken-Plakette am Steg („An einem Pfahl hängt ein kleiner Fink aus Blech“), Befund des Autors 6.12.2026",
+      "maske_fein": ["....", "....", "....", ".##."],
+      "maske_fein_von_hand": "Kontur: nur der Fuß des Pfostens (Pixel 6 bis 9, unterste Zellreihe), 6.12.2026",
+      "sortierlinie": 15
     }
   }
 }

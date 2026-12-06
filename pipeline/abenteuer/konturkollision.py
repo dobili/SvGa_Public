@@ -46,6 +46,7 @@ from pipeline.abenteuer.kollisionfein import ZP, K, Z
 from pipeline.abenteuer.konturkollision_arten import artbefund, automatisch
 from pipeline.abenteuer.konturkollision_sitz import ganze_flaeche, sitzflaeche, von_hinten
 from pipeline.abenteuer.moebelliste import ORDNER, lade_moebel
+from pipeline.abenteuer.objektzuschnitt import raster
 
 Zelle = tuple[int, int]
 KONTURDATEI = ORDNER.parent / "katalog_korrekturen" / "kontur.json"
@@ -145,12 +146,16 @@ def linienbefund(sperre: set[Zelle], alt: int) -> tuple[int | None, str | None]:
 
 
 def feine_maske(zellen: set[Zelle], breite: int, hoehe: int) -> list[str]:
-    """Zellen als ``maske_fein`` im Raster der ganzen Kacheln (wie feinmasken.py: Zellen in einer
-    angefangenen Kachel rechts oder unten fallen weg).
+    """Zellen als ``maske_fein`` im Raster der Kacheln; angefangene Kacheln rechts und unten zählen mit.
 
-    Beispiel: {(0, 4), (1, 4)} bei 16 × 32 → ["....", "....", "....", "....", "##..", …].
+    Warum (Befund des Autors, 6.12.2026, Schuppen in Cedar Creek): Bis dahin fielen Zellen in einer
+    angefangenen Kachel weg; an einem Bild von 72 Pixeln Höhe sperrten die untersten 8 Pixel der Wand
+    nicht, und der Held stand mit den Füßen in der Tür (tuerschwelle.py).
+    Beispiel: {(0, 4), (1, 4)} bei 16 × 32 → ["....", "....", "....", "....", "##..", …]; bei 48 × 72
+    hat die Maske 20 Reihen (5 angefangene Kacheln).
     """
-    spalten, reihen = max(1, breite // K) * Z, max(1, hoehe // K) * Z
+    spalten, reihen = raster(breite, hoehe)
+    spalten, reihen = spalten * Z, reihen * Z
     return ["".join("#" if (x, y) in zellen else "." for x in range(spalten)) for y in range(reihen)]
 
 

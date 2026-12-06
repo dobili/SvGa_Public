@@ -2518,3 +2518,52 @@ Club entsprechend anpassen.“ Umgesetzt mit diesen Auslegungen (Widerspruch gen
 - Prüfungen: pipeline/abenteuer/kartenlehre.py (jede Karte hat ihre Lehre, Texte de und en,
   Bretter da), neue Prüfarten `kandidaten`, `vorgabe`, `material` in brettbeispiel_pruefung.py,
   Buchstellungen in brettbeispiel.py.
+## Kartenfunde des Autors und Großkacheln (6.12.2026)
+
+- Anlass: acht Funde des Autors auf dem Handy, die keine Prüfung und keine Vorschau zeigte.
+- Wasserfall (Park Maple Falls): Der Bach über der Kante war schmaler als der Fall. Er ist jetzt
+  oben so breit wie der Fall (Raster Reihe 0, Spalten 30 bis 33).
+- Brett auf der Bank am Teich (Park): Es lag auf der Lehne der seitlich gesehenen Bank. Jetzt liegt
+  es mit Versatz [2, 0] auf der Sitzfläche, auch im Zustand „steg-neu“. Eine Suche über alle Bänke mit
+  Auflage fand keine weitere Stelle.
+- Klippenecke am Fluss (Park, linkes Ende der Felswand): Die Bucht hat jetzt ein schräges Ufer
+  (Reihen 2 und 3, Spalte 14 Wiese). Offen bleibt eine kleine Kerbe bei (15, 4), weil der Zeichner
+  dort den Grasfuß am Ende der Felswand nicht malt.
+- Zaunecken an der Kuhweide (Landstraße Maple Falls–Cedar Creek): Die senkrechten Zaunstücke zeigen
+  jetzt mit `spiegeln` zur Ecke, auf allen vier Fassungen. Dieselbe Prüfung über alle Karten fand und
+  behob 15 Läufe in Ironwood (außen, drei Fassungen) und auf dem Weg Riverton–Ironwood 1 (zwei
+  Fassungen).
+- Finkenschild: Das Blechschild war fast so groß wie eine Figur. Es gibt jetzt zwei eigene Bilder in
+  werkzeuge/ereignisse.py: `finkenzeichen_klein` (Plakette 7 × 5 mit Nagel) und
+  `finkenzeichen_pfosten` (Holzpfosten mit Plakette). Jede Fink-Stelle sitzt so, wie Ink es erzählt:
+  - Flussweg: Pfosten neben der Bank
+  - Canyonrand: Pfosten neben einer neuen Bank
+  - Pelikaninsel: Pfahl (neuer Eintrag n4FinkenzeichenPfahl)
+  - Bayou-Steg, Fähre, Diner und Raststätte: Plakette am Gegenstand
+  - Weg Riverton–Ironwood 2: Plakette an der Brücke
+
+  Kreidezeichen bleiben, wie sie sind.
+- Hütte am Bach in Cedar Creek: Vor ihrer Tür lag Wasser. Jetzt steht dort der Bootsschuppen des
+  Kanuverleihs (cc4Bootsschuppen, Tor zum Wasser, `zum_wasser`), wie ihn die Geschichte nennt.
+- Türschwelle bei nicht betretbaren Gebäuden (allgemein): Der Held stand am braunen Schuppen mit den
+  Füßen in der Tür. Ursache: Feine Masken endeten bei Bildern, deren Höhe kein Vielfaches einer
+  Kachel ist, nach den ganzen Kacheln. Die untersten Pixel der Wand sperrten deshalb nicht.
+  - Behoben in konturkollision.feine_maske, feinmasken.py und objektform.geformt: Die angefangene
+    Kachel zählt mit.
+  - Die Masken von 21 Katalogeinträgen (Schuppen, Häuser, Schornstein, Brücke, Rampen) bekamen ihre fehlenden unteren Reihen. Die alten Reihen und
+    die Sortierlinien blieben unverändert.
+  - Neuer Dauertest pipeline/abenteuer/tuerschwelle.py mit „0 Befunde“. Er prüft, dass vor jeder Tür
+    die Füße höchstens auf der Unterkante stehen und dass vor keiner Haustür Wasser liegt
+    (Ausnahme: Bootsschuppen).
+- Schaukelstuhl auf dem Dachboden: Das Gemini-Bild wirkte verpixelt. Drei weitere Gemini-Durchgänge
+  hatten nichts Besseres gebracht. Jetzt ist er von Hand gezeichnet (werkzeuge/schaukelstuhl.py,
+  schaukelstuhl_vorn_klar.png, 13 × 26): LimeZu-Rand, zwei Pfosten, drei Sprossen mit freien
+  Lücken, blaues Kissen, Armlehnen, Kufen. Gleiche Maße, also gleiche Maske und Sortierlinie. Im
+  Vergleich nebeneinander klar ruhiger.
+- Großkacheln (neu, docs/spiel/GROSSKACHELN.md): Das Werkzeug grosskacheln.py schneidet Karten in
+  Handy-Ausschnitte von 390 × 844 in Spielgröße. Es schreibt dazu je Kachel eine Liste der Objekte
+  und Figuren. Die Ausgabe enthält Paketbilder und liegt nur in buch/arbeit.
+  - Pilot Maple Falls: 81 Kacheln, davon 69 durchgesehen. Ergebnis: ein hoher Befund in der Vorschau
+    (Auflagen unter ihrem Tisch, behoben durch die Tiefe der App in kartenbild.vorschau), drei leichte
+    Befunde und zwei Hinweise.
+  - Schätzung für alle 34 Orte: etwa 2280 Kacheln, etwa 50 Stunden Durchsicht.

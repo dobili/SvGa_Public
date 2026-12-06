@@ -180,7 +180,8 @@
     },
     {
       "moebel": "ri8Finkenzeichen",
-      "feld": [29, 54],
+      "feld": [29, 52],
+      "versatz": [-3, 4],
       "vorn": true
     },
     {

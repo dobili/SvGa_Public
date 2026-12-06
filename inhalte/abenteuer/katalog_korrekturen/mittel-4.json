@@ -182,6 +182,15 @@
     "korrektur": "mittel-4",
     "nur_pfad": true
   },
+  "spiel/eigene/schaukelstuhl_vorn_klar.png": {
+    "beschreibung": "Alter Schaukelstuhl aus dunklem Holz von vorn, Lehne mit zwei Pfosten und drei Sprossen, blaues Kissen, Armlehnen, Kufen; von Hand gezeichnet (werkzeuge/schaukelstuhl.py, 6.12.2026).",
+    "art": "stuhl",
+    "blick": "unten",
+    "ganz": true,
+    "sicher": 0.9,
+    "korrektur": "mittel-4",
+    "nur_pfad": true
+  },
   "spiel/eigene/schaukelstuhl_schraeg.png": {
     "beschreibung": "Alter Schaukelstuhl aus dunklem Holz schräg von links, Kufen sichtbar, rotes Kissen (Gemini, Bildwunsch 7.1).",
     "art": "stuhl",

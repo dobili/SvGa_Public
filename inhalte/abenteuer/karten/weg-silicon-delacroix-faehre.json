@@ -11737,8 +11737,8 @@
      "id": 196,
      "name": "pd7Finkenzeichen",
      "type": "moebel",
-     "x": 144,
-     "y": 640,
+     "x": 140,
+     "y": 644,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -11747,7 +11747,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1
+       "value": 652
       },
       {
        "name": "kollision",

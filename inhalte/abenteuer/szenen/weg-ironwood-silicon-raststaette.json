@@ -729,9 +729,10 @@
     },
     {
       "moebel": "sb8Finkenzeichen",
-      "feld": [144, 16],
+      "feld": [143, 16],
+      "versatz": [7, -1],
       "vorn": true,
-      "versatz": [4, -2]
+      "ebene": 2
     },
     {
       "moebel": "wsgLaterneModern",

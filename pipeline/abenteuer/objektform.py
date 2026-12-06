@@ -117,7 +117,9 @@ def geformt(angabe: dict | None, eintrag: dict) -> dict | None:
     fein = _feine_maske_von(angabe, eintrag)
     if not hat_form(eintrag):
         neu = angabe if eigene is None else {**angabe, "maske": list(eigene)}
-        spalten, reihen = max(1, angabe["breite"] // K), max(1, angabe["hoehe"] // K)
+        # Angefangene Kacheln zählen für die feine Maske mit (seit 6.12.2026, tuerschwelle.py): Ein
+        # Schuppen von 72 Pixeln Höhe sperrt auch seine untersten 8 Pixel.
+        spalten, reihen = raster(angabe["breite"], angabe["hoehe"])
         return _mit_feiner_maske(neu, fein, eintrag, spalten, reihen)
     # Zuschnitt zuerst (objektzuschnitt.py): kleineres Bild, Katalogmaske mitbeschnitten.
     angabe, beschnitt = beschnitten(angabe, eintrag)

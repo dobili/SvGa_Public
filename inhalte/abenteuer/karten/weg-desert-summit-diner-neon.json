@@ -17104,8 +17104,8 @@
      "id": 100,
      "name": "sc8Finkenzeichen",
      "type": "moebel",
-     "x": 1392,
-     "y": 160,
+     "x": 1425,
+     "y": 157,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -17114,7 +17114,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1
+       "value": 169
       },
       {
        "name": "kollision",

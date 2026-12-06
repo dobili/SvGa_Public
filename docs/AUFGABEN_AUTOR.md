@@ -137,6 +137,35 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Fingerzeig spielen; oder in der Deckwahl am Reisebrett eine Karte gedrückt halten.
       Schon umgesetzt, Widerspruch genügt.
       **Antwort:** „N2993 ok“ oder was stört.
+- [ ] N2994. **Deine acht Kartenfunde vom 6.12. (Schach-Abenteuer):** Schon umgesetzt,
+      Widerspruch genügt. Wo du sie siehst:
+      (1) Wasserfall im Park von Maple Falls: Der Bach oben ist jetzt so breit wie der Fall.
+      (2) Reisebrett auf der Bank am Ententeich: Es liegt jetzt auf der Sitzfläche, nicht auf der
+      Lehne.
+      (3) Felswand am Fluss im Park, linkes Ende: Die Ecke hat jetzt ein schräges Ufer. Eine
+      kleine Kerbe bleibt; schreib, ob sie stört.
+      (4) Kuhweide an der Landstraße nach Cedar Creek: Die Zaunecken schließen. Dasselbe wurde in
+      Ironwood (draußen, rechts) und auf dem ersten Wegstück Riverton nach Ironwood behoben.
+      (5) Finkenschild: Es ist jetzt ein kleines blaues Blechschild mit Nagel, angebracht wie im
+      Text. Du findest es am Flussweg an einem Pfosten neben der Bank, am Canyonrand an einem
+      Pfosten neben einer Bank, auf der Pelikaninsel an einem Pfahl und als kleine Plakette am
+      Bayou-Steg, an der Fähre, am Diner und an der Raststätte in der Wüste und an der Brücke
+      zwischen Riverton und Ironwood.
+      (6) Cedar Creek am Bach: Statt der Hütte mit Wasser vor der Tür steht dort jetzt der
+      Bootsschuppen des Kanuverleihs mit dem Tor zum Wasser.
+      (7) Türen allgemein: Vor Schuppen und Häusern, die man nicht betritt, bleibt der Held jetzt
+      vor der Tür stehen, nicht in ihr. Am braunen Schuppen in Cedar Creek fiel es dir auf; gut
+      20 weitere Bilder (Schuppen, Häuser, Rampen) hatten denselben Fehler. Eine neue Prüfung hält das für alle Karten fest.
+      (8) Schaukelstuhl auf dem Dachboden der Whitlocks: Er ist jetzt von Hand gezeichnet,
+      sauberer Rand, Sprossen mit Lücken, blaues Kissen, Kufen.
+      Neu ist außerdem eine Durchsicht in Handygröße: Claude schneidet die Karten in Ausschnitte
+      wie dein Bildschirm und sieht jeden an. Probe in Maple Falls: 81 Ausschnitte, ein Fehler
+      der Vorschau ist behoben. Drei Kleinigkeiten sind offen: Die Parkstraße führt über eine
+      Holzbrücke aus Planken (so beschrieben; lieber eine Steinbrücke mit Gehwegen?). Die
+      Parkbank an der Schultreppe steht halb hinter dem Geländer. Das Gartenhaus hinter der Villa
+      Whitlock steht dicht am Dach. Für alle Orte wären es etwa 2300 Ausschnitte, rund 50
+      Stunden Arbeit von Claude.
+      **Antwort:** „N2994 ok“, oder was stört, und ob die Durchsicht aller Orte laufen soll.
 - [ ] N2991. **Spielmenü und englische Brettbeispiele (0.3.129):** Im Spielmenü (☰) steht jetzt
       „Weiterspielen“ oben als goldener Knopf und „Zurück zur App“ ganz unten (getauscht, dein
       Wunsch). Im englischen Spiel heißen die kleinen Bretter im Gespräch jetzt „Example: Fork“

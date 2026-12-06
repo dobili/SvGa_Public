@@ -1321,15 +1321,17 @@
       ]
     },
     "mf8Finkenzeichen": {
-      "quelle": "spiel/eigene/finkenzeichen_blech.png",
       "breite": 16,
       "hoehe": 16,
-      "kollision": false,
       "art": "schild",
       "stil": "laendlich",
       "zustand": "alt",
-      "begehbar": true,
-      "begehbar_grund": "liegt flach am Boden"
+      "quelle": "spiel/eigene/finkenzeichen_pfosten.png",
+      "kollision": true,
+      "maske_fein": ["....", "....", "....", ".##."],
+      "maske_fein_von_hand": "Kontur: nur der Fuß des Pfostens (Pixel 6 bis 9, unterste Zellreihe), 6.12.2026",
+      "sortierlinie": 15,
+      "hinweis": "Holzpfosten mit kleiner blauer Finken-Plakette (7 × 5 Pixel), Befund des Autors 6.12.2026: das Schild war fast so groß wie eine Figur"
     },
     "lm8Acker10x5": {
       "quelle": "spiel/eigene/acker_10x5.png",

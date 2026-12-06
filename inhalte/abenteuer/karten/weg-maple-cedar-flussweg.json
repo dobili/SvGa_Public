@@ -17763,8 +17763,8 @@
      "id": 305,
      "name": "mf8Finkenzeichen",
      "type": "moebel",
-     "x": 864,
-     "y": 336,
+     "x": 891,
+     "y": 319,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -17773,12 +17773,12 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1
+       "value": 327
       },
       {
        "name": "kollision",
        "type": "bool",
-       "value": false
+       "value": true
       }
      ]
     },

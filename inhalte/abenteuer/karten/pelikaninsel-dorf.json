@@ -8579,9 +8579,9 @@
     },
     {
      "id": 87,
-     "name": "sc8Finkenzeichen",
+     "name": "n4FinkenzeichenPfahl",
      "type": "moebel",
-     "x": 640,
+     "x": 656,
      "y": 336,
      "width": 16,
      "height": 16,
@@ -8591,12 +8591,12 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1
+       "value": 344
       },
       {
        "name": "kollision",
        "type": "bool",
-       "value": false
+       "value": true
       }
      ]
     },

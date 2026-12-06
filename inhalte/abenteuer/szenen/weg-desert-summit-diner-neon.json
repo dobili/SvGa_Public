@@ -324,7 +324,10 @@
     },
     {
       "moebel": "sc8Finkenzeichen",
-      "feld": [87, 10],
+      "feld": [89, 10],
+      "versatz": [1, -3],
+      "vorn": true,
+      "ebene": 4,
       "id": "ereignis81"
     },
     {

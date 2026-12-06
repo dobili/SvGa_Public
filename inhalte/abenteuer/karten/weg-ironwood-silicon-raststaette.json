@@ -17088,8 +17088,8 @@
      "id": 159,
      "name": "sb8Finkenzeichen",
      "type": "moebel",
-     "x": 2308,
-     "y": 254,
+     "x": 2295,
+     "y": 255,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -17098,7 +17098,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 262
+       "value": 265
       },
       {
        "name": "kollision",

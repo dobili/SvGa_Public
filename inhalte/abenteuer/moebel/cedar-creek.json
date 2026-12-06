@@ -2780,6 +2780,10 @@
       "zustand": "gebraucht",
       "stil": "landhaus",
       "blick": "oben",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
+      "maske": ["......", "......", "######", "######", "######", "######", "######", "######"],
+      "sortierlinie": 130,
+      "boden_bereiche": [[36, 126, 56, 130]],
       "maske_fein": [
         "........................",
         "........................",
@@ -2812,12 +2816,12 @@
         ".######################.",
         ".######################.",
         ".######################.",
-        ".########....##########."
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["......", "......", "######", "######", "######", "######", "######", "######"],
-      "sortierlinie": 130,
-      "boden_bereiche": [[36, 126, 56, 130]]
+        ".########....##########.",
+        ".........#...#.#........",
+        ".........#...#..........",
+        "........................",
+        "........................"
+      ]
     },
     "cc11HausHintenRot": {
       "quelle": "spiel/eigene/haus_hinten_rot.png",
@@ -2838,6 +2842,10 @@
       "zustand": "gebraucht",
       "stil": "landhaus",
       "blick": "oben",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
+      "maske": ["......", "......", "######", "######", "######", "######", "######", "######"],
+      "sortierlinie": 130,
+      "boden_bereiche": [[36, 126, 56, 130]],
       "maske_fein": [
         "........................",
         "........................",
@@ -2870,12 +2878,12 @@
         ".######################.",
         ".######################.",
         ".######################.",
-        ".########....##########."
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["......", "......", "######", "######", "######", "######", "######", "######"],
-      "sortierlinie": 130,
-      "boden_bereiche": [[36, 126, 56, 130]]
+        ".########....##########.",
+        ".........#...#..........",
+        ".........#...#..........",
+        "........................",
+        "........................"
+      ]
     },
     "cc11HausHintenBBlau": {
       "quelle": "spiel/eigene/haus_hinten_b_blau.png",
@@ -2886,6 +2894,10 @@
       "zustand": "gebraucht",
       "stil": "landhaus",
       "blick": "oben",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
+      "maske": ["......", "......", "######", "######", "######", "######"],
+      "sortierlinie": 100,
+      "boden_bereiche": [[42, 94, 60, 100]],
       "maske_fein": [
         "........................",
         "........................",
@@ -2910,12 +2922,12 @@
         "#######################.",
         "#######################.",
         "#######################.",
-        "##########.....########."
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["......", "......", "######", "######", "######", "######"],
-      "sortierlinie": 100,
-      "boden_bereiche": [[42, 94, 60, 100]]
+        "##########.....########.",
+        "##########.....########.",
+        "........................",
+        "........................",
+        "........................"
+      ]
     },
     "cc11HausHintenBRot": {
       "quelle": "spiel/eigene/haus_hinten_b_rot.png",
@@ -2926,6 +2938,10 @@
       "zustand": "gebraucht",
       "stil": "landhaus",
       "blick": "oben",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
+      "maske": ["......", "......", "######", "######", "######", "######"],
+      "sortierlinie": 100,
+      "boden_bereiche": [[42, 94, 60, 100]],
       "maske_fein": [
         "........................",
         "........................",
@@ -2950,12 +2966,12 @@
         "#######################.",
         "#######################.",
         "#######################.",
-        "##########.....########."
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["......", "......", "######", "######", "######", "######"],
-      "sortierlinie": 100,
-      "boden_bereiche": [[42, 94, 60, 100]]
+        "##########.....########.",
+        ".#########.....########.",
+        "........................",
+        "........................",
+        "........................"
+      ]
     },
     "cc11HausHintenBBraun": {
       "quelle": "spiel/eigene/haus_hinten_b_braun.png",
@@ -2966,6 +2982,10 @@
       "zustand": "gebraucht",
       "stil": "landhaus",
       "blick": "oben",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
+      "maske": ["......", "......", "######", "######", "######", "######"],
+      "sortierlinie": 100,
+      "boden_bereiche": [[42, 94, 60, 100]],
       "maske_fein": [
         "........................",
         "........................",
@@ -2990,12 +3010,12 @@
         "#######################.",
         "#######################.",
         "#######################.",
-        "##########.....########."
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["......", "......", "######", "######", "######", "######"],
-      "sortierlinie": 100,
-      "boden_bereiche": [[42, 94, 60, 100]]
+        "##########.....########.",
+        ".#########.....########.",
+        "........................",
+        "........................",
+        "........................"
+      ]
     },
     "cc11BankHintenGruen": {
       "quelle": "spiel/eigene/bank_hinten_gruen.png",
@@ -3563,6 +3583,9 @@
       "zustand": "gebraucht",
       "stil": "laendlich",
       "hinweis": "roter Bretterschuppen mit grauem Schindeldach statt flachem Schwarz (Kartenblick C8) (Gemini C2, 27.11.2026, werkzeuge/gemini_cedar_2711.py)",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
+      "maske": ["...", "###", "###", "###"],
+      "sortierlinie": 64,
       "maske_fein": [
         "............",
         "............",
@@ -3579,11 +3602,12 @@
         "###########.",
         "###########.",
         "###########.",
-        "###########."
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": ["...", "###", "###", "###"],
-      "sortierlinie": 64
+        "###########.",
+        "###########.",
+        "####....###.",
+        "............",
+        "............"
+      ]
     },
     "cc27SchuppenBraun": {
       "quelle": "spiel/eigene/schuppen_braun_dach.png",
@@ -3595,6 +3619,9 @@
       "zustand": "gebraucht",
       "stil": "laendlich",
       "hinweis": "brauner Bretterschuppen mit Schieferschindeln statt flachem Grau (Kartenblick C8) (Gemini C3, 27.11.2026, werkzeuge/gemini_cedar_2711.py)",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
+      "maske": ["...", "###", "###", "###"],
+      "sortierlinie": 64,
       "maske_fein": [
         "............",
         "............",
@@ -3611,11 +3638,12 @@
         "###########.",
         "###########.",
         "###########.",
-        "###########."
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": ["...", "###", "###", "###"],
-      "sortierlinie": 64
+        "###########.",
+        "###########.",
+        "####....###.",
+        "............",
+        "............"
+      ]
     },
     "cc27SchlafsackGruen": {
       "quelle": "spiel/eigene/schlafsack_gruen.png",

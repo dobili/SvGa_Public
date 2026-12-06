@@ -213,7 +213,8 @@ def vorschlag(name: str, angabe: dict, alpha: bytes) -> list[str] | None:
         neu = _nur_stamm(neu, alpha, breite, unten - band, unten)
     if not neu or neu == alt:
         return None
-    spalten, reihen = max(1, breite // K) * Z, max(1, hoehe // K) * Z
+    # angefangene Kacheln zählen mit (seit 6.12.2026, tuerschwelle.py)
+    spalten, reihen = (-(-breite // K) * Z, -(-hoehe // K) * Z)
     return ["".join("#" if (x, y) in neu else "." for x in range(spalten)) for y in range(reihen)]
 
 

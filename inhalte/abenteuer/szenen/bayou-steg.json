@@ -338,6 +338,8 @@
     {
       "moebel": "pd7Finkenzeichen",
       "feld": [10, 13],
+      "versatz": [0, 3],
+      "vorn": true,
       "runde7": true
     },
     {

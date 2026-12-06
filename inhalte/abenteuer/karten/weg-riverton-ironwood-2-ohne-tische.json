@@ -18269,8 +18269,8 @@
      "id": 42,
      "name": "ri8Finkenzeichen",
      "type": "moebel",
-     "x": 464,
-     "y": 864,
+     "x": 461,
+     "y": 836,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -18279,7 +18279,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 872
+       "value": 844
       },
       {
        "name": "kollision",

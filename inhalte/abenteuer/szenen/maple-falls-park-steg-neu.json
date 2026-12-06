@@ -199,6 +199,7 @@
       "moebel": "mf3BrettKlein",
       "auf": "bankPlatz",
       "massstab": 0.75,
+      "versatz": [2, 0],
       "wenn": "nicht parkbankRaetselBestanden"
     },
     {

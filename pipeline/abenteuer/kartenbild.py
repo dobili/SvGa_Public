@@ -26,6 +26,7 @@ from pipeline.abenteuer.bodenraster import (
     uferfelder,
 )
 from pipeline.abenteuer.bodenvariation import lade_kachel, variiere
+from pipeline.abenteuer.heldtiefe import app_tiefe
 from pipeline.abenteuer.kartenbau import (
     GESPERRT,
     INHALTE,
@@ -303,7 +304,11 @@ def vorschau(szene: dict, privat: Path, grund: Image.Image) -> Image.Image:
     roh = [moebelbild(privat, moebel[s["name"]]) for s in gesetzt]
     bilder = [formbild(b, s) for b, s in zip(roh, gesetzt, strict=True)]
     scharf = [mit_deckkraft(formbild(b, s, VORSCHAU_ZOOM), s) for b, s in zip(roh, gesetzt, strict=True)]
-    teile = [(s["tiefe"], s["x"], s["y"], b) for s, b in zip(gesetzt, scharf, strict=True)]
+    # Tiefe wie die App (heldtiefe.app_tiefe: Sortierlinie statt Vorgabe der Karte). Vorher lagen
+    # Auflagen wie Brett und Uhr unter ihrem Tisch und fehlten in der Vorschau (Großkacheln 6.12.2026).
+    teile = [
+        (app_tiefe(s, moebel[s["name"]]), s["x"], s["y"], b) for s, b in zip(gesetzt, scharf, strict=True)
+    ]
     sitze = sitzmoebel(gesetzt, moebel, bilder)  # Sitzende rücken auf ihr Möbel (sitzplatz.py)
     if jahreszeit(szene):
         # Wie die App (oberwelt/winter.ts): je Sorte (Laubbaum, Nadelbaum, Busch, Haus) und Jahreszeit.

@@ -663,6 +663,13 @@
       "art": "bruecke",
       "zustand": "gebraucht",
       "stil": "industrie",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
+      "maske": ["..........", "..........", "..........", "..........", ".........."],
+      "ebene": "boden",
+      "teilbereiche": [
+        {"rechteck": [0, 74, 160, 84], "sortierlinie": 76},
+        {"rechteck": [0, 0, 160, 6], "sortierlinie": -2}
+      ],
       "maske_fein": [
         "########################################",
         "........................................",
@@ -683,14 +690,11 @@
         "........................................",
         "........................................",
         "........................................",
-        "########################################"
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["..........", "..........", "..........", "..........", ".........."],
-      "ebene": "boden",
-      "teilbereiche": [
-        {"rechteck": [0, 74, 160, 84], "sortierlinie": 76},
-        {"rechteck": [0, 0, 160, 6], "sortierlinie": -2}
+        "########################################",
+        "########################################",
+        "........................................",
+        "........................................",
+        "........................................"
       ]
     },
     "iw8KorbKuerbis": {
@@ -1577,6 +1581,9 @@
       "art": "gebaeude",
       "zustand": "gebraucht",
       "stil": "industrie",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Fuß als massiv ergänzt 28.11.2026 (Rollout Akt 2)",
+      "maske": ["..", "..", "..", "..", "..", "..", ".."],
+      "sortierlinie": 128,
       "maske_fein": [
         "........",
         "........",
@@ -1605,11 +1612,12 @@
         "........",
         "........",
         "........",
-        "........"
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Fuß als massiv ergänzt 28.11.2026 (Rollout Akt 2)",
-      "maske": ["..", "..", "..", "..", "..", "..", ".."],
-      "sortierlinie": 128
+        "........",
+        "########",
+        "########",
+        "########",
+        ".######."
+      ]
     },
     "iw5Kran": {
       "quelle": "spiel/eigene/werk_kran.png",

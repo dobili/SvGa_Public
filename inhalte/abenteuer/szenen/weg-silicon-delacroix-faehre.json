@@ -940,6 +940,8 @@
     {
       "moebel": "pd7Finkenzeichen",
       "feld": [9, 40],
+      "versatz": [-4, 4],
+      "vorn": true,
       "runde7": true
     },
     {

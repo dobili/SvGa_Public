@@ -1187,7 +1187,8 @@
     },
     {
       "moebel": "mf8Finkenzeichen",
-      "feld": [54, 21]
+      "feld": [56, 20],
+      "versatz": [-5, -1]
     },
     {
       "moebel": "wg5StegLinks",

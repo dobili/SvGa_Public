@@ -1274,6 +1274,7 @@
     {
       "moebel": "wr14ZaunSenkrecht",
       "feld": [67, 34],
+      "spiegeln": true,
       "bauteil_ok": true
     },
     {
@@ -1284,6 +1285,7 @@
     {
       "moebel": "wr14ZaunSenkrecht",
       "feld": [67, 35],
+      "spiegeln": true,
       "bauteil_ok": true
     },
     {
@@ -1294,6 +1296,7 @@
     {
       "moebel": "wr14ZaunSenkrecht",
       "feld": [67, 36],
+      "spiegeln": true,
       "bauteil_ok": true
     },
     {
@@ -1304,6 +1307,7 @@
     {
       "moebel": "wr14ZaunSenkrecht",
       "feld": [67, 37],
+      "spiegeln": true,
       "bauteil_ok": true
     },
     {
@@ -1314,6 +1318,7 @@
     {
       "moebel": "wr14ZaunSenkrecht",
       "feld": [67, 38],
+      "spiegeln": true,
       "bauteil_ok": true
     },
     {
@@ -1324,6 +1329,7 @@
     {
       "moebel": "wr14ZaunSenkrecht",
       "feld": [67, 39],
+      "spiegeln": true,
       "bauteil_ok": true
     },
     {
@@ -1334,6 +1340,7 @@
     {
       "moebel": "wr14ZaunSenkrecht",
       "feld": [67, 40],
+      "spiegeln": true,
       "bauteil_ok": true
     },
     {
@@ -1344,6 +1351,7 @@
     {
       "moebel": "wr14ZaunSenkrecht",
       "feld": [67, 41],
+      "spiegeln": true,
       "bauteil_ok": true
     },
     {
@@ -1354,6 +1362,7 @@
     {
       "moebel": "wr14ZaunSenkrecht",
       "feld": [67, 42],
+      "spiegeln": true,
       "bauteil_ok": true
     },
     {
@@ -1364,6 +1373,7 @@
     {
       "moebel": "wr14ZaunSenkrecht",
       "feld": [67, 43],
+      "spiegeln": true,
       "bauteil_ok": true
     },
     {

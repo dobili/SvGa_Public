@@ -5883,6 +5883,10 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "blick": "oben",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
+      "maske": ["......", "......", "######", "######", "######", "######", "######", "######"],
+      "sortierlinie": 128,
+      "boden_bereiche": [[36, 124, 54, 128]],
       "maske_fein": [
         "........................",
         "........................",
@@ -5915,12 +5919,12 @@
         "#######################.",
         "#######################.",
         "#########....##########.",
-        "#########....##########."
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["......", "......", "######", "######", "######", "######", "######", "######"],
-      "sortierlinie": 128,
-      "boden_bereiche": [[36, 124, 54, 128]]
+        "#########....##########.",
+        "...............#........",
+        "........................",
+        "........................",
+        "........................"
+      ]
     },
     "mf11HausHintenRot": {
       "quelle": "spiel/eigene/haus_hinten_rot.png",
@@ -6761,14 +6765,14 @@
       "sortierlinie": 18
     },
     "mf12SchaukelstuhlVorn": {
-      "quelle": "spiel/eigene/schaukelstuhl_vorn.png",
+      "quelle": "spiel/eigene/schaukelstuhl_vorn_klar.png",
       "breite": 13,
       "hoehe": 26,
       "kollision": true,
       "art": "stuhl",
       "zustand": "alt",
       "stil": "klassisch",
-      "hinweis": "Gemini-Bildwunsch 7 (gemini_prompts_7.md)",
+      "hinweis": "von Hand gezeichnet (werkzeuge/schaukelstuhl.py, Befund des Autors 6.12.2026: Gemini-Bild wirkte verpixelt)",
       "blick": "unten",
       "maske_fein": ["....", "....", "....", "###."],
       "sortierlinie": 18

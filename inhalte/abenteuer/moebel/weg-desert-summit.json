@@ -1209,7 +1209,6 @@
       "maske_fein": ["....", "####", "####", "###."]
     },
     "sc8Finkenzeichen": {
-      "quelle": "spiel/eigene/finkenzeichen_blech.png",
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -1217,7 +1216,9 @@
       "zustand": "gebraucht",
       "stil": "natur",
       "begehbar": true,
-      "begehbar_grund": "liegt flach am Boden"
+      "quelle": "spiel/eigene/finkenzeichen_klein.png",
+      "begehbar_grund": "kleine Plakette (7 × 5 Pixel), an einem anderen Gegenstand befestigt; darunter läuft man an dem Gegenstand entlang",
+      "hinweis": "kleine blaue Finken-Plakette, mit versatz an den Gegenstand gesetzt, den der Dialog nennt (Befund des Autors 6.12.2026: das Schild war fast so groß wie eine Figur)"
     },
     "sc8Kreidespringer": {
       "quelle": "spiel/eigene/kreidespringer.png",

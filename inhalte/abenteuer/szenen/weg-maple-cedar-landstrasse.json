@@ -3286,6 +3286,7 @@
     {
       "moebel": "wg4HolzzaunSenkrecht",
       "feld": [17, 19],
+      "spiegeln": true,
       "bauteil_ok": true
     },
     {
@@ -3296,6 +3297,7 @@
     {
       "moebel": "wg4HolzzaunSenkrecht",
       "feld": [17, 20],
+      "spiegeln": true,
       "bauteil_ok": true
     },
     {
@@ -3306,6 +3308,7 @@
     {
       "moebel": "wg4HolzzaunSenkrecht",
       "feld": [17, 21],
+      "spiegeln": true,
       "bauteil_ok": true
     },
     {
@@ -3316,6 +3319,7 @@
     {
       "moebel": "wg4HolzzaunSenkrecht",
       "feld": [17, 22],
+      "spiegeln": true,
       "bauteil_ok": true
     },
     {
@@ -3326,6 +3330,7 @@
     {
       "moebel": "wg4HolzzaunSenkrecht",
       "feld": [17, 23],
+      "spiegeln": true,
       "bauteil_ok": true
     },
     {

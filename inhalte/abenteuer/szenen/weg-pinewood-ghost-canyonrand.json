@@ -90,8 +90,12 @@
       "versatz": [0, 3]
     },
     {
+      "moebel": "bqParkbank",
+      "feld": [44, 14]
+    },
+    {
       "moebel": "cp8Finkenzeichen",
-      "feld": [43, 16],
+      "feld": [43, 15],
       "id": "ereignis117"
     },
     {

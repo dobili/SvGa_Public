@@ -1381,6 +1381,10 @@
       "blick": "unten",
       "stil": "laendlich",
       "zustand": "alt",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
+      "maske": ["....", "###.", "###."],
+      "sortierlinie": 55,
+      "boden_bereiche": [[46, 28, 64, 63]],
       "maske_fein": [
         "................",
         "................",
@@ -1393,12 +1397,12 @@
         "###########.....",
         "###########.....",
         "###########.....",
-        "###########....."
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": ["....", "###.", "###."],
-      "sortierlinie": 55,
-      "boden_bereiche": [[46, 28, 64, 63]]
+        "###########.....",
+        "###########.....",
+        "###########.....",
+        "###########.....",
+        "##########.....#"
+      ]
     },
     "wc14SchuppenRot": {
       "quelle": "spiel/eigene/schuppen_rot.png",
@@ -1409,6 +1413,9 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "landhaus",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
+      "maske": ["...", "###", "###", "###"],
+      "sortierlinie": 64,
       "maske_fein": [
         "............",
         "............",
@@ -1425,11 +1432,12 @@
         "###########.",
         "###########.",
         "###########.",
-        "###########."
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": ["...", "###", "###", "###"],
-      "sortierlinie": 64
+        "###########.",
+        "###########.",
+        "####....###.",
+        "............",
+        "............"
+      ]
     },
     "wc14SchuppenBlau": {
       "quelle": "spiel/eigene/schuppen_blau.png",
@@ -1440,6 +1448,9 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "landhaus",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
+      "maske": ["...", "###", "###", "###"],
+      "sortierlinie": 64,
       "maske_fein": [
         "............",
         "............",
@@ -1456,11 +1467,12 @@
         "###########.",
         "###########.",
         "###########.",
-        "###########."
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": ["...", "###", "###", "###"],
-      "sortierlinie": 64
+        "###########.",
+        "###########.",
+        "####....###.",
+        "............",
+        "............"
+      ]
     },
     "wc15GleisbogenObenRechts": {
       "quelle": "spiel/eigene/gleisbogen_oben_rechts.png",

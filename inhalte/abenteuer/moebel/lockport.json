@@ -899,6 +899,9 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "rustikal",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
+      "maske": ["...", "###", "###", "###"],
+      "sortierlinie": 62,
       "maske_fein": [
         "............",
         "............",
@@ -915,11 +918,12 @@
         "###########.",
         "###########.",
         "###########.",
-        "###########."
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": ["...", "###", "###", "###"],
-      "sortierlinie": 62
+        "###########.",
+        "####......#.",
+        "............",
+        "............",
+        "............"
+      ]
     },
     "ld14SchuppenBlau": {
       "quelle": "spiel/eigene/schuppen_blau.png",
@@ -930,6 +934,9 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "rustikal",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
+      "maske": ["...", "###", "###", "###"],
+      "sortierlinie": 64,
       "maske_fein": [
         "............",
         "............",
@@ -946,11 +953,12 @@
         "###########.",
         "###########.",
         "###########.",
-        "###########."
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": ["...", "###", "###", "###"],
-      "sortierlinie": 64
+        "###########.",
+        "###########.",
+        "####....###.",
+        "............",
+        "............"
+      ]
     },
     "ld14SchuppenBraun": {
       "quelle": "spiel/eigene/schuppen_braun.png",
@@ -961,6 +969,9 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "rustikal",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
+      "maske": ["...", "###", "###", "###"],
+      "sortierlinie": 64,
       "maske_fein": [
         "............",
         "............",
@@ -977,11 +988,12 @@
         "###########.",
         "###########.",
         "###########.",
-        "###########."
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": ["...", "###", "###", "###"],
-      "sortierlinie": 64
+        "###########.",
+        "###########.",
+        "####....###.",
+        "............",
+        "............"
+      ]
     },
     "ld14SchuppenRot": {
       "quelle": "spiel/eigene/schuppen_rot.png",
@@ -992,6 +1004,9 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "rustikal",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
+      "maske": ["...", "###", "###", "###"],
+      "sortierlinie": 64,
       "maske_fein": [
         "............",
         "............",
@@ -1008,11 +1023,12 @@
         "###########.",
         "###########.",
         "###########.",
-        "###########."
-      ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
-      "maske": ["...", "###", "###", "###"],
-      "sortierlinie": 64
+        "###########.",
+        "###########.",
+        "####....###.",
+        "............",
+        "............"
+      ]
     },
     "ld14Lastkahn": {
       "quelle": "spiel/eigene/lastkahn_lang_links.png",

@@ -21,6 +21,7 @@ from pipeline.abenteuer.katalogfeld import setze
 from pipeline.abenteuer.kollisionfein import Z, grob_aus_fein
 from pipeline.abenteuer.moebelliste import lade_moebel
 from pipeline.abenteuer.objektform import geformt
+from pipeline.abenteuer.objektzuschnitt import raster
 
 DECKEND, LEER = 255, 0
 # Typische Möbel mit Lehne oder hohem oberen Teil: Die obere Hälfte des Bildes bleibt frei.
@@ -89,8 +90,11 @@ def test_katalog_feine_masken_im_raster_und_innerhalb_der_alten():
         if fein is None:
             continue
         assert FELD_GROB not in angabe, name
-        spalten, reihen = max(1, angabe["breite"] // 16) * Z, max(1, angabe["hoehe"] // 16) * Z
-        assert len(fein) == reihen and {len(z) for z in fein} == {spalten}, name
+        # Seit 6.12.2026 zählt die angefangene Kachel mit (Türschwelle: Schuppen 48 × 72 → 5 Kachelreihen);
+        # ältere Masken enden nach den ganzen Kacheln, die fehlenden Reihen gelten als frei.
+        ganz = (max(1, angabe["breite"] // 16) * Z, max(1, angabe["hoehe"] // 16) * Z)
+        angefangen = tuple(n * Z for n in raster(angabe["breite"], angabe["hoehe"]))
+        assert (len(fein[0]), len(fein)) in {ganz, angefangen} and len({len(z) for z in fein}) == 1, name
         if FELD_HAND not in angabe:
             assert _zellen(fein) <= alte_zellen(angabe), name
 

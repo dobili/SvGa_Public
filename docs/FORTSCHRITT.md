@@ -77,6 +77,7 @@ Stand: 5.12.2026, mittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Hand d
   Brettbeispiele mit eigenem Glossarbegriff (konzeptEn). In Arbeit: Spielstil der Unterseiten in
   Chessfare allein (Helfer), Gemini-Bilder (Helfer).
 - 0.3.132 (6.12.2026): Deck bis 5 Karten (dieselbe bis 3-mal), neue Karte Refresh (250 Münzen, Antiquariat Desert Springs und Raststätte Crossroads), Kartentasche fällt weg (450 Münzen zurück), Wiedereinstieg zählt Kopie für Kopie (N2992). Kartenfächer im Hoch- und Querformat ab 5 Karten, Ambroses Kartenlehre beim ersten Spielen mit Beispielbrettern aus Buch und Werkzeugseiten, Langdruck erklärt erneut (N2993). Messlauf kartenwert.messung.ts: Elo-Steigerung bleibt.
+- 0.3.133 (6.12.2026): Die acht Kartenfunde des Autors behoben (Wasserfall, Brett auf der Banklehne, Uferecke, Zaunecken in 15 Läufen, Finkenschild als kleine Plakette, Bootsschuppen statt Hütte mit Wasser vor der Tür, Türschwelle über feine Masken mit Dauertest tuerschwelle, Schaukelstuhl neu gezeichnet; N2994). Werkzeug grosskacheln (Karten in Handyausschnitten, docs/spiel/GROSSKACHELN.md), Probelauf Maple Falls; Vorschau zeichnet Auflagen in App-Tiefe. Bots der App mit Pixelporträt, 52 von 84 (App-Chat, N2995). Nächster Schritt: Durchsicht aller übrigen Orte in 11 Paketen (6 App-Chat, 5 eigene Sitzungen), Zweige durchsicht-<paket>, Auftrag gleich für alle.
 - Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,
   Taschenlampe, Schaukelstuhl, kurzes Geländer, Fahrrad klein).
 

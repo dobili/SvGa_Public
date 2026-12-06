@@ -137,6 +137,13 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Fingerzeig spielen; oder in der Deckwahl am Reisebrett eine Karte gedrückt halten.
       Schon umgesetzt, Widerspruch genügt.
       **Antwort:** „N2993 ok“ oder was stört.
+- [ ] N2995. **Bots der Schach-App mit Pixelporträt (Schach-App):** Schon umgesetzt in 0.3.133,
+      Widerspruch genügt. Die vorgefertigten Bots zeigen in der App jetzt ihr Porträt aus dem
+      Spiel, feiner nachgezeichnet (144 × 144) und mit einem Gesichtsausdruck nach ihrer
+      Persönlichkeit. 52 von 84 sind fertig; die übrigen 32 zeigen bis dahin ihr altes Bild und
+      kommen nach. In der Sprechblase steht jetzt „Kurz vorgestellt“. Bitte prüfen: Spielen,
+      Gegner wählen, durch die Bots blättern. Sind die Bilder scharf (keine verwaschenen Pixel),
+      passt der Ausdruck zur Beschreibung, und stört der Stilmix mit den noch alten Bildern?
 - [ ] N2994. **Deine acht Kartenfunde vom 6.12. (Schach-Abenteuer):** Schon umgesetzt,
       Widerspruch genügt. Wo du sie siehst:
       (1) Wasserfall im Park von Maple Falls: Der Bach oben ist jetzt so breit wie der Fall.

@@ -146,16 +146,11 @@ def linienbefund(sperre: set[Zelle], alt: int) -> tuple[int | None, str | None]:
 
 
 def feine_maske(zellen: set[Zelle], breite: int, hoehe: int) -> list[str]:
-    """Zellen als ``maske_fein`` im Raster der Kacheln; angefangene Kacheln rechts und unten zählen mit.
-
-    Warum (Befund des Autors, 6.12.2026, Schuppen in Cedar Creek): Bis dahin fielen Zellen in einer
-    angefangenen Kachel weg; an einem Bild von 72 Pixeln Höhe sperrten die untersten 8 Pixel der Wand
-    nicht, und der Held stand mit den Füßen in der Tür (tuerschwelle.py).
-    Beispiel: {(0, 4), (1, 4)} bei 16 × 32 → ["....", "....", "....", "....", "##..", …]; bei 48 × 72
-    hat die Maske 20 Reihen (5 angefangene Kacheln).
+    """Zellen als ``maske_fein`` im Raster der Kacheln; angefangene Kacheln rechts und unten zählen mit,
+    sonst steht der Held mit den Füßen in der Tür (Befund des Autors 6.12.2026, tuerschwelle.py).
+    Beispiel: {(0, 4), (1, 4)} bei 16 × 32 → ["....", "....", "....", "....", "##..", …]; 48 × 72 → 20 Reihen.
     """
-    spalten, reihen = raster(breite, hoehe)
-    spalten, reihen = spalten * Z, reihen * Z
+    spalten, reihen = (n * Z for n in raster(breite, hoehe))
     return ["".join("#" if (x, y) in zellen else "." for x in range(spalten)) for y in range(reihen)]
 
 

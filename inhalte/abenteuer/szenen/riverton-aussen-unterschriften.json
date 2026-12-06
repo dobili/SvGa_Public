@@ -761,7 +761,7 @@
       "feld": [56, 36]
     },
     {
-      "moebel": "caKisten",
+      "moebel": "iw5KistenB",
       "feld": [50, 36]
     },
     {
@@ -777,7 +777,7 @@
       "feld": [57, 27]
     },
     {
-      "moebel": "caKisten",
+      "moebel": "iw5KistenB",
       "feld": [59, 27]
     },
     {
@@ -1268,7 +1268,7 @@
       "versatz": [4, -2]
     },
     {
-      "moebel": "rv27Bildschirmtisch",
+      "moebel": "rv14BildschirmtischAus",
       "feld": [23, 47],
       "id": "bt1"
     },
@@ -1278,17 +1278,17 @@
       "id": "bt2"
     },
     {
-      "moebel": "rv27Bildschirmtisch",
+      "moebel": "rv14BildschirmtischAus",
       "feld": [31, 47],
       "id": "bt3"
     },
     {
-      "moebel": "rv27Bildschirmtisch",
+      "moebel": "rv14BildschirmtischAus",
       "feld": [23, 50],
       "id": "bt4"
     },
     {
-      "moebel": "rv27Bildschirmtisch",
+      "moebel": "rv14BildschirmtischAus",
       "feld": [27, 50],
       "id": "bt5"
     },

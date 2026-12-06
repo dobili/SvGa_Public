@@ -71,6 +71,16 @@ describe("Schnee auf Dächern", () => {
     dachschnee(haus, BREITE, HOEHE);
     expect(pruefsumme(haus)).toBe(495197706);
   });
+
+  it("endet am Katalogfeld dach (Großkacheln Riverton 6.12.2026)", () => {
+    const ohne = probebaum([180, 60, 50]);
+    const mit = probebaum([180, 60, 50]);
+    dachschnee(ohne, BREITE, HOEHE);
+    dachschnee(mit, BREITE, HOEHE, 1);
+    expect([...mit]).not.toEqual([...ohne]);
+    const unten = BREITE * (HOEHE - 1) * 4;
+    expect(mit.slice(unten)).toEqual(ohne.slice(unten));
+  });
 });
 
 describe("Sorte und Jahreszeit", () => {

@@ -1819,6 +1819,7 @@
       "quelle": "spiel/eigene/werk_halle.png",
       "breite": 96,
       "hoehe": 96,
+      "dach": 44,
       "kollision": true,
       "art": "gebaeude",
       "blick": "unten",

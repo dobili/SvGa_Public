@@ -208,8 +208,16 @@ function haube(alt: Uint8ClampedArray, breite: number, hoehe: number, x: number)
  * Schnee auf dem Dach, an Ort und Stelle; der Rest wie `hausfarbe`. Die Haube endet in keiner
  * Spalte tiefer als in den Spalten bis DACH_GLAETTUNG daneben (sonst weiße Streifen übers Dach).
  * Beispiel: Spalte aus Umriss, 5 roten Ziegeln, dunkler Traufe, Wand → Umriss, 5 Schnee, Traufe, Wand.
+ * `dach` (Katalogfeld, in Zeilen dieses Bilds): Schnee in jeder Spalte genau bis dorthin, ohne die
+ * Suche nach der dunklen Linie. Warum (Großkacheln Riverton 6.12.2026): Ohne dunkle Linie unter dem
+ * Dach lief der Schnee über die Fassade, auf dunklen Schindeln endete er in weißen Streifen.
  */
-export function dachschnee(daten: Uint8ClampedArray, breite: number, hoehe: number): void {
+export function dachschnee(
+  daten: Uint8ClampedArray,
+  breite: number,
+  hoehe: number,
+  dach?: number,
+): void {
   const alt = Uint8ClampedArray.from(daten);
   for (let i = 0; i < daten.length; i += KANAELE) {
     if ((alt[i + 3] ?? 0) === 0) continue;
@@ -222,7 +230,8 @@ export function dachschnee(daten: Uint8ClampedArray, breite: number, hoehe: numb
   const hauben = Array.from({ length: breite }, (_, x) => haube(alt, breite, hoehe, x));
   hauben.forEach(([anfang, eigenesEnde], x) => {
     const nachbarn = hauben.slice(Math.max(0, x - DACH_GLAETTUNG), x + DACH_GLAETTUNG + 1);
-    const ende = Math.min(eigenesEnde, ...nachbarn.filter(([a, e]) => a < e).map(([, e]) => e));
+    const ende =
+      dach ?? Math.min(eigenesEnde, ...nachbarn.filter(([a, e]) => a < e).map(([, e]) => e));
     for (let y = anfang; y < ende; y++) {
       const i = (y * breite + x) * KANAELE;
       [daten[i], daten[i + 1], daten[i + 2]] = schneeton(

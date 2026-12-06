@@ -80,9 +80,10 @@ export function faerbeDaten(
   d: Uint8ClampedArray,
   breite: number,
   hoehe: number,
+  dach?: number,
 ): void {
   if (zeit === "winter") {
-    if (sorte_ === "haus") dachschnee(d, breite, hoehe);
+    if (sorte_ === "haus") dachschnee(d, breite, hoehe, dach);
     else faerbeMoebelDaten(d, breite, hoehe);
     return;
   }
@@ -108,6 +109,8 @@ export function jahreszeitDer(karte: object): Jahreszeit | null {
 export interface Texturteil {
   readonly rahmen: readonly [number, number, number, number] | null;
   readonly sorte: Sorte;
+  /** Katalogfeld `dach` in Zeilen der Textur (winter.ts, dachschnee); fehlt meist. */
+  readonly dach?: number;
 }
 
 /** Die Teilchen der Karte: Schnee im Winter mit Schnee, sonst die eigenen (T8) oder keine. */
@@ -148,7 +151,7 @@ export function faerbeJahreszeitlich(
     for (const teil of liste) {
       const [x, y, breite, hoehe] = teil.rahmen ?? [0, 0, leinwand.width, leinwand.height];
       const bild = malen.getImageData(x, y, breite, hoehe);
-      if (zeit) faerbeDaten(teil.sorte, zeit, bild.data, breite, hoehe);
+      if (zeit) faerbeDaten(teil.sorte, zeit, bild.data, breite, hoehe, teil.dach);
       toeneWasserDaten(bild.data, wasserton, zeit === "winter");
       malen.putImageData(bild, x, y);
     }

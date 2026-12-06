@@ -54,6 +54,8 @@ export interface Moebelangabe {
   readonly jeOrt?: Readonly<Record<string, Bogenlage>>;
   /** Art im Katalog („stuhl“, „bank“, …); Sitzmöbel erkennt sitzplatz.ts daran. */
   readonly art?: string;
+  /** Schnee im Winter höchstens bis zu dieser Bildzeile in Spielpixeln (winter.ts, dachschnee). */
+  readonly dach?: number;
   /** Lichtquelle im Dunkeln (lichtquellen.ts): true markiert, false nimmt aus (ausgeschaltete Lampe). */
   readonly leuchtet?: boolean;
   /** Wo im Bild das Licht sitzt, in Pixeln ab links oben (lichtquellen.ts); sonst die Mitte. */
@@ -238,8 +240,9 @@ export function teileJeTextur(
   for (const m of moebel) {
     const liste = karte.get(m.schluessel) ?? [];
     const rahmen = m.rahmen ?? null;
+    const dach = m.angabe.dach === undefined ? {} : { dach: m.angabe.dach * feinheit(m.angabe) };
     if (!liste.some((t) => t.rahmen === rahmen))
-      liste.push({ rahmen, sorte: sorte(m.name, m.angabe.art) });
+      liste.push({ rahmen, sorte: sorte(m.name, m.angabe.art), ...dach });
     karte.set(m.schluessel, liste);
   }
   return karte;

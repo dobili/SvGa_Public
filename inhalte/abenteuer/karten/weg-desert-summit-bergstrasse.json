@@ -16364,7 +16364,7 @@
      "id": 32,
      "name": "wds6LeitplankeL8",
      "type": "moebel",
-     "x": 240,
+     "x": 248,
      "y": 1552,
      "width": 128,
      "height": 16,
@@ -16387,7 +16387,7 @@
      "id": 33,
      "name": "wds6LeitplankeL8",
      "type": "moebel",
-     "x": 368,
+     "x": 376,
      "y": 1552,
      "width": 128,
      "height": 16,
@@ -16410,7 +16410,7 @@
      "id": 34,
      "name": "wds6LeitplankeL5",
      "type": "moebel",
-     "x": 496,
+     "x": 504,
      "y": 1552,
      "width": 80,
      "height": 16,
@@ -16454,19 +16454,19 @@
     },
     {
      "id": 36,
-     "name": "wds6LeitplankeQ3",
+     "name": "wds6LeitplankeQ4",
      "type": "moebel",
      "x": 576,
      "y": 1504,
      "width": 16,
-     "height": 48,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1544
+       "value": 1560
       },
       {
        "name": "kollision",
@@ -16548,8 +16548,8 @@
      "id": 40,
      "name": "wds6LeitplankeQ3",
      "type": "moebel",
-     "x": 48,
-     "y": 1024,
+     "x": 54,
+     "y": 1030,
      "width": 16,
      "height": 48,
      "rotation": 0,
@@ -16558,7 +16558,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1064
+       "value": 1070
       },
       {
        "name": "kollision",
@@ -16594,7 +16594,7 @@
      "id": 42,
      "name": "wds6LeitplankeL6",
      "type": "moebel",
-     "x": 240,
+     "x": 248,
      "y": 592,
      "width": 96,
      "height": 16,
@@ -16638,19 +16638,19 @@
     },
     {
      "id": 44,
-     "name": "wds6LeitplankeQ3",
+     "name": "wds6LeitplankeQ4",
      "type": "moebel",
      "x": 336,
      "y": 544,
      "width": 16,
-     "height": 48,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 584
+       "value": 600
       },
       {
        "name": "kollision",

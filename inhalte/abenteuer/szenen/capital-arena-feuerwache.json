@@ -139,10 +139,6 @@
       "feld": [6, 8]
     },
     {
-      "moebel": "mf13SpindeGrau",
-      "feld": [6, 2]
-    },
-    {
       "moebel": "ds20RolltorInnen",
       "feld": [8, 11],
       "an_wand": true

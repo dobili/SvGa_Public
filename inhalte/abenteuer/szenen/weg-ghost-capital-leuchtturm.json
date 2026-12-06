@@ -219,24 +219,24 @@
     },
     {
       "moebel": "ntKiefer",
-      "feld": [104, 17],
+      "feld": [104, 22],
       "versatz": [12, 7]
     },
     {
       "moebel": "ntFichte",
-      "feld": [114, 18],
+      "feld": [114, 21],
       "versatz": [11, 10],
       "spiegeln": true
     },
     {
       "moebel": "gc7Kiefer",
-      "feld": [110, 19],
+      "feld": [110, 21],
       "versatz": [13, 11],
       "spiegeln": true
     },
     {
       "moebel": "ntFichteGross",
-      "feld": [107, 16],
+      "feld": [107, 21],
       "versatz": [0, 13],
       "spiegeln": true
     },
@@ -253,13 +253,13 @@
     },
     {
       "moebel": "ntKiefer",
-      "feld": [112, 18],
+      "feld": [112, 23],
       "versatz": [3, 1],
       "spiegeln": true
     },
     {
       "moebel": "ntFichteGross",
-      "feld": [102, 17],
+      "feld": [103, 22],
       "versatz": [9, 2],
       "spiegeln": true
     },
@@ -276,13 +276,13 @@
     },
     {
       "moebel": "ntFichte",
-      "feld": [118, 19],
+      "feld": [118, 22],
       "versatz": [2, 5],
       "spiegeln": true
     },
     {
       "moebel": "ntFichteGross",
-      "feld": [123, 17],
+      "feld": [122, 22],
       "versatz": [7, 6]
     },
     {
@@ -292,7 +292,7 @@
     },
     {
       "moebel": "gc7KieferB",
-      "feld": [116, 20],
+      "feld": [116, 22],
       "versatz": [4, 7],
       "spiegeln": true
     },
@@ -313,23 +313,23 @@
     },
     {
       "moebel": "ntFichte",
-      "feld": [100, 19],
+      "feld": [100, 21],
       "versatz": [7, 10],
       "spiegeln": true
     },
     {
       "moebel": "ntKiefer",
-      "feld": [105, 18],
+      "feld": [106, 21],
       "versatz": [13, 10]
     },
     {
       "moebel": "ntFichteGross",
-      "feld": [125, 17],
+      "feld": [126, 21],
       "versatz": [2, 11]
     },
     {
       "moebel": "ntFichte",
-      "feld": [120, 19],
+      "feld": [120, 21],
       "versatz": [2, 11]
     },
     {
@@ -344,19 +344,19 @@
     },
     {
       "moebel": "ntFichte",
-      "feld": [104, 19],
+      "feld": [104, 21],
       "versatz": [10, 15],
       "spiegeln": true
     },
     {
       "moebel": "gc7Kiefer",
-      "feld": [110, 21],
+      "feld": [110, 22],
       "versatz": [2, 1],
       "spiegeln": true
     },
     {
       "moebel": "ntFichte",
-      "feld": [122, 20],
+      "feld": [121, 24],
       "versatz": [14, 2],
       "spiegeln": true
     },
@@ -367,7 +367,7 @@
     },
     {
       "moebel": "ntKiefer",
-      "feld": [114, 19],
+      "feld": [114, 22],
       "versatz": [2, 4]
     },
     {
@@ -378,12 +378,12 @@
     },
     {
       "moebel": "ntFichte",
-      "feld": [137, 20],
+      "feld": [137, 22],
       "versatz": [10, 6]
     },
     {
       "moebel": "ntFichte",
-      "feld": [102, 20],
+      "feld": [102, 22],
       "versatz": [2, 6]
     },
     {
@@ -393,13 +393,13 @@
     },
     {
       "moebel": "gc7KieferB",
-      "feld": [118, 21],
+      "feld": [118, 22],
       "versatz": [12, 7],
       "spiegeln": true
     },
     {
       "moebel": "ntFichteGross",
-      "feld": [87, 18],
+      "feld": [87, 20],
       "versatz": [15, 8]
     },
     {
@@ -415,12 +415,12 @@
     },
     {
       "moebel": "ntFichte",
-      "feld": [134, 20],
+      "feld": [134, 21],
       "versatz": [6, 9]
     },
     {
       "moebel": "ntKiefer",
-      "feld": [107, 19],
+      "feld": [107, 21],
       "versatz": [2, 10],
       "spiegeln": true
     },
@@ -443,7 +443,7 @@
     },
     {
       "moebel": "ntKiefer",
-      "feld": [126, 19],
+      "feld": [125, 21],
       "versatz": [5, 13],
       "spiegeln": true
     },
@@ -471,14 +471,9 @@
     },
     {
       "moebel": "ntFichte",
-      "feld": [116, 20],
+      "feld": [116, 22],
       "versatz": [14, 15],
       "spiegeln": true
-    },
-    {
-      "moebel": "ntFichteGross",
-      "feld": [123, 18],
-      "versatz": [10, 15]
     },
     {
       "moebel": "ntFarn",
@@ -533,13 +528,8 @@
       "spiegeln": true
     },
     {
-      "moebel": "ntFichte",
-      "feld": [104, 21],
-      "versatz": [14, 6]
-    },
-    {
       "moebel": "ntKiefer",
-      "feld": [121, 20],
+      "feld": [121, 22],
       "versatz": [3, 6],
       "spiegeln": true
     },
@@ -556,7 +546,7 @@
     },
     {
       "moebel": "ntKiefer",
-      "feld": [96, 20],
+      "feld": [96, 22],
       "versatz": [6, 7],
       "spiegeln": true
     },
@@ -593,7 +583,7 @@
     },
     {
       "moebel": "ntKiefer",
-      "feld": [118, 20],
+      "feld": [118, 23],
       "versatz": [4, 8]
     },
     {
@@ -665,7 +655,7 @@
     },
     {
       "moebel": "ntKiefer",
-      "feld": [132, 20],
+      "feld": [132, 21],
       "versatz": [14, 11]
     },
     {
@@ -681,7 +671,7 @@
     },
     {
       "moebel": "ntKiefer",
-      "feld": [114, 20],
+      "feld": [114, 21],
       "versatz": [1, 13]
     },
     {
@@ -696,7 +686,7 @@
     },
     {
       "moebel": "ntKiefer",
-      "feld": [110, 20],
+      "feld": [110, 21],
       "versatz": [14, 13],
       "spiegeln": true
     },
@@ -707,7 +697,7 @@
     },
     {
       "moebel": "ntKiefer",
-      "feld": [107, 20],
+      "feld": [107, 23],
       "versatz": [8, 13]
     },
     {
@@ -744,7 +734,7 @@
     },
     {
       "moebel": "ntKiefer",
-      "feld": [102, 20],
+      "feld": [103, 21],
       "versatz": [3, 15]
     },
     {
@@ -781,7 +771,7 @@
     },
     {
       "moebel": "ntKiefer",
-      "feld": [115, 21],
+      "feld": [115, 23],
       "versatz": [15, 3]
     },
     {
@@ -819,7 +809,7 @@
     },
     {
       "moebel": "ntKiefer",
-      "feld": [112, 21],
+      "feld": [113, 22],
       "versatz": [6, 4],
       "spiegeln": true
     },
@@ -867,7 +857,7 @@
     },
     {
       "moebel": "ntKiefer",
-      "feld": [131, 21],
+      "feld": [131, 23],
       "versatz": [10, 7],
       "spiegeln": true
     },
@@ -938,12 +928,6 @@
       "moebel": "gc7Kiefer",
       "feld": [26, 23],
       "versatz": [3, 11],
-      "spiegeln": true
-    },
-    {
-      "moebel": "ntFichteGross",
-      "feld": [121, 20],
-      "versatz": [10, 11],
       "spiegeln": true
     },
     {
@@ -1028,7 +1012,7 @@
     },
     {
       "moebel": "ntFichteGross",
-      "feld": [114, 21],
+      "feld": [114, 22],
       "versatz": [9, 0]
     },
     {

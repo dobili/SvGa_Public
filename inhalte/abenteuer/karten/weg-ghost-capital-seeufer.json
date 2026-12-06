@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 507,
+ "nextobjectid": 492,
  "layers": [
   {
    "id": 1,
@@ -15393,67 +15393,6 @@
     },
     {
      "id": 76,
-     "name": "ntKiefer",
-     "type": "moebel",
-     "x": 2235,
-     "y": 230,
-     "width": 48,
-     "height": 80,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 302
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 77,
-     "name": "ntKiefer",
-     "type": "moebel",
-     "x": 2261,
-     "y": 235,
-     "width": 48,
-     "height": 80,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 307
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": ".../.../.../.../.#."
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/....####..../....####...."
-      }
-     ]
-    },
-    {
-     "id": 78,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 380,
@@ -15491,45 +15430,7 @@
      ]
     },
     {
-     "id": 79,
-     "name": "ntFichteGross",
-     "type": "moebel",
-     "x": 157,
-     "y": 229,
-     "width": 48,
-     "height": 96,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 317
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": ".../.../.../.../.../.#."
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/.....##...../.....##....."
-      }
-     ]
-    },
-    {
-     "id": 80,
+     "id": 77,
      "name": "ntFichte",
      "type": "moebel",
      "x": 424,
@@ -15567,30 +15468,7 @@
      ]
     },
     {
-     "id": 81,
-     "name": "ntKiefer",
-     "type": "moebel",
-     "x": 2292,
-     "y": 247,
-     "width": 48,
-     "height": 80,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 319
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 82,
+     "id": 78,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2090,
@@ -15613,7 +15491,7 @@
      ]
     },
     {
-     "id": 83,
+     "id": 79,
      "name": "ntFarn",
      "type": "moebel",
      "x": 150,
@@ -15636,7 +15514,7 @@
      ]
     },
     {
-     "id": 84,
+     "id": 80,
      "name": "ntFichte",
      "type": "moebel",
      "x": 327,
@@ -15674,45 +15552,7 @@
      ]
     },
     {
-     "id": 85,
-     "name": "ntFichte",
-     "type": "moebel",
-     "x": 2180,
-     "y": 264,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 320
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "../../../##"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
-      }
-     ]
-    },
-    {
-     "id": 86,
+     "id": 81,
      "name": "ntFarn",
      "type": "moebel",
      "x": 399,
@@ -15735,106 +15575,7 @@
      ]
     },
     {
-     "id": 87,
-     "name": "ntFichteGross",
-     "type": "moebel",
-     "x": 2210,
-     "y": 238,
-     "width": 48,
-     "height": 96,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 326
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 88,
-     "name": "ntFichte",
-     "type": "moebel",
-     "x": 2257,
-     "y": 270,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 326
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "../../../##"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
-      }
-     ]
-    },
-    {
-     "id": 89,
-     "name": "ntFichte",
-     "type": "moebel",
-     "x": 2353,
-     "y": 271,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 327
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "../../../##"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
-      }
-     ]
-    },
-    {
-     "id": 90,
+     "id": 82,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 2114,
@@ -15857,45 +15598,7 @@
      ]
     },
     {
-     "id": 91,
-     "name": "ntFichteGross",
-     "type": "moebel",
-     "x": 229,
-     "y": 242,
-     "width": 48,
-     "height": 96,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 330
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": ".../.../.../.../.../.#."
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/.....##...../.....##....."
-      }
-     ]
-    },
-    {
-     "id": 92,
+     "id": 83,
      "name": "ntSaemling",
      "type": "moebel",
      "x": 2241,
@@ -15918,7 +15621,7 @@
      ]
     },
     {
-     "id": 93,
+     "id": 84,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 362,
@@ -15941,7 +15644,7 @@
      ]
     },
     {
-     "id": 94,
+     "id": 85,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 141,
@@ -15979,7 +15682,7 @@
      ]
     },
     {
-     "id": 95,
+     "id": 86,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 2061,
@@ -16002,7 +15705,7 @@
      ]
     },
     {
-     "id": 96,
+     "id": 87,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 199,
@@ -16040,30 +15743,7 @@
      ]
     },
     {
-     "id": 97,
-     "name": "ntFichte",
-     "type": "moebel",
-     "x": 2196,
-     "y": 279,
-     "width": 32,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 335
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 98,
+     "id": 88,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2158,
@@ -16086,7 +15766,7 @@
      ]
     },
     {
-     "id": 99,
+     "id": 89,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 412,
@@ -16124,7 +15804,7 @@
      ]
     },
     {
-     "id": 100,
+     "id": 90,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2316,
@@ -16162,7 +15842,7 @@
      ]
     },
     {
-     "id": 101,
+     "id": 91,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 176,
@@ -16185,7 +15865,7 @@
      ]
     },
     {
-     "id": 102,
+     "id": 92,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 40,
@@ -16223,30 +15903,7 @@
      ]
     },
     {
-     "id": 103,
-     "name": "ntKiefer",
-     "type": "moebel",
-     "x": 2266,
-     "y": 269,
-     "width": 48,
-     "height": 80,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 341
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 104,
+     "id": 93,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 332,
@@ -16269,7 +15926,7 @@
      ]
     },
     {
-     "id": 105,
+     "id": 94,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 2364,
@@ -16292,7 +15949,7 @@
      ]
     },
     {
-     "id": 106,
+     "id": 95,
      "name": "ntFarn",
      "type": "moebel",
      "x": 2076,
@@ -16315,7 +15972,7 @@
      ]
     },
     {
-     "id": 107,
+     "id": 96,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 384,
@@ -16338,7 +15995,7 @@
      ]
     },
     {
-     "id": 108,
+     "id": 97,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 104,
@@ -16361,7 +16018,7 @@
      ]
     },
     {
-     "id": 109,
+     "id": 98,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 225,
@@ -16384,7 +16041,7 @@
      ]
     },
     {
-     "id": 110,
+     "id": 99,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 290,
@@ -16422,7 +16079,7 @@
      ]
     },
     {
-     "id": 111,
+     "id": 100,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 309,
@@ -16445,7 +16102,7 @@
      ]
     },
     {
-     "id": 112,
+     "id": 101,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 651,
@@ -16483,7 +16140,7 @@
      ]
     },
     {
-     "id": 113,
+     "id": 102,
      "name": "ntFichte",
      "type": "moebel",
      "x": 698,
@@ -16521,7 +16178,7 @@
      ]
     },
     {
-     "id": 114,
+     "id": 103,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 11,
@@ -16544,7 +16201,7 @@
      ]
     },
     {
-     "id": 115,
+     "id": 104,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2234,
@@ -16582,7 +16239,7 @@
      ]
     },
     {
-     "id": 116,
+     "id": 105,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2091,
@@ -16605,7 +16262,7 @@
      ]
     },
     {
-     "id": 117,
+     "id": 106,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2027,
@@ -16643,7 +16300,7 @@
      ]
     },
     {
-     "id": 118,
+     "id": 107,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 86,
@@ -16681,7 +16338,7 @@
      ]
     },
     {
-     "id": 119,
+     "id": 108,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 236,
@@ -16719,7 +16376,7 @@
      ]
     },
     {
-     "id": 120,
+     "id": 109,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 2333,
@@ -16742,7 +16399,7 @@
      ]
     },
     {
-     "id": 121,
+     "id": 110,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1846,
@@ -16780,7 +16437,7 @@
      ]
     },
     {
-     "id": 122,
+     "id": 111,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 2052,
@@ -16803,30 +16460,7 @@
      ]
     },
     {
-     "id": 123,
-     "name": "ntFichteGross",
-     "type": "moebel",
-     "x": 2129,
-     "y": 265,
-     "width": 48,
-     "height": 96,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 353
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 124,
+     "id": 112,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 503,
@@ -16864,7 +16498,7 @@
      ]
     },
     {
-     "id": 125,
+     "id": 113,
      "name": "ntSaemling",
      "type": "moebel",
      "x": 2083,
@@ -16887,7 +16521,7 @@
      ]
     },
     {
-     "id": 126,
+     "id": 114,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 546,
@@ -16910,7 +16544,7 @@
      ]
     },
     {
-     "id": 127,
+     "id": 115,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 640,
@@ -16933,7 +16567,7 @@
      ]
     },
     {
-     "id": 128,
+     "id": 116,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 2151,
@@ -16971,7 +16605,7 @@
      ]
     },
     {
-     "id": 129,
+     "id": 117,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 479,
@@ -16994,7 +16628,7 @@
      ]
     },
     {
-     "id": 130,
+     "id": 118,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 136,
@@ -17032,53 +16666,7 @@
      ]
     },
     {
-     "id": 131,
-     "name": "ntFichteGross",
-     "type": "moebel",
-     "x": 1787,
-     "y": 269,
-     "width": 48,
-     "height": 96,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 357
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 132,
-     "name": "ntFichteGross",
-     "type": "moebel",
-     "x": 2250,
-     "y": 269,
-     "width": 48,
-     "height": 96,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 357
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 133,
+     "id": 119,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 2349,
@@ -17116,7 +16704,7 @@
      ]
     },
     {
-     "id": 134,
+     "id": 120,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 196,
@@ -17139,7 +16727,7 @@
      ]
     },
     {
-     "id": 135,
+     "id": 121,
      "name": "ntFarn",
      "type": "moebel",
      "x": 1832,
@@ -17162,7 +16750,7 @@
      ]
     },
     {
-     "id": 136,
+     "id": 122,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 169,
@@ -17185,7 +16773,7 @@
      ]
     },
     {
-     "id": 137,
+     "id": 123,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 1986,
@@ -17208,7 +16796,7 @@
      ]
     },
     {
-     "id": 138,
+     "id": 124,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 313,
@@ -17246,7 +16834,7 @@
      ]
     },
     {
-     "id": 139,
+     "id": 125,
      "name": "ntFichte",
      "type": "moebel",
      "x": 372,
@@ -17269,7 +16857,7 @@
      ]
     },
     {
-     "id": 140,
+     "id": 126,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 285,
@@ -17307,7 +16895,7 @@
      ]
     },
     {
-     "id": 141,
+     "id": 127,
      "name": "ntFichte",
      "type": "moebel",
      "x": 627,
@@ -17330,7 +16918,7 @@
      ]
     },
     {
-     "id": 142,
+     "id": 128,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 2180,
@@ -17368,7 +16956,7 @@
      ]
     },
     {
-     "id": 143,
+     "id": 129,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 390,
@@ -17391,7 +16979,7 @@
      ]
     },
     {
-     "id": 144,
+     "id": 130,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 2104,
@@ -17414,7 +17002,7 @@
      ]
     },
     {
-     "id": 145,
+     "id": 131,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 423,
@@ -17437,7 +17025,7 @@
      ]
     },
     {
-     "id": 146,
+     "id": 132,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 2291,
@@ -17475,7 +17063,7 @@
      ]
     },
     {
-     "id": 147,
+     "id": 133,
      "name": "ntFichte",
      "type": "moebel",
      "x": 39,
@@ -17498,7 +17086,7 @@
      ]
     },
     {
-     "id": 148,
+     "id": 134,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 577,
@@ -17521,7 +17109,7 @@
      ]
     },
     {
-     "id": 149,
+     "id": 135,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 97,
@@ -17559,7 +17147,7 @@
      ]
     },
     {
-     "id": 150,
+     "id": 136,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 218,
@@ -17597,7 +17185,7 @@
      ]
     },
     {
-     "id": 151,
+     "id": 137,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 349,
@@ -17620,7 +17208,7 @@
      ]
     },
     {
-     "id": 152,
+     "id": 138,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 1882,
@@ -17643,7 +17231,7 @@
      ]
     },
     {
-     "id": 153,
+     "id": 139,
      "name": "ntFichte",
      "type": "moebel",
      "x": 522,
@@ -17666,7 +17254,7 @@
      ]
     },
     {
-     "id": 154,
+     "id": 140,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2211,
@@ -17704,7 +17292,7 @@
      ]
     },
     {
-     "id": 155,
+     "id": 141,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1152,
@@ -17742,7 +17330,7 @@
      ]
     },
     {
-     "id": 156,
+     "id": 142,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 723,
@@ -17780,7 +17368,7 @@
      ]
     },
     {
-     "id": 157,
+     "id": 143,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 654,
@@ -17803,7 +17391,7 @@
      ]
     },
     {
-     "id": 158,
+     "id": 144,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 257,
@@ -17841,45 +17429,7 @@
      ]
     },
     {
-     "id": 159,
-     "name": "ntFichteGross",
-     "type": "moebel",
-     "x": 1813,
-     "y": 279,
-     "width": 48,
-     "height": 96,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 367
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": ".../.../.../.../.../.#."
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/.....##...../.....##....."
-      }
-     ]
-    },
-    {
-     "id": 160,
+     "id": 145,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 2009,
@@ -17902,7 +17452,7 @@
      ]
     },
     {
-     "id": 161,
+     "id": 146,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 2027,
@@ -17925,7 +17475,7 @@
      ]
     },
     {
-     "id": 162,
+     "id": 147,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 450,
@@ -17948,7 +17498,7 @@
      ]
     },
     {
-     "id": 163,
+     "id": 148,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 1108,
@@ -17986,7 +17536,7 @@
      ]
     },
     {
-     "id": 164,
+     "id": 149,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 1259,
@@ -18009,7 +17559,7 @@
      ]
     },
     {
-     "id": 165,
+     "id": 150,
      "name": "ntFarn",
      "type": "moebel",
      "x": 1089,
@@ -18032,7 +17582,7 @@
      ]
     },
     {
-     "id": 166,
+     "id": 151,
      "name": "ntFarn",
      "type": "moebel",
      "x": 2225,
@@ -18055,7 +17605,7 @@
      ]
     },
     {
-     "id": 167,
+     "id": 152,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 2273,
@@ -18093,7 +17643,7 @@
      ]
     },
     {
-     "id": 168,
+     "id": 153,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 2256,
@@ -18116,7 +17666,7 @@
      ]
     },
     {
-     "id": 169,
+     "id": 154,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1850,
@@ -18139,7 +17689,7 @@
      ]
     },
     {
-     "id": 170,
+     "id": 155,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 1703,
@@ -18162,7 +17712,7 @@
      ]
     },
     {
-     "id": 171,
+     "id": 156,
      "name": "ntFichte",
      "type": "moebel",
      "x": 495,
@@ -18185,7 +17735,7 @@
      ]
     },
     {
-     "id": 172,
+     "id": 157,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 1840,
@@ -18208,7 +17758,7 @@
      ]
     },
     {
-     "id": 173,
+     "id": 158,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 1732,
@@ -18231,7 +17781,7 @@
      ]
     },
     {
-     "id": 174,
+     "id": 159,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 543,
@@ -18254,7 +17804,7 @@
      ]
     },
     {
-     "id": 175,
+     "id": 160,
      "name": "ntFichte",
      "type": "moebel",
      "x": 68,
@@ -18277,7 +17827,7 @@
      ]
     },
     {
-     "id": 176,
+     "id": 161,
      "name": "ntFarn",
      "type": "moebel",
      "x": 1692,
@@ -18300,7 +17850,7 @@
      ]
     },
     {
-     "id": 177,
+     "id": 162,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1172,
@@ -18323,7 +17873,7 @@
      ]
     },
     {
-     "id": 178,
+     "id": 163,
      "name": "ntSaemling",
      "type": "moebel",
      "x": 486,
@@ -18346,7 +17896,7 @@
      ]
     },
     {
-     "id": 179,
+     "id": 164,
      "name": "ntFichte",
      "type": "moebel",
      "x": 412,
@@ -18369,7 +17919,7 @@
      ]
     },
     {
-     "id": 180,
+     "id": 165,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 684,
@@ -18407,7 +17957,7 @@
      ]
     },
     {
-     "id": 181,
+     "id": 166,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 270,
@@ -18430,7 +17980,7 @@
      ]
     },
     {
-     "id": 182,
+     "id": 167,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2091,
@@ -18468,7 +18018,7 @@
      ]
     },
     {
-     "id": 183,
+     "id": 168,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 1772,
@@ -18506,7 +18056,7 @@
      ]
     },
     {
-     "id": 184,
+     "id": 169,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 365,
@@ -18544,7 +18094,7 @@
      ]
     },
     {
-     "id": 185,
+     "id": 170,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1062,
@@ -18582,7 +18132,7 @@
      ]
     },
     {
-     "id": 186,
+     "id": 171,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 1658,
@@ -18605,7 +18155,7 @@
      ]
     },
     {
-     "id": 187,
+     "id": 172,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 1577,
@@ -18628,7 +18178,7 @@
      ]
     },
     {
-     "id": 188,
+     "id": 173,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 200,
@@ -18651,7 +18201,7 @@
      ]
     },
     {
-     "id": 189,
+     "id": 174,
      "name": "ntFichte",
      "type": "moebel",
      "x": 128,
@@ -18674,7 +18224,7 @@
      ]
     },
     {
-     "id": 190,
+     "id": 175,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 1088,
@@ -18697,7 +18247,7 @@
      ]
     },
     {
-     "id": 191,
+     "id": 176,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 633,
@@ -18735,7 +18285,7 @@
      ]
     },
     {
-     "id": 192,
+     "id": 177,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 153,
@@ -18758,7 +18308,7 @@
      ]
     },
     {
-     "id": 193,
+     "id": 178,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 1930,
@@ -18796,7 +18346,7 @@
      ]
     },
     {
-     "id": 194,
+     "id": 179,
      "name": "ntFarn",
      "type": "moebel",
      "x": 255,
@@ -18819,7 +18369,7 @@
      ]
     },
     {
-     "id": 195,
+     "id": 180,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1497,
@@ -18857,7 +18407,7 @@
      ]
     },
     {
-     "id": 196,
+     "id": 181,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1821,
@@ -18880,7 +18430,7 @@
      ]
     },
     {
-     "id": 197,
+     "id": 182,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 2175,
@@ -18918,7 +18468,7 @@
      ]
     },
     {
-     "id": 198,
+     "id": 183,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 1636,
@@ -18941,7 +18491,7 @@
      ]
     },
     {
-     "id": 199,
+     "id": 184,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1687,
@@ -18979,7 +18529,7 @@
      ]
     },
     {
-     "id": 200,
+     "id": 185,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 1199,
@@ -19002,7 +18552,7 @@
      ]
     },
     {
-     "id": 201,
+     "id": 186,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2128,
@@ -19025,7 +18575,7 @@
      ]
     },
     {
-     "id": 202,
+     "id": 187,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 2250,
@@ -19048,7 +18598,7 @@
      ]
     },
     {
-     "id": 203,
+     "id": 188,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 546,
@@ -19086,7 +18636,7 @@
      ]
     },
     {
-     "id": 204,
+     "id": 189,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 319,
@@ -19109,7 +18659,7 @@
      ]
     },
     {
-     "id": 205,
+     "id": 190,
      "name": "ntFichte",
      "type": "moebel",
      "x": 18,
@@ -19132,7 +18682,7 @@
      ]
     },
     {
-     "id": 206,
+     "id": 191,
      "name": "ntFarn",
      "type": "moebel",
      "x": 1944,
@@ -19155,7 +18705,7 @@
      ]
     },
     {
-     "id": 207,
+     "id": 192,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 522,
@@ -19178,7 +18728,7 @@
      ]
     },
     {
-     "id": 208,
+     "id": 193,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 2320,
@@ -19201,7 +18751,7 @@
      ]
     },
     {
-     "id": 209,
+     "id": 194,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 1131,
@@ -19239,7 +18789,7 @@
      ]
     },
     {
-     "id": 210,
+     "id": 195,
      "name": "ntFarn",
      "type": "moebel",
      "x": 112,
@@ -19262,7 +18812,7 @@
      ]
     },
     {
-     "id": 211,
+     "id": 196,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 570,
@@ -19285,7 +18835,7 @@
      ]
     },
     {
-     "id": 212,
+     "id": 197,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 606,
@@ -19323,7 +18873,7 @@
      ]
     },
     {
-     "id": 213,
+     "id": 198,
      "name": "ntFarn",
      "type": "moebel",
      "x": 1221,
@@ -19346,7 +18896,7 @@
      ]
     },
     {
-     "id": 214,
+     "id": 199,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 227,
@@ -19369,7 +18919,7 @@
      ]
     },
     {
-     "id": 215,
+     "id": 200,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1520,
@@ -19392,7 +18942,7 @@
      ]
     },
     {
-     "id": 216,
+     "id": 201,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 1398,
@@ -19415,7 +18965,7 @@
      ]
     },
     {
-     "id": 217,
+     "id": 202,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1994,
@@ -19453,7 +19003,7 @@
      ]
     },
     {
-     "id": 218,
+     "id": 203,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 731,
@@ -19491,7 +19041,7 @@
      ]
     },
     {
-     "id": 219,
+     "id": 204,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 443,
@@ -19514,7 +19064,7 @@
      ]
     },
     {
-     "id": 220,
+     "id": 205,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1971,
@@ -19537,7 +19087,7 @@
      ]
     },
     {
-     "id": 221,
+     "id": 206,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1254,
@@ -19560,7 +19110,7 @@
      ]
     },
     {
-     "id": 222,
+     "id": 207,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 1452,
@@ -19598,7 +19148,7 @@
      ]
     },
     {
-     "id": 223,
+     "id": 208,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 458,
@@ -19621,7 +19171,7 @@
      ]
     },
     {
-     "id": 224,
+     "id": 209,
      "name": "ntSaemling",
      "type": "moebel",
      "x": 221,
@@ -19644,7 +19194,7 @@
      ]
     },
     {
-     "id": 225,
+     "id": 210,
      "name": "ntFarn",
      "type": "moebel",
      "x": 1981,
@@ -19667,7 +19217,7 @@
      ]
     },
     {
-     "id": 226,
+     "id": 211,
      "name": "ntFarn",
      "type": "moebel",
      "x": 1703,
@@ -19690,7 +19240,7 @@
      ]
     },
     {
-     "id": 227,
+     "id": 212,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1422,
@@ -19728,7 +19278,7 @@
      ]
     },
     {
-     "id": 228,
+     "id": 213,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 2039,
@@ -19766,7 +19316,7 @@
      ]
     },
     {
-     "id": 229,
+     "id": 214,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1885,
@@ -19804,7 +19354,7 @@
      ]
     },
     {
-     "id": 230,
+     "id": 215,
      "name": "ntFarn",
      "type": "moebel",
      "x": 1477,
@@ -19827,7 +19377,7 @@
      ]
     },
     {
-     "id": 231,
+     "id": 216,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2214,
@@ -19850,7 +19400,7 @@
      ]
     },
     {
-     "id": 232,
+     "id": 217,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 1279,
@@ -19873,7 +19423,7 @@
      ]
     },
     {
-     "id": 233,
+     "id": 218,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 279,
@@ -19896,7 +19446,7 @@
      ]
     },
     {
-     "id": 234,
+     "id": 219,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 1604,
@@ -19934,7 +19484,7 @@
      ]
     },
     {
-     "id": 235,
+     "id": 220,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 1623,
@@ -19972,7 +19522,7 @@
      ]
     },
     {
-     "id": 236,
+     "id": 221,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1368,
@@ -20010,7 +19560,7 @@
      ]
     },
     {
-     "id": 237,
+     "id": 222,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 801,
@@ -20033,7 +19583,7 @@
      ]
     },
     {
-     "id": 238,
+     "id": 223,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1716,
@@ -20071,7 +19621,7 @@
      ]
     },
     {
-     "id": 239,
+     "id": 224,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 631,
@@ -20094,7 +19644,7 @@
      ]
     },
     {
-     "id": 240,
+     "id": 225,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 190,
@@ -20132,7 +19682,7 @@
      ]
     },
     {
-     "id": 241,
+     "id": 226,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1331,
@@ -20170,7 +19720,7 @@
      ]
     },
     {
-     "id": 242,
+     "id": 227,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 2275,
@@ -20193,7 +19743,7 @@
      ]
     },
     {
-     "id": 243,
+     "id": 228,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 1557,
@@ -20231,7 +19781,7 @@
      ]
     },
     {
-     "id": 244,
+     "id": 229,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 395,
@@ -20269,7 +19819,7 @@
      ]
     },
     {
-     "id": 245,
+     "id": 230,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1840,
@@ -20307,7 +19857,7 @@
      ]
     },
     {
-     "id": 246,
+     "id": 231,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1805,
@@ -20330,7 +19880,7 @@
      ]
     },
     {
-     "id": 247,
+     "id": 232,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1113,
@@ -20353,7 +19903,7 @@
      ]
     },
     {
-     "id": 248,
+     "id": 233,
      "name": "ntSaemling",
      "type": "moebel",
      "x": 2201,
@@ -20376,7 +19926,7 @@
      ]
     },
     {
-     "id": 249,
+     "id": 234,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 1084,
@@ -20414,7 +19964,7 @@
      ]
     },
     {
-     "id": 250,
+     "id": 235,
      "name": "ntFichte",
      "type": "moebel",
      "x": 967,
@@ -20437,7 +19987,7 @@
      ]
     },
     {
-     "id": 251,
+     "id": 236,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 1608,
@@ -20460,7 +20010,7 @@
      ]
     },
     {
-     "id": 252,
+     "id": 237,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 370,
@@ -20498,7 +20048,7 @@
      ]
     },
     {
-     "id": 253,
+     "id": 238,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 108,
@@ -20536,7 +20086,7 @@
      ]
     },
     {
-     "id": 254,
+     "id": 239,
      "name": "ntFichte",
      "type": "moebel",
      "x": 32,
@@ -20574,7 +20124,7 @@
      ]
     },
     {
-     "id": 255,
+     "id": 240,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 1656,
@@ -20597,7 +20147,7 @@
      ]
     },
     {
-     "id": 256,
+     "id": 241,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 873,
@@ -20635,7 +20185,7 @@
      ]
     },
     {
-     "id": 257,
+     "id": 242,
      "name": "ntFichte",
      "type": "moebel",
      "x": 521,
@@ -20673,7 +20223,7 @@
      ]
     },
     {
-     "id": 258,
+     "id": 243,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1290,
@@ -20696,7 +20246,7 @@
      ]
     },
     {
-     "id": 259,
+     "id": 244,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1224,
@@ -20719,7 +20269,7 @@
      ]
     },
     {
-     "id": 260,
+     "id": 245,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1766,
@@ -20742,7 +20292,7 @@
      ]
     },
     {
-     "id": 261,
+     "id": 246,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 1354,
@@ -20765,7 +20315,7 @@
      ]
     },
     {
-     "id": 262,
+     "id": 247,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1028,
@@ -20788,7 +20338,7 @@
      ]
     },
     {
-     "id": 263,
+     "id": 248,
      "name": "ntFichte",
      "type": "moebel",
      "x": 849,
@@ -20811,7 +20361,7 @@
      ]
     },
     {
-     "id": 264,
+     "id": 249,
      "name": "ntFichte",
      "type": "moebel",
      "x": 553,
@@ -20834,7 +20384,7 @@
      ]
     },
     {
-     "id": 265,
+     "id": 250,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 50,
@@ -20872,7 +20422,7 @@
      ]
     },
     {
-     "id": 266,
+     "id": 251,
      "name": "ntFarn",
      "type": "moebel",
      "x": 818,
@@ -20895,7 +20445,7 @@
      ]
     },
     {
-     "id": 267,
+     "id": 252,
      "name": "ntFarn",
      "type": "moebel",
      "x": 1135,
@@ -20918,7 +20468,7 @@
      ]
     },
     {
-     "id": 268,
+     "id": 253,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 141,
@@ -20956,7 +20506,7 @@
      ]
     },
     {
-     "id": 269,
+     "id": 254,
      "name": "ntFichte",
      "type": "moebel",
      "x": 578,
@@ -20994,7 +20544,7 @@
      ]
     },
     {
-     "id": 270,
+     "id": 255,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2357,
@@ -21032,7 +20582,7 @@
      ]
     },
     {
-     "id": 271,
+     "id": 256,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 1929,
@@ -21055,7 +20605,7 @@
      ]
     },
     {
-     "id": 272,
+     "id": 257,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1952,
@@ -21093,7 +20643,7 @@
      ]
     },
     {
-     "id": 273,
+     "id": 258,
      "name": "ntSaemling",
      "type": "moebel",
      "x": 1748,
@@ -21116,7 +20666,7 @@
      ]
     },
     {
-     "id": 274,
+     "id": 259,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 2148,
@@ -21139,7 +20689,7 @@
      ]
     },
     {
-     "id": 275,
+     "id": 260,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 2002,
@@ -21162,7 +20712,7 @@
      ]
     },
     {
-     "id": 276,
+     "id": 261,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 336,
@@ -21200,7 +20750,7 @@
      ]
     },
     {
-     "id": 277,
+     "id": 262,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 1485,
@@ -21238,7 +20788,7 @@
      ]
     },
     {
-     "id": 278,
+     "id": 263,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 1580,
@@ -21261,7 +20811,7 @@
      ]
     },
     {
-     "id": 279,
+     "id": 264,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 1693,
@@ -21284,7 +20834,7 @@
      ]
     },
     {
-     "id": 280,
+     "id": 265,
      "name": "ntFarn",
      "type": "moebel",
      "x": 1101,
@@ -21307,7 +20857,7 @@
      ]
     },
     {
-     "id": 281,
+     "id": 266,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 986,
@@ -21345,7 +20895,7 @@
      ]
     },
     {
-     "id": 282,
+     "id": 267,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1136,
@@ -21383,7 +20933,7 @@
      ]
     },
     {
-     "id": 283,
+     "id": 268,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 469,
@@ -21421,7 +20971,7 @@
      ]
     },
     {
-     "id": 284,
+     "id": 269,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1179,
@@ -21444,7 +20994,7 @@
      ]
     },
     {
-     "id": 285,
+     "id": 270,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2252,
@@ -21482,7 +21032,7 @@
      ]
     },
     {
-     "id": 286,
+     "id": 271,
      "name": "ntFichte",
      "type": "moebel",
      "x": 223,
@@ -21505,7 +21055,7 @@
      ]
     },
     {
-     "id": 287,
+     "id": 272,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2074,
@@ -21543,7 +21093,7 @@
      ]
     },
     {
-     "id": 288,
+     "id": 273,
      "name": "ntFichte",
      "type": "moebel",
      "x": 430,
@@ -21581,7 +21131,7 @@
      ]
     },
     {
-     "id": 289,
+     "id": 274,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 2,
@@ -21604,7 +21154,7 @@
      ]
     },
     {
-     "id": 290,
+     "id": 275,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 1741,
@@ -21642,7 +21192,7 @@
      ]
     },
     {
-     "id": 291,
+     "id": 276,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 296,
@@ -21665,7 +21215,7 @@
      ]
     },
     {
-     "id": 292,
+     "id": 277,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 2184,
@@ -21703,7 +21253,7 @@
      ]
     },
     {
-     "id": 293,
+     "id": 278,
      "name": "ntFichte",
      "type": "moebel",
      "x": 709,
@@ -21726,7 +21276,7 @@
      ]
     },
     {
-     "id": 294,
+     "id": 279,
      "name": "ntFichte",
      "type": "moebel",
      "x": 941,
@@ -21749,7 +21299,7 @@
      ]
     },
     {
-     "id": 295,
+     "id": 280,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 683,
@@ -21772,7 +21322,7 @@
      ]
     },
     {
-     "id": 296,
+     "id": 281,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 642,
@@ -21795,7 +21345,7 @@
      ]
     },
     {
-     "id": 297,
+     "id": 282,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 1446,
@@ -21833,7 +21383,7 @@
      ]
     },
     {
-     "id": 298,
+     "id": 283,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 397,
@@ -21856,7 +21406,7 @@
      ]
     },
     {
-     "id": 299,
+     "id": 284,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 814,
@@ -21894,7 +21444,7 @@
      ]
     },
     {
-     "id": 300,
+     "id": 285,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 266,
@@ -21917,7 +21467,7 @@
      ]
     },
     {
-     "id": 301,
+     "id": 286,
      "name": "ntFarn",
      "type": "moebel",
      "x": 2168,
@@ -21940,7 +21490,7 @@
      ]
     },
     {
-     "id": 302,
+     "id": 287,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 614,
@@ -21963,7 +21513,7 @@
      ]
     },
     {
-     "id": 303,
+     "id": 288,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 1932,
@@ -21986,7 +21536,7 @@
      ]
     },
     {
-     "id": 304,
+     "id": 289,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 2216,
@@ -22009,7 +21559,7 @@
      ]
     },
     {
-     "id": 305,
+     "id": 290,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1414,
@@ -22032,7 +21582,7 @@
      ]
     },
     {
-     "id": 306,
+     "id": 291,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 155,
@@ -22070,7 +21620,7 @@
      ]
     },
     {
-     "id": 307,
+     "id": 292,
      "name": "ntFarn",
      "type": "moebel",
      "x": 1670,
@@ -22093,7 +21643,7 @@
      ]
     },
     {
-     "id": 308,
+     "id": 293,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 910,
@@ -22116,7 +21666,7 @@
      ]
     },
     {
-     "id": 309,
+     "id": 294,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 2045,
@@ -22154,7 +21704,7 @@
      ]
     },
     {
-     "id": 310,
+     "id": 295,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1607,
@@ -22192,7 +21742,7 @@
      ]
     },
     {
-     "id": 311,
+     "id": 296,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1111,
@@ -22215,7 +21765,7 @@
      ]
     },
     {
-     "id": 312,
+     "id": 297,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 1208,
@@ -22253,7 +21803,7 @@
      ]
     },
     {
-     "id": 313,
+     "id": 298,
      "name": "ntFichte",
      "type": "moebel",
      "x": 741,
@@ -22276,7 +21826,7 @@
      ]
     },
     {
-     "id": 314,
+     "id": 299,
      "name": "ntSaemling",
      "type": "moebel",
      "x": 293,
@@ -22299,7 +21849,7 @@
      ]
     },
     {
-     "id": 315,
+     "id": 300,
      "name": "ntFarn",
      "type": "moebel",
      "x": 666,
@@ -22322,7 +21872,7 @@
      ]
     },
     {
-     "id": 316,
+     "id": 301,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1767,
@@ -22345,7 +21895,7 @@
      ]
     },
     {
-     "id": 317,
+     "id": 302,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 1349,
@@ -22383,7 +21933,7 @@
      ]
     },
     {
-     "id": 318,
+     "id": 303,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1665,
@@ -22421,7 +21971,7 @@
      ]
     },
     {
-     "id": 319,
+     "id": 304,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 22,
@@ -22444,7 +21994,7 @@
      ]
     },
     {
-     "id": 320,
+     "id": 305,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 860,
@@ -22482,7 +22032,7 @@
      ]
     },
     {
-     "id": 321,
+     "id": 306,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 1886,
@@ -22505,7 +22055,7 @@
      ]
     },
     {
-     "id": 322,
+     "id": 307,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1841,
@@ -22543,7 +22093,7 @@
      ]
     },
     {
-     "id": 323,
+     "id": 308,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 500,
@@ -22566,7 +22116,7 @@
      ]
     },
     {
-     "id": 324,
+     "id": 309,
      "name": "ntFichte",
      "type": "moebel",
      "x": 770,
@@ -22589,7 +22139,7 @@
      ]
     },
     {
-     "id": 325,
+     "id": 310,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2294,
@@ -22612,7 +22162,7 @@
      ]
     },
     {
-     "id": 326,
+     "id": 311,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 75,
@@ -22635,7 +22185,7 @@
      ]
     },
     {
-     "id": 327,
+     "id": 312,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 2018,
@@ -22673,7 +22223,7 @@
      ]
     },
     {
-     "id": 328,
+     "id": 313,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 586,
@@ -22696,7 +22246,7 @@
      ]
     },
     {
-     "id": 329,
+     "id": 314,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 1104,
@@ -22719,7 +22269,7 @@
      ]
     },
     {
-     "id": 330,
+     "id": 315,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 401,
@@ -22742,7 +22292,7 @@
      ]
     },
     {
-     "id": 331,
+     "id": 316,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 329,
@@ -22780,7 +22330,7 @@
      ]
     },
     {
-     "id": 332,
+     "id": 317,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1027,
@@ -22803,7 +22353,7 @@
      ]
     },
     {
-     "id": 333,
+     "id": 318,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1259,
@@ -22826,7 +22376,7 @@
      ]
     },
     {
-     "id": 334,
+     "id": 319,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 1319,
@@ -22864,7 +22414,7 @@
      ]
     },
     {
-     "id": 335,
+     "id": 320,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 1704,
@@ -22902,7 +22452,7 @@
      ]
     },
     {
-     "id": 336,
+     "id": 321,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 1921,
@@ -22940,7 +22490,7 @@
      ]
     },
     {
-     "id": 337,
+     "id": 322,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 1229,
@@ -22963,7 +22513,7 @@
      ]
     },
     {
-     "id": 338,
+     "id": 323,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 601,
@@ -22986,7 +22536,7 @@
      ]
     },
     {
-     "id": 339,
+     "id": 324,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1790,
@@ -23009,7 +22559,7 @@
      ]
     },
     {
-     "id": 340,
+     "id": 325,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1744,
@@ -23032,7 +22582,7 @@
      ]
     },
     {
-     "id": 341,
+     "id": 326,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1978,
@@ -23055,7 +22605,7 @@
      ]
     },
     {
-     "id": 342,
+     "id": 327,
      "name": "ntSaemling",
      "type": "moebel",
      "x": 886,
@@ -23078,7 +22628,7 @@
      ]
     },
     {
-     "id": 343,
+     "id": 328,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 1372,
@@ -23101,7 +22651,7 @@
      ]
     },
     {
-     "id": 344,
+     "id": 329,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1040,
@@ -23124,7 +22674,7 @@
      ]
     },
     {
-     "id": 345,
+     "id": 330,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 783,
@@ -23162,7 +22712,7 @@
      ]
     },
     {
-     "id": 346,
+     "id": 331,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 1793,
@@ -23185,7 +22735,7 @@
      ]
     },
     {
-     "id": 347,
+     "id": 332,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 1580,
@@ -23208,7 +22758,7 @@
      ]
     },
     {
-     "id": 348,
+     "id": 333,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 2030,
@@ -23231,7 +22781,7 @@
      ]
     },
     {
-     "id": 349,
+     "id": 334,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 665,
@@ -23254,7 +22804,7 @@
      ]
     },
     {
-     "id": 350,
+     "id": 335,
      "name": "ntFarn",
      "type": "moebel",
      "x": 1211,
@@ -23277,7 +22827,7 @@
      ]
     },
     {
-     "id": 351,
+     "id": 336,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 1072,
@@ -23300,7 +22850,7 @@
      ]
     },
     {
-     "id": 352,
+     "id": 337,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1948,
@@ -23323,7 +22873,7 @@
      ]
     },
     {
-     "id": 353,
+     "id": 338,
      "name": "ntFarn",
      "type": "moebel",
      "x": 2271,
@@ -23346,7 +22896,7 @@
      ]
     },
     {
-     "id": 354,
+     "id": 339,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 2324,
@@ -23369,7 +22919,7 @@
      ]
     },
     {
-     "id": 355,
+     "id": 340,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2204,
@@ -23407,7 +22957,7 @@
      ]
     },
     {
-     "id": 356,
+     "id": 341,
      "name": "ntFichte",
      "type": "moebel",
      "x": 553,
@@ -23430,7 +22980,7 @@
      ]
     },
     {
-     "id": 357,
+     "id": 342,
      "name": "ntSaemling",
      "type": "moebel",
      "x": 1785,
@@ -23453,7 +23003,7 @@
      ]
     },
     {
-     "id": 358,
+     "id": 343,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 45,
@@ -23476,7 +23026,7 @@
      ]
     },
     {
-     "id": 359,
+     "id": 344,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 216,
@@ -23514,7 +23064,7 @@
      ]
     },
     {
-     "id": 360,
+     "id": 345,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 1365,
@@ -23537,7 +23087,7 @@
      ]
     },
     {
-     "id": 361,
+     "id": 346,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 348,
@@ -23575,7 +23125,7 @@
      ]
     },
     {
-     "id": 362,
+     "id": 347,
      "name": "ntFichte",
      "type": "moebel",
      "x": 475,
@@ -23598,7 +23148,7 @@
      ]
     },
     {
-     "id": 363,
+     "id": 348,
      "name": "ntFarn",
      "type": "moebel",
      "x": 485,
@@ -23621,7 +23171,7 @@
      ]
     },
     {
-     "id": 364,
+     "id": 349,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 2161,
@@ -23644,7 +23194,7 @@
      ]
     },
     {
-     "id": 365,
+     "id": 350,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1480,
@@ -23667,7 +23217,7 @@
      ]
     },
     {
-     "id": 366,
+     "id": 351,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 1446,
@@ -23690,7 +23240,7 @@
      ]
     },
     {
-     "id": 367,
+     "id": 352,
      "name": "ntSaemling",
      "type": "moebel",
      "x": 323,
@@ -23713,7 +23263,7 @@
      ]
     },
     {
-     "id": 368,
+     "id": 353,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 380,
@@ -23736,7 +23286,7 @@
      ]
     },
     {
-     "id": 369,
+     "id": 354,
      "name": "ntFichte",
      "type": "moebel",
      "x": 894,
@@ -23774,7 +23324,7 @@
      ]
     },
     {
-     "id": 370,
+     "id": 355,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 138,
@@ -23797,7 +23347,7 @@
      ]
     },
     {
-     "id": 371,
+     "id": 356,
      "name": "ntFichte",
      "type": "moebel",
      "x": 177,
@@ -23820,7 +23370,7 @@
      ]
     },
     {
-     "id": 372,
+     "id": 357,
      "name": "ntFichte",
      "type": "moebel",
      "x": 107,
@@ -23843,7 +23393,7 @@
      ]
     },
     {
-     "id": 373,
+     "id": 358,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 993,
@@ -23866,7 +23416,7 @@
      ]
     },
     {
-     "id": 374,
+     "id": 359,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 281,
@@ -23889,7 +23439,7 @@
      ]
     },
     {
-     "id": 375,
+     "id": 360,
      "name": "ntSaemling",
      "type": "moebel",
      "x": 1693,
@@ -23912,7 +23462,7 @@
      ]
     },
     {
-     "id": 376,
+     "id": 361,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2234,
@@ -23935,7 +23485,7 @@
      ]
     },
     {
-     "id": 377,
+     "id": 362,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 2083,
@@ -23958,7 +23508,7 @@
      ]
     },
     {
-     "id": 378,
+     "id": 363,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 2191,
@@ -23981,7 +23531,7 @@
      ]
     },
     {
-     "id": 379,
+     "id": 364,
      "name": "ntFichte",
      "type": "moebel",
      "x": 646,
@@ -24004,7 +23554,7 @@
      ]
     },
     {
-     "id": 380,
+     "id": 365,
      "name": "ntFichte",
      "type": "moebel",
      "x": 827,
@@ -24042,7 +23592,7 @@
      ]
     },
     {
-     "id": 381,
+     "id": 366,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 1157,
@@ -24080,7 +23630,7 @@
      ]
     },
     {
-     "id": 382,
+     "id": 367,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 1912,
@@ -24103,7 +23653,7 @@
      ]
     },
     {
-     "id": 383,
+     "id": 368,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 493,
@@ -24126,7 +23676,7 @@
      ]
     },
     {
-     "id": 384,
+     "id": 369,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 935,
@@ -24164,7 +23714,7 @@
      ]
     },
     {
-     "id": 385,
+     "id": 370,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1282,
@@ -24202,7 +23752,7 @@
      ]
     },
     {
-     "id": 386,
+     "id": 371,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 1494,
@@ -24240,7 +23790,7 @@
      ]
     },
     {
-     "id": 387,
+     "id": 372,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 1049,
@@ -24263,7 +23813,7 @@
      ]
     },
     {
-     "id": 388,
+     "id": 373,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 1640,
@@ -24286,7 +23836,7 @@
      ]
     },
     {
-     "id": 389,
+     "id": 374,
      "name": "ntFichte",
      "type": "moebel",
      "x": 708,
@@ -24309,7 +23859,7 @@
      ]
     },
     {
-     "id": 390,
+     "id": 375,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 2365,
@@ -24332,7 +23882,7 @@
      ]
     },
     {
-     "id": 391,
+     "id": 376,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 519,
@@ -24370,7 +23920,7 @@
      ]
     },
     {
-     "id": 392,
+     "id": 377,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1730,
@@ -24408,7 +23958,7 @@
      ]
     },
     {
-     "id": 393,
+     "id": 378,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 444,
@@ -24446,7 +23996,7 @@
      ]
     },
     {
-     "id": 394,
+     "id": 379,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 237,
@@ -24469,7 +24019,7 @@
      ]
     },
     {
-     "id": 395,
+     "id": 380,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1850,
@@ -24492,7 +24042,7 @@
      ]
     },
     {
-     "id": 396,
+     "id": 381,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 1427,
@@ -24515,7 +24065,7 @@
      ]
     },
     {
-     "id": 397,
+     "id": 382,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 2124,
@@ -24538,7 +24088,7 @@
      ]
     },
     {
-     "id": 398,
+     "id": 383,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 1535,
@@ -24576,7 +24126,7 @@
      ]
     },
     {
-     "id": 399,
+     "id": 384,
      "name": "ntFarn",
      "type": "moebel",
      "x": 813,
@@ -24599,7 +24149,7 @@
      ]
     },
     {
-     "id": 400,
+     "id": 385,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 616,
@@ -24637,7 +24187,7 @@
      ]
     },
     {
-     "id": 401,
+     "id": 386,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 965,
@@ -24675,7 +24225,7 @@
      ]
     },
     {
-     "id": 402,
+     "id": 387,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 1521,
@@ -24698,7 +24248,7 @@
      ]
     },
     {
-     "id": 403,
+     "id": 388,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1826,
@@ -24721,7 +24271,7 @@
      ]
     },
     {
-     "id": 404,
+     "id": 389,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1393,
@@ -24744,7 +24294,7 @@
      ]
     },
     {
-     "id": 405,
+     "id": 390,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1597,
@@ -24782,7 +24332,7 @@
      ]
     },
     {
-     "id": 406,
+     "id": 391,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 584,
@@ -24805,7 +24355,7 @@
      ]
     },
     {
-     "id": 407,
+     "id": 392,
      "name": "ntFarn",
      "type": "moebel",
      "x": 2183,
@@ -24828,7 +24378,7 @@
      ]
     },
     {
-     "id": 408,
+     "id": 393,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1908,
@@ -24866,7 +24416,7 @@
      ]
     },
     {
-     "id": 409,
+     "id": 394,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 1669,
@@ -24904,7 +24454,7 @@
      ]
     },
     {
-     "id": 410,
+     "id": 395,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 1336,
@@ -24927,7 +24477,7 @@
      ]
     },
     {
-     "id": 411,
+     "id": 396,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 568,
@@ -24950,7 +24500,7 @@
      ]
     },
     {
-     "id": 412,
+     "id": 397,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 1204,
@@ -24988,7 +24538,7 @@
      ]
     },
     {
-     "id": 413,
+     "id": 398,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1874,
@@ -25026,7 +24576,7 @@
      ]
     },
     {
-     "id": 414,
+     "id": 399,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 2249,
@@ -25049,7 +24599,7 @@
      ]
     },
     {
-     "id": 415,
+     "id": 400,
      "name": "ntFarn",
      "type": "moebel",
      "x": 910,
@@ -25072,7 +24622,7 @@
      ]
     },
     {
-     "id": 416,
+     "id": 401,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 743,
@@ -25095,7 +24645,7 @@
      ]
     },
     {
-     "id": 417,
+     "id": 402,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 1125,
@@ -25133,7 +24683,7 @@
      ]
     },
     {
-     "id": 418,
+     "id": 403,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1331,
@@ -25171,7 +24721,7 @@
      ]
     },
     {
-     "id": 419,
+     "id": 404,
      "name": "ntSaemling",
      "type": "moebel",
      "x": 1665,
@@ -25194,7 +24744,7 @@
      ]
     },
     {
-     "id": 420,
+     "id": 405,
      "name": "ntFichte",
      "type": "moebel",
      "x": 499,
@@ -25232,7 +24782,7 @@
      ]
     },
     {
-     "id": 421,
+     "id": 406,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 200,
@@ -25255,7 +24805,7 @@
      ]
     },
     {
-     "id": 422,
+     "id": 407,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 342,
@@ -25278,7 +24828,7 @@
      ]
     },
     {
-     "id": 423,
+     "id": 408,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 2263,
@@ -25316,7 +24866,7 @@
      ]
     },
     {
-     "id": 424,
+     "id": 409,
      "name": "ntFarn",
      "type": "moebel",
      "x": 1416,
@@ -25339,7 +24889,7 @@
      ]
     },
     {
-     "id": 425,
+     "id": 410,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 638,
@@ -25362,7 +24912,7 @@
      ]
     },
     {
-     "id": 426,
+     "id": 411,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2049,
@@ -25385,7 +24935,7 @@
      ]
     },
     {
-     "id": 427,
+     "id": 412,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 1196,
@@ -25408,7 +24958,7 @@
      ]
     },
     {
-     "id": 428,
+     "id": 413,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2006,
@@ -25431,7 +24981,7 @@
      ]
     },
     {
-     "id": 429,
+     "id": 414,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 677,
@@ -25454,7 +25004,7 @@
      ]
     },
     {
-     "id": 430,
+     "id": 415,
      "name": "ntFichte",
      "type": "moebel",
      "x": 72,
@@ -25477,7 +25027,7 @@
      ]
     },
     {
-     "id": 431,
+     "id": 416,
      "name": "ntFichte",
      "type": "moebel",
      "x": 34,
@@ -25500,7 +25050,7 @@
      ]
     },
     {
-     "id": 432,
+     "id": 417,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1565,
@@ -25523,7 +25073,7 @@
      ]
     },
     {
-     "id": 433,
+     "id": 418,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 776,
@@ -25561,7 +25111,7 @@
      ]
     },
     {
-     "id": 434,
+     "id": 419,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 1352,
@@ -25584,7 +25134,7 @@
      ]
     },
     {
-     "id": 435,
+     "id": 420,
      "name": "ntSaemling",
      "type": "moebel",
      "x": 1704,
@@ -25607,7 +25157,7 @@
      ]
     },
     {
-     "id": 436,
+     "id": 421,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 1304,
@@ -25630,7 +25180,7 @@
      ]
     },
     {
-     "id": 437,
+     "id": 422,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 335,
@@ -25653,7 +25203,7 @@
      ]
     },
     {
-     "id": 438,
+     "id": 423,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 545,
@@ -25676,7 +25226,7 @@
      ]
     },
     {
-     "id": 439,
+     "id": 424,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 1694,
@@ -25714,7 +25264,7 @@
      ]
     },
     {
-     "id": 440,
+     "id": 425,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1071,
@@ -25737,7 +25287,7 @@
      ]
     },
     {
-     "id": 441,
+     "id": 426,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 1374,
@@ -25775,7 +25325,7 @@
      ]
     },
     {
-     "id": 442,
+     "id": 427,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 1265,
@@ -25798,7 +25348,7 @@
      ]
     },
     {
-     "id": 443,
+     "id": 428,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 208,
@@ -25836,7 +25386,7 @@
      ]
     },
     {
-     "id": 444,
+     "id": 429,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 901,
@@ -25874,7 +25424,7 @@
      ]
     },
     {
-     "id": 445,
+     "id": 430,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1114,
@@ -25912,7 +25462,7 @@
      ]
     },
     {
-     "id": 446,
+     "id": 431,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 395,
@@ -25935,7 +25485,7 @@
      ]
     },
     {
-     "id": 447,
+     "id": 432,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 944,
@@ -25958,7 +25508,7 @@
      ]
     },
     {
-     "id": 448,
+     "id": 433,
      "name": "ntFarn",
      "type": "moebel",
      "x": 522,
@@ -25981,7 +25531,7 @@
      ]
     },
     {
-     "id": 449,
+     "id": 434,
      "name": "ntFichte",
      "type": "moebel",
      "x": 543,
@@ -26019,7 +25569,7 @@
      ]
     },
     {
-     "id": 450,
+     "id": 435,
      "name": "ntFarn",
      "type": "moebel",
      "x": 1581,
@@ -26042,7 +25592,7 @@
      ]
     },
     {
-     "id": 451,
+     "id": 436,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 1578,
@@ -26065,7 +25615,7 @@
      ]
     },
     {
-     "id": 452,
+     "id": 437,
      "name": "ntFarn",
      "type": "moebel",
      "x": 418,
@@ -26088,7 +25638,7 @@
      ]
     },
     {
-     "id": 453,
+     "id": 438,
      "name": "ntFichte",
      "type": "moebel",
      "x": 930,
@@ -26126,7 +25676,7 @@
      ]
     },
     {
-     "id": 454,
+     "id": 439,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 187,
@@ -26164,7 +25714,7 @@
      ]
     },
     {
-     "id": 455,
+     "id": 440,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2152,
@@ -26202,7 +25752,7 @@
      ]
     },
     {
-     "id": 456,
+     "id": 441,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1409,
@@ -26240,7 +25790,7 @@
      ]
     },
     {
-     "id": 457,
+     "id": 442,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 1637,
@@ -26263,7 +25813,7 @@
      ]
     },
     {
-     "id": 458,
+     "id": 443,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 595,
@@ -26286,7 +25836,7 @@
      ]
     },
     {
-     "id": 459,
+     "id": 444,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 835,
@@ -26309,7 +25859,7 @@
      ]
     },
     {
-     "id": 460,
+     "id": 445,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1021,
@@ -26332,7 +25882,7 @@
      ]
     },
     {
-     "id": 461,
+     "id": 446,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 299,
@@ -26370,7 +25920,7 @@
      ]
     },
     {
-     "id": 462,
+     "id": 447,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 1088,
@@ -26393,7 +25943,7 @@
      ]
     },
     {
-     "id": 463,
+     "id": 448,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 249,
@@ -26416,7 +25966,7 @@
      ]
     },
     {
-     "id": 464,
+     "id": 449,
      "name": "ntFarn",
      "type": "moebel",
      "x": 666,
@@ -26439,7 +25989,7 @@
      ]
     },
     {
-     "id": 465,
+     "id": 450,
      "name": "ntFichte",
      "type": "moebel",
      "x": 818,
@@ -26477,7 +26027,7 @@
      ]
     },
     {
-     "id": 466,
+     "id": 451,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 629,
@@ -26515,7 +26065,7 @@
      ]
     },
     {
-     "id": 467,
+     "id": 452,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 2297,
@@ -26538,7 +26088,7 @@
      ]
     },
     {
-     "id": 468,
+     "id": 453,
      "name": "ntFichte",
      "type": "moebel",
      "x": 100,
@@ -26576,7 +26126,7 @@
      ]
     },
     {
-     "id": 469,
+     "id": 454,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 1682,
@@ -26599,7 +26149,7 @@
      ]
     },
     {
-     "id": 470,
+     "id": 455,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1769,
@@ -26622,7 +26172,7 @@
      ]
     },
     {
-     "id": 471,
+     "id": 456,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1964,
@@ -26645,7 +26195,7 @@
      ]
     },
     {
-     "id": 472,
+     "id": 457,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2189,
@@ -26683,7 +26233,7 @@
      ]
     },
     {
-     "id": 473,
+     "id": 458,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 275,
@@ -26706,7 +26256,7 @@
      ]
     },
     {
-     "id": 474,
+     "id": 459,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 997,
@@ -26729,7 +26279,7 @@
      ]
     },
     {
-     "id": 475,
+     "id": 460,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1802,
@@ -26767,7 +26317,7 @@
      ]
     },
     {
-     "id": 476,
+     "id": 461,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 668,
@@ -26790,7 +26340,7 @@
      ]
     },
     {
-     "id": 477,
+     "id": 462,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 2352,
@@ -26828,7 +26378,7 @@
      ]
     },
     {
-     "id": 478,
+     "id": 463,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1543,
@@ -26851,7 +26401,7 @@
      ]
     },
     {
-     "id": 479,
+     "id": 464,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2218,
@@ -26889,7 +26439,7 @@
      ]
     },
     {
-     "id": 480,
+     "id": 465,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 1302,
@@ -26912,7 +26462,7 @@
      ]
     },
     {
-     "id": 481,
+     "id": 466,
      "name": "ntFarn",
      "type": "moebel",
      "x": 1396,
@@ -26935,7 +26485,7 @@
      ]
     },
     {
-     "id": 482,
+     "id": 467,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1671,
@@ -26958,7 +26508,7 @@
      ]
     },
     {
-     "id": 483,
+     "id": 468,
      "name": "ntFichte",
      "type": "moebel",
      "x": 152,
@@ -26996,7 +26546,7 @@
      ]
     },
     {
-     "id": 484,
+     "id": 469,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 2334,
@@ -27034,7 +26584,7 @@
      ]
     },
     {
-     "id": 485,
+     "id": 470,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 560,
@@ -27072,7 +26622,7 @@
      ]
     },
     {
-     "id": 486,
+     "id": 471,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1830,
@@ -27095,7 +26645,7 @@
      ]
     },
     {
-     "id": 487,
+     "id": 472,
      "name": "ntFichte",
      "type": "moebel",
      "x": 728,
@@ -27118,7 +26668,7 @@
      ]
     },
     {
-     "id": 488,
+     "id": 473,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1480,
@@ -27141,7 +26691,7 @@
      ]
     },
     {
-     "id": 489,
+     "id": 474,
      "name": "gc7Kiefer",
      "type": "moebel",
      "x": 2244,
@@ -27164,7 +26714,7 @@
      ]
     },
     {
-     "id": 490,
+     "id": 475,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 1720,
@@ -27202,7 +26752,7 @@
      ]
     },
     {
-     "id": 491,
+     "id": 476,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 1186,
@@ -27225,7 +26775,7 @@
      ]
     },
     {
-     "id": 492,
+     "id": 477,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 369,
@@ -27263,7 +26813,7 @@
      ]
     },
     {
-     "id": 493,
+     "id": 478,
      "name": "ntSaemling",
      "type": "moebel",
      "x": 869,
@@ -27286,7 +26836,7 @@
      ]
     },
     {
-     "id": 494,
+     "id": 479,
      "name": "ntFichte",
      "type": "moebel",
      "x": 889,
@@ -27309,7 +26859,7 @@
      ]
     },
     {
-     "id": 495,
+     "id": 480,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 2095,
@@ -27332,7 +26882,7 @@
      ]
     },
     {
-     "id": 496,
+     "id": 481,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 1153,
@@ -27370,7 +26920,7 @@
      ]
     },
     {
-     "id": 497,
+     "id": 482,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 475,
@@ -27408,7 +26958,7 @@
      ]
     },
     {
-     "id": 498,
+     "id": 483,
      "name": "ntFichteGross",
      "type": "moebel",
      "x": 508,
@@ -27431,7 +26981,7 @@
      ]
     },
     {
-     "id": 499,
+     "id": 484,
      "name": "ntFichte",
      "type": "moebel",
      "x": 456,
@@ -27469,7 +27019,7 @@
      ]
     },
     {
-     "id": 500,
+     "id": 485,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 2237,
@@ -27492,7 +27042,7 @@
      ]
     },
     {
-     "id": 501,
+     "id": 486,
      "name": "ntFichte",
      "type": "moebel",
      "x": 1449,
@@ -27515,7 +27065,7 @@
      ]
     },
     {
-     "id": 502,
+     "id": 487,
      "name": "ntHeidelbeere",
      "type": "moebel",
      "x": 795,
@@ -27538,7 +27088,7 @@
      ]
     },
     {
-     "id": 503,
+     "id": 488,
      "name": "gc7KieferB",
      "type": "moebel",
      "x": 123,
@@ -27561,7 +27111,7 @@
      ]
     },
     {
-     "id": 504,
+     "id": 489,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 425,
@@ -27584,7 +27134,7 @@
      ]
     },
     {
-     "id": 505,
+     "id": 490,
      "name": "ntFichte",
      "type": "moebel",
      "x": 2017,
@@ -27607,7 +27157,7 @@
      ]
     },
     {
-     "id": 506,
+     "id": 491,
      "name": "ntKiefer",
      "type": "moebel",
      "x": 975,

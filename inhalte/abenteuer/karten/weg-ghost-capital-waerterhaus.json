@@ -902,8 +902,8 @@
      "id": 18,
      "name": "es7Fass",
      "type": "moebel",
-     "x": 16,
-     "y": 144,
+     "x": 192,
+     "y": 112,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -912,7 +912,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 152
+       "value": 120
       },
       {
        "name": "kollision",

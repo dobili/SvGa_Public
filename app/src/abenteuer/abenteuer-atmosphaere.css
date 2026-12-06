@@ -3,10 +3,12 @@
    Großansicht, Erscheinungen, Fensterbank, Fundbilder und Tagebuchseite. Wird überall direkt nach
    abenteuer.css geladen, damit die Reihenfolge der Regeln gleich bleibt. */
 
-/* Abspann (Ende von Akt 4): Figuren mit Porträt in einem Raster. */
+/* Abspann (Ende von Akt 4): Figuren mit Porträt in einem Raster, der Name unter dem Bild. Neben
+   dem Bild blieben hoch nur gut 40 Pixel für den Namen, „Coach Delgado“ und „Mr. Abernathy“
+   waren rechts abgeschnitten (Durchsicht der Oberflächen 6.12.2026). */
 .abenteuer-abspann-figuren {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
   gap: var(--raster);
   padding: 0;
   list-style: none;
@@ -14,8 +16,12 @@
 
 .abenteuer-abspann-figuren li {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: var(--raster);
+  gap: calc(var(--raster) / 2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 
 /* Blindschach (Variante „blind“, Akt 4, docs/spiel/10, V1): Figuren unsichtbar, Züge bleiben lesbar. */

@@ -17,6 +17,7 @@ import "../huelle.css";
 import "../spielfarben.css";
 import "../huellenlage.css";
 import "../raetsel.css";
+import "../spielfenster.css";
 import { Portraet } from "../dialog/Portraet";
 import { tSpiel } from "../texte/texte";
 import { useAbenteuerstand } from "./dienste";

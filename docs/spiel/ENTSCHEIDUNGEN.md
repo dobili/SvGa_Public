@@ -4,6 +4,20 @@ Jede Entscheidung zum Spiel steht hier, damit spätere Sitzungen (auch mit Opus)
 können. Neueste Einträge oben. Offene Fragen stehen unten in „Offen“; der Autor antwortet über
 die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) oder im Chat.
 
+## 6.12.2026 nachts – Durchsicht aller Spielmenüs (0.3.142)
+
+- Wunsch des Autors: alle Menüs im Spieldesign, nichts abgeschnitten, vor allem in Chessfare.
+  Fotografiert hoch 390 × 844, quer 844 × 390, schmal 360 × 740; 13 Befunde behoben: Neues Spiel+
+  gestaucht (Spalte rollt jetzt), Lizenztext als Spielfenster statt nackter .txt (nur Fassung
+  „spiel“), Abdeckstreifen über „Bedienung“, Goldränder neben „Schließen“ (Erfolge), Hauptmenü
+  quer, Fenster quer zu niedrig, Knöpfe in „Daten und Rechtliches“ mittig, Startkarte und
+  Wahlknöpfe im Pixelrahmen statt App-Stil, Namen im Abspann umbrechen statt abschneiden,
+  Partiebesprechung ohne cremefarbenen Streifen, Erfolgsmeldung über dem Steuerhinweis,
+  Dezimalkomma bei der Paketgröße. Dazu: „Spielpaket vom Gerät löschen“ fragt im Knopf nach
+  (zweiter Tipp binnen 4 s).
+- Offen: Impressum und Datenschutz sind Seiten der Website (Stil der Chessfare-Webseite); „Über
+  die App“ zeigt im Spiel Angaben zu den Buchdaten; Erfolge quer eng.
+
 ## 6.12.2026 nachts – Wackeln beim Vorauseilen der Kamera (0.3.141)
 
 - Befund des Autors (iPhone 17 Pro, Beta-App und Chessfare, Video): Beim Laufen wackelt das Bild,

@@ -50,6 +50,15 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Zuerst: die wichtigsten
 
+- [ ] N3014. **Spielmenüs im Spieldesign (0.3.142, Schach-Abenteuer):** Schon umgesetzt,
+      Widerspruch genügt. Alle Menüs wurden hoch, quer und auf schmalem Handy fotografiert, 13
+      Stellen behoben: Neues Spiel+ war gestaucht (oben abgeschnitten), der Lizenztext öffnete
+      eine nackte Textseite (jetzt ein Fenster im Spielstil mit Zurück), Startkarte und
+      Wahlknöpfe (Deckwahl, Laden, Reisen) sahen aus wie die Buch-App, im Abspann wurden Namen
+      abgeschnitten, quer ragte „Fortsetzen“ aus dem Bild. „Spielpaket vom Gerät löschen“ fragt
+      jetzt nach (zweimal tippen). Bitte in Chessfare kurz durch Hauptmenü, Spielmenü ☰,
+      Einstellungen, Erfolge, „Daten und Rechtliches“ und Lizenzen tippen, hoch und quer.
+      **Antwort:** „N3014 ok“ oder was noch abgeschnitten oder fremd aussieht.
 - [ ] N3010. **Bot-Album (Wunsch des Autors 6.12.):** Schon umgesetzt, Widerspruch genügt. Profil > Karte
       „Bot-Album“: „N von 84 Bots besiegt“ und die zuletzt besiegten Porträts. „Album öffnen“: alle Bots wie in
       der Gegnerwahl, besiegte farbig mit „Erster Sieg: Datum“ und S · R · N, die anderen blass mit Stärke. Tipp

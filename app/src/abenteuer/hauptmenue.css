@@ -22,6 +22,13 @@
   isolation: isolate;
 }
 
+/* Kein Eintrag schrumpft, die Spalte rollt: Mit offener Rückfrage „Neues Spiel+“ war die Spalte
+   höher als der Bildschirm, und „Fortsetzen“ wurde gestaucht; Porträt und Text ragten über
+   „Dein Fortschritt …“ hinaus (Befund des Autors 6.12.2026). */
+.abenteuer-hauptmenue > * {
+  flex-shrink: 0;
+}
+
 /* Grund über den ganzen Bildschirm: Nacht über dem Weg wie im Startbild. */
 .abenteuer-hauptmenue::before {
   content: "";
@@ -207,7 +214,10 @@
   .abenteuer-hauptmenue:not(.abenteuer-ladeliste) {
     display: grid;
     grid-template-columns: 1fr minmax(16rem, 22rem);
-    align-content: center;
+    /* „safe“: Ist die Knopfspalte höher als der Bildschirm, beginnt sie oben, statt oben über den
+       Rand zu ragen, wohin man nicht rollen kann (quer lag „Fortsetzen“ halb über dem oberen
+       Rand, Durchsicht der Oberflächen 6.12.2026). */
+    align-content: safe center;
     column-gap: calc(var(--raster) * 3);
     width: min(100%, 52rem);
     padding-top: calc(var(--sicher-oben) + var(--raster) * 2);

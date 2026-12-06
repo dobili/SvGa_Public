@@ -243,8 +243,9 @@
 }
 
 /* „Schließen“ unter dem Blatt, auf dem Leder: Es steht ohnehin fest (nur das Blatt rollt), die
-   cremefarbenen Abdeckstreifen der rollenden Menükarte (abenteuer.css) braucht es hier nicht. */
-.bildschirm-abenteuer .abenteuer-menue.abenteuer-buch > .knopf-haupt {
+   cremefarbenen Abdeckstreifen der rollenden Menükarte (abenteuer.css) braucht es hier nicht.
+   Mit :last-child so genau wie die Regel der Streifen und damit sicher stärker. */
+.bildschirm-abenteuer .abenteuer-menue.abenteuer-buch > .knopf-haupt:last-child {
   position: static;
   box-shadow:
     0 calc(var(--spiel-pixel) * -1) 0 0 var(--knopf-rand),

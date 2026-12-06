@@ -7,7 +7,7 @@
  * Abhängigkeiten: paket/aktton.ts, i18n.
  */
 import { useEffect, useState } from "react";
-import { t } from "../../i18n/sprache";
+import { t, zahlText } from "../../i18n/sprache";
 import { fehlendeAktbytes, ladeAlleAkte } from "../paket/aktton";
 
 const BYTES_JE_MB = 1024 * 1024;
@@ -19,9 +19,12 @@ type Stand =
   | { readonly art: "da" }
   | { readonly art: "fehler" };
 
-/** Megabyte, auf eine Stelle gerundet, mindestens 0,1. */
+/**
+ * Megabyte, auf eine Stelle gerundet, mindestens 0,1, mit dem Dezimalzeichen der Sprache
+ * (Durchsicht der Oberflächen, 6.12.2026: im Spielmenü stand „130.5 MB“ statt „130,5 MB“).
+ */
 function mb(bytes: number): string {
-  return Math.max(0.1, bytes / BYTES_JE_MB).toFixed(1);
+  return zahlText(Math.max(0.1, bytes / BYTES_JE_MB), 1);
 }
 
 /** Knopf „Ton aller Akte laden“ im Spielmenü mit Größe und Fortschritt; für alle, die vor dem Spielen offline gehen wollen. */

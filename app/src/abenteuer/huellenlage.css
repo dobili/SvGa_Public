@@ -101,6 +101,9 @@
    schwerer gemacht als die für quer; dann griffen hoch-Regeln auch quer.) */
 .abenteuer-huelle-besprechung {
   height: auto;
+  /* Mindestens bildschirmhoch wie jede Hülle (huelle.css): Mit kurzem Inhalt endete das Navy
+     über dem unteren Rand, darunter stand ein Streifen Creme (Durchsicht 6.12.2026). */
+  min-height: 100dvh;
   overflow: visible;
 }
 

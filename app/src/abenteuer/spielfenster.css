@@ -1,0 +1,129 @@
+/*
+ * Spieldesign für Fenster und Wahlknöpfe, die noch wie die Buch-App aussahen (Durchsicht aller
+ * Oberflächen des Schach-Abenteuers am Handy, Wunsch des Autors 6.12.2026: „dieselben Farben,
+ * dieselbe Schrift, dieselben Knopf- und Rahmenformen wie im Hauptmenü“).
+ *
+ * Rolle im Gesamtbild: Ergänzt spielfarben.css (Farben, Pixelknöpfe) und hauptmenue.css (Nacht als
+ * Grund). Betroffen waren die Startkarte (erster Start, „Neues Spiel“, nach dem Löschen des
+ * Pakets: weiße Karte mit runden Ecken auf Creme), die Wahlknöpfe der Deckwahl, des Ladens und der
+ * Reisen (`.abenteuer-karte`: weiß, rund, dünner Rand), die Figurenwahl (Held oder Heldin, Rivale
+ * oder Rivalin) und das Namensfeld. Alles bekommt den Pixelrahmen der Spielknöpfe, die gewählte
+ * Wahl Gold wie der Hauptknopf. Gilt in beiden Fassungen, denn das Spiel hat überall seine eigene
+ * Farbwelt (spielfarben.css). Eingebunden von anbindung/AbenteuerAnsicht.tsx und
+ * anbindung/Huelle.tsx, nach spielfarben.css.
+ */
+
+/* ---------- Startkarte: Nacht als Grund, Fenster auf Creme wie das Hauptmenü ---------- */
+
+.bildschirm-abenteuer:has(> .abenteuer-start) {
+  isolation: isolate;
+}
+
+.bildschirm-abenteuer:has(> .abenteuer-start)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    var(--spiel-navy-tief) 0%,
+    var(--spiel-navy) 55%,
+    var(--spiel-blau-tief) 100%
+  );
+}
+
+.bildschirm-abenteuer > .abenteuer-start {
+  border: 0;
+  border-radius: 0;
+  background: var(--spiel-creme);
+  color: var(--spiel-navy);
+  box-shadow:
+    0 0 0 var(--spiel-pixel) var(--spiel-gold-tief),
+    0 0 0 calc(var(--spiel-pixel) * 2) var(--spiel-navy-tief),
+    0 6px 24px rgb(0 0 0 / 35%);
+}
+
+/* Namensfeld eckig mit goldenem Rand statt rund. */
+:is(.bildschirm-abenteuer, .abenteuer-huelle) .abenteuer-namensfeld input {
+  border: var(--spiel-pixel) solid var(--spiel-gold-tief);
+  border-radius: 0;
+}
+
+/* ---------- Wahlknöpfe im Pixelrahmen (Rezept aus spielfarben.css) ---------- */
+
+:is(.bildschirm-abenteuer, .abenteuer-huelle) :is(.abenteuer-karte, .abenteuer-heldwahl-knopf) {
+  --knopf-grund: var(--spiel-creme);
+  --knopf-schrift: var(--spiel-navy);
+  --knopf-rand: var(--spiel-gold-tief);
+  --knopf-kante: var(--spiel-pergament-tief);
+  margin: var(--spiel-pixel);
+  border: 0;
+  border-radius: 0;
+  background: var(--knopf-grund);
+  color: var(--knopf-schrift);
+  box-shadow:
+    0 calc(var(--spiel-pixel) * -1) 0 0 var(--knopf-rand),
+    0 var(--spiel-pixel) 0 0 var(--knopf-rand),
+    calc(var(--spiel-pixel) * -1) 0 0 0 var(--knopf-rand),
+    var(--spiel-pixel) 0 0 0 var(--knopf-rand),
+    inset 0 calc(var(--spiel-pixel) * -1) 0 0 var(--knopf-kante);
+  image-rendering: pixelated;
+}
+
+/* Gewählt: Gold auf Navy wie der Hauptknopf (auch in der Wahl zu „Neues Spiel+“, hauptmenue.css). */
+:is(.bildschirm-abenteuer, .abenteuer-huelle)
+  :is(.abenteuer-karte, .abenteuer-heldwahl-knopf)[aria-pressed="true"] {
+  --knopf-grund: var(--spiel-gold);
+  --knopf-rand: var(--spiel-navy-tief);
+  --knopf-kante: var(--spiel-gold-tief);
+}
+
+/* Freie Karte der Begegnung (abenteuer.css): zusätzlich ein goldener Schein außen. */
+:is(.bildschirm-abenteuer, .abenteuer-huelle) .abenteuer-karte[data-frei="true"] {
+  box-shadow:
+    0 calc(var(--spiel-pixel) * -1) 0 0 var(--knopf-rand),
+    0 var(--spiel-pixel) 0 0 var(--knopf-rand),
+    calc(var(--spiel-pixel) * -1) 0 0 0 var(--knopf-rand),
+    var(--spiel-pixel) 0 0 0 var(--knopf-rand),
+    inset 0 calc(var(--spiel-pixel) * -1) 0 0 var(--knopf-kante),
+    0 0 0 calc(var(--spiel-pixel) * 2) var(--spiel-gold);
+}
+
+:is(.bildschirm-abenteuer, .abenteuer-huelle)
+  :is(.abenteuer-karte, .abenteuer-heldwahl-knopf):active:not(:disabled) {
+  --knopf-kante: transparent;
+  transform: translateY(2px);
+}
+
+/* ---------- Verweise als Knopf (Impressum, Datenschutz in „Daten und Rechtliches“) ---------- */
+
+/* Ein Link mit Knopfklasse stand links, die Knöpfe darüber mittig (Durchsicht 6.12.2026). */
+.bildschirm-abenteuer .abenteuer-menue > a:is(.knopf-zweit, .knopf-haupt) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Fenster über dem Hauptmenü quer ---------- */
+
+/* Über dem Hauptmenü gibt es keine Leiste oben, das Fenster darf quer oben beginnen: Erfolge,
+   Einstellungen und „Daten und Rechtliches“ zeigten sonst unter dem Rand der Welt nur zwei
+   Zeilen (Durchsicht 6.12.2026). */
+@media (orientation: landscape) and (max-height: 500px) {
+  .bildschirm-abenteuer:has(> .abenteuer-hauptmenue) > .abenteuer-menue {
+    inset-block-start: calc(var(--raster) * 2);
+    max-height: calc(100dvh - var(--raster) * 4);
+  }
+}
+
+/* ---------- Meldung eines Erfolgs über dem Steuerhinweis ---------- */
+
+/* Die Meldung „10 Erfolge erreicht! Mehr im Tagebuch …“ (erfolge.css, zwei Zeilen) lag über der
+   ersten Zeile des Hinweises darunter („Leg den Daumen auf den Joystick …“, Durchsicht
+   6.12.2026). Solange sie steht, rückt der Hinweis unter sie; steht der Held oben, steht der
+   Hinweis ohnehin unten (steuerhinweis.css). */
+.bildschirm-abenteuer:has(.abenteuer-erfolgsmeldung)
+  .abenteuer-welt:not([data-held="oben"])
+  .abenteuer-steuerhinweis {
+  top: calc(var(--sicher-oben) + var(--raster) * 8 + 6rem);
+}

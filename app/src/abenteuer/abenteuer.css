@@ -247,16 +247,20 @@ body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
 
 /* Unter und über dem stehenden Knopf schien der rollende Inhalt durch (im Tagebuch quer eine halbe
    Zeile unter „Schließen“, Spieler-Durchlauf 20.11.2026): Zwei Schatten in der Farbe des Fensters
-   decken den Streifen ab. Die ersten fünf Schatten sind der Pixelrahmen aus spielfarben.css. */
-.bildschirm-abenteuer .abenteuer-menue > .knopf-haupt {
+   decken den Streifen ab. Die ersten fünf Schatten sind der Pixelrahmen aus spielfarben.css.
+   Nur der letzte Knopf des Fensters steht unten: „Weiterspielen“ oben im Spielmenü deckte mit dem
+   Streifen die Überschrift „Bedienung“ darunter halb zu (Durchsicht der Oberflächen, 6.12.2026).
+   Die Streifen sind um einen Pixel breiter als der Knopf, sonst schienen die Ränder der Erfolge
+   links und rechts daneben durch (Erfolgsfenster, gleiche Durchsicht). */
+.bildschirm-abenteuer .abenteuer-menue > .knopf-haupt:last-child {
   box-shadow:
     0 calc(var(--spiel-pixel) * -1) 0 0 var(--knopf-rand),
     0 var(--spiel-pixel) 0 0 var(--knopf-rand),
     calc(var(--spiel-pixel) * -1) 0 0 0 var(--knopf-rand),
     var(--spiel-pixel) 0 0 0 var(--knopf-rand),
     inset 0 calc(var(--spiel-pixel) * -1) 0 0 var(--knopf-kante),
-    0 calc(var(--raster) * 3) 0 0 var(--spiel-creme),
-    0 calc(var(--raster) * -1) 0 0 var(--spiel-creme);
+    0 calc(var(--raster) * 3) 0 var(--spiel-pixel) var(--spiel-creme),
+    0 calc(var(--raster) * -1) 0 var(--spiel-pixel) var(--spiel-creme);
 }
 
 /* Fenster mit eigenem Rollbereich (Deckwahl): Nur der Inhalt rollt, die Knöpfe im Fuß stehen

@@ -237,3 +237,16 @@
   border-radius: 0;
   border-color: var(--spiel-pergament);
 }
+
+/* ---------- Lizenztext in der App (ui/bildschirme/Lizenztextansicht.tsx, 6.12.2026) ---------- */
+
+/* Die Absätze der Datei, umbrochen auf die Breite des Fensters (lange Adressen brechen auch). */
+:root[data-app-fassung="spiel"] .lizenztext-volltext {
+  overflow-wrap: anywhere;
+  font-size: var(--groesse-klein, 14px);
+  line-height: 1.45;
+}
+
+:root[data-app-fassung="spiel"] .lizenztext-volltext p {
+  margin: 0 0 var(--raster);
+}

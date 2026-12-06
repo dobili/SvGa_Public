@@ -13,7 +13,7 @@
  * Durchlauf, NeuesSpielPlus.tsx, 5.12.2026), damit der Weg aus dem Nachspiel nicht erst übers
  * Hauptmenü gesucht werden muss.
  * Abhängigkeiten: app/blattstapel.ts (Zurück-Taste schließt das Menü), i18n,
- * Menueeinstellungen.tsx, Sicherungsknopf.tsx, NeuesSpielPlus.tsx.
+ * Menueeinstellungen.tsx, Sicherungsknopf.tsx, NeuesSpielPlus.tsx, Paketloeschknopf.tsx.
  */
 import { useZurueckSchliesst } from "../../app/blattstapel";
 import { t } from "../../i18n/sprache";
@@ -22,6 +22,7 @@ import type { Spielpluswahl } from "../regeln/durchlauf";
 import { zumKartenanfang } from "../oberwelt/kartenanfang";
 import { Menueeinstellungen } from "./Menueeinstellungen";
 import { NeuesSpielPlus } from "./NeuesSpielPlus";
+import { Paketloeschknopf } from "./Paketloeschknopf";
 import { Sicherungsknopf } from "./Sicherungsknopf";
 import type { Sicherungsergebnis } from "./useSpeicherplaetze";
 
@@ -106,9 +107,7 @@ export function Spielmenue({
           {t("abenteuer.rechtliches.titel")}
         </button>
       )}
-      <button type="button" className="knopf-zweit" onClick={beiLoeschen}>
-        {t("abenteuer.paketLoeschen")}
-      </button>
+      <Paketloeschknopf beiLoeschen={beiLoeschen} />
       {beiZurueck && (
         <button type="button" className="knopf-zweit" onClick={beiZurueck}>
           {t("abenteuer.zurueckZurApp")}

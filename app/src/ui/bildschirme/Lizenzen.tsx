@@ -7,11 +7,22 @@
  * (/impressum/, /datenschutz/); hier nur die Verweise.
  * Alle Texte dieser Seite stehen in der Sprachdatei, damit es sie auch englisch gibt (AP 18).
  * Die Liste der Bausteine steht in lizenzbausteine.ts.
- * Abhängigkeiten: Kopfzeile, i18n, lizenzbausteine.ts.
+ * Im Spiel allein (Fassung „spiel“) öffnet „Lizenztext“ den Text in der App
+ * (Lizenztextansicht.tsx, Befund des Autors 6.12.2026), in der Buch-App die Textdatei in einem Tab.
+ * Abhängigkeiten: Kopfzeile, i18n, lizenzbausteine.ts, Lizenztextansicht.tsx, pwa/fassung.ts.
  */
+import { useState, type MouseEvent } from "react";
 import { t, type Textschluessel } from "../../i18n/sprache";
+import { nurSpiel } from "../../pwa/fassung";
 import { Kopfzeile } from "../komponenten/rahmen/Kopfzeile";
 import { BAUSTEINE, type Lizenzbaustein } from "./lizenzbausteine";
+import { Lizenztextansicht } from "./Lizenztextansicht";
+
+/** Ein offener Lizenztext: Name des Bausteins und Adresse der Datei. */
+interface OffenerText {
+  readonly name: string;
+  readonly adresse: string;
+}
 
 /** Ein Text eines Bausteins: Name, Lizenz oder Herkunft. */
 function bausteintext(baustein: Lizenzbaustein, feld: "name" | "lizenz" | "herkunft"): string {
@@ -23,6 +34,16 @@ function bausteintext(baustein: Lizenzbaustein, feld: "name" | "lizenz" | "herku
 
 /** Die Seite mit Impressum, Datenschutz und den Lizenzen aller Bausteine der App. */
 export function Lizenzen({ beiZurueck }: { beiZurueck?: () => void }) {
+  const [offen, setzeOffen] = useState<OffenerText | null>(null);
+  if (offen) {
+    return <Lizenztextansicht {...offen} beiZurueck={() => setzeOffen(null)} />;
+  }
+  /** Im Spiel allein den Text in der App zeigen statt der nackten Datei im neuen Tab. */
+  const zeigeText = (baustein: Lizenzbaustein, adresse: string) => (ereignis: MouseEvent) => {
+    if (!nurSpiel()) return;
+    ereignis.preventDefault();
+    setzeOffen({ name: bausteintext(baustein, "name"), adresse });
+  };
   return (
     <div className="bildschirm">
       <Kopfzeile
@@ -55,7 +76,12 @@ export function Lizenzen({ beiZurueck }: { beiZurueck?: () => void }) {
               {baustein.text && (
                 <>
                   {" · "}
-                  <a href={baustein.text} target="_blank" rel="noreferrer">
+                  <a
+                    href={baustein.text}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={zeigeText(baustein, baustein.text)}
+                  >
                     {t("lizenzen.lizenztext")}
                   </a>
                 </>

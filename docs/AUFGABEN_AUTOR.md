@@ -137,6 +137,33 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Fingerzeig spielen; oder in der Deckwahl am Reisebrett eine Karte gedrückt halten.
       Schon umgesetzt, Widerspruch genügt.
       **Antwort:** „N2993 ok“ oder was stört.
+- [ ] N2998. **Tagesrätsel (0.3.137, Schach-Abenteuer):** Schon umgesetzt, Widerspruch genügt.
+      Jeden Kalendertag gibt es ein Rätsel von Mr. Abernathy. Es kommt aus den geprüften
+      Aufgaben der Clubrunden, das Thema wechselt täglich (Matt in eins, Gabel, hängende Figur,
+      Fesselung, Mattbilder, Spieß, Matt in zwei), und an einem Tag ist es auf jedem Gerät mit
+      derselben Spielstärke dasselbe. Frei ab der ersten bestandenen Clubrunde (Sams Block in
+      Maple Falls). So findest du es: Tagebuch, Seite „Aufgaben“, ganz oben die Zeile
+      „Tagesrätsel“ mit dem Knopf „Lösen“. Ein Versuch je Tag; gelöst bringt 10 Münzen, an jedem
+      siebten Tag in Folge 20 dazu. Die Serie zählt die Tage in Folge, auch verfehlte; ein
+      ausgelassener Tag beginnt sie neu. Danach sagt Ambrose einen kurzen Satz, nach seinem
+      Abschied Mr. Abernathy. Bitte prüfen: einmal lösen (Münzen, „Serie: 1 Tag“), dann steht
+      in der Zeile „Morgen kommt das nächste“. Am Handy das Datum in den Einstellungen einen Tag
+      vor: neues Rätsel, Serie 2. Das Datum wieder zurück: kein Knopf, keine Münzen; die Uhr
+      zurückdrehen bringt nichts. Passt die Höhe der Münzen?
+- [ ] N2999. **Saisonturniere (0.3.137, Schach-Abenteuer):** Schon umgesetzt, Widerspruch genügt.
+      Nach dem Kalender des Handys steht die Turnierleiterin aus Capital City zweimal im Jahr
+      woanders: im Winter (1. Dezember bis Ende Februar) in der Bergstation von Summit City
+      (in der Halle) mit dem Schneeturnier, im Sommer (21. Juni bis 31. August) am
+      Sandstrand von Pinewood Camp (unten links) mit dem Strandturnier. Außerhalb der Saison
+      ist sie dort nicht. Das Turnier sind drei Stellungsduelle hintereinander gegen bekannte
+      Gegner (Winter: Kit, Sol, Haraldsen; Sommer: Ezra, Lou, Hollis), zwei Punkte gewinnen. Der
+      Sieg bringt einmal je Saison und Jahr eine Karte: im Winter „Kühler Kopf“, im Sommer
+      „Auszeit“. Wer schon gewonnen hat, darf noch einmal spielen, ohne Preis. Bitte prüfen:
+      Jetzt ist Winter, also in Summit City in die Bergstation gehen, die Turnierleiterin
+      ansprechen und spielen. Den Sommer ohne Warten: am Handy in den Einstellungen das Datum
+      auf einen Tag zwischen 21. Juni und 31. August stellen, die App neu laden und nach
+      Pinewood Camp gehen. Die Uhr in einen schon gewonnenen Winter zurückzudrehen bringt
+      keinen zweiten Preis. Passen Orte, Gegner und Preise?
 - [ ] N3003. **Ambroses Stimme (0.3.136, Schach-Abenteuer):** Schon umgesetzt, Widerspruch genügt.
       Ambroses Zeilen kann jetzt die Sprachausgabe deines Handys vorlesen, ohne Netz, wenn das
       Handy die Stimme gespeichert hat. Der Schalter steht im Spielmenü ganz unten unter „Musik

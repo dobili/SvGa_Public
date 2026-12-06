@@ -27,6 +27,8 @@ import type { Kartenspiel, Kartensorte } from "../schnittstelle/karten";
 import type { Kipppunkt, Partieauftrag, Partieergebnis } from "../schnittstelle/partie";
 import type { Abenteuerstand, Partiekarten } from "../schnittstelle/spielstand";
 import { profilDerLektion } from "./lektion";
+import { auftragDesTagesraetsels, TAGESRAETSEL } from "../regeln/tagesraetsel";
+import { tagDesGeraets } from "../regeln/tageskalender";
 
 /** Ein Gegnerprofil aus den Spieldaten (die Formen stimmen, das Schema hat sie geprüft). */
 function profilAus(daten: Gegnerdaten): Gegnerprofil {
@@ -266,13 +268,19 @@ export function ohneKopien(liste: readonly string[], weg: readonly string[]): st
 /**
  * Baut den Aufgabenauftrag zu einer Runde (Regelwerk R30, R31): Buchübungen und Themen aus
  * runden.json, Umfang aus dem Zeitbudget des Clubs, Schwierigkeit aus der Wertung und dem
- * Versuch. Null, wenn die Runde oder ihr Club fehlt.
+ * Versuch. Null, wenn die Runde oder ihr Club fehlt. Das Tagesrätsel (TAGESRAETSEL) baut
+ * regeln/tagesraetsel.ts für den heutigen Kalendertag des Geräts.
  */
 export function auftragFuerRunde(
   runde: string,
   daten: Spieldaten,
   stand: Abenteuerstand,
 ): Aufgabenauftrag | null {
+  // Tagesrätsel (regeln/tagesraetsel.ts): kein Eintrag in runden.json, eine Aufgabe des Tages.
+  if (runde === TAGESRAETSEL) {
+    const stufe = schwierigkeitAus(stand.wertung + postGameAufschlag(stand));
+    return auftragDesTagesraetsels(tagDesGeraets(new Date()), stufe);
+  }
   const r = daten.runden.find((x) => x.kennung === runde);
   const ort = r && daten.orte.find((o) => o.kennung === r.ort);
   if (!r || !ort) return null;

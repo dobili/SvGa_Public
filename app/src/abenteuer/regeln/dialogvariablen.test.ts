@@ -72,8 +72,11 @@ describe("Dialogvariablen aus Ergebnissen", () => {
       gegenstaende: ["taschenlampe"],
       karten: [{ kennung: "kuehlerKopf", anzahl: 1, erhalten: "2026-11-08T12:00:00Z" }],
     };
-    expect(variablenAusBesitz(stand)).toEqual({
+    expect(variablenAusBesitz(stand, new Date(2027, 0, 15))).toEqual({
       muenzen: 25,
+      // Saisonturniere: Januar 2027 gehört zum Winter 2026 (regeln/saison.ts).
+      saison: "winter",
+      saisonJahr: 2026,
       // Ward auf der Parkbank oder im Sessel (summit-city-huette.ink, ward_lektion).
       hierKarte: stand.position.karte,
       hatTaschenlampe: true,

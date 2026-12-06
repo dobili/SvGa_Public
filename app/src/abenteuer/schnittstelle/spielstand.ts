@@ -20,9 +20,16 @@
  * Heldin erstellt der Autor noch in PixelLab; bis dahin gilt im Spiel der Bogen held-0.
  */
 export type Heldfigur = "held-0" | "heldin-0";
-import type { Aufgabenauftrag, Aufgabenergebnis, Rundenstand } from "./aufgaben";
+import type {
+  Aufgabenauftrag,
+  Aufgabenergebnis,
+  Rundenstand,
+  Tagesraetselergebnis,
+} from "./aufgaben";
 import type { Kartenbesitz, Kartenspiel } from "./karten";
-import type { Ausgang, Nadelstufe, Partieergebnis } from "./partie";
+import type { Nadelstufe, Partieergebnis } from "./partie";
+import type { Revanche, Staerkevergleich } from "./revanche";
+export type { Revanche, Staerkevergleich } from "./revanche";
 import type { Partie } from "../../spiel/partie";
 
 /** Version dieses Spielstandformats; wächst unabhängig von SCHEMA_VERSION der App. */
@@ -115,27 +122,6 @@ export interface Protokolleintrag {
   readonly staerkevergleich?: Staerkevergleich;
 }
 
-/** Gegner gegen Held in Elo zu Beginn einer Partie. Beispiel: { gegner: 1100, held: 850 }. */
-export interface Staerkevergleich {
-  readonly gegner: number;
-  readonly held: number;
-}
-
-/**
- * Eine Revanche aus der Gegnergalerie (Wunsch des Autors, 6.12.2026; regeln/revanche.ts): eine
- * freie Partie ohne Folgen für die Geschichte. Sie steht nicht im Protokoll, weil Münzen,
- * Überheblichkeit, Sammlung und Rückblick das Protokoll lesen; hier zählt sie nur für Bilanz und
- * Erfolge.
- */
-export interface Revanche {
-  /** Kennung des Gegnerprofils, etwa „ironwood.bigJoe“ oder „herausforderer.tom“. */
-  readonly gegner: string;
-  readonly ausgang: Ausgang;
-  /** Ende der Partie (ISO). */
-  readonly beendet: string;
-  readonly staerkevergleich?: Staerkevergleich;
-}
-
 /**
  * Die Karten der laufenden Partie (Regelwerk R24): das gewählte Deck, was davon schon gespielt
  * wurde, und ob die Partie ein Wiedereinstieg ist (R20). Liegt im Spielstand, nicht in der Partie
@@ -186,6 +172,8 @@ export type Ergebniskarte =
       readonly moeglich: number;
       readonly bestanden: boolean;
       readonly reiheGeschafft: boolean;
+      /** Nach dem Tagesrätsel: Serie, Münzen, Satz (regeln/tagesraetsel.ts). */
+      readonly tagesraetsel?: Tagesraetselergebnis;
     };
 
 /** Gesammelte Partiefragmente von Ambroses alter Partie (Dokument 02, 3.3), als Halbzugindizes. */

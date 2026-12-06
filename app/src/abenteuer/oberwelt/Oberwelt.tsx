@@ -304,6 +304,7 @@ export function Oberwelt() {
           daten={welt.daten}
           beiSchliessen={() => setzeTagebuch(false)}
           {...tagebuchwege(k, partie, () => setzeTagebuch(false))}
+          beiRunde={runden.starteRunde}
         />
       )}
       {sprechblase && !dialog && !vorfuehrung && (

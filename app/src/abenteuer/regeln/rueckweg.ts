@@ -11,7 +11,11 @@
  * Gegner mapleFalls.coachDelgado, `ausgangMapleFallsClubkampf` = „sieg“, `nadelMapleFalls` = 3.
  */
 import type { Spieldaten } from "../daten/laden";
-import type { Aufgabenauftrag, Aufgabenergebnis } from "../schnittstelle/aufgaben";
+import type {
+  Aufgabenauftrag,
+  Aufgabenergebnis,
+  Tagesraetselergebnis,
+} from "../schnittstelle/aufgaben";
 import type { Nadelstufe, Partieergebnis } from "../schnittstelle/partie";
 import type { Abenteuerstand, Clubstand, Protokolleintrag } from "../schnittstelle/spielstand";
 import { mitRundenergebnis, reiheBestanden, wertung } from "./aufgaben";
@@ -21,6 +25,7 @@ import { besteNadel, clubnadel } from "./karten";
 import { herausfordererMuenzen } from "./herausforderer";
 import { MUENZEN, strassensiegMuenzen } from "./muenzen";
 import { gegnerDerTagespartie, standNachTagespartie } from "./tagesgegner";
+import { standNachTagesraetsel, tagDesAuftrags } from "./tagesraetsel";
 import { nachStoryPartie } from "./wertung";
 import { gegnerDerRevanche, standNachRevanche } from "./revanche";
 
@@ -168,6 +173,32 @@ export interface Rundenrueckweg {
   readonly bestanden: boolean;
   /** Mit dieser Runde ist die Aufgabenreihe des Clubs erstmals vollständig (R31). */
   readonly reiheGeschafft: boolean;
+  /** Nur nach dem Tagesrätsel: Serie, Münzen und der Satz dazu (regeln/tagesraetsel.ts). */
+  readonly tagesraetsel?: Tagesraetselergebnis;
+}
+
+/**
+ * Rückweg des Tagesrätsels: kein Rundenstand, keine Variablen einer Runde, nur Serie und Münzen
+ * des Tages, an dem es gestellt wurde (Kennung „tagesraetsel#<Tag>“). Gelöst heißt: die eine
+ * Aufgabe richtig.
+ */
+function tagesraetselRueckweg(
+  stand: Abenteuerstand,
+  ergebnis: Aufgabenergebnis,
+  tag: string,
+): Rundenrueckweg {
+  const w = wertung(ergebnis);
+  const geloest =
+    ergebnis.ergebnisse.length > 0 && ergebnis.ergebnisse.every((e) => e === "richtig");
+  const ohneRunde = { ...stand, laufendeAufgaben: null, aufgabenergebnis: null };
+  const nach = standNachTagesraetsel(ohneRunde, geloest, tag);
+  return {
+    ...w,
+    bestanden: geloest,
+    reiheGeschafft: false,
+    tagesraetsel: nach.ergebnis,
+    stand: nach.stand,
+  };
 }
 
 /**
@@ -195,6 +226,8 @@ export function standNachRunde(
   ergebnis: Aufgabenergebnis,
   daten: Spieldaten,
 ): Rundenrueckweg {
+  const tag = tagDesAuftrags(auftrag.kennung);
+  if (tag) return tagesraetselRueckweg(stand, ergebnis, tag);
   const w = wertung(ergebnis);
   const runden = mitRundenergebnis(stand.runden, auftrag, ergebnis);
   const runde = daten.runden.find((r) => r.kennung === auftrag.runde);

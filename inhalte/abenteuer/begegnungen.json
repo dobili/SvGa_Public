@@ -3140,6 +3140,102 @@
       },
       "kartenErlaubt": false,
       "danach": "silicon-bay-kellerclub.nova_danach"
+    },
+    {
+      "kennung": "summitCity.schneeturnier1",
+      "gegner": "summitCity.kit",
+      "farbe": "white",
+      "format": {
+        "art": "stellungsduell",
+        "zuege": 7,
+        "mindestvorteil": 1.0
+      },
+      "startstellung": {
+        "art": "vorrat",
+        "format": "stellungsduell"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false
+    },
+    {
+      "kennung": "summitCity.schneeturnier2",
+      "gegner": "summitCity.sol",
+      "farbe": "black",
+      "format": {
+        "art": "stellungsduell",
+        "zuege": 7,
+        "mindestvorteil": 1.0
+      },
+      "startstellung": {
+        "art": "vorrat",
+        "format": "stellungsduell"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false
+    },
+    {
+      "kennung": "summitCity.schneeturnier3",
+      "gegner": "summitCity.haraldsen",
+      "farbe": "white",
+      "format": {
+        "art": "stellungsduell",
+        "zuege": 7,
+        "mindestvorteil": 1.0
+      },
+      "startstellung": {
+        "art": "vorrat",
+        "format": "stellungsduell"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false
+    },
+    {
+      "kennung": "pinewoodCamp.strandturnier1",
+      "gegner": "pinewoodCamp.ezra",
+      "farbe": "white",
+      "format": {
+        "art": "stellungsduell",
+        "zuege": 7,
+        "mindestvorteil": 1.0
+      },
+      "startstellung": {
+        "art": "vorrat",
+        "format": "stellungsduell"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false
+    },
+    {
+      "kennung": "pinewoodCamp.strandturnier2",
+      "gegner": "portDelacroix.lou",
+      "farbe": "black",
+      "format": {
+        "art": "stellungsduell",
+        "zuege": 7,
+        "mindestvorteil": 1.0
+      },
+      "startstellung": {
+        "art": "vorrat",
+        "format": "stellungsduell"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false
+    },
+    {
+      "kennung": "pinewoodCamp.strandturnier3",
+      "gegner": "pinewoodCamp.hollis",
+      "farbe": "white",
+      "format": {
+        "art": "stellungsduell",
+        "zuege": 7,
+        "mindestvorteil": 1.0
+      },
+      "startstellung": {
+        "art": "vorrat",
+        "format": "stellungsduell"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false
     }
   ]
 }

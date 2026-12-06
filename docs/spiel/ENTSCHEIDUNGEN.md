@@ -4,6 +4,20 @@ Jede Entscheidung zum Spiel steht hier, damit spätere Sitzungen (auch mit Opus)
 können. Neueste Einträge oben. Offene Fragen stehen unten in „Offen“; der Autor antwortet über
 die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) oder im Chat.
 
+## 6.12.2026 abends – Tagesrätsel und Saisonturniere (N2998, N2999)
+
+- **Tagesrätsel:** Mr. Abernathy stellt es, Tagebuch › Aufgaben › „Lösen“, frei nach der ersten
+  bestandenen Clubrunde. Wahl fest aus dem Datum (`tagesraetsel#JJJJ-MM-TT`, sieben Themen im
+  Wechsel). Gelöst 10 Münzen (wie eine Clubrunde), jeder siebte Serientag 20 dazu; gewertet nur
+  ein Tag nach dem zuletzt gewerteten, damit Uhrverstellen nichts bringt. Nur Dialogvariablen
+  `tagesraetselAm`, `tagesraetselSerie`, kein neues Feld im Spielstand.
+- **Saisonturniere:** Winter (1.12. bis Ende Februar, Saisonjahr = Jahr des Dezembers) an der
+  Bergstation Summit City, Sommer (21.6. bis 31.8.) am Strand von Pinewood Camp; die
+  Turnierleiterin steht nur in der Saison dort, also nur, wo der Held schon hinkommt. Simultan an
+  drei Brettern, zwei Punkte gewinnen. Preis eine Karte (Winter „Kühler Kopf“, Sommer „Auszeit“;
+  nicht die Sanduhr, die ein Geschenk Ambroses ist), einmal je Saison und Jahr; danach „für die
+  Ehre“ ohne Preis. Offen: Die Gesamtsimulation setzt keine Saison, prüft die Turniere also nicht.
+
 ## 6.12.2026 abends – Ambroses Stimme, Erfolge, Gegnergalerie (N3001 bis N3003)
 
 - **Ambroses Stimme:** Web Speech API des Geräts, ohne Cloud-Dienst (Regel 7a), Schalter im

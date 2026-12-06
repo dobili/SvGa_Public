@@ -23,6 +23,7 @@ import { notizen } from "./notizbuch";
 import { gegnerakten } from "./steckbrieftext";
 import { Herausforderungen } from "./Herausforderungen";
 import { Gegnergalerie } from "./Gegnergalerie";
+import { Tagesraetselzeile } from "./Tagesraetsel";
 import { Tagesgegnerzeile } from "./Tagesgegnerzeile";
 import { TAGESGEGNER } from "../regeln/tagesgegner";
 import { EigeneSeiten } from "./Tagebuchseite";
@@ -44,7 +45,12 @@ export function AufgabenSeite({
   stand,
   daten,
   beiZielpfeil,
-}: Seitendaten & { readonly beiZielpfeil: (kennung: string) => void }) {
+  beiTagesraetsel,
+}: Seitendaten & {
+  readonly beiZielpfeil: (kennung: string) => void;
+  /** „Lösen“ beim Tagesrätsel (oberwelt/Tagesraetsel.tsx). */
+  readonly beiTagesraetsel: () => void;
+}) {
   const laufend = stand.quests.filter((q) => !q.erledigt);
   const erledigt = stand.quests.filter((q) => q.erledigt);
   const questdaten = (kennung: string) => daten.quests.find((q) => q.kennung === kennung);
@@ -60,6 +66,7 @@ export function AufgabenSeite({
         />
       )}
       <ul>
+        <Tagesraetselzeile stand={stand} beiLoesen={beiTagesraetsel} />
         <Tagesgegnerzeile
           stand={stand}
           daten={daten}

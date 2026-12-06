@@ -34,6 +34,24 @@
         "mapleFalls.schachabend5"
       ],
       "mindestens": 3
+    },
+    {
+      "kennung": "summitCity.schneeturnier",
+      "begegnungen": [
+        "summitCity.schneeturnier1",
+        "summitCity.schneeturnier2",
+        "summitCity.schneeturnier3"
+      ],
+      "mindestens": 2
+    },
+    {
+      "kennung": "pinewoodCamp.strandturnier",
+      "begegnungen": [
+        "pinewoodCamp.strandturnier1",
+        "pinewoodCamp.strandturnier2",
+        "pinewoodCamp.strandturnier3"
+      ],
+      "mindestens": 2
     }
   ]
 }

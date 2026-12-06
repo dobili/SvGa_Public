@@ -774,6 +774,31 @@
       "stil": "laendlich",
       "maske_fein": ["....", "....", "....", "....", ".##.", ".###", "###.", ".##."]
     },
+    "wr8StegPfaehleKanal": {
+      "quelle": "spiel/eigene/steg_pfaehle_kanal.png",
+      "breite": 32,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "steg",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "ebene": "boden",
+      "hinweis": "LimeZus Pier_15 mit Kanalwasser statt Seeblau (werkzeuge/steg_kanal.py, 6.12.2026)"
+    },
+    "wr8BootAmStegKanal": {
+      "quelle": "spiel/eigene/boot_am_steg_kanal.png",
+      "lauf": "senkrecht",
+      "breite": 32,
+      "hoehe": 64,
+      "kollision": false,
+      "art": "fahrzeug",
+      "blick": "oben",
+      "zustand": "gebraucht",
+      "stil": "laendlich",
+      "begehbar": true,
+      "begehbar_grund": "liegt im Wasser, dort läuft niemand",
+      "hinweis": "LimeZus Boat_1_Up_2 mit Kanalkräuseln statt blauem Ring (werkzeuge/steg_kanal.py, 6.12.2026)"
+    },
     "wr8Karotte": {
       "quelle": "modern-farm/Single_Files_16x16/Crops_16x16/Crop_Carrot_Ripe_1_16x16.png",
       "breite": 16,

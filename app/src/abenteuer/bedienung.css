@@ -143,11 +143,13 @@
 /* Der Ladestand („Geräusche werden geladen …“) stand oben in der Mitte und lag damit auf der Reihe:
    In der Welt steht er rechts oben, so breit, dass er die Reihe mit Sonnenstand frei lässt
    (Zeilenumbruch statt Überdeckung). */
+/* „Spiel geladen“ unter der Kopfreihe (Selbstprüfung 5.12.2026: lag über 🎫 und der Sonne);
+   neben den Münzen rechts, die in der Reihe stehen. */
 .bildschirm-abenteuer:has(> .abenteuer-welt) .abenteuer-ladestand {
-  top: calc(var(--sicher-oben) + var(--raster) * 2);
+  top: calc(var(--sicher-oben) + var(--kopfreihe-unten) + var(--raster));
   left: auto;
   right: calc(env(safe-area-inset-right) + var(--raster));
-  max-width: calc(100% - var(--raster) * 28 - env(safe-area-inset-left));
+  max-width: calc(100% - var(--raster) * 4 - env(safe-area-inset-left));
   transform: none;
   text-align: right;
 }
@@ -169,6 +171,15 @@
     ):has(.abenteuer-muenzen[data-sichtbar="ja"])
     .abenteuer-ergebnis.abenteuer-meldung {
     top: calc(var(--kopfreihe-unten) + var(--leistenknopf) + var(--raster) * 2);
+  }
+
+  .bildschirm-abenteuer:has(.abenteuer-muenzen[data-sichtbar="ja"]):has(
+      .abenteuer-reisebrettknopf
+    ):has(.abenteuer-reisenknopf)
+    .abenteuer-ladestand {
+    top: calc(
+      var(--sicher-oben) + var(--kopfreihe-unten) + var(--leistenknopf) + var(--raster) * 2
+    );
   }
 }
 

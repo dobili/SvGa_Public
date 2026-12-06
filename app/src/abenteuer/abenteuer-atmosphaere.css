@@ -427,8 +427,13 @@ body.abenteuer-mit-kulisse {
 }
 
 .abenteuer-warten h3 {
-  margin: calc(var(--raster) * 2) 0 0;
+  margin: var(--raster) 0 0;
   font-size: var(--groesse-normal, 1rem);
+}
+
+.abenteuer-wartezeit {
+  margin: calc(var(--raster) * 2) 0 0;
+  font-weight: bold;
 }
 
 .abenteuer-tageszeit {

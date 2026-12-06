@@ -21,9 +21,11 @@ export function Menueeinstellungen({ beiSchliessen }: { readonly beiSchliessen: 
     <>
       {lage && (
         <section className="abenteuer-warten" data-testid="abenteuer-warten">
-          <h3>
-            <Tageszeit stunde={lage.stunde} tag={lage.tag} /> {tSpiel("warten.titel")}
-          </h3>
+          {/* Uhrzeit und „Warten …“ getrennt (Selbstprüfung 5.12.2026: liefen ineinander). */}
+          <p className="abenteuer-wartezeit">
+            <Tageszeit stunde={lage.stunde} tag={lage.tag} />
+          </p>
+          <h3>{tSpiel("warten.titel")}</h3>
           <div className="abenteuer-wartezeile">
             {WARTEZIELE.map((z) => (
               <button

@@ -775,8 +775,8 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       quer mit dem Daumen gut treffen, sind sie groß genug und liegen sie nicht in der runden Ecke
       des iPhones? Antwort auch „heller“ oder „dunkler“ zum Licht.
       Vorgeprüft (5.12.): Bei 17:30 stehen die Knöpfe und die Sonne oben links, Tipp auf die Sonne
-      zeigt den Satz. Bekannt: Direkt nach dem Laden liegt „Spiel geladen …“ einige Sekunden über 🎫
-      und Sonne.
+      zeigt den Satz. „Spiel geladen …“ steht seit 0.3.128 unter der Knopfreihe, nicht mehr über
+      🎫 und Sonne.
       **Antwort:** „N2864 ok“ oder was stört.
 - [ ] N2726. **Warten und Schlafen mit Zeitraffer (25.11.2026):** Im Menü „Warten …“ bis Nacht
       wählen, an einer Bank „Ausruhen“ und im eigenen Bett „Schlafen“. Gut zwei Sekunden lang zieht
@@ -785,7 +785,7 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       darunter). Beim Schlafen steht „Du schläfst …“, und es wird Morgen. Zum Ende blendet es aus,
       und die Karte steht schon im neuen Licht. Ein Tippen überspringt.
       Dazu (früher N2682): Ein neuer Spielstand beginnt am Morgen; im Spielmenü (☰) steht oben „Tag
-      1, Morgen, 8 Uhr“ mit „Warten … bis Morgen, Mittag, Abend, Nacht“, nach „bis Nacht“ sind die
+      1, Morgen, 8 Uhr“ (seit 0.3.128 eine eigene Zeile) mit „Warten … bis Morgen, Mittag, Abend, Nacht“, nach „bis Nacht“ sind die
       Leute vom Tag fort. An einer Bank bietet der Aktionsknopf „Ausruhen“, am eigenen Bett
       „Schlafen bis morgen“. Ein Spieltag dauert etwa 2 Stunden Spielzeit; in Gesprächen, Partien,
       Läden und im Tagebuch steht die Uhr. Wo die Geschichte „Am Abend …“ oder „Nacht.“ erzählt,

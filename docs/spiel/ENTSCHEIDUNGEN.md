@@ -2350,3 +2350,15 @@ Kinder, ein Heizlüfter, kein Bildschirm.“); wer schon dort war, liest sie ohn
 - Wirtschaft: Mit 6 und 7 hat der sparsame Spieler am Ende 555 Münzen (beim Abspann unverändert
   205); die Grenze der Wirtschaftsauswertung steigt deshalb von 500 auf 600
   (gesamtsimulation-wirtschaft.cjs, test_abenteuer_simulation.py). Das Hauptspiel ändert sich nicht.
+
+## Gemini für Bilder generell, zwei Anzeigefehler (6.12.2026, 0.3.128)
+
+- Der Autor erlaubt, Gemini generell für die Bilderzeugung zu nutzen; sein Ausgabenlimit bremst,
+  wenn es zu viel wird. Regel 7a bleibt: Gemini erzeugt nur, beurteilt wird von Claude. Ein Helfer
+  erzeugt die offenen Bildwünsche (Nachspiel-Abenteuer 1, 4 bis 7, die 9 älteren Bilder).
+- Spielmenü: Uhrzeit („Tag 1, Morgen, 8 Uhr“) steht als eigene Zeile über „Warten …“; vorher
+  liefen beide in einer Überschrift ineinander (Selbstprüfung 5.12.2026).
+- „Spiel geladen …“ steht unter der Knopfreihe statt über 🎫 und dem Sonnenstand; sind die Münzen
+  im schmalen Hochformat unter die Reihe gerückt, steht der Hinweis darunter wie eine Meldung.
+- Die Empfehlungen zu den offenen Punkten aus Erweiterung H gelten als angenommen (Autor,
+  6.12.2026): englische Glossar-Zuordnung im Spiel, `#buch:`-Verweise nur bei laufender Buch-App.

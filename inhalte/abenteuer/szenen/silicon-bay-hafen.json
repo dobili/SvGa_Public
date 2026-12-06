@@ -179,12 +179,12 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "cc5StegPfaehle",
+      "moebel": "sb5StegPfaehleHafen",
       "feld": [46, 36],
       "bauteil_ok": true
     },
     {
-      "moebel": "cc5StegPfaehle",
+      "moebel": "sb5StegPfaehleHafen",
       "feld": [48, 36],
       "bauteil_ok": true
     },
@@ -531,7 +531,9 @@
     },
     {
       "moebel": "ci8PlakatBald",
-      "feld": [30, 13]
+      "feld": [30, 13],
+      "massstab": 0.7,
+      "versatz": [0, 14]
     },
     {
       "moebel": "sb9SchildHarborMaster",

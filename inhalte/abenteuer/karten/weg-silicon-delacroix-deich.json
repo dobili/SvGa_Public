@@ -19962,7 +19962,7 @@
      "name": "huetteTuer",
      "type": "ausloeser",
      "x": 3072,
-     "y": 432,
+     "y": 416,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -21528,7 +21528,7 @@
      "name": "by9HuetteKrebs",
      "type": "moebel",
      "x": 3040,
-     "y": 352,
+     "y": 336,
      "width": 80,
      "height": 80,
      "rotation": 0,
@@ -21537,7 +21537,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 424
+       "value": 408
       },
       {
        "name": "kollision",
@@ -21551,7 +21551,7 @@
      "name": "by9HuetteTheron",
      "type": "moebel",
      "x": 3232,
-     "y": 352,
+     "y": 336,
      "width": 80,
      "height": 80,
      "rotation": 0,
@@ -21560,7 +21560,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 424
+       "value": 408
       },
       {
        "name": "kollision",
@@ -21757,7 +21757,7 @@
      "id": 84,
      "name": "wg4LaubbaumB",
      "type": "moebel",
-     "x": 1744,
+     "x": 1792,
      "y": 384,
      "width": 64,
      "height": 64,

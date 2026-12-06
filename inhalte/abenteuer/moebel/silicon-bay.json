@@ -6343,6 +6343,17 @@
       ],
       "sortierlinie": 15,
       "hinweis": "alter Heizlüfter mit glühendem Gitter im Kellerclub, etwa 45 cm hoch, 7 × 12 im Maßstab der Figur innen (Regel 10.93); Sperre und Linie am Fuß, am vergrößerten Bild gesetzt (Gemini, feine Fassung, werkzeuge/bildwuensche_0612.py, 6.12.2026)"
+    },
+    "sb5StegPfaehleHafen": {
+      "quelle": "spiel/eigene/steg_pfaehle_hafen.png",
+      "breite": 32,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "steg",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "ebene": "boden",
+      "beschreibung": "Stegpfähle wie cc5StegPfaehle, das Wasser im dunklen Hafenton statt Türkis (werkzeuge/steg_pfaehle_hafen.py, Großkacheln-Durchsicht 6.12.2026)"
     }
   }
 }

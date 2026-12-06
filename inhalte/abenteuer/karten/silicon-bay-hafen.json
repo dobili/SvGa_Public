@@ -8671,7 +8671,7 @@
     },
     {
      "id": 44,
-     "name": "cc5StegPfaehle",
+     "name": "sb5StegPfaehleHafen",
      "type": "moebel",
      "x": 736,
      "y": 576,
@@ -8694,7 +8694,7 @@
     },
     {
      "id": 45,
-     "name": "cc5StegPfaehle",
+     "name": "sb5StegPfaehleHafen",
      "type": "moebel",
      "x": 768,
      "y": 576,
@@ -10383,9 +10383,9 @@
      "name": "ci8PlakatBald",
      "type": "moebel",
      "x": 480,
-     "y": 208,
-     "width": 32,
-     "height": 48,
+     "y": 222,
+     "width": 22,
+     "height": 34,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -10398,6 +10398,21 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.7
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../##/.."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../#####.../#####.../......../......../......../........"
       }
      ]
     },

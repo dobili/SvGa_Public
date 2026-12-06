@@ -62,7 +62,7 @@
     "#gppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppg#",
     "#gppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppg#",
     "#gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg#",
-    "#rrrrrrrrrrrrrrpprrrrrrrrrrrrrrrrrrrrrrppprrrrrrrrrrrrrrrrpprrrrrrrrrrr#",
+    "#rrrrrrrrrrrrrrpprrrrrrrrrrrrrrrrrrrrrrppprrrrrrrrrrrrrrrrppprrrrrrrrrr#",
     "#pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
     "#pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
     "#rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr#",
@@ -952,27 +952,27 @@
     },
     {
       "moebel": "cc4Hecke",
-      "feld": [60, 48],
+      "feld": [61, 48],
       "bauteil_ok": true
     },
     {
       "moebel": "cc4Hecke",
-      "feld": [62, 48],
+      "feld": [63, 48],
       "bauteil_ok": true
     },
     {
       "moebel": "cc4Hecke",
-      "feld": [64, 48],
+      "feld": [65, 48],
       "bauteil_ok": true
     },
     {
       "moebel": "cc4Hecke",
-      "feld": [66, 48],
+      "feld": [67, 48],
       "bauteil_ok": true
     },
     {
       "moebel": "cc4Hecke",
-      "feld": [68, 48],
+      "feld": [69, 48],
       "bauteil_ok": true
     },
     {

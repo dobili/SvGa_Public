@@ -10383,7 +10383,7 @@
      "name": "ci8PlakatBald",
      "type": "moebel",
      "x": 480,
-     "y": 222,
+     "y": 224,
      "width": 22,
      "height": 34,
      "rotation": 0,
@@ -10392,7 +10392,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 248
+       "value": 250
       },
       {
        "name": "kollision",

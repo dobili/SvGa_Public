@@ -1107,7 +1107,7 @@
     },
     {
       "moebel": "baumstumpf",
-      "feld": [18, 158]
+      "feld": [15, 158]
     },
     {
       "moebel": "baumstumpf",
@@ -1200,7 +1200,7 @@
       "typ": "tier",
       "feld": [20, 160],
       "eigenschaften": {
-        "von": "18,155",
+        "von": "19,155",
         "bis": "25,165",
         "verhalten": "flitzen"
       }

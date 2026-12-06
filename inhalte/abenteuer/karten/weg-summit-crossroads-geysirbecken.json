@@ -15589,7 +15589,7 @@
       {
        "name": "von",
        "type": "string",
-       "value": "18,155"
+       "value": "19,155"
       },
       {
        "name": "bis",
@@ -20989,7 +20989,7 @@
      "id": 226,
      "name": "baumstumpf",
      "type": "moebel",
-     "x": 288,
+     "x": 240,
      "y": 2528,
      "width": 32,
      "height": 16,

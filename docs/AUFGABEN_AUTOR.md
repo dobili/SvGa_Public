@@ -137,13 +137,31 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Fingerzeig spielen; oder in der Deckwahl am Reisebrett eine Karte gedrückt halten.
       Schon umgesetzt, Widerspruch genügt.
       **Antwort:** „N2993 ok“ oder was stört.
-- [ ] N2995. **Bots der Schach-App mit Pixelporträt (Schach-App):** Schon umgesetzt in 0.3.133,
-      Widerspruch genügt. Die vorgefertigten Bots zeigen in der App jetzt ihr Porträt aus dem
-      Spiel, feiner nachgezeichnet (144 × 144) und mit einem Gesichtsausdruck nach ihrer
-      Persönlichkeit. 52 von 84 sind fertig; die übrigen 32 zeigen bis dahin ihr altes Bild und
-      kommen nach. In der Sprechblase steht jetzt „Kurz vorgestellt“. Bitte prüfen: Spielen,
-      Gegner wählen, durch die Bots blättern. Sind die Bilder scharf (keine verwaschenen Pixel),
-      passt der Ausdruck zur Beschreibung, und stört der Stilmix mit den noch alten Bildern?
+- [ ] N2995. **Porträts in der Schach-App (0.3.134):** Schon umgesetzt, Widerspruch genügt. Alle
+      84 Bots haben jetzt ihr feines Pixelporträt (144 × 144) mit Ausdruck nach ihrer
+      Persönlichkeit, leicht gedreht (Dreiviertelansicht, wie besprochen; im Spiel bleiben die
+      Porträts frontal). Neu ist die Porträtsammlung mit 120 Bildern statt des Baukastens:
+      Profil, „Name und Porträt“, Altersgruppe wählen, dann ein Bild. Dieselbe Sammlung bietet
+      der Editor für eigene Bots. Bitte prüfen: Spielen, Gegner wählen, durch die Bots blättern;
+      Profil, Porträt wählen; einen eigenen Bot anlegen und ihm ein Bild geben. Sind die Bilder
+      scharf, passt der Ausdruck, und stört die leichte Drehung irgendwo?
+- [ ] N2996. **Große Kartendurchsicht (0.3.134, Schach-Abenteuer):** Schon umgesetzt,
+      Widerspruch genügt. Alle Karten außer Maple Falls sind in Handyausschnitten durchgesehen
+      (11 Pakete) und die Funde behoben; dazu alle deine Empfehlungen vom 6.12.: tote Zeder als
+      grauer Stamm mit Spechtlöchern und Kreidepfeil, Canyonfluss mit Schleifen und
+      Sandbänken, Leiterwagen statt Blumenkarren (Prärie, Scheune), Linde am Dorfplatz
+      Lockport, offener Gatterflügel in Crossroads, Gangway an der Küstenfähre, Bahnsteigbänke
+      in Riverton von hinten, Graureiher im Bach von Cedar Creek, Stativfernrohr an der
+      Sternwarte, Telegrafenleitung mit Durchhang an der Staubstraße, Ortsschild „REST STOP“
+      und Schlagbaum in Ironwood, Banner „STATE CHAMPIONSHIP“, Tankstellentheke, Gleis bis zur
+      Goldader, Gideon tritt in der Erinnerung aus der Tür. Zeichnung: Erdränder an
+      Landstraßen ausgefranst statt gezackt, Winterdächer ganz verschneit, keine Pfützen im
+      Winter, Böschungen mit Stufen, Bison größer als das Pferd. Gemini war wieder am
+      Monatslimit, deshalb sind die neuen Bilder von Hand gezeichnet; die Gemini-Aufträge liegen
+      bereit. Ausschnitte jeder geänderten Stelle stehen in der Bildmappe, die Claude dir
+      geschickt hat. Beim Spielen: Wirkt etwas an diesen Stellen falsch? Offen: Das Kind an der
+      Sternwarte hat noch kein eigenes kleines Fernrohr, und der Grenzstein im Zedernwald ist
+      nur aus der Beschreibung gestrichen.
 - [ ] N2994. **Deine acht Kartenfunde vom 6.12. (Schach-Abenteuer):** Schon umgesetzt,
       Widerspruch genügt. Wo du sie siehst:
       (1) Wasserfall im Park von Maple Falls: Der Bach oben ist jetzt so breit wie der Fall.

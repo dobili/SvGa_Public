@@ -4,6 +4,25 @@ Jede Entscheidung zum Spiel steht hier, damit spätere Sitzungen (auch mit Opus)
 können. Neueste Einträge oben. Offene Fragen stehen unten in „Offen“; der Autor antwortet über
 die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) oder im Chat.
 
+## 6.12.2026 – Große Kartendurchsicht, Empfehlungen umgesetzt (N2996)
+
+- **Alle Empfehlungen angenommen (Wunsch des Autors, 6.12.2026):** „Ich folge hier all deinen
+  Empfehlungen. Bitte einfach direkt umsetzen.“ Umgesetzt in 0.3.134.
+- **Tote Zeder:** laut Geschichte ein gewöhnlicher abgestorbener Stamm mit Specht und
+  Kreidepfeil 1, kein Monster; neues Bild (Autor: „ich denke nicht“, dass sie wie ein Monster
+  aussehen soll).
+- **Canyonfluss:** Was die Beschreibung sagt (Schleifen, Sandbänke), zeigt auch die Karte
+  (Autor, 6.12.2026).
+- **Porträts:** Gedreht (Dreiviertelansicht) nur in der App; im Spiel bleiben sie frontal
+  (Autor, 6.12.2026).
+- **Bleiben wie sie sind:** Hausboot, Rentner, Flohmarktplakat, Diplom-Plakat, Schulhecke,
+  Wohnmobil.
+- **Gemini:** wieder am Monatslimit (429); alle elf Bilder von Hand gezeichnet, Aufträge für
+  eine spätere Neufassung in werkzeuge/bilder_durchsicht_0612.py (privat).
+- **Zusammenführen:** Drei Tiefenbefunde zwischen den Paketen (Turnhalle Hochebene, Plakat
+  Silicon Bay, Nische am Eckgeländer der Glasbrücke) und ein Tierweg (Geysirbecken) im
+  Hauptchat behoben.
+
 ## 28.11.2026 – Bücherbasar, Angriffsregel in Ironwood, Namen, Mira in der Garage (N2848)
 
 - **Q27-3 (Empfehlung nach Regel 9, umgesetzt, Widerspruch genügt):** Der Lokführer, mit dem

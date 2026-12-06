@@ -254,6 +254,8 @@ STELLEN: dict[str, tuple[str, ...]] = {
     ),
     "am ausloeser": (
         "riverton-aussen:Die Tür des Wohnwagens steht",
+        # Abenteuer 7 (6.12.2026): Ladentür am Hafen, der Held steht davor (Satz vor dem Wechsel).
+        "silicon-bay-kellerclub:Die Tür des leeren Ladens", "silicon-bay-kellerclub:Die Ladentür ist offen",
         "capital-arena-aussen:Die breite Treppe vor der", "capital-arena-aussen:Auf der Treppe vor der Arena",
         "cedar-creek-aussen:Der Bücherbasar der", "cedar-creek-aussen:Auf einem Tisch neben der",
         "cedar-creek-aussen:Im Schilf am Steg glänzt", "cedar-creek-aussen:Der Steg liegt still in der",
@@ -290,6 +292,8 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "summit-city-huette:Nach dreißig Zügen hat", "summit-city-huette:{rivale} zieht den Turm.",
         "summit-city-huette:Ward zieht ihren König ein", "summit-city-huette:Er stellt die polierte",
         "summit-city-huette:{angesprochen:Ein alter Mann",
+        # Abenteuer 7 (6.12.2026): „Keine Uhr“ meint die Schachuhr, die im Kellerclub fehlt.
+        "silicon-bay-kellerclub:An vier runden Tischen", "silicon-bay-kellerclub:Vor Nova steht ein",
     ),
     "nur zu hoeren": (
         "capital-arena-halle:Aus der Halle kommt ein Gong.", "cedar-creek-archiv:Über dir schlägt die Uhr.",
@@ -307,6 +311,9 @@ STELLEN: dict[str, tuple[str, ...]] = {
         # Abenteuer 4 und 5 (5.12.2026): Postkarte von Teague, Tischset von Hector im Poststapel.
         "maple-falls-wohnzimmer:Eine Postkarte mit einem", "maple-falls-wohnzimmer:Eine Postkarte aus Iron",
         "maple-falls-wohnzimmer:Ganz unten ein Tischset",
+        # Abenteuer 6 und 7 (6.12.2026): Karte von Tamsin, Postkarte von Theo im Poststapel.
+        "maple-falls-wohnzimmer:„Eli aus dem Park wohnt", "maple-falls-wohnzimmer:Eine Postkarte aus Silicon",
+        "maple-falls-wohnzimmer:„Acht Kinder, ein Heizlüfter",
         "capital-arena-aussen:Dann lacht er, laut, von ganz", "cedar-creek-aussen:Unten im Archiv der",
         "crossroads-raststaette:König der Hügel, von Abe am",
         "crossroads-raststaette:Königsrennen, von Earl am",

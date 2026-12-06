@@ -48,8 +48,11 @@ const SPIELER = ["sparsam", "normal", "verschwenderisch"];
  * Höchster Rest des sparsamen Spielers am Ende. 500 seit 1.12.2026 (vorher 400): Mit den
  * Herausforderern erreicht er die Hütte in Summit City vor dem Laden und bekommt die Turmregel
  * dort geschenkt; vorher kaufte er sie für 100 Münzen, obwohl sie ihm kurz danach geschenkt wurde.
+ * 600 seit 6.12.2026: Die Nachspiel-Abenteuer 1 bis 7 bringen nach dem Abspann zusammen etwa 375
+ * Münzen (Questlohn und Runden); mit 6 und 7 lag der sparsame Spieler bei 555, beim Abspann
+ * unverändert bei 205. Die Wirtschaft des Hauptspiels ändert sich dadurch nicht.
  */
-const REST_HOECHSTENS = 500;
+const REST_HOECHSTENS = 600;
 const HOECHSTENS_VERSUCHE = 30;
 
 /**

@@ -856,6 +856,22 @@
       "text": "fund.tischsetNr1.text",
       "bild": "bilder/fund-schlussstellung-fernpartie.webp",
       "nachspiel": true
+    },
+    {
+      "kennung": "kreideFenster",
+      "ort": "wegRivertonIronwood",
+      "name": "fund.kreideFenster.name",
+      "text": "fund.kreideFenster.text",
+      "bild": "bilder/fund-kreide2.webp",
+      "nachspiel": true
+    },
+    {
+      "kennung": "turnierplakatNova",
+      "ort": "siliconBay",
+      "name": "fund.turnierplakatNova.name",
+      "text": "fund.turnierplakatNova.text",
+      "bild": "bilder/fund-teilnehmerausweis.webp",
+      "nachspiel": true
     }
   ]
 }

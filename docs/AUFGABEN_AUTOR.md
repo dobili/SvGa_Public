@@ -86,6 +86,36 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Vorgeprüft (5.12.): Gesamtsimulation und Lesefassung spielen Poststapel und alle drei
       Abenteuer ohne Sackgasse bis „Quest abgeschlossen“. Offen nur: Lesen sie sich rund, sind sie
       klein genug?
+- [ ] N2988. **Nach dem Abspann, Abenteuer 6 und 7 (0.3.127):** Im Poststapel
+      bei Mama liegen jetzt zusätzlich eine Karte von Tamsin (Eli traut sich nicht zu schreiben,
+      also schreibt sie: „Klopf einfach!“) und eine Postkarte von Theo („Acht Kinder, ein Heizlüfter, kein
+      Bildschirm. Komm vorbei.“). Beide Abenteuer gibt es deutsch und englisch.
+      1. „Bitte klopfen“ (Wärterhaus an der Brücke zwischen Riverton und Ironwood): An der Tür
+      „Bitte klopfen. Wirklich.“ Eli aus dem Park schreibt mit Kreide von innen ans Fenster. Dort
+      steht die Fernpartie seines Großvaters mit den Schiffern, dreißig Jahre alt (Brett aus Abb.
+      5.22, hängende Bauern). Du spielst sie durch die Scheibe weiter (12 Züge), dann macht Eli
+      die Tür auf und spielt eine ganze Partie mit dir. Danach sagt er sein erstes Wort laut.
+      15 Münzen, Fund Kreide vom Wärterfenster.
+      2. „Unter dem Heizlüfter“ (Silicon Bay, Hafen): Durch die Tür von Ames leerem Laden geht es
+      die Treppe hinunter in Dr. Lins Kellerclub (neuer Raum mit vier Tischen, Kreidetafel,
+      Theo, Nova und fünf Kindern). Erst stellt Theo dir drei Fallen (Rätsel), dann spielt Nova
+      mit dir ohne Karten, ohne Uhr, ohne Zuschauer. Zum Schluss erzählt Dr. Lin von Novas
+      erstem freien Turnier; das Plakat hängt danach an der Wand. 30 Münzen, Fund Novas
+      Turnierplakat, Tagebucheintrag.
+      Abweichungen vom Konzept (Widerspruch genügt): Schiffer statt Lokführer, weil unter der
+      Brücke der Kanal fährt; das Wärterhaus bekommt keinen Innenraum; Eli steht nicht auf der
+      Karte und spricht nur durch die Kreide; die Karte von Tamsin ist neu, damit man das
+      Wärterhaus findet. Beim Kellerclub ein Raum statt zwei (Ladentür, gleich die Treppe
+      hinunter); drei Fallen-Rätsel statt des Simultans gegen fünf Kinder, weil die Kinder kein
+      Porträt haben; ein Fundstück statt des Bretthintergrunds; der Heizlüfter wird nur erzählt.
+      Dr. Lin, Theo und Nova stehen weiter auch in der Akademie. Die Münzgrenze der
+      Wirtschaftsprüfung steigt von 500 auf 600: Der sparsame Spieler endet mit 555 Münzen (am
+      Abspann hat er 205, der Rest kommt aus den Nachspielen). Wer bei 500 bleiben will, streicht
+      die Belohnungen von 6 und 7.
+      Bildwünsche offen: Porträt Eli (vorläufig das von Ike), Fundbild Kreidestück, Turnierplakat
+      als Fundbild und Wandbild, Heizlüfter, Bretthintergrund Kellerclub.
+      Prüfen: Lesen sich beide Geschichten rund? Ist der Kellerclub gemütlich genug, ist Nova zu
+      stark?
 - [ ] N2987. **Sammlung im Tagebuch (0.3.125):** Tagebuch öffnen, das neue
       Lesezeichen mit dem Stern („Sammlung“, englisch „Collection“) hinter den Funden. Je
       Sammelziel eine Zeile mit „x von y“ und Balken: Fundstücke, Clubnadeln, Goldnadeln,
@@ -94,7 +124,7 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       verlorene Seiten, Spuren von Perfect Move und Kreidespringer, sobald ihre Suche begonnen hat.
       Eine volle Sammlung hat goldenen Rand, Stern und „Vollständig!“. Darunter „Fundstücke nach
       Ort“ zum Aufklappen: Gefundenes mit Bild und Namen, Fehlendes nur als „?“, Orte, an denen du
-      noch nicht warst, ohne Namen in einer Gruppe. Die fünf Funde der Nachspiel-Abenteuer zählen
+      noch nicht warst, ohne Namen in einer Gruppe. Die sieben Funde der Nachspiel-Abenteuer zählen
       von Anfang an mit, stehen vor dem Abspann aber nur unter „Noch nicht zu finden“, danach an
       ihrem Ort. Entscheidungen (Widerspruch genügt): Gegner des Tages und Ambroses Blickpunkte
       fehlen (der Spielstand merkt sich nicht, wen du an welchem Tag besiegt hast; Blickpunkte

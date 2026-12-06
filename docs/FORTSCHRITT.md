@@ -66,6 +66,10 @@ Stand: 5.12.2026, mittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Hand d
 - 6.12.: J gab es schon (beliebig viele Speicherplätze seit 27.11.). M gemessen: auch bei 10×
   gedrosselter CPU volles Lauftempo, nach dem Kartenwechsel 1,4 bis 2,4 s bis flüssig (ENTSCHEIDUNGEN).
   Damit sind I bis M fertig. Nächster Schritt: Nachspiel 6 und 7 (Dokument 34).
+- 0.3.127 (6.12.2026): Nachspiel-Abenteuer 6 „Bitte klopfen“ (Wärterhaus, Fensterpartie mit Eli) und 7
+  „Unter dem Heizlüfter“ (Dr. Lins Kellerclub, neuer Raum, drei Fallen, Partie gegen Nova), deutsch und
+  englisch; Münzgrenze der Wirtschaftsprüfung 600. Offen: Bildwünsche Eli, Kreide, Turnierplakat,
+  Heizlüfter, Kellerclub-Brett.
 - Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,
   Taschenlampe, Schaukelstuhl, kurzes Geländer, Fahrrad klein).
 

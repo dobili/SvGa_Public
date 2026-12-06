@@ -76,6 +76,13 @@ VAR briefTeagueGelesen = false
 VAR briefHectorGelesen = false
 VAR saeckeBegonnen = false
 VAR pachtBegonnen = false
+// Abenteuer 6 und 7 (Karte von Tamsin, Postkarte von Theo): bitteKlopfenBegonnen setzt
+// weg-riverton-ironwood.ink, kellerclubBegonnen silicon-bay-kellerclub.ink; wer schon dort war,
+// liest ohne Auftrag.
+VAR briefTamsinGelesen = false
+VAR briefTheoGelesen = false
+VAR bitteKlopfenBegonnen = false
+VAR kellerclubBegonnen = false
 VAR rivalin = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
@@ -484,10 +491,13 @@ On Saturday a bicycle bell rings outside. Juno is waiting at the front door{fahr
 
 // Dokument 34 (Nach dem Abspann, Leitplanke 7; Konzept vom 5.12.2026): Nach dem Epilog liegt bei
 // Mama ein Stapel Post. Je Brief eine Zeile, eine Variable und eine Quest (quests.json:
-// ghostTown.postPruitt, desertSprings.postRivale, ironwood.postTeague, mapleFalls.postHector); Lily (Abenteuer 1) braucht keinen Brief, Mama
-// nennt sie nur. Wer schon bei Mr. Pruitt, {rivale}, Mr. Teague oder Hector war, liest den Brief
-// ohne neuen Auftrag (steinAuftragGesehen, kisteBegonnen, saeckeBegonnen, pachtBegonnen), sonst bliebe die Briefquest offen. Ambrose spricht hier nie
-// (Q21-5), keine Jahreszeit (Leitplanke 6). Quest des Einstiegs: mapleFalls.post.
+// ghostTown.postPruitt, desertSprings.postRivale, ironwood.postTeague, mapleFalls.postHector,
+// wegRivertonIronwood.postTamsin, siliconBay.postTheo); Lily (Abenteuer 1) braucht keinen Brief,
+// Mama nennt sie nur. Wer schon bei Mr. Pruitt, {rivale}, Mr. Teague, Hector, am Wärterhaus oder im
+// Kellerclub war, liest den Brief ohne neuen Auftrag (steinAuftragGesehen, kisteBegonnen,
+// saeckeBegonnen, pachtBegonnen, bitteKlopfenBegonnen, kellerclubBegonnen), sonst bliebe die
+// Briefquest offen. Ambrose spricht hier nie (Q21-5), keine Jahreszeit (Leitplanke 6). Quest des
+// Einstiegs: mapleFalls.post.
 === post_nach_epilog ===
 ~ postGesehen = true
 Mom has put a stack of mail on the table, held together with a rubber band. Letters, cards, a flyer from the hardware store in Riverton. #sprecher:erzaehler
@@ -545,10 +555,38 @@ A postcard from Ironwood, with an old railroad station on it. Mr. Teague. You've
 At the very bottom, a placemat from the diner, folded. On the back, in ballpoint: “Chess night at the diner. We need everyone. You especially. – Hector” #sprecher:erzaehler
 Hector. He's worried about the lease, everybody here says so. #sprecher:mutter #stimmung:nachdenklich
 When it's time, let me know. I'll play too, I've been practicing. #sprecher:mutter #stimmung:lacht
--> post_rest
+-> post_brief_tamsin
 
 === post_brief_hector_bekannt ===
 At the very bottom, a placemat from the diner, written on in ballpoint. So Hector wrote the chess night down for you too. #sprecher:erzaehler
+-> post_brief_tamsin
+
+// Abenteuer 6 „Bitte klopfen“: Eli traut sich nicht zu schreiben, also schreibt Tamsin für ihn.
+=== post_brief_tamsin ===
+{bitteKlopfenBegonnen: -> post_brief_tamsin_bekannt}
+~ briefTamsinGelesen = true
+In between, a card from Riverton, written in felt-tip marker, the letters as big as pawns. #sprecher:erzaehler
+“Eli from the park stays with his grandpa in the bridge keeper's house on the way to Ironwood a lot now. He wants to write to you but doesn't dare. So I'm doing it. Just knock! – Tamsin” #sprecher:erzaehler
+A boy in a little house by a bridge. Sounds like someone who likes being alone. #sprecher:mutter #stimmung:nachdenklich
+But not as much as he thinks. Otherwise nobody would have written for him. #sprecher:mutter #stimmung:laechelt
+-> post_brief_theo
+
+=== post_brief_tamsin_bekannt ===
+In between, a card from Tamsin in Riverton: Eli, the bridge keeper's house, “Just knock!” You've already knocked. #sprecher:erzaehler
+-> post_brief_theo
+
+// Abenteuer 7 „Unter dem Heizlüfter“: Theos Postkarte aus Silicon Bay.
+=== post_brief_theo ===
+{kellerclubBegonnen: -> post_brief_theo_bekannt}
+~ briefTheoGelesen = true
+A postcard from Silicon Bay. On the front, the old harbor; on the back, a table with neatly filled-in boxes. #sprecher:erzaehler
+“Eight kids, one space heater, no screens. Come by. At the harbor, in the shop with the ‘Coming soon’ sign, down the stairs. – Theo” #sprecher:erzaehler
+Underneath, smaller: “I measured. It's worth it.” #sprecher:erzaehler
+A basement full of kids and only one space heater. Bring something warm. #sprecher:mutter #stimmung:lacht
+-> post_rest
+
+=== post_brief_theo_bekannt ===
+A postcard from Theo in Silicon Bay, with a table on the back. You've already been to the basement club. #sprecher:erzaehler
 -> post_rest
 
 === post_rest ===

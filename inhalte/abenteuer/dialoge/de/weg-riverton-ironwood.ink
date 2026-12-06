@@ -16,6 +16,7 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibFund(kennung)
 EXTERNAL gibKarte(kennung)
+EXTERNAL schreibeTagebuch(name)
 
 VAR dimeGetroffen = false
 VAR wegRivertonIronwoodTafelBestanden = false
@@ -50,6 +51,14 @@ VAR wegRivertonIronwoodTafelVersucht = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR ablauf = "szene"
+// Nach dem Abspann, Abenteuer 6 „Bitte klopfen“ (docs/spiel/34_Nach_dem_Abspann.md): epilogGesehen
+// setzt maple-falls-dachboden.ink, die Ausgänge der Fensterpartie und der Partie gegen Eli die Hülle
+// (regeln/dialogvariablen.ts), bitteKlopfenBegonnen und bitteKlopfenFertig diese Datei.
+VAR epilogGesehen = false
+VAR bitteKlopfenBegonnen = false
+VAR bitteKlopfenFertig = false
+VAR ausgangWegRivertonIronwoodFensterpartie = ""
+VAR ausgangWegRivertonIronwoodEli = ""
 
 // ---------------------------------------------------------------- Mr. Dale
 
@@ -231,7 +240,113 @@ Am Rastanleger treibt eine Konservendose mit Deckel. Darin steckt ein trockener 
 // ---------------------------------------------------------------- Brücke: Ansehen (Runde 6)
 
 === waerterhaus ===
-Ein Häuschen mit vernagelter Tür. Auf dem Schild steht „Brückenwärter. Bitte klopfen.“ Niemand klopft hier mehr. #sprecher:erzaehler
+{not epilogGesehen:
+    Ein Häuschen mit vernagelter Tür. Auf dem Schild steht „Brückenwärter. Bitte klopfen.“ Niemand klopft hier mehr. #sprecher:erzaehler
+    -> END
+}
+{
+- bitteKlopfenFertig: -> waerterhaus_alltag
+- not bitteKlopfenBegonnen: -> waerterhaus_zettel
+- ausgangWegRivertonIronwoodFensterpartie == "" or ausgangWegRivertonIronwoodFensterpartie == "abgebrochen": -> waerterhaus_fenster
+- ausgangWegRivertonIronwoodEli == "" or ausgangWegRivertonIronwoodEli == "abgebrochen": -> waerterhaus_tuer
+- else: -> waerterhaus_ende
+}
+
+// ---------------------------------------------------------------- Nach dem Abspann: Bitte klopfen
+
+// Abenteuer 6 (docs/spiel/34_Nach_dem_Abspann.md): Nach dem Epilog sind die Bretter vom Wärterhaus
+// ab. Eli aus dem Park von Riverton richtet es mit seinem Großvater her, dem Brückenwärter. Der hat
+// dreißig Jahre lang mit den Schiffern eine Fernpartie gespielt, ein Zug je Durchfahrt, mit Kreide
+// ans Fenster. Seit kaum noch Kähne fahren, steht sie. Quest wegRivertonIronwood.bitteKlopfen:
+// klopfen (Start), Fensterpartie als Stellungsduell durch die Scheibe (Abbildung 5.22, hängende
+// Bauern, 12 Züge), dann Elis erste Partie mit jemandem gegenüber (Rolle strasse, leicht).
+// Abweichung vom Konzept: Schiffer statt Lokführer (unter der Brücke fährt der Kanal, keine Bahn);
+// kein Innenraum, alles an Fenster und Tür. Eli steht nicht auf der Karte und spricht fast nicht:
+// Er schreibt mit Kreide ans Glas (Erzählzeilen, wie Caleb in Abenteuer 1). Ambrose schweigt.
+=== waerterhaus_zettel ===
+Am Wärterhaus sind die Bretter ab. Die Tür ist frisch gestrichen, das Fenster daneben geputzt. #sprecher:erzaehler
+Unter dem alten Schild klebt ein neuer Zettel: „Bitte klopfen. Wirklich.“ #sprecher:erzaehler
+* [Klopfen]
+    -> waerterhaus_klopfen
+* [Weitergehen]
+    Hinter dem Fenster bewegt sich der Vorhang ein kleines Stück und fällt wieder zurück. #sprecher:erzaehler
+    -> END
+
+=== waerterhaus_klopfen ===
+~ bitteKlopfenBegonnen = true
+Du klopfst. Drinnen scharrt ein Stuhl, dann ist es still. #sprecher:erzaehler
+Hinter der Scheibe taucht ein Gesicht auf: Eli aus dem Park von Riverton, der Junge, der immer allein am leuchtenden Tisch saß. #sprecher:erzaehler
+Er macht nicht auf. Er nimmt ein Stück Kreide und schreibt von innen an die Scheibe, Buchstabe für Buchstabe, damit du es lesen kannst: „Hallo.“ #sprecher:erzaehler
+Darunter steht etwas Älteres, halb verwischt: eine ganze Stellung in Kreide, Feld für Feld. #sprecher:erzaehler #brett:haengendebauern
+Eli schreibt weiter: „Opa. Brückenwärter. 30 Jahre. Mit den Schiffern.“ #sprecher:erzaehler
+Nach und nach verstehst du es. Jeder Kahn, der unter der Brücke durchfuhr, brachte einen Zug mit. Der Schiffer rief ihn hinauf, der Brückenwärter schrieb ihn ans Fenster und seinen eigenen darunter. #sprecher:erzaehler
+Ein Zug je Durchfahrt, dreißig Jahre lang. Jetzt fahren kaum noch Kähne, und die Partie steht. #sprecher:erzaehler
+Schwarz hat zwei Bauern nebeneinander in der Mitte, c5 und d5, ohne Nachbarn: hängende Bauern. Stark, solange sie stehen. Schwach, sobald einer ziehen muss. #sprecher:erzaehler #brett:haengendebauern
+Eli zeigt auf dich, dann auf die weißen Figuren. Dann schreibt er: „Du bist der Kahn?“ #sprecher:erzaehler
+-> waerterhaus_fenster_wahl
+
+=== waerterhaus_fenster ===
+Hinter der Scheibe taucht Elis Gesicht auf. Die Stellung in Kreide steht noch da, die zwei Bauern in der Mitte. #sprecher:erzaehler #brett:haengendebauern
+Er tippt mit der Kreide ans Glas: „Kahn?“ #sprecher:erzaehler
+-> waerterhaus_fenster_wahl
+
+=== waerterhaus_fenster_wahl ===
++ [Nicken und deinen Zug außen an die Scheibe schreiben]
+    Du schreibst deinen Zug außen ans Glas, Eli seinen von innen darunter. Zwischen euch ist nur die Scheibe. #sprecher:erzaehler
+    ~ beginnePartie("wegRivertonIronwood.fensterpartie")
+    -> END
++ [„Ich komme wieder.“]
+    Eli nickt. Das „Hallo“ wischt er nicht weg. #sprecher:erzaehler
+    -> END
+
+// Rückmeldung nach der Fensterpartie (begegnungen.json `danach`): Jeder Ausgang führt weiter; Eli
+// macht danach die Tür auf und bietet die erste Partie mit jemandem gegenüber an.
+=== fenster_danach ===
+{ausgangWegRivertonIronwoodFensterpartie == "" or ausgangWegRivertonIronwoodFensterpartie == "abgebrochen": -> waerterhaus_fenster}
+{
+- ausgangWegRivertonIronwoodFensterpartie == "sieg":
+    Nach zwölf Zügen fällt der Bauer auf c5. Eli starrt eine Weile auf die Lücke. Dann schreibt er: „Opa hat das nie geschafft.“ #sprecher:erzaehler
+- ausgangWegRivertonIronwoodFensterpartie == "remis":
+    Nach zwölf Zügen stehen die beiden Bauern noch, aber keiner kommt mehr vorwärts. Eli schreibt: „Remis. Wie immer.“ #sprecher:erzaehler
+- else:
+    Nach zwölf Zügen stehen die beiden Bauern fester als vorher. Eli schreibt: „Opa sagt, die halten.“ Darunter malt er einen Haken. #sprecher:erzaehler
+}
+-> waerterhaus_tuer
+
+=== waerterhaus_tuer ===
+Eli sieht lange auf das Glas. Dann verschwindet sein Gesicht. #sprecher:erzaehler
+Die Tür geht auf, nur so weit, dass ein Klappbrett hindurchpasst. Eli legt es auf die Schwelle und setzt sich drinnen auf den Boden. Draußen ist Platz für dich auf der Stufe. #sprecher:erzaehler
+Kein Glas mehr dazwischen. Er sieht dich nicht an, nur das Brett. #sprecher:erzaehler
++ [Dich auf die Stufe setzen und spielen]
+    Eli stellt die Figuren auf. Seine Hände sind schneller als sein Mut. #sprecher:erzaehler
+    ~ beginnePartie("wegRivertonIronwood.eli")
+    -> END
++ [„Morgen.“]
+    Eli nickt. Das Brett lässt er auf der Schwelle liegen, als wollte er nicht, dass du es vergisst. #sprecher:erzaehler
+    -> END
+
+// Rückmeldung nach der Partie gegen Eli (begegnungen.json `danach`, Quest Schritt 3): Jeder Ausgang
+// schließt das Abenteuer; Eli sagt sein erstes Wort laut.
+=== waerterhaus_ende ===
+{ausgangWegRivertonIronwoodEli == "" or ausgangWegRivertonIronwoodEli == "abgebrochen": -> waerterhaus_tuer}
+~ bitteKlopfenFertig = true
+{
+- ausgangWegRivertonIronwoodEli == "sieg":
+    Elis König liegt. Er stellt ihn wieder auf, ganz langsam, und sieht dich zum ersten Mal an. #sprecher:erzaehler
+- ausgangWegRivertonIronwoodEli == "remis":
+    Remis. Eli zählt die Figuren nach, als könnte eine fehlen. Dann sieht er dich zum ersten Mal an. #sprecher:erzaehler
+- else:
+    Dein König liegt. Eli starrt darauf, als hätte er etwas kaputtgemacht. Dann sieht er dich zum ersten Mal an. #sprecher:erzaehler
+}
+„Noch eine“, sagt er. Laut. Es ist das erste Wort, das du von ihm hörst. #sprecher:erzaehler
+Er gibt dir ein Stück Kreide vom Fensterbrett, abgegriffen und kurz. An die Scheibe schreibt er: „Für die Schiffer. Falls einer kommt und ich nicht da bin.“ #sprecher:erzaehler
+~ gibFund("kreideFenster")
+Auf dem Zettel an der Tür streicht er „Wirklich“ durch. #sprecher:erzaehler
+~ schreibeTagebuch("bitteKlopfen")
+-> END
+
+=== waerterhaus_alltag ===
+{~Am Fenster des Wärterhauses steht eine neue Stellung in Kreide. Darunter, in Elis Schrift: „Kahn?“|Auf dem Zettel an der Tür steht nur noch „Bitte klopfen.“ Das „Wirklich“ ist durchgestrichen.|Neben der Tür lehnt ein Klappbrett. Auf der Scheibe stehen zwei Spalten Züge, eine in einer fremden Schrift: Ein Schiffer ist durchgekommen.} #sprecher:erzaehler
 -> END
 
 === aussicht_tal ===

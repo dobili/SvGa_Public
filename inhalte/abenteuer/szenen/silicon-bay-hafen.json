@@ -2,7 +2,7 @@
   "karte": "siliconBay.hafen",
   "datei": "karten/silicon-bay-hafen.json",
   "art": "aussen",
-  "beschreibung": "Der alte Hafen von Silicon Bay unterhalb der Terrasse des Campus; eine Stützmauer trägt die Terrasse, in der Mitte führt die Treppe in zwei Läufen herunter auf die Hafenstraße. Oben die alten Häuser: der Fischladen der Fischhalle, der Laden für Hafenbedarf, die Bäckerei, Ames leerer Kurzwarenladen mit dem Schild „Coming soon“ und dem Plakat „Bald geöffnet“ und gleich rechts der Treppe die Hafenmeisterei mit Schild und Flagge; daneben trocknen Netze über Fischkisten, am Ostende der Straße steht der Angelladen. Am Südrand der Straße Laternen in festen Abständen, am Kai ein Gemüsekarren mit Händlerin. Links das Fährhäuschen, davor am Kai die Küstenfähre, 18 Kacheln lang, sie liegt mit der Bordwand an der Kaimauer, die Gangway reicht auf den Kai. In der Mitte das kleine Fischerboot, ein Ruderboot mit Angel; davor der Arbeitsplatz der Fischer: ein gelber Portalkran, Kistenstapel, hölzerne Fischkisten, Trockengestelle mit Netzen, ein an Land gelegtes Kanu, Bretter und Fässer, die Hafenarbeiter zur Kaikante tragen. Bänke mit Blick aufs Wasser, Poller an der Kaikante; die Kaimauer fällt mit Leitern und Reifenfendern zum Wasser ab. Rechts der Steg der Inselfähre mit einem Motorboot und der rot-weiße Leuchtturm auf einer Mole, zu dessen Tür ein Weg um den Turm führt. Erster Eindruck (27.11.2026): Auf den Flachdächern von Fisch, Ship Supply und Bakery stehen Klimageräte, Lüftung und Luken. Die Fährkasse am Fähranleger ist ein blaugraues Holzhäuschen mit Schalter, Fahrplan und Rettungsring; an der Hafenmeisterei steht ein Signalmast mit drei bunten Flaggen; der Bretterstapel liegt.",
+  "beschreibung": "Der alte Hafen von Silicon Bay unterhalb der Terrasse des Campus; eine Stützmauer trägt die Terrasse, in der Mitte führt die Treppe in zwei Läufen herunter auf die Hafenstraße. Oben die alten Häuser: der Fischladen der Fischhalle, der Laden für Hafenbedarf, die Bäckerei, Ames leerer Kurzwarenladen mit dem Schild „Coming soon“ und dem Plakat „Bald geöffnet“ und gleich rechts der Treppe die Hafenmeisterei mit Schild und Flagge; daneben trocknen Netze über Fischkisten, am Ostende der Straße steht der Angelladen. Am Südrand der Straße Laternen in festen Abständen, am Kai ein Gemüsekarren mit Händlerin. Links das Fährhäuschen, davor am Kai die Küstenfähre, 18 Kacheln lang, sie liegt mit der Bordwand an der Kaimauer, die Gangway reicht auf den Kai. In der Mitte das kleine Fischerboot, ein Ruderboot mit Angel; davor der Arbeitsplatz der Fischer: ein gelber Portalkran, Kistenstapel, hölzerne Fischkisten, Trockengestelle mit Netzen, ein an Land gelegtes Kanu, Bretter und Fässer, die Hafenarbeiter zur Kaikante tragen. Bänke mit Blick aufs Wasser, Poller an der Kaikante; die Kaimauer fällt mit Leitern und Reifenfendern zum Wasser ab. Rechts der Steg der Inselfähre mit einem Motorboot und der rot-weiße Leuchtturm auf einer Mole, zu dessen Tür ein Weg um den Turm führt. Erster Eindruck (27.11.2026): Auf den Flachdächern von Fisch, Ship Supply und Bakery stehen Klimageräte, Lüftung und Luken. Die Fährkasse am Fähranleger ist ein blaugraues Holzhäuschen mit Schalter, Fahrplan und Rettungsring; an der Hafenmeisterei steht ein Signalmast mit drei bunten Flaggen; der Bretterstapel liegt. Nachspiel (Abenteuer 7): Durch die Tür des Kurzwarenladens führt nach dem Epilog eine Treppe hinunter in Dr. Lins Kellerclub (Auslöser kellerclubTuer); Ames steht deshalb links neben der Tür.",
   "boden": "pflaster",
   "wandart": "stein",
   "kante": "klippe",
@@ -1049,6 +1049,10 @@
     {
       "name": "hafenmeistereiTuer",
       "feld": [39, 16]
+    },
+    {
+      "name": "kellerclubTuer",
+      "feld": [26, 16]
     }
   ],
   "figuren": [],
@@ -1056,10 +1060,10 @@
     {
       "name": "ames",
       "typ": "statist",
-      "feld": [26, 16],
+      "feld": [24, 16],
       "eigenschaften": {
-        "von": "26,16",
-        "bis": "26,16",
+        "von": "24,16",
+        "bis": "24,16",
         "rolle": "herr",
         "tun": "steht vor seinem leeren Laden",
         "wann": "tag"

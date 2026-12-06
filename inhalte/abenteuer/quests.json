@@ -4657,6 +4657,165 @@
           }
         }
       ]
+    },
+    {
+      "kennung": "wegRivertonIronwood.postTamsin",
+      "titel": "quest.postTamsin.titel",
+      "typ": "hilfe",
+      "ort": "wegRivertonIronwood",
+      "haupt": false,
+      "klein": true,
+      "start": {
+        "art": "dialog",
+        "knoten": "maple-falls-wohnzimmer.post_brief_tamsin"
+      },
+      "schritte": [
+        {
+          "text": "quest.postTamsin.schritt1",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "weg-riverton-ironwood.waerterhaus_klopfen"
+          },
+          "ziel": {
+            "karte": "wegRivertonIronwood.bruecke",
+            "objekt": "waerterhaus"
+          }
+        }
+      ]
+    },
+    {
+      "kennung": "wegRivertonIronwood.bitteKlopfen",
+      "titel": "quest.bitteKlopfen.titel",
+      "typ": "hilfe",
+      "ort": "wegRivertonIronwood",
+      "haupt": false,
+      "klein": true,
+      "start": {
+        "art": "dialog",
+        "knoten": "weg-riverton-ironwood.waerterhaus_klopfen"
+      },
+      "schritte": [
+        {
+          "text": "quest.bitteKlopfen.schritt1",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "wegRivertonIronwood.fensterpartie",
+            "ausgang": ["sieg", "remis", "niederlage"]
+          },
+          "ziel": {
+            "karte": "wegRivertonIronwood.bruecke",
+            "objekt": "waerterhaus"
+          }
+        },
+        {
+          "text": "quest.bitteKlopfen.schritt2",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "wegRivertonIronwood.eli",
+            "ausgang": ["sieg", "remis", "niederlage"]
+          },
+          "ziel": {
+            "karte": "wegRivertonIronwood.bruecke",
+            "objekt": "waerterhaus"
+          }
+        },
+        {
+          "text": "quest.bitteKlopfen.schritt3",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "weg-riverton-ironwood.waerterhaus_ende"
+          },
+          "wirkungen": [
+            {
+              "art": "muenzen",
+              "anzahl": 15
+            }
+          ],
+          "ziel": {
+            "karte": "wegRivertonIronwood.bruecke",
+            "objekt": "waerterhaus"
+          }
+        }
+      ]
+    },
+    {
+      "kennung": "siliconBay.postTheo",
+      "titel": "quest.postTheo.titel",
+      "typ": "hilfe",
+      "ort": "siliconBay",
+      "haupt": false,
+      "klein": true,
+      "start": {
+        "art": "dialog",
+        "knoten": "maple-falls-wohnzimmer.post_brief_theo"
+      },
+      "schritte": [
+        {
+          "text": "quest.postTheo.schritt1",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "silicon-bay-kellerclub.lin_beginn"
+          },
+          "ziel": {
+            "karte": "siliconBay.kellerclub",
+            "objekt": "linKeller"
+          }
+        }
+      ]
+    },
+    {
+      "kennung": "siliconBay.kellerclub",
+      "titel": "quest.kellerclub.titel",
+      "typ": "hilfe",
+      "ort": "siliconBay",
+      "haupt": false,
+      "klein": true,
+      "start": {
+        "art": "dialog",
+        "knoten": "silicon-bay-kellerclub.lin_beginn"
+      },
+      "schritte": [
+        {
+          "text": "quest.kellerclub.schritt1",
+          "ereignis": {
+            "art": "aufgaben",
+            "runde": "siliconBay.kellerFallen"
+          },
+          "ziel": {
+            "karte": "siliconBay.kellerclub",
+            "objekt": "theoKeller"
+          }
+        },
+        {
+          "text": "quest.kellerclub.schritt2",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "siliconBay.kellerNova",
+            "ausgang": ["sieg", "remis", "niederlage"]
+          },
+          "ziel": {
+            "karte": "siliconBay.kellerclub",
+            "objekt": "novaKeller"
+          }
+        },
+        {
+          "text": "quest.kellerclub.schritt3",
+          "ereignis": {
+            "art": "dialog",
+            "knoten": "silicon-bay-kellerclub.lin_ende"
+          },
+          "wirkungen": [
+            {
+              "art": "muenzen",
+              "anzahl": 30
+            }
+          ],
+          "ziel": {
+            "karte": "siliconBay.kellerclub",
+            "objekt": "linKeller"
+          }
+        }
+      ]
     }
   ]
 }

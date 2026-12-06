@@ -56,6 +56,9 @@ GEPRUEFT: dict[str, str] = {
     "crossroads-aussen:slick:Er sieht dich und springt von den Stufen": "Bewegung im Gespräch.",
     "erinnerung-siedlung:letzter_brief:Stiefel auf der Treppe": "Gideon geht in der Erinnerung.",
     "maple-falls-aussen:lily_lektion:Du setzt den Springer auf ihr Brett": "Bewegung im Gespräch.",
+    "maple-falls-wohnzimmer:post_brief_theo:„Acht Kinder, ein Heizlüfter": (
+        "Theos Postkarte (Nachspiel, Abenteuer 7) beschreibt den Weg zum Kellerclub, kein Weg im Gespräch."
+    ),
     "maple-falls-dachboden:epilog_lily:An einem Nachmittag im Oktober": "Epilog, eigene Szene.",
     "maple-falls-dachboden:epilog_lily:- Lily klettert auf den Schaukelstuhl": "Lily im Raum.",
     # Anwesenheit (28.11.2026): Mama auf den Stufen spielt beim Betreten der Außenkarte (Eingang).

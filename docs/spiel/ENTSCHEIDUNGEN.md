@@ -2303,3 +2303,50 @@ Rückkehr reist weiter, sobald ein anderer Umweg gilt (sonst blieb sie beim erst
 - Urteil: Für die Android-Veröffentlichung reicht das; ein schwaches Handy stockt nur kurz beim
   Kartenwechsel. Möglicher späterer Gewinn: Bilder der Nachbarkarten vorab dekodieren, um das
   längste Bild bei 10× zu kürzen (nur wenn Leser es melden).
+
+6.12.2026, Version (setzt der Hauptchat): Nach dem Abspann, Abenteuer 6 und 7 aus
+docs/spiel/34_Nach_dem_Abspann.md gebaut (N2988), deutsch und englisch. Der Poststapel bei Mama hat
+zwei weitere Karten: Tamsin schreibt für Eli („Klopf einfach!“), Theo schickt seine Postkarte („Acht
+Kinder, ein Heizlüfter, kein Bildschirm.“); wer schon dort war, liest sie ohne neuen Auftrag
+(Quests wegRivertonIronwood.postTamsin, siliconBay.postTheo).
+- „Bitte klopfen“ (wegRivertonIronwood.bitteKlopfen, weg-riverton-ironwood.ink): Nach dem Epilog
+  sind die Bretter vom Wärterhaus ab, an der Tür „Bitte klopfen. Wirklich.“ Eli schreibt mit Kreide
+  von innen ans Fenster. Dort steht seit dreißig Jahren die Fernpartie seines Großvaters mit den
+  Schiffern (#brett:haengendebauern, Abb. 5.22, hängende Bauern c5 und d5). Fensterpartie im Format
+  „Vorteil herausarbeiten“ aus Abb. 5.22 (die Stellung ist ausgeglichen, Engine +0,1; 12 Züge, Weiß,
+  mindestens +1,0), danach macht Eli die Tür auf:
+  Partie aus der Grundstellung gegen Eli (neues Gegnerprofil, aktuell −150, Verteidiger). Jeder
+  Ausgang führt weiter; Eli sagt sein erstes Wort laut („Noch eine“). Belohnung: 15 Münzen, Fund
+  Kreide vom Wärterfenster.
+- „Unter dem Heizlüfter“ (siliconBay.kellerclub, neue Datei silicon-bay-kellerclub.ink): Die Tür von
+  Ames leerem Kurzwarenladen am Hafen (neuer Übergang kellerclubTuer, nur nach dem Epilog; Ames
+  steht zwei Felder weiter links) führt in den neuen Innenraum siliconBay.kellerclub (14 × 13,
+  Steinboden, Backstein, Treppe, Kreidetafel, vier Rundtische ohne Uhren). Dr. Lin, Theo, Nova und
+  fünf Kinder als Statisten (drei mit Satz). Ablauf: Theos drei Fallen (Aufgabenrunde
+  siliconBay.kellerFallen, Thema Falle), dann Nova ohne Karten und ohne Uhr (Begegnung
+  siliconBay.kellerNova, Gegnerprofil siliconBay.novaKeller, aktuell +50, Eröffnung frei), dann
+  Dr. Lin: Novas erstes freies Turnier, das Plakat hängt danach an der Nordwand (Möbel mit `wenn`
+  kellerclubFertig). Belohnung: 30 Münzen, Fund Novas Turnierplakat, Tagebucheintrag.
+- Abweichungen vom Konzept (Widerspruch genügt): Bei 6 Schiffer statt Lokführer (unter der Brücke
+  fährt der Kanal); kein Innenraum, alles an Fenster und Tür; Eli steht nicht auf der Karte und
+  spricht nur durch die Kreide (Erzählzeilen wie Caleb in Abenteuer 1: eine Figur, deren Bedingung
+  umschlägt, liefe sonst vom nächsten Übergang herein), daher auch kein Tagesablauf; die Karte von
+  Tamsin ist neu (der Zettel allein hätte das Abenteuer nur durch Zufall gefunden). Bei 7 eine
+  Innenkarte statt zwei (Tür, Treppe, Keller); eine Aufgabenrunde mit drei Fallen statt des
+  Simultans gegen fünf Kinder (ein Simultan zeigt für jedes Brett ein Porträt, die Kinder haben
+  keins, und das Konzept will kein neues Porträt); ein Fund statt des Bretthintergrunds
+  „Kellerclub“; der Heizlüfter ist nur erzählt. Lin, Theo und Nova stehen weiter auch in der
+  Akademie (bisheriger Stand, nicht angefasst).
+- Bilder vorläufig: Elis Porträt ist das von Ike, die Fundbilder sind Kreide 2 und der
+  Teilnehmerausweis, Novas Plakat ist ein Klassenzimmerplakat (pd6Plakat). Bildwünsche: Porträt
+  Eli, Fundbild Kreidestück, Fundbild und Wandbild Turnierplakat, Heizlüfter als Möbel,
+  Bretthintergrund Kellerclub. Neu im privaten Paket: spiel/grafik/karten/siliconBay.kellerclub.png
+  (Hintergrund aus kartenbild, nicht committet).
+- Prüfungen: Die Bildprüfung der Übergänge meldet für kellerclubAusgang drei Befunde (sie erwartet
+  innen eine Tür in der Südwand, weil der Keller direkt von der Straße betreten wird; eine
+  Treppe im Keller ist hier richtig). Sprecherort und Erzählzeit je ein Eintrag mit Grund
+  (linKeller ist nicht Lin in der Akademie; Theos Postkarte beschreibt einen Weg, kein Gehen im
+  Gespräch).
+- Wirtschaft: Mit 6 und 7 hat der sparsame Spieler am Ende 555 Münzen (beim Abspann unverändert
+  205); die Grenze der Wirtschaftsauswertung steigt deshalb von 500 auf 600
+  (gesamtsimulation-wirtschaft.cjs, test_abenteuer_simulation.py). Das Hauptspiel ändert sich nicht.

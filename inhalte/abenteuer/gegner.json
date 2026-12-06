@@ -4007,6 +4007,57 @@
           "wert": "universell"
         }
       ]
+    },
+    {
+      "kennung": "wegRivertonIronwood.eli",
+      "name": "figur.eli.name",
+      "rolle": "strasse",
+      "portraet": "portraets/ike.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": -150
+      },
+      "gewichte": {
+        "koenigPassiv": 1.2,
+        "schlagVerpasst": 1.2
+      },
+      "stil": "verteidiger",
+      "eroeffnung": {
+        "art": "frei"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "verteidiger"
+        },
+        {
+          "art": "fehlerart",
+          "wert": "schlagVerpasst"
+        }
+      ]
+    },
+    {
+      "kennung": "siliconBay.novaKeller",
+      "name": "figur.nova.name",
+      "rolle": "clubmitglied",
+      "portraet": "portraets/nova.svg",
+      "staerke": {
+        "art": "aktuell",
+        "versatz": 50
+      },
+      "gewichte": {
+        "ungenau": 0.8
+      },
+      "stil": "positionsspieler",
+      "eroeffnung": {
+        "art": "frei"
+      },
+      "steckbrief": [
+        {
+          "art": "stil",
+          "wert": "positionsspieler"
+        }
+      ]
     }
   ]
 }

@@ -661,6 +661,34 @@
           "art": "legal"
         }
       ]
+    },
+    {
+      "kennung": "haengendebauern",
+      "konzept": "Hängende Bauern",
+      "buch": "5.22",
+      "fen": "r2q1rk1/pb1nbpp1/5n1p/2pp4/7B/2NBPN2/PP3PPP/2RQ1RK1 w - - 0 13",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [
+            {
+              "feld": "c5",
+              "farbe": "rot"
+            },
+            {
+              "feld": "d5",
+              "farbe": "rot"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
     }
   ]
 }

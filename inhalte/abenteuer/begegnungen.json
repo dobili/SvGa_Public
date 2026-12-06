@@ -3096,6 +3096,49 @@
       },
       "kartenErlaubt": false,
       "zeit": "wahl"
+    },
+    {
+      "kennung": "wegRivertonIronwood.fensterpartie",
+      "gegner": "wegRivertonIronwood.eli",
+      "farbe": "white",
+      "format": {
+        "art": "vorteil",
+        "zuege": 12,
+        "mindestvorteil": 1.0
+      },
+      "startstellung": {
+        "art": "abbildung",
+        "nummer": "5.22"
+      },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "danach": "weg-riverton-ironwood.fenster_danach"
+    },
+    {
+      "kennung": "wegRivertonIronwood.eli",
+      "gegner": "wegRivertonIronwood.eli",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": true,
+      "danach": "weg-riverton-ironwood.waerterhaus_ende"
+    },
+    {
+      "kennung": "siliconBay.kellerNova",
+      "gegner": "siliconBay.novaKeller",
+      "farbe": "zufall",
+      "format": {
+        "art": "partie"
+      },
+      "startstellung": {
+        "art": "grundstellung"
+      },
+      "kartenErlaubt": false,
+      "danach": "silicon-bay-kellerclub.nova_danach"
     }
   ]
 }

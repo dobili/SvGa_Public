@@ -607,6 +607,16 @@
       "buchuebungen": [],
       "themen": ["matt2", "mattbilder"],
       "anzahl": 3
+    },
+    {
+      "kennung": "siliconBay.kellerFallen",
+      "danach": "silicon-bay-kellerclub.fallen_danach",
+      "ort": "siliconBay",
+      "steller": "siliconBay.theo",
+      "reihe": false,
+      "buchuebungen": [],
+      "themen": ["falle"],
+      "anzahl": 3
     }
   ]
 }

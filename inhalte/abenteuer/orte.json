@@ -3504,6 +3504,12 @@
           "datei": "karten/silicon-bay-hafenmeisterei.json",
           "name": "ort.siliconBay.hafenmeisterei",
           "innen": true
+        },
+        {
+          "kennung": "siliconBay.kellerclub",
+          "datei": "karten/silicon-bay-kellerclub.json",
+          "name": "ort.siliconBay.kellerclub",
+          "innen": true
         }
       ],
       "figuren": [
@@ -3538,6 +3544,25 @@
           "sprite": "figuren/theo.png",
           "dialog": "silicon-bay-akademie.theo",
           "gegner": "siliconBay.theo"
+        },
+        {
+          "kennung": "siliconBay.linKeller",
+          "name": "figur.lin.name",
+          "sprite": "figuren/lin.png",
+          "dialog": "silicon-bay-kellerclub.lin"
+        },
+        {
+          "kennung": "siliconBay.novaKeller",
+          "name": "figur.nova.name",
+          "sprite": "figuren/nova.png",
+          "dialog": "silicon-bay-kellerclub.nova",
+          "gegner": "siliconBay.novaKeller"
+        },
+        {
+          "kennung": "siliconBay.theoKeller",
+          "name": "figur.theo.name",
+          "sprite": "figuren/theo.png",
+          "dialog": "silicon-bay-kellerclub.theo"
         },
         {
           "kennung": "siliconBay.dash",
@@ -3838,6 +3863,26 @@
           "ziel": {
             "karte": "siliconBay.hafen",
             "ausloeser": "hafenmeistereiTuer"
+          }
+        },
+        {
+          "name": "kellerclubTuer",
+          "karte": "siliconBay.hafen",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "siliconBay.kellerclub",
+            "ausloeser": "kellerclubAusgang"
+          },
+          "wenn": "epilogGesehen",
+          "dialog": "silicon-bay-kellerclub.tuer"
+        },
+        {
+          "name": "kellerclubAusgang",
+          "karte": "siliconBay.kellerclub",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "siliconBay.hafen",
+            "ausloeser": "kellerclubTuer"
           }
         }
       ],

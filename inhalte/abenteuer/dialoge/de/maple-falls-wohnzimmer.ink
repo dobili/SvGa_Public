@@ -76,6 +76,13 @@ VAR briefTeagueGelesen = false
 VAR briefHectorGelesen = false
 VAR saeckeBegonnen = false
 VAR pachtBegonnen = false
+// Abenteuer 6 und 7 (Karte von Tamsin, Postkarte von Theo): bitteKlopfenBegonnen setzt
+// weg-riverton-ironwood.ink, kellerclubBegonnen silicon-bay-kellerclub.ink; wer schon dort war,
+// liest ohne Auftrag.
+VAR briefTamsinGelesen = false
+VAR briefTheoGelesen = false
+VAR bitteKlopfenBegonnen = false
+VAR kellerclubBegonnen = false
 VAR rivalin = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
@@ -484,10 +491,13 @@ Am Samstag klingelt draußen eine Fahrradklingel. Vor der Haustür wartet Juno{f
 
 // Dokument 34 (Nach dem Abspann, Leitplanke 7; Konzept vom 5.12.2026): Nach dem Epilog liegt bei
 // Mama ein Stapel Post. Je Brief eine Zeile, eine Variable und eine Quest (quests.json:
-// ghostTown.postPruitt, desertSprings.postRivale, ironwood.postTeague, mapleFalls.postHector); Lily (Abenteuer 1) braucht keinen Brief, Mama
-// nennt sie nur. Wer schon bei Mr. Pruitt, {rivale}, Mr. Teague oder Hector war, liest den Brief
-// ohne neuen Auftrag (steinAuftragGesehen, kisteBegonnen, saeckeBegonnen, pachtBegonnen), sonst bliebe die Briefquest offen. Ambrose spricht hier nie
-// (Q21-5), keine Jahreszeit (Leitplanke 6). Quest des Einstiegs: mapleFalls.post.
+// ghostTown.postPruitt, desertSprings.postRivale, ironwood.postTeague, mapleFalls.postHector,
+// wegRivertonIronwood.postTamsin, siliconBay.postTheo); Lily (Abenteuer 1) braucht keinen Brief,
+// Mama nennt sie nur. Wer schon bei Mr. Pruitt, {rivale}, Mr. Teague, Hector, am Wärterhaus oder im
+// Kellerclub war, liest den Brief ohne neuen Auftrag (steinAuftragGesehen, kisteBegonnen,
+// saeckeBegonnen, pachtBegonnen, bitteKlopfenBegonnen, kellerclubBegonnen), sonst bliebe die
+// Briefquest offen. Ambrose spricht hier nie (Q21-5), keine Jahreszeit (Leitplanke 6). Quest des
+// Einstiegs: mapleFalls.post.
 === post_nach_epilog ===
 ~ postGesehen = true
 Mama hat einen Stapel Post auf den Tisch gelegt, mit einem Gummiband zusammengehalten. Briefe, Karten, ein Prospekt vom Baumarkt in Riverton. #sprecher:erzaehler
@@ -545,10 +555,38 @@ Eine Postkarte aus Ironwood, mit einem alten Bahnhof darauf. Mr. Teague. Bei dem
 Ganz unten ein Tischset aus dem Diner, gefaltet. Auf der Rückseite steht mit Kuli: „Schachabend im Diner. Wir brauchen jeden. Dich besonders. – Hector“ #sprecher:erzaehler
 Hector. Der hat Sorgen wegen der Pacht, das sagt hier jeder. #sprecher:mutter #stimmung:nachdenklich
 Wenn es so weit ist, sag mir Bescheid. Ich spiele mit, ich hab ja geübt. #sprecher:mutter #stimmung:lacht
--> post_rest
+-> post_brief_tamsin
 
 === post_brief_hector_bekannt ===
 Ganz unten ein Tischset aus dem Diner, mit Kuli beschrieben. Hector hat dir den Schachabend also auch noch aufgeschrieben. #sprecher:erzaehler
+-> post_brief_tamsin
+
+// Abenteuer 6 „Bitte klopfen“: Eli traut sich nicht zu schreiben, also schreibt Tamsin für ihn.
+=== post_brief_tamsin ===
+{bitteKlopfenBegonnen: -> post_brief_tamsin_bekannt}
+~ briefTamsinGelesen = true
+Dazwischen eine Karte aus Riverton, mit Filzstift geschrieben, die Buchstaben groß wie Bauern. #sprecher:erzaehler
+„Eli aus dem Park wohnt jetzt oft bei seinem Opa im Wärterhaus an der Brücke nach Ironwood. Er will dir schreiben, traut sich aber nicht. Also mach ich das. Klopf einfach! – Tamsin“ #sprecher:erzaehler
+Ein Junge in einem Häuschen an einer Brücke. Klingt nach einem, der gern allein ist. #sprecher:mutter #stimmung:nachdenklich
+Aber nicht so gern, wie er denkt. Sonst hätte niemand für ihn geschrieben. #sprecher:mutter #stimmung:laechelt
+-> post_brief_theo
+
+=== post_brief_tamsin_bekannt ===
+Dazwischen eine Karte von Tamsin aus Riverton: Eli, das Wärterhaus, „Klopf einfach!“ Geklopft hast du schon. #sprecher:erzaehler
+-> post_brief_theo
+
+// Abenteuer 7 „Unter dem Heizlüfter“: Theos Postkarte aus Silicon Bay.
+=== post_brief_theo ===
+{kellerclubBegonnen: -> post_brief_theo_bekannt}
+~ briefTheoGelesen = true
+Eine Postkarte aus Silicon Bay. Vorn der alte Hafen, hinten eine Tabelle mit Kästchen, sauber ausgefüllt. #sprecher:erzaehler
+„Acht Kinder, ein Heizlüfter, kein Bildschirm. Komm vorbei. Am Hafen, im Laden mit dem Schild ‚Bald geöffnet‘, die Treppe runter. – Theo“ #sprecher:erzaehler
+Darunter, kleiner: „Ich hab gemessen. Es lohnt sich.“ #sprecher:erzaehler
+Ein Keller voller Kinder und nur ein Heizlüfter. Zieh dir was Warmes an. #sprecher:mutter #stimmung:lacht
+-> post_rest
+
+=== post_brief_theo_bekannt ===
+Eine Postkarte von Theo aus Silicon Bay, mit einer Tabelle hinten drauf. Im Kellerclub warst du schon. #sprecher:erzaehler
 -> post_rest
 
 === post_rest ===

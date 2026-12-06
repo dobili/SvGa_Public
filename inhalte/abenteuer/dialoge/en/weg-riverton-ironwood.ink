@@ -16,6 +16,7 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibFund(kennung)
 EXTERNAL gibKarte(kennung)
+EXTERNAL schreibeTagebuch(name)
 
 VAR dimeGetroffen = false
 VAR wegRivertonIronwoodTafelBestanden = false
@@ -50,6 +51,14 @@ VAR wegRivertonIronwoodTafelVersucht = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR ablauf = "szene"
+// Nach dem Abspann, Abenteuer 6 „Bitte klopfen“ (docs/spiel/34_Nach_dem_Abspann.md): epilogGesehen
+// setzt maple-falls-dachboden.ink, die Ausgänge der Fensterpartie und der Partie gegen Eli die Hülle
+// (regeln/dialogvariablen.ts), bitteKlopfenBegonnen und bitteKlopfenFertig diese Datei.
+VAR epilogGesehen = false
+VAR bitteKlopfenBegonnen = false
+VAR bitteKlopfenFertig = false
+VAR ausgangWegRivertonIronwoodFensterpartie = ""
+VAR ausgangWegRivertonIronwoodEli = ""
 
 // ---------------------------------------------------------------- Mr. Dale
 
@@ -231,7 +240,113 @@ A can with a lid is floating at the rest-stop landing. Inside is a dry note. #sp
 // ---------------------------------------------------------------- Brücke: Ansehen (Runde 6)
 
 === waerterhaus ===
-A little house with a boarded-up door. The sign reads “Bridge keeper. Please knock.” Nobody knocks here anymore. #sprecher:erzaehler
+{not epilogGesehen:
+    A little house with a boarded-up door. The sign reads “Bridge keeper. Please knock.” Nobody knocks here anymore. #sprecher:erzaehler
+    -> END
+}
+{
+- bitteKlopfenFertig: -> waerterhaus_alltag
+- not bitteKlopfenBegonnen: -> waerterhaus_zettel
+- ausgangWegRivertonIronwoodFensterpartie == "" or ausgangWegRivertonIronwoodFensterpartie == "abgebrochen": -> waerterhaus_fenster
+- ausgangWegRivertonIronwoodEli == "" or ausgangWegRivertonIronwoodEli == "abgebrochen": -> waerterhaus_tuer
+- else: -> waerterhaus_ende
+}
+
+// ---------------------------------------------------------------- Nach dem Abspann: Bitte klopfen
+
+// Abenteuer 6 (docs/spiel/34_Nach_dem_Abspann.md): Nach dem Epilog sind die Bretter vom Wärterhaus
+// ab. Eli aus dem Park von Riverton richtet es mit seinem Großvater her, dem Brückenwärter. Der hat
+// dreißig Jahre lang mit den Schiffern eine Fernpartie gespielt, ein Zug je Durchfahrt, mit Kreide
+// ans Fenster. Seit kaum noch Kähne fahren, steht sie. Quest wegRivertonIronwood.bitteKlopfen:
+// klopfen (Start), Fensterpartie als Stellungsduell durch die Scheibe (Abbildung 5.22, hängende
+// Bauern, 12 Züge), dann Elis erste Partie mit jemandem gegenüber (Rolle strasse, leicht).
+// Abweichung vom Konzept: Schiffer statt Lokführer (unter der Brücke fährt der Kanal, keine Bahn);
+// kein Innenraum, alles an Fenster und Tür. Eli steht nicht auf der Karte und spricht fast nicht:
+// Er schreibt mit Kreide ans Glas (Erzählzeilen, wie Caleb in Abenteuer 1). Ambrose schweigt.
+=== waerterhaus_zettel ===
+The boards are off the bridge keeper's house. The door has fresh paint, and the window next to it has been washed. #sprecher:erzaehler
+Under the old sign there's a new note: “Please knock. Really.” #sprecher:erzaehler
+* [Knock]
+    -> waerterhaus_klopfen
+* [Walk on]
+    Behind the window, the curtain moves a little and falls back. #sprecher:erzaehler
+    -> END
+
+=== waerterhaus_klopfen ===
+~ bitteKlopfenBegonnen = true
+You knock. Inside, a chair scrapes, then it's quiet. #sprecher:erzaehler
+A face appears behind the glass: Eli from the park in Riverton, the boy who always sat alone at the glowing table. #sprecher:erzaehler
+He doesn't open the door. He picks up a piece of chalk and writes on the inside of the glass, letter by letter, so you can read it: “Hello.” #sprecher:erzaehler
+Below it is something older, half rubbed away: a whole position in chalk, square by square. #sprecher:erzaehler #brett:haengendebauern
+Eli keeps writing: “Grandpa. Bridge keeper. 30 years. With the skippers.” #sprecher:erzaehler
+Bit by bit you understand. Every barge that passed under the bridge brought a move with it. The skipper called it up, the bridge keeper wrote it on the window and his own reply underneath. #sprecher:erzaehler
+One move per passage, for thirty years. Now hardly any barges come through, and the game has stopped. #sprecher:erzaehler
+Black has two pawns side by side in the center, c5 and d5, with no neighbors: hanging pawns. Strong while they stand. Weak as soon as one of them has to move. #sprecher:erzaehler #brett:haengendebauern
+Eli points at you, then at the white pieces. Then he writes: “You're the barge?” #sprecher:erzaehler
+-> waerterhaus_fenster_wahl
+
+=== waerterhaus_fenster ===
+Eli's face appears behind the glass. The chalk position is still there, the two pawns in the center. #sprecher:erzaehler #brett:haengendebauern
+He taps the glass with his chalk: “Barge?” #sprecher:erzaehler
+-> waerterhaus_fenster_wahl
+
+=== waerterhaus_fenster_wahl ===
++ [Nod and write your move on the outside of the glass]
+    You write your move on the outside of the glass, Eli writes his on the inside below it. Between you there's only the pane. #sprecher:erzaehler
+    ~ beginnePartie("wegRivertonIronwood.fensterpartie")
+    -> END
++ [“I'll come back.”]
+    Eli nods. He doesn't wipe away the “Hello.” #sprecher:erzaehler
+    -> END
+
+// Rückmeldung nach der Fensterpartie (begegnungen.json `danach`): Jeder Ausgang führt weiter; Eli
+// macht danach die Tür auf und bietet die erste Partie mit jemandem gegenüber an.
+=== fenster_danach ===
+{ausgangWegRivertonIronwoodFensterpartie == "" or ausgangWegRivertonIronwoodFensterpartie == "abgebrochen": -> waerterhaus_fenster}
+{
+- ausgangWegRivertonIronwoodFensterpartie == "sieg":
+    After twelve moves, the pawn on c5 falls. Eli stares at the gap for a while. Then he writes: “Grandpa never managed that.” #sprecher:erzaehler
+- ausgangWegRivertonIronwoodFensterpartie == "remis":
+    After twelve moves, both pawns are still standing, but nobody gets any further. Eli writes: “Draw. As always.” #sprecher:erzaehler
+- else:
+    After twelve moves, the two pawns stand firmer than before. Eli writes: “Grandpa says they hold.” He draws a check mark after it. #sprecher:erzaehler
+}
+-> waerterhaus_tuer
+
+=== waerterhaus_tuer ===
+Eli looks at the glass for a long time. Then his face disappears. #sprecher:erzaehler
+The door opens, just far enough for a folding board to fit through. Eli lays it on the threshold and sits down on the floor inside. Outside there's room for you on the step. #sprecher:erzaehler
+No more glass between you. He doesn't look at you, only at the board. #sprecher:erzaehler
++ [Sit down on the step and play]
+    Eli sets up the pieces. His hands are faster than his courage. #sprecher:erzaehler
+    ~ beginnePartie("wegRivertonIronwood.eli")
+    -> END
++ [“Tomorrow.”]
+    Eli nods. He leaves the board on the threshold, as if he doesn't want you to forget it. #sprecher:erzaehler
+    -> END
+
+// Rückmeldung nach der Partie gegen Eli (begegnungen.json `danach`, Quest Schritt 3): Jeder Ausgang
+// schließt das Abenteuer; Eli sagt sein erstes Wort laut.
+=== waerterhaus_ende ===
+{ausgangWegRivertonIronwoodEli == "" or ausgangWegRivertonIronwoodEli == "abgebrochen": -> waerterhaus_tuer}
+~ bitteKlopfenFertig = true
+{
+- ausgangWegRivertonIronwoodEli == "sieg":
+    Eli's king is down. He stands it back up, very slowly, and looks at you for the first time. #sprecher:erzaehler
+- ausgangWegRivertonIronwoodEli == "remis":
+    A draw. Eli counts the pieces, as if one might be missing. Then he looks at you for the first time. #sprecher:erzaehler
+- else:
+    Your king is down. Eli stares at it as if he'd broken something. Then he looks at you for the first time. #sprecher:erzaehler
+}
+“Another one,” he says. Out loud. It's the first word you've heard from him. #sprecher:erzaehler
+He hands you a piece of chalk from the windowsill, worn and short. On the glass he writes: “For the skippers. In case one comes by and I'm not here.” #sprecher:erzaehler
+~ gibFund("kreideFenster")
+On the note on the door, he crosses out “Really.” #sprecher:erzaehler
+~ schreibeTagebuch("bitteKlopfen")
+-> END
+
+=== waerterhaus_alltag ===
+{~On the window of the bridge keeper's house there's a new position in chalk. Below it, in Eli's handwriting: “Barge?”|The note on the door just says “Please knock.” now. “Really” is crossed out.|A folding board leans next to the door. On the glass are two columns of moves, one in a stranger's handwriting: a skipper has come through.} #sprecher:erzaehler
 -> END
 
 === aussicht_tal ===

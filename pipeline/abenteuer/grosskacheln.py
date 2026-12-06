@@ -29,10 +29,11 @@ import json
 import math
 import os
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-from PIL import Image, ImageChops
+if TYPE_CHECKING:  # Pillow nur zum Zeichnen; die Tests der Ausschnitte laufen in CI ohne Pillow
+    from PIL import Image
 
-from pipeline.abenteuer import kartenbild
 from pipeline.abenteuer.kartenbau import INHALTE, K, platziere
 from pipeline.abenteuer.moebelliste import lade_moebel
 from pipeline.abenteuer.sichtbarkeit_kamera import FORMATE, ZOOM
@@ -112,6 +113,8 @@ def figuren_im_ausschnitt(szene: dict, ausschnitt: tuple) -> list[dict]:
 def vorschaubild(szene: dict, privat: Path, zoom: int) -> Image.Image:
     """Die Vorschau von kartenbild.zeichne (Hintergrund, Möbel, Figuren, Tönung) in ``zoom``-facher
     Größe; ZOOM 3 ist die Spielgröße auf dem Handy."""
+    from pipeline.abenteuer import kartenbild  # braucht Pillow, erst beim Zeichnen laden
+
     alt = kartenbild.VORSCHAU_ZOOM
     kartenbild.VORSCHAU_ZOOM = zoom
     try:
@@ -123,6 +126,8 @@ def vorschaubild(szene: dict, privat: Path, zoom: int) -> Image.Image:
 
 def kachelbild(bild: Image.Image, ausschnitt: tuple, zoom: int) -> Image.Image:
     """Ein Ausschnitt (Kartenpixel) aus der vergrößerten Vorschau, schwarz aufgefüllt."""
+    from PIL import Image
+
     x, y, b, h = ausschnitt
     kachel = Image.new("RGBA", (AUSSCHNITT[0] * zoom, AUSSCHNITT[1] * zoom), SCHWARZ)
     teil = bild.crop((x * zoom, y * zoom, (x + b) * zoom, (y + h) * zoom))
@@ -187,6 +192,8 @@ def abweichende(ziel: Path, eintrag: dict, grund: str) -> list[str]:
     die Durchsicht braucht nur die abweichenden Kacheln (Pilot Maple Falls: 20 von 32).
     Sonderfall: Ohne Kacheln der Grundkarte im Ziel zählen alle Kacheln als abweichend.
     """
+    from PIL import Image, ImageChops
+
     ordner, vorbild = ziel / Path(eintrag["szene"]).stem, ziel / grund
     aus = []
     for bild in sorted(ordner.glob("k??.png")):

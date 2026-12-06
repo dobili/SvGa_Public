@@ -1,0 +1,48 @@
+/*
+ * Schrift und Farbwerte des Spiels (docs/spiel/30_Bedienung_und_Brettstile.md, Abschnitt 4):
+ * die Pixelschrift Pixelify Sans (SIL OFL 1.1, im Paket mitgeliefert, Lizenz in docs/LIZENZEN.md)
+ * und die Farben --spiel-* (Navy, Creme, Pergament, Gold, Grün, Blau, Rot).
+ *
+ * Rolle im Gesamtbild: Bis 6.12.2026 standen die Werte in spielfarben.css, das erst mit dem Spiel
+ * nachlädt. Seit dem Wunsch des Autors (6.12.2026: im Spiel allein alle Menüs im Spielstil) lädt
+ * main.tsx diese Datei für die ganze App, damit auch die Bildschirme der Buch-App in der Fassung
+ * „spiel“ (spielstil-app.css) und die Absturzseite die Werte haben, bevor das Spiel geladen ist.
+ * Sie setzt nur Variablen und eine Schrift (geladen erst, wenn etwas sie benutzt) und gilt nur
+ * unter den Wurzeln des Spiels und in der Fassung „spiel“ (Merkmal data-app-fassung am
+ * Wurzelelement, pwa/fassung.ts); die Buch-App bleibt, wie sie ist.
+ */
+@font-face {
+  font-family: "Pixelify Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./schrift/pixelify-sans-latin-600.woff2") format("woff2");
+}
+
+.bildschirm-abenteuer,
+.abenteuer-huelle,
+:root[data-app-fassung="spiel"] {
+  --spiel-navy: #16253d;
+  --spiel-navy-tief: #0b1424;
+  --spiel-creme: #f5f0e6;
+  --spiel-pergament: #eadcb8;
+  --spiel-pergament-tief: #b89a5e;
+  --spiel-gold: #c9a227;
+  --spiel-gold-tief: #7d6007;
+  --spiel-gruen: #5e9c6e;
+  --spiel-gruen-tief: #2f5e3b;
+  --spiel-blau: #5b86c4;
+  --spiel-blau-tief: #2b4a78;
+  --spiel-rot: #a8473d;
+  --spiel-rot-tief: #5e221c;
+  /* Rot für Schrift auf Navy (knappe Zeit): heller, aber ebenso gedämpft. */
+  --spiel-rot-hell: #e5958a;
+  --spiel-pixelschrift: "Pixelify Sans", var(--schrift-titel);
+  /* Breite eines Pixels im Rahmen der Knöpfe (wie knopf.svg: Ecken um einen Pixel gestuft). */
+  --spiel-pixel: 3px;
+  /* Helle Fläche, leise Schrift und Linien der Spielfenster (die hellen Werte der App, fest). */
+  --spiel-weiss: #ffffff;
+  --spiel-text-leise: #4a5568;
+  --spiel-linie: #e4dccb;
+  --spiel-linie-stark: #c9bfa8;
+}

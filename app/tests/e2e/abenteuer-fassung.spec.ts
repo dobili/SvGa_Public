@@ -5,7 +5,9 @@
  * Buch-App. Ohne Parameter bleibt alles wie bisher (abenteuer-reiter.spec.ts).
  * Im Spiel allein führt „Daten und Rechtliches“ (Hauptmenü und Spielmenü, 3.12.2026) zu den
  * Bildschirmen der Buch-App (Deine Daten, Lizenzen …); Zurück-Knopf und Zurück-Taste führen ins
- * Spiel. In der Fassung „voll“ gibt es den Eintrag nicht.
+ * Spiel. In der Fassung „voll“ gibt es den Eintrag nicht. Diese Bildschirme erscheinen im Spiel
+ * allein im Spielstil (Wunsch des Autors, 6.12.2026: Merkmal data-app-fassung="spiel" am
+ * Wurzelelement, abenteuer/spielstil-app.css), in der Buch-App wie bisher.
  * Abhängigkeiten: hilfen.ts, abenteuer-affe.ts (Spielstand), abenteuer-paket.ts (Paket laden).
  */
 import { expect, test, type Page } from "@playwright/test";
@@ -125,4 +127,55 @@ test("Fassung „voll“: kein Eintrag „Daten und Rechtliches“", async ({ pa
   await expect(
     page.getByTestId("abenteuer-menue").getByRole("button", { name: "Zurück zur App" }),
   ).toBeVisible();
+});
+
+/** Schrift der Überschrift und Grund des ersten Fensters auf dem offenen Bildschirm der App. */
+async function aussehenDerSeite(seite: Page): Promise<{ schrift: string; grund: string }> {
+  return seite.evaluate(() => {
+    const titel = document.querySelector(".kopfzeile-titel");
+    const fenster = document.querySelector(".rahmen .karte");
+    return {
+      schrift: titel ? getComputedStyle(titel).fontFamily : "",
+      grund: fenster ? getComputedStyle(fenster).backgroundColor : "",
+    };
+  });
+}
+
+/** Creme des Spiels (--spiel-creme, #f5f0e6). */
+const SPIELCREME = "rgb(245, 240, 230)";
+
+for (const schema of ["light", "dark"] as const) {
+  test(`Fassung „spiel“: Lizenzen im Spielstil (${schema})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: schema });
+    await starteImBrowser(page);
+    await page.goto("/app/?fassung=spiel");
+    await expect(page.locator("html")).toHaveAttribute("data-app-fassung", "spiel");
+    await oeffneSpielmenue(page);
+    await page.getByTestId("abenteuer-menue-rechtliches").click();
+    const fenster = page.getByTestId("abenteuer-rechtliches");
+    await fenster.getByRole("button", { name: "Lizenzen" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Lizenzen", exact: true, level: 1 }),
+    ).toBeVisible();
+    const aussehen = await aussehenDerSeite(page);
+    expect(aussehen.schrift).toContain("Pixelify Sans");
+    expect(aussehen.grund).toBe(SPIELCREME);
+    // Der Zurück-Knopf ist ein Pixelknopf (eckig, Rahmen aus Schatten) und führt ins Spiel.
+    const zurueckKnopf = page.getByRole("button", { name: "Zurück", exact: true });
+    await expect(zurueckKnopf).toHaveCSS("border-radius", "0px");
+    await zurueckKnopf.click();
+    await expect(fenster).toBeVisible();
+  });
+}
+
+test("Fassung „voll“: Lizenzen im Stil der Buch-App", async ({ page }) => {
+  await starteImBrowser(page);
+  await page.goto("/app/?fassung=voll#lizenzen");
+  await expect(page.locator("html")).toHaveAttribute("data-app-fassung", "voll");
+  await expect(
+    page.getByRole("heading", { name: "Lizenzen", exact: true, level: 1 }),
+  ).toBeVisible();
+  const aussehen = await aussehenDerSeite(page);
+  expect(aussehen.schrift).not.toContain("Pixelify Sans");
+  expect(aussehen.grund).not.toBe(SPIELCREME);
 });

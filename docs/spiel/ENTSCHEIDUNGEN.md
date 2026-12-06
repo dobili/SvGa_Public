@@ -2405,3 +2405,22 @@ halben Preis (8 + 1 Nachspielbilder, 9 ältere Bilder; jeder Stapel war in wenig
   Fahrrad klein ist die Prüffassung der feinen und muss zu ihr passen. Gemini füllt schmale Lücken
   (ein bis zwei Spielpixel) auch auf ausdrückliche Bitte dunkel; für diese Bilder bleibt nur
   Handarbeit oder ein Kauf.
+## Chessfare allein: Menüs der Buch-App im Spielstil (6.12.2026)
+
+- Wunsch des Autors: In der Fassung „spiel“ sollen alle Menüs im Spielstil erscheinen; die
+  Lizenzseite öffnete im Stil der Buch-App.
+- Umsetzung: main.tsx schreibt die Fassung als Merkmal `data-app-fassung` an das Wurzelelement
+  (pwa/fassung.ts, markiereFassung). Die neue Stildatei abenteuer/spielstil-app.css zeigt unter
+  `data-app-fassung="spiel"` alle Bildschirme außerhalb des Spielvollbilds (Deine Daten, Über die
+  App mit Fehler melden und App weitergeben, Lizenzen) und die Absturzseite im Stil des
+  Spielmenüs: Nachtgrund wie im Hauptmenü, Kopfzeile mit Titel in Gold und Pixelschrift, Zurück
+  als Pixelknopf, Fenster (.karte, Blätter) auf Creme mit goldenem Pixelrahmen, Knöpfe im
+  Pixelrahmen. Update-, Sicherungs- und Speicherhinweis nehmen in dieser Fassung überall die
+  Spielfarben. Hell und dunkel gleich (feste helle Werte wie die Spielfenster).
+- Die Werte des Spiels (--spiel-*, Pixelschrift) stehen jetzt in abenteuer/spielwerte.css, das
+  main.tsx für die ganze App lädt, damit sie auch vor dem Nachladen des Spiels gelten (etwa auf
+  der Absturzseite). spielfarben.css behält Regeln und Knöpfe.
+- Nicht geändert: die Fassungen „voll“ und „buch“; Impressum, Datenschutz und Installationsseite
+  sind eigene statische Webseiten (Rückfrage N2990).
+- Geprüft: tests/e2e/abenteuer-fassung.spec.ts (Lizenzen im Spielstil hell und dunkel, Buch-App
+  unverändert).

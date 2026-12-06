@@ -1,0 +1,239 @@
+/*
+ * Spielstil der Buch-App-Bildschirme im Spiel allein (Fassung „spiel“, Chessfare; Wunsch des
+ * Autors, 6.12.2026: „Bei der Standalone-Variante schauen, dass alle Menüs im Spieldesign gehalten
+ * sind. Die Lizenzseite öffnet im Appstil.“).
+ *
+ * Rolle im Gesamtbild: Im Spiel allein öffnet „Daten und Rechtliches“
+ * (anbindung/DatenUndRechtliches.tsx) Bildschirme der Buch-App: „Deine Daten“, „Über die App“
+ * (mit Fehler melden und App weitergeben) und „Lizenzen“. Dazu kommen die Hinweise der App
+ * (Update, Sicherung, Speicherfehler) und die Absturzseite (app/Fehlergrenze.tsx). Inhalt und
+ * Funktion bleiben; nur das Aussehen folgt hier dem Spielmenü (.abenteuer-menue in
+ * spielfarben.css): Nacht-Navy als Grund wie im Hauptmenü, Fenster auf Creme mit goldenem
+ * Pixelrahmen, Überschriften in der Pixelschrift, Knöpfe im Pixelrahmen, der Zurück-Knopf als
+ * Pixelknopf. Wie die Fenster des Spiels bleibt alles hell auf Navy, auch im Dunkelmodus des
+ * Geräts (eigene Farbwelt des Spiels, spielfarben.css); die hellen Werte der App gelten hier fest.
+ *
+ * Wirkt nur mit dem Merkmal data-app-fassung="spiel" am Wurzelelement (pwa/fassung.ts,
+ * markiereFassung); die Buch-App und die Fassung „voll“ bleiben unverändert. Die Ansichten des
+ * Spiels selbst laufen im Vollbild (.rahmen-vollbild) und sind ausgenommen.
+ * Farben und Schrift aus spielwerte.css. Geprüft in tests/e2e/abenteuer-fassung.spec.ts.
+ */
+
+/* ---------- Grund: Nacht über dem Weg wie im Hauptmenü (hauptmenue.css) ---------- */
+
+:root[data-app-fassung="spiel"]:has(.rahmen:not(.rahmen-vollbild), #wurzel > .bildschirm),
+:root[data-app-fassung="spiel"]:has(.rahmen:not(.rahmen-vollbild), #wurzel > .bildschirm) body {
+  background: var(--spiel-navy-tief);
+}
+
+/* Die hellen Werte der App fest (wie die Spielfenster): Schrift Navy, Flächen Weiß und Creme. */
+:root[data-app-fassung="spiel"] :is(.rahmen:not(.rahmen-vollbild), #wurzel > .bildschirm) {
+  --flaeche: var(--spiel-weiss);
+  --grund: var(--spiel-creme);
+  --text: var(--spiel-navy);
+  --text-leise: var(--spiel-text-leise);
+  --linie: var(--spiel-linie);
+  --linie-stark: var(--spiel-linie-stark);
+  --gold-text: var(--spiel-gold-tief);
+  --rot-text: #b33a3a;
+  --gruen-text: #1f5e23;
+  color-scheme: light;
+  isolation: isolate;
+  color: var(--spiel-navy);
+}
+
+:root[data-app-fassung="spiel"] :is(.rahmen:not(.rahmen-vollbild), #wurzel > .bildschirm)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    var(--spiel-navy-tief) 0%,
+    var(--spiel-navy) 55%,
+    var(--spiel-blau-tief) 100%
+  );
+}
+
+/* ---------- Kopfzeile: Titel in Gold und Pixelschrift, Zurück als Pixelknopf ---------- */
+
+:root[data-app-fassung="spiel"] .rahmen:not(.rahmen-vollbild) .kopfzeile-titel {
+  color: var(--spiel-gold);
+  font-family: var(--spiel-pixelschrift);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-shadow: var(--spiel-pixel) var(--spiel-pixel) 0 var(--spiel-navy-tief);
+}
+
+/* Die Kopfzeile bekommt rundum Luft für den Pixelrahmen des Zurück-Knopfs und des Fensters. */
+:root[data-app-fassung="spiel"] .rahmen:not(.rahmen-vollbild) .kopfzeile {
+  margin-bottom: var(--raster);
+  padding-top: calc(var(--sicher-oben) + var(--raster));
+}
+
+:root[data-app-fassung="spiel"] .rahmen:not(.rahmen-vollbild) .kopfzeile .knopf-flach {
+  margin-left: calc(var(--raster) + var(--spiel-pixel));
+}
+
+/* ---------- Fenster: Creme mit goldenem Pixelrahmen wie das Spielmenü ---------- */
+
+/* Blätter, die außerhalb des Rahmens hängen (auswertung/Blatt.tsx, etwa „App weitergeben“):
+   dieselben hellen Werte, solange ein Bildschirm der Buch-App offen ist. */
+:root[data-app-fassung="spiel"]:has(.rahmen:not(.rahmen-vollbild))
+  .blatt-grund
+  > .auswertungsblatt {
+  --flaeche: var(--spiel-weiss);
+  --grund: var(--spiel-creme);
+  --text: var(--spiel-navy);
+  --text-leise: var(--spiel-text-leise);
+  --linie: var(--spiel-linie);
+  --linie-stark: var(--spiel-linie-stark);
+  --gold-text: var(--spiel-gold-tief);
+  color-scheme: light;
+  border-radius: 0;
+  background: var(--spiel-creme);
+  color: var(--spiel-navy);
+  box-shadow:
+    0 calc(var(--spiel-pixel) * -1) 0 0 var(--spiel-gold-tief),
+    0 -6px 24px rgb(0 0 0 / 35%);
+}
+
+:root[data-app-fassung="spiel"]:has(.rahmen:not(.rahmen-vollbild))
+  .blatt-grund
+  > .auswertungsblatt
+  .blatt-titel {
+  font-family: var(--spiel-pixelschrift);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+:root[data-app-fassung="spiel"]:has(.rahmen:not(.rahmen-vollbild))
+  .blatt-grund
+  > .auswertungsblatt
+  .blattliste {
+  border-radius: 0;
+}
+
+:root[data-app-fassung="spiel"]
+  :is(.rahmen:not(.rahmen-vollbild), #wurzel > .bildschirm)
+  :is(.karte, .blatt) {
+  border-radius: 0;
+  background: var(--spiel-creme);
+  color: var(--spiel-navy);
+  box-shadow:
+    0 0 0 var(--spiel-pixel) var(--spiel-gold-tief),
+    0 6px 24px rgb(0 0 0 / 35%);
+}
+
+/* Überschriften in Pixelschrift; Fließtext bleibt in der Schrift der App (wie im Spiel). */
+:root[data-app-fassung="spiel"]
+  :is(.rahmen:not(.rahmen-vollbild), #wurzel > .bildschirm)
+  :is(.karte-titel, .karte h2, .karte h3, .blatt-titel) {
+  font-family: var(--spiel-pixelschrift);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* Zeilen im Blatt „App weitergeben“: eckig wie das Fenster. */
+:root[data-app-fassung="spiel"] .rahmen:not(.rahmen-vollbild) :is(.blattliste, .infoblase) {
+  border-radius: 0;
+}
+
+/* ---------- Knöpfe im Pixelrahmen (Rezept aus spielfarben.css) ----------
+   Erst Form und Rahmen für alle Arten, dann je Art ihre Farben in getrennten Regeln (die Regeln
+   der Arten treffen verschiedene Knöpfe und überschreiben einander deshalb nie). */
+
+:root[data-app-fassung="spiel"]
+  :is(.rahmen:not(.rahmen-vollbild), #wurzel > .bildschirm)
+  :is(.knopf-haupt, .knopf-zweit, .knopf-gefahr, .kopfzeile .knopf-flach),
+:root[data-app-fassung="spiel"] :is(.update-hinweis, .speicher-hinweis) button:not(.leise) {
+  min-height: var(--tippflaeche);
+  margin: var(--spiel-pixel);
+  padding: 0 calc(var(--raster) * 2);
+  border: 0;
+  border-radius: 0;
+  background: var(--knopf-grund);
+  color: var(--knopf-schrift);
+  box-shadow:
+    0 calc(var(--spiel-pixel) * -1) 0 0 var(--knopf-rand),
+    0 var(--spiel-pixel) 0 0 var(--knopf-rand),
+    calc(var(--spiel-pixel) * -1) 0 0 0 var(--knopf-rand),
+    var(--spiel-pixel) 0 0 0 var(--knopf-rand),
+    inset 0 calc(var(--spiel-pixel) * -1) 0 0 var(--knopf-kante);
+  font-weight: 700;
+  text-decoration: none;
+  image-rendering: pixelated;
+}
+
+/* Zweitknopf und Zurück: Navy auf Creme mit goldenem Rand. */
+:root[data-app-fassung="spiel"]
+  :is(.rahmen:not(.rahmen-vollbild), #wurzel > .bildschirm)
+  :is(.knopf-zweit, .kopfzeile .knopf-flach) {
+  --knopf-grund: var(--spiel-creme);
+  --knopf-schrift: var(--spiel-navy);
+  --knopf-rand: var(--spiel-gold-tief);
+  --knopf-kante: var(--spiel-pergament-tief);
+}
+
+/* Hauptknopf (auch „Aktualisieren“ in den Hinweisen): Gold auf Navy. */
+:root[data-app-fassung="spiel"]
+  :is(.rahmen:not(.rahmen-vollbild), #wurzel > .bildschirm)
+  .knopf-haupt,
+:root[data-app-fassung="spiel"] :is(.update-hinweis, .speicher-hinweis) button:not(.leise) {
+  --knopf-grund: var(--spiel-gold);
+  --knopf-schrift: var(--spiel-navy);
+  --knopf-rand: var(--spiel-navy-tief);
+  --knopf-kante: var(--spiel-gold-tief);
+}
+
+/* „Alle Daten dieser App löschen“ (erster Schritt): Zweitknopf mit roter Schrift wie in der App. */
+:root[data-app-fassung="spiel"]
+  :is(.rahmen:not(.rahmen-vollbild), #wurzel > .bildschirm)
+  .knopf-zweit:has(> .knopfzeichen-loeschen) {
+  --knopf-schrift: var(--spiel-rot);
+}
+
+/* Warnung (Alle Daten löschen, Sicherung ersetzen): gedämpftes Rot. */
+:root[data-app-fassung="spiel"]
+  :is(.rahmen:not(.rahmen-vollbild), #wurzel > .bildschirm)
+  .knopf-gefahr {
+  --knopf-grund: var(--spiel-rot);
+  --knopf-schrift: var(--spiel-creme);
+  --knopf-rand: var(--spiel-rot-tief);
+  --knopf-kante: var(--spiel-rot-tief);
+}
+
+:root[data-app-fassung="spiel"]
+  :is(.rahmen:not(.rahmen-vollbild), #wurzel > .bildschirm)
+  :is(.knopf-haupt, .knopf-zweit, .knopf-gefahr, .kopfzeile .knopf-flach):active:not(:disabled) {
+  --knopf-kante: transparent;
+  transform: translateY(2px);
+}
+
+:root[data-app-fassung="spiel"]
+  :is(.rahmen:not(.rahmen-vollbild), #wurzel > .bildschirm)
+  :is(.knopf-haupt, .knopf-zweit, .knopf-gefahr):disabled {
+  opacity: 0.45;
+}
+
+/* ---------- Hinweise oben (Update, Sicherung, Speicherfehler): Navy mit Goldkante ---------- */
+
+:root[data-app-fassung="spiel"] :is(.update-hinweis, .speicher-hinweis) {
+  border-bottom: var(--spiel-pixel) solid var(--spiel-gold);
+  background: var(--spiel-navy);
+  color: var(--spiel-creme);
+}
+
+:root[data-app-fassung="spiel"] .speicher-hinweis {
+  border-bottom-color: var(--spiel-rot-hell);
+}
+
+:root[data-app-fassung="spiel"] .speicher-meldung {
+  color: var(--spiel-pergament);
+}
+
+/* „Später“ im Sicherungshinweis: leise, aber eckig wie die Pixelknöpfe. */
+:root[data-app-fassung="spiel"] .update-hinweis button.leise {
+  border-radius: 0;
+  border-color: var(--spiel-pergament);
+}

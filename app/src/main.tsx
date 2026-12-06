@@ -8,6 +8,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { wendeSchriftgroesseAn } from "./app/schriftgroesse";
+import { markiereFassung } from "./pwa/fassung";
 import "@fontsource/source-sans-3/latin-400.css";
 import "@fontsource/source-sans-3/latin-400-italic.css";
 import "@fontsource/source-sans-3/latin-600.css";
@@ -61,6 +62,9 @@ import "./ui/stil/wenigertext-trainer.css";
 import "./ui/stil/varianten.css";
 import "./ui/stil/varianten4.css";
 import "./ui/stil/druck.css";
+// Werte des Spiels und Spielstil der Buch-App-Bildschirme im Spiel allein (6.12.2026).
+import "./abenteuer/spielwerte.css";
+import "./abenteuer/spielstil-app.css";
 import { App } from "./app/App";
 import { Fehlergrenze } from "./app/Fehlergrenze";
 import { starteNachsenden } from "./app/melden";
@@ -82,6 +86,9 @@ function zeichneApp(): void {
   }
   // Schriftgröße des Geräts (Merker) vor dem ersten Zeichnen, falls das Skript in index.html fehlte.
   wendeSchriftgroesseAn();
+  // Fassung als Merkmal am Wurzelelement: Im Spiel allein zeigen die Stildateien alle Menüs im
+  // Spielstil, auch die Absturzseite (pwa/fassung.ts, Wunsch des Autors 6.12.2026).
+  markiereFassung();
   createRoot(wurzel).render(
     <StrictMode>
       <Fehlergrenze>

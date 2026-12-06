@@ -153,3 +153,27 @@ export function mitSpiel(f: Fassung = fassung()): boolean {
 export function nurSpiel(f: Fassung = fassung()): boolean {
   return f === "spiel";
 }
+
+/** Name des Merkmals am Wurzelelement, das die Fassung trägt (für die Stildateien). */
+export const FASSUNGSMERKMAL = "data-app-fassung";
+
+/**
+ * Schreibt die Fassung als Merkmal an das Wurzelelement (<html data-app-fassung="spiel">).
+ *
+ * Zweck: Im Spiel allein sehen alle Menüs aus wie das Spiel (Wunsch des Autors, 6.12.2026: „Die
+ * Lizenzseite öffnet im Appstil“). Die Stildateien (abenteuer/spielwerte.css,
+ * abenteuer/spielstil-app.css) fragen dieses Merkmal ab und zeigen die Bildschirme der Buch-App,
+ * die man dort erreicht (Deine Daten, Über die App, Lizenzen, Hinweise, Absturzseite), im Stil des
+ * Spiels; die Buch-App bleibt unverändert.
+ * Warum am Wurzelelement: Es gilt vor dem ersten Zeichnen, auch für die Absturzseite außerhalb
+ * des Rahmens und für Fenster in der obersten Ebene (Dialoge).
+ * Eingabe: das Wurzelelement (Standard: document.documentElement), die Fassung.
+ * Beispiel: in der Hülle „Chessfare“ → data-app-fassung="spiel".
+ * Sonderfall: ohne Dokument (Node) geschieht nichts.
+ */
+export function markiereFassung(
+  wurzel: HTMLElement | null = typeof document === "undefined" ? null : document.documentElement,
+  f: Fassung = fassung(),
+): void {
+  wurzel?.setAttribute(FASSUNGSMERKMAL, f);
+}

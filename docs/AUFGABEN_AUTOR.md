@@ -113,6 +113,18 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Bilder (Fichte, Jungtanne, Sämling, zwei Tore, Taschenlampe, Schaukelstuhl, kurzes Geländer,
       Fahrrad klein) bekamen einen dritten Versuch; keiner war besser, die alten bleiben.
       **Antwort:** „N2989 ok“ oder Bild und was nicht passt.
+- [ ] N2990. **Chessfare allein: alle Menüs im Spielstil (0.3.131):** Öffne Chessfare (die Spiel-App
+      oder die Spielseite), tippe auf ☰ und dann auf „Daten und Rechtliches“. „Deine Daten“,
+      „Über die App“ (auch „Fehler melden“ und „App weitergeben“) und „Lizenzen“ erscheinen jetzt
+      wie das Spiel statt wie die Buch-App: Nachtblau als Grund wie im Hauptmenü, die Überschrift
+      oben in Gold und Pixelschrift, der Knopf „Zurück“ als Pixelknopf, die Inhalte auf
+      cremefarbenen Fenstern mit goldenem Pixelrahmen, alle Knöpfe im Pixelrahmen, „Alle Daten
+      löschen“ in Rot. Im Dunkelmodus des Handys sieht es genauso aus (wie die Fenster des Spiels).
+      Auch der Hinweis auf ein Update oben, die Erinnerung an die Datensicherung und die
+      Absturzseite haben dort die Spielfarben. In der Buch-App bleibt alles wie bisher. Inhalt und
+      Funktion der Seiten sind unverändert. Prüfen: Wirkt es wie ein Teil des Spiels? Ist
+      Impressum und Datenschutz (eigene Webseiten im neuen Tab) so in Ordnung, oder sollen auch
+      sie im Spielstil erscheinen?
 - [ ] N2988. **Nach dem Abspann, Abenteuer 6 und 7 (0.3.127):** Im Poststapel
       bei Mama liegen jetzt zusätzlich eine Karte von Tamsin (Eli traut sich nicht zu schreiben,
       also schreibt sie: „Klopf einfach!“) und eine Postkarte von Theo („Acht Kinder, ein Heizlüfter, kein

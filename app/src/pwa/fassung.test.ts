@@ -3,6 +3,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   fassung,
   fassungAus,
+  FASSUNGSMERKMAL,
+  markiereFassung,
   mitSpiel,
   nurSpiel,
   PAKETNAMEN,
@@ -74,5 +76,20 @@ describe("fassung", () => {
   it("ohne Angabe in Adresse, Tab und Verweis die Standardfassung, im Test „voll“", () => {
     expect(STANDARDFASSUNG).toBe("voll");
     expect(fassung()).toBe("voll");
+  });
+});
+
+describe("markiereFassung", () => {
+  it("schreibt die Fassung als Merkmal an das Wurzelelement (Spielstil der Menüs)", () => {
+    const merkmale = new Map<string, string>();
+    const wurzel = {
+      setAttribute: (name: string, wert: string) => merkmale.set(name, wert),
+    } as unknown as HTMLElement;
+    markiereFassung(wurzel, "spiel");
+    expect(merkmale.get(FASSUNGSMERKMAL)).toBe("spiel");
+  });
+
+  it("ohne Wurzelelement (Node) geschieht nichts", () => {
+    expect(() => markiereFassung(null, "spiel")).not.toThrow();
   });
 });

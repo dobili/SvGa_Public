@@ -1665,6 +1665,22 @@
       "moebel": "ntFarn",
       "feld": [69, 23],
       "versatz": [8, 12]
+    },
+    {
+      "moebel": "pw7TanneHoch",
+      "feld": [94, 2]
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [92, 5]
+    },
+    {
+      "moebel": "pw7Kiefer",
+      "feld": [100, 5]
+    },
+    {
+      "moebel": "pw7TanneHoch",
+      "feld": [106, 5]
     }
   ],
   "ausloeser": [

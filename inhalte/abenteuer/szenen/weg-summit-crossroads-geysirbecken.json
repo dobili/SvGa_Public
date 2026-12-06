@@ -1104,6 +1104,14 @@
       "feld": [14, 4],
       "versatz": [12, 10],
       "spiegeln": true
+    },
+    {
+      "moebel": "baumstumpf",
+      "feld": [18, 158]
+    },
+    {
+      "moebel": "baumstumpf",
+      "feld": [17, 160]
     }
   ],
   "ausloeser": [

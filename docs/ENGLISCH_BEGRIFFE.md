@@ -55,7 +55,7 @@ main line · Kandidaten(züge) candidate moves · Drohung threat · Plan plan ·
 Bewertung evaluation · Gewinnchance winning chance · Genauigkeit accuracy · Spielstärke playing
 strength · Wertung rating · Elo Elo · Stufe level · Bot bot · Gegner opponent · Bedenkzeit time
 control / thinking time · Uhr clock · Zuschlag increment · Partie game ·
-Bauernhebel pawn lever (lever) · Luftloch luft (W3: "King without luft") · Fluchtfeld escape square ·
+Bauernhebel pawn lever (lever) · Luftloch luft · W3 "King without escape squares" · Fluchtfeld escape square ·
 Reserve-Tempo spare tempo · Zwischenschach in-between check · Treppenmatt ladder mate ·
 Partieformular scoresheet · Zeitnot time trouble · Randbauer rook's pawn · Langschrittfigur
 long-range piece · Abdrängen shouldering · Brückenbau building a bridge

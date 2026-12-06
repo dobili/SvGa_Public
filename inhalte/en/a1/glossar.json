@@ -476,7 +476,7 @@
   "375bbe3dcaa4": "Outpost",
   "1a3e47c6e373": "A → <g1>strong square</g1> that one of your pieces can occupy permanently and safely. It is strongest when a pawn of yours also supports it (Chapter 5, {s1}).",
   "02373f2b0710": "Warning signs",
-  "fe6b503d84f8": "Seven signs that a tactic is hidden in the position: <b>W1</b> undefended piece, <b>W2</b> dangerous line, <b>W3</b> king without luft, <b>W4</b> double duty, <b>W5</b> gift (Chapter 4, {s1}), plus <b>W6</b> fork geometry and <b>W7</b> piece on the edge (Chapter 7, {s2}).",
+  "fe6b503d84f8": "Seven signs that a tactic is hidden in the position: <b>W1</b> undefended piece, <b>W2</b> dangerous line, <b>W3</b> king without escape squares, <b>W4</b> double duty, <b>W5</b> gift (Chapter 4, {s1}), plus <b>W6</b> fork geometry and <b>W7</b> piece on the edge (Chapter 7, {s2}).",
   "64c7776033d0": "Why question",
   "169ddcd8106b": "→ <g1>Check questions</g1>.",
   "c914e3bf4296": "Interference",

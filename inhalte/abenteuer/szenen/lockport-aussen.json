@@ -39,10 +39,10 @@
     "#..........pp............pp...................................ppppppppppq#",
     "#..........pp............pp...................................ppppppppppq#",
     "#..........pp............pp...................................ppppppppppq#",
-    "#..........pp............pp..............................................#",
-    "#..........pp............pp..............................................#",
-    "#..........pp............pp..........................p...................#",
-    "#..........pp............pp..........................p...................#",
+    "#..........pp............pp.........................................pp...#",
+    "#..........pp............pp.........................................pp...#",
+    "#..........pp............pp..........................p..............pp...#",
+    "#..........pp............pp..........................p..............pp...#",
     "#.ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp..#",
     "#.ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp..#",
     "#.ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp..#",
@@ -818,9 +818,10 @@
     {
       "name": "imogen",
       "typ": "statist",
-      "feld": [54, 8],
+      "feld": [53, 9],
       "eigenschaften": {
         "tun": "steht mit dem Schlüsselbund an der Tafel",
+        "blick": "rechts",
         "wann": "tag"
       }
     },

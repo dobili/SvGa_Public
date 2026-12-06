@@ -87,6 +87,56 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Vorgeprüft (5.12.): Gesamtsimulation und Lesefassung spielen Poststapel und alle drei
       Abenteuer ohne Sackgasse bis „Quest abgeschlossen“. Offen nur: Lesen sie sich rund, sind sie
       klein genug?
+- [ ] N2992. **Deck für 5 Karten und neue Karte Refresh:** Dein Wunsch ist umgesetzt, mit diesen
+      Entscheidungen (Widerspruch genügt):
+      1. Vor jeder Partie nimmst du bis zu 5 Karten mit, ohne etwas dafür zu kaufen. Dieselbe Karte
+      geht bis zu 3-mal, aber nur bei Karten, die beim Spielen verbraucht werden (Zweite Chance,
+      Flüstern, Waage …), und nur so oft, wie du sie hast. Dauerhafte Karten (Fingerzeig,
+      Werkzeuge) und Karten vor der Partie (Farbwahl, Vorgaben) gehen je einmal, weil eine
+      zweite nichts bewirkt. Höchstens eine Vorgabe bleibt.
+      2. Die Kartentasche (450 Münzen im Eisenwarenladen Ironwood, bisher 4 statt 3 Karten) gibt
+      es nicht mehr, weil „insgesamt 5“ für alle gilt. Wer sie schon gekauft hat, bekommt beim
+      nächsten Laden des Spielstands 450 Münzen zurück.
+      3. Neue Karte „Refresh“ (auch im Englischen so): 250 Münzen, die teuerste Karte, zu kaufen im
+      Antiquariat in Desert Springs und in der Raststätte in Crossroads. Sie belegt einen Platz im
+      Deck, höchstens einmal. Spielst du sie, nachdem du schon Karten gespielt hast, kannst du alle
+      diese Karten in dieser Partie noch einmal spielen, auch Fingerzeig und Werkzeuge (du
+      schreibst „die schon gespielten Karten“). Der Refresh selbst kommt nicht zurück.
+      4. In deine Tasche kommen die erneuerten Karten nicht zurück; sie gelten nur für diese
+      Partie und kosten beim zweiten Spielen nichts. Sonst wäre der Refresh eine Münzmaschine.
+      5. Im Clubkampf zählt der Refresh als starke Karte: höchstens Bronze.
+      6. Die Elo-Steigerung von Club zu Club bleibt, wie sie ist. Gemessen mit echten Partien des
+      Clubchefs gegen Bots in deiner Lesestärke, die jeden groben Fehler sofort zurücknehmen
+      (mehr kann eine Zweite Chance nicht), je 22 bis 24 Partien: Club 1 bei Stärke 800 holt ohne
+      Karte 62 % der Punkte, mit 3 Rücknahmen 83 %, mit 6 Rücknahmen 76 %; Club 4 bei 800: 42 %,
+      61 %, 41 %; Club 4 bei 1200: 46 %, 35 %, 55 %; im Mittel 50 %, 60 %, 57 %. Drei gleiche Karten helfen deutlich (das ging
+      schon seit dem 4.12. mit dem alten Deck), mehr als drei bringt nichts Messbares: Wer seinen
+      Fehler zurücknimmt, findet oft den nächsten. Gold gibt es weiter nur ohne Karten. Wird es
+      dir beim Spielen trotzdem zu leicht, heben wir den Abstand des Clubchefs je Club an (heute
+      220 bei Club 1 bis 640 bei Club 8, etwa auf 250 bis 700).
+      Ein Bild für den Refresh fehlt noch; bis dahin zeigt die Karte das gezeichnete Muster.
+      Zum Ansehen: vor einem Clubkampf die Deckwahl öffnen (bis zu 5 Karten, dieselbe mehrmals
+      antippen); den Refresh im Antiquariat Desert Springs kaufen, in einer Partie erst eine
+      Karte spielen, dann den Refresh: Die gespielte Karte ist wieder hell.
+      **Antwort:** „N2992 ok“ oder was anders sein soll.
+- [ ] N2993. **Kartenfächer und Ambroses Kartenlehre:** Mit fünf oder sechs Karten auf der Hand
+      liegen die Karten unter dem Brett im Hochformat jetzt als Fächer, leicht gedreht und
+      überlappend; jede bleibt mindestens fingerbreit sichtbar, die angetippte hebt sich heraus.
+      Mit wenigen Karten liegen sie wie bisher nebeneinander, solange jede mindestens etwa 72
+      Pixel breit bleibt. Zu deiner Frage zum Querformat: Gemessen bei 844 × 390 und 667 × 375
+      passen fünf Karten knapp nicht nebeneinander (die Spalte neben dem Brett ist rund 380 Pixel
+      breit, jede Karte würde unter 70 Pixel und der Name unleserlich); bisher brach die fünfte
+      Karte in eine zweite, halb abgeschnittene Reihe um. Deshalb liegen fünf Karten auch quer als
+      Fächer, ganz im Bild; bis vier Karten bleiben sie quer nebeneinander. Spielst du eine Karte zum
+      allerersten Mal, erklärt Ambrose sie vorher in zwei bis drei kurzen Seiten mit kleinen
+      Brettern, die aufpoppen (Werkzeugkarten mit genau der Abbildung und den Markierungen der
+      Werkzeugseite der App, die übrigen mit Abbildungen aus dem Buch); mit „Weiter“ blätterst
+      du, danach wirkt die Karte. Hältst du eine Karte eine halbe Sekunde gedrückt (in der Partie
+      und in der Deckwahl), kommt die Erklärung noch einmal, ohne dass die Karte gespielt wird;
+      beim ersten Mal steht ein Hinweis darauf da. Zum Ansehen: ein neues Spiel, bei Ambrose den
+      Fingerzeig spielen; oder in der Deckwahl am Reisebrett eine Karte gedrückt halten.
+      Schon umgesetzt, Widerspruch genügt.
+      **Antwort:** „N2993 ok“ oder was stört.
 - [ ] N2991. **Spielmenü und englische Brettbeispiele (0.3.129):** Im Spielmenü (☰) steht jetzt
       „Weiterspielen“ oben als goldener Knopf und „Zurück zur App“ ganz unten (getauscht, dein
       Wunsch). Im englischen Spiel heißen die kleinen Bretter im Gespräch jetzt „Example: Fork“

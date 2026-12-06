@@ -14,7 +14,7 @@
  */
 import type { Kartensorte } from "../schnittstelle/karten";
 import type { Partiekarten } from "../schnittstelle/spielstand";
-import { anzahlIn, kartenSpielbar } from "./karten";
+import { anzahlIn, erneuerbare, kartenSpielbar } from "./karten";
 import { passtZurPartie } from "./zeitkarten";
 
 /** Wie eine Karte im Fächer liegt. */
@@ -75,6 +75,9 @@ function grundDerSperre(
   if (lage.engineDenkt || !lage.leserAmZug) return `${GRUND}.nichtAmZug`;
   if (karten.letzterHalbzug === lage.halbzug) return `${GRUND}.eineJeZug`;
   if (sorte.wirkung.art === "zweiteChance" && lage.eigeneZuege === 0) return `${GRUND}.ersterZug`;
+  // Refresh (R24a): erst, wenn schon eine andere Karte gespielt ist.
+  if (sorte.wirkung.art === "erneuerung" && erneuerbare(karten, sorte.kennung).length === 0)
+    return `${GRUND}.nichtsZuErneuern`;
   return null;
 }
 

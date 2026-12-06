@@ -7,6 +7,8 @@
  * auf eine Karte im Fächer. „Ausspielen“ ruft denselben Ablauf wie früher der Kartenknopf,
  * einschließlich der Sprechblasen des Tischgesprächs. Zurück-Taste und Escape schließen sie
  * (app/blattstapel.ts). Das Brett bleibt darunter unverändert; die Engine rechnet weiter.
+ * „Erklären“ (6.12.2026) öffnet Ambroses ausführliche Kartenlehre (anbindung/Kartenlehre.tsx), der
+ * Weg ohne Langdruck, auch für Tastatur und Vorleseprogramme.
  * Abhängigkeiten: anbindung/Spielkarte.tsx, app/blattstapel.ts, schnittstelle/karten.ts,
  * texte/texte.ts, Stil in spielkarte.css.
  */
@@ -33,6 +35,7 @@ export function Kartenblick({
   ambroseDa = true,
   beiAusspielen,
   beiZurueck,
+  beiErklaeren,
 }: {
   readonly sorte: Kartensorte;
   readonly ansicht: Kartenansicht;
@@ -41,6 +44,8 @@ export function Kartenblick({
   readonly ambroseDa?: boolean;
   readonly beiAusspielen: () => void;
   readonly beiZurueck: () => void;
+  /** Ambroses Kartenlehre öffnen; fehlt: kein Knopf. */
+  readonly beiErklaeren?: () => void;
 }) {
   const titel = useId();
   const erster = useRef<HTMLButtonElement>(null);
@@ -68,6 +73,7 @@ export function Kartenblick({
         data-stufe={sorte.stufe}
         data-ansicht={ansicht}
         data-testid="abenteuer-karte-gross"
+        data-karte={sorte.kennung}
         onClick={(e) => e.stopPropagation()}
       >
         <Kartenmotiv sorte={sorte} rueckseite={ansicht === "rueckseite"} />
@@ -78,6 +84,17 @@ export function Kartenblick({
           {ambroseDa && <strong>{tSpiel("faecher.ambrose")}</strong>}{" "}
           {tSpiel(`karte.${sorte.kennung}.erklaerung`)}
         </p>
+        {beiErklaeren && (
+          <button
+            type="button"
+            className="knopf-zweit abenteuer-kartenblick-erklaeren"
+            aria-label={tSpiel("kartenlehre.erklaerenLang", { karte: tSpiel(sorte.name) })}
+            data-testid="abenteuer-karte-erklaeren"
+            onClick={beiErklaeren}
+          >
+            {tSpiel("kartenlehre.erklaeren")}
+          </button>
+        )}
         {grund && (
           <p className="abenteuer-kartenblick-hinweis" data-testid="abenteuer-karte-grund">
             {tSpiel(grund)}

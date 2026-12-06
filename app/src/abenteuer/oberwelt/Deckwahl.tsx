@@ -8,6 +8,10 @@
  * kostet keine Nadel (docs/spiel/08, Z2): Mit Uhr gerät der Gegner in Zeitnot und spielt schwächer.
  * Die Karten liegen als Fächer wie in der Partie (anbindung/Kartenfaecher.tsx, Spielkarte.tsx,
  * docs/spiel/29, Abschnitt Kartenfächer); Antippen nimmt eine Karte ins Deck oder heraus.
+ * Kartenlehre (Wunsch des Autors, 6.12.2026): Gedrückt halten zeigt Ambroses Erklärung der Karte
+ * (anbindung/Kartenlehre.tsx). Karten „vor der Partie“ (Vorgaben, Farbwahl, Schmeichelei) wirken,
+ * sobald sie im Deck liegen; beim allerersten Mal erklärt Ambrose sie deshalb hier, bevor sie
+ * hineinkommen (regeln/kartenlehre.ts). Die übrigen erklärt er beim ersten Ausspielen in der Partie.
  * Abhängigkeiten: regeln/karten.ts, regeln/zeitkarten.ts, schnittstelle/karten.ts, texte/texte.ts, app/blattstapel.ts.
  */
 import { useEffect, useRef, useState } from "react";
@@ -16,12 +20,20 @@ import { useZurueckSchliesst } from "../../app/blattstapel";
 import type { Kartendaten } from "../daten/laden";
 import { anzahlIn, deckErlaubt } from "../regeln/karten";
 import { ZEITKLASSEN, type Zeitklasse } from "../regeln/zeitkarten";
-import { DECKGROESSE, type Kartenbesitz, type Kartensorte } from "../schnittstelle/karten";
+import {
+  DECKGROESSE,
+  HOECHSTKOPIEN,
+  type Kartenbesitz,
+  type Kartensorte,
+} from "../schnittstelle/karten";
 import { tSpiel } from "../texte/texte";
 import type { Deckwahlsteckbrief } from "./steckbrieftext";
 import { istAmbrosesKarte } from "../regeln/abwesenheit";
 import { Kartenfaecher } from "../anbindung/Kartenfaecher";
 import { Spielkarte } from "../anbindung/Spielkarte";
+import { Kartenlehre } from "../anbindung/Kartenlehre";
+import { lehreVorWirkung, mitErklaerterKarte, mitLanghinweis } from "../regeln/kartenlehre";
+import { aendere } from "../../speicher/speicher";
 
 /** Name und Zustand der Karte für den Vorleser: „Fingerzeig, im Deck“. */
 function deckbeschriftung(sorte: Kartensorte, gewaehlt: boolean, fehlt: boolean): string {
@@ -45,6 +57,7 @@ export function Deckwahl({
   schutzengelGesperrt = false,
   freieKarten = [],
   steckbrief = { titel: "", zeilen: [] },
+  erklaerteKarten,
   beiWahl,
   beiAbbruch,
 }: {
@@ -52,7 +65,7 @@ export function Deckwahl({
   readonly sorten: readonly Kartendaten[];
   /** Erlaubt die Begegnung Karten (Story-Sperre, R24)? */
   readonly mitKarten: boolean;
-  /** Deckgröße: 3, mit der Kartentasche 4. */
+  /** Deckgröße: 5 (R24, seit 6.12.2026 ohne Kartentasche). */
   readonly groesse?: number;
   /** Sind Sprüche erlaubt (nur gegen Straßengegner)? Sonst stehen sie nicht zur Wahl. */
   readonly sprueche?: boolean;
@@ -70,6 +83,8 @@ export function Deckwahl({
   readonly freieKarten?: readonly string[];
   /** Was die Lupe des Uhrmachers verrät und was der Leser freigeschaltet hat (steckbrieftext.ts). */
   readonly steckbrief?: Deckwahlsteckbrief;
+  /** Karten, die Ambrose schon erklärt hat (Spielstand, regeln/kartenlehre.ts). */
+  readonly erklaerteKarten?: readonly string[];
   readonly beiWahl: (
     deck: readonly string[],
     zeit: Zeitklasse,
@@ -92,6 +107,10 @@ export function Deckwahl({
   const bereit = useKurzsperre();
   useZurueckSchliesst(true, beiAbbruch);
   const alleSorten = sorten as unknown as readonly Kartensorte[];
+  // Ohne Angabe (ältere Aufrufer, Tests) erklärt Ambrose nichts von selbst, Langdruck geht.
+  const stand = erklaerteKarten ? { erklaerteKarten } : null;
+  // Die offene Kartenlehre: vor dem Hineinlegen (erstes Mal, Karte „vor der Partie“) oder Langdruck.
+  const [lehre, setzeLehre] = useState<{ sorte: Kartensorte; vorWirkung: boolean } | null>(null);
   const waehlbar = besitz.filter((k) => {
     const sorte = alleSorten.find((s) => s.kennung === k.kennung);
     if (sorte?.spruch_art && !sprueche) return false;
@@ -109,8 +128,8 @@ export function Deckwahl({
   /** Wie oft der Leser die Karte besitzt (Grenze für Kopien im Deck). */
   const bestand = (kennung: string) => besitz.find((k) => k.kennung === kennung)?.anzahl ?? 1;
   // Tippen legt eine weitere Kopie ins Deck, solange das geht (bis zu 3-mal dieselbe Karte,
-  // Wunsch des Autors, 4.12.2026); geht keine mehr, nimmt der nächste Tipp alle heraus.
-  const schalte = (kennung: string) => {
+  // Wunsch des Autors, 4.12.2026 und 6.12.2026); geht keine mehr, nimmt der nächste Tipp alle heraus.
+  const lege = (kennung: string) => {
     if (deckErlaubt(deck, kennung, alleSorten, groesse, bestand(kennung))) {
       setzeDeck([...deck, kennung]);
       setzeZuletzt(kennung);
@@ -119,6 +138,25 @@ export function Deckwahl({
       setzeDeck(rest);
       setzeZuletzt(rest.at(-1) ?? null);
     }
+  };
+  /** Wie `lege`; eine Karte „vor der Partie“ erklärt Ambrose beim allerersten Mal zuerst. */
+  const schalte = (kennung: string) => {
+    const sorte = alleSorten.find((s) => s.kennung === kennung);
+    const neu = !deck.includes(kennung) && sorte?.zeitpunkt === "vorher";
+    if (sorte && neu && stand && lehreVorWirkung(stand, sorte, !ambroseNichtDa)) {
+      setzeLehre({ sorte, vorWirkung: true });
+    } else lege(kennung);
+  };
+  /** Ende der Lehre: zu Ende gelesen merken und, wenn sie vor dem Hineinlegen kam, hineinlegen. */
+  const beendeLehre = (gelesen: boolean) => {
+    const offen = lehre;
+    setzeLehre(null);
+    if (!offen || !gelesen) return;
+    void aendere((d) => ({
+      ...d,
+      abenteuer: d.abenteuer ? mitErklaerterKarte(d.abenteuer, offen.sorte.kennung) : d.abenteuer,
+    }));
+    if (offen.vorWirkung) lege(offen.sorte.kennung);
   };
   const mitFarbwahl = deck.some(
     (k) => alleSorten.find((s) => s.kennung === k)?.wirkung.art === "farbwahl",
@@ -171,7 +209,7 @@ export function Deckwahl({
             {ZEITKLASSEN[zeit] && <p>{tSpiel("deck.zeitHinweis")}</p>}
           </>
         )}
-        {mitKarten && <p>{tSpiel("deck.hinweis", { max: groesse })}</p>}
+        {mitKarten && <p>{tSpiel("deck.hinweis", { max: groesse, kopien: HOECHSTKOPIEN })}</p>}
         {!mitKarten ? null : waehlbar.length === 0 ? (
           <p>{tSpiel("deck.keine")}</p>
         ) : (
@@ -197,6 +235,7 @@ export function Deckwahl({
                       gesperrt={fehlt}
                       deaktiviert={fehlt || !geht}
                       beiTipp={() => schalte(k.kennung)}
+                      beiLangdruck={() => setzeLehre({ sorte, vorWirkung: false })}
                       zusatz={
                         <>
                           {k.anzahl > 1 && (
@@ -243,6 +282,15 @@ export function Deckwahl({
         )}
         {mitFarbwahl && <Farbknoepfe farbe={farbe} setzeFarbe={setzeFarbe} />}
       </div>
+      {lehre && (
+        <Kartenlehre
+          sorte={lehre.sorte}
+          ambroseDa={!ambroseNichtDa}
+          mitHinweis={stand ? mitLanghinweis(stand) : false}
+          abschluss={lehre.vorWirkung ? "weiter" : "fertig"}
+          beiEnde={beendeLehre}
+        />
+      )}
       <div className="abenteuer-menue-fuss">
         <button
           type="button"

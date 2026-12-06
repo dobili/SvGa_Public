@@ -89,8 +89,9 @@ function neuerSpieler(art) {
 
 /** Die Karte, die der Spieler in diesem Versuch spielt (verbraucht sie, wenn nötig), oder null. */
 function karteFuerVersuch(welt, sp, versuch) {
+  // Der Refresh (R24a) wirkt allein nicht: Er erneuert nur schon gespielte Karten.
   const besitz = Object.entries(sp.karten).filter(
-    ([k, n]) => n > 0 && welt.karten[k],
+    ([k, n]) => n > 0 && welt.karten[k] && welt.karten[k].wirkung.art !== "erneuerung",
   );
   if (sp.art === "sparsam" && versuch < VERSUCHE_OHNE_KARTE) return null;
   if (sp.art === "normal" && versuch < VERSUCHE_OHNE_KARTE_NORMAL) return null;

@@ -15,7 +15,7 @@ import { spruecheErlaubt } from "../regeln/zeitkarten";
 import type { Kartenspiel, Kartensorte } from "../schnittstelle/karten";
 import type { Partieauftrag } from "../schnittstelle/partie";
 import type { Abenteuerstand, Weltposition } from "../schnittstelle/spielstand";
-import { mitSchmeichelei, sichtbarerZustand } from "./auftraege";
+import { mitSchmeichelei, ohneKopien, sichtbarerZustand } from "./auftraege";
 
 /** Was die Karten „vorher“ aus dem Deck machen. */
 interface Vorherwirkung {
@@ -60,7 +60,9 @@ function wendeVorherAn(
 
 /**
  * Stand und Auftrag für die App beim Start einer Partie. Vorgaben zählen als gespielt
- * (Halbzug 0) und fehlen deshalb im verbleibenden Deck; freie Karten kommen dazu.
+ * (Halbzug 0) und fehlen deshalb im verbleibenden Deck; freie Karten kommen dazu. Im
+ * Wiedereinstieg bleiben die schon gespielten Karten im Deck (sie zählen gegen `gespielt`, R15),
+ * und die Erneuerung eines Refresh vor dem Kipppunkt (`erneuert`, R24a) gilt weiter.
  * Beispiel: Deck [„vorgabeF7“], Begegnung Jo → Startstellung ohne den Bauern f7 des Gegners,
  * gespielt [{ vorgabeF7, Halbzug 0 }], Deck im Stand leer.
  */
@@ -71,6 +73,7 @@ export function partiestart(
   schonGespielt: readonly Kartenspiel[],
   sorten: readonly Kartensorte[],
   position: Weltposition,
+  erneuert: readonly string[] = [],
 ): { readonly stand: Abenteuerstand; readonly auftrag: Partieauftrag } {
   const v = wendeVorherAn(aktuell, begegnung, deck, schonGespielt, sorten);
   const auftrag = v.auftrag;
@@ -94,10 +97,15 @@ export function partiestart(
     },
     partiekarten: {
       deck: [
-        ...ohneGespielte(deck, v.gespielt),
+        // Nur die eben angewandten Karten „vorher“ verlassen das Deck (Kopie für Kopie).
+        ...ohneKopien(
+          deck,
+          v.gespielt.slice(schonGespielt.length).map((k) => k.kennung),
+        ),
         ...(auftrag.freieKarten ?? []).filter((k) => !deck.includes(k)),
       ],
       ...(auftrag.freieKarten ? { frei: auftrag.freieKarten } : {}),
+      ...(erneuert.length > 0 ? { erneuert } : {}),
       gespielt: v.gespielt,
       wiedereinstieg: auftrag.format.art === "wiedereinstieg",
       letzterHalbzug: null,
@@ -106,22 +114,4 @@ export function partiestart(
     },
   };
   return { stand, auftrag: { ...auftrag, startstellung: v.startstellung, deck: { karten: deck } } };
-}
-
-/**
- * Das Deck ohne die schon gespielten Karten, Kopie für Kopie (Wiedereinstieg; eine Karte kann seit
- * dem 4.12.2026 mehrfach im Deck liegen). Beispiel: ["fingerzeig", "fingerzeig"], einer gespielt →
- * ["fingerzeig"].
- */
-function ohneGespielte(
-  deck: readonly string[],
-  gespielt: readonly { readonly kennung: string }[],
-): string[] {
-  const offen = gespielt.map((g) => g.kennung);
-  return deck.filter((k) => {
-    const i = offen.indexOf(k);
-    if (i < 0) return true;
-    offen.splice(i, 1);
-    return false;
-  });
 }

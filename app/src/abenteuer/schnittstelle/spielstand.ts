@@ -119,6 +119,12 @@ export interface Partiekarten {
   readonly uhr?: { readonly sekunden: number; readonly zuschlag: number } | null;
   /** Freie Karten der Begegnung (R29), liegen zusätzlich im Deck und kosten nichts. */
   readonly frei?: readonly string[];
+  /**
+   * Kennungen, die der Refresh (R24a) wieder ins Deck gelegt hat, Kopie für Kopie; sie stehen auch
+   * in `deck`. Fehlt ohne Refresh. Beispiel: Fingerzeig und Zweite Chance gespielt, dann Refresh →
+   * ["fingerzeig", "zweiteChance"].
+   */
+  readonly erneuert?: readonly string[];
 }
 
 /**
@@ -280,6 +286,12 @@ export interface Abenteuerstand {
    * jede höchstens einmal je Schritt auf ihn zugeht. Fehlt in älteren Ständen.
    */
   readonly ansprachen?: readonly string[];
+  /**
+   * Kartensorten, die Ambrose schon ausführlich erklärt hat (Kartenlehre, Wunsch des Autors,
+   * 6.12.2026; regeln/kartenlehre.ts): beim allerersten Spielen jeder Sorte erklärt er vor der
+   * Wirkung, danach nur noch auf Langdruck. Fehlt in älteren Ständen (dann noch keine erklärt).
+   */
+  readonly erklaerteKarten?: readonly string[];
 }
 
 /**

@@ -84,6 +84,12 @@ export function abenteuerstandAus(roh: unknown): Abenteuerstand | null {
     ...(Array.isArray(roh.ansprachen)
       ? { ansprachen: roh.ansprachen.filter((k): k is string => typeof k === "string") }
       : {}),
+    // Karten, die Ambrose schon erklärt hat (regeln/kartenlehre.ts); fehlt in älteren Ständen.
+    ...(Array.isArray(roh.erklaerteKarten)
+      ? {
+          erklaerteKarten: roh.erklaerteKarten.filter((k): k is string => typeof k === "string"),
+        }
+      : {}),
   };
 }
 
@@ -120,15 +126,32 @@ type Listenfelder = Pick<
   | "protokoll"
 >;
 
+/**
+ * Die Kartentasche (Gegenstand, 450 Münzen im Eisenwarenladen Ironwood) entfällt seit dem
+ * 6.12.2026: Jedes Deck fasst jetzt 5 Karten (Wunsch des Autors). Wer sie schon gekauft hat, bekommt
+ * den Preis zurück; der nächste gespeicherte Stand hat sie nicht mehr.
+ */
+const KARTENTASCHE = "kartentasche";
+const KARTENTASCHE_PREIS = 450;
+
+/** Gegenstände und Münzen, eine alte Kartentasche zurückerstattet. Beispiel: [„kartentasche“], 10 → [], 460. */
+function besitzAus(roh: Roh): Pick<Abenteuerstand, "muenzen" | "gegenstaende"> {
+  const alle = liste<string>(roh.gegenstaende).filter((g) => typeof g === "string");
+  const tasche = alle.includes(KARTENTASCHE);
+  return {
+    muenzen: zahl(roh.muenzen) + (tasche ? KARTENTASCHE_PREIS : 0),
+    gegenstaende: alle.filter((g) => g !== KARTENTASCHE),
+  };
+}
+
 /** Die Listen des Spielstands; fehlende werden leer, fremde Einträge fallen weg. */
 function listenAus(roh: Roh): Listenfelder {
   return {
+    ...besitzAus(roh),
     clubs: liste(roh.clubs),
     quests: liste(roh.quests),
     figuren: liste(roh.figuren),
     karten: liste(roh.karten),
-    muenzen: zahl(roh.muenzen),
-    gegenstaende: liste<string>(roh.gegenstaende).filter((g) => typeof g === "string"),
     besuchteOrte: liste<string>(roh.besuchteOrte).filter((o) => typeof o === "string"),
     funde: liste<{ kennung: string; gefunden: string }>(roh.funde).filter(
       (f) => istObjekt(f) && typeof f.kennung === "string",
@@ -182,6 +205,9 @@ function partiekartenAus(roh: unknown): Partiekarten | null {
     ...uhrAus(roh.uhr),
     ...(Array.isArray(roh.frei)
       ? { frei: roh.frei.filter((k): k is string => typeof k === "string") }
+      : {}),
+    ...(Array.isArray(roh.erneuert)
+      ? { erneuert: roh.erneuert.filter((k): k is string => typeof k === "string") }
       : {}),
   };
 }

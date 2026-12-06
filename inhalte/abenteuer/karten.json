@@ -519,6 +519,18 @@
         "feld": "f1"
       },
       "zeitpunkt": "vorher"
+    },
+    {
+      "kennung": "refresh",
+      "name": "karte.refresh.name",
+      "spruch": "karte.refresh.spruch",
+      "bild": "karten/refresh.webp",
+      "stufe": "stark",
+      "art": "verbrauch",
+      "wirkung": {
+        "art": "erneuerung"
+      },
+      "zeitpunkt": "waehrend"
     }
   ]
 }

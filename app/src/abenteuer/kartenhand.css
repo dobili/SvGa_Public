@@ -1,0 +1,113 @@
+/* Die Hand der Partie und der Langdruck auf Karten (Wunsch des Autors, 6.12.2026).
+   Rolle: Lage der Karten im Fächer (anbindung/Kartenfaecher.tsx, Werte aus anbindung/faecherlage.ts)
+   und Rückmeldung beim Gedrückthalten (anbindung/useLangdruck.ts). Ergänzt spielkarte.css und wird
+   nach ihr geladen (anbindung/Spielkarte.tsx). */
+
+/* Die Hand in der Partie (Wunsch des Autors, 6.12.2026; anbindung/faecherlage.ts): Breite der
+   Karten und Schritt rechnet der Fächer aus seiner gemessenen Breite. „reihe“: nebeneinander ohne
+   Wischen; „faecher“: überlappend, leicht gedreht im Bogen, jede Karte mit mindestens 44 px
+   sichtbar. Die doppelte Klasse schlägt die Reihen des Querformats (huellenlage.css). */
+.abenteuer-faecher.abenteuer-faecher[data-lage] {
+  flex-wrap: nowrap;
+  justify-content: center;
+  max-height: none;
+  overflow: visible;
+  scroll-snap-type: none;
+}
+
+.abenteuer-faecher[data-lage] > li {
+  flex: 0 0 var(--karte);
+  scroll-snap-align: none;
+}
+
+.abenteuer-faecher[data-lage="reihe"] > li + li {
+  margin-left: calc(var(--schritt) - var(--karte) - var(--raster));
+}
+
+/* Im Fächer: Platz oben für die gehobene Karte, unten für den Bogen. */
+.abenteuer-faecher.abenteuer-faecher[data-lage="faecher"] {
+  /* Eigene Stapelebene: Die gehobene Karte (z-index 50) liegt nur im Fächer obenauf, nie über
+     Kartenblick oder Kartenlehre. */
+  isolation: isolate;
+  gap: 0;
+  padding-top: calc(var(--raster) * 1.5);
+  padding-bottom: calc(var(--raster) * 1.5);
+}
+
+.abenteuer-faecher[data-lage="faecher"] > li {
+  position: relative;
+  transform: translateY(var(--hub, 0)) rotate(var(--winkel, 0deg));
+  transform-origin: 50% 100%;
+  transition: transform 0.15s ease;
+}
+
+.abenteuer-faecher[data-lage="faecher"] > li + li {
+  margin-left: calc(var(--schritt) - var(--karte));
+}
+
+/* Im Fächer deckt die nächste Karte die rechte Seite: Name und Motiv rücken nach links, damit
+   der sichtbare Streifen die Karte erkennen lässt („Finge…“ statt „…ngerz…“). */
+.abenteuer-faecher[data-lage="faecher"] .abenteuer-spielkarte-name {
+  text-align: left;
+}
+
+.abenteuer-faecher[data-lage="faecher"] > li:not(:last-child) .abenteuer-spielkarte-motiv {
+  justify-content: flex-start;
+  padding-left: var(--raster);
+}
+
+/* Die Karte, die gerade herausgehoben, gedrückt oder mit der Tastatur gewählt ist, hebt sich gerade
+   aus dem Fächer und liegt obenauf. */
+.abenteuer-faecher[data-lage="faecher"] > li[data-gehoben],
+.abenteuer-faecher[data-lage="faecher"] > li:has(> .abenteuer-spielkarte[data-drueckt]),
+.abenteuer-faecher[data-lage="faecher"] > li:has(> .abenteuer-spielkarte:focus-visible) {
+  z-index: 50 !important;
+  transform: translateY(calc(var(--raster) * -1.5)) rotate(0deg);
+}
+
+@media (hover: hover) {
+  .abenteuer-faecher[data-lage="faecher"] > li:hover {
+    z-index: 50 !important;
+    transform: translateY(calc(var(--raster) * -1)) rotate(0deg);
+  }
+}
+
+/* Nur für den Tipp gesperrt (aria-disabled): Gedrückt halten erklärt trotzdem. */
+.abenteuer-spielkarte[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* Gedrückt halten: Ein goldener Balken läuft in der halben Sekunde voll (useLangdruck.ts). */
+.abenteuer-spielkarte[data-drueckt]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 4px;
+  background: var(--gold);
+  transform-origin: left center;
+  animation: abenteuer-langdruck 0.5s linear forwards;
+}
+
+@keyframes abenteuer-langdruck {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abenteuer-faecher[data-lage] > li {
+    transition: none;
+  }
+
+  /* Ohne Bewegung: Der Balken steht gleich voll da, statt zu laufen. */
+  .abenteuer-spielkarte[data-drueckt]::after {
+    animation: none;
+  }
+}

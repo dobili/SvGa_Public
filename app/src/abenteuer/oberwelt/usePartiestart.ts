@@ -51,6 +51,8 @@ export interface Partien {
     auftrag: Partieauftrag,
     deck: readonly string[],
     schonGespielt?: readonly Kartenspiel[],
+    /** Vom Refresh erneuerte Karten, die im Wiedereinstieg weiter gelten (R24a). */
+    erneuert?: readonly string[],
   ) => void;
   /** Nach einem Dialog: erst die Deckwahl, wenn es etwas zu wählen gibt, sonst sofort. */
   readonly waehleOderStarte: (auftrag: Partieauftrag) => void;
@@ -204,10 +206,11 @@ export function usePartiestart(k: Oberweltkern): Partien {
     const aktuell = k.standRef.current;
     if (aktuell?.ergebniskarte?.art === "partie") k.schreibe({ ...aktuell, ergebniskarte: null });
   };
-  const startePartie: Partien["startePartie"] = (begegnung, deck, schonGespielt = []) => {
+  const startePartie: Partien["startePartie"] = (begegnung, deck, schonGespielt = [], erneuert) => {
     const aktuell = k.standRef.current;
     if (!aktuell) return;
-    const p = partiestart(aktuell, begegnung, deck, schonGespielt, sorten(), k.position(aktuell));
+    const ort = k.position(aktuell);
+    const p = partiestart(aktuell, begegnung, deck, schonGespielt, sorten(), ort, erneuert);
     k.merke(p.stand);
     setzeDeckwahl(null);
     void k.dienste.schreibeStand(p.stand).then(() => k.dienste.startePartie(p.auftrag));
@@ -262,6 +265,7 @@ export function usePartiestart(k: Oberweltkern): Partien {
         },
         karten.deck,
         karten.gespielt,
+        karten.erneuert,
       );
     },
     schliesseErgebnis,

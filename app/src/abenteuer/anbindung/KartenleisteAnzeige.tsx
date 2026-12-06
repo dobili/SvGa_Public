@@ -14,6 +14,9 @@
  * die Leiste zeigt nur, was die Karte herausfand. Die Karten liegen als Fächer unter dem Brett;
  * Antippen hebt eine Karte heraus, „Ausspielen“ spielt sie (anbindung/Partiefaecher.tsx).
  * Werkzeugkarten, Was droht?, Waage und Remisangebot (docs/spiel/11) in anbindung/kartenwirkungen.ts.
+ * Kartenlehre (Wunsch des Autors, 6.12.2026): Beim allerersten Spielen einer Sorte erklärt Ambrose
+ * sie erst ausführlich (anbindung/Kartenlehre.tsx, regeln/kartenlehre.ts), danach wirkt sie; auf
+ * Langdruck oder „Erklären“ jederzeit erneut. Solange die Lehre offen ist, steht die Uhr.
  * Abhängigkeiten: engine/engineDienst.ts, analyse/k4-warnsignale.ts, schach/stellung.ts,
  * spiel/zuege.ts, speicher (Spielstand), daten/laden.ts (Kartensorten), regeln/karten.ts, i18n.
  */
@@ -32,6 +35,7 @@ import { leserAmZug, type Partie } from "../../spiel/partie";
 import { uciZuSan } from "../../spiel/zuege";
 import { ladeSpieldaten, type Gegnerdaten, type Kartendaten } from "../daten/laden";
 import { mitGespielterKarte, nurAnwesenheit } from "../regeln/karten";
+import { lehreVorWirkung, mitErklaerterKarte, mitLanghinweis } from "../regeln/kartenlehre";
 import { remisMoeglich, spruecheErlaubt } from "../regeln/zeitkarten";
 import { ambroseNichtDa } from "../regeln/abwesenheit";
 import { gegnerName, sprecherAusPfad } from "./huellentexte";
@@ -54,6 +58,7 @@ import { tSpiel } from "../texte/texte";
 import { useAbenteuerstand } from "./dienste";
 import { Funkansage } from "./Funkansage";
 import { gefahrenradar } from "./gefahrenradar";
+import { Kartenlehre } from "./Kartenlehre";
 import { Kulisse } from "./Kulisse";
 import { Partiefaecher } from "./Partiefaecher";
 import { usePixelrahmen } from "./pixelrahmen";
@@ -136,6 +141,8 @@ export function KartenleisteAnzeige({
   const [gegnerliste, setzeGegnerliste] = useState<readonly Gegnerdaten[]>([]);
   const [laeuft, setzeLaeuft] = useState<string | null>(null);
   const [meldung, setzeMeldung] = useState<string | null>(null);
+  // Die offene Kartenlehre: vor der Wirkung (erstes Spielen) oder zum Nachlesen (Langdruck).
+  const [lehre, setzeLehre] = useState<{ sorte: Kartensorte; vorWirkung: boolean } | null>(null);
 
   useEffect(() => {
     let aktiv = true;
@@ -298,6 +305,30 @@ export function KartenleisteAnzeige({
     return { ergebnis: [], spruch: null };
   };
 
+  const ambroseDa = !ambroseNichtDa(stand.dialogvariablen);
+  /** Öffnet die Lehre und hält die Uhr an (Lesen kostet keine Bedenkzeit). */
+  const oeffneLehre = (sorte: Kartensorte, vorWirkung: boolean) => {
+    steuerung.halteUhr(true);
+    setzeLehre({ sorte, vorWirkung });
+  };
+  /** Erst die Lehre, wenn Ambrose die Sorte noch nie erklärt hat; sonst gleich die Wirkung. */
+  const spieleMitLehre = (sorte: Kartensorte) => {
+    if (lehreVorWirkung(stand, sorte, ambroseDa)) oeffneLehre(sorte, true);
+    else void spiele(sorte);
+  };
+  /** Ende der Lehre: Uhr weiter, zu Ende gelesen merken, vor der Wirkung jetzt spielen. */
+  const beendeLehre = async (gelesen: boolean) => {
+    const offen = lehre;
+    setzeLehre(null);
+    steuerung.halteUhr(false);
+    if (!offen || !gelesen) return;
+    await aendere((d) => ({
+      ...d,
+      abenteuer: d.abenteuer ? mitErklaerterKarte(d.abenteuer, offen.sorte.kennung) : d.abenteuer,
+    }));
+    if (offen.vorWirkung) await spiele(offen.sorte);
+  };
+
   return (
     <aside className={leistenklasse} style={pixelrahmen?.stil} data-testid="abenteuer-kartenleiste">
       {zustandszeile}
@@ -312,9 +343,19 @@ export function KartenleisteAnzeige({
         lage={lage}
         partielage={partielage}
         laeuft={laeuft}
-        ambroseDa={!ambroseNichtDa(stand.dialogvariablen)}
-        beiSpielen={(sorte) => void spiele(sorte)}
+        ambroseDa={ambroseDa}
+        beiSpielen={spieleMitLehre}
+        beiErklaeren={(sorte) => oeffneLehre(sorte, false)}
       />
+      {lehre && (
+        <Kartenlehre
+          sorte={lehre.sorte}
+          ambroseDa={ambroseDa}
+          mitHinweis={mitLanghinweis(stand)}
+          abschluss={lehre.vorWirkung ? "weiter" : "fertig"}
+          beiEnde={(gelesen) => void beendeLehre(gelesen)}
+        />
+      )}
       {meldung && <span className="abenteuer-karte-meldung">{meldung}</span>}
     </aside>
   );

@@ -12,6 +12,7 @@ import {
   starteMitStand,
 } from "./abenteuer-affe";
 import { ladeAbenteuerpaket, mitRivale, PAKET_FRIST_MS } from "./abenteuer-paket";
+import { liesKartenlehre } from "./abenteuer-lehre";
 
 /**
  * Ein Spielstand oben auf dem Dachboden, wie ein neues Spiel bis zum 19.11.2026 begann: Seitdem
@@ -167,6 +168,13 @@ test("vom Dachboden in die erste Partie und zurück", async ({ page }) => {
   await expect(page.getByTestId("abenteuer-karte-gross")).toContainText("Fingerzeig");
   await page.getByTestId("abenteuer-karte-ausspielen").click();
   await expect(page.getByTestId("abenteuer-karte-gross")).toHaveCount(0);
+  // Beim allerersten Mal erklärt Ambrose die Karte (Kartenlehre, 6.12.2026): Brett, Hinweis auf
+  // den Langdruck auf der letzten Seite, dann wirkt sie.
+  await expect(page.getByTestId("abenteuer-kartenlehre-brett")).toBeVisible({ timeout: 10000 });
+  await expect(page.getByTestId("abenteuer-kartenlehre")).toContainText("Ambrose erklärt");
+  await page.getByTestId("abenteuer-kartenlehre-weiter").click();
+  await expect(page.getByTestId("abenteuer-kartenlehre-hinweis")).toBeVisible();
+  await liesKartenlehre(page, "fingerzeig");
   await expect(karte).toHaveAttribute("data-ansicht", "glanz", { timeout: 20000 });
   // Antippen zeigt den Grund, warum sie jetzt nicht mehr geht; „Zurück“ schließt.
   await karte.click();

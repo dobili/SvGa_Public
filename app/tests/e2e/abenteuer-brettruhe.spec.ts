@@ -77,7 +77,7 @@ async function ziehe(s: Page, zuege: readonly (readonly [string, string])[]): Pr
 
 /** Eine Karte aus dem Fächer spielen, falls eine da ist. */
 async function spieleKarte(s: Page): Promise<void> {
-  const karte = s.locator(".abenteuer-faecher button:not([disabled])").first();
+  const karte = s.locator(".abenteuer-faecher button:not([aria-disabled])").first();
   if (await karte.isVisible().catch(() => false)) {
     await karte.click();
     await s.waitForTimeout(600);

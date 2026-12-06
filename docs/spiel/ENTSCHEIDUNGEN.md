@@ -2424,3 +2424,97 @@ halben Preis (8 + 1 Nachspielbilder, 9 ältere Bilder; jeder Stapel war in wenig
   sind eigene statische Webseiten (Rückfrage N2990).
 - Geprüft: tests/e2e/abenteuer-fassung.spec.ts (Lizenzen im Spielstil hell und dunkel, Buch-App
   unverändert).
+
+## Deck für 5 Karten, Refresh, Kartentasche entfällt (6.12.2026, Version setzt der Hauptchat)
+
+Wunsch des Autors: „Man kann insgesamt 5 Karten in jedes Spiel mitnehmen, bis zu 3 identische, und
+wir führen noch eine Art Refreshkarte ein, die sehr teuer ist, aber die schon gespielten Karten
+erneuert. Wenn es dadurch zu leicht wird, könnten wir die Elosteigerung von Stadt zu Stadt, Club zu
+Club entsprechend anpassen.“ Umgesetzt mit diesen Auslegungen (Widerspruch genügt, N2992):
+
+- Deck: 5 Karten für jeden (`DECKGROESSE`, vorher 3). Bis zu 3 gleiche (`HOECHSTKOPIEN`) nur bei
+  Verbrauchskarten für die Partie und nur so oft, wie man sie besitzt; dauerhafte Karten und
+  Karten vor der Partie (Farbwahl, Vorgaben, Schmeichelei) je Sorte einmal, weil eine zweite
+  Kopie nichts bewirkt. Höchstens eine Vorgabe bleibt (zwei Vorgaben wären zusammen mehr als jede
+  starke Karte, und der Gegner würde sichtbar „geschwächt“ statt geholfen). Das Deck war im
+  Spielstand schon eine Liste mit Wiederholung (seit 4.12.2026).
+- Kartentasche entfällt: „insgesamt 5“ wörtlich, eine Tasche für eine sechste Karte widerspräche
+  dem. Sie wird im Eisenwarenladen Ironwood nicht mehr verkauft; ein anderer Nutzen hätte
+  450 Münzen für etwas Kleines verlangt (der Höchstbestand je Karte wird nie erreicht). Wer sie
+  schon hat, bekommt beim Laden des Spielstands 450 Münzen zurück (speicher/abenteuerstandLesen.ts).
+  Als teures Ziel für Münzen tritt der Refresh an ihre Stelle.
+- Refresh (Kennung `refresh`, deutsch und englisch „Refresh“, die Sprachprüfung meldet nichts;
+  Regelwerk R24a): Verbrauchskarte, Stufe stark (Nadel höchstens Bronze), belegt einen Platz,
+  höchstens einmal im Deck. Spielbar, sobald in der Partie eine andere Karte gespielt ist; dann
+  liegt jede schon gespielte Karte des Decks noch einmal bereit, Kopie für Kopie. Abweichung vom
+  Auftrag des Hauptchats („Verbrauchskarten“): auch dauerhafte Karten (Fingerzeig, Werkzeuge)
+  kommen zurück, weil der Autor „die schon gespielten Karten“ schreibt und auch sie nur einmal je
+  Partie gehen; die Regel ist für Kinder so einfacher („alles, was du gespielt hast“). Nicht
+  zurück: der Refresh selbst, Karten vor der Partie, freie Karten der Begegnung.
+- Besitz: Erneuerte Karten gelten nur in dieser Partie und werden beim zweiten Spielen nicht noch
+  einmal abgezogen; der Besitz bleibt verbraucht. Grund: Ein Refresh, der den Besitz zurückgibt,
+  wäre eine Münzmaschine (drei Flüstern zurück = 120 Münzen) und sein Wert hinge an den Preisen.
+- Preis 250 Münzen im Antiquariat Desert Springs (Ende Akt 3) und in der Raststätte Crossroads
+  (Akt 4): teurer als jede andere Karte (Läufervorgabe 200), starke Karten erst ab Akt 3 (Ziel der
+  Wirtschaftsprüfung). Der sparsame Spieler hat beim Abspann 205 Münzen, nach dem Nachspiel 555;
+  der normale beim Abspann 80. Den Refresh kauft man also bewusst, meist für einen schweren
+  Clubkampf oder nach dem Abspann. Kein Fund, keine Belohnung (er soll etwas Besonderes bleiben).
+  Wirtschaftsprüfung nachher unverändert für den sparsamen und normalen Spieler (Rest 555 und 330),
+  alle Ziele ja; sie rechnet den Refresh nicht als Karte, die allein spielt.
+- Bild: vorläufig das gezeichnete Kartenmuster (Stufe stark, Dame); Bildwunsch
+  `karten/refresh.webp`: ein Kartenstapel, aus dem gespielte, verblasste Karten wieder hell in die
+  Hand zurückfliegen, im Stil der übrigen Kartenmotive.
+- Wiedereinstieg (R15) Kopie für Kopie: Nach dem Kipppunkt gespielte Verbrauchskarten fallen aus
+  dem Deck. Vorher lagen sie im Wiedereinstieg wieder spielbar da, obwohl sie schon aus dem Besitz
+  abgezogen waren; umgekehrt war nach einer vor dem Kipppunkt gespielten Kopie auch die zweite,
+  noch ungespielte nicht mehr spielbar (oberwelt/partiestart.ts zog Gespieltes doppelt ab; behoben). Ein Refresh vor dem Kipppunkt gilt
+  weiter, einer danach ist verbraucht und seine Erneuerung entfällt.
+- Balance (Wunsch: „Wenn es dadurch zu leicht wird …“): keine Änderung der Elo-Steigerung.
+  Messung mit dem neuen Messlauf `app/src/abenteuer/kartenwert.messung.ts` (Clubkampf in voller
+  Länge, echter Clubchef nach gegner.json, Leser als Bot in Lesestärke E wie wegsperren.messung,
+  der jeden groben Fehler ab 2 Bauern nach der Antwort des Gegners mit einer Zweiten Chance
+  zurücknimmt, also eine obere Schranke), je Zelle 22 bis 24 Partien an denselben Saaten,
+  Punkte des Lesers ohne Karte / 3 Rücknahmen / 6 Rücknahmen (3 Zweite Chancen und Refresh):
+  Club 1 (E + 220) bei E 800: 62 % / 83 % / 76 %; Club 4 (E + 400) bei E 800: 42 % / 61 % / 41 %;
+  Club 4 bei E 1200: 46 % / 35 % / 55 %; im Mittel 50 % / 60 % / 57 %. Drei Rücknahmen helfen in der unteren Hälfte deutlich;
+  das war schon mit dem Deck für 3 möglich (dreimal Zweite Chance seit 4.12.2026). Mehr als drei
+  bringt nichts Messbares (Streuung etwa ±10 Prozentpunkte): Der Bot findet nach der Rücknahme
+  oft den nächsten Fehler. Dazu bleibt Gold nur ohne Karten, und der Refresh kostet 250 Münzen
+  je Partie. Falls Spieltests anderes zeigen, ist der nächste Hebel der Clubchef-Abstand
+  (heute 160 + 60 · n, etwa 220 bis 640; Vorschlag dann 190 + 65 · n, 255 bis 710), Regelwerk R4.
+
+## Kartenfächer und Ambroses Kartenlehre (6.12.2026)
+
+- Wunsch des Autors: fünf Karten im Hochformat als Fächer, quer nebeneinander, wenn sie passen;
+  beim allerersten Spielen jeder Karte erklärt Ambrose sie ausführlich mit Beispielbrettern, die
+  aufpoppen; später zeigt Gedrückthalten die Erklärung noch einmal.
+- Hand (anbindung/faecherlage.ts): Die Spalte unter dem Brett misst ihre Breite. Bleibt jede Karte
+  nebeneinander mindestens 72 px breit, liegen die Karten in einer Reihe (wie bisher), sonst als
+  Fächer: überlappend, um höchstens 8 Grad gedreht, auf einem leichten Bogen, jede mit mindestens
+  44 px sichtbarem Streifen (auch sechs Karten auf 320 px). Die angetippte Karte hebt sich heraus.
+  Hoch und quer gilt dieselbe Regel; nur die Breite entscheidet. Gemessen: Quer (844 × 390 und
+  667 × 375) passen fünf Karten nicht bequem nebeneinander (unter 70 px je Karte; vorher brach die
+  fünfte in eine abgeschnittene zweite Reihe um), also Fächer; bis vier Karten Reihe.
+  Die Fächerebene ist isoliert (`isolation: isolate`), damit die gehobene Karte nie über
+  Kartenblick oder Lehre liegt; Name und Motiv stehen im Fächer links, im sichtbaren Streifen. Reduzierte Bewegung: keine
+  Drehung und kein Aufpoppen. Die Deckwahl behält ihre wischbare Reihe.
+- Kartenlehre (inhalte/abenteuer/kartenlehre.json, Schema abenteuer-kartenlehre): je Karte zwei
+  bis drei Seiten mit Ambroses Text und einem Beispielbrett aus brettbeispiele.json; alle 40
+  Sorten und die angekündigte Karte „Refresh“. Werkzeugkarten zeigen genau die Stellung der
+  Werkzeugseite der App (Abbildung aus dem Buch) mit den Markierungen, die das Werkzeug selbst
+  setzt, und dessen Legende und Befund aus den App-Texten. Die übrigen Karten nehmen
+  Buchabbildungen (Feld `buch`, geprüft: gleiche Stellung wie die Abbildung) oder die Grundstellung
+  (Vorgaben). „Im Buch nachlesen“ erscheint nur, wenn das Buch in der Fassung da ist.
+- Ablauf: Die erste Lehre kommt vor der Wirkung (nach „Ausspielen“), die Uhr steht so lange;
+  Escape oder Zurück bricht ab, ohne zu spielen. Gemerkt wird `erklaerteKarten` im Spielstand.
+  Fehlt Ambrose (Tiefpunkt, nach dem Abschied), wartet die Lehre; per Langdruck steht sie dann
+  als Erinnerung ohne Porträt da. In der Deckwahl erklärt Ambrose Karten „vor der Partie“ beim
+  ersten Hineinlegen (sie wirken dort). Die erste Lehre trägt den Hinweis „Gedrückt halten erklärt
+  die Karte erneut“.
+- Langdruck (anbindung/useLangdruck.ts): 500 ms still halten (Wackeln bis 10 px), in Partie und
+  Deckwahl; ein goldener Balken läuft dabei voll. Das Kontextmenü (rechte Maustaste, Menütaste)
+  öffnet dasselbe; im Kartenblick steht dazu der Knopf „Erklären“. Gesperrte Karten bleiben
+  dafür bedienbar (`aria-disabled` statt `disabled`), spielen aber nicht.
+- Prüfungen: pipeline/abenteuer/kartenlehre.py (jede Karte hat ihre Lehre, Texte de und en,
+  Bretter da), neue Prüfarten `kandidaten`, `vorgabe`, `material` in brettbeispiel_pruefung.py,
+  Buchstellungen in brettbeispiel.py.

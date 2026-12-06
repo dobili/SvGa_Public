@@ -707,6 +707,1424 @@
           "art": "legal"
         }
       ]
+    },
+    {
+      "kennung": "karteAbzaehlen",
+      "konzept": "Abzählen",
+      "konzeptEn": "Count It Out",
+      "buch": "1.26",
+      "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 4 6",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "c5",
+              "nach": "d4",
+              "farbe": "rot"
+            },
+            {
+              "von": "c6",
+              "nach": "d4",
+              "farbe": "rot"
+            },
+            {
+              "von": "b6",
+              "nach": "d4",
+              "farbe": "rot"
+            },
+            {
+              "von": "c3",
+              "nach": "d4",
+              "farbe": "gold"
+            },
+            {
+              "von": "f3",
+              "nach": "d4",
+              "farbe": "gold"
+            },
+            {
+              "von": "d1",
+              "nach": "d4",
+              "farbe": "gold"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "d4",
+              "farbe": "rot"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteRoentgenblick",
+      "konzept": "Röntgenblick",
+      "konzeptEn": "X-Ray Vision",
+      "buch": "1.23",
+      "fen": "rnb1k2r/ppp2p1p/4p1p1/2bq4/4N3/3P4/PPP1BPPP/R1BQ1RK1 w kq - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "e4",
+              "nach": "c5",
+              "farbe": "grau"
+            },
+            {
+              "von": "e4",
+              "nach": "f6",
+              "farbe": "gold"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "d5",
+              "farbe": "rot"
+            },
+            {
+              "feld": "e8",
+              "farbe": "rot"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteZielkompass",
+      "konzept": "Zielkompass",
+      "konzeptEn": "Goal Compass",
+      "buch": "2.71",
+      "fen": "rnbqkb1r/1p3ppp/p3pn2/2p5/2BP4/4PN2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "c5",
+              "nach": "d4",
+              "farbe": "rot"
+            },
+            {
+              "von": "b7",
+              "nach": "b5",
+              "farbe": "grau"
+            },
+            {
+              "von": "b1",
+              "nach": "c3",
+              "farbe": "grau"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "e8",
+              "farbe": "rot"
+            },
+            {
+              "feld": "b8",
+              "farbe": "rot"
+            },
+            {
+              "feld": "c8",
+              "farbe": "rot"
+            },
+            {
+              "feld": "f8",
+              "farbe": "rot"
+            },
+            {
+              "feld": "c1",
+              "farbe": "rot"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteFaktorenwaage",
+      "konzept": "Faktorenwaage",
+      "konzeptEn": "Factor Scales",
+      "buch": "3.10",
+      "fen": "rnbqkbnr/pppp1p1p/8/8/2B1Pp2/5Q2/PPPP2PP/RNB2RK1 b kq - 0 6",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "c4",
+              "nach": "f7",
+              "farbe": "rot"
+            },
+            {
+              "von": "f3",
+              "nach": "f4",
+              "farbe": "rot"
+            },
+            {
+              "von": "b1",
+              "nach": "c3",
+              "farbe": "grau"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "c4",
+              "farbe": "gold"
+            },
+            {
+              "feld": "f3",
+              "farbe": "gold"
+            },
+            {
+              "feld": "g1",
+              "farbe": "gold"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteBauernkompass",
+      "konzept": "Bauernkompass",
+      "konzeptEn": "Pawn Compass",
+      "buch": "5.17",
+      "fen": "r2q1rk1/pb1n1ppp/1p2pn2/6B1/1bBP4/2N2N2/PP2QPPP/R2R2K1 b - - 2 12",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [
+            {
+              "feld": "d4",
+              "farbe": "rot"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "kartePlanfinder",
+      "konzept": "Planfinder",
+      "konzeptEn": "Plan Finder",
+      "buch": "6.6",
+      "fen": "2rq1rk1/pp1bppbp/2np1np1/8/2BNP3/2N1BP2/PPPQ2PP/2KR3R w - - 7 11",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "h2",
+              "nach": "h5",
+              "farbe": "gold"
+            },
+            {
+              "von": "a7",
+              "nach": "a3",
+              "farbe": "rot"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "g6",
+              "farbe": "grau"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteTaktikspuernase",
+      "konzept": "Taktikspürnase",
+      "konzeptEn": "Tactics Nose",
+      "buch": "7.14",
+      "fen": "r5k1/pp3pp1/3q4/6N1/8/2P5/PP3PP1/4R1KR w - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "h1",
+              "nach": "h8",
+              "farbe": "gold"
+            },
+            {
+              "von": "g5",
+              "nach": "f7",
+              "farbe": "rot"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "f7",
+              "farbe": "grau"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteEndspielkompass",
+      "konzept": "Endspielkompass",
+      "konzeptEn": "Endgame Compass",
+      "buch": "8.19",
+      "fen": "8/8/4k3/8/4K3/4P3/8/8 w - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [
+            {
+              "feld": "d5",
+              "farbe": "gold"
+            },
+            {
+              "feld": "e5",
+              "farbe": "gold"
+            },
+            {
+              "feld": "f5",
+              "farbe": "gold"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteTurmregel",
+      "konzept": "Turmregel",
+      "konzeptEn": "Rook Rule",
+      "buch": "9.2",
+      "fen": "6k1/1R6/r7/4KP2/8/8/8/8 w - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "a6",
+              "nach": "f6",
+              "farbe": "grau"
+            }
+          ],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "kartePhasenblick",
+      "konzept": "Phasenblick",
+      "konzeptEn": "Phase Sense",
+      "buch": "12.6",
+      "fen": "3r2k1/pp3pp1/2nb3p/3p4/8/2P1BN2/PP3PPP/3R2K1 w - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteWarnsignale",
+      "konzept": "Sieben Warnsignale",
+      "konzeptEn": "Seven Warning Signs",
+      "buch": "7.18",
+      "fen": "q1r3k1/pp1b1ppp/2n5/1B1N4/8/8/PPQ2PPP/3R2K1 w - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "b5",
+              "nach": "c6",
+              "farbe": "gold"
+            },
+            {
+              "von": "c6",
+              "nach": "e7",
+              "farbe": "rot"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "e7",
+              "farbe": "grau"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteSchwacheFelder",
+      "konzept": "Schwache Felder",
+      "konzeptEn": "Weak Squares",
+      "buch": "5.17",
+      "fen": "r2q1rk1/pb1n1ppp/1p2pn2/6B1/1bBP4/2N2N2/PP2QPPP/R2R2K1 b - - 2 12",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [
+            {
+              "feld": "d4",
+              "farbe": "rot"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteFigurenplatz",
+      "konzept": "Figurenplatz",
+      "konzeptEn": "Piece Placement",
+      "buch": "5.17",
+      "fen": "r2q1rk1/pb1n1ppp/1p2pn2/6B1/1bBP4/2N2N2/PP2QPPP/R2R2K1 b - - 2 12",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [
+            {
+              "feld": "d4",
+              "farbe": "rot"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteAngriffsregel",
+      "konzept": "Goldene Angriffsregel",
+      "konzeptEn": "Golden attack rule",
+      "buch": "1.37",
+      "fen": "r1b2rk1/ppqn1ppp/2n1p3/3pP3/3P4/2NB1N2/PP3PPP/R2Q1RK1 w - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "d3",
+              "nach": "h7",
+              "farbe": "gold"
+            },
+            {
+              "von": "f3",
+              "nach": "g5",
+              "farbe": "gold"
+            },
+            {
+              "von": "d1",
+              "nach": "h5",
+              "farbe": "gold"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "h7",
+              "farbe": "rot"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteOpposition",
+      "konzept": "Opposition",
+      "konzeptEn": "Opposition",
+      "buch": "8.19",
+      "fen": "8/8/4k3/8/4K3/4P3/8/8 w - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [
+            {
+              "feld": "d5",
+              "farbe": "gold"
+            },
+            {
+              "feld": "e5",
+              "farbe": "gold"
+            },
+            {
+              "feld": "f5",
+              "farbe": "gold"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "opposition"
+        }
+      ]
+    },
+    {
+      "kennung": "karteSchluesselfelder",
+      "konzept": "Schlüsselfelder",
+      "konzeptEn": "Key Squares",
+      "buch": "8.19",
+      "fen": "8/8/4k3/8/4K3/4P3/8/8 w - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [
+            {
+              "feld": "d5",
+              "farbe": "gold"
+            },
+            {
+              "feld": "e5",
+              "farbe": "gold"
+            },
+            {
+              "feld": "f5",
+              "farbe": "gold"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteErkennungsbild",
+      "konzept": "Erkennungsbild",
+      "konzeptEn": "Recognition Pattern",
+      "buch": "9.8",
+      "fen": "4K3/4P1k1/8/8/8/8/r7/5R2 w - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "f1",
+              "nach": "f6",
+              "farbe": "grau"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "e8",
+              "farbe": "rot"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteElementarmatt",
+      "konzept": "Elementarmatt",
+      "konzeptEn": "Basic mate",
+      "buch": "8.6",
+      "fen": "7k/2Q5/5K2/8/8/8/8/8 w - - 8 5",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "c7",
+              "nach": "g7",
+              "farbe": "gold"
+            }
+          ],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteFingerzeig",
+      "konzept": "Fingerzeig",
+      "konzeptEn": "Pointer",
+      "buch": "1.34",
+      "fen": "r1bq1rk1/pp3ppp/2p1p3/3p2N1/1n6/3Q4/PPP2PPP/R1B2RK1 w - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [
+            {
+              "feld": "d3",
+              "farbe": "gold"
+            }
+          ]
+        },
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "b4",
+              "nach": "d3",
+              "farbe": "rot"
+            },
+            {
+              "von": "d8",
+              "nach": "g5",
+              "farbe": "rot"
+            },
+            {
+              "von": "d3",
+              "nach": "h7",
+              "farbe": "gold"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "d3",
+              "farbe": "rot"
+            },
+            {
+              "feld": "g5",
+              "farbe": "rot"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteGefahrenradar",
+      "konzept": "Gefahrenradar",
+      "konzeptEn": "Danger Radar",
+      "buch": "4.3",
+      "fen": "rnbqkbnr/p3pppp/8/1p6/2pP4/4PQ2/1P3PPP/RNB1KBNR b KQkq - 1 6",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "f3",
+              "nach": "a8",
+              "farbe": "rot"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "a8",
+              "farbe": "rot"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "zaehlen",
+          "bild": 0,
+          "feld": "a8",
+          "angreifer": 1,
+          "verteidiger": 0
+        }
+      ]
+    },
+    {
+      "kennung": "karteZweiteChance",
+      "konzept": "Zweite Chance",
+      "konzeptEn": "Second Chance",
+      "buch": "4.35",
+      "fen": "r1bqkbnr/5ppp/p2p4/1pp5/3QP3/1B6/PPP2PPP/RNB1K2R w KQkq c6 0 9",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "c5",
+              "nach": "c4",
+              "farbe": "grau"
+            },
+            {
+              "von": "c5",
+              "nach": "d4",
+              "farbe": "rot"
+            }
+          ],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteSchutzengel",
+      "konzept": "Schutzengel",
+      "konzeptEn": "Guardian Angel",
+      "buch": "4.42",
+      "fen": "r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 5",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "g5",
+              "nach": "g2",
+              "farbe": "rot"
+            },
+            {
+              "von": "g5",
+              "nach": "e5",
+              "farbe": "rot"
+            }
+          ],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "gabel",
+          "bild": 0,
+          "feld": "g5",
+          "ziele": ["g2", "e5"]
+        }
+      ]
+    },
+    {
+      "kennung": "karteFluestern",
+      "konzept": "Ambroses Flüstern",
+      "konzeptEn": "Ambrose's Whisper",
+      "buch": "12.1",
+      "fen": "r1b2rk1/ppqn1ppp/2n1p3/3pP3/3P4/2NB1N2/PP3PPP/R2Q1RK1 w - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "d3",
+              "nach": "h7",
+              "farbe": "gold"
+            },
+            {
+              "von": "a1",
+              "nach": "c1",
+              "farbe": "gold"
+            },
+            {
+              "von": "f3",
+              "nach": "g5",
+              "farbe": "gold"
+            }
+          ],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "kandidaten",
+          "bild": 0,
+          "zuege": ["Bxh7+", "Rc1", "Ng5"]
+        }
+      ]
+    },
+    {
+      "kennung": "karteKlaresFluestern",
+      "konzept": "Klares Flüstern",
+      "konzeptEn": "Clear Whisper",
+      "buch": "12.1",
+      "fen": "r1b2rk1/ppqn1ppp/2n1p3/3pP3/3P4/2NB1N2/PP3PPP/R2Q1RK1 w - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "d3",
+              "nach": "h7",
+              "farbe": "gold"
+            },
+            {
+              "von": "a1",
+              "nach": "c1",
+              "farbe": "gold"
+            }
+          ],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "kandidaten",
+          "bild": 0,
+          "zuege": ["Bxh7+", "Rc1"]
+        }
+      ]
+    },
+    {
+      "kennung": "karteMentorzug",
+      "konzept": "Mentor-Zug",
+      "konzeptEn": "Mentor Move",
+      "buch": "1.23",
+      "fen": "rnb1k2r/ppp2p1p/4p1p1/2bq4/4N3/3P4/PPP1BPPP/R1BQ1RK1 w kq - 0 1",
+      "zuege": ["Nf6+"],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "e4",
+              "nach": "c5",
+              "farbe": "grau"
+            },
+            {
+              "von": "e4",
+              "nach": "f6",
+              "farbe": "gold"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "d5",
+              "farbe": "rot"
+            },
+            {
+              "feld": "e8",
+              "farbe": "rot"
+            }
+          ]
+        },
+        {
+          "nach": 1,
+          "pfeile": [
+            {
+              "von": "f6",
+              "nach": "e8",
+              "farbe": "rot"
+            },
+            {
+              "von": "f6",
+              "nach": "d5",
+              "farbe": "rot"
+            }
+          ],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "gabel",
+          "bild": 1,
+          "feld": "f6",
+          "ziele": ["e8", "d5"]
+        }
+      ]
+    },
+    {
+      "kennung": "karteBauernvorgabe",
+      "konzept": "Bauernvorgabe",
+      "konzeptEn": "Pawn Odds",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPP1PP/RNBQKBNR w KQkq - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [
+            {
+              "feld": "f2",
+              "farbe": "rot"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "vorgabe",
+          "feld": "f2"
+        }
+      ]
+    },
+    {
+      "kennung": "karteSpringervorgabe",
+      "konzept": "Springervorgabe",
+      "konzeptEn": "Knight Odds",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKB1R w KQkq - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [
+            {
+              "feld": "g1",
+              "farbe": "rot"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "vorgabe",
+          "feld": "g1"
+        }
+      ]
+    },
+    {
+      "kennung": "karteLaeufervorgabe",
+      "konzept": "Läufervorgabe",
+      "konzeptEn": "Bishop Odds",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQK1NR w KQkq - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [
+            {
+              "feld": "f1",
+              "farbe": "rot"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "vorgabe",
+          "feld": "f1"
+        }
+      ]
+    },
+    {
+      "kennung": "karteSanduhr",
+      "konzept": "Ambroses Sanduhr",
+      "konzeptEn": "Ambrose's Hourglass",
+      "buch": "4.2",
+      "fen": "rnbqkbnr/p3pppp/2p5/1P6/2pP4/4P3/1P3PPP/RNBQKBNR b KQkq - 0 5",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "d1",
+              "nach": "f3",
+              "farbe": "rot"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "a8",
+              "farbe": "grau"
+            },
+            {
+              "feld": "c6",
+              "farbe": "grau"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteKuehlerKopf",
+      "konzept": "Kühler Kopf",
+      "konzeptEn": "Cool Head",
+      "buch": "4.21",
+      "fen": "r1b1k2r/ppppqppp/2n5/4n3/1bP2B2/P4N2/1P1NPPPP/R2QKB1R w KQkq - 0 8",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "b4",
+              "nach": "e1",
+              "farbe": "grau"
+            },
+            {
+              "von": "e5",
+              "nach": "d3",
+              "farbe": "rot"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "e7",
+              "farbe": "grau"
+            },
+            {
+              "feld": "e2",
+              "farbe": "grau"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteAuszeit",
+      "konzept": "Auszeit",
+      "konzeptEn": "Time-Out",
+      "buch": "4.24",
+      "fen": "rnbqkb1r/3ppppp/5n2/1NpP4/1p2P3/8/PP3PPP/R1BQKBNR b KQkq - 1 7",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "b5",
+              "nach": "d6",
+              "farbe": "rot"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "e4",
+              "farbe": "grau"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteLangeAuszeit",
+      "konzept": "Lange Auszeit",
+      "konzeptEn": "Long Time-Out",
+      "buch": "4.48",
+      "fen": "rnb1kb1r/1p3ppp/pq1ppn2/6B1/3NPP2/P1N5/1PP3PP/R2QKB1R b KQkq - 0 8",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [
+            {
+              "feld": "b2",
+              "farbe": "grau"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteGruebelfalle",
+      "konzept": "Grübelfalle",
+      "konzeptEn": "Brooding Trap",
+      "buch": "4.11",
+      "fen": "rn2kb1r/ppp1pppp/5n2/1N6/1q4b1/4BQ2/PPP3PP/2KR1BNR b kq - 5 8",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "g4",
+              "nach": "f3",
+              "farbe": "rot"
+            },
+            {
+              "von": "b5",
+              "nach": "c7",
+              "farbe": "rot"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "d7",
+              "farbe": "grau"
+            },
+            {
+              "feld": "d8",
+              "farbe": "grau"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteGrossesMaul",
+      "konzept": "Großes Maul",
+      "konzeptEn": "Big Mouth",
+      "buch": "4.41",
+      "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [
+            {
+              "feld": "e5",
+              "farbe": "rot"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "zaehlen",
+          "bild": 0,
+          "feld": "e5",
+          "angreifer": 1,
+          "verteidiger": 0
+        }
+      ]
+    },
+    {
+      "kennung": "karteAblenkung",
+      "konzept": "Ablenkung",
+      "konzeptEn": "Deflection",
+      "buch": "2.49",
+      "fen": "rnbqkb1r/pppp1ppp/8/4N3/4n3/8/PPPP1PPP/RNBQKB1R w KQkq - 0 4",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [
+            {
+              "feld": "e4",
+              "farbe": "rot"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteWasDroht",
+      "konzept": "Was droht?",
+      "konzeptEn": "What's the Threat?",
+      "buch": "3.66",
+      "fen": "r1b1k2r/ppp2ppp/2p5/2b5/4P1Bq/3P4/PPP2PPP/RNBQK2R w KQkq - 1 8",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "h4",
+              "nach": "f2",
+              "farbe": "rot"
+            },
+            {
+              "von": "h4",
+              "nach": "g4",
+              "farbe": "rot"
+            },
+            {
+              "von": "d1",
+              "nach": "f3",
+              "farbe": "gold"
+            }
+          ],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteWaage",
+      "konzept": "Waage",
+      "konzeptEn": "Scales",
+      "buch": "3.30",
+      "fen": "r3kbnr/pp1b1ppp/4p3/3pP3/3q4/2NB4/PP3PPP/R1BQ1RK1 b kq - 1 10",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "c3",
+              "nach": "b5",
+              "farbe": "rot"
+            },
+            {
+              "von": "d4",
+              "nach": "e5",
+              "farbe": "grau"
+            }
+          ],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "material",
+          "differenz": -1
+        }
+      ]
+    },
+    {
+      "kennung": "karteRemisangebot",
+      "konzept": "Remisangebot",
+      "konzeptEn": "Draw Offer",
+      "buch": "9.35",
+      "fen": "8/2k5/2Pb4/1K6/8/5B2/8/8 w - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "f3",
+              "nach": "c6",
+              "farbe": "grau"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "c7",
+              "farbe": "grau"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "material",
+          "differenz": 1
+        }
+      ]
+    },
+    {
+      "kennung": "karteSchmeichelei",
+      "konzept": "Schmeichelei",
+      "konzeptEn": "Flattery",
+      "buch": "1.8",
+      "fen": "r1b1kbnr/pppp1ppp/2n2q2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "f6",
+              "nach": "f3",
+              "farbe": "grau"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "g8",
+              "farbe": "grau"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteFarbwahl",
+      "konzept": "Farbwahl",
+      "konzeptEn": "Color Choice",
+      "buch": "1.1",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "e2",
+              "nach": "e4",
+              "farbe": "gold"
+            }
+          ],
+          "felder": [
+            {
+              "feld": "e4",
+              "farbe": "gold"
+            },
+            {
+              "feld": "d4",
+              "farbe": "grau"
+            },
+            {
+              "feld": "e5",
+              "farbe": "grau"
+            },
+            {
+              "feld": "d5",
+              "farbe": "grau"
+            }
+          ]
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
+    },
+    {
+      "kennung": "karteRefresh",
+      "konzept": "Refresh",
+      "konzeptEn": "Refresh",
+      "buch": "7.26",
+      "fen": "8/pb2P1kp/5q2/8/8/B7/6PP/7K w - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [
+            {
+              "von": "e7",
+              "nach": "e8",
+              "farbe": "gold"
+            },
+            {
+              "von": "f6",
+              "nach": "f1",
+              "farbe": "rot"
+            }
+          ],
+          "felder": []
+        }
+      ],
+      "pruefung": [
+        {
+          "art": "legal"
+        }
+      ]
     }
   ]
 }

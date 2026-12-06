@@ -76,6 +76,7 @@ Stand: 5.12.2026, mittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Hand d
 - 0.3.129 (6.12.2026): Spielmenü mit „Weiterspielen“ oben, „Zurück zur App“ unten; englische
   Brettbeispiele mit eigenem Glossarbegriff (konzeptEn). In Arbeit: Spielstil der Unterseiten in
   Chessfare allein (Helfer), Gemini-Bilder (Helfer).
+- 0.3.132 (6.12.2026): Deck bis 5 Karten (dieselbe bis 3-mal), neue Karte Refresh (250 Münzen, Antiquariat Desert Springs und Raststätte Crossroads), Kartentasche fällt weg (450 Münzen zurück), Wiedereinstieg zählt Kopie für Kopie (N2992). Kartenfächer im Hoch- und Querformat ab 5 Karten, Ambroses Kartenlehre beim ersten Spielen mit Beispielbrettern aus Buch und Werkzeugseiten, Langdruck erklärt erneut (N2993). Messlauf kartenwert.messung.ts: Elo-Steigerung bleibt.
 - Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,
   Taschenlampe, Schaukelstuhl, kurzes Geländer, Fahrrad klein).
 

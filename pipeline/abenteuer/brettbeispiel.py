@@ -16,6 +16,9 @@ Vorgehen:
    (je Datei und Knoten): kein Brett zur Hand, nur ein Vergleich, Rätsel folgt …
 3. Jede Marke verweist auf ein vorhandenes Beispiel und Bild; das Beispiel stimmt schachlich
    (``brettbeispiel_pruefung.py``).
+4. Jedes Beispiel wird gezeigt: im Dialog (Marke) oder in Ambroses Kartenlehre
+   (``kartenlehre.json``, seit 6.12.2026). Nennt ein Beispiel eine Abbildung des Buches (``buch``),
+   steht dort dieselbe Stellung (``app/public/daten/de/a1``).
 
 Aufruf (Hauptordner): ``python -m pipeline.abenteuer.brettbeispiel [--liste] [--bericht DATEI]``.
 Rückgabe 1 bei Befunden; Dauertest ``pipeline/tests/test_abenteuer_brettbeispiel.py``.
@@ -29,11 +32,13 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from pipeline.abenteuer.brettbeispiel_ohne import OHNE
+from pipeline.abenteuer.kartenlehre import benutzte_bretter
 
 HAUPT = Path(__file__).resolve().parents[2]
 DIALOGE = HAUPT / "inhalte" / "abenteuer" / "dialoge" / "de"
 BEISPIELE = HAUPT / "inhalte" / "abenteuer" / "brettbeispiele.json"
 GLOSSAR = HAUPT / "app" / "public" / "daten" / "de" / "a1" / "glossar.json"
+BUCHDATEN = HAUPT / "app" / "public" / "daten" / "de" / "a1"
 MARKE = re.compile(r"#brett:([a-z][a-zA-Z0-9]*)(?:\.(\d+))?")
 # Glossarbegriffe, die im Dialog fast immer allgemein gemeint sind („die Zeit“, „ein Schach“).
 ALLGEMEIN = {
@@ -129,8 +134,29 @@ def befunde(funde: list[Fund], daten: dict) -> list[str]:
             liste.append(f"{datei}:{nr}: #brett:{kennung}.{bild} gibt es nicht")
     for b in daten["beispiele"]:
         liste += pruefe_beispiel(b)
-    benutzt = {k for _, _, k, _ in marken()}
+    benutzt = {k for _, _, k, _ in marken()} | benutzte_bretter()
+    liste += buchbefunde(daten["beispiele"])
     liste += [f"Beispiel {k} wird nirgends gezeigt" for k in beispiele if k not in benutzt]
+    return liste
+
+
+def buchstellungen() -> dict[str, str]:
+    """Stellung (ohne Zugrecht) je Abbildung des Buches aus den Daten der App."""
+    stellungen = {}
+    for pfad in sorted(BUCHDATEN.glob("kap*.json")):
+        for a in json.loads(pfad.read_text(encoding="utf-8"))["abbildungen"]:
+            stellungen[a["id"]] = a["fen"].split()[0]
+    return stellungen
+
+
+def buchbefunde(beispiele: list[dict]) -> list[str]:
+    """Beispiele mit ``buch``, deren Stellung nicht die der Abbildung ist."""
+    stellungen = buchstellungen()
+    liste = []
+    for b in beispiele:
+        nummer = b.get("buch")
+        if nummer and stellungen.get(nummer) != b["fen"].split()[0]:
+            liste.append(f"Beispiel {b['kennung']}: Stellung ist nicht die der Abbildung {nummer}")
     return liste
 
 

@@ -16,7 +16,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { Dialog } from "../dialog/Dialog";
-import { deckgroesse, mentorzugGesperrt } from "../regeln/karten";
+import { mentorzugGesperrt } from "../regeln/karten";
 import { schutzengelGesperrt } from "../regeln/schutzengel";
 import { ambroseNichtDa } from "../regeln/abwesenheit";
 import { kaufe } from "../regeln/muenzen";
@@ -230,7 +230,6 @@ export function Oberwelt() {
           besitz={stand.karten}
           sorten={welt.daten.karten}
           mitKarten={deckwahl.kartenErlaubt}
-          groesse={deckgroesse(stand.gegenstaende)}
           sprueche={spruecheErlaubt(deckwahl.profil.rolle)}
           zeitwahl={deckwahl.zeitwahl === true}
           steckbrief={deckwahlsteckbrief(
@@ -244,6 +243,7 @@ export function Oberwelt() {
           ambroseNichtDa={ambroseNichtDa(stand.dialogvariablen)}
           schutzengelGesperrt={schutzengelGesperrt(stand.dialogvariablen, deckwahl.kennung)}
           freieKarten={deckwahl.freieKarten ?? []}
+          erklaerteKarten={stand.erklaerteKarten ?? []}
           beiWahl={(deck, zeit, farbe) =>
             partie.startePartie(
               {

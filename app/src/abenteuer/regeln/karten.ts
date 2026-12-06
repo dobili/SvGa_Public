@@ -1,5 +1,5 @@
 /**
- * Regeln der Hilfskarten und Clubnadeln (docs/spiel/06_Regelwerk.md, R17 bis R26): Kartenstufe
+ * Regeln der Hilfskarten und Clubnadeln (docs/spiel/06_Regelwerk.md, R17 bis R26, R24a Refresh): Kartenstufe
  * einer Partie, Clubnadel aus dem Ausgang, beste Nadel, Vorgabestellung, Deck- und Spielregeln.
  *
  * Rolle im Gesamtbild: Reine Funktionen ohne Oberfläche; die Kartenleiste (anbindung/
@@ -15,7 +15,7 @@ import { parseSquare } from "chessops/util";
 import type { Color } from "chessops/types";
 import {
   DECKGROESSE,
-  DECKGROESSE_MIT_TASCHE,
+  HOECHSTKOPIEN,
   type Kartensorte,
   type Kartenspiel,
   type Kartenstufe,
@@ -96,11 +96,12 @@ export function anzahlIn(liste: readonly string[], kennung: string): number {
 }
 
 /**
- * Darf diese Karte (noch einmal) ins Deck (R24: Größe, höchstens eine Vorgabe)? Die Größe ist 3,
- * mit der Kartentasche 4 (deckgroesse). Seit dem 4.12.2026 (Wunsch des Autors) darf eine Karte für
- * die Partie („während“) mehrfach hinein, so oft der Leser sie besitzt (`bestand`); Karten vor der
- * Partie (Farbwahl, Vorgaben, Schmeichelei) wirken nur einmal und bleiben einfach.
- * Beispiel: zwei Fingerzeige im Besitz, Deck ["fingerzeig"] → noch einer erlaubt, ein dritter nicht.
+ * Darf diese Karte (noch einmal) ins Deck (R24)? Höchstens `groesse` Karten (5, Wunsch des Autors
+ * vom 6.12.2026), höchstens eine Vorgabe, höchstens ein Refresh (R24a). Eine Verbrauchskarte für
+ * die Partie („während“) darf bis zu HOECHSTKOPIEN-mal hinein, so oft der Leser sie besitzt
+ * (`bestand`); dauerhafte Karten und Karten vor der Partie (Farbwahl, Vorgaben, Schmeichelei)
+ * wirken ohnehin die ganze Partie oder nur einmal und bleiben einfach.
+ * Beispiel: vier Zweite Chancen im Besitz, Deck mit drei → keine vierte; zwei Fingerzeige → einer.
  */
 export function deckErlaubt(
   deck: readonly string[],
@@ -110,10 +111,10 @@ export function deckErlaubt(
   bestand = 1,
 ): boolean {
   const schon = anzahlIn(deck, neu);
-  if (deck.length >= groesse || schon >= bestand) return false;
+  if (deck.length >= groesse || schon >= Math.min(bestand, HOECHSTKOPIEN)) return false;
   const sorte = sorten.find((s) => s.kennung === neu);
   if (!sorte || sorte.zeitpunkt === "nachher") return false;
-  if (schon > 0 && (sorte.zeitpunkt !== "waehrend" || sorte.art !== "verbrauch")) return false;
+  if (schon > 0 && !mehrfachErlaubt(sorte)) return false;
   if (sorte.wirkung.art === "vorgabe") {
     const vorgaben = deck.filter(
       (k) => sorten.find((s) => s.kennung === k)?.wirkung.art === "vorgabe",
@@ -123,10 +124,31 @@ export function deckErlaubt(
   return true;
 }
 
+/** Darf die Sorte mehrfach ins Deck? Nur Verbrauchskarten für die Partie, nie der Refresh. */
+function mehrfachErlaubt(sorte: Kartensorte): boolean {
+  return (
+    sorte.zeitpunkt === "waehrend" &&
+    sorte.art === "verbrauch" &&
+    sorte.wirkung.art !== "erneuerung"
+  );
+}
+
+/**
+ * Was ein Refresh jetzt erneuern würde (R24a): jede gespielte Karte aus dem Deck (Verbrauchs- und
+ * dauerhafte Karten für die Partie, Kopie für Kopie), außer dem Refresh selbst und freien Karten
+ * der Begegnung (R29). Karten vor der Partie liegen nicht im Deck und kommen nicht zurück.
+ * Beispiel: Deck [fingerzeig, zweiteChance, refresh], beide gespielt → [fingerzeig, zweiteChance].
+ */
+export function erneuerbare(karten: Partiekarten, refresh: string): string[] {
+  return karten.gespielt
+    .filter((k) => k.kennung !== refresh && k.frei !== true && karten.deck.includes(k.kennung))
+    .map((k) => k.kennung);
+}
+
 /**
  * Ist eine Karte „während“ jetzt spielbar (R24): im Deck, noch nicht gespielt, Leser am Zug,
  * Engine denkt nicht, Partie läuft, höchstens eine Karte je eigenem Zug; Zweite Chance erst
- * nach dem ersten eigenen Zug.
+ * nach dem ersten eigenen Zug; Refresh (R24a) erst, wenn es etwas zu erneuern gibt.
  */
 export function kartenSpielbar(
   karten: Partiekarten,
@@ -146,12 +168,16 @@ export function kartenSpielbar(
   if (!lage.leserAmZug || lage.engineDenkt || lage.beendet) return false;
   if (karten.letzterHalbzug === lage.halbzug) return false;
   if (sorte.wirkung.art === "zweiteChance" && lage.eigeneZuege === 0) return false;
+  if (sorte.wirkung.art === "erneuerung" && erneuerbare(karten, sorte.kennung).length === 0)
+    return false;
   return true;
 }
 
 /**
  * Verbucht eine gespielte Karte: im Partiestand (gespielt, letzter Halbzug) und im Besitz
- * (Verbrauchskarten werden abgezogen, dauerhafte bleiben).
+ * (Verbrauchskarten werden abgezogen, dauerhafte bleiben). Eine vom Refresh erneuerte Kopie kommt
+ * nicht noch einmal aus dem Besitz (R24a); der Refresh selbst legt die gespielten Karten zurück ins
+ * Deck (mitErneuerung).
  */
 export function mitGespielterKarte(
   stand: Abenteuerstand,
@@ -163,26 +189,54 @@ export function mitGespielterKarte(
   // Freie Karten der Begegnung (R29) kommen nicht aus dem Besitz und merken sich ihr Spielen
   // als Dialogvariable (`mentorzugFreiGespielt`, für den Extra-Abspann).
   const frei = karten.frei?.includes(sorte.kennung) === true;
+  const erneuert = !frei && istErneuerteKopie(karten, sorte.kennung);
   const spiel: Kartenspiel = {
     kennung: sorte.kennung,
     stufe: sorte.stufe,
     halbzug,
     ...(frei ? { frei } : {}),
+    ...(erneuert ? { erneuert } : {}),
   };
   const dialogvariablen = frei
     ? { ...stand.dialogvariablen, [`${sorte.kennung}FreiGespielt`]: true }
     : stand.dialogvariablen;
   const besitz =
-    !frei && sorte.art === "verbrauch"
+    !frei && !erneuert && sorte.art === "verbrauch"
       ? stand.karten
           .map((k) => (k.kennung === sorte.kennung ? { ...k, anzahl: k.anzahl - 1 } : k))
           .filter((k) => k.anzahl > 0)
       : stand.karten;
+  const danach = { ...karten, gespielt: [...karten.gespielt, spiel], letzterHalbzug: halbzug };
   return {
     ...stand,
     karten: besitz,
     dialogvariablen,
-    partiekarten: { ...karten, gespielt: [...karten.gespielt, spiel], letzterHalbzug: halbzug },
+    partiekarten: sorte.wirkung.art === "erneuerung" ? mitErneuerung(danach, sorte) : danach,
+  };
+}
+
+/**
+ * Ist die nächste Kopie dieser Karte eine, die der Refresh zurückgelegt hat? Ja, wenn schon so
+ * viele gespielt sind, wie eigene Kopien im Deck lagen (Deck ohne die erneuerten).
+ * Beispiel: Deck [zweiteChance, zweiteChance], erneuert [zweiteChance], zwei gespielt → ja.
+ */
+function istErneuerteKopie(karten: Partiekarten, kennung: string): boolean {
+  const eigene = anzahlIn(karten.deck, kennung) - anzahlIn(karten.erneuert ?? [], kennung);
+  return (
+    anzahlIn(
+      karten.gespielt.map((k) => k.kennung),
+      kennung,
+    ) >= eigene
+  );
+}
+
+/** Der Refresh wirkt (R24a): Jede bisher gespielte Karte liegt noch einmal im Deck. */
+function mitErneuerung(karten: Partiekarten, refresh: Kartensorte): Partiekarten {
+  const zurueck = erneuerbare(karten, refresh.kennung);
+  return {
+    ...karten,
+    deck: [...karten.deck, ...zurueck],
+    erneuert: [...(karten.erneuert ?? []), ...zurueck],
   };
 }
 
@@ -199,11 +253,6 @@ export function nurAnwesenheit(karten: Partiekarten, kennung: string): boolean {
 /** Stufe einer Karte zu ihrer Kennung (für Anzeige und Protokoll). */
 export function stufeVon(kennung: string, sorten: readonly Kartensorte[]): Kartenstufe | null {
   return sorten.find((s) => s.kennung === kennung)?.stufe ?? null;
-}
-
-/** Die Deckgröße des Lesers: 3, mit dem Gegenstand „Kartentasche“ 4 (docs/spiel/11, I2). */
-export function deckgroesse(gegenstaende: readonly string[]): number {
-  return gegenstaende.includes("kartentasche") ? DECKGROESSE_MIT_TASCHE : DECKGROESSE;
 }
 
 /**

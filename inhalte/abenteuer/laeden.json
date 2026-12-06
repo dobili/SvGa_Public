@@ -144,11 +144,6 @@
         },
         {
           "art": "gegenstand",
-          "kennung": "kartentasche",
-          "preis": 450
-        },
-        {
-          "art": "gegenstand",
           "kennung": "reisebrett",
           "preis": 100
         }
@@ -257,6 +252,11 @@
           "art": "karte",
           "kennung": "schutzengel",
           "preis": 90
+        },
+        {
+          "art": "karte",
+          "kennung": "refresh",
+          "preis": 250
         }
       ]
     },
@@ -398,6 +398,11 @@
           "art": "karte",
           "kennung": "planfinder",
           "preis": 120
+        },
+        {
+          "art": "karte",
+          "kennung": "refresh",
+          "preis": 250
         }
       ]
     },

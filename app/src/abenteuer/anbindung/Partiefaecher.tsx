@@ -7,6 +7,9 @@
  * Karte kommen aus regeln/kartenzustand.ts: Spielbare Karten sind hell, nicht spielbare gedämpft,
  * aber antippbar (damit man den Grund liest), gespielte Verbrauchskarten liegen umgedreht,
  * dauerhafte Karten glänzen, solange ihre Anzeige gilt.
+ * Seit dem 6.12.2026 (Wunsch des Autors) liegt die Hand als Fächer, wenn die Karten nicht bequem
+ * nebeneinander passen (anbindung/faecherlage.ts); gedrückt halten oder „Erklären“ in der
+ * herausgehobenen Karte ruft Ambroses Kartenlehre (`beiErklaeren`, anbindung/Kartenlehre.tsx).
  * Abhängigkeiten: anbindung/Kartenfaecher.tsx, anbindung/Kartenblick.tsx, anbindung/Spielkarte.tsx,
  * regeln/kartenzustand.ts, regeln/karten.ts, texte/texte.ts.
  */
@@ -50,7 +53,7 @@ function kartenbeschriftung(sorte: Kartensorte, zustand: Kartenzustand): string 
  * Fächer und herausgehobene Karte.
  * Eingaben: Partiekarten, die Sorten des Decks (in Deckreihenfolge), Spiel- und Partielage, die
  * gerade wirkende Karte und `beiSpielen` (der Ablauf der Kartenleiste); `ambroseDa` (Vorgabe ja)
- * für die Erklärung im Kartenblick.
+ * für die Erklärung im Kartenblick; `beiErklaeren` öffnet die Kartenlehre (ohne: kein Langdruck).
  */
 export function Partiefaecher({
   karten,
@@ -60,6 +63,7 @@ export function Partiefaecher({
   laeuft,
   ambroseDa = true,
   beiSpielen,
+  beiErklaeren,
 }: {
   readonly karten: Partiekarten;
   readonly sorten: readonly Kartensorte[];
@@ -68,6 +72,7 @@ export function Partiefaecher({
   readonly laeuft: string | null;
   readonly ambroseDa?: boolean;
   readonly beiSpielen: (sorte: Kartensorte) => void;
+  readonly beiErklaeren?: (sorte: Kartensorte) => void;
 }) {
   const [offen, setzeOffen] = useState<string | null>(null);
   const befunde = new Map<string, Kartenbefund>(
@@ -81,6 +86,8 @@ export function Partiefaecher({
       <Kartenfaecher
         beschriftung={tSpiel("faecher.titel")}
         testid="abenteuer-faecher"
+        lage="hand"
+        gehoben={offen}
         karten={sorten.map((sorte) => {
           const zustand = befunde.get(sorte.kennung)?.zustand ?? "gesperrt";
           return {
@@ -93,6 +100,7 @@ export function Partiefaecher({
                 testid={`abenteuer-karte-${sorte.kennung}`}
                 frei={nurAnwesenheit(karten, sorte.kennung)}
                 beiTipp={() => setzeOffen(sorte.kennung)}
+                beiLangdruck={beiErklaeren ? () => beiErklaeren(sorte) : undefined}
                 zusatz={<Restzahl karten={karten} kennung={sorte.kennung} />}
               />
             ),
@@ -107,6 +115,14 @@ export function Partiefaecher({
           spielbar={befund.zustand === "spielbar"}
           ambroseDa={ambroseDa}
           beiZurueck={schliesse}
+          beiErklaeren={
+            beiErklaeren
+              ? () => {
+                  schliesse();
+                  beiErklaeren(gewaehlt);
+                }
+              : undefined
+          }
           beiAusspielen={() => {
             schliesse();
             beiSpielen(gewaehlt);

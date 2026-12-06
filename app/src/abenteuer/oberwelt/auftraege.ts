@@ -217,24 +217,49 @@ export function wiedereinstiegMoeglich(
 }
 
 /**
- * Karten des Wiedereinstiegs (Regelwerk R15): Bis zum Kipppunkt gespielte Karten bleiben
- * gespielt; dauerhafte Karten, die erst danach kamen, kehren ins Deck zurück, verbrauchte nicht.
+ * Karten des Wiedereinstiegs (Regelwerk R15, R24a): Bis zum Kipppunkt gespielte Karten bleiben
+ * gespielt. Danach gespielte dauerhafte Karten sind wieder spielbar; danach gespielte
+ * Verbrauchskarten bleiben verbraucht und fallen aus dem Deck, Kopie für Kopie (eine vom Refresh
+ * erneuerte Kopie kostete nichts und kommt zurück). Die Erneuerung gilt weiter, wenn der Refresh
+ * vor dem Kipppunkt lag; sonst entfällt sie, und ein danach gespielter Refresh ist verbraucht.
+ * Beispiel: Deck [zweiteChance, zweiteChance], eine vor und eine nach dem Kipppunkt gespielt →
+ * Deck [zweiteChance], gespielt [die erste]: keine Zweite Chance mehr.
  */
 export function kartenFuerWiedereinstieg(
   vorherige: Partiekarten | null,
   gespielt: readonly Kartenspiel[],
   kipppunkt: Kipppunkt,
   sorten: readonly Kartensorte[],
-): { deck: readonly string[]; gespielt: readonly Kartenspiel[] } {
+): { deck: readonly string[]; gespielt: readonly Kartenspiel[]; erneuert: readonly string[] } {
+  const sorte = (kennung: string) => sorten.find((s) => s.kennung === kennung);
   const bisKipppunkt = gespielt.filter((k) => k.halbzug <= kipppunkt.halbzug);
-  const zurueck = gespielt
-    .filter((k) => k.halbzug > kipppunkt.halbzug)
-    .filter((k) => sorten.find((s) => s.kennung === k.kennung)?.art === "dauerhaft")
+  const verbraucht = gespielt
+    .filter((k) => k.halbzug > kipppunkt.halbzug && k.erneuert !== true && k.frei !== true)
+    .filter((k) => sorte(k.kennung)?.art === "verbrauch")
     .map((k) => k.kennung);
-  // Kopien bleiben (mehrfach im Deck, 4.12.2026); zurück kommt nur, was noch nicht darin liegt.
-  const alt = vorherige?.deck ?? [];
-  const deck = [...alt, ...[...new Set(zurueck)].filter((k) => !alt.includes(k))];
-  return { deck, gespielt: bisKipppunkt };
+  const alteErneuerung = vorherige?.erneuert ?? [];
+  const eigene = ohneKopien(vorherige?.deck ?? [], alteErneuerung);
+  const refreshDavor = bisKipppunkt.some((k) => sorte(k.kennung)?.wirkung.art === "erneuerung");
+  const erneuert = refreshDavor ? alteErneuerung : [];
+  return {
+    deck: [...ohneKopien(eigene, verbraucht), ...erneuert],
+    gespielt: bisKipppunkt,
+    erneuert,
+  };
+}
+
+/**
+ * Die Liste ohne die genannten Einträge, je Nennung eine Kopie.
+ * Beispiel: [a, a, b] ohne [a] → [a, b].
+ */
+export function ohneKopien(liste: readonly string[], weg: readonly string[]): string[] {
+  const offen = [...weg];
+  return liste.filter((k) => {
+    const i = offen.indexOf(k);
+    if (i < 0) return true;
+    offen.splice(i, 1);
+    return false;
+  });
 }
 
 /**

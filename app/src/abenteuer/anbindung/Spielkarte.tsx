@@ -18,7 +18,9 @@ import { paketdateiAlsAdresseOderNull } from "../paket/paketlader";
 import { paketmerkliste, usePaketstand } from "../paket/paketmerker";
 import type { Kartensorte, Kartenstufe } from "../schnittstelle/karten";
 import { tSpiel } from "../texte/texte";
+import { useLangdruck } from "./useLangdruck";
 import "../spielkarte.css";
+import "../kartenhand.css";
 
 /** Wie die Karte aussieht: hell, gedämpft, mit Glanz (dauerhafte wirkt) oder umgedreht. */
 export type Kartenansicht = "hell" | "gedaempft" | "glanz" | "rueckseite";
@@ -47,6 +49,7 @@ const SYMBOL: Readonly<Record<Kartensorte["wirkung"]["art"], string>> = {
   schmeichelei: "♞",
   farbwahl: "♛",
   sanduhr: "♟",
+  erneuerung: "♛",
 };
 
 /**
@@ -127,6 +130,10 @@ export function Kartenmotiv({
 /**
  * Eine Karte als Knopf. Der Vorleser hört den Namen und den Zustand (`beschriftung`, etwa
  * „Fingerzeig, spielbar“); `zusatz` steht unter dem Namen (etwa „× 2“ oder ein Grund).
+ * `beiLangdruck` (Wunsch des Autors, 6.12.2026): Gedrückt halten oder das Kontextmenü (Menütaste,
+ * rechte Maustaste) zeigt Ambroses Erklärung, ohne die Karte zu spielen (anbindung/useLangdruck.ts).
+ * Nicht antippbare Karten (`deaktiviert`) sind nur für den Tipp gesperrt (aria-disabled): Gedrückt
+ * halten und erklären lassen geht auch bei ihnen, etwa in der vollen Deckwahl.
  * Beispiel: <Spielkarte sorte={fingerzeig} ansicht="hell" beschriftung="Fingerzeig, spielbar" …/>.
  */
 export function Spielkarte({
@@ -140,6 +147,7 @@ export function Spielkarte({
   deaktiviert = gesperrt,
   frei = false,
   zusatz,
+  beiLangdruck,
 }: {
   readonly sorte: Kartensorte;
   readonly ansicht: Kartenansicht;
@@ -155,8 +163,11 @@ export function Spielkarte({
   /** Freie Karte der Begegnung (R29): goldener Schein. */
   readonly frei?: boolean;
   readonly zusatz?: ReactNode;
+  /** Gedrückt halten: Erklärung zeigen (ohne zu spielen); fehlt: kein Langdruck. */
+  readonly beiLangdruck?: () => void;
 }) {
   const stufeId = useId();
+  const { gedrueckt, griffe } = useLangdruck(beiLangdruck ?? null);
   return (
     <button
       type="button"
@@ -168,9 +179,13 @@ export function Spielkarte({
       aria-label={beschriftung}
       aria-describedby={stufeId}
       aria-pressed={gewaehlt}
-      disabled={deaktiviert}
+      aria-disabled={deaktiviert || undefined}
       data-testid={testid}
-      onClick={beiTipp}
+      data-drueckt={gedrueckt || undefined}
+      {...griffe}
+      onClick={() => {
+        if (!deaktiviert) beiTipp();
+      }}
     >
       <Kartenmotiv sorte={sorte} rueckseite={ansicht === "rueckseite"} />
       <span className="abenteuer-spielkarte-name">{tSpiel(sorte.name)}</span>

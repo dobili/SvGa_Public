@@ -17,6 +17,7 @@ import {
 import { feldDarunter } from "./abenteuer-karte";
 import { oeffneEinstellungen } from "./hilfen";
 import { ladeAbenteuerpaket } from "./abenteuer-paket";
+import { liesKartenlehre } from "./abenteuer-lehre";
 
 // Die Tests dieser Datei teilen keinen Zustand (jeder startet seinen eigenen Spielstand); parallel
 // verteilt Playwright sie auf Worker und Shards, statt die ganze Datei in einem Worker abzuarbeiten
@@ -301,6 +302,7 @@ test("Karte: Mentor-Zug ausspielen und sofort selbst ziehen", async ({ page }) =
   await expect(karte).toHaveAccessibleName(/spielbar/, { timeout: ENGINE_FRIST });
   await karte.click();
   await page.getByTestId("abenteuer-karte-ausspielen").click();
+  await liesKartenlehre(page, "mentorzug");
   // Während die Engine für den Mentor rechnet, zieht der Leser selbst.
   await zieheKoenigsbauern(page);
   await page.waitForTimeout(5000);

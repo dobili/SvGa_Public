@@ -92,10 +92,11 @@ describe("Vorgaben (R26)", () => {
 });
 
 describe("Deck und Spielen (R24)", () => {
-  it("höchstens drei Karten, jede einmal, höchstens eine Vorgabe, keine Sanduhr", () => {
+  it("höchstens fünf Karten, dauerhafte einmal, höchstens eine Vorgabe, keine Sanduhr", () => {
     expect(deckErlaubt([], "fingerzeig", SORTEN)).toBe(true);
-    expect(deckErlaubt(["fingerzeig"], "fingerzeig", SORTEN)).toBe(false);
-    expect(deckErlaubt(["a", "b", "c"], "fingerzeig", SORTEN)).toBe(false);
+    expect(deckErlaubt(["fingerzeig"], "fingerzeig", SORTEN, 5, 3)).toBe(false);
+    expect(deckErlaubt(["a", "b", "c", "d"], "fingerzeig", SORTEN)).toBe(true);
+    expect(deckErlaubt(["a", "b", "c", "d", "e"], "fingerzeig", SORTEN)).toBe(false);
     expect(deckErlaubt(["bauernvorgabe"], "springervorgabe", SORTEN)).toBe(false);
     expect(deckErlaubt(["bauernvorgabe"], "fluestern", SORTEN)).toBe(true);
     expect(deckErlaubt([], "sanduhr", SORTEN)).toBe(false);
@@ -111,6 +112,9 @@ describe("Deck und Spielen (R24)", () => {
     expect(deckErlaubt([k, k], k, SORTEN, 3, 2)).toBe(false);
     expect(deckErlaubt([k, k], k, SORTEN, 3, 3)).toBe(true);
     expect(deckErlaubt([k, k, k], k, SORTEN, 3, 5)).toBe(false);
+    // Höchstens drei gleiche, auch im Deck für fünf (Wunsch des Autors, 6.12.2026).
+    expect(deckErlaubt([k, k, k], k, SORTEN, 5, 5)).toBe(false);
+    expect(deckErlaubt([k, k, k, "fingerzeig"], "gefahrenradar", SORTEN, 5, 1)).toBe(true);
     expect(deckErlaubt([vorher.kennung], vorher.kennung, SORTEN, 3, 3)).toBe(false);
     expect(art(k)?.art).toBe("verbrauch");
   });

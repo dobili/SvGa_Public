@@ -80,6 +80,10 @@
   font: inherit;
   text-align: center;
   cursor: pointer;
+  /* Gedrückt halten erklärt die Karte: kein Menü und keine Textauswahl des Browsers darüber. */
+  -webkit-touch-callout: none;
+  user-select: none;
+  touch-action: manipulation;
   transition:
     opacity 0.2s ease,
     transform 0.15s ease;
@@ -349,6 +353,10 @@
   border-left: 3px solid var(--gold);
   background: rgb(22 37 61 / 8%);
   text-align: left;
+}
+
+.abenteuer-kartenblick-erklaeren {
+  min-height: var(--tippflaeche);
 }
 
 @media (prefers-reduced-motion: reduce) {

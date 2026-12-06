@@ -18,6 +18,11 @@ Prüfarten (Feld ``pruefung`` je Beispiel, ``bild`` = Index in ``bilder``):
 - ``turm_hinter_freibauer``: Turm auf der Linie des Freibauern, dahinter (Tarrasch-Regel, Kapitel 9).
 - ``aus_grundstellung``: Die Stellung entsteht aus der Grundstellung mit ``zuege``.
 - ``start960``: gültige Grundstellung für Schach960. ``legal``: nur die Grundprüfungen.
+- ``kandidaten`` (Kartenlehre, 6.12.2026): Jeder Zug in ``zuege`` (SAN) ist in der Stellung des
+  Bildes legal, und die goldenen Pfeile des Bildes sind genau diese Züge (Flüstern zeigt Kandidaten).
+- ``vorgabe``: Die Stellung ist die Grundstellung ohne die Figur auf ``feld`` (Vorgabekarten, R26).
+- ``material``: Materialunterschied Weiß minus Schwarz in Bauerneinheiten (1, 3, 3, 5, 9) ist
+  ``differenz`` (Waage, Remisangebot: „ein Bauer mehr“).
 Grundprüfungen für jedes Beispiel: FEN gültig, Züge legal, jeder Pfeil im Bild beginnt auf einer
 Figur und ist ein Angriff oder Zug dieser Figur, oder er setzt einen Pfeil fort (Linie dahinter).
 Ausgenommen sind graue Hilfslinien und der Weg eines Bauern geradeaus nach vorn.
@@ -200,6 +205,39 @@ def pruefe_aus_grundstellung(beispiel: dict, p: dict) -> list[str]:
     return [] if brett.fen() == beispiel["fen"] else ["Grundstellung: Züge ergeben eine andere Stellung"]
 
 
+WERTE = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3, chess.ROOK: 5, chess.QUEEN: 9, chess.KING: 0}
+
+
+def pruefe_kandidaten(brett: chess.Board, p: dict, bild: dict) -> list[str]:
+    """Die Kandidaten sind legale Züge und stehen genau als goldene Pfeile im Bild."""
+    befunde, gezeigt = [], set()
+    for san in p["zuege"]:
+        try:
+            zug = brett.parse_san(san)
+        except ValueError:
+            befunde.append(f"Kandidat {san}: kein legaler Zug")
+            continue
+        gezeigt.add((chess.square_name(zug.from_square), chess.square_name(zug.to_square)))
+    gold = {(x["von"], x["nach"]) for x in bild["pfeile"] if x["farbe"] == "gold"}
+    if not befunde and gold != gezeigt:
+        befunde.append("Kandidaten: goldene Pfeile und Züge passen nicht zusammen")
+    return befunde
+
+
+def pruefe_vorgabe(brett: chess.Board, p: dict) -> list[str]:
+    """Grundstellung ohne genau die Figur auf ``feld`` (Regel R26, Vorgabe vor der Partie)."""
+    soll = chess.Board()
+    soll.remove_piece_at(feld(p["feld"]))
+    return [] if brett.board_fen() == soll.board_fen() else [f"Vorgabe: nicht Grundstellung ohne {p['feld']}"]
+
+
+def pruefe_material(brett: chess.Board, p: dict) -> list[str]:
+    """Materialunterschied Weiß minus Schwarz in Bauerneinheiten (Kapitel 3, Material)."""
+    figuren = brett.piece_map().values()
+    summe = sum(WERTE[f.piece_type] * (1 if f.color == chess.WHITE else -1) for f in figuren)
+    return [] if summe == p["differenz"] else [f"Material: Unterschied {summe} statt {p['differenz']}"]
+
+
 def pruefe_art(beispiel: dict, p: dict) -> list[str]:
     """Eine Prüfung (Feld ``pruefung``) an ihrem Bild."""
     bild = beispiel["bilder"][p.get("bild", 0)]
@@ -216,6 +254,9 @@ def pruefe_art(beispiel: dict, p: dict) -> list[str]:
         "matt": lambda: [] if brett.is_checkmate() else ["Matt: Die Stellung ist kein Matt"],
         "start960": lambda: pruefe_start960(brett),
         "aus_grundstellung": lambda: pruefe_aus_grundstellung(beispiel, p),
+        "kandidaten": lambda: pruefe_kandidaten(brett, p, bild),
+        "vorgabe": lambda: pruefe_vorgabe(brett, p),
+        "material": lambda: pruefe_material(brett, p),
         "legal": lambda: [],
     }
     if p["art"] not in pruefer:

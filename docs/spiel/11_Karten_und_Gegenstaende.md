@@ -57,7 +57,7 @@ Begegnung: die Serie wird noch gedruckt), erste Spruchkarte (Quinn, Rosie, Buck 
 | Nr. | Gegenstand              | Wirkung                                                                                                                             | Woher                              |
 | --- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
 | I1  | **Lupe des Uhrmachers** | Vor jeder Partie zwei Zeilen aus dem Steckbrief des Gegners sehen (Schwächen, Immunität gegen Sprüche).                             | Mr. Harlan nach drei Siegen        |
-| I2  | **Kartentasche**        | Vier statt drei Karten im Deck (nur Akt 3 und Post-Game, nicht im Finale).                                                          | Laden Ironwood, teuer (300 Münzen) |
+| I2  | **Kartentasche**        | Entfällt seit 6.12.2026: Jedes Deck fasst 5 Karten (Regelwerk R24); wer sie besaß, bekommt 450 Münzen zurück. | – |
 | I3  | **Reisebrett**          | Überall in der Welt eine freie Partie gegen Ambrose oder Juno (Übungspartie, zählt nicht für Nadeln).                               | Juno, nach Akt 2                   |
 | I4  | **Partienotizbuch**     | Nach jeder Partie hält Ambrose die drei wichtigsten Momente im Tagebuch fest (Kipppunkt, bester Zug, Fehler).                       | Bibliothek Cedar Creek             |
 | I5  | **Limo**                | Verbrauch: Geschenk für Straßengegner (Jo: „Wer verliert, holt Limo.“); bringt eine Steckbriefzeile oder eine Revanche mit Vorteil. | Kiosk, 5 Münzen                    |

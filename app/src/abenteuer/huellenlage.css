@@ -256,7 +256,8 @@
     padding-block: calc(var(--raster) / 2);
   }
 
-  /* Der Fächer läuft quer nicht nach rechts aus, sondern in Reihen, senkrecht wischbar. */
+  /* Der Fächer läuft quer nicht nach rechts aus, sondern in Reihen, senkrecht wischbar. Die Hand
+     der Partie legt seit 6.12.2026 ihre eigene Lage darüber (kartenhand.css, `data-lage`). */
   .abenteuer-partie-seite .abenteuer-faecher {
     /* Vier Karten je Reihe; etwas Luft, damit Rundung die vierte nicht umbricht. */
     --faecher-sichtbar: 4.05;

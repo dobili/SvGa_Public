@@ -1,7 +1,8 @@
 /**
  * Tests für buchstelle.ts („Im Buch nachlesen“, Auftrag H): Fassung mit Buch, Buchstelle eines
  * Brettbeispiels, Abbildung und Kapitel. Dazu ein Datentest mit den echten Dateien: Jede Abbildung,
- * die ein Beispiel nennt, gibt es im Buch, und jedes Konzept außer „Springer“ ist ein Glossarbegriff.
+ * die ein Beispiel nennt, gibt es im Buch, und jedes Konzept außer „Springer“ und den Karten der
+ * Kartenlehre ist ein Glossarbegriff.
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -21,6 +22,25 @@ const BEGRIFFE = new Set(GLOSSAR.eintraege.map((e) => e.begriff));
 /** Beispiele, zu denen das Buch nichts hat (kein Glossareintrag, keine Abbildung): kein Knopf. */
 // Ohne Buchstelle: Springerfarbe (Merkregel), Gästebuch (Gedächtnisstellung im Nachspiel).
 const OHNE_BUCH = ["springerfarbe", "gaestebuch"];
+
+/**
+ * Beispiele der Kartenlehre (anbindung/Kartenlehre.tsx, 6.12.2026) heißen wie ihre Karte, nicht wie
+ * ein Glossarbegriff: Sie führen nur an ihre Abbildung (oder, wie die Vorgaben aus der
+ * Grundstellung, nirgendwohin). Prüft, ob das Beispiel so eines ist.
+ */
+function kartenbeispielOhneBegriff(
+  kennung: string,
+  begriff: string,
+  begriffe: Set<string>,
+): boolean {
+  return kennung.startsWith("karte") && !begriffe.has(begriff);
+}
+
+/** Ein Kartenbeispiel ohne Glossarbegriff führt genau an seine Abbildung. */
+function pruefeKartenbeispiel(stelle: ReturnType<typeof buchstelle>, buch?: string): void {
+  if (buch) expect(stelle).toEqual({ begriff: null, abbildung: buch });
+  else expect(stelle).toBeNull();
+}
 
 function kapitel(nummer: number): Kapitel {
   return lies<Kapitel>(`../../../public/daten/de/a1/kap${String(nummer).padStart(2, "0")}.json`);
@@ -82,6 +102,10 @@ describe("Daten: jedes Brettbeispiel führt an eine Stelle im Buch", () => {
       expect(stelle).toBeNull();
       return;
     }
+    if (kartenbeispielOhneBegriff(kennung, b.konzept, BEGRIFFE)) {
+      pruefeKartenbeispiel(stelle, b.buch);
+      return;
+    }
     expect(stelle?.begriff).toBe(b.konzept);
     if (b.buch) {
       const nummer = kapitelDerAbbildung(b.buch);
@@ -99,6 +123,10 @@ describe("Englisch (Erweiterung H, 6.12.2026): konzeptEn findet den englischen G
     const stelle = buchstelle(b, begriffeEn);
     if (OHNE_BUCH.includes(kennung)) {
       expect(stelle).toBeNull();
+      return;
+    }
+    if (kartenbeispielOhneBegriff(kennung, b.konzeptEn, begriffeEn)) {
+      pruefeKartenbeispiel(stelle, b.buch);
       return;
     }
     expect(stelle?.begriff).toBe(b.konzeptEn);

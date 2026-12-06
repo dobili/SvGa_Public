@@ -71,3 +71,24 @@ def test_unbekannte_marke_und_offene_stelle_werden_gemeldet(tmp_path, monkeypatc
     liste = bb.befunde(funde, _daten())
     assert any("weder Brett noch Grund" in x for x in liste)
     assert any("gibtsnicht" in x for x in liste)
+
+
+def test_kartenlehre_kandidaten_vorgabe_und_material_fallen_auf():
+    """Neue Prüfarten der Kartenlehre (6.12.2026): Kandidatenpfeile, Vorgabe, Materialunterschied."""
+    k = _beispiel("karteFluestern")
+    k["pruefung"][0]["zuege"] = k["pruefung"][0]["zuege"][:-1]
+    assert any("Kandidaten" in x for x in pruefe_beispiel(k))
+    v = _beispiel("karteBauernvorgabe")
+    v["pruefung"][0]["feld"] = "e2"
+    assert any("Vorgabe" in x for x in pruefe_beispiel(v))
+    m = _beispiel("karteWaage")
+    m["pruefung"][0]["differenz"] = 0
+    assert any("Material" in x for x in pruefe_beispiel(m))
+
+
+def test_buchbeispiel_mit_anderer_stellung_faellt_auf():
+    """Ein Beispiel mit `buch` zeigt die Stellung der Abbildung (Kartenlehre, 6.12.2026)."""
+    daten = _daten()
+    b = next(x for x in daten["beispiele"] if x["kennung"] == "karteWaage")
+    b["fen"] = "4k3/8/8/8/8/8/8/4K3 w - - 0 1"
+    assert any("karteWaage" in x for x in bb.buchbefunde(daten["beispiele"]))

@@ -1,28 +1,20 @@
-// Kartentasche, Mentor-Zug und freie Karte (docs/spiel/11, I2; R29). Die Lernkarten aus Buchkapiteln
+// Deckgröße 5 (seit 6.12.2026 ohne Kartentasche), Mentor-Zug und freie Karte (R24, R29). Die Lernkarten aus Buchkapiteln
 // gibt es seit RO11 (15.11.2026) nicht mehr; ihre Wege im Spiel prüft pipeline/tests/test_abenteuer.py.
 import { describe, expect, it } from "vitest";
 import kartendatei from "../../../../inhalte/abenteuer/karten.json";
 import type { Kartensorte } from "../schnittstelle/karten";
-import {
-  deckErlaubt,
-  deckgroesse,
-  kartenstufeDerPartie,
-  mentorzugGesperrt,
-  mitGespielterKarte,
-} from "./karten";
+import { deckErlaubt, kartenstufeDerPartie, mentorzugGesperrt, mitGespielterKarte } from "./karten";
 import { leererAbenteuerstand } from "./spielstand";
 
 const SORTEN = kartendatei.karten as unknown as Kartensorte[];
 const JETZT = new Date("2026-11-08T12:00:00Z");
 const stand = () => leererAbenteuerstand(JETZT, "Kim", null, false);
 
-describe("Kartentasche", () => {
-  it("vier statt drei Karten", () => {
-    expect(deckgroesse([])).toBe(3);
-    expect(deckgroesse(["kartentasche"])).toBe(4);
-    const drei = ["fingerzeig", "gefahrenradar", "waage"];
-    expect(deckErlaubt(drei, "abzaehlen", SORTEN)).toBe(false);
-    expect(deckErlaubt(drei, "abzaehlen", SORTEN, 4)).toBe(true);
+describe("Deckgröße (R24, Wunsch des Autors 6.12.2026)", () => {
+  it("fünf Karten für jeden, ohne Kartentasche", () => {
+    const vier = ["fingerzeig", "gefahrenradar", "waage", "roentgenblick"];
+    expect(deckErlaubt(vier, "abzaehlen", SORTEN)).toBe(true);
+    expect(deckErlaubt([...vier, "abzaehlen"], "zielkompass", SORTEN)).toBe(false);
   });
 });
 

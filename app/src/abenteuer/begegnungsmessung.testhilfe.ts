@@ -267,7 +267,7 @@ export function einstellungDer(
  * Das Profil der Zugwahl wie ui/komponenten/partie/botzug.ts (profilDerPartie, Story-Gegner:
  * bot null, stilname gesetzt), ohne Uhr; Maia über die Laufzeit unter Node.
  */
-function zugprofil(e: Partieeinstellung, maia: Zugprofil["maia"], saat: number): Zugprofil {
+export function zugprofil(e: Partieeinstellung, maia: Zugprofil["maia"], saat: number): Zugprofil {
   return {
     fleckenStandard: 0,
     fleckGewicht: 1,
@@ -287,14 +287,14 @@ function zugprofil(e: Partieeinstellung, maia: Zugprofil["maia"], saat: number):
 }
 
 /** Bewertung der Stellung aus Sicht des Lesers wie bewerteMitEngine der App. */
-async function bewerte(engine: EngineDienst, fen: string, farbe: Color): Promise<number> {
+export async function bewerte(engine: EngineDienst, fen: string, farbe: Color): Promise<number> {
   const b = await engine.bewerte(fen, WERTUNG_MS, 1, { art: "tiefe", tiefe: WERTUNG_TIEFE });
   const wert = b.varianten[0]?.wert;
   return wert ? wertFuer(wert, farbe) : 0;
 }
 
 /** Zieht einen Halbzug: Leser über seinen Bot, Gegner über Stufe und Profil der Partie. */
-async function halbzug(
+export async function halbzug(
   engine: EngineDienst,
   lauf: Partie,
   leser: Spieler,
@@ -324,7 +324,7 @@ async function halbzug(
 }
 
 /** Fehler des Gegners ab einem Bauern, als Zeilen „Halbzug Zug Art Verlust“. */
-function patzerDer(lauf: Partie): string[] {
+export function patzerDer(lauf: Partie): string[] {
   return lauf.zuege.flatMap((z, i) =>
     z.von === "engine" && (z.verlust ?? 0) >= 1
       ? [`${i + 1} ${z.san} ${z.fehler ?? "ohne Art"} ${(z.verlust ?? 0).toFixed(1)}`]
@@ -333,13 +333,13 @@ function patzerDer(lauf: Partie): string[] {
 }
 
 /** Ist die Partie fertig zum Werten: kurze Form nach ihren Zügen, ganze Partie an der Grenze. */
-function fertig(lauf: Partie, form: Kurzform | null): boolean {
+export function fertig(lauf: Partie, form: Kurzform | null): boolean {
   if (lauf.ende !== null) return true;
   return form ? wertungFaellig(lauf, form) : lauf.zuege.length >= HALBZUEGE_GANZ;
 }
 
 /** Ausgang aus der Schlussbewertung: kurze Form nach ihrer Regel, ganze Partie nach ENTSCHIEDEN. */
-function ausgangAusWert(form: Kurzform | null, wert: number): Messpartie["ausgang"] {
+export function ausgangAusWert(form: Kurzform | null, wert: number): Messpartie["ausgang"] {
   if (form) return ausgangNachWert(form, wert);
   if (wert >= ENTSCHIEDEN) return "sieg";
   return wert <= -ENTSCHIEDEN ? "niederlage" : "remis";

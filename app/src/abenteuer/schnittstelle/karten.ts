@@ -2,7 +2,7 @@
  * Hilfskarten (Joker) des Abenteuers: Sammelobjekt, Deck und Wirkung in der Partie.
  *
  * Rolle im Gesamtbild: Ambrose vergibt Karten als Lernbelohnung (Konzept, Abschnitt Hilfskarten).
- * Vor einer Partie wählt der Leser bis zu drei Karten ins Deck; in der Partie spielt die
+ * Vor einer Partie wählt der Leser bis zu fünf Karten ins Deck; in der Partie spielt die
  * Kartenleiste (Erweiterungspunkt der Partieansicht, Entscheidung A4) sie aus. Jede gespielte
  * Karte wird im Partieergebnis vermerkt und bestimmt die Clubnadel (Gold ohne Karten).
  * Grundsatz: Karten ändern Informationen, Züge oder die Startstellung, nie die Zugregeln.
@@ -64,7 +64,12 @@ export type Kartenwirkung =
    */
   | { readonly art: "drohung" | "waage" | "remis" | "schmeichelei" | "farbwahl" }
   /** Wiedereinstieg am Kipppunkt ohne Abzug bei der Clubnadel (Post-Game, Entscheidung B2). */
-  | { readonly art: "sanduhr" };
+  | { readonly art: "sanduhr" }
+  /**
+   * Refresh (Wunsch des Autors, 6.12.2026, Regelwerk R24a): Alle in dieser Partie schon gespielten
+   * Karten des Decks sind noch einmal spielbar; einmal je Partie (regeln/karten.ts, erneuerbare).
+   */
+  | { readonly art: "erneuerung" };
 
 /** Eine Kartensorte, wie sie in den Spieldaten steht (inhalte/karten.json). */
 export interface Kartensorte {
@@ -98,16 +103,22 @@ export interface Kartenbesitz {
   readonly erhalten: string;
 }
 
-/** Die Karten, die der Leser in eine Partie mitnimmt; höchstens DECKGROESSE, jede Sorte einmal. */
+/**
+ * Die Karten, die der Leser in eine Partie mitnimmt: höchstens DECKGROESSE, eine Verbrauchskarte
+ * für die Partie bis zu HOECHSTKOPIEN-mal, alle anderen Sorten einmal (Regelwerk R24).
+ */
 export interface Deck {
   readonly karten: readonly string[];
 }
 
-/** Höchstens so viele Karten je Partie (Konzept: Deck-Taktik). */
-export const DECKGROESSE = 3;
+/**
+ * Höchstens so viele Karten je Partie (Wunsch des Autors, 6.12.2026: „insgesamt 5“; vorher 3,
+ * mit der Kartentasche 4).
+ */
+export const DECKGROESSE = 5;
 
-/** Mit dem Gegenstand „Kartentasche“ passt eine Karte mehr ins Deck (docs/spiel/11, I2). */
-export const DECKGROESSE_MIT_TASCHE = 4;
+/** Dieselbe Verbrauchskarte höchstens so oft im Deck (Wunsch des Autors, 6.12.2026). */
+export const HOECHSTKOPIEN = 3;
 
 /** Eine in der Partie gespielte Karte; steht im Partieergebnis und bestimmt die Clubnadel. */
 export interface Kartenspiel {
@@ -122,4 +133,9 @@ export interface Kartenspiel {
   readonly frei?: boolean;
   /** Nur Schutzengel (K4): Ambrose hat schon einen Zug aufgehalten; die Karte wacht nicht mehr. */
   readonly ausgeloest?: boolean;
+  /**
+   * Durch den Refresh erneuerte Kopie (R24a): kommt nicht noch einmal aus dem Besitz, zählt aber
+   * für Nadel und Wertung wie jede gespielte Karte.
+   */
+  readonly erneuert?: boolean;
 }

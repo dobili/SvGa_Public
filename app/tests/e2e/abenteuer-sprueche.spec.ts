@@ -8,6 +8,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { feldDarunter } from "./abenteuer-karte";
 import { starteImBrowser } from "./hilfen";
 import { ladeAbenteuerpaket } from "./abenteuer-paket";
+import { liesKartenlehre } from "./abenteuer-lehre";
 
 /** Spielstand im Park, eine Kachel unter Skater Jo (Feld aus der Karte), Blick nach oben, mit einem Spruch. */
 const STAND = {
@@ -106,6 +107,7 @@ test("Blitz gegen Skater Jo und der Spruch „Großes Maul“", async ({ page })
   await expect(karte).toHaveAttribute("data-ansicht", "hell", { timeout: 15000 });
   await karte.click();
   await page.getByTestId("abenteuer-karte-ausspielen").click();
+  await liesKartenlehre(page, "grossesMaul");
   // Seit dem Sprechkopf (Wunsch des Autors, 28.11.2026) sprechen alle nacheinander im Kopf der
   // Partie neben dem Porträt: erst der Held (ohne Porträt), dann Jo (sein Porträt), dann erklärt
   // Ambrose (sein Porträt statt Jos), wo Sprüche hingehören; die Leiste nennt nur die Wirkung.
@@ -173,6 +175,7 @@ test("Werkzeugkarten im Duell: Abzählen und Waage", async ({ page }) => {
   await expect(abzaehlen).toHaveAttribute("data-ansicht", "hell", { timeout: 30000 });
   await abzaehlen.click();
   await page.getByTestId("abenteuer-karte-ausspielen").click();
+  await liesKartenlehre(page, "abzaehlen");
   const meldung = page.locator(".abenteuer-karte-meldung");
   await expect(meldung).toBeVisible();
   // Dauerhaft: Sie glänzt, solange ihre Anzeige gilt, und ist in dieser Partie gespielt.

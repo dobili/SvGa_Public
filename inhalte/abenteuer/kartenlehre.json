@@ -1,0 +1,747 @@
+{
+  "schemaVersion": 1,
+  "lehren": [
+    {
+      "karte": "abzaehlen",
+      "seiten": [
+        {
+          "text": "karte.abzaehlen.erklaerung",
+          "brett": "karteAbzaehlen",
+          "bild": 0,
+          "werkzeug": true
+        },
+        {
+          "apptext": "werkzeug.k1-zaehlen.legende",
+          "brett": "karteAbzaehlen",
+          "bild": 0,
+          "werkzeug": true,
+          "fazit": true
+        },
+        {
+          "text": "kartenlehre.werkzeug.wann"
+        }
+      ],
+      "werkzeug": "k1-zaehlen",
+      "feld": "d4"
+    },
+    {
+      "karte": "roentgenblick",
+      "seiten": [
+        {
+          "text": "karte.roentgenblick.erklaerung",
+          "brett": "karteRoentgenblick",
+          "bild": 0,
+          "werkzeug": true
+        },
+        {
+          "apptext": "werkzeug.k1-roentgen.legende",
+          "brett": "karteRoentgenblick",
+          "bild": 0,
+          "werkzeug": true,
+          "fazit": true
+        },
+        {
+          "text": "kartenlehre.werkzeug.wann"
+        }
+      ],
+      "werkzeug": "k1-roentgen"
+    },
+    {
+      "karte": "zielkompass",
+      "seiten": [
+        {
+          "text": "karte.zielkompass.erklaerung",
+          "brett": "karteZielkompass",
+          "bild": 0,
+          "werkzeug": true
+        },
+        {
+          "apptext": "werkzeug.k2-zielbilanz.legende",
+          "brett": "karteZielkompass",
+          "bild": 0,
+          "werkzeug": true,
+          "fazit": true
+        },
+        {
+          "text": "kartenlehre.werkzeug.wann"
+        }
+      ],
+      "werkzeug": "k2-zielbilanz"
+    },
+    {
+      "karte": "faktorenwaage",
+      "seiten": [
+        {
+          "text": "karte.faktorenwaage.erklaerung",
+          "brett": "karteFaktorenwaage",
+          "bild": 0,
+          "werkzeug": true
+        },
+        {
+          "apptext": "werkzeug.k3-faktorenbilanz.legende",
+          "brett": "karteFaktorenwaage",
+          "bild": 0,
+          "werkzeug": true,
+          "fazit": true
+        },
+        {
+          "text": "kartenlehre.werkzeug.wann"
+        }
+      ],
+      "werkzeug": "k3-faktorenbilanz"
+    },
+    {
+      "karte": "bauernkompass",
+      "seiten": [
+        {
+          "text": "karte.bauernkompass.erklaerung",
+          "brett": "karteBauernkompass",
+          "bild": 0,
+          "werkzeug": true
+        },
+        {
+          "apptext": "werkzeug.k5-bauern.legende",
+          "brett": "karteBauernkompass",
+          "bild": 0,
+          "werkzeug": true,
+          "fazit": true
+        },
+        {
+          "text": "kartenlehre.werkzeug.wann"
+        }
+      ],
+      "werkzeug": "k5-bauern"
+    },
+    {
+      "karte": "planfinder",
+      "seiten": [
+        {
+          "text": "karte.planfinder.erklaerung",
+          "brett": "kartePlanfinder",
+          "bild": 0,
+          "werkzeug": true
+        },
+        {
+          "apptext": "werkzeug.k6-wo.legende",
+          "brett": "kartePlanfinder",
+          "bild": 0,
+          "werkzeug": true,
+          "fazit": true
+        },
+        {
+          "text": "kartenlehre.werkzeug.wann"
+        }
+      ],
+      "werkzeug": "k6-wo"
+    },
+    {
+      "karte": "taktikspuernase",
+      "seiten": [
+        {
+          "text": "karte.taktikspuernase.erklaerung",
+          "brett": "karteTaktikspuernase",
+          "bild": 0,
+          "werkzeug": true
+        },
+        {
+          "apptext": "werkzeug.k7-erzwingend.legende",
+          "brett": "karteTaktikspuernase",
+          "bild": 0,
+          "werkzeug": true,
+          "fazit": true
+        },
+        {
+          "text": "kartenlehre.werkzeug.wann"
+        }
+      ],
+      "werkzeug": "k7-erzwingend"
+    },
+    {
+      "karte": "endspielkompass",
+      "seiten": [
+        {
+          "text": "karte.endspielkompass.erklaerung",
+          "brett": "karteEndspielkompass",
+          "bild": 0,
+          "werkzeug": true
+        },
+        {
+          "apptext": "werkzeug.k8-regeln.legende",
+          "brett": "karteEndspielkompass",
+          "bild": 0,
+          "werkzeug": true,
+          "fazit": true
+        },
+        {
+          "text": "kartenlehre.werkzeug.wann"
+        }
+      ],
+      "werkzeug": "k8-regeln"
+    },
+    {
+      "karte": "turmregel",
+      "seiten": [
+        {
+          "text": "karte.turmregel.erklaerung",
+          "brett": "karteTurmregel",
+          "bild": 0,
+          "werkzeug": true
+        },
+        {
+          "apptext": "werkzeug.k9-turmbegriffe.legende",
+          "brett": "karteTurmregel",
+          "bild": 0,
+          "werkzeug": true,
+          "fazit": true
+        },
+        {
+          "text": "kartenlehre.werkzeug.wann"
+        }
+      ],
+      "werkzeug": "k9-turmbegriffe"
+    },
+    {
+      "karte": "phasenblick",
+      "seiten": [
+        {
+          "text": "karte.phasenblick.erklaerung",
+          "brett": "kartePhasenblick",
+          "bild": 0,
+          "werkzeug": true
+        },
+        {
+          "apptext": "werkzeug.k11-phase.legende",
+          "brett": "kartePhasenblick",
+          "bild": 0,
+          "werkzeug": true,
+          "fazit": true
+        },
+        {
+          "text": "kartenlehre.werkzeug.wann"
+        }
+      ],
+      "werkzeug": "k11-phase"
+    },
+    {
+      "karte": "warnsignale",
+      "seiten": [
+        {
+          "text": "karte.warnsignale.erklaerung",
+          "brett": "karteWarnsignale",
+          "bild": 0,
+          "werkzeug": true
+        },
+        {
+          "apptext": "werkzeug.k7-warnsignale.legende",
+          "brett": "karteWarnsignale",
+          "bild": 0,
+          "werkzeug": true,
+          "fazit": true
+        },
+        {
+          "text": "kartenlehre.werkzeug.wann"
+        }
+      ],
+      "werkzeug": "k7-warnsignale"
+    },
+    {
+      "karte": "schwacheFelder",
+      "seiten": [
+        {
+          "text": "karte.schwacheFelder.erklaerung",
+          "brett": "karteSchwacheFelder",
+          "bild": 0,
+          "werkzeug": true
+        },
+        {
+          "apptext": "werkzeug.k5-felder.legende",
+          "brett": "karteSchwacheFelder",
+          "bild": 0,
+          "werkzeug": true,
+          "fazit": true
+        },
+        {
+          "text": "kartenlehre.werkzeug.wann"
+        }
+      ],
+      "werkzeug": "k5-felder"
+    },
+    {
+      "karte": "figurenplatz",
+      "seiten": [
+        {
+          "text": "karte.figurenplatz.erklaerung",
+          "brett": "karteFigurenplatz",
+          "bild": 0,
+          "werkzeug": true
+        },
+        {
+          "apptext": "werkzeug.k5-figuren.legende",
+          "brett": "karteFigurenplatz",
+          "bild": 0,
+          "werkzeug": true,
+          "fazit": true
+        },
+        {
+          "text": "kartenlehre.werkzeug.wann"
+        }
+      ],
+      "werkzeug": "k5-figuren"
+    },
+    {
+      "karte": "angriffsregel",
+      "seiten": [
+        {
+          "text": "karte.angriffsregel.erklaerung",
+          "brett": "karteAngriffsregel",
+          "bild": 0,
+          "werkzeug": true
+        },
+        {
+          "apptext": "werkzeug.k1-angriffsregel.legende",
+          "brett": "karteAngriffsregel",
+          "bild": 0,
+          "werkzeug": true,
+          "fazit": true
+        },
+        {
+          "text": "kartenlehre.werkzeug.wann"
+        }
+      ],
+      "werkzeug": "k1-angriffsregel"
+    },
+    {
+      "karte": "opposition",
+      "seiten": [
+        {
+          "text": "karte.opposition.erklaerung",
+          "brett": "karteOpposition",
+          "bild": 0,
+          "werkzeug": true
+        },
+        {
+          "apptext": "werkzeug.k8-opposition.legende",
+          "brett": "karteOpposition",
+          "bild": 0,
+          "werkzeug": true,
+          "fazit": true
+        },
+        {
+          "text": "kartenlehre.werkzeug.wann"
+        }
+      ],
+      "werkzeug": "k8-opposition"
+    },
+    {
+      "karte": "schluesselfelder",
+      "seiten": [
+        {
+          "text": "karte.schluesselfelder.erklaerung",
+          "brett": "karteSchluesselfelder",
+          "bild": 0,
+          "werkzeug": true
+        },
+        {
+          "apptext": "werkzeug.k8-schluesselfelder.legende",
+          "brett": "karteSchluesselfelder",
+          "bild": 0,
+          "werkzeug": true,
+          "fazit": true
+        },
+        {
+          "text": "kartenlehre.werkzeug.wann"
+        }
+      ],
+      "werkzeug": "k8-schluesselfelder"
+    },
+    {
+      "karte": "erkennungsbild",
+      "seiten": [
+        {
+          "text": "karte.erkennungsbild.erklaerung",
+          "brett": "karteErkennungsbild",
+          "bild": 0,
+          "werkzeug": true
+        },
+        {
+          "apptext": "werkzeug.k9-erkennungsbilder.legende",
+          "brett": "karteErkennungsbild",
+          "bild": 0,
+          "werkzeug": true,
+          "fazit": true
+        },
+        {
+          "text": "kartenlehre.werkzeug.wann"
+        }
+      ],
+      "werkzeug": "k9-erkennungsbilder"
+    },
+    {
+      "karte": "elementarmatt",
+      "seiten": [
+        {
+          "text": "karte.elementarmatt.erklaerung",
+          "brett": "karteElementarmatt",
+          "bild": 0,
+          "werkzeug": true
+        },
+        {
+          "apptext": "werkzeug.k8-elementarmatt.legende",
+          "brett": "karteElementarmatt",
+          "bild": 0,
+          "werkzeug": true,
+          "fazit": true
+        },
+        {
+          "text": "kartenlehre.werkzeug.wann"
+        }
+      ],
+      "werkzeug": "k8-elementarmatt"
+    },
+    {
+      "karte": "fingerzeig",
+      "seiten": [
+        {
+          "text": "kartenlehre.fingerzeig.1",
+          "brett": "karteFingerzeig",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.fingerzeig.2",
+          "brett": "karteFingerzeig",
+          "bild": 1
+        }
+      ]
+    },
+    {
+      "karte": "gefahrenradar",
+      "seiten": [
+        {
+          "text": "kartenlehre.gefahrenradar.1",
+          "brett": "karteGefahrenradar",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.gefahrenradar.2",
+          "brett": "karteGefahrenradar",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "karte": "zweiteChance",
+      "seiten": [
+        {
+          "text": "kartenlehre.zweiteChance.1",
+          "brett": "karteZweiteChance",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.zweiteChance.2",
+          "brett": "karteZweiteChance",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "karte": "schutzengel",
+      "seiten": [
+        {
+          "text": "kartenlehre.schutzengel.1",
+          "brett": "karteSchutzengel",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.schutzengel.2",
+          "brett": "karteSchutzengel",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "karte": "fluestern",
+      "seiten": [
+        {
+          "text": "kartenlehre.fluestern.1",
+          "brett": "karteFluestern",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.fluestern.2",
+          "brett": "karteFluestern",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "karte": "klaresFluestern",
+      "seiten": [
+        {
+          "text": "kartenlehre.klaresFluestern.1",
+          "brett": "karteKlaresFluestern",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.klaresFluestern.2",
+          "brett": "karteKlaresFluestern",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "karte": "mentorzug",
+      "seiten": [
+        {
+          "text": "kartenlehre.mentorzug.1",
+          "brett": "karteMentorzug",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.mentorzug.2",
+          "brett": "karteMentorzug",
+          "bild": 1
+        }
+      ]
+    },
+    {
+      "karte": "bauernvorgabe",
+      "seiten": [
+        {
+          "text": "kartenlehre.bauernvorgabe.1",
+          "brett": "karteBauernvorgabe",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.vorgabe.2",
+          "brett": "karteBauernvorgabe",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "karte": "springervorgabe",
+      "seiten": [
+        {
+          "text": "kartenlehre.springervorgabe.1",
+          "brett": "karteSpringervorgabe",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.vorgabe.2",
+          "brett": "karteSpringervorgabe",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "karte": "laeufervorgabe",
+      "seiten": [
+        {
+          "text": "kartenlehre.laeufervorgabe.1",
+          "brett": "karteLaeufervorgabe",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.vorgabe.2",
+          "brett": "karteLaeufervorgabe",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "karte": "sanduhr",
+      "seiten": [
+        {
+          "text": "kartenlehre.sanduhr.1",
+          "brett": "karteSanduhr",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.sanduhr.2",
+          "brett": "karteSanduhr",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "karte": "kuehlerKopf",
+      "seiten": [
+        {
+          "text": "kartenlehre.kuehlerKopf.1",
+          "brett": "karteKuehlerKopf",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.zeit.2",
+          "brett": "karteKuehlerKopf",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "karte": "auszeit",
+      "seiten": [
+        {
+          "text": "kartenlehre.auszeit.1",
+          "brett": "karteAuszeit",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.zeit.2",
+          "brett": "karteAuszeit",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "karte": "langeAuszeit",
+      "seiten": [
+        {
+          "text": "kartenlehre.langeAuszeit.1",
+          "brett": "karteLangeAuszeit",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.zeit.2",
+          "brett": "karteLangeAuszeit",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "karte": "gruebelfalle",
+      "seiten": [
+        {
+          "text": "kartenlehre.gruebelfalle.1",
+          "brett": "karteGruebelfalle",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.gruebelfalle.2",
+          "brett": "karteGruebelfalle",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "karte": "grossesMaul",
+      "seiten": [
+        {
+          "text": "kartenlehre.grossesMaul.1",
+          "brett": "karteGrossesMaul",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.eile.2",
+          "brett": "karteGrossesMaul",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "karte": "ablenkung",
+      "seiten": [
+        {
+          "text": "kartenlehre.ablenkung.1",
+          "brett": "karteAblenkung",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.eile.2",
+          "brett": "karteAblenkung",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "karte": "wasDroht",
+      "seiten": [
+        {
+          "text": "kartenlehre.wasDroht.1",
+          "brett": "karteWasDroht",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.wasDroht.2",
+          "brett": "karteWasDroht",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "karte": "waage",
+      "seiten": [
+        {
+          "text": "kartenlehre.waage.1",
+          "brett": "karteWaage",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.waage.2",
+          "brett": "karteWaage",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "karte": "remisangebot",
+      "seiten": [
+        {
+          "text": "kartenlehre.remisangebot.1",
+          "brett": "karteRemisangebot",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.remisangebot.2",
+          "brett": "karteRemisangebot",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "karte": "schmeichelei",
+      "seiten": [
+        {
+          "text": "kartenlehre.schmeichelei.1",
+          "brett": "karteSchmeichelei",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.schmeichelei.2",
+          "brett": "karteSchmeichelei",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "karte": "farbwahl",
+      "seiten": [
+        {
+          "text": "kartenlehre.farbwahl.1",
+          "brett": "karteFarbwahl",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.farbwahl.2",
+          "brett": "karteFarbwahl",
+          "bild": 0
+        }
+      ]
+    },
+    {
+      "karte": "refresh",
+      "seiten": [
+        {
+          "text": "kartenlehre.refresh.1",
+          "brett": "karteRefresh",
+          "bild": 0
+        },
+        {
+          "text": "kartenlehre.refresh.2",
+          "brett": "karteRefresh",
+          "bild": 0
+        }
+      ]
+    }
+  ]
+}

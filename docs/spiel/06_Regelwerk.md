@@ -246,6 +246,8 @@ Umsetzung (Stand Schritt 8, `anbindung/kipppunkt.ts`, `oberwelt/auftraege.ts`): 
 
 - Karten, die in der verlorenen Partie bis zum Kipppunkt gespielt wurden, zählen für die Nadel weiter; dauerhafte Karten davon sind im Wiedereinstieg nicht noch einmal spielbar.
 - Karten, die nach dem Kipppunkt gespielt wurden, zählen nicht. Dauerhafte Karten davon kehren ins Deck zurück und sind im Wiedereinstieg wieder spielbar; verbrauchte Karten bleiben verbraucht (`kartenFuerWiedereinstieg`).
+- Kopie für Kopie (seit 6.12.2026): Jede nach dem Kipppunkt gespielte Verbrauchskarte fällt aus dem Deck; vorher lag sie nach dem Wiedereinstieg wieder spielbar im Deck, obwohl sie schon aus dem Besitz abgezogen war. Eine vom Refresh erneuerte Kopie (R24a) kostete nichts und kehrt zurück.
+- Refresh (R24a): Lag er vor dem Kipppunkt, gilt seine Erneuerung im Wiedereinstieg weiter; lag er danach, ist er verbraucht und die Erneuerung entfällt.
 
 ### R16 Uhr
 
@@ -334,15 +336,27 @@ Daten aus `inhalte/abenteuer/karten.json`; Wirkung als Ablauf der Kartenleiste.
 | `springervorgabe` | stark  | verbrauch | vorher    | Gegner startet ohne den Königsspringer (R26)                                                                      |
 | `zeitbonus`       | leicht | verbrauch | vorher    | +120 Sekunden Bedenkzeit, nur gegen den Zeitdruck-Spezialisten (R16)                                              |
 | `sanduhr`         | mittel | verbrauch | nachher   | Wiedereinstieg ohne Grenze bei der Nadel (R25); nur im Post-Game                                                  |
+| `refresh`         | stark  | verbrauch | während   | Alle in dieser Partie schon gespielten Karten des Decks sind noch einmal spielbar (R24a)                          |
 
 ### R24 Spielen von Karten
 
-- Deck: höchstens `DECKGROESSE` = 3 Karten, jede Sorte einmal, höchstens eine Vorgabe. Gewählt vor der Partie im Dialog vor dem Brett.
-- Jede Karte einmal je Partie. Dauerhafte Karten bleiben im Besitz, Verbrauchskarten werden beim Spielen abgezogen (sofort im Spielstand, `04_Architektur.md`, Abschnitt 3, Schritt 4).
+- Deck (Wunsch des Autors, 6.12.2026): höchstens `DECKGROESSE` = 5 Karten für jeden (vorher 3, mit der Kartentasche 4; die Kartentasche entfällt). Eine Verbrauchskarte für die Partie („während“) darf bis zu `HOECHSTKOPIEN` = 3-mal hinein, so oft der Leser sie besitzt; dauerhafte Karten und Karten vor der Partie (Farbwahl, Vorgaben, Schmeichelei) je Sorte einmal, weil sie ohnehin die ganze Partie oder nur zu Beginn wirken. Höchstens eine Vorgabe, höchstens ein Refresh (R24a). Gewählt vor der Partie im Dialog vor dem Brett. Im Spielstand ist das Deck eine Liste mit Wiederholung.
+- Jede Karte (jede Kopie) einmal je Partie; jede gespielte Kopie zählt für die Nadel wie eine eigene Karte (R17). Dauerhafte Karten bleiben im Besitz, Verbrauchskarten werden beim Spielen abgezogen (sofort im Spielstand, `04_Architektur.md`, Abschnitt 3, Schritt 4).
 - Karten „während“: nur wenn der Leser am Zug ist, die Partie läuft und die Engine nicht denkt (`engineDenkt`); höchstens eine Karte je eigenem Zug.
 - `zweiteChance` erst ab dem ersten eigenen Zug, nicht nach Partieende.
 - Karten „vorher“: werden beim Start angewandt und tragen Halbzug 0 im `Kartenspiel`.
 - `zeitbonus` und Vorgaben nur in ganzen Partien aus der Grundstellung.
+
+### R24a Refresh (Wunsch des Autors, 6.12.2026)
+
+- Verbrauchskarte, Stufe stark, „während“, Kennung `refresh`, im Spiel „Refresh“ (deutsch und englisch). Belegt einen Platz im Deck, höchstens einmal im Deck und damit einmal je Partie.
+- Spielbar wie jede Karte „während“ (R24) und erst, wenn in dieser Partie schon eine andere Karte des Decks gespielt ist; sonst grau mit „Spiel erst eine andere Karte.“
+- Wirkung: Jede in dieser Partie schon gespielte Karte des Decks kommt noch einmal ins Deck und ist wieder spielbar, Kopie für Kopie: Verbrauchskarten und dauerhafte Karten für die Partie (Wortlaut des Autors: „erneuert die schon gespielten Karten“). Nicht zurück kommen der Refresh selbst, Karten vor der Partie (sie wirken nur zu Beginn) und freie Karten der Begegnung (R29).
+- Besitz: Der Refresh gibt nichts in den Besitz zurück. Erneuerte Kopien sind nur in dieser Partie spielbar und werden beim zweiten Spielen nicht noch einmal abgezogen (`Kartenspiel.erneuert`). Grund: Gäbe er den Besitz zurück, wäre er eine Münzmaschine (drei Flüstern zurück wären 120 Münzen wert) und sein Wert hinge am Preis der anderen Karten statt an der Partie.
+- Nadel: Der Refresh zählt als starke Karte (Bronze, R17); jede erneut gespielte Kopie zählt wie eine eigene Karte.
+- Preis 250 Münzen (Startwert), im Antiquariat Desert Springs (Ende Akt 3) und in der Raststätte Crossroads (Akt 4). Grund: teurer als jede andere Karte (Läufervorgabe 200), aber für den sparsamen Spieler nach dem Abspann (über 500 Münzen) und für den normalen in Akt 4 erreichbar; vor Akt 3 gibt es keine starke Karte im Laden.
+- Code: `regeln/karten.ts` (`erneuerbare`, `mitGespielterKarte`), `oberwelt/auftraege.ts` (`kartenFuerWiedereinstieg`), Feld `Partiekarten.erneuert`.
+- Balance (6.12.2026): Die Clubchef-Abstände (R4) bleiben. Messlauf `kartenwert.messung.ts`: Punkte des Lesers ohne Karte / mit 3 / mit 6 Rücknahmen grober Fehler: Club 1 bei E 800 62 / 83 / 76 %, Club 4 bei E 800 42 / 61 / 41 %, Club 4 bei E 1200 46 / 35 / 55 % (je 22 bis 24 Partien). Mehr als drei Rücknahmen bringen nichts Messbares.
 
 ### R25 Sanduhr
 
@@ -372,6 +386,7 @@ Daten aus `inhalte/abenteuer/karten.json`; Wirkung als Ablauf der Kartenleiste.
 | Alle Nebenquests einer Stadt erledigt                    | `springervorgabe`                      | 1      |
 | Pinewood-Camp-Aufgaben (Staffel 2)                       | `zeitbonus`                            | 2      |
 | Post-Game: erste Goldnadel je Club im zweiten Durchlauf  | `sanduhr`                              | 1      |
+| Kauf: Antiquariat Desert Springs, Raststätte Crossroads  | `refresh` (250 Münzen)                 | 1      |
 
 - Dauerhafte Karten kommen nur einmal; ein zweiter Erhalt gibt stattdessen eine `zweiteChance`.
 - Höchstbestand je Verbrauchskarte 9 (Startwert); darüber sagt Ambrose „Deine Tasche ist voll“ und die Karte verfällt.

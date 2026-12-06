@@ -14450,8 +14450,8 @@
      "id": 30,
      "name": "rentner",
      "type": "statist",
-     "x": 512,
-     "y": 672,
+     "x": 880,
+     "y": 720,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -14460,12 +14460,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "32,42"
+       "value": "55,45"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "32,42"
+       "value": "55,45"
       },
       {
        "name": "tun",
@@ -14490,7 +14490,7 @@
       {
        "name": "sitzt",
        "type": "string",
-       "value": "unten"
+       "value": "rechts"
       }
      ]
     },
@@ -17761,7 +17761,7 @@
      "id": 167,
      "name": "pd6Leiter",
      "type": "moebel",
-     "x": 112,
+     "x": 118,
      "y": 352,
      "width": 16,
      "height": 48,
@@ -18924,7 +18924,7 @@
     },
     {
      "id": 217,
-     "name": "cc5StegPfaehle",
+     "name": "pdStegPfaehle",
      "type": "moebel",
      "x": 896,
      "y": 400,
@@ -19108,39 +19108,24 @@
     },
     {
      "id": 225,
-     "name": "bqParkbank",
+     "name": "pdBankKai",
      "type": "moebel",
-     "x": 500,
-     "y": 672,
-     "width": 24,
-     "height": 24,
+     "x": 880,
+     "y": 704,
+     "width": 16,
+     "height": 48,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 688
+       "value": 744
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "../##"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "......../......../......../......../######../##..##../......../........"
       }
      ]
     },

@@ -746,7 +746,8 @@
     },
     {
       "moebel": "pd6Leiter",
-      "feld": [7, 22]
+      "feld": [7, 22],
+      "versatz": [6, 0]
     },
     {
       "moebel": "pd6Leiter",
@@ -963,7 +964,7 @@
       "feld": [55, 26]
     },
     {
-      "moebel": "cc5StegPfaehle",
+      "moebel": "pdStegPfaehle",
       "feld": [56, 25],
       "bauteil_ok": true
     },
@@ -992,10 +993,8 @@
       "feld": [53, 41]
     },
     {
-      "moebel": "bqParkbank",
-      "feld": [31, 42],
-      "versatz": [4, 0],
-      "massstab": 0.75
+      "moebel": "pdBankKai",
+      "feld": [55, 44]
     },
     {
       "moebel": "iw8Andreaskreuz",
@@ -1256,15 +1255,15 @@
     {
       "name": "rentner",
       "typ": "statist",
-      "feld": [32, 42],
+      "feld": [55, 45],
       "eigenschaften": {
-        "von": "32,42",
-        "bis": "32,42",
+        "von": "55,45",
+        "bis": "55,45",
         "tun": "sitzt im Mantel am Uferweg und schaut aufs Wasser",
         "wann": "tag",
         "zeigt": "operPartie",
         "sagt": "statist.portDelacroix.aussen.rentner",
-        "sitzt": "unten"
+        "sitzt": "rechts"
       }
     },
     {

@@ -9212,4 +9212,10 @@ Zusammengelegt in Teil 1 (je Punkt: Nummer, Kurztitel, wohin):
   ändern, Regel 9).
 - **Wie:** Liste und Beschreibungen aus einem Skript; Gemini zeichnet je Person ein Bild mit vier fertigen
   Bot-Porträts als Stilvorlage, Claude prüft jedes Bild, stellt frei und tastet auf das 128er-Raster ab (Regel 7a).
+- **Dreiviertelansicht (Wunsch des Autors, 6.12.2026 nachmittags):** Bots und Sammlung leicht gedreht, etwa 25
+  Grad zur rechten Bildseite, die Augen zum Betrachter, wie die Bots bei chess.com. Ein gedrehtes Gesicht hat mehr
+  Form und Haltung als ein frontales Passbild und wirkt wie ein Gegenüber am Brett; alle zur selben Seite, damit die
+  Listen ruhig bleiben. Gemini zeichnete die frontalen Bilder gedreht nach (Stapel), Person und Ausdruck bleiben.
+  **Im Spiel bleiben die Porträts frontal** (Autor und Spiel-Chat einig): Die Blätter sind 64 × 64 Pixel mit sechs
+  Ausdrücken je Figur, dort trägt das frontale Gesicht die Gefühle im Dialog.
 - **Offen, als Idee:** Bot-Porträts als Belohnung nach einem Sieg gegen den Bot freischalten.

@@ -20,7 +20,14 @@ describe("profilAus", () => {
     expect(profilAus({ bild: { art: "bau", merkmale: { haar: "long" }, svg } }).bild).toBeNull();
   });
 
-  it("verwirft Fremdes: Kennung eines Bots, kaputte Werte", () => {
+  it("nimmt das Porträt eines Bots (Belohnung für einen Sieg), Kennung wie in der Gegnerliste", () => {
+    expect(profilAus({ bild: { art: "wahl", kennung: "ella" } }).bild).toEqual({
+      art: "wahl",
+      kennung: "ella",
+    });
+  });
+
+  it("verwirft Fremdes: unbekannte Kennung, kaputte Werte", () => {
     expect(profilAus({ bild: { art: "wahl", kennung: "lotta" } }).bild).toBeNull();
     expect(profilAus({ bild: { art: "wahl", kennung: "bild-121" } }).bild).toBeNull();
     expect(profilAus("kaputt")).toEqual(LEERES_PROFIL);
@@ -39,6 +46,12 @@ describe("bildadresse", () => {
   it("Datei der Porträtsammlung", () => {
     expect(bildadresse({ art: "wahl", kennung: "bild-007" }, "/app/")).toBe(
       "/app/gegner/sammlung/bild-007.png",
+    );
+  });
+
+  it("Porträt eines Bots", () => {
+    expect(bildadresse({ art: "wahl", kennung: "ella" }, "/app/")).toBe(
+      "/app/gegner/bots/ella.png",
     );
   });
 });

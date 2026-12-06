@@ -90,7 +90,8 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       „Weiterspielen“ oben als goldener Knopf und „Zurück zur App“ ganz unten (getauscht, dein
       Wunsch). Im englischen Spiel heißen die kleinen Bretter im Gespräch jetzt „Example: Fork“
       statt „Gabel“, und „Im Buch nachlesen“ öffnet den englischen Glossareintrag (vorher nur die
-      Abbildung). Zum Ansehen: Sprache Englisch, im Park mit Lily sprechen, die die Gabel zeigt.
+      Abbildung). Zum Ansehen: Sprache Englisch, in Maple Falls draußen mit Lily sprechen, sie zeigt
+      die Gabel.
       **Antwort:** „N2991 ok“ oder was stört.
 - [ ] N2988. **Nach dem Abspann, Abenteuer 6 und 7 (0.3.127):** Im Poststapel
       bei Mama liegen jetzt zusätzlich eine Karte von Tamsin (Eli traut sich nicht zu schreiben,

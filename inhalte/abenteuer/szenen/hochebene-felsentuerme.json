@@ -158,11 +158,13 @@
     },
     {
       "moebel": "tier12SchimmelGrast",
-      "feld": [66, 15]
+      "feld": [66, 16],
+      "massstab": 0.7
     },
     {
       "moebel": "tier12PferdGrast",
-      "feld": [60, 17]
+      "feld": [60, 18],
+      "massstab": 0.7
     },
     {
       "moebel": "hb9ZaunTopLeft",

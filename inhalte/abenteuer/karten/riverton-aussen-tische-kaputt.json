@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 304,
+ "nextobjectid": 300,
  "layers": [
   {
    "id": 1,
@@ -18591,118 +18591,6 @@
     },
     {
      "id": 275,
-     "name": "rv9PfuetzeGross",
-     "type": "moebel",
-     "x": 512,
-     "y": 320,
-     "width": 48,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      },
-      {
-       "name": "deckkraft",
-       "type": "int",
-       "value": 50
-      }
-     ]
-    },
-    {
-     "id": 276,
-     "name": "rv9PfuetzeKlein",
-     "type": "moebel",
-     "x": 416,
-     "y": 320,
-     "width": 32,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      },
-      {
-       "name": "deckkraft",
-       "type": "int",
-       "value": 50
-      }
-     ]
-    },
-    {
-     "id": 277,
-     "name": "rv9PfuetzeKlein",
-     "type": "moebel",
-     "x": 720,
-     "y": 336,
-     "width": 32,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      },
-      {
-       "name": "deckkraft",
-       "type": "int",
-       "value": 50
-      }
-     ]
-    },
-    {
-     "id": 278,
-     "name": "rv9PfuetzeKlein",
-     "type": "moebel",
-     "x": 64,
-     "y": 592,
-     "width": 32,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      },
-      {
-       "name": "deckkraft",
-       "type": "int",
-       "value": 50
-      }
-     ]
-    },
-    {
-     "id": 279,
      "name": "cc27SchuppenRot",
      "type": "moebel",
      "x": 1072,
@@ -18725,7 +18613,7 @@
      ]
     },
     {
-     "id": 280,
+     "id": 276,
      "name": "rv14Pegelhaus",
      "type": "moebel",
      "x": 1088,
@@ -18748,7 +18636,7 @@
      ]
     },
     {
-     "id": 281,
+     "id": 277,
      "name": "rv14Bruecke",
      "type": "moebel",
      "x": 800,
@@ -18771,7 +18659,7 @@
      ]
     },
     {
-     "id": 282,
+     "id": 278,
      "name": "cc5Poller",
      "type": "moebel",
      "x": 816,
@@ -18794,7 +18682,7 @@
      ]
     },
     {
-     "id": 283,
+     "id": 279,
      "name": "cc5Poller",
      "type": "moebel",
      "x": 848,
@@ -18817,7 +18705,7 @@
      ]
     },
     {
-     "id": 284,
+     "id": 280,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 0,
@@ -18840,7 +18728,7 @@
      ]
     },
     {
-     "id": 285,
+     "id": 281,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 1136,
@@ -18863,7 +18751,7 @@
      ]
     },
     {
-     "id": 286,
+     "id": 282,
      "name": "rv14Fahrradschuppen",
      "type": "moebel",
      "x": 240,
@@ -18886,7 +18774,7 @@
      ]
     },
     {
-     "id": 287,
+     "id": 283,
      "name": "ri8Klapphocker",
      "type": "moebel",
      "x": 192,
@@ -18909,7 +18797,7 @@
      ]
     },
     {
-     "id": 288,
+     "id": 284,
      "name": "cc11BankHintenGruen",
      "type": "moebel",
      "x": 327,
@@ -18947,7 +18835,7 @@
      ]
     },
     {
-     "id": 289,
+     "id": 285,
      "name": "rv27Stationsschild",
      "type": "moebel",
      "x": 320,
@@ -18970,7 +18858,7 @@
      ]
     },
     {
-     "id": 290,
+     "id": 286,
      "name": "cc11BankHintenGruen",
      "type": "moebel",
      "x": 791,
@@ -19008,7 +18896,7 @@
      ]
     },
     {
-     "id": 291,
+     "id": 287,
      "name": "rv27Stationsschild",
      "type": "moebel",
      "x": 768,
@@ -19031,7 +18919,7 @@
      ]
     },
     {
-     "id": 292,
+     "id": 288,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 148,
@@ -19054,7 +18942,7 @@
      ]
     },
     {
-     "id": 293,
+     "id": 289,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 204,
@@ -19077,7 +18965,7 @@
      ]
     },
     {
-     "id": 294,
+     "id": 290,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 200,
@@ -19100,7 +18988,7 @@
      ]
     },
     {
-     "id": 295,
+     "id": 291,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 146,
@@ -19123,7 +19011,7 @@
      ]
     },
     {
-     "id": 296,
+     "id": 292,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 176,
@@ -19146,7 +19034,7 @@
      ]
     },
     {
-     "id": 297,
+     "id": 293,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 665,
@@ -19169,7 +19057,7 @@
      ]
     },
     {
-     "id": 298,
+     "id": 294,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 739,
@@ -19192,7 +19080,7 @@
      ]
     },
     {
-     "id": 299,
+     "id": 295,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 745,
@@ -19215,7 +19103,7 @@
      ]
     },
     {
-     "id": 300,
+     "id": 296,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 707,
@@ -19238,7 +19126,7 @@
      ]
     },
     {
-     "id": 301,
+     "id": 297,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 146,
@@ -19261,7 +19149,7 @@
      ]
     },
     {
-     "id": 302,
+     "id": 298,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 184,
@@ -19284,7 +19172,7 @@
      ]
     },
     {
-     "id": 303,
+     "id": 299,
      "name": "mf4Busch",
      "type": "moebel",
      "x": 208,

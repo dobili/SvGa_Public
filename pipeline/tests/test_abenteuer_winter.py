@@ -92,11 +92,36 @@ def test_kahler_baum_wie_in_der_app():
     assert _pruefsumme(kahl(*_probebaum((200, 90, 40)))) == 227397915  # Herbstbaum
 
 
+def test_kahler_baum_auf_hellem_belag_mit_halbem_schleier():
+    """Durchsicht Glasbrücke 6.12.2026: Auf hellen Platten las sich der Schleier als grauer Fleck;
+    mit ``boden_hell`` ist er halb so stark, sonst gleich (Prüfsumme wie in jahreszeitfarben.test.ts)."""
+    from pipeline.abenteuer.kahlbaum import SCHLEIER_ALPHA, SCHLEIER_ALPHA_HELL, kahl
+
+    breite, hoehe, pixel = _probebaum()
+    normal, hell = kahl(breite, hoehe, pixel), kahl(breite, hoehe, pixel, hell=True)
+    assert _pruefsumme(hell) == 223189155
+    schleier = [i for i, p in enumerate(normal) if p[3] == SCHLEIER_ALPHA]
+    assert schleier and all(hell[i][3] == SCHLEIER_ALPHA_HELL == SCHLEIER_ALPHA // 2 for i in schleier)
+    assert all(a == b for i, (a, b) in enumerate(zip(normal, hell, strict=True)) if i not in set(schleier))
+
+
 def test_dachschnee_wie_in_der_app():
     from pipeline.abenteuer.winter import dachschnee
 
     breite, hoehe, pixel = _probebaum((180, 60, 50))
     assert _pruefsumme(dachschnee(breite, hoehe, pixel)) == 495197706
+
+
+def test_giebeldach_mit_stuetzstellen_wie_in_der_app():
+    # Durchsicht Riverton 6.12.2026: Auf dunklen Giebel- und Blechdächern blieben im Winter nur weiße
+    # Streifen. ``dach`` als Liste: Ende der Haube je Spalte linear zwischen den Stützstellen.
+    from pipeline.abenteuer.winter import dachende, dachschnee
+
+    assert [dachende([44, 28, 44], 48, x) for x in (0, 23, 24, 47)] == [44, 28, 28, 44]
+    assert dachende([68, 89, 90, 89, 68], 128, 32) == 89
+    assert dachende(7, 48, 30) == 7
+    breite, hoehe, pixel = _probebaum((180, 60, 50))
+    assert _pruefsumme(dachschnee(breite, hoehe, pixel, [20, 6, 20])) == 574946948
 
 
 def test_sorte_und_jahreszeit():
@@ -164,3 +189,52 @@ def test_dach_begrenzt_die_schneehaube():
     assert ohne[5 * breite] != ohne[9 * breite]  # bis 60 % der Höhe Schnee
     assert mit[2 * breite] == ohne[2 * breite]  # das Dach bleibt verschneit
     assert mit[5 * breite] == mit[9 * breite]  # darunter keine Haube mehr
+
+
+# Helle Beläge, auf denen dunkle Zweigpunkte als Fleck auffallen (Durchsicht 6.12.2026).
+HELLE_BELAEGE = {"platten", "stein", "pflaster", "pflasterWeich", "pflasterNass", "sand", "sandSee", "strand"}
+
+
+def test_laubbaeume_auf_hellem_belag_tragen_boden_hell():
+    """Jeder Laubbaum, der in einer Karte mit Winter ohne Schnee meist auf hellem Belag steht (Fuß
+    in der untersten Bildreihe), hat im Katalog ``boden_hell``: sonst zeigt die App den vollen
+    Schleier als grauen Fleck (wsgBeetBaum in den Beeten der Glasbrücke, sb5Baum in Silicon Bay)."""
+    import json
+    from collections import Counter
+
+    from pipeline.abenteuer.moebelliste import lade_moebel
+    from pipeline.abenteuer.winter import jahreszeit, sorte
+
+    katalog, standorte = lade_moebel(), {}
+    from pipeline.abenteuer.kartenbau import INHALTE
+
+    for pfad in sorted((INHALTE / "szenen").glob("*.json")):
+        szene = json.loads(pfad.read_text(encoding="utf-8"))
+        if jahreszeit(szene) != "winter_mild":
+            continue
+        arten, raster = {".": szene.get("boden", "gras"), **szene.get("boeden", {})}, szene["raster"]
+        for o in szene.get("objekte", []):
+            angabe = katalog.get(o.get("moebel"))
+            if not angabe or "feld" not in o or sorte(o["moebel"], angabe.get("art")) != "laubbaum":
+                continue
+            x, y = o["feld"]
+            fuss = min(len(raster) - 1, y + angabe["hoehe"] // 16 - 1)
+            boden = arten.get(raster[fuss][x], "") if 0 <= x < len(raster[fuss]) else ""
+            standorte.setdefault(o["moebel"], Counter())[boden in HELLE_BELAEGE] += 1
+    fehlt = [n for n, z in standorte.items() if z[True] > z[False] and not katalog[n].get("boden_hell")]
+    assert not fehlt
+
+
+def test_keine_pfuetzen_und_blumen_in_winterszenen():
+    """Dauertest: Keine Szene hat Blumen im Winter oder offene Pfützen im Schnee (winterbefunde;
+    Durchsicht Riverton 6.12.2026, Pfützen auf Vorplatz und Promenade im Zustand „tische-kaputt“)."""
+    import json
+
+    from pipeline.abenteuer.kartenbau import INHALTE
+
+    befunde = []
+    for pfad in sorted((INHALTE / "szenen").rglob("*.json")):
+        befunde += [f"{pfad.name}: {b}" for b in winterbefunde(json.loads(pfad.read_text(encoding="utf-8")))]
+    assert befunde == []
+    assert winterbefunde({"jahreszeit": "winter", "objekte": [{"moebel": "rv9PfuetzeKlein"}]})
+    assert not winterbefunde({"jahreszeit": "winter_mild", "objekte": [{"moebel": "pdPfuetze1"}]})

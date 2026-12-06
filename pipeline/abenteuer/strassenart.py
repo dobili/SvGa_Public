@@ -11,13 +11,15 @@ Runde 11, KARTENREGELN 10.73):
 - **Stadtstraße:** Boden ``asphalt`` mit ``markierung`` (strasse.py) und Gehweg aus Pflaster.
 
 Der **Übergang** zwischen zwei Arten liegt auf einer Karte und ist sichtbar: Wo zwei Straßenbeläge
-längs aneinanderstoßen, bricht der festere Belag unregelmäßig ab (ausgefranste Kante mit dunkler
-Bruchlinie), statt mit einem geraden Schnitt zu enden. Stadtasphalt an Landstraße verblasst
+längs aneinanderstoßen, greift der weichere Belag in Fransen in den festeren (Büschel mit dunkler
+Kontur), statt mit einem geraden Schnitt zu enden. Stadtasphalt an Landstraße verblasst
 stattdessen über zwei Felder (stadtende.py).
 
 Rolle im Gesamtbild: ``strasse.markiere`` ruft ``landstrassen`` und ``belagwechsel`` nach den Säumen
 auf; beide lesen ``gezeichnet`` aus ``kartenbild.hintergrund`` (Feld → Bodenart).
 """
+
+from pipeline.abenteuer.saum import fransenkante
 
 K = 16
 LANDSTRASSE = "landstrasse"
@@ -27,9 +29,8 @@ RANG = {"erde": 0, "erdeRot": 0, "schotter": 1, LANDSTRASSE: 2, "asphalt": 3}
 BLEICHE, GRAU = 0.35, (150, 142, 132)
 # Fahrspuren: Lage quer zur Fahrbahn (Anteil der Breite), halbe Breite in Pixeln, Abdunklung.
 SPUREN, SPUR_HALB, SPUR_DUNKEL = (0.3, 0.7), 2, 0.86
-# Belagwechsel: so tief (in Pixeln) bricht der festere Belag höchstens aus.
-BRUCH_TIEFE = 6
-BRUCH_FARBE = (58, 54, 58, 255)
+# Belagwechsel: so tief (in Pixeln) greift der weichere Belag in Büscheln herein (kleinste, größte).
+BRUCH_TIEFEN = (2, 6)
 RICHTUNGEN = ((0, -1), (0, 1), (-1, 0), (1, 0))
 
 
@@ -79,8 +80,10 @@ def landstrassen(bild, gezeichnet: dict) -> int:
 def belagwechsel(bild, gezeichnet: dict) -> int:
     """Zeichnet jeden Wechsel zwischen zwei Straßenbelägen als Bruchkante; gibt die Zahl zurück.
 
-    An der Kante zwischen zwei Belägen aus ``RANG`` greift der weichere Belag unregelmäßig bis zu
-    sechs Pixel in den festeren, davor liegt eine dunkle Bruchlinie. Beispiel: Stadtstraße
+    An der Kante zwischen zwei Belägen aus ``RANG`` greift der weichere Belag in Fransen bis zu
+    sechs Pixel in den festeren, jedes Büschel mit dunkler Kontur (saum.fransenkante). Früher
+    Zähne von 2 Pixeln mit durchgehender Bruchlinie: In Spielgröße lasen sie sich als Zinnen
+    (Durchsicht 6.12.2026, Weidetor und Feldweg an der Landstraße). Beispiel: Stadtstraße
     („asphalt“) geht am Ortsrand in die Landstraße über → der Asphalt endet ausgefranst.
     Sonderfall: Gleicher Rang (Erde neben roter Erde) bleibt ohne Bruch; Asphalt neben Landstraße
     auch: Dort blendet stadtende.py den Stadtasphalt über zwei Felder aus (die Bruchlinie stand als
@@ -95,18 +98,5 @@ def belagwechsel(bild, gezeichnet: dict) -> int:
             if {art, nachbar} == {"asphalt", LANDSTRASSE}:
                 continue
             wechsel += 1
-            for laengs in range(K):
-                welt = ((x if dy else y) * K + laengs) // 2
-                tiefe = 1 + _zufall(welt, (y if dy else x) * 31 + dx + 2 * dy) % BRUCH_TIEFE
-                for t in range(tiefe + 1):
-                    hier = _pixel(x, y, dx, dy, t, laengs)
-                    dort = _pixel(x + dx, y + dy, -dx, -dy, t % K, laengs)
-                    px[hier] = BRUCH_FARBE if t == tiefe else px[dort]
+            fransenkante(px, x, y, dx, dy, BRUCH_TIEFEN, salz=31)
     return wechsel
-
-
-def _pixel(x: int, y: int, dx: int, dy: int, tiefe: int, laengs: int) -> tuple[int, int]:
-    """Pixel im Feld (x, y): ``tiefe`` Pixel von der Kante in Richtung (dx, dy) nach innen."""
-    if dx:
-        return (x * K + (K - 1 - tiefe if dx > 0 else tiefe), y * K + laengs)
-    return (x * K + laengs, y * K + (K - 1 - tiefe if dy > 0 else tiefe))

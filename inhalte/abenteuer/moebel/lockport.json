@@ -966,6 +966,7 @@
       "hoehe": 72,
       "kollision": true,
       "art": "haus",
+      "dach": [44, 28, 44],
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "rustikal",

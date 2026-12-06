@@ -15,7 +15,7 @@ import type Phaser from "phaser";
 import { kahl } from "./kahlbaum";
 import type { Teilchenart } from "./teilchen";
 import { toeneWasserDaten, wassertonDer } from "./wasserpalette";
-import { dachschnee, faerbeMoebelDaten, hls, laub, winterlaub } from "./winter";
+import { type Dachangabe, dachschnee, faerbeMoebelDaten, hls, laub, winterlaub } from "./winter";
 
 /** Die Jahreszeiten einer Karte (ohne Eigenschaft: wie die Bilder der Pakete). */
 export type Jahreszeit = "winter" | "winter_mild";
@@ -72,7 +72,8 @@ function jedesPixel(
 
 /**
  * Ein Möbelbild (RGBA, an Ort und Stelle) für die Jahreszeit nach seiner Sorte; wie `faerbe` in
- * winter.py. Beispiel: Laubbaum im Winter ohne Schnee → kahl, sein Schatten am Boden fahl.
+ * winter.py. Beispiel: Laubbaum im Winter ohne Schnee → kahl, sein Schatten am Boden fahl; `hell`
+ * (Katalogfeld `boden_hell`) gibt ihm den halben Schleier.
  */
 export function faerbeDaten(
   sorte_: Sorte,
@@ -80,7 +81,8 @@ export function faerbeDaten(
   d: Uint8ClampedArray,
   breite: number,
   hoehe: number,
-  dach?: number,
+  dach?: Dachangabe,
+  hell = false,
 ): void {
   if (zeit === "winter") {
     if (sorte_ === "haus") dachschnee(d, breite, hoehe, dach);
@@ -88,7 +90,7 @@ export function faerbeDaten(
     return;
   }
   if (sorte_ === "laubbaum") {
-    kahl(d, breite, hoehe);
+    kahl(d, breite, hoehe, hell);
     jedesPixel(d, fahlfarbe);
   } else if (sorte_ === "pflanze") {
     jedesPixel(d, fahlfarbe);
@@ -110,7 +112,9 @@ export interface Texturteil {
   readonly rahmen: readonly [number, number, number, number] | null;
   readonly sorte: Sorte;
   /** Katalogfeld `dach` in Zeilen der Textur (winter.ts, dachschnee); fehlt meist. */
-  readonly dach?: number;
+  readonly dach?: Dachangabe;
+  /** Katalogfeld `boden_hell`: kahler Baum auf hellem Belag, halber Schleier (kahlbaum.ts). */
+  readonly hell?: boolean;
 }
 
 /** Die Teilchen der Karte: Schnee im Winter mit Schnee, sonst die eigenen (T8) oder keine. */
@@ -151,7 +155,7 @@ export function faerbeJahreszeitlich(
     for (const teil of liste) {
       const [x, y, breite, hoehe] = teil.rahmen ?? [0, 0, leinwand.width, leinwand.height];
       const bild = malen.getImageData(x, y, breite, hoehe);
-      if (zeit) faerbeDaten(teil.sorte, zeit, bild.data, breite, hoehe, teil.dach);
+      if (zeit) faerbeDaten(teil.sorte, zeit, bild.data, breite, hoehe, teil.dach, teil.hell);
       toeneWasserDaten(bild.data, wasserton, zeit === "winter");
       malen.putImageData(bild, x, y);
     }

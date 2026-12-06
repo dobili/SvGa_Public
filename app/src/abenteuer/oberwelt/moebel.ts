@@ -24,6 +24,7 @@ import { liesPaketJson, paketdateiAlsAdresse } from "../paket/paketlader";
 import { feinsperrenAus, feinsperrRechtecke, moebelRechtecke, type Rechteck } from "./feinsperren";
 import { moebellage } from "./moebellage";
 import type { Moebelform } from "./moebelform";
+import type { Dachangabe } from "./winter";
 
 /** Eine Angabe aus daten/moebel.json im Paket. */
 export interface Moebelangabe {
@@ -55,7 +56,9 @@ export interface Moebelangabe {
   /** Art im Katalog („stuhl“, „bank“, …); Sitzmöbel erkennt sitzplatz.ts daran. */
   readonly art?: string;
   /** Schnee im Winter höchstens bis zu dieser Bildzeile in Spielpixeln (winter.ts, dachschnee). */
-  readonly dach?: number;
+  readonly dach?: Dachangabe;
+  /** Laubbaum auf hellem Belag (Beet in Platten): im Winter ohne Schnee halber Schleier (kahlbaum.ts). */
+  readonly boden_hell?: boolean;
   /** Lichtquelle im Dunkeln (lichtquellen.ts): true markiert, false nimmt aus (ausgeschaltete Lampe). */
   readonly leuchtet?: boolean;
   /** Wo im Bild das Licht sitzt, in Pixeln ab links oben (lichtquellen.ts); sonst die Mitte. */
@@ -112,6 +115,11 @@ export interface Moebel {
 }
 
 /** Bildpunkte je Spielpixel eines Möbels (moebel.json `fein`), sonst 1. */
+/** Katalogfeld `dach` von Spielpixeln in Zeilen der feinen Textur (Zahl oder jede Stützstelle). */
+function dachfein(dach: Dachangabe, fein: number): Dachangabe {
+  return typeof dach === "number" ? dach * fein : dach.map((d) => d * fein);
+}
+
 export function feinheit(angabe: { readonly fein?: number }): number {
   return typeof angabe.fein === "number" && angabe.fein > 0 ? angabe.fein : 1;
 }
@@ -240,9 +248,11 @@ export function teileJeTextur(
   for (const m of moebel) {
     const liste = karte.get(m.schluessel) ?? [];
     const rahmen = m.rahmen ?? null;
-    const dach = m.angabe.dach === undefined ? {} : { dach: m.angabe.dach * feinheit(m.angabe) };
+    const dach =
+      m.angabe.dach === undefined ? {} : { dach: dachfein(m.angabe.dach, feinheit(m.angabe)) };
+    const hell = m.angabe.boden_hell === true ? { hell: true } : {};
     if (!liste.some((t) => t.rahmen === rahmen))
-      liste.push({ rahmen, sorte: sorte(m.name, m.angabe.art), ...dach });
+      liste.push({ rahmen, sorte: sorte(m.name, m.angabe.art), ...dach, ...hell });
     karte.set(m.schluessel, liste);
   }
   return karte;

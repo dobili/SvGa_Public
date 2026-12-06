@@ -22,7 +22,15 @@ from PIL import Image
 
 from pipeline.abenteuer.bodenraster import HOLZ_BOEDEN
 from pipeline.abenteuer.kartenbau import WAND, WASSER, K, raster
-from pipeline.abenteuer.klippe import strassenzeichen, treppenfelder
+from pipeline.abenteuer.klippe import (
+    HOEHE_STANDARD,
+    REIHE_KANTE,
+    SPALTEN,
+    grasboden,
+    klippenfeld,
+    strassenzeichen,
+    treppenfelder,
+)
 from pipeline.abenteuer.randmaler import Ringe, landfarbe, maske, ringe, wasserfarbe, wegfarbe
 from pipeline.abenteuer.randzug import flaeche, randzuege
 from pipeline.abenteuer.saum import GRUEN
@@ -46,6 +54,7 @@ class Auftrag:
     offen: set[Feld] = field(default_factory=set)  # Nachbarfelder ohne Rand
     hart: set[Feld] = field(default_factory=set)  # Felder der Fläche, die Kacheln bleiben
     stirn: set[tuple[Feld, Feld]] = field(default_factory=set)  # feste Kanten (Wegende an der Tür)
+    nur_umriss: set[Feld] = field(default_factory=set)  # Land für den Umriss, wird nicht bemalt
 
     def fest(self, feld: Feld, richtung: Feld) -> bool:
         """Ob die Kante des Felds zu diesem Nachbarn bleibt, wo sie ist."""
@@ -137,7 +146,7 @@ def wegauftraege(
     Felstreppen (``felstreppen``) bleiben Kacheln, damit der Weg die Treppe nicht übermalt.
     """
     grund = szene.get("boden", "gras")
-    treppen = felstreppen(szene)
+    treppen, kronen = felstreppen(szene), grasige_kanten(szene)
     auftraege = []
     for art in sorted({a for a, _ in gezeichnet.values()}):
         angabe = boeden.get(art, {})
@@ -156,8 +165,44 @@ def wegauftraege(
         _nachbarn(
             auftrag, gezeichnet, lambda land, gegen=gegen, watt=watt: land in gegen or _watt_land(watt, land)
         )
+        _grasige_kronen(auftrag, kronen)  # nach den Nachbarn: Kronen sind dort erst offen
         auftraege.append(auftrag)
     return auftraege
+
+
+def grasige_kanten(szene: dict) -> set[Feld]:
+    """Felder der obersten Wandreihe (Kante) mit Graskrone (``klippe.klippenfeld``, Spalten „gras“).
+
+    Warum (Durchsicht Deich Silicon–Delacroix 6.12.2026, „Kronenweg zeichnet an jedem Versatz eine
+    eckige Stufe“): Ein Weg auf der Krone eines Deichs grenzt unten an die Kante, deren Kachel oben
+    Wiese zeigt. Die Randkacheln des Wegs setzen dort einen Grasrand, der weiche Rand nahm die Kante
+    dagegen als offen und malte das Feld am Versatz bis an die Kachelgrenze: ein eckiger Kasten.
+    """
+    if szene.get("kante") != "klippe":
+        return set()
+    zeilen, gras = raster(szene), grasboden(szene)
+    hoehe = int(szene.get("klippenhoehe", HOEHE_STANDARD))
+    kronen = set()
+    for y, zeile in enumerate(zeilen):
+        for x, zeichen in enumerate(zeile):
+            feld = klippenfeld(zeilen, x, y, gras, hoehe) if zeichen == WAND else None
+            if feld and feld[1] == REIHE_KANTE and feld[0] in SPALTEN["gras"]:
+                kronen.add((x, y))
+    return kronen
+
+
+def _grasige_kronen(auftrag: Auftrag, kronen: set[Feld]) -> None:
+    """Graskronen unter dem Weg (``grasige_kanten``) zählen für den Umriss als Wiese: Der Weg endet
+    dort mit Grasrand wie seine Randkacheln. Die Kante selbst wird nicht bemalt (``nur_umriss``)."""
+    for x, y in [f for f in auftrag.offen if f in kronen]:
+        if (
+            (x, y - 1) in auftrag.felder
+            or (x - 1, y - 1) in auftrag.felder
+            or (x + 1, y - 1) in auftrag.felder
+        ):
+            auftrag.offen.discard((x, y))
+            auftrag.land[(x, y)] = "gras"
+            auftrag.nur_umriss.add((x, y))
 
 
 def _watt_land(watt: bool, land: str) -> bool:
@@ -231,6 +276,7 @@ def male(bild: Image.Image, auftrag: Auftrag, kachel_aus: Callable[[str], Image.
         return lager[art]
 
     am_rand = {n for f in frei for dx, dy in ACHT if (n := (f[0] + dx, f[1] + dy)) in auftrag.land}
+    am_rand -= auftrag.nur_umriss
     px = bild.load()
     for feld in sorted(frei) + sorted(am_rand):
         _male_feld(px, r, auftrag, feld, kacheln)

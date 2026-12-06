@@ -20,6 +20,7 @@ from typing import NamedTuple
 
 from PIL import Image
 
+from pipeline.abenteuer import felsfuss
 from pipeline.abenteuer.kartenbau import INHALTE, K, lade
 from pipeline.abenteuer.klippe import (
     GEZEICHNETE_ERSATZBOEGEN,
@@ -52,7 +53,7 @@ HANG, STRICH, KAMM, HANGFUSS, HANGRAND = 0.84, 0.68, 1.1, 0.78, 0.55
 HANGFUSS_AB = 10
 # Halme auf dem Hang: Anfang je Strich (drei Pixel schräg nach unten), fest für jede Kachel.
 HALME = ((2, 2), (10, 0), (6, 6), (13, 8), (3, 11), (9, 13))
-# Trittstufen: Höhe einer Stufe in Pixeln; Böschung: so viele Pixel Hang bleiben seitlich stehen.
+# Trittstufen: Höhe einer Stufe in Pixeln; Böschung: so viele Pixel Hang stehen an den Außenseiten.
 STUFE, STUFENRAND = 4, 2
 
 
@@ -187,17 +188,60 @@ def _wandkachel(
 
 
 def _treppenkachel(art: str, wiese: Farbe) -> Image.Image:
-    """Trittstufen aus Stein; in der Böschung bleibt links und rechts ein Streifen Hang stehen."""
+    """Trittstufen aus Stein über die ganze Kachelbreite, ohne Wangen.
+
+    Warum ohne Wangen (Durchsicht Port Delacroix 6.12.2026): Mit Hangstreifen und Umriss an beiden
+    Seiten jeder Kachel zerfiel eine Rampe aus zwei Feldern in einzelne Platten mit einem Grasstreifen
+    in der Mitte. Die Wangen setzt ``treppenwangen`` nur an die Außenseiten der ganzen Rampe.
+    """
     kachel = Image.new("RGBA", (K, K), UMRISS)
     px = kachel.load()
-    rand = STUFENRAND if art == "boeschung" else 0
     for y in range(K):
         for x in range(K):
-            if x < rand or x >= K - rand:
-                px[x, y] = _hangpixel(x, y, REIHE_WAND, wiese)
-            elif rand < x < K - rand - 1:
-                px[x, y] = (STEIN_HELL, STEIN, STEIN, FUGE)[y % STUFE]
+            px[x, y] = (STEIN_HELL, STEIN, STEIN, FUGE)[y % STUFE]
     return kachel
+
+
+def treppenwangen(satz: "Kachelsatz", kachel: Image.Image, links: bool, rechts: bool) -> Image.Image:
+    """Die Treppenkachel einer gezeichneten Art mit Wangen an den Außenseiten der Rampe.
+
+    Eingaben: Kachelsatz (Art „boeschung“ oder „stuetzmauer“), Treppenkachel aus dem Bogen, ob
+    links und rechts keine weitere Treppe liegt. Ausgabe: neue Kachel. In der Böschung steht außen
+    ein Streifen Hang (STUFENRAND Pixel) mit Umriss, an der Stützmauer nur der Umriss.
+    Beispiel: Deichrampe Port Delacroix (29..30, 8..10) → linkes Feld mit Wange links, rechtes mit
+    Wange rechts, dazwischen laufen die Stufen durch.
+    """
+    neu = kachel.copy()
+    px = neu.load()
+    breite = STUFENRAND if satz.art == "boeschung" else 0
+    wiese = _haeufigste(satz.bogen.crop(_rahmen((SPALTEN["gras"][1], REIHE_OBEN))))
+    for aussen, spalten in ((links, range(breite + 1)), (rechts, range(K - 1 - breite, K))):
+        if not aussen:
+            continue
+        for x in spalten:
+            for y in range(K):
+                rand = x in (breite, K - 1 - breite)
+                px[x, y] = UMRISS if rand else _hangpixel(x, y, REIHE_WAND, wiese)
+    return neu
+
+
+def zeichne_treppen(grund: Image.Image, stufen: list, satz: "Kachelsatz", ohne_gras: set) -> None:
+    """Treppen aus dem Kachelsatz in den Hintergrund; gezeichnete Arten mit Wangen nur außen.
+
+    Eingaben: Hintergrund, ``klippe.treppenfelder`` als (x, y, Kachel), Kachelsatz, Felder ohne
+    Gras darunter (dort verliert die Felstreppe ihren Grasfuß, ``felsfuss.ohne_grasfuss``).
+    Warum getrennt nach Art: Die gezeichneten Stufen (Böschung, Stützmauer) haben keinen Grasfuß;
+    ``ohne_grasfuss`` machte dort die grauen Stufen im Fußstreifen durchsichtig, und die Deichrampen
+    zerfielen in lose Platten (Durchsicht Port Delacroix 6.12.2026, Rampen 29..30 und 52..53).
+    """
+    felder = {(x, y) for x, y, _ in stufen}
+    for x, y, feld in stufen:
+        kachel = satz.kachel(feld)
+        if satz.art != "fels":
+            kachel = treppenwangen(satz, kachel, (x - 1, y) not in felder, (x + 1, y) not in felder)
+        elif (x, y) in ohne_gras:
+            kachel = felsfuss.ohne_grasfuss(kachel)
+        grund.alpha_composite(kachel, (x * K, y * K))
 
 
 def _haeufigste(kachel: Image.Image) -> Farbe:

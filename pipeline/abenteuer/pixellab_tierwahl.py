@@ -208,7 +208,16 @@ WAHL: dict[str, Wahl] = {
     ),
     "pferd": Wahl("idle", "idle", VIERBEINER + " „grasen“ mit gesenktem Kopf.", {"grasen": "grazing"}),
     "pony": Wahl("idle", "idle", VIERBEINER),
-    "bison": Wahl("idle", "idle", VIERBEINER),
+    "bison": Wahl(
+        "idle",
+        "idle",
+        VIERBEINER + " Fester Maßstab 0,5 (Großkacheln Hochebene 6.12.2026): Nach der Höhe (0,42) "
+        "wurde der Bison 20 hoch und nur 21 lang, kürzer als das Pferd (22 × 23), weil das Bild ihn "
+        "fast so hoch wie lang zeichnet; ein Bison ist aber 3 m lang (Pferd 2,2 m) und massiger. "
+        "Nach der Länge (0,61) wäre er 29 hoch, weit über der Figur. 0,5 gibt 24 × 26: etwas höher und "
+        "länger als das Pferd, Buckel knapp über dem Kopf der Figur wie in echt (1,9 m).",
+        massstab=0.5,
+    ),
     # Maschinen
     "lieferroboter": Wahl("idle", "idle", MASCHINE),
     "kehrroboter": Wahl("idle", "idle", MASCHINE),

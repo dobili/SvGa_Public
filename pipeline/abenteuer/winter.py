@@ -160,13 +160,17 @@ def _hausfarbe(r: int, g: int, b: int) -> tuple[int, int, int]:
     return winterlaub(r, g, b) if _laub(r, g, b)[0] else winterfarbe(r, g, b, wasser=False)
 
 
-def dachschnee(
-    breite: int, hoehe: int, pixel: list[tuple[int, int, int, int]], dach: int | None = None
-) -> list:
+Dach = int | list[int] | None  # Katalogfeld ``dach``: eine Zeile oder Stützstellen über die Breite
+
+
+def dachschnee(breite: int, hoehe: int, pixel: list[tuple[int, int, int, int]], dach: Dach = None) -> list:
     """Schnee auf dem Dach (Regel oben), der Rest wie ``_hausfarbe``.
     ``dach`` (Katalogfeld, in Zeilen dieses Bilds): Schnee in jeder Spalte genau bis dorthin, ohne die
     Suche nach der dunklen Linie. Warum (Großkacheln Riverton 6.12.2026): Ohne dunkle Linie unter dem
     Dach lief der Schnee über die Fassade, auf dunklen Schindeln endete er in weißen Streifen.
+    Als Liste: Stützstellen gleichmäßig von der ersten bis zur letzten Spalte, dazwischen linear
+    (``dachende``). Warum (Durchsicht Riverton 6.12.2026): Giebel und Pavillondach enden schräg, eine
+    einzige Zeile ließ dort Streifen stehen oder lief über den Giebel.
     Die Haube endet in keiner Spalte tiefer als in den Spalten bis ``DACH_GLAETTUNG`` daneben (sonst
     liefen in Spalten ohne dunkle Linie weiße Streifen übers Dach, Pavillon Riverton 30.11.2026).
     Beispiel: Spalte aus Umriss, 5 roten Ziegeln, dunkler Traufe, Wand → Umriss, 5 Schnee, Traufe, Wand."""
@@ -174,10 +178,23 @@ def dachschnee(
     hauben = [_haube(pixel, breite, hoehe, x) for x in range(breite)]
     for x, (anfang, ende) in enumerate(hauben):
         nachbarn = hauben[max(0, x - DACH_GLAETTUNG) : x + DACH_GLAETTUNG + 1]
-        ende = min([ende] + [e for a, e in nachbarn if a < e]) if dach is None else dach
+        ende = min([ende] + [e for a, e in nachbarn if a < e]) if dach is None else dachende(dach, breite, x)
         for y in range(anfang, ende):
             neu[y * breite + x] = (*_schneeton(*pixel[y * breite + x][:3]), pixel[y * breite + x][3])
     return neu
+
+
+def dachende(dach: int | list[int], breite: int, x: int) -> int:
+    """Ende der Schneehaube in Spalte ``x`` nach dem Katalogfeld ``dach`` (Zahl oder Stützstellen).
+    Beispiel Schuppen 48 Pixel breit, ``[44, 28, 44]``: Spalte 0 → 44, Spalte 23 → 28, Spalte 47 → 44.
+    Wie dachende in winter.ts (gleiche Rundung)."""
+    if isinstance(dach, int):
+        return dach
+    if len(dach) == 1 or breite <= 1:
+        return dach[0]
+    lage = x * (len(dach) - 1) / (breite - 1)
+    links = min(int(lage), len(dach) - 2)
+    return _runde(dach[links] + (dach[links + 1] - dach[links]) * (lage - links))
 
 
 def _haube(pixel: list, breite: int, hoehe: int, x: int) -> tuple[int, int]:
@@ -217,11 +234,15 @@ def sorte(name: str, art: str | None) -> str:
     return "haus" if art in ("gebaeude", "haus") else "sonst"
 
 
-def faerbe(wie: str, zeit: str, breite: int, hoehe: int, pixel: list, dach: int | None = None) -> list:
-    """Ein Möbelbild (zeilenweise RGBA) für die Jahreszeit nach seiner ``sorte``."""
+def faerbe(
+    wie: str, zeit: str, breite: int, hoehe: int, pixel: list, dach: Dach = None, hell: bool = False
+) -> list:
+    """Ein Möbelbild (zeilenweise RGBA) für die Jahreszeit nach seiner ``sorte``; ``hell``
+    (Katalogfeld ``boden_hell``): kahler Baum auf hellem Belag mit halbem Schleier (kahlbaum.py)."""
     if zeit == "winter_mild":
         if wie == "laubbaum":  # der Schatten am Boden wird fahl wie das Gras
-            return [(*fahlfarbe(*p[:3]), p[3]) if p[3] else p for p in kahl(breite, hoehe, pixel)]
+            kahler = kahl(breite, hoehe, pixel, hell)
+            return [(*fahlfarbe(*p[:3]), p[3]) if p[3] else p for p in kahler]
         if wie == "pflanze":  # Schilf, Strandgras: fahl wie das Gras
             return [(*fahlfarbe(*p[:3]), p[3]) if p[3] else p for p in pixel]
         return gedaempft(breite, hoehe, pixel) if wie == "busch" else list(pixel)
@@ -236,10 +257,11 @@ def winterliche_moebel(
     rgba = bild.convert("RGBA")
     zeit = jahreszeit(szene) if szene is not None else "winter"
     dach = (angabe or {}).get("dach")
-    zeilen = round(dach * rgba.height / angabe["hoehe"]) if dach is not None and angabe else None
+    zeilen = _umgerechnet(dach, rgba.height / angabe["hoehe"]) if dach is not None and angabe else None
     neu = Image.new("RGBA", rgba.size)
     pixel = list(rgba.getdata())
-    neu.putdata(faerbe(sorte(name, art), zeit or "winter", rgba.width, rgba.height, pixel, zeilen))
+    hell = bool((angabe or {}).get("boden_hell"))
+    neu.putdata(faerbe(sorte(name, art), zeit or "winter", rgba.width, rgba.height, pixel, zeilen, hell))
     return neu
 
 
@@ -267,6 +289,11 @@ def jahreszeit(szene: dict) -> str | None:
     return wert if wert in JAHRESZEITEN else None
 
 
+def _umgerechnet(dach: int | list[int], faktor: float) -> int | list[int]:
+    """Katalogfeld ``dach`` von Spielpixeln auf Bildzeilen (Zahl oder jede Stützstelle)."""
+    return round(dach * faktor) if isinstance(dach, int) else [round(d * faktor) for d in dach]
+
+
 def ist_winter(szene: dict) -> bool:
     """Szene mit Schnee (``"jahreszeit": "winter"``, Entscheidung 10.11.2026)."""
     return szene.get("jahreszeit") == "winter"
@@ -276,9 +303,21 @@ def ist_winter(szene: dict) -> bool:
 BLUEHT = re.compile(r"blume|pilz(?!kiosk)", re.I)
 
 
+# Pfützen sind offenes Wasser; im Schnee gehören sie weg (Durchsicht Riverton 6.12.2026, Vorplatz und
+# Promenade im Zustand „tische-kaputt“). Im Winter ohne Schnee (Süden, Regen) dürfen sie bleiben.
+PFUETZE = re.compile(r"pfuetze", re.I)
+
+
 def winterbefunde(szene: dict) -> list[str]:
-    """Blumen und Pilze in einer Winterszene (sie gehören weg); sonst nichts."""
+    """Blumen und Pilze in einer Winterszene, Pfützen in einer Szene mit Schnee (sie gehören weg)."""
     if not jahreszeit(szene):
         return []
-    namen = sorted({o["moebel"] for o in szene.get("objekte", []) if BLUEHT.search(o.get("moebel", ""))})
-    return [f"{n}: Blumen und Pilze gehören nicht in eine Winterszene" for n in namen]
+    objekte = [o.get("moebel", "") for o in szene.get("objekte", [])]
+    befunde = [
+        f"{n}: Blumen und Pilze gehören nicht in eine Winterszene"
+        for n in sorted(set(filter(BLUEHT.search, objekte)))
+    ]
+    if ist_winter(szene):
+        pfuetzen = sorted(set(filter(PFUETZE.search, objekte)))
+        befunde += [f"{n}: offene Pfütze im Schnee gehört nicht in eine Winterszene" for n in pfuetzen]
+    return befunde

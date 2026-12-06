@@ -35,6 +35,8 @@ const RANDSCHATTEN = 0.28;
 const RANDSCHATTEN_ZEILEN = 3;
 const STAMMFARBE = [92, 70, 58] as const;
 const SCHLEIER_ALPHA = 70;
+/** Auf hellem Belag halb so stark (Katalogfeld `boden_hell`; Durchsicht Glasbrücke 6.12.2026). */
+const SCHLEIER_ALPHA_HELL = Math.floor(SCHLEIER_ALPHA / 2);
 const SCHLEIER_TEILER = 13;
 const DICK_AB = 20;
 const ASTRICHTUNGEN = [-0.7, 0.7, -0.4, 0.4] as const;
@@ -188,17 +190,20 @@ function aeste(
 /**
  * Ein Laubbaum ohne Laub, an Ort und Stelle (Ablauf in kahlbaum.py). Ohne Laub (Stumpf, Pfahl)
  * bleibt das Bild. Beispiel: runde grüne Krone über braunem Stamm → Stamm mit Astwerk.
+ * `hell`: Der Baum steht auf hellem Belag (Katalogfeld `boden_hell`), der Schleier ist halb so
+ * stark; dunkle Zweigpunkte lasen sich dort als grauer Staubfleck.
  */
-export function kahl(daten: Uint8ClampedArray, breite: number, hoehe: number): void {
+export function kahl(daten: Uint8ClampedArray, breite: number, hoehe: number, hell = false): void {
   const alt = Uint8ClampedArray.from(daten);
   const k = krone(alt, breite, hoehe);
   if (!k) return;
   const [sx, farbe] = stamm(alt, breite, k);
+  const alpha = hell ? SCHLEIER_ALPHA_HELL : SCHLEIER_ALPHA;
   k.maske.forEach((drin, i) => {
     if (!drin) return;
     const [x, y] = [i % breite, Math.floor(i / breite)];
     const schleier = (x * 7 + y * 11 + ((x * y) % 5)) % SCHLEIER_TEILER === 0;
-    setzePixel(daten, i, schleier ? farbe : [0, 0, 0], schleier ? SCHLEIER_ALPHA : 0);
+    setzePixel(daten, i, schleier ? farbe : [0, 0, 0], schleier ? alpha : 0);
   });
   for (let y = k.unten + 1; y < Math.min(hoehe, k.unten + 1 + RANDSCHATTEN_ZEILEN); y++) {
     for (let x = 0; x < breite; x++) {

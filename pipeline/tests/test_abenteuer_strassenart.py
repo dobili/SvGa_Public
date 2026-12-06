@@ -6,7 +6,7 @@ pytest.importorskip("PIL.Image")  # Pillow fehlt in Actions
 
 from PIL import Image  # noqa: E402
 
-from pipeline.abenteuer.strassenart import BRUCH_FARBE, K, belagwechsel, landstrassen  # noqa: E402
+from pipeline.abenteuer.strassenart import BRUCH_TIEFEN, K, belagwechsel, landstrassen  # noqa: E402
 
 ASPHALT, ERDE = (80, 80, 90, 255), (170, 130, 80, 255)
 
@@ -45,9 +45,22 @@ def test_belagwechsel_bricht_den_festeren_belag_aus():
     bild.paste(ERDE, (K, 0, 2 * K, K))
     assert belagwechsel(bild, felder) == 1
     asphaltfeld = [bild.getpixel((x, y)) for x in range(K) for y in range(K)]
-    assert ERDE in asphaltfeld and BRUCH_FARBE in asphaltfeld  # Erde greift herein, Bruchlinie davor
+    kontur = [p for p in asphaltfeld if p not in (ERDE, ASPHALT)]
+    assert ERDE in asphaltfeld and kontur  # Erde greift in Fransen herein, Büschel mit dunkler Kontur
+    assert all(p[0] < ERDE[0] for p in kontur)
     assert all(bild.getpixel((x, y)) == ERDE for x in range(K, 2 * K) for y in range(K))
-    assert bild.getpixel((2, 5)) == ASPHALT  # tiefer als die Bruchkante bleibt Asphalt
+    assert bild.getpixel((K - 1 - BRUCH_TIEFEN[1], 5)) == ASPHALT  # tiefer als die Fransen bleibt Asphalt
+
+
+def test_belagwechsel_ohne_zinnen():
+    """Durchsicht 6.12.2026: Die Kante zeigt Büschel und flache Stellen, keine gleich breiten Zähne
+    mit durchgehender Bruchlinie (die lasen sich an der Landstraße als Zinnen)."""
+    felder = {(0, y): ("landstrasse", None) for y in range(4)} | {(1, y): ("erde", None) for y in range(4)}
+    bild = _bild(2, 4)
+    bild.paste(ERDE, (K, 0, 2 * K, 4 * K))
+    belagwechsel(bild, felder)
+    tiefen = [sum(bild.getpixel((K - 1 - t, y)) != ASPHALT for t in range(K)) for y in range(4 * K)]
+    assert max(tiefen) <= BRUCH_TIEFEN[1] and min(tiefen) <= 1  # flache Stellen zwischen den Büscheln
 
 
 def test_gleicher_rang_ohne_bruch():

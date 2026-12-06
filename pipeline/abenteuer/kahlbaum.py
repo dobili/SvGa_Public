@@ -14,7 +14,8 @@ Ablauf (``kahl``):
    der Schatten am Boden, er bleibt).
 3. Krone: alles Deckende von der obersten Laubzeile bis zur untersten über dem Fuß, das Laub oder
    nicht Holz ist; im oberen Zwei-Drittel-Teil alles (der Stamm wird dort neu gezeichnet).
-4. Die Krone wird durchsichtig bis auf den Schleier (jeder 13. Punkt nach festem Muster, halb durchsichtig).
+4. Die Krone wird durchsichtig bis auf den Schleier (jeder 13. Punkt nach festem Muster, halb durchsichtig;
+   auf hellem Belag nur halb so stark, Katalogfeld ``boden_hell``).
 5. Äste: der Stamm läuft bis ins obere Viertel der Krone, vier Äste zweigen ab, jeder zweimal weiter.
 Beispiel: ``wg4Laubbaum`` (grüne runde Krone über braunem Stamm) → brauner Stamm mit Astwerk, Schatten
 am Boden bleibt.
@@ -39,6 +40,9 @@ RANDSCHATTEN = 0.28  # dunkle Kronenschatten auf dem Stamm direkt unter der Kron
 RANDSCHATTEN_ZEILEN = 3
 STAMMFARBE = (92, 70, 58)  # falls kein Holz zu sehen ist
 SCHLEIER_ALPHA = 70
+# Auf hellem Belag (Beet in Platten, Stadtbaum im Pflaster) halb so stark: Dort lasen sich die
+# dunklen Zweigpunkte als grauer Staubfleck (Durchsicht Glasbrücke 6.12.2026, Beete 7,17 und 19,17).
+SCHLEIER_ALPHA_HELL = SCHLEIER_ALPHA // 2
 SCHLEIER_TEILER = 13
 DICK_AB = 20  # ab dieser Kronenhöhe ist der Stamm in der unteren Kronenhälfte zwei Pixel breit
 ASTRICHTUNGEN = (-0.7, 0.7, -0.4, 0.4)
@@ -145,19 +149,20 @@ def _aeste(neu, maske, breite, hoehe, sx, farbe, oben, unten) -> None:
         ast(sx, y0, dx, math.floor(hoch * AST_LAENGE), 0)
 
 
-def kahl(breite: int, hoehe: int, pixel: list[Pixel]) -> list[Pixel]:
+def kahl(breite: int, hoehe: int, pixel: list[Pixel], hell: bool = False) -> list[Pixel]:
     """Ein Laubbaum ohne Laub (Ablauf im Dateikopf); ``pixel`` zeilenweise RGBA, Ergebnis ebenso.
-    Ohne Laub (Stumpf, Pfahl) bleibt das Bild, wie es ist."""
+    ``hell``: Der Baum steht auf hellem Belag (Katalogfeld ``boden_hell``), der Schleier ist dann
+    halb so stark. Ohne Laub (Stumpf, Pfahl) bleibt das Bild, wie es ist."""
     maske, holz, (oben, unten) = _krone(breite, hoehe, pixel)
     if not maske:
         return list(pixel)
     sx, farbe = _stamm(breite, pixel, holz, maske)
-    neu = list(pixel)
+    neu, alpha = list(pixel), SCHLEIER_ALPHA_HELL if hell else SCHLEIER_ALPHA
     for i, drin in enumerate(maske):
         if drin:
             x, y = i % breite, i // breite
             schleier = (x * 7 + y * 11 + (x * y) % 5) % SCHLEIER_TEILER == 0
-            neu[i] = (*farbe, SCHLEIER_ALPHA) if schleier else (0, 0, 0, 0)
+            neu[i] = (*farbe, alpha) if schleier else (0, 0, 0, 0)
     for y in range(unten + 1, min(hoehe, unten + 1 + RANDSCHATTEN_ZEILEN)):
         for x in range(breite):
             p = pixel[y * breite + x]

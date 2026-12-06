@@ -19,7 +19,8 @@ welchen Saum bekommt, steht in ``materialien.json`` (``"saum"``):
 Dazu der **Übergang Belag an Belag** (Kartenblick 24.11.2026, M04: „Wo Pflaster auf Erde oder
 Asphalt trifft, steht eine gerade Kante“): Wo zwei verschiedene Böden aneinanderstoßen und keiner
 der Säume oben greift, zeichnet ``belaguebergaenge`` zwischen zwei befestigten Böden eine dunkle
-Fuge und sonst eine Verzahnung, bei der der losere Boden in Zähnen in den anderen greift.
+Fuge und sonst eine Verzahnung, bei der der losere Boden in Fransen in den anderen greift
+(seit 6.12.2026 wie der Saum ``fransen``; die alten Zähne lasen sich als Zinnen).
 
 Gezeichnet wird nur an Kanten zu Naturboden (``NATUR``; für ``weich`` nur zu Gras), nie zu Wasser
 (das hat sein Ufer), zu Wänden oder zu anderem befestigtem Boden. ``saumbefunde`` meldet im
@@ -70,8 +71,6 @@ GLEICHER_BELAG = {
 BEFESTIGT = frozenset({"randstein", "bankett"})
 # Fuge zwischen zwei befestigten Böden: Abdunklung der letzten Pixelreihe.
 FUGE_DUNKEL = 0.72
-# Verzahnung: Zahnbreite in Pixeln und größte Tiefe, mit der der losere Boden hereingreift.
-ZAHN_BREITE, ZAHN_TIEFE = 2, 4
 
 
 def _zufall(x: int, y: int) -> int:
@@ -136,20 +135,28 @@ def _weich(px, x: int, y: int, dx: int, dy: int) -> None:
             px[_pixel(x, y, dx, dy, tiefe, laengs)] = px[_pixel(x + dx, y + dy, -dx, -dy, tiefe, laengs)]
 
 
-def _fransen(px, x: int, y: int, dx: int, dy: int) -> None:
+def fransenkante(
+    px, x: int, y: int, dx: int, dy: int, tiefen: tuple[int, int] = BUESCHEL_TIEFE, salz: int = 7
+) -> None:
     """Fransen: Büschel des Nachbarbodens mit dunkler Kontur greifen über die Kante herein.
 
     Je BUESCHEL_BREITE Pixel entlang der Kante entscheidet ein fester Zufall, ob dort ein Büschel
-    (Tiefe BUESCHEL_TIEFE, zur Mitte hin am tiefsten) oder eine flache Stelle liegt. Der innerste
+    (Tiefe ``tiefen``, zur Mitte hin am tiefsten) oder eine flache Stelle liegt. Der innerste
     übernommene Pixel wird um KONTUR abgedunkelt: die Umrisslinie der Gemini-Übergänge.
+    Eingaben: Pixelzugriff, Feld (x, y), Richtung (dx, dy) zum Nachbarn, ``tiefen`` (kleinste und
+    größte Büscheltiefe), ``salz`` (trennt den Zufall verschiedener Aufrufer an derselben Kante).
+    Beispiel: Sand an Gras (``saeume``), Schotter an Landstraße (``belaguebergaenge``) und Erde an
+    Landstraße (strassenart.belagwechsel) zeichnen alle dieselben Büschel.
+    Warum geteilt: Die Zähne der alten Verzahnung (2 Pixel breit, gerade Tiefe, harte Bruchlinie)
+    lasen sich in Spielgröße als Zinnen (Großkachel-Durchsicht 6.12.2026, Weidetor Landstraße).
     """
     for laengs in range(K):
         welt = (x if dy else y) * K + laengs
-        reihe = (y * K if dy else x * K) + 7 * (dx + 2 * dy)
+        reihe = (y * K if dy else x * K) + salz * (dx + 2 * dy)
         bueschel, lage = divmod(welt, BUESCHEL_BREITE)
         wurf = _zufall(bueschel, reihe)
         if wurf % 3:  # zwei von drei Stellen tragen ein Büschel
-            unten, oben = BUESCHEL_TIEFE
+            unten, oben = tiefen
             tiefe = unten + wurf % (oben - unten + 1) - (lage != BUESCHEL_BREITE // 2)
         else:
             tiefe = ZWISCHEN_TIEFE[0] + wurf % (ZWISCHEN_TIEFE[1] + 1)
@@ -158,6 +165,11 @@ def _fransen(px, x: int, y: int, dx: int, dy: int) -> None:
             if schritt == tiefe - 1 and tiefe > 1:
                 farbe = (int(farbe[0] * KONTUR), int(farbe[1] * KONTUR), int(farbe[2] * KONTUR), farbe[3])
             px[_pixel(x, y, dx, dy, schritt, laengs)] = farbe
+
+
+def _fransen(px, x: int, y: int, dx: int, dy: int) -> None:
+    """Saum „fransen“ (Sand, Nadelstreu, Pflaster weich) an Naturboden: siehe ``fransenkante``."""
+    fransenkante(px, x, y, dx, dy)
 
 
 ZEICHNER = {"randstein": _randstein, "bankett": _bankett, "weich": _weich, "fransen": _fransen}
@@ -242,12 +254,12 @@ def _fuge(px, x: int, y: int, dx: int, dy: int) -> None:
 
 
 def _verzahnt(px, x: int, y: int, dx: int, dy: int) -> None:
-    """Verzahnung: Der Nachbarboden greift in Zähnen von null bis ``ZAHN_TIEFE`` Pixeln herein."""
-    for laengs in range(K):
-        welt = ((x if dy else y) * K + laengs) // ZAHN_BREITE
-        reihe = (y * K if dy else x * K) + 11 * (dx + 2 * dy)
-        for tiefe in range(_zufall(welt, reihe) % (ZAHN_TIEFE + 1)):
-            px[_pixel(x, y, dx, dy, tiefe, laengs)] = px[_pixel(x + dx, y + dy, -dx, -dy, tiefe, laengs)]
+    """Verzahnung: Der losere Nachbarboden greift in Fransen herein (``fransenkante``).
+
+    Früher Zähne von 2 Pixeln Breite und 0 bis 4 Pixeln Tiefe: In Spielgröße sah das an der
+    Landstraße wie eine Reihe Zinnen aus (Durchsicht 6.12.2026, Empfehlung „Fransen statt Zähne“).
+    """
+    fransenkante(px, x, y, dx, dy, salz=11)
 
 
 def belaguebergaenge(
@@ -256,7 +268,7 @@ def belaguebergaenge(
     """Zeichnet die Übergänge Belag an Belag ins Bodenbild; gibt die Zahl der Kanten zurück.
 
     Eingaben wie ``saeume``; aufgerufen nach den Säumen und vor den weichen Rändern (kartenbild).
-    Beispiel: Schotterplatz neben Pflaster → der Schotter läuft in kleinen Zähnen auf das Pflaster
+    Beispiel: Schotterplatz neben Pflaster → der Schotter läuft in kleinen Fransen auf das Pflaster
     aus, statt mit gerader Kachelkante zu enden.
     Sonderfall: Kanten, an denen ein Boden mit Randkacheln an seinen Grundboden grenzt, zeichnet
     ``weichrand``; sie kommen hier nicht vor, weil der Grundboden dann Gras ist (``GRUEN``). Paare

@@ -10221,21 +10221,36 @@
      "name": "tier12SchimmelGrast",
      "type": "moebel",
      "x": 1056,
-     "y": 240,
-     "width": 40,
-     "height": 40,
+     "y": 256,
+     "width": 28,
+     "height": 28,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 272
+       "value": 276
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.7
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../#####.../##..#.../......../........"
       }
      ]
     },
@@ -10244,21 +10259,36 @@
      "name": "tier12PferdGrast",
      "type": "moebel",
      "x": 960,
-     "y": 272,
-     "width": 40,
-     "height": 40,
+     "y": 288,
+     "width": 28,
+     "height": 28,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 304
+       "value": 308
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.7
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../#####.../##..#.../......../........"
       }
      ]
     },

@@ -61,7 +61,8 @@ from pipeline.abenteuer.klippe import (
     treppenfelder,
     vorhandene_fassung,
 )
-from pipeline.abenteuer.klippenarten import Kachelsatz, kachelsatz
+from pipeline.abenteuer.klippenarten import Kachelsatz, kachelsatz, zeichne_treppen
+from pipeline.abenteuer.seitenkante import rueckwandluecken, schraege_seitenkanten
 
 ROLLEN = {REIHE_KANTE: "kante", REIHE_WAND: "wand", REIHE_FUSS: "fuss"}
 # So viele Pixelzeilen am unteren Rand der Fußkachel können Grasfuß sein.
@@ -97,7 +98,9 @@ def wandfelder(szene: dict, zeilen: list[str], satz: Kachelsatz) -> dict[tuple[i
             feld = klippenfeld(zeilen, x, y, gras, hoehe)
             if feld is not None and feld[1] in ROLLEN:
                 felder[(x, y)] = vorhandene_fassung(feld, satz.hat)
-    return felder
+    schraeg = schraege_seitenkanten(zeilen)  # Seitenkante mit schrägem Fuß: kein Klotz (seitenkante.py)
+    felder = {f: k for f, k in felder.items() if f not in schraeg}
+    return felder | rueckwandluecken(zeilen, felder, satz.hat)
 
 
 def _wandschicht(
@@ -219,12 +222,14 @@ def _seitenwaende(grund: Image.Image, zeilen: list[str], szene: dict, satz: Kach
     Felsstreifen statt nur einer Linie, und zwei Pixel Schatten fallen auf die Wiese.
     """
     gras, hoehe = grasboden(szene), int(szene.get("klippenhoehe", HOEHE_STANDARD))
+    schraeg = schraege_seitenkanten(zeilen)  # schräger Fuß (seitenkante.py)
     for y, zeile in enumerate(zeilen):
         for x, z in enumerate(zeile):
             # Die Randspalten sind Kollision, keine Seitenkante im Bild.
             seite = z == WAND and 0 < x < len(zeile) - 1 and not _weiche_stufe(zeilen, x, y)
-            hoch = hochseite(zeilen, x, y) if seite else None
+            hoch = (hochseite(zeilen, x, y) or schraeg.get((x, y))) if seite else None
             feld = klippenfeld(zeilen, x, y, gras, hoehe) if hoch else None
+            feld = (feld[0], REIHE_OBEN) if feld and (x, y) in schraeg else feld
             if feld is None or feld[1] not in (REIHE_OBEN, REIHE_RAND):
                 continue
             variante = "gras" if feld[0] in SPALTEN["gras"] else "erde"
@@ -374,8 +379,8 @@ def veredle(szene: dict, grund: Image.Image, privat: Path) -> Image.Image:
         _fussschatten(grund, zeilen, felder)
     else:
         _gewachsener_fels(szene, grund, (schicht, maske), zeilen, (felder, rollen), satz, privat)
-    gras = grasboden(szene)
-    for x, y, feld in treppenfelder(zeilen, strassenzeichen(szene)):
-        kachel = satz.kachel(feld) if zeilen[y][x] in gras else felsfuss.ohne_grasfuss(satz.kachel(feld))
-        grund.alpha_composite(kachel, (x * K, y * K))
+    stufen = treppenfelder(zeilen, strassenzeichen(szene))
+    zeichne_treppen(
+        grund, stufen, satz, {(x, y) for x, y, _ in stufen if zeilen[y][x] not in grasboden(szene)}
+    )
     return grund

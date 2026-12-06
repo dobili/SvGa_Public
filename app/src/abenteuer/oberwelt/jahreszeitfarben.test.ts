@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { fahlfarbe, faerbeDaten, jahreszeitDer, sorte } from "./jahreszeitfarben";
 import { kahl } from "./kahlbaum";
-import { dachschnee } from "./winter";
+import { dachende, dachschnee } from "./winter";
 
 const BREITE = 24;
 const HOEHE = 32;
@@ -55,6 +55,17 @@ describe("Winter ohne Schnee", () => {
     expect(pruefsumme(herbst)).toBe(227397915);
   });
 
+  it("auf hellem Belag halber Schleier, Pixel für Pixel wie die Pipeline", () => {
+    const baum = probebaum();
+    kahl(baum, BREITE, HOEHE, true);
+    expect(pruefsumme(baum)).toBe(223189155);
+    const ueberFaerben = probebaum();
+    faerbeDaten("laubbaum", "winter_mild", ueberFaerben, BREITE, HOEHE, undefined, true);
+    const ohne = probebaum();
+    faerbeDaten("laubbaum", "winter_mild", ohne, BREITE, HOEHE);
+    expect(pruefsumme(ueberFaerben)).not.toBe(pruefsumme(ohne));
+  });
+
   it("Laubbäume werden kahl, Nadelbäume bleiben", () => {
     const nadel = probebaum();
     faerbeDaten("nadelbaum", "winter_mild", nadel, BREITE, HOEHE);
@@ -80,6 +91,14 @@ describe("Schnee auf Dächern", () => {
     expect([...mit]).not.toEqual([...ohne]);
     const unten = BREITE * (HOEHE - 1) * 4;
     expect(mit.slice(unten)).toEqual(ohne.slice(unten));
+  });
+
+  it("Giebeldach mit Stützstellen wie die Pipeline (Durchsicht Riverton 6.12.2026)", () => {
+    expect([0, 23, 24, 47].map((x) => dachende([44, 28, 44], 48, x))).toEqual([44, 28, 28, 44]);
+    expect(dachende([68, 89, 90, 89, 68], 128, 32)).toBe(89);
+    const haus = probebaum([180, 60, 50]);
+    dachschnee(haus, BREITE, HOEHE, [20, 6, 20]);
+    expect(pruefsumme(haus)).toBe(574946948);
   });
 });
 

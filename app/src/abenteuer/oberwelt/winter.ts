@@ -204,6 +204,25 @@ function haube(alt: Uint8ClampedArray, breite: number, hoehe: number, x: number)
   return [anfang, y];
 }
 
+/** Katalogfeld `dach`: eine Zeile oder Stützstellen gleichmäßig über die Bildbreite. */
+export type Dachangabe = number | readonly number[];
+
+/**
+ * Ende der Schneehaube in Spalte `x` nach dem Katalogfeld `dach`; zwischen Stützstellen linear.
+ * Warum: Giebel enden schräg (Schuppen Riverton). Wie dachende in winter.py, gleiche Rundung.
+ * Beispiel: Breite 48, [44, 28, 44] → Spalte 0: 44, Spalte 23: 28, Spalte 47: 44.
+ */
+export function dachende(dach: Dachangabe, breite: number, x: number): number {
+  if (typeof dach === "number") return dach;
+  const erste = dach[0] ?? 0;
+  if (dach.length === 1 || breite <= 1) return erste;
+  const lage = (x * (dach.length - 1)) / (breite - 1);
+  const links = Math.min(Math.floor(lage), dach.length - 2);
+  const a = dach[links] ?? erste;
+  const b = dach[links + 1] ?? a;
+  return Math.round(a + (b - a) * (lage - links));
+}
+
 /**
  * Schnee auf dem Dach, an Ort und Stelle; der Rest wie `hausfarbe`. Die Haube endet in keiner
  * Spalte tiefer als in den Spalten bis DACH_GLAETTUNG daneben (sonst weiße Streifen übers Dach).
@@ -211,12 +230,14 @@ function haube(alt: Uint8ClampedArray, breite: number, hoehe: number, x: number)
  * `dach` (Katalogfeld, in Zeilen dieses Bilds): Schnee in jeder Spalte genau bis dorthin, ohne die
  * Suche nach der dunklen Linie. Warum (Großkacheln Riverton 6.12.2026): Ohne dunkle Linie unter dem
  * Dach lief der Schnee über die Fassade, auf dunklen Schindeln endete er in weißen Streifen.
+ * Als Liste: Stützstellen über die Breite (`dachende`), für Giebel und Pavillondach (Durchsicht
+ * Riverton 6.12.2026: eine einzige Zeile ließ an schrägen Traufen Streifen stehen).
  */
 export function dachschnee(
   daten: Uint8ClampedArray,
   breite: number,
   hoehe: number,
-  dach?: number,
+  dach?: Dachangabe,
 ): void {
   const alt = Uint8ClampedArray.from(daten);
   for (let i = 0; i < daten.length; i += KANAELE) {
@@ -231,7 +252,9 @@ export function dachschnee(
   hauben.forEach(([anfang, eigenesEnde], x) => {
     const nachbarn = hauben.slice(Math.max(0, x - DACH_GLAETTUNG), x + DACH_GLAETTUNG + 1);
     const ende =
-      dach ?? Math.min(eigenesEnde, ...nachbarn.filter(([a, e]) => a < e).map(([, e]) => e));
+      dach === undefined
+        ? Math.min(eigenesEnde, ...nachbarn.filter(([a, e]) => a < e).map(([, e]) => e))
+        : dachende(dach, breite, x);
     for (let y = anfang; y < ende; y++) {
       const i = (y * breite + x) * KANAELE;
       [daten[i], daten[i + 1], daten[i + 2]] = schneeton(

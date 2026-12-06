@@ -116,7 +116,7 @@
     },
     {
       "moebel": "iw5Kreidebrett",
-      "feld": [29, 15]
+      "feld": [31, 15]
     },
     {
       "moebel": "mf4Strassenbaum",
@@ -908,7 +908,7 @@
       "feld": [74, 23]
     },
     {
-      "moebel": "wg4ZaunTopLeft",
+      "moebel": "wg4ZaunMiddleLeft",
       "feld": [47, 2],
       "bauteil_ok": true
     },
@@ -1424,7 +1424,7 @@
     },
     {
       "moebel": "iw8Andreaskreuz",
-      "feld": [61, 46]
+      "feld": [60, 46]
     },
     {
       "moebel": "iw8Andreaskreuz",

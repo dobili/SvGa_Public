@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 178,
+ "nextobjectid": 177,
  "layers": [
   {
    "id": 1,
@@ -691,7 +691,7 @@
     0,
     1,
     1,
-    1,
+    0,
     0,
     0,
     0,
@@ -1424,7 +1424,7 @@
     2,
     0,
     0,
-    0,
+    2,
     2,
     2,
     2,
@@ -6402,29 +6402,6 @@
     },
     {
      "id": 174,
-     "name": "cc5Fussmatte",
-     "type": "moebel",
-     "x": 304,
-     "y": 297,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": -1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 175,
      "name": "rv5TuerSuedGlas",
      "type": "moebel",
      "x": 272,
@@ -6452,7 +6429,7 @@
      ]
     },
     {
-     "id": 176,
+     "id": 175,
      "name": "rv5TuerSuedGlas",
      "type": "moebel",
      "x": 288,
@@ -6480,7 +6457,7 @@
      ]
     },
     {
-     "id": 177,
+     "id": 176,
      "name": "cc5Fussmatte",
      "type": "moebel",
      "x": 272,

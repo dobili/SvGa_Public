@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 93,
+ "nextobjectid": 92,
  "layers": [
   {
    "id": 1,
@@ -691,7 +691,7 @@
     0,
     1,
     1,
-    1,
+    0,
     0,
     0,
     0,
@@ -1424,7 +1424,7 @@
     2,
     0,
     0,
-    0,
+    2,
     2,
     2,
     2,
@@ -3836,29 +3836,6 @@
     },
     {
      "id": 73,
-     "name": "cc5Fussmatte",
-     "type": "moebel",
-     "x": 304,
-     "y": 297,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": -1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 74,
      "name": "rv5TuerSuedGlas",
      "type": "moebel",
      "x": 272,
@@ -3886,7 +3863,7 @@
      ]
     },
     {
-     "id": 75,
+     "id": 74,
      "name": "rv5TuerSuedGlas",
      "type": "moebel",
      "x": 288,
@@ -3914,7 +3891,7 @@
      ]
     },
     {
-     "id": 76,
+     "id": 75,
      "name": "cc5Fussmatte",
      "type": "moebel",
      "x": 272,
@@ -3937,7 +3914,7 @@
      ]
     },
     {
-     "id": 77,
+     "id": 76,
      "name": "wzKartonstapelHoch",
      "type": "moebel",
      "x": 320,
@@ -3960,7 +3937,7 @@
      ]
     },
     {
-     "id": 78,
+     "id": 77,
      "name": "cc4Karton",
      "type": "moebel",
      "x": 352,
@@ -3983,7 +3960,7 @@
      ]
     },
     {
-     "id": 79,
+     "id": 78,
      "name": "wzKartonstapel",
      "type": "moebel",
      "x": 352,
@@ -4006,7 +3983,7 @@
      ]
     },
     {
-     "id": 80,
+     "id": 79,
      "name": "caKisten",
      "type": "moebel",
      "x": 352,
@@ -4029,7 +4006,7 @@
      ]
     },
     {
-     "id": 81,
+     "id": 80,
      "name": "cc4KartonHoch",
      "type": "moebel",
      "x": 320,
@@ -4052,7 +4029,7 @@
      ]
     },
     {
-     "id": 82,
+     "id": 81,
      "name": "wzKarton",
      "type": "moebel",
      "x": 104,
@@ -4075,7 +4052,7 @@
      ]
     },
     {
-     "id": 83,
+     "id": 82,
      "name": "wzKarton",
      "type": "moebel",
      "x": 200,
@@ -4098,7 +4075,7 @@
      ]
     },
     {
-     "id": 84,
+     "id": 83,
      "name": "wzKarton",
      "type": "moebel",
      "x": 232,
@@ -4121,7 +4098,7 @@
      ]
     },
     {
-     "id": 85,
+     "id": 84,
      "name": "cc4KisteLeer",
      "type": "moebel",
      "x": 480,
@@ -4144,7 +4121,7 @@
      ]
     },
     {
-     "id": 86,
+     "id": 85,
      "name": "wzKartonstapel",
      "type": "moebel",
      "x": 448,
@@ -4167,7 +4144,7 @@
      ]
     },
     {
-     "id": 87,
+     "id": 86,
      "name": "cc4KartonOffen",
      "type": "moebel",
      "x": 416,
@@ -4190,7 +4167,7 @@
      ]
     },
     {
-     "id": 88,
+     "id": 87,
      "name": "wzKartonstapelHoch",
      "type": "moebel",
      "x": 432,
@@ -4213,7 +4190,7 @@
      ]
     },
     {
-     "id": 89,
+     "id": 88,
      "name": "caKisten",
      "type": "moebel",
      "x": 480,
@@ -4236,7 +4213,7 @@
      ]
     },
     {
-     "id": 90,
+     "id": 89,
      "name": "cc4Karton",
      "type": "moebel",
      "x": 464,
@@ -4259,7 +4236,7 @@
      ]
     },
     {
-     "id": 91,
+     "id": 90,
      "name": "cc4KartonHoch",
      "type": "moebel",
      "x": 496,
@@ -4282,7 +4259,7 @@
      ]
     },
     {
-     "id": 92,
+     "id": 91,
      "name": "cc4StuhlVorn",
      "type": "moebel",
      "x": 528,

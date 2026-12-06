@@ -1633,9 +1633,9 @@
     {
       "name": "wildpferde",
       "typ": "tier",
-      "feld": [13, 27],
+      "feld": [15, 27],
       "eigenschaften": {
-        "von": "13,27",
+        "von": "15,27",
         "bis": "21,27",
         "verhalten": "rennen"
       }

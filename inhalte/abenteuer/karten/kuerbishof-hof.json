@@ -5377,7 +5377,7 @@
      "id": 21,
      "name": "wildpferde",
      "type": "tier",
-     "x": 208,
+     "x": 240,
      "y": 432,
      "width": 16,
      "height": 16,
@@ -5387,7 +5387,7 @@
       {
        "name": "von",
        "type": "string",
-       "value": "13,27"
+       "value": "15,27"
       },
       {
        "name": "bis",

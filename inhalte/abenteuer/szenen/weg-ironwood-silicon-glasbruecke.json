@@ -520,8 +520,12 @@
       "feld": [46, 9]
     },
     {
-      "moebel": "wsgGel16",
-      "feld": [73, 9]
+      "moebel": "wsgGel3",
+      "feld": [72, 9]
+    },
+    {
+      "moebel": "wsgGel14",
+      "feld": [75, 9]
     },
     {
       "moebel": "wsgGel14",
@@ -556,9 +560,8 @@
       "feld": [63, 4]
     },
     {
-      "moebel": "wsgGelSeite6",
-      "feld": [62, 4],
-      "versatz": [8, 0]
+      "moebel": "wsgGelEckeSW",
+      "feld": [62, 4]
     },
     {
       "moebel": "wsgGelSeite6",

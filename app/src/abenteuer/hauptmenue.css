@@ -161,6 +161,19 @@
   margin: 0;
 }
 
+/* Neues Spiel+ (NeuesSpielPlus.tsx): Text und jede Wahl über die ganze Breite, die gewählte
+   Kartenregel wie die gewählte Figur mit dickem Rand. */
+.abenteuer-platz-frage > p,
+.abenteuer-platz-frage > fieldset {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.abenteuer-platz-frage .knopf-zweit[aria-pressed="true"] {
+  border-width: 3px;
+  font-weight: bold;
+}
+
 .abenteuer-platz-status {
   min-height: 1lh;
   margin: 0;

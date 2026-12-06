@@ -18,6 +18,7 @@
 import { useZurueckSchliesst } from "../../app/blattstapel";
 import { t } from "../../i18n/sprache";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
+import type { Spielpluswahl } from "../regeln/durchlauf";
 import { zumKartenanfang } from "../oberwelt/kartenanfang";
 import { Menueeinstellungen } from "./Menueeinstellungen";
 import { NeuesSpielPlus } from "./NeuesSpielPlus";
@@ -60,7 +61,7 @@ export function Spielmenue({
   /** Zurück ins Hauptmenü (nur in der Welt); der Stand ist schon gespeichert. */
   beiHauptmenue: () => void;
   /** „Neues Spiel+“ nach dem Abspann (nur in der Welt, NeuesSpielPlus.tsx). */
-  beiNeuesSpielPlus?: (stand: Abenteuerstand) => void;
+  beiNeuesSpielPlus?: (stand: Abenteuerstand, wahl: Spielpluswahl) => void;
   beiLoeschen: () => void;
 }) {
   useZurueckSchliesst(true, beiSchliessen);

@@ -23,6 +23,9 @@ import {
 import type { Ausgang, Nadelstufe } from "../schnittstelle/partie";
 import type { Abenteuerstand, Partiekarten } from "../schnittstelle/spielstand";
 import { ambroseNichtDa } from "./abwesenheit";
+// Kartenregel im neuen Durchlauf (Neues Spiel+): hier mit angeboten, damit die Deckwahl der
+// Oberwelt alle Deckregeln aus einer Datei holt.
+export { deckwahlregel } from "./kartenregel";
 
 /** Rangfolge der Nadeln (R21: beste bleibt). */
 const NADELRANG: Readonly<Record<Nadelstufe, number>> = { bronze: 1, silber: 2, gold: 3 };

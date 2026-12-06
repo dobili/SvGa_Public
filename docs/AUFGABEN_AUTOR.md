@@ -137,14 +137,121 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Fingerzeig spielen; oder in der Deckwahl am Reisebrett eine Karte gedrückt halten.
       Schon umgesetzt, Widerspruch genügt.
       **Antwort:** „N2993 ok“ oder was stört.
-- [ ] N2995. **Porträts in der Schach-App (0.3.134):** Schon umgesetzt, Widerspruch genügt. Alle
-      84 Bots haben jetzt ihr feines Pixelporträt (144 × 144) mit Ausdruck nach ihrer
-      Persönlichkeit, leicht gedreht (Dreiviertelansicht, wie besprochen; im Spiel bleiben die
-      Porträts frontal). Neu ist die Porträtsammlung mit 120 Bildern statt des Baukastens:
-      Profil, „Name und Porträt“, Altersgruppe wählen, dann ein Bild. Dieselbe Sammlung bietet
-      der Editor für eigene Bots. Bitte prüfen: Spielen, Gegner wählen, durch die Bots blättern;
-      Profil, Porträt wählen; einen eigenen Bot anlegen und ihm ein Bild geben. Sind die Bilder
-      scharf, passt der Ausdruck, und stört die leichte Drehung irgendwo?
+- [ ] N2998. **Tagesrätsel (0.3.137, Schach-Abenteuer):** Schon umgesetzt, Widerspruch genügt.
+      Jeden Kalendertag gibt es ein Rätsel von Mr. Abernathy. Es kommt aus den geprüften
+      Aufgaben der Clubrunden, das Thema wechselt täglich (Matt in eins, Gabel, hängende Figur,
+      Fesselung, Mattbilder, Spieß, Matt in zwei), und an einem Tag ist es auf jedem Gerät mit
+      derselben Spielstärke dasselbe. Frei ab der ersten bestandenen Clubrunde (Sams Block in
+      Maple Falls). So findest du es: Tagebuch, Seite „Aufgaben“, ganz oben die Zeile
+      „Tagesrätsel“ mit dem Knopf „Lösen“. Ein Versuch je Tag; gelöst bringt 10 Münzen, an jedem
+      siebten Tag in Folge 20 dazu. Die Serie zählt die Tage in Folge, auch verfehlte; ein
+      ausgelassener Tag beginnt sie neu. Danach sagt Ambrose einen kurzen Satz, nach seinem
+      Abschied Mr. Abernathy. Bitte prüfen: einmal lösen (Münzen, „Serie: 1 Tag“), dann steht
+      in der Zeile „Morgen kommt das nächste“. Am Handy das Datum in den Einstellungen einen Tag
+      vor: neues Rätsel, Serie 2. Das Datum wieder zurück: kein Knopf, keine Münzen; die Uhr
+      zurückdrehen bringt nichts. Passt die Höhe der Münzen?
+- [ ] N2999. **Saisonturniere (0.3.137, Schach-Abenteuer):** Schon umgesetzt, Widerspruch genügt.
+      Nach dem Kalender des Handys steht die Turnierleiterin aus Capital City zweimal im Jahr
+      woanders: im Winter (1. Dezember bis Ende Februar) in der Bergstation von Summit City
+      (in der Halle) mit dem Schneeturnier, im Sommer (21. Juni bis 31. August) am
+      Sandstrand von Pinewood Camp (unten links) mit dem Strandturnier. Außerhalb der Saison
+      ist sie dort nicht. Das Turnier sind drei Stellungsduelle hintereinander gegen bekannte
+      Gegner (Winter: Kit, Sol, Haraldsen; Sommer: Ezra, Lou, Hollis), zwei Punkte gewinnen. Der
+      Sieg bringt einmal je Saison und Jahr eine Karte: im Winter „Kühler Kopf“, im Sommer
+      „Auszeit“. Wer schon gewonnen hat, darf noch einmal spielen, ohne Preis. Bitte prüfen:
+      Jetzt ist Winter, also in Summit City in die Bergstation gehen, die Turnierleiterin
+      ansprechen und spielen. Den Sommer ohne Warten: am Handy in den Einstellungen das Datum
+      auf einen Tag zwischen 21. Juni und 31. August stellen, die App neu laden und nach
+      Pinewood Camp gehen. Die Uhr in einen schon gewonnenen Winter zurückzudrehen bringt
+      keinen zweiten Preis. Passen Orte, Gegner und Preise?
+- [ ] N3003. **Ambroses Stimme (0.3.136, Schach-Abenteuer):** Schon umgesetzt, Widerspruch genügt.
+      Ambroses Zeilen kann jetzt die Sprachausgabe deines Handys vorlesen, ohne Netz, wenn das
+      Handy die Stimme gespeichert hat. Der Schalter steht im Spielmenü ganz unten unter „Musik
+      und Geräusche“: „Ambroses Zeilen vorlesen“, anfangs aus. Ist er an, erscheinen darunter die
+      Wahl der Stimme (Vorgabe „Passende Stimme selbst wählen“, dahinter in Klammern die Stimme,
+      die das Spiel nimmt: wenn erkennbar ein älterer Mann wie „Grandpa“ auf dem iPhone, sonst
+      ein Mann wie „Martin“, sonst die Stimme des Geräts) und „Probe hören“ (ein Satz mit „Sf3“,
+      gesprochen als „Springer f3“). Ambrose spricht ruhiger und tiefer als die Vorgabe des
+      Geräts; nur er wird gelesen, alle anderen Figuren nicht. Während er spricht, wird die Musik
+      deutlich leiser. Tippst du weiter oder schließt das Gespräch, verstummt er sofort. Bei
+      „Stumm“ schweigt auch er; die Regler für Musik und Geräusche ändern seine Lautstärke nicht
+      (die stellst du mit den Lautstärketasten). Hat das Handy keine Stimme in der Sprache des
+      Spiels, ist der Schalter grau und ein Satz sagt warum. Android: Fehlt die deutsche
+      Stimme oder klingt sie blechern, unter Einstellungen, System, Sprachen, Sprachausgabe
+      (Text-in-Sprache) beim bevorzugten Modul die deutschen Sprachdaten laden. iPhone: Unter
+      Einstellungen, Bedienungshilfen, Gesprochene Inhalte, Stimmen lassen sich bessere Stimmen
+      laden. Bitte prüfen: Schalter an, Probe hören, dann mit Ambrose sprechen (etwa in der
+      Erinnerung an London 1851 mit „37. Txd7“, gesprochen „Zug 37: Turm schlägt d7“). Passt die
+      gewählte Stimme, Tempo und Tonhöhe? Stockt etwas, liest er Zeichen vor, die er nicht lesen
+      sollte, oder bleibt er nach dem Neuladen bei der ersten Zeile stumm (dann einmal tippen)?
+- [ ] N3000. **Neues Spiel+ (0.3.136, Schach-Abenteuer):** Schon umgesetzt, Widerspruch genügt.
+      So kommst du hin: Mit einem Spielstand nach dem Abspann steht im Hauptmenü unter
+      „Fortsetzen“ der Knopf „Neues Spiel+“ (auch im Spielmenü ☰ in der Welt). Ohne Durchspielen:
+      Auf deinem Gerät (Aufgabenseite einmal geöffnet, Testfassung) steht der Knopf bei jedem
+      Spielstand als „Neues Spiel+ (Testabkürzung)“; Leser sehen ihn erst nach dem Abschied.
+      Antippen öffnet die Rückfrage und darunter drei Wahlen: Held oder Heldin, Rivale Victor oder
+      Rivalin Victoria, und „Wie viel dürfen deine Karten helfen?“ mit „Alle Karten mitnehmen“
+      (Vorgabe, Deck aus 5), „Karten neu sammeln“ (du beginnst ohne Karten, wie beim ersten Mal),
+      „Höchstens 3 im Deck“ und „Ganz ohne Karten“. „Ja, neu beginnen“ legt einen neuen
+      Spielstand an; der alte bleibt in der Ladeliste. Im Hauptmenü steht dann „+ Durchlauf 2 ·
+      Akt 1 · Maple Falls“, mit einer Kartenregel etwa „+ Durchlauf 2, ohne Karten · Akt 1 · …“.
+      Auf dem Dachboden sagt Ambrose bei der ersten Begegnung einmal: „Seltsam. Mir ist, als
+      hätten wir dieses Gespräch schon einmal geführt, du und ich.“ Alle Gegner außer den
+      Herausforderern (Bots der App) spielen eine Stufe stärker (+300 Elo), im dritten Durchlauf
+      und danach zwei Stufen (+600, nicht mehr, damit es für Leser bis etwa 2000 Elo schlagbar
+      bleibt); das gilt auch für Clubchefs, Wegsperren und Turniere, Überheblichkeit nach
+      Niederlagen wirkt wie bisher. Entscheidungen (Widerspruch genügt): Karten bleiben als
+      Vorgabe, weil du das am 5.12. so freigegeben hast; wer den Bogen der Wirtschaft noch einmal
+      will, wählt „neu sammeln“. Münzen und Gegenstände beginnen bei null, Fundstücke, Name und
+      Wertung bleiben, Porträts und alles in der App bleibt ohnehin. Freie Karten einer Begegnung
+      (der Mentor-Zug im Halbfinale) gibt es auch „ganz ohne Karten“, weil sie zur Geschichte
+      gehören. Prüfen: Passen die Wahlen am Handy hoch und quer ins Hauptmenü? Ist die gewählte
+      Figur und die Rivalin in der Welt zu sehen? Zeigt die Deckwahl vor Jos Partie bei
+      „Höchstens 3“ nur drei Plätze, und startet die Partie bei „Ganz ohne Karten“ ohne Deckwahl?
+- [ ] N3001. **Erfolge (0.3.136, Schach-Abenteuer):** Schon umgesetzt, Widerspruch genügt. Es
+      gibt 39 Erfolge in fünf Gruppen. Geschichte: Akt 1, 2 und 3 geschafft, Abspann (geheim),
+      zweiter Durchlauf (geheim), 10 und 30 Nebenaufgaben, alle Aufgaben. Schach: erster Sieg,
+      25 und 100 Siege, erste Nadel, alle Nadeln, eine und alle Goldnadeln, Sieg gegen den
+      Rivalen, Matt mit höchstens einem Turm an Material, Matt in höchstens 20 Zügen aus der
+      Grundstellung, Sieg gegen einen Gegner der Landesmeisterschaft ohne Karte, alle
+      Varianten, 10 und alle Herausforderer. Mut: Sieg gegen jemanden, der 200 oder 400 Punkte
+      stärker spielt, Sieg nach drei Niederlagen in Folge gegen denselben, Sieg nach einem
+      Wiedereinstieg, gewonnene Revanche. Sammeln: 50 und alle Fundstücke, Finch-Jagd (geheim),
+      10 und alle Karten, 500 Münzen, 30 und 50 Gegner der Geschichte getroffen. Entdecken: 10
+      und alle Orte, 10 und 50 Stellen, an denen Ambrose etwas einfällt. Das Spiel erkennt sie
+      aus dem Spielstand, also auch nachträglich: Ein alter Stand meldet beim ersten Laden eine
+      Sammelzeile „N Erfolge erreicht“. Sonst kommt oben eine kleine Zeile „★ Erfolg: …“, nur in
+      freier Welt, nach viereinhalb Sekunden weg, Antippen schließt sie. Erfolge liegen in
+      einem eigenen Speicherbereich über alle Spielstände, sie bleiben bei Neues Spiel+ und
+      beim Löschen eines Stands. Übersicht: im Hauptmenü der neue Knopf „Erfolge“ (ohne ein
+      Spiel zu laden) und im Tagebuch unten auf der Seite „Sammlung“, mit „N von 39 erreicht“,
+      Balken, Datum je Erfolg; offene geheime stehen als „???“ da. Zwei Grenzen: „Mut“ zählt
+      nur Partien ab jetzt (ältere Partien haben die Stärke nicht gespeichert), und bei der
+      Galerie gelten 30 und 50 statt „alle“, weil einige Gegner nur auf einem von zwei Wegen
+      vorkommen. Bitte prüfen, hoch und quer: Hauptmenü, Erfolge; einen älteren Stand laden
+      und auf die Sammelzeile achten; eine Partie gewinnen und die Meldung sehen. Passen
+      Auswahl, Namen und Schwellen?
+      **Antwort:** „N3001 ok“ oder was anders sein soll.
+- [ ] N3002. **Gegnergalerie mit Revanche (0.3.136, Schach-Abenteuer):** Schon umgesetzt,
+      Widerspruch genügt. Im Tagebuch auf der Seite „Gegner“ steht oben die Gegnergalerie, in
+      zwei Teilen zum Aufklappen: Gegner der Geschichte (eine Karte je Person, der Rivale also
+      einmal über alle fünf Begegnungen) und Herausforderer. Jede Karte zeigt Porträt, Name,
+      Ort und Bilanz „Siege · Remis · Niederlagen“. Wer noch nicht getroffen ist, steht als
+      schwarzer Schattenriss mit „???“ da, ohne Namen. Die Bilanz zählt alle Partien, die der
+      Spielstand schon enthält, und ab jetzt auch Revanchen. Der Knopf „Revanche“ startet eine
+      freie Partie gegen dieselbe Person in derselben Stärke wie in der Geschichte (bei einem
+      Rivalen mit mehreren Begegnungen die zuletzt gespielte), ganze Partie aus der
+      Grundstellung, Farbe gelost, Bedenkzeit nach Wahl, ohne Karten. Sie hat keine Folgen:
+      keine Münzen, keine Nadel, kein Fortschritt in Aufgaben, keine Änderung der
+      Abenteuerwertung, nichts im Partieprotokoll. Grund: Sonst ließen sich Münzen und Wertung
+      gegen einen leichten Gegner beliebig erspielen, und Dialoge, die auf frühere Partien
+      schauen, kämen durcheinander. Sie zählt für die Bilanz, für den Erfolg „Revanche
+      geglückt“ und wie jede Partie für die Partieliste der App. Keine Revanche gibt es gegen
+      Ambrose (er spielt nur auf seinem Reisebrett und ist nach dem Abschied fort) und gegen
+      Hale 1858 (eine Erinnerung). Bitte prüfen, hoch und quer: Tagebuch, Gegner, beide Teile
+      aufklappen; eine Revanche spielen und danach die Bilanz und die Münzen ansehen. Soll die
+      Revanche doch etwas bringen, etwa wenige Münzen?
+      **Antwort:** „N3002 ok“ oder was anders sein soll.
 - [ ] N2997. **Bot-Porträts als Belohnung (0.3.135, Schach-App):** Profil › Name und Porträt ›
       Auswählen › „Besiegte Bots“: Bots, die du in einer gewerteten Partie besiegt hast (eine
       Zeitklasse genügt), sind wählbar, die übrigen blass; darüber „N von 84 Bots besiegt“. Eines
@@ -167,6 +274,14 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       geschickt hat. Beim Spielen: Wirkt etwas an diesen Stellen falsch? Offen: Das Kind an der
       Sternwarte hat noch kein eigenes kleines Fernrohr, und der Grenzstein im Zedernwald ist
       nur aus der Beschreibung gestrichen.
+- [ ] N2995. **Porträts in der Schach-App (0.3.134):** Schon umgesetzt, Widerspruch genügt. Alle
+      84 Bots haben jetzt ihr feines Pixelporträt (144 × 144) mit Ausdruck nach ihrer
+      Persönlichkeit, leicht gedreht (Dreiviertelansicht, wie besprochen; im Spiel bleiben die
+      Porträts frontal). Neu ist die Porträtsammlung mit 120 Bildern statt des Baukastens:
+      Profil, „Name und Porträt“, Altersgruppe wählen, dann ein Bild. Dieselbe Sammlung bietet
+      der Editor für eigene Bots. Bitte prüfen: Spielen, Gegner wählen, durch die Bots blättern;
+      Profil, Porträt wählen; einen eigenen Bot anlegen und ihm ein Bild geben. Sind die Bilder
+      scharf, passt der Ausdruck, und stört die leichte Drehung irgendwo?
 - [ ] N2994. **Deine acht Kartenfunde vom 6.12. (Schach-Abenteuer):** Schon umgesetzt,
       Widerspruch genügt. Wo du sie siehst:
       (1) Wasserfall im Park von Maple Falls: Der Bach oben ist jetzt so breit wie der Fall.

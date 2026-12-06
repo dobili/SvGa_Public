@@ -41,7 +41,8 @@ hat.
   als Leihgabe, `orte.json`: `abschiedGesehen und briefGelesen`).
 - `POST_GAME_AUFSCHLAG = 300` steht in `app/src/abenteuer/regeln/gegnerstaerke.ts` und wird in
   `oberwelt/auftraege.ts` bei `handlung.durchlauf >= 2` angewandt; seit Erweiterung L
-  (5.12.2026) setzt „Neues Spiel+“ ihn hoch (`regeln/durchlauf.ts`). Die Karte **Sanduhr**
+  (5.12.2026) setzt „Neues Spiel+“ ihn hoch (`regeln/durchlauf.ts`; seit 6.12.2026 mit Wahl von
+  Figur, Rivale und Kartenregel, ab dem dritten Durchlauf +600). Die Karte **Sanduhr**
   („nur im Post-Game“, Dokument 11 und R27) kommt aus Abenteuer 4 („Die übrigen Säcke“).
 - Was bleibt: Revanchen der Straßengegner, die 84 Herausforderer (Dokument 33), Läden, Funde, die
   noch fehlen, und das freie Reisen mit der Monatskarte. Die Gesamtsimulation erkundet nach dem

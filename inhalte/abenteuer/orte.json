@@ -5578,6 +5578,13 @@
           "name": "figur.botImLindgren.name",
           "sprite": "figuren/bot-im-lindgren.png",
           "dialog": "herausforderer-8.bot_im_lindgren"
+        },
+        {
+          "kennung": "summitCity.turnierleiterin",
+          "name": "figur.turnierleiterin.name",
+          "sprite": "figuren/turnierleiterin.png",
+          "dialog": "saisonturniere.schneeturnier",
+          "wenn": "saison == \"winter\""
         }
       ],
       "ausloeser": [
@@ -6518,6 +6525,13 @@
           "name": "figur.botOle.name",
           "sprite": "figuren/bot-ole.png",
           "dialog": "herausforderer-9.bot_ole"
+        },
+        {
+          "kennung": "pinewoodCamp.turnierleiterin",
+          "name": "figur.turnierleiterin.name",
+          "sprite": "figuren/turnierleiterin.png",
+          "dialog": "saisonturniere.strandturnier",
+          "wenn": "saison == \"sommer\""
         }
       ],
       "ausloeser": [

@@ -19,14 +19,16 @@ import { motivanzahl, schwierigkeitAus, schwierigkeitDesVersuchs } from "../rege
 import { freieRevanche } from "../regeln/freiestart";
 import { staerkeDesHerausforderers } from "../regeln/herausforderer";
 import { gegnerVon } from "../../engine/gegner";
-import { POST_GAME_AUFSCHLAG, gerechneteStaerke } from "../regeln/gegnerstaerke";
-import { imZweitenDurchlauf } from "../regeln/durchlauf";
+import { gerechneteStaerke } from "../regeln/gegnerstaerke";
+import { aufschlagImDurchlauf } from "../regeln/durchlauf";
 import type { Aufgabenauftrag } from "../schnittstelle/aufgaben";
 import type { Gegnerprofil, Gegnerrolle, Gegnerzustand } from "../schnittstelle/gegnerprofil";
 import type { Kartenspiel, Kartensorte } from "../schnittstelle/karten";
 import type { Kipppunkt, Partieauftrag, Partieergebnis } from "../schnittstelle/partie";
 import type { Abenteuerstand, Partiekarten } from "../schnittstelle/spielstand";
 import { profilDerLektion } from "./lektion";
+import { auftragDesTagesraetsels, TAGESRAETSEL } from "../regeln/tagesraetsel";
+import { tagDesGeraets } from "../regeln/tageskalender";
 
 /** Ein Gegnerprofil aus den Spieldaten (die Formen stimmen, das Schema hat sie geprüft). */
 function profilAus(daten: Gegnerdaten): Gegnerprofil {
@@ -97,12 +99,13 @@ export function mitSchmeichelei(auftrag: Partieauftrag, stand: Abenteuerstand): 
 }
 
 /**
- * Aufschlag auf die Zielstärke im zweiten Durchlauf (R10, +300), sonst 0. Gilt für jede Begegnung
+ * Aufschlag auf die Zielstärke ab dem zweiten Durchlauf (R10: +300 je Durchlauf, höchstens +600,
+ * regeln/durchlauf.ts), sonst 0. Gilt für jede Begegnung
  * über `auftragFuer` (Straße, Club, Story, Turnier, Simultan, Wegsperren), nicht für die Bots der
  * App (Herausforderer spielen fest wie dort, regeln/herausforderer.ts).
  */
 export function postGameAufschlag(stand: Abenteuerstand): number {
-  return imZweitenDurchlauf(stand) ? POST_GAME_AUFSCHLAG : 0;
+  return aufschlagImDurchlauf(stand);
 }
 
 /** Zustand eines Gegners aus dem Spielstand; ohne Eintrag normal. */
@@ -265,13 +268,19 @@ export function ohneKopien(liste: readonly string[], weg: readonly string[]): st
 /**
  * Baut den Aufgabenauftrag zu einer Runde (Regelwerk R30, R31): Buchübungen und Themen aus
  * runden.json, Umfang aus dem Zeitbudget des Clubs, Schwierigkeit aus der Wertung und dem
- * Versuch. Null, wenn die Runde oder ihr Club fehlt.
+ * Versuch. Null, wenn die Runde oder ihr Club fehlt. Das Tagesrätsel (TAGESRAETSEL) baut
+ * regeln/tagesraetsel.ts für den heutigen Kalendertag des Geräts.
  */
 export function auftragFuerRunde(
   runde: string,
   daten: Spieldaten,
   stand: Abenteuerstand,
 ): Aufgabenauftrag | null {
+  // Tagesrätsel (regeln/tagesraetsel.ts): kein Eintrag in runden.json, eine Aufgabe des Tages.
+  if (runde === TAGESRAETSEL) {
+    const stufe = schwierigkeitAus(stand.wertung + postGameAufschlag(stand));
+    return auftragDesTagesraetsels(tagDesGeraets(new Date()), stufe);
+  }
   const r = daten.runden.find((x) => x.kennung === runde);
   const ort = r && daten.orte.find((o) => o.kennung === r.ort);
   if (!r || !ort) return null;

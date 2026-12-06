@@ -14,6 +14,7 @@ import type { Rundenrueckweg } from "../regeln/rueckweg";
 import type { Aufgabenauftrag } from "../schnittstelle/aufgaben";
 import type { Kipppunkt, Nadelstufe, Partieergebnis } from "../schnittstelle/partie";
 import { tSpiel } from "../texte/texte";
+import { Tagesraetselkarte } from "./Tagesraetsel";
 
 /** Zug zum Kipppunkt (Halbzug ab 0) in der Zählweise des Lesers. */
 function zugNummer(k: Kipppunkt): number {
@@ -91,6 +92,9 @@ export function Rundenergebniskarte(props: {
   readonly beiWeiter: () => void;
 }) {
   const e = props.ergebnis;
+  // Tagesrätsel (regeln/tagesraetsel.ts): eigene Karte mit Serie, ohne „Noch einmal“.
+  if (e.tagesraetsel)
+    return <Tagesraetselkarte ergebnis={e.tagesraetsel} beiWeiter={props.beiWeiter} />;
   // Buchrätsel (Auftrag F): kein Bestehen und keine leichtere Runde, nur gelöst und Münzen.
   const buch = e.auftrag.buchraetsel === true;
   return (

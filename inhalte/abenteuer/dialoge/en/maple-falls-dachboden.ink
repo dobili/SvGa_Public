@@ -26,6 +26,8 @@ VAR epilogGesehen = false
 // Der Held geht im Epilog auf den Dachboden; dessen Eingang spielt epilog_oben (orte.json).
 VAR epilogHinauf = false
 VAR abschiedGesehen = false
+// Durchlauf der Geschichte (1, ab „Neues Spiel+“ 2 und mehr; regeln/durchlauf.ts).
+VAR durchlauf = 1
 VAR ambroseVertrauen = 0
 VAR brettBeruehrt = false
 // Ergänzt mit dem Auftrag mittel-1 (Dialoge Maple Falls): ausgangMapleFallsErsteLektion,
@@ -117,6 +119,11 @@ Whitlock. Like on the crate. #sprecher:erzaehler
 * [“I'm {held}.”]
 - So I gathered. The name is written on every other box down there. #sprecher:ambrose #stimmung:laechelt
 You're holding the king like a soup spoon. #sprecher:ambrose #stimmung:laechelt
+// Neues Spiel+ (Erweiterung L, 6.12.2026): Ambrose bemerkt den neuen Durchlauf einmal mit einem
+// Satz; `durchlauf` setzt regeln/durchlauf.ts beim Anlegen des Durchlaufs.
+{durchlauf > 1:
+    Strange. I feel as if we have had this conversation before, you and I. #sprecher:ambrose #stimmung:nachdenklich
+}
 * [“I barely know how to play chess.”]
     ~ ambroseVertrauen = ambroseVertrauen + 1
     Honest. That's more than most people bring with them. #sprecher:ambrose #stimmung:laechelt

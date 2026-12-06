@@ -10,11 +10,12 @@
  * Tipp. Der Kopf der Hülle zeigt das Porträt in der Stimmung der oberen Zeile (useKopfstimmung).
  * In der Partie zeigt seit dem 28.11.2026 der Kopf selbst die Zeilen (Sprechkopf.tsx, Wunsch des
  * Autors); die Blasen hier stehen nur noch in der Rätselrunde (AufgabenAnsicht.tsx).
- * Abhängigkeiten: anbindung/tischblasen.ts, dialog/Portraet.tsx, texte/texte.ts.
+ * Abhängigkeiten: anbindung/tischblasen.ts, dialog/Portraet.tsx, texte/texte.ts, ton/useVorlesen.ts.
  */
 import { useEffect, useMemo, useReducer, useRef, type ReactNode } from "react";
 import { useBrettfrei } from "./brettfrei";
 import { Portraet } from "../dialog/Portraet";
+import { useVorlesen } from "../ton/useVorlesen";
 import { tSpiel } from "../texte/texte";
 import {
   LEERE_BLASEN,
@@ -56,6 +57,8 @@ function Zeile({ zeile, beiEnde }: { readonly zeile: Blasenzeile; readonly beiEn
   // Nie auf dem Brett (Wunsch des Autors, 19.11.2026): sonst ober- oder unterhalb.
   const verweis = useRef<HTMLButtonElement>(null);
   useBrettfrei(verweis, zeile.lage);
+  // Ambroses Stimme (ton/useVorlesen.ts): liest seine Zeile, bis sie weg ist.
+  useVorlesen(zeile.text, zeile.sprecher ?? "", true, zeile);
   useEffect(() => {
     const uhr = window.setTimeout(beiEnde, lesedauer(zeile.text));
     return () => window.clearTimeout(uhr);

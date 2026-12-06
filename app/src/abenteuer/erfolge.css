@@ -1,0 +1,232 @@
+/*
+ * Erfolge und Gegnergalerie (Wunsch des Autors, 6.12.2026).
+ * - Meldung eines Erfolgs (oberwelt/Erfolgsmelder.tsx): kleine Zeile oben in der Welt im Stil der
+ *   Hülle (Navy mit Goldrand, Pixelschrift), nimmt der Welt keine Eingaben weg, Antippen schließt.
+ * - Übersicht der Erfolge (anbindung/Erfolgsuebersicht.tsx) im Fenster „Erfolge“ des Hauptmenüs
+ *   und auf der Seite „Sammlung“ des Tagebuchs: Zeilen wie die Sammelziele (sammlung.css),
+ *   erreichte mit goldenem Stern und Rand, offene blass.
+ * - Gegnergalerie (oberwelt/Gegnergalerie.tsx) auf der Gegnerseite des Tagebuchs: Karten mit
+ *   verkleinertem Porträt, Name, Ort und Bilanz; wer noch nicht getroffen ist, als Schattenriss.
+ * Farben fest aus spielwerte.css: Das Buch und die Spielfenster bleiben auch im Dunkelmodus hell.
+ * Tippflächen mindestens 44 px (Daumen), im Hoch- und Querformat; quer zwei Spalten Galerie mehr.
+ */
+
+/* ---------- Meldung in der Welt ---------- */
+
+.abenteuer-erfolgsmeldung {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + var(--raster) * 7);
+  left: 50%;
+  z-index: 5;
+  max-width: min(90%, 420px);
+  margin: 0;
+  padding: var(--raster) calc(var(--raster) * 1.5);
+  transform: translateX(-50%);
+  border: 2px solid var(--spiel-gold);
+  border-radius: 2px;
+  background: var(--spiel-navy);
+  color: var(--spiel-creme);
+  font-family: var(--spiel-pixelschrift);
+  font-size: 0.95rem;
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--spiel-navy);
+  cursor: pointer;
+  animation: abenteuer-erfolg-ein 300ms ease-out;
+}
+
+.abenteuer-erfolgsmeldung > span {
+  color: var(--spiel-gold);
+}
+
+@keyframes abenteuer-erfolg-ein {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abenteuer-erfolgsmeldung {
+    animation: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  /* Quer steht oben wenig Platz: die Meldung dicht unter dem Rand. */
+  .abenteuer-erfolgsmeldung {
+    top: calc(env(safe-area-inset-top, 0px) + var(--raster) * 2);
+  }
+}
+
+/* ---------- Übersicht der Erfolge ---------- */
+
+.abenteuer-erfolge-stand {
+  margin: 0 0 calc(var(--raster) / 2);
+  font-family: var(--spiel-pixelschrift);
+  font-variant-numeric: tabular-nums;
+}
+
+.abenteuer-erfolge h3,
+.abenteuer-erfolge h4 {
+  margin: calc(var(--raster) * 2) 0 var(--raster);
+  font-family: var(--spiel-pixelschrift);
+}
+
+.abenteuer-erfolge .abenteuer-erfolgsliste {
+  display: grid;
+  gap: calc(var(--raster) / 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.abenteuer-erfolg {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--raster);
+  min-height: 44px;
+  padding: calc(var(--raster) / 2) var(--raster);
+  border: 2px solid var(--spiel-pergament-tief);
+  border-radius: 2px;
+  color: var(--spiel-text-leise);
+  background: rgb(255 255 255 / 25%);
+}
+
+.abenteuer-erfolg.erreicht {
+  border-color: var(--spiel-gold);
+  color: var(--spiel-navy);
+  background: rgb(201 162 39 / 12%);
+}
+
+.abenteuer-erfolg-zeichen {
+  flex: 0 0 auto;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.abenteuer-erfolg.erreicht .abenteuer-erfolg-zeichen {
+  color: var(--spiel-gold-tief);
+}
+
+.abenteuer-erfolg-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.abenteuer-erfolg-datum {
+  color: var(--spiel-text-leise);
+  font-size: var(--groesse-klein, 0.85rem);
+}
+
+/* Das Fenster im Hauptmenü: Übersicht rollt im Fenster, „Schließen“ steht unten (abenteuer.css). */
+.abenteuer-erfolgsfenster h2 {
+  margin: 0;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  /* Quer zwei Spalten Erfolge: sonst rollt die Liste über viele Bildschirmhöhen. */
+  .abenteuer-erfolgsfenster .abenteuer-erfolgsliste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Gegnergalerie ---------- */
+
+.abenteuer-tagebuch .abenteuer-galerie,
+.abenteuer-galerie {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--raster) / 2);
+  margin: 0 0 var(--raster);
+  padding: 0;
+  list-style: none;
+}
+
+.abenteuer-galeriekarte {
+  display: flex;
+  align-items: center;
+  gap: var(--raster);
+  min-height: 56px;
+  padding: calc(var(--raster) / 2) var(--raster);
+  border: 2px solid var(--spiel-pergament-tief);
+  border-radius: 2px;
+  background: rgb(255 255 255 / 35%);
+}
+
+/* Porträts sind 96 px groß gezeichnet; in der Galerie halb so groß, pixelscharf. */
+.abenteuer-galeriebild {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 40%);
+  image-rendering: pixelated;
+}
+
+/* Große Porträts und Blattfelder sind 96 px mit Pixelmaßen im Hintergrund: halb verkleinern statt
+   die Breite zu ändern, sonst verrutscht das Feld im Blatt. */
+.abenteuer-galeriebild .abenteuer-portraet-gross {
+  transform: scale(0.5);
+  transform-origin: 0 0;
+}
+
+/* Bogen aus dem Porträt-Generator (32 × 32 je Bild): Ruhebild 1, anderthalbfach. */
+.abenteuer-galeriebild .abenteuer-portraet-bogen {
+  display: block;
+  width: 48px;
+  height: 48px;
+  background-size: 480px 144px;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  animation: none;
+}
+
+.abenteuer-galerietext {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.abenteuer-galeriebilanz {
+  color: var(--spiel-text-leise);
+  font-size: var(--groesse-klein, 0.85rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.abenteuer-galeriekarte > button {
+  flex: 0 0 auto;
+  min-height: 44px;
+}
+
+/* Noch nicht getroffen: Schattenriss, Name „???“. */
+.abenteuer-galeriekarte.schatten {
+  border-style: dashed;
+  color: var(--spiel-text-leise);
+  background: transparent;
+}
+
+.abenteuer-galeriekarte.schatten .abenteuer-galeriebild > * {
+  filter: brightness(0);
+  opacity: 0.35;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  /* Quer zwei Karten nebeneinander: Breite ist da, Höhe nicht. */
+  .abenteuer-galerie {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 700px) {
+  .abenteuer-galerie {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

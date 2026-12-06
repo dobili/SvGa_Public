@@ -57,6 +57,8 @@ const RAUM_S = 0.25;
 /** Musik unter Dialogzeilen (Klangplan A0, Regel 3): 3 dB leiser, weich (Zeitkonstante, s). */
 export const DIALOG_DB = -3;
 const DIALOG_S = 0.4;
+/** Musik, während Ambroses Stimme spricht (ton/vorleser.ts): deutlich leiser, damit man ihn versteht. */
+export const STIMME_DB = -12;
 const DEZIBEL_JE_ZEHNFACH = 20;
 
 export class Tonspieler {
@@ -79,6 +81,9 @@ export class Tonspieler {
   private readonly raum: GainNode;
   /** Musik unter Dialogzeilen 3 dB leiser (zwischen Musikregler und Ausgang). */
   private readonly dialog: GainNode;
+  /** Dialogzeile offen und Ambroses Stimme spricht: beide bestimmen den Pegel des Dialogknotens. */
+  private dialogAn = false;
+  private stimmeAn = false;
   /** Ortsthemen in Spuren (ton/musikspuren.ts); sonst spielt die Musik als eine Datei. */
   private readonly spuren: Musikspuren;
 
@@ -118,7 +123,19 @@ export class Tonspieler {
 
   /** Während einer Dialogzeile klingt die Musik 3 dB leiser. */
   setzeDialog(aktiv: boolean): void {
-    const faktor = aktiv ? 10 ** (DIALOG_DB / DEZIBEL_JE_ZEHNFACH) : 1;
+    this.dialogAn = aktiv;
+    this.stelleDialogpegel();
+  }
+
+  /** Während Ambroses Stimme spricht, klingt die Musik 12 dB leiser (Ducking). */
+  setzeStimme(aktiv: boolean): void {
+    this.stimmeAn = aktiv;
+    this.stelleDialogpegel();
+  }
+
+  private stelleDialogpegel(): void {
+    const db = this.stimmeAn ? STIMME_DB : this.dialogAn ? DIALOG_DB : 0;
+    const faktor = 10 ** (db / DEZIBEL_JE_ZEHNFACH);
     this.dialog.gain.setTargetAtTime(faktor, this.ctx.currentTime, DIALOG_S);
   }
 

@@ -11,7 +11,10 @@
  * „Meine Partien“ (docs/spiel/18, Abschnitt 8): die beendeten Partien des Abenteuers, knapp, mit
  * „Ansehen“ zum Nachspielen in der Hülle und „Besprechen“ mit Ambrose (anbindung/Besprechung.tsx,
  * seit 25.11.2026); der Rückruf sichert vorher die Position des Helden.
- * „Sammlung“ (Erweiterung K, 5.12.2026): Sammelziele mit Fortschritt (oberwelt/SammlungSeite.tsx).
+ * Tagesrätsel (6.12.2026): „Lösen“ auf der Aufgabenseite schließt das Buch und startet die Runde.
+ * „Sammlung“ (Erweiterung K, 5.12.2026): Sammelziele mit Fortschritt (oberwelt/SammlungSeite.tsx),
+ * darunter die Erfolge über alle Spielstände (6.12.2026). „Gegner“: die Gegnergalerie mit
+ * Revanche (oberwelt/Gegnergalerie.tsx, 6.12.2026).
  * Zielpfeil auf Wunsch (Wunsch des Autors, 19.11.2026): auf der Seite „Aufgaben“ (TagebuchSeiten).
  * Münzen stehen oben unter dem Titel (Wunsch des Autors, 20.11.2026): In der Welt erscheint ihre
  * Anzeige nur noch, wenn sich die Zahl ändert (oberwelt/Muenzanzeige.tsx).
@@ -25,6 +28,7 @@ import { useSpeicher } from "../../speicher/speicher";
 import { meinePartien } from "../anbindung/meinePartien";
 import type { Spieldaten } from "../daten/laden";
 import { besprechungOffen } from "../regeln/besprechung";
+import { TAGESRAETSEL } from "../regeln/tagesraetsel";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { spieltag, stundeJetzt } from "../regeln/spieluhr";
 import { Tageszeit } from "../anbindung/Tageszeit";
@@ -52,6 +56,8 @@ export function Tagebuch({
   beiSchliessen,
   beiPartie,
   beiZielpfeil,
+  beiRevanche,
+  beiRunde,
 }: {
   readonly stand: Abenteuerstand;
   readonly daten: Spieldaten;
@@ -63,6 +69,10 @@ export function Tagebuch({
   readonly beiPartie: (id: string, besprechen: boolean) => void;
   /** Symbol einer Quest angetippt: verfolgen oder aufhören (regeln/verfolgung.ts). */
   readonly beiZielpfeil: (kennung: string) => void;
+  /** „Revanche“ in der Gegnergalerie: freie Partie gegen dieses Gegnerprofil (regeln/revanche.ts). */
+  readonly beiRevanche: (gegner: string) => void;
+  /** Startet eine Aufgabenrunde, hier das Tagesrätsel (regeln/tagesraetsel.ts). */
+  readonly beiRunde: (runde: string) => void;
 }) {
   useZurueckSchliesst(true, beiSchliessen);
   const [offen, setzeOffen] = useState<Tagebuchseitenname>(zuletztAufgeschlagen);
@@ -71,11 +81,21 @@ export function Tagebuch({
     setzeOffen(seite);
   };
   const seiten: Readonly<Record<Tagebuchseitenname, ReactNode>> = {
-    aufgaben: <AufgabenSeite stand={stand} daten={daten} beiZielpfeil={beiZielpfeil} />,
+    aufgaben: (
+      <AufgabenSeite
+        stand={stand}
+        daten={daten}
+        beiZielpfeil={beiZielpfeil}
+        beiTagesraetsel={() => {
+          beiSchliessen();
+          beiRunde(TAGESRAETSEL);
+        }}
+      />
+    ),
     geschichte: <GeschichteSeite stand={stand} daten={daten} />,
     clubs: <ClubsSeite stand={stand} daten={daten} />,
     karten: <KartenSeite stand={stand} daten={daten} />,
-    gegner: <GegnerSeite stand={stand} daten={daten} />,
+    gegner: <GegnerSeite stand={stand} daten={daten} beiRevanche={beiRevanche} />,
     funde: <FundeSeite stand={stand} daten={daten} />,
     sammlung: <SammlungSeite stand={stand} daten={daten} />,
     notizen: <NotizenSeite stand={stand} daten={daten} />,

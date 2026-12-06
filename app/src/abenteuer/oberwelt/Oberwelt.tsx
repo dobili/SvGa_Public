@@ -12,11 +12,12 @@
  * - useAusloeser.ts: Auslöser und Aktionsknopf (Übergang, Figur, Gegenstand, Statist in der Blase);
  * - useBlickpunkte.ts: Ambroses Satz zu einer Stelle, an der der Held vorbeikommt (regeln/blickpunkte.ts).
  * - useAnsprechen.ts: Die Hauptfigur des laufenden Schritts geht auf den Helden zu und spricht ihn an.
+ * Erfolge meldet Erfolgsmelder.tsx; die Wege des Tagebuchs (auch die Revanche) stehen in tagebuchwege.ts.
  * Abhängigkeiten: Hooks oben, Joystick.tsx, Tagebuch.tsx, weltdaten.ts, dialog/Dialog.tsx.
  */
 import { useEffect, useRef, useState } from "react";
 import { Dialog } from "../dialog/Dialog";
-import { mentorzugGesperrt } from "../regeln/karten";
+import { deckwahlregel, mentorzugGesperrt } from "../regeln/karten";
 import { schutzengelGesperrt } from "../regeln/schutzengel";
 import { ambroseNichtDa } from "../regeln/abwesenheit";
 import { kaufe } from "../regeln/muenzen";
@@ -60,19 +61,15 @@ import { useVerscheuchen } from "./useVerscheuchen";
 import { useWarten } from "./useWarten";
 import { useSteuerhinweis } from "./useSteuerhinweis";
 import { dialogBeimBetreten } from "./eingang";
-import { schalteVerfolgung } from "../regeln/verfolgung";
 import { Untertitelzeile } from "../ton/Untertitelzeile";
-import { aktionFuer, weltklasse, type Weltdaten } from "./weltdaten";
+import { aktionFuer, weltklasse } from "./weltdaten";
+import { Erfolgsmelder } from "./Erfolgsmelder";
+import { tagebuchwege } from "./tagebuchwege";
 
 /** Gegenstand „Reisebrett“ (docs/spiel/11, I3): Übungspartie gegen Ambrose, ohne ihn gegen Juno. */
 const REISEBRETT = "reisebrett";
 /** Gegenstand „Monatskarte“ (docs/spiel/11, I6): Schnellreise in besuchte Städte. */
 const MONATSKARTE = "monatskarte";
-
-/** Der Laden zu einer Kennung aus den Spieldaten; unbekannt → undefined (kein Fenster). */
-function ladenDaten(w: Weltdaten, kennung: string) {
-  return w.daten.laeden.find((l) => l.kennung === kennung);
-}
 
 export function Oberwelt() {
   const k = useOberweltkern();
@@ -153,7 +150,10 @@ export function Oberwelt() {
 
   if (!stand) return <p className="fehlertext">{tSpiel("oberwelt.keinSpielstand")}</p>;
 
-  const aktuellerLaden = welt && offenerLaden ? ladenDaten(welt, offenerLaden) : undefined;
+  // Der Laden zur Kennung aus den Spieldaten; unbekannt → undefined (kein Fenster).
+  const aktuellerLaden = offenerLaden
+    ? welt?.daten.laeden.find((l) => l.kennung === offenerLaden)
+    : undefined;
 
   return (
     <div
@@ -229,7 +229,7 @@ export function Oberwelt() {
         <Deckwahl
           besitz={stand.karten}
           sorten={welt.daten.karten}
-          mitKarten={deckwahl.kartenErlaubt}
+          {...deckwahlregel(stand, deckwahl.kartenErlaubt)}
           sprueche={spruecheErlaubt(deckwahl.profil.rolle)}
           zeitwahl={deckwahl.zeitwahl === true}
           steckbrief={deckwahlsteckbrief(
@@ -303,14 +303,8 @@ export function Oberwelt() {
           stand={stand}
           daten={welt.daten}
           beiSchliessen={() => setzeTagebuch(false)}
-          beiZielpfeil={(kennung) => k.schreibe(schalteVerfolgung(stand, kennung))}
-          // Position sichern wie vor einer Partie, dann die alte Partie zeigen oder besprechen.
-          beiPartie={(id, besprechen) => {
-            const mitPosition = { ...stand, position: k.position(stand) };
-            k.merke(mitPosition);
-            const zeige = besprechen ? dienste.zeigeBesprechung : dienste.zeigeBeendetePartie;
-            void dienste.schreibeStand(mitPosition).then(() => zeige(id));
-          }}
+          {...tagebuchwege(k, partie, () => setzeTagebuch(false))}
+          beiRunde={runden.starteRunde}
         />
       )}
       {sprechblase && !dialog && !vorfuehrung && (
@@ -389,6 +383,7 @@ export function Oberwelt() {
           }}
         />
       )}
+      <Erfolgsmelder stand={stand} daten={welt?.daten ?? null} frei={weltFrei} />
       <Fortsetzungen
         dienste={dienste}
         runden={runden}

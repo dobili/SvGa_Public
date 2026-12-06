@@ -35,7 +35,8 @@
  *   Entscheidung A3 des Autors, 07.11.2026). Format 10 ist eine Teilmenge: Fehlt das Feld, gibt
  *   es keinen Spielstand (null). Der Stand hat eine eigene Version (speicher/abenteuerstandLesen.ts).
  *   Seit 27.11.2026 ruhen weitere Spielstände in „abenteuerplaetze“ (abenteuerplaetzeLesen.ts),
- *   seit 28.11.2026 liegen Sicherungen des Lesers in „abenteuersicherungen“.
+ *   seit 28.11.2026 liegen Sicherungen des Lesers in „abenteuersicherungen“, seit 6.12.2026 die
+ *   Erfolge über alle Spielstände in „abenteuererfolge“ (abenteuererfolgeLesen.ts).
  * - Format 12: dazu „eigeneAbweichungen“, die eigenen Eröffnungsabweichungen aus Partien mit den
  *   Angaben ihrer Wiederholungskarten (training/eigeneabweichungen.ts, Funktion B, 5.12.2026).
  *   Format 11 ist eine Teilmenge: Fehlt das Feld, ist der Stand leer, und die App prüft die
@@ -63,6 +64,8 @@ import type { Abenteuerstand, Ruheplatz, Sicherung } from "../abenteuer/schnitts
 import { abenteuerplaetzeAus, abenteuersicherungenAus } from "./abenteuerplaetzeLesen";
 import { abweichungsstandAus } from "./abweichungenLesen";
 import { kapiteltestsAus, type Kapiteltests } from "./kapiteltestsLesen";
+import { erfolgsstandAus } from "./abenteuererfolgeLesen";
+import { LEERER_ERFOLGSSTAND, type Erfolgsstand } from "../abenteuer/schnittstelle/erfolge";
 import { LEERER_ABWEICHUNGSSTAND, type Abweichungsstand } from "../training/eigeneabweichungen";
 import { einstellungenAus, STANDARD_EINSTELLUNGEN, type Einstellungen } from "./einstellungsformat";
 import { LEERER_TURNIERSTAND, type Turnierstand } from "../training/monatsturnier";
@@ -73,6 +76,7 @@ export {
   BRETTARTEN,
   BILDSAETZE,
   STANDARD_ABENTEUERTON,
+  STANDARD_ABENTEUERSTIMME,
   STANDARD_EINSTELLUNGEN,
   SICHERUNGSERINNERUNGEN,
   abenteuertonAus,
@@ -88,6 +92,7 @@ export {
   type Maiaschalter,
   type Abenteuerton,
   type Sicherungserinnerung,
+  type Abenteuerstimme,
 } from "./einstellungsformat";
 
 /** Aktuelle Version des Formats. Jede Änderung am Aufbau erhöht sie und ergänzt wandleUm. */
@@ -171,6 +176,8 @@ export interface Nutzerdaten extends Gamifizierungsdaten {
   readonly abenteuerplaetze: readonly Ruheplatz[];
   /** Sicherungen des Lesers je Platz (anbindung/sicherungen.ts, 28.11.2026); zusätzliches Feld. */
   readonly abenteuersicherungen: readonly Sicherung[];
+  /** Erfolge des Abenteuers über alle Spielstände (abenteuer/schnittstelle/erfolge.ts); zusätzliches Feld. */
+  readonly abenteuererfolge: Erfolgsstand;
   /** Eigene Eröffnungsabweichungen aus Partien (ab Format 12, training/eigeneabweichungen.ts). */
   readonly eigeneAbweichungen: Abweichungsstand;
   /** Monatsturnier gegen Bots und Turnierhistorie (training/monatsturnier.ts); zusätzliches Feld. */
@@ -214,6 +221,7 @@ export function leereDaten(jetzt: Date): Nutzerdaten {
     abenteuer: null,
     abenteuerplaetze: [],
     abenteuersicherungen: [],
+    abenteuererfolge: LEERER_ERFOLGSSTAND,
     eigeneAbweichungen: LEERER_ABWEICHUNGSSTAND,
     turnier: LEERER_TURNIERSTAND,
     ...LEERE_GAMIFIZIERUNG,
@@ -321,6 +329,7 @@ function aktuellesFormatAus(roh: Roh, jetzt: Date): Nutzerdaten {
     abenteuer: abenteuerstandAus(roh.abenteuer),
     abenteuerplaetze: abenteuerplaetzeAus(roh.abenteuerplaetze),
     abenteuersicherungen: abenteuersicherungenAus(roh.abenteuersicherungen),
+    abenteuererfolge: erfolgsstandAus(roh.abenteuererfolge),
     eigeneAbweichungen: abweichungsstandAus(roh.eigeneAbweichungen),
     turnier: turnierstandAus(roh.turnier),
     ...gamifizierungAus(roh),

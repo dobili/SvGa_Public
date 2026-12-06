@@ -154,4 +154,15 @@ describe("Tonspieler mit Spuren", () => {
     spieler.setzeDialog(false);
     expect(dialog?.gain.ziel).toBe(1);
   });
+
+  it("Ambroses Stimme: Musik 12 dB leiser, danach zurück auf den Dialogpegel", () => {
+    const { ctx, regler } = nachbau();
+    const spieler = new Tonspieler(ctx as unknown as AudioContext, lader([]));
+    const dialog = regler[2];
+    spieler.setzeDialog(true);
+    spieler.setzeStimme(true);
+    expect(dialog?.gain.ziel).toBeCloseTo(10 ** (-12 / 20), 6);
+    spieler.setzeStimme(false);
+    expect(dialog?.gain.ziel).toBeCloseTo(10 ** (-3 / 20), 6);
+  });
 });

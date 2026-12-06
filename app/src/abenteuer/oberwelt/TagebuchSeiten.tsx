@@ -9,7 +9,7 @@
  * Abhängigkeiten: regeln/quests.ts, regeln/verfolgung.ts, oberwelt/zielsuche.ts, texte/texte.ts,
  * oberwelt/steckbrieftext.ts, oberwelt/notizbuch.ts, oberwelt/FinchKarte.tsx,
  * oberwelt/Tagebuchseite.tsx, oberwelt/WasBisherGeschah.tsx, regeln/rueckblick.ts,
- * oberwelt/Herausforderungen.tsx, oberwelt/Tagesgegnerzeile.tsx.
+ * oberwelt/Herausforderungen.tsx, oberwelt/Tagesgegnerzeile.tsx, oberwelt/Gegnergalerie.tsx.
  */
 import type { Spieldaten } from "../daten/laden";
 import { naechsterSchritt } from "../regeln/quests";
@@ -22,6 +22,8 @@ import { FinchKarte } from "./FinchKarte";
 import { notizen } from "./notizbuch";
 import { gegnerakten } from "./steckbrieftext";
 import { Herausforderungen } from "./Herausforderungen";
+import { Gegnergalerie } from "./Gegnergalerie";
+import { Tagesraetselzeile } from "./Tagesraetsel";
 import { Tagesgegnerzeile } from "./Tagesgegnerzeile";
 import { TAGESGEGNER } from "../regeln/tagesgegner";
 import { EigeneSeiten } from "./Tagebuchseite";
@@ -43,7 +45,12 @@ export function AufgabenSeite({
   stand,
   daten,
   beiZielpfeil,
-}: Seitendaten & { readonly beiZielpfeil: (kennung: string) => void }) {
+  beiTagesraetsel,
+}: Seitendaten & {
+  readonly beiZielpfeil: (kennung: string) => void;
+  /** „Lösen“ beim Tagesrätsel (oberwelt/Tagesraetsel.tsx). */
+  readonly beiTagesraetsel: () => void;
+}) {
   const laufend = stand.quests.filter((q) => !q.erledigt);
   const erledigt = stand.quests.filter((q) => q.erledigt);
   const questdaten = (kennung: string) => daten.quests.find((q) => q.kennung === kennung);
@@ -59,6 +66,7 @@ export function AufgabenSeite({
         />
       )}
       <ul>
+        <Tagesraetselzeile stand={stand} beiLoesen={beiTagesraetsel} />
         <Tagesgegnerzeile
           stand={stand}
           daten={daten}
@@ -174,11 +182,19 @@ export function KartenSeite({ stand, daten }: Seitendaten) {
   );
 }
 
-/** Gegner: was der Leser über sie weiß, je mit ihren Steckbriefzeilen (N2621). */
-export function GegnerSeite({ stand, daten }: Seitendaten) {
+/**
+ * Gegner: die Gegnergalerie mit Bilanz und Revanche (Gegnergalerie.tsx, 6.12.2026), dann was der
+ * Leser über sie weiß, je mit ihren Steckbriefzeilen (N2621).
+ */
+export function GegnerSeite({
+  stand,
+  daten,
+  beiRevanche,
+}: Seitendaten & { readonly beiRevanche: (gegner: string) => void }) {
   const akten = gegnerakten(stand, daten.gegner);
   return (
     <>
+      <Gegnergalerie stand={stand} daten={daten} beiRevanche={beiRevanche} />
       <Herausforderungen stand={stand} />
       {akten.length === 0 ? (
         <p>{tSpiel("tagebuch.keineGegner")}</p>

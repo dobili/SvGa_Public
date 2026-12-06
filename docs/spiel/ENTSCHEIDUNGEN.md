@@ -4,6 +4,34 @@ Jede Entscheidung zum Spiel steht hier, damit spätere Sitzungen (auch mit Opus)
 können. Neueste Einträge oben. Offene Fragen stehen unten in „Offen“; der Autor antwortet über
 die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) oder im Chat.
 
+## 6.12.2026 abends – Tagesrätsel und Saisonturniere (N2998, N2999)
+
+- **Tagesrätsel:** Mr. Abernathy stellt es, Tagebuch › Aufgaben › „Lösen“, frei nach der ersten
+  bestandenen Clubrunde. Wahl fest aus dem Datum (`tagesraetsel#JJJJ-MM-TT`, sieben Themen im
+  Wechsel). Gelöst 10 Münzen (wie eine Clubrunde), jeder siebte Serientag 20 dazu; gewertet nur
+  ein Tag nach dem zuletzt gewerteten, damit Uhrverstellen nichts bringt. Nur Dialogvariablen
+  `tagesraetselAm`, `tagesraetselSerie`, kein neues Feld im Spielstand.
+- **Saisonturniere:** Winter (1.12. bis Ende Februar, Saisonjahr = Jahr des Dezembers) an der
+  Bergstation Summit City, Sommer (21.6. bis 31.8.) am Strand von Pinewood Camp; die
+  Turnierleiterin steht nur in der Saison dort, also nur, wo der Held schon hinkommt. Simultan an
+  drei Brettern, zwei Punkte gewinnen. Preis eine Karte (Winter „Kühler Kopf“, Sommer „Auszeit“;
+  nicht die Sanduhr, die ein Geschenk Ambroses ist), einmal je Saison und Jahr; danach „für die
+  Ehre“ ohne Preis. Offen: Die Gesamtsimulation setzt keine Saison, prüft die Turniere also nicht.
+
+## 6.12.2026 abends – Ambroses Stimme, Erfolge, Gegnergalerie (N3001 bis N3003)
+
+- **Ambroses Stimme:** Web Speech API des Geräts, ohne Cloud-Dienst (Regel 7a), Schalter im
+  Spielmenü, Standard aus. Nur Ambrose (Tabelle `VORLESENDE` in ton/vorleser.ts, weitere Sprecher
+  ein Eintrag), ruhiger und tiefer, Zugnotation als Worte („Txd7“ → „Turm schlägt d7“). Folgt nur
+  „Stumm“, nicht den Reglern (eigener Schalter, iOS kennt keine Lautstärke je Äußerung); Musik
+  12 dB leiser, solange er spricht. Auch am Brett (Sprechkopf) und in der Rätselrunde.
+- **Erfolge:** 39 in fünf Gruppen, alle aus dem Spielstand erkannt (auch nachträglich), in einem
+  eigenen Bereich über alle Spielstände (`abenteuererfolge`), damit sie Neues Spiel+ und Löschen
+  überstehen; einmal erreicht, nie wieder weg. Meldung nur, wenn die Welt frei ist.
+- **Gegnergalerie und Revanche:** eine Karte je Person mit Bilanz; Revanche im eigenen Feld
+  `revanchen`, nicht im Protokoll, ohne Münzen, Nadel, Wertung oder Folgen für Dialoge (sonst
+  Münzquelle und verwirrte Dialoge). Keine Revanche gegen Ambrose und Hale 1858.
+
 ## 6.12.2026 abends – Vertrieb und Erweiterungen
 
 - **Vertrieb (Wunsch des Autors, 6.12.2026):** Kein Apple App Store („das ist mir zu teuer“).
@@ -14,6 +42,39 @@ die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) o
   Gerätedatum, Ambroses Stimme (Sprachausgabe des Geräts, abschaltbar).
 - **Abgelehnt:** Kapitelbrücke zum Buch (nur sinnvoll mit der Schach-App, die Leser ohnehin
   haben) und zweiter Spieler am selben Gerät („möchte ich gar nicht haben“).
+
+## 6.12.2026 – Neues Spiel+: Wahl beim Start, Kartenregel, Ambrose bemerkt es (N3000)
+
+- **Wahl beim Start (Empfehlung nach Regel 9, umgesetzt, Widerspruch genügt):** Die Rückfrage von
+  „Neues Spiel+“ zeigt darunter Held oder Heldin (dieselben Knöpfe wie die Startkarte), Rivale
+  Victor oder Rivalin Victoria (`Rivalwahl` in Heldwahl.tsx) und eine Kartenregel. Vorgabe ist der
+  alte Stand mit allen Karten. Grund für die Rivalenwahl: Im ersten Spiel wird gelost
+  (Überraschung, 28.11.2026); wer die Geschichte kennt, verliert keine Überraschung mehr und darf
+  die andere Fassung sehen.
+- **Kartenregel (`regeln/kartenregel.ts`, `handlung.kartenregel`):** „Alle Karten mitnehmen“
+  (Deck 5, wie 0.3.126), „Karten neu sammeln“ (Kartenbesitz leer, Wirtschaft wie im ersten
+  Durchlauf), „Höchstens 3 im Deck“, „Ganz ohne Karten“. Deckwahl, Partiestart ohne Deckwahl und
+  der Partiestart selbst (Sicherung, kürzt das Deck) halten sich daran; freie Karten einer
+  Begegnung (R29, Mentorzug im Halbfinale) gehören zur Geschichte und kommen immer dazu.
+- **Karten bleiben weiter wählbar statt fest weg:** Der Auftrag schlug vor, Karten nicht zu
+  übernehmen. Der Autor hatte am 5.12.2026 „Karten bleiben“ freigegeben (N2986, offen zum Test).
+  Deshalb bleibt das die Vorgabe; wer den Bogen der Wirtschaft noch einmal will, wählt „neu
+  sammeln“. Münzen und Gegenstände beginnen weiter bei null, Fundstücke bleiben.
+- **Stärke:** +300 je Durchlauf nach dem ersten (eine Stufe, R10), höchstens +600 ab dem dritten
+  (`aufschlagImDurchlauf`). Grund für die Grenze: Ein Clubchef 8 bei E 1100 stünde mit +600 schon
+  bei etwa 2340 Elo; mehr wäre für die Zielgruppe nicht zu schlagen. Der Aufschlag gilt über
+  `auftragFuer` für Straße, Clubmitglieder, Clubchefs, Story, Turniere, Simultan, Wegsperren und
+  Lektionen (Überheblichkeit und Ablenkung wirken wie bisher obendrauf), Aufgabenrunden rechnen
+  mit A + Aufschlag. Weiter ohne Aufschlag: die Herausforderer (Bots der App, N2986).
+- **Markierung:** Fortsetzen und Ladeliste zeigen „+ Durchlauf 2 · Akt 1 · …“, mit Kartenregel
+  „+ Durchlauf 2, ohne Karten · …“.
+- **Ambrose bemerkt es einmal:** In `maple-falls-dachboden.ink` (ambrose_erwacht, de und en) sagt
+  er ab dem zweiten Durchlauf „Seltsam. Mir ist, als hätten wir dieses Gespräch schon einmal
+  geführt, du und ich.“ Die Dialogvariable `durchlauf` setzt `naechsterDurchlauf`; Ink hat die
+  Vorgabe 1, die Gesamtsimulation (erster Durchlauf) bleibt unverändert.
+- **Testabkürzung:** Auf dem Gerät des Autors zeigt eine Testfassung „Neues Spiel+ (Testabkürzung)“
+  auch vor dem Abspann (`testknoepfeAn`), damit er ohne Durchspielen prüfen kann; Leser sehen den
+  Knopf weiter erst nach dem Abschied.
 
 ## 6.12.2026 – Große Kartendurchsicht, Empfehlungen umgesetzt (N2996)
 

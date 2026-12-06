@@ -11,6 +11,7 @@
  */
 import type { Ausgang, Nadelstufe } from "../schnittstelle/partie";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
+import { saisonvariablen } from "./saison";
 
 type Variablen = Abenteuerstand["dialogvariablen"];
 
@@ -88,11 +89,14 @@ export function variablenNachRunde(runde: string, bestanden: boolean): Variablen
  * Dazu `hierKarte`, die Karte unter dem Helden („summitCity.aussen“): Seit den Tagesabläufen
  * spricht dieselbe Figur an mehreren Orten (Ward tagsüber in der Hütte, abends auf der Parkbank),
  * und die erste Erzählzeile soll zum Ort passen (schwacher Durchlauf Akt 4, 24.11.2026).
+ * Dazu `saison` und `saisonJahr` aus dem Gerätekalender (regeln/saison.ts, Saisonturniere
+ * 6.12.2026): Die Turnierleiterin steht nur in der Saison auf der Karte. `jetzt` nur für Tests.
  */
-export function variablenAusBesitz(stand: Abenteuerstand): Variablen {
+export function variablenAusBesitz(stand: Abenteuerstand, jetzt: Date = new Date()): Variablen {
   const variablen: Record<string, number | boolean | string> = {
     muenzen: stand.muenzen,
     hierKarte: stand.position.karte,
+    ...saisonvariablen(jetzt),
   };
   for (const g of stand.gegenstaende) variablen[`hat${grossAnfang(g)}`] = true;
   for (const k of stand.karten) variablen[`hatKarte${grossAnfang(k.kennung)}`] = k.anzahl > 0;

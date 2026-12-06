@@ -12,6 +12,7 @@
  * ein geöffneter Ort lädt seine Bilder. Der Balken ist Schmuck (aria-hidden), die Zahl steht als Text
  * daneben. Farben fest hell wie das ganze Buch (tagebuch.css), also gleich in hellem und dunklem
  * Modus des Geräts.
+ * Unten stehen die Erfolge über alle Spielstände (anbindung/Erfolgsuebersicht.tsx, 6.12.2026).
  * Rolle im Gesamtbild: Teil von oberwelt/Tagebuch.tsx.
  * Abhängigkeiten: regeln/sammlung.ts, regeln/sammlungfunde.ts, regeln/tageskalender.ts,
  * oberwelt/Fundbild.tsx, texte/texte.ts.
@@ -24,6 +25,7 @@ import { nachDemAbspann } from "../regeln/tageskalender";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
 import { Fundbild } from "./Fundbild";
+import { Erfolgsuebersicht } from "../anbindung/Erfolgsuebersicht";
 import "../sammlung.css";
 
 /** Ganzer Balken in Prozent. */
@@ -145,6 +147,9 @@ export function SammlungSeite({
       {fundgruppen(stand, daten).map((g) => (
         <Fundort key={g.schluessel} gruppe={g} />
       ))}
+      {/* Erfolge über alle Spielstände (6.12.2026), auch im Hauptmenü. */}
+      <h3>{tSpiel("erfolge.titel")}</h3>
+      <Erfolgsuebersicht kompakt />
     </>
   );
 }

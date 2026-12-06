@@ -84,3 +84,19 @@ export interface Rundenstand {
   readonly punkte: number;
   readonly moeglich: number;
 }
+
+/**
+ * Ergebnis des Tagesrätsels (regeln/tagesraetsel.ts) für die Ergebniskarte: gelöst, Münzen,
+ * Serie (Tage in Folge, heute mitgezählt), wer den Satz dazu sagt und welcher Satz.
+ * `gewertet` ist false, wenn der Tag schon gespielt war (etwa nach einem Rückschritt der Uhr).
+ */
+export interface Tagesraetselergebnis {
+  readonly geloest: boolean;
+  readonly muenzen: number;
+  readonly serie: number;
+  readonly gewertet: boolean;
+  /** Textschlüssel des Satzes, etwa „tagesraetsel.satz.ambrose.geloest.2“. */
+  readonly satz: string;
+  /** Sprecherkennung für Name und Porträt („ambrose“ oder „abernathy“). */
+  readonly sprecher: string;
+}

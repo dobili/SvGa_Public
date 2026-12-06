@@ -20,9 +20,16 @@
  * Heldin erstellt der Autor noch in PixelLab; bis dahin gilt im Spiel der Bogen held-0.
  */
 export type Heldfigur = "held-0" | "heldin-0";
-import type { Aufgabenauftrag, Aufgabenergebnis, Rundenstand } from "./aufgaben";
+import type {
+  Aufgabenauftrag,
+  Aufgabenergebnis,
+  Rundenstand,
+  Tagesraetselergebnis,
+} from "./aufgaben";
 import type { Kartenbesitz, Kartenspiel } from "./karten";
 import type { Nadelstufe, Partieergebnis } from "./partie";
+import type { Revanche, Staerkevergleich } from "./revanche";
+export type { Revanche, Staerkevergleich } from "./revanche";
 import type { Partie } from "../../spiel/partie";
 
 /** Version dieses Spielstandformats; wächst unabhängig von SCHEMA_VERSION der App. */
@@ -87,7 +94,18 @@ export interface Handlungsstand {
   readonly liga: "bronze" | "silber" | "gold" | null;
   /** Zweiter Durchlauf (Post-Game) begonnen? */
   readonly durchlauf: number;
+  /**
+   * Kartenregel, beim „Neuen Spiel+“ gewählt (regeln/kartenregel.ts, 6.12.2026). Fehlt im ersten
+   * Durchlauf und in älteren Ständen: wie „mitnehmen“ (Deck aus fünf Karten, R24).
+   */
+  readonly kartenregel?: Kartenregel;
 }
+
+/**
+ * Wie viel Karten im neuen Durchlauf helfen: behalten (Deck 5), neu sammeln (Besitz leer,
+ * Deck 5), höchstens drei im Deck, ganz ohne Karten.
+ */
+export type Kartenregel = "mitnehmen" | "neuSammeln" | "hoechstensDrei" | "ohneKarten";
 
 /** Ein Eintrag im Partieprotokoll des Abenteuers; die Partie der App kann längst gelöscht sein. */
 export interface Protokolleintrag {
@@ -97,6 +115,11 @@ export interface Protokolleintrag {
   readonly gegner: string;
   /** War diese Partie ein Wiedereinstieg (R14: einmal je Begegnung)? Fehlend: nein. */
   readonly wiedereinstieg?: boolean;
+  /**
+   * Zielstärke des Gegners und Abenteuerwertung des Helden beim Start (seit 6.12.2026, für den
+   * Erfolg „gegen einen stärkeren Gegner gewonnen“, regeln/erfolge.ts). Fehlt in älteren Einträgen.
+   */
+  readonly staerkevergleich?: Staerkevergleich;
 }
 
 /**
@@ -149,6 +172,8 @@ export type Ergebniskarte =
       readonly moeglich: number;
       readonly bestanden: boolean;
       readonly reiheGeschafft: boolean;
+      /** Nach dem Tagesrätsel: Serie, Münzen, Satz (regeln/tagesraetsel.ts). */
+      readonly tagesraetsel?: Tagesraetselergebnis;
     };
 
 /** Gesammelte Partiefragmente von Ambroses alter Partie (Dokument 02, 3.3), als Halbzugindizes. */
@@ -292,6 +317,8 @@ export interface Abenteuerstand {
    * Wirkung, danach nur noch auf Langdruck. Fehlt in älteren Ständen (dann noch keine erklärt).
    */
   readonly erklaerteKarten?: readonly string[];
+  /** Gespielte Revanchen aus der Gegnergalerie (regeln/revanche.ts). Fehlt in älteren Ständen. */
+  readonly revanchen?: readonly Revanche[];
 }
 
 /**

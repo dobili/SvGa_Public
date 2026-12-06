@@ -391,7 +391,9 @@ function abonniere(abonnent: () => void): () => void {
  *
  * Eingabe: Auswahl, die einen unveränderten Teil unverändert zurückgibt (etwa
  * `(z) => z.daten.einstellungen`). Beispiel: useSpeicher((z) => z.daten.fortschritt).
+ * Derselbe Stand gilt beim Server-Renderer der Komponententests (dritter Wert, 6.12.2026).
  */
 export function useSpeicher<T>(auswahl: (zustand: Speicherzustand) => T): T {
-  return useSyncExternalStore(abonniere, () => auswahl(zustand));
+  const lies = () => auswahl(zustand);
+  return useSyncExternalStore(abonniere, lies, lies);
 }

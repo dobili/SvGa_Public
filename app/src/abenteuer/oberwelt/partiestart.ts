@@ -9,6 +9,7 @@
  */
 import { GRUNDSTELLUNG } from "../anbindung/partiestart";
 import { vorgabeFen } from "../regeln/karten";
+import { deckNachKartenregel } from "../regeln/kartenregel";
 import { zaehltFuerA } from "../regeln/wertung";
 import { abzugDerUhr } from "../regeln/zeitklassenwertung";
 import { spruecheErlaubt } from "../regeln/zeitkarten";
@@ -65,16 +66,19 @@ function wendeVorherAn(
  * und die Erneuerung eines Refresh vor dem Kipppunkt (`erneuert`, R24a) gilt weiter.
  * Beispiel: Deck [„vorgabeF7“], Begegnung Jo → Startstellung ohne den Bauern f7 des Gegners,
  * gespielt [{ vorgabeF7, Halbzug 0 }], Deck im Stand leer.
+ * Neues Spiel+: Das Deck wird nach der Kartenregel des Durchlaufs gekürzt (regeln/kartenregel.ts);
+ * freie Karten der Begegnung kommen weiter dazu.
  */
 export function partiestart(
   aktuell: Abenteuerstand,
   begegnung: Partieauftrag,
-  deck: readonly string[],
+  gewaehlt: readonly string[],
   schonGespielt: readonly Kartenspiel[],
   sorten: readonly Kartensorte[],
   position: Weltposition,
   erneuert: readonly string[] = [],
 ): { readonly stand: Abenteuerstand; readonly auftrag: Partieauftrag } {
+  const deck = deckNachKartenregel(aktuell, gewaehlt);
   const v = wendeVorherAn(aktuell, begegnung, deck, schonGespielt, sorten);
   const auftrag = v.auftrag;
   const stand: Abenteuerstand = {

@@ -27,22 +27,22 @@
     "#............eeeeeeeeeeeeeeeeeeeeeeeeeeeee..............................................ggEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEssssssssssssssssssssssss#",
     "#...........eeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.............................................gEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEsssssssssssssssssssssss#",
     "#..........eee...........................eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEssssssssssssssssssssss#",
-    "#...eeeeeeeee.............................eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeE.ggsss#ssssssssssssssssssssssssssssEEEEEEEEEEEEEEEEEEpppppp#",
-    "eeeeeeeeeeee...............................eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee...ggs###ssssssssssssssssssssssssssssEEEEEEEEEEEEEEEEpppppppp",
-    "eeeeeeeeeee.................................................................................gg#####ssssssssssss######ssssssssssEEEEEEEEEEEEEEEEEpppppp",
+    "#...eeeeeeeee.............................eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeEggssss#ssssssssssssssssssssssssssssEEEEEEEEEEEEEEEEEEpppppp#",
+    "eeeeeeeeeeee...............................eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.ggsss###ssssssssssssssssssssssssssssEEEEEEEEEEEEEEEEpppppppp",
+    "eeeeeeeeeee..............................................................................ggsss#####ssssssssssss######sssssssssssssssssssEEEEEEEEpppppp",
     "#............................................................ggssssgggggggggggggggggggggg#g########sssssssss###########sssssss#ss#####sssssssssssssss#",
     "#sggggggggggggggggggggggggggggggggggggggggggggggggggggggggssss##ss###ss####ss###ssgssssg#################ss##############################ssssssssssss#",
-    "####sss####ss#####ss#####ss#####ss#ssss###ss####ss#####sss########################gssss#########f##########################################s##########",
-    "###############################################################################################fff################ff##################################",
-    "##############################################################################################fffff############ffffff#################################",
-    "#########################################################################################f#ffffffff#########fffffffffff####ffff##fffff################",
-    "##############################################################ff##fff##ffff##fff########fffffffffffffffff##ffffffffffffffffffffffffffffff#############",
-    "#fff###ffff##fffff##fffff##fffff##f####fff##ffff##fffff###ffffffffffffffffffffffff#####ffffffffffffffffffffffffffffffffffffffffffffffffffff#ff########",
-    "#ffffffffffffff~~~~~~~~~~~~~~fffffffff~~~~~~~~~~~~~~~~ffffffffffffffff~~~~~~~~~~~~fffffffff~~~~~~~~~~~ffffffffffffff~~~~~~~~~~~~ffffffffffffff########",
-    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~fff########",
-    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~fff########",
-    "~~~~~~~~~~~~~~~ffffffffffffff~~~~~~~~~ffffffffffffffff~~~~~~~~~~~~~~~~ffffffffffff~~~~~~~~~fffffffffff~~~~~~~~~~~~~~ffffffffffff~~~~~~~~~~~fff########",
-    "#ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff~~~~~~fff########",
+    "####sss####ss#####ss#####ss#####ss#ssss###ss####ss#####sss########################gssss#########f##########################################s###ssssss#",
+    "###############################################################################################fff################ff###########################ssssss#",
+    "##############################################################################################fffff############ffffff##########################ssssss#",
+    "#########################################################################################f#ffffffff#########fffffffffff####ffff##fffff#########ssssss#",
+    "##############################################################ff##fff##ffff##fff########fffffffffffffffff##ffffffffffffffffffffffffffffff######ssssss#",
+    "#fff###ffff##fffff##fffff##fffff##f####fff##ffff##fffff###ffffffffffffffffffffffff#####ffffffffffffffffffffffffffffffffffffffffffffffffffff#ff#ssssss#",
+    "#ffffffffffffff~~~~~~~~~~~~~~fffffffff~~~~~~~~~~~~~~~~ffffffffffffffff~~~~~~~~~~~~fffffffff~~~~~~~~~~~ffffffffffffff~~~~~~~~~~~~ffffffffffffff#ssssss#",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~fff#ssssss#",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~fff#ssssss#",
+    "~~~~~~~~~~~~~~~ffffffffffffff~~~~~~~~~ffffffffffffffff~~~~~~~~~~~~~~~~ffffffffffff~~~~~~~~~fffffffffff~~~~~~~~~~~~~~ffffffffffff~~~~~~~~~~~fff#ssssss#",
+    "#ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff~~~~~~fff#ssssss#",
     "#####################################################################################################################################~~~~~~###########"
   ],
   "objekte": [
@@ -51,21 +51,6 @@
       "feld": [77, 17],
       "vorn": true,
       "id": "kletterwand"
-    },
-    {
-      "moebel": "pg7SeilHaken",
-      "feld": [72, 16],
-      "vorn": true
-    },
-    {
-      "moebel": "pg7SeilHaken",
-      "feld": [74, 16],
-      "vorn": true
-    },
-    {
-      "moebel": "pg7SeilHaken",
-      "feld": [76, 16],
-      "vorn": true
     },
     {
       "moebel": "wg4Schild",
@@ -214,10 +199,6 @@
       "feld": [79, 1]
     },
     {
-      "moebel": "wg4Busch",
-      "feld": [84, 2]
-    },
-    {
       "moebel": "pw7TanneHoch",
       "feld": [80, 3],
       "versatz": [8, 0]
@@ -251,7 +232,7 @@
     },
     {
       "moebel": "pw7Kiefer",
-      "feld": [50, 5],
+      "feld": [52, 6],
       "versatz": [8, 0]
     },
     {
@@ -400,7 +381,7 @@
     },
     {
       "moebel": "wg4BlumeRot",
-      "feld": [87, 6]
+      "feld": [84, 6]
     },
     {
       "moebel": "dd6KaktusKlein",
@@ -598,7 +579,8 @@
     },
     {
       "moebel": "ds8Kreidebeutel",
-      "feld": [55, 16]
+      "feld": [55, 16],
+      "massstab": 0.7
     },
     {
       "moebel": "pg14Kreidefels",
@@ -866,11 +848,6 @@
       "moebel": "ntFarn",
       "feld": [29, 5],
       "versatz": [2, 5]
-    },
-    {
-      "moebel": "pw7Kiefer",
-      "feld": [50, 2],
-      "versatz": [6, 9]
     },
     {
       "moebel": "ntFichte",

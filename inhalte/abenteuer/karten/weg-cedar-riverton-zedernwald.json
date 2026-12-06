@@ -13654,7 +13654,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 0,
-     "y": 0,
+     "y": 6,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -13663,12 +13663,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 62
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
       }
      ]
     },
@@ -13700,7 +13715,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 32,
-     "y": 0,
+     "y": 10,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -13709,7 +13724,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 66
       },
       {
        "name": "kollision",
@@ -13723,7 +13738,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 64,
-     "y": 0,
+     "y": 12,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -13732,7 +13747,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 68
       },
       {
        "name": "kollision",
@@ -13746,7 +13761,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 64,
-     "y": 416,
+     "y": 408,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -13755,7 +13770,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 472
+       "value": 464
       },
       {
        "name": "kollision",
@@ -13769,7 +13784,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 96,
-     "y": 0,
+     "y": 8,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -13778,12 +13793,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 64
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
       }
      ]
     },
@@ -13815,7 +13845,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 128,
-     "y": 0,
+     "y": 6,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -13824,7 +13854,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 62
       },
       {
        "name": "kollision",
@@ -13838,7 +13868,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 128,
-     "y": 416,
+     "y": 406,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -13847,12 +13877,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 472
+       "value": 462
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
       }
      ]
     },
@@ -13861,7 +13906,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 160,
-     "y": 416,
+     "y": 404,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -13870,7 +13915,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 472
+       "value": 460
       },
       {
        "name": "kollision",
@@ -13884,7 +13929,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 224,
-     "y": 416,
+     "y": 410,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -13893,12 +13938,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 472
+       "value": 466
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
       }
      ]
     },
@@ -14068,7 +14128,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 480,
-     "y": 416,
+     "y": 410,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -14077,7 +14137,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 472
+       "value": 466
       },
       {
        "name": "kollision",
@@ -14160,7 +14220,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 640,
-     "y": 416,
+     "y": 406,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -14169,7 +14229,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 472
+       "value": 462
       },
       {
        "name": "kollision",
@@ -14505,7 +14565,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 1216,
-     "y": 0,
+     "y": 12,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -14514,7 +14574,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 68
       },
       {
        "name": "kollision",
@@ -14528,7 +14588,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 1280,
-     "y": 416,
+     "y": 406,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -14537,12 +14597,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 472
+       "value": 462
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
       }
      ]
     },
@@ -14551,7 +14626,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 1312,
-     "y": 416,
+     "y": 404,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -14560,7 +14635,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 472
+       "value": 460
       },
       {
        "name": "kollision",
@@ -14574,7 +14649,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 1376,
-     "y": 0,
+     "y": 8,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -14583,7 +14658,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 64
       },
       {
        "name": "kollision",
@@ -14597,7 +14672,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 1440,
-     "y": 0,
+     "y": 10,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -14606,12 +14681,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 66
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
       }
      ]
     },
@@ -14620,7 +14710,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 1472,
-     "y": 0,
+     "y": 12,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -14629,7 +14719,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 68
       },
       {
        "name": "kollision",
@@ -14666,7 +14756,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 1504,
-     "y": 0,
+     "y": 8,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -14675,7 +14765,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 64
       },
       {
        "name": "kollision",
@@ -14712,7 +14802,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 1568,
-     "y": 0,
+     "y": 10,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -14721,7 +14811,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 66
       },
       {
        "name": "kollision",
@@ -14804,7 +14894,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 1696,
-     "y": 0,
+     "y": 10,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -14813,7 +14903,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 66
       },
       {
        "name": "kollision",
@@ -14850,7 +14940,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 1728,
-     "y": 0,
+     "y": 12,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -14859,12 +14949,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 68
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
       }
      ]
     },
@@ -14873,7 +14978,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 1728,
-     "y": 416,
+     "y": 408,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -14882,7 +14987,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 472
+       "value": 464
       },
       {
        "name": "kollision",
@@ -14896,7 +15001,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 1760,
-     "y": 0,
+     "y": 8,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -14905,7 +15010,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 64
       },
       {
        "name": "kollision",
@@ -14942,7 +15047,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 1792,
-     "y": 0,
+     "y": 6,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -14951,7 +15056,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 62
       },
       {
        "name": "kollision",
@@ -14965,7 +15070,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 1792,
-     "y": 416,
+     "y": 406,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -14974,7 +15079,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 472
+       "value": 462
       },
       {
        "name": "kollision",
@@ -14988,7 +15093,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 1824,
-     "y": 0,
+     "y": 10,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -14997,12 +15102,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 66
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
       }
      ]
     },
@@ -23866,7 +23986,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 608,
-     "y": 0,
+     "y": 8,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -23875,7 +23995,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 64
       },
       {
        "name": "kollision",
@@ -23912,7 +24032,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 448,
-     "y": 0,
+     "y": 12,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -23921,7 +24041,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 68
       },
       {
        "name": "kollision",
@@ -23950,6 +24070,21 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../../../##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../......../......../......../......../......../......../......../......../......../......../......../...###../...###.."
       }
      ]
     },
@@ -23981,7 +24116,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 272,
-     "y": 0,
+     "y": 1,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -23990,7 +24125,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 57
       },
       {
        "name": "kollision",
@@ -24119,7 +24254,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 816,
-     "y": 0,
+     "y": 4,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -24128,7 +24263,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 60
       },
       {
        "name": "kollision",
@@ -24625,7 +24760,7 @@
      "name": "wc5Kegelbaum",
      "type": "moebel",
      "x": 1120,
-     "y": 0,
+     "y": 8,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -24634,7 +24769,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 64
       },
       {
        "name": "kollision",

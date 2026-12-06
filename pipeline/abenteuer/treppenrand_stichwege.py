@@ -44,7 +44,7 @@ GEPRUEFT: dict[tuple[tuple[str, ...], Feld], str] = {
     (CROSSROADS, (20, 8)): "Erdweg endet am Scheunentor",
     (CROSSROADS, (61, 6)): "Weg vor dem Wohnwagen, endet an seiner Treppe und Front",
     (GHOST, (4, 12)): "Hauptgasse endet am Abzweig zur Tür der Hütte (gekürzt 4.12.2026)",
-    (GHOST, (44, 28)): "Weg endet an der Lücke im Friedhofszaun (Friedhofstor)",
+    (GHOST, (44, 30)): "Weg führt durch das Friedhofstor hinein (verlängert 6.12.2026)",
     (GHOST, (54, 12)): "Hauptgasse endet unter dem Windrad am Wasserturm",
     (("kuerbishof-hof",), (41, 19)): "Weg endet an der Zaunlücke zum Kürbisfeld",
     (LOCKPORT, (7, 46)): "Weg endet vor der Tür der Bäckerei (gekürzt 4.12.2026)",
@@ -59,7 +59,6 @@ GEPRUEFT: dict[tuple[tuple[str, ...], Feld], str] = {
     (("weg-crossroads-pinewood-riesenbaeume",), (18, 92)): "Abzweig endet am Riesenschachbrett",
     (CANYON, (88, 12)): "Weg zum Aussichtspunkt am Canyonrand",
     (CANYON, (61, 16)): "„g“ ist der rote Sandsaum an der Kante (Gelände, kein Weg)",
-    (CANYON, (93, 15)): "„g“ ist der rote Sandsaum an der Kante (Gelände, kein Weg)",
     (KANALWEG, (4, 77)): "Gartenweg endet am Tor der oberen Parzelle (gekürzt 4.12.2026)",
     (KANALWEG, (4, 87)): "Gartenweg endet am Tor der oberen Parzelle (gekürzt 4.12.2026)",
     (KANALWEG, (7, 131)): "Vorplatz endet unter der Tür des Flohmarkthofs (gekürzt 4.12.2026)",
@@ -74,7 +73,7 @@ GEPRUEFT: dict[tuple[tuple[str, ...], Feld], str] = {
 def geprueft(szene: str, feld: Feld) -> bool:
     """Ob das Wegende ``feld`` der Szene ``szene`` nachgesehen ist und ein Ziel hat.
 
-    Beispiel: ("ghost-town-aussen", (44, 28)) → True (Friedhofstor).
+    Beispiel: ("ghost-town-aussen", (44, 30)) → True (Friedhofstor).
     """
     return any(szene in szenen and feld == stelle for szenen, stelle in GEPRUEFT)
 

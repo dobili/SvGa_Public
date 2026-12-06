@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 38,
+ "nextobjectid": 39,
  "layers": [
   {
    "id": 1,
@@ -1590,7 +1590,7 @@
      "id": 34,
      "name": "gt7Barhocker",
      "type": "moebel",
-     "x": 96,
+     "x": 80,
      "y": 98,
      "width": 16,
      "height": 32,
@@ -1611,6 +1611,29 @@
     },
     {
      "id": 35,
+     "name": "gt7Barhocker",
+     "type": "moebel",
+     "x": 96,
+     "y": 98,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 122
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 36,
      "name": "gt7FassKlein",
      "type": "moebel",
      "x": 144,
@@ -1633,7 +1656,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 37,
      "name": "gt7FassKlein",
      "type": "moebel",
      "x": 144,
@@ -1656,7 +1679,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 38,
      "name": "gt10Abzeichen",
      "type": "moebel",
      "x": 224,

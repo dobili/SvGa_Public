@@ -85,7 +85,8 @@
       "moebel": "cp8Solarpaneel",
       "feld": [99, 8],
       "vorn": true,
-      "id": "ereignis184"
+      "id": "ereignis184",
+      "ebene": 50
     },
     {
       "moebel": "cp8Schuppen",
@@ -600,7 +601,7 @@
     },
     {
       "moebel": "dd6KaktusBluehend",
-      "feld": [109, 20],
+      "feld": [107, 21],
       "versatz": [10, 14],
       "spiegeln": true
     },
@@ -661,7 +662,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [53, 23],
+      "feld": [56, 24],
       "versatz": [14, 7]
     },
     {
@@ -747,7 +748,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [24, 25],
+      "feld": [26, 25],
       "versatz": [2, 4],
       "spiegeln": true
     },

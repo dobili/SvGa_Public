@@ -2286,3 +2286,20 @@ Rückkehr reist weiter, sobald ein anderer Umweg gilt (sonst blieb sie beim erst
   Durchlauf; das Tagebuch bleibt unberührt). Ältere Stände laden unverändert (`durchlauf` fehlt
   oder ist kaputt → 1). Im Spiel allein (Chessfare) gleich.
 - Die Gesamtsimulation spielt weiter nur den ersten Durchlauf; einen zweiten stößt sie nicht an.
+
+**J zweiter Spielstand: gab es schon (6.12.2026)**
+- Seit 27.11.2026 hat das Abenteuer beliebig viele Speicherplätze (anbindung/speicherplaetze.ts,
+  Ladeliste im Hauptmenü, Wunsch des Autors „beliebig viele wäre wohl besser“). Erweiterung J
+  ist damit erfüllt; „Neues Spiel+“ (0.3.126) legt ebenfalls einen eigenen Platz an.
+
+**M Messung mit gedrosselter CPU (6.12.2026, Chromium, Messlauf abenteuer-zeitlupe)**
+- Gemessen: Kartenwechsel Maple Falls ↔ Park, je 6 Wechsel bei 1×, 4×, 6× und 10× Drosselung
+  (10× entspricht grob einem sehr schwachen Android-Handy).
+- Lauftempo nach dem Wechsel in allen Stufen 99 bis 103 % des Solls: keine Zeitlupe mehr
+  (zeitbasis.ts wirkt auch bei 10×).
+- Bis die Bewegung flüssig ist: 1× 0,15 bis 0,25 s, 4× 0,5 bis 0,9 s, 6× 0,7 bis 1,3 s,
+  10× 1,4 bis 2,4 s. Längstes einzelnes Bild bei 10× 1,3 s (Maple Falls, große Karte), danach
+  läuft es mit vollem Tempo; in den ersten 3 s bei 10× etwa 20 Bilder je Sekunde.
+- Urteil: Für die Android-Veröffentlichung reicht das; ein schwaches Handy stockt nur kurz beim
+  Kartenwechsel. Möglicher späterer Gewinn: Bilder der Nachbarkarten vorab dekodieren, um das
+  längste Bild bei 10× zu kürzen (nur wenn Leser es melden).

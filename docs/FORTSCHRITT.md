@@ -63,6 +63,9 @@ Stand: 5.12.2026, mittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Hand d
 - 0.3.126: Erweiterung L, „Neues Spiel+“ nach dem Abspann (neuer Speicherplatz, Durchlauf 2 mit
   +300 auf alle Gegner und Aufgabenrunden; Funde, Karten, Wertung bleiben, Münzen und
   Gegenstände beginnen neu; doppelte dauerhafte Karten werden 25 Münzen; N2986).
+- 6.12.: J gab es schon (beliebig viele Speicherplätze seit 27.11.). M gemessen: auch bei 10×
+  gedrosselter CPU volles Lauftempo, nach dem Kartenwechsel 1,4 bis 2,4 s bis flüssig (ENTSCHEIDUNGEN).
+  Damit sind I bis M fertig. Nächster Schritt: Nachspiel 6 und 7 (Dokument 34).
 - Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,
   Taschenlampe, Schaukelstuhl, kurzes Geländer, Fahrrad klein).
 

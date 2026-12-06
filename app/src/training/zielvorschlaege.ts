@@ -13,7 +13,13 @@ import { WERTUNGSTEMPI } from "../spiel/elomodell";
 import type { Ziel } from "../speicher/gamifizierung";
 import { BOTBUENDEL, botsDesBuendels } from "../ui/komponenten/fortschritt/ringrechnung";
 import { zielartVon } from "./zielarten";
-import { eigeneZahl, inReichweite, REICHWEITE } from "./zielreichweite";
+import {
+  buendelDesRings,
+  eigeneZahl,
+  inReichweite,
+  passendesBuendel,
+  REICHWEITE,
+} from "./zielreichweite";
 import { anheftsperre, zielschluessel } from "./ziele";
 import { offeneUebungen, ringstaende, type Ringstand } from "./zielringe";
 import type { Zielanzeige, Zielkontext } from "./zieltypen";
@@ -73,12 +79,23 @@ function einzelneBots(kontext: Zielkontext): Zielvorschlag[] {
   return [...einmal, ...zeitart].flatMap((z) => vorschlag(z, 1, kontext) ?? []);
 }
 
+/**
+ * Soll ein offener Ring vorgeschlagen werden? Bot-Orden nur, wenn begonnen oder aus dem Bündel, das
+ * zur eigenen Zahl passt (Selbstprüfung N2190, 6.12.2026: kein Orden der Stufe 4–5 für jemanden,
+ * der erst Lotte besiegt hat); alle anderen Ringe wie bisher, sobald es in ihnen etwas gibt.
+ */
+function ringPasst(r: Ringstand, passend: string): boolean {
+  if (r.fehlend <= 0) return false;
+  const buendel = buendelDesRings(r.ring);
+  if (buendel === null) return r.anteil.gesamt > 0;
+  return r.anteil.erreicht > 0 || buendel === passend;
+}
+
 /** Ringe, die noch nicht voll sind, als Ringziele. */
 function ringe(kontext: Zielkontext): Zielvorschlag[] {
+  const passend = passendesBuendel(eigeneZahl(kontext.daten));
   return ringstaende(kontext)
-    // Nur begonnene Ringe (E11, echte Lücken): kein Orden der Stufe 4–5 für jemanden, der erst
-    // Lotte besiegt hat (Selbstprüfung N2190, 6.12.2026).
-    .filter((r: Ringstand) => r.fehlend > 0 && r.anteil.erreicht > 0)
+    .filter((r: Ringstand) => ringPasst(r, passend))
     .map((r) => ({ ziel: { art: "ring", ring: r.ring }, fehlend: r.fehlend, anzeige: r.anzeige }));
 }
 

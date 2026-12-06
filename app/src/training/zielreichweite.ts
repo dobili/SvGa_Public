@@ -34,7 +34,7 @@ export function eigeneZahl(daten: Nutzerdaten): number {
 }
 
 /** Das Bündel eines Bot-Rings („ich-bots-4-5-einmal“ → „4-5“); null bei anderen Ringen. */
-function buendelDesRings(ring: string): Botbuendel | null {
+export function buendelDesRings(ring: string): Botbuendel | null {
   return BOTBUENDEL.find((b) => ring.startsWith(`ich-bots-${b.kennung}`))?.kennung ?? null;
 }
 
@@ -51,3 +51,22 @@ export function inReichweite(ziel: Ziel, grenze: number): boolean {
   const zahlen = botsDesBuendels(buendel).map((b) => staerkeDesBots(b) ?? 0);
   return zahlen.length === 0 || Math.min(...zahlen) <= grenze;
 }
+
+/** Die Zahl des leichtesten Bots eines Bündels (0, wenn es keinen gibt). */
+function leichtesterBot(buendel: Botbuendel): number {
+  const zahlen = botsDesBuendels(buendel).map((b) => staerkeDesBots(b) ?? 0);
+  return zahlen.length === 0 ? 0 : Math.min(...zahlen);
+}
+
+/**
+ * Das Bündel, das zur eigenen Zahl passt: das stärkste, dessen leichtester Bot nicht über ihr
+ * liegt. Nur daraus kommt ein noch nicht begonnener Bot-Orden in die Vorschläge (Selbstprüfung
+ * N2190, 6.12.2026: kein Orden zwei Stufen über einem Anfänger, aber der passende Orden auch für
+ * jemanden, der noch keinen Bot besiegt hat).
+ * Beispiel: Zahl 700 (Einsteiger) → „1-3“; Wertung 900 → „4-5“ (leichtester Bot etwa 820).
+ */
+export function passendesBuendel(zahl: number): Botbuendel {
+  const passend = BOTBUENDEL.filter((b) => leichtesterBot(b.kennung) <= zahl);
+  return passend.at(-1)?.kennung ?? BOTBUENDEL[0].kennung;
+}
+

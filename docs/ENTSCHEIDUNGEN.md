@@ -9373,3 +9373,161 @@ wirklich gegeneinander. Ohne gespielte Partie stehen alle auf Platz 1 (geteilt).
   nicht. Kein neues Feld im Speicher. Text am Regler neu.
 - **Grenzen:** Die Abweichung der Gegner im Schach-Abenteuer (`gegner.json`, `eroeffnung.abweichung`) wird von
   der App bisher nicht angewandt; ihre Beschreibung im Schema sagt noch „je Buchzug“.
+
+## Selbstprüfung Runde 2 der Testpunkte (6.12.2026 abends, Wunsch des Autors)
+
+- **Was:** Der Autor wünschte, dass Claude möglichst viele seiner Testpunkte selbst prüft, „indem du simulierst
+  oder Screenshots auswertest“. Neu gegenüber Runde 1 (5.12.): Auch Eindrucksfragen (ruhig, lesbar, passt der
+  Text) beurteilt Claude selbst am Bildschirmfoto im Handy-Maß, hell und dunkel. Beim Autor bleibt nur, was ein
+  echtes Gerät braucht oder nur er entscheiden darf. Die Spiel-Punkte prüft der Spiel-Chat.
+- **Wie:** Drei Prüfhelfer an der gebauten App (Playwright, 390 × 844, eigene Stände eingespielt, vorhandene
+  Oberflächentests als Belege), ein vierter hat die 17 Fehler behoben (Commit „Selbstprüfung Runde 2: 17 Befunde
+  der App behoben“). Erledigte Punkte, je mit Beleg:
+  - N2966 (geprüft): Komponententests training/wiederholung.test.ts grün, darunter genau die beiden Fälle des
+    Punkts: „abends falsch gelöst ist am nächsten Morgen fällig, am selben Abend nicht“, „Kasten 2 nach einer
+    Abendantwort: ab dem dritten …
+  - N2967 (geprüft): Eigener Spec n2967.spec.ts, Werkzeugkarte im Handymaß gelesen und fotografiert: - Abb.
+    2.25, Röntgen: „2. Schläge: Schwarz – Sxe4: gewinnt den Bauern“, Fazit „Sxe4 gewinnt Material“
+    (n2967-2.25-Röntgen.png). - Abb. 7.26, …
+  - N2968 (behoben): (1) Werkzeugbilder Englisch/Deutsch: englisch-reste.spec „Werkzeugbilder aus dem englischen
+    Ordner“ grün. (2) Einzahl: „1 Sekunde“ (trainer.zeitEins, blindschach.nochEins, denk.minuteEins), „Setze
+    matt in einem Zug“ …
+  - N2970 (geprüft): (1) Komponententests partie.test.ts „dreifache Wiederholung“ (auch mit Buch-FEN und
+    Rochaderecht) und drohungen.test.ts grün. In der App: PGN mit 1. Sf3 Sf6 2. Sg1 Sg8 3. Sf3 Sf6 4. Sg1 Sg8
+    eingelesen → Auswertung „Remis – …
+  - N2977 (geprüft): wochenschwaechen.spec grün. Eigener Spec: drei Partien der Woche, zwei mit W3 → Reiter
+    „Schwächen“: „Drohung stehen gelassen – in 2 von 3 Partien · Kapitel 1, Schach-Röntgen-Regel“, Knopf „Üben“
+    (öffnet den …
+  - N2978 (geprüft): eigeneabweichung.spec grün („Abweichung in der Auswertung, Karte im Repertoire-Trainer
+    lösbar“, „‚Nicht üben‘ nimmt die Stelle aus der Wiederholung“). Alte Stände: eigeneabweichungen.test „Format
+    11 ohne das Feld liest sich …
+  - N2980 (geprüft): blindschach.spec grün (Feld sehen 12 Fragen; Stellung merken mit Merkzeit, Ablauf von
+    selbst; Blind ziehen mit unmöglichem Zug, Lösung zeigen, Textfeld und Bausteine). Trainerring:
+    speicher/fortschritt.ts erstmalsTrainiert …
+  - N2983 (geprüft): partienabruf.spec „Grenze von 50 Partien“ grün; Text de.json: „Es bleiben höchstens 50
+    Partien gespeichert: Dafür fallen N ältere weg, Begegnungen aus dem Abenteuer zuerst“ (Einzahlvariante
+    vorhanden); Code …
+  - N2995 (geprüft): dist/gegner/bots: 84 PNG, alle 144 × 144; dist/gegner/sammlung: 120 PNG, 144 × 144 (5
+    Altersgruppen à 24). Spielen › Gegner: alle Stufen aufgeklappt, 128 Bilder, alle aus gegner/bots/, keines
+    ohne Inhalt (naturalWidth > 0). …
+  - Q2-1 (entschieden nach Regel 9, ohne freies Beschreibungsfeld): Nicht durch Code oder Entscheidungen
+    erledigt (ENTSCHEIDUNGEN.md: „bleibt Rückfrage Q2-1“). Das Speicherformat ist in der Beta kein Grund mehr;
+    nach Regel 9 müsste Claude die Empfehlung „ohne freies Feld“ eigentlich gleich als …
+  - Q10-2 (geprüft): Karte „Deine Spielstärke“ unter Spielen im Handymaß hell und dunkel fotografiert
+    (q10-2-light.png, q10-2-dark.png, mit eingespielten Wertungen): Titel mit Info-Knopf, darunter der Maßstab
+    Lichess / chess.com / FIDE als …
+  - N2598 (geprüft): Rückfrage mit umgesetzter Empfehlung (Regel 9). Funktion in Runde 1 belegt (heute-
+    zustaende.spec.ts:190, Einheitstest musterausPartien). Meine Beurteilung: Bei einer Spanne von ±954 wäre
+    jeder Endspiel-Hinweis Zufall; …
+  - N2190 (behoben): Skript heute.js: Lerntag und Wochenziel eingespielt, drei Stände für besiegt (a: Lotte
+    Blitz; b: dazu Tom Blitz, Lotte Schnellschach; c: mehr), Uhr auf Do 29.10.2026; Fotos heute-hell-a-
+    auftraege.png, heute-dunkel-a-ziele.png …
+  - N2257 (geprüft): Skript lernpfad.js, Fotos lp-hell-voll.png, lp-dunkel-voll.png, lp-dunkel-um12.png, lp-
+    hell-neben4.png. (1) Die fünf Bänder sind unterscheidbar und stimmig: Schachbrett mit Koordinaten,
+    Morgendämmerung mit Sonne, grüne Hügel …
+  - N2266 (geprüft): Skript kaplink.js, Foto kap1-link-hell.png und -dunkel: Karte „Training und Übungen“ in
+    Kapitel 1: Trainer (Röntgen, Zähltrainer), dann der Link „Training zu diesem Kapitel (Website)“ →
+    /training/kap01/, dann Trennlinie und …
+  - N2940 (geprüft): Skript falle.js (falle.json auf Praxisfallen und Lichess-Geschenke eingeschränkt): Alle
+    vier Praxisfallen erscheinen (f4 d6 fxe5??, f4 Sc6 fxe5??, Zweispringer Sxe4?? d5, dxe7?? Lxf2+). Vor der
+    Entscheidung steht bei allen …
+  - N2261 (geprüft): Skript training.js, 360/390/412 px, hell und dunkel (training-hell360.png, training-
+    dunkel390.png u. a.). Titelbreiten gemessen: Alle vier Titel enden innerhalb ihrer Kachel (z. B.
+    „Fehlerdatenbank“ 176 ≤ 176 px, zweizeilig …
+  - N2221 (geprüft): Fotos taktik-start-hell390-voll.png, taktik-start-dunkel390.png: Beispielbrett
+    (Grundreihenmatt) mit „Finde den Zug, der gewinnt“ und einem Satz, drei Zeilen „Aufgaben · Motiv · Stufe“,
+    großer Knopf „Runde starten · 8 …
+  - N1072 (geprüft): (1) Alle 20 Themennamen (de.json zusatzaufgaben.thema.*) stehen so im Glossar des Buches
+    (geprüft gegen glossar.json: Hängend, Gabel, Fesselung, Spieß, Abzugsschach, Doppelschach, Hinlenkung,
+    Räumung, Beseitigung der …
+  - N1023 (geprüft): Skript zeit.js (Kurzpläne › Taktik auf Zeit › Zeitrunde starten), Foto zeit-lauf.png: Uhr
+    „Noch 2:59“, Stand „Richtig: 0, falsch: 0 von 3 erlaubten Fehlern.“, Auftrag, Brett 374 px (Felder 47 px,
+    über der Mindestgröße 44 px), …
+  - N2002 (geprüft): Stufenregeln (Runde 1) beurteilt: (1) Zähltrainer „leicht“ bis drei beteiligte Figuren ohne
+    Motiv, „schwer“ mit vielen Figuren oder Batterie/Fesselung: genau die Fälle, an denen das Zählen aus Kapitel
+    1 kippt; passt. (2) …
+  - N2012 (behoben): Skript abw.js: Abweichungsmodus, Spanisch als Weiß. Die Engine verlässt das Buch mit 3… Lc5
+    (Klassische Verteidigung, eine echte, häufige Abweichung, auf die Weiß mit c3/0-0 statt dem Buchplan
+    reagieren muss). „Hinweis: Was …
+  - N1061 (behoben): Alle 48 Kurztexte der Klassiker gelesen und gegen mein Wissen der Schachgeschichte geprüft
+    (Orte, Jahre, Züge, Beinamen). 46 stimmen und lesen sich gut (knapp, je ein Bild, eine Wende, ein Ergebnis).
+    Zwei Befunde in …
+  - N2165 (behoben): (1) Häufigkeit: Erstes sicher in der dritten Runde, danach 1/12, höchstens eins am Tag. Bei
+    83 Stücken dauert das Sammeln Monate; das erste kommt früh genug, um das Album zu entdecken. Passt. (3) Alle
+    83 Texte gelesen …
+  - N1036 (geprüft): Fehler aus Runde 1 behoben: Beide Fotosätze sind am 5.12.2026 neu erzeugt (34 deutsch, 34
+    englisch); das englische „Square“ zeigt jetzt die Regel des Quadrats, alle zeigen die Leiste mit „Variante“
+    (Vergleichsbild …
+  - N2341 (geprüft): Daueranfrage; die Legenden sind fest je Werkzeug, alle 34 Fotos in Runde 1 gegen das Brett
+    geprüft, die neuen Fotos haben dieselben Werkzeuge und Legenden (Stichprobe Quadrat: Bauernweg gold, Quadrat
+    grau gepunktet, König rot …
+  - N2290 (behoben): Skript nach.js, Fotos steckbriefe-hell.png, steckbriefe-dunkel-voll.png, glossar-f-hell.png
+    und -dunkel. (1) Zwei Stämme 1. e4 „Königsbauer“ und 1. d4 „Damenbauer“, verzweigt bis zur Eröffnung, 13
+    Karten mit Minibrett: …
+  - N2370 (behoben): Skript tour.js (frischer Start, Startwahl, „Ich lese das Buch“, alle 9 Karten als Foto
+    tour-0-startwahl.png bis tour-9.png). Eindruck: Die Tour nimmt an die Hand: Willkommen, „Heute“ mit nächstem
+    Schritt, Lernpfad, …
+  - N2404 (geprüft): Fotos lp-hell-voll.png, lp-dunkel-voll.png, lp-dunkel-um12.png, lp-hell-neben4.png: Die
+    Sternfelder („0/5“) stehen abwechselnd links und rechts der Station, nah genug zur Zuordnung, ohne den
+    gepunkteten Weg zu kreuzen; …
+  - N2530 (geprüft): Funktion in Runde 1 belegt (oldsicilian-offline.png, Variante bis 7. Te1+ „Variante zu
+    Ende“). Länge beurteilt: Nach 1. e4 c5 2. Sf3 Sc6 (Name) folgen zehn Halbzüge, die Weiß zur Rochade und zum
+    Turmschach e1 führen; die …
+  - N2920 (behoben): Schritte: Ich habe eine Partie gegen Frau Schulz gespielt, sie ausgewertet und die
+    Zeitleiste geöffnet. Erwartet: Bei einem Fehler sieht man sofort, wie man die Stellung nochmal spielt.
+    Beobachtet: Der einzige Weg ist das …
+  - N2930 (geprüft): Runde 1 hat den Nachweis erbracht. Die Auswahl der Ziele halte ich für richtig. Remis-Ziele
+    sind für Einsteiger nützlich. Keine Änderung nötig.
+  - N990 (geprüft): Die neuen Pixelporträts sind in der Sprechblase und im Glückwunschfenster gut zu erkennen.
+    In der Reihe wirken sie als Gruppenzeichen. Bilder: bilder/gruppe-frei.png, gruppe-blase.png, gruppe-
+    gratulation.png.
+  - N1034 (behoben): Ich habe alle 48 Sprüche und die Vorstellungen der Rivalen gelesen. Fast alle sind
+    freundlich und passend. Falsch ist nur rivale.spruch.endspieler.botNiederlage in de.json: „Gut gespielt! Du
+    hast es gar nicht erst zum Endspiel …
+  - N1083 (behoben): (1) Die Vorgabe 0 % ist richtig: Wer eine Eröffnung festlegt, will sie sehen. (2) „Eröffnet
+    gern: …“ und „(und 1 weitere)“ passen. (3) Die Abweichung gilt je Buchzug (spiel/boteroeffnung.ts,
+    mitAbweichung). Bei 50 % verlässt …
+  - N2602 (geprüft): Ich habe zwei echte Partien ausgewertet. Die zweite war 1.e4 e5 2.Sf3 Sc6 3.Lc4 Sf6 4.Sa3
+    d5 5.O-O Sxe4 6.d3 Sxf2 7.h3 … Jeder Grund passt zum Zug: - 4.Sa3: besser d3, „Drohung stehen gelassen“ -
+    7.h3: besser Txf2, „Drohung“ …
+  - N2910 (geprüft): Den Mittelspielfall habe ich in beiden Partien gesehen. Ohne Struktur heißt es „Typischer
+    Plan: Die drei Planfragen …“; das ist kurz und richtig. Den Endspielfall (Turmendspiel, Abb. 9.23) hat Runde
+    1 vorgeprüft. Die Typen …
+  - N1044 (geprüft): (1) Das Mittelspiel begann in Partie 1 ab Zug 8 und in Partie 2 ab Zug 10. Davor waren
+    Figuren getauscht oder standen eng beieinander; das wirkt richtig. (2) Der Wechsel zeigt „Neue Phase ab
+    hier. Mittelspiel: …“ mit dem …
+  - N1030 (geprüft): Die Zuordnung der Fehlerarten zu den Kapiteln passt zum Buch (W1 und so weiter als
+    Buchbezug). „Merken“ nur bei ?? und verpasstem Gewinn ist richtig. Empfehlung: so lassen. Nebenbefund:
+    „Kommt als Karte in die Wiederholung …
+  - N2950 (behoben): Alle Fließtexte über den Hintergründen haben nach der Korrektur 88 %/80 % mindestens 5,0 :
+    1 Kontrast (kontrast.py). Das Titelband („Sammler“, fett 13 px, rgb(125,96,7)) bleibt hell darunter: -
+    Bibliothek 4,13 : 1 - Nordlicht …
+  - N2246 (geprüft): Ein leeres Profil ist klar. Es zeigt gestrichelte Kacheln, graue Umrisse, „Noch keine
+    Wertung.“ und den Knopf „Erste Partie“. Bilder: bilder/profil-leer-*.png.
+  - N2240 (behoben): Schritte: Über die Probe alle 30 Abzeichen verdienen (Aufgabenseite, abzeichen-probe), dann
+    Profil › Erfolge. Erwartet: Der Streifen „Zuletzt verdient“ zeigt ein Stück oder nichts. Beobachtet: „Dein
+    erstes Stück wartet: Engine …
+  - N2136 (geprüft): Die Namen der Abzeichen und Regale sind verständlich und passen zum Buch (englische Fassung
+    siehe N2515).
+  - N1090 (geprüft): Die Stufennamen und EP-Schwellen sind stimmig („Stufe 1 von 10: Erster Zug“, 100 EP bis
+    „Entwicklung“). Die Freischaltungen im Aussehen (ab Stufe 3, 4, 6, 9, 10) sind sinnvoll verteilt.
+  - N2181 (geprüft): Bronze, Silber und Gold sind hell und dunkel klar zu unterscheiden (bilder/themenkarte-
+    light.png, themenkarte-dark.png). Die Meldung „Fesselung: Bronze!“ erscheint. Die Gewichtung 10/25/50 passt.
+    Kleinigkeit: Der Link „Teilen“ …
+  - N2212 (geprüft): Lerntage sind Tage mit einer Lernart (speicher/aktivitaet.ts, LERNARTEN). In meinem Lauf
+    ergaben 8 Trainerantworten genau einen goldenen Tag am 6.; das stimmt.
+  - N2304 (geprüft): Fünf Schalter von 52 × 32 in Zeilen von 44 bis 46 px. Kein Einstellungsschlüssel seit
+    31.10. fehlt (Vergleich mit dem ältesten Commit 79870685a). Die Unterseiten sind vollständig. Log:
+    einstellungen.log, Bilder: …
+  - N2515 (behoben): Ich habe die App auf Englisch durchgesehen (englisch.log). Ungeschickt oder irreführend
+    sind: diff --- app/src/i18n/en.json - "… Nothing works yet: capturing does not win material." (Doppelpunkt
+    nach „3 against 3:“) + "… …
+  - N1040 (behoben): python -m pipeline.wiki --zeigen: app 389 Seiten, spiel 94 Seiten. Echte Seiten habe ich
+    lokal im Wiki der App gezeigt (gemockte Übersicht, 1280 px; bilder/wiki-*.png). 1. Der Seitentitel steht
+    doppelt: als h2 und als „# …“ …
+  - N2433 (geprüft): 765 Abbildungen, 19 Trainer (training/trainer.ts) und 84 Bots stimmen. Nebenbefund:
+    6-zahlen.md nennt „Datenformat Version 11“, aber SCHEMA_VERSION ist 12 (speicher/format.ts:89, seit Commit
+    5c81047a4).
+  - N2600 (geprüft): „So siehst du gerade aus“ lädt zum Ausprobieren ein. Gesperrte Kacheln zeigen Schloss,
+    Bedingung und Balken. Kleinigkeit: „Konfetti: Farben der App“ neben „Hintergrund: Konfetti“ liest sich
+    doppelt.

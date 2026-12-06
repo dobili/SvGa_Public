@@ -20,6 +20,7 @@ import {
   zielschluessel,
 } from "./ziele";
 import { namensliste } from "./zielringe";
+import { ANFANG, passendesBuendel } from "./zielreichweite";
 import { zielvorschlaege } from "./zielvorschlaege";
 
 const JETZT = new Date("2026-10-31T12:00:00Z");
@@ -156,6 +157,14 @@ describe("Vorschläge", () => {
       .map((v) => v.ziel)
       .flatMap((z) => (z.art === "bot" && z.zeitart === "egal" ? [z.bot] : []));
     expect(bots.every((b) => botsDesBuendels("1-3").includes(b))).toBe(true);
+  });
+});
+
+describe("passendesBuendel", () => {
+  it("Einsteiger bekommen Stufe 1–3, Wertung 900 Stufe 4–5 (N2190, N2592)", () => {
+    expect(passendesBuendel(ANFANG)).toBe("1-3");
+    expect(passendesBuendel(900)).toBe("4-5");
+    expect(passendesBuendel(0)).toBe("1-3");
   });
 });
 

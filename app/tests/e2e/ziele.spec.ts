@@ -64,9 +64,10 @@ test("Eigene Ziele: Vorschlag anheften, lösen, Spielen, erreicht mit Feier und 
     .getByTestId("ziel-vorschlag")
     .filter({ hasText: "Besiege Lotte im Schnellschach." });
   await expect(vorschlag).toBeVisible();
-  // Nur begonnene Orden (N2190): Tom (Stufe 1–3), Lotte im Schnellschach und der Orden „Stufe
-  // 1–3: jeder Bot einmal“; keiner der Stufe 4–5 oder höher.
-  await expect(ziele.getByTestId("ziel-vorschlag")).toHaveCount(3);
+  // Bot-Orden nur begonnen oder passend zur eigenen Stärke (N2190): Tom (Stufe 1–3), Lotte im
+  // Schnellschach, der Orden „Stufe 1–3: jeder Bot einmal“ und weitere Ringe; keiner der Stufe
+  // 4–5 oder höher (höchstens fünf Vorschläge).
+  await expect(ziele.getByTestId("ziel-vorschlag")).toHaveCount(5);
   await expect(ziele.getByTestId("ziel-vorschlag").filter({ hasText: "4–5" })).toHaveCount(0);
 
   await vorschlag.getByRole("button", { name: "Anheften" }).click();

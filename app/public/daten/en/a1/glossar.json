@@ -4387,6 +4387,35 @@
    "verweise": []
   },
   {
+   "begriff": "Ladder mate",
+   "text": [
+    {
+     "art": "text",
+     "text": "Mating with two major pieces: one blocks a rank, the other gives check on the next one, step by step, until the king stands on the edge (Chapter 7, ",
+     "stil": "normal"
+    },
+    {
+     "art": "stelle",
+     "text": "Section 7.4",
+     "anker": "treppenmatt-7"
+    },
+    {
+     "art": "text",
+     "text": ").",
+     "stil": "normal"
+    }
+   ],
+   "stellen": [
+    {
+     "anker": "treppenmatt-7",
+     "kapitel": 7,
+     "abschnitt": "7.4",
+     "abbildung": "7.39"
+    }
+   ],
+   "verweise": []
+  },
+  {
    "begriff": "LAP principle",
    "text": [
     {
@@ -7448,35 +7477,6 @@
      "kapitel": 8,
      "abschnitt": "8.7",
      "abbildung": "8.37"
-    }
-   ],
-   "verweise": []
-  },
-  {
-   "begriff": "Ladder mate",
-   "text": [
-    {
-     "art": "text",
-     "text": "Mating with two major pieces: one blocks a rank, the other gives check on the next one, step by step, until the king stands on the edge (Chapter 7, ",
-     "stil": "normal"
-    },
-    {
-     "art": "stelle",
-     "text": "Section 7.4",
-     "anker": "treppenmatt-7"
-    },
-    {
-     "art": "text",
-     "text": ").",
-     "stil": "normal"
-    }
-   ],
-   "stellen": [
-    {
-     "anker": "treppenmatt-7",
-     "kapitel": 7,
-     "abschnitt": "7.4",
-     "abbildung": "7.39"
     }
    ],
    "verweise": []

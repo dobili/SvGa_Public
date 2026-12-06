@@ -14277,7 +14277,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 136
+       "value": 186
       },
       {
        "name": "kollision",
@@ -17012,8 +17012,8 @@
      "id": 128,
      "name": "dd6KaktusBluehend",
      "type": "moebel",
-     "x": 1754,
-     "y": 334,
+     "x": 1722,
+     "y": 350,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -17022,7 +17022,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 358
+       "value": 374
       },
       {
        "name": "kollision",
@@ -17355,8 +17355,8 @@
      "id": 139,
      "name": "wdsGeroell",
      "type": "moebel",
-     "x": 862,
-     "y": 375,
+     "x": 910,
+     "y": 391,
      "width": 20,
      "height": 22,
      "rotation": 0,
@@ -17365,7 +17365,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 389
+       "value": 405
       },
       {
        "name": "kollision",
@@ -17783,7 +17783,7 @@
      "id": 155,
      "name": "wdsGeroell",
      "type": "moebel",
-     "x": 386,
+     "x": 418,
      "y": 404,
      "width": 20,
      "height": 22,

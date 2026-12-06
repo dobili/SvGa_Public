@@ -34,7 +34,7 @@
     "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
     "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
     "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
-    "#...................................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb...............................................#.................#",
+    "#...................................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.................................................................#",
     "#..........#........................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb..............................................####...............#",
     "#.........###.......................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.............................................######......#.......#",
     "#.##.....########...................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb....................................#......########.....#####....#",
@@ -629,6 +629,7 @@
   ],
   "markierung": ["s"],
   "kante": "klippe",
+  "wandart": "sandRot",
   "fels": "rot",
   "buchten_laengs": {
     "b": 4

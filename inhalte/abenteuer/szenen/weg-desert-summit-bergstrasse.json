@@ -190,16 +190,19 @@
     {
       "moebel": "wds6LeitplankeL8",
       "feld": [15, 97],
+      "versatz": [8, 0],
       "bauteil_ok": true
     },
     {
       "moebel": "wds6LeitplankeL8",
       "feld": [23, 97],
+      "versatz": [8, 0],
       "bauteil_ok": true
     },
     {
       "moebel": "wds6LeitplankeL5",
       "feld": [31, 97],
+      "versatz": [8, 0],
       "bauteil_ok": true
     },
     {
@@ -208,7 +211,7 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "wds6LeitplankeQ3",
+      "moebel": "wds6LeitplankeQ4",
       "feld": [36, 94],
       "bauteil_ok": true
     },
@@ -230,6 +233,7 @@
     {
       "moebel": "wds6LeitplankeQ3",
       "feld": [3, 64],
+      "versatz": [6, 6],
       "bauteil_ok": true
     },
     {
@@ -240,6 +244,7 @@
     {
       "moebel": "wds6LeitplankeL6",
       "feld": [15, 37],
+      "versatz": [8, 0],
       "bauteil_ok": true
     },
     {
@@ -248,7 +253,7 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "wds6LeitplankeQ3",
+      "moebel": "wds6LeitplankeQ4",
       "feld": [21, 34],
       "bauteil_ok": true
     },

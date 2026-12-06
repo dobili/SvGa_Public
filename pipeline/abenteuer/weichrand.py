@@ -21,7 +21,8 @@ from dataclasses import dataclass, field
 from PIL import Image
 
 from pipeline.abenteuer.bodenraster import HOLZ_BOEDEN
-from pipeline.abenteuer.kartenbau import WASSER, K, raster
+from pipeline.abenteuer.kartenbau import WAND, WASSER, K, raster
+from pipeline.abenteuer.klippe import strassenzeichen, treppenfelder
 from pipeline.abenteuer.randmaler import Ringe, landfarbe, maske, ringe, wasserfarbe, wegfarbe
 from pipeline.abenteuer.randzug import flaeche, randzuege
 from pipeline.abenteuer.saum import GRUEN
@@ -93,6 +94,35 @@ def wasserauftrag(szene: dict, gezeichnet: dict, kachel_aus: Callable[[str], Ima
     return auftrag
 
 
+def felstreppen(szene: dict) -> set[Feld]:
+    """Die Felder der Felstreppen (``klippe.treppenfelder``), auf denen ein Weg die Kante quert.
+
+    Warum: Kartendurchsicht Zedernpfad (6.12.2026): Der weiche Wegrand malte den Erdweg über die
+    halbe Treppe, jede der vier Treppen sah zerrissen aus (eine Hälfte eine halbe Kachel tiefer).
+    Diese Felder bleiben deshalb Kacheln (``hart``). Beispiel: Zedernpfad, Treppe (59..60, 22..24).
+    Sonderfall: Szenen ohne ``"kante": "klippe"`` haben keine Felstreppen (leere Menge).
+    """
+    if szene.get("kante") != "klippe":
+        return set()
+    bruecken = set(szene.get("bruecken", []))
+    zeilen = ["".join(WASSER if z in bruecken else z for z in zeile) for zeile in raster(szene)]
+    stufen = {(x, y) for x, y, _ in treppenfelder(zeilen, strassenzeichen(szene))}
+    return {f for f in stufen if _zwischen_fels(zeilen, stufen, f)}
+
+
+def _zwischen_fels(zeilen: list[str], stufen: set[Feld], feld: Feld) -> bool:
+    """Ob die Stufenreihe des Felds links und rechts direkt an Fels stößt.
+
+    Warum: ``treppenfelder`` erkennt auch eine Reihe über der Kante als Treppe, wenn die Wand erst
+    zwei, drei Felder daneben liegt (Zedernpfad, Treppe 3, Reihe 9). Dort malt der Weg weiter
+    darüber; sonst schwebte eine Stufe über der Felskante.
+    """
+    x, y = feld
+    links = next(a for a in range(x, -1, -1) if (a - 1, y) not in stufen) - 1
+    rechts = next(a for a in range(x, len(zeilen[y])) if (a + 1, y) not in stufen) + 1
+    return all(0 <= a < len(zeilen[y]) and zeilen[y][a] == WAND for a in (links, rechts))
+
+
 def wegauftraege(
     szene: dict, gezeichnet: dict, boeden: dict, kachel_aus: Callable[[str], Image.Image]
 ) -> list[Auftrag]:
@@ -104,8 +134,10 @@ def wegauftraege(
     Für das Watt ist jeder Boden Land außer Wasser und Holz (Raststätte am Wattenmeer: Vorher
     stieß es in Kachelstufen an den Strand).
     Sonderfall: Der Grundboden der Szene selbst bekommt keinen Auftrag.
+    Felstreppen (``felstreppen``) bleiben Kacheln, damit der Weg die Treppe nicht übermalt.
     """
     grund = szene.get("boden", "gras")
+    treppen = felstreppen(szene)
     auftraege = []
     for art in sorted({a for a, _ in gezeichnet.values()}):
         angabe = boeden.get(art, {})
@@ -118,6 +150,7 @@ def wegauftraege(
             stil=lambda land: "gras" if land in GRUEN else "schlicht",
             wasser=False,
         )
+        auftrag.hart = auftrag.felder & treppen
         # Watt liegt wie Wasser in der Landschaft: Sein Rand ist gegen jeden Boden weich.
         watt = art == WATT
         _nachbarn(

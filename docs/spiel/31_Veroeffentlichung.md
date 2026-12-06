@@ -106,8 +106,8 @@ entscheiden).
 
 | Nr. | Punkt                        | Stand                | Beleg, was fehlt                                                                                                                                                                                                                                                                                                                                                                                                               |
 | --- | ---------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| A1  | Google Play                  | **offen**            | Als Trusted Web Activity (Bubblewrap) möglich. Für eine App für Kinder gilt das Familienprogramm (Richtlinien für Familien, Altersgruppen, Datenschutzangaben, IARC-Altersfragebogen). Neue private Entwicklerkonten müssen vor der Freigabe einen geschlossenen Test mit mindestens 12 Testern über 14 Tage durchführen                                                                                                       |
-| A2  | Apple App Store              | **offen, schwierig** | Apple lehnt reine Webseiten-Hüllen ab (Richtlinie 4.2). Die Kategorie „Kids“ verbietet fremde Analyse und Werbung (1.3, 5.1.4), das passt. Aber: Die App steht unter GPL und enthält fremden GPL-Code (Stockfish, chessops); die FSF hält die Bedingungen des App Store für unvereinbar mit der GPL. Der Autor kann diese Bausteine nicht umlizenzieren. Bitte fachlich prüfen lassen, bevor Arbeit in eine iOS-Fassung fließt |
+| A1  | Google Play                  | **geplant (6.12.)**  | Als Trusted Web Activity (Bubblewrap) möglich. Für eine App für Kinder gilt das Familienprogramm (Richtlinien für Familien, Altersgruppen, Datenschutzangaben, IARC-Altersfragebogen). Neue private Entwicklerkonten müssen vor der Freigabe einen geschlossenen Test mit mindestens 12 Testern über 14 Tage durchführen                                                                                                       |
+| A2  | Apple App Store              | **entfällt (6.12.)** | Apple lehnt reine Webseiten-Hüllen ab (Richtlinie 4.2). Die Kategorie „Kids“ verbietet fremde Analyse und Werbung (1.3, 5.1.4), das passt. Aber: Die App steht unter GPL und enthält fremden GPL-Code (Stockfish, chessops); die FSF hält die Bedingungen des App Store für unvereinbar mit der GPL. Der Autor kann diese Bausteine nicht umlizenzieren. Bitte fachlich prüfen lassen, bevor Arbeit in eine iOS-Fassung fließt |
 | A3  | Lizenzen der Grafik im Store | **Autor**            | LimeZu und die anderen Pakete erlauben kommerzielle Spiele; ein Store-Vertrieb ist damit nach meiner Lesart gedeckt. Bei Maru erst nach L4                                                                                                                                                                                                                                                                                     |
 
 ---
@@ -129,8 +129,9 @@ Fragen an den Autor; was eindeutig war, ist schon umgesetzt (Widerspruch genügt
   Startseite des Spiels. Noch nicht umgesetzt, weil der Autor das Alter der Zielgruppe festlegt.
 - **R5 KI-Hinweis:** Abspann und Lizenzseite sagen „mit KI erzeugt (PixelLab, Gemini)“. Falls der
   Autor den Hinweis auch am Spielstart möchte: ein Satz im Einstieg genügt.
-- **R6 Store:** Ist eine Fassung für Google Play oder den App Store geplant? Wenn ja, vor der
-  Arbeit die GPL-Frage für Apple fachlich klären lassen (A2).
+- **R6 Store:** Entschieden am 6.12.2026: Google Play und die eigene Website, kein Apple App Store
+  (zu teuer). Ein weiterer Bezahlweg ist offen. Verkaufen ist mit der GPL vereinbar, solange der
+  Quelltext offen bleibt (dieses Repository); Buchtext und Paketbilder liegen außerhalb.
 - **R7 Gerätetests:** G1 bis G4 bitte vor 1.0 einmal durchgehen (in `docs/AUFGABEN_AUTOR.md`
   übernehmen).
 

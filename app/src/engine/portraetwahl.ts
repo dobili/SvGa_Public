@@ -75,6 +75,6 @@ export function portraetwahlAus(wert: unknown): Portraetkennung | null {
 }
 
 /** Die Altersgruppe eines Porträts. Beispiel: "bild-025" → "jugendlich". */
-export function gruppeVon(kennung: Portraetkennung): Altersgruppe {
+export function gruppeVon(kennung: string): Altersgruppe {
   return PORTRAETWAHL.find((p) => p.kennung === kennung)?.gruppe ?? ALTERSGRUPPEN[0];
 }

@@ -9,7 +9,7 @@
 import { BLINDE_FLECKEN, type BlinderFleck } from "../engine/blindeFlecken";
 import { FEHLERARTEN, type Fehlerart } from "../engine/fehlerart";
 import type { EigenerGegner } from "../engine/gegner";
-import { portraetwahlAus } from "../engine/portraetwahl";
+import { bildkennungAus } from "../engine/bildkennung";
 import { REGLERARTEN, reglerstufeAus, type Reglerstufen } from "../engine/eigenstufen";
 import { GEGENUEBER, STILNAMEN, STILPROZENTE, type Stilmix, type Stilname } from "../engine/stile";
 import { menschenwerteAus } from "./menschenwerte";
@@ -157,11 +157,11 @@ function eroeffnungsteilAus(roh: Roh): Pick<EigenerGegner, "eroeffnungen" | "abw
 }
 
 /**
- * Das Porträt eines gespeicherten Gegners: aus der Sammlung, frühere aus der Liste gehen über
+ * Das Porträt eines gespeicherten Gegners: aus der Sammlung oder eines besiegten Bots, frühere aus der Liste gehen über
  * (engine/portraetwahl.ts); selbst gebaute aus dem früheren Baukasten fallen weg.
  */
 function portraetAus(roh: unknown): Pick<EigenerGegner, "portraet"> {
-  const kennung = portraetwahlAus(roh);
+  const kennung = bildkennungAus(roh);
   return kennung ? { portraet: kennung } : {};
 }
 

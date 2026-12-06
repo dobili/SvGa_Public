@@ -18,6 +18,7 @@ import { GRUND_NACHTABZEICHEN } from "./nachtabzeichen-grund";
 import { WOCHEN_NACHTABZEICHEN } from "./nachtabzeichen-wochen";
 import { ZIEL_NACHTABZEICHEN } from "./nachtabzeichen-ziele";
 import { RIVALEN_NACHTABZEICHEN } from "./nachtabzeichen-rivalen";
+import { TURNIER_NACHTABZEICHEN } from "./nachtabzeichen-turnier";
 import { AUFTRAG_NACHTABZEICHEN } from "./nachtabzeichen-auftraege";
 import { KAPITEL_NACHTABZEICHEN } from "./nachtabzeichen-kapitel";
 import { BOTALBUM_NACHTABZEICHEN } from "./nachtabzeichen-botalbum";
@@ -46,6 +47,7 @@ const NACHTABZEICHEN: Readonly<Record<string, Nachtangabe>> = {
   ...REKORD_NACHTABZEICHEN,
   ...ZIEL_NACHTABZEICHEN,
   ...RIVALEN_NACHTABZEICHEN,
+  ...TURNIER_NACHTABZEICHEN,
   ...AUFTRAG_NACHTABZEICHEN,
   ...MEISTERSCHAFT_NACHTABZEICHEN,
   ...KAPITEL_NACHTABZEICHEN,

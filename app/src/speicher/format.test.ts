@@ -2,6 +2,7 @@
  * Tests für das Format der Nutzerdaten (Konzept 13: „Jedes frühere Format wird korrekt
  * umgewandelt“).
  */
+import { LEERER_TURNIERSTAND } from "../training/monatsturnier";
 import { describe, expect, it } from "vitest";
 import {
   einstellungenAus,
@@ -133,6 +134,8 @@ describe("Format 1", () => {
         abenteuersicherungen: [],
         // Format 12: keine eigenen Eröffnungsabweichungen.
         eigeneAbweichungen: LEERER_ABWEICHUNGSSTAND,
+        // Monatsturnier (zusätzliches Feld): kein Turnier, leere Historie.
+        turnier: LEERER_TURNIERSTAND,
         // Format 7: Felder der Gamifizierung leer, das Tagesprotokoll aus den Datumsangaben
         // nachgetragen (die Übung hat kein gültiges Datum und zählt nicht).
         ...LEERE_GAMIFIZIERUNG,

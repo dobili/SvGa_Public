@@ -45,8 +45,12 @@ export interface Spielwahl {
   readonly mit: (teil: Partial<Spielvorlieben>) => void;
   /** Eine eigene Stellung übernehmen; der Leser spielt zunächst die Seite am Zug. */
   readonly uebernimm: (fen: string) => void;
-  /** Beginnt die Partie mit dieser Wahl (oder einer abgewandelten, etwa dem Vorschlag). */
-  readonly beginne: (wahl: Wahl) => void;
+  /**
+   * Beginnt die Partie mit dieser Wahl (oder einer abgewandelten, etwa dem Vorschlag). Gibt die
+   * Kennung der neuen Partie zurück (null: nicht spielbar), damit etwa das Monatsturnier sie sich
+   * merken kann.
+   */
+  readonly beginne: (wahl: Wahl) => string | null;
 }
 
 /** Die Wahl beim Öffnen: Vorlieben, Seite am Zug, Eröffnung wie Menschen (seit 0.2.128). */
@@ -64,7 +68,7 @@ function useBeginne(
   fen: string,
   abbildung: string | undefined,
   probe?: Probeherkunft,
-): (wahl: Wahl) => void {
+): (wahl: Wahl) => string | null {
   const { navigiere } = useNavigation();
   const eigene = useSpeicher((z) => z.daten.spiel.eigeneGegner);
   // Seit 0.2.143: mit Maia, wenn das Paket geladen und eingeschaltet ist (gilt für die Partie).
@@ -106,10 +110,11 @@ function useBeginne(
       ...(probe ? { probe } : {}),
     };
     const partie = neuePartie(einstellung, neueKennung(), new Date().toISOString());
-    if (!partie) return;
+    if (!partie) return null;
     const ablage = probe ? mitProbe : mitLaufender;
     void aendere((d) => ({ ...d, spiel: ablage(mitVorlieben(d.spiel, v), partie) }));
     navigiere({ bildschirm: "partie", id: partie.id });
+    return partie.id;
   };
 }
 

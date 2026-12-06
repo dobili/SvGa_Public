@@ -8,10 +8,10 @@
  * Startseite zeigt ihre Kachel. Die Bilder der Kacheln sind die vorhandenen Zeichen der App
  * (Ergänzung des Autors, 31.10.2026): eigene Stufe der Schieberegler, eigene Bots der Stift am
  * Menschen, Mensch gegen Mensch die zwei Menschen wie bisher in der Gegnerwahl; „Gegner
- * aussuchen“ zeigt vier Porträts.
+ * aussuchen“ zeigt vier Porträts. Seit 6.12.2026 dazu „Monatsturnier“ mit dem Pokal.
  * Abhängigkeiten: seiten/*.tsx, engine/gegner.ts, gegner/gegnerportraet.ts, i18n, lucide-react.
  */
-import { SlidersHorizontal, UserPen, Users } from "lucide-react";
+import { SlidersHorizontal, Trophy, UserPen, Users } from "lucide-react";
 import type { ComponentType, ReactNode } from "react";
 import { GEGNER, istSpassbot, type EigenerGegner } from "../../../engine/gegner";
 import { STUFEN_ZAHL } from "../../../engine/stufen";
@@ -21,6 +21,8 @@ import { EigeneBotsSeite } from "./seiten/EigeneBotsSeite";
 import { EigeneStufeSeite } from "./seiten/EigeneStufeSeite";
 import { FreiePartie } from "./seiten/FreiePartie";
 import { GegnerAussuchen } from "./seiten/GegnerAussuchen";
+import { TurnierSeite } from "./seiten/TurnierSeite";
+import { TURNIERSEITE } from "../turnier/turnierangaben";
 
 /** Größe der Zeichen auf den Kacheln (Bildpunkte). */
 const KACHELZEICHEN = 28;
@@ -76,6 +78,14 @@ export const SPIELSEITEN: readonly Spielseite[] = [
     text: () => t("spielenneu.seite.frei.kachel"),
     bild: () => <Users size={KACHELZEICHEN} aria-hidden="true" />,
     Seite: FreiePartie,
+  },
+  {
+    // Monatsturnier gegen Bots (Wunsch des Autors, 6.12.2026): Anmeldung, Tabelle, Historie.
+    kennung: TURNIERSEITE,
+    titel: () => t("turnier.titel"),
+    text: () => t("turnier.kachel"),
+    bild: () => <Trophy size={KACHELZEICHEN} aria-hidden="true" />,
+    Seite: TurnierSeite,
   },
 ];
 

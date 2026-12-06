@@ -69,6 +69,7 @@ const ZIELE: Readonly<Record<string, Ziel>> = {
   "abzeichen:botalbum25": ALBUM,
   "abzeichen:botalbum50": ALBUM,
   "abzeichen:botalbumVoll": ALBUM,
+  "abzeichen:turniersieg": { bildschirm: "spielen", seite: "turnier" },
   "abzeichen:dreiRekorde": PROFIL,
   "abzeichen:erstesGold": PROFIL,
   "abzeichen:fuenfSilber": PROFIL,

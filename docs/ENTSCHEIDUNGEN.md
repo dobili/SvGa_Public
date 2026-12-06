@@ -9323,3 +9323,40 @@ erscheint nur bei einem Besuch; wer die App wochenlang nicht öffnet, wird nicht
   Laden, zieht der Test ohne sie (Warnung in der Konsole). Ein Rahmen nach allen Tests, Anstecker je Buchteil und
   ein freigeschalteter Bot sind Vorschläge (Bericht): Rahmen und Anstecker brauchen neue Bilder, und Bots sind
   nirgends gesperrt (nur der Gruppenmodus wartet, bis jeder Bot einer Stufe besiegt ist).
+## Monatsturnier gegen Bots (6.12.2026, Wunsch des Autors)
+
+**Was:** Je Kalendermonat ein kleines Rundenturnier aus dem Leser und fünf Bots nahe seiner
+Wertung (Spielen › Kachel „Monatsturnier“; nach der Anmeldung eine Karte „Monatsturnier ·
+Dezember“ auf der Startseite von „Spielen“ mit Stand und „Nächste Partie“). Der Leser spielt fünf
+gewertete Partien, je eine gegen jeden Bot, in beliebiger Reihenfolge; die zehn Partien der Bots
+untereinander rechnet die App aus. Tabelle mit Platz, Porträt, Name, Punkten, Partien und
+Feinwertung Sonneborn-Berger (eigene Zeile hervorgehoben), darunter die Paarungen je Runde,
+dazu die Turnierhistorie. Platz 1 mit allen fünf Partien gibt das Abzeichen „Turniersieg“, das
+den Titel „Turniersieger“ (Profil › Aussehen) freischaltet.
+
+**Warum:** Eine wiederkehrende Herausforderung mit Tabelle wie im Verein, ohne andere Menschen,
+im Stil von Rivale und Wochenaufträgen.
+
+**Wie:**
+- Zeitklasse: wählt der Leser bei der Anmeldung (Vorgabe: die Zeitklasse mit den meisten
+  gewerteten Partien, sonst Schnellschach). Wertung: die der Zeitklasse wie auf „Schnell eine
+  Partie“ (mit Schätzung aus einer anderen Zeitklasse), ohne gewertete Partie 600.
+- Auslosung (training/monatsturnier.ts): je Zielabstand −150, −75, 0, +75, +150 einer der drei
+  nächstliegenden Bots der Stufen (ohne Spaß-Bots), gewählt mit einer Saat aus Monat, Zeitklasse
+  und Wertung; Startnummern ebenso. Spielplan nach der Berger-Tafel für sechs (FIDE C.05), der
+  Leser hat Startnummer 6 und wechselt die Farbe (Schwarz, Weiß, Schwarz, Weiß, Schwarz je Runde).
+- Botpartien: Ergebnis aus der Elo-Erwartung der beim Start gespeicherten Zahlen, Remisanteil
+  30 % bei gleicher Stärke (fällt mit dem Abstand), Zufall mit Saat aus Monat und Paarung. Runde r
+  wird sichtbar, sobald der Leser r Partien gespielt hat, alle Runden mit dem Abschluss.
+- Eine Turnierpartie beginnt nur über die Karte oder die Paarungen (feste Farbe, Bedenkzeit der
+  Zeitklasse, gewertet, ohne Hilfen); das Turnier merkt sich ihre Kennung. Das Ergebnis zählt eine
+  Zeile in NACH_PARTIEENDE (training/turnierfolge.ts). Verschwindet die Partie ohne Ende (eine neue
+  Partie hat sie ersetzt), zählt sie als Niederlage; das prüft useTurnierAbgleich in der Hülle der
+  App, der auch die Ehrung schreibt und im neuen Monat das alte Turnier an die Historie gibt.
+- Speicher: neues Feld `turnier` (aktuell, historie) ohne neue Formatversion wie `profil`;
+  speicher/turnierLesen.ts liest es Feld für Feld, ältere Stände lesen sich als leer.
+- `useSpielwahl().beginne` gibt seit heute die Kennung der neuen Partie zurück.
+
+**Grenzen:** Eine Partie gegen einen Turnierbot, die nicht über das Turnier begonnen wurde, zählt
+nicht. Läuft am Monatsende noch eine Turnierpartie, zählt sie nicht mehr. Die Bots spielen nicht
+wirklich gegeneinander. Ohne gespielte Partie stehen alle auf Platz 1 (geteilt).

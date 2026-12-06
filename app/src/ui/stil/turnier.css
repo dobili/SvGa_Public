@@ -1,0 +1,150 @@
+/*
+ * Monatsturnier gegen Bots (6.12.2026): Karte mit Stand und nächster Partie, Anmeldung, Tabelle
+ * mit hervorgehobener eigener Zeile, Paarungen je Runde und Historie. Farben und Abstände aus
+ * basis.css, damit hell und dunkel stimmen; die Tabelle passt ohne Querlauf auf 320 px.
+ */
+.turnierkarte,
+.turnier-anmeldung {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--raster) * 1.5);
+}
+
+.turnierkarte > p,
+.turnier-anmeldung > p {
+  margin: 0;
+}
+
+.turnier-stand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--raster);
+}
+
+.turnier-leise {
+  display: block;
+  color: var(--text-leise);
+  font-size: var(--groesse-klein);
+}
+
+.turnier-stand .turnier-leise {
+  display: inline;
+}
+
+/* Porträt fest 56 px, der Satz daneben nimmt den Rest. */
+.turnier-gegner {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: calc(var(--raster) * 2);
+  align-items: center;
+}
+
+.turnier-gegner p {
+  margin: 0;
+}
+
+.turniertabelle {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--groesse-mittel);
+  font-variant-numeric: tabular-nums;
+}
+
+.turniertabelle th {
+  color: var(--text-leise);
+  font-size: var(--groesse-fein);
+  font-weight: 600;
+  text-align: left;
+  padding: 0 4px var(--raster);
+}
+
+.turniertabelle th:not(:nth-child(2)),
+.turnier-zahl {
+  text-align: right;
+}
+
+.turniertabelle td {
+  padding: 6px 4px;
+  border-top: 1px solid var(--linie);
+  vertical-align: middle;
+}
+
+.turniertabelle abbr {
+  text-decoration: none;
+}
+
+.turnier-bild {
+  width: 36px;
+}
+
+.turnier-bild .gegnerbild {
+  width: 32px;
+}
+
+.turnier-name {
+  overflow-wrap: anywhere;
+}
+
+.turnier-punkte {
+  font-weight: 700;
+}
+
+/* Eigene Zeile: Goldrand links und leicht getönter Grund, in beiden Farbschemata lesbar. */
+.turniertabelle tr.turnier-ich td {
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  font-weight: 700;
+}
+
+.turniertabelle tr.turnier-ich td:first-child {
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+
+.turnier-runden {
+  display: grid;
+  gap: calc(var(--raster) * 2);
+}
+
+.turnier-runde h3 {
+  margin: 0 0 4px;
+  font-size: var(--groesse-mittel);
+  color: var(--text-leise);
+}
+
+.turnier-runde ul,
+.turnier-historie {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.turnier-paarung,
+.turnier-historie li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--raster);
+  min-height: 32px;
+  border-top: 1px solid var(--linie);
+  font-size: var(--groesse-mittel);
+}
+
+.turnier-paarung.turnier-ich {
+  font-weight: 700;
+}
+
+.turnier-ergebnis {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.turnier-paarung .knopf-link {
+  align-self: center;
+  min-height: var(--tippflaeche);
+}
+
+.turnier-historie li.turnier-sieg strong {
+  color: var(--gold-text);
+}

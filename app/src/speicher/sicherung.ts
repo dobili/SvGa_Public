@@ -8,16 +8,29 @@
  * schemaVersion und App-Version“). Beim Einspielen gilt dieselbe Umwandlung wie beim Laden.
  * Abhängigkeiten: speicher/format.ts, speicher/speicher.ts.
  */
-import { wandleUm, type Nutzerdaten } from "./format";
+import { wandleUm, type Nutzerdaten, type Sicherungserinnerung } from "./format";
 import { aendere, speichere, speicherzustand } from "./speicher";
 
 /** Kennung im Kopf jeder Sicherungsdatei; Dateien ohne sie werden als fremd abgelehnt. */
 export const DATEIKENNUNG = "schach-von-grund-auf/nutzerdaten";
 /** Einrückung der Datei, damit sie sich zur Not auch von Hand lesen lässt. */
 const EINRUECKUNG = 2;
-/** Nach so vielen Tagen ohne Sicherung erscheint der sanfte Hinweis (Konzept 9.4). */
-export const HINWEIS_NACH_TAGEN = 28;
+/**
+ * Nach so vielen Tagen ohne Sicherung erscheint der sanfte Hinweis, je nach Einstellung
+ * (Konzept 9.4: vier Wochen als Vorgabe; zwei Wochen zur Wahl seit 6.12.2026).
+ */
+export const ABSTAND_TAGE: Readonly<Record<Exclude<Sicherungserinnerung, "nie">, number>> = {
+  zweiWochen: 14,
+  vierWochen: 28,
+};
+/**
+ * Safari im Browser (nicht installiert) erinnert spätestens nach einer Woche: Safari löscht die
+ * Daten einer Website nach sieben Tagen ohne Besuch (app/safarihinweis.ts). Die Erinnerung kann
+ * das nicht verhindern, aber sie hält den möglichen Verlust bei höchstens einer Woche.
+ */
+export const SAFARI_ABSTAND_TAGE = 7;
 const MS_JE_TAG = 86_400_000;
+const TAGE_JE_WOCHE = 7;
 
 export interface Sicherungsdatei {
   readonly art: typeof DATEIKENNUNG;
@@ -125,16 +138,67 @@ export function hatEigeneDaten(angabe: Inhaltsangabe): boolean {
 }
 
 /**
- * Ist es Zeit für den sanften Hinweis „Daten sichern“ (Konzept 9.4: alle vier Wochen)?
- *
- * Gezählt wird ab der letzten Sicherung, ohne Sicherung ab dem ersten Start; ohne eigene Daten
- * gibt es nichts zu sichern.
+ * Nach wie vielen Tagen ohne Sicherung erinnert die App? null: nie (Einstellung).
+ * Beispiel: ("vierWochen", false) → 28; ("vierWochen", true) → 7 (Safari im Browser).
  */
-export function sicherungFaellig(daten: Nutzerdaten, jetzt: Date): boolean {
-  if (!hatEigeneDaten(inhaltsangabe(daten))) return false;
+export function abstandTage(
+  erinnerung: Sicherungserinnerung,
+  safariImBrowser: boolean,
+): number | null {
+  if (erinnerung === "nie") return null;
+  const tage = ABSTAND_TAGE[erinnerung];
+  return safariImBrowser ? Math.min(tage, SAFARI_ABSTAND_TAGE) : tage;
+}
+
+/** Tage seit der letzten Sicherung, ohne Sicherung seit dem ersten Start (Bruchteile zählen mit). */
+function tageSeitSicherung(daten: Nutzerdaten, jetzt: Date): number {
   const seit = daten.letzteSicherung ?? daten.angelegt;
-  const tage = (jetzt.getTime() - new Date(seit).getTime()) / MS_JE_TAG;
-  return tage >= HINWEIS_NACH_TAGEN;
+  return (jetzt.getTime() - new Date(seit).getTime()) / MS_JE_TAG;
+}
+
+/**
+ * Ganze Wochen seit der letzten Sicherung für die Erinnerung („vor 5 Wochen“); null ohne Sicherung.
+ * Beispiel: gesichert vor 36 Tagen → 5.
+ */
+export function wochenSeitSicherung(daten: Nutzerdaten, jetzt: Date): number | null {
+  if (daten.letzteSicherung === null) return null;
+  return Math.floor(tageSeitSicherung(daten, jetzt) / TAGE_JE_WOCHE);
+}
+
+/**
+ * Ist es Zeit für den sanften Hinweis „Daten sichern“?
+ *
+ * Warum: Die Daten liegen nur im Browser (Konzept 9.4); wer nie sichert, verliert mit dem Gerät
+ * alles. Gezählt wird ab der letzten Sicherung, ohne Sicherung ab dem ersten Start; ohne eigene
+ * Daten gibt es nichts zu sichern. Der Abstand folgt der Einstellung (zwei, vier Wochen, nie).
+ * Eingaben: Daten, Zeitpunkt, ob Safari im Browser läuft (dann höchstens eine Woche).
+ * Beispiel: Übung gelöst, Vorgabe vier Wochen, 28 Tage später → true.
+ */
+export function sicherungFaellig(
+  daten: Nutzerdaten,
+  jetzt: Date,
+  safariImBrowser = false,
+): boolean {
+  const abstand = abstandTage(daten.einstellungen.sicherungserinnerung, safariImBrowser);
+  if (abstand === null || !hatEigeneDaten(inhaltsangabe(daten))) return false;
+  return tageSeitSicherung(daten, jetzt) >= abstand;
+}
+
+/**
+ * Der Text der Sicherungsdatei mit dem Datum dieser Sicherung, ohne es schon zu merken.
+ *
+ * Warum: Beim Teilen weiß die App erst nach dem Menü, ob der Leser die Datei wirklich
+ * weitergab; bricht er ab, bleibt die Sicherung fällig. Die Datei trägt das Datum trotzdem, damit
+ * sie nach dem Einspielen nicht gleich wieder erinnert.
+ */
+export function sicherungstext(appVersion: string, jetzt: Date): string {
+  const daten = { ...speicherzustand().daten, letzteSicherung: jetzt.toISOString() };
+  return sicherungAlsText(daten, appVersion, jetzt);
+}
+
+/** Merkt das Datum einer gelungenen Sicherung (Erinnerung beginnt neu). */
+export function merkeSicherung(jetzt: Date): Promise<boolean> {
+  return aendere((daten) => ({ ...daten, letzteSicherung: jetzt.toISOString() }));
 }
 
 /**
@@ -143,7 +207,7 @@ export function sicherungFaellig(daten: Nutzerdaten, jetzt: Date): boolean {
  * Ausgabe: der Dateiinhalt; das Herunterladen übernimmt die Oberfläche.
  */
 export async function exportiere(appVersion: string, jetzt: Date = new Date()): Promise<string> {
-  await aendere((daten) => ({ ...daten, letzteSicherung: jetzt.toISOString() }));
+  await merkeSicherung(jetzt);
   return sicherungAlsText(speicherzustand().daten, appVersion, jetzt);
 }
 

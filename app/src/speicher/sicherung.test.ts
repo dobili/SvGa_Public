@@ -42,6 +42,7 @@ describe("Rundreise", () => {
         maia: "aus",
         abenteuerton: { musik: 30, geraeusche: 50, stumm: true, untertitel: true },
         abenteuersteuerkreuz: "links",
+        sicherungserinnerung: "nie",
       },
       lernstand: { 1: [0, 2] },
       sammlung: [
@@ -122,6 +123,21 @@ describe("Prüfung der Datei", () => {
   });
 });
 
+describe("Datum erst nach gelungener Sicherung", () => {
+  it("der Text trägt das Datum, gemerkt wird es erst mit merkeSicherung (Teilen abgebrochen)", async () => {
+    frischeUmgebung();
+    const speicher = await import("./speicher");
+    const sicherung = await import("./sicherung");
+    await speicher.lade(JETZT);
+    const text = sicherung.sicherungstext("0.3.135", JETZT);
+    const pruefung = sicherung.pruefeSicherung(text, JETZT);
+    expect(pruefung.ok && pruefung.daten.letzteSicherung).toBe(JETZT.toISOString());
+    expect(speicher.speicherzustand().daten.letzteSicherung).toBeNull();
+    expect(await sicherung.merkeSicherung(JETZT)).toBe(true);
+    expect(speicher.speicherzustand().daten.letzteSicherung).toBe(JETZT.toISOString());
+  });
+});
+
 describe("Hinweis alle vier Wochen", () => {
   const mitDaten = notiereUebung(leereDaten(JETZT), { id: "a", kapitel: 1, richtig: true }, JETZT);
   const spaeter = (tage: number) => new Date(JETZT.getTime() + tage * TAG_MS);
@@ -156,5 +172,16 @@ describe("Hinweis alle vier Wochen", () => {
     const gesichert = { ...mitDaten, letzteSicherung: spaeter(28).toISOString() };
     expect(sicherungFaellig(gesichert, spaeter(40))).toBe(false);
     expect(sicherungFaellig(gesichert, spaeter(56))).toBe(true);
+  });
+
+  it("folgt dem gewählten Abstand; „nie“ schweigt", () => {
+    const mit = (wert: "zweiWochen" | "nie") => ({
+      ...mitDaten,
+      einstellungen: { ...mitDaten.einstellungen, sicherungserinnerung: wert },
+    });
+    expect(sicherungFaellig(mit("zweiWochen"), spaeter(14))).toBe(true);
+    expect(sicherungFaellig(mit("nie"), spaeter(400))).toBe(false);
+    // Safari im Browser: nach einer Woche.
+    expect(sicherungFaellig(mitDaten, spaeter(7), true)).toBe(true);
   });
 });

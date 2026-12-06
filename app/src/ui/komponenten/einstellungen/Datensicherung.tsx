@@ -3,21 +3,24 @@
  *
  * Rolle im Gesamtbild: Teil der Karte „Daten auf diesem Gerät“, neben „Alle Daten löschen“
  * (Auftrag des Autors zu AP 12). Pflichtenheft 4, Stufe 2: Export und Import als eine Datei;
- * Konzept 9.4: sanfter Hinweis alle vier Wochen. Vor dem Einspielen fragt die App nach und
+ * Konzept 9.4: sanfter Hinweis alle vier Wochen; seit 6.12.2026 mit wählbarem Abstand (zwei, vier
+ * Wochen, nie), der auch die Erinnerung oben steuert (hinweise/SicherungsHinweis.tsx). Sichern und
+ * Teilen laufen über sicherungAnlegen.ts, wie „Jetzt sichern“ der Erinnerung. Vor dem Einspielen fragt die App nach und
  * nennt, was in der Sicherung steckt, denn das Einspielen ersetzt alle Daten auf dem Gerät.
  * Neben der Überschrift steht ein Fragezeichen (Erklärung anfangs eingeklappt).
  * Die Zurück-Taste bricht die Rückfrage vor dem Einspielen ab (app/blattstapel.ts). Nach dem
  * Einspielen vergisst sie die gemerkte Stufe, damit keine Gratulation zu einer alten Stufe kommt.
- * Abhängigkeiten: app/blattstapel.ts, bausteine/useRueckfrage.ts, speicher/sicherung.ts, speicher/speicher.ts, app/version.ts, InfoKnopf, i18n,
+ * Abhängigkeiten: app/blattstapel.ts, app/einstellungen.ts, bausteine/useRueckfrage.ts,
+ * sicherungAnlegen.ts, speicher/sicherung.ts, speicher/speicher.ts, InfoKnopf, Segmentwahl, i18n,
  * fortschritt/abzeichenstand.ts.
  */
+import { BellRing } from "lucide-react";
 import { useEffect, useRef, useState, type ChangeEvent, type RefObject } from "react";
 import { useZurueckSchliesst } from "../../../app/blattstapel";
-import { APP_VERSION } from "../../../app/version";
+import { aendereEinstellungen, useEinstellungen } from "../../../app/einstellungen";
 import { datumText, t } from "../../../i18n/sprache";
+import { SICHERUNGSERINNERUNGEN } from "../../../speicher/format";
 import {
-  dateiname,
-  exportiere,
   importiere,
   inhaltsangabe,
   pruefeSicherung,
@@ -25,13 +28,15 @@ import {
   type Sicherungspruefung,
 } from "../../../speicher/sicherung";
 import { useSpeicher } from "../../../speicher/speicher";
-import { bieteDateiAn, kannDateiTeilen, teileDatei } from "../bausteine/dateiAnbieten";
+import { kannDateiTeilen } from "../bausteine/dateiAnbieten";
 import { MitInfo } from "../bausteine/InfoKnopf";
+import { Segmentwahl } from "../bausteine/Segmentwahl";
 import { Knopfsymbol } from "../bausteine/Knopfsymbol";
 import { useRueckfrage } from "../bausteine/useRueckfrage";
 import { vergissGefeierteStufe } from "../fortschritt/abzeichenstand";
-import { geraet, istInstalliert } from "../../../app/geraet";
-import { safariHinweisNoetig } from "../../../app/safarihinweis";
+import { safariImBrowser } from "../../../app/safarihinweis";
+import { Einstellungszeile } from "./Einstellungszeile";
+import { legeSicherungAn, type Sicherungsweg } from "./sicherungAnlegen";
 
 /** So lange bleibt die Datei zum Herunterladen im Speicher. */
 type Gepruefte = Extract<Sicherungspruefung, { ok: true }>;
@@ -47,6 +52,28 @@ function datum(iso: string): string {
 
 function alsMeldung(fehler: unknown): string {
   return fehler instanceof Error ? fehler.message : String(fehler);
+}
+
+/** Abstand der Erinnerung: zwei Wochen, vier Wochen (Vorgabe) oder nie (seit 6.12.2026). */
+function Erinnerungswahl() {
+  const { sicherungserinnerung } = useEinstellungen();
+  const name = t("sicherung.erinnerung.wahl");
+  return (
+    <Einstellungszeile
+      symbol={BellRing}
+      name={name}
+      erklaerung={t("sicherung.erinnerung.erklaerung")}
+      unten={
+        <Segmentwahl
+          name={name}
+          werte={SICHERUNGSERINNERUNGEN}
+          gewaehlt={sicherungserinnerung}
+          text={(wert) => t(`sicherung.erinnerung.${wert}`)}
+          beiWahl={(wert) => aendereEinstellungen({ sicherungserinnerung: wert })}
+        />
+      }
+    />
+  );
 }
 
 /**
@@ -128,16 +155,17 @@ function Sicherungsstand() {
           ? t("sicherung.letzte", { datum: datum(daten.letzteSicherung) })
           : t("sicherung.keine")}
       </p>
-      {sicherungFaellig(daten, new Date()) && (
+      {sicherungFaellig(daten, new Date(), safariImBrowser()) && (
         <p className="hinweis sicherung-faellig">{t("sicherung.faellig")}</p>
       )}
+      <Erinnerungswahl />
       <dl className="einstellungen">
         <div className="einstellung">
           <dt>{t("sicherung.dauerhaft")}</dt>
           <dd>{t(`sicherung.dauerhaft.${wert}`)}</dd>
         </div>
       </dl>
-      {safariHinweisNoetig(geraet(), istInstalliert(), null) && (
+      {safariImBrowser() && (
         <p className="hinweis" data-testid="sicherung-safari">
           {t("sicherung.safari")}
         </p>
@@ -156,27 +184,18 @@ export function Datensicherung() {
   const melde = (text: string, fehler: boolean) => setzeStand({ art: "meldung", text, fehler });
   const { abbrechen, ausloeser } = useRueckfrage(stand.art === "frage" ? "einspielen" : null);
 
-  const sichere = async () => {
-    try {
-      const jetzt = new Date();
-      bieteDateiAn(await exportiere(APP_VERSION, jetzt), dateiname(jetzt));
-      melde(t("sicherung.exportiert", { datei: dateiname(jetzt) }), false);
-    } catch (fehler) {
-      console.error("Datensicherung fehlgeschlagen:", fehler);
-      melde(t("sicherung.exportFehler", { fehler: alsMeldung(fehler) }), true);
-    }
-  };
-
-  // Ausweg für das iPhone (seit 0.2.91): dieselbe Datei über das Teilen-Menü (Mail, Dateien).
-  const teile = async () => {
-    try {
-      const jetzt = new Date();
-      if (await teileDatei(await exportiere(APP_VERSION, jetzt), dateiname(jetzt)))
-        melde(t("sicherung.geteilt", { datei: dateiname(jetzt) }), false);
-    } catch (fehler) {
-      console.error("Teilen der Datensicherung fehlgeschlagen:", fehler);
-      melde(t("sicherung.exportFehler", { fehler: alsMeldung(fehler) }), true);
-    }
+  // Herunterladen, oder für das iPhone (seit 0.2.91) dieselbe Datei über das Teilen-Menü.
+  const sichere = async (weg: Sicherungsweg) => {
+    const ergebnis = await legeSicherungAn(weg);
+    if (ergebnis.art === "fehler")
+      melde(t("sicherung.exportFehler", { fehler: ergebnis.meldung }), true);
+    else if (ergebnis.art === "gesichert")
+      melde(
+        t(weg === "teilen" ? "sicherung.geteilt" : "sicherung.exportiert", {
+          datei: ergebnis.datei,
+        }),
+        false,
+      );
   };
 
   const gewaehlt = async (ereignis: ChangeEvent<HTMLInputElement>) => {
@@ -209,12 +228,12 @@ export function Datensicherung() {
       />
       <Sicherungsstand />
       <div className="knopfreihe">
-        <button type="button" className="knopf-zweit" onClick={() => void sichere()}>
+        <button type="button" className="knopf-zweit" onClick={() => void sichere("herunterladen")}>
           <Knopfsymbol art="herunterladen" />
           {t("sicherung.exportieren")}
         </button>
         {kannDateiTeilen() && (
-          <button type="button" className="knopf-zweit" onClick={() => void teile()}>
+          <button type="button" className="knopf-zweit" onClick={() => void sichere("teilen")}>
             <Knopfsymbol art="teilen" />
             {t("sicherung.teilen")}
           </button>

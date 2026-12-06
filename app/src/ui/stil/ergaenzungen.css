@@ -340,8 +340,8 @@
   font-weight: 600;
 }
 
-/* Hinweis auf die Datensicherung nach vier Stunden App-Zeit (seit 0.2.32): wie der
-   Update-Hinweis, aber untereinander, damit drei Bedienelemente auf das Handy passen. */
+/* Erinnerung an die Datensicherung (seit 0.2.32, neu 6.12.2026) und Safari-Hinweis: wie der
+   Update-Hinweis, aber Text und Knöpfe untereinander, damit alles auf das Handy passt. */
 .sicherungs-hinweis {
   flex-direction: column;
   align-items: stretch;
@@ -358,11 +358,8 @@
   color: var(--creme);
 }
 
-.sicherungs-hinweis-haken {
-  display: flex;
-  align-items: center;
-  gap: var(--raster);
-  min-height: var(--tippflaeche);
+/* Fehler beim Sichern im Band: ruhiger als der Text darüber, aber lesbar. */
+.sicherungs-hinweis-fehler {
   font-weight: 400;
 }
 

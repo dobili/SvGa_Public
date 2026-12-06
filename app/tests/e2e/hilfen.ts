@@ -50,6 +50,7 @@ export async function starteImBrowser(
     maiaHinweis = false,
     abzeichenMeldung = false,
     sprachangebot = false,
+    sicherungserinnerung = false,
   }: {
     safariHinweis?: boolean;
     startanimation?: boolean;
@@ -59,6 +60,8 @@ export async function starteImBrowser(
     abzeichenMeldung?: boolean;
     /** Das Angebot „auf Englisch umstellen?“ beim ersten Start (Nebenchat, 31.10.2026). */
     sprachangebot?: boolean;
+    /** Die Erinnerung an die Datensicherung (sonst Ruhe bis 2099, damit sie keinen Test stört). */
+    sicherungserinnerung?: boolean;
   } = {},
 ): Promise<void> {
   if (!weitermachen) {
@@ -120,6 +123,15 @@ export async function starteImBrowser(
     await seite.addInitScript(() => {
       try {
         window.localStorage.setItem("svga.sprachangebot", "gefragt");
+      } catch (fehler) {
+        console.warn("Merker nicht schreibbar:", fehler);
+      }
+    });
+  }
+  if (!sicherungserinnerung) {
+    await seite.addInitScript(() => {
+      try {
+        window.localStorage.setItem("svga.sicherungsruhe", "2099-01-01T00:00:00.000Z");
       } catch (fehler) {
         console.warn("Merker nicht schreibbar:", fehler);
       }

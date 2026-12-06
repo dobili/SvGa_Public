@@ -5,9 +5,11 @@
  * Tage lang nicht besucht wurde, mit allem Fortschritt; als App auf dem Home-Bildschirm gilt das
  * nicht. Wer die App nur im Browser nutzt, soll das einmal erfahren (Vorschlag vom 19.10.2026,
  * vom Autor angenommen). Die Anzeige steht in ui/komponenten/hinweise/SafariHinweis.tsx.
- * Abhängigkeiten: app/geraet.ts (Gerätetyp), app/merker.ts.
+ * Die Erinnerung an die Datensicherung kommt hier nach einer Woche statt nach dem gewählten Abstand
+ * (safariImBrowser, speicher/sicherung.ts).
+ * Abhängigkeiten: app/geraet.ts (Gerätetyp und Startmodus).
  */
-import type { Geraet } from "./geraet";
+import { geraet, istInstalliert, type Geraet } from "./geraet";
 
 /** Merker: „aus“, sobald der Leser den Hinweis mit „Verstanden“ geschlossen hat. */
 export const MERKER_SAFARIHINWEIS = "safariHinweis";
@@ -27,4 +29,12 @@ export function safariHinweisNoetig(
 ): boolean {
   const safari = geraet === "iphone" || geraet === "mac-safari";
   return safari && !installiert && merker !== "aus";
+}
+
+/**
+ * Läuft die App gerade in Safari im Browser, nicht installiert? Dann gilt die Sieben-Tage-Regel,
+ * gleich, ob der Leser den Hinweis schon geschlossen hat (für die Erinnerung an die Sicherung).
+ */
+export function safariImBrowser(): boolean {
+  return safariHinweisNoetig(geraet(), istInstalliert(), null);
 }

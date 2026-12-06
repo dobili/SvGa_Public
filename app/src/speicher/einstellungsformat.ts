@@ -82,7 +82,19 @@ export interface Einstellungen {
   readonly abenteuerton: Abenteuerton;
   /** Seite des Steuerkreuzes im Schach-Abenteuer (seit 14.11.2026, docs/spiel/30). */
   readonly abenteuersteuerkreuz: Steuerkreuzseite;
+  /**
+   * Abstand der Erinnerung an die Datensicherung (seit 6.12.2026, speicher/sicherung.ts). Ältere
+   * Stände ohne diesen Eintrag lesen sich als „vierWochen“ (Konzept 9.4).
+   */
+  readonly sicherungserinnerung: Sicherungserinnerung;
 }
+
+/**
+ * Wie oft die App an die Datensicherung erinnert (Wunsch des Autors, 6.12.2026): alle zwei oder
+ * vier Wochen, oder nie. Reihenfolge wie in der Auswahl auf der Seite „Deine Daten“.
+ */
+export const SICHERUNGSERINNERUNGEN = ["zweiWochen", "vierWochen", "nie"] as const;
+export type Sicherungserinnerung = (typeof SICHERUNGSERINNERUNGEN)[number];
 
 /**
  * Steuerkreuz rechts (Vorgabe, Einhand mit rechts) oder links; der Aktionsknopf liegt auf der
@@ -143,6 +155,7 @@ export const STANDARD_EINSTELLUNGEN: Einstellungen = {
   maia: "an",
   abenteuerton: STANDARD_ABENTEUERTON,
   abenteuersteuerkreuz: "rechts",
+  sicherungserinnerung: "vierWochen",
 };
 
 function istObjekt(wert: unknown): wert is Record<string, unknown> {
@@ -167,5 +180,8 @@ export function einstellungenAus(roh: unknown): Einstellungen {
     maia: roh.maia === "aus" ? "aus" : "an",
     abenteuerton: abenteuertonAus(roh.abenteuerton),
     abenteuersteuerkreuz: roh.abenteuersteuerkreuz === "links" ? "links" : "rechts",
+    sicherungserinnerung:
+      SICHERUNGSERINNERUNGEN.find((wert) => wert === roh.sicherungserinnerung) ??
+      STANDARD_EINSTELLUNGEN.sicherungserinnerung,
   };
 }

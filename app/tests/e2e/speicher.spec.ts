@@ -235,51 +235,6 @@ test("Alle Daten löschen entfernt auch die Datenbank mit dem Fortschritt", asyn
   expect(datenbanken).toBe(0);
 });
 
-test("Hinweis auf die Datensicherung nach vier Stunden App-Zeit, „Später“ und „Nicht mehr nachfragen“ (0.2.32)", async ({
-  page,
-}) => {
-  const ZWEI_MINUTEN_MS = 2 * 60_000;
-  // Fast vier Stunden App-Zeit, ohne sie im Browser abzuspulen (die Zählung prüft
-  // app/sicherungshinweis.test.ts); der Test spult nur die letzten Minuten vor.
-  const fastVierStunden = () =>
-    page.evaluate(() =>
-      localStorage.setItem("svga.appzeit", JSON.stringify({ seitSicherung: null, ms: 14_340_000 })),
-    );
-  await page.clock.install();
-  await starteImBrowser(page);
-  const hinweis = page.getByTestId("sicherungshinweis");
-  // Ohne eigene Daten gibt es nichts zu sichern: kein Hinweis.
-  await fastVierStunden();
-  await page.clock.runFor(ZWEI_MINUTEN_MS);
-  await expect(hinweis).toHaveCount(0);
-  await oeffneAbbildung(page, "1.26", "1.26");
-  await page.clock.runFor(VERWEILZEIT_MS);
-  await fastVierStunden();
-  await page.clock.runFor(ZWEI_MINUTEN_MS);
-  await expect(hinweis).toContainText("ohne Datensicherung");
-  // „Jetzt sichern“ öffnet direkt die Seite „Deine Daten“ (seit 0.3.41) und blendet ihn aus.
-  await hinweis.getByRole("button", { name: "Jetzt sichern" }).click();
-  await expect(page.locator('[data-tour="einstellungen-daten"]')).toBeVisible();
-  await expect(hinweis).toHaveCount(0);
-  await fastVierStunden();
-  await page.clock.runFor(ZWEI_MINUTEN_MS);
-  await expect(hinweis).toBeVisible();
-  // „Später“ blendet ihn aus, die Zählung beginnt neu.
-  await hinweis.getByRole("button", { name: "Später" }).click();
-  await expect(hinweis).toHaveCount(0);
-  await page.clock.runFor(ZWEI_MINUTEN_MS);
-  await expect(hinweis).toHaveCount(0);
-  await fastVierStunden();
-  await page.clock.runFor(ZWEI_MINUTEN_MS);
-  await expect(hinweis).toBeVisible();
-  // „Nicht mehr nachfragen“: dauerhaft aus, auch nach dem Neuladen.
-  await hinweis.getByRole("checkbox", { name: "Nicht mehr nachfragen" }).click();
-  await expect(hinweis).toHaveCount(0);
-  await page.reload();
-  await page.clock.runFor(ZWEI_MINUTEN_MS);
-  await expect(hinweis).toHaveCount(0);
-});
-
 test("Fehlerarten (0.2.60): eine Achse aus und eine Stufe überleben das Neuladen", async ({
   page,
 }) => {

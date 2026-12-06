@@ -15,6 +15,7 @@
 import { Bot, HardDriveDownload, Info, type LucideIcon } from "lucide-react";
 import type { ComponentType } from "react";
 import { useEinstellungen } from "../../../app/einstellungen";
+import { safariImBrowser } from "../../../app/safarihinweis";
 import { APP_VERSION } from "../../../app/version";
 import { datumText, t, type Textschluessel } from "../../../i18n/sprache";
 import { sicherungFaellig } from "../../../speicher/sicherung";
@@ -57,14 +58,14 @@ function useBotsStand(): Seitenstand {
 
 /**
  * „noch nie gesichert“ oder „gesichert am 12.10.2026“; der orange Punkt, sobald eine Sicherung
- * fällig ist (speicher/sicherung.ts: vier Wochen, nur mit eigenen Daten).
+ * fällig ist (speicher/sicherung.ts: Abstand nach Einstellung, nur mit eigenen Daten).
  */
 function useDatenStand(): Seitenstand {
   const daten = useSpeicher((zustand) => zustand.daten);
   const text = daten.letzteSicherung
     ? t("einstellungenneu.daten.gesichert", { datum: datumText(new Date(daten.letzteSicherung)) })
     : t("einstellungenneu.daten.nie");
-  return { text, warnung: sicherungFaellig(daten, new Date()) };
+  return { text, warnung: sicherungFaellig(daten, new Date(), safariImBrowser()) };
 }
 
 /** Alle Unterseiten in der Reihenfolge der Liste; je Seite ein Eintrag. */

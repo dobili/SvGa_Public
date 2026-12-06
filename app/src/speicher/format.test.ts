@@ -37,6 +37,7 @@ describe("Format 0: Merker der Versionen 0.2.x", () => {
       maia: "an",
       abenteuerton: STANDARD_ABENTEUERTON,
       abenteuersteuerkreuz: "rechts",
+      sicherungserinnerung: "vierWochen",
     });
     expect(ergebnis.daten.lernstand).toEqual({ 1: [0, 3], 8: [] });
     expect(ergebnis.daten.fortschritt).toEqual({
@@ -110,6 +111,7 @@ describe("Format 1", () => {
           maia: "an",
           abenteuerton: STANDARD_ABENTEUERTON,
           abenteuersteuerkreuz: "rechts",
+          sicherungserinnerung: "vierWochen",
         },
         // Beantwortete Warum-Fragen fehlen in Format 1 und lesen sich leer.
         fortschritt: { ...format1.fortschritt, warum: {}, eingeschaetzt: {} },
@@ -400,5 +402,14 @@ describe("Format 8 (Varianten)", () => {
     expect(einstellungenAus({}).abenteuersteuerkreuz).toBe("rechts");
     expect(einstellungenAus({ abenteuersteuerkreuz: "links" }).abenteuersteuerkreuz).toBe("links");
     expect(einstellungenAus({ abenteuersteuerkreuz: "oben" }).abenteuersteuerkreuz).toBe("rechts");
+  });
+
+  it("liest den Abstand der Sicherungserinnerung; fehlend oder unbekannt heißt vier Wochen", () => {
+    expect(einstellungenAus({}).sicherungserinnerung).toBe("vierWochen");
+    expect(einstellungenAus({ sicherungserinnerung: "nie" }).sicherungserinnerung).toBe("nie");
+    expect(einstellungenAus({ sicherungserinnerung: "zweiWochen" }).sicherungserinnerung).toBe(
+      "zweiWochen",
+    );
+    expect(einstellungenAus({ sicherungserinnerung: 14 }).sicherungserinnerung).toBe("vierWochen");
   });
 });

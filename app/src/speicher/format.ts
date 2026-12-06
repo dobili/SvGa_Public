@@ -71,6 +71,7 @@ export {
   BILDSAETZE,
   STANDARD_ABENTEUERTON,
   STANDARD_EINSTELLUNGEN,
+  SICHERUNGSERINNERUNGEN,
   abenteuertonAus,
   einstellungenAus,
   type Brettfarben,
@@ -83,6 +84,7 @@ export {
   type Steuerkreuzseite,
   type Maiaschalter,
   type Abenteuerton,
+  type Sicherungserinnerung,
 } from "./einstellungsformat";
 
 /** Aktuelle Version des Formats. Jede Änderung am Aufbau erhöht sie und ergänzt wandleUm. */

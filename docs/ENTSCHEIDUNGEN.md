@@ -9219,3 +9219,46 @@ Zusammengelegt in Teil 1 (je Punkt: Nummer, Kurztitel, wohin):
   **Im Spiel bleiben die Porträts frontal** (Autor und Spiel-Chat einig): Die Blätter sind 64 × 64 Pixel mit sechs
   Ausdrücken je Figur, dort trägt das frontale Gesicht die Gefühle im Dialog.
 - **Offen, als Idee:** Bot-Porträts als Belohnung nach einem Sieg gegen den Bot freischalten.
+
+## Sicherung als Datei mit Erinnerung (6.12.2026, Wunsch des Autors)
+
+**Was:** Ist eine Datensicherung fällig, erscheint oben ein Band „Deine Daten liegen nur auf diesem
+Gerät. Letzte Sicherung: vor 5 Wochen.“ (oder „Noch nie gesichert.“) mit „Jetzt sichern“ und
+„Später“. „Jetzt sichern“ legt die Datei mit einem Tipp an (auf dem iPhone über das Teilen-Menü,
+sonst Herunterladen) und bestätigt einige Sekunden lang „Gesichert am 6.12.2026.“. „Später“ gibt
+eine Woche Ruhe. Auf der Seite „Deine Daten“ wählt der Leser den Abstand: 2 Wochen, 4 Wochen
+(Vorgabe) oder nie. Das bisherige Häkchen „Nicht mehr nachfragen“ ist weg; „nie“ ersetzt es.
+
+**Warum:** Der Speicher liegt nur im Browser. Bisher erinnerte nach vier Wochen nur ein oranger
+Punkt in den Einstellungen; wer dort nie hinschaute, sicherte nie. Mit echten Lesern muss die
+Erinnerung dort stehen, wo man täglich hinschaut, und das Sichern darf nicht erst über die
+Einstellungen führen.
+
+**Wie:**
+- Fälligkeit (`app/sicherungshinweis.ts`, `erinnerungFaellig`): eigene Daten vorhanden
+  (`hatEigeneDaten`), Einstellung nicht „nie“, mindestens drei Tage seit dem ersten Start, keine
+  Ruhe nach „Später“, und der Abstand seit der letzten Sicherung (ohne Sicherung seit dem ersten
+  Start) ist um. Die vier Stunden App-Zeit aus Q4 (15.10.2026) gelten weiter, aber nur bis zur
+  ersten Sicherung: Sonst überholten sie die gewählten Wochen bei jedem, der täglich liest.
+- Ort: das Band wie Update- und Safari-Hinweis, aber nur auf den Startseiten der Bereiche (Buch,
+  Training, Spielen, Nachschlagen, Profil), nie in einer Partie, Übung, einem Trainer oder im
+  Schach-Abenteuer, nie während Rundgang, Startwahl oder Sprachfrage. Die Karte „Heute“ wäre nur
+  auf der Buchseite zu sehen; wer mit „Spielen“ startet, sähe sie nie.
+- Abstand als Einstellung `sicherungserinnerung` in den Nutzerdaten (zieht mit der Sicherung um;
+  ältere Stände lesen sich als „vierWochen“). App-Zeit und Ruhe bleiben Merker auf dem Gerät.
+- Ein gemeinsamer Weg zum Sichern (`einstellungen/sicherungAnlegen.ts`) für die Seite „Deine
+  Daten“ und das Band. Das Datum der Sicherung merkt die App erst, wenn die Datei hinausging: Bricht
+  der Leser das Teilen-Menü ab, bleibt die Sicherung fällig (vorher galt sie schon als gemacht).
+- Safari im Browser (nicht installiert): Erinnerung nach höchstens einer Woche. Safari löscht die
+  Daten nach sieben Tagen ohne Besuch; eine Erinnerung kann das nicht verhindern (sie erscheint nur
+  bei einem Besuch), aber wöchentliche Sicherungen begrenzen den Verlust auf eine Woche. Der
+  eigentliche Schutz bleibt die Installation (Safari-Hinweis).
+- Dauerhafter Speicher: Die App bittet schon bei jedem Start darum (V8). Nach einer gelungenen
+  Sicherung bittet sie nebenher noch einmal (ohne Warten, nach dem Teilen-Menü, damit dieses die
+  Antwort auf den Tipp bleibt): Wer sichert, nutzt die App ernsthaft, und danach entscheiden
+  Chrome und Safari.
+
+**Grenzen:** Wer früher „Nicht mehr nachfragen“ angehakt hatte, sieht die Erinnerung einmal
+wieder und wählt dann „nie“ (Beta). Auf dem iPhone weiß die App nach dem Teilen nicht, ob die
+Datei wirklich gespeichert wurde, nur dass das Menü nicht abgebrochen wurde. Die Erinnerung
+erscheint nur bei einem Besuch; wer die App wochenlang nicht öffnet, wird nicht erinnert.

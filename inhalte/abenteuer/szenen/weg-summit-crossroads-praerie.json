@@ -5598,7 +5598,7 @@
     },
     {
       "moebel": "wg4Gras",
-      "feld": [26, 109]
+      "feld": [28, 105]
     },
     {
       "moebel": "wg4GrasB",
@@ -5719,6 +5719,11 @@
     },
     {
       "moebel": "sx7Mais",
+      "feld": [11, 4],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7Mais",
       "feld": [11, 4]
     },
     {
@@ -5740,6 +5745,11 @@
     {
       "moebel": "sx7MaisGruen",
       "feld": [26, 4]
+    },
+    {
+      "moebel": "sx7Mais",
+      "feld": [28, 4],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7Mais",
@@ -5767,6 +5777,11 @@
     },
     {
       "moebel": "sx7Mais",
+      "feld": [11, 6],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7Mais",
       "feld": [11, 6]
     },
     {
@@ -5788,6 +5803,11 @@
     {
       "moebel": "sx7MaisGruen",
       "feld": [26, 6]
+    },
+    {
+      "moebel": "sx7Mais",
+      "feld": [28, 6],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7Mais",
@@ -5815,6 +5835,11 @@
     },
     {
       "moebel": "sx7Mais",
+      "feld": [11, 8],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7Mais",
       "feld": [11, 8]
     },
     {
@@ -5836,6 +5861,11 @@
     {
       "moebel": "sx7MaisGruen",
       "feld": [26, 8]
+    },
+    {
+      "moebel": "sx7Mais",
+      "feld": [28, 8],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7Mais",
@@ -5863,6 +5893,11 @@
     },
     {
       "moebel": "sx7Mais",
+      "feld": [11, 10],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7Mais",
       "feld": [11, 10]
     },
     {
@@ -5884,6 +5919,11 @@
     {
       "moebel": "sx7MaisGruen",
       "feld": [26, 10]
+    },
+    {
+      "moebel": "sx7Mais",
+      "feld": [28, 10],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7Mais",
@@ -5911,6 +5951,11 @@
     },
     {
       "moebel": "sx7Mais",
+      "feld": [11, 12],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7Mais",
       "feld": [11, 12]
     },
     {
@@ -5932,6 +5977,11 @@
     {
       "moebel": "sx7MaisGruen",
       "feld": [26, 12]
+    },
+    {
+      "moebel": "sx7Mais",
+      "feld": [28, 12],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7Mais",
@@ -5959,6 +6009,11 @@
     },
     {
       "moebel": "sx7Mais",
+      "feld": [11, 14],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7Mais",
       "feld": [11, 14]
     },
     {
@@ -5980,6 +6035,11 @@
     {
       "moebel": "sx7MaisGruen",
       "feld": [26, 14]
+    },
+    {
+      "moebel": "sx7Mais",
+      "feld": [28, 14],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7Mais",
@@ -6007,6 +6067,11 @@
     },
     {
       "moebel": "sx7Mais",
+      "feld": [11, 16],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7Mais",
       "feld": [11, 16]
     },
     {
@@ -6028,6 +6093,11 @@
     {
       "moebel": "sx7MaisGruen",
       "feld": [26, 16]
+    },
+    {
+      "moebel": "sx7Mais",
+      "feld": [28, 16],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7Mais",
@@ -6055,6 +6125,11 @@
     },
     {
       "moebel": "sx7Mais",
+      "feld": [11, 18],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7Mais",
       "feld": [11, 18]
     },
     {
@@ -6076,6 +6151,11 @@
     {
       "moebel": "sx7MaisGruen",
       "feld": [26, 18]
+    },
+    {
+      "moebel": "sx7Mais",
+      "feld": [28, 18],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7Mais",
@@ -6103,6 +6183,11 @@
     },
     {
       "moebel": "sx7Mais",
+      "feld": [11, 20],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7Mais",
       "feld": [11, 20]
     },
     {
@@ -6124,6 +6209,11 @@
     {
       "moebel": "sx7MaisGruen",
       "feld": [26, 20]
+    },
+    {
+      "moebel": "sx7Mais",
+      "feld": [28, 20],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7Mais",
@@ -6151,6 +6241,11 @@
     },
     {
       "moebel": "sx7Mais",
+      "feld": [11, 22],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7Mais",
       "feld": [11, 22]
     },
     {
@@ -6172,6 +6267,11 @@
     {
       "moebel": "sx7MaisGruen",
       "feld": [26, 22]
+    },
+    {
+      "moebel": "sx7Mais",
+      "feld": [28, 22],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7Mais",
@@ -6199,6 +6299,11 @@
     },
     {
       "moebel": "sx7Mais",
+      "feld": [28, 24],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7Mais",
       "feld": [28, 24]
     },
     {
@@ -6207,7 +6312,17 @@
     },
     {
       "moebel": "sx7MaisGruen",
+      "feld": [19, 26],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7MaisGruen",
       "feld": [19, 26]
+    },
+    {
+      "moebel": "sx7MaisGruen",
+      "feld": [21, 26],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7MaisGruen",
@@ -6215,11 +6330,26 @@
     },
     {
       "moebel": "sx7MaisGruen",
+      "feld": [23, 26],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7MaisGruen",
       "feld": [23, 26]
     },
     {
       "moebel": "sx7MaisGruen",
+      "feld": [25, 26],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7MaisGruen",
       "feld": [25, 26]
+    },
+    {
+      "moebel": "sx7MaisGruen",
+      "feld": [27, 26],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7MaisGruen",
@@ -6231,7 +6361,17 @@
     },
     {
       "moebel": "sx7MaisGruen",
+      "feld": [18, 28],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7MaisGruen",
       "feld": [18, 28]
+    },
+    {
+      "moebel": "sx7MaisGruen",
+      "feld": [20, 28],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7MaisGruen",
@@ -6239,7 +6379,17 @@
     },
     {
       "moebel": "sx7MaisGruen",
+      "feld": [22, 28],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7MaisGruen",
       "feld": [22, 28]
+    },
+    {
+      "moebel": "sx7MaisGruen",
+      "feld": [24, 28],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7MaisGruen",
@@ -6247,7 +6397,17 @@
     },
     {
       "moebel": "sx7MaisGruen",
+      "feld": [26, 28],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7MaisGruen",
       "feld": [26, 28]
+    },
+    {
+      "moebel": "sx7Mais",
+      "feld": [28, 28],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7Mais",
@@ -6275,7 +6435,17 @@
     },
     {
       "moebel": "sx7MaisGruen",
+      "feld": [17, 30],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7MaisGruen",
       "feld": [17, 30]
+    },
+    {
+      "moebel": "sx7MaisGruen",
+      "feld": [19, 30],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7MaisGruen",
@@ -6283,7 +6453,17 @@
     },
     {
       "moebel": "sx7MaisGruen",
+      "feld": [21, 30],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7MaisGruen",
       "feld": [21, 30]
+    },
+    {
+      "moebel": "sx7MaisGruen",
+      "feld": [23, 30],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7MaisGruen",
@@ -6291,7 +6471,17 @@
     },
     {
       "moebel": "sx7MaisGruen",
+      "feld": [25, 30],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7MaisGruen",
       "feld": [25, 30]
+    },
+    {
+      "moebel": "sx7MaisGruen",
+      "feld": [27, 30],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7MaisGruen",
@@ -6315,7 +6505,17 @@
     },
     {
       "moebel": "sx7MaisGruen",
+      "feld": [16, 32],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7MaisGruen",
       "feld": [16, 32]
+    },
+    {
+      "moebel": "sx7MaisGruen",
+      "feld": [18, 32],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7MaisGruen",
@@ -6323,7 +6523,17 @@
     },
     {
       "moebel": "sx7MaisGruen",
+      "feld": [20, 32],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7MaisGruen",
       "feld": [20, 32]
+    },
+    {
+      "moebel": "sx7MaisGruen",
+      "feld": [22, 32],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7MaisGruen",
@@ -6331,11 +6541,26 @@
     },
     {
       "moebel": "sx7MaisGruen",
+      "feld": [24, 32],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7MaisGruen",
       "feld": [24, 32]
     },
     {
       "moebel": "sx7MaisGruen",
+      "feld": [26, 32],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7MaisGruen",
       "feld": [26, 32]
+    },
+    {
+      "moebel": "sx7Mais",
+      "feld": [28, 32],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7Mais",
@@ -6359,7 +6584,17 @@
     },
     {
       "moebel": "sx7MaisGruen",
+      "feld": [15, 34],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7MaisGruen",
       "feld": [15, 34]
+    },
+    {
+      "moebel": "sx7MaisGruen",
+      "feld": [17, 34],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7MaisGruen",
@@ -6367,7 +6602,17 @@
     },
     {
       "moebel": "sx7MaisGruen",
+      "feld": [19, 34],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7MaisGruen",
       "feld": [19, 34]
+    },
+    {
+      "moebel": "sx7MaisGruen",
+      "feld": [21, 34],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7MaisGruen",
@@ -6375,11 +6620,26 @@
     },
     {
       "moebel": "sx7MaisGruen",
+      "feld": [23, 34],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7MaisGruen",
       "feld": [23, 34]
     },
     {
       "moebel": "sx7MaisGruen",
+      "feld": [25, 34],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7MaisGruen",
       "feld": [25, 34]
+    },
+    {
+      "moebel": "sx7MaisGruen",
+      "feld": [27, 34],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7MaisGruen",
@@ -6999,6 +7259,11 @@
     },
     {
       "moebel": "sx7Mais",
+      "feld": [11, 70],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7Mais",
       "feld": [11, 70]
     },
     {
@@ -7020,6 +7285,11 @@
     {
       "moebel": "sx7MaisGruen",
       "feld": [9, 72]
+    },
+    {
+      "moebel": "sx7Mais",
+      "feld": [11, 72],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7Mais",
@@ -7047,6 +7317,11 @@
     },
     {
       "moebel": "sx7Mais",
+      "feld": [11, 74],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7Mais",
       "feld": [11, 74]
     },
     {
@@ -7068,6 +7343,11 @@
     {
       "moebel": "sx7MaisGruen",
       "feld": [9, 76]
+    },
+    {
+      "moebel": "sx7Mais",
+      "feld": [11, 76],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7Mais",
@@ -7095,6 +7375,11 @@
     },
     {
       "moebel": "sx7Mais",
+      "feld": [11, 78],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7Mais",
       "feld": [11, 78]
     },
     {
@@ -7116,6 +7401,11 @@
     {
       "moebel": "sx7MaisGruen",
       "feld": [9, 80]
+    },
+    {
+      "moebel": "sx7Mais",
+      "feld": [11, 80],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7Mais",
@@ -7143,6 +7433,11 @@
     },
     {
       "moebel": "sx7Mais",
+      "feld": [11, 82],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7Mais",
       "feld": [11, 82]
     },
     {
@@ -7164,6 +7459,11 @@
     {
       "moebel": "sx7MaisGruen",
       "feld": [9, 84]
+    },
+    {
+      "moebel": "sx7Mais",
+      "feld": [11, 84],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7Mais",
@@ -7191,6 +7491,11 @@
     },
     {
       "moebel": "sx7Mais",
+      "feld": [11, 86],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7Mais",
       "feld": [11, 86]
     },
     {
@@ -7212,6 +7517,11 @@
     {
       "moebel": "sx7MaisGruen",
       "feld": [9, 88]
+    },
+    {
+      "moebel": "sx7Mais",
+      "feld": [11, 88],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7Mais",
@@ -7399,6 +7709,11 @@
     },
     {
       "moebel": "sx7Mais",
+      "feld": [9, 120],
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sx7Mais",
       "feld": [9, 120]
     },
     {
@@ -7464,6 +7779,11 @@
     {
       "moebel": "sx7MaisGruen",
       "feld": [9, 126]
+    },
+    {
+      "moebel": "sx7Mais",
+      "feld": [11, 126],
+      "versatz": [0, -16]
     },
     {
       "moebel": "sx7Mais",

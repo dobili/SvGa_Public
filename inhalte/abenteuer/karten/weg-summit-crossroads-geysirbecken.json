@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 226,
+ "nextobjectid": 228,
  "layers": [
   {
    "id": 1,
@@ -20982,6 +20982,52 @@
        "name": "maske_fein",
        "type": "string",
        "value": "............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/.....##...../.....##....."
+      }
+     ]
+    },
+    {
+     "id": 226,
+     "name": "baumstumpf",
+     "type": "moebel",
+     "x": 288,
+     "y": 2528,
+     "width": 32,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 2536
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 227,
+     "name": "baumstumpf",
+     "type": "moebel",
+     "x": 272,
+     "y": 2560,
+     "width": 32,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 2568
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
       }
      ]
     }

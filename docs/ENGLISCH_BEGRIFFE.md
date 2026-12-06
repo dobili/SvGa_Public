@@ -54,7 +54,11 @@ Endspiel endgame · Studie study · Stellung position · Variante line / variati
 main line · Kandidaten(züge) candidate moves · Drohung threat · Plan plan · Engine engine ·
 Bewertung evaluation · Gewinnchance winning chance · Genauigkeit accuracy · Spielstärke playing
 strength · Wertung rating · Elo Elo · Stufe level · Bot bot · Gegner opponent · Bedenkzeit time
-control / thinking time · Uhr clock · Zuschlag increment · Partie game
+control / thinking time · Uhr clock · Zuschlag increment · Partie game ·
+Bauernhebel pawn lever (lever) · Luftloch luft (W3: "King without luft") · Fluchtfeld escape square ·
+Reserve-Tempo spare tempo · Zwischenschach in-between check · Treppenmatt ladder mate ·
+Partieformular scoresheet · Zeitnot time trouble · Randbauer rook's pawn · Langschrittfigur
+long-range piece · Abdrängen shouldering · Brückenbau building a bridge
 
 ## Move classes (as on chess.com)
 Brillant Brilliant (!!) · Stark Great (!) · Bester Zug Best move · Sehr gut Excellent · Gut Good ·

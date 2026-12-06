@@ -2530,7 +2530,7 @@
     "label": "sec:k7-mattbilder",
     "titel": "Typical mating patterns"
    },
-   "unterabschnitt": "Arabian mate and staircase mate",
+   "unterabschnitt": "Arabian mate and ladder mate",
    "fen": "r6k/ppp4R/5N2/8/8/8/PPP3PP/6K1 b - - 0 1",
    "pfeile": [
     {
@@ -2576,7 +2576,7 @@
     "label": "sec:k7-mattbilder",
     "titel": "Typical mating patterns"
    },
-   "unterabschnitt": "Arabian mate and staircase mate",
+   "unterabschnitt": "Arabian mate and ladder mate",
    "fen": "R3k3/1R6/6p1/7p/8/2K5/7r/8 b - - 0 1",
    "pfeile": [
     {
@@ -2594,7 +2594,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "Staircase mate. Gray: the rook on b7 blocks the 7th rank. Red: the rook on a8 gives check on the 8th rank.",
+     "text": "Ladder mate. Gray: the rook on b7 blocks the 7th rank. Red: the rook on a8 gives check on the 8th rank.",
      "stil": "normal"
     }
    ],

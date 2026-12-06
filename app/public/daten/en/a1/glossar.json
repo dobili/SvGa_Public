@@ -188,7 +188,7 @@
    "text": [
     {
      "art": "text",
-     "text": "Mating pattern with rook and knight: the rook gives check right next to the king, the knight defends the rook and covers the last flight square (Chapter 7, ",
+     "text": "Mating pattern with rook and knight: the rook gives check right next to the king, the knight defends the rook and covers the last escape square (Chapter 7, ",
      "stil": "normal"
     },
     {
@@ -246,7 +246,7 @@
    "text": [
     {
      "art": "text",
-     "text": "A rook or queen gives check on the back rank, and the king has no flight square because its own pawns stand in front of it. Making → ",
+     "text": "A rook or queen gives check on the back rank, and the king has no escape square because its own pawns stand in front of it. Making → ",
      "stil": "normal"
     },
     {
@@ -4656,7 +4656,7 @@
     },
     {
      "art": "text",
-     "text": ", that gives it a flight square against → ",
+     "text": ", that gives it a escape square against → ",
      "stil": "normal"
     },
     {
@@ -7051,7 +7051,7 @@
    "verweise": []
   },
   {
-   "begriff": "Score sheet",
+   "begriff": "Scoresheet",
    "text": [
     {
      "art": "text",
@@ -7293,7 +7293,7 @@
    "text": [
     {
      "art": "text",
-     "text": "A knight mates a king whose own pieces block all its flight squares (Chapters 4 and 7; ",
+     "text": "A knight mates a king whose own pieces block all its escape squares (Chapters 4 and 7; ",
      "stil": "normal"
     },
     {
@@ -7453,7 +7453,7 @@
    "verweise": []
   },
   {
-   "begriff": "Staircase mate",
+   "begriff": "Ladder mate",
    "text": [
     {
      "art": "text",
@@ -8666,7 +8666,7 @@
     },
     {
      "art": "text",
-     "text": " king without air, ",
+     "text": " king without luft, ",
      "stil": "normal"
     },
     {

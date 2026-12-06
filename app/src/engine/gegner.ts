@@ -19,7 +19,7 @@ import { FEHLERARTEN, type Fehlerart } from "./fehlerart";
 import type { Phase } from "../schach/phase";
 import { stufe, type Stufe, type Stufennummer } from "./stufen";
 import { GEGNER, type Gegner } from "./gegnerliste";
-import type { GebautesPortraet, Portraetkennung } from "./portraetwahl";
+import type { Portraetkennung } from "./portraetwahl";
 export { GEGNER, type Gegner } from "./gegnerliste";
 
 /** Durchschnitt der drei Stufen, eine Nachkommastelle. Beispiel: Timo (5, 4, 3) → 4. */
@@ -55,10 +55,8 @@ export interface EigenerGegner {
   readonly stil: number;
   /** Zugarten, die der Gegner nicht sieht. */
   readonly blindeFlecken: readonly BlinderFleck[];
-  /** Porträt aus der Liste zur Wahl (engine/portraetwahl.ts); fehlt bei älteren Gegnern. */
+  /** Porträt aus der Sammlung (engine/portraetwahl.ts, wie im Profil); fehlt ohne Bild. */
   readonly portraet?: Portraetkennung;
-  /** Seit 0.2.140: selbst gebautes Porträt (Baukasten); vorhanden, gilt es statt `portraet`. */
-  readonly portraetBau?: GebautesPortraet;
   /** Erweiterter Modus: Gewichte, Fehlerhäufigkeit, Höchstverluste; fehlend: wie Menschen. */
   readonly gewichte?: Readonly<Partial<Record<Fehlerart | BlinderFleck, number>>>;
   readonly haeufigkeit?: number;

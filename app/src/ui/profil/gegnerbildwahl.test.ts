@@ -1,4 +1,4 @@
-/** Tests des Porträts eigener Bots mit Baukasten: lesen, schreiben, speichern. */
+/** Tests des Porträts eigener Bots: lesen, schreiben, speichern. */
 import { describe, expect, it } from "vitest";
 import { FEHLERARTEN } from "../../engine/fehlerart";
 import type { EigenerGegner } from "../../engine/gegner";
@@ -13,30 +13,28 @@ const BOT: EigenerGegner = {
   fehlerarten: FEHLERARTEN,
   stil: 0,
   blindeFlecken: [],
-  portraet: "wahl-03",
+  portraet: "bild-003",
 };
-const SVG = '<svg xmlns="http://www.w3.org/2000/svg"></svg>';
 
 describe("Porträt eigener Bots", () => {
   it("liest das gewählte Porträt als Profilbild", () => {
-    expect(bildVon(BOT)).toEqual({ art: "wahl", kennung: "wahl-03" });
+    expect(bildVon(BOT)).toEqual({ art: "wahl", kennung: "bild-003" });
   });
 
-  it("ein gebautes Bild ersetzt die Kennung, kein Bild entfernt beide", () => {
-    const gebaut = mitBild(BOT, { art: "bau", merkmale: { bart: "walrus" }, svg: SVG });
-    expect(gebaut.portraet).toBeUndefined();
-    expect(gebaut.portraetBau).toEqual({ merkmale: { bart: "walrus" }, svg: SVG });
-    expect(bildVon(gebaut)?.art).toBe("bau");
-    const ohne = mitBild(gebaut, null);
-    expect(ohne.portraet).toBeUndefined();
-    expect(ohne.portraetBau).toBeUndefined();
+  it("ein anderes Bild ersetzt die Kennung, kein Bild entfernt sie", () => {
+    const anders = mitBild(BOT, { art: "wahl", kennung: "bild-120" });
+    expect(anders.portraet).toBe("bild-120");
+    expect(mitBild(anders, null).portraet).toBeUndefined();
   });
 
-  it("übersteht Speichern und Laden; ein Bild ohne SVG fällt weg", () => {
-    const gebaut = mitBild(BOT, { art: "bau", merkmale: {}, svg: SVG });
-    const geladen = eigenerGegnerAus(JSON.parse(JSON.stringify(gebaut)));
-    expect(geladen?.portraetBau?.svg).toBe(SVG);
-    const kaputt = eigenerGegnerAus({ ...BOT, portraetBau: { svg: "<script>" } });
-    expect(kaputt?.portraetBau).toBeUndefined();
+  it("übersteht Speichern und Laden; ein früher gebautes Bild fällt weg", () => {
+    const geladen = eigenerGegnerAus(JSON.parse(JSON.stringify(BOT)));
+    expect(geladen?.portraet).toBe("bild-003");
+    const gebaut = eigenerGegnerAus({
+      ...BOT,
+      portraet: undefined,
+      portraetBau: { svg: "<svg/>" },
+    });
+    expect(gebaut?.portraet).toBeUndefined();
   });
 });

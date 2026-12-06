@@ -4,8 +4,8 @@
  * Seiten (über die Antworten des Vorschau-Servers) und prüft, dass Startseite, App, Abbildung
  * mit Engine und eine Partie keinen einzigen Verstoß auslösen. Erst dann darf sie scharf werden.
  * Seit 0.2.144 („Weg 1“, Nachtarbeit 25./26.10.2026) geht ein zweiter Test alle Bereiche durch:
- * alle 19 Trainer, Nachschlagen mit Unterseiten, Lernsammlung, Profil mit Porträt-Baukasten
- * (data:-Bilder, nachgeladener DiceBear-Teil), Einstellungen mit allen Reitern, die englische
+ * alle 19 Trainer, Nachschlagen mit Unterseiten, Lernsammlung, Profil mit Porträtsammlung
+ * (seit 6.12.2026 statt des Baukastens), Einstellungen mit allen Reitern, die englische
  * Fassung und die Seiten der Website. Jeder Verstoß lässt ihn fehlschlagen.
  */
 import { readFileSync } from "node:fs";
@@ -87,7 +87,7 @@ async function bereich(seite: Page, name: string): Promise<void> {
     .click();
 }
 
-test("Content Security Policy: alle Bereiche, Trainer, Baukasten, Englisch und Website", async ({
+test("Content Security Policy: alle Bereiche, Trainer, Porträtwahl, Englisch und Website", async ({
   page,
 }) => {
   test.setTimeout(BEREICHE_FRIST_MS);
@@ -109,10 +109,12 @@ test("Content Security Policy: alle Bereiche, Trainer, Baukasten, Englisch und W
   expect(await verstoesse(page)).toEqual([]);
   await oeffneProfil(page);
   await page.getByRole("button", { name: "Name und Porträt" }).click();
-  await page.getByRole("radio", { name: "Selbst gestalten" }).click();
+  await page.getByRole("radio", { name: "Auswählen" }).click();
+  await page.getByRole("radio", { name: "Ältere", exact: true }).click();
+  await page.getByTitle("Ältere Frau, weißer Dutt, Lesebrille").click();
   await expect(
     page.getByTestId("profileditor").getByTestId("spielerbild").locator("img"),
-  ).toHaveAttribute("src", /^data:image\/svg\+xml/);
+  ).toHaveAttribute("src", /gegner\/sammlung\/bild-097\.png$/);
   expect(await verstoesse(page)).toEqual([]);
   await oeffneEinstellungen(page);
   for (const reiter of REITER) await page.getByRole("tab", { name: reiter }).click();

@@ -4,31 +4,23 @@
  *
  * Rolle im Gesamtbild: Oben auf der Profilseite, an der eigenen Seite der Partie, in der
  * Partienliste und als eigener Name im PGN steht dann der Leser mit Bild und Namen statt „Du“.
- * Das Porträt ist entweder eines der 30 Porträts für eigene Bots (engine/portraetwahl.ts) oder
- * selbst gebaut aus den Merkmalen der DiceBear-„Personas“ (ui/profil/merkmale.ts). Vom selbst
- * gebauten wird das fertige SVG mitgespeichert, damit die übrigen Bildschirme den Baukasten nicht
- * laden müssen; es wird nur als Bild (img) gezeigt, dort läuft kein Skript.
+ * Das Porträt ist eines aus der Sammlung (engine/portraetwahl.ts, dieselbe wie für eigene Bots,
+ * Wunsch des Autors vom 6.12.2026). Selbst gebaute Porträts aus dem früheren Baukasten fallen
+ * beim Laden weg (Beta: Speicherformat darf sich ändern); Porträts der früheren Liste
+ * (wahl-01 bis wahl-30) gehen auf ein ähnliches der Sammlung über.
  * Zusätzliches Feld der Nutzerdaten wie „zugErraten“, ohne neue Formatversion: Fehlt
  * es, gibt es kein Profil.
  * Abhängigkeiten: engine/portraetwahl.ts.
  */
-import {
-  istPortraetwahl,
-  type GebautesPortraet,
-  type Portraetkennung,
-} from "../engine/portraetwahl";
+import { portraetwahlAus, type Portraetkennung } from "../engine/portraetwahl";
 
 /** Längster Name (wie bei eigenen Bots, speicher/gegner.ts). */
 export const MAX_PROFILNAME = 24;
-/** Größtes gespeichertes SVG eines gebauten Porträts (ein Personas-Bild hat etwa 6 000 Zeichen). */
-export const MAX_SVG_ZEICHEN = 40_000;
 
-/** Merkmale eines gebauten Porträts: je Feld der Wert aus ui/profil/merkmale.ts. */
-export type Merkmale = GebautesPortraet["merkmale"];
-
-export type Profilbild =
-  | { readonly art: "wahl"; readonly kennung: Portraetkennung }
-  | ({ readonly art: "bau" } & GebautesPortraet);
+export interface Profilbild {
+  readonly art: "wahl";
+  readonly kennung: Portraetkennung;
+}
 
 export interface Spielerprofil {
   /** Leer: kein Name, die App sagt „Du“. */
@@ -45,42 +37,16 @@ function istObjekt(wert: unknown): wert is Roh {
   return typeof wert === "object" && wert !== null && !Array.isArray(wert);
 }
 
-/** Merkmale aus Rohdaten: nur kurze Texte; Unbekanntes fällt weg. */
-function merkmaleAus(roh: unknown): Merkmale {
-  if (!istObjekt(roh)) return {};
-  const KURZ = 40;
-  return Object.fromEntries(
-    Object.entries(roh).filter(
-      (eintrag): eintrag is [string, string] =>
-        typeof eintrag[1] === "string" && eintrag[1].length <= KURZ,
-    ),
-  );
-}
-
-/**
- * Ein gebautes Porträt aus Rohdaten (Profil und eigene Bots): nur mit SVG am Anfang und in der
- * Größengrenze, sonst null. Es wird nur als Bild gezeigt, dort läuft kein Skript.
- */
-export function gebautesPortraetAus(roh: unknown): GebautesPortraet | null {
-  if (!istObjekt(roh)) return null;
-  const svg = roh.svg;
-  if (typeof svg !== "string" || svg.length > MAX_SVG_ZEICHEN) return null;
-  return svg.trimStart().startsWith("<svg") ? { merkmale: merkmaleAus(roh.merkmale), svg } : null;
-}
-
-/** Ein Porträt aus Rohdaten; ungültig (fremde Kennung, kein SVG, zu groß) ergibt null. */
+/** Ein Porträt aus Rohdaten; ungültig (fremde Kennung, früher selbst gebaut) ergibt null. */
 function bildAus(roh: unknown): Profilbild | null {
-  if (!istObjekt(roh)) return null;
-  if (roh.art === "wahl" && typeof roh.kennung === "string" && istPortraetwahl(roh.kennung)) {
-    return { art: "wahl", kennung: roh.kennung };
-  }
-  const gebaut = roh.art === "bau" ? gebautesPortraetAus(roh) : null;
-  return gebaut ? { art: "bau", ...gebaut } : null;
+  if (!istObjekt(roh) || roh.art !== "wahl") return null;
+  const kennung = portraetwahlAus(roh.kennung);
+  return kennung ? { art: "wahl", kennung } : null;
 }
 
 /**
  * Das Profil aus Rohdaten (Speicher und Sicherung); fehlt es oder ist es kaputt, das leere.
- * Beispiel: { name: "  Dana  ", bild: { art: "wahl", kennung: "wahl-07" } } → Name „Dana“.
+ * Beispiel: { name: "  Dana  ", bild: { art: "wahl", kennung: "bild-007" } } → Name „Dana“.
  */
 export function profilAus(roh: unknown): Spielerprofil {
   if (!istObjekt(roh)) return LEERES_PROFIL;
@@ -88,13 +54,18 @@ export function profilAus(roh: unknown): Spielerprofil {
   return { name, bild: bildAus(roh.bild) };
 }
 
-/** Ein gespeichertes SVG als Adresse für ein img. */
-export function svgAdresse(svg: string): string {
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+/** Ordner der Porträtsammlung unter der Basisadresse der App. */
+export const SAMMLUNGSORDNER = "gegner/sammlung/";
+
+/**
+ * Adresse eines Porträts der Sammlung für ein img.
+ * Beispiel: ("bild-007", "/app/") → "/app/gegner/sammlung/bild-007.png".
+ */
+export function sammlungsadresse(kennung: Portraetkennung, basis: string): string {
+  return `${basis}${SAMMLUNGSORDNER}${kennung}.png`;
 }
 
-/** Das Bild als Adresse für ein img: Datei der Porträtwahl oder das gespeicherte SVG. */
+/** Das Bild als Adresse für ein img. */
 export function bildadresse(bild: Profilbild, basis: string): string {
-  if (bild.art === "wahl") return `${basis}gegner/${bild.kennung}.svg`;
-  return svgAdresse(bild.svg);
+  return sammlungsadresse(bild.kennung, basis);
 }

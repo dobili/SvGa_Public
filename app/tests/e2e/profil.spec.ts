@@ -1,5 +1,6 @@
 /**
- * Oberflächentests des Spielerprofils (0.2.140): Name und selbst gebautes Porträt festlegen, das
+ * Oberflächentests des Spielerprofils (0.2.140): Name und Porträt (seit 6.12.2026 aus der
+ * Porträtsammlung, nach Altersgruppe) festlegen, das
  * übersteht das Neuladen und erscheint in der Partie an der eigenen Uhr. Seit 26.10.2026 dazu der
  * Maßstab der Wertung (Lichess oder umgerechnet auf chess.com und FIDE); seit dem Profil neu
  * (31.10.2026) drei Kacheln und der Maßstab in den Einstellungen.
@@ -14,13 +15,14 @@ test("Profil: Name und Porträt festlegen, in der Partie sichtbar", async ({ pag
   await expect(page.getByTestId("profilname")).toHaveText("Noch ohne Namen");
   await page.getByRole("button", { name: "Name und Porträt" }).click();
   await page.getByLabel("Dein Name (freiwillig)").fill("Dana");
-  await page.getByRole("radio", { name: "Selbst gestalten" }).click();
-  await page.getByRole("radio", { name: "Zöpfe" }).click();
-  await page.getByRole("radio", { name: "Kupfer" }).click();
-  // Die Vorschau zeigt das gebaute Bild, sobald der Baukasten geladen ist.
+  await page.getByRole("radio", { name: "Auswählen" }).click();
+  // Erst die Altersgruppe, dann eines ihrer 24 Porträts; die Vorschau zeigt es gleich.
+  await expect(page.getByTestId("profileditor").locator(".portraetkachel")).toHaveCount(24);
+  await page.getByRole("radio", { name: "Kinder", exact: true }).click();
+  await page.getByTitle("Mädchen, zwei Zöpfe").click();
   await expect(
     page.getByTestId("profileditor").getByTestId("spielerbild").locator("img"),
-  ).toHaveAttribute("src", /^data:image\/svg\+xml/);
+  ).toHaveAttribute("src", /gegner\/sammlung\/bild-001\.png$/);
   await page.getByRole("button", { name: "Speichern" }).click();
   await expect(page.getByTestId("profilname")).toHaveText("Dana");
   await page.reload();
@@ -41,11 +43,11 @@ test("Profil: ein Porträt aus der Auswahl und wieder kein Bild", async ({ page 
   await oeffneProfil(page);
   await page.getByRole("button", { name: "Name und Porträt" }).click();
   await page.getByRole("radio", { name: "Auswählen" }).click();
-  await page.getByTestId("profileditor").getByRole("radio").nth(5).click();
+  await page.getByTestId("profileditor").locator(".portraetkachel").nth(5).click();
   await page.getByRole("button", { name: "Speichern" }).click();
   await expect(page.getByTestId("profilkarte").locator("img")).toHaveAttribute(
     "src",
-    /gegner\/wahl-\d\d\.svg$/,
+    /gegner\/sammlung\/bild-\d{3}\.png$/,
   );
   await page.getByRole("button", { name: "Name und Porträt" }).click();
   await page.getByRole("radio", { name: "Kein Bild" }).click();

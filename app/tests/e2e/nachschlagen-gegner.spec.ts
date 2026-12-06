@@ -54,26 +54,32 @@ test("Eigener Bot mit Porträt; „Spielen“ bleibt in der Startleiste im Bild"
   await expect(beginnen).toBeInViewport();
   await page.getByRole("button", { name: "Neuen Gegner anlegen" }).click();
   await page.getByLabel("Name").fill("Tante Erna");
-  // Seit 0.2.140 eine Klappe mit derselben Porträtwahl wie im Profil (Auswählen, Selbst
-  // gestalten, Kein Bild); die Vorschau steht in der Zusammenfassung.
+  // Seit 0.2.140 eine Klappe mit derselben Porträtwahl wie im Profil, seit 6.12.2026 die
+  // Porträtsammlung (Auswählen oder Kein Bild, je Altersgruppe 24); die Vorschau steht in der
+  // Zusammenfassung.
   const klappe = page.getByTestId("portraetklappe");
   await klappe.locator("summary").click();
   await klappe.getByRole("radio", { name: "Auswählen" }).click();
-  await expect(
-    page.getByRole("radiogroup", { name: "Bild wählen oder gestalten" }).locator("img"),
-  ).toHaveCount(30);
-  await page.getByTitle("Ältere Frau mit Dutt und Brille").click();
-  await expect(klappe.locator("summary img")).toHaveAttribute("src", /gegner\/wahl-25\.svg$/);
+  await expect(klappe.locator(".portraetkachel")).toHaveCount(24);
+  await klappe.getByRole("radio", { name: "Ältere", exact: true }).click();
+  await page.getByTitle("Ältere Frau, weißer Dutt, Lesebrille").click();
+  await expect(klappe.locator("summary img")).toHaveAttribute(
+    "src",
+    /gegner\/sammlung\/bild-097\.png$/,
+  );
   await page.getByRole("button", { name: "Gegner speichern" }).click();
   await page.getByRole("radio", { name: /Tante Erna/ }).click();
   const blase = page.getByTestId("gegner-sprechblase");
-  await expect(blase.locator("img")).toHaveAttribute("src", /gegner\/wahl-25\.svg$/);
+  await expect(blase.locator("img")).toHaveAttribute("src", /gegner\/sammlung\/bild-097\.png$/);
   // R28: In der Partie steht der Bot als Titel; sein Porträt seit 0.2.124 darunter im Untertitel
   // (Wunsch des Autors, 24.10.2026), daneben sein Satz.
   await beginnen.click();
   await expect(page.getByRole("heading", { name: "gegen Tante Erna" })).toBeVisible();
   const gegnerzeile = page.getByTestId("partie-gegnerzeile");
-  await expect(gegnerzeile.locator("img")).toHaveAttribute("src", /gegner\/wahl-25\.svg$/);
+  await expect(gegnerzeile.locator("img")).toHaveAttribute(
+    "src",
+    /gegner\/sammlung\/bild-097\.png$/,
+  );
   // Weniger Text P3 (31.10.2026): der Satz des Bots als Sprechblase nach Tipp aufs Porträt.
   await expect(gegnerzeile).not.toContainText("Dein eigener Gegner");
   await gegnerzeile.getByTestId("partiekopf-portraet").click();
@@ -82,7 +88,7 @@ test("Eigener Bot mit Porträt; „Spielen“ bleibt in der Startleiste im Bild"
   );
 });
 
-test("Eigener Bot mit selbst gebautem Porträt (Baukasten, 0.2.140)", async ({ page }) => {
+test("Eigener Bot: Porträt der Sammlung übersteht das Neuladen", async ({ page }) => {
   await starteImBrowser(page);
   await oeffneSpielen(page);
   await oeffneSpielseite(page, "eigene");
@@ -90,21 +96,16 @@ test("Eigener Bot mit selbst gebautem Porträt (Baukasten, 0.2.140)", async ({ p
   await page.getByLabel("Name").fill("Bauklotz");
   const klappe = page.getByTestId("portraetklappe");
   await klappe.locator("summary").click();
-  await klappe.getByRole("radio", { name: "Selbst gestalten" }).click();
-  await klappe.getByRole("radio", { name: "Vollbart", exact: true }).click();
-  await expect(klappe.locator("summary img")).toHaveAttribute("src", /^data:image\/svg\+xml/);
+  await klappe.getByRole("radio", { name: "Auswählen" }).click();
+  await klappe.getByRole("radio", { name: "Kinder", exact: true }).click();
+  await klappe.getByTitle("Junge, blonde Stachelhaare").click();
+  await expect(klappe.locator("summary img")).toHaveAttribute("src", /bild-013\.png$/);
   await page.getByRole("button", { name: "Gegner speichern" }).click();
-  await page.getByRole("radio", { name: /Bauklotz/ }).click();
-  await expect(page.getByTestId("gegner-sprechblase").locator("img")).toHaveAttribute(
-    "src",
-    /^data:image\/svg\+xml/,
-  );
-  // Übersteht das Neuladen.
   await page.reload();
   await oeffneSpielen(page);
   await oeffneSpielseite(page, "eigene");
   await expect(page.getByRole("radio", { name: /Bauklotz/ }).locator("img")).toHaveAttribute(
     "src",
-    /^data:image\/svg\+xml/,
+    /gegner\/sammlung\/bild-013\.png$/,
   );
 });

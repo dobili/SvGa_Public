@@ -17,7 +17,8 @@
 /* Pixelporträts der Bots (6.12.2026): vergrößert mit scharfen Pixeln statt weichgezeichnet.
    Nur an den Porträtkacheln; die kleinen Gesichter in den Stufenzeilen werden verkleinert und
    bleiben deshalb weich (scharf verkleinert flimmern sie). */
-img.gegner-portraet[src*="/gegner/bots/"] {
+img.gegner-portraet[src*="/gegner/bots/"],
+img.gegner-portraet[src*="/gegner/sammlung/"] {
   image-rendering: pixelated;
 }
 
@@ -113,10 +114,10 @@ img.gegner-portraet[src*="/gegner/bots/"] {
   color: var(--text-leise);
 }
 
-/* Sechs Bilder je Gruppe: auf dem Handy drei je Zeile, breiter sechs. */
+/* 24 Bilder je Altersgruppe (Sammlung seit 6.12.2026): auf dem Handy vier je Zeile, breiter sechs. */
 .portraetgitter {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 72px));
+  grid-template-columns: repeat(4, minmax(0, 72px));
   gap: var(--raster);
 }
 

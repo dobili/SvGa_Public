@@ -13,7 +13,8 @@
  * Namen und Figur (Startkarte.tsx; Dokument 02: Name wählbar, Dialoge geschlechtsneutral); der
  * Rivale wird ausgelost (rivalzufall.ts); alles bleibt lokal. Name, Figur und Rivale gelten danach
  * für das ganze Spiel (Wunsch des Autors, 24.11.2026 und 28.11.2026). Nach dem Abspann beginnt
- * „Neues Spiel+“ einen neuen Platz im nächsten Durchlauf (regeln/durchlauf.ts, 5.12.2026).
+ * „Neues Spiel+“ einen neuen Platz im nächsten Durchlauf (regeln/durchlauf.ts, 5.12.2026). Das
+ * Hauptmenü öffnet das Fenster „Erfolge“ (Erfolgsfenster.tsx, 6.12.2026).
  * Einstieg (27.11.2026): Ein neuer Start der App zeigt Startbild und Hauptmenü; der Rückweg aus
  * Partie, Runde und Besprechung und ein Neuladen im selben Tab führen gleich in die Welt
  * (spielsitzung.ts). Den Reiter „Abenteuer“ der App öffnet diese Ansicht.
@@ -38,7 +39,7 @@ import { useEinstellungen } from "../../app/einstellungen";
 import { usePixelrahmen } from "./pixelrahmen";
 import { loeschePaket } from "../paket/paketlader";
 import { leererAbenteuerstand } from "../regeln/spielstand";
-import { naechsterDurchlauf } from "../regeln/durchlauf";
+import { naechsterDurchlauf, type Spielpluswahl } from "../regeln/durchlauf";
 import type { Abenteuermodul, Appdienste } from "../schnittstelle/modul";
 import { useAbenteuerton } from "../ton/useAbenteuerton";
 import { useTitelmusik } from "../ton/useTitelmusik";
@@ -47,6 +48,7 @@ import { nurSpiel } from "../../pwa/fassung";
 import { useAbenteuerstand, useAppdienste } from "./dienste";
 import { Spielmenue } from "./Spielmenue";
 import { DatenUndRechtliches } from "./DatenUndRechtliches";
+import { Erfolgsfenster } from "./Erfolgsfenster";
 import { mitRechtlichem, rechtlichesBeiRueckkehr } from "./rechtlichesweg";
 import { NAME_HOECHSTENS, Startkarte } from "./Startkarte";
 import type { Abenteuerstand, Heldfigur } from "../schnittstelle/spielstand";
@@ -193,6 +195,8 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
   // „Daten und Rechtliches“ (Spiel allein); nach dem Rückweg aus seinen Bildschirmen wieder offen.
   const [rechtliches, setzeRechtliches] = useState(rechtlichesBeiRueckkehr);
   const [startbild, setzeStartbild] = useState(startbildFaellig);
+  // Fenster „Erfolge“ aus dem Hauptmenü (Erfolgsfenster.tsx, 6.12.2026).
+  const [erfolge, setzeErfolge] = useState(false);
   const pixelrahmen = usePixelrahmen();
   // Steuerkreuz rechts oder links (docs/spiel/30): bedienung.css legt danach die Knöpfe.
   const { abenteuersteuerkreuz } = useEinstellungen();
@@ -241,12 +245,13 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
 
   /**
    * „Neues Spiel+“ (Hauptmenü oder Spielmenü, nach dem Abspann): neuer Platz im nächsten Durchlauf
-   * (regeln/durchlauf.ts); der fertige Stand ruht in der Ladeliste. Aus der Welt erst ins
-   * Hauptmenü, damit die Ansicht den Platzwechsel nicht für einen fremden Tab hält.
+   * (regeln/durchlauf.ts) mit Figur, Rivale und Kartenregel aus der Wahl; der fertige Stand ruht
+   * in der Ladeliste. Aus der Welt erst ins Hauptmenü, damit die Ansicht den Platzwechsel nicht
+   * für einen fremden Tab hält.
    */
-  const starteDurchlauf = (alt: Abenteuerstand) => {
+  const starteDurchlauf = (alt: Abenteuerstand, wahl: Spielpluswahl) => {
     if (ansicht === "welt") verlasseWelt(false);
-    const neu = naechsterDurchlauf(alt, new Date());
+    const neu = naechsterDurchlauf(alt, new Date(), wahl);
     void plaetze.beginne(neu).then(einstieg.oeffneWelt, einstieg.meldeLadefehler);
   };
 
@@ -322,6 +327,7 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
             beiLoeschen: (kennung) => void plaetze.loesche(kennung),
             beiNeuesSpielPlus: starteDurchlauf,
             beiEinstellungen: () => setzeMenue(true),
+            beiErfolge: () => setzeErfolge(true),
             beiZurApp: zurApp,
             beiRechtliches: zumRechtlichen,
           }}
@@ -357,6 +363,7 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
           beiLoeschen={loesche}
         />
       )}
+      {erfolge && imMenue && <Erfolgsfenster beiSchliessen={() => setzeErfolge(false)} />}
       {rechtliches && <DatenUndRechtliches beiSchliessen={() => setzeRechtliches(false)} />}
       {startbild && (
         <Startbild

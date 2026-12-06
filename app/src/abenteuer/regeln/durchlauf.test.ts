@@ -1,19 +1,23 @@
 /**
  * Tests des zweiten Durchlaufs (regeln/durchlauf.ts, Erweiterung L): Was beim neuen Durchlauf
  * bleibt und was neu beginnt, wann „Neues Spiel+“ möglich ist und wie geschenkte Karten im zweiten
- * Durchlauf zu Münzen werden. Dazu der Aufschlag R10 auf Partien und Aufgabenrunden.
+ * Durchlauf zu Münzen werden. Dazu der Aufschlag R10 auf Partien und Aufgabenrunden und die Wahl
+ * beim Start (Figur, Rivale, Kartenregel, 6.12.2026).
  */
 import { describe, expect, it } from "vitest";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { postGameAufschlag } from "../oberwelt/auftraege";
-import { POST_GAME_AUFSCHLAG } from "./gegnerstaerke";
+import { POST_GAME_AUFSCHLAG, gerechneteStaerke } from "./gegnerstaerke";
 import {
+  HOECHSTER_AUFSCHLAG,
   KARTENERSATZ_MUENZEN,
+  aufschlagImDurchlauf,
   durchlaufDes,
   geschenkImDurchlauf,
   geschenkeImDurchlauf,
   naechsterDurchlauf,
   neuesSpielPlusMoeglich,
+  vorgabeDerWahl,
 } from "./durchlauf";
 import { STARTPOSITION, leererAbenteuerstand } from "./spielstand";
 
@@ -69,7 +73,13 @@ describe("naechsterDurchlauf", () => {
   });
 
   it("zählt den Durchlauf hoch und beginnt einen neuen Platz", () => {
-    expect(neu.handlung).toEqual({ akt: 1, szene: "akt1.start", liga: null, durchlauf: 2 });
+    expect(neu.handlung).toEqual({
+      akt: 1,
+      szene: "akt1.start",
+      liga: null,
+      durchlauf: 2,
+      kartenregel: "mitnehmen",
+    });
     expect(neu.begonnen).toBe(JETZT.toISOString());
     expect(naechsterDurchlauf(neu, JETZT).handlung.durchlauf).toBe(3);
   });
@@ -88,8 +98,12 @@ describe("naechsterDurchlauf", () => {
     expect(neu.verfolgteQuest).toBeUndefined();
   });
 
-  it("nimmt von den Dialogvariablen nur die Rivalin und die Fundvariablen mit", () => {
-    expect(neu.dialogvariablen).toEqual({ rivalin: true, gefundenSchluessel: true });
+  it("nimmt von den Dialogvariablen nur Rivalin, Durchlauf und die Fundvariablen mit", () => {
+    expect(neu.dialogvariablen).toEqual({
+      rivalin: true,
+      durchlauf: 2,
+      gefundenSchluessel: true,
+    });
     expect(neuesSpielPlusMoeglich(neu)).toBe(false);
   });
 });
@@ -137,5 +151,58 @@ describe("Aufschlag R10", () => {
     const erster = nachDemAbspann();
     expect(postGameAufschlag(erster)).toBe(0);
     expect(postGameAufschlag(naechsterDurchlauf(erster, JETZT))).toBe(POST_GAME_AUFSCHLAG);
+  });
+
+  it("steigt je Durchlauf um eine Stufe, höchstens um zwei", () => {
+    const mit = (durchlauf: number) => ({ handlung: { ...nachDemAbspann().handlung, durchlauf } });
+    expect([1, 2, 3, 4].map((d) => aufschlagImDurchlauf(mit(d)))).toEqual([
+      0,
+      POST_GAME_AUFSCHLAG,
+      HOECHSTER_AUFSCHLAG,
+      HOECHSTER_AUFSCHLAG,
+    ]);
+    expect(HOECHSTER_AUFSCHLAG).toBe(2 * POST_GAME_AUFSCHLAG);
+  });
+
+  it("macht einen Clubchef im zweiten Durchlauf eine Stufe stärker", () => {
+    const profil = { staerke: { art: "eingang" as const, versatz: 220 } };
+    const zustand = { haeufigkeitsfaktor: 1, ueberheblich: 1 };
+    const wertung = { aktuell: 800, eingang: 800 };
+    const erster = gerechneteStaerke(profil, zustand, wertung, 0);
+    const zweiter = gerechneteStaerke(profil, zustand, wertung, POST_GAME_AUFSCHLAG);
+    expect(zweiter.zielElo - erster.zielElo).toBe(POST_GAME_AUFSCHLAG);
+    expect(zweiter.stufenJePhase.mittelspiel - erster.stufenJePhase.mittelspiel).toBe(1);
+  });
+});
+
+describe("Wahl beim Neuen Spiel+", () => {
+  const alt = nachDemAbspann();
+
+  it("übernimmt ohne Wahl Figur, Rivalin und alle Karten", () => {
+    expect(vorgabeDerWahl(alt)).toEqual({
+      figur: "heldin-0",
+      rivalin: true,
+      kartenregel: "mitnehmen",
+    });
+    expect(naechsterDurchlauf(alt, JETZT).handlung.kartenregel).toBe("mitnehmen");
+  });
+
+  it("setzt Figur, Rivale und Kartenregel nach der Wahl", () => {
+    const wahl = { figur: "held-0" as const, rivalin: false, kartenregel: "ohneKarten" as const };
+    const neu = naechsterDurchlauf(alt, JETZT, wahl);
+    expect(neu.held).toEqual({ name: "Kim", figur: "held-0" });
+    expect(neu.dialogvariablen.rivalin).toBe(false);
+    expect(neu.handlung.kartenregel).toBe("ohneKarten");
+    expect(neu.karten).toEqual(alt.karten);
+  });
+
+  it("leert bei „neu sammeln“ den Kartenbesitz, Funde bleiben", () => {
+    const neu = naechsterDurchlauf(alt, JETZT, {
+      ...vorgabeDerWahl(alt),
+      kartenregel: "neuSammeln",
+    });
+    expect(neu.karten).toEqual([]);
+    expect(neu.funde).toEqual(alt.funde);
+    expect(neu.muenzen).toBe(0);
   });
 });

@@ -63,18 +63,23 @@ export function gesichertzeit(iso: string): string {
 }
 
 /**
- * Der Durchlauf als Text, dezent nur ab dem zweiten (Erweiterung L, „Neues Spiel+“); im ersten
- * nichts, damit die Zeile wie bisher bleibt. Beispiel: 2 → „Durchlauf 2“; 1 → null.
+ * Der Durchlauf als Text, dezent nur ab dem zweiten (Erweiterung L, „Neues Spiel+“) und mit „+“
+ * davor, dazu eine Kartenregel außer „mitnehmen“ (regeln/kartenregel.ts); im ersten nichts,
+ * damit die Zeile wie bisher bleibt. Beispiel: 2 → „+ Durchlauf 2“; 2 ohne Karten → „+ Durchlauf
+ * 2, ohne Karten“; 1 → null.
  */
 export function durchlauftext(stand: Abenteuerstand): string | null {
-  return imZweitenDurchlauf(stand)
-    ? t("abenteuer.platz.durchlauf", { durchlauf: durchlaufDes(stand) })
-    : null;
+  if (!imZweitenDurchlauf(stand)) return null;
+  const durchlauf = t("abenteuer.platz.durchlauf", { durchlauf: durchlaufDes(stand) });
+  const regel = stand.handlung.kartenregel;
+  return regel && regel !== "mitnehmen"
+    ? `${durchlauf}, ${t(`abenteuer.platz.karten.${regel}`)}`
+    : durchlauf;
 }
 
 /**
  * Die Kurzzeile unter dem Namen. Beispiel: „Akt 2 · Riverton · 3 Std. 5 Min.“; im zweiten
- * Durchlauf vorn „Durchlauf 2 · Akt 1 · Maple Falls · 5 Min.“.
+ * Durchlauf vorn „+ Durchlauf 2 · Akt 1 · Maple Falls · 5 Min.“.
  */
 export function platzzeile(stand: Abenteuerstand): string {
   const teile = [

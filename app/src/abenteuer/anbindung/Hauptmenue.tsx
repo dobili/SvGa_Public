@@ -7,7 +7,8 @@
  * Spielzeit), nach dem Abspann darunter „Neues Spiel+“ (zweiter Durchlauf, NeuesSpielPlus.tsx,
  * 5.12.2026), dann „Neues Spiel“ (führt in die Wahl von Name und Held oder Heldin; der Rivale
  * wird ausgelost, Startkarte.tsx), „Spielstand laden“ (Ladeliste mit Laden und Löschen, Löschen mit
- * Rückfrage; unter jedem Spielstand seine Sicherungen, Sicherungsliste.tsx, 28.11.2026), „Einstellungen“ (das Spielmenü mit Ton, Steuerkreuz und Paket) und „Zurück zur App“, im Spiel
+ * Rückfrage; unter jedem Spielstand seine Sicherungen, Sicherungsliste.tsx, 28.11.2026), „Erfolge“
+ * (über alle Spielstände, Erfolgsfenster.tsx, 6.12.2026), „Einstellungen“ (das Spielmenü mit Ton, Steuerkreuz und Paket) und „Zurück zur App“, im Spiel
  * allein statt dessen „Daten und Rechtliches“ (DatenUndRechtliches.tsx, 3.12.2026).
  * Bedienung wie die übrigen Fenster des Spiels: Pixelknöpfe, hoch und quer (hauptmenue.css), für
  * Bildschirmleser eine Region mit Überschrift, die Rückfrage als Warnung, die Bestätigung des
@@ -23,6 +24,7 @@ import { useZurueckSchliesst } from "../../app/blattstapel";
 import { t, tZahl } from "../../i18n/sprache";
 import { ERSATZFIGUR, heldbogenpfad } from "../regeln/heldfigur";
 import type { Abenteuerstand, Sicherung } from "../schnittstelle/spielstand";
+import type { Spielpluswahl } from "../regeln/durchlauf";
 import { Figurrahmen } from "./Figurrahmen";
 import { useHeldportraet } from "./useHeldportraet";
 import { useFigurbogen } from "./useFigurbogen";
@@ -86,7 +88,9 @@ export interface Hauptmenuewege extends Sicherungswege {
    * „Neues Spiel+“ nach dem Abspann (NeuesSpielPlus.tsx): neuer Platz im nächsten Durchlauf aus
    * diesem Stand. Fehlt er, gibt es den Knopf nicht.
    */
-  readonly beiNeuesSpielPlus?: (stand: Abenteuerstand) => void;
+  readonly beiNeuesSpielPlus?: (stand: Abenteuerstand, wahl: Spielpluswahl) => void;
+  /** „Erfolge“ über alle Spielstände (Erfolgsfenster.tsx, 6.12.2026); fehlt er, gibt es den Knopf nicht. */
+  readonly beiErfolge?: () => void;
   /** Fehlt im Spiel allein (Android-App „Chessfare“, pwa/fassung.ts): Dort gibt es keine App dahinter. */
   readonly beiZurApp?: () => void;
   /**
@@ -320,6 +324,16 @@ export function Hauptmenue({
           onClick={() => setzeListe(true)}
         >
           {t("abenteuer.hauptmenue.laden", { anzahl: plaetze.length })}
+        </button>
+      )}
+      {wege.beiErfolge && (
+        <button
+          type="button"
+          className="knopf-zweit"
+          data-testid="abenteuer-hauptmenue-erfolge"
+          onClick={wege.beiErfolge}
+        >
+          {t("abenteuer.hauptmenue.erfolge")}
         </button>
       )}
       <button

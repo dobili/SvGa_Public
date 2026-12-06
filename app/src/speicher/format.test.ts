@@ -8,6 +8,7 @@ import {
   leereDaten,
   SCHEMA_VERSION,
   STANDARD_ABENTEUERTON,
+  STANDARD_ABENTEUERSTIMME,
   STANDARD_EINSTELLUNGEN,
   wandleUm,
 } from "./format";
@@ -17,6 +18,7 @@ import { LEERES_PROFIL } from "./profil";
 import { LEERER_SPIELSTAND } from "./partien";
 import { linieAlsKnoten } from "../training/variationsquellen";
 import { LEERER_ABWEICHUNGSSTAND } from "../training/eigeneabweichungen";
+import { LEERER_ERFOLGSSTAND } from "../abenteuer/schnittstelle/erfolge";
 
 const JETZT = new Date("2026-10-15T10:00:00.000Z");
 
@@ -37,6 +39,7 @@ describe("Format 0: Merker der Versionen 0.2.x", () => {
       maia: "an",
       abenteuerton: STANDARD_ABENTEUERTON,
       abenteuersteuerkreuz: "rechts",
+      abenteuerstimme: STANDARD_ABENTEUERSTIMME,
     });
     expect(ergebnis.daten.lernstand).toEqual({ 1: [0, 3], 8: [] });
     expect(ergebnis.daten.fortschritt).toEqual({
@@ -110,6 +113,7 @@ describe("Format 1", () => {
           maia: "an",
           abenteuerton: STANDARD_ABENTEUERTON,
           abenteuersteuerkreuz: "rechts",
+          abenteuerstimme: STANDARD_ABENTEUERSTIMME,
         },
         // Beantwortete Warum-Fragen fehlen in Format 1 und lesen sich leer.
         fortschritt: { ...format1.fortschritt, warum: {}, eingeschaetzt: {} },
@@ -128,6 +132,7 @@ describe("Format 1", () => {
         abenteuer: null,
         abenteuerplaetze: [],
         abenteuersicherungen: [],
+        abenteuererfolge: LEERER_ERFOLGSSTAND,
         // Format 12: keine eigenen Eröffnungsabweichungen.
         eigeneAbweichungen: LEERER_ABWEICHUNGSSTAND,
         // Format 7: Felder der Gamifizierung leer, das Tagesprotokoll aus den Datumsangaben
@@ -394,6 +399,17 @@ describe("Format 8 (Varianten)", () => {
       }).abenteuerton,
     ).toEqual({ musik: 100, geraeusche: 0, stumm: true, untertitel: true });
     expect(einstellungenAus({ abenteuerton: { musik: "laut" } }).abenteuerton.musik).toBe(60);
+  });
+
+  it("liest Ambroses Stimme; ohne Eintrag aus, Fremdes wird zur Vorgabe", () => {
+    expect(einstellungenAus({}).abenteuerstimme).toEqual({ an: false, stimme: "" });
+    expect(
+      einstellungenAus({ abenteuerstimme: { an: true, stimme: "Grandpa" } }).abenteuerstimme,
+    ).toEqual({ an: true, stimme: "Grandpa" });
+    expect(einstellungenAus({ abenteuerstimme: { an: "ja", stimme: 3 } }).abenteuerstimme).toEqual({
+      an: false,
+      stimme: "",
+    });
   });
 
   it("liest die Seite des Steuerkreuzes im Abenteuer; Unbekanntes heißt rechts", () => {

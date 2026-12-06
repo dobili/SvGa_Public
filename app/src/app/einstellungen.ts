@@ -12,6 +12,7 @@ import type { Einstellungen } from "../speicher/format";
 import { aendere, useSpeicher } from "../speicher/speicher";
 
 export type {
+  Abenteuerstimme,
   Bildsatz,
   Brettfarben,
   Einstellungen,

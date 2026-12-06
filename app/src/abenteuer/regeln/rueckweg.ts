@@ -13,7 +13,7 @@
 import type { Spieldaten } from "../daten/laden";
 import type { Aufgabenauftrag, Aufgabenergebnis } from "../schnittstelle/aufgaben";
 import type { Nadelstufe, Partieergebnis } from "../schnittstelle/partie";
-import type { Abenteuerstand, Clubstand } from "../schnittstelle/spielstand";
+import type { Abenteuerstand, Clubstand, Protokolleintrag } from "../schnittstelle/spielstand";
 import { mitRundenergebnis, reiheBestanden, wertung } from "./aufgaben";
 import { variablenNachNadel, variablenNachPartie, variablenNachRunde } from "./dialogvariablen";
 import { BUCHRAETSEL_GELOEST, buchraetselMuenzen } from "./buchraetsel";
@@ -22,6 +22,7 @@ import { herausfordererMuenzen } from "./herausforderer";
 import { MUENZEN, strassensiegMuenzen } from "./muenzen";
 import { gegnerDerTagespartie, standNachTagespartie } from "./tagesgegner";
 import { nachStoryPartie } from "./wertung";
+import { gegnerDerRevanche, standNachRevanche } from "./revanche";
 
 /** Ein Club mit geänderten Feldern; fehlt er noch, entsteht er leer. */
 function mitClub(
@@ -36,6 +37,15 @@ function mitClub(
     versuche: 0,
   };
   return [...clubs.filter((c) => c.kennung !== kennung), aenderung(alt)];
+}
+
+/**
+ * Zielstärke des Gegners und Abenteuerwertung beim Start (für den Erfolg „gegen einen stärkeren
+ * Gegner gewonnen“, regeln/erfolge.ts); ohne laufende Wertung nichts.
+ */
+function staerkevergleichDer(stand: Abenteuerstand): Pick<Protokolleintrag, "staerkevergleich"> {
+  const laufend = stand.laufendeWertung;
+  return laufend ? { staerkevergleich: { gegner: laufend.zielElo, held: stand.wertung } } : {};
 }
 
 /** Was der Rückweg einer Partie liefert: neuer Stand, Nadel dieser Partie, Begegnung. */
@@ -58,6 +68,10 @@ export function standNachPartie(
   zufall: () => number = Math.random,
 ): Partierueckweg {
   const begegnung = ergebnis.kennung.split("#")[0] ?? "";
+  // Revanche aus der Gegnergalerie: nur Bilanz, keine Folgen (regeln/revanche.ts).
+  const revanche = gegnerDerRevanche(begegnung);
+  if (revanche)
+    return { begegnung, nadel: null, stand: standNachRevanche(stand, ergebnis, revanche) };
   const tagesgegner = gegnerDerTagespartie(begegnung);
   if (tagesgegner) {
     return { begegnung, nadel: null, stand: tagesrueckweg(stand, ergebnis, tagesgegner, zufall) };
@@ -104,6 +118,7 @@ export function standNachPartie(
           ort: stand.position.karte.split(".")[0] ?? "",
           gegner: b?.gegner ?? begegnung,
           wiedereinstieg: stand.partiekarten?.wiedereinstieg ?? false,
+          ...staerkevergleichDer(stand),
         },
       ],
     },
@@ -127,6 +142,7 @@ function tagesrueckweg(
     ort: stand.position.karte.split(".")[0] ?? "",
     gegner,
     wiedereinstieg: false,
+    ...staerkevergleichDer(stand),
   };
   const beendet = new Date(ergebnis.beendet);
   const tag = Number.isNaN(beendet.getTime()) ? new Date() : beendet;

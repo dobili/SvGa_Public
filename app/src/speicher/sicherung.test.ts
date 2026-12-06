@@ -42,6 +42,7 @@ describe("Rundreise", () => {
         maia: "aus",
         abenteuerton: { musik: 30, geraeusche: 50, stumm: true, untertitel: true },
         abenteuersteuerkreuz: "links",
+        abenteuerstimme: { an: true, stimme: "com.apple.voice.Grandpa" },
       },
       lernstand: { 1: [0, 2] },
       sammlung: [

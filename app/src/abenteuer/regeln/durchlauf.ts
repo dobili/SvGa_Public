@@ -9,13 +9,18 @@
  * Rolle im Gesamtbild: anbindung/NeuesSpielPlus.tsx fragt `neuesSpielPlusMoeglich` und legt mit
  * `naechsterDurchlauf` einen neuen Speicherplatz an (der alte bleibt in der Ladeliste);
  * oberwelt/kern.ts und oberwelt/dialogwirkungen.ts schicken geschenkte Karten durch
- * `geschenkImDurchlauf`; oberwelt/auftraege.ts rechnet mit `durchlaufDes` den Aufschlag R10.
+ * `geschenkImDurchlauf`; oberwelt/auftraege.ts rechnet mit `aufschlagImDurchlauf` den Aufschlag
+ * R10. Seit 6.12.2026 wählt der Leser beim Start Figur, Rivale oder Rivalin und eine Kartenregel
+ * (`Spielpluswahl`, regeln/kartenregel.ts); Ambrose bemerkt den neuen Durchlauf einmal
+ * (Dialogvariable `durchlauf`, maple-falls-dachboden.ink).
  * Abhängigkeiten: regeln/spielstand.ts (leerer Stand), regeln/dialogvariablen.ts (Fundvariablen),
- * regeln/rivalform.ts (Wahl der Rivalin), regeln/quests.ts (Typ der Wirkung).
+ * regeln/rivalform.ts (Wahl der Rivalin), regeln/quests.ts (Typ der Wirkung),
+ * regeln/gegnerstaerke.ts (Aufschlag R10).
  */
 import type { Kartensorte } from "../schnittstelle/karten";
-import type { Abenteuerstand } from "../schnittstelle/spielstand";
+import type { Abenteuerstand, Heldfigur, Kartenregel } from "../schnittstelle/spielstand";
 import { variablenNachFund } from "./dialogvariablen";
+import { POST_GAME_AUFSCHLAG } from "./gegnerstaerke";
 import type { Questwirkung } from "./quests";
 import { RIVALIN } from "./rivalform";
 import { leererAbenteuerstand } from "./spielstand";
@@ -34,6 +39,27 @@ export const ZWEITER_DURCHLAUF = 2;
  */
 export const KARTENERSATZ_MUENZEN = 25;
 
+/**
+ * Dialogvariable mit der Zahl des Durchlaufs (Ink: `VAR durchlauf = 1`); Ambrose sagt im zweiten
+ * Durchlauf bei der ersten Begegnung einen Satz dazu (maple-falls-dachboden.ink, ambrose_erwacht).
+ */
+export const DURCHLAUF_VARIABLE = "durchlauf";
+
+/**
+ * Höchster Aufschlag R10, ab dem dritten Durchlauf. Warum zwei Stufen und nicht mehr: Ein
+ * Clubchef 8 bei E 1100 läge schon bei 2340 Elo (Stufe 8 von 10); mehr wäre für die Zielgruppe des
+ * Buchs (bis etwa 2000 Elo) nicht mehr zu schlagen.
+ */
+export const HOECHSTER_AUFSCHLAG = 2 * POST_GAME_AUFSCHLAG;
+
+/** Was der Leser beim „Neuen Spiel+“ wählt (anbindung/NeuesSpielPlus.tsx). */
+export interface Spielpluswahl {
+  readonly figur: Heldfigur;
+  /** true: Rivalin Victoria, false: Rivale Victor. */
+  readonly rivalin: boolean;
+  readonly kartenregel: Kartenregel;
+}
+
 /** Der Durchlauf eines Stands, mindestens 1 (ältere oder kaputte Stände ohne Zahl zählen als 1). */
 export function durchlaufDes(stand: Pick<Abenteuerstand, "handlung">): number {
   const zahl = stand.handlung.durchlauf;
@@ -46,6 +72,28 @@ export function imZweitenDurchlauf(stand: Pick<Abenteuerstand, "handlung">): boo
 }
 
 /**
+ * Aufschlag auf die Zielstärke jedes Gegners (R10): je Durchlauf nach dem ersten eine Stufe
+ * (+300), höchstens zwei (HOECHSTER_AUFSCHLAG). Beispiel: Durchlauf 1 → 0, 2 → 300, 3 und
+ * später → 600.
+ */
+export function aufschlagImDurchlauf(stand: Pick<Abenteuerstand, "handlung">): number {
+  const stufen = durchlaufDes(stand) - 1;
+  return Math.min(HOECHSTER_AUFSCHLAG, stufen * POST_GAME_AUFSCHLAG);
+}
+
+/**
+ * Die Vorgabe der Wahl: Figur und Rivale wie im alten Stand, Karten mitnehmen.
+ * Beispiel: Heldin mit Rivalin → { figur: "heldin-0", rivalin: true, kartenregel: "mitnehmen" }.
+ */
+export function vorgabeDerWahl(alt: Abenteuerstand): Spielpluswahl {
+  return {
+    figur: alt.held.figur,
+    rivalin: alt.dialogvariablen[RIVALIN] === true,
+    kartenregel: "mitnehmen",
+  };
+}
+
+/**
  * Darf aus diesem Stand ein neuer Durchlauf beginnen? Erst nach dem Abschied von Ambrose und dem
  * Abspann (Dialogvariable `abschiedGesehen`), vorher wäre es ein Neustart mitten in der Geschichte.
  * Beispiel: { abschiedGesehen: true } → true; ein Stand in Akt 3 → false.
@@ -55,16 +103,21 @@ export function neuesSpielPlusMoeglich(stand: Abenteuerstand | null): boolean {
 }
 
 /**
- * Die Dialogvariablen, die in den neuen Durchlauf mitgehen: die Wahl der Rivalin (Ink, Bilder und
- * Texte lesen sie, sie gilt für das ganze Spiel) und je behaltenem Fund `gefunden<Fund>`. Warum
+ * Die Dialogvariablen, die in den neuen Durchlauf mitgehen: die neu getroffene Wahl der Rivalin
+ * (Ink, Bilder und Texte lesen sie, sie gilt für den ganzen Durchlauf), die Zahl des Durchlaufs
+ * und je behaltenem Fund `gefunden<Fund>`. Warum
  * die Fundvariablen: Dialoge fragen sie ab („not gefundenSchluessel: -> fund_schluessel“); ohne
  * sie böten sie einen Fund erneut an, den `mitFund` dann nicht mehr gibt, und Albescus Schuppen in
  * Riverton bliebe zu. Alles andere ist Handlung und beginnt neu.
  */
-function mitgenommeneVariablen(alt: Abenteuerstand): Abenteuerstand["dialogvariablen"] {
-  const variablen: Record<string, number | string | boolean> = {};
-  const rivalin = alt.dialogvariablen[RIVALIN];
-  if (rivalin !== undefined) variablen[RIVALIN] = rivalin;
+function mitgenommeneVariablen(
+  alt: Abenteuerstand,
+  rivalin: boolean,
+): Abenteuerstand["dialogvariablen"] {
+  const variablen: Record<string, number | string | boolean> = {
+    [RIVALIN]: rivalin,
+    [DURCHLAUF_VARIABLE]: durchlaufDes(alt) + 1,
+  };
   for (const fund of alt.funde) Object.assign(variablen, variablenNachFund(fund.kennung));
   return variablen;
 }
@@ -72,7 +125,7 @@ function mitgenommeneVariablen(alt: Abenteuerstand): Abenteuerstand["dialogvaria
 /**
  * Der neue Stand für den nächsten Durchlauf (Entscheidung je Feld in ENTSCHEIDUNGEN.md).
  *
- * Bleiben: Name und Figur, Rivale oder Rivalin, Fundstücke (mit ihren Fundvariablen), Karten,
+ * Bleiben: Name, Fundstücke (mit ihren Fundvariablen), Karten (außer bei „neuSammeln“),
  * Wertungen (A, E und die Zahl der Partien; die App-Verknüpfung über appWertungZuletzt) und die
  * schon gespielten Vorratsstellungen. Neu: Beginn (neuer Speicherplatz), Handlung mit
  * `durchlauf` + 1, Position, Quests, Clubs, Figuren, Münzen, Gegenstände, Orte, Fragmente,
@@ -81,11 +134,18 @@ function mitgenommeneVariablen(alt: Abenteuerstand): Abenteuerstand["dialogvaria
  * sofort leer gekauft; die Wirtschaft (docs/spiel/08) rechnet ab 0.
  * Warum keine Gegenstände: Fahrrad, Fahrkarte, Taschenlampe und Monatskarte öffnen Wege der
  * Geschichte; behalten, übersprängen sie Akt 1 bis 3.
+ * Gewählt (Spielpluswahl, ohne Angabe wie bisher): Figur, Rivale oder Rivalin, Kartenregel. Bei
+ * „neuSammeln“ beginnt der Kartenbesitz leer wie im ersten Durchlauf; die übrigen Regeln
+ * begrenzen nur das Deck (regeln/kartenregel.ts).
  * Beispiel: Kim, Durchlauf 1, 30 Funde, 12 Karten, 740 Münzen → Durchlauf 2 vor dem Haus in Maple
  * Falls, 30 Funde, 12 Karten, 0 Münzen.
  */
-export function naechsterDurchlauf(alt: Abenteuerstand, jetzt: Date): Abenteuerstand {
-  const leer = leererAbenteuerstand(jetzt, alt.held.name, alt.wertung, true, alt.held.figur);
+export function naechsterDurchlauf(
+  alt: Abenteuerstand,
+  jetzt: Date,
+  wahl: Spielpluswahl = vorgabeDerWahl(alt),
+): Abenteuerstand {
+  const leer = leererAbenteuerstand(jetzt, alt.held.name, alt.wertung, true, wahl.figur);
   return {
     ...leer,
     eingangswertung: alt.eingangswertung,
@@ -93,12 +153,16 @@ export function naechsterDurchlauf(alt: Abenteuerstand, jetzt: Date): Abenteuers
     wertung: alt.wertung,
     appWertungZuletzt: alt.appWertungZuletzt,
     wertungPartien: alt.wertungPartien,
-    held: alt.held,
-    handlung: { ...leer.handlung, durchlauf: durchlaufDes(alt) + 1 },
-    karten: alt.karten,
+    held: { name: alt.held.name, figur: wahl.figur },
+    handlung: {
+      ...leer.handlung,
+      durchlauf: durchlaufDes(alt) + 1,
+      kartenregel: wahl.kartenregel,
+    },
+    karten: wahl.kartenregel === "neuSammeln" ? [] : alt.karten,
     funde: alt.funde,
     ...(alt.vorratGenutzt ? { vorratGenutzt: alt.vorratGenutzt } : {}),
-    dialogvariablen: mitgenommeneVariablen(alt),
+    dialogvariablen: mitgenommeneVariablen(alt, wahl.rivalin),
   };
 }
 

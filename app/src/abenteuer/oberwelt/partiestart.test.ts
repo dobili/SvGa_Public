@@ -1,6 +1,7 @@
 /**
  * Tests für partiestart.ts: Bauernvorgabe ändert die Startstellung und zählt als gespielt, die
- * Verbrauchskarte wird abgezogen, Position und laufende Partie stehen im Stand (R24, R26).
+ * Verbrauchskarte wird abgezogen, Position und laufende Partie stehen im Stand (R24, R26); die
+ * Kartenregel des Neuen Spiels+ kürzt das Deck.
  */
 import { describe, expect, it } from "vitest";
 import karten from "../../../../inhalte/abenteuer/karten.json";
@@ -70,5 +71,16 @@ describe("partiestart", () => {
     expect(r.auftrag.startstellung).toEqual({ art: "grundstellung" });
     expect(r.stand.karten).toEqual(STAND.karten);
     expect(r.stand.partiekarten?.gespielt).toEqual([]);
+  });
+
+  it("Neues Spiel+ ohne Karten: Deck leer, freie Karten der Begegnung bleiben", () => {
+    const ohne = {
+      ...STAND,
+      handlung: { ...STAND.handlung, durchlauf: 2, kartenregel: "ohneKarten" as const },
+    };
+    const frei = { ...AUFTRAG, freieKarten: ["mentorzug"] };
+    const r = partiestart(ohne, frei, ["fingerzeig"], [], SORTEN, POSITION);
+    expect(r.auftrag.deck).toEqual({ karten: [] });
+    expect(r.stand.partiekarten?.deck).toEqual(["mentorzug"]);
   });
 });

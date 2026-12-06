@@ -19,8 +19,8 @@ import { motivanzahl, schwierigkeitAus, schwierigkeitDesVersuchs } from "../rege
 import { freieRevanche } from "../regeln/freiestart";
 import { staerkeDesHerausforderers } from "../regeln/herausforderer";
 import { gegnerVon } from "../../engine/gegner";
-import { POST_GAME_AUFSCHLAG, gerechneteStaerke } from "../regeln/gegnerstaerke";
-import { imZweitenDurchlauf } from "../regeln/durchlauf";
+import { gerechneteStaerke } from "../regeln/gegnerstaerke";
+import { aufschlagImDurchlauf } from "../regeln/durchlauf";
 import type { Aufgabenauftrag } from "../schnittstelle/aufgaben";
 import type { Gegnerprofil, Gegnerrolle, Gegnerzustand } from "../schnittstelle/gegnerprofil";
 import type { Kartenspiel, Kartensorte } from "../schnittstelle/karten";
@@ -97,12 +97,13 @@ export function mitSchmeichelei(auftrag: Partieauftrag, stand: Abenteuerstand): 
 }
 
 /**
- * Aufschlag auf die Zielstärke im zweiten Durchlauf (R10, +300), sonst 0. Gilt für jede Begegnung
+ * Aufschlag auf die Zielstärke ab dem zweiten Durchlauf (R10: +300 je Durchlauf, höchstens +600,
+ * regeln/durchlauf.ts), sonst 0. Gilt für jede Begegnung
  * über `auftragFuer` (Straße, Club, Story, Turnier, Simultan, Wegsperren), nicht für die Bots der
  * App (Herausforderer spielen fest wie dort, regeln/herausforderer.ts).
  */
 export function postGameAufschlag(stand: Abenteuerstand): number {
-  return imZweitenDurchlauf(stand) ? POST_GAME_AUFSCHLAG : 0;
+  return aufschlagImDurchlauf(stand);
 }
 
 /** Zustand eines Gegners aus dem Spielstand; ohne Eintrag normal. */

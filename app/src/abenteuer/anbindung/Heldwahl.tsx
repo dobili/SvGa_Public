@@ -3,6 +3,7 @@
  * Vorschaubild (Standbild nach unten aus dem Bogen im Paket). Die Wahl gilt für das ganze Spiel;
  * das Spielmenü zeigt sie nur noch an (Wunsch des Autors, 24.11.2026). Den Rivalen (Victor oder
  * Victoria) wählte der Leser hier bis zum 28.11.2026; seitdem wird er ausgelost (rivalzufall.ts).
+ * Beim „Neuen Spiel+“ (NeuesSpielPlus.tsx, 6.12.2026) wählt der Leser ihn wieder (`Rivalwahl`).
  *
  * Warum ein eigenes Bild statt Phaser: Die Startkarte gehört zum Kern der App und lädt den
  * Spielbaustein mit Phaser erst nach dem Start; das Vorschaubild schneidet deshalb das Standbild
@@ -163,6 +164,35 @@ export function Heldwahl({
       wahlen={HELDWAHLEN}
       gewaehlt={HELDFIGUREN.indexOf(figur)}
       beiWahl={(i) => beiWahl(HELDFIGUREN[i] ?? figur)}
+    />
+  );
+}
+
+/** Rivale und Rivalin: Bögen im Paket (figuren/victor.png, figuren/victoria.png). */
+const RIVALWAHLEN: readonly Wahl[] = [
+  { bogen: "victor", text: "abenteuer.figur.victor", testid: "abenteuer-rivale-victor" },
+  { bogen: "victoria", text: "abenteuer.figur.victoria", testid: "abenteuer-rivale-victoria" },
+];
+
+/**
+ * Die Wahl Rivale oder Rivalin, nur beim „Neuen Spiel+“ (NeuesSpielPlus.tsx): Beim ersten Spiel
+ * wird gelost (rivalzufall.ts); wer die Geschichte kennt, darf die andere Fassung wählen.
+ * Beispiel: rivalin false → Victor gedrückt; Tipp auf Victoria → beiWahl(true).
+ */
+export function Rivalwahl({
+  rivalin,
+  beiWahl,
+}: {
+  rivalin: boolean;
+  beiWahl: (rivalin: boolean) => void;
+}) {
+  return (
+    <Figurwahl
+      frage="abenteuer.rivalFrage"
+      testid="abenteuer-rivalwahl"
+      wahlen={RIVALWAHLEN}
+      gewaehlt={rivalin ? 1 : 0}
+      beiWahl={(i) => beiWahl(i === 1)}
     />
   );
 }

@@ -9,6 +9,7 @@ import { naechsterDurchlauf } from "../regeln/durchlauf";
 import { leererAbenteuerstand } from "../regeln/spielstand";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { Hauptmenue, type Hauptmenuewege } from "./Hauptmenue";
+import { Rivalwahl } from "./Heldwahl";
 import { NeuesSpielPlus } from "./NeuesSpielPlus";
 import { platzzeile } from "./platztext";
 import type { Platzzeile } from "./speicherplaetze";
@@ -62,10 +63,24 @@ describe("Knopf NeuesSpielPlus", () => {
   });
 });
 
+describe("Rivalwahl", () => {
+  it("zeigt Victor und Victoria, die gewählte Fassung gedrückt", () => {
+    const html = renderToStaticMarkup(<Rivalwahl rivalin={true} beiWahl={nichts} />);
+    expect(html).toContain("Rivale Victor");
+    expect(html).toMatch(/aria-pressed="true"[^>]*data-testid="abenteuer-rivale-victoria"/);
+  });
+});
+
 describe("Durchlauf in der Kurzzeile", () => {
   it("nennt den Durchlauf erst ab dem zweiten", () => {
     expect(platzzeile(stand(false))).toBe("Akt 1 · Maple Falls · 0 Min.");
     const zweiter = naechsterDurchlauf(stand(true), new Date("2026-12-05T18:00:00.000Z"));
-    expect(platzzeile(zweiter)).toBe("Durchlauf 2 · Akt 1 · Maple Falls · 0 Min.");
+    expect(platzzeile(zweiter)).toBe("+ Durchlauf 2 · Akt 1 · Maple Falls · 0 Min.");
+    const ohne = naechsterDurchlauf(stand(true), new Date("2026-12-05T18:00:00.000Z"), {
+      figur: "held-0",
+      rivalin: false,
+      kartenregel: "ohneKarten",
+    });
+    expect(platzzeile(ohne)).toBe("+ Durchlauf 2, ohne Karten · Akt 1 · Maple Falls · 0 Min.");
   });
 });

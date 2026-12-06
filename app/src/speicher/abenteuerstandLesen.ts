@@ -19,6 +19,7 @@ import {
   type Abenteuerstand,
   type Ergebniskarte,
   type Partiekarten,
+  type Revanche,
   type Weltposition,
 } from "../abenteuer/schnittstelle/spielstand";
 
@@ -90,7 +91,22 @@ export function abenteuerstandAus(roh: unknown): Abenteuerstand | null {
           erklaerteKarten: roh.erklaerteKarten.filter((k): k is string => typeof k === "string"),
         }
       : {}),
+    // Revanchen aus der Gegnergalerie (regeln/revanche.ts); fehlt in älteren Ständen.
+    ...(Array.isArray(roh.revanchen) ? { revanchen: roh.revanchen.filter(istRevanche) } : {}),
   };
+}
+
+/** Ausgänge einer Partie (schnittstelle/partie.ts, Ausgang). */
+const AUSGAENGE: ReadonlySet<unknown> = new Set(["sieg", "remis", "niederlage", "abgebrochen"]);
+
+/** Ist der Rohwert eine lesbare Revanche (Gegner, Ausgang, Ende)? */
+function istRevanche(roh: unknown): roh is Revanche {
+  return (
+    istObjekt(roh) &&
+    typeof roh.gegner === "string" &&
+    AUSGAENGE.has(roh.ausgang) &&
+    typeof roh.beendet === "string"
+  );
 }
 
 /** Die Wertung der laufenden Partie (R8, R9), oder null. */

@@ -22,7 +22,7 @@
 export type Heldfigur = "held-0" | "heldin-0";
 import type { Aufgabenauftrag, Aufgabenergebnis, Rundenstand } from "./aufgaben";
 import type { Kartenbesitz, Kartenspiel } from "./karten";
-import type { Nadelstufe, Partieergebnis } from "./partie";
+import type { Ausgang, Nadelstufe, Partieergebnis } from "./partie";
 import type { Partie } from "../../spiel/partie";
 
 /** Version dieses Spielstandformats; wächst unabhängig von SCHEMA_VERSION der App. */
@@ -87,7 +87,18 @@ export interface Handlungsstand {
   readonly liga: "bronze" | "silber" | "gold" | null;
   /** Zweiter Durchlauf (Post-Game) begonnen? */
   readonly durchlauf: number;
+  /**
+   * Kartenregel, beim „Neuen Spiel+“ gewählt (regeln/kartenregel.ts, 6.12.2026). Fehlt im ersten
+   * Durchlauf und in älteren Ständen: wie „mitnehmen“ (Deck aus fünf Karten, R24).
+   */
+  readonly kartenregel?: Kartenregel;
 }
+
+/**
+ * Wie viel Karten im neuen Durchlauf helfen: behalten (Deck 5), neu sammeln (Besitz leer,
+ * Deck 5), höchstens drei im Deck, ganz ohne Karten.
+ */
+export type Kartenregel = "mitnehmen" | "neuSammeln" | "hoechstensDrei" | "ohneKarten";
 
 /** Ein Eintrag im Partieprotokoll des Abenteuers; die Partie der App kann längst gelöscht sein. */
 export interface Protokolleintrag {
@@ -97,6 +108,32 @@ export interface Protokolleintrag {
   readonly gegner: string;
   /** War diese Partie ein Wiedereinstieg (R14: einmal je Begegnung)? Fehlend: nein. */
   readonly wiedereinstieg?: boolean;
+  /**
+   * Zielstärke des Gegners und Abenteuerwertung des Helden beim Start (seit 6.12.2026, für den
+   * Erfolg „gegen einen stärkeren Gegner gewonnen“, regeln/erfolge.ts). Fehlt in älteren Einträgen.
+   */
+  readonly staerkevergleich?: Staerkevergleich;
+}
+
+/** Gegner gegen Held in Elo zu Beginn einer Partie. Beispiel: { gegner: 1100, held: 850 }. */
+export interface Staerkevergleich {
+  readonly gegner: number;
+  readonly held: number;
+}
+
+/**
+ * Eine Revanche aus der Gegnergalerie (Wunsch des Autors, 6.12.2026; regeln/revanche.ts): eine
+ * freie Partie ohne Folgen für die Geschichte. Sie steht nicht im Protokoll, weil Münzen,
+ * Überheblichkeit, Sammlung und Rückblick das Protokoll lesen; hier zählt sie nur für Bilanz und
+ * Erfolge.
+ */
+export interface Revanche {
+  /** Kennung des Gegnerprofils, etwa „ironwood.bigJoe“ oder „herausforderer.tom“. */
+  readonly gegner: string;
+  readonly ausgang: Ausgang;
+  /** Ende der Partie (ISO). */
+  readonly beendet: string;
+  readonly staerkevergleich?: Staerkevergleich;
 }
 
 /**
@@ -292,6 +329,8 @@ export interface Abenteuerstand {
    * Wirkung, danach nur noch auf Langdruck. Fehlt in älteren Ständen (dann noch keine erklärt).
    */
   readonly erklaerteKarten?: readonly string[];
+  /** Gespielte Revanchen aus der Gegnergalerie (regeln/revanche.ts). Fehlt in älteren Ständen. */
+  readonly revanchen?: readonly Revanche[];
 }
 
 /**

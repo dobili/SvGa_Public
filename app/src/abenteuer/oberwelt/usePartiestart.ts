@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from "react";
 import { ladeSpieldaten } from "../daten/laden";
 import { uebungspartie } from "../regeln/abwesenheit";
 import { standNachPartie } from "../regeln/rueckweg";
+import { gegnerDerRevanche } from "../regeln/revanche";
 import { tonregie } from "../ton/tonregie";
 import type { Kartenspiel, Kartensorte } from "../schnittstelle/karten";
 import type { Kipppunkt, Nadelstufe, Partieauftrag, Partieergebnis } from "../schnittstelle/partie";
@@ -26,6 +27,7 @@ import {
 } from "./auftraege";
 import type { Oberweltkern } from "./kern";
 import { partiestart } from "./partiestart";
+import { kartenErlaubtIm } from "../regeln/kartenregel";
 import type { Weltdaten } from "./weltdaten";
 
 /** Gegenstand „Lupe des Uhrmachers“ (docs/spiel/11, I1): Steckbrief vor jeder Partie. */
@@ -228,7 +230,7 @@ export function usePartiestart(k: Oberweltkern): Partien {
       const aktuell = k.standRef.current;
       if (!aktuell) return;
       const waehlen =
-        (auftrag.kartenErlaubt && aktuell.karten.length > 0) ||
+        (kartenErlaubtIm(aktuell, auftrag.kartenErlaubt) && aktuell.karten.length > 0) ||
         auftrag.zeitwahl === true ||
         aktuell.gegenstaende.includes(LUPE) ||
         (auftrag.freieKarten?.length ?? 0) > 0;
@@ -284,7 +286,9 @@ export function usePartiestart(k: Oberweltkern): Partien {
     gegnername: (e) => {
       const daten = k.welt?.daten;
       const begegnung = daten?.begegnungen.find((b) => b.kennung === begegnungVon(e));
-      const gegner = begegnung && daten?.gegner.find((g) => g.kennung === begegnung.gegner);
+      // Revanche aus der Gegnergalerie: keine Begegnung, der Gegner steht in der Kennung.
+      const kennung = gegnerDerRevanche(begegnungVon(e)) ?? begegnung?.gegner;
+      const gegner = kennung && daten?.gegner.find((g) => g.kennung === kennung);
       return gegner ? tSpiel(gegner.name) : "";
     },
   };

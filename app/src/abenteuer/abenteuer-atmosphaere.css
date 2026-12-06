@@ -123,6 +123,9 @@ body.abenteuer-mit-kulisse {
   border: 1px solid var(--gold);
   border-radius: var(--radius);
   padding: var(--raster);
+  /* Ein fieldset wächst sonst auf die Breite seines längsten Inhalts (Stimmenliste, Befund des
+     Autors 6.12.2026: Auswahl und „Probe hören“ ragten rechts aus dem Menü). */
+  min-width: 0;
 }
 .abenteuer-tonregler {
   display: flex;
@@ -131,6 +134,12 @@ body.abenteuer-mit-kulisse {
 }
 .abenteuer-tonregler input[type="range"] {
   flex: 1;
+}
+.abenteuer-tonregler select {
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
 }
 .abenteuer-ton-hinweis {
   margin: 0;

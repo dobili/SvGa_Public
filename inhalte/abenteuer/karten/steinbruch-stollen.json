@@ -3154,7 +3154,7 @@
      "id": 33,
      "name": "n7Grubenlampe",
      "type": "moebel",
-     "x": 112,
+     "x": 128,
      "y": 48,
      "width": 16,
      "height": 32,
@@ -3497,7 +3497,7 @@
     },
     {
      "id": 48,
-     "name": "gc7FelsFlach",
+     "name": "st21StollensteinFlach",
      "type": "moebel",
      "x": 112,
      "y": 64,

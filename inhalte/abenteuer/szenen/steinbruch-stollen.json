@@ -158,7 +158,7 @@
     },
     {
       "moebel": "n7Grubenlampe",
-      "feld": [7, 3],
+      "feld": [8, 3],
       "an_wand": true
     },
     {
@@ -223,7 +223,7 @@
       "feld": [20, 7]
     },
     {
-      "moebel": "gc7FelsFlach",
+      "moebel": "st21StollensteinFlach",
       "feld": [7, 4],
       "id": "loserStein"
     },

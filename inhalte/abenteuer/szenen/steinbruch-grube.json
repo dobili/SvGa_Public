@@ -807,7 +807,8 @@
     },
     {
       "name": "stollen",
-      "feld": [54, 28]
+      "feld": [54, 28],
+      "eigenschaften": { "durchgang": "oben" }
     },
     {
       "name": "finchBauerF",

@@ -15570,12 +15570,12 @@
     },
     {
      "id": 45,
-     "name": "ca10Post4",
+     "name": "ca8EisenwarenB",
      "type": "moebel",
      "x": 16,
-     "y": 16,
+     "y": 80,
      "width": 128,
-     "height": 208,
+     "height": 144,
      "rotation": 0,
      "visible": true,
      "properties": [

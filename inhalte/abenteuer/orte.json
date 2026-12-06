@@ -7051,7 +7051,11 @@
           "kennung": "erinnerungSiedlung.gideon",
           "name": "figur.gideon.name",
           "sprite": "figuren/gideon.png",
-          "dialog": "erinnerung-siedlung.gideon"
+          "dialog": "erinnerung-siedlung.gideon",
+          "wenn": "nicht kerzeGesehen",
+          "auftritt": {
+            "wartet": "nicht kerzeGesehen"
+          }
         }
       ],
       "ausloeser": [

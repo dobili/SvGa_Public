@@ -188,7 +188,7 @@ Der Fernwanderweg führt zurück aus dem Wald, zur Kreuzung in der Prärie. #spr
 {wegCrossroadsPinewoodLebendschachBestanden: -> lebendschach_ende}
 {lebendschachGesehen: -> lebendschach_angebot}
 ~ lebendschachGesehen = true
-Auf der Lichtung ist ein Brett aus Rasen und Kies ausgelegt. Dreißig Kinder in weißen und schwarzen Westen warten an den Rändern. #sprecher:erzaehler
+Auf der Lichtung ist ein Brett aus Rasen und Kies ausgelegt. Kinder in weißen und schwarzen Westen warten an den Rändern. #sprecher:erzaehler
 Ezra, Betreuer im Camp. Unser Feldherr der Weißen liegt mit Fieber im Zelt. #sprecher:ezra #stimmung:laechelt
 Du kommst wie gerufen. Kannst du kommandieren? #sprecher:ezra #stimmung:laechelt
 -> lebendschach_angebot

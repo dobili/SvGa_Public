@@ -23,7 +23,9 @@ VAR rv_Sein = "Sein"
 VAR kerzeGesehen = false
 VAR kerzeRichtig = 0
 
-// Gideon sitzt an der Bettkante (Figur erinnerungSiedlung.gideon, Gutachten M3.3). Der Postreiter
+// Gideon (Figur erinnerungSiedlung.gideon) wartet unsichtbar an der Tür (orte.json: auftritt.wartet),
+// tritt mit „In der Tür steht …“ in die Tür in der Südwand (6, 8) und geht mit den Stiefeln auf der
+// Treppe wieder hinaus (wenn „nicht kerzeGesehen“; Szenenbeschreibung, Durchsicht 6.12.2026). Der Postreiter
 // wartet unten und ist nicht zu sehen.
 === gideon ===
 {kerzeGesehen:
@@ -50,7 +52,7 @@ Die Figuren stehen frei. #sprecher:erzaehler
 Neben dem Brett ein aufgerissener Brief. Eine Zeile, senkrecht wie ein Zaun: „39. … Dame schlägt g3, Schach.“ #sprecher:erzaehler #bild:zettel_39
 Er hat also gezogen. Sein Zug ist mir nachgereist, elf Tage durch den Schnee, bis in ein Zimmer mit Rosen. #sprecher:ambrose #stimmung:jung #bild:aus
 Mister? #sprecher:gideon #stimmung:ueberrascht
-In der Tür steht ein großer Mann mit Lederschurz und Armen wie Balken. Er trägt eine Schüssel, als wäre sie aus Glas. #sprecher:erzaehler
+In der Tür steht ein großer Mann mit Lederschurz und Armen wie Balken. Er trägt eine Schüssel, als wäre sie aus Glas. #sprecher:erzaehler #gehe:gideon>6,8
 Gideon. Stell es hin. #sprecher:ambrose #stimmung:jung
 Setz dich. Sieh her. #sprecher:ambrose #stimmung:jung
 Ich zeige dir, wie die Partie hierhergekommen ist. Nur die letzten Züge – rate mit. #sprecher:ambrose #stimmung:jung
@@ -119,7 +121,6 @@ Jedes Kind hätte ihn gefunden. #sprecher:ambrose #stimmung:jung
 -> letzter_brief
 
 === letzter_brief ===
-~ kerzeGesehen = true
 Gideon hält das Blatt. Die Feder kratzt. #sprecher:erzaehler
 Zweimal muss ich absetzen. #sprecher:erzaehler
 „40. König schlägt g3.“ #sprecher:erzaehler #pause
@@ -132,7 +133,8 @@ Und das Brett, Mister? Wem soll ich es geben? #sprecher:gideon #stimmung:traurig
 Meiner Schwester. Claire. #sprecher:ambrose #stimmung:jung
 Die Adresse steht innen im Deckel. Und die Stellung rührt niemand an. #sprecher:ambrose #stimmung:jung
 Er ist dran. #sprecher:ambrose #stimmung:jung
-Stiefel auf der Treppe, schwer, Stufe um Stufe. Unten ein Pferd. #sprecher:erzaehler #klang:stiefel_pferd #geraeusch:aus
+~ kerzeGesehen = true
+Stiefel auf der Treppe, schwer, Stufe um Stufe. Unten ein Pferd. #sprecher:erzaehler #klang:stiefel_pferd #geraeusch:aus #gehe:gideon>rueckkehr
 Hufe, die sich entfernen. #sprecher:erzaehler
 Es ist still. Sehr schön still. #sprecher:erzaehler #musik:aus
 Die Flamme wird klein. Sie wird blau. #sprecher:erzaehler

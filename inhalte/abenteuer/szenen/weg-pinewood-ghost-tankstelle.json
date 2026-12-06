@@ -2,7 +2,7 @@
   "karte": "wegPinewoodGhost.tankstelle",
   "datei": "karten/weg-pinewood-ghost-tankstelle.json",
   "art": "innen",
-  "beschreibung": "Die verlassene Tankstelle an der Staubstraße (Weg 10), 12 × 10 Kacheln, der Verkaufsraum mit Werkstattecke: In der Mitte steht der Greifarm Z-1 mit dem Logo von Perfect Move an seinem Tisch mit Brett, davor ein Hocker. Rechts die alte Kassentheke mit Kasse, links ein Werkzeugschrank und rote Ölkanister an der Wand, alte Reifen in der Ecke, ein Fass und ein offener Karton. Staub und Flecken auf dem Steinboden. Tür in der Südwand rechts, wie die Tür des Wellblechschuppens außen.",
+  "beschreibung": "Die verlassene Tankstelle an der Staubstraße (Weg 10), 12 × 10 Kacheln, der Verkaufsraum mit Werkstattecke: In der Mitte steht der Greifarm Z-1 mit dem Logo von Perfect Move an seinem Tisch mit Brett, davor ein Hocker. Rechts daneben die alte Holztheke mit Kasse, links ein Werkzeugschrank und rote Ölkanister an der Wand, alte Reifen in der Ecke, ein Fass und ein offener Karton. Staub und Flecken auf dem Steinboden. Tür in der Südwand rechts, wie die Tür des Wellblechschuppens außen.",
   "wand": "backstein",
   "boden": "stein",
   "raster": [
@@ -38,12 +38,12 @@
     },
     {
       "moebel": "cp8Greifarm",
-      "feld": [5, 3],
+      "feld": [4, 3],
       "id": "z1"
     },
     {
       "moebel": "cc4Hocker",
-      "feld": [5, 6]
+      "feld": [4, 6]
     },
     {
       "moebel": "pd6Werkzeugschrank",
@@ -62,9 +62,14 @@
       "feld": [3, 4]
     },
     {
-      "moebel": "mf5Kassentheke",
-      "feld": [9, 3],
+      "moebel": "gt14Theke5",
+      "feld": [6, 3],
       "id": "theke"
+    },
+    {
+      "moebel": "cc4Kasse",
+      "auf": "theke",
+      "versatz": [20, -9]
     },
     {
       "moebel": "dsReifen",

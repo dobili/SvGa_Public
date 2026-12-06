@@ -23,7 +23,9 @@ VAR rv_Sein = "Sein"
 VAR kerzeGesehen = false
 VAR kerzeRichtig = 0
 
-// Gideon sitzt an der Bettkante (Figur erinnerungSiedlung.gideon, Gutachten M3.3). Der Postreiter
+// Gideon (Figur erinnerungSiedlung.gideon) wartet unsichtbar an der Tür (orte.json: auftritt.wartet),
+// tritt mit „In der Tür steht …“ in die Tür in der Südwand (6, 8) und geht mit den Stiefeln auf der
+// Treppe wieder hinaus (wenn „nicht kerzeGesehen“; Szenenbeschreibung, Durchsicht 6.12.2026). Der Postreiter
 // wartet unten und ist nicht zu sehen.
 === gideon ===
 {kerzeGesehen:
@@ -50,7 +52,7 @@ The pieces stand free. #sprecher:erzaehler
 Beside the board, a letter torn open. One line, upright as a fence: “39. … Queen takes g3, check.” #sprecher:erzaehler #bild:zettel_39
 So he has moved. His move traveled after me, eleven days through the snow, all the way to a room with roses. #sprecher:ambrose #stimmung:jung #bild:aus
 Mister? #sprecher:gideon #stimmung:ueberrascht
-In the doorway stands a big man in a leather apron with arms like beams. He carries a bowl as if it were made of glass. #sprecher:erzaehler
+In the doorway stands a big man in a leather apron with arms like beams. He carries a bowl as if it were made of glass. #sprecher:erzaehler #gehe:gideon>6,8
 Gideon. Set it down. #sprecher:ambrose #stimmung:jung
 Sit. Look here. #sprecher:ambrose #stimmung:jung
 I'll show you how the game got here. Only the last moves – guess along. #sprecher:ambrose #stimmung:jung
@@ -119,7 +121,6 @@ Any child would have found it. #sprecher:ambrose #stimmung:jung
 -> letzter_brief
 
 === letzter_brief ===
-~ kerzeGesehen = true
 Gideon holds the sheet. The pen scratches. #sprecher:erzaehler
 Twice I have to stop. #sprecher:erzaehler
 “40. King takes g3.” #sprecher:erzaehler #pause
@@ -132,7 +133,8 @@ And the board, Mister? Who should I give it to? #sprecher:gideon #stimmung:traur
 My sister. Claire. #sprecher:ambrose #stimmung:jung
 The address is inside the lid. And nobody touches the position. #sprecher:ambrose #stimmung:jung
 It's his move. #sprecher:ambrose #stimmung:jung
-Boots on the stairs, heavy, step by step. Below, a horse. #sprecher:erzaehler #klang:stiefel_pferd #geraeusch:aus
+~ kerzeGesehen = true
+Boots on the stairs, heavy, step by step. Below, a horse. #sprecher:erzaehler #klang:stiefel_pferd #geraeusch:aus #gehe:gideon>rueckkehr
 Hooves moving away. #sprecher:erzaehler
 It's quiet. Beautifully quiet. #sprecher:erzaehler #musik:aus
 The flame grows small. It turns blue. #sprecher:erzaehler

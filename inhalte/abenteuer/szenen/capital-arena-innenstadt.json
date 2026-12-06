@@ -12,7 +12,7 @@
     "t": "stein",
     "l": "platten"
   },
-  "beschreibung": "Die Innenstadt von Capital an einem Sommertag: dicht an dicht Wohnhäuser, Kaufhäuser, Läden, Post, Stadthaus und Bürohaus in drei Reihen. Oben eine schmale Gasse vor der ersten Häuserreihe, in der Mitte eine Allee mit Asphalt und Gehwegen, im Süden eine Fußgängerstraße, die im Westen zur Arena führt. Zwei Quergassen verbinden alles. Unten in der Mitte liegt ein Platz aus grauem Stein mit Kaffeekiosk in Becherform, Bushaltestelle, Bänken und zwei Bäumen; in seiner Mitte führen der alte Abgang zum stillgelegten U-Bahnhof unter einem Schild „Subway“, verschlossen mit einem Rollgitter samt Kette und Schloss; daneben ein Springer aus Kreide auf dem Pflaster und ein Aufsteller „Bald“. Links des Platzes drei Hochhäuser und ein schmales Wohnhaus, rechts ein großes Bürohaus. Am Nordrand der Allee wartet ein gelbes Taxi, sein Fahrer lehnt am Heck. Erster Eindruck (27.11.2026): Auf den Flachdächern der Kaufhäuser und Läden Klimageräte, Luken, Lüftungen, Solarmodule und Pflanzkästen; auf dem Platz zwei Bistrotische mit Stühlen.",
+  "beschreibung": "Die Innenstadt von Capital an einem Sommertag: dicht an dicht Wohnhäuser, Kaufhäuser, Läden (darunter ganz im Westen ein Eisenwarenladen), Stadthaus und Bürohaus in drei Reihen. Oben eine schmale Gasse vor der ersten Häuserreihe, in der Mitte eine Allee mit Asphalt und Gehwegen, im Süden eine Fußgängerstraße, die im Westen zur Arena führt. Zwei Quergassen verbinden alles. Unten in der Mitte liegt ein Platz aus grauem Stein mit Kaffeekiosk in Becherform, Bushaltestelle, Bänken und zwei Bäumen; in seiner Mitte führen der alte Abgang zum stillgelegten U-Bahnhof unter einem Schild „Subway“, verschlossen mit einem Rollgitter samt Kette und Schloss; daneben ein Springer aus Kreide auf dem Pflaster und ein Aufsteller „Bald“. Links des Platzes drei Hochhäuser und ein schmales Wohnhaus, rechts ein großes Bürohaus. Am Nordrand der Allee wartet ein gelbes Taxi, sein Fahrer lehnt am Heck. Erster Eindruck (27.11.2026): Auf den Flachdächern der Kaufhäuser und Läden Klimageräte, Luken, Lüftungen, Solarmodule und Pflanzkästen; auf dem Platz zwei Bistrotische mit Stühlen.",
   "raster": [
     "################################################################################",
     "#llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll#",
@@ -162,8 +162,8 @@
       "versatz": [8, 0]
     },
     {
-      "moebel": "ca10Post4",
-      "feld": [1, 1]
+      "moebel": "ca8EisenwarenB",
+      "feld": [1, 5]
     },
     {
       "moebel": "ca8Kaufhaus2",

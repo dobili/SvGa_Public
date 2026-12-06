@@ -3831,20 +3831,6 @@
     },
     {
       "moebel": "sx7MaisGruen",
-      "feld": [3, 102],
-      "versatz": [0, -16],
-      "kollision": false,
-      "begehbar_grund": "halbe Reihe versetzt, deckt die Erdlinie zwischen zwei Weizenreihen; die Reihen selbst sperren"
-    },
-    {
-      "moebel": "sx7MaisGruen",
-      "feld": [5, 102],
-      "versatz": [0, -16],
-      "kollision": false,
-      "begehbar_grund": "halbe Reihe versetzt, deckt die Erdlinie zwischen zwei Weizenreihen; die Reihen selbst sperren"
-    },
-    {
-      "moebel": "sx7MaisGruen",
       "feld": [7, 102],
       "versatz": [0, -16],
       "kollision": false,
@@ -5454,7 +5440,7 @@
     },
     {
       "moebel": "wr5Vogelscheuche",
-      "feld": [3, 95]
+      "feld": [4, 99]
     },
     {
       "moebel": "wr5Leiterwagen",
@@ -7530,14 +7516,6 @@
     {
       "moebel": "sx7MaisGruen",
       "feld": [1, 100]
-    },
-    {
-      "moebel": "sx7MaisGruen",
-      "feld": [3, 100]
-    },
-    {
-      "moebel": "sx7MaisGruen",
-      "feld": [5, 100]
     },
     {
       "moebel": "sx7MaisGruen",

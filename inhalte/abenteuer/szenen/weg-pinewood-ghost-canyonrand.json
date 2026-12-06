@@ -38,12 +38,16 @@
     "#########################################################################################f#ffffffff#########fffffffffff####ffff##fffff#########ssssss#",
     "##############################################################ff##fff##ffff##fff########fffffffffffffffff##ffffffffffffffffffffffffffffff######ssssss#",
     "#fff###ffff##fffff##fffff##fffff##f####fff##ffff##fffff###ffffffffffffffffffffffff#####ffffffffffffffffffffffffffffffffffffffffffffffffffff#ff#ssssss#",
-    "#ffffffffffffff~~~~~~~~~~~~~~fffffffff~~~~~~~~~~~~~~~~ffffffffffffffff~~~~~~~~~~~~fffffffff~~~~~~~~~~~ffffffffffffff~~~~~~~~~~~~ffffffffffffff#ssssss#",
-    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~fff#ssssss#",
-    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~fff#ssssss#",
-    "~~~~~~~~~~~~~~~ffffffffffffff~~~~~~~~~ffffffffffffffff~~~~~~~~~~~~~~~~ffffffffffff~~~~~~~~~fffffffffff~~~~~~~~~~~~~~ffffffffffff~~~~~~~~~~~fff#ssssss#",
-    "#ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff~~~~~~fff#ssssss#",
-    "#####################################################################################################################################~~~~~~###########"
+    "#fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff#ssssss#",
+    "~~~~~~~~fffffffffffffffffffffffffffffff~~~~~~~~~~~~~~~fffffffffffffffffffffffffffffff~~~~~~~~~~~~~~~ffffffffffffffffffffffffffffffffffffffffff#ssssss#",
+    "~~~~~~~~~~~~fffffffffffffffffffffff~~~~~~~~~~~~~~~~~~~~~~~fffffffffffffffffffffff~~~~~~~~~~~~~~~~~~~~~~~fffffffffffffffffffffff~~~ffffffffffff#ssssss#",
+    "~~~~~~~~~~~~~~~ggggggggggggggggg~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ggggggggggggggggg~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ggggggggggggggggg~~~~~~~~ffffffffff#ssssss#",
+    "#fgggggg~~~~~~~~~~~ggggggggg~~~~~~~~~~~ggggggggggggggg~~~~~~~~~~~ggggggggg~~~~~~~~~~~ggggggggggggggg~~~~~~~~~~~ggggggggg~~~~~~~~~~~~~fffffffff#ssssss#",
+    "#fggggfffff~~~~~~~~~~~~~~~~~~~~~~~~~fffffgggggggggggfffff~~~~~~~~~~~~~~~~~~~~~~~~~fffffgggggggggggfffff~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ffffffff#ssssss#",
+    "#ffffffffffffff~~~~~~~~~~~~~~~~~fffffffffffffffffffffffffffff~~~~~~~~~~~~~~~~~fffffffffffffffffffffffffffff~~~~~~~~~~~~~~~~~fffffff~~~ffffffff#ssssss#",
+    "#ffffffffffffffffff~~~~~~~~~fffffffffffffffffffffffffffffffffffff~~~~~~~~~fffffffffffffffffffffffffffffffffffff~~~~~~~~~ffffffffffff~~~fffffff#ssssss#",
+    "#fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff~~~~ffffff#ssssss#",
+    "#####################################################################################################################################~~~##############"
   ],
   "objekte": [
     {
@@ -515,13 +519,13 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [12, 28],
+      "feld": [8, 30],
       "massstab": 0.75,
       "spiegeln": true
     },
     {
       "moebel": "dd6KaktusKlein",
-      "feld": [30, 28]
+      "feld": [14, 31]
     },
     {
       "moebel": "wdsGeroell",
@@ -537,7 +541,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [123, 28],
+      "feld": [123, 31],
       "massstab": 0.75,
       "spiegeln": true
     },
@@ -1129,7 +1133,6 @@
   "zustand": ["neu", "gebraucht", "alt"],
   "stil": ["natur", "einfach", "laendlich", "klassisch", "landhaus"],
   "wandart": "felsbodenRot",
-  "ufer": "rot",
   "kante": "klippe",
   "fels": "canyon",
   "klippenhoehe": 5,

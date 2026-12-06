@@ -28,4 +28,9 @@ GEPRUEFT: dict[str, str] = {
         "den Übergang „schule“ auf der Außenkarte; die Einstiege aus anwesenheit.py zählen ihn auch "
         "für den gleichnamigen Übergang im Clubraum"
     ),
+    "wartet_ohne_gehe:gideon:erinnerungSiedlung.gideon@erinnerungSiedlung.huette": (
+        "Wird geholt: erinnerung-siedlung.kerze, Zeile „In der Tür steht ein großer Mann …“ mit "
+        "#gehe:gideon>6,8 (Durchsicht 6.12.2026: Gideon in der Tür). Die Einstiege aus anwesenheit.py "
+        "kennen Orte der Art „erinnerung“ nicht, deshalb sieht die Prüfung das #gehe nicht"
+    ),
 }

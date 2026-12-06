@@ -667,8 +667,8 @@
       "feld": [47, 42]
     },
     {
-      "moebel": "st14StolleneingangFels",
-      "feld": [52, 24]
+      "moebel": "st20StollenmundGrau",
+      "feld": [53, 25]
     },
     {
       "moebel": "st8FeldbahnLaengs",
@@ -820,10 +820,6 @@
     {
       "name": "bagger",
       "feld": [59, 42]
-    },
-    {
-      "name": "stollen",
-      "feld": [53, 28]
     }
   ],
   "figuren": [],
@@ -836,7 +832,7 @@
         "von": "26,9",
         "bis": "26,9",
         "rolle": "senior",
-        "tun": "sitzt auf der Bank vor der alten Bude",
+        "tun": "sitzt auf der Bank am Aussichtspunkt und blickt in die Grube",
         "sagt": "statist.steinbruch.grube.hargrove",
         "wann": "tag",
         "blick": "rechts",

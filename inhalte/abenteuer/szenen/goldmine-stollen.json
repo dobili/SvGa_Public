@@ -3,7 +3,7 @@
   "datei": "karten/goldmine-stollen.json",
   "art": "innen",
   "toenung": "dunkel",
-  "beschreibung": "Der Stollen der Goldmine (N7), 40 × 24 Kacheln, Fels. Vom Eingang am Südrand läuft der Hauptgang mit Gleis, Stützrahmen aus Holz und Grubenlampen nach Norden bis zum Prellbock; nach Westen die Kammer der Bergleute mit Tisch, Hockern, einer Truhe und gestapeltem Grubenholz (auf dem Tisch ist Platz für das Logbuch von 1866), nach Osten die glänzende Goldader  mit einer Lore auf dem Abzweiggleis, das vom Hauptgang herüberführt und Pfützen. Rings um die Gänge liegt der Fels im Dunkeln, nur die Nordwände zeigen ihre Schichten. Die Gänge sind aus dem Fels gehauen, ihre Ränder springen vor und zurück. Die Stützrahmen spannen über die ganze Gangbreite, das Gleis läuft zwischen den Pfosten durch, die Lampen hängen mittig am Balken. Die Goldader sitzt im Fels der Nordwand der Ostkammer, links und rechts von Verbau gefasst; das Abzweiggleis endet davor am Prellbock.",
+  "beschreibung": "Der Stollen der Goldmine (N7), 40 × 24 Kacheln, Fels. Vom Eingang am Südrand läuft der Hauptgang mit Gleis, Stützrahmen aus Holz und Grubenlampen nach Norden bis zum Prellbock; nach Westen die Kammer der Bergleute mit Tisch, Hockern, einer Truhe und gestapeltem Grubenholz (auf dem Tisch ist Platz für das Logbuch von 1866), nach Osten die glänzende Goldader  mit einer Lore auf dem Abzweiggleis, das vom Hauptgang herüberführt und Pfützen. Rings um die Gänge liegt der Fels im Dunkeln, nur die Nordwände zeigen ihre Schichten. Die Gänge sind aus dem Fels gehauen, ihre Ränder springen vor und zurück. Die Stützrahmen spannen über die ganze Gangbreite, das Gleis läuft zwischen den Pfosten durch, die Lampen hängen mittig am Balken. Die Goldader sitzt im Fels der Nordwand der Ostkammer, links und rechts von Verbau gefasst; das Abzweiggleis biegt vor der Ostkammer nach Norden ab und endet direkt unter ihr am Prellbock.",
   "wand": "felsStollen",
   "boden": "felsboden",
   "boeden": {
@@ -79,21 +79,6 @@
     {
       "moebel": "n9GleisQuer",
       "feld": [30, 14],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "n9GleisQuer",
-      "feld": [31, 14],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "n9GleisQuer",
-      "feld": [32, 14],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "n9GleisQuer",
-      "feld": [33, 14],
       "bauteil_ok": true
     },
     {
@@ -215,7 +200,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [33, 11]
+      "feld": [35, 9]
     },
     {
       "moebel": "wdsGeroell",
@@ -470,9 +455,33 @@
       "versatz": [6, 3]
     },
     {
-      "moebel": "n10PrellbockHolz",
-      "feld": [34, 14],
-      "versatz": [0, 8]
+      "moebel": "gm22GleisbogenWestNord",
+      "feld": [31, 13],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "st5GleisSenkrecht",
+      "feld": [32, 12],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "st5GleisSenkrecht",
+      "feld": [32, 11],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "st5GleisSenkrecht",
+      "feld": [32, 10],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "st5GleisSenkrecht",
+      "feld": [32, 9],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "gm9PrellbockHolz",
+      "feld": [32, 7]
     }
   ],
   "ausloeser": [
@@ -501,7 +510,7 @@
     },
     {
       "name": "goldader",
-      "feld": [33, 7]
+      "feld": [34, 7]
     }
   ],
   "figuren": [],

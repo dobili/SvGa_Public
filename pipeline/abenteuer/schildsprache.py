@@ -13,6 +13,8 @@ Die Regel im Einzelnen:
 - Deutsch (HINWEISE): Sperren („GESPERRT“), Plakate zu Ereignissen der Geschichte (Meisterschaft,
   Flohmarkt, Diplomtag, Ankündigung „BALD“), Lehrsätze („ERST ZÄHLEN“), der Fahrplan und Wegweiser
   zu einem Questziel („ZUR SCHLEUSE“).
+  Das Banner der Meisterschaft trägt ihren Namen und ist deshalb englisch („STATE CHAMPIONSHIP“,
+  Durchsicht 6.12.2026); das Plakat dazu bleibt ein deutscher Hinweis.
 
 Geprüft werden die Aufschriften, die der Code zeichnet: ``SCHILDER`` in ``schildbild.py`` und, mit
 dem privaten Paket, jede Zeichenkette in Großbuchstaben in ``werkzeuge/*.py`` (mindestens drei
@@ -36,7 +38,8 @@ from pipeline.abenteuer.schildbild import SCHILDER
 NAMEN = frozenset(
     {
         "ACADEMY", "ARENA", "ASSAY", "BAKERY", "BANK", "BARBER", "BASIN", "BOOKS", "CABLE CAR",
-        "CANDY", "CANTEEN", "CAPITAL", "CEDAR CREEK", "CHESS PLAYERS 211", "CLOCKS", "COFFEE", "COFFEE HOUSE",
+        "CANDY", "CANTEEN", "CAPITAL", "CEDAR CREEK", "CHAMPIONSHIP", "CHESS PLAYERS 211", "CLOCKS",
+        "COFFEE", "COFFEE HOUSE",
         "COMING SOON", "CROSSROADS", "DELI", "DEPOT", "DEPT STORE", "DEPUIS 1889", "DESERT",
         "DESERT SPRINGS", "DINER", "ELECTRONICS", "FAIR", "FAN SHOP", "FASHION", "FERRY", "FISH",
         "FISH HALL", "FLOWERS", "FOR", "GALLERY", "GAS", "GELATO", "GOLD", "GYM", "HARBOR MASTER", "HARDWARE",
@@ -46,7 +49,7 @@ NAMEN = frozenset(
         "NO MORE", "NOW HERE", "OBSERVATORY", "OFFICE", "OUTFITTERS", "PERFECT", "PERFECT MOVE",
         "PHARMACY", "POP. 211", "PORT DELACROIX", "PRESS", "RANGER", "RARE BOOKS", "RESCUE",
         "REST STOP", "RIDGE", "RIVERTON", "SALE", "SALOON", "SHAVE", "SHERIFF", "SHIP STORE", "SHIP SUPPLY",
-        "SHOES", "SIGNAL", "SPORTS", "SPRINGS", "STAGE", "STEAMWELL", "STORE", "SUBWAY", "SUMMER",
+        "SHOES", "SIGNAL", "SPORTS", "SPRINGS", "STAGE", "STATE", "STEAMWELL", "STORE", "SUBWAY", "SUMMER",
         "TACKLE",
         "TEST", "TICKETS", "TOBACCO", "TOYS", "TRAIL", "UNDERTAKER", "VACANCY", "VARIETY",
         "VINYL RECORDS", "WASH", "WASHROOM", "ZERO",
@@ -65,11 +68,9 @@ HINWEISE = {
     "DIPLOM-": "Plakat Diplomtag (Ereignis der Geschichte)",
     "TAG": "Plakat Diplomtag (Ereignis der Geschichte)",
     "JULI": "Plakat zur Meisterschaft am 20. Juli",
-    "LANDES": "Banner zur Landesmeisterschaft (Ereignis der Geschichte)",
     "LANDES-": "Plakat zur Landesmeisterschaft (Ereignis der Geschichte)",
     "MEISTER": "Plakat zur Landesmeisterschaft",
     "SCHAFT": "Plakat zur Landesmeisterschaft",
-    "MEISTERSCHAFT": "Banner zur Landesmeisterschaft",
 }
 # Großgeschriebene Zeichenketten, die keine Aufschrift sind.
 KEIN_TEXT = {

@@ -119,6 +119,8 @@ AUSNAHMEN: dict[str, str] = {
     # Innentüren von LimeZu (21 px) sind seit Figur innen × 4/3 (26⅔ px) kleiner als die Figur. Der
     # Autor hat die größere Figur gewählt (20.11.2026); neue Türbilder wären Kartenarbeit, Rückfrage
     # in docs/AUFGABEN_AUTOR.md. Durchgänge bleiben eine Kachel breit (Körper 12 px).
+    "st20StollenmundGrau": "Stollenmund in der Felskante der Grube (Durchsicht 6.12.2026): das Bild "
+    "zeigt den Granit um den Holzrahmen mit, die Öffnung selbst ist etwa so hoch wie die Figur",
     "cc4Kellertuer": INNENTUER,
     "wzTuer": INNENTUER,
     "mf2Haustuer": INNENTUER,

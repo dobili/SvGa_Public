@@ -188,7 +188,7 @@ The long-distance trail leads back out of the forest, to the crossroads on the p
 {wegCrossroadsPinewoodLebendschachBestanden: -> lebendschach_ende}
 {lebendschachGesehen: -> lebendschach_angebot}
 ~ lebendschachGesehen = true
-In the clearing a board of lawn and gravel has been laid out. Thirty kids in white and black vests wait along the edges. #sprecher:erzaehler
+In the clearing a board of lawn and gravel has been laid out. Kids in white and black vests wait along the edges. #sprecher:erzaehler
 Ezra, counselor at the camp. Our commander of the White army is in his tent with a fever. #sprecher:ezra #stimmung:laechelt
 You've come just in time. Can you give commands? #sprecher:ezra #stimmung:laechelt
 -> lebendschach_angebot

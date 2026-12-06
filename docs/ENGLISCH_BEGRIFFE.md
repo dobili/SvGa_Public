@@ -58,7 +58,8 @@ control / thinking time · Uhr clock · Zuschlag increment · Partie game ·
 Bauernhebel pawn lever (lever) · Luftloch luft · W3 "King without escape squares" · Fluchtfeld escape square ·
 Reserve-Tempo spare tempo · Zwischenschach in-between check · Treppenmatt ladder mate ·
 Partieformular scoresheet · Zeitnot time trouble · Randbauer rook's pawn · Langschrittfigur
-long-range piece · Abdrängen shouldering · Brückenbau building a bridge
+long-range piece · Abdrängen shouldering · Brückenbau building a bridge ·
+Wolga-Gambit Benko Gambit (im Buch einmal „also called the Volga Gambit“)
 
 ## Move classes (as on chess.com)
 Brillant Brilliant (!!) · Stark Great (!) · Bester Zug Best move · Sehr gut Excellent · Gut Good ·

@@ -22,6 +22,7 @@ import { ZIEL_ABZEICHEN } from "./abzeichen-ziele";
 import { RIVALEN_ABZEICHEN } from "./abzeichen-rivalen";
 import { AUFTRAG_ABZEICHEN } from "./abzeichen-auftraege";
 import { KAPITEL_ABZEICHEN } from "./abzeichen-kapitel";
+import { BOTALBUM_ABZEICHEN } from "./abzeichen-botalbum";
 
 export { WOCHE } from "./abzeichen-grund";
 import { zugurteile } from "../../../spiel/auswertung";
@@ -92,6 +93,7 @@ export const ABZEICHEN: readonly Abzeichenangabe[] = [
   ...AUFTRAG_ABZEICHEN,
   ...MEISTERSCHAFT_ABZEICHEN,
   ...KAPITEL_ABZEICHEN,
+  ...BOTALBUM_ABZEICHEN,
 ];
 
 /**

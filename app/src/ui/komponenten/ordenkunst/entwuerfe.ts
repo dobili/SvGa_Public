@@ -20,6 +20,7 @@ import { ZIEL_NACHTABZEICHEN } from "./nachtabzeichen-ziele";
 import { RIVALEN_NACHTABZEICHEN } from "./nachtabzeichen-rivalen";
 import { AUFTRAG_NACHTABZEICHEN } from "./nachtabzeichen-auftraege";
 import { KAPITEL_NACHTABZEICHEN } from "./nachtabzeichen-kapitel";
+import { BOTALBUM_NACHTABZEICHEN } from "./nachtabzeichen-botalbum";
 import { AUFGABENBILDER } from "./nachtaufgaben";
 
 /** Die Orden der Buch- und Teilringe im Nachtstil. */
@@ -48,6 +49,7 @@ const NACHTABZEICHEN: Readonly<Record<string, Nachtangabe>> = {
   ...AUFTRAG_NACHTABZEICHEN,
   ...MEISTERSCHAFT_NACHTABZEICHEN,
   ...KAPITEL_NACHTABZEICHEN,
+  ...BOTALBUM_NACHTABZEICHEN,
 };
 
 /** Kennungen aller Orden mit eigenem Bild, in der Reihenfolge der Ringe im Profil. */

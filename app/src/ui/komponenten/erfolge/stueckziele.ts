@@ -10,6 +10,7 @@
  * Abhängigkeiten: app/stapel.ts (Ansicht), erfolgsstuecke.ts, fortschritt/ringrechnung.ts (Teile).
  */
 import type { Ansicht } from "../../../app/stapel";
+import { BOTALBUM } from "../botalbum/botalbum";
 import { BUCHTEILE } from "../fortschritt/ringrechnung";
 import { verdientSchluessel, type Erfolgsstueck } from "./erfolgsstuecke";
 
@@ -21,6 +22,8 @@ const GEGNER: Ansicht = { bildschirm: "spielen", seite: "gegner" };
 const BUCH: Ansicht = { bildschirm: "buch" };
 const PROFIL: Ansicht = { bildschirm: "ich" };
 const KAPITEL = (nummer: number): Ansicht => ({ bildschirm: "kapitel", nummer });
+/** Das Sammelalbum der Bots (6.12.2026): Dort sieht man, wer noch fehlt, und fordert ihn heraus. */
+const ALBUM: Ansicht = { bildschirm: "zusatz", kennung: BOTALBUM };
 
 /** Die Ziele je Stück. Die Bots führen zur Gegnerwahl, die Partien zum Spielen. */
 const ZIELE: Readonly<Record<string, Ziel>> = {
@@ -62,6 +65,10 @@ const ZIELE: Readonly<Record<string, Ziel>> = {
   "abzeichen:auftraege8": BUCH,
   "abzeichen:rivalen3": BUCH,
   "abzeichen:rivalen10": BUCH,
+  "abzeichen:botalbum10": ALBUM,
+  "abzeichen:botalbum25": ALBUM,
+  "abzeichen:botalbum50": ALBUM,
+  "abzeichen:botalbumVoll": ALBUM,
   "abzeichen:dreiRekorde": PROFIL,
   "abzeichen:erstesGold": PROFIL,
   "abzeichen:fuenfSilber": PROFIL,

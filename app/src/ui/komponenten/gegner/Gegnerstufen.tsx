@@ -17,7 +17,6 @@
 import { ChevronDown } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { liesMerker, schreibeMerker } from "../../../app/merker";
-import { staerkeAusStufen, staerkeDesBots } from "../../../engine/botstaerke";
 import { gegnerDerStufe, spassbots, type Gegner } from "../../../engine/gegner";
 import { stufe, type Stufennummer } from "../../../engine/stufen";
 import { t } from "../../../i18n/sprache";
@@ -25,6 +24,7 @@ import type { Wertungstempo } from "../../../spiel/elomodell";
 import { besiegtIn } from "../../../speicher/besiegt";
 import { useSpeicher } from "../../../speicher/speicher";
 import { GegnerBild } from "./GegnerBild";
+import { nachStaerke, zahlDes } from "./botfolge";
 import { Gruppenzeile } from "./Gruppenmodus";
 import { MaiaHinweis } from "../hinweise/MaiaHinweis";
 import { maiaHinweisFaellig } from "../hinweise/maiahinweis";
@@ -206,19 +206,6 @@ interface Gruppe {
   /** „etwa 1050 bis 1300“; leer ohne Messung. */
   readonly bereich: string;
   readonly bots: readonly Gegner[];
-}
-
-/**
- * Die Zahl eines Bots in der Zeitklasse der gewählten Uhr (seit 0.2.129 je Zeitklasse gemessen,
- * docs/MESSUNG_ZEITKLASSEN.md); ohne Messung die Schätzung aus seinen Stufen.
- */
-function zahlDes(g: Gegner, tempo: Wertungstempo): number {
-  return staerkeDesBots(g.kennung, tempo) ?? staerkeAusStufen(g.stufenJePhase);
-}
-
-/** Schwächster Bot zuerst (Wunsch des Autors, 19.10.2026); ohne Messung zählt die Schätzung. */
-function nachStaerke(bots: readonly Gegner[], tempo: Wertungstempo): Gegner[] {
-  return [...bots].sort((a, b) => zahlDes(a, tempo) - zahlDes(b, tempo));
 }
 
 /**

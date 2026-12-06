@@ -9219,3 +9219,26 @@ Zusammengelegt in Teil 1 (je Punkt: Nummer, Kurztitel, wohin):
   **Im Spiel bleiben die Porträts frontal** (Autor und Spiel-Chat einig): Die Blätter sind 64 × 64 Pixel mit sechs
   Ausdrücken je Figur, dort trägt das frontale Gesicht die Gefühle im Dialog.
 - **Offen, als Idee:** Bot-Porträts als Belohnung nach einem Sieg gegen den Bot freischalten.
+
+## Sammelalbum der Bots (6.12.2026, Wunsch des Autors)
+
+- **Was:** Profilkarte „Bot-Album“ (immer sichtbar, Rang 45 zwischen Fundstücken und Extras) mit „N von 84 Bots
+  besiegt“, den bis zu fünf zuletzt besiegten Porträts und „Album öffnen“. Das Album (Ansicht `zusatz`, Kennung
+  `botalbum`) zeigt alle 84 Bots als Gitter in der Folge der Gegnerwahl (Spaß-Bots, dann Stufe 1 bis 10, je
+  Gruppe nach Stärke in Schnellschach). Besiegte sind farbig mit Siegmarken, Name, „Erster Sieg: Datum“ (oder nur
+  „besiegt“) und Bilanz „S · R · N“; offene sind gestrichelt und grau mit Name und Stärke. Ein Tipp öffnet ein
+  Blatt mit großem Porträt, Stärke, dem Satz zur Persönlichkeit aus der Gegnerwahl, Bilanz je Zeitklasse und
+  „Herausfordern“. Dazu vier Abzeichen: 10, 25, 50 Bots und „Album komplett“ (alle Bots).
+- **Warum:** Ein sichtbares Sammelziel neben den Erfolgen; die Pixelporträts sind dafür gemacht. Offene Bots
+  bleiben erkennbar (anders als die Lücken im Fundstückalbum), weil jeder ein Ziel ist, das man herausfordern kann.
+- **Wie:** Besiegt heißt wie bei den Siegmarken: in irgendeiner Zeitklasse gewertet besiegt (`spiel.besiegt`).
+  Neues Feld `spiel.ersterSieg` (Kennung → ISO-Zeit, `speicher/ersterSieg.ts`), gefüllt in `legeAb` neben
+  `mitBesiegtem`; das früheste Datum gewinnt, als Datum gilt der Beginn der Partie (eine Partie hat keine
+  Endzeit). Ältere Stände ohne Feld bekommen es beim Lesen aus den gespeicherten Partien; ohne Formatversion, weil
+  das Lesen mit Vorgabe auskommt. „Wertung zurücksetzen“ leert es wie `besiegt`. Die Bilanz rechnet aus den
+  gespeicherten gewerteten Partien (`botalbum/botalbum.ts`). „Herausfordern“ nutzt den Einstieg der Revanche
+  (`spielstart/vorbelegung.ts`): Bot vorbelegt, gewertet, zuletzt gewählte Bedenkzeit. Die Reihenfolge der
+  Gegnerwahl steht jetzt in `gegner/botfolge.ts` und gilt für beide.
+- **Grenzen:** Die Bilanz zählt nur die gespeicherten Partien (die letzten 50); ältere Siege bleiben im Album
+  mit Datum, tragen aber nichts mehr zur Bilanz bei. Siege, deren Partie schon vor dem Album gelöscht oder
+  herausgefallen war, stehen ohne Datum („besiegt“). Eigene Bots gehören nicht ins Album.

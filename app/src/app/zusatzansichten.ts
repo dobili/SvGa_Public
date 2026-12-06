@@ -15,6 +15,8 @@ import { Lernpfad } from "../ui/bildschirme/Lernpfad";
 import { Herausforderung } from "../ui/komponenten/teilen/Herausforderung";
 import { ALBUM } from "../ui/komponenten/fundstuecke/album";
 import { Fundstueckalbum } from "../ui/komponenten/fundstuecke/Fundstueckalbum";
+import { BOTALBUM } from "../ui/komponenten/botalbum/botalbum";
+import { Botalbum } from "../ui/komponenten/botalbum/Botalbum";
 import { NaechsterSchrittAnsicht } from "../ui/komponenten/start/NaechsterSchrittAnsicht";
 import { Rueckblick } from "../ui/bildschirme/Rueckblick";
 import { EINSTELLUNGSANSICHTEN } from "../ui/komponenten/einstellungen/einstellungsansichten";
@@ -82,6 +84,8 @@ export const ZUSATZANSICHTEN: readonly Zusatzansicht[] = [
   // P9: geteilte Aufgabe aus einem Link (ui/komponenten/teilen/Herausforderung.tsx).
   { kennung: "herausforderung", Bildschirm: Herausforderung },
   { kennung: ALBUM, Bildschirm: Fundstueckalbum },
+  // Sammelalbum der Bots (6.12.2026), geöffnet aus der Profilkarte „Bot-Album“.
+  { kennung: BOTALBUM, Bildschirm: Botalbum },
   { kennung: "naechster", Bildschirm: NaechsterSchrittAnsicht },
   // P12 Monatsrückblick, Wert ist der Monat „2026-10“ (ui/bildschirme/Rueckblick.tsx).
   { kennung: "rueckblick", Bildschirm: Rueckblick },

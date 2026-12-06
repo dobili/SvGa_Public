@@ -23,6 +23,7 @@ import type { Gegnerart, Partie, Spielhilfen } from "../spiel/partie";
 import type { Uhreinstellung } from "../spiel/uhr";
 import { mitGewerteterPartie, type Wertungspunkt } from "../spiel/wertung";
 import { KEINE_BESIEGTEN, mitBesiegtem, type Besiegte } from "./besiegt";
+import { KEINE_ERSTEN_SIEGE, mitErstemSieg, type ErsteSiege } from "./ersterSieg";
 import { gekuerzt, type Partieeintrag } from "./partieeintrag";
 import { holeZurueck, ohneZweiteApppartie } from "./zurueckstellen";
 export type { Partieeintrag } from "./partieeintrag";
@@ -94,6 +95,11 @@ export interface Spielstand {
   readonly eigeneGegner: readonly EigenerGegner[];
   /** Je Zeitklasse die Bots, die der Leser in gewerteten Partien besiegt hat (R51, besiegt.ts). */
   readonly besiegt: Besiegte;
+  /**
+   * Je Bot das Datum des ersten gewerteten Siegs (Sammelalbum der Bots, 6.12.2026, ersterSieg.ts);
+   * bleibt, auch wenn die Partie gelöscht wird oder aus der Liste fällt.
+   */
+  readonly ersterSieg: ErsteSiege;
 }
 
 /** Die Vorlieben ohne frühere Wahl: Engine auf Stufe 1, gewertet, ohne Uhr, alle Hilfen an. */
@@ -120,6 +126,7 @@ export const LEERER_SPIELSTAND: Spielstand = {
   wertung: [],
   eigeneGegner: [],
   besiegt: KEINE_BESIEGTEN,
+  ersterSieg: KEINE_ERSTEN_SIEGE,
 };
 
 /** Die Partie mit dieser Kennung, laufend oder beendet; null, wenn es sie nicht (mehr) gibt. */
@@ -165,7 +172,13 @@ export function legeAb(stand: Spielstand, partie: Partie): Spielstand {
   // Abenteuerpartien fallen zuerst (partieeintrag.ts, gekuerzt).
   const partien = gekuerzt([neu, ...andere], MAX_PARTIEN);
   // Ist die laufende Partie damit frei, kommt eine zurückgestellte App-Partie zurück.
-  return holeZurueck({ ...stand, laufend, partien, besiegt: mitBesiegtem(stand.besiegt, partie) });
+  return holeZurueck({
+    ...stand,
+    laufend,
+    partien,
+    besiegt: mitBesiegtem(stand.besiegt, partie),
+    ersterSieg: mitErstemSieg(stand.ersterSieg, partie),
+  });
 }
 
 /**
@@ -251,7 +264,8 @@ export function mitEigenenGegnern(
 /**
  * Setzt die Wertung zurück (Wunsch des Autors, 17.10.2026): Der Verlauf wird leer, und alle bis
  * dahin gespielten Partien (auch die laufende) gelten dauerhaft als ungewertet, damit sie nicht
- * beim nächsten Speichern einer Auswertung wieder zählen.
+ * beim nächsten Speichern einer Auswertung wieder zählen. Die Daten der ersten Siege fallen mit
+ * den besiegten Bots weg, damit das Album dieselbe Zahl zeigt wie die Siegmarken.
  */
 export function setzeWertungZurueck(stand: Spielstand): Spielstand {
   const ungewertet = (p: Partie): Partie => ({
@@ -264,5 +278,6 @@ export function setzeWertungZurueck(stand: Spielstand): Spielstand {
     partien: stand.partien.map((e) => ({ ...e, partie: ungewertet(e.partie) })),
     wertung: [],
     besiegt: KEINE_BESIEGTEN,
+    ersterSieg: KEINE_ERSTEN_SIEGE,
   };
 }

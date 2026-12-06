@@ -34,6 +34,8 @@ export const ZUORDNUNG: Readonly<Record<string, number>> = {
   "orden:bots-1-3-einmal": 1,
   // Kapitel 2, Eröffnungssysteme: regelmäßig spielen und nach dem Warum der Züge fragen.
   "abzeichen:partien10": 2,
+  // Zehn Bots im Album: die Spaß-Bots und die ersten der Stufe 1 (bis etwa 700).
+  "abzeichen:botalbum10": 2,
   "abzeichen:warum": 2,
   "abzeichen:woche": 2,
   // Kapitel 3, Gambits: Material für Aktivität geben, der brillante Zug ist ein Opfer.
@@ -46,6 +48,8 @@ export const ZUORDNUNG: Readonly<Record<string, number>> = {
   "orden:bots-4-5-einmal": 5,
   "abzeichen:erstesGold": 5,
   "abzeichen:wochenziel4": 5,
+  // 25 Bots im Album reichen bis in Stufe 3 bis 4 hinein, wie der Orden der Stufen 4–5.
+  "abzeichen:botalbum25": 5,
   // Kapitel 6, Mittelspielstrategie: selbst einschätzen und ohne Hilfen gewinnen.
   "abzeichen:eingeschaetzt": 6,
   "abzeichen:siegOhneHilfe": 6,
@@ -62,6 +66,8 @@ export const ZUORDNUNG: Readonly<Record<string, number>> = {
   // Kapitel 9, Endspiel-Vertiefung: Stufe 6–7 (1800–2100), zwölf gute Wochen.
   "orden:bots-6-7-einmal": 9,
   "abzeichen:wochenziel12": 9,
+  // 50 Bots im Album: bis in Stufe 6 (etwa 1800), wie der Orden der Stufen 6–7.
+  "abzeichen:botalbum50": 9,
   // Kapitel 10, Studien und Kuriositäten: Remis gegen Stärkere halten, Aufträge eines Monats.
   "abzeichen:remisGegenStaerkeren": 10,
   "abzeichen:auftraege8": 10,
@@ -81,6 +87,8 @@ export const ZUORDNUNG: Readonly<Record<string, number>> = {
   "orden:trainer": 12,
   "orden:bots-8-9-alle": 12,
   "orden:engine": 12,
+  // Das volle Album schließt die Engine-Stufe ein und liegt über dem Niveau des Buches.
+  "abzeichen:botalbumVoll": 12,
 };
 
 /** Ist das ein Orden eines Buchteils? Der steht schon am Ende seiner Etappe. */

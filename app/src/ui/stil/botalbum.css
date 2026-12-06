@@ -1,0 +1,138 @@
+/*
+ * Sammelalbum der Bots (6.12.2026, Wunsch des Autors): Reihe der zuletzt besiegten Porträts in der
+ * Profilkarte, Gitter des Albums (besiegte farbig, offene blass) und das Blatt eines Bots.
+ * Farben und Abstände aus basis.css.
+ */
+.botalbum-reihe {
+  display: flex;
+  gap: var(--raster);
+  margin: var(--raster) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.botalbum-reihe > li {
+  width: 48px;
+  flex: none;
+}
+
+.botalbum-stand {
+  font-weight: 600;
+}
+
+.botalbum-gitter {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: var(--raster);
+  margin: var(--raster) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.botalbum-kachel {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  min-height: var(--tippflaeche);
+  padding: var(--raster);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  background: var(--flaeche);
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.botalbum-kachel > .gegnerbild {
+  width: 72px;
+  margin-bottom: 4px;
+}
+
+.botalbum-name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.botalbum-zeile {
+  color: var(--text-leise);
+  font-size: var(--groesse-fein);
+  line-height: 1.25;
+}
+
+.botalbum-bilanz {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Noch nicht besiegt: gestrichelt, Porträt grau und blass, Text leise (wie die Lücken im
+   Fundstückalbum, nur mit Bild, weil der Bot ein Ziel ist). */
+.botalbum-offen.botalbum-kachel {
+  border-style: dashed;
+  border-color: var(--linie-stark);
+}
+
+.botalbum-offen .gegner-portraet {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.botalbum-offen .botalbum-name {
+  color: var(--text-leise);
+  font-weight: 600;
+}
+
+.botblatt-kopf {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--raster) * 2);
+}
+
+.botblatt-bild {
+  width: 144px;
+  flex: none;
+}
+
+.botblatt-angaben p,
+.botblatt-satz {
+  margin: 0 0 4px;
+}
+
+.botblatt-satz {
+  margin-top: var(--raster);
+}
+
+.botblatt-unterkopf {
+  margin: calc(var(--raster) * 1.5) 0 4px;
+  font-size: var(--groesse-grund);
+}
+
+.botblatt-bilanz {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.botblatt-bilanz > li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--raster);
+}
+
+.botblatt-bilanz + .hinweis {
+  margin-top: var(--raster);
+}
+
+.botblatt-bilanz .botalbum-zeile {
+  font-size: var(--groesse-klein);
+}
+
+.auswertungsblatt[data-testid="botblatt"] .knopf-haupt {
+  width: 100%;
+  margin-top: var(--raster);
+}

@@ -19,6 +19,7 @@ import { STIL_MAX, STIL_MIN } from "../engine/stil";
 import { abenteuerteil } from "./abenteuerteilLesen";
 import { gespielteZuege, startLadbar } from "./partieregelnLesen";
 import { besiegtAus } from "./besiegt";
+import { ersteSiegeAus } from "./ersterSieg";
 import {
   blindeFleckenAus,
   eigeneGegnerAus,
@@ -384,6 +385,10 @@ export function spielstandAus(roh: unknown): Spielstand {
     eigeneGegner: eigeneGegnerAus(roh.eigeneGegner),
     besiegt: besiegtAus(
       roh.besiegt,
+      gueltige.map((e) => e.partie),
+    ),
+    ersterSieg: ersteSiegeAus(
+      roh.ersterSieg,
       gueltige.map((e) => e.partie),
     ),
   });

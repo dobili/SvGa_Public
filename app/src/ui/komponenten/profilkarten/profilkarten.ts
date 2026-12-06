@@ -1,6 +1,6 @@
 /**
  * Plätze für Karten im Profil (Gamifizierung G4): „Deine Themen“ (P3), „Deine Rekorde“ (P5),
- * „Fundstücke“ (P10), „Rückblicke“ (P12), „Erreichte Ziele“ (P13) und spätere.
+ * „Fundstücke“ (P10), „Rückblicke“ (P12), „Erreichte Ziele“ (P13), „Bot-Album“ und spätere.
  *
  * Rolle im Gesamtbild: Wie die Startkarten (start/startkarten.ts): je Karte eine Datei, je Paket
  * eine Zeile hier. Die Karten stehen unter „Dein Fortschritt“, alle sichtbaren nach Rang.
@@ -17,11 +17,12 @@ import { ErreichteZiele } from "../ziele/ErreichteZiele";
 import { RueckblickProfilkarte } from "../rueckblick/RueckblickKarten";
 import { rueckblickeSichtbar } from "../rueckblick/rueckblickwerte";
 import { Themenkarte } from "../themen/Themenkarte";
+import { BotalbumProfilkarte } from "../botalbum/BotalbumProfilkarte";
 
 /** Eine Karte im Profil. */
 export interface Profilkarte {
   readonly kennung: string;
-  /** Reihenfolge: P3 = 10, P5 = 20, P13 = 25, P12 = 30, P10 = 40, P7 = 50. */
+  /** Reihenfolge: P3 = 10, P5 = 20, P13 = 25, P12 = 30, P10 = 40, Bot-Album = 45, P7 = 50. */
   readonly rang: number;
   readonly sichtbar: (daten: Nutzerdaten) => boolean;
   readonly Karte: ComponentType;
@@ -39,4 +40,6 @@ export const PROFILKARTEN: readonly Profilkarte[] = [
   { kennung: "rueckblicke", rang: 30, sichtbar: rueckblickeSichtbar, Karte: RueckblickProfilkarte },
   // P3 Meisterschaft je Thema: immer sichtbar, ohne Themen mit einer Einladung zum Üben.
   { kennung: "themen", rang: 10, sichtbar: () => true, Karte: Themenkarte },
+  // Sammelalbum der Bots (Wunsch des Autors, 6.12.2026): immer sichtbar, ein Ziel wie die Extras.
+  { kennung: "botalbum", rang: 45, sichtbar: () => true, Karte: BotalbumProfilkarte },
 ];

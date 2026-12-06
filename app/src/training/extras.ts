@@ -94,6 +94,7 @@ const PRUEFUNGEN: {
   orden: (b, lage) => lage.volleOrdengruppen.has(b.gruppe),
   meisterschaft: (b, lage) => zaehleThemen(lage.themenstufen, b.stufe, b.praefix) >= b.anzahl,
   abzeichen: (b, lage) => lage.abzeichen?.has(b.kennung) ?? false,
+  kapiteltests: (b, lage) => (lage.kapiteltests ?? 0) >= b.anzahl,
   abenteuer: (b, lage) => b.funde.every((f) => lage.abenteuerfunde.has(f)),
   akt: (b, lage) => (lage.spiel?.akt ?? 0) >= b.ab,
   liga: (b, lage) => ligarang(lage.spiel?.liga) >= ligarang(b.stufe),

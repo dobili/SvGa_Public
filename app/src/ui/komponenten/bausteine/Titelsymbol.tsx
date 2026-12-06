@@ -16,6 +16,7 @@ import {
   Contrast,
   Crosshair,
   Gauge,
+  GraduationCap,
   HardDrive,
   Info,
   LayoutGrid,
@@ -52,6 +53,7 @@ const ZEICHEN = {
   hilfen: LifeBuoy,
   stufe: ChartNoAxesColumnIncreasing,
   eroeffnung: BookOpen,
+  kapiteltest: GraduationCap,
 } as const satisfies Readonly<Record<string, LucideIcon>>;
 
 export type Abschnittsart = keyof typeof ZEICHEN;

@@ -25,6 +25,7 @@ const BEDINGUNGSTEXTE: {
   meisterschaft: (b) => meisterschaftstext(b),
   abenteuer: (b) => tZahl("extras.bedingung.abenteuer", b.funde.length, { anzahl: b.funde.length }),
   abzeichen: (b) => t("extras.bedingung.abzeichen", { name: abzeichenname(b.kennung) }),
+  kapiteltests: (b) => tZahl("extras.bedingung.kapiteltests", b.anzahl, { anzahl: b.anzahl }),
   akt: (b) => t("extras.bedingung.akt", { akt: b.ab }),
   liga: (b) => t("extras.bedingung.liga", { liga: t(`themen.stufe.${b.stufe}`) }),
   dialog: (b) => textOderAllgemein(`extras.bedingung.dialog.${b.variable}`),

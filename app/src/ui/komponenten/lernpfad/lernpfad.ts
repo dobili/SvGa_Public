@@ -110,6 +110,11 @@ export interface Station {
   /** Alle Bestandteile zusammen (Summe, wie teilanteil). */
   readonly anteil: Anteil;
   readonly fertig: boolean;
+  /**
+   * Kapiteltest bestanden (Haken an der Station, 6.12.2026)? Zählt nicht zum Anteil, damit
+   * Stationen und Orden wie bisher rechnen; die Station zeigt ihn als eigene kleine Marke.
+   */
+  readonly testBestanden: boolean;
 }
 
 /** Eine Etappe: ein Teil des Buches mit seinen Stationen und seinem Orden. */
@@ -152,6 +157,8 @@ export function stationen(
       teile: gezaehlt,
       anteil,
       fertig: istVoll(anteil),
+      testBestanden:
+        (quelle.fortschritt.kapiteltests[String(k.kapitel)]?.bestanden ?? null) !== null,
     };
   });
 }

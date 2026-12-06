@@ -5,7 +5,7 @@
  * Rolle im Gesamtbild: training/extras.ts sagt nur ja oder nein; die Kachel zeigt zusätzlich, wie
  * nah das Ziel ist. Je Bedingungsart eine Zeile in `FORTSCHRITTE`; eine Art ohne zählbaren Stand
  * (Orden: die Lage kennt nur volle Gruppen) gibt null, dann zeigt die Kachel keinen Balken.
- * Seit 4.12.2026 auch Akt und Clubnadeln des Schach-Abenteuers.
+ * Seit 4.12.2026 auch Akt und Clubnadeln des Schach-Abenteuers, seit 6.12.2026 Kapiteltests.
  * Abhängigkeiten: training/extras.ts, training/meisterschaftsstand.ts.
  */
 import { zaehleNadeln, type Bedingung, type Extralage } from "../../../training/extras";
@@ -36,6 +36,8 @@ const FORTSCHRITTE: {
       : null,
   // Abzeichen, Liga und Dialogvariablen sind ja oder nein; Akt und Nadeln lassen sich zählen.
   abzeichen: () => null,
+  // Bestandene Kapiteltests lassen sich zählen (6.12.2026).
+  kapiteltests: (b, lage) => ({ erreicht: lage.kapiteltests ?? 0, ziel: b.anzahl }),
   akt: (b, lage) => ({ erreicht: lage.spiel?.akt ?? 0, ziel: b.ab }),
   liga: () => null,
   dialog: () => null,

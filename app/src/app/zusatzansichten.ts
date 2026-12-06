@@ -29,6 +29,8 @@ import {
 import { Variante } from "../ui/bildschirme/Variante";
 import { ANSICHT_ZIELPARTIE, Zielpartie } from "../ui/bildschirme/Zielpartie";
 import { Varianten } from "../ui/bildschirme/Varianten";
+import { Kapiteltest } from "../ui/bildschirme/Kapiteltest";
+import { ANSICHT_KAPITELTEST } from "../ui/komponenten/kapiteltest/kapiteltestansicht";
 import { VariantenAbfrage } from "../ui/bildschirme/VariantenAbfrage";
 import { ANSICHT_VARIANTENKARTE, Variantenkarte } from "../ui/bildschirme/Variantenkarte";
 import { nachgeladen } from "./nachladen";
@@ -104,6 +106,8 @@ export const ZUSATZANSICHTEN: readonly Zusatzansicht[] = [
   { kennung: ANSICHT_VARIANTENKARTE, Bildschirm: Variantenkarte },
   // Q5-1c: eine Abbildung mit Ziel gegen die Engine ausspielen (Wert: Nummer der Abbildung).
   { kennung: ANSICHT_ZIELPARTIE, Bildschirm: Zielpartie },
+  // Kapiteltest am Ende jedes Kapitels (Wunsch des Autors, 6.12.2026), Wert: Kapitelnummer.
+  { kennung: ANSICHT_KAPITELTEST, Bildschirm: Kapiteltest },
   // Druckansicht: Arbeitsblatt mit Lösungsseite (Wert: „abbildungen:5“, „taktik:spiess“, druckwahl.ts).
   { kennung: ANSICHT_DRUCK, Bildschirm: Druckansicht },
   // Schach-Abenteuer (docs/spiel/, Schritt 5): die Hülle lädt das Spiel erst auf Wunsch.

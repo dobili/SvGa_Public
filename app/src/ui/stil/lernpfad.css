@@ -189,6 +189,22 @@
   color: var(--gold);
 }
 
+/* Kapiteltest bestanden (6.12.2026): wie der Haken, unten links. */
+.station-test {
+  position: absolute;
+  left: -4px;
+  bottom: -4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+}
+
 .lernpfad-station.aktuell .station-marke {
   width: 62px;
   height: 62px;

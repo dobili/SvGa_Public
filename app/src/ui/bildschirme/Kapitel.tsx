@@ -8,7 +8,8 @@
  * des Lesers (AP 12), dann Trainer (Pflichtenheft 7) und Übungen in einer Karte, darunter die
  * Galerie der Abbildungen mit den Abhak-Knöpfen (Abbildungsgalerie.tsx).
  * Unter den Trainern führt ein Link zur Trainingsseite des Kapitels auf der Website. Ganz unten
- * steht die Karte „Arbeitsblatt drucken“ (Druckansicht, Funktion C).
+ * steht die Karte „Arbeitsblatt drucken“ (Druckansicht, Funktion C), davor seit 6.12.2026 die
+ * Karte „Kapiteltest“ (KapiteltestKarte.tsx).
  * Abhängigkeiten: daten/laden.ts, startseite/trainingsseiten.ts, Abbildungsgalerie,
  * Kapitelfortschritt, KapitelUebungen, druck/Druckeinstieg, i18n.
  */
@@ -25,6 +26,7 @@ import { Titelsymbol } from "../komponenten/bausteine/Titelsymbol";
 import { kapiteladresse } from "../../startseite/trainingsseiten";
 import { Ladefehler } from "../komponenten/bausteine/Ladefehler";
 import { KapitelDruck } from "../komponenten/druck/Druckeinstieg";
+import { KapiteltestKarte } from "../komponenten/kapiteltest/KapiteltestKarte";
 
 /**
  * Trainer und Übungen des Kapitels in einer Karte (Konzept 10.1: „Trainer des Kapitels“; seit
@@ -63,6 +65,8 @@ function Inhalt({ kapitel }: { kapitel: KapitelDaten }) {
       <Kapitelfortschritt kapitel={kapitel} />
       <TrainingUndUebungen kapitel={kapitel} />
       <Abbildungsgalerie kapitel={kapitel} />
+      {/* Kapiteltest am Ende des Kapitels (Wunsch des Autors, 6.12.2026). */}
+      <KapiteltestKarte kapitel={kapitel.kapitel} />
       {/* Funktion C (5.12.2026): Abbildungen und Übungen als Arbeitsblatt drucken. */}
       <KapitelDruck kapitel={kapitel} />
     </>

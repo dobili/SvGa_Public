@@ -62,6 +62,7 @@ import { abenteuerstandAus } from "./abenteuerstandLesen";
 import type { Abenteuerstand, Ruheplatz, Sicherung } from "../abenteuer/schnittstelle/spielstand";
 import { abenteuerplaetzeAus, abenteuersicherungenAus } from "./abenteuerplaetzeLesen";
 import { abweichungsstandAus } from "./abweichungenLesen";
+import { kapiteltestsAus, type Kapiteltests } from "./kapiteltestsLesen";
 import { LEERER_ABWEICHUNGSSTAND, type Abweichungsstand } from "../training/eigeneabweichungen";
 import { einstellungenAus, STANDARD_EINSTELLUNGEN, type Einstellungen } from "./einstellungsformat";
 
@@ -130,6 +131,11 @@ export interface Fortschritt {
    * ein leeres.
    */
   readonly eingeschaetzt: Readonly<Record<string, string>>;
+  /**
+   * Kapiteltests („7“ → bestes Ergebnis, erstes Bestehen; speicher/kapiteltests.ts, 6.12.2026).
+   * Zusätzliches Feld wie „warum“; ältere Daten bekommen ein leeres.
+   */
+  readonly kapiteltests: Kapiteltests;
 }
 
 /** Die Nutzerdaten; die Felder der Gamifizierung (ab Format 7) stehen in Gamifizierungsdaten. */
@@ -184,7 +190,14 @@ export function leereDaten(jetzt: Date): Nutzerdaten {
     angelegt: jetzt.toISOString(),
     einstellungen: STANDARD_EINSTELLUNGEN,
     lernstand: {},
-    fortschritt: { gesehen: {}, uebungen: {}, trainer: {}, warum: {}, eingeschaetzt: {} },
+    fortschritt: {
+      gesehen: {},
+      uebungen: {},
+      trainer: {},
+      warum: {},
+      eingeschaetzt: {},
+      kapiteltests: {},
+    },
     letzteSicherung: null,
     spiel: LEERER_SPIELSTAND,
     karten: {},
@@ -272,6 +285,7 @@ function fortschrittAus(roh: unknown): Fortschritt {
     eingeschaetzt: eintraege(teil.eingeschaetzt, (wert) =>
       typeof wert === "string" ? wert : null,
     ),
+    kapiteltests: kapiteltestsAus(teil.kapiteltests),
   };
 }
 

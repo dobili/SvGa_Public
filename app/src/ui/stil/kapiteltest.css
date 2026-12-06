@@ -1,0 +1,102 @@
+/*
+ * Kapiteltest (Wunsch des Autors, 6.12.2026): Karte auf der Kapitelseite, Prüfung und Auswertung.
+ * Ruhig wie Übung und Trainer; Farben nur über die Grundwerte (hell und dunkel).
+ */
+
+.kapiteltest-karte,
+.kapiteltest-einstieg,
+.kapiteltest-auswertung,
+.kapiteltest-pruefung {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--raster) * 1.5);
+}
+
+.kapiteltest-karte > p,
+.kapiteltest-einstieg > p {
+  margin: 0;
+}
+
+.kapiteltest-stand {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--raster) * 0.5);
+  margin: 0;
+  color: var(--text-leise);
+  font-size: var(--groesse-mittel);
+}
+
+.kapiteltest-stand.bestanden {
+  color: var(--gruen-text);
+  font-weight: 600;
+}
+
+.kapiteltest-fortschritt {
+  margin: 0;
+  color: var(--text-leise);
+  font-size: var(--groesse-mittel);
+  font-weight: 600;
+}
+
+.kapiteltest-zug,
+.kapiteltest-frage {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--raster) * 1.5);
+}
+
+.kapiteltest-frage-brett {
+  width: min(100%, 280px);
+  margin: 0 auto;
+}
+
+.kapiteltest-frage .trainer-auftrag {
+  margin: 0;
+}
+
+.kapiteltest-punkte {
+  margin: 0;
+  font-family: var(--schrift-titel);
+  font-size: var(--groesse-zahl);
+  font-weight: 600;
+}
+
+.kapiteltest-liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--linie);
+}
+
+.kapiteltest-zeile {
+  display: flex;
+  align-items: center;
+  gap: var(--raster);
+  min-height: var(--tippflaeche);
+  border-bottom: 1px solid var(--linie);
+}
+
+.kapiteltest-zeile.gut > svg {
+  color: var(--gruen-text);
+  flex: none;
+}
+
+.kapiteltest-zeile.schlecht > svg {
+  color: var(--rot-text);
+  flex: none;
+}
+
+.kapiteltest-zeile-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.kapiteltest-karten {
+  display: flex;
+  flex-direction: column;
+  gap: var(--raster);
+}
+
+.kapiteltest-karten > p {
+  margin: 0;
+}

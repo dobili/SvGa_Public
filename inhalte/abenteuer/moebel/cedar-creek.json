@@ -1,6 +1,8 @@
 {
   "moebel": {
     "ccGraureiher": {
+      "begehbar": true,
+      "begehbar_grund": "steht im Wasser des Bachs, dort läuft niemand",
       "quelle": "spiel/eigene/graureiher_stehend.png",
       "breite": 16,
       "hoehe": 32,

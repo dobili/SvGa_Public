@@ -4,6 +4,14 @@ Jede Entscheidung zum Spiel steht hier, damit spätere Sitzungen (auch mit Opus)
 können. Neueste Einträge oben. Offene Fragen stehen unten in „Offen“; der Autor antwortet über
 die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) oder im Chat.
 
+## 6.12.2026 spätabends – Ambroses Stimme zurückgebaut (N3003)
+
+- Entscheidung des Autors: Ambrose spricht nicht hörbar, auch nicht abschaltbar mit der Stimme des
+  Geräts. Die Kinder sollen sich selbst vorstellen, wie er klingt; eine Handystimme nähme das
+  vorweg. Zurückgebaut in 0.3.140: Vorleser, Stimmenwahl, Schalter im Spielmenü, Musikabsenkung,
+  Einstellungsfeld `abenteuerstimme` (ein gespeicherter Wert wird beim Lesen übergangen). Nicht
+  wieder vorschlagen.
+
 ## 6.12.2026 abends – Selbstprüfung der Spiel-Testpunkte
 
 - Wunsch des Autors (über den App-Chat): Testpunkte selbst prüfen (Simulation, Tests, Fotos aus dem

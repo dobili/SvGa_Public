@@ -9,7 +9,6 @@ import {
   leereDaten,
   SCHEMA_VERSION,
   STANDARD_ABENTEUERTON,
-  STANDARD_ABENTEUERSTIMME,
   STANDARD_EINSTELLUNGEN,
   wandleUm,
 } from "./format";
@@ -41,7 +40,6 @@ describe("Format 0: Merker der Versionen 0.2.x", () => {
       abenteuerton: STANDARD_ABENTEUERTON,
       abenteuersteuerkreuz: "rechts",
       sicherungserinnerung: "vierWochen",
-      abenteuerstimme: STANDARD_ABENTEUERSTIMME,
     });
     expect(ergebnis.daten.lernstand).toEqual({ 1: [0, 3], 8: [] });
     expect(ergebnis.daten.fortschritt).toEqual({
@@ -117,7 +115,6 @@ describe("Format 1", () => {
           abenteuerton: STANDARD_ABENTEUERTON,
           abenteuersteuerkreuz: "rechts",
           sicherungserinnerung: "vierWochen",
-          abenteuerstimme: STANDARD_ABENTEUERSTIMME,
         },
         // Beantwortete Warum-Fragen fehlen in Format 1 und lesen sich leer.
         fortschritt: { ...format1.fortschritt, warum: {}, eingeschaetzt: {}, kapiteltests: {} },
@@ -405,17 +402,6 @@ describe("Format 8 (Varianten)", () => {
       }).abenteuerton,
     ).toEqual({ musik: 100, geraeusche: 0, stumm: true, untertitel: true });
     expect(einstellungenAus({ abenteuerton: { musik: "laut" } }).abenteuerton.musik).toBe(60);
-  });
-
-  it("liest Ambroses Stimme; ohne Eintrag aus, Fremdes wird zur Vorgabe", () => {
-    expect(einstellungenAus({}).abenteuerstimme).toEqual({ an: false, stimme: "" });
-    expect(
-      einstellungenAus({ abenteuerstimme: { an: true, stimme: "Grandpa" } }).abenteuerstimme,
-    ).toEqual({ an: true, stimme: "Grandpa" });
-    expect(einstellungenAus({ abenteuerstimme: { an: "ja", stimme: 3 } }).abenteuerstimme).toEqual({
-      an: false,
-      stimme: "",
-    });
   });
 
   it("liest die Seite des Steuerkreuzes im Abenteuer; Unbekanntes heißt rechts", () => {

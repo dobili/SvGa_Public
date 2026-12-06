@@ -76,7 +76,6 @@ export {
   BRETTARTEN,
   BILDSAETZE,
   STANDARD_ABENTEUERTON,
-  STANDARD_ABENTEUERSTIMME,
   STANDARD_EINSTELLUNGEN,
   SICHERUNGSERINNERUNGEN,
   abenteuertonAus,
@@ -92,7 +91,6 @@ export {
   type Maiaschalter,
   type Abenteuerton,
   type Sicherungserinnerung,
-  type Abenteuerstimme,
 } from "./einstellungsformat";
 
 /** Aktuelle Version des Formats. Jede Änderung am Aufbau erhöht sie und ergänzt wandleUm. */

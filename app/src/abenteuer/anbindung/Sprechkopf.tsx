@@ -15,10 +15,9 @@
  * (Tipp oder Zeit), statt den Kopf zu vergrößern; das Brett bleibt stehen. Bildschirmleser lesen
  * jeden Satz über eine aria-live-Region vor.
  * Abhängigkeiten: anbindung/sprechkopfanzeige.ts, anbindung/tischblasen.ts, anbindung/tischkontext.ts,
- * dialog/Portraet.tsx, texte/texte.ts, ton/useVorlesen.ts (Ambroses Stimme).
+ * dialog/Portraet.tsx, texte/texte.ts.
  */
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { useVorlesen } from "../ton/useVorlesen";
 import "../sprechkopf.css";
 import { Portraet } from "../dialog/Portraet";
 import { tSpiel } from "../texte/texte";
@@ -116,8 +115,6 @@ export function Sprechkopf({
   const weiter = useZeilenzeit(zeile, zugzahl, feld, (z) =>
     steuerung?.schliesse(z.lage, z.schluessel),
   );
-  // Ambroses Stimme (ton/useVorlesen.ts): liest seine Zeile, bis sie weg ist.
-  useVorlesen(zeile?.text ?? null, zeile?.sprecher ?? "", true, zeile);
   return (
     <header
       className="abenteuer-huelle-kopf abenteuer-sprechkopf"

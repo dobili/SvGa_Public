@@ -1,6 +1,6 @@
 /**
- * Einstellungen des Lesers: Bretter, Figurensätze, Ton, Strenge, Abenteuerton, Ambroses Stimme und
- * ihr Lesen aus gespeicherten Rohdaten.
+ * Einstellungen des Lesers: Bretter, Figurensätze, Ton, Strenge, Abenteuerton und ihr Lesen aus
+ * gespeicherten Rohdaten.
  *
  * Rolle im Gesamtbild: Teil des Formats der Nutzerdaten (speicher/format.ts, Konzept 4.7). Eigene
  * Datei, damit format.ts unter 400 Zeilen bleibt (Regel 4); format.ts gibt alles weiter, die
@@ -87,28 +87,6 @@ export interface Einstellungen {
    * Stände ohne diesen Eintrag lesen sich als „vierWochen“ (Konzept 9.4).
    */
   readonly sicherungserinnerung: Sicherungserinnerung;
-  /** Ambroses Stimme im Schach-Abenteuer (seit 6.12.2026, abenteuer/ton/vorleser.ts). */
-  readonly abenteuerstimme: Abenteuerstimme;
-}
-
-/**
- * Vorlesen der Zeilen Ambroses mit der Sprachausgabe des Geräts (abenteuer/ton/vorleser.ts):
- * `an` (Vorgabe aus) und die gewählte Stimme als Kennung des Geräts (voiceURI); leer heißt
- * „passende Stimme selbst wählen“. Die Kennung gilt nur auf dem Gerät, auf dem sie gewählt wurde;
- * fehlt die Stimme anderswo, wählt das Spiel selbst. Ältere Stände ohne den Eintrag lesen sich als
- * aus.
- */
-export interface Abenteuerstimme {
-  readonly an: boolean;
-  readonly stimme: string;
-}
-
-export const STANDARD_ABENTEUERSTIMME: Abenteuerstimme = { an: false, stimme: "" };
-
-/** Ambroses Stimme aus Rohdaten; was fehlt oder nicht passt, bekommt die Vorgabe. */
-export function abenteuerstimmeAus(roh: unknown): Abenteuerstimme {
-  if (!istObjekt(roh)) return STANDARD_ABENTEUERSTIMME;
-  return { an: roh.an === true, stimme: typeof roh.stimme === "string" ? roh.stimme : "" };
 }
 
 /**
@@ -178,7 +156,6 @@ export const STANDARD_EINSTELLUNGEN: Einstellungen = {
   abenteuerton: STANDARD_ABENTEUERTON,
   abenteuersteuerkreuz: "rechts",
   sicherungserinnerung: "vierWochen",
-  abenteuerstimme: STANDARD_ABENTEUERSTIMME,
 };
 
 function istObjekt(wert: unknown): wert is Record<string, unknown> {
@@ -206,6 +183,5 @@ export function einstellungenAus(roh: unknown): Einstellungen {
     sicherungserinnerung:
       SICHERUNGSERINNERUNGEN.find((wert) => wert === roh.sicherungserinnerung) ??
       STANDARD_EINSTELLUNGEN.sicherungserinnerung,
-    abenteuerstimme: abenteuerstimmeAus(roh.abenteuerstimme),
   };
 }

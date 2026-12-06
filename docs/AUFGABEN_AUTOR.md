@@ -75,14 +75,6 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Partie oder Übung. Abstand in Einstellungen > Deine Daten: 2 Wochen, 4 Wochen, nie. Vorgeprüft:
       Fälligkeit, Später, Neuladen, Herunterladen. Offen nur am iPhone: Kommt das Teilen-Menü, und landet die
       Datei in „Dateien“?
-- [ ] N3003. **Ambroses Stimme (0.3.136, Schach-Abenteuer):** Schon umgesetzt, Widerspruch genügt.
-      Spielmenü ganz unten „Ambroses Zeilen vorlesen“ an, „Probe hören“, dann mit Ambrose
-      sprechen (etwa London 1851 mit „37. Txd7“, gesprochen „Zug 37: Turm schlägt d7“). Vorgeprüft
-      (6.12.): Schalter, Stimmenwahl und Satz ohne Stimme stimmen. Offen nur am Handy: Passen
-      Stimme, Tempo und Tonhöhe, stockt er, liest er Zeichen vor, bleibt er nach dem Neuladen
-      stumm? Android: fehlende deutsche Sprachdaten unter Einstellungen, System, Sprachen,
-      Sprachausgabe laden; iPhone: Bedienungshilfen, Gesprochene Inhalte, Stimmen.
-      **Antwort:** „N3003 ok“ oder was stört.
 - [ ] N2997. **Bot-Porträts als Belohnung (0.3.135, Schach-App):** Profil › Name und Porträt ›
       Auswählen › „Besiegte Bots“: Bots, die du in einer gewerteten Partie besiegt hast (eine
       Zeitklasse genügt), sind wählbar, die übrigen blass; darüber „N von 84 Bots besiegt“. Eines

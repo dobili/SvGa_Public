@@ -69,8 +69,6 @@ export interface Spielwerk {
   neueKarte?(): void;
   /** Musik unter einer Dialogzeile 3 dB leiser; im Test entbehrlich. */
   setzeDialog?(aktiv: boolean): void;
-  /** Musik leiser, solange Ambroses Stimme spricht (ton/vorleser.ts); im Test entbehrlich. */
-  setzeStimme?(aktiv: boolean): void;
   /** Was an Musikspuren klingt (Tonmesser); im Test entbehrlich. */
   musikmessung?(): Musikmessung | null;
 }
@@ -241,11 +239,6 @@ export class Tonregie {
     if (aktiv === this.dialogAktiv) return;
     this.dialogAktiv = aktiv;
     this.mitWerk((w) => w.setzeDialog?.(aktiv));
-  }
-
-  /** Ambroses Stimme spricht oder schweigt wieder (ton/vorleser.ts): Musik leiser oder zurück. */
-  stimme(aktiv: boolean): void {
-    this.mitWerk((w) => w.setzeStimme?.(aktiv));
   }
 
   /** Der Ton ist nachgeladen (paket/aktton.ts): Was eben fehlte, jetzt spielen. */

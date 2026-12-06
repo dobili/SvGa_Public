@@ -15,7 +15,6 @@
  * Wahl zeigt einen Gedanken des Helden (kursiv mit Gedankenzeichen); `#erinnerung` bis `#erinnerung:aus` zeigt den Dialog und die Karte in Sepia (T10); Bühnenanweisungen für die Karte (`#licht`, `#figur`) gehen an `beiZeile`.
  * Bedienung mit dem Daumen (docs/spiel/30): Antippen des Textes geht weiter wie „Weiter“; die
  * Lage von Wahlen und „Weiter“ (hoch und quer) regelt bedienung.css.
- * Ambroses Zeilen liest auf Wunsch die Stimme des Geräts vor (ton/useVorlesen.ts).
  * Abhängigkeiten: dialog/geschichte.ts, dialog/dialogtakt.ts, texte/texte.ts, app/blattstapel.ts.
  */
 import { useSchwenkfahrt } from "../oberwelt/schwenkfahrt";
@@ -23,7 +22,6 @@ import { useEffect, useRef, useState } from "react";
 import { useZurueckSchliesst } from "../../app/blattstapel";
 import { tSpiel } from "../texte/texte";
 import { tonregie } from "../ton/tonregie";
-import { useVorlesen } from "../ton/useVorlesen";
 import { pausendauer } from "./dialogtakt";
 import { Grossansicht } from "./Grossansicht";
 import { bildpfad } from "./grossbild";
@@ -186,17 +184,8 @@ export function Dialog({
   }, [schritt]);
   // Neue Wahlen kurz gesperrt: Ein Doppeltipp auf „Weiter“ wählt sonst ungelesen (wahlschutz.ts).
   const geschuetzt = useWahlschutz(schritt, schritt.art === "wahl", wartet);
-  // Fokus auf „Weiter“ oder die erste Wahl, je Schritt und nach einer Pause (Tastatur, Vorleser).
+  // Fokus auf „Weiter“ oder die erste Wahl, je Schritt und nach einer Pause (Tastatur, Bildschirmleser).
   useDialogfokus(fenster, schritt, letzteZeile, wartet || geschuetzt);
-
-  // Ambroses Stimme (ton/useVorlesen.ts): liest seine Zeile, sobald sie dasteht; Weiter bricht ab.
-  const vorgelesen = letzteZeile?.art === "zeile" ? letzteZeile.zeile : null;
-  useVorlesen(
-    vorgelesen?.text ?? null,
-    vorgelesen?.tags.sprecher ?? ERZAEHLER,
-    !fahrt.laeuft,
-    vorgelesen,
-  );
 
   if (schritt.art === "ende") return null;
   const zeile = letzteZeile?.art === "zeile" ? letzteZeile.zeile : null;
@@ -254,7 +243,7 @@ export function Dialog({
           </p>
         )}
         {/* Antippen des Textes geht auch weiter (docs/spiel/30, Abschnitt 2); der Knopf bleibt für
-          Tastatur und Vorleser, deshalb hier nur die Maus- und Fingergeste. */}
+          Tastatur und Bildschirmleser, deshalb hier nur die Maus- und Fingergeste. */}
         <p
           className="abenteuer-dialog-text"
           data-weiter={textWeiter ? "ja" : undefined}

@@ -114,7 +114,7 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Fehler zurücknimmt, findet oft den nächsten. Gold gibt es weiter nur ohne Karten. Wird es
       dir beim Spielen trotzdem zu leicht, heben wir den Abstand des Clubchefs je Club an (heute
       220 bei Club 1 bis 640 bei Club 8, etwa auf 250 bis 700).
-      Ein Bild für den Refresh fehlt noch; bis dahin zeigt die Karte das gezeichnete Muster.
+      Das Bild der Karte (Gemini, 6.12. abends): verblasste Karten fliegen hell in die Hand zurück.
       Zum Ansehen: vor einem Clubkampf die Deckwahl öffnen (bis zu 5 Karten, dieselbe mehrmals
       antippen); den Refresh im Antiquariat Desert Springs kaufen, in einer Partie erst eine
       Karte spielen, dann den Refresh: Die gespielte Karte ist wieder hell.
@@ -145,6 +145,11 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       der Editor für eigene Bots. Bitte prüfen: Spielen, Gegner wählen, durch die Bots blättern;
       Profil, Porträt wählen; einen eigenen Bot anlegen und ihm ein Bild geben. Sind die Bilder
       scharf, passt der Ausdruck, und stört die leichte Drehung irgendwo?
+- [ ] N2997. **Bot-Porträts als Belohnung (0.3.135, Schach-App):** Profil › Name und Porträt ›
+      Auswählen › „Besiegte Bots“: Bots, die du in einer gewerteten Partie besiegt hast (eine
+      Zeitklasse genügt), sind wählbar, die übrigen blass; darüber „N von 84 Bots besiegt“. Eines
+      wählen, speichern: Es erscheint im Profil und an deiner Uhr. Nebenbei behoben: Das gewählte
+      Porträt war nicht markiert.
 - [ ] N2996. **Große Kartendurchsicht (0.3.134, Schach-Abenteuer):** Schon umgesetzt,
       Widerspruch genügt. Alle Karten außer Maple Falls sind in Handyausschnitten durchgesehen
       (11 Pakete) und die Funde behoben; dazu alle deine Empfehlungen vom 6.12.: tote Zeder als

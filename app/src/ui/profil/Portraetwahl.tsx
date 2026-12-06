@@ -6,13 +6,19 @@
  * (GegnerEditor.tsx). Den Zustand hält usePortraetwahl (portraetwahlZustand.ts), damit der
  * Aufrufer das Ergebnis für Vorschau und Speichern kennt. Je Gruppe nur 24 Bilder, damit die
  * Seite auf dem Handy kurz bleibt und nur die Bilder der offenen Gruppe laden.
- * Abhängigkeiten: portraetwahlZustand.ts, Auswahl, engine/portraetwahl.ts, gegnerportraet.ts, i18n.
+ * Seit 6.12.2026 nachmittags dazu die Gruppe „Besiegte Bots“ (Botbildgitter.tsx, Belohnung).
+ * Abhängigkeiten: portraetwahlZustand.ts, Auswahl, Botbildgitter, engine/portraetwahl.ts,
+ * gegnerportraet.ts, i18n.
  */
 import { ALTERSGRUPPEN, PORTRAETWAHL, type Portraetkennung } from "../../engine/portraetwahl";
 import { t, type Textschluessel } from "../../i18n/sprache";
 import { Auswahl } from "../komponenten/bausteine/Auswahl";
 import { portraet } from "../komponenten/gegner/gegnerportraet";
-import type { Portraetwahlzustand } from "./portraetwahlZustand";
+import { Botbildgitter } from "./Botbildgitter";
+import { BOTGRUPPE, type Bildgruppe, type Portraetwahlzustand } from "./portraetwahlZustand";
+
+/** Die Gruppen der Auswahl: fünf Altersgruppen, dann die Bot-Porträts als Belohnung. */
+const GRUPPEN: readonly Bildgruppe[] = [...ALTERSGRUPPEN, BOTGRUPPE];
 
 /**
  * Die Bildbeschreibung eines Porträts (i18n „portraet.bild-001“ …; dass es sie zu jedem gibt,
@@ -62,12 +68,16 @@ export function Portraetwahl({ zustand, titel }: { zustand: Portraetwahlzustand;
         <div className="portraetliste">
           <Auswahl
             name={t("portraet.gruppen")}
-            werte={ALTERSGRUPPEN}
+            werte={GRUPPEN}
             gewaehlt={zustand.gruppe}
             text={(g) => t(`portraet.gruppe.${g}`)}
             beiWahl={zustand.setzeGruppe}
           />
-          <Portraetgitter titel={titel} zustand={zustand} />
+          {zustand.gruppe === BOTGRUPPE ? (
+            <Botbildgitter titel={titel} zustand={zustand} />
+          ) : (
+            <Portraetgitter titel={titel} zustand={zustand} />
+          )}
         </div>
       )}
     </div>

@@ -45,7 +45,7 @@ OBERGRENZEN: dict[str, int] = {
     "maple-falls-park": 16,
     "maple-falls-park-steg-neu": 16,
     # Grubenwand: Rampe zur Sohle, Feldbahn und die Laufwege der Arbeiter lassen wenig Spiel.
-    "steinbruch-grube": 16,
+    "steinbruch-grube": 13,
     # Kanten um die Sternwarte: Auslöser (Aussicht, Teleskop) und Laufwege direkt an der Kante.
     "sternwarte-felsnase": 25,
     # Gipfelwand hinter den Häusern am Plateau (Häuser und Wege decken den Fuß).

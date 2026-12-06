@@ -257,6 +257,13 @@
       "vorn": true
     },
     {
+      "moebel": "sbGangway",
+      "feld": [3, 30],
+      "versatz": [-2, 0],
+      "vorn": true,
+      "ebene": 120
+    },
+    {
       "moebel": "sbLaterne",
       "feld": [8, 17]
     },

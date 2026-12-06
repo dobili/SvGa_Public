@@ -33606,9 +33606,9 @@
      "name": "wr5Leiterwagen",
      "type": "moebel",
      "x": 224,
-     "y": 1792,
-     "width": 32,
-     "height": 48,
+     "y": 1808,
+     "width": 48,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [

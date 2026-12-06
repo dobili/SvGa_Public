@@ -147,56 +147,65 @@
     {
       "moebel": "pg9Telegrafenleitung",
       "feld": [12, 2],
-      "versatz": [8, 3],
-      "vorn": true
+      "versatz": [8, 6],
+      "vorn": true,
+      "ebene": 300
     },
     {
       "moebel": "pg9Telegrafenleitung",
       "feld": [26, 2],
-      "versatz": [8, 3],
-      "vorn": true
+      "versatz": [8, 6],
+      "vorn": true,
+      "ebene": 300
     },
     {
       "moebel": "pg9Telegrafenleitung",
       "feld": [40, 2],
-      "versatz": [8, 3],
-      "vorn": true
+      "versatz": [8, 6],
+      "vorn": true,
+      "ebene": 300
     },
     {
       "moebel": "pg9Telegrafenleitung",
       "feld": [54, 2],
-      "versatz": [8, 3],
-      "vorn": true
+      "versatz": [8, 6],
+      "vorn": true,
+      "ebene": 300
     },
     {
       "moebel": "pg9Telegrafenleitung",
       "feld": [68, 2],
-      "versatz": [8, 3],
-      "vorn": true
+      "versatz": [8, 6],
+      "vorn": true,
+      "ebene": 300
     },
     {
       "moebel": "pg9Telegrafenleitung",
       "feld": [82, 2],
-      "versatz": [8, 3],
-      "vorn": true
+      "versatz": [8, 6],
+      "vorn": true,
+      "ebene": 300
     },
     {
       "moebel": "pg9Telegrafenleitung",
       "feld": [96, 2],
-      "versatz": [8, 3],
-      "vorn": true
+      "versatz": [8, 6],
+      "vorn": true,
+      "ebene": 300
     },
     {
       "moebel": "pg9Telegrafenleitung",
       "feld": [110, 2],
-      "versatz": [8, 3],
-      "vorn": true
+      "versatz": [8, 6],
+      "vorn": true,
+      "ebene": 300
     },
     {
       "moebel": "pg9Telegrafenleitung",
       "feld": [124, 2],
-      "versatz": [8, 3],
-      "vorn": true
+      "versatz": [8, 6],
+      "vorn": true,
+      "ebene": 300
     },
     {
       "moebel": "pg13TankstelleVerlassen",

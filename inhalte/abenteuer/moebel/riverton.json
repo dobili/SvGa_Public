@@ -1,5 +1,28 @@
 {
   "moebel": {
+    "rvBahnsteigbankRuecken": {
+      "quelle": "spiel/eigene/bahnsteigbank_ruecken.png",
+      "breite": 48,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "bank",
+      "zustand": "gebraucht",
+      "stil": "industrie",
+      "blick": "oben",
+      "sortierlinie": 20,
+      "maske_fein": [
+        "............",
+        "............",
+        "############",
+        "############",
+        "############",
+        "############",
+        "##........##",
+        "#..........#"
+      ],
+      "maske_fein_von_hand": "wie cc11BankHintenGruen (gleiche Maße und Standfläche)",
+      "hinweis": "grüne Bahnsteigbank von hinten (Lehne mit vier Latten, Gussrahmen, Sitzfläche dahinter): wer sitzt, schaut aufs Gleis (Großkachel-Durchsicht p03: die alte las sich von vorn; von Hand gezeichnet, werkzeuge/durchsicht_hand_0612.py, 6.12.2026; Gemini war an der Ausgabengrenze)"
+    },
     "rvTicketschalter": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/22_Museum_Black_Shadow_Singles_16x16/Museum_Black_Shadow_Singles_6.png",
       "breite": 32,

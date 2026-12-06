@@ -1,5 +1,16 @@
 {
   "moebel": {
+    "ccGraureiher": {
+      "quelle": "spiel/eigene/graureiher_stehend.png",
+      "breite": 16,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "neu",
+      "stil": "natur",
+      "blick": "links",
+      "hinweis": "stehender Graureiher im flachen Bach, von der Seite (langer Hals, Schopf, gelber Schnabel); ersetzt in Cedar Creek das Tier „reiher“, dessen Bogen wie ein Häher aussah (Großkachel-Durchsicht p03; steht im Bach, ohne Kollision „vorn“ gesetzt; von Hand gezeichnet, werkzeuge/durchsicht_hand_0612.py, 6.12.2026; Gemini war an der Ausgabengrenze)"
+    },
     "ccRegalA": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_57.png",
       "breite": 32,

@@ -1,5 +1,22 @@
 {
   "moebel": {
+    "cr7GatterFluegelAuf": {
+      "quelle": "spiel/eigene/viehgatter_fluegel_auf.png",
+      "breite": 48,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "zaun",
+      "zustand": "gebraucht",
+      "stil": "laendlich",
+      "maske_fein": [
+        "............",
+        "............",
+        "..####......",
+        "..########.."
+      ],
+      "sortierlinie": 13,
+      "hinweis": "ein Flügel des Viehgatters quer über die Straße (cr7ViehgatterQuer), um 90 Grad aufgeschwenkt und längs der Straße an seinem Pfosten (Großkachel-Durchsicht p09: das offene Gatter stand als eigenes Tor im Gras); je Pfosten einmal gesetzt (von Hand gezeichnet, werkzeuge/durchsicht_hand_0612.py, 6.12.2026; Gemini war an der Ausgabengrenze)"
+    },
     "crZapfsaeule": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Gas_Station_Petrol_Pump_1.png",
       "breite": 112,

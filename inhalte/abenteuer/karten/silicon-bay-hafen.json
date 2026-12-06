@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 215,
+ "nextobjectid": 216,
  "layers": [
   {
    "id": 1,
@@ -9092,11 +9092,11 @@
     },
     {
      "id": 61,
-     "name": "sbLaterne",
+     "name": "sbGangway",
      "type": "moebel",
-     "x": 128,
-     "y": 272,
-     "width": 32,
+     "x": 46,
+     "y": 480,
+     "width": 16,
      "height": 64,
      "rotation": 0,
      "visible": true,
@@ -9104,12 +9104,12 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 328
+       "value": 656
       },
       {
        "name": "kollision",
        "type": "bool",
-       "value": true
+       "value": false
       }
      ]
     },
@@ -9117,7 +9117,7 @@
      "id": 62,
      "name": "sbLaterne",
      "type": "moebel",
-     "x": 288,
+     "x": 128,
      "y": 272,
      "width": 32,
      "height": 64,
@@ -9140,7 +9140,7 @@
      "id": 63,
      "name": "sbLaterne",
      "type": "moebel",
-     "x": 448,
+     "x": 288,
      "y": 272,
      "width": 32,
      "height": 64,
@@ -9163,7 +9163,7 @@
      "id": 64,
      "name": "sbLaterne",
      "type": "moebel",
-     "x": 608,
+     "x": 448,
      "y": 272,
      "width": 32,
      "height": 64,
@@ -9186,7 +9186,7 @@
      "id": 65,
      "name": "sbLaterne",
      "type": "moebel",
-     "x": 768,
+     "x": 608,
      "y": 272,
      "width": 32,
      "height": 64,
@@ -9207,6 +9207,29 @@
     },
     {
      "id": 66,
+     "name": "sbLaterne",
+     "type": "moebel",
+     "x": 768,
+     "y": 272,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 328
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 67,
      "name": "caKisten",
      "type": "moebel",
      "x": 320,
@@ -9229,7 +9252,7 @@
      ]
     },
     {
-     "id": 67,
+     "id": 68,
      "name": "caFaesser",
      "type": "moebel",
      "x": 512,
@@ -9252,7 +9275,7 @@
      ]
     },
     {
-     "id": 68,
+     "id": 69,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 0,
@@ -9275,7 +9298,7 @@
      ]
     },
     {
-     "id": 69,
+     "id": 70,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 16,
@@ -9298,7 +9321,7 @@
      ]
     },
     {
-     "id": 70,
+     "id": 71,
      "name": "sb8KaimauerReifen",
      "type": "moebel",
      "x": 32,
@@ -9321,7 +9344,7 @@
      ]
     },
     {
-     "id": 71,
+     "id": 72,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 48,
@@ -9344,7 +9367,7 @@
      ]
     },
     {
-     "id": 72,
+     "id": 73,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 64,
@@ -9367,7 +9390,7 @@
      ]
     },
     {
-     "id": 73,
+     "id": 74,
      "name": "sb8KaimauerLeiter",
      "type": "moebel",
      "x": 80,
@@ -9390,7 +9413,7 @@
      ]
     },
     {
-     "id": 74,
+     "id": 75,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 96,
@@ -9413,7 +9436,7 @@
      ]
     },
     {
-     "id": 75,
+     "id": 76,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 112,
@@ -9436,7 +9459,7 @@
      ]
     },
     {
-     "id": 76,
+     "id": 77,
      "name": "sb8KaimauerReifen",
      "type": "moebel",
      "x": 128,
@@ -9459,7 +9482,7 @@
      ]
     },
     {
-     "id": 77,
+     "id": 78,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 144,
@@ -9482,33 +9505,10 @@
      ]
     },
     {
-     "id": 78,
-     "name": "sb8Kaimauer",
-     "type": "moebel",
-     "x": 160,
-     "y": 496,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
      "id": 79,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 176,
+     "x": 160,
      "y": 496,
      "width": 16,
      "height": 16,
@@ -9531,7 +9531,7 @@
      "id": 80,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 192,
+     "x": 176,
      "y": 496,
      "width": 16,
      "height": 16,
@@ -9554,7 +9554,7 @@
      "id": 81,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 208,
+     "x": 192,
      "y": 496,
      "width": 16,
      "height": 16,
@@ -9575,6 +9575,29 @@
     },
     {
      "id": 82,
+     "name": "sb8Kaimauer",
+     "type": "moebel",
+     "x": 208,
+     "y": 496,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 83,
      "name": "sb8KaimauerReifen",
      "type": "moebel",
      "x": 224,
@@ -9597,7 +9620,7 @@
      ]
     },
     {
-     "id": 83,
+     "id": 84,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 240,
@@ -9620,7 +9643,7 @@
      ]
     },
     {
-     "id": 84,
+     "id": 85,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 256,
@@ -9643,7 +9666,7 @@
      ]
     },
     {
-     "id": 85,
+     "id": 86,
      "name": "sb8KaimauerLeiter",
      "type": "moebel",
      "x": 272,
@@ -9666,7 +9689,7 @@
      ]
     },
     {
-     "id": 86,
+     "id": 87,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 288,
@@ -9689,7 +9712,7 @@
      ]
     },
     {
-     "id": 87,
+     "id": 88,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 304,
@@ -9712,7 +9735,7 @@
      ]
     },
     {
-     "id": 88,
+     "id": 89,
      "name": "sb8KaimauerReifen",
      "type": "moebel",
      "x": 320,
@@ -9735,7 +9758,7 @@
      ]
     },
     {
-     "id": 89,
+     "id": 90,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 336,
@@ -9758,7 +9781,7 @@
      ]
     },
     {
-     "id": 90,
+     "id": 91,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 352,
@@ -9781,7 +9804,7 @@
      ]
     },
     {
-     "id": 91,
+     "id": 92,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 368,
@@ -9804,7 +9827,7 @@
      ]
     },
     {
-     "id": 92,
+     "id": 93,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 384,
@@ -9827,7 +9850,7 @@
      ]
     },
     {
-     "id": 93,
+     "id": 94,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 400,
@@ -9850,7 +9873,7 @@
      ]
     },
     {
-     "id": 94,
+     "id": 95,
      "name": "sb8KaimauerReifen",
      "type": "moebel",
      "x": 416,
@@ -9873,7 +9896,7 @@
      ]
     },
     {
-     "id": 95,
+     "id": 96,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 432,
@@ -9896,7 +9919,7 @@
      ]
     },
     {
-     "id": 96,
+     "id": 97,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 448,
@@ -9919,7 +9942,7 @@
      ]
     },
     {
-     "id": 97,
+     "id": 98,
      "name": "sb8KaimauerLeiter",
      "type": "moebel",
      "x": 464,
@@ -9942,7 +9965,7 @@
      ]
     },
     {
-     "id": 98,
+     "id": 99,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 480,
@@ -9965,7 +9988,7 @@
      ]
     },
     {
-     "id": 99,
+     "id": 100,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 496,
@@ -9988,7 +10011,7 @@
      ]
     },
     {
-     "id": 100,
+     "id": 101,
      "name": "sb8KaimauerReifen",
      "type": "moebel",
      "x": 512,
@@ -10011,7 +10034,7 @@
      ]
     },
     {
-     "id": 101,
+     "id": 102,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 528,
@@ -10034,7 +10057,7 @@
      ]
     },
     {
-     "id": 102,
+     "id": 103,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 544,
@@ -10057,7 +10080,7 @@
      ]
     },
     {
-     "id": 103,
+     "id": 104,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 560,
@@ -10080,7 +10103,7 @@
      ]
     },
     {
-     "id": 104,
+     "id": 105,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 576,
@@ -10103,7 +10126,7 @@
      ]
     },
     {
-     "id": 105,
+     "id": 106,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 592,
@@ -10126,7 +10149,7 @@
      ]
     },
     {
-     "id": 106,
+     "id": 107,
      "name": "sb8KaimauerReifen",
      "type": "moebel",
      "x": 608,
@@ -10149,7 +10172,7 @@
      ]
     },
     {
-     "id": 107,
+     "id": 108,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 624,
@@ -10172,7 +10195,7 @@
      ]
     },
     {
-     "id": 108,
+     "id": 109,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 640,
@@ -10195,7 +10218,7 @@
      ]
     },
     {
-     "id": 109,
+     "id": 110,
      "name": "sb8KaimauerLeiter",
      "type": "moebel",
      "x": 656,
@@ -10218,7 +10241,7 @@
      ]
     },
     {
-     "id": 110,
+     "id": 111,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 672,
@@ -10241,7 +10264,7 @@
      ]
     },
     {
-     "id": 111,
+     "id": 112,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 688,
@@ -10264,7 +10287,7 @@
      ]
     },
     {
-     "id": 112,
+     "id": 113,
      "name": "sb8KaimauerReifen",
      "type": "moebel",
      "x": 704,
@@ -10287,7 +10310,7 @@
      ]
     },
     {
-     "id": 113,
+     "id": 114,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 720,
@@ -10310,7 +10333,7 @@
      ]
     },
     {
-     "id": 114,
+     "id": 115,
      "name": "pd7Laden1",
      "type": "moebel",
      "x": 48,
@@ -10333,7 +10356,7 @@
      ]
     },
     {
-     "id": 115,
+     "id": 116,
      "name": "pd7Markt2",
      "type": "moebel",
      "x": 160,
@@ -10356,7 +10379,7 @@
      ]
     },
     {
-     "id": 116,
+     "id": 117,
      "name": "sb9SchildComingSoon",
      "type": "moebel",
      "x": 396,
@@ -10379,7 +10402,7 @@
      ]
     },
     {
-     "id": 117,
+     "id": 118,
      "name": "ci8PlakatBald",
      "type": "moebel",
      "x": 480,
@@ -10417,7 +10440,7 @@
      ]
     },
     {
-     "id": 118,
+     "id": 119,
      "name": "sb9SchildHarborMaster",
      "type": "moebel",
      "x": 596,
@@ -10440,7 +10463,7 @@
      ]
     },
     {
-     "id": 119,
+     "id": 120,
      "name": "sb27Signalmast",
      "type": "moebel",
      "x": 704,
@@ -10463,7 +10486,7 @@
      ]
     },
     {
-     "id": 120,
+     "id": 121,
      "name": "rv8Ruderboot",
      "type": "moebel",
      "x": 656,
@@ -10486,33 +10509,10 @@
      ]
     },
     {
-     "id": 121,
-     "name": "ca9Treppe",
-     "type": "moebel",
-     "x": 512,
-     "y": 16,
-     "width": 32,
-     "height": 48,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
      "id": 122,
      "name": "ca9Treppe",
      "type": "moebel",
-     "x": 544,
+     "x": 512,
      "y": 16,
      "width": 32,
      "height": 48,
@@ -10535,6 +10535,29 @@
      "id": 123,
      "name": "ca9Treppe",
      "type": "moebel",
+     "x": 544,
+     "y": 16,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 124,
+     "name": "ca9Treppe",
+     "type": "moebel",
      "x": 512,
      "y": 64,
      "width": 32,
@@ -10555,7 +10578,7 @@
      ]
     },
     {
-     "id": 124,
+     "id": 125,
      "name": "ca9Treppe",
      "type": "moebel",
      "x": 544,
@@ -10578,7 +10601,7 @@
      ]
     },
     {
-     "id": 125,
+     "id": 126,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 0,
@@ -10601,7 +10624,7 @@
      ]
     },
     {
-     "id": 126,
+     "id": 127,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 16,
@@ -10624,7 +10647,7 @@
      ]
     },
     {
-     "id": 127,
+     "id": 128,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 32,
@@ -10647,7 +10670,7 @@
      ]
     },
     {
-     "id": 128,
+     "id": 129,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 48,
@@ -10670,7 +10693,7 @@
      ]
     },
     {
-     "id": 129,
+     "id": 130,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 64,
@@ -10693,7 +10716,7 @@
      ]
     },
     {
-     "id": 130,
+     "id": 131,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 80,
@@ -10716,7 +10739,7 @@
      ]
     },
     {
-     "id": 131,
+     "id": 132,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 96,
@@ -10739,7 +10762,7 @@
      ]
     },
     {
-     "id": 132,
+     "id": 133,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 112,
@@ -10762,7 +10785,7 @@
      ]
     },
     {
-     "id": 133,
+     "id": 134,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 128,
@@ -10785,7 +10808,7 @@
      ]
     },
     {
-     "id": 134,
+     "id": 135,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 144,
@@ -10808,7 +10831,7 @@
      ]
     },
     {
-     "id": 135,
+     "id": 136,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 160,
@@ -10831,7 +10854,7 @@
      ]
     },
     {
-     "id": 136,
+     "id": 137,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 176,
@@ -10854,7 +10877,7 @@
      ]
     },
     {
-     "id": 137,
+     "id": 138,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 192,
@@ -10877,7 +10900,7 @@
      ]
     },
     {
-     "id": 138,
+     "id": 139,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 208,
@@ -10900,7 +10923,7 @@
      ]
     },
     {
-     "id": 139,
+     "id": 140,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 224,
@@ -10923,7 +10946,7 @@
      ]
     },
     {
-     "id": 140,
+     "id": 141,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 240,
@@ -10946,33 +10969,10 @@
      ]
     },
     {
-     "id": 141,
-     "name": "sb8Kaimauer",
-     "type": "moebel",
-     "x": 256,
-     "y": 32,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
      "id": 142,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 272,
+     "x": 256,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -10995,7 +10995,7 @@
      "id": 143,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 288,
+     "x": 272,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11018,7 +11018,7 @@
      "id": 144,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 304,
+     "x": 288,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11041,7 +11041,7 @@
      "id": 145,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 320,
+     "x": 304,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11064,7 +11064,7 @@
      "id": 146,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 336,
+     "x": 320,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11087,7 +11087,7 @@
      "id": 147,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 352,
+     "x": 336,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11110,7 +11110,7 @@
      "id": 148,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 368,
+     "x": 352,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11133,7 +11133,7 @@
      "id": 149,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 384,
+     "x": 368,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11156,7 +11156,7 @@
      "id": 150,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 400,
+     "x": 384,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11179,7 +11179,7 @@
      "id": 151,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 416,
+     "x": 400,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11202,7 +11202,7 @@
      "id": 152,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 432,
+     "x": 416,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11225,7 +11225,7 @@
      "id": 153,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 448,
+     "x": 432,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11248,7 +11248,7 @@
      "id": 154,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 464,
+     "x": 448,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11271,7 +11271,7 @@
      "id": 155,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 480,
+     "x": 464,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11294,7 +11294,7 @@
      "id": 156,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 496,
+     "x": 480,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11317,7 +11317,7 @@
      "id": 157,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 576,
+     "x": 496,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11340,7 +11340,7 @@
      "id": 158,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 592,
+     "x": 576,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11363,7 +11363,7 @@
      "id": 159,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 608,
+     "x": 592,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11386,7 +11386,7 @@
      "id": 160,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 624,
+     "x": 608,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11409,7 +11409,7 @@
      "id": 161,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 640,
+     "x": 624,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11432,7 +11432,7 @@
      "id": 162,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 656,
+     "x": 640,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11455,7 +11455,7 @@
      "id": 163,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 672,
+     "x": 656,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11478,7 +11478,7 @@
      "id": 164,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 688,
+     "x": 672,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11501,7 +11501,7 @@
      "id": 165,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 704,
+     "x": 688,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11524,7 +11524,7 @@
      "id": 166,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 720,
+     "x": 704,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11547,7 +11547,7 @@
      "id": 167,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 736,
+     "x": 720,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11570,7 +11570,7 @@
      "id": 168,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 752,
+     "x": 736,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11593,7 +11593,7 @@
      "id": 169,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 768,
+     "x": 752,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11616,7 +11616,7 @@
      "id": 170,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 784,
+     "x": 768,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11639,7 +11639,7 @@
      "id": 171,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 800,
+     "x": 784,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11662,7 +11662,7 @@
      "id": 172,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 816,
+     "x": 800,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11685,7 +11685,7 @@
      "id": 173,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 832,
+     "x": 816,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11708,7 +11708,7 @@
      "id": 174,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 848,
+     "x": 832,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11731,7 +11731,7 @@
      "id": 175,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 864,
+     "x": 848,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11754,7 +11754,7 @@
      "id": 176,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 880,
+     "x": 864,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11777,7 +11777,7 @@
      "id": 177,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 896,
+     "x": 880,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11800,7 +11800,7 @@
      "id": 178,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 912,
+     "x": 896,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11823,7 +11823,7 @@
      "id": 179,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 928,
+     "x": 912,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11846,7 +11846,7 @@
      "id": 180,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 944,
+     "x": 928,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11869,7 +11869,7 @@
      "id": 181,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 960,
+     "x": 944,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11892,7 +11892,7 @@
      "id": 182,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 976,
+     "x": 960,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11915,7 +11915,7 @@
      "id": 183,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 992,
+     "x": 976,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11938,7 +11938,7 @@
      "id": 184,
      "name": "sb8Kaimauer",
      "type": "moebel",
-     "x": 1008,
+     "x": 992,
      "y": 32,
      "width": 16,
      "height": 16,
@@ -11959,6 +11959,29 @@
     },
     {
      "id": 185,
+     "name": "sb8Kaimauer",
+     "type": "moebel",
+     "x": 1008,
+     "y": 32,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 186,
      "name": "pd7Laden7",
      "type": "moebel",
      "x": 288,
@@ -11981,7 +12004,7 @@
      ]
     },
     {
-     "id": 186,
+     "id": 187,
      "name": "pk9Netztrockner",
      "type": "moebel",
      "x": 736,
@@ -12004,7 +12027,7 @@
      ]
     },
     {
-     "id": 187,
+     "id": 188,
      "name": "pk9Netztrockner",
      "type": "moebel",
      "x": 816,
@@ -12027,7 +12050,7 @@
      ]
     },
     {
-     "id": 188,
+     "id": 189,
      "name": "caKisten",
      "type": "moebel",
      "x": 784,
@@ -12050,7 +12073,7 @@
      ]
     },
     {
-     "id": 189,
+     "id": 190,
      "name": "sb5Kran",
      "type": "moebel",
      "x": 560,
@@ -12073,7 +12096,7 @@
      ]
     },
     {
-     "id": 190,
+     "id": 191,
      "name": "pd6Kistenstapel",
      "type": "moebel",
      "x": 592,
@@ -12096,7 +12119,7 @@
      ]
     },
     {
-     "id": 191,
+     "id": 192,
      "name": "pk9Netztrockner",
      "type": "moebel",
      "x": 368,
@@ -12119,7 +12142,7 @@
      ]
     },
     {
-     "id": 192,
+     "id": 193,
      "name": "pk9Netztrockner",
      "type": "moebel",
      "x": 432,
@@ -12142,7 +12165,7 @@
      ]
     },
     {
-     "id": 193,
+     "id": 194,
      "name": "pw7KanuLaengs",
      "type": "moebel",
      "x": 688,
@@ -12165,7 +12188,7 @@
      ]
     },
     {
-     "id": 194,
+     "id": 195,
      "name": "cc7Bretterstapel",
      "type": "moebel",
      "x": 256,
@@ -12188,7 +12211,7 @@
      ]
     },
     {
-     "id": 195,
+     "id": 196,
      "name": "sb5Fass",
      "type": "moebel",
      "x": 288,
@@ -12211,7 +12234,7 @@
      ]
     },
     {
-     "id": 196,
+     "id": 197,
      "name": "sb5FassB",
      "type": "moebel",
      "x": 304,
@@ -12234,7 +12257,7 @@
      ]
     },
     {
-     "id": 197,
+     "id": 198,
      "name": "sb5Fass",
      "type": "moebel",
      "x": 704,
@@ -12257,7 +12280,7 @@
      ]
     },
     {
-     "id": 198,
+     "id": 199,
      "name": "bqParkbank",
      "type": "moebel",
      "x": 356,
@@ -12295,7 +12318,7 @@
      ]
     },
     {
-     "id": 199,
+     "id": 200,
      "name": "bqParkbank",
      "type": "moebel",
      "x": 228,
@@ -12333,7 +12356,7 @@
      ]
     },
     {
-     "id": 200,
+     "id": 201,
      "name": "sa01Tackle",
      "type": "moebel",
      "x": 880,
@@ -12356,7 +12379,7 @@
      ]
     },
     {
-     "id": 201,
+     "id": 202,
      "name": "caKisten",
      "type": "moebel",
      "x": 352,
@@ -12379,7 +12402,7 @@
      ]
     },
     {
-     "id": 202,
+     "id": 203,
      "name": "iw5KistenB",
      "type": "moebel",
      "x": 624,
@@ -12402,7 +12425,7 @@
      ]
     },
     {
-     "id": 203,
+     "id": 204,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 58,
@@ -12425,7 +12448,7 @@
      ]
     },
     {
-     "id": 204,
+     "id": 205,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 102,
@@ -12448,7 +12471,7 @@
      ]
     },
     {
-     "id": 205,
+     "id": 206,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 78,
@@ -12471,7 +12494,7 @@
      ]
     },
     {
-     "id": 206,
+     "id": 207,
      "name": "sb27DachLueftung",
      "type": "moebel",
      "x": 174,
@@ -12494,7 +12517,7 @@
      ]
     },
     {
-     "id": 207,
+     "id": 208,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 240,
@@ -12517,7 +12540,7 @@
      ]
     },
     {
-     "id": 208,
+     "id": 209,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 234,
@@ -12540,7 +12563,7 @@
      ]
     },
     {
-     "id": 209,
+     "id": 210,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 302,
@@ -12563,7 +12586,7 @@
      ]
     },
     {
-     "id": 210,
+     "id": 211,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 318,
@@ -12586,7 +12609,7 @@
      ]
     },
     {
-     "id": 211,
+     "id": 212,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 324,
@@ -12609,7 +12632,7 @@
      ]
     },
     {
-     "id": 212,
+     "id": 213,
      "name": "ld5Seil",
      "type": "moebel",
      "x": 96,
@@ -12632,7 +12655,7 @@
      ]
     },
     {
-     "id": 213,
+     "id": 214,
      "name": "iw5KistenB",
      "type": "moebel",
      "x": 144,
@@ -12655,7 +12678,7 @@
      ]
     },
     {
-     "id": 214,
+     "id": 215,
      "name": "n4Fass",
      "type": "moebel",
      "x": 176,

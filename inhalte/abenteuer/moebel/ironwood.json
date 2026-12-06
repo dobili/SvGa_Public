@@ -1,5 +1,26 @@
 {
   "moebel": {
+    "iwSchlagbaum": {
+      "quelle": "spiel/eigene/schlagbaum.png",
+      "breite": 64,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "absperrung",
+      "zustand": "gebraucht",
+      "stil": "industrie",
+      "maske_fein": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        ".###............",
+        ".###..........#."
+      ],
+      "sortierlinie": 30,
+      "hinweis": "rot-weißer Schlagbaum am Werkstor, geschlossen, Pfosten mit Gegengewicht links, Gabelstütze rechts; sperrt nur Pfosten und Stütze, Fußgänger gehen darunter durch (Großkachel-Durchsicht p04: vorher ein Absperrgitter; von Hand gezeichnet, werkzeuge/durchsicht_hand_0612.py, 6.12.2026; Gemini war an der Ausgabengrenze)"
+    },
     "iw9VitrineMuetze": {
       "quelle": "spiel/eigene/vitrine_muetze_tief.png",
       "breite": 32,

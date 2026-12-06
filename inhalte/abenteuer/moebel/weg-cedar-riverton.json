@@ -471,9 +471,9 @@
       "art": "baum",
       "zustand": "alt",
       "stil": "einfach",
-      "quelle": "spiel/eigene/natur_tote_zeder.png",
+      "quelle": "spiel/eigene/tote_zeder_stamm.png",
       "breite": 48,
-      "hoehe": 48,
+      "hoehe": 80,
       "maske_fein": [
         "............",
         "............",
@@ -485,12 +485,20 @@
         "............",
         "............",
         "............",
-        "....####....",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        ".....##.....",
         "....####...."
       ],
       "flora": "totholz",
-      "hinweis": "abgestorbene Zeder, silbergrauer Stamm ohne Nadeln, ohne Graskreis (Befund des Autors 02.12.2026: Nadelwald und Fuß auf Nadelstreu; Gemini, werkzeuge/gemini_natur_0212.py)",
-      "sortierlinie": 40
+      "hinweis": "gewöhnliche abgestorbene Zeder (Specht an der toten Zeder, Pfeil 1, 14_Akt2_Leben_teil1.md): gerader silbergrauer Stamm, oben abgebrochen, kurze kahle Aststummel, drei Spechtlöcher, weißer Kreidepfeil mit „1“, ohne Graskreis (Großkachel-Durchsicht p10: die alte wirkte wie ein Monster; von Hand gezeichnet, werkzeuge/durchsicht_hand_0612.py, 6.12.2026; Gemini war an der Ausgabengrenze)",
+      "sortierlinie": 74
     },
     "wc5Zelt": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Tent_1.png",

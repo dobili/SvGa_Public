@@ -1489,9 +1489,9 @@
       ]
     },
     {
-      "moebel": "wds6Schranke",
-      "feld": [57, 27],
-      "bauteil_ok": true
+      "moebel": "iwSchlagbaum",
+      "feld": [56, 26],
+      "versatz": [8, 0]
     },
     {
       "moebel": "cc4Hecke",

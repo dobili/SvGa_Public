@@ -43,6 +43,11 @@
   ],
   "objekte": [
     {
+      "moebel": "stStativfernrohr",
+      "feld": [26, 7],
+      "spiegeln": true
+    },
+    {
       "moebel": "n5Sternwarte",
       "feld": [16, 1],
       "id": "sternwarte"

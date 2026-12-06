@@ -18849,7 +18849,7 @@
     },
     {
      "id": 286,
-     "name": "cc11BankHintenGruen",
+     "name": "rvBahnsteigbankRuecken",
      "type": "moebel",
      "x": 327,
      "y": 80,
@@ -18910,7 +18910,7 @@
     },
     {
      "id": 288,
-     "name": "cc11BankHintenGruen",
+     "name": "rvBahnsteigbankRuecken",
      "type": "moebel",
      "x": 791,
      "y": 80,

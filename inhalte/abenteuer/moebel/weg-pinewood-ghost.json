@@ -150,13 +150,14 @@
     "pg9Telegrafenleitung": {
       "quelle": "spiel/eigene/telegrafenleitung.png",
       "breite": 224,
-      "hoehe": 16,
+      "hoehe": 24,
       "kollision": false,
       "art": "deko",
       "zustand": "alt",
       "stil": "industrie",
       "begehbar": true,
-      "begehbar_grund": "hängt über Kopfhöhe"
+      "begehbar_grund": "hängt über Kopfhöhe",
+      "hinweis": "zwei Drähte als Kettenlinie mit 9 Pixel Durchhang von Armspitze zu Armspitze der Masten (Großkachel-Durchsicht p10: „mit Durchhang“; von Hand gezeichnet, werkzeuge/telegrafenleitung.py, 6.12.2026)"
     },
     "pg9Autowrack": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Car_Wreck_3.png",

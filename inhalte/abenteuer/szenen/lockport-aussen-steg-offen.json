@@ -65,6 +65,10 @@
   ],
   "objekte": [
     {
+      "moebel": "lpLinde",
+      "feld": [35, 37]
+    },
+    {
       "moebel": "ld18Kurbelwinde",
       "feld": [25, 11]
     },

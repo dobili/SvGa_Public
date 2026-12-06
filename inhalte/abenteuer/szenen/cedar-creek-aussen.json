@@ -69,6 +69,11 @@
   ],
   "objekte": [
     {
+      "moebel": "ccGraureiher",
+      "feld": [52, 21],
+      "vorn": true
+    },
+    {
       "moebel": "cc4Drechslerei",
       "feld": [1, 9]
     },
@@ -1235,16 +1240,6 @@
         "von": "17,20",
         "bis": "19,20",
         "verhalten": "folgen"
-      }
-    },
-    {
-      "name": "reiher",
-      "typ": "tier",
-      "feld": [50, 22],
-      "eigenschaften": {
-        "von": "50,22",
-        "bis": "50,22",
-        "verhalten": "sitzen"
       }
     },
     {

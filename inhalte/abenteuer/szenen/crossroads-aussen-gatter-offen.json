@@ -718,8 +718,12 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "cr7Viehgatter",
-      "feld": [59, 26]
+      "moebel": "cr7GatterFluegelAuf",
+      "feld": [58, 22]
+    },
+    {
+      "moebel": "cr7GatterFluegelAuf",
+      "feld": [58, 25]
     },
     {
       "moebel": "cr9BordQ5",

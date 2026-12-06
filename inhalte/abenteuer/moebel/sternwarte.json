@@ -1,5 +1,26 @@
 {
   "moebel": {
+    "stStativfernrohr": {
+      "quelle": "spiel/eigene/stativfernrohr.png",
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "deko",
+      "zustand": "neu",
+      "stil": "modern",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "..####.."
+      ],
+      "sortierlinie": 30,
+      "hinweis": "Fernrohr des Hobbyastronomen: weißer Refraktor mit Taukappe, Sucher und Okular auf einem Alu-Dreibein mit Ablage (Großkachel-Durchsicht p06, „baut sein Fernrohr auf“; von Hand gezeichnet, werkzeuge/durchsicht_hand_0612.py, 6.12.2026; Gemini war an der Ausgabengrenze)"
+    },
     "sw15BettGrauKopfWest": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/4_Bedroom_Black_Shadow_SIngles_16x16/Bedroom_Black_Shadow_Singles_514.png",
       "lauf": "waagrecht",

@@ -568,10 +568,9 @@
       "feld": [45, 19]
     },
     {
-      "moebel": "ws5Schild",
-      "feld": [8, 15],
-      "zuschnitt": [0, 0, 0, 3],
-      "versatz": [0, 3]
+      "moebel": "ws5Ortsschild",
+      "feld": [7, 14],
+      "versatz": [8, 3]
     },
     {
       "moebel": "ws5Strandgras",

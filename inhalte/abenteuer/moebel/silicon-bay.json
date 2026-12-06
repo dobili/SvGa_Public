@@ -1,5 +1,15 @@
 {
   "moebel": {
+    "sbGangway": {
+      "quelle": "spiel/eigene/gangway_faehre.png",
+      "breite": 16,
+      "hoehe": 64,
+      "kollision": false,
+      "art": "steg",
+      "zustand": "gebraucht",
+      "stil": "industrie",
+      "hinweis": "Gangway der Küstenfähre von oben: Alu-Laufsteg mit Querrippen und Handläufen, oben die Auflageplatte auf dem Kai, unten Rollen auf dem Deck; „vorn“ mit Ebene über der Fähre gesetzt (Großkachel-Durchsicht p05, Beschreibung „die Gangway reicht auf den Kai“; von Hand gezeichnet, werkzeuge/durchsicht_hand_0612.py, 6.12.2026; Gemini war an der Ausgabengrenze)"
+    },
     "sbPflanze": {
       "quelle": "modern-office/Modern Office Singles/Modern_Office_Singles_98.png",
       "breite": 32,

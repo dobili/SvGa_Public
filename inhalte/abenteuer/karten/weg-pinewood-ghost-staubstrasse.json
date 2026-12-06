@@ -14595,16 +14595,16 @@
      "name": "pg9Telegrafenleitung",
      "type": "moebel",
      "x": 200,
-     "y": 35,
+     "y": 38,
      "width": 224,
-     "height": 16,
+     "height": 24,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 43
+       "value": 354
       },
       {
        "name": "kollision",
@@ -14618,16 +14618,16 @@
      "name": "pg9Telegrafenleitung",
      "type": "moebel",
      "x": 424,
-     "y": 35,
+     "y": 38,
      "width": 224,
-     "height": 16,
+     "height": 24,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 43
+       "value": 354
       },
       {
        "name": "kollision",
@@ -14641,16 +14641,16 @@
      "name": "pg9Telegrafenleitung",
      "type": "moebel",
      "x": 648,
-     "y": 35,
+     "y": 38,
      "width": 224,
-     "height": 16,
+     "height": 24,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 43
+       "value": 354
       },
       {
        "name": "kollision",
@@ -14664,16 +14664,16 @@
      "name": "pg9Telegrafenleitung",
      "type": "moebel",
      "x": 872,
-     "y": 35,
+     "y": 38,
      "width": 224,
-     "height": 16,
+     "height": 24,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 43
+       "value": 354
       },
       {
        "name": "kollision",
@@ -14687,16 +14687,16 @@
      "name": "pg9Telegrafenleitung",
      "type": "moebel",
      "x": 1096,
-     "y": 35,
+     "y": 38,
      "width": 224,
-     "height": 16,
+     "height": 24,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 43
+       "value": 354
       },
       {
        "name": "kollision",
@@ -14710,16 +14710,16 @@
      "name": "pg9Telegrafenleitung",
      "type": "moebel",
      "x": 1320,
-     "y": 35,
+     "y": 38,
      "width": 224,
-     "height": 16,
+     "height": 24,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 43
+       "value": 354
       },
       {
        "name": "kollision",
@@ -14733,16 +14733,16 @@
      "name": "pg9Telegrafenleitung",
      "type": "moebel",
      "x": 1544,
-     "y": 35,
+     "y": 38,
      "width": 224,
-     "height": 16,
+     "height": 24,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 43
+       "value": 354
       },
       {
        "name": "kollision",
@@ -14756,16 +14756,16 @@
      "name": "pg9Telegrafenleitung",
      "type": "moebel",
      "x": 1768,
-     "y": 35,
+     "y": 38,
      "width": 224,
-     "height": 16,
+     "height": 24,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 43
+       "value": 354
       },
       {
        "name": "kollision",
@@ -14779,16 +14779,16 @@
      "name": "pg9Telegrafenleitung",
      "type": "moebel",
      "x": 1992,
-     "y": 35,
+     "y": 38,
      "width": 224,
-     "height": 16,
+     "height": 24,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 43
+       "value": 354
       },
       {
        "name": "kollision",

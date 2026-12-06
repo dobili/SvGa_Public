@@ -1,5 +1,39 @@
 {
   "moebel": {
+    "lpLinde": {
+      "quelle": "spiel/eigene/natur_linde.png",
+      "breite": 64,
+      "hoehe": 80,
+      "kollision": true,
+      "art": "baum",
+      "zustand": "alt",
+      "stil": "natur",
+      "maske_fein": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        ".......##.......",
+        "......####......"
+      ],
+      "flora": "laubbaum",
+      "hinweis": "große alte Dorflinde mit breiter, gewölbter Krone und kurzem dickem Stamm, ohne Graskreis (Dorfplatz Lockport, Beschreibung „Brunnen, Linde und Bank“; Großkachel-Durchsicht p11; von Hand gezeichnet, werkzeuge/durchsicht_hand_0612.py, 6.12.2026; Gemini war an der Ausgabengrenze)",
+      "sortierlinie": 74
+    },
     "ld5Barhocker": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Singles/14_Basement_Singles/Basement_Singles_109.png",
       "breite": 16,

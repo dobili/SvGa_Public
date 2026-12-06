@@ -1,5 +1,27 @@
 {
   "moebel": {
+    "ws5Ortsschild": {
+      "quelle": "spiel/eigene/ortsschild_raststaette.png",
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "schild",
+      "blick": "unten",
+      "zustand": "neu",
+      "stil": "modern",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        ".#....#."
+      ],
+      "sortierlinie": 30,
+      "hinweis": "Ortsschild der Raststätte: weiße Tafel mit „REST STOP“ auf zwei Holzpfosten (Großkachel-Durchsicht p04: vorher ein braunes Kästchen, nicht lesbar; von Hand gezeichnet, werkzeuge/durchsicht_hand_0612.py, 6.12.2026; Gemini war an der Ausgabengrenze)"
+    },
     "ws5Busch": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Bush_18.png",
       "breite": 32,

@@ -1342,7 +1342,7 @@
       "feld": [12, 53]
     },
     {
-      "moebel": "cc11BankHintenGruen",
+      "moebel": "rvBahnsteigbankRuecken",
       "feld": [20, 5],
       "massstab": 0.7,
       "versatz": [7, 0]
@@ -1352,7 +1352,7 @@
       "feld": [20, 3]
     },
     {
-      "moebel": "cc11BankHintenGruen",
+      "moebel": "rvBahnsteigbankRuecken",
       "feld": [49, 5],
       "massstab": 0.7,
       "versatz": [7, 0]

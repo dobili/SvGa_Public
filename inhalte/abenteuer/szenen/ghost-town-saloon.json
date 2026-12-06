@@ -136,6 +136,11 @@
     },
     {
       "moebel": "gt7Barhocker",
+      "feld": [5, 7],
+      "versatz": [0, -14]
+    },
+    {
+      "moebel": "gt7Barhocker",
       "feld": [6, 7],
       "versatz": [0, -14]
     },

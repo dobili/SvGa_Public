@@ -44,7 +44,8 @@
       "moebel": "rv5Bahnhofsuhr",
       "feld": [5, 1],
       "an_wand": true,
-      "versatz": [0, 2]
+      "massstab": 0.75,
+      "versatz": [4, 4]
     },
     {
       "moebel": "cc4Fenster",

@@ -13,18 +13,21 @@
  *   (`fortschritt.trainer[k].durchgaenge > 0`, gespeichert von jeder Runde). Die Fehlerdatenbank
  *   hat keine Runde (TRAINER_OHNE_RUNDE) und fehlt deshalb; sie steht als Abzeichen „Aus Fehlern
  *   lernen“ bei Kapitel 12. Welche Trainer zu welchem Kapitel gehören, sagt training/trainer.ts.
+ * - Kapiteltest (6.12.2026): bestanden, wenn `fortschritt.kapiteltests[k].bestanden` gesetzt ist.
  * Der Knopf „Los geht's“ führt zur ersten offenen Übung, zur Checkliste bzw. zum ersten Trainer,
  * der noch fehlt. Reine Funktionen.
  * Abhängigkeiten: daten/uebungsliste-daten.ts, training/trainer.ts,
  * app/lernstand.ts, speicher (Typen), erfolge/erfolgsstuecke.ts (Typ), i18n, lucide-react.
  */
-import { ClipboardCheck, Dumbbell, ListChecks } from "lucide-react";
+import { ClipboardCheck, Dumbbell, GraduationCap, ListChecks } from "lucide-react";
 import { abgehakt } from "../../../app/lernstand";
 import type { Ansicht } from "../../../app/stapel";
 import { UEBUNGEN_JE_KAPITEL } from "../../../daten/uebungsliste-daten";
 import { t, type Textschluessel } from "../../../i18n/sprache";
 import type { Fortschritt, Lernstand } from "../../../speicher/format";
 import type { Anteil } from "../../../speicher/fortschritt";
+import { KAPITEL_MIT_TEST } from "../../../training/kapiteltestgrenzen";
+import { ansichtKapiteltest } from "../kapiteltest/kapiteltestansicht";
 import {
   TRAINER_OHNE_RUNDE,
   trainerZuKapitel,
@@ -43,13 +46,18 @@ export interface Aufgabenquelle {
 
 /** Eine Kapitelaufgabe als Stück des Infofensters. */
 function aufgabe(
-  art: "uebungen" | "lernziele" | "trainer",
+  art: "uebungen" | "lernziele" | "trainer" | "kapiteltest",
   kapitel: number,
   anteil: Anteil,
   ziel: Ansicht,
   werte: Readonly<Record<string, string | number>> = {},
 ): Erfolgsstueck {
-  const zeichen = { uebungen: ClipboardCheck, lernziele: ListChecks, trainer: Dumbbell }[art];
+  const zeichen = {
+    uebungen: ClipboardCheck,
+    lernziele: ListChecks,
+    trainer: Dumbbell,
+    kapiteltest: GraduationCap,
+  }[art];
   return {
     art: "aufgabe",
     kennung: `${art}-${kapitel}`,
@@ -110,7 +118,18 @@ function traineraufgabe(kapitel: number, fortschritt: Fortschritt): Erfolgsstuec
 }
 
 /**
- * Die Kapitelaufgaben eines Kapitels in fester Reihenfolge (Übungen, Lernziele, Trainer); was ein
+ * Der Kapiteltest (6.12.2026): bestanden oder nicht, Ziel ist der Test. Null ohne Test (Kapitel 0).
+ * Beispiel: Kapitel 7, bestanden → 1 von 1, verdient.
+ */
+function testaufgabe(kapitel: number, fortschritt: Fortschritt): Erfolgsstueck | null {
+  if (!KAPITEL_MIT_TEST.includes(kapitel)) return null;
+  const bestanden = (fortschritt.kapiteltests[String(kapitel)]?.bestanden ?? null) !== null;
+  const anteil = { erreicht: bestanden ? 1 : 0, gesamt: 1 };
+  return aufgabe("kapiteltest", kapitel, anteil, ansichtKapiteltest(kapitel));
+}
+
+/**
+ * Die Kapitelaufgaben eines Kapitels in fester Reihenfolge (Übungen, Lernziele, Trainer, Test); was ein
  * Kapitel nicht hat, fehlt. Beispiel: Kapitel 0 ohne Fortschritt → „Übungen Kapitel 0“ 0 von 3,
  * „Lernziele Kapitel 0“ 0 von 8, „Trainer Kapitel 0“ 0 von 1 (Koordinaten).
  */
@@ -119,5 +138,6 @@ export function kapitelaufgaben(kapitel: number, quelle: Aufgabenquelle): Erfolg
     uebungsaufgabe(kapitel, quelle.fortschritt),
     lernzielaufgabe(kapitel, quelle),
     traineraufgabe(kapitel, quelle.fortschritt),
+    testaufgabe(kapitel, quelle.fortschritt),
   ].filter((s): s is Erfolgsstueck => s !== null);
 }

@@ -9,7 +9,8 @@
  * in `RINGE_DER_GRUPPE`. Die Stufen der Meisterschaft (P3) kommen aus den Medaillen der
  * Profilkarte „Deine Themen“, ebenfalls mit Probe. Seit 4.12.2026 dazu die verdienten Abzeichen
  * (abzeichenstand.ts, mit Probe) und Akt, Liga und Dialogvariablen des Schach-Abenteuers
- * (training/extramerkmale.ts, nur Typen und eine Lesefunktion).
+ * (training/extramerkmale.ts, nur Typen und eine Lesefunktion), seit 6.12.2026 die Zahl der
+ * bestandenen Kapiteltests (speicher/kapiteltests.ts).
  * Abhängigkeiten: training/extras.ts, fortschritt/abzeichenstand.ts, fortschritt/fortschrittsringe.ts,
  * fortschritt/ringrechnung.ts.
  */
@@ -21,6 +22,7 @@ import { istVoll } from "../fortschritt/ringrechnung";
 import { useThemenmedaillen } from "../themen/useMeisterschaft";
 import { useSpeicher } from "../../../speicher/speicher";
 import { extramerkmale } from "../../../training/extramerkmale";
+import { bestandeneKapiteltests } from "../../../speicher/kapiteltests";
 import type { Medaillenstufe } from "../../../training/meisterschaft";
 import type { Symbolringangabe } from "../fortschritt/Symbolringe";
 
@@ -61,6 +63,8 @@ export function useExtralage(): Extralage {
   const abenteuer = useSpeicher((z) => z.daten.abenteuer);
   const spiel = useMemo(() => extramerkmale(abenteuer), [abenteuer]);
   const verdient = stand?.verdient;
+  // Bestandene Kapiteltests (6.12.2026) als Zahl, damit useMemo stabil bleibt.
+  const kapiteltests = useSpeicher((z) => bestandeneKapiteltests(z.daten.fortschritt).length);
   // Neue Lage nur, wenn sich Stufe, Gruppen oder Medaillen ändern (Mengen wären sonst jedes Mal neu).
   return useMemo(() => {
     const voll = new Set(schluessel.split(","));
@@ -73,7 +77,8 @@ export function useExtralage(): Extralage {
       abenteuerfunde: new Set(funde ? funde.split(",") : []),
       abenteuerAktiv,
       abzeichen: verdient ?? new Set<string>(),
+      kapiteltests,
       ...(spiel ? { spiel } : {}),
     };
-  }, [stufe, schluessel, medaillen, funde, abenteuerAktiv, verdient, spiel]);
+  }, [stufe, schluessel, medaillen, funde, abenteuerAktiv, verdient, spiel, kapiteltests]);
 }

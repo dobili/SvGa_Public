@@ -11,7 +11,7 @@
  * bleiben; Vorlesehilfen hören den Namen des Knopfes.
  * Abhängigkeiten: lernpfad.ts, Ordenkunst, Navigation, i18n, lucide-react.
  */
-import { Check } from "lucide-react";
+import { Check, GraduationCap } from "lucide-react";
 import type { CSSProperties } from "react";
 import { useNavigation } from "../../../app/navigationsKontext";
 import { t, tZahl } from "../../../i18n/sprache";
@@ -23,6 +23,8 @@ import { BUCHTEILE } from "../fortschritt/ringrechnung";
 type Lage = { left: string; top: string };
 const PROZENT = 100;
 const HAKEN = 12;
+/** Größe des Zeichens „Kapiteltest bestanden“ an der Marke. */
+const TESTZEICHEN = 11;
 
 /** Die runde Marke mit Nummer; der Ring zeigt den Stand (nur bei angefangenen Stationen). */
 function Stationsmarke({ station }: { station: Station }) {
@@ -36,6 +38,12 @@ function Stationsmarke({ station }: { station: Station }) {
       {station.fertig && (
         <span className="station-haken">
           <Check size={HAKEN} strokeWidth={3.5} />
+        </span>
+      )}
+      {/* Kapiteltest bestanden (6.12.2026): Doktorhut unten links, gegenüber dem Haken. */}
+      {station.testBestanden && (
+        <span className="station-test" data-testid={`lernpfad-test-${station.kapitel}`}>
+          <GraduationCap size={TESTZEICHEN} strokeWidth={2.6} />
         </span>
       )}
     </span>
@@ -59,9 +67,11 @@ export function Stationsknopf(props: {
 }) {
   const { station, titel, aktuell, lage, rechts } = props;
   const { navigiere } = useNavigation();
-  const beschriftung = station.fertig
-    ? t("lernpfad.stationFertig", { nummer: station.kapitel, titel })
-    : t("lernpfad.station", { nummer: station.kapitel, titel, ...station.anteil });
+  const beschriftung =
+    (station.fertig
+      ? t("lernpfad.stationFertig", { nummer: station.kapitel, titel })
+      : t("lernpfad.station", { nummer: station.kapitel, titel, ...station.anteil })) +
+    (station.testBestanden ? ` ${t("kapiteltest.stationBestanden")}` : "");
   const stand = stationsstand(station);
   return (
     <button

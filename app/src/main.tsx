@@ -25,6 +25,7 @@ import "./ui/stil/speicher.css";
 import "./ui/stil/vorbereitet.css";
 import "./ui/stil/spiel.css";
 import "./ui/stil/uebung.css";
+import "./ui/stil/kapiteltest.css";
 import "./ui/stil/bausteine.css";
 import "./ui/stil/gegnerbild.css";
 import "./ui/stil/feuerwerk.css";

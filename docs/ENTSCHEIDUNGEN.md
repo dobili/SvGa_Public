@@ -9219,3 +9219,37 @@ Zusammengelegt in Teil 1 (je Punkt: Nummer, Kurztitel, wohin):
   **Im Spiel bleiben die Porträts frontal** (Autor und Spiel-Chat einig): Die Blätter sind 64 × 64 Pixel mit sechs
   Ausdrücken je Figur, dort trägt das frontale Gesicht die Gefühle im Dialog.
 - **Offen, als Idee:** Bot-Porträts als Belohnung nach einem Sieg gegen den Bot freischalten.
+
+## Kapiteltest am Ende jedes Buchkapitels (6.12.2026, Wunsch des Autors)
+
+- **Was:** Am Ende jeder Kapitelseite (nach den Abbildungen, vor dem Arbeitsblatt) steht die Karte „Kapiteltest“
+  mit Stand und bestem Ergebnis. Der Test stellt bis zu 10 Aufgaben aus dem Kapitel, gemischt nach Art: Übungen mit
+  Zug am Brett, Taktikaufgaben aus Abbildungen des Kapitels und Warum-Fragen. Jeder Versuch zieht neu. Ablauf wie
+  eine Prüfung: ein Versuch je Aufgabe, keine Hinweise, die Lösung erst nach dem Versuch, „Test abbrechen“
+  speichert nichts. Die Auswertung zeigt die Punkte, je Aufgabe richtig oder falsch mit Verweis auf die
+  Abbildung und auf Wunsch „Fehler als Wiederholungskarten“. Bestanden ab 8 von 10 (bei weniger Aufgaben ab 80 %,
+  aufgerundet). Gemerkt werden bestes Ergebnis, Datum des ersten Bestehens und die Zahl der Versuche
+  (`fortschritt.kapiteltests`, zusätzliches Feld ohne neue Formatversion). Danach trägt die Karte einen Haken, die
+  Lernpfad-Station einen kleinen Doktorhut, und im Bündel der Nebenaufgaben steht „Kapiteltest N“.
+- **Warum so:** Regel 1: Der Test erfindet nichts. Er nimmt nur Übungen mit spielbarer Lösung aus der
+  freigegebenen Erklärung, Taktikaufgaben mit Herkunft „Buch“ und freigegebene Warum-Fragen. Denkaufgaben ohne Zug
+  fallen weg (nur Selbsteinschätzung, für eine Prüfung zu weich), ebenso Lichess-Aufgaben. Hat eine Übung dieselbe
+  Abbildung wie eine Taktikaufgabe, zählt nur die Übung. Die Ziehung geht reihum nach Art und meidet dieselbe
+  Abbildung zweimal, damit auch Kapitel mit vielen Warum-Fragen gemischt bleiben.
+- **Aufgaben je Kapitel** (Übungen / Taktik / Warum-Fragen): 0: 1 (1/0/0), 1: 21 (3/0/18), 2: 41 (6/0/35),
+  3: 31 (1/0/30), 4: 25 (2/0/23), 5: 20 (0/0/20), 6: 17 (1/0/16), 7: 49 (17/15/17), 8: 36 (13/0/23),
+  9: 29 (8/0/21), 10: 19 (6/0/13), 11: 36 (3/0/33), 12: 6 (2/0/4).
+- **Kapitel 0 ohne Test:** Es hat nur eine Übung mit Zug und keine Warum-Frage; ein „Test“ aus einer Aufgabe wäre
+  keine Prüfung. Sein Abschluss bleiben die Übungen und der Koordinatentrainer. Ein Test braucht mindestens 3
+  Aufgaben (`MINDESTAUFGABEN`); die Kapitel mit Test stehen fest in `KAPITEL_MIT_TEST` (1 bis 12), ein Test prüft
+  die Liste gegen die Buchdaten. Kapitel 12 hat 6 Aufgaben (bestanden ab 5).
+- **Freischaltung:** über das vorhandene System der Extras, ohne neue Bilder: neue Bedingungsart „kapiteltests“
+  (Zahl bestandener Tests) und zwei Titel mit dem allgemeinen Titelbild, „Prüfling“ (erster bestandener Test) und
+  „Buchkenner“ (alle 12).
+- **Wiederholung:** „Fehler als Wiederholungskarten“ legt Übungen („uebung:…“) und Taktik („taktik:…“) in Kasten 1
+  (morgen fällig). Warum-Fragen haben keine Karten; ein Satz sagt das. Der Übungsstand (gelöst) bleibt unberührt.
+- **Grenzen:** Taktikaufgaben gibt es bisher nur in Kapitel 7 ohne Übung an derselben Abbildung; in den übrigen
+  Kapiteln mischt der Test Übungen und Warum-Fragen (Kapitel 5 nur Warum-Fragen). Fehlen die Taktikdaten beim
+  Laden, zieht der Test ohne sie (Warnung in der Konsole). Ein Rahmen nach allen Tests, Anstecker je Buchteil und
+  ein freigeschalteter Bot sind Vorschläge (Bericht): Rahmen und Anstecker brauchen neue Bilder, und Bots sind
+  nirgends gesperrt (nur der Gruppenmodus wartet, bis jeder Bot einer Stufe besiegt ist).

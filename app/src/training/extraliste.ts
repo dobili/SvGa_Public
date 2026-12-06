@@ -5,13 +5,15 @@
  * Rolle im Gesamtbild: Eine Zeile je Extra; training/extras.ts führt diese Liste mit der aus dem
  * Schach-Abenteuer (extraliste-spiel.ts) zusammen. Seit „Aussehen im Profilkopf“ (Wunsch des
  * Autors, 4.12.2026: deutlich mehr, allein mit der App erreichbar, über die Lernreise verteilt)
- * 13 Rahmen, 10 Hintergründe, 15 Titel und 6 Anstecker. Früh gibt es Kleines (erste Partie,
+ * 13 Rahmen, 10 Hintergründe, 15 Titel und 6 Anstecker; seit 6.12.2026 dazu zwei Titel der
+ * Kapiteltests („Prüfling“, „Buchkenner“, ohne neues Bild). Früh gibt es Kleines (erste Partie,
  * erste Übung), spät Seltenes (Stufe 10, zehn Themen in Gold). Die Bedingungen nutzen nur
  * vorhandene Zähler: Stufe, Orden der Buchteile, Meisterschaft je Trainer (P3) und die Abzeichen
  * des Profils (die zählen Partien, Siege, Serien, Rivalen, Ziele, Aufträge, Rekorde …).
  * Abhängigkeiten: training/extratypen.ts (Typ).
  */
 import type { Bedingung, Extra } from "./extratypen";
+import { KAPITEL_MIT_TEST } from "./kapiteltestgrenzen";
 
 /**
  * Extras mit gezeichnetem Bild (Gemini-Schnittstelle, KI-erzeugt, 4.12.2026; Auswahl und Prüfung
@@ -140,9 +142,18 @@ function titel(wert: string, bedingung: Bedingung, bild = "extras/titel-allgemei
   return { kennung: `titel-${wert}`, art: "titel", wert, bedingung, bild };
 }
 
-/** Titel; die Meisterschaft (P3), Stufen, Orden und Abzeichen schalten sie frei. */
+/**
+ * Bedingung über bestandene Kapiteltests; „alle“ sind die Kapitel mit Test (training/
+ * kapiteltest.ts, KAPITEL_MIT_TEST: 1 bis 12, Kapitel 0 hat keinen).
+ */
+function kapiteltests(anzahl: number): Bedingung {
+  return { art: "kapiteltests", anzahl };
+}
+
+/** Titel; die Meisterschaft (P3), Stufen, Orden, Abzeichen und Kapiteltests schalten sie frei. */
 const TITEL: readonly Extra[] = [
   titel("lehrling", abzeichen("ersteUebung")),
+  titel("pruefling", kapiteltests(1)),
   titel("fragensteller", abzeichen("warum")),
   titel("sammler", abzeichen("sammlung")),
   titel("eroeffnungskenner", gold(1, "falle")),
@@ -156,6 +167,7 @@ const TITEL: readonly Extra[] = [
   titel("rechner", abzeichen("alleTaktikGold")),
   titel("endspielkuenstler", gold(6, "endspiel")),
   titel("buecherwurm", { art: "orden", gruppe: "buchteile" }),
+  titel("buchkenner", kapiteltests(KAPITEL_MIT_TEST.length)),
   titel("meisterplaner", { art: "stufe", ab: 10 }),
 ];
 

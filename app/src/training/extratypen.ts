@@ -39,7 +39,8 @@ export type Liga = (typeof LIGEN)[number];
 /**
  * Wann ein Extra frei ist. Aus der App: ab einer Stufe der Erfahrung, mit allen Orden einer
  * Gruppe, mit einer Zahl von Themen in einer Stufe der Meisterschaft (P3; `praefix` null: alle
- * Trainer) oder mit einem verdienten Abzeichen (Profil › Abzeichen, seit 4.12.2026). Aus dem
+ * Trainer), mit einem verdienten Abzeichen (Profil › Abzeichen, seit 4.12.2026) oder mit einer Zahl
+ * bestandener Kapiteltests (seit 6.12.2026). Aus dem
  * Schach-Abenteuer (docs/spiel/08, E3): Funde, ein erreichter Akt, eine Liga, eine gesetzte
  * Dialogvariable oder eine Zahl von Clubnadeln.
  */
@@ -53,6 +54,8 @@ export type Bedingung =
       readonly praefix: string | null;
     }
   | { readonly art: "abzeichen"; readonly kennung: string }
+  /** Bestandene Kapiteltests (speicher/kapiteltests.ts, Wunsch des Autors 6.12.2026). */
+  | { readonly art: "kapiteltests"; readonly anzahl: number }
   /** Funde im Schach-Abenteuer (docs/spiel/08, E3): alle genannten Funde im Spielstand. */
   | { readonly art: "abenteuer"; readonly funde: readonly string[] }
   | { readonly art: "akt"; readonly ab: number }
@@ -89,6 +92,8 @@ export interface Extralage {
   readonly themenstufen: Readonly<Record<string, Medaillenstufe>>;
   /** Kennungen der Funde im Schach-Abenteuer (leer ohne Spielstand). */
   readonly abenteuerfunde: ReadonlySet<string>;
+  /** Zahl der bestandenen Kapiteltests; fehlt: keine. */
+  readonly kapiteltests?: number;
   /** Verdiente Abzeichen (mit Probe der Aufgabenseite); fehlt: keine. */
   readonly abzeichen?: ReadonlySet<string>;
   /** Akt, Liga und Dialogvariablen des Abenteuers; fehlt ohne Spielstand. */

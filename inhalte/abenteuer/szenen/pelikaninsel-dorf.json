@@ -207,11 +207,6 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "n4MoeweVorn",
-      "feld": [28, 17],
-      "bauteil_ok": true
-    },
-    {
       "moebel": "n4SeesternLila",
       "feld": [29, 42]
     },
@@ -246,11 +241,6 @@
     {
       "moebel": "n4MuschelRosa",
       "feld": [8, 39]
-    },
-    {
-      "moebel": "n4MoeweLinks",
-      "feld": [20, 22],
-      "bauteil_ok": true
     },
     {
       "moebel": "n4MuschelGold",
@@ -476,6 +466,22 @@
       "feld": [10, 39],
       "eigenschaften": {
         "verhalten": "flitzen"
+      }
+    },
+    {
+      "name": "moewe",
+      "typ": "tier",
+      "feld": [28, 17],
+      "eigenschaften": {
+        "verhalten": "ausweichen"
+      }
+    },
+    {
+      "name": "moewe",
+      "typ": "tier",
+      "feld": [20, 22],
+      "eigenschaften": {
+        "verhalten": "ausweichen"
       }
     },
     {

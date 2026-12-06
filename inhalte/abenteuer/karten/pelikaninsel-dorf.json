@@ -6871,6 +6871,42 @@
     },
     {
      "id": 16,
+     "name": "moewe",
+     "type": "tier",
+     "x": 448,
+     "y": 272,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "verhalten",
+       "type": "string",
+       "value": "ausweichen"
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "name": "moewe",
+     "type": "tier",
+     "x": 320,
+     "y": 352,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "verhalten",
+       "type": "string",
+       "value": "ausweichen"
+      }
+     ]
+    },
+    {
+     "id": 18,
      "name": "fischerin",
      "type": "statist",
      "x": 560,
@@ -6908,7 +6944,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 19,
      "name": "netzflicker",
      "type": "statist",
      "x": 480,
@@ -6951,7 +6987,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 20,
      "name": "inselkind",
      "type": "statist",
      "x": 240,
@@ -6989,7 +7025,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 21,
      "name": "muschelsammler",
      "type": "statist",
      "x": 576,
@@ -7027,7 +7063,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 22,
      "name": "reiher",
      "type": "tier",
      "x": 640,
@@ -7055,7 +7091,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 23,
      "name": "alligator",
      "type": "tier",
      "x": 64,
@@ -7083,7 +7119,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 24,
      "name": "n4Leuchtfeuer",
      "type": "moebel",
      "x": 96,
@@ -7106,7 +7142,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 25,
      "name": "n4SeefelsGrossWasser",
      "type": "moebel",
      "x": 0,
@@ -7129,7 +7165,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 26,
      "name": "n4SeefelsWasser",
      "type": "moebel",
      "x": 32,
@@ -7152,7 +7188,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 27,
      "name": "n4SeefelsWasser",
      "type": "moebel",
      "x": 208,
@@ -7175,7 +7211,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 28,
      "name": "n4SeefelsKleinWasser",
      "type": "moebel",
      "x": 0,
@@ -7198,7 +7234,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 29,
      "name": "n4SeefelsWasser",
      "type": "moebel",
      "x": 16,
@@ -7221,7 +7257,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 30,
      "name": "n4SeefelsKleinWasser",
      "type": "moebel",
      "x": 736,
@@ -7244,7 +7280,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 31,
      "name": "n4PfahlhausRot",
      "type": "moebel",
      "x": 560,
@@ -7267,7 +7303,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 32,
      "name": "n4PfahlhausBlau",
      "type": "moebel",
      "x": 640,
@@ -7290,7 +7326,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 33,
      "name": "n4PfahlhausWeiss",
      "type": "moebel",
      "x": 720,
@@ -7313,7 +7349,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 34,
      "name": "n4PfahlhausVogel",
      "type": "moebel",
      "x": 560,
@@ -7336,7 +7372,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 35,
      "name": "n4PfahlhausRot",
      "type": "moebel",
      "x": 640,
@@ -7359,7 +7395,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 36,
      "name": "n4Rettungsring",
      "type": "moebel",
      "x": 608,
@@ -7382,7 +7418,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 37,
      "name": "n4Rettungsring",
      "type": "moebel",
      "x": 768,
@@ -7405,7 +7441,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 38,
      "name": "n4PelikanRechts",
      "type": "moebel",
      "x": 336,
@@ -7428,7 +7464,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 39,
      "name": "n4PelikanLinks",
      "type": "moebel",
      "x": 544,
@@ -7451,7 +7487,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 40,
      "name": "n4PelikanRechts",
      "type": "moebel",
      "x": 704,
@@ -7474,7 +7510,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 41,
      "name": "n4PelikanLinks",
      "type": "moebel",
      "x": 624,
@@ -7497,7 +7533,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 42,
      "name": "n4PelikanLinks",
      "type": "moebel",
      "x": 608,
@@ -7520,7 +7556,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 43,
      "name": "pk9Netztrockner",
      "type": "moebel",
      "x": 304,
@@ -7543,7 +7579,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 44,
      "name": "pk9Netztrockner",
      "type": "moebel",
      "x": 400,
@@ -7566,7 +7602,7 @@
      ]
     },
     {
-     "id": 43,
+     "id": 45,
      "name": "n4Wegweiser",
      "type": "moebel",
      "x": 336,
@@ -7589,7 +7625,7 @@
      ]
     },
     {
-     "id": 44,
+     "id": 46,
      "name": "n4FassGross",
      "type": "moebel",
      "x": 416,
@@ -7612,7 +7648,7 @@
      ]
     },
     {
-     "id": 45,
+     "id": 47,
      "name": "n4Fass",
      "type": "moebel",
      "x": 448,
@@ -7635,7 +7671,7 @@
      ]
     },
     {
-     "id": 46,
+     "id": 48,
      "name": "n4Fass",
      "type": "moebel",
      "x": 464,
@@ -7658,7 +7694,7 @@
      ]
     },
     {
-     "id": 47,
+     "id": 49,
      "name": "n4Fass",
      "type": "moebel",
      "x": 448,
@@ -7681,7 +7717,7 @@
      ]
     },
     {
-     "id": 48,
+     "id": 50,
      "name": "n4Fass",
      "type": "moebel",
      "x": 304,
@@ -7704,7 +7740,7 @@
      ]
     },
     {
-     "id": 49,
+     "id": 51,
      "name": "n4Fass",
      "type": "moebel",
      "x": 304,
@@ -7727,7 +7763,7 @@
      ]
     },
     {
-     "id": 50,
+     "id": 52,
      "name": "n4Kisten",
      "type": "moebel",
      "x": 272,
@@ -7750,7 +7786,7 @@
      ]
     },
     {
-     "id": 51,
+     "id": 53,
      "name": "pk9BootWasser",
      "type": "moebel",
      "x": 96,
@@ -7773,7 +7809,7 @@
      ]
     },
     {
-     "id": 52,
+     "id": 54,
      "name": "n4BootUfer",
      "type": "moebel",
      "x": 592,
@@ -7796,7 +7832,7 @@
      ]
     },
     {
-     "id": 53,
+     "id": 55,
      "name": "sb5Fischerboot",
      "type": "moebel",
      "x": 656,
@@ -7819,30 +7855,7 @@
      ]
     },
     {
-     "id": 54,
-     "name": "n4MoeweVorn",
-     "type": "moebel",
-     "x": 448,
-     "y": 272,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 296
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 55,
+     "id": 56,
      "name": "n4SeesternLila",
      "type": "moebel",
      "x": 464,
@@ -7865,7 +7878,7 @@
      ]
     },
     {
-     "id": 56,
+     "id": 57,
      "name": "n4MuschelGold",
      "type": "moebel",
      "x": 480,
@@ -7888,7 +7901,7 @@
      ]
     },
     {
-     "id": 57,
+     "id": 58,
      "name": "n4SeesternLila",
      "type": "moebel",
      "x": 448,
@@ -7911,7 +7924,7 @@
      ]
     },
     {
-     "id": 58,
+     "id": 59,
      "name": "n4MuschelWeiss",
      "type": "moebel",
      "x": 176,
@@ -7934,7 +7947,7 @@
      ]
     },
     {
-     "id": 59,
+     "id": 60,
      "name": "n4MuschelGold",
      "type": "moebel",
      "x": 160,
@@ -7957,7 +7970,7 @@
      ]
     },
     {
-     "id": 60,
+     "id": 61,
      "name": "n4SeesternLila",
      "type": "moebel",
      "x": 176,
@@ -7980,7 +7993,7 @@
      ]
     },
     {
-     "id": 61,
+     "id": 62,
      "name": "n4MuschelWeiss",
      "type": "moebel",
      "x": 368,
@@ -8003,7 +8016,7 @@
      ]
     },
     {
-     "id": 62,
+     "id": 63,
      "name": "n4SeesternGelb",
      "type": "moebel",
      "x": 400,
@@ -8026,7 +8039,7 @@
      ]
     },
     {
-     "id": 63,
+     "id": 64,
      "name": "n4MuschelRosa",
      "type": "moebel",
      "x": 128,
@@ -8045,29 +8058,6 @@
        "name": "kollision",
        "type": "bool",
        "value": false
-      }
-     ]
-    },
-    {
-     "id": 64,
-     "name": "n4MoeweLinks",
-     "type": "moebel",
-     "x": 320,
-     "y": 352,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 376
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
       }
      ]
     },

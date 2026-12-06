@@ -17,6 +17,8 @@ import { ersteAbbildungDesBegriffs } from "../../ui/komponenten/nachschlagen/lex
 /** Was ein Beispiel über das Buch weiß: Konzept und, wenn bekannt, die Abbildung. */
 export interface Buchangabe {
   readonly konzept: string;
+  /** Englischer Glossarbegriff (brettbeispiele.json, geprüft gegen die Übersetzungstabelle). */
+  readonly konzeptEn?: string;
   readonly buch?: string;
 }
 
@@ -40,11 +42,12 @@ export function buchVorhanden(f: Fassung = fassung()): boolean {
  * zu diesem Beispiel nichts hat.
  * Beispiel: Gabel mit Abb. 7.2 → { begriff: "Gabel", abbildung: "7.2" }; Springer ohne Abbildung
  * (kein Glossareintrag „Springer“) → null.
- * Sonderfall: In der englischen App heißt der Eintrag „Fork“; das deutsche Konzept trifft dann
- * nicht, und es bleibt die Abbildung.
+ * Sonderfall: In der englischen App heißt der Eintrag „Fork“; dann trifft `konzeptEn` (seit 0.3.129,
+ * vorher blieb dort nur die Abbildung).
  */
 export function buchstelle(angabe: Buchangabe, begriffe: ReadonlySet<string>): Buchstelle | null {
-  const begriff = begriffe.has(angabe.konzept) ? angabe.konzept : null;
+  const begriff =
+    [angabe.konzept, angabe.konzeptEn].find((b) => b !== undefined && begriffe.has(b)) ?? null;
   const abbildung = angabe.buch ?? null;
   return begriff === null && abbildung === null ? null : { begriff, abbildung };
 }

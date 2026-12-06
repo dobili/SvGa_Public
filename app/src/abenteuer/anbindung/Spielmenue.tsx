@@ -73,11 +73,11 @@ export function Spielmenue({
     >
       <h2>{t("abenteuer.menue")}</h2>
       <p>{t("abenteuer.menueSpeichern")}</p>
-      {beiZurueck && (
-        <button type="button" className="knopf-haupt" onClick={beiZurueck}>
-          {t("abenteuer.zurueckZurApp")}
-        </button>
-      )}
+      {/* „Weiterspielen“ oben als Hauptknopf, „Zurück zur App“ ganz unten (Wunsch des Autors,
+          6.12.2026: die beiden Plätze getauscht). */}
+      <button type="button" className="knopf-haupt" onClick={beiSchliessen}>
+        {t("abenteuer.menueSchliessen")}
+      </button>
       {stand !== null && (
         <>
           <p data-testid="abenteuer-wahlanzeige">{wahlsatz(stand)}</p>
@@ -108,9 +108,11 @@ export function Spielmenue({
       <button type="button" className="knopf-zweit" onClick={beiLoeschen}>
         {t("abenteuer.paketLoeschen")}
       </button>
-      <button type="button" className="knopf-zweit" onClick={beiSchliessen}>
-        {t("abenteuer.menueSchliessen")}
-      </button>
+      {beiZurueck && (
+        <button type="button" className="knopf-zweit" onClick={beiZurueck}>
+          {t("abenteuer.zurueckZurApp")}
+        </button>
+      )}
     </section>
   );
 }

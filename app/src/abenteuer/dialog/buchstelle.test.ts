@@ -91,3 +91,16 @@ describe("Daten: jedes Brettbeispiel führt an eine Stelle im Buch", () => {
     }
   });
 });
+
+describe("Englisch (Erweiterung H, 6.12.2026): konzeptEn findet den englischen Glossareintrag", () => {
+  const englisch = lies<Glossar>("../../../public/daten/en/a1/glossar.json");
+  const begriffeEn = new Set(englisch.eintraege.map((e) => e.begriff));
+  it.each(BEISPIELE.beispiele.map((b) => [b.kennung, b] as const))("%s", (kennung, b) => {
+    const stelle = buchstelle(b, begriffeEn);
+    if (OHNE_BUCH.includes(kennung)) {
+      expect(stelle).toBeNull();
+      return;
+    }
+    expect(stelle?.begriff).toBe(b.konzeptEn);
+  });
+});

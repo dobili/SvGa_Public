@@ -73,6 +73,9 @@ Stand: 5.12.2026, mittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Hand d
 - 0.3.128 (6.12.2026): Spielmenü mit Uhrzeit als eigener Zeile, „Spiel geladen“ unter der Knopfreihe;
   englische Fachbegriffe des Buches (Schach-App-Chat); Gemini für Bilder generell erlaubt, Helfer
   erzeugt die offenen Bildwünsche.
+- 0.3.129 (6.12.2026): Spielmenü mit „Weiterspielen“ oben, „Zurück zur App“ unten; englische
+  Brettbeispiele mit eigenem Glossarbegriff (konzeptEn). In Arbeit: Spielstil der Unterseiten in
+  Chessfare allein (Helfer), Gemini-Bilder (Helfer).
 - Offen: 9 Gemini-Bilder ohne brauchbare Neufassung (Fichte, Jungtanne, Sämling, zwei Tore,
   Taschenlampe, Schaukelstuhl, kurzes Geländer, Fahrrad klein).
 

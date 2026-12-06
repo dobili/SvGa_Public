@@ -10,7 +10,7 @@
  * Abhängigkeiten: dialog/brettmarke.ts, dialog/brettbeispieldaten.ts, ui/brett/Brett.tsx.
  */
 import { Brett } from "../../ui/brett/Brett";
-import { tSpiel } from "../texte/texte";
+import { spielsprache, tSpiel } from "../texte/texte";
 import { useBrettbeispiel } from "./brettbeispieldaten";
 import { brettbild, type Brettmarke } from "./brettmarke";
 
@@ -29,7 +29,9 @@ export function Brettbeispiel({ marke }: { readonly marke: Brettmarke }) {
         fen={bild.fen}
         markierungen={bild.markierungen}
         letzterZug={bild.letzterZug}
-        beschriftung={tSpiel("dialog.brettbeispiel", { konzept: beispiel.konzept })}
+        beschriftung={tSpiel("dialog.brettbeispiel", {
+          konzept: spielsprache() === "en" ? beispiel.konzeptEn : beispiel.konzept,
+        })}
         koordinaten={false}
       />
     </figure>

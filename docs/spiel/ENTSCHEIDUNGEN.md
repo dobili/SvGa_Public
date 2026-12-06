@@ -2362,3 +2362,12 @@ Kinder, ein Heizlüfter, kein Bildschirm.“); wer schon dort war, liest sie ohn
   im schmalen Hochformat unter die Reihe gerückt, steht der Hinweis darunter wie eine Meldung.
 - Die Empfehlungen zu den offenen Punkten aus Erweiterung H gelten als angenommen (Autor,
   6.12.2026): englische Glossar-Zuordnung im Spiel, `#buch:`-Verweise nur bei laufender Buch-App.
+
+## Spielmenü getauscht, englische Brettbeispiele (6.12.2026, 0.3.129)
+
+- Spielmenü: „Weiterspielen“ steht oben als Hauptknopf, „Zurück zur App“ unten als Nebenknopf
+  (Wunsch des Autors, „in allen Versionen“; in Chessfare allein gibt es „Zurück zur App“ nicht).
+- Brettbeispiele haben ein Pflichtfeld `konzeptEn`: Beschriftung im englischen Spiel und Suche
+  im englischen Glossar für „Im Buch nachlesen“. Kennt das deutsche Glossar das Konzept, ist es
+  genau der Begriff der Übersetzungstabelle (test_abenteuer_brettbeispiel_englisch.py). Damit ist
+  der offene Punkt „englische Glossar-Zuordnung“ aus Erweiterung H erledigt.

@@ -86,6 +86,12 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Vorgeprüft (5.12.): Gesamtsimulation und Lesefassung spielen Poststapel und alle drei
       Abenteuer ohne Sackgasse bis „Quest abgeschlossen“. Offen nur: Lesen sie sich rund, sind sie
       klein genug?
+- [ ] N2991. **Spielmenü und englische Brettbeispiele (0.3.129):** Im Spielmenü (☰) steht jetzt
+      „Weiterspielen“ oben als goldener Knopf und „Zurück zur App“ ganz unten (getauscht, dein
+      Wunsch). Im englischen Spiel heißen die kleinen Bretter im Gespräch jetzt „Example: Fork“
+      statt „Gabel“, und „Im Buch nachlesen“ öffnet den englischen Glossareintrag (vorher nur die
+      Abbildung). Zum Ansehen: Sprache Englisch, im Park mit Lily sprechen, die die Gabel zeigt.
+      **Antwort:** „N2991 ok“ oder was stört.
 - [ ] N2988. **Nach dem Abspann, Abenteuer 6 und 7 (0.3.127):** Im Poststapel
       bei Mama liegen jetzt zusätzlich eine Karte von Tamsin (Eli traut sich nicht zu schreiben,
       also schreibt sie: „Klopf einfach!“) und eine Postkarte von Theo („Acht Kinder, ein Heizlüfter, kein

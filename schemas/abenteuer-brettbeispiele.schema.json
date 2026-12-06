@@ -16,11 +16,15 @@
     "beispiel": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kennung", "konzept", "fen", "zuege", "bilder", "pruefung"],
+      "required": ["kennung", "konzept", "konzeptEn", "fen", "zuege", "bilder", "pruefung"],
       "properties": {
         "kennung": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]*$" },
         "konzept": {
           "description": "Begriff wie im Glossar des Buches",
+          "type": "string"
+        },
+        "konzeptEn": {
+          "description": "Englischer Name des Konzepts (Beschriftung und Glossarsuche im englischen Spiel); kennt das deutsche Glossar das Konzept, genau der englische Glossarbegriff aus inhalte/en/a1/glossar.json (geprüft von test_abenteuer_brettbeispiel_englisch.py)",
           "type": "string"
         },
         "buch": {

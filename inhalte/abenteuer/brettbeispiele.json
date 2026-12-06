@@ -4,6 +4,7 @@
     {
       "kennung": "springergabel",
       "konzept": "Gabel",
+      "konzeptEn": "Fork",
       "buch": "7.2",
       "fen": "8/8/5k2/3N4/1q6/8/8/7K b - - 0 1",
       "zuege": [],
@@ -37,6 +38,7 @@
     {
       "kennung": "springerfarbe",
       "konzept": "Springer",
+      "konzeptEn": "Knight",
       "fen": "4k3/8/8/8/4N3/8/8/4K3 w - - 0 1",
       "zuege": [],
       "bilder": [
@@ -90,6 +92,7 @@
     {
       "kennung": "bauerngabel",
       "konzept": "Gabel",
+      "konzeptEn": "Fork",
       "fen": "4k3/8/2n1b3/8/3P4/8/8/4K3 w - - 0 1",
       "zuege": ["d5"],
       "bilder": [
@@ -133,6 +136,7 @@
     {
       "kennung": "damengabel",
       "konzept": "Doppelangriff",
+      "konzeptEn": "Double attack",
       "buch": "7.1",
       "fen": "r5k1/p5pp/8/3Q4/8/8/5PPP/6K1 b - - 0 1",
       "zuege": [],
@@ -166,6 +170,7 @@
     {
       "kennung": "fesselung",
       "konzept": "Fesselung",
+      "konzeptEn": "Pin",
       "fen": "4k3/8/2n5/1B6/8/8/8/4K3 b - - 0 1",
       "zuege": [],
       "bilder": [
@@ -199,6 +204,7 @@
     {
       "kennung": "turmspiess",
       "konzept": "Spieß",
+      "konzeptEn": "Skewer",
       "buch": "7.6",
       "fen": "7r/6k1/8/8/8/8/8/R3K3 b - - 0 1",
       "zuege": ["Rh1+"],
@@ -244,6 +250,7 @@
     {
       "kennung": "mamaspiess",
       "konzept": "Spieß",
+      "konzeptEn": "Skewer",
       "fen": "6kb/8/8/8/3Q4/8/8/2R3K1 w - - 0 1",
       "zuege": ["Rc3"],
       "bilder": [
@@ -298,6 +305,7 @@
     {
       "kennung": "opposition",
       "konzept": "Opposition",
+      "konzeptEn": "Opposition",
       "fen": "8/8/4k3/8/4K3/8/4P3/8 b - - 0 1",
       "zuege": [],
       "bilder": [
@@ -322,6 +330,7 @@
     {
       "kennung": "quadrat",
       "konzept": "Quadratregel",
+      "konzeptEn": "Square rule",
       "buch": "8.35",
       "fen": "8/8/8/6k1/1P6/8/8/7K w - - 0 1",
       "zuege": [],
@@ -366,6 +375,7 @@
     {
       "kennung": "turmhinterfreibauer",
       "konzept": "Freibauer",
+      "konzeptEn": "Passed pawn",
       "fen": "8/6k1/8/P7/8/8/6K1/R7 w - - 0 1",
       "zuege": [],
       "bilder": [
@@ -398,6 +408,7 @@
     {
       "kennung": "anastasia",
       "konzept": "Anastasia-Matt",
+      "konzeptEn": "Anastasia's mate",
       "buch": "7.37",
       "fen": "1q3r1k/4Nppp/8/7Q/8/3R4/5PPP/6K1 w - - 0 1",
       "zuege": ["Qxh7+", "Kxh7", "Rh3#"],
@@ -458,6 +469,7 @@
     {
       "kennung": "zentrum",
       "konzept": "Entwicklung",
+      "konzeptEn": "Development",
       "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
       "zuege": [],
       "bilder": [
@@ -506,6 +518,7 @@
     {
       "kennung": "damengambit",
       "konzept": "Gambit",
+      "konzeptEn": "Gambit",
       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
       "zuege": ["d4", "d5", "c4"],
       "bilder": [
@@ -530,6 +543,7 @@
     {
       "kennung": "schach960",
       "konzept": "Grundreihe",
+      "konzeptEn": "Back rank",
       "fen": "bqnbrkrn/pppppppp/8/8/8/8/PPPPPPPP/BQNBRKRN w KQkq - 0 1",
       "zuege": [],
       "bilder": [
@@ -561,6 +575,7 @@
     {
       "kennung": "angreiferzaehlen",
       "konzept": "Königssicherheit",
+      "konzeptEn": "King safety",
       "fen": "6k1/5ppp/5n2/6N1/8/3Q3R/5PPP/6K1 w - - 0 1",
       "zuege": [],
       "bilder": [
@@ -609,6 +624,7 @@
     {
       "kennung": "haengenderturm",
       "konzept": "Hängen",
+      "konzeptEn": "Hanging",
       "fen": "4k2r/ppq2ppp/2n5/3r4/8/2N2N2/PPP2PPP/R2QK2R w KQk - 0 12",
       "zuege": [],
       "bilder": [
@@ -647,6 +663,7 @@
     {
       "kennung": "gaestebuch",
       "konzept": "Springer",
+      "konzeptEn": "Knight",
       "fen": "4k3/8/8/3n4/8/2N2N2/8/4K3 w - - 0 1",
       "zuege": [],
       "bilder": [
@@ -665,6 +682,7 @@
     {
       "kennung": "haengendebauern",
       "konzept": "Hängende Bauern",
+      "konzeptEn": "Hanging pawns",
       "buch": "5.22",
       "fen": "r2q1rk1/pb1nbpp1/5n1p/2pp4/7B/2NBPN2/PP3PPP/2RQ1RK1 w - - 0 13",
       "zuege": [],

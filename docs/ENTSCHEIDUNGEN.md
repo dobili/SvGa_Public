@@ -9218,7 +9218,13 @@ Zusammengelegt in Teil 1 (je Punkt: Nummer, Kurztitel, wohin):
   Listen ruhig bleiben. Gemini zeichnete die frontalen Bilder gedreht nach (Stapel), Person und Ausdruck bleiben.
   **Im Spiel bleiben die Porträts frontal** (Autor und Spiel-Chat einig): Die Blätter sind 64 × 64 Pixel mit sechs
   Ausdrücken je Figur, dort trägt das frontale Gesicht die Gefühle im Dialog.
-- **Offen, als Idee:** Bot-Porträts als Belohnung nach einem Sieg gegen den Bot freischalten.
+- **Bot-Porträts als Belohnung (Wunsch des Autors, 6.12.2026 abends):** In der Porträtwahl gibt es nach den
+  Altersgruppen die Gruppe „Besiegte Bots“. Wer einen Bot in einer gewerteten Partie besiegt hat (eine Zeitklasse
+  genügt, Liste `spiel.besiegt`), kann sein Porträt für das Profil oder einen eigenen Bot nehmen; die übrigen
+  stehen blass und gesperrt dahinter, darüber „N von 84 Bots besiegt“. Warum: Die Porträts sind das Schönste an
+  den Bots, und ein Sammelziel gibt jedem Sieg ein sichtbares Andenken, ohne neue Bilder. Gespeichert wird die
+  Kennung des Bots (`ella`), das Bild kommt aus `gegner/bots/`. Ein einmal gewähltes Bot-Porträt bleibt, auch
+  wenn der Sieg später aus der Liste fällt.
 
 ## Kapiteltest am Ende jedes Buchkapitels (6.12.2026, Wunsch des Autors)
 

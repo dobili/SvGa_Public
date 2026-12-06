@@ -4,6 +4,17 @@ Jede Entscheidung zum Spiel steht hier, damit spätere Sitzungen (auch mit Opus)
 können. Neueste Einträge oben. Offene Fragen stehen unten in „Offen“; der Autor antwortet über
 die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) oder im Chat.
 
+## 6.12.2026 abends – Vertrieb und Erweiterungen
+
+- **Vertrieb (Wunsch des Autors, 6.12.2026):** Kein Apple App Store („das ist mir zu teuer“).
+  Veröffentlicht wird auf Google Play (Trusted Web Activity) und über die eigene Website; ein
+  weiterer Bezahlweg ist offen. Checkliste 31, A1 und A2, R6 angepasst.
+- **Erweiterungen angenommen:** Tagesrätsel mit Serie, Neues Spiel+, Erfolge (im Spiel, ohne
+  Konto und Netz; kein Game Center), Gegnergalerie mit Bilanz und Revanche, Saisonturniere nach
+  Gerätedatum, Ambroses Stimme (Sprachausgabe des Geräts, abschaltbar).
+- **Abgelehnt:** Kapitelbrücke zum Buch (nur sinnvoll mit der Schach-App, die Leser ohnehin
+  haben) und zweiter Spieler am selben Gerät („möchte ich gar nicht haben“).
+
 ## 6.12.2026 – Große Kartendurchsicht, Empfehlungen umgesetzt (N2996)
 
 - **Alle Empfehlungen angenommen (Wunsch des Autors, 6.12.2026):** „Ich folge hier all deinen
@@ -2480,9 +2491,8 @@ Club entsprechend anpassen.“ Umgesetzt mit diesen Auslegungen (Widerspruch gen
   Clubkampf oder nach dem Abspann. Kein Fund, keine Belohnung (er soll etwas Besonderes bleiben).
   Wirtschaftsprüfung nachher unverändert für den sparsamen und normalen Spieler (Rest 555 und 330),
   alle Ziele ja; sie rechnet den Refresh nicht als Karte, die allein spielt.
-- Bild: vorläufig das gezeichnete Kartenmuster (Stufe stark, Dame); Bildwunsch
-  `karten/refresh.webp`: ein Kartenstapel, aus dem gespielte, verblasste Karten wieder hell in die
-  Hand zurückfliegen, im Stil der übrigen Kartenmotive.
+- Bild: Motiv aus Gemini (6.12.2026 abends, `karten/refresh.webp`): verblasste Karten fliegen in
+  einem goldenen Bogen über den Schachtisch und werden hell, als sie in der offenen Hand landen.
 - Wiedereinstieg (R15) Kopie für Kopie: Nach dem Kipppunkt gespielte Verbrauchskarten fallen aus
   dem Deck. Vorher lagen sie im Wiedereinstieg wieder spielbar da, obwohl sie schon aus dem Besitz
   abgezogen waren; umgekehrt war nach einer vor dem Kipppunkt gespielten Kopie auch die zweite,

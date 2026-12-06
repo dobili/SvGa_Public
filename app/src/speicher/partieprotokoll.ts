@@ -1,6 +1,6 @@
 /**
  * Nach dem Ende einer Partie: Eintrag ins Tagesprotokoll (Gamifizierung G2), gemeinsamer Ort für
- * weitere Pakete (Rekorde P5, Duelle P8, eigene Ziele P13).
+ * weitere Pakete (Rekorde P5, Duelle P8, eigene Ziele P13, Monatsturnier).
  *
  * Rolle im Gesamtbild: Die Partie selbst (spiel/, ui/komponenten/partie/) ist für die
  * Arbeitschats gesperrt. Statt dort einzugreifen, hängen die Pakete ihre reinen Funktionen an
@@ -16,6 +16,7 @@ import { pruefeRekorde } from "../training/rekorde";
 import { zieleNachPartie } from "../training/ziele";
 import type { Nutzerdaten } from "./format";
 import { duelleUndRivale } from "../training/rivalenfolge";
+import { turnierNachPartie } from "../training/turnierfolge";
 
 /** Eine Wirkung nach dem Partieende: neue Daten aus alten, der Partie und dem Zeitpunkt. */
 export type Partiefolge = (daten: Nutzerdaten, partie: Partie, jetzt: Date) => Nutzerdaten;
@@ -38,6 +39,7 @@ export const NACH_PARTIEENDE: readonly Partiefolge[] = [
   rekorde,
   duelleUndRivale,
   zieleNachPartie,
+  turnierNachPartie,
 ];
 
 /** Eine Wirkung nach der Auswertung einer Partie (Werte, Zugklassen): Daten, Kennung, Zeitpunkt. */

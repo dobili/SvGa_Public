@@ -64,6 +64,8 @@ import { abenteuerplaetzeAus, abenteuersicherungenAus } from "./abenteuerplaetze
 import { abweichungsstandAus } from "./abweichungenLesen";
 import { LEERER_ABWEICHUNGSSTAND, type Abweichungsstand } from "../training/eigeneabweichungen";
 import { einstellungenAus, STANDARD_EINSTELLUNGEN, type Einstellungen } from "./einstellungsformat";
+import { LEERER_TURNIERSTAND, type Turnierstand } from "../training/monatsturnier";
+import { turnierstandAus } from "./turnierLesen";
 
 // Einstellungen stehen in einstellungsformat.ts; hier weitergegeben, damit Aufrufer bleiben.
 export {
@@ -163,6 +165,8 @@ export interface Nutzerdaten extends Gamifizierungsdaten {
   readonly abenteuersicherungen: readonly Sicherung[];
   /** Eigene Eröffnungsabweichungen aus Partien (ab Format 12, training/eigeneabweichungen.ts). */
   readonly eigeneAbweichungen: Abweichungsstand;
+  /** Monatsturnier gegen Bots und Turnierhistorie (training/monatsturnier.ts); zusätzliches Feld. */
+  readonly turnier: Turnierstand;
 }
 
 /** Ergebnis einer Prüfung: umgewandelte Daten oder ein Grund für den Leser. */
@@ -196,6 +200,7 @@ export function leereDaten(jetzt: Date): Nutzerdaten {
     abenteuerplaetze: [],
     abenteuersicherungen: [],
     eigeneAbweichungen: LEERER_ABWEICHUNGSSTAND,
+    turnier: LEERER_TURNIERSTAND,
     ...LEERE_GAMIFIZIERUNG,
   };
 }
@@ -301,6 +306,7 @@ function aktuellesFormatAus(roh: Roh, jetzt: Date): Nutzerdaten {
     abenteuerplaetze: abenteuerplaetzeAus(roh.abenteuerplaetze),
     abenteuersicherungen: abenteuersicherungenAus(roh.abenteuersicherungen),
     eigeneAbweichungen: abweichungsstandAus(roh.eigeneAbweichungen),
+    turnier: turnierstandAus(roh.turnier),
     ...gamifizierungAus(roh),
   };
 }

@@ -13,7 +13,7 @@
  * Abbildung steht ihre Stellung oben (DS51), die Kacheln reichen sie an die Unterseiten weiter.
  * Die Wahl merkt sich der Speicher (Vorlieben, useSpielwahl.ts).
  * Abhängigkeiten: spielstart/ (useSpielwahl, useVorschlaege, Vorschlagskarte, PartieEinstellen,
- * LaufendeKarte, ZuletztGespielt, spielseiten, Startstellung, vorbelegung), Rivalenkarte,
+ * LaufendeKarte, ZuletztGespielt, spielseiten, Startstellung, vorbelegung), Rivalenkarte, Turnierkarte,
  * varianten/Probekarte (nicht beendete Probepartie),
  * LetzteSpielstaerke, Kopfzeile, TourKnopf, Navigation, Speicher, i18n.
  */
@@ -26,6 +26,7 @@ import { TourKnopf } from "../../tour/TourKnopf";
 import { LetzteSpielstaerke } from "../komponenten/fortschritt/LetzteSpielstaerke";
 import { Kopfzeile } from "../komponenten/rahmen/Kopfzeile";
 import { Rivalenkarte } from "../komponenten/rivale/Rivalenkarte";
+import { TurnierkarteDesMonats } from "../komponenten/turnier/Turnierkarte";
 import { LaufendeKarte } from "../komponenten/spielstart/LaufendeKarte";
 import { PartieEinstellen } from "../komponenten/spielstart/PartieEinstellen";
 import { spielseite, SPIELSEITEN } from "../komponenten/spielstart/spielseiten";
@@ -163,6 +164,8 @@ function Startseite(p: { startFen?: string; abbildung?: string; vorbelegt: boole
       )}
       {/* Gamifizierung P8: der Rivale, wenn keine Partie läuft und aus der Grundstellung. */}
       {!spiel.laufend && ausGrund && <Rivalenkarte />}
+      {/* Monatsturnier (6.12.2026): Stand und nächste Partie, sobald der Leser angemeldet ist. */}
+      {ausGrund && <TurnierkarteDesMonats />}
       <LetzteSpielstaerke partien={spiel.partien} />
       <Spielkacheln sw={sw} />
       {/* Schach-Abenteuer (docs/spiel): Einstieg ins Spiel, nur aus der Grundstellung sinnvoll;

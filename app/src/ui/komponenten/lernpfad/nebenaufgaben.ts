@@ -42,6 +42,8 @@ export const ZUORDNUNG: Readonly<Record<string, number>> = {
   // Kapitel 4, Fallenkabinett: schnelle Matts; Rivalen auf dem eigenen Niveau.
   "abzeichen:kurzerProzess": 4,
   "abzeichen:rivalen3": 4,
+  // Monatsturnier: fünf Bots um die eigene Wertung schlagen, wie die Rivalen auf eigenem Niveau.
+  "abzeichen:turniersieg": 4,
   // Kapitel 5, Bauernstrukturen: Stufe 4–5 (1200–1500), erste Themen in Gold, vier Wochen dabei.
   "orden:bots-4-5-einmal": 5,
   "abzeichen:erstesGold": 5,

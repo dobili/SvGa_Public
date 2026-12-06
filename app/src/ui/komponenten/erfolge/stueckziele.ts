@@ -62,6 +62,7 @@ const ZIELE: Readonly<Record<string, Ziel>> = {
   "abzeichen:auftraege8": BUCH,
   "abzeichen:rivalen3": BUCH,
   "abzeichen:rivalen10": BUCH,
+  "abzeichen:turniersieg": { bildschirm: "spielen", seite: "turnier" },
   "abzeichen:dreiRekorde": PROFIL,
   "abzeichen:erstesGold": PROFIL,
   "abzeichen:fuenfSilber": PROFIL,

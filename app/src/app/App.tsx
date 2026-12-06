@@ -63,6 +63,7 @@ import { useTageswechsel } from "./tageswechsel";
 import { useUebungszeit } from "./uebungszeit";
 import { useBuchkuerzelNachtrag } from "../ui/komponenten/auswertung/useBuchkuerzelNachtrag";
 import { useAbweichungsNachtrag } from "../ui/komponenten/auswertung/useAbweichungsNachtrag";
+import { useTurnierAbgleich } from "../ui/komponenten/turnier/useTurnierAbgleich";
 import { zusatzansicht } from "./zusatzansichten";
 import { fassung, nurSpiel } from "../pwa/fassung";
 import { anfangsstapelDerFassung, useFassungHalten } from "./fassungsstapel";
@@ -321,6 +322,8 @@ function Hauptrahmen() {
   useBuchkuerzelNachtrag();
   // Eigene Eröffnungsabweichungen als Karten des Repertoire-Trainers (Funktion B, 5.12.2026).
   useAbweichungsNachtrag();
+  // Monatsturnier: Abbruch als Niederlage, Ehrung und Monatswechsel (6.12.2026).
+  useTurnierAbgleich();
   const vollbild = useVollbild();
   const blind = useBlindschach();
   // Spiel allein: auch über den Bildschirmen der Buch-App, die „Daten und Rechtliches“ öffnet

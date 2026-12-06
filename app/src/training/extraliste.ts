@@ -152,6 +152,8 @@ const TITEL: readonly Extra[] = [
   titel("zielstrebig", abzeichen("zehnZiele")),
   titel("rekordjaeger", abzeichen("dreiRekorde")),
   titel("botbezwinger", abzeichen("rivalen3")),
+  // Monatsturnier gegen Bots (6.12.2026): Platz 1 mit allen fünf Partien.
+  titel("turniersieger", abzeichen("turniersieg")),
   titel("ausdauernd", abzeichen("wochenziel12")),
   titel("rechner", abzeichen("alleTaktikGold")),
   titel("endspielkuenstler", gold(6, "endspiel")),

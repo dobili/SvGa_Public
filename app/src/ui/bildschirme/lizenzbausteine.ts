@@ -122,5 +122,7 @@ export const BAUSTEINE: readonly Lizenzbaustein[] = [
   { kennung: "abenteuerton" },
   // Gezeichneter Profilschmuck (Rahmen, Hintergründe, Anstecker, 4.12.2026): KI-Hinweis.
   { kennung: "profilschmuck" },
+  // Pixelporträts der Bots (6.12.2026), wie der Profilschmuck mit der Gemini-Schnittstelle gezeichnet.
+  { kennung: "botportraets" },
   { kennung: "badrap", text: PAKETTEXTE, pakete: ["@badrap/result"] },
 ];

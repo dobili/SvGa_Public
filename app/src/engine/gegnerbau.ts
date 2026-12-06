@@ -31,7 +31,11 @@ export interface Gegner {
   readonly kennung: string;
   readonly name: string;
   readonly beschreibung: Textschluessel;
-  /** Porträt (Datei in app/public/gegner/ ohne Endung); seit 0.2.117 eigenes Feld. */
+  /**
+   * Früheres Porträt aus dem Baukasten (Datei in app/public/gegner/ ohne Endung). Die App zeigt
+   * seit 6.12.2026 das Pixelporträt gegner/bots/<kennung>.png; dieses Bild bleibt die Vorlage
+   * des Bots im Schach-Abenteuer (pipeline/abenteuer/herausforderer.py).
+   */
   readonly portraet: string;
   readonly stufenJePhase: Readonly<Record<Phase, Stufennummer>>;
   /** Erlaubte Fehlerarten; null: alle, gewichtet nach `gewichte`. */

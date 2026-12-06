@@ -9176,3 +9176,21 @@ Zusammengelegt in Teil 1 (je Punkt: Nummer, Kurztitel, wohin):
 - N2464 zwei Tabs: aufgegangen in N2424.
 - N2465 Zahl der Partien bei der Sicherung: aufgegangen in N2424.
 - N2467 Datum nach Mitternacht: aufgegangen in N2424.
+
+## Pixelporträts der Bots mit Gesichtsausdruck (6.12.2026, Wunsch des Autors)
+
+- **Was:** Alle 84 vorgefertigten Bots zeigen in der App ein Pixelporträt (`app/public/gegner/bots/<kennung>.png`,
+  144 × 144 Pixel mit 128 × 128 Pixeln Bild und Luft über dem Kopf) statt des Baukasten-Bildes von DiceBear.
+- **Warum:** Der Autor wollte ansprechendere Porträts in einem eigenen Stil, wie die Bots von chess.com.
+  Die Bots haben im Schach-Abenteuer schon Pixelporträts (Herausforderer); App und Spiel zeigen jetzt dieselben
+  Menschen.
+- **Wie:** Vorlage ist das Rohbild des Herausforderers im privaten Repository
+  (`ki-roh/portraets_bots_02-12/bot-<kennung>_schritt1.png`). Gemini zeichnet es feiner nach (128er-Raster) und
+  gibt ihm einen Gesichtsausdruck nach dem Vorstellungstext des Bots (der Autor: „nicht so neutral, sondern ein
+  Blick, der etwas von der Persönlichkeit preisgibt“). Claude prüft jedes Bild, stellt es frei und tastet es
+  auf das Pixelraster ab. Die Porträtkacheln vergrößern mit scharfen Pixeln, die kleinen Gesichter der
+  Stufenzeilen bleiben weich.
+- **Bleibt:** Die DiceBear-Bilder der Bots (`app/public/gegner/<bild>.svg`, Feld `portraet` im Gegner) bleiben
+  liegen, weil `pipeline/abenteuer/herausforderer.py` sie als Vorlage der Herausforderer prüft.
+- **Nebenbei:** Die Überschrift der Vorstellung in der Sprechblase heißt „Kurz vorgestellt“ statt „So stellt er
+  sich vor“ (falsch bei Frauen, und die Texte stehen in der dritten Person).

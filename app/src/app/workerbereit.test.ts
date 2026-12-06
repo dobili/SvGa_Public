@@ -5,6 +5,7 @@
  */
 import { describe, expect, it } from "vitest";
 import {
+  neuLadenNachAktivierung,
   sofortNeuLaden,
   updateFaellig,
   warteAufAktivenWorker,
@@ -88,5 +89,25 @@ describe("Neuladen nach einem Update", () => {
 
   it("lädt einen unsichtbaren Tab gleich neu", () => {
     expect(sofortNeuLaden(false, "hidden")).toBe(true);
+  });
+});
+
+describe("Neuladen beim allerersten Besuch (N2971)", () => {
+  it("ungesteuert: lädt neu, sobald der wartende Worker aktiv ist, und meldet sich ab", () => {
+    const { worker, wechsle, hoerer } = falscherWorker("installed");
+    let geladen = 0;
+    expect(neuLadenNachAktivierung(false, worker, () => (geladen += 1))).toBe(true);
+    wechsle("activating");
+    expect(geladen).toBe(0);
+    wechsle("activated");
+    expect(geladen).toBe(1);
+    expect(hoerer.size).toBe(0);
+  });
+
+  it("gesteuert oder ohne wartenden Worker: nichts (das übernimmt vite-plugin-pwa)", () => {
+    const { worker, hoerer } = falscherWorker("installed");
+    expect(neuLadenNachAktivierung(true, worker, () => undefined)).toBe(false);
+    expect(neuLadenNachAktivierung(false, null, () => undefined)).toBe(false);
+    expect(hoerer.size).toBe(0);
   });
 });

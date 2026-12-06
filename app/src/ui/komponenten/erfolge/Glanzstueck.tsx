@@ -56,6 +56,16 @@ export function Glanzstueck({ stueck, datum }: { stueck: Erfolgsstueck; datum: s
 }
 
 /**
+ * Der Satz zum ersten Stück; beginnt die Bedingung schon mit dem Namen („Engine (Stufe 10): jeden
+ * Bot einmal besiegt“), steht der Name nur einmal (Selbstprüfung N2240).
+ */
+function erstesText(stueck: Erfolgsstueck): string {
+  return stueck.bedingung.startsWith(stueck.name)
+    ? t("profil.erfolge.erstesNurBedingung", { bedingung: stueck.bedingung })
+    : t("profil.erfolge.erstes", { name: stueck.name, bedingung: stueck.bedingung });
+}
+
+/**
  * Ohne verdientes Stück: ein Hinweis auf das nächste. Beispiel: „Dein erstes Stück wartet:
  * Erste Partie. Spiele eine Partie zu Ende.“ (sinngemäß). Ohne nächstes Stück ein allgemeiner Satz.
  */
@@ -63,11 +73,7 @@ export function ErstesStueck({ naechstes }: { naechstes: Erfolgsstueck | null })
   return (
     <div className="glanzstueck glanzstueck-leer" data-testid="erfolge-erstes">
       {naechstes && <Stueckbild stueck={naechstes} klasse="erfolg-klein" />}
-      <p>
-        {naechstes
-          ? t("profil.erfolge.erstes", { name: naechstes.name, bedingung: naechstes.bedingung })
-          : t("profil.erfolge.erstesAllgemein")}
-      </p>
+      <p>{naechstes ? erstesText(naechstes) : t("profil.erfolge.erstesAllgemein")}</p>
     </div>
   );
 }

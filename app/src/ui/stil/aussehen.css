@@ -178,13 +178,13 @@
 
 .titelband-bronze {
   border-color: #b87333;
-  background: color-mix(in srgb, #b87333 14%, transparent);
+  background: color-mix(in srgb, #b87333 14%, var(--flaeche));
   color: var(--text);
 }
 
 .titelband-silber {
   border-color: #9aa3b0;
-  background: color-mix(in srgb, #9aa3b0 16%, transparent);
+  background: color-mix(in srgb, #9aa3b0 16%, var(--flaeche));
   color: var(--text);
 }
 

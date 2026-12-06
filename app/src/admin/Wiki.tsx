@@ -11,6 +11,7 @@
  */
 import { useEffect, useState } from "react";
 import { Markdown } from "./Markdown";
+import { seitentitel } from "./markdown";
 import {
   ladeWikiliste,
   ladeWikiseite,
@@ -50,11 +51,11 @@ function Seite({ wiki, pfad, zurueck }: { wiki: Wikiname; pfad: string; zurueck:
         <p>{TEXTE.laden}</p>
       ) : (
         <>
-          <h2>{seite.titel}</h2>
+          <h2>{seitentitel(seite.titel)}</h2>
           <p className="admin-leise">
             {mit(TEXTE.wiki.stand, { quelle: seite.quelle, zeit: zeitText(seite.zeit) })}
           </p>
-          <Markdown text={seite.inhalt} />
+          <Markdown text={seite.inhalt} titel={seite.titel} />
         </>
       )}
     </article>
@@ -92,7 +93,7 @@ function Suche({ wiki, oeffne }: { wiki: Wikiname; oeffne: (pfad: string) => voi
           {treffer.map((t) => (
             <li key={t.pfad}>
               <button type="button" className="admin-wikilink" onClick={() => oeffne(t.pfad)}>
-                <strong>{t.titel}</strong>
+                <strong>{seitentitel(t.titel)}</strong>
                 <span className="admin-leise">{t.ausschnitt}</span>
               </button>
             </li>
@@ -173,7 +174,7 @@ function Liste({ wiki, oeffne }: { wiki: Wikiname; oeffne: (pfad: string) => voi
         {sichtbar.map((s) => (
           <li key={s.pfad}>
             <button type="button" className="admin-wikilink" onClick={() => oeffne(s.pfad)}>
-              {s.titel}
+              {seitentitel(s.titel)}
             </button>
           </li>
         ))}

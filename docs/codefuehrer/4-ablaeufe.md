@@ -114,7 +114,7 @@ der [Konzeptkarte](7-konzeptkarte.md) kannst du jede Datei anklicken und den Weg
 
 - Jede Änderung (Zug, Haken, Einstellung) geht über `speicher/speicher.ts` sofort in die
   Datenbank des Geräts. Der Aufbau der Daten hat eine Versionsnummer (`speicher/format.ts`,
-  heute 7); alte Stände werden beim Laden umgewandelt.
+  heute 12); alte Stände werden beim Laden umgewandelt.
 - `speicher/sicherung.ts` packt alles in eine Datei zum Sichern und spielt sie wieder ein.
 - `sw.ts` hält alle Dateien der App bereit, damit sie ohne Netz startet; Englisch lädt erst, wenn
   man es wählt (`sw/sprachpakete.ts`), das Maia-Paket nur auf Wunsch (`app/maiapaket.ts`).
@@ -129,7 +129,7 @@ der [Konzeptkarte](7-konzeptkarte.md) kannst du jede Datei anklicken und den Weg
 - Neu gespeichert werden nur wenige Felder (`speicher/gamifizierung.ts`): das Tagesprotokoll
   (`speicher/aktivitaet.ts`, je Tag was du getan hast), das Antwortprotokoll je Thema, Rekorde,
   Duelle, Wochenziel und Aufträge, Übungsplan, eigene Ziele, Fundstücke und das Datum, an dem ein
-  Stück zuerst gefeiert wurde (`speicher/verdient.ts`). Seitdem hat das Datenformat die Version 7.
+  Stück zuerst gefeiert wurde (`speicher/verdient.ts`). Diese Felder kamen mit Version 7 des Datenformats.
 - Aus dem Tagesprotokoll rechnen Wochenziel (`training/wochenziel.ts`), Wochenaufträge
   (`training/wochenauftraege.ts`) und Monatsrückblick (`training/rueckblickinhalt.ts`); aus dem
   Antwortprotokoll die Meisterschaft (`training/meisterschaft.ts`).

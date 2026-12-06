@@ -84,3 +84,26 @@ export function sofortNeuLaden(
 ): boolean {
   return selbstAktualisiert || sichtbarkeit === "hidden";
 }
+
+/**
+ * Lädt nach dem Tippen auf „Jetzt aktualisieren“ selbst neu, wenn die Seite noch von keinem
+ * Service Worker gesteuert wird (allererster Besuch): Dann kommt das Ereignis „controlling“ nie,
+ * und vite-plugin-pwa lüde nicht neu; der Hinweis bliebe stehen (Selbstprüfung N2971, 6.12.2026).
+ * Eingaben: gesteuert (navigator.serviceWorker.controller vorhanden), der wartende Worker der
+ * Registrierung, die Funktion zum Neuladen. Ausgabe: true, wenn auf die Aktivierung gewartet wird.
+ * Beispiel: erster Besuch, wartender Worker → bei „activated“ neu laden; gesteuert → nichts tun.
+ */
+export function neuLadenNachAktivierung(
+  gesteuert: boolean,
+  wartend: ServiceWorker | null,
+  neuLaden: () => void,
+): boolean {
+  if (gesteuert || !wartend) return false;
+  const beiWechsel = () => {
+    if (wartend.state !== "activated") return;
+    wartend.removeEventListener("statechange", beiWechsel);
+    neuLaden();
+  };
+  wartend.addEventListener("statechange", beiWechsel);
+  return true;
+}

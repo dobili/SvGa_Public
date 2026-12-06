@@ -15,7 +15,7 @@
 import { UEBUNGEN_JE_KAPITEL } from "../daten/uebungsliste-daten";
 import { gegnerSortiert, gegnername } from "../engine/gegner";
 import { WERTUNGSTEMPI, type Wertungstempo } from "../spiel/elomodell";
-import type { Textschluessel } from "../i18n/sprache";
+import { t, type Textschluessel } from "../i18n/sprache";
 import type { Anteil } from "../speicher/fortschritt";
 import {
   BOTBUENDEL,
@@ -62,10 +62,16 @@ function geordnet(bots: readonly string[]): string[] {
   return [...bots].sort((a, b) => rang(a) - rang(b));
 }
 
-/** „Kiki, Ben, Mira“ (höchstens drei, dann „…“). */
+/**
+ * „Kiki, Ben, Mira“ (höchstens drei, dann „Kiki, Ben, Mira und weitere“).
+ * Ohne „…“: Die Sätze ziel.ring.* enden mit einem Punkt, „Erik ….“ war ein Befund
+ * (Selbstprüfung N2190, 6.12.2026).
+ */
 export function namensliste(bots: readonly string[]): string {
   const namen = bots.slice(0, HOECHSTENS_NAMEN).map((b) => gegnername(b, null) ?? b);
-  return bots.length > HOECHSTENS_NAMEN ? `${namen.join(", ")} …` : namen.join(", ");
+  return bots.length > HOECHSTENS_NAMEN
+    ? t("ziel.namenUndWeitere", { namen: namen.join(", ") })
+    : namen.join(", ");
 }
 
 /** Ring „jeder Bot des Bündels einmal“ (auch die Engine, Stufe 10). */
@@ -129,7 +135,7 @@ function alleZeitartenring(buendel: Botbuendel, kontext: Zielkontext): Ringstand
       text: {
         schluessel: "ziel.ring.alle",
         werte: { n: naechste?.fehlen.length ?? 0, namen: namensliste(naechste?.fehlen ?? []) },
-        namen: { zeitart: `ziel.zeitart.${naechste?.tempo ?? "rapid"}` },
+        namen: { zeitart: `ziel.zeitartIm.${naechste?.tempo ?? "rapid"}` },
         unter: { orden },
       },
       knopf: "ziel.knopf.spielen",

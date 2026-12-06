@@ -107,6 +107,9 @@ function Kleinbrett({ fen, sprung, gedreht, titel, beiNochmal }: Kleinbretteinga
     />
   );
   if (!beiNochmal) return <div className="zeitleiste-brett">{brett}</div>;
+  // Unter dem Brett steht „Nochmal“ als Wort (Selbstprüfung N2920, 6.12.2026): Das Zeichen in
+  // der Ecke allein entdeckte man am Handy kaum. Unter dem Brett, nicht als eigene Zeile, damit
+  // die Reihe bei 320 px nicht höher wird.
   return (
     <button
       type="button"
@@ -116,9 +119,14 @@ function Kleinbrett({ fen, sprung, gedreht, titel, beiNochmal }: Kleinbretteinga
       data-testid="nochmal-knopf"
       onClick={beiNochmal}
     >
-      {brett}
-      <span className="zeitleiste-nochmal-zeichen" aria-hidden="true">
-        <RotateCcw size={SYMBOLGROESSE} strokeWidth={2.5} />
+      <span className="zeitleiste-nochmal-bild">
+        {brett}
+        <span className="zeitleiste-nochmal-zeichen" aria-hidden="true">
+          <RotateCcw size={SYMBOLGROESSE} strokeWidth={2.5} />
+        </span>
+      </span>
+      <span className="zeitleiste-nochmal-wort" aria-hidden="true">
+        {t("nochmal.kurz")}
       </span>
     </button>
   );
@@ -170,6 +178,10 @@ function Momentkarte({
   const findeUeben = warum !== null && finde !== null && !gleichesUeben(warum, finde);
   const sprung = bild.sprung;
   const fen = sprung ? (stellungen(grund.eintrag.partie)[sprung.stelle] ?? "") : "";
+  const nochmal =
+    beiNochmal && bild.brett && sprung && nochmalaufgabe(grund.eintrag, moment)
+      ? () => beiNochmal(moment, bild.titel)
+      : null;
   return (
     <li
       className={`zeitleiste-moment linie-${farbe}`}
@@ -191,11 +203,7 @@ function Momentkarte({
             sprung={sprung}
             gedreht={gedreht}
             titel={bild.titel}
-            beiNochmal={
-              beiNochmal && nochmalaufgabe(grund.eintrag, moment)
-                ? () => beiNochmal(moment, bild.titel)
-                : null
-            }
+            beiNochmal={nochmal}
           />
         )}
       </div>

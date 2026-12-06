@@ -9,8 +9,8 @@
  * wird, und läuft bei der Rückkehr weiter; zieht die Engine im Hintergrund, bleibt die Uhr
  * nach ihrem Zug stehen. Den angehaltenen Uhrstand sichert sie zusätzlich sofort im
  * Gerätespeicher, weil ein Neuladen das Schreiben in IndexedDB abbricht (uhrNotsicherung.ts, N180).
- * Seit Paket 9 verlässt ein eigener Bot seine feste Eröffnung je Buchzug mit seiner Abweichung
- * (spiel/boteroeffnung.ts).
+ * Seit Paket 9 verlässt ein eigener Bot seine feste Eröffnung mit seiner Abweichung, seit N1083
+ * (6.12.2026) einmal je Partie ausgelost (spiel/boteroeffnung.ts).
  * Abhängigkeiten: spiel/, speicher/, engine/, daten/laden.ts, schach/eroeffnungsindex.ts.
  */
 import { brauchtVariantenbot, hatEigenenAblauf, variantenBotzug } from "./variantenbotzug";
@@ -42,7 +42,13 @@ import {
   type Partie,
 } from "../../../spiel/partie";
 import { findePartie } from "../../../speicher/partien";
-import { abweichungDerPartie, mitAbweichung } from "../../../spiel/boteroeffnung";
+import {
+  abweichungDerPartie,
+  abweichungsZug,
+  mitAbweichung,
+  zufallDerPartie,
+  zugnummerDerStellung,
+} from "../../../spiel/boteroeffnung";
 import { useSpeicher } from "../../../speicher/speicher";
 import { useDaten } from "../bausteine/useDaten";
 import { ladeEroeffnungsindex } from "../bausteine/useEroeffnungsindex";
@@ -180,12 +186,14 @@ function useEngineZug(partie: Partie | null, fen: string, amZugEngine: boolean) 
   const id = partie?.id ?? "";
   const eroeffnung = partie?.einstellung.eroeffnung ?? null;
   const abweichung = useAbweichung(partie);
+  // Paket 9, seit N1083 je Partie: einmal auslosen, ob und ab welchem Zug der eigene Bot seine
+  // feste Eröffnung verlässt (fest nach der Kennung der Partie, auch nach einem Neuladen).
+  const abZug = useMemo(() => abweichungsZug(abweichung, zufallDerPartie(id)), [id, abweichung]);
   useEffect(() => {
     if (!amZugEngine || !buch.bereit) return;
     let aktiv = true;
     const laeuft = () => aktiv;
-    // Paket 9: Je Buchzug verlässt ein eigener Bot seine feste Eröffnung mit der Abweichung.
-    const wirksam = mitAbweichung(eroeffnung, abweichung, Math.random);
+    const wirksam = mitAbweichung(eroeffnung, zugnummerDerStellung(fen), abZug);
     const buchzuege = buchzuegeFuer(buch, fen, wirksam);
     nachDerAnimation()
       .then(() => {
@@ -222,7 +230,7 @@ function useEngineZug(partie: Partie | null, fen: string, amZugEngine: boolean) 
     return () => {
       aktiv = false;
     };
-  }, [id, fen, amZugEngine, buch, eroeffnung, abweichung, versuch]);
+  }, [id, fen, amZugEngine, buch, eroeffnung, abZug, versuch]);
   return fehler;
 }
 

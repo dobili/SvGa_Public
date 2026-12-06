@@ -1,6 +1,6 @@
 /**
  * Oberflächentest der eigenen Ziele (Gamifizierung P13): Mit vorbereitetem `besiegt` (Lotte in
- * Blitz besiegt) schlägt die Wochenkarte „Besiege Lotte in Schnellschach.“ vor; das Ziel lässt sich
+ * Blitz besiegt) schlägt die Wochenkarte „Besiege Lotte im Schnellschach.“ vor; das Ziel lässt sich
  * anheften und lösen, „Spielen“ öffnet den Spielstart, und mit dem Sieg in Schnellschach feiert
  * die Karte das Ziel und das Profil zeigt es unter „Erreichte Ziele“.
  */
@@ -62,13 +62,16 @@ test("Eigene Ziele: Vorschlag anheften, lösen, Spielen, erreicht mit Feier und 
   const ziele = page.getByTestId("ziele");
   const vorschlag = ziele
     .getByTestId("ziel-vorschlag")
-    .filter({ hasText: "Besiege Lotte in Schnellschach." });
+    .filter({ hasText: "Besiege Lotte im Schnellschach." });
   await expect(vorschlag).toBeVisible();
-  await expect(ziele.getByTestId("ziel-vorschlag")).toHaveCount(5);
+  // Nur begonnene Orden (N2190): Tom (Stufe 1–3), Lotte im Schnellschach und der Orden „Stufe
+  // 1–3: jeder Bot einmal“; keiner der Stufe 4–5 oder höher.
+  await expect(ziele.getByTestId("ziel-vorschlag")).toHaveCount(3);
+  await expect(ziele.getByTestId("ziel-vorschlag").filter({ hasText: "4–5" })).toHaveCount(0);
 
   await vorschlag.getByRole("button", { name: "Anheften" }).click();
   const angeheftet = ziele.getByTestId("ziel-angeheftet");
-  await expect(angeheftet).toHaveText(/Besiege Lotte in Schnellschach\./);
+  await expect(angeheftet).toHaveText(/Besiege Lotte im Schnellschach\./);
   await expect(ziele.getByTestId("ziel-wahl")).toHaveCount(0);
   await page.setViewportSize({ width: 400, height: 900 });
   await ziele.screenshot({ path: "test-results/bilder/ziele.png" });
@@ -88,7 +91,7 @@ test("Eigene Ziele: Vorschlag anheften, lösen, Spielen, erreicht mit Feier und 
   await expect(wahl.getByText("Das hast du schon geschafft.", { exact: false })).toBeVisible();
   await zeitart.getByRole("radio", { name: "Schnellschach" }).click();
   await wahl.getByRole("button", { name: "Anheften" }).click();
-  await expect(angeheftet).toHaveText(/Besiege Lotte in Schnellschach\./);
+  await expect(angeheftet).toHaveText(/Besiege Lotte im Schnellschach\./);
 
   // „Spielen“ öffnet den Spielstart mit Lotte.
   await angeheftet.getByRole("button", { name: "Spielen" }).click();
@@ -104,11 +107,11 @@ test("Eigene Ziele: Vorschlag anheften, lösen, Spielen, erreicht mit Feier und 
   await spieleEin(page, { blitz: ["lotte"], rapid: ["lotte"], classical: [] });
   await oeffneReiter(page, "ziele");
   await expect(ziele.getByTestId("ziel-feier")).toHaveText(
-    "Ziel erreicht: Lotte in Schnellschach besiegt!",
+    "Ziel erreicht: Lotte im Schnellschach besiegt!",
   );
   await expect(angeheftet).toHaveCount(0);
   await oeffneProfil(page);
   const karte = page.getByTestId("profilkarte-ziele");
   await expect(karte.getByText("1 eigenes Ziel erreicht.")).toBeVisible();
-  await expect(karte.getByText(/Lotte in Schnellschach besiegt/)).toBeVisible();
+  await expect(karte.getByText(/Lotte im Schnellschach besiegt/)).toBeVisible();
 });

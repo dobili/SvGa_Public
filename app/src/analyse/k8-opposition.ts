@@ -15,7 +15,7 @@ import {
   type Oppositionspruefung,
   type Stattzug,
 } from "../schach/ergebnispruefung";
-import { t } from "../i18n/sprache";
+import { t, tZahl } from "../i18n/sprache";
 import { feldname, gegner, type Stellung } from "../schach/stellung";
 import { aufzaehlung, farbname, zugtext } from "./texte";
 import type { Befund, Markierung, Werkzeug, Werkzeugergebnis } from "./werkzeug";
@@ -23,9 +23,13 @@ import type { Befund, Markierung, Werkzeug, Werkzeugergebnis } from "./werkzeug"
 /** Fernopposition mit fünf Feldern dazwischen (C2.14: nur mit Zusatz genannt). */
 const FUENF_FELDER = 5;
 
-/** Beschreibt eine Oppositionslage in einem Satz, etwa für Regel 2 in k8-regeln. */
+/**
+ * Beschreibt eine Oppositionslage in einem Satz, etwa für Regel 2 in k8-regeln. Mit einem Feld
+ * dazwischen die Eins-Fassung („ein Feld dazwischen“ statt „1 Feld(er)“, Selbstprüfung N2968).
+ * Beispiel: Abb. 8.34 (Kf4, Kd6) → „Diagonalopposition: ein Feld dazwischen (e5)“.
+ */
 export function lagetext(lage: Opposition): string {
-  return t(`opposition.lage.${lage.art}`, {
+  return tZahl(`opposition.lage.${lage.art}`, lage.zwischen.length, {
     richtung: t(`opposition.richtung.${lage.richtung}`),
     zwischen: aufzaehlung(lage.zwischen.map(feldname)),
     anzahl: lage.zwischen.length,

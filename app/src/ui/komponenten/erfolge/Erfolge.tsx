@@ -14,6 +14,7 @@ import { t } from "../../../i18n/sprache";
 import "../../stil/erfolge.css";
 import { Titelsymbol } from "../bausteine/Titelsymbol";
 import { AlsNaechstes } from "./AlsNaechstes";
+import { erfolgskopf } from "./erfolgsstuecke";
 import { ErstesStueck, Glanzstueck } from "./Glanzstueck";
 import { Regal } from "./Regal";
 import { useErfolge } from "./useErfolge";
@@ -33,11 +34,10 @@ export function Erfolge() {
           {t("fortschritt.anteil", { erreicht: stand.verdient, gesamt: stand.gesamt })}
         </span>
       </div>
-      {stand.zuletzt ? (
-        <Glanzstueck stueck={stand.zuletzt.stueck} datum={stand.zuletzt.datum} />
-      ) : (
-        <ErstesStueck naechstes={stand.naechste[0] ?? null} />
-      )}
+      {/* Verdiente Stücke ohne Datum (Probe, ältere Stände) zeigen weder Glanzstück noch „Dein
+          erstes Stück wartet“; das widersprach „30 von 48“ (Selbstprüfung N2240, 6.12.2026). */}
+      {stand.zuletzt && <Glanzstueck stueck={stand.zuletzt.stueck} datum={stand.zuletzt.datum} />}
+      {erfolgskopf(stand) === "erstes" && <ErstesStueck naechstes={stand.naechste[0] ?? null} />}
       <AlsNaechstes stuecke={stand.naechste} />
       {stand.regale.map(({ regal, stuecke }) => (
         <Regal key={regal.kennung} regal={regal} stuecke={stuecke} />

@@ -17,13 +17,15 @@ export type Inline =
 export type Block =
   | { readonly art: "ueberschrift"; readonly ebene: number; readonly text: string }
   | { readonly art: "absatz"; readonly text: string }
-  | { readonly art: "liste"; readonly punkte: readonly string[] }
+  | { readonly art: "liste"; readonly geordnet: boolean; readonly punkte: readonly string[] }
   | { readonly art: "code"; readonly text: string }
   | { readonly art: "tabelle"; readonly zeilen: readonly (readonly string[])[] }
   | { readonly art: "zitat"; readonly text: string };
 
 const UEBERSCHRIFT = /^(#{1,6})\s+(.*)$/;
 const LISTENPUNKT = /^\s*(?:[-*]|\d+\.)\s+(.*)$/;
+/** Ein nummerierter Punkt („1. …“): Die Liste wird geordnet gezeigt (Selbstprüfung N1040). */
+const NUMMERNPUNKT = /^\s*\d+\.\s/;
 const TABELLENTRENNER = /^\s*\|?\s*:?-{3,}/;
 
 /** Zeilen einer Tabelle in Zellen; die Trennzeile („|---|---|“) fällt weg. */
@@ -108,7 +110,7 @@ function liste(zeilen: readonly string[], i: number, aus: Block[]): number {
     }
     j++;
   }
-  aus.push({ art: "liste", punkte });
+  aus.push({ art: "liste", geordnet: NUMMERNPUNKT.test(zeilen[i] ?? ""), punkte });
   return j;
 }
 
@@ -139,4 +141,27 @@ export function inline(text: string): Inline[] {
   }
   if (rest < text.length) aus.push({ art: "text", text: text.slice(rest) });
   return aus;
+}
+
+/**
+ * Ein Seitentitel ohne Markdown-Zeichen: Code im Titel steht ohne Backticks (Selbstprüfung N1040:
+ * „Die Ordner der App (`app/src/`)“ zeigte die Backticks roh).
+ * Beispiel: "Die Ordner der App (`app/src/`)" → "Die Ordner der App (app/src/)".
+ */
+export function seitentitel(titel: string): string {
+  return titel.replaceAll("`", "").trim();
+}
+
+/**
+ * Die Blöcke einer Seite ohne die erste Überschrift, wenn sie den Seitentitel wiederholt (die Seite
+ * zeigt ihn schon als h2). Beispiel: Titel „Zahlen“, Text "# Zahlen\n\nText" → nur der Absatz.
+ */
+export function seitenbloecke(markdown: string, titel: string | null): Block[] {
+  const alle = bloecke(markdown);
+  const erste = alle[0];
+  const doppelt =
+    titel !== null &&
+    erste?.art === "ueberschrift" &&
+    seitentitel(erste.text) === seitentitel(titel);
+  return doppelt ? alle.slice(1) : alle;
 }

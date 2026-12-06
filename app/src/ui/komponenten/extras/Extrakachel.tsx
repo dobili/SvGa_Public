@@ -81,7 +81,7 @@ export function Extrakachel({
     <li>
       <button
         type="button"
-        className={`extrakachel extrakachel-${zustand}`}
+        className={`extrakachel extrakachel-${zustand} extrakachel-art-${extra.art}`}
         aria-pressed={zustand === "angelegt"}
         aria-disabled={gesperrt || undefined}
         aria-label={label}

@@ -42,6 +42,12 @@ describe("k8-opposition", () => {
     expect(zuege("8.24")[0]).toBe("Kd3 nimmt die Diagonalopposition (e4 dazwischen)");
   });
 
+  it("Abb. 8.34: Diagonalopposition mit einem Feld in der Einzahl (N2968)", () => {
+    expect(opposition(stellungVon("8.34")).befunde[0]?.zeilen[0]).toBe(
+      "Diagonalopposition: ein Feld dazwischen (e5)",
+    );
+  });
+
   it("Abb. 8.28 (Schwarz am Zug): 1... Kd5 nimmt die Opposition", () => {
     expect(zuege("8.28")[0]).toMatch(/^Kd5 nimmt die direkte Opposition/);
   });

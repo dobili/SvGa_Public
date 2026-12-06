@@ -52,18 +52,23 @@ export function lexikonseiten(eintraege: readonly Glossareintrag[]): readonly Le
 /** Fundstelle am Ende einer Definition: „(Kapitel 2 und 6; Abschnitt 2.6 …)“, auch englisch. */
 const FUNDSTELLE_AM_ENDE = /\s*\((?:Kapitel|Kap\.|Chapters?|Ch\.)[^()]*\)\s*\.?\s*$/;
 
+/** Nur Verweise ohne eigene Definition: „→ Fallencheck.“, „→ Abtausch, → Tauschfrage.“ */
+const REINER_VERWEIS = /^→[^,.:;()]+(?:,\s*→[^,.:;()]+)*\.?$/;
+
 /**
  * Die Definition als schlichter Fließtext ohne Fundstelle am Ende und ohne Verweispfeile.
  * Beispiel: „Beide Seiten rochieren … eine Linie öffnet (Kapitel 2 und 6; Abschnitt 2.6 …).“
  * → „Beide Seiten rochieren … eine Linie öffnet.“
- * Sonderfall: Ohne Fundstelle bleibt der Text, wie er ist.
+ * Sonderfälle: Ohne Fundstelle bleibt der Text, wie er ist. Ein reiner Verweis („→ Fallencheck.“,
+ * „→ Abtausch, → Tauschfrage.“) behält seinen Pfeil wie im Lexikon; sonst läse sich der
+ * Zielbegriff wie die Definition (Selbstprüfung N2290, 6.12.2026).
  */
 export function lexikontext(eintrag: Glossareintrag): string {
-  const text = eintrag.text
+  const roh = eintrag.text
     .map((teil) => teil.text)
     .join("")
-    .replace(/→\s*/g, "")
     .trim();
+  const text = REINER_VERWEIS.test(roh) ? roh : roh.replace(/→\s*/g, "").trim();
   const ohne = text.replace(FUNDSTELLE_AM_ENDE, "");
   if (ohne === text) return text;
   return /[.!?]$/.test(ohne) ? ohne : `${ohne}.`;

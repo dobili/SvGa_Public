@@ -42,10 +42,12 @@ function textOderAllgemein(schluessel: string): string {
 
 /**
  * Text einer Bedingung der Meisterschaft (P3). Beispiel: 5 Taktikmotive in Gold →
- * „5 Themen im Taktiktrainer in Gold“; ohne Präfix „3 Themen in Gold“.
+ * „5 Themen in Gold: Taktiktrainer“; ohne Präfix „3 Themen in Gold“. Die Stufe steht im Satz
+ * (englisch klein: „in gold“); „1 Thema im Falle oder Köder in Gold“ las sich schief
+ * (Selbstprüfung N2950, 6.12.2026).
  */
 function meisterschaftstext(b: Extract<Bedingung, { art: "meisterschaft" }>): string {
-  const stufe = t(`themen.stufe.${b.stufe}`);
+  const stufe = t(`themen.stufeImSatz.${b.stufe}`);
   const trainer = b.praefix ? trainerZumThema(b.praefix) : null;
   return trainer
     ? tZahl("themen.bedingung.extraTrainer", b.anzahl, {

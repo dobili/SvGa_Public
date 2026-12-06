@@ -98,4 +98,17 @@ describe("Bedingte Schritte der Startwahl (0.3.43)", () => {
     };
     expect(schrittart(schritt, () => true)).toBe("ueberspringen");
   });
+
+  it("zeigt genau einen der beiden Sätze zur Leiste, mit oder ohne Abenteuer (N2370)", () => {
+    const schritt = (nurWenn: "mitAbenteuer" | "ohneAbenteuer"): Tourschritt => ({
+      ziel: "leiste-training",
+      ersatzMitte: false,
+      text: "starttour.leiste",
+      nurWenn,
+    });
+    const gezeigt = [schritt("mitAbenteuer"), schritt("ohneAbenteuer")].filter(
+      (s) => schrittart(s, () => true) !== "ueberspringen",
+    );
+    expect(gezeigt).toHaveLength(1);
+  });
 });

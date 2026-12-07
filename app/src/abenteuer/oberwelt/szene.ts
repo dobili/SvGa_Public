@@ -284,20 +284,20 @@ export class Oberweltszene extends Phaser.Scene {
   fuehrungszugang(): Fuehrungszugang | null {
     const held = this.held;
     if (!held) return null;
-    const blicke = (b: Richtung) => ((this.blick = b), this.zeigeHeld(null));
-    const setzeFuehrung = (f: Heldfuehrung | null) => (this.fuehrung = f);
     return {
       szene: this,
       held,
       kachel: KACHEL,
       frei: this.sperren.kachel,
       weg: this.sperren.stand,
+      zelle: this.sperren.zelle,
+      statisten: () => this.belebungsschicht?.sperren() ?? [],
       tiefen: this.tiefen,
       ausloeser: this.ausloeser,
       uebergaenge: this.daten.uebergaenge ?? [],
       moebel: this.daten.moebel ?? [],
-      setzeFuehrung,
-      blicke,
+      setzeFuehrung: (f: Heldfuehrung | null) => (this.fuehrung = f),
+      blicke: (b: Richtung) => ((this.blick = b), this.zeigeHeld(null)),
     };
   }
 
@@ -310,17 +310,18 @@ export class Oberweltszene extends Phaser.Scene {
     // Der Held kommt mit Blick vom Durchgang weg an; die Gegenrichtung führte zurück hinein.
     const zurueck = gewuenscht?.blick === gegenrichtung(this.daten.start.richtung);
     this.pause = pausenschritt(this.pause, delta, gewuenscht !== null, zurueck);
-    const gefuehrt = this.fuehrung?.richtung(this.held, delta); // undefined: keine Führung
-    const frei = this.laufen && this.pause === 0 ? gewuenscht : null;
-    const zug = gefuehrt === undefined ? frei : gefuehrt && { richtung: gefuehrt, blick: gefuehrt };
+    const tempo = TEMPO * (this.daten.tempofaktor ?? 1) * this.gangart.faktor();
+    const gefuehrt = this.fuehrung?.schritt(this.held, tempo, delta); // ohne Laufhilfe
+    const zug = gefuehrt ?? (gefuehrt === null || !this.laufen || this.pause ? null : gewuenscht);
     this.geht = zug !== null;
-    (this.held.body as Phaser.Physics.Arcade.Body).setVelocity(0, 0);
+    const koerper = this.held.body as Phaser.Physics.Arcade.Body;
+    koerper.setVelocity(0, 0);
     this.zeigeHeld(zug);
     if (zug) {
       this.blick = zug.blick;
-      const tempo = TEMPO * (this.daten.tempofaktor ?? 1) * this.gangart.faktor();
       const { zelle, stand } = this.sperren;
-      bewegeHeld(this.held, zug.richtung, tempo, delta, KACHEL, zelle, stand.punkt);
+      if (gefuehrt) koerper.setVelocity(gefuehrt.vx, gefuehrt.vy);
+      else bewegeHeld(this.held, zug.richtung, tempo, delta, KACHEL, zelle, stand.punkt);
     }
     const umriss = sichtbarImSprite(this.held); // liegend: Führung, sonst sichtbarer Held
     if (!this.held.getData(LIEGT)) setzeHeldtiefe(this.held, this.tiefen, KACHEL, umriss);

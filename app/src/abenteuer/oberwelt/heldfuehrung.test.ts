@@ -1,20 +1,17 @@
 /**
- * Tests der Heldenführung (fuehrungsschicht.ts, Heldfuehrung): Ein geführter Weg endet auch dann,
- * wenn der Held sich bewegt, aber nicht ankommt.
+ * Tests der Heldenführung (heldfuehrung.ts): Blick bleibt beim Versatz quer, kein Pendeln um einen
+ * Punkt bei langsamen Bildern, Neuplanung statt Sprung, und ein Ende auch dann, wenn der Held sich
+ * bewegt, aber nicht ankommt.
  *
- * Warum: Im Spieler-Durchlauf (3.12.2026) hing der Dialog am Steg von Cedar Creek („Mrs. Okafor
- * geht mit der Thermoskanne voraus …“, `#gehe:held>34,20`) minutenlang: Der Held zitterte vor dem
- * Ziel, und die Führung zählte nur echten Stillstand als festgefahren.
+ * Warum: Spieler-Durchlauf 3.12.2026 (Dialog hing am Steg von Cedar Creek, Held zitterte vor dem
+ * Ziel) und Befund des Autors 7.12.2026 (Blick flackert links/rechts, Held hängt; Spieltest P7).
  */
 import { describe, expect, it, vi } from "vitest";
+import { Heldfuehrung } from "./heldfuehrung";
+import type { Wegpunkt } from "./wegpunkte";
 
-// Die Führung braucht nur Position und setPosition des Helden; Phaser selbst wird nicht geladen.
-vi.mock("phaser", () => ({ default: {} }));
-
-const { Heldfuehrung } = await import("./fuehrungsschicht");
-
-const KACHEL = 16;
-/** Ein Bild bei 60 Bildern je Sekunde (ms). */
+/** Tempo des Helden (szene.ts, TEMPO) und ein Bild bei 60 Bildern je Sekunde (ms). */
+const TEMPO = 56;
 const BILD_MS = 16;
 
 /** Ein Held, der sich nur über setPosition und von außen bewegt. */
@@ -31,30 +28,82 @@ function held(x: number, y: number) {
   return h;
 }
 
+/** Bewegt den Helden ein Bild lang mit der Geschwindigkeit der Führung (ohne Physik). */
+function laufe(f: Heldfuehrung, h: ReturnType<typeof held>, ms = BILD_MS) {
+  const s = f.schritt(h, TEMPO, ms);
+  if (s) h.setPosition(h.x + (s.vx * ms) / 1000, h.y + (s.vy * ms) / 1000);
+  return s;
+}
+
 describe("Heldfuehrung", () => {
-  it("rückt weiter, wenn der Held vor dem Feld hin und her pendelt", () => {
+  it("behält den Blick des Kachelschritts beim Versatz quer (Bahnwechsel auf dem Steg)", () => {
+    const punkte: Wegpunkt[] = [
+      { x: 24, y: 8, blick: "rechts" },
+      { x: 24, y: 4, blick: "rechts" },
+      { x: 40, y: 4, blick: "rechts" },
+    ];
     const fertig = vi.fn();
-    const f = new Heldfuehrung([{ x: 2, y: 0 }], KACHEL, fertig);
-    // Ziel ist die Mitte von (2, 0): x = 40. Der Held pendelt zwischen 34 und 30, kommt nie näher.
+    const f = new Heldfuehrung(punkte, { x: 2, y: 0 }, fertig);
+    const h = held(8, 8);
+    const blicke = new Set<string>();
+    for (let i = 0; i < 200 && !fertig.mock.calls.length; i++) {
+      const s = laufe(f, h);
+      if (s) blicke.add(s.blick);
+    }
+    expect(fertig).toHaveBeenCalled();
+    expect([...blicke]).toEqual(["rechts"]);
+    expect(h).toMatchObject({ x: 40, y: 4 });
+  });
+
+  it("pendelt bei langen Bildern nicht um den Punkt (Bild von 80 ms, 4,5 Pixel je Bild)", () => {
+    const fertig = vi.fn();
+    const f = new Heldfuehrung([{ x: 40, y: 8, blick: "rechts" }], { x: 2, y: 0 }, fertig);
+    const h = held(8, 8);
+    const richtungen: number[] = [];
+    for (let i = 0; i < 40 && !fertig.mock.calls.length; i++) {
+      const s = laufe(f, h, 80);
+      if (s) richtungen.push(Math.sign(s.vx));
+    }
+    expect(fertig).toHaveBeenCalled();
+    expect(richtungen.every((r) => r >= 0)).toBe(true);
+  });
+
+  it("plant neu, wenn der Held feststeckt, statt ihn durchs Hindernis zu setzen", () => {
+    const fertig = vi.fn();
+    const umweg: Wegpunkt[] = [
+      { x: 8, y: 24, blick: "unten" },
+      { x: 40, y: 24, blick: "rechts" },
+    ];
+    const neuPlanen = vi.fn(() => umweg);
+    const f = new Heldfuehrung(
+      [{ x: 40, y: 8, blick: "rechts" }],
+      { x: 2, y: 1 },
+      fertig,
+      neuPlanen,
+    );
+    const h = held(8, 8);
+    // Ein Statist steht im Weg: Der Held bleibt stehen, solange er nach rechts will.
+    for (let i = 0; i < 300 && !fertig.mock.calls.length; i++) {
+      const s = f.schritt(h, TEMPO, BILD_MS);
+      if (s && s.vx === 0) h.setPosition(h.x, h.y + (s.vy * BILD_MS) / 1000);
+      else if (s && neuPlanen.mock.calls.length) h.setPosition(h.x + (s.vx * BILD_MS) / 1000, h.y);
+    }
+    expect(neuPlanen).toHaveBeenCalledTimes(1);
+    expect(fertig).toHaveBeenCalled();
+    expect(h).toMatchObject({ x: 40, y: 24 });
+  });
+
+  it("rückt weiter, wenn der Held vor dem Punkt hin und her pendelt und keine Planung hilft", () => {
+    const fertig = vi.fn();
+    const f = new Heldfuehrung([{ x: 40, y: 8, blick: "rechts" }], { x: 2, y: 0 }, fertig);
     const h = held(30, 8);
     let schritte = 0;
     while (!fertig.mock.calls.length && schritte < 200) {
-      f.richtung(h as never, BILD_MS);
+      f.schritt(h, TEMPO, BILD_MS);
       h.x = h.x === 30 ? 34 : 30;
       schritte += 1;
     }
     expect(fertig).toHaveBeenCalled();
     expect(schritte).toBeLessThan(100);
-  });
-
-  it("lässt einen Helden laufen, der näherkommt", () => {
-    const fertig = vi.fn();
-    const f = new Heldfuehrung([{ x: 3, y: 0 }], KACHEL, fertig);
-    const h = held(8, 8);
-    for (let i = 0; i < 20; i++) {
-      expect(f.richtung(h as never, BILD_MS)).toBe("rechts");
-      h.x += 1;
-    }
-    expect(fertig).not.toHaveBeenCalled();
   });
 });

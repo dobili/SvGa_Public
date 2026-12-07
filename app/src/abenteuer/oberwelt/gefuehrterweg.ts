@@ -12,8 +12,9 @@
  * Rolle im Gesamtbild: reine Funktionen ohne Phaser für fuehrungsschicht.ts (Szene) und
  * useBuehne.ts (Dialog). Der Weg folgt den Kacheln (vier Richtungen, kürzester Weg), wie Statisten
  * und Tiere (belebungsbewegung.ts); Wände und Möbel kommen aus der Sperrkarte der Szene.
- * Abhängigkeiten: standlage.ts (nur der Typ der Abfrage mit Schritten).
+ * Abhängigkeiten: ruhigerweg.ts, standlage.ts (nur der Typ der Abfrage mit Schritten).
  */
+import { ruhigerWeg } from "./ruhigerweg";
 import type { Begehbar } from "./standlage";
 
 /** Ein Feld in Kachelkoordinaten. */
@@ -100,12 +101,11 @@ export function stellauftrag(wert: string | undefined): Stellauftrag | null {
   return { wer, feld, liegt: haltung === "liegt" };
 }
 
-/** Schlüssel eines Felds für Mengen. */
-const schluessel = (f: Feld) => `${f.x},${f.y}`;
-
 /**
- * Kürzester Weg in vier Richtungen vom Start zu einem der Ziele (Breitensuche). Ausgabe: die Felder
- * nach dem Start bis zum erreichten Ziel; [] wenn der Start schon ein Ziel ist; null ohne Weg.
+ * Kürzester Weg in vier Richtungen vom Start zu einem der Ziele, unter gleich langen der mit den
+ * wenigsten Richtungswechseln (ruhigerweg.ts, seit 7.12.2026: keine Treppen, kein Drehen auf jedem
+ * Feld). Ausgabe: die Felder nach dem Start bis zum erreichten Ziel; [] wenn der Start schon ein
+ * Ziel ist; null ohne Weg.
  * Der Start selbst darf gesperrt sein (der Held steht im Bett); die Ziele müssen frei sein.
  * Hängt an `frei` eine Schrittabfrage (standlage.ts), gilt sie zwischen Nachbarfeldern: Über ein
  * Steggeländer führt kein Weg, auch wenn Wiese und Deck beide frei sind. Vom gesperrten Start
@@ -117,36 +117,7 @@ export function wegZu(
   frei: Begehbar,
   grenze = SUCHGRENZE,
 ): Feld[] | null {
-  const zielmenge = new Set(ziele.map(schluessel));
-  if (zielmenge.has(schluessel(start))) return [];
-  const vorher = new Map<string, Feld | null>([[schluessel(start), null]]);
-  const schlange: Feld[] = [start];
-  const startGesperrt = !frei(start.x, start.y);
-  const schrittFrei = (von: Feld, nach: Feld): boolean =>
-    (startGesperrt && von === start) || (frei.schritt?.(von, nach) ?? true);
-  while (schlange.length > 0 && vorher.size < grenze) {
-    const jetzt = schlange.shift() as Feld;
-    for (const { d } of NACHBARN) {
-      const n = { x: jetzt.x + d.x, y: jetzt.y + d.y };
-      const k = schluessel(n);
-      if (vorher.has(k) || !frei(n.x, n.y) || !schrittFrei(jetzt, n)) continue;
-      vorher.set(k, jetzt);
-      if (zielmenge.has(k)) return rueckweg(vorher, n);
-      schlange.push(n);
-    }
-  }
-  return null;
-}
-
-/** Der Weg vom Ziel zurück zum Start, umgedreht und ohne den Start. */
-function rueckweg(vorher: ReadonlyMap<string, Feld | null>, ziel: Feld): Feld[] {
-  const weg: Feld[] = [];
-  let f: Feld | null = ziel;
-  while (f && vorher.get(schluessel(f)) !== null) {
-    weg.unshift(f);
-    f = vorher.get(schluessel(f)) ?? null;
-  }
-  return weg;
+  return ruhigerWeg(start, ziele, frei, grenze);
 }
 
 /**

@@ -41,16 +41,14 @@ import {
   type Wegauftrag,
 } from "./gefuehrterweg";
 import { fusskachel } from "./heldkoerper";
-import { mitSchritt, punktAuf, stelleAuf, type Begehbar } from "./standlage";
+import { Heldfuehrung } from "./heldfuehrung";
+
+export type { Heldfuehrung } from "./heldfuehrung";
+import { wegpunkte, type Wegpunkt } from "./wegpunkte";
+import { mitSchritt, punktAuf, stelleAuf, type Begehbar, type Zellfrei } from "./standlage";
 import { tiefeIn } from "./stehtiefe";
 import type { Tiefenmoebel } from "./heldtiefe";
 
-/** So nah (Pixel) an der Mitte einer Kachel gilt sie als erreicht. */
-const NAH = 1.5;
-/** Kommt der Held so lange nicht weiter (ms), rückt er auf die nächste Kachel (Ecke, Figur). */
-const FESTGEFAHREN_MS = 1000;
-/** Um so viele Pixel muss er dem Ziel näherkommen, damit es als Fortschritt zählt. */
-const FORTSCHRITT_PX = 0.5;
 /** Gehzeit einer Figur je Kachel (ms), etwa so schnell wie der Held. */
 const FIGUR_MS_JE_KACHEL = 260;
 /** Rennzeit je Kachel (ms), `#gehe:…>rennt`. */
@@ -89,62 +87,18 @@ export interface Fuehrungszugang {
   readonly uebergaenge: readonly string[];
   /** Möbel der Karte (das Bett unter einer Liegenden gibt die Kopfseite vor). */
   readonly moebel: readonly Moebel[];
+  /**
+   * Zellen von 4 Pixeln (sperrkarte.ts, zelle): Wegpunkte um feine Sperren (wegpunkte.ts); ohne
+   * Angabe gerade Strecken von Standpunkt zu Standpunkt.
+   */
+  readonly zelle?: Zellfrei;
+  /**
+   * Sperrflächen der Statisten und Tiere (belebungsschicht.ts, sperren): Sie gehen weiter; die
+   * Wegsuche nimmt die Kacheln der eingeschalteten beim Planen und Neuplanen als besetzt.
+   */
+  readonly statisten?: () => readonly Phaser.GameObjects.Rectangle[];
   readonly setzeFuehrung: (f: Heldfuehrung | null) => void;
   readonly blicke: (b: Blick) => void;
-}
-
-/** Der laufende Weg des Helden; die Szene fragt ihn in jedem Bild nach der Richtung. */
-export class Heldfuehrung {
-  private index = 0;
-  private stillMs = 0;
-  /** Der kleinste Abstand zum nächsten Feld bisher (Pixel, waagrecht plus senkrecht). */
-  private naechster = Number.POSITIVE_INFINITY;
-
-  constructor(
-    private readonly weg: readonly Feld[],
-    private readonly kachel: number,
-    private readonly fertig: () => void,
-    private readonly frei: Begehbar = () => true,
-  ) {}
-
-  /** Das letzte Feld des Wegs (für die gesicherte Position beim Neuladen). */
-  get ziel(): Feld | null {
-    return this.weg.at(-1) ?? null;
-  }
-
-  /** Richtung zum nächsten Feld; am Ende null (und fertig wird gemeldet). */
-  richtung(held: Phaser.GameObjects.Sprite, deltaMs: number): Blick | null {
-    const naechstes = this.weg[this.index];
-    if (!naechstes) return this.beende();
-    const mitte = punktAuf(this.frei, naechstes, this.kachel); // Steg: zwischen den Geländern
-    const dx = mitte.x - held.x;
-    const dy = mitte.y - held.y;
-    // Festgefahren heißt: dem Feld nicht mehr näher gekommen. Ein Held, der am Geländer eines
-    // Stegs zittert oder unter Last über die Mitte hinaus hin und her pendelt, bewegt sich zwar,
-    // kommt aber nicht an; früher zählte nur Stillstand, und der Dialog wartete ewig (Mrs. Okafor
-    // am Steg von Cedar Creek, Spieler-Durchlauf 3.12.2026).
-    const abstand = Math.abs(dx) + Math.abs(dy);
-    if (abstand < this.naechster - FORTSCHRITT_PX) {
-      this.naechster = abstand;
-      this.stillMs = 0;
-    } else {
-      this.stillMs += deltaMs;
-    }
-    if ((Math.abs(dx) <= NAH && Math.abs(dy) <= NAH) || this.stillMs > FESTGEFAHREN_MS) {
-      held.setPosition(mitte.x, mitte.y);
-      this.index += 1;
-      this.stillMs = 0;
-      this.naechster = Number.POSITIVE_INFINITY;
-      return this.richtung(held, 0);
-    }
-    if (Math.abs(dx) > NAH) return dx > 0 ? "rechts" : "links";
-    return dy > 0 ? "unten" : "oben";
-  }
-
-  private beende(): null {
-    this.fertig();
-    return null;
-  }
 }
 
 /**
@@ -189,6 +143,11 @@ export function freiFuer(z: Fuehrungszugang, wer: Phaser.GameObjects.Sprite): Be
     const f = kachelVon(kind, z.kachel);
     besetzt.add(`${f.x},${f.y}`);
   }
+  for (const sperre of z.statisten?.() ?? []) {
+    const k = sperre.body;
+    if (!(k instanceof Phaser.Physics.Arcade.StaticBody) || !k.enable) continue;
+    besetzt.add(`${Math.floor(k.center.x / z.kachel)},${Math.floor(k.center.y / z.kachel)}`);
+  }
   const weg: Begehbar = z.weg ?? z.frei;
   const frei = (x: number, y: number) => weg(x, y) && !besetzt.has(`${x},${y}`);
   return weg.schritt ? mitSchritt(frei, weg.schritt, weg.punkt) : frei;
@@ -209,7 +168,7 @@ export function fuehre(z: Fuehrungszugang, auftrag: Wegauftrag): Promise<void> {
   const weg = wegZu(start, felder, frei) ?? [];
   const ende = weg.at(-1) ?? start;
   const blick = blickAuf ? blickZu(ende, blickAuf) : null;
-  if (wer === z.held) return fuehreHeld(z, weg, blick);
+  if (wer === z.held) return fuehreHeld(z, auftrag, weg, blick);
   const gang = { name: auftrag.wer, rennt: auftrag.rennt === true };
   return fuehreFigur(z, wer, gang, weg, blick).then(() => {
     // Der Auslöser rückt mit (man spricht sie dort an, wo sie steht); in einem Übergang geht sie
@@ -219,18 +178,50 @@ export function fuehre(z: Fuehrungszugang, auftrag: Wegauftrag): Promise<void> {
   });
 }
 
-/** Der Held geht den Weg mit seiner Laufbewegung (szene.ts fragt die Führung in jedem Bild). */
-function fuehreHeld(z: Fuehrungszugang, weg: readonly Feld[], blick: Blick | null): Promise<void> {
+/** Die Wegpunkte eines Kachelwegs ab dem jetzigen Punkt der Figur (wegpunkte.ts). */
+function punkteFuer(
+  z: Fuehrungszugang,
+  wer: Phaser.GameObjects.Sprite,
+  weg: readonly Feld[],
+): Wegpunkt[] {
+  const stand = z.weg ?? z.frei;
+  const standpunkt = (f: Feld) => punktAuf(stand, f, z.kachel);
+  const start = kachelVon(wer, z.kachel);
+  if (!z.zelle) return weg.map((f, i) => ({ ...standpunkt(f), blick: blickAuf(start, weg, i) }));
+  return wegpunkte({ x: wer.x, y: wer.y }, start, weg, standpunkt, z.zelle);
+}
+
+/** Blick des i-ten Kachelschritts eines Wegs. */
+function blickAuf(start: Feld, weg: readonly Feld[], i: number): Blick {
+  const von = i === 0 ? start : (weg[i - 1] as Feld);
+  return blickZu(von, weg[i] as Feld) ?? "unten";
+}
+
+/**
+ * Der Held geht den Weg mit seiner Laufbewegung (szene.ts fragt die Führung in jedem Bild).
+ * Steckt er fest, plant die Führung mit den Figuren, wie sie dann stehen, neu (heldfuehrung.ts).
+ */
+function fuehreHeld(
+  z: Fuehrungszugang,
+  auftrag: Wegauftrag,
+  weg: readonly Feld[],
+  blick: Blick | null,
+): Promise<void> {
   // Wer im Bett lag (`#stelle … >liegt`), steht auf und bekommt seinen Körper zurück.
   if (z.held.getData(LIEGT)) aufstehen(z);
+  const neuPlanen = () => {
+    const frei = freiFuer(z, z.held);
+    const neu = wegZu(kachelVon(z.held, z.kachel), ziele(z, auftrag, frei).felder, frei);
+    return neu ? punkteFuer(z, z.held, neu) : null;
+  };
   return new Promise((fertig) => {
     const ende = () => {
       z.setzeFuehrung(null);
       if (blick) z.blicke(blick);
       fertig();
     };
-    const fuehrung = new Heldfuehrung(weg, z.kachel, ende, z.weg ?? z.frei);
-    z.setzeFuehrung(fuehrung);
+    const punkte = punkteFuer(z, z.held, weg);
+    z.setzeFuehrung(new Heldfuehrung(punkte, weg.at(-1) ?? null, ende, neuPlanen));
   });
 }
 
@@ -248,12 +239,20 @@ function fuehreFigur(
   // Während des Wegs bestimmt der Weg die Richtung (zuwendungsschicht.ts); danach gilt die neue.
   if (weg.length > 0) figur.setData(GEFUEHRT, true).setData(GRUNDBILD, undefined);
   return new Promise((fertig) => {
-    const schritte = weg.map((f) => ({
-      ...punktAuf(z.weg ?? z.frei, f, z.kachel),
-      duration: gang.rennt ? RENN_MS_JE_KACHEL : FIGUR_MS_JE_KACHEL,
-      onStart: () => laufe(z, figur, gang, f),
-      onUpdate: () => figur.setDepth(tiefeIn(z, figur)),
-    }));
+    // Wegpunkte um feine Sperren (wegpunkte.ts): nicht mehr gerade durch die Ecke eines Möbels.
+    const msJePixel = (gang.rennt ? RENN_MS_JE_KACHEL : FIGUR_MS_JE_KACHEL) / z.kachel;
+    let vorher = { x: figur.x, y: figur.y };
+    const schritte = punkteFuer(z, figur, weg).map((p) => {
+      const laenge = Math.abs(p.x - vorher.x) + Math.abs(p.y - vorher.y);
+      vorher = p;
+      return {
+        x: p.x,
+        y: p.y,
+        duration: Math.max(1, laenge * msJePixel),
+        onStart: () => laufe(z, figur, gang, p.blick),
+        onUpdate: () => figur.setDepth(tiefeIn(z, figur)),
+      };
+    });
     const ende = () => {
       steheStill(z, figur, name, blick);
       fertig();
@@ -263,16 +262,18 @@ function fuehreFigur(
   });
 }
 
-/** Laufanimation in Richtung des nächsten Felds (ohne eigenen Bogen: nichts). */
+/**
+ * Laufanimation in Richtung des Kachelschritts (ohne eigenen Bogen: nichts). Der Blick kommt vom
+ * Wegpunkt: Ein Versatz quer (Bahnwechsel) dreht die Figur nicht (wegpunkte.ts).
+ */
 function laufe(
   z: Fuehrungszugang,
   figur: Phaser.GameObjects.Sprite,
   gang: { readonly name: string; readonly rennt: boolean },
-  nach: Feld,
+  richtung: Blick,
 ): void {
-  const richtung = blickZu(kachelVon(figur, z.kachel), nach);
   const bogen = `figur:${gang.name}`;
-  const animation = richtung ? (gang.rennt ? rennname : laufname)(bogen, richtung) : "";
+  const animation = (gang.rennt ? rennname : laufname)(bogen, richtung);
   if (animation && z.szene.anims.exists(animation)) figur.anims.play(animation, true);
 }
 

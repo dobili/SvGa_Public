@@ -35,6 +35,8 @@ const GRUNDTEMPO = 56;
 /** Ist der Begleiter weiter weg als so viele Felder (Fahrrad, Versetzen), springt er hinterher. */
 const SPRUNG_FELDER = 4;
 const MS_JE_SEKUNDE = 1000;
+/** Näher als so viele Pixel (Breite des Fußkörpers, heldkoerper.ts) geht ein Begleiter nicht an den Helden heran. */
+const NAEHE_PX = 12;
 /** Abstand unter einem Pixel gilt als angekommen. */
 const ANGEKOMMEN_PX = 0.5;
 /** Texturschlüssel des Platzhalterbogens (szene.ts lädt ihn als „figur“), Ursprung in der Mitte. */
@@ -128,10 +130,27 @@ function gehe(g: Glied, ziel: Kachelfeld, z: Gefolgezugang, delta: number): bool
   // Je weiter hinten, desto schneller: So holt er den Helden auch auf dem Fahrrad wieder ein.
   const tempo = GRUNDTEMPO * (1 + weite / kachel);
   const schritt = Math.min(weite, (tempo * delta) / MS_JE_SEKUNDE);
-  g.sprite.setPosition(g.sprite.x + (dx / weite) * schritt, g.sprite.y + (dy / weite) * schritt);
+  const neu = { x: g.sprite.x + (dx / weite) * schritt, y: g.sprite.y + (dy / weite) * schritt };
+  if (draengt(g.sprite, neu, z.held)) return false;
+  g.sprite.setPosition(neu.x, neu.y);
   g.richtung = sektorZu(winkelVon(dx, dy), g.richtung);
   g.blick = blickZu(g.richtung, g.blick);
   return true;
+}
+
+/**
+ * Ginge der Begleiter in den Helden hinein? Näher als NAEHE_PX an seinen Punkt und dabei näher als
+ * vorher. Warum (Befund des Autors, 7.12.2026, Bus in Cedar Creek): Begleiter haben keinen Körper
+ * und laufen der Spur nach; kehrt der Held um (ein geführter Weg zurück), lief Juno in ihn hinein.
+ * Jetzt wartet sie, bis er vorbei ist; wegzugehen ist immer erlaubt.
+ */
+function draengt(
+  sprite: { readonly x: number; readonly y: number },
+  neu: { readonly x: number; readonly y: number },
+  held: { readonly x: number; readonly y: number },
+): boolean {
+  const nachher = Math.hypot(neu.x - held.x, neu.y - held.y);
+  return nachher < NAEHE_PX && nachher < Math.hypot(sprite.x - held.x, sprite.y - held.y);
 }
 
 /** Richtung der Laufbilder: die Schräge, wenn es ihre Animation gibt, sonst der Blick. */

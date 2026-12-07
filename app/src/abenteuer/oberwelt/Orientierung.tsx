@@ -27,7 +27,10 @@ function useErklaerungen(k: Oberweltkern, frei: boolean): void {
     const e = faelligeErklaerung(stand);
     if (!e) return;
     k.setzeMeldung(tSpiel(e.schluessel, e.werte));
-    k.schreibe({ ...stand, dialogvariablen: { ...stand.dialogvariablen, [e.variable]: true } });
+    // Auf dem frischen Stand abhaken: Ein anderer Haken (Kartenvorstellung) kann im selben Durchlauf
+    // schon geschrieben haben; der Stand aus dem Render würde das überschreiben.
+    const jetzt = k.standRef.current ?? stand;
+    k.schreibe({ ...jetzt, dialogvariablen: { ...jetzt.dialogvariablen, [e.variable]: true } });
     // Kern und Schreiben bleiben gleich; es zählen Stand, freie Welt und Meldung.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stand, frei, meldung]);

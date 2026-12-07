@@ -1,6 +1,7 @@
 /**
  * Messstrecke „Gespräch“ der Hardwaremessung: vom Antippen des Aktionsknopfs bis zum sichtbaren
- * Gesprächsfenster (Schwelle 300 ms, docs/spiel/HARDWAREMESSUNG.md, Messgröße 4), an mehreren
+ * Gesprächsfenster (Schwelle 300 ms, docs/spiel/HARDWAREMESSUNG.md, Messgröße 4), danach das ganze
+ * Gespräch durchgetippt (Zeit je Zeile bis zum neuen Text, Zeit bis zum Brettbeispiel) an mehreren
  * Figuren einer Karte, ab einem simulierten Stand (aktstand.cjs, HARDWARE_STAND).
  *
  * Warum eigene Datei: Die Strecke braucht den Finger des Spieler-Durchlaufs (Gehen an Figuren,
@@ -44,7 +45,60 @@ async function schliesseHinweise(seite: Page): Promise<void> {
   }
 }
 
-/** Die Strecke: Zeit vom Antippen des Aktionsknopfs bis zum Gesprächsfenster, je Figur. */
+/** Was die Seite während eines Gesprächs aufschreibt (Zeiten in ms, performance.now). */
+interface Gespraechsprotokoll {
+  oeffnen: number[];
+  zeilen: number[];
+  bretter: number[];
+}
+
+/** Hängt den Schreiber an die Seite: Fingerdruck, neuer Dialogtext, Brettbeispiel erscheint. */
+function installiereSchreiber(): void {
+  const w = window as unknown as { __gs: Gespraechsprotokoll };
+  w.__gs = { oeffnen: [], zeilen: [], bretter: [] };
+  let druck: number | null = null;
+  let text: string | null = null;
+  let brett = false;
+  document.addEventListener("pointerdown", () => (druck = performance.now()), true);
+  new MutationObserver(() => {
+    const jetzt = performance.now();
+    const feld = document.querySelector(".abenteuer-dialog-text");
+    const neu = feld ? (feld.textContent ?? "") : null;
+    if (neu !== text) {
+      if (druck !== null && neu)
+        (text === null ? w.__gs.oeffnen : w.__gs.zeilen).push(jetzt - druck);
+      text = neu;
+    }
+    const da = document.querySelector("[data-testid='abenteuer-brettbeispiel']") !== null;
+    if (da && !brett && druck !== null) w.__gs.bretter.push(jetzt - druck);
+    brett = da;
+  }).observe(document, { subtree: true, childList: true, characterData: true });
+}
+
+/** Höchstens so viele Zeilen je Gespräch (Schutz vor endlosen Schleifen). */
+const ZEILEN_HOECHSTENS = 60;
+
+/** Tippt ein offenes Gespräch bis zum Ende durch („Weiter“, sonst die erste Antwort). */
+async function tippeDurch(lauf: Lauf): Promise<void> {
+  const seite = lauf.seite;
+  for (let i = 0; i < ZEILEN_HOECHSTENS; i++) {
+    const lage = await liesLage(seite);
+    if (!lage.dialog) return;
+    const fenster = seite.getByTestId("abenteuer-dialog").first();
+    const weiter = fenster.locator(".abenteuer-dialog-weiter");
+    const knopf = (await weiter.isEnabled().catch(() => false))
+      ? weiter
+      : fenster.locator(".abenteuer-dialog-wahlen button").first();
+    if (!(await knopf.isVisible().catch(() => false))) {
+      await seite.waitForTimeout(150);
+      continue;
+    }
+    await tippe(lauf, knopf, "Dialogknopf");
+    await seite.waitForTimeout(150);
+  }
+}
+
+/** Die Strecke: Gespräche an mehreren Figuren, Zeiten aus dem Protokoll der Seite. */
 export async function streckeGespraech(seite: Page): Promise<object> {
   if (!STAND) return { uebersprungen: "kein HARDWARE_STAND (aktstand.cjs --akt N --ziel DATEI)" };
   const ordner = mkdtempSync(join(tmpdir(), "hardware-"));
@@ -54,6 +108,7 @@ export async function streckeGespraech(seite: Page): Promise<object> {
   writeFileSync(datei, JSON.stringify({ ...sim, karte: KARTE }));
   await starteMitStand(seite, standAus(daten, datei));
   await schliesseHinweise(seite);
+  await seite.evaluate(installiereSchreiber);
   const cdp = await drossele(seite, STUFE);
   const lauf: Lauf = {
     seite,
@@ -67,69 +122,39 @@ export async function streckeGespraech(seite: Page): Promise<object> {
   };
   const wissen = kartenwissen(daten, KARTE, await liesStand(seite));
   const versuche: string[] = [];
-  const zeiten: { figur: string; ms: number }[] = [];
+  let gespraeche = 0;
   for (const ding of wissen.dinge.filter(
     (d) => (d.figur || d.regel?.dialog) && d.regel?.art !== "uebergang",
   )) {
-    if (zeiten.length >= FIGUREN) break;
+    if (gespraeche >= FIGUREN) break;
     const gang = await geheAn(lauf, wissen, ding.felder);
     versuche.push(`${ding.name}:${gang}`);
     if ((await liesStand(seite)).position.karte !== KARTE) break;
-    if (gang === "fenster") {
-      // Das Fenster ging schon beim Ankommen auf (Hauptfigur spricht von selbst an): nur schließen.
-      versuche.push(`${ding.name}:vonSelbst`);
-      await schliesseDialog(lauf);
-      continue;
+    if (gang === "aktion") await tippe(lauf, seite.getByTestId("abenteuer-aktion"), "Aktionsknopf");
+    else if (gang !== "fenster") continue;
+    // Das Fenster geht auf (von selbst oder nach dem Tippen); dann das Gespräch zu Ende tippen.
+    let offen = false;
+    for (const frist = Date.now() + FENSTER_FRIST_MS; !offen && Date.now() < frist;) {
+      offen = (await liesLage(seite)).dialog !== null;
+      if (!offen) await seite.waitForTimeout(50);
     }
-    if (gang !== "aktion") continue;
-    // Die Zeit misst die Seite selbst: vom Fingerdruck bis das Fenster im Dokument steht.
-    await seite.evaluate(() => {
-      const w = window as unknown as { __gd: { t0: number | null; t1: number | null } };
-      w.__gd = { t0: null, t1: null };
-      document.addEventListener("pointerdown", () => (w.__gd.t0 ??= performance.now()), {
-        capture: true,
-        once: true,
-      });
-      new MutationObserver((_, beobachter) => {
-        if (w.__gd.t0 !== null && document.querySelector("[data-testid='abenteuer-dialog']")) {
-          w.__gd.t1 = performance.now();
-          beobachter.disconnect();
-        }
-      }).observe(document, { subtree: true, childList: true, attributes: true });
-    });
-    const start = Date.now();
-    await tippe(lauf, seite.getByTestId("abenteuer-aktion"), "Aktionsknopf");
-    const sichtbar = await seite
-      .waitForFunction(
-        () => (window as unknown as { __gd: { t1: number | null } }).__gd.t1 !== null,
-        null,
-        { timeout: FENSTER_FRIST_MS },
-      )
-      .then(
-        () => true,
-        () => false,
-      );
-    const innen = await seite.evaluate(() => {
-      const g = (window as unknown as { __gd: { t0: number | null; t1: number | null } }).__gd;
-      return g.t0 !== null && g.t1 !== null ? Math.round(g.t1 - g.t0) : null;
-    });
-    if (!sichtbar) {
-      versuche.push(`${ding.name}:keinFenster`);
-      await seite.screenshot({ path: join(ordner, `${ding.name}.png`) });
-      versuche.push(ordner);
-      continue;
-    }
-    zeiten.push({ figur: ding.name, ms: innen ?? Date.now() - start });
+    if (!offen) continue;
+    gespraeche += 1;
+    await tippeDurch(lauf);
     await schliesseDialog(lauf);
-    if ((await liesLage(seite)).bild !== "welt") break;
   }
-  const sortiert = zeiten.map((z) => z.ms).sort((a, b) => a - b);
+  const p = await seite.evaluate(() => (window as unknown as { __gs: Gespraechsprotokoll }).__gs);
+  const sortiert = (l: number[]) => l.map(Math.round).sort((a, b) => a - b);
+  const ausdruck = (l: number[]) => {
+    const z = sortiert(l);
+    return { zahl: z.length, median: z[Math.floor(z.length / 2)] ?? null, max: z.at(-1) ?? null };
+  };
   return {
     karte: KARTE,
-    figuren: zeiten.length,
-    oeffnenMsMedian: sortiert[Math.floor(sortiert.length / 2)] ?? null,
-    oeffnenMsMax: sortiert.at(-1) ?? null,
-    einzeln: zeiten,
+    gespraeche,
+    oeffnenMs: ausdruck(p.oeffnen),
+    zeileMs: ausdruck(p.zeilen),
+    brettMs: ausdruck(p.bretter),
     versuche,
   };
 }

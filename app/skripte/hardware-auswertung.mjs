@@ -66,7 +66,9 @@ export function lies(ordner) {
           s.engine && faktor
             ? Math.round(s.engine.gesamtMs * faktor)
             : (s.engine?.gesamtMs ?? null),
-        gespraechMs: s.gespraech?.oeffnenMsMax ?? null,
+        gespraechMs: s.gespraech
+          ? Math.max(s.gespraech.oeffnenMs?.max ?? 0, s.gespraech.brettMs?.max ?? 0) || null
+          : null,
         jsWachstumMb: s.dauer?.wachstumJsMb ?? null,
         prozessMb: s.dauer?.kurve?.at(-1)?.prozesseMb ?? s.maple?.speicher?.prozesseMb ?? null,
         klasse: klasse(lauf, wechselMs),

@@ -30,6 +30,8 @@ Grundlagen (auf beta, zuerst lesen):
 5. Nie zwei Messläufe (Browser, Hardware) gleichzeitig im selben Container.
 6. Ende jedes Pakets: Nachricht an den Hauptchat mit Zweig, Commit, Prüfergebnis (`npm run pruefen`,
    pytest), Zahl der Funde und den 10 wichtigsten.
+7. **Paket für Browserläufe:** `ABENTEUER_PRIVAT` zeigt auf `PRIVAT/spiel`, nicht auf `PRIVAT`
+   (sonst nur Platzhalter; Befund P1, 7.12.2026).
 
 ## Pakete
 

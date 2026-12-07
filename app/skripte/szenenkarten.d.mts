@@ -23,6 +23,8 @@ export function waehleFotos(zeilen: readonly Zeilenereignis[]): Zeilenereignis[]
 export function auszug(text: string, laenge?: number): string;
 export function szeneKurz(s: Szene): string;
 export function davorSatz(szenen: readonly Szene[], index: number): string;
+export function sprecherName(roh: string): string;
+export function sprecherImBild(zeile: Zeilenereignis): "ja" | "nein" | "Erzähler";
 export function anwesende(zeilen: readonly Zeilenereignis[]): string[];
 export function schreibeKarte(
   szene: Szene,

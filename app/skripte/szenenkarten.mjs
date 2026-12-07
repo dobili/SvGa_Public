@@ -24,8 +24,10 @@ export const GESPRAECHSPAUSE_MS = 15_000;
 export const FOTOS_JE_KARTE = 3;
 /** So viele frühere Szenen fasst der „Davor“-Satz zusammen. */
 export const DAVOR_SZENEN = 3;
-/** Länge der Textauszüge im „Davor“-Satz (Zeichen). */
-const AUSZUG = 48;
+/** Länge der Textauszüge im „Davor“-Satz (Zeichen; 48 schnitt mitten in der Handlung ab). */
+const AUSZUG = 90;
+/** Zusatz der App bei geflüsterten Zeilen (Dialog.tsx, `dialog.nurDu`), im Text an den Namen geklebt. */
+const FLUESTERN = /^(.*\S)\s*(nur du hörst (?:ihn|sie|es))$/i;
 
 /** Liest ereignisse.jsonl; kaputte und leere Zeilen werden übersprungen. */
 export function liesEreignisse(text) {
@@ -108,16 +110,45 @@ export function szeneKurz(s) {
     const p = s.partien[0];
     return `Partie ${p.kennung} auf ${p.karte}: ${p.ausgang}`;
   }
-  const sprecher = [...new Set(s.zeilen.map((x) => x.sprecher).filter(Boolean))].slice(0, 3);
+  const sprecher = [
+    ...new Set(s.zeilen.map((x) => sprecherName(x.sprecher)).filter(Boolean)),
+  ].slice(0, 3);
   return `${z.karte}, ${uhr(z.stunde)}: ${sprecher.join(" und ")} (${auszug(z.text)})`;
 }
 
-/** Der „Davor“-Satz: die letzten DAVOR_SZENEN Szenen, älteste zuerst. */
+/**
+ * Der „Davor“-Satz: die letzten DAVOR_SZENEN Szenen, älteste zuerst. Gleiche Sätze hintereinander
+ * (ein Gespräch, das eine Pause teilte) stehen nur einmal da.
+ */
 export function davorSatz(szenen, index) {
-  const davor = szenen.slice(Math.max(0, index - DAVOR_SZENEN), index);
-  return davor.length === 0
+  const davor = szenen.slice(Math.max(0, index - DAVOR_SZENEN), index).map(szeneKurz);
+  const einmal = davor.filter((satz, i) => satz !== davor[i - 1]);
+  return einmal.length === 0
     ? "Davor: Das ist der Anfang des Protokolls."
-    : `Davor: ${davor.map(szeneKurz).join("; dann ")}.`;
+    : `Davor: ${einmal.join("; dann ")}.`;
+}
+
+/**
+ * Sprechername ohne angeklebten Flüsterzusatz.
+ * Beispiel: „Ambrosenur du hörst ihn“ → „Ambrose (geflüstert, nur du hörst ihn)“.
+ */
+export function sprecherName(roh) {
+  const glatt = (roh ?? "").trim();
+  const m = FLUESTERN.exec(glatt);
+  return m ? `${m[1]} (geflüstert, ${m[2]})` : glatt;
+}
+
+/**
+ * Steht der Sprecher einer Zeile im Kameraausschnitt? „ja“, „nein“ oder „Erzähler“.
+ * Vergleich ohne Groß- und Kleinschreibung über den ersten Namensteil (Figurennamen der Karte sind
+ * Kennungen wie „mae“ oder „gefolge:juno“). Grenze: Der Ausschnitt ist der ganze Kamerablick, auch
+ * der Teil unter dem Dialogfenster.
+ */
+export function sprecherImBild(zeile) {
+  const name = sprecherName(zeile.sprecher).split(/[\s(]/)[0].toLowerCase();
+  if (!name) return "Erzähler";
+  const da = (zeile.figuren ?? []).some((f) => f.name.toLowerCase().includes(name));
+  return da ? "ja" : "nein";
 }
 
 /** Namen, Felder und Blick der Figuren einer Zeile als Text. */
@@ -153,14 +184,20 @@ export function schreibeKarte(szene, davor, fotoPfad) {
   }
   if (z) {
     t.push(`Questschritt: ${z.quests.join(", ") || "keine offene Quest"}`);
-    t.push(`Anwesende im Bild: ${anwesende(szene.zeilen).join(", ") || "keine Angabe"}`, "");
+    t.push(
+      `Figuren im Kameraausschnitt (irgendwann in der Szene, auch unter dem Dialogfenster): ${anwesende(szene.zeilen).join(", ") || "keine Angabe"}`,
+      "",
+    );
     for (const f of waehleFotos(szene.zeilen)) {
       t.push(`![Zeile ${f.nr}: ${auszug(f.text, 40)}](${fotoPfad(f)})`);
-      t.push(`*Zeile ${f.nr}, Held ${f.held}; Figuren: ${figurenText(f.figuren)}*`, "");
+      t.push(
+        `*Zeile ${f.nr}, Held ${f.held}; Sprecher im Ausschnitt: ${sprecherImBild(f)}; Figuren in diesem Foto: ${figurenText(f.figuren)}*`,
+        "",
+      );
     }
     t.push("## Zeilen", "");
     for (const x of szene.zeilen) {
-      t.push(`- **${x.sprecher || "(Erzähler)"}:** ${x.text.trim()}`);
+      t.push(`- **${sprecherName(x.sprecher) || "(Erzähler)"}:** ${x.text.trim()}`);
       const a = szene.antworten.get(x.nr);
       if (a) t.push(`  - Antwort des Spielers: „${a}“ (Angebot: ${x.wahlen.join(" | ")})`);
     }

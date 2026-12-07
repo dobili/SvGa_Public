@@ -125,18 +125,31 @@ export function waehleFotos(zeilen) {
 }
 
 let namen = null;
+/** Präfixe der Szene für Begleiter (gefolge:, begleiter:), im Bericht als „(Begleitung)“. */
+const BEGLEITPRAEFIX = /^(?:gefolge|begleiter):/;
+
+/** Name zur Grundkennung; Kartenfassungen wie „junoClub“ fallen auf die längste bekannte Grundkennung „juno“ zurück. */
+function grundname(roh) {
+  if (roh === "held") return "Held";
+  if (namen[`figur.${roh}.name`]) return namen[`figur.${roh}.name`];
+  for (let ende = roh.length - 1; ende >= 3; ende--) {
+    const name = namen[`figur.${roh.slice(0, ende)}.name`];
+    if (name && /[A-Z0-9]/.test(roh[ende] ?? "")) return name;
+  }
+  return roh;
+}
+
 /**
- * Lesbarer Name einer Figurenkennung aus den Spieltexten, ohne Präfix „gefolge:“.
- * Beispiel: „gefolge:juno“ → „Juno (Begleitung)“, „botIgor“ → Name aus figur.botIgor.name.
+ * Lesbarer Name einer Figurenkennung aus den Spieltexten, ohne Präfix „gefolge:“ oder „begleiter:“.
+ * Beispiel: „gefolge:juno“ → „Juno (Begleitung)“, „junoClub“ → „Juno“, „botIgor“ → figur.botIgor.name.
  * Sonderfall: unbekannte Kennung bleibt stehen.
  */
 export function figurName(kennung) {
   if (namen === null) {
     namen = existsSync(SPIELTEXTE) ? JSON.parse(readFileSync(SPIELTEXTE, "utf8")) : {};
   }
-  const begleitung = kennung.startsWith("gefolge:");
-  const roh = begleitung ? kennung.slice("gefolge:".length) : kennung;
-  const name = roh === "held" ? "Held" : (namen[`figur.${roh}.name`] ?? roh);
+  const begleitung = BEGLEITPRAEFIX.test(kennung);
+  const name = grundname(kennung.replace(BEGLEITPRAEFIX, ""));
   return begleitung ? `${name} (Begleitung)` : name;
 }
 

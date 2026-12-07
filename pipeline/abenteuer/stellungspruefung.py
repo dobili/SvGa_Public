@@ -54,7 +54,7 @@ GEPRUEFT: dict[tuple[str, str], str] = {
     ),
 }
 # Poolfunde (Runde mit festem Text „Weiß zieht“, Pool enthält Schwarz-Aufgaben) dürfen nur sinken.
-OBERGRENZE_POOL = 4
+OBERGRENZE_POOL = 0
 
 
 @dataclass(frozen=True)

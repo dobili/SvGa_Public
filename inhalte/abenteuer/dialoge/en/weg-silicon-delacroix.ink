@@ -179,7 +179,7 @@ In the sand by the levee lies a shell with a small round hole, as if made for a 
 At the helm stands a man with a white beard and a blue cap. He nods toward the cabin wall. #sprecher:erzaehler
 Fall, Amadou Fall. You want to see the board. #sprecher:kapitaen #stimmung:laechelt
 Everyone wants to see the board. #sprecher:kapitaen #stimmung:laechelt
-My predecessor left it to me, with four words: White to win. In thirty years nobody has solved it. #sprecher:kapitaen #stimmung:nachdenklich
+My predecessor left it to me, with three words: To move, win. In thirty years nobody has solved it. #sprecher:kapitaen #stimmung:nachdenklich
 Three passengers wrote their solutions on slips of paper and tucked them into the frame. All three wrong. #sprecher:kapitaen #stimmung:lacht
 Whoever solves it gets to blow the horn once. #sprecher:kapitaen #stimmung:lacht
 -> kapitaen_angebot

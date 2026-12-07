@@ -214,7 +214,7 @@ Kiste sieben. Kommst du mit runter? #sprecher:victor #stimmung:ernst
 === kiste_keller ===
 Im Keller stehen die sieben Kisten noch so, wie du sie kennst. Die siebte ist die schwerste. #sprecher:erzaehler
 Obenauf liegt ein Heft mit Leineneinband: Brückenrechnungen, Lastfälle, Nieten. Dazwischen Endspielstudien, sauber wie mit dem Lineal gezogen. #sprecher:erzaehler
-Auf einer Seite steht eine Studie ohne Lösung. Nur ein Satz darunter: „Weiß zieht und gewinnt. Für den, der nach mir kommt.“ #sprecher:erzaehler
+Auf einer Seite steht eine Studie ohne Lösung. Nur ein Satz darunter: „Wer am Zug ist, gewinnt. Für den, der nach mir kommt.“ #sprecher:erzaehler
 {rivale} schiebt dir das Heft hin. Zusammen? #sprecher:erzaehler
 + [Die Studie lösen]
     ~ beginneAufgaben("desertSprings.kisteSieben")

@@ -83,7 +83,7 @@ Heute früh war ich unten am Teich und habe die Enten gezählt. Danach weiß ich
 === bibliothekar_wartet ===
 {parkbankBrettGefunden:
     Ah, du hast es gesehen? Und den Zettel? #sprecher:abernathy #stimmung:ueberrascht
-    Weiß setzt in einem Zug matt, so heißt es. Dreimal. #sprecher:abernathy #stimmung:ueberrascht
+    Wer am Zug ist, setzt in einem Zug matt, so heißt es. Dreimal. #sprecher:abernathy #stimmung:ueberrascht
 - else:
     Eine Bank, ein grünes Brett. Und Enten, glaube ich. Weiter weiß ich leider auch nicht. #sprecher:abernathy #stimmung:nachdenklich
 }
@@ -136,7 +136,7 @@ Es fehlt ein Bauer. #sprecher:ambrose #stimmung:lacht
 === parkbank_fund ===
 ~ parkbankBrettGefunden = true
 Auf der Bank liegt ein kleines grünes Brett mit Magnetfiguren. Daneben ein Zettel mit drei kleinen Diagrammen. #sprecher:erzaehler
-„Weiß zieht und setzt in einem Zug matt.“ #sprecher:erzaehler
+„Wer zieht, setzt in einem Zug matt.“ #sprecher:erzaehler
 {not abschiedGesehen:
     Ein Zug, {ambroseNenntNamen:{held}|Lehrling}. Sieh nach, wohin der König noch kann. #sprecher:ambrose #stimmung:nachdenklich
 }

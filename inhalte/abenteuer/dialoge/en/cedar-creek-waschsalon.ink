@@ -46,7 +46,7 @@ That position there has been up since Monday. #sprecher:boateng #stimmung:nachde
 The machine spins, you think. Both take twelve minutes. #sprecher:boateng #stimmung:laechelt
 Every week there's a new position taped to that dryer. Whoever solves it gets one free wash. #sprecher:boateng #stimmung:laechelt
 * [“I'll give it a try.”]
-    Go ahead. White to move, mate in two. #sprecher:boateng #stimmung:laechelt
+    Go ahead. Mate in two. #sprecher:boateng #stimmung:laechelt
 * [“I don't have any laundry with me.”]
     Then you'll have a voucher for next time. That's something too. #sprecher:boateng #stimmung:laechelt
 - -> END
@@ -68,7 +68,7 @@ The machine's almost done. Are you? #sprecher:boateng #stimmung:laechelt
 
 === trockner_raetsel ===
 // Gutachten K1.15: Ambrose schweigt im Waschsalon; der Held findet es selbst.
-The pieces tremble slightly because the machine is running. White to move, mate in two. #sprecher:erzaehler #klang:trockner_figuren
+The pieces tremble slightly because the machine is running. Mate in two. #sprecher:erzaehler #klang:trockner_figuren
 * [Solve the position]
     ~ beginneAufgaben("cedarCreek.trocknerStellung")
     -> END

@@ -83,7 +83,7 @@ This morning I was down by the pond counting the ducks. After that I remember no
 === bibliothekar_wartet ===
 {parkbankBrettGefunden:
     Ah, you've seen it? And the slip of paper? #sprecher:abernathy #stimmung:ueberrascht
-    White mates in one, it says. Three times. #sprecher:abernathy #stimmung:ueberrascht
+    Whoever is to move mates in one, it says. Three times. #sprecher:abernathy #stimmung:ueberrascht
 - else:
     A bench, a green board. And ducks, I think. I'm afraid that's all I know. #sprecher:abernathy #stimmung:nachdenklich
 }
@@ -136,7 +136,7 @@ There's a pawn missing. #sprecher:ambrose #stimmung:lacht
 === parkbank_fund ===
 ~ parkbankBrettGefunden = true
 On the bench lies a small green board with magnetic pieces. Next to it, a slip of paper with three little diagrams. #sprecher:erzaehler
-“White to move and mate in one.” #sprecher:erzaehler
+“Whoever moves mates in one.” #sprecher:erzaehler
 {not abschiedGesehen:
     One move, {ambroseNenntNamen:{held}|apprentice}. Look where the king can still go. #sprecher:ambrose #stimmung:nachdenklich
 }

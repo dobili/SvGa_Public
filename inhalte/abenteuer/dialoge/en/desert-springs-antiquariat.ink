@@ -214,7 +214,7 @@ Crate seven. Are you coming down with me? #sprecher:victor #stimmung:ernst
 === kiste_keller ===
 In the cellar the seven crates stand just as you remember them. The seventh is the heaviest. #sprecher:erzaehler
 On top lies a cloth-bound notebook: bridge calculations, load cases, rivets. In between, endgame studies, neat as if drawn with a ruler. #sprecher:erzaehler
-On one page there is a study with no solution. Just one sentence beneath it: “White to move and win. For whoever comes after me.” #sprecher:erzaehler
+On one page there is a study with no solution. Just one sentence beneath it: “Whoever is to move, wins. For whoever comes after me.” #sprecher:erzaehler
 {rivale} slides the notebook over to you. Together? #sprecher:erzaehler
 + [Solve the study]
     ~ beginneAufgaben("desertSprings.kisteSieben")

@@ -179,7 +179,7 @@ Im Sand am Deich liegt eine Muschel mit einem kleinen, runden Loch, wie für ein
 Am Steuer steht ein Mann mit weißem Bart und blauer Mütze. Er nickt zur Wand der Kajüte. #sprecher:erzaehler
 Fall, Amadou Fall. Du willst das Brett sehen. #sprecher:kapitaen #stimmung:laechelt
 Alle wollen das Brett sehen. #sprecher:kapitaen #stimmung:laechelt
-Mein Vorgänger hat es mir vererbt, mit vier Wörtern: Weiß zieht und gewinnt. Seit dreißig Jahren hat es keiner gelöst. #sprecher:kapitaen #stimmung:nachdenklich
+Mein Vorgänger hat es mir vererbt, mit drei Wörtern: Am Zug gewinnt. Seit dreißig Jahren hat es keiner gelöst. #sprecher:kapitaen #stimmung:nachdenklich
 Drei Fahrgäste haben ihre Lösung auf Zettel geschrieben und an den Rahmen gesteckt. Alle drei falsch. #sprecher:kapitaen #stimmung:lacht
 Wer es löst, darf einmal das Horn blasen. #sprecher:kapitaen #stimmung:lacht
 -> kapitaen_angebot

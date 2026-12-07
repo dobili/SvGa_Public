@@ -5,6 +5,7 @@
  * Name (bleibt beim Scrollen stehen), darunter die Porträtwahl (Portraetwahl.tsx, dieselbe wie
  * bei eigenen Bots; die Vorschau zeigt das Grundporträt, auch wenn ein Porträt aus dem
  * Schach-Abenteuer angelegt ist, seit 4.12.2026). Erst „Speichern“ schreibt in den Speicher; „Abbrechen“ verwirft den Entwurf.
+ * Seit 7.12.2026 auch mit eigenem Bild (Portraetwahl mit `mitEigenem`).
  * Abhängigkeiten: speicher/profil.ts, Portraetwahl, Spielerbild, i18n.
  */
 import { useState } from "react";
@@ -52,7 +53,7 @@ export function ProfilEditor({
           />
         </label>
       </div>
-      <Portraetwahl zustand={wahl} titel={t("profil.bild")} />
+      <Portraetwahl zustand={wahl} titel={t("profil.bild")} mitEigenem />
       <div className="knopfreihe">
         <button type="button" className="knopf-haupt" onClick={speichere}>
           <Knopfsymbol art="speichern" />

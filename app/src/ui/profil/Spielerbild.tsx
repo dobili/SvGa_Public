@@ -47,7 +47,8 @@ function Grundportraet({ profil }: { profil: Spielerprofil }) {
   if (profil.bild) {
     return (
       <img
-        className="gegner-portraet"
+        // Ein eigenes Foto wird weich verkleinert, nicht in Pixeln wie die gezeichneten Porträts.
+        className={`gegner-portraet${profil.bild.art === "eigen" ? " spielerbild-foto" : ""}`}
         src={bildadresse(profil.bild, import.meta.env.BASE_URL)}
         alt=""
       />

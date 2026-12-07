@@ -50,6 +50,13 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Zuerst: die wichtigsten
 
+- [ ] N3017. **Eigenes Profilbild (Schach-App, 0.3.144, dein Wunsch vom 7.12.):** Schon umgesetzt,
+      Widerspruch genügt. Profil > „Name und Porträt“ > „Eigenes Bild“ > „Bild wählen“: Foto aus
+      der Galerie oder Kamera. Im Fenster mit dem Finger schieben, mit „Größe“ vergrößern; oben
+      siehst du es gleich in deinem Rahmen. „Speichern“. Ins Profil kommt nur der Ausschnitt
+      (256 × 256, etwa 20 KB), er bleibt auf dem Gerät und steht in der Sicherungsdatei.
+      Vorgeprüft: Zuschnitt, Speichern, Neuladen, falsche Datei, Fotos hell und dunkel. Offen nur
+      am Handy: Klappt die Fotoauswahl (iPhone auch HEIC), und fühlt sich das Schieben gut an?
 - [ ] N3016. **Karten wirken länger (0.3.144, Schach-Abenteuer, dein Wunsch vom 7.12.):** Schon
       umgesetzt, Widerspruch genügt. In einer Partie mit Karten im Deck Gefahrenradar ausspielen:
       Rot umrandet sind nur deine eigenen Figuren, die der Gegner mit Gewinn schlagen könnte, nie

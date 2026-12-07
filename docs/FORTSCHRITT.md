@@ -80,7 +80,8 @@ Stand: 7.12.2026 (Haupt-Chat): **0.3.144: Karten mit Wirkdauer und Einsätzen.**
 - 0.3.133 (6.12.2026): Die acht Kartenfunde des Autors behoben (Wasserfall, Brett auf der Banklehne, Uferecke, Zaunecken in 15 Läufen, Finkenschild als kleine Plakette, Bootsschuppen statt Hütte mit Wasser vor der Tür, Türschwelle über feine Masken mit Dauertest tuerschwelle, Schaukelstuhl neu gezeichnet; N2994). Werkzeug grosskacheln (Karten in Handyausschnitten, docs/spiel/GROSSKACHELN.md), Probelauf Maple Falls; Vorschau zeichnet Auflagen in App-Tiefe. Bots der App mit Pixelporträt, 52 von 84 (App-Chat, N2995). Nächster Schritt: Durchsicht aller übrigen Orte in 11 Paketen (6 App-Chat, 5 eigene Sitzungen), Zweige durchsicht-<paket>, Auftrag gleich für alle.
 - 0.3.144 (7.12.2026, mittags): Karten mit Wirkdauer und Einsätzen (Wunsch des Autors, Nebenchat
   `karten-wirkung`), Endspielfibel, Bauernkompass mit Schwachen Feldern, Gefahrenradar nur noch
-  ungedeckte eigene Figuren; dazu Wiki beider Teile auf Stand 0.3.143 (App-Chat).
+  ungedeckte eigene Figuren; dazu Wiki beider Teile auf Stand 0.3.143 und eigenes Profilbild
+  (App-Chat, N3017).
 - 0.3.143 (7.12.2026): Kartenbefunde des Autors vom 7.12. (19 Punkte) und PixelLab Mappe 20. Karte: Weg
   bis zur Straße, Parkstreifen statt Bordsteinresten (Crossroads), Bahndamm um die Kurve, Gleis
   über die Felsbogenbrücke in einer Spurweite, Ironwood-Gleis von Rand zu Rand mit Brücke und

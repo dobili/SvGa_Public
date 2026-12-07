@@ -1,26 +1,27 @@
 # Grundbegriffe
 
-| Wort | Bedeutung |
-| --- | --- |
-| **Datei** (`.ts`, `.tsx`) | Ein Stück Programm in TypeScript, einer Sprache für Web-Apps. `.tsx` enthält zusätzlich Bausteine der Oberfläche. |
-| **Funktion** | Ein benanntes Rezept: Eingaben rein, Ergebnis raus. Beispiel: `zaehle(stellung, feld)` gibt Angreifer und Verteidiger eines Feldes zurück. |
-| **Komponente** | Ein Baustein der Oberfläche, Name mit großem Anfangsbuchstaben, etwa `Brett` oder `Partieuhr`. Komponenten setzen sich zu Bildschirmen zusammen (Technik: React). |
-| **Hook** (`use…`) | Eine Hilfsfunktion für Komponenten, die sich etwas merkt oder im Hintergrund arbeitet, etwa `usePartie` (hält die laufende Partie). |
-| **Import** | Eine Datei benutzt etwas aus einer anderen. Diese Verbindungen sind die Linien der Konzeptkarte. |
-| **Dateikopf** | Der Kommentar oben in jeder Datei: Zweck, „Rolle im Gesamtbild“, Abhängigkeiten, Buchbezug. Das ist die erste Anlaufstelle beim Lesen einer Datei. |
-| **Test** (`.test.ts`) | Prüft automatisch, ob eine Datei richtig rechnet, meist an Abbildungen des Buches. Liegt neben der Datei. |
-| **`-daten.ts`** | Reine Zahlentabellen, die ein Skript aus Messungen erzeugt (Bot-Stärken, Lichess-Statistiken). Nicht von Hand ändern. |
-| **Engine** | Stockfish, das Schachprogramm, das im Hintergrund rechnet. Die App startet zwei: eine für Werkzeuge und Bots, eine eigene für die Auswertung der Partie. |
-| **Maia** | Ein Netz, das gelernt hat, wie Menschen einer bestimmten Wertung ziehen. Die Bots fragen es, damit ihre Fehler menschlich wirken (Zusatzpaket, nur auf Wunsch geladen). |
-| **Worker** | Ein Hintergrund-Thread des Browsers. Stockfish und Maia rechnen dort, damit die Oberfläche flüssig bleibt. |
-| **Liste zum Eintragen** | Eine Tabelle im Code (`STARTKARTEN`, `PROFILKARTEN`, `ZUSATZANSICHTEN` …), in die ein neues Teil eine Zeile einträgt, statt bestehende Bildschirme zu ändern. |
-| **Zusatzansicht** | Ein Bildschirm, der über die Liste `app/zusatzansichten.ts` eingehängt ist, etwa der Lernpfad oder der Monatsrückblick. |
-| **Merker** | Eine kleine Angabe nur auf dem Gerät (etwa „Tour schon gesehen“), getrennt von den eigentlichen Daten im Speicher. |
-| **FEN** | Eine Stellung als eine Textzeile, so speichert das Buch jede Abbildung. |
+| Wort                      | Bedeutung                                                                                                                                                               |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Datei** (`.ts`, `.tsx`) | Ein Stück Programm in TypeScript, einer Sprache für Web-Apps. `.tsx` enthält zusätzlich Bausteine der Oberfläche.                                                       |
+| **Funktion**              | Ein benanntes Rezept: Eingaben rein, Ergebnis raus. Beispiel: `zaehle(stellung, feld)` gibt Angreifer und Verteidiger eines Feldes zurück.                              |
+| **Komponente**            | Ein Baustein der Oberfläche, Name mit großem Anfangsbuchstaben, etwa `Brett` oder `Partieuhr`. Komponenten setzen sich zu Bildschirmen zusammen (Technik: React).       |
+| **Hook** (`use…`)         | Eine Hilfsfunktion für Komponenten, die sich etwas merkt oder im Hintergrund arbeitet, etwa `usePartie` (hält die laufende Partie).                                     |
+| **Import**                | Eine Datei benutzt etwas aus einer anderen. Diese Verbindungen sind die Linien der Konzeptkarte.                                                                        |
+| **Dateikopf**             | Der Kommentar oben in jeder Datei: Zweck, „Rolle im Gesamtbild“, Abhängigkeiten, Buchbezug. Das ist die erste Anlaufstelle beim Lesen einer Datei.                      |
+| **Test** (`.test.ts`)     | Prüft automatisch, ob eine Datei richtig rechnet, meist an Abbildungen des Buches. Liegt neben der Datei.                                                               |
+| **`-daten.ts`**           | Reine Zahlentabellen, die ein Skript aus Messungen erzeugt (Bot-Stärken, Lichess-Statistiken). Nicht von Hand ändern.                                                   |
+| **Engine**                | Stockfish, das Schachprogramm, das im Hintergrund rechnet. Die App startet zwei: eine für Werkzeuge und Bots, eine eigene für die Auswertung der Partie.                |
+| **Maia**                  | Ein Netz, das gelernt hat, wie Menschen einer bestimmten Wertung ziehen. Die Bots fragen es, damit ihre Fehler menschlich wirken (Zusatzpaket, nur auf Wunsch geladen). |
+| **Worker**                | Ein Hintergrund-Thread des Browsers. Stockfish und Maia rechnen dort, damit die Oberfläche flüssig bleibt.                                                              |
+| **Liste zum Eintragen**   | Eine Tabelle im Code (`STARTKARTEN`, `PROFILKARTEN`, `ZUSATZANSICHTEN` …), in die ein neues Teil eine Zeile einträgt, statt bestehende Bildschirme zu ändern.           |
+| **Zusatzansicht**         | Ein Bildschirm, der über die Liste `app/zusatzansichten.ts` eingehängt ist, etwa der Lernpfad oder der Monatsrückblick.                                                 |
+| **Merker**                | Eine kleine Angabe nur auf dem Gerät (etwa „Tour schon gesehen“), getrennt von den eigentlichen Daten im Speicher.                                                      |
+| **FEN**                   | Eine Stellung als eine Textzeile, so speichert das Buch jede Abbildung.                                                                                                 |
+| **Fassung**               | Welche App gerade läuft: Buch-App und Spiel (`voll`), nur die Buch-App (`buch`) oder nur das Spiel Chessfare (`spiel`). Derselbe Code, beim Start gewählt.              |
+| **Nachladen**             | Ein Teil des Codes kommt erst, wenn er gebraucht wird (etwa das Schach-Abenteuer). So startet die App schnell, und die Buch-Fassung lädt das Spiel nie.                 |
 
 Die Namen im Code sind deutsch und folgen dem Buch (`zielbilanz`, `todsuenden`, `opposition`),
 ohne Umlaute.
-
 
 ## Woran man sich beim Lesen festhalten kann
 

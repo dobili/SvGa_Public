@@ -1,4 +1,4 @@
-# Acht Wege durch den Code
+# Sechzehn Wege durch den Code
 
 Hier ist für die wichtigsten Abläufe beschrieben, welche Dateien nacheinander beteiligt sind. In
 der [Konzeptkarte](7-konzeptkarte.md) kannst du jede Datei anklicken und den Weg verfolgen.
@@ -65,6 +65,12 @@ der [Konzeptkarte](7-konzeptkarte.md) kannst du jede Datei anklicken und den Weg
      (`spiel/notmodus.ts`).
    - Im Gruppenmodus wählt jeder Bot der Gruppe einen Zug, und die Gruppe stimmt ab
      (`engine/gruppenwahl.ts`).
+   - Ein eigener Bot mit festen Eröffnungen spielt sie aus `spiel/boteroeffnung.ts`; ob und ab
+     welchem Zug er sie in dieser Partie verlässt, wird einmal zu Beginn ausgelost.
+   - In einer Variantenpartie (etwa Drei-Schach oder Atomschach, bisher aus dem
+     Schach-Abenteuer heraus gespielt) zieht statt dessen der
+     **Variantenbot** (`ui/komponenten/partie/variantenbotzug.ts`) über Fairy-Stockfish
+     (`spiel/varianten/variantenengine.ts`), das nur bei Bedarf geladen wird.
 5. `ui/brett/Zuganimation.tsx` lässt die Figur gleiten, `spiel/ergebnis.ts` prüft nach jedem Zug,
    ob die Partie zu Ende ist.
 6. Ist sie zu Ende, ruft `botzug.ts` einmal die Liste `NACH_PARTIEENDE`
@@ -115,7 +121,8 @@ der [Konzeptkarte](7-konzeptkarte.md) kannst du jede Datei anklicken und den Weg
 - Jede Änderung (Zug, Haken, Einstellung) geht über `speicher/speicher.ts` sofort in die
   Datenbank des Geräts. Der Aufbau der Daten hat eine Versionsnummer (`speicher/format.ts`,
   heute 12); alte Stände werden beim Laden umgewandelt.
-- `speicher/sicherung.ts` packt alles in eine Datei zum Sichern und spielt sie wieder ein.
+- `speicher/sicherung.ts` packt alles in eine Datei zum Sichern und spielt sie wieder ein; wann
+  die App daran erinnert, steht in Weg 4.14.
 - `sw.ts` hält alle Dateien der App bereit, damit sie ohne Netz startet; Englisch lädt erst, wenn
   man es wählt (`sw/sprachpakete.ts`), das Maia-Paket nur auf Wunsch (`app/maiapaket.ts`).
 
@@ -148,6 +155,125 @@ der [Konzeptkarte](7-konzeptkarte.md) kannst du jede Datei anklicken und den Weg
    jedes Schritts golden ein; `tour/tourlogik.ts` weiß, welcher Schritt als Nächstes kommt.
 3. Später startet das Toursymbol oben rechts (`tour/TourKnopf.tsx`) die Tour der gezeigten Seite;
    Einstellungen › Hilfe öffnet die Startwahl wieder.
+
+### 4.9 Der Kapiteltest am Ende eines Kapitels
+
+1. Die Kapitelseite (`ui/bildschirme/Kapitel.tsx`) zeigt nach den Abbildungen die Karte
+   „Kapiteltest“ (`ui/komponenten/kapiteltest/KapiteltestKarte.tsx`) mit Stand und bestem
+   Ergebnis. Auch der Lernpfad führt als Nebenaufgabe dorthin
+   (`ui/komponenten/lernpfad/kapitelaufgaben.ts`). Kapitel 0 hat keinen Test.
+2. Der Bildschirm `ui/bildschirme/Kapiteltest.tsx` (Zusatzansicht, Wert: Kapitelnummer) lädt über
+   `useKapiteltest.ts` das Kapitel und die Taktikaufgaben.
+3. `training/kapiteltest.ts` sammelt den Vorrat und zieht bis zu zehn Aufgaben, gemischt nach Art:
+   Übungen mit Zug am Brett, Taktikaufgaben aus Abbildungen des Kapitels und freigegebene
+   Warum-Fragen. Der Test erfindet nichts, er nimmt nur, was es zum Kapitel schon gibt (Regel 1).
+   Länge, Mindestzahl und Bestehensgrenze (80 %) stehen in `training/kapiteltestgrenzen.ts`.
+4. Je Aufgabe ein Versuch, ohne Hinweise (`Testzug.tsx`, `Testfrage.tsx`); danach die Auswertung
+   (`Testauswertung.tsx`). „Test abbrechen“ speichert nichts.
+5. `speicher/kapiteltests.ts` merkt bestes Ergebnis, Datum des ersten Bestehens und Zahl der
+   Versuche und legt auf Wunsch die Fehler als Wiederholungskarten an. Bestandene Tests zählen für
+   die Titel „Prüfling“ und „Buchkenner“ (`training/extraliste.ts`).
+
+### 4.10 Eine Abbildung mit Ziel ausspielen
+
+1. An Abbildungen mit eindeutigem Ziel zeigt `ui/bildschirme/AbbildungKarten.tsx` den Knopf „Mit
+   Ziel ausspielen“. Welche das sind, steht in `abbildungsziele.json` (geladen über
+   `daten/trainerdaten.ts`). Die Ziele rechnet die Pipeline vorab
+   (`pipeline/trainer/abbildungsziele.py`): bis sieben Steine mit der Lichess-Tablebase, sonst mit
+   Stockfish.
+2. Der Bildschirm `ui/bildschirme/Zielpartie.tsx` zeigt das Ziel („Gewinne“, „Halte Remis“, „Setze
+   matt in N“). Gespielt wird gegen die Engine in voller Stärke, mit demselben Baustein wie im
+   Endspieltrainer (`ui/trainer/useEndspielpartie.ts`).
+3. `training/zielpartie.ts` entscheidet nach jedem Zug, ob das Ziel erreicht oder verfehlt ist.
+   Die Partie zählt nicht für die Wertung und steht nicht in der Partienliste: Sie ist eine Übung.
+
+### 4.11 Nochmal versuchen an den Schlüsselzügen
+
+1. In der Zeitleiste der Auswertung (`ui/komponenten/auswertung/Zeitleiste.tsx`) trägt jede Karte
+   zu einem eigenen Fehler, Patzer oder verpassten Gewinn ein kleines Brett als Knopf „Nochmal
+   versuchen“. Wo es ihn gibt, sagt `ui/komponenten/auswertung/nochmal.ts`; nur Partien nach den
+   normalen Regeln (`spiel/besprechbar.ts`).
+2. `Nochmalversuch.tsx` öffnet unter der Zeitleiste ein Brett mit der Stellung vor dem Fehler. Der
+   Leser zieht selbst.
+3. `useNochmal.ts` urteilt: Der beste Zug ist sofort gefunden, der gespielte Fehlerzug sofort
+   falsch, jeden anderen Zug rechnet die Engine gegen den besten (wie bei „Zug erraten“).
+4. Nach dem ersten Fehlversuch kommt ein Hinweis aus der Denkroutine des Buches, passend zur Art
+   des besseren Zuges, ohne ihn zu verraten; nach dem zweiten die Lösung als goldener Pfeil. Die
+   gespielte Partie und der Speicher bleiben unverändert.
+
+### 4.12 Das Monatsturnier
+
+1. Auf „Spielen“ führt die Kachel „Monatsturnier“ zur Seite
+   `ui/komponenten/spielstart/seiten/TurnierSeite.tsx`. Dort meldet sich der Leser an und wählt
+   die Zeitklasse.
+2. `training/monatsturnier.ts` lost fünf Bots nahe seiner Wertung aus und legt den Spielplan
+   „jeder gegen jeden“ fest. Alles ist wiederholbar: Derselbe Monat mit derselben Wertung ergibt
+   dieselben Bots, Farben und Ergebnisse der Partien zwischen den Bots.
+3. Die Karte „Monatsturnier · Dezember“ (`ui/komponenten/turnier/Turnierkarte.tsx`) steht danach
+   auf der Startseite von „Spielen“. „Nächste Partie“ beginnt über `useTurnierpartie.ts` eine
+   gewöhnliche gewertete Partie mit fester Farbe und merkt sich ihre Kennung.
+4. Nach dem Partieende trägt `training/turnierfolge.ts` das Ergebnis ein (eine Zeile in
+   `NACH_PARTIEENDE`). `training/turniertabelle.ts` rechnet Punkte, Platz und Feinwertung
+   Sonneborn-Berger; `Turniertabelle.tsx` zeigt Tabelle, Paarungen und Historie.
+5. `useTurnierAbgleich.ts` läuft in der Hülle der App (`app/App.tsx`): Eine abgebrochene
+   Turnierpartie zählt als Niederlage, ein Sieg im Turnier gibt das Abzeichen „Turniersieg“
+   (`ui/komponenten/fortschritt/abzeichen-turnier.ts`), und im neuen Monat wandert das alte
+   Turnier in die Historie. Gelesen wird der Stand in `speicher/turnierLesen.ts`.
+
+### 4.13 Porträts: Sammlung, Bot-Porträts und Bot-Album
+
+1. Jeder vorgefertigte Bot hat ein Pixelporträt (`app/public/gegner/bots/`). Für das eigene Profil
+   und eigene Bots gibt es eine Sammlung von 120 Porträts (`app/public/gegner/sammlung/`, Liste in
+   `engine/portraetwahl.ts`). Die Adresse eines Bildes rechnet
+   `ui/komponenten/gegner/gegnerportraet.ts`, gezeigt wird es mit `GegnerBild.tsx`.
+2. Die Porträtwahl (`ui/profil/Portraetwahl.tsx`, Zustand in `portraetwahlZustand.ts`) ist für
+   Profil (`ProfilEditor.tsx`) und eigene Bots (`GegnerEditor.tsx`) dieselbe: erst die
+   Altersgruppe, dann ein Bild. Die Gruppe „Besiegte Bots“ (`Botbildgitter.tsx`) bietet das
+   Porträt jedes Bots, den der Leser gewertet besiegt hat.
+3. Beim Ablegen einer gewonnenen Partie merkt `speicher/ersterSieg.ts` das Datum des ersten Siegs.
+4. Das Bot-Album: Die Profilkarte `BotalbumProfilkarte.tsx` zeigt „N von 84 Bots besiegt“, das
+   Album (`ui/komponenten/botalbum/Botalbum.tsx`) alle Bots in der Folge der Gegnerwahl
+   (`ui/komponenten/gegner/botfolge.ts`). Die Bilanz je Bot rechnet `botalbum.ts` aus den
+   gespeicherten Partien. Ein Tipp öffnet das Blatt des Bots (`Botblatt.tsx`) mit „Herausfordern“.
+   Dazu gehören vier Abzeichen (`ui/komponenten/fortschritt/abzeichen-botalbum.ts`).
+
+### 4.14 Sicherung mit Erinnerung
+
+1. `app/sicherungshinweis.ts` rechnet, ob eine Sicherung fällig ist: nach dem gewählten Abstand
+   (zwei oder vier Wochen, nie), nicht in den ersten drei Tagen, nicht während der Ruhe nach
+   „Später“; wer noch nie gesichert hat, schon nach vier Stunden App-Zeit. App-Zeit und Ruhe merkt
+   sich das Gerät (Merker `sicherungsruhe`).
+2. `ui/komponenten/hinweise/useSicherungshinweis.ts` zählt die Zeit, in der die App sichtbar ist,
+   und fragt jede Minute nach. Ist die Sicherung fällig, zeigt `SicherungsHinweis.tsx` oben ein
+   Band, aber nur auf den fünf Startseiten der Leiste, nie mitten in einer Partie oder Übung.
+3. „Jetzt sichern“ und die Seite „Deine Daten“ (`ui/komponenten/einstellungen/Datensicherung.tsx`)
+   gehen denselben Weg: `sicherungAnlegen.ts` legt die Datei an (auf dem iPhone über das
+   Teilen-Menü) und merkt das Datum erst, wenn die Datei wirklich hinausging. Den Inhalt der Datei
+   baut `speicher/sicherung.ts`.
+
+### 4.15 Partien von Lichess oder Chess.com holen
+
+1. An der Partienliste (`ui/komponenten/partienliste/Partienliste.tsx`) gibt es zwei Aufklapper:
+   „Partie einlesen (PGN)“ (`PgnImport.tsx` mit `spiel/pgnimport.ts`) und „Von Lichess oder
+   Chess.com holen“ (`PartienAbruf.tsx`).
+2. Erst wenn der Leser seinen Benutzernamen eingibt und auf „Partien holen“ tippt, fragt
+   `app/partienabruf.ts` den Server der gewählten Seite an, ohne Anmeldung und ohne Cookies. Es
+   ist die einzige Stelle der App, die einen fremden Server anfragt; die Sicherheitsregeln der
+   Seite erlauben genau diese beiden (`startseite/csp.ts`).
+3. `spiel/abrufpartien.ts` liest die Antwort. `Abrufliste.tsx` zeigt die letzten Partien zum
+   Auswählen; Partien in Varianten werden übersprungen, schon geholte sind grau.
+4. Übernommene Partien landen wie beim PGN-Import ungewertet in der Partienliste
+   (`speicher/partien.ts`) und bekommen beim Öffnen die Auswertung wie jede Partie (Weg 4.4).
+
+### 4.16 Fassung beim Start: Buch, Spiel oder beides
+
+1. `pwa/fassung.ts` erkennt beim Start die Fassung: aus `?fassung=` in der Adresse, aus dem
+   Sitzungsspeicher des Tabs oder aus der Android-Hülle, die die App geöffnet hat.
+2. `app/fassungsstapel.ts` legt fest, womit die App beginnt: In „spiel“ liegt ganz unten die
+   Ansicht des Schach-Abenteuers, in „buch“ gibt es keine Ansicht des Spiels.
+3. Leiste, Karte auf „Spielen“ und Sprung „#abenteuer“ fragen `mitSpiel` aus `pwa/fassung.ts`.
+   Der Code des Spiels kommt erst über `app/nachladen.tsx`, wenn er gebraucht wird; in der
+   Buch-Fassung also nie. Beim Bauen prüft `bau/startpfad.ts`, dass das so bleibt.
 
 ---
 

@@ -4,6 +4,14 @@ Jede Entscheidung zum Spiel steht hier, damit spätere Sitzungen (auch mit Opus)
 können. Neueste Einträge oben. Offene Fragen stehen unten in „Offen“; der Autor antwortet über
 die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) oder im Chat.
 
+## 7.12.2026 spät – Gehwege im Gespräch (Spieltest P7, 0.3.150)
+
+- Befund des Autors: Der Held geht holprig, Figuren laufen durch Möbel. Werkzeug
+  pipeline/abenteuer/gehweg.py sammelt alle 209 `#gehe`-Momente; der Dauertest
+  gehweg.karten.test.ts rechnet sie mit der Wegfindung der App auf allen Kartenfassungen nach
+  (Obergrenze 0). Behebung in oberwelt/ (ruhigerweg, wegpunkte, heldfuehrung, gefuehrterweg,
+  wegregister, wegzeit, vorlauf, gefolgeschicht) und zwei Ink-Stellen (Archiv, Dachboden).
+
 ## 7.12.2026 spät – Weniger Melancholie, Kampfmusik in jeder Partie (0.3.149)
 
 - Wunsch des Autors: Das Thema von Cedar Creek läuft auf vielen Karten und ist auf Dauer zu

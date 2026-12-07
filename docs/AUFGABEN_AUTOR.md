@@ -57,6 +57,17 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Schließe die App ganz und öffne sie wieder: Die Karte ist weiter zu, alle anderen offen.
       Tippe auf die schmale Zeile: Die Karte ist wieder ganz da. Prüfe auch, dass der Pfeil bei
       „Deine Wertung“ nicht das ⓘ verdeckt.
+- [ ] N3023. **Gehwege im Gespräch (0.3.150, Schach-Abenteuer):** Schon umgesetzt, Widerspruch
+      genügt. Zu deinem Befund, dass der Held holprig geht und Figuren durch Möbel laufen: Ein
+      Prüfwerkzeug rechnet jetzt jedes der 209 Gehen in den Gesprächen auf allen Fassungen der
+      Karten nach. Vorher gab es 85 Fehler: hängen bleiben, hin und her zappeln, durch Möbel
+      gehen, übereinander laufen. Jetzt sind es 0. Der Held nimmt Wege mit wenigen Knicken,
+      wartet kurz vor Figuren und plant neu, statt zu zappeln; Begleiter gehen voraus. Bitte
+      ansehen: In Cedar Creek an der Bushaltestelle, wenn ihr mit Juno zum Bus geht. Vorher
+      drehte sich der Held über 100-mal und kam nicht an. Jetzt sollte er in etwa 7 Sekunden ruhig
+      hinter Juno ankommen. Achte auch darauf, ob irgendwo noch jemand durch einen Tisch oder
+      eine Wand läuft. Bekannt und noch offen: Auf dem Dachboden steht Lily neben dem
+      Schaukelstuhl statt darauf, obwohl der Text sagt, sie klettert hinauf.
 - [ ] N3022. **Musik: weniger Melancholie und Kampfmusik in Partien (0.3.149, Schach-Abenteuer):**
       Schon umgesetzt, Widerspruch genügt. Die Auswertung aller Stücke nach Tonart, Moll-Anteil
       und Tempo ergab zwei Familien, die auf vielen Karten lange laufen und am traurigsten sind:

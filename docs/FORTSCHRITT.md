@@ -1,4 +1,4 @@
-Stand: 7.12.2026 (Haupt-Chat): **0.3.149: Cedar Creek und Ironwood dorisch und schneller, Kampfmusik in jeder Partie; 0.3.148: erste Funde des Spieltests behoben.** Spieltest läuft (docs/spiel/auftraege/spieltest_07-12.md): P2a, P2b (fertig, Zweig spieltest-p2b), App-Chat P1, P3 bis P5.
+Stand: 7.12.2026 (Haupt-Chat): **0.3.150: Gehwege im Gespräch ohne Hängen, Zappeln und Möbel (Spieltest P7); 0.3.149: Cedar Creek und Ironwood dorisch und schneller, Kampfmusik in jeder Partie; 0.3.148: erste Funde des Spieltests behoben.** Spieltest läuft (docs/spiel/auftraege/spieltest_07-12.md): P2a, P2b (fertig, Zweig spieltest-p2b), App-Chat P1, P3 bis P5.
 
 - Profil-Aussehen (Zweige `profil-aussehen`, `profil-bilder` des Schach-App-Chats): Porträt,
   Rahmen, Anstecker, Titel, Hintergründe, Freischaltungen aus dem Spiel, 24 Gemini-Bilder.
@@ -78,6 +78,9 @@ Stand: 7.12.2026 (Haupt-Chat): **0.3.149: Cedar Creek und Ironwood dorisch und s
   Chessfare allein (Helfer), Gemini-Bilder (Helfer).
 - 0.3.132 (6.12.2026): Deck bis 5 Karten (dieselbe bis 3-mal), neue Karte Refresh (250 Münzen, Antiquariat Desert Springs und Raststätte Crossroads), Kartentasche fällt weg (450 Münzen zurück), Wiedereinstieg zählt Kopie für Kopie (N2992). Kartenfächer im Hoch- und Querformat ab 5 Karten, Ambroses Kartenlehre beim ersten Spielen mit Beispielbrettern aus Buch und Werkzeugseiten, Langdruck erklärt erneut (N2993). Messlauf kartenwert.messung.ts: Elo-Steigerung bleibt.
 - 0.3.133 (6.12.2026): Die acht Kartenfunde des Autors behoben (Wasserfall, Brett auf der Banklehne, Uferecke, Zaunecken in 15 Läufen, Finkenschild als kleine Plakette, Bootsschuppen statt Hütte mit Wasser vor der Tür, Türschwelle über feine Masken mit Dauertest tuerschwelle, Schaukelstuhl neu gezeichnet; N2994). Werkzeug grosskacheln (Karten in Handyausschnitten, docs/spiel/GROSSKACHELN.md), Probelauf Maple Falls; Vorschau zeichnet Auflagen in App-Tiefe. Bots der App mit Pixelporträt, 52 von 84 (App-Chat, N2995). Nächster Schritt: Durchsicht aller übrigen Orte in 11 Paketen (6 App-Chat, 5 eigene Sitzungen), Zweige durchsicht-<paket>, Auftrag gleich für alle.
+- 0.3.150 (7.12.2026, spät): Spieltest P7 zusammengeführt: gehweg.py und gehweg.karten.test.ts
+  (209 #gehe-Momente, 85 Befunde auf 0), ruhigere Wege, Warten vor Figuren, Begleiter voraus.
+  Offen: Lily auf dem Schaukelstuhl (Nische nicht betretbar), Juno und Held 9 px an der Busstelle.
 - 0.3.149 (7.12.2026, spät): Musik nach Wunsch des Autors: Cedar Creek (9 Karten) und Ironwood
   (8 Karten) dorisch und schneller, Kampfthema in jeder Partie (ton/kampfmusik.ts).
 - 0.3.148 (7.12.2026, abends): Spieltest ohne den Autor, erste Funde: Mama (Ironwood), Pruitt

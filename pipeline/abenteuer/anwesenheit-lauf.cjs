@@ -148,4 +148,4 @@ function hauptprogramm(liste) {
 
 if (require.main === module) process.exitCode = hauptprogramm(process.argv.slice(2));
 
-module.exports = { lauf, neuerPruefer };
+module.exports = { lauf, neuerPruefer, sprecherDer, begleiter };

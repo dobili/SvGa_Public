@@ -1,0 +1,139 @@
+/**
+ * Tests der Szenenkarten (skripte/szenenkarten.mjs, Spieltest P1): Szenen trennen, Fotos wählen,
+ * „Davor“-Satz, Karte als Markdown und das Schreiben auf die Platte mit einem kleinen Protokoll.
+ */
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  baueSzenen,
+  davorSatz,
+  GESPRAECHSPAUSE_MS,
+  liesEreignisse,
+  schreibeAlle,
+  schreibeKarte,
+  waehleFotos,
+} from "../../skripte/szenenkarten.mjs";
+import type { Ereignis, Zeilenereignis } from "./protokolltypen";
+
+let zaehler = 0;
+function zeile(
+  karte: string,
+  sprecher: string,
+  zeit: number,
+  rest: Partial<Zeilenereignis> = {},
+): Zeilenereignis {
+  zaehler += 1;
+  return {
+    art: "zeile",
+    nr: zaehler,
+    sprecher,
+    text: `Text ${zaehler}`,
+    wahlen: [],
+    zeit,
+    foto: `${String(zaehler).padStart(5, "0")}.jpg`,
+    held: "5,11",
+    akt: 1,
+    karte,
+    fassung: "grund",
+    stunde: 9,
+    licht: "tag",
+    quests: ["a:0"],
+    figuren: [{ name: "mae", x: 6, y: 11, blick: "links" }],
+    ...rest,
+  };
+}
+
+describe("baueSzenen", () => {
+  it("trennt bei Kartenwechsel und Pause; die Partie gehört zur Szene davor", () => {
+    zaehler = 0;
+    const e: Ereignis[] = [
+      zeile("a.diner", "Mae", 0),
+      zeile("a.diner", "Kim", 1000),
+      { art: "antwort", zeile: 2, antwort: "Ja" },
+      zeile("a.diner", "Mae", 1000 + GESPRAECHSPAUSE_MS + 1),
+      { art: "karte", nr: 1, von: "a.diner", nach: "a.steg", akt: 1, dauerMs: 1500 },
+      zeile("a.steg", "Okafor", 99_000_000),
+      {
+        art: "partie",
+        nr: 1,
+        kennung: "p1",
+        karte: "a.steg",
+        akt: 1,
+        startFen: "x",
+        zuege: ["e2e4"],
+        eigeneFarbe: "white",
+        ausgang: "sieg",
+        ende: "matt",
+        halbzuege: 1,
+        ms: 5000,
+      },
+    ];
+    const s = baueSzenen(e);
+    expect(s.map((x) => x.zeilen.length)).toEqual([2, 1, 1]);
+    expect(s[0]?.antworten.get(2)).toBe("Ja");
+    expect(s[2]?.anreise?.dauerMs).toBe(1500);
+    expect(s[2]?.partien).toHaveLength(1);
+    expect(s.map((x) => x.nr)).toEqual([1, 2, 3]);
+  });
+});
+
+describe("waehleFotos", () => {
+  it("nimmt erste, mittlere, letzte; bei zwei Zeilen beide, bei einer eine", () => {
+    zaehler = 0;
+    const z = [1, 2, 3, 4, 5].map((i) => zeile("k", "A", i));
+    expect(waehleFotos(z).map((x) => x.nr)).toEqual([1, 3, 5]);
+    expect(waehleFotos(z.slice(0, 2))).toHaveLength(2);
+    expect(waehleFotos(z.slice(0, 1))).toHaveLength(1);
+  });
+});
+
+describe("davorSatz und Karte", () => {
+  it("fasst die letzten drei Szenen zusammen und zeigt Anwesende, Foto und Antwort", () => {
+    zaehler = 0;
+    const e: Ereignis[] = [];
+    for (let i = 0; i < 5; i++) {
+      e.push({ art: "karte", nr: i, von: "x", nach: `k${i}`, akt: 1, dauerMs: 100 });
+      e.push(zeile(`k${i}`, `S${i}`, i * 100_000));
+    }
+    e.push({ art: "antwort", zeile: 5, antwort: "Gern" });
+    const s = baueSzenen(e);
+    const davor = davorSatz(s, 4);
+    expect(davor).toContain("k1");
+    expect(davor).toContain("k3");
+    expect(davor).not.toContain("k0,");
+    expect(davorSatz(s, 0)).toContain("Anfang");
+    const letzte = s[4];
+    if (!letzte) throw new Error("Szene fehlt");
+    const md = schreibeKarte(letzte, davor, (f) => `fotos/${f.foto}`);
+    expect(md).toContain("Anwesende im Bild: mae");
+    expect(md).toContain("![Zeile 5");
+    expect(md).toContain("Antwort des Spielers: „Gern“");
+    expect(md).toContain("blickt links");
+  });
+});
+
+describe("schreibeAlle", () => {
+  it("liest das Protokoll, schreibt Karten, Index und kopiert Fotos; kaputte Zeile stört nicht", () => {
+    zaehler = 0;
+    const wurzel = mkdtempSync(join(tmpdir(), "szenenkarten-"));
+    mkdirSync(join(wurzel, "p", "fotos"), { recursive: true });
+    const z1 = zeile("a.diner", "Mae", 0);
+    const z2 = zeile("a.diner", "Kim", 500);
+    writeFileSync(join(wurzel, "p", "fotos", z1.foto), "bild");
+    writeFileSync(join(wurzel, "p", "fotos", z2.foto), "bild");
+    writeFileSync(
+      join(wurzel, "p", "ereignisse.jsonl"),
+      `${JSON.stringify(z1)}\n{kaputt\n${JSON.stringify(z2)}\n`,
+    );
+    expect(
+      liesEreignisse(readFileSync(join(wurzel, "p", "ereignisse.jsonl"), "utf8")),
+    ).toHaveLength(2);
+    const zahl = schreibeAlle(join(wurzel, "p"), join(wurzel, "z"));
+    expect(zahl).toBe(1);
+    expect(existsSync(join(wurzel, "z", "szene-001.md"))).toBe(true);
+    expect(existsSync(join(wurzel, "z", "fotos", z1.foto))).toBe(true);
+    expect(readFileSync(join(wurzel, "z", "index.md"), "utf8")).toContain("a.diner");
+  });
+});

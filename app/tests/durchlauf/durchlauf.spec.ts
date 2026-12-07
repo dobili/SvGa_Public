@@ -34,6 +34,7 @@ import { liesLage, liesSpeicher, signatur, type Lage } from "./lage";
 import { Messung } from "./messung";
 import { spielePartie } from "./partie";
 import { Planer } from "./planer";
+import { Protokollant, PROTOKOLL_FENSTER } from "./protokoll";
 import { Randpruefung } from "./randpruefung";
 import { Rueckmeldungsbeobachter } from "./rueckmeldung";
 import { blaettereTagebuch, dreheUm, Eiliger } from "./eilig";
@@ -55,6 +56,8 @@ const BIS_ORT = process.env.DURCHLAUF_BIS_ORT ?? "";
  * nach dem Abspann weiter, bis zum Epilog.
  */
 const BIS_QUEST = process.env.DURCHLAUF_BIS_QUEST ?? "";
+/** Mit DURCHLAUF_PROTOKOLL=ORDNER schreibt der Lauf das Spielprotokoll (protokoll.ts, Spieltest P1). */
+const PROTOKOLL_ORDNER = process.env.DURCHLAUF_PROTOKOLL ?? "";
 const ADRESSE = `http://localhost:${process.env.PLAYWRIGHT_PORT ?? "4183"}`;
 /** Stand der Simulation zu Beginn eines Akts (aktstand.cjs), sonst leer: Spiel von vorn. */
 const STAND_DATEI = process.env.DURCHLAUF_STAND ?? "";
@@ -194,8 +197,10 @@ test("Spieler-Durchlauf des Schach-Abenteuers", async () => {
   const messung = new Messung(ordner);
   mkdirSync(join(ordner, "bilder"), { recursive: true });
   const beschreibung = devices[FORMAT === "quer" ? "Pixel 7 landscape" : "Pixel 7"];
+  // Protokollfotos: hoch 390 × 844 (Auftrag P1); sonst das Gerät des Durchlaufs.
   const geraet = {
-    viewport: beschreibung.viewport,
+    viewport:
+      PROTOKOLL_ORDNER && FORMAT === "hoch" ? { ...PROTOKOLL_FENSTER } : beschreibung.viewport,
     userAgent: beschreibung.userAgent,
     deviceScaleFactor: beschreibung.deviceScaleFactor,
     isMobile: beschreibung.isMobile,
@@ -214,6 +219,8 @@ test("Spieler-Durchlauf des Schach-Abenteuers", async () => {
   kontext.setDefaultNavigationTimeout(SEITEN_FRIST_MS);
   const seite = kontext.pages()[0] ?? (await kontext.newPage());
   await installiereWache(seite);
+  // Haken für die Figuren im Ausschnitt (oberwelt/protokollhaken.ts), nur mit Protokoll.
+  if (PROTOKOLL_ORDNER) await seite.addInitScript("window.__protokollAn = true;");
   seite.on("pageerror", (e) => messung.fund("ausnahme", e.message.slice(0, 300)));
   // Fehlende Bilder und Konsolenfehler (Nachtauftrag 23.11.2026: neue PixelLab-Figuren und Tiere).
   seite.on("console", (m) => {
@@ -231,6 +238,7 @@ test("Spieler-Durchlauf des Schach-Abenteuers", async () => {
     gehalten: null,
     schwach: new Schwaechling(ordner),
     eilig: new Eiliger(),
+    ...(PROTOKOLL_ORDNER ? { protokoll: new Protokollant(join(PROTOKOLL_ORDNER, FORMAT)) } : {}),
   };
   const daten = ladeSpieldaten();
   const planer = new Planer(daten, process.env.DURCHLAUF_NUR_HAUPTQUEST === "1");
@@ -270,6 +278,7 @@ test("Spieler-Durchlauf des Schach-Abenteuers", async () => {
       rueck.vorher((await liesSpeicher(seite)).stand?.nachErgebnis);
       const partie = await mitFrist(spielePartie(lauf, g), "Partie");
       const beendet = partie !== null && partie.ausgang !== "offen";
+      lauf.protokoll?.partie(partie, (await liesSpeicher(seite)).partie, messung.akt);
       rueck.nachher(`Partie ${partie?.kennung ?? "?"} (${partie?.ausgang ?? "?"})`, beendet);
     } else if (lage.bild === "aufgaben") {
       rueck.vorher((await liesSpeicher(seite)).stand?.nachErgebnis);
@@ -303,6 +312,7 @@ test("Spieler-Durchlauf des Schach-Abenteuers", async () => {
           vergissWiederholungen(g);
         }
         messung.karte = stand.position.karte;
+        lauf.protokoll?.sahKarte(stand.position.karte, stand.handlung.akt);
         if (BIS_AKT > 0 && stand.handlung.akt >= BIS_AKT) {
           grund = `Akt ${BIS_AKT} erreicht`;
           break;

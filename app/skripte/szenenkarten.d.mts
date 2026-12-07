@@ -1,0 +1,32 @@
+// Typen zu skripte/szenenkarten.mjs, damit der Komponententest sie ohne any nutzen kann.
+import type {
+  Ereignis,
+  Zeilenereignis,
+  Partieereignis,
+  Kartenereignis,
+} from "../tests/durchlauf/protokolltypen";
+
+export interface Szene {
+  nr: number;
+  zeilen: Zeilenereignis[];
+  antworten: Map<number, string>;
+  partien: Partieereignis[];
+  anreise: Kartenereignis | null;
+}
+
+export const GESPRAECHSPAUSE_MS: number;
+export const FOTOS_JE_KARTE: number;
+export const DAVOR_SZENEN: number;
+export function liesEreignisse(text: string): Ereignis[];
+export function baueSzenen(ereignisse: readonly Ereignis[]): Szene[];
+export function waehleFotos(zeilen: readonly Zeilenereignis[]): Zeilenereignis[];
+export function auszug(text: string, laenge?: number): string;
+export function szeneKurz(s: Szene): string;
+export function davorSatz(szenen: readonly Szene[], index: number): string;
+export function anwesende(zeilen: readonly Zeilenereignis[]): string[];
+export function schreibeKarte(
+  szene: Szene,
+  davor: string,
+  fotoPfad: (zeile: Zeilenereignis) => string,
+): string;
+export function schreibeAlle(protokoll: string, ziel: string, akt?: number): number;

@@ -10,9 +10,15 @@
  * liegt; die Grenze darf nur sinken. Ausnahmen mit Grund stehen in GEPRUEFT.
  * Abhängigkeiten: abenteuer-oberflaeche.ts, abenteuer-affe.ts, hilfen.ts.
  */
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
-import { messeFenster, schreibeBefunde, type Befund } from "./abenteuer-oberflaeche";
+import { schreibeBefunde } from "./abenteuer-oberflaeche";
+import { messeAlleFenster, stelleAufEnglisch } from "./abenteuer-oberflaeche-fenster";
+
+// Läuft nur in Chromium (CDP, Firefox über eigenen Start); WebKit liefert für die Messung keinen Mehrwert.
+test.beforeEach(({ browserName }) => {
+  test.skip(browserName !== "chromium", "Oberflächenmessung nur in Chromium");
+});
 
 /** Formate: Name und Fenstergröße in CSS-Pixeln. */
 const FORMATE = [
@@ -46,51 +52,6 @@ const GEPRUEFT: Readonly<Record<string, string>> = {
     "wie in der Welt: die vier Marken liegen absichtlich übereinander",
 };
 
-/** Fenster, die über Knöpfe der Oberwelt zu öffnen sind: Name → Kennung des Knopfs. */
-const FENSTER = [
-  { name: "menue", knopf: "abenteuer-menueknopf", offen: "abenteuer-menue" },
-  { name: "tagebuch", knopf: "abenteuer-tagebuchknopf", offen: "abenteuer-tagebuch" },
-  { name: "reisen", knopf: "abenteuer-reisenknopf", offen: "" },
-  { name: "reisebrett", knopf: "abenteuer-reisebrettknopf", offen: "" },
-] as const;
-
-/** Stellt die App auf Englisch (gemerkte Wahl) und lädt die Welt neu; die Starthilfe erwartet Deutsch. */
-async function stelleAufEnglisch(seite: Page): Promise<void> {
-  await seite.evaluate(() => window.localStorage.setItem("svga.sprache", "en"));
-  await seite.reload();
-  await seite.goto("/app/#abenteuer");
-  await expect(seite.locator(".abenteuer-welt canvas")).toBeVisible({ timeout: 40000 });
-  await seite.waitForTimeout(800);
-}
-
-/** Schließt, was offen ist, mit Escape und dem Zurück-Knopf. */
-async function schliesse(seite: Page): Promise<void> {
-  await seite.keyboard.press("Escape");
-  await seite.waitForTimeout(300);
-  const offen = seite.locator(
-    ".abenteuer-menue, [data-testid='abenteuer-tagebuch'], [role=dialog]",
-  );
-  if (
-    await offen
-      .last()
-      .isVisible()
-      .catch(() => false)
-  ) {
-    await offen
-      .last()
-      .getByRole("button")
-      .filter({
-        hasText:
-          /Weiterspielen|Schlie(ß|ss)en|Doch nicht|Zurück|Close|Resume|Never mind|Back|Cancel|Continue/,
-      })
-      .first()
-      .click({ timeout: 3000 })
-      .catch(() => undefined);
-    await seite.waitForTimeout(300);
-  }
-  await expect(offen).toHaveCount(0, { timeout: 3000 });
-}
-
 for (const format of FORMATE) {
   for (const sprache of SPRACHEN) {
     test(`Fenster ${format.name} ${sprache}: Überlauf, Tippflächen, Platzhalter, axe`, async ({
@@ -100,20 +61,7 @@ for (const format of FORMATE) {
       await page.setViewportSize(format.groesse);
       await starteMitStand(page, GRUNDSTAND);
       if (sprache === "en") await stelleAufEnglisch(page);
-      const alle: Befund[] = [];
-      alle.push(...(await messeFenster(page, "welt")));
-      for (const f of FENSTER) {
-        const knopf = page.getByTestId(f.knopf);
-        if (!(await knopf.isVisible().catch(() => false))) {
-          // Knopf fehlt im Stand: als Hinweis melden, nicht als harten Fund.
-          alle.push({ art: "hinweisKlein", fenster: f.name, stelle: "knopf-fehlt", text: f.knopf });
-          continue;
-        }
-        await knopf.click();
-        await page.waitForTimeout(600);
-        alle.push(...(await messeFenster(page, f.name)));
-        await schliesse(page);
-      }
+      const alle = await messeAlleFenster(page);
       schreibeBefunde(`fenster-${format.name}-${sprache}`, alle);
       const hart = alle.filter(
         (b) => HART.has(b.art) && !GEPRUEFT[`${b.fenster}|${b.art}|${b.stelle}`],

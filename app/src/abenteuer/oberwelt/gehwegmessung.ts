@@ -18,7 +18,12 @@ export interface Spurbild {
   readonly y: number;
   readonly bild: string;
   readonly gefolge: readonly { readonly x: number; readonly y: number }[];
+  /** Mitten fester Körper (Statisten, Tiere, Figuren) näher als NAH_PX am Helden. */
+  readonly koerper: readonly { readonly x: number; readonly y: number }[];
 }
+
+/** Körper so nah (Pixel) am Helden schreibt die Spur mit. */
+const NAH_PX = 24;
 
 /** Höchstens so viele Bilder (eine Minute bei 60 Bildern je Sekunde). */
 const HOECHSTENS = 3600;
@@ -41,6 +46,12 @@ export function richteGehwegmessungEin(
         ? [{ x: k.x, y: k.y }]
         : [],
     );
-    spur.push({ t: zeit, x: h.x, y: h.y, bild, gefolge });
+    const koerper = z.szene.children.list.flatMap((k) => {
+      const b = (k as Phaser.GameObjects.GameObject & { body?: unknown }).body;
+      if (!(b instanceof Phaser.Physics.Arcade.StaticBody) || !b.enable) return [];
+      const nah = Math.abs(b.center.x - h.x) < NAH_PX && Math.abs(b.center.y - h.y) < NAH_PX;
+      return nah && b.width < NAH_PX ? [{ x: b.center.x, y: b.center.y }] : [];
+    });
+    spur.push({ t: zeit, x: h.x, y: h.y, bild, gefolge, koerper });
   });
 }

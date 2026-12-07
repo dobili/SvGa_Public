@@ -7,10 +7,13 @@
  * reservierteFelder), und er startet so viel später, dass er keine laufende Bahn kreuzt
  * (starteBahn, wegzeit.ts). Am Ziel wird das Feld wieder frei.
  * Rolle im Gesamtbild: Werkzeug von fuehrungsschicht.ts (aus ihr gelöst, Größengrenze).
- * Abhängigkeiten: phaser (Typen), gefuehrterweg.ts (Typ), wegzeit.ts.
+ * Dazu der Weg des Helden für den Vorlauf der Begleiter (vorlauf.ts).
+ * Dazu die Punkte der anderen Figuren für die Heldführung (figurenpunkte).
+ * Abhängigkeiten: phaser, gefuehrterweg.ts (Typ), vorlauf.ts (Typ), wegzeit.ts.
  */
-import type Phaser from "phaser";
+import Phaser from "phaser";
 import type { Feld } from "./gefuehrterweg";
+import type { Vorlauf } from "./vorlauf";
 import { endeVon, verzug, type Bahn } from "./wegzeit";
 
 /** Ein laufender Weg: Zielfeld und, sobald er losgeht, seine Bahn in der Zeit. */
@@ -20,6 +23,19 @@ interface Unterwegs {
 }
 
 const unterwegs = new WeakMap<Phaser.Scene, Map<Phaser.GameObjects.Sprite, Unterwegs>>();
+/** Der geführte Weg des Helden, solange er läuft (vorlauf.ts: Begleiter gehen voraus). */
+const vorlaeufe = new WeakMap<Phaser.Scene, Vorlauf>();
+
+/** Setzt oder löscht (null) den Weg des Helden für die Begleiter. */
+export function setzeVorlauf(szene: Phaser.Scene, v: Vorlauf | null): void {
+  if (v) vorlaeufe.set(szene, v);
+  else vorlaeufe.delete(szene);
+}
+
+/** Der laufende Weg des Helden, oder undefined. */
+export function vorlaufVon(szene: Phaser.Scene): Vorlauf | undefined {
+  return vorlaeufe.get(szene);
+}
 
 /** Trägt einen Weg mit seinem Zielfeld ein. Ausgabe: gibt das Feld wieder frei (am Ziel). */
 export function reserviere(
@@ -63,4 +79,24 @@ export function starteBahn(
   const eintrag = alle?.get(wer);
   if (eintrag) eintrag.bahn = { ...bahn, ab: jetzt + d };
   return d;
+}
+
+/**
+ * Punkte der sichtbaren Figuren mit Namen, ohne Held, Begleiter (gehen voraus, vorlauf.ts) und den
+ * Geist Ambrose („begleiter:“, sperrt keinen Weg); vor beiden wartete der Held sonst (Steg, Bus).
+ */
+export function figurenpunkte(
+  szene: Phaser.Scene,
+  held: Phaser.GameObjects.Sprite,
+): { x: number; y: number }[] {
+  return szene.children.list.flatMap((k) =>
+    k instanceof Phaser.GameObjects.Sprite &&
+    k !== held &&
+    k.name &&
+    !/^(gefolge|begleiter):/.test(k.name) &&
+    k.visible &&
+    k.alpha > 0
+      ? [{ x: k.x, y: k.y }]
+      : [],
+  );
 }

@@ -43,13 +43,20 @@ import {
 } from "./gefuehrterweg";
 import { fusskachel } from "./heldkoerper";
 import { Heldfuehrung } from "./heldfuehrung";
-
-export type { Heldfuehrung } from "./heldfuehrung";
+import { seitenwahl } from "./vorlauf";
 import { wegpunkte } from "./wegpunkte";
-import { gehtGerade, reserviere, reservierteFelder, starteBahn } from "./wegregister";
+import {
+  figurenpunkte,
+  gehtGerade,
+  reserviere,
+  reservierteFelder,
+  setzeVorlauf,
+  starteBahn,
+} from "./wegregister";
 import { mitSchritt, punktAuf, stelleAuf, type Begehbar, type Zellfrei } from "./standlage";
 import { tiefeIn } from "./stehtiefe";
 import type { Tiefenmoebel } from "./heldtiefe";
+export type { Heldfuehrung } from "./heldfuehrung";
 
 /** Gehzeit einer Figur je Kachel (ms), etwa so schnell wie der Held. */
 const FIGUR_MS_JE_KACHEL = 260;
@@ -198,13 +205,16 @@ export function fuehre(z: Fuehrungszugang, auftrag: Wegauftrag, platz = true): P
     });
 }
 
-/** Punkte der sichtbaren Figuren mit Namen (auch Begleiter, gefolgeschicht.ts), ohne den Helden. */
-function figurenpunkte(z: Fuehrungszugang): { x: number; y: number }[] {
-  return z.szene.children.list.flatMap((k) =>
-    k instanceof Phaser.GameObjects.Sprite && k !== z.held && k.name && k.visible && k.alpha > 0
-      ? [{ x: k.x, y: k.y }]
-      : [],
+/** Ein freies Nachbarfeld des Wegendes, das nicht auf dem Weg liegt (Standpunkt), oder null. */
+function seitenpunkt(z: Fuehrungszugang, weg: readonly Feld[]): { x: number; y: number } | null {
+  const ende = weg.at(-1);
+  if (!ende) return null;
+  const auf = new Set(weg.map((f) => `${f.x},${f.y}`));
+  const p = (f: Feld) => punktAuf(z.weg ?? z.frei, f, z.kachel);
+  const seiten = endfelder(ende, true, freiFuer(z, z.held)).filter(
+    (f) => !auf.has(`${f.x},${f.y}`),
   );
+  return seitenwahl(p(ende), seiten.map(p)); // möglichst ohne Berührung (vorlauf.ts)
 }
 
 /** Der Held tritt zur Seite, wenn die Figur dann ihr Ziel erreicht (gefuehrterweg.ts); sonst null. */
@@ -250,13 +260,21 @@ function fuehreHeld(
   return new Promise((fertig) => {
     const ende = () => {
       z.setzeFuehrung(null);
+      setzeVorlauf(z.szene, null);
       if (blick) z.blicke(blick);
       fertig();
     };
     const punkte = punkteFuer(z, z.held, weg);
-    const andere = () => figurenpunkte(z);
-    const los = () =>
+    const andere = () => figurenpunkte(z.szene, z.held);
+    const los = () => {
+      // Begleiter auf dem Weg gehen voraus und treten am Ende zur Seite (vorlauf.ts).
+      const vorlauf = {
+        punkte: [{ x: z.held.x, y: z.held.y }, ...punkte],
+        seite: seitenpunkt(z, weg),
+      };
+      setzeVorlauf(z.szene, vorlauf);
       z.setzeFuehrung(new Heldfuehrung(punkte, weg.at(-1) ?? null, ende, neuPlanen, andere));
+    };
     const verzug = starteBahn(z.szene, z.held, punkte, HELD_TEMPO);
     if (verzug > 0) z.szene.time.delayedCall(verzug, los);
     else los();

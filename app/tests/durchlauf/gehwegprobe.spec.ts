@@ -41,7 +41,11 @@ function werte(spur: readonly Spurbild[]) {
   let naechste = Number.POSITIVE_INFINITY;
   for (let i = 1; i < spur.length; i++) {
     const [a, b] = [spur[i - 1] as Spurbild, spur[i] as Spurbild];
-    const richtung = (s: Spurbild) => s.bild.replace(/:\d+$/, "").split("_").at(-1) ?? s.bild;
+    // Mit Figurbogen: Richtung aus dem Namen der Laufanimation; Platzhalter: der Rahmen je Blick.
+    const richtung = (s: Spurbild) => {
+      const [animation = "", rahmen = ""] = s.bild.split(":");
+      return animation ? (animation.split("_").at(-1) ?? animation) : rahmen;
+    };
     if (richtung(a) !== richtung(b)) wechsel.push(b.t);
     const steht = a.x === b.x && a.y === b.y;
     // Ein Hänger: so lange still, und danach geht er weiter (am Ziel steht er zu Recht).

@@ -14,7 +14,8 @@
  * - Ein Punkt gilt als erreicht, wenn der Held ihn bis auf NAH erreicht oder überschritten hat
  *   (bei langsamen Bildern kein Pendeln um den Punkt).
  * - Kommt er HAENGT_MS nicht voran (Statist, Begleiter, Figur im Weg), plant die Führung neu, mit
- *   den Figuren, wie sie jetzt stehen; erst wenn das nicht hilft, rückt er wie früher weiter.
+ *   den Figuren, wie sie jetzt stehen; erst wenn das nicht hilft, rückt er weiter, höchstens eine
+ *   Kachel auf einmal.
  * - Geht oder steht eine andere Figur dicht vor ihm (`andere`, etwa die Begleiterin oder Mrs. Okafor,
  *   die vorausgeht), bleibt er stehen, statt in sie hineinzulaufen.
  * Rolle im Gesamtbild: szene.ts fragt in jedem Bild `schritt`; fuehrungsschicht.ts legt die Führung
@@ -26,12 +27,16 @@ import type { Wegpunkt } from "./wegpunkte";
 /** So nah (Pixel) an einem Wegpunkt gilt er als erreicht. */
 const NAH = 1;
 /** Kommt der Held so lange nicht voran (ms), plant die Führung neu. */
-const HAENGT_MS = 500;
+const HAENGT_MS = 350;
 /** So oft plant sie neu, danach rückt sie ihn weiter (wie früher). */
 const NEUPLANUNGEN = 2;
 /** Um so viele Pixel muss er dem Punkt näherkommen, damit es als Fortschritt zählt. */
 const FORTSCHRITT_PX = 0.5;
 const MS_JE_SEKUNDE = 1000;
+/** So weit (Pixel) quer zur Strecke rückt die Führung den Helden genau auf sie. */
+const QUER_PX = 1;
+/** Weiter als so viele Pixel rückt die Führung den Helden nie auf einmal (eine Kachel). */
+const RUECKEN_PX = 16;
 /** So weit (Pixel) voraus schaut der Held nach anderen Figuren. */
 const VORAUS_PX = 6;
 /** Näher (waagerecht, senkrecht in Pixeln) überlappen zwei Fußkörper (heldkoerper.ts, 12 × 4). */
@@ -89,6 +94,7 @@ export class Heldfuehrung {
     const ziel = this.punkte[this.index];
     if (!ziel) return this.beende();
     this.von ??= { x: held.x, y: held.y };
+    this.aufDerStrecke(held, ziel);
     const dx = ziel.x - held.x;
     const dy = ziel.y - held.y;
     const weite = Math.hypot(dx, dy);
@@ -117,6 +123,21 @@ export class Heldfuehrung {
         Math.abs(o.y - vorne.y) < NAEHE.y &&
         Math.hypot(o.x - vorne.x, o.y - vorne.y) < Math.hypot(o.x - held.x, o.y - held.y),
     );
+  }
+
+  /**
+   * Hält den Helden quer zur Laufrichtung genau auf einem geraden Stück. Warum (Gehwegprobe
+   * 7.12.2026, Laterne in Cedar Creek): Wegpunkte führen den Fußkörper oft genau an einer Sperrkante
+   * entlang; wich er durch Rundung 0,02 Pixel ab, hielt ihn die Physik eine Sekunde fest.
+   */
+  private aufDerStrecke(held: Gefuehrter, ziel: Wegpunkt): void {
+    const von = this.von;
+    if (!von) return;
+    const nah = (a: number, b: number) => Math.abs(a - b) < QUER_PX;
+    if (von.x === ziel.x && held.x !== ziel.x && nah(held.x, ziel.x))
+      held.setPosition(ziel.x, held.y);
+    if (von.y === ziel.y && held.y !== ziel.y && nah(held.y, ziel.y))
+      held.setPosition(held.x, ziel.y);
   }
 
   /** Hat der Held den Punkt auf seinem Stück überschritten (Abstand vom Anfang größer als das Stück)? */
@@ -165,7 +186,14 @@ export class Heldfuehrung {
         return this.schritt(held, tempo, 0);
       }
     }
-    return this.weiter(held, ziel, tempo);
+    // Wie früher weiterrücken, aber höchstens eine Kachel: Wegpunkte liegen oft weit auseinander,
+    // und ein Sprung über den ganzen Steg sah aus wie Teleportieren (Gehwegprobe 7.12.2026).
+    const dx = ziel.x - held.x;
+    const dy = ziel.y - held.y;
+    const weite = Math.hypot(dx, dy);
+    if (weite <= RUECKEN_PX) return this.weiter(held, ziel, tempo);
+    held.setPosition(held.x + (dx / weite) * RUECKEN_PX, held.y + (dy / weite) * RUECKEN_PX);
+    return null;
   }
 
   private beende(): null {

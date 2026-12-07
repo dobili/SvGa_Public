@@ -1,0 +1,80 @@
+"""B6 Anfassbares ohne Auslöser: Truhe, Briefkasten, Klavier, Glocke … tun nichts, wenn man sie antippt.
+
+Regel: MENSCHLICHES_AUGE B6 („Anfassbares ohne Wirkung“). Ein Mensch tippt, was bedienbar aussieht:
+Truhe, Schild, Brett, Glocke. Antwortet das Spiel nicht, merkt er sich: „Hier geht nichts.“
+
+Der Katalog im privaten Repository sagt nicht, was bedienbar aussieht; darum steht die Einordnung
+nach dem Wortstamm des Möbelnamens hier (``STARK``: ein Mensch erwartet eine Wirkung; ``LESBAR``:
+Schild, Tafel, Plakat: er erwartet einen Satz zum Lesen). Gesucht wird jedes solche Möbel einer
+Szene ohne wirksamen Auslöser in der Nähe (``spieltest_daten.ausloeser_nahe``). Das Möbel zählt
+mit, auf dem es steht (``auf``). Gewissheit: ``hoch`` für STARK in Innenräumen, ``mittel`` für STARK
+draußen und LESBAR in Innenräumen, ``niedrig`` für LESBAR draußen (viele Schilder sind Kulisse).
+
+Aufruf: ``python -m pipeline.abenteuer.anfassbares [--alle] [--lesbar] [--kulisse]`` (ohne
+Schalter nur STARK). Der Dauertest zählt STARK gegen eine Obergrenze, die nur sinkt.
+Abhängigkeiten: spieltest_daten.py.
+"""
+
+import re
+import sys
+
+from pipeline.abenteuer.anfassbares_geprueft import GEPRUEFT
+from pipeline.abenteuer.spieltest_daten import (
+    Fund,
+    Welt,
+    ausloeser_nahe,
+    lade_welt,
+    melde,
+    objektfeld,
+)
+
+# Wortstämme (kleingeschrieben im Möbelnamen); Dekor wie „Bretterstapel“ und „Kistenstapel“ zählt nicht.
+STARK = re.compile(
+    r"truhe|briefkasten|klavier|jukebox|automat|schalter|glocke|kasse|globus|teleskop|fernglas"
+    r"|schachbrett|schachuhr|schachtisch|radio|laptop|tresor|trinkbrunnen|pumpe"
+)
+# Kulisse: Spind, Kiste, Kühlschrank, Herd stehen meist herum; ein Mensch tippt sie nur manchmal an.
+KULISSE = re.compile(r"spind|kuehlschrank|herd(?!topf)|kiste(?!nstapel)")
+# Hinweis: Fahrrad, Bank usw. gelten nicht als bedienbar.
+LESBAR = re.compile(r"schild|tafel|plakat|weltkarte|sternkarte|wanderkarte|vitrine|infotafel")
+KEIN_ZIEL = re.compile(r"stapel|leer|kaputt|kisten|haltestellenschild|ortsschild|stationsschild")
+
+
+def pruefe(welt: Welt, lesbar: bool = False, kulisse: bool = False) -> list[Fund]:
+    """Alle STARK- (mit ``lesbar`` auch LESBAR-, mit ``kulisse`` auch KULISSE-)Möbel ohne Auslöser."""
+    funde: dict[str, Fund] = {}
+    for karte, fassungen in sorted(welt.szenen.items()):
+        for szene in fassungen:
+            for objekt in szene["objekte"]:
+                name = objekt.get("moebel", "")
+                klein = name.lower()
+                stark = bool(STARK.search(klein)) and not KEIN_ZIEL.search(klein)
+                nur_kulisse = kulisse and not stark and bool(KULISSE.search(klein))
+                nur_lesbar = not stark and bool(LESBAR.search(klein)) and not KEIN_ZIEL.search(klein)
+                feld = objektfeld(szene, objekt)
+                if not feld or not (stark or nur_kulisse or (lesbar and nur_lesbar)):
+                    continue
+                if ausloeser_nahe(welt, szene, feld, links=1, rechts=2):
+                    continue
+                innen = szene.get("art") == "innen"
+                gewissheit = "niedrig" if nur_kulisse or (nur_lesbar and not innen) else (
+                    "hoch" if stark and innen else "mittel"
+                )
+                stelle = f"{karte} {name} {feld[0]},{feld[1]}"
+                satz = (
+                    "Ich tippe das Ding an, aber es passiert nichts."
+                    if stark or nur_kulisse
+                    else "Ich tippe auf das Schild, aber es steht kein Text da."
+                )
+                funde.setdefault(stelle, Fund("B6", stelle, satz, gewissheit))
+    return list(funde.values())
+
+
+def main(argv: list[str]) -> int:
+    funde = pruefe(lade_welt(), "--lesbar" in argv, "--kulisse" in argv)
+    offen = melde(funde, GEPRUEFT, "--alle" in argv)
+    return 1 if offen else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -13,6 +13,8 @@ import {
   liesEreignisse,
   schreibeAlle,
   schreibeKarte,
+  FOTOS_HOECHSTENS,
+  figurName,
   sprecherImBild,
   sprecherName,
   waehleFotos,
@@ -110,7 +112,7 @@ describe("davorSatz und Karte", () => {
     if (!letzte) throw new Error("Szene fehlt");
     const md = schreibeKarte(letzte, davor, (f) => `fotos/${f.foto}`);
     expect(md).toContain(
-      "Figuren im Kameraausschnitt (irgendwann in der Szene, auch unter dem Dialogfenster): mae",
+      "Figuren im Kameraausschnitt (irgendwann in der Szene, auch unter dem Dialogfenster): Mae",
     );
     expect(md).toContain("![Zeile 5");
     expect(md).toContain("Antwort des Spielers: „Gern“");
@@ -162,5 +164,23 @@ describe("Sprecher in der Karte (Mängel aus dem Lauf Akt 1, 7.12.2026)", () => 
       zeile("a.diner", "Mae", GESPRAECHSPAUSE_MS * 4, { text: "Neu" }),
     ]);
     expect(davorSatz(szenen, 2).split("; dann ")).toHaveLength(1);
+  });
+});
+
+describe("Namen und Fotos (Lauf Akt 3, 7.12.2026)", () => {
+  it("nennt Figuren mit Namen statt Kennung", () => {
+    expect(figurName("gefolge:juno")).toMatch(/\(Begleitung\)$/);
+    expect(figurName("unbekannteKennung")).toBe("unbekannteKennung");
+  });
+
+  it("zeigt lange Szenen mit mehr Fotos, höchstens FOTOS_HOECHSTENS", () => {
+    zaehler = 0;
+    const viele = Array.from({ length: 50 }, (_, i) => zeile("a.diner", "Mae", i));
+    const fotos = waehleFotos(viele);
+    expect(fotos).toHaveLength(4);
+    expect(fotos[0]).toBe(viele[0]);
+    expect(fotos.at(-1)).toBe(viele[49]);
+    const sehrViele = Array.from({ length: 200 }, (_, i) => zeile("a.diner", "Mae", i));
+    expect(waehleFotos(sehrViele)).toHaveLength(FOTOS_HOECHSTENS);
   });
 });

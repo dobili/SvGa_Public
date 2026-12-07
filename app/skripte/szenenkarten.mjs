@@ -25,13 +25,22 @@ import {
   renameSync,
   writeFileSync,
 } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** Pause zwischen zwei Zeilen, ab der ein neues Gespräch beginnt (ms). */
 export const GESPRAECHSPAUSE_MS = 15_000;
-/** So viele Fotos zeigt eine Karte höchstens. */
+/** So viele Fotos zeigt eine Karte mindestens (wenn die Szene so viele Zeilen hat). */
 export const FOTOS_JE_KARTE = 3;
+/** Je so viele Zeilen ein Foto mehr (lange Szenen: der Wendepunkt fehlte, Lauf Akt 3). */
+const ZEILEN_JE_FOTO = 12;
+/** Höchstens so viele Fotos je Karte. */
+export const FOTOS_HOECHSTENS = 6;
+/** Spieltexte mit den Namen der Figuren (`figur.<kennung>.name`). */
+const SPIELTEXTE = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "../../inhalte/abenteuer/texte/de.json",
+);
 /** Breite der Fotos in den Karten (Bildpunkte; das Protokoll fotografiert 1024 breit). */
 export const FOTOBREITE = 512;
 /** So viele frühere Szenen fasst der „Davor“-Satz zusammen. */
@@ -97,11 +106,38 @@ export function baueSzenen(ereignisse) {
   return gueltig;
 }
 
-/** Zwei bis drei Zeilen, die die Szene zeigen: erste, mittlere (ab 3 Zeilen) und letzte. */
+/**
+ * Zeilen, die die Szene zeigen: gleichmäßig verteilt von der ersten bis zur letzten, 3 Fotos und je
+ * ZEILEN_JE_FOTO Zeilen über 36 eines mehr, höchstens FOTOS_HOECHSTENS.
+ * Beispiel: 5 Zeilen → erste, dritte, fünfte; 50 Zeilen → 4 Fotos.
+ */
 export function waehleFotos(zeilen) {
-  if (zeilen.length <= 2) return [...zeilen];
-  const mitte = zeilen[Math.floor(zeilen.length / 2)];
-  return [zeilen[0], mitte, zeilen[zeilen.length - 1]].slice(0, FOTOS_JE_KARTE);
+  const zahl = Math.min(
+    zeilen.length,
+    FOTOS_HOECHSTENS,
+    Math.max(FOTOS_JE_KARTE, Math.floor(zeilen.length / ZEILEN_JE_FOTO)),
+  );
+  if (zahl <= 1) return zeilen.slice(0, zahl);
+  const stellen = Array.from({ length: zahl }, (_, i) =>
+    Math.round((i * (zeilen.length - 1)) / (zahl - 1)),
+  );
+  return [...new Set(stellen)].map((i) => zeilen[i]);
+}
+
+let namen = null;
+/**
+ * Lesbarer Name einer Figurenkennung aus den Spieltexten, ohne Präfix „gefolge:“.
+ * Beispiel: „gefolge:juno“ → „Juno (Begleitung)“, „botIgor“ → Name aus figur.botIgor.name.
+ * Sonderfall: unbekannte Kennung bleibt stehen.
+ */
+export function figurName(kennung) {
+  if (namen === null) {
+    namen = existsSync(SPIELTEXTE) ? JSON.parse(readFileSync(SPIELTEXTE, "utf8")) : {};
+  }
+  const begleitung = kennung.startsWith("gefolge:");
+  const roh = begleitung ? kennung.slice("gefolge:".length) : kennung;
+  const name = roh === "held" ? "Held" : (namen[`figur.${roh}.name`] ?? roh);
+  return begleitung ? `${name} (Begleitung)` : name;
 }
 
 /** Uhrzeit der Spielstunde als „07 Uhr“. */
@@ -159,7 +195,9 @@ export function sprecherName(roh) {
 export function sprecherImBild(zeile) {
   const name = sprecherName(zeile.sprecher).split(/[\s(]/)[0].toLowerCase();
   if (!name) return "Erzähler";
-  const da = (zeile.figuren ?? []).some((f) => f.name.toLowerCase().includes(name));
+  const da = (zeile.figuren ?? []).some(
+    (f) => f.name.toLowerCase().includes(name) || figurName(f.name).toLowerCase().startsWith(name),
+  );
   return da ? "ja" : "nein";
 }
 
@@ -167,13 +205,13 @@ export function sprecherImBild(zeile) {
 function figurenText(figuren) {
   if (!figuren || figuren.length === 0) return "keine Angabe (Haken lieferte nichts)";
   return figuren
-    .map((f) => `${f.name} (${f.x},${f.y}${f.blick ? `, blickt ${f.blick}` : ""})`)
+    .map((f) => `${figurName(f.name)} (${f.x},${f.y}${f.blick ? `, blickt ${f.blick}` : ""})`)
     .join(", ");
 }
 
 /** Namen aller Figuren, die in irgendeiner Zeile der Szene im Ausschnitt standen. */
 export function anwesende(zeilen) {
-  return [...new Set(zeilen.flatMap((z) => (z.figuren ?? []).map((f) => f.name)))];
+  return [...new Set(zeilen.flatMap((z) => (z.figuren ?? []).map((f) => figurName(f.name))))];
 }
 
 /**

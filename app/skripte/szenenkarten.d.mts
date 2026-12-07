@@ -18,6 +18,8 @@ export const GESPRAECHSPAUSE_MS: number;
 export const FOTOS_JE_KARTE: number;
 export const DAVOR_SZENEN: number;
 export const FOTOBREITE: number;
+export const FOTOS_HOECHSTENS: number;
+export function figurName(kennung: string): string;
 export function verkleinereFotos(ordner: string): Promise<number>;
 export function liesEreignisse(text: string): Ereignis[];
 export function baueSzenen(ereignisse: readonly Ereignis[]): Szene[];

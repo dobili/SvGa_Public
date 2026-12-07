@@ -23,6 +23,7 @@ import {
 import type { Ausgang, Nadelstufe } from "../schnittstelle/partie";
 import type { Abenteuerstand, Partiekarten } from "../schnittstelle/spielstand";
 import { ambroseNichtDa } from "./abwesenheit";
+import { beimAusspielen } from "./kartendauer";
 // Kartenregel im neuen Durchlauf (Neues Spiel+): hier mit angeboten, damit die Deckwahl der
 // Oberwelt alle Deckregeln aus einer Datei holt.
 export { deckwahlregel } from "./kartenregel";
@@ -181,11 +182,14 @@ export function kartenSpielbar(
  * (Verbrauchskarten werden abgezogen, dauerhafte bleiben). Eine vom Refresh erneuerte Kopie kommt
  * nicht noch einmal aus dem Besitz (R24a); der Refresh selbst legt die gespielten Karten zurück ins
  * Deck (mitErneuerung).
+ * Karten mit Dauer (regeln/kartendauer.ts, 7.12.2026) merken sich dazu die eigenen Züge beim
+ * Ausspielen (`ausspielen.eigeneZuege`) oder den ersten Einsatz mit dem gewählten Werkzeug.
  */
 export function mitGespielterKarte(
   stand: Abenteuerstand,
   sorte: Kartensorte,
   halbzug: number,
+  ausspielen: { readonly eigeneZuege: number; readonly werkzeug?: string } = { eigeneZuege: 0 },
 ): Abenteuerstand {
   const karten = stand.partiekarten;
   if (!karten) return stand;
@@ -199,6 +203,7 @@ export function mitGespielterKarte(
     halbzug,
     ...(frei ? { frei } : {}),
     ...(erneuert ? { erneuert } : {}),
+    ...beimAusspielen(sorte, { eigeneZuege: ausspielen.eigeneZuege, halbzug }, ausspielen.werkzeug),
   };
   const dialogvariablen = frei
     ? { ...stand.dialogvariablen, [`${sorte.kennung}FreiGespielt`]: true }

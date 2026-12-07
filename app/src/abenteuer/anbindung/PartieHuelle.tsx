@@ -209,7 +209,16 @@ function Spielfeld({ s, partie }: { s: Partiesteuerung; partie: Partie }) {
   const kurz = useKurzform(partie);
   // Auswertung schon während des Spiels, Rest im Nachlauf (Besprechung sofort bereit, 26.11.2026).
   useHintergrundauswertung(partie);
-  const bedienung = useLeserzug(raten.steuerung, s.fen, false);
+  const zugbedienung = useLeserzug(raten.steuerung, s.fen, false);
+  // Das zuletzt angetippte Feld: Die Karte „Abzählen“ zählt dort (seit 7.12.2026).
+  const [angetippt, setzeAngetippt] = useState<string | null>(null);
+  const bedienung = {
+    ...zugbedienung,
+    beiFeld: (feld: string) => {
+      setzeAngetippt(feld);
+      zugbedienung.beiFeld(feld);
+    },
+  };
   // Nachspielen der beendeten Partie: Zahl der gezeigten Halbzüge; null = Schlussstellung.
   const [stelle, setzeStelle] = useState<number | null>(null);
   const anzahl = partie.zuege.length;
@@ -313,6 +322,7 @@ function Spielfeld({ s, partie }: { s: Partiesteuerung; partie: Partie }) {
               partiekennung={partie.einstellung.abenteuer?.kennung ?? ""}
               steuerung={s}
               beiMarkierungen={(marken) => setzeHinweis({ fen: s.fen, marken })}
+              angetippt={angetippt}
             />
           ))}
         {kurz && !partie.ende && <Kurzformzeile stand={kurz} />}

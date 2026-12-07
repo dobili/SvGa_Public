@@ -102,7 +102,10 @@ export function lehrseiten(lehre: Lehre, beispiele: readonly Beispiel[]): Lehrse
     const beispiel = beispiele.find((b) => b.kennung === seite.brett) ?? null;
     const bildnummer = seite.bild ?? 0;
     const bild = beispiel ? brettbild(beispiel, bildnummer) : null;
-    const werkzeug = bild && seite.werkzeug ? werkzeugAufBrett(lehre, bild.fen) : null;
+    // Ein Werkzeugname an der Seite (Endspielfibel, Bauernkompass) zeigt dieses Werkzeug.
+    const seitenwerkzeug =
+      typeof seite.werkzeug === "string" ? { ...lehre, werkzeug: seite.werkzeug } : lehre;
+    const werkzeug = bild && seite.werkzeug ? werkzeugAufBrett(seitenwerkzeug, bild.fen) : null;
     const brett =
       bild && werkzeug && werkzeug.markierungen.length > 0
         ? { ...bild, markierungen: werkzeug.markierungen }

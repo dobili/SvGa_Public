@@ -369,7 +369,7 @@ LERNKARTEN = (
     "planfinder",
     "taktikspuernase",
     "endspielkompass",
-    "turmregel",
+    "endspielfibel",
     "phasenblick",
     "wasDroht",
 )

@@ -179,7 +179,10 @@ describe("Deck und Spielen (R24)", () => {
     };
     const nachFingerzeig = mitGespielterKarte(stand, sorte("fingerzeig"), 2);
     expect(nachFingerzeig.karten).toHaveLength(2);
-    expect(nachFingerzeig.partiekarten?.gespielt).toEqual([spiel("fingerzeig", 2)]);
+    // Fingerzeig wirkt 3 eigene Züge (7.12.2026): Die eigenen Züge beim Ausspielen stehen dabei.
+    expect(nachFingerzeig.partiekarten?.gespielt).toEqual([
+      { ...spiel("fingerzeig", 2), eigeneZuege: 0 },
+    ]);
     expect(nachFingerzeig.partiekarten?.letzterHalbzug).toBe(2);
     const nachChance = mitGespielterKarte(nachFingerzeig, sorte("zweiteChance"), 4);
     expect(nachChance.karten.map((k) => k.kennung)).toEqual(["fingerzeig"]);

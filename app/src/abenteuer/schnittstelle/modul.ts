@@ -103,6 +103,11 @@ export interface Leisteneigenschaften {
   readonly partiekennung: string;
   readonly steuerung: Partiesteuerung;
   readonly beiMarkierungen: (markierungen: readonly Markierung[]) => void;
+  /**
+   * Das zuletzt angetippte Feld des Brettes (Karte „Abzählen“ zählt dort, seit 7.12.2026); fehlt,
+   * wenn der Gastgeber keine Tipps meldet (dann zählt sie wie früher die meistbedrohte Figur).
+   */
+  readonly angetippt?: string | null;
 }
 
 /** Eine Partie-Erweiterung für den Erweiterungspunkt in Partie.tsx (Entscheidung A4). */

@@ -37,13 +37,20 @@ const NICHTS: Kartenanzeige = { markierungen: [], text: "" };
 /**
  * Ein Werkzeug des Buches auf die Stellung, aus Sicht des Lesers.
  * Beispiel: Bauernkompass (k5-bauern) → Markierungen der schwachen Bauern und das Fazit des Werkzeugs.
- * Sonderfall: Abzählen wählt das heißeste Feld selbst (waehleZaehlfeld).
+ * Sonderfall: Abzählen zählt auf `feld` (die angetippte Figur, seit 7.12.2026); ohne Feld wählt es
+ * das heißeste Feld selbst (waehleZaehlfeld).
  */
-export function werkzeugkarte(fen: string, werkzeug: string, eigene: Color): Kartenanzeige {
+export function werkzeugkarte(
+  fen: string,
+  werkzeug: string,
+  eigene: Color,
+  zaehlfeld?: string,
+): Kartenanzeige {
   const gelesen = stellungAusFen(fen);
   if (!gelesen.ok) return NICHTS;
   const stellung = gelesen.wert;
-  const feld = werkzeug === ZAEHLWERKZEUG ? waehleZaehlfeld(stellung, eigene) : undefined;
+  const feld =
+    werkzeug === ZAEHLWERKZEUG ? (zaehlfeld ?? waehleZaehlfeld(stellung, eigene)) : undefined;
   const ergebnis = wende(werkzeug, { stellung, perspektive: eigene, ...(feld ? { feld } : {}) });
   // Ohne Ergebnis (Abzählen ohne angegriffene Figur) sagt die Karte ehrlich, dass nichts ist.
   if (!ergebnis) return { markierungen: [], text: tSpiel("karte.werkzeug.nichts") };

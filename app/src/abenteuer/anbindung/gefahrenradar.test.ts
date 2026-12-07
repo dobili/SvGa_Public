@@ -28,11 +28,18 @@ describe("Gefahrenradar", () => {
     expect(gefahrenradar(fen, "white").markierungen).toEqual([]);
   });
 
-  it("nennt ein drohendes Matt und markiert den König", () => {
-    // Grundreihenmatt: Schwarz droht Ta1#, der König g1 steht hinter seinen eigenen Bauern.
+  it("markiert weder ein drohendes Matt noch den König (Wunsch des Autors, 7.12.2026)", () => {
+    // Grundreihenmatt: Schwarz droht Ta1#; das Radar zeigt nur Figuren in Gefahr, hier keine.
     const fen = "r5k1/8/8/8/8/8/5PPP/6K1 w - - 0 1";
     const radar = gefahrenradar(fen, "white");
-    expect(radar.markierungen).toContainEqual({ typ: "feld", farbe: "rot", feld: "g1" });
-    expect(radar.text).toContain("Matt");
+    expect(radar.markierungen).toEqual([]);
+    expect(radar.text).toBe("Gerade ist keine deiner Figuren in Gefahr.");
+  });
+
+  it("markiert im Schach nur die hängende Figur, nicht den König", () => {
+    // Schwarzer Turm e8 gibt Schach, schwarzer Läufer b4 greift den ungedeckten Springer c3 an.
+    const fen = "4r1k1/8/8/8/1b6/2N5/8/4K3 w - - 0 1";
+    const radar = gefahrenradar(fen, "white");
+    expect(radar.markierungen).toEqual([{ typ: "feld", farbe: "rot", feld: "c3" }]);
   });
 });

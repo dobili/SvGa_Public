@@ -50,6 +50,20 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Zuerst: die wichtigsten
 
+- [ ] N3016. **Karten wirken länger (0.3.144, Schach-Abenteuer, dein Wunsch vom 7.12.):** Schon
+      umgesetzt, Widerspruch genügt. In einer Partie mit Karten im Deck Gefahrenradar ausspielen:
+      Rot umrandet sind nur deine eigenen Figuren, die der Gegner mit Gewinn schlagen könnte, nie
+      der König. Auf der Karte steht „5 Züge“, nach jedem deiner Züge zählt es herunter. Fingerzeig:
+      Das goldene Feld kommt 3 eigene Züge lang. Waage ausspielen: Danach steht „2/3“ auf der
+      Karte (das Ausspielen ist der erste Einsatz); nach deinem nächsten Zug Karte antippen,
+      „Einsetzen (2/3)“, jetzt „1/3“. Abzählen bleibt die ganze Partie „aktiv“: Tippe eine
+      beliebige Figur an, unter den Karten steht, wie viele Angreifer und Verteidiger sie hat.
+      Röntgenblick antippen, „Ausblenden“: Pfeile weg, auf der Karte „aus“; „Einblenden“ bringt
+      sie zurück. Neue Karte Endspielfibel (statt Turmregel, Opposition, Schlüsselfelder): drei
+      Knöpfe, jede Seite 3-mal je Partie („Opposition 2/3“). Bauernkompass: Knöpfe „Bauern“ und
+      „Schwache Felder“, zusammen 3 Einsätze; die Karte „Schwache Felder“ gibt es nicht mehr. Wer
+      eine alte Karte besaß, hat jetzt die neue. Sag, ob dir beim Bauernkompass die Wahl lieber
+      ist als beides auf einmal, und ob nichts abgeschnitten ist.
 - [ ] N3015. **Deine Kartenbefunde vom 7.12. und PixelLab Mappe 20 (0.3.143, Schach-Abenteuer):**
       Schon umgesetzt, Widerspruch genügt. Alle 19 Punkte sind behoben. Bitte ansehen:
       Crossroads (Weg zur Straße, Parkstreifen vor dem Diner, Viehgatter), Ironwood (Gleis von Rand

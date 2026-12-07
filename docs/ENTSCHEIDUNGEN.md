@@ -9531,21 +9531,3 @@ wirklich gegeneinander. Ohne gespielte Partie stehen alle auf Platz 1 (geteilt).
   - N2600 (geprüft): „So siehst du gerade aus“ lädt zum Ausprobieren ein. Gesperrte Kacheln zeigen Schloss,
     Bedingung und Balken. Kleinigkeit: „Konfetti: Farben der App“ neben „Hintergrund: Konfetti“ liest sich
     doppelt.
-
-## Kartenbefunde 7.12.2026 und PixelLab Mappe 20 (0.3.143)
-
-- Ironwood: Das Gleis läuft durchgehend vom West- zum Ostrand (Entscheidung des Autors, 7.12.2026,
-  statt Abstellgleis mit Prellböcken). Über den Kanal führt die Eisenbrücke `wr9EisenbrueckeHoch`,
-  der Bahnübergang (62–63) ist der einzige Weg über das Gleis. Die Brücke „J. H. 1879“ bleibt dem
-  Canyon vorbehalten (Story-Bibel: Josiah Hales letzte Brücke).
-- Crossroads: Vor dem Diner ein Parkstreifen mit Markierung und zwei Autos statt einzelner
-  Bordsteinstücke auf der Fahrbahn.
-- Fähre „Gulf Star“: Deck nach dem Aufbau echter Fähren (Poller achtern, Ladung, Bar am Salon,
-  Rettungsboote längs, Bankreihen zum Bug, Vorschiff mit Pollern und Winden, Bugrampe frei).
-- Felsbogen: nur dort, wo die Szene ihn nennt; am Canyonrand stattdessen Felstürme.
-- Kahle Bäume: eigene Bilder (`ntKahl*`, `kahl: true`), im milden Winter nur fahl gefärbt.
-- Reiher: watend an der Wasserlinie in Zeile 24 von 32 geschnitten (Mitte der Unterschenkel,
-  Füße unsichtbar); die geduckte Haltung wird nicht verwendet (zeigte sich an Land, brach
-  Kartentests). Ersetzt auch den handgezeichneten Graureiher in Cedar Creek.
-- Westen-Kinder: zwei Bilder je Farbe im Wechsel (Statistenregeln lebendschach-weiss/-schwarz).
-

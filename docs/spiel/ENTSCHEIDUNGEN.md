@@ -4,6 +4,44 @@ Jede Entscheidung zum Spiel steht hier, damit spätere Sitzungen (auch mit Opus)
 können. Neueste Einträge oben. Offene Fragen stehen unten in „Offen“; der Autor antwortet über
 die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) oder im Chat.
 
+## 7.12.2026 – Karten mit Wirkdauer und Einsätzen (0.3.144)
+
+- Wunsch des Autors: Eine ausgespielte Karte wirkt über mehrere Züge. Fingerzeig 3,
+  Gefahrenradar, Röntgenblick und Sieben Warnsignale 5 eigene Züge; Röntgenblick und Warnsignale
+  per Tipp aus- und einblendbar. Abzählen bleibt die ganze Partie aktiv und zählt auf der
+  angetippten Figur.
+- Was droht?, Taktikspürnase, Goldene Angriffsregel, Figurenplatz, Phasenblick, Erkennungsbild,
+  Endspielkompass, Elementarmatt und Waage liegen nach dem Ausspielen aktiv mit 3 Einsätzen, der
+  Planfinder mit 2. Das Ausspielen ist der erste Einsatz, „2/3“ steht auf der Karte; dasselbe
+  Werkzeug geht nur einmal je Stellung. Die Waage bleibt Verbrauchskarte im Besitz (gekauft für
+  15 Münzen, beim Ausspielen verbraucht, dann 3 Einsätze in dieser Partie).
+- Das Gefahrenradar markiert nur eigene Figuren, die angegriffen und nach der Abtauschbilanz
+  (Regel: Kapitel 1, Zählen von Angreifern und Verteidigern) nicht ausreichend gedeckt sind, nie
+  den König; die Hinweise auf Matt und Schach sind weg („nicht überfrachten“).
+- Zusammengelegt: Bauernkompass mit Schwache Felder (Wahl je Einsatz, zusammen 3; beides auf
+  einmal wäre ein volles Brett mit zwei Fazits), Endspielfibel aus Turmregel, Opposition und
+  Schlüsselfeldern (Wahl je Einsatz, 3 je Seite, zusammen 9; Bild der Turmregel, ein eigenes Bild
+  wäre ein Bildwunsch). Läden: Gebäckstand Port Delacroix Bauernkompass; Bergladen Summit City
+  Endspielfibel, Elementarmatt, Lange Auszeit. Haraldsen schenkt die Endspielfibel. Alte
+  Spielstände werden beim Laden umgeschrieben (speicher/kartenzusammenlegung.ts).
+
+## 7.12.2026 – Kartenbefunde des Autors und PixelLab Mappe 20 (0.3.143)
+
+- Ironwood: Das Gleis läuft durchgehend vom West- zum Ostrand (Entscheidung des Autors, 7.12.2026,
+  statt Abstellgleis mit Prellböcken). Über den Kanal führt die Eisenbrücke `wr9EisenbrueckeHoch`,
+  der Bahnübergang (62–63) ist der einzige Weg über das Gleis. Die Brücke „J. H. 1879“ bleibt dem
+  Canyon vorbehalten (Story-Bibel: Josiah Hales letzte Brücke).
+- Crossroads: Vor dem Diner ein Parkstreifen mit Markierung und zwei Autos statt einzelner
+  Bordsteinstücke auf der Fahrbahn.
+- Fähre „Gulf Star“: Deck nach dem Aufbau echter Fähren (Poller achtern, Ladung, Bar am Salon,
+  Rettungsboote längs, Bankreihen zum Bug, Vorschiff mit Pollern und Winden, Bugrampe frei).
+- Felsbogen: nur dort, wo die Szene ihn nennt; am Canyonrand stattdessen Felstürme.
+- Kahle Bäume: eigene Bilder (`ntKahl*`, `kahl: true`), im milden Winter nur fahl gefärbt.
+- Reiher: watend an der Wasserlinie in Zeile 24 von 32 geschnitten (Mitte der Unterschenkel,
+  Füße unsichtbar); die geduckte Haltung wird nicht verwendet (zeigte sich an Land, brach
+  Kartentests). Ersetzt auch den handgezeichneten Graureiher in Cedar Creek.
+- Westen-Kinder: zwei Bilder je Farbe im Wechsel (Statistenregeln lebendschach-weiss/-schwarz).
+
 ## 6.12.2026 nachts – Durchsicht aller Spielmenüs (0.3.142)
 
 - Wunsch des Autors: alle Menüs im Spieldesign, nichts abgeschnitten, vor allem in Chessfare.

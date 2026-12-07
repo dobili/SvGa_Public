@@ -25,8 +25,8 @@ const HOCH = { width: 390, height: 844 };
 const QUER = { width: 844, height: 390 };
 /** Sehschwächen der CDP-Emulation, die für Rot/Grün und Blau/Gelb gelten. */
 const SEHSCHWAECHEN = ["protanopia", "deuteranopia", "tritanopia", "achromatopsia"] as const;
-/** Harte Befunde beim Drehen und in Firefox; darf nur sinken (Ziel 0, Stand 7.12.2026: 6). */
-const OBERGRENZE_GERAET = Number(process.env.P4_OBERGRENZE_GERAET ?? "6");
+/** Harte Befunde beim Drehen und in Firefox; darf nur sinken (Ziel 0, Stand 7.12.2026: 0 nach dem Anheben der Einstellungszeilen). */
+const OBERGRENZE_GERAET = Number(process.env.P4_OBERGRENZE_GERAET ?? "0");
 const HART = [
   "ausserhalb",
   "textabschnitt",
@@ -41,9 +41,9 @@ const JOYSTICKMARKEN = "button.abenteuer-joystick-marke / button.abenteuer-joyst
 
 /** Programmdatei von Firefox (leer: der Pfad, den Playwright selbst kennt). */
 const FIREFOX_PFAD = process.env.FIREFOX_PFAD ?? "";
-/** Beim Drehen wird das Menü zweimal gemessen: der Fund der Einstellungszeilen zählt doppelt. */
-/** Firefox: dazu deckt „Neue Version verfügbar“ drei Leistenknöpfe (Stand 7.12.2026: 6 + 3). */
-const OBERGRENZE_FIREFOX = OBERGRENZE_GERAET + 3;
+/** Firefox: „Neue Version verfügbar“ deckte drei Leistenknöpfe; seit 7.12.2026 steht er darunter. */
+const OBERGRENZE_FIREFOX = OBERGRENZE_GERAET;
+/** Beim Drehen wird das Menü zweimal gemessen. */
 const OBERGRENZE_DREHEN = 2 * OBERGRENZE_GERAET;
 
 const hart = (befunde: readonly Befund[]) =>
@@ -161,7 +161,7 @@ const LEISTENKNOEPFE = [
   "abenteuer-reisebrettknopf",
 ];
 /** Gedeckte Leistenknöpfe mit dem Hinweis; darf nur sinken (Ziel 0, Stand 7.12.2026: 4). */
-const OBERGRENZE_UPDATEHINWEIS = Number(process.env.P4_OBERGRENZE_UPDATE ?? "4");
+const OBERGRENZE_UPDATEHINWEIS = Number(process.env.P4_OBERGRENZE_UPDATE ?? "0");
 
 for (const groesse of [HOCH, QUER]) {
   test(`Hinweis „Neue Version verfügbar“ deckt die Kopfleiste nicht (${groesse.width} × ${groesse.height}, Layoutfund)`, async ({

@@ -40,9 +40,9 @@ const HART = new Set([
 
 /**
  * Obergrenze der harten Befunde je Lauf; wird nach dem ersten Bericht gesetzt und darf nur sinken.
- * Stand 7.12.2026: 6 (Einstellungszeilen im Spielmenü nur 23 px hoch). Ziel: 0.
+ * Stand 7.12.2026: 0 (Einstellungszeilen im Spielmenü auf 44 px angehoben).
  */
-const OBERGRENZE = Number(process.env.P4_OBERGRENZE ?? "6");
+const OBERGRENZE = Number(process.env.P4_OBERGRENZE ?? "0");
 
 /** Befunde, die geprüft und in Ordnung sind: „fenster|art|stelle“ → Grund. */
 const GEPRUEFT: Readonly<Record<string, string>> = {

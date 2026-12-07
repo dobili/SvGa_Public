@@ -133,10 +133,13 @@ body.abenteuer-mit-kulisse {
      Autors 6.12.2026: Auswahl und „Probe hören“ ragten rechts aus dem Menü). */
   min-width: 0;
 }
+/* Ganze Zeile tippbar mit 44 px Höhe, der Mindestgröße zum Tippen (Spieltest P4, 7.12.2026: vorher
+   23 px). */
 .abenteuer-tonregler {
   display: flex;
   align-items: center;
   gap: var(--raster);
+  min-height: 44px;
 }
 .abenteuer-tonregler input[type="range"] {
   flex: 1;

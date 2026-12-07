@@ -166,10 +166,14 @@
 /* Der Hinweis „Neue Version“ steht sonst über der Seite und schiebt sie nach unten: Im Abenteuer
    rutschte damit der untere Rand samt Steuerkreuz aus dem Bild (quer lag „Nach unten“ 21 Pixel
    unter dem Rand, Spieler-Durchlauf 20.11.2026). Über dem Spiel liegt der Hinweis deshalb obenauf
-   und verschiebt nichts. */
+   und verschiebt nichts. Spieltest P4 (7.12.2026): Oben verdeckte er die Knopfreihe (Menü,
+   Tagebuch, Reisen, Reisebrett). Er steht deshalb unter ihr: sicherer Rand, ein Raster, Knopf
+   (44 px wie --leistenknopf in bedienung.css) mit Pixelrahmen (2 × 3 px), ein Raster Luft. Der
+   Hinweis liegt außerhalb der Spielhülle, die Werte sind hier deshalb ausgeschrieben. */
 body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
+  --unter-kopfreihe: calc(var(--sicher-oben) + var(--raster) * 2 + 44px + 6px);
   position: fixed;
-  inset: 0 0 auto;
+  inset: var(--unter-kopfreihe) 0 auto;
 }
 
 /* Startkarte und Meldungen in der Ansicht. */

@@ -9,7 +9,8 @@
  * (Meldeformular.tsx); Impressum und Datenschutz stehen direkt da (T2, § 5 DDG).
  * Abhängigkeiten: app/offline.ts, app/version.ts, app/geraet.ts, daten/laden.ts, Meldeformular,
  * Knopfsymbol, Infoblase, Navigation, i18n. Weniger Text P15 (31.10.2026): Beta als Abzeichen an
- * der Version, der Satz dazu im ⓘ.
+ * der Version, der Satz dazu im ⓘ. Verborgene Leistungsprobe (Hardwaremessung 7.12.2026): fünf
+ * Tipps auf die Version.
  */
 import { useId, useState } from "react";
 import { istInstalliert } from "../../../app/geraet";
@@ -22,7 +23,9 @@ import { Blase, Infoknopf } from "../bausteine/Infoblase";
 import { Knopfsymbol } from "../bausteine/Knopfsymbol";
 import { useDaten } from "../bausteine/useDaten";
 import { AppWeitergebenKnopf } from "../teilen/AppWeitergeben";
+import { Leistungsprobe } from "./Leistungsprobe";
 import { Meldeformular } from "./Meldeformular";
+import { useVerborgeneProbe } from "./verborgeneProbe";
 
 /** Der Installationsteil der Startseite (Entscheidung 15.10.2026). */
 const INSTALLATIONSSEITE = "/installieren/";
@@ -46,7 +49,7 @@ function Zeile({ name, wert, testid }: { name: string; wert: string; testid?: st
  * Zeile „App-Version“ mit Abzeichen „Beta“ und ⓘ (Weniger Text P15, 31.10.2026): Der Beta-Hinweis
  * (Wunsch des Autors, 24.10.2026: die App wird laufend erweitert) steht vollständig in der Blase.
  */
-function Versionszeile() {
+function Versionszeile({ beiVersionstipp }: { beiVersionstipp: () => void }) {
   const [offen, setzeOffen] = useState(false);
   const kennung = useId();
   return (
@@ -54,7 +57,9 @@ function Versionszeile() {
       <dt>{t("ich.version")}</dt>
       <dd>
         <span className="version-mit-info">
-          <span data-testid="app-version">{APP_VERSION}</span>
+          <span data-testid="app-version" onClick={beiVersionstipp}>
+            {APP_VERSION}
+          </span>
           <span className="abzeichen-beta">{t("wenigertext.seiten.beta")}</span>
           <Infoknopf
             thema={t("wenigertext.seiten.beta")}
@@ -166,14 +171,16 @@ function Knoepfe({ angaben }: { angaben: string }) {
 /** Der Inhalt der Seite „Über die App“. */
 export function UeberDieApp() {
   const { datenstand, offlineText, angaben } = useStandtexte();
+  const probe = useVerborgeneProbe();
   return (
     <section className="karte">
       <dl className="einstellungen">
-        <Versionszeile />
+        <Versionszeile beiVersionstipp={probe.tippe} />
         <Zeile name={t("ich.datenstand")} wert={datenstand} />
         <Zeile name={t("ich.offline")} wert={offlineText} testid="offline-stand" />
       </dl>
       <Knoepfe angaben={angaben} />
+      {probe.sichtbar && <Leistungsprobe />}
       <p className="rechtliche-links">
         <a href="/datenschutz/">{t("lizenzen.datenschutz")}</a>
         <a href="/impressum/">{t("lizenzen.impressum")}</a>

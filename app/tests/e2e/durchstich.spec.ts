@@ -127,6 +127,19 @@ test("Einstellungen zeigen App-Version und Datenstand", async ({ page }) => {
   await expect(page.getByText("Auflage 1, Datenlauf vom")).toBeVisible();
 });
 
+test("Leistungsprobe ist verborgen und liefert nach fünf Tipps auf die Version eine Zahl", async ({
+  page,
+}) => {
+  await starteImBrowser(page);
+  await oeffneEinstellungsseite(page, "Über die App");
+  await expect(page.getByTestId("leistungsprobe")).toHaveCount(0);
+  for (let i = 0; i < 5; i++) await page.getByTestId("app-version").click();
+  await page.getByTestId("leistungsprobe").getByRole("button").click();
+  await expect(page.getByTestId("leistungsprobe-ergebnis")).toContainText(/Rechnen \d/, {
+    timeout: 30_000,
+  });
+});
+
 test("Barrierefreiheit: keine schweren Verstöße auf Buch und Abbildung", async ({ page }) => {
   await starteImBrowser(page);
   const buch = await new AxeBuilder({ page }).analyze();

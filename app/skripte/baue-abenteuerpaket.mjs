@@ -207,8 +207,19 @@ async function kopierePrivatordner(ordner, behalte = () => true, endungen = [".p
   }
 }
 
-/** Wurzel des privaten Repositorys (die Pfade „quelle“ der Möbel beziehen sich darauf). */
-const PRIVAT_WURZEL = resolve(HIER, "../inhalte-privat/quelle");
+/**
+ * Wurzel des privaten Repositorys (die Pfade „quelle“ der Möbel beziehen sich darauf). Zeigt
+ * ABENTEUER_PRIVAT auf den Ordner spiel/ eines Checkouts, ist dessen Elternordner die Wurzel.
+ * Warum: Läufe in Cloud-Sitzungen (Spieltest P1, 7.12.2026) bauen mit
+ * ABENTEUER_PRIVAT=CHECKOUT/spiel; die feste Wurzel inhalte-privat/quelle fehlt dort, und alle
+ * Möbel wurden braune Platzhalterkästen.
+ */
+const PRIVAT_WURZEL =
+  [
+    process.env.ABENTEUER_PRIVAT ? resolve(process.env.ABENTEUER_PRIVAT, "..") : "",
+    resolve(HIER, "../inhalte-privat/quelle"),
+  ].find((ordner) => ordner && existsSync(join(ordner, "spiel"))) ??
+  resolve(HIER, "../inhalte-privat/quelle");
 
 /** Eine Grafik: aus dem privaten Ordner, wenn vorhanden, sonst der gezeichnete Platzhalter. */
 async function schreibeGrafik(pfad, platzhalter) {

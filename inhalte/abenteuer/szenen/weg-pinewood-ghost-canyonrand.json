@@ -92,12 +92,12 @@
       "feld": [100, 17]
     },
     {
-      "moebel": "dd6Felsbogen",
-      "feld": [100, 1]
+      "moebel": "hb7FelsturmBreit",
+      "feld": [102, 2]
     },
     {
-      "moebel": "dd6Felsbogen",
-      "feld": [130, 1]
+      "moebel": "hb7Felsturm",
+      "feld": [133, 3]
     },
     {
       "moebel": "pw7Tanne",

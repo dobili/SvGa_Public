@@ -560,6 +560,39 @@
       "maske_fein": [".##.", "####", "####", ".##."],
       "sortierlinie": 12,
       "hinweis": "Mamas loser Stein im Stollen: LimeZus flacher Stein (Camping Rock_7) ohne Graskranz, Gras als Schatten (werkzeuge/stollenstein_flach.py, Großkacheln 6.12.2026). Sperre wie gc7FelsFlach, Sortierlinie am Fuß des Steins."
+    },
+    "st8RampePflaster": {
+      "quelle": "spiel/eigene/rampe_steinbruch.png",
+      "breite": 144,
+      "hoehe": 80,
+      "kollision": true,
+      "art": "mauer",
+      "zustand": "gebraucht",
+      "stil": "einfach",
+      "ebene": "boden",
+      "maske_fein": [
+        "...........###..........##.##.......",
+        "...........##...........##.###......",
+        "...........##..............###......",
+        "...........##..............###......",
+        "...........#................##......",
+        "...........#................#.......",
+        "...........#................#.......",
+        "...........#................#.......",
+        "........####................####....",
+        ".......#####................####....",
+        "......######................####....",
+        ".....#######................#####...",
+        "...#########................####....",
+        "..##########................######..",
+        "..########.#................######..",
+        "..##.#..####.................#.####.",
+        "..........#..................#....##",
+        "....................................",
+        "....................................",
+        "...................................."
+      ],
+      "hinweis": "Gepflasterte Fahrrampe der Laster durch die Granitkante mit keilförmigen Stützmauern und Pfeilern (Befund 5 vom 7.12.2026: das Pflaster lief ohne Tiefe durch die Kante). Gemini hat die Rampe in den Kartenausschnitt modelliert (werkzeuge/befunde_bilder_0712.py, R_steinbruch_c), Claude übernimmt nur Mauern und Schatten (werkzeuge/befunde_rampen_0712.py). Die Mauern sperren (maske_fein), das Pflaster bleibt frei und liegt flach unter den Figuren."
     }
   }
 }

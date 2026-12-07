@@ -32,15 +32,15 @@
     "#..........................................pppppppppppppppR#",
     "#..........................................pppppppppppppppR#",
     "#..........................................pppppppppppppppR#",
-    "#.........pp...............................pppppppppppppppR#",
-    "#.........pp...............................pppppppppppppppR#",
-    "#.........pp...............................pppppppppppppppR#",
-    "#.........pp................................pp.........gRRR#",
-    "#.........pp................................pp....kkkkkkkkkk",
-    "#.........pp................................pp....kkkkkkkkkk",
-    "#.........pp................................pp....kk...gRRR#",
-    "#.........pp................................pp....kk..ggRRR#",
-    "#.........pp................................pp....kk..ggRRR#",
+    "#..........pp..............................pppppppppppppppR#",
+    "#..........pp..............................pppppppppppppppR#",
+    "#..........pp..............................pppppppppppppppR#",
+    "#..........pp...............................pp.........gRRR#",
+    "#..........pp...............................pp....kkkkkkkkkk",
+    "#..........pp...............................pp....kkkkkkkkkk",
+    "#..........pp...............................pp....kk...gRRR#",
+    "#..........pp...............................pp....kk..ggRRR#",
+    "#..........pp...............................pp....kk..ggRRR#",
     "#.........pppppppppppppppppppppppppppppppppppp....kk...ggRR#",
     "#.........ppppppppppppppppppppppppppppppppppppbbb.kk....gRR#",
     "#........................pppppppppppppppppppppbbb.kk....gRR#",
@@ -68,7 +68,7 @@
     {
       "moebel": "pd6SchildTurnhalle",
       "auf": "halle",
-      "versatz": [-15, 27]
+      "versatz": [0, 27]
     },
     {
       "moebel": "hb7Schule",
@@ -522,12 +522,12 @@
   "ausloeser": [
     {
       "name": "turnhalleTuer",
-      "feld": [10, 15],
+      "feld": [11, 15],
       "eigenschaften": { "durchgang": "oben" }
     },
     {
       "name": "turnhalleTuer",
-      "feld": [11, 15],
+      "feld": [12, 15],
       "eigenschaften": { "durchgang": "oben" }
     },
     {

@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 359,
+ "nextobjectid": 356,
  "layers": [
   {
    "id": 1,
@@ -19259,144 +19259,75 @@
     },
     {
      "id": 146,
-     "name": "wr5Mauer",
+     "name": "wds7RampeAsphalt",
      "type": "moebel",
-     "x": 48,
-     "y": 800,
-     "width": 16,
-     "height": 48,
+     "x": 16,
+     "y": 768,
+     "width": 144,
+     "height": 112,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 840
+       "value": 1
       },
       {
        "name": "kollision",
        "type": "bool",
-       "value": false
+       "value": true
       }
      ]
     },
     {
      "id": 147,
-     "name": "wr5Mauer",
+     "name": "wds7RampeAsphalt",
      "type": "moebel",
-     "x": 112,
-     "y": 800,
-     "width": 16,
-     "height": 48,
+     "x": 480,
+     "y": 1248,
+     "width": 144,
+     "height": 112,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 840
+       "value": 1
       },
       {
        "name": "kollision",
        "type": "bool",
-       "value": false
+       "value": true
       }
      ]
     },
     {
      "id": 148,
-     "name": "wr5Mauer",
+     "name": "wds7RampeAsphalt",
      "type": "moebel",
-     "x": 512,
-     "y": 1280,
-     "width": 16,
-     "height": 48,
+     "x": 16,
+     "y": 1664,
+     "width": 144,
+     "height": 112,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1320
+       "value": 1
       },
       {
        "name": "kollision",
        "type": "bool",
-       "value": false
+       "value": true
       }
      ]
     },
     {
      "id": 149,
-     "name": "wr5Mauer",
-     "type": "moebel",
-     "x": 576,
-     "y": 1280,
-     "width": 16,
-     "height": 48,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1320
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 150,
-     "name": "wr5Mauer",
-     "type": "moebel",
-     "x": 48,
-     "y": 1696,
-     "width": 16,
-     "height": 48,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1736
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 151,
-     "name": "wr5Mauer",
-     "type": "moebel",
-     "x": 112,
-     "y": 1696,
-     "width": 16,
-     "height": 48,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1736
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 152,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 0,
@@ -19419,7 +19350,7 @@
      ]
     },
     {
-     "id": 153,
+     "id": 150,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 12,
@@ -19457,7 +19388,7 @@
      ]
     },
     {
-     "id": 154,
+     "id": 151,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 0,
@@ -19480,7 +19411,7 @@
      ]
     },
     {
-     "id": 155,
+     "id": 152,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 12,
@@ -19518,7 +19449,7 @@
      ]
     },
     {
-     "id": 156,
+     "id": 153,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 0,
@@ -19541,7 +19472,7 @@
      ]
     },
     {
-     "id": 157,
+     "id": 154,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 12,
@@ -19579,7 +19510,7 @@
      ]
     },
     {
-     "id": 158,
+     "id": 155,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 0,
@@ -19602,7 +19533,7 @@
      ]
     },
     {
-     "id": 159,
+     "id": 156,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 12,
@@ -19640,7 +19571,7 @@
      ]
     },
     {
-     "id": 160,
+     "id": 157,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 0,
@@ -19663,7 +19594,7 @@
      ]
     },
     {
-     "id": 161,
+     "id": 158,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 12,
@@ -19701,7 +19632,7 @@
      ]
     },
     {
-     "id": 162,
+     "id": 159,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 0,
@@ -19724,7 +19655,7 @@
      ]
     },
     {
-     "id": 163,
+     "id": 160,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 12,
@@ -19762,7 +19693,7 @@
      ]
     },
     {
-     "id": 164,
+     "id": 161,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 0,
@@ -19785,7 +19716,7 @@
      ]
     },
     {
-     "id": 165,
+     "id": 162,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 12,
@@ -19823,7 +19754,7 @@
      ]
     },
     {
-     "id": 166,
+     "id": 163,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 0,
@@ -19846,7 +19777,7 @@
      ]
     },
     {
-     "id": 167,
+     "id": 164,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 12,
@@ -19884,7 +19815,7 @@
      ]
     },
     {
-     "id": 168,
+     "id": 165,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 0,
@@ -19907,7 +19838,7 @@
      ]
     },
     {
-     "id": 169,
+     "id": 166,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 12,
@@ -19945,7 +19876,7 @@
      ]
     },
     {
-     "id": 170,
+     "id": 167,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 0,
@@ -19968,7 +19899,7 @@
      ]
     },
     {
-     "id": 171,
+     "id": 168,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 12,
@@ -20006,7 +19937,7 @@
      ]
     },
     {
-     "id": 172,
+     "id": 169,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 0,
@@ -20029,7 +19960,7 @@
      ]
     },
     {
-     "id": 173,
+     "id": 170,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 12,
@@ -20067,7 +19998,7 @@
      ]
     },
     {
-     "id": 174,
+     "id": 171,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 0,
@@ -20090,7 +20021,7 @@
      ]
     },
     {
-     "id": 175,
+     "id": 172,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 12,
@@ -20128,7 +20059,7 @@
      ]
     },
     {
-     "id": 176,
+     "id": 173,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 0,
@@ -20151,7 +20082,7 @@
      ]
     },
     {
-     "id": 177,
+     "id": 174,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 12,
@@ -20189,7 +20120,7 @@
      ]
     },
     {
-     "id": 178,
+     "id": 175,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 0,
@@ -20212,7 +20143,7 @@
      ]
     },
     {
-     "id": 179,
+     "id": 176,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 0,
@@ -20235,7 +20166,7 @@
      ]
     },
     {
-     "id": 180,
+     "id": 177,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 20,
@@ -20258,7 +20189,7 @@
      ]
     },
     {
-     "id": 181,
+     "id": 178,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 0,
@@ -20281,7 +20212,7 @@
      ]
     },
     {
-     "id": 182,
+     "id": 179,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 20,
@@ -20304,7 +20235,7 @@
      ]
     },
     {
-     "id": 183,
+     "id": 180,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 0,
@@ -20327,7 +20258,7 @@
      ]
     },
     {
-     "id": 184,
+     "id": 181,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 20,
@@ -20350,7 +20281,7 @@
      ]
     },
     {
-     "id": 185,
+     "id": 182,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 0,
@@ -20373,7 +20304,7 @@
      ]
     },
     {
-     "id": 186,
+     "id": 183,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 20,
@@ -20396,7 +20327,7 @@
      ]
     },
     {
-     "id": 187,
+     "id": 184,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 0,
@@ -20419,7 +20350,7 @@
      ]
     },
     {
-     "id": 188,
+     "id": 185,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 20,
@@ -20442,7 +20373,7 @@
      ]
     },
     {
-     "id": 189,
+     "id": 186,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 0,
@@ -20465,7 +20396,7 @@
      ]
     },
     {
-     "id": 190,
+     "id": 187,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 20,
@@ -20488,7 +20419,7 @@
      ]
     },
     {
-     "id": 191,
+     "id": 188,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 0,
@@ -20511,7 +20442,7 @@
      ]
     },
     {
-     "id": 192,
+     "id": 189,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 20,
@@ -20534,7 +20465,7 @@
      ]
     },
     {
-     "id": 193,
+     "id": 190,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 0,
@@ -20557,7 +20488,7 @@
      ]
     },
     {
-     "id": 194,
+     "id": 191,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 20,
@@ -20580,7 +20511,7 @@
      ]
     },
     {
-     "id": 195,
+     "id": 192,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 0,
@@ -20603,7 +20534,7 @@
      ]
     },
     {
-     "id": 196,
+     "id": 193,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 20,
@@ -20626,7 +20557,7 @@
      ]
     },
     {
-     "id": 197,
+     "id": 194,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 608,
@@ -20649,7 +20580,7 @@
      ]
     },
     {
-     "id": 198,
+     "id": 195,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 588,
@@ -20672,7 +20603,7 @@
      ]
     },
     {
-     "id": 199,
+     "id": 196,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 608,
@@ -20695,7 +20626,7 @@
      ]
     },
     {
-     "id": 200,
+     "id": 197,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 588,
@@ -20718,7 +20649,7 @@
      ]
     },
     {
-     "id": 201,
+     "id": 198,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 608,
@@ -20741,7 +20672,7 @@
      ]
     },
     {
-     "id": 202,
+     "id": 199,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 588,
@@ -20764,7 +20695,7 @@
      ]
     },
     {
-     "id": 203,
+     "id": 200,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 608,
@@ -20787,7 +20718,7 @@
      ]
     },
     {
-     "id": 204,
+     "id": 201,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 608,
@@ -20810,7 +20741,7 @@
      ]
     },
     {
-     "id": 205,
+     "id": 202,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 580,
@@ -20833,7 +20764,7 @@
      ]
     },
     {
-     "id": 206,
+     "id": 203,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 608,
@@ -20856,7 +20787,7 @@
      ]
     },
     {
-     "id": 207,
+     "id": 204,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 580,
@@ -20879,7 +20810,7 @@
      ]
     },
     {
-     "id": 208,
+     "id": 205,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 608,
@@ -20902,7 +20833,7 @@
      ]
     },
     {
-     "id": 209,
+     "id": 206,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 580,
@@ -20925,7 +20856,7 @@
      ]
     },
     {
-     "id": 210,
+     "id": 207,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 608,
@@ -20948,7 +20879,7 @@
      ]
     },
     {
-     "id": 211,
+     "id": 208,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 580,
@@ -20971,7 +20902,7 @@
      ]
     },
     {
-     "id": 212,
+     "id": 209,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 608,
@@ -20994,7 +20925,7 @@
      ]
     },
     {
-     "id": 213,
+     "id": 210,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 608,
@@ -21017,7 +20948,7 @@
      ]
     },
     {
-     "id": 214,
+     "id": 211,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 588,
@@ -21040,7 +20971,7 @@
      ]
     },
     {
-     "id": 215,
+     "id": 212,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 608,
@@ -21063,7 +20994,7 @@
      ]
     },
     {
-     "id": 216,
+     "id": 213,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 608,
@@ -21086,7 +21017,7 @@
      ]
     },
     {
-     "id": 217,
+     "id": 214,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 580,
@@ -21109,7 +21040,7 @@
      ]
     },
     {
-     "id": 218,
+     "id": 215,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 608,
@@ -21132,7 +21063,7 @@
      ]
     },
     {
-     "id": 219,
+     "id": 216,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 608,
@@ -21155,7 +21086,7 @@
      ]
     },
     {
-     "id": 220,
+     "id": 217,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 588,
@@ -21178,7 +21109,7 @@
      ]
     },
     {
-     "id": 221,
+     "id": 218,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 608,
@@ -21201,7 +21132,7 @@
      ]
     },
     {
-     "id": 222,
+     "id": 219,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 588,
@@ -21224,7 +21155,7 @@
      ]
     },
     {
-     "id": 223,
+     "id": 220,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 608,
@@ -21247,7 +21178,7 @@
      ]
     },
     {
-     "id": 224,
+     "id": 221,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 608,
@@ -21270,7 +21201,7 @@
      ]
     },
     {
-     "id": 225,
+     "id": 222,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 580,
@@ -21293,7 +21224,7 @@
      ]
     },
     {
-     "id": 226,
+     "id": 223,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 608,
@@ -21316,7 +21247,7 @@
      ]
     },
     {
-     "id": 227,
+     "id": 224,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 580,
@@ -21339,7 +21270,7 @@
      ]
     },
     {
-     "id": 228,
+     "id": 225,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 608,
@@ -21362,7 +21293,7 @@
      ]
     },
     {
-     "id": 229,
+     "id": 226,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 608,
@@ -21385,7 +21316,7 @@
      ]
     },
     {
-     "id": 230,
+     "id": 227,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 588,
@@ -21408,7 +21339,7 @@
      ]
     },
     {
-     "id": 231,
+     "id": 228,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 608,
@@ -21431,7 +21362,7 @@
      ]
     },
     {
-     "id": 232,
+     "id": 229,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 588,
@@ -21454,7 +21385,7 @@
      ]
     },
     {
-     "id": 233,
+     "id": 230,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 608,
@@ -21477,7 +21408,7 @@
      ]
     },
     {
-     "id": 234,
+     "id": 231,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 608,
@@ -21500,7 +21431,7 @@
      ]
     },
     {
-     "id": 235,
+     "id": 232,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 580,
@@ -21523,7 +21454,7 @@
      ]
     },
     {
-     "id": 236,
+     "id": 233,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 608,
@@ -21546,7 +21477,7 @@
      ]
     },
     {
-     "id": 237,
+     "id": 234,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 580,
@@ -21569,7 +21500,7 @@
      ]
     },
     {
-     "id": 238,
+     "id": 235,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 0,
@@ -21592,7 +21523,7 @@
      ]
     },
     {
-     "id": 239,
+     "id": 236,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 32,
@@ -21615,7 +21546,7 @@
      ]
     },
     {
-     "id": 240,
+     "id": 237,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 64,
@@ -21638,7 +21569,7 @@
      ]
     },
     {
-     "id": 241,
+     "id": 238,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 96,
@@ -21661,7 +21592,7 @@
      ]
     },
     {
-     "id": 242,
+     "id": 239,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 112,
@@ -21684,7 +21615,7 @@
      ]
     },
     {
-     "id": 243,
+     "id": 240,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 128,
@@ -21707,7 +21638,7 @@
      ]
     },
     {
-     "id": 244,
+     "id": 241,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 224,
@@ -21730,7 +21661,7 @@
      ]
     },
     {
-     "id": 245,
+     "id": 242,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 328,
@@ -21753,7 +21684,7 @@
      ]
     },
     {
-     "id": 246,
+     "id": 243,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 368,
@@ -21776,7 +21707,7 @@
      ]
     },
     {
-     "id": 247,
+     "id": 244,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 384,
@@ -21799,7 +21730,7 @@
      ]
     },
     {
-     "id": 248,
+     "id": 245,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 400,
@@ -21822,7 +21753,7 @@
      ]
     },
     {
-     "id": 249,
+     "id": 246,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 416,
@@ -21845,7 +21776,7 @@
      ]
     },
     {
-     "id": 250,
+     "id": 247,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 432,
@@ -21868,7 +21799,7 @@
      ]
     },
     {
-     "id": 251,
+     "id": 248,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 448,
@@ -21891,7 +21822,7 @@
      ]
     },
     {
-     "id": 252,
+     "id": 249,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 512,
@@ -21914,7 +21845,7 @@
      ]
     },
     {
-     "id": 253,
+     "id": 250,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 544,
@@ -21937,7 +21868,7 @@
      ]
     },
     {
-     "id": 254,
+     "id": 251,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 560,
@@ -21960,7 +21891,7 @@
      ]
     },
     {
-     "id": 255,
+     "id": 252,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 576,
@@ -21983,7 +21914,7 @@
      ]
     },
     {
-     "id": 256,
+     "id": 253,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 608,
@@ -22006,7 +21937,7 @@
      ]
     },
     {
-     "id": 257,
+     "id": 254,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 172,
@@ -22029,7 +21960,7 @@
      ]
     },
     {
-     "id": 258,
+     "id": 255,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 424,
@@ -22052,7 +21983,7 @@
      ]
     },
     {
-     "id": 259,
+     "id": 256,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 436,
@@ -22075,7 +22006,7 @@
      ]
     },
     {
-     "id": 260,
+     "id": 257,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 116,
@@ -22113,7 +22044,7 @@
      ]
     },
     {
-     "id": 261,
+     "id": 258,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 168,
@@ -22136,7 +22067,7 @@
      ]
     },
     {
-     "id": 262,
+     "id": 259,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 76,
@@ -22159,7 +22090,7 @@
      ]
     },
     {
-     "id": 263,
+     "id": 260,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 580,
@@ -22182,7 +22113,7 @@
      ]
     },
     {
-     "id": 264,
+     "id": 261,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 68,
@@ -22205,7 +22136,7 @@
      ]
     },
     {
-     "id": 265,
+     "id": 262,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 232,
@@ -22243,7 +22174,7 @@
      ]
     },
     {
-     "id": 266,
+     "id": 263,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 188,
@@ -22266,7 +22197,7 @@
      ]
     },
     {
-     "id": 267,
+     "id": 264,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 376,
@@ -22304,7 +22235,7 @@
      ]
     },
     {
-     "id": 268,
+     "id": 265,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 384,
@@ -22327,7 +22258,7 @@
      ]
     },
     {
-     "id": 269,
+     "id": 266,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 64,
@@ -22350,7 +22281,7 @@
      ]
     },
     {
-     "id": 270,
+     "id": 267,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 40,
@@ -22388,7 +22319,7 @@
      ]
     },
     {
-     "id": 271,
+     "id": 268,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 508,
@@ -22426,7 +22357,7 @@
      ]
     },
     {
-     "id": 272,
+     "id": 269,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 208,
@@ -22449,7 +22380,7 @@
      ]
     },
     {
-     "id": 273,
+     "id": 270,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 468,
@@ -22472,7 +22403,7 @@
      ]
     },
     {
-     "id": 274,
+     "id": 271,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 108,
@@ -22495,7 +22426,7 @@
      ]
     },
     {
-     "id": 275,
+     "id": 272,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 180,
@@ -22518,7 +22449,7 @@
      ]
     },
     {
-     "id": 276,
+     "id": 273,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 236,
@@ -22541,7 +22472,7 @@
      ]
     },
     {
-     "id": 277,
+     "id": 274,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 180,
@@ -22564,7 +22495,7 @@
      ]
     },
     {
-     "id": 278,
+     "id": 275,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 444,
@@ -22587,7 +22518,7 @@
      ]
     },
     {
-     "id": 279,
+     "id": 276,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 380,
@@ -22610,7 +22541,7 @@
      ]
     },
     {
-     "id": 280,
+     "id": 277,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 484,
@@ -22633,7 +22564,7 @@
      ]
     },
     {
-     "id": 281,
+     "id": 278,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 448,
@@ -22656,7 +22587,7 @@
      ]
     },
     {
-     "id": 282,
+     "id": 279,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 412,
@@ -22679,7 +22610,7 @@
      ]
     },
     {
-     "id": 283,
+     "id": 280,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 584,
@@ -22702,7 +22633,7 @@
      ]
     },
     {
-     "id": 284,
+     "id": 281,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 572,
@@ -22740,7 +22671,7 @@
      ]
     },
     {
-     "id": 285,
+     "id": 282,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 60,
@@ -22778,7 +22709,7 @@
      ]
     },
     {
-     "id": 286,
+     "id": 283,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 112,
@@ -22801,7 +22732,7 @@
      ]
     },
     {
-     "id": 287,
+     "id": 284,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 80,
@@ -22824,7 +22755,7 @@
      ]
     },
     {
-     "id": 288,
+     "id": 285,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 40,
@@ -22847,7 +22778,7 @@
      ]
     },
     {
-     "id": 289,
+     "id": 286,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 420,
@@ -22885,7 +22816,7 @@
      ]
     },
     {
-     "id": 290,
+     "id": 287,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 372,
@@ -22923,7 +22854,7 @@
      ]
     },
     {
-     "id": 291,
+     "id": 288,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 220,
@@ -22946,7 +22877,7 @@
      ]
     },
     {
-     "id": 292,
+     "id": 289,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 540,
@@ -22984,7 +22915,7 @@
      ]
     },
     {
-     "id": 293,
+     "id": 290,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 456,
@@ -23022,7 +22953,7 @@
      ]
     },
     {
-     "id": 294,
+     "id": 291,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 212,
@@ -23045,7 +22976,7 @@
      ]
     },
     {
-     "id": 295,
+     "id": 292,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 540,
@@ -23083,7 +23014,7 @@
      ]
     },
     {
-     "id": 296,
+     "id": 293,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 464,
@@ -23106,7 +23037,7 @@
      ]
     },
     {
-     "id": 297,
+     "id": 294,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 404,
@@ -23129,7 +23060,7 @@
      ]
     },
     {
-     "id": 298,
+     "id": 295,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 100,
@@ -23152,7 +23083,7 @@
      ]
     },
     {
-     "id": 299,
+     "id": 296,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 136,
@@ -23190,7 +23121,7 @@
      ]
     },
     {
-     "id": 300,
+     "id": 297,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 60,
@@ -23213,7 +23144,7 @@
      ]
     },
     {
-     "id": 301,
+     "id": 298,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 364,
@@ -23236,7 +23167,7 @@
      ]
     },
     {
-     "id": 302,
+     "id": 299,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 556,
@@ -23259,7 +23190,7 @@
      ]
     },
     {
-     "id": 303,
+     "id": 300,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 520,
@@ -23297,7 +23228,7 @@
      ]
     },
     {
-     "id": 304,
+     "id": 301,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 524,
@@ -23320,7 +23251,7 @@
      ]
     },
     {
-     "id": 305,
+     "id": 302,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 108,
@@ -23343,7 +23274,7 @@
      ]
     },
     {
-     "id": 306,
+     "id": 303,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 68,
@@ -23381,7 +23312,7 @@
      ]
     },
     {
-     "id": 307,
+     "id": 304,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 468,
@@ -23404,7 +23335,7 @@
      ]
     },
     {
-     "id": 308,
+     "id": 305,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 504,
@@ -23442,7 +23373,7 @@
      ]
     },
     {
-     "id": 309,
+     "id": 306,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 196,
@@ -23465,7 +23396,7 @@
      ]
     },
     {
-     "id": 310,
+     "id": 307,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 492,
@@ -23503,7 +23434,7 @@
      ]
     },
     {
-     "id": 311,
+     "id": 308,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 504,
@@ -23541,7 +23472,7 @@
      ]
     },
     {
-     "id": 312,
+     "id": 309,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 340,
@@ -23564,7 +23495,7 @@
      ]
     },
     {
-     "id": 313,
+     "id": 310,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 164,
@@ -23602,7 +23533,7 @@
      ]
     },
     {
-     "id": 314,
+     "id": 311,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 40,
@@ -23640,7 +23571,7 @@
      ]
     },
     {
-     "id": 315,
+     "id": 312,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 44,
@@ -23663,7 +23594,7 @@
      ]
     },
     {
-     "id": 316,
+     "id": 313,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 36,
@@ -23686,7 +23617,7 @@
      ]
     },
     {
-     "id": 317,
+     "id": 314,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 32,
@@ -23709,7 +23640,7 @@
      ]
     },
     {
-     "id": 318,
+     "id": 315,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 48,
@@ -23732,7 +23663,7 @@
      ]
     },
     {
-     "id": 319,
+     "id": 316,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 540,
@@ -23755,7 +23686,7 @@
      ]
     },
     {
-     "id": 320,
+     "id": 317,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 580,
@@ -23793,7 +23724,7 @@
      ]
     },
     {
-     "id": 321,
+     "id": 318,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 568,
@@ -23831,7 +23762,7 @@
      ]
     },
     {
-     "id": 322,
+     "id": 319,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 560,
@@ -23854,7 +23785,7 @@
      ]
     },
     {
-     "id": 323,
+     "id": 320,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 576,
@@ -23877,7 +23808,7 @@
      ]
     },
     {
-     "id": 324,
+     "id": 321,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 580,
@@ -23915,7 +23846,7 @@
      ]
     },
     {
-     "id": 325,
+     "id": 322,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 564,
@@ -23938,7 +23869,7 @@
      ]
     },
     {
-     "id": 326,
+     "id": 323,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 564,
@@ -23961,7 +23892,7 @@
      ]
     },
     {
-     "id": 327,
+     "id": 324,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 576,
@@ -23984,7 +23915,7 @@
      ]
     },
     {
-     "id": 328,
+     "id": 325,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 572,
@@ -24022,7 +23953,7 @@
      ]
     },
     {
-     "id": 329,
+     "id": 326,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 564,
@@ -24045,7 +23976,7 @@
      ]
     },
     {
-     "id": 330,
+     "id": 327,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 564,
@@ -24068,7 +23999,7 @@
      ]
     },
     {
-     "id": 331,
+     "id": 328,
      "name": "wds6PinieB",
      "type": "moebel",
      "x": 188,
@@ -24091,7 +24022,7 @@
      ]
     },
     {
-     "id": 332,
+     "id": 329,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 388,
@@ -24114,7 +24045,7 @@
      ]
     },
     {
-     "id": 333,
+     "id": 330,
      "name": "wds6Kegelbaum",
      "type": "moebel",
      "x": 448,
@@ -24137,7 +24068,7 @@
      ]
     },
     {
-     "id": 334,
+     "id": 331,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 540,
@@ -24160,7 +24091,7 @@
      ]
     },
     {
-     "id": 335,
+     "id": 332,
      "name": "wds6Pinie",
      "type": "moebel",
      "x": 516,
@@ -24198,7 +24129,7 @@
      ]
     },
     {
-     "id": 336,
+     "id": 333,
      "name": "wds6KaktusBluehend",
      "type": "moebel",
      "x": 188,
@@ -24221,7 +24152,7 @@
      ]
     },
     {
-     "id": 337,
+     "id": 334,
      "name": "wds6KaktusKlein",
      "type": "moebel",
      "x": 260,
@@ -24244,7 +24175,7 @@
      ]
     },
     {
-     "id": 338,
+     "id": 335,
      "name": "wds6KaktusBluehend",
      "type": "moebel",
      "x": 252,
@@ -24267,7 +24198,7 @@
      ]
     },
     {
-     "id": 339,
+     "id": 336,
      "name": "wds6KaktusBluehend",
      "type": "moebel",
      "x": 436,
@@ -24290,7 +24221,7 @@
      ]
     },
     {
-     "id": 340,
+     "id": 337,
      "name": "wds6KaktusBluehend",
      "type": "moebel",
      "x": 512,
@@ -24313,7 +24244,7 @@
      ]
     },
     {
-     "id": 341,
+     "id": 338,
      "name": "wds6KaktusKlein",
      "type": "moebel",
      "x": 580,
@@ -24336,7 +24267,7 @@
      ]
     },
     {
-     "id": 342,
+     "id": 339,
      "name": "wds6KaktusBluehend",
      "type": "moebel",
      "x": 132,
@@ -24359,7 +24290,7 @@
      ]
     },
     {
-     "id": 343,
+     "id": 340,
      "name": "wds6KaktusKlein",
      "type": "moebel",
      "x": 188,
@@ -24382,7 +24313,7 @@
      ]
     },
     {
-     "id": 344,
+     "id": 341,
      "name": "wds6KaktusBluehend",
      "type": "moebel",
      "x": 284,
@@ -24405,7 +24336,7 @@
      ]
     },
     {
-     "id": 345,
+     "id": 342,
      "name": "wds6Saguaro",
      "type": "moebel",
      "x": 380,
@@ -24428,7 +24359,7 @@
      ]
     },
     {
-     "id": 346,
+     "id": 343,
      "name": "wds6KaktusKlein",
      "type": "moebel",
      "x": 452,
@@ -24451,7 +24382,7 @@
      ]
     },
     {
-     "id": 347,
+     "id": 344,
      "name": "wds6Saguaro",
      "type": "moebel",
      "x": 528,
@@ -24474,7 +24405,7 @@
      ]
     },
     {
-     "id": 348,
+     "id": 345,
      "name": "wds6KaktusKlein",
      "type": "moebel",
      "x": 332,
@@ -24497,7 +24428,7 @@
      ]
     },
     {
-     "id": 349,
+     "id": 346,
      "name": "wds6KaktusBluehend",
      "type": "moebel",
      "x": 432,
@@ -24520,7 +24451,7 @@
      ]
     },
     {
-     "id": 350,
+     "id": 347,
      "name": "wds6KaktusKlein",
      "type": "moebel",
      "x": 36,
@@ -24543,7 +24474,7 @@
      ]
     },
     {
-     "id": 351,
+     "id": 348,
      "name": "wds6KaktusBluehend",
      "type": "moebel",
      "x": 116,
@@ -24566,7 +24497,7 @@
      ]
     },
     {
-     "id": 352,
+     "id": 349,
      "name": "wds6KaktusKlein",
      "type": "moebel",
      "x": 428,
@@ -24589,7 +24520,7 @@
      ]
     },
     {
-     "id": 353,
+     "id": 350,
      "name": "wds6KaktusKlein",
      "type": "moebel",
      "x": 544,
@@ -24612,7 +24543,7 @@
      ]
     },
     {
-     "id": 354,
+     "id": 351,
      "name": "wds6KaktusKlein",
      "type": "moebel",
      "x": 588,
@@ -24635,7 +24566,7 @@
      ]
     },
     {
-     "id": 355,
+     "id": 352,
      "name": "wds6Schranke",
      "type": "moebel",
      "x": 496,
@@ -24658,7 +24589,7 @@
      ]
     },
     {
-     "id": 356,
+     "id": 353,
      "name": "wds21Viehgitter",
      "type": "moebel",
      "x": 544,
@@ -24681,7 +24612,7 @@
      ]
     },
     {
-     "id": 357,
+     "id": 354,
      "name": "mf12FahrradSteht",
      "type": "moebel",
      "x": 388,
@@ -24704,7 +24635,7 @@
      ]
     },
     {
-     "id": 358,
+     "id": 355,
      "name": "mf12FahrradSteht",
      "type": "moebel",
      "x": 356,

@@ -70,6 +70,10 @@
   ],
   "objekte": [
     {
+      "moebel": "st8RampePflaster",
+      "feld": [6, 24]
+    },
+    {
       "moebel": "cc5Poller",
       "feld": [3, 6]
     },

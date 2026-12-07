@@ -320,59 +320,59 @@
       "feld": [165, 20]
     },
     {
-      "moebel": "mf4BaumGruen",
+      "moebel": "ntKahlCamp145",
       "feld": [68, 19]
     },
     {
-      "moebel": "mf4BaumGruen",
+      "moebel": "ntKahlCamp145",
       "feld": [165, 13]
     },
     {
-      "moebel": "mf4BaumGruen",
+      "moebel": "ntKahlCamp145",
       "feld": [5, 14]
     },
     {
-      "moebel": "wg4LaubbaumB",
+      "moebel": "ntKahlCamp37",
       "feld": [9, 20]
     },
     {
-      "moebel": "mf4BaumGruen",
+      "moebel": "ntKahlCamp145",
       "feld": [103, 26]
     },
     {
-      "moebel": "wg4Laubbaum",
+      "moebel": "ntKahlCamp1",
       "feld": [68, 25]
     },
     {
-      "moebel": "wg4LaubbaumB",
+      "moebel": "ntKahlCamp37",
       "feld": [112, 24]
     },
     {
-      "moebel": "wg4LaubbaumB",
+      "moebel": "ntKahlCamp37",
       "feld": [138, 25]
     },
     {
-      "moebel": "wg4Laubbaum",
+      "moebel": "ntKahlCamp1",
       "feld": [88, 12]
     },
     {
-      "moebel": "wg4LaubbaumB",
+      "moebel": "ntKahlCamp37",
       "feld": [147, 22]
     },
     {
-      "moebel": "wg4LaubbaumB",
+      "moebel": "ntKahlCamp37",
       "feld": [146, 19]
     },
     {
-      "moebel": "wg4Laubbaum",
+      "moebel": "ntKahlCamp1",
       "feld": [164, 20]
     },
     {
-      "moebel": "wg4LaubbaumB",
+      "moebel": "ntKahlCamp37",
       "feld": [33, 14]
     },
     {
-      "moebel": "mf4BaumGruen",
+      "moebel": "ntKahlCamp145",
       "feld": [40, 12]
     },
     {
@@ -380,7 +380,7 @@
       "feld": [13, 13]
     },
     {
-      "moebel": "wg4LaubbaumB",
+      "moebel": "ntKahlCamp37",
       "feld": [131, 19]
     },
     {
@@ -392,23 +392,23 @@
       "feld": [29, 13]
     },
     {
-      "moebel": "wg4LaubbaumB",
+      "moebel": "ntKahlCamp37",
       "feld": [82, 23]
     },
     {
-      "moebel": "wg4Laubbaum",
+      "moebel": "ntKahlCamp1",
       "feld": [98, 24]
     },
     {
-      "moebel": "wg4LaubbaumB",
+      "moebel": "ntKahlCamp37",
       "feld": [113, 20]
     },
     {
-      "moebel": "mf4BaumGruen",
+      "moebel": "ntKahlCamp145",
       "feld": [92, 23]
     },
     {
-      "moebel": "wg4LaubbaumB",
+      "moebel": "ntKahlCamp37",
       "feld": [127, 12]
     },
     {
@@ -416,15 +416,15 @@
       "feld": [175, 12]
     },
     {
-      "moebel": "wg4LaubbaumB",
+      "moebel": "ntKahlCamp37",
       "feld": [96, 20]
     },
     {
-      "moebel": "wg4LaubbaumB",
+      "moebel": "ntKahlCamp37",
       "feld": [63, 22]
     },
     {
-      "moebel": "wg4Laubbaum",
+      "moebel": "ntKahlCamp1",
       "feld": [180, 21]
     },
     {
@@ -432,7 +432,7 @@
       "feld": [28, 22]
     },
     {
-      "moebel": "wg4LaubbaumB",
+      "moebel": "ntKahlCamp37",
       "feld": [174, 22]
     },
     {
@@ -1007,7 +1007,7 @@
       "eigenschaften": {
         "von": "127,19",
         "bis": "127,19",
-        "verhalten": "sitzen"
+        "verhalten": "stehen"
       }
     },
     {

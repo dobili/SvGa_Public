@@ -49,7 +49,7 @@ def massstab(art: str, hoehe: int, laenge: int) -> tuple[float, str]:
 
 
 # Bewegungen ohne Füße am Boden: keine Schrittweite (Fliegen, Schwimmen, Wippen, Hüpfen im Wechsel).
-OHNE_SCHRITT = ("flying", "swimming", "wippen", "wechsel")
+OHNE_SCHRITT = ("flying", "fliegend", "swimming", "wippen", "wechsel")
 
 
 def fussweg(bilder: list[Image.Image]) -> int:

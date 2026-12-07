@@ -261,7 +261,9 @@ def winterliche_moebel(
     neu = Image.new("RGBA", rgba.size)
     pixel = list(rgba.getdata())
     hell = bool((angabe or {}).get("boden_hell"))
-    neu.putdata(faerbe(sorte(name, art), zeit or "winter", rgba.width, rgba.height, pixel, zeilen, hell))
+    # Schon kahl gezeichnete Laubbäume (Katalogfeld ``kahl``, Gemini 7.12.2026) nur fahl wie eine Pflanze
+    wie = "pflanze" if (angabe or {}).get("kahl") else sorte(name, art)
+    neu.putdata(faerbe(wie, zeit or "winter", rgba.width, rgba.height, pixel, zeilen, hell))
     return neu
 
 

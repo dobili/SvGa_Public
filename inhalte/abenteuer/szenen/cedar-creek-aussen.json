@@ -69,11 +69,6 @@
   ],
   "objekte": [
     {
-      "moebel": "ccGraureiher",
-      "feld": [52, 21],
-      "vorn": true
-    },
-    {
       "moebel": "cc4Drechslerei",
       "feld": [1, 9]
     },
@@ -1220,6 +1215,16 @@
     }
   ],
   "belebung": [
+    {
+      "name": "reiher",
+      "typ": "tier",
+      "feld": [55, 26],
+      "eigenschaften": {
+        "von": "54,26",
+        "bis": "56,24",
+        "verhalten": "schwimmen"
+      }
+    },
     {
       "name": "stegbauer",
       "typ": "statist",

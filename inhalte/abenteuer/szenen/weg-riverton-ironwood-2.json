@@ -2018,11 +2018,11 @@
     {
       "name": "reiher",
       "typ": "tier",
-      "feld": [1, 68],
+      "feld": [2, 68],
       "eigenschaften": {
-        "von": "1,68",
-        "bis": "1,68",
-        "verhalten": "sitzen"
+        "von": "2,68",
+        "bis": "2,68",
+        "verhalten": "schwimmen"
       }
     }
   ],

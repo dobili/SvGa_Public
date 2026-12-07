@@ -20188,7 +20188,7 @@
       {
        "name": "verhalten",
        "type": "string",
-       "value": "sitzen"
+       "value": "stehen"
       }
      ]
     },
@@ -21617,7 +21617,7 @@
     },
     {
      "id": 78,
-     "name": "mf4BaumGruen",
+     "name": "ntKahlCamp145",
      "type": "moebel",
      "x": 1088,
      "y": 304,
@@ -21640,7 +21640,7 @@
     },
     {
      "id": 79,
-     "name": "mf4BaumGruen",
+     "name": "ntKahlCamp145",
      "type": "moebel",
      "x": 2640,
      "y": 208,
@@ -21663,7 +21663,7 @@
     },
     {
      "id": 80,
-     "name": "mf4BaumGruen",
+     "name": "ntKahlCamp145",
      "type": "moebel",
      "x": 80,
      "y": 224,
@@ -21686,7 +21686,7 @@
     },
     {
      "id": 81,
-     "name": "wg4LaubbaumB",
+     "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 144,
      "y": 320,
@@ -21709,7 +21709,7 @@
     },
     {
      "id": 82,
-     "name": "mf4BaumGruen",
+     "name": "ntKahlCamp145",
      "type": "moebel",
      "x": 1648,
      "y": 416,
@@ -21732,7 +21732,7 @@
     },
     {
      "id": 83,
-     "name": "wg4Laubbaum",
+     "name": "ntKahlCamp1",
      "type": "moebel",
      "x": 1088,
      "y": 400,
@@ -21755,7 +21755,7 @@
     },
     {
      "id": 84,
-     "name": "wg4LaubbaumB",
+     "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 1792,
      "y": 384,
@@ -21778,7 +21778,7 @@
     },
     {
      "id": 85,
-     "name": "wg4LaubbaumB",
+     "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 2208,
      "y": 400,
@@ -21801,7 +21801,7 @@
     },
     {
      "id": 86,
-     "name": "wg4Laubbaum",
+     "name": "ntKahlCamp1",
      "type": "moebel",
      "x": 1408,
      "y": 192,
@@ -21824,7 +21824,7 @@
     },
     {
      "id": 87,
-     "name": "wg4LaubbaumB",
+     "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 2352,
      "y": 352,
@@ -21847,7 +21847,7 @@
     },
     {
      "id": 88,
-     "name": "wg4LaubbaumB",
+     "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 2336,
      "y": 304,
@@ -21870,7 +21870,7 @@
     },
     {
      "id": 89,
-     "name": "wg4Laubbaum",
+     "name": "ntKahlCamp1",
      "type": "moebel",
      "x": 2624,
      "y": 320,
@@ -21893,7 +21893,7 @@
     },
     {
      "id": 90,
-     "name": "wg4LaubbaumB",
+     "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 528,
      "y": 224,
@@ -21916,7 +21916,7 @@
     },
     {
      "id": 91,
-     "name": "mf4BaumGruen",
+     "name": "ntKahlCamp145",
      "type": "moebel",
      "x": 640,
      "y": 192,
@@ -21962,7 +21962,7 @@
     },
     {
      "id": 93,
-     "name": "wg4LaubbaumB",
+     "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 2096,
      "y": 304,
@@ -22031,7 +22031,7 @@
     },
     {
      "id": 96,
-     "name": "wg4LaubbaumB",
+     "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 1312,
      "y": 368,
@@ -22054,7 +22054,7 @@
     },
     {
      "id": 97,
-     "name": "wg4Laubbaum",
+     "name": "ntKahlCamp1",
      "type": "moebel",
      "x": 1568,
      "y": 384,
@@ -22077,7 +22077,7 @@
     },
     {
      "id": 98,
-     "name": "wg4LaubbaumB",
+     "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 1808,
      "y": 320,
@@ -22100,7 +22100,7 @@
     },
     {
      "id": 99,
-     "name": "mf4BaumGruen",
+     "name": "ntKahlCamp145",
      "type": "moebel",
      "x": 1472,
      "y": 368,
@@ -22123,7 +22123,7 @@
     },
     {
      "id": 100,
-     "name": "wg4LaubbaumB",
+     "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 2032,
      "y": 192,
@@ -22169,7 +22169,7 @@
     },
     {
      "id": 102,
-     "name": "wg4LaubbaumB",
+     "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 1536,
      "y": 320,
@@ -22192,7 +22192,7 @@
     },
     {
      "id": 103,
-     "name": "wg4LaubbaumB",
+     "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 1008,
      "y": 352,
@@ -22215,7 +22215,7 @@
     },
     {
      "id": 104,
-     "name": "wg4Laubbaum",
+     "name": "ntKahlCamp1",
      "type": "moebel",
      "x": 2880,
      "y": 336,
@@ -22261,7 +22261,7 @@
     },
     {
      "id": 106,
-     "name": "wg4LaubbaumB",
+     "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 2784,
      "y": 352,

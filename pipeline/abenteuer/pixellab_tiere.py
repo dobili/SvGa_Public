@@ -3,7 +3,9 @@
 Warum: Der Autor hat die Tiere in PixelLab neu gemacht (Auftrag des Hauptchats, 23.11.2026, nach
 buch/arbeit/tiere/plan.md). Die Exporte liegen im privaten Repository als
 ``ki-roh/selected_characters*.zip``; welche Gruppe welche Art ist, steht in
-``ki-roh/zuordnung_23-11.json`` (Namen „tier.<art>“). Dieses Werkzeug liest die ZIP-Dateien
+``ki-roh/zuordnung_23-11.json`` (Namen „tier.<art>“; seit Mappe 20 alle Zuordnungen, die neueste
+zuerst, wie pixellabimport: der Graureiher steht in ``zuordnung_07-12.json``). Dieses Werkzeug
+liest die ZIP-Dateien
 direkt, wählt je Art die Zustände nach ``pixellab_tierwahl.WAHL`` und schreibt den Bogen nach
 ``spiel/tiere/<art>.png`` (wie belebungsbilder.py die übrigen Tiere).
 
@@ -16,7 +18,8 @@ Bogen (Rahmen F × F, 24 Rahmen breit, Richtungen rechts, oben, links, unten):
   dieselbe Mitte gelegt.
 - Fehlt eine Richtung, wird links aus rechts gespiegelt (und umgekehrt); fehlt oben oder unten,
   gilt die Seitenansicht; gibt es nur unten, gilt sie für alle.
-- Wasser der Schwimmbilder: auf unsere Palette gezogen (pixellab_wasser.py).
+- Wasser der Schwimmbilder: auf unsere Palette gezogen (pixellab_wasser.py); bei Watenden (Wahl
+  ``waten``, Reiher) statt dessen unter der Wasserlinie abgeschnitten, mit Ring in der Palette.
 
 Aufruf: ``python -m pipeline.abenteuer.pixellab_tiere PRIVAT [--tierarten]`` (``--tierarten``
 schreibt die Maße nach app/src/abenteuer/oberwelt/tierarten.json; danach im Ordner app
@@ -42,6 +45,7 @@ from pipeline.abenteuer.pixellab_messung import (
     massstab,
 )
 from pipeline.abenteuer.pixellab_tierwahl import WAHL, Wahl
+from pipeline.abenteuer.pixellabimport import zuordnungsdateien
 
 ZUORDNUNG = "ki-roh/zuordnung_23-11.json"
 RICHTUNGEN = ("east", "north", "west", "south")  # Reihenfolge im Bogen wie LimeZu
@@ -67,6 +71,7 @@ class Export:
 
     zip: zipfile.ZipFile
     zustaende: list[dict]
+    quelle: str = ZUORDNUNG
 
     def zustand(self, kurz: str) -> dict:
         """Der Zustand, dessen Name mit ``kurz`` beginnt (KeyError, wenn keiner)."""
@@ -98,15 +103,18 @@ class Export:
 
 
 def lade_exporte(privat: Path) -> dict[str, tuple[Export, int]]:
-    """Art → (Export, Leinwand) für alle Tiergruppen der Zuordnung (doppelte Gruppen einmal)."""
-    daten = json.loads((privat / ZUORDNUNG).read_text(encoding="utf-8"))
+    """Art → (Export, Leinwand) für alle Tiergruppen der Zuordnungen, die neueste Datei zuerst
+    (doppelte Gruppen einmal). Beispiel: Reiher aus zuordnung_07-12.json, Ente aus _23-11."""
     zips: dict[str, zipfile.ZipFile] = {}
     exporte = {}
-    for g in daten["gruppen"]:
-        if not g["name"].startswith("tier.") or g["name"][5:] in exporte:
-            continue
-        datei = zips.setdefault(g["zip"], zipfile.ZipFile(privat / g["zip"]))
-        exporte[g["name"][5:]] = (Export(datei, g["zustaende"]), g["zustaende"][0]["groesse"])
+    for pfad in zuordnungsdateien(privat):
+        quelle = f"{pfad.parent.name}/{pfad.name}"
+        for g in json.loads(pfad.read_text(encoding="utf-8")).get("gruppen", []):
+            if not g["name"].startswith("tier.") or g["name"][5:] in exporte:
+                continue
+            datei = zips.setdefault(g["zip"], zipfile.ZipFile(privat / g["zip"]))
+            export = Export(datei, g["zustaende"], quelle)
+            exporte[g["name"][5:]] = (export, g["zustaende"][0]["groesse"])
     return exporte
 
 
@@ -187,17 +195,32 @@ def ruhezustaende(e: Export, w: Wahl) -> dict[str, str]:
     }
 
 
-def teile_von(e: Export, w: Wahl) -> Teile:
-    """Die Bilder einer Art nach ihrer Wahl, Schwimmbilder mit umgefärbtem Wasser."""
+def teile_von(e: Export, w: Wahl, leinwand: int = 32) -> Teile:
+    """Die Bilder einer Art nach ihrer Wahl, Schwimmbilder mit umgefärbtem Wasser (Watende:
+    abgeschnitten, ``_wate``)."""
     zustaende = [standbilder(e, k) for k in ruhezustaende(e, w).values()]
     schwimm = schwimmbew = None
     if w.schwimmen:
         schwimm = standbilder(e, w.schwimmen)
         schwimmbew = bewegung(e, w.schwimmen)
-    t = Teile(standbilder(e, w.stand), bewegung(e, w.bewegung), zustaende, schwimm, schwimmbew)
-    if w.schwimmen:
+    gang = bewegung(e, w.bewegung)
+    if w.ost_aus_west:
+        gang["east"] = [b.transpose(Image.Transpose.FLIP_LEFT_RIGHT) for b in gang["west"]]
+    t = Teile(standbilder(e, w.stand), gang, zustaende, schwimm, schwimmbew)
+    if w.waten is not None:
+        _wate(w, t, leinwand)
+    elif w.schwimmen:
         _faerbe(e, w, t)
     return t
+
+
+def _wate(w: Wahl, t: Teile, leinwand: int) -> None:
+    """Schwimmreihen und Zustände eines Watenden unter der Wasserlinie abschneiden (Reiher)."""
+    schnitt = w.waten if w.waten is not None else leinwand
+    reihen = [reihe for reihe in (t.schwimmen, t.schwimmbewegung, *t.zustaende) if reihe]
+    for reihe in reihen:
+        for r, bilder in reihe.items():
+            reihe[r] = [wasser.waten(b, schnitt, leinwand, w.wasser) for b in bilder]
 
 
 def _faerbe(e: Export, w: Wahl, t: Teile) -> None:
@@ -288,7 +311,7 @@ def eintrag(art: str, e: Export, leinwand: int, w: Wahl, t: Teile) -> dict:
     faktor, nach = (w.massstab, "fest") if w.massstab else massstab(art, hoehe, laenge)
     rand = (f - leinwand) // 2
     daten: dict = {
-        "quelle": ZUORDNUNG + "#tier." + art,
+        "quelle": e.quelle + "#tier." + art,
         "breite": f,
         "hoehe": f,
         "schnitt": "pixellab",
@@ -302,7 +325,9 @@ def eintrag(art: str, e: Export, leinwand: int, w: Wahl, t: Teile) -> dict:
         daten["schritt"] = round(weg * faktor, 1)
     if ruhe := ruhezustaende(e, w):
         daten["zustaende"] = list(ruhe)
-    if t.schwimmen:
+    if t.schwimmen and w.waten is not None:  # Watende: die Wasserlinie liegt auf der Kachelmitte
+        daten["schwimmen"] = {"mitte": rand + w.waten, "wasser": w.wasser}
+    elif t.schwimmen:
         oben, unten = _kasten([b[0] for b in t.schwimmen.values()])[1::2]
         daten["schwimmen"] = {"mitte": rand + (oben + unten) // 2, "wasser": w.wasser}
     return daten
@@ -318,7 +343,7 @@ def baue(privat: Path, nur: set[str] | None = None) -> dict[str, dict]:
         if nur and art not in nur:
             continue
         e, leinwand = exporte[art]
-        t = teile_von(e, w)
+        t = teile_von(e, w, leinwand)
         bogen(t, leinwand).save(ziel / f"{art}.png")
         eintraege[art] = eintrag(art, e, leinwand, w, t)
     return eintraege

@@ -42,6 +42,22 @@
       "sitzbild": true,
       "geschlecht": "m"
     },
+    "statist.kind-weste-weiss-a": {
+      "sitzbild": false,
+      "geschlecht": "m"
+    },
+    "statist.kind-weste-weiss-b": {
+      "sitzbild": false,
+      "geschlecht": "w"
+    },
+    "statist.kind-weste-schwarz-a": {
+      "sitzbild": false,
+      "geschlecht": "m"
+    },
+    "statist.kind-weste-schwarz-b": {
+      "sitzbild": false,
+      "geschlecht": "w"
+    },
     "statist.konzern": {
       "sitzbild": false,
       "geschlecht": "w"
@@ -354,6 +370,22 @@
       "typen": ["kapitaen"],
       "ausweich": ["statist.fischer", "schaffner"],
       "namen": ["matrose", "hafenmeister", "kapitaen", "schiffer"],
+      "tun": []
+    },
+    {
+      "rolle": "lebendschach-weiss",
+      "zweck": "Lebendschach der Pfadfinder bei den Riesenbäumen (Weg Crossroads–Pinewood): Kinder in weißer Leibchen-Weste (Mappe 20, 7.12.2026). Zwei Bilder für vier Plätze; die Wahl wechselt sie in der Reihe ab.",
+      "typen": ["statist.kind-weste-weiss-a", "statist.kind-weste-weiss-b"],
+      "ausweich": [],
+      "namen": ["weisseskind"],
+      "tun": []
+    },
+    {
+      "rolle": "lebendschach-schwarz",
+      "zweck": "Wie lebendschach-weiss, Kinder in schwarzer Weste (Mappe 20, 7.12.2026).",
+      "typen": ["statist.kind-weste-schwarz-a", "statist.kind-weste-schwarz-b"],
+      "ausweich": [],
+      "namen": ["schwarzeskind"],
       "tun": []
     },
     {

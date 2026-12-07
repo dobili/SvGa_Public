@@ -1,14 +1,15 @@
 {
   "karte": "crossroads.aussen",
   "art": "aussen",
-  "beschreibung": "Zustand: Darlene hat den Gatterschlüssel gegeben (S13). Das Viehgatter steht offen am Straßenrand, die Alte Minenstraße ist frei. Silberner Diner-Wagen mit gewölbtem Dach und asphaltiertem Vorplatz und das eingezäunte Feld mit dem Erdweg zum Jahrmarkt, die große Tankstelle mit Waschanlage und einer Dieselsäule für Lastwagen. Der Highway hat Mittellinie und Bordsteine, Vorplätze und Parkplatz haben Einfahrten. Südwestlich der Parkplatz mit markierten Buchten, Bus und Autos stehen quer in ihren Buchten und zeigen Front oder Heck: Werksbus, zwei Sattelzüge in eigenen Buchten mit Trennlinie, ein Imbisswagen, der gelbe Schulbus von Coach Delgado und zwei Autos, alle von vorn oder hinten gesehen; daneben der Rastplatz mit langen Picknicktischen, Mülleimer und Laterne. Südöstlich ein Motel als Holzlodge mit grünem Blechdach, Veranda, vier roten Zimmertüren und dem Schild „LODGE“, die Werkstatt als Wellblechschuppen, der Eisenwarenladen und die kleine Kapelle mit eingezäuntem Friedhof. Hinter der Tankstelle der Wohnwagen des Tankwarts, östlich das Farmhaus des Rinderzüchters. Im Osten das offene Viehgatter vor der Alten Minenstraße (S13). Wegweiser mit allen Städten, Schild „Crossroads – Diner + Gas“ vor der Raststätte, Fernbus-Haltestelle mit Gehweg am Highway West. Ein Erdweg hinter der Tankstelle führt zu Hühnerstall, Schuppen und den beiden Wohnwagen, ein Pflasterweg vom Vorplatz zum Farmhaus, ein Trampelpfad über die Weide zum Scheunentor. Erster Eindruck (27.11.2026): Auf dem weißen Dach der Tankstelle Solarmodule, eine Lüftung, ein Klimagerät und eine Luke. Die Wildblumen wachsen neben, nicht mehr auf dem Asphalt.",
+  "beschreibung": "Zustand: Darlene hat den Gatterschlüssel gegeben (S13). Das Viehgatter steht offen am Straßenrand, die Alte Minenstraße ist frei. Silberner Diner-Wagen mit gewölbtem Dach und asphaltiertem Vorplatz und das eingezäunte Feld mit dem Erdweg zum Jahrmarkt, die große Tankstelle mit Waschanlage und einer Dieselsäule für Lastwagen. Der Highway hat Mittellinie und Bordsteine, Vorplätze und Parkplatz haben Einfahrten; vor dem Diner ein Parkstreifen mit weißen Buchtlinien und zwei längs geparkten Autos, der Bordstein trennt ihn von der Fahrbahn. An der Einmündung der Schotterstraße ist der Vorplatz zur Straße offen. Südwestlich der Parkplatz mit markierten Buchten, Bus und Autos stehen quer in ihren Buchten und zeigen Front oder Heck: Werksbus, zwei Sattelzüge in eigenen Buchten mit Trennlinie, ein Imbisswagen, der gelbe Schulbus von Coach Delgado und zwei Autos, alle von vorn oder hinten gesehen; daneben der Rastplatz mit langen Picknicktischen, Mülleimer und Laterne. Südöstlich ein Motel als Holzlodge mit grünem Blechdach, Veranda, vier roten Zimmertüren und dem Schild „LODGE“, die Werkstatt als Wellblechschuppen, der Eisenwarenladen und die kleine Kapelle mit eingezäuntem Friedhof. Hinter der Tankstelle der Wohnwagen des Tankwarts, östlich das Farmhaus des Rinderzüchters. Im Osten das offene Viehgatter vor der Alten Minenstraße (S13). Wegweiser mit allen Städten, Schild „Crossroads – Diner + Gas“ vor der Raststätte, Fernbus-Haltestelle mit Gehweg am Highway West. Ein Erdweg hinter der Tankstelle führt zu Hühnerstall, Schuppen und den beiden Wohnwagen, ein Pflasterweg vom Vorplatz zum Farmhaus, ein Trampelpfad über die Weide zum Scheunentor. Erster Eindruck (27.11.2026): Auf dem weißen Dach der Tankstelle Solarmodule, eine Lüftung, ein Klimagerät und eine Luke. Die Wildblumen wachsen neben, nicht mehr auf dem Asphalt.",
   "boden": "gras",
   "wandart": "gras",
   "boeden": {
     "a": "asphalt",
     "k": "schotter",
     "e": "erde",
-    "p": "pflaster"
+    "p": "pflaster",
+    "w": "pflasterWeich"
   },
   "raster": [
     "######ee######################kkk###############################",
@@ -30,9 +31,9 @@
     "#eeeeeee......................kkk....aaaaaaaaaaaaaaaa..........#",
     "#.....ee......................kkk....aaaaaaaaaaaaaaaaaa........#",
     "#pppppee......................kkk....aaaaaaaaaaaaaaaaaa........#",
-    "#pppppaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaapppp..#",
-    "#pppppaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaapppp..#",
-    "#pppppaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa......#",
+    "#pppppaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaawwww..#",
+    "#pppppaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaawwww..#",
+    "#pppppaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaawwww..#",
     "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
     "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
     "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
@@ -348,7 +349,7 @@
     },
     {
       "moebel": "wg4GrasB",
-      "feld": [60, 20]
+      "feld": [61, 20]
     },
     {
       "moebel": "wg4GrasB",
@@ -404,7 +405,7 @@
     },
     {
       "moebel": "wg4Gras",
-      "feld": [60, 21]
+      "feld": [61, 21]
     },
     {
       "moebel": "ntWildblumenGelb",
@@ -736,16 +737,6 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "cr9BordQ3",
-      "feld": [26, 22],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "cr9BordQ3",
-      "feld": [34, 22],
-      "bauteil_ok": true
-    },
-    {
       "moebel": "cr9BordQ7",
       "feld": [41, 22],
       "bauteil_ok": true
@@ -753,6 +744,33 @@
     {
       "moebel": "cr9BordQ4",
       "feld": [53, 22],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cr9LinieL3",
+      "feld": [11, 19],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cr9LinieL3",
+      "feld": [15, 19],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cr9LinieL3",
+      "feld": [22, 19],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wsrAutoRechts2",
+      "feld": [6, 19],
+      "versatz": [10, 0],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wsrAutoLinks21",
+      "feld": [16, 19],
+      "versatz": [8, 0],
       "bauteil_ok": true
     },
     {
@@ -1018,11 +1036,6 @@
       "feld": [34, 9]
     },
     {
-      "moebel": "cr9BordL1",
-      "feld": [57, 21],
-      "bauteil_ok": true
-    },
-    {
       "moebel": "wg4Wildblumen",
       "feld": [9, 6]
     },
@@ -1217,10 +1230,10 @@
     {
       "name": "hund",
       "typ": "tier",
-      "feld": [20, 20],
+      "feld": [25, 20],
       "eigenschaften": {
-        "von": "8,20",
-        "bis": "26,20",
+        "von": "23,20",
+        "bis": "38,20",
         "verhalten": "folgen"
       }
     },
@@ -1302,12 +1315,12 @@
     {
       "name": "hundebesitzerin",
       "typ": "statist",
-      "feld": [22, 21],
+      "feld": [26, 21],
       "eigenschaften": {
         "tun": "geht mit dem Hund über den Vorplatz",
         "wann": "tag",
-        "von": "8,21",
-        "bis": "27,21",
+        "von": "23,21",
+        "bis": "38,21",
         "sagt": "statist.crossroads.aussen.hundebesitzerin",
         "zeigt": "tissirDreev"
       }

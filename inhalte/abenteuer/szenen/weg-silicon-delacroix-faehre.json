@@ -1,7 +1,7 @@
 {
   "karte": "wegSiliconDelacroix.faehre",
   "art": "aussen",
-  "beschreibung": "Die Küstenfähre „Gulf Star“ auf offener See (Variante A, nach dem Ortsdokument): Deck aus dunklem Holz mit heller Metallreling, Bug nach Süden. Hinten das Achterdeck mit Containern, Kisten, Fässern und dem Rettungsboot, am Heck das Fallreep. Dann die Bordbar, wo der Schiffskoch Mr. Ruiz am runden Tisch mit Schachbrett wartet, und der Salon als weißes Deckhaus mit der Rätseltafel an der Wand; auf seinem Dach die Brücke mit Fensterband nach vorn und der rote Schornstein. Auf dem Vorderdeck versetzte Holzbänke mit Blick zum Bug, vier Liegestühle, Koffer an den Bänken, Tische unter Sonnenschirmen, Fässer und Kisten, vier Münzferngläser auf Ständern an der Reling und Rettungsringe; am spitzen Bug Poller, Taue und die Rampe zum Anleger. Ringsum die weiße Bordwand mit Bullaugen.",
+  "beschreibung": "Die Küstenfähre „Gulf Star“ auf offener See (Variante A, nach dem Ortsdokument): Deck aus dunklem Holz mit heller Metallreling, Bug nach Süden. Deckplan wie auf einer kleinen Passagierfähre (Durchsicht 7.12.2026): Am Heck das Fallreep in der Mitte, links und rechts davon je ein Poller mit aufgeschossener Leine. Dahinter das Achterdeck mit der Ladung, gelascht in zwei Blöcken an Back- und Steuerbord (zwei Container, Kisten und Fässer), dazwischen ein freier Mittelgang. Die Bordbar steht an der Rückwand des Salons; dort wartet der Schiffskoch Mr. Ruiz am runden Tisch mit Schachbrett. Mittschiffs der Salon als weißes Deckhaus mit der Rätseltafel an der Wand; auf seinem Dach die Brücke mit Fensterband nach vorn und der rote Schornstein; an beiden Seiten des Deckhauses je ein Rettungsboot längs zur Bordwand. Vor dem Salon ein Tisch unter einem Sonnenschirm und ein Liegestuhl unter dem zweiten Schirm, dann das Passagierdeck: Holzbänke in Reihen mit Blick zum Bug zu beiden Seiten eines Mittelgangs, Koffer an den Bänken, Münzferngläser an der Reling, eine Reihe Liegestühle vor dem Vorschiff, Rettungsringe in gleichen Abständen an beiden Seiten. Das Vorschiff ist Arbeitsdeck: Poller mit Leinen und die beiden Ankerwinden zu beiden Seiten, am spitzen Bug zwei Poller und in der Mitte frei die Rampe zum Anleger; dort der Tisch des Kapitäns. Ringsum die weiße Bordwand mit Bullaugen.",
   "boden": "gras",
   "wandart": "gras",
   "ufer": "rumpf",
@@ -856,38 +856,6 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "wr5Container",
-      "feld": [9, 8]
-    },
-    {
-      "moebel": "wr5Container",
-      "feld": [9, 11]
-    },
-    {
-      "moebel": "wg6Kisten",
-      "feld": [15, 9]
-    },
-    {
-      "moebel": "wg6Faesser",
-      "feld": [15, 12]
-    },
-    {
-      "moebel": "wg6Kisten",
-      "feld": [18, 14]
-    },
-    {
-      "moebel": "ld5Seil",
-      "feld": [9, 16]
-    },
-    {
-      "moebel": "fzRettungsboot",
-      "feld": [17, 16]
-    },
-    {
-      "moebel": "fzKioskGemini",
-      "feld": [9, 20]
-    },
-    {
       "moebel": "mf9Rundtisch",
       "feld": [18, 24],
       "id": "brett",
@@ -904,34 +872,6 @@
     {
       "moebel": "fzDeckhausGemini",
       "feld": [11, 28]
-    },
-    {
-      "moebel": "sd6Liegestuhl",
-      "feld": [19, 61]
-    },
-    {
-      "moebel": "sd6LiegestuhlGrau",
-      "feld": [9, 61]
-    },
-    {
-      "moebel": "cc5Poller",
-      "feld": [10, 68]
-    },
-    {
-      "moebel": "cc5Poller",
-      "feld": [19, 68]
-    },
-    {
-      "moebel": "ld5Rettungsring",
-      "feld": [8, 40]
-    },
-    {
-      "moebel": "ld5Rettungsring",
-      "feld": [21, 40]
-    },
-    {
-      "moebel": "ld5Seil",
-      "feld": [12, 69]
     },
     {
       "moebel": "mf9Rundtisch",
@@ -956,75 +896,9 @@
     },
     {
       "moebel": "fz9Bank",
-      "feld": [9, 42],
-      "versatz": [6, 8],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "fz9Bank",
       "feld": [17, 42],
       "versatz": [6, 8],
       "massstab": 0.75
-    },
-    {
-      "moebel": "fz9Bank",
-      "feld": [12, 47],
-      "versatz": [6, 8],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "fz9Bank",
-      "feld": [8, 52],
-      "versatz": [6, 8],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "fz9Bank",
-      "feld": [16, 52],
-      "versatz": [6, 8],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "fz9Bank",
-      "feld": [12, 57],
-      "versatz": [6, 8],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "sd6Liegestuhl",
-      "feld": [9, 58]
-    },
-    {
-      "moebel": "sd6LiegestuhlGrau",
-      "feld": [19, 58]
-    },
-    {
-      "moebel": "wg6Kisten",
-      "feld": [18, 70]
-    },
-    {
-      "moebel": "ld5Rettungsring",
-      "feld": [8, 62]
-    },
-    {
-      "moebel": "ld5Rettungsring",
-      "feld": [21, 62]
-    },
-    {
-      "moebel": "fz10Fernglas",
-      "feld": [8, 44]
-    },
-    {
-      "moebel": "fz10Fernglas",
-      "feld": [21, 54]
-    },
-    {
-      "moebel": "fz10Fernglas",
-      "feld": [8, 66]
-    },
-    {
-      "moebel": "fz10Fernglas",
-      "feld": [21, 36]
     },
     {
       "moebel": "fz10Koffer",
@@ -1035,66 +909,8 @@
       "feld": [20, 42]
     },
     {
-      "moebel": "fz10Koffer",
-      "feld": [15, 47]
-    },
-    {
-      "moebel": "gc7Schirm",
-      "feld": [11, 36]
-    },
-    {
-      "moebel": "mf9Rundtisch",
-      "feld": [14, 38],
-      "versatz": [6, 11],
-      "massstab": 0.7
-    },
-    {
       "moebel": "sd6Liegestuhl",
       "feld": [16, 38]
-    },
-    {
-      "moebel": "wg6Faesser",
-      "feld": [20, 49]
-    },
-    {
-      "moebel": "wg6Kisten",
-      "feld": [8, 55]
-    },
-    {
-      "moebel": "ld5Seil",
-      "feld": [20, 52]
-    },
-    {
-      "moebel": "ld5Seil",
-      "feld": [9, 49]
-    },
-    {
-      "moebel": "mf9Rundtisch",
-      "feld": [19, 55],
-      "versatz": [6, 11],
-      "massstab": 0.7
-    },
-    {
-      "moebel": "gc7Schirm",
-      "feld": [15, 60]
-    },
-    {
-      "moebel": "fz9Bank",
-      "feld": [12, 65],
-      "versatz": [6, 8],
-      "massstab": 0.75
-    },
-    {
-      "moebel": "wg6Faesser",
-      "feld": [8, 70]
-    },
-    {
-      "moebel": "cc5Poller",
-      "feld": [13, 72]
-    },
-    {
-      "moebel": "cc5Poller",
-      "feld": [16, 72]
     },
     {
       "moebel": "fz12BullaugeLinks",
@@ -1285,6 +1101,216 @@
       "feld": [13, 43],
       "kollision": false,
       "begehbar_grund": "Koffer, auf dem die Passagierin sitzt"
+    },
+    {
+      "moebel": "cc5Poller",
+      "feld": [9, 5]
+    },
+    {
+      "moebel": "ld5Seil",
+      "feld": [10, 5]
+    },
+    {
+      "moebel": "cc5Poller",
+      "feld": [20, 5]
+    },
+    {
+      "moebel": "ld5Seil",
+      "feld": [19, 5]
+    },
+    {
+      "moebel": "wr5Container",
+      "feld": [9, 8]
+    },
+    {
+      "moebel": "wr5Container",
+      "feld": [9, 11]
+    },
+    {
+      "moebel": "wg6Kisten",
+      "feld": [17, 8]
+    },
+    {
+      "moebel": "wg6Kisten",
+      "feld": [19, 8]
+    },
+    {
+      "moebel": "wg6Faesser",
+      "feld": [17, 10]
+    },
+    {
+      "moebel": "wg6Faesser",
+      "feld": [19, 10]
+    },
+    {
+      "moebel": "wg6Kisten",
+      "feld": [17, 12]
+    },
+    {
+      "moebel": "wg6Faesser",
+      "feld": [19, 12]
+    },
+    {
+      "moebel": "ld5Rettungsring",
+      "feld": [8, 17]
+    },
+    {
+      "moebel": "ld5Rettungsring",
+      "feld": [21, 17]
+    },
+    {
+      "moebel": "fzKioskGemini",
+      "feld": [11, 24]
+    },
+    {
+      "moebel": "fzRettungsboot",
+      "feld": [8, 29],
+      "drehung": 90
+    },
+    {
+      "moebel": "fzRettungsboot",
+      "feld": [19, 29],
+      "drehung": 90
+    },
+    {
+      "moebel": "gc7Schirm",
+      "feld": [8, 36]
+    },
+    {
+      "moebel": "mf9Rundtisch",
+      "feld": [11, 38],
+      "versatz": [6, 11],
+      "massstab": 0.7
+    },
+    {
+      "moebel": "gc7Schirm",
+      "feld": [18, 36]
+    },
+    {
+      "moebel": "ld5Rettungsring",
+      "feld": [8, 40]
+    },
+    {
+      "moebel": "ld5Rettungsring",
+      "feld": [21, 40]
+    },
+    {
+      "moebel": "fz9Bank",
+      "feld": [9, 42],
+      "versatz": [6, 8],
+      "massstab": 0.75
+    },
+    {
+      "moebel": "fz9Bank",
+      "feld": [9, 47],
+      "versatz": [6, 8],
+      "massstab": 0.75
+    },
+    {
+      "moebel": "fz9Bank",
+      "feld": [17, 47],
+      "versatz": [6, 8],
+      "massstab": 0.75
+    },
+    {
+      "moebel": "fz9Bank",
+      "feld": [9, 52],
+      "versatz": [6, 8],
+      "massstab": 0.75
+    },
+    {
+      "moebel": "fz9Bank",
+      "feld": [17, 52],
+      "versatz": [6, 8],
+      "massstab": 0.75
+    },
+    {
+      "moebel": "fz9Bank",
+      "feld": [9, 57],
+      "versatz": [6, 8],
+      "massstab": 0.75
+    },
+    {
+      "moebel": "fz9Bank",
+      "feld": [17, 57],
+      "versatz": [6, 8],
+      "massstab": 0.75
+    },
+    {
+      "moebel": "fz10Koffer",
+      "feld": [12, 47]
+    },
+    {
+      "moebel": "fz10Fernglas",
+      "feld": [8, 44]
+    },
+    {
+      "moebel": "fz10Fernglas",
+      "feld": [21, 46]
+    },
+    {
+      "moebel": "fz10Fernglas",
+      "feld": [8, 55]
+    },
+    {
+      "moebel": "fz10Fernglas",
+      "feld": [21, 58]
+    },
+    {
+      "moebel": "sd6LiegestuhlGrau",
+      "feld": [9, 61]
+    },
+    {
+      "moebel": "sd6Liegestuhl",
+      "feld": [11, 61]
+    },
+    {
+      "moebel": "sd6Liegestuhl",
+      "feld": [17, 61]
+    },
+    {
+      "moebel": "sd6LiegestuhlGrau",
+      "feld": [19, 61]
+    },
+    {
+      "moebel": "ld5Rettungsring",
+      "feld": [8, 63]
+    },
+    {
+      "moebel": "ld5Rettungsring",
+      "feld": [21, 63]
+    },
+    {
+      "moebel": "cc5Poller",
+      "feld": [9, 67]
+    },
+    {
+      "moebel": "ld5Seil",
+      "feld": [10, 68]
+    },
+    {
+      "moebel": "cc5Poller",
+      "feld": [20, 67]
+    },
+    {
+      "moebel": "ld5Seil",
+      "feld": [19, 68]
+    },
+    {
+      "moebel": "ld18Kurbelwinde",
+      "feld": [10, 70]
+    },
+    {
+      "moebel": "ld18Kurbelwinde",
+      "feld": [17, 70]
+    },
+    {
+      "moebel": "cc5Poller",
+      "feld": [11, 73]
+    },
+    {
+      "moebel": "cc5Poller",
+      "feld": [18, 73]
     }
   ],
   "ausloeser": [
@@ -1355,10 +1381,10 @@
     {
       "name": "matrose",
       "typ": "statist",
-      "feld": [19, 10],
+      "feld": [15, 10],
       "eigenschaften": {
-        "von": "18,7",
-        "bis": "19,18",
+        "von": "15,8",
+        "bis": "15,14",
         "tun": "prüft die Ladungsgurte",
         "wann": "tag",
         "zeigt": "rosenthalDeVere",

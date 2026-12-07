@@ -826,7 +826,7 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "rvLaubbaum",
+      "moebel": "ntKahlCamp1",
       "feld": [16, 5],
       "versatz": [-8, 0]
     },
@@ -836,12 +836,12 @@
       "versatz": [-8, 0]
     },
     {
-      "moebel": "rvLaubbaum",
+      "moebel": "ntKahlCamp1",
       "feld": [29, 3],
       "versatz": [-8, 0]
     },
     {
-      "moebel": "rvLaubbaum",
+      "moebel": "ntKahlCamp1",
       "feld": [37, 3],
       "versatz": [-8, 0]
     },
@@ -851,7 +851,7 @@
       "versatz": [-8, 0]
     },
     {
-      "moebel": "rvLaubbaum",
+      "moebel": "ntKahlCamp1",
       "feld": [62, 6],
       "versatz": [-8, 0]
     },
@@ -861,53 +861,53 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "sb5Baum",
+      "moebel": "ntKahlCity14",
       "feld": [16, 56]
     },
     {
-      "moebel": "sb5Baum",
+      "moebel": "ntKahlCity14",
       "feld": [16, 60]
     },
     {
-      "moebel": "sb5Baum",
+      "moebel": "ntKahlCity14",
       "feld": [22, 56]
     },
     {
-      "moebel": "sb5Baum",
+      "moebel": "ntKahlCity14",
       "feld": [22, 60]
     },
     {
-      "moebel": "sb5Baum",
+      "moebel": "ntKahlCity14",
       "feld": [43, 56]
     },
     {
-      "moebel": "sb5Baum",
+      "moebel": "ntKahlCity14",
       "feld": [43, 60]
     },
     {
-      "moebel": "sb5Baum",
+      "moebel": "ntKahlCity14",
       "feld": [49, 56]
     },
     {
-      "moebel": "sb5Baum",
+      "moebel": "ntKahlCity14",
       "feld": [49, 60]
     },
     {
-      "moebel": "rvLaubbaum",
+      "moebel": "ntKahlCamp1",
       "feld": [19, 8],
       "versatz": [-8, 0]
     },
     {
-      "moebel": "sb5Baum",
+      "moebel": "ntKahlCity14",
       "feld": [27, 8]
     },
     {
-      "moebel": "rvLaubbaum",
+      "moebel": "ntKahlCamp1",
       "feld": [34, 6],
       "versatz": [-8, 0]
     },
     {
-      "moebel": "rvLaubbaum",
+      "moebel": "ntKahlCamp1",
       "feld": [40, 7],
       "versatz": [-8, 0]
     },
@@ -954,12 +954,12 @@
       "feld": [63, 55]
     },
     {
-      "moebel": "rvLaubbaum",
+      "moebel": "ntKahlCamp1",
       "feld": [60, 13],
       "versatz": [-8, 0]
     },
     {
-      "moebel": "sb5Baum",
+      "moebel": "ntKahlCity14",
       "feld": [60, 19]
     },
     {
@@ -993,7 +993,7 @@
       "versatz": [-8, 0]
     },
     {
-      "moebel": "rvLaubbaum",
+      "moebel": "ntKahlCamp1",
       "feld": [67, 8],
       "versatz": [-8, 0]
     },

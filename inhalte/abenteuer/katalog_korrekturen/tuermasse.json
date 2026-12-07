@@ -251,11 +251,11 @@
     "herkunft": "von Hand"
   },
   "spiel/eigene/huette_bretter_a.png": {
-    "rahmen": [33, 47, 49, 72],
+    "rahmen": [32, 50, 48, 72],
     "herkunft": "von Hand"
   },
   "spiel/eigene/huette_bretter_b.png": {
-    "rahmen": [31, 47, 48, 72],
+    "rahmen": [32, 46, 48, 72],
     "herkunft": "von Hand"
   },
   "spiel/eigene/konzernturm_hoch.png": {
@@ -443,16 +443,16 @@
     "herkunft": "gemessen"
   },
   "spiel/eigene/fassade_hotel.png": {
-    "rahmen": [43, 84, 81, 134],
-    "herkunft": "gemessen"
+    "rahmen": [48, 104, 80, 134],
+    "herkunft": "von Hand"
   },
   "spiel/eigene/fassade_mietstall.png": {
-    "rahmen": [29, 71, 99, 118],
-    "herkunft": "gemessen"
+    "rahmen": [32, 72, 96, 118],
+    "herkunft": "von Hand"
   },
   "spiel/eigene/fassade_schmiede.png": {
-    "rahmen": [29, 48, 82, 102],
-    "herkunft": "gemessen"
+    "rahmen": [32, 70, 80, 102],
+    "herkunft": "von Hand"
   },
   "spiel/eigene/garage_rolltor.png": {
     "rahmen": [64, 62, 80, 92],
@@ -559,8 +559,8 @@
     "herkunft": "gemessen"
   },
   "spiel/eigene/saloon_fassade.png": {
-    "rahmen": [60, 87, 98, 133],
-    "herkunft": "gemessen"
+    "rahmen": [64, 104, 96, 134],
+    "herkunft": "von Hand"
   },
   "spiel/eigene/scheune_rot.png": {
     "rahmen": [24, 124, 54, 158],
@@ -587,12 +587,12 @@
     "herkunft": "gemessen"
   },
   "spiel/eigene/turnhalle_hochebene.png": {
-    "rahmen": [53, 115, 77, 135],
+    "rahmen": [68, 116, 92, 138],
     "herkunft": "von Hand"
   },
   "spiel/eigene/werk_halle.png": {
-    "rahmen": [32, 56, 65, 92],
-    "herkunft": "gemessen"
+    "rahmen": [40, 64, 64, 96],
+    "herkunft": "von Hand"
   },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_Singles_16x16/21_Beach_16x16_Example_Small_Stage_Structure.png": {
     "herkunft": "nicht messbar",
@@ -723,27 +723,27 @@
     "herkunft": "von Hand"
   },
   "spiel/eigene/fassade_barbier.png": {
-    "rahmen": [48, 63, 63, 103],
+    "rahmen": [48, 72, 64, 103],
     "herkunft": "von Hand"
   },
   "spiel/eigene/fassade_bestatter.png": {
-    "rahmen": [49, 59, 64, 103],
+    "rahmen": [48, 66, 64, 103],
     "herkunft": "von Hand"
   },
   "spiel/eigene/fassade_laden.png": {
-    "rahmen": [48, 62, 64, 103],
+    "rahmen": [48, 76, 64, 103],
     "herkunft": "von Hand"
   },
   "spiel/eigene/fassade_post.png": {
-    "rahmen": [48, 58, 64, 103],
+    "rahmen": [48, 76, 64, 103],
     "herkunft": "von Hand"
   },
   "spiel/eigene/fassade_pruefamt.png": {
-    "rahmen": [49, 59, 64, 103],
+    "rahmen": [48, 64, 64, 103],
     "herkunft": "von Hand"
   },
   "spiel/eigene/fassade_sheriff.png": {
-    "rahmen": [48, 60, 64, 103],
+    "rahmen": [48, 78, 64, 103],
     "herkunft": "von Hand"
   },
   "spiel/eigene/holzfaellerhuette.png": {

@@ -9440,6 +9440,34 @@
     },
     {
      "id": 32,
+     "name": "reiher",
+     "type": "tier",
+     "x": 880,
+     "y": 416,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "von",
+       "type": "string",
+       "value": "54,26"
+      },
+      {
+       "name": "bis",
+       "type": "string",
+       "value": "56,24"
+      },
+      {
+       "name": "verhalten",
+       "type": "string",
+       "value": "schwimmen"
+      }
+     ]
+    },
+    {
+     "id": 33,
      "name": "stegbauer",
      "type": "statist",
      "x": 816,
@@ -9477,7 +9505,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 34,
      "name": "hund",
      "type": "tier",
      "x": 272,
@@ -9505,7 +9533,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 35,
      "name": "eichelhaeher",
      "type": "tier",
      "x": 48,
@@ -9538,7 +9566,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 36,
      "name": "waschsalonfrau",
      "type": "statist",
      "x": 256,
@@ -9566,7 +9594,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 37,
      "name": "bibliothekarin",
      "type": "statist",
      "x": 464,
@@ -9594,7 +9622,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 38,
      "name": "drechslergeselle",
      "type": "statist",
      "x": 128,
@@ -9632,7 +9660,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 39,
      "name": "anglerin",
      "type": "statist",
      "x": 768,
@@ -9660,7 +9688,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 40,
      "name": "kindMitHuette",
      "type": "statist",
      "x": 496,
@@ -9688,7 +9716,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 41,
      "name": "rentnerPicknick",
      "type": "statist",
      "x": 416,
@@ -9726,7 +9754,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 42,
      "name": "brueckenbauer",
      "type": "statist",
      "x": 768,
@@ -9764,7 +9792,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 43,
      "name": "zeitungsjunge",
      "type": "statist",
      "x": 32,
@@ -9797,7 +9825,7 @@
      ]
     },
     {
-     "id": 43,
+     "id": 44,
      "name": "mutterMitKinderwagen",
      "type": "statist",
      "x": 464,
@@ -9830,7 +9858,7 @@
      ]
     },
     {
-     "id": 44,
+     "id": 45,
      "name": "radfahrer",
      "type": "statist",
      "x": 16,
@@ -9863,7 +9891,7 @@
      ]
     },
     {
-     "id": 45,
+     "id": 46,
      "name": "enten",
      "type": "tier",
      "x": 848,
@@ -9891,7 +9919,7 @@
      ]
     },
     {
-     "id": 46,
+     "id": 47,
      "name": "eichhoernchen",
      "type": "tier",
      "x": 480,
@@ -9919,7 +9947,7 @@
      ]
     },
     {
-     "id": 47,
+     "id": 48,
      "name": "fahrgast",
      "type": "statist",
      "x": 624,
@@ -9943,29 +9971,6 @@
        "name": "blick",
        "type": "string",
        "value": "rechts"
-      }
-     ]
-    },
-    {
-     "id": 48,
-     "name": "ccGraureiher",
-     "type": "moebel",
-     "x": 832,
-     "y": 336,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 360
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
       }
      ]
     },

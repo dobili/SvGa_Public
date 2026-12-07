@@ -147,3 +147,63 @@ def tierfarben_aus(bilder: list[Image.Image]) -> list[tuple[int, int, int]]:
     for bild in bilder:
         farben |= {p[:3] for p in bild.convert("RGBA").getdata() if p[3] >= DECKEND_AB}
     return sorted(farben)
+
+
+# Waten (Mappe 20, 7.12.2026): Der Reiher ist ganz gezeichnet, als wate er durch unsichtbares Wasser
+# (Hinweis des Autors). Unter der Wasserlinie wird abgeschnitten; an der Linie liegt ein schmaler
+# Ring in der Palette um die Beine (wie die hellen Wellenlinien von Ente, Kormoran und Pelikan).
+RING_RAND = 3  # so viele Pixel ragt der Ring seitlich über die Beine hinaus
+RING_SUCHE = 3  # so viele Zeilen über der Linie werden nach Beinen abgesucht
+SCHAUM_AUFHELLUNG = 0.3
+SCHAUM_SAETTIGUNG = 0.6
+FLAECHE_DECKKRAFT = 0.55
+DECKEND = 255
+
+
+def _farbe(h: float, hell: float, s: float, alpha: int) -> tuple[int, int, int, int]:
+    """RGBA aus Farbton, Helligkeit, Sättigung (HLS, je 0 bis 1; Helligkeit höchstens 1)."""
+    r, g, b = colorsys.hls_to_rgb(h, min(1.0, hell), s)
+    return round(r * 255), round(g * 255), round(b * 255), alpha
+
+
+def _beinspanne(px, breite: int, linie: int) -> tuple[int, int] | None:
+    """Linkestes und rechtestes deckendes Pixel in den Zeilen knapp über der Linie, sonst None."""
+    xs = [
+        x
+        for y in range(max(0, linie - RING_SUCHE), linie)
+        for x in range(breite)
+        if px[x, y][3] >= DECKEND_AB
+    ]
+    return (min(xs), max(xs)) if xs else None
+
+
+def waten(bild: Image.Image, schnitt: int, leinwand: int, palette: str) -> Image.Image:
+    """Tier im Wasser: alles ab der Zeile ``schnitt`` (in der Leinwand) weg, Ring an der Linie.
+
+    Eingaben: Bild (RGBA, Leinwand oder größeres Animationsbild mit der Leinwand mittig), Schnittzeile
+    in Leinwandkoordinaten, Leinwandgröße (32), Wasserpalette.
+    Ausgabe: neues Bild gleicher Größe. Ring: vordere Linie in Schaumfarbe über die Beinbreite plus
+    RING_RAND, hinten nur die Enden; dazwischen halb deckende Wasserfläche hinter den Beinen.
+    Beispiel: Reiher Idle von der Seite, Schnitt 24 → Unterschenkel halb im Wasser, Füße unsichtbar.
+    Sonderfall: Ohne Beine über der Linie (Tier ganz darüber) bleibt das Bild ohne Ring.
+    """
+    neu = bild.copy()
+    px = neu.load()
+    linie = schnitt + (bild.height - leinwand) // 2
+    spanne = _beinspanne(px, bild.width, linie)
+    for y in range(linie, bild.height):
+        for x in range(bild.width):
+            px[x, y] = (0, 0, 0, 0)
+    if not spanne or linie >= bild.height:
+        return neu
+    h, hell, satt = zielfarbe(palette)
+    schaum = _farbe(h, hell + SCHAUM_AUFHELLUNG, satt * SCHAUM_SAETTIGUNG, DECKEND)
+    flaeche = _farbe(h, hell, satt, round(DECKEND * FLAECHE_DECKKRAFT))
+    links, rechts = spanne[0] - RING_RAND, spanne[1] + RING_RAND
+    for x in range(max(0, links + 1), min(bild.width, rechts)):
+        px[x, linie] = schaum
+    for x in range(max(0, links), min(bild.width, rechts + 1)):
+        if px[x, linie - 1][3] < DECKEND_AB:
+            ende = x in (links, rechts)
+            px[x, linie - 1] = schaum if ende else flaeche
+    return neu

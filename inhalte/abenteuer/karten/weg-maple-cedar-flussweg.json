@@ -11087,8 +11087,8 @@
      "id": 18,
      "name": "reiher",
      "type": "tier",
-     "x": 560,
-     "y": 304,
+     "x": 544,
+     "y": 320,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -11097,17 +11097,17 @@
       {
        "name": "von",
        "type": "string",
-       "value": "35,19"
+       "value": "34,20"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "35,19"
+       "value": "34,20"
       },
       {
        "name": "verhalten",
        "type": "string",
-       "value": "sitzen"
+       "value": "schwimmen"
       }
      ]
     },

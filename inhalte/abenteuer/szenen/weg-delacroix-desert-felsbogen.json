@@ -47,8 +47,94 @@
     {
       "moebel": "dd6Bruecke1879",
       "feld": [48, 15],
+      "versatz": [0, 44],
+      "zuschnitt": [0, 32, 0, 0],
       "vorn": true,
       "id": "bruecke1879"
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [48, 16],
+      "vorn": true,
+      "ebene": 48,
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [49, 16],
+      "vorn": true,
+      "ebene": 48,
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [50, 16],
+      "vorn": true,
+      "ebene": 48,
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [51, 16],
+      "vorn": true,
+      "ebene": 48,
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [52, 16],
+      "vorn": true,
+      "ebene": 48,
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [53, 16],
+      "vorn": true,
+      "ebene": 48,
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [54, 16],
+      "vorn": true,
+      "ebene": 48,
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [55, 16],
+      "vorn": true,
+      "ebene": 48,
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [56, 16],
+      "vorn": true,
+      "ebene": 48,
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [57, 16],
+      "vorn": true,
+      "ebene": 48,
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [58, 16],
+      "vorn": true,
+      "ebene": 48,
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc4Gleis",
+      "feld": [59, 16],
+      "vorn": true,
+      "ebene": 48,
+      "bauteil_ok": true
     },
     {
       "moebel": "wg5Wegweiser",

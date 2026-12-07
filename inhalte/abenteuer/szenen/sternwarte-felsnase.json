@@ -199,7 +199,10 @@
         "von": "28,10",
         "bis": "28,10",
         "tun": "schaut durch ein kleines Fernrohr",
-        "wann": "abend"
+        "wann": "abend",
+        "bild": "statist.kind-fernrohr",
+        "standbild": "fernrohr",
+        "blick": "oben"
       }
     },
     {

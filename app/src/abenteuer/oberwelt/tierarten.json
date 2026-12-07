@@ -195,16 +195,19 @@
       "zustaende": ["sitzen", "schlafen"]
     },
     "reiher": {
-      "quelle": "ki-roh/zuordnung_23-11.json#tier.reiher",
+      "quelle": "ki-roh/zuordnung_07-12.json#tier.reiher",
       "breite": 36,
       "hoehe": 36,
       "schnitt": "pixellab",
-      "massstab": 0.57,
+      "massstab": 0.55,
       "massstab_nach": "hoehe",
-      "gemessen": 28,
-      "gemessen_laenge": 21,
+      "gemessen": 29,
+      "gemessen_laenge": 22,
       "fuss": 32,
-      "zustaende": ["sitzen"]
+      "schwimmen": {
+        "mitte": 26,
+        "wasser": "standard"
+      }
     },
     "reh": {
       "quelle": "ki-roh/zuordnung_23-11.json#tier.reh",

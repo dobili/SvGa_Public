@@ -3,81 +3,65 @@
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [2, 6, 78, 42],
-        "hinweis": "Bretterdach mit Loch, Draufsicht"
+        "rahmen": [0, 0, 80, 40],
+        "hinweis": "Wellblechdach mit Flicken, Draufsicht"
       },
       {
         "typ": "wand",
-        "rahmen": [4, 42, 76, 76],
+        "rahmen": [4, 38, 76, 72],
         "hinweis": "Bretterwand"
       },
       {
         "typ": "fenster",
-        "rahmen": [8, 48, 22, 60],
-        "hinweis": "links"
-      },
-      {
-        "typ": "fenster",
-        "rahmen": [54, 46, 70, 62],
-        "hinweis": "zerbrochen"
+        "rahmen": [8, 46, 26, 60]
       },
       {
         "typ": "tuer",
-        "rahmen": [28, 46, 46, 76],
+        "rahmen": [32, 46, 48, 72],
         "hinweis": "Brettertür"
       },
       {
-        "typ": "sonstiges",
-        "rahmen": [16, 62, 28, 74],
-        "hinweis": "Eimer vor der Wand"
-      },
-      {
-        "typ": "sockel",
-        "rahmen": [4, 74, 76, 80],
-        "hinweis": "Bodenbretter am Fuß"
+        "typ": "fenster",
+        "rahmen": [58, 46, 70, 64],
+        "hinweis": "zerbrochen"
       }
     ],
-    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   },
   "by9HuetteTheron": {
     "bauteile": [
       {
         "typ": "schornstein",
-        "rahmen": [56, 2, 68, 11],
+        "rahmen": [68, 2, 76, 22],
         "hinweis": "Ofenrohr"
       },
       {
         "typ": "dach",
-        "rahmen": [2, 8, 80, 41],
-        "hinweis": "Bretterdach, Draufsicht"
+        "rahmen": [0, 8, 80, 52],
+        "hinweis": "Wellblechdach, Draufsicht"
       },
       {
         "typ": "wand",
-        "rahmen": [6, 40, 78, 74],
+        "rahmen": [4, 50, 76, 72],
         "hinweis": "Bretterwand"
       },
       {
         "typ": "fenster",
-        "rahmen": [11, 46, 30, 62],
+        "rahmen": [8, 56, 24, 72],
         "hinweis": "vernagelt"
       },
       {
         "typ": "tuer",
-        "rahmen": [34, 47, 50, 73],
+        "rahmen": [32, 50, 48, 72],
         "hinweis": "Brettertür"
       },
       {
         "typ": "fenster",
-        "rahmen": [56, 46, 70, 62],
+        "rahmen": [54, 56, 66, 72],
         "hinweis": "zerbrochen"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [9, 70, 22, 75],
-        "hinweis": "Brett am Fuß der Wand"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   },
   "ca10Buero": {
     "bauteile": [
@@ -745,27 +729,27 @@
     "bauteile": [
       {
         "typ": "veranda",
-        "rahmen": [0, 4, 96, 34],
+        "rahmen": [0, 4, 96, 36],
         "hinweis": "Bühnenfläche mit rotem Teppich"
       },
       {
         "typ": "mauer",
-        "rahmen": [0, 34, 24, 41],
+        "rahmen": [0, 36, 35, 43],
         "hinweis": "Bühnenfront links"
       },
       {
         "typ": "mauer",
-        "rahmen": [72, 34, 96, 41],
+        "rahmen": [61, 36, 96, 43],
         "hinweis": "Bühnenfront rechts"
       },
       {
         "typ": "treppe",
-        "rahmen": [24, 34, 72, 48],
-        "richtung": "unten",
-        "hinweis": "Stufen vorn in der Mitte"
+        "rahmen": [35, 36, 61, 48],
+        "hinweis": "drei Stufen vorn in der Mitte",
+        "richtung": "unten"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   },
   "ca7Tribuene": {
     "bauteile": [
@@ -5350,23 +5334,23 @@
     "bauteile": [
       {
         "typ": "hoch",
-        "rahmen": [0, 0, 160, 56],
+        "rahmen": [0, 0, 160, 60],
         "hinweis": "Felsbogen oben (Bogen), verdeckt"
       },
       {
         "typ": "massiv",
-        "rahmen": [0, 56, 48, 144],
+        "rahmen": [0, 60, 66, 144],
         "hinweis": "linker Pfeiler, Fuß sperrt",
-        "tiefe": 32
+        "tiefe": 24
       },
       {
         "typ": "massiv",
-        "rahmen": [96, 56, 160, 144],
+        "rahmen": [94, 60, 160, 144],
         "hinweis": "rechter Pfeiler, Fuß sperrt",
-        "tiefe": 32
+        "tiefe": 24
       }
     ],
-    "geprueft": "von Hand, 28.11.2026 (Helfer C, Bild vergrößert angesehen)"
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   },
   "dd6Wasserturm": {
     "bauteile": [
@@ -7177,168 +7161,159 @@
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [0, 0, 112, 34],
-        "hinweis": "Dach hinter der Schaufront, Draufsicht"
+        "rahmen": [0, 0, 112, 40],
+        "hinweis": "Blechdach, Draufsicht"
       },
       {
         "typ": "schild",
-        "rahmen": [22, 6, 76, 22],
-        "hinweis": "Schild der Schaufront"
+        "rahmen": [26, 44, 85, 58],
+        "hinweis": "STORE"
       },
       {
         "typ": "wand",
-        "rahmen": [2, 32, 110, 106],
+        "rahmen": [2, 40, 110, 106],
         "hinweis": "Bretterfassade"
       },
       {
+        "typ": "markise",
+        "rahmen": [0, 64, 112, 78],
+        "hinweis": "Vordach"
+      },
+      {
         "typ": "tuer",
-        "rahmen": [46, 56, 60, 104],
+        "rahmen": [48, 76, 64, 104],
         "hinweis": "Tür"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [8, 80, 40, 100],
+        "hinweis": "Schaufenster"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [78, 78, 104, 100],
+        "hinweis": "vernagelt"
       },
       {
         "typ": "sockel",
         "rahmen": [2, 102, 110, 110],
         "hinweis": "Bodenbretter am Fuß"
-      },
-      {
-        "typ": "markise",
-        "rahmen": [0, 40, 112, 54],
-        "hinweis": "Vordach"
-      },
-      {
-        "typ": "fenster",
-        "rahmen": [8, 58, 34, 92]
-      },
-      {
-        "typ": "fenster",
-        "rahmen": [68, 58, 96, 86],
-        "hinweis": "vernagelt"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [16, 92, 28, 104],
-        "hinweis": "Kiste"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   },
   "gt7FassadePruefamt": {
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [0, 0, 112, 34],
-        "hinweis": "Dach hinter der Schaufront, Draufsicht"
+        "rahmen": [0, 0, 112, 42],
+        "hinweis": "Blechdach, Draufsicht"
       },
       {
         "typ": "schild",
-        "rahmen": [26, 6, 74, 32],
-        "hinweis": "Schild der Schaufront"
+        "rahmen": [22, 26, 88, 52],
+        "hinweis": "ASSAY OFFICE"
       },
       {
         "typ": "wand",
-        "rahmen": [2, 32, 110, 106],
+        "rahmen": [2, 42, 110, 106],
         "hinweis": "Bretterfassade"
       },
       {
         "typ": "tuer",
-        "rahmen": [46, 62, 60, 104],
-        "hinweis": "Tür"
+        "rahmen": [48, 64, 64, 104],
+        "hinweis": "Tür mit Vordach"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [8, 66, 36, 92]
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [74, 66, 104, 90],
+        "hinweis": "vernagelt"
       },
       {
         "typ": "sockel",
         "rahmen": [2, 102, 110, 110],
         "hinweis": "Bodenbretter am Fuß"
-      },
-      {
-        "typ": "fenster",
-        "rahmen": [8, 62, 34, 86]
-      },
-      {
-        "typ": "fenster",
-        "rahmen": [68, 62, 96, 84],
-        "hinweis": "vernagelt"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   },
   "gt7FassadeSchmiede": {
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [0, 0, 112, 30],
-        "hinweis": "Dach hinter der Schaufront, Draufsicht"
+        "rahmen": [0, 0, 112, 48],
+        "hinweis": "Blechdach, Draufsicht"
       },
       {
-        "typ": "schild",
-        "rahmen": [44, 8, 70, 22],
-        "hinweis": "Schild der Schaufront"
+        "typ": "schornstein",
+        "rahmen": [96, 0, 106, 36],
+        "hinweis": "Esse"
       },
       {
         "typ": "wand",
-        "rahmen": [2, 28, 110, 106],
+        "rahmen": [2, 40, 110, 106],
         "hinweis": "Bretterfassade"
       },
       {
         "typ": "tuer",
-        "rahmen": [8, 44, 100, 104],
-        "hinweis": "Tür"
+        "rahmen": [32, 70, 80, 104],
+        "hinweis": "offenes Tor"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [10, 72, 26, 94]
       },
       {
         "typ": "sockel",
         "rahmen": [2, 102, 110, 110],
         "hinweis": "Bodenbretter am Fuß"
-      },
-      {
-        "typ": "schornstein",
-        "rahmen": [82, 0, 92, 24]
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [82, 92, 100, 110],
-        "hinweis": "Amboss vor dem Tor"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   },
   "gt7FassadeSheriff": {
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [0, 0, 112, 34],
-        "hinweis": "Dach hinter der Schaufront, Draufsicht"
+        "rahmen": [0, 0, 112, 50],
+        "hinweis": "Blechdach, Draufsicht"
       },
       {
         "typ": "schild",
-        "rahmen": [18, 6, 84, 22],
-        "hinweis": "Schild der Schaufront"
+        "rahmen": [24, 38, 88, 56],
+        "hinweis": "SHERIFF"
       },
       {
         "typ": "wand",
-        "rahmen": [2, 32, 110, 106],
+        "rahmen": [2, 48, 110, 106],
         "hinweis": "Bretterfassade"
       },
       {
         "typ": "tuer",
-        "rahmen": [46, 62, 58, 104],
+        "rahmen": [48, 78, 64, 104],
         "hinweis": "Tür"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [12, 76, 36, 96],
+        "hinweis": "vergittert"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [78, 76, 100, 96],
+        "hinweis": "zerbrochen"
       },
       {
         "typ": "sockel",
         "rahmen": [2, 102, 110, 110],
         "hinweis": "Bodenbretter am Fuß"
-      },
-      {
-        "typ": "fenster",
-        "rahmen": [8, 60, 34, 88],
-        "hinweis": "vergittert"
-      },
-      {
-        "typ": "fenster",
-        "rahmen": [72, 58, 96, 84],
-        "hinweis": "zerbrochen"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   },
   "gt7Laden": {
     "bauteile": [
@@ -7499,58 +7474,43 @@
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [0, 0, 160, 26],
-        "hinweis": "Schaufront mit Dachkante"
+        "rahmen": [0, 0, 160, 36],
+        "hinweis": "Blechdach, Draufsicht"
       },
       {
         "typ": "schild",
-        "rahmen": [44, 4, 112, 22],
+        "rahmen": [42, 26, 120, 48],
         "hinweis": "SALOON"
       },
       {
         "typ": "wand",
-        "rahmen": [2, 24, 158, 138],
+        "rahmen": [2, 36, 158, 136],
         "hinweis": "Bretterfassade, zwei Geschosse"
       },
       {
         "typ": "fenster",
-        "rahmen": [8, 28, 152, 48],
+        "rahmen": [10, 56, 152, 76],
         "hinweis": "Fenster im Obergeschoss"
       },
       {
         "typ": "hoch",
-        "rahmen": [2, 46, 158, 64],
+        "rahmen": [2, 76, 158, 92],
         "hinweis": "Balkon im Obergeschoss, verdeckt"
       },
       {
-        "typ": "markise",
-        "rahmen": [0, 62, 160, 68],
-        "hinweis": "Vordach"
+        "typ": "tuer",
+        "rahmen": [64, 104, 96, 136],
+        "hinweis": "Schwingtüren"
       },
       {
         "typ": "fenster",
-        "rahmen": [10, 82, 46, 114],
+        "rahmen": [14, 100, 50, 122],
         "hinweis": "vernagelt"
       },
       {
         "typ": "fenster",
-        "rahmen": [108, 82, 142, 114],
+        "rahmen": [112, 100, 146, 122],
         "hinweis": "zerbrochen"
-      },
-      {
-        "typ": "tuer",
-        "rahmen": [62, 82, 96, 136],
-        "hinweis": "Schwingtüren"
-      },
-      {
-        "typ": "saeule",
-        "rahmen": [54, 66, 58, 138],
-        "hinweis": "Pfosten"
-      },
-      {
-        "typ": "saeule",
-        "rahmen": [98, 66, 102, 138],
-        "hinweis": "Pfosten"
       },
       {
         "typ": "sockel",
@@ -7558,7 +7518,7 @@
         "hinweis": "Bodenbretter am Fuß"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   },
   "gt7Schmiede": {
     "bauteile": [
@@ -7802,193 +7762,175 @@
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [0, 0, 112, 34],
-        "hinweis": "Dach hinter der Schaufront, Draufsicht"
+        "rahmen": [0, 0, 112, 46],
+        "hinweis": "Blechdach, Draufsicht"
       },
       {
         "typ": "schild",
-        "rahmen": [24, 6, 84, 22],
-        "hinweis": "Schild der Schaufront"
+        "rahmen": [26, 36, 90, 52],
+        "hinweis": "BARBER"
       },
       {
         "typ": "wand",
-        "rahmen": [2, 32, 110, 106],
+        "rahmen": [2, 46, 110, 106],
         "hinweis": "Bretterfassade"
       },
       {
         "typ": "tuer",
-        "rahmen": [44, 64, 58, 104],
+        "rahmen": [48, 72, 64, 104],
         "hinweis": "Tür"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [8, 70, 42, 96]
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [78, 70, 100, 94],
+        "hinweis": "zerbrochen"
       },
       {
         "typ": "sockel",
         "rahmen": [2, 102, 110, 110],
         "hinweis": "Bodenbretter am Fuß"
-      },
-      {
-        "typ": "fenster",
-        "rahmen": [8, 58, 34, 88],
-        "hinweis": "SHAVE"
-      },
-      {
-        "typ": "fenster",
-        "rahmen": [74, 54, 96, 78],
-        "hinweis": "zerbrochen"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [62, 60, 66, 100],
-        "hinweis": "Barbierstange"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   },
   "gt8Bestatter": {
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [2, 4, 110, 8],
-        "hinweis": "Gesims der Scheinfassade oben"
-      },
-      {
-        "typ": "wand",
-        "rahmen": [2, 8, 110, 102],
-        "hinweis": "Scheinfassade aus Brettern"
+        "rahmen": [0, 0, 112, 26],
+        "hinweis": "Blechdach, Draufsicht"
       },
       {
         "typ": "schild",
-        "rahmen": [8, 14, 104, 28],
+        "rahmen": [8, 30, 104, 48],
         "hinweis": "UNDERTAKER"
       },
       {
-        "typ": "dach",
-        "rahmen": [0, 32, 112, 36],
-        "hinweis": "Gesims über dem Erdgeschoss, verdeckt nur"
-      },
-      {
-        "typ": "fenster",
-        "rahmen": [10, 46, 26, 86],
-        "hinweis": "hohes Fenster links"
-      },
-      {
-        "typ": "fenster",
-        "rahmen": [74, 48, 106, 82],
-        "hinweis": "vernageltes Fenster rechts"
+        "typ": "wand",
+        "rahmen": [2, 26, 110, 106],
+        "hinweis": "Bretterfassade"
       },
       {
         "typ": "tuer",
-        "rahmen": [46, 50, 68, 102],
-        "hinweis": "Haustür"
+        "rahmen": [48, 66, 64, 104],
+        "hinweis": "Tür"
       },
       {
-        "typ": "sonstiges",
-        "rahmen": [30, 68, 44, 102],
-        "hinweis": "Sarg an der Wand"
+        "typ": "fenster",
+        "rahmen": [8, 60, 24, 92],
+        "hinweis": "zerbrochen"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [76, 60, 104, 84],
+        "hinweis": "vernagelt"
       },
       {
         "typ": "sockel",
-        "rahmen": [0, 102, 112, 108],
-        "hinweis": "Bretterboden am Fuß"
+        "rahmen": [2, 102, 110, 110],
+        "hinweis": "Bodenbretter am Fuß"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   },
   "gt8Hotel": {
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [0, 0, 128, 28],
-        "hinweis": "Scheingiebel mit Schindelresten"
+        "rahmen": [0, 0, 128, 50],
+        "hinweis": "Blechdach, Draufsicht"
+      },
+      {
+        "typ": "schornstein",
+        "rahmen": [8, 8, 18, 22]
       },
       {
         "typ": "schild",
-        "rahmen": [34, 4, 94, 22],
+        "rahmen": [24, 36, 104, 58],
         "hinweis": "HOTEL"
       },
       {
         "typ": "wand",
-        "rahmen": [2, 28, 126, 134],
+        "rahmen": [2, 50, 126, 136],
         "hinweis": "Bretterfassade, zwei Geschosse"
       },
       {
         "typ": "fenster",
-        "rahmen": [8, 34, 24, 56],
-        "hinweis": "Obergeschoss"
-      },
-      {
-        "typ": "fenster",
-        "rahmen": [28, 34, 44, 56],
-        "hinweis": "Obergeschoss, zerbrochen"
-      },
-      {
-        "typ": "tuer",
-        "rahmen": [54, 36, 74, 56],
-        "hinweis": "Balkontür (kein Zugang nach der Türregel)"
-      },
-      {
-        "typ": "fenster",
-        "rahmen": [82, 34, 102, 56],
-        "hinweis": "Obergeschoss, vernagelt"
-      },
-      {
-        "typ": "fenster",
-        "rahmen": [104, 34, 120, 56],
-        "hinweis": "Obergeschoss"
+        "rahmen": [8, 64, 120, 84],
+        "hinweis": "Fenster im Obergeschoss"
       },
       {
         "typ": "hoch",
-        "rahmen": [38, 56, 90, 74],
-        "hinweis": "Balkon mit Brüstung, nicht begehbar"
-      },
-      {
-        "typ": "dach",
-        "rahmen": [0, 72, 128, 78],
-        "hinweis": "Vordach unter dem Balkon"
-      },
-      {
-        "typ": "saeule",
-        "rahmen": [38, 76, 44, 134],
-        "hinweis": "Pfosten links der Tür"
-      },
-      {
-        "typ": "saeule",
-        "rahmen": [84, 76, 90, 134],
-        "hinweis": "Pfosten rechts der Tür"
-      },
-      {
-        "typ": "fenster",
-        "rahmen": [10, 88, 36, 120],
-        "hinweis": "Erdgeschoss links"
+        "rahmen": [38, 84, 94, 100],
+        "hinweis": "Balkon über dem Eingang"
       },
       {
         "typ": "tuer",
-        "rahmen": [48, 88, 84, 134],
+        "rahmen": [48, 104, 80, 136],
         "hinweis": "Doppeltür"
       },
       {
         "typ": "fenster",
-        "rahmen": [94, 88, 122, 120],
-        "hinweis": "Erdgeschoss rechts"
+        "rahmen": [6, 106, 38, 128],
+        "hinweis": "zerbrochen"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [98, 106, 120, 128]
       },
       {
         "typ": "sockel",
-        "rahmen": [0, 134, 128, 141],
-        "hinweis": "Bretterboden am Fuß"
+        "rahmen": [0, 132, 128, 142],
+        "hinweis": "Bodenbretter am Fuß"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   },
   "gt8HuetteA": {
     "bauteile": [
       {
         "typ": "schornstein",
-        "rahmen": [58, 2, 68, 10],
+        "rahmen": [68, 2, 76, 22],
         "hinweis": "Ofenrohr"
       },
       {
         "typ": "dach",
-        "rahmen": [2, 8, 78, 40],
-        "hinweis": "Bretterdach mit Loch, Draufsicht"
+        "rahmen": [0, 8, 80, 52],
+        "hinweis": "Wellblechdach, Draufsicht"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [4, 50, 76, 72],
+        "hinweis": "Bretterwand"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [8, 56, 24, 72],
+        "hinweis": "vernagelt"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [32, 50, 48, 72],
+        "hinweis": "Brettertür"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [54, 56, 66, 72],
+        "hinweis": "zerbrochen"
+      }
+    ],
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
+  },
+  "gt8HuetteB": {
+    "bauteile": [
+      {
+        "typ": "dach",
+        "rahmen": [0, 0, 80, 40],
+        "hinweis": "Wellblechdach mit Flicken, Draufsicht"
       },
       {
         "typ": "wand",
@@ -7997,92 +7939,46 @@
       },
       {
         "typ": "fenster",
-        "rahmen": [8, 44, 28, 62],
-        "hinweis": "vernagelt"
+        "rahmen": [8, 46, 26, 60]
       },
       {
         "typ": "tuer",
-        "rahmen": [30, 44, 50, 72],
+        "rahmen": [32, 46, 48, 72],
         "hinweis": "Brettertür"
       },
       {
         "typ": "fenster",
-        "rahmen": [54, 44, 68, 60],
+        "rahmen": [58, 46, 70, 64],
         "hinweis": "zerbrochen"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [8, 68, 20, 74],
-        "hinweis": "Sack vor der Wand"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
-  },
-  "gt8HuetteB": {
-    "bauteile": [
-      {
-        "typ": "dach",
-        "rahmen": [2, 6, 78, 42],
-        "hinweis": "Bretterdach mit Loch, Draufsicht"
-      },
-      {
-        "typ": "wand",
-        "rahmen": [4, 42, 76, 76],
-        "hinweis": "Bretterwand"
-      },
-      {
-        "typ": "fenster",
-        "rahmen": [8, 48, 22, 60],
-        "hinweis": "links"
-      },
-      {
-        "typ": "fenster",
-        "rahmen": [54, 46, 70, 62],
-        "hinweis": "zerbrochen"
-      },
-      {
-        "typ": "tuer",
-        "rahmen": [28, 46, 46, 76],
-        "hinweis": "Brettertür"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [16, 62, 28, 74],
-        "hinweis": "Eimer vor der Wand"
-      },
-      {
-        "typ": "sockel",
-        "rahmen": [4, 74, 76, 80],
-        "hinweis": "Bodenbretter am Fuß"
-      }
-    ],
-    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   },
   "gt8Mietstall": {
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [0, 0, 128, 60],
+        "rahmen": [0, 0, 128, 62],
         "hinweis": "Satteldach, Giebel zum Betrachter"
       },
       {
         "typ": "wand",
-        "rahmen": [2, 10, 126, 118],
+        "rahmen": [2, 24, 126, 118],
         "hinweis": "Giebelwand der Scheune"
       },
       {
         "typ": "fenster",
-        "rahmen": [52, 26, 76, 46],
+        "rahmen": [52, 30, 74, 48],
         "hinweis": "Heuluke"
       },
       {
         "typ": "schild",
-        "rahmen": [34, 50, 94, 68],
+        "rahmen": [34, 52, 94, 66],
         "hinweis": "LIVERY"
       },
       {
         "typ": "tuer",
-        "rahmen": [32, 70, 96, 118],
+        "rahmen": [32, 72, 96, 118],
         "hinweis": "offenes Scheunentor"
       },
       {
@@ -8096,67 +7992,46 @@
         "hinweis": "geöffneter Torflügel an der Wand"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   },
   "gt8Post": {
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [20, 0, 92, 4],
-        "hinweis": "Gesims der Scheinfassade"
-      },
-      {
-        "typ": "wand",
-        "rahmen": [6, 4, 106, 36],
-        "hinweis": "Scheinfassade oben"
+        "rahmen": [0, 0, 112, 46],
+        "hinweis": "Blechdach, Draufsicht"
       },
       {
         "typ": "schild",
-        "rahmen": [26, 6, 86, 34],
+        "rahmen": [24, 36, 88, 62],
         "hinweis": "STAGE & MAIL"
       },
       {
-        "typ": "dach",
-        "rahmen": [0, 36, 112, 40],
-        "hinweis": "Gesims über dem Erdgeschoss, verdeckt nur"
-      },
-      {
         "typ": "wand",
-        "rahmen": [2, 40, 110, 102],
+        "rahmen": [2, 46, 110, 106],
         "hinweis": "Bretterfassade"
       },
       {
-        "typ": "fenster",
-        "rahmen": [8, 50, 38, 82],
-        "hinweis": "links"
-      },
-      {
         "typ": "tuer",
-        "rahmen": [48, 58, 64, 102],
-        "hinweis": "Haustür"
-      },
-      {
-        "typ": "schild",
-        "rahmen": [68, 62, 82, 80],
-        "hinweis": "Aushang"
+        "rahmen": [48, 76, 64, 104],
+        "hinweis": "Tür"
       },
       {
         "typ": "fenster",
-        "rahmen": [86, 50, 104, 74],
-        "hinweis": "rechts, zerbrochen"
+        "rahmen": [10, 70, 38, 90]
       },
       {
-        "typ": "sonstiges",
-        "rahmen": [82, 80, 104, 102],
-        "hinweis": "Wagenrad an der Wand"
+        "typ": "fenster",
+        "rahmen": [88, 72, 104, 86],
+        "hinweis": "zerbrochen"
       },
       {
         "typ": "sockel",
-        "rahmen": [0, 102, 112, 107],
-        "hinweis": "Bretterboden am Fuß"
+        "rahmen": [2, 102, 110, 110],
+        "hinweis": "Bodenbretter am Fuß"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   },
   "hb7Schule": {
     "bauteile": [
@@ -8256,53 +8131,43 @@
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [0, 16, 128, 97],
-        "hinweis": "Tonnendach, Vorderseite"
-      },
-      {
-        "typ": "dach",
-        "rahmen": [124, 16, 160, 97],
-        "hinweis": "Tonnendach, Seite im Schatten"
+        "rahmen": [12, 14, 140, 98],
+        "hinweis": "Tonnendach, Draufsicht"
       },
       {
         "typ": "wand",
-        "rahmen": [128, 97, 150, 134],
-        "hinweis": "Giebelseite im Schatten, läuft nach hinten"
-      },
-      {
-        "typ": "wand",
-        "rahmen": [4, 97, 130, 138],
+        "rahmen": [14, 96, 138, 138],
         "hinweis": "Ziegelfassade"
       },
       {
         "typ": "fenster",
-        "rahmen": [16, 99, 24, 118]
+        "rahmen": [30, 100, 40, 120]
       },
       {
         "typ": "fenster",
-        "rahmen": [28, 99, 36, 118]
+        "rahmen": [42, 100, 52, 120]
       },
       {
         "typ": "fenster",
-        "rahmen": [94, 99, 102, 118]
+        "rahmen": [106, 100, 116, 120]
       },
       {
         "typ": "fenster",
-        "rahmen": [106, 99, 114, 118]
+        "rahmen": [118, 100, 128, 120]
       },
       {
         "typ": "tuer",
-        "rahmen": [54, 115, 76, 138],
+        "rahmen": [68, 116, 92, 138],
         "hinweis": "Doppeltür"
       },
       {
         "typ": "treppe",
-        "rahmen": [52, 138, 76, 144],
-        "richtung": "unten",
-        "hinweis": "Eingangsstufe, führt zum Betrachter hinunter"
+        "rahmen": [68, 138, 92, 144],
+        "hinweis": "Eingangsstufe, führt zum Betrachter hinunter",
+        "richtung": "unten"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   },
   "hb7Werkstatt": {
     "bauteile": [
@@ -9330,30 +9195,29 @@
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [2, 12, 96, 46],
+        "rahmen": [6, 12, 90, 56],
         "hinweis": "Sheddach mit Oberlichtern"
       },
       {
         "typ": "wand",
-        "rahmen": [0, 44, 96, 96],
+        "rahmen": [6, 52, 90, 96],
         "hinweis": "Ziegelwand"
       },
       {
         "typ": "fenster",
-        "rahmen": [8, 56, 28, 74]
+        "rahmen": [14, 64, 30, 80]
       },
       {
         "typ": "fenster",
-        "rahmen": [70, 56, 90, 74]
+        "rahmen": [62, 64, 78, 80]
       },
       {
         "typ": "tuer",
-        "rahmen": [32, 56, 64, 96],
-        "hinweis": "Tor"
+        "rahmen": [40, 64, 64, 96],
+        "hinweis": "Rolltor"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026",
-    "uebernommen_von": "pd6Werkhalle"
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   },
   "iw8Blechhuette": {
     "bauteile": [
@@ -14195,29 +14059,29 @@
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [2, 12, 96, 46],
+        "rahmen": [6, 12, 90, 56],
         "hinweis": "Sheddach mit Oberlichtern"
       },
       {
         "typ": "wand",
-        "rahmen": [0, 44, 96, 96],
+        "rahmen": [6, 52, 90, 96],
         "hinweis": "Ziegelwand"
       },
       {
         "typ": "fenster",
-        "rahmen": [8, 56, 28, 74]
+        "rahmen": [14, 64, 30, 80]
       },
       {
         "typ": "fenster",
-        "rahmen": [70, 56, 90, 74]
+        "rahmen": [62, 64, 78, 80]
       },
       {
         "typ": "tuer",
-        "rahmen": [32, 56, 64, 96],
-        "hinweis": "Tor"
+        "rahmen": [40, 64, 64, 96],
+        "hinweis": "Rolltor"
       }
     ],
-    "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   },
   "pd6Werkstatt": {
     "bauteile": [
@@ -20796,29 +20660,29 @@
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [2, 12, 96, 46],
+        "rahmen": [6, 12, 90, 56],
         "hinweis": "Sheddach mit Oberlichtern"
       },
       {
         "typ": "wand",
-        "rahmen": [0, 44, 96, 96],
+        "rahmen": [6, 52, 90, 96],
         "hinweis": "Ziegelwand"
       },
       {
         "typ": "fenster",
-        "rahmen": [8, 56, 28, 74]
+        "rahmen": [14, 64, 30, 80]
       },
       {
         "typ": "fenster",
-        "rahmen": [70, 56, 90, 74]
+        "rahmen": [62, 64, 78, 80]
       },
       {
         "typ": "tuer",
-        "rahmen": [32, 56, 64, 96],
-        "hinweis": "Tor"
+        "rahmen": [40, 64, 64, 96],
+        "hinweis": "Rolltor"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026 (gleiche Vorlage wie pd6Werkhalle, von Hand geprüft)"
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   },
   "sb5LabGlas": {
     "bauteile": [
@@ -25766,5 +25630,49 @@
       }
     ],
     "geprueft": "Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)"
+  },
+  "hb7Felsbogen": {
+    "bauteile": [
+      {
+        "typ": "hoch",
+        "rahmen": [0, 0, 160, 60],
+        "hinweis": "Felsbogen oben (Bogen), verdeckt"
+      },
+      {
+        "typ": "massiv",
+        "rahmen": [0, 60, 66, 144],
+        "hinweis": "linker Pfeiler, Fuß sperrt",
+        "tiefe": 24
+      },
+      {
+        "typ": "massiv",
+        "rahmen": [94, 60, 160, 144],
+        "hinweis": "rechter Pfeiler, Fuß sperrt",
+        "tiefe": 24
+      }
+    ],
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
+  },
+  "wds6Felsbogen": {
+    "bauteile": [
+      {
+        "typ": "hoch",
+        "rahmen": [0, 0, 160, 60],
+        "hinweis": "Felsbogen oben (Bogen), verdeckt"
+      },
+      {
+        "typ": "massiv",
+        "rahmen": [0, 60, 66, 144],
+        "hinweis": "linker Pfeiler, Fuß sperrt",
+        "tiefe": 24
+      },
+      {
+        "typ": "massiv",
+        "rahmen": [94, 60, 160, 144],
+        "hinweis": "rechter Pfeiler, Fuß sperrt",
+        "tiefe": 24
+      }
+    ],
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
   }
 }

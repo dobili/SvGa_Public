@@ -16,6 +16,10 @@ Anführungszeichen; „idle“, „walking on“, „sitting“ …).
 - ``zustaende``: Verhalten der Belebung → Zustand (Reihe 2: sitzen, schlafen, grasen).
 - ``schwimmen``: Zustand mit Schwimmanimation (Reihen 3 und 4), sonst None.
 - ``wasser``: Palette für das mitgezeichnete Wasser (pixellab_wasser.py), dort, wo die Art schwimmt.
+- ``waten``: Schnittzeile (in der Leinwand) für ein Tier, das ganz gezeichnet ist und im Wasser
+  steht (Reiher, Mappe 20): Schwimmreihen und Zustände werden dort abgeschnitten und bekommen einen
+  Ring in der Palette (pixellab_wasser.waten) statt umgefärbten Wassers.
+- ``ost_aus_west``: Bewegung nach Osten ist die gespiegelte Westbewegung (fehlerhafte Ostbilder).
 - ``grund``: warum so (für die Tabelle der Übersichtsseite).
 
 Saugroboter, Drohne und Waschbär kamen mit der Nachlieferung des Autors (23.11.2026,
@@ -38,6 +42,10 @@ class Wahl:
     wasser: str = "standard"
     # Fester Maßstab, wenn Höhe und Länge von der Seite das Tier falsch messen (Grund in ``grund``).
     massstab: float | None = None
+    # Schnittzeile für Waten (siehe Dateikopf), sonst None.
+    waten: int | None = None
+    # Bewegung nach Osten aus der gespiegelten Westbewegung (Ostbilder fehlerhaft, Grund in ``grund``).
+    ost_aus_west: bool = False
 
 
 SITZ = {"sitzen": "sitting"}
@@ -76,9 +84,22 @@ WAHL: dict[str, Wahl] = {
     ),
     "reiher": Wahl(
         "idle",
-        "flying",
-        "Reiher steht hoch aufgerichtet im Flachwasser (Idle); „sitzen“ zeigt den geduckten Reiher.",
-        SITZ,
+        "fliegend",
+        "Graureiher aus Mappe 20 (7.12.2026; der alte Bogen sah aus wie ein Häher). An Land steht er "
+        "ungeschnitten (Idle; „stehen“ und „sitzen“ zeigen ihn so); Bewegung ist der Flug (Zustand "
+        "„fliegend“, auch „ausweichen“ fliegt auf). Im Wasser watet er: Verhalten „schwimmen“ zeigt "
+        "Idle und die Wat-Animation, unter der Wasserlinie abgeschnitten (still stehend mit von = "
+        "bis). PixelLab hat ihn mit ganzen Beinen gezeichnet (Hinweis des Autors); Schnitt in Zeile "
+        "24 der Leinwand: Wasser bis zur Mitte der Unterschenkel, Füße unsichtbar (verglichen mit 26: "
+        "Zehen schauen heraus, und 22: Beine fast weg, er wirkt schwimmend). Der geduckte Zustand "
+        "„standing hunched“ steht mit eigenem Ring im Wasser und hat keine Füße; als „sitzen“ "
+        "zeigte die App ihn auch an Land, und Ruhende im Wasser zählt sie als Tier am Boden "
+        "(tierweg.ts). Er bleibt darum ungenutzt. Der Flug nach Osten zeigt in zwei Bildern den "
+        "Bauch nach oben (PixelLab); Osten ist darum der gespiegelte Westflug.",
+        {},
+        "idle",
+        waten=24,
+        ost_aus_west=True,
     ),
     "strandlaeufer": Wahl("idle", "flying", VOGEL_SITZT, SITZ),
     "fledermaus": Wahl(

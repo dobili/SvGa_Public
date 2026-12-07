@@ -345,6 +345,8 @@
       "stil": "klassisch",
       "begehbar": true,
       "begehbar_grund": "Bühne, auf der Tische und Figuren stehen",
+      "ebene": "boden",
+      "maske": ["......", "......", "######"],
       "maske_fein": [
         "........................",
         "#......................#",
@@ -354,19 +356,19 @@
         "#......................#",
         "#......................#",
         "#......................#",
-        "#######..........#######",
-        "#######..........#######",
-        "......#..........#......",
-        "......#..........#......"
+        "##########....##########",
+        "##########....##########",
+        "##########....##########",
+        ".........#....#........."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
-      "maske": ["......", "......", "##..##"],
-      "ebene": "boden",
       "teilbereiche": [
-        {"rechteck": [0, 33, 28, 41], "sortierlinie": 29},
-        {"rechteck": [68, 33, 96, 41], "sortierlinie": 29}
+        {"rechteck": [0, 33, 36, 44], "sortierlinie": 31},
+        {"rechteck": [60, 33, 96, 44], "sortierlinie": 31},
+        {"rechteck": [36, 33, 40, 48], "sortierlinie": 47},
+        {"rechteck": [56, 33, 60, 48], "sortierlinie": 47}
       ],
-      "tiefe_von_hand": "Claude, Ansicht 2.12.2026: Kante der flachen Bühne als Teilbereich (die Ableitung kennt flache Bilder nicht; Geländer/Teilbereiche, KARTENREGELN 10.95). 3.12.2026 (Geländer deckt, N2890): nur die Vorderwand ab Pixel 33 (das Deck darüber liegt flach), Linie 29: Wer auf dem Deck steht, dem deckt die Kante höchstens 3 Pixel der Füße; wer mit den Füßen auf der Wand steht (ohne Kollision begehbar), liegt davor; Zellreihe 7 der Maske ist Deck, nicht Kante"
+      "tiefe_von_hand": "Claude, Ansicht des Gemini-Neubaus 7.12.2026 (Befund 11: Bühne mit Höhe und Kante): Vorderwand (ab Pixel 36) links und rechts der Stufen als Teilbereich ab Pixel 33 mit Linie 31 (sie deckt die Füße auf dem Deck höchstens 3 Pixel, gelaendertiefe.py), die Treppenwangen (x 36–39 und 56–59) als eigene Teilbereiche mit Linie 47: Wer auf den Stufen steht, steht hinter ihnen.",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95), Claude 7.12.2026; Zellreihe 8 an den Treppenwangen (Spalten 9 und 14) von Hand gesperrt: Oberkante der Wangen"
     },
     "ca7Banner": {
       "quelle": "spiel/eigene/banner_meisterschaft.png",

@@ -3884,6 +3884,21 @@
        "name": "wann",
        "type": "string",
        "value": "abend"
+      },
+      {
+       "name": "bild",
+       "type": "string",
+       "value": "statist.kind-fernrohr"
+      },
+      {
+       "name": "standbild",
+       "type": "string",
+       "value": "fernrohr"
+      },
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "oben"
       }
      ]
     },

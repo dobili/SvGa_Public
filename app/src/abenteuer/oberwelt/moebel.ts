@@ -18,7 +18,7 @@
  * Abhängigkeiten: Phaser, paket/paketlader.ts.
  */
 import { bildteile, type Teilbereich } from "./teilbereiche";
-import { sorte, type Texturteil } from "./jahreszeitfarben";
+import { type Sorte, sorte, type Texturteil } from "./jahreszeitfarben";
 import type Phaser from "phaser";
 import { liesPaketJson, paketdateiAlsAdresse } from "../paket/paketlader";
 import { feinsperrenAus, feinsperrRechtecke, moebelRechtecke, type Rechteck } from "./feinsperren";
@@ -59,6 +59,11 @@ export interface Moebelangabe {
   readonly dach?: Dachangabe;
   /** Laubbaum auf hellem Belag (Beet in Platten): im Winter ohne Schnee halber Schleier (kahlbaum.ts). */
   readonly boden_hell?: boolean;
+  /**
+   * Schon kahl gezeichneter Laubbaum (Gemini, Befund des Autors 7.12.2026): im Winter ohne Schnee nicht
+   * noch einmal kahl rechnen, nur fahl färben wie eine Pflanze (jahreszeitfarben.ts, Sorte „pflanze“).
+   */
+  readonly kahl?: boolean;
   /** Lichtquelle im Dunkeln (lichtquellen.ts): true markiert, false nimmt aus (ausgeschaltete Lampe). */
   readonly leuchtet?: boolean;
   /** Wo im Bild das Licht sitzt, in Pixeln ab links oben (lichtquellen.ts); sonst die Mitte. */
@@ -238,6 +243,15 @@ export function richteMoebelrahmenEin(szene: Phaser.Scene, moebel: readonly Moeb
 }
 
 /**
+ * Die Sorte eines Möbels für die Jahreszeit (jahreszeitfarben.ts); ein schon kahl gezeichneter
+ * Laubbaum (Katalogfeld `kahl`) zählt als Pflanze: fahl, aber nicht noch einmal kahl gerechnet.
+ * Beispiel: `ntKahlCity14` (art baum, kahl) → pflanze; `sb5Baum` (art baum) → laubbaum.
+ */
+function sorteDes(m: Moebel): Sorte {
+  return m.angabe.kahl === true ? "pflanze" : sorte(m.name, m.angabe.art);
+}
+
+/**
  * Die Möbel je Texturschlüssel mit Rahmen und Sorte (für das Umfärben nach der Jahreszeit,
  * jahreszeitfarben.ts); jedes Bild nur einmal. Ohne Bogen ist der Rahmen null (ganzes Bild).
  */
@@ -252,7 +266,7 @@ export function teileJeTextur(
       m.angabe.dach === undefined ? {} : { dach: dachfein(m.angabe.dach, feinheit(m.angabe)) };
     const hell = m.angabe.boden_hell === true ? { hell: true } : {};
     if (!liste.some((t) => t.rahmen === rahmen))
-      liste.push({ rahmen, sorte: sorte(m.name, m.angabe.art), ...dach, ...hell });
+      liste.push({ rahmen, sorte: sorteDes(m), ...dach, ...hell });
     karte.set(m.schluessel, liste);
   }
   return karte;

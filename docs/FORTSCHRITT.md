@@ -1,4 +1,4 @@
-Stand: 5.12.2026, mittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Hand des Autors.**
+Stand: 7.12.2026 (Haupt-Chat): **0.3.143: Kartenbefunde 7.12. und PixelLab Mappe 20.**
 
 - Profil-Aussehen (Zweige `profil-aussehen`, `profil-bilder` des Schach-App-Chats): Porträt,
   Rahmen, Anstecker, Titel, Hintergründe, Freischaltungen aus dem Spiel, 24 Gemini-Bilder.
@@ -78,6 +78,14 @@ Stand: 5.12.2026, mittags (Haupt-Chat): **0.3.101: Polierrunde mit freier Hand d
   Chessfare allein (Helfer), Gemini-Bilder (Helfer).
 - 0.3.132 (6.12.2026): Deck bis 5 Karten (dieselbe bis 3-mal), neue Karte Refresh (250 Münzen, Antiquariat Desert Springs und Raststätte Crossroads), Kartentasche fällt weg (450 Münzen zurück), Wiedereinstieg zählt Kopie für Kopie (N2992). Kartenfächer im Hoch- und Querformat ab 5 Karten, Ambroses Kartenlehre beim ersten Spielen mit Beispielbrettern aus Buch und Werkzeugseiten, Langdruck erklärt erneut (N2993). Messlauf kartenwert.messung.ts: Elo-Steigerung bleibt.
 - 0.3.133 (6.12.2026): Die acht Kartenfunde des Autors behoben (Wasserfall, Brett auf der Banklehne, Uferecke, Zaunecken in 15 Läufen, Finkenschild als kleine Plakette, Bootsschuppen statt Hütte mit Wasser vor der Tür, Türschwelle über feine Masken mit Dauertest tuerschwelle, Schaukelstuhl neu gezeichnet; N2994). Werkzeug grosskacheln (Karten in Handyausschnitten, docs/spiel/GROSSKACHELN.md), Probelauf Maple Falls; Vorschau zeichnet Auflagen in App-Tiefe. Bots der App mit Pixelporträt, 52 von 84 (App-Chat, N2995). Nächster Schritt: Durchsicht aller übrigen Orte in 11 Paketen (6 App-Chat, 5 eigene Sitzungen), Zweige durchsicht-<paket>, Auftrag gleich für alle.
+- 0.3.143 (7.12.2026): Kartenbefunde des Autors vom 7.12. (19 Punkte) und PixelLab Mappe 20. Karte: Weg
+  bis zur Straße, Parkstreifen statt Bordsteinresten (Crossroads), Bahndamm um die Kurve, Gleis
+  über die Felsbogenbrücke in einer Spurweite, Ironwood-Gleis von Rand zu Rand mit Brücke und
+  Bahnübergang (Entscheidung des Autors), Schornsteine auf Sockel, Fährdeck nach echtem Deckplan.
+  Neue Gemini-Bilder: Gatter, Turnhalle frontal, Rampen Steinbruch und Bergstraße, Bühne,
+  Felsbogen, Leiterwagen, Werkhalle, kahle Bäume (158 Stellen), zwölf Ghost-Town-Häuser.
+  PixelLab: Westen-Kinder beim Lebendschach, Fernrohr-Kind, neuer Reiher (watend bis zur Mitte
+  der Unterschenkel).
 - 0.3.142 (6.12.2026, nachts): Durchsicht aller Spielmenüs, 13 Befunde behoben (Neues Spiel+, Lizenztext im Spielfenster, Startkarte und Wahlknöpfe im Spielstil, Querformat, Abspann), Rückfrage beim Löschen des Spielpakets.
 - 0.3.141 (6.12.2026, nachts): Wackeln beim Laufen behoben (Befund des Autors mit Video, iPhone 17 Pro): Bei ungerader Bildhöhe (753 px) lag der Hintergrund auf einem halben Pixel, beim Vorauseilen der Kamera sprangen Teile um einen Pixel. Der Folgeversatz liegt jetzt ab dem Ursprung der Kamera auf ganzen Bildpixeln (kamera.ts versatzImBildraster). Wartet auf Bestätigung am Gerät.
 - 0.3.140 (6.12.2026, spätabends): Ambroses Stimme auf Wunsch des Autors ganz zurückgebaut (Kinder sollen sich seine Stimme selbst vorstellen); 0.3.139 hatte die Stimmenwahl im Menü noch in den Rahmen gebracht.

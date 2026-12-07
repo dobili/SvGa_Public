@@ -50,6 +50,16 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Zuerst: die wichtigsten
 
+- [ ] N3015. **Deine Kartenbefunde vom 7.12. und PixelLab Mappe 20 (0.3.143, Schach-Abenteuer):**
+      Schon umgesetzt, Widerspruch genügt. Alle 19 Punkte sind behoben. Bitte ansehen:
+      Crossroads (Weg zur Straße, Parkstreifen vor dem Diner, Viehgatter), Ironwood (Gleis von Rand
+      zu Rand mit Brücke über den Kanal und Bahnübergang, Schornsteine), Bahndamm Cedar–Riverton,
+      Felsbogen-Brücke, Fähre (Deck neu geordnet), Turnhalle in Hochebene, Rampen im Steinbruch und
+      an der Bergstraße, Bühne in der Arena, Felsbogen am Canyonrand, Ghost Town (zwölf neue
+      Häuser), kahle Bäume im Süden, Werkhalle. Neu von PixelLab: Kinder mit Westen beim
+      Lebendschach, das Kind am Fernrohr der Sternwarte, der Reiher (watet bis zur Mitte der
+      Unterschenkel; etwa am Bach in Cedar Creek). Sag, wenn ein Bild oder eine Wassertiefe nicht
+      passt.
 - [ ] N3014. **Spielmenüs im Spieldesign (0.3.142, Schach-Abenteuer):** Schon umgesetzt,
       Widerspruch genügt. Alle Menüs wurden hoch, quer und auf schmalem Handy fotografiert, 13
       Stellen behoben: Neues Spiel+ war gestaucht (oben abgeschnitten), der Lizenztext öffnete

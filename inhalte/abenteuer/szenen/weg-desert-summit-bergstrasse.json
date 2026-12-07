@@ -721,40 +721,16 @@
       "id": "ereignis126"
     },
     {
-      "moebel": "wr5Mauer",
-      "feld": [3, 50],
-      "vorn": true,
-      "bauteil_ok": true
+      "moebel": "wds7RampeAsphalt",
+      "feld": [1, 48]
     },
     {
-      "moebel": "wr5Mauer",
-      "feld": [7, 50],
-      "vorn": true,
-      "bauteil_ok": true
+      "moebel": "wds7RampeAsphalt",
+      "feld": [30, 78]
     },
     {
-      "moebel": "wr5Mauer",
-      "feld": [32, 80],
-      "vorn": true,
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "wr5Mauer",
-      "feld": [36, 80],
-      "vorn": true,
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "wr5Mauer",
-      "feld": [3, 106],
-      "vorn": true,
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "wr5Mauer",
-      "feld": [7, 106],
-      "vorn": true,
-      "bauteil_ok": true
+      "moebel": "wds7RampeAsphalt",
+      "feld": [1, 104]
     },
     {
       "moebel": "wds6Kegelbaum",

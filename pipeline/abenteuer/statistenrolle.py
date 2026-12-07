@@ -53,17 +53,20 @@ _NUR_DREI_HISTORISCHE = (
     "stehen. Sitzende bekommen lieber dasselbe Bild als ein stehendes auf dem Stuhl; Kieseritzky trägt "
     "es von Hand, weil die Wahl an seinem Namen kein Geschlecht erkennt (sonst die Dame)."
 )
-_NUR_DREI_KINDER = (
-    "Vier Kinder stehen als Schachfiguren in einer Reihe, das Paket hat drei Bilder für Kinder und "
-    "Jugendliche (statist.kindA, statist.kindB, statist.jugend). Weitere Kinderbilder sind ein "
-    "Bildauftrag (Welle 3)."
+_ZWEI_WESTEN = (
+    "Lebendschach: Vier Kinder je Farbe stehen als Schachfiguren in einer Reihe, zwei Felder "
+    "auseinander. Für jede Farbe gibt es zwei Bilder in Weste (Mappe 20, 7.12.2026, Regeln "
+    "lebendschach-weiss und -schwarz); sie wechseln sich ab, so steht jedes Bild zweimal in der Reihe, "
+    "aber nie zwei gleiche nebeneinander. Mehr Bilder braucht es nicht (Auftrag Mappe 20)."
 )
 GEPRUEFT: dict[tuple[str, str], str] = {
     ("erinnerung-london-kaffeehaus", "gastAmFenstertisch"): _NUR_DREI_HISTORISCHE,
     ("erinnerung-london-kaffeehaus", "kieseritzky"): _NUR_DREI_HISTORISCHE,
     ("erinnerung-london-kaffeehaus", "zeitungsleserBank"): _NUR_DREI_HISTORISCHE,
-    ("weg-crossroads-pinewood-riesenbaeume", "weissesKind4"): _NUR_DREI_KINDER,
-    ("weg-crossroads-pinewood-riesenbaeume", "schwarzesKind4"): _NUR_DREI_KINDER,
+    ("weg-crossroads-pinewood-riesenbaeume", "weissesKind3"): _ZWEI_WESTEN,
+    ("weg-crossroads-pinewood-riesenbaeume", "weissesKind4"): _ZWEI_WESTEN,
+    ("weg-crossroads-pinewood-riesenbaeume", "schwarzesKind3"): _ZWEI_WESTEN,
+    ("weg-crossroads-pinewood-riesenbaeume", "schwarzesKind4"): _ZWEI_WESTEN,
 }
 
 # Szenen der Probe: dichte Plätze, Sitzende, Bilder von Hand, Rollen von Hand, Erinnerung.

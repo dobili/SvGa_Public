@@ -852,7 +852,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.maedchen"
+          "erwartet": "statist.kind-weste-weiss-b"
         },
         {
           "name": "weissesKind2",
@@ -862,7 +862,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.junge"
+          "erwartet": "statist.kind-weste-weiss-a"
         },
         {
           "name": "weissesKind3",
@@ -872,7 +872,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.kindB"
+          "erwartet": "statist.kind-weste-weiss-b"
         },
         {
           "name": "weissesKind4",
@@ -882,7 +882,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.kindA"
+          "erwartet": "statist.kind-weste-weiss-a"
         },
         {
           "name": "schwarzesKind1",
@@ -892,7 +892,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.junge"
+          "erwartet": "statist.kind-weste-schwarz-a"
         },
         {
           "name": "schwarzesKind2",
@@ -902,7 +902,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.maedchen"
+          "erwartet": "statist.kind-weste-schwarz-b"
         },
         {
           "name": "schwarzesKind3",
@@ -912,7 +912,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.kindA"
+          "erwartet": "statist.kind-weste-schwarz-a"
         },
         {
           "name": "schwarzesKind4",
@@ -922,7 +922,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.kindB"
+          "erwartet": "statist.kind-weste-schwarz-b"
         }
       ]
     },

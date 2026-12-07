@@ -4,6 +4,12 @@ Jede Entscheidung zum Spiel steht hier, damit spätere Sitzungen (auch mit Opus)
 können. Neueste Einträge oben. Offene Fragen stehen unten in „Offen“; der Autor antwortet über
 die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) oder im Chat.
 
+## 7.12.2026 – Wackeln beim Laufen behoben (0.3.141)
+
+- Der Autor bestätigt am iPhone 17 Pro: Das Wackeln beim Laufen ist weg. Ursache war ein Kameraursprung
+  auf einem halben Pixel bei ungerader Bildhöhe; der Folgeversatz liegt seitdem auf ganzen
+  Bildpixeln (versatzImBildraster in kamera.ts).
+
 ## 7.12.2026 nachmittags – Wagen, Gatter, Mietstall, Kesselhaus (0.3.145)
 
 - Notiz des Autors: Leiterwagen und Gatter „zu verpixelt“, Mietstall „noch zu frontal“, und die

@@ -57,6 +57,38 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Schließe die App ganz und öffne sie wieder: Die Karte ist weiter zu, alle anderen offen.
       Tippe auf die schmale Zeile: Die Karte ist wieder ganz da. Prüfe auch, dass der Pfeil bei
       „Deine Wertung“ nicht das ⓘ verdeckt.
+- [ ] N3027. **Ambrose fragt nach deinem Können (0.3.152, Schach-Abenteuer):** Schon umgesetzt,
+      Widerspruch genügt. Im ersten Gespräch auf dem Dachboden stellt Ambrose drei Fragen: ob du
+      alle Regeln kennst (Rochade, en passant), gegen wen du spielst (fast nie, Freunde oder
+      Internet, Verein und Turniere) und ob du mit König und Turm mattsetzen kannst. Jede Antwort
+      zählt 0, 1 oder 2 Punkte; die Summe setzt die Startstärke vor der ersten Partie: 0 bis 1
+      → 600 wie bisher, 2 → 800, 3 → 1000, 4 → 1200, 5 → 1400, 6 → 1600. Eine Wertung aus der
+      Schach-App geht vor, im Neuen Spiel+ fragt er nicht, die ersten 10 Partien korrigieren
+      schnell. Bitte prüfen: Neues Spiel, die Fragen einmal bescheiden und einmal stark
+      beantworten. Passt der Ton zu Ambrose, und fühlt sich die erste Partie danach richtig an?
+- [ ] N3026. **Ein Brocken in jedem Ort, Karten in Herausforderungen (0.3.152):** Schon
+      umgesetzt, Widerspruch genügt. In jedem Hauptort steht jetzt ein Bot 550 bis 765 Elo über
+      dem Niveau des Orts: Luca (945) in Maple Falls vor dem Diner, Erik (886) in Cedar Creek,
+      Johanna (1190) in Riverton, Samira (1457) in Lockport, Elias (1729) in Ironwood, WGM Tanaka
+      (2155) in Silicon Bay, Ole (2282) in Port Delacroix, Melek (2294) in Desert Springs, Opa
+      Walter (2496) in Summit City. Jeder sagt, warum er hier ist (Ferien, Radtour, Luftkur …).
+      Ambrose nennt sie „eine Nummer zu groß“ und rät zu Karten oder zum Wiederkommen. Ghost
+      Town und Crossroads haben keinen, weil es keinen stärkeren Bot gibt. In Herausforderungen
+      sind Karten jetzt erlaubt; eine eingesetzte Karte macht die Partie ungewertet wie
+      Werkzeuge in der App (Münzen und Bilanz zählen). Frei geworden sind Plätze im Pinewood
+      Camp, an den Felstürmen, an der Staubstraße, am Treidelpfad und in der Bahnhofshalle.
+      Bitte prüfen: Luca in Maple Falls ansprechen. Ist die Warnung deutlich genug?
+- [ ] N3025. **Neue Innenräume durchgesehen (0.3.152):** Schon umgesetzt, Widerspruch genügt.
+      Nach deinem Befund im Spielwarenladen habe ich alle 40 neuen Räume angesehen. In fast allen
+      standen Stühle oder Hocker fern vom Tisch, Wirte und Schalterleute frei im Raum statt
+      hinter Theke oder Schalter, kaputt wirkende Kisten, Supermarkt- und Bücherregale, wo Ware
+      hingehört. Jetzt stehen Tische bei ihren Figuren, Stühle davor, Läden haben passende Ware
+      (Kuchenvitrine, Auslagetisch, Warenregale, Fahrrad in der Werkstatt), acht neue Möbel kann
+      man ansehen. Es fehlen noch Bilder, die ich bei Gemini bestellen würde: Spielzeug,
+      Plattenspieler und Plattenkiste, Angelzubehör, Fernrohr auf Dreibein, benutzte Kaffeetasse,
+      Schlüsselbrett und Tischklingel, Krebsreuse, Pegellatte, Hochdruckreiniger. Bitte prüfen:
+      zwei, drei Räume ansehen (Spielwarenladen Riverton, Café Capital Arena, Kaffeeladen Port
+      Delacroix). Soll ich die fehlenden Bilder bestellen?
 - [ ] N3024. **Neue Karte wird eingeblendet (0.3.151, Schach-Abenteuer):** Schon umgesetzt,
       Widerspruch genügt. Bekommst du eine Kartensorte zum ersten Mal, im Gespräch, im Laden
       oder als Belohnung, erscheint sie gleich danach einmal groß mit „Neue Karte!“, ihrem Spruch

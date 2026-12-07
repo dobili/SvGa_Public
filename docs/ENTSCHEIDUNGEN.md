@@ -9585,3 +9585,28 @@ Anlass war „Dein Aussehen“, das viel Platz braucht und sich selten ändert.
 - Die Wahl gilt je Gerät als Merker `svga.profilEingeklappt` (Liste der Kennungen), wie andere
   Bequemlichkeiten; sie zieht nicht mit der Datensicherung um. Neue Karten beginnen offen.
 - Zugeklappte Karten werden gar nicht gebaut; beim Aufklappen beginnen sie neu.
+
+## Raumdurchsicht, Brocken je Ort, Selbsteinschätzung (7.12.2026, Wunsch des Autors, 0.3.152)
+
+- **Raumdurchsicht:** Nach dem Befund im Spielwarenladen Riverton (Hocker fern vom Tisch,
+  kaputt wirkender Karton, zu wenig Ware) sind alle 40 neuen Innenräume durchgesehen: Tische bei
+  den Figuren, Stühle davor (`zu`), Theken vor Wirten und Schaltern, passende Ware statt
+  Supermarkt- und Bücherregalen, kaputt wirkende Kisten getauscht, acht neue Möbel ansehbar
+  (`ansehen-raeume.ink`). Bildwünsche (Spielzeug, Plattenspieler, Angelzubehör …) stehen in N3025.
+- **Brocken je Ort:** In jedem Hauptort steht ein Bot 400 bis 800 Elo über dem Ortsniveau (Luca
+  in Maple Falls bis Opa Walter in Summit City; `brocken: true` in `herausforderer.json`), jeder
+  mit Reisegrund im Dialog. Ghost Town und Crossroads haben keinen, weil es keinen stärkeren Bot
+  gibt. Ambrose sagt bei `sehrSchwer` und `aussichtslos`: eine Nummer zu groß, mit Karten oder
+  später. Grund: eine Herausforderung zum Wiederkommen.
+- **Karten in Herausforderungen:** erlaubt; eine eingesetzte Karte (außer freien) macht die
+  Partie ungewertet wie Werkzeuge in der App (Hinweis des Autors): A bleibt stehen, Münzen und
+  Bilanz zählen (`herausforderungGewertet`, regeln/herausforderer.ts). Die App-Elo berührt eine
+  Abenteuerpartie ohnehin nie (A2).
+- **Selbsteinschätzung:** Ambrose stellt auf dem Dachboden drei Fragen (Regeln, Gegner, Matt mit
+  König und Turm), je 0 bis 2 Punkte; die Summe setzt A und E vor der ersten Partie (0 bis 1 →
+  600, dann je Punkt 200 mehr bis 1600; regeln/selbsteinschaetzung.ts, Regelwerk R2a). Eine
+  App-Wertung geht vor, im Neuen Spiel+ keine Fragen. Grund: Starke Leser sollen sich nicht zehn
+  Partien hochspielen müssen.
+- **Neue Karte:** Die Einblendung (N3024) wartet 600 ms freie Welt, damit sie sich nicht vor das
+  Gespräch nach einer Ergebniskarte drängt; sie baut auf `standRef` auf, damit sie gleichzeitig
+  gesetzte Variablen (Münzerklärung) nicht überschreibt.

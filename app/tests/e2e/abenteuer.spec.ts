@@ -176,14 +176,14 @@ test("vom Dachboden in die erste Partie und zurück", async ({ page }) => {
   await expect(page.getByTestId("abenteuer-kartenlehre-hinweis")).toBeVisible();
   await liesKartenlehre(page, "fingerzeig");
   await expect(karte).toHaveAttribute("data-ansicht", "glanz", { timeout: 20000 });
-  // Aktiv für 3 eigene Züge (7.12.2026): Antippen zeigt, wie lange noch, ohne Ausspielen;
-  // „Zurück“ schließt.
+  // Aktiv für 3 eigene Züge (7.12.2026); ein Tipp blendet das Feld aus und wieder ein, ohne die
+  // Karte herauszuheben (Wunsch des Autors, 7.12.2026 abends).
   await expect(page.getByTestId("abenteuer-karte-rest-fingerzeig")).toHaveText("3 Züge");
   await karte.click();
-  await expect(page.getByTestId("abenteuer-karte-ausspielen")).toHaveCount(0);
-  await expect(page.getByTestId("abenteuer-karte-grund")).toContainText("Wirkt noch 3 von 3");
-  await page.getByTestId("abenteuer-karte-zurueck").click();
   await expect(page.getByTestId("abenteuer-karte-gross")).toHaveCount(0);
+  await expect(page.getByTestId("abenteuer-karte-rest-fingerzeig")).toHaveText("aus");
+  await karte.click();
+  await expect(page.getByTestId("abenteuer-karte-rest-fingerzeig")).toHaveText("3 Züge");
 
   // Zurück in die Welt: Die Partie läuft noch, „Weiterspielen“ führt zur selben Partie.
   await page.goto("/app/#abenteuer");

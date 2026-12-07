@@ -21,6 +21,13 @@ import type { Kartensorte } from "../schnittstelle/karten";
 import { tSpiel } from "../texte/texte";
 import type { Oberweltkern } from "./kern";
 
+/**
+ * So lange muss die Welt ununterbrochen frei sein, bevor die Karte erscheint. Warum: Nach einer
+ * Ergebniskarte öffnet das Gespräch danach erst im nächsten Durchgang; ohne Wartezeit drängte
+ * sich die Karte davor (Oberflächentest „vom Dachboden in die erste Partie“, 7.12.2026).
+ */
+const RUHE_MS = 600;
+
 /** Was die Oberwelt von der Vorstellung braucht. */
 export interface Kartenvorstellung {
   /** Ist gerade eine neue Karte (oder ihre Lehre) offen? */
@@ -44,6 +51,15 @@ function sorteVon(k: Oberweltkern, kennung: string | null): Kartensorte | null {
  */
 export function useKartenvorstellung(k: Oberweltkern, frei: boolean): Kartenvorstellung {
   const [lehre, setzeLehre] = useState(false);
+  const [ruhig, setzeRuhig] = useState(false);
+  useEffect(() => {
+    if (!frei) return;
+    const uhr = setTimeout(() => setzeRuhig(true), RUHE_MS);
+    return () => {
+      clearTimeout(uhr);
+      setzeRuhig(false);
+    };
+  }, [frei]);
   const stand = k.stand;
   // Abgeleitet statt gemerkt: Die erste neue Sorte steht da, solange die Welt sonst frei ist.
   const naechste = stand && k.welt ? (neueKarten(stand)[0] ?? null) : null;
@@ -57,7 +73,7 @@ export function useKartenvorstellung(k: Oberweltkern, frei: boolean): Kartenvors
       k.schreibe(mitVorgestellterKarte(jetzt, naechste));
     }
   }, [k, stand, naechste]);
-  if (!stand || !sorte || !frei) return { offen: false, fenster: null };
+  if (!stand || !sorte || !frei || (!ruhig && !lehre)) return { offen: false, fenster: null };
   const aktuell = () => k.standRef.current ?? stand;
   const schliesse = () => {
     k.schreibe(mitVorgestellterKarte(aktuell(), sorte.kennung));

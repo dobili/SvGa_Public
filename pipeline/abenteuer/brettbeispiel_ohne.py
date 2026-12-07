@@ -96,6 +96,8 @@ OHNE: dict[tuple[str, str], str] = {
     ("kuerbishof.ink", "kuerbiswaage"): VERGLEICH + " (Bauer kurz vor der Umwandlung)",
     ("lockport-aussen.ink", "kai_auswahl"): VERGLEICH + " (beim Angeln)",
     ("maple-falls-aussen.ink", "lily_alltag"): ZUFALL,
+    # Selbsteinschätzung (7.12.2026): Ambrose fragt nur, ob {held} die Regel kennt.
+    ("maple-falls-dachboden.ink", "ambrose_fragt"): NEBENBEI + " (Frage nach den Regeln, keine Erklärung)",
     ("maple-falls-park.ink", "bibliothekar_brief"): NEBENBEI + " (Ambrose liest einen Brief)",
     ("maple-falls-wohnzimmer.ink", "mutter_alltag"): ZUFALL,
     ("port-delacroix-musikhaus.ink", "blaeser_alltag"): ZUFALL,

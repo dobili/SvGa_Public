@@ -92,6 +92,8 @@ function geschichte(welt, st, datei) {
     "zeigeVorfuehrung",
     "zeigeFensterbank",
     "schreibeTagebuch",
+    // Selbsteinschätzung (regeln/selbsteinschaetzung.ts): Die Simulation führt keine Wertung.
+    "schaetzeStaerke",
   ];
   for (const f of ohneFolgen) binde(f, () => {});
   return (welt.geschichten[datei] = s);

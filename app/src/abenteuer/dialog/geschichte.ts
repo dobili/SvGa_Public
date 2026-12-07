@@ -51,6 +51,11 @@ export interface Wirkungen {
   readonly zahle: (muenzen: number) => void;
   /** Tönung der aktuellen Karte: nebel, nacht, abend, sepia, dunkel oder „keine“ (toenung.ts). */
   readonly setzeToenung: (name: string) => void;
+  /**
+   * Selbsteinschätzung beim ersten Gespräch mit Ambrose (0 bis 6 Punkte,
+   * regeln/selbsteinschaetzung.ts): setzt die Startstärke sofort, vor `beginnePartie`.
+   */
+  readonly schaetzeStaerke?: (punkte: number) => void;
 }
 
 /** Werte, die über Szenen hinweg gelten (Spielstand, Feld dialogvariablen). */
@@ -175,6 +180,11 @@ export class Geschichte {
       false,
     );
     this.story.BindExternalFunction("zahle", (n: number) => wirkungen.zahle(n), false);
+    this.story.BindExternalFunction(
+      "schaetzeStaerke",
+      (punkte: number) => wirkungen.schaetzeStaerke?.(punkte),
+      false,
+    );
     this.story.BindExternalFunction(
       "schalteSteckbrief",
       (g: string, z: number) => wirkungen.schalteSteckbrief(g, z),

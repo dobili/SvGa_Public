@@ -1,6 +1,6 @@
 /**
  * Was ein Dialog in der Welt bewirkt (externe Funktionen in Ink, dialog/geschichte.ts): Fund,
- * Karte, Szene, Zustand, Steckbrief, Tönung und Bezahlen wirken sofort auf den Spielstand; Partie, Runde,
+ * Karte, Szene, Zustand, Steckbrief, Tönung, Bezahlen und Selbsteinschätzung wirken sofort auf den Spielstand; Partie, Runde,
  * Gedächtnisstellung, Simultan, Vorführung, Laden, Reise und Abspann merkt sich die Oberwelt und
  * startet sie, wenn der Dialog zu ist.
  *
@@ -15,6 +15,7 @@ import { variablenNachFund } from "../regeln/dialogvariablen";
 import { geschenkImDurchlauf } from "../regeln/durchlauf";
 import { mitFund } from "../regeln/funde";
 import { bezahle } from "../regeln/muenzen";
+import { mitSelbsteinschaetzung } from "../regeln/selbsteinschaetzung";
 import { wendeWirkungenAn } from "../regeln/quests";
 import type { Partieauftrag } from "../schnittstelle/partie";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
@@ -163,6 +164,12 @@ export function dialogwirkungen(k: Wirkungskontext): Wirkungen {
       const aktuell = k.stand();
       const bezahlt = bezahle(aktuell, muenzen);
       if (bezahlt !== aktuell) k.schreibe(bezahlt);
+    },
+    // Selbsteinschätzung (regeln/selbsteinschaetzung.ts): sofort, damit die erste Partie passt.
+    schaetzeStaerke: (punkte) => {
+      const aktuell = k.stand();
+      const geschaetzt = mitSelbsteinschaetzung(aktuell, punkte);
+      if (geschaetzt !== aktuell) k.schreibe(geschaetzt);
     },
     setzeZustand: (gegner, faktor, grund) => mitWirkung({ art: "zustand", gegner, faktor, grund }),
     schalteSteckbrief: (gegner, zeile) => mitWirkung({ art: "steckbrief", gegner, zeile }),

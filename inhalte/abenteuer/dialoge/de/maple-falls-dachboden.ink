@@ -17,6 +17,7 @@ EXTERNAL gibKarte(kennung)
 EXTERNAL setzeSzene(kennung)
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL zeigeFensterbank()
+EXTERNAL schaetzeStaerke(punkte)
 
 VAR ausgangCapitalArenaFinale = ""
 VAR held = "Du"
@@ -29,6 +30,8 @@ VAR abschiedGesehen = false
 // Durchlauf der Geschichte (1, ab „Neues Spiel+“ 2 und mehr; regeln/durchlauf.ts).
 VAR durchlauf = 1
 VAR ambroseVertrauen = 0
+// Punkte der Selbsteinschätzung (0 bis 6, ambrose_fragt); -1, solange nicht gefragt.
+VAR selbsteinschaetzung = -1
 VAR brettBeruehrt = false
 // Ergänzt mit dem Auftrag mittel-1 (Dialoge Maple Falls): ausgangMapleFallsErsteLektion,
 // reiheSamBestanden, reiheJunoBestanden und nadelMapleFalls setzt die Hülle nach Partie,
@@ -124,13 +127,52 @@ Du hältst den König wie einen Suppenlöffel. #sprecher:ambrose #stimmung:laech
 {durchlauf > 1:
     Seltsam. Mir ist, als hätten wir dieses Gespräch schon einmal geführt, du und ich. #sprecher:ambrose #stimmung:nachdenklich
 }
-* [„Ich kann kaum Schach.“]
+// Im Neuen Spiel+ gilt die Stärke schon (regeln/selbsteinschaetzung.ts): keine Fragen.
+{durchlauf > 1: -> wiedersehen}
+-> ambrose_fragt
+= wiedersehen
+* [„Vielleicht haben wir das.“]
+    -> erste_lektion
+
+// Selbsteinschätzung (Wunsch des Autors, 7.12.2026; regeln/selbsteinschaetzung.ts, R2): drei
+// Fragen, je Antwort 0, 1 oder 2 Punkte (Anfänger zuerst). Die Summe setzt die Startstärke vor
+// der ersten Partie: 0 bis 1 → 600, 2 → 800, 3 → 1000, 4 → 1200, 5 → 1400, 6 → 1600. Wer immer die
+// erste Antwort nimmt (Simulation „eilig“), bleibt bei 600 wie bisher.
+=== ambrose_fragt ===
+~ selbsteinschaetzung = 0
+Kennst du wenigstens die Regeln? Alle? Die Rochade, en passant, das ganze Zeremoniell? #sprecher:ambrose #stimmung:streng
+* [„Wie die Figuren ziehen, ja.“]
     ~ ambroseVertrauen = ambroseVertrauen + 1
     Ehrlich. Das ist mehr, als die meisten mitbringen. #sprecher:ambrose #stimmung:laechelt
-    -> erste_lektion
-* [„Ich kann schon ein bisschen.“]
-    Das sagen alle. Dann zeig es mir. #sprecher:ambrose #stimmung:streng
-    -> erste_lektion
+* [„Alle, auch en passant.“]
+    ~ selbsteinschaetzung = selbsteinschaetzung + 1
+* [„Alle. Und ich schreibe meine Partien auf.“]
+    ~ selbsteinschaetzung = selbsteinschaetzung + 2
+    Notation. Sieh an. #sprecher:ambrose #stimmung:ueberrascht
+- Und gegen wen spielst du? Wer keinen Gegner hat, ist ein Degen ohne Arm. #sprecher:ambrose #stimmung:streng
+* [„Fast nie gegen jemanden.“]
+* [„Oft. Mit Freunden oder im Internet.“]
+    ~ selbsteinschaetzung = selbsteinschaetzung + 1
+    Im Internet. Ich frage nicht, was das ist. Noch nicht. #sprecher:ambrose #stimmung:nachdenklich
+* [„Im Verein. Auch auf Turnieren.“]
+    ~ selbsteinschaetzung = selbsteinschaetzung + 2
+    Turniere. Dann hast du schon vor Zuschauern verloren. Gut. Das lehrt mehr als jeder Sieg. #sprecher:ambrose #stimmung:laechelt
+- Letzte Frage. König und Turm gegen den nackten König: Kannst du das mattsetzen? #sprecher:ambrose #stimmung:nachdenklich
+* [„Nein.“]
+* [„Ich glaube schon.“]
+    ~ selbsteinschaetzung = selbsteinschaetzung + 1
+* [„Sicher. Das ist Handwerk.“]
+    ~ selbsteinschaetzung = selbsteinschaetzung + 2
+- ~ schaetzeStaerke(selbsteinschaetzung)
+{
+- selbsteinschaetzung <= 1:
+    Gut. Dann fangen wir vorne an. Vorne ist kein schlechter Ort. #sprecher:ambrose #stimmung:laechelt
+- selbsteinschaetzung <= 3:
+    Ein Fundament. Wir werden sehen, ob es trägt. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    Große Worte, über einem König gesprochen, den man wie einen Löffel hält. Dann zeig mir, ob sie stimmen. #sprecher:ambrose #stimmung:streng
+}
+-> erste_lektion
 
 === erste_lektion ===
 // Gekürzt nach dem Spieltest „einstieg“ (R3, 15.11.2026): Das Nicken ist jetzt eine Wahl.

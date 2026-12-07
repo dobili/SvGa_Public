@@ -99,8 +99,17 @@
     {
       "name": "tankstelleAusgang",
       "feld": [3, 11]
+    },
+    {
+      "name": "lagertuer",
+      "feld": [8, 3]
     }
   ],
-  "figuren": [{ "name": "botDefne", "feld": [10, 5] }],
+  "figuren": [
+    {
+      "name": "botDefne",
+      "feld": [10, 5]
+    }
+  ],
   "zustand": ["neu", "gebraucht", "alt"]
 }

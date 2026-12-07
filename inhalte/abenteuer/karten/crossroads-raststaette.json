@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 65,
+ "nextobjectid": 66,
  "layers": [
   {
    "id": 1,
@@ -885,6 +885,17 @@
     },
     {
      "id": 6,
+     "name": "kuechentuer",
+     "type": "ausloeser",
+     "x": 320,
+     "y": 48,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 7,
      "name": "darlene",
      "type": "figur",
      "x": 80,
@@ -895,7 +906,7 @@
      "visible": true
     },
     {
-     "id": 7,
+     "id": 8,
      "name": "nova",
      "type": "figur",
      "x": 304,
@@ -913,7 +924,7 @@
      ]
     },
     {
-     "id": 8,
+     "id": 9,
      "name": "theo",
      "type": "figur",
      "x": 160,
@@ -936,7 +947,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 10,
      "name": "kellnerin",
      "type": "statist",
      "x": 144,
@@ -974,7 +985,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 11,
      "name": "fernfahrer",
      "type": "statist",
      "x": 80,
@@ -1012,7 +1023,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 12,
      "name": "variantenspielerin",
      "type": "statist",
      "x": 288,
@@ -1050,7 +1061,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 13,
      "name": "schausteller",
      "type": "statist",
      "x": 112,
@@ -1088,7 +1099,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 14,
      "name": "mf5Kuehlschrank",
      "type": "moebel",
      "x": 16,
@@ -1111,7 +1122,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "mf8KuehlschrankWeiss",
      "type": "moebel",
      "x": 32,
@@ -1134,33 +1145,10 @@
      ]
     },
     {
-     "id": 15,
-     "name": "mf5Dunstabzug",
-     "type": "moebel",
-     "x": 48,
-     "y": 16,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 0
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
      "id": 16,
      "name": "mf5Dunstabzug",
      "type": "moebel",
-     "x": 64,
+     "x": 48,
      "y": 16,
      "width": 16,
      "height": 16,
@@ -1183,7 +1171,7 @@
      "id": 17,
      "name": "mf5Dunstabzug",
      "type": "moebel",
-     "x": 80,
+     "x": 64,
      "y": 16,
      "width": 16,
      "height": 16,
@@ -1204,6 +1192,29 @@
     },
     {
      "id": 18,
+     "name": "mf5Dunstabzug",
+     "type": "moebel",
+     "x": 80,
+     "y": 16,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 0
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 19,
      "name": "mf5Gastroherd",
      "type": "moebel",
      "x": 48,
@@ -1226,7 +1237,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 20,
      "name": "mf8Herd",
      "type": "moebel",
      "x": 64,
@@ -1249,7 +1260,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 21,
      "name": "mf8HerdOffen",
      "type": "moebel",
      "x": 80,
@@ -1272,7 +1283,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 22,
      "name": "mf5Grillplatte",
      "type": "moebel",
      "x": 96,
@@ -1295,7 +1306,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 23,
      "name": "mf5Fritteuse",
      "type": "moebel",
      "x": 128,
@@ -1318,7 +1329,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 24,
      "name": "mf5Stahltisch",
      "type": "moebel",
      "x": 160,
@@ -1341,7 +1352,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 25,
      "name": "mf5Spuele",
      "type": "moebel",
      "x": 160,
@@ -1364,7 +1375,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 26,
      "name": "cr7Theke8",
      "type": "moebel",
      "x": 32,
@@ -1387,7 +1398,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 27,
      "name": "mf5Kaffeemaschine",
      "type": "moebel",
      "x": 44,
@@ -1410,7 +1421,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 28,
      "name": "ld5Glaeser",
      "type": "moebel",
      "x": 72,
@@ -1433,7 +1444,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 29,
      "name": "ld5Flaschen",
      "type": "moebel",
      "x": 98,
@@ -1456,7 +1467,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 30,
      "name": "ld5Glaeser",
      "type": "moebel",
      "x": 118,
@@ -1479,7 +1490,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 31,
      "name": "cc4Kasse",
      "type": "moebel",
      "x": 140,
@@ -1502,7 +1513,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 32,
      "name": "ld5Barhocker",
      "type": "moebel",
      "x": 48,
@@ -1525,7 +1536,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 33,
      "name": "ld5Barhocker",
      "type": "moebel",
      "x": 80,
@@ -1548,7 +1559,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 34,
      "name": "ld5Barhocker",
      "type": "moebel",
      "x": 112,
@@ -1571,7 +1582,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 35,
      "name": "ld5Barhocker",
      "type": "moebel",
      "x": 144,
@@ -1594,7 +1605,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 36,
      "name": "cr9Postkartenstaender",
      "type": "moebel",
      "x": 192,
@@ -1617,7 +1628,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 37,
      "name": "mf9Vorrat100",
      "type": "moebel",
      "x": 208,
@@ -1640,7 +1651,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 38,
      "name": "mf9Vorrat105",
      "type": "moebel",
      "x": 224,
@@ -1663,7 +1674,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 39,
      "name": "mf9Vorrat99",
      "type": "moebel",
      "x": 240,
@@ -1686,7 +1697,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 40,
      "name": "mf4Pinnwand",
      "type": "moebel",
      "x": 272,
@@ -1709,7 +1720,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 41,
      "name": "mf8Spielautomat",
      "type": "moebel",
      "x": 304,
@@ -1732,7 +1743,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 42,
      "name": "wzTuer",
      "type": "moebel",
      "x": 320,
@@ -1755,7 +1766,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 43,
      "name": "wzPflanze",
      "type": "moebel",
      "x": 336,
@@ -1778,7 +1789,7 @@
      ]
     },
     {
-     "id": 43,
+     "id": 44,
      "name": "cr7LangtischL",
      "type": "moebel",
      "x": 224,
@@ -1801,7 +1812,7 @@
      ]
     },
     {
-     "id": 44,
+     "id": 45,
      "name": "cr7LangtischM",
      "type": "moebel",
      "x": 256,
@@ -1824,7 +1835,7 @@
      ]
     },
     {
-     "id": 45,
+     "id": 46,
      "name": "cr7LangtischM",
      "type": "moebel",
      "x": 272,
@@ -1847,7 +1858,7 @@
      ]
     },
     {
-     "id": 46,
+     "id": 47,
      "name": "cr7LangtischM",
      "type": "moebel",
      "x": 288,
@@ -1870,7 +1881,7 @@
      ]
     },
     {
-     "id": 47,
+     "id": 48,
      "name": "cr7LangtischR",
      "type": "moebel",
      "x": 304,
@@ -1893,7 +1904,7 @@
      ]
     },
     {
-     "id": 48,
+     "id": 49,
      "name": "ccSchachbrettKlein",
      "type": "moebel",
      "x": 244,
@@ -1916,7 +1927,7 @@
      ]
     },
     {
-     "id": 49,
+     "id": 50,
      "name": "ccSchachbrettKlein",
      "type": "moebel",
      "x": 266,
@@ -1939,7 +1950,7 @@
      ]
     },
     {
-     "id": 50,
+     "id": 51,
      "name": "ccSchachbrettKlein",
      "type": "moebel",
      "x": 290,
@@ -1962,7 +1973,7 @@
      ]
     },
     {
-     "id": 51,
+     "id": 52,
      "name": "rv9Figurentruhe",
      "type": "moebel",
      "x": 320,
@@ -1985,7 +1996,7 @@
      ]
     },
     {
-     "id": 52,
+     "id": 53,
      "name": "cr7Hocker",
      "type": "moebel",
      "x": 241,
@@ -2008,7 +2019,7 @@
      ]
     },
     {
-     "id": 53,
+     "id": 54,
      "name": "cr7Hocker",
      "type": "moebel",
      "x": 241,
@@ -2027,29 +2038,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      }
-     ]
-    },
-    {
-     "id": 54,
-     "name": "cr7Hocker",
-     "type": "moebel",
-     "x": 264,
-     "y": 95,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 119
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
       }
      ]
     },
@@ -2058,6 +2046,29 @@
      "name": "cr7Hocker",
      "type": "moebel",
      "x": 264,
+     "y": 95,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 119
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 56,
+     "name": "cr7Hocker",
+     "type": "moebel",
+     "x": 264,
      "y": 70,
      "width": 16,
      "height": 32,
@@ -2077,7 +2088,7 @@
      ]
     },
     {
-     "id": 56,
+     "id": 57,
      "name": "cr7Hocker",
      "type": "moebel",
      "x": 287,
@@ -2100,7 +2111,7 @@
      ]
     },
     {
-     "id": 57,
+     "id": 58,
      "name": "cr7Hocker",
      "type": "moebel",
      "x": 287,
@@ -2123,7 +2134,7 @@
      ]
     },
     {
-     "id": 58,
+     "id": 59,
      "name": "ld5Rundtisch",
      "type": "moebel",
      "x": 320,
@@ -2146,7 +2157,7 @@
      ]
     },
     {
-     "id": 59,
+     "id": 60,
      "name": "ld5StuhlDunkelR",
      "type": "moebel",
      "x": 304,
@@ -2169,7 +2180,7 @@
      ]
     },
     {
-     "id": 60,
+     "id": 61,
      "name": "rv8GlastuerSued",
      "type": "moebel",
      "x": 192,
@@ -2197,7 +2208,7 @@
      ]
     },
     {
-     "id": 61,
+     "id": 62,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 192,
@@ -2220,7 +2231,7 @@
      ]
     },
     {
-     "id": 62,
+     "id": 63,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 208,
@@ -2243,7 +2254,7 @@
      ]
     },
     {
-     "id": 63,
+     "id": 64,
      "name": "cc4Fenster",
      "type": "moebel",
      "x": 112,
@@ -2266,7 +2277,7 @@
      ]
     },
     {
-     "id": 64,
+     "id": 65,
      "name": "cc4Fenster",
      "type": "moebel",
      "x": 176,

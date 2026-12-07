@@ -537,8 +537,14 @@
     }
   ],
   "ausloeser": [
-    { "name": "bauernhausTuer", "feld": [9, 10] },
-    { "name": "huetteTuer", "feld": [53, 30] },
+    {
+      "name": "bauernhausTuer",
+      "feld": [9, 10]
+    },
+    {
+      "name": "huetteTuer",
+      "feld": [53, 30]
+    },
     {
       "name": "start",
       "feld": [72, 10],
@@ -609,6 +615,10 @@
     {
       "name": "lastkahn",
       "feld": [14, 20]
+    },
+    {
+      "name": "stemmtor",
+      "feld": [58, 11]
     }
   ],
   "figuren": [
@@ -843,7 +853,5 @@
   "datei": "karten/lockport-aussen-boot-an-land.json",
   "zustand_der_karte": "taueErledigt",
   "wasserton": "kanal",
-  "sperren": [
-    [26, 9]
-  ]
+  "sperren": [[26, 9]]
 }

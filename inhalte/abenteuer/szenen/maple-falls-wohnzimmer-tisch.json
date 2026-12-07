@@ -242,6 +242,10 @@
         "ankunft": "2,6",
         "blick": "unten"
       }
+    },
+    {
+      "name": "flurtuer",
+      "feld": [10, 3]
     }
   ],
   "figuren": [

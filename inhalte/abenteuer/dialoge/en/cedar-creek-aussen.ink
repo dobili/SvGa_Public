@@ -231,7 +231,7 @@ Dex's lamp goes out for good. Nobody misses it. #sprecher:erzaehler
 // geht voraus und hinein (`>nebenbei`, ihr Weg ist länger als eine Zeile). Erst dann der Wechsel.
 At some point you roll up the blanket. Mae and Dex pack up the telescope. #sprecher:erzaehler
 Mrs. Okafor walks ahead with the thermos and unlocks the library. #sprecher:erzaehler #gehe:okaforSteg>bibliothekTuer>nebenbei #gehe:held>34,20
-You follow with Juno, across the quiet street to the library. Inside, the mats are waiting between the shelves. #sprecher:erzaehler #gehe:held>23,17
+You follow with Juno, across the quiet street to the library. Inside, mats and sleeping bags are waiting between the shelves. #sprecher:erzaehler #gehe:held>23,17
 // Auftritt (26.11.2026): Der Text bringt {held} in den Lesesaal, also geht die Szene dorthin. Sonst
 // stand {held} um Mitternacht noch am Steg, und der Coach und Sam (nachtImLesesaal) kamen dort an,
 // Stunden vor ihrem Bus am Morgen (team_kommt).

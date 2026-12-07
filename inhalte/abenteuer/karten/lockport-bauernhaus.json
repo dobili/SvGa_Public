@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 26,
+ "nextobjectid": 27,
  "layers": [
   {
    "id": 1,
@@ -588,6 +588,17 @@
     },
     {
      "id": 3,
+     "name": "kammertuer",
+     "type": "ausloeser",
+     "x": 208,
+     "y": 48,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 4,
      "name": "botDennis",
      "type": "figur",
      "x": 112,
@@ -605,7 +616,7 @@
      ]
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "mf8KuehlschrankWeiss",
      "type": "moebel",
      "x": 16,
@@ -628,7 +639,7 @@
      ]
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "mf8Herd",
      "type": "moebel",
      "x": 32,
@@ -651,7 +662,7 @@
      ]
     },
     {
-     "id": 6,
+     "id": 7,
      "name": "iw8Theke4",
      "type": "moebel",
      "x": 48,
@@ -674,7 +685,7 @@
      ]
     },
     {
-     "id": 7,
+     "id": 8,
      "name": "mf5Spuele",
      "type": "moebel",
      "x": 64,
@@ -697,7 +708,7 @@
      ]
     },
     {
-     "id": 8,
+     "id": 9,
      "name": "wzFenster",
      "type": "moebel",
      "x": 64,
@@ -720,7 +731,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 10,
      "name": "iw30Kuechenschrank",
      "type": "moebel",
      "x": 16,
@@ -743,7 +754,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 11,
      "name": "mf3Rundtisch",
      "type": "moebel",
      "x": 64,
@@ -776,7 +787,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 12,
      "name": "cc4StuhlVorn",
      "type": "moebel",
      "x": 72,
@@ -799,7 +810,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 13,
      "name": "cc4StuhlRuecken",
      "type": "moebel",
      "x": 72,
@@ -822,7 +833,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 14,
      "name": "mf3BrettKleinFiguren",
      "type": "moebel",
      "x": 74,
@@ -845,7 +856,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "mf2Buecherregal",
      "type": "moebel",
      "x": 128,
@@ -868,7 +879,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 16,
      "name": "pd27Schachregal",
      "type": "moebel",
      "x": 160,
@@ -891,7 +902,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 17,
      "name": "mf12InnentuerHolz",
      "type": "moebel",
      "x": 208,
@@ -914,7 +925,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 18,
      "name": "wzTeppich",
      "type": "moebel",
      "x": 144,
@@ -937,7 +948,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 19,
      "name": "mfc9Wanduhr",
      "type": "moebel",
      "x": 112,
@@ -960,7 +971,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 20,
      "name": "sc27OhrensesselBlickRechts",
      "type": "moebel",
      "x": 128,
@@ -983,7 +994,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 21,
      "name": "mf7CouchtischRund",
      "type": "moebel",
      "x": 160,
@@ -1006,7 +1017,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 22,
      "name": "sc27OhrensesselBlickLinks",
      "type": "moebel",
      "x": 192,
@@ -1029,7 +1040,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 23,
      "name": "mf2Stehlampe",
      "type": "moebel",
      "x": 192,
@@ -1052,7 +1063,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 24,
      "name": "cc4PflanzeK",
      "type": "moebel",
      "x": 16,
@@ -1075,7 +1086,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 25,
      "name": "cc8TuerSuedHolz",
      "type": "moebel",
      "x": 160,
@@ -1103,7 +1114,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 26,
      "name": "cc4Fussmatte",
      "type": "moebel",
      "x": 160,

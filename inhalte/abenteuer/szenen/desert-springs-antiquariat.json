@@ -180,6 +180,10 @@
     {
       "name": "antiquariatAusgang",
       "feld": [11, 12]
+    },
+    {
+      "name": "bodenluke",
+      "feld": [3, 9]
     }
   ],
   "figuren": [

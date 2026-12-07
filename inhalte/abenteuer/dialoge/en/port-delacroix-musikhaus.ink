@@ -54,7 +54,7 @@ Next to it, a note in Miss Odile's handwriting: “Until spring. Come back when 
 === schild_aufhaengen ===
 ~ musikhausOffen = true
 The roof is new. Tables stand in the hall, on each one a board from somewhere in town. #sprecher:erzaehler
-In the corner, Henri's piano gleams. #sprecher:erzaehler
+In the corner, Henri's piano gleams. Instruments hang on the wall again, guitars and a violin, and the crates are unpacked. #sprecher:erzaehler
 Miss Odile, Remy, Lou and Henri are waiting in the doorway. Someone hands you a ladder. #sprecher:erzaehler #gehe:odile>held;remy>held;lou>held;henri>held
 You hang the sign above the door: “Maison de Musique. Club d'Échecs, depuis 1889.” #sprecher:erzaehler #pause
 Remy plays three notes on the trumpet. Everyone claps. #sprecher:erzaehler

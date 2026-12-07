@@ -54,6 +54,7 @@ It's cold and heavy. #sprecher:erzaehler #pause:2
 === slick_fluss ===
 // Gutachten K2.4 und K2.5: drei Schläge mit Stille; Ambrose antwortet in keinem Zweig.
 Outside, the river runs black under the bridge. Up in the park the lights are on, in ten places now. #sprecher:erzaehler #musik:aus #geraeusch:fluss
+Slick mentions a barrier and stacked crates, as if someone were clearing up. #sprecher:erzaehler
 Slick is right. #sprecher:ambrose #stimmung:nachdenklich #pause:2
 He's right, and it's a wrong, and I'd like to tell the city council something you don't say in front of children. #sprecher:ambrose #stimmung:bitter
 And still the tables play better than he does. #sprecher:ambrose #stimmung:nachdenklich

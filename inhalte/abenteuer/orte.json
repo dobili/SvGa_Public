@@ -554,6 +554,12 @@
           "karte": "mapleFalls.aussen",
           "art": "gegenstand",
           "dialog": "ansehen-maple-falls.kreidebrett"
+        },
+        {
+          "name": "flurtuer",
+          "karte": "mapleFalls.wohnzimmer",
+          "art": "gegenstand",
+          "dialog": "ansehen-tueren.wohnzimmer_flurtuer"
         }
       ],
       "club": {
@@ -1030,6 +1036,12 @@
           },
           "dialog": "cedar-creek-aussen.zedernwald",
           "wenn": "endeAkt1Gesehen"
+        },
+        {
+          "name": "seiteneingang",
+          "karte": "cedarCreek.aussen",
+          "art": "gegenstand",
+          "dialog": "ansehen-tueren.bibliothek_seiteneingang"
         }
       ],
       "club": {
@@ -1305,6 +1317,12 @@
           "name": "faehrstein",
           "art": "gegenstand",
           "dialog": "weg-maple-cedar.faehrstein"
+        },
+        {
+          "name": "holztor",
+          "karte": "wegMapleCedar.landstrasse",
+          "art": "gegenstand",
+          "dialog": "ansehen-tueren.landstrasse_holztor"
         }
       ]
     },
@@ -2333,6 +2351,24 @@
             "karte": "lockport.aussen",
             "ausloeser": "huetteTuer"
           }
+        },
+        {
+          "name": "kammertuer",
+          "karte": "lockport.bauernhaus",
+          "art": "gegenstand",
+          "dialog": "ansehen-tueren.bauernhaus_kammertuer"
+        },
+        {
+          "name": "hintertuer",
+          "karte": "lockport.gasthaus",
+          "art": "gegenstand",
+          "dialog": "ansehen-tueren.gasthaus_hintertuer"
+        },
+        {
+          "name": "stemmtor",
+          "karte": "lockport.aussen",
+          "art": "gegenstand",
+          "dialog": "ansehen-tueren.schleuse_stemmtor"
         }
       ]
     },
@@ -2830,6 +2866,18 @@
             "karte": "ironwood.aussen",
             "ausloeser": "werkstattTuer"
           }
+        },
+        {
+          "name": "schlafzimmertuer",
+          "karte": "ironwood.wohnungBlau",
+          "art": "gegenstand",
+          "dialog": "ansehen-tueren.wohnung_blau_tuer"
+        },
+        {
+          "name": "schlafzimmertuer",
+          "karte": "ironwood.wohnungGrau",
+          "art": "gegenstand",
+          "dialog": "ansehen-tueren.wohnung_grau_tuer"
         }
       ],
       "club": {
@@ -4967,6 +5015,18 @@
             "karte": "desertSprings.aussen",
             "ausloeser": "tankstelleTuer"
           }
+        },
+        {
+          "name": "bodenluke",
+          "karte": "desertSprings.antiquariat",
+          "art": "gegenstand",
+          "dialog": "ansehen-tueren.antiquariat_luke"
+        },
+        {
+          "name": "lagertuer",
+          "karte": "desertSprings.tankstelle",
+          "art": "gegenstand",
+          "dialog": "ansehen-tueren.tankstelle_lagertuer"
         }
       ],
       "club": {
@@ -5812,6 +5872,12 @@
             "karte": "summitCity.aussen",
             "ausloeser": "ferienhuetteBTuer"
           }
+        },
+        {
+          "name": "plattformtuerHinweis",
+          "karte": "summitCity.bergstation",
+          "art": "gegenstand",
+          "dialog": "ansehen-tueren.bergstation_plattformtuer"
         }
       ],
       "club": {
@@ -6236,6 +6302,18 @@
             "karte": "crossroads.aussen",
             "ausloeser": "eisenwarenTuer"
           }
+        },
+        {
+          "name": "personaltuer",
+          "karte": "crossroads.motel",
+          "art": "gegenstand",
+          "dialog": "ansehen-tueren.motel_tuer"
+        },
+        {
+          "name": "kuechentuer",
+          "karte": "crossroads.raststaette",
+          "art": "gegenstand",
+          "dialog": "ansehen-tueren.raststaette_kuechentuer"
         }
       ]
     },

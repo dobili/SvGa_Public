@@ -1156,14 +1156,33 @@
     {
       "name": "zedernwald",
       "feld": [59, 9]
+    },
+    {
+      "name": "seiteneingang",
+      "feld": [22, 10]
     }
   ],
   "figuren": [
-    { "name": "botFelix", "feld": [42, 9] },
-    { "name": "botMoritz", "feld": [6, 37] },
-    { "name": "botLotte", "feld": [46, 39] },
-    { "name": "botFrauSchulz", "feld": [9, 14] },
-    { "name": "botMarie", "feld": [43, 5] },
+    {
+      "name": "botFelix",
+      "feld": [42, 9]
+    },
+    {
+      "name": "botMoritz",
+      "feld": [6, 37]
+    },
+    {
+      "name": "botLotte",
+      "feld": [46, 39]
+    },
+    {
+      "name": "botFrauSchulz",
+      "feld": [9, 14]
+    },
+    {
+      "name": "botMarie",
+      "feld": [43, 5]
+    },
     {
       "name": "maeSteg",
       "feld": [44, 15],

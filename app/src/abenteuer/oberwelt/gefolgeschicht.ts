@@ -12,6 +12,8 @@
  * Stege (Befund 3.12.2026): Begleiter rechnen in Standkacheln (standlage.ts), stehen und gehen auf
  * dem Standpunkt zwischen den Geländern wie der Held und nehmen auf einem Steg mit zwei Bahnen die
  * andere (gefolgebahn.ts); ihre Zeichentiefe folgt der Regel des Helden (stehtiefe.ts).
+ * Vorlauf (7.12.2026, Spieltest P7): Steht ein Begleiter auf dem geführten Weg des Helden vor ihm,
+ * geht er voraus und tritt am Ende zur Seite (vorlauf.ts).
  * Für die Oberflächentests steht die Lage am Attribut `data-gefolge` der Spielfläche
  * („juno@6,5“, mehrere mit Semikolon); im Spiel ohne Wirkung.
  * Abhängigkeiten: Phaser, figurbilder.ts, gefolgebahn.ts, standlage.ts, stehtiefe.ts,
@@ -29,12 +31,19 @@ import { folgefeld } from "./gefolgebahn";
 import type { Fuehrungszugang } from "./fuehrungsschicht";
 import { tiefeIn } from "./stehtiefe";
 import { punktAuf, type Begehbar } from "./standlage";
+import { vorlaufziel } from "./vorlauf";
+import { vorlaufVon } from "./wegregister";
+
+/** Ein Punkt in Kartenpixeln. */
+type Punkt = { readonly x: number; readonly y: number };
 
 /** Grundtempo in Kartenpixeln je Sekunde (wie der Held zu Fuß, szene.ts TEMPO). */
 const GRUNDTEMPO = 56;
 /** Ist der Begleiter weiter weg als so viele Felder (Fahrrad, Versetzen), springt er hinterher. */
 const SPRUNG_FELDER = 4;
 const MS_JE_SEKUNDE = 1000;
+/** Näher als so viele Pixel (Breite des Fußkörpers, heldkoerper.ts) geht ein Begleiter nicht an den Helden heran. */
+const NAEHE_PX = 12;
 /** Abstand unter einem Pixel gilt als angekommen. */
 const ANGEKOMMEN_PX = 0.5;
 /** Texturschlüssel des Platzhalterbogens (szene.ts lädt ihn als „figur“), Ursprung in der Mitte. */
@@ -113,10 +122,18 @@ function sichtbareFiguren(z: Gefolgezugang): string[] {
   );
 }
 
-/** Bewegt ein Glied in diesem Bild auf sein Ziel zu (Standpunkt der Kachel); Ausgabe: ob es geht. */
-function gehe(g: Glied, ziel: Kachelfeld, z: Gefolgezugang, delta: number): boolean {
+/**
+ * Bewegt ein Glied in diesem Bild auf sein Ziel zu (Standpunkt der Kachel oder, im Vorlauf, ein
+ * Punkt auf dem Weg des Helden); Ausgabe: ob es geht.
+ */
+function gehe(
+  g: Glied,
+  ziel: Kachelfeld | { readonly punkt: Punkt },
+  z: Gefolgezugang,
+  delta: number,
+): boolean {
   const kachel = z.kachel;
-  const { x: zx, y: zy } = punktAuf(standVon(z), ziel, kachel);
+  const { x: zx, y: zy } = "punkt" in ziel ? ziel.punkt : punktAuf(standVon(z), ziel, kachel);
   const dx = zx - g.sprite.x;
   const dy = zy - g.sprite.y;
   const weite = Math.hypot(dx, dy);
@@ -128,10 +145,27 @@ function gehe(g: Glied, ziel: Kachelfeld, z: Gefolgezugang, delta: number): bool
   // Je weiter hinten, desto schneller: So holt er den Helden auch auf dem Fahrrad wieder ein.
   const tempo = GRUNDTEMPO * (1 + weite / kachel);
   const schritt = Math.min(weite, (tempo * delta) / MS_JE_SEKUNDE);
-  g.sprite.setPosition(g.sprite.x + (dx / weite) * schritt, g.sprite.y + (dy / weite) * schritt);
+  const neu = { x: g.sprite.x + (dx / weite) * schritt, y: g.sprite.y + (dy / weite) * schritt };
+  if (draengt(g.sprite, neu, z.held)) return false;
+  g.sprite.setPosition(neu.x, neu.y);
   g.richtung = sektorZu(winkelVon(dx, dy), g.richtung);
   g.blick = blickZu(g.richtung, g.blick);
   return true;
+}
+
+/**
+ * Ginge der Begleiter in den Helden hinein? Näher als NAEHE_PX an seinen Punkt und dabei näher als
+ * vorher. Warum (Befund des Autors, 7.12.2026, Bus in Cedar Creek): Begleiter haben keinen Körper
+ * und laufen der Spur nach; kehrt der Held um (ein geführter Weg zurück), lief Juno in ihn hinein.
+ * Jetzt wartet sie, bis er vorbei ist; wegzugehen ist immer erlaubt.
+ */
+export function draengt(
+  sprite: { readonly x: number; readonly y: number },
+  neu: { readonly x: number; readonly y: number },
+  held: { readonly x: number; readonly y: number },
+): boolean {
+  const nachher = Math.hypot(neu.x - held.x, neu.y - held.y);
+  return nachher < NAEHE_PX && nachher < Math.hypot(sprite.x - held.x, sprite.y - held.y);
 }
 
 /** Richtung der Laufbilder: die Schräge, wenn es ihre Animation gibt, sonst der Blick. */
@@ -202,9 +236,12 @@ export function richteGefolgeEin(
   z.szene.events.on(Phaser.Scenes.Events.UPDATE, (_zeit: number, delta: number) => {
     spur.merke(fusskachel(z.held, z.kachel), laenge, z.frei); // schräg, wo frei (regeln/gefolge.ts)
     const felder = folgefelder(z, spur, glieder.length);
-    glieder.forEach((g, i) =>
-      zeige(g, gehe(g, felder[i] ?? spur.ziel(FOLGEABSTAND + i), z, delta), z),
-    );
+    const vorlauf = vorlaufVon(z.szene); // geführter Weg des Helden (vorlauf.ts)
+    glieder.forEach((g, i) => {
+      const voraus = vorlauf ? vorlaufziel(g.sprite, z.held, vorlauf) : null;
+      const ziel = voraus ? { punkt: voraus } : (felder[i] ?? spur.ziel(FOLGEABSTAND + i));
+      zeige(g, gehe(g, ziel, z, delta), z);
+    });
     const lage = glieder.map((g) => {
       const f = fusskachel(g.sprite, z.kachel);
       return `${g.name}@${f.x},${f.y}`;

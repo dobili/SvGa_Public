@@ -12,8 +12,9 @@
  * Rolle im Gesamtbild: reine Funktionen ohne Phaser für fuehrungsschicht.ts (Szene) und
  * useBuehne.ts (Dialog). Der Weg folgt den Kacheln (vier Richtungen, kürzester Weg), wie Statisten
  * und Tiere (belebungsbewegung.ts); Wände und Möbel kommen aus der Sperrkarte der Szene.
- * Abhängigkeiten: standlage.ts (nur der Typ der Abfrage mit Schritten).
+ * Abhängigkeiten: ruhigerweg.ts, standlage.ts (nur der Typ der Abfrage mit Schritten).
  */
+import { ruhigerWeg } from "./ruhigerweg";
 import type { Begehbar } from "./standlage";
 
 /** Ein Feld in Kachelkoordinaten. */
@@ -100,12 +101,11 @@ export function stellauftrag(wert: string | undefined): Stellauftrag | null {
   return { wer, feld, liegt: haltung === "liegt" };
 }
 
-/** Schlüssel eines Felds für Mengen. */
-const schluessel = (f: Feld) => `${f.x},${f.y}`;
-
 /**
- * Kürzester Weg in vier Richtungen vom Start zu einem der Ziele (Breitensuche). Ausgabe: die Felder
- * nach dem Start bis zum erreichten Ziel; [] wenn der Start schon ein Ziel ist; null ohne Weg.
+ * Kürzester Weg in vier Richtungen vom Start zu einem der Ziele, unter gleich langen der mit den
+ * wenigsten Richtungswechseln (ruhigerweg.ts, seit 7.12.2026: keine Treppen, kein Drehen auf jedem
+ * Feld). Ausgabe: die Felder nach dem Start bis zum erreichten Ziel; [] wenn der Start schon ein
+ * Ziel ist; null ohne Weg.
  * Der Start selbst darf gesperrt sein (der Held steht im Bett); die Ziele müssen frei sein.
  * Hängt an `frei` eine Schrittabfrage (standlage.ts), gilt sie zwischen Nachbarfeldern: Über ein
  * Steggeländer führt kein Weg, auch wenn Wiese und Deck beide frei sind. Vom gesperrten Start
@@ -117,36 +117,7 @@ export function wegZu(
   frei: Begehbar,
   grenze = SUCHGRENZE,
 ): Feld[] | null {
-  const zielmenge = new Set(ziele.map(schluessel));
-  if (zielmenge.has(schluessel(start))) return [];
-  const vorher = new Map<string, Feld | null>([[schluessel(start), null]]);
-  const schlange: Feld[] = [start];
-  const startGesperrt = !frei(start.x, start.y);
-  const schrittFrei = (von: Feld, nach: Feld): boolean =>
-    (startGesperrt && von === start) || (frei.schritt?.(von, nach) ?? true);
-  while (schlange.length > 0 && vorher.size < grenze) {
-    const jetzt = schlange.shift() as Feld;
-    for (const { d } of NACHBARN) {
-      const n = { x: jetzt.x + d.x, y: jetzt.y + d.y };
-      const k = schluessel(n);
-      if (vorher.has(k) || !frei(n.x, n.y) || !schrittFrei(jetzt, n)) continue;
-      vorher.set(k, jetzt);
-      if (zielmenge.has(k)) return rueckweg(vorher, n);
-      schlange.push(n);
-    }
-  }
-  return null;
-}
-
-/** Der Weg vom Ziel zurück zum Start, umgedreht und ohne den Start. */
-function rueckweg(vorher: ReadonlyMap<string, Feld | null>, ziel: Feld): Feld[] {
-  const weg: Feld[] = [];
-  let f: Feld | null = ziel;
-  while (f && vorher.get(schluessel(f)) !== null) {
-    weg.unshift(f);
-    f = vorher.get(schluessel(f)) ?? null;
-  }
-  return weg;
+  return ruhigerWeg(start, ziele, frei, grenze);
 }
 
 /**
@@ -171,4 +142,70 @@ export function blickZu(von: Feld, zu: Feld): Blick | null {
   if (dx === 0 && dy === 0) return null;
   if (Math.abs(dx) >= Math.abs(dy)) return dx > 0 ? "rechts" : "links";
   return dy > 0 ? "unten" : "oben";
+}
+
+/** So viele Schritte weit geht der Held höchstens zur Seite. */
+const AUSWEICHEN_SCHRITTE = 5;
+
+/**
+ * Wohin der Held zur Seite geht, damit eine Figur an ihm vorbeikommt („Held macht Platz“, Befund
+ * des Autors 7.12.2026, Spieltest P7: Im Clubraum kam Hale nicht aus der Ecke am Plakat, weil der
+ * Held davor stand, und blieb stehen). Eingaben: Feld des Helden, Startfeld der Figur,
+ * `freiMitHeld(h)`: begehbar für die Figur, wenn der Held auf `h` steht (null: nirgends; gilt auch
+ * für den Helden selbst), `zieleBei(h, frei)`: ihre Zielfelder, wenn der Held auf `h` steht.
+ * Ausgabe: der kürzeste Weg des Helden (höchstens AUSWEICHEN_SCHRITTE Felder, nicht über das Feld
+ * der Figur) zu einem Feld, von dem aus die Figur ihr Ziel erreicht; sonst null.
+ */
+export function ausweichweg(
+  held: Feld,
+  start: Feld,
+  freiMitHeld: (h: Feld | null) => Begehbar,
+  zieleBei: (h: Feld, frei: Begehbar) => readonly Feld[],
+): Feld[] | null {
+  const ohneHeld = freiMitHeld(null);
+  const frei = (x: number, y: number) => !(x === start.x && y === start.y) && ohneHeld(x, y);
+  const begehbar: Begehbar = ohneHeld.schritt
+    ? Object.assign(frei, { schritt: ohneHeld.schritt })
+    : frei;
+  const vorher = new Map<string, Feld[]>([[`${held.x},${held.y}`, []]]);
+  let rand: Feld[] = [held];
+  for (let schritt = 0; schritt < AUSWEICHEN_SCHRITTE; schritt++) {
+    const neu: Feld[] = [];
+    for (const f of rand) {
+      for (const { d } of NACHBARN) {
+        const n = { x: f.x + d.x, y: f.y + d.y };
+        const k = `${n.x},${n.y}`;
+        if (vorher.has(k) || !begehbar(n.x, n.y) || !(begehbar.schritt?.(f, n) ?? true)) continue;
+        const weg = [...(vorher.get(`${f.x},${f.y}`) ?? []), n];
+        vorher.set(k, weg);
+        const mitHeld = freiMitHeld(n);
+        if (wegZu(start, zieleBei(n, mitHeld), mitHeld)) return weg;
+        neu.push(n);
+      }
+    }
+    rand = neu;
+  }
+  return null;
+}
+
+/**
+ * Freie Felder im Abstand zwei (Manhattan) um eine Figur: wohin sich jemand stellt, wenn neben ihr
+ * kein Feld mehr frei oder erreichbar ist („stellt sich dazu“; Befund 7.12.2026, Spieltest P7: Im
+ * Musikhaus kommen vier Musiker zum Helden, neben ihm sind nur drei Felder frei, Henri blieb in der
+ * Tür stehen). Reihenfolge: gerade Richtungen zuerst, dann die schrägen Nachbarn.
+ */
+export function zweiterRing(ziel: Feld, frei: (x: number, y: number) => boolean): Feld[] {
+  const versatz = [
+    [2, 0],
+    [-2, 0],
+    [0, 2],
+    [0, -2],
+    [1, 1],
+    [-1, 1],
+    [1, -1],
+    [-1, -1],
+  ] as const;
+  return versatz
+    .map(([dx, dy]) => ({ x: ziel.x + dx, y: ziel.y + dy }))
+    .filter((f) => frei(f.x, f.y));
 }

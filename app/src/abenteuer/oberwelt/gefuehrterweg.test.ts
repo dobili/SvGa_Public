@@ -4,7 +4,15 @@
  */
 import { describe, expect, it } from "vitest";
 import { tagsAus } from "../dialog/geschichte";
-import { blickZu, endfelder, stellauftrag, wegauftraege, wegZu } from "./gefuehrterweg";
+import {
+  ausweichweg,
+  blickZu,
+  endfelder,
+  stellauftrag,
+  wegauftraege,
+  wegZu,
+  zweiterRing,
+} from "./gefuehrterweg";
 
 /** Ein 6 × 5 Raum mit einer Wand bei x = 2 (y 0 bis 3), unten offen. */
 const frei = (x: number, y: number) => x >= 0 && y >= 0 && x < 6 && y < 5 && !(x === 2 && y < 4);
@@ -79,5 +87,31 @@ describe("Weg", () => {
     expect(blickZu({ x: 3, y: 2 }, { x: 3, y: 1 })).toBe("oben");
     expect(blickZu({ x: 4, y: 1 }, { x: 3, y: 1 })).toBe("links");
     expect(blickZu({ x: 3, y: 1 }, { x: 3, y: 1 })).toBeNull();
+  });
+});
+
+describe("Platz machen und dazustellen (Spieltest P7, 7.12.2026)", () => {
+  it("der Held tritt aus dem Gang, damit eine Figur aus der Nische kommt", () => {
+    // Nische (0, 0) über einem Gang (0, 1)..(0, 3), seitlich eine Ausbuchtung (1, 2), dann frei
+    // nach rechts in Reihe 3.
+    const raum = (x: number, y: number) =>
+      (x === 0 && y >= 0 && y <= 3) || (y === 3 && x >= 0 && x < 4) || (x === 1 && y === 2);
+    const freiMit = (h: { x: number; y: number } | null) => (x: number, y: number) =>
+      raum(x, y) && !(h && h.x === x && h.y === y);
+    const ziel = [{ x: 3, y: 3 }];
+    const weg = ausweichweg({ x: 0, y: 1 }, { x: 0, y: 0 }, freiMit, () => ziel);
+    // Er geht in die Ausbuchtung (im Gang stünde er weiter im Weg), nicht über die Nische.
+    expect(weg).toEqual([
+      { x: 0, y: 2 },
+      { x: 1, y: 2 },
+    ]);
+    const platz = { x: 1, y: 2 };
+    expect(wegZu({ x: 0, y: 0 }, ziel, freiMit(platz))).not.toBeNull();
+  });
+
+  it("stellt sich in den zweiten Ring, wenn neben dem Ziel alles besetzt ist", () => {
+    const ring = zweiterRing({ x: 5, y: 5 }, (x, y) => !(Math.abs(x - 5) + Math.abs(y - 5) <= 1));
+    expect(ring).toHaveLength(8);
+    expect(ring[0]).toEqual({ x: 7, y: 5 });
   });
 });

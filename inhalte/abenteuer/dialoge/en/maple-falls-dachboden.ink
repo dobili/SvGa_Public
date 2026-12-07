@@ -420,7 +420,8 @@ One piece is standing differently than it was last night. Next to it lies a note
 
 // Anwesenheit (25.11.2026): Lily sprach hier, stand aber nicht im Bild. Jetzt steht sie oben an der
 // Treppe des Dachbodens (mapleFalls.lilyDachboden), bis der Epilog gesehen ist, und geht zum
-// Schaukelstuhl, wenn sie sich setzt.
+// Schaukelstuhl, wenn sie sich setzt. Gehweg (gehweg.karten.test.ts, 7.12.2026): Der Stuhl steht in
+// einer Nische zwischen Truhe und Karton, die keine Figur betreten kann; sie geht bis 10,7 neben ihn.
 === epilog_lily ===
 One afternoon in October, someone is standing on the stairs. You hear the ninth step. #sprecher:erzaehler #klang:stufe
 {ausgangCapitalArenaFinale == "sieg":Mom says you won.|Mom says you were at the championship.} My cousin says girls can't really play. Only the knight. #sprecher:lily #stimmung:laechelt
@@ -429,7 +430,7 @@ One afternoon in October, someone is standing on the stairs. You hear the ninth 
 You clear away the final position, piece by piece, carefully, and lay them in the violin case. Then you set up all thirty-two. #sprecher:erzaehler
 The white king is heavy, weighted with lead underneath, and the cross on its crown is a little crooked. #sprecher:erzaehler
 * [“Sit down. You have White.”]
-- Lily climbs into the rocking chair. It creaks. #sprecher:erzaehler #gehe:lilyDachboden>10,8
+- Lily climbs into the rocking chair. It creaks. #sprecher:erzaehler #gehe:lilyDachboden>10,7
 She looks at thirty-two things, none of which mean anything to her. #sprecher:erzaehler #gehe:held>lilyDachboden
 And now? #sprecher:lily #stimmung:nachdenklich
 Light falls through the round window. The dust hangs in the air like something that has decided not to fall. #sprecher:erzaehler

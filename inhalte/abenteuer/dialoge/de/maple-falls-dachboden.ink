@@ -420,7 +420,8 @@ Eine Figur steht anders als am Abend. Daneben liegt ein Zettel in alter, schräg
 
 // Anwesenheit (25.11.2026): Lily sprach hier, stand aber nicht im Bild. Jetzt steht sie oben an der
 // Treppe des Dachbodens (mapleFalls.lilyDachboden), bis der Epilog gesehen ist, und geht zum
-// Schaukelstuhl, wenn sie sich setzt.
+// Schaukelstuhl, wenn sie sich setzt. Gehweg (gehweg.karten.test.ts, 7.12.2026): Der Stuhl steht in
+// einer Nische zwischen Truhe und Karton, die keine Figur betreten kann; sie geht bis 10,7 neben ihn.
 === epilog_lily ===
 An einem Nachmittag im Oktober steht jemand auf der Treppe. Du hörst die neunte Stufe. #sprecher:erzaehler #klang:stufe
 {ausgangCapitalArenaFinale == "sieg":Mama sagt, du hast gewonnen.|Mama sagt, du warst bei der Meisterschaft.} Mein Cousin sagt, Mädchen können nicht richtig spielen. Nur den Springer. #sprecher:lily #stimmung:laechelt
@@ -429,7 +430,7 @@ An einem Nachmittag im Oktober steht jemand auf der Treppe. Du hörst die neunte
 Du räumst die Schlussstellung ab, Figur für Figur, vorsichtig, und legst sie in den Geigenkasten. Dann stellst du alle zweiunddreißig auf. #sprecher:erzaehler
 Der weiße König ist schwer, unten mit Blei ausgegossen, und das Kreuz auf seiner Krone ist ein bisschen schief. #sprecher:erzaehler
 * [„Setz dich. Du hast Weiß.“]
-- Lily klettert auf den Schaukelstuhl. Er knarrt. #sprecher:erzaehler #gehe:lilyDachboden>10,8
+- Lily klettert auf den Schaukelstuhl. Er knarrt. #sprecher:erzaehler #gehe:lilyDachboden>10,7
 Sie sieht auf zweiunddreißig Dinge, von denen ihr keines etwas sagt. #sprecher:erzaehler #gehe:held>lilyDachboden
 Und jetzt? #sprecher:lily #stimmung:nachdenklich
 Durch das runde Fenster fällt das Licht. Der Staub hängt in der Luft wie etwas, das sich entschieden hat, nicht zu fallen. #sprecher:erzaehler

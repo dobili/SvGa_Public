@@ -96,6 +96,9 @@ export async function starteProbe(name: string): Promise<Probe> {
   kontext.setDefaultTimeout(GRIFF_MS);
   const seite = await kontext.newPage();
   const uhr = STUNDE ? { spieluhr: ZWEITER_TAG + Number(STUNDE) * MINUTEN_JE_STUNDE } : {};
+  // Gehwegprobe (Spieltest P7): Messhaken der Szene einschalten (oberwelt/gehwegmessung.ts).
+  if (process.env.GEHWEG_MESSUNG === "1")
+    await seite.addInitScript("window.__gehwegMessung = true;");
   await starteMitStand(seite, { ...stand, ...uhr });
   await schliesseHinweise(seite);
   const lauf: Lauf = {

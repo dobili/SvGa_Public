@@ -17,3 +17,5 @@ package-lock.json
 training/
 # Zusatzpaket des Schach-Abenteuers (erzeugt von skripte/baue-abenteuerpaket.mjs)
 public/abenteuer/
+# Erzeugt von pipeline/abenteuer/gehweg.py (ein Moment je Zeile)
+src/abenteuer/oberwelt/gehmomente.json

@@ -571,7 +571,6 @@
     }
   ],
   "figuren": [
-    { "name": "botOle", "feld": [41, 31] },
     {
       "name": "ezra",
       "feld": [24, 16],

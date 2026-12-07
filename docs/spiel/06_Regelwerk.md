@@ -37,11 +37,18 @@ Ergebnis ist ein `Gerechnetestaerke` (zielElo = Z, stufenJePhase, haeufigkeit = 
 ### R2 Aktuelle Wertung A
 
 - A ist die **Abenteuerwertung** im Spielstand, nicht direkt die Wertung der App. Grund: Story-Partien zählen nicht für die Elo-Wertung der App (Entscheidung A2). Ein Kind, das nur das Abenteuer spielt, hätte sonst eine Wertung, die nie steigt, und die Straßengegner würden nie stärker.
-- Start: A = Wertung der App (klassische Zeitklasse, `Appdienste`), wenn vorhanden; sonst **600** (`A_START`). Offen: Die Schätzung aus den Zügen (`Partieergebnis.geschaetzteStaerke`) liefert die App noch nicht; sobald sie da ist, ersetzt die erste Schätzung den Startwert 600.
+- Start: A = Wertung der App (klassische Zeitklasse, `Appdienste`), wenn vorhanden; sonst **600** (`A_START`) oder der Wert der Selbsteinschätzung im ersten Gespräch mit Ambrose (R2a). Offen: Die Schätzung aus den Zügen (`Partieergebnis.geschaetzteStaerke`) liefert die App noch nicht; sobald sie da ist, ersetzt die erste Schätzung den Startwert 600.
 - Nach jeder gewerteten Partie der App: A += Änderung der App-Wertung seit dem letzten Lesen (`mitAppWertung`, beim Aufbau der Oberwelt). Liest das Spiel zum ersten Mal eine App-Wertung und hat noch keine Story-Partie für A gezählt, übernimmt A sie ganz (ersetzt den Startwert).
 - Nach jeder Story-Partie, die R38 als „zählt für A“ einstuft: A += K · (S − W), mit S = 1 / 0,5 / 0 für Sieg / Remis / Niederlage, W = 1 / (1 + 10^((Z − A) / 400)), K = 32 in den ersten 10 solchen Partien, danach 20 (wie `spiel/wertung.ts`). Z ist die Zielstärke **vor** dem Zustandsfaktor.
 - A ist nie kleiner als 100 (`A_MIN`).
 - Umsetzung (Schritt 8h, `regeln/wertung.ts`): Felder im Spielstand `wertung` (A), `appWertungZuletzt` (zuletzt gelesene App-Wertung, null ohne), `wertungPartien` (für A gezählte Story-Partien, steuert K) und `laufendeWertung` (Zielstärke Z vor dem Zustandsfaktor, ob die Partie nach R38 zählt, sichtbarer Zustand; beim Start gesetzt, beim Rückweg gelesen). Straße, Clubmitglieder und Aufgabenrunden rechnen mit A; das Tagebuch zeigt A als „Deine Spielstärke im Abenteuer“.
+
+### R2a Selbsteinschätzung im ersten Gespräch (Wunsch des Autors, 7.12.2026)
+
+- Beim ersten Gespräch auf dem Dachboden (`maple-falls-dachboden.ink`, Knoten `ambrose_fragt`) stellt Ambrose drei Fragen: Regeln („Wie die Figuren ziehen, ja.“ / „Alle, auch en passant.“ / „Alle. Und ich schreibe meine Partien auf.“), Gegner („Fast nie gegen jemanden.“ / „Oft. Mit Freunden oder im Internet.“ / „Im Verein. Auch auf Turnieren.“) und Matt mit König und Turm („Nein.“ / „Ich glaube schon.“ / „Sicher. Das ist Handwerk.“). Jede Antwort gibt 0, 1 oder 2 Punkte, Anfänger zuerst.
+- Summe → Startwert von A und E: 0 bis 1 → 600 (wie bisher), 2 → 800, 3 → 1000, 4 → 1200, 5 → 1400, 6 → 1600 (`STAERKE_JE_PUNKTE`, `regeln/selbsteinschaetzung.ts`). Ink ruft `schaetzeStaerke(punkte)` vor `beginnePartie`, damit schon die erste Partie gegen Ambrose passt; die Punkte stehen auch in der Dialogvariable `selbsteinschaetzung` (−1, solange nicht gefragt).
+- Vorrang: Eine übernommene App-Wertung (`appWertungZuletzt` gesetzt) und eine schon für A gezählte Partie gehen vor; dann ändert die Einschätzung nichts. Eine später erstmals gelesene App-Wertung ersetzt die Einschätzung (R2). Die Eingangsphase (R3, K = 32) korrigiert eine falsche Einschätzung.
+- Im Neuen Spiel+ fragt Ambrose nicht. Wer immer die erste Antwort nimmt (Simulation, eiliger Spieler), bleibt bei 600. Die erste ehrliche Antwort („Wie die Figuren ziehen, ja.“) gibt wie früher „Ich kann kaum Schach.“ `ambroseVertrauen` + 1.
 
 ### R3 Eingangswertung E
 

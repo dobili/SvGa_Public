@@ -229,7 +229,6 @@
     }
   ],
   "figuren": [
-    { "name": "botLuca", "feld": [4, 10] },
     {
       "name": "harlan",
       "feld": [12, 7]

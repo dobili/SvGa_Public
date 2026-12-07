@@ -115,9 +115,9 @@ Ich habe einen neuen Plan. Willst du sehen, ob er hält? #sprecher:botDennis #st
 - einschaetzung == "leicht":
     {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Heute wärst du ein Ruderboot neben einem Raddampfer. Lernen kann man trotzdem dabei.|Das wird eine Lehrstunde, keine Partie. Auch Lehrstunden haben ihren Wert.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -178,7 +178,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 Im Pegelhaus trägt eine Frau Zahlen in ein dickes Heft ein, ohne aufzusehen. #sprecher:erzaehler
 Mara. Ich messe hier den Fluss. Jeden Tag, Strich für Strich. #sprecher:botMara #stimmung:nachdenklich
 Am Brett sichere ich erst alles ab. Danach überlege ich, was ich eigentlich will. #sprecher:botMara #stimmung:laechelt
-Mein kleiner Bruder Erik fährt vorn an der Brücke Rad, als gäbe es kein Geländer. Einer von uns muss ja vorsichtig sein. #sprecher:botMara #stimmung:laechelt
+Mein kleiner Bruder Erik radelt gerade den Fluss hinauf bis nach Cedar Creek, als gäbe es keine Bremsen. Einer von uns muss ja vorsichtig sein. #sprecher:botMara #stimmung:laechelt
 -> bot_mara_rat ->
 -> bot_mara_angebot
 
@@ -201,9 +201,9 @@ Der Fluss steht ruhig. Ich auch. Eine Partie? #sprecher:botMara #stimmung:laeche
 - einschaetzung == "leicht":
     {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Heute wärst du ein Ruderboot neben einem Raddampfer. Lernen kann man trotzdem dabei.|Das wird eine Lehrstunde, keine Partie. Auch Lehrstunden haben ihren Wert.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -262,7 +262,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 === bot_erik_erst ===
 ~ getroffenBotErik = true
 Ein Mann mit Fahrradhelm tritt ungeduldig von einem Fuß auf den anderen. #sprecher:erzaehler
-Erik! Schnell, schnell. Ich fahre hier jeden Tag zur Brücke und zurück. #sprecher:botErik #stimmung:lacht
+Erik! Schnell, schnell. Ich bin auf Radtour den Fluss hinauf und mache hier nur kurz Rast. #sprecher:botErik #stimmung:lacht
 Am Brett genauso: ziehen, angreifen, auf deinen König zu. Deine Drohungen sehe ich dabei oft nicht. #sprecher:botErik #stimmung:laechelt
 Meine große Schwester Mara misst im Pegelhaus von Riverton den Fluss. Sie sagt, ich soll bremsen. Ich bremse nie. #sprecher:botErik #stimmung:lacht
 -> bot_erik_rat ->
@@ -287,9 +287,9 @@ Na? Noch eine schnelle Runde? #sprecher:botErik #stimmung:laechelt
 - einschaetzung == "leicht":
     {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Heute wärst du ein Ruderboot neben einem Raddampfer. Lernen kann man trotzdem dabei.|Das wird eine Lehrstunde, keine Partie. Auch Lehrstunden haben ihren Wert.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -388,9 +388,9 @@ Na, Landratte? Wieder ein Endspiel? #sprecher:botOpaHeinz #stimmung:laechelt
 - einschaetzung == "leicht":
     {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Heute wärst du ein Ruderboot neben einem Raddampfer. Lernen kann man trotzdem dabei.|Das wird eine Lehrstunde, keine Partie. Auch Lehrstunden haben ihren Wert.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -474,9 +474,9 @@ Ich habe neue Fallen ausgepackt. Willst du sie testen? #sprecher:botLeyla #stimm
 - einschaetzung == "leicht":
     {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Heute wärst du ein Ruderboot neben einem Raddampfer. Lernen kann man trotzdem dabei.|Das wird eine Lehrstunde, keine Partie. Auch Lehrstunden haben ihren Wert.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -560,9 +560,9 @@ Heute liegt eine schöne Kombination in der Luft. Spielst du mit? #sprecher:botS
 - einschaetzung == "leicht":
     {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Heute wärst du ein Ruderboot neben einem Raddampfer. Lernen kann man trotzdem dabei.|Das wird eine Lehrstunde, keine Partie. Auch Lehrstunden haben ihren Wert.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -621,7 +621,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 === bot_luca_erst ===
 ~ getroffenBotLuca = true
 Ein junger Mann blättert in einem dicken Eröffnungsbuch und folgt den Zügen mit dem Finger. #sprecher:erzaehler
-Luca. Ich warte hier nicht auf einen Zug. Hier ist es nur still genug zum Lernen. #sprecher:botLuca #stimmung:laechelt
+Luca. Ich studiere in der Stadt und verbringe die Ferien bei meiner Tante. Hier draußen ist es still genug zum Lernen. #sprecher:botLuca #stimmung:laechelt
 Ich habe viele Eröffnungen studiert und weiß früh, was ich will. #sprecher:botLuca #stimmung:laechelt
 Nur je länger die Partie dauert, desto weniger davon steht in meinen Heften. Dann verliere ich manchmal den Faden. #sprecher:botLuca #stimmung:nachdenklich
 -> bot_luca_rat ->
@@ -646,9 +646,9 @@ Ich habe eine neue Eröffnung gelernt. Darf ich sie zeigen? #sprecher:botLuca #s
 - einschaetzung == "leicht":
     {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Heute wärst du ein Ruderboot neben einem Raddampfer. Lernen kann man trotzdem dabei.|Das wird eine Lehrstunde, keine Partie. Auch Lehrstunden haben ihren Wert.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -732,9 +732,9 @@ Die Kühe sind versorgt. Zeit für eine Partie? #sprecher:botHolger #stimmung:la
 - einschaetzung == "leicht":
     {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Heute wärst du ein Ruderboot neben einem Raddampfer. Lernen kann man trotzdem dabei.|Das wird eine Lehrstunde, keine Partie. Auch Lehrstunden haben ihren Wert.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~Ehrlich gesagt: Das ist heute zu hoch für dich. Komm wieder, wenn du gewachsen bist.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Ein andermal.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein

@@ -310,6 +310,12 @@
           "name": "figur.botHerrWolff.name",
           "sprite": "figuren/bot-herr-wolff.png",
           "dialog": "herausforderer-2.bot_herr_wolff"
+        },
+        {
+          "kennung": "mapleFalls.botLuca",
+          "name": "figur.botLuca.name",
+          "sprite": "figuren/bot-luca.png",
+          "dialog": "herausforderer-4.bot_luca"
         }
       ],
       "ausloeser": [
@@ -836,6 +842,12 @@
           "name": "figur.botFelix.name",
           "sprite": "figuren/bot-felix.png",
           "dialog": "herausforderer-2.bot_felix"
+        },
+        {
+          "kennung": "cedarCreek.botErik",
+          "name": "figur.botErik.name",
+          "sprite": "figuren/bot-erik.png",
+          "dialog": "herausforderer-4.bot_erik"
         }
       ],
       "ausloeser": [
@@ -1694,10 +1706,10 @@
           "dialog": "herausforderer-4.bot_simon"
         },
         {
-          "kennung": "riverton.botLuca",
-          "name": "figur.botLuca.name",
-          "sprite": "figuren/bot-luca.png",
-          "dialog": "herausforderer-4.bot_luca"
+          "kennung": "riverton.botJohanna",
+          "name": "figur.botJohanna.name",
+          "sprite": "figuren/bot-johanna.png",
+          "dialog": "herausforderer-5.bot_johanna"
         }
       ],
       "ausloeser": [
@@ -1981,12 +1993,6 @@
           "dialog": "herausforderer-3.bot_yusuf"
         },
         {
-          "kennung": "wegRivertonIronwood.botErik",
-          "name": "figur.botErik.name",
-          "sprite": "figuren/bot-erik.png",
-          "dialog": "herausforderer-4.bot_erik"
-        },
-        {
           "kennung": "wegRivertonIronwood.botHolger",
           "name": "figur.botHolger.name",
           "sprite": "figuren/bot-holger.png",
@@ -2196,6 +2202,12 @@
           "name": "figur.botOpaHeinz.name",
           "sprite": "figuren/bot-opa-heinz.png",
           "dialog": "herausforderer-4.bot_opa_heinz"
+        },
+        {
+          "kennung": "lockport.botSamira",
+          "name": "figur.botSamira.name",
+          "sprite": "figuren/bot-samira.png",
+          "dialog": "herausforderer-6.bot_samira"
         }
       ],
       "ausloeser": [
@@ -2622,12 +2634,6 @@
           "dialog": "herausforderer-5.bot_nele"
         },
         {
-          "kennung": "ironwood.botJohanna",
-          "name": "figur.botJohanna.name",
-          "sprite": "figuren/bot-johanna.png",
-          "dialog": "herausforderer-5.bot_johanna"
-        },
-        {
           "kennung": "ironwood.botFrauDemir",
           "name": "figur.botFrauDemir.name",
           "sprite": "figuren/bot-frau-demir.png",
@@ -2638,6 +2644,12 @@
           "name": "figur.botJana.name",
           "sprite": "figuren/bot-jana.png",
           "dialog": "herausforderer-5.bot_jana"
+        },
+        {
+          "kennung": "ironwood.botElias",
+          "name": "figur.botElias.name",
+          "sprite": "figuren/bot-elias.png",
+          "dialog": "herausforderer-7.bot_elias"
         }
       ],
       "ausloeser": [
@@ -3669,12 +3681,6 @@
           "dialog": "herausforderer-6.bot_miriam"
         },
         {
-          "kennung": "siliconBay.botSamira",
-          "name": "figur.botSamira.name",
-          "sprite": "figuren/bot-samira.png",
-          "dialog": "herausforderer-6.bot_samira"
-        },
-        {
           "kennung": "siliconBay.botHerrHartmann",
           "name": "figur.botHerrHartmann.name",
           "sprite": "figuren/bot-herr-hartmann.png",
@@ -3685,6 +3691,12 @@
           "name": "figur.botDavid.name",
           "sprite": "figuren/bot-david.png",
           "dialog": "herausforderer-6.bot_david"
+        },
+        {
+          "kennung": "siliconBay.botWgmTanaka",
+          "name": "figur.botWgmTanaka.name",
+          "sprite": "figuren/bot-wgm-tanaka.png",
+          "dialog": "herausforderer-8.bot_wgm_tanaka"
         }
       ],
       "ausloeser": [
@@ -4395,16 +4407,16 @@
           "dialog": "herausforderer-7.bot_herr_kuehn"
         },
         {
-          "kennung": "portDelacroix.botElias",
-          "name": "figur.botElias.name",
-          "sprite": "figuren/bot-elias.png",
-          "dialog": "herausforderer-7.bot_elias"
-        },
-        {
           "kennung": "portDelacroix.botFiona",
           "name": "figur.botFiona.name",
           "sprite": "figuren/bot-fiona.png",
           "dialog": "herausforderer-7.bot_fiona"
+        },
+        {
+          "kennung": "portDelacroix.botOle",
+          "name": "figur.botOle.name",
+          "sprite": "figuren/bot-ole.png",
+          "dialog": "herausforderer-9.bot_ole"
         }
       ],
       "ausloeser": [
@@ -4927,6 +4939,12 @@
           "name": "figur.botJuna.name",
           "sprite": "figuren/bot-juna.png",
           "dialog": "herausforderer-7.bot_juna"
+        },
+        {
+          "kennung": "desertSprings.botMelek",
+          "name": "figur.botMelek.name",
+          "sprite": "figuren/bot-melek.png",
+          "dialog": "herausforderer-9.bot_melek"
         }
       ],
       "ausloeser": [
@@ -5357,12 +5375,6 @@
           "name": "figur.botTrainerMaier.name",
           "sprite": "figuren/bot-trainer-maier.png",
           "dialog": "herausforderer-8.bot_trainer_maier"
-        },
-        {
-          "kennung": "hochebene.botWgmTanaka",
-          "name": "figur.botWgmTanaka.name",
-          "sprite": "figuren/bot-wgm-tanaka.png",
-          "dialog": "herausforderer-8.bot_wgm_tanaka"
         }
       ],
       "ausloeser": [
@@ -5646,6 +5658,12 @@
           "sprite": "figuren/turnierleiterin.png",
           "dialog": "saisonturniere.schneeturnier",
           "wenn": "saison == \"winter\""
+        },
+        {
+          "kennung": "summitCity.botOpaWalter",
+          "name": "figur.botOpaWalter.name",
+          "sprite": "figuren/bot-opa-walter.png",
+          "dialog": "herausforderer-10.bot_opa_walter"
         }
       ],
       "ausloeser": [
@@ -6600,12 +6618,6 @@
           "dialog": "pinewood-camp-aussen.tamsin"
         },
         {
-          "kennung": "pinewoodCamp.botOle",
-          "name": "figur.botOle.name",
-          "sprite": "figuren/bot-ole.png",
-          "dialog": "herausforderer-9.bot_ole"
-        },
-        {
           "kennung": "pinewoodCamp.turnierleiterin",
           "name": "figur.turnierleiterin.name",
           "sprite": "figuren/turnierleiterin.png",
@@ -6706,12 +6718,6 @@
           "name": "figur.juniper.name",
           "sprite": "figuren/juniper.png",
           "dialog": "weg-pinewood-ghost.juniper"
-        },
-        {
-          "kennung": "wegPinewoodGhost.botMelek",
-          "name": "figur.botMelek.name",
-          "sprite": "figuren/bot-melek.png",
-          "dialog": "herausforderer-9.bot_melek"
         }
       ],
       "ausloeser": [
@@ -7689,12 +7695,6 @@
           "name": "figur.botImKraft.name",
           "sprite": "figuren/bot-im-kraft.png",
           "dialog": "herausforderer-10.bot_im_kraft"
-        },
-        {
-          "kennung": "capitalArena.botOpaWalter",
-          "name": "figur.botOpaWalter.name",
-          "sprite": "figuren/bot-opa-walter.png",
-          "dialog": "herausforderer-10.bot_opa_walter"
         },
         {
           "kennung": "capitalArena.botWimOkafor",

@@ -1554,6 +1554,7 @@
     }
   ],
   "figuren": [
+    { "name": "botJohanna", "feld": [52, 33] },
     {
       "name": "botElla",
       "feld": [20, 11]

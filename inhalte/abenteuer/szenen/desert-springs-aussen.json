@@ -814,6 +814,7 @@
     }
   ],
   "figuren": [
+    { "name": "botMelek", "feld": [40, 21] },
     { "name": "botFrauSommer", "feld": [41, 31] },
     {
       "name": "buck",

@@ -53,9 +53,13 @@ wie in der App. Kein Zustand (abgelenkt, überheblich), kein Aufschlag im zweite
 Ziel-Elo der Abenteuerwertung ist die gemessene Zahl des Bots (`botstaerke-daten.ts`,
 Schnellschach), damit Siege gegen starke Bots die Wertung wirklich heben.
 
-**Partie.** Aus der Grundstellung, Farbe zufällig, Bedenkzeit nach Wahl (`zeit: "wahl"`), ohne
-Hilfskarten (`kartenErlaubt: false`): Die Herausforderung ist ein ehrlicher Vergleich wie in der
-App. Sie zählt wie andere Partien aus der Grundstellung für App und Abenteuerwertung.
+**Partie.** Aus der Grundstellung, Farbe zufällig, Bedenkzeit nach Wahl (`zeit: "wahl"`). Seit
+dem 7.12.2026 mit Karten (`kartenErlaubt: true`, Abschnitt 9): Eine Partie ohne Karte zählt wie
+andere Partien aus der Grundstellung für die App (Tagesprotokoll, Rekorde, Ziele über
+`zaehltFuerApp`) und für die Abenteuerwertung A. Eine eingesetzte Karte (auch eine leichte; freie
+Karten der Begegnung nicht) macht sie ungewertet wie eingeschaltete Werkzeuge in der App: A bleibt
+stehen (`herausforderungGewertet` in `regeln/herausforderer.ts`, Rückweg `regeln/rueckweg.ts`).
+Die Elo-Wertung der App berührt eine Abenteuerpartie ohnehin nie (`gewertet: false`, A2).
 
 **Rückkampf.** Immer, so oft man will („Noch eine.“). Nach dem Spiel öffnet die App denselben
 Knoten wieder; `spieltBot<Name>` sagt dem Dialog, dass das Ergebnis noch nicht besprochen ist.
@@ -186,7 +190,9 @@ Wellen gebaut: 37 neue Innenräume, Übersicht in Abschnitt 7.
 ## 6. Zuordnung aller 84 Bots
 
 Zahl: gemessene Stärke der App (Schnellschach). Welle 1 ist gebaut, Welle 2 bis 8 sind die Gruppen
-4 bis 10, Welle 9 die Spaß-Bots. Felder nur für gebaute Bots.
+4 bis 10, Welle 9 die Spaß-Bots. Felder nur für gebaute Bots. Stand der ersten Zuordnung: Neun Bots
+stehen seit dem 7.12.2026 als Brocken woanders (Abschnitt 9); maßgeblich ist
+`herausforderer.json`.
 
 | Gruppe | Bot              | Zahl | Welle | Karte                             | Wo genau                                                     | Tageszeit  | Grund aus der Persönlichkeit                                                                                                                                           |
 | ------ | ---------------- | ---- | ----- | --------------------------------- | ------------------------------------------------------------ | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -321,3 +327,40 @@ dann die Dauertests wie in Welle 1.
   die Kasse der Tankstelle ist. (3) Plattenregal `sb9Plattenregal` (`plattenregal.png`, sichtbar
   26 × 37 auf 32 × 48, so hoch wie die Bücherregale daneben plus eine Reihe Hüllen) ersetzt im
   Plattenladen die zwei Notenregale an der Nordwand; das Notenregal in der Westecke bleibt.
+
+## 9. Brocken: ein stärkerer Bot je Ort (7.12.2026)
+
+Wunsch des Autors (7.12.2026): Bisher stiegen die Bots von Ort zu Ort an. In jedem Ort soll auch
+einer stehen, den man auf dem Niveau des Orts nicht so leicht schlägt: Man verliert, setzt viele
+Karten ein oder kommt später wieder. Umsetzung: je Hauptort ein Brocken, etwa 400 bis 800 Elo über
+dem Niveau des Orts (Median der übrigen Bots dort), in Maple Falls unter 1000. Gewählt wurden Bots,
+die draußen stehen und deren Geschichte reisen kann (Radfahrer, Skaterin, Malerin, Trompeter,
+Kletterin, Kanuverleiher, Motorradfahrerin, Kurgast); die eigens gebauten Innenräume bleiben bei
+ihren Bots. Frei gewordene Plätze übernimmt ein anderer Brocken (Werkhof Ironwood, Altstadt Silicon
+Bay, Kai Port Delacroix). Kennzeichen in der Zuordnung: `brocken: true`.
+
+| Ort            | Bot        | Elo  | Ortsniveau (Median) | vorher                         | Grund im Dialog                                                            |
+| -------------- | ---------- | ---- | ------------------- | ------------------------------ | -------------------------------------------------------------------------- |
+| Maple Falls    | Luca       | 945  | 350                 | Bahnhofshalle Riverton         | Student, Ferien bei seiner Tante, liest vor dem Diner                      |
+| Cedar Creek    | Erik       | 886  | 340                 | Treidelpfad vor der Brücke     | Radtour flussaufwärts, Rast unter der Zeder; Schwester Mara erzählt es     |
+| Riverton       | Johanna    | 1190 | 600                 | Werkhof Ironwood               | übers Wochenende aus Ironwood, glatter Platz am Lagerhaus; Jana erzählt es |
+| Lockport       | Samira     | 1457 | 710                 | Altstadt Silicon Bay           | malt diese Woche die Schleuse; Bruder David erzählt es                     |
+| Ironwood       | Elias      | 1729 | 1150                | Kai Port Delacroix             | Gastspiel bei der Werkskapelle, übt draußen                                |
+| Silicon Bay    | WGM Tanaka | 2155 | 1390                | Felstürme der Hochebene        | Klettern an der Küste, Ruhetag in der Altstadt                             |
+| Port Delacroix | Ole        | 2282 | 1560                | Strand Pinewood Camp           | außerhalb der Saison Kanutouren durch die Kanäle                           |
+| Desert Springs | Melek      | 2294 | 1730                | Staubstraße                    | große Tour, Rast bis der Motor abgekühlt ist                               |
+| Summit City    | Opa Walter | 2496 | 1945                | Park der Innenstadt Capital A. | Luftkur in den Bergen; Ilse hütet das Stadthaus, sie ziehen per Brief      |
+
+**Ghost Town und Crossroads** bekommen keinen Brocken: Ihr Niveau liegt bei 2250 bis 2330, der
+stärkste Bot der App bei 2609; mehr als 300 darüber gibt es nicht, und die Capital Arena mit den
+stärksten Bots folgt gleich danach. Pinewood Camp und die Hochebene haben ihren Bot abgegeben
+(Ole, Tanaka); die Staubstraße und der Treidelpfad vor der Brücke ebenso (Melek, Erik).
+
+**Ambroses Einschätzung** sagt es schon an den Rändern (`sehrSchwer` ab +400, `aussichtslos` ab
++700): Seit dem 7.12.2026 heißt es dort in allen 84 Zeilen „eine Nummer zu groß“, mit dem Rat, die
+Karten auszuspielen oder wiederzukommen, wenn {held} gewachsen ist.
+
+**Karten** sind in allen Herausforderungen erlaubt (Abschnitt 2, Partie). Ein Sieg mit Karte bringt
+Münzen und Bilanz wie jeder Sieg, die Abenteuerwertung aber hebt nur der Sieg ohne Karte; der Reiz,
+den Brocken später noch einmal ohne Karten zu schlagen, bleibt. Revanchen aus der Gegnergalerie
+bleiben ohne Karten (regeln/revanche.ts).

@@ -1697,7 +1697,6 @@
     }
   ],
   "figuren": [
-    { "name": "botErik", "feld": [16, 45] },
     {
       "name": "dime",
       "feld": [22, 66],

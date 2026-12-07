@@ -4971,36 +4971,44 @@
       ]
     },
     "botSamira": {
-      "ort": "siliconBay",
+      "ort": "lockport",
       "bloecke": [
         {
           "art": "nacht",
-          "von": 4,
+          "von": 0,
           "bis": 6,
-          "karte": "siliconBay.altstadt",
-          "feld": [54, 44],
+          "karte": "lockport.aussen",
+          "feld": [48, 8],
           "tut": "steht"
         },
         {
           "art": "freizeit",
           "von": 6,
+          "bis": 8,
+          "karte": "lockport.aussen",
+          "feld": [48, 8],
+          "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 8,
+          "bis": 11
+        },
+        {
+          "art": "freizeit",
+          "von": 11,
           "bis": 21,
-          "karte": "siliconBay.altstadt",
-          "feld": [54, 44],
+          "karte": "lockport.aussen",
+          "feld": [48, 8],
           "tut": "steht"
         },
         {
           "art": "nacht",
           "von": 21,
-          "bis": 1,
-          "karte": "siliconBay.altstadt",
-          "feld": [54, 44],
+          "bis": 0,
+          "karte": "lockport.aussen",
+          "feld": [48, 8],
           "tut": "steht"
-        },
-        {
-          "art": "schlaf",
-          "von": 1,
-          "bis": 4
         }
       ]
     },
@@ -5243,30 +5251,30 @@
       ]
     },
     "botElias": {
-      "ort": "portDelacroix",
+      "ort": "ironwood",
       "bloecke": [
         {
           "art": "nacht",
           "von": 3,
           "bis": 6,
-          "karte": "portDelacroix.aussen",
-          "feld": [55, 17],
+          "karte": "ironwood.aussen",
+          "feld": [66, 22],
           "tut": "steht"
         },
         {
           "art": "freizeit",
           "von": 6,
           "bis": 21,
-          "karte": "portDelacroix.aussen",
-          "feld": [55, 17],
+          "karte": "ironwood.aussen",
+          "feld": [66, 22],
           "tut": "steht"
         },
         {
           "art": "nacht",
           "von": 21,
           "bis": 0,
-          "karte": "portDelacroix.aussen",
-          "feld": [55, 17],
+          "karte": "ironwood.aussen",
+          "feld": [66, 22],
           "tut": "steht"
         },
         {
@@ -5719,44 +5727,28 @@
       ]
     },
     "botOpaWalter": {
-      "ort": "capitalArena",
+      "ort": "summitCity",
       "bloecke": [
-        {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
-          "karte": "capitalArena.stadthaus",
-          "feld": [4, 6],
-          "tut": "steht"
-        },
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 19,
-          "karte": "capitalArena.innenstadt",
-          "feld": [46, 20],
-          "tut": "steht"
-        },
-        {
-          "art": "freizeit",
-          "von": 19,
           "bis": 21,
-          "karte": "capitalArena.stadthaus",
-          "feld": [4, 6],
+          "karte": "summitCity.aussen",
+          "feld": [41, 42],
           "tut": "steht"
         },
         {
           "art": "nacht",
           "von": 21,
-          "bis": 22,
-          "karte": "capitalArena.stadthaus",
-          "feld": [4, 6],
+          "bis": 3,
+          "karte": "summitCity.aussen",
+          "feld": [41, 42],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
+          "von": 3,
+          "bis": 6
         }
       ]
     },
@@ -5916,28 +5908,36 @@
       ]
     },
     "botWgmTanaka": {
-      "ort": "hochebene",
+      "ort": "siliconBay",
       "bloecke": [
+        {
+          "art": "nacht",
+          "von": 4,
+          "bis": 6,
+          "karte": "siliconBay.altstadt",
+          "feld": [54, 44],
+          "tut": "steht"
+        },
         {
           "art": "freizeit",
           "von": 6,
-          "bis": 20,
-          "karte": "hochebene.felsentuerme",
-          "feld": [86, 22],
+          "bis": 21,
+          "karte": "siliconBay.altstadt",
+          "feld": [54, 44],
+          "tut": "steht"
+        },
+        {
+          "art": "nacht",
+          "von": 21,
+          "bis": 1,
+          "karte": "siliconBay.altstadt",
+          "feld": [54, 44],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 20,
-          "bis": 23
-        },
-        {
-          "art": "nacht",
-          "von": 23,
-          "bis": 6,
-          "karte": "hochebene.felsentuerme",
-          "feld": [86, 22],
-          "tut": "steht"
+          "von": 1,
+          "bis": 4
         }
       ]
     },
@@ -6047,36 +6047,36 @@
       ]
     },
     "botOle": {
-      "ort": "pinewoodCamp",
+      "ort": "portDelacroix",
       "bloecke": [
         {
           "art": "nacht",
-          "von": 1,
+          "von": 4,
           "bis": 6,
-          "karte": "pinewoodCamp.aussen",
-          "feld": [41, 31],
+          "karte": "portDelacroix.aussen",
+          "feld": [55, 17],
           "tut": "steht"
         },
         {
           "art": "freizeit",
           "von": 6,
           "bis": 21,
-          "karte": "pinewoodCamp.aussen",
-          "feld": [41, 31],
+          "karte": "portDelacroix.aussen",
+          "feld": [55, 17],
           "tut": "steht"
         },
         {
           "art": "nacht",
           "von": 21,
-          "bis": 22,
-          "karte": "pinewoodCamp.aussen",
-          "feld": [41, 31],
+          "bis": 1,
+          "karte": "portDelacroix.aussen",
+          "feld": [55, 17],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
+          "von": 1,
+          "bis": 4
         }
       ]
     },
@@ -6152,30 +6152,30 @@
       ]
     },
     "botMelek": {
-      "ort": "wegPinewoodGhost",
+      "ort": "desertSprings",
       "bloecke": [
         {
           "art": "nacht",
           "von": 1,
           "bis": 6,
-          "karte": "wegPinewoodGhost.staubstrasse",
-          "feld": [108, 11],
+          "karte": "desertSprings.aussen",
+          "feld": [40, 21],
           "tut": "steht"
         },
         {
           "art": "freizeit",
           "von": 6,
           "bis": 21,
-          "karte": "wegPinewoodGhost.staubstrasse",
-          "feld": [108, 11],
+          "karte": "desertSprings.aussen",
+          "feld": [40, 21],
           "tut": "steht"
         },
         {
           "art": "nacht",
           "von": 21,
           "bis": 22,
-          "karte": "wegPinewoodGhost.staubstrasse",
-          "feld": [108, 11],
+          "karte": "desertSprings.aussen",
+          "feld": [40, 21],
           "tut": "steht"
         },
         {
@@ -6487,22 +6487,22 @@
       ]
     },
     "botLuca": {
-      "ort": "riverton",
+      "ort": "mapleFalls",
       "bloecke": [
         {
           "art": "freizeit",
           "von": 6,
           "bis": 21,
-          "karte": "riverton.bahnhofshalle",
-          "feld": [4, 10],
+          "karte": "mapleFalls.aussen",
+          "feld": [34, 12],
           "tut": "steht"
         },
         {
           "art": "nacht",
           "von": 21,
           "bis": 3,
-          "karte": "riverton.bahnhofshalle",
-          "feld": [4, 10],
+          "karte": "mapleFalls.aussen",
+          "feld": [34, 12],
           "tut": "steht"
         },
         {
@@ -6513,22 +6513,22 @@
       ]
     },
     "botErik": {
-      "ort": "wegRivertonIronwood",
+      "ort": "cedarCreek",
       "bloecke": [
         {
           "art": "nacht",
           "von": 0,
           "bis": 6,
-          "karte": "wegRivertonIronwood.bruecke",
-          "feld": [16, 45],
+          "karte": "cedarCreek.aussen",
+          "feld": [26, 25],
           "tut": "steht"
         },
         {
           "art": "freizeit",
           "von": 6,
           "bis": 21,
-          "karte": "wegRivertonIronwood.bruecke",
-          "feld": [16, 45],
+          "karte": "cedarCreek.aussen",
+          "feld": [26, 25],
           "tut": "steht"
         },
         {
@@ -6675,30 +6675,30 @@
       ]
     },
     "botJohanna": {
-      "ort": "ironwood",
+      "ort": "riverton",
       "bloecke": [
         {
           "art": "nacht",
           "von": 5,
           "bis": 6,
-          "karte": "ironwood.aussen",
-          "feld": [66, 22],
+          "karte": "riverton.aussen",
+          "feld": [52, 33],
           "tut": "steht"
         },
         {
           "art": "freizeit",
           "von": 6,
           "bis": 21,
-          "karte": "ironwood.aussen",
-          "feld": [66, 22],
+          "karte": "riverton.aussen",
+          "feld": [52, 33],
           "tut": "steht"
         },
         {
           "art": "nacht",
           "von": 21,
           "bis": 2,
-          "karte": "ironwood.aussen",
-          "feld": [66, 22],
+          "karte": "riverton.aussen",
+          "feld": [52, 33],
           "tut": "steht"
         },
         {

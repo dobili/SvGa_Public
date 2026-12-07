@@ -734,7 +734,7 @@
       "feld": [38, 47]
     }
   ],
-  "figuren": [{ "name": "botOpaWalter", "feld": [46, 20] }],
+  "figuren": [],
   "belebung": [
     {
       "name": "zeitungsverkaeuferin",

@@ -115,9 +115,9 @@ I've got a new plan. Want to see if it holds? #sprecher:botDennis #stimmung:laec
 - einschaetzung == "leicht":
     {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Today you'd be a rowboat beside a paddle steamer. You can still learn something from it.|This will be a lesson, not a game. Lessons have their value too.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~To be honest: this is above you today. Come back when you've grown.|Good heavens. Against this opponent you'd be a candle in a storm today. Another time.} #sprecher:ambrose #stimmung:nachdenklich
+    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -178,7 +178,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 In the gauge house a woman is entering numbers into a thick notebook without looking up. #sprecher:erzaehler
 Mara. I measure the river here. Every day, mark by mark. #sprecher:botMara #stimmung:nachdenklich
 At the board I secure everything first. Then I think about what I actually want. #sprecher:botMara #stimmung:laechelt
-My little brother Erik rides his bike out front by the bridge as if there were no railing. One of us has to be careful. #sprecher:botMara #stimmung:laechelt
+My little brother Erik is cycling up the river all the way to Cedar Creek, as if there were no brakes. One of us has to be careful. #sprecher:botMara #stimmung:laechelt
 -> bot_mara_rat ->
 -> bot_mara_angebot
 
@@ -201,9 +201,9 @@ The river's calm. So am I. A game? #sprecher:botMara #stimmung:laechelt
 - einschaetzung == "leicht":
     {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Today you'd be a rowboat beside a paddle steamer. You can still learn something from it.|This will be a lesson, not a game. Lessons have their value too.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~To be honest: this is above you today. Come back when you've grown.|Good heavens. Against this opponent you'd be a candle in a storm today. Another time.} #sprecher:ambrose #stimmung:nachdenklich
+    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -262,7 +262,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 === bot_erik_erst ===
 ~ getroffenBotErik = true
 A man in a bike helmet shifts impatiently from one foot to the other. #sprecher:erzaehler
-Erik! Quick, quick. I ride out to the bridge and back every day. #sprecher:botErik #stimmung:lacht
+Erik! Quick, quick. I'm on a bike tour up the river and just taking a short break here. #sprecher:botErik #stimmung:lacht
 Same at the board: move, attack, straight at your king. I often don't see your threats while I'm at it. #sprecher:botErik #stimmung:laechelt
 My big sister Mara measures the river in the gauge house in Riverton. She says I should brake. I never brake. #sprecher:botErik #stimmung:lacht
 -> bot_erik_rat ->
@@ -287,9 +287,9 @@ Well? Another quick round? #sprecher:botErik #stimmung:laechelt
 - einschaetzung == "leicht":
     {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Today you'd be a rowboat beside a paddle steamer. You can still learn something from it.|This will be a lesson, not a game. Lessons have their value too.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~To be honest: this is above you today. Come back when you've grown.|Good heavens. Against this opponent you'd be a candle in a storm today. Another time.} #sprecher:ambrose #stimmung:nachdenklich
+    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -388,9 +388,9 @@ Well, landlubber? Another endgame? #sprecher:botOpaHeinz #stimmung:laechelt
 - einschaetzung == "leicht":
     {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Today you'd be a rowboat beside a paddle steamer. You can still learn something from it.|This will be a lesson, not a game. Lessons have their value too.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~To be honest: this is above you today. Come back when you've grown.|Good heavens. Against this opponent you'd be a candle in a storm today. Another time.} #sprecher:ambrose #stimmung:nachdenklich
+    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -474,9 +474,9 @@ I've unpacked some new traps. Want to test them? #sprecher:botLeyla #stimmung:la
 - einschaetzung == "leicht":
     {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Today you'd be a rowboat beside a paddle steamer. You can still learn something from it.|This will be a lesson, not a game. Lessons have their value too.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~To be honest: this is above you today. Come back when you've grown.|Good heavens. Against this opponent you'd be a candle in a storm today. Another time.} #sprecher:ambrose #stimmung:nachdenklich
+    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -560,9 +560,9 @@ There's a beautiful combination in the air today. Will you play? #sprecher:botSi
 - einschaetzung == "leicht":
     {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Today you'd be a rowboat beside a paddle steamer. You can still learn something from it.|This will be a lesson, not a game. Lessons have their value too.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~To be honest: this is above you today. Come back when you've grown.|Good heavens. Against this opponent you'd be a candle in a storm today. Another time.} #sprecher:ambrose #stimmung:nachdenklich
+    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -621,7 +621,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 === bot_luca_erst ===
 ~ getroffenBotLuca = true
 A young man is leafing through a thick opening book, following the moves with his finger. #sprecher:erzaehler
-Luca. I'm not waiting for a train here. It's just quiet enough here to study. #sprecher:botLuca #stimmung:laechelt
+Luca. I study in the city and I'm spending the holidays with my aunt. Out here it's quiet enough to study. #sprecher:botLuca #stimmung:laechelt
 I've studied lots of openings and know early on what I want. #sprecher:botLuca #stimmung:laechelt
 It's just that the longer the game goes, the less of it is in my notebooks. Then I sometimes lose the thread. #sprecher:botLuca #stimmung:nachdenklich
 -> bot_luca_rat ->
@@ -646,9 +646,9 @@ I've learned a new opening. Can I show you? #sprecher:botLuca #stimmung:laechelt
 - einschaetzung == "leicht":
     {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Today you'd be a rowboat beside a paddle steamer. You can still learn something from it.|This will be a lesson, not a game. Lessons have their value too.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~To be honest: this is above you today. Come back when you've grown.|Good heavens. Against this opponent you'd be a candle in a storm today. Another time.} #sprecher:ambrose #stimmung:nachdenklich
+    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -732,9 +732,9 @@ The cows are seen to. Time for a game? #sprecher:botHolger #stimmung:laechelt
 - einschaetzung == "leicht":
     {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Today you'd be a rowboat beside a paddle steamer. You can still learn something from it.|This will be a lesson, not a game. Lessons have their value too.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~To be honest: this is above you today. Come back when you've grown.|Good heavens. Against this opponent you'd be a candle in a storm today. Another time.} #sprecher:ambrose #stimmung:nachdenklich
+    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein

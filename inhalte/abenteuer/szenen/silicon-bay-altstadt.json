@@ -1243,7 +1243,9 @@
       "feld": [4, 41]
     }
   ],
-  "figuren": [{ "name": "botSamira", "feld": [54, 44] }],
+  "figuren": [
+    { "name": "botWgmTanaka", "feld": [54, 44] }
+  ],
   "belebung": [
     {
       "name": "drohne",

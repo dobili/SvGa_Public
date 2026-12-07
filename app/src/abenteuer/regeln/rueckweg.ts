@@ -22,7 +22,7 @@ import { mitRundenergebnis, reiheBestanden, wertung } from "./aufgaben";
 import { variablenNachNadel, variablenNachPartie, variablenNachRunde } from "./dialogvariablen";
 import { BUCHRAETSEL_GELOEST, buchraetselMuenzen } from "./buchraetsel";
 import { besteNadel, clubnadel } from "./karten";
-import { herausfordererMuenzen } from "./herausforderer";
+import { herausfordererMuenzen, herausforderungGewertet } from "./herausforderer";
 import { MUENZEN, strassensiegMuenzen } from "./muenzen";
 import { gegnerDerTagespartie, standNachTagespartie } from "./tagesgegner";
 import { standNachTagesraetsel, tagDesAuftrags } from "./tagesraetsel";
@@ -282,11 +282,14 @@ function verdienteMuenzen(
 
 /**
  * Der Stand nach der Abenteuerwertung (R2, R38): nur Partien, die beim Start als zählend vermerkt
- * wurden; sonst unverändert. Mit Zeitwahl zählen Uhr und Abzug mit.
+ * wurden und keine Herausforderung mit eingesetzter Karte sind (herausforderungGewertet); sonst
+ * unverändert. Mit Zeitwahl zählen Uhr und Abzug mit.
  */
 function gewerteterStand(stand: Abenteuerstand, ergebnis: Partieergebnis): Abenteuerstand {
   const laufend = stand.laufendeWertung;
-  return laufend?.zaehlt
+  // Herausforderung mit eingesetzter Karte: ungewertet wie eine App-Partie mit Werkzeugen.
+  const begegnung = ergebnis.kennung.split("#")[0] ?? "";
+  return laufend?.zaehlt && herausforderungGewertet(begegnung, ergebnis.gespielteKarten)
     ? nachStoryPartie(
         stand,
         laufend.zielElo,

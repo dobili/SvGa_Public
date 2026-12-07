@@ -978,7 +978,7 @@
       "feld": [63, 9]
     }
   ],
-  "figuren": [{ "name": "botMelek", "feld": [108, 11] }],
+  "figuren": [],
   "belebung": [
     {
       "name": "staubteufel",

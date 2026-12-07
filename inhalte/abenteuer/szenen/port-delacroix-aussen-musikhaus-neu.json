@@ -1141,7 +1141,7 @@
     }
   ],
   "figuren": [
-    { "name": "botElias", "feld": [55, 17] },
+    { "name": "botOle", "feld": [55, 17] },
     {
       "name": "batiste",
       "feld": [54, 30]

@@ -131,8 +131,9 @@ test("vom Dachboden in die erste Partie und zurück", async ({ page }) => {
   await expect(page.getByTestId("abenteuer-tagebuch")).toContainText("Das Brett auf dem Dachboden");
   await page.getByRole("button", { name: "Schließen" }).click();
 
-  // Immer die erste Wahl, sonst „Weiter“, bis die Partie beginnt.
-  for (let i = 0; i < 40; i++) {
+  // Immer die erste Wahl, sonst „Weiter“, bis die Partie beginnt. Seit der Selbsteinschätzung
+  // (7.12.2026, drei Fragen von Ambrose; erste Antworten → 600) einige Schritte mehr.
+  for (let i = 0; i < 60; i++) {
     if (await page.getByTestId("partie").isVisible()) break;
     const wahl = page.locator(".abenteuer-dialog-wahlen button").first();
     if (await wahl.isVisible()) await wahl.click();

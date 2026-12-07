@@ -1185,6 +1185,7 @@
     }
   ],
   "figuren": [
+    { "name": "botOpaWalter", "feld": [41, 42] },
     {
       "name": "sol",
       "feld": [12, 9]

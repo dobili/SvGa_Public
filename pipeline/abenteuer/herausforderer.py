@@ -108,7 +108,7 @@ def soll(eintrag: dict, app: dict) -> dict:
             "farbe": "zufall",
             "format": {"art": "partie"},
             "startstellung": {"art": "grundstellung"},
-            "kartenErlaubt": False,
+            "kartenErlaubt": True,
             "zeit": "wahl",
         },
         "figur": {
@@ -177,6 +177,9 @@ def pruefe_bot(e: dict, s: dict, daten: dict, app: dict) -> list[str]:
     portraet = INHALTE / s["gegner"]["portraet"]
     if not portraet.exists() or portraet.read_bytes() != _app_portraet(app).read_bytes():
         befunde.append(f"{k}: Porträt {s['gegner']['portraet']} fehlt oder weicht ab")
+    alte_orte, alte_szenen = fremde_plaetze(e, s["figur"])
+    befunde += [f"{k}: steht noch in orte.json bei {o}" for o in alte_orte]
+    befunde += [f"{k}: steht noch in {p.name}" for p in alte_szenen]
     if figurname not in daten["ablaeufe"]:
         befunde.append(f"{k}: Tagesablauf {figurname} fehlt")
     return befunde
@@ -234,6 +237,37 @@ def setze_in_szene(pfad: Path, name: str, feld: list[int]) -> None:
     pfad.write_text(text, encoding="utf-8")
 
 
+def fremde_plaetze(eintrag: dict, soll_figur: dict) -> tuple[list[str], list[Path]]:
+    """Orte und Szenen anderer Karten, in denen der Bot noch steht (nach einem Umzug, 7.12.2026).
+
+    Beispiel: Luca zog von der Bahnhofshalle Riverton nach Maple Falls → („riverton“,
+    [riverton-bahnhofshalle*.json]), bis ``--schreiben`` sie entfernt.
+    """
+    name = soll_figur["kennung"].split(".")[1]
+    orte = [
+        o["kennung"]
+        for o in _json(INHALTE / "orte.json")["orte"]
+        if any(f["kennung"] == f"{o['kennung']}.{name}" for f in o["figuren"])
+        and f"{o['kennung']}.{name}" != soll_figur["kennung"]
+    ]
+    szenen = [
+        pfad
+        for pfad in sorted((INHALTE / "szenen").glob("*.json"))
+        if f'"name": "{name}"' in pfad.read_text(encoding="utf-8")
+        and _json(pfad).get("karte") != eintrag["karte"]
+    ]
+    return orte, szenen
+
+
+def entferne_aus_szene(pfad: Path, name: str) -> None:
+    """Die Figur aus einer Szene nehmen, als Text wie ``setze_in_szene`` (Format bleibt)."""
+    text = pfad.read_text(encoding="utf-8")
+    muster = r'\n?\s*\{ "name": "' + re.escape(name) + r'", "feld": \[\d+, \d+\] \},?'
+    text = re.sub(muster, "", text, count=1)
+    text = re.sub(r",(\s*\])", r"\1", text) if '"figuren": [' in text else text
+    pfad.write_text(text, encoding="utf-8")
+
+
 def schreiben() -> None:
     """Fehlende oder abweichende Einträge aller gesetzten Bots anlegen."""
     app = bots_der_app()
@@ -246,8 +280,15 @@ def schreiben() -> None:
         ort = next(o for o in orte["orte"] if o["kennung"] == s["ort"])
         ort["figuren"] = _ersetze(ort["figuren"], s["figur"])
         texte[s["name"][0]] = s["name"][1]
+        name = s["figur"]["kennung"].split(".")[1]
+        alte_orte, alte_szenen = fremde_plaetze(e, s["figur"])
+        for o in orte["orte"]:
+            if o["kennung"] in alte_orte:
+                o["figuren"] = [f for f in o["figuren"] if f["kennung"] != f"{o['kennung']}.{name}"]
+        for pfad in alte_szenen:
+            entferne_aus_szene(pfad, name)
         for pfad in szenendateien(e["karte"]):
-            setze_in_szene(pfad, s["figur"]["kennung"].split(".")[1], e["feld"])
+            setze_in_szene(pfad, name, e["feld"])
         (INHALTE / s["gegner"]["portraet"]).write_bytes(_app_portraet(app[e["bot"]]).read_bytes())
     _schreibe_json(INHALTE / "gegner.json", gegner)
     _schreibe_json(INHALTE / "begegnungen.json", begeg)

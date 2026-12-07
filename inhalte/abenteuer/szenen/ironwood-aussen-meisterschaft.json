@@ -1887,7 +1887,7 @@
     }
   ],
   "figuren": [
-    { "name": "botJohanna", "feld": [66, 22] },
+    { "name": "botElias", "feld": [66, 22] },
     {
       "name": "gus",
       "feld": [58, 55]

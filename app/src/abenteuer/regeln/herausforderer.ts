@@ -22,6 +22,7 @@ import { BOTGRUPPEN } from "../../engine/botgruppen-daten";
 import { staerkeDesBots } from "../../engine/botstaerke";
 import { GEGNER, gegnerVon, istSpassbot, type Gegner } from "../../engine/gegner";
 import type { Gerechnetestaerke } from "../schnittstelle/gegnerprofil";
+import type { Kartenspiel } from "../schnittstelle/karten";
 
 /** Erster Teil der Kennung von Begegnung und Gegnerprofil („herausforderer.omaErna“). */
 export const HERAUSFORDERER = "herausforderer";
@@ -181,6 +182,27 @@ export function herausfordererMuenzen(
   if (!bot || ausgang !== "sieg") return 0;
   const schon = protokoll.some((e) => e.gegner === gegner && e.ergebnis.ausgang === "sieg");
   return schon ? 0 : MUENZEN_JE_GRUPPE * gruppeDesHerausforderers(bot);
+}
+
+/**
+ * Zählt eine Partie nach den eingesetzten Karten für die Abenteuerwertung? Herausforderungen
+ * erlauben Karten (Wunsch des Autors, 7.12.2026: einen zu starken Bot „mit intensivem
+ * Karteneinsatz“ schlagen), aber eine eingesetzte Karte macht die Partie ungewertet, genau wie
+ * eingeschaltete Werkzeuge in der App (ui/komponenten/spielstart/spielwahl.ts, `wirdGewertet`:
+ * wer Hilfen hat, spielt stärker, als er ist). Die Partie der App ist im Abenteuer ohnehin nie
+ * gewertet (`gewertet: false`, anbindung/partiestart.ts, Entscheidung A2); die Wertung, die hier
+ * fällt, ist die Abenteuerwertung A. Anders als R38 (nur mittlere und starke Karten) zählt jede
+ * Karte, auch eine leichte; freie Karten der Begegnung zählen nicht, sie hat sich keiner ausgesucht.
+ * Andere Begegnungen bleiben bei R38 (true).
+ * Beispiel: „herausforderer.luca“ mit Fingerzeig → false; ohne Karte → true;
+ * „ironwood.clubkampf“ mit Fingerzeig → true (dort entscheidet R38).
+ */
+export function herausforderungGewertet(
+  begegnung: string,
+  karten: readonly Pick<Kartenspiel, "frei">[],
+): boolean {
+  if (!botDerBegegnung(begegnung)) return true;
+  return karten.every((k) => k.frei === true);
 }
 
 /** Eine Zeile der Liste im Tagebuch. */

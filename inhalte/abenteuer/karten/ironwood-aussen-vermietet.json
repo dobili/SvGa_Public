@@ -14738,6 +14738,17 @@
     },
     {
      "id": 24,
+     "name": "botElias",
+     "type": "figur",
+     "x": 1056,
+     "y": 352,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 25,
      "name": "mamaBus",
      "type": "figur",
      "x": 272,
@@ -14753,17 +14764,6 @@
        "value": "links"
       }
      ]
-    },
-    {
-     "id": 25,
-     "name": "botJohanna",
-     "type": "figur",
-     "x": 1056,
-     "y": 352,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true
     },
     {
      "id": 26,

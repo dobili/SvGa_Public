@@ -136,6 +136,17 @@ async function knopf(seite: Page, kennung: string, testid: string): Promise<void
   await expect(seite.getByTestId("abenteuer-karte-gross")).toHaveCount(0);
 }
 
+/**
+ * Tippt eine aktive Karte mit Schalter an: Sie schaltet direkt um, ohne herausgehoben zu werden
+ * (Wunsch des Autors, 7.12.2026).
+ */
+async function schalte(seite: Page, kennung: string): Promise<void> {
+  const kiste = await seite.getByTestId(`abenteuer-karte-${kennung}`).boundingBox();
+  if (!kiste) throw new Error(`Karte ${kennung} nicht sichtbar`);
+  await seite.mouse.click(kiste.x + 20, kiste.y + kiste.height / 2);
+  await expect(seite.getByTestId("abenteuer-karte-gross")).toHaveCount(0);
+}
+
 /** Wartet, bis der Spieler am Zug ist, und spielt den ersten Zug der Liste, der geht. */
 async function ziehe(seite: Page): Promise<void> {
   const status = seite.getByTestId("partiestatus");
@@ -202,20 +213,27 @@ test("Karten wirken über mehrere Züge, mit Einsätzen und Wahl", async ({ page
   await page.getByRole("button", { name: /^e4, / }).click();
   await expect(page.getByTestId("abenteuer-abzaehlen-zeile")).toBeVisible();
   await foto(page, "4-abzaehlen-e4");
+  // Ein Tipp auf die Karte schaltet das Zählen aus und wieder an.
+  await schalte(page, "abzaehlen");
+  await expect(page.getByTestId("abenteuer-karte-rest-abzaehlen")).toHaveText("aus");
+  await page.getByRole("button", { name: /^e4, / }).click();
+  await expect(page.getByTestId("abenteuer-abzaehlen-zeile")).toHaveCount(0);
+  await schalte(page, "abzaehlen");
+  await expect(page.getByTestId("abenteuer-karte-rest-abzaehlen")).toHaveText("aktiv");
 
   // Röntgenblick: an, aus, wieder an.
   await ziehe(page);
   await knopf(page, "roentgenblick", "abenteuer-karte-ausspielen");
   await expect(page.getByTestId("abenteuer-karte-rest-roentgenblick")).toHaveText("5 Züge");
   await foto(page, "5-roentgen-an");
-  await knopf(page, "roentgenblick", "abenteuer-karte-umschalten");
+  await schalte(page, "roentgenblick");
   await expect(page.getByTestId("abenteuer-karte-roentgenblick")).toHaveAttribute(
     "data-ansicht",
     "hell",
   );
   await expect(page.getByTestId("abenteuer-karte-rest-roentgenblick")).toHaveText("aus");
   await foto(page, "6-roentgen-aus");
-  await knopf(page, "roentgenblick", "abenteuer-karte-umschalten");
+  await schalte(page, "roentgenblick");
   await expect(page.getByTestId("abenteuer-karte-roentgenblick")).toHaveAttribute(
     "data-ansicht",
     "glanz",

@@ -21,7 +21,10 @@ function useFoto() {
   const [foto, setzeFoto] = useState<ImageBitmap | null>(null);
   const [fehler, setzeFehler] = useState<Bildfehler | null>(null);
   const [laedt, setzeLaedt] = useState(false);
-  useEffect(() => () => foto?.close(), [foto]);
+  useEffect(() => {
+    // Ein neues Foto oder das Schließen des Editors gibt den Speicher des alten frei.
+    return () => foto?.close();
+  }, [foto]);
   const lade = async (datei: File | undefined) => {
     if (!datei) return;
     setzeLaedt(true);

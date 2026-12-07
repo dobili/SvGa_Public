@@ -1,0 +1,69 @@
+/*
+ * Zu- und aufklappbare Karten im Profil (Klappkarte.tsx, Wunsch des Autors 7.12.2026).
+ * Offen: Pfeil oben rechts auf der Karte; die erste Zeile der Karte hält ihm Platz frei, damit
+ * ⓘ der Wertung und der Zähler der Erfolge nicht darunter liegen. Zu: schmale Karte, ganz
+ * antippbar, mit Titel und Pfeil.
+ */
+.klappkarte {
+  --klappknopf: 36px;
+  position: relative;
+}
+
+/* Lädt die Karte noch (Fortschritt, Erfolge zeichnen dann nichts), fehlt auch der Pfeil. */
+.klappkarte:not(:has(> .karte)) {
+  display: none;
+}
+
+.klappkarte > .karte > :first-child {
+  padding-inline-end: var(--klappknopf);
+}
+
+.klappkarte-pfeil {
+  position: absolute;
+  /* Mitte der Titelzeile: Innenabstand der Karte plus halbe Zeilenhöhe (24 px). */
+  top: calc(var(--raster) * 2 + 12px - var(--klappknopf) / 2);
+  right: var(--raster);
+  width: var(--klappknopf);
+  height: var(--klappknopf);
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-leise);
+  cursor: pointer;
+}
+
+.klappkarte-pfeil:hover,
+.klappkarte-zeile:hover svg {
+  color: var(--text);
+}
+
+.klappkarte-zu {
+  padding-block: 0;
+}
+
+.klappkarte-zeile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--raster);
+  min-height: var(--tippflaeche);
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.klappkarte-zeile svg:last-child {
+  flex: none;
+  color: var(--text-leise);
+}
+
+/* Titelzeilen mit ⓘ sind so hoch wie eine Tippfläche (44 px); der Pfeil steht in ihrer Mitte. */
+.klappkarte:has(> .karte > :first-child button) > .klappkarte-pfeil {
+  top: calc(var(--raster) * 2 + var(--tippflaeche) / 2 - var(--klappknopf) / 2);
+}

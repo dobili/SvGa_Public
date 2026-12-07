@@ -7,6 +7,7 @@
  * Abhängigkeiten: speicher/format.ts (Typ).
  */
 import type { ComponentType } from "react";
+import { t } from "../../../i18n/sprache";
 import type { Nutzerdaten } from "../../../speicher/format";
 import { fundstueckeSichtbar } from "../fundstuecke/album";
 import { FundstueckProfilkarte } from "../fundstuecke/FundstueckProfilkarte";
@@ -26,20 +27,64 @@ export interface Profilkarte {
   readonly rang: number;
   readonly sichtbar: (daten: Nutzerdaten) => boolean;
   readonly Karte: ComponentType;
+  /** Titel der Karte für die zugeklappte Fassung (Klappkarte.tsx, 7.12.2026). */
+  readonly titel: () => string;
 }
 
 /** Alle Karten im Profil; Pakete fügen je eine Zeile an. */
 export const PROFILKARTEN: readonly Profilkarte[] = [
-  { kennung: "fundstuecke", rang: 40, sichtbar: fundstueckeSichtbar, Karte: FundstueckProfilkarte },
-  { kennung: "rekorde", rang: 20, sichtbar: () => true, Karte: Rekordtafel },
+  {
+    kennung: "fundstuecke",
+    titel: () => t("fundstueck.karte.titel"),
+    rang: 40,
+    sichtbar: fundstueckeSichtbar,
+    Karte: FundstueckProfilkarte,
+  },
+  {
+    kennung: "rekorde",
+    titel: () => t("profil.rekorde.titel"),
+    rang: 20,
+    sichtbar: () => true,
+    Karte: Rekordtafel,
+  },
   // P7 Freischaltbare Extras: immer sichtbar, gesperrte als Silhouette mit Bedingung.
-  { kennung: "extras", rang: 50, sichtbar: () => true, Karte: ExtrasKarte },
+  {
+    kennung: "extras",
+    titel: () => t("extras.karte.titel"),
+    rang: 50,
+    sichtbar: () => true,
+    Karte: ExtrasKarte,
+  },
   // P13 Eigene Ziele: ab dem ersten erreichten Ziel.
-  { kennung: "ziele", rang: 25, sichtbar: hatErreichteZiele, Karte: ErreichteZiele },
+  {
+    kennung: "ziele",
+    titel: () => t("ziel.profil.titel"),
+    rang: 25,
+    sichtbar: hatErreichteZiele,
+    Karte: ErreichteZiele,
+  },
   // P12 Monatsrückblick: ältere Rückblicke, sobald ein Monat mit Lerntagen abgeschlossen ist.
-  { kennung: "rueckblicke", rang: 30, sichtbar: rueckblickeSichtbar, Karte: RueckblickProfilkarte },
+  {
+    kennung: "rueckblicke",
+    titel: () => t("rueckblick.profil.titel"),
+    rang: 30,
+    sichtbar: rueckblickeSichtbar,
+    Karte: RueckblickProfilkarte,
+  },
   // P3 Meisterschaft je Thema: immer sichtbar, ohne Themen mit einer Einladung zum Üben.
-  { kennung: "themen", rang: 10, sichtbar: () => true, Karte: Themenkarte },
+  {
+    kennung: "themen",
+    titel: () => t("themen.karte.titel"),
+    rang: 10,
+    sichtbar: () => true,
+    Karte: Themenkarte,
+  },
   // Sammelalbum der Bots (Wunsch des Autors, 6.12.2026): immer sichtbar, ein Ziel wie die Extras.
-  { kennung: "botalbum", rang: 45, sichtbar: () => true, Karte: BotalbumProfilkarte },
+  {
+    kennung: "botalbum",
+    titel: () => t("botalbum.karte.titel"),
+    rang: 45,
+    sichtbar: () => true,
+    Karte: BotalbumProfilkarte,
+  },
 ];

@@ -151,6 +151,8 @@
   "leiste.nachschlagen": "Reference",
   "leiste.profil": "Profile",
   "profil.titel": "Profile",
+  "profil.klappen.zu": "Collapse {titel}",
+  "profil.klappen.auf": "Expand {titel}",
   "buch.titel": "Book",
   "buch.abbildungOeffnen": "Open figure",
   "buch.platzhalter": "e.g. 1.26",

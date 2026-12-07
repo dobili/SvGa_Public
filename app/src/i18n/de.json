@@ -151,6 +151,8 @@
   "leiste.nachschlagen": "Nachschlagen",
   "leiste.profil": "Profil",
   "profil.titel": "Profil",
+  "profil.klappen.zu": "{titel} einklappen",
+  "profil.klappen.auf": "{titel} aufklappen",
   "buch.titel": "Buch",
   "buch.abbildungOeffnen": "Abbildung öffnen",
   "buch.platzhalter": "z. B. 1.26",

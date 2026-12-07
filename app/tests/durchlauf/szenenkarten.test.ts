@@ -13,6 +13,8 @@ import {
   liesEreignisse,
   schreibeAlle,
   schreibeKarte,
+  sprecherImBild,
+  sprecherName,
   waehleFotos,
 } from "../../skripte/szenenkarten.mjs";
 import type { Ereignis, Zeilenereignis } from "./protokolltypen";
@@ -107,7 +109,9 @@ describe("davorSatz und Karte", () => {
     const letzte = s[4];
     if (!letzte) throw new Error("Szene fehlt");
     const md = schreibeKarte(letzte, davor, (f) => `fotos/${f.foto}`);
-    expect(md).toContain("Anwesende im Bild: mae");
+    expect(md).toContain(
+      "Figuren im Kameraausschnitt (irgendwann in der Szene, auch unter dem Dialogfenster): mae",
+    );
     expect(md).toContain("![Zeile 5");
     expect(md).toContain("Antwort des Spielers: „Gern“");
     expect(md).toContain("blickt links");
@@ -135,5 +139,28 @@ describe("schreibeAlle", () => {
     expect(existsSync(join(wurzel, "z", "szene-001.md"))).toBe(true);
     expect(existsSync(join(wurzel, "z", "fotos", z1.foto))).toBe(true);
     expect(readFileSync(join(wurzel, "z", "index.md"), "utf8")).toContain("a.diner");
+  });
+});
+
+describe("Sprecher in der Karte (Mängel aus dem Lauf Akt 1, 7.12.2026)", () => {
+  it("trennt den angeklebten Flüsterzusatz vom Namen", () => {
+    expect(sprecherName("Ambrosenur du hörst ihn")).toBe("Ambrose (geflüstert, nur du hörst ihn)");
+    expect(sprecherName("Mae")).toBe("Mae");
+  });
+
+  it("sagt, ob der Sprecher im Ausschnitt steht", () => {
+    expect(sprecherImBild(zeile("a.diner", "Mae", 0))).toBe("ja");
+    expect(sprecherImBild(zeile("a.diner", "Jonah", 0))).toBe("nein");
+    expect(sprecherImBild(zeile("a.diner", "", 0))).toBe("Erzähler");
+  });
+
+  it("nennt gleiche Szenen im Davor-Satz nur einmal", () => {
+    zaehler = 0;
+    const szenen = baueSzenen([
+      zeile("a.diner", "Mae", 0, { text: "Gleich" }),
+      zeile("a.diner", "Mae", GESPRAECHSPAUSE_MS * 2, { text: "Gleich" }),
+      zeile("a.diner", "Mae", GESPRAECHSPAUSE_MS * 4, { text: "Neu" }),
+    ]);
+    expect(davorSatz(szenen, 2).split("; dann ")).toHaveLength(1);
   });
 });

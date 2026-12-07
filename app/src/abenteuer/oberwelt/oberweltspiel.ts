@@ -17,6 +17,7 @@
  */
 import Phaser from "phaser";
 import { FIGURFAKTOR } from "./figurbilder";
+import { richteProtokollhakenEin } from "./protokollhaken";
 import { raeumePhaserNachlassAuf } from "./phaserNachlass";
 import { Oberweltszene, type Szenendaten } from "./szene";
 import { legeSpeicherAn } from "./texturanbindung";
@@ -225,7 +226,10 @@ function starteSzene(s: Sitzung, daten: Szenendaten): void {
     const szene = new Oberweltszene(daten);
     // Erst anmelden, dann starten: Liegt alles schon im Texturspeicher, läuft create sofort.
     s.spiel.scene.add(SZENE, szene, false);
-    szene.events.once(Phaser.Scenes.Events.CREATE, () => schreibeDiagnose(s));
+    szene.events.once(Phaser.Scenes.Events.CREATE, () => {
+      schreibeDiagnose(s);
+      richteProtokollhakenEin(szene.fuehrungszugang()); // nur im Spieler-Durchlauf
+    });
     s.spiel.scene.start(SZENE);
   });
 }

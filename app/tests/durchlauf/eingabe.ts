@@ -10,6 +10,7 @@
  * Beispiel: halteRichtung(lauf, "oben") drückt den Knopf „Nach oben“ des Steuerkreuzes, bis
  * lasseRichtung(lauf) den Finger hebt.
  */
+import type { Protokollant } from "./protokoll";
 import { expect, type CDPSession, type Locator, type Page } from "@playwright/test";
 import type { Knopf } from "./lage";
 import type { Messung } from "./messung";
@@ -48,6 +49,8 @@ export interface Lauf {
   readonly schwach: Schwaechling;
   /** Gedächtnis des eiligen Spielers (eilig.ts); ohne DURCHLAUF_SPIELER=eilig spielt er ruhig. */
   readonly eilig: Eiliger;
+  /** Spielprotokoll (protokoll.ts); nur mit DURCHLAUF_PROTOKOLL=ORDNER. */
+  readonly protokoll?: Protokollant;
 }
 
 /** So lange darf ein Knopf verdeckt sein, bevor das ein Fund ist (ms). */

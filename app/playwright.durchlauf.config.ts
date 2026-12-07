@@ -13,6 +13,10 @@
  * (Vorgabe kreuz), DURCHLAUF_BIS_AKT=N (hört auf, sobald Akt N beginnt),
  * DURCHLAUF_NUR_HAUPTQUEST=1 (folgt stur der Hauptquest: nach dem Zielhinweis gleich zum Beginn
  * der nächsten Hauptquest, vor Umsehen und Nebenquests; planer.ts).
+ * DURCHLAUF_PROTOKOLL=ORDNER schreibt das Spielprotokoll (protokoll.ts, Spieltest P1): je Dialogzeile
+ * Foto (hoch 390 × 844) und Eintrag, je Partie Stellung und Züge, je Kartenwechsel die Dauer.
+ * Daraus macht `node skripte/szenenkarten.mjs ORDNER/hoch ZIEL` die Szenenkarten (nur lokal oder
+ * im privaten Repository, die Fotos zeigen Paketbilder).
  */
 import { defineConfig } from "@playwright/test";
 

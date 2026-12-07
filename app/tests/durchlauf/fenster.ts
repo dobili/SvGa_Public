@@ -139,12 +139,12 @@ export async function bedieneDialog(lauf: Lauf, lage: Lage, g: Fenstergedaechtni
     }
     lauf.messung.zeile(d.text);
     merke(lauf, g, `${d.sprecher}: ${d.text}`);
+    await lauf.protokoll?.zeile(lauf.seite, lage);
   }
   const seite = lauf.seite;
   if (d.wahlen.length > 0 && !d.wahlenFrei) {
-    // Neue Wahlen nehmen kurz keinen Tipp an (wahlschutz.ts). Vorher wählte der Lauf schon, der
-    // Tipp verpuffte, und beim zweiten Anlauf galt die Antwort als genommen: Am Viehgitter nahm
-    // der schwache Spieler so nie „Eine Stellung.“, nur „Später.“ (Querformat, 24.11.2026).
+    // Neue Wahlen nehmen kurz keinen Tipp an (wahlschutz.ts); ein verpuffter Tipp zählte sonst als
+    // gewählt (Viehgitter, schwacher Spieler nahm nie „Eine Stellung.“, Querformat, 24.11.2026).
     await seite.waitForTimeout(WAHLSCHUTZ_WARTEN_MS);
     return;
   }
@@ -155,6 +155,7 @@ export async function bedieneDialog(lauf: Lauf, lage: Lage, g: Fenstergedaechtni
     lauf.messung.jetzt.wahlen += 1;
     for (const w of d.wahlen) lauf.messung.jetzt.dialogwoerter += w.trim().split(/\s+/).length;
     lauf.messung.log(`  Antwort: ${d.wahlen[i] ?? ""} (von ${d.wahlen.length})`);
+    lauf.protokoll?.antwort(d.wahlen[i] ?? "");
     const knopf = seite.locator(".abenteuer-dialog-wahlen button").nth(i);
     if (await tippe(lauf, knopf, `Antwort „${d.wahlen[i] ?? ""}“`)) g.gezaehlt = "";
     await seite.waitForTimeout(120);

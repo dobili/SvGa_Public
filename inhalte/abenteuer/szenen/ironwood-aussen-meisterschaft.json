@@ -220,14 +220,12 @@
       "id": "pfoertner"
     },
     {
-      "moebel": "iw5Schornstein",
-      "feld": [48, 4],
-      "versatz": [0, -15]
+      "moebel": "iw5Kesselhaus",
+      "feld": [48, 1]
     },
     {
-      "moebel": "iw5Schornstein",
-      "feld": [51, 5],
-      "versatz": [0, -15]
+      "moebel": "iw8SchuppenRot",
+      "feld": [59, 53]
     },
     {
       "moebel": "iwFassGross",

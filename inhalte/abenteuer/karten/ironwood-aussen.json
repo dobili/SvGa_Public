@@ -16179,12 +16179,12 @@
     },
     {
      "id": 77,
-     "name": "iw5Schornstein",
+     "name": "iw5Kesselhaus",
      "type": "moebel",
      "x": 768,
-     "y": 49,
-     "width": 32,
-     "height": 127,
+     "y": 16,
+     "width": 80,
+     "height": 160,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -16202,19 +16202,19 @@
     },
     {
      "id": 78,
-     "name": "iw5Schornstein",
+     "name": "iw8SchuppenRot",
      "type": "moebel",
-     "x": 816,
-     "y": 65,
-     "width": 32,
-     "height": 127,
+     "x": 944,
+     "y": 848,
+     "width": 48,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 184
+       "value": 904
       },
       {
        "name": "kollision",

@@ -447,7 +447,7 @@
     "herkunft": "von Hand"
   },
   "spiel/eigene/fassade_mietstall.png": {
-    "rahmen": [32, 72, 96, 118],
+    "rahmen": [32, 85, 96, 118],
     "herkunft": "von Hand"
   },
   "spiel/eigene/fassade_schmiede.png": {
@@ -944,6 +944,10 @@
   },
   "spiel/eigene/wohnhaus_giebel_gruen.png": {
     "rahmen": [54, 114, 72, 148],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/kesselhaus_ironwood.png": {
+    "rahmen": [29, 133, 51, 160],
     "herkunft": "von Hand"
   }
 }

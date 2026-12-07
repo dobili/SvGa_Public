@@ -49,9 +49,12 @@ export function useKartenvorstellung(k: Oberweltkern, frei: boolean): Kartenvors
   const naechste = stand && k.welt ? (neueKarten(stand)[0] ?? null) : null;
   const sorte = sorteVon(k, naechste);
   useEffect(() => {
-    if (stand && !stand.vorgestellteKarten) k.schreibe(mitAltbestand(stand));
-    else if (stand && naechste && k.welt && !sorteVon(k, naechste)) {
-      k.schreibe(mitVorgestellterKarte(stand, naechste));
+    // Auf dem neuesten Stand aufbauen (standRef): Andere Effekte desselben Durchgangs schreiben
+    // auch (Erklärungen); mit dem alten `stand` gingen ihre Änderungen verloren.
+    const jetzt = k.standRef.current ?? stand;
+    if (jetzt && !jetzt.vorgestellteKarten) k.schreibe(mitAltbestand(jetzt));
+    else if (jetzt && naechste && k.welt && !sorteVon(k, naechste)) {
+      k.schreibe(mitVorgestellterKarte(jetzt, naechste));
     }
   }, [k, stand, naechste]);
   if (!stand || !sorte || !frei) return { offen: false, fenster: null };

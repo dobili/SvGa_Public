@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 27,
+ "nextobjectid": 28,
  "layers": [
   {
    "id": 1,
@@ -601,7 +601,7 @@
      "id": 4,
      "name": "botDennis",
      "type": "figur",
-     "x": 112,
+     "x": 96,
      "y": 112,
      "width": 16,
      "height": 16,
@@ -974,7 +974,7 @@
      "id": 20,
      "name": "sc27OhrensesselBlickRechts",
      "type": "moebel",
-     "x": 128,
+     "x": 138,
      "y": 80,
      "width": 32,
      "height": 32,
@@ -1018,6 +1018,29 @@
     },
     {
      "id": 22,
+     "name": "cc12BuchOffen",
+     "type": "moebel",
+     "x": 170,
+     "y": 91,
+     "width": 12,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 96.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 23,
      "name": "sc27OhrensesselBlickLinks",
      "type": "moebel",
      "x": 192,
@@ -1040,7 +1063,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 24,
      "name": "mf2Stehlampe",
      "type": "moebel",
      "x": 192,
@@ -1063,7 +1086,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 25,
      "name": "cc4PflanzeK",
      "type": "moebel",
      "x": 16,
@@ -1086,7 +1109,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 26,
      "name": "cc8TuerSuedHolz",
      "type": "moebel",
      "x": 160,
@@ -1114,7 +1137,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 27,
      "name": "cc4Fussmatte",
      "type": "moebel",
      "x": 160,

@@ -2,7 +2,7 @@
   "karte": "wegIronwoodSilicon.rasthaus",
   "datei": "karten/weg-ironwood-silicon-rasthaus.json",
   "art": "innen",
-  "beschreibung": "Das Rasthaus REST STOP an der Schnellstraße, Kasse und Laden der Tankstelle, die Frau Wagner gepachtet hat: weiße Fliesen, hellgraue Wände, Neonlicht. Die Glas-Doppeltür liegt links in der Südwand wie außen. An der Nordwand drei Kühlschränke mit Getränken, ein Fenster, ein Getränke- und ein Kaffeeautomat und ein Zeitungsregal. In der Mitte zwei Regale mit Reiseproviant und Autopflege, rechts die Theke mit der Kasse, hinter der Frau Wagner ab Mittag steht (morgens zählt sie in der Waschhalle nebenan die Münzen, Tagesablauf); davor ein Stehtisch mit zwei Stühlen und einem Kaffeebecher für Fernfahrer.",
+  "beschreibung": "Das Rasthaus REST STOP an der Schnellstraße, Kasse und Laden der Tankstelle, die Frau Wagner gepachtet hat: weiße Fliesen, hellgraue Wände, Neonlicht. Die Glas-Doppeltür liegt links in der Südwand wie außen. An der Nordwand drei Kühlschränke mit Getränken, ein Fenster, ein Getränke- und ein Kaffeeautomat und ein Zeitungsregal. In der Mitte zwei doppelte Warenregale mit Reiseproviant (Dosen, Flaschen, Chips), an der Westwand ein Regal mit Autopflege, rechts die Theke mit der Kasse, hinter der Frau Wagner ab Mittag steht (morgens zählt sie in der Waschhalle nebenan die Münzen, Tagesablauf); davor ein runder Bistrotisch mit zwei Stühlen für Fernfahrer.",
   "wand": "hellgrau",
   "boden": "fliesenWeiss",
   "raster": [
@@ -35,7 +35,9 @@
     {
       "moebel": "sb8Fenster",
       "feld": [5, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [3, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "sb8Getraenkeautomat",
@@ -50,12 +52,24 @@
       "feld": [13, 1]
     },
     {
-      "moebel": "ccRegalA",
+      "moebel": "mf9Vorrat99",
+      "feld": [4, 6]
+    },
+    {
+      "moebel": "mf9Vorrat100",
       "feld": [5, 6]
     },
     {
-      "moebel": "ccRegalB",
+      "moebel": "mf9Vorrat102",
       "feld": [7, 6]
+    },
+    {
+      "moebel": "mf9Vorrat105",
+      "feld": [8, 6]
+    },
+    {
+      "moebel": "cc4Waschmittelregal",
+      "feld": [1, 5]
     },
     {
       "moebel": "iw8Theke4",

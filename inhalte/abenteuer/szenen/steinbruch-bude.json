@@ -2,7 +2,7 @@
   "karte": "steinbruch.bude",
   "datei": "karten/steinbruch-bude.json",
   "art": "innen",
-  "beschreibung": "Die Wellblechbude am Rand der Grube, das Büro von Lars, dem Vorarbeiter im Steinbruch und Zwillingsbruder von Holger: 10 × 6 Kacheln (Bude außen 6 breit, R065). Holzwände, Betonboden. Links an der Nordwand die Spinde und die Garderobe mit den Helmen, darüber der Sprengplan an der Pinnwand, in der Mitte eine Kommode mit der Kaffeemaschine, rechts der Kanonenofen. In der Mitte der Tisch mit der Karte der Grube und zwei Hockern, vorn links die Werkzeugkiste, rechts ein Fass. Die Blechtür liegt im rechten Drittel der Südwand, wie außen.",
+  "beschreibung": "Die Wellblechbude am Rand der Grube, das Büro von Lars, dem Vorarbeiter im Steinbruch und Zwillingsbruder von Holger: 10 × 6 Kacheln (Bude außen 6 breit, R065). Holzwände, Betonboden. Links an der Nordwand die Spinde und die Garderobe mit den Helmen, darüber der Sprengplan an der Pinnwand, in der Mitte eine Kommode mit der Kaffeemaschine, rechts der Kanonenofen. In der Mitte der Tisch mit der Karte der Grube, an dem Lars steht, zwei Hocker direkt davor, vorn links die Werkzeugkiste und ein Seil, rechts ein Kanister und ein Fass. Die Blechtür liegt im rechten Drittel der Südwand, wie außen.",
   "wand": "holz",
   "boden": "stein",
   "raster": [
@@ -46,7 +46,8 @@
     },
     {
       "moebel": "cc5Tisch",
-      "feld": [3, 5],
+      "feld": [5, 4],
+      "versatz": [0, 9],
       "id": "plan"
     },
     {
@@ -57,11 +58,21 @@
     },
     {
       "moebel": "cc4Hocker",
-      "feld": [2, 6]
+      "feld": [5, 6],
+      "zu": "plan"
     },
     {
       "moebel": "cc4Hocker",
-      "feld": [5, 6]
+      "feld": [6, 6],
+      "zu": "plan"
+    },
+    {
+      "moebel": "ld5Seil",
+      "feld": [3, 8]
+    },
+    {
+      "moebel": "rv5Kanister",
+      "feld": [10, 5]
     },
     {
       "moebel": "rv8Werkzeugkiste",

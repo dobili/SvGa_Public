@@ -2,7 +2,7 @@
   "karte": "siliconBay.angelladen",
   "datei": "karten/silicon-bay-angelladen.json",
   "art": "innen",
-  "beschreibung": "Miriams Angelladen BAIT SHOP in der Altstadt von Silicon Bay: Holzwände, alte Dielen, es riecht nach Salz und Ködern. Die Tür liegt in der Mitte der Südwand wie außen. An der Nordwand zwei Fenster, ein Kühlschrank mit Ködern, zwei Ständer mit Angelruten und ein Regal mit Seilen und Leinen. Links die Theke mit der Kasse, hinter der Miriam steht; rechts Fischkisten und ein Eimer, in der Südwestecke ein Netzgestell zum Flicken.",
+  "beschreibung": "Miriams Angelladen BAIT SHOP in der Altstadt von Silicon Bay: Holzwände, alte Dielen, es riecht nach Salz und Ködern. Die Tür liegt in der Mitte der Südwand wie außen. An der Nordwand zwei Fenster, ein Kühlschrank mit Ködern, zwei Ständer mit Angelruten und ein Regal mit Seilen und Leinen. Links die Theke mit der Kasse, hinter der Miriam steht; in der Mitte ein Auslagetisch mit einer Kiste Haken und einem Eimer Köder, rechts Fischkisten und ein Eimer, in der Südwestecke ein Netzgestell zum Flicken.",
   "wand": "holz",
   "boden": "dielen",
   "raster": [
@@ -54,7 +54,22 @@
     {
       "moebel": "rv5Kasse",
       "auf": "theke",
-      "versatz": [8, -9]
+      "versatz": [18, -9]
+    },
+    {
+      "moebel": "pd6Klapptisch",
+      "feld": [7, 6],
+      "id": "auslage"
+    },
+    {
+      "moebel": "sb5Kiste",
+      "auf": "auslage",
+      "versatz": [-8, 0]
+    },
+    {
+      "moebel": "pdEimer",
+      "auf": "auslage",
+      "versatz": [8, 0]
     },
     {
       "moebel": "sb5Fischkiste",
@@ -106,6 +121,6 @@
       "feld": [7, 11]
     }
   ],
-  "figuren": [{ "name": "botMiriam", "feld": [3, 4] }],
+  "figuren": [{ "name": "botMiriam", "feld": [2, 4] }],
   "zustand": ["neu", "gebraucht", "alt"]
 }

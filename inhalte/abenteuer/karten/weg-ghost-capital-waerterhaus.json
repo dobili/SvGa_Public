@@ -567,7 +567,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "unten"
+       "value": "links"
       }
      ]
     },
@@ -741,7 +741,7 @@
      "id": 11,
      "name": "es9TischDunkel",
      "type": "moebel",
-     "x": 48,
+     "x": 96,
      "y": 96,
      "width": 32,
      "height": 32,
@@ -764,7 +764,7 @@
      "id": 12,
      "name": "es7StuhlR",
      "type": "moebel",
-     "x": 32,
+     "x": 86,
      "y": 96,
      "width": 16,
      "height": 32,
@@ -785,11 +785,11 @@
     },
     {
      "id": 13,
-     "name": "es7StuhlL",
+     "name": "rv8Truhe",
      "type": "moebel",
-     "x": 80,
+     "x": 16,
      "y": 96,
-     "width": 16,
+     "width": 32,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -810,7 +810,7 @@
      "id": 14,
      "name": "es7Brett",
      "type": "moebel",
-     "x": 58,
+     "x": 106,
      "y": 108,
      "width": 12,
      "height": 9,
@@ -833,7 +833,7 @@
      "id": 15,
      "name": "es7Kerze",
      "type": "moebel",
-     "x": 64,
+     "x": 112,
      "y": 92,
      "width": 16,
      "height": 16,

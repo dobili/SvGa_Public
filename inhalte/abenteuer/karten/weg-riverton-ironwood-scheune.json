@@ -871,8 +871,8 @@
      "id": 14,
      "name": "cc5Tisch",
      "type": "moebel",
-     "x": 112,
-     "y": 96,
+     "x": 92,
+     "y": 89,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -881,7 +881,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 120
+       "value": 113
       },
       {
        "name": "kollision",
@@ -894,8 +894,8 @@
      "id": 15,
      "name": "cc4Brett",
      "type": "moebel",
-     "x": 122,
-     "y": 109,
+     "x": 102,
+     "y": 102,
      "width": 12,
      "height": 9,
      "rotation": 0,
@@ -904,7 +904,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 120.001
+       "value": 113.001
       },
       {
        "name": "kollision",
@@ -917,7 +917,7 @@
      "id": 16,
      "name": "cc4Hocker",
      "type": "moebel",
-     "x": 96,
+     "x": 92,
      "y": 112,
      "width": 16,
      "height": 16,
@@ -940,7 +940,7 @@
      "id": 17,
      "name": "cc4Hocker",
      "type": "moebel",
-     "x": 144,
+     "x": 108,
      "y": 112,
      "width": 16,
      "height": 16,

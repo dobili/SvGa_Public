@@ -4944,7 +4944,7 @@
           "von": 3,
           "bis": 6,
           "karte": "siliconBay.angelladen",
-          "feld": [3, 4],
+          "feld": [2, 4],
           "tut": "steht"
         },
         {
@@ -4952,7 +4952,7 @@
           "von": 6,
           "bis": 21,
           "karte": "siliconBay.angelladen",
-          "feld": [3, 4],
+          "feld": [2, 4],
           "tut": "steht"
         },
         {
@@ -4960,7 +4960,7 @@
           "von": 21,
           "bis": 0,
           "karte": "siliconBay.angelladen",
-          "feld": [3, 4],
+          "feld": [2, 4],
           "tut": "steht"
         },
         {
@@ -5326,7 +5326,7 @@
           "von": 6,
           "bis": 21,
           "karte": "portDelacroix.kaffeeladen",
-          "feld": [6, 4],
+          "feld": [7, 4],
           "tut": "steht"
         },
         {
@@ -5334,7 +5334,7 @@
           "von": 21,
           "bis": 3,
           "karte": "portDelacroix.kaffeeladen",
-          "feld": [6, 4],
+          "feld": [7, 4],
           "tut": "steht"
         },
         {
@@ -6332,7 +6332,7 @@
           "von": 4,
           "bis": 6,
           "karte": "lockport.bauernhaus",
-          "feld": [7, 7],
+          "feld": [6, 7],
           "tut": "steht"
         },
         {
@@ -6340,7 +6340,7 @@
           "von": 6,
           "bis": 21,
           "karte": "lockport.bauernhaus",
-          "feld": [7, 7],
+          "feld": [6, 7],
           "tut": "steht"
         },
         {
@@ -6348,7 +6348,7 @@
           "von": 21,
           "bis": 1,
           "karte": "lockport.bauernhaus",
-          "feld": [7, 7],
+          "feld": [6, 7],
           "tut": "steht"
         },
         {
@@ -6366,7 +6366,7 @@
           "von": 8,
           "bis": 21,
           "karte": "lockport.huette",
-          "feld": [6, 6],
+          "feld": [5, 6],
           "tut": "steht"
         },
         {
@@ -6374,7 +6374,7 @@
           "von": 21,
           "bis": 5,
           "karte": "lockport.huette",
-          "feld": [6, 6],
+          "feld": [5, 6],
           "tut": "steht"
         },
         {
@@ -6392,7 +6392,7 @@
           "von": 1,
           "bis": 6,
           "karte": "riverton.pegelhaus",
-          "feld": [4, 5],
+          "feld": [3, 4],
           "tut": "steht"
         },
         {
@@ -6400,7 +6400,7 @@
           "von": 6,
           "bis": 21,
           "karte": "riverton.pegelhaus",
-          "feld": [4, 5],
+          "feld": [3, 4],
           "tut": "steht"
         },
         {
@@ -6408,7 +6408,7 @@
           "von": 21,
           "bis": 22,
           "karte": "riverton.pegelhaus",
-          "feld": [4, 5],
+          "feld": [3, 4],
           "tut": "steht"
         },
         {
@@ -6580,7 +6580,7 @@
           "von": 16,
           "bis": 21,
           "karte": "ironwood.pfoertnerhaus",
-          "feld": [5, 5],
+          "feld": [5, 3],
           "tut": "steht"
         },
         {
@@ -6588,7 +6588,7 @@
           "von": 21,
           "bis": 6,
           "karte": "ironwood.pfoertnerhaus",
-          "feld": [5, 5],
+          "feld": [5, 3],
           "tut": "steht"
         },
         {
@@ -6596,7 +6596,7 @@
           "von": 6,
           "bis": 13,
           "karte": "ironwood.pfoertnerhaus",
-          "feld": [5, 5],
+          "feld": [5, 3],
           "tut": "steht"
         },
         {
@@ -6648,7 +6648,7 @@
           "von": 3,
           "bis": 6,
           "karte": "ironwood.wohnungBlau",
-          "feld": [8, 6],
+          "feld": [5, 6],
           "tut": "steht"
         },
         {
@@ -6656,7 +6656,7 @@
           "von": 6,
           "bis": 21,
           "karte": "ironwood.wohnungBlau",
-          "feld": [8, 6],
+          "feld": [5, 6],
           "tut": "steht"
         },
         {
@@ -6664,7 +6664,7 @@
           "von": 21,
           "bis": 0,
           "karte": "ironwood.wohnungBlau",
-          "feld": [8, 6],
+          "feld": [5, 6],
           "tut": "steht"
         },
         {
@@ -6716,7 +6716,7 @@
           "von": 2,
           "bis": 6,
           "karte": "ironwood.wohnungGrau",
-          "feld": [8, 6],
+          "feld": [3, 3],
           "tut": "steht"
         },
         {
@@ -6724,7 +6724,7 @@
           "von": 6,
           "bis": 21,
           "karte": "ironwood.wohnungGrau",
-          "feld": [8, 6],
+          "feld": [3, 3],
           "tut": "steht"
         },
         {
@@ -6732,7 +6732,7 @@
           "von": 21,
           "bis": 23,
           "karte": "ironwood.wohnungGrau",
-          "feld": [8, 6],
+          "feld": [3, 3],
           "tut": "steht"
         },
         {
@@ -6750,7 +6750,7 @@
           "von": 6,
           "bis": 21,
           "karte": "ironwood.werkstatt",
-          "feld": [5, 5],
+          "feld": [5, 4],
           "tut": "steht"
         },
         {
@@ -6758,7 +6758,7 @@
           "von": 21,
           "bis": 3,
           "karte": "ironwood.werkstatt",
-          "feld": [5, 5],
+          "feld": [5, 4],
           "tut": "steht"
         },
         {

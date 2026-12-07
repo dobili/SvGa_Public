@@ -43,6 +43,7 @@
     {
       "moebel": "sc27OhrensesselBlickRechts",
       "feld": [2, 5],
+      "versatz": [10, 0],
       "zu": "tisch"
     },
     {

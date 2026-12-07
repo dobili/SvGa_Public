@@ -2,7 +2,7 @@
   "karte": "wegRivertonIronwood.scheune",
   "datei": "karten/weg-riverton-ironwood-scheune.json",
   "art": "innen",
-  "beschreibung": "Die Scheune am Kanalweg, in der Holger arbeitet, der Zwillingsbruder von Lars aus dem Steinbruch: 13 × 8 Kacheln (Scheune außen 8 breit, R065). Holzwände, Betonboden. Links Heuballen an der Nordwand, daneben die Werkbank und die Werkzeugkiste, rechts der beladene Leiterwagen und unter der Ladeluke die Leiter zum Heuboden. An der Ostwand zwei Fässer. Mitten in der Scheune ein Tisch mit einem Brett und zwei Hockern, an dem Holger nach Feierabend spielt; vorn links ein Holzstapel, rechts ein Bretterstapel. Das Schiebetor ist eine Doppeltür im linken Drittel der Südwand, wie außen.",
+  "beschreibung": "Die Scheune am Kanalweg, in der Holger arbeitet, der Zwillingsbruder von Lars aus dem Steinbruch: 13 × 8 Kacheln (Scheune außen 8 breit, R065). Holzwände, Betonboden. Links Heuballen an der Nordwand, daneben die Werkbank und die Werkzeugkiste, rechts der beladene Leiterwagen und unter der Ladeluke die Leiter zum Heuboden. An der Ostwand zwei Fässer. Mitten in der Scheune ein Tisch mit einem Brett, an dem Holger steht und nach Feierabend spielt, zwei Hocker direkt davor; vorn links ein Holzstapel, rechts ein Bretterstapel. Das Schiebetor ist eine Doppeltür im linken Drittel der Südwand, wie außen.",
   "wand": "holz",
   "boden": "stein",
   "raster": [
@@ -58,7 +58,8 @@
     },
     {
       "moebel": "cc5Tisch",
-      "feld": [7, 6],
+      "feld": [6, 5],
+      "versatz": [-4, 9],
       "id": "tisch"
     },
     {
@@ -68,11 +69,15 @@
     },
     {
       "moebel": "cc4Hocker",
-      "feld": [6, 7]
+      "feld": [6, 7],
+      "versatz": [-4, 0],
+      "zu": "tisch"
     },
     {
       "moebel": "cc4Hocker",
-      "feld": [9, 7]
+      "feld": [7, 7],
+      "versatz": [-4, 0],
+      "zu": "tisch"
     },
     {
       "moebel": "cc4Holzstapel",

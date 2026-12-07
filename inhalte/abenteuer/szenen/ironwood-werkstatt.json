@@ -2,7 +2,7 @@
   "karte": "ironwood.werkstatt",
   "datei": "karten/ironwood-werkstatt.json",
   "art": "innen",
-  "beschreibung": "Die kleine Werkstatt am Werksgelände von Ironwood, in der Katrin Maschinen und Fahrräder repariert: 9 × 6 Kacheln (Bau außen 4 breit, R065). Backsteinwände, Betonboden. An der Nordwand links die Lochwand mit Werkzeug über der Werkzeugkiste, in der Mitte die Werkbank, rechts der Werkzeugschrank. Vorn links ein Stapel alter Reifen, rechts ein Kanister und ein Fass, auf dem Boden eine Farbdose. Die Tür liegt im mittleren Drittel der Südwand, wie außen.",
+  "beschreibung": "Die kleine Werkstatt am Werksgelände von Ironwood, in der Katrin Maschinen und Fahrräder repariert: 9 × 6 Kacheln (Bau außen 4 breit, R065). Backsteinwände, Betonboden. An der Nordwand links die Lochwand mit Werkzeug über der Werkzeugkiste, in der Mitte die Werkbank, rechts der Werkzeugschrank. Vorn links ein Stapel alter Reifen, rechts ein Kanister und ein Fass, neben der Werkbank eine Farbdose. Links liegt ein Fahrrad kopfüber zur Reparatur; Katrin steht direkt an der Werkbank. Die Tür liegt im mittleren Drittel der Südwand, wie außen.",
   "wand": "backstein",
   "boden": "stein",
   "raster": [
@@ -39,7 +39,11 @@
     },
     {
       "moebel": "rv8Farbdose",
-      "feld": [7, 4]
+      "feld": [7, 3]
+    },
+    {
+      "moebel": "mf12FahrradKopfueber",
+      "feld": [2, 5]
     },
     {
       "moebel": "dsReifen",
@@ -90,7 +94,7 @@
   "figuren": [
     {
       "name": "botKatrin",
-      "feld": [5, 5],
+      "feld": [5, 4],
       "blick": "oben"
     }
   ],

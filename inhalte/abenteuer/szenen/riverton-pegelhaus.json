@@ -2,7 +2,7 @@
   "karte": "riverton.pegelhaus",
   "datei": "karten/riverton-pegelhaus.json",
   "art": "innen",
-  "beschreibung": "Das weiße Pegelhaus am Flussufer von Riverton, in dem Mara den Wasserstand misst: ein kleiner Raum, 8 × 6 Kacheln (Haus außen 3 breit, kleinste Größe nach R065). Helle Wände, Dielen. An der Nordwand links das Pult mit dem Funkgerät und dem Stuhl davor, darüber die Wanduhr, rechts ein Fenster zum Fluss, das Thermometer und ein schmales Regal mit Messbüchern. An der Ostwand eine Kommode mit der Kaffeemaschine, links ein aufgerolltes Seil und eine Pflanze. Alles hat seinen Platz, nichts liegt herum. Die Tür liegt mittig in der Südwand, wie außen.",
+  "beschreibung": "Das weiße Pegelhaus am Flussufer von Riverton, in dem Mara den Wasserstand misst: ein kleiner Raum, 8 × 6 Kacheln (Haus außen 3 breit, kleinste Größe nach R065). Helle Wände, Dielen. An der Nordwand links das Pult mit dem Funkgerät und dem Stuhl davor, darüber die Pinnwand mit den Pegelständen, daneben die Wanduhr, rechts ein Fenster zum Fluss, das Thermometer und ein schmales Regal mit Messbüchern. An der Ostwand eine Kommode mit der Kaffeemaschine, links ein Rettungsring, ein aufgerolltes Seil und zwei Fässer, rechts eine Pflanze. Mara steht neben dem Pult. Alles hat seinen Platz, nichts liegt herum. Die Tür liegt mittig in der Südwand, wie außen.",
   "wand": "creme",
   "boden": "dielen",
   "raster": [
@@ -33,6 +33,11 @@
       "feld": [1, 3],
       "zu": "pult",
       "versatz": [8, 0]
+    },
+    {
+      "moebel": "mf4Pinnwand",
+      "feld": [1, 1],
+      "an_wand": true
     },
     {
       "moebel": "mfc9Wanduhr",
@@ -80,10 +85,6 @@
       "feld": [3, 8]
     },
     {
-      "moebel": "cc4Hocker",
-      "feld": [7, 8]
-    },
-    {
       "moebel": "rv8Pflanze",
       "feld": [8, 7]
     },
@@ -116,7 +117,7 @@
   "figuren": [
     {
       "name": "botMara",
-      "feld": [4, 5],
+      "feld": [3, 4],
       "blick": "links"
     }
   ],

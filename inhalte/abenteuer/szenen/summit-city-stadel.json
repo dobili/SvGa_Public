@@ -2,7 +2,7 @@
   "karte": "summitCity.stadel",
   "datei": "karten/summit-city-stadel.json",
   "art": "innen",
-  "beschreibung": "Der Heustadel am Südweg von Summit City, innen eine Schachstube (Bot-Welle 6, GM Novak): Lärchenbretter, alte Dielen, es riecht nach Heu und Ofenrauch. Der Großmeister im Ruhestand hat den Stadel ausgebaut und nur zwei Heuhaufen an der Ostwand gelassen, „damit er nicht vergisst, wo er wohnt“, rechts vorn. An der Nordwand zwei Bücherregale mit Turnierbüchern, dazwischen zwei gerahmte Endspieldiagramme, rechts der Kanonenofen. In der Mitte auf dem Teppich der runde Tisch mit Brett und Figuren zwischen zwei grünen Ohrensesseln, links die Stehlampe und eine Truhe. Die Tür liegt wie außen in der Mitte der Südwand.",
+  "beschreibung": "Der Heustadel am Südweg von Summit City, innen eine Schachstube (Bot-Welle 6, GM Novak): Lärchenbretter, alte Dielen, es riecht nach Heu und Ofenrauch. Der Großmeister im Ruhestand hat den Stadel ausgebaut und nur zwei Heuhaufen an der Ostwand gelassen, „damit er nicht vergisst, wo er wohnt“, rechts vorn. An der Nordwand links zwei Bücherregale mit Turnierbüchern, daneben zwei gerahmte Endspieldiagramme, rechts der Kanonenofen. In der Mitte auf dem Teppich der runde Tisch mit Brett und Figuren zwischen zwei grünen Ohrensesseln, links die Stehlampe und eine geschlossene Truhe; Novak steht neben seinem Sessel am Ofen. Die Tür liegt wie außen in der Mitte der Südwand.",
   "wand": "holz",
   "boden": "dielen",
   "zustand": ["gebraucht", "alt", "neu"],
@@ -93,7 +93,7 @@
       "feld": [1, 4]
     },
     {
-      "moebel": "mf7Truhe",
+      "moebel": "rv8Truhe",
       "feld": [1, 6]
     }
   ],

@@ -2,7 +2,7 @@
   "karte": "lockport.bauernhaus",
   "datei": "karten/lockport-bauernhaus.json",
   "art": "innen",
-  "beschreibung": "Das Bauernhaus am Nordkai von Lockport, Erdgeschoss: die Wohnküche der Familie von Dennis, 13 × 7 Kacheln (passt nach R065 ins Bauernhaus außen, 8 breit). Holzwände, Dielen. An der Nordwand links Kühlschrank, Herd und die Küchentheke mit Spüle unter dem Fenster, daneben ein Küchenschrank an der Westwand. In der Mitte der runde Familientisch mit zwei Stühlen und einem kleinen Brett, auf dem eine Stellung aufgebaut ist: Dennis' Plan für die nächste Partie. Rechts an der Nordwand das Bücherregal und das Schachregal mit Heften und Partien, ganz rechts die Innentür zur Treppe und zu den Zimmern von Philipp und Svenja oben. Davor zwei grüne Ohrensessel um einen kleinen runden Tisch, eine Stehlampe in der Ecke, eine Pflanze an der Westwand. Die Tür liegt in der Südwand im rechten Drittel, wie außen.",
+  "beschreibung": "Das Bauernhaus am Nordkai von Lockport, Erdgeschoss: die Wohnküche der Familie von Dennis, 13 × 7 Kacheln (passt nach R065 ins Bauernhaus außen, 8 breit). Holzwände, Dielen. An der Nordwand links Kühlschrank, Herd und die Küchentheke mit Spüle unter dem Fenster, daneben ein Küchenschrank an der Westwand. In der Mitte der runde Familientisch mit zwei Stühlen und einem kleinen Brett, auf dem eine Stellung aufgebaut ist: Dennis' Plan für die nächste Partie; Dennis steht direkt rechts am Tisch. Rechts an der Nordwand das Bücherregal und das Schachregal mit Heften und Partien, ganz rechts die Innentür zur Treppe und zu den Zimmern von Philipp und Svenja oben. Davor zwei grüne Ohrensessel um einen kleinen runden Tisch mit einem aufgeschlagenen Partienbuch, eine Stehlampe in der Ecke, eine Pflanze an der Westwand. Die Tür liegt in der Südwand im rechten Drittel, wie außen.",
   "wand": "holz",
   "boden": "dielen",
   "raster": [
@@ -104,12 +104,17 @@
     {
       "moebel": "sc27OhrensesselBlickRechts",
       "feld": [8, 5],
+      "versatz": [10, 0],
       "zu": "sesseltisch"
     },
     {
       "moebel": "mf7CouchtischRund",
       "feld": [10, 5],
       "id": "sesseltisch"
+    },
+    {
+      "moebel": "cc12BuchOffen",
+      "auf": "sesseltisch"
     },
     {
       "moebel": "sc27OhrensesselBlickLinks",
@@ -157,7 +162,7 @@
   "figuren": [
     {
       "name": "botDennis",
-      "feld": [7, 7],
+      "feld": [6, 7],
       "blick": "links"
     }
   ],

@@ -2,7 +2,7 @@
   "karte": "portDelacroix.kaffeeladen",
   "datei": "karten/port-delacroix-kaffeeladen.json",
   "art": "innen",
-  "beschreibung": "Das kleine Café im mintgrünen Holzladen mit Veranda in Port Delacroix (Schild COFFEE): grüne Wände, alte Dielen, es riecht nach Kaffee und Zichorie. Die Tür liegt in der Mitte der Südwand wie außen. An der Nordwand zwei Fenster, dazwischen die Anrichte mit der Kaffeemaschine, rechts ein Regal mit Hutschachteln: Fiona näht abends Hüte und verkauft sie hier. Davor die Theke mit der Kasse, hinter der Fiona steht. Vorn zwei Tische mit je zwei Stühlen, eine Tasse und ein Stück Kuchen, Pflanzen in zwei Ecken.",
+  "beschreibung": "Das kleine Café im mintgrünen Holzladen mit Veranda in Port Delacroix (Schild COFFEE): grüne Wände, alte Dielen, es riecht nach Kaffee und Zichorie. Die Tür liegt in der Mitte der Südwand wie außen. An der Nordwand zwei Fenster, dazwischen die Anrichte mit der Kaffeemaschine, rechts ein Regal mit Hutschachteln, zwei weitere stehen davor: Fiona näht abends Hüte und verkauft sie hier. Davor die Theke mit der Kasse und rechts daneben die Kuchenvitrine, hinter der Theke steht Fiona. Vorn zwei Tische mit je zwei Stühlen, auf einem ein benutzter Teller, Pflanzen in zwei Ecken.",
   "wand": "gruen",
   "boden": "dielen",
   "raster": [
@@ -51,16 +51,16 @@
       "auf": "hutregal"
     },
     {
-      "moebel": "mf2Hutschachtel",
+      "moebel": "mf12Hutschachtel",
       "feld": [11, 4]
+    },
+    {
+      "moebel": "mf12Hutschachtel",
+      "feld": [12, 4]
     },
     {
       "moebel": "ca7Pflanze",
       "feld": [1, 5]
-    },
-    {
-      "moebel": "cc4Hocker",
-      "feld": [3, 4]
     },
     {
       "moebel": "sc7Theke",
@@ -70,7 +70,11 @@
     {
       "moebel": "rv5Kasse",
       "auf": "theke",
-      "versatz": [8, -9]
+      "versatz": [-14, -9]
+    },
+    {
+      "moebel": "mf5Kuchenvitrine",
+      "feld": [8, 5]
     },
     {
       "moebel": "gt7Tisch",
@@ -140,6 +144,6 @@
       "feld": [7, 11]
     }
   ],
-  "figuren": [{ "name": "botFiona", "feld": [6, 3] }],
+  "figuren": [{ "name": "botFiona", "feld": [7, 4], "blick": "links" }],
   "zustand": ["neu", "gebraucht", "alt"]
 }

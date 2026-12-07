@@ -2,7 +2,7 @@
   "karte": "wegGhostCapital.waerterhaus",
   "datei": "karten/weg-ghost-capital-waerterhaus.json",
   "art": "innen",
-  "beschreibung": "Das Wärterhaus am Leuchtturm von innen (Bot-Welle 8, 2.12.2026): eine niedrige Stube mit Holzwänden, in der Mats wohnt, der Nachtwärter, der nachts auf das Feuer achtet, wenn Abe schläft. Links unter dem Fenster der dunkle Tisch mit einem kleinen Brett und einer Kerze, zwei Stühle; in der Ecke darunter sein Bett. An der Nordwand der Kleiderschrank und die Seekarte, rechts der Kanonenofen. An der Ostwand ein Rettungsring, eine Kiste und ein Fass. Die Tür liegt rechts in der Südwand wie außen (Spalte 6 von 8).",
+  "beschreibung": "Das Wärterhaus am Leuchtturm von innen (Bot-Welle 8, 2.12.2026): eine niedrige Stube mit Holzwänden, in der Mats wohnt, der Nachtwärter, der nachts auf das Feuer achtet, wenn Abe schläft. In der Nordwestecke sein Bett, darunter eine Seekiste. In der Mitte der dunkle Tisch mit einem kleinen Brett und einer Kerze, links ein Stuhl für den Gast, rechts steht Mats. An der Nordwand der Kleiderschrank und die Seekarte, rechts der Kanonenofen. An der Ostwand ein Rettungsring, eine Kiste und ein Fass. Die Tür liegt rechts in der Südwand wie außen (Spalte 6 von 8).",
   "wand": "holz",
   "boden": "dielen",
   "zustand": ["gebraucht", "alt"],
@@ -59,18 +59,18 @@
     },
     {
       "moebel": "es9TischDunkel",
-      "feld": [3, 6],
+      "feld": [6, 6],
       "id": "tisch"
     },
     {
       "moebel": "es7StuhlR",
-      "feld": [2, 6],
+      "feld": [5, 6],
+      "versatz": [6, 0],
       "zu": "tisch"
     },
     {
-      "moebel": "es7StuhlL",
-      "feld": [5, 6],
-      "zu": "tisch"
+      "moebel": "rv8Truhe",
+      "feld": [1, 6]
     },
     {
       "moebel": "es7Brett",
@@ -112,7 +112,7 @@
     {
       "name": "botMats",
       "feld": [8, 6],
-      "blick": "unten"
+      "blick": "links"
     }
   ],
   "belebung": []

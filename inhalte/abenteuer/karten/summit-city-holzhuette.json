@@ -609,7 +609,7 @@
      "id": 11,
      "name": "es7StuhlR",
      "type": "moebel",
-     "x": 64,
+     "x": 70,
      "y": 80,
      "width": 16,
      "height": 32,
@@ -679,7 +679,7 @@
      "name": "cc4Holzstapel",
      "type": "moebel",
      "x": 128,
-     "y": 80,
+     "y": 48,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -688,7 +688,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 104
+       "value": 72
       },
       {
        "name": "kollision",

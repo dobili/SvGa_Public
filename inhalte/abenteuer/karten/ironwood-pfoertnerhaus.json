@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 15,
+ "nextobjectid": 16,
  "layers": [
   {
    "id": 1,
@@ -396,7 +396,7 @@
      "name": "botNele",
      "type": "figur",
      "x": 80,
-     "y": 80,
+     "y": 48,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -552,7 +552,7 @@
      "name": "pd6Kommode",
      "type": "moebel",
      "x": 112,
-     "y": 80,
+     "y": 64,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -561,7 +561,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 104
+       "value": 88
       },
       {
        "name": "kollision",
@@ -575,7 +575,7 @@
      "name": "mf5Kaffeemaschine",
      "type": "moebel",
      "x": 120,
-     "y": 67,
+     "y": 51,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -584,7 +584,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 104.001
+       "value": 88.001
       },
       {
        "name": "kollision",
@@ -618,6 +618,29 @@
     },
     {
      "id": 13,
+     "name": "sb8Wasserspender",
+     "type": "moebel",
+     "x": 128,
+     "y": 96,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 120
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 14,
      "name": "rv5TuerSuedHell",
      "type": "moebel",
      "x": 64,
@@ -645,7 +668,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "gt7Fussmatte",
      "type": "moebel",
      "x": 64,

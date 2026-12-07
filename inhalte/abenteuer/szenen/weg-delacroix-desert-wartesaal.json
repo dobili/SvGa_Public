@@ -2,7 +2,7 @@
   "karte": "wegDelacroixDesert.wartesaal",
   "datei": "karten/weg-delacroix-desert-wartesaal.json",
   "art": "innen",
-  "beschreibung": "Der Wartesaal des kleinen Wüstenbahnhofs aus Lehm (Schild DEPOT) am Canyonpfad: cremefarbener Putz, alte Dielen, es ist kühl. Die Tür liegt links in der Südwand wie außen. In der Nordwestecke ein Kanonenofen für die kalten Wüstennächte, daneben die Fahrplantafel und ein Fenster zu den Gleisen, rechts gestapelte Gepäckkisten. Vor dem Fenster der Fahrkartenschalter mit einer Petroleumlampe, hinter dem Amaya steht. Zwei Wartebänke, ein Fass und eine Pflanze.",
+  "beschreibung": "Der Wartesaal des kleinen Wüstenbahnhofs aus Lehm (Schild DEPOT) am Canyonpfad: cremefarbener Putz, alte Dielen, es ist kühl. Die Tür liegt links in der Südwand wie außen. In der Nordwestecke ein Kanonenofen für die kalten Wüstennächte, daneben die Fahrplantafel und ein Fenster zu den Gleisen, rechts gestapelte Gepäckkisten. Vor dem Fenster der Fahrkartenschalter mit einer Petroleumlampe, hinter dem Amaya steht. Zwei Wartebänke, ein vergessener Koffer neben der Tür, Fässer und eine Pflanze.",
   "wand": "creme",
   "boden": "dielen",
   "raster": [
@@ -34,8 +34,8 @@
       "an_wand": true
     },
     {
-      "moebel": "pd6Kistenstapel",
-      "feld": [10, 1]
+      "moebel": "gt14Kisten",
+      "feld": [10, 2]
     },
     {
       "moebel": "rv8SchalterA",
@@ -70,7 +70,7 @@
       "feld": [10, 9]
     },
     {
-      "moebel": "ld5Seil",
+      "moebel": "rv8Koffer",
       "feld": [1, 9]
     },
     {

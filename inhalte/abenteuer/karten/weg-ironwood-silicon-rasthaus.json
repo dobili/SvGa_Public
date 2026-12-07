@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 22,
+ "nextobjectid": 25,
  "layers": [
   {
    "id": 1,
@@ -751,10 +751,10 @@
      "id": 7,
      "name": "sb8Fenster",
      "type": "moebel",
-     "x": 80,
-     "y": 16,
-     "width": 32,
-     "height": 32,
+     "x": 83,
+     "y": 22,
+     "width": 26,
+     "height": 26,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -767,6 +767,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
       }
      ]
     },
@@ -841,11 +846,11 @@
     },
     {
      "id": 11,
-     "name": "ccRegalA",
+     "name": "mf9Vorrat99",
      "type": "moebel",
-     "x": 80,
+     "x": 64,
      "y": 96,
-     "width": 32,
+     "width": 16,
      "height": 48,
      "rotation": 0,
      "visible": true,
@@ -864,11 +869,11 @@
     },
     {
      "id": 12,
-     "name": "ccRegalB",
+     "name": "mf9Vorrat100",
      "type": "moebel",
-     "x": 112,
+     "x": 80,
      "y": 96,
-     "width": 32,
+     "width": 16,
      "height": 48,
      "rotation": 0,
      "visible": true,
@@ -887,6 +892,75 @@
     },
     {
      "id": 13,
+     "name": "mf9Vorrat102",
+     "type": "moebel",
+     "x": 112,
+     "y": 96,
+     "width": 16,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 136
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "name": "mf9Vorrat105",
+     "type": "moebel",
+     "x": 128,
+     "y": 96,
+     "width": 16,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 136
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "name": "cc4Waschmittelregal",
+     "type": "moebel",
+     "x": 16,
+     "y": 80,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 120
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 16,
      "name": "iw8Theke4",
      "type": "moebel",
      "x": 144,
@@ -909,7 +983,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 17,
      "name": "rv5Kasse",
      "type": "moebel",
      "x": 184,
@@ -932,7 +1006,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 18,
      "name": "ca7Tisch",
      "type": "moebel",
      "x": 176,
@@ -955,7 +1029,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 19,
      "name": "ca7StuhlRechts",
      "type": "moebel",
      "x": 160,
@@ -978,7 +1052,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 20,
      "name": "ca7StuhlLinks",
      "type": "moebel",
      "x": 208,
@@ -1001,7 +1075,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 21,
      "name": "sb8Pflanze",
      "type": "moebel",
      "x": 224,
@@ -1024,7 +1098,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 22,
      "name": "cc4Fussmatte",
      "type": "moebel",
      "x": 32,
@@ -1047,7 +1121,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 23,
      "name": "cc4Fussmatte",
      "type": "moebel",
      "x": 48,
@@ -1070,7 +1144,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 24,
      "name": "cc13GlastuerSuedDoppel",
      "type": "moebel",
      "x": 32,

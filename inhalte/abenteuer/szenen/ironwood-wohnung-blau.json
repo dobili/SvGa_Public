@@ -2,7 +2,7 @@
   "karte": "ironwood.wohnungBlau",
   "datei": "karten/ironwood-wohnung-blau.json",
   "art": "innen",
-  "beschreibung": "Die Wohnung im Erdgeschoss des blauen Stadthauses von Ironwood, in der Jana mit ihrer Schwester Johanna wohnt: 11 × 7 Kacheln (Haus außen 6 breit, R065). Helle Wände, heller Holzboden. Links Janas Bett mit dem Kopf an der Westwand und ein Fenster, in der Mitte der Nordwand die Tür zum Treppenhaus (das Haus hat drei Geschosse), rechts zwei Bücherregale voller Schachbücher. Links auf einem runden Teppich der Tisch mit dem Brett, auf dem eine Studie steht, zwei Stühle; an der Westwand eine Stehlampe, vorn Pflanzen; der Gang von der Tür bleibt frei. Die gläserne Doppeltür liegt mittig in der Südwand, wie außen.",
+  "beschreibung": "Die Wohnung im Erdgeschoss des blauen Stadthauses von Ironwood, in der Jana mit ihrer Schwester Johanna wohnt: 11 × 7 Kacheln (Haus außen 6 breit, R065). Helle Wände, heller Holzboden. Links Janas Bett mit dem Kopf an der Westwand und ein Fenster, in der Mitte der Nordwand die Tür zum Treppenhaus (das Haus hat drei Geschosse), rechts zwei Bücherregale voller Schachbücher und davor ein gelber Lesesessel. Links auf einem runden Teppich der Tisch mit dem Brett, auf dem eine Studie steht, zwei Stühle; an der Westwand eine Stehlampe, vorn Pflanzen; der Gang von der Tür bleibt frei. Jana steht direkt rechts neben dem Tisch und sucht an der Studie eine elegante Lösung. Die gläserne Doppeltür liegt mittig in der Südwand, wie außen.",
   "wand": "creme",
   "boden": "holzHell",
   "raster": [
@@ -82,6 +82,10 @@
       "feld": [1, 5]
     },
     {
+      "moebel": "pd6SesselGelb",
+      "feld": [9, 5]
+    },
+    {
       "moebel": "rv8Pflanze",
       "feld": [11, 7]
     },
@@ -132,7 +136,7 @@
   "figuren": [
     {
       "name": "botJana",
-      "feld": [8, 6],
+      "feld": [5, 6],
       "blick": "links"
     }
   ],

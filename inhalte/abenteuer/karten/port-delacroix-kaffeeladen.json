@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 26,
+ "nextobjectid": 27,
  "layers": [
   {
    "id": 1,
@@ -599,12 +599,19 @@
      "id": 3,
      "name": "botFiona",
      "type": "figur",
-     "x": 96,
-     "y": 48,
+     "x": 112,
+     "y": 64,
      "width": 16,
      "height": 16,
      "rotation": 0,
-     "visible": true
+     "visible": true,
+     "properties": [
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "links"
+      }
+     ]
     },
     {
      "id": 4,
@@ -746,19 +753,19 @@
     },
     {
      "id": 10,
-     "name": "mf2Hutschachtel",
+     "name": "mf12Hutschachtel",
      "type": "moebel",
      "x": 176,
      "y": 64,
-     "width": 32,
-     "height": 32,
+     "width": 16,
+     "height": 16,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 88
+       "value": 72
       },
       {
        "name": "kollision",
@@ -769,6 +776,29 @@
     },
     {
      "id": 11,
+     "name": "mf12Hutschachtel",
+     "type": "moebel",
+     "x": 192,
+     "y": 64,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 72
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 12,
      "name": "ca7Pflanze",
      "type": "moebel",
      "x": 16,
@@ -782,29 +812,6 @@
        "name": "tiefe",
        "type": "int",
        "value": 120
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 12,
-     "name": "cc4Hocker",
-     "type": "moebel",
-     "x": 48,
-     "y": 64,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 72
       },
       {
        "name": "kollision",
@@ -840,7 +847,7 @@
      "id": 14,
      "name": "rv5Kasse",
      "type": "moebel",
-     "x": 104,
+     "x": 82,
      "y": 74,
      "width": 16,
      "height": 16,
@@ -861,6 +868,29 @@
     },
     {
      "id": 15,
+     "name": "mf5Kuchenvitrine",
+     "type": "moebel",
+     "x": 128,
+     "y": 80,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 104
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 16,
      "name": "gt7Tisch",
      "type": "moebel",
      "x": 32,
@@ -883,7 +913,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 17,
      "name": "gt7StuhlR",
      "type": "moebel",
      "x": 16,
@@ -906,7 +936,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 18,
      "name": "gt7StuhlL",
      "type": "moebel",
      "x": 64,
@@ -929,7 +959,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 19,
      "name": "mf16TellerBenutzt",
      "type": "moebel",
      "x": 40,
@@ -952,7 +982,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 20,
      "name": "gt7Tisch",
      "type": "moebel",
      "x": 144,
@@ -975,7 +1005,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 21,
      "name": "gt7StuhlR",
      "type": "moebel",
      "x": 128,
@@ -998,7 +1028,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 22,
      "name": "gt7StuhlL",
      "type": "moebel",
      "x": 176,
@@ -1021,7 +1051,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 23,
      "name": "pd6Pflanze",
      "type": "moebel",
      "x": 16,
@@ -1044,7 +1074,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 24,
      "name": "pd6Pflanze",
      "type": "moebel",
      "x": 192,
@@ -1067,7 +1097,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 25,
      "name": "pd6Fussmatte",
      "type": "moebel",
      "x": 112,
@@ -1090,7 +1120,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 26,
      "name": "pd6Tuer",
      "type": "moebel",
      "x": 112,

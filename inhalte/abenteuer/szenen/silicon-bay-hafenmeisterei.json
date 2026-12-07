@@ -2,7 +2,7 @@
   "karte": "siliconBay.hafenmeisterei",
   "datei": "karten/silicon-bay-hafenmeisterei.json",
   "art": "innen",
-  "beschreibung": "Die Hafenmeisterei am alten Hafen von Silicon Bay, das Büro im Erdgeschoss: helle Dielen, cremefarbene Wände. Die Tür liegt links der Mitte in der Südwand wie außen. An der Nordwand eine Seekarte, ein Fenster zum Hafen und ein Regal mit Frachtbüchern. Vor dem Fenster der Schreibtisch mit dem Funkgerät, hinter dem Igor steht und Fracht zählt; daneben ein Fernrohr auf dem Dreibein. Links gestapelte Frachtkisten, eine Kiste und ein Fass.",
+  "beschreibung": "Die Hafenmeisterei am alten Hafen von Silicon Bay, das Büro im Erdgeschoss: helle Dielen, cremefarbene Wände. Die Tür liegt links der Mitte in der Südwand wie außen. An der Nordwand eine Seekarte, ein Fenster zum Hafen und ein Regal mit Frachtbüchern. Vor dem Fenster der Schreibtisch mit dem Funkgerät, hinter dem Igor steht und Fracht zählt; daneben ein Fernrohr auf dem Dreibein. Links gestapelte Frachtkisten, eine Kiste und ein Fass, rechts neben der Pflanze eine Fischkiste; der Weg von der Tür zum Schreibtisch bleibt frei.",
   "wand": "creme",
   "boden": "holzHell",
   "raster": [
@@ -34,7 +34,7 @@
     },
     {
       "moebel": "sb5Fischkiste",
-      "feld": [8, 7]
+      "feld": [9, 7]
     },
     {
       "moebel": "pd6Kiste",

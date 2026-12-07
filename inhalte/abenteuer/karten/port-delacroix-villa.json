@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 28,
+ "nextobjectid": 29,
  "layers": [
   {
    "id": 1,
@@ -1022,7 +1022,7 @@
      "id": 13,
      "name": "mf7CouchtischRund",
      "type": "moebel",
-     "x": 80,
+     "x": 88,
      "y": 112,
      "width": 32,
      "height": 32,
@@ -1045,7 +1045,7 @@
      "id": 14,
      "name": "cc6SesselRechts",
      "type": "moebel",
-     "x": 48,
+     "x": 63,
      "y": 112,
      "width": 32,
      "height": 32,
@@ -1091,8 +1091,8 @@
      "id": 16,
      "name": "mf2Stehlampe",
      "type": "moebel",
-     "x": 16,
-     "y": 64,
+     "x": 48,
+     "y": 80,
      "width": 16,
      "height": 48,
      "rotation": 0,
@@ -1101,7 +1101,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 104
+       "value": 120
       },
       {
        "name": "kollision",
@@ -1163,6 +1163,29 @@
     },
     {
      "id": 19,
+     "name": "cc4Globus",
+     "type": "moebel",
+     "x": 208,
+     "y": 144,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 168
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 20,
      "name": "pd6PflanzeGross",
      "type": "moebel",
      "x": 240,
@@ -1185,11 +1208,11 @@
      ]
     },
     {
-     "id": 20,
+     "id": 21,
      "name": "mf8Sideboard",
      "type": "moebel",
-     "x": 176,
-     "y": 144,
+     "x": 16,
+     "y": 64,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -1198,7 +1221,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 168
+       "value": 88
       },
       {
        "name": "kollision",
@@ -1208,7 +1231,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 22,
      "name": "cc4RegalC",
      "type": "moebel",
      "x": 16,
@@ -1231,7 +1254,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 23,
      "name": "mf4Palme",
      "type": "moebel",
      "x": 112,
@@ -1254,11 +1277,11 @@
      ]
     },
     {
-     "id": 23,
+     "id": 24,
      "name": "mf7Obstkorb",
      "type": "moebel",
-     "x": 184,
-     "y": 131,
+     "x": 24,
+     "y": 51,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -1267,7 +1290,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 168.001
+       "value": 88.001
       },
       {
        "name": "kollision",
@@ -1277,7 +1300,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 25,
      "name": "wzPflanze",
      "type": "moebel",
      "x": 256,
@@ -1300,7 +1323,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 26,
      "name": "rv5Teppich",
      "type": "moebel",
      "x": 176,
@@ -1323,7 +1346,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 27,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 64,
@@ -1346,7 +1369,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 28,
      "name": "mf5TuerSuedHolz",
      "type": "moebel",
      "x": 64,

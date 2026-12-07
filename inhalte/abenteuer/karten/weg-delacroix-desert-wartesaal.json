@@ -602,12 +602,12 @@
     },
     {
      "id": 7,
-     "name": "pd6Kistenstapel",
+     "name": "gt14Kisten",
      "type": "moebel",
      "x": 160,
-     "y": 16,
+     "y": 32,
      "width": 32,
-     "height": 48,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -786,7 +786,7 @@
     },
     {
      "id": 15,
-     "name": "ld5Seil",
+     "name": "rv8Koffer",
      "type": "moebel",
      "x": 16,
      "y": 144,
@@ -798,12 +798,12 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1
+       "value": 152
       },
       {
        "name": "kollision",
        "type": "bool",
-       "value": false
+       "value": true
       }
      ]
     },

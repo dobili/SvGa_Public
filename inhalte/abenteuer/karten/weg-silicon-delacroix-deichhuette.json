@@ -650,8 +650,8 @@
      "id": 12,
      "name": "fz10Fernglas",
      "type": "moebel",
-     "x": 160,
-     "y": 64,
+     "x": 144,
+     "y": 96,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -660,7 +660,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 88
+       "value": 120
       },
       {
        "name": "kollision",
@@ -673,7 +673,7 @@
      "id": 13,
      "name": "ld5Seil",
      "type": "moebel",
-     "x": 144,
+     "x": 160,
      "y": 112,
      "width": 16,
      "height": 16,

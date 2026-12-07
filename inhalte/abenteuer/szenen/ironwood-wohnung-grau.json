@@ -2,7 +2,7 @@
   "karte": "ironwood.wohnungGrau",
   "datei": "karten/ironwood-wohnung-grau.json",
   "art": "innen",
-  "beschreibung": "Die Wohnküche im Erdgeschoss des grauen Stadthauses im Süden von Ironwood, in der Frau Demir wohnt, Ingenieurin im Werk: 11 × 7 Kacheln (Haus außen 6 breit, R065). Helle Wände, Dielen. Links an der Nordwand ihr Zeichenpult mit der Lampe und dem Stuhl, darüber die Pinnwand mit Plänen der Walzstraße, in der Mitte die Tür zum Treppenhaus, rechts Kühlschrank, Herd und die Arbeitsplatte mit der Spüle, davor eine Kommode mit dem Obstkorb. An der Westwand ein schmales Regal mit Handbüchern, links der eckige Esstisch mit einem Brett und zwei Stühlen, Pflanzen neben der Tür und in der Ecke. Die gläserne Doppeltür liegt mittig in der Südwand, wie außen.",
+  "beschreibung": "Die Wohnküche im Erdgeschoss des grauen Stadthauses im Süden von Ironwood, in der Frau Demir wohnt, Ingenieurin im Werk: 11 × 7 Kacheln (Haus außen 6 breit, R065). Helle Wände, Dielen. Links an der Nordwand ihr Zeichenpult mit der Lampe und dem Stuhl, darüber die Pinnwand mit Plänen der Walzstraße, in der Mitte die Tür zum Treppenhaus, rechts Kühlschrank, Herd und die Arbeitsplatte mit der Spüle, davor eine Kommode mit dem Obstkorb. An der Westwand ein schmales Regal mit Handbüchern, links der eckige Esstisch mit einem Brett und zwei Stühlen, Pflanzen neben der Tür und in der Ecke. Frau Demir steht rechts neben ihrem Zeichenpult. Die gläserne Doppeltür liegt mittig in der Südwand, wie außen.",
   "wand": "creme",
   "boden": "dielen",
   "raster": [
@@ -37,7 +37,7 @@
     },
     {
       "moebel": "mf4Pinnwand",
-      "feld": [3, 1],
+      "feld": [1, 1],
       "an_wand": true
     },
     {
@@ -149,7 +149,7 @@
   "figuren": [
     {
       "name": "botFrauDemir",
-      "feld": [8, 6],
+      "feld": [3, 3],
       "blick": "links"
     }
   ],

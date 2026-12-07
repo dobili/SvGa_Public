@@ -2,7 +2,7 @@
   "karte": "lockport.huette",
   "datei": "karten/lockport-huette.json",
   "art": "innen",
-  "beschreibung": "Die Hütte am Südkai von Lockport, in der Opa Heinz wohnt, der alte Schiffer und Vater von Frau Schulz aus Cedar Creek: ein einziger Raum, 9 × 6 Kacheln (Hütte außen 5 breit, R065). Holzwände, Dielen. Links an der Nordwand der Kanonenofen und daneben das Brennholz, in der Mitte ein Fenster zum Kanal und ein altes Bild, rechts das Bett mit dem Kopf an der Ostwand. In der Mitte der runde Tisch mit dem Brett und einem Ohrensessel, auf dem Heinz seine Endspiele nachspielt. Rechts an der Ostwand ein Rettungsring und ein Tau, Andenken an den Lastkahn. Die Tür liegt mittig in der Südwand, wie außen.",
+  "beschreibung": "Die Hütte am Südkai von Lockport, in der Opa Heinz wohnt, der alte Schiffer und Vater von Frau Schulz aus Cedar Creek: ein einziger Raum, 9 × 6 Kacheln (Hütte außen 5 breit, R065). Holzwände, Dielen. Links an der Nordwand der Kanonenofen und daneben das Brennholz, in der Mitte ein Fenster zum Kanal und ein altes Bild, rechts das Bett mit dem Kopf an der Ostwand. In der Mitte der runde Tisch mit dem Brett und einem Ohrensessel, auf dem Heinz seine Endspiele nachspielt; Heinz steht rechts neben dem Tisch. Rechts an der Ostwand ein Rettungsring und ein Tau, Andenken an den Lastkahn. Die Tür liegt mittig in der Südwand, wie außen.",
   "wand": "holz",
   "boden": "dielen",
   "raster": [
@@ -44,6 +44,7 @@
     {
       "moebel": "sc27OhrensesselBlickRechts",
       "feld": [1, 5],
+      "versatz": [10, 0],
       "zu": "tisch"
     },
     {
@@ -97,7 +98,7 @@
   "figuren": [
     {
       "name": "botOpaHeinz",
-      "feld": [6, 6],
+      "feld": [5, 6],
       "blick": "links"
     }
   ],

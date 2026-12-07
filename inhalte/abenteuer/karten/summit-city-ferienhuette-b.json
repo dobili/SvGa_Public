@@ -430,7 +430,14 @@
      "width": 16,
      "height": 16,
      "rotation": 0,
-     "visible": true
+     "visible": true,
+     "properties": [
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "oben"
+      }
+     ]
     },
     {
      "id": 4,
@@ -625,7 +632,7 @@
      "id": 12,
      "name": "mf3Rundtisch",
      "type": "moebel",
-     "x": 96,
+     "x": 64,
      "y": 80,
      "width": 32,
      "height": 32,
@@ -648,7 +655,7 @@
      "id": 13,
      "name": "mf3BrettKleinFiguren",
      "type": "moebel",
-     "x": 106,
+     "x": 74,
      "y": 92,
      "width": 12,
      "height": 9,
@@ -671,7 +678,7 @@
      "id": 14,
      "name": "mf3StuhlDunkelLinks",
      "type": "moebel",
-     "x": 128,
+     "x": 96,
      "y": 80,
      "width": 16,
      "height": 32,

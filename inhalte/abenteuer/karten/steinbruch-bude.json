@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 18,
+ "nextobjectid": 20,
  "layers": [
   {
    "id": 1,
@@ -611,8 +611,8 @@
      "id": 10,
      "name": "cc5Tisch",
      "type": "moebel",
-     "x": 48,
-     "y": 80,
+     "x": 80,
+     "y": 73,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -621,7 +621,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 104
+       "value": 97
       },
       {
        "name": "kollision",
@@ -634,8 +634,8 @@
      "id": 11,
      "name": "sc9Wanderkarte",
      "type": "moebel",
-     "x": 55,
-     "y": 90,
+     "x": 87,
+     "y": 83,
      "width": 18,
      "height": 12,
      "rotation": 0,
@@ -644,7 +644,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 104.001
+       "value": 97.001
       },
       {
        "name": "kollision",
@@ -660,29 +660,6 @@
     },
     {
      "id": 12,
-     "name": "cc4Hocker",
-     "type": "moebel",
-     "x": 32,
-     "y": 96,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 104
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 13,
      "name": "cc4Hocker",
      "type": "moebel",
      "x": 80,
@@ -705,7 +682,76 @@
      ]
     },
     {
+     "id": 13,
+     "name": "cc4Hocker",
+     "type": "moebel",
+     "x": 96,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 104
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
      "id": 14,
+     "name": "ld5Seil",
+     "type": "moebel",
+     "x": 48,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "name": "rv5Kanister",
+     "type": "moebel",
+     "x": 160,
+     "y": 80,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 104
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 16,
      "name": "rv8Werkzeugkiste",
      "type": "moebel",
      "x": 16,
@@ -728,7 +774,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 17,
      "name": "iwFass",
      "type": "moebel",
      "x": 160,
@@ -751,7 +797,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 18,
      "name": "cc6TuerSued",
      "type": "moebel",
      "x": 128,
@@ -779,7 +825,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 19,
      "name": "gt7Fussmatte",
      "type": "moebel",
      "x": 128,

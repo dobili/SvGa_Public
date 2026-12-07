@@ -2,7 +2,7 @@
   "karte": "portDelacroix.villa",
   "datei": "karten/port-delacroix-villa.json",
   "art": "innen",
-  "beschreibung": "Die Villa von Herrn Kühn in Port Delacroix, Wohnzimmer und Arbeitsraum des Architekten im Erdgeschoss: helle Dielen, cremefarbene Wände. Die Haustür liegt links in der Südwand wie außen hinter der Veranda. An der Nordwand ein Bücherregal, ein Bild, zwei Fenster mit Bücherregalen dazwischen und eine Kommode. Links eine Sitzecke mit Teppich, zwei Sesseln, einem runden Tisch und einer Stehlampe; rechts der dunkle Tisch mit dem ausgebreiteten Bauplan, an dem Herr Kühn steht, in der Südostecke eine große Pflanze.",
+  "beschreibung": "Die Villa von Herrn Kühn in Port Delacroix, Wohnzimmer und Arbeitsraum des Architekten im Erdgeschoss: helle Dielen, cremefarbene Wände. Die Haustür liegt links in der Südwand wie außen hinter der Veranda. An der Nordwand ein Bücherregal, ein Bild, zwei Fenster mit Bücherregalen dazwischen und eine Kommode. Links eine Sitzecke mit Teppich, zwei Sesseln, einem runden Tisch und einer Stehlampe; rechts der dunkle Tisch mit dem ausgebreiteten Bauplan, an dem Herr Kühn steht, in der Südostecke eine große Pflanze und davor ein Globus. An der Westwand das Sideboard mit dem Obstkorb und darunter ein weiteres Bücherregal.",
   "wand": "creme",
   "boden": "holzHell",
   "raster": [
@@ -66,11 +66,13 @@
     {
       "moebel": "mf7CouchtischRund",
       "feld": [5, 7],
+      "versatz": [8, 0],
       "id": "couch"
     },
     {
       "moebel": "cc6SesselRechts",
       "feld": [3, 7],
+      "versatz": [15, 0],
       "zu": "couch"
     },
     {
@@ -80,7 +82,7 @@
     },
     {
       "moebel": "mf2Stehlampe",
-      "feld": [1, 4]
+      "feld": [3, 5]
     },
     {
       "moebel": "cc6TischDunkel",
@@ -94,12 +96,16 @@
       "massstab": 0.75
     },
     {
+      "moebel": "cc4Globus",
+      "feld": [13, 9]
+    },
+    {
       "moebel": "pd6PflanzeGross",
       "feld": [15, 9]
     },
     {
       "moebel": "mf8Sideboard",
-      "feld": [11, 9],
+      "feld": [1, 4],
       "id": "sideboard"
     },
     {

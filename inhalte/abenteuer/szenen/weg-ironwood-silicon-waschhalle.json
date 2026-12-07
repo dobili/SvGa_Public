@@ -95,7 +95,7 @@
     {
       "name": "botFrauWagner",
       "feld": [8, 4],
-      "blick": "rechts"
+      "blick": "unten"
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],

@@ -2,7 +2,7 @@
   "karte": "ironwood.pfoertnerhaus",
   "datei": "karten/ironwood-pfoertnerhaus.json",
   "art": "innen",
-  "beschreibung": "Das Pförtnerhaus am Werkstor von Ironwood, Neles Arbeitsplatz in der Nachtschicht: 8 × 6 Kacheln (Häuschen außen 4 breit, R065). Graue Wände, graue Fliesen. An der Nordwand das Pult mit den Bildschirmen der Torkameras und der Stuhl davor, darüber die Pinnwand mit dem Schichtplan, rechts das Schalterfenster, die Wanduhr und die grauen Spinde. An der Ostwand eine Kommode mit der Kaffeemaschine, vorn links eine Pflanze. Die Tür liegt im mittleren Drittel der Südwand, wie außen.",
+  "beschreibung": "Das Pförtnerhaus am Werkstor von Ironwood, Neles Arbeitsplatz in der Nachtschicht: 8 × 6 Kacheln (Häuschen außen 4 breit, R065). Graue Wände, graue Fliesen. An der Nordwand das Pult mit den Bildschirmen der Torkameras und der Stuhl davor, darüber die Pinnwand mit dem Schichtplan, rechts das Schalterfenster, die Wanduhr und die grauen Spinde. An der Ostwand eine Kommode mit der Kaffeemaschine, darunter ein Wasserspender, vorn links eine Pflanze. Nele steht rechts neben dem Pult unter dem Schalterfenster. Die Tür liegt im mittleren Drittel der Südwand, wie außen.",
   "wand": "hellgrau",
   "boden": "fliesenGrau",
   "raster": [
@@ -50,7 +50,7 @@
     },
     {
       "moebel": "pd6Kommode",
-      "feld": [7, 5],
+      "feld": [7, 4],
       "id": "kommode"
     },
     {
@@ -60,6 +60,10 @@
     {
       "moebel": "rv8Pflanze",
       "feld": [1, 7]
+    },
+    {
+      "moebel": "sb8Wasserspender",
+      "feld": [8, 6]
     },
     {
       "moebel": "rv5TuerSuedHell",
@@ -90,7 +94,7 @@
   "figuren": [
     {
       "name": "botNele",
-      "feld": [5, 5],
+      "feld": [5, 3],
       "blick": "unten"
     }
   ],

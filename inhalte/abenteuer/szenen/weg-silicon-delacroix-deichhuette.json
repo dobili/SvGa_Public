@@ -2,7 +2,7 @@
   "karte": "wegSiliconDelacroix.deichhuette",
   "datei": "karten/weg-silicon-delacroix-deichhuette.json",
   "art": "innen",
-  "beschreibung": "Die Bretterhütte des Deichwärters Herrn Lorenz am Rand der Marsch: Holzwände, alte Dielen, ein Raum. Die Tür liegt in der Mitte der Südwand wie außen. Links das Bett, daneben ein Regal, ein Fenster zum Deich und rechts der Ofen. In der Mitte ein Tisch mit zwei Stühlen und einer Petroleumlampe, am Ofen ein Fernrohr, mit dem er die Deichkrone absucht; ein Seil, eine Kiste und ein Fass.",
+  "beschreibung": "Die Bretterhütte des Deichwärters Herrn Lorenz am Rand der Marsch: Holzwände, alte Dielen, ein Raum. Die Tür liegt in der Mitte der Südwand wie außen. Links das Bett, daneben ein Regal, ein Fenster zum Deich und rechts der Ofen. In der Mitte ein Tisch mit zwei Stühlen und einer Petroleumlampe, rechts vorn das Fernrohr, mit dem er die Deichkrone absucht, Lorenz steht daneben; ein Seil, eine Kiste und ein Fass.",
   "wand": "holz",
   "boden": "dielen",
   "raster": [
@@ -56,11 +56,11 @@
     },
     {
       "moebel": "fz10Fernglas",
-      "feld": [10, 4]
+      "feld": [9, 6]
     },
     {
       "moebel": "ld5Seil",
-      "feld": [9, 7]
+      "feld": [10, 7]
     },
     {
       "moebel": "pd6Kiste",

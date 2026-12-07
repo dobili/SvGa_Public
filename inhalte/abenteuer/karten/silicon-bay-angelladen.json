@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 20,
+ "nextobjectid": 23,
  "layers": [
   {
    "id": 1,
@@ -599,7 +599,7 @@
      "id": 3,
      "name": "botMiriam",
      "type": "figur",
-     "x": 48,
+     "x": 32,
      "y": 64,
      "width": 16,
      "height": 16,
@@ -771,7 +771,7 @@
      "id": 11,
      "name": "rv5Kasse",
      "type": "moebel",
-     "x": 56,
+     "x": 66,
      "y": 74,
      "width": 16,
      "height": 16,
@@ -792,6 +792,75 @@
     },
     {
      "id": 12,
+     "name": "pd6Klapptisch",
+     "type": "moebel",
+     "x": 112,
+     "y": 96,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 120
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "name": "sb5Kiste",
+     "type": "moebel",
+     "x": 112,
+     "y": 99,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 120.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "name": "pdEimer",
+     "type": "moebel",
+     "x": 128,
+     "y": 99,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 120.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 15,
      "name": "sb5Fischkiste",
      "type": "moebel",
      "x": 176,
@@ -814,7 +883,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 16,
      "name": "sb5FischkisteB",
      "type": "moebel",
      "x": 192,
@@ -837,7 +906,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 17,
      "name": "sb5Fischeimer",
      "type": "moebel",
      "x": 176,
@@ -860,7 +929,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 18,
      "name": "pd6Kiste",
      "type": "moebel",
      "x": 192,
@@ -883,7 +952,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 19,
      "name": "n4Netzgestell",
      "type": "moebel",
      "x": 16,
@@ -906,7 +975,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 20,
      "name": "cc4PflanzeK",
      "type": "moebel",
      "x": 192,
@@ -929,7 +998,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 21,
      "name": "cc4Fussmatte",
      "type": "moebel",
      "x": 112,
@@ -952,7 +1021,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 22,
      "name": "cc8TuerSuedHolz",
      "type": "moebel",
      "x": 112,

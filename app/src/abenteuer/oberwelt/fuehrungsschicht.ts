@@ -23,17 +23,18 @@
 import Phaser from "phaser";
 import { laufname, rennname, standbild, stelleAufKachel } from "./figurbilder";
 import { pruefeRuecken } from "./figurkoerper";
-import { rahmenzahl } from "./figurensitz";
 import type { Ausloeser } from "./ausloeserebene";
 import type { Moebel } from "./moebel";
-import { rueckeAnsKopfende } from "./liegelage";
-import { kippwinkel, kopfseiteDesBetts, liegebild, LIEGT, type Kopfseite } from "./sitzrichtung";
-import { deckeZu, nimmDeckeWeg } from "./vordergrund";
+import { LIEGT } from "./sitzrichtung";
+import { legeHin, MITTE } from "./liegen";
+import { nimmDeckeWeg } from "./vordergrund";
 import { GEFUEHRT, GRUNDBILD } from "./zuwendungsschicht";
 import { gehtHinaus, istAusgang, rueckeAusloeser, trittHervor } from "./auftrittsbild";
 import {
+  ausweichweg,
   blickZu,
   endfelder,
+  zweiterRing,
   wegZu,
   type Blick,
   type Feld,
@@ -44,21 +45,19 @@ import { fusskachel } from "./heldkoerper";
 import { Heldfuehrung } from "./heldfuehrung";
 
 export type { Heldfuehrung } from "./heldfuehrung";
-import { wegpunkte, type Wegpunkt } from "./wegpunkte";
+import { wegpunkte } from "./wegpunkte";
+import { gehtGerade, reserviere, reservierteFelder, starteBahn } from "./wegregister";
 import { mitSchritt, punktAuf, stelleAuf, type Begehbar, type Zellfrei } from "./standlage";
 import { tiefeIn } from "./stehtiefe";
 import type { Tiefenmoebel } from "./heldtiefe";
 
 /** Gehzeit einer Figur je Kachel (ms), etwa so schnell wie der Held. */
 const FIGUR_MS_JE_KACHEL = 260;
+/** Tempo des Helden (Pixel je Sekunde, szene.ts TEMPO) für die Bahn in der Zeit. */
+const HELD_TEMPO = 56;
+const MS_JE_SEKUNDE = 1000;
 /** Rennzeit je Kachel (ms), `#gehe:…>rennt`. */
 const RENN_MS_JE_KACHEL = 130;
-/** Liegend über dem Bett gezeichnet: so viele Kacheln tiefer als die eigene Fußkachel. */
-const LIEGETIEFE_KACHELN = 2;
-/** Ein Bett ohne Angabe im Namen (Kopfende oben): Kopf rechts, die Ansicht West der Probe. */
-const KOPF_VORGABE: Kopfseite = "rechts";
-/** Ursprung des Liegebilds: die Mitte des Rahmens auf der Mitte der Kachel. */
-const MITTE = 0.5;
 
 /** Was die Schicht von der Szene braucht. */
 export interface Fuehrungszugang {
@@ -120,26 +119,40 @@ function ziele(
   z: Fuehrungszugang,
   auftrag: Wegauftrag,
   frei: (x: number, y: number) => boolean,
-): { felder: Feld[]; blickAuf: Feld | null } {
+): { felder: Feld[]; blickAuf: Feld | null; weiter?: Feld[] } {
   if ("feld" in auftrag.ziel)
     return { felder: endfelder(auftrag.ziel.feld, false, frei), blickAuf: null };
   const name = auftrag.ziel.name;
   const figur = figurNamens(z, name);
   if (figur) {
     const feld = kachelVon(figur, z.kachel);
-    return { felder: endfelder(feld, true, frei), blickAuf: feld };
+    // Ist daneben nichts frei oder erreichbar, stellt sie sich dazu (zweiterRing).
+    return { felder: endfelder(feld, true, frei), blickAuf: feld, weiter: zweiterRing(feld, frei) };
   }
   const felder = z.ausloeser.filter((a) => a.name === name).map((a) => ({ x: a.x, y: a.y }));
   return { felder: felder.flatMap((f) => endfelder(f, false, frei)), blickAuf: null };
 }
 
-/** Begehbar für diesen Weg: frei und nicht unter einer anderen Figur (oder dem Helden). */
-export function freiFuer(z: Fuehrungszugang, wer: Phaser.GameObjects.Sprite): Begehbar {
+/**
+ * Begehbar für diesen Weg: frei und nicht unter einer anderen Figur (oder dem Helden). `heldAuf`:
+ * wo der Held für diese Rechnung steht (null: nirgends; ohne Angabe, wo er steht).
+ */
+export function freiFuer(
+  z: Fuehrungszugang,
+  wer: Phaser.GameObjects.Sprite,
+  heldAuf?: Feld | null,
+): Begehbar {
   const besetzt = new Set<string>();
+  if (heldAuf && wer !== z.held) besetzt.add(`${heldAuf.x},${heldAuf.y}`);
+  // Zielfelder laufender Wege (wegregister.ts): Zwei Figuren enden nie auf einem Feld.
+  for (const f of reservierteFelder(z.szene, wer)) besetzt.add(`${f.x},${f.y}`);
   // Andere Figuren und, wenn eine Figur geht, auch der Held stehen im Weg.
   for (const kind of z.szene.children.list) {
     if (kind === wer || !(kind instanceof Phaser.Physics.Arcade.Sprite)) continue;
     if (kind !== z.held && (!kind.name || !kind.visible)) continue;
+    if (kind === z.held && heldAuf !== undefined) continue;
+    // Wer schon losgeht, macht sein Feld frei (sein Ziel ist reserviert, wegregister.ts).
+    if (kind !== z.held && gehtGerade(z.szene, kind)) continue;
     const f = kachelVon(kind, z.kachel);
     besetzt.add(`${f.x},${f.y}`);
   }
@@ -157,44 +170,64 @@ export function freiFuer(z: Fuehrungszugang, wer: Phaser.GameObjects.Sprite): Be
  * Führt einen Weg aus. Ausgabe: erfüllt, wenn die Figur angekommen ist (sofort, wenn es keinen Weg
  * gibt oder die Figur fehlt; dann bleibt sie stehen, der Dialog hängt nicht).
  */
-export function fuehre(z: Fuehrungszugang, auftrag: Wegauftrag): Promise<void> {
+export function fuehre(z: Fuehrungszugang, auftrag: Wegauftrag, platz = true): Promise<void> {
   const wer = figurNamens(z, auftrag.wer);
   if (!wer) return Promise.resolve();
   // Wartet sie am Übergang (auftrittsbild.ts), tritt sie jetzt hervor und geht herein.
   if (wer !== z.held) trittHervor(z, wer);
   const frei = freiFuer(z, wer);
-  const { felder, blickAuf } = ziele(z, auftrag, frei);
+  const { felder, blickAuf, weiter } = ziele(z, auftrag, frei);
   const start = kachelVon(wer, z.kachel);
-  const weg = wegZu(start, felder, frei) ?? [];
+  const gefunden = wegZu(start, felder, frei) ?? (weiter ? wegZu(start, weiter, frei) : null);
+  // Steht der Held im einzigen Durchgang, tritt er zur Seite, dann geht die Figur (ausweichweg).
+  const seite = gefunden || wer === z.held || !platz ? null : seitenschritt(z, wer, auftrag, start);
+  if (seite) return seite.then(() => fuehre(z, auftrag, false));
+  const weg = gefunden ?? [];
   const ende = weg.at(-1) ?? start;
   const blick = blickAuf ? blickZu(ende, blickAuf) : null;
-  if (wer === z.held) return fuehreHeld(z, auftrag, weg, blick);
+  const gibFrei = reserviere(z.szene, wer, ende);
+  if (wer === z.held) return fuehreHeld(z, auftrag, weg, blick).finally(gibFrei);
   const gang = { name: auftrag.wer, rennt: auftrag.rennt === true };
-  return fuehreFigur(z, wer, gang, weg, blick).then(() => {
-    // Der Auslöser rückt mit (man spricht sie dort an, wo sie steht); in einem Übergang geht sie
-    // hinaus und versperrt ihn nicht (Befund des Autors, 26.11.2026: Hale und {rivale} vor der Tür).
-    rueckeAusloeser(z, auftrag.wer, ende);
-    return istAusgang(z, auftrag.ziel) ? gehtHinaus(z, wer) : undefined;
-  });
+  return fuehreFigur(z, wer, gang, weg, blick)
+    .finally(gibFrei)
+    .then(() => {
+      // Der Auslöser rückt mit (man spricht sie dort an, wo sie steht); in einem Übergang geht sie
+      // hinaus und versperrt ihn nicht (Befund des Autors, 26.11.2026: Hale und {rivale} vor der Tür).
+      rueckeAusloeser(z, auftrag.wer, ende);
+      return istAusgang(z, auftrag.ziel) ? gehtHinaus(z, wer) : undefined;
+    });
+}
+
+/** Punkte der sichtbaren Figuren mit Namen (auch Begleiter, gefolgeschicht.ts), ohne den Helden. */
+function figurenpunkte(z: Fuehrungszugang): { x: number; y: number }[] {
+  return z.szene.children.list.flatMap((k) =>
+    k instanceof Phaser.GameObjects.Sprite && k !== z.held && k.name && k.visible && k.alpha > 0
+      ? [{ x: k.x, y: k.y }]
+      : [],
+  );
+}
+
+/** Der Held tritt zur Seite, wenn die Figur dann ihr Ziel erreicht (gefuehrterweg.ts); sonst null. */
+function seitenschritt(
+  z: Fuehrungszugang,
+  wer: Phaser.GameObjects.Sprite,
+  auftrag: Wegauftrag,
+  start: Feld,
+): Promise<void> | null {
+  const held = kachelVon(z.held, z.kachel);
+  const zieleBei = (h: Feld, frei: Begehbar) =>
+    "name" in auftrag.ziel && auftrag.ziel.name === "held"
+      ? endfelder(h, true, frei)
+      : ziele(z, auftrag, frei).felder;
+  const weg = ausweichweg(held, start, (h) => freiFuer(z, wer, h), zieleBei);
+  const feld = weg?.at(-1);
+  return weg && feld ? fuehreHeld(z, { wer: "held", ziel: { feld } }, weg, null) : null;
 }
 
 /** Die Wegpunkte eines Kachelwegs ab dem jetzigen Punkt der Figur (wegpunkte.ts). */
-function punkteFuer(
-  z: Fuehrungszugang,
-  wer: Phaser.GameObjects.Sprite,
-  weg: readonly Feld[],
-): Wegpunkt[] {
-  const stand = z.weg ?? z.frei;
-  const standpunkt = (f: Feld) => punktAuf(stand, f, z.kachel);
-  const start = kachelVon(wer, z.kachel);
-  if (!z.zelle) return weg.map((f, i) => ({ ...standpunkt(f), blick: blickAuf(start, weg, i) }));
-  return wegpunkte({ x: wer.x, y: wer.y }, start, weg, standpunkt, z.zelle);
-}
-
-/** Blick des i-ten Kachelschritts eines Wegs. */
-function blickAuf(start: Feld, weg: readonly Feld[], i: number): Blick {
-  const von = i === 0 ? start : (weg[i - 1] as Feld);
-  return blickZu(von, weg[i] as Feld) ?? "unten";
+function punkteFuer(z: Fuehrungszugang, wer: Phaser.GameObjects.Sprite, weg: readonly Feld[]) {
+  const standpunkt = (f: Feld) => punktAuf(z.weg ?? z.frei, f, z.kachel);
+  return wegpunkte({ x: wer.x, y: wer.y }, kachelVon(wer, z.kachel), weg, standpunkt, z.zelle);
 }
 
 /**
@@ -221,7 +254,12 @@ function fuehreHeld(
       fertig();
     };
     const punkte = punkteFuer(z, z.held, weg);
-    z.setzeFuehrung(new Heldfuehrung(punkte, weg.at(-1) ?? null, ende, neuPlanen));
+    const andere = () => figurenpunkte(z);
+    const los = () =>
+      z.setzeFuehrung(new Heldfuehrung(punkte, weg.at(-1) ?? null, ende, neuPlanen, andere));
+    const verzug = starteBahn(z.szene, z.held, punkte, HELD_TEMPO);
+    if (verzug > 0) z.szene.time.delayedCall(verzug, los);
+    else los();
   });
 }
 
@@ -241,14 +279,17 @@ function fuehreFigur(
   return new Promise((fertig) => {
     // Wegpunkte um feine Sperren (wegpunkte.ts): nicht mehr gerade durch die Ecke eines Möbels.
     const msJePixel = (gang.rennt ? RENN_MS_JE_KACHEL : FIGUR_MS_JE_KACHEL) / z.kachel;
+    const punkte = punkteFuer(z, figur, weg);
+    const verzug = starteBahn(z.szene, figur, punkte, MS_JE_SEKUNDE / msJePixel);
     let vorher = { x: figur.x, y: figur.y };
-    const schritte = punkteFuer(z, figur, weg).map((p) => {
+    const schritte = punkte.map((p, i) => {
       const laenge = Math.abs(p.x - vorher.x) + Math.abs(p.y - vorher.y);
       vorher = p;
       return {
         x: p.x,
         y: p.y,
         duration: Math.max(1, laenge * msJePixel),
+        delay: i === 0 ? verzug : 0,
         onStart: () => laufe(z, figur, gang, p.blick),
         onUpdate: () => figur.setDepth(tiefeIn(z, figur)),
       };
@@ -289,47 +330,6 @@ function steheStill(
   if (blick && z.szene.textures.exists(`figur:${name}`)) figur.setFrame(standbild(blick));
   figur.setDepth(tiefeIn(z, figur));
   pruefeRuecken(figur, z.frei, z.kachel); // Fußstreifen oder Kachel (figurkoerper.ts)
-}
-
-/** Das Bett unter diesem Feld (Mitte der Kachel im Bild des Möbels), oder undefined. */
-function bettAuf(z: Fuehrungszugang, feld: Feld): Moebel | undefined {
-  const mx = (feld.x + MITTE) * z.kachel;
-  const my = (feld.y + MITTE) * z.kachel;
-  return z.moebel.find(
-    (m) =>
-      /Bett/.test(m.name) &&
-      mx >= m.x &&
-      my >= m.y &&
-      mx < m.x + m.angabe.breite &&
-      my < m.y + m.angabe.hoehe,
-  );
-}
-
-/** Kopfseite des Betts unter diesem Feld, sonst die Vorgabe. */
-function kopfseiteAuf(z: Fuehrungszugang, feld: Feld): Kopfseite {
-  const bett = bettAuf(z, feld);
-  return (
-    (bett && kopfseiteDesBetts(bett.name, bett.form?.spiegeln, bett.angabe.ende)) ?? KOPF_VORGABE
-  );
-}
-
-/**
- * Liegend zeichnen: Liegebild aus dem Bogen, sonst das Standbild gekippt, mit dem Kopf zur
- * Kopfseite des Betts (kippwinkel); beides um die Mitte der Kachel.
- */
-function legeHin(z: Fuehrungszugang, figur: Phaser.Physics.Arcade.Sprite, feld: Feld): void {
-  const kopf = kopfseiteAuf(z, feld);
-  const rahmen = liegebild(rahmenzahl(figur), kopf);
-  if (rahmen === null) figur.setRotation(kippwinkel(kopf));
-  else figur.setFrame(rahmen);
-  figur.setOrigin(MITTE, MITTE);
-  const [x, y] = [figur.x, figur.y];
-  // Kopf aufs Kissen (liegelage.ts): Die Figur ist kürzer als das Bett.
-  rueckeAnsKopfende(figur, x, y, kopf);
-  figur.setData(LIEGT, true);
-  // Das Bett liegt mit seiner Unterkante tiefer; liegend wäre die Figur sonst darunter verborgen.
-  figur.setDepth(figur.y + LIEGETIEFE_KACHELN * z.kachel);
-  deckeZu(figur, x, y, KOPF_VORGABE);
 }
 
 /** Der Held steht auf: Standbild, Ursprung auf den Füßen, Körper wieder an. */

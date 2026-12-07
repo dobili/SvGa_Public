@@ -18,6 +18,7 @@
 import Phaser from "phaser";
 import { FIGURFAKTOR } from "./figurbilder";
 import { richteProtokollhakenEin } from "./protokollhaken";
+import { richteGehwegmessungEin } from "./gehwegmessung";
 import { raeumePhaserNachlassAuf } from "./phaserNachlass";
 import { Oberweltszene, type Szenendaten } from "./szene";
 import { legeSpeicherAn } from "./texturanbindung";
@@ -229,6 +230,7 @@ function starteSzene(s: Sitzung, daten: Szenendaten): void {
     szene.events.once(Phaser.Scenes.Events.CREATE, () => {
       schreibeDiagnose(s);
       richteProtokollhakenEin(szene.fuehrungszugang()); // nur im Spieler-Durchlauf
+      richteGehwegmessungEin(szene.fuehrungszugang()); // nur in der Gehwegprobe
     });
     s.spiel.scene.start(SZENE);
   });

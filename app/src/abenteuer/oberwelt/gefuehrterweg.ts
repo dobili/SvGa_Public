@@ -143,3 +143,69 @@ export function blickZu(von: Feld, zu: Feld): Blick | null {
   if (Math.abs(dx) >= Math.abs(dy)) return dx > 0 ? "rechts" : "links";
   return dy > 0 ? "unten" : "oben";
 }
+
+/** So viele Schritte weit geht der Held höchstens zur Seite. */
+const AUSWEICHEN_SCHRITTE = 5;
+
+/**
+ * Wohin der Held zur Seite geht, damit eine Figur an ihm vorbeikommt („Held macht Platz“, Befund
+ * des Autors 7.12.2026, Spieltest P7: Im Clubraum kam Hale nicht aus der Ecke am Plakat, weil der
+ * Held davor stand, und blieb stehen). Eingaben: Feld des Helden, Startfeld der Figur,
+ * `freiMitHeld(h)`: begehbar für die Figur, wenn der Held auf `h` steht (null: nirgends; gilt auch
+ * für den Helden selbst), `zieleBei(h, frei)`: ihre Zielfelder, wenn der Held auf `h` steht.
+ * Ausgabe: der kürzeste Weg des Helden (höchstens AUSWEICHEN_SCHRITTE Felder, nicht über das Feld
+ * der Figur) zu einem Feld, von dem aus die Figur ihr Ziel erreicht; sonst null.
+ */
+export function ausweichweg(
+  held: Feld,
+  start: Feld,
+  freiMitHeld: (h: Feld | null) => Begehbar,
+  zieleBei: (h: Feld, frei: Begehbar) => readonly Feld[],
+): Feld[] | null {
+  const ohneHeld = freiMitHeld(null);
+  const frei = (x: number, y: number) => !(x === start.x && y === start.y) && ohneHeld(x, y);
+  const begehbar: Begehbar = ohneHeld.schritt
+    ? Object.assign(frei, { schritt: ohneHeld.schritt })
+    : frei;
+  const vorher = new Map<string, Feld[]>([[`${held.x},${held.y}`, []]]);
+  let rand: Feld[] = [held];
+  for (let schritt = 0; schritt < AUSWEICHEN_SCHRITTE; schritt++) {
+    const neu: Feld[] = [];
+    for (const f of rand) {
+      for (const { d } of NACHBARN) {
+        const n = { x: f.x + d.x, y: f.y + d.y };
+        const k = `${n.x},${n.y}`;
+        if (vorher.has(k) || !begehbar(n.x, n.y) || !(begehbar.schritt?.(f, n) ?? true)) continue;
+        const weg = [...(vorher.get(`${f.x},${f.y}`) ?? []), n];
+        vorher.set(k, weg);
+        const mitHeld = freiMitHeld(n);
+        if (wegZu(start, zieleBei(n, mitHeld), mitHeld)) return weg;
+        neu.push(n);
+      }
+    }
+    rand = neu;
+  }
+  return null;
+}
+
+/**
+ * Freie Felder im Abstand zwei (Manhattan) um eine Figur: wohin sich jemand stellt, wenn neben ihr
+ * kein Feld mehr frei oder erreichbar ist („stellt sich dazu“; Befund 7.12.2026, Spieltest P7: Im
+ * Musikhaus kommen vier Musiker zum Helden, neben ihm sind nur drei Felder frei, Henri blieb in der
+ * Tür stehen). Reihenfolge: gerade Richtungen zuerst, dann die schrägen Nachbarn.
+ */
+export function zweiterRing(ziel: Feld, frei: (x: number, y: number) => boolean): Feld[] {
+  const versatz = [
+    [2, 0],
+    [-2, 0],
+    [0, 2],
+    [0, -2],
+    [1, 1],
+    [-1, 1],
+    [1, -1],
+    [-1, -1],
+  ] as const;
+  return versatz
+    .map(([dx, dy]) => ({ x: ziel.x + dx, y: ziel.y + dy }))
+    .filter((f) => frei(f.x, f.y));
+}

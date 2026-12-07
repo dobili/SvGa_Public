@@ -121,7 +121,9 @@ Bei uns sagte man: Wer nur auf seinen Weg schaut, fällt in das Loch daneben. #s
 Ich habe den Kalender gelesen und nie in den Karton daneben geschaut. #sprecher:okafor #stimmung:bitter
 Ich muss nach oben. Prudence schließt sonst die Kasse falsch ab. #sprecher:okafor #stimmung:laechelt
 Du findest dich zurecht. #sprecher:okafor #stimmung:laechelt
-Ihre Schritte auf der Wendeltreppe. Dann nichts mehr. #sprecher:erzaehler #pause:2 #gehe:okaforArchiv>10,2
+// Gehweg (gehweg.karten.test.ts, 7.12.2026): Das Ziel 10,2 lag in der Wand an der Wendeltreppe,
+// Mrs. Okafor blieb stehen. Sie geht jetzt durch den Kellerausgang hinaus (auftrittsbild.ts).
+Ihre Schritte auf der Wendeltreppe. Dann nichts mehr. #sprecher:erzaehler #pause:2 #gehe:okaforArchiv>kellerAusgang
 * [Den Karton öffnen]
     -> karton_1858
 * [Nicht jetzt]

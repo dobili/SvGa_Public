@@ -15,6 +15,8 @@
  *   (bei langsamen Bildern kein Pendeln um den Punkt).
  * - Kommt er HAENGT_MS nicht voran (Statist, Begleiter, Figur im Weg), plant die Führung neu, mit
  *   den Figuren, wie sie jetzt stehen; erst wenn das nicht hilft, rückt er wie früher weiter.
+ * - Geht oder steht eine andere Figur dicht vor ihm (`andere`, etwa die Begleiterin oder Mrs. Okafor,
+ *   die vorausgeht), bleibt er stehen, statt in sie hineinzulaufen.
  * Rolle im Gesamtbild: szene.ts fragt in jedem Bild `schritt`; fuehrungsschicht.ts legt die Führung
  * an. Abhängigkeiten: gefuehrterweg.ts (Typen), wegpunkte.ts (Typ).
  */
@@ -30,6 +32,10 @@ const NEUPLANUNGEN = 2;
 /** Um so viele Pixel muss er dem Punkt näherkommen, damit es als Fortschritt zählt. */
 const FORTSCHRITT_PX = 0.5;
 const MS_JE_SEKUNDE = 1000;
+/** So weit (Pixel) voraus schaut der Held nach anderen Figuren. */
+const VORAUS_PX = 6;
+/** Näher (waagerecht, senkrecht in Pixeln) überlappen zwei Fußkörper (heldkoerper.ts, 12 × 4). */
+const NAEHE = { x: 12, y: 6 } as const;
 
 /**
  * Was die Szene in einem Bild tut: Geschwindigkeit (Pixel je Sekunde), Blick und Richtung der
@@ -60,13 +66,14 @@ export class Heldfuehrung {
 
   /**
    * Eingaben: Wegpunkte, Zielfeld (für die Position beim Neuladen), Rückmeldung am Ende, optional
-   * eine Neuplanung vom jetzigen Punkt aus (null: kein Weg).
+   * eine Neuplanung vom jetzigen Punkt aus (null: kein Weg) und die Punkte der anderen Figuren.
    */
   constructor(
     private punkte: readonly Wegpunkt[],
     private readonly zielfeld: Feld | null,
     private readonly fertig: () => void,
     private readonly neuPlanen: ((held: Gefuehrter) => readonly Wegpunkt[] | null) | null = null,
+    private readonly andere: (() => readonly { x: number; y: number }[]) | null = null,
   ) {}
 
   /** Das Zielfeld (für die gesicherte Position beim Neuladen). */
@@ -91,7 +98,25 @@ export class Heldfuehrung {
     // Nicht über den Punkt hinaus: im letzten Bild nur so schnell, wie es bis dorthin braucht.
     const bremse = Math.min(1, weite / ((tempo * Math.max(deltaMs, 1)) / MS_JE_SEKUNDE));
     const blick = ziel.blick;
-    return { vx: dx * v * bremse, vy: dy * v * bremse, blick, richtung: blick };
+    const schritt = { vx: dx * v * bremse, vy: dy * v * bremse, blick, richtung: blick };
+    // Jemand steht oder geht dicht vor ihm (Begleiter, Figur): stehen bleiben, bis er vorbei ist
+    // oder die Führung neu plant (null: kein Schritt in diesem Bild, der Weg läuft weiter).
+    return this.versperrt(held, schritt) ? null : schritt;
+  }
+
+  /** Käme der Held im nächsten Stück einer anderen Figur näher als ihr Fußkörper? */
+  private versperrt(held: Gefuehrter, s: { vx: number; vy: number }): boolean {
+    const weite = Math.hypot(s.vx, s.vy) || 1;
+    const vorne = {
+      x: held.x + (s.vx / weite) * VORAUS_PX,
+      y: held.y + (s.vy / weite) * VORAUS_PX,
+    };
+    return (this.andere?.() ?? []).some(
+      (o) =>
+        Math.abs(o.x - vorne.x) < NAEHE.x &&
+        Math.abs(o.y - vorne.y) < NAEHE.y &&
+        Math.hypot(o.x - vorne.x, o.y - vorne.y) < Math.hypot(o.x - held.x, o.y - held.y),
+    );
   }
 
   /** Hat der Held den Punkt auf seinem Stück überschritten (Abstand vom Anfang größer als das Stück)? */

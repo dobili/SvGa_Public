@@ -144,7 +144,7 @@ function gehe(g: Glied, ziel: Kachelfeld, z: Gefolgezugang, delta: number): bool
  * und laufen der Spur nach; kehrt der Held um (ein geführter Weg zurück), lief Juno in ihn hinein.
  * Jetzt wartet sie, bis er vorbei ist; wegzugehen ist immer erlaubt.
  */
-function draengt(
+export function draengt(
   sprite: { readonly x: number; readonly y: number },
   neu: { readonly x: number; readonly y: number },
   held: { readonly x: number; readonly y: number },

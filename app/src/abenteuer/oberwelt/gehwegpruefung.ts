@@ -25,22 +25,22 @@
  */
 import { liesAusloeser, type Ausloeser } from "./ausloeserebene";
 import { sperrkacheln, type Sperrangabe, type Tiledkarte } from "./begehbar";
-import { endfelder, wegZu, type Blick, type Feld } from "./gefuehrterweg";
+import { ausweichweg, endfelder, wegZu, zweiterRing, type Blick, type Feld } from "./gefuehrterweg";
 import { punktFreiFuerKoerper, gangAlt, wegAlt } from "./gehwegalt";
 import { sperrzellen, standlagenKarte } from "./mittenkacheln";
 import { kachelpunkt, type Begehbar, type Ort, type Standlagen } from "./standlage";
 import { wegpunkte } from "./wegpunkte";
+import { kreuzen, type Bahn } from "./wegzeit";
 
 export const KACHEL = 16;
 const UMWEG_FAKTOR = 3;
 const UMWEG_ZUSCHLAG = 12;
 const KURZ_PX = 8;
+/** Figuren so nah am Start nennt ein Befund „haengt“ (für die Durchsicht). */
+const NAH_FELDER = 4;
 const TREPPE_STUFEN = 3;
 /** Tempo in Pixeln je Sekunde: Held (szene.ts), Figur und rennend (fuehrungsschicht.ts). */
 const TEMPO = { held: 56, figur: KACHEL / 0.26, rennt: KACHEL / 0.13 } as const;
-/** Fußkörper: näher als so viele Pixel (waagerecht, senkrecht) überlappen zwei Figuren. */
-const NAEHE = { x: 12, y: 6 } as const;
-const TAKT_S = 0.05;
 
 export type Verfahren = "alt" | "neu";
 export type Art = "haengt" | "umweg" | "flackert" | "durch_moebel" | "ueberlappt";
@@ -49,6 +49,8 @@ export type Art = "haengt" | "umweg" | "flackert" | "durch_moebel" | "ueberlappt
 export interface Moment {
   readonly datei: string;
   readonly zeile: number;
+  /** Nummer des Wegs in seiner Zeile (die App plant sie nacheinander, useBuehne.ts). */
+  readonly nr: number;
   readonly karte: string;
   readonly wer: string;
   readonly ziel: string;
@@ -75,7 +77,16 @@ export interface Befund {
 }
 
 /** Ein gerechneter Gang: Punkte (mit Start), Blick je Stück, Tempo, Befunde. */
+/** Frühere Wege derselben Zeile: wer schon geht und wo sie enden. */
+export interface Frueher {
+  readonly namen: readonly string[];
+  readonly enden: readonly Feld[];
+}
+const KEINE: Frueher = { namen: [], enden: [] };
+
 export interface Gang {
+  /** Das Feld, auf dem der Weg endet (für die Reservierung späterer Wege derselben Zeile). */
+  readonly ende: Feld;
   readonly punkte: readonly Ort[];
   readonly blicke: readonly Blick[];
   readonly tempo: number;
@@ -110,35 +121,73 @@ export function bereiteKarte(
   return { datei, zellfrei, stand, figuren, statisten, ausloeser };
 }
 
-/** Wo die Figuren in diesem Moment stehen (versetzte nach `lagen`, fort: nicht da). */
-function figurenJetzt(k: Kartendaten, m: Moment): Map<string, Feld> {
+/**
+ * Wo die Figuren in diesem Moment stehen: versetzte nach `lagen` (fort: nicht da); hat eine mehrere
+ * mögliche Felder (sie ging zum Helden, der an mehreren Stellen stehen kann), das nächste am Helden.
+ */
+function figurenJetzt(k: Kartendaten, m: Moment, held: Feld): Map<string, Feld> {
   const jetzt = new Map(k.figuren);
+  const abstand = (f: Feld) => Math.abs(f.x - held.x) + Math.abs(f.y - held.y);
+  const belegt = new Set([`${held.x},${held.y}`]);
   for (const [name, felder] of Object.entries(m.lagen)) {
-    const f = felder[0];
-    if (f) jetzt.set(name, { x: f[0] ?? 0, y: f[1] ?? 0 });
+    const moegliche = felder.map(feldAus).sort((a, b) => abstand(a) - abstand(b));
+    // Zwei Figuren stehen nie auf einem Feld, keine auf dem Helden, und keine in einer Nische, in
+    // die man nur am Helden vorbei kommt (dorthin wäre sie nicht gegangen).
+    const passt = (f: Feld) => !belegt.has(`${f.x},${f.y}`) && !nurUeber(k, f, held);
+    const naechstes = moegliche.find(passt) ?? moegliche[0];
+    if (naechstes) belegt.add(`${naechstes.x},${naechstes.y}`);
+    if (naechstes) jetzt.set(name, naechstes);
     else jetzt.delete(name);
   }
   return jetzt;
 }
 
+/** Erreicht man das Feld nur über das Feld des Helden (Nische)? */
+function nurUeber(k: Kartendaten, f: Feld, held: Feld): boolean {
+  const nachbarn = [
+    { x: f.x + 1, y: f.y },
+    { x: f.x - 1, y: f.y },
+    { x: f.x, y: f.y + 1 },
+    { x: f.x, y: f.y - 1 },
+  ].filter((n) => !(n.x === held.x && n.y === held.y));
+  return !nachbarn.some((n) => k.stand.kachel(n.x, n.y) && (k.stand.schritt?.(f, n) ?? true));
+}
+
 /** Begehbar für den Gehenden: Standkacheln ohne die anderen Figuren (und den Helden). */
-function freiFuer(k: Kartendaten, m: Moment, held: Feld, v: Verfahren): Begehbar {
-  const besetzt = new Set<string>();
-  for (const [name, f] of figurenJetzt(k, m)) {
-    if (name === m.wer || (v === "alt" && k.statisten.has(name))) continue;
+function freiFuer(
+  k: Kartendaten,
+  m: Moment,
+  figuren: ReadonlyMap<string, Feld>,
+  held: Feld | null,
+  v: Verfahren,
+  frueher: Frueher = KEINE,
+): Begehbar {
+  // Neu: Zielfelder früherer Wege derselben Zeile sind reserviert, ihre Startfelder werden frei
+  // (fuehrungsschicht.ts, wegregister.ts).
+  const neu = v === "neu";
+  const besetzt = new Set(neu ? frueher.enden.map((f) => `${f.x},${f.y}`) : []);
+  for (const [name, f] of figuren) {
+    if (name === m.wer || (!neu && k.statisten.has(name))) continue;
+    if (neu && frueher.namen.includes(name)) continue;
     besetzt.add(`${f.x},${f.y}`);
   }
-  if (m.wer !== "held") besetzt.add(`${held.x},${held.y}`);
+  if (m.wer !== "held" && held) besetzt.add(`${held.x},${held.y}`);
   const frei = (x: number, y: number) => k.stand.kachel(x, y) && !besetzt.has(`${x},${y}`);
   return Object.assign(frei, { schritt: k.stand.schritt, punkt: k.stand.punkt });
 }
 
 /** Zielkacheln wie fuehrungsschicht.ts (ziele): Feld, Held, Figur (daneben), Auslöser. */
-function zielfelder(k: Kartendaten, m: Moment, held: Feld, frei: Begehbar): Feld[] | null {
+function zielfelder(
+  k: Kartendaten,
+  m: Moment,
+  figuren: ReadonlyMap<string, Feld>,
+  held: Feld,
+  frei: Begehbar,
+): Feld[] | null {
   const feld = /^(\d+),(\d+)$/.exec(m.ziel);
   if (feld) return endfelder({ x: Number(feld[1]), y: Number(feld[2]) }, false, frei);
   if (m.ziel === "held") return endfelder(held, true, frei);
-  const figur = figurenJetzt(k, m).get(m.ziel);
+  const figur = figuren.get(m.ziel);
   if (figur) return endfelder(figur, true, frei);
   const ausloeser = k.ausloeser.filter((a) => a.name === m.ziel);
   if (ausloeser.length === 0) return null;
@@ -152,26 +201,40 @@ export function rechneGang(
   k: Kartendaten,
   m: Moment,
   heldStart: Feld,
-  held: Feld,
+  heldVorher: Feld,
   v: Verfahren,
+  frueher: Frueher = KEINE,
 ): Gang | null {
+  let held = heldVorher;
   // Figuren gehen von ihrem Platz in dieser Fassung (oder dem eines früheren `#gehe`); fehlt sie
   // hier, endet ihr Weg in der App sofort.
-  const start = m.wer === "held" ? heldStart : figurenJetzt(k, m).get(m.wer);
-  if (!start) return null;
-  const frei = freiFuer(k, m, held, v);
-  const ziele = zielfelder(k, m, held, frei);
+  const figuren = figurenJetzt(k, m, heldVorher);
+  const start = m.wer === "held" ? heldStart : figuren.get(m.wer);
+  // Der Held steht nur auf Standkacheln (die Schätzung aus dem Dialog kennt die Karte grob).
+  if (!start || !k.stand.kachel(held.x, held.y)) return null;
+  if (v === "neu" && m.wer !== "held") held = machtPlatz(k, m, figuren, start, held, frueher);
+  const frei = freiFuer(k, m, figuren, held, v, frueher);
+  const ziele = zielfelder(k, m, figuren, held, frei);
   if (ziele === null) return null;
   const tempo =
     m.wer === "held" ? TEMPO.held : m.zusatz.includes("rennt") ? TEMPO.rennt : TEMPO.figur;
   const anfang = k.stand.kachel(start.x, start.y)
     ? kachelpunkt(k.stand.punkt, start, KACHEL)
     : { x: (start.x + 0.5) * KACHEL, y: (start.y + 0.5) * KACHEL };
-  const ort = `${k.datei} ab ${start.x},${start.y}`;
-  const weg = v === "alt" ? wegAlt(start, ziele, frei) : wegZu(start, ziele, frei);
+  const ort = `${k.datei} ab ${start.x},${start.y}, Held ${held.x},${held.y}`;
+  const naheFeld = m.ziel === "held" ? held : figuren.get(m.ziel);
+  const ring = v === "neu" && naheFeld ? zweiterRing(naheFeld, frei) : [];
+  const weg =
+    v === "alt"
+      ? wegAlt(start, ziele, frei)
+      : (wegZu(start, ziele, frei) ?? (ring.length ? wegZu(start, ring, frei) : null));
   if (weg === null) {
-    const text = `${ort}: kein Weg zu „${m.ziel}“ (${ziele.length} freie Zielfelder)`;
+    const nahe = [...figuren]
+      .filter(([, f]) => Math.abs(f.x - start.x) + Math.abs(f.y - start.y) <= NAH_FELDER)
+      .map(([n, f]) => `${n}@${f.x},${f.y}`);
+    const text = `${ort}: kein Weg zu „${m.ziel}“ (${ziele.length} freie Zielfelder; nahe: ${nahe.join(" ")})`;
     return {
+      ende: start,
       punkte: [anfang],
       blicke: [],
       tempo,
@@ -182,8 +245,26 @@ export function rechneGang(
     v === "alt"
       ? gangAlt(anfang, start, weg, k.stand, m.wer === "held")
       : neuerGang(anfang, start, weg, k);
-  const befunde = bewerte(k, m, { ...gang, tempo, befunde: [] }, start, ziele, weg, ort);
-  return { ...gang, tempo, befunde };
+  const ende = weg.at(-1) ?? start;
+  const befunde = bewerte(k, m, { ...gang, ende, tempo, befunde: [] }, start, ziele, weg, ort);
+  return { ...gang, ende, tempo, befunde };
+}
+
+/** Wo der Held steht, nachdem er der Figur Platz gemacht hat (gefuehrterweg.ts, ausweichweg). */
+function machtPlatz(
+  k: Kartendaten,
+  m: Moment,
+  figuren: ReadonlyMap<string, Feld>,
+  start: Feld,
+  held: Feld,
+  frueher: Frueher,
+): Feld {
+  const freiMit = (h: Feld | null) => freiFuer(k, m, figuren, h, "neu", frueher);
+  const frei = freiMit(held);
+  const ziele = zielfelder(k, m, figuren, held, frei);
+  if (ziele && wegZu(start, ziele, frei)) return held;
+  const zieleBei = (h: Feld, f: Begehbar) => zielfelder(k, m, figuren, h, f) ?? [];
+  return ausweichweg(held, start, freiMit, zieleBei)?.at(-1) ?? held;
 }
 
 /** Punkte und Blicke wie heute (wegpunkte.ts). */
@@ -269,40 +350,17 @@ function flackern(g: Gang): string | null {
   return `${kurz} kurze Kehren, Treppe ${laengste} Stufen (${stuecke.map((s) => `${s.blick[0]}${Math.round(s.laenge)}`).join(" ")})`;
 }
 
-/** Ort eines Gangs zur Zeit t (Sekunden) entlang seiner Punkte. */
-function ortZur(g: Gang, t: number): Ort {
-  let rest = t * g.tempo;
-  for (let i = 1; i < g.punkte.length; i++) {
-    const [a, b] = [g.punkte[i - 1] as Ort, g.punkte[i] as Ort];
-    const laenge = Math.hypot(b.x - a.x, b.y - a.y);
-    if (rest <= laenge && laenge > 0)
-      return { x: a.x + ((b.x - a.x) * rest) / laenge, y: a.y + ((b.y - a.y) * rest) / laenge };
-    rest -= laenge;
-  }
-  return g.punkte.at(-1) as Ort;
+/** Die Bahn eines Gangs in der Zeit (wegzeit.ts); `ab` in Millisekunden. */
+export function bahnVon(g: Gang, ab = 0): Bahn {
+  return { punkte: g.punkte, tempo: g.tempo, ab };
 }
 
-/** Dauer eines Gangs in Sekunden. */
-function dauer(g: Gang): number {
-  let s = 0;
-  for (let i = 1; i < g.punkte.length; i++) {
-    const [a, b] = [g.punkte[i - 1] as Ort, g.punkte[i] as Ort];
-    s += Math.hypot(b.x - a.x, b.y - a.y);
-  }
-  return s / g.tempo;
-}
-
-/** Kommen sich zwei Gänge derselben Zeile zugleich näher als ein Fußkörper? (nicht am Anfang) */
-export function ueberlappen(a: Gang, b: Gang): boolean {
-  const ende = Math.max(dauer(a), dauer(b));
-  const nah = (t: number) => {
-    const [p, q] = [ortZur(a, t), ortZur(b, t)];
-    return Math.abs(p.x - q.x) < NAEHE.x && Math.abs(p.y - q.y) < NAEHE.y;
-  };
-  if (nah(0)) return false;
-  for (let t = TAKT_S; t <= ende + TAKT_S; t += TAKT_S) if (nah(t)) return true;
-  return false;
+/** Kommen sich zwei Gänge derselben Zeile zugleich näher als ein Fußkörper? */
+export function ueberlappen(a: Gang, b: Gang, abA = 0, abB = 0): boolean {
+  return kreuzen(bahnVon(a, abA), bahnVon(b, abB));
 }
 
 /** Feld aus [x, y]. */
-export const feldAus = (f: readonly number[]): Feld => ({ x: f[0] ?? 0, y: f[1] ?? 0 });
+export function feldAus(f: readonly number[]): Feld {
+  return { x: f[0] ?? 0, y: f[1] ?? 0 };
+}

@@ -121,7 +121,9 @@ Where I come from we say: whoever only watches their own path falls into the hol
 I read the calendar and never looked in the box next to it. #sprecher:okafor #stimmung:bitter
 I have to go up. Otherwise Prudence will close out the register wrong. #sprecher:okafor #stimmung:laechelt
 You'll find your way. #sprecher:okafor #stimmung:laechelt
-Her steps on the spiral staircase. Then nothing. #sprecher:erzaehler #pause:2 #gehe:okaforArchiv>10,2
+// Gehweg (gehweg.karten.test.ts, 7.12.2026): Das Ziel 10,2 lag in der Wand an der Wendeltreppe,
+// Mrs. Okafor blieb stehen. Sie geht jetzt durch den Kellerausgang hinaus (auftrittsbild.ts).
+Her steps on the spiral staircase. Then nothing. #sprecher:erzaehler #pause:2 #gehe:okaforArchiv>kellerAusgang
 * [Open the box]
     -> karton_1858
 * [Not now]

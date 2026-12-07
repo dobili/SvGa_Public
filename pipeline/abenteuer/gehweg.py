@@ -11,7 +11,7 @@ gibt und wo Held und Figuren dann stehen, weiß nur der Durchlauf der Dialoge hi
 Was es tut: Jeder Dialog wird wie in gehdauer.py von jedem Einstieg aus Zeile für Zeile durchlaufen
 (Held vor der Figur, auf dem Auslöser oder am Übergang der Ankunft; ``#gehe`` und ``#stelle``
 verschieben). Für jedes ``#gehe`` (auch ``>nebenbei``) schreibt es einen Moment: Fundstelle, Karte,
-wer, Ziel, Zusätze, mögliche Startfelder, Felder des Helden und die Felder der Figuren, die ein
+Nummer des Wegs in der Zeile (``nr``, die App plant sie in dieser Reihenfolge), wer, Ziel, Zusätze, mögliche Startfelder, Felder des Helden und die Felder der Figuren, die ein
 früheres ``#gehe`` versetzt hat. Wege derselben Zeile tragen dieselbe Zeilennummer (sie laufen
 zugleich). Dazu je Karte die Dateien aller Fassungen (orte.json, ``zustaende``).
 
@@ -26,6 +26,7 @@ Abhängigkeiten: gehdauer.py, sichtbarkeit.py, sichtbarkeit_karte.py, figurenort
 import json
 import sys
 from collections import deque
+from dataclasses import replace
 from pathlib import Path
 
 from pipeline.abenteuer import sichtbarkeit as sicht
@@ -60,6 +61,7 @@ def _momente_der_zeile(lauf: sicht.Lauf, stand: sicht.Stand, tags, stelle: dict)
             momente.append(
                 {
                     **stelle,
+                    "nr": len(momente),
                     "wer": wer,
                     "ziel": ziel,
                     "zusatz": sorted(zusatz),
@@ -71,7 +73,17 @@ def _momente_der_zeile(lauf: sicht.Lauf, stand: sicht.Stand, tags, stelle: dict)
     return momente
 
 
-def _durchlaufe(lauf: sicht.Lauf, einstieg: Einstieg, warten: dict[str, str]) -> list[dict]:
+def unsichtbar_wartende(daten: Path = DATEN) -> set[str]:
+    """Objektnamen der Figuren, die unsichtbar warten, bis ihr Dialog sie auftreten lässt (``auftritt.wartet``)."""
+    return {
+        f["kennung"].split(".", 1)[1]
+        for ort in lade_orte(daten)
+        for f in ort["figuren"]
+        if (f.get("auftritt") or {}).get("wartet")
+    }
+
+
+def _durchlaufe(lauf: sicht.Lauf, einstieg: Einstieg, warten: dict[str, str], unsichtbar: set[str]) -> list[dict]:
     """Alle Momente eines Einstiegs (Breitensuche über den Fluss wie gehdauer.py)."""
     datei, _, knoten = einstieg.dialog.partition(".")
     fluss = _fluss(DATEN, datei)
@@ -79,7 +91,12 @@ def _durchlaufe(lauf: sicht.Lauf, einstieg: Einstieg, warten: dict[str, str]) ->
     if start is None:
         return []
     momente: list[dict] = []
-    schlange = deque([(start, _anfang(lauf.karte, einstieg, warten))])
+    anfang = _anfang(lauf.karte, einstieg, warten)
+    if einstieg.art == "figur" and einstieg.name in unsichtbar:
+        # Die Figur wartet unsichtbar in der Tür (auftritt.wartet) und tritt mit ihrem Dialog auf;
+        # der Held steht dann nicht vor ihrem Platz, sondern dort, wo er hereinkam.
+        anfang = replace(anfang, held=frozenset(lauf.karte.ankunft) or anfang.held)
+    schlange = deque([(start, anfang)])
     besucht = {start}
     while schlange:
         index, stand = schlange.popleft()
@@ -111,14 +128,15 @@ def alle_momente(daten: Path = DATEN) -> dict:
     karten, einstiege = lade_karten(daten)
     welt = lade_welt(daten)
     warten = wartende(daten)
+    unsichtbar = unsichtbar_wartende(daten)
     gesehen: dict[str, dict] = {}
     for einstieg in sorted(set(einstiege), key=lambda e: (e.karte, e.dialog, e.art, e.name)):
         karte = karten[einstieg.karte]
         if karte.ort in welt.erinnerungsorte:
             continue
-        for moment in _durchlaufe(sicht.Lauf(karte, [], set(), {}), einstieg, warten):
+        for moment in _durchlaufe(sicht.Lauf(karte, [], set(), {}), einstieg, warten, unsichtbar):
             gesehen.setdefault(json.dumps(moment, sort_keys=True, ensure_ascii=False), moment)
-    momente = sorted(gesehen.values(), key=lambda m: (m["datei"], m["zeile"], m["wer"], json.dumps(m)))
+    momente = sorted(gesehen.values(), key=lambda m: (m["datei"], m["zeile"], m["nr"], json.dumps(m)))
     alle = fassungen(daten)
     return {"karten": {k: alle[k] for k in sorted({m["karte"] for m in momente}) if k in alle}, "momente": momente}
 

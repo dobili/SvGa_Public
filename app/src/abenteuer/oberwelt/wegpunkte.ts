@@ -190,7 +190,8 @@ function ohneZwischenpunkte(punkte: readonly Wegpunkt[], start: Ort): Wegpunkt[]
 /**
  * Die Wegpunkte eines Kachelwegs. Eingaben: Punkt der Figur jetzt (Pixel), Startkachel, die Kacheln
  * des Wegs (ohne Start), die Abfrage des Standpunkts je Kachel (standlage.ts, punktAuf) und „Zelle
- * frei?“. Ausgabe: Punkte mit Blick; der letzte ist der Standpunkt der Zielkachel.
+ * frei?“ (ohne sie gerade von Standpunkt zu Standpunkt). Ausgabe: Punkte mit Blick; der letzte ist
+ * der Standpunkt der Zielkachel.
  * Sonderfall: leerer Weg → keine Punkte (die Figur bleibt, wo sie ist).
  * Beispiel: siehe Dateikopf.
  */
@@ -199,7 +200,7 @@ export function wegpunkte(
   start: Feld,
   weg: readonly Feld[],
   standpunkt: (feld: Feld) => Ort,
-  frei: Zellfrei,
+  frei?: Zellfrei,
 ): Wegpunkt[] {
   const punkte: Wegpunkt[] = [];
   let feld = start;
@@ -207,7 +208,8 @@ export function wegpunkte(
   for (const naechstes of weg) {
     const blick = blickZu(feld, naechstes) ?? "unten";
     const q = standpunkt(naechstes);
-    for (const s of stuecke(feld, naechstes, p, q, frei)) punkte.push({ ...s, blick });
+    const teile = frei ? stuecke(feld, naechstes, p, q, frei) : [q];
+    for (const s of teile) punkte.push({ ...s, blick });
     feld = naechstes;
     p = q;
   }

@@ -7,8 +7,9 @@ oder als Artifact-Link im Chat). Sie zeigt:
   der Zahl der Verbindungen, in vier Ebenen (Oberfläche, Abläufe und Speicher, Werkzeuge mit
   Engine und Bots, Grundlagen). Ein Tipp auf einen Ordner öffnet ihn. Unterordner zählen zu ihrem
   Oberordner (etwa `engine/messung` zu `engine`), außer unter `ui/`: Dort ist jeder Ordner und
-  jeder Themenordner von `ui/komponenten/` ein eigener Kreis (Stand 0.3.43: rund 940 Dateien in
-  54 Kreisen).
+  jeder Themenordner von `ui/komponenten/` ein eigener Kreis (Stand 0.3.143, 7.12.2026: rund
+  1 700 Dateien in 64 Kreisen, davon rund 480 Dateien im Kreis `abenteuer`, dem Schach-Abenteuer
+  mit eigenem Wiki).
 - **Dateiansicht:** die Dateien eines Ordners mit ihren Verbindungen in andere Ordner.
 - **Steckbrief einer Datei:** Zweck, Rolle, alle Funktionen mit ihrem Kommentar, „benutzt“ und
   „wird benutzt von“, jeweils anklickbar.

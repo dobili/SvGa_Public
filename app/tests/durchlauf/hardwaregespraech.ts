@@ -7,7 +7,7 @@
  * Warum eigene Datei: Die Strecke braucht den Finger des Spieler-Durchlaufs (Gehen an Figuren,
  * Karten- und Standwissen) und bleibt so von den übrigen Strecken getrennt.
  * Umgebung: HARDWARE_STAND (Pflicht, sonst „übersprungen“), HARDWARE_KARTE (Vorgabe
- * capitalArena.aussen), HARDWARE_FIGUREN (wie viele Figuren, Vorgabe 4).
+ * mapleFalls.aussen), HARDWARE_FIGUREN (wie viele Figuren, Vorgabe 12; Zeitgrenze 240 s).
  * Abhängigkeiten: probe.ts (Vorbild), welt.ts, laufen.ts, eingabe.ts, lage.ts, hardwaremessung.ts.
  */
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -27,8 +27,8 @@ import { kartenwissen, ladeSpieldaten } from "./welt";
 import { drossele, STUFE } from "./hardwaremessung";
 
 const STAND = process.env.HARDWARE_STAND ?? "";
-const KARTE = process.env.HARDWARE_KARTE ?? "capitalArena.aussen";
-const FIGUREN = Number(process.env.HARDWARE_FIGUREN ?? "4");
+const KARTE = process.env.HARDWARE_KARTE ?? "mapleFalls.aussen";
+const FIGUREN = Number(process.env.HARDWARE_FIGUREN ?? "12");
 /** So lange wartet die Strecke auf das Fenster nach dem Tippen (ms). */
 const FENSTER_FRIST_MS = 15_000;
 /** Hinweise nach dem Start (je einer pro Tipp), wie in probe.ts. */
@@ -76,9 +76,13 @@ function installiereSchreiber(): void {
 }
 
 /** Höchstens so viele Zeilen je Gespräch (Schutz vor endlosen Schleifen). */
-const ZEILEN_HOECHSTENS = 60;
+const ZEILEN_HOECHSTENS = 30;
+/** So lange darf die ganze Strecke höchstens dauern (ms), danach zählt, was gemessen ist. */
+/** So lange darf ein Griff nach einem Element dauern (ms). */
+const GRIFF_MS = 3000;
+const STRECKE_MS = 240_000;
 
-/** Tippt ein offenes Gespräch bis zum Ende durch („Weiter“, sonst die erste Antwort). */
+/** Tippt ein offenes Gespräch bis zum Ende durch („Weiter“, sonst die letzte Antwort: meist der Abschied, keine Partie). */
 async function tippeDurch(lauf: Lauf): Promise<void> {
   const seite = lauf.seite;
   for (let i = 0; i < ZEILEN_HOECHSTENS; i++) {
@@ -88,7 +92,7 @@ async function tippeDurch(lauf: Lauf): Promise<void> {
     const weiter = fenster.locator(".abenteuer-dialog-weiter");
     const knopf = (await weiter.isEnabled().catch(() => false))
       ? weiter
-      : fenster.locator(".abenteuer-dialog-wahlen button").first();
+      : fenster.locator(".abenteuer-dialog-wahlen button").last();
     if (!(await knopf.isVisible().catch(() => false))) {
       await seite.waitForTimeout(150);
       continue;
@@ -108,6 +112,7 @@ export async function streckeGespraech(seite: Page): Promise<object> {
   writeFileSync(datei, JSON.stringify({ ...sim, karte: KARTE }));
   await starteMitStand(seite, standAus(daten, datei));
   await schliesseHinweise(seite);
+  seite.setDefaultTimeout(GRIFF_MS);
   await seite.evaluate(installiereSchreiber);
   const cdp = await drossele(seite, STUFE);
   const lauf: Lauf = {
@@ -115,7 +120,7 @@ export async function streckeGespraech(seite: Page): Promise<object> {
     cdp,
     messung: new Messung(ordner),
     tasten: false,
-    frist: Date.now() + 10 * 60_000,
+    frist: Date.now() + STRECKE_MS,
     gehalten: null,
     schwach: new Schwaechling(ordner),
     eilig: new Eiliger(),
@@ -123,12 +128,14 @@ export async function streckeGespraech(seite: Page): Promise<object> {
   const wissen = kartenwissen(daten, KARTE, await liesStand(seite));
   const versuche: string[] = [];
   let gespraeche = 0;
+  const ende = Date.now() + STRECKE_MS;
   for (const ding of wissen.dinge.filter(
     (d) => (d.figur || d.regel?.dialog) && d.regel?.art !== "uebergang",
   )) {
-    if (gespraeche >= FIGUREN) break;
+    if (gespraeche >= FIGUREN || Date.now() > ende) break;
     const gang = await geheAn(lauf, wissen, ding.felder);
     versuche.push(`${ding.name}:${gang}`);
+    console.log(`Gespräch ${ding.name}: ${gang}`);
     if ((await liesStand(seite)).position.karte !== KARTE) break;
     if (gang === "aktion") await tippe(lauf, seite.getByTestId("abenteuer-aktion"), "Aktionsknopf");
     else if (gang !== "fenster") continue;
@@ -141,7 +148,9 @@ export async function streckeGespraech(seite: Page): Promise<object> {
     if (!offen) continue;
     gespraeche += 1;
     await tippeDurch(lauf);
+    console.log(`Gespräch ${ding.name}: durchgetippt`);
     await schliesseDialog(lauf);
+    console.log(`Gespräch ${ding.name}: geschlossen`);
   }
   const p = await seite.evaluate(() => (window as unknown as { __gs: Gespraechsprotokoll }).__gs);
   const sortiert = (l: number[]) => l.map(Math.round).sort((a, b) => a - b);

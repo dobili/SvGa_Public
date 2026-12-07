@@ -9568,3 +9568,20 @@ kleine Ausschnitt). Kein Zoomen mit zwei Fingern, dafür der Regler.
 `Zuschneider.tsx`, `EigenesBildWahl.tsx`, `Portraetwahl.tsx` (`mitEigenem`), Stil in
 `ui/stil/profil.css`; Tests `profil.test.ts`, `zuschnitt.test.ts`,
 `tests/e2e/profilbild-eigen.spec.ts`.
+
+## Karten im Profil zuklappbar (7.12.2026, Wunsch des Autors)
+
+Wunsch: „mache einfach jede der Kategorien gleich mit so einem kleinen Symbol einklappbar. Dann
+kann jeder für sich immer entscheiden, welche der Menüs er häufiger sehen will und welche nicht.“
+Anlass war „Dein Aussehen“, das viel Platz braucht und sich selten ändert.
+
+- Jede Karte im Profil (Wertung, Fortschritt, Erfolge, Themen, Rekorde, Ziele, Rückblicke,
+  Fundstücke, Bot-Album, Dein Aussehen, Deine Partien) hat oben rechts einen kleinen Pfeil.
+  Zugeklappt bleibt nur eine schmale Karte mit Titel und Pfeil nach unten, ganz antippbar.
+  Oben bleiben Name und Porträt, Einstellungen, „App weitergeben“ und „Dein Weg durchs Buch“.
+- Baustein `ui/komponenten/klappkarte/Klappkarte.tsx` legt sich um die Karten; die Karten selbst
+  bleiben unverändert. Der Stil hält in der ersten Zeile Platz für den Pfeil frei, auch neben ⓘ
+  und Zähler, und mittet ihn in Titelzeilen mit ⓘ (44 px).
+- Die Wahl gilt je Gerät als Merker `svga.profilEingeklappt` (Liste der Kennungen), wie andere
+  Bequemlichkeiten; sie zieht nicht mit der Datensicherung um. Neue Karten beginnen offen.
+- Zugeklappte Karten werden gar nicht gebaut; beim Aufklappen beginnen sie neu.

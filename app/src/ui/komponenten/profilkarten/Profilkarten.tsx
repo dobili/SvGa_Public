@@ -1,8 +1,10 @@
 /**
  * Die Karten der Pakete im Profil (Gamifizierung G4), alle sichtbaren nach Rang.
- * Abhängigkeiten: profilkarten.ts, Speicher.
+ * Jede liegt in einer Klappkarte (zuklappbar, 7.12.2026).
+ * Abhängigkeiten: profilkarten.ts, Klappkarte, Speicher.
  */
 import { useSpeicher } from "../../../speicher/speicher";
+import { Klappkarte } from "../klappkarte/Klappkarte";
 import { PROFILKARTEN } from "./profilkarten";
 
 /** Die sichtbaren Profilkarten; ohne Eintrag nichts. */
@@ -12,8 +14,10 @@ export function Profilkarten() {
   if (karten.length === 0) return null;
   return (
     <>
-      {karten.map(({ kennung, Karte }) => (
-        <Karte key={kennung} />
+      {karten.map(({ kennung, titel, Karte }) => (
+        <Klappkarte key={kennung} kennung={kennung} titel={titel()}>
+          <Karte />
+        </Klappkarte>
       ))}
     </>
   );

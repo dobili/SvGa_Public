@@ -4153,7 +4153,7 @@
   "karte.endspielfibel.name": "Endgame Primer",
   "karte.endspielfibel.spruch": "Rook behind the pawns, king in front of them. The rest is counting.",
   "karte.endspielfibel.erklaerung": "I'll open one of three pages for you, your choice: rook rule, opposition or key squares. Without the card, ask: is my rook behind the passed pawn, who has the opposition, can my king reach a key square? Three uses per page and game.",
-  "karte.endspielfibel.zeile.1": "Let me look it up in the primer.",
+  "karte.endspielfibel.zeile.1": "Quick look at the primer.",
   "karte.endspielfibel.zeile.2": "Rook, opposition or key square?",
   "karte.endspielfibel.zeile.3": "Endgame. Every square counts now.",
   "karte.endspielfibel.zeile.4": "What does the primer say?",
@@ -4180,5 +4180,6 @@
   "faecher.rest.einsaetze": "{rest}/{gesamt}",
   "faecher.rest.zuege": "{rest} moves",
   "faecher.rest.zug": "1 move",
-  "faecher.rest.partie": "active"
+  "faecher.rest.partie": "active",
+  "faecher.rest.aus": "off"
 }

@@ -237,7 +237,9 @@ export function KartenleisteAnzeige({
         ersterSpruch,
       });
       stimmen.forEach((z) => blasen?.zeige(z));
-      setzeMeldung(meldungstext(stimmen, ergebnis, sorte, blasen !== null));
+      // Abzählen (ganze Partie): Sein Satz steht als Zeile der Dauer da, die mit jedem Tipp wechselt.
+      const mitZeile = sorte.dauer?.art === "partie";
+      setzeMeldung(mitZeile ? null : meldungstext(stimmen, ergebnis, sorte, blasen !== null));
     } catch (fehler) {
       if (!(fehler instanceof AuftragAbgebrochen)) setzeMeldung(t("abenteuer.karteFehler"));
     } finally {

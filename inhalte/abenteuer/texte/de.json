@@ -4153,7 +4153,7 @@
   "karte.endspielfibel.name": "Endspielfibel",
   "karte.endspielfibel.spruch": "Turm hinter den Bauern, König vor den Bauern. Der Rest ist Zählen.",
   "karte.endspielfibel.erklaerung": "Ich schlage dir eine von drei Seiten auf, du wählst: Turmregel, Opposition oder Schlüsselfelder. Ohne Karte fragst du: Steht mein Turm hinter dem Freibauern, wer hat die Opposition, erreicht mein König ein Schlüsselfeld? Drei Einsätze je Seite und Partie.",
-  "karte.endspielfibel.zeile.1": "Mal in der Fibel nachschlagen.",
+  "karte.endspielfibel.zeile.1": "Kurz in die Fibel schauen.",
   "karte.endspielfibel.zeile.2": "Turm, Opposition oder Schlüsselfeld?",
   "karte.endspielfibel.zeile.3": "Endspiel. Jetzt zählt jedes Feld.",
   "karte.endspielfibel.zeile.4": "Was sagt die Fibel dazu?",
@@ -4180,5 +4180,6 @@
   "faecher.rest.einsaetze": "{rest}/{gesamt}",
   "faecher.rest.zuege": "{rest} Züge",
   "faecher.rest.zug": "1 Zug",
-  "faecher.rest.partie": "aktiv"
+  "faecher.rest.partie": "aktiv",
+  "faecher.rest.aus": "aus"
 }

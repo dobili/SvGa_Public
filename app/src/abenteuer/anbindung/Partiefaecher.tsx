@@ -187,6 +187,12 @@ const RESTTEXT = {
   partie: "faecher.rest.partie",
 } as const;
 
+/** Der Schlüssel der Restzahl: „aus“ bei ausgeblendeter Anzeige, „1 Zug“ in der Einzahl. */
+function restschluessel(art: keyof typeof RESTTEXT, rest: number, aus: boolean): string {
+  if (aus) return "faecher.rest.aus";
+  return art === "zuege" && rest === 1 ? "faecher.rest.zug" : RESTTEXT[art];
+}
+
 /**
  * „× 2“ auf einer Karte, die mehrfach im Deck liegt (Wunsch des Autors, 4.12.2026): wie viele
  * Kopien noch zu spielen sind. Bei einer Kopie steht nichts da. Eine aktive Karte (7.12.2026)
@@ -206,9 +212,10 @@ function Restzahl({
     return (
       <small
         className="abenteuer-spielkarte-anzahl"
+        data-rest={art}
         data-testid={`abenteuer-karte-rest-${kennung}`}
       >
-        {tSpiel(art === "zuege" && rest === 1 ? "faecher.rest.zug" : RESTTEXT[art], {
+        {tSpiel(restschluessel(art, rest, befund.aus === true), {
           rest,
           gesamt,
         })}

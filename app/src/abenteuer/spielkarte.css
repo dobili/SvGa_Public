@@ -185,6 +185,19 @@
   color: var(--creme);
 }
 
+/* Restzahl einer aktiven Karte (7.12.2026: „2/3“, „4 Züge“): links unter der Stufe, damit sie im
+   Fächer auf dem sichtbaren Streifen der Karte steht; Gold wie der Glanz der aktiven Karte. */
+.abenteuer-spielkarte-anzahl[data-rest] {
+  top: 30%;
+  right: auto;
+  left: 4px;
+  border: 1px solid var(--navy);
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 /* Nicht spielbar: gedämpft, aber antippbar (der Grund steht in der herausgehobenen Karte). */
 .abenteuer-spielkarte[data-ansicht="gedaempft"] {
   opacity: 0.5;
@@ -319,15 +332,28 @@
 
 .abenteuer-kartenblick .knopfreihe {
   flex-direction: row;
+  flex-wrap: wrap;
   width: 100%;
   margin: 0;
 }
 
-/* Beide Knöpfe gleich breit nebeneinander, Daumenhöhe der App. */
+/* Mehrere Knöpfe (Wahl der Endspielfibel und des Bauernkompasses, 7.12.2026): zwei Spalten. */
+.abenteuer-kartenblick .knopfreihe[data-viele] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Beide Knöpfe gleich breit nebeneinander, Daumenhöhe der App. Mehr Knöpfe (Wahl der
+   Endspielfibel, 7.12.2026) brechen in Zweierreihen um, lange Namen in zwei Zeilen. */
 .abenteuer-kartenblick .knopfreihe button {
-  flex: 1 1 0;
+  flex: 1 1 calc(50% - var(--raster));
+  width: auto;
+  min-width: 0;
   min-height: var(--tippflaeche);
   text-align: center;
+  white-space: normal;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 .abenteuer-kartenblick .knopf-haupt {

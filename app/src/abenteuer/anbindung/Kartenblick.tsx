@@ -125,7 +125,7 @@ export function Kartenblick({
             {tSpiel(grund, grundwerte)}
           </p>
         )}
-        <div className="knopfreihe">
+        <div className="knopfreihe" data-viele={knoepfe.length > 1 || undefined}>
           {knoepfe.map((k, i) => (
             <button
               key={k.testid}

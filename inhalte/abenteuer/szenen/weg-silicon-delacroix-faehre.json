@@ -1381,10 +1381,10 @@
     {
       "name": "matrose",
       "typ": "statist",
-      "feld": [15, 10],
+      "feld": [16, 10],
       "eigenschaften": {
-        "von": "15,8",
-        "bis": "15,14",
+        "von": "16,8",
+        "bis": "16,14",
         "tun": "prüft die Ladungsgurte",
         "wann": "tag",
         "zeigt": "rosenthalDeVere",

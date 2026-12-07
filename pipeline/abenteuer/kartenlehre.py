@@ -12,7 +12,8 @@ Befunde:
 - ein Textschlüssel, der in den Spieltexten (de und en) oder, bei ``apptext``, in den Texten der App
   (``app/src/i18n/de.json`` und ``en.json``) fehlt;
 - ein Brett, das es nicht gibt, oder ein Bild außerhalb des Beispiels; eine Lehre ohne Brett;
-- ``werkzeug`` an einer Seite ohne Werkzeug an der Lehre.
+- ``werkzeug: true`` an einer Seite ohne Werkzeug an der Lehre (ein Werkzeugname an der Seite,
+  seit 7.12.2026 für Karten mit Auswahl, braucht keins).
 
 Aufruf (Hauptordner): ``python -m pipeline.abenteuer.kartenlehre``; Rückgabe 1 bei Befunden.
 Dauertest ``pipeline/tests/test_abenteuer_kartenlehre.py``.
@@ -56,7 +57,8 @@ def seitenbefunde(karte: str, lehre: dict, beispiele: dict, texte: dict) -> list
             b = beispiele.get(brett)
             if b is None or seite.get("bild", 0) >= len(b["bilder"]):
                 befunde.append(f"{ort}: Brett {brett}.{seite.get('bild', 0)} gibt es nicht")
-        if seite.get("werkzeug") and "werkzeug" not in lehre:
+        # Ein Werkzeugname an der Seite (Karten mit Auswahl) braucht kein Werkzeug an der Lehre.
+        if seite.get("werkzeug") is True and "werkzeug" not in lehre:
             befunde.append(f"{ort}: Werkzeugmarkierungen ohne Werkzeug an der Lehre")
     if not any("brett" in s for s in lehre["seiten"]):
         befunde.append(f"{karte}: kein Beispielbrett")

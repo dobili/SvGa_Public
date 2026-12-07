@@ -22,6 +22,12 @@ import {
   type Revanche,
   type Weltposition,
 } from "../abenteuer/schnittstelle/spielstand";
+import type { Kartenbesitz } from "../abenteuer/schnittstelle/karten";
+import {
+  besitzUmgeschrieben,
+  kennungenUmgeschrieben,
+  partiekartenUmgeschrieben,
+} from "./kartenzusammenlegung";
 
 type Roh = Record<string, unknown>;
 
@@ -88,7 +94,10 @@ export function abenteuerstandAus(roh: unknown): Abenteuerstand | null {
     // Karten, die Ambrose schon erklärt hat (regeln/kartenlehre.ts); fehlt in älteren Ständen.
     ...(Array.isArray(roh.erklaerteKarten)
       ? {
-          erklaerteKarten: roh.erklaerteKarten.filter((k): k is string => typeof k === "string"),
+          // Zusammengelegte Karten (7.12.2026): Die Lehre der alten gilt als gelesen für die neue.
+          erklaerteKarten: kennungenUmgeschrieben(
+            roh.erklaerteKarten.filter((k): k is string => typeof k === "string"),
+          ),
         }
       : {}),
     // Revanchen aus der Gegnergalerie (regeln/revanche.ts); fehlt in älteren Ständen.
@@ -167,7 +176,8 @@ function listenAus(roh: Roh): Listenfelder {
     clubs: liste(roh.clubs),
     quests: liste(roh.quests),
     figuren: liste(roh.figuren),
-    karten: liste(roh.karten),
+    // Zusammengelegte Karten (7.12.2026) unter ihrer neuen Kennung.
+    karten: besitzUmgeschrieben(liste<Kartenbesitz>(roh.karten)),
     besuchteOrte: liste<string>(roh.besuchteOrte).filter((o) => typeof o === "string"),
     funde: liste<{ kennung: string; gefunden: string }>(roh.funde).filter(
       (f) => istObjekt(f) && typeof f.kennung === "string",
@@ -212,7 +222,8 @@ function ergebniskarteAus(roh: unknown): { ergebniskarte?: Ergebniskarte } {
 /** Die Karten der laufenden Partie; null, wenn keine oder unlesbar. */
 function partiekartenAus(roh: unknown): Partiekarten | null {
   if (!istObjekt(roh) || !Array.isArray(roh.deck)) return null;
-  return {
+  // Zusammengelegte Karten (7.12.2026) unter ihrer neuen Kennung.
+  return partiekartenUmgeschrieben({
     deck: roh.deck.filter((k): k is string => typeof k === "string"),
     gespielt: liste(roh.gespielt),
     wiedereinstieg: roh.wiedereinstieg === true,
@@ -225,7 +236,7 @@ function partiekartenAus(roh: unknown): Partiekarten | null {
     ...(Array.isArray(roh.erneuert)
       ? { erneuert: roh.erneuert.filter((k): k is string => typeof k === "string") }
       : {}),
-  };
+  });
 }
 
 /** Die Uhr der laufenden Partie, nur wenn lesbar (Sekunden und Zuschlag als Zahlen). */

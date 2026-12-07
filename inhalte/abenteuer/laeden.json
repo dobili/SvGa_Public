@@ -203,7 +203,7 @@
         },
         {
           "art": "karte",
-          "kennung": "schwacheFelder",
+          "kennung": "bauernkompass",
           "preis": 110
         },
         {
@@ -314,18 +314,18 @@
         },
         {
           "art": "karte",
-          "kennung": "opposition",
-          "preis": 130
+          "kennung": "elementarmatt",
+          "preis": 150
         },
         {
           "art": "karte",
-          "kennung": "schluesselfelder",
+          "kennung": "endspielfibel",
           "preis": 170
         },
         {
           "art": "karte",
-          "kennung": "turmregel",
-          "preis": 100
+          "kennung": "langeAuszeit",
+          "preis": 35
         }
       ]
     },

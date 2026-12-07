@@ -68,7 +68,7 @@ VAR lernkarteEndspielkompass = false
 VAR lernkarteTurmregel = false
 VAR lernkartePhasenblick = false
 VAR hatKarteEndspielkompass = false
-VAR hatKarteTurmregel = false
+VAR hatKarteEndspielfibel = false
 VAR hatKartePhasenblick = false
 // Läuft eine Revanche um eine bessere Nadel? Dann reagiert ward_nach_revanche auf den Ausgang.
 VAR revancheSummitCity = false
@@ -488,13 +488,13 @@ The square, opposition, a spare tempo. My puzzles are small, but mean. #sprecher
 === haraldsen_karte ===
 ~ lernkarteTurmregel = true
 You built the bridge. And you got across. #sprecher:haraldsen #stimmung:laechelt
-{hatKarteTurmregel:
+{hatKarteEndspielfibel:
     I'd have a card for you. But you're already carrying it. #sprecher:haraldsen #stimmung:laechelt
     Good. #sprecher:haraldsen #stimmung:laechelt
 - else:
     He sets aside the polished rook and hands you a card: a rook behind a pawn, a rope above it. #sprecher:erzaehler
     Behind the passed pawn, on the open file. Then it pushes, and it holds. #sprecher:haraldsen #stimmung:laechelt
-    ~ gibKarte("turmregel")
+    ~ gibKarte("endspielfibel")
 }
 {nadelSummitCity == 0: -> haraldsen_studie}
 -> END

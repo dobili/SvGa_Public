@@ -9,6 +9,8 @@
  * (app/blattstapel.ts). Das Brett bleibt darunter unverändert; die Engine rechnet weiter.
  * „Erklären“ (6.12.2026) öffnet Ambroses ausführliche Kartenlehre (anbindung/Kartenlehre.tsx), der
  * Weg ohne Langdruck, auch für Tastatur und Vorleseprogramme.
+ * Seit dem 7.12.2026 (Karten mit Dauer) kann der Kartenfächer statt „Ausspielen“ eigene Knöpfe geben
+ * (`aktionen`): Einsetzen einer aktiven Karte, Aus- und Einblenden, ein Knopf je Werkzeug der Auswahl.
  * Abhängigkeiten: anbindung/Spielkarte.tsx, app/blattstapel.ts, schnittstelle/karten.ts,
  * texte/texte.ts, Stil in spielkarte.css.
  */
@@ -17,6 +19,14 @@ import { useZurueckSchliesst } from "../../app/blattstapel";
 import type { Kartensorte } from "../schnittstelle/karten";
 import { tSpiel } from "../texte/texte";
 import { Kartenmotiv, type Kartenansicht } from "./Spielkarte";
+
+/** Ein Knopf der Karte mit fertigem Text (anbindung/kartenaktionen.ts). */
+export interface Blickknopf {
+  readonly text: string;
+  readonly an: boolean;
+  readonly bei: () => void;
+  readonly testid: string;
+}
 
 /** Taste, die die Karte schließt. */
 const ESCAPE = "Escape";
@@ -36,6 +46,8 @@ export function Kartenblick({
   beiAusspielen,
   beiZurueck,
   beiErklaeren,
+  grundwerte,
+  aktionen,
 }: {
   readonly sorte: Kartensorte;
   readonly ansicht: Kartenansicht;
@@ -46,7 +58,20 @@ export function Kartenblick({
   readonly beiZurueck: () => void;
   /** Ambroses Kartenlehre öffnen; fehlt: kein Knopf. */
   readonly beiErklaeren?: () => void;
+  /** Werte für den Grund („Noch {rest} von {gesamt} Einsätzen.“). */
+  readonly grundwerte?: Readonly<Record<string, number>>;
+  /** Knöpfe statt „Ausspielen“ (aktive Karten, Auswahl); fehlt: „Ausspielen“ nach `spielbar`. */
+  readonly aktionen?: readonly Blickknopf[];
 }) {
+  const knoepfe: readonly Blickknopf[] = aktionen ?? [
+    {
+      text: tSpiel("faecher.ausspielen"),
+      an: spielbar,
+      bei: beiAusspielen,
+      testid: "abenteuer-karte-ausspielen",
+    },
+  ];
+  const ersterAn = knoepfe.findIndex((k) => k.an);
   const titel = useId();
   const erster = useRef<HTMLButtonElement>(null);
   // Der neueste Rückruf gilt; der Fokus springt nur beim Öffnen auf den ersten Knopf.
@@ -97,22 +122,25 @@ export function Kartenblick({
         )}
         {grund && (
           <p className="abenteuer-kartenblick-hinweis" data-testid="abenteuer-karte-grund">
-            {tSpiel(grund)}
+            {tSpiel(grund, grundwerte)}
           </p>
         )}
-        <div className="knopfreihe">
+        <div className="knopfreihe" data-viele={knoepfe.length > 1 || undefined}>
+          {knoepfe.map((k, i) => (
+            <button
+              key={k.testid}
+              ref={i === ersterAn ? erster : undefined}
+              type="button"
+              className="knopf-haupt"
+              disabled={!k.an}
+              data-testid={k.testid}
+              onClick={k.bei}
+            >
+              {k.text}
+            </button>
+          ))}
           <button
-            ref={spielbar ? erster : undefined}
-            type="button"
-            className="knopf-haupt"
-            disabled={!spielbar}
-            data-testid="abenteuer-karte-ausspielen"
-            onClick={beiAusspielen}
-          >
-            {tSpiel("faecher.ausspielen")}
-          </button>
-          <button
-            ref={spielbar ? undefined : erster}
+            ref={ersterAn < 0 ? erster : undefined}
             type="button"
             className="knopf-zweit"
             data-testid="abenteuer-karte-zurueck"

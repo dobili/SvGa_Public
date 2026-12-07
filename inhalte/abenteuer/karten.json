@@ -11,7 +11,11 @@
       "wirkung": {
         "art": "fingerzeig"
       },
-      "zeitpunkt": "waehrend"
+      "zeitpunkt": "waehrend",
+      "dauer": {
+        "art": "zuege",
+        "zuege": 3
+      }
     },
     {
       "kennung": "gefahrenradar",
@@ -23,7 +27,11 @@
       "wirkung": {
         "art": "gefahrenradar"
       },
-      "zeitpunkt": "waehrend"
+      "zeitpunkt": "waehrend",
+      "dauer": {
+        "art": "zuege",
+        "zuege": 5
+      }
     },
     {
       "kennung": "zweiteChance",
@@ -168,7 +176,10 @@
         "art": "werkzeug",
         "werkzeug": "k1-zaehlen"
       },
-      "zeitpunkt": "waehrend"
+      "zeitpunkt": "waehrend",
+      "dauer": {
+        "art": "partie"
+      }
     },
     {
       "kennung": "roentgenblick",
@@ -181,7 +192,12 @@
         "art": "werkzeug",
         "werkzeug": "k1-roentgen"
       },
-      "zeitpunkt": "waehrend"
+      "zeitpunkt": "waehrend",
+      "dauer": {
+        "art": "zuege",
+        "zuege": 5,
+        "schalter": true
+      }
     },
     {
       "kennung": "zielkompass",
@@ -218,9 +234,14 @@
       "art": "dauerhaft",
       "wirkung": {
         "art": "werkzeug",
-        "werkzeug": "k5-bauern"
+        "werkzeug": "k5-bauern",
+        "auswahl": ["k5-bauern", "k5-felder"]
       },
-      "zeitpunkt": "waehrend"
+      "zeitpunkt": "waehrend",
+      "dauer": {
+        "art": "einsaetze",
+        "einsaetze": 3
+      }
     },
     {
       "kennung": "planfinder",
@@ -233,7 +254,11 @@
         "art": "werkzeug",
         "werkzeug": "k6-wo"
       },
-      "zeitpunkt": "waehrend"
+      "zeitpunkt": "waehrend",
+      "dauer": {
+        "art": "einsaetze",
+        "einsaetze": 2
+      }
     },
     {
       "kennung": "taktikspuernase",
@@ -246,7 +271,11 @@
         "art": "werkzeug",
         "werkzeug": "k7-erzwingend"
       },
-      "zeitpunkt": "waehrend"
+      "zeitpunkt": "waehrend",
+      "dauer": {
+        "art": "einsaetze",
+        "einsaetze": 3
+      }
     },
     {
       "kennung": "endspielkompass",
@@ -259,20 +288,30 @@
         "art": "werkzeug",
         "werkzeug": "k8-regeln"
       },
-      "zeitpunkt": "waehrend"
+      "zeitpunkt": "waehrend",
+      "dauer": {
+        "art": "einsaetze",
+        "einsaetze": 3
+      }
     },
     {
-      "kennung": "turmregel",
-      "name": "karte.turmregel.name",
-      "spruch": "karte.turmregel.spruch",
+      "kennung": "endspielfibel",
+      "name": "karte.endspielfibel.name",
+      "spruch": "karte.endspielfibel.spruch",
       "bild": "karten/turmregel.webp",
       "stufe": "leicht",
       "art": "dauerhaft",
       "wirkung": {
         "art": "werkzeug",
-        "werkzeug": "k9-turmbegriffe"
+        "werkzeug": "k9-turmbegriffe",
+        "auswahl": ["k9-turmbegriffe", "k8-opposition", "k8-schluesselfelder"]
       },
-      "zeitpunkt": "waehrend"
+      "zeitpunkt": "waehrend",
+      "dauer": {
+        "art": "einsaetze",
+        "einsaetze": 3,
+        "jeWerkzeug": true
+      }
     },
     {
       "kennung": "phasenblick",
@@ -285,7 +324,11 @@
         "art": "werkzeug",
         "werkzeug": "k11-phase"
       },
-      "zeitpunkt": "waehrend"
+      "zeitpunkt": "waehrend",
+      "dauer": {
+        "art": "einsaetze",
+        "einsaetze": 3
+      }
     },
     {
       "kennung": "wasDroht",
@@ -297,7 +340,11 @@
       "wirkung": {
         "art": "drohung"
       },
-      "zeitpunkt": "waehrend"
+      "zeitpunkt": "waehrend",
+      "dauer": {
+        "art": "einsaetze",
+        "einsaetze": 3
+      }
     },
     {
       "kennung": "waage",
@@ -309,7 +356,11 @@
       "wirkung": {
         "art": "waage"
       },
-      "zeitpunkt": "waehrend"
+      "zeitpunkt": "waehrend",
+      "dauer": {
+        "art": "einsaetze",
+        "einsaetze": 3
+      }
     },
     {
       "kennung": "remisangebot",
@@ -387,20 +438,12 @@
         "art": "werkzeug",
         "werkzeug": "k7-warnsignale"
       },
-      "zeitpunkt": "waehrend"
-    },
-    {
-      "kennung": "schwacheFelder",
-      "name": "karte.schwacheFelder.name",
-      "spruch": "karte.schwacheFelder.spruch",
-      "bild": "karten/schwache-felder.webp",
-      "stufe": "leicht",
-      "art": "dauerhaft",
-      "wirkung": {
-        "art": "werkzeug",
-        "werkzeug": "k5-felder"
-      },
-      "zeitpunkt": "waehrend"
+      "zeitpunkt": "waehrend",
+      "dauer": {
+        "art": "zuege",
+        "zuege": 5,
+        "schalter": true
+      }
     },
     {
       "kennung": "figurenplatz",
@@ -413,7 +456,11 @@
         "art": "werkzeug",
         "werkzeug": "k5-figuren"
       },
-      "zeitpunkt": "waehrend"
+      "zeitpunkt": "waehrend",
+      "dauer": {
+        "art": "einsaetze",
+        "einsaetze": 3
+      }
     },
     {
       "kennung": "angriffsregel",
@@ -426,33 +473,11 @@
         "art": "werkzeug",
         "werkzeug": "k1-angriffsregel"
       },
-      "zeitpunkt": "waehrend"
-    },
-    {
-      "kennung": "opposition",
-      "name": "karte.opposition.name",
-      "spruch": "karte.opposition.spruch",
-      "bild": "karten/opposition.webp",
-      "stufe": "leicht",
-      "art": "dauerhaft",
-      "wirkung": {
-        "art": "werkzeug",
-        "werkzeug": "k8-opposition"
-      },
-      "zeitpunkt": "waehrend"
-    },
-    {
-      "kennung": "schluesselfelder",
-      "name": "karte.schluesselfelder.name",
-      "spruch": "karte.schluesselfelder.spruch",
-      "bild": "karten/schluesselfelder.webp",
-      "stufe": "mittel",
-      "art": "dauerhaft",
-      "wirkung": {
-        "art": "werkzeug",
-        "werkzeug": "k8-schluesselfelder"
-      },
-      "zeitpunkt": "waehrend"
+      "zeitpunkt": "waehrend",
+      "dauer": {
+        "art": "einsaetze",
+        "einsaetze": 3
+      }
     },
     {
       "kennung": "erkennungsbild",
@@ -465,7 +490,11 @@
         "art": "werkzeug",
         "werkzeug": "k9-erkennungsbilder"
       },
-      "zeitpunkt": "waehrend"
+      "zeitpunkt": "waehrend",
+      "dauer": {
+        "art": "einsaetze",
+        "einsaetze": 3
+      }
     },
     {
       "kennung": "elementarmatt",
@@ -478,7 +507,11 @@
         "art": "werkzeug",
         "werkzeug": "k8-elementarmatt"
       },
-      "zeitpunkt": "waehrend"
+      "zeitpunkt": "waehrend",
+      "dauer": {
+        "art": "einsaetze",
+        "einsaetze": 3
+      }
     },
     {
       "kennung": "klaresFluestern",

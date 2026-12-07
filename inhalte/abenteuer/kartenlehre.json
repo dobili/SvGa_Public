@@ -107,6 +107,13 @@
           "fazit": true
         },
         {
+          "apptext": "werkzeug.k5-felder.legende",
+          "brett": "karteSchwacheFelder",
+          "bild": 0,
+          "werkzeug": "k5-felder",
+          "fazit": true
+        },
+        {
           "text": "kartenlehre.werkzeug.wann"
         }
       ],
@@ -179,10 +186,10 @@
       "werkzeug": "k8-regeln"
     },
     {
-      "karte": "turmregel",
+      "karte": "endspielfibel",
       "seiten": [
         {
-          "text": "karte.turmregel.erklaerung",
+          "text": "karte.endspielfibel.erklaerung",
           "brett": "karteTurmregel",
           "bild": 0,
           "werkzeug": true
@@ -192,6 +199,20 @@
           "brett": "karteTurmregel",
           "bild": 0,
           "werkzeug": true,
+          "fazit": true
+        },
+        {
+          "apptext": "werkzeug.k8-opposition.legende",
+          "brett": "karteOpposition",
+          "bild": 0,
+          "werkzeug": "k8-opposition",
+          "fazit": true
+        },
+        {
+          "apptext": "werkzeug.k8-schluesselfelder.legende",
+          "brett": "karteSchluesselfelder",
+          "bild": 0,
+          "werkzeug": "k8-schluesselfelder",
           "fazit": true
         },
         {
@@ -245,28 +266,6 @@
       "werkzeug": "k7-warnsignale"
     },
     {
-      "karte": "schwacheFelder",
-      "seiten": [
-        {
-          "text": "karte.schwacheFelder.erklaerung",
-          "brett": "karteSchwacheFelder",
-          "bild": 0,
-          "werkzeug": true
-        },
-        {
-          "apptext": "werkzeug.k5-felder.legende",
-          "brett": "karteSchwacheFelder",
-          "bild": 0,
-          "werkzeug": true,
-          "fazit": true
-        },
-        {
-          "text": "kartenlehre.werkzeug.wann"
-        }
-      ],
-      "werkzeug": "k5-felder"
-    },
-    {
       "karte": "figurenplatz",
       "seiten": [
         {
@@ -309,50 +308,6 @@
         }
       ],
       "werkzeug": "k1-angriffsregel"
-    },
-    {
-      "karte": "opposition",
-      "seiten": [
-        {
-          "text": "karte.opposition.erklaerung",
-          "brett": "karteOpposition",
-          "bild": 0,
-          "werkzeug": true
-        },
-        {
-          "apptext": "werkzeug.k8-opposition.legende",
-          "brett": "karteOpposition",
-          "bild": 0,
-          "werkzeug": true,
-          "fazit": true
-        },
-        {
-          "text": "kartenlehre.werkzeug.wann"
-        }
-      ],
-      "werkzeug": "k8-opposition"
-    },
-    {
-      "karte": "schluesselfelder",
-      "seiten": [
-        {
-          "text": "karte.schluesselfelder.erklaerung",
-          "brett": "karteSchluesselfelder",
-          "bild": 0,
-          "werkzeug": true
-        },
-        {
-          "apptext": "werkzeug.k8-schluesselfelder.legende",
-          "brett": "karteSchluesselfelder",
-          "bild": 0,
-          "werkzeug": true,
-          "fazit": true
-        },
-        {
-          "text": "kartenlehre.werkzeug.wann"
-        }
-      ],
-      "werkzeug": "k8-schluesselfelder"
     },
     {
       "karte": "erkennungsbild",

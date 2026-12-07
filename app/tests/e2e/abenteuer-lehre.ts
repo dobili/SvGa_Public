@@ -5,8 +5,8 @@
  */
 import { expect, type Page } from "@playwright/test";
 
-/** Höchstens so viele Seiten hat eine Lehre (Schema: 1 bis 4). */
-const SEITEN_MAX = 4;
+/** Höchstens so viele Seiten hat eine Lehre (Schema: 1 bis 5, Endspielfibel seit 7.12.2026). */
+const SEITEN_MAX = 5;
 /** So lange darf die Lehre zum Laden brauchen (Paketdatei, Brettbeispiele). */
 const LADEFRIST_MS = 10000;
 

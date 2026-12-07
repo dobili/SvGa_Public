@@ -68,7 +68,7 @@ VAR lernkarteEndspielkompass = false
 VAR lernkarteTurmregel = false
 VAR lernkartePhasenblick = false
 VAR hatKarteEndspielkompass = false
-VAR hatKarteTurmregel = false
+VAR hatKarteEndspielfibel = false
 VAR hatKartePhasenblick = false
 // Läuft eine Revanche um eine bessere Nadel? Dann reagiert ward_nach_revanche auf den Ausgang.
 VAR revancheSummitCity = false
@@ -488,13 +488,13 @@ Quadrat, Opposition, ein Tempo in Reserve. Meine Aufgaben sind klein, aber gemei
 === haraldsen_karte ===
 ~ lernkarteTurmregel = true
 Die Brücke hast du gebaut. Und bist hinübergekommen. #sprecher:haraldsen #stimmung:laechelt
-{hatKarteTurmregel:
+{hatKarteEndspielfibel:
     Eine Karte hätte ich noch. Aber die trägst du schon bei dir. #sprecher:haraldsen #stimmung:laechelt
     Gut so. #sprecher:haraldsen #stimmung:laechelt
 - else:
     Er stellt die polierte Turmfigur weg und reicht dir eine Karte: ein Turm hinter einem Bauern, darüber ein Seil. #sprecher:erzaehler
     Hinter den Freibauern, auf die offene Linie. Dann schiebt er, und er hält. #sprecher:haraldsen #stimmung:laechelt
-    ~ gibKarte("turmregel")
+    ~ gibKarte("endspielfibel")
 }
 {nadelSummitCity == 0: -> haraldsen_studie}
 -> END

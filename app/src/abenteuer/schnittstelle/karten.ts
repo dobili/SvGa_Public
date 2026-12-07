@@ -56,8 +56,17 @@ export type Kartenwirkung =
    * kaum noch Zeit. Die echte Uhr bleibt unberührt; wirkt auch ohne Uhr.
    */
   | { readonly art: "zeitnot"; readonly zuege: number }
-  /** Ein Werkzeug des Buches auf die Stellung (docs/spiel/11, K2, K6), etwa „k5-bauern“. */
-  | { readonly art: "werkzeug"; readonly werkzeug: string }
+  /**
+   * Ein Werkzeug des Buches auf die Stellung (docs/spiel/11, K2, K6), etwa „k5-bauern“. Mit
+   * `auswahl` wählt der Spieler je Einsatz eines der Werkzeuge (Wunsch des Autors, 7.12.2026:
+   * Bauernkompass mit „Schwache Felder“, Endspielfibel aus Turmregel, Opposition und
+   * Schlüsselfeldern); `werkzeug` ist dann das erste der Auswahl.
+   */
+  | {
+      readonly art: "werkzeug";
+      readonly werkzeug: string;
+      readonly auswahl?: readonly string[];
+    }
   /**
    * Was droht? (K1), Waage (K3), Remisangebot (K5), Schmeichelei vor der Partie (S7), Farbwahl
    * (Idee des Autors, 8.11.2026: die eigene Farbe wählen, wo die Geschichte keine festlegt).
@@ -70,6 +79,26 @@ export type Kartenwirkung =
    * Karten des Decks sind noch einmal spielbar; einmal je Partie (regeln/karten.ts, erneuerbare).
    */
   | { readonly art: "erneuerung" };
+
+/**
+ * Wie lange eine Karte nach dem Ausspielen wirkt (Wünsche des Autors, 7.12.2026). Ohne Angabe wirkt
+ * sie einmal, in der Stellung, in der sie gespielt wurde (regeln/kartendauer.ts).
+ * - `zuege`: Die Anzeige gilt für so viele eigene Züge; mit `schalter` lässt sie sich solange per
+ *   Tipp aus- und einblenden (Röntgenblick, Sieben Warnsignale).
+ * - `partie`: aktiv bis zum Ende der Partie (Abzählen: zählt für die Figur, die der Spieler antippt).
+ * - `einsaetze`: liegt aktiv, der Spieler löst die Wirkung so oft aus, wie es Einsätze gibt; das
+ *   Ausspielen ist der erste. Mit `jeWerkzeug` gelten die Einsätze je Werkzeug der Auswahl.
+ */
+export type Kartendauer =
+  | { readonly art: "zuege"; readonly zuege: number; readonly schalter?: boolean }
+  | { readonly art: "partie" }
+  | { readonly art: "einsaetze"; readonly einsaetze: number; readonly jeWerkzeug?: boolean };
+
+/** Ein Einsatz einer aktiven Karte: im Halbzug, bei Auswahl mit dem gewählten Werkzeug. */
+export interface Karteneinsatz {
+  readonly halbzug: number;
+  readonly werkzeug?: string;
+}
 
 /** Eine Kartensorte, wie sie in den Spieldaten steht (inhalte/karten.json). */
 export interface Kartensorte {
@@ -93,6 +122,8 @@ export interface Kartensorte {
    * Straßengegner spielbar, nie im Clubkampf oder Turnier, und manche Gegner sind immun.
    */
   readonly spruch_art?: boolean;
+  /** Wirkdauer nach dem Ausspielen (Kartendauer); fehlt: einmal, in dieser Stellung. */
+  readonly dauer?: Kartendauer;
 }
 
 /** Besitz einer Kartensorte im Spielstand: dauerhafte Karten zählen 1, Verbrauchskarten die Anzahl. */
@@ -138,4 +169,22 @@ export interface Kartenspiel {
    * für Nadel und Wertung wie jede gespielte Karte.
    */
   readonly erneuert?: boolean;
+  /** Karte mit Dauer in Zügen: eigene Züge der Partie beim Ausspielen (zum Abzählen der Dauer). */
+  readonly eigeneZuege?: number;
+  /** Karte mit Einsätzen: jeder Einsatz, das Ausspielen als erster. */
+  readonly einsaetze?: readonly Karteneinsatz[];
+  /** Karte mit Schalter: Die Anzeige ist gerade ausgeblendet. */
+  readonly aus?: boolean;
 }
+
+/**
+ * Zusammengelegte Karten (Wünsche des Autors, 7.12.2026): alte Kennung → neue. „Schwache Felder“
+ * steckt jetzt im Bauernkompass; Turmregel, Opposition und Schlüsselfelder sind die Endspielfibel.
+ * Der Speicher schreibt gespeicherte Stände beim Laden um (speicher/kartenzusammenlegung.ts).
+ */
+export const KARTEN_ZUSAMMENGELEGT: Readonly<Record<string, string>> = {
+  schwacheFelder: "bauernkompass",
+  turmregel: "endspielfibel",
+  opposition: "endspielfibel",
+  schluesselfelder: "endspielfibel",
+};

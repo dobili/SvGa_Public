@@ -76,17 +76,20 @@ describe("Kartenzustand im Fächer", () => {
   });
 
   it("dreht Verbrauchskarten um, dauerhafte glänzen nur in ihrer Stellung", () => {
-    const waage = kartenzustand(mitGespielt("waage", 2), sorte("waage"), LAGE, PARTIE, null);
-    expect(waage).toEqual({ zustand: "verbraucht", grund: "faecher.grund.verbraucht" });
+    const zweite = mitGespielt("zweiteChance", 2);
+    expect(kartenzustand(zweite, sorte("zweiteChance"), LAGE, PARTIE, null)).toEqual({
+      zustand: "verbraucht",
+      grund: "faecher.grund.verbraucht",
+    });
     const maul = mitGespielt("grossesMaul", 2);
     expect(kartenzustand(maul, sorte("grossesMaul"), LAGE, PARTIE, null)).toEqual({
       zustand: "verbraucht",
       grund: "faecher.grund.verbrauchtSpruch",
     });
-    const jetzt = mitGespielt("fingerzeig", HALBZUG);
-    expect(kartenzustand(jetzt, sorte("fingerzeig"), LAGE, PARTIE, null).zustand).toBe("wirkt");
-    const frueher = mitGespielt("fingerzeig", 2);
-    expect(kartenzustand(frueher, sorte("fingerzeig"), LAGE, PARTIE, null)).toEqual({
+    const jetzt = mitGespielt("zielkompass", HALBZUG);
+    expect(kartenzustand(jetzt, sorte("zielkompass"), LAGE, PARTIE, null).zustand).toBe("wirkt");
+    const frueher = mitGespielt("zielkompass", 2);
+    expect(kartenzustand(frueher, sorte("zielkompass"), LAGE, PARTIE, null)).toEqual({
       zustand: "gespielt",
       grund: "faecher.grund.einmal",
     });
@@ -108,14 +111,72 @@ describe("Kartenzustand im Fächer", () => {
     const gruende = [
       "vorher nachher keinSpruch keinRemis ohneUhr beendet nichtAmZug eineJeZug ersterZug",
       "laeuft sonst verbraucht verbrauchtSpruch wirkt einmal",
+      "aktivZuege aktivAus aktivPartie aktivEinsaetze einsaetzeVerbraucht abgelaufen wahl",
     ]
       .join(" ")
       .split(" ")
       .map((g) => `faecher.grund.${g}`);
-    const zustaende = (["spielbar", "gesperrt", "wirkt", "gespielt", "verbraucht"] as const).map(
-      zustandsschluessel,
-    );
+    const zustaende = (
+      ["spielbar", "gesperrt", "wirkt", "aktiv", "gespielt", "verbraucht"] as const
+    ).map(zustandsschluessel);
     for (const schluessel of [...gruende, ...zustaende])
       expect(hatSpieltext(schluessel), schluessel).toBe(true);
+  });
+
+  it("zeigt Karten mit Dauer aktiv mit Restzahl (Wünsche des Autors, 7.12.2026)", () => {
+    const gespielt = (kennung: string, zusatz: object): Partiekarten => ({
+      ...DECK,
+      gespielt: [{ kennung, stufe: sorte(kennung).stufe, halbzug: 2, ...zusatz }],
+      letzterHalbzug: 2,
+    });
+    // Fingerzeig bei 1 eigenem Zug gespielt, jetzt 3: noch 1 von 3 Zügen.
+    const finger = kartenzustand(
+      gespielt("fingerzeig", { eigeneZuege: 1 }),
+      sorte("fingerzeig"),
+      LAGE,
+      PARTIE,
+      null,
+    );
+    expect(finger).toMatchObject({ zustand: "aktiv", rest: { art: "zuege", rest: 1, gesamt: 3 } });
+    // Nach dem dritten eigenen Zug: abgelaufen.
+    const ab = kartenzustand(
+      gespielt("fingerzeig", { eigeneZuege: 0 }),
+      sorte("fingerzeig"),
+      LAGE,
+      PARTIE,
+      null,
+    );
+    expect(ab).toEqual({ zustand: "gespielt", grund: "faecher.grund.abgelaufen" });
+    // Waage, einmal eingesetzt: 2/3; nach drei Einsätzen verbraucht (Verbrauchskarte).
+    const einsatz = (n: number) => Array.from({ length: n }, (_, i) => ({ halbzug: 2 * i }));
+    const waage = (n: number) =>
+      kartenzustand(
+        gespielt("waage", { einsaetze: einsatz(n) }),
+        sorte("waage"),
+        LAGE,
+        PARTIE,
+        null,
+      );
+    expect(waage(1)).toMatchObject({ zustand: "aktiv", werte: { rest: 2, gesamt: 3 } });
+    expect(waage(3)).toEqual({ zustand: "verbraucht", grund: "faecher.grund.verbraucht" });
+    // Abzählen: die ganze Partie aktiv, auch nach vielen Zügen; nach dem Ende nicht mehr.
+    const zaehlen = gespielt("abzaehlen", {});
+    expect(kartenzustand(zaehlen, sorte("abzaehlen"), LAGE, PARTIE, null).zustand).toBe("aktiv");
+    const ende = { ...LAGE, beendet: true };
+    expect(kartenzustand(zaehlen, sorte("abzaehlen"), ende, PARTIE, null).zustand).toBe("gespielt");
+    // Röntgenblick ausgeblendet: aktiv, aber aus.
+    const roentgen = gespielt("roentgenblick", { eigeneZuege: 3, aus: true });
+    expect(kartenzustand(roentgen, sorte("roentgenblick"), LAGE, PARTIE, null)).toMatchObject({
+      zustand: "aktiv",
+      aus: true,
+      grund: "faecher.grund.aktivAus",
+    });
+  });
+
+  it("bittet bei Karten mit Auswahl um die Wahl", () => {
+    expect(kartenzustand(DECK, sorte("endspielfibel"), LAGE, PARTIE, null)).toEqual({
+      zustand: "spielbar",
+      grund: "faecher.grund.wahl",
+    });
   });
 });

@@ -14,7 +14,8 @@
       "zeitpunkt": "waehrend",
       "dauer": {
         "art": "zuege",
-        "zuege": 3
+        "zuege": 3,
+        "schalter": true
       }
     },
     {
@@ -30,7 +31,8 @@
       "zeitpunkt": "waehrend",
       "dauer": {
         "art": "zuege",
-        "zuege": 5
+        "zuege": 5,
+        "schalter": true
       }
     },
     {
@@ -178,7 +180,8 @@
       },
       "zeitpunkt": "waehrend",
       "dauer": {
-        "art": "partie"
+        "art": "partie",
+        "schalter": true
       }
     },
     {

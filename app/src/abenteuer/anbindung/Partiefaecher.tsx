@@ -1,6 +1,8 @@
 /**
  * Der Kartenfächer der Partie (docs/spiel/29_Tischgespraech.md, Abschnitt Kartenfächer): die
  * Karten des Decks unter dem Brett; Antippen hebt eine Karte groß heraus, „Ausspielen“ spielt sie.
+ * Eine aktive Karte mit Schalter (Fingerzeig, Gefahrenradar, Röntgenblick, Warnsignale, Abzählen)
+ * schaltet ein Tipp direkt an und aus; lang drücken erklärt sie weiter (7.12.2026).
  *
  * Rolle im Gesamtbild: Teil der Kartenleiste (anbindung/KartenleisteAnzeige.tsx). Sie gibt Deck,
  * Lage und den Ablauf des Spielens herein; hier wird nur gezeigt und gewählt. Zustand und Grund je
@@ -83,6 +85,11 @@ function blickknoepfe(
   }));
 }
 
+/** Ob die Karte nur einen Schalter anbietet (aktiv, Anzeige an oder aus): dann schaltet ein Tipp. */
+function nurUmschalten(aktionen: readonly Kartenaktion[]): boolean {
+  return aktionen.length === 1 && aktionen[0]?.art === "umschalten";
+}
+
 /** Name und Zustand für den Vorleser, etwa „Fingerzeig, spielbar“. */
 function kartenbeschriftung(sorte: Kartensorte, zustand: Kartenzustand): string {
   return `${tSpiel(sorte.name)}, ${tSpiel(zustandsschluessel(zustand))}`;
@@ -139,7 +146,13 @@ export function Partiefaecher({
                 beschriftung={kartenbeschriftung(sorte, zustand)}
                 testid={`abenteuer-karte-${sorte.kennung}`}
                 frei={nurAnwesenheit(karten, sorte.kennung)}
-                beiTipp={() => setzeOffen(sorte.kennung)}
+                beiTipp={() => {
+                  // Wunsch des Autors, 7.12.2026: Karten mit Anzeige über mehrere Züge schaltet
+                  // ein Tipp direkt an und aus, ohne die Karte erst herauszuheben.
+                  if (nurUmschalten(kartenaktionen(sorte, kartenbefund, karten, lage)))
+                    ablauf.beiUmschalten(sorte);
+                  else setzeOffen(sorte.kennung);
+                }}
                 beiLangdruck={beiErklaeren ? () => beiErklaeren(sorte) : undefined}
                 zusatz={<Restzahl karten={karten} kennung={sorte.kennung} befund={kartenbefund} />}
               />

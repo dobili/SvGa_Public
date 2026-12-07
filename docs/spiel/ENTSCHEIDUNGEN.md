@@ -4,6 +4,18 @@ Jede Entscheidung zum Spiel steht hier, damit spätere Sitzungen (auch mit Opus)
 können. Neueste Einträge oben. Offene Fragen stehen unten in „Offen“; der Autor antwortet über
 die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) oder im Chat.
 
+## 7.12.2026 abends – Karten per Tipp an und aus, Mae im Lesesaal (0.3.146)
+
+- Notiz des Autors: Abzählen ist die ganze Partie aktiv und zählt bei jedem Antippen einer Figur,
+  auch wenn er nur ziehen will. Jede Karte, die über mehrere Züge etwas am Brett zeigt, soll sich
+  per Klick an- und ausschalten lassen. Umgesetzt: `dauer.schalter` auch für Fingerzeig,
+  Gefahrenradar (Züge) und Abzählen (Partie); ein Tipp auf eine aktive Karte, die nur den
+  Schalter anbietet, schaltet direkt (Partiefaecher.tsx), ohne sie herauszuheben. Ausgeschaltet
+  läuft die Dauer weiter, Abzählen zählt nicht (sichtbareDauerkarten).
+- Cedar Creek: Der Clubkampf gegen Mrs. Okafor kann nach der Nacht im Lesesaal vor dem Team
+  stattfinden; die Karte des Lesesaals hat nur Mrs. Okafor. Maes Frage nach dem Namen der
+  Schlussstellung steht deshalb unter `teamAngekommen` (mit unsichtbarer Ausweichwahl).
+
 ## 7.12.2026 – Wackeln beim Laufen behoben (0.3.141)
 
 - Der Autor bestätigt am iPhone 17 Pro: Das Wackeln beim Laufen ist weg. Ursache war ein Kameraursprung

@@ -218,9 +218,13 @@ Sie reicht dir die Nadel über das Brett. #sprecher:erzaehler #klang:fanfare
     Coach Delgado pfeift. In der Bibliothek. #sprecher:erzaehler #klang:pfiff
     Miss Ashby lässt einen Stempel fallen. #sprecher:erzaehler
 }
-Das am Schluss hat keinen Namen. Darf ich ihm einen geben? #sprecher:mae #stimmung:froh
-* [Nicken]
-* [Die Nadel ansehen]
+// Befund des Autors 7.12.2026: Ohne angereistes Team spielt die Partie im Lesesaal, dort ist Mae nicht.
+{teamAngekommen:
+    Das am Schluss hat keinen Namen. Darf ich ihm einen geben? #sprecher:mae #stimmung:froh
+}
+* {teamAngekommen} [Nicken]
+* {teamAngekommen} [Die Nadel ansehen]
+* ->
 - Ambrose sagt nichts. Aber er ist da. #sprecher:erzaehler #pause:2
 // Lektorat 19.11.2026: Bronze ist 1; bei Silber und Gold fehlte Junos Hinweis auf den Steg.
 // Befund des Autors 30.11.2026: Warum zum Steg, und warum erst am Abend? Der Bus fährt erst um

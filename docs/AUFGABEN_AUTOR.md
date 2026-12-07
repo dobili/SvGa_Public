@@ -50,6 +50,16 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Zuerst: die wichtigsten
 
+- [ ] N3019. **Karten an- und ausschalten, Mae in der Bibliothek (0.3.146, Schach-Abenteuer, deine
+      Notiz vom 7.12.):** Schon umgesetzt, Widerspruch genügt. Ein Tipp auf eine aktive Karte, die
+      über mehrere Züge etwas am Brett zeigt, schaltet ihre Anzeige direkt aus und wieder ein:
+      Abzählen, Fingerzeig, Gefahrenradar, Röntgenblick und Sieben Warnsignale. Ausgeschaltet zeigt
+      die Karte „aus“, und Abzählen zählt beim Antippen einer Figur nicht mehr; die Züge laufen
+      weiter. Lang drücken erklärt die Karte wie bisher. Bitte in einer Partie Abzählen ausspielen,
+      die Karte antippen, eine Figur ziehen (keine Pfeile), wieder antippen (zählt wieder).
+      Cedar Creek: Spielst du nach der Nacht im Lesesaal gegen Mrs. Okafor, bevor das Team
+      angekommen ist, ist Mae nicht im Raum. Ihre Frage, ob sie der Schlussstellung einen Namen
+      geben darf, kommt jetzt nur noch, wenn das Team (mit Mae) da ist.
 - [ ] N3018. **Wagen, Gatter, Mietstall, Kesselhaus (0.3.145, Schach-Abenteuer, deine Notiz vom
       7.12.):** Schon umgesetzt, Widerspruch genügt. Leiterwagen und Viehgatter (Crossroads, Alte
       Minenstraße) sind von Hand neu gezeichnet, sauber statt verpixelt. Der Mietstall „LIVERY“ in

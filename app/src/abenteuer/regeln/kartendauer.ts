@@ -185,7 +185,8 @@ export function mitEinsatz(
   }));
 }
 
-/** Schaltet die Anzeige einer Karte mit Schalter aus oder wieder ein (Röntgenblick, Warnsignale). */
+/** Schaltet die Anzeige einer Karte mit Schalter aus oder wieder ein (Röntgenblick, Warnsignale,
+ * Fingerzeig, Gefahrenradar, Abzählen). */
 export function mitUmgeschalteterAnzeige(stand: Abenteuerstand, kennung: string): Abenteuerstand {
   return mitLetztemSpiel(stand, kennung, (spiel) => {
     if (spiel.aus === true) {

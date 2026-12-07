@@ -139,7 +139,10 @@
           "type": "object",
           "additionalProperties": false,
           "required": ["art"],
-          "properties": { "art": { "const": "partie" } }
+          "properties": {
+            "art": { "const": "partie" },
+            "schalter": { "type": "boolean" }
+          }
         },
         {
           "type": "object",

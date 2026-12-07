@@ -218,9 +218,13 @@ She hands you the pin across the board. #sprecher:erzaehler #klang:fanfare
     Coach Delgado blows his whistle. In the library. #sprecher:erzaehler #klang:pfiff
     Miss Ashby drops a stamp. #sprecher:erzaehler
 }
-That thing at the end doesn't have a name. Can I give it one? #sprecher:mae #stimmung:froh
-* [Nod]
-* [Look at the pin]
+// Author finding 7.12.2026: without the team the game is played in the reading room, Mae is not there.
+{teamAngekommen:
+    That thing at the end doesn't have a name. Can I give it one? #sprecher:mae #stimmung:froh
+}
+* {teamAngekommen} [Nod]
+* {teamAngekommen} [Look at the pin]
+* ->
 - Ambrose says nothing. But he is there. #sprecher:erzaehler #pause:2
 // Lektorat 19.11.2026: Bronze ist 1; bei Silber und Gold fehlte Junos Hinweis auf den Steg.
 // Befund des Autors 30.11.2026: Warum zum Steg, und warum erst am Abend? Der Bus fährt erst um

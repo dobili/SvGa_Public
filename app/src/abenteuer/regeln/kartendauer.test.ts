@@ -33,11 +33,11 @@ const spiel = (kennung: string, zusatz: Partial<Kartenspiel> = {}): Kartenspiel 
 
 describe("Wirkdauer der Karten", () => {
   it("hat die Dauer und Einsätze aus den Wünschen des Autors", () => {
-    expect(sorte("fingerzeig").dauer).toEqual({ art: "zuege", zuege: 3 });
-    expect(sorte("gefahrenradar").dauer).toEqual({ art: "zuege", zuege: 5 });
+    expect(sorte("fingerzeig").dauer).toEqual({ art: "zuege", zuege: 3, schalter: true });
+    expect(sorte("gefahrenradar").dauer).toEqual({ art: "zuege", zuege: 5, schalter: true });
     expect(sorte("roentgenblick").dauer).toEqual({ art: "zuege", zuege: 5, schalter: true });
     expect(sorte("warnsignale").dauer).toEqual({ art: "zuege", zuege: 5, schalter: true });
-    expect(sorte("abzaehlen").dauer).toEqual({ art: "partie" });
+    expect(sorte("abzaehlen").dauer).toEqual({ art: "partie", schalter: true });
     expect(gesamtEinsaetze(sorte("planfinder"))).toBe(2);
     for (const k of ["wasDroht", "taktikspuernase", "waage", "bauernkompass", "elementarmatt"])
       expect(gesamtEinsaetze(sorte(k)), k).toBe(3);

@@ -67,8 +67,9 @@ function einsetzen(sorte: Kartensorte, karten: Partiekarten, lage: Spiellage): K
 /**
  * Die Knöpfe zur Karte in ihrem Zustand.
  * Beispiel: Endspielfibel spielbar → drei Knöpfe „Turmregel“, „Opposition“, „Schlüsselfelder“;
- * Waage aktiv, einmal eingesetzt → „Einsetzen (2/3)“; Röntgenblick aktiv → „Ausblenden“;
- * Fingerzeig aktiv → keine (er wirkt von selbst); gesperrte Karte → Ausspielen, aus.
+ * Waage aktiv, einmal eingesetzt → „Einsetzen (2/3)“; Röntgenblick, Fingerzeig, Gefahrenradar,
+ * Abzählen aktiv → „Ausblenden“ (Wunsch des Autors, 7.12.2026: jede Karte, die über mehrere Züge
+ * etwas am Brett zeigt, lässt sich an- und ausschalten); gesperrte Karte → Ausspielen, aus.
  */
 export function kartenaktionen(
   sorte: Kartensorte,
@@ -79,7 +80,7 @@ export function kartenaktionen(
   if (befund.zustand !== "aktiv") return ausspielen(sorte, befund.zustand === "spielbar");
   const dauer = sorte.dauer;
   if (dauer?.art === "einsaetze") return einsetzen(sorte, karten, lage);
-  if (dauer?.art === "zuege" && dauer.schalter === true) {
+  if ((dauer?.art === "zuege" || dauer?.art === "partie") && dauer.schalter === true) {
     const text = befund.aus === true ? "faecher.einblenden" : "faecher.ausblenden";
     return [{ art: "umschalten", text, an: true }];
   }

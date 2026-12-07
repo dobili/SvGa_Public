@@ -84,14 +84,15 @@ export type Kartenwirkung =
  * Wie lange eine Karte nach dem Ausspielen wirkt (Wünsche des Autors, 7.12.2026). Ohne Angabe wirkt
  * sie einmal, in der Stellung, in der sie gespielt wurde (regeln/kartendauer.ts).
  * - `zuege`: Die Anzeige gilt für so viele eigene Züge; mit `schalter` lässt sie sich solange per
- *   Tipp aus- und einblenden (Röntgenblick, Sieben Warnsignale).
- * - `partie`: aktiv bis zum Ende der Partie (Abzählen: zählt für die Figur, die der Spieler antippt).
+ *   Tipp aus- und einblenden (Röntgenblick, Sieben Warnsignale, Fingerzeig, Gefahrenradar).
+ * - `partie`: aktiv bis zum Ende der Partie (Abzählen: zählt für die Figur, die der Spieler antippt);
+ *   mit `schalter` ebenso per Tipp aus- und einzuschalten (Wunsch des Autors, 7.12.2026).
  * - `einsaetze`: liegt aktiv, der Spieler löst die Wirkung so oft aus, wie es Einsätze gibt; das
  *   Ausspielen ist der erste. Mit `jeWerkzeug` gelten die Einsätze je Werkzeug der Auswahl.
  */
 export type Kartendauer =
   | { readonly art: "zuege"; readonly zuege: number; readonly schalter?: boolean }
-  | { readonly art: "partie" }
+  | { readonly art: "partie"; readonly schalter?: boolean }
   | { readonly art: "einsaetze"; readonly einsaetze: number; readonly jeWerkzeug?: boolean };
 
 /** Ein Einsatz einer aktiven Karte: im Halbzug, bei Auswahl mit dem gewählten Werkzeug. */

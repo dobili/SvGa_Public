@@ -54,6 +54,7 @@ Er ist kalt und schwer. #sprecher:erzaehler #pause:2
 === slick_fluss ===
 // Gutachten K2.4 und K2.5: drei Schläge mit Stille; Ambrose antwortet in keinem Zweig.
 Draußen läuft der Fluss schwarz unter der Brücke. Oben im Park leuchtet es, jetzt an zehn Stellen. #sprecher:erzaehler #musik:aus #geraeusch:fluss
+Slick erzählt von einem Absperrbock und gestapelten Kisten, als würde jemand aufräumen. #sprecher:erzaehler
 Slick ist im Recht. #sprecher:ambrose #stimmung:nachdenklich #pause:2
 Er ist im Recht, und es ist ein Unrecht, und ich würde dem Stadtrat gern etwas sagen, das man vor Kindern nicht sagt. #sprecher:ambrose #stimmung:bitter
 Und die Tische spielen trotzdem besser als er. #sprecher:ambrose #stimmung:nachdenklich

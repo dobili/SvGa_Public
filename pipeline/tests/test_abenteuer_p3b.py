@@ -11,11 +11,11 @@ from pipeline.abenteuer import anfassbares, anrede, gegenstandswechsel, tierort,
 from pipeline.abenteuer.spieltest_daten import Fund, lade_ink, lade_welt
 
 # Stand 7.12.2026. Nur senken.
-OBERGRENZE_TUEREN = 17
+OBERGRENZE_TUEREN = 0
 OBERGRENZE_ANFASSBARES = 95
-OBERGRENZE_WECHSEL = 21
+OBERGRENZE_WECHSEL = 14
 OBERGRENZE_TIERE = 0
-OBERGRENZE_ANREDE = 1
+OBERGRENZE_ANREDE = 0
 
 
 @pytest.fixture(scope="module")

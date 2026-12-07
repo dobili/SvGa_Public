@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 19,
+ "nextobjectid": 20,
  "layers": [
   {
    "id": 1,
@@ -453,6 +453,17 @@
     },
     {
      "id": 3,
+     "name": "personaltuer",
+     "type": "ausloeser",
+     "x": 144,
+     "y": 48,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 4,
      "name": "botHerrYilmaz",
      "type": "figur",
      "x": 112,
@@ -470,7 +481,7 @@
      ]
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "rv5TuerSuedHolz",
      "type": "moebel",
      "x": 80,
@@ -498,7 +509,7 @@
      ]
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "cc4Fussmatte",
      "type": "moebel",
      "x": 80,
@@ -521,7 +532,7 @@
      ]
     },
     {
-     "id": 6,
+     "id": 7,
      "name": "cc12Zeitungsregal",
      "type": "moebel",
      "x": 16,
@@ -544,7 +555,7 @@
      ]
     },
     {
-     "id": 7,
+     "id": 8,
      "name": "cc4Fenster",
      "type": "moebel",
      "x": 48,
@@ -567,7 +578,7 @@
      ]
     },
     {
-     "id": 8,
+     "id": 9,
      "name": "mf12InnentuerHolz",
      "type": "moebel",
      "x": 144,
@@ -590,7 +601,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 10,
      "name": "sc7Theke",
      "type": "moebel",
      "x": 96,
@@ -613,7 +624,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 11,
      "name": "cc4Kasse",
      "type": "moebel",
      "x": 96,
@@ -636,7 +647,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 12,
      "name": "mf9RadioAlt",
      "type": "moebel",
      "x": 126,
@@ -659,7 +670,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 13,
      "name": "mf8RundtischDunkel",
      "type": "moebel",
      "x": 128,
@@ -682,7 +693,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 14,
      "name": "mf3StuhlDunkelRechts",
      "type": "moebel",
      "x": 112,
@@ -705,7 +716,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "mf3StuhlDunkelLinks",
      "type": "moebel",
      "x": 160,
@@ -728,7 +739,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 16,
      "name": "mf3BrettKleinFiguren",
      "type": "moebel",
      "x": 138,
@@ -751,7 +762,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 17,
      "name": "wzPflanze",
      "type": "moebel",
      "x": 160,
@@ -774,7 +785,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 18,
      "name": "mf8Sideboard",
      "type": "moebel",
      "x": 16,
@@ -797,7 +808,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 19,
      "name": "rv8Koffer",
      "type": "moebel",
      "x": 16,

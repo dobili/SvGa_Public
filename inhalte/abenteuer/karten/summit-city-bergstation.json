@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 44,
+ "nextobjectid": 45,
  "layers": [
   {
    "id": 1,
@@ -1159,6 +1159,17 @@
     },
     {
      "id": 6,
+     "name": "plattformtuerHinweis",
+     "type": "ausloeser",
+     "x": 128,
+     "y": 160,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 7,
      "name": "botDoktorFalk",
      "type": "figur",
      "x": 160,
@@ -1169,7 +1180,7 @@
      "visible": true
     },
     {
-     "id": 7,
+     "id": 8,
      "name": "turnierleiterin",
      "type": "figur",
      "x": 176,
@@ -1180,7 +1191,7 @@
      "visible": true
     },
     {
-     "id": 8,
+     "id": 9,
      "name": "victor",
      "type": "figur",
      "x": 96,
@@ -1198,7 +1209,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 10,
      "name": "skifahrerin",
      "type": "statist",
      "x": 144,
@@ -1236,7 +1247,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 11,
      "name": "seilbahnfan",
      "type": "statist",
      "x": 192,
@@ -1279,7 +1290,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 12,
      "name": "schalterbeamter",
      "type": "statist",
      "x": 32,
@@ -1312,33 +1323,10 @@
      ]
     },
     {
-     "id": 12,
-     "name": "sc7FensterWolken",
-     "type": "moebel",
-     "x": 16,
-     "y": 128,
-     "width": 48,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 0
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
      "id": 13,
      "name": "sc7FensterWolken",
      "type": "moebel",
-     "x": 64,
+     "x": 16,
      "y": 128,
      "width": 48,
      "height": 32,
@@ -1361,7 +1349,7 @@
      "id": 14,
      "name": "sc7FensterWolken",
      "type": "moebel",
-     "x": 160,
+     "x": 64,
      "y": 128,
      "width": 48,
      "height": 32,
@@ -1384,7 +1372,7 @@
      "id": 15,
      "name": "sc7FensterWolken",
      "type": "moebel",
-     "x": 224,
+     "x": 160,
      "y": 128,
      "width": 48,
      "height": 32,
@@ -1405,6 +1393,29 @@
     },
     {
      "id": 16,
+     "name": "sc7FensterWolken",
+     "type": "moebel",
+     "x": 224,
+     "y": 128,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 0
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 17,
      "name": "sc27BankHolz",
      "type": "moebel",
      "x": 32,
@@ -1427,7 +1438,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 18,
      "name": "sc27BankHolz",
      "type": "moebel",
      "x": 160,
@@ -1450,7 +1461,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 19,
      "name": "sc7Seil",
      "type": "moebel",
      "x": 224,
@@ -1473,7 +1484,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 20,
      "name": "sc7Gondel",
      "type": "moebel",
      "x": 208,
@@ -1496,7 +1507,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 21,
      "name": "rvTopfpflanze",
      "type": "moebel",
      "x": 112,
@@ -1519,7 +1530,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 22,
      "name": "rv8SchalterA",
      "type": "moebel",
      "x": 16,
@@ -1542,7 +1553,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 23,
      "name": "rv8SchalterEnde",
      "type": "moebel",
      "x": 48,
@@ -1565,7 +1576,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 24,
      "name": "rv5Kasse",
      "type": "moebel",
      "x": 32,
@@ -1588,7 +1599,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 25,
      "name": "cc4Fahrplan",
      "type": "moebel",
      "x": 80,
@@ -1611,7 +1622,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 26,
      "name": "rvKaffeeautomat",
      "type": "moebel",
      "x": 16,
@@ -1634,7 +1645,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 27,
      "name": "iwSpind",
      "type": "moebel",
      "x": 160,
@@ -1657,7 +1668,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 28,
      "name": "scRucksack",
      "type": "moebel",
      "x": 96,
@@ -1680,7 +1691,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 29,
      "name": "sc16Seilrad",
      "type": "moebel",
      "x": 208,
@@ -1703,7 +1714,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 30,
      "name": "rv8GlastuerNord",
      "type": "moebel",
      "x": 128,
@@ -1726,7 +1737,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 31,
      "name": "sc16GelaenderEcke",
      "type": "moebel",
      "x": 40,
@@ -1764,7 +1775,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 32,
      "name": "sc16Gelaender",
      "type": "moebel",
      "x": 84,
@@ -1787,7 +1798,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 33,
      "name": "sc16Gelaender",
      "type": "moebel",
      "x": 132,
@@ -1810,7 +1821,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 34,
      "name": "sc16Gelaender",
      "type": "moebel",
      "x": 180,
@@ -1833,7 +1844,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 35,
      "name": "sc16GelaenderEcke",
      "type": "moebel",
      "x": 224,
@@ -1856,33 +1867,10 @@
      ]
     },
     {
-     "id": 35,
-     "name": "sc16Wolkenmeer",
-     "type": "moebel",
-     "x": 0,
-     "y": 0,
-     "width": 64,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
      "id": 36,
      "name": "sc16Wolkenmeer",
      "type": "moebel",
-     "x": 64,
+     "x": 0,
      "y": 0,
      "width": 64,
      "height": 64,
@@ -1905,7 +1893,7 @@
      "id": 37,
      "name": "sc16Wolkenmeer",
      "type": "moebel",
-     "x": 128,
+     "x": 64,
      "y": 0,
      "width": 64,
      "height": 64,
@@ -1928,7 +1916,7 @@
      "id": 38,
      "name": "sc16Wolkenmeer",
      "type": "moebel",
-     "x": 192,
+     "x": 128,
      "y": 0,
      "width": 64,
      "height": 64,
@@ -1949,6 +1937,29 @@
     },
     {
      "id": 39,
+     "name": "sc16Wolkenmeer",
+     "type": "moebel",
+     "x": 192,
+     "y": 0,
+     "width": 64,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 40,
      "name": "sc16WolkenmeerRandOben",
      "type": "moebel",
      "x": 256,
@@ -1971,7 +1982,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 41,
      "name": "sc16WolkenmeerRandLinks",
      "type": "moebel",
      "x": 0,
@@ -1994,7 +2005,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 42,
      "name": "sc16WolkenmeerRandRechts",
      "type": "moebel",
      "x": 272,
@@ -2017,7 +2028,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 43,
      "name": "sc27BankHolz",
      "type": "moebel",
      "x": 48,
@@ -2040,7 +2051,7 @@
      ]
     },
     {
-     "id": 43,
+     "id": 44,
      "name": "sc27BankHolz",
      "type": "moebel",
      "x": 112,

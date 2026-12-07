@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 19,
+ "nextobjectid": 20,
  "layers": [
   {
    "id": 1,
@@ -597,6 +597,17 @@
     },
     {
      "id": 3,
+     "name": "lagertuer",
+     "type": "ausloeser",
+     "x": 128,
+     "y": 48,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 4,
      "name": "botDefne",
      "type": "figur",
      "x": 160,
@@ -607,7 +618,7 @@
      "visible": true
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "rv5Getraenkeautomat",
      "type": "moebel",
      "x": 16,
@@ -630,7 +641,7 @@
      ]
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "rv5Kaffeeautomat",
      "type": "moebel",
      "x": 48,
@@ -653,7 +664,7 @@
      ]
     },
     {
-     "id": 6,
+     "id": 7,
      "name": "wzKuehlschrank",
      "type": "moebel",
      "x": 80,
@@ -676,7 +687,7 @@
      ]
     },
     {
-     "id": 7,
+     "id": 8,
      "name": "wzKuehlschrank",
      "type": "moebel",
      "x": 96,
@@ -699,7 +710,7 @@
      ]
     },
     {
-     "id": 8,
+     "id": 9,
      "name": "wzTuer",
      "type": "moebel",
      "x": 128,
@@ -722,7 +733,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 10,
      "name": "cc12Zeitungsregal",
      "type": "moebel",
      "x": 160,
@@ -745,7 +756,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 11,
      "name": "ccRegalA",
      "type": "moebel",
      "x": 64,
@@ -768,7 +779,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 12,
      "name": "ccRegalB",
      "type": "moebel",
      "x": 96,
@@ -791,7 +802,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 13,
      "name": "iw8Theke4",
      "type": "moebel",
      "x": 128,
@@ -814,7 +825,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 14,
      "name": "rv5Kasse",
      "type": "moebel",
      "x": 168,
@@ -837,7 +848,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "mf8Spielautomat",
      "type": "moebel",
      "x": 16,
@@ -860,7 +871,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 16,
      "name": "pd6Kiste",
      "type": "moebel",
      "x": 192,
@@ -883,7 +894,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 17,
      "name": "rv5Topfpflanze",
      "type": "moebel",
      "x": 192,
@@ -906,7 +917,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 18,
      "name": "cc4Fussmatte",
      "type": "moebel",
      "x": 48,
@@ -929,7 +940,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 19,
      "name": "cc8TuerSuedGlas",
      "type": "moebel",
      "x": 48,

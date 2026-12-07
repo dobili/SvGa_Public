@@ -311,6 +311,10 @@
     {
       "name": "kegelkoenig",
       "feld": [2, 3]
+    },
+    {
+      "name": "hintertuer",
+      "feld": [21, 6]
     }
   ],
   "figuren": [],

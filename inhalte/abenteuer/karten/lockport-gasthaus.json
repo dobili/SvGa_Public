@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 66,
+ "nextobjectid": 67,
  "layers": [
   {
    "id": 1,
@@ -1114,6 +1114,17 @@
     },
     {
      "id": 8,
+     "name": "hintertuer",
+     "type": "ausloeser",
+     "x": 336,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 9,
      "name": "kegler",
      "type": "statist",
      "x": 16,
@@ -1141,7 +1152,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 10,
      "name": "fischerAmTresen",
      "type": "statist",
      "x": 304,
@@ -1179,7 +1190,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 11,
      "name": "wanderinBeimEssen",
      "type": "statist",
      "x": 48,
@@ -1212,7 +1223,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 12,
      "name": "henrik",
      "type": "statist",
      "x": 320,
@@ -1240,7 +1251,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 13,
      "name": "stammgast",
      "type": "statist",
      "x": 208,
@@ -1278,7 +1289,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 14,
      "name": "ld10TafelKegelkoenig",
      "type": "moebel",
      "x": 32,
@@ -1301,7 +1312,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "wzFenster",
      "type": "moebel",
      "x": 96,
@@ -1324,7 +1335,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 16,
      "name": "wzFenster",
      "type": "moebel",
      "x": 144,
@@ -1347,7 +1358,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 17,
      "name": "ld11Kanonenofen",
      "type": "moebel",
      "x": 240,
@@ -1370,7 +1381,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 18,
      "name": "ldBild",
      "type": "moebel",
      "x": 272,
@@ -1393,7 +1404,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 19,
      "name": "ld5Flaschenregal",
      "type": "moebel",
      "x": 304,
@@ -1416,7 +1427,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 20,
      "name": "mf2Haustuer",
      "type": "moebel",
      "x": 336,
@@ -1439,7 +1450,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 21,
      "name": "ld5Kegel",
      "type": "moebel",
      "x": 192,
@@ -1462,7 +1473,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 22,
      "name": "ld5Kegelkugel",
      "type": "moebel",
      "x": 32,
@@ -1485,33 +1496,10 @@
      ]
     },
     {
-     "id": 22,
-     "name": "ld8Kegelbande",
-     "type": "moebel",
-     "x": 48,
-     "y": 80,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 88
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
      "id": 23,
      "name": "ld8Kegelbande",
      "type": "moebel",
-     "x": 64,
+     "x": 48,
      "y": 80,
      "width": 16,
      "height": 16,
@@ -1534,7 +1522,7 @@
      "id": 24,
      "name": "ld8Kegelbande",
      "type": "moebel",
-     "x": 80,
+     "x": 64,
      "y": 80,
      "width": 16,
      "height": 16,
@@ -1557,7 +1545,7 @@
      "id": 25,
      "name": "ld8Kegelbande",
      "type": "moebel",
-     "x": 96,
+     "x": 80,
      "y": 80,
      "width": 16,
      "height": 16,
@@ -1580,7 +1568,7 @@
      "id": 26,
      "name": "ld8Kegelbande",
      "type": "moebel",
-     "x": 112,
+     "x": 96,
      "y": 80,
      "width": 16,
      "height": 16,
@@ -1603,7 +1591,7 @@
      "id": 27,
      "name": "ld8Kegelbande",
      "type": "moebel",
-     "x": 128,
+     "x": 112,
      "y": 80,
      "width": 16,
      "height": 16,
@@ -1626,7 +1614,7 @@
      "id": 28,
      "name": "ld8Kegelbande",
      "type": "moebel",
-     "x": 144,
+     "x": 128,
      "y": 80,
      "width": 16,
      "height": 16,
@@ -1649,7 +1637,7 @@
      "id": 29,
      "name": "ld8Kegelbande",
      "type": "moebel",
-     "x": 160,
+     "x": 144,
      "y": 80,
      "width": 16,
      "height": 16,
@@ -1672,7 +1660,7 @@
      "id": 30,
      "name": "ld8Kegelbande",
      "type": "moebel",
-     "x": 176,
+     "x": 160,
      "y": 80,
      "width": 16,
      "height": 16,
@@ -1695,7 +1683,7 @@
      "id": 31,
      "name": "ld8Kegelbande",
      "type": "moebel",
-     "x": 192,
+     "x": 176,
      "y": 80,
      "width": 16,
      "height": 16,
@@ -1718,7 +1706,7 @@
      "id": 32,
      "name": "ld8Kegelbande",
      "type": "moebel",
-     "x": 208,
+     "x": 192,
      "y": 80,
      "width": 16,
      "height": 16,
@@ -1741,7 +1729,7 @@
      "id": 33,
      "name": "ld8Kegelbande",
      "type": "moebel",
-     "x": 224,
+     "x": 208,
      "y": 80,
      "width": 16,
      "height": 16,
@@ -1762,6 +1750,29 @@
     },
     {
      "id": 34,
+     "name": "ld8Kegelbande",
+     "type": "moebel",
+     "x": 224,
+     "y": 80,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 88
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 35,
      "name": "gt14Theke5",
      "type": "moebel",
      "x": 272,
@@ -1784,7 +1795,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 36,
      "name": "ld5Glaeser",
      "type": "moebel",
      "x": 280,
@@ -1807,7 +1818,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 37,
      "name": "ld5Flaschen",
      "type": "moebel",
      "x": 300,
@@ -1830,7 +1841,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 38,
      "name": "ld5Glaeser",
      "type": "moebel",
      "x": 324,
@@ -1853,7 +1864,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 39,
      "name": "ld5Barhocker",
      "type": "moebel",
      "x": 272,
@@ -1876,7 +1887,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 40,
      "name": "ld5Barhocker",
      "type": "moebel",
      "x": 304,
@@ -1899,7 +1910,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 41,
      "name": "mf9Rundtisch",
      "type": "moebel",
      "x": 64,
@@ -1922,7 +1933,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 42,
      "name": "ld5StuhlDunkelR",
      "type": "moebel",
      "x": 48,
@@ -1945,7 +1956,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 43,
      "name": "ld5StuhlDunkelL",
      "type": "moebel",
      "x": 96,
@@ -1968,7 +1979,7 @@
      ]
     },
     {
-     "id": 43,
+     "id": 44,
      "name": "ld5Glaeser",
      "type": "moebel",
      "x": 72,
@@ -1991,7 +2002,7 @@
      ]
     },
     {
-     "id": 44,
+     "id": 45,
      "name": "mf9Rundtisch",
      "type": "moebel",
      "x": 144,
@@ -2014,7 +2025,7 @@
      ]
     },
     {
-     "id": 45,
+     "id": 46,
      "name": "ld5StuhlDunkelR",
      "type": "moebel",
      "x": 128,
@@ -2037,7 +2048,7 @@
      ]
     },
     {
-     "id": 46,
+     "id": 47,
      "name": "ld5StuhlDunkelL",
      "type": "moebel",
      "x": 176,
@@ -2060,7 +2071,7 @@
      ]
     },
     {
-     "id": 47,
+     "id": 48,
      "name": "mf9Rundtisch",
      "type": "moebel",
      "x": 64,
@@ -2083,7 +2094,7 @@
      ]
     },
     {
-     "id": 48,
+     "id": 49,
      "name": "ld5StuhlDunkelR",
      "type": "moebel",
      "x": 48,
@@ -2106,7 +2117,7 @@
      ]
     },
     {
-     "id": 49,
+     "id": 50,
      "name": "ld5StuhlDunkelL",
      "type": "moebel",
      "x": 96,
@@ -2129,7 +2140,7 @@
      ]
     },
     {
-     "id": 50,
+     "id": 51,
      "name": "mf9Rundtisch",
      "type": "moebel",
      "x": 144,
@@ -2152,7 +2163,7 @@
      ]
     },
     {
-     "id": 51,
+     "id": 52,
      "name": "ld5StuhlDunkelR",
      "type": "moebel",
      "x": 128,
@@ -2175,7 +2186,7 @@
      ]
     },
     {
-     "id": 52,
+     "id": 53,
      "name": "ld5StuhlDunkelL",
      "type": "moebel",
      "x": 176,
@@ -2198,7 +2209,7 @@
      ]
     },
     {
-     "id": 53,
+     "id": 54,
      "name": "mf9Rundtisch",
      "type": "moebel",
      "x": 224,
@@ -2221,7 +2232,7 @@
      ]
     },
     {
-     "id": 54,
+     "id": 55,
      "name": "ld5StuhlDunkelR",
      "type": "moebel",
      "x": 208,
@@ -2244,7 +2255,7 @@
      ]
     },
     {
-     "id": 55,
+     "id": 56,
      "name": "ld5Glaeser",
      "type": "moebel",
      "x": 232,
@@ -2267,7 +2278,7 @@
      ]
     },
     {
-     "id": 56,
+     "id": 57,
      "name": "wzPflanze",
      "type": "moebel",
      "x": 16,
@@ -2290,7 +2301,7 @@
      ]
     },
     {
-     "id": 57,
+     "id": 58,
      "name": "wzPflanze",
      "type": "moebel",
      "x": 336,
@@ -2313,7 +2324,7 @@
      ]
     },
     {
-     "id": 58,
+     "id": 59,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 272,
@@ -2336,7 +2347,7 @@
      ]
     },
     {
-     "id": 59,
+     "id": 60,
      "name": "ld5TuerSued",
      "type": "moebel",
      "x": 272,
@@ -2364,7 +2375,7 @@
      ]
     },
     {
-     "id": 60,
+     "id": 61,
      "name": "mf9Rundtisch",
      "type": "moebel",
      "x": 224,
@@ -2387,7 +2398,7 @@
      ]
     },
     {
-     "id": 61,
+     "id": 62,
      "name": "ld5StuhlDunkelR",
      "type": "moebel",
      "x": 208,
@@ -2410,7 +2421,7 @@
      ]
     },
     {
-     "id": 62,
+     "id": 63,
      "name": "ld5StuhlDunkelL",
      "type": "moebel",
      "x": 256,
@@ -2433,7 +2444,7 @@
      ]
     },
     {
-     "id": 63,
+     "id": 64,
      "name": "ld14KegelbahnEndeOst",
      "type": "moebel",
      "x": 208,
@@ -2456,7 +2467,7 @@
      ]
     },
     {
-     "id": 64,
+     "id": 65,
      "name": "ld14Kegelregal",
      "type": "moebel",
      "x": 16,
@@ -2479,7 +2490,7 @@
      ]
     },
     {
-     "id": 65,
+     "id": 66,
      "name": "ld5Barhocker",
      "type": "moebel",
      "x": 336,

@@ -148,6 +148,10 @@
     {
       "name": "bauernhausAusgang",
       "feld": [10, 10]
+    },
+    {
+      "name": "kammertuer",
+      "feld": [13, 3]
     }
   ],
   "figuren": [

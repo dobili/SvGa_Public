@@ -123,6 +123,10 @@
     {
       "name": "wohnungBlauAusgang",
       "feld": [6, 10]
+    },
+    {
+      "name": "schlafzimmertuer",
+      "feld": [6, 3]
     }
   ],
   "figuren": [

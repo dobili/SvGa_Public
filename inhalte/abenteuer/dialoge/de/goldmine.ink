@@ -62,7 +62,7 @@ Daneben steht eine alte Grubenlampe. #sprecher:erzaehler
 
 === lore ===
 {lorenBestanden:
-    Die Lore steht wieder auf ihrem Gleis. Turm hinter den Freibauern, sagt Pruitt immer. #sprecher:erzaehler
+    Die Lore steht wieder auf ihrem Gleis. Turm hinter den Freibauern, sagt Mr. Pruitt immer. #sprecher:erzaehler
     -> END
 }
 {lorenVersucht:

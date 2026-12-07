@@ -206,11 +206,21 @@
     {
       "name": "aussicht",
       "feld": [12, 5]
+    },
+    {
+      "name": "plattformtuerHinweis",
+      "feld": [8, 10]
     }
   ],
   "figuren": [
-    { "name": "botDoktorFalk", "feld": [10, 11] },
-    { "name": "turnierleiterin", "feld": [11, 14] },
+    {
+      "name": "botDoktorFalk",
+      "feld": [10, 11]
+    },
+    {
+      "name": "turnierleiterin",
+      "feld": [11, 14]
+    },
     {
       "name": "victor",
       "feld": [6, 5],

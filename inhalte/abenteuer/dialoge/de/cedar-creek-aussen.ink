@@ -231,7 +231,7 @@ Dex' Lampe geht endgültig aus. Niemand vermisst sie. #sprecher:erzaehler
 // geht voraus und hinein (`>nebenbei`, ihr Weg ist länger als eine Zeile). Erst dann der Wechsel.
 Irgendwann rollt ihr die Decke ein. Mae und Dex packen das Teleskop zusammen. #sprecher:erzaehler
 Mrs. Okafor geht mit der Thermoskanne voraus und schließt die Bibliothek auf. #sprecher:erzaehler #gehe:okaforSteg>bibliothekTuer>nebenbei #gehe:held>34,20
-Du gehst mit Juno hinterher, über die stille Straße zur Bibliothek. Drinnen warten die Matten zwischen den Regalen. #sprecher:erzaehler #gehe:held>23,17
+Du gehst mit Juno hinterher, über die stille Straße zur Bibliothek. Drinnen warten Matten und Schlafsäcke zwischen den Regalen. #sprecher:erzaehler #gehe:held>23,17
 // Auftritt (26.11.2026): Der Text bringt {held} in den Lesesaal, also geht die Szene dorthin. Sonst
 // stand {held} um Mitternacht noch am Steg, und der Coach und Sam (nachtImLesesaal) kamen dort an,
 // Stunden vor ihrem Bus am Morgen (team_kommt).

@@ -105,6 +105,10 @@
     {
       "name": "motelAusgang",
       "feld": [5, 9]
+    },
+    {
+      "name": "personaltuer",
+      "feld": [9, 3]
     }
   ],
   "figuren": [

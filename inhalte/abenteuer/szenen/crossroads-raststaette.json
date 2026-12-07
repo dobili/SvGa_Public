@@ -314,6 +314,10 @@
     {
       "name": "raststaetteAusgang",
       "feld": [13, 10]
+    },
+    {
+      "name": "kuechentuer",
+      "feld": [20, 3]
     }
   ],
   "figuren": [

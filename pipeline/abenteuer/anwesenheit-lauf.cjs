@@ -69,6 +69,14 @@ function begleiter(welt, st, karte) {
   return new Set(namen);
 }
 
+/** Die globalen Variablen der Geschichte in diesem Moment (wie inkVariablen der Simulation). */
+function inkVariablen(geschichte) {
+  const werte = {};
+  for (const n of geschichte.variablesState._globalVariables.keys())
+    werte[n] = geschichte.variablesState.$(n);
+  return werte;
+}
+
 /** Der Mitleser: merkt sich die Karte beim Beginn eines Dialogs und prüft jede Zeile. */
 function neuerPruefer(welt, st, lauf, funde) {
   let offen = null;
@@ -79,9 +87,11 @@ function neuerPruefer(welt, st, lauf, funde) {
         knoten,
         karte,
         geschichte,
-        jetzt: sprecherDer(welt, st, karte, objekteJetzt(welt, st, karte), true),
         irgendwann: sprecherDer(welt, st, karte, welt.objekte[karte] || [], false),
-        mit: begleiter(welt, st, karte),
+        // Die App baut die Figuren erst nach dem Gespräch neu auf: Wer beim Beginn da ist, bleibt
+        // bis zum Ende (regeln/auftritt.ts), auch wenn das Gespräch seinen Merker gleich setzt.
+        anfang: sprecherDer(welt, st, karte, objekteJetzt(welt, st, karte), true),
+        mitAnfang: begleiter(welt, st, karte),
       };
     },
     zeile(text, tags) {
@@ -89,9 +99,16 @@ function neuerPruefer(welt, st, lauf, funde) {
       if (!sauber || !offen || (tags || []).some((t) => t.trim() === "erinnerung")) return;
       const wer = sprecherAus(tags);
       const figur = SPRECHER_ALS_FIGUR[wer] || wer;
-      if (OHNE_PLATZ.has(wer) || offen.mit.has(figur)) return;
-      if (offen.jetzt.has(wer) || offen.jetzt.has(figur)) return;
+      if (OHNE_PLATZ.has(wer)) return;
+      if ([wer, figur].some((n) => offen.anfang.has(n) || offen.mitAnfang.has(n))) return;
       if (!offen.irgendwann.has(wer) && !offen.irgendwann.has(figur)) return;
+      // Dazu, wer im Gespräch hereinkommt, weil eine Variable umschlägt: Bedingungen der Figuren
+      // und Fassungen mit den Variablen dieser Zeile.
+      const jetztStand = { ...st, vars: { ...st.vars, ...inkVariablen(offen.geschichte) } };
+      const karte = offen.karte;
+      const jetzt = sprecherDer(welt, jetztStand, karte, objekteJetzt(welt, jetztStand, karte), true);
+      const mit = begleiter(welt, jetztStand, karte);
+      if (mit.has(figur) || jetzt.has(wer) || jetzt.has(figur)) return;
       const pfad = offen.geschichte.state.currentPathString || "";
       const stelle = offen.knoten.split(".")[0] + "." + (pfad.split(".")[0] || offen.knoten.split(".")[1]);
       const schluessel = [stelle, offen.karte, wer].join("|");

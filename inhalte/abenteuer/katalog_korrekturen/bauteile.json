@@ -7958,41 +7958,36 @@
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [0, 0, 128, 62],
-        "hinweis": "Satteldach, Giebel zum Betrachter"
+        "rahmen": [0, 0, 128, 90],
+        "hinweis": "Satteldach von oben, First von vorn nach hinten"
       },
       {
         "typ": "wand",
-        "rahmen": [2, 24, 126, 118],
+        "rahmen": [4, 52, 124, 118],
         "hinweis": "Giebelwand der Scheune"
       },
       {
-        "typ": "fenster",
-        "rahmen": [52, 30, 74, 48],
-        "hinweis": "Heuluke"
-      },
-      {
         "typ": "schild",
-        "rahmen": [34, 52, 94, 66],
+        "rahmen": [35, 68, 93, 81],
         "hinweis": "LIVERY"
       },
       {
         "typ": "tuer",
-        "rahmen": [32, 72, 96, 118],
+        "rahmen": [32, 85, 96, 118],
         "hinweis": "offenes Scheunentor"
       },
       {
         "typ": "sonstiges",
-        "rahmen": [4, 72, 32, 118],
+        "rahmen": [12, 85, 32, 118],
         "hinweis": "geöffneter Torflügel an der Wand"
       },
       {
         "typ": "sonstiges",
-        "rahmen": [96, 72, 124, 118],
+        "rahmen": [96, 85, 116, 118],
         "hinweis": "geöffneter Torflügel an der Wand"
       }
     ],
-    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus (Dach von oben) 7.12.2026"
   },
   "gt8Post": {
     "bauteile": [
@@ -25671,6 +25666,51 @@
         "rahmen": [94, 60, 160, 144],
         "hinweis": "rechter Pfeiler, Fuß sperrt",
         "tiefe": 24
+      }
+    ],
+    "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"
+  },
+  "iw5Kesselhaus": {
+    "bauteile": [
+      {
+        "typ": "schornstein",
+        "rahmen": [17, 0, 34, 92],
+        "hinweis": "Ziegelschornstein links"
+      },
+      {
+        "typ": "schornstein",
+        "rahmen": [46, 0, 63, 92],
+        "hinweis": "Ziegelschornstein rechts"
+      },
+      {
+        "typ": "dach",
+        "rahmen": [0, 52, 80, 122],
+        "hinweis": "Satteldach aus Blech, Draufsicht"
+      },
+      {
+        "typ": "wand",
+        "rahmen": [2, 105, 78, 160],
+        "hinweis": "Ziegelwand mit Giebel"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [9, 134, 22, 148],
+        "hinweis": "Gitterfenster"
+      },
+      {
+        "typ": "fenster",
+        "rahmen": [58, 134, 71, 148],
+        "hinweis": "Gitterfenster"
+      },
+      {
+        "typ": "tuer",
+        "rahmen": [29, 133, 51, 160],
+        "hinweis": "Stahltür"
+      },
+      {
+        "typ": "sockel",
+        "rahmen": [0, 155, 80, 160],
+        "hinweis": "Steinsockel"
       }
     ],
     "geprueft": "Claude, Ansicht des Gemini-Neubaus 7.12.2026"

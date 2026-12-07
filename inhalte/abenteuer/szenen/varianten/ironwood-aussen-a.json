@@ -519,12 +519,8 @@
       "feld": [72, 10]
     },
     {
-      "moebel": "iw5Schornstein",
-      "feld": [48, 3]
-    },
-    {
-      "moebel": "iw5Schornstein",
-      "feld": [50, 7]
+      "moebel": "iw5Kesselhaus",
+      "feld": [48, 1]
     },
     {
       "moebel": "iw5Kran",

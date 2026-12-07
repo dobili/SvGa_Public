@@ -1,6 +1,6 @@
-// Textbausteine der Prüfungen im Spielverlauf (spielverlauf-pruefer.cjs): Namenstabelle (G3),
+// Textbausteine der Prüfungen im Spielverlauf (namenzeit-pruefer.cjs): Namenstabelle (G3),
 // Vorstellungssätze (G4) und Zeitangaben (G6). Reine Funktionen ohne Spielstand, damit sie sich
-// einzeln testen lassen (pipeline/tests/test_abenteuer_spielverlauf.py).
+// einzeln testen lassen (pipeline/tests/test_abenteuer_namenzeit.py).
 //
 // Regel: docs/spiel/MENSCHLICHES_AUGE.md G3 Vorwissen, G4 zweite Erstbegegnung, G6 Zeitangaben.
 // Der Mensch merkt es sofort: Wer „Mae“ sagt, bevor der Spieler Mae kennt, wer sich nach dem

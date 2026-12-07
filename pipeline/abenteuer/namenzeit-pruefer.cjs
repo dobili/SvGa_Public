@@ -13,8 +13,8 @@
 // Nicht geprüft: Ereignisse und Gegenstände (G7), nur Namen.
 "use strict";
 const { gilt, objekteJetzt, zufall } = require("./gesamtsimulation-regeln.cjs");
-const T = require("./spielverlauf-text.cjs");
-const { GEPRUEFT } = require("./spielverlauf-geprueft.cjs");
+const T = require("./namenzeit-text.cjs");
+const { GEPRUEFT } = require("./namenzeit-geprueft.cjs");
 
 /** Nach so vielen Zustandsänderungen wird G8 wieder geprüft (alle Karten sind teuer). */
 const G8_TAKT = 3;

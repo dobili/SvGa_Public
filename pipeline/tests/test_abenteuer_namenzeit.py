@@ -1,10 +1,10 @@
-"""Dauertest der Prüfungen im Spielverlauf (pipeline/abenteuer/spielverlauf-lauf.cjs).
+"""Dauertest der Prüfungen im Spielverlauf (pipeline/abenteuer/namenzeit-lauf.cjs).
 
 Warum: Spieltest 7.12.2026 (Paket P2a, docs/spiel/MENSCHLICHES_AUGE.md G3, G4, G6, G8). Ein Mensch
 merkt es sofort, wenn eine Figur einen Namen nennt, den er noch nicht kennt, sich nach dem
 Kennenlernen noch einmal vorstellt, „um sieben“ sagt, obwohl die Uhr neun zeigt, oder an zwei
 Orten zugleich steht. Die Funde dürfen nur weniger werden (OBERGRENZEN senken, sobald behoben oder
-mit Grund in spielverlauf-geprueft.cjs eingetragen).
+mit Grund in namenzeit-geprueft.cjs eingetragen).
 
 Die Textbausteine (Namen, Vorstellungen, Zeitangaben) werden immer geprüft. Der Lauf selbst (ein
 Spieler, ein Startwert, etwa drei Minuten) nur mit ``ABENTEUER_SIMULATION=1``, wie die anderen
@@ -19,7 +19,7 @@ from pathlib import Path
 import pytest
 
 HAUPTORDNER = Path(__file__).resolve().parents[2]
-SKRIPT = HAUPTORDNER / "pipeline" / "abenteuer" / "spielverlauf-lauf.cjs"
+SKRIPT = HAUPTORDNER / "pipeline" / "abenteuer" / "namenzeit-lauf.cjs"
 # Obergrenzen je Prüfung für den Lauf des Dauertests (gruendlich, Startwert 1, mit Uhr); dürfen nur sinken.
 OBERGRENZEN = {"g3": 40, "g4": 10, "g6": 10, "g8": 60}
 ZEITBUDGET_SEKUNDEN = 900
@@ -28,7 +28,7 @@ ZEITBUDGET_SEKUNDEN = 900
 def _node(ausdruck: str):
     """Wertet einen JavaScript-Ausdruck mit den Textbausteinen aus und gibt das Ergebnis als JSON zurück."""
     code = (
-        "const T=require('./pipeline/abenteuer/spielverlauf-text.cjs');"
+        "const T=require('./pipeline/abenteuer/namenzeit-text.cjs');"
         f"console.log(JSON.stringify({ausdruck}))"
     )
     ergebnis = subprocess.run(

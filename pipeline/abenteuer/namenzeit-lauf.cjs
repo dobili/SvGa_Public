@@ -1,13 +1,13 @@
 // Prüfungen im Spielverlauf, Aufruf und Bericht (Paket P2a, Spieltest 7.12.2026).
 //
 // Spielt das Schach-Abenteuer mit der Gesamtsimulation (Spieler gruendlich, eilig, launisch; mehrere
-// Startwerte) und lässt den Mitleser aus spielverlauf-pruefer.cjs G3, G4, G6 und G8 prüfen. Jeder
+// Startwerte) und lässt den Mitleser aus namenzeit-pruefer.cjs G3, G4, G6 und G8 prüfen. Jeder
 // Lauf ist ein eigener Prozess (die Simulation ist einkernig); höchstens `--parallel` laufen zugleich.
 // Die Uhr (G6, G8) läuft mit: Startstunde je Startwert 7, 12, 19, 22 (wie die Phasenläufe von
 // pfeilziel.cjs), Ink und Tagesabläufe stellen sie danach weiter.
 //
 // Aufruf aus dem Hauptordner:
-//   node pipeline/abenteuer/spielverlauf-lauf.cjs [--startwerte 1,2,3] [--spieler gruendlich,eilig,launisch]
+//   node pipeline/abenteuer/namenzeit-lauf.cjs [--startwerte 1,2,3] [--spieler gruendlich,eilig,launisch]
 //     [--sekunden 300] [--parallel 4] [--bericht DATEI.md] [--json DATEI.json] [--ohne-uhr]
 // Ausgabe: Zahl der Funde je Prüfung, bei --bericht der Bericht nach Häufigkeit; Rückgabewert 1 bei Funden.
 "use strict";
@@ -31,7 +31,7 @@ function einzellauf(spieler, startwert, sekunden, mitUhr) {
   const { erkunde, nachholen, rueckkehr, SCHRITTE } = require("./gesamtsimulation.cjs");
   const { eiligerSpieler } = require("./ambrose-danach-eilig.cjs");
   const { launischerSpieler } = require("./ambrose-danach-launisch.cjs");
-  const { neuerPruefer } = require("./spielverlauf-pruefer.cjs");
+  const { neuerPruefer } = require("./namenzeit-pruefer.cjs");
   const welt = ladeWelt();
   const st = neuerStand(startwert);
   const funde = new Map();

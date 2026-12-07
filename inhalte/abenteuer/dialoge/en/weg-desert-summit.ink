@@ -50,7 +50,7 @@ VAR spurPM4Gezaehlt = false
 {earlGetroffen: -> END}
 ~ earlGetroffen = true
 Through the diner window you can see truckers pushing kings across boards. Outside, a man in a cap with a coffee mug leans against the wall and turns toward you. #sprecher:erzaehler
-{neonGefunden or funkschachBegonnen:We've met already. I'm Earl, been driving this road for thirty years.|Well, headed up the mountain too? I'm Earl, been driving this road for thirty years.} #sprecher:earl #stimmung:froh
+{neonGefunden or funkschachBegonnen:We've met already, I just never said my name. Earl. Been driving this road for thirty years.|Well, headed up the mountain too? I'm Earl, been driving this road for thirty years.} #sprecher:earl #stimmung:froh
 -> earl_regel_erstmals
 
 // Die Regel allein (als Tunnel): Beim Nachfragen kommt nur sie, ohne Ambrose und Vorführung

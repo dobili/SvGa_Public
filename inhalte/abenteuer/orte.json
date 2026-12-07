@@ -125,7 +125,8 @@
           "kennung": "mapleFalls.mutter",
           "name": "figur.mutter.name",
           "sprite": "figuren/mutter.png",
-          "dialog": "maple-falls-wohnzimmer.mutter"
+          "dialog": "maple-falls-wohnzimmer.mutter",
+          "wenn": "nicht dinerAbendGesehen oder dinerAbendErlebt"
         },
         {
           "kennung": "mapleFalls.mutterAussen",

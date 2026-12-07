@@ -1,4 +1,4 @@
-Stand: 7.12.2026 (Haupt-Chat): **0.3.144: Karten mit Wirkdauer und Einsätzen.**
+Stand: 7.12.2026 (Haupt-Chat): **0.3.145: Bilder nach der Notiz des Autors.**
 
 - Profil-Aussehen (Zweige `profil-aussehen`, `profil-bilder` des Schach-App-Chats): Porträt,
   Rahmen, Anstecker, Titel, Hintergründe, Freischaltungen aus dem Spiel, 24 Gemini-Bilder.
@@ -78,6 +78,9 @@ Stand: 7.12.2026 (Haupt-Chat): **0.3.144: Karten mit Wirkdauer und Einsätzen.**
   Chessfare allein (Helfer), Gemini-Bilder (Helfer).
 - 0.3.132 (6.12.2026): Deck bis 5 Karten (dieselbe bis 3-mal), neue Karte Refresh (250 Münzen, Antiquariat Desert Springs und Raststätte Crossroads), Kartentasche fällt weg (450 Münzen zurück), Wiedereinstieg zählt Kopie für Kopie (N2992). Kartenfächer im Hoch- und Querformat ab 5 Karten, Ambroses Kartenlehre beim ersten Spielen mit Beispielbrettern aus Buch und Werkzeugseiten, Langdruck erklärt erneut (N2993). Messlauf kartenwert.messung.ts: Elo-Steigerung bleibt.
 - 0.3.133 (6.12.2026): Die acht Kartenfunde des Autors behoben (Wasserfall, Brett auf der Banklehne, Uferecke, Zaunecken in 15 Läufen, Finkenschild als kleine Plakette, Bootsschuppen statt Hütte mit Wasser vor der Tür, Türschwelle über feine Masken mit Dauertest tuerschwelle, Schaukelstuhl neu gezeichnet; N2994). Werkzeug grosskacheln (Karten in Handyausschnitten, docs/spiel/GROSSKACHELN.md), Probelauf Maple Falls; Vorschau zeichnet Auflagen in App-Tiefe. Bots der App mit Pixelporträt, 52 von 84 (App-Chat, N2995). Nächster Schritt: Durchsicht aller übrigen Orte in 11 Paketen (6 App-Chat, 5 eigene Sitzungen), Zweige durchsicht-<paket>, Auftrag gleich für alle.
+- 0.3.145 (7.12.2026, nachmittags): Notiz des Autors zu den neuen Bildern: Leiterwagen und
+  Viehgatter von Hand neu, Mietstall in unserer Perspektive, Kesselhaus statt freistehender
+  Schornsteine in Ironwood, Bildqualität der Bilder vom 7.12. (Test bildqualitaet wieder grün).
 - 0.3.144 (7.12.2026, mittags): Karten mit Wirkdauer und Einsätzen (Wunsch des Autors, Nebenchat
   `karten-wirkung`), Endspielfibel, Bauernkompass mit Schwachen Feldern, Gefahrenradar nur noch
   ungedeckte eigene Figuren; dazu Wiki beider Teile auf Stand 0.3.143 und eigenes Profilbild

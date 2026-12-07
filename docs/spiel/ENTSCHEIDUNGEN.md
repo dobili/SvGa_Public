@@ -4,6 +4,19 @@ Jede Entscheidung zum Spiel steht hier, damit spätere Sitzungen (auch mit Opus)
 können. Neueste Einträge oben. Offene Fragen stehen unten in „Offen“; der Autor antwortet über
 die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) oder im Chat.
 
+## 7.12.2026 nachmittags – Wagen, Gatter, Mietstall, Kesselhaus (0.3.145)
+
+- Notiz des Autors: Leiterwagen und Gatter „zu verpixelt“, Mietstall „noch zu frontal“, und die
+  Schornsteine in Ironwood stehen ohne Gebäude im Gras. Leiterwagen (48 × 32, größer wäre gegen die
+  Figur zu groß) und Viehgatter von Hand in LimeZu-Farben gezeichnet, weil Gemini das Zielraster
+  nicht hielt. Mietstall nach der LimeZu-Scheune neu (Satteldach von oben, Tor an alter Stelle).
+- Ironwood: Ein Fabrikschornstein gehört zu einem Kesselhaus mit Feuerung. Neues Kesselhaus
+  `iw5Kesselhaus` mit den zwei Schornsteinen, die das Ortsdokument nennt; ein roter Gartenschuppen
+  bei Gus' Beeten hält die Mindestzahl an Gebäuden. Die Schornsteine auf dem Weg Riverton–Ironwood
+  bleiben: Sie stehen direkt hinter einer Werkhalle.
+- Bildqualität der Gemini-Bilder vom 7.12. an LimeZu angeglichen (dunkle Umrisse auf die nächste
+  Palettenfarbe, weniger Farben), werkzeuge/bildqualitaet_0712.py im privaten Paket.
+
 ## 7.12.2026 – Karten mit Wirkdauer und Einsätzen (0.3.144)
 
 - Wunsch des Autors: Eine ausgespielte Karte wirkt über mehrere Züge. Fingerzeig 3,

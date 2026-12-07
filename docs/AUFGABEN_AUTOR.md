@@ -50,6 +50,15 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Zuerst: die wichtigsten
 
+- [ ] N3018. **Wagen, Gatter, Mietstall, Kesselhaus (0.3.145, Schach-Abenteuer, deine Notiz vom
+      7.12.):** Schon umgesetzt, Widerspruch genügt. Leiterwagen und Viehgatter (Crossroads, Alte
+      Minenstraße) sind von Hand neu gezeichnet, sauber statt verpixelt. Der Mietstall „LIVERY“ in
+      Ghost Town zeigt jetzt das Dach von oben wie seine Nachbarn. In Ironwood stehen die zwei
+      Schornsteine nicht mehr allein im Gras: Sie gehören jetzt zu einem kleinen Kesselhaus aus
+      Ziegeln (dort brennt das Feuer, dessen Rauch sie abführen). Weil die Stadt sonst ein Gebäude
+      zu wenig hätte, steht bei Gus' Beeten ein roter Gartenschuppen. Außerdem sind die kahlen
+      Bäume, der Felsbogen und die Rampen in Farbe und Umriss näher an den übrigen Bildern. Bitte
+      ansehen und sagen, ob es so passt.
 - [ ] N3017. **Eigenes Profilbild (Schach-App, 0.3.144, dein Wunsch vom 7.12.):** Schon umgesetzt,
       Widerspruch genügt. Profil > „Name und Porträt“ > „Eigenes Bild“ > „Bild wählen“: Foto aus
       der Galerie oder Kamera. Im Fenster mit dem Finger schieben, mit „Größe“ vergrößern; oben

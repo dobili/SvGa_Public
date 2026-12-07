@@ -657,7 +657,7 @@
       "feld": [4, 20]
     }
   ],
-  "figuren": [],
+  "figuren": [{ "name": "pruittAussen", "feld": [31, 25], "blick": "unten" }],
   "belebung": [
     {
       "name": "geier",

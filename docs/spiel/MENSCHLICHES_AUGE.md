@@ -116,6 +116,7 @@ andere Art ist oft noch offen.
 | X13 | stationslage (Sitzende) | Liegende und Schlafende: Kopf am Kopfende, Decke über dem Körper | da teilweise (verdeckung), **Skript** |
 | X14 | heldneutral, rivalneutral (Text) | Bilder und Porträts zur gewählten Fassung (Rivalin hat eigenes Porträt überall) | **Skript** |
 | X15 | naechsterschritt (Ziel genannt) | Tagebuch passt zum Stand: Eintrag nennt, was gerade zu tun ist, nicht schon Erledigtes | **Lauf** |
+| X16 | anwesenheit (Fassungen zusammengelegt) | Figur der Grundfassung fehlt in einer Kartenfassung (Fund von anwesenheit-lauf, 7.12.2026: Mama, Pruitt, Coach) | **da** (fassungsfiguren.py, Dauertest) |
 
 ## 7. Aus der Praxis der Spieletests
 

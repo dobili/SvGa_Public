@@ -57,6 +57,17 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Schließe die App ganz und öffne sie wieder: Die Karte ist weiter zu, alle anderen offen.
       Tippe auf die schmale Zeile: Die Karte ist wieder ganz da. Prüfe auch, dass der Pfeil bei
       „Deine Wertung“ nicht das ⓘ verdeckt.
+- [ ] N3021. **Erste Funde aus dem Spieltest (0.3.148, Schach-Abenteuer):** Schon umgesetzt,
+      Widerspruch genügt. Die Prüfskripte spielen das Spiel durch und fanden Stellen, an denen
+      jemand spricht, der gar nicht auf der Karte steht: Mama an der Bushaltestelle von Ironwood
+      (nach der Wohnungsvermietung), Mr. Pruitt vor der offenen Goldmine, Coach Delgado auf dem
+      Parkplatz von Crossroads, nachdem Darlene den Gatterschlüssel gegeben hat. Alle drei stehen
+      jetzt dort. Mama bleibt zur Feier in der Kantine, bis die Feier war. Im Musikhaus spricht
+      Miss Odile während der Bauarbeiten nicht mehr aus dem Nichts, dort hängt jetzt ein Zettel in
+      ihrer Handschrift. In der ersten Nacht stand „Du hast die Laterne vom Dachboden geholt“,
+      obwohl man sie nie holt; der Satz ist weg. Edna in Ironwood verkauft kein Reisebrett mehr,
+      weil Juno dir ihres schenkt (sonst hattest du zwei). Nichts zu testen außer, wenn du
+      vorbeikommst: Mama an der Haltestelle, Coach in Crossroads nach der Lieferung.
 - [ ] N3019. **Karten an- und ausschalten, Mae in der Bibliothek (0.3.146, Schach-Abenteuer, deine
       Notiz vom 7.12.):** Schon umgesetzt, Widerspruch genügt. Ein Tipp auf eine aktive Karte, die
       über mehrere Züge etwas am Brett zeigt, schaltet ihre Anzeige direkt aus und wieder ein:

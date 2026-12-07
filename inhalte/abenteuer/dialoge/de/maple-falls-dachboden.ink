@@ -274,7 +274,7 @@ Ich war allerdings eine Weile verhindert. #sprecher:ambrose #stimmung:lacht
 // Szene akt1.ersteNacht (Roman, Kapitel 4; neu gegenüber der Story-Bibel), etwa drei Minuten.
 // Stimmung: warm, Nähe, leiser Humor; dann die offene Partie als Frage des ganzen Spiels.
 // Ort ist das Zimmer von {held} (mapleFalls.zimmer): Das Brett steht auf dem Schreibtisch unter dem
-// Fenster (Roman, Kapitel 4); die Laterne kommt vom Dachboden.
+// Fenster (Roman, Kapitel 4). Die Laterne des Romans fehlt: Im Spiel holt sie niemand (Spieltest G7, 7.12.2026).
 // Klang (docs/spiel/21_Klangplan.md): keine Musik, nur Kühlschrank, Wasserfall, ein Auto; ganz am
 // Schluss vier Töne von Ambroses Thema (#musik:ambrose auf der letzten Zeile).
 === erste_nacht ===
@@ -284,7 +284,7 @@ Ich war allerdings eine Weile verhindert. #sprecher:ambrose #stimmung:lacht
 // Fragen steht {held} auf und geht zu Ambrose ans Fenster (#stelle, #gehe; oberwelt/gefuehrterweg.ts).
 Nacht. Das Haus ist still, nur du nicht. #sprecher:erzaehler #musik:aus #licht:nacht #geraeusch:kuehlschrank #stelle:held>13,8>liegt #uhr:nacht
 Die Schatten stehen an den falschen Stellen. #sprecher:erzaehler
-Du hast die Laterne vom Dachboden geholt. Das Brett steht auf dem Schreibtisch unter deinem Fenster. #sprecher:erzaehler #klang:knarren
+Das Brett vom Dachboden steht auf dem Schreibtisch unter deinem Fenster. #sprecher:erzaehler #klang:knarren
 Unten summt der Kühlschrank. Von weit her rauscht der Wasserfall. #sprecher:erzaehler
 * [„Bist du wach?“]
     Ich schlafe nicht. Das ist eine der Unannehmlichkeiten. #sprecher:ambrose #stimmung:laechelt

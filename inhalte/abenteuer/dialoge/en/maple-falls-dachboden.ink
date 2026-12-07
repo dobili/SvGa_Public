@@ -274,7 +274,7 @@ Though I was, admittedly, indisposed for a while. #sprecher:ambrose #stimmung:la
 // Szene akt1.ersteNacht (Roman, Kapitel 4; neu gegenüber der Story-Bibel), etwa drei Minuten.
 // Stimmung: warm, Nähe, leiser Humor; dann die offene Partie als Frage des ganzen Spiels.
 // Ort ist das Zimmer von {held} (mapleFalls.zimmer): Das Brett steht auf dem Schreibtisch unter dem
-// Fenster (Roman, Kapitel 4); die Laterne kommt vom Dachboden.
+// Fenster (Roman, Kapitel 4). Die Laterne des Romans fehlt: Im Spiel holt sie niemand (Spieltest G7, 7.12.2026).
 // Klang (docs/spiel/21_Klangplan.md): keine Musik, nur Kühlschrank, Wasserfall, ein Auto; ganz am
 // Schluss vier Töne von Ambroses Thema (#musik:ambrose auf der letzten Zeile).
 === erste_nacht ===
@@ -284,7 +284,7 @@ Though I was, admittedly, indisposed for a while. #sprecher:ambrose #stimmung:la
 // Fragen steht {held} auf und geht zu Ambrose ans Fenster (#stelle, #gehe; oberwelt/gefuehrterweg.ts).
 Night. The house is quiet, all but you. #sprecher:erzaehler #musik:aus #licht:nacht #geraeusch:kuehlschrank #stelle:held>13,8>liegt #uhr:nacht
 The shadows are standing in the wrong places. #sprecher:erzaehler
-You brought the lantern down from the attic. The board sits on the desk under your window. #sprecher:erzaehler #klang:knarren
+The board from the attic sits on the desk under your window. #sprecher:erzaehler #klang:knarren
 Downstairs the fridge hums. From far off comes the rush of the waterfall. #sprecher:erzaehler
 * [“Are you awake?”]
     I don't sleep. It's one of the inconveniences. #sprecher:ambrose #stimmung:laechelt

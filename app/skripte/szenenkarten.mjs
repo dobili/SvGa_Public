@@ -12,9 +12,19 @@
  * PROTOKOLLORDNER enthält ereignisse.jsonl und fotos/; im ZIELORDNER liegen index.md,
  * szene-NNN.md und die gewählten Fotos (fotos/). Fotos enthalten Paketbilder: Ziel nur lokal oder
  * im privaten Repository, nie im öffentlichen.
- * Abhängigkeiten: Node (Dateien).
+ * Die Fotos werden auf FOTOBREITE Bildpunkte verkleinert (Wunsch des Spiel-Chats 7.12.2026: spart
+ * Bildtoken beim Modell), mit sharp aus den Abhängigkeiten der App.
+ * Abhängigkeiten: Node (Dateien), sharp.
  */
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -22,6 +32,8 @@ import { fileURLToPath } from "node:url";
 export const GESPRAECHSPAUSE_MS = 15_000;
 /** So viele Fotos zeigt eine Karte höchstens. */
 export const FOTOS_JE_KARTE = 3;
+/** Breite der Fotos in den Karten (Bildpunkte; das Protokoll fotografiert 1024 breit). */
+export const FOTOBREITE = 512;
 /** So viele frühere Szenen fasst der „Davor“-Satz zusammen. */
 export const DAVOR_SZENEN = 3;
 /** Länge der Textauszüge im „Davor“-Satz (Zeichen; 48 schnitt mitten in der Handlung ab). */
@@ -254,6 +266,26 @@ export function schreibeAlle(protokoll, ziel, akt = 0) {
   return szenen.length;
 }
 
+/**
+ * Verkleinert alle Fotos in `ordner` auf FOTOBREITE (Seitenverhältnis bleibt; schmalere bleiben).
+ * Ausgabe: Zahl der verkleinerten Fotos. Fehlt sharp, bricht der Aufruf mit Fehler ab, statt
+ * stillschweigend große Fotos zu liefern.
+ */
+export async function verkleinereFotos(ordner) {
+  const { default: sharp } = await import("sharp");
+  let zahl = 0;
+  for (const name of readdirSync(ordner)) {
+    const pfad = join(ordner, name);
+    const bild = sharp(pfad);
+    const { width } = await bild.metadata();
+    if (!width || width <= FOTOBREITE) continue;
+    await bild.resize({ width: FOTOBREITE }).toFile(`${pfad}.klein`);
+    renameSync(`${pfad}.klein`, pfad);
+    zahl += 1;
+  }
+  return zahl;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [protokoll, ziel, ...rest] = process.argv.slice(2);
   if (!protokoll || !ziel) {
@@ -262,5 +294,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   const i = rest.indexOf("--akt");
   const zahl = schreibeAlle(protokoll, ziel, i >= 0 ? Number(rest[i + 1]) : 0);
-  console.log(`${zahl} Szenenkarten nach ${ziel}`);
+  const klein = await verkleinereFotos(join(ziel, "fotos"));
+  console.log(`${zahl} Szenenkarten nach ${ziel}, ${klein} Fotos auf ${FOTOBREITE} px Breite`);
 }

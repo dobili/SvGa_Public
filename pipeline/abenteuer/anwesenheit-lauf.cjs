@@ -88,6 +88,10 @@ function neuerPruefer(welt, st, lauf, funde) {
         karte,
         geschichte,
         irgendwann: sprecherDer(welt, st, karte, welt.objekte[karte] || [], false),
+        // Die App baut die Figuren erst nach dem Gespräch neu auf: Wer beim Beginn da ist, bleibt
+        // bis zum Ende (regeln/auftritt.ts), auch wenn das Gespräch seinen Merker gleich setzt.
+        anfang: sprecherDer(welt, st, karte, objekteJetzt(welt, st, karte), true),
+        mitAnfang: begleiter(welt, st, karte),
       };
     },
     zeile(text, tags) {
@@ -96,9 +100,10 @@ function neuerPruefer(welt, st, lauf, funde) {
       const wer = sprecherAus(tags);
       const figur = SPRECHER_ALS_FIGUR[wer] || wer;
       if (OHNE_PLATZ.has(wer)) return;
+      if ([wer, figur].some((n) => offen.anfang.has(n) || offen.mitAnfang.has(n))) return;
       if (!offen.irgendwann.has(wer) && !offen.irgendwann.has(figur)) return;
-      // Wie die App: Bedingungen der Figuren und Fassungen mit den Variablen dieser Zeile (wer im
-      // Gespräch hereinkommt, weil eine Variable umschlägt, ist ab da da; regeln/auftritt.ts).
+      // Dazu, wer im Gespräch hereinkommt, weil eine Variable umschlägt: Bedingungen der Figuren
+      // und Fassungen mit den Variablen dieser Zeile.
       const jetztStand = { ...st, vars: { ...st.vars, ...inkVariablen(offen.geschichte) } };
       const karte = offen.karte;
       const jetzt = sprecherDer(welt, jetztStand, karte, objekteJetzt(welt, jetztStand, karte), true);

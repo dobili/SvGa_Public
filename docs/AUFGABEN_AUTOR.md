@@ -50,6 +50,13 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### Zuerst: die wichtigsten
 
+- [ ] N3020. **Profil: Karten zuklappen (Schach-App, 0.3.147, dein Wunsch vom 7.12.):** Schon
+      umgesetzt, Widerspruch genügt. Öffne das Profil. Jede Karte (etwa „Deine Wertung“, „Dein
+      Aussehen“, „Deine Partien“) hat oben rechts einen kleinen Pfeil nach oben. Tippe bei „Dein
+      Aussehen“ darauf: Es bleibt nur eine schmale Zeile „Dein Aussehen“ mit Pfeil nach unten.
+      Schließe die App ganz und öffne sie wieder: Die Karte ist weiter zu, alle anderen offen.
+      Tippe auf die schmale Zeile: Die Karte ist wieder ganz da. Prüfe auch, dass der Pfeil bei
+      „Deine Wertung“ nicht das ⓘ verdeckt.
 - [ ] N3019. **Karten an- und ausschalten, Mae in der Bibliothek (0.3.146, Schach-Abenteuer, deine
       Notiz vom 7.12.):** Schon umgesetzt, Widerspruch genügt. Ein Tipp auf eine aktive Karte, die
       über mehrere Züge etwas am Brett zeigt, schaltet ihre Anzeige direkt aus und wieder ein:

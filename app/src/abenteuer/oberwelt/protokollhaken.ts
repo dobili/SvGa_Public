@@ -11,6 +11,7 @@
  * Abhängigkeiten: Phaser, heldkoerper.ts (fusskachel), zuwendungsschicht.ts (BLICK).
  */
 import Phaser from "phaser";
+import { BILD_JE_RICHTUNG } from "./figurbilder";
 import { fusskachel } from "./heldkoerper";
 import { BLICK } from "./zuwendungsschicht";
 
@@ -22,7 +23,7 @@ export interface Protokollfigur {
   readonly name: string;
   readonly x: number;
   readonly y: number;
-  /** Blickrichtung (oben, unten, links, rechts) oder leer, wenn die Szene sie nicht kennt (beim Helden immer leer). */
+  /** Blickrichtung (oben, unten, links, rechts) oder leer, wenn die Szene sie nicht kennt. */
   readonly blick: string;
 }
 
@@ -39,13 +40,28 @@ function eingeschaltet(): boolean {
 }
 
 /**
+ * Blickrichtung des Helden aus seinem Bild (ohne private Felder der Szene): läuft eine Animation
+ * „<bogen>:lauf:<richtung>“, gilt deren Richtung (auch Schrägen), sonst das Standbild.
+ * Beispiel: Standbild 3 → „oben“; Animation „held:lauf:linksOben“ → „linksOben“.
+ */
+export function heldBlick(held: Phaser.GameObjects.Sprite): string {
+  const anim = held.anims.isPlaying ? held.anims.currentAnim?.key : undefined;
+  const lauf = anim?.split(":lauf:")[1];
+  if (lauf) return lauf;
+  const bild = Number(held.frame.name);
+  return Object.entries(BILD_JE_RICHTUNG).find(([, i]) => i === bild)?.[0] ?? "";
+}
+
+/**
  * Figuren im Kameraausschnitt (ohne Gefolge-Präfix, Held als „held“).
  * Sonderfall: unsichtbare oder durchsichtige Sprites zählen nicht (Auftritte „in der Tür“).
  * Beispiel: Held auf (5, 11) und Mae auf (6, 11) → [{held 5,11 unten}, {mae 6,11 links}].
  */
 export function figurenImAusschnitt(h: Haken): Protokollfigur[] {
   const ansicht = h.szene.cameras.main.worldView;
-  const liste: Protokollfigur[] = [{ name: "held", ...fusskachel(h.held, h.kachel), blick: "" }];
+  const liste: Protokollfigur[] = [
+    { name: "held", ...fusskachel(h.held, h.kachel), blick: heldBlick(h.held) },
+  ];
   for (const kind of h.szene.children.list) {
     if (!(kind instanceof Phaser.GameObjects.Sprite) || kind === h.held) continue;
     if (!kind.name || !kind.visible || kind.alpha <= 0) continue;

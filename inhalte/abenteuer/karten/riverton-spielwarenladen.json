@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 20,
+ "nextobjectid": 21,
  "layers": [
   {
    "id": 1,
@@ -727,7 +727,7 @@
      "name": "cc5Tisch",
      "type": "moebel",
      "x": 96,
-     "y": 80,
+     "y": 89,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -736,7 +736,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 104
+       "value": 113
       },
       {
        "name": "kollision",
@@ -750,7 +750,7 @@
      "name": "cc4Brett",
      "type": "moebel",
      "x": 106,
-     "y": 93,
+     "y": 102,
      "width": 12,
      "height": 9,
      "rotation": 0,
@@ -759,7 +759,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 104.001
+       "value": 113.001
       },
       {
        "name": "kollision",
@@ -772,7 +772,7 @@
      "id": 14,
      "name": "cc4Hocker",
      "type": "moebel",
-     "x": 80,
+     "x": 96,
      "y": 112,
      "width": 16,
      "height": 16,
@@ -795,7 +795,7 @@
      "id": 15,
      "name": "cc4Hocker",
      "type": "moebel",
-     "x": 128,
+     "x": 112,
      "y": 112,
      "width": 16,
      "height": 16,
@@ -816,7 +816,7 @@
     },
     {
      "id": 16,
-     "name": "mf2KartonOffen",
+     "name": "rv5Figurenkiste",
      "type": "moebel",
      "x": 160,
      "y": 96,
@@ -839,6 +839,29 @@
     },
     {
      "id": 17,
+     "name": "pd6Ball",
+     "type": "moebel",
+     "x": 160,
+     "y": 64,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 18,
      "name": "cc4PflanzeK",
      "type": "moebel",
      "x": 16,
@@ -861,7 +884,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 19,
      "name": "rv5TuerSuedGlas",
      "type": "moebel",
      "x": 144,
@@ -889,7 +912,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 20,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 144,

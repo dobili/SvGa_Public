@@ -2,7 +2,7 @@
   "karte": "riverton.spielwarenladen",
   "datei": "karten/riverton-spielwarenladen.json",
   "art": "innen",
-  "beschreibung": "Der Spielwarenladen „Bim Bum“ an der Hauptstraße von Riverton, den Leyla führt: 11 × 7 Kacheln (Laden außen 7 breit, R065). Helle Wände, heller Holzboden. Links die Theke mit der Kasse, an der Nordwand ein Regal mit Schachfiguren, das Schachregal mit Brettern und Uhren, ein Fenster und ein Bücherregal mit Kinderbüchern, rechts ein großer Teddy und eine Pflanze. In der Mitte der Spieltisch mit einem Brett, an dem Leyla Kindern Taktik zeigt, zwei Hocker davor; rechts ein offener Karton mit neuer Ware. Die gläserne Tür liegt im rechten Drittel der Südwand, wie außen.",
+  "beschreibung": "Der Spielwarenladen „Bim Bum“ an der Hauptstraße von Riverton, den Leyla führt: 11 × 7 Kacheln (Laden außen 7 breit, R065). Helle Wände, heller Holzboden. Links die Theke mit der Kasse, an der Nordwand ein Regal mit Schachfiguren, das Schachregal mit Brettern und Uhren, ein Fenster und ein Bücherregal mit Kinderbüchern, rechts ein großer Teddy und eine Pflanze. In der Mitte der Spieltisch mit einem Brett, an dem Leyla Kindern Taktik zeigt, zwei Hocker direkt davor (die Kinder sitzen Leyla gegenüber); rechts ein Ball und eine Kiste voller Holzfiguren. Die gläserne Tür liegt im rechten Drittel der Südwand, wie außen.",
   "wand": "creme",
   "boden": "holzHell",
   "raster": [
@@ -57,6 +57,7 @@
     {
       "moebel": "cc5Tisch",
       "feld": [6, 5],
+      "versatz": [0, 9],
       "id": "spieltisch"
     },
     {
@@ -66,15 +67,21 @@
     },
     {
       "moebel": "cc4Hocker",
-      "feld": [5, 7]
+      "feld": [6, 7],
+      "zu": "spieltisch"
     },
     {
       "moebel": "cc4Hocker",
-      "feld": [8, 7]
+      "feld": [7, 7],
+      "zu": "spieltisch"
     },
     {
-      "moebel": "mf2KartonOffen",
+      "moebel": "rv5Figurenkiste",
       "feld": [10, 6]
+    },
+    {
+      "moebel": "pd6Ball",
+      "feld": [10, 4]
     },
     {
       "moebel": "cc4PflanzeK",

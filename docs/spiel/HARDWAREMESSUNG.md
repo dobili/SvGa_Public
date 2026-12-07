@@ -84,3 +84,27 @@ buch/arbeit/hardware/ (nur lokal), Tabelle und Empfehlung hier und auf der Spiel
 3. Läufe verteilt auf die Chats des App-Chats (je Stufe ein Chat, da jeder eigene Kerne hat;
    nie zwei Messläufe im selben Container, sonst stören sie sich).
 4. Eichung mit dem iPhone des Autors (ein Tipp in der App, Zahl im Chat nennen).
+
+## Messlauf und Auswertung (Stand 7.12.2026, Paket P5)
+
+Bau: `cd app && ABENTEUER_PRIVAT=<Paket> npm run build` (Paket = Ordner `spiel/` des privaten
+Repositorys; ohne ihn läuft das Spiel mit Platzhaltergrafik, und `npm run pruefen` überschreibt das
+Paket in `public/abenteuer`, danach neu bauen). Eine Stufe, ein Container, nie zwei Läufe zugleich:
+
+```bash
+cd app && HARDWARE_STUFE=4 CHROMIUM_PFAD=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome \
+  npx playwright test --config playwright.durchlauf.config.ts hardware --trace off
+node skripte/hardware-auswertung.mjs ../buch/arbeit/hardware     # Tabelle und Klassenvorschlag
+```
+
+Angaben: `HARDWARE_STRECKEN` (leistung, maple, arena, wechsel, engine, gespraech, dauer), `HARDWARE_FORMAT=quer`,
+`HARDWARE_DPR`, `HARDWARE_LAUF_SEKUNDEN` (90), `HARDWARE_DAUER_SEKUNDEN` (300), `HARDWARE_WECHSEL` (10),
+`HARDWARE_STAND` und `HARDWARE_KARTE` (Strecke Gespräch), `HARDWARE_ORDNER`. Ergebnis je Stufe:
+`buch/arbeit/hardware/stufe-<N>.json`.
+
+Grenzen der Messung: Die CPU-Bremse trifft nur den Hauptfaden; **Stockfish im Worker läuft ungebremst**
+(gemessen: gleiche Zeit bei Stufe 1 und 8). Die Auswertung rechnet die Engine-Zeit deshalb über das
+Verhältnis der Rechenpunkte der Leistungsprobe um. Kartenwechsel gemessen zwischen Maple Falls und Park
+(zwei große Außenkarten), nicht Haus ↔ Straße. Maia-Partie und Akt-Dauerlauf fehlen; die Strecke
+„dauer“ läuft hin und her mit Speicherkurve. Die Strecke „gespraech“ ist unfertig (öffnet das Fenster
+nicht messbar, siehe Bericht).

@@ -226,6 +226,11 @@
     {
       "name": "turnhalleAusgang",
       "feld": [9, 13]
+    },
+    {
+      "name": "truhe",
+      "feld": [1, 4],
+      "auf_moebel": true
     }
   ],
   "figuren": [

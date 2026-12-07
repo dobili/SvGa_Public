@@ -145,12 +145,17 @@
     {
       "name": "hochhausAusgang",
       "feld": [6, 10]
+    },
+    {
+      "name": "globus",
+      "feld": [7, 3],
+      "auf_moebel": true
     }
   ],
   "figuren": [
     {
       "name": "botGmIvanova",
-      "feld": [6, 6],
+      "feld": [6, 7],
       "blick": "links"
     }
   ],

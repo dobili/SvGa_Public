@@ -234,6 +234,11 @@
     {
       "name": "cafeAusgang",
       "feld": [5, 11]
+    },
+    {
+      "name": "kasse",
+      "feld": [2, 8],
+      "auf_moebel": true
     }
   ],
   "figuren": [

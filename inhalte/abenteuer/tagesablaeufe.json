@@ -5088,7 +5088,7 @@
           "von": 4,
           "bis": 6,
           "karte": "siliconBay.plattenladen",
-          "feld": [10, 4],
+          "feld": [11, 4],
           "tut": "steht"
         },
         {
@@ -5096,7 +5096,7 @@
           "von": 6,
           "bis": 21,
           "karte": "siliconBay.plattenladen",
-          "feld": [10, 4],
+          "feld": [11, 4],
           "tut": "steht"
         },
         {
@@ -5104,7 +5104,7 @@
           "von": 21,
           "bis": 1,
           "karte": "siliconBay.plattenladen",
-          "feld": [10, 4],
+          "feld": [11, 4],
           "tut": "steht"
         },
         {
@@ -5462,7 +5462,7 @@
           "von": 3,
           "bis": 6,
           "karte": "capitalArena.hochhaus",
-          "feld": [6, 6],
+          "feld": [6, 7],
           "tut": "steht"
         },
         {
@@ -5470,7 +5470,7 @@
           "von": 6,
           "bis": 21,
           "karte": "capitalArena.hochhaus",
-          "feld": [6, 6],
+          "feld": [6, 7],
           "tut": "steht"
         },
         {
@@ -5478,7 +5478,7 @@
           "von": 21,
           "bis": 0,
           "karte": "capitalArena.hochhaus",
-          "feld": [6, 6],
+          "feld": [6, 7],
           "tut": "steht"
         },
         {
@@ -6266,7 +6266,7 @@
           "von": 3,
           "bis": 6,
           "karte": "capitalArena.stadthaus",
-          "feld": [8, 4],
+          "feld": [8, 3],
           "tut": "steht",
           "blick": "unten"
         },
@@ -6275,7 +6275,7 @@
           "von": 6,
           "bis": 21,
           "karte": "capitalArena.stadthaus",
-          "feld": [8, 4],
+          "feld": [8, 3],
           "tut": "steht",
           "blick": "unten"
         },
@@ -6284,7 +6284,7 @@
           "von": 21,
           "bis": 0,
           "karte": "capitalArena.stadthaus",
-          "feld": [8, 4],
+          "feld": [8, 3],
           "tut": "steht",
           "blick": "unten"
         }
@@ -6648,7 +6648,7 @@
           "von": 3,
           "bis": 6,
           "karte": "ironwood.wohnungBlau",
-          "feld": [5, 6],
+          "feld": [5, 7],
           "tut": "steht"
         },
         {
@@ -6656,7 +6656,7 @@
           "von": 6,
           "bis": 21,
           "karte": "ironwood.wohnungBlau",
-          "feld": [5, 6],
+          "feld": [5, 7],
           "tut": "steht"
         },
         {
@@ -6664,7 +6664,7 @@
           "von": 21,
           "bis": 0,
           "karte": "ironwood.wohnungBlau",
-          "feld": [5, 6],
+          "feld": [5, 7],
           "tut": "steht"
         },
         {

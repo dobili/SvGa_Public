@@ -125,6 +125,11 @@
     {
       "name": "postAusgang",
       "feld": [8, 11]
+    },
+    {
+      "name": "briefkasten",
+      "feld": [9, 9],
+      "auf_moebel": true
     }
   ],
   "figuren": [

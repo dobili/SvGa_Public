@@ -152,6 +152,11 @@
     {
       "name": "villaAusgang",
       "feld": [4, 12]
+    },
+    {
+      "name": "globus",
+      "feld": [13, 10],
+      "auf_moebel": true
     }
   ],
   "figuren": [{ "name": "botHerrKuehn", "feld": [14, 5], "blick": "links" }],

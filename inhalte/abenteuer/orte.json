@@ -4625,6 +4625,12 @@
             "karte": "portDelacroix.aussen",
             "ausloeser": "kaffeeladenTuer"
           }
+        },
+        {
+          "name": "globus",
+          "karte": "portDelacroix.villa",
+          "art": "gegenstand",
+          "dialog": "ansehen-raeume.villa_globus"
         }
       ],
       "club": {
@@ -5481,6 +5487,12 @@
             "karte": "hochebene.schule",
             "ausloeser": "turnhalleTuer"
           }
+        },
+        {
+          "name": "truhe",
+          "karte": "hochebene.turnhalle",
+          "art": "gegenstand",
+          "dialog": "ansehen-raeume.turnhalle_truhe"
         }
       ]
     },
@@ -7354,6 +7366,12 @@
             "karte": "wegGhostCapital.leuchtturm",
             "ausloeser": "waerterhausTuer"
           }
+        },
+        {
+          "name": "truhe",
+          "karte": "wegGhostCapital.waerterhaus",
+          "art": "gegenstand",
+          "dialog": "ansehen-raeume.waerterhaus_truhe"
         }
       ]
     },
@@ -7946,6 +7964,36 @@
             "karte": "capitalArena.aussen",
             "ausloeser": "feuerwacheTuer"
           }
+        },
+        {
+          "name": "kasse",
+          "karte": "capitalArena.cafe",
+          "art": "gegenstand",
+          "dialog": "ansehen-raeume.cafe_kasse"
+        },
+        {
+          "name": "globus",
+          "karte": "capitalArena.hochhaus",
+          "art": "gegenstand",
+          "dialog": "ansehen-raeume.hochhaus_globus"
+        },
+        {
+          "name": "laptopEmpfang",
+          "karte": "capitalArena.polizei",
+          "art": "gegenstand",
+          "dialog": "ansehen-raeume.polizei_laptop_empfang"
+        },
+        {
+          "name": "laptopSchreibtisch",
+          "karte": "capitalArena.polizei",
+          "art": "gegenstand",
+          "dialog": "ansehen-raeume.polizei_laptop_schreibtisch"
+        },
+        {
+          "name": "briefkasten",
+          "karte": "capitalArena.post",
+          "art": "gegenstand",
+          "dialog": "ansehen-raeume.post_briefkasten"
         }
       ]
     },

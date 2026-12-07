@@ -186,6 +186,16 @@
     {
       "name": "polizeiAusgang",
       "feld": [5, 11]
+    },
+    {
+      "name": "laptopEmpfang",
+      "feld": [7, 9],
+      "auf_moebel": true
+    },
+    {
+      "name": "laptopSchreibtisch",
+      "feld": [9, 5],
+      "auf_moebel": true
     }
   ],
   "figuren": [

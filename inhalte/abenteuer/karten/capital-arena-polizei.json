@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 36,
+ "nextobjectid": 38,
  "layers": [
   {
    "id": 1,
@@ -943,6 +943,28 @@
     },
     {
      "id": 5,
+     "name": "laptopEmpfang",
+     "type": "ausloeser",
+     "x": 112,
+     "y": 144,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 6,
+     "name": "laptopSchreibtisch",
+     "type": "ausloeser",
+     "x": 144,
+     "y": 80,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 7,
      "name": "botWimOkafor",
      "type": "figur",
      "x": 96,
@@ -960,7 +982,7 @@
      ]
     },
     {
-     "id": 6,
+     "id": 8,
      "name": "caGlastuerDreifach",
      "type": "moebel",
      "x": 48,
@@ -988,7 +1010,7 @@
      ]
     },
     {
-     "id": 7,
+     "id": 9,
      "name": "cc5Fussmatte",
      "type": "moebel",
      "x": 48,
@@ -1011,7 +1033,7 @@
      ]
     },
     {
-     "id": 8,
+     "id": 10,
      "name": "cc5Fussmatte",
      "type": "moebel",
      "x": 64,
@@ -1034,7 +1056,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 11,
      "name": "cc5Fussmatte",
      "type": "moebel",
      "x": 80,
@@ -1057,7 +1079,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 12,
      "name": "cc6RegalGrauA",
      "type": "moebel",
      "x": 16,
@@ -1080,7 +1102,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 13,
      "name": "cc4Pinnwand",
      "type": "moebel",
      "x": 48,
@@ -1103,7 +1125,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 14,
      "name": "wzFenster",
      "type": "moebel",
      "x": 112,
@@ -1126,7 +1148,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 15,
      "name": "wzFenster",
      "type": "moebel",
      "x": 192,
@@ -1149,7 +1171,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 16,
      "name": "iw8Theke4",
      "type": "moebel",
      "x": 96,
@@ -1172,7 +1194,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 17,
      "name": "pd6Laptop",
      "type": "moebel",
      "x": 128,
@@ -1195,7 +1217,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 18,
      "name": "cc6RegalGrauB",
      "type": "moebel",
      "x": 80,
@@ -1218,7 +1240,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 19,
      "name": "sb8Schreibtisch",
      "type": "moebel",
      "x": 144,
@@ -1241,7 +1263,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 20,
      "name": "pd6Laptop",
      "type": "moebel",
      "x": 160,
@@ -1264,7 +1286,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 21,
      "name": "sb8StuhlRuecken",
      "type": "moebel",
      "x": 160,
@@ -1287,7 +1309,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 22,
      "name": "cc3Ordnerregal",
      "type": "moebel",
      "x": 144,
@@ -1310,7 +1332,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 23,
      "name": "sb8Schreibtisch",
      "type": "moebel",
      "x": 192,
@@ -1333,7 +1355,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 24,
      "name": "cc4Leselampe",
      "type": "moebel",
      "x": 208,
@@ -1356,7 +1378,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 25,
      "name": "sb8StuhlRuecken",
      "type": "moebel",
      "x": 208,
@@ -1379,7 +1401,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 26,
      "name": "rv8Wartebank",
      "type": "moebel",
      "x": 192,
@@ -1402,7 +1424,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 27,
      "name": "mf13SpindeGrau",
      "type": "moebel",
      "x": 240,
@@ -1425,7 +1447,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 28,
      "name": "mf13SpindeGrau",
      "type": "moebel",
      "x": 272,
@@ -1448,7 +1470,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 29,
      "name": "mf13SpindeGrau",
      "type": "moebel",
      "x": 304,
@@ -1471,7 +1493,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 30,
      "name": "sb8Wasserspender",
      "type": "moebel",
      "x": 336,
@@ -1494,7 +1516,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 31,
      "name": "ds20RolltorInnen",
      "type": "moebel",
      "x": 240,
@@ -1517,7 +1539,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 32,
      "name": "cc4PflanzeK",
      "type": "moebel",
      "x": 16,
@@ -1540,7 +1562,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 33,
      "name": "cc4PflanzeK",
      "type": "moebel",
      "x": 336,
@@ -1563,7 +1585,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 34,
      "name": "sb8Schreibtisch",
      "type": "moebel",
      "x": 32,
@@ -1586,7 +1608,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 35,
      "name": "cc4Leselampe",
      "type": "moebel",
      "x": 48,
@@ -1609,7 +1631,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 36,
      "name": "sb8StuhlRuecken",
      "type": "moebel",
      "x": 48,
@@ -1632,7 +1654,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 37,
      "name": "rv8Wartebank",
      "type": "moebel",
      "x": 256,

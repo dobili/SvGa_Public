@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 23,
+ "nextobjectid": 24,
  "layers": [
   {
    "id": 1,
@@ -489,10 +489,21 @@
     },
     {
      "id": 3,
+     "name": "globus",
+     "type": "ausloeser",
+     "x": 112,
+     "y": 48,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 4,
      "name": "botGmIvanova",
      "type": "figur",
      "x": 96,
-     "y": 96,
+     "y": 112,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -506,7 +517,7 @@
      ]
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "rv5TuerSuedHell",
      "type": "moebel",
      "x": 96,
@@ -534,7 +545,7 @@
      ]
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "cc5Fussmatte",
      "type": "moebel",
      "x": 96,
@@ -557,7 +568,7 @@
      ]
     },
     {
-     "id": 6,
+     "id": 7,
      "name": "wzFenster",
      "type": "moebel",
      "x": 16,
@@ -580,7 +591,7 @@
      ]
     },
     {
-     "id": 7,
+     "id": 8,
      "name": "rv5Buecherregal",
      "type": "moebel",
      "x": 48,
@@ -603,7 +614,7 @@
      ]
     },
     {
-     "id": 8,
+     "id": 9,
      "name": "mf7Buecherregal",
      "type": "moebel",
      "x": 80,
@@ -626,7 +637,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 10,
      "name": "cc4Globus",
      "type": "moebel",
      "x": 112,
@@ -649,7 +660,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 11,
      "name": "wzFenster",
      "type": "moebel",
      "x": 128,
@@ -672,7 +683,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 12,
      "name": "mf14SchreibtischLeer",
      "type": "moebel",
      "x": 128,
@@ -705,7 +716,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 13,
      "name": "cc4StuhlVorn",
      "type": "moebel",
      "x": 136,
@@ -728,7 +739,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 14,
      "name": "cc4Leselampe",
      "type": "moebel",
      "x": 144,
@@ -751,7 +762,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "mf7TeppichRund",
      "type": "moebel",
      "x": 64,
@@ -774,7 +785,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 16,
      "name": "cc6TischHell",
      "type": "moebel",
      "x": 64,
@@ -807,7 +818,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 17,
      "name": "cc4StuhlVorn",
      "type": "moebel",
      "x": 72,
@@ -830,7 +841,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 18,
      "name": "cc4StuhlRuecken",
      "type": "moebel",
      "x": 72,
@@ -853,7 +864,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 19,
      "name": "cc4Brett",
      "type": "moebel",
      "x": 74,
@@ -876,7 +887,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 20,
      "name": "mf7SesselWeissLinks",
      "type": "moebel",
      "x": 128,
@@ -899,7 +910,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 21,
      "name": "mf7Stehlampe",
      "type": "moebel",
      "x": 160,
@@ -922,7 +933,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 22,
      "name": "cc4PflanzeK",
      "type": "moebel",
      "x": 16,
@@ -945,7 +956,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 23,
      "name": "pd6Kommode",
      "type": "moebel",
      "x": 16,

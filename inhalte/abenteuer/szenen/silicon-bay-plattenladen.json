@@ -115,6 +115,6 @@
       "feld": [10, 11]
     }
   ],
-  "figuren": [{ "name": "botDavid", "feld": [10, 4], "blick": "links" }],
+  "figuren": [{ "name": "botDavid", "feld": [11, 4], "blick": "links" }],
   "zustand": ["neu", "gebraucht", "alt"]
 }

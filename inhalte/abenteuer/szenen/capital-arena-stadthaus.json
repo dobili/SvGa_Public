@@ -124,7 +124,7 @@
   "figuren": [
     {
       "name": "botOmaIlse",
-      "feld": [8, 4],
+      "feld": [8, 3],
       "blick": "unten"
     }
   ],

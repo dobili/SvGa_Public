@@ -15,6 +15,9 @@ Das Spiel kommt nicht mit der App, sondern als Zusatzpaket, das der Leser auf Wu
    `paket.json` mit Version, Dateien und Prüfsummen nach `app/public/abenteuer/` (erzeugt, nicht
    im Repository).
 
+Die Tondateien bekommen beim Bau eine Opus-Fassung neben die AAC-Datei
+(`app/skripte/opusfassungen.mjs`); welche ein Gerät lädt, entscheidet `paket/tonfassung.ts`.
+
 ## In der App
 
 - **`paket/paketlader.ts`**: lädt, hält vor, liest und löscht das Paket (`ladePaket`,
@@ -22,6 +25,10 @@ Das Spiel kommt nicht mit der App, sondern als Zusatzpaket, das der Leser auf Wu
   `schnittstelle/paket.ts`. Hilfen (Zeitlimit, Prüfsumme, begrenzt gleichzeitige Abrufe) in
   `paket/ladehilfen.ts`.
 - **`paket/aktton.ts`**: Ton gehört nicht zum Grundpaket und lädt im Hintergrund je Akt nach.
+- **`paket/paketmerker.ts`**: Bilder des Pakets gelten bis zur nächsten Änderung am Paket. Nach
+  einer neuen Version gibt der Lader alle Bildadressen frei; vorher fehlten danach Porträts.
+- **Paket löschen**: Im Spielmenü löscht „Spielpaket vom Gerät löschen“ das Paket nach einer
+  Rückfrage im Knopf (`anbindung/Paketloeschknopf.tsx`); der Spielstand bleibt.
 - **`daten/laden.ts`**: liest die Spieldaten (Gegner, Karten, Quests, Orte, Begegnungen) aus dem
   Paket und hält sie vor.
 - **`modul/abenteuer.tsx`**: Einstieg des Bausteins, den die App erst auf Wunsch lädt; die Grenze
@@ -30,9 +37,27 @@ Das Spiel kommt nicht mit der App, sondern als Zusatzpaket, das der Leser auf Wu
 - **`texte/texte.ts`**: Spieltexte je Sprache, getrennt von den Texten der App;
   `texte/uebersetzung.ts` prüft eine Übersetzung gegen die deutsche Quelle.
 
+## Spielstände und Hauptmenü
+
+Seit dem 27.11.2026 gibt es beliebig viele Spielstände. Der gespielte liegt weiter im Feld
+`abenteuer`, die übrigen ruhen in `abenteuerplaetze` (`anbindung/speicherplaetze.ts`). Das
+Hauptmenü (`anbindung/Hauptmenue.tsx`) bietet Fortsetzen, Neues Spiel (mit Wahl von Name und Held
+oder Heldin, `Startkarte.tsx`, `Heldwahl.tsx`), nach dem Abspann Neues Spiel+
+(`NeuesSpielPlus.tsx`), Spielstand laden und löschen, Erfolge und Einstellungen. Vor einem neuen
+Start zeigt `Startbild.tsx` ein kurzes Startbild der Reise.
+
+## Chessfare: das Spiel für sich
+
+Dieselbe Codebasis baut auch eine eigene Spielseite: `npm run build:chessfare` setzt die Fassung
+`spiel` (`APP_FASSUNG=spiel`, ausgewertet in `app/vite.config.ts` und `app/src/pwa/fassung.ts`).
+Dann ist `/` eine schlichte Spielseite (`app/src/startseite/chessfare.html`), `/app/` startet gleich
+ins Spiel, und Menüs, die sonst aus der Buch-App kommen, erscheinen im Spielstil. Fenster und
+Wahlknöpfe im Spieldesign stehen seit 0.3.142 in `spielfenster.css` (dazu `spielfarben.css` und
+`hauptmenue.css`). Einrichtung bei Cloudflare: `docs/spiel/CHESSFARE_WEB.md`.
+
 ## Schnittstellen zur App
 
 `schnittstelle/` enthält nur Verträge: Partieauftrag und Partieergebnis (`partie.ts`),
-Aufgabenrunden (`aufgaben.ts`), Gegnerprofil, Hilfskarten, Spielstand, Fehler mit Textschlüssel
-und Tausch per QR-Code. `anbindung/` setzt sie mit den Teilen der App um (Partie in der
-Spielhülle, Aufgabenrunde, Kartenleiste, Tischgespräch).
+Aufgabenrunden (`aufgaben.ts`), Gegnerprofil, Spielkarten, Spielstand, Erfolge, Fehler mit
+Textschlüssel und Tausch per QR-Code. `anbindung/` setzt sie mit den Teilen der App um (Partie in
+der Spielhülle, Aufgabenrunde, Spielkarten am Brett, Tischgespräch, Partiebesprechung).

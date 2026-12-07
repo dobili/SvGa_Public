@@ -426,6 +426,14 @@ das Buch“, „Ich will spielen und auswerten“ oder „Erst umsehen“; die e
 `starttouren.ts`. Mit `?start=buch` in der Adresse (QR-Code im Buch) beginnt der Buch-Weg ohne
 Frage.
 
+## abenteuer
+
+Das Schach-Abenteuer „Chessfare“: Spielwelt mit Karten und Figuren, Dialoge, Partien und Rätsel
+im Spiel, Ton und der eigene Spielstand. Es ist der größte Ordner der App und hat ein eigenes Wiki
+„Spiel“ mit eigenem Codeführer (`docs/spiel/codefuehrer/`); dort steht, welche Datei was tut. Die
+App öffnet das Spiel über `app/zusatzansichten.ts` und lädt es erst bei Bedarf
+(`app/nachladen.tsx`); in der Buch-Fassung bleibt es ganz draußen (`pwa/fassung.ts`).
+
 ## start
 
 Die Dateien direkt in `app/src/`: `main.tsx` ist der allererste Startpunkt (Schriften, Aussehen,

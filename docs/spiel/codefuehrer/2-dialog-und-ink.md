@@ -1,8 +1,8 @@
 # Codeführer: Dialog und Ink
 
 Alle Gespräche des Spiels sind Ink-Geschichten. Die Quellen liegen in
-`inhalte/abenteuer/dialoge/de/*.ink`, eine Datei je Ort oder Szene; der Paketbau übersetzt sie
-mit dem Compiler von inkjs nach JSON. Der Code liegt in `app/src/abenteuer/dialog/`.
+`inhalte/abenteuer/dialoge/de/*.ink` (englisch in `dialoge/en/`), eine Datei je Ort oder Szene;
+der Paketbau übersetzt sie mit dem Compiler von inkjs nach JSON. Der Code liegt in `app/src/abenteuer/dialog/`.
 
 ## Ablauf eines Dialogs
 
@@ -11,9 +11,10 @@ mit dem Compiler von inkjs nach JSON. Der Code liegt in `app/src/abenteuer/dialo
 2. **`dialogdatei.ts`** lädt die übersetzte Datei aus dem Zusatzpaket (ohne Phaser).
 3. **`geschichte.ts`** spielt die Geschichte Schritt für Schritt: Zeilen mit Tags, Auswahl,
    Variablen aus dem Spielstand und die **externen Funktionen** (`Wirkungen`): `gibKarte`,
-   `gibFund`, `setzeSzene`, `setzeZustand`, `schalteSteckbrief`, `beginnePartie`,
-   `beginneAufgaben`, `beginneGedaechtnis`, `oeffneLaden`, `reise`, `zahle`,
-   `schreibeTagebuch`, `zeigeFensterbank`, `zeigeAbspann`.
+   `gibFund`, `setzeSzene`, `setzeZustand`, `setzeToenung`, `schalteSteckbrief`, `beginnePartie`,
+   `beginneAufgaben`, `beginneGedaechtnis`, `beginneSimultan`, `beginneTagespartie`,
+   `oeffneLaden`, `reise`, `zahle`, `schreibeTagebuch`, `zeigeFensterbank`, `zeigeVorfuehrung`,
+   `zeigeAbspann`.
 4. **`Dialog.tsx`** zeigt Zeile, Sprecher, Porträt und Auswahl; `dialogtakt.ts` hält `#pause`,
    `useDialogfokus.ts` sorgt für Tastatur und Vorleser.
 5. **`oberwelt/dialogwirkungen.ts`** setzt die Wirkungen um: Fund, Karte, Szene, Zustand,
@@ -26,8 +27,28 @@ mit dem Compiler von inkjs nach JSON. Der Code liegt in `app/src/abenteuer/dialo
 
 Die Tags am Zeilenende steuern Sprecher (`#sprecher:`), Porträtfassung (`#stimmung:`), Pausen,
 Musik und Geräusche (`#musik:`, `#geraeusch:`, `#klang:`), Licht und Figuren (`#licht:`,
-`#figur:`), Teilchen, Erinnerung im Sepia-Rahmen und Großbilder (`#bild:`). Die vollständige Liste
-steht in `inhalte/abenteuer/README.md`, Abschnitt „Ink-Dialoge“.
+`#figur:`), Teilchen, Erinnerung im Sepia-Rahmen und Großbilder (`#bild:`, `#szenenbild:`). Die
+vollständige Liste steht in `inhalte/abenteuer/README.md`, Abschnitt „Ink-Dialoge“.
+
+Seit dem 20.11.2026 sind dazugekommen:
+
+- **Bühne:** `#gehe:FIGUR>ZIEL` lässt eine Figur oder den Helden zu einer Figur, einem Auslöser oder
+  einem Feld gehen; die Zeile wartet, bis alle da sind (mit `>nebenbei` nicht). `#stelle:` setzt
+  sofort an einen Platz, auch liegend. Code: `oberwelt/gefuehrterweg.ts`.
+- **Kamera:** `#schwenk:ZIEL` fährt zu dem, was die Zeile beschreibt, `#schwenk:held` zurück
+  (`oberwelt/schwenk.ts`).
+- **Uhr:** `#uhr:` stellt die Spieluhr, wenn die Geschichte eine Tageszeit verlangt.
+- **Brett:** `#brett:KENNUNG` zeigt ein kleines Brett mit einem Beispiel aus
+  `inhalte/abenteuer/brettbeispiele.json` (`Brettbeispiel.tsx`).
+- **Geist:** `#erscheint` lässt eine Figur als Geist erscheinen, die nicht auf der Karte steht;
+  `#fluestern` und `#gedanke` zeigen geflüsterte Zeilen und Gedanken des Helden.
+
+## Platzhalter
+
+`{held}` steht für den Namen des Helden, `{rivale}` für Victor oder Victoria, dazu Platzhalter für
+die Pronomen des Rivalen (`regeln/rivalform.ts`, `inhalte/abenteuer/rivalformen.json`). Weil der
+Held auch eine Heldin sein kann, sprechen die Texte geschlechtsneutral über ihn
+(`regeln/heldfigur.ts`). Das prüfen `heldneutral.py` und `rivalneutral.py`.
 
 ## Porträts
 
@@ -42,8 +63,19 @@ Spielstand gespeichert wird (`Figurenstand.dialogvariablen`). Besuchszähler fr�
 gelten nicht; das prüft `python -m pipeline.abenteuer.inkbesuche`. Einige Variablen setzt die Hülle
 selbst aus Ergebnissen (`regeln/dialogvariablen.ts`).
 
+Beim Ansprechen setzt die App außerdem, wo die Figur gerade steht und wie spät es ist: `amplatz`,
+`ablauf` und `tageszeit` (`regeln/ortstreue.ts`), dazu `angesprochen`, wenn die Figur den Helden
+von sich aus angesprochen hat, und `begleiter` für Figuren, die mitgehen. So wählt ein Dialog die
+Fassung, die zu Ort und Zeit passt (`{not amplatz: -> X_unterwegs}`).
+
 ## Prüfen
 
 - `python -m pipeline.abenteuer.sprache`: Zeichen, Anrede, Namen der Spieltexte.
+- `node pipeline/abenteuer/inkuebersetzung.cjs`: alle Ink-Dateien übersetzen, Fehler mit Datei
+  und Zeile.
+- `python -m pipeline.abenteuer.brettbeispiel`: Erklärt eine Figur ein Schachkonzept, zeigt sie es
+  am Brett, und stimmt das Beispiel schachlich?
 - `node pipeline/abenteuer/gesamtsimulation.cjs --startwert 1`: jeder Knoten erreichbar, keine
-  Sackgasse.
+  Sackgasse; `rueckmeldung.cjs`: Nach jeder Partie und Runde reagiert jemand auf das Ergebnis.
+- Ob ein Dialog zur Karte passt (Ort, Haltung, Anwesenheit, Sichtbarkeit), prüft die Gruppe
+  „Dialog gegen Karte“ (eigener Codeführer).

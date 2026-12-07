@@ -6,7 +6,8 @@ ohne die beiden ineinander zu weben (das Spiel soll später auch eigenständig e
 Modul baut die Seiten im Speicher aus `docs/spiel/` und dem Code; `pipeline/wiki.py` schickt sie
 mit der Wiki-Kennung „spiel“ an denselben Worker.
 Projekt-Teil: Überblick, Story-Bibel (nur Kern der Akte und Szenentitel), Welt, Regelwerk,
-Kartenregeln, Kartenprüfung, Karteneditor, Lizenzen, Entscheidungen je Abschnitt, Fortschritt.
+Kartenregeln, Kartenprüfung, Karteneditor, Wegsperren, Botbegegnungen, Nach dem Abspann,
+Beta-Fassung, Lizenzen, Entscheidungen je Abschnitt, Fortschritt.
 Code-Teil: Begriffe, Codeführer (`docs/spiel/codefuehrer/`), Module je Ordner von
 `app/src/abenteuer/` und die Werkzeuge in `pipeline/abenteuer/`, beide aus den Dateiköpfen.
 Nie im Wiki: `docs/spiel/roman/` und andere Romantexte, Buchtexte, Buchbefunde, Zugangsdaten.
@@ -45,31 +46,102 @@ PROJEKTDATEIEN = (
     ("projekt/kartenregeln", "Kartenregeln", "KARTENREGELN.md"),
     ("projekt/kartenpruefung", "Kartenprüfung", "KARTENPRUEFUNG.md"),
     ("projekt/karteneditor", "Karteneditor (Anleitung)", "KARTENEDITOR.md"),
+    ("projekt/wegsperren", "Wegsperren (Testteam)", "32_Wegsperren.md"),
+    ("projekt/botbegegnungen", "Botbegegnungen", "33_Botbegegnungen.md"),
+    ("projekt/nach-dem-abspann", "Nach dem Abspann", "34_Nach_dem_Abspann.md"),
+    ("projekt/beta", "Beta-Fassung", "BETA_ANLEITUNG.md"),
     ("projekt/lizenzen", "Lizenzen des Spiels", "LIZENZEN.md"),
 )
 
 #: Gruppen der Pipeline-Werkzeuge: (Kennung, Titel, Muster auf den Dateinamen). Die erste passende
-#: Gruppe gilt; was keine trifft, kommt zu „Kartenbau und Bilder“.
+#: Gruppe gilt, deshalb stehen engere Gruppen vor weiteren; was keine trifft, kommt zu „Kartenbau
+#: und Zeichnen“. Die Reihenfolge hier ist auch die Reihenfolge im Wiki. Seit 7.12.2026 eigene
+#: Gruppen für die vielen neuen Prüfungen (Dialog gegen Karte, Kollision und Tiefe, Bilder aus
+#: Gemini und PixelLab), statt alles unter einer Sammelgruppe.
 WERKZEUGGRUPPEN = (
     (
         "simulation",
-        "Simulation und Lesefassung",
-        re.compile(r"^(gesamtsimulation|lesefassung|bedingung\.cjs)"),
+        "Simulation und Spielverlauf",
+        re.compile(
+            r"^(gesamtsimulation|lesefassung|bedingung\.cjs|aktstand|ambrose-danach|blickstaende|"
+            r"pfeilziel|rueckmeldung)"
+        ),
+    ),
+    (
+        "daten",
+        "Spieldaten, Bedingungen und Quests",
+        re.compile(r"^(__init__|karten\.py|bedingung\.py|questsperren|questverfehlen)"),
     ),
     ("editor", "Karteneditor", re.compile(r"^editor")),
     ("ton", "Ton und Musik", re.compile(r"^ton/")),
     (
-        "pruefungen",
-        "Prüfungen",
+        "dialog-karte",
+        "Dialog gegen Karte",
         re.compile(
-            r"^(__init__|abkuerzung|ankunftsfeld|anordnung|ausrichtung|blickrichtung|durchgang|engstelle|"
-            r"fahrzeuge|feinmasken_pruefung|figurensperre|gedeck|hoehen|inkbesuche|inkfluss|karten\.py|"
-            r"kopfkachel|raumgroesse|sprache|stadtgroesse|tischlage|tuergroesse|tuermessung|uebergae|uebergang|"
-            r"varianten|weltpuzzle|zusammenhang|belebung\.py|vorfuehrungen)"
+            r"^(ortstreue|anwesenheit|lageangabe|sichtbarkeit|auftritt|gehdauer|figurenort|sprecherort|"
+            r"ansprechz|auftragslogik|erzaehlzeit|naechsterschritt|schwenkstellen|blickpunkte|uhrstellen)"
+        ),
+    ),
+    (
+        "texte",
+        "Dialoge und Texte",
+        re.compile(
+            r"^(sprache\.py|schildsprache|inkbesuche|inkfluss|inkuebersetzung|heldneutral|rivalneutral|"
+            r"dialogzeilen|szenenbild|bildpruefung)"
+        ),
+    ),
+    (
+        "schach",
+        "Schach im Spiel",
+        re.compile(
+            r"^(kurzformate|stellungsvorrat|vorratsvergleich|maerchenfaelle|herausforderer|brettbeispiel|"
+            r"kartenlehre)"
+        ),
+    ),
+    (
+        "figuren",
+        "Figuren an ihren Plätzen",
+        re.compile(
+            r"^(tagesablauf|stationslage|verdeckung|bankblick|tunplatz|schwimmweg|laufbahn|stehplatz|"
+            r"blickrichtung|belebung\.py|vorfuehrungen)"
+        ),
+    ),
+    (
+        "bilder",
+        "Bilder und Figuren (Gemini, PixelLab)",
+        re.compile(
+            r"^(gemini|pixellab|pixelraster|portraetblatt|brettbild|figurenblatt|figurstil|figurenzustaende|"
+            r"figurzustand|bildqualitaet|kachelnaht|tierplan|proportion|statistenrolle|statistenwahl|"
+            r"belebungsbilder|schriftglyphe)"
+        ),
+    ),
+    (
+        "kollision",
+        "Kollision und Tiefe",
+        re.compile(
+            r"^(bauteil|konturkollision|katalogeinstellung|katalogfeld|objektgruppen|aufrecht|heldtiefe|"
+            r"gelaendertiefe|tiefenordnung|bodenteile|objekttiefe|objektkollision|objektmassstab|kollision|"
+            r"feinmasken|feinbericht|maske\.py|figurdeckung|figurensperre|fussstreifen|kopfkachel|"
+            r"durchlass|engstelle|deckrahmen|aufsaetze)"
+        ),
+    ),
+    (
+        "uebergaenge",
+        "Übergänge und Türen",
+        re.compile(r"^(uebergae|uebergang|durchgang|ankunftsfeld|tuer|fussmatte)"),
+    ),
+    (
+        "pruefungen",
+        "Kartenprüfungen",
+        re.compile(
+            r"^(abkuerzung|anordnung|ausrichtung|katalogausrichtung|gedeck|hoehen|raumgroesse|stadtgroesse|"
+            r"tischlage|varianten|weltpuzzle|zusammenhang|fahrzeuge|natur\.py|felsgerade|waldrand|uferart|"
+            r"treppenrand|bodenflaeche|jahreszeit|wiederholung|klippenband|untergrund|kronenhoehe|zauntor|"
+            r"moebelbefunde|grosskacheln)"
         ),
     ),
 )
-SONSTIGE_GRUPPE = ("kartenbau", "Kartenbau und Bilder")
+SONSTIGE_GRUPPE = ("kartenbau", "Kartenbau und Zeichnen")
 
 
 def _ohne_kommentarzeichen(zeilen: list[str]) -> str:
@@ -225,6 +297,12 @@ def _gruppe(name: str) -> tuple[str, str]:
     return SONSTIGE_GRUPPE
 
 
+def _rang(schluessel: str) -> int:
+    """Platz einer Gruppe im Wiki: Reihenfolge von WERKZEUGGRUPPEN, die Sammelgruppe zuletzt."""
+    reihe = [g[0] for g in WERKZEUGGRUPPEN]
+    return reihe.index(schluessel) if schluessel in reihe else len(reihe)
+
+
 def werkzeuge(wurzel: Path) -> list[Wikiseite]:
     """Die Werkzeuge in pipeline/abenteuer nach Gruppen: Zweck (erster Absatz) und Aufruf."""
     basis = wurzel / "pipeline" / "abenteuer"
@@ -245,14 +323,23 @@ def werkzeuge(wurzel: Path) -> list[Wikiseite]:
             "\n\n".join(eintraege),
             "pipeline/abenteuer/",
         )
-        for (schluessel, titel), eintraege in sorted(gruppen.items())
+        for (schluessel, titel), eintraege in sorted(gruppen.items(), key=lambda g: _rang(g[0][0]))
     ]
 
 
+def _codefuehrer_rang(datei: Path) -> tuple[int, str]:
+    """Sortierschlüssel eines Codeführers: Nummer im Dateinamen („10-bilder.md“ → 10), dann Name."""
+    nummer = re.match(r"^([0-9]+)-", datei.name)
+    return (int(nummer.group(1)) if nummer else 0, datei.name)
+
+
 def codefuehrer(wurzel: Path) -> list[Wikiseite]:
-    """Die Codeführer aus docs/spiel/codefuehrer/ (Dateiname mit Nummer für die Reihenfolge)."""
+    """Die Codeführer aus docs/spiel/codefuehrer/ (Dateiname mit Nummer für die Reihenfolge).
+
+    Sortiert nach der Zahl vor dem Bindestrich, damit „10-…“ nach „9-…“ kommt und nicht nach „1-…“.
+    """
     seiten = []
-    for datei in sorted((wurzel / "docs" / "spiel" / "codefuehrer").glob("*.md")):
+    for datei in sorted((wurzel / "docs" / "spiel" / "codefuehrer").glob("*.md"), key=_codefuehrer_rang):
         text = datei.read_text(encoding="utf-8")
         titel = next((z[2:].strip() for z in text.splitlines() if z.startswith("# ")), datei.stem)
         pfad = f"code/{kennung(re.sub(r'^[0-9]+-', '', datei.stem))}"

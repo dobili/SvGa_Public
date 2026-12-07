@@ -314,6 +314,8 @@ STELLEN: dict[str, tuple[str, ...]] = {
         # Abenteuer 6 und 7 (6.12.2026): Karte von Tamsin, Postkarte von Theo im Poststapel.
         "maple-falls-wohnzimmer:„Eli aus dem Park wohnt", "maple-falls-wohnzimmer:Eine Postkarte aus Silicon",
         "maple-falls-wohnzimmer:„Acht Kinder, ein Heizlüfter",
+        # Spieltest X3 (7.12.2026): Slick erzählt vom Absperrbock am Pavillon; der liegt auf riverton.aussen.
+        "riverton-wohnwagen:Vor dem Pavillon steht schon ein",
         "capital-arena-aussen:Dann lacht er, laut, von ganz", "cedar-creek-aussen:Unten im Archiv der",
         "crossroads-raststaette:König der Hügel, von Abe am",
         "crossroads-raststaette:Königsrennen, von Earl am",

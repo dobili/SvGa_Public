@@ -171,6 +171,8 @@ describe("Namen und Fotos (Lauf Akt 3, 7.12.2026)", () => {
   it("nennt Figuren mit Namen statt Kennung", () => {
     expect(figurName("gefolge:juno")).toMatch(/\(Begleitung\)$/);
     expect(figurName("unbekannteKennung")).toBe("unbekannteKennung");
+    expect(figurName("junoClub")).toBe(figurName("juno"));
+    expect(figurName("begleiter:ambrose")).toBe(`${figurName("ambrose")} (Begleitung)`);
   });
 
   it("zeigt lange Szenen mit mehr Fotos, höchstens FOTOS_HOECHSTENS", () => {

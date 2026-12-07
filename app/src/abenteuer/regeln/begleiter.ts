@@ -125,21 +125,46 @@ export function istGegenueber(sprecher: string | undefined, geister: ReadonlySet
   return !geister.has(sprecher) && !KEIN_GEGENUEBER.has(sprecher);
 }
 
+/** Hörweite in Feldern (größere Achse): So weit weg hört eine Figur, was laut gesagt wird. */
+export const HOERWEITE_FELDER = 6;
+
 /**
- * Ist die Zeile geflüstert („nur du hörst ihn“)? Ja, wenn ein Geist spricht und in diesem Gespräch
- * schon jemand anderes gesprochen hat, oder wenn die Zeile `#fluestern` trägt (für Einwürfe, bevor
- * das Gegenüber das erste Wort sagt). Nicht in Erinnerungen: Dort lebt er und alle hören ihn.
- * Beispiel: Juno spricht, dann Ambrose → geflüstert; Ambrose allein auf dem Dachboden → nicht.
+ * Ist außer dem Helden jemand da, der Ambrose hören würde, wenn er laut spräche? Ja mit einem
+ * Begleiter (Juno, Mama: geht mit, ist immer dabei) oder einer Figur der Karte höchstens
+ * HOERWEITE_FELDER vom Helden (größere Achse; das ist etwa der Kameraausschnitt im Hochformat).
+ * Warum (Spieltest Akt 1 aus Kindersicht, 7.12.2026, Bündel 7): Ambrose sprach laut, wenn er als
+ * Erster sprach (Blickpunkt, Gesprächsanfang), obwohl Mama oder Juno daneben standen.
+ * Eingaben: Feld des Helden, Felder der anwesenden Figuren (ohne Geister), ob Begleiter da sind.
+ * Beispiel: Held (5, 5), Mama auf (8, 9) → ja; Wirt auf (20, 5) → nein; Juno begleitet → ja.
+ */
+export function andereHoeren(
+  held: Kachelfeld,
+  figuren: readonly Kachelfeld[],
+  begleitung: boolean,
+): boolean {
+  if (begleitung) return true;
+  return figuren.some(
+    (f) => Math.max(Math.abs(f.x - held.x), Math.abs(f.y - held.y)) <= HOERWEITE_FELDER,
+  );
+}
+
+/**
+ * Ist die Zeile geflüstert („nur du hörst ihn“)? Ja, wenn ein Geist spricht und andere da sind
+ * (`andereDa`: in diesem Gespräch hat schon jemand anderes gesprochen, oder jemand ist in Hörweite,
+ * andereHoeren), oder wenn die Zeile `#fluestern` trägt. Nicht in Erinnerungen: Dort lebt er und
+ * alle hören ihn.
+ * Beispiel: Juno spricht, dann Ambrose → geflüstert; Mama steht daneben, Ambrose spricht zuerst →
+ * geflüstert; Ambrose allein auf dem Dachboden → nicht.
  */
 export function gefluestert(
   tags: Readonly<Record<string, string>> | undefined,
   geister: ReadonlySet<string>,
-  andereSprachen: boolean,
+  andereDa: boolean,
   erinnerung: boolean,
 ): boolean {
   const sprecher = tags?.sprecher;
   if (!sprecher || !geister.has(sprecher) || erinnerung) return false;
-  return andereSprachen || tags?.fluestern !== undefined;
+  return andereDa || tags?.fluestern !== undefined;
 }
 
 /** Ist die Zeile ein Gedanke des Helden (`#gedanke`)? Andere Figuren hören ihn nicht. */

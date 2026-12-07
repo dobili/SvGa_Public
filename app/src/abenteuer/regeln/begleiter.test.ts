@@ -5,6 +5,7 @@
  */
 import { describe, expect, it } from "vitest";
 import {
+  andereHoeren,
   begleiterblick,
   begleiterErscheint,
   begleiterfeld,
@@ -117,6 +118,19 @@ describe("nur der Held hört ihn", () => {
     expect(gefluestert(zeile, GEISTER, true, true)).toBe(false);
     expect(gefluestert({ sprecher: "juno" }, GEISTER, true, false)).toBe(false);
     expect(gefluestert(undefined, GEISTER, true, false)).toBe(false);
+  });
+
+  it("andere hören zu: Figur in Hörweite oder Begleiter (Bündel 7, 7.12.2026)", () => {
+    expect(andereHoeren(HELD, [{ x: 8, y: 9 }], false)).toBe(true);
+    expect(andereHoeren(HELD, [{ x: 11, y: 5 }], false)).toBe(true);
+    expect(andereHoeren(HELD, [{ x: 12, y: 5 }], false)).toBe(false);
+    expect(andereHoeren(HELD, [], true)).toBe(true);
+    expect(andereHoeren(HELD, [], false)).toBe(false);
+  });
+
+  it("geflüstert, wenn Ambrose als Erster spricht und Mama danebensteht", () => {
+    const mamaDa = andereHoeren(HELD, [{ x: 6, y: 5 }], false);
+    expect(gefluestert({ sprecher: "ambrose" }, GEISTER, mamaDa, false)).toBe(true);
   });
 
   it("Gedanke: Zeile mit #gedanke", () => {

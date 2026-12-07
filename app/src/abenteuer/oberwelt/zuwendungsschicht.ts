@@ -8,6 +8,10 @@
  * Andere Figuren im Gespräch bleiben, wie sie stehen: Sie hören zu, ohne hin und her zu drehen.
  * Geht eine Figur einen geführten Weg (fuehrungsschicht.ts, GEFUEHRT), gilt danach ihre neue
  * Richtung; sie dreht sich nicht zurück.
+ * Wer spricht, wird über alle Objektnamen seines Orts gesucht (wendeSprecherZu, kartennamenDes:
+ * „juno“ ist im Clubraum „junoClub“); ein Begleiter („gefolge:juno“) schaut den Helden an, solange
+ * er im Gespräch steht (ZUM_HELDEN, gefolgeschicht.ts). Steht der Held genau nördlich, zeigt die
+ * Figur dem Bild den Rücken: Das ist richtig gedreht und bleibt so.
  * Rolle im Gesamtbild: gerufen von useAusloeser.ts (Ansprechen) und useBuehne.ts (Sprecher,
  * Dialogende). Abhängigkeiten: Phaser, zuwendung.ts, figurbilder.ts, sitzrichtung.ts.
  */
@@ -15,7 +19,13 @@ import Phaser from "phaser";
 import { standbild } from "./figurbilder";
 import type { Fuehrungszugang } from "./fuehrungsschicht";
 import { LIEGT } from "./sitzrichtung";
-import { PLATZHALTER_BILD, zuwendung, type Figurlage } from "./zuwendung";
+import {
+  kartennamenDes,
+  PLATZHALTER_BILD,
+  zuwendung,
+  type Figurlage,
+  type Ortsfigur,
+} from "./zuwendung";
 
 /** Datenschlüssel am Sprite: Rahmen vor dem Drehen (nur solange gedreht). */
 export const GRUNDBILD = "grundbild";
@@ -25,6 +35,10 @@ export const GEFUEHRT = "gefuehrt";
 export const SITZT = "sitzt";
 /** Datenschlüssel am Sprite einer Figur: wohin sie schaut (figurenaufstellung.ts, ansprechschicht.ts). */
 export const BLICK = "blick";
+/** Datenschlüssel am Sprite eines Begleiters: Er hat gesprochen und schaut den Helden an. */
+export const ZUM_HELDEN = "zumHelden";
+/** Vorsilbe der Begleiter-Sprites (gefolgeschicht.ts). */
+const GEFOLGE = "gefolge:";
 /** Verzug, bis sich die Figuren nach dem Gespräch zurückdrehen (ms). */
 const ZURUECK_MS = 1000;
 
@@ -81,12 +95,32 @@ export function wendeZu(z: Fuehrungszugang, name: string): void {
   meldeFuerTests(z, `${name}=${blick}`);
 }
 
+/**
+ * Dreht, wer spricht (`#sprecher`), zum Helden: die Figur der Karte unter einem ihrer Objektnamen
+ * (kartennamenDes; die erste sichtbare), sonst den Begleiter gleichen Namens.
+ * Eingaben: Zugang, Sprecher, Ort aus orte.json (fehlt er: nur der Sprechername).
+ * Beispiel: „juno“ spricht im Clubraum → „junoClub“ dreht sich; Juno begleitet → sie schaut her.
+ */
+export function wendeSprecherZu(
+  z: Fuehrungszugang,
+  sprecher: string,
+  ort?: { readonly kennung: string; readonly figuren: readonly Ortsfigur[] },
+): void {
+  const name = kartennamenDes(sprecher, ort).find((n) => figurNamens(z, n)?.visible === true);
+  if (name) return wendeZu(z, name);
+  const begleiter = z.szene.children.getByName(`${GEFOLGE}${sprecher}`);
+  if (begleiter instanceof Phaser.GameObjects.Sprite) begleiter.setData(ZUM_HELDEN, true);
+}
+
 /** Nach dem Gespräch: alle gedrehten Figuren nach ZURUECK_MS wieder in ihre alte Richtung. */
 export function wendeZurueck(z: Fuehrungszugang): void {
   rueckwege.get(z.szene)?.remove(false);
   const weg = z.szene.time.delayedCall(ZURUECK_MS, () => {
     rueckwege.delete(z.szene);
     for (const kind of z.szene.children.list) {
+      // Begleiter schauen wieder in ihre Laufrichtung (gefolgeschicht.ts).
+      if (kind instanceof Phaser.GameObjects.Sprite && kind.name.startsWith(GEFOLGE))
+        kind.setData(ZUM_HELDEN, undefined);
       if (!(kind instanceof Phaser.Physics.Arcade.Sprite)) continue;
       const grund: unknown = kind.getData(GRUNDBILD);
       if (grund === undefined) continue;

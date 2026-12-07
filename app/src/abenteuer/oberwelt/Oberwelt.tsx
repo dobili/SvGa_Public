@@ -48,6 +48,7 @@ import { useAusloeser } from "./useAusloeser";
 import { useAnsprechen } from "./useAnsprechen";
 import { useBlickpunkte } from "./useBlickpunkte";
 import { useBuehne } from "./useBuehne";
+import { andereHoerenIn } from "./hoerweite";
 import { useDialogende } from "./useDialogende";
 import { begegnungVon, LUPE, usePartiestart } from "./usePartiestart";
 import { nachErgebnis, useOffeneRueckmeldung } from "./nachergebnis";
@@ -149,11 +150,9 @@ export function Oberwelt() {
   const ungestoert = weltFrei && !warten.offen && hinweis.aktiv === null;
   useBlickpunkte(k, ungestoert, treffer !== null, oeffneDialog);
   useAnsprechen(k, ungestoert, ausl); // Hauptfiguren sprechen an (useAnsprechen.ts)
-
   const { bleibt, ...kreuz } = useJoysticksteuerung(spiel, hinweis, welt !== null);
 
   if (!stand) return <p className="fehlertext">{tSpiel("oberwelt.keinSpielstand")}</p>;
-
   // Der Laden zur Kennung aus den Spieldaten; unbekannt → undefined (kein Fenster).
   const aktuellerLaden = offenerLaden
     ? welt?.daten.laeden.find((l) => l.kennung === offenerLaden)
@@ -227,6 +226,7 @@ export function Oberwelt() {
           }}
           beiZeile={buehne.zeile}
           buehneWartet={buehne.laeuft}
+          andereHoeren={() => andereHoerenIn(k)}
         />
       )}
       {deckwahl && welt && (

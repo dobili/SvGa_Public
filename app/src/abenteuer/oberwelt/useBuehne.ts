@@ -18,8 +18,9 @@
  * begleiterschicht.ts, schwenkschicht.ts, regeln/begleiter.ts.
  */
 import { useRef, useState } from "react";
+import { durchblickDer } from "./durchblickschicht";
 import { fuehre, stehAuf, stelle } from "./fuehrungsschicht";
-import { wendeZu, wendeZurueck } from "./zuwendungsschicht";
+import { wendeSprecherZu, wendeZurueck } from "./zuwendungsschicht";
 import { stellauftrag, wegauftraege } from "./gefuehrterweg";
 import { buehnenanweisung } from "./buehne";
 import { blendeFigur } from "./figurblende";
@@ -190,7 +191,9 @@ export function useBuehne(k: Oberweltkern): Buehne {
       if (tags.erscheint && tags.sprecher) szene.erscheine(tags.sprecher);
       // Wer spricht und auf der Karte steht, schaut den Helden an (zuwendungsschicht.ts).
       const zugang = szene.fuehrungszugang();
-      if (zugang && tags.sprecher) wendeZu(zugang, tags.sprecher);
+      if (zugang && tags.sprecher) wendeSprecherZu(zugang, tags.sprecher, k.weltRef.current?.ort);
+      // Wer spricht, verschwindet nicht unter einer Krone (durchblickschicht.ts, Spieltest P6).
+      if (tags.sprecher) durchblickDer(szene)?.beteilige(tags.sprecher);
       schwenkeZurZeile(() => szeneAus(k.spiel)?.fuehrungszugang() ?? null, tags);
       gehe(tags);
       begleite(tags);
@@ -204,6 +207,7 @@ export function useBuehne(k: Oberweltkern): Buehne {
       if (zugang) schwenkeZurueck(zugang, ruhig());
       setzeFahrt(false);
       if (szene) verabschiedeBegleiter(szene);
+      if (szene) durchblickDer(szene)?.entlasse();
       erinnerung.current = false;
       if (teilchenGeaendert.current && szene) zeigeKartenteilchen(szene);
       teilchenGeaendert.current = false;

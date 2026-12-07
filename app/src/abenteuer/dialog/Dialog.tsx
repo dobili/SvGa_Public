@@ -76,6 +76,7 @@ export function Dialog({
   beiEnde,
   beiZeile,
   buehneWartet = false,
+  andereHoeren,
 }: {
   readonly json: string;
   readonly knoten: string;
@@ -92,6 +93,12 @@ export function Dialog({
   readonly beiZeile?: (tags: Readonly<Record<string, string>>) => void;
   /** Ein geführter Weg läuft (`#gehe`, oberwelt/useBuehne.ts): „Weiter“ und Wahlen warten. */
   readonly buehneWartet?: boolean;
+  /**
+   * Hört außer dem Helden jemand zu (Figur in Hörweite, Begleiter; oberwelt/hoerweite.ts)? Dann
+   * flüstert der Geist auch als Erster (Bündel 7, 7.12.2026). Ohne Angabe (Partiemomente) nur nach
+   * einer anderen Figur im Gespräch.
+   */
+  readonly andereHoeren?: () => boolean;
 }) {
   // Die Geschichte lebt, solange der Dialog offen ist; die Oberwelt baut den Dialog je Knoten neu
   // auf (key), deshalb genügt das einmalige Anlegen hier.
@@ -191,7 +198,8 @@ export function Dialog({
   const zeile = letzteZeile?.art === "zeile" ? letzteZeile.zeile : null;
   const sprecher = zeile?.tags.sprecher ?? ERZAEHLER;
   const andereSprachen = gesprochen.some((name) => istGegenueber(name, geister));
-  const fluestert = gefluestert(zeile?.tags, geister, andereSprachen, erinnerung);
+  const andereDa = andereSprachen || (andereHoeren?.() ?? false);
+  const fluestert = gefluestert(zeile?.tags, geister, andereDa, erinnerung);
   const gedanke = istGedanke(zeile?.tags);
   const gedanken = schritt.art === "wahl" ? geschichte.gedankenwahlen() : null;
   const bild = zeile ? bildpfad(zeile.tags) : null;

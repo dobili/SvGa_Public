@@ -14,25 +14,31 @@
  * andere (gefolgebahn.ts); ihre Zeichentiefe folgt der Regel des Helden (stehtiefe.ts).
  * Vorlauf (7.12.2026, Spieltest P7): Steht ein Begleiter auf dem geführten Weg des Helden vor ihm,
  * geht er voraus und tritt am Ende zur Seite (vorlauf.ts).
+ * Nie auf einem fremden Feld (Spieltest Akt 1, 7.12.2026, Bündel 1): Held, Figuren der Karte,
+ * reservierte Zielfelder geführter Wege und andere Begleiter gelten als besetzt (besetzteFelder);
+ * ist das Spurfeld besetzt oder das Feld des Helden, tritt der Begleiter neben ihn (gefolgeplatz.ts).
  * Für die Oberflächentests steht die Lage am Attribut `data-gefolge` der Spielfläche
  * („juno@6,5“, mehrere mit Semikolon); im Spiel ohne Wirkung.
  * Abhängigkeiten: Phaser, figurbilder.ts, gefolgebahn.ts, standlage.ts, stehtiefe.ts,
- * regeln/begleiter.ts, regeln/gefolge.ts.
+ * wegregister.ts, regeln/begleiter.ts, regeln/gefolge.ts, regeln/gefolgeplatz.ts.
  */
 import Phaser from "phaser";
-import { begleiterfeld, type Blick, type Kachelfeld } from "../regeln/begleiter";
+import type { Blick, Kachelfeld } from "../regeln/begleiter";
 import { FOLGEABSTAND, Spur } from "../regeln/gefolge";
+import { folgeziel, freiesFeldBeim } from "../regeln/gefolgeplatz";
 import { blickZu, istSchraege, type Achtrichtung } from "./achtrichtung";
 import { sektorZu, winkelVon } from "./joystick";
 import { erzeugeLaufanimationen, fussUrsprungY, laufname, standbild } from "./figurbilder";
 import { PLATZHALTER_BILD } from "./zuwendung";
+import { ZUM_HELDEN } from "./zuwendungsschicht";
+import { blickZu as blickAuf } from "./gefuehrterweg";
 import { fusskachel } from "./heldkoerper";
 import { folgefeld } from "./gefolgebahn";
 import type { Fuehrungszugang } from "./fuehrungsschicht";
 import { tiefeIn } from "./stehtiefe";
 import { punktAuf, type Begehbar } from "./standlage";
 import { vorlaufziel } from "./vorlauf";
-import { vorlaufVon } from "./wegregister";
+import { gehtGerade, reservierteFelder, vorlaufVon } from "./wegregister";
 
 /** Ein Punkt in Kartenpixeln. */
 type Punkt = { readonly x: number; readonly y: number };
@@ -74,7 +80,29 @@ function standVon(z: Gefolgezugang): Begehbar {
   return z.weg ?? z.frei;
 }
 
-/** Ein Begleiter auf ein Feld neben dem Helden (oder auf das Feld des Helden, wenn keins frei ist). */
+/**
+ * Felder, die ein Begleiter nicht betritt: das des Helden, die der sichtbaren Figuren der Karte
+ * (wer gerade einen geführten Weg geht, zählt mit seinem reservierten Zielfeld, wegregister.ts) und
+ * die Zielfelder laufender Wege, auch eines geführten Wegs des Helden.
+ * Warum: Juno stand auf dem Feld von Mrs. Okafor und auf dem des Helden (Bündel 1, 7.12.2026).
+ */
+function besetzteFelder(z: Gefolgezugang): Set<string> {
+  const held = fusskachel(z.held, z.kachel);
+  const besetzt = new Set([`${held.x},${held.y}`]);
+  for (const f of reservierteFelder(z.szene, z.held)) besetzt.add(`${f.x},${f.y}`);
+  for (const kind of z.szene.children.list) {
+    if (!(kind instanceof Phaser.Physics.Arcade.Sprite) || kind === z.held) continue;
+    if (!kind.name || !kind.visible || kind.alpha <= 0 || gehtGerade(z.szene, kind)) continue;
+    const f = fusskachel(kind, z.kachel);
+    besetzt.add(`${f.x},${f.y}`);
+  }
+  return besetzt;
+}
+
+/**
+ * Ein Begleiter auf ein freies Feld neben dem Helden (gefolgeplatz.ts); ist ringsum nichts frei,
+ * das Feld des Helden.
+ */
 function stelleNeben(
   z: Gefolgezugang,
   blick: Blick,
@@ -90,7 +118,7 @@ function stelleNeben(
   const frei = (x: number, y: number) => stand(x, y) && !besetzt.has(`${x},${y}`);
   // Stand er bis eben an seinem Platz auf dieser Karte, geht er von dort los (nie zwei zugleich).
   const neben =
-    start && frei(start.x, start.y) ? start : (begleiterfeld(held, blick, frei) ?? held);
+    start && frei(start.x, start.y) ? start : (freiesFeldBeim(held, blick, frei, stand) ?? held);
   // Auf einem Steg gleich auf der anderen Bahn (gefolgebahn.ts), sonst ginge sie erst hinüber und
   // stünde danach mit dem Rücken zum Bild.
   const feld = folgefeld(neben, held, stand, z.frei, (x, y) => besetzt.has(`${x},${y}`));
@@ -175,9 +203,14 @@ function bildrichtung(g: Glied): Achtrichtung {
   return g.blick;
 }
 
-/** Bild eines Glieds: Laufanimation in Bewegung, sonst Standbild seines Blicks. */
+/**
+ * Bild eines Glieds: Laufanimation in Bewegung, sonst Standbild seines Blicks. Hat es im Gespräch
+ * gesprochen (ZUM_HELDEN, zuwendungsschicht.ts), schaut es stehend den Helden an (Bündel 8).
+ */
 function zeige(g: Glied, geht: boolean, z: Gefolgezugang): void {
   const schluessel = `figur:${g.name}`;
+  if (!geht && g.sprite.getData(ZUM_HELDEN) === true)
+    g.blick = blickAuf(g.sprite, z.held) ?? g.blick;
   if (!g.eigen) g.sprite.setFrame(PLATZHALTER_BILD[g.blick]);
   else if (geht) g.sprite.anims.play(laufname(schluessel, bildrichtung(g)), true);
   else {
@@ -190,19 +223,29 @@ function zeige(g: Glied, geht: boolean, z: Gefolgezugang): void {
 
 /**
  * Die Felder der Glieder in diesem Bild: ihr Platz auf der Spur, auf einem Steg mit zwei Bahnen
- * die andere Bahn (gefolgebahn.ts). Jedes Glied schaut auf das Feld davor auf der Spur.
+ * die andere Bahn (gefolgebahn.ts). Jedes Glied schaut auf das Feld davor auf der Spur. Ist das
+ * Feld besetzt (Held, Figur, anderes Glied, reserviertes Ziel) oder das des Helden, bleibt das Glied
+ * neben dem Helden oder tritt dorthin (folgeziel, gefolgeplatz.ts).
  */
-function folgefelder(z: Gefolgezugang, spur: Spur, anzahl: number): Kachelfeld[] {
-  const belegt = new Set<string>();
-  const felder: Kachelfeld[] = [];
-  for (let i = 0; i < anzahl; i++) {
-    const ziel = spur.ziel(FOLGEABSTAND + i);
+function folgefelder(
+  z: Gefolgezugang,
+  spur: Spur,
+  glieder: readonly Glied[],
+  blick: Blick,
+): Kachelfeld[] {
+  const belegt = besetzteFelder(z);
+  const stand = standVon(z);
+  const held = fusskachel(z.held, z.kachel);
+  const besetzt = (x: number, y: number) => belegt.has(`${x},${y}`);
+  const frei = (x: number, y: number) => stand(x, y) && !besetzt(x, y);
+  return glieder.map((g, i) => {
     const vorne = spur.ziel(FOLGEABSTAND + i - 1);
-    const feld = folgefeld(ziel, vorne, standVon(z), z.frei, (x, y) => belegt.has(`${x},${y}`));
+    const ziel = folgefeld(spur.ziel(FOLGEABSTAND + i), vorne, stand, z.frei, besetzt);
+    const aktuell = fusskachel(g.sprite, z.kachel);
+    const feld = folgeziel({ ziel, held, blick, aktuell }, frei, stand);
     belegt.add(`${feld.x},${feld.y}`);
-    felder.push(feld);
-  }
-  return felder;
+    return feld;
+  });
 }
 
 /**
@@ -225,7 +268,7 @@ export function richteGefolgeEin(
   const namen = daten.begleiter ?? [];
   const start = daten.begleiterStart ?? {};
   if (!z) return;
-  const besetzt = new Set<string>();
+  const besetzt = besetzteFelder(z);
   const glieder = namen.flatMap((n) => stelleNeben(z, blick(), n, besetzt, start[n]) ?? []);
   if (!glieder.length) return;
   const spur = new Spur(
@@ -235,7 +278,7 @@ export function richteGefolgeEin(
   const laenge = FOLGEABSTAND + glieder.length;
   z.szene.events.on(Phaser.Scenes.Events.UPDATE, (_zeit: number, delta: number) => {
     spur.merke(fusskachel(z.held, z.kachel), laenge, z.frei); // schräg, wo frei (regeln/gefolge.ts)
-    const felder = folgefelder(z, spur, glieder.length);
+    const felder = folgefelder(z, spur, glieder, blick());
     const vorlauf = vorlaufVon(z.szene); // geführter Weg des Helden (vorlauf.ts)
     glieder.forEach((g, i) => {
       const voraus = vorlauf ? vorlaufziel(g.sprite, z.held, vorlauf) : null;

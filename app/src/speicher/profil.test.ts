@@ -1,7 +1,14 @@
 /** Tests des Spielerprofils: Lesen aus Rohdaten, Grenzen, Adresse des Bildes. */
 import { describe, expect, it } from "vitest";
 import { wandleUm } from "./format";
-import { bildadresse, LEERES_PROFIL, MAX_PROFILNAME, profilAus } from "./profil";
+import {
+  bildadresse,
+  EIGENES_BILD_HOECHSTENS,
+  istEigenesBild,
+  LEERES_PROFIL,
+  MAX_PROFILNAME,
+  profilAus,
+} from "./profil";
 
 const JETZT = new Date("2026-10-25T12:00:00Z");
 
@@ -13,9 +20,18 @@ describe("profilAus", () => {
   });
 
   it("frühere Porträts: aus der Liste gehen auf die Sammlung über, gebaute fallen weg", () => {
-    expect(profilAus({ bild: { art: "wahl", kennung: "wahl-07" } }).bild?.kennung).toBe("bild-025");
-    expect(profilAus({ bild: { art: "wahl", kennung: "wahl-04" } }).bild?.kennung).toBe("bild-013");
-    expect(profilAus({ bild: { art: "wahl", kennung: "wahl-30" } }).bild?.kennung).toBe("bild-111");
+    expect(profilAus({ bild: { art: "wahl", kennung: "wahl-07" } }).bild).toEqual({
+      art: "wahl",
+      kennung: "bild-025",
+    });
+    expect(profilAus({ bild: { art: "wahl", kennung: "wahl-04" } }).bild).toEqual({
+      art: "wahl",
+      kennung: "bild-013",
+    });
+    expect(profilAus({ bild: { art: "wahl", kennung: "wahl-30" } }).bild).toEqual({
+      art: "wahl",
+      kennung: "bild-111",
+    });
     const svg = '<svg xmlns="http://www.w3.org/2000/svg"></svg>';
     expect(profilAus({ bild: { art: "bau", merkmale: { haar: "long" }, svg } }).bild).toBeNull();
   });
@@ -53,5 +69,23 @@ describe("bildadresse", () => {
     expect(bildadresse({ art: "wahl", kennung: "ella" }, "/app/")).toBe(
       "/app/gegner/bots/ella.png",
     );
+  });
+});
+
+describe("eigenes Bild (7.12.2026)", () => {
+  const JPEG = "data:image/jpeg;base64,/9j/4AAQSkZJRg==";
+
+  it("liest ein eigenes Bild und gibt seine Daten-URL als Adresse", () => {
+    const p = profilAus({ name: "Dana", bild: { art: "eigen", daten: JPEG } });
+    expect(p.bild).toEqual({ art: "eigen", daten: JPEG });
+    expect(p.bild && bildadresse(p.bild, "/app/")).toBe(JPEG);
+  });
+
+  it("verwirft fremde Adressen, Skripte und zu große Bilder", () => {
+    expect(istEigenesBild("https://example.com/bild.jpg")).toBe(false);
+    expect(istEigenesBild("data:image/svg+xml;base64,PHN2Zz4=")).toBe(false);
+    expect(istEigenesBild("data:text/html;base64,PGI+")).toBe(false);
+    const zuGross = "data:image/jpeg;base64," + "A".repeat(EIGENES_BILD_HOECHSTENS);
+    expect(profilAus({ bild: { art: "eigen", daten: zuGross } }).bild).toBeNull();
   });
 });

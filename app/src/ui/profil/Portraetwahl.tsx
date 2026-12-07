@@ -7,6 +7,8 @@
  * Aufrufer das Ergebnis für Vorschau und Speichern kennt. Je Gruppe nur 24 Bilder, damit die
  * Seite auf dem Handy kurz bleibt und nur die Bilder der offenen Gruppe laden.
  * Seit 6.12.2026 nachmittags dazu die Gruppe „Besiegte Bots“ (Botbildgitter.tsx, Belohnung).
+ * Seit 7.12.2026 im Profil des Lesers (`mitEigenem`) die dritte Art „Eigenes Bild“
+ * (EigenesBildWahl.tsx); eigene Bots bleiben bei der Sammlung.
  * Abhängigkeiten: portraetwahlZustand.ts, Auswahl, Botbildgitter, engine/portraetwahl.ts,
  * gegnerportraet.ts, i18n.
  */
@@ -15,10 +17,19 @@ import { t, type Textschluessel } from "../../i18n/sprache";
 import { Auswahl } from "../komponenten/bausteine/Auswahl";
 import { portraet } from "../komponenten/gegner/gegnerportraet";
 import { Botbildgitter } from "./Botbildgitter";
-import { BOTGRUPPE, type Bildgruppe, type Portraetwahlzustand } from "./portraetwahlZustand";
+import { EigenesBildWahl } from "./EigenesBildWahl";
+import {
+  BOTGRUPPE,
+  type Bildart,
+  type Bildgruppe,
+  type Portraetwahlzustand,
+} from "./portraetwahlZustand";
 
 /** Die Gruppen der Auswahl: fünf Altersgruppen, dann die Bot-Porträts als Belohnung. */
 const GRUPPEN: readonly Bildgruppe[] = [...ALTERSGRUPPEN, BOTGRUPPE];
+/** Die Arten im Profil des Lesers und bei eigenen Bots (dort ohne eigenes Bild). */
+const ARTEN_MIT_EIGENEM: readonly Bildart[] = ["wahl", "eigen", "keins"];
+const ARTEN: readonly Bildart[] = ["wahl", "keins"];
 
 /**
  * Die Bildbeschreibung eines Porträts (i18n „portraet.bild-001“ …; dass es sie zu jedem gibt,
@@ -51,15 +62,24 @@ function Portraetgitter({ titel, zustand }: { titel: string; zustand: Portraetwa
 }
 
 /**
- * Art, Altersgruppe und Gitter. `titel`: Name der Gruppe („Dein Porträt“, „Porträt“).
+ * Art, Altersgruppe und Gitter. `titel`: Name der Gruppe („Dein Porträt“, „Porträt“);
+ * `mitEigenem`: dazu „Eigenes Bild“ (nur im Profil des Lesers).
  * Beispiel: „Auswählen“, Gruppe „Ältere“ → 24 Porträts älterer Menschen; ein Tipp wählt eines.
  */
-export function Portraetwahl({ zustand, titel }: { zustand: Portraetwahlzustand; titel: string }) {
+export function Portraetwahl({
+  zustand,
+  titel,
+  mitEigenem = false,
+}: {
+  zustand: Portraetwahlzustand;
+  titel: string;
+  mitEigenem?: boolean;
+}) {
   return (
     <div className="portraetwahl-teil" data-testid="portraetwahl">
       <Auswahl
         name={titel}
-        werte={["wahl", "keins"] as const}
+        werte={mitEigenem ? ARTEN_MIT_EIGENEM : ARTEN}
         gewaehlt={zustand.art}
         text={(a) => t(`profil.bildart.${a}`)}
         beiWahl={zustand.setzeArt}
@@ -80,6 +100,7 @@ export function Portraetwahl({ zustand, titel }: { zustand: Portraetwahlzustand;
           )}
         </div>
       )}
+      {zustand.art === "eigen" && <EigenesBildWahl zustand={zustand} />}
     </div>
   );
 }

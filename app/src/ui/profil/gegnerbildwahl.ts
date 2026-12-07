@@ -21,5 +21,6 @@ export function bildVon(g: EigenerGegner): Profilbild | null {
 export function mitBild(g: EigenerGegner, bild: Profilbild | null): EigenerGegner {
   const ohne: EigenerGegner = { ...g };
   delete (ohne as { portraet?: unknown }).portraet;
-  return bild ? { ...ohne, portraet: bild.kennung } : ohne;
+  // Eigene Bilder gibt es nur fürs Profil des Lesers; ein Bot behält dann kein Porträt.
+  return bild?.art === "wahl" ? { ...ohne, portraet: bild.kennung } : ohne;
 }

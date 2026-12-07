@@ -53,3 +53,69 @@ button.portraetkachel {
 button.portraetkachel[aria-checked="true"] {
   border-color: var(--gold);
 }
+
+/* Eigenes Bild (7.12.2026): Foto füllt den Kreis, weich verkleinert. */
+.spielerbild-foto {
+  object-fit: cover;
+}
+
+.eigenesbild {
+  display: grid;
+  justify-items: start;
+  gap: var(--raster);
+  padding: var(--raster);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  background: var(--flaeche);
+}
+
+.eigenesbild-vorschau {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.eigenesbild-fehler {
+  color: var(--fehler, inherit);
+}
+
+/* Zuschneider: Foto im Quadrat mit denselben runden Ecken wie die Porträts der App; was im
+   Fenster steht, kommt ins Profil. */
+.zuschneider {
+  display: grid;
+  justify-items: start;
+  gap: var(--raster);
+}
+
+.zuschneider-fenster {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  touch-action: none;
+}
+
+.zuschneider-bild {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+.zuschneider-bild:active {
+  cursor: grabbing;
+}
+
+.zuschneider-rahmen {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgb(255 255 255 / 85%);
+  border-radius: var(--radius);
+  pointer-events: none;
+}
+
+.zuschneider-zoom {
+  display: grid;
+  gap: calc(var(--raster) / 2);
+  width: 240px;
+  max-width: 100%;
+}

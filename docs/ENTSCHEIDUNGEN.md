@@ -9549,3 +9549,40 @@ wirklich gegeneinander. Ohne gespielte Partie stehen alle auf Platz 1 (geteilt).
   Kartentests). Ersetzt auch den handgezeichneten Graureiher in Cedar Creek.
 - Westen-Kinder: zwei Bilder je Farbe im Wechsel (Statistenregeln lebendschach-weiss/-schwarz).
 
+
+## Eigenes Profilbild mit Zuschneider (7.12.2026, Wunsch des Autors)
+
+**Was:** Im Profil (Profil › „Name und Porträt“) gibt es neben „Auswählen“ und „Kein Bild“ die Art
+„Eigenes Bild“. „Bild wählen“ öffnet die Dateiauswahl des Geräts (am Handy Fotos oder Kamera). Das
+Foto erscheint in einem quadratischen Fenster mit den runden Ecken der Porträts: mit dem Finger
+(oder der Maus, am Rechner auch mit den Pfeiltasten) verschieben, mit dem Regler „Größe“ bis zum
+Vierfachen vergrößern. Die Vorschau oben im Editor zeigt das Ergebnis kurz nach jeder Änderung im
+echten Porträtrahmen des Lesers (Rahmen, Schmuck, Anstecker). Erst „Speichern“ übernimmt es.
+
+**Wie groß, wie gespeichert:**
+- Angenommen werden Bilddateien bis 25 MB (Handyfotos haben 3 bis 10 MB); was der Browser nicht
+  öffnen kann (etwa HEIC in Chrome), ergibt einen Hinweis.
+- Ins Profil kommt nur der Ausschnitt, auf dem Gerät auf 256 × 256 Bildpunkte verkleinert, als
+  JPEG (Güte 0,86; Safari kann kein WebP schreiben): meist 15 bis 30 KB. Das reicht für den
+  Profilkopf auf Retina-Bildschirmen.
+- Gespeichert als Daten-URL direkt im Profil der Nutzerdaten (`profil.bild = { art: "eigen",
+  daten }`), also in IndexedDB wie alles andere und automatisch in der Sicherungsdatei. Kein
+  neues Speicherformat: Ältere Stände kennen die Art nicht und lesen „kein Bild“.
+- Beim Lesen gelten nur `data:image/jpeg|png|webp;base64,…` bis 200 000 Zeichen; fremde Adressen,
+  SVG oder Übergroßes fallen weg (eine Sicherungsdatei von außen kann so nichts nachladen).
+- Das Bild verlässt das Gerät nie; der Hinweis unter dem Knopf sagt das.
+
+**Warum so:** Ohne Server und Konto gibt es keinen anderen Ort als den Speicher des Geräts; ein
+kleines JPEG hält Speicher und Sicherungsdatei klein. Der Zuschneider statt eines festen Ausschnitts
+der Mitte folgt dem Nachtrag des Autors (Bild mit Vorschau zuschneiden, skalieren und im Rahmen
+platzieren). Hochformat beginnt etwas tiefer, weil Gesichter meist im oberen Drittel stehen.
+
+**Grenzen:** Eigene Bilder nur fürs eigene Profil, nicht für eigene Bots (dort bleibt die
+Sammlung). Zum erneuten Zuschneiden wählt man das Foto noch einmal (gespeichert wird nur der
+kleine Ausschnitt). Kein Zoomen mit zwei Fingern, dafür der Regler.
+
+**Dateien:** `app/src/speicher/profil.ts` (Typ `EigenesBild`, Prüfung `istEigenesBild`),
+`app/src/ui/profil/zuschnitt.ts` (Rechnung), `eigenesBild.ts` (Laden, Ausschneiden),
+`Zuschneider.tsx`, `EigenesBildWahl.tsx`, `Portraetwahl.tsx` (`mitEigenem`), Stil in
+`ui/stil/profil.css`; Tests `profil.test.ts`, `zuschnitt.test.ts`,
+`tests/e2e/profilbild-eigen.spec.ts`.

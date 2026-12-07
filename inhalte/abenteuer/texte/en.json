@@ -686,7 +686,7 @@
   "spruch.ablenkung.8": "Did someone just call your name?",
   "karte.fingerzeig.erklaerung": "I'll show you the piece that wants to work now. You'll find the move yourself. Without the card, ask: which of my pieces is worst placed, and which can do the most? Lasts three of your moves. Tap the card to hide or show the square.",
   "karte.gefahrenradar.erklaerung": "I'll show you which of your pieces are attacked and not defended enough. Without the card, ask before every move: what's hanging on my side? Lasts five of your moves. Tap the card to hide or show the markings.",
-  "karte.gefahrenradar.gefahr": "Outlined in red: your opponent can capture these pieces now and come out ahead.",
+  "karte.gefahrenradar.gefahr": "Red with “!”: your opponent can capture these pieces now and come out ahead.",
   "karte.gefahrenradar.keine": "None of your pieces is in danger right now.",
   "karte.zweiteChance.erklaerung": "You may take back one move. Afterward, ask yourself honestly: why was the first move bad, and what should I have checked before?",
   "karte.fluestern.erklaerung": "I'll whisper three good moves to you; the choice is yours. Without the card, find two or three candidates yourself before you move.",

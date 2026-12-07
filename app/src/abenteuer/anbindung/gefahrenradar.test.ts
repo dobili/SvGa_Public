@@ -14,12 +14,12 @@ describe("Gefahrenradar", () => {
     expect(radar.text).toBe("Gerade ist keine deiner Figuren in Gefahr.");
   });
 
-  it("markiert eine angegriffene, ungedeckte Figur rot und ohne Beschriftung", () => {
+  it("markiert eine angegriffene, ungedeckte Figur rot mit Ausrufezeichen", () => {
     // Schwarzer Läufer b4 greift den ungedeckten Springer c3 an (Weiß am Zug, Kapitel 1).
     const fen = "4k3/8/8/8/1b6/2N5/8/4K3 w - - 0 1";
     const radar = gefahrenradar(fen, "white");
-    expect(radar.markierungen).toEqual([{ typ: "feld", farbe: "rot", feld: "c3" }]);
-    expect(radar.text).toContain("Rot umrandet");
+    expect(radar.markierungen).toEqual([{ typ: "feld", farbe: "rot", feld: "c3", text: "!" }]);
+    expect(radar.text).toContain("Rot mit „!“");
   });
 
   it("lässt eine angegriffene, aber ausreichend gedeckte Figur weg", () => {
@@ -40,6 +40,6 @@ describe("Gefahrenradar", () => {
     // Schwarzer Turm e8 gibt Schach, schwarzer Läufer b4 greift den ungedeckten Springer c3 an.
     const fen = "4r1k1/8/8/8/1b6/2N5/8/4K3 w - - 0 1";
     const radar = gefahrenradar(fen, "white");
-    expect(radar.markierungen).toEqual([{ typ: "feld", farbe: "rot", feld: "c3" }]);
+    expect(radar.markierungen).toEqual([{ typ: "feld", farbe: "rot", feld: "c3", text: "!" }]);
   });
 });

@@ -6,7 +6,7 @@
  * Ein ungedeckter Turm auf h1, den nichts angriff, stand so rot umrandet da, und „W1“ erklärte
  * nichts. Ein Radar für Gefahren zeigt jetzt nur, was der Gegner sofort mit Gewinn schlagen
  * könnte: angegriffen und nicht ausreichend gedeckt, gezählt wie im Buch (Abtauschbilanz), dazu
- * bis 7.12.2026 ein drohendes Matt. Die Markierung trägt keine Kennung; eine Zeile beim Ausspielen
+ * bis 7.12.2026 ein drohendes Matt. Die Markierung trägt seit 7.12.2026 ein „!“ (Farbsehschwäche); eine Zeile beim Ausspielen
  * sagt, was Rot bedeutet. Seit dem 7.12.2026 wirkt die Karte 5 eigene Züge (regeln/kartendauer.ts).
  * Regel: Kapitel 1, „Werte von Angreifer und Verteidiger zählen“ (schach/drohungen.ts, schlaege:
  * Abtauschbilanz jedes Schlages, billigste Figur zuerst).
@@ -26,7 +26,7 @@ export interface Radarbild {
 }
 
 /**
- * Die eigenen Figuren in Gefahr, als rote Felder ohne Beschriftung, und die Zeile dazu.
+ * Die eigenen Figuren in Gefahr, als rote Felder mit „!“, und die Zeile dazu.
  * Eingaben: FEN der Partie, eigene Farbe. Beispiel: weißer Turm h1 ungedeckt, aber von nichts
  * angegriffen → keine Markierung, „Gerade ist keine deiner Figuren in Gefahr.“; schwarzer Läufer
  * greift den ungedeckten Springer c3 an → c3 rot.
@@ -51,7 +51,14 @@ export function gefahrenradar(fen: string, eigene: Color): Radarbild {
   return { markierungen, text: tSpiel(`karte.gefahrenradar.${schluessel}`) };
 }
 
-/** Ein rotes Feld ohne Beschriftung. */
+/**
+ * Zeichen in der Feldecke: Rot allein erkennt nicht jeder (Spieltest P4, 7.12.2026: bei
+ * Rot-Schwäche kaum vom dunklen Feld zu unterscheiden). Das Ausrufezeichen erklärt sich selbst,
+ * anders als die frühere Kennung „W1“.
+ */
+const GEFAHRZEICHEN = "!";
+
+/** Ein rotes Feld mit Ausrufezeichen. */
 function rot(feld: string): Markierung {
-  return { typ: "feld", farbe: "rot", feld };
+  return { typ: "feld", farbe: "rot", feld, text: GEFAHRZEICHEN };
 }

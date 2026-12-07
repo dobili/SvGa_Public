@@ -11,7 +11,7 @@
  * Abhängigkeiten: lage.ts, protokolltypen.ts, regeln/spieluhr.ts.
  * Beispiel: protokoll.zeile(seite, lage) nach dem Lesen einer Zeile → fotos/00012.jpg + Eintrag.
  */
-import { appendFileSync, mkdirSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Page } from "@playwright/test";
 import { phase, stundeJetzt } from "../../src/abenteuer/regeln/spieluhr";
@@ -50,6 +50,26 @@ export class Protokollant {
 
   constructor(readonly ordner: string) {
     mkdirSync(join(ordner, "fotos"), { recursive: true });
+    this.setzeFort();
+  }
+
+  /**
+   * Warum: Ein Neustart des Laufs (er setzt fort) begann sonst wieder bei Zeile 1 und überschrieb die
+   * Fotos 00001.jpg … des ersten Laufs; das Protokoll hatte doppelte Nummern (Spieltest P1, Akt 4).
+   * Liest die Zähler aus der vorhandenen ereignisse.jsonl und zählt dort weiter.
+   */
+  private setzeFort(): void {
+    const datei = join(this.ordner, "ereignisse.jsonl");
+    if (!existsSync(datei)) return;
+    for (const zeile of readFileSync(datei, "utf8").split("\n")) {
+      if (!zeile.trim()) continue;
+      const e = JSON.parse(zeile) as { art?: string; nr?: number };
+      if (typeof e.nr !== "number") continue;
+      if (e.art === "zeile") this.nr = Math.max(this.nr, e.nr);
+      else if (e.art === "partie") this.partien = Math.max(this.partien, e.nr);
+      else if (e.art === "karte") this.wechsel = Math.max(this.wechsel, e.nr);
+    }
+    this.letzteZeile = this.nr;
   }
 
   private schreibe(ereignis: Ereignis): void {

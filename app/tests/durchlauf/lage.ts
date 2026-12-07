@@ -96,7 +96,11 @@ function liesLageImBrowser(): Lage {
     .pop();
   const dialog: Dialoglage | null = fenster
     ? {
-        sprecher: fenster.querySelector(".abenteuer-dialog-sprecher")?.textContent ?? "",
+        // Der Name trägt bei geflüsterten Zeilen den Zusatz „nur du hörst ihn“ ohne Leerzeichen im
+        // textContent („Ambrosenur du hörst ihn“); fürs Protokoll nur der Name.
+        sprecher: (fenster.querySelector(".abenteuer-dialog-sprecher")?.textContent ?? "")
+          .replace(/\s*nur du hörst ihn\s*$/, "")
+          .trim(),
         text: fenster.querySelector(".abenteuer-dialog-text")?.textContent ?? "",
         wahlen: [
           ...fenster.querySelectorAll<HTMLButtonElement>(".abenteuer-dialog-wahlen button"),

@@ -94,6 +94,54 @@ nach der Art des Bruchs geordnet.
 | W2 | Tür mal offen, mal zu ohne Grund | | **Lauf** (A-W2: Zustand einer Tür wechselt ohne Variable) |
 | W3 | Figur taucht auf, ohne zu kommen | | da (auftritt) |
 
+## 6. Abgeleitet aus vorhandenen Regeln
+
+Jede vorhandene Prüfung beantwortet eine Frage für eine Art von Dingen. Dieselbe Frage für eine
+andere Art ist oft noch offen.
+
+| Nr. | Vorbild | Erweiterung | Status |
+| --- | --- | --- | --- |
+| X1 | anwesenheit (Sprecher da?) | Angesprochene da? „Ihr beide“, „alle zusammen“, „Danke, Coach“, wenn nur einer da ist | **Lauf** |
+| X2 | sichtbarkeit (Sprecher im Bild?) | Gezeigtes im Bild? „Sie zeigt auf das Plakat“, „Siehst du den Turm?“ ohne Plakat oder Turm im Ausschnitt | **Lauf** |
+| X3 | auftritt (Figuren kommen sichtbar) | Gegenstände erscheinen und verschwinden sichtbar: Brett liegt plötzlich auf dem Tisch, Kiste weg ohne Erzählung | **Skript** (Kartenfassungen vergleichen, Unterschied ohne Erzählzeile) |
+| X4 | figurenort, ortstreue (Figur am richtigen Ort) | Tiere am richtigen Ort: Ente auf der Straße, Hund im Laden, Möwe in der Wüste | **Skript** (Tierart gegen Untergrund und Ort) |
+| X5 | jahreszeit, natur (Landschaft passt) | Kleidung passt: Winterjacke in der Wüste, kurze Hose im Schnee | **Skript** grob (Figurenmerkmal im Katalog), Modell |
+| X6 | uhrstellen (Uhr folgt Erzählung) | Licht innen folgt der Uhr: Lampen nachts an, Schlafende im dunklen Zimmer | **Lauf** |
+| X7 | gehdauer (Weg im Gespräch) | Reisedauer zwischen Orten gegen erzählte Zeit: „zwei Stunden Busfahrt“, Uhr springt eine | **Lauf** |
+| X8 | rueckmeldung (Reaktion nach Partie) | Reaktion nach Kauf, Fund, Kartengewinn, Nadel: Wer gibt, sagt etwas; wer zusieht, nimmt es wahr | **Lauf** |
+| X9 | brettbeispiel (Stellung im Gespräch legal) | Jede Stellung der Begegnungen, Runden und Rätsel legal, Seite am Zug passt zum Text („Weiß zieht“) | **Skript** |
+| X10 | schildsprache (Sprache der Schilder) | Schrift in Bildern lesbar und richtig geschrieben (Gemini schreibt gern falsch) | **Skript** mit Texterkennung, Modell |
+| X11 | durchlass, kopfkachel (Wege frei) | Held eingesperrt: Nach `#stelle`, `#gehe` oder einer neuen Figur in einer Enge führt kein Weg mehr zu einem Ausgang | **Lauf** (Wegsuche nach jedem Dialog) |
+| X12 | wiederholung (Bilder) | Wiederholung von Musik: dasselbe Stück an drei Orten hintereinander, Jingle zu oft | **Lauf** |
+| X13 | stationslage (Sitzende) | Liegende und Schlafende: Kopf am Kopfende, Decke über dem Körper | da teilweise (verdeckung), **Skript** |
+| X14 | heldneutral, rivalneutral (Text) | Bilder und Porträts zur gewählten Fassung (Rivalin hat eigenes Porträt überall) | **Skript** |
+| X15 | naechsterschritt (Ziel genannt) | Tagebuch passt zum Stand: Eintrag nennt, was gerade zu tun ist, nicht schon Erledigtes | **Lauf** |
+
+## 7. Aus der Praxis der Spieletests
+
+Recherche (7.12.2026) in Leitfäden zu Spiel- und Mobiltests und in Plattformregeln. Was die
+Fachleute prüfen, ordnet sich in Funktion, Leistung, Gerät und Plattform, Sprache,
+Barrierefreiheit, Unterbrechung, Dauerlauf. Für erzählende Spiele gilt der festgefahrene Auftrag
+(ein Merker wird nicht gesetzt) als der typische Fehler der Gattung.
+
+| Nr. | Fehlertyp aus der Praxis | Bei uns | Status |
+| --- | --- | --- | --- |
+| P1 | Festgefahren (Softlock): Merker fehlt, Auftrag geht nicht weiter | Gesamtsimulation, Chaos-Spieler, Notausgang | da |
+| P2 | Reihenfolge gebrochen: Ort früh besucht, Gespräch übersprungen, Wahl doppelt getippt | launischer und eiliger Spieler | da teilweise, **Lauf** (Spieler „vorneweg“: geht zuerst dorthin, wo er noch nicht hin soll) |
+| P3 | Wahl vergessen: frühere Entscheidung wird später falsch erzählt | | **Lauf** (Wahlen mit Merker, spätere Zeilen mit Bezug) |
+| P4 | Speicherstand: kaputt, zwei Tabs zugleich, Neuladen | Neuladeprobe, Chaos | da teilweise, **Lauf** (zwei Tabs schreiben zugleich) |
+| P5 | Unterbrechung: Anruf, App im Hintergrund, Drehen mitten im Gespräch, Sperrbildschirm | abenteuer-hintergrund.spec | da teilweise, **Lauf** (Drehen hoch/quer in jedem Fenster) |
+| P6 | Offline und Update mitten im Spiel, Speicher voll | Update und offline (N2971) | **Lauf** (Netz weg während des Paketladens) |
+| P7 | Speicher wird gelöscht: Safari löscht Daten einer Webseite nach 7 Tagen ohne Besuch, wenn sie nicht auf dem Home-Bildschirm liegt | | **Prüfen**: Hinweis zum Installieren oder zur Datensicherung (N3013) |
+| P8 | Barrierefreiheit: Kontrast (WCAG 4,5:1), Tippfläche (Apple 44 pt für häufige Knöpfe, 28 pt Minimum; Google meldet zu kleine Flächen), Beschriftung für Vorleseprogramme, Farbe allein trägt keine Bedeutung (Rot/Grün im Gefahrenradar), reduzierte Bewegung, große Schrift | teilweise (Vorleser in der App) | **Lauf** (axe-Prüfung je Fenster, Farbsehschwäche-Filter auf Fotos) |
+| P9 | Sprache: Englisch vollständig, längere Texte laufen über, Platzhalter wie {held} sichtbar, Sonderzeichen | englische Fassung | **Lauf** (B15 je Sprache, Platzhalter im sichtbaren Text) |
+| P10 | Browser: Firefox (Android) und Samsung Internet neben Chromium und WebKit | | **Lauf** (Firefox in Playwright) |
+| P11 | Dauerlauf (Soak): Speicher und Bildrate über Stunden | Ausdauer-Tests | da teilweise, **Lauf** (zwei Stunden, Kurve von Speicher und Bildrate) |
+| P12 | Leistung und Wärme: Bildrate sinkt nach 10 Minuten, Gleichmäßigkeit wichtiger als Spitzenwert | Bildrate, Zeitlupe | da teilweise, siehe docs/spiel/HARDWAREMESSUNG.md |
+| P13 | Ausnutzen: Belohnung zweimal durch Neuladen, Kaufen und Verkaufen im Kreis | Chaos-Spieler (Neuladen) | da teilweise, **Lauf** (Münzen und Karten vor und nach jedem Neuladen) |
+| P14 | Ton am Gerät: Stummschalter, Kopfhörer ab, andere App spielt Musik | | nur Gerät (Autor oder Tester) |
+| P15 | Uhr des Geräts: Datum verstellt, Zeitzone, Sommerzeit (Monatsturnier, Tagesziele) | | **Skript** (Uhr in der Testumgebung verstellen) |
+
 ## Reihenfolge der neuen Skripte
 
 Nach Nutzen für den Spieler und Aufwand (zuerst, was oft vorkommt und viel stört):
@@ -106,7 +154,9 @@ Nach Nutzen für den Spieler und Aufwand (zuerst, was oft vorkommt und viel stö
 6. **G10 Wiederholung**, **G12 Anrede und Namen** (Lauf und Skript)
 7. **B4 Ding ohne Zweck** (Katalogfeld `braucht`, dann Skript)
 8. **B15, B16 Oberfläche** (Spieler-Durchlauf mit Kastenmessung)
-9. Der Rest der Tabelle nach Funden des Modells
+9. Aus Abschnitt 6 und 7: X11 eingesperrt, X9 Stellungen legal, P8 Barrierefreiheit, P9 Sprache,
+   P13 Ausnutzen, P2 Spieler „vorneweg“
+10. Der Rest der Tabellen nach Funden des Modells
 
 ## Prüfliste für das Modell (Stufe 3, je Szenenkarte)
 

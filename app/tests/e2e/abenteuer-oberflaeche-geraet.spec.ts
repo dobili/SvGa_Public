@@ -152,3 +152,52 @@ test("Firefox: alle Fenster ohne harte Befunde", async () => {
     await browser.close();
   }
 });
+
+/** Knöpfe der Kopfleiste, die der Hinweis „Neue Version“ im Spiel nicht decken soll. */
+const LEISTENKNOEPFE = [
+  "abenteuer-menueknopf",
+  "abenteuer-tagebuchknopf",
+  "abenteuer-reisenknopf",
+  "abenteuer-reisebrettknopf",
+];
+/** Gedeckte Leistenknöpfe mit dem Hinweis; darf nur sinken (Ziel 0, Stand 7.12.2026: 4). */
+const OBERGRENZE_UPDATEHINWEIS = Number(process.env.P4_OBERGRENZE_UPDATE ?? "4");
+
+for (const groesse of [HOCH, QUER]) {
+  test(`Hinweis „Neue Version verfügbar“ deckt die Kopfleiste nicht (${groesse.width} × ${groesse.height}, Layoutfund)`, async ({
+    page,
+  }) => {
+    test.slow();
+    await page.setViewportSize(groesse);
+    await starteMitStand(page, GRUNDSTAND);
+    // Dasselbe Gerüst wie UpdateHinweis.tsx; im Spiel liegt es fest oben über dem Bild.
+    await page.evaluate(() => {
+      const div = document.createElement("div");
+      div.className = "update-hinweis";
+      div.setAttribute("role", "status");
+      div.innerHTML =
+        "<span>Neue Version verfügbar</span><button type='button'>Jetzt aktualisieren</button>";
+      document.body.prepend(div);
+    });
+    const gedeckt = await page.evaluate((kennungen) => {
+      const hinweis = document.querySelector(".update-hinweis");
+      return kennungen.filter((k) => {
+        const e = document.querySelector(`[data-testid='${k}']`);
+        if (!e) return false;
+        const r = e.getBoundingClientRect();
+        const oben = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return oben !== null && hinweis?.contains(oben) === true;
+      });
+    }, LEISTENKNOEPFE);
+    schreibeBefunde(
+      `updatehinweis-${groesse.width}`,
+      gedeckt.map((k) => ({
+        art: "verdeckt",
+        fenster: "welt",
+        stelle: k,
+        text: "unter Update-Hinweis",
+      })),
+    );
+    expect(gedeckt.length, gedeckt.join(", ")).toBeLessThanOrEqual(OBERGRENZE_UPDATEHINWEIS);
+  });
+}

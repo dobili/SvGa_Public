@@ -40,6 +40,7 @@ export default defineConfig({
     "auftrittsprobe.spec.ts",
     "lichtfoto.spec.ts",
     "kartenfoto.spec.ts",
+    "oberflaechenprobe.spec.ts",
   ],
   timeout: (minuten + ZUSCHLAG_MINUTEN) * MS_JE_MINUTE,
   workers: 1,

@@ -100,6 +100,14 @@ export function abenteuerstandAus(roh: unknown): Abenteuerstand | null {
           ),
         }
       : {}),
+    // Karten, die schon als „Neue Karte“ eingeblendet wurden (regeln/kartenvorstellung.ts).
+    ...(Array.isArray(roh.vorgestellteKarten)
+      ? {
+          vorgestellteKarten: kennungenUmgeschrieben(
+            roh.vorgestellteKarten.filter((k): k is string => typeof k === "string"),
+          ),
+        }
+      : {}),
     // Revanchen aus der Gegnergalerie (regeln/revanche.ts); fehlt in älteren Ständen.
     ...(Array.isArray(roh.revanchen) ? { revanchen: roh.revanchen.filter(istRevanche) } : {}),
   };

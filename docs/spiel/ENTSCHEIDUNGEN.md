@@ -4,6 +4,17 @@ Jede Entscheidung zum Spiel steht hier, damit spätere Sitzungen (auch mit Opus)
 können. Neueste Einträge oben. Offene Fragen stehen unten in „Offen“; der Autor antwortet über
 die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) oder im Chat.
 
+## 7.12.2026 spät – Neue Karte einblenden (0.3.151)
+
+- Wunsch des Autors: Eine neue Karte soll einmal eingeblendet werden, mit der Möglichkeit, dass
+  Ambrose genauer erklärt. Bisher legte Ink `gibKarte` sie still in den Besitz.
+- Umsetzung: Die Oberwelt vergleicht den Besitz mit `vorgestellteKarten` im Spielstand
+  (regeln/kartenvorstellung.ts) statt jede Quelle (Dialog, Laden, Quest, Fund) einzeln
+  anzufassen, und zeigt jede neue Sorte in freier Welt groß (oberwelt/useKartenvorstellung.tsx,
+  Kartenblick mit Kopfzeile „Neue Karte!“). „Erklären“ öffnet die Kartenlehre; gelesen zählt
+  sie als erklärt (erklaerteKarten), damit sie beim ersten Ausspielen nicht wiederkommt. Ältere
+  Stände übernehmen ihren Besitz still als vorgestellt.
+
 ## 7.12.2026 spät – Gehwege im Gespräch (Spieltest P7, 0.3.150)
 
 - Befund des Autors: Der Held geht holprig, Figuren laufen durch Möbel. Werkzeug

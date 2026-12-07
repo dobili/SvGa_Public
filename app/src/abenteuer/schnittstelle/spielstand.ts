@@ -317,6 +317,12 @@ export interface Abenteuerstand {
    * Wirkung, danach nur noch auf Langdruck. Fehlt in älteren Ständen (dann noch keine erklärt).
    */
   readonly erklaerteKarten?: readonly string[];
+  /**
+   * Kartensorten, die schon einmal als „Neue Karte“ eingeblendet wurden (Wunsch des Autors,
+   * 7.12.2026; regeln/kartenvorstellung.ts). Fehlt in älteren Ständen: Dann gelten alle Karten im
+   * Besitz als vorgestellt, und erst die nächste neue erscheint.
+   */
+  readonly vorgestellteKarten?: readonly string[];
   /** Gespielte Revanchen aus der Gegnergalerie (regeln/revanche.ts). Fehlt in älteren Ständen. */
   readonly revanchen?: readonly Revanche[];
 }

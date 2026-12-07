@@ -20,6 +20,7 @@ import { Dialog } from "../dialog/Dialog";
 import { deckwahlregel, mentorzugGesperrt } from "../regeln/karten";
 import { schutzengelGesperrt } from "../regeln/schutzengel";
 import { ambroseNichtDa } from "../regeln/abwesenheit";
+import { useKartenvorstellung } from "./useKartenvorstellung";
 import { kaufe } from "../regeln/muenzen";
 import { variablenAusBesitz } from "../regeln/dialogvariablen";
 import { spruecheErlaubt, ZEITKLASSEN } from "../regeln/zeitkarten";
@@ -108,7 +109,7 @@ export function Oberwelt() {
 
   // Solange ein Fenster offen ist, steht der Held, und die Kopfleiste öffnet kein zweites
   // (Affentest 14.11.2026: Deckwahl neben der Fortsetzungskarte, Held lief bei offenen Reisen).
-  const fensterOffen =
+  const andereFenster =
     dialog !== null ||
     partie.ergebnis !== null ||
     partie.offenePartie !== null ||
@@ -122,6 +123,9 @@ export function Oberwelt() {
     offenerLaden !== null ||
     // Auch der Abspann: Eine Meldung lag sonst unter ihm (eiliger Spieler, Akt 4, 20.11.2026).
     abspann;
+  // Neue Karte einblenden, sobald die Welt frei ist (useKartenvorstellung.tsx, 7.12.2026).
+  const vorstellung = useKartenvorstellung(k, welt !== null && !andereFenster && meldung === null);
+  const fensterOffen = andereFenster || vorstellung.offen;
   useEffect(() => {
     szeneAus(spiel)?.laufenErlaubt(!fensterOffen);
     // Neue Figuren kommen herein, sobald keine Ergebniskarte davor liegt (auftrittsschicht.ts).
@@ -383,6 +387,7 @@ export function Oberwelt() {
           }}
         />
       )}
+      {vorstellung.fenster}
       <Erfolgsmelder stand={stand} daten={welt?.daten ?? null} frei={weltFrei} />
       <Fortsetzungen
         dienste={dienste}

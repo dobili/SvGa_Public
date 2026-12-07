@@ -1,0 +1,97 @@
+/**
+ * Neue Karte einblenden (Wunsch des Autors, 7.12.2026): Bekommt der Held eine Kartensorte zum
+ * ersten Mal (im Dialog, im Laden, als Belohnung), erscheint sie einmal groß mit „Neue Karte“,
+ * Spruch und Ambroses kurzer Erklärung. „Erklären“ öffnet seine ausführliche Kartenlehre
+ * (anbindung/Kartenlehre.tsx); danach gilt sie als gelesen und kommt beim ersten Ausspielen nicht
+ * noch einmal.
+ *
+ * Rolle im Gesamtbild: Teil von oberwelt/Oberwelt.tsx. Die Einblendung wartet, bis die Welt frei
+ * ist (kein Gespräch, keine Ergebniskarte, kein Laden): Karten aus einem Dialog erscheinen also
+ * gleich nach dessen Ende. Solange sie offen ist, zählt sie als Fenster (der Held steht).
+ * Abhängigkeiten: regeln/kartenvorstellung.ts, regeln/kartenlehre.ts, regeln/abwesenheit.ts,
+ * anbindung/Kartenblick.tsx, anbindung/Kartenlehre.tsx.
+ */
+import { useEffect, useState, type ReactNode } from "react";
+import { Kartenblick } from "../anbindung/Kartenblick";
+import { Kartenlehre } from "../anbindung/Kartenlehre";
+import { ambroseNichtDa } from "../regeln/abwesenheit";
+import { mitErklaerterKarte, mitLanghinweis } from "../regeln/kartenlehre";
+import { mitAltbestand, mitVorgestellterKarte, neueKarten } from "../regeln/kartenvorstellung";
+import type { Kartensorte } from "../schnittstelle/karten";
+import { tSpiel } from "../texte/texte";
+import type { Oberweltkern } from "./kern";
+
+/** Was die Oberwelt von der Vorstellung braucht. */
+export interface Kartenvorstellung {
+  /** Ist gerade eine neue Karte (oder ihre Lehre) offen? */
+  readonly offen: boolean;
+  /** Das Fenster, oder null. */
+  readonly fenster: ReactNode;
+}
+
+/** Die Sorte zu einer Kennung aus den Spieldaten der Welt. */
+function sorteVon(k: Oberweltkern, kennung: string | null): Kartensorte | null {
+  if (!kennung) return null;
+  const sorten = (k.welt?.daten.karten ?? []) as unknown as readonly Kartensorte[];
+  return sorten.find((s) => s.kennung === kennung) ?? null;
+}
+
+/**
+ * Die Vorstellung neuer Karten. Eingaben: Kern der Oberwelt, ob die Welt frei ist.
+ * Beispiel: Jo gibt im Gespräch den „Fingerzeig“ (Ink `gibKarte`) → nach dem Gespräch steht die
+ * Karte groß da; „Erklären“ zeigt Ambroses Seiten, „Weiter“ schließt.
+ * Sonderfälle: unbekannte Sorte (Paket ohne Daten) → still als vorgestellt gemerkt.
+ */
+export function useKartenvorstellung(k: Oberweltkern, frei: boolean): Kartenvorstellung {
+  const [lehre, setzeLehre] = useState(false);
+  const stand = k.stand;
+  // Abgeleitet statt gemerkt: Die erste neue Sorte steht da, solange die Welt sonst frei ist.
+  const naechste = stand && k.welt ? (neueKarten(stand)[0] ?? null) : null;
+  const sorte = sorteVon(k, naechste);
+  useEffect(() => {
+    if (stand && !stand.vorgestellteKarten) k.schreibe(mitAltbestand(stand));
+    else if (stand && naechste && k.welt && !sorteVon(k, naechste)) {
+      k.schreibe(mitVorgestellterKarte(stand, naechste));
+    }
+  }, [k, stand, naechste]);
+  if (!stand || !sorte || !frei) return { offen: false, fenster: null };
+  const aktuell = () => k.standRef.current ?? stand;
+  const schliesse = () => {
+    k.schreibe(mitVorgestellterKarte(aktuell(), sorte.kennung));
+    setzeLehre(false);
+  };
+  const ambroseDa = !ambroseNichtDa(stand.dialogvariablen);
+  const fenster = lehre ? (
+    <Kartenlehre
+      sorte={sorte}
+      ambroseDa={ambroseDa}
+      mitHinweis={mitLanghinweis(stand)}
+      abschluss="fertig"
+      beiEnde={(gelesen) => {
+        if (gelesen) k.schreibe(mitErklaerterKarte(aktuell(), sorte.kennung));
+        setzeLehre(false);
+      }}
+    />
+  ) : (
+    <Kartenblick
+      sorte={sorte}
+      ansicht="glanz"
+      grund={null}
+      spielbar
+      ambroseDa={ambroseDa}
+      kopf={tSpiel("karte.neu")}
+      beiAusspielen={schliesse}
+      beiZurueck={schliesse}
+      beiErklaeren={() => setzeLehre(true)}
+      aktionen={[
+        {
+          text: tSpiel("ergebnis.weiter"),
+          an: true,
+          bei: schliesse,
+          testid: "abenteuer-neuekarte-weiter",
+        },
+      ]}
+    />
+  );
+  return { offen: true, fenster };
+}

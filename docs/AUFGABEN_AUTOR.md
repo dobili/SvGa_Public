@@ -57,6 +57,16 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Schließe die App ganz und öffne sie wieder: Die Karte ist weiter zu, alle anderen offen.
       Tippe auf die schmale Zeile: Die Karte ist wieder ganz da. Prüfe auch, dass der Pfeil bei
       „Deine Wertung“ nicht das ⓘ verdeckt.
+- [ ] N3024. **Neue Karte wird eingeblendet (0.3.151, Schach-Abenteuer):** Schon umgesetzt,
+      Widerspruch genügt. Bekommst du eine Kartensorte zum ersten Mal, im Gespräch, im Laden
+      oder als Belohnung, erscheint sie gleich danach einmal groß mit „Neue Karte!“, ihrem Spruch
+      und Ambroses kurzer Erklärung. Darunter steht „Erklären“: Dann erklärt Ambrose sie
+      ausführlich mit kleinen Beispielbrettern, wie sonst beim ersten Ausspielen (diese Erklärung
+      kommt dann in der Partie nicht noch einmal). „Weiter“ schließt. Jede Sorte erscheint nur
+      einmal. Karten, die du schon hattest, bevor diese Version kam, erscheinen nicht nachträglich.
+      Bitte prüfen: Neues Spiel beginnen und bis zur ersten Karte spielen (sie kommt im Gespräch).
+      Steht die Karte nach dem Gespräch da, und ist „Erklären“ verständlich genug, oder soll es
+      „Ambrose, erklär sie mir“ heißen?
 - [ ] N3023. **Gehwege im Gespräch (0.3.150, Schach-Abenteuer):** Schon umgesetzt, Widerspruch
       genügt. Zu deinem Befund, dass der Held holprig geht und Figuren durch Möbel laufen: Ein
       Prüfwerkzeug rechnet jetzt jedes der 209 Gehen in den Gesprächen auf allen Fassungen der

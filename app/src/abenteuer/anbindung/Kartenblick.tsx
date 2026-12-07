@@ -48,6 +48,7 @@ export function Kartenblick({
   beiErklaeren,
   grundwerte,
   aktionen,
+  kopf,
 }: {
   readonly sorte: Kartensorte;
   readonly ansicht: Kartenansicht;
@@ -62,6 +63,8 @@ export function Kartenblick({
   readonly grundwerte?: Readonly<Record<string, number>>;
   /** Knöpfe statt „Ausspielen“ (aktive Karten, Auswahl); fehlt: „Ausspielen“ nach `spielbar`. */
   readonly aktionen?: readonly Blickknopf[];
+  /** Zeile über der Karte, etwa „Neue Karte!“ (oberwelt/useKartenvorstellung.tsx); fehlt: keine. */
+  readonly kopf?: string;
 }) {
   const knoepfe: readonly Blickknopf[] = aktionen ?? [
     {
@@ -101,6 +104,11 @@ export function Kartenblick({
         data-karte={sorte.kennung}
         onClick={(e) => e.stopPropagation()}
       >
+        {kopf && (
+          <p className="abenteuer-kartenblick-kopf" data-testid="abenteuer-karte-kopf">
+            {kopf}
+          </p>
+        )}
         <Kartenmotiv sorte={sorte} rueckseite={ansicht === "rueckseite"} />
         <h2 id={titel}>{tSpiel(sorte.name)}</h2>
         <p className="abenteuer-kartenblick-stufe">{tSpiel(`karte.stufe.${sorte.stufe}`)}</p>

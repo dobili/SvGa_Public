@@ -127,6 +127,15 @@
   letter-spacing: 1px;
 }
 
+/* „Neue Karte!“ über der Karte (oberwelt/useKartenvorstellung.tsx). */
+.abenteuer-kartenblick-kopf {
+  margin: 0;
+  font-size: var(--groesse-mittel);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
 .abenteuer-kartenblick-stufe {
   margin: 0;
   font-size: var(--groesse-mittel);

@@ -225,3 +225,18 @@ export async function halteRichtung(lauf: Lauf, richtung: Richtung): Promise<boo
 
 /** Was an einem Punkt oben liegt (für Meldungen anderer Dateien). */
 export { obenAuf };
+
+/**
+ * Schreibt einen Tipp auf `knopf` in einem Fenster außerhalb des Dialogs in Lauflog und
+ * Spielprotokoll (Warten, Laden, Kaufen; Spieltest P6: sonst wirkten Uhrsprünge und Münzen wie
+ * Spielfehler). `text` ist der Fenstertext, `log` ersetzt die übliche Logzeile.
+ */
+export async function meldeTipp(
+  lauf: Lauf,
+  knopf: Knopf,
+  text: string,
+  log?: string,
+): Promise<void> {
+  lauf.messung.log(log ?? `  tippe „${knopf.text}“ (${knopf.kennung ?? knopf.fenster ?? ""})`);
+  await lauf.protokoll?.handlung(lauf.seite, knopf.fenster ?? "", text, knopf.text);
+}

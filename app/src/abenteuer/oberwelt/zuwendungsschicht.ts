@@ -25,6 +25,11 @@ export const GEFUEHRT = "gefuehrt";
 export const SITZT = "sitzt";
 /** Datenschlüssel am Sprite einer Figur: wohin sie schaut (figurenaufstellung.ts, ansprechschicht.ts). */
 export const BLICK = "blick";
+/**
+ * Datenschlüssel am Sprite: wohin die Figur gerade zum Helden gedreht ist (nur solange gedreht).
+ * Warum: Das Spielprotokoll las sonst BLICK, also die Richtung vor der Zuwendung (Spieltest P6).
+ */
+export const ZUGEWANDT = "zugewandt";
 /** Verzug, bis sich die Figuren nach dem Gespräch zurückdrehen (ms). */
 const ZURUECK_MS = 1000;
 
@@ -77,6 +82,7 @@ export function wendeZu(z: Fuehrungszugang, name: string): void {
   );
   if (!blick) return;
   if (figur.getData(GRUNDBILD) === undefined) figur.setData(GRUNDBILD, figur.frame.name);
+  figur.setData(ZUGEWANDT, blick);
   figur.setFrame(figur.texture.key === PLATZHALTER ? PLATZHALTER_BILD[blick] : standbild(blick));
   meldeFuerTests(z, `${name}=${blick}`);
 }
@@ -91,6 +97,7 @@ export function wendeZurueck(z: Fuehrungszugang): void {
       const grund: unknown = kind.getData(GRUNDBILD);
       if (grund === undefined) continue;
       kind.setData(GRUNDBILD, undefined);
+      kind.setData(ZUGEWANDT, undefined);
       if (typeof grund === "string" || typeof grund === "number") kind.setFrame(grund);
       meldeFuerTests(z, `${kind.name}=zurueck`);
     }

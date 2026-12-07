@@ -11,7 +11,7 @@
  */
 import type { Locator } from "@playwright/test";
 import { hastigTippen, schliesseLaden } from "./eilig";
-import { tippe, tippeKnopf, type Lauf } from "./eingabe";
+import { meldeTipp, tippe, tippeKnopf, type Lauf } from "./eingabe";
 import { schiebtAuf, wiederholtePartie } from "./antworten";
 import { bedieneGedaechtnis } from "./gedaechtnis";
 import type { Knopf, Lage } from "./lage";
@@ -228,7 +228,7 @@ async function bedieneLaden(
   const ware = [...waren].sort((a, b) => preis(a) - preis(b))[0];
   if (ware) {
     g.gewaehlt.set(`laden|${ware.text}`, 1);
-    lauf.messung.log(`  Laden: kaufe ${ware.text}`);
+    await meldeTipp(lauf, ware, "Kauf", `  Laden: kaufe ${ware.text}`);
     await tippeKnopf(lauf, ware);
     await lauf.seite.waitForTimeout(300);
     return;
@@ -383,7 +383,7 @@ export async function bedieneFenster(
     return true;
   }
   g.wartetAuf = "";
-  lauf.messung.log(`  tippe „${knopf.text}“ (${knopf.kennung ?? knopf.fenster ?? ""})`);
+  await meldeTipp(lauf, knopf, text);
   await tippeKnopf(lauf, knopf);
   await lauf.seite.waitForTimeout(200);
   return true;

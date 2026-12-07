@@ -47,6 +47,8 @@ export interface Zeilenereignis extends Weltzustand {
   readonly foto: string;
   /** Held-Kachel „x,y“. */
   readonly held: string;
+  /** Der Text stand beim Foto noch nicht (Kameraschwenk länger als die Frist, protokoll.ts). */
+  readonly textVerdeckt?: boolean;
 }
 
 /** Gewählte Antwort auf die Zeile `zeile`. */
@@ -84,16 +86,63 @@ export interface Kartenereignis {
   readonly dauerMs: number;
 }
 
-export type Ereignis = Zeilenereignis | Antwortereignis | Partieereignis | Kartenereignis;
+/**
+ * Der Spieler spricht ein Ding an (Aktionsknopf). `mal` zählt, wie oft er dieses Ding auf dieser
+ * Karte im Lauf schon angesprochen hat (der Planer fasst ein Ding bis zu zweimal an, planer.ts
+ * VERSUCHE_UMSEHEN; ohne diese Zeile lagen beide Gespräche in einer Karte, Spieltest P6).
+ */
+export interface Ansprechereignis {
+  readonly art: "ansprechen";
+  readonly karte: string;
+  readonly ding: string;
+  /** Warum der Planer hinging (Hinweis, Umsehen, Quest). */
+  readonly grund: string;
+  readonly mal: number;
+  readonly zeit: number;
+}
+
+/**
+ * Ein Tipp in einem Fenster außerhalb des Dialogs: Warten, Schlafen, Laden, Kaufen, Meldungen.
+ * Warum: Sonst wirkten springende Uhren und wechselnde Münzen in den Karten wie Spielfehler (P6).
+ */
+export interface Handlungsereignis {
+  readonly art: "handlung";
+  /** data-testid des Fensters, etwa „abenteuer-laden“. */
+  readonly fenster: string;
+  /** Text des Fensters (gekürzt) und Aufschrift des getippten Knopfs. */
+  readonly text: string;
+  readonly knopf: string;
+  readonly karte: string;
+  /** Spielstunde und Münzen im Moment des Tipps (die nächste Zeile zeigt den Stand danach). */
+  readonly stunde: number;
+  readonly muenzen: number;
+  readonly zeit: number;
+}
+
+export type Ereignis =
+  | Zeilenereignis
+  | Antwortereignis
+  | Partieereignis
+  | Kartenereignis
+  | Ansprechereignis
+  | Handlungsereignis;
+
+/** Alle Arten, die das Protokoll schreibt. */
+export const EREIGNISARTEN: readonly string[] = [
+  "zeile",
+  "antwort",
+  "partie",
+  "karte",
+  "ansprechen",
+  "handlung",
+];
 
 /** Liest eine Zeile von `ereignisse.jsonl`; leere und kaputte Zeilen ergeben null. */
 export function liesEreignis(zeile: string): Ereignis | null {
   if (!zeile.trim()) return null;
   try {
     const wert = JSON.parse(zeile) as { art?: string };
-    return ["zeile", "antwort", "partie", "karte"].includes(wert.art ?? "")
-      ? (wert as Ereignis)
-      : null;
+    return EREIGNISARTEN.includes(wert.art ?? "") ? (wert as Ereignis) : null;
   } catch {
     return null;
   }

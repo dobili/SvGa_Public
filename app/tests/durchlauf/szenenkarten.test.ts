@@ -19,6 +19,7 @@ import {
   sprecherName,
   waehleFotos,
 } from "../../skripte/szenenkarten.mjs";
+import type { Szene } from "../../skripte/szenenkarten.mjs";
 import type { Ereignis, Zeilenereignis } from "./protokolltypen";
 
 let zaehler = 0;
@@ -184,5 +185,78 @@ describe("Namen und Fotos (Lauf Akt 3, 7.12.2026)", () => {
     expect(fotos.at(-1)).toBe(viele[49]);
     const sehrViele = Array.from({ length: 200 }, (_, i) => zeile("a.diner", "Mae", i));
     expect(waehleFotos(sehrViele)).toHaveLength(FOTOS_HOECHSTENS);
+  });
+});
+
+/** Szene Nummer i; scheitert laut, wenn sie fehlt. */
+function erste(szenen: readonly Szene[], i: number): Szene {
+  const s = szenen[i];
+  if (!s) throw new Error(`Szene ${i} fehlt`);
+  return s;
+}
+
+describe("Werkzeugmängel aus P6 (Akt 1, 7.12.2026)", () => {
+  const ansprechen = (ding: string, mal: number, zeit: number): Ereignis => ({
+    art: "ansprechen",
+    karte: "a.weg",
+    ding,
+    grund: "umsehen",
+    mal,
+    zeit,
+  });
+
+  it("trennt das zweite Ansprechen und kennzeichnet es", () => {
+    zaehler = 0;
+    const szenen = baueSzenen([
+      ansprechen("carla", 1, 0),
+      zeile("a.weg", "Carla", 10),
+      ansprechen("carla", 2, 20),
+      zeile("a.weg", "Carla", 30),
+    ]);
+    expect(szenen).toHaveLength(2);
+    const md = schreibeKarte(erste(szenen, 1), "Davor: …", (f) => f.foto);
+    expect(md).toContain("zum 2. Mal");
+    expect(md).toContain("kein Spielfehler");
+  });
+
+  it("nimmt Warten und Kaufen als Handlung in die Zeilen auf, mit Uhr je Wechsel", () => {
+    zaehler = 0;
+    const szenen = baueSzenen([
+      zeile("a.weg", "Juno", 0),
+      {
+        art: "handlung",
+        fenster: "abenteuer-warten",
+        text: "Wie lange?",
+        knopf: "bis Morgen",
+        karte: "a.weg",
+        stunde: 20,
+        muenzen: 70,
+        zeit: 5,
+      },
+      zeile("a.weg", "Juno", 10, { stunde: 7, licht: "morgen" }),
+    ]);
+    const md = schreibeKarte(erste(szenen, 0), "Davor: …", (f) => f.foto);
+    expect(md).toMatch(
+      /Handlung des Spielers, warten\] tippt „bis Morgen“ \(vorher 20 Uhr, 70 Münzen\)/,
+    );
+    expect(md).toContain("(Uhr jetzt 07 Uhr, morgen)");
+  });
+
+  it("nennt die angesprochene Figur ohne Namen nach ihrem Sprecher", () => {
+    zaehler = 0;
+    const figuren = [{ name: "gegnerin", x: 86, y: 13, blick: "" }];
+    const szenen = baueSzenen([
+      ansprechen("gegnerin", 1, 0),
+      zeile("a.weg", "Nia", 10, { figuren }),
+    ]);
+    const md = schreibeKarte(erste(szenen, 0), "Davor: …", (f) => f.foto);
+    expect(md).toContain("Nia (Kennung gegnerin)");
+    expect(md).toContain("Sprecher im Ausschnitt: ja");
+  });
+
+  it("vermerkt einen beim Foto noch ausgeblendeten Text", () => {
+    zaehler = 0;
+    const szenen = baueSzenen([zeile("a.weg", "", 0, { textVerdeckt: true })]);
+    expect(schreibeKarte(erste(szenen, 0), "Davor: …", (f) => f.foto)).toContain("Kameraschwenk");
   });
 });

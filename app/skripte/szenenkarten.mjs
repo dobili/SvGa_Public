@@ -14,7 +14,7 @@
  * im privaten Repository, nie im öffentlichen.
  * Die Fotos werden auf FOTOBREITE Bildpunkte verkleinert (Wunsch des Spiel-Chats 7.12.2026: spart
  * Bildtoken beim Modell), mit sharp aus den Abhängigkeiten der App.
- * Abhängigkeiten: Node (Dateien), sharp.
+ * Abhängigkeiten: Node (Dateien), sharp, szenennamen.mjs.
  */
 import {
   copyFileSync,
@@ -25,8 +25,23 @@ import {
   renameSync,
   writeFileSync,
 } from "node:fs";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  anwesende,
+  figurenText,
+  sprecherAlias,
+  sprecherImBild,
+  sprecherName,
+} from "./szenennamen.mjs";
+
+export {
+  anwesende,
+  figurName,
+  sprecherAlias,
+  sprecherImBild,
+  sprecherName,
+} from "./szenennamen.mjs";
 
 /** Pause zwischen zwei Zeilen, ab der ein neues Gespräch beginnt (ms). */
 export const GESPRAECHSPAUSE_MS = 15_000;
@@ -36,19 +51,14 @@ export const FOTOS_JE_KARTE = 3;
 const ZEILEN_JE_FOTO = 12;
 /** Höchstens so viele Fotos je Karte. */
 export const FOTOS_HOECHSTENS = 6;
-/** Spieltexte mit den Namen der Figuren (`figur.<kennung>.name`). */
-const SPIELTEXTE = join(
-  dirname(fileURLToPath(import.meta.url)),
-  "../../inhalte/abenteuer/texte/de.json",
-);
 /** Breite der Fotos in den Karten (Bildpunkte; das Protokoll fotografiert 1024 breit). */
 export const FOTOBREITE = 512;
 /** So viele frühere Szenen fasst der „Davor“-Satz zusammen. */
 export const DAVOR_SZENEN = 3;
 /** Länge der Textauszüge im „Davor“-Satz (Zeichen; 48 schnitt mitten in der Handlung ab). */
 const AUSZUG = 90;
-/** Zusatz der App bei geflüsterten Zeilen (Dialog.tsx, `dialog.nurDu`), im Text an den Namen geklebt. */
-const FLUESTERN = /^(.*\S)\s*(nur du hörst (?:ihn|sie|es))$/i;
+/** Ereignisarten des Protokolls (protokolltypen.ts, EREIGNISARTEN). */
+const ARTEN = ["zeile", "antwort", "partie", "karte", "ansprechen", "handlung"];
 
 /** Liest ereignisse.jsonl; kaputte und leere Zeilen werden übersprungen. */
 export function liesEreignisse(text) {
@@ -57,7 +67,7 @@ export function liesEreignisse(text) {
     if (!zeile.trim()) continue;
     try {
       const e = JSON.parse(zeile);
-      if (["zeile", "antwort", "partie", "karte"].includes(e.art)) liste.push(e);
+      if (ARTEN.includes(e.art)) liste.push(e);
     } catch {
       // Eine halb geschriebene letzte Zeile (Abbruch des Laufs) zählt nicht.
     }
@@ -67,19 +77,26 @@ export function liesEreignisse(text) {
 
 /**
  * Teilt die Ereignisse in Szenen.
- * Eine neue Szene beginnt bei einem Kartenwechsel, nach einer Partie und nach einer Pause von
- * GESPRAECHSPAUSE_MS zwischen zwei Zeilen. Antworten gehören zur Szene ihrer Zeile.
+ * Eine neue Szene beginnt bei einem Kartenwechsel, beim Ansprechen eines Dings, nach einer Partie
+ * und nach einer Pause von GESPRAECHSPAUSE_MS zwischen zwei Zeilen. Antworten gehören zur Szene
+ * ihrer Zeile, Handlungen (Warten, Laden, Kaufen) zur offenen Szene, sonst zur nächsten.
  * Beispiel: Zeilen 1–5 auf dem Diner, Kartenwechsel, Zeilen 6–9 am Steg → zwei Szenen.
  * Ausgabe: Szenen mit `zeilen`, `antworten` (nach Zeilennummer), `partien`, `anreise` (letzter
- * Kartenwechsel davor) und `nr` ab 1. Szenen ohne Zeile und Partie entfallen.
+ * Kartenwechsel davor), `anlass` (Ansprechen davor), `handlungen` (mit `nachZeile`) und `nr` ab 1.
+ * Szenen ohne Zeile und Partie entfallen.
  */
 export function baueSzenen(ereignisse) {
   const szenen = [];
   let offen = null;
   let anreise = null;
+  let anlass = null;
+  let wartend = [];
   const neu = () => {
-    offen = { nr: 0, zeilen: [], antworten: new Map(), partien: [], anreise };
+    offen = { nr: 0, zeilen: [], antworten: new Map(), partien: [], anreise, anlass };
+    offen.handlungen = wartend;
     anreise = null;
+    anlass = null;
+    wartend = [];
     szenen.push(offen);
     return offen;
   };
@@ -87,6 +104,12 @@ export function baueSzenen(ereignisse) {
     if (e.art === "karte") {
       offen = null;
       anreise = e;
+    } else if (e.art === "ansprechen") {
+      offen = null;
+      anlass = e;
+    } else if (e.art === "handlung") {
+      const nachZeile = offen?.zeilen[offen.zeilen.length - 1]?.nr ?? null;
+      (offen ? offen.handlungen : wartend).push({ ...e, nachZeile });
     } else if (e.art === "zeile") {
       const letzte = offen?.zeilen[offen.zeilen.length - 1];
       const bruch = letzte && e.zeit - letzte.zeit > GESPRAECHSPAUSE_MS;
@@ -124,35 +147,6 @@ export function waehleFotos(zeilen) {
   return [...new Set(stellen)].map((i) => zeilen[i]);
 }
 
-let namen = null;
-/** Präfixe der Szene für Begleiter (gefolge:, begleiter:), im Bericht als „(Begleitung)“. */
-const BEGLEITPRAEFIX = /^(?:gefolge|begleiter):/;
-
-/** Name zur Grundkennung; Kartenfassungen wie „junoClub“ fallen auf die längste bekannte Grundkennung „juno“ zurück. */
-function grundname(roh) {
-  if (roh === "held") return "Held";
-  if (namen[`figur.${roh}.name`]) return namen[`figur.${roh}.name`];
-  for (let ende = roh.length - 1; ende >= 3; ende--) {
-    const name = namen[`figur.${roh.slice(0, ende)}.name`];
-    if (name && /[A-Z0-9]/.test(roh[ende] ?? "")) return name;
-  }
-  return roh;
-}
-
-/**
- * Lesbarer Name einer Figurenkennung aus den Spieltexten, ohne Präfix „gefolge:“ oder „begleiter:“.
- * Beispiel: „gefolge:juno“ → „Juno (Begleitung)“, „junoClub“ → „Juno“, „botIgor“ → figur.botIgor.name.
- * Sonderfall: unbekannte Kennung bleibt stehen.
- */
-export function figurName(kennung) {
-  if (namen === null) {
-    namen = existsSync(SPIELTEXTE) ? JSON.parse(readFileSync(SPIELTEXTE, "utf8")) : {};
-  }
-  const begleitung = BEGLEITPRAEFIX.test(kennung);
-  const name = grundname(kennung.replace(BEGLEITPRAEFIX, ""));
-  return begleitung ? `${name} (Begleitung)` : name;
-}
-
 /** Uhrzeit der Spielstunde als „07 Uhr“. */
 function uhr(stunde) {
   return `${String(Math.floor(stunde)).padStart(2, "0")} Uhr`;
@@ -174,7 +168,8 @@ export function szeneKurz(s) {
   const sprecher = [
     ...new Set(s.zeilen.map((x) => sprecherName(x.sprecher)).filter(Boolean)),
   ].slice(0, 3);
-  return `${z.karte}, ${uhr(z.stunde)}: ${sprecher.join(" und ")} (${auszug(z.text)})`;
+  const wieder = s.anlass?.mal > 1 ? ` [${s.anlass.mal}. Ansprechen]` : "";
+  return `${z.karte}, ${uhr(z.stunde)}: ${sprecher.join(" und ")}${wieder} (${auszug(z.text)})`;
 }
 
 /**
@@ -189,53 +184,28 @@ export function davorSatz(szenen, index) {
     : `Davor: ${einmal.join("; dann ")}.`;
 }
 
-/**
- * Sprechername ohne angeklebten Flüsterzusatz.
- * Beispiel: „Ambrosenur du hörst ihn“ → „Ambrose (geflüstert, nur du hörst ihn)“.
- */
-export function sprecherName(roh) {
-  const glatt = (roh ?? "").trim();
-  const m = FLUESTERN.exec(glatt);
-  return m ? `${m[1]} (geflüstert, ${m[2]})` : glatt;
+/** Der Anlass der Szene als Satz, etwa „Der Spieler spricht mapleFalls.aussen.mae an (2. Mal …)“. */
+function anlassSatz(a) {
+  const mal =
+    a.mal > 1
+      ? `zum ${a.mal}. Mal; der Durchlauf spricht jedes Ding bis zu zweimal an, eine Wiederholung ist kein Spielfehler`
+      : "zum ersten Mal";
+  return `Anlass: Der Spieler spricht ${a.karte}.${a.ding} an (${mal}; Grund: ${a.grund}).`;
 }
 
-/**
- * Steht der Sprecher einer Zeile im Kameraausschnitt? „ja“, „nein“ oder „Erzähler“.
- * Vergleich ohne Groß- und Kleinschreibung über den ersten Namensteil (Figurennamen der Karte sind
- * Kennungen wie „mae“ oder „gefolge:juno“). Grenze: Der Ausschnitt ist der ganze Kamerablick, auch
- * der Teil unter dem Dialogfenster.
- */
-export function sprecherImBild(zeile) {
-  const name = sprecherName(zeile.sprecher).split(/[\s(]/)[0].toLowerCase();
-  if (!name) return "Erzähler";
-  const da = (zeile.figuren ?? []).some(
-    (f) => f.name.toLowerCase().includes(name) || figurName(f.name).toLowerCase().startsWith(name),
-  );
-  return da ? "ja" : "nein";
+/** Eine Handlung des Spielers außerhalb des Dialogs als Zeile der Karte. */
+function handlungSatz(h) {
+  const fenster = h.fenster.replace(/^abenteuer-/, "") || "Fenster";
+  const stand = `${h.stunde >= 0 ? uhr(h.stunde) : "Uhr ?"}, ${h.muenzen >= 0 ? h.muenzen : "?"} Münzen`;
+  const text = h.text ? `; im Fenster: „${auszug(h.text)}“` : "";
+  return `- *[Handlung des Spielers, ${fenster}] tippt „${h.knopf}“ (vorher ${stand})${text}*`;
 }
 
-/** Namen, Felder und Blick der Figuren einer Zeile als Text. */
-function figurenText(figuren) {
-  if (!figuren || figuren.length === 0) return "keine Angabe (Haken lieferte nichts)";
-  return figuren
-    .map((f) => `${figurName(f.name)} (${f.x},${f.y}${f.blick ? `, blickt ${f.blick}` : ""})`)
-    .join(", ");
-}
-
-/** Namen aller Figuren, die in irgendeiner Zeile der Szene im Ausschnitt standen. */
-export function anwesende(zeilen) {
-  return [...new Set(zeilen.flatMap((z) => (z.figuren ?? []).map((f) => figurName(f.name))))];
-}
-
-/**
- * Baut die Karte einer Szene als Markdown. `fotoPfad(zeile)` liefert den Pfad, mit dem das Foto in
- * der Karte steht. Die Karte nennt Ort, Fassung, Uhr, Licht, Questschritt, Anwesende, Zeilen mit
- * gewählter Antwort, Partien und die Prüffragen des Spieltests als Erinnerung.
- */
-export function schreibeKarte(szene, davor, fotoPfad) {
+/** Kopf der Karte: Ort, Davor-Satz, Anreise, Anlass. */
+function kopfzeilen(szene, davor) {
   const z = szene.zeilen[0];
   const kopf = z
-    ? `${z.karte} (Fassung ${z.fassung}), Akt ${z.akt}, ${uhr(z.stunde)} (${z.licht})`
+    ? `${z.karte} (Fassung ${z.fassung}), Akt ${z.akt}, Beginn ${uhr(z.stunde)} (${z.licht})`
     : `${szene.partien[0].karte}, Akt ${szene.partien[0].akt}`;
   const t = [`# Szene ${String(szene.nr).padStart(3, "0")}: ${kopf}`, "", davor, ""];
   if (szene.anreise) {
@@ -245,39 +215,78 @@ export function schreibeKarte(szene, davor, fotoPfad) {
       "",
     );
   }
+  if (szene.anlass) t.push(anlassSatz(szene.anlass), "");
+  return t;
+}
+
+/** Fotos mit Bildunterschrift (Uhr, Held, Sprecher im Ausschnitt, Figuren). */
+function fotozeilen(szene, fotoPfad, alias) {
+  const t = [];
+  for (const f of waehleFotos(szene.zeilen)) {
+    t.push(`![Zeile ${f.nr}: ${auszug(f.text, 40)}](${fotoPfad(f)})`);
+    const verdeckt = f.textVerdeckt
+      ? " Der Text war beim Foto noch ausgeblendet (Kameraschwenk), kein Spielfehler."
+      : "";
+    t.push(
+      `*Zeile ${f.nr}, ${uhr(f.stunde)} (${f.licht}), Held ${f.held}; Sprecher im Ausschnitt: ${sprecherImBild(f, alias)}; Figuren in diesem Foto: ${figurenText(f.figuren, alias)}.${verdeckt}*`,
+      "",
+    );
+  }
+  return t;
+}
+
+/** Die Zeilen mit Antworten, Uhrwechseln und Handlungen in zeitlicher Folge. */
+function zeilenliste(szene) {
+  const nach = (nr) => szene.handlungen.filter((h) => h.nachZeile === nr).map(handlungSatz);
+  const t = ["## Zeilen", "", ...nach(null)];
+  let stunde = szene.zeilen[0]?.stunde;
+  for (const x of szene.zeilen) {
+    if (Math.floor(x.stunde) !== Math.floor(stunde)) {
+      t.push(`- *(Uhr jetzt ${uhr(x.stunde)}, ${x.licht})*`);
+    }
+    stunde = x.stunde;
+    t.push(`- **${sprecherName(x.sprecher) || "(Erzähler)"}:** ${x.text.trim()}`);
+    const a = szene.antworten.get(x.nr);
+    if (a) t.push(`  - Antwort des Spielers: „${a}“ (Angebot: ${x.wahlen.join(" | ")})`);
+    t.push(...nach(x.nr));
+  }
+  t.push("");
+  return t;
+}
+
+/** Eine Partie der Szene. */
+function partiezeilen(p) {
+  return [
+    `## Partie ${p.kennung}`,
+    "",
+    `Anfangsstellung: \`${p.startFen}\``,
+    "",
+    `Spielerfarbe ${p.eigeneFarbe}, ${p.halbzuege} Halbzüge, Ergebnis: **${p.ausgang}** (${p.ende ?? "offen"}), Dauer ${(p.ms / 1000).toFixed(0)} s.`,
+    "",
+    `Züge: ${p.zuege.join(" ") || "(nicht aufgezeichnet)"}`,
+    "",
+  ];
+}
+
+/**
+ * Baut die Karte einer Szene als Markdown. `fotoPfad(zeile)` liefert den Pfad, mit dem das Foto in
+ * der Karte steht. Die Karte nennt Ort, Fassung, Uhr je Foto und bei jedem Wechsel, Licht,
+ * Questschritt, Anlass, Anwesende, Zeilen mit gewählter Antwort, Handlungen außerhalb des Dialogs,
+ * Partien und die Prüffragen des Spieltests als Erinnerung.
+ */
+export function schreibeKarte(szene, davor, fotoPfad) {
+  const z = szene.zeilen[0];
+  const alias = sprecherAlias(szene);
+  const t = kopfzeilen(szene, davor);
   if (z) {
     t.push(`Questschritt: ${z.quests.join(", ") || "keine offene Quest"}`);
     t.push(
-      `Figuren im Kameraausschnitt (irgendwann in der Szene, auch unter dem Dialogfenster): ${anwesende(szene.zeilen).join(", ") || "keine Angabe"}`,
+      `Figuren im Kameraausschnitt (irgendwann in der Szene, auch unter dem Dialogfenster): ${anwesende(szene.zeilen, alias).join(", ") || "keine Angabe"}`,
       "",
     );
-    for (const f of waehleFotos(szene.zeilen)) {
-      t.push(`![Zeile ${f.nr}: ${auszug(f.text, 40)}](${fotoPfad(f)})`);
-      t.push(
-        `*Zeile ${f.nr}, Held ${f.held}; Sprecher im Ausschnitt: ${sprecherImBild(f)}; Figuren in diesem Foto: ${figurenText(f.figuren)}*`,
-        "",
-      );
-    }
-    t.push("## Zeilen", "");
-    for (const x of szene.zeilen) {
-      t.push(`- **${sprecherName(x.sprecher) || "(Erzähler)"}:** ${x.text.trim()}`);
-      const a = szene.antworten.get(x.nr);
-      if (a) t.push(`  - Antwort des Spielers: „${a}“ (Angebot: ${x.wahlen.join(" | ")})`);
-    }
-    t.push("");
+    t.push(...fotozeilen(szene, fotoPfad, alias), ...zeilenliste(szene));
   }
-  for (const p of szene.partien) {
-    t.push(
-      `## Partie ${p.kennung}`,
-      "",
-      `Anfangsstellung: \`${p.startFen}\``,
-      "",
-      `Spielerfarbe ${p.eigeneFarbe}, ${p.halbzuege} Halbzüge, Ergebnis: **${p.ausgang}** (${p.ende ?? "offen"}), Dauer ${(p.ms / 1000).toFixed(0)} s.`,
-      "",
-      `Züge: ${p.zuege.join(" ") || "(nicht aufgezeichnet)"}`,
-      "",
-    );
-  }
+  for (const p of szene.partien) t.push(...partiezeilen(p));
   t.push(
     "## Prüfliste (docs/spiel/MENSCHLICHES_AUGE.md)",
     "",

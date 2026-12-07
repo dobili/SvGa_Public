@@ -187,6 +187,7 @@ async function fasseAn(
   const ergebnis = await geheAn(lauf, wissen, felder);
   lauf.messung.log(`An ${wissen.kennung}.${ding.name} (${ziel.grund}): ${ergebnis}`);
   if (ergebnis === "aktion") {
+    lauf.protokoll?.ansprechen(wissen.kennung, ding.name, ziel.grund);
     const aktion = lauf.seite.getByTestId("abenteuer-aktion");
     // Eiliger Spieler (eilig.ts): Aktionsknopf doppelt, der zweite Tipp landet im neuen Fenster.
     if (lauf.eilig.an) return void (await hastigTippen(lauf, aktion, true));

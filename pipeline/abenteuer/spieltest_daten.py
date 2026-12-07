@@ -35,16 +35,9 @@ class Welt:
 def lade_welt() -> Welt:
     """Liest orte.json und alle Szenen. Beispiel: ``lade_welt().szenen["mapleFalls.diner"]``."""
     orte = json.loads((INHALTE / "orte.json").read_text(encoding="utf-8"))["orte"]
-    dateien = {
-        k["datei"]: (k["kennung"], "")
-        for o in orte
-        for k in o["karten"]
-    }
+    dateien = {k["datei"]: (k["kennung"], "") for o in orte for k in o["karten"]}
     zustaende = {
-        d: (k["kennung"], bed)
-        for o in orte
-        for k in o["karten"]
-        for bed, d in k.get("zustaende", {}).items()
+        d: (k["kennung"], bed) for o in orte for k in o["karten"] for bed, d in k.get("zustaende", {}).items()
     }
     szenen: dict[str, list[dict]] = {}
     for pfad in sorted((INHALTE / "szenen").glob("*.json")):

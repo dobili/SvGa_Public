@@ -57,8 +57,10 @@ def pruefe(welt: Welt, lesbar: bool = False, kulisse: bool = False) -> list[Fund
                 if ausloeser_nahe(welt, szene, feld, links=1, rechts=2):
                     continue
                 innen = szene.get("art") == "innen"
-                gewissheit = "niedrig" if nur_kulisse or (nur_lesbar and not innen) else (
-                    "hoch" if stark and innen else "mittel"
+                gewissheit = (
+                    "niedrig"
+                    if nur_kulisse or (nur_lesbar and not innen)
+                    else ("hoch" if stark and innen else "mittel")
                 )
                 stelle = f"{karte} {name} {feld[0]},{feld[1]}"
                 satz = (

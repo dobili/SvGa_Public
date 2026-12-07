@@ -101,9 +101,13 @@ def pruefe(welt: Welt, ink: dict[str, str]) -> list[Fund]:
     funde: dict[str, Fund] = {}
     for ort in welt.orte:
         for karte in ort["karten"]:
-            basis = next((s for s in welt.szenen.get(karte["kennung"], []) if s["datei"] == karte["datei"]), None)
+            basis = next(
+                (s for s in welt.szenen.get(karte["kennung"], []) if s["datei"] == karte["datei"]), None
+            )
             for bedingung, datei in karte.get("zustaende", {}).items():
-                fassung = next((s for s in welt.szenen.get(karte["kennung"], []) if s["datei"] == datei), None)
+                fassung = next(
+                    (s for s in welt.szenen.get(karte["kennung"], []) if s["datei"] == datei), None
+                )
                 if not basis or not fassung:
                     continue
                 dateien = {d for v in variablen(bedingung) for d in setzer(ink, v)}
@@ -116,7 +120,13 @@ def pruefe(welt: Welt, ink: dict[str, str]) -> list[Fund]:
 
 
 def _pruefe_namen(
-    funde: dict[str, Fund], karte: str, bedingung: str, richtung: str, namen: list[str], text: str, setzt: bool
+    funde: dict[str, Fund],
+    karte: str,
+    bedingung: str,
+    richtung: str,
+    namen: list[str],
+    text: str,
+    setzt: bool,
 ) -> None:
     for name in namen:
         stamm = stichwort(name)

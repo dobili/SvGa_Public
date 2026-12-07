@@ -22,14 +22,37 @@ Kartenbauer macht daraus die Tiled-Karte. Die Regeln dafür stehen in `docs/spie
   Grafik im privaten Repository), `kartenregeln.py` (Drehung, Beziehungen, Zustand, Stil),
   `maske.py`, `feinmasken.py`, `kollisionfein.py`, `objektform.py`, `objektzuschnitt.py`,
   `objektmassstab.py`, `objektkollision.py`.
-- **Boden und Gelände**: `bodenraster.py`, `bodenkacheln.py`, `bodenvariation.py`, `saum.py`,
-  `randspur.py`, `klippe.py`, `kehren.py`, `strasse.py`, `strassenart.py`, `hoehen.py`.
+- **Boden**: `bodenraster.py`, `bodenkacheln.py`, `bodenvariation.py` (Beläge draußen sehen nicht
+  überall gleich aus), `bretterverband.py` (Holzböden aus versetzten Brettern),
+  `bodenstreuung.py` (Büschel, Steinchen, Tonflecken auf Naturböden), `naturkante.py` (weiche
+  Übergänge zwischen zwei Naturböden), `saum.py`. Ziel seit dem 24.11.2026: Kein Boden zeigt das
+  Kachelraster.
+- **Ränder von Wasser und Wegen**: `weichrand.py`, `randzug.py`, `randmaler.py`, `randspur.py`
+  zeichnen Ufer und Wegränder als geglätteten Umriss statt aus Rand- und Eckkacheln;
+  `wasserton.py`, `wasserpalette.py` geben jedem Gewässer seinen Farbton.
+- **Fels und Höhen**: `klippe.py`, `klippenarten.py`, `klippenrolle.py`, `klippenbild.py`,
+  `klippenfels.py`, `seitenkante.py`, `felsbahn.py`, `felsdecke.py`, `felsfuss.py`,
+  `felsplastik.py`, `felstextur.py`, `hoehen.py`: Felswände als Gelände mit Geröll am Fuß, Klüften
+  und Licht von oben links. `felsumlegen.py` legt die Felsbänder einer Szene schräg und vor und
+  zurück, statt sie gerade laufen zu lassen.
+- **Straßen**: `strasse.py`, `strassenart.py`, `stadtende.py`, `kehren.py`.
 - **Gebaute Bilder**: `schildbild.py`, `vitrinenbild.py`, `schraegzaun.py`, `seitentreppe.py`,
   `treppenloch.py`, `belebungsbilder.py`.
 - **Zustände und Winter**: `zustaende.py` (Liste je Karte), `winter.py` (Umfärben),
-  `toenung.py` (Schleier über der Vorschau wie in der App).
+  `kahlbaum.py` (kahle Laubbäume im milden Winter), `toenung.py` (Schleier über der Vorschau wie in
+  der App).
+- **Geräusche**: `geraeuschquellen.py` findet, wo das Dauergeräusch einer Karte herkommt
+  (Wasserfall, Fluss, Brunnen), und der Kartenbau schreibt die Quellen in die Karte.
 - **Belebung**: `belebung.py` (genug Statisten und Tiere, jeder Statist hat einen Satz),
-  `vorfuehrungen.py`.
+  `vorfuehrungen.py`, `statistenwahl.py` (Bild eines Statisten nach seiner Rolle, gleich in App und
+  Vorschau).
+
+## Kollision und Tiefe
+
+Was ein Bild sperrt und wann der Held davor oder dahinter steht, kommt aus dem Katalog: feine
+Masken, Sortierlinien und Bauteile. Dafür gibt es einen eigenen Codeführer, „Kollision und Tiefe“.
+Neue Bilder aus Gemini kommen mit Kollision und Tiefe in den Katalog (Codeführer „Bilder: Gemini
+und PixelLab“).
 
 ## Ganze Welt
 
@@ -37,6 +60,13 @@ Kartenbauer macht daraus die Tiled-Karte. Die Regeln dafür stehen in `docs/spie
   offene Ringe und Randbrüche.
 - `weltkarte.py` baut eine Weltkarte mit allen Karten, Ausgängen und Reisen (nichts davon kommt
   ins private Paket).
+
+## Durchsicht in Bildschirmausschnitten
+
+`python -m pipeline.abenteuer.grosskacheln --ort KENNUNG --ziel buch/arbeit/grosskacheln` schneidet
+die Karten eines Ortes in Ausschnitte in Handygröße, mit einer Liste der Objekte und Figuren je
+Ausschnitt. Claude beschreibt jeden Ausschnitt erst und beurteilt ihn dann (Ablauf in
+`docs/spiel/GROSSKACHELN.md`). Die Bilder bleiben lokal.
 
 ## Was nicht ins öffentliche Repository kommt
 

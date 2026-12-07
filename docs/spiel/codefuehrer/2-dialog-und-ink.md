@@ -2,7 +2,8 @@
 
 Alle Gespräche des Spiels sind Ink-Geschichten. Die Quellen liegen in
 `inhalte/abenteuer/dialoge/de/*.ink` (englisch in `dialoge/en/`), eine Datei je Ort oder Szene;
-der Paketbau übersetzt sie mit dem Compiler von inkjs nach JSON. Der Code liegt in `app/src/abenteuer/dialog/`.
+der Paketbau übersetzt sie mit dem Compiler von inkjs nach JSON. Der Code liegt in
+`app/src/abenteuer/dialog/`.
 
 ## Ablauf eines Dialogs
 

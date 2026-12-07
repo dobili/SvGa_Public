@@ -25,6 +25,22 @@ PRIVAT` schreibt die Änderungen in die Szenen, berichtet je Karte, was verschob
 - `kollisionspinsel.py`: Kacheln unabhängig von Bildern sperren oder freigeben.
 - `objektform.py`, `objektzuschnitt.py`, `objektkollision.py`, `objektmassstab.py`: was der
   Editor an einem Objekt ändern kann, so wie der Kartenbau und die App es lesen.
+- `editordreiweg.py`: Ändert sich eine Szene, während der Autor im Editor arbeitet, legt der
+  Rücklauf seine Änderungen Merkmal für Merkmal auf den heutigen Stand. Nur wo beide Seiten
+  dasselbe Merkmal verschieden geändert haben, meldet der Bericht einen Konflikt.
+- `editorvorschau.py`: Vorschau der Karte mit den geänderten Objekten rot umrandet.
+
+## Zeichentiefe und Zustände (Editor 1.9 und 2.0)
+
+- Seit Editor 2.0 (29.11.2026) stellt der Autor im Editor auch die Zeichentiefe ein: Sortierlinie,
+  Teilbereiche und Bodenebene, für einen Katalogeintrag oder nur für ein Objekt einer Karte.
+  `editortiefe.py` schreibt das in die Möbeldateien und vermerkt es als Handarbeit, damit
+  spätere Ableitungen es nicht überschreiben; `objekttiefe.py` gilt für einzelne Objekte. In der
+  App liest `oberwelt/editortiefe.ts` diese Angaben. Eine „Heldenprobe“ im Editor zeigt, wo der Held
+  davor und dahinter steht.
+- Seit Editor 1.9 wählt der Autor je Figur, Statist oder Tier den Zustand an einer Stelle (sitzt
+  auf dem Stuhl, am Boden, liegt), `figurzustand.py`; `editorzustaende.py` bringt die passenden
+  Bilder ins Paket.
 
 ## Sicherheit
 

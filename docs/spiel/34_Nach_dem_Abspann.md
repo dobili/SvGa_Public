@@ -11,10 +11,10 @@ Warum: Nach dem Epilog setzt die Geschichte `akt5.postGame`, aber kein Dialog, k
 Grundlagen: 05_Story_Bibel.md (Szenen 109, 110, Abschnitte 30 und 33), 13_Wegenetz.md (7.2 bis
   7.4), 19_Ton_und_Spannungsbogen.md (Leitsätze, Abschnitt 7), 20_Ortsblaetter.md (kleine
   Geschichten), 33_Botbegegnungen.md, ENTSCHEIDUNGEN.md (Q21-5).
-Stand: 5.12.2026, Konzept, nichts davon ist gebaut.
+Stand: 7.12.2026. Alle sieben Abenteuer sind gebaut und spielbar (selbst geprüft am 6.12.2026, N2972); die Datei beschreibt den Entwurf, nach dem sie entstanden sind.
 -->
 
-Stand: 5.12.2026. **Konzept, noch nicht umgesetzt.** Sieben kleine Abenteuer für die Zeit nach dem
+Stand: 5.12.2026. **Umgesetzt (alle sieben gebaut, Stand 7.12.2026).** Sieben kleine Abenteuer für die Zeit nach dem
 Epilog, gereiht nach Spaß im Verhältnis zum Aufwand. Jedes dauert 10 bis 25 Minuten, nutzt
 vorhandene Karten, Figuren und Bausteine und schließt einen Faden, den die Geschichte offen gelassen
 hat.

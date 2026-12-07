@@ -119,13 +119,10 @@ die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) o
   nicht die Sanduhr, die ein Geschenk Ambroses ist), einmal je Saison und Jahr; danach „für die
   Ehre“ ohne Preis. Offen: Die Gesamtsimulation setzt keine Saison, prüft die Turniere also nicht.
 
-## 6.12.2026 abends – Ambroses Stimme, Erfolge, Gegnergalerie (N3001 bis N3003)
+## 6.12.2026 abends – Erfolge, Gegnergalerie (N3001 bis N3003)
 
-- **Ambroses Stimme:** Web Speech API des Geräts, ohne Cloud-Dienst (Regel 7a), Schalter im
-  Spielmenü, Standard aus. Nur Ambrose (Tabelle `VORLESENDE` in ton/vorleser.ts, weitere Sprecher
-  ein Eintrag), ruhiger und tiefer, Zugnotation als Worte („Txd7“ → „Turm schlägt d7“). Folgt nur
-  „Stumm“, nicht den Reglern (eigener Schalter, iOS kennt keine Lautstärke je Äußerung); Musik
-  12 dB leiser, solange er spricht. Auch am Brett (Sprechkopf) und in der Rätselrunde.
+- **Ambroses Stimme:** zurückgebaut (Entscheidung des Autors, 6.12.2026 spätabends, siehe dort):
+  Ambrose spricht nicht. Die Kinder sollen sich seine Stimme selbst vorstellen.
 - **Erfolge:** 39 in fünf Gruppen, alle aus dem Spielstand erkannt (auch nachträglich), in einem
   eigenen Bereich über alle Spielstände (`abenteuererfolge`), damit sie Neues Spiel+ und Löschen
   überstehen; einmal erreicht, nie wieder weg. Meldung nur, wenn die Welt frei ist.
@@ -140,7 +137,7 @@ die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) o
   weiterer Bezahlweg ist offen. Checkliste 31, A1 und A2, R6 angepasst.
 - **Erweiterungen angenommen:** Tagesrätsel mit Serie, Neues Spiel+, Erfolge (im Spiel, ohne
   Konto und Netz; kein Game Center), Gegnergalerie mit Bilanz und Revanche, Saisonturniere nach
-  Gerätedatum, Ambroses Stimme (Sprachausgabe des Geräts, abschaltbar).
+  Gerätedatum. Eine Stimme für Ambrose wurde später zurückgenommen (6.12.2026 spätabends).
 - **Abgelehnt:** Kapitelbrücke zum Buch (nur sinnvoll mit der Schach-App, die Leser ohnehin
   haben) und zweiter Spieler am selben Gerät („möchte ich gar nicht haben“).
 

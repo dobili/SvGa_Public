@@ -47,7 +47,7 @@ WEG_ZEDERNWALD = Satz(
     "weg.zedernwald",
     "Zedernwald",
     cedar.TONART,
-    76,
+    86,
     4,
     cedar.TEILE,
     cedar.ORTSFORM,

@@ -100,7 +100,7 @@ WEG_ZEDERN = Satz(
     "weg.zedern",
     "Zedernpfad",
     "d",
-    80,
+    88,
     4,
     cedar.TEILE,
     cedar.ORTSFORM,

@@ -14,6 +14,7 @@ import { ladeSpieldaten } from "../daten/laden";
 import { uebungspartie } from "../regeln/abwesenheit";
 import { standNachPartie } from "../regeln/rueckweg";
 import { gegnerDerRevanche } from "../regeln/revanche";
+import { kampfthemaFuer, type Kampfbegegnung } from "../ton/kampfmusik";
 import { tonregie } from "../ton/tonregie";
 import type { Kartenspiel, Kartensorte } from "../schnittstelle/karten";
 import type { Kipppunkt, Nadelstufe, Partieauftrag, Partieergebnis } from "../schnittstelle/partie";
@@ -161,6 +162,12 @@ export function werteRueckwegAus(k: Oberweltkern, setzen: Rueckwegsetzer): Promi
   return auswertung.finally(setzen.fertig);
 }
 
+/** Die Begegnung für die Kampfmusik: Kennung und ob ihre Momente eigene Musik haben. */
+function kampfbegegnung(kennung: string, k: Oberweltkern): Kampfbegegnung {
+  const daten = k.welt?.daten.begegnungen.find((b) => b.kennung === kennung);
+  return { kennung, eigeneMusik: (daten?.momente ?? []).some((m) => Boolean(m.musik)) };
+}
+
 /** Der Rückweg einmal beim Aufbau der Oberwelt (werteRueckwegAus). */
 function useRueckwegDerPartie(k: Oberweltkern, setzen: Rueckwegsetzer): void {
   useEffect(() => {
@@ -215,6 +222,10 @@ export function usePartiestart(k: Oberweltkern): Partien {
     const p = partiestart(aktuell, begegnung, deck, schonGespielt, sorten(), ort, erneuert);
     k.merke(p.stand);
     setzeDeckwahl(null);
+    // Kampfmusik wie in den Rollenspielen (Wunsch des Autors, 7.12.2026; ton/kampfmusik.ts).
+    tonregie.partieBeginnt(
+      kampfthemaFuer(kampfbegegnung(begegnung.begegnung, k), aktuell.handlung.akt),
+    );
     void k.dienste.schreibeStand(p.stand).then(() => k.dienste.startePartie(p.auftrag));
   };
   return {

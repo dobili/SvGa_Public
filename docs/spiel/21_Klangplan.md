@@ -367,6 +367,20 @@ zart, dann fest, ein einzelner Ton, ein Crescendo.
 Offen für die Umstellung (nach Zustimmung): Die App braucht für Regel 3 die ausgedünnte Fassung je
 Ort und das Umschalten nach zwei bis drei Durchläufen, dazu die Absenkung unter Dialogzeilen.
 
+### A0.12 Weniger Melancholie, Kampfmusik (7.12.2026)
+
+Wunsch des Autors: Cedar Creek klingt auf vielen Karten auf Dauer zu traurig; Kampfmusik wie in
+den Rollenspielen. Umgesetzt (Einzelheiten in `ENTSCHEIDUNGEN.md`, 7.12.2026 spät):
+
+- Cedar Creek und Ironwood spielen auf den Karten dorisch (IV in Dur, ♮6 statt ♭6 über der
+  Dominante) und etwas schneller; Steg, Finale und Clubkämpfe bleiben in Moll.
+- Jede Partie spielt ein Kampfthema (`app/src/abenteuer/ton/kampfmusik.ts`): Clubkampf mit
+  eigener Steigerung, sonst das Thema des Akts. Ausnahmen: Reisebrett, Begegnungen mit eigener
+  Musik in den Momenten. Der Dauertest `test_abenteuer_kampfmusik.py` prüft, dass jedes genannte
+  Thema ein Satzplan mit Steigerung ist.
+- Faustregel für neue Stücke: Ein Stück, das auf mehr als drei Karten lange läuft, steht nicht
+  in reinem Moll unter 80 Schlägen.
+
 ## Leitmotive (alle Akte)
 
 ### A1. Leitmotive und ihre Verwandtschaft

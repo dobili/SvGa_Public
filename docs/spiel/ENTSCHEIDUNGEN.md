@@ -4,6 +4,26 @@ Jede Entscheidung zum Spiel steht hier, damit spätere Sitzungen (auch mit Opus)
 können. Neueste Einträge oben. Offene Fragen stehen unten in „Offen“; der Autor antwortet über
 die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) oder im Chat.
 
+## 7.12.2026 spät – Weniger Melancholie, Kampfmusik in jeder Partie (0.3.149)
+
+- Wunsch des Autors: Das Thema von Cedar Creek läuft auf vielen Karten und ist auf Dauer zu
+  melancholisch; andere Stücke prüfen; gibt es Kampfmusik für Partien?
+- Messung aus den Satzplänen (Tonart, Anteil der Mollakkorde in der Form, Tempo, Zahl der Karten
+  in orte.json): am traurigsten und zugleich auf vielen Karten sind die Familie von Cedar Creek
+  (Ort, Nacht, Bibliothek, Archiv, Zedernpfad, Zedernwald und Bahndamm: 9 Karten, d-Moll, 60 bis
+  80) und Ironwood (f-Moll, 76, Nacht 60, je 8 Karten). Riverton (c-Moll, aber Swing 126) und
+  Summit City (D-Dur, karg) bleiben.
+- Entscheidung (Regel 9, Widerspruch genügt): beide Familien dorisch. Die Unterdominante wird
+  Dur, die Sexte vor der Dominante steigt (kein Seufzer b6 – 5 mehr), Kopf und Form bleiben.
+  Tempo: Cedar Creek 74, Nacht 64, Bibliothek 68, Archiv 64, Zedernpfad 88, Zedernwald 86,
+  Ironwood 84, Nacht 66, Kantine 90. Steg, Akt-4-Köpfe und Clubkampf behalten Moll.
+- Kampfmusik: Jede Partie spielt ein Kampfthema (app/src/abenteuer/ton/kampfmusik.ts): Clubkampf
+  mit eigener Steigerung („<ort>.clubkampf“) sein eigenes, sonst das Thema des Akts (Maple Falls,
+  Riverton, Silicon Bay, Summit City). Keins für das Reisebrett und für Begegnungen mit eigener
+  Musik in ihren Momenten (Arena). Momente wie „aus“ gehen weiter vor. Nach der Partie betritt
+  die Welt die Karte neu und spielt deren Musik. Grund: Klangplan A0, Bauregel 5 sah ein
+  Kampfthema je Akt vor; bisher kam es nur unter den Dialogzeilen vor vier Clubkämpfen.
+
 ## 7.12.2026 abends – Erste Funde aus dem Spieltest ohne den Autor (0.3.148)
 
 - Anwesenheit im Spielverlauf (anwesenheit-lauf.cjs) und die Prüfungen P2b (spielverlauf.cjs)

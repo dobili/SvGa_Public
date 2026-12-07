@@ -33,16 +33,18 @@ HAMMER_TAKT = ">1:0.25 r:1.75 1:0.25 r:1.75"
 STILL_TAKT = "r:4"
 HAMMER = "hammer"
 
+# Dorisch seit 7.12.2026 (Wunsch des Autors: Moll auf acht Karten tags und nachts war auf Dauer
+# zu schwer): Die Unterdominante ist Dur (B statt b), die Melodie nimmt darüber das D statt Des.
 KOPF = "1:1 3:1 5:2 | 6:3 5:1"
-A_AKKORDE = "i | VI | iv | V"
-A_MELODIE = f"{KOPF} | 4:1 6:1 1':2 | 5:4"
-A2_AKKORDE = "i | VI | iv V | i"
+A_AKKORDE = "i | VI | IV | V"
+A_MELODIE = f"{KOPF} | 4:1 #6:1 1':2 | 5:4"
+A2_AKKORDE = "i | VI | IV V | i"
 A2_MELODIE = f"{KOPF} | 4:1 3:1 2:1 #7,:1 | 1:4"
-OFFEN_AKKORDE = "i | VI | iv | V V7"
+OFFEN_AKKORDE = "i | VI | IV | V V7"
 OFFEN_MELODIE = f"{KOPF} | 4:1 3:1 2:1 #7,:1 | 2:1 #7,:1 5,:1 #7,:1"
-B_AKKORDE = "III | VII | VI | III | iv | i | iv | V7"
+B_AKKORDE = "III | VII | VI | III | IV | i | IV | V7"
 # B: Die Posaune antwortet tief (als Melodie des Teils), endet auf C7.
-B_MELODIE = "3:2 5:2 | 2:2 7,:2 | 1:2 6,:2 | 3:4 | 4:2 6:2 | 5:2 3:2 | 4:2 6,:2 | 5,:2 #7,:2"
+B_MELODIE = "3:2 5:2 | 2:2 7,:2 | 1:2 6,:2 | 3:4 | 4:2 #6:2 | 5:2 3:2 | 4:2 #6,:2 | 5,:2 #7,:2"
 
 
 def _takte(akkorde: str) -> int:
@@ -122,7 +124,7 @@ HORN = (Stimme("horn", "halten", 0.45, 0.0, 0.35, 0, 44),)
 IRONWOOD = _ironwood(
     "ironwood",
     "Ironwood",
-    76,
+    84,
     (
         (
             Stimme("posaune", "halten", 0.55, -0.25, 0.35, -1, 48),
@@ -138,7 +140,7 @@ IRONWOOD = _ironwood(
 IRONWOOD_NACHT = _ironwood(
     "ironwood.nacht",
     "Ironwood, Nacht",
-    60,
+    66,
     (
         (Stimme("tuba", "halten", 0.5, 0.0, 0.4, 1, 44), *_hammerstimmen(0.3, 0.5)),
         _melodie("klarinette", 52),
@@ -151,7 +153,7 @@ IRONWOOD_NACHT = _ironwood(
 IRONWOOD_KANTINE = _ironwood(
     "ironwood.kantine",
     "Ironwood, Kantine",
-    84,
+    90,
     (
         (Stimme("hammond", "stride", 0.45, -0.25, 0.25, 0, 44), *_hammerstimmen(0.25, 0.55)),
         _melodie("klarinette", 56, "hammond"),

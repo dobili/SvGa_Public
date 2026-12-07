@@ -39,6 +39,13 @@ B = Teil(
 )
 VOR = Teil("i | i")
 ATEM = Teil("i | VI")
+# Hell (Wunsch des Autors, 7.12.2026: das Thema läuft auf neun Karten und war auf Dauer zu
+# melancholisch): dieselbe Melodie dorisch. Die Unterdominante wird Dur (G statt g), die Sexte vor
+# der Dominante steigt (H statt B, kein Seufzer mehr über A). Der Kopf bleibt unverändert.
+A_HELL = Teil("i | i | IV | V", f"{KOPF} | 1:1 3:1 2:1 4:1 | #6:1 5:1 2:2")
+A2_HELL = Teil("i | i | IV V | i", A2.melodie)
+A_OFFEN_HELL = Teil("i | i | IV | V V7", A_OFFEN.melodie)
+B_HELL = Teil("VI | III | IV | V | VI | III | IV | V", B.melodie)
 # Farbe (Cello, Zusatzspur): lange Töne unter A, im B-Teil eine eigene Linie.
 FARBE = {
     "a": "5,:4 | 3,:4 | 4,:4 | 5,:4",
@@ -53,13 +60,15 @@ def _mit(teil: Teil, **linien: str) -> Teil:
     return Teil(teil.akkorde, teil.melodie, {**teil.linien, **linien})
 
 
+# Alle Fassungen auf Karten (Ort, Nacht, Bibliothek, Archiv, Wege) spielen die helle Form; der
+# Steg und die Köpfe des Finales (akt4_koepfe) behalten das Moll von A, A2, B.
 TEILE = {
     "vor": VOR,
-    "a": _mit(A, farbe=FARBE["a"]),
+    "a": _mit(A_HELL, farbe=FARBE["a"]),
     "atem": ATEM,
-    "a2": _mit(A2, farbe=FARBE["a2"]),
-    "b": _mit(B, farbe=FARBE["b"]),
-    "a3": _mit(A_OFFEN, farbe=FARBE["a3"]),
+    "a2": _mit(A2_HELL, farbe=FARBE["a2"]),
+    "b": _mit(B_HELL, farbe=FARBE["b"]),
+    "a3": _mit(A_OFFEN_HELL, farbe=FARBE["a3"]),
 }
 # Form des Ortsthemas und die alte Form für spätere Akte.
 ORTSFORM = ("a", "a2", "b", "a3")
@@ -116,7 +125,7 @@ def _cello(staerke: int, lautstaerke: float = 0.5) -> tuple[Stimme, ...]:
 CEDAR_CREEK = _cedar(
     "cedarCreek",
     "Cedar Creek",
-    66,
+    74,
     (
         (
             Stimme("klavier", "wiegen", 0.6, -0.1, 0.35, -1, 36),
@@ -131,7 +140,7 @@ CEDAR_CREEK = _cedar(
 CEDAR_CREEK_NACHT = _cedar(
     "cedarCreek.nacht",
     "Cedar Creek, Nacht",
-    60,
+    64,
     (
         (Stimme("klavier", "harfe", 0.45, -0.15, 0.5, -1, 32),),
         _klavier(44, 0.5),
@@ -143,7 +152,7 @@ CEDAR_CREEK_NACHT = _cedar(
 CEDAR_CREEK_BIBLIOTHEK = _cedar(
     "cedarCreek.bibliothek",
     "Cedar Creek, Bibliothek",
-    63,
+    68,
     ((Stimme("klavier", "wiegen", 0.55, -0.1, 0.55, -1, 32),), _klavier(46, 0.55), _cello(36, 0.4)),
     "Gedämpft, feierlich: dasselbe Klavier mit Hall wie in einem hohen Raum, leiser.",
     pegel_db=-4.0,
@@ -152,7 +161,7 @@ CEDAR_CREEK_BIBLIOTHEK = _cedar(
 CEDAR_CREEK_ARCHIV = _cedar(
     "cedarCreek.archiv",
     "Cedar Creek, Archiv",
-    60,
+    64,
     (
         (
             Stimme("klavier", "wiegen", 0.55, -0.1, 0.4, -1, 34),

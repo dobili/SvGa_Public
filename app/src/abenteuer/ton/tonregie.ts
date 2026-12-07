@@ -158,6 +158,16 @@ export class Tonregie {
     this.spiele(TITEL_AUSBLENDEN_S);
   }
 
+  /**
+   * Eine Partie beginnt: ihr Kampfthema (ton/kampfmusik.ts) als Musik der Szene, bis die Welt
+   * nach der Partie die Karte wieder betritt. `null` lässt die Musik, wie sie ist.
+   */
+  partieBeginnt(kampfthema: string | null): void {
+    if (kampfthema === null || this.lage.bleibt) return;
+    this.lage = { ...this.lage, szeneMusik: kampfthema };
+    this.spiele();
+  }
+
   /** Eine Partie oder Runde ist zu Ende (Steigerung des Kampfthemas je Sieg). */
   ergebnis(sieg: boolean): void {
     this.mischung.ergebnis(sieg);

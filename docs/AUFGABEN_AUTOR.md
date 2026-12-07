@@ -57,6 +57,24 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Schließe die App ganz und öffne sie wieder: Die Karte ist weiter zu, alle anderen offen.
       Tippe auf die schmale Zeile: Die Karte ist wieder ganz da. Prüfe auch, dass der Pfeil bei
       „Deine Wertung“ nicht das ⓘ verdeckt.
+- [ ] N3022. **Musik: weniger Melancholie und Kampfmusik in Partien (0.3.149, Schach-Abenteuer):**
+      Schon umgesetzt, Widerspruch genügt. Die Auswertung aller Stücke nach Tonart, Moll-Anteil
+      und Tempo ergab zwei Familien, die auf vielen Karten lange laufen und am traurigsten sind:
+      das Thema von Cedar Creek (d-Moll, Klavier allein, auf 9 Karten mit Zedernpfad, Zedernwald,
+      Bahndamm, Bibliothek und Archiv) und Ironwood (f-Moll, tags und nachts auf je 8 Karten).
+      Beide spielen jetzt dorisch: Die Melodie bleibt, aber der vierte Akkord ist Dur, und der
+      seufzende Halbton vor dem Schluss ist weg. Dazu etwas schneller (Cedar Creek 66 auf 74,
+      Ironwood 76 auf 84, Nacht und Wege entsprechend). Der Abend am Steg und das Finale behalten
+      das alte Moll, weil dort die Stimmung gewollt ist. Riverton (Moll, aber schneller Swing) und
+      Summit City (Dur, karg) blieben, sie wirkten in der Messung nicht traurig. Neu ist die
+      Kampfmusik: Bisher lief in jeder Partie die Musik der Karte weiter, das Kampfthema kam nur
+      vor vier Clubkämpfen unter dem Text. Jetzt spielt jede Partie das Kampfthema ihres Akts
+      (Akt 1 Maple Falls in Moll, Akt 2 Riverton, Akt 3 Silicon Bay, Akt 4 Summit City), die
+      Clubkämpfe ihr eigenes. Jeder Sieg legt wie bisher eine Stimme dazu. Ausnahmen: Übungen mit
+      dem Reisebrett und die Partien mit eigener geplanter Musik (Halbfinale, Finale). Bitte
+      anhören: eine Weile in Cedar Creek und in Ironwood herumlaufen, dann eine Partie gegen
+      einen Herausforderer spielen. Ist die Kampfmusik zu laut, zu hektisch oder sollen ruhige
+      Übungspartien sie auch bekommen?
 - [ ] N3021. **Erste Funde aus dem Spieltest (0.3.148, Schach-Abenteuer):** Schon umgesetzt,
       Widerspruch genügt. Die Prüfskripte spielen das Spiel durch und fanden Stellen, an denen
       jemand spricht, der gar nicht auf der Karte steht: Mama an der Bushaltestelle von Ironwood

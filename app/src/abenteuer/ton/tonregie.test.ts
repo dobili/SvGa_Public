@@ -182,4 +182,16 @@ describe("Tonregie und Musik in Spuren", () => {
     expect(dialog).toEqual([true, false]);
     expect(lagen.at(-1)).toEqual({ innen: true, siege: 0, musikerNaehe: 0 });
   });
+  it("eine Partie spielt ihr Kampfthema, bis die Karte wieder betreten wird", () => {
+    const { werk } = mitschreiber();
+    const regie = new Tonregie(() => werk);
+    regie.stelleEin(STANDARD_ABENTEUERTON, true);
+    regie.karteBetreten("musik/cedar-creek.m4a");
+    regie.partieBeginnt("mapleFalls.clubkampf");
+    expect(regie.soll.musik).toBe("mapleFalls.clubkampf");
+    regie.partieBeginnt(null);
+    expect(regie.soll.musik).toBe("mapleFalls.clubkampf");
+    regie.karteBetreten("musik/cedar-creek.m4a");
+    expect(regie.soll.musik).toBe("musik/cedar-creek.m4a");
+  });
 });

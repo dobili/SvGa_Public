@@ -4,6 +4,21 @@ Jede Entscheidung zum Spiel steht hier, damit spätere Sitzungen (auch mit Opus)
 können. Neueste Einträge oben. Offene Fragen stehen unten in „Offen“; der Autor antwortet über
 die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) oder im Chat.
 
+## 7.12.2026 abends – Erste Funde aus dem Spieltest ohne den Autor (0.3.148)
+
+- Anwesenheit im Spielverlauf (anwesenheit-lauf.cjs) und die Prüfungen P2b (spielverlauf.cjs)
+  fanden echte Stellen, an denen jemand spricht, der auf der gerade gültigen Kartenfassung fehlt.
+  Behoben: Mama an der Haltestelle von Ironwood fehlte in der Fassung „vermietet“; Mr. Pruitt
+  fehlte vor der offenen Goldmine; Coach Delgado fehlte in Crossroads nach dem Gatterschlüssel
+  (ohne ihn wäre das Kaffeehaus nicht mehr erreichbar gewesen). Mama bleibt zur Feier in der
+  Kantine, solange sie nicht stattfand. Im Musikhaus spricht Miss Odile nicht mehr unsichtbar:
+  Ein Zettel in ihrer Handschrift sagt „Bis zum Frühjahr“.
+- Neue Prüfung fassungsfiguren.py mit Dauertest (Regel MENSCHLICHES_AUGE X16): Jede Figur der
+  Grundfassung, die in einer Fassung fehlt, ist entweder dort eingesetzt oder mit Grund geprüft.
+- Die erste Nacht erzählte von einer Laterne vom Dachboden, die im Spiel niemand holt; gestrichen.
+  Edna in Ironwood verkaufte ein Reisebrett, obwohl Juno dem Helden ihres schenkt (wer kaufte,
+  hatte zwei); aus dem Laden genommen.
+
 ## 7.12.2026 abends – Karten per Tipp an und aus, Mae im Lesesaal (0.3.146)
 
 - Notiz des Autors: Abzählen ist die ganze Partie aktiv und zählt bei jedem Antippen einer Figur,

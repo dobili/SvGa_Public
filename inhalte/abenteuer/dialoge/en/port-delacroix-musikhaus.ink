@@ -48,7 +48,7 @@ Rain falls through the roof. The sign from the entrance leans against the wall, 
 
 === schild_baustelle ===
 Workers are putting on a new roof. The sign still leans against the wall, waiting. #sprecher:erzaehler
-This will take a while yet, until spring. Come back when you're home from the desert. #sprecher:odile #stimmung:laechelt #schwenk:11,7
+Next to it, a note in Miss Odile's handwriting: “Until spring. Come back when you're home from the desert.” #sprecher:erzaehler
 -> END
 
 === schild_aufhaengen ===

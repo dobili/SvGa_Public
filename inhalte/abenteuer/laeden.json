@@ -141,11 +141,6 @@
           "art": "karte",
           "kennung": "angriffsregel",
           "preis": 150
-        },
-        {
-          "art": "gegenstand",
-          "kennung": "reisebrett",
-          "preis": 100
         }
       ]
     },

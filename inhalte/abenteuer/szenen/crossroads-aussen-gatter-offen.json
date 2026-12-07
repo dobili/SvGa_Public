@@ -1203,6 +1203,7 @@
     }
   ],
   "figuren": [
+    { "name": "coach", "feld": [24, 36] },
     {
       "name": "rosie",
       "feld": [19, 34]

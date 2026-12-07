@@ -2539,7 +2539,7 @@
           "name": "figur.mutter.name",
           "sprite": "figuren/mutter.png",
           "dialog": "ironwood-kantine.mama",
-          "wenn": "(mamaInKantine oder mamaFotoGesehen) und (nicht kaufGesehen oder (mamaSpielt und nicht lernkarteFaktorenwaage))",
+          "wenn": "(mamaInKantine oder mamaFotoGesehen) und (nicht kaufGesehen oder (mamaSpielt und nicht lernkarteFaktorenwaage) oder (mamaSpielt und nicht feierGesehen))",
           "auftritt": {
             "wartet": "nicht mamaInKantine",
             "von": "kantineAusgang"

@@ -1891,6 +1891,7 @@
     }
   ],
   "figuren": [
+    { "name": "mamaBus", "feld": [17, 28], "blick": "links" },
     { "name": "botJohanna", "feld": [66, 22] },
     {
       "name": "gus",

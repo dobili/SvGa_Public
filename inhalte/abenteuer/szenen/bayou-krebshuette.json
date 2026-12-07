@@ -2,7 +2,7 @@
   "karte": "bayou.krebshuette",
   "datei": "karten/bayou-krebshuette.json",
   "art": "innen",
-  "beschreibung": "Die Krebshütte im Bayou von innen (Bot-Welle 8, 2.12.2026): eine verfallene Bretterhütte, in der GM Berglund als Einsiedler lebt. Links das alte Bett, rechts der kleine Kanonenofen, dazwischen unter dem Fenster ein dunkler Tisch mit einem Brett, einer Kerze und einem Stuhl (Berglund braucht nur einen). Vorn links trocknet ein Netz, rechts stehen ein Fass und eine Kiste. Die Tür liegt in der Mitte der Südwand, das Fenster rechts wie außen.",
+  "beschreibung": "Die Krebshütte im Bayou von innen (Bot-Welle 8, 2.12.2026): eine verfallene Bretterhütte, in der GM Berglund als Einsiedler lebt. Links das alte Bett, rechts der kleine Kanonenofen, unter dem Fenster lehnt eine Angel an der Wand. In der Mitte ein dunkler runder Tisch mit einem Brett, einer Kerze und einem Stuhl (Berglund braucht nur einen); Berglund steht links daneben. Vorn links trocknet ein Netz, rechts stehen ein Fischeimer, ein Fass und eine Kiste. Die Tür liegt in der Mitte der Südwand, das Fenster rechts wie außen.",
   "wand": "holz",
   "boden": "dielen",
   "zustand": ["alt", "gebraucht"],
@@ -48,12 +48,12 @@
     },
     {
       "moebel": "es9TischDunkel",
-      "feld": [5, 4],
+      "feld": [4, 5],
       "id": "tisch"
     },
     {
       "moebel": "es7StuhlL",
-      "feld": [7, 4],
+      "feld": [6, 5],
       "zu": "tisch"
     },
     {
@@ -77,6 +77,14 @@
     {
       "moebel": "es7Kiste",
       "feld": [9, 8]
+    },
+    {
+      "moebel": "sb5Fischeimer",
+      "feld": [8, 7]
+    },
+    {
+      "moebel": "pd7Angel",
+      "feld": [7, 1]
     }
   ],
   "ausloeser": [

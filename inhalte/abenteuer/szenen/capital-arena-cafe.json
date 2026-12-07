@@ -2,7 +2,7 @@
   "karte": "capitalArena.cafe",
   "datei": "karten/capital-arena-cafe.json",
   "art": "innen",
-  "beschreibung": "Das Café am Markt der Hauptstadt (ca10Cafe) von innen (Bot-Welle 8, 2.12.2026): Frau Hoffmann führt es und spielt zwischen zwei Bestellungen. Hinten links die Anrichte mit der Kaffeemaschine und die Kuchenvitrine, rechts vier runde Tische mit je zwei Stühlen, Kaffee und Kuchen auf zwei Tischen. An den Wänden Teller und Bilder, in den vorderen Ecken zwei Palmen. Die gläserne Doppeltür liegt links in der Südwand wie außen (Spalten 2 bis 3 von 8).",
+  "beschreibung": "Das Café am Markt der Hauptstadt (ca10Cafe) von innen (Bot-Welle 8, 2.12.2026): Frau Hoffmann führt es und spielt zwischen zwei Bestellungen. Hinten links die Anrichte mit der Kaffeemaschine, die Kuchenvitrine und darüber die Tafel mit der Karte; davor der hölzerne Tresen mit der Kasse, hinter dem Frau Hoffmann steht. Rechts vier runde Tische mit je zwei Stühlen, auf zwei Tischen benutztes Geschirr. An den Wänden Teller und Bilder, vorn links eine Palme, rechts eine Topfpflanze. Die gläserne Doppeltür liegt links in der Südwand wie außen (Spalten 2 bis 3 von 8).",
   "wand": "creme",
   "boden": "fliesenGrau",
   "zustand": ["neu", "gebraucht"],
@@ -61,6 +61,22 @@
       "moebel": "mf5Kuchenvitrine",
       "feld": [4, 2],
       "versatz": [0, 3]
+    },
+    {
+      "moebel": "iw10Speiseplan",
+      "feld": [4, 1],
+      "an_wand": true,
+      "versatz": [0, 6]
+    },
+    {
+      "moebel": "iw8Theke4",
+      "feld": [1, 7],
+      "id": "theke"
+    },
+    {
+      "moebel": "rv5Kasse",
+      "auf": "theke",
+      "versatz": [2, -7]
     },
     {
       "moebel": "mf8BildPflanze",
@@ -197,58 +213,6 @@
     {
       "moebel": "mf4Palme",
       "feld": [1, 9]
-    },
-    {
-      "moebel": "mf9Rundtisch",
-      "feld": [6, 3],
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "........",
-        ".######.",
-        ".######.",
-        ".######.",
-        ".##..##."
-      ],
-      "id": "t5",
-      "versatz": [0, 16]
-    },
-    {
-      "moebel": "ca7StuhlVorn",
-      "feld": [7, 2],
-      "versatz": [-8, 18]
-    },
-    {
-      "moebel": "ca7StuhlRuecken",
-      "feld": [6, 5],
-      "versatz": [7, 5]
-    },
-    {
-      "moebel": "mf9Rundtisch",
-      "feld": [6, 7],
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "........",
-        ".######.",
-        ".######.",
-        ".######.",
-        ".##..##."
-      ],
-      "id": "t6",
-      "versatz": [0, 16]
-    },
-    {
-      "moebel": "ca7StuhlVorn",
-      "feld": [7, 6],
-      "versatz": [-8, 18]
-    },
-    {
-      "moebel": "ca7StuhlRuecken",
-      "feld": [6, 9],
-      "versatz": [7, 5]
     },
     {
       "moebel": "cc4PflanzeK",

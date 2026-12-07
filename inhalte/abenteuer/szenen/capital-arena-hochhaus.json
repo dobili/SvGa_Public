@@ -2,7 +2,7 @@
   "karte": "capitalArena.hochhaus",
   "datei": "karten/capital-arena-hochhaus.json",
   "art": "innen",
-  "beschreibung": "Die Wohnung von GM Ivanova im vierstöckigen Stadthaus der Innenstadt (ca8Hochhaus46) (Bot-Welle 8, 2.12.2026): ein aufgeräumtes Zimmer mit grünen Wänden. An der Nordwand zwei Bücherregale voller Endspielbücher zwischen zwei Fenstern, rechts unter dem Fenster der Schreibtisch mit Lampe und Stuhl, links der kleine Spieltisch mit Brett und zwei Stühlen. In der Ecke eine Stehlampe, an der Tür eine Pflanze. Die Tür liegt in der Mitte der Südwand wie außen (Spalte 4 von 7).",
+  "beschreibung": "Die Wohnung von GM Ivanova im vierstöckigen Stadthaus der Innenstadt (ca8Hochhaus46) (Bot-Welle 8, 2.12.2026): ein aufgeräumtes Zimmer mit grünen Wänden. An der Nordwand zwei Bücherregale voller Endspielbücher zwischen zwei Fenstern und ein Globus, rechts unter dem Fenster der Schreibtisch mit Lampe und Stuhl, links an der Wand eine Kommode. In der Mitte auf dem runden Teppich der kleine Spieltisch mit Brett und zwei Stühlen, Ivanova steht rechts daneben. Rechts vorn ein Sessel mit Stehlampe, links vorn eine Pflanze. Die Tür liegt in der Mitte der Südwand wie außen (Spalte 4 von 7).",
   "wand": "gruen",
   "boden": "holzDunkel",
   "zustand": ["neu", "gebraucht"],
@@ -47,6 +47,10 @@
       "feld": [5, 1]
     },
     {
+      "moebel": "cc4Globus",
+      "feld": [7, 2]
+    },
+    {
       "moebel": "wzFenster",
       "feld": [8, 1],
       "an_wand": true
@@ -79,11 +83,11 @@
     },
     {
       "moebel": "mf7TeppichRund",
-      "feld": [2, 6]
+      "feld": [4, 6]
     },
     {
       "moebel": "cc6TischHell",
-      "feld": [2, 6],
+      "feld": [4, 6],
       "maske_fein": [
         "........",
         "........",
@@ -98,13 +102,15 @@
     },
     {
       "moebel": "cc4StuhlVorn",
-      "feld": [2, 5],
-      "zu": "brett"
+      "feld": [4, 5],
+      "zu": "brett",
+      "versatz": [8, 0]
     },
     {
       "moebel": "cc4StuhlRuecken",
-      "feld": [2, 7],
-      "zu": "brett"
+      "feld": [4, 7],
+      "zu": "brett",
+      "versatz": [8, 0]
     },
     {
       "moebel": "cc4Brett",
@@ -112,16 +118,20 @@
       "versatz": [0, 2]
     },
     {
-      "moebel": "mf4SesselHinten",
-      "feld": [8, 8]
+      "moebel": "mf7SesselWeissLinks",
+      "feld": [8, 7]
     },
     {
       "moebel": "mf7Stehlampe",
-      "feld": [10, 7]
+      "feld": [10, 6]
     },
     {
       "moebel": "cc4PflanzeK",
       "feld": [1, 8]
+    },
+    {
+      "moebel": "pd6Kommode",
+      "feld": [1, 4]
     }
   ],
   "ausloeser": [
@@ -141,7 +151,7 @@
     {
       "name": "botGmIvanova",
       "feld": [6, 6],
-      "blick": "unten"
+      "blick": "links"
     }
   ],
   "belebung": []

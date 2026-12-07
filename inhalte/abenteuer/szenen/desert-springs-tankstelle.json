@@ -2,7 +2,7 @@
   "karte": "desertSprings.tankstelle",
   "datei": "karten/desert-springs-tankstelle.json",
   "art": "innen",
-  "beschreibung": "Der Laden der großen Tankstelle von Desert Springs, nachts hell erleuchtet: graue Fliesen, hellgraue Wände, Neonlicht. Die Glastür liegt links in der Südwand wie außen. An der Nordwand ein Getränke- und ein Kaffeeautomat, zwei Kühlschränke, die Tür zum Lager und ein Zeitungsregal. Links zwei Regale mit Proviant für die Wüste und ein alter Spielautomat, rechts die Theke mit der Kasse, hinter der Defne ihre Nachtschicht macht; in der Ecke eine Kiste mit Wasserflaschen.",
+  "beschreibung": "Der Laden der großen Tankstelle von Desert Springs, nachts hell erleuchtet: graue Fliesen, hellgraue Wände, Neonlicht. Die Glastür liegt links in der Südwand wie außen. An der Nordwand ein Getränke- und ein Kaffeeautomat, zwei Kühlschränke, die Tür zum Lager und ein Zeitungsregal. In der Mitte ein langes Ladenregal mit Proviant und Getränken für die Wüste, links ein alter Spielautomat, rechts die Theke mit der Kasse, hinter der Defne ihre Nachtschicht macht; in der Ecke eine Kiste mit Wasserflaschen.",
   "wand": "hellgrau",
   "boden": "fliesenGrau",
   "raster": [
@@ -46,12 +46,24 @@
       "feld": [10, 1]
     },
     {
-      "moebel": "ccRegalA",
-      "feld": [4, 5]
+      "moebel": "mf9Vorrat100",
+      "feld": [4, 5],
+      "bauteil_ok": true
     },
     {
-      "moebel": "ccRegalB",
-      "feld": [6, 5]
+      "moebel": "mf9Vorrat105",
+      "feld": [5, 5],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "mf9Vorrat102",
+      "feld": [6, 5],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "mf9Vorrat99",
+      "feld": [7, 5],
+      "bauteil_ok": true
     },
     {
       "moebel": "iw8Theke4",
@@ -61,7 +73,7 @@
     {
       "moebel": "rv5Kasse",
       "auf": "theke",
-      "versatz": [16, -9]
+      "versatz": [16, -7]
     },
     {
       "moebel": "mf8Spielautomat",

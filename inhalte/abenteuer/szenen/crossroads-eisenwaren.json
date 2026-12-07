@@ -2,7 +2,7 @@
   "karte": "crossroads.eisenwaren",
   "datei": "karten/crossroads-eisenwaren.json",
   "art": "innen",
-  "beschreibung": "Der Eisenwarenladen an der Kreuzung (Bot-Welle 7, Bastian), 14 × 11: helle Wände, Dielen. An der Nordwand der Werkzeugschrank, die Lochwand mit Säge und Hammer, drei Lagerregale mit Schrauben und Dosen und der zweite Werkzeugschrank. Rechts die Theke mit der Kasse, dahinter Bastian, der zwischen zwei Kunden Varianten im Kopf nachspielt. Links vorn die Werkzeugkiste und Kartons der neuen Lieferung, rechts vorn eine Leiter und Farbdosen. Die gläserne Doppeltür liegt wie außen im linken Drittel der Südwand.",
+  "beschreibung": "Der Eisenwarenladen an der Kreuzung (Bot-Welle 7, Bastian), 14 × 11: helle Wände, Dielen. An der Nordwand der Werkzeugschrank, die Lochwand mit Säge und Hammer, ein Regal mit Seilen, Helmen und Werkzeug und der zweite Werkzeugschrank. Rechts die Theke mit der Kasse, direkt dahinter Bastian, der zwischen zwei Kunden Varianten im Kopf nachspielt. Links vorn ein Bretterstapel und ein Karton der neuen Lieferung, in der Mitte ein Handkarren voller Werkzeug, rechts vorn die Gartenbank mit Gießkannen, eine Leiter, Farbdosen und ein Eimer. Die gläserne Doppeltür liegt wie außen im linken Drittel der Südwand.",
   "wand": "hellgrau",
   "boden": "dielen",
   "zustand": ["gebraucht", "neu"],
@@ -51,19 +51,13 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "mf9Vorrat100",
-      "feld": [7, 1],
+      "moebel": "pdWerkzeugregal",
+      "feld": [8, 7],
       "bauteil_ok": true
     },
     {
-      "moebel": "mf9Vorrat105",
-      "feld": [8, 1],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "mf9Vorrat99",
-      "feld": [9, 1],
-      "bauteil_ok": true
+      "moebel": "sc27RegalSeile",
+      "feld": [6, 1]
     },
     {
       "moebel": "pd9Werkzeugschrank2",
@@ -71,21 +65,21 @@
     },
     {
       "moebel": "sc7Theke",
-      "feld": [9, 5],
+      "feld": [9, 4],
       "id": "tresen"
     },
     {
       "moebel": "rv5Kasse",
       "auf": "tresen",
-      "versatz": [12, -9]
+      "versatz": [12, -7]
     },
     {
-      "moebel": "rv8Werkzeugkiste",
-      "feld": [1, 7]
+      "moebel": "rv5Bretterstapel",
+      "feld": [1, 6]
     },
     {
       "moebel": "cc4Karton",
-      "feld": [1, 5]
+      "feld": [3, 4]
     },
     {
       "moebel": "rv5Leiter",
@@ -98,6 +92,14 @@
     {
       "moebel": "rv8Farbdose",
       "feld": [12, 9]
+    },
+    {
+      "moebel": "rv5KarrenWerkzeug",
+      "feld": [5, 6]
+    },
+    {
+      "moebel": "pdEimer",
+      "feld": [10, 9]
     }
   ],
   "ausloeser": [

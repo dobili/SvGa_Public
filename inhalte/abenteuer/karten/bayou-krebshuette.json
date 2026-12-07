@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 16,
+ "nextobjectid": 18,
  "layers": [
   {
    "id": 1,
@@ -563,8 +563,8 @@
      "id": 9,
      "name": "es9TischDunkel",
      "type": "moebel",
-     "x": 80,
-     "y": 64,
+     "x": 64,
+     "y": 80,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -573,7 +573,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 88
+       "value": 104
       },
       {
        "name": "kollision",
@@ -586,8 +586,8 @@
      "id": 10,
      "name": "es7StuhlL",
      "type": "moebel",
-     "x": 112,
-     "y": 64,
+     "x": 96,
+     "y": 80,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -596,7 +596,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 88
+       "value": 104
       },
       {
        "name": "kollision",
@@ -609,8 +609,8 @@
      "id": 11,
      "name": "es7Brett",
      "type": "moebel",
-     "x": 90,
-     "y": 76,
+     "x": 74,
+     "y": 92,
      "width": 12,
      "height": 9,
      "rotation": 0,
@@ -619,7 +619,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 80.001
+       "value": 96.001
       },
       {
        "name": "kollision",
@@ -632,8 +632,8 @@
      "id": 12,
      "name": "es7Kerze",
      "type": "moebel",
-     "x": 96,
-     "y": 60,
+     "x": 80,
+     "y": 76,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -642,7 +642,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 80.001
+       "value": 96.001
       },
       {
        "name": "kollision",
@@ -712,6 +712,52 @@
        "name": "tiefe",
        "type": "int",
        "value": 136
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "name": "sb5Fischeimer",
+     "type": "moebel",
+     "x": 128,
+     "y": 112,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 136
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "name": "pd7Angel",
+     "type": "moebel",
+     "x": 112,
+     "y": 16,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 56
       },
       {
        "name": "kollision",

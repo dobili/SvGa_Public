@@ -2,7 +2,7 @@
   "karte": "capitalArena.feuerwache",
   "datei": "karten/capital-arena-feuerwache.json",
   "art": "innen",
-  "beschreibung": "Die Feuerwache der Hauptstadt (ca10Feuerwache) von innen (Bot-Welle 8, 2.12.2026): links der Aufenthaltsraum mit Pinnwand, Küchentresen und Kaffeemaschine und dem Tisch, an dem FM Duarte zwischen zwei Einsätzen Schach spielt; rechts die Fahrzeughalle mit Spinden, zwei Garderoben mit Helmen und einem Werkzeugschrank. Das Löschfahrzeug ist gerade draußen, die Halle steht leer. In der Südwand rechts die zwei Rolltore wie außen (Spalten 8 bis 10 und 12 bis 14), links die Doppeltür (Spalten 2 bis 4 von 16).",
+  "beschreibung": "Die Feuerwache der Hauptstadt (ca10Feuerwache) von innen (Bot-Welle 8, 2.12.2026): links der Aufenthaltsraum mit Pinnwand, Küchentresen mit Kaffeemaschine und Kühlschrank und dem runden Tisch mit dem Brett, an dem FM Duarte zwischen zwei Einsätzen Schach spielt (er steht rechts daneben, zwei Stühle für die Gegner); rechts die Fahrzeughalle mit Spinden und der Umkleidebank davor, zwei Garderoben mit Helmen, einem Werkzeugschrank, Pylonen, einem Kanister und einem Reifen. Das Löschfahrzeug ist gerade draußen, die Halle steht leer. In der Südwand rechts die zwei Rolltore wie außen (Spalten 8 bis 10 und 12 bis 14), links die Doppeltür (Spalten 2 bis 4 von 16).",
   "wand": "backstein",
   "boden": "hallenboden",
   "zustand": ["gebraucht", "neu"],
@@ -63,8 +63,12 @@
       "versatz": [-16, -7]
     },
     {
+      "moebel": "mf5Kuehlschrank",
+      "feld": [7, 2]
+    },
+    {
       "moebel": "cc6TischHell",
-      "feld": [2, 6],
+      "feld": [4, 6],
       "maske_fein": [
         "........",
         "........",
@@ -83,23 +87,13 @@
       "versatz": [0, 2]
     },
     {
-      "moebel": "cc4StuhlVorn",
-      "feld": [2, 5],
-      "zu": "tisch"
-    },
-    {
-      "moebel": "cc4StuhlVorn",
-      "feld": [3, 5],
+      "moebel": "cc4StuhlRuecken",
+      "feld": [4, 7],
       "zu": "tisch"
     },
     {
       "moebel": "cc4StuhlRuecken",
-      "feld": [2, 7],
-      "zu": "tisch"
-    },
-    {
-      "moebel": "cc4StuhlRuecken",
-      "feld": [3, 7],
+      "feld": [5, 7],
       "zu": "tisch"
     },
     {
@@ -109,6 +103,10 @@
     {
       "moebel": "mf13SpindeGrau",
       "feld": [10, 2]
+    },
+    {
+      "moebel": "iw9UmkleidebankWaagrecht",
+      "feld": [8, 4]
     },
     {
       "moebel": "iw9GarderobeHelm",
@@ -131,12 +129,12 @@
       "feld": [15, 9]
     },
     {
-      "moebel": "mf2BankLang",
-      "feld": [10, 8]
+      "moebel": "iwPylon",
+      "feld": [12, 8]
     },
     {
-      "moebel": "mf2BankLang",
-      "feld": [6, 8]
+      "moebel": "iwPylon",
+      "feld": [13, 8]
     },
     {
       "moebel": "ds20RolltorInnen",
@@ -174,7 +172,7 @@
     {
       "name": "botFmDuarte",
       "feld": [6, 6],
-      "blick": "unten"
+      "blick": "links"
     }
   ],
   "belebung": []

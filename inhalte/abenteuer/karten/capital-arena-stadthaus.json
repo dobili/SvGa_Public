@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 23,
+ "nextobjectid": 22,
  "layers": [
   {
    "id": 1,
@@ -524,7 +524,7 @@
      "id": 3,
      "name": "botOmaIlse",
      "type": "figur",
-     "x": 96,
+     "x": 128,
      "y": 64,
      "width": 16,
      "height": 16,
@@ -534,7 +534,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "oben"
+       "value": "unten"
       }
      ]
     },
@@ -913,29 +913,6 @@
     },
     {
      "id": 20,
-     "name": "mf3Couchtisch",
-     "type": "moebel",
-     "x": 48,
-     "y": 128,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 152
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 21,
      "name": "mf4SesselHinten",
      "type": "moebel",
      "x": 144,
@@ -958,7 +935,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 21,
      "name": "cc4PflanzeK",
      "type": "moebel",
      "x": 176,

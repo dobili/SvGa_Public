@@ -775,7 +775,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "unten"
+       "value": "links"
       }
      ]
     },
@@ -947,9 +947,32 @@
     },
     {
      "id": 13,
+     "name": "mf5Kuehlschrank",
+     "type": "moebel",
+     "x": 112,
+     "y": 32,
+     "width": 16,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 72
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 14,
      "name": "cc6TischHell",
      "type": "moebel",
-     "x": 32,
+     "x": 64,
      "y": 96,
      "width": 32,
      "height": 32,
@@ -979,10 +1002,10 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "cc4Brett",
      "type": "moebel",
-     "x": 42,
+     "x": 74,
      "y": 108,
      "width": 12,
      "height": 9,
@@ -1002,34 +1025,11 @@
      ]
     },
     {
-     "id": 15,
-     "name": "cc4StuhlVorn",
-     "type": "moebel",
-     "x": 32,
-     "y": 80,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 104
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
      "id": 16,
-     "name": "cc4StuhlVorn",
+     "name": "cc4StuhlRuecken",
      "type": "moebel",
-     "x": 48,
-     "y": 80,
+     "x": 64,
+     "y": 112,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -1038,7 +1038,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 104
+       "value": 136
       },
       {
        "name": "kollision",
@@ -1051,7 +1051,7 @@
      "id": 17,
      "name": "cc4StuhlRuecken",
      "type": "moebel",
-     "x": 32,
+     "x": 80,
      "y": 112,
      "width": 16,
      "height": 32,
@@ -1072,29 +1072,6 @@
     },
     {
      "id": 18,
-     "name": "cc4StuhlRuecken",
-     "type": "moebel",
-     "x": 48,
-     "y": 112,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 136
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 19,
      "name": "mf13SpindeGrau",
      "type": "moebel",
      "x": 128,
@@ -1117,7 +1094,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 19,
      "name": "mf13SpindeGrau",
      "type": "moebel",
      "x": 160,
@@ -1131,6 +1108,29 @@
        "name": "tiefe",
        "type": "int",
        "value": 56
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 20,
+     "name": "iw9UmkleidebankWaagrecht",
+     "type": "moebel",
+     "x": 128,
+     "y": 64,
+     "width": 48,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 72
       },
       {
        "name": "kollision",
@@ -1256,11 +1256,11 @@
     },
     {
      "id": 26,
-     "name": "mf2BankLang",
+     "name": "iwPylon",
      "type": "moebel",
-     "x": 160,
+     "x": 192,
      "y": 128,
-     "width": 48,
+     "width": 16,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -1279,11 +1279,11 @@
     },
     {
      "id": 27,
-     "name": "mf2BankLang",
+     "name": "iwPylon",
      "type": "moebel",
-     "x": 96,
+     "x": 208,
      "y": 128,
-     "width": 48,
+     "width": 16,
      "height": 32,
      "rotation": 0,
      "visible": true,

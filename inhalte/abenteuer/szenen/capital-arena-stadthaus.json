@@ -2,7 +2,7 @@
   "karte": "capitalArena.stadthaus",
   "datei": "karten/capital-arena-stadthaus.json",
   "art": "innen",
-  "beschreibung": "Das Stadthaus am Markt der Hauptstadt (ca8Stadthaus45) von innen (Bot-Welle 8, 2.12.2026): die Wohnstube von Opa Walter und Oma Ilse, die seit sechzig Jahren verheiratet sind und seitdem jeden Abend eine Partie spielen. Unter den zwei Fenstern der Nordwand ein Bücherregal und ein Waldbild; vor dem rechten Fenster der dunkle Spieltisch mit Brett und zwei grünen Ohrensesseln, links und rechts direkt am Tisch (Regel 10.79), in der Ecke die Stehlampe. Links eine Kommode mit Leselampe, vorn zwei Pflanzen. Die Tür liegt links der Mitte wie außen (Spalte 3 von 6).",
+  "beschreibung": "Das Stadthaus am Markt der Hauptstadt (ca8Stadthaus45) von innen (Bot-Welle 8, 2.12.2026): die Wohnstube von Opa Walter und Oma Ilse, die seit sechzig Jahren verheiratet sind und seitdem jeden Abend eine Partie spielen. Unter den zwei Fenstern der Nordwand ein Bücherregal und eine niedrige Vitrine, dazwischen ein Waldbild; vor dem rechten Fenster auf dem Teppich der dunkle Spieltisch mit Brett und zwei grünen Ohrensesseln, links und rechts direkt am Tisch (Regel 10.79), Oma Ilse steht dahinter; in der Ecke die Stehlampe. Links eine Kommode mit Leselampe, vorn rechts ein Sessel zum Zuschauen und zwei Pflanzen in den Ecken. Die Tür liegt links der Mitte wie außen (Spalte 3 von 6).",
   "wand": "creme",
   "boden": "holzHell",
   "zustand": ["gebraucht", "alt", "neu"],
@@ -100,10 +100,6 @@
       "feld": [1, 8]
     },
     {
-      "moebel": "mf3Couchtisch",
-      "feld": [3, 8]
-    },
-    {
       "moebel": "mf4SesselHinten",
       "feld": [9, 8]
     },
@@ -125,6 +121,12 @@
       "feld": [5, 10]
     }
   ],
-  "figuren": [{ "name": "botOmaIlse", "feld": [6, 4], "blick": "oben" }],
+  "figuren": [
+    {
+      "name": "botOmaIlse",
+      "feld": [8, 4],
+      "blick": "unten"
+    }
+  ],
   "belebung": []
 }

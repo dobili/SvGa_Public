@@ -2,7 +2,7 @@
   "karte": "capitalArena.polizei",
   "datei": "karten/capital-arena-polizei.json",
   "art": "innen",
-  "beschreibung": "Das Polizeirevier der Hauptstadt (ca10Polizei) von innen (Bot-Welle 8, 2.12.2026): die Wachstube, in der WIM Okafor Dienst tut. Links hinter der Glastür der Empfangstresen, dahinter zwei Aktenschränke und die Pinnwand; in der Mitte unter zwei Fenstern zwei Schreibtische, rechts die Spinde und ein Wasserspender, in der Südwand rechts das Rolltor zur Garage wie außen (Spalten 14 bis 16). Vorn eine Wartebank und zwei Pflanzen. Die Glastür liegt links in der Südwand wie außen (Spalten 3 bis 5 von 21).",
+  "beschreibung": "Das Polizeirevier der Hauptstadt (ca10Polizei) von innen (Bot-Welle 8, 2.12.2026): die Wachstube, in der WIM Okafor Dienst tut. Gegenüber der Glastür der Empfangstresen mit einem Laptop, hinter dem Okafor steht; an der Nordwand zwei Aktenregale, die Pinnwand, ein Bücherregal und zwei Fenster, darunter und links drei Schreibtische mit Laptop und Bürostuhl. Rechts die Spinde und ein Wasserspender, vorn zwei Wartebänke und zwei Pflanzen; in der Südwand rechts das Rolltor zur Garage wie außen (Spalten 14 bis 16). Die Glastür liegt links in der Südwand wie außen (Spalten 3 bis 5 von 21).",
   "wand": "hellgrau",
   "boden": "fliesenGrau",
   "zustand": ["neu", "gebraucht"],
@@ -68,7 +68,13 @@
     },
     {
       "moebel": "iw8Theke4",
-      "feld": [2, 5]
+      "feld": [6, 8],
+      "id": "empfang"
+    },
+    {
+      "moebel": "pd6Laptop",
+      "auf": "empfang",
+      "versatz": [8, -4]
     },
     {
       "moebel": "cc6RegalGrauB",
@@ -76,7 +82,18 @@
     },
     {
       "moebel": "sb8Schreibtisch",
-      "feld": [9, 4]
+      "feld": [9, 4],
+      "id": "d9"
+    },
+    {
+      "moebel": "pd6Laptop",
+      "auf": "d9",
+      "versatz": [0, -2]
+    },
+    {
+      "moebel": "sb8StuhlRuecken",
+      "feld": [10, 5],
+      "zu": "d9"
     },
     {
       "moebel": "cc3Ordnerregal",
@@ -84,19 +101,22 @@
     },
     {
       "moebel": "sb8Schreibtisch",
-      "feld": [12, 4]
+      "feld": [12, 4],
+      "id": "d12"
     },
     {
-      "moebel": "iw17Garderobenschrank",
-      "feld": [17, 6]
+      "moebel": "cc4Leselampe",
+      "auf": "d12",
+      "versatz": [0, -2]
     },
     {
-      "moebel": "sb5Vitrine",
-      "feld": [19, 6]
+      "moebel": "sb8StuhlRuecken",
+      "feld": [13, 5],
+      "zu": "d12"
     },
     {
       "moebel": "rv8Wartebank",
-      "feld": [11, 8]
+      "feld": [12, 8]
     },
     {
       "moebel": "mf13SpindeGrau",
@@ -120,16 +140,31 @@
       "an_wand": true
     },
     {
-      "moebel": "rv8Wartebank",
-      "feld": [7, 8]
-    },
-    {
       "moebel": "cc4PflanzeK",
       "feld": [1, 9]
     },
     {
       "moebel": "cc4PflanzeK",
       "feld": [21, 9]
+    },
+    {
+      "moebel": "sb8Schreibtisch",
+      "feld": [2, 4],
+      "id": "d2"
+    },
+    {
+      "moebel": "cc4Leselampe",
+      "auf": "d2",
+      "versatz": [0, -2]
+    },
+    {
+      "moebel": "sb8StuhlRuecken",
+      "feld": [3, 5],
+      "zu": "d2"
+    },
+    {
+      "moebel": "rv8Wartebank",
+      "feld": [16, 8]
     }
   ],
   "ausloeser": [

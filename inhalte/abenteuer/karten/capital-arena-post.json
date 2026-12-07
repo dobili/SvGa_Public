@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 21,
+ "nextobjectid": 24,
  "layers": [
   {
    "id": 1,
@@ -795,55 +795,9 @@
     },
     {
      "id": 9,
-     "name": "cc4Archivregal",
-     "type": "moebel",
-     "x": 48,
-     "y": 16,
-     "width": 32,
-     "height": 48,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 56
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 10,
-     "name": "cc3Ordnerregal",
-     "type": "moebel",
-     "x": 96,
-     "y": 16,
-     "width": 32,
-     "height": 48,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 56
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 11,
      "name": "mfc9Wanduhr",
      "type": "moebel",
-     "x": 128,
+     "x": 64,
      "y": 22,
      "width": 16,
      "height": 16,
@@ -863,13 +817,59 @@
      ]
     },
     {
-     "id": 12,
-     "name": "iw27Postsaecke",
+     "id": 10,
+     "name": "cr9Postkartenstaender",
+     "type": "moebel",
+     "x": 96,
+     "y": 32,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 56
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "name": "cc4Archivregal",
      "type": "moebel",
      "x": 144,
-     "y": 32,
+     "y": 16,
      "width": 32,
-     "height": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 56
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "name": "cc3Ordnerregal",
+     "type": "moebel",
+     "x": 176,
+     "y": 16,
+     "width": 32,
+     "height": 48,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -910,11 +910,11 @@
     },
     {
      "id": 14,
-     "name": "iw8Theke8",
+     "name": "ds6KisteBriefe",
      "type": "moebel",
-     "x": 64,
-     "y": 64,
-     "width": 128,
+     "x": 208,
+     "y": 48,
+     "width": 32,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -922,7 +922,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 88
+       "value": 72
       },
       {
        "name": "kollision",
@@ -933,10 +933,10 @@
     },
     {
      "id": 15,
-     "name": "ds6KisteBriefe",
+     "name": "iw27Postsaecke",
      "type": "moebel",
-     "x": 192,
-     "y": 32,
+     "x": 208,
+     "y": 80,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -945,7 +945,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 104
       },
       {
        "name": "kollision",
@@ -956,6 +956,52 @@
     },
     {
      "id": 16,
+     "name": "iw8Theke4",
+     "type": "moebel",
+     "x": 160,
+     "y": 128,
+     "width": 64,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 152
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "name": "mf4KartonStapel",
+     "type": "moebel",
+     "x": 224,
+     "y": 128,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 152
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 18,
      "name": "rv8Wartebank",
      "type": "moebel",
      "x": 16,
@@ -978,7 +1024,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 19,
      "name": "rv8Wartebank",
      "type": "moebel",
      "x": 64,
@@ -1001,11 +1047,11 @@
      ]
     },
     {
-     "id": 18,
-     "name": "cr9Postkartenstaender",
+     "id": 20,
+     "name": "cc4PflanzeK",
      "type": "moebel",
-     "x": 224,
-     "y": 96,
+     "x": 16,
+     "y": 80,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -1014,7 +1060,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 120
+       "value": 104
       },
       {
        "name": "kollision",
@@ -1024,10 +1070,10 @@
      ]
     },
     {
-     "id": 19,
-     "name": "mf4KartonStapel",
+     "id": 21,
+     "name": "mf4Briefkasten",
      "type": "moebel",
-     "x": 208,
+     "x": 144,
      "y": 128,
      "width": 16,
      "height": 32,
@@ -1047,11 +1093,11 @@
      ]
     },
     {
-     "id": 20,
-     "name": "cc4PflanzeK",
+     "id": 22,
+     "name": "mf4KartonStapel",
      "type": "moebel",
-     "x": 224,
-     "y": 144,
+     "x": 144,
+     "y": 64,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -1060,7 +1106,30 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 168
+       "value": 88
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 23,
+     "name": "ds6KisteBriefe",
+     "type": "moebel",
+     "x": 144,
+     "y": 96,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 120
       },
       {
        "name": "kollision",

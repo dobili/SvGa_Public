@@ -2,7 +2,7 @@
   "karte": "hochebene.turnhalle",
   "datei": "karten/hochebene-turnhalle.json",
   "art": "innen",
-  "beschreibung": "Die Turnhalle der Schule auf der Hochebene (Bot-Welle 6, Trainer Maier), 20 × 14: helle Wände, Hallenboden, vier hohe Fenster in der Nordwand und dazwischen ein Basketballkorb. Trainer Maier gibt hier nachmittags Schachtraining: zwei Klapptische mit Brettern und je zwei Stühlen in der Mitte, rechts der Lehrertisch, das Regal mit Schachbrettern und die Figurenkiste. Links an der Wand die Turnmatten und ein Ball, vorn zwei Bänke. Die Doppeltür liegt wie außen links der Mitte in der Südwand.",
+  "beschreibung": "Die Turnhalle der Schule auf der Hochebene (Bot-Welle 6, Trainer Maier), 20 × 14: helle Wände, Hallenboden, vier hohe Fenster in der Nordwand und dazwischen ein Basketballkorb. Trainer Maier gibt hier nachmittags Schachtraining und steht vorn unter dem Korb: vier Klapptische mit Brettern und je zwei Stühlen direkt davor und dahinter in der Mitte, rechts der Lehrertisch, das Regal mit Schachbrettern, die Figurenkiste und eine Kiste. Links hinten eine Truhe und Kisten, links an der Wand die Turnmatten und zwei Bälle, vorn rechts zwei Bänke. Die Doppeltür liegt wie außen links der Mitte in der Südwand.",
   "wand": "hellgrau",
   "boden": "hallenboden",
   "zustand": ["gebraucht", "neu", "alt"],
@@ -84,12 +84,14 @@
     {
       "moebel": "pd6StuhlVorn",
       "feld": [3, 6],
-      "zu": "t0"
+      "zu": "t0",
+      "versatz": [8, 6]
     },
     {
       "moebel": "pd6StuhlRuecken",
       "feld": [3, 8],
-      "zu": "t0"
+      "zu": "t0",
+      "versatz": [8, 0]
     },
     {
       "moebel": "pd6Klapptisch",
@@ -104,12 +106,14 @@
     {
       "moebel": "pd6StuhlVorn",
       "feld": [6, 6],
-      "zu": "t1"
+      "zu": "t1",
+      "versatz": [8, 6]
     },
     {
       "moebel": "pd6StuhlRuecken",
       "feld": [6, 8],
-      "zu": "t1"
+      "zu": "t1",
+      "versatz": [8, 0]
     },
     {
       "moebel": "pd6Klapptisch",
@@ -124,12 +128,14 @@
     {
       "moebel": "pd6StuhlVorn",
       "feld": [11, 6],
-      "zu": "t2"
+      "zu": "t2",
+      "versatz": [8, 6]
     },
     {
       "moebel": "pd6StuhlRuecken",
       "feld": [11, 8],
-      "zu": "t2"
+      "zu": "t2",
+      "versatz": [8, 0]
     },
     {
       "moebel": "pd6Klapptisch",
@@ -144,12 +150,14 @@
     {
       "moebel": "pd6StuhlVorn",
       "feld": [14, 6],
-      "zu": "t3"
+      "zu": "t3",
+      "versatz": [8, 6]
     },
     {
       "moebel": "pd6StuhlRuecken",
       "feld": [14, 8],
-      "zu": "t3"
+      "zu": "t3",
+      "versatz": [8, 0]
     },
     {
       "moebel": "pd9Lehrertisch",
@@ -161,12 +169,16 @@
       "feld": [17, 2]
     },
     {
-      "moebel": "pd6Figurenkiste",
+      "moebel": "rv5Figurenkiste",
       "feld": [17, 6]
     },
     {
-      "moebel": "pd6Kistenstapel",
+      "moebel": "rv8Truhe",
       "feld": [1, 3]
+    },
+    {
+      "moebel": "gt14Kisten",
+      "feld": [1, 5]
     },
     {
       "moebel": "pd6TurnmatteLinks",
@@ -216,6 +228,11 @@
       "feld": [9, 13]
     }
   ],
-  "figuren": [{ "name": "botTrainerMaier", "feld": [9, 4] }],
+  "figuren": [
+    {
+      "name": "botTrainerMaier",
+      "feld": [9, 4]
+    }
+  ],
   "belebung": []
 }

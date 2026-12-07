@@ -2,7 +2,7 @@
   "karte": "capitalArena.post",
   "datei": "karten/capital-arena-post.json",
   "art": "innen",
-  "beschreibung": "Das Postamt der Hauptstadt (ca10Post) von innen (Bot-Welle 8, 2.12.2026): IM Kraft arbeitet hier am Schalter und rechnet jedes Porto im Kopf. Quer durch den Raum der lange Holzschalter, dahinter Aktenschränke, ein Ordnerregal, die Wanduhr und zwei Postsäcke. Vorn links eine Wartebank unter dem Fenster, rechts ein Postkartenständer, ein Stapel Pakete und eine Pflanze. Die gläserne Doppeltür liegt in der Mitte der Südwand wie außen (Spalten 3 bis 6 von 8).",
+  "beschreibung": "Das Postamt der Hauptstadt (ca10Post) von innen (Bot-Welle 8, 2.12.2026): IM Kraft arbeitet hier am Schalter und rechnet jedes Porto im Kopf. Rechts vorn der Holzschalter, hinter dem Kraft steht, daneben ein Briefkasten und ein Stapel Pakete; dahinter Aktenschrank und Ordnerregal, zwei Kisten mit Briefen, die Postsäcke und ein Karton. Links die Wartezone mit zwei Wartebänken, einem Postkartenständer, der Wanduhr, einem Fenster und einer Pflanze. Die gläserne Doppeltür liegt in der Mitte der Südwand wie außen (Spalten 3 bis 6 von 8).",
   "wand": "hellgrau",
   "boden": "fliesenGrau",
   "zustand": ["neu", "gebraucht", "alt"],
@@ -46,22 +46,22 @@
       "an_wand": true
     },
     {
-      "moebel": "cc4Archivregal",
-      "feld": [3, 1]
-    },
-    {
-      "moebel": "cc3Ordnerregal",
-      "feld": [6, 1]
-    },
-    {
       "moebel": "mfc9Wanduhr",
-      "feld": [8, 1],
+      "feld": [4, 1],
       "an_wand": true,
       "versatz": [0, 6]
     },
     {
-      "moebel": "iw27Postsaecke",
-      "feld": [9, 2]
+      "moebel": "cr9Postkartenstaender",
+      "feld": [6, 2]
+    },
+    {
+      "moebel": "cc4Archivregal",
+      "feld": [9, 1]
+    },
+    {
+      "moebel": "cc3Ordnerregal",
+      "feld": [11, 1]
     },
     {
       "moebel": "wzFenster",
@@ -69,12 +69,21 @@
       "an_wand": true
     },
     {
-      "moebel": "iw8Theke8",
-      "feld": [4, 4]
+      "moebel": "ds6KisteBriefe",
+      "feld": [13, 3]
     },
     {
-      "moebel": "ds6KisteBriefe",
-      "feld": [12, 2]
+      "moebel": "iw27Postsaecke",
+      "feld": [13, 5]
+    },
+    {
+      "moebel": "iw8Theke4",
+      "feld": [10, 8],
+      "id": "schalter"
+    },
+    {
+      "moebel": "mf4KartonStapel",
+      "feld": [14, 8]
     },
     {
       "moebel": "rv8Wartebank",
@@ -85,16 +94,20 @@
       "feld": [4, 8]
     },
     {
-      "moebel": "cr9Postkartenstaender",
-      "feld": [14, 6]
+      "moebel": "cc4PflanzeK",
+      "feld": [1, 5]
+    },
+    {
+      "moebel": "mf4Briefkasten",
+      "feld": [9, 8]
     },
     {
       "moebel": "mf4KartonStapel",
-      "feld": [13, 8]
+      "feld": [9, 4]
     },
     {
-      "moebel": "cc4PflanzeK",
-      "feld": [14, 9]
+      "moebel": "ds6KisteBriefe",
+      "feld": [9, 6]
     }
   ],
   "ausloeser": [

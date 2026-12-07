@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 20,
+ "nextobjectid": 22,
  "layers": [
   {
    "id": 1,
@@ -757,11 +757,11 @@
     },
     {
      "id": 11,
-     "name": "ccRegalA",
+     "name": "mf9Vorrat100",
      "type": "moebel",
      "x": 64,
      "y": 80,
-     "width": 32,
+     "width": 16,
      "height": 48,
      "rotation": 0,
      "visible": true,
@@ -780,11 +780,11 @@
     },
     {
      "id": 12,
-     "name": "ccRegalB",
+     "name": "mf9Vorrat105",
      "type": "moebel",
-     "x": 96,
+     "x": 80,
      "y": 80,
-     "width": 32,
+     "width": 16,
      "height": 48,
      "rotation": 0,
      "visible": true,
@@ -803,6 +803,52 @@
     },
     {
      "id": 13,
+     "name": "mf9Vorrat102",
+     "type": "moebel",
+     "x": 96,
+     "y": 80,
+     "width": 16,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 120
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "name": "mf9Vorrat99",
+     "type": "moebel",
+     "x": 112,
+     "y": 80,
+     "width": 16,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 120
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 15,
      "name": "iw8Theke4",
      "type": "moebel",
      "x": 128,
@@ -825,11 +871,11 @@
      ]
     },
     {
-     "id": 14,
+     "id": 16,
      "name": "rv5Kasse",
      "type": "moebel",
      "x": 168,
-     "y": 90,
+     "y": 92,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -848,7 +894,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 17,
      "name": "mf8Spielautomat",
      "type": "moebel",
      "x": 16,
@@ -871,7 +917,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 18,
      "name": "pd6Kiste",
      "type": "moebel",
      "x": 192,
@@ -894,7 +940,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 19,
      "name": "rv5Topfpflanze",
      "type": "moebel",
      "x": 192,
@@ -917,7 +963,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 20,
      "name": "cc4Fussmatte",
      "type": "moebel",
      "x": 48,
@@ -940,7 +986,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 21,
      "name": "cc8TuerSuedGlas",
      "type": "moebel",
      "x": 48,

@@ -82,7 +82,8 @@ def test_auftragssatz_und_bezug():
     skript = (
         "const {AUFTRAGSSATZ,hauptwoerter}=require('./pipeline/abenteuer/spielverlauf-auftraege.cjs');"
         "console.log(JSON.stringify([AUFTRAGSSATZ.test('Bringst du mir die Kiste?'),"
-        "AUFTRAGSSATZ.test('Die Kiste steht dort.'),[...hauptwoerter('Die Kiste auf den Dachboden bringen.')]]));"
+        "AUFTRAGSSATZ.test('Die Kiste steht dort.'),"
+        "[...hauptwoerter('Die Kiste auf den Dachboden bringen.')]]));"
     )
     assert json.loads(_node("-e", skript).stdout) == [True, False, ["kiste", "dachb"]]
 
@@ -117,4 +118,5 @@ def test_offene_funde_unter_der_obergrenze(tmp_path):
         k: (n, OBERGRENZEN[k]) for k, n in gezaehlt.items() if k in OBERGRENZEN and n > OBERGRENZEN[k]
     }
     unbekannt = {k: n for k, n in gezaehlt.items() if k not in OBERGRENZEN and k != ("G10", "zuoft")}
-    assert not zu_viele and not unbekannt, f"Mehr Funde als Obergrenze: {zu_viele}; ohne Obergrenze: {unbekannt}"
+    meldung = f"Mehr Funde als Obergrenze: {zu_viele}; ohne Obergrenze: {unbekannt}"
+    assert not zu_viele and not unbekannt, meldung

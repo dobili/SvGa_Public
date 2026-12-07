@@ -53,7 +53,7 @@ STANDARD_TIEFE = 14
 # Bekannte Funde, die so bleiben dürfen: Aufgaben-ID → Grund.
 GEPRUEFT: dict[str, str] = {}
 # Obergrenze der offenen Funde im Dauertest; sinkt nur (Stand 7.12.2026 nach dem ersten Lauf).
-OBERGRENZE_FUNDE = 10_000
+OBERGRENZE_FUNDE = 0
 
 
 def aufgaben() -> list[dict]:

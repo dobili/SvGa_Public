@@ -26,7 +26,8 @@ const OHNE_FIGUR = new Set(["erzaehler", "held", "ambrose", ""]);
 /** Stand der Dinge, an dem Wirkungen erkannt werden. */
 function aufnahme(st, ladenwaren) {
   const nadel = {};
-  for (const [k, v] of Object.entries(st.vars)) if (/^nadel[A-Z]/.test(k)) nadel[k] = Number(v) || 0;
+  for (const [k, v] of Object.entries(st.vars))
+    if (/^nadel[A-Z]/.test(k)) nadel[k] = Number(v) || 0;
   const huelle = st.folgen?.huelle || {};
   return {
     zeit: st.zeitachse.length,
@@ -42,13 +43,18 @@ function aufnahme(st, ladenwaren) {
 function unterschied(st, vor, jetzt) {
   const neu = [];
   const ab = jetzt.zeit >= vor.zeit ? vor.zeit : 0;
-  for (const e of st.zeitachse.slice(ab)) if (e.art === "karte") neu.push({ art: "karte", was: e.karte });
-  for (const [k, v] of Object.entries(jetzt.nadel)) if (v > (vor.nadel[k] || 0)) neu.push({ art: "nadel", was: k });
-  for (const g of jetzt.besitz) if (!vor.besitz.has(g)) neu.push({ art: "gegenstand", was: g });
+  for (const e of st.zeitachse.slice(ab))
+    if (e.art === "karte") neu.push({ art: "karte", was: e.karte });
+  for (const [k, v] of Object.entries(jetzt.nadel))
+    if (v > (vor.nadel[k] || 0)) neu.push({ art: "nadel", was: k });
+  for (const g of jetzt.besitz)
+    if (!vor.besitz.has(g)) neu.push({ art: "gegenstand", was: g });
   // Merker und Laden gehören zum laufenden Dialog; ein neuer Dialog beginnt ohne sie.
   const gleicherDialog = jetzt.dialog === vor.dialog;
-  for (const f of jetzt.funde) if (!gleicherDialog || !vor.funde.has(f)) neu.push({ art: "fund", was: f });
-  if (jetzt.laden && (!gleicherDialog || !vor.laden)) neu.push({ art: "kauf", was: "Laden" });
+  for (const f of jetzt.funde)
+    if (!gleicherDialog || !vor.funde.has(f)) neu.push({ art: "fund", was: f });
+  if (jetzt.laden && (!gleicherDialog || !vor.laden))
+    neu.push({ art: "kauf", was: "Laden" });
   return neu;
 }
 
@@ -56,7 +62,9 @@ function unterschied(st, vor, jetzt) {
 function reaktion(ctx) {
   const { st, welt } = ctx;
   const ladenwaren = new Set(
-    welt.laeden.flatMap((l) => l.angebot.filter((w) => w.art === "gegenstand").map((w) => w.kennung)),
+    welt.laeden.flatMap((l) =>
+      l.angebot.filter((w) => w.art === "gegenstand").map((w) => w.kennung),
+    ),
   );
   let vor = aufnahme(st, ladenwaren);
   let stelle = "";
@@ -75,7 +83,14 @@ function reaktion(ctx) {
     });
   const lies = (herkunft) => {
     const jetzt = aufnahme(st, ladenwaren);
-    const neu = unterschied(st, vor, jetzt).map((w) => ({ ...w, stelle, karte: st.karte, wer, herkunft, dialoge: 0 }));
+    const neu = unterschied(st, vor, jetzt).map((w) => ({
+      ...w,
+      stelle,
+      karte: st.karte,
+      wer,
+      herkunft,
+      dialoge: 0,
+    }));
     offen.push(...neu);
     vor = jetzt;
     return neu;

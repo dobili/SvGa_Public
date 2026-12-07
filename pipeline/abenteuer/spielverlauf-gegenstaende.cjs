@@ -45,14 +45,17 @@ const STAMM = {
 
 /** Alle Gegenstandskennungen der Daten (Läden, Quest-Wirkungen). */
 function gegenstandsliste() {
-  const lesen = (datei) => JSON.parse(fs.readFileSync(path.join(DATEN, datei), "utf8"));
+  const lesen = (datei) =>
+    JSON.parse(fs.readFileSync(path.join(DATEN, datei), "utf8"));
   const kennungen = new Set();
   for (const l of lesen("laeden.json").laeden)
-    for (const w of l.angebot) if (w.art === "gegenstand") kennungen.add(w.kennung);
+    for (const w of l.angebot)
+      if (w.art === "gegenstand") kennungen.add(w.kennung);
   for (const q of lesen("quests.json").quests)
     for (const s of q.schritte)
       for (const w of s.wirkungen || [])
-        if (w.art === "gegenstand" || w.art === "gegenstandWeg") kennungen.add(w.gegenstand);
+        if (w.art === "gegenstand" || w.art === "gegenstandWeg")
+          kennungen.add(w.gegenstand);
   return [...kennungen];
 }
 
@@ -130,4 +133,10 @@ function gegenstaende(ctx) {
   };
 }
 
-module.exports = { gegenstaende, gegenstandsliste, STAMM, muster, BesitzMitProtokoll };
+module.exports = {
+  gegenstaende,
+  gegenstandsliste,
+  STAMM,
+  muster,
+  BesitzMitProtokoll,
+};

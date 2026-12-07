@@ -15,16 +15,29 @@ const KURZ = 140;
 /** Markdown-Text: Kopf mit Läufen, dann je Prüfung eine Tabelle, sortiert nach Läufen und Zahl. */
 function berichtText(funde, antworten, pruefungen) {
   const zeilen = ["# Spieltest P2b: Prüfungen im Spielverlauf", ""];
-  zeilen.push(`Läufe: ${antworten.map((a) => a.art + (a.fehler ? ` (${a.fehler})` : "")).join(", ")}`, "");
+  zeilen.push(
+    `Läufe: ${antworten.map((a) => a.art + (a.fehler ? ` (${a.fehler})` : "")).join(", ")}`,
+    "",
+  );
   for (const p of Object.keys(TITEL)) {
     if (!pruefungen.includes(p.toLowerCase())) continue;
     const meine = funde
       .filter((f) => f.pruefung === p)
-      .sort((a, b) => b.laeufe.length - a.laeufe.length || (b.zahl || b.anzahl) - (a.zahl || a.anzahl));
+      .sort(
+        (a, b) =>
+          b.laeufe.length - a.laeufe.length ||
+          (b.zahl || b.anzahl) - (a.zahl || a.anzahl),
+      );
     zeilen.push(`## ${TITEL[p]}: ${meine.length} Funde`, "");
     const typen = {};
     for (const f of meine) typen[f.typ] = (typen[f.typ] || 0) + 1;
-    if (meine.length) zeilen.push(`Typen: ${Object.entries(typen).map(([t, n]) => `${t} ${n}`).join(", ")}`, "");
+    if (meine.length)
+      zeilen.push(
+        `Typen: ${Object.entries(typen)
+          .map(([t, n]) => `${t} ${n}`)
+          .join(", ")}`,
+        "",
+      );
     meine.forEach((f, i) => {
       const text = f.text.replace(/\s+/g, " ");
       zeilen.push(
@@ -38,9 +51,14 @@ function berichtText(funde, antworten, pruefungen) {
   }
   for (const a of antworten)
     if (a.neuladen?.length) {
-      zeilen.push(`## P13 Neuladen-Protokoll ${a.art} (Münzen, Karten, Gegenstände vor → nach)`, "");
+      zeilen.push(
+        `## P13 Neuladen-Protokoll ${a.art} (Münzen, Karten, Gegenstände vor → nach)`,
+        "",
+      );
       for (const n of a.neuladen)
-        zeilen.push(`- ${n.knoten}: ${JSON.stringify(n.vorher)} → ${JSON.stringify(n.nachher)}`);
+        zeilen.push(
+          `- ${n.knoten}: ${JSON.stringify(n.vorher)} → ${JSON.stringify(n.nachher)}`,
+        );
       zeilen.push("");
     }
   return zeilen.join("\n");

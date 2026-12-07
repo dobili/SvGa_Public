@@ -42,7 +42,11 @@ function neuladen(ctx) {
     const neu = [];
     for (const e of st.zeitachse.slice(ab)) {
       if (e.art === "karte") neu.push(`karte:${e.karte}`);
-      if (e.art === "muenzen" && e.anzahl > 0 && BELOHNUNGSQUELLEN.has(e.quelle))
+      if (
+        e.art === "muenzen" &&
+        e.anzahl > 0 &&
+        BELOHNUNGSQUELLEN.has(e.quelle)
+      )
         neu.push(`muenzen:${e.quelle}:${e.anzahl}`);
     }
     for (const g of st.besitz) if (!besitz.has(g)) neu.push(`gegenstand:${g}`);
@@ -69,7 +73,11 @@ function neuladen(ctx) {
     beginn(z) {
       if (z.abgebrochen) {
         geladen.add(z.abgebrochen);
-        st.neuladenProtokoll.push({ knoten: z.abgebrochen, vorher, nachher: stand(st) });
+        st.neuladenProtokoll.push({
+          knoten: z.abgebrochen,
+          vorher,
+          nachher: stand(st),
+        });
       }
       lies(null); // was zwischen den Dialogen entstand, gehört keinem Dialog
       knoten = z.knoten;

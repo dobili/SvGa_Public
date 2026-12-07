@@ -23,7 +23,19 @@ ZEITBUDGET_SEKUNDEN = 900
 # Offene Funde je Prüfung und Typ im Lauf „gruendlich/1“ (Stand 7.12.2026, erster Lauf); darf nur
 # sinken. Nicht aufgeführte Typen (G10 zuoft: Die Simulation spricht Figuren hunderte Male an) zählen
 # nicht; G10 zweimalerklaert zählt.
-OBERGRENZEN: dict[tuple[str, str], int] = {}
+OBERGRENZEN: dict[tuple[str, str], int] = {
+    ("G7", "fehlt"): 1,
+    ("G7", "doppelt"): 1,
+    ("G5", "verlangt"): 2,
+    ("G10", "zweimalerklaert"): 0,
+    ("X1", "mehrzahl"): 0,
+    ("X1", "name"): 0,
+    ("X8", "kauf"): 10,
+    ("X8", "kauf-ohneFigur"): 5,
+    ("X8", "fund"): 22,
+    ("X8", "fund-ohneFigur"): 47,
+    ("X8", "karte"): 10,
+}
 
 
 def _node(*argumente: str) -> subprocess.CompletedProcess[str]:

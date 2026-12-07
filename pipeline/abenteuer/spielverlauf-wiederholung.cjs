@@ -22,7 +22,9 @@ const NAEHE = 45;
 const MIN_WECHSELSATZ = 12;
 /** Wie brettbeispiel.py: Glossarbegriffe, die im Dialog allgemein gemeint sind. */
 const ALLGEMEIN = new Set(
-  `Figur|Material|Zeit|Linie|Reihe|Matt|Schach|Ruhe|Raum|Spannung|Remis|Motiv|Engine|Notation|Blitz|Studie|Falle|Opfer|Drohung|Tausch|Halbzug|Endspiel|Mittelspiel|Eröffnung|FIDE|Kandidat|Scharf|Haken|Basis|Qualität|Aktivität|Tempo|Schwäche|Initiative|Kombination|Elo-Zahl|Wertungszahl|Repertoire|Partieformular|Schachuhr|Bedenkzeit|Lange Partie|Klassische Partie|Freie Partie|Schnellschach|Kontrollieren|Hängen|Einstellen|Zugrecht|Kurze und lange Seite|Lange Seite|Mattbild|Loch (Bauernloch)|Loch|Flügel|Batterie|Brückenbau`.split("|"),
+  `Figur|Material|Zeit|Linie|Reihe|Matt|Schach|Ruhe|Raum|Spannung|Remis|Motiv|Engine|Notation|Blitz|Studie|Falle|Opfer|Drohung|Tausch|Halbzug|Endspiel|Mittelspiel|Eröffnung|FIDE|Kandidat|Scharf|Haken|Basis|Qualität|Aktivität|Tempo|Schwäche|Initiative|Kombination|Elo-Zahl|Wertungszahl|Repertoire|Partieformular|Schachuhr|Bedenkzeit|Lange Partie|Klassische Partie|Freie Partie|Schnellschach|Kontrollieren|Hängen|Einstellen|Zugrecht|Kurze und lange Seite|Lange Seite|Mattbild|Loch (Bauernloch)|Loch|Flügel|Batterie|Brückenbau`.split(
+    "|",
+  ),
 );
 const ERKLAERT =
   /\b(?:heißt|heissen|nennt man|nennen wir|nennt sich|bedeutet|das ist|ist ein|ist eine|ist der|ist die|ist das|so nennt)\b/i;
@@ -34,7 +36,9 @@ function wechselsaetze() {
   const ordner = path.join(HAUPT, "inhalte", "abenteuer", "dialoge", "de");
   const alle = new Set();
   for (const datei of fs.readdirSync(ordner).filter((d) => d.endsWith(".ink")))
-    for (const m of fs.readFileSync(path.join(ordner, datei), "utf8").matchAll(/\{[~&!]([^{}\n]*)\}/g))
+    for (const m of fs
+      .readFileSync(path.join(ordner, datei), "utf8")
+      .matchAll(/\{[~&!]([^{}\n]*)\}/g))
       for (const alt of m[1].split("|")) {
         const n = normal(alt.replace(/#\S+/g, ""));
         if (n.length >= MIN_WECHSELSATZ) alle.add(n);
@@ -44,14 +48,22 @@ function wechselsaetze() {
 
 /** Glossarbegriffe als Muster (Wortanfang, wie brettbeispiel.py begriffe). */
 function glossarmuster() {
-  const g = JSON.parse(fs.readFileSync(path.join(HAUPT, "app", "public", "daten", "de", "a1", "glossar.json"), "utf8"));
+  const g = JSON.parse(
+    fs.readFileSync(
+      path.join(HAUPT, "app", "public", "daten", "de", "a1", "glossar.json"),
+      "utf8",
+    ),
+  );
   const muster = [];
   for (const e of g.eintraege) {
     const kurz = e.begriff.replace(/\s*\(.*\)/, "");
     if (ALLGEMEIN.has(kurz) || ALLGEMEIN.has(e.begriff)) continue;
     const stamm = kurz.length > 5 ? kurz.replace(/e$/, "") : kurz;
     const maskiert = stamm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    muster.push([e.begriff, new RegExp("(?<![A-Za-zÄÖÜäöüß])" + maskiert, "i")]);
+    muster.push([
+      e.begriff,
+      new RegExp("(?<![A-Za-zÄÖÜäöüß])" + maskiert, "i"),
+    ]);
   }
   return muster;
 }
@@ -71,17 +83,32 @@ function wiederholung(ctx) {
     zeile(z) {
       const n = normal(z.text);
       if (n.length >= MIN_ZEICHEN && !ausgenommen(n)) {
-        const e = zeilen.get(n) || { n: 0, stelle: z.stelle, karte: z.karte, text: z.text, knoten: z.knoten };
+        const e = zeilen.get(n) || {
+          n: 0,
+          stelle: z.stelle,
+          karte: z.karte,
+          text: z.text,
+          knoten: z.knoten,
+        };
         e.n += 1;
         zeilen.set(n, e);
       }
-      if (["erzaehler", "held", "ambrose"].includes(z.wer) || !ERKLAERT.test(z.text)) return;
+      if (
+        ["erzaehler", "held", "ambrose"].includes(z.wer) ||
+        !ERKLAERT.test(z.text)
+      )
+        return;
       for (const [begriff, m] of begriffe) {
         // Erklärt wird nur, wenn das Erklärwort kurz nach dem Begriff folgt („Eine Gabel ist …“).
         const treffer = m.exec(z.text);
-        if (!treffer || !ERKLAERT.test(z.text.slice(treffer.index, treffer.index + NAEHE))) continue;
+        if (
+          !treffer ||
+          !ERKLAERT.test(z.text.slice(treffer.index, treffer.index + NAEHE))
+        )
+          continue;
         const je = erklaerer.get(begriff) || new Map();
-        if (!je.has(z.wer)) je.set(z.wer, { stelle: z.stelle, karte: z.karte, text: z.text });
+        if (!je.has(z.wer))
+          je.set(z.wer, { stelle: z.stelle, karte: z.karte, text: z.text });
         erklaerer.set(begriff, je);
       }
     },
@@ -104,7 +131,10 @@ function wiederholung(ctx) {
         ctx.melde({
           pruefung: "G10",
           typ: "zweimalerklaert",
-          schluessel: `${begriff}|${stimmen.map(([w]) => w).sort().join("+")}`,
+          schluessel: `${begriff}|${stimmen
+            .map(([w]) => w)
+            .sort()
+            .join("+")}`,
           stelle: stimmen.map(([, s]) => s.stelle).join(" / "),
           karte: stimmen[0][1].karte,
           text: stimmen.map(([w, s]) => `${w}: ${s.text}`).join("  ||  "),

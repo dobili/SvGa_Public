@@ -15,11 +15,25 @@ const os = require("os");
 const path = require("path");
 const { spawn } = require("child_process");
 const { ladeWelt, neuerStand } = require("./gesamtsimulation-regeln.cjs");
-const { erkunde, nachholen, rueckkehr, sackgasse, SCHRITTE } = require("./gesamtsimulation.cjs");
-const { spieleChaos, weitestesGebiet, KAUFARTEN } = require("./gesamtsimulation-chaos.cjs");
+const {
+  erkunde,
+  nachholen,
+  rueckkehr,
+  sackgasse,
+  SCHRITTE,
+} = require("./gesamtsimulation.cjs");
+const {
+  spieleChaos,
+  weitestesGebiet,
+  KAUFARTEN,
+} = require("./gesamtsimulation-chaos.cjs");
 const { eiligerSpieler } = require("./ambrose-danach-eilig.cjs");
 const { launischerSpieler } = require("./ambrose-danach-launisch.cjs");
-const { neueFundsammlung, neuerMitleser, option } = require("./spielverlauf-kern.cjs");
+const {
+  neueFundsammlung,
+  neuerMitleser,
+  option,
+} = require("./spielverlauf-kern.cjs");
 const { GEPRUEFT } = require("./spielverlauf-geprueft.cjs");
 const { gegenstaende } = require("./spielverlauf-gegenstaende.cjs");
 const { auftraege } = require("./spielverlauf-auftraege.cjs");
@@ -31,7 +45,14 @@ const { berichtText } = require("./spielverlauf-bericht.cjs");
 
 const MS = 1000;
 /** Die Prüfungen im gewöhnlichen Lauf (alle außer P13, das den Chaos-Spieler braucht). */
-const PRUEFUNGEN = { g7: gegenstaende, g5: auftraege, g10: wiederholung, x1: angesprochene, x8: reaktion, p13: neuladen };
+const PRUEFUNGEN = {
+  g7: gegenstaende,
+  g5: auftraege,
+  g10: wiederholung,
+  x1: angesprochene,
+  x8: reaktion,
+  p13: neuladen,
+};
 /** Schritte des Chaos-Spielers je Startwert für P13. */
 const CHAOS_SCHRITTE = [400, 1200, 3000];
 
@@ -42,12 +63,26 @@ function einzellauf(art, pruefungen, sekunden) {
   const welt = ladeWelt();
   const st = neuerStand(sw);
   const sammlung = neueFundsammlung(GEPRUEFT);
-  const namen = spieler === "chaos" ? ["p13"] : pruefungen.filter((p) => p !== "p13");
-  st.leser = neuerMitleser(welt, st, art, sammlung, namen.map((p) => PRUEFUNGEN[p]));
+  const namen =
+    spieler === "chaos" ? ["p13"] : pruefungen.filter((p) => p !== "p13");
+  st.leser = neuerMitleser(
+    welt,
+    st,
+    art,
+    sammlung,
+    namen.map((p) => PRUEFUNGEN[p]),
+  );
   const frist = Date.now() + sekunden * MS;
   if (spieler === "chaos") {
     Object.assign(st, { echt: true, protokoll: [] });
-    const h = { erkunde, nachholen, rueckkehr, sackgasse, SCHRITTE, ...SCHRITTE };
+    const h = {
+      erkunde,
+      nachholen,
+      rueckkehr,
+      sackgasse,
+      SCHRITTE,
+      ...SCHRITTE,
+    };
     spieleChaos(welt, st, h, Number(n), KAUFARTEN[sw % KAUFARTEN.length]);
     erkunde(welt, st, frist, weitestesGebiet(st));
   } else {
@@ -58,7 +93,8 @@ function einzellauf(art, pruefungen, sekunden) {
     rueckkehr(welt, st, frist, SCHRITTE);
   }
   st.leser.laufende();
-  const stat = spieler === "chaos" ? { neuladen: st.neuladenProtokoll || [] } : {};
+  const stat =
+    spieler === "chaos" ? { neuladen: st.neuladenProtokoll || [] } : {};
   return { funde: [...sammlung.funde.values()], ...stat };
 }
 
@@ -71,11 +107,22 @@ function startePool(auftraege_, prozesse, argsFuer) {
     const weiter = () => {
       while (laufend < prozesse && naechster < auftraege_.length) {
         const art = auftraege_[naechster++];
-        const datei = path.join(os.tmpdir(), `spielverlauf-${process.pid}-${naechster}.json`);
+        const datei = path.join(
+          os.tmpdir(),
+          `spielverlauf-${process.pid}-${naechster}.json`,
+        );
         laufend++;
-        const kind = spawn(process.execPath, [__filename, ...argsFuer(art), "--ausgabe", datei], { stdio: ["ignore", "inherit", "inherit"] });
+        const kind = spawn(
+          process.execPath,
+          [__filename, ...argsFuer(art), "--ausgabe", datei],
+          { stdio: ["ignore", "inherit", "inherit"] },
+        );
         kind.on("exit", (code) => {
-          let antwort = { art, fehler: `Prozess endete mit ${code}`, funde: [] };
+          let antwort = {
+            art,
+            fehler: `Prozess endete mit ${code}`,
+            funde: [],
+          };
           try {
             antwort = { art, ...JSON.parse(fs.readFileSync(datei, "utf8")) };
           } catch {
@@ -98,7 +145,12 @@ function fuehreZusammen(antworten) {
   const alle = new Map();
   for (const a of antworten)
     for (const f of a.funde) {
-      const e = alle.get(f.schluessel) || { ...f, laeufe: [], anzahl: 0, zahl: 0 };
+      const e = alle.get(f.schluessel) || {
+        ...f,
+        laeufe: [],
+        anzahl: 0,
+        zahl: 0,
+      };
       e.anzahl += f.anzahl;
       e.zahl = Math.max(e.zahl || 0, f.zahl || 0);
       for (const l of f.laeufe) if (!e.laeufe.includes(l)) e.laeufe.push(l);
@@ -109,7 +161,11 @@ function fuehreZusammen(antworten) {
 
 async function hauptprogramm(liste) {
   const einzel = option(liste, "--einzel", "");
-  const pruefungen = option(liste, "--pruefung", Object.keys(PRUEFUNGEN).join(",")).split(",");
+  const pruefungen = option(
+    liste,
+    "--pruefung",
+    Object.keys(PRUEFUNGEN).join(","),
+  ).split(",");
   const sekunden = Number(option(liste, "--sekunden", "300"));
   if (einzel) {
     const ergebnis = einzellauf(einzel, pruefungen, sekunden);
@@ -118,22 +174,44 @@ async function hauptprogramm(liste) {
     else console.log(JSON.stringify(ergebnis, null, 1));
     return 0;
   }
-  const startwerte = option(liste, "--startwerte", "1,2,3").split(",").map(Number);
-  const spieler = option(liste, "--spieler", "gruendlich,eilig,launisch").split(",");
+  const startwerte = option(liste, "--startwerte", "1,2,3")
+    .split(",")
+    .map(Number);
+  const spieler = option(liste, "--spieler", "gruendlich,eilig,launisch").split(
+    ",",
+  );
   const arten = [];
-  if (pruefungen.some((p) => p !== "p13")) for (const s of spieler) for (const w of startwerte) arten.push(`${s}/${w}`);
-  if (pruefungen.includes("p13")) startwerte.forEach((w, i) => arten.push(`chaos/${w}/${CHAOS_SCHRITTE[i % CHAOS_SCHRITTE.length]}`));
-  const args = (art) => ["--einzel", art, "--pruefung", pruefungen.join(","), "--sekunden", String(sekunden)];
-  const antworten = await startePool(arten, Number(option(liste, "--prozesse", String(Math.max(1, os.cpus().length)))), args);
+  if (pruefungen.some((p) => p !== "p13"))
+    for (const s of spieler)
+      for (const w of startwerte) arten.push(`${s}/${w}`);
+  if (pruefungen.includes("p13"))
+    startwerte.forEach((w, i) =>
+      arten.push(`chaos/${w}/${CHAOS_SCHRITTE[i % CHAOS_SCHRITTE.length]}`),
+    );
+  const args = (art) => [
+    "--einzel",
+    art,
+    "--pruefung",
+    pruefungen.join(","),
+    "--sekunden",
+    String(sekunden),
+  ];
+  const antworten = await startePool(
+    arten,
+    Number(option(liste, "--prozesse", String(Math.max(1, os.cpus().length)))),
+    args,
+  );
   const funde = fuehreZusammen(antworten);
   const text = berichtText(funde, antworten, pruefungen);
   const datei = option(liste, "--bericht", "");
   if (datei) fs.writeFileSync(datei, text);
   const json = option(liste, "--json", "");
-  if (json) fs.writeFileSync(json, JSON.stringify({ funde, antworten }, null, 1));
+  if (json)
+    fs.writeFileSync(json, JSON.stringify({ funde, antworten }, null, 1));
   console.log(text);
   return funde.length > 0 ? 1 : 0;
 }
 
-if (require.main === module) hauptprogramm(process.argv.slice(2)).then((c) => (process.exitCode = c));
+if (require.main === module)
+  hauptprogramm(process.argv.slice(2)).then((c) => (process.exitCode = c));
 module.exports = { einzellauf, fuehreZusammen, PRUEFUNGEN };

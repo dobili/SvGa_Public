@@ -31,7 +31,9 @@ function sprecherAus(tags) {
  */
 function stelleAus(knoten, geschichte) {
   const pfad = geschichte.state.currentPathString || "";
-  return knoten.split(".")[0] + "." + (pfad.split(".")[0] || knoten.split(".")[1]);
+  return (
+    knoten.split(".")[0] + "." + (pfad.split(".")[0] || knoten.split(".")[1])
+  );
 }
 
 /** Sammelt Funde; GEPRUEFT (Schlüssel → Grund) nimmt bekannte Ausnahmen heraus. */
@@ -42,7 +44,12 @@ function neueFundsammlung(geprueft) {
     melde(lauf, f) {
       const schluessel = `${f.pruefung}|${f.typ}|${f.schluessel}`;
       if (geprueft[schluessel]) return;
-      const fund = funde.get(schluessel) || { ...f, schluessel, laeufe: [], anzahl: 0 };
+      const fund = funde.get(schluessel) || {
+        ...f,
+        schluessel,
+        laeufe: [],
+        anzahl: 0,
+      };
       fund.anzahl += 1;
       if (!fund.laeufe.includes(lauf)) fund.laeufe.push(lauf);
       funde.set(schluessel, fund);
@@ -70,11 +77,20 @@ function neuerMitleser(welt, st, lauf, sammlung, pruefungen) {
     beginn(knoten, geschichte) {
       const abgebrochen = offen; // kein ende() vor diesem beginn: Neuladen mitten im Dialog
       offen = { knoten, karte: st.karte, geschichte };
-      alle("beginn", { ...offen, ...grund(geschichte), abgebrochen: abgebrochen?.knoten || null });
+      alle("beginn", {
+        ...offen,
+        ...grund(geschichte),
+        abgebrochen: abgebrochen?.knoten || null,
+      });
     },
     zeile(text, tags) {
       const sauber = text.trim();
-      if (!sauber || !offen || (tags || []).some((t) => t.trim() === "erinnerung")) return;
+      if (
+        !sauber ||
+        !offen ||
+        (tags || []).some((t) => t.trim() === "erinnerung")
+      )
+        return;
       alle("zeile", {
         ...offen,
         ...grund(offen.geschichte),
@@ -103,4 +119,11 @@ function option(liste, name, vorgabe) {
   return i >= 0 && liste[i + 1] !== undefined ? liste[i + 1] : vorgabe;
 }
 
-module.exports = { OHNE_PLATZ, sprecherAus, stelleAus, neueFundsammlung, neuerMitleser, option };
+module.exports = {
+  OHNE_PLATZ,
+  sprecherAus,
+  stelleAus,
+  neueFundsammlung,
+  neuerMitleser,
+  option,
+};

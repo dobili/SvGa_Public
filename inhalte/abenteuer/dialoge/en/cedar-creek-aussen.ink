@@ -527,7 +527,7 @@ Only on the way to the jetty, between the cedar hedges, do you hear Ambrose agai
 {not nachtImLesesaal and not endeAkt1Gesehen: You're not going back yet. You two are the advance party. #sprecher:erzaehler}
 - (wahl)
 + {nachtImLesesaal or endeAkt1Gesehen} [Ride to Maple Falls]
-    The bus rolls along the country road. Outside, the cedars go by. #sprecher:erzaehler #szenenbild:busfahrt
+    The bus rolls along the country road. Behind you the cedars grow smaller. #sprecher:erzaehler #szenenbild:busfahrtZedern
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [Talk to the bus driver]

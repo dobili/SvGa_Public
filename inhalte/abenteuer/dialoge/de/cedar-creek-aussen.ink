@@ -528,7 +528,7 @@ Der Bus nach Maple Falls. Der Motor tuckert im Leerlauf. #sprecher:erzaehler #kl
 {not nachtImLesesaal and not endeAkt1Gesehen: Du fährst noch nicht mit. Ihr seid die Vorhut. #sprecher:erzaehler}
 - (wahl)
 + {nachtImLesesaal or endeAkt1Gesehen} [Nach Maple Falls fahren]
-    Der Bus rollt die Landstraße entlang. Draußen ziehen die Zedern vorbei. #sprecher:erzaehler #szenenbild:busfahrt
+    Der Bus rollt die Landstraße entlang. Hinter dir werden die Zedern kleiner. #sprecher:erzaehler #szenenbild:busfahrtZedern
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [Mit dem Busfahrer reden]

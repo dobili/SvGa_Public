@@ -1,5 +1,29 @@
 {
   "moebel": {
+    "rq12BlechdoseBlatt": {
+      "quelle": "spiel/eigene/blechdose_blatt.png",
+      "breite": 10,
+      "hoehe": 9,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "alt",
+      "stil": "einfach",
+      "begehbar": true,
+      "begehbar_grund": "liegt klein im Gras unter dem Busch",
+      "beschreibung": "Rostige Blechdose mit vergilbtem Blatt (flach gezeichnet, werkzeuge/akt1_bilder_0812.py, 8.12.2026; Fund Formular 1857 an der Landstraße)"
+    },
+    "rq12SchluesselRostig": {
+      "quelle": "spiel/eigene/schluessel_rostig.png",
+      "breite": 12,
+      "hoehe": 6,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "alt",
+      "stil": "einfach",
+      "begehbar": true,
+      "begehbar_grund": "liegt klein im Schilf am Ufer",
+      "beschreibung": "Großer rostiger Schlüssel mit rundem Griff (flach gezeichnet, werkzeuge/akt1_bilder_0812.py, 8.12.2026; Fund im Schilf am Steg, Cedar Creek)"
+    },
     "rq12AngelHalter": {
       "quelle": "spiel/eigene/angel_halter.png",
       "breite": 32,

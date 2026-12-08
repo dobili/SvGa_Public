@@ -55,6 +55,7 @@
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
   ],
   "objekte": [
+    { "moebel": "rq12BlechdoseBlatt", "feld": [99, 13], "versatz": [4, 10], "wenn": "nicht gefundenFormular1857" },
     { "moebel": "fz11TraktorRechts", "feld": [37, 12], "bauteil_ok": true },
     { "moebel": "pdEimer", "feld": [50, 16], "versatz": [-2, 2] },
     { "moebel": "pdEimer", "feld": [50, 17], "versatz": [3, -4] },
@@ -3762,10 +3763,7 @@
       "auf": "flohmarktTischA",
       "versatz": [5, 3]
     },
-    {
-      "moebel": "mf8FlohmarktTischB",
-      "feld": [92, 23]
-    },
+    { "moebel": "mf8FlohmarktTischB", "feld": [92, 23], "id": "flohmarktTischB" },
     {
       "moebel": "mf8FlohmarktTischC",
       "feld": [96, 22]
@@ -4702,7 +4700,9 @@
     {
       "moebel": "ccKorn",
       "feld": [38, 5]
-    }
+    },
+    { "moebel": "ccBankerlampe", "auf": "flohmarktTischB", "versatz": [-18, -2] },
+    { "moebel": "ccBankerlampe", "auf": "flohmarktTischB", "versatz": [-2, -2] }
   ],
   "ausloeser": [
     {

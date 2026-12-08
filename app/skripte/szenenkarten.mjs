@@ -138,7 +138,7 @@ const KENNUNG_ALIAS = { hale: "grahamHale" };
  * Warum: `figur.victor.name` ist „{rivale} Hale“; ohne Ersetzung stand der Platzhalter in den Karten.
  */
 export function merkeRivale(ereignisse) {
-  const treffer = ereignisse.find((e) => /^Victoria? Hale/.test(e.sprecher ?? ""));
+  const treffer = ereignisse.find((e) => /^Victor(ia)? Hale/.test(e.sprecher ?? ""));
   rivale = treffer ? treffer.sprecher.split(" ")[0] : "";
 }
 /** Präfixe der Szene für Begleiter (gefolge:, begleiter:), im Bericht als „(Begleitung)“. */

@@ -181,6 +181,8 @@ describe("Namen und Fotos (Lauf Akt 3, 7.12.2026)", () => {
     merkeRivale([zeile("mapleFalls.clubraum", "Victoria Hale", 1)]);
     expect(figurName("victor")).toBe("Victoria Hale");
     expect(figurName("haleClub")).toBe("Graham Hale");
+    merkeRivale([zeile("mapleFalls.clubraum", "Victor Hale", 1)]);
+    expect(figurName("victor")).toBe("Victor Hale");
     merkeRivale([]);
     expect(figurName("victor")).toContain("{rivale}");
   });

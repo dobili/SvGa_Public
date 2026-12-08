@@ -88,10 +88,10 @@ VAR ablauf = "szene"
 // Kapitel 18: Slick redet schnell und verstummt bei Mr. Odum (Stille S29: die Trompete setzt aus).
 ~ slickGetroffen = true
 Steintische mit eingelassenen Brettern, glatt gespielt von sehr vielen Händen. An zweien schlagen Leute auf die Uhren. #sprecher:erzaehler
-Daneben steht einer mit Kuriertasche. Er spielt im Stehen gegen die am Tisch, ohne hinzusehen, und redet dabei. #sprecher:erzaehler
+{angesprochen:Daneben steht einer mit Kuriertasche. Er spielt im Stehen gegen die am Tisch, ohne hinzusehen, und redet dabei.|Einer mit Kuriertasche lässt seine Partie am Steintisch stehen und kommt herüber. Über die Schulter ruft er noch zum Tisch zurück:} #sprecher:erzaehler
 Zwei Angriffe, ein Zug. Das nennt man Gabel, und ich esse damit. #sprecher:slick #stimmung:froh #brett:bauerngabel.1
 Schade um deinen Turm. #sprecher:slick #stimmung:froh
-Er schlägt auf die Uhr. Dann sieht er euch. #sprecher:erzaehler
+{angesprochen:Er schlägt auf die Uhr. Dann sieht er euch.|Am Tisch drückt jemand für ihn auf die Uhr. Er grinst euch an.} #sprecher:erzaehler
 Kundschaft! #sprecher:slick #stimmung:lacht
 Slick. Eigentlich Marcus, aber so nennt mich keiner. #sprecher:slick #stimmung:laechelt
 Nicht mal meine Mutter. #sprecher:slick #stimmung:laechelt

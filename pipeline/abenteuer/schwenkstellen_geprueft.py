@@ -14,8 +14,7 @@ Neue Stellen erst mit ``#schwenk:ZIEL`` versuchen, sonst hier mit Grund eintrage
 # heraus: Sie trägt seit dem 30.11.2026 ein Szenenbild und zählt nicht mehr.
 EINZELN: dict[str, str] = {
     "silicon-bay-lobby:Am nächsten Morgen wartet {rivale} draußen am Brunnen": "Der Brunnen steht "
-    "draußen auf siliconBay.aussen, wo {rivale} wartet (Spieltest Akt 3, 098); in der Lobby gibt es "
-    "keinen.",
+    "draußen (siliconBay.aussen), dort wartet {rivale}; Spieltest Akt 3, 098.",
     "capital-arena-aussen:Am Pressetisch sitzt Dr. Lin mit einer Mappe": "Spielt in der Halle (halleTuer "
     "mit nachher); Lin und Nova stehen dort, der Vorschlag halleTuer gilt der Außenkarte.",
     "port-delacroix-aussen:Sie geht hinüber zum Zelt.": "Mama verabschiedet sich als Begleiterin zum "

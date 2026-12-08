@@ -135,7 +135,7 @@ In the canyon, the echo answers. At the board, it doesn't. #sprecher:mira #stimm
 That's why I like the board. #sprecher:mira #stimmung:nachdenklich
 I'm Mira. Come to the garage by the motel tomorrow. #sprecher:mira #stimmung:laechelt
 If you're good, we'll play. If not, we'll play anyway, but shorter. #sprecher:mira #stimmung:laechelt
-She jumps off the stone and runs off barefoot across the hot sand, the board under her arm. #sprecher:erzaehler #gehe:miraStein>weiterFelsbogen>rennt>nebenbei
+She jumps off the stone and runs off barefoot across the hot sand, the board under her arm. #sprecher:erzaehler #gehe:miraStein>weiterFelsbogen>nebenbei
 -> END
 
 // ---------------------------------------------------------------- Die Versöhnung

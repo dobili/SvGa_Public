@@ -17,6 +17,7 @@ Außerhalb von Akt 1 sind fünf Sätze an die Karte angepasst (Pepe, Edna, Old P
 KLEIN = "Kleiner Gegenstand in der Hand, im Figurenbild nicht darstellbar und nicht nötig."
 
 GEPRUEFT: dict[str, str] = {
+    "bild:mamaZug:desert-springs-aussen.bahnhof_ende": KLEIN + " (blaues Heft unter dem Arm)",
     "bild:turnierleiterin:capital-arena-halle.runde3_vorher": (
         "Kleiner Gegenstand in der Hand (Prüfgerät), im Figurenbild nicht darstellbar und nicht nötig "
         "(Spieltest Akt 4, 242: vorher stand dort ein Mann, den es nicht gab)."

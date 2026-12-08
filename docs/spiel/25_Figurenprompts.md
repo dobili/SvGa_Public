@@ -10,6 +10,12 @@ Woher das Aussehen kommt, steht bei jeder Figur unter „Aussehen“: Story-Bibe
 Ortsblätter (`20`). Wo dort nichts steht, ist es passend erfunden und mit **frei** gekennzeichnet.
 Herkunft und Hautfarbe sind so vielfältig, wie die Bibel die Figuren anlegt.
 
+**Maßgebliche Prompts seit dem Neubau im Chibi-Stil (23.11.2026):** Die Prompts, mit denen der
+Autor die heutigen Figuren erzeugt hat, stehen im privaten Paket unter `ki-roh/zuordnung_*.json`
+(Feld `prompt` je Figur) und für die Bots der App unter `ki-roh/mappe19_auftraege.json`. Wer eine
+Figur neu erzeugen lässt, nimmt diesen Prompt als Grundlage und ändert nur das Nötige; die Prompts
+in diesem Dokument sind älter (Stil vor dem Neubau).
+
 ## So benutzen
 
 1. **PixelLab** (je Figur): „Create from Text“, Humanoid, v3, Leinwand 32×32, Ansicht „Low

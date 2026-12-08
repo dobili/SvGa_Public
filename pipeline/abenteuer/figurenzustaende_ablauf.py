@@ -35,6 +35,11 @@ WARTET_AUF_BILD: dict[tuple[str, str], str] = {
     # Tamsin am Boden); ihre Sitzbilder sind seit 26.11.2026 da (Mappe 18, P8, privat:
     # werkzeuge/pixellab_lieferung_2611.py).
     # Pruitts Rennreihe kam am 8.12.2026 (PixelLab, privat ki-roh/pruitt-rennen-0812.zip).
+    ("mira", "rennen"): (
+        "Weg Delacroix–Desert (8.12.2026): Mira springt vom Stein und läuft davon (>nebenbei, sie "
+        "verlässt das Bild); ohne Rennreihe nimmt die App die Gehbilder schneller (szene.ts), das "
+        "genügt für den kurzen Abgang. Bildwunsch für die PixelLab-Mappe."
+    ),
 }
 APP_TABELLE = (
     Path(__file__).resolve().parents[2] / "app" / "src" / "abenteuer" / "regeln" / "ohnesitzbild.json"

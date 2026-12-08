@@ -110,3 +110,24 @@ fehlgeschlagenen Baus öffnen und die letzten Zeilen schicken; Empfehlung mit M�
   Winterwald (Maru) ohne Lizenzangabe.
 - **Versionsnotizen (erledigt):** `versionsnotizen_entwurf.md` bis 0.3.159 nachgeführt, dazu ein
   Abschnitt „Schach-App: neu seit 0.3.55“, weil Leser beim Schritt beides bekommen.
+- **`pruefe-vor-main.mjs` (erledigt):** auf dem eingecheckten Stand nach `npm run build` alle
+  Punkte „ok“ (eingecheckt, 0.3.159 über 0.3.55, alles von main enthalten, Spielpaket
+  0.3.159-34bfd776 mit 3026 Dateien, echte Grafik, Fassung des Autors).
+- **CI (erledigt bis auf den Lauf des Freigabestands):** Auf beta 0.3.159 war der Oberflächentest
+  „Profil: Wertung in drei Kacheln“ in Chromium und WebKit rot: Er erwartete bei FIDE unter der
+  Tabelle noch „–“, seit 0.3.159 steht dort „unter 1660“. Test angepasst, lokal grün.
+- **Checkliste (erledigt):** `vor_main_checkliste.md` mit Stand 8.12. und Tabelle; Autorpunkte
+  B1, B4, B8, B9 und F1 als „beim Autor“ mit Empfehlung, gesammelt in AUFGABEN_AUTOR Q-REL1.
+- **AUFGABEN Teil 1 durchgesehen (erledigt):** 54 Punkte ohne Vorprüfung; selbst prüfbar und jetzt
+  vorgeprüft (N3400): N3034, N3020, N2997, N3026. Die übrigen brauchen Gerät, Ohr oder Geschmack
+  des Autors (Musik, Kamera, Joystick, Safari, Schwierigkeit, Bilder ansehen) oder sind
+  „Schon umgesetzt, Widerspruch genügt“. N3041 nennt veraltete Zahlen, N3403 korrigiert sie.
+
+## Offen mit Grund
+
+- **„Doppelte Meldungen, Banner“ (C):** Kein konkreter Befund in Docs und Spieltestberichten
+  gefunden; Rückfrage an den Hauptchat gestellt. Die doppelte Münzmeldung ist seit 0.3.153
+  behoben.
+- **Schritt nach main, Versionsnummer:** bewusst nicht erhöht (Auftrag), beim Autor (Q-REL1).
+- **Cloudflare-Protokoll:** nur einsehbar für den Autor; nötig nur, wenn beta nach der Übernahme
+  des Teilklons weiter rot baut (Q-CF1).

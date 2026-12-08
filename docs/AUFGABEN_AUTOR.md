@@ -865,3 +865,60 @@ Seiten werden nur verlinkt; die Tablebase passt offline nicht in die App (bis f�
       mit Gegnern im ganzen Land, die mit Hale war die letzte (so jetzt in der Story-Bibel). Der
       Roman sagt jetzt wie das Spiel „hundertsechzig Jahre lang darauf gestarrt“ statt „seit New
       York“. Schon umgesetzt, Widerspruch genügt.
+
+### Schlussrunde 8.12.2026 (Helfer, Zweig `schluss/release`)
+
+Test- und Entscheidungspunkte aus der Schlussrunde. Sie gehören inhaltlich zu Teil 1 (N34xx) und
+Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige nicht stören.
+
+- [ ] N3400. **Vorgeprüft in der Schlussrunde:** N3034 (Bots ohne Titel unter 2400: Dauertest
+      `titelregel.test.ts` grün, dazu jetzt auch die Stufennamen, siehe N3401), N3020 (Profilkarten
+      zuklappen: Oberflächentest „zuklappen, nach Neuladen zu, wieder aufklappen“ grün), N2997
+      (Besiegte Bots und Bot-Album: Oberflächentests grün), N3026 (Brocken: Luca, Erika, Johanna,
+      Samira, Elias, Tanaka, Ole, Melek und Opa Walter stehen mit ihren Stärken 945 bis 2496 in den
+      Daten der Orte). Bei diesen Punkten bleibt für dich nur der Eindruck am Handy.
+- [ ] N3401. **Namen der Spielstufen nach ihrer Stärke (Schach-App):** Schon umgesetzt,
+      Widerspruch genügt. Stufe 9 hieß „Großmeister“, gemessen spielt sie um 2050 (Lichess
+      Schnellschach, etwa FIDE 1800); Stufe 8 „Meister“ bei 1977. Nach deiner Titelregel (Titel erst
+      ab 2400) heißen sie jetzt: Stufe 7 „Erfahrener Vereinsspieler“ (vorher „Experte“), Stufe 8
+      „Turnierspieler“, Stufe 9 „Starker Turnierspieler“. Stufe 1 bis 6 und 10 (Engine) bleiben.
+      Ansehen unter Spielen › Gegner › Stufe.
+- [ ] N3402. **Lupe mit deutschen Eröffnungsnamen (Schach-Abenteuer):** Schon umgesetzt,
+      Widerspruch genügt. Die Lupe vor einer Partie zeigte englische Namen („Eröffnung: French
+      Defense“), jetzt „Französische Verteidigung“, „Italienische Partie“, „Spanische Partie“,
+      „Londoner System“ usw. Ansehen: vor einer Herausforderung mit der Lupe im Deck.
+- [ ] N3403. **Wirtschaft nachgestimmt (Schach-Abenteuer, ändert N3041):** Schon umgesetzt,
+      Widerspruch genügt. Seit die Endspielkarten zur Endspielfibel zusammengelegt sind, schenkt
+      Ward Karten, die man früher für 300 Münzen kaufte, und der geschenkte Bauernkompass enthält
+      die schwachen Felder (früher 110). Am Ende blieben 925 Münzen übrig. Jetzt kosten die
+      Dauerkarten ab Akt 3 mehr: Warnsignale 200 (vorher 160), Taktikspürnase 180 (140),
+      Figurenplatz 160 (120), Elementarmatt 220 (150), Endspielkompass 120 (80), Erkennungsbild 260
+      (180), Planfinder 180 (120), Phasenblick 140 (90). Der Lohn der Nachspiel-Abenteuer ist
+      halbiert (10 bis 15 Münzen), weil es danach nichts mehr zu kaufen gibt. Rechnung der
+      Gesamtsimulation: Am Ende hat der sparsame Spieler 455 Münzen (beim Abspann 155), der normale
+      450; jeder Clubkampf mindestens Silber, vor jedem Clubkampf eine leichte Karte kaufbar, jede
+      Dauerkarte erreichbar. Die Zahlen in N3041 (925 und 870) gelten nicht mehr.
+- [ ] N3404. **Bot-Texte zu ihrer Stärke (Schach-App):** Schon umgesetzt, Widerspruch genügt. Alle
+      81 Beschreibungen gelesen: Fast alle passen zu Stärke und Spielweise. Zu stark klangen nur
+      Holger (994, „grundsolide“), Lars („hat die Stufe verstanden“) und Nele (1012, „verzeiht noch
+      seltener“); sie sind neu gefasst. Henry (478) passt: Er will sofort matt setzen.
+- [ ] Q-CF1. **Cloudflare baute beta seit dem 7.12. meist rot:** Ursache aus dem Repository: Der
+      Bau holte bei jedem Push das ganze private Repository mit den Spielbildern, inzwischen etwa
+      3,3 GB (davon 944 MB Rohbilder). Jetzt holt er nur die Ordner, die das Spiel braucht (1,2 GB,
+      30 Sekunden). Danach liefen die Vorschauen des Zweigs `schluss-release` grün; rot war nur ein
+      Bau, der gleichzeitig mit einem Bau von beta lief. **Empfehlung:** nichts tun, solange beta
+      nach der Übernahme grün baut. Bleibt es rot: Cloudflare › Workers & Pages ›
+      `schach-von-grund-auf` › Deployments › den roten Bau öffnen und die letzten 30 Zeilen des
+      Protokolls in den Chat kopieren. Dazu **Empfehlung:** unter Settings › Build die Bauten für
+      andere Zweige als beta (Vorschauen der Arbeitszweige) abschalten, damit nicht zwei große
+      Bauten zugleich laufen. **Antwort:** „Q-CF1 ok“ oder die Protokollzeilen.
+- [ ] Q-REL1. **Schritt nach main: was nur du tun kannst** (alles andere ist vorbereitet und
+      geprüft: Bau, Leserbau, Leserfassung, Übernahme der Speicherstände von main, Lizenzen,
+      Versionsnotizen bis 0.3.159). (1) **Durchspielen und Freigabe** (B1). (2) **Sichtbar oder
+      verborgen** (F1, früher N2896): **Empfehlung verborgen lassen**, bis Sensibilitätslesung und
+      Datenschutz geklärt sind; dann blendet Claude den Reiter „Abenteuer“ in der Fassung für main
+      aus. (3) **Cloudflare** (B4): Ist `GRAFIK_TOKEN` auch für die Produktion eingetragen?
+      `NODE_VERSION` 22? Ohne Schlüssel bricht der Bau von main bewusst ab, die alte Fassung bleibt
+      online. (4) **Nach dem Push** (B8, B9): am Handy „Neue Version“ antippen, Nummer prüfen, Daten
+      noch da; `/app/#abenteuer` öffnen, eine Partie und ein Rätsel, im Flugmodus neu öffnen.
+      **Antwort:** etwa „Q-REL1: verborgen, Token ist da“.

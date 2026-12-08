@@ -246,6 +246,15 @@ export function anwesende(zeilen) {
 }
 
 /**
+ * Vermerk in der Zeilenliste, wenn die Uhr mitten in der Szene springt (Spieltest 8.12.2026 abends:
+ * Der Kopf nennt nur die Stunde der ersten Zeile; ein `#uhr` in der Szene sah wie ein Uhrfehler aus).
+ * Beispiel: „- *(Uhr ab dieser Zeile: 19 Uhr, abend)*“.
+ */
+export function uhrwechsel(zeile) {
+  return `- *(Uhr ab dieser Zeile: ${uhr(zeile.stunde)}, ${zeile.licht})*`;
+}
+
+/**
  * Baut die Karte einer Szene als Markdown. `fotoPfad(zeile)` liefert den Pfad, mit dem das Foto in
  * der Karte steht. Die Karte nennt Ort, Fassung, Uhr, Licht, Questschritt, Anwesende, Zeilen mit
  * gewählter Antwort, Partien und die Prüffragen des Spieltests als Erinnerung.
@@ -277,7 +286,10 @@ export function schreibeKarte(szene, davor, fotoPfad) {
       );
     }
     t.push("## Zeilen", "");
+    let stunde = z.stunde;
     for (const x of szene.zeilen) {
+      if (x.stunde !== stunde) t.push(uhrwechsel(x));
+      stunde = x.stunde;
       t.push(`- **${sprecherName(x.sprecher) || "(Erzähler)"}:** ${x.text.trim()}`);
       const a = szene.antworten.get(x.nr);
       if (a) t.push(`  - Antwort des Spielers: „${a}“ (Angebot: ${x.wahlen.join(" | ")})`);

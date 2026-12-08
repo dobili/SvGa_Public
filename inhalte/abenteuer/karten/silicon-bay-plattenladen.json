@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 22,
+ "nextobjectid": 23,
  "layers": [
   {
    "id": 1,
@@ -615,12 +615,12 @@
     },
     {
      "id": 4,
-     "name": "pd6Notenregal",
+     "name": "sb12Plattenkiste",
      "type": "moebel",
      "x": 16,
-     "y": 16,
+     "y": 32,
      "width": 32,
-     "height": 48,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -755,7 +755,7 @@
      "id": 10,
      "name": "sc7Theke",
      "type": "moebel",
-     "x": 144,
+     "x": 128,
      "y": 80,
      "width": 48,
      "height": 32,
@@ -778,7 +778,7 @@
      "id": 11,
      "name": "rv5Kasse",
      "type": "moebel",
-     "x": 144,
+     "x": 128,
      "y": 74,
      "width": 16,
      "height": 16,
@@ -799,6 +799,29 @@
     },
     {
      "id": 12,
+     "name": "sb12Plattenspieler",
+     "type": "moebel",
+     "x": 140,
+     "y": 76,
+     "width": 32,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 104.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 13,
      "name": "mf12JukeboxAn",
      "type": "moebel",
      "x": 16,
@@ -821,7 +844,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 14,
      "name": "sb9Plattenregal",
      "type": "moebel",
      "x": 16,
@@ -844,7 +867,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "n6Lautsprecher",
      "type": "moebel",
      "x": 48,
@@ -867,7 +890,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 16,
      "name": "pd6Teppich",
      "type": "moebel",
      "x": 64,
@@ -890,7 +913,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 17,
      "name": "sb8Sofa",
      "type": "moebel",
      "x": 80,
@@ -913,7 +936,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 18,
      "name": "pd6Kiste",
      "type": "moebel",
      "x": 192,
@@ -936,7 +959,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 19,
      "name": "pd6Kiste",
      "type": "moebel",
      "x": 192,
@@ -959,7 +982,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 20,
      "name": "pd6Pflanze",
      "type": "moebel",
      "x": 192,
@@ -982,7 +1005,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 21,
      "name": "cc4Fussmatte",
      "type": "moebel",
      "x": 160,
@@ -1005,7 +1028,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 22,
      "name": "cc8TuerSuedHolz",
      "type": "moebel",
      "x": 160,

@@ -163,6 +163,14 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       dieser Sieg nicht für deine Spielstärke.“; nach einer Partie gegen einen Bot der App, die zählt, „Diese
       Partie zählt auch für deine Wertung in der App.“ Bitte prüfen: Sind die Sätze für Kinder
       verständlich und stören sie nicht?
+- [ ] N3042. **Neue Bilder zu „Text gegen Bild“ (0.3.156):** Bitte ansehen, ob Bild und
+      Text jetzt zusammenpassen: Fähre (Kajüte mit Brett, Steuerstand mit Glocke, Kombüse,
+      Container mit Hilfsgütern), Felsbogen (Bank und Aussichtspunkt davor), Kantine Ironwood
+      (Pokalregal mit Lücke, Stahlbrett), Pavillon Riverton (vier Steintische), Plattenladen
+      (Wühlkiste, Plattenspieler), Serverraum (Lämpchen, Kartenleser), Kanalweg (Fabrikruine,
+      roter Meilenstein, Schilf an der Bank), Brücke (vernageltes Wärterhaus), Barbier Ghost
+      Town (Waschtisch, Frisierstuhl), Canyonpfad (Wanderschild „Desert Springs 4 mi“). Mama
+      von hinten trägt jetzt eine dunklere Jacke und längeres Haar: Wirkt sie noch nackt?
 - [ ] N3041. **Münzen nur beim ersten Sieg gegen denselben Gegner (deine Entscheidung vom
       8.12.):** Jeder Gegner bringt Münzen nur beim ersten Sieg, auch die Straßengegner: Ihre
       10 Münzen gab es bisher an jedem neuen Tag wieder, jetzt nur einmal. Die Rechnung der

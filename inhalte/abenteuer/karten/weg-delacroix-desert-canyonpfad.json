@@ -15936,12 +15936,12 @@
     },
     {
      "id": 66,
-     "name": "wg4Schild",
+     "name": "dd12Wanderschild",
      "type": "moebel",
-     "x": 1888,
-     "y": 163,
-     "width": 16,
-     "height": 29,
+     "x": 1872,
+     "y": 144,
+     "width": 48,
+     "height": 48,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -15954,11 +15954,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "zuschnitt",
-       "type": "string",
-       "value": "0,0,0,3"
       }
      ]
     },
@@ -16530,7 +16525,7 @@
      "id": 90,
      "name": "dd6KaktusBluehend",
      "type": "moebel",
-     "x": 1904,
+     "x": 1920,
      "y": 160,
      "width": 32,
      "height": 32,

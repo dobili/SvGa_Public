@@ -6394,6 +6394,79 @@
       "stil": "rustikal",
       "ebene": "boden",
       "beschreibung": "Stegpfähle wie cc5StegPfaehle, das Wasser im dunklen Hafenton statt Türkis (werkzeuge/steg_pfaehle_hafen.py, Großkacheln-Durchsicht 6.12.2026)"
+    },
+    "sb12ServerschrankGruen": {
+      "quelle": "spiel/eigene/serverschrank_gruen.png",
+      "breite": 32,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "geraet",
+      "zustand": "neu",
+      "stil": "modern",
+      "blick": "unten",
+      "beschreibung": "Serverschrank wie sb27Serverschrank, eingeschaltet: grüne und einzelne gelbe Lämpchen auf allen Einschüben („tausend grüne Lichter“, Gemini 8.12.2026, werkzeuge/gemini_textbild_0812.py, Spieltest Akt 2 bis 4, Szene 124/125)",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      "sortierlinie": 40
+    },
+    "sb12TuerKartenleser": {
+      "quelle": "spiel/eigene/tuer_kartenleser.png",
+      "breite": 24,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "tuer",
+      "blick": "unten",
+      "zustand": "neu",
+      "stil": "modern",
+      "beschreibung": "Graue Stahltür mit Hebelgriff, rechts daneben ein Kartenleser mit rotem Lämpchen, darüber ein Schild (Gemini 8.12.2026, werkzeuge/gemini_textbild_0812.py, Spieltest Akt 2 bis 4, Szene 126/127)"
+    },
+    "sb12Plattenkiste": {
+      "quelle": "spiel/eigene/plattenkiste.png",
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "regal",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "blick": "unten",
+      "beschreibung": "Wühlkiste mit Schallplatten auf kurzen Beinen, die Hüllen zeigen nach vorn (Gemini 8.12.2026, werkzeuge/gemini_textbild_0812.py, Spieltest Akt 2 bis 4, Plattenladen, Szene 143)",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######."
+      ],
+      "maske_fein_von_hand": "Claude, Ansicht 8.12.2026: Kiste mit Beinen (unterste 12 Pixel, x 4 bis 28)",
+      "sortierlinie": 31
+    },
+    "sb12Plattenspieler": {
+      "quelle": "spiel/eigene/plattenspieler.png",
+      "breite": 32,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "ebene": "boden",
+      "begehbar": true,
+      "begehbar_grund": "steht nur als Auflage auf der Theke (auf), die Theke sperrt",
+      "beschreibung": "Plattenspieler mit Platte und Kopfhörern daneben, steht auf der Theke (Gemini 8.12.2026, werkzeuge/gemini_textbild_0812.py, Spieltest Akt 2 bis 4, Plattenladen, Szene 143)"
     }
   }
 }

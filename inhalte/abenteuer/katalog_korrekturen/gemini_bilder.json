@@ -282,5 +282,22 @@
   "spiel/eigene/huette_bretter_b.png": "werkzeuge/befunde_bilder_0712.py",
   "spiel/eigene/rampe_bergstrasse.png": "werkzeuge/befunde_rampen_0712.py",
   "spiel/eigene/rampe_steinbruch.png": "werkzeuge/befunde_rampen_0712.py",
-  "spiel/eigene/kesselhaus_ironwood.png": "werkzeuge/befunde_bilder_0712b_bau.py"
+  "spiel/eigene/kesselhaus_ironwood.png": "werkzeuge/befunde_bilder_0712b_bau.py",
+  "spiel/eigene/faehre_kombuese.png": "werkzeuge/gemini_textbild_0812.py",
+  "spiel/eigene/faehre_steuerstand.png": "werkzeuge/gemini_textbild_0812.py",
+  "spiel/eigene/faehre_kajuete.png": "werkzeuge/gemini_textbild_0812.py",
+  "spiel/eigene/container_hilfsgueter.png": "werkzeuge/gemini_textbild_0812.py",
+  "spiel/eigene/tuer_kartenleser.png": "werkzeuge/gemini_textbild_0812.py",
+  "spiel/eigene/plattenkiste.png": "werkzeuge/gemini_textbild_0812.py",
+  "spiel/eigene/plattenspieler.png": "werkzeuge/gemini_textbild_0812.py",
+  "spiel/eigene/pokalregal_luecke.png": "werkzeuge/gemini_textbild_0812.py",
+  "spiel/eigene/pokalregal_leer.png": "werkzeuge/gemini_textbild_0812.py",
+  "spiel/eigene/luke_zu.png": "werkzeuge/gemini_textbild_0812.py",
+  "spiel/eigene/notenpult_verbeult.png": "werkzeuge/gemini_textbild_0812.py",
+  "spiel/eigene/meilenstein_rot.png": "werkzeuge/gemini_textbild_0812.py",
+  "spiel/eigene/waerterhaus_vernagelt.png": "werkzeuge/gemini_textbild_0812.py",
+  "spiel/eigene/fabrikruine.png": "werkzeuge/gemini_textbild_0812.py",
+  "spiel/eigene/frisierstuhl.png": "werkzeuge/gemini_textbild_0812.py",
+  "spiel/eigene/barbier_waschtisch.png": "werkzeuge/gemini_textbild_0812.py",
+  "spiel/eigene/pavillon_steintisch.png": "werkzeuge/gemini_textbild_0812.py"
 }

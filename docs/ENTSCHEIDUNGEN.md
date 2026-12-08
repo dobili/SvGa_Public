@@ -9809,3 +9809,13 @@ Tagesgegners ist ein täglicher Preis und bleibt. Der Revanche-Hinweis der Ergeb
   bleiben sie an ihrem Platz und ihr Turnierbrett leer.
 - **Novak und Berglund:** Jugendrivalen; Novak gewann als Junge fast immer und führt deshalb noch
   im direkten Vergleich, dann zog Berglund bis zum Großmeister davon.
+
+## Bilder statt Textkürzungen (8.12.2026, Wunsch des Autors „bei Bildern großzügig“; 0.3.156)
+
+Die Spieltestfunde „Text gegen Bild“ der Akte 2 bis 4 an den Orten der Hauptquest sind mit 20
+neuen Gemini-Bildern behoben (Gemini erzeugt, Claude prüft, schneidet und setzt Kollision und
+Tiefe; Regel 7a). Mamas Rückansicht war richtig zugeordnet; die hautfarbene Jacke mit kurzem Haar
+wirkte von hinten nackt, deshalb ist die Jacke dort dunkler und das Haar länger. Figuren, deren
+Kleidung nicht zum Text passt (Ray, Ella, Albrecht, Erik, David und weitere), brauchen neue
+PixelLab-Figuren; die Aufträge stehen in der PixelLab-Mappe für den Autor. Ein Rettungsring der
+Fähre wich der neuen Kajüte. Der Dachboden-Test spielt die Probe am Brett jetzt mit.

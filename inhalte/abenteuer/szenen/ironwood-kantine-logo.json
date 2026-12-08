@@ -284,7 +284,7 @@
       "feld": [31, 1]
     },
     {
-      "moebel": "mf2Buecherregal",
+      "moebel": "iw12PokalregalLeer",
       "feld": [33, 1]
     },
     {
@@ -421,7 +421,7 @@
     },
     {
       "name": "pokalregal",
-      "feld": [27, 4]
+      "feld": [33, 4]
     },
     {
       "name": "stahlbrett",

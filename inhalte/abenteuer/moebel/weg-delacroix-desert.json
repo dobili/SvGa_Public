@@ -369,6 +369,33 @@
       "sortierlinie": 74,
       "boden_bereiche": [[8, 80, 88, 82]],
       "teilbereiche": [{"rechteck": [86, 76, 96, 94], "sortierlinie": 86}]
+    },
+    "dd12Wanderschild": {
+      "quelle": "spiel/eigene/wanderschild_desert.png",
+      "breite": 48,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "schild",
+      "zustand": "gebraucht",
+      "stil": "natur",
+      "blick": "unten",
+      "beschreibung": "Wanderschild „DESERT SPRINGS / 4 MI“ mit Pfeil nach Westen, darunter an zwei Drähten eine Blechtafel mit Kreidekaktus und Kreidestrichen (von Claude gezeichnet 8.12.2026, werkzeuge/wanderschild_0812.py, Spieltest Akt 3, Szene 360/361: Rätseltafel war ein unbeschriftetes Schild)",
+      "maske_fein": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        ".....##.....",
+        ".....##....."
+      ],
+      "maske_fein_von_hand": "Claude, Ansicht 8.12.2026: nur der Pfosten (x 20 bis 27, unterste 8 Pixel), die Bretter hängen darüber",
+      "sortierlinie": 45
     }
   }
 }

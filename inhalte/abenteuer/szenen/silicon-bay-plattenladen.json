@@ -21,8 +21,8 @@
   ],
   "objekte": [
     {
-      "moebel": "pd6Notenregal",
-      "feld": [1, 1]
+      "moebel": "sb12Plattenkiste",
+      "feld": [1, 2]
     },
     {
       "moebel": "pd27Instrumentenwand",
@@ -49,13 +49,18 @@
     },
     {
       "moebel": "sc7Theke",
-      "feld": [9, 5],
+      "feld": [8, 5],
       "id": "theke"
     },
     {
       "moebel": "rv5Kasse",
       "auf": "theke",
       "versatz": [-16, -9]
+    },
+    {
+      "moebel": "sb12Plattenspieler",
+      "auf": "theke",
+      "versatz": [4, -7]
     },
     {
       "moebel": "mf12JukeboxAn",

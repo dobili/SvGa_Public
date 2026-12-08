@@ -840,7 +840,7 @@
       "versatz": [0, 6]
     },
     {
-      "moebel": "mf2Buecherregal",
+      "moebel": "iw12PokalregalLuecke",
       "feld": [33, 1]
     },
     {
@@ -877,7 +877,7 @@
       "zu": "clubtisch"
     },
     {
-      "moebel": "cc4Brett",
+      "moebel": "iw12Stahlbrett",
       "feld": [0, 0],
       "auf": "clubtisch",
       "versatz": [0, 2]
@@ -1004,7 +1004,7 @@
     },
     {
       "name": "pokalregal",
-      "feld": [27, 4]
+      "feld": [33, 4]
     },
     {
       "name": "stahlbrett",

@@ -21,11 +21,11 @@
   ],
   "objekte": [
     {
-      "moebel": "sb27Serverschrank",
+      "moebel": "sb12ServerschrankGruen",
       "feld": [3, 5]
     },
     {
-      "moebel": "sb27Serverschrank",
+      "moebel": "sb12ServerschrankGruen",
       "feld": [5, 5]
     },
     {
@@ -71,28 +71,29 @@
       "deckkraft": 75
     },
     {
-      "moebel": "sb5Tuer",
+      "moebel": "sb12TuerKartenleser",
       "feld": [13, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [-3, 0]
     },
     {
-      "moebel": "sb27Serverschrank",
+      "moebel": "sb12ServerschrankGruen",
       "feld": [1, 1]
     },
     {
-      "moebel": "sb27Serverschrank",
+      "moebel": "sb12ServerschrankGruen",
       "feld": [3, 1]
     },
     {
-      "moebel": "sb27Serverschrank",
+      "moebel": "sb12ServerschrankGruen",
       "feld": [5, 1]
     },
     {
-      "moebel": "sb27Serverschrank",
+      "moebel": "sb12ServerschrankGruen",
       "feld": [7, 1]
     },
     {
-      "moebel": "sb27Serverschrank",
+      "moebel": "sb12ServerschrankGruen",
       "feld": [9, 1]
     }
   ],

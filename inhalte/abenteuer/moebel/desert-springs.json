@@ -723,6 +723,17 @@
         "########"
       ],
       "sortierlinie": 24
+    },
+    "ds12LukeZu": {
+      "quelle": "spiel/eigene/luke_zu.png",
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "boden",
+      "zustand": "alt",
+      "stil": "rustikal",
+      "ebene": "boden",
+      "beschreibung": "Geschlossene Bodenluke aus dunklen Brettern mit Eisenring, ein Teppich halb darübergeschoben (Gemini 8.12.2026, werkzeuge/gemini_textbild_0812.py, Spieltest Akt 2 bis 4, Antiquariat, Szene 333/340)"
     }
   }
 }

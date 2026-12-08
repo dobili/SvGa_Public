@@ -558,19 +558,19 @@
     },
     {
      "id": 6,
-     "name": "mf2Standspiegel",
+     "name": "gt12Waschtisch",
      "type": "moebel",
      "x": 16,
-     "y": 32,
-     "width": 16,
-     "height": 32,
+     "y": 8,
+     "width": 32,
+     "height": 48,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 48
       },
       {
        "name": "kollision",
@@ -581,7 +581,7 @@
     },
     {
      "id": 7,
-     "name": "mf7SesselAlt",
+     "name": "gt12Frisierstuhl",
      "type": "moebel",
      "x": 32,
      "y": 48,

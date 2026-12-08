@@ -2098,6 +2098,56 @@
       ],
       "sortierlinie": 15,
       "hinweis": "Holzschild an einem Pflock neben dem Stein ohne Namen, gelbe Blume am Fuß (Abenteuer 2 „Ein Name für den Stein“, steinSchildGesehen); Aufschrift nur angedeutet, weil {held} die zweite Zeile wählt; Sperre und Linie am Pflock (Gemini, feine Fassung, werkzeuge/bildwuensche_0612.py, 6.12.2026)"
+    },
+    "gt12Frisierstuhl": {
+      "quelle": "spiel/eigene/frisierstuhl.png",
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "deko",
+      "zustand": "alt",
+      "stil": "klassisch",
+      "blick": "unten",
+      "beschreibung": "Alter Frisierstuhl mit rotem Leder, Chromlehnen und rundem Fuß (Gemini 8.12.2026, werkzeuge/gemini_textbild_0812.py, Spieltest Akt 2 bis 4, Barbier Ghost Town, Szene 202 bis 207)",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "..####..",
+        "..####.."
+      ],
+      "maske_fein_von_hand": "Claude, Ansicht 8.12.2026: runder Fuß (unterste 8 Pixel)",
+      "sortierlinie": 31
+    },
+    "gt12Waschtisch": {
+      "quelle": "spiel/eigene/barbier_waschtisch.png",
+      "breite": 32,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "schrank",
+      "zustand": "alt",
+      "stil": "klassisch",
+      "blick": "unten",
+      "beschreibung": "Waschtisch des Barbiers: ovaler Spiegel im Holzrahmen, Porzellanbecken auf einem Schränkchen, Rasierpinsel, Messer, Handtuch (Gemini 8.12.2026, werkzeuge/gemini_textbild_0812.py, Spieltest Akt 2 bis 4, Barbier Ghost Town)",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######."
+      ],
+      "maske_fein_von_hand": "Claude, Ansicht 8.12.2026: Schränkchen an der Wand (unterste 12 Pixel)",
+      "sortierlinie": 47
     }
   }
 }

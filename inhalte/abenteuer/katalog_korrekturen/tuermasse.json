@@ -949,5 +949,17 @@
   "spiel/eigene/kesselhaus_ironwood.png": {
     "rahmen": [29, 133, 51, 160],
     "herkunft": "von Hand"
+  },
+  "spiel/eigene/waerterhaus_vernagelt.png": {
+    "rahmen": [16, 33, 31, 50],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/faehre_kajuete.png": {
+    "rahmen": [8, 46, 18, 64],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/fabrikruine.png": {
+    "herkunft": "nicht messbar",
+    "grund": "keine Tür im Bild (Ruine, das Tor unten in der Mitte ist eingestürzt und dunkel, Bogenfenster ohne Eingang; man betritt sie nicht), im Bild geprüft 8.12.2026"
   }
 }

@@ -692,10 +692,15 @@
     },
     {
       "moebel": "bqParkbank",
-      "feld": [80, 22],
+      "feld": [89, 22],
       "id": "bankAussicht",
       "versatz": [4, 8],
       "massstab": 0.75
+    },
+    {
+      "moebel": "dd6SteinFlach",
+      "feld": [92, 22],
+      "id": "felsAussicht"
     },
     {
       "moebel": "dd6SteinFlach",
@@ -1003,7 +1008,7 @@
     },
     {
       "name": "aussichtspunkt",
-      "feld": [81, 24]
+      "feld": [90, 24]
     },
     {
       "name": "fundNieten",

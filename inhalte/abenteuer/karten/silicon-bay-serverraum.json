@@ -594,7 +594,7 @@
     },
     {
      "id": 7,
-     "name": "sb27Serverschrank",
+     "name": "sb12ServerschrankGruen",
      "type": "moebel",
      "x": 48,
      "y": 80,
@@ -617,7 +617,7 @@
     },
     {
      "id": 8,
-     "name": "sb27Serverschrank",
+     "name": "sb12ServerschrankGruen",
      "type": "moebel",
      "x": 80,
      "y": 80,
@@ -834,11 +834,11 @@
     },
     {
      "id": 17,
-     "name": "sb5Tuer",
+     "name": "sb12TuerKartenleser",
      "type": "moebel",
-     "x": 208,
+     "x": 205,
      "y": 16,
-     "width": 16,
+     "width": 24,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -857,7 +857,7 @@
     },
     {
      "id": 18,
-     "name": "sb27Serverschrank",
+     "name": "sb12ServerschrankGruen",
      "type": "moebel",
      "x": 16,
      "y": 16,
@@ -880,7 +880,7 @@
     },
     {
      "id": 19,
-     "name": "sb27Serverschrank",
+     "name": "sb12ServerschrankGruen",
      "type": "moebel",
      "x": 48,
      "y": 16,
@@ -903,7 +903,7 @@
     },
     {
      "id": 20,
-     "name": "sb27Serverschrank",
+     "name": "sb12ServerschrankGruen",
      "type": "moebel",
      "x": 80,
      "y": 16,
@@ -926,7 +926,7 @@
     },
     {
      "id": 21,
-     "name": "sb27Serverschrank",
+     "name": "sb12ServerschrankGruen",
      "type": "moebel",
      "x": 112,
      "y": 16,
@@ -949,7 +949,7 @@
     },
     {
      "id": 22,
-     "name": "sb27Serverschrank",
+     "name": "sb12ServerschrankGruen",
      "type": "moebel",
      "x": 144,
      "y": 16,

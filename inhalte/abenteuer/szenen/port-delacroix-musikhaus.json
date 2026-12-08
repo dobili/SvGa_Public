@@ -159,6 +159,10 @@
       "feld": [10, 12],
       "versatz": [0, 9],
       "ebene": -2
+    },
+    {
+      "moebel": "pd12NotenpultVerbeult",
+      "feld": [6, 4]
     }
   ],
   "ausloeser": [

@@ -259,10 +259,8 @@
       "feld": [150, 10]
     },
     {
-      "moebel": "wg4Schild",
-      "feld": [118, 10],
-      "zuschnitt": [0, 0, 0, 3],
-      "versatz": [0, 3]
+      "moebel": "dd12Wanderschild",
+      "feld": [117, 9]
     },
     {
       "moebel": "dd6SteinFlach",
@@ -363,7 +361,7 @@
     },
     {
       "moebel": "dd6KaktusBluehend",
-      "feld": [119, 10]
+      "feld": [120, 10]
     },
     {
       "moebel": "dd6Saguaro",

@@ -2548,6 +2548,76 @@
       "begehbar": true,
       "begehbar_grund": "hängt an der Wand",
       "hinweis": "Dankschreiben im dunklen Rahmen mit drei Unterschriften und rotem Siegel, ersetzt nach Abenteuer 4 „Die übrigen Säcke“ die Infotafel im Nebenraum (Gemini, feine Fassung in doppelter Auflösung, werkzeuge/bildwuensche_0612.py, 6.12.2026)"
+    },
+    "iw12PokalregalLuecke": {
+      "quelle": "spiel/eigene/pokalregal_luecke.png",
+      "breite": 32,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "pokal",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "blick": "unten",
+      "beschreibung": "Pokalregal des Werksclubs voller Pokale, im mittleren Brett eine Lücke mit Messingschild (2001) (Gemini 8.12.2026, werkzeuge/gemini_textbild_0812.py, Spieltest Akt 2 bis 4, Kantine, Szene 118)",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######."
+      ],
+      "maske_fein_von_hand": "Claude, Ansicht 8.12.2026: Standfläche des Regals an der Nordwand",
+      "sortierlinie": 47
+    },
+    "iw12PokalregalLeer": {
+      "quelle": "spiel/eigene/pokalregal_leer.png",
+      "breite": 32,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "pokal",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "blick": "unten",
+      "beschreibung": "Dasselbe Pokalregal leer, nur das Messingschild hängt noch (nach dem Kauf: Pokale im Lieferwagen) (Gemini 8.12.2026, werkzeuge/gemini_textbild_0812.py, Spieltest Akt 2 bis 4, Kantine)",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######."
+      ],
+      "maske_fein_von_hand": "Claude, Ansicht 8.12.2026: Standfläche des Regals an der Nordwand",
+      "sortierlinie": 47
+    },
+    "iw12Stahlbrett": {
+      "quelle": "spiel/eigene/stahlbrett_klein.png",
+      "breite": 12,
+      "hoehe": 9,
+      "kollision": true,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "industrie",
+      "beschreibung": "Kleines Schachbrett aus Stahl mit Figuren, Felder hell geschliffen und dunkel angelassen (schachbrett_klein_figuren.png umgefärbt, werkzeuge/gemini_textbild_0812.py, Kantine Ironwood, Szene 118)",
+      "maske_fein": [
+        "###.",
+        "###.",
+        "###.",
+        "...."
+      ]
     }
   }
 }

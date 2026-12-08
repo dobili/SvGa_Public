@@ -351,7 +351,7 @@
       "feld": [14, 6]
     },
     {
-      "moebel": "rv8Holztisch",
+      "moebel": "rv12Steintisch",
       "feld": [3, 8],
       "maske_fein": [
         "................",
@@ -368,12 +368,12 @@
     {
       "moebel": "rv5Brett",
       "auf": "t1",
-      "versatz": [-15, 3]
+      "versatz": [-16, -1]
     },
     {
       "moebel": "rv5Brett",
       "auf": "t1",
-      "versatz": [12, 3]
+      "versatz": [13, -1]
     },
     {
       "moebel": "rv5StuhlVorn",
@@ -400,7 +400,7 @@
       "versatz": [4, 0]
     },
     {
-      "moebel": "rv8Holztisch",
+      "moebel": "rv12Steintisch",
       "feld": [19, 8],
       "maske_fein": [
         "................",
@@ -417,12 +417,12 @@
     {
       "moebel": "rv5Brett",
       "auf": "t2",
-      "versatz": [-15, 3]
+      "versatz": [-16, -1]
     },
     {
       "moebel": "rv5Brett",
       "auf": "t2",
-      "versatz": [12, 3]
+      "versatz": [13, -1]
     },
     {
       "moebel": "rv5StuhlVorn",
@@ -449,7 +449,7 @@
       "versatz": [4, 0]
     },
     {
-      "moebel": "rv8Holztisch",
+      "moebel": "rv12Steintisch",
       "feld": [3, 16],
       "maske_fein": [
         "................",
@@ -466,12 +466,12 @@
     {
       "moebel": "rv5Brett",
       "auf": "t5",
-      "versatz": [-15, 3]
+      "versatz": [-16, -1]
     },
     {
       "moebel": "rv5Brett",
       "auf": "t5",
-      "versatz": [12, 3]
+      "versatz": [13, -1]
     },
     {
       "moebel": "rv5StuhlVorn",
@@ -498,7 +498,7 @@
       "versatz": [4, 0]
     },
     {
-      "moebel": "rv8Holztisch",
+      "moebel": "rv12Steintisch",
       "feld": [19, 16],
       "maske_fein": [
         "................",
@@ -515,12 +515,12 @@
     {
       "moebel": "rv5Brett",
       "auf": "t6",
-      "versatz": [-15, 3]
+      "versatz": [-16, -1]
     },
     {
       "moebel": "rv5Brett",
       "auf": "t6",
-      "versatz": [12, 3]
+      "versatz": [13, -1]
     },
     {
       "moebel": "rv5StuhlVorn",

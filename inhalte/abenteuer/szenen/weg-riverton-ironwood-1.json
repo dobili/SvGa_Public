@@ -323,16 +323,12 @@
       "feld": [16, 8]
     },
     {
-      "moebel": "wr18WerkhalleKanal",
-      "feld": [4, 10]
+      "moebel": "wr12Meilenstein",
+      "feld": [15, 10]
     },
     {
-      "moebel": "iw5Schornstein",
-      "feld": [5, 4]
-    },
-    {
-      "moebel": "iw5Schornstein",
-      "feld": [10, 3]
+      "moebel": "wr12Fabrikruine",
+      "feld": [3, 10]
     },
     {
       "moebel": "wr14ZaunSenkrecht",
@@ -1206,6 +1202,22 @@
     {
       "moebel": "mf9BankRechts",
       "feld": [15, 109]
+    },
+    {
+      "moebel": "sd6Schilf",
+      "feld": [10, 106]
+    },
+    {
+      "moebel": "sd6SchilfBreit",
+      "feld": [11, 106]
+    },
+    {
+      "moebel": "sd6Schilf",
+      "feld": [14, 106]
+    },
+    {
+      "moebel": "sd6SchilfBreit",
+      "feld": [15, 106]
     },
     {
       "moebel": "wr5Huehnerstall",
@@ -2369,7 +2381,7 @@
     },
     {
       "name": "fundZahnrad",
-      "feld": [14, 28]
+      "feld": [14, 18]
     },
     {
       "name": "meilenstein",
@@ -2480,6 +2492,16 @@
         "von": "24,137",
         "bis": "24,128",
         "verhalten": "schwimmen"
+      }
+    },
+    {
+      "name": "libellen",
+      "typ": "tier",
+      "feld": [12, 104],
+      "eigenschaften": {
+        "von": "9,104",
+        "bis": "16,104",
+        "verhalten": "fliegen"
       }
     },
     {

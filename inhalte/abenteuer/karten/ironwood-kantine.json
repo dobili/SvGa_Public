@@ -2255,7 +2255,7 @@
      "id": 3,
      "name": "pokalregal",
      "type": "ausloeser",
-     "x": 432,
+     "x": 528,
      "y": 64,
      "width": 16,
      "height": 16,
@@ -5817,7 +5817,7 @@
     },
     {
      "id": 149,
-     "name": "mf2Buecherregal",
+     "name": "iw12PokalregalLuecke",
      "type": "moebel",
      "x": 528,
      "y": 16,
@@ -5965,7 +5965,7 @@
     },
     {
      "id": 155,
-     "name": "cc4Brett",
+     "name": "iw12Stahlbrett",
      "type": "moebel",
      "x": 490,
      "y": 108,

@@ -2255,7 +2255,7 @@
      "id": 3,
      "name": "pokalregal",
      "type": "ausloeser",
-     "x": 432,
+     "x": 528,
      "y": 64,
      "width": 16,
      "height": 16,
@@ -3652,7 +3652,7 @@
     },
     {
      "id": 65,
-     "name": "mf2Buecherregal",
+     "name": "iw12PokalregalLeer",
      "type": "moebel",
      "x": 528,
      "y": 16,

@@ -133,8 +133,31 @@ test("vom Dachboden in die erste Partie und zurück", async ({ page }) => {
 
   // Immer die erste Wahl, sonst „Weiter“, bis die Partie beginnt. Seit der Selbsteinschätzung
   // (7.12.2026, drei Fragen von Ambrose; erste Antworten → 600) einige Schritte mehr.
-  for (let i = 0; i < 60; i++) {
-    if (await page.getByTestId("partie").isVisible()) break;
+  // Seit 0.3.155 gehört eine Probe am Brett dazu (zwei Mattaufgaben als Runde): aufgeben, die
+  // Runde beenden und über die Ergebniskarte zurück; danach geht der Dialog von selbst weiter.
+  // Die Partie erkennt die Schleife an der Deckwahl, die nur vor der ersten Partie kommt.
+  for (let i = 0; i < 120; i++) {
+    if (await page.getByTestId("abenteuer-deckwahl").isVisible()) break;
+    const aufgeben = page.getByRole("button", { name: "Ich komme nicht drauf" });
+    const zurueck = page.getByTestId("abenteuer-aufgaben-zurueck");
+    const ergebnis = page.getByTestId("abenteuer-rundenergebnis");
+    if (await aufgeben.isVisible()) {
+      await aufgeben.click();
+      continue;
+    }
+    if (await zurueck.isVisible()) {
+      await zurueck.click();
+      continue;
+    }
+    if (await ergebnis.isVisible()) {
+      await ergebnis.getByRole("button", { name: "Weiter", exact: true }).click();
+      continue;
+    }
+    const naechste = page.getByRole("button", { name: "Weiter", exact: true });
+    if ((await page.getByTestId("trainerrunde").isVisible()) && (await naechste.isVisible())) {
+      await naechste.click();
+      continue;
+    }
     const wahl = page.locator(".abenteuer-dialog-wahlen button").first();
     if (await wahl.isVisible()) await wahl.click();
     else {

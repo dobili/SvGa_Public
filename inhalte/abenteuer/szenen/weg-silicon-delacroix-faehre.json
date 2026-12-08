@@ -856,18 +856,8 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "mf9Rundtisch",
-      "feld": [18, 24],
-      "id": "brett",
-      "versatz": [6, 11],
-      "massstab": 0.7
-    },
-    {
-      "moebel": "mf2SchachbrettFiguren",
-      "feld": [0, 0],
-      "auf": "brett",
-      "versatz": [0, 3],
-      "massstab": 0.7
+      "moebel": "sd12Kombuese",
+      "feld": [18, 24]
     },
     {
       "moebel": "fzDeckhausGemini",
@@ -1123,8 +1113,8 @@
       "feld": [9, 8]
     },
     {
-      "moebel": "wr5Container",
-      "feld": [9, 11]
+      "moebel": "sd12ContainerHilfe",
+      "feld": [9, 12]
     },
     {
       "moebel": "wg6Kisten",
@@ -1261,6 +1251,15 @@
       "feld": [9, 61]
     },
     {
+      "moebel": "sd12Kajuete",
+      "feld": [9, 62],
+      "massstab": 1.2
+    },
+    {
+      "moebel": "sd12Steuerstand",
+      "feld": [13, 66]
+    },
+    {
       "moebel": "sd6Liegestuhl",
       "feld": [11, 61]
     },
@@ -1271,10 +1270,6 @@
     {
       "moebel": "sd6LiegestuhlGrau",
       "feld": [19, 61]
-    },
-    {
-      "moebel": "ld5Rettungsring",
-      "feld": [8, 63]
     },
     {
       "moebel": "ld5Rettungsring",

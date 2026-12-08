@@ -17,6 +17,13 @@ NACH_PARTIE_KANTINE = (
     "dann am Stahlbrett bei Big Joe, Mama im Bild"
 )
 GEPRUEFT: dict[str, str] = {
+    "ausser_sicht_quer:nova:capital-arena-aussen.arena_ankunft@capitalArena.halle": (
+        "Wie ausser_sicht: Nova sieht über die ganze Halle, die Kamera bleibt beim Helden"
+    ),
+    "ausser_sicht:nova:capital-arena-aussen.arena_ankunft@capitalArena.halle": (
+        "Nova sieht „über die ganze Halle hinweg“; der Blick geht von ihr zum Helden, die Kamera bleibt "
+        "bewusst bei ihm (schwenkstellen_geprueft, EINZELN)"
+    ),
     "ausser_sicht:pruitt:goldmine.eingang_offen@ghostTown.aussen": (
         "Erzählt, was Mr. Pruitt vorher getan hat (Bretter abgenommen); der Stollen ist erst nach "
         "grabGesehen offen, dann ist Pruitt im Saloon (ghostTown.pruittAussen nur bis zum Grab)"

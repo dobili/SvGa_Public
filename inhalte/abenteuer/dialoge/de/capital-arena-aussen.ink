@@ -120,9 +120,9 @@ Sechzehn Punkte für Silber, zweiundzwanzig für Gold. Du hast … {ligapunkte()
 - else:
     Bronze-Liga. Du bist dabei, und alles andere ist mir vollkommen egal. #sprecher:juno #stimmung:froh
 }
-Am Tisch der Turnierleitung stehen Dr. Lin mit einer Mappe und ein Mädchen in einem zu großen Pullover. #sprecher:erzaehler
-Nova dreht sich um. Sie sieht dich über die ganze Halle hinweg und nickt – einmal. #sprecher:erzaehler #pause #schwenk:nova
-Die Turnierleiterin hebt eine Liste über den Kopf. Wer spielt, meldet sich bei ihr, die erste Runde beginnt gleich. #sprecher:erzaehler #schwenk:held
+Am Pressetisch sitzt Dr. Lin mit einer Mappe. Mitten in der Halle steht ein Mädchen in einem zu großen Pullover. #sprecher:erzaehler
+Nova dreht sich um. Sie sieht dich über die ganze Halle hinweg und nickt – einmal. #sprecher:erzaehler #pause
+Die Turnierleiterin hebt eine Liste über den Kopf. Wer spielt, meldet sich bei ihr, die erste Runde beginnt gleich. #sprecher:erzaehler
 ~ gibFund("teilnehmerausweis")
 * [Den Teilnehmerausweis anstecken]
 - Heute ist Ruhe am Brett. Und heute spielt man ehrlich. #sprecher:ambrose #stimmung:froh

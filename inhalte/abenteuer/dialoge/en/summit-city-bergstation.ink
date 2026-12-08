@@ -91,8 +91,8 @@ My trainer says I'm not allowed to play anyone who isn't in the plan. #sprecher:
 === victor_bergstation ===
 ~ victorBergstationGesprochen = true
 Below the platform the clouds lie in the valley like milk in a bowl. The peaks rise out of them like islands. #sprecher:erzaehler #musik:aus
-{rivale} is sitting by the railing, knees drawn up, in shirtsleeves. The white jacket lies alongside. #sprecher:erzaehler
-* [Sit down a few feet away]
+{rivale} is leaning on the railing in shirtsleeves, the white jacket over one arm. #sprecher:erzaehler
+* [Lean on the railing a few feet away]
 - You say nothing. Mrs. Okafor taught you how to do that. #sprecher:erzaehler
 Behind the glass gate the wheel turns; a gondola glides down. #sprecher:erzaehler
 I was five when he put the first board in front of me. The one thing where you always know who's better. #sprecher:victor #stimmung:nachdenklich
@@ -126,7 +126,7 @@ You take the pieces off, one by one, and remember where each one belongs. #sprec
 + [“No clock. No device. It counts for nothing.”]
 - That's a kid's board. #sprecher:victor #stimmung:nachdenklich
 + [“Juno has been losing on it for years, and she's doing fine.”]
-- {rivale} looks at you. Then scoots over. #sprecher:erzaehler
+- {rivale} looks at you. Then {rv_he} comes over. #sprecher:erzaehler
 ~ victorReisebrettBereit = true
 ~ beginnePartie("summitCity.victorFrei")
 -> END

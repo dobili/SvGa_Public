@@ -139,7 +139,7 @@ I'm Dash. I talk while I play. #sprecher:dash #stimmung:lacht
 Does that bother you? Doesn't bother me. #sprecher:dash #stimmung:lacht
 * [“Doesn't bother me either.”]
 - In the park, people talk. And this is a park. #sprecher:ambrose #stimmung:froh
-Even if it's one made of glass, with a single bench. #sprecher:ambrose #stimmung:froh
+Even if it's one made of glass, where nobody talks to the person next to them. #sprecher:ambrose #stimmung:froh
 -> dash_angebot
 
 === dash_angebot ===
@@ -196,7 +196,7 @@ After the game he laughs, loudly and without a grudge. #sprecher:erzaehler #gehe
 That wasn't nice. #sprecher:ambrose #stimmung:nachdenklich
 * [“You said people talk in the park.”]
 - I didn't say it was nice. #sprecher:ambrose #stimmung:laechelt
-Dash buys you the burrito himself. Rosie passes a card through the hatch, a face with a furrowed brow. #sprecher:erzaehler
+Dash buys you the burrito himself. Rosie comes over from her truck and hands you a card, a face with a furrowed brow. #sprecher:erzaehler
 That's been in the cash box since I bought the truck. From an old man in Riverton. #sprecher:rosie #stimmung:laechelt
 He said it belongs to whoever gets Dash to shut up. #sprecher:rosie #stimmung:lacht
 * [Take the card]
@@ -230,7 +230,7 @@ You can't measure that. #sprecher:victor #stimmung:nachdenklich
 }
 ~ rosieGetroffen = true
 An old truck, turquoise, dented. Steam and the smell of fried onions drift out of the hatch. #sprecher:erzaehler #musik:rosie
-On the roof a tin sign turns, painted by hand: “Rosie's”. The woman in the hatch has flour on her arms. #sprecher:erzaehler
+On the roof a tin sign turns, painted by hand: “Rosie's”. The woman by the truck has flour on her arms. #sprecher:erzaehler
 I'm the only thing in this town that doesn't glow. What'll it be? #sprecher:rosie #stimmung:lacht
 Don't say salad. #sprecher:rosie #stimmung:lacht
 I sell cards too. On paper, not on a screen. #sprecher:rosie #stimmung:laechelt
@@ -249,7 +249,7 @@ I sell cards too. On paper, not on a screen. #sprecher:rosie #stimmung:laechelt
     You can sleep after the game against Dr. Lin. #sprecher:erzaehler
     -> END
 - tabletNachtGesehen:
-    In the hotel room the tablet lies next to the board. The screen is dark. #sprecher:erzaehler
+    The hotel room has been tidied. You carry the tablet in your backpack; its screen stays dark. #sprecher:erzaehler
     -> END
 }
 -> hotel_nacht
@@ -311,7 +311,7 @@ You close your eyes and see it anyway. #sprecher:erzaehler
 // Kapitel 34, Schluss: Juno fährt zurück und merkt, dass der Held nichts mehr erzählt.
 === hotel_morgen ===
 ~ junoHeimGesehen = true
-In the morning Juno goes home. You stand at the glass bridge; she has her cap on. #sprecher:erzaehler #musik:aus #geraeusch:stadtpuls #uhr:morgen #szenenbild:aus
+In the morning Juno goes home. You stand at the glass bridge; she has her cap on. #sprecher:erzaehler #musik:aus #geraeusch:stadtpuls #uhr:morgen #szenenbild:aus #stelle:held>70,31
 Look after him. #sprecher:juno #stimmung:nachdenklich
 * [“You can't even hear him.”]
 - No. But I can hear you. #sprecher:juno #stimmung:nachdenklich
@@ -364,7 +364,7 @@ Go get the pin at the club, then folks will know you. #sprecher:faehrmann #stimm
 === werbetafel ===
 On the billboard ZERO glows in white letters on blue: “No more mistakes.” #sprecher:erzaehler
 {abschiedGesehen or ambroseSchweigt(): -> END}
-{tabletNachtGesehen: Ambrose looks at it for a long time. He says nothing about it. #sprecher:erzaehler|Never make a mistake again. That's a big promise. #sprecher:ambrose #stimmung:nachdenklich}
+{tabletNachtGesehen: Ambrose looks at it for a long time. He says nothing about it. #sprecher:erzaehler #geist:ambrose|Never make a mistake again. That's a big promise. #sprecher:ambrose #stimmung:nachdenklich}
 -> END
 
 === netze ===
@@ -387,7 +387,7 @@ Nets hang drying on the front of the old fish hall, stiff with salt. Above the g
     In the hardware store window lie screws, flashlights and a sign: “We still do our own repairs.” #sprecher:erzaehler
     -> END
 }
-The hardware store smells of oil and wood. Behind the counter an old man is sorting screws into jars. #sprecher:erzaehler
+The hardware store's door stands open; it smells of oil and wood. Inside, an old man sorting screws into jars calls out to you: #sprecher:erzaehler
 “What do you need? I've still got things here you can fix with your hands.” #sprecher:erzaehler
 + {leuchtfeuerAuftrag} [“A battery for the beacon on Pelican Island.”]
     -> eisenwaren_batterie

@@ -136,11 +136,11 @@ Dot sagt, du sollst erst zu Mr. Okoro. #sprecher:mira #stimmung:neutral
 // Kapitel 46 (Roman): ganz Desert Springs in der Garage; Nadel als Kupferkaktus mit Blüte.
 // Lektorat 20.11.2026: Nach „Noch nicht“ läuft die Einleitung nicht noch einmal.
 {miraClubkampfEingeleitet:
-    Die Garage ist noch voll. Mira sitzt schon und wippt mit den Füßen. #sprecher:erzaehler
+    Draußen reden sie noch. Mira sitzt schon und wippt mit den Füßen. #sprecher:erzaehler
     -> wahl
 }
 ~ miraClubkampfEingeleitet = true
-Ganz Desert Springs passt in die Garage. Buck mit Zahnstocher, Dot mit Lockenwicklern, Mr. Okoro mit einem Buch, falls es langweilig wird. #sprecher:erzaehler
+Durch das offene Tor hört man halb Desert Springs auf der Straße reden. Buck, Dot und Mr. Okoro wollen nachher wissen, wie es ausgegangen ist. #sprecher:erzaehler
 Die Nadel liegt auf einem Ölkanister. Ein kleiner Kaktus aus Kupfer, mit einer einzigen Blüte. #sprecher:erzaehler #bild:nadel_kaktus
 Karten? #sprecher:tomas #stimmung:ueberrascht #bild:aus #gehe:tomas>held
 Nur, wenn du willst. Dann kommentiere ich. #sprecher:ambrose #stimmung:nachdenklich
@@ -414,7 +414,7 @@ Erst Tomás, Liebes. Ich bin danach dran. #sprecher:dot #stimmung:laechelt
 === dot_margaret ===
 ~ dotGetroffen = true
 ~ margaretErzaehlt = true
-Dot ist siebzig und trägt Lockenwickler, zu jeder Tageszeit. Hinter der Motel-Theke hängt eine Weltkarte voller Nadeln. #sprecher:erzaehler #geraeusch:motel
+Dot ist siebzig und trägt Lockenwickler, zu jeder Tageszeit. Im Motel, hinter ihrer Theke, hängt eine Weltkarte voller Nadeln, erzählt sie. #sprecher:erzaehler #geraeusch:motel
 Von jeder Nadel läuft ein Faden zu einer Postkarte. #sprecher:erzaehler #bild:weltkarte_nadeln
 Fernschach. Fünfzig Jahre. #sprecher:dot #stimmung:laechelt
 Einer in Reykjavík braucht vier Monate für einen Zug, der fährt zur See. #sprecher:dot #stimmung:laechelt
@@ -463,7 +463,7 @@ Kisten voller Briefe. Frag ihn. #sprecher:dot #stimmung:laechelt
 
 // Nebenaufgabe: Margarets Partie zu Ende spielen (Dot steht besser, Turm auf der siebten Reihe).
 === dot_fernpartie ===
-Dot legt ein kleines Steckbrett auf die Theke. Die Stellung nach dem einunddreißigsten Zug, seit Jahren unverändert. #sprecher:erzaehler
+Dot zieht ein kleines Steckbrett aus der Schürzentasche. Die Stellung nach dem einunddreißigsten Zug, seit Jahren unverändert. #sprecher:erzaehler
 Margaret hatte Schwarz. Mein Turm steht auf der siebten Reihe, mitten in ihrem Lager. #sprecher:dot #stimmung:nachdenklich
 Spielst du für sie weiter, Liebes? #sprecher:dot #stimmung:nachdenklich
 + [„Ich spiele für Margaret.“]
@@ -482,7 +482,7 @@ Spielst du für sie weiter, Liebes? #sprecher:dot #stimmung:nachdenklich
 - "sieg":
     Dot nimmt die Lesebrille ab. #sprecher:erzaehler
     Du hast mich geschlagen. Mit ihren Figuren. #sprecher:dot #stimmung:froh
-    Sie hätte gelacht, glaube ich. Sie hat nie gelacht, wenn sie verloren hat. #sprecher:dot #stimmung:laechelt
+    Sie hätte sich gefreut, glaube ich. Dass ihre Figuren am Ende doch noch gewinnen. #sprecher:dot #stimmung:laechelt
 - "remis":
     Remis. Das ist gerecht. #sprecher:dot #stimmung:laechelt
     Wir hätten uns nie geeinigt, wer besser war. #sprecher:dot #stimmung:laechelt
@@ -536,7 +536,7 @@ Mira wartet auf ihren Clubkampf. Aber vorher noch etwas anderes. #sprecher:dot #
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === mira_unterwegs ===
-Mira sitzt auf der Bank vor der Garage, die Knie hochgezogen, und dreht einen Stein in der Hand. #sprecher:erzaehler
+Mira sitzt auf der Bank am Bahnsteig, die Knie hochgezogen, und dreht einen Stein in der Hand. #sprecher:erzaehler
 Nicht jetzt. Ich denke. #sprecher:mira #stimmung:neutral
 -> END
 
@@ -545,6 +545,6 @@ Nicht jetzt. Ich denke. #sprecher:mira #stimmung:neutral
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === tomas_unterwegs ===
-Tomás sitzt auf der Bank vor der Garage und wischt sich Öl von den Händen, mit einem Lappen, der öliger ist als die Hände. #sprecher:erzaehler
+Tomás sitzt auf der Bank am Bahnsteig und wischt sich Öl von den Händen, mit einem Lappen, der öliger ist als die Hände. #sprecher:erzaehler
 Feierabend. Die Motoren kühlen ab, ich auch. #sprecher:tomas #stimmung:laechelt
 -> END

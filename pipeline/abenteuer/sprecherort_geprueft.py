@@ -13,10 +13,6 @@ sitzen in den Szenen (Stuhl, Sessel, Klapphocker oder am Boden); zwei Sätze pas
 """
 
 GEPRUEFT: dict[str, str] = {
-    "kommt:mamaBahnhof:port-delacroix-turnhalle.vorwurf_stufen": (
-        "Hier kommt mamaStufen mit #gehe:mamaStufen>held aus dem Notzelt; mamaBahnhof ist Mama am "
-        "Bahnhof nach der Nadel. Das Werkzeug ordnet „Mama“ beiden Kartenfiguren zu (8.12.2026)."
-    ),
     "kommt:linKeller:silicon-bay-akademie.lin_erstes_treffen": (
         "linKeller ist Dr. Lin im Kellerclub (Nachspiel, Abenteuer 7); in der Akademie spricht die "
         "Figur lin, die dort auf den Helden zugeht. Das Werkzeug ordnet den Namen beiden zu."

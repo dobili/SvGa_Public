@@ -120,9 +120,9 @@ Sixteen points for Silver, twenty-two for Gold. You have … {ligapunkte()}. #sp
 - else:
     Bronze League. You're in, and I couldn't care less about anything else. #sprecher:juno #stimmung:froh
 }
-At the tournament desk stand Dr. Lin with a folder and a girl in a sweater that's too big for her. #sprecher:erzaehler
-Nova turns around. She sees you from across the whole hall and nods – once. #sprecher:erzaehler #pause #schwenk:nova
-The tournament director holds a list above her head. Anyone playing checks in with her; the first round starts soon. #sprecher:erzaehler #schwenk:held
+At the press table sits Dr. Lin with a folder. In the middle of the hall stands a girl in a sweater that's too big for her. #sprecher:erzaehler
+Nova turns around. She sees you from across the whole hall and nods – once. #sprecher:erzaehler #pause
+The tournament director holds a list above her head. Anyone playing checks in with her; the first round starts soon. #sprecher:erzaehler
 ~ gibFund("teilnehmerausweis")
 * [Pin on your player badge]
 - Today there's calm at the board. And today people play honestly. #sprecher:ambrose #stimmung:froh

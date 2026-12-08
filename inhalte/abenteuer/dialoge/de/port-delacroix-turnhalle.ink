@@ -145,9 +145,10 @@ Du nimmst das Brett in beide Hände. Es ist so schwer wie am ersten Tag. #sprech
 // Ambroses Thema endet hier und fehlt bis Kapitel 38 (Klangplan S51).
 === vorwurf_ende ===
 Er antwortet nicht. Er nickt, ein einziges Mal, wie jemand, der ein Urteil annimmt. #sprecher:erzaehler #musik:ambrose.ende
-Am Schiedsrichtertisch sitzt eine Frau mit weißem Haar. Du legst das Brett vor sie hin. #sprecher:erzaehler #gehe:held>odile
+Am Schiedsrichtertisch steht eine Frau mit weißem Haar. Du legst das Brett vor sie hin. #sprecher:erzaehler #gehe:held>odile
 * [„Ich gebe die Partie auf. Die gegen ihn.“]
-- * [„Schreiben Sie null. Das Brett bleibt, solange ich spiele.“]
+- Die Frau sieht auf das Brett, nicht auf dich. Sie wartet. #sprecher:erzaehler
+* [„Schreiben Sie null. Das Brett bleibt, solange ich spiele.“]
 - Sie sieht dich lange an. Sie hat sehr ruhige Hände. #sprecher:erzaehler
 Das Wasser hat das Haus genommen, nicht die Musik. Setz dich, Kind. #sprecher:odile #stimmung:laechelt
 Wir fangen neu an. #sprecher:odile #stimmung:laechelt
@@ -161,7 +162,7 @@ Du gehst hinaus in den Regen. #sprecher:erzaehler
 ~ vorwurfStufenGesehen = true
 // Spieltest Akt 3 (Bündel A und C): Das Turnier dauert bis zum Abend („Wir sehen uns heute Abend“);
 // Mama kommt aus dem Notzelt und weiß es von den anderen, denn sie war nicht in der Halle.
-Es ist Abend geworden. Mama kommt im Kittel aus dem Notzelt herüber und setzt sich neben dich auf die Stufen. Sie fragt nichts. #sprecher:erzaehler #gehe:mamaStufen>held #uhr:abend
+Es ist Abend geworden. Mama kommt im Kittel aus dem Notzelt herüber und bleibt dicht neben dir stehen. Sie fragt nichts. #sprecher:erzaehler #gehe:mamaStufen>held #uhr:abend
 Sie riecht nach Desinfektionsmittel und Meer. #sprecher:erzaehler
 Im Zelt haben sie es schon erzählt. Ich weiß, wie sich das anfühlt. Wenn eine ganze Halle dich ansieht. #sprecher:mutter #stimmung:nachdenklich
 Fast. #sprecher:mutter #stimmung:laechelt #pause

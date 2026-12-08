@@ -93,7 +93,7 @@ VAR partienHerausfordererWimOkafor = 0
 === bot_mats_erst ===
 ~ getroffenBotMats = true
 A young man in an orange baseball cap and yellow T-shirt rubs his eyes and unscrews a thermos. #sprecher:erzaehler
-Mats. I keep the night watch when Abe's asleep. Somebody has to mind the light. #sprecher:botMats #stimmung:laechelt
+Mats. I keep watch at night so Abe can sleep. Somebody has to mind the light. #sprecher:botMats #stimmung:laechelt
 I do the same on the board: every piece protected, every pawn guarded. Then nothing can happen. #sprecher:botMats #stimmung:laechelt
 I learned that on long watches. If you stay awake while others sleep, you see every gap. #sprecher:botMats #stimmung:laechelt
 -> bot_mats_rat ->

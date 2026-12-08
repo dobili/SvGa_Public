@@ -5,6 +5,10 @@ GEPRUEFT: Die Stelle passt, mit Grund. Bericht: docs/spiel/auftraege/auftritt_26
 """
 
 GEPRUEFT: dict[str, str] = {
+    "abgang:okoro:desert-springs-antiquariat.okoro_kiste@desertSprings.antiquariat": (
+        "Mr. Okoro holt die Kiste aus dem Keller und kommt in derselben Zeile wieder; er bleibt "
+        "danach am Schalter (Spieltest Akt 3: der Held ging vorher nicht in den Keller)"
+    ),
     "beamt:victor:silicon-bay-aussen.ankunft_zu_fuss@siliconBay.aussen": (
         "{rivale} spricht von hinten („Die stören die Sensoren.“), erst danach dreht sich der Held um "
         "(„Dich umdrehen“); {rivale} stand außer Bild hinter ihnen an der Glasbrücke (Spieltest Akt 3, 082)"

@@ -3114,7 +3114,8 @@
           "bis": 7
         }
       ],
-      "questorte": ["desertSprings.garage"]
+      "questorte": ["desertSprings.garage"],
+      "fest_wenn": "miraGarageGesehen und nadelDesertSprings < 1"
     },
     "mo": {
       "ort": "capitalArena",
@@ -4632,7 +4633,8 @@
           "feld": [21, 6],
           "tut": "sitzt"
         }
-      ]
+      ],
+      "fest_wenn": "miraGarageGesehen und nadelDesertSprings < 1"
     },
     "turnierleiterin": {
       "ort": "capitalArena",

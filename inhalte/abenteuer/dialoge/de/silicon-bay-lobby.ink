@@ -109,7 +109,7 @@ Der einzige Zug, der gewinnt. Das zeigt sich erst vierzehn Züge später. #sprec
 Er antwortet nicht gleich. #sprecher:erzaehler #pause
 Nein. Ich nicht. #sprecher:ambrose #stimmung:fern
 * [Schlafen gehen]
-- Am nächsten Morgen wartet {rivale} in der Lobby. {rv_Er} hat dieselben Stellen gefunden. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
+- Am nächsten Morgen wartet {rivale} draußen am Brunnen. {rv_Er} hat dieselben Stellen gefunden. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
 Zum ersten Mal sagt {rv_er} es laut. #sprecher:erzaehler
 Das ist falsch. #sprecher:victor #stimmung:ernst
 Sag meinem Vater nichts. Noch nicht – ich muss nachdenken. #sprecher:victor #stimmung:muede

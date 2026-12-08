@@ -176,7 +176,7 @@ Your phone buzzes. Juno. #sprecher:erzaehler #klang:handy
 Seven! I counted again. #sprecher:juno #stimmung:froh
 Leaf, book, octagon, gear, glass, lyre, cactus. The cactus gets glitter. #sprecher:juno #stimmung:froh
 How is he? #sprecher:juno #stimmung:nachdenklich
-He stands at the edge of the pool and looks up. #sprecher:erzaehler
+He stands at the edge of the pool and looks up. #sprecher:erzaehler #geist:ambrose
 * [“He laughed. For a quarter of an hour.”]
 - About what? #sprecher:juno #stimmung:ueberrascht
 * [“About himself.”]

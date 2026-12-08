@@ -266,7 +266,7 @@ Brett nicht verlieren. #sprecher:mutter #stimmung:froh
 Du legst das Foto auf den Küchentisch. Dorthin, wo der Zettel gelegen hat. #sprecher:erzaehler #musik:aus #geraeusch:kuehlschrank
 Mama ist eben von der Frühschicht gekommen. Mantel noch an, Tasche über der Schulter, ob du gegessen hast. #sprecher:erzaehler #uhr:15
 Dann sieht sie es. #sprecher:erzaehler
-* [„Ich hab das gefunden.“]
+* [„Das hat mir Oma Ruth gegeben.“]
 - Sie sucht mit einer Hand nach Halt. #sprecher:erzaehler
 Der nächste Stuhl ist zu weit weg. Sie bleibt stehen. #sprecher:erzaehler #pause:2
 {held}. Du warst in Ironwood, bei Oma Ruth. #sprecher:mutter #stimmung:verschlossen

@@ -88,6 +88,12 @@ Gesamtsimulation hatte bei ihnen `spieltBot… = true` und Ausgang „abgebroche
 Partien ab, ohne den Dialog wieder zu öffnen). Im Spiel öffnet die App den Dialog nach jedem
 Ergebnis, auch nach Neuladen (`rueckmeldungOffen`); dort ist der Satz die richtige Reaktion.
 
+Nachtrag: Im Akt-2-Durchlauf lief nach „Am Montag …“ der Eingangsdialog nicht, weil eine `reise`
+auf dieselbe Karte den Helden nur versetzt. Jetzt baut sich die Karte dabei neu auf, wenn das
+Gespräch ihre Fassung umgeschaltet hat (kern.ts); im Browser geprüft: Pavillon in der Fassung
+„montag“ mit Slick in der Mitte, Eingangsdialog läuft. Mama: Antwort „Das hat mir Oma Ruth gegeben.“
+statt „Ich hab das gefunden.“ (Oma Ruth hatte das Foto mitgegeben).
+
 ## Offen, mit Grund
 
 | Fund | Grund |

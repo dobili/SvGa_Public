@@ -57,7 +57,7 @@ function Fehlerkarten({ fehler }: { fehler: readonly Testaufgabe[] }) {
   const ohneKarte = fehler.length - mitKarte.length;
   if (fehler.length === 0) return null;
   return (
-    <div className="kapiteltest-karten">
+    <div className="kapiteltest-karten" data-tour="kapiteltest-karten">
       {mitKarte.length > 0 &&
         (angelegt ? (
           <p className="meldung gut" role="status">

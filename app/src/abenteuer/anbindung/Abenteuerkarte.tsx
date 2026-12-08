@@ -28,7 +28,11 @@ export function Abenteuerkarte() {
   // 8.11.2026); der Einstieg ist dann nur die Adresse #abenteuer.
   if (!stand && !installiert) return null;
   return (
-    <section className="karte abenteuer-karte-spielen" data-testid="abenteuer-karte">
+    <section
+      className="karte abenteuer-karte-spielen"
+      data-testid="abenteuer-karte"
+      data-tour="spielen-abenteuer"
+    >
       <h2 className="karte-titel">{t("abenteuer.titel")}</h2>
       <p>{stand ? weiterText(stand.held.name) : t("abenteuer.karteEinladung")}</p>
       <button

@@ -53,7 +53,11 @@ export function KapiteltestKarte({ kapitel }: { kapitel: number }) {
   const { navigiere } = useNavigation();
   if (!KAPITEL_MIT_TEST.includes(kapitel)) return null;
   return (
-    <section className="karte kapiteltest-karte" data-testid="kapiteltest-karte">
+    <section
+      className="karte kapiteltest-karte"
+      data-testid="kapiteltest-karte"
+      data-tour="kapitel-test"
+    >
       <h2 className="karte-titel">
         <Titelsymbol art="kapiteltest" />
         {t("kapiteltest.karte")}

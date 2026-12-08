@@ -109,7 +109,7 @@ export function Rivalenkarte() {
     setzeGefeiert(feier);
   };
   return (
-    <section className="karte rivalenkarte" data-testid="rivalenkarte">
+    <section className="karte rivalenkarte" data-testid="rivalenkarte" data-tour="spielen-rivale">
       {besiegt ? <Rivalenfeier besiegt={besiegt} neuer={rivale} weiter={weiter} /> : null}
       {rivale ? (
         <>

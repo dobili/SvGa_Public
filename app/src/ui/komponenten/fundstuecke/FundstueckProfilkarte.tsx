@@ -16,7 +16,7 @@ export function FundstueckProfilkarte() {
   const { navigiere } = useNavigation();
   const gefunden = useSpeicher((z) => z.daten.fundstuecke);
   return (
-    <section className="karte" data-testid="profilkarte-fundstuecke">
+    <section className="karte" data-testid="profilkarte-fundstuecke" data-tour="profil-fundstuecke">
       <h2 className="karte-titel">{t("fundstueck.karte.titel")}</h2>
       <p>
         {t("fundstueck.album.stand", {

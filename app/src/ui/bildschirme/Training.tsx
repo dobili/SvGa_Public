@@ -49,7 +49,11 @@ export function Training() {
       </header>
       <Stapelkarte />
       {/* Kurz sichtbar, aufgeklappt die ganze Erklärung der Lernkartei (wie bisher). */}
-      <details className="stapel-prinzip hinweis" data-testid="stapel-prinzip">
+      <details
+        className="stapel-prinzip hinweis"
+        data-testid="stapel-prinzip"
+        data-tour="training-prinzip"
+      >
         <summary>
           <Info size={HILFESYMBOL} aria-hidden="true" />
           {t("trainingslook.prinzip")}

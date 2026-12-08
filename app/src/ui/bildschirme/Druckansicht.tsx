@@ -53,7 +53,7 @@ function Druckknoepfe({
   const seiten = Math.ceil(anzahl / wahl.jeSeite);
   const mitLoesungen = wahl.loesungen && anzahl > 0;
   return (
-    <div className="karte druckknoepfe">
+    <div className="karte druckknoepfe" data-tour="druck-knoepfe">
       <p className="hinweis" data-testid="druck-umfang">
         {t(mitLoesungen ? "druck.umfangLoesungen" : "druck.umfang", { anzahl, seiten })}
       </p>
@@ -108,7 +108,9 @@ export function Druckansicht({ wert }: { readonly wert: string | null }) {
       <p className="hinweis">{t("druck.einleitung")}</p>
       <Druckauswahl wahl={wahl} setze={setzeWahl} listen={listen} />
       <Druckknoepfe wahl={wahl} setze={setzeWahl} anzahl={aufgaben.length} />
-      <h2 className="druckvorschau-titel">{t("druck.vorschau")}</h2>
+      <h2 className="druckvorschau-titel" data-tour="druck-vorschau">
+        {t("druck.vorschau")}
+      </h2>
       {quelle.art === "laedt" && <p className="lade">…</p>}
       {quelle.art === "fehler" && <Ladefehler meldung={quelle.meldung} />}
       {quelle.art === "fertig" && aufgaben.length === 0 && (

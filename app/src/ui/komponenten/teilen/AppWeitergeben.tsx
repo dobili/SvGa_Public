@@ -130,6 +130,7 @@ export function AppWeitergebenKnopf({ klasse }: { klasse?: string }) {
         type="button"
         className={klasse ? `knopf-zweit ${klasse}` : "knopf-zweit"}
         data-testid="app-weitergeben"
+        data-tour="profil-weitergeben"
         onClick={() => setzeOffen(true)}
       >
         <Knopfsymbol art="teilen" />

@@ -91,7 +91,11 @@ function Pruefung({
 function Einstieg({ grundlage, starte }: { grundlage: Testgrundlage; starte: () => void }) {
   const anzahl = Math.min(grundlage.vorrat.length, TESTLAENGE);
   return (
-    <section className="karte kapiteltest-einstieg" data-testid="kapiteltest-einstieg">
+    <section
+      className="karte kapiteltest-einstieg"
+      data-testid="kapiteltest-einstieg"
+      data-tour="kapiteltest-einstieg"
+    >
       <p>{tZahl("kapiteltest.einstieg", anzahl, { anzahl })}</p>
       <p className="hinweis">{t("kapiteltest.regeln")}</p>
       <Teststand kapitel={grundlage.kapitel.kapitel} />

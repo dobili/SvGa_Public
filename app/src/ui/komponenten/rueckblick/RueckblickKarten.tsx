@@ -44,7 +44,7 @@ export function RueckblickProfilkarte() {
   const aktivitaet = useSpeicher((z) => z.daten.aktivitaet);
   const monate = rueckblickMonate(aktivitaet, new Date());
   return (
-    <section className="karte" data-testid="rueckblicke">
+    <section className="karte" data-testid="rueckblicke" data-tour="profil-rueckblicke">
       <h2 className="karte-titel">{t("rueckblick.profil.titel")}</h2>
       <p className="hinweis">{t("rueckblick.profil.einleitung")}</p>
       <ul className="rueckblick-monate">

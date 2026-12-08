@@ -518,6 +518,126 @@
           "rolle": "werk",
           "sitzt": true,
           "erwartet": "statist.fahrer"
+        },
+        {
+          "name": "feiergast1",
+          "x": 5,
+          "y": 13,
+          "tun": "feiert mit der Schicht",
+          "bild": null,
+          "rolle": null,
+          "sitzt": true,
+          "erwartet": "mutter"
+        },
+        {
+          "name": "feiergast2",
+          "x": 8,
+          "y": 13,
+          "tun": "stößt mit Limonade an",
+          "bild": null,
+          "rolle": null,
+          "sitzt": true,
+          "erwartet": "statist.frau"
+        },
+        {
+          "name": "feiergast3",
+          "x": 11,
+          "y": 10,
+          "tun": "erzählt von der Frühschicht",
+          "bild": null,
+          "rolle": null,
+          "sitzt": true,
+          "erwartet": "statist.rentnerin"
+        },
+        {
+          "name": "feiergast4",
+          "x": 12,
+          "y": 13,
+          "tun": "lacht über einen Witz",
+          "bild": null,
+          "rolle": null,
+          "sitzt": true,
+          "erwartet": "statist.anzug"
+        },
+        {
+          "name": "feiergast5",
+          "x": 14,
+          "y": 14,
+          "tun": "isst Eintopf und hört zu",
+          "bild": null,
+          "rolle": null,
+          "sitzt": true,
+          "erwartet": "statist.mann"
+        },
+        {
+          "name": "feiergast6",
+          "x": 15,
+          "y": 17,
+          "tun": "klopft auf den Tisch",
+          "bild": null,
+          "rolle": null,
+          "sitzt": true,
+          "erwartet": "statist.jugend"
+        },
+        {
+          "name": "feiergast7",
+          "x": 6,
+          "y": 17,
+          "tun": "feiert mit der Schicht",
+          "bild": null,
+          "rolle": null,
+          "sitzt": true,
+          "erwartet": "statist.studentin"
+        },
+        {
+          "name": "feiergast8",
+          "x": 21,
+          "y": 10,
+          "tun": "stößt mit Limonade an",
+          "bild": null,
+          "rolle": null,
+          "sitzt": true,
+          "erwartet": "statist.rentner"
+        },
+        {
+          "name": "feiergast9",
+          "x": 22,
+          "y": 13,
+          "tun": "erzählt von der Frühschicht",
+          "bild": null,
+          "rolle": null,
+          "sitzt": true,
+          "erwartet": "mutter"
+        },
+        {
+          "name": "feiergast10",
+          "x": 22,
+          "y": 7,
+          "tun": "lacht über einen Witz",
+          "bild": null,
+          "rolle": null,
+          "sitzt": true,
+          "erwartet": "statist.mann"
+        },
+        {
+          "name": "feiergast11",
+          "x": 9,
+          "y": 14,
+          "tun": "isst Eintopf und hört zu",
+          "bild": null,
+          "rolle": null,
+          "sitzt": true,
+          "erwartet": "statist.wanderer"
+        },
+        {
+          "name": "feiergast12",
+          "x": 13,
+          "y": 17,
+          "tun": "klopft auf den Tisch",
+          "bild": null,
+          "rolle": null,
+          "sitzt": true,
+          "erwartet": "statist.studentin"
         }
       ]
     },

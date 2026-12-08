@@ -2130,6 +2130,19 @@
       "hinweis": "selbstgebastelter Pokal aus einer blauen Limodose mit gebogenen Henkeln auf einem Kronkorken (Wohnwagen, Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G7, werkzeuge/gemini_gegenstaende_0112.py)",
       "sortierlinie": 8
     },
+    "rv30PokalDoseGruen": {
+      "quelle": "spiel/eigene/pokal_dose_gruen.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "blick": "unten",
+      "maske_fein": [".##.", ".###", ".##.", ".##."],
+      "hinweis": "Pokal aus einer grünen Limonadendose, „Bester Verlierer 2017“ (flach gezeichnet, werkzeuge/riverton_schilder_0812.py, 8.12.2026; Wohnwagen, strenge Nachprüfung Akt 2)",
+      "sortierlinie": 8
+    },
     "rv5PokalSilber": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/6_Music_and_Sport_Black_Shadow_Singles_16x16/Music_and_Sport_Black_Shadow_Singles_147.png",
       "breite": 16,

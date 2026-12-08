@@ -521,7 +521,7 @@
         },
         {
           "name": "feiergast1",
-          "x": 5,
+          "x": 20,
           "y": 13,
           "tun": "feiert mit der Schicht",
           "bild": null,
@@ -531,7 +531,7 @@
         },
         {
           "name": "feiergast2",
-          "x": 14,
+          "x": 23,
           "y": 13,
           "tun": "stößt mit Limonade an",
           "bild": null,
@@ -541,7 +541,7 @@
         },
         {
           "name": "feiergast3",
-          "x": 11,
+          "x": 8,
           "y": 10,
           "tun": "erzählt von der Frühschicht",
           "bild": null,
@@ -551,7 +551,7 @@
         },
         {
           "name": "feiergast4",
-          "x": 12,
+          "x": 21,
           "y": 13,
           "tun": "lacht über einen Witz",
           "bild": null,
@@ -561,7 +561,7 @@
         },
         {
           "name": "feiergast5",
-          "x": 14,
+          "x": 21,
           "y": 14,
           "tun": "isst Eintopf und hört zu",
           "bild": null,
@@ -607,7 +607,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": true,
-          "erwartet": "mutter"
+          "erwartet": "statist.rentnerin"
         },
         {
           "name": "feiergast10",
@@ -621,13 +621,13 @@
         },
         {
           "name": "feiergast11",
-          "x": 7,
+          "x": 23,
           "y": 14,
           "tun": "isst Eintopf und hört zu",
           "bild": null,
           "rolle": null,
           "sitzt": true,
-          "erwartet": "statist.mann"
+          "erwartet": "statist.studentin"
         },
         {
           "name": "feiergast12",

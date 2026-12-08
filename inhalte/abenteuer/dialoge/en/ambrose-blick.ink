@@ -654,7 +654,7 @@ They still build pianos. Nobody plays chess here, and everyone is happy. I had t
 {ambroseFehlt(): -> END}
 {versoehnungGesehen:
     We walked this path once before, and I hardly said a word. #sprecher:ambrose #stimmung:still
-    Only now do I see how red the rock is. I was busy being silent. #sprecher:ambrose #stimmung:laechelt
+    Only now do I see how red the rock is. Back then I was too busy sulking to look at anything. #sprecher:ambrose #stimmung:laechelt
 - else:
     Red rock as far as I can see. As if someone had poured the evening sun into stone. #sprecher:ambrose #stimmung:ueberrascht
 }

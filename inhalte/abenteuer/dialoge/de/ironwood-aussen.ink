@@ -126,7 +126,7 @@ Zurück zur Eisenbrücke und dem Kanalweg nach Riverton. #sprecher:erzaehler
 
 === bus_riverton ===
 Der Bus nach Riverton fährt am Bahnhof ab. Er braucht zwanzig Minuten. #sprecher:erzaehler
-Zu Fuß ist es ein halber Tag. #sprecher:erzaehler
+Zu Fuß, am Kanal entlang, dauert es länger. #sprecher:erzaehler
 * [Einsteigen]
     Der Bus rumpelt über die Brücke. Unten glitzert der Kanal. #sprecher:erzaehler #szenenbild:busKanalbruecke
     ~ reise("riverton.aussen", "bahnhof")
@@ -162,14 +162,14 @@ Ist er nett? Kann er mich sehen? #sprecher:juno #stimmung:froh
 Findet er meine Züge schlimm? #sprecher:juno #stimmung:froh
 Sag ihr, dass ihr Turm in Cedar Creek einen ehrenvollen Tod gestorben ist. #sprecher:ambrose #stimmung:lachtOhneSpott
 Sie strahlt eine Woche lang. #sprecher:erzaehler
-Jetzt ist Januar. An der Haltestelle an der Schnellstraße liegt der Schnee fest. #sprecher:erzaehler #geraeusch:schnee_schritte
+Jetzt ist Januar. An der Haltestelle an der Schnellstraße liegt der Schnee fest. #sprecher:erzaehler #geraeusch:schnee_schritte #uhr:9+40
 Der Bus nach Silicon Bay hat den Motor an. #sprecher:erzaehler #gehe:mamaBus>held
 Ich hab Nachtschicht. Die ganze Woche. #sprecher:mutter #stimmung:nachdenklich
 Sonst käme ich mit. Juno, du passt auf. #sprecher:mutter #stimmung:nachdenklich
 Ich passe immer auf. #sprecher:juno #stimmung:laechelt
 Du verlierst deine Mütze, wenn du sie aufhast. #sprecher:mutter #stimmung:lacht
 Aber ich merke es. #sprecher:juno #stimmung:laechelt
-Mama zieht dich an sich, kurz und fest. Seit Ironwood tut sie das öfter. #sprecher:erzaehler
+Mama zieht dich an sich, kurz und fest. Seit ihrer Partie am Stahlbrett tut sie das öfter. #sprecher:erzaehler
 Guck dir alles an. Und glaub nicht alles, was glänzt. #sprecher:mutter #stimmung:nachdenklich
 Ich hab mal ein Turnier in so einem Glaskasten gespielt. Man friert darin, und man weiß nicht, warum. #sprecher:mutter #stimmung:denktNach
 Juno drückt dir eine kleine Holzkiste mit Stickern in die Hand. Auf dem Deckel in rosa Buchstaben: „Clubtagebuch, Außenstelle.“ #sprecher:erzaehler #bild:reisebrett
@@ -183,7 +183,7 @@ Eine Stadt aus Glas. Wie man wohl darin Schach spielt? #sprecher:ambrose #stimmu
 
 === bus_silicon_bay_einsteigen ===
 * [Einsteigen]
-    Der Bus fährt los, die Schnellstraße entlang, bis zu einer Raststätte vor der Stadt aus Glas. #sprecher:erzaehler #szenenbild:fernbusWinter
+    Der Bus fährt los, die Schnellstraße entlang nach Süden. Der Schnee bleibt hinter euch zurück, bis an der Küste nur noch Sand und Palmen am Straßenrand stehen, vor einer Raststätte vor der Stadt aus Glas. #sprecher:erzaehler #szenenbild:fernbusWinter
     ~ reise("wegIronwoodSilicon.raststaette", "start")
     -> END
 * [Noch nicht]
@@ -313,7 +313,7 @@ Was du hier kaufst, hält. #sprecher:edna #stimmung:stolz
 ~ kaufGesehen = true
 // Anwesenheit (28.11.2026): Die Szene spielt vor der Kantine hinter dem Werkstor, damit Big Joe,
 // Hank, Priya und Mama sichtbar aus der Tür kommen (ironwood.bigJoeKauf usw., auftritt.wartet).
-Es dauert neun Tage. Dann ruft Big Joe an. #sprecher:erzaehler #musik:aus #stelle:held>64,22
+Es dauert neun Tage. Dann ruft Big Joe an. #sprecher:erzaehler #musik:aus #stelle:held>64,22 #uhr:15+9
 Nicht dich. Mama. #sprecher:erzaehler #stelle:victor>66,23
 Sie hört nur zu und nimmt den Mantel. #sprecher:erzaehler #stelle:grahamHale>66,21
 Am Werkstor hängt ein neues Schild, weiß und glänzend: „Perfect Move Trainingszentrum Ironwood. Eröffnung im Januar.“ #sprecher:erzaehler #musik:aus #bild:schild_werkstor
@@ -331,7 +331,7 @@ Nichts. #sprecher:victor #stimmung:bitter
 {mamaSpielt:
     Mama geht über den Platz, an dem schwarzen Wagen vorbei, und nimmt Big Joe den Karton ab. Zusammen heben sie ihn in den Lieferwagen. #sprecher:erzaehler #gehe:mamaKauf>bigJoeKauf
 }
-Es beginnt zu schneien. Die ersten Flocken des Jahres bleiben auf dem Schild liegen und auf dem Dach des schwarzen Wagens. #sprecher:erzaehler #musik:mama.schnee
+Es beginnt zu schneien. Die ersten Flocken des Jahres bleiben auf dem Schild liegen und auf dem Dach des schwarzen Wagens. #sprecher:erzaehler #musik:mama.schnee #teilchen:schnee
 -> END
 
 // Big Joe, Hank, Priya und Mama tragen beim Verkauf die Kisten hinaus (orte.json, ironwood.bigJoeKauf
@@ -344,7 +344,7 @@ Sie tragen die Kisten zum Lieferwagen. #sprecher:erzaehler
 // Kapitel 29, Ende von Akt 2: Victors Thema zum ersten Mal unsicher; bei „J. H.“ Ambroses und
 // Victors Thema gleichzeitig. Ambrose legt diesmal die Hand auf die Niete (Kapitel 24 nur darüber).
 ~ einladungGesehen = true
-An der alten Stahlbrücke hinter dem Werkstor. {rivale} kommt allein, ohne Tablet. #sprecher:erzaehler #musik:victor.unsicher
+An der alten Stahlbrücke hinter dem Werkstor. {rivale} kommt allein, ohne Tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend
 {rv_Er} weiß nicht, wohin mit den Händen. #sprecher:erzaehler
 {held}. #sprecher:victor #stimmung:nachdenklich
 Du hast vier. #sprecher:victor #stimmung:nachdenklich
@@ -357,7 +357,7 @@ Komm. Dann siehst du, wogegen du spielst. #sprecher:victor #stimmung:nachdenklic
 {rv_Er} geht nicht. {rv_Er} sieht auf das Geländer zwischen euch. #sprecher:erzaehler #bild:aus
 Mehr als drei Sekunden. #sprecher:erzaehler #pause:3
 Und vielleicht sagst du mir dann, ob ich auf der richtigen Seite stehe. #sprecher:victor #stimmung:muede
-{rv_Er} steigt in den Bus an der Schnellstraße, ohne sich umzusehen. Die Rücklichter werden kleiner im Schneetreiben. #sprecher:erzaehler
+{rv_Er} steigt in den Bus an der Schnellstraße, ohne sich umzusehen. Die Rücklichter werden kleiner im Schneetreiben. #sprecher:erzaehler #figur:victor:aus
 {rivalin:Eine Hale, die|Ein Hale, der} fragt. Das ist neu. #sprecher:ambrose #stimmung:ueberrascht
 Auf dem ersten Pfosten des Geländers, klein und sauber: J. H. #sprecher:erzaehler
 Ambrose legt die Hand darauf. Diesmal lässt er sie dort. #sprecher:erzaehler #musik:ambrose.victor
@@ -367,7 +367,8 @@ Was für ein unerträglicher, gewissenhafter Mensch. #sprecher:ambrose #stimmung
     Seine Stimme bricht. #sprecher:erzaehler #pause:2
     Und er hat mir geschrieben. #sprecher:ambrose #stimmung:riss
 }
-Juno kommt die Brücke herauf, das Tagebuch unter der Jacke. #sprecher:erzaehler
+// Spieltest Akt 2 (8.12.2026, Bündel G): Juno folgt als Begleiterin und steht schon da.
+Juno hat ein paar Schritte weiter am Geländer gewartet, das Tagebuch unter der Jacke. #sprecher:erzaehler
 Was hat {rv_er} gewollt? #sprecher:juno #stimmung:nachdenklich
 * [Ihr die Karte zeigen]
 - Sie liest. Sie schlägt das Tagebuch auf und schreibt quer über die Seite: „Silicon Bay“. #sprecher:erzaehler

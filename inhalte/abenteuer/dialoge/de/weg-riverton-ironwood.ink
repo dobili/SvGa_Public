@@ -9,7 +9,8 @@
 //
 // Karte des Zeitnot-Tricks: Der Name in karten.json kommt mit Schritt 13; bis dahin gibt der
 // Knoten zeitnot_trick: die Karte „Großes Maul“ (Schritt 13, docs/spiel/10, S1). Der Roman beschreibt
-// eine Sanduhr; Name und Bild der Karte sind noch nicht angeglichen (Gutachten L1, Rand).
+// eine Sanduhr; seit dem Spieltest Akt 2 (8.12.2026, Bündel G) beschreibt der Text das Bild der
+// Karte „Großes Maul“ (Kind mit Sternenblase), die Sanduhr ist die Karte von Mr. Teague.
 // Variablen: wegRivertonIronwoodTafelBestanden setzt die Hülle (Langform, R42).
 
 EXTERNAL beginneAufgaben(runde)
@@ -37,6 +38,11 @@ VAR gefundenSpurPM1 = false
 VAR gefundenSeite07 = false
 VAR gefundenFinchLaeuferA = false
 VAR ausgangWegRivertonIronwoodDime = ""
+VAR siegeWegRivertonIronwoodDime = 0
+VAR partienWegRivertonIronwoodDime = 0
+// Spieltest Akt 2 (8.12.2026): Dimes Satz nach der Partie kam auch beim Ansprechen ohne neue Partie
+// (nach „Nicht jetzt“). Das Ergebnis gilt nur einmal, gleich nach der Partie.
+VAR dimeSpielt = false
 // Zähler der Sammelstränge (Vereinbarung Runde 6): jeder Fundknoten zählt zu gibFund hoch.
 VAR finchFiguren = 0
 VAR buchseiten = 0
@@ -204,7 +210,7 @@ Er glaubte es, und er eilte. #sprecher:ambrose #stimmung:laechelt
 * [„Ist das nicht Schummeln?“]
 - Es ist Theater. Der Gegner sieht dieselbe Kerze wie du. #sprecher:ambrose #stimmung:laechelt
 // Ambrose kann nichts anfassen (Karten als Sammelbilder, 3.12.2026): Er zeigt auf die Karte.
-Er zeigt auf eine Karte, die zwischen zwei Trägern klemmt. Eine Sanduhr darauf, fast leer. #sprecher:erzaehler
+Er zeigt auf eine Karte, die zwischen zwei Trägern klemmt. Darauf ein Kind mit einer Sprechblase voller Sterne, und gegenüber zieht einer hastig. #sprecher:erzaehler
 ~ gibKarte("grossesMaul")
 Sie ist nicht ganz sauber. Wenn du sie spielst, glänzt deine Nadel weniger. #sprecher:ambrose #stimmung:nachdenklich
 Ich sage es dir, weil ich es früher niemandem gesagt habe. #sprecher:ambrose #stimmung:nachdenklich
@@ -399,7 +405,7 @@ Das Wort ist „Td8“. #sprecher:erzaehler
     Das Wort steht am Pfeiler, wenn man richtig hinschaut. Die meisten schauen nicht richtig. #sprecher:dime #stimmung:laechelt
     -> END
 }
-{ausgangWegRivertonIronwoodDime != "":
+{dimeSpielt and ausgangWegRivertonIronwoodDime != "":
     -> nach_der_partie
 }
 // Lektorat 19.11.2026: Nach „Nicht jetzt“ stellt er sich nicht noch einmal vor.
@@ -410,7 +416,7 @@ Das Wort ist „Td8“. #sprecher:erzaehler
 ~ dimeGetroffen = true
 „Td8“? Richtig. #sprecher:dime #stimmung:lacht
 Setz dich. Ich bin Dime, wie die Münze, und ich verliere nie. #sprecher:dime #stimmung:lacht
-Fast nie. #sprecher:dime #stimmung:lacht
+Fast nie. Na gut, manchmal. Ich übertreibe gern. #sprecher:dime #stimmung:lacht
 {gefundenSpurPM1:
     Über dem Kanal surrt die Drohne und dreht sich zum Tisch. #sprecher:erzaehler
 - else:
@@ -423,6 +429,7 @@ Filmt jede Partie. Fragt keiner, wozu. #sprecher:dime #stimmung:nachdenklich
 = spielen
 + [Spielen]
     Dime stellt die Uhr. Bevor du den ersten Zug machst, hat er schon drei Sätze gesagt. #sprecher:erzaehler
+    ~ dimeSpielt = true
     ~ beginnePartie("wegRivertonIronwood.dime")
     -> END
 + [Nicht jetzt]
@@ -430,12 +437,23 @@ Filmt jede Partie. Fragt keiner, wozu. #sprecher:dime #stimmung:nachdenklich
     -> END
 
 = nach_der_partie
-{ausgangWegRivertonIronwoodDime:
-- "sieg":
-    Zehn Cent? Ach was, sagen wir zwanzig. #sprecher:dime #stimmung:lacht
-    Ich übertreibe immer, das ist mein Stil. #sprecher:dime #stimmung:lacht
-- "remis":
+~ dimeSpielt = false
+// Münzen (regeln/muenzen.ts): der erste Sieg am Tag zehn, jeder weitere am selben Tag zwei; die
+// Quest zahlt nach der ersten Partie einmal zwanzig dazu (quests.json brueckenbauern). Dime nennt
+// keine Zahl, die nicht stimmt (Spieltest Akt 2: „sagen wir zwanzig“ bei +30).
+{
+- ausgangWegRivertonIronwoodDime == "sieg" and siegeWegRivertonIronwoodDime >= 3:
+    Du schon wieder. „Ich verliere nie“, hab ich gesagt? Streich das. Bei dir verliere ich dauernd. #sprecher:dime #stimmung:lacht
+- ausgangWegRivertonIronwoodDime == "sieg" and siegeWegRivertonIronwoodDime == 2:
+    Schon wieder? Meine Münzen wandern heute nur in eine Richtung. #sprecher:dime #stimmung:lacht
+- ausgangWegRivertonIronwoodDime == "sieg" and partienWegRivertonIronwoodDime == 1:
+    Zehn Cent für den Sieg, zwanzig fürs Mitspielen. Dreißig! Und da sagen alle, ich übertreibe. #sprecher:dime #stimmung:lacht
+- ausgangWegRivertonIronwoodDime == "sieg":
+    Zehn Cent für dich. Ich würde ja zwanzig sagen, aber ich übertreibe immer, das ist mein Stil. #sprecher:dime #stimmung:lacht
+- ausgangWegRivertonIronwoodDime == "remis":
     Fünf Cent für jeden. Ich schreib's an. #sprecher:dime #stimmung:laechelt
+- partienWegRivertonIronwoodDime >= siegeWegRivertonIronwoodDime + 2:
+    Schon wieder meine Münze. Aber du kommst näher, das hör ich am Brett. #sprecher:dime #stimmung:laechelt
 - else:
     Aber du hast gespielt, und das zählt hier. Wer spielt, kennt den nächsten Springer. #sprecher:dime #stimmung:laechelt
 }

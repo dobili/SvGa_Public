@@ -238,7 +238,7 @@ Ich hab seit zwei Jahren keine Turnierpartie allein gespielt. Ich weiß nicht, w
 === pause_nach_runde2 ===
 ~ pauseNachRunde2Gesehen = true
 ~ temp halbzeit = punkt(ausgangCapitalArenaRunde1) + punkt(ausgangCapitalArenaRunde2)
-Die Turnierleiterin ruft eine Pause aus. Sofort wird die Halle laut, wie eine Klasse, wenn die Lehrerin hinausgeht. #sprecher:erzaehler
+Die Turnierleiterin ruft eine Pause aus. Sofort wird die Halle laut, wie eine Klasse, wenn die Lehrerin hinausgeht. #sprecher:erzaehler #uhr:mittag
 // Lektorat 1.12.2026: Juno sitzt auf der Karte (19, 18) neben der Glastür am Boden, nicht auf der Tribüne.
 Juno sitzt neben der Glastür auf dem Boden, auf jedem Knie ein Tagebuch. #sprecher:erzaehler #schwenk:juno
 {
@@ -258,7 +258,7 @@ Juno sitzt neben der Glastür auf dem Boden, auf jedem Knie ein Tagebuch. #sprec
     Noch zwei Runden. Zwei Punkte brauchst du. #sprecher:juno #stimmung:nachdenklich
     Das geht genau auf. Ich schreib es trotzdem nur mit Bleistift. #sprecher:juno #stimmung:nachdenklich
 }
-Oben auf der Tribüne winkt Slick mit beiden Armen. Tamsin hält ihm von hinten den Mund zu. #sprecher:erzaehler
+Vorn an der Tribüne winkt Slick mit beiden Armen. Tamsin hält ihm von hinten den Mund zu. #sprecher:erzaehler
 {rivale} kommt von den Tischen am anderen Ende. {rv_Sein}e Runde ist längst vorbei. #sprecher:erzaehler #gehe:victor>held
 {rv_Er} hält dir eine Wasserflasche hin. #sprecher:erzaehler
 Trink. Mein Vater sagt, Wasser zwischen zwei Runden bringt zwölf Elo. #sprecher:victor #stimmung:laechelt
@@ -309,7 +309,7 @@ Seine Haare fallen ihm über die Ohren. #sprecher:erzaehler
 // Ein `#gehe` ohne eigenes `#schwenk` holt die Kamera zum Helden; damit Nova, Dr. Lin und die
 // Turnierleiterin im Bild bleiben, schwenkt die Zeile mit Lins Weg zu Nova (3.12.2026).
 ~ aussageGesehen = true
-Die Scheinwerfer gehen an. Die Turnierleiterin klopft an das Mikrofon. #sprecher:erzaehler #musik:aus #klang:scheinwerfer #schwenk:turnierleiterin
+Die Scheinwerfer gehen an. Die Turnierleiterin klopft an das Mikrofon. #sprecher:erzaehler #musik:aus #klang:scheinwerfer #schwenk:turnierleiterin #uhr:mittag
 Es wird nicht sofort still. Dann wird es still. #sprecher:erzaehler
 Die Turnierleitung hat eine Erklärung entgegengenommen. Die Betroffene möchte selbst sprechen. #sprecher:turnierleiterin #stimmung:nachdenklich
 Nova geht nach vorn. Allein. #sprecher:erzaehler
@@ -444,7 +444,7 @@ Sieh auf den Mann mit dem Gerät. #sprecher:ambrose #stimmung:nachdenklich
 + [„Zusammen.“]
 - Zusammen. #sprecher:ambrose #stimmung:laechelt #musik:zusammen
 Du fühlst seine Hand auf deiner, kalt und leicht wie Atem. #sprecher:erzaehler
-Ein Raunen geht durch die Halle. Slick, irgendwo oben: „Was macht {held} da?“ Und Ward, ganz ruhig: „Hoffen.“ #sprecher:erzaehler #pause:2
+Ein Raunen geht durch die Halle. Slick, vorn an der Tribüne: „Was macht {held} da?“ Und Ward, ganz ruhig: „Hoffen.“ #sprecher:erzaehler #pause:2
 -> END
 
 // Roman Kapitel 63, nach dem Sieg: Kade und „Das ist meine unsterbliche Partie. Mit dir.“
@@ -828,4 +828,13 @@ Ich spiele heute nicht mehr. #sprecher:kade #stimmung:bitter
 === turnierleiterin_unterwegs ===
 {ablauf == "nacht": Die Turnierleiterin sitzt im U-Bahnhof auf einer Bank, das Heft mit der Turnierordnung auf dem Schoß, und wartet auf die letzte Bahn.|Die Turnierleiterin sitzt auf einer Bank in der Innenstadt, das Heft mit der Turnierordnung auf dem Schoß.} #sprecher:erzaehler
 Anmelden kann man sich morgen wieder. Heute habe ich frei. #sprecher:turnierleiterin #stimmung:laechelt
+-> END
+
+// ---------------------------------------------------------------- Gäste an der Tribüne
+// Spieltest Akt 4 (8.12.2026): Der Text erzählt Slick, Tamsin, Big Joe, Mira und Ward in der Halle
+// (Pause nach Runde zwei, Halbfinale, Finale), die Karte zeigte sie nicht. Seit 0.3.154 kommen die
+// Gäste von der Treppe (capitalArena.*Treppe, auftritt von halleTuer) in die Halle und stehen an den
+// Tribünen und hinten an der Wand (capitalArena.*Halle, wenn arenaGesehen).
+=== tribuene_gaeste ===
+{~Ein Finger an den Lippen: Hier wird nur zugeschaut.|Ein Daumen hoch, dann zeigt jemand auf dein Brett: Weiter!|Hinter der Kordel rückt man zusammen, damit du durchkommst.} #sprecher:erzaehler
 -> END

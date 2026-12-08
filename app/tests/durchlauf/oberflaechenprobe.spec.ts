@@ -81,7 +81,7 @@ test("Gespräche und Partien messen", async () => {
       funde.push({ art: "axe", fenster: name, stelle: "ding-fehlt", text: name });
       continue;
     }
-    const gang = await geheAn(lauf, wissen, ding.felder);
+    const gang = await geheAn(lauf, wissen, ding.felder, ding.name);
     if (gang !== "aktion") {
       console.log(`${name}: kein Aktionsknopf (${gang})`);
       continue;

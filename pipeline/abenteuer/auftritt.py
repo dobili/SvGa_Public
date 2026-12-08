@@ -101,7 +101,7 @@ def gesetzte_variablen(zeile: str) -> set[str]:
     for kennung in PARTIE.findall(zeile):
         teile = kennung.split(".")
         name = "".join(_gross(t) for t in teile)
-        gesetzt |= {f"ausgang{name}", f"siege{name}", f"nadel{_gross(teile[0])}"}
+        gesetzt |= {f"ausgang{name}", f"siege{name}", f"partien{name}", f"nadel{_gross(teile[0])}"}
     for kennung in RUNDE.findall(zeile):
         *ort, kurz = kennung.split(".")
         for vorne in (kurz, "".join(ort) + _gross(kurz)):

@@ -7,7 +7,7 @@ from pathlib import Path
 from pipeline.abenteuer import uhrstellen
 from pipeline.abenteuer.uhrstellen_mehr import weitere_befunde
 
-ANGABE = re.compile(r"#uhr:(morgen|mittag|tag|abend|nacht|\d{1,2})\b")
+ANGABE = re.compile(r"#uhr:(morgen|mittag|tag|abend|nacht|\d{1,2})(\+\d{1,2})?(\s|$)")
 
 
 def test_keine_tageszeit_ohne_uhr():
@@ -46,3 +46,19 @@ def test_glocke_zufall_und_ruecksprung_werden_erkannt(tmp_path: Path):
     )
     arten = [re.search(r"\[(\w+)\]", b).group(1) + b.split(":")[1] for b in weitere_befunde(tmp_path)]
     assert arten == ["glocke2", "glocke3", "zufall5", "ruecksprung9"]
+
+
+def test_akt2_zeitwoerter_werden_erkannt(tmp_path: Path):
+    """Spieltest Akt 2 (8.12.2026, Bündel A): Abendzug, Wochentag, Tage und Monate ohne ``#uhr``."""
+    (tmp_path / "probe.ink").write_text(
+        "=== probe ===\n"
+        "Der Zug ruckelt durch die Dunkelheit. #sprecher:erzaehler\n"
+        "- Am Sonntag regnet es richtig. #sprecher:erzaehler\n"
+        "Es dauert neun Tage. Dann ruft Big Joe an. #sprecher:erzaehler\n"
+        "Jetzt ist Januar. #sprecher:erzaehler\n"
+        "Es dauert neun Tage. Dann ruft Big Joe an. #sprecher:erzaehler #uhr:15+9\n"
+        "Sonntag ist das letzte Spiel. #sprecher:slick\n",
+        encoding="utf-8",
+    )
+    zeilen = [int(b.split(":")[1]) for b in uhrstellen.befunde(tmp_path)]
+    assert zeilen == [2, 3, 4, 5]

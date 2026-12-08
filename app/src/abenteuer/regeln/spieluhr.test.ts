@@ -60,6 +60,12 @@ describe("Spieluhr", () => {
     expect(uhrNachAngabe(um(1, 2), "nacht")).toBe(um(1, 2));
     expect(uhrNachAngabe(um(23), "abend")).toBe(um(19, 2));
     expect(uhrNachAngabe(um(16), "mittag")).toBe(um(16));
+    // Mehrtägige Sprünge (Spieltest Akt 2, 8.12.2026): „Es dauert neun Tage.“
+    expect(uhrNachAngabe(um(22), "morgen+1")).toBe(um(7, 2));
+    expect(uhrNachAngabe(um(11), "tag+9")).toBe(um(12, 10));
+    expect(uhrNachAngabe(um(11), "15+2")).toBe(um(15, 3));
+    expect(uhrNachAngabe(um(11), "tag+0")).toBeNull();
+    expect(uhrNachAngabe(um(11), "unsinn+1")).toBeNull();
   });
 });
 

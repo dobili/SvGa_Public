@@ -39,6 +39,7 @@ def test_ergebnisvariablen():
     assert auswertung('r.ergebnisvariablen("partie", "mapleFalls.ersteLektion")') == [
         "ausgangMapleFallsErsteLektion",
         "siegeMapleFallsErsteLektion",
+        "partienMapleFallsErsteLektion",
         "zuegeMapleFallsErsteLektion",
     ]
     assert auswertung('r.ergebnisvariablen("runde", "cedarCreek.reiheDex")') == [

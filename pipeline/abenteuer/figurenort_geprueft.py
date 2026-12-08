@@ -6,6 +6,10 @@ Stelle passt, obwohl das Werkzeug sie meldet. Neue Kandidaten erst ansehen, dann
 """
 
 GEPRUEFT: dict[str, str] = {
+    "abschied:capitalArena.junoAbschied:capital-arena-aussen.abschied_ende": (
+        "Juno kommt gerade im Abschied aus der Hallentür und setzt sich neben {held} (auftritt.wartet "
+        "nicht abschiedGesehen); danach reist die Szene auf den Dachboden"
+    ),
     # Prüfung „ort“
     "ort:wegMapleCedar.tessa:weg-maple-cedar.tessa_b": (
         "Der Steg am Flussweg ist ihr Laufziel („Bis zum Steg!“), nicht der Ort des Gesprächs."

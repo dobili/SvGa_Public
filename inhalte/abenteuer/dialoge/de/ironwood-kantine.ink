@@ -38,6 +38,7 @@ VAR hankGetroffen = false
 VAR priyaGetroffen = false
 VAR reiheHankBestanden = false
 VAR reihePriyaBestanden = false
+VAR turnierErklaert = false
 VAR ausgangIronwoodMama = ""
 VAR ausgangIronwoodClubkampf = ""
 VAR nadelIronwood = 0
@@ -139,6 +140,14 @@ Du weißt es nicht. #sprecher:erzaehler
 -> END
 
 === big_joe_reihe_offen ===
+// Spieltest Akt 2 (8.12.2026, Bündel G): Das Freundschaftsturnier des Coachs kam nie vor. Big Joe
+// sagt einmal, was daraus wurde: Der Clubkampf ist das Turnier (Quest ironwood.turnier, Schritt 3).
+{not turnierErklaert and not reiheHankBestanden:
+    ~ turnierErklaert = true
+    Und das Freundschaftsturnier? Vier Bretter, hat der Coach geschrieben. #sprecher:juno #stimmung:ueberrascht
+    Euer Coach hat heute früh abgesagt. Ohne Unterschrift kein Bus. #sprecher:bigJoe #stimmung:nachdenklich
+    Aber wer schon mal hier ist, spielt. Das ist dann unser Turnier. #sprecher:bigJoe #stimmung:laechelt
+}
 {not reiheHankBestanden:
     Um die Nadel? Erst Hank, dann Priya, dann ich. #sprecher:bigJoe #stimmung:laechelt
     Hank redet wenig, aber seine Fesselungen reden für ihn. #sprecher:bigJoe #stimmung:laechelt
@@ -293,7 +302,7 @@ Bleibst du? Wird spät. #sprecher:bigJoe #stimmung:laechelt
 === feier ===
 // Kapitel 28 (Roman): das Fest; bei Big Joes Pokal wird es kurz leise.
 ~ feierGesehen = true
-{kaufGesehen:Big Joe holt einen Schinken aus der Kühltruhe in seiner Garage.|Jemand holt einen Schinken aus dem Kühlraum.} Priya steigt auf einen Stuhl und hält eine Rede über Tragwerke. Alle klatschen. #sprecher:erzaehler #musik:ironwood.feier
+{kaufGesehen:Big Joe holt einen Schinken aus der Kühltruhe in seiner Garage.|Jemand holt einen Schinken aus dem Kühlraum.} Priya steigt auf einen Stuhl und hält eine Rede über Tragwerke. Alle klatschen. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend
 Hank, der sonst drei Wörter am Tag sagt, erzählt Mama, was aus jedem geworden ist. Der Reihe nach, mit Jahreszahlen. #sprecher:erzaehler #schwenk:hank
 Laurie kam mit neun zum ersten Mal her, an der Hand ihres Vaters. Hat das Stahlbrett angefasst und gesagt: Das ist kalt. #sprecher:bigJoe #stimmung:froh #schwenk:held
 Den Pokal von 2001 hatte ich schon gekauft. Vorher. #sprecher:bigJoe #stimmung:nachdenklich
@@ -303,7 +312,10 @@ Im Schrank. Bei mir zu Hause. #sprecher:bigJoe #stimmung:traurig
 Ich hab ihn nicht zurückgeben können. Und hinstellen auch nicht. #sprecher:bigJoe #stimmung:traurig
 Mama legt ihm die Hand auf den Arm. Mehr nicht. #sprecher:erzaehler #pause:2
 Du hast Mama noch nie so gesehen: rote Wangen, die Ärmel hochgeschoben, mitten unter Leuten, die sie Laurie nennen. #sprecher:erzaehler #musik:ironwood.feier
-Um eins singt jemand. Um halb zwei schläft Juno auf zwei Stühlen. #sprecher:erzaehler
+Um eins singt jemand. Um halb zwei schläft Juno auf zwei Stühlen. #sprecher:erzaehler #uhr:1
+// Spieltest Akt 2 (8.12.2026, Bündel A): Die Feier endet in der Nacht; Big Joes Morgen danach
+// (big_joe_clubkampf.morgen) beginnt am Morgen, nicht um halb zwei in freier Oberwelt.
+Am Morgen riecht die Kantine nach kaltem Kaffee. Jemand hat dir eine Arbeitsjacke übergelegt. #sprecher:erzaehler #uhr:morgen
 ~ setzeZustand("ironwood.bigJoe", 1.4, "zustand.schlechtGeschlafen")
 -> END
 
@@ -335,7 +347,7 @@ Um eins singt jemand. Um halb zwei schläft Juno auf zwei Stühlen. #sprecher:er
 {mamaInKantine: -> mama}
 ~ mamaInKantine = true
 // Szenenbild (29.11.2026): Fahrt und Warten vor Oma Ruths Haus, bevor die Kantine zu sehen ist.
-Ihr fahrt am Samstag, mit dem Wagen, Juno auf der Rückbank. Mama redet die ganze Fahrt über das Wetter. #sprecher:erzaehler #szenenbild:autofahrtIronwood
+Ihr fahrt am Samstag, mit dem Wagen, Juno auf der Rückbank. Mama redet die ganze Fahrt über das Wetter. #sprecher:erzaehler #szenenbild:autofahrtIronwood #uhr:10+6
 An der Eisenbrücke wird sie still. #sprecher:erzaehler
 Vor dem Haus mit dem grünen Geländer bleibt sie eine Minute sitzen, die Hände am Lenkrad. #sprecher:erzaehler #pause:2
 Was sie und Oma Ruth an der Tür sagen, weißt du nicht. Du bleibst im Wagen. #sprecher:erzaehler
@@ -363,7 +375,7 @@ Ich weiß. Jetzt. #sprecher:bigJoe #stimmung:nachdenklich #musik:karte
 Am Stahlbrett. Mama hat Weiß. #sprecher:erzaehler #gehe:held>bigJoe>nebenbei #schwenk:held
 Sie sieht die Figuren an, eine nach der anderen, als müsste sie sich an ihre Namen erinnern. #sprecher:erzaehler
 + [„Ich bin bereit.“]
-    Ihre Hand zittert, als sie den ersten Bauern anfasst. Damenbauer, zwei Felder, dann der daneben. #sprecher:erzaehler
+    Ihre Hand zittert, als sie den ersten Bauern anfasst. Damenbauer, zwei Felder. Du stellst deinen dagegen, und sie schiebt den daneben nach. #sprecher:erzaehler
     Damengambit. Hat sie von mir. #sprecher:bigJoe #stimmung:froh
     ~ beginnePartie("ironwood.mama")
     -> END

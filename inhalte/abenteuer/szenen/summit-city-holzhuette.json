@@ -2,7 +2,7 @@
   "karte": "summitCity.holzhuette",
   "datei": "karten/summit-city-holzhuette.json",
   "art": "innen",
-  "beschreibung": "Die Holzfällerhütte über dem Marktplatz von Summit City, Gastzimmer von GM Okoro (Bot-Welle 6): ein einziger Raum aus Rundholz und Dielen. In der Nordwestecke das alte Bett, daneben zwei Regale voller Eröffnungsbücher, die der Gast mitgebracht hat, rechts der Ofen. In der Mitte der dunkle Tisch mit einem kleinen Brett und der Petroleumlampe, ein Stuhl davor. Am Ofen ein Holzstapel, vorn links der Koffer des Gastes. Die Tür liegt wie außen in der Mitte der Südwand.",
+  "beschreibung": "Die Holzfällerhütte über dem Marktplatz von Summit City, Gastzimmer von Okoro (Bot-Welle 6): ein einziger Raum aus Rundholz und Dielen. In der Nordwestecke das alte Bett, daneben zwei Regale voller Eröffnungsbücher, die der Gast mitgebracht hat, rechts der Ofen. In der Mitte der dunkle Tisch mit einem kleinen Brett und der Petroleumlampe, ein Stuhl davor. Am Ofen ein Holzstapel, vorn links der Koffer des Gastes. Die Tür liegt wie außen in der Mitte der Südwand.",
   "wand": "holz",
   "boden": "dielen",
   "zustand": ["gebraucht", "alt", "neu"],

@@ -6,8 +6,10 @@
 // bekannte Gegner), zwei Punkte gewinnen. Der Sieg bringt einmal je Saison und Jahr eine Karte:
 // im Winter Kühler Kopf, im Sommer Auszeit.
 //
-// Die Figur steht nur in der Saison auf der Karte (orte.json `wenn: saison == "winter"`), also nur,
-// wo {held} schon hinkommt. Die Zeilen nennen keine Tageszeit und keine Möbel (Ortstreue).
+// Die Figur steht nur in der Saison und nach dem Abschied auf der Karte (orte.json `wenn: saison ==
+// "winter" und abschiedGesehen`): Die Saison kommt vom Kalender des Geräts, die Geschichte hat ihr
+// eigenes Datum (Spieltest Akt 4, 8.12.2026: Schneeturnier, zwei Tage später „20. Juli“).
+// Die Zeilen nennen keine Tageszeit und keine Möbel (Ortstreue).
 // Variablen der Hülle (regeln/dialogvariablen.ts, variablenAusBesitz): saison („winter“, „sommer“
 // oder leer) und saisonJahr (Jahr der Saison; ein Winter zählt zum Jahr seines Dezembers). Nach dem
 // Simultan setzt die Hülle schneeturnierPunkte und strandturnierPunkte (regeln/simultan.ts).
@@ -107,6 +109,36 @@ You already won this winter’s snow tournament. Your name is at the top of the 
 
 === schnee_vorbei ===
 The snow tournament is over. Next winter again. #sprecher:turnierleiterin #stimmung:laechelt
+-> END
+
+// The three opponents at their boards (orte.json summitCity.kitTurnier, solTurnier, haraldsenTurnier;
+// map version summit-city-bergstation-schneeturnier): they play once the tournament director opens
+// the tournament, and send you to her.
+=== schnee_brett_kit ===
+{
+- saisonJahr > schneeturnierJahr:
+    Board one is mine. Get the tournament director to sign you up, then we play. #sprecher:kit #stimmung:laechelt
+- else:
+    Next winter I'm taking my revenge. #sprecher:kit #stimmung:lacht
+}
+-> END
+
+=== schnee_brett_sol ===
+{
+- saisonJahr > schneeturnierJahr:
+    Board two. I'm waiting for the tournament director to open the tournament. #sprecher:sol #stimmung:laechelt
+- else:
+    Well played. Next winter it'll be closer. #sprecher:sol #stimmung:laechelt
+}
+-> END
+
+=== schnee_brett_haraldsen ===
+{
+- saisonJahr > schneeturnierJahr:
+    Board three is mine. Check in with the tournament director, I'm ready. #sprecher:haraldsen #stimmung:neutral
+- else:
+    Respect. Next year I'll be better prepared. #sprecher:haraldsen #stimmung:nachdenklich
+}
 -> END
 
 // ---------------------------------------------------------------- Strandturnier (Sommer)

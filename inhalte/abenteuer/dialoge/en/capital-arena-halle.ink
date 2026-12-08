@@ -238,7 +238,7 @@ I haven't played a tournament game on my own in two years. I don't know how to s
 === pause_nach_runde2 ===
 ~ pauseNachRunde2Gesehen = true
 ~ temp halbzeit = punkt(ausgangCapitalArenaRunde1) + punkt(ausgangCapitalArenaRunde2)
-The tournament director calls a break. At once the hall gets loud, like a class when the teacher steps out. #sprecher:erzaehler
+The tournament director calls a break. At once the hall gets loud, like a class when the teacher steps out. #sprecher:erzaehler #uhr:mittag
 // Lektorat 1.12.2026: Juno sitzt auf der Karte (19, 18) neben der Glastür am Boden, nicht auf der Tribüne.
 Juno is sitting on the floor by the glass door, a journal on each knee. #sprecher:erzaehler #schwenk:juno
 {
@@ -258,7 +258,7 @@ Juno is sitting on the floor by the glass door, a journal on each knee. #spreche
     Two rounds left. You need two points. #sprecher:juno #stimmung:nachdenklich
     That works out exactly. I'm still only writing it in pencil. #sprecher:juno #stimmung:nachdenklich
 }
-Up in the stands Slick waves with both arms. Tamsin covers his mouth from behind. #sprecher:erzaehler
+Down by the stands Slick waves with both arms. Tamsin covers his mouth from behind. #sprecher:erzaehler
 {rivale} comes over from the tables at the far end, done with that round long ago. #sprecher:erzaehler #gehe:victor>held
 {rivale} holds out a water bottle to you. #sprecher:erzaehler
 Drink. My father says water between two rounds is worth twelve Elo. #sprecher:victor #stimmung:laechelt
@@ -309,7 +309,7 @@ His hair falls over his ears. #sprecher:erzaehler
 // Ein `#gehe` ohne eigenes `#schwenk` holt die Kamera zum Helden; damit Nova, Dr. Lin und die
 // Turnierleiterin im Bild bleiben, schwenkt die Zeile mit Lins Weg zu Nova (3.12.2026).
 ~ aussageGesehen = true
-The spotlights come on. The tournament director taps the microphone. #sprecher:erzaehler #musik:aus #klang:scheinwerfer #schwenk:turnierleiterin
+The spotlights come on. The tournament director taps the microphone. #sprecher:erzaehler #musik:aus #klang:scheinwerfer #schwenk:turnierleiterin #uhr:mittag
 It doesn't go quiet right away. Then it goes quiet. #sprecher:erzaehler
 The tournament committee has received a statement. The person concerned would like to speak for herself. #sprecher:turnierleiterin #stimmung:nachdenklich
 Nova walks to the front. Alone. #sprecher:erzaehler
@@ -444,7 +444,7 @@ Look at the man with the device. #sprecher:ambrose #stimmung:nachdenklich
 + [“Together.”]
 - Together. #sprecher:ambrose #stimmung:laechelt #musik:zusammen
 You feel his hand on yours, cold and light as breath. #sprecher:erzaehler
-A murmur runs through the hall. Slick, somewhere up high: “What's {held} doing?” And Ward, very calmly: “Hoping.” #sprecher:erzaehler #pause:2
+A murmur runs through the hall. Slick, down by the stands: “What's {held} doing?” And Ward, very calmly: “Hoping.” #sprecher:erzaehler #pause:2
 -> END
 
 // Roman Kapitel 63, nach dem Sieg: Kade und „Das ist meine unsterbliche Partie. Mit dir.“
@@ -828,4 +828,12 @@ I'm not playing anymore today. #sprecher:kade #stimmung:bitter
 === turnierleiterin_unterwegs ===
 {ablauf == "nacht": The tournament director sits on a bench in the subway station, the booklet with the tournament rules on her lap, waiting for the last train.|The tournament director sits on a bench downtown, the booklet with the tournament rules on her lap.} #sprecher:erzaehler
 You can register again tomorrow. Today I'm off. #sprecher:turnierleiterin #stimmung:laechelt
+-> END
+
+// ---------------------------------------------------------------- Guests by the stands
+// Playtest act 4 (8.12.2026): the text puts Slick, Tamsin, Big Joe, Mira and Ward in the hall; the
+// map did not show them. Since 0.3.154 the guests from the steps come into the hall and stand by the
+// stands and at the back wall (capitalArena.*Halle, wenn arenaGesehen).
+=== tribuene_gaeste ===
+{~A finger to the lips: here we only watch.|A thumbs-up, then someone points at your board: Keep going!|Behind the rope everyone shuffles together so you can get past.} #sprecher:erzaehler
 -> END

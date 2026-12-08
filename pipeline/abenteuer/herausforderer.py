@@ -85,6 +85,24 @@ def dialogdatei(kennung: str) -> str:
     return f"herausforderer-{gruppen().get(kennung, GRUPPE_SPASS)}"
 
 
+# Feste Eröffnungen statt des Praxisbuchs, wo die Ansage eine Eröffnung verspricht (Spieltest Akt 1,
+# Bündel 9: Clara „Meistens geht sie schon im zweiten Zug los“, die Dame zog nie früh; Prüfung
+# pipeline/abenteuer/ansage.py, Messlauf app/src/abenteuer/ansagen.messung.ts). Die Linien kommen
+# aus dem Praxisbuch (app/public/daten/praxisbuch.json), „alsSchwarz“ gilt, wenn der Bot Schwarz hat.
+EROEFFNUNG_FEST = {
+    "clara": {
+        "art": "fest",
+        "eroeffnungen": [
+            "praxis:King's Pawn Game: Wayward Queen Attack",
+            "praxis:King's Pawn Game: Napoleon Attack",
+        ],
+        "alsSchwarz": ["praxis:King's Pawn Game: McConnell Defense"],
+        "abweichung": 0,
+        "system": True,
+    },
+}
+
+
 def soll(eintrag: dict, app: dict) -> dict:
     """Die Einträge, die zu einem gesetzten Bot gehören (gegner, begegnung, figur, name)."""
     k = eintrag["bot"]
@@ -99,7 +117,7 @@ def soll(eintrag: dict, app: dict) -> dict:
             "portraet": f"portraets/bot-{k}.svg",
             "staerke": {"art": "bot", "bot": k},
             "stil": app["stil"],
-            "eroeffnung": {"art": "praxis"},
+            "eroeffnung": EROEFFNUNG_FEST.get(k, {"art": "praxis"}),
             "steckbrief": [{"art": "stil", "wert": app["stil"]}],
         },
         "begegnung": {

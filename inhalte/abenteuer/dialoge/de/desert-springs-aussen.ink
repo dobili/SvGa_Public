@@ -20,6 +20,11 @@ VAR versoehnungGesehen = false
 VAR buckGetroffen = false
 VAR buckKarteGegeben = false
 VAR ausgangDesertSpringsBuck = ""
+VAR siegeDesertSpringsBuck = 0
+VAR partienDesertSpringsBuck = 0
+// Spieltest Akt 3 (8.12.2026, Bündel I): Bucks Satz nach der Partie kam auch beim bloßen Ansprechen;
+// das Ergebnis gilt nur gleich nach der Partie. Siege und Partien zählt die Hülle (dialogvariablen.ts).
+VAR buckSpielt = false
 VAR nadelDesertSprings = 0
 VAR abendMotelGesehen = false
 VAR endeAkt3Gesehen = false
@@ -45,6 +50,11 @@ Desert Springs ist eine Straße. Eine Tankstelle, ein Diner, an dessen Leuchtrek
 Ein Motel mit zwölf Türen in zwölf Farben. Im Schwimmbecken ohne Wasser hat jemand Kakteen gepflanzt. #sprecher:erzaehler #schwenk:wds6Motelzeile
 Am Ortseingang ein Schild: „Desert Springs. Einwohner: 211. Schachspieler: 211.“ #sprecher:erzaehler #bild:ortsschild_211 #schwenk:ds13Ortsschild
 Ambrose schweigt. Das Schild sagt alles. #sprecher:erzaehler #bild:aus #schwenk:held
+// Spieltest Akt 3 (280–293, Bündel A): Nach der Versöhnung am Felsbogen kommst du nachts an;
+// Mira hat „morgen“ gesagt, also erst schlafen, dann ist der nächste Tag.
+{versoehnungGesehen:
+    Im Motel ist noch ein Zimmer frei. Du schläfst, bis die Sonne durch den Vorhang scheint. #sprecher:erzaehler #uhr:morgen #schwenk:motel
+}
 -> END
 
 === canyon ===
@@ -56,7 +66,7 @@ Der Pfad führt zurück in den Canyon, zum Felsbogen. #sprecher:erzaehler
 === buck ===
 {
 - not buckGetroffen: -> buck_erstes_treffen
-- ausgangDesertSpringsBuck == "" or ausgangDesertSpringsBuck == "abgebrochen": -> buck_angebot
+- not buckSpielt or ausgangDesertSpringsBuck == "" or ausgangDesertSpringsBuck == "abgebrochen": -> buck_angebot
 - ausgangDesertSpringsBuck == "remis": -> buck_nach_remis
 - ausgangDesertSpringsBuck == "niederlage": -> buck_nach_niederlage
 - else: -> buck_nach_sieg
@@ -79,6 +89,7 @@ Na, traust du dich? #sprecher:buck #stimmung:laechelt
     {versoehnungGesehen and not abschiedGesehen:
         Er redet so schnell, wie er zieht. Ein Plappermaul hat selten Zeit zum Nachsehen. #sprecher:ambrose #stimmung:laechelt
     }
+    ~ buckSpielt = true
     ~ beginnePartie("desertSprings.buck")
     -> END
 + [„Nicht jetzt.“]
@@ -86,6 +97,7 @@ Na, traust du dich? #sprecher:buck #stimmung:laechelt
     -> END
 
 === buck_nach_sieg ===
+~ buckSpielt = false
 {not buckKarteGegeben:
     ~ buckKarteGegeben = true
     // Auf den Sieg statt auf einen erfundenen Moment der Partie (Lektorat mittel-1, 19.11.2026).
@@ -101,17 +113,32 @@ Na, traust du dich? #sprecher:buck #stimmung:laechelt
         Eine Spruchkarte aus derselben Serie wie dein Fingerzeig. Den Spruch sagst du selbst, das ist deine Sache, nicht meine. #sprecher:ambrose #stimmung:laechelt
     }
 }
-Schnell und gut. Das gibt's hier draußen selten – noch eine Runde? #sprecher:buck #stimmung:laechelt
+{
+- siegeDesertSpringsBuck >= 3:
+    Du schon wieder. Ich mal das Schild um: Hier fährt einer schneller als Buck. Noch eine? #sprecher:buck #stimmung:lacht
+- siegeDesertSpringsBuck == 2:
+    Zweimal! Langsam wird's peinlich für die Tankstelle – noch eine Runde? #sprecher:buck #stimmung:lacht
+- else:
+    Schnell und gut. Das gibt's hier draußen selten – noch eine Runde? #sprecher:buck #stimmung:laechelt
+}
 + [„Noch eine.“]
+    ~ buckSpielt = true
     ~ beginnePartie("desertSprings.buck")
     -> END
 + [„Ich muss weiter.“]
-    Gute Fahrt! Und tank voll. #sprecher:buck #stimmung:laechelt
+    Gute Fahrt! Auch zu Fuß, hier draußen zählt alles als Fahrt. #sprecher:buck #stimmung:laechelt
     -> END
 
 === buck_nach_niederlage ===
-Zu langsam an der Zapfsäule! Noch mal? #sprecher:buck #stimmung:lacht
+~ buckSpielt = false
+{
+- partienDesertSpringsBuck >= siegeDesertSpringsBuck + 2:
+    Wieder zu langsam! Aber du holst auf, ich hör's am Motor. Noch mal? #sprecher:buck #stimmung:lacht
+- else:
+    Zu langsam an der Zapfsäule! Noch mal? #sprecher:buck #stimmung:lacht
+}
 + [„Revanche.“]
+    ~ buckSpielt = true
     ~ beginnePartie("desertSprings.buck")
     -> END
 + [„Nicht jetzt.“]
@@ -121,8 +148,10 @@ Zu langsam an der Zapfsäule! Noch mal? #sprecher:buck #stimmung:lacht
 // vorteil. Vorher ging es in buck_nach_sieg mit „gewonnen“ und Karte (schwacher Spieler im
 // Spieler-Durchlauf, 19.11.2026).
 === buck_nach_remis ===
+~ buckSpielt = false
 Unentschieden! Volltanken reicht nicht, du musst auch losfahren – noch mal? #sprecher:buck #stimmung:laechelt
 + [„Revanche.“]
+    ~ buckSpielt = true
     ~ beginnePartie("desertSprings.buck")
     -> END
 + [„Nicht jetzt.“]
@@ -181,7 +210,8 @@ Und ich habe es geprüft, so gut ich kann. #sprecher:ambrose #stimmung:lachtOhne
 === bahnhof_ende ===
 // Kapitel 46, Schluss: Mama holt {held} ab; Mamas Thema, Schluss auf dem Endspielmotiv.
 ~ endeAkt3Gesehen = true
-Mama ist da. Sonnenbrand auf der Nase, das blaue Heft unter dem Arm. #sprecher:erzaehler #musik:mama.schnee
+// Spieltest Akt 3 (Bündel A): Mama kommt nach der Nacht am Becken mit dem Morgenzug.
+Am nächsten Morgen steigt Mama aus dem Zug aus Port Delacroix. Sonnenbrand auf der Nase, das blaue Heft unter dem Arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen
 Es ist dicker geworden. #sprecher:erzaehler
 Port Delacroix lässt grüßen. Am Musikhaus decken sie das Dach, und Miss Odile sagt, das Schild hängst du auf. #sprecher:mutter #stimmung:froh
 Und danach: Summit City. Großmeisterin Ward. #sprecher:mutter #stimmung:laechelt
@@ -196,13 +226,19 @@ Schwarz am Zug. #sprecher:erzaehler #pause:3
 === bahnhof_fahrten ===
 // Szenenbild (30.11.2026): der Zug aus dem Wüstenbahnhof, für beide Ziele; das Bild „wuestenzug“
 // zeigt den Geigenkasten der Fahrt aus Port Delacroix und passt hier nicht.
+// Spieltest Akt 3 (Bündel A und C): Fahrten dauern (Uhr), und Mama bleibt im Motel, solange ihr
+// noch nicht auf dem Highway aufgebrochen seid (sie ist Begleiterin nur in der Wüste und danach).
 Der Zug fährt gleich. Wohin? #sprecher:erzaehler
 + [„Nach Port Delacroix.“]
+    {not highwayAufbruchGesehen: Mama bleibt im Motel. „Grüß Miss Odile von mir.“ #sprecher:erzaehler}
     Der Zug rollt aus dem kleinen Bahnhof, hinaus in die Wüste. Die Tafelberge bleiben lange am Fenster. #sprecher:erzaehler #szenenbild:zugWueste
+    Am Abend fährt der Zug in Port Delacroix ein. #sprecher:erzaehler #uhr:abend
     ~ reise("portDelacroix.aussen", "wuestenzug")
     -> END
 + [„Nach Hause, nach Maple Falls.“]
+    {not highwayAufbruchGesehen: Mama bleibt im Motel. „Ruf an, wenn du angekommen bist.“ #sprecher:erzaehler}
     Der Zug rollt aus dem kleinen Bahnhof. Die Wüste wird hinter dir kleiner, bis wieder Wälder kommen. #sprecher:erzaehler #szenenbild:zugWueste
+    Erst am nächsten Morgen hält er in Maple Falls. #sprecher:erzaehler #uhr:morgen
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [„Noch nicht.“]
@@ -220,7 +256,8 @@ Der Zug fährt gleich. Wohin? #sprecher:erzaehler
     -> END
 }
 ~ highwayAufbruchGesehen = true
-Es ist Sommer, und du bist fünfzehn. #sprecher:erzaehler
+// Spieltest Akt 3 (Bündel A): Bis zum Sommer vergehen Monate; die Uhr springt mit.
+Es ist Sommer, und du bist fünfzehn. #sprecher:erzaehler #uhr:9+90
 Juno hat dir eine Seite im Tagebuch geschenkt, leer, mit einem Rahmen aus Glitzer: Für das, was noch kommt. #sprecher:erzaehler
 Am Ende der Hauptstraße beginnt der Highway. Mama klimpert mit einem Autoschlüssel. #sprecher:erzaehler
 Dot leiht uns ihr Auto. Drei Wochen Urlaub, und wir sehen mehr als vom Zug aus. #sprecher:mutter #stimmung:laechelt
@@ -231,6 +268,6 @@ Eine Kutsche ohne Pferde. Zu meiner Zeit nahm man die Postkutsche, und die nahm 
 - Ambrose ist leichter seit dem Canyon. Er lobt einen Bauern, der einfach ein Feld vorrückt. #sprecher:erzaehler #szenenbild:wuestenhighway
 Hässlich. Und vollkommen richtig. #sprecher:ambrose #stimmung:lacht
 Ich beginne, an hässlichen Zügen Gefallen zu finden. Sag es niemandem. #sprecher:ambrose #stimmung:lacht
-Die Straße flimmert. Nach einer Stunde taucht ein Diner auf, über der Tür ein Neonschild: „ING'S DINER“. #sprecher:erzaehler
+Die Straße flimmert. Nach einer Stunde taucht ein Diner auf, über der Tür ein Neonschild: „ING'S DINER“. #sprecher:erzaehler #uhr:10
 Das K fehlt. Mama hält zum Tanken. #sprecher:erzaehler
 -> END

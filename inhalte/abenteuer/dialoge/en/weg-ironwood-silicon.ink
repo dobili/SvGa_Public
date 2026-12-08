@@ -380,7 +380,7 @@ On the billboard at the edge of the city a glass king turns, then the words appe
     ~ testteamBrueckeGesehen = true
     At the bridgehead, under the three lanterns, stands a folding table. {testteamStand >= 1:Behind it, the three from the cedar forest, in the same white vests.|Behind it, three people in white vests, each with a small silver logo.} #sprecher:erzaehler
     Test Field Glass Bridge. Admission after one position. #sprecher:zoe #stimmung:laechelt
-    I'll play an opening you don't know. That's the task. #sprecher:imani #stimmung:nachdenklich
+    You know the first four moves. From move five on I play my own line. That's the task. #sprecher:imani #stimmung:nachdenklich
 }
 Twelve moves against Imani. Whoever stands better afterward wins. #sprecher:zoe #stimmung:laechelt
 + [“One position.”]
@@ -416,7 +416,7 @@ Three data points from the same person. The program doesn't want more than that 
 -> testteam_bruecke_offen
 
 === testteam_bruecke_durch ===
-That was my line. I came up with it myself, in the fall. #sprecher:imani #stimmung:nachdenklich
+From move five on, that was my line. I came up with it myself, in the fall. It doesn't hold up to much, but it's mine. #sprecher:imani #stimmung:nachdenklich
 She turns the tablet around. There's her sequence of moves under “ZERO, Variation 31”. #sprecher:erzaehler
 Without her name. #sprecher:erzaehler
 -> testteam_bruecke_offen

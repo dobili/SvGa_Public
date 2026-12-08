@@ -58,7 +58,18 @@ export type Eroeffnungsverhalten =
   /** Wie Menschen seiner Stärke (EROEFFNUNG_PRAXIS). */
   | { readonly art: "praxis" }
   /** Feste Eröffnungen (Werte wie „praxis:Italian Game“ oder ein Name aus dem Buch) mit Abweichung in Prozent. */
-  | { readonly art: "fest"; readonly eroeffnungen: readonly string[]; readonly abweichung: number }
+  | {
+      readonly art: "fest";
+      readonly eroeffnungen: readonly string[];
+      readonly abweichung: number;
+      /** Eröffnungen, wenn der Gegner Schwarz hat (seit 8.12.2026); fehlt: `eroeffnungen`. */
+      readonly alsSchwarz?: readonly string[];
+      /**
+       * Die eigenen Züge der Linie auch spielen, wenn der Held abweicht, solange sie regelgerecht
+       * sind (Systemeröffnung, seit 8.12.2026: Claras Dame „geht im zweiten Zug los“).
+       */
+      readonly system?: boolean;
+    }
   /** Ohne Buch, die Engine eröffnet selbst (für Vorgabestellungen ohnehin erzwungen). */
   | { readonly art: "frei" };
 

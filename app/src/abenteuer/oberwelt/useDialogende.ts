@@ -126,7 +126,7 @@ function starteFolge(
  */
 function begleiterNeu(w: Weltdaten | null, variablen: Readonly<Record<string, unknown>>): boolean {
   if (!w || w.ort.art === "erinnerung") return false;
-  return begleiterGeaendert(w.begleiter, begleiterFuer(w.ort.begleiter, variablen));
+  return begleiterGeaendert(w.begleiter, begleiterFuer(w.ort.begleiter, variablen, w.kennung));
 }
 
 /**

@@ -14,6 +14,8 @@
 // schweigt (er sieht seit Kapitel 32 auf das Tablet). Klang: nur Lüfter und Novas Stimme.
 
 VAR held = "Du"
+// Aus silicon-bay-aussen.ink, hier nur gelesen: Juno ist noch da (Begleiterin), bis sie heimfährt.
+VAR junoHeimGesehen = false
 VAR ohrstoepselGefunden = false
 VAR ohrempfaengerGefunden = false
 VAR novaVersprechen = false
@@ -25,7 +27,7 @@ VAR angesehenHintertuer = false
     -> END
 }
 Cold as a refrigerator. Metal cabinets in long rows, a thousand green lights, out of rhythm. #sprecher:erzaehler
-So this is where it lives. #sprecher:erzaehler
+So this is where ZERO lives. #sprecher:erzaehler
 In the third drawer of a rolling cabinet lies a white box. Inside, each in its own hollow: earpieces. #sprecher:erzaehler
 Five hollows are empty. #sprecher:erzaehler
 {ohrstoepselGefunden:
@@ -57,7 +59,7 @@ Nova pulls her sleeves down over her hands. #sprecher:erzaehler
 I was good, you know. Before. #sprecher:nova #stimmung:bitter
 I was really good. #sprecher:nova #stimmung:bitter
 I don't know how good anymore. I don't know which of the moves are mine. #sprecher:nova #stimmung:ernst #pause:2
-You think of a girl in a photo with her hands tucked into her sleeves. #sprecher:erzaehler
+You think of Mama's old photo: a girl over a board, her hands tucked into her sleeves. #sprecher:erzaehler
 * [Look at Nova]
 - If this gets out, I'm the one to blame. Not them. #sprecher:nova #stimmung:bitter
 They have lawyers. I have a face. #sprecher:nova #stimmung:bitter
@@ -68,6 +70,8 @@ But not with a box out of a drawer. #sprecher:nova #stimmung:nachdenklich
 {ohrstoepselGefunden:You put the box back. The earpiece from the glass bridge you keep.|You put the box back. You keep one earpiece.} #sprecher:erzaehler #pause:2
 Nova sees it. She says nothing about it. #sprecher:erzaehler
 Whether that was right, you can't be sure. #sprecher:erzaehler
+// Spieltest Akt 3 (8.12.2026, Bündel D): Juno stand beim Geständnis daneben und sagte nichts.
+{not junoHeimGesehen: Juno hasn't said a word the whole time. In the corridor she squeezes your hand briefly. She doesn't write any of it down. #sprecher:erzaehler}
 -> END
 
 // Verschlossene Tür neben dem Klimagerät (R065, 17.11.2026): Hinweis auf weitere Räume der Akademie.

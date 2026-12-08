@@ -46,6 +46,22 @@ export function linienzug(linie: readonly string[], verlauf: readonly string[]):
   return verlauf.every((san, i) => linie[i] === san) ? (linie[verlauf.length] ?? null) : null;
 }
 
+/**
+ * Der nächste eigene Zug einer Linie als Systemeröffnung: Die Antworten des Gegenübers zählen
+ * nicht, nur die eigenen Züge müssen der Linie bisher gefolgt sein. Ob der Zug in der Stellung
+ * regelgerecht ist, prüft der Aufrufer.
+ * Warum: Clara kündigt an, ihre Dame gehe im zweiten Zug los (Abenteuer, Spieltest 8.12.2026);
+ * mit linienzug allein zog sie die Dame nur, wenn der Held genau die Linie mitspielte.
+ * Beispiel: Linie e4 e5 Qh5, bisher e4 c5 → Qh5; Linie e4 e5 Nf3 Qf6 mit Schwarz, bisher d4 → e5;
+ * bisher e4 c5 d4 (Weiß wich mit c5 ab, Schwarz ist dran, aber c5 ≠ e5) → null.
+ */
+export function systemzug(linie: readonly string[], verlauf: readonly string[]): string | null {
+  const n = verlauf.length;
+  if (linie.length <= n) return null;
+  const eigeneGefolgt = verlauf.every((san, i) => (n - i) % 2 !== 0 || linie[i] === san);
+  return eigeneGefolgt ? (linie[n] ?? null) : null;
+}
+
 /** Wie viele Halbzüge ein Bot höchstens aus dem Praxisbuch spielt, je nach Persönlichkeit. */
 export const BUCHTIEFE = { theoretiker: 20, standard: 16, hektiker: 10 } as const;
 

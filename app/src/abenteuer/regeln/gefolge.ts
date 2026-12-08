@@ -139,19 +139,38 @@ export function eckfeld(
 export interface Ortsbegleiter {
   readonly name: string;
   readonly wenn?: string;
+  /**
+   * Zusätzliche Bedingung je Karte (Kartenkennung → Bedingung): Auf dieser Karte geht die Figur nur
+   * mit, wenn auch sie gilt. Warum: In Summit City bleibt Mama unten in der Stadt; in Wards Hütte
+   * kommt sie erst mit Victors Seite den Pfad herauf (Spieltest Akt 4, Bündel B, 8.12.2026).
+   */
+  readonly wenn_karte?: Readonly<Record<string, string>>;
+}
+
+/** Gilt die Bedingung des Begleiters auf dieser Karte (ohne Karte: nur `wenn`)? */
+function begleitetHier(
+  b: Ortsbegleiter,
+  variablen: Readonly<Record<string, unknown>>,
+  karte: string | undefined,
+): boolean {
+  if (b.wenn && !erfuellt(b.wenn, variablen)) return false;
+  const aufKarte = karte === undefined ? undefined : b.wenn_karte?.[karte];
+  return !aufKarte || erfuellt(aufKarte, variablen);
 }
 
 /**
  * Die Begleiter auf einer Karte dieses Orts: aus der Dialogvariable, dazu die des Orts, deren
- * Bedingung gilt; ohne Doppelte, Ink zuerst.
+ * Bedingung gilt (auf `karte` auch die aus `wenn_karte`); ohne Doppelte, Ink zuerst.
  * Beispiel: Riverton mit { name: "juno", wenn: "endeAkt1Gesehen und nicht abschiedGesehen" } und
- * endeAkt1Gesehen → ["juno"]; in Maple Falls ohne Variable → [].
+ * endeAkt1Gesehen → ["juno"]; in Maple Falls ohne Variable → []. Mama in Summit City mit
+ * wenn_karte { "summitCity.huette": "victorSeiteGegeben" }: draußen dabei, in der Hütte erst danach.
  */
 export function begleiterFuer(
   ortsbegleiter: readonly Ortsbegleiter[] | undefined,
   variablen: Readonly<Record<string, unknown>>,
+  karte?: string,
 ): string[] {
-  const vomOrt = (ortsbegleiter ?? []).filter((b) => !b.wenn || erfuellt(b.wenn, variablen));
+  const vomOrt = (ortsbegleiter ?? []).filter((b) => begleitetHier(b, variablen, karte));
   return [...new Set([...begleiterAus(variablen), ...vomOrt.map((b) => b.name)])];
 }
 

@@ -211,11 +211,11 @@ export const BOTARCHIV: readonly Gegner[] = [
     0.1,
   ),
   // gemessen 2510 (Schnellschach, 24.10.2026)
-  bot("alt-gm-novak", "GM Novak (alt)", "gm-gruen", [9, 9, 9], "solide", 0, "universell", 0.1),
+  bot("alt-gm-novak", "Novak (alt)", "gm-gruen", [9, 9, 9], "solide", 0, "universell", 0.1),
   // gemessen 2649 (Schnellschach, 24.10.2026)
   bot(
     "alt-im-becker",
-    "IM Becker (alt)",
+    "Becker (alt)",
     "im-vogt",
     [9, 9, 9],
     "stratege",
@@ -224,5 +224,5 @@ export const BOTARCHIV: readonly Gegner[] = [
     0.1,
   ),
   // gemessen 2703 (Schnellschach, 24.10.2026)
-  bot("alt-wgm-tanaka", "WGM Tanaka (alt)", "wgm-sato", [9, 9, 9], "taktiker", 1, "taktiker", 0.1),
+  bot("alt-wgm-tanaka", "Tanaka (alt)", "wgm-sato", [9, 9, 9], "taktiker", 1, "taktiker", 0.1),
 ];

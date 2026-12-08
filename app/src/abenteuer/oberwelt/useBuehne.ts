@@ -185,7 +185,11 @@ export function useBuehne(k: Oberweltkern): Buehne {
         zeigeTeilchen(szene, anweisung.teilchen);
         teilchenGeaendert.current = true;
       }
-      if (anweisung.figur) blendeFigur(szene, anweisung.figur.name, anweisung.figur.deckkraft);
+      // Ausblenden trifft auch den Geist neben dem Helden (begleiterschicht.ts), der keine Figur
+      // der Karte ist: Ambrose geht beim Abschied mitten im Gespräch (`#figur:ambrose:aus`).
+      const figur = anweisung.figur;
+      const geblendet = figur ? blendeFigur(szene, figur.name, figur.deckkraft) : true;
+      if (figur && !geblendet && figur.deckkraft === 0) verabschiedeBegleiter(szene, figur.name);
       // `#erscheint` mit Sprecher, der nicht auf der Karte steht: Er erscheint im Bild (R8,
       // Spieltest einstieg: Ambrose blieb auf dem Dachboden unsichtbar, als der Text ihn zeigte).
       if (tags.erscheint && tags.sprecher) szene.erscheine(tags.sprecher);

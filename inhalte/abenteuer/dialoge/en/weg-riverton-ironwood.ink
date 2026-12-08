@@ -9,7 +9,8 @@
 //
 // Karte des Zeitnot-Tricks: Der Name in karten.json kommt mit Schritt 13; bis dahin gibt der
 // Knoten zeitnot_trick: die Karte „Großes Maul“ (Schritt 13, docs/spiel/10, S1). Der Roman beschreibt
-// eine Sanduhr; Name und Bild der Karte sind noch nicht angeglichen (Gutachten L1, Rand).
+// eine Sanduhr; seit dem Spieltest Akt 2 (8.12.2026, Bündel G) beschreibt der Text das Bild der
+// Karte „Großes Maul“ (Kind mit Sternenblase), die Sanduhr ist die Karte von Mr. Teague.
 // Variablen: wegRivertonIronwoodTafelBestanden setzt die Hülle (Langform, R42).
 
 EXTERNAL beginneAufgaben(runde)
@@ -37,6 +38,11 @@ VAR gefundenSpurPM1 = false
 VAR gefundenSeite07 = false
 VAR gefundenFinchLaeuferA = false
 VAR ausgangWegRivertonIronwoodDime = ""
+VAR siegeWegRivertonIronwoodDime = 0
+VAR partienWegRivertonIronwoodDime = 0
+// Spieltest Akt 2 (8.12.2026): Dimes Satz nach der Partie kam auch beim Ansprechen ohne neue Partie
+// (nach „Nicht jetzt“). Das Ergebnis gilt nur einmal, gleich nach der Partie.
+VAR dimeSpielt = false
 // Zähler der Sammelstränge (Vereinbarung Runde 6): jeder Fundknoten zählt zu gibFund hoch.
 VAR finchFiguren = 0
 VAR buchseiten = 0
@@ -204,7 +210,7 @@ He'd believe it, and he'd hurry. #sprecher:ambrose #stimmung:laechelt
 * [“Isn't that cheating?”]
 - It's theater. Your opponent sees the same candle you do. #sprecher:ambrose #stimmung:laechelt
 // Ambrose kann nichts anfassen (Karten als Sammelbilder, 3.12.2026): Er zeigt auf die Karte.
-He points to a card wedged between two girders. An hourglass on it, almost empty. #sprecher:erzaehler
+He points to a card wedged between two girders. On it a child with a speech bubble full of stars, and opposite, someone moving in a hurry. #sprecher:erzaehler
 ~ gibKarte("grossesMaul")
 It's not entirely clean. If you play it, your pin shines a little less. #sprecher:ambrose #stimmung:nachdenklich
 I'm telling you because I never told anyone back then. #sprecher:ambrose #stimmung:nachdenklich
@@ -399,7 +405,7 @@ The password is “Rd8”. #sprecher:erzaehler
     The password's on the pillar, if you look properly. Most people don't look properly. #sprecher:dime #stimmung:laechelt
     -> END
 }
-{ausgangWegRivertonIronwoodDime != "":
+{dimeSpielt and ausgangWegRivertonIronwoodDime != "":
     -> nach_der_partie
 }
 // Lektorat 19.11.2026: Nach „Nicht jetzt“ stellt er sich nicht noch einmal vor.
@@ -410,7 +416,7 @@ The password is “Rd8”. #sprecher:erzaehler
 ~ dimeGetroffen = true
 “Rd8”? Correct. #sprecher:dime #stimmung:lacht
 Sit down. I'm Dime, like the coin, and I never lose. #sprecher:dime #stimmung:lacht
-Almost never. #sprecher:dime #stimmung:lacht
+Almost never. All right, sometimes. I like to exaggerate. #sprecher:dime #stimmung:lacht
 {gefundenSpurPM1:
     Above the canal the drone whirs and turns toward the table. #sprecher:erzaehler
 - else:
@@ -423,6 +429,7 @@ Films every game. Nobody asks what for. #sprecher:dime #stimmung:nachdenklich
 = spielen
 + [Play]
     Dime sets the clock. Before you've made your first move, he's already said three sentences. #sprecher:erzaehler
+    ~ dimeSpielt = true
     ~ beginnePartie("wegRivertonIronwood.dime")
     -> END
 + [Not now]
@@ -430,12 +437,23 @@ Films every game. Nobody asks what for. #sprecher:dime #stimmung:nachdenklich
     -> END
 
 = nach_der_partie
-{ausgangWegRivertonIronwoodDime:
-- "sieg":
-    Ten cents? Nah, let's call it twenty. #sprecher:dime #stimmung:lacht
-    I always exaggerate, that's my style. #sprecher:dime #stimmung:lacht
-- "remis":
+~ dimeSpielt = false
+// Münzen (regeln/muenzen.ts): der erste Sieg am Tag zehn, jeder weitere am selben Tag zwei; die
+// Quest zahlt nach der ersten Partie einmal zwanzig dazu (quests.json brueckenbauern). Dime nennt
+// keine Zahl, die nicht stimmt (Spieltest Akt 2: „sagen wir zwanzig“ bei +30).
+{
+- ausgangWegRivertonIronwoodDime == "sieg" and siegeWegRivertonIronwoodDime >= 3:
+    You again. “I never lose,” did I say? Scratch that. With you I lose all the time. #sprecher:dime #stimmung:lacht
+- ausgangWegRivertonIronwoodDime == "sieg" and siegeWegRivertonIronwoodDime == 2:
+    Again? Today my coins only travel in one direction. #sprecher:dime #stimmung:lacht
+- ausgangWegRivertonIronwoodDime == "sieg" and partienWegRivertonIronwoodDime == 1:
+    Ten cents for the win, twenty for playing. Thirty! And everyone says I exaggerate. #sprecher:dime #stimmung:lacht
+- ausgangWegRivertonIronwoodDime == "sieg":
+    Ten cents for you. I'd say twenty, but I always exaggerate, that's my style. #sprecher:dime #stimmung:lacht
+- ausgangWegRivertonIronwoodDime == "remis":
     Five cents each. I'll put it on your tab. #sprecher:dime #stimmung:laechelt
+- partienWegRivertonIronwoodDime >= siegeWegRivertonIronwoodDime + 2:
+    My coin again. But you're getting closer, I can hear it on the board. #sprecher:dime #stimmung:laechelt
 - else:
     But you played, and that's what counts here. Whoever plays knows where the next knight is. #sprecher:dime #stimmung:laechelt
 }

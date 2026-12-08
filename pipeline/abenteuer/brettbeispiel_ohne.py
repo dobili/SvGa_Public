@@ -43,6 +43,13 @@ OHNE: dict[tuple[str, str], str] = {
     ("herausforderer-1.ink", "bot_oma_erna_erst"): BOT_ERST,
     ("herausforderer-1.ink", "bot_oma_erna_rat"): BOT_RAT,
     ("herausforderer-1.ink", "bot_oma_erna_nachher"): BOT_NACHHER,
+    # Nachsätze und Ansagen der Herausforderer (Spieltest 8.12.2026): Rückblick, keine Erklärung.
+    ("herausforderer-1.ink", "bot_onkel_bernd_erst"): BOT_ERST,
+    ("herausforderer-3.ink", "bot_lina_nachher"): BOT_NACHHER,
+    ("herausforderer-5.ink", "bot_johanna_nachher"): BOT_NACHHER,
+    ("herausforderer-6.ink", "bot_igor_nachher"): BOT_NACHHER,
+    ("herausforderer-6.ink", "bot_miriam_nachher"): BOT_NACHHER,
+    ("herausforderer-7.ink", "bot_frau_sommer_nachher"): BOT_NACHHER,
     ("herausforderer-1.ink", "bot_luis_rat"): BOT_RAT,
     ("herausforderer-1.ink", "bot_frau_schulz_rat"): BOT_RAT,
     ("herausforderer-1.ink", "bot_lotte_rat"): BOT_RAT,

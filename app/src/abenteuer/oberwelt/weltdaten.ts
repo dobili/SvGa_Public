@@ -2,8 +2,7 @@
  * Weltdaten der Oberwelt: Laden von Spieldaten, Karte und Bildern für eine Karte des Spielstands,
  * dazu die Deutung der Tiled-Objekte über orte.json (Auslöser je Karte, Figuren, Aktionsknopf).
  *
- * Rolle im Gesamtbild: Reine Hilfen für oberwelt/Oberwelt.tsx, ausgelagert, damit der Bildschirm
- * lesbar bleibt. Platzhalterbilder des Prototyps bis zur eigentlichen Grafik (Entscheidung A10).
+ * Rolle im Gesamtbild: Hilfen für oberwelt/Oberwelt.tsx; Platzhalterbilder bis zur Grafik (A10).
  * Abhängigkeiten: paket/paketlader.ts, daten/laden.ts, oberwelt/szene.ts (Treffer), texte/texte.ts.
  * Beispiel: `ausloeserFuer(ort, "mapleFalls.clubraum", "schule")` liefert den Eintrag mit
  * `karte: "mapleFalls.clubraum"` (Rückweg nach draußen), auf der Außenkarte den Eintrag ohne Karte.
@@ -41,6 +40,7 @@ import type { Standbildindex } from "./figurzustand";
 import { figurstandbilderFuer, ladeStandbildindex } from "./standbildindex";
 import { geisterDerKarte } from "../regeln/geist";
 import { kartenfassung } from "./kartenfassung";
+import { jahreszeitlich } from "./kartenjahreszeit";
 import { begleiterFuer } from "../regeln/gefolge";
 import { begleitendeObjekte, begleiterbilderFuer, ohneBegleiter } from "./gefolgedaten";
 import { jahreszeitDer, type Jahreszeit } from "./jahreszeitfarben";
@@ -213,18 +213,20 @@ export async function ladeWelt(
     paketdateiAlsAdresse(fund.ort.art === "erinnerung" ? FIGURBILD : HELDBILD),
     paketdateiAlsAdresse(FIGURBILD),
   ]);
-  // Im Tiefpunkt steht Ambrose auf keiner Karte (regeln/abwesenheit.ts); Figuren mit `wenn` und
-  // Möbel nur, wenn ihre Bedingung gilt (figurbedingung.ts), nach dem Vorbeilauf nicht (vorbeilauf.ts).
+  // Jahreszeit (kartenjahreszeit.ts), Ambrose im Tiefpunkt fort, Figuren und Möbel nach `wenn`.
+  const jz = jahreszeitlich(geladen, fund.karte, variablen, kartenkennung, fassung.zustand);
   const wennZu = (name: string) => wennMitVorbei(figurZu(fund.ort, name));
   const gehend = gehendeFiguren(vorher, kartenkennung, wennZu, variablen);
   const ohneVerborgene = ohneFigurenNachBedingung(
-    ohneAbwesende(geladen, variablen as Abenteuerstand["dialogvariablen"]),
+    ohneAbwesende(jz.karte, variablen as Abenteuerstand["dialogvariablen"]),
     (name) => (gehend.includes(name) ? undefined : wennZu(name)),
     variablen,
   );
   // Begleiter (regeln/gefolge.ts) gehen mit dem Helden und stehen nicht an ihrem Platz.
   const begleiter =
-    fund.ort.art === "erinnerung" ? [] : begleiterFuer(fund.ort.begleiter, variablen);
+    fund.ort.art === "erinnerung"
+      ? []
+      : begleiterFuer(fund.ort.begleiter, variablen, kartenkennung);
   // Tagesabläufe (regeln/tagesablauf.ts): die Uhr stellt die Figuren auf, die Geschichte geht vor.
   // Auf derselben Karte bleibt die Stunde des letzten Aufbaus (Coach nach der Partie, 28.11.2026).
   const stunde = aufstellungsstunde(vorher, kartenkennung, stundeJetzt(stand ?? {}));
@@ -260,9 +262,7 @@ export async function ladeWelt(
       heldfigurbogen(erinnerung, gewaehlteFigur),
       figurenbilderFuer(spriteVon, karte, rivalinGewaehlt(variablen)),
       ladeMoebel(karte, fund.ort.kennung),
-      paketdateiAlsAdresseOderNull(
-        `grafik/karten/${kartenkennung}${fassung.zustand ? `-${fassung.zustand}` : ""}.png`,
-      ),
+      paketdateiAlsAdresseOderNull(jz.hintergrund),
       belebungsbilderFuer(karte),
       erscheinungsbilderFuer(daten.orte, karte, erinnerung),
     ]);

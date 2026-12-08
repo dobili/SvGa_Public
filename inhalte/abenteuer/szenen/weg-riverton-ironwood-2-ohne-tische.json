@@ -1659,10 +1659,10 @@
     {
       "name": "brueckenwaerter",
       "typ": "statist",
-      "feld": [21, 51],
+      "feld": [19, 49],
       "eigenschaften": {
-        "von": "21,51",
-        "bis": "21,51",
+        "von": "19,49",
+        "bis": "19,49",
         "tun": "prüft am Brückenkopf das frisch gestrichene Geländer",
         "wann": "tag",
         "sagt": "statist.wegRivertonIronwood.bruecke.brueckenwaerter"

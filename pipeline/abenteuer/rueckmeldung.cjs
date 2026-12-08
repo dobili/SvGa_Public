@@ -41,13 +41,14 @@ const gross = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 /**
  * Die Variablen, die das Ergebnis eines Starts tragen (regeln/dialogvariablen.ts).
  * Beispiel: ("partie", "mapleFalls.ersteLektion") → ausgangMapleFallsErsteLektion,
- * siegeMapleFallsErsteLektion, zuegeMapleFallsErsteLektion.
+ * siegeMapleFallsErsteLektion, partienMapleFallsErsteLektion, zuegeMapleFallsErsteLektion.
  */
 function ergebnisvariablen(art, kennung) {
   const teile = kennung.split(".");
   if (art === "partie") {
     const name = teile.map(gross).join("");
-    return ["ausgang" + name, "siege" + name, "zuege" + name];
+    // partien…: jede zu Ende gespielte Partie (seit 8.12.2026, Nachsätze nach Revanchen).
+    return ["ausgang" + name, "siege" + name, "partien" + name, "zuege" + name];
   }
   const kurz = teile[teile.length - 1];
   const ort = teile.slice(0, -1).join("");
@@ -106,7 +107,8 @@ function passtZumAusgang(bedingung, variablen, ausgang) {
   if (!v) return false;
   const verneint = new RegExp(`\\bnot\\s+${v}\\b`).test(bedingung);
   // „…Versucht“ gilt nach jeder gespielten Runde, bestanden oder nicht.
-  if (v.endsWith("Versucht")) return !verneint;
+  // „partien…“ zählt jede gespielte Partie, gleich wie sie ausging.
+  if (v.endsWith("Versucht") || v.startsWith("partien")) return !verneint;
   if (ausgang === "bestanden") return !verneint;
   if (ausgang === "nicht bestanden") return verneint;
   if (v.startsWith("siege")) return ausgang === "sieg" && !verneint;

@@ -137,15 +137,33 @@ export function naechsteStunde(spielminute: number, stunde: number): number {
 export const NACHLAUF_STUNDEN = 3;
 
 /**
- * Die Uhr nach einer Angabe aus Ink (`#uhr:abend`, `#uhr:22`): die nächste solche Zeit, oder die
- * Uhr unverändert, wenn sie schon in derselben Stunde (Zahl) oder Phase (Name) steht oder bei einem
- * Namen höchstens NACHLAUF_STUNDEN nach dessen Ziel (auch über Mitternacht).
+ * Mehrtägige Sprünge (Spieltest Akt 2, 8.12.2026: „Es dauert neun Tage“, die Uhr ging nur von 11 auf
+ * 12 Uhr): `#uhr:<angabe>+<tage>` stellt die Uhr auf die Zeit der Angabe am Tag, der so viele Tage
+ * nach dem heutigen liegt (+1 morgen, +9 in neun Tagen). Die Zeile erzählt den Sprung.
+ * Beispiel: Tag 3, 22 Uhr, „morgen+1“ → Tag 4, 7 Uhr; Tag 3, 11 Uhr, „tag+9“ → Tag 12, 12 Uhr.
+ */
+const MIT_TAGEN = /^(\w+)\+(\d{1,2})$/;
+
+/**
+ * Die Uhr nach einer Angabe aus Ink (`#uhr:abend`, `#uhr:22`, `#uhr:morgen+1`): die nächste solche
+ * Zeit, oder die Uhr unverändert, wenn sie schon in derselben Stunde (Zahl) oder Phase (Name) steht
+ * oder bei einem Namen höchstens NACHLAUF_STUNDEN nach dessen Ziel (auch über Mitternacht). Mit
+ * `+<tage>` die Zeit am so vielten Tag danach (MIT_TAGEN).
  * Ausgabe: null bei unbekannter Angabe.
  * Beispiel: 14 Uhr, „abend“ → 19 Uhr desselben Tages; 19:30, „abend“ → bleibt; „22“ um 22:10 → bleibt;
  * 22 Uhr, „abend“ → bleibt (Nachlauf); 1 Uhr, „nacht“ → bleibt; 23 Uhr, „morgen“ → 7 Uhr am nächsten Tag.
  */
 export function uhrNachAngabe(spielminute: number, angabe: string): number | null {
   const text = angabe.trim().toLowerCase();
+  const tage = MIT_TAGEN.exec(text);
+  if (tage) {
+    const stunde = zielstunde(tage[1] ?? "");
+    const anzahl = Number(tage[2]);
+    if (stunde === null || anzahl < 1) return null;
+    const tagbeginn =
+      spielminute - (((spielminute % MINUTEN_JE_TAG) + MINUTEN_JE_TAG) % MINUTEN_JE_TAG);
+    return tagbeginn + anzahl * MINUTEN_JE_TAG + stunde * MINUTEN_JE_STUNDE;
+  }
   const zahl = /^\d{1,2}$/.test(text) ? Number(text) : null;
   if (zahl !== null && zahl < STUNDEN_JE_TAG) {
     return stundeAus(spielminute) === zahl ? spielminute : naechsteStunde(spielminute, zahl);
@@ -156,4 +174,11 @@ export function uhrNachAngabe(spielminute: number, angabe: string): number | nul
   const danach = (stunde - ziel + STUNDEN_JE_TAG) % STUNDEN_JE_TAG;
   const bleibt = phase(stunde) === phase(ziel) || danach <= NACHLAUF_STUNDEN;
   return bleibt ? spielminute : naechsteStunde(spielminute, ziel);
+}
+
+/** Stunde zu einem Namen (ZIELE) oder einer Zahl unter 24, sonst null. Beispiel: „abend“ → 19. */
+function zielstunde(text: string): number | null {
+  const zahl = /^\d{1,2}$/.test(text) ? Number(text) : null;
+  if (zahl !== null) return zahl < STUNDEN_JE_TAG ? zahl : null;
+  return ZIELE[text] ?? null;
 }

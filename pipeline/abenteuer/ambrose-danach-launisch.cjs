@@ -67,6 +67,7 @@ function gesetztDurch(welt, aufruf, kennung) {
     return [
       "ausgang" + name,
       "siege" + name,
+      "partien" + name,
       "nadel" + gross(kennung.split(".")[0]),
     ];
   const kurz = kennung.split(".").pop();

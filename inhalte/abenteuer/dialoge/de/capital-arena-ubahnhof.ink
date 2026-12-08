@@ -48,7 +48,7 @@ Mo. Willkommen in der Nacht der Kreidespringer. #sprecher:mo #stimmung:laechelt
 Drei Runden Blitz, drei Minuten, zwei Sekunden Zuschlag. Gewinnen ist schön, mitspielen ist Pflicht. #sprecher:mo #stimmung:laechelt
 Alle sind hier: die von der Brücke, von der Raststätte, aus dem Diner, aus den Wäldern. #sprecher:mo #stimmung:laechelt
 {testteamStand >= 3:
-    Am hinteren Tisch sitzen Zoe, Imani und Benji. Benji verliert gerade und lacht. #sprecher:erzaehler
+    Dein Testteam spielt draußen vor der Arena. Benji hat dreimal verloren und dreimal gelacht. #sprecher:mo #stimmung:lacht
 }
 -> mo_runde1
 

@@ -38,34 +38,42 @@ VAR getroffenBotTom = false
 VAR spieltBotTom = false
 VAR ausgangHerausfordererTom = ""
 VAR siegeHerausfordererTom = 0
+VAR partienHerausfordererTom = 0
 VAR getroffenBotMarie = false
 VAR spieltBotMarie = false
 VAR ausgangHerausfordererMarie = ""
 VAR siegeHerausfordererMarie = 0
+VAR partienHerausfordererMarie = 0
 VAR getroffenBotOmaErna = false
 VAR spieltBotOmaErna = false
 VAR ausgangHerausfordererOmaErna = ""
 VAR siegeHerausfordererOmaErna = 0
+VAR partienHerausfordererOmaErna = 0
 VAR getroffenBotLuis = false
 VAR spieltBotLuis = false
 VAR ausgangHerausfordererLuis = ""
 VAR siegeHerausfordererLuis = 0
+VAR partienHerausfordererLuis = 0
 VAR getroffenBotClara = false
 VAR spieltBotClara = false
 VAR ausgangHerausfordererClara = ""
 VAR siegeHerausfordererClara = 0
+VAR partienHerausfordererClara = 0
 VAR getroffenBotOnkelBernd = false
 VAR spieltBotOnkelBernd = false
 VAR ausgangHerausfordererOnkelBernd = ""
 VAR siegeHerausfordererOnkelBernd = 0
+VAR partienHerausfordererOnkelBernd = 0
 VAR getroffenBotFrauSchulz = false
 VAR spieltBotFrauSchulz = false
 VAR ausgangHerausfordererFrauSchulz = ""
 VAR siegeHerausfordererFrauSchulz = 0
+VAR partienHerausfordererFrauSchulz = 0
 VAR getroffenBotLotte = false
 VAR spieltBotLotte = false
 VAR ausgangHerausfordererLotte = ""
 VAR siegeHerausfordererLotte = 0
+VAR partienHerausfordererLotte = 0
 
 // ---------------------------------------------------------------- gemeinsam
 
@@ -108,11 +116,11 @@ Ich hab jetzt einen neuen Angriff. Er ist wie der alte, nur schneller. #sprecher
 }
 {
 - einschaetzung == "leicht":
-    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.|Der Gegner ist stärker als du, das sage ich dir lieber vorher. Aber Stärkere verlieren auch, wenn sie dich unterschätzen.|Steil bergauf, mein Kind. Nimm Karten mit, und schau, wie weit du kommst.|Ich an deiner Stelle würde vorsichtig spielen und viel lernen. Gewinnen ist schwer, aber nicht verboten.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.|Das ist ein Berg ohne Weg, jedenfalls heute. Wenn du willst, versuch es. Aber nimm jede Karte mit.|Weit über dir. Ich halte dich nicht ab, nur sag hinterher nicht, ich hätte dich nicht gewarnt.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -145,10 +153,22 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 ~ spieltBotTom = false
 {
 - ausgangHerausfordererTom == "sieg":
-    Schon wieder mein König! Der steht immer im Weg. #sprecher:botTom #stimmung:ueberrascht
-    Noch mal? Diesmal greife ich noch schneller an. #sprecher:botTom #stimmung:ueberrascht
+    {
+    - siegeHerausfordererTom >= 3:
+        Ich glaube, ich muss Opa Wolff noch mal fragen. Der weiß bestimmt, warum. #sprecher:botTom #stimmung:laechelt
+    - siegeHerausfordererTom == 2:
+        Schon wieder! Mein König hat sich schon wieder im Weg rumgedrückt. #sprecher:botTom #stimmung:ueberrascht
+    - else:
+        Schon wieder mein König! Der steht immer im Weg. #sprecher:botTom #stimmung:ueberrascht
+        Noch mal? Diesmal greife ich noch schneller an. #sprecher:botTom #stimmung:ueberrascht
+    }
 - ausgangHerausfordererTom == "niederlage":
-    Matt! Hast du das gesehen? Es hat geklappt! #sprecher:botTom #stimmung:lacht
+    {
+    - partienHerausfordererTom >= siegeHerausfordererTom + 2:
+        Noch mal geklappt! Alle Figuren auf einmal, wie geplant! #sprecher:botTom #stimmung:lacht
+    - else:
+        Matt! Hast du das gesehen? Es hat geklappt! #sprecher:botTom #stimmung:lacht
+    }
 - ausgangHerausfordererTom == "remis":
     Unentschieden? Das gibt's? Das muss ich meiner Schwester erzählen. #sprecher:botTom #stimmung:laechelt
 - else:
@@ -195,11 +215,11 @@ Ich hab jetzt eine Regel: Bevor ich ziehe, schau ich, was du vorhast. Meistens v
 }
 {
 - einschaetzung == "leicht":
-    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.|Der Gegner ist stärker als du, das sage ich dir lieber vorher. Aber Stärkere verlieren auch, wenn sie dich unterschätzen.|Steil bergauf, mein Kind. Nimm Karten mit, und schau, wie weit du kommst.|Ich an deiner Stelle würde vorsichtig spielen und viel lernen. Gewinnen ist schwer, aber nicht verboten.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.|Das ist ein Berg ohne Weg, jedenfalls heute. Wenn du willst, versuch es. Aber nimm jede Karte mit.|Weit über dir. Ich halte dich nicht ab, nur sag hinterher nicht, ich hätte dich nicht gewarnt.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -232,9 +252,21 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 ~ spieltBotMarie = false
 {
 - ausgangHerausfordererMarie == "sieg":
-    Schon wieder weg, meine Figur. Ich glaube, beim Aufräumen muss ich auch nach vorne schauen. #sprecher:botMarie #stimmung:ueberrascht
+    {
+    - siegeHerausfordererMarie >= 3:
+        Du räumst schneller auf als ich. Das ärgert mich ein bisschen. #sprecher:botMarie #stimmung:laechelt
+    - siegeHerausfordererMarie == 2:
+        Schon wieder eine Figur verschwunden. Ich räume sie wohl selbst weg. #sprecher:botMarie #stimmung:ueberrascht
+    - else:
+        Schon wieder weg, meine Figur. Ich glaube, beim Aufräumen muss ich auch nach vorne schauen. #sprecher:botMarie #stimmung:ueberrascht
+    }
 - ausgangHerausfordererMarie == "niederlage":
-    Gewonnen! Und alles steht noch ordentlich. #sprecher:botMarie #stimmung:lacht
+    {
+    - partienHerausfordererMarie >= siegeHerausfordererMarie + 2:
+        Noch mal gewonnen, und wieder alles ordentlich. Opa Heinz wäre stolz. #sprecher:botMarie #stimmung:lacht
+    - else:
+        Gewonnen! Und alles steht noch ordentlich. #sprecher:botMarie #stimmung:lacht
+    }
 - ausgangHerausfordererMarie == "remis":
     Unentschieden. Das ist auch ordentlich, oder? #sprecher:botMarie #stimmung:laechelt
 - else:
@@ -260,7 +292,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 Eine alte Dame füttert die Enten. Aus ihrer Handtasche schaut ein kleines Reisebrett aus Holz. #sprecher:erzaehler
 Ach, Kundschaft! Hier sagen alle Oma Erna zu mir, nicht nur meine Enkel Luis und Henry. #sprecher:botOmaErna #stimmung:laechelt
 Schach hab ich auf dem Schiff gelernt, als ich jung war. Zwei Wochen übers Meer, und ein Matrose hatte ein Brett. #sprecher:botOmaErna #stimmung:laechelt
-Seitdem liebe ich die Gabel. Ein Springer, zwei Opfer! Da juble ich jedes Mal laut. #sprecher:botOmaErna #stimmung:laechelt
+Seitdem liebe ich die Gabel. Ein Springer, zwei Opfer! Wenn ich mal eine finde, juble ich laut. Leider finde ich nicht oft eine. #sprecher:botOmaErna #stimmung:laechelt
 Bauern und Endspiele? Ach, die sind mir zu langweilig. #sprecher:botOmaErna #stimmung:laechelt
 -> bot_oma_erna_rat ->
 -> bot_oma_erna_angebot
@@ -282,11 +314,11 @@ Der Matrose hieß übrigens Kurt. Er hat nie gegen mich gewonnen. Willst du es v
 }
 {
 - einschaetzung == "leicht":
-    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.|Der Gegner ist stärker als du, das sage ich dir lieber vorher. Aber Stärkere verlieren auch, wenn sie dich unterschätzen.|Steil bergauf, mein Kind. Nimm Karten mit, und schau, wie weit du kommst.|Ich an deiner Stelle würde vorsichtig spielen und viel lernen. Gewinnen ist schwer, aber nicht verboten.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.|Das ist ein Berg ohne Weg, jedenfalls heute. Wenn du willst, versuch es. Aber nimm jede Karte mit.|Weit über dir. Ich halte dich nicht ab, nur sag hinterher nicht, ich hätte dich nicht gewarnt.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -319,9 +351,21 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 ~ spieltBotOmaErna = false
 {
 - ausgangHerausfordererOmaErna == "sieg":
-    Na so was! Da hab ich eine Gabel gesucht und meinen Turm vergessen. #sprecher:botOmaErna #stimmung:ueberrascht
+    {
+    - siegeHerausfordererOmaErna >= 3:
+        Du bist ja schlimmer als der Matrose, Kind. Der hat auch immer gewonnen. #sprecher:botOmaErna #stimmung:laechelt
+    - siegeHerausfordererOmaErna == 2:
+        Schon wieder kein Turm mehr da! Der Matrose hätte gelacht. #sprecher:botOmaErna #stimmung:ueberrascht
+    - else:
+        Na so was! Da hab ich eine Gabel gesucht und meinen Turm vergessen. #sprecher:botOmaErna #stimmung:ueberrascht
+    }
 - ausgangHerausfordererOmaErna == "niederlage":
-    Gabel! Hast du gehört, wie ich gejubelt habe? Die Enten sind weggeflattert. #sprecher:botOmaErna #stimmung:lacht
+    {
+    - partienHerausfordererOmaErna >= siegeHerausfordererOmaErna + 2:
+        Noch eine Gabel! Die Enten kommen gar nicht mehr zurück. #sprecher:botOmaErna #stimmung:lacht
+    - else:
+        Gabel! Hast du gehört, wie ich gejubelt habe? Die Enten sind weggeflattert. #sprecher:botOmaErna #stimmung:lacht
+    }
 - ausgangHerausfordererOmaErna == "remis":
     Remis. Das hat der Matrose damals auch immer gesagt, wenn er müde war. #sprecher:botOmaErna #stimmung:laechelt
 - else:
@@ -368,11 +412,11 @@ Ich hab ganz neu gedeckt. Jetzt dreifach. Wollen wir? #sprecher:botLuis #stimmun
 }
 {
 - einschaetzung == "leicht":
-    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.|Der Gegner ist stärker als du, das sage ich dir lieber vorher. Aber Stärkere verlieren auch, wenn sie dich unterschätzen.|Steil bergauf, mein Kind. Nimm Karten mit, und schau, wie weit du kommst.|Ich an deiner Stelle würde vorsichtig spielen und viel lernen. Gewinnen ist schwer, aber nicht verboten.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.|Das ist ein Berg ohne Weg, jedenfalls heute. Wenn du willst, versuch es. Aber nimm jede Karte mit.|Weit über dir. Ich halte dich nicht ab, nur sag hinterher nicht, ich hätte dich nicht gewarnt.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -405,9 +449,21 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 ~ spieltBotLuis = false
 {
 - ausgangHerausfordererLuis == "sieg":
-    Oh. Die war doch gedeckt. Ach nein, die war nur angeschaut. #sprecher:botLuis #stimmung:ueberrascht
+    {
+    - siegeHerausfordererLuis >= 3:
+        Henry sagt, ich soll aufhören zu zählen und anfangen zu sehen. Vielleicht hat er recht. #sprecher:botLuis #stimmung:laechelt
+    - siegeHerausfordererLuis == 2:
+        Wieder verloren. Dabei hab ich diesmal dreimal hingeguckt. #sprecher:botLuis #stimmung:ueberrascht
+    - else:
+        Oh. Die war doch gedeckt. Ach nein, die war nur angeschaut. #sprecher:botLuis #stimmung:ueberrascht
+    }
 - ausgangHerausfordererLuis == "niederlage":
-    Ich hab gewonnen? Ich hab ja kaum was gemacht. #sprecher:botLuis #stimmung:lacht
+    {
+    - partienHerausfordererLuis >= siegeHerausfordererLuis + 2:
+        Schon wieder gewonnen? Vielleicht ist Abdecken doch gut. #sprecher:botLuis #stimmung:lacht
+    - else:
+        Ich hab gewonnen? Ich hab ja kaum was gemacht. #sprecher:botLuis #stimmung:lacht
+    }
 - ausgangHerausfordererLuis == "remis":
     Remis. Das ist das Sicherste, was es gibt. #sprecher:botLuis #stimmung:laechelt
 - else:
@@ -432,7 +488,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 ~ getroffenBotClara = true
 Am Straßenrand steht eine junge Frau mit Rucksack. Darauf klebt das Bild einer Schachdame. #sprecher:erzaehler
 Hallo! Ich bin Clara. Ich wandere, und meine Dame wandert mit. #sprecher:botClara #stimmung:laechelt
-Im zweiten Zug geht sie los. Quer übers Brett, bis ganz nach hinten. #sprecher:botClara #stimmung:laechelt
+Meistens geht sie schon im zweiten Zug los, raus ins Gelände. #sprecher:botClara #stimmung:laechelt
 Unterwegs geht meistens was verloren. Meine Freundin Ronja am Fluss findet das leichtsinnig. #sprecher:botClara #stimmung:laechelt
 -> bot_clara_rat ->
 -> bot_clara_angebot
@@ -454,11 +510,11 @@ Ich hab eine neue Route für die Dame. Willst du sie sehen? #sprecher:botClara #
 }
 {
 - einschaetzung == "leicht":
-    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.|Der Gegner ist stärker als du, das sage ich dir lieber vorher. Aber Stärkere verlieren auch, wenn sie dich unterschätzen.|Steil bergauf, mein Kind. Nimm Karten mit, und schau, wie weit du kommst.|Ich an deiner Stelle würde vorsichtig spielen und viel lernen. Gewinnen ist schwer, aber nicht verboten.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.|Das ist ein Berg ohne Weg, jedenfalls heute. Wenn du willst, versuch es. Aber nimm jede Karte mit.|Weit über dir. Ich halte dich nicht ab, nur sag hinterher nicht, ich hätte dich nicht gewarnt.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -491,9 +547,21 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 ~ spieltBotClara = false
 {
 - ausgangHerausfordererClara == "sieg":
-    Meine Dame ist von der Reise nicht zurückgekommen. Dabei hatte sie so viel vor. #sprecher:botClara #stimmung:ueberrascht
+    {
+    - siegeHerausfordererClara >= 3:
+        Ronja würde sagen: Ich hab's dir ja gesagt. Sag ihr bitte nichts. #sprecher:botClara #stimmung:laechelt
+    - siegeHerausfordererClara == 2:
+        Wieder nicht zurückgekommen, meine Dame. Vielleicht wandert sie zu weit. #sprecher:botClara #stimmung:ueberrascht
+    - else:
+        Meine Dame ist von der Reise nicht zurückgekommen. Dabei hatte sie so viel vor. #sprecher:botClara #stimmung:ueberrascht
+    }
 - ausgangHerausfordererClara == "niederlage":
-    Gewonnen! Meine Dame war bis in deiner letzten Reihe. Das war die schönste Reise. #sprecher:botClara #stimmung:lacht
+    {
+    - partienHerausfordererClara >= siegeHerausfordererClara + 2:
+        Noch eine schöne Reise! Meine Dame kennt jetzt jedes Feld bei dir. #sprecher:botClara #stimmung:lacht
+    - else:
+        Gewonnen! Meine Dame war bis in deiner letzten Reihe. Das war die schönste Reise. #sprecher:botClara #stimmung:lacht
+    }
 - ausgangHerausfordererClara == "remis":
     Remis? Dann ist die Dame müde und ruht sich aus. #sprecher:botClara #stimmung:laechelt
 - else:
@@ -518,7 +586,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 ~ getroffenBotOnkelBernd = true
 Ein Mann im karierten Hemd wischt sich die Hände an der Hose ab, als er dich sieht. #sprecher:erzaehler
 Na, Besuch! Ich bin Bernd. Die Kinder vom Hof sagen Onkel Bernd, dabei bin ich nur der Nachbar. #sprecher:botOnkelBernd #stimmung:laechelt
-Ich spiele gern Endspiele. König und Bauern, ganz in Ruhe. Darum tausche ich ab, was geht. #sprecher:botOnkelBernd #stimmung:laechelt
+Ich spiele gern Endspiele. König und Bauern, ganz in Ruhe. Darum will ich abtauschen, was geht. Meist verliere ich vorher was. #sprecher:botOnkelBernd #stimmung:laechelt
 Auf dem Weg verschenke ich gern mal einen Bauern. Mein Nachbar Krause sagt, ich soll lieber Zäune bauen. #sprecher:botOnkelBernd #stimmung:laechelt
 -> bot_onkel_bernd_rat ->
 -> bot_onkel_bernd_angebot
@@ -540,11 +608,11 @@ Lust auf ein ruhiges Endspiel? Erst müssen wir allerdings eine Partie dorthin s
 }
 {
 - einschaetzung == "leicht":
-    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.|Der Gegner ist stärker als du, das sage ich dir lieber vorher. Aber Stärkere verlieren auch, wenn sie dich unterschätzen.|Steil bergauf, mein Kind. Nimm Karten mit, und schau, wie weit du kommst.|Ich an deiner Stelle würde vorsichtig spielen und viel lernen. Gewinnen ist schwer, aber nicht verboten.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.|Das ist ein Berg ohne Weg, jedenfalls heute. Wenn du willst, versuch es. Aber nimm jede Karte mit.|Weit über dir. Ich halte dich nicht ab, nur sag hinterher nicht, ich hätte dich nicht gewarnt.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -577,9 +645,21 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 ~ spieltBotOnkelBernd = false
 {
 - ausgangHerausfordererOnkelBernd == "sieg":
-    Tja. Den einen Bauern hätte ich behalten sollen. Der fehlte mir am Ende. #sprecher:botOnkelBernd #stimmung:ueberrascht
+    {
+    - siegeHerausfordererOnkelBernd >= 3:
+        Krause hat recht. Ich sollte Zäune bauen. #sprecher:botOnkelBernd #stimmung:laechelt
+    - siegeHerausfordererOnkelBernd == 2:
+        Wieder gewonnen, du. Und ich hab wieder einen Bauern liegen lassen. #sprecher:botOnkelBernd #stimmung:ueberrascht
+    - else:
+        Tja. Den einen Bauern hätte ich behalten sollen. Der fehlte mir am Ende. #sprecher:botOnkelBernd #stimmung:ueberrascht
+    }
 - ausgangHerausfordererOnkelBernd == "niederlage":
-    Gewonnen. Siehst du, im Endspiel ist es wie mit Kürbissen: Man muss nur warten können. #sprecher:botOnkelBernd #stimmung:lacht
+    {
+    - partienHerausfordererOnkelBernd >= siegeHerausfordererOnkelBernd + 2:
+        Wieder gewonnen. Mit Geduld, wie bei den Kürbissen. #sprecher:botOnkelBernd #stimmung:lacht
+    - else:
+        Gewonnen. Siehst du, im Endspiel ist es wie mit Kürbissen: Man muss nur warten können. #sprecher:botOnkelBernd #stimmung:lacht
+    }
 - ausgangHerausfordererOnkelBernd == "remis":
     Remis. Ehrlich verdient, würde ich sagen. #sprecher:botOnkelBernd #stimmung:laechelt
 - else:
@@ -626,11 +706,11 @@ Ich hab noch Pause. Eine schnelle? Wirklich schnell? #sprecher:botFrauSchulz #st
 }
 {
 - einschaetzung == "leicht":
-    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.|Der Gegner ist stärker als du, das sage ich dir lieber vorher. Aber Stärkere verlieren auch, wenn sie dich unterschätzen.|Steil bergauf, mein Kind. Nimm Karten mit, und schau, wie weit du kommst.|Ich an deiner Stelle würde vorsichtig spielen und viel lernen. Gewinnen ist schwer, aber nicht verboten.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.|Das ist ein Berg ohne Weg, jedenfalls heute. Wenn du willst, versuch es. Aber nimm jede Karte mit.|Weit über dir. Ich halte dich nicht ab, nur sag hinterher nicht, ich hätte dich nicht gewarnt.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -663,9 +743,21 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 ~ spieltBotFrauSchulz = false
 {
 - ausgangHerausfordererFrauSchulz == "sieg":
-    Oh nein. Da war ja was bedroht. Hab ich ganz übersehen. Typisch. #sprecher:botFrauSchulz #stimmung:ueberrascht
+    {
+    - siegeHerausfordererFrauSchulz >= 3:
+        Du bist mein Pausenrätsel geworden. Ich löse es nie. #sprecher:botFrauSchulz #stimmung:laechelt
+    - siegeHerausfordererFrauSchulz == 2:
+        Schon wieder was übersehen. Ich sollte langsamer machen. Mach ich aber nicht. #sprecher:botFrauSchulz #stimmung:ueberrascht
+    - else:
+        Oh nein. Da war ja was bedroht. Hab ich ganz übersehen. Typisch. #sprecher:botFrauSchulz #stimmung:ueberrascht
+    }
 - ausgangHerausfordererFrauSchulz == "niederlage":
-    Gewonnen! Und ich hab noch vier Minuten Pause. #sprecher:botFrauSchulz #stimmung:lacht
+    {
+    - partienHerausfordererFrauSchulz >= siegeHerausfordererFrauSchulz + 2:
+        Noch mal gewonnen, und die Wäsche ist immer noch nicht fertig! #sprecher:botFrauSchulz #stimmung:lacht
+    - else:
+        Gewonnen! Und ich hab noch vier Minuten Pause. #sprecher:botFrauSchulz #stimmung:lacht
+    }
 - ausgangHerausfordererFrauSchulz == "remis":
     Remis? Gut, dann bleibt noch Zeit für einen Kaffee. #sprecher:botFrauSchulz #stimmung:laechelt
 - else:
@@ -712,11 +804,11 @@ Die Dose ist wieder leer. Spielst du? #sprecher:botLotte #stimmung:laechelt
 }
 {
 - einschaetzung == "leicht":
-    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.} #sprecher:ambrose #stimmung:laechelt
+    {~Wenn du wach bleibst, ist das ein Spaziergang am Ufer.|Gewiss, das schaffst du. Nur nicht leichtsinnig werden.|Das sollte gehen. Unterschätz es trotzdem nicht, Hochmut kommt vor dem Matt.|Hier bist du der Stärkere. Spiel trotzdem jeden Zug, als wär's der letzte.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Heute ist das eine Nummer zu groß für dich, ein Ruderboot neben einem Raddampfer. Mit ein paar guten Karten in der Hand ist es trotzdem zu schaffen.|Das wird eine Lehrstunde, keine Partie. Spiel deine Karten aus, oder komm wieder, wenn du gewachsen bist.|Der Gegner ist stärker als du, das sage ich dir lieber vorher. Aber Stärkere verlieren auch, wenn sie dich unterschätzen.|Steil bergauf, mein Kind. Nimm Karten mit, und schau, wie weit du kommst.|Ich an deiner Stelle würde vorsichtig spielen und viel lernen. Gewinnen ist schwer, aber nicht verboten.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Ehrlich gesagt: Das ist heute noch eine Nummer zu groß für dich. Komm wieder, wenn du gewachsen bist, oder wirf alle Karten in die Waagschale.|Herrje. Gegen diesen Gegner wärst du heute eine Kerze im Sturm. Heb dir die Partie für später auf, oder setz jede Karte ein, die du hast.|Das ist ein Berg ohne Weg, jedenfalls heute. Wenn du willst, versuch es. Aber nimm jede Karte mit.|Weit über dir. Ich halte dich nicht ab, nur sag hinterher nicht, ich hätte dich nicht gewarnt.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -749,9 +841,21 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 ~ spieltBotLotte = false
 {
 - ausgangHerausfordererLotte == "sieg":
-    Meine Dose ist voll, aber du hast gewonnen. Wie geht das denn? #sprecher:botLotte #stimmung:ueberrascht
+    {
+    - siegeHerausfordererLotte >= 3:
+        Ich glaub, Figuren sammeln ist nicht dasselbe wie gewinnen. Doof. #sprecher:botLotte #stimmung:laechelt
+    - siegeHerausfordererLotte == 2:
+        Schon wieder? Meine Dose ist voll, und trotzdem verloren. #sprecher:botLotte #stimmung:ueberrascht
+    - else:
+        Meine Dose ist voll, aber du hast gewonnen. Wie geht das denn? #sprecher:botLotte #stimmung:ueberrascht
+    }
 - ausgangHerausfordererLotte == "niederlage":
-    Gewonnen! Deine Figuren kommen alle in die Dose. Nur zum Angucken, versprochen. #sprecher:botLotte #stimmung:lacht
+    {
+    - partienHerausfordererLotte >= siegeHerausfordererLotte + 2:
+        Noch mehr für die Dose! Ich brauch bald eine zweite. #sprecher:botLotte #stimmung:lacht
+    - else:
+        Gewonnen! Deine Figuren kommen alle in die Dose. Nur zum Angucken, versprochen. #sprecher:botLotte #stimmung:lacht
+    }
 - ausgangHerausfordererLotte == "remis":
     Remis. Dann teilen wir uns die Dose. #sprecher:botLotte #stimmung:laechelt
 - else:

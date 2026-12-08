@@ -19287,11 +19287,6 @@
    "value": "slickAbschiedGesehen und nadelIronwood >= 1"
   },
   {
-   "name": "jahreszeit",
-   "type": "string",
-   "value": "winter"
-  },
-  {
    "name": "wasserton",
    "type": "string",
    "value": "kanal"

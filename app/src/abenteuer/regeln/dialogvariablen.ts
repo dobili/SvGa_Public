@@ -41,14 +41,25 @@ export function ausgangvariable(begegnung: string): string {
   return `ausgang${begegnung.split(".").map(grossAnfang).join("")}`;
 }
 
+/** Der Zähler `name` um eins weiter, wenn `zaehlt`; sonst nichts. */
+function gezaehlt(bisher: Variablen, name: string, zaehlt: boolean): Variablen {
+  if (!zaehlt) return {};
+  const alt = bisher[name];
+  return { [name]: (typeof alt === "number" ? alt : 0) + 1 };
+}
+
 /**
  * Variablen zum Ausgang einer Begegnung: `ausgangMapleFallsClubkampf` = „sieg“, dazu bei einem Sieg
  * der Zähler `siegeRivertonHarlan` (wie oft gewonnen; Ink fragt etwa „drei Siege“ ab, Harlans
  * Lupe, docs/spiel/05, Szene 31a). `bisher` sind die Variablen vor der Partie.
+ * Seit 8.12.2026 zählt `partienRivertonHarlan` jede zu Ende gespielte Partie (nicht abgebrochen):
+ * Nach der ersten, zweiten und vielen Partien sagt ein Gegner etwas anderes (Spieltest Akt 2,
+ * Bündel F: Holger und Yusuf sagten nach jeder Revanche denselben Satz).
  * Mit `halbzuege` kommt die Länge dazu: `zuegeMapleFallsErsteLektion` = Züge der Partie
  * (aufgerundet), damit ein Nachgespräch nach vier Zügen nicht von „über einer Stunde“ spricht
  * (Spieltest „einstieg“, R2). Ohne Angabe fehlt die Variable (Ink: 0 = unbekannt).
- * Beispiel: „mapleFalls.ersteLektion“, Sieg nach 7 Halbzügen → ausgang „sieg“, siege 1, zuege 4.
+ * Beispiel: „mapleFalls.ersteLektion“, Sieg nach 7 Halbzügen → ausgang „sieg“, siege 1, partien 1,
+ * zuege 4.
  */
 export function variablenNachPartie(
   begegnung: string,
@@ -59,10 +70,10 @@ export function variablenNachPartie(
   const name = begegnung.split(".").map(grossAnfang).join("");
   const laenge =
     halbzuege === undefined ? {} : { [`zuege${name}`]: Math.ceil(halbzuege / HALBZUEGE_JE_ZUG) };
-  if (ausgang !== "sieg") return { [`ausgang${name}`]: ausgang, ...laenge };
-  const alt = bisher[`siege${name}`];
-  const siege = (typeof alt === "number" ? alt : 0) + 1;
-  return { [`ausgang${name}`]: ausgang, [`siege${name}`]: siege, ...laenge };
+  const partien = gezaehlt(bisher, `partien${name}`, ausgang !== "abgebrochen");
+  if (ausgang !== "sieg") return { [`ausgang${name}`]: ausgang, ...partien, ...laenge };
+  const siege = gezaehlt(bisher, `siege${name}`, true);
+  return { [`ausgang${name}`]: ausgang, ...siege, ...partien, ...laenge };
 }
 
 /**

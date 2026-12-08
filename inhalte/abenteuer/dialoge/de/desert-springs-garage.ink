@@ -119,7 +119,8 @@ VAR amplatz = true
 
 === mira_weil_ich_kann ===
 ~ miraGarageGesehen = true
-Als es dunkel wird, kommt Mira. Staubig bis zu den Ohren. #sprecher:erzaehler #musik:mira
+// Spieltest Akt 3 (Bündel A): Mira kommt erst bei Dunkelheit (Tomás), die Uhr springt auf den Abend.
+Als es dunkel wird, kommt Mira. Staubig bis zu den Ohren. #sprecher:erzaehler #musik:mira #uhr:abend
 Sie setzt sich an einen Tisch und sieht dich an. #sprecher:erzaehler
 Ich opfere den Läufer. #sprecher:mira #stimmung:ernst
 * [„Wir haben noch nicht angefangen.“]
@@ -127,7 +128,7 @@ Ich opfere den Läufer. #sprecher:mira #stimmung:ernst
 ->->
 
 === mira_wartet_brief ===
-Morgen Abend spielen wir. Heute geh ich noch in den Canyon. #sprecher:mira #stimmung:neutral
+Erst der Brief, dann spielen wir. Bis dahin bin ich im Canyon. #sprecher:mira #stimmung:neutral
 Dot sagt, du sollst erst zu Mr. Okoro. #sprecher:mira #stimmung:neutral
 -> END
 
@@ -232,7 +233,7 @@ Jetzt! #sprecher:mira #stimmung:bitter
 Mira. #sprecher:tomas #stimmung:nachdenklich
 Sie verschränkt die Arme. Dann drückt sie dir widerwillig den Kupferkaktus in die Hand. #sprecher:erzaehler
 {atmeGesagt and not warumAtmeGefragt: -> warum_atme ->}
-{not abendMotelGesehen: Draußen ist es längst dunkel. Im Motel „Zur Quelle“ wartet euer Zimmer. #sprecher:erzaehler}
+{not abendMotelGesehen: Draußen ist es längst dunkel. Im Motel „Zur Quelle“ wartet euer Zimmer. #sprecher:erzaehler #uhr:nacht}
 -> END
 
 = warum_atme
@@ -413,7 +414,7 @@ Erst Tomás, Liebes. Ich bin danach dran. #sprecher:dot #stimmung:laechelt
 === dot_margaret ===
 ~ dotGetroffen = true
 ~ margaretErzaehlt = true
-Dot ist siebzig und trägt am Nachmittag Lockenwickler. Hinter der Motel-Theke hängt eine Weltkarte voller Nadeln. #sprecher:erzaehler #geraeusch:motel
+Dot ist siebzig und trägt Lockenwickler, zu jeder Tageszeit. Hinter der Motel-Theke hängt eine Weltkarte voller Nadeln. #sprecher:erzaehler #geraeusch:motel
 Von jeder Nadel läuft ein Faden zu einer Postkarte. #sprecher:erzaehler #bild:weltkarte_nadeln
 Fernschach. Fünfzig Jahre. #sprecher:dot #stimmung:laechelt
 Einer in Reykjavík braucht vier Monate für einen Zug, der fährt zur See. #sprecher:dot #stimmung:laechelt

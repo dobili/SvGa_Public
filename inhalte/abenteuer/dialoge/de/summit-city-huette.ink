@@ -162,7 +162,7 @@ Dann sehen wir weiter. #sprecher:ward #stimmung:neutral
 === abend_fernpartie ===
 ~ fernpartieEndspielGesagt = true
 Genug für heute. Morgen wieder, gleich nach dem Frühstück. #sprecher:ward #stimmung:neutral
-Am dritten Abend, auf dem Weg hinunter, gehen in der Stadt die Lichter an. #sprecher:erzaehler
+Am dritten Abend, auf dem Weg hinunter, gehen in der Stadt die Lichter an. #sprecher:erzaehler #uhr:abend
 * [„Die Fernpartie. Das ist auch ein Endspiel.“]
 - Ein Turm gegen zwei Springer. Und Bauern. #sprecher:ambrose #stimmung:nachdenklich
 Ich habe hundertsechzig Jahre lang darauf gestarrt. #sprecher:ambrose #stimmung:nachdenklich
@@ -198,11 +198,12 @@ Was willst du? #sprecher:ward #stimmung:nachdenklich
     Das Feuer brennt noch eine Weile. #sprecher:ward #stimmung:neutral
     -> END
 
-// Kapitel 52, vor der Partie: Mama kommt zum ersten Mal den Pfad herauf.
+// Kapitel 52, vor der Partie: Mama kommt zum ersten Mal den Pfad herauf. Sie begleitet {held} erst
+// mit Victors Seite in die Hütte (orte.json, summitCity, wenn_karte); vorher „Mama bleibt unten“.
 === ward_laurie ===
 ~ wardLaurieGesagt = true
-{rivale} sitzt am Kamin, in einem Pullover von Mr. Haraldsen, der {rv_ihm} zu groß ist. Die weiße Jacke hat {rv_er} zurückgegeben. #sprecher:erzaehler
-Neben {rv_ihm} sitzt Mama. Sie ist den Pfad heraufgekommen, zum ersten Mal. #sprecher:erzaehler
+{rivale} wärmt sich am Kamin, in einem Pullover von Mr. Haraldsen, der {rv_ihm} zu groß ist. Die weiße Jacke hat {rv_er} zurückgegeben. #sprecher:erzaehler
+Mama ist mit dir den Pfad heraufgekommen, zum ersten Mal. #sprecher:erzaehler
 Sie und Ward sehen einander an, quer durch die Hütte. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
 Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich
@@ -278,7 +279,7 @@ Da siehst du, wie alt man werden kann, ohne fertig zu sein. #sprecher:ward #stim
 === ward_nadel ===
 Sie steckt dir die Nadel an. Die achte. #sprecher:erzaehler #klang:fanfare
 {rivale} klatscht, allein, dreimal, ungeschickt. Dann Mama, Kit und Mr. Haraldsen. #sprecher:erzaehler
-In der Tür steht Juno, keuchend. #sprecher:erzaehler
+Juno hüpft neben dir auf und ab, das Tagebuch schon offen. #sprecher:erzaehler
 Acht! Acht! #sprecher:juno #stimmung:froh
 Ich hab eine Seite frei gelassen! #sprecher:juno #stimmung:froh
 // Nach dem Abschied (abschiedGesehen) antwortet Ambrose nicht mehr; die Szene endet bei Juno.
@@ -310,7 +311,7 @@ Ich lerne noch. Stell dir das vor. #sprecher:ambrose #stimmung:lacht
 // noch eine Weiterleitung hierher ohne Verweis, ist am 16.11.2026 entfallen.)
 === ward_bleib ===
 ~ wardBleibGesehen = true
-Bleib. Unten ist heute das Drachenfest. #sprecher:ward #stimmung:neutral
+Bleib. Unten ist heute das Drachenfest. #sprecher:ward #stimmung:neutral #uhr:abend
 Die halbe Stadt spielt mit einer Figur, die es nicht gibt. #sprecher:ward #stimmung:neutral
 Big Joe hat mich angerufen. Da komme ein Kind, das zählt, bevor es schlägt, und trotzdem opfert. #sprecher:ward #stimmung:neutral
 Das Kind sei von Laurie. #sprecher:ward #stimmung:neutral
@@ -384,12 +385,25 @@ Ward weiß nicht, woher er kommt. #sprecher:erzaehler
 
 // ---------------------------------------------------------------- Victor verliert (Szene 87)
 
+// Spieltest Akt 4 (Bündel B, 8.12.2026): Mit der Seite aus Hales Buch kommt {rivale} mit zur Hütte
+// und bleibt am Kamin (ward_laurie, ward_nadel; orte.json summitCity.victorHuette); vorher kommt
+// {rv_er} nur zur eigenen Partie herein (victor_krise).
+=== victor_huette ===
+{not victorKriseGesehen: -> victor_krise}
+{
+- nadelSummitCity > 0:
+    Acht Nadeln. Ich hab mitgezählt. #sprecher:victor #stimmung:froh
+- else:
+    Ich schau nur zu. Ward sagt, wer zusieht, ist leise. #sprecher:victor #stimmung:laechelt
+}
+-> END
+
 === victor_krise ===
 // Kapitel 50: Victor spielt mit dem Gerät in der Tasche; das Summen ersetzt sein Thema (Musik geraet).
 ~ victorKriseGesehen = true
 // Anwesenheit (28.11.2026): {rivale} kommt zur Partie herein (summitCity.victorHuette) und rennt am
 // Ende hinaus.
-Am fünften Tag ist {rivale} an der Reihe. Der Mann im grauen Anzug wartet draußen. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>9,7
+Am fünften Tag ist {rivale} an der Reihe. Der Mann im grauen Anzug wartet draußen. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>9,7 #uhr:tag+1
 In die Hütte lässt Ward ihn nicht. #sprecher:erzaehler
 Hier drin sind Spieler und ein Feuer. Sie sind keines von beiden. #sprecher:ward #stimmung:bitter
 Du sitzt am Clubtisch. {rivale} legt nichts auf den Tisch. #sprecher:erzaehler
@@ -531,7 +545,7 @@ Sie weiß es sowieso. #sprecher:haraldsen #stimmung:lacht
 === ward_studie ===
 ~ wardStudieGesehen = true
 ~ studieDabei = false
-Nach dem Abendessen legst du Ward den Zettel neben die Teekanne. #sprecher:erzaehler
+Nach dem Abendessen legst du Ward den Zettel neben die Teekanne. #sprecher:erzaehler #uhr:abend
 Sie faltet ihn auseinander und liest. Ihr Gesicht wird ganz glatt. #sprecher:erzaehler
 Haraldsen. Seit ich hier oben wohne, trägt er das mit sich herum. #sprecher:ward #stimmung:laechelt
 Und jetzt schickt er ein Kind. #sprecher:ward #stimmung:laechelt

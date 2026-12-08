@@ -141,7 +141,7 @@ Das Reisebrett liegt noch zwischen euch, die Figuren in der Grundstellung. {riva
 {victorGelacht:{rv_Er} hat gelacht, mitten in der Partie. Zum ersten Mal.|Wer gewonnen hat, ist nicht wichtig. {rivale} sieht leichter aus als vorher.} #sprecher:erzaehler #musik:victor.warm
 Ein Hale, der lächelt. Ich habe zu lange gewartet, um das zu sehen. #sprecher:ambrose #stimmung:still
 * [{rv_Ihm} zusehen]
-- Die Sonne kommt unter die Wolken, alles wird rot. #sprecher:erzaehler
+- Die Sonne kommt unter die Wolken, alles wird rot. #sprecher:erzaehler #uhr:abend
 {rivale} greift in die Innentasche der Jacke. Ein Buch, klein und alt, in Leinen gebunden. #sprecher:erzaehler
 Das hat meinem Großvater gehört. Er hat es mir gegeben, als ich sieben war. #sprecher:victor #stimmung:nachdenklich
 Mein Vater weiß nicht, dass ich es habe. #sprecher:victor #stimmung:nachdenklich

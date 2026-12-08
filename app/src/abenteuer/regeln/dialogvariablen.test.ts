@@ -16,18 +16,28 @@ describe("Dialogvariablen aus Ergebnissen", () => {
     expect(variablenNachPartie("mapleFalls.clubkampf", "sieg")).toEqual({
       ausgangMapleFallsClubkampf: "sieg",
       siegeMapleFallsClubkampf: 1,
+      partienMapleFallsClubkampf: 1,
     });
     expect(
       variablenNachPartie("riverton.harlan", "sieg", { siegeRivertonHarlan: 2 })
         .siegeRivertonHarlan,
     ).toBe(3);
     expect(
-      variablenNachPartie("riverton.harlan", "niederlage", { siegeRivertonHarlan: 2 }),
+      variablenNachPartie("riverton.harlan", "niederlage", {
+        siegeRivertonHarlan: 2,
+        partienRivertonHarlan: 4,
+      }),
     ).toEqual({
       ausgangRivertonHarlan: "niederlage",
+      partienRivertonHarlan: 5,
     });
     expect(variablenNachPartie("cedarCreek.rosaDuell", "niederlage")).toEqual({
       ausgangCedarCreekRosaDuell: "niederlage",
+      partienCedarCreekRosaDuell: 1,
+    });
+    // Abgebrochen zählt nicht als gespielte Partie (Nachsätze nach Revanchen, 8.12.2026).
+    expect(variablenNachPartie("cedarCreek.rosaDuell", "abgebrochen")).toEqual({
+      ausgangCedarCreekRosaDuell: "abgebrochen",
     });
   });
 
@@ -35,6 +45,7 @@ describe("Dialogvariablen aus Ergebnissen", () => {
     expect(variablenNachPartie("mapleFalls.ersteLektion", "sieg", {}, 7)).toEqual({
       ausgangMapleFallsErsteLektion: "sieg",
       siegeMapleFallsErsteLektion: 1,
+      partienMapleFallsErsteLektion: 1,
       zuegeMapleFallsErsteLektion: 4,
     });
     expect(

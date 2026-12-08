@@ -2,7 +2,7 @@
   "karte": "summitCity.ferienhuette",
   "datei": "karten/summit-city-ferienhuette.json",
   "art": "innen",
-  "beschreibung": "Die rechte der beiden Ferienhütten am Südweg von Summit City, gemietet von IM Lindgren (Bot-Welle 6): eine Einzimmerhütte mit Holzwänden und Dielen. Zwei Fenster in der Nordwand wie außen, dazwischen der Kleiderschrank, rechts der Kanonenofen mit einem Stapel Brennholz. Links der Tisch mit der aufgefalteten Wanderkarte und einem Stuhl, davor steht Lindgren über der Karte, rechts vorn das Bett, vorn links der Rucksack. Die Tür liegt wie außen in der Mitte der Südwand.",
+  "beschreibung": "Die rechte der beiden Ferienhütten am Südweg von Summit City, gemietet von Lindgren (Bot-Welle 6): eine Einzimmerhütte mit Holzwänden und Dielen. Zwei Fenster in der Nordwand wie außen, dazwischen der Kleiderschrank, rechts der Kanonenofen mit einem Stapel Brennholz. Links der Tisch mit der aufgefalteten Wanderkarte und einem Stuhl, davor steht Lindgren über der Karte, rechts vorn das Bett, vorn links der Rucksack. Die Tür liegt wie außen in der Mitte der Südwand.",
   "wand": "holz",
   "boden": "dielen",
   "zustand": ["gebraucht", "neu", "alt"],

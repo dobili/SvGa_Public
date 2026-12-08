@@ -41,7 +41,13 @@ import { sanZuUci, uciZuSan } from "../../../spiel/zuege";
 import { stufeNachBruch, vorgegebenerZug } from "../../../spiel/vorgabezug";
 import { ANSAGE_MS, sageAn } from "../../../spiel/ansage";
 import { GRUNDSTELLUNG } from "../../../spiel/stellungsbau";
-import { BUCHTIEFE, linienzug, praxiszug, type Praxisbuch } from "../../../engine/praxisbuch";
+import {
+  BUCHTIEFE,
+  linienzug,
+  praxiszug,
+  systemzug,
+  type Praxisbuch,
+} from "../../../engine/praxisbuch";
 import { wertungInZeitklasse } from "../../../engine/zeitklassenabstand";
 import { findePartie, mitPartie } from "../../../speicher/partien";
 import { nachPartieende } from "../../../speicher/partieprotokoll";
@@ -303,10 +309,27 @@ function praxisErgebnis(
   };
   const san =
     linienzug(vorgabe.praxis.linie, verlauf) ??
+    systemzugIn(e.eroeffnungSystem === true, vorgabe.praxis.linie, verlauf, fen) ??
     praxiszug(vorgabe.praxis.buch, verlauf, lage, Math.random);
   const uci = san ? sanZuUci(fen, san) : null;
   if (!san || !uci) return null;
   return { zug: { san, von: "engine", quelle: "buch", fehler: null, verlust: 0 }, uci };
+}
+
+/**
+ * Der eigene Zug einer Systemeröffnung (Partieeinstellung.eroeffnungSystem), wenn er in der
+ * Stellung regelgerecht ist; sonst null (dann wie Menschen nach dem Praxisbuch).
+ * Beispiel: Clara, Linie e4 e5 Qh5, bisher e4 c6 → Qh5.
+ */
+function systemzugIn(
+  an: boolean,
+  linie: readonly string[],
+  verlauf: readonly string[],
+  fen: string,
+): string | null {
+  if (!an) return null;
+  const san = systemzug(linie, verlauf);
+  return san && sanZuUci(fen, san) ? san : null;
 }
 
 /**

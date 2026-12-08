@@ -43,6 +43,29 @@ describe("Abenteuerpaket: Auswahl", () => {
     ]);
   });
 
+  it("nimmt die Hintergründe je Jahreszeit nach dem Stand dazu (kartenjahreszeit.ts)", () => {
+    const { hintergruende } = ladbareKarten({
+      orte: [
+        {
+          karten: [
+            {
+              kennung: "riverton.aussen",
+              datei: "karten/riverton-aussen.json",
+              jahreszeit_zustaende: { kaufGesehen: "winter" },
+              zustaende: { nadelIronwood: "karten/riverton-aussen-tische-kaputt.json" },
+            },
+          ],
+        },
+      ],
+    });
+    expect([...hintergruende]).toEqual([
+      "riverton.aussen.png",
+      "riverton.aussen.winter.png",
+      "riverton.aussen-tische-kaputt.png",
+      "riverton.aussen-tische-kaputt.winter.png",
+    ]);
+  });
+
   it("behält nur Möbel, die ein Text als ganzes Wort nennt", () => {
     const moebel = { sx7Mais: 1, sx7MaisGruen: 2, kiste: 3 };
     expect(genutzteMoebel(moebel, ['{"name":"sx7MaisGruen"}'])).toEqual({ sx7MaisGruen: 2 });

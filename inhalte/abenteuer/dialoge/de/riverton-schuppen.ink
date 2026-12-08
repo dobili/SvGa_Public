@@ -5,6 +5,8 @@
 
 VAR held = "Du"
 VAR fahrradErhalten = false
+// Wetter draußen (oberwelt/kartenjahreszeit.ts): „schnee“ nach dem Kauf des Werks, sonst „regen“.
+VAR wetter = ""
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
@@ -30,7 +32,7 @@ Nimm es. #sprecher:albescu #stimmung:laechelt
     Siehst du. Es soll fahren, nicht stehen. #sprecher:albescu #stimmung:froh
 - Fahr damit weit. Und wenn die Kette springt, kommst du her, und ich zeige dir, wie man das macht. #sprecher:albescu #stimmung:laechelt
 Dafür brauche ich keine Knie. #sprecher:albescu #stimmung:lacht
-Du schiebst es hinaus in den Regen. Die Klingel funktioniert noch. #sprecher:erzaehler #klang:fahrradklingel
+Du schiebst es hinaus {wetter == "schnee":in den Schnee|in den Regen}. Die Klingel funktioniert noch. #sprecher:erzaehler #klang:fahrradklingel
 {not abschiedGesehen:
     Ein Gefährt mit Klingel und Schmetterling. Dafür brauchte man einst einen Kutscher. #sprecher:ambrose #stimmung:lacht
     Und ein zweites Pferd für den Kutscher. #sprecher:ambrose #stimmung:lacht

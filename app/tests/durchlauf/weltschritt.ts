@@ -11,7 +11,8 @@
 import { abwesendNachUhr } from "./abwesend";
 import { hastigTippen } from "./eilig";
 import { tippe, type Lauf } from "./eingabe";
-import { geheAn, geheDurch } from "./laufen";
+import { geheDurch } from "./durchgang";
+import { geheAn } from "./laufen";
 import { feldAus, liesLage, liesSpeicher, liesStand } from "./lage";
 import type { Planer, Ziel } from "./planer";
 import { kartenwissen, type Ding, type Kartenwissen, type Spieldaten } from "./welt";
@@ -184,7 +185,7 @@ async function fasseAn(
     lauf.messung.log(`  ${ding.name} steht gerade nicht auf der Karte (versetzt oder fort)`);
     return;
   }
-  const ergebnis = await geheAn(lauf, wissen, felder);
+  const ergebnis = await geheAn(lauf, wissen, felder, ding.name);
   lauf.messung.log(`An ${wissen.kennung}.${ding.name} (${ziel.grund}): ${ergebnis}`);
   if (ergebnis === "aktion") {
     const aktion = lauf.seite.getByTestId("abenteuer-aktion");

@@ -201,7 +201,10 @@ export function richteDurchblickEin(
 ): (m: Moebel, bild: Phaser.GameObjects.Image, zuschnitt?: Rechteck) => void {
   const durchblick = new Durchblick(szene);
   jeSzene.set(szene, durchblick);
-  const schritt = (_s: unknown, _zeit: number, delta: number) => {
+  // Phaser ruft POST_UPDATE mit (Zeit, Delta) auf (Systems.step), ohne die Szene davor. Mit
+  // einem Platzhalter vorn war delta undefined, die Deckkraft wurde NaN und das Bild verschwand
+  // bis zum Neuladen (Befund des Autors 8.12.2026, Laternen und Marktstand in Riverton, 0.3.153).
+  const schritt = (_zeit: number, delta: number) => {
     if (held.active) durchblick.schritt(delta, held);
   };
   szene.events.on(Phaser.Scenes.Events.POST_UPDATE, schritt);

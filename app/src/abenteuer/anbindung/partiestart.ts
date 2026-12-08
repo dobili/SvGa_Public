@@ -54,17 +54,23 @@ function stilfelder(stil: Gegnerprofil["stil"]): Pick<Partieeinstellung, "stilna
  * Die Eröffnung der Einstellung: feste Eröffnungen wählen je Partie eine (Abweichung regelt der
  * Bot über boteroeffnung.ts nicht, weil die Partie keinen gespeicherten Gegner hat; im Prototyp
  * folgt er ihr mit der Buchtreue der Vorgabe); aus einer anderen Stellung gibt es keine Eröffnung.
+ * Seit 8.12.2026 (Ansage gegen Spiel, Spieltest Akt 2): Spielt der Gegner Schwarz und hat das
+ * Profil `alsSchwarz`, wählt er daraus. Warum: Eine Linie wie „Wayward Queen Attack“ (e4 e5 Qh5)
+ * kann nur Weiß spielen; mit Schwarz braucht Clara eine eigene Linie mit früher Dame.
+ * Beispiel: Clara mit Schwarz → „praxis:King's Pawn Game: McConnell Defense“ (e4 e5 Nf3 Qf6).
  */
 export function eroeffnungAus(
   profil: Gegnerprofil,
   startFen: string,
   zufall: () => number,
+  gegnerFarbe: Color = "white",
 ): string | null {
   if (startFen !== GRUNDSTELLUNG) return null;
   const e = profil.eroeffnung;
   if (e.art === "praxis") return EROEFFNUNG_PRAXIS;
   if (e.art === "frei") return null;
-  const wahl = e.eroeffnungen[Math.floor(zufall() * e.eroeffnungen.length)];
+  const liste = gegnerFarbe === "black" && e.alsSchwarz?.length ? e.alsSchwarz : e.eroeffnungen;
+  const wahl = liste[Math.floor(zufall() * liste.length)];
   return wahl ?? EROEFFNUNG_PRAXIS;
 }
 
@@ -105,7 +111,15 @@ function gegnerfelder(
 ): Partial<Partieeinstellung> &
   Pick<Partieeinstellung, "bot" | "stufe" | "stufenJePhase" | "eroeffnung"> {
   const bot = botfelderAus(profil);
-  if (bot) return { ...bot, eroeffnung: eroeffnung === null ? null : bot.eroeffnung };
+  // Ein Bot der App eröffnet wie dort nach der Praxis; legt sein Profil im Abenteuer feste
+  // Eröffnungen fest (Ansage im Dialog, 8.12.2026), folgt er ihnen. Stufen und Persönlichkeit
+  // bleiben die des Bots, die Spielstärke verschiebt sich nicht.
+  const system = profil.eroeffnung.art === "fest" && profil.eroeffnung.system === true;
+  const systemfeld = system && eroeffnung !== null ? { eroeffnungSystem: true } : {};
+  if (bot) {
+    const fest = profil.eroeffnung.art === "fest" ? eroeffnung : bot.eroeffnung;
+    return { ...bot, eroeffnung: eroeffnung === null ? null : fest, ...systemfeld };
+  }
   return {
     stufe: staerke.stufenJePhase.mittelspiel,
     stufenJePhase: staerke.stufenJePhase,
@@ -117,6 +131,7 @@ function gegnerfelder(
     ...(profil.gewichte ? { gewichte: profil.gewichte } : {}),
     haeufigkeit: staerke.haeufigkeit,
     eroeffnung,
+    ...systemfeld,
   };
 }
 
@@ -148,7 +163,11 @@ export function partieeinstellungAus(
     abbildung: null,
     gegner: "engine",
     botName: profil.name,
-    ...gegnerfelder(profil, auftrag.staerke, eroeffnungAus(profil, startFen, zufall)),
+    ...gegnerfelder(
+      profil,
+      auftrag.staerke,
+      eroeffnungAus(profil, startFen, zufall, auftrag.farbe === "white" ? "black" : "white"),
+    ),
     ...(profil.hoechstverlust ? { hoechstverlust: profil.hoechstverlust } : {}),
     ...(mitMaia && profil.menschlich !== false ? { maia: true } : {}),
     hilfen: { symbole: false, werkzeuge: false },

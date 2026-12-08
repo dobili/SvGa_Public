@@ -122,7 +122,8 @@ What's in there? #sprecher:remy #stimmung:bitter
     -> vorwurf_brett
 
 === vorwurf_brett ===
-The whole gym is looking at you. At the edge stands Mom in her smock from the relief tent, a hand over her mouth. #sprecher:erzaehler
+// Spieltest Akt 3 (Bündel C): Mama ist im Notzelt (Anwesenheit 28.11.2026), nicht am Rand der Halle.
+The whole gym is looking at you. Nobody says a word. #sprecher:erzaehler
 You pull out the board. Old wood, dark corners. #sprecher:erzaehler
 * [“It's just a board.”]
 - Then I'll talk to mine too. #sprecher:remy #stimmung:bitter
@@ -158,9 +159,11 @@ You go out into the rain. #sprecher:erzaehler
 
 === vorwurf_stufen ===
 ~ vorwurfStufenGesehen = true
-Outside on the steps Mom sits down next to you. She doesn't ask anything. #sprecher:erzaehler #gehe:mamaStufen>held
+// Spieltest Akt 3 (Bündel A und C): Das Turnier dauert bis zum Abend („Wir sehen uns heute Abend“);
+// Mama kommt aus dem Notzelt und weiß es von den anderen, denn sie war nicht in der Halle.
+Evening has come. Mom comes over from the relief tent in her smock and sits down next to you on the steps. She doesn't ask anything. #sprecher:erzaehler #gehe:mamaStufen>held #uhr:abend
 She smells of disinfectant and the sea. #sprecher:erzaehler
-I know how that feels. When a whole hall is looking at you. #sprecher:mutter #stimmung:nachdenklich
+They already told us in the tent. I know how that feels. When a whole hall is looking at you. #sprecher:mutter #stimmung:nachdenklich
 Almost. #sprecher:mutter #stimmung:laechelt #pause
 From the tent next to the ruin comes the trumpet. It only plays the slow part. #sprecher:erzaehler #schwenk:pd6Zelt
 -> END
@@ -192,6 +195,8 @@ From the tent next to the ruin comes the trumpet. It only plays the slow part. #
 === odile_bretter ===
 // Kapitel 37: Das Brett liegt im Geigenkasten; der Held sammelt Bretter mit dem Handkarren.
 ~ brettersammelnBegonnen = true
+// Spieltest Akt 3 (Bündel A): Das Bretter-Sammeln beginnt am Tag nach dem Turnier.
+The next morning the gym is empty except for the folding tables. #sprecher:erzaehler #uhr:morgen
 The woman with the white hair is called Miss Odile. She's a music teacher and has run the club for thirty years. #sprecher:erzaehler
 She lays your board in an empty violin case and closes the lid. #sprecher:erzaehler
 It's dry in there. Fetch it when you need it, not before. #sprecher:odile #stimmung:nachdenklich
@@ -236,7 +241,7 @@ She sends the violin case along with you. #sprecher:erzaehler
     -> odile_clubkampf_wahl
 }
 ~ odileClubkampfEingeleitet = true
-{musikhausOffen:The music house|The gym} is full. They've all come to see who it is that whispers into a backpack. #sprecher:erzaehler #musik:aus
+{musikhausOffen:The music house|The gym} is full. It's evening, and after work they've all come to see who it is that whispers into a backpack. #sprecher:erzaehler #musik:aus #uhr:abend
 You set the violin case on the arbiter's table, closed. Your cards lie next to it, face down. #sprecher:erzaehler
 Miss Odile sits down across from you, in a dress with little treble clefs. #sprecher:erzaehler
 A plan is not a sprint. I play slowly. #sprecher:odile #stimmung:laechelt
@@ -270,7 +275,7 @@ Then he's gone, and you're alone with sixty-four squares. #sprecher:erzaehler
     A plan. Your first. #sprecher:erzaehler
     It was ugly and slow, and it's yours. #sprecher:erzaehler
     Miss Odile looks at it. She nods, in time with something only she can hear. #sprecher:erzaehler #musik:held.vollstaendig
-    The kingside. Always my kingside. #sprecher:odile #stimmung:lacht
+    My king. Always my poor king. #sprecher:odile #stimmung:lacht
     My husband told me that for forty years. #sprecher:odile #stimmung:lacht
 - ausgangPortDelacroixClubkampf == "sieg":
     Miss Odile tips over her king and smiles. #sprecher:erzaehler
@@ -332,7 +337,7 @@ The train west leaves without a pin too. And the board here stays set up until y
 She stands up. She isn't tall. #sprecher:erzaehler
 But when she stands, the whole gym stands with her. #sprecher:erzaehler
 That was your game. Everyone here saw it. #sprecher:odile #stimmung:laechelt
-Nobody claps. But faces that wouldn't look at you a week ago are looking at you. #sprecher:erzaehler
+Nobody claps. But faces that wouldn't look at you after the tournament are looking at you. #sprecher:erzaehler
 Remy stands by the wall, the trumpet under his arm. He says nothing. #sprecher:erzaehler #schwenk:remy
 He nods. Once. #sprecher:erzaehler #pause
 {nadelPortDelacroix > 0:
@@ -361,13 +366,13 @@ Will you play a simul against the town's children? Every child puts a dollar in 
 // Schutzengel (Szene 69).
 ~ simultanGedankt = true
 Each child puts a dollar in the tin. At the third board Remy loses narrowly, drops his dollar in and stays seated. #sprecher:erzaehler #gehe:held>remy
-{batisteGetroffen:I've been watching you, all week. With the cart, at Batiste's.|I've been watching you, all week. With the cart.} #sprecher:remy #stimmung:still
+{batisteGetroffen:I've been watching you, all these days. With the cart, at Batiste's.|I've been watching you, all these days. With the cart.} #sprecher:remy #stimmung:still
 You talk to the board. I don't know why. #sprecher:remy #stimmung:nachdenklich
 But you play alone. #sprecher:remy #stimmung:nachdenklich
 I'm sorry. The glass people brought us screens when we needed blankets. #sprecher:remy #stimmung:nachdenklich
 * [“You weren't entirely wrong. I didn't find that move.”]
 - Remy looks at you for a long time. Then he takes the trumpet out of its case and plays the fast part. #sprecher:erzaehler #musik:odile.tanz
-The whole gym claps along. Mom dances with a man from the relief tent. #sprecher:erzaehler
+The whole gym claps along. Lou pulls a man from the relief tent into the middle to dance. #sprecher:erzaehler
 Miss Odile presses a card into your hand: a little angel with a shield. #sprecher:erzaehler #gehe:odile>held
 So you don't lose something important to you again. #sprecher:odile #stimmung:laechelt
 ~ gibKarte("schutzengel")

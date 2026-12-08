@@ -133,7 +133,7 @@ export async function streckeGespraech(seite: Page): Promise<object> {
     (d) => (d.figur || d.regel?.dialog) && d.regel?.art !== "uebergang",
   )) {
     if (gespraeche >= FIGUREN || Date.now() > ende) break;
-    const gang = await geheAn(lauf, wissen, ding.felder);
+    const gang = await geheAn(lauf, wissen, ding.felder, ding.name);
     versuche.push(`${ding.name}:${gang}`);
     console.log(`Gespräch ${ding.name}: ${gang}`);
     if ((await liesStand(seite)).position.karte !== KARTE) break;

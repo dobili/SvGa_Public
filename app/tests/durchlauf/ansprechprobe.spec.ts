@@ -24,7 +24,8 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { tippe, type Lauf } from "./eingabe";
 import { fordereHeraus, verlassePartie } from "./herausforderung";
-import { geheAn, geheDurch } from "./laufen";
+import { geheDurch } from "./durchgang";
+import { geheAn } from "./laufen";
 import { liesLage, liesStand } from "./lage";
 import { KARTE, PROBE_MS, schliesseDialog, STAND, starteProbe, zurueckAufKarte } from "./probe";
 import { kartenwissen, type Ding } from "./welt";
@@ -88,7 +89,7 @@ test("Ansprechprobe einer Karte", async () => {
     const gang = uebergang ? await geheDurch(lauf, wissen, ding.name) : null;
     const ergebnis =
       gang === null
-        ? await geheAn(lauf, wissen, ding.felder)
+        ? await geheAn(lauf, wissen, ding.felder, ding.name)
         : gang === "karte" || gang === "versetzt"
           ? "fenster"
           : gang;

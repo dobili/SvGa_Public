@@ -14,12 +14,14 @@ VAR abschiedGesehen = false
 {not bergladenGesehen:
     ~ bergladenGesehen = true
     Im Bergladen riecht es nach Hanf und Wachs. Seile hängen von der Decke, an der Wand Karten von jedem Gipfel. #sprecher:erzaehler
-    Auf der Theke steht eine Blechdose und ein Schild: „Bin in Wards Hütte. Bedient euch. Ehrlich bleiben.“ #sprecher:erzaehler
+    // Spieltest Akt 4 (Bündel B, 8.12.2026): Hinter der Theke steht die Aushilfe (Statist ladenhilfe);
+    // das Schild sagte „Bedient euch“, als wäre niemand da.
+    Auf der Theke steht ein Schild: „Bin in Wards Hütte. Die Aushilfe kassiert. Ehrlich bleiben.“ #sprecher:erzaehler
     {not abschiedGesehen:
-        Ein Laden, der den Leuten traut. In meiner Zeit hätte er keine Woche überlebt. #sprecher:ambrose #stimmung:lacht
+        Der Besitzer spielt lieber Schach, als zu verkaufen. Ein Mann nach meinem Herzen. #sprecher:ambrose #stimmung:lacht
     }
 - else:
-    Die Blechdose auf der Theke klimpert. „Ehrlich bleiben.“ #sprecher:erzaehler
+    Die Aushilfe hinter der Theke nickt dir zu. Auf dem Schild: „Ehrlich bleiben.“ #sprecher:erzaehler
 }
 ~ oeffneLaden("summitCity.bergladen")
 -> END

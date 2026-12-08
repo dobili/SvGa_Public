@@ -84,7 +84,8 @@ export function zeigeBegleiter(z: Fuehrungszugang, name: string, blick: Blick): 
   // Standkacheln (standlage.ts): Auf einem Steg zählt das Deck zwischen den Geländern als frei, und
   // der Begleiter steht dort auf dem Standpunkt wie der Held, nicht in der Kachelmitte (Geländer).
   const stand = z.weg ?? z.frei;
-  const feld = begleiterfeld(held, blick, (x, y) => stand(x, y) && !besetzt.has(`${x},${y}`));
+  const andere = (x: number, y: number) => besetzt.has(`${x},${y}`);
+  const feld = begleiterfeld(held, blick, (x, y) => stand(x, y) && !andere(x, y), andere);
   if (!feld) return false;
   const mitte = punktAuf(stand, feld, z.kachel);
   const richtung = begleiterblick(feld, held, blick);
@@ -111,10 +112,13 @@ export function zeigeBegleiter(z: Fuehrungszugang, name: string, blick: Blick): 
 /**
  * Blendet den Begleiter aus und nimmt ihn danach von der Karte (Dialogende). Ohne Begleiter:
  * nichts. Beispiel: Das Gespräch im Diner ist zu Ende → Ambrose verblasst in einer halben Sekunde.
+ * Mit `name` nur, wenn dieser Begleiter neben dem Helden steht (`#figur:ambrose:aus` mitten im
+ * Gespräch, useBuehne.ts: „Du stehst allein auf der Treppe“, Spieltest Akt 4, 8.12.2026).
  */
-export function verabschiedeBegleiter(szene: Phaser.Scene): void {
+export function verabschiedeBegleiter(szene: Phaser.Scene, name?: string): void {
   const alt = begleiter.get(szene);
   if (!alt) return;
+  if (name !== undefined && alt.sprite.name !== `begleiter:${name}`) return;
   begleiter.delete(szene);
   szene.tweens.killTweensOf(alt.sprite);
   szene.tweens.add({

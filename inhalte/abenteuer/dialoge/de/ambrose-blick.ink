@@ -654,7 +654,7 @@ Sie bauen noch Klaviere. Niemand spielt hier Schach, und alle sind glücklich. D
 {ambroseFehlt(): -> END}
 {versoehnungGesehen:
     Diesen Pfad sind wir schon einmal gegangen, und ich habe kaum ein Wort gesagt. #sprecher:ambrose #stimmung:still
-    Jetzt sehe ich erst, wie rot der Fels ist. Ich war mit Schweigen beschäftigt. #sprecher:ambrose #stimmung:laechelt
+    Jetzt sehe ich erst, wie rot der Fels ist. Damals habe ich nur geschmollt und gar nichts angesehen. #sprecher:ambrose #stimmung:laechelt
 - else:
     Roter Fels, so weit ich sehe. Als hätte jemand die Abendsonne in Stein gegossen. #sprecher:ambrose #stimmung:ueberrascht
 }

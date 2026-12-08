@@ -9,7 +9,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { hauptaktion } from "./laufen";
+import { aktionFuerZiel, hauptaktion } from "./laufen";
 
 /** Die deutschen Spieltexte. */
 const TEXTE = JSON.parse(
@@ -31,5 +31,24 @@ describe("hauptaktion", () => {
       expect(hauptaktion(TEXTE[schluessel] ?? ""), schluessel).toBe(false);
     }
     expect(hauptaktion(null)).toBe(false);
+  });
+});
+
+// Capital Arena, Akt 4 (Durchlauf P1, Szenen 256 bis 260): Held neben Turnierleiterin und Nova,
+// Blick auf Nova. Der Knopf war da, meinte aber Nova; ohne Prüfung des Ziels lief fünfmal ihr Satz.
+describe("aktionFuerZiel", () => {
+  const sprechen = TEXTE["oberwelt.aktion.sprechen"] ?? "";
+
+  it("nimmt den Knopf nur, wenn er das gesuchte Ding meint", () => {
+    const lage = { aktion: sprechen, aktionZiel: "nova" };
+    expect(aktionFuerZiel(lage, "turnierleiterin")).toBe(false);
+    expect(aktionFuerZiel(lage, "nova")).toBe(true);
+  });
+
+  it("nimmt ohne Namen oder ohne Angabe der App jede Hauptaktion, nie eine Nebenaktion", () => {
+    expect(aktionFuerZiel({ aktion: sprechen, aktionZiel: "nova" })).toBe(true);
+    expect(aktionFuerZiel({ aktion: sprechen, aktionZiel: null }, "turnierleiterin")).toBe(true);
+    const bank = { aktion: TEXTE["oberwelt.aktion.ausruhen"] ?? "", aktionZiel: null };
+    expect(aktionFuerZiel(bank, "turnierleiterin")).toBe(false);
   });
 });

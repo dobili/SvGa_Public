@@ -16,7 +16,7 @@
  */
 import { tippe, tippePunkt, type Lauf } from "./eingabe";
 import type { Knopf } from "./lage";
-import { geheDurch } from "./laufen";
+import { geheDurch } from "./durchgang";
 import { ausgaengeVon, kartenwissen, type Spieldaten } from "./welt";
 import type { Locator } from "@playwright/test";
 import type { Abenteuerstand } from "../../src/abenteuer/schnittstelle/spielstand";

@@ -1,0 +1,78 @@
+/**
+ * Tests für kartenjahreszeit.ts: Jahreszeit nach dem Stand der Geschichte, Karte im Winter ohne
+ * Blumen und Pfützen, Pfad des Hintergrunds, Wetter für Ink (P6 Akt 2, erster Schnee nach dem Kauf).
+ */
+import { describe, expect, it } from "vitest";
+import {
+  hintergrundpfad,
+  jahreszeitlich,
+  jahreszeitvorgabe,
+  mitJahreszeit,
+  wetterDer,
+  winterfremd,
+} from "./kartenjahreszeit";
+import { jahreszeitDer } from "./jahreszeitfarben";
+
+const RIVERTON = {
+  jahreszeit_zustaende: { "kaufGesehen und nadelDesertSprings < 1": "winter" as const },
+};
+
+describe("Jahreszeit nach dem Stand", () => {
+  it("Schnee vom Kauf des Werks bis zur Nadel in Desert Springs", () => {
+    expect(jahreszeitvorgabe(RIVERTON, { nadelIronwood: 1 })).toBeNull();
+    expect(jahreszeitvorgabe(RIVERTON, { kaufGesehen: true })).toBe("winter");
+    expect(jahreszeitvorgabe(RIVERTON, { kaufGesehen: true, nadelDesertSprings: 1 })).toBeNull();
+    expect(jahreszeitvorgabe(undefined, { kaufGesehen: true })).toBeNull();
+  });
+
+  it("setzt die Eigenschaft und nimmt Blumen und Pfützen fort, den Pilzkiosk nicht", () => {
+    const karte = {
+      properties: [{ name: "kennung", value: "riverton.aussen" }],
+      layers: [
+        {
+          objects: [
+            { name: "wc5Wildblumen", type: "moebel" },
+            { name: "rv9PfuetzeKlein", type: "moebel" },
+            { name: "pilzkiosk", type: "moebel" },
+            { name: "pfuetze", type: "ausloeser" },
+          ],
+        },
+      ],
+    };
+    const winter = mitJahreszeit(karte, "winter");
+    expect(jahreszeitDer(winter)).toBe("winter");
+    expect(winter.layers[0]?.objects.map((o) => o.name)).toEqual(["pilzkiosk", "pfuetze"]);
+    expect(mitJahreszeit(karte, null)).toBe(karte);
+    expect(winterfremd("rv9PfuetzeKlein", "winter_mild")).toBe(false);
+  });
+
+  it("Hintergrund mit Jahreszeit nur, wenn sie von der Szene abweicht", () => {
+    expect(hintergrundpfad("riverton.aussen", "tische-kaputt", "winter", null)).toBe(
+      "grafik/karten/riverton.aussen-tische-kaputt.winter.png",
+    );
+    expect(hintergrundpfad("riverton.aussen", null, "winter", "winter")).toBe(
+      "grafik/karten/riverton.aussen.png",
+    );
+    expect(hintergrundpfad("riverton.aussen", null, null, null)).toBe(
+      "grafik/karten/riverton.aussen.png",
+    );
+  });
+
+  it("jahreszeitlich: Karte und Hintergrund zusammen", () => {
+    const w = jahreszeitlich(
+      { properties: [] },
+      RIVERTON,
+      { kaufGesehen: true },
+      "riverton.aussen",
+      null,
+    );
+    expect(jahreszeitDer(w.karte)).toBe("winter");
+    expect(w.hintergrund).toBe("grafik/karten/riverton.aussen.winter.png");
+  });
+
+  it("Wetter für Ink: Schnee vor Regen", () => {
+    expect(wetterDer("winter", "regen")).toBe("schnee");
+    expect(wetterDer(null, "regen")).toBe("regen");
+    expect(wetterDer("winter_mild", null)).toBe("");
+  });
+});

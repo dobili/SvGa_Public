@@ -264,7 +264,7 @@ Brett nicht verlieren. #sprecher:mutter #stimmung:froh
 // vier Töne, abgebrochen (Klangplan `mama`). Porträt „erzählt“, dann „denkt nach“.
 ~ mamaFotoGesehen = true
 Du legst das Foto auf den Küchentisch. Dorthin, wo der Zettel gelegen hat. #sprecher:erzaehler #musik:aus #geraeusch:kuehlschrank
-Mama kommt von der Frühschicht. Mantel, Tasche, ob du gegessen hast. #sprecher:erzaehler
+Mama ist eben von der Frühschicht gekommen. Mantel noch an, Tasche über der Schulter, ob du gegessen hast. #sprecher:erzaehler #uhr:15
 Dann sieht sie es. #sprecher:erzaehler
 * [„Ich hab das gefunden.“]
 - Sie setzt sich. Nicht auf den Stuhl, an dem sie steht. #sprecher:erzaehler
@@ -465,7 +465,7 @@ Mama zahlt. Ihr geht zusammen nach Hause, die Hände in den Jackentaschen. #spre
 ~ verbotGesehen = true
 ~ setzeSzene("akt2.verbot")
 // Spieltest 2 (17.11.2026): Juno hat den Zettel in Riverton schon angekündigt (riverton-wohnwagen.turnier_nachricht), deshalb liegt er hier nur noch da.
-Der Zettel von Coach Delgado liegt auf dem Küchentisch, wie Juno gesagt hat. #sprecher:erzaehler #musik:aus #geraeusch:kuehlschrank
+Der Zettel von Coach Delgado liegt auf dem Küchentisch, wie Juno gesagt hat. #sprecher:erzaehler #musik:aus #geraeusch:kuehlschrank #uhr:abend
 Schief kopiert: „Freundschaftsturnier beim Stahlwerker-Club Ironwood. Vier Bretter. Wir fahren!!!“ #sprecher:erzaehler #bild:zettel_ironwood
 Unten ist eine Zeile frei für die Unterschrift. Du legst ihn neben Mamas Tasse. #sprecher:erzaehler #bild:aus
 Mama liest ihn im Stehen, den Mantel schon an, die Schlüssel in der Hand. Ihre Augen halten an. #sprecher:erzaehler
@@ -477,7 +477,7 @@ Nicht Ironwood. #sprecher:mutter #stimmung:verschlossen
 - Sie legt den Zettel hin, mit der Schrift nach unten. #sprecher:erzaehler
 Du fährst nach Riverton, du läufst durch Wälder, ich sage zu allem Ja. Dieses eine Mal sage ich Nein. #sprecher:mutter #stimmung:bitter
 Frag nicht. Bitte, nicht heute. #sprecher:mutter #stimmung:verschlossen
-Dann ist sie an der Tür, und die Tür ist zu. Der Wagen springt an und rollt die Einfahrt hinunter – Nachtschicht. #sprecher:erzaehler #klang:wagen
+Dann ist sie an der Tür, und die Tür ist zu. Der Wagen springt an und rollt die Einfahrt hinunter – Nachtschicht. #sprecher:erzaehler #klang:wagen #gehe:mutter>haustuer
 Deine Mutter hat Angst. Vor einer Stadt, das ist selten. #sprecher:ambrose #stimmung:nachdenklich #musik:mapleFalls.klavier
 Vor Menschen hat man Angst, vor Schulden, vor dem Zahnarzt. Aber vor einer Stadt. #sprecher:ambrose #stimmung:nachdenklich
 // Lektorat 27.11.2026: Mama sagt „Nicht Ironwood.“, nicht „nicht zum Turnier“. Die Unterscheidung
@@ -493,7 +493,7 @@ Zum ersten Mal seit Riverton interessiert ihn etwas mehr als die Tische. #sprech
 // vor der Tür. Jetzt klingelt sie, {held} geht hinaus, und das Gespräch mit dem Rad führt sie vor
 // dem Haus (maple-falls-aussen.juno_fahrrad).
 // Lektorat 1.12.2026: Das grüne Rad ist {held}s eigenes, wenn Mrs. Albescu es geschenkt hat (Nebenquest).
-Am Samstag klingelt draußen eine Fahrradklingel. Vor der Haustür wartet Juno{fahrradErhalten:, schon neben deinem grünen Rad| mit einem geliehenen grünen Rad}. #sprecher:erzaehler #klang:fahrradklingel #geraeusch:aus
+Am Samstag klingelt draußen eine Fahrradklingel. Vor der Haustür wartet Juno{fahrradErhalten:, schon neben deinem grünen Rad| mit einem geliehenen grünen Rad}. #sprecher:erzaehler #klang:fahrradklingel #geraeusch:aus #uhr:9+5
 ~ reise("mapleFalls.aussen", "start")
 -> END
 

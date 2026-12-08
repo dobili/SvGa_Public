@@ -1307,7 +1307,8 @@
           "tut": "sitzt"
         }
       ],
-      "questorte": ["portDelacroix.werkstatt"]
+      "questorte": ["portDelacroix.werkstatt"],
+      "fest_wenn": "nicht celesteNachPartieGesehen"
     },
     "clover": {
       "ort": "kuerbishof",

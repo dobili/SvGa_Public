@@ -25,6 +25,9 @@ AUSNAHMEN: dict[str, str] = {
     "die Feier setzt Mamas Finale voraus, das Ende von Akt 3 den Clubkampf von Ironwood (Hauptgeschichte).",
     "ironwood.clubkampf:4": "Wie Schritt 1: Big Joe bleibt bis zum Ende von Akt 3 und danach, solange "
     "die Feier offen ist.",
+    "ironwood.turnier:3": "Wie ironwood.clubkampf:1 (8.12.2026, Schritt 3 ist dieselbe Partie): Big Joe "
+    "verschwindet nur mit endeAkt3Gesehen und feierGesehen zusammen; die Feier setzt Mamas Finale "
+    "voraus, das Ende von Akt 3 den Clubkampf von Ironwood.",
     "ghostTown.fernpartie:3": "Victor bleibt in Ghost Town bis ankunftCapitalArenaGesehen; der Weg nach "
     "Capital Arena öffnet erst mit fernpartieGespielt (wenn des Übergangs wegCapital), und das setzt "
     "ghost-town-saloon.victor_nach_fernpartie nach der Partie (Schritt 4).",

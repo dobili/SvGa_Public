@@ -38,6 +38,8 @@ VAR victorSeiteGegeben = false
 VAR roboterGetroffen = false
 VAR tabletNachtGesehen = false
 VAR linGetroffen = false
+// Aus der Hülle (R42), hier nur gelesen: Am Tag nach dem Clubkampf spricht Victor die Nadel an.
+VAR nadelSiliconBay = 0
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
@@ -58,9 +60,10 @@ VAR versoehnungGesehen = false
 
 === victor_erstes_treffen ===
 ~ victorLobbyGetroffen = true
-{rivale} is sitting on the white sofa in the lobby, beneath a screen showing the face of {rivale}'s father. #sprecher:erzaehler
+// Spieltest Akt 3 (8.12.2026): Die Figur steht draußen am Brunnen (Szene silicon-bay-aussen), nicht in der Lobby.
+{rivale} is waiting outside by the fountain, phone in hand. On it, without sound, {rivale}'s father is giving a speech. #sprecher:erzaehler
 My father is giving three speeches today. I have to clap at every one. #sprecher:victor #stimmung:muede
-{linGetroffen:You've already been to see Dr. Lin? Good.|Go see Dr. Lin first.} She's the only one here who still has a wooden board. #sprecher:victor #stimmung:nachdenklich
+{nadelSiliconBay > 0:You've got Dr. Lin's pin. Good.|{linGetroffen:You've already been to see Dr. Lin? Good.|Go see Dr. Lin first.}} She's the only one here who still has a wooden board. #sprecher:victor #stimmung:nachdenklich
 -> END
 
 === victor_warten ===

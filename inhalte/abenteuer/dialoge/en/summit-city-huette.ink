@@ -162,7 +162,7 @@ Then we'll see. #sprecher:ward #stimmung:neutral
 === abend_fernpartie ===
 ~ fernpartieEndspielGesagt = true
 Enough for today. Again tomorrow, right after breakfast. #sprecher:ward #stimmung:neutral
-On the third evening, on the way down, the lights come on in the town. #sprecher:erzaehler
+On the third evening, on the way down, the lights come on in the town. #sprecher:erzaehler #uhr:abend
 * [“The correspondence game. That's an endgame too.”]
 - A rook against two knights. And pawns. #sprecher:ambrose #stimmung:nachdenklich
 I've stared at it for a hundred and sixty years. #sprecher:ambrose #stimmung:nachdenklich
@@ -201,8 +201,8 @@ What do you want? #sprecher:ward #stimmung:nachdenklich
 // Kapitel 52, vor der Partie: Mama kommt zum ersten Mal den Pfad herauf.
 === ward_laurie ===
 ~ wardLaurieGesagt = true
-{rivale} is sitting by the fire in one of Mr. Haraldsen's sweaters, much too big. The white jacket has been given back. #sprecher:erzaehler
-Next to {rivale} sits Mom. She has come up the path, for the first time. #sprecher:erzaehler
+{rivale} is warming up by the fire in one of Mr. Haraldsen's sweaters, much too big. The white jacket has been given back. #sprecher:erzaehler
+Mom has come up the path with you, for the first time. #sprecher:erzaehler
 She and Ward look at each other across the hut. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
 Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich
@@ -278,7 +278,7 @@ There you see how old one can get without being finished. #sprecher:ward #stimmu
 === ward_nadel ===
 She pins it on you. The eighth. #sprecher:erzaehler #klang:fanfare
 {rivale} claps, alone, three times, awkwardly. Then Mom, Kit and Mr. Haraldsen. #sprecher:erzaehler
-Juno stands in the doorway, panting. #sprecher:erzaehler
+Juno bounces up and down next to you, her diary already open. #sprecher:erzaehler
 Eight! Eight! #sprecher:juno #stimmung:froh
 I left a page free! #sprecher:juno #stimmung:froh
 // Nach dem Abschied (abschiedGesehen) antwortet Ambrose nicht mehr; die Szene endet bei Juno.
@@ -310,7 +310,7 @@ I'm still learning. Imagine that. #sprecher:ambrose #stimmung:lacht
 // noch eine Weiterleitung hierher ohne Verweis, ist am 16.11.2026 entfallen.)
 === ward_bleib ===
 ~ wardBleibGesehen = true
-Stay. Down in town it's the dragon festival tonight. #sprecher:ward #stimmung:neutral
+Stay. Down in town it's the dragon festival tonight. #sprecher:ward #stimmung:neutral #uhr:abend
 Half the town is playing with a piece that doesn't exist. #sprecher:ward #stimmung:neutral
 Big Joe called me. Said a kid was coming who counts before capturing and sacrifices anyway. #sprecher:ward #stimmung:neutral
 Said the kid was Laurie's. #sprecher:ward #stimmung:neutral
@@ -384,12 +384,25 @@ Ward doesn't know where it came from. #sprecher:erzaehler
 
 // ---------------------------------------------------------------- Victor verliert (Szene 87)
 
+// Spieltest Akt 4 (Bündel B, 8.12.2026): Mit der Seite aus Hales Buch kommt {rivale} mit zur Hütte
+// und bleibt am Kamin (ward_laurie, ward_nadel; orte.json summitCity.victorHuette); vorher kommt
+// {rv_er} nur zur eigenen Partie herein (victor_krise).
+=== victor_huette ===
+{not victorKriseGesehen: -> victor_krise}
+{
+- nadelSummitCity > 0:
+    Eight pins. I counted. #sprecher:victor #stimmung:froh
+- else:
+    I'm just watching. Ward says whoever watches is quiet. #sprecher:victor #stimmung:laechelt
+}
+-> END
+
 === victor_krise ===
 // Kapitel 50: Victor spielt mit dem Gerät in der Tasche; das Summen ersetzt sein Thema (Musik geraet).
 ~ victorKriseGesehen = true
 // Anwesenheit (28.11.2026): {rivale} kommt zur Partie herein (summitCity.victorHuette) und rennt am
 // Ende hinaus.
-On the fifth day it's {rivale}'s turn. The man in the gray suit waits outside. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>9,7
+On the fifth day it's {rivale}'s turn. The man in the gray suit waits outside. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>9,7 #uhr:tag+1
 Ward won't let him into the hut. #sprecher:erzaehler
 In here there are players and a fire. You are neither. #sprecher:ward #stimmung:bitter
 You sit at the club table. {rivale} puts nothing on the table. #sprecher:erzaehler
@@ -531,7 +544,7 @@ She'll know anyway. #sprecher:haraldsen #stimmung:lacht
 === ward_studie ===
 ~ wardStudieGesehen = true
 ~ studieDabei = false
-After dinner you lay the slip of paper next to Ward's teapot. #sprecher:erzaehler
+After dinner you lay the slip of paper next to Ward's teapot. #sprecher:erzaehler #uhr:abend
 She unfolds it and reads. Her face goes completely smooth. #sprecher:erzaehler
 Haraldsen. He's been carrying this around since I moved up here. #sprecher:ward #stimmung:laechelt
 And now he sends a child. #sprecher:ward #stimmung:laechelt

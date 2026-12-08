@@ -184,7 +184,7 @@ This is three thousand. And not a single one is smoking. #sprecher:ambrose #stim
 // Abspann und Reise kommen aber erst am Ende des Gesprächs. Wer mitten im Abschied die App schloss,
 // fand danach nur noch „Auf der Treppe … still geworden“, ohne Abspann und Epilog (schwacher
 // Spieler im Spieler-Durchlauf, 19.11.2026). So beginnt der Abschied nach dem Neuladen von vorn.
-The evening is long and golden. Kids from eight towns are running around between the flagpoles. #sprecher:erzaehler #musik:abschied.treppe
+The evening is long and golden. Kids from eight towns are running around between the flagpoles. #sprecher:erzaehler #musik:abschied.treppe #uhr:abend #licht:abend
 You sit down on the steps, right at the top. #sprecher:erzaehler
 You lay the old board on the step and set out the pieces from Juno's travel board on it. The final position of the correspondence game, just as it stood in the saloon. #sprecher:erzaehler
 He sits beside you, hands on his knees. You can see the flags through him. #sprecher:erzaehler
@@ -242,10 +242,10 @@ No. Not later, not this one time. #sprecher:ambrose #stimmung:lacht #musik:ambro
 
 === abschied_ende ===
 ~ abschiedGesehen = true
-The light changes, the way it does when a cloud moves on. You are standing alone on the steps. #sprecher:erzaehler #pause:3
+The light changes, the way it does when a cloud moves on. You are standing alone on the steps. #sprecher:erzaehler #pause:3 #figur:ambrose:aus
 On the step lies a board of old wood, the final position on it. Letters burned into the edge. #sprecher:erzaehler
 The wood is warm from the sun. #sprecher:erzaehler
-Someone sits down next to you. Juno, with two journals on her lap. #sprecher:erzaehler
+Someone sits down next to you. Juno, with two journals on her lap. #sprecher:erzaehler #gehe:junoAbschied>held
 The top one is open, at the page with the glitter border. #sprecher:erzaehler
 She holds out the pen. You think for a long time. #sprecher:erzaehler
 Then you write, in your own handwriting: He has arrived. #sprecher:erzaehler #pause:2

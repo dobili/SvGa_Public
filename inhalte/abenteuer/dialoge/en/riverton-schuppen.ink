@@ -5,6 +5,8 @@
 
 VAR held = "Du"
 VAR fahrradErhalten = false
+// Wetter draußen (oberwelt/kartenjahreszeit.ts): „schnee“ nach dem Kauf des Werks, sonst „regen“.
+VAR wetter = ""
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
@@ -30,7 +32,7 @@ Take it. #sprecher:albescu #stimmung:laechelt
     You see. It's meant to ride, not to stand. #sprecher:albescu #stimmung:froh
 - Ride it far. And if the chain jumps, you come here and I'll show you how to fix it. #sprecher:albescu #stimmung:laechelt
 I don't need knees for that. #sprecher:albescu #stimmung:lacht
-You wheel it out into the rain. The bell still works. #sprecher:erzaehler #klang:fahrradklingel
+You wheel it out {wetter == "schnee":into the snow|into the rain}. The bell still works. #sprecher:erzaehler #klang:fahrradklingel
 {not abschiedGesehen:
     A carriage with a bell and a butterfly. In my day that would have needed a coachman. #sprecher:ambrose #stimmung:lacht
     And a second horse for the coachman. #sprecher:ambrose #stimmung:lacht

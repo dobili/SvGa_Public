@@ -95,6 +95,20 @@ export function hatSpieltext(schluessel: string): boolean {
 }
 
 /**
+ * Name einer Figur nach „gegen“: Die Anrede (erstes Wort) bekommt die Form aus den Spieltexten
+ * (`grammatik.gegen.<Anrede>`), sonst bleibt der Name, wie er ist.
+ * Warum: Spieltest Akt 3 (120–123): „Gewonnen gegen Herr Hartmann“ statt „Herrn“. Die Form steht in
+ * den Texten, damit jede Sprache ihre eigene hat (Englisch „Mr.“ braucht keine).
+ * Beispiel: „Herr Hartmann“ → „Herrn Hartmann“; „Mrs. Calloway“ und „Buck“ bleiben.
+ */
+export function nameNachGegen(name: string): string {
+  const [anrede = "", ...rest] = name.split(" ");
+  const schluessel = `grammatik.gegen.${anrede}`;
+  if (rest.length === 0 || !hatSpieltext(schluessel)) return name;
+  return [tSpiel(schluessel), ...rest].join(" ");
+}
+
+/**
  * Die Meldung zu einem Fehler für den Spieler: ein `Spielfehler` über seinen Schlüssel, alles
  * andere (Programmfehler) mit seiner technischen Meldung im übersetzten Rahmen der Oberwelt.
  * Beispiel: Spielfehler("fehler.paket.datei", { pfad: "karten/x.json", status: 404 }) →

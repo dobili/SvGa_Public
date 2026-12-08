@@ -2,7 +2,7 @@
   "karte": "summitCity.ferienhuetteB",
   "datei": "karten/summit-city-ferienhuette-b.json",
   "art": "innen",
-  "beschreibung": "Die linke der beiden Ferienhütten am Südweg von Summit City, gemietet von IM Becker (Bot-Welle 6): eine Einzimmerhütte mit Holzwänden und Dielen. Zwei Fenster in der Nordwand wie außen, dazwischen die Kommode mit einer Tischlampe, rechts der Kanonenofen und die Stehlampe. Links das Bett, in der Mitte der runde Tisch mit einem kleinen Brett und einem Stuhl, an dem Becker steht und über der Stellung brütet, vorn links der Koffer. Die Tür liegt wie außen in der Mitte der Südwand.",
+  "beschreibung": "Die linke der beiden Ferienhütten am Südweg von Summit City, gemietet von Becker (Bot-Welle 6): eine Einzimmerhütte mit Holzwänden und Dielen. Zwei Fenster in der Nordwand wie außen, dazwischen die Kommode mit einer Tischlampe, rechts der Kanonenofen und die Stehlampe. Links das Bett, in der Mitte der runde Tisch mit einem kleinen Brett und einem Stuhl, an dem Becker steht und über der Stellung brütet, vorn links der Koffer. Die Tür liegt wie außen in der Mitte der Südwand.",
   "wand": "holz",
   "boden": "dielen",
   "zustand": ["gebraucht", "neu", "alt"],

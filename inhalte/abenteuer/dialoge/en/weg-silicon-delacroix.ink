@@ -24,6 +24,8 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 
 VAR ankunftPortDelacroixGesehen = false
+// Eingang der Fähre (Spieltest Akt 3, Bündel C): Mama begrüßt dich einmal an Bord.
+VAR anBordGesehen = false
 VAR bugGesehen = false
 VAR tiefpunktGesehen = false
 VAR ausgangWegSiliconDelacroixSchiffskoch = ""
@@ -58,6 +60,14 @@ VAR versoehnungGesehen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+// Spieltest Akt 3 (Bündel C): Mama ist vor dir an Bord gegangen; ohne diesen Eingang stand sie
+// plötzlich neben dir, ohne dass jemand sie erwähnt. Eingang der Karte, wenn noch nicht gesehen.
+=== an_bord ===
+~ anBordGesehen = true
+The ferry casts off. Mama stands at the railing and waves you over. #sprecher:erzaehler
+Two days on the water. I haven't had a holiday in years, and now I'm sailing to work. #sprecher:mutter #stimmung:laechelt
+-> END
+
 === schiffskoch ===
 {not amplatz: -> schiffskoch_unterwegs}
 {
@@ -74,12 +84,13 @@ VAR amplatz = true
 In the galley a man in a chef's hat is stirring a pot. A board sits on the counter between the onions. #sprecher:erzaehler
 Ruiz, ship's cook. Two days to Port Delacroix, and nobody on board will play with me. #sprecher:schiffskoch #stimmung:laechelt
 // Lektorat 20.11.2026: Nach der Ankunft bleibt Mama im Notzelt; auf späteren Fahrten ist sie nicht an Bord.
-{not ankunftPortDelacroixGesehen: Mama leans in the doorway. #sprecher:erzaehler}
-{not ankunftPortDelacroixGesehen: Go ahead and play. I'll get us some coffee. #sprecher:mutter #stimmung:laechelt}
+// Spieltest Akt 3 (Fund 158): Mama setzt sich dazu und bleibt sichtbar, statt zum Kaffee zu gehen.
+{not ankunftPortDelacroixGesehen: Mama sits down with you. #sprecher:erzaehler}
+{not ankunftPortDelacroixGesehen: Go ahead and play. I'll watch. #sprecher:mutter #stimmung:laechelt}
 -> ruiz_angebot
 
 === ruiz_angebot ===
-Ten minutes plus five seconds a move, while the soup simmers. An endgame: you have Black, and you hold it. #sprecher:schiffskoch #stimmung:laechelt
+Ten minutes each and five more seconds after every move, while the soup simmers. An endgame: you have Black, and you hold it. #sprecher:schiffskoch #stimmung:laechelt
 + [“Deal.”]
     ~ beginnePartie("wegSiliconDelacroix.schiffskoch")
     -> END
@@ -197,9 +208,10 @@ Whoever solves it gets to blow the horn once. #sprecher:kapitaen #stimmung:lacht
 The captain takes the three slips from the frame, folds them and puts them in his breast pocket. “Thirty years.” #sprecher:erzaehler
 He points to the cord above the helm. #sprecher:erzaehler
 Pull. Hard. #sprecher:kapitaen #stimmung:laechelt
-A deep note rolls across the water. On the levee people turn around and wave. #sprecher:erzaehler
+A deep note rolls across the water. On a fishing boat far off, someone waves back. #sprecher:erzaehler
 ~ gibFund("kapitaensmuetze")
-The cap is yours now. I've got two more, and none fits me as well as this one. #sprecher:kapitaen #stimmung:laechelt
+He pulls a second blue cap from his jacket pocket and puts it on your head. #sprecher:erzaehler
+That one's yours now. Mine stays where it is. #sprecher:kapitaen #stimmung:laechelt
 -> END
 
 === kapitaen_danach ===
@@ -251,9 +263,10 @@ Move fourteen. #sprecher:ambrose #stimmung:nachdenklich
 * [“What happened there?”]
 - The bishop. There was a better one. #sprecher:ambrose #stimmung:nachdenklich
 * [“Which one?”]
-- The one she would have played. #sprecher:ambrose #stimmung:fern
-He says “she”. As if about a person. #sprecher:erzaehler #pause
-Up ahead, the coast emerges from the haze as a brown line. #sprecher:erzaehler
+- The one the machine would have played. #sprecher:ambrose #stimmung:fern
+He talks about ZERO as if it sat at the board with you. #sprecher:erzaehler #pause
+// Spieltest Akt 3 (Bündel A): Die Fahrt dauert zwei Tage (Ruiz); die Uhr springt auf den dritten Morgen.
+On the third morning, the coast emerges up ahead from the haze as a brown line. #sprecher:erzaehler #uhr:morgen+2
 -> END
 
 === pumpenhaus ===

@@ -122,7 +122,8 @@ Was ist da drin? #sprecher:remy #stimmung:bitter
     -> vorwurf_brett
 
 === vorwurf_brett ===
-Die ganze Halle sieht dich an. Am Rand steht Mama im Kittel aus dem Notzelt, eine Hand vor dem Mund. #sprecher:erzaehler
+// Spieltest Akt 3 (Bündel C): Mama ist im Notzelt (Anwesenheit 28.11.2026), nicht am Rand der Halle.
+Die ganze Halle sieht dich an. Niemand sagt etwas. #sprecher:erzaehler
 Du ziehst das Brett heraus. Altes Holz, dunkle Ecken. #sprecher:erzaehler
 * [„Es ist nur ein Brett.“]
 - Dann rede ich auch mit meinem. #sprecher:remy #stimmung:bitter
@@ -158,9 +159,11 @@ Du gehst hinaus in den Regen. #sprecher:erzaehler
 
 === vorwurf_stufen ===
 ~ vorwurfStufenGesehen = true
-Draußen auf den Stufen setzt Mama sich neben dich. Sie fragt nichts. #sprecher:erzaehler #gehe:mamaStufen>held
+// Spieltest Akt 3 (Bündel A und C): Das Turnier dauert bis zum Abend („Wir sehen uns heute Abend“);
+// Mama kommt aus dem Notzelt und weiß es von den anderen, denn sie war nicht in der Halle.
+Es ist Abend geworden. Mama kommt im Kittel aus dem Notzelt herüber und setzt sich neben dich auf die Stufen. Sie fragt nichts. #sprecher:erzaehler #gehe:mamaStufen>held #uhr:abend
 Sie riecht nach Desinfektionsmittel und Meer. #sprecher:erzaehler
-Ich weiß, wie sich das anfühlt. Wenn eine ganze Halle dich ansieht. #sprecher:mutter #stimmung:nachdenklich
+Im Zelt haben sie es schon erzählt. Ich weiß, wie sich das anfühlt. Wenn eine ganze Halle dich ansieht. #sprecher:mutter #stimmung:nachdenklich
 Fast. #sprecher:mutter #stimmung:laechelt #pause
 Aus dem Zelt neben der Ruine kommt die Trompete. Sie spielt nur das Langsame. #sprecher:erzaehler #schwenk:pd6Zelt
 -> END
@@ -192,6 +195,8 @@ Aus dem Zelt neben der Ruine kommt die Trompete. Sie spielt nur das Langsame. #s
 === odile_bretter ===
 // Kapitel 37: Das Brett liegt im Geigenkasten; der Held sammelt Bretter mit dem Handkarren.
 ~ brettersammelnBegonnen = true
+// Spieltest Akt 3 (Bündel A): Das Bretter-Sammeln beginnt am Tag nach dem Turnier.
+Am nächsten Morgen ist die Halle leer bis auf die Klapptische. #sprecher:erzaehler #uhr:morgen
 Die Frau mit dem weißen Haar heißt Miss Odile. Sie ist Musiklehrerin und leitet den Club seit dreißig Jahren. #sprecher:erzaehler
 Sie legt dein Brett in einen leeren Geigenkasten und schließt den Deckel. #sprecher:erzaehler
 Da liegt es trocken. Hol es, wenn du es brauchst, nicht vorher. #sprecher:odile #stimmung:nachdenklich
@@ -236,7 +241,7 @@ Den Geigenkasten gibt sie dir mit. #sprecher:erzaehler
     -> odile_clubkampf_wahl
 }
 ~ odileClubkampfEingeleitet = true
-{musikhausOffen:Das Musikhaus|Die Turnhalle} ist voll. Sie sind alle gekommen, um zu sehen, wer da in einen Rucksack flüstert. #sprecher:erzaehler #musik:aus
+{musikhausOffen:Das Musikhaus|Die Turnhalle} ist voll, es ist Abend, und nach der Arbeit sind sie alle gekommen, um zu sehen, wer da in einen Rucksack flüstert. #sprecher:erzaehler #musik:aus #uhr:abend
 Du stellst den Geigenkasten auf den Schiedsrichtertisch, geschlossen. Deine Karten liegen daneben, mit dem Bild nach unten. #sprecher:erzaehler
 Miss Odile setzt sich dir gegenüber, in einem Kleid mit kleinen Notenschlüsseln. #sprecher:erzaehler
 Ein Plan ist kein Sprint. Ich spiele langsam. #sprecher:odile #stimmung:laechelt
@@ -270,7 +275,7 @@ Dann ist er fort, und du bist allein mit vierundsechzig Feldern. #sprecher:erzae
     Ein Plan. Dein erster. #sprecher:erzaehler
     Er war hässlich und langsam, und er gehört dir. #sprecher:erzaehler
     Miss Odile sieht es an. Sie nickt, im Takt von etwas, das nur sie hört. #sprecher:erzaehler #musik:held.vollstaendig
-    Der Königsflügel. Immer mein Königsflügel. #sprecher:odile #stimmung:lacht
+    Mein König. Immer mein armer König. #sprecher:odile #stimmung:lacht
     Mein Mann hat mir das vierzig Jahre lang gesagt. #sprecher:odile #stimmung:lacht
 - ausgangPortDelacroixClubkampf == "sieg":
     Miss Odile legt ihren König um und lächelt. #sprecher:erzaehler
@@ -332,7 +337,7 @@ Der Zug nach Westen fährt auch ohne Nadel. Und das Brett hier bleibt aufgebaut,
 Sie steht auf. Sie ist nicht groß. #sprecher:erzaehler
 Aber als sie steht, steht die ganze Halle mit ihr. #sprecher:erzaehler
 Das war deine Partie. Jeder hier hat es gesehen. #sprecher:odile #stimmung:laechelt
-Niemand klatscht. Aber Gesichter, die dich vor einer Woche nicht angesehen haben, sehen dich an. #sprecher:erzaehler
+Niemand klatscht. Aber Gesichter, die dich nach dem Turnier nicht angesehen haben, sehen dich an. #sprecher:erzaehler
 Remy steht an der Wand, die Trompete unter dem Arm. Er sagt nichts. #sprecher:erzaehler #schwenk:remy
 Er nickt. Einmal. #sprecher:erzaehler #pause
 {nadelPortDelacroix > 0:
@@ -361,13 +366,13 @@ Spielst du ein Simultan gegen die Kinder der Stadt? Jedes Kind gibt einen Dollar
 // Schutzengel (Szene 69).
 ~ simultanGedankt = true
 Jedes Kind legt einen Dollar in die Blechdose. Am dritten Brett verliert Remy knapp, legt seinen Dollar hinein und bleibt sitzen. #sprecher:erzaehler #gehe:held>remy
-{batisteGetroffen:Ich hab dich beobachtet, die ganze Woche. Mit dem Karren, bei Batiste.|Ich hab dich beobachtet, die ganze Woche. Mit dem Karren.} #sprecher:remy #stimmung:still
+{batisteGetroffen:Ich hab dich beobachtet, die ganzen Tage. Mit dem Karren, bei Batiste.|Ich hab dich beobachtet, die ganzen Tage. Mit dem Karren.} #sprecher:remy #stimmung:still
 Du redest mit dem Brett. Ich weiß nicht, warum. #sprecher:remy #stimmung:nachdenklich
 Aber du spielst allein. #sprecher:remy #stimmung:nachdenklich
 Tut mir leid. Die mit dem Glas haben uns Bildschirme gebracht, als wir Decken gebraucht haben. #sprecher:remy #stimmung:nachdenklich
 * [„Du hattest nicht ganz unrecht. Den Zug fand ich nicht.“]
 - Remy sieht dich lange an. Dann nimmt er die Trompete aus dem Kasten und spielt das Schnelle. #sprecher:erzaehler #musik:odile.tanz
-Die ganze Halle klatscht im Takt. Mama tanzt mit einem Mann aus dem Notzelt. #sprecher:erzaehler
+Die ganze Halle klatscht im Takt. Lou zieht einen Mann aus dem Notzelt zum Tanzen auf die Mitte. #sprecher:erzaehler
 Miss Odile drückt dir eine Karte in die Hand: ein kleiner Engel mit einem Schild. #sprecher:erzaehler #gehe:odile>held
 Damit du nicht wieder etwas verlierst, was dir wichtig ist. #sprecher:odile #stimmung:laechelt
 ~ gibKarte("schutzengel")

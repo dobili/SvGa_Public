@@ -143,8 +143,11 @@ export function istVerdeckt(anteile: Deckanteile, vorher: boolean): boolean {
 /**
  * Nächste Deckkraft auf dem Weg zum Ziel, weich in BLENDE_MS über die ganze Strecke von 1 bis
  * DURCHSICHT. Beispiel: (1, 0,45, 125 ms) → 0,725.
+ * Sonderfall: Ist Deckkraft oder Zeitschritt keine endliche Zahl, gilt sofort das Ziel. Sonst würde
+ * NaN die Deckkraft für immer verderben, das Bild bliebe unsichtbar (Befund des Autors 8.12.2026).
  */
 export function deckkraftSchritt(aktuell: number, ziel: number, deltaMs: number): number {
+  if (!Number.isFinite(aktuell) || !Number.isFinite(deltaMs)) return ziel;
   const schritt = ((1 - DURCHSICHT) * deltaMs) / BLENDE_MS;
   if (Math.abs(ziel - aktuell) <= schritt) return ziel;
   return aktuell + Math.sign(ziel - aktuell) * schritt;

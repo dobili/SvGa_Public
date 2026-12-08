@@ -14,6 +14,8 @@
 // schweigt (er sieht seit Kapitel 32 auf das Tablet). Klang: nur Lüfter und Novas Stimme.
 
 VAR held = "Du"
+// Aus silicon-bay-aussen.ink, hier nur gelesen: Juno ist noch da (Begleiterin), bis sie heimfährt.
+VAR junoHeimGesehen = false
 VAR ohrstoepselGefunden = false
 VAR ohrempfaengerGefunden = false
 VAR novaVersprechen = false
@@ -25,7 +27,7 @@ VAR angesehenHintertuer = false
     -> END
 }
 Kalt wie in einem Kühlschrank. Schränke aus Metall in langen Reihen, tausend grüne Lichter, ohne Takt. #sprecher:erzaehler
-Hier also wohnt es. #sprecher:erzaehler
+Hier also wohnt ZERO. #sprecher:erzaehler
 In der dritten Schublade eines Rollschranks liegt eine weiße Schachtel. Darin, je in einer Mulde: Ohrstöpsel. #sprecher:erzaehler
 Fünf Mulden sind leer. #sprecher:erzaehler
 {ohrstoepselGefunden:
@@ -57,7 +59,7 @@ Nova zieht die Ärmel über die Hände. #sprecher:erzaehler
 Ich war gut, weißt du. Vorher. #sprecher:nova #stimmung:bitter
 Ich war richtig gut. #sprecher:nova #stimmung:bitter
 Ich weiß nicht mehr, wie gut. Ich weiß nicht mehr, welche von den Zügen meine sind. #sprecher:nova #stimmung:ernst #pause:2
-Du denkst an ein Mädchen auf einem Foto, das die Hände in den Ärmeln hat. #sprecher:erzaehler
+Du denkst an Mamas altes Foto: ein Mädchen über einem Brett, die Hände in den Ärmeln. #sprecher:erzaehler
 * [Nova ansehen]
 - Wenn das rauskommt, bin ich die Schuldige. Nicht die. #sprecher:nova #stimmung:bitter
 Die haben Anwälte. Ich hab ein Gesicht. #sprecher:nova #stimmung:bitter
@@ -68,6 +70,8 @@ Aber nicht mit einer Schachtel aus einer Schublade. #sprecher:nova #stimmung:nac
 {ohrstoepselGefunden:Du legst die Schachtel zurück. Den Stöpsel von der Glasbrücke behältst du.|Du legst die Schachtel zurück. Einen Stöpsel behältst du.} #sprecher:erzaehler #pause:2
 Nova sieht es. Sie sagt nichts dazu. #sprecher:erzaehler
 Ob das richtig war, weißt du nicht sicher. #sprecher:erzaehler
+// Spieltest Akt 3 (8.12.2026, Bündel D): Juno stand beim Geständnis daneben und sagte nichts.
+{not junoHeimGesehen: Juno hat die ganze Zeit kein Wort gesagt. Im Gang drückt sie dir kurz die Hand. Sie schreibt nichts davon auf. #sprecher:erzaehler}
 -> END
 
 // Verschlossene Tür neben dem Klimagerät (R065, 17.11.2026): Hinweis auf weitere Räume der Akademie.

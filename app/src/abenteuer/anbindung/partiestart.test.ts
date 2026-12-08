@@ -20,6 +20,14 @@ const AMBROSE: Gegnerprofil = {
   steckbrief: [],
 };
 
+/** Feste Eröffnungen mit eigener Liste für Schwarz (wie Clara in gegner.json). */
+const FEST_MIT_SCHWARZ = {
+  art: "fest",
+  eroeffnungen: ["praxis:Weiß A", "praxis:Weiß B"],
+  alsSchwarz: ["praxis:Schwarz A"],
+  abweichung: 0,
+} as const;
+
 const AUFTRAG: Partieauftrag = {
   kennung: "mapleFalls.ersteLektion#1",
   begegnung: "mapleFalls.ersteLektion",
@@ -98,6 +106,32 @@ describe("eroeffnungAus und farbeAus", () => {
     expect(
       eroeffnungAus({ ...AMBROSE, eroeffnung: { art: "praxis" } }, GRUNDSTELLUNG, () => 0),
     ).toBe("praxis");
+  });
+
+  it("nimmt mit Schwarz die Eröffnungen „alsSchwarz“, sonst die Liste für Weiß", () => {
+    // Spieltest Akt 1 (Bündel 9): Clara kündigt die frühe Dame an, auch wenn sie Schwarz hat.
+    const clara: Gegnerprofil = {
+      ...AMBROSE,
+      eroeffnung: { ...FEST_MIT_SCHWARZ },
+    };
+    expect(eroeffnungAus(clara, GRUNDSTELLUNG, () => 0, "black")).toBe("praxis:Schwarz A");
+    expect(eroeffnungAus(clara, GRUNDSTELLUNG, () => 0, "white")).toBe("praxis:Weiß A");
+  });
+
+  it("gibt einem Bot der App seine feste Eröffnung aus dem Profil", () => {
+    const profil: Gegnerprofil = {
+      ...AMBROSE,
+      staerke: { art: "bot", bot: "clara" },
+      eroeffnung: { ...FEST_MIT_SCHWARZ },
+    };
+    const e = partieeinstellungAus({ ...AUFTRAG, profil }, false, () => 0);
+    expect(e.bot).toBe("clara");
+    expect(e.eroeffnung).toBe("praxis:Schwarz A");
+    expect(e.eroeffnungSystem).toBeUndefined();
+    const system = { ...profil, eroeffnung: { ...FEST_MIT_SCHWARZ, system: true } };
+    expect(
+      partieeinstellungAus({ ...AUFTRAG, profil: system }, false, () => 0).eroeffnungSystem,
+    ).toBe(true);
   });
 
   it("würfelt die Farbe nur bei „zufall“", () => {

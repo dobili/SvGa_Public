@@ -103,8 +103,16 @@ She beat me in nineteen moves. I don't want to run into her on the very first da
 
 === sol_erstes_treffen ===
 ~ solGetroffen = true
-On the summit rock sits a woman with a climbing rope over her shoulder. In front of her, a board and a clock. #sprecher:erzaehler
-Sol. Mountain guide. #sprecher:sol #stimmung:laechelt
+// Spieltest Akt 4 (Bündel B, 8.12.2026): Wer Sol schon am Drachentisch kennt, bekommt keine
+// zweite Vorstellung.
+{
+- drachenschuppeGefunden:
+    Sol sits on the summit rock, her climbing rope over her shoulder. In front of her, a board and a clock. #sprecher:erzaehler
+    You again! The dragon has the day off. #sprecher:sol #stimmung:lacht
+- else:
+    On the summit rock sits a woman with a climbing rope over her shoulder. In front of her, a board and a clock. #sprecher:erzaehler
+    Sol. Mountain guide. #sprecher:sol #stimmung:laechelt
+}
 Anyone who makes it up here plays a game against me. #sprecher:sol #stimmung:laechelt
 With a clock. The weather turns faster than you think. #sprecher:sol #stimmung:nachdenklich
 -> sol_angebot
@@ -228,12 +236,20 @@ The girl points at the lanterns. On festival night the whole town plays, she say
 -> drachenfest_angebot
 
 === drachenfest_angebot ===
+// Nach der ersten Partie nur Sols Einladung, nicht noch einmal die Einführung (Spieltest Akt 4).
+{ausgangSummitCityDrachenfest != "":
+    Sol waves you back to her table. The dragon is already lying next to the board. #sprecher:erzaehler #gehe:held>solFest
+    -> drachenfest_wahl
+}
 You watch at one table. A mountain guide traps the dragon with two pawns, and the kids cheer. #sprecher:erzaehler
 At the next table sits Sol, waving you over. There's a free seat, and the dragon is already lying next to the board. #sprecher:erzaehler #gehe:held>solFest
 The dragon comes onto the board when a piece moves off the back rank for the first time. Then it stands on that piece's square. #sprecher:sol #stimmung:laechelt
 {not abschiedGesehen:
     He trapped it with two pawns. Remember that. #sprecher:ambrose #stimmung:laechelt
 }
+-> drachenfest_wahl
+
+=== drachenfest_wahl ===
 + [Sit down and play]
     ~ beginnePartie("summitCity.drachenfest")
     -> END

@@ -141,7 +141,7 @@ The travel board is still lying between you, the pieces in the starting position
 {victorGelacht:{rivale} laughed, right in the middle of the game. For the first time.|Who won doesn't matter. {rivale} looks lighter than before.} #sprecher:erzaehler #musik:victor.warm
 A Hale who smiles. I waited too long to see that. #sprecher:ambrose #stimmung:still
 * [Watch {rivale}]
-- The sun slips below the clouds, and everything turns red. #sprecher:erzaehler
+- The sun slips below the clouds, and everything turns red. #sprecher:erzaehler #uhr:abend
 {rivale} reaches into the jacket's inside pocket. A book, small and old, bound in linen. #sprecher:erzaehler
 This belonged to my grandfather. He gave it to me when I was seven. #sprecher:victor #stimmung:nachdenklich
 My father doesn't know I have it. #sprecher:victor #stimmung:nachdenklich

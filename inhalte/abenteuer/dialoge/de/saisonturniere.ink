@@ -6,8 +6,10 @@
 // bekannte Gegner), zwei Punkte gewinnen. Der Sieg bringt einmal je Saison und Jahr eine Karte:
 // im Winter Kühler Kopf, im Sommer Auszeit.
 //
-// Die Figur steht nur in der Saison auf der Karte (orte.json `wenn: saison == "winter"`), also nur,
-// wo {held} schon hinkommt. Die Zeilen nennen keine Tageszeit und keine Möbel (Ortstreue).
+// Die Figur steht nur in der Saison und nach dem Abschied auf der Karte (orte.json `wenn: saison ==
+// "winter" und abschiedGesehen`): Die Saison kommt vom Kalender des Geräts, die Geschichte hat ihr
+// eigenes Datum (Spieltest Akt 4, 8.12.2026: Schneeturnier, zwei Tage später „20. Juli“).
+// Die Zeilen nennen keine Tageszeit und keine Möbel (Ortstreue).
 // Variablen der Hülle (regeln/dialogvariablen.ts, variablenAusBesitz): saison („winter“, „sommer“
 // oder leer) und saisonJahr (Jahr der Saison; ein Winter zählt zum Jahr seines Dezembers). Nach dem
 // Simultan setzt die Hülle schneeturnierPunkte und strandturnierPunkte (regeln/simultan.ts).
@@ -107,6 +109,36 @@ Du hast das Schneeturnier dieses Winters schon gewonnen. Dein Name steht oben au
 
 === schnee_vorbei ===
 Das Schneeturnier ist vorbei. Im nächsten Winter wieder. #sprecher:turnierleiterin #stimmung:laechelt
+-> END
+
+// Die drei Gegner an ihren Brettern (orte.json summitCity.kitTurnier, solTurnier, haraldsenTurnier;
+// Kartenfassung summit-city-bergstation-schneeturnier): Sie spielen erst, wenn die Turnierleiterin
+// das Turnier eröffnet, und schicken zu ihr.
+=== schnee_brett_kit ===
+{
+- saisonJahr > schneeturnierJahr:
+    Brett eins gehört mir. Lass dich bei der Turnierleiterin eintragen, dann spielen wir. #sprecher:kit #stimmung:laechelt
+- else:
+    Nächsten Winter hole ich mir die Revanche. #sprecher:kit #stimmung:lacht
+}
+-> END
+
+=== schnee_brett_sol ===
+{
+- saisonJahr > schneeturnierJahr:
+    Brett zwei. Ich warte, bis die Turnierleiterin das Turnier eröffnet. #sprecher:sol #stimmung:laechelt
+- else:
+    Gut gespielt. Im nächsten Winter wird es enger. #sprecher:sol #stimmung:laechelt
+}
+-> END
+
+=== schnee_brett_haraldsen ===
+{
+- saisonJahr > schneeturnierJahr:
+    Brett drei ist meins. Melde dich bei der Turnierleiterin, ich bin bereit. #sprecher:haraldsen #stimmung:neutral
+- else:
+    Respekt. Nächstes Jahr bin ich besser vorbereitet. #sprecher:haraldsen #stimmung:nachdenklich
+}
 -> END
 
 // ---------------------------------------------------------------- Strandturnier (Sommer)

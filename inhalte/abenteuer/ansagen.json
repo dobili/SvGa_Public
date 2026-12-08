@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "ansagen": [
+    {
+      "gegner": "herausforderer.clara",
+      "merkmal": "dameFrueh",
+      "mindestens": 0.5,
+      "stichwort": "zweiten Zug",
+      "grund": "„Meistens geht sie schon im zweiten Zug los“: feste Linien mit früher Dame (gegner.json, Wayward Queen, Napoleon, als Schwarz McConnell; Systemeröffnung: die eigenen Züge auch nach Abweichung); vorher 0,20, nachher 1,00"
+    },
+    {
+      "gegner": "herausforderer.henry",
+      "merkmal": "schach",
+      "hoechstens": 2.0,
+      "stichwort": "ersten Schach",
+      "grund": "„Meistens komm ich gar nicht bis zum ersten Schach“: gemessen 0,8 Schachs je Partie (vorher hieß es „So geht das bei mir“)"
+    },
+    {
+      "gegner": "herausforderer.jakob",
+      "merkmal": "abtausch",
+      "hoechstens": 1.5,
+      "stichwort": "Am liebsten tauschen",
+      "grund": "„Am liebsten tauschen …“ ist ein Wunsch: gemessen 0,4 gleiche Abtausche je Partie"
+    },
+    {
+      "gegner": "herausforderer.jakob",
+      "merkmal": "dameVerloren",
+      "mindestens": 0.2,
+      "stichwort": "meistens was verloren",
+      "grund": "„Nur geht mir vorher meistens was verloren“: Damenverlust in 0,5 der Partien"
+    },
+    {
+      "gegner": "herausforderer.holger",
+      "merkmal": "dameVerloren",
+      "mindestens": 0.1,
+      "stichwort": "ab und zu einen großen",
+      "grund": "„die üblichen Fehler, und ab und zu einen großen“: Damenverlust in 0,3 der Partien (vorher „grundsolide“)"
+    },
+    {
+      "gegner": "herausforderer.ronja",
+      "merkmal": "dameVerloren",
+      "mindestens": 0.1,
+      "stichwort": "wo meine Dame steht",
+      "grund": "„Nur vergesse ich beim Warten manchmal, wo meine Dame steht“: Damenverlust in 0,3 der Partien"
+    },
+    {
+      "gegner": "herausforderer.pia",
+      "merkmal": "damentauschSelbst",
+      "hoechstens": 0.4,
+      "stichwort": "aus Versehen selbst",
+      "grund": "„Manchmal tausch ich sie aus Versehen selbst“: Pia schlägt zuerst in 0,2 der Partien"
+    },
+    {
+      "gegner": "herausforderer.pia",
+      "merkmal": "schach",
+      "mindestens": 1.0,
+      "stichwort": "greift sie an",
+      "grund": "„Sobald der Weg frei ist, greift sie an“: 1,7 Schachs je Partie, mehr als alle anderen Bots der Stufe"
+    },
+    {
+      "gegner": "herausforderer.ella",
+      "merkmal": "dameVerloren",
+      "mindestens": 0.2,
+      "stichwort": "Mit allen Fehlern",
+      "grund": "„Mit allen Fehlern, die man am Anfang so macht“: Damenverlust in 0,6 der Partien"
+    },
+    {
+      "gegner": "herausforderer.yusuf",
+      "merkmal": "dameVerloren",
+      "mindestens": 0.2,
+      "stichwort": "nicht so viele",
+      "grund": "„Ich seh nur nicht so viele, wie ich gern würde“: Damenverlust in 0,6 der Partien"
+    },
+    {
+      "gegner": "herausforderer.derya",
+      "merkmal": "gabel",
+      "hoechstens": 0.8,
+      "stichwort": "Finden ist was anderes",
+      "grund": "„Ich suche Gabeln … Finden ist was anderes“: Gabel in 0,4 der Partien"
+    },
+    {
+      "gegner": "riverton.slick",
+      "merkmal": "gabel",
+      "mindestens": 0.3,
+      "stichwort": "Gabel",
+      "grund": "„Das nennt man Gabel, und ich esse damit“ (Slick gegen einen Spieler im Pavillon)"
+    },
+    {
+      "gegner": "ironwood.mama",
+      "merkmal": "linie",
+      "mindestens": 0.9,
+      "stichwort": "Damengambit",
+      "grund": "„Damengambit“: Startstellung d4 d5 c4 (begegnungen.json), vorher spielte sie ohne c4"
+    },
+    {
+      "gegner": "herausforderer.katrin",
+      "merkmal": "schach",
+      "stichwort": "mit der Dame vorneweg",
+      "grund": "„Am Brett greife ich mit der Dame vorneweg an“: Angriff mit Schachs (gemessen 2,0 und 4,0 je Partie in zwei Läufen); die Dame zieht nicht immer früh (0,2 bis Zug 4), darum nicht „dameFrueh“",
+      "mindestens": 1.5
+    },
+    {
+      "gegner": "herausforderer.elias",
+      "merkmal": "dameFrueh",
+      "mindestens": 0.2,
+      "stichwort": "Meine Dame stürmt vorneweg",
+      "grund": "„Meine Dame stürmt vorneweg wie das erste Solo“; gemessen 0,30 in zwei Läufen (Stufe 6 bis 7, Charakter „damenfan“), die Folgezeile räumt ein, dass die Dame ins Leere läuft"
+    },
+    {
+      "gegner": "herausforderer.tarik",
+      "merkmal": "abtausch",
+      "mindestens": 0.5,
+      "stichwort": "Ich tausche gern ab",
+      "grund": "„Ich tausche gern ab“"
+    },
+    {
+      "gegner": "herausforderer.johanna",
+      "merkmal": "rochade",
+      "hoechstens": 0.5,
+      "stichwort": "König in der Mitte",
+      "grund": "„Am Brett lasse ich den König in der Mitte“"
+    },
+    {
+      "gegner": "herausforderer.lina",
+      "merkmal": "rochade",
+      "hoechstens": 0.5,
+      "stichwort": "König bleibt in der Mitte",
+      "grund": "„Rochade? Ach was. Mein König bleibt in der Mitte“"
+    },
+    {
+      "gegner": "herausforderer.leyla",
+      "merkmal": "gabel",
+      "mindestens": 0.4,
+      "stichwort": "Gabel, Spieß",
+      "grund": "„Taktik sehe ich sofort … Gabel, Spieß, Fesselung, zack“"
+    },
+    {
+      "gegner": "herausforderer.ole",
+      "merkmal": "schach",
+      "mindestens": 1.0,
+      "stichwort": "greife den König an",
+      "grund": "„Ich gehe nach vorn und greife den König an“"
+    },
+    {
+      "gegner": "herausforderer.miriam",
+      "merkmal": "dameVerloren",
+      "hoechstens": 0.3,
+      "stichwort": "Ich muss nur nichts falsch machen",
+      "grund": "„Ich verteidige … Ich muss nur nichts falsch machen“"
+    },
+    {
+      "gegner": "herausforderer.amaya",
+      "merkmal": "dameVerloren",
+      "hoechstens": 0.3,
+      "stichwort": "Jede Figur gedeckt",
+      "grund": "„Am Brett verteidige ich ohne Hast. Jede Figur gedeckt“"
+    },
+    {
+      "gegner": "herausforderer.frauSommer",
+      "merkmal": "rochade",
+      "hoechstens": 0.4,
+      "stichwort": "Meistens bleibt mein König in der Mitte",
+      "grund": "„Rochieren? Kostet einen Zug. Meistens bleibt mein König in der Mitte“ (Spieltest Akt 3: rochierte zweimal, vorher ohne „meistens“)"
+    },
+    {
+      "gegner": "herausforderer.gmIvanova",
+      "merkmal": "abtausch",
+      "mindestens": 0.4,
+      "stichwort": "Ich tausche ab",
+      "grund": "„Ich tausche ab, bis nur noch das Wesentliche übrig ist“"
+    },
+    {
+      "gegner": "herausforderer.frauDemir",
+      "merkmal": "abtausch",
+      "mindestens": 0.4,
+      "stichwort": "tausche ich ab, was stört",
+      "grund": "„Am Brett tausche ich ab, was stört“"
+    },
+    {
+      "gegner": "herausforderer.herrVogel",
+      "merkmal": "abtausch",
+      "mindestens": 0.2,
+      "stichwort": "Am Brett tausche ich ab",
+      "grund": "„Am Brett tausche ich ab, bis nur noch wenige Figuren übrig sind“; gemessen 0,3 gleiche Abtausche je Partie (Stufe 4 bis 6, Charakter „endspieler“)"
+    },
+    {
+      "gegner": "herausforderer.frauWagner",
+      "merkmal": "abtausch",
+      "mindestens": 0.4,
+      "stichwort": "tausche ich ab, was mir nicht passt",
+      "grund": "„Am Brett tausche ich ab, was mir nicht passt“"
+    },
+    {
+      "gegner": "herausforderer.frauProfReich",
+      "merkmal": "abtausch",
+      "mindestens": 0.4,
+      "stichwort": "Am Brett tausche ich ab",
+      "grund": "„Am Brett tausche ich ab, bis nur noch wenige Figuren übrig sind“"
+    },
+    {
+      "gegner": "herausforderer.onkelBernd",
+      "merkmal": "dameVerloren",
+      "mindestens": 0.2,
+      "stichwort": "Meist verliere ich vorher was",
+      "grund": "„Darum will ich abtauschen … Meist verliere ich vorher was“: 0,1 Abtausche, Damenverlust in 0,4 der Partien (Stufe 1)"
+    },
+    {
+      "gegner": "herausforderer.imBecker",
+      "merkmal": "dameVerloren",
+      "hoechstens": 0.3,
+      "stichwort": "Ich verteidige ohne Vorlieben",
+      "grund": "„Ich verteidige ohne Vorlieben. Ruhig, genau“"
+    },
+    {
+      "gegner": "herausforderer.imLindgren",
+      "merkmal": "dameVerloren",
+      "hoechstens": 0.3,
+      "stichwort": "Ich spiele solide",
+      "grund": "„Ich spiele solide. Ich suche die sicheren Felder“"
+    },
+    {
+      "gegner": "herausforderer.frauHoffmann",
+      "merkmal": "schach",
+      "mindestens": 1.5,
+      "stichwort": "Alles andere geht nach vorn",
+      "grund": "„Alles andere geht nach vorn, die Dame vorneweg, sobald der Weg frei ist“: 3,5 Schachs je Partie; die Dame zog früh nur in 0,1 der Partien, darum nicht mehr „die Dame zuerst“"
+    },
+    {
+      "gegner": "herausforderer.omaErna",
+      "merkmal": "gabel",
+      "mindestens": 0.1,
+      "stichwort": "Leider finde ich nicht oft eine",
+      "grund": "„Wenn ich mal eine finde, juble ich laut. Leider finde ich nicht oft eine“: Gabel in 0,2 der Partien (vorher „jedes Mal“)",
+      "hoechstens": 0.6
+    },
+    {
+      "gegner": "herausforderer.trainerMaier",
+      "merkmal": "gabel",
+      "mindestens": 0.4,
+      "stichwort": "Taktik, Taktik, Taktik",
+      "grund": "„Taktik, Taktik, Taktik. Sobald ich eine Kombination sehe, schlage ich zu“"
+    }
+  ]
+}

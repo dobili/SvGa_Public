@@ -16,6 +16,10 @@
 //    (`#uhr`): Nebenquests ohne Uhr dürfen später nachgeholt werden (erster Lauf 7.12.2026: 37
 //    solche Funde, alle gewollt), eine Szene mit Uhr verschiebt dagegen den Tag.
 //
+// 3. **zeitwort** (Spieltest Akt 2, 8.12.2026): Eine Erzählzeile nennt Abend, Nacht, Morgen oder
+//    einen neuen Tag („Am Sonntag“, „Es dauert neun Tage“), die Uhr steht anders
+//    (uhrfolge-zeitwort.cjs). So stand Akt 2 von Sonntag bis Januar auf 10 bis 12 Uhr.
+//
 // Die Uhr dieses Mitlesers folgt nur den `#uhr` der Dialoge, beginnend am ersten Morgen um 8 Uhr
 // (START_STUNDE wie regeln/spieluhr.ts); freie Zeit in der Oberwelt zählt sie nicht. Die
 // Simulation selbst läuft ohne Uhr (mit Uhr wäre sie zu langsam, test_abenteuer_namenzeit.py).
@@ -31,6 +35,7 @@ const { ladeWelt, neuerStand, zufall } = require("./gesamtsimulation-regeln.cjs"
 const { erkunde, nachholen, rueckkehr, SCHRITTE } = require("./gesamtsimulation.cjs");
 const { eiligerSpieler } = require("./ambrose-danach-eilig.cjs");
 const { launischerSpieler } = require("./ambrose-danach-launisch.cjs");
+const { zeitwortBefund } = require("./uhrfolge-zeitwort.cjs");
 
 const MILLISEKUNDEN = 1000;
 const MINUTEN_JE_STUNDE = 60;
@@ -52,7 +57,7 @@ const NACHLAUF_STUNDEN = 3;
 const ERZAEHLT_VORHER = 3;
 /** Wendungen, die einen neuen Tag oder eine Nacht dazwischen erzählen. */
 const NEUER_TAG =
-  /\b(Am (nächsten |anderen )?Morgen|nächsten (Tag|Morgen)|Morgengrauen|Morgens|Nacht|Mitternacht|schläfst|schlaft|eingeschlafen|aufgewacht|wachst|Tage? später|Wochen|geworden|Samstag|Sonntag|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Oktober|November|Dezember|Frühling|Sommer|Herbst|Winter)\b/;
+  /\b(Am (nächsten |anderen )?Morgen|nächsten (Tag|Morgen)|Morgengrauen|Morgens|Nacht|Mitternacht|schläfst|schlaft|eingeschlafen|aufgewacht|wachst|Tage? später|Wochen|geworden|Samstag|Sonntag|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Oktober|November|Dezember|Januar|Frühling|Sommer|Herbst|Winter|Frühschicht|Um eins|Um halb zwei)\b/;
 /** Letzter Knoten jedes Akts und die Variable, die ihn anzeigt (wie AKTE in aktstand.cjs). */
 const AKTENDE = ["endeAkt1Gesehen", "einladungGesehen", "endeAkt3Gesehen", "abschiedGesehen"];
 
@@ -66,6 +71,17 @@ const GEPRUEFT = {
   // Lagerfeuer („die letzte unbeschwerte Nacht“) erst nach dem Abschied nach. Abhilfe braucht eine
   // Entscheidung über die Reihenfolge von Akt 4 (Sperre vor dem Finale oder Fassung danach).
   "reihenfolge|pinewood-camp-aussen.lagerfeuer_abend": "Akt-4-Reihenfolge gemeldet",
+  // Nebenquest Lily (Akt 1) zu beliebiger Zeit; ein Tagessprung verschöbe die Hauptgeschichte
+  // (wie GEPRUEFT in uhrstellen.py).
+  "zeitwort|maple-falls-aussen.lily_samstag": "Nebenquest ohne Tagessprung",
+  // Wie GEPRUEFT in uhrstellen.py: Ortsbeschreibung bei jedem Besuch („Am Abend wird hier gefeiert“
+  // kündigt an), der Steg steht nach Akt 1 im Abendlicht der Karte (licht_zustaende).
+  "zeitwort|capital-arena-aussen.treppe": "Ankündigung, nicht die Zeit",
+  "zeitwort|cedar-creek-aussen.steg": "Abendlicht der Karte nach Akt 1",
+  // Die Feier nach Mamas Finale ist ein abgeschlossener Abend (#uhr:abend, #uhr:1, #uhr:morgen) und
+  // darf vor oder nach der Einladung (Ende Akt 2) liegen; der Text unterscheidet mit kaufGesehen.
+  // Die Uhr läuft nur vorwärts, also springt sie in beiden Fällen auf den nächsten Abend.
+  "reihenfolge|ironwood-kantine.feier": "abgeschlossener Abend vor oder nach der Einladung",
 };
 
 /** Phase einer Stunde wie phase in regeln/spieluhr.ts. Beispiel: 19 → „abend“. */
@@ -79,9 +95,18 @@ function phase(stunde) {
  * Die Uhr nach `#uhr:<angabe>` wie uhrNachAngabe in regeln/spieluhr.ts: die nächste solche Zeit,
  * unverändert in derselben Stunde (Zahl) oder Phase (Name) oder kurz nach dem Ziel eines Namens
  * (NACHLAUF_STUNDEN). Eingabe und Ausgabe in Spielminuten.
- * Beispiel: 23 Uhr (Tag 1), „abend“ → 19 Uhr an Tag 2; 22 Uhr, „abend“ → bleibt.
+ * Beispiel: 23 Uhr (Tag 1), „abend“ → 19 Uhr an Tag 2; 22 Uhr, „abend“ → bleibt; 11 Uhr (Tag 1),
+ * „tag+9“ → 12 Uhr an Tag 10.
  */
 function uhrNach(minute, angabe) {
+  // `#uhr:tag+9` wie MIT_TAGEN in regeln/spieluhr.ts: die Zeit am so vielten Tag danach.
+  const mitTagen = /^(\w+)\+(\d{1,2})$/.exec(angabe);
+  if (mitTagen) {
+    const ziel = /^\d{1,2}$/.test(mitTagen[1]) ? Number(mitTagen[1]) : ZIELE[mitTagen[1]];
+    const tage = Number(mitTagen[2]);
+    if (ziel === undefined || ziel >= STUNDEN_JE_TAG || tage < 1) return minute;
+    return minute - (minute % MINUTEN_JE_TAG) + tage * MINUTEN_JE_TAG + ziel * MINUTEN_JE_STUNDE;
+  }
   const stunde = Math.floor((minute % MINUTEN_JE_TAG) / MINUTEN_JE_STUNDE);
   const zahl = /^\d{1,2}$/.test(angabe) ? Number(angabe) : null;
   const ziel = zahl ?? ZIELE[angabe];
@@ -122,7 +147,7 @@ function neuerMitleser(st, lauf, funde, erste, zaehler, mitUhr) {
   };
   return {
     beginn(knoten, geschichte) {
-      offen = { knoten, geschichte, phase: aktphase(st.vars), erzaehlt: [], gesehen: new Set() };
+      offen = { knoten, geschichte, phase: aktphase(st.vars), erzaehlt: [], gesehen: new Set(), tagGewechselt: false };
     },
     zeile(text, tags) {
       if (!offen || !text.trim()) return;
@@ -140,14 +165,23 @@ function neuerMitleser(st, lauf, funde, erste, zaehler, mitUhr) {
         mitUhr.add(stelle);
         const neu = uhrNach(minute, angabe);
         const tagwechsel = Math.floor(neu / MINUTEN_JE_TAG) > Math.floor(minute / MINUTEN_JE_TAG);
-        const erzaehlt = [sauber, ...offen.erzaehlt.slice(-ERZAEHLT_VORHER)].some((z) => NEUER_TAG.test(z));
+        // `#uhr:tag+9` stellt ausdrücklich einen späteren Tag (MIT_TAGEN in regeln/spieluhr.ts).
+        const erzaehlt =
+          angabe.includes("+") || [sauber, ...offen.erzaehlt.slice(-ERZAEHLT_VORHER)].some((z) => NEUER_TAG.test(z));
         if (tagwechsel && !erzaehlt) {
           const von = Math.floor((minute % MINUTEN_JE_TAG) / MINUTEN_JE_STUNDE);
           const uhr = `${von} Uhr (seit ${letzteUhr}) → #uhr:${angabe} (nächster Tag)`;
           melde("sprung", stelle, sauber, { uhr });
         }
+        if (tagwechsel) offen.tagGewechselt = true;
         minute = neu;
         letzteUhr = `${stelle} #uhr:${angabe}`;
+      }
+      // 3. zeitwort (Spieltest Akt 2, 8.12.2026): Tageszeit oder neuer Tag im Text, Uhr anders.
+      const zeitwort = zeitwortBefund(sauber, tags, minute, offen.tagGewechselt);
+      if (zeitwort) {
+        const stunde = Math.floor((minute % MINUTEN_JE_TAG) / MINUTEN_JE_STUNDE);
+        melde("zeitwort", stelle, sauber, { uhr: `${zeitwort}, Uhr ${stunde} Uhr (seit ${letzteUhr})` });
       }
       offen.erzaehlt.push(sauber);
     },

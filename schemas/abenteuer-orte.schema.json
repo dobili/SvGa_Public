@@ -69,7 +69,7 @@
           "pattern": "^klang/[a-z0-9._-]+\\.(ogg|m4a)$"
         },
         "teilchen": {
-          "description": "Teilchen über der Karte (Atmosphäre T8): staub (im Lichtstreifen), sternschnuppen (selten), nebel (ziehende Schwaden), regen (Port Delacroix, RO21); Winterkarten haben Schnee",
+          "description": "Teilchen über der Karte (Atmosphäre T8): staub (im Lichtstreifen), sternschnuppen (selten), nebel (ziehende Schwaden), regen (Port Delacroix, RO21; Riverton im Herbst); Winterkarten haben Schnee",
           "enum": ["staub", "sternschnuppen", "nebel", "regen"]
         },
         "klangquellen": {
@@ -97,6 +97,11 @@
         "licht": {
           "description": "Lichtstimmung der Karte (Atmosphäre T6) als Schleier: tag (kein Schleier), abend, nacht, nebel oder eine andere Tönung (dunst, serverblau, sepia, dunkel). Geht vor der Eigenschaft toenung der Szene; ein Dialog mit setzeToenung geht vor dem Licht",
           "$ref": "#/$defs/licht"
+        },
+        "jahreszeit_zustaende": {
+          "description": "Jahreszeit je Stand der Geschichte (pipeline/abenteuer/jahreszeit.py, oberwelt/kartenjahreszeit.ts): Bedingung (Sprache wie bei wenn) → winter (Schnee) oder winter_mild; der letzte Eintrag, dessen Bedingung gilt, ersetzt die Jahreszeit der Szene, für jede Fassung der Karte. Den Hintergrund dazu zeichnet kartenbild.py als <kennung>-<zustand>.<jahreszeit>.png. Beispiel: {\"kaufGesehen und nadelDesertSprings < 1\": \"winter\"} (erster Schnee mit dem Kauf des Werks)",
+          "type": "object",
+          "additionalProperties": { "enum": ["winter", "winter_mild"] }
         },
         "licht_zustaende": {
           "description": "Licht je Zustand (Atmosphäre T6): Bedingung (Sprache wie bei wenn) → Licht; der letzte Eintrag, dessen Bedingung gilt, ersetzt licht. Beispiel: {\"ausgangGhostGus == \\\"sieg\\\"\": \"abend\"}",
@@ -352,7 +357,12 @@
             "required": ["name"],
             "properties": {
               "name": { "type": "string", "pattern": "^[a-z][A-Za-z]*$" },
-              "wenn": { "type": "string" }
+              "wenn": { "type": "string" },
+              "wenn_karte": {
+                "description": "Zusätzliche Bedingung je Karte (Kartenkennung → Bedingung): Auf dieser Karte geht die Figur nur mit, wenn auch sie gilt (Mama in Wards Hütte erst mit Victors Seite).",
+                "type": "object",
+                "additionalProperties": { "type": "string" }
+              }
             }
           }
         }

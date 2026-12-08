@@ -9634,3 +9634,71 @@ Anlass war „Dein Aussehen“, das viel Platz braucht und sich selten ändert.
   (oberwelt/kern.ts) setzte `standRef` auf den Stand des Zeichnens zurück. Er lief nach den
   Effekten der Kinder und warf deren Schreiben weg. Nur `merke` setzt den Stand, deshalb ist er
   entfallen.
+
+## Spieltest Akt 2 bis 4: Uhr, Winter, Begleiter, Gegner (8.12.2026, Befunde aus P6, 0.3.154)
+
+Grundlage: Durchsicht der Szenenkarten Akt 2 (128 Funde), Akt 3 (243) und Akt 4 (162), gebündelt
+nach Ursachen; Berichte und Fotos nur im privaten Repository.
+
+- Uhr: `#uhr:ZIEL+N` stellt auf ZIEL am N-ten Tag danach (spieluhr.ts). Akt 2 bis 4 stellen die
+  Uhr bei Fahrten, Nächten und erzählten Tagen; `uhrfolge-zeitwort.cjs` kennt mehr Wendungen
+  („Am nächsten Morgen“, „Als es dunkel wird“). uhrfolge-lauf: 0 Funde.
+- Winter: Die Jahreszeit hängt am Stand der Geschichte (orte.json `jahreszeit_zustaende`), nicht
+  an der einzelnen Kartendatei. Erster Schnee mit dem Kauf des Werks, Norden verschneit bis zur
+  Nadel in Desert Springs; der Bahndamm bleibt als Übergang ohne Schnee. Dialoge wählen den Text
+  nach der Variable `wetter`. Neue Prüfung `jahreszeit_wetter`, `jahreszeit` vergleicht je Stand.
+- Begleiter: Juno fährt nach Silicon Bay heim (`junoHeimGesehen`) und kommt erst in Summit City
+  wieder; Mama begleitet je Karte nach eigener Bedingung (`wenn_karte`). Neue Prüfung „handelt“
+  in anwesenheit.py, Test gegen orte.json in gefolge.test.ts.
+- Feldbelegung: zwei Figuren auf einem Feld verhindert die App (regeln/feldbelegung.ts), die
+  Prüfung `feldbelegung` meldet Szenen, Tagesabläufe und `#gehe`.
+- Gegner: Ansagen stimmen mit dem Spiel überein oder sind ehrlicher gesagt (ansagen.json,
+  Prüfung `ansage`, Messlauf ansagen.messung.ts); feste Systemeröffnungen (`system`) spielt der
+  Bot weiter, auch wenn der Leser abweicht. Nachsätze sind nach Verlauf gestaffelt (`partienX`
+  neben `siegeX`).
+- Fortgang Capital Arena: kein Fehler im Spiel, sondern im Testläufer (Aktionsknopf meinte eine
+  andere Figur); der Knopf trägt jetzt `data-ziel`.
+- Schneeturnier: läuft nach dem Abschied im Winter; Bergstation mit eigener Fassung und drei
+  Brettern. Offen: Kit, Sol und Haraldsen stehen dann auch an ihren gewohnten Plätzen.
+
+## Rückfragen nach Empfehlung entschieden (8.12.2026, Wunsch des Autors)
+
+Der Autor: „Bei all den Rückfragen an mich … du gibst deine Empfehlung ab und setzt es um. Wir
+können aber ruhig bei Bildern großzügig sein.“ Damit gilt (Umsetzung nach 0.3.154):
+
+- N3030 Lagerfeuer Pinewood: Das Finale wartet, bis das Sommercamp erledigt ist.
+- Gegnerin Juna (Akt 3 und 4) bekommt einen Namen, der sich deutlich von Juno unterscheidet.
+- Mama und Juno fahren mit nach Summit City; das Ende von Akt 3 erzählt es.
+- Münzen gibt es nur beim ersten Sieg gegen einen Gegner; die Ergebniskarte sagt es bei einer
+  Revanche. Sie sagt auch, dass ein Sieg mit Karte nicht in die Wertung zählt.
+- Ambrose duzt überall.
+- Wo der Text etwas beschreibt, das im Bild fehlt, bekommt der Ort ein neues Bild (Gemini nur
+  zur Erzeugung, Prüfung durch Claude), statt den Text zu kürzen; ebenso Figurenbilder, die
+  der Beschreibung widersprechen.
+
+## Titel der Bots erst ab 2400 (8.12.2026, Entscheidung des Autors)
+
+Ein Schachtitel (GM, IM, FM, WGM, WIM, CM, NM …) steht im Namen eines Bots nur, wenn seine
+gemessene Stärke mindestens 2400 ist, in der App und im Schach-Abenteuer. Messgrundlage ist
+`app/src/engine/botstaerke-daten.ts`, Satz „ohne Maia“, Schnellschach, auf Lichess geeicht.
+Lichess-Schnellschach liegt in diesem Bereich deutlich über FIDE: 1850 bis 2050 entsprechen etwa
+FIDE 1600 bis 1800, also Vereinsspielern, nicht Titelträgern.
+
+- GM Novak (1850) → Novak, IM Becker (1970) → Becker, WGM Tanaka (2155) → Tanaka, GM Okoro
+  (1888) → Okoro, IM Lindgren (1945) → Lindgren. Im Archiv der Messung ebenso „Novak (alt)“,
+  „Becker (alt)“, „Tanaka (alt)“.
+- Novak stellt sich im Spiel als „Turnierspieler im Ruhestand“ vor statt als Großmeister; die
+  übrigen vier nannten ihren Titel im Dialog nicht. Der Stadel heißt „Novaks Stadel“.
+- Kennungen bleiben (gm-novak, Ink-Variablen wie GmOkoro, Porträtdateien), ebenso Stärke und
+  Stufen. GM Ivanova, GM Berglund, IM Kraft, FM Duarte und WIM Okafor (alle über 2500) behalten
+  ihren Titel.
+- Dauertest `app/src/engine/titelregel.test.ts` (TITEL_MINDESTSTAERKE = 2400): Jeder Bot aus
+  den Gegnerlisten mit Titelkürzel im Namen hat mindestens 2400.
+
+## Durchblick: Bilder verschwanden dauerhaft (8.12.2026, Befund des Autors, 0.3.154)
+
+In 0.3.153 verschwanden Bäume, Laternen und Marktstände, sobald der Held dahinter entlangging,
+bis zum Neuladen der Karte. Ursache: Der Rückruf für POST_UPDATE in durchblickschicht.ts erwartete
+drei Argumente, Phaser übergibt nur Zeit und Delta; der Zeitschritt war `undefined`, die Deckkraft
+wurde NaN und kam nie zurück. Behoben; `deckkraftSchritt` setzt bei nicht endlichen Werten
+sofort das Ziel. Test durchblickschicht.test.ts stellt das Entlanggehen nach.

@@ -123,6 +123,8 @@ Bevor du gegen mich spielst, fragen dich Theo und Nova ab. So ist es hier üblic
 ~ schweigenErklaert = true
 Du hast die Reihe bestanden. Heute Abend spielen wir. #sprecher:lin #stimmung:laechelt
 {dashKarteGegeben: -> lin_schweigen_hm}
+// Spieltest Akt 3 (8.12.2026, Bündel A): „Heute Abend“ und gleich danach die Partie um 9 Uhr.
+Am Abend ist die Akademie fast leer. Dr. Lin wartet an ihrem Schreibtisch. #sprecher:erzaehler #uhr:abend
 -> lin_clubkampf
 === lin_schweigen_hm ===
 Am Abend probierst du etwas vor dem Spiegel. Ein Gesicht, ein „Hm“. #sprecher:erzaehler #uhr:abend
@@ -171,7 +173,7 @@ Gut gespielt bis zum Mittelspiel. Danach kannte ich die Stellung aus der Theorie
     Die Nadel gehört dir. #sprecher:lin #stimmung:laechelt
     -> lin_tisch_aus
 }
-Dr. Lin sitzt lange still. Dann nimmt sie die Nadel aus der Kitteltasche: klares Glas, darin ein einzelner Bauer. #sprecher:erzaehler #klang:fanfare.gedaempft
+Dr. Lin sitzt lange still. Dann nimmt sie die Nadel aus der Kitteltasche: klares Glas in einem {nadelSiliconBay >= 3:goldenen|{nadelSiliconBay == 2:silbernen|bronzenen}} Rand, darin ein einzelner Bauer. #sprecher:erzaehler #klang:fanfare.gedaempft
 Ich habe Sie nichts gelehrt. Sie mich. #sprecher:lin #stimmung:laechelt
 Sie sagt „Sie“. Zu dir. #sprecher:erzaehler
 Einmal. #sprecher:erzaehler
@@ -231,7 +233,8 @@ Das hat nicht jeder. #sprecher:theo #stimmung:nachdenklich
 Spiel eine. Gegen Stufe sechs. #sprecher:theo #stimmung:nachdenklich
 Ich will deine Kurve sehen. #sprecher:theo #stimmung:nachdenklich
 Er heißt Theo. Er meint es nicht unhöflich. #sprecher:erzaehler
-Bei jedem deiner Züge zuckt auf seinem Bildschirm eine Linie. #sprecher:erzaehler
+// Spieltest Akt 3 (8.12.2026, Bündel D): Ohne diese Zeile nannte Theo ein Ergebnis ohne Partie.
+Du spielst eine schnelle Partie auf seinem zweiten Bildschirm. Bei jedem deiner Züge zuckt auf dem ersten eine Linie. #sprecher:erzaehler
 Einundsiebzig Prozent. Genauigkeit. #sprecher:theo #stimmung:nachdenklich
 Das ist … menschlich. #sprecher:theo #stimmung:nachdenklich
 * [„Ist das gut?“]
@@ -259,8 +262,8 @@ Noch einmal. #sprecher:ambrose #stimmung:gebannt #musik:ambrose.gebannt
 - Eine andere Partie. Ein Opfer in der Mitte, ein Turm, der stehen bleibt, und alles fällt ineinander wie ein Uhrwerk. #sprecher:erzaehler
 Kein einziger Fehler. Nicht einer. #sprecher:ambrose #stimmung:gebannt
 Hast du das gesehen? #sprecher:ambrose #stimmung:gebannt
-Der Turm. Sie hat ihn hängen lassen, sieben Züge lang, und sie wusste. #sprecher:ambrose #stimmung:gebannt
-Sie wusste es einfach. #sprecher:ambrose #stimmung:gebannt
+Der Turm. Es hat ihn hängen lassen, sieben Züge lang, und es wusste Bescheid. #sprecher:ambrose #stimmung:gebannt
+Es wusste es einfach. #sprecher:ambrose #stimmung:gebannt
 * [„Ambrose.“]
 - Noch einmal. #sprecher:ambrose #stimmung:gebannt #pause:2
 Neben dir ist es still geworden. #sprecher:erzaehler

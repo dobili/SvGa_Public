@@ -2,30 +2,49 @@
 
 Warum: Die Gutachter des Kartenblicks (24.11.2026) fanden die Raststätte an der Glasbrücke im Schnee,
 die Nachbarkarte im Sommer; im Süden lag Sommergrün mitten im Winter von Akt 3. Die Weltbeschreibung
-(docs/spiel/09_Weltbeschreibung.md, Abschnitt 2) legt die Jahreszeit je Akt fest: Akt 3 spielt im
-Winter, Silicon Bay ohne Jahreszeit, Port Delacroix im nassen Winter ohne Schnee (RO21). Der Autor hat
-entschieden (RO53.5): Winter ohne Schnee im Süden, Schnee nur im Norden und in den Bergen.
+(docs/spiel/09_Weltbeschreibung.md, Abschnitt 2) legt die Jahreszeit je Akt fest: Akt 2 Herbst mit
+Regen in Riverton und dem ersten Schnee am Ende, Akt 3 Winter bis Frühjahr, Silicon Bay ohne
+Jahreszeit, Port Delacroix im nassen Winter ohne Schnee (RO21). Der Autor hat entschieden (RO53.5):
+Winter ohne Schnee im Süden, Schnee nur im Norden und in den Bergen.
 
-Werte der Szeneneigenschaft ``jahreszeit`` (winter.py): ``winter`` (Schnee), ``winter_mild`` (Winter
-ohne Schnee: fahles Gras, kahle Laubbäume), keine (so, wie die Bilder der Pakete sind: Sommer, Herbst).
+Seit P6 Akt 2 (8.12.2026) zählt die Zeit: Im Spieltest lag Riverton im Schnee, Kanalweg, Brücke und
+Ironwood waren zur selben Stunde grünes Sommergras. Die Prüfung sah das nicht, weil sie nur die
+Grundkarten verglich (der Schnee lag in der Fassung „tische-kaputt“) und Ausgänge ohne ``karte`` in
+orte.json (die meisten) nicht als Nachbarn erkannte. Jetzt geht sie die Geschichte in Ständen ab
+(``STAENDE``), wählt je Stand die Fassung wie die App (letzter passender Eintrag in ``zustaende``) und
+die Jahreszeit (Szene, ersetzt durch ``jahreszeit_zustaende`` der Karte in orte.json, App:
+oberwelt/kartenjahreszeit.ts). Der erste Schnee fällt mit dem Kauf des Werks (``kaufGesehen``,
+„Es beginnt zu schneien“) und liegt bis zum Ende von Akt 3 (``WINTERZEIT``).
 
-Regeln (nur Außenkarten):
+Werte der Jahreszeit (winter.py): ``winter`` (Schnee), ``winter_mild`` (Winter ohne Schnee: fahles
+Gras, kahle Laubbäume), keine (so, wie die Bilder der Pakete sind: Sommer, Herbst).
+
+Regeln (nur Außenkarten, je Stand und Fassung):
 1. Pflicht: Die Karten in ``PFLICHT`` haben genau diese Jahreszeit (Entscheidung des Autors).
-2. Ort: ``winter`` nur in ``SCHNEE_ORTE`` (Norden, Berge), ``winter_mild`` nur in ``SUED_ORTE``.
-3. Nachbarn: Zwei Grundkarten, die über einen Ausgang am Kartenrand aneinanderstoßen (zu Fuß, keine
-   Bus- oder Fährfahrt), dürfen nicht Schnee und keine Jahreszeit haben (Sprung vom Schnee in den
-   Sommer). Winter ohne Schnee liegt dazwischen und darf an beide grenzen.
-Aufruf: ``python -m pipeline.abenteuer.jahreszeit``. Dauertest ``test_abenteuer_jahreszeit.py`` (0).
+2. Ort: ``winter`` nur in ``SCHNEE_ORTE`` (Norden, Berge), ``winter_mild`` nur in ``SUED_ORTE`` oder
+   als Übergang in ``UEBERGANG_MILD``.
+3. Nachbarn: Zwei Karten, die über einen Ausgang am Kartenrand aneinanderstoßen (zu Fuß, keine Bus-
+   oder Fährfahrt), dürfen im selben Stand nicht Schnee und keine Jahreszeit haben (Sprung vom Schnee
+   in den Sommer). Winter ohne Schnee liegt dazwischen und darf an beide grenzen.
+Wetterwörter der Dialoge gegen das Kartenwetter: jahreszeit_wetter.py.
+Aufruf: ``python -m pipeline.abenteuer.jahreszeit [--alternativen]``. Dauertest
+``test_abenteuer_jahreszeit.py`` (0 Befunde).
 """
 
+import itertools
 import json
+import re
 import sys
 from pathlib import Path
 
+from pipeline.abenteuer.bedingung import erfuellt
+from pipeline.abenteuer.bedingung import variablen as bedingungsvariablen
 from pipeline.abenteuer.kartenbau import raster
+from pipeline.abenteuer.winter import BLUEHT, PFUETZE
 
 INHALTE = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer"
 SZENEN = INHALTE / "szenen"
+JAHRESZEITEN = ("winter", "winter_mild")
 # Karte → Jahreszeit (RO53.5: Süden im Winter von Akt 3, ohne Schnee; Raststätte an der Küste).
 # Nicht hier: Desert Springs und der Canyon (erste Wärme, blühende Kakteen), das Bayou (im Winter
 # und im Sommer besucht, delta.md), Innenräume (die Fenster zeigen nur Glas).
@@ -50,9 +69,35 @@ SCHNEE_ORTE = {
 SUED_ORTE = {
     "siliconBay", "pelikaninsel", "wegSiliconDelacroix", "wegIronwoodSilicon", "portDelacroix", "bayou",
 }  # fmt: skip
+# Winter ohne Schnee im Norden, nur als Übergang zwischen Schnee und Sommer (Karte → Grund).
+UEBERGANG_MILD = {
+    "wegCedarRiverton.bahndamm": "Winter von Akt 3: zwischen dem verschneiten Riverton und Cedar Creek",
+}
 GEGENSATZ = {"winter", None}  # Schnee neben Sommer ist ein Sprung
 # (Karte, Nachbar) → Grund.
 AUSNAHMEN: dict[tuple[str, str], str] = {}
+# Die Zeit, in der im Norden Schnee liegt (orte.json, jahreszeit_zustaende): vom Kauf des Werks
+# (ironwood-aussen.ink, kauf: „Es beginnt zu schneien“) bis zur Nadel in Desert Springs (Frühjahr).
+WINTERZEIT = "kaufGesehen und nadelDesertSprings < 1"
+
+# Stände der Geschichte, je mit den Variablen, die bis dahin sicher gesetzt sind (sie wachsen nur).
+# Alle anderen Variablen einer Bedingung (Nebenquests: lockportSteg, gatterschluessel …) gehen die
+# Fälle durch: nicht gesetzt oder gesetzt. Ende Akt 3: Nadel und Abschied in Desert Springs liegen
+# in einer Folge, dazwischen kommt niemand in den Norden.
+_SCHRITTE = [
+    ("Akt 1", {}),
+    ("Akt 1 nach der Nadel", {"nadelMapleFalls": 1}),
+    ("Akt 2 in Riverton", {"endeAkt1Gesehen": True, "nadelRiverton": 1}),
+    ("Akt 2 nach Slicks Abschied", {"slickAbschiedGesehen": True}),
+    ("Akt 2 nach der Nadel in Ironwood", {"nadelIronwood": 1}),
+    ("Wintereinbruch und Akt 3", {"kaufGesehen": True, "einladungGesehen": True}),
+    ("Ende Akt 3", {"nadelDesertSprings": 1, "endeAkt3Gesehen": True}),
+    ("Akt 4 und Finale", {"ausgangCapitalArenaFinale": "sieg"}),
+]
+STAENDE = [(name, dict(itertools.chain.from_iterable(s.items() for _, s in _SCHRITTE[: i + 1])))
+           for i, (name, _) in enumerate(_SCHRITTE)]  # fmt: skip
+MEILENSTEINE = set(STAENDE[-1][1])
+TEXT = re.compile(r'"([^"]*)"')
 
 
 def lade_szenen() -> dict[str, dict]:
@@ -60,60 +105,168 @@ def lade_szenen() -> dict[str, dict]:
     return {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(SZENEN.glob("*.json"))}
 
 
+def lade_orte() -> dict:
+    """orte.json."""
+    return json.loads((INHALTE / "orte.json").read_text(encoding="utf-8"))
+
+
 def grundkarten(orte: dict) -> dict[str, str]:
     """Karte (z. B. ``wegIronwoodSilicon.glasbruecke``) → Dateiname ihrer Grundszene."""
     return {k["kennung"]: Path(k["datei"]).stem for o in orte["orte"] for k in o["karten"]}
 
 
-def _am_rand(szene: dict, name: str) -> bool:
-    """Ob ein Auslöser dieses Namens am Kartenrand liegt (Ausgang zu Fuß)."""
+def karteneintraege(orte: dict) -> dict[str, dict]:
+    """Karte → ihr Eintrag in orte.json."""
+    return {k["kennung"]: k for o in orte["orte"] for k in o["karten"]}
+
+
+def _randnamen(szene: dict) -> set[str]:
+    """Namen der Auslöser, die am Kartenrand liegen (Ausgang zu Fuß)."""
     zeilen = raster(szene)
     hoehe, breite = len(zeilen), len(zeilen[0])
-    for a in szene.get("ausloeser", []):
-        x, y = a["feld"]
-        if a["name"] == name and (x in (0, breite - 1) or y in (0, hoehe - 1)):
-            return True
-    return False
+    return {
+        a["name"]
+        for a in szene.get("ausloeser", [])
+        if a["feld"][0] in (0, breite - 1) or a["feld"][1] in (0, hoehe - 1)
+    }
 
 
 def nachbarn(orte: dict, szenen: dict[str, dict]) -> set[tuple[str, str]]:
-    """Paare von Karten (sortiert), die über einen Ausgang am Kartenrand aneinanderstoßen."""
-    grund = grundkarten(orte)
-    paare = set()
+    """Paare von Außenkarten (sortiert), die über einen Ausgang am Kartenrand aneinanderstoßen.
+
+    Ein Auslöser ohne ``karte`` gilt wie in der App auf jeder Karte des Orts, deren Szene ihn hat
+    (Riverton → Kanalweg steht so in orte.json)."""
+    grund, paare = grundkarten(orte), set()
+    aussen = {k: s for k, d in grund.items() if (s := szenen.get(d)) and s.get("art") == "aussen"}
     for ort in orte["orte"]:
+        eigene = [k["kennung"] for k in ort["karten"] if k["kennung"] in aussen]
         for a in ort.get("ausloeser", []):
-            karte, ziel = a.get("karte"), (a.get("ziel") or {}).get("karte")
-            szene = szenen.get(grund.get(karte, ""))
-            if a.get("art") == "uebergang" and ziel in grund and szene and _am_rand(szene, a["name"]):
-                paare.add(tuple(sorted((karte, ziel))))
+            ziel = (a.get("ziel") or {}).get("karte")
+            if a.get("art") != "uebergang" or ziel not in aussen:
+                continue
+            for karte in [a["karte"]] if a.get("karte") else eigene:
+                if karte in aussen and karte != ziel and a["name"] in _randnamen(aussen[karte]):
+                    paare.add(tuple(sorted((karte, ziel))))
     return paare
 
 
-def pruefe() -> list[str]:
-    """Alle Befunde, je Zeile „Karte: Befund“."""
-    orte = json.loads((INHALTE / "orte.json").read_text(encoding="utf-8"))
-    szenen, befunde = lade_szenen(), []
-    for name, szene in szenen.items():
-        if szene.get("art") != "aussen" or "karte" not in szene:
+def _werte(name: str, bedingungen: list[str]) -> list:
+    """Werte, die eine Nebenvariable in den Fällen annimmt: nicht gesetzt, gesetzt, genannte Texte."""
+    texte = {t for b in bedingungen if name in b for t in TEXT.findall(b)}
+    return [None, True, 1, *sorted(texte)]
+
+
+def faelle(eintrag: dict) -> list[dict]:
+    """Alle Belegungen der Nebenvariablen dieser Karte (je Stand kommen die Meilensteine dazu)."""
+    bedingungen = [*eintrag.get("zustaende", {}), *eintrag.get("jahreszeit_zustaende", {})]
+    neben = sorted({v for b in bedingungen for v in bedingungsvariablen(b)} - MEILENSTEINE)
+    werte = [_werte(n, bedingungen) for n in neben]
+    return [{n: w for n, w in zip(neben, kombi, strict=True) if w is not None}
+            for kombi in itertools.product(*werte)]  # fmt: skip
+
+
+def fassung(eintrag: dict, variablen: dict) -> str:
+    """Szene (Dateiname ohne .json) der Fassung wie die App (oberwelt/kartenfassung.ts)."""
+    passend = [d for b, d in eintrag.get("zustaende", {}).items() if erfuellt(b, variablen)]
+    return Path(passend[-1] if passend else eintrag["datei"]).stem
+
+
+def jahreszeit_vorgabe(eintrag: dict, variablen: dict) -> str | None:
+    """Jahreszeit aus ``jahreszeit_zustaende`` (letzter passender Eintrag) oder None (keine Vorgabe)."""
+    passend = [j for b, j in eintrag.get("jahreszeit_zustaende", {}).items() if erfuellt(b, variablen)]
+    return passend[-1] if passend else None
+
+
+def zeitpunkte(eintrag: dict, szenen: dict[str, dict]) -> list[tuple[str, str, str | None]]:
+    """(Stand, Szene der Fassung, Jahreszeit) für jeden Stand und jede Belegung, ohne Doppel."""
+    gesehen, liste = set(), []
+    for stand, meilensteine in STAENDE:
+        for neben in faelle(eintrag):
+            variablen = {**neben, **meilensteine}
+            szene = fassung(eintrag, variablen)
+            zeit = jahreszeit_vorgabe(eintrag, variablen) or szenen.get(szene, {}).get("jahreszeit")
+            if (stand, szene, zeit) not in gesehen:
+                gesehen.add((stand, szene, zeit))
+                liste.append((stand, szene, zeit))
+    return liste
+
+
+def alternativen(orte: dict | None = None, szenen: dict | None = None) -> dict[str, set[str]]:
+    """Szene → Jahreszeiten, die ``jahreszeit_zustaende`` ihr zu einem Zeitpunkt gibt und die sie
+    selbst nicht hat; kartenbild.py zeichnet dafür einen eigenen Hintergrund
+    (``<kennung>-<zustand>.<jahreszeit>.png``, App: oberwelt/kartenjahreszeit.ts)."""
+    orte, szenen = orte or lade_orte(), szenen or lade_szenen()
+    ergebnis: dict[str, set[str]] = {}
+    for eintrag in karteneintraege(orte).values():
+        if "jahreszeit_zustaende" not in eintrag:
             continue
-        karte, wert = szene["karte"], szene.get("jahreszeit")
-        ort = karte.split(".")[0]
-        if karte in PFLICHT and wert != PFLICHT[karte]:
-            befunde.append(f"{name}: Jahreszeit {wert!r}, entschieden ist {PFLICHT[karte]!r} (RO53.5)")
-        if wert == "winter" and ort not in SCHNEE_ORTE:
-            befunde.append(f"{name}: Schnee, aber {ort} liegt nicht im Norden oder in den Bergen")
-        if wert == "winter_mild" and ort not in SUED_ORTE:
-            befunde.append(f"{name}: Winter ohne Schnee, aber {ort} liegt nicht im Süden von Akt 3")
-    grund = grundkarten(orte)
+        for _, szene, zeit in zeitpunkte(eintrag, szenen):
+            if zeit and zeit != szenen.get(szene, {}).get("jahreszeit"):
+                ergebnis.setdefault(szene, set()).add(zeit)
+    return ergebnis
+
+
+def fuer_jahreszeit(szene: dict, zeit: str) -> dict:
+    """Die Szene in der Jahreszeit ``zeit``, wie die App sie zeigt (oberwelt/kartenjahreszeit.ts,
+    mitJahreszeit): Eigenschaft gesetzt, Blumen und Pilze fort, im Schnee auch Pfützen (winter.py).
+    Beispiel: Kanalweg in ``winter`` → ohne Wildblumen am Ufer; kartenbild.py zeichnet sie."""
+    fremd = [BLUEHT] + ([PFUETZE] if zeit == "winter" else [])
+    objekte = [o for o in szene.get("objekte", []) if not any(r.search(o.get("moebel", "")) for r in fremd)]
+    return {**szene, "jahreszeit": zeit, "objekte": objekte}
+
+
+def zeichne_jahreszeiten(szene: dict, privat: Path, vorschauordner: Path, name: str) -> None:
+    """Hintergründe je Jahreszeit nach dem Stand: ``<name>.<jahreszeit>.png`` ins private Paket
+    (spiel/grafik/karten), Vorschau daneben; die App lädt sie mit oberwelt/kartenjahreszeit.ts.
+    Aufruf aus kartenbild.py nach dem Hintergrund der Szene (braucht Pillow und das Paket)."""
+    from pipeline.abenteuer.kartenbild import zeichne
+
+    for zeit in sorted(alternativen().get(Path(szene["datei"]).stem, ())):
+        grund, bild, _ = zeichne(fuer_jahreszeit(szene, zeit), privat)
+        grund.convert("RGB").save(privat / "spiel" / "grafik" / "karten" / f"{name}.{zeit}.png")
+        bild.convert("RGB").save(vorschauordner / f"{name}.{zeit}.png")
+        print(f"{name}.{zeit}: Hintergrund und Vorschau gezeichnet")
+
+
+def _ortsbefunde(karte: str, name: str, zeit: str | None) -> list[str]:
+    """Regeln 1 und 2 für eine Fassung zu einem Zeitpunkt."""
+    ort, befunde = karte.split(".")[0], []
+    if karte in PFLICHT and zeit != PFLICHT[karte]:
+        befunde.append(f"{name}: Jahreszeit {zeit!r}, entschieden ist {PFLICHT[karte]!r} (RO53.5)")
+    if zeit == "winter" and ort not in SCHNEE_ORTE:
+        befunde.append(f"{name}: Schnee, aber {ort} liegt nicht im Norden oder in den Bergen")
+    if zeit == "winter_mild" and ort not in SUED_ORTE and karte not in UEBERGANG_MILD:
+        befunde.append(f"{name}: Winter ohne Schnee, aber {ort} liegt nicht im Süden von Akt 3")
+    return befunde
+
+
+def pruefe() -> list[str]:
+    """Alle Befunde, je Zeile „Szene: Befund“ oder „Stand: Karte grenzt an …“."""
+    orte, szenen, befunde = lade_orte(), lade_szenen(), []
+    eintraege = karteneintraege(orte)
+    zeiten = {k: zeitpunkte(e, szenen) for k, e in eintraege.items()
+              if szenen.get(Path(e["datei"]).stem, {}).get("art") == "aussen"}  # fmt: skip
+    for karte, liste in zeiten.items():
+        for _, szene, zeit in liste:
+            befunde += [b for b in _ortsbefunde(karte, szene, zeit) if b not in befunde]
     for a, b in sorted(nachbarn(orte, szenen)):
-        werte = {szenen[grund[a]].get("jahreszeit"), szenen[grund[b]].get("jahreszeit")}
-        if werte == GEGENSATZ and (a, b) not in AUSNAHMEN:
-            befunde.append(f"{a}: grenzt an {b}, Schnee neben Sommer (Sprung an der Kartengrenze)")
+        for stand, _ in STAENDE:
+            links = {(s, z) for st, s, z in zeiten[a] if st == stand}
+            rechts = {(s, z) for st, s, z in zeiten[b] if st == stand}
+            sprung = [(x, y) for x in links for y in rechts if {x[1], y[1]} == GEGENSATZ]
+            if sprung and (a, b) not in AUSNAHMEN:
+                (sa, za), (sb, zb) = sorted(sprung)[0]
+                links_, rechts_ = f"{a} ({sa}, {za or 'keine'})", f"{b} ({sb}, {zb or 'keine'})"
+                befunde.append(f"{stand}: {links_} grenzt an {rechts_}, Schnee neben Sommer (Sprung)")
     return befunde
 
 
 def main() -> int:
-    """Befunde drucken."""
+    """Befunde drucken; mit ``--alternativen`` die Hintergründe, die kartenbild.py dazu zeichnet."""
+    if "--alternativen" in sys.argv[1:]:
+        for szene, zeiten in sorted(alternativen().items()):
+            print(f"{szene}: {', '.join(sorted(zeiten))}")
+        return 0
     befunde = pruefe()
     for b in befunde:
         print(b)

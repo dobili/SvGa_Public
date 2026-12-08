@@ -36,15 +36,17 @@ VAR abschiedGesehen = false
     -> END
 }
 ~ fotoGefunden = true
-Die Frau in der Tür ist klein und hat Mamas Kinn. #sprecher:erzaehler
+Die Frau, die dir aufmacht, ist klein und hat Mamas Kinn. #sprecher:erzaehler
 Sie sieht dich an und sagt nichts. #sprecher:erzaehler #pause:2
 Dann zieht sie dich an sich. Sie riecht nach Mamas altem Waschmittel, dem von früher. #sprecher:erzaehler #musik:mama
 Als du das letzte Mal hier warst, warst du sechs. Und jetzt sieh dich an. #sprecher:omaRuth #stimmung:laechelt
 Das gehört verboten. #sprecher:omaRuth #stimmung:laechelt
 Sie macht Kakao und stellt Juno Fragen, als wäre Juno die Hauptperson. Juno beantwortet sie alle. #sprecher:erzaehler
-Komm. Ich zeig dir was. #sprecher:omaRuth #stimmung:laechelt
+// Spieltest Akt 2 (8.12.2026, Bündel G): Das Zimmer liegt neben der Küche (Szene ironwood-mamas-zimmer);
+// Oma Ruth und {held} gehen hinüber, statt in der Küche vom Zimmer zu erzählen.
+Komm. Ich zeig dir was. #sprecher:omaRuth #stimmung:laechelt #gehe:omaRuth>11,5>nebenbei #schwenk:omaRuth
 Sie wird mir böse sein. Soll sie. #sprecher:omaRuth #stimmung:laechelt
-Ein kleines Zimmer unter dem Dach. Von damals weißt du nur noch die steile Treppe, nicht diese Tür. #sprecher:erzaehler
+Mamas altes Zimmer, gleich neben der Küche. Von damals weißt du nur noch den Kakao, nicht diese Tür. #sprecher:erzaehler #gehe:held>10,5 #schwenk:held
 Poster von Bands, eine gehäkelte Decke. Durchs Fenster sieht man die Schornsteine. #sprecher:erzaehler
 An der Wand ein Foto: ein Mädchen, die Hände in den Ärmeln, über einem Brett. #sprecher:erzaehler #bild:foto2001
 „Jugendmeisterschaft des Bundesstaats 2001. Finale. Laura M., Stahlwerker-Club Ironwood.“ #sprecher:erzaehler
@@ -94,7 +96,7 @@ Was sonst. #sprecher:ambrose #stimmung:laechelt
 // Szenenbild (30.11.2026): der Abendbus vor dem Glühen des Werks, dann die Küche zu Hause.
 = heimfahrt
 * [Mit dem Abendbus nach Hause fahren]
-    Der Abendbus rumpelt über die Landstraße. Über dem Werk glüht der Himmel noch lange orange. #sprecher:erzaehler #szenenbild:abendbusIronwood
+    Der Abendbus rumpelt über die Landstraße. Über dem Werk glüht der Himmel noch lange orange. #sprecher:erzaehler #szenenbild:abendbusIronwood #uhr:abend
     ~ reise("mapleFalls.wohnzimmer", "haustuer")
     -> END
 * [Noch bleiben]
@@ -104,7 +106,7 @@ Was sonst. #sprecher:ambrose #stimmung:laechelt
 // Lektorat 19.11.2026: Vor der Begrüßung führt Oma Ruth erst herein (oma_ruth); vorher wäre die
 // Beschreibung danach doppelt und die Führung ins Zimmer falsch.
 {not fotoGefunden:
-    Oma Ruth steht noch an der Tür und wartet. Erst einmal hallo sagen. #sprecher:erzaehler #schwenk:omaRuth
+    Oma Ruth wartet in der Küche. Erst einmal hallo sagen. #sprecher:erzaehler #schwenk:omaRuth
     -> END
 }
 {medailleGesehen:
@@ -120,7 +122,7 @@ An der Wand hängt eine Medaille an einem blauen Band. Silber. #sprecher:erzaehl
 
 === partieformular ===
 {not fotoGefunden:
-    Oma Ruth steht noch an der Tür und wartet. Erst einmal hallo sagen. #sprecher:erzaehler #schwenk:omaRuth
+    Oma Ruth wartet in der Küche. Erst einmal hallo sagen. #sprecher:erzaehler #schwenk:omaRuth
     -> END
 }
 {partieformular2001Gesehen:

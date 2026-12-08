@@ -43,6 +43,10 @@ VAR dashGetroffen = false
 VAR dashKarteGegeben = false
 VAR rosieGetroffen = false
 VAR tabletNachtGesehen = false
+// Spieltest Akt 3 (8.12.2026, Bündel C): Juno fährt am Morgen nach der Tablet-Nacht heim. Ab hier
+// begleitet sie nicht mehr (orte.json, Feld begleiter), bis sie in Summit City dazukommt
+// (ankunftSummitGesehen). Vorher stand sie nach dem Winken bis Desert Springs neben dem Helden.
+VAR junoHeimGesehen = false
 VAR batterieErhalten = false
 VAR leuchtfeuerAuftrag = false
 VAR ausgangIronwoodClubkampf = ""
@@ -254,7 +258,7 @@ Karten verkauf ich auch. Auf Papier, nicht auf dem Bildschirm. #sprecher:rosie #
 ~ tabletNachtGesehen = true
 ~ setzeToenung("nacht")
 // Szenenbild (29.11.2026): Die Nacht spielt im Hotelzimmer; die Außenkarte vor dem Hotel bleibt verdeckt.
-Du wachst auf, weil es hell ist. Zehn nach drei. #sprecher:erzaehler #musik:zero #geraeusch:aus #szenenbild:hotelzimmerNacht
+Du wachst auf, weil es hell ist. Zehn nach drei. #sprecher:erzaehler #musik:zero #geraeusch:aus #szenenbild:hotelzimmerNacht #uhr:3
 Ein weißes, flackerndes Licht läuft über die Decke. #sprecher:erzaehler
 Das Tablet steht aufgeklappt in seiner Tastaturhülle auf dem Schreibtisch. ZERO spielt darauf gegen sich selbst, zwölf Sekunden, dann die nächste. #sprecher:erzaehler
 In der Ecke: „Partie 1847“. #sprecher:erzaehler
@@ -285,7 +289,7 @@ Und es weiß nicht einmal, dass es schön ist. Es rechnet, und die Schönheit f�
 Das hier macht es in jeder. In jeder, {held}. #sprecher:ambrose #stimmung:gebannt
 Ohne zu zittern. Ohne dreimal zu zählen. #sprecher:ambrose #stimmung:gebannt
 Partie 1851. Partie 1852. #sprecher:erzaehler
-Sie zweifelt nie. Siehst du, wie schön das ist? #sprecher:ambrose #stimmung:gebannt
+Die Maschine zweifelt nie. Siehst du, wie schön das ist? #sprecher:ambrose #stimmung:gebannt
 Sie spielt, wie ich immer spielen wollte. Die Partie ohne Makel. #sprecher:ambrose #stimmung:gebannt
 Ich habe geglaubt, sie sei ein einzelnes Ding. Eines, das man einmal schafft, wenn man Glück hat und Mut. #sprecher:ambrose #stimmung:gebannt
 * [Aufstehen. Der Boden ist kalt.]
@@ -306,6 +310,7 @@ Du machst die Augen zu und siehst es trotzdem. #sprecher:erzaehler
 
 // Kapitel 34, Schluss: Juno fährt zurück und merkt, dass der Held nichts mehr erzählt.
 === hotel_morgen ===
+~ junoHeimGesehen = true
 Am Morgen fährt Juno zurück. Ihr steht an der Glasbrücke, sie hat die Mütze auf. #sprecher:erzaehler #musik:aus #geraeusch:stadtpuls #uhr:morgen #szenenbild:aus
 Pass auf ihn auf. #sprecher:juno #stimmung:nachdenklich
 * [„Du hörst ihn doch gar nicht.“]
@@ -325,7 +330,7 @@ Zum ersten Mal, seit du die Decke weggezogen hast, fühlst du dich allein. #spre
 === faehre ===
 {nadelSiliconBay > 0:
     Am Kai liegt die Küstenfähre nach Süden. Zwei Tage bis nach Port Delacroix. #sprecher:erzaehler
-    {not bugGesehen: Mama ist mit dem Nachtbus gekommen und steht an der Gangway, die Tasche über der Schulter. Das Notzelt in Port Delacroix braucht Hände, und sie hat zwei. #sprecher:erzaehler}
+    {not bugGesehen: Mama ist mit dem Nachtbus gekommen und wartet schon an Bord, die Tasche über der Schulter. Das Notzelt in Port Delacroix braucht Hände, und sie hat zwei. #sprecher:erzaehler}
     {not bugGesehen and not abschiedGesehen and not ambroseSchweigt():
         Port Delacroix. Ich kenne diesen Namen. #sprecher:ambrose #stimmung:traurig
         Ich kenne ihn sehr gut. #sprecher:ambrose #stimmung:traurig
@@ -357,7 +362,7 @@ Hol dir die Nadel im Club, dann kennt man dich. #sprecher:faehrmann #stimmung:na
 -> END
 
 === werbetafel ===
-Auf der Werbetafel leuchtet ZERO in weißer Schrift auf schwarzem Grund: „Nie wieder Fehler.“ #sprecher:erzaehler
+Auf der Werbetafel leuchtet ZERO in weißer Schrift auf blauem Grund: „No more mistakes.“ Nie wieder Fehler. #sprecher:erzaehler
 {abschiedGesehen or ambroseSchweigt(): -> END}
 {tabletNachtGesehen: Ambrose sieht lange hin. Er sagt nichts dazu. #sprecher:erzaehler|Nie wieder Fehler. Das ist ein großes Versprechen. #sprecher:ambrose #stimmung:nachdenklich}
 -> END

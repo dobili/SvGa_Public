@@ -46,7 +46,7 @@ test("Gesprächsprobe: Ambrose flüstert neben dem Helden", async () => {
   const wissen = kartenwissen(daten, KARTE, await liesStand(seite));
   const ding = wissen.dinge.find((d) => d.name === DING);
   expect(ding, `${DING} auf ${KARTE}`).toBeTruthy();
-  const gang = await geheAn(lauf, wissen, ding?.felder ?? []);
+  const gang = await geheAn(lauf, wissen, ding?.felder ?? [], ding?.name);
   // Feld des Helden vor und nach dem Gespräch (Befund des Autors 28.11.2026: nach dem Gespräch
   // mit Juno stand der Held wieder vor der Haustür).
   const vorher = (await liesLage(seite)).kachel;

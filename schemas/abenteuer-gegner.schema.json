@@ -119,6 +119,17 @@
               "type": "integer",
               "minimum": 0,
               "maximum": 100
+            },
+            "alsSchwarz": {
+              "description": "Eröffnungen, wenn der Gegner Schwarz hat (Ansage gegen Spiel, 8.12.2026); fehlt: eroeffnungen. Eine Linie wie e4 e5 Qh5 kann nur Weiß spielen",
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 40,
+              "items": { "type": "string", "maxLength": 120 }
+            },
+            "system": {
+              "description": "Die eigenen Züge der Linie auch spielen, wenn der Held abweicht, solange sie regelgerecht sind (Systemeröffnung, 8.12.2026)",
+              "type": "boolean"
             }
           }
         }

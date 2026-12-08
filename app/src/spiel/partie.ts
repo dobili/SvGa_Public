@@ -103,6 +103,12 @@ export interface Partieeinstellung {
    */
   readonly eroeffnung: string | null;
   /**
+   * Seit 8.12.2026 (Abenteuer, Ansage gegen Spiel): Der Bot spielt die eigenen Züge der Linie
+   * aus „praxis:Name“ auch nach einer Abweichung des Gegenübers, solange sie regelgerecht sind
+   * (engine/praxisbuch.ts systemzug). Fehlt: nur solange die Partie der Linie folgt.
+   */
+  readonly eroeffnungSystem?: boolean;
+  /**
    * Seit 0.2.117: eine aus PGN eingelesene Partie mit den Namen aus White und Black
    * (spiel/pgnimport.ts); fehlend bei allen in der App gespielten Partien.
    */

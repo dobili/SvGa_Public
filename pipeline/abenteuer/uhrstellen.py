@@ -37,7 +37,12 @@ DIALOGE = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer" / "dialo
 ZEITWORTE = re.compile(
     r"(Am (nächsten )?(Abend|Morgen)|^\s*-?\s*(Abend|Nacht)\.|In der Nacht|Es wird dunkel|dämmert"
     r"|Mitternacht|Sonnenuntergang|Sonnenaufgang|Sonne berührt den Rand"
-    r"|dunkel geworden|Nachmittag vergeht|Abendsonne|Laternen gehen an|gehen die Laternen an|Morgengrauen)"
+    r"|dunkel geworden|Nachmittag vergeht|Abendsonne|Laternen gehen an|gehen die Laternen an|Morgengrauen"
+    # Spieltest Akt 2 (8.12.2026, Bündel A): Abendzug, Feier bis halb zwei, Wochentage, Tage und
+    # Monate, die vergehen, Schichtwechsel. Tage und Wochen stellt `#uhr:tag+9` (spieluhr.ts).
+    r"|Abendzug|Abendbus|durch die Dunkelheit|Um eins|Um halb zwei|Es dauert \w+ (Tage|Wochen)"
+    r"|\w+ Tage später|Jetzt ist (Januar|Februar|März)|von der (Früh|Nacht)schicht"
+    r"|^\s*-?\s*Am (Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)\b)"
 )
 LICHTWECHSEL = re.compile(r"#licht:(abend|nacht|tag)\b")
 
@@ -63,6 +68,10 @@ GEPRUEFT = {
     ),
     ("jahrmarkt.ink", "{~Das Riesenrad dreht sich langsam."): (
         "zufällige Ansichten des Riesenrads bei jedem Ansehen, eine davon „am Abend“"
+    ),
+    ("maple-falls-aussen.ink", "Am Samstag steht ein Junge mit Kappe"): (
+        "Nebenquest Lily (Akt 1) zu beliebiger Zeit; ein Tagessprung verschöbe die Hauptgeschichte, "
+        "der Samstag ist Lilys Kreidetag, nicht der Tag der Uhr"
     ),
     ("port-delacroix-musikhaus.ink", "Sie gibt dir ein zerknittertes Blatt"): (
         "„die Startstellung des Abends“ meint das Programm, nicht die Uhrzeit"

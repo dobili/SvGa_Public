@@ -823,6 +823,11 @@
       "name": "wardTreppe",
       "feld": [51, 35],
       "blick": "oben"
+    },
+    {
+      "name": "junoAbschied",
+      "feld": [42, 35],
+      "blick": "links"
     }
   ],
   "belebung": [

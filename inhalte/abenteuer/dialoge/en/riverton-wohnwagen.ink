@@ -53,7 +53,7 @@ It's cold and heavy. #sprecher:erzaehler #pause:2
 // Kapitel 22, Schluss: draußen am Fluss. Ambrose will zum ersten Mal wirklich eine Antwort.
 === slick_fluss ===
 // Gutachten K2.4 und K2.5: drei Schläge mit Stille; Ambrose antwortet in keinem Zweig.
-Outside, the river runs black under the bridge. Up in the park the lights are on, in ten places now. #sprecher:erzaehler #musik:aus #geraeusch:fluss
+Outside, the river runs black under the bridge. Up in the park the lights are on, in ten places now. #sprecher:erzaehler #musik:aus #geraeusch:fluss #uhr:abend
 A barrier already stands in front of the pavilion, Slick said. They are stacking crates beside it. #sprecher:erzaehler
 Slick is right. #sprecher:ambrose #stimmung:nachdenklich #pause:2
 He's right, and it's a wrong, and I'd like to tell the city council something you don't say in front of children. #sprecher:ambrose #stimmung:bitter
@@ -86,7 +86,7 @@ Four boards. Then they need you. #sprecher:ambrose #stimmung:nachdenklich
 
 === heimfahrt ===
 * [Take the evening train home]
-    The train rattles through the dark. Juno falls asleep after two stops, her head against the window. #sprecher:erzaehler #szenenbild:nachtzug
+    The train rattles through the dark. Juno falls asleep after two stops, her head against the window. #sprecher:erzaehler #szenenbild:nachtzug #uhr:abend
     ~ reise("mapleFalls.wohnzimmer", "haustuer")
     -> END
 * [Stay in Riverton a while longer]

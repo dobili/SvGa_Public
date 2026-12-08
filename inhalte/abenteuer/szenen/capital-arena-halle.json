@@ -381,6 +381,31 @@
       "blick": "links"
     },
     {
+      "name": "slickHalle",
+      "feld": [3, 8],
+      "blick": "unten"
+    },
+    {
+      "name": "tamsinHalle",
+      "feld": [4, 8],
+      "blick": "links"
+    },
+    {
+      "name": "bigJoeHalle",
+      "feld": [20, 8],
+      "blick": "unten"
+    },
+    {
+      "name": "miraHalle",
+      "feld": [19, 8],
+      "blick": "unten"
+    },
+    {
+      "name": "wardHalle",
+      "feld": [28, 18],
+      "blick": "oben"
+    },
+    {
       "name": "juno",
       "feld": [19, 18],
       "sitzt": "links"

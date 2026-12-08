@@ -34,7 +34,7 @@ function zustandsname(datei, basis) {
 
 /**
  * Was die App aus orte.json laden kann: Kartendateien (Grundkarte und Zustände) und die Namen der
- * Hintergründe (<kennung>.png, <kennung>-<zustand>.png).
+ * Hintergründe (<kennung>.png, <kennung>-<zustand>.png, je Jahreszeit nach dem Stand dazu .<jahreszeit>).
  * Beispiel: mapleFalls.wohnzimmer mit Zustand „ausgepackt“ → maple-falls-wohnzimmer.json,
  * maple-falls-wohnzimmer-ausgepackt.json, mapleFalls.wohnzimmer.png, mapleFalls.wohnzimmer-ausgepackt.png.
  */
@@ -44,10 +44,18 @@ export function ladbareKarten(orte) {
   for (const ort of orte.orte) {
     for (const karte of ort.karten) {
       dateien.add(`${stamm(karte.datei)}.json`);
-      hintergruende.add(`${karte.kennung}.png`);
-      for (const datei of Object.values(karte.zustaende ?? {})) {
-        dateien.add(`${stamm(datei)}.json`);
-        hintergruende.add(`${karte.kennung}-${zustandsname(datei, karte.datei)}.png`);
+      // Hintergründe je Jahreszeit nach dem Stand (oberwelt/kartenjahreszeit.ts): <name>.<jahreszeit>.png;
+      // ins Paket kommen nur die, die kartenbild.py gezeichnet hat.
+      const zeiten = ["", ...new Set(Object.values(karte.jahreszeit_zustaende ?? {}))];
+      const namen = [
+        karte.kennung,
+        ...Object.values(karte.zustaende ?? {}).map(
+          (datei) => `${karte.kennung}-${zustandsname(datei, karte.datei)}`,
+        ),
+      ];
+      for (const datei of Object.values(karte.zustaende ?? {})) dateien.add(`${stamm(datei)}.json`);
+      for (const name of namen) {
+        for (const zeit of zeiten) hintergruende.add(`${name}${zeit ? `.${zeit}` : ""}.png`);
       }
     }
   }

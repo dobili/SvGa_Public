@@ -91,6 +91,13 @@ GEPRUEFT: dict[str, str] = {
         "Z-1 ist der Greifarm-Automat an der Tankstelle (Möbel cp8Greifarm, Auslöser greifarm); "
         "er zeigt seinen Satz auf der Anzeige"
     ),
+    # Prüfung 5 „handelt“ (Spieltest Akt 4, 8.12.2026), angesehen am 8.12.2026.
+    "handelt:juno:maple-falls-wohnzimmer.nicht_ironwood@mapleFalls.wohnzimmer": (
+        "Juno wartet draußen vor der Haustür; die nächste Zeile reist nach mapleFalls.aussen, wo sie steht"
+    ),
+    "handelt:pruitt:herausforderer-9.nora_gaestebuch_ende@ghostTown.hotel": (
+        "Ankündigung: Mr. Pruitt kommt später zum Friedhof nach, er handelt nicht im Hotel"
+    ),
 } | {
     f"{pruefung}:{figur}:weg-ironwood-silicon.{knoten}@wegIronwoodSilicon.glasbruecke": GLASBRUECKE
     for pruefung, figur, knoten in (
@@ -130,6 +137,12 @@ GEMELDET: dict[str, str] = {
     # „Wren“ ist hier Wren Okoro, nicht Tobias Wren (Nachname in den Spieltexten).
     "genannt:tobias:weg-delacroix-desert.ereignis_seilschaft@wegDelacroixDesert.felsbogen": KLETTERINNEN,
     "genannt:tobias:weg-delacroix-desert.seilschaft_nochmal@wegDelacroixDesert.felsbogen": KLETTERINNEN,
+    "handelt:tobias:weg-delacroix-desert.seilschaft_ende@wegDelacroixDesert.felsbogen": KLETTERINNEN,
+    "handelt:tamsin:riverton-bahnhofshalle.harlan_spaeter@riverton.bahnhofshalle": (
+        "Tamsin spielt im Text auf der Bank unter der Uhr gegen Mr. Harlan, steht aber nicht in der "
+        "Bahnhofshalle. Vorschlag: riverton.tamsinHalle neben Harlan mit wenn slickAbschiedGesehen und "
+        "slickBeobachtenBestanden (dann ist sie nicht mehr am Pavillon), Szene und Kartenbau"
+    ),
     "sprecher:ruben:riverton-aussen.anleger_schild@riverton.aussen": RUBEN,
     "sprecher:ruben:ironwood-aussen.anleger@ironwood.aussen": RUBEN,
     "sprecher:henrik:lockport-aussen.taue_geloest@lockport.aussen": (

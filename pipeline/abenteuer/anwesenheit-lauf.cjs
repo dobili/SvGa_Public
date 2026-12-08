@@ -65,7 +65,11 @@ function begleiter(welt, st, karte) {
     .map((n) => n.trim())
     .filter(Boolean);
   const ort = welt.karteZuOrt[karte];
-  for (const b of ort?.begleiter || []) if (gilt(st, b.wenn)) namen.push(b.name);
+  for (const b of ort?.begleiter || []) {
+    // `wenn_karte`: auf dieser Karte nur mit dieser Bedingung (regeln/gefolge.ts, begleitetHier).
+    const aufKarte = (b.wenn_karte || {})[karte];
+    if (gilt(st, b.wenn) && (!aufKarte || gilt(st, aufKarte))) namen.push(b.name);
+  }
   return new Set(namen);
 }
 

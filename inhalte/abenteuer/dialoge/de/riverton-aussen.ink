@@ -52,6 +52,7 @@ VAR nadelCedarCreek = 0
 VAR clubkampfRivertonBesprochen = false
 // verbotGesehen setzt maple-falls-wohnzimmer.nicht_ironwood (Lektorat Akt 2).
 VAR verbotGesehen = false
+VAR ankunftIronwoodGesehen = false
 VAR nadelIronwood = 0
 VAR endeAkt3Gesehen = false
 VAR eliGesehen = false
@@ -61,6 +62,8 @@ VAR abschiedGesehen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+// Wetter der Karte (oberwelt/kartenjahreszeit.ts): „schnee“ nach dem Kauf des Werks, sonst „regen“.
+VAR wetter = ""
 VAR ablauf = "szene"
 
 // ---------------------------------------------------------------- Ankunft
@@ -108,7 +111,8 @@ Zurück auf den Feldweg am Bahndamm. Der Zug wäre schneller, aber der Weg ist s
 }
 {nadelRiverton > 0:
     Der Treidelpfad am Kanal führt nach Ironwood. Zu Fuß ist es weit, mit dem Rad geht es schneller. #sprecher:erzaehler
-    {not abschiedGesehen:
+    // Spieltest Akt 2 (8.12.2026, Bündel G): Wer schon in Ironwood war, hört keinen Erstbesuch.
+    {not abschiedGesehen and not ankunftIronwoodGesehen:
         Ironwood. Dort riecht die Luft nach Eisen, sagt man. #sprecher:ambrose #stimmung:laechelt
         Gehen wir. #sprecher:ambrose #stimmung:laechelt
     }
@@ -241,7 +245,7 @@ Dann gehen die roten Lichter an den Kameras aus. Ihr Lächeln fällt herunter wi
 Kann ich jetzt kurz sitzen? #sprecher:nova #stimmung:nachdenklich
 * [Juno ansehen]
 * [Weiter zusehen]
-- Sie fragt niemanden. Sie setzt sich auf die Kante des Podiums, in den Regen. #sprecher:erzaehler
+- Sie fragt niemanden. Sie setzt sich auf die Kante des Podiums, {wetter == "schnee":in den Schnee|in den Regen}. #sprecher:erzaehler
 Nova Sinclair. Landesmeisterin. #sprecher:juno #stimmung:ueberrascht
 Der Highschools. Die hat noch nie verloren. #sprecher:juno #stimmung:ueberrascht
 -> END
@@ -286,7 +290,7 @@ Sie machen keine Fehler. Das ist der Punkt. #sprecher:victor #stimmung:bitter
 - bildschirmtischeGesehen: -> bildschirmtische_wieder
 }
 ~ bildschirmtischeGesehen = true
-Auf der Wiese stehen sechs Tische in einer Reihe, weiß, mit Bildschirmen, die im Regen leuchten. Über jedem ein kleines Dach aus Glas. #sprecher:erzaehler #musik:konzern.flaeche
+Auf der Wiese stehen sechs Tische in einer Reihe, weiß, mit Bildschirmen, die {wetter == "schnee":im Schneetreiben|im Regen} leuchten. Über jedem ein kleines Dach aus Glas. #sprecher:erzaehler #musik:konzern.flaeche
 Auf einem läuft eine Partie. Niemand sitzt davor. #sprecher:erzaehler
 Die Figuren ziehen von selbst, wie Wasser einen Hang hinunter. #sprecher:erzaehler
 * [„Ambrose?“]

@@ -9,6 +9,7 @@
  * und Gedanken.
  * Abhängigkeiten: keine.
  */
+import { seitlichZuerst, type Besetztfrage } from "./feldbelegung";
 
 /** Blickrichtung wie in der Szene. */
 export type Blick = "oben" | "unten" | "links" | "rechts";
@@ -59,14 +60,17 @@ export function begleiterfelder(held: Kachelfeld, blick: Blick): readonly Kachel
  * Eingaben: Feld und Blick des Helden; `frei` sagt, ob ein Feld begehbar und unbesetzt ist (keine
  * Wand, kein Möbel, keine Figur). Beispiel: Held (5, 5) schaut nach oben, rechts steht eine Wand →
  * (4, 5). Sonderfall: Ist ringsum nichts frei (enger Steg), erscheint er nicht auf der Karte; das
- * Porträt im Gespräch bleibt.
+ * Porträt im Gespräch bleibt. `andere`: wo andere Figuren stehen (ohne den Helden); Felder direkt
+ * über oder unter ihnen kommen zuletzt (regeln/feldbelegung.ts).
  */
 export function begleiterfeld(
   held: Kachelfeld,
   blick: Blick,
   frei: (x: number, y: number) => boolean,
+  andere: Besetztfrage = () => false,
 ): Kachelfeld | null {
-  return begleiterfelder(held, blick).find((f) => frei(f.x, f.y)) ?? null;
+  // Nicht direkt über oder unter einer anderen Figur (Ambrose deckte Juno zu, feldbelegung.ts).
+  return seitlichZuerst(begleiterfelder(held, blick), andere).find((f) => frei(f.x, f.y)) ?? null;
 }
 
 /**

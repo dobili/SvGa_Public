@@ -390,7 +390,8 @@
         "art": "partie"
       },
       "startstellung": {
-        "art": "grundstellung"
+        "art": "eroeffnung",
+        "zuege": ["d4", "d5", "c4"]
       },
       "kartenErlaubt": true,
       "momente": [
@@ -1012,9 +1013,7 @@
         "art": "grundstellung"
       },
       "kartenErlaubt": true,
-      "freieKarten": [
-        "mentorzug"
-      ],
+      "freieKarten": ["mentorzug"],
       "abgelenktAb": {
         "halbzug": 40,
         "faktor": 1.5
@@ -1372,11 +1371,7 @@
         "sekunden": 180,
         "zuschlag": 2
       },
-      "kandidaten": [
-        "g6",
-        "Qe7",
-        "Nf6"
-      ]
+      "kandidaten": ["g6", "Qe7", "Nf6"]
     },
     {
       "kennung": "wegRivertonIronwood.dime",
@@ -1403,42 +1398,9 @@
           "c5"
         ],
         "alternativen": [
-          [
-            "e4",
-            "e6",
-            "d4",
-            "d5",
-            "e5",
-            "c5",
-            "c3",
-            "Nc6",
-            "Nf3",
-            "Qb6"
-          ],
-          [
-            "c4",
-            "e5",
-            "Nc3",
-            "Nf6",
-            "Nf3",
-            "Nc6",
-            "g3",
-            "d5",
-            "cxd5",
-            "Nxd5"
-          ],
-          [
-            "e4",
-            "d5",
-            "exd5",
-            "Qxd5",
-            "Nc3",
-            "Qa5",
-            "d4",
-            "Nf6",
-            "Nf3",
-            "Bf5"
-          ]
+          ["e4", "e6", "d4", "d5", "e5", "c5", "c3", "Nc6", "Nf3", "Qb6"],
+          ["c4", "e5", "Nc3", "Nf6", "Nf3", "Nc6", "g3", "d5", "cxd5", "Nxd5"],
+          ["e4", "d5", "exd5", "Qxd5", "Nc3", "Qa5", "d4", "Nf6", "Nf3", "Bf5"]
         ]
       },
       "kartenErlaubt": true,
@@ -1661,16 +1623,7 @@
       },
       "startstellung": {
         "art": "eroeffnung",
-        "zuege": [
-          "e4",
-          "e5",
-          "Nf3",
-          "Nf6",
-          "Nxe5",
-          "d6",
-          "Nf3",
-          "Nxe4"
-        ]
+        "zuege": ["e4", "e5", "Nf3", "Nf6", "Nxe5", "d6", "Nf3", "Nxe4"]
       },
       "kartenErlaubt": true,
       "erzaehlung": {

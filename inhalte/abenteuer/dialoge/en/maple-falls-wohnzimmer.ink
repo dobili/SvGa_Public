@@ -260,7 +260,7 @@ Don't lose the board. #sprecher:mutter #stimmung:froh
 // vier Töne, abgebrochen (Klangplan `mama`). Porträt „erzählt“, dann „denkt nach“.
 ~ mamaFotoGesehen = true
 You put the photo on the kitchen table. Where the note used to lie. #sprecher:erzaehler #musik:aus #geraeusch:kuehlschrank
-Mom comes home from the early shift. Coat, bag, have you eaten. #sprecher:erzaehler
+Mom has just come home from the early shift. Coat still on, bag over her shoulder, have you eaten. #sprecher:erzaehler #uhr:15
 Then she sees it. #sprecher:erzaehler
 * [“I found this.”]
 - She sits down. Not on the chair she's standing at. #sprecher:erzaehler
@@ -458,7 +458,7 @@ Mom pays. You walk home together, hands in your jacket pockets. #sprecher:erzaeh
 ~ verbotGesehen = true
 ~ setzeSzene("akt2.verbot")
 // Spieltest 2 (17.11.2026): Juno hat den Zettel in Riverton schon angekündigt (riverton-wohnwagen.turnier_nachricht), deshalb liegt er hier nur noch da.
-Coach Delgado's flyer is on the kitchen table, just like Juno said. #sprecher:erzaehler #musik:aus #geraeusch:kuehlschrank
+Coach Delgado's flyer is on the kitchen table, just like Juno said. #sprecher:erzaehler #musik:aus #geraeusch:kuehlschrank #uhr:abend
 Copied crooked: “Friendly tournament at the Steelworkers' Club Ironwood. Four boards. We're going!!!” #sprecher:erzaehler #bild:zettel_ironwood
 At the bottom there's a blank line for a signature. You put it next to Mom's mug. #sprecher:erzaehler #bild:aus
 Mom reads it standing up, coat already on, keys in her hand. Her eyes stop. #sprecher:erzaehler
@@ -470,7 +470,7 @@ Not Ironwood. #sprecher:mutter #stimmung:verschlossen
 - She puts the flyer down, writing side down. #sprecher:erzaehler
 You go to Riverton, you walk through forests, I say yes to everything. This one time I'm saying no. #sprecher:mutter #stimmung:bitter
 Don't ask. Please, not today. #sprecher:mutter #stimmung:verschlossen
-Then she's at the door, and the door is shut. The car starts and rolls down the driveway – night shift. #sprecher:erzaehler #klang:wagen
+Then she's at the door, and the door is shut. The car starts and rolls down the driveway – night shift. #sprecher:erzaehler #klang:wagen #gehe:mutter>haustuer
 Your mother is afraid. Of a town, which is rare. #sprecher:ambrose #stimmung:nachdenklich #musik:mapleFalls.klavier
 People are afraid of other people, of debts, of the dentist. But of a town. #sprecher:ambrose #stimmung:nachdenklich
 // Lektorat 27.11.2026: Mama sagt „Nicht Ironwood.“, nicht „nicht zum Turnier“. Die Unterscheidung
@@ -486,7 +486,7 @@ For the first time since Riverton, something interests him more than the tables.
 // vor der Tür. Jetzt klingelt sie, {held} geht hinaus, und das Gespräch mit dem Rad führt sie vor
 // dem Haus (maple-falls-aussen.juno_fahrrad).
 // Lektorat 1.12.2026: Das grüne Rad ist {held}s eigenes, wenn Mrs. Albescu es geschenkt hat (Nebenquest).
-On Saturday a bicycle bell rings outside. Juno is waiting at the front door{fahrradErhalten:, already next to your green bike| with a borrowed green bike}. #sprecher:erzaehler #klang:fahrradklingel #geraeusch:aus
+On Saturday a bicycle bell rings outside. Juno is waiting at the front door{fahrradErhalten:, already next to your green bike| with a borrowed green bike}. #sprecher:erzaehler #klang:fahrradklingel #geraeusch:aus #uhr:9+5
 ~ reise("mapleFalls.aussen", "start")
 -> END
 

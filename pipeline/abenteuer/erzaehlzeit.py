@@ -64,8 +64,8 @@ GEPRUEFT: dict[str, str] = {
     # Anwesenheit (28.11.2026): Mama auf den Stufen spielt beim Betreten der Außenkarte (Eingang).
     "port-delacroix-turnhalle:vorwurf_ende:Du gehst hinaus in den Regen": "Der Weg hinaus; danach "
     "wechselt die Karte (reise, Eingang der Außenkarte mit vorwurf_stufen).",
-    "port-delacroix-turnhalle:vorwurf_stufen:Draußen auf den Stufen setzt Mama sich": "Eingang der "
-    "Außenkarte; Mama (mamaStufen) kommt im Gespräch zu dir (#gehe).",
+    "port-delacroix-turnhalle:vorwurf_stufen:Es ist Abend geworden. Mama kommt im Kittel": "Eingang "
+    "der Außenkarte; Mama (mamaStufen) kommt im Gespräch aus dem Notzelt zu dir (#gehe).",
     "capital-arena-aussen:treppe_gaeste:{~Sie winken dir zu": "Gäste vor der Treppe, die Halle liegt "
     "vor dir; kein Weg im Gespräch.",
     "ironwood-aussen:bus_silicon_bay_abfahrt:Im Dezember, auf der Treppe vor der Schule": "Erzählter "
@@ -80,8 +80,6 @@ GEPRUEFT: dict[str, str] = {
     "maple-falls-aussen:juno_trifft:An der Bushaltestelle steht ein Mädchen": "„geht auf“: ihr Gesicht.",
     "ironwood-kantine:big_joe:Es riecht nach Kaffee, Eisen und nassen Jacken": "Stimmung im Raum, in "
     "dem man schon steht.",
-    "ironwood-mamas-zimmer:oma_ruth:Ein kleines Zimmer unter dem Dach": "Oma Ruth führt im Gespräch "
-    "hinauf („Komm. Ich zeig dir was.“).",
     "maple-falls-wohnzimmer:diner_abend:Es riecht nach Zwiebeln und Kaffee": "Mama lädt ins Diner ein; "
     "die Szene spielt dort.",
     "maple-falls-dachboden:abend_nach_sam:Ihr geht Sams Stellungen": "Teil der erzählten Abendszene "

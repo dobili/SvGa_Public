@@ -56,6 +56,7 @@ VAR clubkampfPortDelacroixGewertet = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
@@ -101,7 +102,10 @@ Zurück auf den Deichweg zur Fähre. #sprecher:erzaehler
 // Roman Kapitel 41, Anfang: Mama bleibt im Notzelt; der Held fährt allein mit dem Geigenkasten.
 === abschied_mama ===
 ~ abschiedPortDelacroixGesehen = true
-Am Bahnhof steht der Wüstenzug nach Westen. Mama bleibt hier; das Notzelt braucht sie noch zwei Wochen. #sprecher:erzaehler #gehe:mamaBahnhof>held
+// Spieltest Akt 3 (234, Bündel A und D): Abschied am Morgen, die Fahrt dauert bis Mittag, und
+// der Zug fährt wirklich: am Ende reise() zum Canyonpfad, auch wenn man Mama am Bahnhof anspricht
+// statt den Übergang zu nehmen (sonst blieb der Held nach dem Abschied in Port Delacroix).
+Am Morgen steht am Bahnhof der Wüstenzug nach Westen. Mama bleibt hier; das Notzelt braucht sie noch zwei Wochen. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen
 Fahr, {held}. In sechs Monaten bist du weitergekommen als ich in fünfundzwanzig Jahren. #sprecher:mutter #stimmung:laechelt
 Ich hole dich ein. #sprecher:mutter #stimmung:laechelt
 * [Mama umarmen]
@@ -116,6 +120,8 @@ Ich hole dich ein. #sprecher:mutter #stimmung:laechelt
     Im Zug liegt der Geigenkasten neben dir auf dem Sitz. Der Deckel ist zu. #sprecher:erzaehler #szenenbild:wuestenzug
     Aus dem Kasten kommt kein Laut. Draußen wird das Land flach und dann rot. #sprecher:erzaehler
 }
+Gegen Mittag hält der Zug an einem einsamen Bahnsteig am Canyon. Du steigst aus. #sprecher:erzaehler #uhr:tag
+~ reise("wegDelacroixDesert.canyonpfad", "zurueckDelacroix")
 -> END
 
 // ---------------------------------------------------------------- Bretter sammeln (Besuch 1)
@@ -197,6 +203,8 @@ Dann sieht er weg. #sprecher:erzaehler
 „Bring den Springer mal vorbei, er fehlt uns. – S.“ #sprecher:erzaehler
 Du liest sie dreimal. #sprecher:erzaehler
 {ausgangPortDelacroixBatiste == "sieg": Dann baust du auf Junos Reisebrett die Stellung von Batiste auf und spielst sie allein durch, bis du verstehst, was du getan hast. #sprecher:erzaehler}
+// Spieltest Akt 3 (231, Bündel D): „Zum Zelt gehen“ führt hinaus vor die Turnhalle.
+~ reise("portDelacroix.aussen", "turnhalleTuer")
 -> END
 
 === haus_ohne_auftrag ===
@@ -204,7 +212,8 @@ Ein Haus mit neu gestrichener Tür. Drinnen räumt jemand Kisten. #sprecher:erza
 -> END
 
 === haus_schon_besucht ===
-Hier warst du schon. Jemand winkt dir aus dem Fenster zu. #sprecher:erzaehler
+// Spieltest Akt 3 (Bündel B): nachts winkt niemand mehr.
+{tageszeit == "nacht":Hier warst du schon. Hinter den Fenstern ist es dunkel.|Hier warst du schon. Jemand winkt dir aus dem Fenster zu.} #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Mr. Batiste am Kai
@@ -335,7 +344,7 @@ Karten hab ich auch. Der Erlös geht ins Musikhaus. #sprecher:arceneaux #stimmun
 - musikhausOffen:
     Der Bauzaun ist weg. Am Musikhaus hängt ein neues Schild, und drinnen spielt jemand. #sprecher:erzaehler
 - angesehenBauzaun:
-    Hinter dem Bauzaun hämmert jemand. Das Musikhaus wird wieder. #sprecher:erzaehler
+    {tageszeit == "nacht":Hinter dem Bauzaun ist es still. Morgen wird weitergehämmert.|Hinter dem Bauzaun hämmert jemand. Das Musikhaus wird wieder.} #sprecher:erzaehler
 - else:
     ~ angesehenBauzaun = true
     Ein Bauzaun mit blauer Plane vor dem Musikhaus. Ein Schild: „Betreten verboten. Musik erlaubt.“ #sprecher:erzaehler

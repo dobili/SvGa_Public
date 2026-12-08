@@ -14,12 +14,14 @@ VAR abschiedGesehen = false
 {not bergladenGesehen:
     ~ bergladenGesehen = true
     The mountain shop smells of hemp and wax. Ropes hang from the ceiling, and on the wall are maps of every peak. #sprecher:erzaehler
-    On the counter stand a tin can and a sign: “At Ward's cabin. Help yourselves. Stay honest.” #sprecher:erzaehler
+    // Spieltest Akt 4 (Bündel B, 8.12.2026): Hinter der Theke steht die Aushilfe (Statist ladenhilfe);
+    // das Schild sagte „Bedient euch“, als wäre niemand da.
+    On the counter stands a sign: “At Ward's cabin. The assistant takes the money. Stay honest.” #sprecher:erzaehler
     {not abschiedGesehen:
-        A shop that trusts people. In my day it wouldn't have lasted a week. #sprecher:ambrose #stimmung:lacht
+        The owner would rather play chess than sell. A man after my own heart. #sprecher:ambrose #stimmung:lacht
     }
 - else:
-    The tin can on the counter jingles. “Stay honest.” #sprecher:erzaehler
+    The assistant behind the counter nods at you. The sign says: “Stay honest.” #sprecher:erzaehler
 }
 ~ oeffneLaden("summitCity.bergladen")
 -> END

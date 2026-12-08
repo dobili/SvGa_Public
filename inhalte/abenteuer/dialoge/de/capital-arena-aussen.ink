@@ -184,7 +184,7 @@ Das hier sind dreitausend. Und kein Einziger raucht. #sprecher:ambrose #stimmung
 // Abspann und Reise kommen aber erst am Ende des Gesprächs. Wer mitten im Abschied die App schloss,
 // fand danach nur noch „Auf der Treppe … still geworden“, ohne Abspann und Epilog (schwacher
 // Spieler im Spieler-Durchlauf, 19.11.2026). So beginnt der Abschied nach dem Neuladen von vorn.
-Der Abend ist lang und golden. Kinder aus acht Städten rennen zwischen den Fahnenmasten herum. #sprecher:erzaehler #musik:abschied.treppe
+Der Abend ist lang und golden. Kinder aus acht Städten rennen zwischen den Fahnenmasten herum. #sprecher:erzaehler #musik:abschied.treppe #uhr:abend #licht:abend
 Du setzt dich auf die Treppe, ganz oben. #sprecher:erzaehler
 Du legst das alte Brett auf die Stufe und stellst die Figuren von Junos Reisebrett darauf. Die Schlussstellung der Fernpartie, so wie sie im Saloon stand. #sprecher:erzaehler
 Er sitzt neben dir, die Hände auf den Knien. Durch ihn hindurch siehst du die Fahnen. #sprecher:erzaehler
@@ -242,10 +242,10 @@ Nein. Dieses eine Mal nicht später. #sprecher:ambrose #stimmung:lacht #musik:am
 
 === abschied_ende ===
 ~ abschiedGesehen = true
-Das Licht verändert sich, wie wenn eine Wolke weiterzieht. Du stehst allein auf der Treppe. #sprecher:erzaehler #pause:3
+Das Licht verändert sich, wie wenn eine Wolke weiterzieht. Du stehst allein auf der Treppe. #sprecher:erzaehler #pause:3 #figur:ambrose:aus
 Auf der Stufe liegt ein Brett aus altem Holz, darauf die Schlussstellung. Am Rand eingebrannte Buchstaben. #sprecher:erzaehler
 Das Holz ist warm von der Sonne. #sprecher:erzaehler
-Jemand setzt sich neben dich. Juno, mit zwei Tagebüchern auf dem Schoß. #sprecher:erzaehler
+Jemand setzt sich neben dich. Juno, mit zwei Tagebüchern auf dem Schoß. #sprecher:erzaehler #gehe:junoAbschied>held
 Das obere ist aufgeschlagen, bei der Seite mit dem Glitzerrahmen. #sprecher:erzaehler
 Sie hält dir den Stift hin. Du überlegst lange. #sprecher:erzaehler
 Dann schreibst du, in deiner eigenen Schrift: Er ist angekommen. #sprecher:erzaehler #pause:2

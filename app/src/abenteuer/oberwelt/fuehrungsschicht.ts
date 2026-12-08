@@ -56,6 +56,7 @@ import {
 import { mitSchritt, punktAuf, stelleAuf, type Begehbar, type Zellfrei } from "./standlage";
 import { tiefeIn } from "./stehtiefe";
 import { sichtbarZuerst } from "./durchblick";
+import { seitlichGestuft, stellfeld } from "./feldfrei";
 import { feldVerdeckt } from "./durchblickschicht";
 import type { Tiefenmoebel } from "./heldtiefe";
 export type { Heldfuehrung } from "./heldfuehrung";
@@ -189,7 +190,9 @@ export function fuehre(z: Fuehrungszugang, auftrag: Wegauftrag, platz = true): P
   const start = kachelVon(wer, z.kachel);
   // Lieber in den zweiten Ring als in eine Bank oder unter eine Krone (durchblickschicht.ts).
   const suche = (ziele: readonly Feld[]) => wegZu(start, ziele, frei);
-  const gefunden = sichtbarZuerst([felder, weiter], suche, feldVerdeckt(z));
+  // Neben einer Figur lieber seitlich als direkt darüber oder darunter (feldfrei.ts).
+  const stufen = blickAuf ? seitlichGestuft(z.szene, z.held, z.kachel, wer, felder) : [felder];
+  const gefunden = sichtbarZuerst([...stufen, weiter], suche, feldVerdeckt(z));
   // Steht der Held im einzigen Durchgang, tritt er zur Seite, dann geht die Figur (ausweichweg).
   const seite = gefunden || wer === z.held || !platz ? null : seitenschritt(z, wer, auftrag, start);
   if (seite) return seite.then(() => fuehre(z, auftrag, false));
@@ -371,10 +374,11 @@ function aufstehen(z: Fuehrungszugang): void {
 export function stelle(z: Fuehrungszugang, auftrag: Stellauftrag): void {
   const figur = figurNamens(z, auftrag.wer);
   if (!figur) return;
-  // Stehend auf den Standpunkt (Steg: zwischen den Geländern), liegend auf die Mitte (Bett).
+  // Stehend auf den Standpunkt eines freien Felds (Steg, feldfrei.ts), liegend auf die Mitte (Bett).
+  const stand = { feld: auftrag.feld, frei: z.weg ?? z.frei };
   const ort = auftrag.liegt
     ? { x: (auftrag.feld.x + MITTE) * z.kachel, y: (auftrag.feld.y + MITTE) * z.kachel }
-    : punktAuf(z.weg ?? z.frei, auftrag.feld, z.kachel);
+    : punktAuf(stand.frei, stellfeld(z.szene, z.held, z.kachel, figur, stand), z.kachel);
   figur.setPosition(ort.x, ort.y);
   if (auftrag.liegt) legeHin(z, figur, auftrag.feld);
   else nimmDeckeWeg(figur.setDepth(tiefeIn(z, figur)));

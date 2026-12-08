@@ -31,3 +31,52 @@ def test_sprung_wird_gemeldet(monkeypatch):
     befunde = J.pruefe()
     assert any("Sprung" in b for b in befunde)
     assert any("nicht im Norden" in b for b in befunde)
+
+
+def test_riverton_und_kanalweg_sind_nachbarn():
+    """Ausgänge ohne ``karte`` in orte.json zählen auf der Karte, deren Szene sie hat (P6 Akt 2)."""
+    paare = J.nachbarn(J.lade_orte(), J.lade_szenen())
+    assert ("riverton.aussen", "wegRivertonIronwood.kanalweg") in paare
+    assert ("ironwood.aussen", "wegRivertonIronwood.bruecke") in paare
+
+
+def test_erster_schnee_nach_dem_kauf_im_ganzen_norden():
+    """Spieltest P6: Riverton im Schnee, Kanalweg, Brücke und Ironwood zur selben Zeit grün."""
+    szenen, eintraege = J.lade_szenen(), J.karteneintraege(J.lade_orte())
+    for karte in ("riverton.aussen", "wegRivertonIronwood.kanalweg", "wegRivertonIronwood.bruecke",
+                  "ironwood.aussen"):  # fmt: skip
+        zeiten = {(st, z) for st, _, z in J.zeitpunkte(eintraege[karte], szenen)}
+        assert ("Wintereinbruch und Akt 3", "winter") in zeiten, karte
+        assert ("Akt 2 nach der Nadel in Ironwood", "winter") not in zeiten, karte
+        assert ("Akt 4 und Finale", "winter") not in zeiten, karte
+
+
+def test_sprung_zur_selben_zeit_wird_gemeldet(monkeypatch):
+    """Schnee in einer Fassung neben Sommer in der Nachbarkarte zum selben Stand fällt auf."""
+    orte = J.lade_orte()
+    for ort in orte["orte"]:
+        for karte in ort["karten"]:
+            if karte["kennung"] == "wegRivertonIronwood.kanalweg":
+                del karte["jahreszeit_zustaende"]
+    monkeypatch.setattr(J, "lade_orte", lambda: orte)
+    befunde = J.pruefe()
+    assert any(b.startswith("Wintereinbruch und Akt 3: riverton.aussen") and "Sprung" in b for b in befunde)
+
+
+def test_alternative_hintergruende():
+    """kartenbild.py zeichnet je Fassung im Winter einen eigenen Hintergrund."""
+    alternativen = J.alternativen()
+    assert alternativen["riverton-aussen-tische-kaputt"] == {"winter"}
+    assert alternativen["weg-cedar-riverton-bahndamm"] == {"winter_mild"}
+    szene = J.fuer_jahreszeit(
+        {"objekte": [{"moebel": "wc5Wildblumen"}, {"moebel": "rv9PfuetzeKlein"}]}, "winter"
+    )
+    assert szene == {"objekte": [], "jahreszeit": "winter"}
+
+
+def test_wetterwoerter():
+    """Wetterwörter der Dialoge an Orten mit wechselndem Wetter haben eine Fassung je Wetter."""
+    from pipeline.abenteuer import jahreszeit_wetter as W
+
+    assert W.pruefe() == []
+    assert W.wetter_je_ort()["riverton"] == {"regen", "schnee"}

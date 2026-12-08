@@ -38,6 +38,7 @@ VAR hankGetroffen = false
 VAR priyaGetroffen = false
 VAR reiheHankBestanden = false
 VAR reihePriyaBestanden = false
+VAR turnierErklaert = false
 VAR ausgangIronwoodMama = ""
 VAR ausgangIronwoodClubkampf = ""
 VAR nadelIronwood = 0
@@ -139,6 +140,14 @@ You don't know. #sprecher:erzaehler
 -> END
 
 === big_joe_reihe_offen ===
+// Spieltest Akt 2 (8.12.2026, Bündel G): Das Freundschaftsturnier des Coachs kam nie vor. Big Joe
+// sagt einmal, was daraus wurde: Der Clubkampf ist das Turnier (Quest ironwood.turnier, Schritt 3).
+{not turnierErklaert and not reiheHankBestanden:
+    ~ turnierErklaert = true
+    And the friendly tournament? Four boards, the coach wrote. #sprecher:juno #stimmung:ueberrascht
+    Your coach called it off this morning. No signature, no bus. #sprecher:bigJoe #stimmung:nachdenklich
+    But whoever's already here gets to play. So that's our tournament. #sprecher:bigJoe #stimmung:laechelt
+}
 {not reiheHankBestanden:
     For the pin? First Hank, then Priya, then me. #sprecher:bigJoe #stimmung:laechelt
     Hank doesn't say much, but his pins do the talking. #sprecher:bigJoe #stimmung:laechelt
@@ -293,7 +302,7 @@ Are you staying? It'll get late. #sprecher:bigJoe #stimmung:laechelt
 === feier ===
 // Kapitel 28 (Roman): das Fest; bei Big Joes Pokal wird es kurz leise.
 ~ feierGesehen = true
-{kaufGesehen:Big Joe gets a ham out of the chest freezer in his garage.|Somebody fetches a ham from the cold room.} Priya climbs onto a chair and gives a speech about load-bearing structures. Everyone applauds. #sprecher:erzaehler #musik:ironwood.feier
+{kaufGesehen:Big Joe gets a ham out of the chest freezer in his garage.|Somebody fetches a ham from the cold room.} Priya climbs onto a chair and gives a speech about load-bearing structures. Everyone applauds. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend
 Hank, who usually says three words a day, tells Mama what became of everyone. In order, with years. #sprecher:erzaehler #schwenk:hank
 Laurie first came here at nine, holding her father's hand. Touched the steel board and said: It's cold. #sprecher:bigJoe #stimmung:froh #schwenk:held
 I'd already bought the trophy for 2001. Beforehand. #sprecher:bigJoe #stimmung:nachdenklich
@@ -303,7 +312,10 @@ In the cupboard. At my place. #sprecher:bigJoe #stimmung:traurig
 I couldn't give it back. And I couldn't put it on display either. #sprecher:bigJoe #stimmung:traurig
 Mama lays her hand on his arm. Nothing more. #sprecher:erzaehler #pause:2
 You've never seen Mama like this: red cheeks, sleeves pushed up, in the middle of people who call her Laurie. #sprecher:erzaehler #musik:ironwood.feier
-At one o'clock somebody sings. At half past one Juno is asleep across two chairs. #sprecher:erzaehler
+At one o'clock somebody sings. At half past one Juno is asleep across two chairs. #sprecher:erzaehler #uhr:1
+// Spieltest Akt 2 (8.12.2026, Bündel A): Die Feier endet in der Nacht; Big Joes Morgen danach
+// (big_joe_clubkampf.morgen) beginnt am Morgen, nicht um halb zwei in freier Oberwelt.
+In the morning the canteen smells of cold coffee. Somebody has put a work jacket over you. #sprecher:erzaehler #uhr:morgen
 ~ setzeZustand("ironwood.bigJoe", 1.4, "zustand.schlechtGeschlafen")
 -> END
 
@@ -335,7 +347,7 @@ At one o'clock somebody sings. At half past one Juno is asleep across two chairs
 {mamaInKantine: -> mama}
 ~ mamaInKantine = true
 // Szenenbild (29.11.2026): Fahrt und Warten vor Oma Ruths Haus, bevor die Kantine zu sehen ist.
-You drive on Saturday, in the car, Juno in the back seat. Mama talks about the weather the whole way. #sprecher:erzaehler #szenenbild:autofahrtIronwood
+You drive on Saturday, in the car, Juno in the back seat. Mama talks about the weather the whole way. #sprecher:erzaehler #szenenbild:autofahrtIronwood #uhr:10+6
 At the iron bridge she goes quiet. #sprecher:erzaehler
 In front of the house with the green railing she sits for a minute, hands on the steering wheel. #sprecher:erzaehler #pause:2
 What she and Grandma Ruth say at the door, you don't know. You stay in the car. #sprecher:erzaehler
@@ -363,7 +375,7 @@ I know. Now. #sprecher:bigJoe #stimmung:nachdenklich #musik:karte
 At the steel board. Mama has White. #sprecher:erzaehler #gehe:held>bigJoe>nebenbei #schwenk:held
 She looks at the pieces, one after another, as if she had to remember their names. #sprecher:erzaehler
 + [“I'm ready.”]
-    Her hand trembles as she touches the first pawn. Queen's pawn, two squares, then the one next to it. #sprecher:erzaehler
+    Her hand trembles as she touches the first pawn. Queen's pawn, two squares. You put yours against it, and she pushes the one next to it. #sprecher:erzaehler
     Queen's Gambit. She got that from me. #sprecher:bigJoe #stimmung:froh
     ~ beginnePartie("ironwood.mama")
     -> END

@@ -126,7 +126,7 @@ Back to the iron bridge and the canal path to Riverton. #sprecher:erzaehler
 
 === bus_riverton ===
 The bus to Riverton leaves from the station. It takes twenty minutes. #sprecher:erzaehler
-On foot it's half a day. #sprecher:erzaehler
+On foot, along the canal, it takes longer. #sprecher:erzaehler
 * [Get on]
     The bus rumbles over the bridge. Below, the canal glitters. #sprecher:erzaehler #szenenbild:busKanalbruecke
     ~ reise("riverton.aussen", "bahnhof")
@@ -162,14 +162,14 @@ Is he nice? Can he see me? #sprecher:juno #stimmung:froh
 Does he think my moves are terrible? #sprecher:juno #stimmung:froh
 Tell her that her rook died an honorable death in Cedar Creek. #sprecher:ambrose #stimmung:lachtOhneSpott
 She beams for a week. #sprecher:erzaehler
-Now it's January. At the stop by the highway the snow is packed hard. #sprecher:erzaehler #geraeusch:schnee_schritte
+Now it's January. At the stop by the highway the snow is packed hard. #sprecher:erzaehler #geraeusch:schnee_schritte #uhr:9+40
 The bus to Silicon Bay has its engine running. #sprecher:erzaehler #gehe:mamaBus>held
 I'm on night shift. All week. #sprecher:mutter #stimmung:nachdenklich
 Otherwise I'd come along. Juno, you keep an eye out. #sprecher:mutter #stimmung:nachdenklich
 I always keep an eye out. #sprecher:juno #stimmung:laechelt
 You lose your hat when you're wearing it. #sprecher:mutter #stimmung:lacht
 But I notice. #sprecher:juno #stimmung:laechelt
-Mom pulls you close, short and tight. Since Ironwood she does that more often. #sprecher:erzaehler
+Mom pulls you close, short and tight. Since her game at the steel board she does that more often. #sprecher:erzaehler
 Take a good look at everything. And don't believe everything that glitters. #sprecher:mutter #stimmung:nachdenklich
 I once played a tournament in one of those glass boxes. You freeze in there, and you don't know why. #sprecher:mutter #stimmung:denktNach
 Juno presses a small wooden box with stickers into your hand. On the lid, in pink letters: “Club Journal, Field Office.” #sprecher:erzaehler #bild:reisebrett
@@ -183,7 +183,7 @@ A city made of glass. I wonder how one plays chess in it? #sprecher:ambrose #sti
 
 === bus_silicon_bay_einsteigen ===
 * [Get on]
-    The bus pulls away, along the highway, to a rest stop outside the city of glass. #sprecher:erzaehler #szenenbild:fernbusWinter
+    The bus pulls away, south along the highway. The snow falls behind you, until at the coast there is only sand and palm trees by the road, in front of a rest stop outside the city of glass. #sprecher:erzaehler #szenenbild:fernbusWinter
     ~ reise("wegIronwoodSilicon.raststaette", "start")
     -> END
 * [Not yet]
@@ -313,7 +313,7 @@ What you buy here holds. #sprecher:edna #stimmung:stolz
 ~ kaufGesehen = true
 // Anwesenheit (28.11.2026): Die Szene spielt vor der Kantine hinter dem Werkstor, damit Big Joe,
 // Hank, Priya und Mama sichtbar aus der Tür kommen (ironwood.bigJoeKauf usw., auftritt.wartet).
-It takes nine days. Then Big Joe calls. #sprecher:erzaehler #musik:aus #stelle:held>64,22
+It takes nine days. Then Big Joe calls. #sprecher:erzaehler #musik:aus #stelle:held>64,22 #uhr:15+9
 Not you. Mom. #sprecher:erzaehler #stelle:victor>66,23
 She just listens and picks up her coat. #sprecher:erzaehler #stelle:grahamHale>66,21
 A new sign hangs on the factory gate, white and glossy: “Perfect Move Training Center Ironwood. Opening in January.” #sprecher:erzaehler #musik:aus #bild:schild_werkstor
@@ -331,7 +331,7 @@ Nothing. #sprecher:victor #stimmung:bitter
 {mamaSpielt:
     Mom crosses the square, past the black car, and takes the box from Big Joe. Together they lift it into the van. #sprecher:erzaehler #gehe:mamaKauf>bigJoeKauf
 }
-It starts to snow. The first flakes of the year settle on the sign and on the roof of the black car. #sprecher:erzaehler #musik:mama.schnee
+It starts to snow. The first flakes of the year settle on the sign and on the roof of the black car. #sprecher:erzaehler #musik:mama.schnee #teilchen:schnee
 -> END
 
 // Big Joe, Hank, Priya und Mama tragen beim Verkauf die Kisten hinaus (orte.json, ironwood.bigJoeKauf
@@ -344,7 +344,7 @@ They carry the boxes to the van. #sprecher:erzaehler
 // Kapitel 29, Ende von Akt 2: Victors Thema zum ersten Mal unsicher; bei „J. H.“ Ambroses und
 // Victors Thema gleichzeitig. Ambrose legt diesmal die Hand auf die Niete (Kapitel 24 nur darüber).
 ~ einladungGesehen = true
-At the old steel bridge behind the factory gate. {rivale} comes alone, without the tablet. #sprecher:erzaehler #musik:victor.unsicher
+At the old steel bridge behind the factory gate. {rivale} comes alone, without the tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend
 {rivale} doesn't seem to know what to do with those hands. #sprecher:erzaehler
 {held}. #sprecher:victor #stimmung:nachdenklich
 You've got four. #sprecher:victor #stimmung:nachdenklich
@@ -357,7 +357,7 @@ Come. Then you'll see what you're playing against. #sprecher:victor #stimmung:na
 {rivale} doesn't leave, but looks at the railing between you. #sprecher:erzaehler #bild:aus
 More than three seconds. #sprecher:erzaehler #pause:3
 And maybe then you'll tell me whether I'm on the right side. #sprecher:victor #stimmung:muede
-{rivale} gets on the bus at the highway without looking back. The taillights grow smaller in the driving snow. #sprecher:erzaehler
+{rivale} gets on the bus at the highway without looking back. The taillights grow smaller in the driving snow. #sprecher:erzaehler #figur:victor:aus
 {rivalin:A Hale daughter|A Hale son} who asks. That's new. #sprecher:ambrose #stimmung:ueberrascht
 On the first post of the railing, small and neat: J. H. #sprecher:erzaehler
 Ambrose lays his hand on it. This time he leaves it there. #sprecher:erzaehler #musik:ambrose.victor
@@ -367,7 +367,8 @@ What an unbearable, conscientious man. #sprecher:ambrose #stimmung:riss
     His voice breaks. #sprecher:erzaehler #pause:2
     And he wrote to me. #sprecher:ambrose #stimmung:riss
 }
-Juno comes up onto the bridge, the journal under her jacket. #sprecher:erzaehler
+// Spieltest Akt 2 (8.12.2026, Bündel G): Juno folgt als Begleiterin und steht schon da.
+Juno has been waiting a few steps away at the railing, the journal under her jacket. #sprecher:erzaehler
 What did {rivale} want? #sprecher:juno #stimmung:nachdenklich
 * [Show her the card]
 - She reads. She opens the journal and writes across the page: “Silicon Bay”. #sprecher:erzaehler

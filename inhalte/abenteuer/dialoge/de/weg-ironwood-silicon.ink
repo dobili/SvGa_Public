@@ -380,7 +380,7 @@ Auf der Werbetafel am Stadtrand dreht sich ein gläserner König, dann erscheint
     ~ testteamBrueckeGesehen = true
     Am Brückenkopf, unter den drei Laternen, steht ein Klapptisch. {testteamStand >= 1:Dahinter die drei aus dem Zedernwald, in denselben weißen Westen.|Dahinter drei in weißen Westen, auf jeder ein kleines silbernes Logo.} #sprecher:erzaehler
     Testfeld Glasbrücke. Zutritt nach einer Stellung. #sprecher:zoe #stimmung:laechelt
-    Ich spiele eine Eröffnung, die du nicht kennst. Das ist die Aufgabe. #sprecher:imani #stimmung:nachdenklich
+    Die ersten vier Züge kennst du. Ab dem fünften spiele ich meine eigene Variante. Das ist die Aufgabe. #sprecher:imani #stimmung:nachdenklich
 }
 Zwölf Züge gegen Imani. Wer danach besser steht, hat gewonnen. #sprecher:zoe #stimmung:laechelt
 + [„Eine Stellung.“]
@@ -416,7 +416,7 @@ Drei Datenpunkte von derselben Person. Mehr will das Programm nicht – geh durc
 -> testteam_bruecke_offen
 
 === testteam_bruecke_durch ===
-Das war meine Variante. Die habe ich mir ausgedacht, im Herbst. #sprecher:imani #stimmung:nachdenklich
+Ab dem fünften Zug war das meine Variante. Die habe ich mir ausgedacht, im Herbst. Sie hält nicht viel aus, aber sie ist von mir. #sprecher:imani #stimmung:nachdenklich
 Sie dreht das Tablet um. Dort steht ihre Zugfolge unter „ZERO, Variante 31“. #sprecher:erzaehler
 Ohne ihren Namen. #sprecher:erzaehler
 -> testteam_bruecke_offen

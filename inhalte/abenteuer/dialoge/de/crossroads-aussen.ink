@@ -55,7 +55,7 @@ VAR coachCrossroadsGetroffen = false
 Vier Straßen kommen aus vier Richtungen und treffen sich in der Mitte von nichts. #sprecher:erzaehler #musik:crossroads #geraeusch:crossroads_stimmen #licht:abend #uhr:abend #schwenk:cr7WegweiserStaedte
 An der Ecke eine Raststätte, ein silberner Speisewagen, lang und niedrig: „Darlene's. Alle Wege. Alle Spiele.“ #sprecher:erzaehler #bild:schild_darlene #schwenk:wds6Speisewagen
 Der Parkplatz ist voll. Ein grauer Werksbus mit Rostflecken: „Stahlwerk Ironwood. Schicht B.“ #sprecher:erzaehler #bild:aus #schwenk:fz11BusAb
-Alle Wege führen zur Capital Arena. Und alle machen hier Pause. #sprecher:mutter #stimmung:laechelt
+Alle Wege führen zur Capital Arena. Und alle machen hier Pause. #sprecher:mutter #stimmung:laechelt #schwenk:held
 // Nachtauftrag 19.11.2026 (Spieler-Durchlauf): Kein Dialog nannte das Camp; Darlene schickt später
 // über die Minenstraße direkt nach Ghost Town. Juno nennt Pinewood Camp und den Weg dorthin.
 Mae hat geschrieben: Sie und Dex sind im Pinewood Camp, den Fernwanderweg hoch in den Wald. Da müssen wir vorbei! #sprecher:juno #stimmung:froh
@@ -102,7 +102,7 @@ Du nickst. Der Springer gehört auf den Stein. #sprecher:erzaehler
     -> END
 }
 ~ miraCrossroadsGetroffen = true
-Mira sitzt im Schneidersitz auf der Bordsteinkante und spielt gegen Tomás, Dot und die Frau des Pfarrers zugleich. Die Frau des Pfarrers spielt an zwei Brettern. #sprecher:erzaehler #musik:mira
+Mira sitzt im Schneidersitz auf der Bordsteinkante, drei Bretter vor sich, und spielt gegen sich selbst. An jedem Brett eine andere Eröffnung. #sprecher:erzaehler #musik:mira
 Du. Noch mal. #sprecher:mira #stimmung:ernst
 Jetzt. #sprecher:mira #stimmung:ernst
 * [„Nach dem Essen.“]
@@ -132,7 +132,7 @@ In meiner Garage. Zwölf Mann, ein Heizstrahler. #sprecher:bigJoe #stimmung:nach
 Die Tische in der Kantine leuchten, hab ich gehört. Es geht keiner hin. #sprecher:bigJoe #stimmung:nachdenklich
 Das Stahlbrett steht auf der Werkbank. Und daneben der Pokal von zweitausendeins. #sprecher:bigJoe #stimmung:laechelt
 Deine Mutter hat gesagt, er soll stehen, wo man ihn sieht. #sprecher:bigJoe #stimmung:laechelt
-Hinter ihm steigen Hank und Priya aus. Hank nickt, was bei ihm eine Rede ist. #sprecher:erzaehler
+Im Bus schlafen Hank und Priya noch, die Köpfe an der Scheibe. Hank schnarcht, was bei ihm eine Rede ist. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Rosie
@@ -141,7 +141,7 @@ Hinter ihm steigen Hank und Priya aus. Hank nickt, was bei ihm eine Rede ist. #s
 {not rosieCrossroadsGetroffen:
     ~ rosieCrossroadsGetroffen = true
     Neben dem Speisewagen dampft ein türkisfarbener Lastwagen mit Beulen. Rosie winkt mit einem Pfannenwender. #sprecher:erzaehler
-    Davor redet Dash auf Buck ein, Buck redet zurück. Keiner hört dem anderen zu, und beide sind glücklich. #sprecher:erzaehler
+    Aus dem Führerhaus hört man Dash und Buck streiten. Keiner hört dem anderen zu, und beide klingen glücklich. #sprecher:erzaehler
     Wo Schachspieler sind, ist Hunger. Das hab ich in Silicon Bay gelernt. #sprecher:rosie #stimmung:froh
 - else:
     {~Heute im Angebot: alles. Wie immer.|Die Sauce ist neu. Scharf wie ein Doppelangriff.} #sprecher:rosie #stimmung:lacht

@@ -38,34 +38,42 @@ VAR getroffenBotTom = false
 VAR spieltBotTom = false
 VAR ausgangHerausfordererTom = ""
 VAR siegeHerausfordererTom = 0
+VAR partienHerausfordererTom = 0
 VAR getroffenBotMarie = false
 VAR spieltBotMarie = false
 VAR ausgangHerausfordererMarie = ""
 VAR siegeHerausfordererMarie = 0
+VAR partienHerausfordererMarie = 0
 VAR getroffenBotOmaErna = false
 VAR spieltBotOmaErna = false
 VAR ausgangHerausfordererOmaErna = ""
 VAR siegeHerausfordererOmaErna = 0
+VAR partienHerausfordererOmaErna = 0
 VAR getroffenBotLuis = false
 VAR spieltBotLuis = false
 VAR ausgangHerausfordererLuis = ""
 VAR siegeHerausfordererLuis = 0
+VAR partienHerausfordererLuis = 0
 VAR getroffenBotClara = false
 VAR spieltBotClara = false
 VAR ausgangHerausfordererClara = ""
 VAR siegeHerausfordererClara = 0
+VAR partienHerausfordererClara = 0
 VAR getroffenBotOnkelBernd = false
 VAR spieltBotOnkelBernd = false
 VAR ausgangHerausfordererOnkelBernd = ""
 VAR siegeHerausfordererOnkelBernd = 0
+VAR partienHerausfordererOnkelBernd = 0
 VAR getroffenBotFrauSchulz = false
 VAR spieltBotFrauSchulz = false
 VAR ausgangHerausfordererFrauSchulz = ""
 VAR siegeHerausfordererFrauSchulz = 0
+VAR partienHerausfordererFrauSchulz = 0
 VAR getroffenBotLotte = false
 VAR spieltBotLotte = false
 VAR ausgangHerausfordererLotte = ""
 VAR siegeHerausfordererLotte = 0
+VAR partienHerausfordererLotte = 0
 
 // ---------------------------------------------------------------- gemeinsam
 
@@ -108,11 +116,11 @@ I've got a new attack now. It's like the old one, only faster. #sprecher:botTom 
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Play every move as if it were the last anyway.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.} #sprecher:ambrose #stimmung:nachdenklich
+    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.|That's a mountain without a path, today at least. Try it if you like. But take every card with you.|Far above you. I won't stop you, just don't say afterwards I didn't warn you.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -145,10 +153,22 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 ~ spieltBotTom = false
 {
 - ausgangHerausfordererTom == "sieg":
-    My king again! It's always in the way. #sprecher:botTom #stimmung:ueberrascht
-    Again? This time I'll attack even faster. #sprecher:botTom #stimmung:ueberrascht
+    {
+    - siegeHerausfordererTom >= 3:
+        I think I need to ask Grandpa Wolff again. He'll know why. #sprecher:botTom #stimmung:laechelt
+    - siegeHerausfordererTom == 2:
+        Again! My king got in the way again. #sprecher:botTom #stimmung:ueberrascht
+    - else:
+        My king again! It's always in the way. #sprecher:botTom #stimmung:ueberrascht
+        Again? This time I'll attack even faster. #sprecher:botTom #stimmung:ueberrascht
+    }
 - ausgangHerausfordererTom == "niederlage":
-    Mate! Did you see that? It worked! #sprecher:botTom #stimmung:lacht
+    {
+    - partienHerausfordererTom >= siegeHerausfordererTom + 2:
+        It worked again! All the pieces at once, just like I planned! #sprecher:botTom #stimmung:lacht
+    - else:
+        Mate! Did you see that? It worked! #sprecher:botTom #stimmung:lacht
+    }
 - ausgangHerausfordererTom == "remis":
     A draw? That's a thing? I've got to tell my sister. #sprecher:botTom #stimmung:laechelt
 - else:
@@ -195,11 +215,11 @@ I've got a rule now: before I move, I look at what you're up to. Mostly I forget
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Play every move as if it were the last anyway.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.} #sprecher:ambrose #stimmung:nachdenklich
+    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.|That's a mountain without a path, today at least. Try it if you like. But take every card with you.|Far above you. I won't stop you, just don't say afterwards I didn't warn you.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -232,9 +252,21 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 ~ spieltBotMarie = false
 {
 - ausgangHerausfordererMarie == "sieg":
-    Gone again, my piece. I think while I'm tidying I have to look ahead, too. #sprecher:botMarie #stimmung:ueberrascht
+    {
+    - siegeHerausfordererMarie >= 3:
+        You tidy up faster than I do. That annoys me a little. #sprecher:botMarie #stimmung:laechelt
+    - siegeHerausfordererMarie == 2:
+        Another piece gone. I think I'm tidying them away myself. #sprecher:botMarie #stimmung:ueberrascht
+    - else:
+        Gone again, my piece. I think while I'm tidying I have to look ahead, too. #sprecher:botMarie #stimmung:ueberrascht
+    }
 - ausgangHerausfordererMarie == "niederlage":
-    I won! And everything is still neat. #sprecher:botMarie #stimmung:lacht
+    {
+    - partienHerausfordererMarie >= siegeHerausfordererMarie + 2:
+        Won again, and everything still tidy. Grandpa Heinz would be proud. #sprecher:botMarie #stimmung:lacht
+    - else:
+        I won! And everything is still neat. #sprecher:botMarie #stimmung:lacht
+    }
 - ausgangHerausfordererMarie == "remis":
     A draw. That's neat too, right? #sprecher:botMarie #stimmung:laechelt
 - else:
@@ -260,7 +292,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 An old lady is feeding the ducks. A little wooden travel board peeks out of her handbag. #sprecher:erzaehler
 Oh, a customer! Everybody here calls me Grandma Erna, not just my grandsons Luis and Henry. #sprecher:botOmaErna #stimmung:laechelt
 I learned chess on a ship when I was young. Two weeks across the ocean, and a sailor had a board. #sprecher:botOmaErna #stimmung:laechelt
-Ever since, I've loved the fork. One knight, two victims! I cheer out loud every time. #sprecher:botOmaErna #stimmung:laechelt
+Ever since, I've loved the fork. One knight, two victims! When I do find one, I cheer out loud. Sadly I don't find one often. #sprecher:botOmaErna #stimmung:laechelt
 Pawns and endgames? Oh, they're too boring for me. #sprecher:botOmaErna #stimmung:laechelt
 -> bot_oma_erna_rat ->
 -> bot_oma_erna_angebot
@@ -282,11 +314,11 @@ The sailor's name was Kurt, by the way. He never once beat me. Want to try? #spr
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Play every move as if it were the last anyway.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.} #sprecher:ambrose #stimmung:nachdenklich
+    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.|That's a mountain without a path, today at least. Try it if you like. But take every card with you.|Far above you. I won't stop you, just don't say afterwards I didn't warn you.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -319,9 +351,21 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 ~ spieltBotOmaErna = false
 {
 - ausgangHerausfordererOmaErna == "sieg":
-    Well, I never! I was looking for a fork and forgot my rook. #sprecher:botOmaErna #stimmung:ueberrascht
+    {
+    - siegeHerausfordererOmaErna >= 3:
+        You're worse than the sailor, dear. He always won too. #sprecher:botOmaErna #stimmung:laechelt
+    - siegeHerausfordererOmaErna == 2:
+        My rook's gone again! The sailor would have laughed. #sprecher:botOmaErna #stimmung:ueberrascht
+    - else:
+        Well, I never! I was looking for a fork and forgot my rook. #sprecher:botOmaErna #stimmung:ueberrascht
+    }
 - ausgangHerausfordererOmaErna == "niederlage":
-    Fork! Did you hear me cheer? The ducks flew off. #sprecher:botOmaErna #stimmung:lacht
+    {
+    - partienHerausfordererOmaErna >= siegeHerausfordererOmaErna + 2:
+        Another fork! The ducks aren't coming back at all. #sprecher:botOmaErna #stimmung:lacht
+    - else:
+        Fork! Did you hear me cheer? The ducks flew off. #sprecher:botOmaErna #stimmung:lacht
+    }
 - ausgangHerausfordererOmaErna == "remis":
     A draw. That's what the sailor always said back then, when he was tired. #sprecher:botOmaErna #stimmung:laechelt
 - else:
@@ -368,11 +412,11 @@ I've redone all my protection. Three times now. Shall we? #sprecher:botLuis #sti
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Play every move as if it were the last anyway.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.} #sprecher:ambrose #stimmung:nachdenklich
+    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.|That's a mountain without a path, today at least. Try it if you like. But take every card with you.|Far above you. I won't stop you, just don't say afterwards I didn't warn you.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -405,9 +449,21 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 ~ spieltBotLuis = false
 {
 - ausgangHerausfordererLuis == "sieg":
-    Oh. But that one was protected. Oh no, I only looked at it. #sprecher:botLuis #stimmung:ueberrascht
+    {
+    - siegeHerausfordererLuis >= 3:
+        Henry says I should stop counting and start seeing. Maybe he's right. #sprecher:botLuis #stimmung:laechelt
+    - siegeHerausfordererLuis == 2:
+        Lost again. And I looked three times this time. #sprecher:botLuis #stimmung:ueberrascht
+    - else:
+        Oh. But that one was protected. Oh no, I only looked at it. #sprecher:botLuis #stimmung:ueberrascht
+    }
 - ausgangHerausfordererLuis == "niederlage":
-    I won? I hardly did anything. #sprecher:botLuis #stimmung:lacht
+    {
+    - partienHerausfordererLuis >= siegeHerausfordererLuis + 2:
+        Won again? Maybe covering everything works after all. #sprecher:botLuis #stimmung:lacht
+    - else:
+        I won? I hardly did anything. #sprecher:botLuis #stimmung:lacht
+    }
 - ausgangHerausfordererLuis == "remis":
     A draw. That's the safest thing there is. #sprecher:botLuis #stimmung:laechelt
 - else:
@@ -432,7 +488,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 ~ getroffenBotClara = true
 By the roadside stands a young woman with a backpack. A picture of a chess queen is stuck on it. #sprecher:erzaehler
 Hi! I'm Clara. I go hiking, and my queen hikes with me. #sprecher:botClara #stimmung:laechelt
-On move two she sets off. Straight across the board, all the way to the back. #sprecher:botClara #stimmung:laechelt
+Most of the time she sets off on move two, out into the open. #sprecher:botClara #stimmung:laechelt
 Usually something gets lost along the way. My friend Ronja down by the river thinks that's reckless. #sprecher:botClara #stimmung:laechelt
 -> bot_clara_rat ->
 -> bot_clara_angebot
@@ -454,11 +510,11 @@ I've got a new route for the queen. Want to see it? #sprecher:botClara #stimmung
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Play every move as if it were the last anyway.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.} #sprecher:ambrose #stimmung:nachdenklich
+    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.|That's a mountain without a path, today at least. Try it if you like. But take every card with you.|Far above you. I won't stop you, just don't say afterwards I didn't warn you.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -491,9 +547,21 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 ~ spieltBotClara = false
 {
 - ausgangHerausfordererClara == "sieg":
-    My queen didn't come back from her trip. And she had so many plans. #sprecher:botClara #stimmung:ueberrascht
+    {
+    - siegeHerausfordererClara >= 3:
+        Ronja would say: I told you so. Please don't tell her. #sprecher:botClara #stimmung:laechelt
+    - siegeHerausfordererClara == 2:
+        My queen didn't come back again. Maybe she wanders too far. #sprecher:botClara #stimmung:ueberrascht
+    - else:
+        My queen didn't come back from her trip. And she had so many plans. #sprecher:botClara #stimmung:ueberrascht
+    }
 - ausgangHerausfordererClara == "niederlage":
-    I won! My queen made it all the way to your back rank. That was the best trip ever. #sprecher:botClara #stimmung:lacht
+    {
+    - partienHerausfordererClara >= siegeHerausfordererClara + 2:
+        Another lovely journey! My queen knows every square on your side now. #sprecher:botClara #stimmung:lacht
+    - else:
+        I won! My queen made it all the way to your back rank. That was the best trip ever. #sprecher:botClara #stimmung:lacht
+    }
 - ausgangHerausfordererClara == "remis":
     A draw? Then the queen is tired and taking a rest. #sprecher:botClara #stimmung:laechelt
 - else:
@@ -518,7 +586,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 ~ getroffenBotOnkelBernd = true
 A man in a plaid shirt wipes his hands on his trousers when he sees you. #sprecher:erzaehler
 Well, company! I'm Bernd. The kids from the farm call me Uncle Bernd, though I'm only the neighbor. #sprecher:botOnkelBernd #stimmung:laechelt
-I like playing endgames. King and pawns, nice and calm. That's why I trade off whatever I can. #sprecher:botOnkelBernd #stimmung:laechelt
+I like playing endgames. King and pawns, nice and calm. That's why I want to trade off whatever I can. Usually I lose something first. #sprecher:botOnkelBernd #stimmung:laechelt
 On the way there I'll happily give away a pawn now and then. My neighbor Krause says I should stick to building fences. #sprecher:botOnkelBernd #stimmung:laechelt
 -> bot_onkel_bernd_rat ->
 -> bot_onkel_bernd_angebot
@@ -540,11 +608,11 @@ Fancy a quiet endgame? Only we'll have to play a game to get there first. #sprec
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Play every move as if it were the last anyway.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.} #sprecher:ambrose #stimmung:nachdenklich
+    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.|That's a mountain without a path, today at least. Try it if you like. But take every card with you.|Far above you. I won't stop you, just don't say afterwards I didn't warn you.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -577,9 +645,21 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 ~ spieltBotOnkelBernd = false
 {
 - ausgangHerausfordererOnkelBernd == "sieg":
-    Well. I should have kept that one pawn. I was missing it at the end. #sprecher:botOnkelBernd #stimmung:ueberrascht
+    {
+    - siegeHerausfordererOnkelBernd >= 3:
+        Krause is right. I should build fences. #sprecher:botOnkelBernd #stimmung:laechelt
+    - siegeHerausfordererOnkelBernd == 2:
+        You won again. And I dropped a pawn again. #sprecher:botOnkelBernd #stimmung:ueberrascht
+    - else:
+        Well. I should have kept that one pawn. I was missing it at the end. #sprecher:botOnkelBernd #stimmung:ueberrascht
+    }
 - ausgangHerausfordererOnkelBernd == "niederlage":
-    I won. You see, the endgame is like pumpkins: you just have to be able to wait. #sprecher:botOnkelBernd #stimmung:lacht
+    {
+    - partienHerausfordererOnkelBernd >= siegeHerausfordererOnkelBernd + 2:
+        Won again. With patience, like with the pumpkins. #sprecher:botOnkelBernd #stimmung:lacht
+    - else:
+        I won. You see, the endgame is like pumpkins: you just have to be able to wait. #sprecher:botOnkelBernd #stimmung:lacht
+    }
 - ausgangHerausfordererOnkelBernd == "remis":
     A draw. Honestly earned, I'd say. #sprecher:botOnkelBernd #stimmung:laechelt
 - else:
@@ -626,11 +706,11 @@ I'm still on my break. A quick one? Really quick? #sprecher:botFrauSchulz #stimm
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Play every move as if it were the last anyway.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.} #sprecher:ambrose #stimmung:nachdenklich
+    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.|That's a mountain without a path, today at least. Try it if you like. But take every card with you.|Far above you. I won't stop you, just don't say afterwards I didn't warn you.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -663,9 +743,21 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 ~ spieltBotFrauSchulz = false
 {
 - ausgangHerausfordererFrauSchulz == "sieg":
-    Oh no. Something was under attack. I completely missed it. Typical. #sprecher:botFrauSchulz #stimmung:ueberrascht
+    {
+    - siegeHerausfordererFrauSchulz >= 3:
+        You've become my break-time puzzle. I never solve it. #sprecher:botFrauSchulz #stimmung:laechelt
+    - siegeHerausfordererFrauSchulz == 2:
+        Missed something again. I should slow down. I won't, though. #sprecher:botFrauSchulz #stimmung:ueberrascht
+    - else:
+        Oh no. Something was under attack. I completely missed it. Typical. #sprecher:botFrauSchulz #stimmung:ueberrascht
+    }
 - ausgangHerausfordererFrauSchulz == "niederlage":
-    I won! And I've still got four minutes of break. #sprecher:botFrauSchulz #stimmung:lacht
+    {
+    - partienHerausfordererFrauSchulz >= siegeHerausfordererFrauSchulz + 2:
+        Won again, and the laundry still isn't done! #sprecher:botFrauSchulz #stimmung:lacht
+    - else:
+        I won! And I've still got four minutes of break. #sprecher:botFrauSchulz #stimmung:lacht
+    }
 - ausgangHerausfordererFrauSchulz == "remis":
     A draw? Fine, then there's still time for a coffee. #sprecher:botFrauSchulz #stimmung:laechelt
 - else:
@@ -712,11 +804,11 @@ The tin's empty again. Are you playing? #sprecher:botLotte #stimmung:laechelt
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Play every move as if it were the last anyway.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
-    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.} #sprecher:ambrose #stimmung:nachdenklich
+    {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
-    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.} #sprecher:ambrose #stimmung:nachdenklich
+    {~To be honest: this is still a size too big for you today. Come back when you've grown, or throw every card you have into the scales.|Good heavens. Against this opponent you'd be a candle in a storm today. Save this game for later, or play every card you have.|That's a mountain without a path, today at least. Try it if you like. But take every card with you.|Far above you. I won't stop you, just don't say afterwards I didn't warn you.} #sprecher:ambrose #stimmung:nachdenklich
 }
 // Woher die Einschätzung kommt, einmal je Spielstand (Wunsch des Autors, 3.12.2026): der Blick des
 // Meisters und das Gehör des Geistes, ohne Zahlen. Je Bot eine Abschrift (Stitch `gespuer`), kein
@@ -749,9 +841,21 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 ~ spieltBotLotte = false
 {
 - ausgangHerausfordererLotte == "sieg":
-    My tin is full, but you won. How does that work? #sprecher:botLotte #stimmung:ueberrascht
+    {
+    - siegeHerausfordererLotte >= 3:
+        I think collecting pieces isn't the same as winning. Silly. #sprecher:botLotte #stimmung:laechelt
+    - siegeHerausfordererLotte == 2:
+        Again? My tin is full and I still lost. #sprecher:botLotte #stimmung:ueberrascht
+    - else:
+        My tin is full, but you won. How does that work? #sprecher:botLotte #stimmung:ueberrascht
+    }
 - ausgangHerausfordererLotte == "niederlage":
-    I won! Your pieces all go in the tin. Just for looking at, I promise. #sprecher:botLotte #stimmung:lacht
+    {
+    - partienHerausfordererLotte >= siegeHerausfordererLotte + 2:
+        More for the tin! I'll need a second one soon. #sprecher:botLotte #stimmung:lacht
+    - else:
+        I won! Your pieces all go in the tin. Just for looking at, I promise. #sprecher:botLotte #stimmung:lacht
+    }
 - ausgangHerausfordererLotte == "remis":
     A draw. Then we'll share the tin. #sprecher:botLotte #stimmung:laechelt
 - else:

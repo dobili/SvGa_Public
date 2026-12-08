@@ -201,6 +201,7 @@ export function Oberwelt() {
         <Joystick
           {...kreuz}
           aktion={welt ? (aktionFuer(welt, treffer) ?? neben.haupt?.text ?? null) : null}
+          aktionZiel={aktionDa ? (treffer?.name ?? null) : null}
           zweiteAktion={neben.zweite}
           beiAktion={() => {
             if (welt && !aktionFuer(welt, treffer) && neben.haupt) return neben.haupt.tu();

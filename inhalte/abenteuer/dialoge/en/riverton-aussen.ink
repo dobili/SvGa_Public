@@ -52,6 +52,7 @@ VAR nadelCedarCreek = 0
 VAR clubkampfRivertonBesprochen = false
 // verbotGesehen setzt maple-falls-wohnzimmer.nicht_ironwood (Lektorat Akt 2).
 VAR verbotGesehen = false
+VAR ankunftIronwoodGesehen = false
 VAR nadelIronwood = 0
 VAR endeAkt3Gesehen = false
 VAR eliGesehen = false
@@ -61,6 +62,8 @@ VAR abschiedGesehen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+// Wetter der Karte (oberwelt/kartenjahreszeit.ts): „schnee“ nach dem Kauf des Werks, sonst „regen“.
+VAR wetter = ""
 VAR ablauf = "szene"
 
 // ---------------------------------------------------------------- Ankunft
@@ -108,7 +111,8 @@ Back onto the dirt road along the railway embankment. The train would be faster,
 }
 {nadelRiverton > 0:
     The towpath along the canal leads to Ironwood. It's far on foot; by bike it's quicker. #sprecher:erzaehler
-    {not abschiedGesehen:
+    // Spieltest Akt 2 (8.12.2026, Bündel G): Wer schon in Ironwood war, hört keinen Erstbesuch.
+    {not abschiedGesehen and not ankunftIronwoodGesehen:
         Ironwood. They say the air there smells of iron. #sprecher:ambrose #stimmung:laechelt
         Let's go. #sprecher:ambrose #stimmung:laechelt
     }
@@ -241,7 +245,7 @@ Then the red lights on the cameras go out. Her smile drops like something let go
 Can I sit down for a moment now? #sprecher:nova #stimmung:nachdenklich
 * [Look at Juno]
 * [Keep watching]
-- She doesn't ask anyone. She sits down on the edge of the stage, in the rain. #sprecher:erzaehler
+- She doesn't ask anyone. She sits down on the edge of the stage, {wetter == "schnee":in the snow|in the rain}. #sprecher:erzaehler
 Nova Sinclair. State champion. #sprecher:juno #stimmung:ueberrascht
 High school. She's never lost. #sprecher:juno #stimmung:ueberrascht
 -> END
@@ -286,7 +290,7 @@ They don't make mistakes. That's the point. #sprecher:victor #stimmung:bitter
 - bildschirmtischeGesehen: -> bildschirmtische_wieder
 }
 ~ bildschirmtischeGesehen = true
-Six tables stand in a row on the lawn, white, with screens glowing in the rain. Over each one a little glass roof. #sprecher:erzaehler #musik:konzern.flaeche
+Six tables stand in a row on the lawn, white, with screens glowing {wetter == "schnee":in the driving snow|in the rain}. Over each one a little glass roof. #sprecher:erzaehler #musik:konzern.flaeche
 A game is running on one of them. Nobody is sitting in front of it. #sprecher:erzaehler
 The pieces move by themselves, like water running down a slope. #sprecher:erzaehler
 * [“Ambrose?”]

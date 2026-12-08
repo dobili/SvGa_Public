@@ -12,7 +12,8 @@ import type { CDPSession, Page } from "@playwright/test";
 import { Eiliger } from "../durchlauf/eilig";
 import type { Lauf } from "../durchlauf/eingabe";
 import { liesStand } from "../durchlauf/lage";
-import { geheAn, geheDurch } from "../durchlauf/laufen";
+import { geheDurch } from "../durchlauf/durchgang";
+import { geheAn } from "../durchlauf/laufen";
 import { kartenwissen, ladeSpieldaten, type Spieldaten } from "../durchlauf/welt";
 
 /** Funde mit Bild im Paket (inhalte/abenteuer/funde.json), für die Fensterbank. */

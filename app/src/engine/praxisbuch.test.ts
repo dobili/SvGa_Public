@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   buchtiefeVon,
   linienzug,
+  systemzug,
   praxisbuchAus,
   praxisverteilung,
   praxiszug,
@@ -48,6 +49,12 @@ describe("Praxisbuch (0.2.128)", () => {
     expect(linienzug(["e4", "c5", "Nf3"], ["e4", "c5"])).toBe("Nf3");
     expect(linienzug(["e4", "c5", "Nf3"], ["e4", "e5"])).toBeNull();
     expect(linienzug(["e4"], ["e4"])).toBeNull();
+  });
+  it("Systemzug: die eigenen Züge der Linie, gleich was das Gegenüber zieht", () => {
+    expect(systemzug(["e4", "e5", "Qh5"], ["e4", "c5"])).toBe("Qh5");
+    expect(systemzug(["e4", "e5", "Nf3", "Qf6"], ["d4"])).toBe("e5");
+    expect(systemzug(["e4", "e5", "Nf3", "Qf6"], ["d4", "d5", "c4"])).toBeNull();
+    expect(systemzug(["e4", "e5", "Qh5"], ["e4", "c5", "Qh5", "Nc6"])).toBeNull();
   });
   it("Buchtiefe nach Persönlichkeit; Rohdaten werden geprüft", () => {
     expect(buchtiefeVon("theoretiker")).toBeGreaterThan(buchtiefeVon("solide"));

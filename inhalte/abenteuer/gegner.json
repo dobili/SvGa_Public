@@ -17,10 +17,7 @@
       "stil": "angreifer",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": [
-          "praxis:King's Gambit",
-          "praxis:Italian Game"
-        ],
+        "eroeffnungen": ["praxis:King's Gambit", "praxis:Italian Game"],
         "abweichung": 30
       },
       "steckbrief": [
@@ -50,9 +47,7 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": [
-          "praxis:Italian Game"
-        ],
+        "eroeffnungen": ["praxis:Italian Game"],
         "abweichung": 20
       },
       "steckbrief": [
@@ -134,9 +129,7 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": [
-          "praxis:Ruy Lopez"
-        ],
+        "eroeffnungen": ["praxis:Ruy Lopez"],
         "abweichung": 0
       },
       "menschlich": true,
@@ -291,10 +284,7 @@
       "name": "figur.rosa.name",
       "rolle": "strasse",
       "portraet": "portraets/rosa.svg",
-      "immunGegen": [
-        "grossesMaul",
-        "gruebelfalle"
-      ],
+      "immunGegen": ["grossesMaul", "gruebelfalle"],
       "staerke": {
         "art": "aktuell",
         "versatz": -50
@@ -536,9 +526,7 @@
       "name": "figur.harlan.name",
       "rolle": "strasse",
       "portraet": "portraets/harlan.svg",
-      "immunGegen": [
-        "grossesMaul"
-      ],
+      "immunGegen": ["grossesMaul"],
       "staerke": {
         "art": "aktuell",
         "versatz": 0
@@ -698,9 +686,7 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": [
-          "praxis:Queen's Gambit Declined"
-        ],
+        "eroeffnungen": ["praxis:Queen's Gambit Declined"],
         "abweichung": 10
       },
       "menschlich": true,
@@ -720,9 +706,7 @@
       "name": "figur.joggerin.name",
       "rolle": "strasse",
       "portraet": "portraets/joggerin.svg",
-      "immunGegen": [
-        "grossesMaul"
-      ],
+      "immunGegen": ["grossesMaul"],
       "staerke": {
         "art": "aktuell",
         "versatz": -100
@@ -750,10 +734,7 @@
       "name": "figur.dash.name",
       "rolle": "strasse",
       "portraet": "portraets/dash.svg",
-      "immunGegen": [
-        "grossesMaul",
-        "ablenkung"
-      ],
+      "immunGegen": ["grossesMaul", "ablenkung"],
       "staerke": {
         "art": "aktuell",
         "versatz": -50
@@ -796,9 +777,7 @@
       "stil": "universell",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": [
-          "praxis:Sicilian Defense"
-        ],
+        "eroeffnungen": ["praxis:Sicilian Defense"],
         "abweichung": 10
       },
       "steckbrief": [
@@ -845,9 +824,7 @@
       "name": "figur.schiffskoch.name",
       "rolle": "strasse",
       "portraet": "portraets/schiffskoch.svg",
-      "immunGegen": [
-        "ablenkung"
-      ],
+      "immunGegen": ["ablenkung"],
       "staerke": {
         "art": "aktuell",
         "versatz": -50
@@ -875,12 +852,7 @@
       "name": "figur.batiste.name",
       "rolle": "strasse",
       "portraet": "portraets/batiste.svg",
-      "immunGegen": [
-        "kuehlerKopf",
-        "gruebelfalle",
-        "grossesMaul",
-        "ablenkung"
-      ],
+      "immunGegen": ["kuehlerKopf", "gruebelfalle", "grossesMaul", "ablenkung"],
       "staerke": {
         "art": "aktuell",
         "versatz": 0
@@ -919,9 +891,7 @@
       "stil": "angreifer",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": [
-          "praxis:King's Gambit"
-        ],
+        "eroeffnungen": ["praxis:King's Gambit"],
         "abweichung": 20
       },
       "steckbrief": [
@@ -1060,9 +1030,7 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": [
-          "praxis:Queen's Gambit Declined"
-        ],
+        "eroeffnungen": ["praxis:Queen's Gambit Declined"],
         "abweichung": 10
       },
       "steckbrief": [
@@ -1134,10 +1102,7 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": [
-          "praxis:French Defense",
-          "praxis:English Opening"
-        ],
+        "eroeffnungen": ["praxis:French Defense", "praxis:English Opening"],
         "abweichung": 15
       },
       "steckbrief": [
@@ -1168,9 +1133,7 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": [
-          "praxis:Italian Game: Evans Gambit"
-        ],
+        "eroeffnungen": ["praxis:Italian Game: Evans Gambit"],
         "abweichung": 0
       },
       "menschlich": true,
@@ -1245,9 +1208,7 @@
       },
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": [
-          "praxis:Queen's Gambit Declined"
-        ],
+        "eroeffnungen": ["praxis:Queen's Gambit Declined"],
         "abweichung": 25
       },
       "steckbrief": [
@@ -1369,9 +1330,7 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": [
-          "praxis:Ruy Lopez"
-        ],
+        "eroeffnungen": ["praxis:Ruy Lopez"],
         "abweichung": 20
       },
       "steckbrief": [
@@ -1402,9 +1361,7 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": [
-          "praxis:Ruy Lopez"
-        ],
+        "eroeffnungen": ["praxis:Ruy Lopez"],
         "abweichung": 20
       },
       "steckbrief": [
@@ -1435,9 +1392,7 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": [
-          "praxis:Ruy Lopez"
-        ],
+        "eroeffnungen": ["praxis:Ruy Lopez"],
         "abweichung": 20
       },
       "steckbrief": [
@@ -1496,9 +1451,7 @@
       "stil": "verteidiger",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": [
-          "praxis:French Defense"
-        ],
+        "eroeffnungen": ["praxis:French Defense"],
         "abweichung": 15
       },
       "steckbrief": [
@@ -1530,9 +1483,7 @@
       "stil": "taktiker",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": [
-          "praxis:Sicilian Defense"
-        ],
+        "eroeffnungen": ["praxis:Sicilian Defense"],
         "abweichung": 15
       },
       "steckbrief": [
@@ -1561,9 +1512,7 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": [
-          "praxis:Sicilian Defense"
-        ],
+        "eroeffnungen": ["praxis:Sicilian Defense"],
         "abweichung": 10
       },
       "steckbrief": [
@@ -1595,9 +1544,7 @@
       "stil": "draufgaenger",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": [
-          "praxis:Scotch Game"
-        ],
+        "eroeffnungen": ["praxis:Scotch Game"],
         "abweichung": 15
       },
       "steckbrief": [
@@ -1631,9 +1578,7 @@
       "stil": "universell",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": [
-          "praxis:Queen's Pawn Game: London System"
-        ],
+        "eroeffnungen": ["praxis:Queen's Pawn Game: London System"],
         "abweichung": 5
       },
       "steckbrief": [
@@ -1664,9 +1609,7 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": [
-          "praxis:Ruy Lopez"
-        ],
+        "eroeffnungen": ["praxis:Ruy Lopez"],
         "abweichung": 10
       },
       "steckbrief": [
@@ -1697,9 +1640,7 @@
       "stil": "positionsspieler",
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": [
-          "praxis:Ruy Lopez"
-        ],
+        "eroeffnungen": ["praxis:Ruy Lopez"],
         "abweichung": 10
       },
       "steckbrief": [
@@ -1840,9 +1781,7 @@
       },
       "eroeffnung": {
         "art": "fest",
-        "eroeffnungen": [
-          "praxis:Italian Game"
-        ],
+        "eroeffnungen": ["praxis:Italian Game"],
         "abweichung": 0
       },
       "steckbrief": [
@@ -2340,7 +2279,14 @@
       },
       "stil": "draufgaenger",
       "eroeffnung": {
-        "art": "praxis"
+        "art": "fest",
+        "eroeffnungen": [
+          "praxis:King's Pawn Game: Wayward Queen Attack",
+          "praxis:King's Pawn Game: Napoleon Attack"
+        ],
+        "alsSchwarz": ["praxis:King's Pawn Game: McConnell Defense"],
+        "abweichung": 0,
+        "system": true
       },
       "steckbrief": [
         {

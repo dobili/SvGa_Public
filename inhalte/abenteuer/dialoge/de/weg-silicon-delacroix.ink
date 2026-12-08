@@ -24,6 +24,8 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 
 VAR ankunftPortDelacroixGesehen = false
+// Eingang der Fähre (Spieltest Akt 3, Bündel C): Mama begrüßt dich einmal an Bord.
+VAR anBordGesehen = false
 VAR bugGesehen = false
 VAR tiefpunktGesehen = false
 VAR ausgangWegSiliconDelacroixSchiffskoch = ""
@@ -58,6 +60,14 @@ VAR versoehnungGesehen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+// Spieltest Akt 3 (Bündel C): Mama ist vor dir an Bord gegangen; ohne diesen Eingang stand sie
+// plötzlich neben dir, ohne dass jemand sie erwähnt. Eingang der Karte, wenn noch nicht gesehen.
+=== an_bord ===
+~ anBordGesehen = true
+Die Fähre legt ab. Mama steht an der Reling und winkt dich zu sich. #sprecher:erzaehler
+Zwei Tage auf dem Wasser. Ich hab seit Jahren keinen Urlaub gehabt, und jetzt fahr ich zur Arbeit. #sprecher:mutter #stimmung:laechelt
+-> END
+
 === schiffskoch ===
 {not amplatz: -> schiffskoch_unterwegs}
 {
@@ -74,12 +84,13 @@ VAR amplatz = true
 In der Kombüse rührt ein Mann mit Kochmütze in einem Topf. Auf der Arbeitsplatte steht ein Brett zwischen Zwiebeln. #sprecher:erzaehler
 Ruiz, Schiffskoch. Zwei Tage bis Port Delacroix, und keiner an Bord spielt mit mir. #sprecher:schiffskoch #stimmung:laechelt
 // Lektorat 20.11.2026: Nach der Ankunft bleibt Mama im Notzelt; auf späteren Fahrten ist sie nicht an Bord.
-{not ankunftPortDelacroixGesehen: Mama lehnt in der Tür. #sprecher:erzaehler}
-{not ankunftPortDelacroixGesehen: Spiel ruhig. Ich hol uns Kaffee. #sprecher:mutter #stimmung:laechelt}
+// Spieltest Akt 3 (Fund 158): Mama setzt sich dazu und bleibt sichtbar, statt zum Kaffee zu gehen.
+{not ankunftPortDelacroixGesehen: Mama setzt sich dazu. #sprecher:erzaehler}
+{not ankunftPortDelacroixGesehen: Spiel ruhig. Ich schau zu. #sprecher:mutter #stimmung:laechelt}
 -> ruiz_angebot
 
 === ruiz_angebot ===
-Zehn Minuten und fünf Sekunden je Zug, solange die Suppe zieht. Ein Endspiel, du hast Schwarz und hältst es. #sprecher:schiffskoch #stimmung:laechelt
+Zehn Minuten für jeden und fünf Sekunden dazu nach jedem Zug, solange die Suppe zieht. Ein Endspiel, du hast Schwarz und hältst es. #sprecher:schiffskoch #stimmung:laechelt
 + [„Abgemacht.“]
     ~ beginnePartie("wegSiliconDelacroix.schiffskoch")
     -> END
@@ -197,9 +208,10 @@ Wer es löst, darf einmal das Horn blasen. #sprecher:kapitaen #stimmung:lacht
 Der Kapitän nimmt die drei Zettel vom Rahmen, faltet sie und steckt sie in die Brusttasche. „Dreißig Jahre.“ #sprecher:erzaehler
 Er zeigt auf die Kordel über dem Steuer. #sprecher:erzaehler
 Zieh. Kräftig. #sprecher:kapitaen #stimmung:laechelt
-Ein tiefer Ton rollt über das Wasser. Auf dem Deich drehen sich Leute um und winken. #sprecher:erzaehler
+Ein tiefer Ton rollt über das Wasser. Auf einem Fischerboot in der Ferne winkt jemand zurück. #sprecher:erzaehler
 ~ gibFund("kapitaensmuetze")
-Die Mütze gehört jetzt dir. Ich hab noch zwei, und keine passt mir so gut wie diese. #sprecher:kapitaen #stimmung:laechelt
+Er zieht eine zweite blaue Mütze aus der Jackentasche und setzt sie dir auf. #sprecher:erzaehler
+Die gehört jetzt dir. Meine bleibt, wo sie ist. #sprecher:kapitaen #stimmung:laechelt
 -> END
 
 === kapitaen_danach ===
@@ -251,9 +263,10 @@ Zug vierzehn. #sprecher:ambrose #stimmung:nachdenklich
 * [„Was war da?“]
 - Der Läufer. Es gab einen besseren. #sprecher:ambrose #stimmung:nachdenklich
 * [„Welchen?“]
-- Den, den sie gespielt hätte. #sprecher:ambrose #stimmung:fern
-Er sagt „sie“. Wie bei einem Menschen. #sprecher:erzaehler #pause
-Vorn kommt die Küste als brauner Strich aus dem Dunst. #sprecher:erzaehler
+- Den, den die Maschine gespielt hätte. #sprecher:ambrose #stimmung:fern
+Er spricht von ZERO, als säße sie mit am Brett. #sprecher:erzaehler #pause
+// Spieltest Akt 3 (Bündel A): Die Fahrt dauert zwei Tage (Ruiz); die Uhr springt auf den dritten Morgen.
+Am dritten Morgen kommt vorn die Küste als brauner Strich aus dem Dunst. #sprecher:erzaehler #uhr:morgen+2
 -> END
 
 === pumpenhaus ===

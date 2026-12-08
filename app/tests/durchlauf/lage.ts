@@ -45,6 +45,8 @@ export interface Lage {
   readonly kachel: string;
   /** Text des Aktionsknopfs, wenn er zu sehen ist. */
   readonly aktion: string | null;
+  /** Name des Dings, das der Aktionsknopf öffnet (`data-ziel`, Joystick.tsx), sonst null. */
+  readonly aktionZiel: string | null;
   /** Das Steuerkreuz ist zu sehen. */
   readonly kreuz: boolean;
   /**
@@ -135,6 +137,7 @@ function liesLageImBrowser(): Lage {
     knoepfe,
     kachel: document.querySelector("[data-testid='abenteuer-kachel']")?.textContent ?? "",
     aktion: aktion && !aktion.hidden && sichtbar(aktion) ? (aktion.textContent ?? "") : null,
+    aktionZiel: aktion && !aktion.hidden ? (aktion.dataset.ziel ?? null) : null,
     kreuz: kreuz !== null && sichtbar(kreuz),
     szene: document.querySelector(".abenteuer-welt canvas")?.getAttribute("data-szene") ?? "",
     fassung: welt?.dataset.fassung ?? null,
@@ -164,6 +167,7 @@ const LEERE_LAGE: Lage = {
   knoepfe: [],
   kachel: "",
   aktion: null,
+  aktionZiel: null,
   kreuz: false,
   szene: "",
   fassung: null,

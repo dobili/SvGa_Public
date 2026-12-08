@@ -17,6 +17,7 @@ import { klangorte } from "../ton/klangquelle";
 import type { Sperrangabe, Tiledkarte } from "./begehbar";
 import { ausEinschluss } from "./einschluss";
 import { istTeilchenart } from "./teilchen";
+import { WETTER, wetterDer } from "./kartenjahreszeit";
 import { tonregie } from "../ton/tonregie";
 import { ladeNachbarmusikVorab } from "../ton/vorabladen";
 import { useEffect, useState, type RefObject } from "react";
@@ -65,14 +66,24 @@ export interface Weltanschluss {
   readonly bereit: boolean;
 }
 
-/** Erster Besuch eines Ortes (W2): merken, Dialogvariable `besucht<Ort>` für den Bus. */
+/**
+ * Erster Besuch eines Ortes (W2): merken, Dialogvariable `besucht<Ort>` für den Bus. Draußen dazu
+ * das Wetter der Karte für Ink (`wetter`, kartenjahreszeit.ts); drinnen bleibt das von draußen.
+ */
 function merkeBesuch(k: Oberweltkern, w: Weltdaten): void {
   const aktuell = k.standRef.current;
-  if (!aktuell || aktuell.besuchteOrte.includes(w.ort.kennung)) return;
+  if (!aktuell) return;
+  const teilchen = w.ort.karten.find((x) => x.kennung === w.kennung)?.teilchen ?? null;
+  const wetter: Record<string, string> = w.innen
+    ? {}
+    : { [WETTER]: wetterDer(w.jahreszeit, teilchen) };
+  const neu = !aktuell.besuchteOrte.includes(w.ort.kennung);
+  const alt = aktuell.dialogvariablen;
+  if (!neu && Object.entries(wetter).every(([n, v]) => alt[n] === v)) return;
   k.schreibe({
     ...aktuell,
-    besuchteOrte: [...aktuell.besuchteOrte, w.ort.kennung],
-    dialogvariablen: { ...aktuell.dialogvariablen, ...variablenNachBesuch(w.ort.kennung) },
+    besuchteOrte: neu ? [...aktuell.besuchteOrte, w.ort.kennung] : aktuell.besuchteOrte,
+    dialogvariablen: { ...alt, ...(neu ? variablenNachBesuch(w.ort.kennung) : {}), ...wetter },
   });
 }
 

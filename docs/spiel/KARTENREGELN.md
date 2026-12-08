@@ -1002,6 +1002,14 @@ auf jeder soll etwas passieren, das man entdecken kann. Die Geschichten dazu ste
     Schilf fahl; Nadelbäume und Häuser bleiben. Schnee (`winter`) nur im Norden und in den Bergen.
     Zwei Karten, die zu Fuß aneinanderstoßen, springen nicht vom Schnee in den Sommer; Winter ohne
     Schnee darf an beide grenzen. Prüfung: `python -m pipeline.abenteuer.jahreszeit`.
+    **Jahreszeit nach dem Stand** (P6 Akt 2, 8.12.2026): Die Grenze gilt zur selben Zeit, je Stand der
+    Geschichte und Fassung. Wechselt die Jahreszeit mit der Geschichte, steht sie in orte.json unter
+    `jahreszeit_zustaende` der Karte (Bedingung → `winter` oder `winter_mild`), nicht in einer Kopie
+    der Szene; `kartenbild` zeichnet den Hintergrund `<name>.<jahreszeit>.png` dazu, die App nimmt
+    Blumen und Pfützen fort. Erster Schnee im Norden (Riverton, Kanalweg, Brücke, Ironwood, Lockport,
+    Steinbruch) vom Kauf des Werks bis zum Ende von Akt 3, Bahndamm dann Winter ohne Schnee.
+    Dialogzeilen mit Regen oder Schnee an solchen Orten fragen nach `wetter`
+    (`python -m pipeline.abenteuer.jahreszeit_wetter`).
     **Wasserton** (RO53.4, 24.11.2026): Jede Außenkarte mit Wasser nennt ihre Gewässerart in
     `"wasserton"`: `kanal` (grünlich: Riverton, Ironwood, Lockport, Kanalweg), `meer` (tiefer blau:
     Bucht, Hafen, Deich, Fähre, Pelikaninsel, Port Delacroix, Raststätte), `see` (ruhiges Blau: große

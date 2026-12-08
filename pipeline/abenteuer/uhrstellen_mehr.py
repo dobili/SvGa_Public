@@ -39,9 +39,11 @@ ZUFALL_ZEIT = re.compile(
 NEUER_TAG = re.compile(
     r"\b(Am (nächsten |anderen )?Morgen|nächsten (Tag|Morgen)|Morgengrauen|Morgens|Nacht|Mitternacht"
     r"|schläfst|schlaft|eingeschlafen|aufgewacht|wachst|Tage? später|Wochen|geworden|Samstag|Sonntag"
-    r"|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Oktober|November|Dezember)\b"
+    r"|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Oktober|November|Dezember|Januar|Frühschicht"
+    r"|Um eins|Um halb zwei)\b"
 )
-UHR = re.compile(r"#uhr:(\w+)")
+# `#uhr:tag+9`: ein ausdrücklich späterer Tag (MIT_TAGEN in regeln/spieluhr.ts), nie ein Rücksprung.
+UHR = re.compile(r"#uhr:(\w+)(\+\d{1,2})?")
 KNOTEN = re.compile(r"^\s*===?\s*(?:function\s+)?(\w+)")
 ZIELE = {"morgen": 7, "mittag": 12, "tag": 12, "abend": 19, "nacht": 22}
 
@@ -89,6 +91,9 @@ def _ruecksprung(datei: str, zeilen: list[str]) -> list[str]:
         treffer = UHR.search(zeile)
         stunde = _stunde(treffer.group(1)) if treffer and not zeile.strip().startswith("//") else None
         if stunde is None:
+            continue
+        if treffer.group(2):
+            vorige = stunde
             continue
         text = zeile.strip()
         erzaehlt = NEUER_TAG.search(zeile.split("#")[0])

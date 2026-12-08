@@ -300,7 +300,7 @@ function besitzvariablen(st) {
 /** Fingerabdruck des Spielstands; Zähler sind gekappt, damit Wiederholungen ruhig werden. */
 function zustand(st) {
   const vars = Object.entries(st.vars)
-    .filter(([n]) => !n.startsWith("siege"))
+    .filter(([n]) => !n.startsWith("siege") && !n.startsWith("partien"))
     .map(([n, w]) => [n, typeof w === "number" ? Math.min(w, 5) : w]);
   const zaehler = (o, m) =>
     Object.entries(o).map(([k, n]) => k + Math.min(n, m));

@@ -119,7 +119,8 @@ VAR amplatz = true
 
 === mira_weil_ich_kann ===
 ~ miraGarageGesehen = true
-When it gets dark, Mira comes. Dusty up to her ears. #sprecher:erzaehler #musik:mira
+// Spieltest Akt 3 (Bündel A): Mira kommt erst bei Dunkelheit (Tomás), die Uhr springt auf den Abend.
+When it gets dark, Mira comes. Dusty up to her ears. #sprecher:erzaehler #musik:mira #uhr:abend
 She sits down at a table and looks at you. #sprecher:erzaehler
 I'm going to sacrifice the bishop. #sprecher:mira #stimmung:ernst
 * [“We haven't even started.”]
@@ -127,7 +128,7 @@ I'm going to sacrifice the bishop. #sprecher:mira #stimmung:ernst
 ->->
 
 === mira_wartet_brief ===
-Tomorrow night we play. Today I'm going back to the canyon. #sprecher:mira #stimmung:neutral
+First the letter, then we play. Till then I'll be in the canyon. #sprecher:mira #stimmung:neutral
 Dot says you should go see Mr. Okoro first. #sprecher:mira #stimmung:neutral
 -> END
 
@@ -232,7 +233,7 @@ Now! #sprecher:mira #stimmung:bitter
 Mira. #sprecher:tomas #stimmung:nachdenklich
 She crosses her arms. Then, reluctantly, she presses the copper cactus into your hand. #sprecher:erzaehler
 {atmeGesagt and not warumAtmeGefragt: -> warum_atme ->}
-{not abendMotelGesehen: Outside it's long since dark. Your room at the motel “The Spring” is waiting. #sprecher:erzaehler}
+{not abendMotelGesehen: Outside it's long since dark. Your room at the motel “The Spring” is waiting. #sprecher:erzaehler #uhr:nacht}
 -> END
 
 = warum_atme
@@ -413,7 +414,7 @@ Tomás first, honey. I'm after him. #sprecher:dot #stimmung:laechelt
 === dot_margaret ===
 ~ dotGetroffen = true
 ~ margaretErzaehlt = true
-Dot is seventy and wears hair curlers in the afternoon. Behind the motel counter hangs a world map full of pins. #sprecher:erzaehler #geraeusch:motel
+Dot is seventy and wears hair curlers at any time of day. Behind the motel counter hangs a world map full of pins. #sprecher:erzaehler #geraeusch:motel
 From every pin a thread runs to a postcard. #sprecher:erzaehler #bild:weltkarte_nadeln
 Correspondence chess. Fifty years. #sprecher:dot #stimmung:laechelt
 One fellow in Reykjavík takes four months per move; he goes to sea. #sprecher:dot #stimmung:laechelt

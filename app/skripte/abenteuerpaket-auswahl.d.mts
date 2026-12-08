@@ -10,6 +10,7 @@ export function ladbareKarten(orte: {
       readonly kennung: string;
       readonly datei: string;
       readonly zustaende?: Readonly<Record<string, string>>;
+      readonly jahreszeit_zustaende?: Readonly<Record<string, string>>;
     }[];
   }[];
 }): { dateien: Set<string>; hintergruende: Set<string> };

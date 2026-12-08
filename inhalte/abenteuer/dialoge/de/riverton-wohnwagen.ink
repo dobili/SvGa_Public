@@ -53,7 +53,7 @@ Er ist kalt und schwer. #sprecher:erzaehler #pause:2
 // Kapitel 22, Schluss: draußen am Fluss. Ambrose will zum ersten Mal wirklich eine Antwort.
 === slick_fluss ===
 // Gutachten K2.4 und K2.5: drei Schläge mit Stille; Ambrose antwortet in keinem Zweig.
-Draußen läuft der Fluss schwarz unter der Brücke. Oben im Park leuchtet es, jetzt an zehn Stellen. #sprecher:erzaehler #musik:aus #geraeusch:fluss
+Draußen läuft der Fluss schwarz unter der Brücke. Oben im Park leuchtet es, jetzt an zehn Stellen. #sprecher:erzaehler #musik:aus #geraeusch:fluss #uhr:abend
 Vor dem Pavillon steht schon ein Absperrbock, hat Slick gesagt. Daneben stapeln sie Kisten. #sprecher:erzaehler
 Slick ist im Recht. #sprecher:ambrose #stimmung:nachdenklich #pause:2
 Er ist im Recht, und es ist ein Unrecht, und ich würde dem Stadtrat gern etwas sagen, das man vor Kindern nicht sagt. #sprecher:ambrose #stimmung:bitter
@@ -86,7 +86,7 @@ Vier Bretter. Dann brauchen sie dich. #sprecher:ambrose #stimmung:nachdenklich
 
 === heimfahrt ===
 * [Mit dem Abendzug nach Hause fahren]
-    Der Zug ruckelt durch die Dunkelheit. Juno schläft nach zwei Stationen ein, den Kopf am Fenster. #sprecher:erzaehler #szenenbild:nachtzug
+    Der Zug ruckelt durch die Dunkelheit. Juno schläft nach zwei Stationen ein, den Kopf am Fenster. #sprecher:erzaehler #szenenbild:nachtzug #uhr:abend
     ~ reise("mapleFalls.wohnzimmer", "haustuer")
     -> END
 * [Noch in Riverton bleiben]

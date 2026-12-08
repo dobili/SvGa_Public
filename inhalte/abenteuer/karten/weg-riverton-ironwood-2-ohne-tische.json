@@ -17518,8 +17518,8 @@
      "id": 16,
      "name": "brueckenwaerter",
      "type": "statist",
-     "x": 336,
-     "y": 816,
+     "x": 304,
+     "y": 784,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -17528,12 +17528,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "21,51"
+       "value": "19,49"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "21,51"
+       "value": "19,49"
       },
       {
        "name": "tun",

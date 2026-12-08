@@ -1,5 +1,6 @@
 // Begleiter auf Wegen (Wunsch des Autors, 25.11.2026): Namen aus der Dialogvariable und die Spur.
 import { describe, expect, it } from "vitest";
+import orte from "../../../../inhalte/abenteuer/orte.json";
 import {
   begleiterAus,
   begleiterFuer,
@@ -31,6 +32,27 @@ describe("Begleiter", () => {
     expect(begleiterFuer(riverton, { endeAkt1Gesehen: true, abschiedGesehen: true })).toEqual([]);
     expect(begleiterFuer(riverton, { begleiter: "juno", endeAkt1Gesehen: true })).toEqual(["juno"]);
     expect(begleiterFuer(undefined, { begleiter: "mutter" })).toEqual(["mutter"]);
+  });
+
+  it("Juno fährt nach dem Abschied in Silicon Bay heim und kommt erst in Summit City wieder (Akt 3)", () => {
+    // Spieltest Akt 3 (8.12.2026, 092–111): Juno stand nach ihrer Heimfahrt weiter neben dem Helden.
+    const begleiterIm = (ort: string, variablen: Readonly<Record<string, unknown>>) => {
+      const eintrag = orte.orte.find((o) => o.kennung === ort);
+      const liste = eintrag && "begleiter" in eintrag ? eintrag.begleiter : undefined;
+      return begleiterFuer(liste, variablen);
+    };
+    const daheim = { endeAkt1Gesehen: true, junoHeimGesehen: true };
+    expect(begleiterIm("siliconBay", { endeAkt1Gesehen: true })).toContain("juno");
+    for (const ort of ["siliconBay", "riverton", "desertSprings", "wegDesertSummit"]) {
+      expect(begleiterIm(ort, daheim)).not.toContain("juno");
+    }
+    expect(begleiterIm("desertSprings", { ...daheim, ankunftSummitGesehen: true })).toContain(
+      "juno",
+    );
+    expect(begleiterIm("portDelacroix", {})).toContain("mutter");
+    expect(begleiterIm("portDelacroix", { ankunftPortDelacroixGesehen: true })).not.toContain(
+      "mutter",
+    );
   });
 });
 

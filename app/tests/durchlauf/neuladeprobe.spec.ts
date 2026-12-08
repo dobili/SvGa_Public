@@ -36,7 +36,7 @@ async function sprichAn(lauf: Lauf, daten: Spieldaten): Promise<void> {
   const wissen = kartenwissen(daten, KARTE, await liesStand(lauf.seite));
   const ding = wissen.dinge.find((d) => d.name === DING);
   if (!ding) throw new Error(`${DING} steht nicht auf ${KARTE}`);
-  expect(await geheAn(lauf, wissen, ding.felder)).toBe("aktion");
+  expect(await geheAn(lauf, wissen, ding.felder, ding.name)).toBe("aktion");
   await tippe(lauf, lauf.seite.getByTestId("abenteuer-aktion"), "Aktionsknopf");
 }
 

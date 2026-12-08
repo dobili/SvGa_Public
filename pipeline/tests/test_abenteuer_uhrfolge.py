@@ -44,6 +44,44 @@ def test_uhrregel_wie_die_app():
     assert _uhr(23 * STUNDE, "abend") == (24 + 19) * STUNDE
     assert _uhr(23 * STUNDE, "morgen") == (24 + 7) * STUNDE
     assert _uhr(12 * STUNDE, "12") == 12 * STUNDE
+    # Mehrtägige Sprünge (Spieltest Akt 2, 8.12.2026): „Es dauert neun Tage“ mit #uhr:15+9.
+    assert _uhr(11 * STUNDE, "15+9") == (9 * 24 + 15) * STUNDE
+    assert _uhr(22 * STUNDE, "morgen+1") == (24 + 7) * STUNDE
+
+
+def _zeitwort(text: str, stunde: int, tag_gewechselt: bool = False) -> str:
+    modul = "require('./pipeline/abenteuer/uhrfolge-zeitwort.cjs')"
+    argumente = (
+        f"{json.dumps(text)}, ['sprecher:erzaehler'], {stunde * STUNDE}, {str(tag_gewechselt).lower()}"
+    )
+    aufruf = f"{modul}.zeitwortBefund({argumente})"
+    aus = subprocess.run(
+        ["node", "-e", f"console.log({aufruf})"], cwd=HAUPTORDNER, capture_output=True, text=True, check=True
+    )
+    return aus.stdout.strip()
+
+
+@ohne_node
+def test_zeitwort_gegen_die_uhr():
+    """Spieltest Akt 2 (8.12.2026, Bündel A): Abendzug um 11 Uhr, Sonntag ohne neuen Tag."""
+    assert _zeitwort("Der Zug ruckelt durch die Dunkelheit.", 11) == "abend"
+    assert _zeitwort("Der Zug ruckelt durch die Dunkelheit.", 19) == "null"
+    assert _zeitwort("Um eins singt jemand.", 19) == "nacht"
+    assert _zeitwort("- Am Sonntag regnet es richtig.", 14) == "tag"
+    assert _zeitwort("- Am Sonntag regnet es richtig.", 14, True) == "null"
+    assert _zeitwort("Am Morgen klappern unten Schlüssel.", 15) == "morgen"
+
+
+@ohne_node
+def test_zeitwort_akt3():
+    """Spieltest Akt 3 (8.12.2026, Bündel A): Mira kommt bei Dunkelheit um 10 Uhr, „Am nächsten Morgen“
+    ohne neuen Tag, „Es ist Sommer“ ohne Sprung."""
+    assert _zeitwort("Als es dunkel wird, kommt Mira.", 10) == "abend"
+    assert _zeitwort("Als es dunkel wird, kommt Mira.", 19) == "null"
+    assert _zeitwort("Am nächsten Morgen ist die Halle leer.", 8) == "tag"
+    assert _zeitwort("Am nächsten Morgen ist die Halle leer.", 7, True) == "null"
+    assert _zeitwort("Es ist Sommer, und du bist fünfzehn.", 9) == "tag"
+    assert _zeitwort("Am dritten Morgen kommt die Küste.", 7, True) == "null"
 
 
 @ohne_node

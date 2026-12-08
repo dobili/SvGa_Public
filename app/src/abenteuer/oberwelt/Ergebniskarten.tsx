@@ -13,7 +13,7 @@ import { MUENZEN_JE_BUCHRAETSEL } from "../regeln/buchraetsel";
 import type { Rundenrueckweg } from "../regeln/rueckweg";
 import type { Aufgabenauftrag } from "../schnittstelle/aufgaben";
 import type { Kipppunkt, Nadelstufe, Partieergebnis } from "../schnittstelle/partie";
-import { tSpiel } from "../texte/texte";
+import { nameNachGegen, tSpiel } from "../texte/texte";
 import { Tagesraetselkarte } from "./Tagesraetsel";
 
 /** Zug zum Kipppunkt (Halbzug ab 0) in der Zählweise des Lesers. */
@@ -48,7 +48,9 @@ export function Partieergebniskarte(props: {
   return (
     <section className="abenteuer-ergebnis" role="status" data-testid="abenteuer-ergebnis">
       <p>
-        <strong>{tSpiel(`ergebnis.${ergebnis.ausgang}`, { gegner: props.gegner })}</strong>
+        <strong>
+          {tSpiel(`ergebnis.${ergebnis.ausgang}`, { gegner: nameNachGegen(props.gegner) })}
+        </strong>
       </p>
       {props.neueNadel && (
         <p>

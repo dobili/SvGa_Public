@@ -33,7 +33,7 @@ import { useLeserzug } from "../../ui/komponenten/partie/useLeserzug";
 import { usePartie, type Partiesteuerung } from "../../ui/komponenten/partie/usePartie";
 import { partieBrettquelle, useAbenteuerBrettstil } from "../brett/useAbenteuerBrettstil";
 import { useZurWelt } from "./zurWelt";
-import { tSpiel } from "../texte/texte";
+import { nameNachGegen, tSpiel } from "../texte/texte";
 import { EigeneVariantenpartie } from "./EigeneVariantenpartie";
 import { eigenerAblauf } from "./eigenepartie";
 import { Gegnerbild } from "./Gegnerbild";
@@ -294,7 +294,7 @@ function Spielfeld({ s, partie }: { s: Partiesteuerung; partie: Partie }) {
           bedienung={
             amZug ? bedienung : { ...bedienung, ziele: [], beiFeld: () => undefined, ziehen: null }
           }
-          beschriftung={tSpiel("huelle.brett", { gegner })}
+          beschriftung={tSpiel("huelle.brett", { gegner: nameNachGegen(gegner) })}
           anfangsGedreht={eigene === "black"}
           ueberlagerung={
             gezeigt === anzahl ? (

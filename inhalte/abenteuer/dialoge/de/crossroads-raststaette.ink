@@ -109,7 +109,7 @@ Darlene stellt eine Kiste auf den Tresen. Darin klirren Glühbirnen. #sprecher:e
 Tust du mir einen Gefallen? Die Kiste ist für Dolores, drüben auf dem Jahrmarkt hinter dem Feld. #sprecher:darlene #stimmung:laechelt
 Glühbirnen für ihre Lichterketten. #sprecher:darlene #stimmung:laechelt
 Und nimm den hier. Der Schlüssel fürs Viehgatter an der Minenstraße. #sprecher:darlene #stimmung:laechelt
-Das Mädchen mit dem Tagebuch sagt, ihr wollt nach Ghost Town. Das ist der kürzeste Weg. #sprecher:darlene #stimmung:laechelt
+Das Mädchen mit dem Tagebuch will erst ins Pinewood Camp. Danach nach Ghost Town: Über die Minenstraße ist das der kürzeste Weg. #sprecher:darlene #stimmung:laechelt
 {not abschiedGesehen:
     Eine Kiste, ein Schlüssel und ein Auftrag. So fingen meine besten Reisen an. #sprecher:ambrose #stimmung:laechelt
 }

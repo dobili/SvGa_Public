@@ -13,7 +13,7 @@ Baut auf figurenort.py (Kartenbelegung, Ortswörter), sprecherort.py (Haltung) u
 einer Karte) auf jeder Karte, auf der er beginnt, mit allen Zeilen, die Ink von dort erreicht. Die
 Anwesenden einer Karte sind alle Figuren, die auf ihr in irgendeiner Fassung stehen (großzügig: eine
 Figur, die nur zu anderer Zeit dort steht, zählt mit; das fängt die groben Fälle ohne Fehlalarme).
-Vier Prüfungen:
+Fünf Prüfungen:
 
 1. **sprecher:** Eine Zeile mit ``#sprecher:X``, aber X steht nicht auf der Karte. Ausgenommen sind
    Erzähler, Held und Ambrose (er begleitet den Helden als Geist) und Zeilen in Erinnerungen
@@ -24,6 +24,9 @@ Vier Prüfungen:
    Hauptstraße …“), der nicht zur Karte passt (Ortswörter aus figurenort.py).
 4. **tagebuch:** Ein Questschritt erzählt, dass eine Figur mit {held} unterwegs ist („Mit Juno zu Fuß
    nach Cedar Creek gehen“), aber sie ist nirgends Begleiter (BEGLEITUNG, regeln/gefolge.ts).
+5. **handelt:** Eine Erzählzeile zeigt eine Figur mitten im Satz bei einer Handlung („Oben auf der
+   Tribüne winkt Slick“; Spieltest Akt 4, 8.12.2026), aber sie steht nicht auf der Karte
+   (anwesenheit_handlung.py).
 
 Jeder Fund ist behoben, steht mit Grund in ``anwesenheit_geprueft.GEPRUEFT`` (passt) oder mit
 Vorschlag in ``GEMELDET`` (wartet auf eine Entscheidung, etwa Juno als Mitreisende). Die offenen Funde
@@ -41,6 +44,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from pipeline.abenteuer.anwesenheit_geprueft import GEMELDET, GEPRUEFT
+from pipeline.abenteuer.anwesenheit_handlung import handelnde
 from pipeline.abenteuer.figurenort import DATEN, ORTSWOERTER, _fluss, lade_orte
 from pipeline.abenteuer.inkfluss import erreichbar
 from pipeline.abenteuer.ortstreue_ink import ist_abseits
@@ -240,6 +244,10 @@ def _zeilenfunde(welt: Welt, text: str, marken: str, karte: str) -> list[tuple[s
         for name, figuren in welt.namen.items():
             if text.startswith(name + " ") and not {SPRECHER_ALS_FIGUR.get(f, f) for f in figuren} & hier:
                 funde.append(("genannt", sorted(figuren)[0]))
+        # Prüfung 5 (anwesenheit_handlung.py): „Oben auf der Tribüne winkt Slick“ mitten im Satz.
+        for name in handelnde(welt.namen, text):
+            if not {SPRECHER_ALS_FIGUR.get(f, f) for f in welt.namen[name]} & hier:
+                funde.append(("handelt", sorted(welt.namen[name])[0]))
     for treffer in SCHAUPLATZ.finditer(text):
         if karte not in ORTSWOERTER[treffer.group(1)]:
             funde.append(("ort", treffer.group(1)))

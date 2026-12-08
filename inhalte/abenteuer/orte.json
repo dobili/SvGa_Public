@@ -571,14 +571,9 @@
       ],
       "club": {
         "name": "club.mapleFalls.name",
-        "kapitel": [
-          0,
-          1
-        ],
+        "kapitel": [0, 1],
         "chef": "mapleFalls.coachDelgado",
-        "mitglieder": [
-          "mapleFalls.sam"
-        ],
+        "mitglieder": ["mapleFalls.sam"],
         "aufgaben": {
           "minuten": 12,
           "buchuebungen": [
@@ -586,11 +581,7 @@
             "ueb:zaehlen-vorstoss",
             "ueb:angriff-zaehlen"
           ],
-          "themen": [
-            "zaehlen",
-            "haengend",
-            "matt1"
-          ]
+          "themen": ["zaehlen", "haengend", "matt1"]
         }
       }
     },
@@ -1063,15 +1054,9 @@
       ],
       "club": {
         "name": "club.cedarCreek.name",
-        "kapitel": [
-          7,
-          8
-        ],
+        "kapitel": [7, 8],
         "chef": "cedarCreek.okafor",
-        "mitglieder": [
-          "cedarCreek.dex",
-          "cedarCreek.mae"
-        ],
+        "mitglieder": ["cedarCreek.dex", "cedarCreek.mae"],
         "aufgaben": {
           "minuten": 15,
           "buchuebungen": [
@@ -1085,12 +1070,7 @@
             "ueb:damenmatt",
             "ueb:turmmatt"
           ],
-          "themen": [
-            "matt1",
-            "matt2",
-            "mattbilder",
-            "grundreihenmatt"
-          ]
+          "themen": ["matt1", "matt2", "mattbilder", "grundreihenmatt"]
         }
       }
     },
@@ -1348,7 +1328,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder ankunftSummitGesehen)"
         }
       ],
       "name": "ort.wegCedarRiverton.name",
@@ -1367,6 +1347,9 @@
           "kennung": "wegCedarRiverton.bahndamm",
           "datei": "karten/weg-cedar-riverton-bahndamm.json",
           "name": "ort.wegCedarRiverton.bahndamm",
+          "jahreszeit_zustaende": {
+            "kaufGesehen und nadelDesertSprings < 1": "winter_mild"
+          },
           "innen": false,
           "musik": "musik/weg.zedernwald.m4a"
         }
@@ -1506,7 +1489,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder ankunftSummitGesehen)"
         }
       ],
       "brett": "steintisch",
@@ -1519,9 +1502,13 @@
           "kennung": "riverton.aussen",
           "datei": "karten/riverton-aussen.json",
           "name": "ort.riverton.aussen",
+          "jahreszeit_zustaende": {
+            "kaufGesehen und nadelDesertSprings < 1": "winter"
+          },
           "innen": false,
           "musik": "musik/riverton.m4a",
           "musik_nacht": "musik/riverton.nacht.m4a",
+          "teilchen": "regen",
           "zustaende": {
             "slickAbschiedGesehen": "karten/riverton-aussen-trainingszentrum.json",
             "slickAbschiedGesehen und nadelIronwood >= 1": "karten/riverton-aussen-tische-kaputt.json",
@@ -1912,15 +1899,9 @@
       ],
       "club": {
         "name": "club.riverton.name",
-        "kapitel": [
-          7,
-          4
-        ],
+        "kapitel": [7, 4],
         "chef": "riverton.slick",
-        "mitglieder": [
-          "riverton.tamsin",
-          "riverton.ray"
-        ],
+        "mitglieder": ["riverton.tamsin", "riverton.ray"],
         "aufgaben": {
           "minuten": 15,
           "buchuebungen": [
@@ -1929,9 +1910,7 @@
             "ueb:droh-ignorieren",
             "ueb:k2-zweispringer-la4"
           ],
-          "themen": [
-            "doppelangriff"
-          ]
+          "themen": ["doppelangriff"]
         }
       }
     },
@@ -1940,7 +1919,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder ankunftSummitGesehen)"
         }
       ],
       "name": "ort.wegRivertonIronwood.name",
@@ -1952,6 +1931,9 @@
           "kennung": "wegRivertonIronwood.kanalweg",
           "datei": "karten/weg-riverton-ironwood-1.json",
           "name": "ort.wegRivertonIronwood.kanalweg",
+          "jahreszeit_zustaende": {
+            "kaufGesehen und nadelDesertSprings < 1": "winter"
+          },
           "innen": false,
           "musik": "musik/weg.fahrrad.m4a",
           "zustaende": {
@@ -1962,6 +1944,9 @@
           "kennung": "wegRivertonIronwood.bruecke",
           "datei": "karten/weg-riverton-ironwood-2.json",
           "name": "ort.wegRivertonIronwood.bruecke",
+          "jahreszeit_zustaende": {
+            "kaufGesehen und nadelDesertSprings < 1": "winter"
+          },
           "innen": false,
           "musik": "musik/weg.fahrrad.m4a",
           "zustaende": {
@@ -2153,6 +2138,9 @@
           "kennung": "lockport.aussen",
           "datei": "karten/lockport-aussen.json",
           "name": "ort.lockport.aussen",
+          "jahreszeit_zustaende": {
+            "kaufGesehen und nadelDesertSprings < 1": "winter"
+          },
           "innen": false,
           "musik": "musik/weg.fahrrad.m4a",
           "zustaende": {
@@ -2394,7 +2382,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder ankunftSummitGesehen)"
         }
       ],
       "brett": "stahl",
@@ -2407,6 +2395,9 @@
           "kennung": "ironwood.aussen",
           "datei": "karten/ironwood-aussen.json",
           "name": "ort.ironwood.aussen",
+          "jahreszeit_zustaende": {
+            "kaufGesehen und nadelDesertSprings < 1": "winter"
+          },
           "innen": false,
           "musik": "musik/ironwood.m4a",
           "musik_nacht": "musik/ironwood.nacht.m4a",
@@ -2899,15 +2890,9 @@
       ],
       "club": {
         "name": "club.ironwood.name",
-        "kapitel": [
-          7,
-          4
-        ],
+        "kapitel": [7, 4],
         "chef": "ironwood.bigJoe",
-        "mitglieder": [
-          "ironwood.hank",
-          "ironwood.priya"
-        ],
+        "mitglieder": ["ironwood.hank", "ironwood.priya"],
         "aufgaben": {
           "minuten": 15,
           "buchuebungen": [
@@ -2916,10 +2901,7 @@
             "ueb:elefant",
             "ueb:legal-verteidigung"
           ],
-          "themen": [
-            "fesselung",
-            "spiess"
-          ]
+          "themen": ["fesselung", "spiess"]
         }
       }
     },
@@ -2934,6 +2916,9 @@
           "kennung": "steinbruch.grube",
           "datei": "karten/steinbruch-grube.json",
           "name": "ort.steinbruch.grube",
+          "jahreszeit_zustaende": {
+            "kaufGesehen und nadelDesertSprings < 1": "winter"
+          },
           "innen": false
         },
         {
@@ -3271,7 +3256,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder ankunftSummitGesehen)"
         }
       ],
       "name": "ort.wegIronwoodSilicon.name",
@@ -3499,7 +3484,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder ankunftSummitGesehen)"
         }
       ],
       "brett": "glas",
@@ -3953,16 +3938,9 @@
       ],
       "club": {
         "name": "club.siliconBay.name",
-        "kapitel": [
-          1,
-          2,
-          4
-        ],
+        "kapitel": [1, 2, 4],
         "chef": "siliconBay.lin",
-        "mitglieder": [
-          "siliconBay.theo",
-          "siliconBay.nova"
-        ],
+        "mitglieder": ["siliconBay.theo", "siliconBay.nova"],
         "aufgaben": {
           "minuten": 15,
           "buchuebungen": [
@@ -3971,10 +3949,7 @@
             "ueb:k2-carokann-h4",
             "ueb:lasker-falle"
           ],
-          "themen": [
-            "haengend",
-            "gefangen"
-          ]
+          "themen": ["haengend", "gefangen"]
         }
       }
     },
@@ -4099,6 +4074,10 @@
         {
           "kennung": "wegSiliconDelacroix.faehre",
           "datei": "karten/weg-silicon-delacroix-faehre.json",
+          "eingang": {
+            "dialog": "weg-silicon-delacroix.an_bord",
+            "wenn": "nicht anBordGesehen und nicht ankunftPortDelacroixGesehen"
+          },
           "name": "ort.wegSiliconDelacroix.faehre",
           "innen": false,
           "musik": "musik/faehre.m4a"
@@ -4271,6 +4250,12 @@
     },
     {
       "kennung": "portDelacroix",
+      "begleiter": [
+        {
+          "name": "mutter",
+          "wenn": "nicht ankunftPortDelacroixGesehen"
+        }
+      ],
       "brett": "treibholz",
       "name": "ort.portDelacroix.name",
       "nummer": 6,
@@ -4639,15 +4624,9 @@
       ],
       "club": {
         "name": "club.portDelacroix.name",
-        "kapitel": [
-          5,
-          6
-        ],
+        "kapitel": [5, 6],
         "chef": "portDelacroix.odile",
-        "mitglieder": [
-          "portDelacroix.remy",
-          "portDelacroix.lou"
-        ],
+        "mitglieder": ["portDelacroix.remy", "portDelacroix.lou"],
         "aufgaben": {
           "minuten": 15,
           "buchuebungen": [
@@ -4656,9 +4635,7 @@
             "ueb:skelett-roentgen",
             "ueb:lap-spanisch"
           ],
-          "themen": [
-            "umwandlung"
-          ]
+          "themen": ["umwandlung"]
         }
       }
     },
@@ -4839,7 +4816,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder ankunftSummitGesehen)"
         },
         {
           "name": "mutter",
@@ -5060,15 +5037,9 @@
       ],
       "club": {
         "name": "club.desertSprings.name",
-        "kapitel": [
-          7,
-          1
-        ],
+        "kapitel": [7, 1],
         "chef": "desertSprings.mira",
-        "mitglieder": [
-          "desertSprings.tomas",
-          "desertSprings.dot"
-        ],
+        "mitglieder": ["desertSprings.tomas", "desertSprings.dot"],
         "aufgaben": {
           "minuten": 15,
           "buchuebungen": [
@@ -5077,12 +5048,7 @@
             "ueb:taktik-a11",
             "ueb:taktik-a14"
           ],
-          "themen": [
-            "hinlenkung",
-            "beseitigung",
-            "abzug",
-            "doppelschach"
-          ]
+          "themen": ["hinlenkung", "beseitigung", "abzug", "doppelschach"]
         }
       }
     },
@@ -5091,7 +5057,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder ankunftSummitGesehen)"
         },
         {
           "name": "mutter",
@@ -5509,7 +5475,10 @@
         },
         {
           "name": "mutter",
-          "wenn": "endeAkt3Gesehen und nicht abschiedGesehen"
+          "wenn": "endeAkt3Gesehen und nicht abschiedGesehen",
+          "wenn_karte": {
+            "summitCity.huette": "victorSeiteGegeben"
+          }
         }
       ],
       "brett": "schiefer",
@@ -5541,6 +5510,9 @@
         {
           "kennung": "summitCity.bergstation",
           "datei": "karten/summit-city-bergstation.json",
+          "zustaende": {
+            "saison == \"winter\" und abschiedGesehen": "karten/summit-city-bergstation-schneeturnier.json"
+          },
           "name": "ort.summitCity.bergstation",
           "innen": true,
           "musik": "musik/summit-city.m4a",
@@ -5623,8 +5595,8 @@
           "kennung": "summitCity.victorHuette",
           "name": "figur.victor.name",
           "sprite": "figuren/victor.png",
-          "dialog": "summit-city-huette.victor_krise",
-          "wenn": "endeAkt3Gesehen und nicht victorKriseGesehen",
+          "dialog": "summit-city-huette.victor_huette",
+          "wenn": "endeAkt3Gesehen und (nicht victorKriseGesehen oder victorSeiteGegeben)",
           "auftritt": {
             "wartet": "nicht victorKriseGesehen",
             "von": "huetteAusgang"
@@ -5673,7 +5645,28 @@
           "name": "figur.turnierleiterin.name",
           "sprite": "figuren/turnierleiterin.png",
           "dialog": "saisonturniere.schneeturnier",
-          "wenn": "saison == \"winter\""
+          "wenn": "saison == \"winter\" und abschiedGesehen"
+        },
+        {
+          "kennung": "summitCity.kitTurnier",
+          "name": "figur.kit.name",
+          "sprite": "figuren/kit.png",
+          "dialog": "saisonturniere.schnee_brett_kit",
+          "wenn": "saison == \"winter\" und abschiedGesehen"
+        },
+        {
+          "kennung": "summitCity.solTurnier",
+          "name": "figur.sol.name",
+          "sprite": "figuren/sol.png",
+          "dialog": "saisonturniere.schnee_brett_sol",
+          "wenn": "saison == \"winter\" und abschiedGesehen"
+        },
+        {
+          "kennung": "summitCity.haraldsenTurnier",
+          "name": "figur.haraldsen.name",
+          "sprite": "figuren/haraldsen.png",
+          "dialog": "saisonturniere.schnee_brett_haraldsen",
+          "wenn": "saison == \"winter\" und abschiedGesehen"
         },
         {
           "kennung": "summitCity.botOpaWalter",
@@ -5917,15 +5910,9 @@
       ],
       "club": {
         "name": "club.summitCity.name",
-        "kapitel": [
-          8,
-          9
-        ],
+        "kapitel": [8, 9],
         "chef": "summitCity.ward",
-        "mitglieder": [
-          "summitCity.kit",
-          "summitCity.haraldsen"
-        ],
+        "mitglieder": ["summitCity.kit", "summitCity.haraldsen"],
         "aufgaben": {
           "minuten": 15,
           "buchuebungen": [
@@ -5942,10 +5929,7 @@
             "ueb:abschneiden-reihe",
             "ueb:falscher-laeufer"
           ],
-          "themen": [
-            "endspiel",
-            "umwandlung"
-          ]
+          "themen": ["endspiel", "umwandlung"]
         }
       }
     },
@@ -6638,7 +6622,7 @@
           "name": "figur.turnierleiterin.name",
           "sprite": "figuren/turnierleiterin.png",
           "dialog": "saisonturniere.strandturnier",
-          "wenn": "saison == \"sommer\""
+          "wenn": "saison == \"sommer\" und abschiedGesehen"
         }
       ],
       "ausloeser": [
@@ -7483,6 +7467,17 @@
           "wenn": "nicht abschiedGesehen"
         },
         {
+          "kennung": "capitalArena.junoAbschied",
+          "name": "figur.juno.name",
+          "sprite": "figuren/juno.png",
+          "dialog": "capital-arena-aussen.juno",
+          "wenn": "finaleBesprochen",
+          "auftritt": {
+            "wartet": "nicht abschiedGesehen",
+            "von": "halleTuer"
+          }
+        },
+        {
           "kennung": "capitalArena.turnierleiterin",
           "name": "figur.turnierleiterin.name",
           "sprite": "figuren/turnierleiterin.png",
@@ -7705,6 +7700,41 @@
           "auftritt": {
             "von": "halleTuer"
           }
+        },
+        {
+          "kennung": "capitalArena.slickHalle",
+          "name": "figur.slick.name",
+          "sprite": "figuren/slick.png",
+          "dialog": "capital-arena-halle.tribuene_gaeste",
+          "wenn": "arenaGesehen"
+        },
+        {
+          "kennung": "capitalArena.tamsinHalle",
+          "name": "figur.tamsin.name",
+          "sprite": "figuren/tamsin.png",
+          "dialog": "capital-arena-halle.tribuene_gaeste",
+          "wenn": "arenaGesehen"
+        },
+        {
+          "kennung": "capitalArena.bigJoeHalle",
+          "name": "figur.bigJoe.name",
+          "sprite": "figuren/big-joe.png",
+          "dialog": "capital-arena-halle.tribuene_gaeste",
+          "wenn": "arenaGesehen"
+        },
+        {
+          "kennung": "capitalArena.miraHalle",
+          "name": "figur.mira.name",
+          "sprite": "figuren/mira.png",
+          "dialog": "capital-arena-halle.tribuene_gaeste",
+          "wenn": "arenaGesehen"
+        },
+        {
+          "kennung": "capitalArena.wardHalle",
+          "name": "figur.ward.name",
+          "sprite": "figuren/ward.png",
+          "dialog": "capital-arena-halle.tribuene_gaeste",
+          "wenn": "arenaGesehen"
         },
         {
           "kennung": "capitalArena.botFmDuarte",

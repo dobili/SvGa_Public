@@ -386,6 +386,10 @@ def main() -> None:
         print(f"{name}: Hintergrund und Vorschau gezeichnet")
         for b in befunde:
             print(f"  - {b}")
+        if spielbild:  # Hintergründe je Jahreszeit nach dem Stand (jahreszeit.py, P6 Akt 2)
+            from pipeline.abenteuer.jahreszeit import zeichne_jahreszeiten
+
+            zeichne_jahreszeiten(szene, privat, vorschauordner, name)
 
 
 if __name__ == "__main__":

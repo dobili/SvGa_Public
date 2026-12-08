@@ -62,7 +62,7 @@ test("Juno geht mit, ohne doppelt zu sein", async () => {
   const juno = wissen.dinge.find((d) => d.name === DING);
   expect(juno, "Juno steht am Ortsschild").toBeDefined();
   await schreibeMit(lauf.seite);
-  expect(await geheAn(lauf, wissen, juno?.felder ?? [])).toBe("aktion");
+  expect(await geheAn(lauf, wissen, juno?.felder ?? [], juno?.name)).toBe("aktion");
   await tippe(lauf, lauf.seite.getByTestId("abenteuer-aktion"), "Aktionsknopf");
   console.log(await schliesseDialog(lauf));
   await lauf.seite.waitForTimeout(NACHLAUF_MS);

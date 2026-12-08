@@ -36,15 +36,17 @@ VAR abschiedGesehen = false
     -> END
 }
 ~ fotoGefunden = true
-The woman in the doorway is small and has Mom's chin. #sprecher:erzaehler
+The woman who opens the door is small and has Mom's chin. #sprecher:erzaehler
 She looks at you and says nothing. #sprecher:erzaehler #pause:2
 Then she pulls you close. She smells of Mom's old laundry soap, the one from back then. #sprecher:erzaehler #musik:mama
 The last time you were here, you were six. And look at you now. #sprecher:omaRuth #stimmung:laechelt
 That ought to be illegal. #sprecher:omaRuth #stimmung:laechelt
 She makes hot chocolate and asks Juno questions as if Juno were the guest of honor. Juno answers every one. #sprecher:erzaehler
-Come. I'll show you something. #sprecher:omaRuth #stimmung:laechelt
+// Spieltest Akt 2 (8.12.2026, Bündel G): Das Zimmer liegt neben der Küche (Szene ironwood-mamas-zimmer);
+// Oma Ruth und {held} gehen hinüber, statt in der Küche vom Zimmer zu erzählen.
+Come. I'll show you something. #sprecher:omaRuth #stimmung:laechelt #gehe:omaRuth>11,5>nebenbei #schwenk:omaRuth
 She'll be cross with me. Let her. #sprecher:omaRuth #stimmung:laechelt
-A small room under the roof. From back then you only remember the steep stairs, not this door. #sprecher:erzaehler
+Mom's old room, right next to the kitchen. From back then you only remember the hot chocolate, not this door. #sprecher:erzaehler #gehe:held>10,5 #schwenk:held
 Band posters, a crocheted blanket. Through the window you can see the chimneys. #sprecher:erzaehler
 On the wall, a photo: a girl, hands tucked into her sleeves, bent over a board. #sprecher:erzaehler #bild:foto2001
 “State Youth Championship 2001. Final. Laura M., Steelworkers' Club Ironwood.” #sprecher:erzaehler
@@ -94,7 +96,7 @@ What else. #sprecher:ambrose #stimmung:laechelt
 // Szenenbild (30.11.2026): der Abendbus vor dem Glühen des Werks, dann die Küche zu Hause.
 = heimfahrt
 * [Take the evening bus home]
-    The evening bus rumbles along the country road. The sky over the steelworks glows orange for a long time. #sprecher:erzaehler #szenenbild:abendbusIronwood
+    The evening bus rumbles along the country road. The sky over the steelworks glows orange for a long time. #sprecher:erzaehler #szenenbild:abendbusIronwood #uhr:abend
     ~ reise("mapleFalls.wohnzimmer", "haustuer")
     -> END
 * [Stay a little longer]
@@ -104,7 +106,7 @@ What else. #sprecher:ambrose #stimmung:laechelt
 // Lektorat 19.11.2026: Vor der Begrüßung führt Oma Ruth erst herein (oma_ruth); vorher wäre die
 // Beschreibung danach doppelt und die Führung ins Zimmer falsch.
 {not fotoGefunden:
-    Grandma Ruth is still standing at the door, waiting. Say hello first. #sprecher:erzaehler #schwenk:omaRuth
+    Grandma Ruth is waiting in the kitchen. Say hello first. #sprecher:erzaehler #schwenk:omaRuth
     -> END
 }
 {medailleGesehen:
@@ -120,7 +122,7 @@ A medal hangs on the wall from a blue ribbon. Silver. #sprecher:erzaehler
 
 === partieformular ===
 {not fotoGefunden:
-    Grandma Ruth is still standing at the door, waiting. Say hello first. #sprecher:erzaehler #schwenk:omaRuth
+    Grandma Ruth is waiting in the kitchen. Say hello first. #sprecher:erzaehler #schwenk:omaRuth
     -> END
 }
 {partieformular2001Gesehen:

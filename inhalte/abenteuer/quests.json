@@ -1083,6 +1083,65 @@
             "art": "ort",
             "karte": "ironwood.aussen"
           }
+        },
+        {
+          "text": "quest.turnier.schritt3",
+          "ereignis": {
+            "art": "partie",
+            "begegnung": "ironwood.clubkampf",
+            "ausgang": ["sieg", "remis"]
+          },
+          "umwege": [
+            {
+              "wenn": "nicht bigJoeGetroffen",
+              "ziel": {
+                "karte": "ironwood.kantine",
+                "objekt": "bigJoe"
+              }
+            },
+            {
+              "wenn": "nicht reiheHankBestanden",
+              "ziel": {
+                "karte": "ironwood.kantine",
+                "objekt": "hank"
+              }
+            },
+            {
+              "wenn": "nicht reihePriyaBestanden",
+              "ziel": {
+                "karte": "ironwood.kantine",
+                "objekt": "priya"
+              }
+            },
+            {
+              "wenn": "nicht mamaSpielt und nicht fotoGefunden",
+              "ziel": {
+                "karte": "ironwood.mamasZimmer",
+                "objekt": "omaRuth"
+              }
+            },
+            {
+              "wenn": "nicht mamaSpielt und nicht mamaFotoGesehen",
+              "ziel": {
+                "karte": "mapleFalls.wohnzimmer",
+                "objekt": "mutter"
+              }
+            },
+            {
+              "wenn": "nicht mamaSpielt und nicht mamaInKantine",
+              "ziel": {
+                "karte": "mapleFalls.wohnzimmer",
+                "objekt": "mutter"
+              }
+            },
+            {
+              "wenn": "nicht mamaSpielt",
+              "ziel": {
+                "karte": "ironwood.kantine",
+                "objekt": "mama"
+              }
+            }
+          ]
         }
       ]
     },

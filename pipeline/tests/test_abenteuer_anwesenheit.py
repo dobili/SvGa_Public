@@ -62,3 +62,17 @@ def test_tagebuch_ohne_begleiter_ist_ein_fund(monkeypatch):
     monkeypatch.setattr(anwesenheit, "BEGLEITUNG", {})
     stellen = {f.stelle for f in anwesenheit.tagebuchfunde(anwesenheit.lade_welt())}
     assert "quest.besserWerden.schritt5" in stellen
+
+
+def test_handelnde_mitten_im_satz():
+    """Prüfung 5 (Spieltest Akt 4, 8.12.2026): Name mit Handlungsverb an beliebiger Stelle der Zeile,
+    nicht in Vergleich, Genitiv, mit Artikel oder in wörtlicher Rede."""
+    from pipeline.abenteuer.anwesenheit_handlung import handelnde
+
+    namen = {"Slick": {"slick"}, "Tamsin": {"tamsin"}, "Big Joe": {"bigJoe"}, "Vogel": {"botHerrVogel"}}
+    assert handelnde(namen, "Oben auf der Tribüne winkt Slick mit beiden Armen.") == ["Slick"]
+    assert handelnde(namen, "Am Tisch sitzen Slick und Tamsin.") == ["Slick", "Tamsin"]
+    assert handelnde(namen, "Eine Fernfahrerin mit Armen wie Big Joe steht am Automaten.") == []
+    assert handelnde(namen, "Irgendwo platscht etwas, irgendwo ruft ein Vogel.") == []
+    assert handelnde(namen, "Eine Minute später: „Landesmeisterschaft. Slick spielt auch.“") == []
+    assert handelnde(namen, "Aus dem Führerhaus hört man Slick und Tamsin streiten.") == []

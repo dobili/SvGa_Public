@@ -13,6 +13,10 @@ sitzen in den Szenen (Stuhl, Sessel, Klapphocker oder am Boden); zwei Sätze pas
 """
 
 GEPRUEFT: dict[str, str] = {
+    "kommt:mamaBahnhof:port-delacroix-turnhalle.vorwurf_stufen": (
+        "Hier kommt mamaStufen mit #gehe:mamaStufen>held aus dem Notzelt; mamaBahnhof ist Mama am "
+        "Bahnhof nach der Nadel. Das Werkzeug ordnet „Mama“ beiden Kartenfiguren zu (8.12.2026)."
+    ),
     "kommt:linKeller:silicon-bay-akademie.lin_erstes_treffen": (
         "linKeller ist Dr. Lin im Kellerclub (Nachspiel, Abenteuer 7); in der Akademie spricht die "
         "Figur lin, die dort auf den Helden zugeht. Das Werkzeug ordnet den Namen beiden zu."
@@ -28,9 +32,10 @@ GEPRUEFT: dict[str, str] = {
         "Dex sitzt im Club am Brett (Bibliothek); dexSteg ist die Figur der Sternennacht am Steg, die "
         "steht (Anwesenheit, 25.11.2026)."
     ),
-    "kommt:juno:capital-arena-aussen.abschied_ende": (
-        "Juno steht nach dem Abschied nicht mehr vor der Arena (wenn: nicht abschiedGesehen); sie "
-        "kommt nur in der Erzählung dazu, die Szene endet mit der Reise nach Hause."
+    # Seit 8.12.2026 kommt Juno zum Abschied mit #gehe:junoAbschied>held aus der Hallentür.
+    "sitzt:junoAbschied:capital-arena-halle.pause_nach_runde2": (
+        "In der Halle sitzt capitalArena.juno (Szene: sitzt links, 19,18); die Prüfung nimmt den "
+        "ersten Kartennamen zu „Juno“ im Ort, junoAbschied steht nur vor der Arena"
     ),
     "kommt:hector:maple-falls-diner.hector_c": (
         "Ein Gast kommt herein, nicht Hector; Hector dreht sich nur um (Name im selben Satz)."

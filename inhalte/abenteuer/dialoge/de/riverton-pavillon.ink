@@ -25,6 +25,7 @@ VAR slickNiederlageGesehen = false
 VAR odumMomentGesehen = false
 VAR held = "Du"
 VAR rivertonMontagGesehen = false
+VAR sonntagRivertonGesehen = false
 VAR slickGetroffen = false
 VAR tamsinGetroffen = false
 VAR rayGetroffen = false
@@ -131,7 +132,14 @@ Sonntag ist das letzte Spiel. Bist du so weit? #sprecher:slick #stimmung:nachden
 * [„Noch nicht.“]
     Bis Sonntag ist noch Zeit. Nicht viel. #sprecher:slick #stimmung:nachdenklich
     -> END
-- Am Sonntag regnet es richtig. Es trommelt so laut aufs Blechdach, dass man schreien muss. #sprecher:erzaehler #musik:riverton.clubkampf
+// Spieltest Akt 2 (8.12.2026, Bündel A): Der Sonntag stellt die Uhr einmal auf den nächsten Tag,
+// nach einer abgebrochenen Partie läuft der Knoten wieder, ohne noch einen Tag zu springen.
+- {sonntagRivertonGesehen:
+    Der Regen trommelt so laut aufs Blechdach, dass man schreien muss. #sprecher:erzaehler #musik:riverton.clubkampf
+- else:
+    ~ sonntagRivertonGesehen = true
+    Am Sonntag regnet es richtig. Es trommelt so laut aufs Blechdach, dass man schreien muss. #sprecher:erzaehler #musik:riverton.clubkampf #uhr:14+1
+}
 Trotzdem sind alle gekommen, unter Schirmen in drei Reihen. Pops, Mr. Harlan, Mrs. Albescu, Mr. Quinn zwischen zwei Zügen. #sprecher:erzaehler
 Slick hat den Tisch mit der Mulde freigeräumt. Er hat die Kuriertasche abgelegt, zum ersten Mal. #sprecher:erzaehler
 Er redet kaum. #sprecher:erzaehler
@@ -221,7 +229,7 @@ Wer hätte das gedacht. #sprecher:slick #stimmung:laechelt
 }
 // Gutachten K2.8: der Montag als eigener Zustand; erst danach öffnet der Wohnwagen.
 ~ rivertonMontagGesehen = true
-Am Montag, nach der Schule, fahrt ihr noch einmal hin. Juno hat gesagt, man müsse es sehen. #sprecher:erzaehler #musik:aus
+Am Montag, nach der Schule, fahrt ihr noch einmal hin. Juno hat gesagt, man müsse es sehen. #sprecher:erzaehler #musik:aus #uhr:15+1
 Im Pavillon stehen Bildschirmtische. Vier Stück, im Kreis, weiß. #sprecher:erzaehler #musik:konzern.flaeche
 Die Steintische sind weg. #sprecher:erzaehler
 Auf dem Boden sieht man noch, wo sie standen: vier helle Flecken im Holz. #sprecher:erzaehler #pause:2
@@ -321,7 +329,7 @@ Hast du nicht von mir. #sprecher:tamsin #stimmung:laechelt
 === tamsin_eli ===
 // Kapitel 19, Schluss: Eli am Bildschirmtisch in der Dämmerung.
 ~ tamsinEliErzaehlt = true
-{londonNachgespraechGesehen:Draußen ist es längst dunkel.|Draußen wird es dunkel.} Die sechs Tische leuchten weiter, weiß und geduldig. An einem sitzt ein Junge, allein. #sprecher:erzaehler #musik:konzern.flaeche
+{londonNachgespraechGesehen:Draußen ist es längst dunkel.|Draußen wird es dunkel.} Die sechs Tische leuchten weiter, weiß und geduldig. An einem sitzt ein Junge, allein. #sprecher:erzaehler #musik:konzern.flaeche #uhr:abend
 Das ist Eli. Der war früher hier. #sprecher:tamsin #stimmung:nachdenklich
 Der redet nicht gern. #sprecher:tamsin #stimmung:nachdenklich
 Sie zuckt die Schultern, aber sie sieht nicht weg. #sprecher:erzaehler

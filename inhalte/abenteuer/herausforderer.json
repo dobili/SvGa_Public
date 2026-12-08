@@ -958,7 +958,7 @@
       "platzhalter": "statist.rentner",
       "temperament": "trocken",
       "zustaende": [],
-      "hinweis": "Baut mit großem Plan auf: Großmeister im Ruhestand, hat den Heustadel am Südweg zur Schachstube ausgebaut. Alter Rivale von GM Berglund aus Turnierzeiten.",
+      "hinweis": "Baut mit großem Plan auf: Turnierspieler im Ruhestand, hat den Heustadel am Südweg zur Schachstube ausgebaut. Alter Rivale von GM Berglund aus Turnierzeiten.",
       "familie": "alteRivalen"
     },
     {
@@ -990,7 +990,7 @@
       "platzhalter": "statist.mann",
       "temperament": "trocken",
       "zustaende": [],
-      "hinweis": "Ruhe eines Chirurgen: Arzt im Urlaub in der linken Ferienhütte. Spielt abends mit IM Lindgren von nebenan."
+      "hinweis": "Ruhe eines Chirurgen: Arzt im Urlaub in der linken Ferienhütte. Spielt abends mit Lindgren von nebenan."
     },
     {
       "bot": "wgm-tanaka",
@@ -1049,7 +1049,7 @@
       "platzhalter": "statist.frau",
       "temperament": "kuehl",
       "zustaende": [],
-      "hinweis": "Gespür für sichere Felder: Urlauberin in der rechten Ferienhütte, plant jede Wanderung auf der Karte. Kennt IM Becker von nebenan aus Turnieren."
+      "hinweis": "Gespür für sichere Felder: Urlauberin in der rechten Ferienhütte, plant jede Wanderung auf der Karte. Kennt Becker von nebenan aus Turnieren."
     },
     {
       "bot": "ole",

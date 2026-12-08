@@ -55,7 +55,7 @@ VAR coachCrossroadsGetroffen = false
 Four roads come from four directions and meet in the middle of nowhere. #sprecher:erzaehler #musik:crossroads #geraeusch:crossroads_stimmen #licht:abend #uhr:abend #schwenk:cr7WegweiserStaedte
 On the corner, a rest stop: a silver diner car, long and low. “Darlene's. All Roads. All Games.” #sprecher:erzaehler #bild:schild_darlene #schwenk:wds6Speisewagen
 The parking lot is full. A gray company bus with rust spots: “Ironwood Steelworks. Shift B.” #sprecher:erzaehler #bild:aus #schwenk:fz11BusAb
-All roads lead to the Capital Arena. And they all stop here for a break. #sprecher:mutter #stimmung:laechelt
+All roads lead to the Capital Arena. And they all stop here for a break. #sprecher:mutter #stimmung:laechelt #schwenk:held
 // Nachtauftrag 19.11.2026 (Spieler-Durchlauf): Kein Dialog nannte das Camp; Darlene schickt später
 // über die Minenstraße direkt nach Ghost Town. Juno nennt Pinewood Camp und den Weg dorthin.
 Mae wrote: she and Dex are at Pinewood Camp, up the long-distance trail into the woods. We have to stop by! #sprecher:juno #stimmung:froh
@@ -102,7 +102,7 @@ You nod. The knight belongs on the stone. #sprecher:erzaehler
     -> END
 }
 ~ miraCrossroadsGetroffen = true
-Mira sits cross-legged on the curb, playing Tomás, Dot and the pastor's wife all at once. The pastor's wife is playing two boards. #sprecher:erzaehler #musik:mira
+Mira sits cross-legged on the curb, three boards in front of her, playing against herself. A different opening on every board. #sprecher:erzaehler #musik:mira
 You. Again. #sprecher:mira #stimmung:ernst
 Now. #sprecher:mira #stimmung:ernst
 * [“After we eat.”]
@@ -132,7 +132,7 @@ In my garage. Twelve guys, one space heater. #sprecher:bigJoe #stimmung:nachdenk
 The tables in the canteen light up, I heard. Nobody goes. #sprecher:bigJoe #stimmung:nachdenklich
 The steel board's on the workbench. And next to it, the trophy from two thousand one. #sprecher:bigJoe #stimmung:laechelt
 Your mother said it should stand where people can see it. #sprecher:bigJoe #stimmung:laechelt
-Hank and Priya climb out behind him. Hank nods, which for him is a speech. #sprecher:erzaehler
+In the bus, Hank and Priya are still asleep, heads against the window. Hank snores, which for him is a speech. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Rosie
@@ -141,7 +141,7 @@ Hank and Priya climb out behind him. Hank nods, which for him is a speech. #spre
 {not rosieCrossroadsGetroffen:
     ~ rosieCrossroadsGetroffen = true
     Next to the diner, a dented turquoise truck is steaming. Rosie waves a spatula. #sprecher:erzaehler
-    In front of it, Dash is talking at Buck, and Buck talks back. Neither listens to the other, and both are happy. #sprecher:erzaehler
+    From the cab you can hear Dash and Buck arguing. Neither listens to the other, and both sound happy. #sprecher:erzaehler
     Where there are chess players, there's hunger. I learned that in Silicon Bay. #sprecher:rosie #stimmung:froh
 - else:
     {~Today's special: everything. As always.|The sauce is new. Sharp as a double attack.} #sprecher:rosie #stimmung:lacht

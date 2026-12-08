@@ -1,6 +1,7 @@
 /**
  * Laufen im Spieler-Durchlauf: Weg über die freien Kacheln suchen, das Steuerkreuz halten, bis
- * der Held am Ende eines geraden Stücks steht, sich einem Ding zuwenden, in einen Durchgang gehen.
+ * der Held am Ende eines geraden Stücks steht, sich einem Ding zuwenden (in einen Durchgang gehen:
+ * durchgang.ts).
  *
  * Warum: Ob eine Figur erreichbar ist und ein Übergang reagiert, zeigt nur der Held, der wirklich
  * mit gehaltenem Steuerkreuz läuft. Gemessen wird dabei die Zeit, die der Finger auf dem Kreuz
@@ -35,8 +36,6 @@ const NOTFALL_MS = 5000;
 const MAX_UMWEGE = 12;
 /** So lange drückt der Held zum Umdrehen (ms). */
 const DREHEN_MS = 90;
-/** Pause auf einem Übergangsfeld, bevor der Schritt in den Durchgang wieder zählt (ms). */
-const RUHE_MS = 500;
 /** So viele Plätze an einem Ding versucht der Held, so oft sieht er je Platz nach dem Aktionsknopf. */
 const PLAETZE_VERSUCHEN = 3;
 const AKTION_WARTEN = 6;
@@ -47,8 +46,6 @@ const AKTION_WARTEN = 6;
  */
 const NEBENAKTIONEN = new Set(["Ausruhen", "Schlafen bis morgen", "Verscheuchen"]);
 export const hauptaktion = (text: string | null) => text !== null && !NEBENAKTIONEN.has(text);
-/** So lange drückt der Held höchstens in einen Durchgang (ms). */
-const DURCHGANG_MS = 2500;
 /** Richtung von einem Feld zum Nachbarfeld, oder null. */
 export function richtungZu(von: Kachelort, nach: Kachelort): Richtung | null {
   return (
@@ -287,14 +284,33 @@ export async function dreheZu(lauf: Lauf, richtung: Richtung): Promise<void> {
 }
 
 /**
+ * Meint der Aktionsknopf das gesuchte Ding? Eingaben: Lage (Text und `data-ziel` des Knopfs) und
+ * der Name des Dings (ohne Namen zählt jede Hauptaktion).
+ * Warum: In der Capital Arena (Akt 4, Durchlauf P1) stand der Held nach der Aussage neben der
+ * Turnierleiterin und Nova und sah Nova an. Der Knopf „Sprechen“ war schon da, der Durchlauf drehte
+ * sich deshalb nicht zur Turnierleiterin und hörte fünfmal Novas Satz; das Halbfinale begann nicht.
+ * Beispiel: Knopf „Sprechen“ mit Ziel „nova“, gesucht „turnierleiterin“ → false.
+ * Sonderfall: Ohne `data-ziel` (ältere Fassung der App) zählt der Knopf wie bisher.
+ */
+export function aktionFuerZiel(
+  lage: { readonly aktion: string | null; readonly aktionZiel: string | null },
+  name?: string,
+): boolean {
+  if (!hauptaktion(lage.aktion)) return false;
+  return name === undefined || lage.aktionZiel === null || lage.aktionZiel === name;
+}
+
+/**
  * Geht an ein Ding heran (auf sein Feld, wenn es frei ist, sonst daneben mit Blick darauf) und
- * wartet, bis der Aktionsknopf erscheint. Ausgabe: "aktion" (Knopf da), "fenster", "keinWeg",
- * "aufgehalten" oder "ohneAktion" (steht davor, aber kein Knopf).
+ * wartet, bis der Aktionsknopf erscheint, der dieses Ding meint (`name`, aktionFuerZiel).
+ * Ausgabe: "aktion" (Knopf da), "fenster", "keinWeg", "aufgehalten" oder "ohneAktion" (steht
+ * davor, aber kein Knopf für dieses Ding).
  */
 export async function geheAn(
   lauf: Lauf,
   wissen: Kartenwissen,
   felder: readonly Kachelort[],
+  name?: string,
 ): Promise<Gang | "aktion" | "ohneAktion"> {
   const plaetze = new Map<string, { platz: Kachelort; blick: Richtung | null }>();
   for (const f of felder) {
@@ -319,82 +335,15 @@ export async function geheAn(
     const lage = await liesLage(lauf.seite);
     const blick = offen.get(lage.kachel)?.blick ?? null;
     offen.delete(lage.kachel);
-    if (blick && !hauptaktion(lage.aktion)) await dreheZu(lauf, blick);
+    if (blick && !aktionFuerZiel(lage, name)) await dreheZu(lauf, blick);
     for (let i = 0; i < AKTION_WARTEN; i++) {
       const jetzt = await liesLage(lauf.seite);
       if (jetzt.dialog || !jetzt.kreuz) return "fenster";
-      if (hauptaktion(jetzt.aktion)) return "aktion";
+      if (aktionFuerZiel(jetzt, name)) return "aktion";
+      if (i === AKTION_WARTEN - 1 && hauptaktion(jetzt.aktion))
+        lauf.messung.log(`    Knopf meint ${jetzt.aktionZiel ?? "?"} statt ${name ?? "?"}`);
       await lauf.seite.waitForTimeout(100);
     }
   }
   return "ohneAktion";
-}
-
-/** Kachel und Szene vor dem Drücken in den Durchgang, Frist in ms. */
-type Wechselfrage = { kachel: string; szene: string; fristMs: number };
-
-/** Wartet im Browser, bis ein Fenster aufgeht oder die Welt neu lädt; liest nur die Anzeige. */
-function warteAufWechselImBrowser(a: Wechselfrage): Promise<string> {
-  return new Promise((fertig) => {
-    const beginn = performance.now();
-    const bild = document.querySelector(".abenteuer-welt canvas");
-    // Seit dem 26.11.2026 bleibt die Leinwand über Kartenwechsel dieselbe (oberweltspiel.ts); jede
-    // neue Szene zählt data-szene hoch (Lage.szene vor dem Drücken: ein Wechsel kurz davor zählt
-    // mit). Ohne sie galt Treppe 2,4 → 2,4 als „reagiert nicht“ (Durchlauf 27.11.2026).
-    const szene = a.szene;
-    const takt = () => {
-      const kachel = document.querySelector("[data-testid='abenteuer-kachel']")?.textContent ?? "";
-      const leinwand = document.querySelector(".abenteuer-welt canvas");
-      let grund: string | null = null;
-      if (document.querySelector("[data-testid='abenteuer-dialog']")) grund = "fenster";
-      // Die neue Karte lädt: Das Steuerkreuz verschwindet, dann wechselt das Bild.
-      else if (leinwand !== bild) grund = "karte";
-      else if ((leinwand?.getAttribute("data-szene") ?? "") !== szene) grund = "karte";
-      else if (document.querySelector(".abenteuer-steuerkreuz") === null) grund = "karte";
-      else if (kachel !== a.kachel) grund = "versetzt";
-      else if (performance.now() - beginn > a.fristMs) grund = "frist";
-      if (!grund) return;
-      clearInterval(uhr);
-      fertig(grund);
-    };
-    const uhr = setInterval(takt, 16);
-    takt();
-  });
-}
-
-/**
- * Geht auf ein Feld des Übergangs und drückt in den Durchgang. Ausgabe: "karte" (die Welt lädt
- * neu), "fenster" (ein Dialog ging auf), "versetzt" (Steg auf derselben Karte), "frist" (nichts
- * geschah), oder wie der Gang dorthin endete.
- */
-export async function geheDurch(
-  lauf: Lauf,
-  wissen: Kartenwissen,
-  name: string,
-): Promise<Gang | "karte" | "versetzt" | "frist"> {
-  const felder = wissen.ausloeser.filter((a) => a.name === name && a.typ === "ausloeser");
-  const anfang = await liesLage(lauf.seite);
-  const vorher = anfang.kachel;
-  const gang = await geheZu(lauf, wissen, felder);
-  if (gang !== "da") return gang;
-  const lage = await liesLage(lauf.seite);
-  // Gleich nach dem Ankommen ausgelöst: Die Kachel gehört schon zur neuen Karte.
-  if (lage.szene !== anfang.szene) return "karte";
-  const feld = felder.find((f) => `${f.x},${f.y}` === lage.kachel);
-  // Neben der Tür (doch noch weitergerollt) ist kein „reagiert nicht“: später noch einmal.
-  if (!feld) return "aufgehalten";
-  // Kam der Held auf diesem Feld an, zählt der Durchgang erst nach kurzem Stillstand (RUHEBILDER).
-  if (vorher === lage.kachel) await lauf.seite.waitForTimeout(RUHE_MS);
-  let ergebnis = "frist";
-  for (const richtung of (feld.durchgang ?? []) as Richtung[]) {
-    const beginn = Date.now();
-    if (!(await halteRichtung(lauf, richtung))) return "fenster";
-    ergebnis = await lauf.seite
-      .evaluate(warteAufWechselImBrowser, { ...lage, fristMs: DURCHGANG_MS })
-      .catch(() => "karte");
-    await lasseRichtung(lauf);
-    lauf.messung.jetzt.laufMs += Date.now() - beginn;
-    if (ergebnis !== "frist") break;
-  }
-  return ergebnis as "karte" | "fenster" | "versetzt" | "frist";
 }

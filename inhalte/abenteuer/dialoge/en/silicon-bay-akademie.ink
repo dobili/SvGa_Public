@@ -123,6 +123,8 @@ Before you play me, Theo and Nova will test you. That's the custom here. #sprech
 ~ schweigenErklaert = true
 You've passed the series. Tonight we play. #sprecher:lin #stimmung:laechelt
 {dashKarteGegeben: -> lin_schweigen_hm}
+// Spieltest Akt 3 (8.12.2026, Bündel A): „Heute Abend“ und gleich danach die Partie um 9 Uhr.
+In the evening the academy is almost empty. Dr. Lin is waiting at her desk. #sprecher:erzaehler #uhr:abend
 -> lin_clubkampf
 === lin_schweigen_hm ===
 In the evening you try something out in front of the mirror. A face, a “Hm”. #sprecher:erzaehler #uhr:abend
@@ -171,7 +173,7 @@ Well played up to the middlegame. After that I knew the position from theory, an
     The pin is yours. #sprecher:lin #stimmung:laechelt
     -> lin_tisch_aus
 }
-Dr. Lin sits still for a long time. Then she takes the pin from her coat pocket: clear glass, a single pawn inside. #sprecher:erzaehler #klang:fanfare.gedaempft
+Dr. Lin sits still for a long time. Then she takes the pin from her coat pocket: clear glass in a {nadelSiliconBay >= 3:gold|{nadelSiliconBay == 2:silver|bronze}} rim, a single pawn inside. #sprecher:erzaehler #klang:fanfare.gedaempft
 I didn't teach you anything. You taught me. #sprecher:lin #stimmung:laechelt
 She says it the way she'd say it to a grown-up. To you. #sprecher:erzaehler
 Just this once. #sprecher:erzaehler
@@ -231,7 +233,8 @@ Numbers run across the second screen. Now he turns around. #sprecher:erzaehler
 Play one. Against level six. #sprecher:theo #stimmung:nachdenklich
 I want to see your curve. #sprecher:theo #stimmung:nachdenklich
 His name is Theo. He doesn't mean it rudely. #sprecher:erzaehler
-With each of your moves a line twitches on his screen. #sprecher:erzaehler
+// Spieltest Akt 3 (8.12.2026, Bündel D): Ohne diese Zeile nannte Theo ein Ergebnis ohne Partie.
+You play a quick game on his second screen. With each of your moves a line twitches on the first. #sprecher:erzaehler
 Seventy-one percent. Accuracy. #sprecher:theo #stimmung:nachdenklich
 That's … human. #sprecher:theo #stimmung:nachdenklich
 * [“Is that good?”]

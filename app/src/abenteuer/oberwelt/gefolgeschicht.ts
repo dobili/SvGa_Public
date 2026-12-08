@@ -50,6 +50,14 @@ const SPRUNG_FELDER = 4;
 const MS_JE_SEKUNDE = 1000;
 /** Näher als so viele Pixel (Breite des Fußkörpers, heldkoerper.ts) geht ein Begleiter nicht an den Helden heran. */
 const NAEHE_PX = 12;
+/** So lange (ms) steht der Held still, bevor Begleiter Felder über und unter anderen meiden. */
+const RUHE_MS = 400;
+
+/** Läuft der Held gerade (Geschwindigkeit seines Körpers)? */
+function heldBewegtSich(held: Phaser.GameObjects.Sprite): boolean {
+  const koerper = held.body;
+  return koerper instanceof Phaser.Physics.Arcade.Body && koerper.velocity.lengthSq() > 0;
+}
 /** Abstand unter einem Pixel gilt als angekommen. */
 const ANGEKOMMEN_PX = 0.5;
 /** Texturschlüssel des Platzhalterbogens (szene.ts lädt ihn als „figur“), Ursprung in der Mitte. */
@@ -232,6 +240,7 @@ function folgefelder(
   spur: Spur,
   glieder: readonly Glied[],
   blick: Blick,
+  ruhig = false,
 ): Kachelfeld[] {
   const belegt = besetzteFelder(z);
   const stand = standVon(z);
@@ -242,7 +251,9 @@ function folgefelder(
     const vorne = spur.ziel(FOLGEABSTAND + i - 1);
     const ziel = folgefeld(spur.ziel(FOLGEABSTAND + i), vorne, stand, z.frei, besetzt);
     const aktuell = fusskachel(g.sprite, z.kachel);
-    const feld = folgeziel({ ziel, held, blick, aktuell }, frei, stand);
+    // Steht der Held, nicht direkt über oder unter jemandem (gefolgeplatz.ts, andere).
+    const andere = ruhig ? besetzt : undefined;
+    const feld = folgeziel({ ziel, held, blick, aktuell, andere }, frei, stand);
     belegt.add(`${feld.x},${feld.y}`);
     return feld;
   });
@@ -276,9 +287,11 @@ export function richteGefolgeEin(
     glieder.map((g) => fusskachel(g.sprite, z.kachel)),
   );
   const laenge = FOLGEABSTAND + glieder.length;
-  z.szene.events.on(Phaser.Scenes.Events.UPDATE, (_zeit: number, delta: number) => {
+  let stillSeit = 0;
+  z.szene.events.on(Phaser.Scenes.Events.UPDATE, (zeit: number, delta: number) => {
     spur.merke(fusskachel(z.held, z.kachel), laenge, z.frei); // schräg, wo frei (regeln/gefolge.ts)
-    const felder = folgefelder(z, spur, glieder, blick());
+    if (heldBewegtSich(z.held)) stillSeit = zeit;
+    const felder = folgefelder(z, spur, glieder, blick(), zeit - stillSeit > RUHE_MS);
     const vorlauf = vorlaufVon(z.szene); // geführter Weg des Helden (vorlauf.ts)
     glieder.forEach((g, i) => {
       const voraus = vorlauf ? vorlaufziel(g.sprite, z.held, vorlauf) : null;

@@ -358,6 +358,8 @@ Ein Laptop zwischen Hobelspänen. Auf dem Bildschirm Tonspuren in bunten Streife
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === celeste_unterwegs ===
-Céleste sitzt draußen auf der Bank an den Gleisen, die Kopfhörer um den Hals, den Laptop zugeklappt auf den Knien. #sprecher:erzaehler
-Der Akku ist leer. Ich auch, ein bisschen. #sprecher:celeste #stimmung:laechelt
+// Spieltest Akt 3 (237, 257): Der Laptop bleibt in der Werkstatt (Ansehen „laptop“); draußen sitzt
+// sie erst nach ihrer Partie (fest_wenn in tagesablaeufe.json), vorher wäre sie hier eine Fremde.
+Céleste sitzt draußen auf der Bank an den Gleisen, die Kopfhörer um den Hals, das Skateboard unter den Füßen. #sprecher:erzaehler
+Mein Laptop lädt in der Werkstatt. Ich auch, ein bisschen. #sprecher:celeste #stimmung:laechelt
 -> END

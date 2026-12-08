@@ -56,6 +56,7 @@ VAR clubkampfPortDelacroixGewertet = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
@@ -101,7 +102,10 @@ Back onto the levee path to the ferry. #sprecher:erzaehler
 // Roman Kapitel 41, Anfang: Mama bleibt im Notzelt; der Held fährt allein mit dem Geigenkasten.
 === abschied_mama ===
 ~ abschiedPortDelacroixGesehen = true
-The desert train heading west stands at the station. Mom is staying here; the relief tent needs her for two more weeks. #sprecher:erzaehler #gehe:mamaBahnhof>held
+// Spieltest Akt 3 (234, Bündel A und D): Abschied am Morgen, die Fahrt dauert bis Mittag, und
+// der Zug fährt wirklich: am Ende reise() zum Canyonpfad, auch wenn man Mama am Bahnhof anspricht
+// statt den Übergang zu nehmen (sonst blieb der Held nach dem Abschied in Port Delacroix).
+In the morning the desert train heading west stands at the station. Mom is staying here; the relief tent needs her for two more weeks. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen
 Go, {held}. In six months you've come further than I did in twenty-five years. #sprecher:mutter #stimmung:laechelt
 I'll catch up with you. #sprecher:mutter #stimmung:laechelt
 * [Hug Mom]
@@ -116,6 +120,8 @@ I'll catch up with you. #sprecher:mutter #stimmung:laechelt
     On the train the violin case lies on the seat beside you. The lid is closed. #sprecher:erzaehler #szenenbild:wuestenzug
     Not a sound comes from the case. Outside, the land turns flat and then red. #sprecher:erzaehler
 }
+Around noon the train stops at a lonely platform by the canyon. You get off. #sprecher:erzaehler #uhr:tag
+~ reise("wegDelacroixDesert.canyonpfad", "zurueckDelacroix")
 -> END
 
 // ---------------------------------------------------------------- Bretter sammeln (Besuch 1)
@@ -197,6 +203,8 @@ Then he looks away. #sprecher:erzaehler
 “Bring the knight by sometime, we miss it. – S.” #sprecher:erzaehler
 You read it three times. #sprecher:erzaehler
 {ausgangPortDelacroixBatiste == "sieg": Then you set up Batiste's position on Juno's travel board and play it through alone until you understand what you did. #sprecher:erzaehler}
+// Spieltest Akt 3 (231, Bündel D): „Zum Zelt gehen“ führt hinaus vor die Turnhalle.
+~ reise("portDelacroix.aussen", "turnhalleTuer")
 -> END
 
 === haus_ohne_auftrag ===
@@ -204,7 +212,8 @@ A house with a freshly painted door. Inside, someone is clearing boxes. #spreche
 -> END
 
 === haus_schon_besucht ===
-You've been here before. Someone waves to you from the window. #sprecher:erzaehler
+// Spieltest Akt 3 (Bündel B): nachts winkt niemand mehr.
+{tageszeit == "nacht":You've been here before. The windows are dark.|You've been here before. Someone waves to you from the window.} #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Mr. Batiste am Kai
@@ -335,7 +344,7 @@ I've got cards too. The proceeds go to the music house. #sprecher:arceneaux #sti
 - musikhausOffen:
     The construction fence is gone. A new sign hangs on the music house, and someone is playing inside. #sprecher:erzaehler
 - angesehenBauzaun:
-    Behind the construction fence someone is hammering. The music house is coming back. #sprecher:erzaehler
+    {tageszeit == "nacht":Behind the construction fence it's quiet. The hammering starts again tomorrow.|Behind the construction fence someone is hammering. The music house is coming back.} #sprecher:erzaehler
 - else:
     ~ angesehenBauzaun = true
     A construction fence with blue tarp in front of the music house. A sign: “No entry. Music allowed.” #sprecher:erzaehler

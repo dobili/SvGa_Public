@@ -77,7 +77,6 @@ GRUENDE: dict[str, str] = {
         "steht vor dem Helden."
     ),
     "letzte zeile": ("Letzte Zeile vor Partie, Simultan oder Dialogende; ein Schwenk käme nicht mehr an."),
-    "ankunft": ("Juno kommt zum Helden herauf; gezeigt wird sie bei ihm, nicht die Brücke dahinter."),
     "auftritt": (
         "Der Wagen hält draußen vor der Schule (nicht auf der Karte); zu sehen ist der Auftritt in der "
         "nächsten Zeile (#gehe, begleitende Kamera)."
@@ -137,7 +136,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "desert-springs-garage:Mira setzt sich. Ihre Füße",
         "desert-springs-garage:Mira wirft dir die bessere", "desert-springs-garage:Mira hockt auf einem",
         "desert-springs-garage:Mira ist vom Reifenstapel", "desert-springs-garage:Mira sieht herüber, ob ihr",
-        "desert-springs-garage:Dot ist siebzig und trägt am", "desert-springs-garage:Dot sieht dich an.",
+        "desert-springs-garage:Dot ist siebzig und trägt Lockenwickler", "desert-springs-garage:Dot sieht dich an.",
         "desert-springs-garage:Dot legt ein kleines", "desert-springs-garage:Dot nimmt die Lesebrille ab.",
         "ghost-town-saloon:Am Morgen fegt Mr. Pruitt den", "ghost-town-saloon:In der Tür nimmt Mr. Pruitt",
         "ironwood-aussen:Jetzt ist Januar. An der", "ironwood-aussen:Graham Hale telefoniert am",
@@ -157,7 +156,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "maple-falls-diner:Ein Gast kommt herein. Hector", "maple-falls-diner:Hector wischt die Theke. Er",
         "maple-falls-park:Auf der Kante der Halfpipe", "maple-falls-park:Rot-weißes Absperrband vor",
         "maple-falls-wohnzimmer:Du stellst dich mit dem Brett",
-        "maple-falls-wohnzimmer:Mama lacht. Für einen Moment", "maple-falls-wohnzimmer:Mama kommt von der",
+        "maple-falls-wohnzimmer:Mama lacht. Für einen Moment", "maple-falls-wohnzimmer:Mama ist eben von der Frühschicht",
         "maple-falls-wohnzimmer:Du legst das blaue Heft neben",
         "maple-falls-wohnzimmer:Mama liest ihn im Stehen, den",
         "pinewood-camp-aussen:Ezra hat eine Gitarre, auf",
@@ -216,10 +215,11 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "silicon-bay-akademie:Nova sieht dich an und dann", "silicon-bay-aussen:Dash kauft dir den Burrito",
         "silicon-bay-aussen:{rivale} sieht zurück zur", "summit-city-aussen:Ein Brunnen mit einem",
         "summit-city-aussen:Das Mädchen vom Brunnen", "summit-city-aussen:{~Am Drachenbrunnen liegt",
-        "summit-city-aussen:Ein Plakat am Platz:", "summit-city-huette:{rivale} sitzt am Kamin, in",
+        "summit-city-aussen:Ein Plakat am Platz:", "summit-city-huette:{rivale} wärmt sich am Kamin,",
         "summit-city-huette:Sie und Ward sehen einander", "summit-city-huette:In die Hütte lässt Ward ihn",
     ),
     "gespraech": (
+        "silicon-bay-akademie:Am Abend ist die Akademie fast", "silicon-bay-lobby:{rivale} wartet draußen am",
         "cedar-creek-waschsalon:Maschinen brummen, warme",
         # Nach dem Abspann (5.12.2026): Okoro, Lily und Mama sprechen mit dem Helden.
         "desert-springs-antiquariat:Mr. Okoro sieht von",
@@ -330,9 +330,10 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "maple-falls-wohnzimmer:Du sagst alles in einem",
         "port-delacroix-werkstatt:Claire hat aufgepasst. Das",
         "riverton-bahnhofshalle:Mit jedem Schlag wird die", "riverton-pavillon:Am Montag, nach der Schule,",
-        "summit-city-bergladen:Auf der Theke steht eine",
+        "summit-city-bergladen:Auf der Theke steht ein",
     ),
     "raum": (
+        "port-delacroix-turnhalle:Am nächsten Morgen ist die Halle", "weg-silicon-delacroix:Die Fähre legt ab. Mama",
         "maple-falls-diner:„Schachabend im Diner. Wer", "maple-falls-diner:Am Abend ist das Diner voll",
         "weg-ironwood-silicon:Glas unter den Schuhen. Zwölf", "weg-ironwood-silicon:Die Brücke ist aus Glas.",
         "capital-arena-halle:In der Halle hält jemand die", "capital-arena-halle:Ein Raunen geht durch die",
@@ -346,6 +347,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "summit-city-huette:{rivale} klatscht, allein,",
     ),
     "erzaehlt": (
+        "desert-springs-garage:{not abendMotelGesehen: Draußen ist es",
         "cedar-creek-aussen:Es ist Oktober geworden. Ihr", "maple-falls-park:Juno geht neben dir her, den",
         "maple-falls-park:Juno wartet am Ortsschild. Zwei",
         "capital-arena-halle:Hinter der Halle ist ein", "capital-arena-halle:Als die Halle leer wird,",
@@ -360,9 +362,6 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "port-delacroix-turnhalle:Drei Tische, drei Kinder. Am",
         "port-delacroix-werkstatt:Das Gold verblasst. Henri",
     ),
-    "ankunft": (
-        "ironwood-aussen:Juno kommt die Brücke herauf,",
-    ),
     "auftritt": (
         "maple-falls-clubraum:Ein schwarzer Wagen hält vor",
     ),
@@ -376,7 +375,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
     "aufbruch": (
         "capital-arena-aussen:Der Weg führt zurück zum", "port-delacroix-aussen:Zurück auf den Deichweg",
         "port-delacroix-aussen:Am Bahnhof wartet der Wüstenzug", "silicon-bay-aussen:Die Glasbrücke führt",
-        "weg-delacroix-desert:Der Pfad führt zurück zum", "weg-ironwood-silicon:An der Raststätte wartet",
+        "weg-ironwood-silicon:An der Raststätte wartet",
         "weg-silicon-delacroix:Die Fähre legt bald wieder", "weg-summit-crossroads:Der Steg führt zurück,",
     ),
     "gesperrt": (

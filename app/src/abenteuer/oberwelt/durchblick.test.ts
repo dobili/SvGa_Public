@@ -125,6 +125,11 @@ describe("deckkraftSchritt", () => {
     expect(deckkraftSchritt(1, DURCHSICHT, BLENDE_MS)).toBe(DURCHSICHT);
     expect(deckkraftSchritt(DURCHSICHT, 1, BLENDE_MS * 2)).toBe(1);
   });
+
+  it("ohne gültigen Zeitschritt oder mit NaN als Deckkraft gleich das Ziel, nie NaN (Befund 8.12.2026)", () => {
+    expect(deckkraftSchritt(1, DURCHSICHT, Number.NaN)).toBe(DURCHSICHT);
+    expect(deckkraftSchritt(Number.NaN, 1, BLENDE_MS / 2)).toBe(1);
+  });
 });
 
 describe("sichtbarZuerst", () => {

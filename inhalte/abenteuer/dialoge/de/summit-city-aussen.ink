@@ -103,8 +103,16 @@ Sie hat mich in neunzehn Zügen geschlagen. Ich will ihr nicht gleich am ersten 
 
 === sol_erstes_treffen ===
 ~ solGetroffen = true
-Auf dem Gipfelfelsen sitzt eine Frau mit Kletterseil über der Schulter. Vor ihr ein Brett und eine Uhr. #sprecher:erzaehler
-Sol. Bergführerin. #sprecher:sol #stimmung:laechelt
+// Spieltest Akt 4 (Bündel B, 8.12.2026): Wer Sol schon am Drachentisch kennt, bekommt keine
+// zweite Vorstellung.
+{
+- drachenschuppeGefunden:
+    Auf dem Gipfelfelsen sitzt Sol, das Kletterseil über der Schulter. Vor ihr ein Brett und eine Uhr. #sprecher:erzaehler
+    Du schon wieder! Der Drache hat heute frei. #sprecher:sol #stimmung:lacht
+- else:
+    Auf dem Gipfelfelsen sitzt eine Frau mit Kletterseil über der Schulter. Vor ihr ein Brett und eine Uhr. #sprecher:erzaehler
+    Sol. Bergführerin. #sprecher:sol #stimmung:laechelt
+}
 Wer hier oben ankommt, spielt eine Partie gegen mich. #sprecher:sol #stimmung:laechelt
 Mit Uhr. Das Wetter schlägt schneller um, als man denkt. #sprecher:sol #stimmung:nachdenklich
 -> sol_angebot
@@ -228,12 +236,20 @@ Das Mädchen zeigt auf die Laternen. Am Festabend spielt die ganze Stadt, sagt s
 -> drachenfest_angebot
 
 === drachenfest_angebot ===
+// Nach der ersten Partie nur Sols Einladung, nicht noch einmal die Einführung (Spieltest Akt 4).
+{ausgangSummitCityDrachenfest != "":
+    Sol winkt dich wieder an ihren Tisch. Der Drache liegt schon neben dem Brett. #sprecher:erzaehler #gehe:held>solFest
+    -> drachenfest_wahl
+}
 Du schaust an einem Tisch zu. Ein Bergführer fängt den Drachen mit zwei Bauern, und die Kinder johlen. #sprecher:erzaehler
 Am Nachbartisch sitzt Sol und winkt dich heran. Ein Platz ist frei, der Drache liegt schon neben dem Brett. #sprecher:erzaehler #gehe:held>solFest
 Der Drache kommt aufs Brett, wenn eine Figur von der Grundreihe zum ersten Mal zieht. Dann steht er auf ihrem Feld. #sprecher:sol #stimmung:laechelt
 {not abschiedGesehen:
     Mit zwei Bauern hat er ihn gefangen. Merk dir das. #sprecher:ambrose #stimmung:laechelt
 }
+-> drachenfest_wahl
+
+=== drachenfest_wahl ===
 + [Hinsetzen und spielen]
     ~ beginnePartie("summitCity.drachenfest")
     -> END

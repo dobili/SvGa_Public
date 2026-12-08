@@ -57,6 +57,43 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Schließe die App ganz und öffne sie wieder: Die Karte ist weiter zu, alle anderen offen.
       Tippe auf die schmale Zeile: Die Karte ist wieder ganz da. Prüfe auch, dass der Pfeil bei
       „Deine Wertung“ nicht das ⓘ verdeckt.
+- [ ] N3036. **Bäume und Laternen verschwinden nicht mehr (0.3.154, Schach-Abenteuer, dein Befund
+      vom 8.12.):** Geh in Riverton und im Wald davor hinter Bäumen, Laternen und dem Marktstand
+      entlang. Sie werden halb durchsichtig, solange sie dich verdecken, und sind danach wieder
+      ganz da. Vorher verschwanden sie dauerhaft bis zum Neuladen der Karte.
+- [ ] N3031. **Akt 2: Uhr, Winter und Geschichte (0.3.154, Schach-Abenteuer):** Schon umgesetzt,
+      Widerspruch genügt. Aus dem Spieltest: Die Uhr läuft in Akt 2 mit (Abendzug, Nachtschicht,
+      Feier, nächster Morgen). Mit dem Kauf des Werks beginnt es zu schneien; ab dann sind
+      Riverton, Kanalweg, Brücke, Ironwood, Lockport und Steinbruch zur selben Zeit verschneit,
+      bis zur Nadel in Desert Springs. Der Bahndamm nach Cedar Creek bleibt ohne Schnee
+      (Übergang zum milden Süden). Achte darauf, dass kein Ort im Norden grün ist, während der
+      Nachbarort verschneit ist, und dass Sätze wie „in den Regen“ im Schnee „in den Schnee“
+      heißen. Nach „Es beginnt zu schneien“: Fallen Flocken, und ist der Boden spätestens beim
+      nächsten Betreten der Karte weiß?
+- [ ] N3032. **Akt 3: Begleiter und Reihenfolge (0.3.154, Schach-Abenteuer):** Schon umgesetzt,
+      Widerspruch genügt. Juno fährt nach Silicon Bay wirklich heim und läuft erst in Summit City
+      wieder neben dir. Mama begrüßt dich an Bord der Fähre, die Überfahrt dauert zwei Tage. Nach
+      dem Abschied von Mama am Bahnhof Port Delacroix geht es wirklich in die Wüste, nicht zurück
+      in die Stadt. Céleste steht nur an einem Ort. Achte darauf, dass niemand ohne Begrüßung
+      auftaucht oder ohne Abschied verschwindet.
+- [ ] N3033. **Gegner halten, was sie ankündigen (0.3.154, Schach-Abenteuer):** Schon umgesetzt,
+      Widerspruch genügt. Was ein Gegner vor der Partie über sein Spiel sagt („die Dame zuerst“,
+      „ich tausche ab“), stimmt jetzt oder ist ehrlicher gesagt; Clara spielt ihren frühen
+      Damenzug jedes Mal, Mama in Ironwood eröffnet wirklich mit dem Damengambit. Nach der Partie
+      sagt ein Gegner beim zweiten und dritten Sieg nicht mehr denselben Satz, und Ambrose warnt
+      vor starken Gegnern in mehreren Fassungen. Spiele zweimal gegen denselben Herausforderer.
+- [ ] N3034. **Bots ohne Titel unter 2400 (0.3.154, App und Schach-Abenteuer, deine Entscheidung
+      vom 8.12.):** Novak, Becker, Tanaka, Okoro und Lindgren tragen keinen Titel mehr (vorher
+      GM, IM, WGM); ihre Stärke bleibt gleich. GM Ivanova, GM Berglund, IM Kraft, FM Duarte und
+      WIM Okafor behalten ihn. Prüfe in der App unter „Spielen“ die Gegnerliste und im Spiel die
+      Herausforderer in Summit City: Niemand wird dort noch als Großmeister vorgestellt, der
+      keiner ist.
+- [ ] N3035. **Akt 4: Schneeturnier, Tribüne, Abschied (0.3.154, Schach-Abenteuer):** Schon
+      umgesetzt, Widerspruch genügt. Das Schneeturnier läuft nach dem Abschied im Winter (nach
+      dem Kalender des Geräts); in der Bergstation stehen dann drei Bretter mit Kit, Sol und
+      Haraldsen. Im Finale stehen Slick, Tamsin, Big Joe, Mira und Ward in der Halle an der
+      Tribüne, beim Abschied kommt Juno sichtbar aus der Hallentür. In Wards Hütte wärmt sich
+      dein Rivale am Kamin.
 - [ ] N3029. **Uhr und Reihenfolge der Geschichte in Akt 1 (0.3.153, Schach-Abenteuer):** Schon
       umgesetzt, Widerspruch genügt. Aus dem Spieltest: Die Uhr springt nicht mehr einen ganzen
       Tag weiter, wenn ein Gespräch „Abend“ sagt und es schon 22 Uhr ist. Wo der Text Abend,
@@ -85,7 +122,7 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 - [ ] N3026. **Ein Brocken in jedem Ort, Karten in Herausforderungen (0.3.152):** Schon
       umgesetzt, Widerspruch genügt. In jedem Hauptort steht jetzt ein Bot 550 bis 765 Elo über
       dem Niveau des Orts: Luca (945) in Maple Falls vor dem Diner, Erik (886) in Cedar Creek,
-      Johanna (1190) in Riverton, Samira (1457) in Lockport, Elias (1729) in Ironwood, WGM Tanaka
+      Johanna (1190) in Riverton, Samira (1457) in Lockport, Elias (1729) in Ironwood, Tanaka
       (2155) in Silicon Bay, Ole (2282) in Port Delacroix, Melek (2294) in Desert Springs, Opa
       Walter (2496) in Summit City. Jeder sagt, warum er hier ist (Ferien, Radtour, Luftkur …).
       Ambrose nennt sie „eine Nummer zu groß“ und rät zu Karten oder zum Wiederkommen. Ghost
@@ -686,15 +723,6 @@ die App“. Bitte im dunklen und im hellen Modus ansehen.
 Bei den Wünschen der Arbeitsliste nimmt Claude zunächst die eigene Empfehlung und setzt sie um
 („Schon umgesetzt, Widerspruch genügt“); was du nicht beantworten musst, steht nicht mehr hier.
 Buchbefunde bleiben Rückfragen, weil nur du das Buch änderst.
-
-- [ ] N3030. **Lagerfeuer in Pinewood erst nach dem Finale möglich (Rückfrage, Akt 4):** Wer
-      nach Capital Arena eilt, kann das Lagerfeuer („die letzte unbeschwerte Nacht“) erst nach
-      dem Abschied spielen, weil das Finale das Sommercamp nicht verlangt. Dann stimmt der Text
-      nicht mehr. Möglich: (a) Das Finale wartet, bis das Sommercamp erledigt ist (die
-      Turnierleiterin schickt dich vorher ins Camp, das Camp liegt auf dem Weg); (b) eine eigene
-      Fassung des Lagerfeuers für danach („die erste Nacht nach dem Turnier“). Empfehlung: (a),
-      weil die Geschichte das Camp als Ruhe vor dem Sturm erzählt. Das greift in die Hauptquest
-      ein, deshalb warte ich auf dein Ja.
 
 Offen aus deinen Antworten über die Entscheidungsseite (8.11.2026): deine Rückfragen zu Q10-2
 („Betrifft das die Anzeige im Spiel oder unter Profil?“: gemeint ist die Karte „Deine

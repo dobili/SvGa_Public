@@ -20,6 +20,11 @@ VAR versoehnungGesehen = false
 VAR buckGetroffen = false
 VAR buckKarteGegeben = false
 VAR ausgangDesertSpringsBuck = ""
+VAR siegeDesertSpringsBuck = 0
+VAR partienDesertSpringsBuck = 0
+// Spieltest Akt 3 (8.12.2026, Bündel I): Bucks Satz nach der Partie kam auch beim bloßen Ansprechen;
+// das Ergebnis gilt nur gleich nach der Partie. Siege und Partien zählt die Hülle (dialogvariablen.ts).
+VAR buckSpielt = false
 VAR nadelDesertSprings = 0
 VAR abendMotelGesehen = false
 VAR endeAkt3Gesehen = false
@@ -45,6 +50,11 @@ Desert Springs is one street. A gas station, a diner whose neon sign is missing 
 A motel with twelve doors in twelve colors. Someone has planted cacti in the empty swimming pool. #sprecher:erzaehler #schwenk:wds6Motelzeile
 A sign at the town limits: “Desert Springs. Population: 211. Chess players: 211.” #sprecher:erzaehler #bild:ortsschild_211 #schwenk:ds13Ortsschild
 Ambrose says nothing. The sign says it all. #sprecher:erzaehler #bild:aus #schwenk:held
+// Spieltest Akt 3 (280–293, Bündel A): Nach der Versöhnung am Felsbogen kommst du nachts an;
+// Mira hat „morgen“ gesagt, also erst schlafen, dann ist der nächste Tag.
+{versoehnungGesehen:
+    The motel still has a room free. You sleep until the sun shines through the curtain. #sprecher:erzaehler #uhr:morgen #schwenk:motel
+}
 -> END
 
 === canyon ===
@@ -56,7 +66,7 @@ The path leads back into the canyon, to the rock arch. #sprecher:erzaehler
 === buck ===
 {
 - not buckGetroffen: -> buck_erstes_treffen
-- ausgangDesertSpringsBuck == "" or ausgangDesertSpringsBuck == "abgebrochen": -> buck_angebot
+- not buckSpielt or ausgangDesertSpringsBuck == "" or ausgangDesertSpringsBuck == "abgebrochen": -> buck_angebot
 - ausgangDesertSpringsBuck == "remis": -> buck_nach_remis
 - ausgangDesertSpringsBuck == "niederlage": -> buck_nach_niederlage
 - else: -> buck_nach_sieg
@@ -79,6 +89,7 @@ So, you game? #sprecher:buck #stimmung:laechelt
     {versoehnungGesehen and not abschiedGesehen:
         He talks as fast as he moves. A chatterbox rarely has time to double-check. #sprecher:ambrose #stimmung:laechelt
     }
+    ~ buckSpielt = true
     ~ beginnePartie("desertSprings.buck")
     -> END
 + [“Not now.”]
@@ -86,6 +97,7 @@ So, you game? #sprecher:buck #stimmung:laechelt
     -> END
 
 === buck_nach_sieg ===
+~ buckSpielt = false
 {not buckKarteGegeben:
     ~ buckKarteGegeben = true
     // Auf den Sieg statt auf einen erfundenen Moment der Partie (Lektorat mittel-1, 19.11.2026).
@@ -101,17 +113,32 @@ So, you game? #sprecher:buck #stimmung:laechelt
         A saying card from the same series as your Pointer. You say the saying yourself; that's your business, not mine. #sprecher:ambrose #stimmung:laechelt
     }
 }
-Fast and good. You don't see that much out here – another round? #sprecher:buck #stimmung:laechelt
+{
+- siegeDesertSpringsBuck >= 3:
+    You again. I'll repaint the sign: someone out here drives faster than Buck. Another? #sprecher:buck #stimmung:lacht
+- siegeDesertSpringsBuck == 2:
+    Twice! This is getting embarrassing for the gas station – another round? #sprecher:buck #stimmung:lacht
+- else:
+    Fast and good. You don't see that much out here – another round? #sprecher:buck #stimmung:laechelt
+}
 + [“One more.”]
+    ~ buckSpielt = true
     ~ beginnePartie("desertSprings.buck")
     -> END
 + [“I have to move on.”]
-    Safe travels! And fill up the tank. #sprecher:buck #stimmung:laechelt
+    Safe travels! Even on foot, out here everything counts as a drive. #sprecher:buck #stimmung:laechelt
     -> END
 
 === buck_nach_niederlage ===
-Too slow at the pump! Again? #sprecher:buck #stimmung:lacht
+~ buckSpielt = false
+{
+- partienDesertSpringsBuck >= siegeDesertSpringsBuck + 2:
+    Too slow again! But you're catching up, I can hear it in the engine. Again? #sprecher:buck #stimmung:lacht
+- else:
+    Too slow at the pump! Again? #sprecher:buck #stimmung:lacht
+}
 + [“Rematch.”]
+    ~ buckSpielt = true
     ~ beginnePartie("desertSprings.buck")
     -> END
 + [“Not now.”]
@@ -121,8 +148,10 @@ Too slow at the pump! Again? #sprecher:buck #stimmung:lacht
 // vorteil. Vorher ging es in buck_nach_sieg mit „gewonnen“ und Karte (schwacher Spieler im
 // Spieler-Durchlauf, 19.11.2026).
 === buck_nach_remis ===
+~ buckSpielt = false
 A draw! Filling up isn't enough, you've got to drive off too – again? #sprecher:buck #stimmung:laechelt
 + [“Rematch.”]
+    ~ buckSpielt = true
     ~ beginnePartie("desertSprings.buck")
     -> END
 + [“Not now.”]
@@ -181,7 +210,8 @@ And I've tested it as well as I can. #sprecher:ambrose #stimmung:lachtOhneSpott
 === bahnhof_ende ===
 // Kapitel 46, Schluss: Mama holt {held} ab; Mamas Thema, Schluss auf dem Endspielmotiv.
 ~ endeAkt3Gesehen = true
-Mom is there. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #musik:mama.schnee
+// Spieltest Akt 3 (Bündel A): Mama kommt nach der Nacht am Becken mit dem Morgenzug.
+The next morning Mom steps off the train from Port Delacroix. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen
 It's gotten thicker. #sprecher:erzaehler
 Port Delacroix says hello. They're roofing the music house, and Miss Odile says you're hanging the sign. #sprecher:mutter #stimmung:froh
 And after that: Summit City. Grandmaster Ward. #sprecher:mutter #stimmung:laechelt
@@ -196,13 +226,19 @@ Black to move. #sprecher:erzaehler #pause:3
 === bahnhof_fahrten ===
 // Szenenbild (30.11.2026): der Zug aus dem Wüstenbahnhof, für beide Ziele; das Bild „wuestenzug“
 // zeigt den Geigenkasten der Fahrt aus Port Delacroix und passt hier nicht.
+// Spieltest Akt 3 (Bündel A und C): Fahrten dauern (Uhr), und Mama bleibt im Motel, solange ihr
+// noch nicht auf dem Highway aufgebrochen seid (sie ist Begleiterin nur in der Wüste und danach).
 The train's about to leave. Where to? #sprecher:erzaehler
 + [“To Port Delacroix.”]
+    {not highwayAufbruchGesehen: Mom stays at the motel. “Say hello to Miss Odile for me.” #sprecher:erzaehler}
     The train rolls out of the little station, out into the desert. The mesas stay in the window for a long time. #sprecher:erzaehler #szenenbild:zugWueste
+    In the evening the train pulls into Port Delacroix. #sprecher:erzaehler #uhr:abend
     ~ reise("portDelacroix.aussen", "wuestenzug")
     -> END
 + [“Home, to Maple Falls.”]
+    {not highwayAufbruchGesehen: Mom stays at the motel. “Call me when you get there.” #sprecher:erzaehler}
     The train rolls out of the little station. The desert shrinks behind you until forests come again. #sprecher:erzaehler #szenenbild:zugWueste
+    It isn't until the next morning that it stops in Maple Falls. #sprecher:erzaehler #uhr:morgen
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [“Not yet.”]
@@ -220,7 +256,8 @@ The train's about to leave. Where to? #sprecher:erzaehler
     -> END
 }
 ~ highwayAufbruchGesehen = true
-It's summer, and you're fifteen. #sprecher:erzaehler
+// Spieltest Akt 3 (Bündel A): Bis zum Sommer vergehen Monate; die Uhr springt mit.
+It's summer, and you're fifteen. #sprecher:erzaehler #uhr:9+90
 Juno gave you a page in the journal, empty, with a glitter frame: For what's still to come. #sprecher:erzaehler
 At the end of the main street the highway begins. Mom jingles a car key. #sprecher:erzaehler
 Dot's lending us her car. Three weeks of vacation, and we'll see more than from the train. #sprecher:mutter #stimmung:laechelt
@@ -231,6 +268,6 @@ A carriage without horses. In my day you took the stagecoach, and it didn't alwa
 - Ambrose has been lighter since the canyon. He praises a pawn that simply moves forward one square. #sprecher:erzaehler #szenenbild:wuestenhighway
 Ugly. And perfectly right. #sprecher:ambrose #stimmung:lacht
 I'm beginning to enjoy ugly moves. Don't tell anyone. #sprecher:ambrose #stimmung:lacht
-The road shimmers. After an hour a diner appears, a neon sign over the door: “ING'S DINER”. #sprecher:erzaehler
+The road shimmers. After an hour a diner appears, a neon sign over the door: “ING'S DINER”. #sprecher:erzaehler #uhr:10
 The K is missing. Mom stops for gas. #sprecher:erzaehler
 -> END

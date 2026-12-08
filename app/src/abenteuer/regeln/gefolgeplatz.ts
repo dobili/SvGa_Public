@@ -12,6 +12,7 @@
  * Abhängigkeiten: regeln/begleiter.ts (Felder neben dem Helden in der Reihenfolge der Vorliebe).
  */
 import { begleiterfelder, nebenDemHelden, type Blick, type Kachelfeld } from "./begleiter";
+import { senkrechtBesetzt, type Besetztfrage } from "./feldbelegung";
 
 /** So viele Schritte weit sucht ein Begleiter um den Helden nach einem freien Feld. */
 export const SUCHSCHRITTE = 3;
@@ -92,6 +93,12 @@ export interface Folgelage {
   readonly blick: Blick;
   /** Wo er gerade steht (Fußkachel). */
   readonly aktuell: Kachelfeld;
+  /**
+   * Nur wenn der Held steht (im Gespräch): wo andere stehen, der Held eingeschlossen. Dann meidet
+   * der Begleiter Felder direkt über oder unter ihnen (regeln/feldbelegung.ts): Juno unter dem
+   * Helden deckte in der Scheune seine Beine zu, Juno über Slick verschmolz mit ihm (Akt 2, 8.12.2026).
+   */
+  readonly andere?: Besetztfrage;
 }
 
 /**
@@ -99,11 +106,18 @@ export interface Folgelage {
  * Helden; sonst bleibt er, wo er steht, wenn das neben dem Helden und frei ist (kein Hin und Her);
  * sonst das freie Feld beim Helden (freiesFeldBeim). Ist nirgends etwas frei, das Spurfeld wie
  * bisher.
+ * Steht der Held (`andere` gesetzt), gilt dasselbe zuerst nur für Felder, über und unter denen
+ * niemand steht; erst wenn keines frei ist, wie oben.
  * Beispiel: Der Held geht auf Junos Feld zurück; die Spur liefert sein Feld → Juno tritt seitlich
  * neben ihn. Mrs. Okafor steht auf Junos Spurfeld → Juno bleibt neben dem Helden.
  */
 export function folgeziel(lage: Folgelage, frei: Feldfrage, begehbar: Feldfrage): Kachelfeld {
-  const { ziel, held, aktuell } = lage;
+  const { ziel, held, aktuell, andere } = lage;
+  if (andere) {
+    const passt: Feldfrage = (x, y) => frei(x, y) && !senkrechtBesetzt({ x, y }, andere);
+    const ruhig = folgeziel({ ziel, held, blick: lage.blick, aktuell }, passt, begehbar);
+    if (passt(ruhig.x, ruhig.y) && !(ruhig.x === held.x && ruhig.y === held.y)) return ruhig;
+  }
   const istHeld = (f: Kachelfeld) => f.x === held.x && f.y === held.y;
   if (!istHeld(ziel) && frei(ziel.x, ziel.y)) return ziel;
   if (nebenDemHelden(aktuell, held) && frei(aktuell.x, aktuell.y)) return aktuell;

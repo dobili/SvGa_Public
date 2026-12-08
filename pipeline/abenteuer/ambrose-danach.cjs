@@ -78,14 +78,14 @@ const ZAEHLER_KAPPE = 5;
 const REISEBRETT = "reisebrett";
 
 /**
- * Fingerabdruck dessen, was neue Zeilen freischalten kann: Variablen (ohne Zähler der Siege und
+ * Fingerabdruck dessen, was neue Zeilen freischalten kann: Variablen (ohne Zähler der Siege und Partien und
  * ohne die Ausgänge der Partien, die nach dem Abschied reihum wechseln), Quests und Besitz.
  * Zahlen sind gekappt wie in `zustand` (gesamtsimulation-regeln.cjs): Besuchszähler wie
  * wandererBesuche wachsen sonst bei jedem Gespräch, und der Lauf käme nie zur Ruhe.
  */
 function fortschritt(st) {
   const vars = Object.entries(st.vars)
-    .filter(([n]) => !n.startsWith("siege") && !n.startsWith("ausgang"))
+    .filter(([n]) => !/^(siege|partien|ausgang)/.test(n))
     .map(([n, w]) => [
       n,
       typeof w === "number" ? Math.min(w, ZAEHLER_KAPPE) : w,

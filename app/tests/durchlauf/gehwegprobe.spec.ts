@@ -79,7 +79,7 @@ test("Gehwegprobe: Held geht im Gespräch ohne Flackern und ohne Hängen", async
   const wissen = kartenwissen(daten, KARTE, await liesStand(seite));
   const ding = wissen.dinge.find((d) => d.name === DING);
   expect(ding, `${DING} auf ${KARTE}`).toBeTruthy();
-  const gang = await geheAn(lauf, wissen, ding?.felder ?? []);
+  const gang = await geheAn(lauf, wissen, ding?.felder ?? [], ding?.name);
   if (gang === "aktion") await tippe(lauf, seite.getByTestId("abenteuer-aktion"), "Aktionsknopf");
   let ergebnis: ReturnType<typeof werte> | null = null;
   for (let i = 0; i < SCHRITTE && !ergebnis; i++) {

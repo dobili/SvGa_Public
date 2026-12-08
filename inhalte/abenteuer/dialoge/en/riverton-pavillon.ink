@@ -25,6 +25,7 @@ VAR slickNiederlageGesehen = false
 VAR odumMomentGesehen = false
 VAR held = "Du"
 VAR rivertonMontagGesehen = false
+VAR sonntagRivertonGesehen = false
 VAR slickGetroffen = false
 VAR tamsinGetroffen = false
 VAR rayGetroffen = false
@@ -131,7 +132,14 @@ Sunday's the last game. Are you ready? #sprecher:slick #stimmung:nachdenklich
 * [“Not yet.”]
     There's still time until Sunday. Not much. #sprecher:slick #stimmung:nachdenklich
     -> END
-- On Sunday it really pours. It drums so loudly on the tin roof that you have to shout. #sprecher:erzaehler #musik:riverton.clubkampf
+// Spieltest Akt 2 (8.12.2026, Bündel A): Der Sonntag stellt die Uhr einmal auf den nächsten Tag,
+// nach einer abgebrochenen Partie läuft der Knoten wieder, ohne noch einen Tag zu springen.
+- {sonntagRivertonGesehen:
+    The rain drums so loudly on the tin roof that you have to shout. #sprecher:erzaehler #musik:riverton.clubkampf
+- else:
+    ~ sonntagRivertonGesehen = true
+    On Sunday it really pours. It drums so loudly on the tin roof that you have to shout. #sprecher:erzaehler #musik:riverton.clubkampf #uhr:14+1
+}
 Everyone came anyway, under umbrellas, three rows deep. Pops, Mr. Harlan, Mrs. Albescu, Mr. Quinn between two moves. #sprecher:erzaehler
 Slick has cleared off the table with the hollow. He has put down his courier bag, for the first time. #sprecher:erzaehler
 He hardly talks. #sprecher:erzaehler
@@ -221,7 +229,7 @@ Who'd have thought. #sprecher:slick #stimmung:laechelt
 }
 // Gutachten K2.8: der Montag als eigener Zustand; erst danach öffnet der Wohnwagen.
 ~ rivertonMontagGesehen = true
-On Monday, after school, you go there once more. Juno said you had to see it. #sprecher:erzaehler #musik:aus
+On Monday, after school, you go there once more. Juno said you had to see it. #sprecher:erzaehler #musik:aus #uhr:15+1
 There are screen tables in the pavilion. Four of them, in a circle, white. #sprecher:erzaehler #musik:konzern.flaeche
 The stone tables are gone. #sprecher:erzaehler
 You can still see on the floor where they stood: four pale patches in the wood. #sprecher:erzaehler #pause:2
@@ -321,7 +329,7 @@ You didn't get that from me. #sprecher:tamsin #stimmung:laechelt
 === tamsin_eli ===
 // Kapitel 19, Schluss: Eli am Bildschirmtisch in der Dämmerung.
 ~ tamsinEliErzaehlt = true
-{londonNachgespraechGesehen:Outside it's long since dark.|Outside it's getting dark.} The six tables keep glowing, white and patient. A boy sits at one of them, alone. #sprecher:erzaehler #musik:konzern.flaeche
+{londonNachgespraechGesehen:Outside it's long since dark.|Outside it's getting dark.} The six tables keep glowing, white and patient. A boy sits at one of them, alone. #sprecher:erzaehler #musik:konzern.flaeche #uhr:abend
 That's Eli. He used to come here. #sprecher:tamsin #stimmung:nachdenklich
 He doesn't like to talk. #sprecher:tamsin #stimmung:nachdenklich
 She shrugs, but she doesn't look away. #sprecher:erzaehler

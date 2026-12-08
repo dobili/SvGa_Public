@@ -109,7 +109,7 @@ Darlene sets a crate on the counter. Light bulbs clink inside. #sprecher:erzaehl
 Do me a favor? The crate's for Dolores, over at the fair beyond the field. #sprecher:darlene #stimmung:laechelt
 Light bulbs for her string lights. #sprecher:darlene #stimmung:laechelt
 And take this. The key to the cattle gate on the mine road. #sprecher:darlene #stimmung:laechelt
-The girl with the journal says you're headed for Ghost Town. That's the shortest way. #sprecher:darlene #stimmung:laechelt
+The girl with the journal wants to see Pinewood Camp first. After that, Ghost Town: the mine road is the shortest way. #sprecher:darlene #stimmung:laechelt
 {not abschiedGesehen:
     A crate, a key and an errand. That's how my best journeys began. #sprecher:ambrose #stimmung:laechelt
 }

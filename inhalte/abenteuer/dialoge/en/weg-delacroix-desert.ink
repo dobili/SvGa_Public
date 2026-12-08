@@ -77,7 +77,8 @@ On the trail sign “Desert Springs, 4 miles” hangs a puzzle board, the metal 
     -> END
 
 === zurueck_delacroix ===
-The path leads back to the lonely station. The next train goes to Port Delacroix. #sprecher:erzaehler
+// Spieltest Akt 3 (309, Bündel D): Bei der Ankunft klang das wie eine Aufforderung zur Rückfahrt.
+Behind you lies the lonely platform where the desert train stops. If you want, you can ride back to the coast from there. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Mira auf dem Stein

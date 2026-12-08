@@ -358,6 +358,8 @@ A laptop among the wood shavings. On the screen, audio tracks in colorful stripe
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === celeste_unterwegs ===
-Céleste is sitting outside on the bench by the tracks, headphones around her neck, the laptop closed on her knees. #sprecher:erzaehler
-My battery's dead. Mine too, a little. #sprecher:celeste #stimmung:laechelt
+// Spieltest Akt 3 (237, 257): Der Laptop bleibt in der Werkstatt (Ansehen „laptop“); draußen sitzt
+// sie erst nach ihrer Partie (fest_wenn in tagesablaeufe.json), vorher wäre sie hier eine Fremde.
+Céleste is sitting outside on the bench by the tracks, headphones around her neck, her skateboard under her feet. #sprecher:erzaehler
+My laptop's charging in the workshop. So am I, a little. #sprecher:celeste #stimmung:laechelt
 -> END

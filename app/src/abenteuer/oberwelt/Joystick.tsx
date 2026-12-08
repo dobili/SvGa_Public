@@ -103,6 +103,7 @@ export function Joystick({
   beiSteuerung,
   beiGangart,
   aktion,
+  aktionZiel = null,
   beiAktion,
   zweiteAktion = null,
 }: {
@@ -110,6 +111,12 @@ export function Joystick({
   readonly beiGangart?: (rennen: boolean) => void;
   /** Text des Aktionsknopfs oder null, wenn gerade nichts zu tun ist. */
   readonly aktion: string | null;
+  /**
+   * Name des Auslösers oder der Figur, die der Aktionsknopf öffnet (`data-ziel`), sonst null.
+   * Warum: Steht der Held neben zwei Figuren, sieht der Spieler-Durchlauf nur so, ob der Knopf die
+   * gesuchte meint (Capital Arena, Akt 4: Knopf vor Nova statt vor der Turnierleiterin).
+   */
+  readonly aktionZiel?: string | null;
   readonly beiAktion: () => void;
   /** Zweite Wahl neben dem Aktionsknopf (Tier vor dem Helden: „Verscheuchen“, useVerscheuchen.ts). */
   readonly zweiteAktion?: { readonly text: string; readonly tu: () => void } | null;
@@ -165,6 +172,7 @@ export function Joystick({
         onClick={beiAktion}
         style={schriftFuer(aktion ?? "")}
         data-testid="abenteuer-aktion"
+        data-ziel={aktionZiel ?? undefined}
       >
         {aktion ?? ""}
       </button>

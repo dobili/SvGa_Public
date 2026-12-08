@@ -25,6 +25,8 @@ NOTIZFELDER = {
     "fen",
     "pgn",
     "eroeffnungen",
+    # Linien als Schwarz (gegner.json, 8.12.2026): Kennungen „praxis:Name“ wie in eroeffnungen.
+    "alsSchwarz",
     "wert",
     # Bedingungen (Zustände, Übergänge): Logik in der Bedingungssprache, kein Text für den Spieler.
     "zustand_der_karte",
@@ -34,8 +36,10 @@ NOTIZFELDER = {
     "begehbar_grund",
     "freigeben_grund",
 }
-# Bauhilfen des Kartenbauers; sie kommen nicht ins Spielpaket.
-BAUHILFEN = ("ortsprofile.json", "materialien.json", "katalog_korrekturen/", "moebel/", "texte/")
+# Bauhilfen des Kartenbauers; sie kommen nicht ins Spielpaket. Dazu ansagen.json (8.12.2026): Prüfdaten
+# des Messlaufs ansagen.messung.ts und von pipeline/abenteuer/ansage.py; Stichworte zitieren die
+# Dialoge, Gründe sind Notizen; baue-abenteuerpaket.mjs nimmt die Datei nicht mit.
+BAUHILFEN = ("ortsprofile.json", "materialien.json", "katalog_korrekturen/", "moebel/", "texte/", "ansagen.json")
 # Ein Wort: Buchstaben, höchstens ein Satzzeichen dahinter, mindestens zwei Buchstaben.
 WORT = re.compile(r"^[A-Za-zÄÖÜäöüß]{2,}[,.!?;:]?$")
 WOERTER_FUER_SATZ = 4

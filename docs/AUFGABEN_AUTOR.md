@@ -912,7 +912,7 @@ Seiten werden nur verlinkt; die Tablebase passt offline nicht in die App (bis f�
 ### Schlussrunde 8.12.2026 (Helfer, Zweig `schluss/release`)
 
 Test- und Entscheidungspunkte aus der Schlussrunde. Sie gehören inhaltlich zu Teil 1 (N34xx) und
-Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige nicht stören.
+Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige nicht stören.
 
 - [ ] N3400. **Vorgeprüft in der Schlussrunde:** N3034 (Bots ohne Titel unter 2400: Dauertest
       `titelregel.test.ts` grün, dazu jetzt auch die Stufennamen, siehe N3401), N3020 (Profilkarten
@@ -945,16 +945,6 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       81 Beschreibungen gelesen: Fast alle passen zu Stärke und Spielweise. Zu stark klangen nur
       Holger (994, „grundsolide“), Lars („hat die Stufe verstanden“) und Nele (1012, „verzeiht noch
       seltener“); sie sind neu gefasst. Henry (478) passt: Er will sofort matt setzen.
-- [ ] Q-CF1. **Cloudflare baute beta seit dem 7.12. meist rot:** Ursache aus dem Repository: Der
-      Bau holte bei jedem Push das ganze private Repository mit den Spielbildern, inzwischen etwa
-      3,3 GB (davon 944 MB Rohbilder). Jetzt holt er nur die Ordner, die das Spiel braucht (1,2 GB,
-      30 Sekunden). Danach liefen die Vorschauen des Zweigs `schluss-release` grün; rot war nur ein
-      Bau, der gleichzeitig mit einem Bau von beta lief. **Empfehlung:** nichts tun, solange beta
-      nach der Übernahme grün baut. Bleibt es rot: Cloudflare › Workers & Pages ›
-      `schach-von-grund-auf` › Deployments › den roten Bau öffnen und die letzten 30 Zeilen des
-      Protokolls in den Chat kopieren. Dazu **Empfehlung:** unter Settings › Build die Bauten für
-      andere Zweige als beta (Vorschauen der Arbeitszweige) abschalten, damit nicht zwei große
-      Bauten zugleich laufen. **Antwort:** „Q-CF1 ok“ oder die Protokollzeilen.
 - [ ] Q-REL1. **Schritt nach main: was nur du tun kannst** (alles andere ist vorbereitet und
       geprüft: Bau, Leserbau, Leserfassung, Übernahme der Speicherstände von main, Lizenzen,
       Versionsnotizen bis 0.3.159). (1) **Durchspielen und Freigabe** (B1). (2) **Sichtbar oder
@@ -1087,6 +1077,21 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       liegt ein rostiges Zahnrad am Zaun (bis du es aufhebst), dort sitzen jetzt die Krähen; am
       Rastanleger treibt die Konservendose neben dem Steg; bei Dime läuft eine Taube herum.
       Passt es?
+- [ ] Q-CF3. **Cloudflare: zweiter, roter Bau bei jedem Push auf beta (ersetzt Q-CF1 und Q-CF2):**
+      Die Beta selbst ist in Ordnung: Ihre Vorschau baut bei jedem Push grün („Ready“, wie du
+      gesehen hast). Seit dem 7.12.2026, 18 Uhr, startet derselbe Push auf beta aber einen
+      zweiten Bau von `schach-von-grund-auf`, der keine Vorschau ist und scheitert; GitHub zeigt
+      unter „Workers Builds: schach-von-grund-auf“ den zuletzt fertigen, also den roten. Andere
+      Zweige bekommen diesen zweiten Bau nicht, main baut grün. Es liegt also an einer Einstellung
+      für den Zweig beta, nicht am Code. Beispiel 0.3.162 (fcdb22b2): grün die Vorschau
+      0bf2157f, rot der Bau 9e753d16.
+      **Bitte nachsehen:** Workers & Pages › `schach-von-grund-auf` › Deployments, oben „View
+      build history“ (alle Bauten, nicht nur die Vorschau „beta“): den roten Bau 9e753d16 öffnen.
+      Dort stehen Zweig, Build command, Deploy command und unten das Protokoll. Die letzten
+      30 Zeilen bitte in den Chat. **Empfehlung:** Steht dort ein eigener Auftrag für den Zweig
+      beta (etwa unter Settings › Build ein zweiter Eintrag, eine zweite Git-Verbindung oder ein
+      Deploy command `npx wrangler deploy` für beta), diesen Eintrag entfernen; für beta reicht
+      die Vorschau. Löschen musst du sonst nichts. **Antwort:** „Q-CF3: …“ mit den Zeilen.
 - [ ] N3408. **Licht und Clubchefs aus dem Spieltest Akt 3 (Schach-Abenteuer):** Schon umgesetzt,
       Widerspruch genügt. (1) Erzählt eine Gesprächszeile die Nacht („In der Nacht sitzt du am Rand
       des Schwimmbeckens …“), ist es in dieser Zeile schon dunkel, nicht erst zwei Sekunden später.

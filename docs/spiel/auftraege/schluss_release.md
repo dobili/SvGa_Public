@@ -273,3 +273,14 @@ Die Clubchefs haben keine Zufallszüge; ihre Patzer kommen aus der Stärke, die 
   (`zuegeSummitCityClubkampf`, wie die kurze Partie auf dem Dachboden); nach einer kürzeren:
   „Kurz war sie. Sie hat sich einmal verrechnet, und du hast es gesehen. Das ist nicht wenig.“
   (de und en). Wards eigener Satz unterscheidet schon Matt und Endspiel (`endeSummitCityClubkampf`).
+
+## B, Stand 8.12.2026 nachmittags: Q-CF2 widerlegt, zweiter Bau gefunden
+
+Der Autor sah im Dashboard: Alle Vorschauen „beta“ bis 0.3.162 sind „Ready“. Die Vorschau ist also
+nicht voll (Q-CF2 widerlegt und entfernt). Die Check-Suite der Cloudflare-App an fcdb22b2 zeigt
+**zwei** Bauten von `schach-von-grund-auf` für denselben Push: 0bf2157f (Vorschau beta, grün) und
+9e753d16 (ohne Vorschau, rot, 10 Minuten später fertig). Beide melden unter demselben Check-Namen;
+GitHub zeigt den letzten. Seit 66a85263 (7.12., 18:09) gibt es den zweiten Bau bei jedem Push auf
+beta; Pushes auf andere Zweige (`schluss/release`, `spieltest-p4`) bekommen nur die Vorschau.
+Schluss: eine zweite Bau-Einstellung für den Zweig beta im Dashboard. Rückfrage Q-CF3 (Protokoll von
+9e753d16 und den zweiten Eintrag entfernen).

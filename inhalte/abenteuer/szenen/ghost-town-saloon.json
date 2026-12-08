@@ -162,6 +162,11 @@
       "moebel": "gt7Laterne",
       "auf": "theke",
       "versatz": [36, -5]
+    },
+    {
+      "moebel": "mf12Lichtkegel",
+      "feld": [8, 4],
+      "versatz": [-14, 32]
     }
   ],
   "ausloeser": [

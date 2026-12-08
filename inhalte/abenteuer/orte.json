@@ -57,6 +57,9 @@
           "kennung": "mapleFalls.aussen",
           "datei": "karten/maple-falls-aussen.json",
           "name": "ort.mapleFalls.aussen",
+          "jahreszeit_zustaende": {
+            "epilogHerbst": "herbst"
+          },
           "innen": false,
           "musik": "musik/maple-falls.m4a",
           "geraeusch": "klang/wasserfall.m4a",
@@ -81,6 +84,9 @@
           "kennung": "mapleFalls.park",
           "datei": "karten/maple-falls-park.json",
           "name": "ort.mapleFalls.park",
+          "jahreszeit_zustaende": {
+            "epilogHerbst": "herbst"
+          },
           "innen": false,
           "musik": "musik/maple-falls.m4a",
           "geraeusch": "klang/wasserfall.m4a",

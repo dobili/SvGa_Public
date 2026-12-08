@@ -1606,6 +1606,32 @@
       "begehbar": true,
       "begehbar_grund": "hängt an der Wand",
       "beschreibung": "Drei gerahmte Gipfelkarten mit Route (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Bergladen: „an der Wand Karten von jedem Gipfel“, Spieltest Akt 4, 137)"
+    },
+    "sc12PlakatGesichter": {
+      "quelle": "spiel/eigene/plakat_acht_gesichter.png",
+      "breite": 32,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "schild",
+      "blick": "unten",
+      "zustand": "gebraucht",
+      "stil": "modern",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "########",
+        "########",
+        ".#....#."
+      ],
+      "sortierlinie": 44,
+      "beschreibung": "Meisterschaftsplakat an der Seilbahnstation mit acht Gesichtern: das zweite Nova, das vierte der Rivale, das achte der Held mit Ketchup (flach 8.12.2026, werkzeuge/schluss_flach_0812.py; Spieltest Akt 4 abends, 005)"
     }
   }
 }

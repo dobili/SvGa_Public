@@ -1125,3 +1125,16 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Sternenhimmel am Steg um 22 Uhr; über die Minenstraße übernachtet ihr am Gatter und kommt am
       Abend des nächsten Tages in Ghost Town an. Im Wärterhaus am Leuchtturm spricht Abe nur seine
       eigenen Worte und schickt dich danach zu seinem Brett am Turm. Passt es?
+- [ ] N3307. **Akt 3 und 4, weitere Bilder:** Am Plakat an der Seilbahn in Summit City sind
+      acht Gesichter, das achte bist du mit Ketchup am Kinn (so auch auf dem Band über der
+      Arena). In Desert Springs steht beim Aufbruch Dots blaues Auto am Ortsausgang. Im Saloon
+      fällt morgens Licht schräg auf den Spieltisch. Im Serverraum stehen acht Schränke in zwei
+      Reihen. Auf der Fähre hängt an der Kajüte ein gerahmtes Brett mit drei Zetteln, am Deich
+      liegt neben dem Messwagen die Mappe im Gras. Passt es?
+- [ ] N3308. **Nachspiel:** Auf dem Dachboden steht im Epilog das Brett mit Figuren auf dem Tisch
+      unter dem runden Fenster, der Geigenkasten liegt daneben. Im Park steht nach deiner ersten
+      Ankunft in Cedar Creek der Bus an der Haltestelle. Beim Schachabend im Diner stehen auf fünf
+      Tischen Bretter. Im Clubraum sitzen zwei Sechstklässler bei Carla. Passt es?
+- [ ] N3309. **Herbst im Epilog:** Nach dem Zeitsprung in den Herbst sind in Maple Falls (Straße und
+      Park) die Laubbäume rot, orange und gelb, das Gras etwas gelber; Nadelbäume, Häuser und
+      Blumen bleiben. Gefällt dir die Farbe, oder soll es weniger kräftig sein?

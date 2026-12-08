@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 168,
+ "nextobjectid": 169,
  "layers": [
   {
    "id": 1,
@@ -11200,6 +11200,34 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      }
+     ]
+    },
+    {
+     "id": 168,
+     "name": "wsrAutoLinks1",
+     "type": "moebel",
+     "x": 48,
+     "y": 240,
+     "width": 64,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 280
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht highwayAufbruchGesehen"
       }
      ]
     }

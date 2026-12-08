@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 221,
+ "nextobjectid": 222,
  "layers": [
   {
    "id": 1,
@@ -24906,6 +24906,34 @@
        "name": "wenn",
        "type": "string",
        "value": "nicht muschelGefunden"
+      }
+     ]
+    },
+    {
+     "id": 221,
+     "name": "sd12MappeGras",
+     "type": "moebel",
+     "x": 2306,
+     "y": 244,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht spurPM3Gefunden"
       }
      ]
     }

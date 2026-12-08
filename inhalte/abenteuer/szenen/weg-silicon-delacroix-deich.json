@@ -898,6 +898,12 @@
       "feld": [106, 25],
       "versatz": [4, 2],
       "wenn": "nicht muschelGefunden"
+    },
+    {
+      "moebel": "sd12MappeGras",
+      "feld": [144, 15],
+      "versatz": [2, 4],
+      "wenn": "nicht spurPM3Gefunden"
     }
   ],
   "ausloeser": [

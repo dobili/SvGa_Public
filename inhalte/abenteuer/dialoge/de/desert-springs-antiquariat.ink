@@ -60,7 +60,7 @@ Was hier liegt, hat schon einmal jemandem gehört. #sprecher:okoro #stimmung:lae
 
 === okoro_kiste ===
 {kisteGesehen:
-    Das Blatt mit dem Siegel liegt noch auf der Kiste am Schalter. #sprecher:erzaehler
+    Das Blatt mit dem Siegel liegt noch auf dem Schalter. #sprecher:erzaehler
     -> kiste_wahl
 }
 // Kapitel 44 (Roman): sieben Kisten im Keller, Ambroses eigene Briefe nach Jahren gebündelt,

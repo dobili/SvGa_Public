@@ -20,7 +20,7 @@ export function ErreichteZiele() {
   const daten = useSpeicher((z) => z.daten);
   const erreicht = [...daten.ziele.erreicht].reverse().slice(0, HOECHSTENS_ERREICHTE_ZEILEN);
   return (
-    <section className="karte" data-testid="profilkarte-ziele">
+    <section className="karte" data-testid="profilkarte-ziele" data-tour="profil-ziele">
       <h2 className="karte-titel">{t("ziel.profil.titel")}</h2>
       <p>
         {tZahl("ziel.profil.anzahl", daten.ziele.erreicht.length, {

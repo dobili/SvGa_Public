@@ -121,7 +121,7 @@ VAR amplatz = true
 ~ miraGarageGesehen = true
 // Spieltest Akt 3 (Bündel A): Mira kommt erst bei Dunkelheit (Tomás), die Uhr springt auf den Abend.
 When it gets dark, Mira comes. Dusty up to her ears. #sprecher:erzaehler #musik:mira #uhr:abend
-She sits down at a table and looks at you. #sprecher:erzaehler
+She leans on a table and looks at you. #sprecher:erzaehler
 I'm going to sacrifice the bishop. #sprecher:mira #stimmung:ernst
 * [“We haven't even started.”]
 - I'm just telling you. Because I can. #sprecher:mira #stimmung:laechelt
@@ -141,12 +141,12 @@ Dot says you should go see Mr. Okoro first. #sprecher:mira #stimmung:neutral
 }
 ~ miraClubkampfEingeleitet = true
 Through the open door you hear half of Desert Springs talking out on the street. Buck, Dot and Mr. Okoro want to know afterwards how it went. #sprecher:erzaehler
-The pin lies on an oil drum. A little copper cactus with a single blossom. #sprecher:erzaehler #bild:nadel_kaktus
+The pin lies on the table. A little copper cactus with a single blossom. #sprecher:erzaehler #bild:nadel_kaktus
 Cards? #sprecher:tomas #stimmung:ueberrascht #bild:aus #gehe:tomas>held
 Only if you want. Then I'll comment. #sprecher:ambrose #stimmung:nachdenklich
 But you decide. #sprecher:ambrose #stimmung:nachdenklich
 I've learned what happens when it goes the other way round. #sprecher:ambrose #stimmung:still
-Mira sits down. Her feet don't reach the floor. #sprecher:erzaehler
+Mira leans against the table. She barely reaches over the edge. #sprecher:erzaehler
 - (wahl)
 I sacrifice early. Most of the time you can't stop it. #sprecher:mira #stimmung:laechelt
 + [“I want to see if it works.”]

@@ -8,6 +8,10 @@ Abhängigkeiten: keine.
 
 GEPRUEFT: dict[str, str] = {
     # ---- Akt 1–2 (S1, Logik Akt 1/2, 8.12.2026 abends; jeder Fall am Ink gelesen)
+    "unter_den_fuessen_figur:clubkampfRivertonBesprochen:riverton-pavillon.slick_nach_sieg@riverton.pavillon": (  # noqa: E501
+        "Die Zuschauer (Pops, Harlan, Mrs. Albescu) gehen nach Applaus und Nadel nach Hause; die App "
+        "lässt sie sichtbar durch den Ausgang gehen (regeln/auftritt.ts, Prüfung auftritt 0 Befunde)"
+    ),
     "unter_den_fuessen:archivGeordnet:cedar-creek-archiv.ordnen_fertig@cedarCreek.archiv": (
         "Unmittelbare, sichtbare Folge der Handlung des Helden in dieser Szene (die Kartons sind "
         "eben geordnet)"

@@ -37,10 +37,11 @@ def test_calloway_rueckt_hoch_an_die_stuhlbeine():
     assert sitzlage(stuhl, (4, 31)) == (1, -10, 504 + SITZ_TIEFENABSTAND)
 
 
-def test_nach_vorn_auf_schmalem_sitz_bleiben_die_beine_sichtbar():
-    """Mrs. Albescu auf dem Klapphocker (Sichtprüfung 30.11.2026): 35 % von 13 → 5 Pixel frei."""
+def test_nach_vorn_knie_an_der_sitzkante():
+    """Mrs. Albescu auf dem Klapphocker (Befund 8.12.2026): Sitzkante 0,31 → Kante 855, Füße 860."""
     hocker = {"x": 192, "y": 848, "breite": 16, "hoehe": 16, "tiefe": 856, "sichtbar": (194, 851, 12, 13)}
-    assert sitzlage(hocker, (12, 53), "unten")[:2] == (0, -5)
+    assert sitzlage({**hocker, "sitzkante": 0.31}, (12, 53), "unten")[:2] == (0, -4)
+    assert sitzlage(hocker, (12, 53), "unten")[:2] == (0, 1)  # Vorgabe 0,7, höchstens 2 unter dem Möbel
     assert sitzlage(hocker, (12, 53), "links")[1] == 0
     assert sitzlage({**hocker, "tiefe": 1}, (12, 53), "unten")[2] == 856 + SITZ_TIEFENABSTAND  # flach
     assert sitzlage({**hocker, "breite": 32, "sichtbar": None}, (12, 53), "unten")[1] == 0

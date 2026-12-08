@@ -48,7 +48,11 @@ export function SteckbriefInhalt({
 }) {
   const aktionen = useBuchaktionen();
   return (
-    <section className="karte steckbrief-seite" data-testid="steckbrief-inhalt">
+    <section
+      className="karte steckbrief-seite"
+      data-testid="steckbrief-inhalt"
+      data-tour="steckbrief-inhalt"
+    >
       <dl className="steckbrief-zeilen">
         {steckbrief.zeilen.map((zeile) => (
           <div key={zeile.frage}>

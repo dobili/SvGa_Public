@@ -30,7 +30,9 @@ function karteVon(z: Fuehrungszugang): Schwenkkarte {
     kachel: z.kachel,
     ausloeser: z.ausloeser.filter((a) => a.typ === "ausloeser"),
     figur: (name) => {
-      const figur = z.szene.children.getByName(name);
+      // Auch eine Begleiterin („gefolge:juno“): Juno an der Holzbrücke (Fund des Autors 8.12.2026).
+      const figur =
+        z.szene.children.getByName(name) ?? z.szene.children.getByName(`gefolge:${name}`);
       return figur instanceof Phaser.GameObjects.Sprite && figur.visible
         ? { x: figur.x, y: figur.y }
         : null;

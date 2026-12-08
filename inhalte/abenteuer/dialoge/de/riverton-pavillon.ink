@@ -89,10 +89,10 @@ VAR ablauf = "szene"
 // Kapitel 18: Slick redet schnell und verstummt bei Mr. Odum (Stille S29: die Trompete setzt aus).
 ~ slickGetroffen = true
 Steintische mit eingelassenen Brettern, glatt gespielt von sehr vielen Händen. An zweien schlagen Leute auf die Uhren. #sprecher:erzaehler
-Daneben steht einer mit Kuriertasche. Er spielt im Stehen gegen die am Tisch, ohne hinzusehen, und redet dabei. #sprecher:erzaehler
+{angesprochen:Daneben steht einer mit Kuriertasche. Er spielt im Stehen gegen die am Tisch, ohne hinzusehen, und redet dabei.|Einer mit Kuriertasche lässt seine Partie am Steintisch stehen und kommt herüber. Über die Schulter ruft er noch zum Tisch zurück:} #sprecher:erzaehler
 Zwei Angriffe, ein Zug. Das nennt man Gabel, und ich esse damit. #sprecher:slick #stimmung:froh #brett:bauerngabel.1
 Schade um deinen Turm. #sprecher:slick #stimmung:froh
-Er schlägt auf die Uhr. Dann sieht er euch. #sprecher:erzaehler
+{angesprochen:Er schlägt auf die Uhr. Dann sieht er euch.|Am Tisch drückt jemand für ihn auf die Uhr. Er grinst euch an.} #sprecher:erzaehler
 Kundschaft! #sprecher:slick #stimmung:lacht
 Slick. Eigentlich Marcus, aber so nennt mich keiner. #sprecher:slick #stimmung:laechelt
 Nicht mal meine Mutter. #sprecher:slick #stimmung:laechelt
@@ -143,7 +143,7 @@ Sonntag ist das letzte Spiel. Bist du so weit? #sprecher:slick #stimmung:nachden
     ~ sonntagRivertonGesehen = true
     Am Sonntag regnet es richtig. Es trommelt so laut aufs Blechdach, dass man schreien muss. #sprecher:erzaehler #musik:riverton.clubkampf #uhr:14+1
 }
-Trotzdem sind alle gekommen. Wer unter dem Dach keinen Platz findet, steht mit Schirm draußen am Geländer. Pops, Mr. Harlan, Mrs. Albescu, Mr. Quinn zwischen zwei Zügen. #sprecher:erzaehler
+Trotzdem sind alle gekommen. Pops, Mr. Harlan und Mrs. Albescu stehen am Geländer, die Mäntel nass, und sehen zu. #sprecher:erzaehler
 Slick hat den Steintisch neben sich freigeräumt. Die Kuriertasche hängt ihm noch über der Schulter, aber er rührt sie nicht an. #sprecher:erzaehler
 Er redet kaum. #sprecher:erzaehler
 Blitz? Drei Minuten. #sprecher:slick #stimmung:laechelt
@@ -496,4 +496,10 @@ Hast du's gesehen? Er guckt nur nach vorn. #sprecher:tamsin #stimmung:nachdenkli
 {ablauf == "nacht": In der Bahnhofshalle sitzt Slick auf einer Bank, den Rucksack als Kissen, und spielt Blitz gegen sich selbst.|Slick sitzt auf einer Bank am Brunnen und dreht eine Limonadendose in der Hand.} #sprecher:erzaehler
 // Spieltest P6 Akt 2 (8.12.2026): Nach dem Clubkampf sagt er, wo es weitergeht.
 {rivertonMontagGesehen:Ohne Pavillon ist Pause. Blitz gibt's wieder auf der Treppe unter der Steinbrücke.|Blitz gibt's später. Jetzt ist Pause, sogar für mich.} #sprecher:slick #stimmung:lacht
+-> END
+
+// Zuschauer beim Clubkampf (Fund des Autors 8.12.2026): Pops, Harlan und Albescu stehen am Geländer,
+// solange der Clubkampf aussteht (orte.json, riverton.popsPavillon und Geschwister).
+=== zuschauer ===
+{~„Psst. Gleich geht es los.“|„Wir sind nur zum Zusehen hier. Spiel du.“|„Wir drücken dir die Daumen.“} #sprecher:erzaehler
 -> END

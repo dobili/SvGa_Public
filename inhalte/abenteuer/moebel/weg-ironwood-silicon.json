@@ -112,6 +112,7 @@
     },
     "ws5Bank": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Medium_Bench_Horizontal.png",
+      "sitzkante": 0.8,
       "breite": 32,
       "hoehe": 16,
       "kollision": true,

@@ -121,7 +121,7 @@ VAR amplatz = true
 ~ miraGarageGesehen = true
 // Spieltest Akt 3 (Bündel A): Mira kommt erst bei Dunkelheit (Tomás), die Uhr springt auf den Abend.
 Als es dunkel wird, kommt Mira. Staubig bis zu den Ohren. #sprecher:erzaehler #musik:mira #uhr:abend
-Sie setzt sich an einen Tisch und sieht dich an. #sprecher:erzaehler
+Sie stützt sich auf einen Tisch und sieht dich an. #sprecher:erzaehler
 Ich opfere den Läufer. #sprecher:mira #stimmung:ernst
 * [„Wir haben noch nicht angefangen.“]
 - Ich sag's dir nur. Weil ich kann. #sprecher:mira #stimmung:laechelt
@@ -141,12 +141,12 @@ Dot sagt, du sollst erst zu Mr. Okoro. #sprecher:mira #stimmung:neutral
 }
 ~ miraClubkampfEingeleitet = true
 Durch das offene Tor hört man halb Desert Springs auf der Straße reden. Buck, Dot und Mr. Okoro wollen nachher wissen, wie es ausgegangen ist. #sprecher:erzaehler
-Die Nadel liegt auf einem Ölkanister. Ein kleiner Kaktus aus Kupfer, mit einer einzigen Blüte. #sprecher:erzaehler #bild:nadel_kaktus
+Die Nadel liegt auf dem Tisch. Ein kleiner Kaktus aus Kupfer, mit einer einzigen Blüte. #sprecher:erzaehler #bild:nadel_kaktus
 Karten? #sprecher:tomas #stimmung:ueberrascht #bild:aus #gehe:tomas>held
 Nur, wenn du willst. Dann kommentiere ich. #sprecher:ambrose #stimmung:nachdenklich
 Aber du entscheidest. #sprecher:ambrose #stimmung:nachdenklich
 Ich habe gelernt, was geschieht, wenn es andersherum läuft. #sprecher:ambrose #stimmung:still
-Mira setzt sich. Ihre Füße reichen nicht bis zum Boden. #sprecher:erzaehler
+Mira lehnt sich an den Tisch. Sie reicht gerade so über die Kante. #sprecher:erzaehler
 - (wahl)
 Ich opfere früh. Meistens kannst du es nicht verhindern. #sprecher:mira #stimmung:laechelt
 + [„Ich will sehen, ob es stimmt.“]

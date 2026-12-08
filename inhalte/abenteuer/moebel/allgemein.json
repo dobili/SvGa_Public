@@ -2,6 +2,7 @@
   "moebel": {
     "parkbank": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_1.png",
+      "sitzkante": 0.9,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -1393,6 +1394,7 @@
     },
     "bqParkbank": {
       "quelle": "spiel/eigene/parkbank_lesbar.png",
+      "sitzkante": 0.69,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,

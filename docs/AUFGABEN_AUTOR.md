@@ -971,11 +971,11 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Turnierleiterin beim Schnee- und Strandturnier den Preis („die Karte Kühler Kopf“).
 - [ ] N3407. **Spaß-Bots ziehen nicht mehr ohne Not den König (App und Schach-Abenteuer):** Schon
       umgesetzt, Widerspruch genügt. Kiki, Onkel Otto, Tante Hilde und Bodo spielen einen Teil ihrer
-      Züge zufällig; bisher war jeder legale Zug gleich wahrscheinlich, deshalb kamen Züge wie
-      1. e4 e5 2. Sf3 Ke7 oft vor. Jetzt sind Königszüge ohne Schach und außerhalb des Endspiels
+      Züge zufällig; bisher war jeder legale Zug gleich wahrscheinlich, deshalb kamen Züge wie 1. e4 e5 2. Sf3 Ke7 oft vor. Jetzt sind Königszüge ohne Schach und außerhalb des Endspiels
       selten, Figuren entwickeln, rochieren und schlagen häufiger. Die Stärke bleibt gemessen fast
       gleich (der Zufallszug verliert im Mittel 4,3 statt 4,5 Bauern). Ansehen: eine Partie gegen
       Kiki unter Spielen oder einen Spaß-Bot im Abenteuer.
+
 ### Schlussrunde: Logik der Akte 3 und 4 (8.12.2026, Helfer schluss/logik-akt34)
 
 - [ ] N3200. **Rückfrage: Partien kosten Spielzeit.** Bisher stand die Spieluhr während Partien;
@@ -992,6 +992,7 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
 - [ ] N3204. **Halbfinale und Abschied:** Nach der Aussage in der Capital Arena kündigt die
       Turnierleiterin das Halbfinale gleich an; es geht ohne Suchen weiter. Beim Abschied auf der
       Treppe sitzt du oben, Victor und sein Vater gehen unten sichtbar über den Platz.
+
 ### Schlussrunde Bilder „Text gegen Bild“ (8.12.2026, Tests)
 
 - [ ] N3300. **Akt 4, neue Bilder an der Strecke:** Crossroads: Wegweiser mit neuem Blechschild
@@ -1104,6 +1105,25 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       abgedunkelt. In „Die Partie in Momenten“ gibt es dazu eine Karte mit Schloss: „Ab hier stand
       Weiß bis zum Schluss auf Gewinn (96 %) …“ mit dem Hinweis, dass die Züge danach nicht mehr für
       die Spielstärke zählen. Bleibt die Partie bis zum Ende offen, fehlen Linie und Karte.
+- [ ] N3414. **Spielkarten in der Werbung:** Schon umgesetzt, Widerspruch genügt. Auf
+      chessfare.com steht als zweiter Punkt unter „Was dich erwartet“ ein neuer Absatz „Deine
+      Karten, dein Vorteil“ (Deck aus bis zu fünf Karten, Zweite Chance, Ambroses Flüstern,
+      Mentor-Zug, damit auch Stärkere schlagen, Ambrose erklärt jede Karte, Gold nur ohne Karten).
+      Der Spieltext auf der Buchseite nennt die Karten jetzt als „Ass im Ärmel“. In der Bilderreihe
+      stehen zwei neue Fotos: die Deckwahl vor einer Partie und Ambrose, der „Ambroses Flüstern“ am
+      Brett mit den goldenen Pfeilen erklärt. Die englische Seite zeigt vorerst die deutschen Fotos.
+      Gefallen dir Texte und Fotos?
+- [ ] N3413. **Chessfare als Kachel:** Auf „Spielen“ steht Chessfare jetzt als Kachel mit einem
+      Geist rechts neben dem Monatsturnier („Dein Abenteuer wartet, …“), statt als breite Karte
+      darunter. Ein Tipp öffnet das Spiel wie bisher. Passt das?
+- [ ] N3412. **Tour auf allen Seiten:** Starte auf einigen Seiten das Toursymbol (Fragezeichen
+      oben): Buch, Kapitel (neu: Kapiteltest und Drucken), Abbildung und Übung (neu: Variante),
+      Training und mehrere Trainer (Taktik: neu Serie und Drucken; Fehlerdatenbank,
+      30-Minuten-Plan), Spielen (neu: Rivale, Monatsturnier, Abenteuer), eine beendete Partie (neu:
+      Merken, Variante, Buchabweichung, Entscheidungszug mit Schloss), Profil (neu: Karten
+      zuklappen, App weitergeben, Ziele, Rückblicke, Fundstücke, Bot-Album) und Einstellungen. Neu
+      haben eine Tour: Drucken, Steckbrief, Kapiteltest und Bot-Album. Zeigt jeder Schritt auf das
+      richtige Element, und stimmt der Text mit dem überein, was du siehst?
 - [ ] N3306. **Akt 4 und Nachspiel:** Die Capital Arena ist jetzt rund und weiß mit einem Dach wie
       eine Muschel (wie das Bild aus dem Hotelfenster), über dem Eingang hängt ein Band mit acht
       Gesichtern, eines mit Ketchup am Kinn; die zwei Fahnen vor der Treppe sind weiß mit einem
@@ -1162,3 +1182,40 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       am Montag wieder“. Erst wenn du den Pavillon verlässt und wieder betrittst, springt die
       Geschichte zum Montag (Nachmittag am nächsten Tag) und du siehst die Bildschirmtische.
       **Antwort:** „N3107 ok“ oder was stört.
+- [ ] N3310. **Bilder nach dem Spieltest (Akt 1 bis 4):** Auf der Landstraße liegt das Formular jetzt
+      im Gras neben dem Flohmarktschild. Am Kai von Port Delacroix sitzen die Pelikane weiter
+      südlich, Elias ist frei zu sehen. An der Canyonbrücke findest du die Nieten vor dem Pfeiler mit
+      der Platte 1879. Hinter den Gebäckwagen von Mrs. Arceneaux kommst du nicht mehr. Vor dem Motel
+      in Desert Springs steht das Auto weiter rechts, daneben Liegestuhl und Tisch. Am Viehgatter in
+      Crossroads verdeckt dich keine Laterne mehr. Passt es?
+- [ ] N3311. **Sitzende sitzen vorn auf der Sitzfläche:** Wer auf einem Stuhl, Hocker oder einer
+      Bank zu dir schaut, sitzt jetzt mit dem Knie an der vorderen Kante, die Unterschenkel hängen
+      davor herunter (etwa im Turnier, auf der Parkbank, im Diner, im Bus). Sieht es richtig aus,
+      oder sitzt noch jemand zu weit hinten oder schon zu weit vorn?
+- [ ] N3415. **Victor spielt im Finale ernst, Korrektur zu N3409 und N3410 (Schach-Abenteuer):**
+      Schon umgesetzt, Widerspruch genügt. Ein Messlauf mit je 30 Partien zeigt: Die Fehlergewichte
+      („lässt seltener eine Figur hängen“), die ich Ward und Victor gegeben hatte, ändern fast
+      nichts. Wirksam ist nur die Stärke. Victor spielt im Finale deshalb jetzt 900 statt 700 Punkte
+      über deinem Einstieg; er stellt nur noch halb so oft eine Figur ein (13 statt 23 von 100
+      Partien in den ersten 20 Zügen). Das Finale wird dadurch spürbar schwerer. Ward, Dr. Lin und
+      Miss Odile bleiben, wie sie waren. Die Spaß-Bots ziehen nur noch selten früh den König (10
+      statt 23 von 100 Partien). Wenn dir das Finale zu schwer wird: „N3411 leichter“.
+- [ ] N3312. **Riverton, Anleger und Laternen:** Am Anleger steht jetzt ein Blechschild an einem
+      Holzpfahl (Lastkahn Ashford Belle), und an jeder Laterne in Riverton hängt ein kleines
+      weißes Plakat „Perfect Move Park“ mit blauem Kopf. In der Bibliothek von Cedar Creek hängt
+      neben dem Fenster schief ein kleines Schild „Bitte flüstern“. Passen Schilder und Plakate?
+
+- [ ] N3420. **Ambrose sagt beim Auswerten, wo er ist (Schach-Abenteuer, Partiebesprechung):**
+      Schon umgesetzt, Widerspruch genügt. Öffne im Tagebuch bei „Meine Partien“ eine Partie, die
+      noch nicht ausgewertet ist, mit „Besprechen“. Solange die Auswertung läuft, sagt Ambrose
+      alle 3,5 Sekunden einen neuen Satz: abwechselnd, wo er gerade ist, und eine Floskel. Die
+      Partie wird nach Fortschritt gedrittelt (Eröffnung, Mittelspiel, Endspiel); Partien unter 50
+      Halbzügen haben kein Endspiel und werden halbiert. Kein Satz wiederholt sich, solange es
+      andere gibt. Der Kasten bleibt dabei gleich hoch. Ist er fertig, geht es weiter wie bisher.
+      Die Sätze (englisch gleichwertig):
+      Eröffnung: „Ich sehe mir noch die Eröffnung an. Der Rest kommt danach.“ / „Erst die Eröffnung. Wie man anfängt, sagt viel.“ / „Ich bin noch bei den ersten Zügen. Geduld, mein Lehrling.“ / „Die Eröffnung lese ich langsam. Da wird der Tisch gedeckt.“ / „Noch in der Eröffnung. Wer hat seine Figuren zuerst geweckt?“ / „Ich schaue, wie ihr ins Spiel gekommen seid. Das Weitere folgt.“
+      Mittelspiel: „Jetzt bin ich im Mittelspiel. Einen Moment noch.“ / „Das Mittelspiel. Hier wird es meistens spannend.“ / „Ich bin mitten im Getümmel. Gleich habe ich es.“ / „Mittelspiel. Viele Figuren, viele Möglichkeiten, viel zu lesen.“ / „Ich folge den Figuren durchs Mittelspiel. Nicht mehr lange.“ / „Hier im Mittelspiel stecken die Geschichten. Ich lese sie noch.“
+      Endspiel: „Das Endspiel noch, dann reden wir.“ / „Ich bin beim Endspiel. Wenige Figuren, aber jede zählt.“ / „Fast fertig. Nur noch die letzten Züge.“ / „Das Endspiel. Hier zeigt sich, wer geduldig war.“ / „Noch ein Blick aufs Ende, dann setzen wir uns.“ / „Die letzten Züge. Gleich bin ich bei dir.“
+      Floskeln: „Ich suche die Stelle, an der die Partie gekippt ist.“ / „Ich zähle die Patzer. Keine Sorge, nicht laut.“ / „Ich schaue, wo es besser gegangen wäre.“ / „Ungenauigkeiten sammle ich wie Briefmarken.“ / „Ich suche auch die guten Züge. Die gibt es immer.“ / „Manche Züge lese ich zweimal. Das ist kein schlechtes Zeichen.“ / „Ich merke mir, was du gut gemacht hast. Das vergisst man so leicht.“ / „Ein alter Mann braucht etwas länger. Dafür sieht er mehr.“
+      Prüfe: Klingen die Sätze nach Ambrose? Passt der Takt? Antwort etwa „N3420 ok“ oder
+      „N3420: Takt langsamer“ oder einzelne Sätze ändern.

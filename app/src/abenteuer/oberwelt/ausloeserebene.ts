@@ -140,19 +140,40 @@ export function mitDurchgang(
  * Figuren gehen vor (mitVorrang): auf derselben Kachel vor Dingen, und eine Figur vor dem Helden
  * vor einem Ding ohne Durchgang unter seinen Füßen.
  * Beispiel: Held auf (3, 3) mit Blick nach oben, Brett auf (3, 2) → Treffer Brett, darauf null.
+ * Über die Theke (Spieltest 8.12.2026: Hector, Okoro, Darlene, Ticketschalter): Ist vor dem Helden
+ * nichts und das Feld davor gesperrt (`frei` sagt nein: Theke, Tresen, Schalter), trifft er eine
+ * Figur oder einen Statisten zwei Felder weit. Vorher kam man nur von der Seite an Hector
+ * heran und lief dafür hinter die Theke. Beispiel: Held (6, 5) nach oben, Theke (6, 4), Hector
+ * (6, 3) → Treffer Hector.
  */
 export function triffAusloeser(
   alle: readonly Ausloeser[],
   held: { readonly x: number; readonly y: number; readonly richtung: string },
+  frei?: (x: number, y: number) => boolean,
 ): { readonly treffer: Ausloeser | null; readonly darauf: Ausloeser | null } {
   const vorne = KACHEL_VOR[held.richtung] ?? { x: 0, y: 0 };
   const darauf = mitVorrang(alle.filter((a) => a.x === held.x && a.y === held.y));
-  const davor = mitVorrang(
-    alle.filter((a) => a.x === held.x + vorne.x && a.y === held.y + vorne.y),
-  );
+  const davor =
+    mitVorrang(alle.filter((a) => a.x === held.x + vorne.x && a.y === held.y + vorne.y)) ??
+    ueberTheke(alle, held, vorne, frei);
   // Ein Ding unter den Füßen (kein Durchgang) tritt hinter die Figur zurück, die man ansieht.
   const figurVorne = davor?.typ === "figur" && darauf?.typ === "ausloeser" && !darauf.durchgang;
   return { treffer: figurVorne ? davor : (darauf ?? davor), darauf };
+}
+
+/** Figur oder Statist zwei Felder vor dem Helden, wenn das Feld dazwischen gesperrt ist. */
+function ueberTheke(
+  alle: readonly Ausloeser[],
+  held: { readonly x: number; readonly y: number },
+  vorne: { readonly x: number; readonly y: number },
+  frei?: (x: number, y: number) => boolean,
+): Ausloeser | null {
+  if (!frei || (vorne.x === 0 && vorne.y === 0)) return null;
+  if (frei(held.x + vorne.x, held.y + vorne.y)) return null;
+  const x = held.x + 2 * vorne.x;
+  const y = held.y + 2 * vorne.y;
+  const dort = alle.filter((a) => a.x === x && a.y === y && a.typ !== "ausloeser");
+  return mitVorrang(dort);
 }
 
 /**
@@ -224,8 +245,9 @@ export function meldeschritt(
     readonly richtung: string;
     readonly geht?: boolean;
   },
+  frei?: (x: number, y: number) => boolean,
 ): { readonly zustand: Meldezustand; readonly meldung?: Meldung } {
-  const { treffer, darauf } = triffAusloeser(alle, held);
+  const { treffer, darauf } = triffAusloeser(alle, held, frei);
   // Ankunft auf einem Übergang (enger Steg): Er schweigt, bis der Held ihn verlassen hat. Nur
   // Übergänge (mit Durchgang) lösen beim Betreten etwas aus; andere Auslöser bieten den
   // Aktionsknopf an und melden sich gleich (Odettes Flohmarkt nach einer abgebrochenen Runde:

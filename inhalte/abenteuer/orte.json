@@ -1623,6 +1623,27 @@
           "gegner": "riverton.harlan"
         },
         {
+          "kennung": "riverton.popsPavillon",
+          "name": "figur.pops.name",
+          "sprite": "figuren/pops.png",
+          "dialog": "riverton-pavillon.zuschauer",
+          "wenn": "reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen"
+        },
+        {
+          "kennung": "riverton.harlanPavillon",
+          "name": "figur.harlan.name",
+          "sprite": "figuren/harlan.png",
+          "dialog": "riverton-pavillon.zuschauer",
+          "wenn": "reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen"
+        },
+        {
+          "kennung": "riverton.albescuPavillon",
+          "name": "figur.albescu.name",
+          "sprite": "figuren/albescu.png",
+          "dialog": "riverton-pavillon.zuschauer",
+          "wenn": "reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen"
+        },
+        {
           "kennung": "riverton.pops",
           "name": "figur.pops.name",
           "sprite": "figuren/pops.png",

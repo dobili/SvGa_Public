@@ -23,7 +23,7 @@ export function BotalbumProfilkarte() {
   const anzahl = besiegteAnzahl(besiegt);
   const zuletzt = zuletztBesiegt(besiegt, ersterSieg);
   return (
-    <section className="karte" data-testid="profilkarte-botalbum">
+    <section className="karte" data-testid="profilkarte-botalbum" data-tour="profil-botalbum">
       <h2 className="karte-titel">{t("botalbum.karte.titel")}</h2>
       <p data-testid="botalbum-karte-stand">
         {t("botalbum.stand", { anzahl, gesamt: GEGNER.length })}

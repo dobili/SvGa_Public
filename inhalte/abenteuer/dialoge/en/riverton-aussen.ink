@@ -84,7 +84,7 @@ A bus honks. Someone shouts across the street for an Earl. #sprecher:erzaehler #
 Two kinds of music come out of two windows and argue. #sprecher:erzaehler
 I was born here. Well, almost. #sprecher:juno #stimmung:froh
 My cousin. She was born here. #sprecher:juno #stimmung:froh
-On every lamppost a poster, clean and glossy against the wet stone: “Perfect Move Park. Chess for everyone. No waiting.” #sprecher:erzaehler #schwenk:mf4Laterne
+On every lamppost a poster, clean and glossy against the wet stone: “Perfect Move Park. Chess for everyone. No waiting.” #sprecher:erzaehler #schwenk:rv12LaternePlakat
 No waiting. As if the waiting weren't the best part. #sprecher:ambrose #stimmung:laechelt
 // Wiedereinstieg (20.11.2026): Wer nach einer Pause mit Akt 2 beginnt, hört hier, worum es geht.
 {nadelCedarCreek > 0:
@@ -233,19 +233,19 @@ Mrs. Albescu goes ahead into the shed. #sprecher:erzaehler #gehe:albescu>schuppe
 {
 - not ankunftRivertonGesehen: -> ankunft
 - novaGesehen:
-    Nova sits on the edge of the stage. The cameras are gone. #sprecher:erzaehler
+    Nova stands in front of the stage, the microphone beside her. The cameras are gone. #sprecher:erzaehler
     She doesn't look up. #sprecher:erzaehler
     -> END
 }
 ~ novaGesehen = true
-On the edge of the stage sits a girl in a white jacket with the company logo, smiling into the cameras. #sprecher:erzaehler
+At the microphone in front of the stage stands a girl in a white jacket with the company logo, smiling into the cameras. #sprecher:erzaehler
 With Perfect Move, everyone trains like a champion! No waiting for an opponent, no bad days. #sprecher:nova #stimmung:froh
 The table is always ready, always patient, always exactly as strong as you need it. #sprecher:nova #stimmung:froh
 Then the red lights on the cameras go out. Her smile drops like something let go. #sprecher:erzaehler #pause:2
 Can I just be quiet for a moment now? #sprecher:nova #stimmung:nachdenklich
 * [Look at Juno]
 * [Keep watching]
-- She doesn't ask anyone. She pulls her knees up and stays sitting on the edge, {wetter == "schnee":in the snow|in the rain}. #sprecher:erzaehler
+- She doesn't ask anyone. She steps back from the microphone and just stands there, hands in her pockets, {wetter == "schnee":in the snow|in the rain}. #sprecher:erzaehler
 Nova Sinclair. State champion. #sprecher:juno #stimmung:ueberrascht
 High school. She's never lost. #sprecher:juno #stimmung:ueberrascht
 -> END
@@ -258,8 +258,9 @@ High school. She's never lost. #sprecher:juno #stimmung:ueberrascht
 }
 ~ victorRivertonGesehen = true
 Next to the stage stands {rivale}, in the same white, hands behind the back. Printed on {rv_sein} jacket: {rv_sein} name. #sprecher:erzaehler
+{rv_Er} steps up to the microphone. #sprecher:erzaehler #gehe:victor>41,20
 Into the microphone {rv_er} says three sentences. They are {rv_sein} father's sentences. #sprecher:erzaehler
-Then {rv_er} comes over, not quickly. #sprecher:erzaehler
+Then {rv_er} comes over, not quickly. #sprecher:erzaehler #gehe:victor>held
 {held}. #sprecher:victor #stimmung:kalt
 {rv_Er} looks at your jacket. #sprecher:erzaehler
 Two. #sprecher:victor #stimmung:bitter

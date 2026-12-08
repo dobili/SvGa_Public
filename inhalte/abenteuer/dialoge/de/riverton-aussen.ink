@@ -84,7 +84,7 @@ Ein Bus hupt. Jemand ruft über die Straße nach einem Earl. #sprecher:erzaehler
 Aus zwei Fenstern kommen zwei Musiken und streiten sich. #sprecher:erzaehler
 Hier bin ich geboren. Also fast. #sprecher:juno #stimmung:froh
 Meine Cousine. Die ist hier geboren. #sprecher:juno #stimmung:froh
-An jeder Laterne ein Plakat, sauber und glänzend auf dem nassen Stein: „Perfect Move Park. Schach für alle. Ohne Wartezeit.“ #sprecher:erzaehler #schwenk:mf4Laterne
+An jeder Laterne ein Plakat, sauber und glänzend auf dem nassen Stein: „Perfect Move Park. Schach für alle. Ohne Wartezeit.“ #sprecher:erzaehler #schwenk:rv12LaternePlakat
 Ohne Wartezeit. Als wäre das Warten nicht das Schönste daran. #sprecher:ambrose #stimmung:laechelt
 // Wiedereinstieg (20.11.2026): Wer nach einer Pause mit Akt 2 beginnt, hört hier, worum es geht.
 {nadelCedarCreek > 0:
@@ -233,19 +233,19 @@ Mrs. Albescu geht voraus in den Schuppen. #sprecher:erzaehler #gehe:albescu>schu
 {
 - not ankunftRivertonGesehen: -> ankunft
 - novaGesehen:
-    Nova sitzt auf der Kante des Podiums. Die Kameras sind weg. #sprecher:erzaehler
+    Nova steht vor dem Podium, das Mikrofon neben sich. Die Kameras sind weg. #sprecher:erzaehler
     Sie sieht nicht auf. #sprecher:erzaehler
     -> END
 }
 ~ novaGesehen = true
-Auf der Kante des Podiums sitzt ein Mädchen in einer weißen Jacke mit dem Zeichen des Konzerns und lächelt in die Kameras. #sprecher:erzaehler
+Am Mikrofon vor dem Podium steht ein Mädchen in einer weißen Jacke mit dem Zeichen des Konzerns und lächelt in die Kameras. #sprecher:erzaehler
 Mit Perfect Move trainiert jeder wie ein Champion! Kein Warten auf einen Gegner, keine schlechten Tage. #sprecher:nova #stimmung:froh
 Der Tisch ist immer bereit, immer geduldig, immer genau so stark, wie du ihn brauchst. #sprecher:nova #stimmung:froh
 Dann gehen die roten Lichter an den Kameras aus. Ihr Lächeln fällt herunter wie etwas, das man loslässt. #sprecher:erzaehler #pause:2
 Kann ich jetzt kurz still sein? #sprecher:nova #stimmung:nachdenklich
 * [Juno ansehen]
 * [Weiter zusehen]
-- Sie fragt niemanden. Sie zieht die Knie an und bleibt auf der Kante sitzen, {wetter == "schnee":im Schnee|im Regen}. #sprecher:erzaehler
+- Sie fragt niemanden. Sie tritt vom Mikrofon zurück und bleibt stehen, die Hände in den Taschen, {wetter == "schnee":im Schnee|im Regen}. #sprecher:erzaehler
 Nova Sinclair. Landesmeisterin. #sprecher:juno #stimmung:ueberrascht
 Der Highschools. Die hat noch nie verloren. #sprecher:juno #stimmung:ueberrascht
 -> END
@@ -258,8 +258,9 @@ Der Highschools. Die hat noch nie verloren. #sprecher:juno #stimmung:ueberrascht
 }
 ~ victorRivertonGesehen = true
 Neben dem Podium steht {rivale}, im selben Weiß, die Hände auf dem Rücken. Auf {rv_sein}er Jacke steht {rv_sein} Name. #sprecher:erzaehler
+{rv_Er} tritt ans Mikrofon. #sprecher:erzaehler #gehe:victor>41,20
 Ins Mikrofon sagt {rv_er} drei Sätze. Es sind die Sätze {rv_sein}es Vaters. #sprecher:erzaehler
-Dann kommt {rv_er} herüber, nicht schnell. #sprecher:erzaehler
+Dann kommt {rv_er} herüber, nicht schnell. #sprecher:erzaehler #gehe:victor>held
 {held}. #sprecher:victor #stimmung:kalt
 {rv_Er} sieht auf deine Jacke. #sprecher:erzaehler
 Zwei. #sprecher:victor #stimmung:bitter

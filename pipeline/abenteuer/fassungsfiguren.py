@@ -30,6 +30,13 @@ _KAUF = "Bedingung „nicht kaufGesehen“: Die Szene vor dem Kauf ist vorbei"
 
 # (Karte, Bedingung der Fassung, Figur) → Grund, warum die Figur dort fehlen darf.
 GEPRUEFT = {
+    **{
+        ("riverton.pavillon", bedingung, name): (
+            "Zuschauer des Clubkampfs: Die Montags- und die Perfect-Move-Fassung kommen erst danach"
+        )
+        for bedingung in ("rivertonMontagGesehen", "slickAbschiedGesehen")
+        for name in ("popsPavillon", "harlanPavillon", "albescuPavillon")
+    },
     ("cedarCreek.aussen", "teamAngekommen und nicht endeAkt1Gesehen", "coachCedar"): _NACH_NACHT,
     ("cedarCreek.aussen", "teamAngekommen und nicht endeAkt1Gesehen", "samCedar"): _NACH_NACHT,
     ("cedarCreek.aussen", "teamAngekommen und nicht endeAkt1Gesehen", "dexSteg"): _NACH_NACHT,

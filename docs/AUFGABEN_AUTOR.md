@@ -912,7 +912,7 @@ Seiten werden nur verlinkt; die Tablebase passt offline nicht in die App (bis f�
 ### Schlussrunde 8.12.2026 (Helfer, Zweig `schluss/release`)
 
 Test- und Entscheidungspunkte aus der Schlussrunde. Sie gehören inhaltlich zu Teil 1 (N34xx) und
-Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige nicht stören.
+Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige nicht stören.
 
 - [ ] N3400. **Vorgeprüft in der Schlussrunde:** N3034 (Bots ohne Titel unter 2400: Dauertest
       `titelregel.test.ts` grün, dazu jetzt auch die Stufennamen, siehe N3401), N3020 (Profilkarten
@@ -945,16 +945,6 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       81 Beschreibungen gelesen: Fast alle passen zu Stärke und Spielweise. Zu stark klangen nur
       Holger (994, „grundsolide“), Lars („hat die Stufe verstanden“) und Nele (1012, „verzeiht noch
       seltener“); sie sind neu gefasst. Henry (478) passt: Er will sofort matt setzen.
-- [ ] Q-CF1. **Cloudflare baute beta seit dem 7.12. meist rot:** Ursache aus dem Repository: Der
-      Bau holte bei jedem Push das ganze private Repository mit den Spielbildern, inzwischen etwa
-      3,3 GB (davon 944 MB Rohbilder). Jetzt holt er nur die Ordner, die das Spiel braucht (1,2 GB,
-      30 Sekunden). Danach liefen die Vorschauen des Zweigs `schluss-release` grün; rot war nur ein
-      Bau, der gleichzeitig mit einem Bau von beta lief. **Empfehlung:** nichts tun, solange beta
-      nach der Übernahme grün baut. Bleibt es rot: Cloudflare › Workers & Pages ›
-      `schach-von-grund-auf` › Deployments › den roten Bau öffnen und die letzten 30 Zeilen des
-      Protokolls in den Chat kopieren. Dazu **Empfehlung:** unter Settings › Build die Bauten für
-      andere Zweige als beta (Vorschauen der Arbeitszweige) abschalten, damit nicht zwei große
-      Bauten zugleich laufen. **Antwort:** „Q-CF1 ok“ oder die Protokollzeilen.
 - [ ] Q-REL1. **Schritt nach main: was nur du tun kannst** (alles andere ist vorbereitet und
       geprüft: Bau, Leserbau, Leserfassung, Übernahme der Speicherstände von main, Lizenzen,
       Versionsnotizen bis 0.3.159). (1) **Durchspielen und Freigabe** (B1). (2) **Sichtbar oder

@@ -371,7 +371,7 @@ Nimm ihn mit. Vielleicht findest du das Schloss. #sprecher:rosa #stimmung:laeche
 
 === steg_alltag ===
 {nadelCedarCreek > 0:
-    Der Steg liegt still. Der Bus nach Maple Falls wartet an der Haltestelle. #sprecher:erzaehler
+    Der Steg liegt still. Von der Haltestelle fahren die Busse zurück nach Maple Falls. #sprecher:erzaehler
 - else:
     Der Bach glitzert unter dem Steg. {sternennachtGesehen:Hier habt ihr elf Sternschnuppen gezählt.|Hier sieht man abends bestimmt gut die Sterne.} #sprecher:erzaehler
 }
@@ -558,7 +558,7 @@ Der Flussweg endet an der Bushaltestelle von Cedar Creek. #sprecher:erzaehler
 === zedernwald ===
 {
 - not endeAkt1Gesehen:
-    Ein schmaler Waldweg führt zwischen die Zedern. Für heute ist es zu spät, der Bus wartet. #sprecher:erzaehler
+    Ein schmaler Waldweg führt zwischen die Zedern. Für heute ist es zu spät, nimm lieber den Bus. #sprecher:erzaehler
     -> END
 - aufbruchRivertonGesehen:
     Der Waldweg nach Riverton. Juno läuft schon ein Stück voraus. #sprecher:erzaehler

@@ -89,7 +89,7 @@ VAR tageszeit = "tag"
 }
 
 === juno_frueh ===
-A girl with a notebook full of stickers waves at you, but her bus is just pulling in. #sprecher:erzaehler
+A girl with a notebook full of stickers waves at you, but she has to run for her bus. #sprecher:erzaehler
 Morning! I'll explain everything tomorrow! #sprecher:juno #stimmung:froh
 -> END
 
@@ -635,7 +635,7 @@ Caleb sets up a position he copied out of a book. You have White. Eight moves. #
 - else:
     Caleb grins. “See? Now you, Lily.” #sprecher:erzaehler
 }
-Lily sits down at the chalk board. She has White. You stand beside her, hands in your pockets. #sprecher:erzaehler
+Lily scoots forward at the chalk board. She has White. You stand beside her, hands in your pockets. #sprecher:erzaehler
 You say nothing. That's the hardest part of this Saturday. #sprecher:erzaehler
 On move twelve Caleb puts his rook in the middle. Lily counts with her finger, very quietly. #sprecher:erzaehler #brett:haengenderturm
 Then she takes the rook with her knight and glances over at you. #sprecher:erzaehler

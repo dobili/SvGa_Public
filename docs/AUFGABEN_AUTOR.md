@@ -1217,3 +1217,8 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
 - [ ] N3313. **Bahnhof Riverton:** Unter dem Bogen des Uhrturms, wo du in den Bahnhof gehst, ist
       jetzt eine zweiflügelige Holztür mit kleinen Fenstern und Messinggriffen statt des großen
       Sprossenfensters. Sieht es wie ein Eingang aus?
+- [ ] N3107. **Montag im Pavillon (Akt 2, Riverton):** Schon umgesetzt, Widerspruch genügt. Nach
+      dem Sieg gegen Slick bleibt der Pavillon, wie er ist; Slick packt die Uhren ein und sagt „Komm
+      am Montag wieder“. Erst wenn du den Pavillon verlässt und wieder betrittst, springt die
+      Geschichte zum Montag (Nachmittag am nächsten Tag) und du siehst die Bildschirmtische.
+      **Antwort:** „N3107 ok“ oder was stört.

@@ -78,6 +78,7 @@ VAR ablauf = "szene"
 - not slickGetroffen: -> slick_erstes_treffen
 - nadelRiverton > clubkampfRivertonNadel: -> slick_nach_sieg
 - revancheRiverton: -> slick_nach_revanche
+- clubkampfRivertonBesprochen and not rivertonMontagGesehen: -> slick_bis_montag
 - clubkampfRivertonBesprochen: -> slick_alltag
 - not (reiheTamsinBestanden and reiheRayBestanden): -> slick_reihe_offen
 - nadelRiverton == 0 and ausgangRivertonClubkampf == "niederlage": -> slick_nach_niederlage
@@ -229,12 +230,23 @@ Wer hätte das gedacht. #sprecher:slick #stimmung:laechelt
     Der Wohnwagen ist offen. Komm rein, wenn du magst. #sprecher:slick #stimmung:laechelt
     -> slick_alltag_wahl
 }
-// Gutachten K2.8: der Montag als eigener Zustand; erst danach öffnet der Wohnwagen.
-// Spieltest P6 Akt 2 (8.12.2026, Fund 13): Am Montag zeigte die Karte noch die Steintische. Der
-// Montag ist jetzt ein Schnitt: die Reise lädt den Pavillon in der Fassung „montag“ (orte.json),
-// und der Eingangsdialog `montag` erzählt, was man dort sieht.
-~ rivertonMontagGesehen = true
+-> slick_alltag_wahl
+
+// Befund des Autors (8.12.2026 abends): Der Montag sprang direkt nach dem Sieg, während der Held noch
+// im Pavillon stand. Jetzt sagt Slick nur „Komm am Montag wieder“; der Schnitt kommt beim nächsten
+// Betreten des Pavillons (orte.json `eingang` → eingang_pavillon). Eine Karte wechselt ihre Fassung
+// nicht, solange der Held auf ihr steht.
+=== slick_bis_montag ===
+Slick klappt die Schachuhren zusammen, eine nach der anderen, und stapelt sie in einen Karton. #sprecher:erzaehler #schwenk:slick
+Komm am Montag wieder. Dann siehst du, was sie aus meinem Pavillon machen. #sprecher:slick #stimmung:ernst
+-> END
+
+=== eingang_pavillon ===
+// Eingang nach dem Clubkampf, solange der Montag nicht erlebt ist (orte.json). Erstes Betreten: Schnitt
+// zum Montag, Reise lädt die Fassung „montag“; danach läuft hier `montag`.
+{rivertonMontagGesehen: -> montag}
 Am Montag, nach der Schule, fahrt ihr noch einmal hin. Juno hat gesagt, man müsse es sehen. #sprecher:erzaehler #musik:aus #uhr:15+1
+~ rivertonMontagGesehen = true
 ~ reise("riverton.pavillon", "start")
 -> END
 

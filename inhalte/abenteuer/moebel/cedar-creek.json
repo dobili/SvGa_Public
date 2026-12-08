@@ -1,5 +1,44 @@
 {
   "moebel": {
+    "cc12KellertuerRiegel": {
+      "quelle": "spiel/eigene/kellertuer_riegel.png",
+      "breite": 16,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "tuer",
+      "blick": "unten",
+      "zustand": "alt",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "Tür an der Wand, nur Bild",
+      "beschreibung": "Schwere Kellertür mit Eisenbändern, rostigem Riegel und Zettel (flach gezeichnet, werkzeuge/akt1_bilder_0812.py, 8.12.2026; ansehen-cedar-creek.ink, kellertuer)"
+    },
+    "cc12WandfleckSpringer": {
+      "quelle": "spiel/eigene/wandfleck_springer.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "alt",
+      "stil": "einfach",
+      "begehbar": true,
+      "begehbar_grund": "Fleck an der Wand, nur Bild",
+      "beschreibung": "Feuchter Fleck in Form eines Springers an der Wand (flach gezeichnet, werkzeuge/akt1_bilder_0812.py, 8.12.2026; ansehen-cedar-creek.ink, wasserfleck)"
+    },
+    "cc12Haengelampe": {
+      "quelle": "spiel/eigene/haengelampe.png",
+      "breite": 16,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "lampe",
+      "zustand": "alt",
+      "stil": "einfach",
+      "leuchtet": true,
+      "lichtpunkt": [7, 23],
+      "begehbar": true,
+      "begehbar_grund": "hängt am Kabel von der Decke, darunter kann man gehen",
+      "beschreibung": "Nackte Glühbirne am Kabel (flach gezeichnet, werkzeuge/akt1_bilder_0812.py, 8.12.2026; cedar-creek-archiv.ink: Eine einzige Lampe hängt am Kabel von der Decke)"
+    },
     "cc12SchildFluestern": {
       "quelle": "spiel/eigene/schild_fluestern.png",
       "breite": 14,

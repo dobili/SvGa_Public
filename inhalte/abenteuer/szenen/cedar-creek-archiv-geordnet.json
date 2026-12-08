@@ -20,6 +20,13 @@
   ],
   "objekte": [
     {
+      "moebel": "cc12WandfleckSpringer",
+      "feld": [7, 1],
+      "an_wand": true,
+      "versatz": [0, 6]
+    },
+    { "moebel": "cc12Haengelampe", "feld": [6, 3], "vorn": true },
+    {
       "moebel": "cc4Archivregal",
       "feld": [1, 1]
     },
@@ -33,7 +40,7 @@
       "an_wand": true
     },
     {
-      "moebel": "cc4Kellertuer",
+      "moebel": "cc12KellertuerRiegel",
       "feld": [6, 1],
       "an_wand": true
     },
@@ -134,7 +141,7 @@
     },
     {
       "name": "wasserfleck",
-      "feld": [7, 9]
+      "feld": [7, 3]
     },
     {
       "name": "kellertuer",

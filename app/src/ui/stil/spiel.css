@@ -466,6 +466,17 @@
   font-weight: 700;
 }
 
+/* Ab dem Entscheidungszug zählt nichts mehr für die Spielstärke (8.12.2026): abgedunkelt. */
+.verlaufskurve-entschieden rect {
+  fill: var(--navy);
+  opacity: 0.45;
+}
+
+.verlaufskurve-entschieden line {
+  stroke: #b9a6e0;
+  stroke-width: 1.5;
+}
+
 .verlaufskurve-schwarz {
   fill: var(--navy);
 }

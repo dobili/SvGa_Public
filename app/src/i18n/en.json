@@ -5452,7 +5452,7 @@
   "webseite.app.punkt5": "Free, no ads, no account; once installed, everything runs offline.",
   "webseite.spiel.titel": "Chessfare: the chess adventure to the book",
   "webseite.spiel.text1": "A ghost in the attic, a game that has been waiting since 1866 to be finished, and a whole town full of opponents: Chessfare is the pixel-art adventure to go with the book, where every duel is decided on the chessboard. You move to Maple Falls, wake the ghost Ambrose Whitlock and play your way with him through four acts to the national championship.",
-  "webseite.spiel.text2": "Challenge club captains, street players and your rival, collect club pins and playing cards, and find out what ties Ambrose to the Hale family. Every opponent plays at your level and makes mistakes like a human, so you practice what the book teaches and hardly notice it.",
+  "webseite.spiel.text2": "Challenge club captains, street players and your rival. Your ace up the sleeve is your playing cards: Second Chance takes back a blunder, Ambrose's Whisper shows you good moves. That way you beat stronger players too, and each time Ambrose explains how to manage it without the card next time. Every opponent plays at your level and makes mistakes like a human, so you practice what the book teaches and hardly notice it.",
   "webseite.spiel.bald": "Chessfare is coming soon to Google Play; until then you can play it in your browser at chessfare.com.",
   "webseite.spiel.link": "Discover Chessfare",
   "webseite.vorschau": "Preview: some of the content shown here is not yet released and will arrive in upcoming versions.",
@@ -5464,5 +5464,7 @@
   "werbung.spiel.welt": "A world that runs on its own clock",
   "werbung.spiel.gespraech": "Characters with their own stories",
   "werbung.spiel.partie": "Games that drive the story",
-  "werbung.spiel.karte": "Your club diary shows what comes next"
+  "werbung.spiel.karte": "Your club diary shows what comes next",
+  "werbung.spiel.karten": "Before each game you pick your cards",
+  "werbung.spiel.fluestern": "Ambrose explains every card on the board"
 }

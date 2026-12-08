@@ -158,3 +158,12 @@ Kinderberichte mit den Szenennummern.
   im Stil der übrigen bleibt als Bildwunsch (Gemini), dann die Abweichung streichen.
 - **Mamas Rückansicht:** schon erledigt (Bericht r155c, Etappe 1). **Erzähler du/ich** (179) und
   die übrigen Punkte aus Akt 4 bearbeitet laut Hauptchat „Schluss 2“.
+- **Nachtrag des Hauptchats zu H (erledigt):** (a) Das Ergebnisfenster nannte „Goldnadel für …“,
+  während der Text die Nadel aus Glas (Silicon Bay, Akt 3 Nr. 15) oder als Gipfel beschreibt.
+  Gold, Silber und Bronze sind Stufen, kein Material: Fenster und Tagebuch sagen jetzt „Clubnadel
+  für …, Stufe Gold!“ bzw. „Nadel, Stufe Gold“, Sammlung und Erfolg „Nadel der Stufe Gold“
+  (de und en). Gesprochene Sätze wie Coach Delgados „Goldnadel, ganz ohne Hilfe!“ bleiben. (b)
+  Schneeturnier (Akt 4 Nr. 6, Szene 149): Die Turnierleiterin nennt den Preis („die Karte Kühler
+  Kopf“); besaß man die Karte schon, kam keine Meldung. Ebenso beim Strandturnier („die Karte
+  Auszeit“). (c) Saloon: „Hinter dem Tresen ist nichts mehr“ statt „nur noch Staub“ (Pruitt hat
+  bis in die Ecken gefegt).

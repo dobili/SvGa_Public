@@ -931,3 +931,8 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       wechselte im Gespräch, weil sein Porträt „nachdenklich“ älter gezeichnet ist als die anderen;
       bis zu einem neuen Bild zeigt er dort sein Grundgesicht. Ansehen: Ghost Town mit Ambrose an
       den Fassaden.
+- [ ] N3406. **Nadelstufen statt Nadelmaterial (Schach-Abenteuer):** Schon umgesetzt, Widerspruch
+      genügt. Gold, Silber und Bronze sind die Stufe deines Clubkampfs, die Nadeln selbst sind aus
+      Glas, Metall usw. Das Fenster nach dem Clubkampf sagt jetzt „Clubnadel für Schachakademie
+      Silicon Bay, Stufe Gold!“ statt „Goldnadel …“, das Tagebuch „Nadel, Stufe Gold“. Dazu nennt die
+      Turnierleiterin beim Schnee- und Strandturnier den Preis („die Karte Kühler Kopf“).

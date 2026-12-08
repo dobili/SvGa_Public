@@ -211,7 +211,7 @@ Bleibt über Nacht. Wenn es dunkel ist, stehen über Ghost Town mehr Sterne als 
 // erinnerung-siedlung.kerze); das Abzeichen selbst ist nur ein Fund fürs Album.
 {
 - abzeichenGefunden:
-    Hinter dem Tresen liegt nur noch Staub. Das Abzeichen trägst du bei dir. #sprecher:erzaehler
+    Hinter dem Tresen ist nichts mehr. Das Abzeichen trägst du bei dir. #sprecher:erzaehler
     -> END
 - not grabGesehen:
     Hinter dem Tresen ist es dunkel und staubig. Hier liegt nur Gerümpel. #sprecher:erzaehler

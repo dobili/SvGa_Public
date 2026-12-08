@@ -1614,7 +1614,9 @@
       },
       "menschlich": true,
       "gewichte": {
-        "ungenau": 0.6
+        "ungenau": 0.6,
+        "figurHaengen": 0.5,
+        "drohungIgnoriert": 0.5
       },
       "stil": "positionsspieler",
       "eroeffnung": {

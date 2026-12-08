@@ -284,3 +284,15 @@ GitHub zeigt den letzten. Seit 66a85263 (7.12., 18:09) gibt es den zweiten Bau b
 beta; Pushes auf andere Zweige (`schluss/release`, `spieltest-p4`) bekommen nur die Vorschau.
 Schluss: eine zweite Bau-Einstellung für den Zweig beta im Dashboard. Rückfrage Q-CF3 (Protokoll von
 9e753d16 und den zweiten Eintrag entfernen).
+
+## Spieltest Akt 4, Teil 2: Victor im Finale (Auftrag des Hauptchats)
+
+- **Stärke:** Victor steht im Finale 700 über dem Einstieg des Lesers, mehr als jeder Clubchef;
+  keine Zufallszüge. Die Kurve bleibt.
+- **Fehlerprofil (geändert, wie Ward):** `capitalArena.victor` bekommt `figurHaengen` 0,5 und
+  `drohungIgnoriert` 0,5 (dazu weiter `ungenau` 0,6): Eine eingestellte Figur wie nach 4…a6 im
+  Spieltest kommt etwa halb so oft. Die anderen Victor-Partien (Maple Falls bis Ghost Town) bleiben.
+- **Nachtext (geändert):** Nach einem Sieg mit Matt hieß es „{rivale} legt seinen König mit einem
+  Finger um“ (Bündel G, 009). Jetzt nach Matt: „Matt. {rivale} sieht lange auf seinen König, der
+  kein Feld mehr hat.“, nach einer Niederlage durch Matt „Matt. Dein König hat kein Feld mehr.“,
+  sonst wie bisher (`endeCapitalArenaFinale`, de und en).

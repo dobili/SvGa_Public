@@ -88,7 +88,8 @@ VAR amplatz = true
 ~ tiefpunktGesehen = true
 The tournament is in the school gym. Folding tables stand under the basketball hoop; the boards don't match. #sprecher:erzaehler
 When a stranger comes in, it gets quieter for a moment. You're a stranger here, with five pins, one of them glass. #sprecher:erzaehler
-From Silicon Bay. They were here, after the storm. #sprecher:remy #stimmung:bitter #gehe:remy>held
+The glass one, where did you get that? #sprecher:remy #stimmung:bitter #gehe:remy>held
+From Silicon Bay, right? They were here, after the storm. #sprecher:remy #stimmung:bitter
 With a truck. We thought they were bringing blankets. #sprecher:remy #stimmung:bitter
 They brought screens, forty of them. So the kids would have something to do. #sprecher:remy #stimmung:bitter
 He nudges his trumpet case with his foot. #sprecher:erzaehler

@@ -23,6 +23,7 @@ BOT_NACHHER = NEBENBEI + " (Rückblick nach der Partie)"
 
 OHNE: dict[tuple[str, str], str] = {
     ("capital-arena-halle.ink", "halbfinale_turm"): PARTIE,
+    ("capital-arena-halle.ink", "finale_lauf"): NEBENBEI + " (Mama nach dem Finale)",
     ("capital-arena-halle.ink", "marcus"): NEBENBEI + " (Marcus stellt sich vor)",
     ("capital-arena-halle.ink", "pause_nach_runde2"): NEBENBEI + " (Rückblick auf Partien)",
     ("capital-arena-halle.ink", "vor_dem_finale_mama"): NEBENBEI + " (Ratschlag vor dem Finale)",

@@ -44,16 +44,6 @@ GEPRUEFT: dict[str, str] = {
         "{held} kann nicht schlafen, steht auf und leuchtet hinter den Tresen: Er steht zu Recht am "
         "Tresen, wo er das Abzeichen findet."
     ),
-    "sitzt:mae:pinewood-camp-aussen.lagerfeuer_abend": (
-        "Erzählter Abend am Lagerfeuer (Zeitsprung „Am Abend“), keine Szene auf der Karte."
-    ),
-    "sitzt:dex:pinewood-camp-aussen.lagerfeuer_abend": (
-        "Erzählter Abend am Lagerfeuer (Zeitsprung „Am Abend“), keine Szene auf der Karte."
-    ),
-    "sitzt:sam:pinewood-camp-aussen.lagerfeuer_abend": (
-        "Erzählter Abend am Lagerfeuer (Zeitsprung „Am Abend“), keine Szene auf der Karte; Sam steht "
-        "seit dem 28.11.2026 am Feuer (Anwesenheit)."
-    ),
     "kommt:odile:port-delacroix-turnhalle.odile_clubkampf": (
         "Beginn des Clubkampfs: Odile setzt sich ans Brett, die Partie öffnet gleich; sie steht schon "
         "neben {held}, ein Weg wäre nur ein Schritt."

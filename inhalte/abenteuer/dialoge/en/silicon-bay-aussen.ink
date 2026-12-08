@@ -369,7 +369,7 @@ On the billboard ZERO glows in white letters on blue: “No more mistakes.” #s
 -> END
 
 === netze ===
-Nets hang drying on the front of the old fish hall, stiff with salt. Above the gate, faded: “Fresh Fish Daily”. #sprecher:erzaehler #schwenk:sb12Fischhalle
+Nets hang drying on the front of the old fish hall, stiff with salt. Above the gate, faded: “Fresh Fish Daily”. #sprecher:erzaehler
 // Lektorat 20.11.2026: „Zum ersten Mal“ nur beim ersten Besuch.
 {not angesehenNetze and not abschiedGesehen and not ambroseSchweigt():
     Something smells here. Salt, fish. #sprecher:ambrose #stimmung:laechelt

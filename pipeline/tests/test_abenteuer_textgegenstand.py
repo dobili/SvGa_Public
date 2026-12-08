@@ -6,14 +6,22 @@ Beispiele des Autors müssen gefunden werden, solange sie nicht behoben sind.
 Abhängigkeiten: pipeline/abenteuer/textgegenstand.py, pytest.
 """
 
+from functools import cache
+
 from pipeline.abenteuer import textgegenstand as tg
 
+
+@cache
+def _offen() -> tuple:
+    return tuple(tg.offene(tg.funde()))
+
+
 # Stand 8.12.2026 abends (Spieltest-Helfer): nur senken.
-OBERGRENZE = 133
+OBERGRENZE = 104
 
 
 def test_offene_funde_unter_obergrenze():
-    offen = tg.offene(tg.funde())
+    offen = _offen()
     assert len(offen) <= OBERGRENZE, "\n".join(tg.zeile_fuer(f) for f in offen[:40])
 
 
@@ -26,3 +34,10 @@ def test_dinge_ohne_verneinung():
 def test_menge_an_jeder_laterne():
     treffer = tg.JEDE.search("An jeder Laterne ein Plakat, sauber und glänzend.")
     assert treffer and treffer.group(1) == "Laterne" and treffer.group(2) == "Plakat"
+
+
+def test_beispiele_des_autors_werden_gefunden():
+    schluessel = {f.schluessel for f in _offen()}
+    assert any(s.startswith("begleiter_fort:juno:cedar-creek-aussen.zedernwald") for s in schluessel)
+    assert any(s.startswith("menge:Plakat an Laterne:riverton-aussen.") for s in schluessel)
+    assert any(s.startswith("buehne_kollision:ca7Buehne") for s in schluessel)

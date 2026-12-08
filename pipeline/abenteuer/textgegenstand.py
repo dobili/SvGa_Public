@@ -21,13 +21,15 @@ Lage). Fünf Prüfungen (Regel: MENSCHLICHES_AUGE X2, G2, B12, B7):
   Zeile (nach ihren ``#gehe``) nicht beim passenden Möbel.
 - **haltung:** Die Figur sitzt auf der Karte von Anfang an (``sitzt``), der Text lässt sie sich erst
   setzen, ohne dass sie vorher aufsteht.
+- **begleiter_fort:** Die feste Begleitung aus anwesenheit.BEGLEITUNG (Juno in Akt 1) spricht in einem
+  Knoten, der erst nach dem Ende von Akt 1 läuft (``begleiter`` ist dann leer), und steht nicht auf der
+  Karte (Befund des Autors: Juno spricht auf der Holzbrücke in Cedar Creek und ist nicht im Bild;
+  sichtbarkeit.py nimmt Begleiter aus).
 - **buehne_kollision:** Eine Bühne oder ein Podest der Karte hat ``kollision: false`` (man läuft
   hindurch), außer Möbel, die ausdrücklich begehbar heißen.
 
-Verneinte, erinnerte oder ferne Dinge („kein Schild“, „durchs Fenster“) zählen nicht. Jeder Fund ist
-behoben oder steht mit Grund in ``textgegenstand_geprueft.GEPRUEFT``. Der Dauertest
-(pipeline/tests/test_abenteuer_textgegenstand.py) hält die offenen Funde unter einer Obergrenze, die nur
-sinken darf.
+Verneinte, erinnerte oder ferne Dinge zählen nicht. Jeder Fund ist behoben oder steht mit Grund in
+``textgegenstand_geprueft``; der Dauertest hält die offenen unter einer Obergrenze, die nur sinkt.
 
 Aufruf: ``python -m pipeline.abenteuer.textgegenstand [--alle] [--bericht DATEI]``.
 Abhängigkeiten: sichtbarkeit.py (Durchlauf, Kamera), sichtbarkeit_karte.py, figurenort.py,
@@ -41,7 +43,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from pipeline.abenteuer import sichtbarkeit as sv
-from pipeline.abenteuer.anwesenheit import lade_welt
+from pipeline.abenteuer.anwesenheit import BEGLEITUNG, lade_welt
 from pipeline.abenteuer.figurenort import DATEN, _fluss, lade_orte
 from pipeline.abenteuer.sichtbarkeit_karte import Einstieg, Feld, heldfelder, lade_karten
 from pipeline.abenteuer.szenenbild import unter_szenenbild
@@ -59,6 +61,10 @@ from pipeline.abenteuer.textgegenstand_muster import (
 )
 
 KACHEL = 16
+# Die feste Begleitung aus anwesenheit.BEGLEITUNG (Juno in Akt 1) endet mit dem Bus am Aktende:
+# cedar-creek-aussen.ink, ende_akt1_bus setzt `begleiter = ""`. Knoten, die erst danach laufen, nennen
+# eine dieser Variablen in ihrer Bedingung; dort folgt die Figur nicht mehr.
+NACH_AKT1 = ("endeAkt1Gesehen", "aufbruchRivertonGesehen")
 # Ort → Akt für den Bericht (Reihenfolge der Geschichte; Nebenorte beim Akt ihres Wegs).
 AKT = {
     **dict.fromkeys(["mapleFalls", "wegMapleCedar", "cedarCreek", "kuerbishof"], 1),
@@ -248,6 +254,24 @@ def _pruefe_handlung(lauf: Lauf, stand: sv.Stand, zeile, datei: str, text: str, 
         lauf.funde.append(Fund("haltung", wer, datei, zeile.nummer, zeile.knoten, karte.kennung, text))
 
 
+def _nach_akt1(datei: str, nummer: int) -> bool:
+    """Steht die Zeile in einem Knoten, dessen Kopf eine Variable nach dem Ende von Akt 1 prüft?"""
+    zeilen = (DATEN / "dialoge" / "de" / f"{datei}.ink").read_text(encoding="utf-8").splitlines()[:nummer]
+    kopf = max((i for i, z in enumerate(zeilen) if z.startswith("===")), default=0)
+    return any(v in z for z in zeilen[kopf:] for v in NACH_AKT1)
+
+
+def _pruefe_begleiter(lauf: Lauf, zeile, datei: str, text: str, sprecher: str) -> None:
+    """begleiter_fort: Die feste Begleitung spricht nach ihrem Ende und steht nicht auf der Karte."""
+    karte = lauf.sv.karte
+    if karte.ort not in BEGLEITUNG.get(sprecher, ()) or karte.objekte_von(sprecher):
+        return
+    if _nach_akt1(datei, zeile.nummer):
+        lauf.funde.append(
+            Fund("begleiter_fort", sprecher, datei, zeile.nummer, zeile.knoten, karte.kennung, text)
+        )
+
+
 def _schritt(lauf: Lauf, stand: sv.Stand, zeile, datei: str) -> sv.Stand:
     """Eine Zeile: Lage fortschreiben (wie sichtbarkeit.py), dann prüfen."""
     gelesen = sv._zeile_lesen(zeile)
@@ -267,6 +291,7 @@ def _schritt(lauf: Lauf, stand: sv.Stand, zeile, datei: str) -> sv.Stand:
     if sprecher == "erzaehler":
         _pruefe_dinge(lauf, stand, zeile, datei, lesbar)
     _pruefe_handlung(lauf, stand, zeile, datei, lesbar, sprecher)
+    _pruefe_begleiter(lauf, zeile, datei, lesbar, sprecher)
     wer = sv._handelnde(lauf.sv, stand, lesbar, sprecher)
     return replace(stand, letzte=wer) if wer and wer not in ("held", "erzaehler") else stand
 

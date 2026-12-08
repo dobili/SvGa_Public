@@ -22,10 +22,14 @@ GEGENSTAENDE: dict[str, tuple[re.Pattern, re.Pattern]] = {
     "plakat": (re.compile(r"\bPlakat(?:e|en)?\b"), re.compile(r"plakat|poster|anschlag|litfa", re.I)),
     "mikrofon": (re.compile(r"\bMikrofon\b"), re.compile(r"mikro|micro", re.I)),
     "tafel": (
-        re.compile(r"\b(?:Kreide|Blech|Schiefer|Anzeige)?[Tt]afel\b"),
+        re.compile(r"\b(?:Kreide|Blech|Schiefer|Anzeige)?[Tt]afel\b(?<!lange Tafel)"),
         re.compile(r"tafel|board|schild|fahrplan", re.I),
     ),
-    "uhr": (re.compile(r"\b(?:Wand|Turm|Bahnhofs|Schach)?[Uu]hr\b(?!zeit)"), re.compile(r"uhr|clock", re.I)),
+    # Nur Uhren, die an Wand oder Turm hängen; die Schachuhr steht auf dem Tisch, der Uhrschlag ist ein Klang.
+    "uhr": (
+        re.compile(r"\b(?:Wand|Turm|Bahnhofs|Kirch)uhr\b|\bUhr (?:an|über) der\b"),
+        re.compile(r"uhr|clock", re.I),
+    ),
     "kiste": (re.compile(r"\b(?:Holz)?[Kk]iste\b"), re.compile(r"kiste|crate|box|karton|truhe", re.I)),
     "laterne": (re.compile(r"\bLaterne\b"), re.compile(r"laterne|lamp|leuchte", re.I)),
     "bus": (re.compile(r"\b(?:Überland|Schul|Werks)?[Bb]us\b(?!se)"), re.compile(r"bus(?!halt|stop)", re.I)),
@@ -45,7 +49,9 @@ GEGENSTAENDE: dict[str, tuple[re.Pattern, re.Pattern]] = {
 # Satzteile, in denen das Ding gerade fehlt, nur gedacht oder anderswo ist: kein Fund.
 ABWESEND = re.compile(
     r"\b(?:kein(?:e[nrms]?)?|nicht|nichts|ohne|weg|fehlt|fehlen|verschwunden|früher|einmal|damals|"
-    r"stell dir|irgendwo|wie ein|wie eine|als ob|träum\w*|erinner\w*|gestern|morgen|bald|würde|wäre)\b",
+    r"stell dir|irgendwo|wie ein|wie eine|als ob|träum\w*|erinner\w*|gestern|morgen|bald|würde|wäre|"
+    r"nächste|wann|fährt ohne|trägt|um den Hals|in die Hand|in der Hand|reicht dir|gibt dir|drückt dir|"
+    r"unter dem Arm|lange Tafel)\b",
     re.I,
 )
 # Was durch ein Fenster, von oben, in der Ferne oder im Telefon erzählt wird, muss nicht im Bild sein.

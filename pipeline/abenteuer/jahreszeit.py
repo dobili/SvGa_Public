@@ -42,7 +42,7 @@ from pathlib import Path
 from pipeline.abenteuer.bedingung import erfuellt
 from pipeline.abenteuer.bedingung import variablen as bedingungsvariablen
 from pipeline.abenteuer.kartenbau import raster
-from pipeline.abenteuer.winter import BLUEHT, PFUETZE
+from pipeline.abenteuer.winter import BLUEHT, PFUETZE, SOMMERTIER
 
 INHALTE = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer"
 SZENEN = INHALTE / "szenen"
@@ -218,7 +218,13 @@ def fuer_jahreszeit(szene: dict, zeit: str) -> dict:
     Beispiel: Kanalweg in ``winter`` → ohne Wildblumen am Ufer; kartenbild.py zeichnet sie."""
     fremd = ([BLUEHT] if zeit != "herbst" else []) + ([PFUETZE] if zeit == "winter" else [])
     objekte = [o for o in szene.get("objekte", []) if not any(r.search(o.get("moebel", "")) for r in fremd)]
-    return {**szene, "jahreszeit": zeit, "objekte": objekte}
+    winter = zeit in ("winter", "winter_mild")
+
+    def ruht(b: dict) -> bool:  # Sommertier im Winter (winter.SOMMERTIER, App: kartenjahreszeit.ts)
+        return winter and b.get("typ") == "tier" and bool(SOMMERTIER.search(b.get("name", "")))
+
+    belebung = [b for b in szene.get("belebung", []) if not ruht(b)]
+    return {**szene, "jahreszeit": zeit, "objekte": objekte, "belebung": belebung}
 
 
 def zeichne_jahreszeiten(szene: dict, privat: Path, vorschauordner: Path, name: str) -> None:

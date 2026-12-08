@@ -4,6 +4,8 @@ Warum: Winter ohne Schnee im Süden, Schnee nur im Norden und in den Bergen, kei
 den Sommer an einer Kartengrenze. Ohne privates Paket.
 """
 
+import json
+
 from pipeline.abenteuer import jahreszeit as J
 
 
@@ -71,7 +73,28 @@ def test_alternative_hintergruende():
     szene = J.fuer_jahreszeit(
         {"objekte": [{"moebel": "wc5Wildblumen"}, {"moebel": "rv9PfuetzeKlein"}]}, "winter"
     )
-    assert szene == {"objekte": [], "jahreszeit": "winter"}
+    assert szene == {"objekte": [], "jahreszeit": "winter", "belebung": []}
+
+
+def test_ruhende_tiere_im_winter():
+    """Spieltest 8.12.2026: Libellen im Schneetreiben am Kanalweg. Im Winter (mit und ohne Schnee)
+    bleiben Sommertiere fort, im Herbst nicht; die App rechnet gleich (kartenjahreszeit.ts)."""
+    belebung = [{"name": "libellen", "typ": "tier"}, {"name": "enten", "typ": "tier"}]
+    for zeit, namen in (("winter", ["enten"]), ("winter_mild", ["enten"]), ("herbst", ["libellen", "enten"])):
+        szene = J.fuer_jahreszeit({"objekte": [], "belebung": belebung}, zeit)
+        assert [b["name"] for b in szene["belebung"]] == namen
+    kanalweg = json.loads((J.SZENEN / "weg-riverton-ironwood-1.json").read_text(encoding="utf-8"))
+    assert "libellen" in [b["name"] for b in kanalweg["belebung"]]
+    assert "libellen" not in [b["name"] for b in J.fuer_jahreszeit(kanalweg, "winter")["belebung"]]
+
+
+def test_feste_winterszenen_ohne_blumen_pfuetzen_und_sommertiere():
+    """Dauertest: Szenen mit fester Jahreszeit (Eigenschaft ``jahreszeit``) tragen nichts, was nicht in
+    den Winter gehört (winter.winterbefunde: Blumen, Pilze, Pfützen im Schnee, ruhende Tiere)."""
+    from pipeline.abenteuer.winter import winterbefunde
+
+    befunde = [f"{n}: {b}" for n, s in J.lade_szenen().items() for b in winterbefunde(s)]
+    assert befunde == []
 
 
 def test_wetterwoerter():

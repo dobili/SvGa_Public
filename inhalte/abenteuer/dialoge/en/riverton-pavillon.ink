@@ -142,7 +142,7 @@ Sunday's the last game. Are you ready? #sprecher:slick #stimmung:nachdenklich
     ~ sonntagRivertonGesehen = true
     On Sunday it really pours. It drums so loudly on the tin roof that you have to shout. #sprecher:erzaehler #musik:riverton.clubkampf #uhr:14+1
 }
-Everyone came anyway. Whoever can't find a spot under the roof stands outside at the railing with an umbrella. Pops, Mr. Harlan, Mrs. Albescu, Mr. Quinn between two moves. #sprecher:erzaehler
+Everyone came anyway. Pops, Mr. Harlan and Mrs. Albescu stand at the railing, coats wet, watching. #sprecher:erzaehler
 Slick has cleared the stone table next to him. The courier bag still hangs from his shoulder, but he doesn't touch it. #sprecher:erzaehler
 He hardly talks. #sprecher:erzaehler
 Blitz? Three minutes. #sprecher:slick #stimmung:laechelt
@@ -484,4 +484,10 @@ Did you see? He only looks forward. #sprecher:tamsin #stimmung:nachdenklich
 {ablauf == "nacht": In the station hall Slick sits on a bench, his backpack for a pillow, playing blitz against himself.|Slick sits on a bench by the fountain, turning a lemonade can in his hand.} #sprecher:erzaehler
 // Spieltest P6 Akt 2 (8.12.2026): Nach dem Clubkampf sagt er, wo es weitergeht.
 {rivertonMontagGesehen:No pavilion, no games for now. Blitz is back on the stairs under the stone bridge.|Blitz later. Right now it's break time, even for me.} #sprecher:slick #stimmung:lacht
+-> END
+
+// Zuschauer beim Clubkampf (Fund des Autors 8.12.2026): Pops, Harlan und Albescu stehen am Geländer,
+// solange der Clubkampf aussteht (orte.json, riverton.popsPavillon und Geschwister).
+=== zuschauer ===
+{~“Shh. It's about to start.”|“We're only here to watch. You play.”|“In this rain you play better indoors anyway.”} #sprecher:erzaehler
 -> END

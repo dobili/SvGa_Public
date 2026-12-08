@@ -142,7 +142,7 @@ Sonntag ist das letzte Spiel. Bist du so weit? #sprecher:slick #stimmung:nachden
     ~ sonntagRivertonGesehen = true
     Am Sonntag regnet es richtig. Es trommelt so laut aufs Blechdach, dass man schreien muss. #sprecher:erzaehler #musik:riverton.clubkampf #uhr:14+1
 }
-Trotzdem sind alle gekommen. Wer unter dem Dach keinen Platz findet, steht mit Schirm draußen am Geländer. Pops, Mr. Harlan, Mrs. Albescu, Mr. Quinn zwischen zwei Zügen. #sprecher:erzaehler
+Trotzdem sind alle gekommen. Pops, Mr. Harlan und Mrs. Albescu stehen am Geländer, die Mäntel nass, und sehen zu. #sprecher:erzaehler
 Slick hat den Steintisch neben sich freigeräumt. Die Kuriertasche hängt ihm noch über der Schulter, aber er rührt sie nicht an. #sprecher:erzaehler
 Er redet kaum. #sprecher:erzaehler
 Blitz? Drei Minuten. #sprecher:slick #stimmung:laechelt
@@ -484,4 +484,10 @@ Hast du's gesehen? Er guckt nur nach vorn. #sprecher:tamsin #stimmung:nachdenkli
 {ablauf == "nacht": In der Bahnhofshalle sitzt Slick auf einer Bank, den Rucksack als Kissen, und spielt Blitz gegen sich selbst.|Slick sitzt auf einer Bank am Brunnen und dreht eine Limonadendose in der Hand.} #sprecher:erzaehler
 // Spieltest P6 Akt 2 (8.12.2026): Nach dem Clubkampf sagt er, wo es weitergeht.
 {rivertonMontagGesehen:Ohne Pavillon ist Pause. Blitz gibt's wieder auf der Treppe unter der Steinbrücke.|Blitz gibt's später. Jetzt ist Pause, sogar für mich.} #sprecher:slick #stimmung:lacht
+-> END
+
+// Zuschauer beim Clubkampf (Fund des Autors 8.12.2026): Pops, Harlan und Albescu stehen am Geländer,
+// solange der Clubkampf aussteht (orte.json, riverton.popsPavillon und Geschwister).
+=== zuschauer ===
+{~„Psst. Gleich geht es los.“|„Wir sind nur zum Zusehen hier. Spiel du.“|„Bei dem Regen spielt man ohnehin besser drinnen.“} #sprecher:erzaehler
 -> END

@@ -126,6 +126,11 @@ lageangabe, ortstreue, auftritt, ansage) meldeten am Stand 0.3.159 je 0 offen.
 - Geprüft mit Grund (textgegenstand_geprueft.py): Laterne des Helden (4 Stellen), Bus hupt (nur zu hören), Güterzug fährt vorbei, Imogens Glocke „für jeden Kahn“, Erinnerung an die Kähne, Okoros Kiste aus dem Keller (2).
 - Offen in Akt 2/3, meist Bildwünsche (Schilder, Wagen, Bus, Plakate, Tafeln) für S3: Anleger-Blechschild, Plakate an den Laternen, Werkstatt- und Trainingszentrum-Schilder, schwarzer Wagen und Lieferwagen beim Kauf des Werks, Bus an der Raststätte, Tafeln am Signal und Wegweiser, Schilder an Türen (Tankstelle, Serverraum, Brückenwärter), Salon-Tafel auf der Fähre; Ambrose „sitzt auf einem Ölkanister“ (Garage).
 
+## Pavillon Riverton beim Clubkampf (Fund des Autors mit Foto, 8.12.2026)
+
+- Pops, Mr. Harlan und Mrs. Albescu stehen am unteren Geländer (14/15/16,20), solange der Clubkampf aussteht (orte.json riverton.popsPavillon, harlanPavillon, albescuPavillon, `wenn` „reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen“), mit einem kurzen Zuschauer-Knoten. Text: „Pops, Mr. Harlan und Mrs. Albescu stehen am Geländer, die Mäntel nass, und sehen zu.“ Mr. Quinn (keine Figur) und „mit Schirm“ (kein Schirmbild) sind gestrichen.
+- Warum anwesenheit.py schwieg: Es meldet Namen am Zeilenanfang („genannt“) oder mit einem Handlungsverb („handelt“); eine Aufzählung am Satzende („Pops, Mr. Harlan …, zwischen zwei Zügen“) fällt durch beide Muster.
+
 ## Offen (mit Grund)
 
 - Beleuchtete Fenster nachts: bräuchte je Gebäudebild die Lage der Fenster (Bildarbeit), nicht in diesem Auftrag.

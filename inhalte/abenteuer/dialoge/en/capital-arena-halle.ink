@@ -764,7 +764,7 @@ At the fan shop there are championship scarves and pins. #sprecher:erzaehler
     -> END
 }
 ~ angesehenBanner = true
-A long banner hangs above the stage: “STATE CHAMPIONSHIP”. At one corner the seam has come loose and flutters. #sprecher:erzaehler
+A long banner hangs above the stage: “STATE CHAMPIONSHIP”. At one corner the seam has come loose and flutters. #sprecher:erzaehler #schwenk:ca7Buehne
 -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).

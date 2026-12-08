@@ -764,7 +764,7 @@ Am Fanshop gibt es Schals und Anstecker der Meisterschaft. #sprecher:erzaehler
     -> END
 }
 ~ angesehenBanner = true
-Über der Bühne hängt ein langes Banner: „STATE CHAMPIONSHIP“, die Landesmeisterschaft. An einer Ecke hat sich die Naht gelöst und flattert. #sprecher:erzaehler
+Über der Bühne hängt ein langes Banner: „STATE CHAMPIONSHIP“, die Landesmeisterschaft. An einer Ecke hat sich die Naht gelöst und flattert. #sprecher:erzaehler #schwenk:ca7Buehne
 -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).

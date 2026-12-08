@@ -180,10 +180,11 @@ Ohne dein Team fange ich nicht an. Der Bus aus Maple Falls hält draußen an der
 === lesesaal_morgen ===
 ~ lesesaalMorgen = true
 // Spieltest 8.12.2026 abends: Im Lesesaal liegen zwei Schlafsäcke (Fassung lesesaal), keine Matten;
-// Juno hat kein Liegebild, also erzählt der Text sie nicht schlafend.
+// Szenenbild lesesaalNacht (S3, 8.12.2026): Juno schläft im grünen Schlafsack, der graue ist leer.
 Vor dem Schachtisch liegen zwei Schlafsäcke, ein grüner und ein grauer. Juno gähnt, bevor du die Schuhe aus hast. #sprecher:erzaehler #musik:aus
+Durch die hohen Fenster fällt Mondlicht. Juno schläft schon im grünen Schlafsack, eine Hand auf dem Kissen. #sprecher:erzaehler #szenenbild:lesesaalNacht
 Über euch tickt die Uhr im Türmchen. Dann hörst du nichts mehr. #sprecher:erzaehler #pause:2
-Am Morgen fällt Licht durch die hohen Fenster. Draußen hupt ein Bus. #sprecher:erzaehler #uhr:morgen #licht:tag #klang:bus_hupe #musik:karte
+Am Morgen fällt Licht durch die hohen Fenster. Draußen hupt ein Bus. #sprecher:erzaehler #szenenbild:aus #uhr:morgen #licht:tag #klang:bus_hupe #musik:karte
 Das Team! #sprecher:juno #stimmung:froh
 -> END
 
@@ -305,11 +306,12 @@ Du guckst schon den ganzen Tag so, als müsstest du mit jemandem reden. #spreche
 
 === dex_erstes_treffen ===
 ~ dexGetroffen = true
-// Spieltest 8.12.2026 abends (Bündel F, 079): kein Roboter und keine Kabel im Bild; Dex erzählt davon.
+// S3 (8.12.2026): Der Roboter steht jetzt im Bild neben Dex (Klappe offen, ein Auge fehlt).
 Ein Junge mit einer Schutzbrille auf der Stirn, vor sich ein Brett. #sprecher:erzaehler
+Neben ihm steht ein Roboter aus Blech. Die Klappe am Bauch ist offen, bunte Drähte hängen heraus, ein Auge fehlt, und der rechte Arm ist nur ein Bündel Drähte. #sprecher:erzaehler
 Dex. Halt mal. #sprecher:dex #stimmung:neutral
 Er drückt dir eine Zange in die Hand. #sprecher:erzaehler
-Mein Roboter zu Hause. Fast fertig. Es ist immer fast fertig. #sprecher:dex #stimmung:nachdenklich
+Mein Roboter. Fast fertig. Es ist immer fast fertig. #sprecher:dex #stimmung:nachdenklich
 Schach ist wie ein Schaltplan. Wenn der Turm hier steht, ist das wie ein Kurzschluss – alles ist tot. #sprecher:dex #stimmung:nachdenklich
 -> dex_reihe
 

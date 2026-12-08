@@ -3933,7 +3933,7 @@
           "bis": 8,
           "karte": "cedarCreek.aussen",
           "feld": [53, 14],
-          "tut": "steht"
+          "tut": "sitzt"
         },
         {
           "art": "arbeit",
@@ -3941,7 +3941,7 @@
           "bis": 16,
           "karte": "cedarCreek.aussen",
           "feld": [53, 14],
-          "tut": "steht"
+          "tut": "sitzt"
         },
         {
           "art": "freizeit",
@@ -3949,7 +3949,7 @@
           "bis": 21,
           "karte": "cedarCreek.aussen",
           "feld": [53, 14],
-          "tut": "steht"
+          "tut": "sitzt"
         },
         {
           "art": "nacht",

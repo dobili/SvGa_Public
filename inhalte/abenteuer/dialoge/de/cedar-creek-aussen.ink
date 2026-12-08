@@ -528,7 +528,7 @@ Der Bus nach Maple Falls. Der Motor tuckert im Leerlauf. #sprecher:erzaehler #kl
 {not nachtImLesesaal and not endeAkt1Gesehen: Du fährst noch nicht mit. Ihr seid die Vorhut. #sprecher:erzaehler}
 - (wahl)
 + {nachtImLesesaal or endeAkt1Gesehen} [Nach Maple Falls fahren]
-    Der Bus rollt die Landstraße entlang. Draußen ziehen die Zedern vorbei. #sprecher:erzaehler #szenenbild:busfahrt
+    Der Bus rollt die Landstraße entlang. Hinter dir werden die Zedern kleiner. #sprecher:erzaehler #szenenbild:busfahrtZedern
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [Mit dem Busfahrer reden]
@@ -722,7 +722,7 @@ Dann ziehst du ja nie! #sprecher:ivy #stimmung:lacht
 
 === zwillinge_b ===
 Die Zwillinge stehen wieder auf dem Gehweg. Ivy hat jetzt einen Zettel mit Strichen dabei. #sprecher:erzaehler
-Miss Ashby zählt mit. Sie ist die Schiedsrichterin – sie guckt immer. #sprecher:ivy #stimmung:laechelt
+Miss Ashby aus der Bibliothek führt die Liste. Sie ist die Schiedsrichterin, die Liste hängt am Tresen. #sprecher:ivy #stimmung:laechelt
 Dreizehn zu zwölf. Für mich. #sprecher:jonah #stimmung:laechelt
 Für mich! #sprecher:ivy #stimmung:bitter
 -> END

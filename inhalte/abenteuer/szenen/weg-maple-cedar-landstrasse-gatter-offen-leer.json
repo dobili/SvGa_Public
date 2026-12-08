@@ -55,6 +55,7 @@
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
   ],
   "objekte": [
+    { "moebel": "rq12BlechdoseBlatt", "feld": [99, 13], "versatz": [4, 10], "wenn": "nicht gefundenFormular1857" },
     { "moebel": "fz11TraktorRechts", "feld": [37, 12], "bauteil_ok": true },
     { "moebel": "pdEimer", "feld": [50, 16], "versatz": [-2, 2] },
     { "moebel": "pdEimer", "feld": [50, 17], "versatz": [3, -4] },

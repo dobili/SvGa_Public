@@ -26,6 +26,7 @@ import { LEERER_STAU, mitMeldung, nachDialog, ohneGezeigte } from "./meldungssta
 import { szeneVon } from "./oberweltspiel";
 import { lichtAus, type Licht, type Toenung } from "./toenung";
 import { ankunftsort } from "./ankunft";
+import { kartenfassung } from "./kartenfassung";
 import { standFuerNeuaufbau } from "./neuaufbau";
 import type { Sperrangabe, Tiledkarte } from "./begehbar";
 import { objektposition, type Weltdaten } from "./weltdaten";
@@ -155,8 +156,13 @@ function wechsle(k: Oberweltkern, karte: string, ausloeser: string): void {
         ? { karte, x: an.x, y: an.y, richtung: an.richtung }
         : { karte, x: start?.x ?? 0, y: start?.y ?? 0, richtung };
       // Dieselbe Karte (Steg über die Schleuse): nur versetzen, die Szene bleibt geladen.
-      if (karte === aktuell.position.karte) szene?.versetze(position.x, position.y);
+      const gleich = karte === aktuell.position.karte;
+      if (gleich) szene?.versetze(position.x, position.y);
       k.schreibe({ ...aktuell, position });
+      // Hat das Gespräch die Fassung umgeschaltet (Montag im Pavillon: `reise` auf dieselbe Karte,
+      // Schlussrunde 8.12.2026), baut sie sich neu auf; dann läuft auch ihr Eingangsdialog.
+      if (gleich && kartenfassung(ziel.karte, aktuell.dialogvariablen).zustand !== welt.zustand)
+        k.stelleNeuAuf();
     })
     .catch(() => k.setzeMeldung(tSpiel("oberwelt.karteFehlt", { karte })));
 }

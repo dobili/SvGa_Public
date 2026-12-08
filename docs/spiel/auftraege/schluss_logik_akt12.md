@@ -53,6 +53,47 @@ Gegenprobe: eigener Spieler-Durchlauf Akt 2 (Hauptquest, Stand 0.3.159 mit den �
 | Ray legt die Hand auf den Stein, kein Tisch in Reichweite (008) | Ray steht zwei Felder vom Tisch | Ray geht an den Steintisch (`#gehe:ray>18,9`) |
 | Slick hat „den Tisch mit der Mulde“ freigeräumt, die Mulde ist an Rays Tisch (009) | Text | „den Steintisch neben sich“ |
 
+Gegenprobe Akt 1: eigener Spieler-Durchlauf (Hauptquest, frischer Start bis Akt 2), 45
+Szenenkarten, von einem Helfer gelesen (41 Funde). Viele Uhrfunde dort sind ein Lesefehler: Der Kopf
+der Szenenkarte nennt die Stunde am Anfang der Szene, die Zeilen selbst tragen die richtige Zeit
+(etwa „Das Wasser ist rot von der Sonne“ um 19 Uhr, Licht Abend); uhrfolge-lauf meldet 0 Funde.
+Daraus behoben:
+
+| Fund (Szene im Durchlauf) | Ursache | Behebung |
+| --- | --- | --- |
+| Questschritt „Mit Juno zu Fuß nach Cedar Creek gehen“ erledigt sich an der Bushaltestelle im Park; danach ist bis Cedar Creek keine Quest offen (016 bis 027) | Ereignis des Schritts war die Haltestelle | Der Schritt erledigt sich bei der Ankunft in Cedar Creek |
+| Juno spricht im Oktober in Cedar Creek, ist aber nicht da (043) | Am Ende von Akt 1 endet die Begleitung; Cedar Creek hatte keine Regel für Juno | Juno begleitet in Cedar Creek nach Akt 1 wie auf dem Zedernwaldweg |
+| „Juno geht neben dir her … Zwei Stunden“ bei jedem Gang über die Landstraße, auch zurück (022, 024, 027); „Juno wartet an der Landstraße“, obwohl sie schon mitgeht (016) | Übergangsdialog ohne Gedächtnis | Einmal (Variable `landstrasseMitJuno`); an der Haltestelle „Juno ist schon bei dir“ |
+| Held antwortet Ambrose laut, Juno und der Coach stehen daneben (013, 030) | Antworten als gesprochene Sätze | Im Archiv und im Clubraum als Gedanken (`#gedanke`) |
+| Karte zeigt die alte Fassung, bis man den Raum verlässt (Archiv geordnet, Kauf des Werks mit Schnee, Musikhaus, Schuppen, Neonschild) | Fassung und Jahreszeit wurden nur beim Laden gewählt | Nach einem Gespräch, das Fassung oder Jahreszeit der aktuellen Karte umschaltet, stellt sie sich neu auf (`fassungswechsel.ts`, Test) |
+| Haltungen im Text, die das Bild nicht zeigt: Mama im Auto und auf dem Boden, Okafor auf der Leiter und mit den Händen im Schoß, Dex sitzt, Sam am Fenster, Team „sitzt“ mit Coach und Pfeife, „Als der Raum leer ist“, Tische „anders“ beim Clubkampf | Text gegen Karte | Texte nach dem Bild (DE und EN; im Englischen hatte der Coach „his whistle“) |
+
+Gegenprobe Nachspiel: Spieler-Durchlauf ab dem Epilog (Stand der Gesamtsimulation), Poststapel,
+Abenteuer 1 „Was hängt?“, Wanderung über Cedar Creek nach Riverton; 97 Szenenkarten von einem
+Helfer gelesen (26 Funde). Ambrose schweigt im ganzen Nachspiel, niemand tut so, als stünde das
+Finale bevor, Juno und Mama stehen an ihren Plätzen. Daraus behoben:
+
+| Fund | Ursache | Behebung |
+| --- | --- | --- |
+| „Am Samstag“ bei Lily, die Uhr bleibt auf 8 Uhr | ohne `#uhr` | Der Samstag stellt die Uhr einmal auf den nächsten Tag (`samstagLilyGesehen`, nach „Gleich“ kein zweiter Sprung) |
+| „Sie drückt dir ein Stück Kreide in die Hand“ unter Lilys Namen | Erzählzeile als Lilys Zeile | geteilt: Erzählung, dann Lily |
+| „Abendlicht“, „Abendsonne“ in Cedar Creek um 9 Uhr | feste Tageszeit im Text | Bus nach `tageszeit`; Steg ohne Tageszeit |
+| „Die Treppe ist leer“, die Zwillinge stehen daneben | Text gegen Karte | Sie flüstern und winken dich weiter |
+| Zitate am Bahndamm ohne Sprecher, niemand im Bild | Stimme aus dem Off | Zettel in Rosalinds Schrift am Signal |
+| Kapitän Ruben „winkt vom Deck“, nicht zu sehen | Figur fehlt auf der Karte | Er ruft aus der Kajüte |
+| Carla „vor ihr zwei Kinder“, der Stuhl ist leer | Text gegen Karte | Sie baut eine Stellung für die Kinder auf, die gleich kommen |
+
+Kein Spielfehler: Neun Nebengegner begannen mit einem Nachsatz auf „Nicht jetzt“. Der Stand der
+Gesamtsimulation hatte bei ihnen `spieltBot… = true` und Ausgang „abgebrochen“ (die Simulation bricht
+Partien ab, ohne den Dialog wieder zu öffnen). Im Spiel öffnet die App den Dialog nach jedem
+Ergebnis, auch nach Neuladen (`rueckmeldungOffen`); dort ist der Satz die richtige Reaktion.
+
+Nachtrag: Im Akt-2-Durchlauf lief nach „Am Montag …“ der Eingangsdialog nicht, weil eine `reise`
+auf dieselbe Karte den Helden nur versetzt. Jetzt baut sich die Karte dabei neu auf, wenn das
+Gespräch ihre Fassung umgeschaltet hat (kern.ts); im Browser geprüft: Pavillon in der Fassung
+„montag“ mit Slick in der Mitte, Eingangsdialog läuft. Mama: Antwort „Das hat mir Oma Ruth gegeben.“
+statt „Ich hab das gefunden.“ (Oma Ruth hatte das Foto mitgegeben).
+
 ## Offen, mit Grund
 
 | Fund | Grund |
@@ -61,6 +102,7 @@ Gegenprobe: eigener Spieler-Durchlauf Akt 2 (Hauptquest, Stand 0.3.159 mit den �
 | Juno einmal auf dem Feld des Helden nach dem Morgen der Feier (029) | Nicht nachgestellt; der Fehler beim Wegtreten (oben) war eine Ursache, eine zweite ist nicht belegt |
 | Weißer Rand rechts und unten im ersten Bild der Kantine (Bündel I) | Nur im ersten Foto nach dem Kartenwechsel (1 von 97), danach nie; flüchtig beim Aufbau, keine Ursache im Kamerarand gefunden |
 | Ambrose-Porträt wechselt im Gespräch (Bündel H) | Porträts je Stimmung; gehört zu den Bildern |
+| Caleb in „Was hängt?“ spricht und spielt nur in Erzählzeilen | So entschieden (keine Figur auf der Karte, Porträt nur in der Partie); Bildwunsch: Figur Caleb |
 | Ambrose „im Bett“ (r155c) | Stelle nicht gefunden; Akt nicht genannt |
 | Plattformtür, Glasbrücke, Diner-Anreise, Bläserin (r155c) | Akt 3 und 4, nicht in diesem Auftrag |
 
@@ -71,3 +113,12 @@ Gegenprobe: eigener Spieler-Durchlauf Akt 2 (Hauptquest, Stand 0.3.159 mit den �
 - Werkstatt Albescu mit heruntergelassenem Rollladen und Schrift (145; Bild zeigt einen Kiosk).
 - Kameras am Podium im Park von Riverton (137).
 - Ironwood „grau“, Reihenhäuser mit Eisengeländern (116, 119).
+- Aus den Durchläufen Akt 1 (8.12.2026): Holzkiste „Whitlock – nicht wegwerfen“; halb aufgebauter
+  Tisch mit Pizzakarton; Brett auf einem Tisch zwischen Held und Gegnerin bei den Partien im
+  Clubraum; Roboter, Kabel und Zange bei Dex; Decke und Thermoskanne am Steg; Matten und
+  Schlafsäcke im Lesesaal mit Schlafbild für Juno und den Helden; Sitzbild des Helden am Steg;
+  Wendeltreppe im Archiv.
+- Aus dem Durchlauf Akt 2: Sonntagspublikum mit Schirmen am Geländer des Pavillons; Kinder an den
+  Kreidebrettern in Ironwood (Juno zählt elf); Lücke im Pokalregal mit Schild „2001“; Poster,
+  gehäkelte Decke und Foto im Zimmer bei Oma Ruth; neues Schild am Werkstor, schwarzer Wagen,
+  Lieferwagen, Karton mit Pokalen beim Kauf.

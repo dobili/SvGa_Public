@@ -31,6 +31,7 @@ VAR aufbruchGesehen = false
 VAR ankunftCedarCreekGesehen = false
 // Wer mit {held} geht (regeln/gefolge.ts): Juno ab dem Ortsschild bis nach Cedar Creek.
 VAR begleiter = ""
+VAR landstrasseMitJuno = false
 VAR patelGetroffen = false
 VAR hatLimo = false
 VAR limoGefragt = false
@@ -282,7 +283,7 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
     -> END
 - not ankunftCedarCreekGesehen:
     Am Fahrplan ein Zettel: „Mr. Kettering fährt nach Cedar Creek nur samstags.“ #sprecher:erzaehler
-    Juno wartet an der Landstraße. Zu Fuß, am Fluss entlang. #sprecher:erzaehler
+    {begleiter == "juno":Juno ist schon bei dir. Zu Fuß, am Fluss entlang.|Juno wartet an der Landstraße. Zu Fuß, am Fluss entlang.} #sprecher:erzaehler
     -> END
 - else:
     Der Bus nach Cedar Creek steht an der Haltestelle, der Motor läuft. Der Fahrer nickt dir zu. #sprecher:erzaehler #klang:bus #schwenk:bushaltestelle
@@ -331,11 +332,15 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
 // Creek. Vorher wartete sie nur im Text, und am Obststand legte sie einen Dollar in die Dose,
 // ohne da zu sein.
 - begleiter == "juno":
-    Juno geht neben dir her, den Rucksack auf dem Rücken. Zwei Stunden, am Fluss entlang. #sprecher:erzaehler
+    // Spieltest Akt 1 (Schlussrunde 8.12.2026): Der Satz kam bei jedem Gang über die Landstraße,
+    // auch beim Zurückkommen; jetzt einmal.
+    {not landstrasseMitJuno: Juno geht neben dir her, den Rucksack auf dem Rücken. Zwei Stunden, am Fluss entlang. #sprecher:erzaehler}
+    ~ landstrasseMitJuno = true
 - else:
     Juno wartet am Ortsschild. Zwei Stunden, am Fluss entlang. #sprecher:erzaehler
     Da bist du ja! Ich hab Kekse dabei. #sprecher:juno #stimmung:froh
     ~ begleiter = "juno"
+    ~ landstrasseMitJuno = true
 }
 -> END
 

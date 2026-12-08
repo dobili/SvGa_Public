@@ -54,11 +54,6 @@ GEPRUEFT = {
     ("cedar-creek-aussen.ink", "{nachtImLesesaal: Am Morgen liegt Nebel"): (
         "bedingter Satz im Steg-Alltag (bei jedem Besuch); setzte sonst immer den Morgen"
     ),
-    ("cedar-creek-aussen.ink", "Der Steg liegt still in der Abendsonne."): (
-        "Steg-Alltag nach der Nadel; Cedar Creek außen steht nach Akt 1 immer im Abendlicht "
-        "(orte.json, licht_zustaende endeAkt1Gesehen: abend), davor führt der Steg zu ende_akt1 "
-        "mit #uhr:abend"
-    ),
     ("maple-falls-wohnzimmer.ink", "Draußen ist es dunkel geworden."): (
         "diner_abend folgt direkt auf diner_einladung, deren Weg ins Diner („Am Abend …“) die Uhr "
         "mit #uhr:abend stellt"

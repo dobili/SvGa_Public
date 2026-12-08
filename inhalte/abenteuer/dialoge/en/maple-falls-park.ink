@@ -30,6 +30,7 @@ VAR aufbruchGesehen = false
 VAR ankunftCedarCreekGesehen = false
 // Wer mit {held} geht (regeln/gefolge.ts): Juno ab dem Ortsschild bis nach Cedar Creek.
 VAR begleiter = ""
+VAR landstrasseMitJuno = false
 VAR patelGetroffen = false
 VAR hatLimo = false
 VAR limoGefragt = false
@@ -279,7 +280,7 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
     -> END
 - not ankunftCedarCreekGesehen:
     A note on the timetable: “Mr. Kettering only drives to Cedar Creek on Saturdays.” #sprecher:erzaehler
-    Juno is waiting on the country road. On foot, along the river. #sprecher:erzaehler
+    {begleiter == "juno":Juno is already with you. On foot, along the river.|Juno is waiting on the country road. On foot, along the river.} #sprecher:erzaehler
     -> END
 - else:
     The bus to Cedar Creek is at the stop, engine running. The driver nods to you. #sprecher:erzaehler #klang:bus #schwenk:bushaltestelle
@@ -328,11 +329,15 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
 // Creek. Vorher wartete sie nur im Text, und am Obststand legte sie einen Dollar in die Dose,
 // ohne da zu sein.
 - begleiter == "juno":
-    Juno walks beside you, backpack on her back. Two hours, along the river. #sprecher:erzaehler
+    // Spieltest Akt 1 (Schlussrunde 8.12.2026): Der Satz kam bei jedem Gang über die Landstraße,
+    // auch beim Zurückkommen; jetzt einmal.
+    {not landstrasseMitJuno: Juno walks beside you, backpack on her back. Two hours, along the river. #sprecher:erzaehler}
+    ~ landstrasseMitJuno = true
 - else:
     Juno is waiting at the town sign. Two hours, along the river. #sprecher:erzaehler
     There you are! I brought cookies. #sprecher:juno #stimmung:froh
     ~ begleiter = "juno"
+    ~ landstrasseMitJuno = true
 }
 -> END
 

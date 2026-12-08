@@ -85,7 +85,7 @@ In der Kombüse rührt ein Mann mit Kochmütze in einem Topf. Auf der Arbeitspla
 Ruiz, Schiffskoch. Zwei Tage bis Port Delacroix, und keiner an Bord spielt mit mir. #sprecher:schiffskoch #stimmung:laechelt
 // Lektorat 20.11.2026: Nach der Ankunft bleibt Mama im Notzelt; auf späteren Fahrten ist sie nicht an Bord.
 // Spieltest Akt 3 (Fund 158): Mama setzt sich dazu und bleibt sichtbar, statt zum Kaffee zu gehen.
-{not ankunftPortDelacroixGesehen: Mama setzt sich dazu. #sprecher:erzaehler}
+{not ankunftPortDelacroixGesehen: Mama lehnt sich neben dich an die Arbeitsplatte. #sprecher:erzaehler}
 {not ankunftPortDelacroixGesehen: Spiel ruhig. Ich schau zu. #sprecher:mutter #stimmung:laechelt}
 -> ruiz_angebot
 
@@ -168,7 +168,7 @@ Zwischen zwei Rettungsringen klemmt eine Flasche mit einem gerollten Zettel dari
     -> END
 }
 ~ muschelGefunden = true
-Im Sand am Deich liegt eine Muschel mit einem kleinen, runden Loch, wie für eine Kette gemacht. #sprecher:erzaehler
+Am Fuß des Deichs liegt eine Muschel mit einem kleinen, runden Loch, wie für eine Kette gemacht. #sprecher:erzaehler
 ~ gibFund("muschelMitLoch")
 {not tiefpunktGesehen: Meine Schwester sammelte solche. Sie fädelte sie auf und trug sie sonntags. #sprecher:ambrose #stimmung:fern}
 -> END

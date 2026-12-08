@@ -173,7 +173,7 @@ Gut gespielt bis zum Mittelspiel. Danach kannte ich die Stellung aus der Theorie
     Die Nadel gehört dir. #sprecher:lin #stimmung:laechelt
     -> lin_tisch_aus
 }
-Dr. Lin sitzt lange still. Dann nimmt sie die Nadel aus der Kitteltasche: klares Glas in einem {nadelSiliconBay >= 3:goldenen|{nadelSiliconBay == 2:silbernen|bronzenen}} Rand, darin ein einzelner Bauer. #sprecher:erzaehler #klang:fanfare.gedaempft
+Dr. Lin sitzt lange still. Dann nimmt sie die Nadel aus der Kitteltasche: klares Glas in einem {nadelSiliconBay >= 3:goldenen|{nadelSiliconBay == 2:silbernen|bronzenen}} Rand, darin ein einzelner Bauer. Sie steckt sie dir an. #sprecher:erzaehler #klang:fanfare.gedaempft
 Ich habe Sie nichts gelehrt. Sie mich. #sprecher:lin #stimmung:laechelt
 Sie sagt „Sie“. Zu dir. #sprecher:erzaehler
 Einmal. #sprecher:erzaehler
@@ -306,7 +306,7 @@ Die Rohdaten liegen unten im Serverraum. Da schließt keiner ab, hier wird ja al
 
 === nova_erstes_treffen ===
 ~ novaGetroffen = true
-{angesprochen:Vom Ringlicht her kommt Nova Sinclair auf dich zu. Hinter ihr eine Kamera auf dem Stativ, das rote Licht ist aus.|Am Tisch neben dem Ringlicht sitzt Nova Sinclair, mit dem Rücken zu dir. Neben ihr eine Kamera auf dem Stativ, das rote Licht ist aus.} #sprecher:erzaehler
+{angesprochen:Vom Ringlicht her kommt Nova Sinclair auf dich zu. Hinter ihr eine Kamera auf dem Stativ, das rote Licht ist aus.|Ein paar Schritte vom Ringlicht entfernt sitzt Nova Sinclair, mit dem Rücken zu dir. An der Wand das Ringlicht und eine Kamera auf dem Stativ, das rote Licht ist aus.} #sprecher:erzaehler
 {angesprochen:Sie bleibt vor dir stehen und lächelt.|Als sie merkt, dass du sie ansiehst, lächelt sie.} Das Lächeln vom Podium in Riverton. #sprecher:erzaehler
 Es geht an und wieder aus. #sprecher:erzaehler #pause
 -> END

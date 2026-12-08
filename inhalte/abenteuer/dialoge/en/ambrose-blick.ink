@@ -534,12 +534,12 @@ I live in a board. I should be the last to marvel at its lodgings. #sprecher:amb
 
 === blick_siliconBay_altstadt_laeden ===
 {ambroseFehlt(): -> END}
-Ah. A baker, a post office, a music shop. Here the town has kept its old face. #sprecher:ambrose #stimmung:froh
+Ah. A baker, a post office, a record shop. Here the town has kept its old face. #sprecher:ambrose #stimmung:froh
 For the first time since the glass bridge, I know where I am. #sprecher:ambrose #stimmung:laechelt
 * [It's cozier here. #gedanke]
     Cozy means: someone made mistakes and left them standing. Crooked doors, winding alleys. #sprecher:ambrose #stimmung:laechelt
-* [Shall we look at the music shop? #gedanke]
-    Gladly. I look at pianos the way other people look at horses. #sprecher:ambrose #stimmung:froh
+* [Shall we look in at the record shop again? #gedanke]
+    Gladly. Music on black discs you can hold in your hand. I like that better than boxes that hum. #sprecher:ambrose #stimmung:froh
 * [Even here a robot is cleaning. #gedanke]
     It sweeps very thoroughly and greets nobody. Our street sweeper could do both. #sprecher:ambrose #stimmung:lacht
 - -> END

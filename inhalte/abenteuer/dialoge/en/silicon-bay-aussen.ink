@@ -68,6 +68,7 @@ VAR versoehnungGesehen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = ""
 === ankunft_zu_fuss ===
 {ankunftSiliconBayGesehen:
     The glass bridge ends at the Silicon Bay campus. No tree, no bird, only glass. #sprecher:erzaehler #schwenk:sb5AkademieBau
@@ -368,7 +369,7 @@ On the billboard ZERO glows in white letters on blue: “No more mistakes.” #s
 -> END
 
 === netze ===
-Nets hang drying on the front of the old fish hall, stiff with salt. Above the gate, faded: “Fresh Fish Daily”. #sprecher:erzaehler
+Nets hang drying on the front of the old fish hall, stiff with salt. Above the gate, faded: “Fresh Fish Daily”. #sprecher:erzaehler #schwenk:sb12Fischhalle
 // Lektorat 20.11.2026: „Zum ersten Mal“ nur beim ersten Besuch.
 {not angesehenNetze and not abschiedGesehen and not ambroseSchweigt():
     Something smells here. Salt, fish. #sprecher:ambrose #stimmung:laechelt
@@ -384,11 +385,11 @@ Nets hang drying on the front of the old fish hall, stiff with salt. Above the g
 
 === eisenwaren ===
 {batterieErhalten:
-    In the hardware store window lie screws, flashlights and a sign: “We still do our own repairs.” #sprecher:erzaehler
+    Walt keeps sorting screws into jars. Next to the till stands a sign: “We still do our own repairs.” #sprecher:erzaehler
     -> END
 }
-The hardware store's door stands open; it smells of oil and wood. Inside, an old man sorting screws into jars calls out to you: #sprecher:erzaehler
-“What do you need? I've still got things here you can fix with your hands.” #sprecher:erzaehler
+The shop smells of oil and wood. Behind the counter an old man is sorting screws into jars. He looks up. #sprecher:erzaehler
+“Walt, hardware. What do you need? I've still got things here you can fix with your hands.” #sprecher:erzaehler
 + {leuchtfeuerAuftrag} [“A battery for the beacon on Pelican Island.”]
     -> eisenwaren_batterie
 + [“I'm just looking.”]
@@ -417,5 +418,5 @@ He pulls a heavy boat battery out from under the counter. #sprecher:erzaehler
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === dash_unterwegs ===
 Dash sits on a bench further down the street, the delivery bike leaning against it, counting his tips. #sprecher:erzaehler
-Shift's over. Rosie's burritos taste good after work too. #sprecher:dash #stimmung:lacht
+{tageszeit == "morgen":My shift starts soon. One of Rosie's burritos first.|Shift's over. Rosie's burritos taste good after work too.} #sprecher:dash #stimmung:lacht
 -> END

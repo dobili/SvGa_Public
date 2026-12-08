@@ -71,6 +71,20 @@ lageangabe, ortstreue, auftritt, ansage) meldeten am Stand 0.3.159 je 0 offen.
 - Gegenprobe (Spieler-Durchlauf „nur Hauptquest“ ab `aktstand --akt 4`, Stand 41cdc18e): Desert Springs bis Abspann in 26 Minuten ohne Hänger; Juno und Mama bleiben an der Talstation, „Mama ist mit dir hier oben“ in der Hütte, „Was jetzt?“ führt über Ghost Town und Seeufer direkt zu Abe am Turm.
 - Nicht hier: B (Ward, S4), Bildanteile aus E (S3), Überlandbus und Dots Auto (Bild).
 
+## Akt-3-Bündel I und J, Bildhelfer Runde 5 (8.12.2026 abends)
+
+- Hartmann sagt auch nach dem dritten Sieg „du“ (herausforderer-6.ink).
+- Dr. Lin steckt dir die Nadel nach dem Sieg an (silicon-bay-akademie.ink, `lin_nach_sieg`).
+- Ambroses Blick in der Altstadt nennt den Plattenladen statt eines Musikladens mit Klavieren.
+- Dash am Morgen: „Gleich fängt die Schicht an“ statt „Schicht vorbei“ (`tageszeit`).
+- Partien schieben die Uhr seit 0.3.160 (spieluhrNachPartie); der Lauf lief auf 0.3.159.
+- „nur du hörst ihn“ erscheint, wenn andere in Hörweite sind (begleiter.ts `gefluestert`); allein mit Ambrose fehlt der Zusatz mit Absicht.
+- Eisenwarenladen: Der Dialog spielt im Laden (Karte siliconBay.eisenwaren mit dem alten Mann hinter der Theke), der Text erzählt jetzt von drinnen, der Mann stellt sich als Walt vor.
+- Fischhalle: `#schwenk:sb12Fischhalle`. Nova sitzt „ein paar Schritte vom Ringlicht entfernt“. Victoria in der Lobby und Rosie in der Klappe waren schon behoben. Mama lehnt in der Kombüse an der Arbeitsplatte, statt sich zu setzen. Deich: „Am Fuß des Deichs liegt eine Muschel“.
+- Fähre: Der Delfin schwimmt näher am Auslöser (24,47 bis 24,58 statt 25,45 bis 25,70), damit er beim Ansehen im Bild ist.
+- Weltschachtag-Aufsteller doppelt: Folge des Hängers am Leuchtturm im Lauf auf 0.3.159 (der Held lief immer wieder über den Auslöser), kein Textfehler.
+- Offen: Mama „wartet schon an Bord“ ohne Ankündigung, Pelikaninsel und „Vogel“ ohne Einführung, Kapitän Falls Horn (klein, nicht mehr geschafft).
+
 ## Offen (mit Grund)
 
 - Beleuchtete Fenster nachts: bräuchte je Gebäudebild die Lage der Fenster (Bildarbeit), nicht in diesem Auftrag.

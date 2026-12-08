@@ -173,7 +173,7 @@ Well played up to the middlegame. After that I knew the position from theory, an
     The pin is yours. #sprecher:lin #stimmung:laechelt
     -> lin_tisch_aus
 }
-Dr. Lin sits still for a long time. Then she takes the pin from her coat pocket: clear glass in a {nadelSiliconBay >= 3:gold|{nadelSiliconBay == 2:silver|bronze}} rim, a single pawn inside. #sprecher:erzaehler #klang:fanfare.gedaempft
+Dr. Lin sits still for a long time. Then she takes the pin from her coat pocket: clear glass in a {nadelSiliconBay >= 3:gold|{nadelSiliconBay == 2:silver|bronze}} rim, a single pawn inside. She pins it on you. #sprecher:erzaehler #klang:fanfare.gedaempft
 I didn't teach you anything. You taught me. #sprecher:lin #stimmung:laechelt
 She says it the way she'd say it to a grown-up. To you. #sprecher:erzaehler
 Just this once. #sprecher:erzaehler
@@ -306,7 +306,7 @@ The raw data is downstairs in the server room. Nobody locks it, everything here 
 
 === nova_erstes_treffen ===
 ~ novaGetroffen = true
-{angesprochen:Nova Sinclair comes toward you from the ring light. Behind her, a camera on a tripod, its red light off.|At the table beside the ring light sits Nova Sinclair, her back to you. Next to her, a camera on a tripod, its red light off.} #sprecher:erzaehler
+{angesprochen:Nova Sinclair comes toward you from the ring light. Behind her, a camera on a tripod, its red light off.|A few steps from the ring light sits Nova Sinclair, her back to you. By the wall, the ring light and a camera on a tripod, its red light off.} #sprecher:erzaehler
 {angesprochen:She stops in front of you and smiles.|When she notices you looking at her, she smiles.} The smile from the podium in Riverton. #sprecher:erzaehler
 It switches on and off again. #sprecher:erzaehler #pause
 -> END

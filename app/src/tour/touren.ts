@@ -15,6 +15,8 @@ import type { Textschluessel } from "../i18n/sprache";
 import type { TrainerKennung } from "../training/trainer";
 import { STARTTOUREN } from "./starttouren";
 import { VARIANTENTOUREN, zusatztour, type Variantentour } from "./variantentouren";
+import { TRAINERTOUREN } from "./trainertouren";
+import { ZUSATZTOUREN, type Zusatztour } from "./zusatztouren";
 
 /** Ein Schritt der Tour. */
 export interface Tourschritt {
@@ -51,6 +53,7 @@ export type TourKennung =
   | `trainer.${TrainerKennung}`
   | "lernsammlung"
   | Variantentour
+  | Zusatztour
   | "nachschlagen"
   | "glossar"
   | "begriff"
@@ -78,22 +81,12 @@ function tour(titel: Textschluessel, schritte: readonly Tourschritt[]): Tour {
   return { titel, schritte };
 }
 
-// Gemeinsame Schritte der Trainer: vorn der Ablauf, hinten die Runde (ohne 30-Minuten-Plan und
-// Fehlerdatenbank). Seit der Startkarte (G1, 31.10.2026) zeigt der erste Schritt auf sie.
-const ANFANG = ziel("trainer-ablauf", "tour.trainer.ablauf");
-const STUFE = ziel("trainer-wahl", "tour.trainer.stufe");
-const WIEDERHOLEN = ziel("trainer-wiederholen", "tour.trainer.wiederholen");
-const RUNDE: readonly Tourschritt[] = [
-  ziel("runde-stand", "tour.trainer.runde", true),
-  mitte("tour.trainer.sammeln"),
-  mitte("tour.trainer.ende"),
-];
-
 // Eine Zeile je Schritt; die Texte stehen in de.json und en.json unter „tour.…“.
 /** Alle Rundgänge der App mit Titel und Schritten, nach Kennung. */
 export const TOUREN: Readonly<Record<TourKennung, Tour>> = {
   ...STARTTOUREN,
   ...VARIANTENTOUREN,
+  ...ZUSATZTOUREN,
   haupt: tour("tour.titel.haupt", [
     mitte("tour.haupt.willkommen"),
     ziel("leiste-buch", "tour.haupt.buch"),
@@ -107,6 +100,8 @@ export const TOUREN: Readonly<Record<TourKennung, Tour>> = {
     mitte("tour.haupt.los"),
   ]),
   buch: tour("tour.titel.buch", [
+    // Lernpfad oben rechts (Prüfung der Tour, 8.12.2026), dann von oben nach unten.
+    ziel("buch-lernpfad", "starttour.buch.weg"),
     ziel("buch-nummer", "tour.buch.nummer"),
     ziel("buch-heute", "buchlook.tourHeute"),
     ziel("buch-kapitel", "tour.buch.kapitel"),
@@ -118,6 +113,9 @@ export const TOUREN: Readonly<Record<TourKennung, Tour>> = {
     ziel("kapitel-uebungen", "tour.kapitel.uebungen"),
     ziel("kapitel-galerie", "tour.kapitel.galerie"),
     ziel("kapitel-abhaken", "tour.kapitel.abhaken"),
+    // Kapiteltest (6.12.2026) und Arbeitsblatt (5.12.2026) unter der Galerie; Kapitel 0 ohne Test.
+    ziel("kapitel-test", "tour.kapitel.test"),
+    ziel("kapitel-druck", "tour.kapitel.druck"),
   ]),
   abbildung: tour("tour.titel.abbildung", [
     ziel("abbildung-nummer", "tour.abbildung.nummer"),
@@ -127,6 +125,7 @@ export const TOUREN: Readonly<Record<TourKennung, Tour>> = {
     ziel("brett-werkzeuge", "tour.abbildung.werkzeugsymbole"),
     ziel("brett-drehen", "tour.abbildung.drehen"),
     ziel("brett-sammeln", "tour.abbildung.sammeln"),
+    ziel("brett-variante", "tour.abbildung.variante"),
     ziel("werkzeugleiste", "tour.abbildung.buendel"),
     ziel("reiterleiste", "tour.abbildung.reiter"),
     ziel("werkzeugkarte", "tour.abbildung.karte", true),
@@ -138,132 +137,20 @@ export const TOUREN: Readonly<Record<TourKennung, Tour>> = {
     ziel("uebung-auftrag", "tour.uebung.auftrag"),
     ziel("uebung-hilfe", "tour.uebung.hilfe", true),
     ziel("uebung-einschaetzen", "tour.uebung.einschaetzen", true),
+    // „Als Variante öffnen“ erscheint erst nach dem Lösen.
+    ziel("gabel-knopf", "tour.uebung.variante"),
     ziel("uebung-weiter", "tour.uebung.weiter", true),
   ]),
   training: tour("tour.titel.training", [
     ziel("training-faellig", "tour.training.faellig"),
+    ziel("training-prinzip", "tour.training.prinzip"),
     ziel("training-sammlung", "tour.training.sammlung"),
     ziel("training-varianten", "tour.training.varianten"),
     ziel("training-fehler", "tour.training.fehler"),
     ziel("training-website", "tour.training.website"),
     ziel("training-kapitel", "tour.training.kapitel"),
   ]),
-  "trainer.koordinaten": tour("trainer.koordinaten.name", [
-    ANFANG,
-    ziel("trainer-wahl", "tour.trainer.koordinaten.wahl"),
-    mitte("tour.trainer.koordinaten.notation"),
-    ...RUNDE,
-  ]),
-  "trainer.roentgen": tour("trainer.roentgen.name", [
-    ANFANG,
-    ziel("trainer-wahl", "tour.trainer.roentgen.wahl"),
-    mitte("tour.trainer.roentgen.schritte"),
-    mitte("tour.trainer.roentgen.pfeile"),
-    ...RUNDE,
-  ]),
-  "trainer.zaehlen": tour("trainer.zaehlen.name", [
-    ANFANG,
-    ziel("trainer-wahl", "tour.trainer.zaehlen.wahl"),
-    mitte("tour.trainer.zaehlen.bilanz"),
-    ...RUNDE,
-  ]),
-  "trainer.repertoire": tour("trainer.repertoire.name", [
-    ANFANG,
-    ziel("trainer-wahl", "tour.trainer.repertoire.wahl"),
-    ziel("repertoire-praxis", "tour.trainer.repertoire.praxis"),
-    mitte("tour.trainer.repertoire.ziehen"),
-    ...RUNDE,
-  ]),
-  "trainer.zielbilanz": tour("trainer.zielbilanz.name", [
-    ANFANG,
-    mitte("tour.trainer.zielbilanz.ausfuellen"),
-    ...RUNDE,
-  ]),
-  "trainer.abweichung": tour("trainer.abweichung.name", [
-    ANFANG,
-    ziel("trainer-wahl", "tour.trainer.abweichung.wahl"),
-    mitte("tour.trainer.abweichung.antworten"),
-    ...RUNDE,
-  ]),
-  "trainer.faktorenbilanz": tour("trainer.faktorenbilanz.name", [
-    ANFANG,
-    mitte("tour.trainer.faktorenbilanz.waage"),
-    ...RUNDE,
-  ]),
-  "trainer.falle": tour("trainer.falle.name", [
-    ANFANG,
-    STUFE,
-    WIEDERHOLEN,
-    mitte("tour.trainer.falle.entscheiden"),
-    ...RUNDE,
-  ]),
-  "trainer.struktur": tour("trainer.struktur.name", [
-    ANFANG,
-    ziel("trainer-wahl", "tour.trainer.struktur.stufen"),
-    WIEDERHOLEN,
-    mitte("tour.trainer.struktur.schritte"),
-    ...RUNDE,
-  ]),
-  "trainer.planbilanz": tour("trainer.planbilanz.name", [
-    ANFANG,
-    ziel("trainer-wahl", "tour.trainer.planbilanz.wahl"),
-    mitte("tour.trainer.planbilanz.ablaufArten"),
-    ...RUNDE,
-  ]),
-  "trainer.taktik": tour("trainer.taktik.name", [
-    ANFANG,
-    ziel("trainer-wahl", "tour.trainer.taktik.wahl"),
-    WIEDERHOLEN,
-    mitte("tour.trainer.taktik.hilfen"),
-    mitte("tour.trainer.taktik.motiv"),
-    ...RUNDE,
-  ]),
-  "trainer.endspiel": tour("trainer.endspiel.name", [
-    ANFANG,
-    ziel("trainer-wahl", "tour.trainer.endspiel.wahl"),
-    WIEDERHOLEN,
-    ziel("endspiel-kurz", "tour.trainer.endspiel.kurz"),
-    mitte("tour.trainer.endspiel.spielen"),
-    ...RUNDE,
-  ]),
-  "trainer.studien": tour("trainer.studien.name", [
-    ANFANG,
-    mitte("tour.trainer.studien.ziehen"),
-    ...RUNDE,
-  ]),
-  "trainer.zugErraten": tour("trainer.zugErraten.name", [
-    ANFANG,
-    ziel("trainer-wahl", "tour.trainer.zugErraten.wahl"),
-    mitte("tour.trainer.zugErraten.raten"),
-    mitte("tour.trainer.zugErraten.werkzeuge"),
-    ...RUNDE,
-  ]),
-  "trainer.dreissigMinuten": tour("trainer.dreissigMinuten.name", [
-    ANFANG,
-    ziel("trainer-wahl", "tour.trainer.dreissigMinuten.plan"),
-    mitte("tour.trainer.dreissigMinuten.einheit"),
-  ]),
-  "trainer.kurzplaene": tour("trainer.kurzplaene.name", [
-    ANFANG,
-    ziel("trainer-wahl", "tour.trainer.kurzplaene.plan"),
-  ]),
-  "trainer.fehlerdatenbank": tour("trainer.fehlerdatenbank.name", [
-    ANFANG,
-    ziel("fehler-auswertung", "tour.trainer.fehlerdatenbank.auswertung"),
-    ziel("fehler-neu", "tour.trainer.fehlerdatenbank.neu"),
-    ziel("fehler-eintraege", "tour.trainer.fehlerdatenbank.eintraege"),
-  ]),
-  "trainer.blindschach": tour("trainer.blindschach.name", [
-    ANFANG,
-    ziel("trainer-wahl", "tour.trainer.blindschach.wahl"),
-    mitte("tour.trainer.blindschach.merken"),
-    ...RUNDE,
-  ]),
-  "trainer.denkroutine": tour("trainer.denkroutine.name", [
-    ANFANG,
-    mitte("tour.trainer.denkroutine.minute"),
-    ...RUNDE,
-  ]),
+  ...TRAINERTOUREN,
   lernsammlung: tour("tour.titel.lernsammlung", [
     ziel("sammlung-einleitung", "tour.lernsammlung.einleitung"),
     ziel("sammlung-abfragen", "tour.lernsammlung.abfragen"),
@@ -308,8 +195,11 @@ export const TOUREN: Readonly<Record<TourKennung, Tour>> = {
     // stehen seit 0.3.42 als ⓘ an seinen Abschnitten (Prüfung der Tour, 31.10.2026).
     ziel("spielen-start", "tour.spielen.start"),
     ziel("spielen-vorschlag", "spielenneu.tour.vorschlag"),
+    ziel("spielen-rivale", "tour.spielen.rivale"),
+    ziel("spielen-turnier", "tour.spielen.turnier"),
     ziel("spielen-spielstaerke", "tour.spielen.spielstaerke"),
     ziel("spielen-kacheln", "spielenneu.tour.kacheln"),
+    ziel("spielen-abenteuer", "tour.spielen.abenteuer"),
     ziel("spielen-zuletzt", "spielenneu.tour.zuletzt"),
     ziel("spielen-gegnerart", "tour.spielen.gegnerart"),
     ziel("spielen-gegner", "tour.spielen.gegner"),
@@ -327,12 +217,15 @@ export const TOUREN: Readonly<Record<TourKennung, Tour>> = {
     ziel("partie-uhr", "tour.partie.uhr"),
     ziel("brett", "tour.partie.brett"),
     ziel("brett-werkzeuge", "tour.partie.brettwerkzeuge"),
+    ziel("partie-merken", "tour.partie.merken"),
+    ziel("brett-variante", "tour.partie.variante"),
     ziel("partie-ruhig", "tour.partie.ruhig"),
     ziel("partie-werkzeuge", "tour.partie.werkzeuge"),
     ziel("partie-status", "tour.partie.status"),
     ziel("rueckblick-karte", "tour.partie.rueckblick"),
     // Auswertung neu (Entwurf F2, 31.10.2026): Ergebnis oben, Zeitleiste, Zahlen, Abschluss.
     ziel("auswertung", "tour.partie.auswertung"),
+    ziel("auswertung-buch", "tour.partie.buch"),
     ziel("auswertung-kurve", "tour.partie.kurve"),
     ziel("auswertung-momente", "auswertungneu.tour.momente"),
     ziel("auswertung-staerke", "tour.partie.staerke"),
@@ -348,7 +241,9 @@ export const TOUREN: Readonly<Record<TourKennung, Tour>> = {
   // Profil (seit 0.2.134): Name, Porträt, Einstellungen, Wertung, Fortschritt, Partien.
   ich: tour("tour.titel.ich", [
     ziel("profil-karte", "tour.ich.profilkarte"),
+    ziel("profil-klappen", "tour.ich.klappen", true),
     ziel("profil-einstellungen", "einstellungenneu.tour.einstieg"),
+    ziel("profil-weitergeben", "tour.ich.weitergeben"),
     ziel("einstellungen-wertung", "tour.ich.wertung"),
     ziel("einstellungen-fortschritt", "tour.ich.fortschritt"),
     // Profil neu und Gamifizierung (Prüfung der Tour, 31.10.2026): die Abschnitte darunter.
@@ -356,6 +251,11 @@ export const TOUREN: Readonly<Record<TourKennung, Tour>> = {
     ziel("profil-lernpfad", "tour.ich.lernpfad"),
     ziel("profil-themen", "tour.ich.themen"),
     ziel("profil-rekorde", "tour.ich.rekorde"),
+    // Karten seit Anfang Dezember (Prüfung der Tour, 8.12.2026).
+    ziel("profil-ziele", "tour.ich.ziele"),
+    ziel("profil-rueckblicke", "tour.ich.rueckblicke"),
+    ziel("profil-fundstuecke", "tour.ich.fundstuecke"),
+    ziel("profil-botalbum", "tour.ich.botalbum"),
     ziel("profil-extras", "tour.ich.extras"),
     ziel("spielen-partien", "tour.spielen.partien"),
     ziel("spielen-filter", "tour.spielen.filter"),

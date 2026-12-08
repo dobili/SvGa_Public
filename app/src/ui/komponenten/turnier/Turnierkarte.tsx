@@ -84,7 +84,7 @@ export function Turnierkarte({
   const jetzt = new Date();
   const fertig = istAbgeschlossen(turnier, jetzt);
   return (
-    <section className="karte turnierkarte" data-testid="turnierkarte">
+    <section className="karte turnierkarte" data-testid="turnierkarte" data-tour="spielen-turnier">
       <h2 className="karte-titel">
         {t("turnier.titelMonat", { monat: monatsname(turnier.monat) })}
       </h2>

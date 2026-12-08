@@ -718,17 +718,17 @@
     },
     {
       "name": "popsPavillon",
-      "feld": [15, 20],
+      "feld": [12, 20],
       "blick": "oben"
     },
     {
       "name": "harlanPavillon",
-      "feld": [14, 20],
+      "feld": [11, 20],
       "blick": "oben"
     },
     {
       "name": "albescuPavillon",
-      "feld": [11, 20],
+      "feld": [15, 20],
       "blick": "oben"
     },
     {

@@ -135,6 +135,38 @@ export function endfelder(
   );
 }
 
+/** So viele Schritte länger darf der Weg neben die Figur sein, bevor über die Theke gilt. */
+const THEKENUMWEG = 3;
+
+/**
+ * Über eine Theke ansprechen (Spieltest 8.12.2026: Okoro im Antiquariat, Darlene in der Raststätte,
+ * Ticketschalter): Steht zwischen dem Gehenden und der Figur ein gesperrtes Feld (Theke, Tresen,
+ * Schalter), endet der Weg zwei Felder vor der Figur in gerader Linie, statt um die Theke herum
+ * auf die Verkäuferseite zu führen. Begleiter folgen dem Helden und bleiben so davor.
+ * Eingaben: Startfeld, Feld der Figur, ihre freien Nachbarfelder, Begehbarkeit.
+ * Ausgabe: das Feld vor der Theke, wenn der Weg dorthin um mehr als THEKENUMWEG Schritte kürzer
+ * ist als der Weg neben die Figur (oder dieser fehlt); sonst die Nachbarfelder unverändert.
+ * Beispiel: Theke auf (3, 2), Figur auf (3, 1), Held auf (3, 5) → [(3, 3)].
+ */
+export function ueberDieTheke(
+  start: Feld,
+  figur: Feld,
+  nebenan: readonly Feld[],
+  frei: Begehbar,
+): Feld[] {
+  const vorDerTheke = NACHBARN.flatMap(({ d }) => {
+    const theke = { x: figur.x + d.x, y: figur.y + d.y };
+    const davor = { x: figur.x + 2 * d.x, y: figur.y + 2 * d.y };
+    return !frei(theke.x, theke.y) && frei(davor.x, davor.y) ? [davor] : [];
+  });
+  if (vorDerTheke.length === 0) return [...nebenan];
+  const ueber = wegZu(start, vorDerTheke, frei);
+  if (!ueber) return [...nebenan];
+  const herum = wegZu(start, nebenan, frei);
+  if (herum && herum.length <= ueber.length + THEKENUMWEG) return [...nebenan];
+  return [ueber.at(-1) ?? start];
+}
+
 /** Blick von einem Feld auf ein anderes (waagerecht zuerst); gleiche Felder: null. */
 export function blickZu(von: Feld, zu: Feld): Blick | null {
   const dx = zu.x - von.x;

@@ -85,6 +85,7 @@ export function VariantenHinweis({ quelle, wert }: { quelle: Variationsquelle; w
         type="button"
         className="knopf-zweit"
         data-testid="gabelknopf"
+        data-tour="gabel-knopf"
         onClick={() => navigiere(varianteAnsicht(wert))}
       >
         <GitFork size={SYMBOL} aria-hidden="true" /> {t("varianten.alsVariante")}

@@ -66,6 +66,7 @@ export function Klappkarte({
       <button
         type="button"
         className="klappkarte-pfeil"
+        data-tour="profil-klappen"
         aria-expanded={true}
         aria-label={t("profil.klappen.zu", { titel })}
         onClick={umschalten}

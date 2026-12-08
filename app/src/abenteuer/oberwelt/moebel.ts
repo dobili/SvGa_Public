@@ -70,6 +70,8 @@ export interface Moebelangabe {
   readonly lichtpunkt?: readonly [number, number];
   /** Blickrichtung eines Sitzmöbels („links“, „unten“ …; sitzplatz.ts, blickDesSitzes). */
   readonly blick?: string;
+  /** Sitzmöbel: vordere Sitzkante als Anteil der sichtbaren Höhe ab Oberkante (sitzkante.ts). */
+  readonly sitzkante?: number;
   /** Waagrechte Anlagen: Seite des Endstücks; bei Betten die Seite des Kopfendes (sitzrichtung.ts). */
   readonly ende?: string;
   /** Sortierlinie in Pixeln ab der Oberkante des Bildes (zeichentiefe.ts, konturkollision.py). */

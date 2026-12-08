@@ -84,7 +84,7 @@ Irgendwo hupt ein Bus. Jemand ruft über die Straße nach einem Earl. #sprecher:
 Aus zwei Fenstern kommen zwei Musiken und streiten sich. #sprecher:erzaehler
 Hier bin ich geboren. Also fast. #sprecher:juno #stimmung:froh #schwenk:held
 Meine Cousine. Die ist hier geboren. #sprecher:juno #stimmung:froh
-Juno liest von ihrem Handy vor, was ihre Cousine geschickt hat: „Perfect Move Park. Schach für alle. Ohne Wartezeit.“ Die Werbung ist hier überall, schreibt sie. #sprecher:erzaehler
+An jeder Laterne ein Plakat, sauber und glänzend auf dem nassen Stein: „Perfect Move Park. Schach für alle. Ohne Wartezeit.“ #sprecher:erzaehler #schwenk:rv12LaternePlakat
 Ohne Wartezeit. Als wäre das Warten nicht das Schönste daran. #sprecher:ambrose #stimmung:laechelt
 // Wiedereinstieg (20.11.2026): Wer nach einer Pause mit Akt 2 beginnt, hört hier, worum es geht.
 {nadelCedarCreek > 0:

@@ -253,6 +253,7 @@
     },
     "iw9UmkleidebankWaagrecht": {
       "quelle": "spiel/eigene/umkleidebank_waagrecht.png",
+      "sitzkante": 0.63,
       "breite": 48,
       "hoehe": 16,
       "kollision": true,

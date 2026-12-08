@@ -55,10 +55,11 @@ def sichtbarer_umriss(bild) -> tuple[int, int, int, int] | None:
 # Sitzfläche ohne Lehne und Armlehnen (wie sitzplatz.ts, Befund 25.11.2026 abends, Park Maple Falls).
 LEHNENANTEIL = 0.3
 PLATZBREITE = 14  # Breite eines Platzes auf einer langen Bank in Pixeln: Sitzende (12) und Luft
-ARMLEHNE_OBEN, ARMLEHNE_UNTEN, FUSS_UEBER_KANTE = 1.5 * K, 0.375 * K, 0.25 * K
-# Schmaler Sitz (Stuhl, Hocker), Blick zum Betrachter: so viel der sichtbaren Höhe bleibt unter den
-# Füßen frei (sitzplatz.ts EINZELSITZ_FREI; Sichtprüfung 30.11.2026, Albescu und Big Joe).
-EINZELSITZ_FREI = 0.35
+ARMLEHNE_OBEN, ARMLEHNE_UNTEN = 1.5 * K, 0.375 * K
+# Knie an der Sitzkante (Befund des Autors 8.12.2026, sitzkante.ts): Das Knie eines Sitzbilds liegt
+# 8 Figurenpixel über der Fußsohle (PixelLab-Sitzbilder), im Maßstab 2/3 KNIE_UEBER_FUSS Kartenpixel;
+# die Füße stehen höchstens FUSS_UNTER_MOEBEL unter der Unterkante; ohne Katalogangabe gilt SITZKANTE_VORGABE.
+KNIE_UEBER_FUSS, FUSS_UNTER_MOEBEL, SITZKANTE_VORGABE = 5, 2, 0.7
 # Tiefe flacher Möbel und der Bodenebene (kartenbau.py, zeichentiefe.ts BODENTIEFE).
 BODENTIEFE = 1
 RINGSUM = ("rechts", "oben", "links", "unten")  # gegen den Uhrzeigersinn
@@ -100,6 +101,7 @@ def sitzmoebel(gesetzt: list[dict], katalog: dict, bilder: list) -> list[dict]:
                 "hoehe": bild.height,
                 "tiefe": stueck["tiefe"],
                 "einzeln": _art(stueck["name"], angabe.get("art")) in EINZELSITZE,
+                **({"sitzkante": angabe["sitzkante"]} if "sitzkante" in angabe else {}),
                 **({"blick": blick} if (blick := blick_in_lage(angabe.get("blick"), stueck)) else {}),
                 "sichtbar": None if innen is None else (x + innen[0], y + innen[1], innen[2], innen[3]),
             }
@@ -140,17 +142,28 @@ def sitzlage(sitz: dict, feld: tuple[int, int], richtung: str | None = None) -> 
     links = sx + (lehne if blick == "rechts" else 0)
     wunsch = mitte + _rasterrest(sitz["x"])
     waagerecht = links + (sb - lehne) / 2 - mitte if einzeln else bankplatz((sx, sb), blick, wunsch) - mitte
-    if sitz["hoehe"] <= 2 * K and sitz["breite"] <= K and (richtung or blick) == "unten":
-        senkrecht = sy + sh - _runde(sh * EINZELSITZ_FREI) - fuss
+    if sitz["hoehe"] <= 2 * K and (richtung or blick) == "unten":
+        # Knie an der vorderen Sitzkante (Befund des Autors 8.12.2026, sitzkante.ts).
+        senkrecht = fusslinie_vorn(sy, sh, sitz.get("sitzkante")) - fuss
     elif sitz["hoehe"] <= 2 * K:
-        vorn = blick == "unten" and not sitz.get("einzeln")
-        senkrecht = sy + sh - (FUSS_UEBER_KANTE if vorn else 0) - fuss
+        senkrecht = sy + sh - fuss
     else:
         roh = fuss + _rasterrest(sitz["y"])
         senkrecht = max(sy + ARMLEHNE_OBEN, min(sy + sh - ARMLEHNE_UNTEN, roh)) - fuss
     # Flacher Hocker (Tiefe der Bodenebene): die Kachel der Sitzenden zählt (wie sitzplatz.ts).
     grund = feld[1] * K + K / 2 if sitz["tiefe"] <= BODENTIEFE else sitz["tiefe"]
     return _begrenzt(waagerecht), _begrenzt(senkrecht), grund + SITZ_TIEFENABSTAND
+
+
+def fusslinie_vorn(sy: float, sh: float, sitzkante: float | None) -> float:
+    """Fußlinie einer Sitzenden mit Blick zum Betrachter: Knie an der vorderen Sitzkante.
+
+    Beispiel: Holzhocker sichtbar 100 bis 110, Sitzkante 0,5 → Kante 105, Füße 110. Wie
+    ``fusslinieVorn`` in sitzkante.ts.
+    """
+    anteil = max(0.0, min(1.0, SITZKANTE_VORGABE if sitzkante is None else sitzkante))
+    kante = sy + _runde(sh * anteil)
+    return min(kante + KNIE_UEBER_FUSS, sy + sh + FUSS_UNTER_MOEBEL)
 
 
 def bankplatz(flaeche: tuple[float, float], blick: str | None, wunsch: float) -> float:

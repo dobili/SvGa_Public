@@ -33,6 +33,7 @@ import {
   ausweichweg,
   blickZu,
   endfelder,
+  ueberDieTheke,
   zweiterRing,
   wegZu,
   type Blick,
@@ -109,10 +110,7 @@ export interface Fuehrungszugang {
   readonly blicke: (b: Blick) => void;
 }
 
-/**
- * Kachel eines Sprites: die unter seinem Fußkörper (heldkoerper.ts). Auf der Kachelmitte dieselbe
- * wie die seines Punkts; dicht unter einer Bank zählt beim Helden die Kachel seiner Füße.
- */
+/** Kachel eines Sprites: die unter seinem Fußkörper (heldkoerper.ts, dicht unter einer Bank). */
 function kachelVon(sprite: Phaser.GameObjects.Sprite, kachel: number): Feld {
   return fusskachel(sprite, kachel);
 }
@@ -135,8 +133,10 @@ function ziele(
   const figur = figurNamens(z, name);
   if (figur) {
     const feld = kachelVon(figur, z.kachel);
-    // Ist daneben nichts frei oder erreichbar, stellt sie sich dazu (zweiterRing).
-    return { felder: endfelder(feld, true, frei), blickAuf: feld, weiter: zweiterRing(feld, frei) };
+    const wer = figurNamens(z, auftrag.wer);
+    const nebenan = endfelder(feld, true, frei);
+    const felder = wer ? ueberDieTheke(kachelVon(wer, z.kachel), feld, nebenan, frei) : nebenan;
+    return { felder, blickAuf: feld, weiter: zweiterRing(feld, frei) };
   }
   const felder = z.ausloeser.filter((a) => a.name === name).map((a) => ({ x: a.x, y: a.y }));
   return { felder: felder.flatMap((f) => endfelder(f, false, frei)), blickAuf: null };

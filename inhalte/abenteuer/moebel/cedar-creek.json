@@ -1,5 +1,18 @@
 {
   "moebel": {
+    "cc12SchildFluestern": {
+      "quelle": "spiel/eigene/schild_fluestern.png",
+      "breite": 14,
+      "hoehe": 9,
+      "kollision": false,
+      "art": "schild",
+      "blick": "unten",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Wand über dem Boden, nur Bild",
+      "beschreibung": "Holzschild „Bitte flüstern“, schief an der Wand (flach gezeichnet, werkzeuge/riverton_schilder_0812.py, 8.12.2026; Text: Das Schild hängt schief)"
+    },
     "ccGraureiher": {
       "begehbar": true,
       "begehbar_grund": "steht im Wasser des Bachs, dort läuft niemand",
@@ -871,6 +884,7 @@
     },
     "cc4Hocker": {
       "quelle": "modern-farm/Single_Files_16x16/Props_and_Buildings_16x16/Stool_Wood_1_16x16.png",
+      "sitzkante": 0.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,
@@ -1114,6 +1128,7 @@
     },
     "cc4StuhlVorn": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_1.png",
+      "sitzkante": 0.82,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -1463,6 +1478,7 @@
     },
     "cc4Stammbank": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Cut_Wood_Bench_2.png",
+      "sitzkante": 0.85,
       "breite": 48,
       "hoehe": 16,
       "kollision": true,
@@ -1613,6 +1629,7 @@
     },
     "cc4Bahnbank": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Three_Seats_Green_Bench_Frontal_1.png",
+      "sitzkante": 0.77,
       "breite": 48,
       "hoehe": 16,
       "kollision": true,

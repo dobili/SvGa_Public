@@ -29,7 +29,7 @@ function useOeffneDruck(): (wert: string) => void {
 export function KapitelDruck({ kapitel }: { kapitel: Kapitel }) {
   const oeffne = useOeffneDruck();
   return (
-    <section className="karte kapitel-druck" data-testid="kapitel-druck">
+    <section className="karte kapitel-druck" data-testid="kapitel-druck" data-tour="kapitel-druck">
       <h2 className="karte-titel">
         <Printer size={SYMBOL} aria-hidden="true" />
         {t("druck.einstieg.titel")}
@@ -69,6 +69,7 @@ export function Drucklink({ wert, text }: { wert: string; text: string }) {
       className="knopf-link links drucklink"
       onClick={() => oeffne(wert)}
       data-testid="drucklink"
+      data-tour="trainer-drucken"
     >
       <Printer size={SYMBOL} aria-hidden="true" />
       {text}

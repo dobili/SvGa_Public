@@ -34,6 +34,7 @@
       "feld": [9, 1],
       "an_wand": true
     },
+    { "moebel": "cc12SchildFluestern", "feld": [10, 1], "an_wand": true, "versatz": [0, 3] },
     {
       "moebel": "cc4RegalB",
       "feld": [11, 1]

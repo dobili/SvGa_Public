@@ -669,9 +669,11 @@
       "moebel": "ws5AutoGruen"
     },
     {
-      "feld": [10, 29],
+      "feld": [14, 29],
       "moebel": "ws5AutoGrau"
     },
+    { "moebel": "sd6Liegestuhl", "feld": [9, 30] },
+    { "moebel": "sb8Beistelltisch", "feld": [11, 30], "id": "motelTisch" },
     {
       "feld": [26, 29],
       "moebel": "ws5AutoBlau"
@@ -1051,10 +1053,10 @@
     {
       "name": "katze",
       "typ": "tier",
-      "feld": [14, 30],
+      "feld": [12, 32],
       "eigenschaften": {
-        "von": "14,30",
-        "bis": "14,30",
+        "von": "12,32",
+        "bis": "12,32",
         "verhalten": "sitzen"
       }
     },

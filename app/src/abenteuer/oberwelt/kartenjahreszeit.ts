@@ -34,6 +34,12 @@ export interface Jahreszeitangabe {
 const BLUEHT = /blume|pilz(?!kiosk)/i;
 /** Offene Pfützen liegen nicht im Schnee (winter.py, PFUETZE). */
 const PFUETZE = /pfuetze/i;
+/**
+ * Tiere, die man im Winter (mit und ohne Schnee) nicht sieht: Insekten, Frösche, Echsen, Schildkröten,
+ * Fledermäuse, Murmeltiere (Spieltest 8.12.2026: Libellen im Schneetreiben am Kanalweg). Gleiche Regel
+ * in pipeline/abenteuer/winter.py (SOMMERTIER).
+ */
+const SOMMERTIER = /libell|schmetterling|nachtfalter|frosch|echse|schildkroete|flederm|murmeltier/i;
 
 /**
  * Die Jahreszeit, die der Stand vorgibt: letzter Eintrag von `jahreszeit_zustaende`, dessen
@@ -65,7 +71,27 @@ export function winterfremd(name: string, jahreszeit: Jahreszeit): boolean {
 }
 
 /**
- * Die Tiled-Karte in der Jahreszeit `jahreszeit`: Eigenschaft gesetzt, winterfremde Möbel fort.
+ * Ruht dieses Tier in dieser Jahreszeit? Beispiel: „libellen“ im Winter → true, im Herbst → false;
+ * „enten“ → false.
+ */
+export function ruhendesTier(name: string, jahreszeit: Jahreszeit): boolean {
+  return jahreszeit !== "herbst" && SOMMERTIER.test(name);
+}
+
+/** Bleibt ein Objekt der Karte in dieser Jahreszeit? Möbel nach `winterfremd`, Tiere nach `ruhendesTier`. */
+function bleibt(
+  o: { readonly name?: unknown; readonly type?: unknown },
+  jahreszeit: Jahreszeit,
+): boolean {
+  const name = String(o.name ?? "");
+  if (o.type === "moebel") return !winterfremd(name, jahreszeit);
+  if (o.type === "tier") return !ruhendesTier(name, jahreszeit);
+  return true;
+}
+
+/**
+ * Die Tiled-Karte in der Jahreszeit `jahreszeit`: Eigenschaft gesetzt, winterfremde Möbel und ruhende
+ * Tiere fort.
  * Ohne Vorgabe (null) bleibt die Karte, wie sie ist. Beispiel: Kanalweg mit „winter“ →
  * Eigenschaft jahreszeit = winter, Wildblumen am Ufer fort.
  */
@@ -77,9 +103,7 @@ export function mitJahreszeit<T extends object>(karte: T, jahreszeit: Jahreszeit
     e.objects
       ? {
           ...e,
-          objects: e.objects.filter(
-            (o) => o.type !== "moebel" || !winterfremd(String(o.name ?? ""), jahreszeit),
-          ),
+          objects: e.objects.filter((o) => bleibt(o, jahreszeit)),
         }
       : e,
   );

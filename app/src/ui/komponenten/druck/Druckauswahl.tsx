@@ -157,7 +157,7 @@ export function Druckauswahl({
     setze({ ...grundwahl(quelle, kapitel), loesungen: wahl.loesungen });
   };
   return (
-    <section className="karte druckwahl" data-testid="druckwahl">
+    <section className="karte druckwahl" data-testid="druckwahl" data-tour="druck-auswahl">
       <Wahl
         titel={t("druck.zeile.quelle")}
         wert={wahl.quelle}

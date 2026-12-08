@@ -82,6 +82,15 @@ describe("Auslöser der Karte", () => {
     const plakat = { name: "plakat", typ: "ausloeser" as const, x: 38, y: 29 };
     const coach = { name: "coachCedar", typ: "figur" as const, x: 38, y: 29 };
     expect(triffAusloeser([plakat, coach], { x: 38, y: 30, richtung: "oben" }).treffer).toBe(coach);
+    // Flussweg (Spieltest 8.12.2026): Die Gegnerin sitzt abends auf dem Feld des Auslösers `rast`.
+    const rast = { name: "rast", typ: "ausloeser" as const, x: 86, y: 13 };
+    const gegnerin = { name: "gegnerin", typ: "figur" as const, x: 86, y: 13 };
+    for (const [x, y, richtung] of [
+      [86, 14, "oben"],
+      [85, 13, "rechts"],
+      [87, 13, "links"],
+    ] as const)
+      expect(triffAusloeser([rast, gegnerin], { x, y, richtung }).treffer).toBe(gegnerin);
     const schild = { name: "schild", typ: "ausloeser" as const, x: 5, y: 5 };
     const juno = { name: "juno", typ: "figur" as const, x: 5, y: 4 };
     const unten = triffAusloeser([schild, juno], { x: 5, y: 5, richtung: "oben" });
@@ -174,5 +183,25 @@ describe("Auslöser der Karte", () => {
     }
     const hinein = meldeschritt(zustand, alle, { x: 3, y: 3, richtung: "oben", geht: true });
     expect(hinein.meldung).toBeUndefined();
+  });
+});
+
+describe("triffAusloeser über die Theke (Spieltest 8.12.2026, Hector)", () => {
+  const hector: Ausloeser = { name: "hector", x: 6, y: 3, typ: "figur" };
+  const theke = (x: number, y: number) => !(y === 4 && x >= 4 && x <= 8);
+
+  it("trifft die Figur hinter der Theke zwei Felder weit", () => {
+    expect(triffAusloeser([hector], { x: 6, y: 5, richtung: "oben" }, theke).treffer).toBe(hector);
+  });
+
+  it("nicht ohne Theke dazwischen und nicht ohne Angabe der Sperren", () => {
+    const offen = () => true;
+    expect(triffAusloeser([hector], { x: 6, y: 5, richtung: "oben" }, offen).treffer).toBeNull();
+    expect(triffAusloeser([hector], { x: 6, y: 5, richtung: "oben" }).treffer).toBeNull();
+  });
+
+  it("trifft über die Theke kein Ding, nur Figuren und Statisten", () => {
+    const kasse: Ausloeser = { name: "kasse", x: 6, y: 3, typ: "ausloeser" };
+    expect(triffAusloeser([kasse], { x: 6, y: 5, richtung: "oben" }, theke).treffer).toBeNull();
   });
 });

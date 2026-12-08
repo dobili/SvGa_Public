@@ -39,6 +39,19 @@ describe("partiemerkmale", () => {
     expect(echt.abtausche).toBe(1);
   });
 
+  it("eingestellte Figur: Lg5 hxg5 zählt, ein Tausch nicht (Schlussrunde, Clubchefs)", () => {
+    // 1.d4 d5 2.Bg5 h6 3.Nc3 hxg5: Weiß stellt den Läufer ein.
+    const ein = partiemerkmale(GRUND, ["d4", "d5", "Bg5", "h6", "Nc3", "hxg5"], "white");
+    expect(ein.figurEingestellt).toBe(true);
+    // 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6: Läufer gegen Springer getauscht.
+    const tausch = partiemerkmale(
+      GRUND,
+      ["e4", "e5", "Nf3", "Nc6", "Bb5", "a6", "Bxc6", "dxc6"],
+      "white",
+    );
+    expect(tausch.figurEingestellt).toBe(false);
+  });
+
   it("früher Königszug ohne Schach zählt, Rochade nicht", () => {
     const koenig = partiemerkmale(GRUND, ["e4", "e5", "Ke2"], "white");
     expect(koenig.koenigFrueh).toBe(true);

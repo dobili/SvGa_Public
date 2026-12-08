@@ -12471,7 +12471,7 @@
      "id": 25,
      "name": "nova",
      "type": "figur",
-     "x": 592,
+     "x": 624,
      "y": 320,
      "width": 16,
      "height": 16,
@@ -12479,14 +12479,9 @@
      "visible": true,
      "properties": [
       {
-       "name": "sitzt",
+       "name": "blick",
        "type": "string",
        "value": "unten"
-      },
-      {
-       "name": "versatz",
-       "type": "string",
-       "value": "0,-8"
       }
      ]
     },
@@ -15325,7 +15320,7 @@
       {
        "name": "kollision",
        "type": "bool",
-       "value": false
+       "value": true
       }
      ]
     },

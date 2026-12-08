@@ -572,11 +572,11 @@ Der Flussweg endet an der Bushaltestelle von Cedar Creek. #sprecher:erzaehler
 Es ist Oktober geworden. Ihr seid mit dem Bus bis Cedar Creek gefahren und steht am Steg, wo der Bach in den Wald läuft. #sprecher:erzaehler #uhr:morgen
 Juno hält dir ihr Handy hin. Dasselbe Foto wie im Bus: eine Wiese, eine Reihe Tische mit Bildschirmen. #sprecher:erzaehler
 Sie zeigt es dir jeden Tag. Als könnte es sich ändern, wenn man es oft genug ansieht. #sprecher:erzaehler
-Wir müssen hin. Bevor es weg ist. #sprecher:juno #stimmung:ueberrascht
+Wir müssen hin. Bevor es weg ist. #sprecher:juno #stimmung:ueberrascht #schwenk:juno
 * [„Was weg ist?“]
     Weiß ich nicht. Das, was vorher da war. #sprecher:juno #stimmung:nachdenklich
 * [Nicken]
-- Coach Delgado kann nicht mit. Sitzung im Schulamt. #sprecher:erzaehler
+- Coach Delgado kann nicht mit. Sitzung im Schulamt. #sprecher:erzaehler #schwenk:held
 Als sie das sagte, sah sie zum Bildschirm auf ihrem Pult. #sprecher:erzaehler
 Auf dem Handy eine Nachricht von Mama: „Riverton. Mit dem Zug zurück, vor dem Dunkelwerden.“ #sprecher:erzaehler
 Sie hat nicht gefragt, warum. Sie fragt in letzter Zeit weniger. #sprecher:erzaehler

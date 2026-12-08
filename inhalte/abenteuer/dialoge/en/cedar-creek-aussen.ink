@@ -571,11 +571,11 @@ The river path ends at the Cedar Creek bus stop. #sprecher:erzaehler
 It has turned October. You took the bus as far as Cedar Creek and are standing on the jetty, where the creek runs into the forest. #sprecher:erzaehler #uhr:morgen
 Juno holds out her phone. The same photo as on the bus: a meadow, a row of tables with screens. #sprecher:erzaehler
 She shows it to you every day. As if it might change if you look at it often enough. #sprecher:erzaehler
-We have to go there. Before it's gone. #sprecher:juno #stimmung:ueberrascht
+We have to go there. Before it's gone. #sprecher:juno #stimmung:ueberrascht #schwenk:juno
 * [“Before what's gone?”]
     I don't know. Whatever was there before. #sprecher:juno #stimmung:nachdenklich
 * [Nod]
-- Coach Delgado can't come. A meeting at the school board. #sprecher:erzaehler
+- Coach Delgado can't come. A meeting at the school board. #sprecher:erzaehler #schwenk:held
 When she said it, she glanced at the screen on her desk. #sprecher:erzaehler
 On your phone, a message from Mom: “Riverton. Take the train back, before it gets dark.” #sprecher:erzaehler
 She didn't ask why. She asks less these days. #sprecher:erzaehler

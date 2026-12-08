@@ -88,10 +88,10 @@ VAR ablauf = "szene"
 // Kapitel 18: Slick redet schnell und verstummt bei Mr. Odum (Stille S29: die Trompete setzt aus).
 ~ slickGetroffen = true
 Stone tables with boards set into them, worn smooth by a great many hands. At two of them, people slap their clocks. #sprecher:erzaehler
-Next to them stands a guy with a courier bag. He plays standing up against the ones at the table, without looking, and talks the whole time. #sprecher:erzaehler
+{angesprochen:Next to them stands a guy with a courier bag. He plays standing up against the ones at the table, without looking, and talks the whole time.|A guy with a courier bag leaves his game at the stone table and comes over. Over his shoulder he calls back to the table:} #sprecher:erzaehler
 Two attacks, one move. That's called a fork, and I eat with it. #sprecher:slick #stimmung:froh #brett:bauerngabel.1
 Shame about your rook. #sprecher:slick #stimmung:froh
-He slaps the clock. Then he sees you. #sprecher:erzaehler
+{angesprochen:He slaps the clock. Then he sees you.|At the table someone hits the clock for him. He grins at you.} #sprecher:erzaehler
 Customers! #sprecher:slick #stimmung:lacht
 Slick. Marcus, really, but nobody calls me that. #sprecher:slick #stimmung:laechelt
 Not even my mother. #sprecher:slick #stimmung:laechelt

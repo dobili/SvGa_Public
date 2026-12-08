@@ -110,6 +110,15 @@ lageangabe, ortstreue, auftritt, ansage) meldeten am Stand 0.3.159 je 0 offen.
 - Pkt 9: Pavillon Riverton hat S1 behoben; die Klapptische unter der Brücke hängen seit P6 an `nadelIronwood` („für den Winter weggeräumt“).
 - Pkt 10: hat S1 behoben (Satz nach Partielänge).
 
+## Handyfunde des Autors in Riverton (8.12.2026 abends)
+
+- 3 Holzbrücke/Steg Cedar Creek: Junos „Wir müssen hin“ mit `#schwenk:juno`; der Schwenk findet jetzt auch Begleiter („gefolge:juno“, schwenkschicht.ts; schwenkstellen.py kennt Juno und Mama als Ziele). sichtbarkeit.py meldete es nicht, weil Begleiter dort als immer beim Helden gelten.
+- 4 Nova: steht am Mikrofon vor dem Podium (39,20, alle fünf Kartenfassungen), statt schwebend auf der Kante zu sitzen; der Text erzählt Stehen und Zurücktreten. Sich-Setzen braucht eine Sitzstelle auf der Bühne und einen Blick aufs Bild (offen).
+- 5 Bühne: `kollision: true` am Eintrag in allen fünf Fassungen, Karten neu gebaut.
+- 6 Victor: tritt für die drei Sätze ans Mikrofon (`#gehe:victor>41,20`) und kommt danach herüber (`#gehe:victor>held`).
+- 7 Slick: erste Zeilen mit `{angesprochen:…|…}`; kommt er selbst, lässt er seine Partie stehen und ruft über die Schulter zurück.
+- Offen für S3: 1 Blechschild am Anleger, 2 Perfect-Move-Plakate an den Laternen (kein passendes Bild im Katalog).
+
 ## Offen (mit Grund)
 
 - Beleuchtete Fenster nachts: bräuchte je Gebäudebild die Lage der Fenster (Bildarbeit), nicht in diesem Auftrag.

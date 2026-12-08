@@ -1,5 +1,16 @@
 {
   "moebel": {
+    "iw12AbhangTreppe": {
+      "quelle": "spiel/eigene/abhang_treppe.png",
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "treppe",
+      "ebene": "boden",
+      "zustand": "gebraucht",
+      "stil": "industrie",
+      "beschreibung": "Steintreppe am oberen Ende der Gasse, Abhang zur Brücke (flach gezeichnet, werkzeuge/riverton_schilder_0812.py, 8.12.2026; strenge Nachprüfung Akt 2, Fund 13)"
+    },
     "iwSchlagbaum": {
       "quelle": "spiel/eigene/schlagbaum.png",
       "breite": 64,

@@ -1958,7 +1958,7 @@
       {
        "name": "wann",
        "type": "string",
-       "value": "tag"
+       "value": "immer"
       },
       {
        "name": "sagt",
@@ -1991,7 +1991,7 @@
       {
        "name": "wann",
        "type": "string",
-       "value": "tag"
+       "value": "immer"
       },
       {
        "name": "sagt",
@@ -2009,8 +2009,8 @@
      "id": 14,
      "name": "gegenspieler",
      "type": "statist",
-     "x": 304,
-     "y": 112,
+     "x": 336,
+     "y": 160,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2019,12 +2019,12 @@
       {
        "name": "tun",
        "type": "string",
-       "value": "sitzt neben dem Wettenden am Steintisch und schlägt auf die Uhr"
+       "value": "sitzt dem Wettenden gegenüber am Steintisch und schlägt auf die Uhr"
       },
       {
        "name": "wann",
        "type": "string",
-       "value": "tag"
+       "value": "immer"
       },
       {
        "name": "sagt",
@@ -2034,7 +2034,7 @@
       {
        "name": "sitzt",
        "type": "string",
-       "value": "unten"
+       "value": "oben"
       }
      ]
     },
@@ -2057,7 +2057,7 @@
       {
        "name": "wann",
        "type": "string",
-       "value": "tag"
+       "value": "immer"
       },
       {
        "name": "sagt",
@@ -2075,8 +2075,8 @@
      "id": 16,
      "name": "blitzer",
      "type": "statist",
-     "x": 80,
-     "y": 112,
+     "x": 48,
+     "y": 160,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -2090,7 +2090,7 @@
       {
        "name": "wann",
        "type": "string",
-       "value": "tag"
+       "value": "immer"
       },
       {
        "name": "sagt",
@@ -2100,7 +2100,7 @@
       {
        "name": "sitzt",
        "type": "string",
-       "value": "unten"
+       "value": "oben"
       }
      ]
     },

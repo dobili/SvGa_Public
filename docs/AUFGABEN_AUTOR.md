@@ -1057,3 +1057,9 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Gesichtern, eines mit Ketchup am Kinn; die zwei Fahnen vor der Treppe sind weiß mit einem
       schwarzen König. Kommst du über die Treppe zur Tür hinein? Im Wohnzimmer liegt nach dem
       Epilog der Poststapel mit Gummiband auf dem Esstisch. Passt es?
+- [ ] N3307. **Akt 3 und 4, weitere Bilder:** Am Plakat an der Seilbahn in Summit City sind
+      acht Gesichter, das achte bist du mit Ketchup am Kinn (so auch auf dem Band über der
+      Arena). In Desert Springs steht beim Aufbruch Dots blaues Auto am Ortsausgang. Im Saloon
+      fällt morgens Licht schräg auf den Spieltisch. Im Serverraum stehen acht Schränke in zwei
+      Reihen. Auf der Fähre hängt an der Kajüte ein gerahmtes Brett mit drei Zetteln, am Deich
+      liegt neben dem Messwagen die Mappe im Gras. Passt es?

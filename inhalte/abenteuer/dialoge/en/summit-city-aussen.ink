@@ -78,7 +78,7 @@ Something whistles between the houses, shrill and short. #sprecher:erzaehler #kl
 Marmots. They're warning each other. #sprecher:mutter #stimmung:laechelt
 * [“About what?”]
 - About us. #sprecher:mutter #stimmung:lacht
-At the cable car station a poster gleams: “State Youth Championship. Presented by Perfect Move.” Eight faces. #sprecher:erzaehler #schwenk:sc7Plakat
+At the cable car station a poster gleams: “State Youth Championship. Presented by Perfect Move.” Eight faces. #sprecher:erzaehler #schwenk:sc12PlakatGesichter
 The second is Nova. The fourth is {rivale}. #sprecher:erzaehler
 The eighth is you. #sprecher:erzaehler
 That's from my photo! You've got ketchup on your chin! #sprecher:juno #stimmung:froh

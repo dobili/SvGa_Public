@@ -1021,6 +1021,32 @@
       "begehbar": true,
       "begehbar_grund": "liegt flach im Sand",
       "beschreibung": "Muschel im Sand am Deich (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Fund muschelMitLoch, Spieltest Akt 3, 175)"
+    },
+    "sd12BrettGerahmt": {
+      "quelle": "spiel/eigene/brett_gerahmt_zettel.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "bild",
+      "zustand": "gebraucht",
+      "stil": "einfach",
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Kajütenwand",
+      "beschreibung": "Gerahmtes Brett mit drei Zetteln an der Kajüte der Fähre (flach 8.12.2026, werkzeuge/schluss_flach_0812.py; Spieltest Akt 3 gründlich, 050)"
+    },
+    "sd12MappeGras": {
+      "quelle": "spiel/eigene/mappe_gras.png",
+      "breite": 12,
+      "hoehe": 9,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "modern",
+      "begehbar": true,
+      "begehbar_grund": "liegt flach im Gras",
+      "ebene": "boden",
+      "untergrund": "gras",
+      "beschreibung": "Mappe „Hochwasserhilfe“ neben dem Messwagen (flach 8.12.2026, werkzeuge/schluss_flach_0812.py; Spieltest Akt 3 gründlich, 057)"
     }
   }
 }

@@ -120,3 +120,19 @@ Offen für die Logik-Helfer (Bild steht, Text spielt woanders):
 | Capital Arena, Vorplatz | rote Wimpel; Text: „Auf jeder ein König, schwarz auf weiß“ | Fahnen mit weißem Tuch und schwarzem König (flach) |
 | Maple Falls, Wohnzimmer nach dem Epilog | kein Poststapel | ein Jahr Post mit Gummiband auf dem Esstisch, bis Mama sie übergeben hat (flach) |
 | Maple Falls, Dachboden, Diner, Halle | rundes Fenster, Schaukelstuhl, Tisch mit Brett; Tischset-Rahmen; Tribünen, Scheinwerfer, Bildschirme | passen schon |
+
+## Runde 5 (8.12.2026 abends, neue Bündel Akt 3 gründlich und Akt 4)
+
+| Akt, Szene | Fund | Lösung |
+| --- | --- | --- |
+| 4, 005 | Plakat an der Seilbahn ohne „acht Gesichter“ | Meisterschaftsplakat mit acht kleinen Gesichtern (zweites Nova, viertes der Rivale in Weiß, achtes der Held mit Ketchup); dieselbe Reihenfolge auf dem Band über der Arena (Held jetzt das achte) |
+| 4, 001 | Juno „sitzt schon hinten in Dots Auto“, kein Auto | Dots blaues Auto am Ortsausgang von Desert Springs bis zum Aufbruch (wie im Bild vom Wüstenhighway) |
+| 4, 026 | Saloon: keine Sonnensäule durch das Dachloch | Lichtkegel schräg auf den Spieltisch (Art „licht“, verblasst nachts); die Laterne auf der Theke stand schon |
+| 3 gründlich, 022 | Serverraum ohne „lange Reihen“ | achter Schrank in der vorderen Reihe (der Raum hatte inzwischen sieben) |
+| 3 gründlich, 050 | Gerahmtes Brett in der Kajüte nicht erkennbar | größeres gerahmtes Brett mit drei Zetteln an der Kajütenwand (flach) |
+| 3 gründlich, 057 | Mappe im Gras fehlt | blaue Mappe neben dem Messwagen bis zum Fund (flach) |
+| 4, 017, 032/034; 3, 056 | Werksbus, Weltschachtag-Aufsteller, Muschel | standen schon (Werksbus mit Schwenk, Aufsteller am Leuchtturm, Bühne am Seeufer, Muschel im Sand) |
+
+Offen für die Logik-Helfer: Gang hinter der Halle mit Neonlicht und Getränkeautomat (eigene Karte oder Text in die
+Halle), Bühne mit Lichtkreis beim Händedruck (`#gehe`), Brett auf der Stufe beim Abschied, Delfin außer Bild
+(`#schwenk`), Lobby, Rosie in der Klappe, Nova am Ringlicht, Mama setzt sich in der Kombüse.

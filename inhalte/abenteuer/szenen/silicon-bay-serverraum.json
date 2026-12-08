@@ -95,6 +95,10 @@
     {
       "moebel": "sb12ServerschrankGruen",
       "feld": [9, 1]
+    },
+    {
+      "moebel": "sb12ServerschrankGruen",
+      "feld": [9, 5]
     }
   ],
   "ausloeser": [

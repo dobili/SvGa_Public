@@ -78,7 +78,7 @@ Zwischen den Häusern pfeift etwas, schrill und kurz. #sprecher:erzaehler #klang
 Murmeltiere. Die warnen sich. #sprecher:mutter #stimmung:laechelt
 * [„Wovor?“]
 - Vor uns. #sprecher:mutter #stimmung:lacht
-An der Seilbahnstation glänzt ein Plakat: „Landesmeisterschaft der Jugend. Präsentiert von Perfect Move.“ Acht Gesichter. #sprecher:erzaehler #schwenk:sc7Plakat
+An der Seilbahnstation glänzt ein Plakat: „Landesmeisterschaft der Jugend. Präsentiert von Perfect Move.“ Acht Gesichter. #sprecher:erzaehler #schwenk:sc12PlakatGesichter
 Das zweite ist Nova. Das vierte {rivale}. #sprecher:erzaehler
 Das achte bist du. #sprecher:erzaehler
 Das ist von meinem Foto! Da hast du Ketchup am Kinn! #sprecher:juno #stimmung:froh

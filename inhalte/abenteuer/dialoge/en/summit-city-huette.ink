@@ -130,7 +130,7 @@ Seven. #sprecher:ward #stimmung:neutral
 - And the little Castillo girl? #sprecher:ward #stimmung:nachdenklich
 * [“A bishop that couldn't move. Then forty moves of endgame.”]
 - Forty moves. Then you've already seen what it looks like. #sprecher:ward #stimmung:nachdenklich
-Sit down. #sprecher:ward #stimmung:nachdenklich
+Come to the board. #sprecher:ward #stimmung:nachdenklich
 Three pieces stand on the board. A white king, a white pawn, a black king, nothing else. #sprecher:erzaehler #musik:aus #geraeusch:aus
 * [“That's all?”]
 - That's all that's left if you play long enough. #sprecher:ward #stimmung:nachdenklich
@@ -202,7 +202,7 @@ What do you want? #sprecher:ward #stimmung:nachdenklich
 // Kapitel 52, vor der Partie: Mama kommt zum ersten Mal den Pfad herauf.
 === ward_laurie ===
 ~ wardLaurieGesagt = true
-{rivale} is warming up by the fire in one of Mr. Haraldsen's sweaters, much too big. The white jacket has been given back. #sprecher:erzaehler
+{rivale} is warming up by the fire, Mr. Haraldsen's scarf around {rv_sein} neck, much too long. #sprecher:erzaehler
 Mom is up here with you, for the first time. #sprecher:erzaehler
 She and Ward look at each other across the hut. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
@@ -406,7 +406,7 @@ Ward doesn't know where it came from. #sprecher:erzaehler
 On the fifth day it's {rivale}'s turn. The man in the gray suit waits outside. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>9,7 #uhr:tag+1
 Ward won't let him into the hut. #sprecher:erzaehler
 In here there are players and a fire. You are neither. #sprecher:ward #stimmung:bitter
-You sit at the club table. {rivale} stands beside you and puts nothing on the table. #sprecher:erzaehler
+You stand at the club table. {rivale} stands beside you and puts nothing on the table. #sprecher:erzaehler
 {rivale}'s right hand stays in the jacket pocket. #sprecher:erzaehler
 After thirty moves {rivale} is a pawn up in a rook endgame you know. Haraldsen showed it to you: the bridge. #sprecher:erzaehler
 * [Watch]
@@ -562,7 +562,7 @@ It holds. With a quiet king move – that old cable car conductor. #sprecher:war
 === haraldsen_reihe ===
 {not haraldsenGetroffen:
     ~ haraldsenGetroffen = true
-    {angesprochen:An old man with a white beard, in a thick Norwegian sweater and wool cap, comes over from the fireplace, a half-polished rook in his hand.|An old man with a white beard, in a thick Norwegian sweater and wool cap, sits by the fireplace, polishing a rook.} #sprecher:erzaehler
+    {angesprochen:An old man with a white beard, in a thick Norwegian sweater and wool cap, comes over from the board, a half-polished rook in his hand.|An old man with a white beard, in a thick Norwegian sweater and wool cap, stands at the board, polishing a rook.} #sprecher:erzaehler
     Haraldsen. I've run the cable car since it was built. #sprecher:haraldsen #stimmung:laechelt
     And I've played rook endgames as long as I can remember. #sprecher:haraldsen #stimmung:laechelt
 }

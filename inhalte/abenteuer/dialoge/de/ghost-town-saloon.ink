@@ -218,7 +218,7 @@ Bleibt über Nacht. Wenn es dunkel ist, stehen über Ghost Town mehr Sterne als 
     -> END
 }
 ~ abzeichenGefunden = true
-In der Nacht schlaft ihr im Saloon auf dem Boden. Mr. Pruitt hat eine Laterne auf die Theke gestellt. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
+Die Nacht verbringt ihr im Saloon. Mr. Pruitt lässt eine Laterne brennen. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht
 Du kannst nicht schlafen. #sprecher:erzaehler
 {hatLaterne:
     Du leuchtest mit deiner Laterne hinter den Tresen. Zwischen Flaschen liegt ein Abzeichen aus Messing: ein Pferd und die Zahl 1866. #sprecher:erzaehler

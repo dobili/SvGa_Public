@@ -86,3 +86,21 @@ export function bedingteFigurUmgeschlagen(
     (wenn) => wenn !== undefined && erfuellt(wenn, vorher) !== erfuellt(wenn, nachher),
   );
 }
+
+/**
+ * Die Bedingungen der Möbel einer geladenen Karte (Eigenschaft `wenn`), für den Umschlag nach einem
+ * Gespräch. Warum: Spieltest Akt 4 (8.12.2026, Bündel E): Das Abzeichen im Saloon („nicht
+ * abzeichenGefunden“) lag nach dem Aufheben noch da, weil nur Figuren den Neuaufbau auslösten.
+ * Beispiel: Saloon mit gt10Abzeichen → ["nicht abzeichenGefunden"].
+ * Sonderfall: Möbel, die beim Laden schon fehlten, stehen nicht in der Karte; ihr Erscheinen folgt
+ * erst beim nächsten Betreten.
+ */
+export function moebelbedingungen(karte: object): string[] {
+  const ebenen = (karte as { layers?: readonly { objects?: readonly Kartenobjekt[] }[] }).layers;
+  return (ebenen ?? []).flatMap((e) =>
+    (e.objects ?? []).flatMap((o) => {
+      const wenn = o.type === "moebel" ? bedingungVon(o, () => undefined) : undefined;
+      return wenn === undefined ? [] : [wenn];
+    }),
+  );
+}

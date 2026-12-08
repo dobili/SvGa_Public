@@ -1,6 +1,10 @@
 /** Tests für regeln/figurbedingung.ts: Figuren mit `wenn` stehen nur, wenn die Bedingung gilt. */
 import { describe, expect, it } from "vitest";
-import { bedingteFigurUmgeschlagen, ohneFigurenNachBedingung } from "./figurbedingung";
+import {
+  bedingteFigurUmgeschlagen,
+  moebelbedingungen,
+  ohneFigurenNachBedingung,
+} from "./figurbedingung";
 
 const karte = {
   layers: [
@@ -76,5 +80,22 @@ describe("bedingteFigurUmgeschlagen", () => {
   it("bleibt still, wenn sich nichts ändert", () => {
     const stand = { nadelMapleFalls: 1, kenntHale: false };
     expect(bedingteFigurUmgeschlagen([hale], stand, { ...stand, andere: 3 })).toBe(false);
+  });
+});
+
+describe("moebelbedingungen", () => {
+  it("liest das wenn der Möbel, nicht der Figuren (Abzeichen im Saloon)", () => {
+    const karte = {
+      layers: [
+        {
+          objects: [
+            { type: "moebel", properties: [{ name: "wenn", value: "nicht abzeichenGefunden" }] },
+            { type: "moebel" },
+            { type: "figur", name: "pruitt" },
+          ],
+        },
+      ],
+    };
+    expect(moebelbedingungen(karte)).toEqual(["nicht abzeichenGefunden"]);
   });
 });

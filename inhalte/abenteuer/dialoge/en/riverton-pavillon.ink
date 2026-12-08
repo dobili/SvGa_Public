@@ -245,8 +245,8 @@ Come back on Monday. Then you'll see what they make of my pavilion. #sprecher:sl
 // Eingang nach dem Clubkampf, solange der Montag nicht erlebt ist (orte.json). Erstes Betreten: Schnitt
 // zum Montag, Reise lädt die Fassung „montag“; danach läuft hier `montag`.
 {rivertonMontagGesehen: -> montag}
-~ rivertonMontagGesehen = true
 On Monday, after school, you go there once more. Juno said you had to see it. #sprecher:erzaehler #musik:aus #uhr:15+1
+~ rivertonMontagGesehen = true
 ~ reise("riverton.pavillon", "start")
 -> END
 

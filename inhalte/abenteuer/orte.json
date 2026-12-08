@@ -45,7 +45,7 @@
           "geraeusch": "klang/wasserfall.m4a",
           "zustaende": {
             "ersterAbendGesehen": "karten/maple-falls-wohnzimmer-tisch.json",
-            "aufbruchGesehen": "karten/maple-falls-wohnzimmer-ausgepackt.json"
+            "nachtImLesesaal": "karten/maple-falls-wohnzimmer-ausgepackt.json"
           },
           "eingang": {
             "dialog": "maple-falls-wohnzimmer.eingang",

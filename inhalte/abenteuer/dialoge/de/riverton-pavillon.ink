@@ -245,8 +245,8 @@ Komm am Montag wieder. Dann siehst du, was sie aus meinem Pavillon machen. #spre
 // Eingang nach dem Clubkampf, solange der Montag nicht erlebt ist (orte.json). Erstes Betreten: Schnitt
 // zum Montag, Reise lädt die Fassung „montag“; danach läuft hier `montag`.
 {rivertonMontagGesehen: -> montag}
-~ rivertonMontagGesehen = true
 Am Montag, nach der Schule, fahrt ihr noch einmal hin. Juno hat gesagt, man müsse es sehen. #sprecher:erzaehler #musik:aus #uhr:15+1
+~ rivertonMontagGesehen = true
 ~ reise("riverton.pavillon", "start")
 -> END
 

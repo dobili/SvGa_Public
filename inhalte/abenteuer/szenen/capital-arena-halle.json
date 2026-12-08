@@ -45,7 +45,9 @@
     },
     {
       "moebel": "ca7Buehne",
-      "feld": [12, 3]
+      "feld": [12, 3],
+      "kollision": false,
+      "begehbar_grund": "Mit Sperre kommen Victor und der Held nicht von der Bühne (gehweg, 10 Wege, Spieltest 8.12.2026 abends); Treppe frei räumen, dann Kollision wieder an"
     },
     {
       "moebel": "ca7Tisch",

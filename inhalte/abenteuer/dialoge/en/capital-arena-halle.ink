@@ -326,7 +326,7 @@ His hair falls over his ears. #sprecher:erzaehler
 // Ein `#gehe` ohne eigenes `#schwenk` holt die Kamera zum Helden; damit Nova, Dr. Lin und die
 // Turnierleiterin im Bild bleiben, schwenkt die Zeile mit Lins Weg zu Nova (3.12.2026).
 ~ aussageGesehen = true
-The spotlights come on. The tournament director taps the microphone. #sprecher:erzaehler #musik:aus #klang:scheinwerfer #schwenk:turnierleiterin #uhr:mittag
+The spotlights come on. The tournament director taps her pen on her table. #sprecher:erzaehler #musik:aus #klang:scheinwerfer #schwenk:turnierleiterin #uhr:mittag
 It doesn't go quiet right away. Then it goes quiet. #sprecher:erzaehler
 The tournament committee has received a statement. The person concerned would like to speak for herself. #sprecher:turnierleiterin #stimmung:nachdenklich
 Nova walks to the front. Alone. #sprecher:erzaehler #gehe:nova>12,6;held>13,8>nebenbei

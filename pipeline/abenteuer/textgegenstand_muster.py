@@ -85,6 +85,9 @@ HANDLUNGEN: dict[str, tuple[re.Pattern, re.Pattern, int]] = {
         re.compile(
             r"\b(?:sitzt|spielt) (?:am|an einem) (?:Tisch|Brett|Klapptisch|Clubtisch)\b"
             r"|\bspielt (?:gerade |noch )?(?:Blitz|eine Partie|Partien)\b"
+            # „Hinter ihr zieht Slick.“, „Slicks Hand bleibt … über dem Brett“ (Pavillon Riverton, 8.12.2026)
+            r"|\bzieht \w+\.|\bzieht [A-Z]\w+\b(?! \w+ (?:aus|heraus|an|weg))|\büber dem Brett\b"
+            r"|\bstellt (?:die Figuren|das Brett) auf\b|\bdrückt (?:auf )?die Uhr\b"
         ),
         re.compile(r"tisch|table|brett|board|schach", re.I),
         1,
@@ -103,3 +106,33 @@ STEHT_AUF = re.compile(r"\bsteht auf\b|\bspringt auf\b|\berhebt sich\b")
 # Bühnen und Podeste, auf denen man nicht von vorn hindurchlaufen darf (kollision false = Fund).
 BUEHNE = re.compile(r"buehne|podium|podest", re.I)
 BUEHNE_BEGEHBAR = re.compile(r"begehbar", re.I)
+
+# Ort → Akt für den Bericht (Reihenfolge der Geschichte; Nebenorte beim Akt ihres Wegs).
+AKT = {
+    **dict.fromkeys(["mapleFalls", "wegMapleCedar", "cedarCreek", "kuerbishof"], 1),
+    **dict.fromkeys(
+        [
+            "wegCedarRiverton",
+            "riverton",
+            "wegRivertonIronwood",
+            "lockport",
+            "ironwood",
+            "steinbruch",
+            "erinnerungLondon",
+        ],
+        2,
+    ),
+    **dict.fromkeys(
+        [
+            "wegIronwoodSilicon",
+            "siliconBay",
+            "pelikaninsel",
+            "wegSiliconDelacroix",
+            "portDelacroix",
+            "wegDelacroixDesert",
+            "desertSprings",
+            "sternwarte",
+        ],
+        3,
+    ),
+}

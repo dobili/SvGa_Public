@@ -80,6 +80,18 @@ describe("Momente der Zeitleiste", () => {
     expect(gutGespielt({ partie: p, urteile: u, seite: "black" })).toBe(false);
   });
 
+  it("Entschieden: der Zug, nach dem Weiß bis zum Schluss über 90 % steht", () => {
+    const u = urteile(["buch", "buch", "gut", "gut", "gut", "patzer", "bester"]);
+    // Bewertung je Stellung (8 Stellungen): nach 3... Sc6 noch offen, nach 4. Lc4 +6.
+    const werte = [0.2, 0.3, 0.3, 0.5, 0.4, 6, 9, 99];
+    const m = momente({ partie: p, urteile: u, seite: "white", werte });
+    expect(m.filter((x) => x.art === "entschieden").map((x) => x.index)).toEqual([4]);
+    // Ohne Werte (etwa vor der Auswertung) gibt es die Karte nicht.
+    expect(momente({ partie: p, urteile: u, seite: "white" }).map((x) => x.art)).not.toContain(
+      "entschieden",
+    );
+  });
+
   it("Absichtliche Kleinigkeiten der Engine erscheinen nicht (nur wirkliche Fehler)", () => {
     const u = urteile(["buch", "buch", "gut", "gut", "gut", "ungenau", "bester"]);
     const m = momente({ partie: p, urteile: u, seite: "white" });

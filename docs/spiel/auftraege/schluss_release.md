@@ -1,0 +1,30 @@
+# Schlussrunde: Freigabestand vorbereiten (Helfer, 8.12.2026)
+
+Zweig `schluss/release` (von beta 0.3.159). Keine Versionsnummer erhöht, nichts nach main.
+Laufende Liste: erledigt / offen mit Grund.
+
+## B Cloudflare-Bau „schach-von-grund-auf“
+
+**Befund:** Seit dem 7.12.2026, 18:09 Uhr, meldet fast jeder Push auf beta `failure`
+(24 von etwa 30 Bauten; zuletzt 0.3.158). Erfolgreich waren dazwischen nur einzelne
+Vorschaubauten (beta, paketbau-moebelwurzel). Die Prüfmeldung in GitHub enthält nur die Build-ID,
+kein Protokoll; das Protokoll sieht nur der Autor im Dashboard von Cloudflare. Der Bau von
+`chessfare` (gleiches Repository, ohne Privatgrafik) läuft weiter grün. main (0.3.55) ist
+unberührt und grün.
+
+**Wahrscheinliche Ursache (aus dem Repository):** `skripte/hole-privatgrafik.mjs` klonte bei
+jedem Bau das ganze private Repository `schach-abenteuer-inhalte`. Es ist auf etwa 3,3 GB
+gewachsen (1,5 GB Git-Daten, 944 MB Rohbilder in `ki-roh`, Hörproben, Editor, 53 000 Dateien).
+Das kostet Bauzeit und Platte im Bau-Container und passt zeitlich: Seit dem 7.12. kamen viele
+Rohbilder und Spieltest-Fotos dazu. Den genauen Abbruchgrund (Zeit, Platte, Speicher) kann nur das
+Protokoll bestätigen.
+
+**Behoben:** Der Bau holt jetzt ohne Dateiinhalte (`--filter=blob:none`) und checkt nur die
+Ordner aus, die der Paketbau liest (`spiel`, `modern-exteriors`, `modern-interiors`,
+`modern-farm`, `modern-office`, `hafen-16`): 1,2 GB statt 3,3 GB, 30 s statt mehrerer Minuten.
+Geht das nicht, folgt der volle Klon wie bisher. Geprüft: Paket aus Teilklon und vollem Klon
+gleich (`0.3.159-4b459452`, 3026 Dateien). Dauertest `paket/privatgrafik.test.ts`: Jeder Ordner,
+auf den ein Möbel zeigt, ist dabei.
+
+**Beim Autor:** nach dem nächsten Bau von beta im Dashboard nachsehen (Rückfrage in
+AUFGABEN_AUTOR Teil 2).

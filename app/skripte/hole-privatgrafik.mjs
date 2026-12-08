@@ -11,10 +11,15 @@
  * Cloudflare (WORKERS_CI_BRANCH=main) bricht ein fehlender oder falscher Schlüssel den Bau ab.
  * Sonst ginge das Spiel still mit Platzhaltergrafik an echte Leser; so bleibt die alte Fassung
  * online, und das Protokoll von Cloudflare nennt den Grund.
+ * Nur die Ordner, die der Paketbau liest (Schlussrunde 8.12.2026): Das private Repository ist auf
+ * etwa 3,3 GB gewachsen (944 MB Rohbilder in ki-roh, Hörproben, Editor). Der volle Klon bei jedem
+ * Bau kostete Minuten und Plattenplatz; seit dem 7.12.2026 brachen die meisten Bauten bei
+ * Cloudflare ab. Jetzt holt der Bau ohne Dateiinhalte (`--filter=blob:none`) und checkt nur
+ * ORDNER_FUER_DAS_PAKET aus (rund 650 MB). Kann Git das nicht, folgt der volle Klon wie bisher.
  * Aufruf: Teil von `npm run vorbereiten`, vor dem Paketbau.
  */
 import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, rmSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -23,6 +28,19 @@ const ZIEL = resolve(HIER, "../inhalte-privat/quelle");
 const REPOSITORY = "github.com/dobili/schach-abenteuer-inhalte";
 /** Baut Cloudflare gerade die Leser-App (Zweig main)? */
 const LESER_APP = process.env.WORKERS_CI_BRANCH === "main";
+/**
+ * Ordner des privaten Repositorys, aus denen der Paketbau liest: spiel/ (Paket, Musik, Figuren)
+ * und die Grafikpakete, auf die die Möbel mit `quelle` zeigen (inhalte/abenteuer/moebel). Kommt
+ * ein neues Grafikpaket dazu, gehört es hierher; der Dauertest hole-privatgrafik.test.ts prüft das.
+ */
+export const ORDNER_FUER_DAS_PAKET = [
+  "spiel",
+  "modern-exteriors",
+  "modern-interiors",
+  "modern-farm",
+  "modern-office",
+  "hafen-16",
+];
 
 /** Ohne Grafik weiter (Platzhalter), außer beim Bau der Leser-App: dort Abbruch. */
 function ohneGrafik(grund) {
@@ -43,17 +61,40 @@ function hole() {
     ohneGrafik("kein GRAFIK_TOKEN");
     return;
   }
+  const adresse = `https://x-access-token:${schluessel}@${REPOSITORY}`;
+  if (holeTeil(adresse)) {
+    console.log(`Privatgrafik: geholt (nur ${ORDNER_FUER_DAS_PAKET.join(", ")}).`);
+    return;
+  }
+  rmSync(ZIEL, { recursive: true, force: true });
   try {
-    execFileSync(
-      "git",
-      ["clone", "--depth", "1", `https://x-access-token:${schluessel}@${REPOSITORY}`, ZIEL],
-      { stdio: ["ignore", "ignore", "pipe"] },
-    );
-    console.log("Privatgrafik: geholt.");
+    git(["clone", "--depth", "1", adresse, ZIEL]);
+    console.log("Privatgrafik: geholt (ganzes Repository).");
   } catch {
     // Den Fehlertext nicht ausgeben: Er enthielte die Adresse mit dem Schlüssel.
     ohneGrafik("Holen fehlgeschlagen");
   }
 }
 
-hole();
+/** Git ohne Ausgabe (die Fehlertexte enthielten die Adresse mit dem Schlüssel). */
+function git(argumente) {
+  execFileSync("git", argumente, { stdio: ["ignore", "ignore", "pipe"] });
+}
+
+/**
+ * Teilklon: ohne Dateiinhalte klonen, dann nur die Ordner des Pakets auschecken. Ausgabe: ob es
+ * geklappt hat (false bei altem Git oder einem Server ohne Teilklon; dann folgt der volle Klon).
+ */
+function holeTeil(adresse) {
+  try {
+    git(["clone", "--depth", "1", "--filter=blob:none", "--no-checkout", adresse, ZIEL]);
+    git(["-C", ZIEL, "sparse-checkout", "set", "--cone", ...ORDNER_FUER_DAS_PAKET]);
+    git(["-C", ZIEL, "checkout"]);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// Nur als Skript ausführen, nicht beim Import durch den Dauertest.
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) hole();

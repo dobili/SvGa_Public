@@ -256,7 +256,7 @@ Damit trainierst du in einer Woche mehr als in einem Jahr. #sprecher:theo #stimm
 Die Maschine. Die, die nie verliert. #sprecher:theo #stimmung:nachdenklich
 Weiß und Schwarz bauen sich auf, und es spielt gegen sich selbst. Die Züge fallen wie Regen. #sprecher:erzaehler #musik:zero
 Zwölf Sekunden, vielleicht dreizehn, und der schwarze König liegt um. #sprecher:erzaehler
-Ambrose steht über das Tablet gebeugt. So hast du ihn noch nie stehen sehen. #sprecher:erzaehler
+Ambrose steht über das Tablet gebeugt. So hast du ihn noch nie stehen sehen. #sprecher:erzaehler #geist:ambrose
 Noch einmal. #sprecher:ambrose #stimmung:gebannt #musik:ambrose.gebannt
 * [Noch einmal tippen]
 - Eine andere Partie. Ein Opfer in der Mitte, ein Turm, der stehen bleibt, und alles fällt ineinander wie ein Uhrwerk. #sprecher:erzaehler

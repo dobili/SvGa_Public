@@ -55,6 +55,7 @@ VAR spieltBotOle = false
 VAR ausgangHerausfordererOle = ""
 VAR siegeHerausfordererOle = 0
 VAR partienHerausfordererOle = 0
+VAR endeHerausfordererOle = ""
 VAR getroffenBotHerrYilmaz = false
 VAR spieltBotHerrYilmaz = false
 VAR ausgangHerausfordererHerrYilmaz = ""
@@ -65,11 +66,13 @@ VAR spieltBotMelek = false
 VAR ausgangHerausfordererMelek = ""
 VAR siegeHerausfordererMelek = 0
 VAR partienHerausfordererMelek = 0
+VAR endeHerausfordererMelek = ""
 VAR getroffenBotArjun = false
 VAR spieltBotArjun = false
 VAR ausgangHerausfordererArjun = ""
 VAR siegeHerausfordererArjun = 0
 VAR partienHerausfordererArjun = 0
+VAR endeHerausfordererArjun = ""
 VAR getroffenBotNora = false
 VAR spieltBotNora = false
 VAR ausgangHerausfordererNora = ""
@@ -375,9 +378,9 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 - ausgangHerausfordererOle == "niederlage":
     {
     - partienHerausfordererOle >= siegeHerausfordererOle + 2:
-        Schon wieder Schlag, Schlag, Matt! Jeder Schlag hat gesessen. #sprecher:botOle #stimmung:lacht
+        {endeHerausfordererOle == "matt":Schon wieder Schlag, Schlag, Matt! Jeder Schlag hat gesessen.|Schon wieder Schlag, Schlag, gewonnen! Jeder Schlag hat gesessen.} #sprecher:botOle #stimmung:lacht
     - else:
-        Schlag, Schlag, Matt! Hab ich doch gesagt. #sprecher:botOle #stimmung:lacht
+        {endeHerausfordererOle == "matt":Schlag, Schlag, Matt! Hab ich doch gesagt.|Schlag, Schlag, gewonnen! Hab ich doch gesagt.} #sprecher:botOle #stimmung:lacht
     }
 - ausgangHerausfordererOle == "remis":
     Remis. Beide im Kreis gepaddelt. #sprecher:botOle #stimmung:laechelt
@@ -574,7 +577,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     - partienHerausfordererMelek >= siegeHerausfordererMelek + 2:
         Wieder Vollgas. Die Strecke war frei. #sprecher:botMelek #stimmung:lacht
     - else:
-        Freie Linie, Vollgas, Matt. #sprecher:botMelek #stimmung:lacht
+        {endeHerausfordererMelek == "matt":Freie Linie, Vollgas, Matt.|Freie Linie, Vollgas, Ziel.} #sprecher:botMelek #stimmung:lacht
     }
 - ausgangHerausfordererMelek == "remis":
     Remis. Kopf an Kopf ins Ziel. #sprecher:botMelek #stimmung:laechelt
@@ -672,7 +675,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     - partienHerausfordererArjun >= siegeHerausfordererArjun + 2:
         Wieder kurz, lang, kurz. Empfang gut. #sprecher:botArjun #stimmung:lacht
     - else:
-        Kurz, lang, kurz: Matt. #sprecher:botArjun #stimmung:lacht
+        {endeHerausfordererArjun == "matt":Kurz, lang, kurz: Matt.|Kurz, lang, kurz: Sieg.} #sprecher:botArjun #stimmung:lacht
     }
 - ausgangHerausfordererArjun == "remis":
     Remis. Rauschen auf beiden Seiten. #sprecher:botArjun #stimmung:laechelt

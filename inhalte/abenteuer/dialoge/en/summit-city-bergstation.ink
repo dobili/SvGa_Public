@@ -180,7 +180,7 @@ What is he saying? #sprecher:victor #stimmung:ueberrascht #pause:2
 * [“Who?”]
 - The one you talk to. I wrote you that I believe you. #sprecher:victor #stimmung:nachdenklich
 Because of the board. #sprecher:victor #stimmung:nachdenklich
-You glance at Ambrose. He nods. #sprecher:erzaehler #pause
+You glance at Ambrose. He nods. #sprecher:erzaehler #pause #geist:ambrose
 * [“He says your ancestor was conscientious and insufferable.”]
 - And that he waited a lifetime and longer for this move. #sprecher:erzaehler
 What's it like? The move. #sprecher:victor #stimmung:laechelt

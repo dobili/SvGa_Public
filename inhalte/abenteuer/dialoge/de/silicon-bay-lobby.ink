@@ -199,7 +199,7 @@ Mein Vater sagt, es war die einzige Zeitverschwendung, die er sich erlaubt hat. 
 ~ notizbuchseiteFotografiert = true
 {tabletNachtGesehen:Du machst ein Foto für Juno.|Juno macht ein Foto.} Der Blitz spiegelt sich in der Scheibe. Auf dem Foto sind alle Züge der linken Seite zu lesen. #sprecher:erzaehler
 {(not abschiedGesehen and not ambroseSchweigt()):
-    Ambrose steht vor dem Glas, die Hand erhoben, und rührt es nicht an. #sprecher:erzaehler
+    Ambrose steht vor dem Glas, die Hand erhoben, und rührt es nicht an. #sprecher:erzaehler #geist:ambrose
     Er hat sie aufgehoben. Meine Züge – in einem Buch. #sprecher:ambrose #stimmung:lacht
 }
 -> END

@@ -55,6 +55,7 @@ VAR spieltBotOle = false
 VAR ausgangHerausfordererOle = ""
 VAR siegeHerausfordererOle = 0
 VAR partienHerausfordererOle = 0
+VAR endeHerausfordererOle = ""
 VAR getroffenBotHerrYilmaz = false
 VAR spieltBotHerrYilmaz = false
 VAR ausgangHerausfordererHerrYilmaz = ""
@@ -65,11 +66,13 @@ VAR spieltBotMelek = false
 VAR ausgangHerausfordererMelek = ""
 VAR siegeHerausfordererMelek = 0
 VAR partienHerausfordererMelek = 0
+VAR endeHerausfordererMelek = ""
 VAR getroffenBotArjun = false
 VAR spieltBotArjun = false
 VAR ausgangHerausfordererArjun = ""
 VAR siegeHerausfordererArjun = 0
 VAR partienHerausfordererArjun = 0
+VAR endeHerausfordererArjun = ""
 VAR getroffenBotNora = false
 VAR spieltBotNora = false
 VAR ausgangHerausfordererNora = ""
@@ -375,9 +378,9 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 - ausgangHerausfordererOle == "niederlage":
     {
     - partienHerausfordererOle >= siegeHerausfordererOle + 2:
-        Stroke, stroke, mate again! Every stroke counted. #sprecher:botOle #stimmung:lacht
+        {endeHerausfordererOle == "matt":Stroke, stroke, mate again! Every stroke counted.|Stroke, stroke, won again! Every stroke counted.} #sprecher:botOle #stimmung:lacht
     - else:
-        Stroke, stroke, mate! Told you so. #sprecher:botOle #stimmung:lacht
+        {endeHerausfordererOle == "matt":Stroke, stroke, mate! Told you so.|Stroke, stroke, won! Told you so.} #sprecher:botOle #stimmung:lacht
     }
 - ausgangHerausfordererOle == "remis":
     A draw. We both paddled in circles. #sprecher:botOle #stimmung:laechelt
@@ -574,7 +577,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     - partienHerausfordererMelek >= siegeHerausfordererMelek + 2:
         Full throttle again. The road was clear. #sprecher:botMelek #stimmung:lacht
     - else:
-        Open file, full throttle, mate. #sprecher:botMelek #stimmung:lacht
+        {endeHerausfordererMelek == "matt":Open file, full throttle, mate.|Open file, full throttle, finish line.} #sprecher:botMelek #stimmung:lacht
     }
 - ausgangHerausfordererMelek == "remis":
     A draw. Neck and neck over the line. #sprecher:botMelek #stimmung:laechelt
@@ -672,7 +675,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     - partienHerausfordererArjun >= siegeHerausfordererArjun + 2:
         Short, long, short again. Reception good. #sprecher:botArjun #stimmung:lacht
     - else:
-        Short, long, short: mate. #sprecher:botArjun #stimmung:lacht
+        {endeHerausfordererArjun == "matt":Short, long, short: mate.|Short, long, short: win.} #sprecher:botArjun #stimmung:lacht
     }
 - ausgangHerausfordererArjun == "remis":
     A draw. Static on both ends. #sprecher:botArjun #stimmung:laechelt

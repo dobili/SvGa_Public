@@ -88,7 +88,7 @@ No tree. No pigeon. #sprecher:ambrose #stimmung:ueberrascht
 Not even a rat. #sprecher:ambrose #stimmung:ueberrascht
 I've lived in port cities. I know what a city without rats looks like: it doesn't exist. #sprecher:ambrose #stimmung:laechelt
 Where do the animals live here? #sprecher:ambrose #stimmung:laechelt
-They interfere with the sensors. #sprecher:victor #stimmung:bitter
+They interfere with the sensors. #sprecher:victor #stimmung:bitter #stelle:victor>69,33
 * [Turn around]
 - {rivale} is standing behind you, all in white. {rv_Er} looks as if {rv_er} hasn't slept. #sprecher:erzaehler
 You came. #sprecher:victor #stimmung:ueberrascht
@@ -262,7 +262,7 @@ You wake up because it's bright. Ten past three. #sprecher:erzaehler #musik:zero
 A white, flickering light runs across the ceiling. #sprecher:erzaehler
 The tablet stands open in its keyboard case on the desk. On it ZERO is playing against itself, twelve seconds, then the next game. #sprecher:erzaehler
 In the corner: “Game 1847”. #sprecher:erzaehler
-You didn't switch it on. Ambrose sits in front of it, on the edge of the chair. #sprecher:erzaehler
+You didn't switch it on. Ambrose sits in front of it, on the edge of the chair. #sprecher:erzaehler #geist:ambrose
 The light passes right through him. #sprecher:erzaehler
 * [“How did you turn it on?”]
 - I don't know. I wished for it. #sprecher:ambrose #stimmung:gebannt
@@ -299,7 +299,7 @@ In a box a child gives away. #sprecher:ambrose #stimmung:gebannt
 - He turns around. #sprecher:erzaehler
 What about you? #sprecher:ambrose #stimmung:nachdenklich
 * [“Seventy-one percent. Then what am I?”]
-- Ambrose looks at you. He opens his mouth. #sprecher:erzaehler
+- Ambrose looks at you. He opens his mouth. #sprecher:erzaehler #geist:ambrose
 * [Wait]
 - On the tablet Game 1853 begins, and his eyes go to it. Only for a moment. #sprecher:erzaehler
 But they go. He doesn't answer. #sprecher:erzaehler

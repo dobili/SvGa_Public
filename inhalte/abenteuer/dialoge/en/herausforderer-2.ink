@@ -39,6 +39,7 @@ VAR spieltBotHenry = false
 VAR ausgangHerausfordererHenry = ""
 VAR siegeHerausfordererHenry = 0
 VAR partienHerausfordererHenry = 0
+VAR endeHerausfordererHenry = ""
 VAR getroffenBotMoritz = false
 VAR spieltBotMoritz = false
 VAR ausgangHerausfordererMoritz = ""
@@ -157,16 +158,16 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     - siegeHerausfordererHenry >= 3:
         Okay. Luis says I should look first and give check after. Maybe I'll try it. #sprecher:botHenry #stimmung:laechelt
     - siegeHerausfordererHenry == 2:
-        Checkmate again. On me this time. How does that work? #sprecher:botHenry #stimmung:ueberrascht
+        {endeHerausfordererHenry == "matt":Checkmate again. On me this time. How does that work?|Lost again. Me this time. How does that work?} #sprecher:botHenry #stimmung:ueberrascht
     - else:
-        What? Mate? But I was going to mate you! #sprecher:botHenry #stimmung:ueberrascht
+        {endeHerausfordererHenry == "matt":What? Mate? But I was going to mate you!|What? I lost? But I was going to mate you!} #sprecher:botHenry #stimmung:ueberrascht
     }
 - ausgangHerausfordererHenry == "niederlage":
     {
     - partienHerausfordererHenry >= siegeHerausfordererHenry + 2:
-        Checkmate again! Twice in a row! #sprecher:botHenry #stimmung:lacht
+        {endeHerausfordererHenry == "matt":Checkmate again! Twice in a row!|Won again! Twice in a row!} #sprecher:botHenry #stimmung:lacht
     - else:
-        Mate! Told you so. Right away! #sprecher:botHenry #stimmung:lacht
+        {endeHerausfordererHenry == "matt":Mate! Told you so. Right away!|Won! Told you so. Right away!} #sprecher:botHenry #stimmung:lacht
     }
 - ausgangHerausfordererHenry == "remis":
     A draw? Man. I went too fast. #sprecher:botHenry #stimmung:laechelt

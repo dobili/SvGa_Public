@@ -88,7 +88,7 @@ Kein Baum. Keine Taube. #sprecher:ambrose #stimmung:ueberrascht
 Nicht einmal eine Ratte. #sprecher:ambrose #stimmung:ueberrascht
 Ich habe in Hafenstädten gelebt. Ich weiß, wie eine Stadt ohne Ratten aussieht: gar nicht. #sprecher:ambrose #stimmung:laechelt
 Wo wohnen hier die Tiere? #sprecher:ambrose #stimmung:laechelt
-Die stören die Sensoren. #sprecher:victor #stimmung:bitter
+Die stören die Sensoren. #sprecher:victor #stimmung:bitter #stelle:victor>69,33
 * [Dich umdrehen]
 - {rivale} steht hinter euch, ganz in Weiß. {rv_Er} sieht aus, als hätte {rv_er} nicht geschlafen. #sprecher:erzaehler
 Ihr seid gekommen. #sprecher:victor #stimmung:ueberrascht
@@ -262,7 +262,7 @@ Du wachst auf, weil es hell ist. Zehn nach drei. #sprecher:erzaehler #musik:zero
 Ein weißes, flackerndes Licht läuft über die Decke. #sprecher:erzaehler
 Das Tablet steht aufgeklappt in seiner Tastaturhülle auf dem Schreibtisch. ZERO spielt darauf gegen sich selbst, zwölf Sekunden, dann die nächste. #sprecher:erzaehler
 In der Ecke: „Partie 1847“. #sprecher:erzaehler
-Du hast es nicht eingeschaltet. Ambrose sitzt davor, auf der Kante des Stuhls. #sprecher:erzaehler
+Du hast es nicht eingeschaltet. Ambrose sitzt davor, auf der Kante des Stuhls. #sprecher:erzaehler #geist:ambrose
 Das Licht geht durch ihn hindurch. #sprecher:erzaehler
 * [„Wie hast du das angemacht?“]
 - Ich weiß es nicht. Ich habe es mir gewünscht. #sprecher:ambrose #stimmung:gebannt
@@ -299,7 +299,7 @@ In einer Schachtel, die ein Kind verschenkt. #sprecher:ambrose #stimmung:gebannt
 - Er dreht sich um. #sprecher:erzaehler
 Was ist mit dir? #sprecher:ambrose #stimmung:nachdenklich
 * [„Einundsiebzig Prozent. Was bin dann ich?“]
-- Ambrose sieht dich an. Er öffnet den Mund. #sprecher:erzaehler
+- Ambrose sieht dich an. Er öffnet den Mund. #sprecher:erzaehler #geist:ambrose
 * [Warten]
 - Auf dem Tablet beginnt Partie 1853, und sein Blick geht hin. Nur einen Augenblick. #sprecher:erzaehler
 Aber er geht hin. Er antwortet nicht. #sprecher:erzaehler

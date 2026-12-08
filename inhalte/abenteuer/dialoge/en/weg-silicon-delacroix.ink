@@ -239,14 +239,17 @@ On the aft deck stand containers marked “Flood Relief”. One is open: sandbag
 
 === delfin ===
 {angesehenDelfin:
-    The water is calm. {(not abschiedGesehen and not ambroseSchweigt()):Ambrose stands at the bow, looking ahead.} #sprecher:erzaehler
+    The water is calm. #sprecher:erzaehler
+    {not abschiedGesehen and not ambroseSchweigt():
+        Ambrose stands at the bow, looking ahead. #sprecher:erzaehler #geist:ambrose
+    }
     -> END
 }
 ~ angesehenDelfin = true
 Beside the ship a dolphin leaps, gray and gleaming, and is gone again. #sprecher:erzaehler #klang:delfin
 {not ankunftPortDelacroixGesehen: Mama cries out like a child. #sprecher:erzaehler}
 {bugGesehen and (not abschiedGesehen and not ambroseSchweigt()):
-    You turn around to Ambrose. He didn't see it. #sprecher:erzaehler
+    You turn around to Ambrose. He didn't see it. #sprecher:erzaehler #geist:ambrose
     He is looking ahead, at the coast. #sprecher:erzaehler
 }
 -> END
@@ -257,7 +260,7 @@ Beside the ship a dolphin leaps, gray and gleaming, and is gone again. #sprecher
 {bugGesehen: -> END}
 ~ bugGesehen = true
 Mama spends a lot of time at the railing. The two of you play on Juno's travel board, which slides around with every wave – she wins more often. #sprecher:erzaehler
-Ambrose stands at the bow. He used to greet your mistakes with a sigh. #sprecher:erzaehler #musik:ambrose.verzerrt
+Ambrose stands at the bow. He used to greet your mistakes with a sigh. #sprecher:erzaehler #musik:ambrose.verzerrt #geist:ambrose
 Now he says the move number. #sprecher:erzaehler
 Move fourteen. #sprecher:ambrose #stimmung:nachdenklich
 * [“What happened there?”]

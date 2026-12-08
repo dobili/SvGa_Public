@@ -41,6 +41,8 @@ VAR rv_sein = "sein"
 VAR rv_Sein = "Sein"
 VAR held = "Du"
 VAR zugerratenTurm = false
+VAR zugerratenVorne = false
+VAR halbfinaleVorne = false
 VAR arenaGesehen = false
 VAR ausgangCapitalArenaRunde1 = ""
 VAR ausgangCapitalArenaRunde2 = ""
@@ -268,7 +270,7 @@ He measured it. Unfortunately it's true. #sprecher:victor #stimmung:lacht
 Play well against her. Really well. #sprecher:victor #stimmung:nachdenklich
 She deserves to have someone play well against her today. #sprecher:victor #stimmung:nachdenklich
 {rivale} leaves before you can ask what that meant. #sprecher:erzaehler
-Ambrose stands at the barrier, watching the arbiters set the clocks. #sprecher:erzaehler
+Ambrose stands at the barrier, watching the arbiters set the clocks. #sprecher:erzaehler #geist:ambrose
 {halbzeit >= 2:
     Patience against Bea, a quiet move against Marcus. You didn't play anything new, {held}. #sprecher:ambrose #stimmung:laechelt
     You remembered. #sprecher:ambrose #stimmung:laechelt
@@ -402,18 +404,21 @@ Then I'll learn that you didn't need me. That would be a lovely day too. #sprech
 // sucht den besten Engine-Zug der echten Partie; nur wenn es ein Turmzug ist (zugerratenTurm, setzt
 // die Hülle), erzählen die Zeilen den Turm wie im Roman, sonst ohne Figur.
 === halbfinale_turm ===
+// Spieltest Akt 4 (268): Steht der Held klar vorn (zugerratenVorne, die Hülle zählt das Material),
+// erzählt der Text keine Not. Ambrose greift das beim Abschied auf (halbfinaleVorne).
+~ halbfinaleVorne = zugerratenVorne
 {zugerratenTurm:
-    You see something. Not a rescue. #sprecher:erzaehler #musik:aus
+    {zugerratenVorne:You are already doing well. But you see something more.|You see something. Not a rescue: an attack.} #sprecher:erzaehler #musik:aus
     A rook, and a square right in the middle of his position. The pawn would be gone, and behind it is his king. #sprecher:erzaehler
 - else:
-    You see something. Not a rescue. #sprecher:erzaehler #musik:aus
+    {zugerratenVorne:You are already doing well. But you see something more.|You see something. Not a rescue: an attack.} #sprecher:erzaehler #musik:aus
     There's a move. It looks wrong, and behind it is his king. #sprecher:erzaehler
 }
 You count attackers and defenders. Then you look for the quiet move for him. #sprecher:erzaehler
 Is there one? It's too deep. #sprecher:erzaehler
 // Lektorat 19.11.2026: „Ein einziges Mal. Heute.“ In der Wiederholungspartie ruft man ihn nicht noch einmal.
 {ambroseImHalbfinaleGerufen:
-    Ambrose is standing behind you. You called him once. #sprecher:erzaehler
+    Ambrose is standing behind you. You called him once. #sprecher:erzaehler #geist:ambrose
     This time you count alone. #sprecher:erzaehler
 }
 + {not ambroseImHalbfinaleGerufen} [“Ambrose.”]
@@ -456,7 +461,7 @@ I didn't see it. I haven't really looked at a board since spring. #sprecher:kade
 I used to be really good. In eighth grade. #sprecher:kade #stimmung:bitter
 * [“Then you still are. Ask Nova.”]
 - {ambroseImHalbfinaleGerufen or mentorzugFreiGespielt: -> halbfinale_mit_dir}
-Ambrose stands beside the board. #sprecher:erzaehler
+Ambrose stands beside the board. #sprecher:erzaehler #geist:ambrose
 You didn't call me. #sprecher:ambrose #stimmung:froh
 I only watched. It was a lovely day. #sprecher:ambrose #stimmung:froh
 -> halbfinale_zum_gang
@@ -529,7 +534,7 @@ And watch the back rank. #sprecher:mutter #stimmung:laechelt
 -> vor_dem_finale_ambrose
 
 === vor_dem_finale_ambrose ===
-Ambrose stands at the vending machine as if trying one last time to understand something. #sprecher:erzaehler #musik:ambrose.scherzo
+Ambrose stands at the vending machine as if trying one last time to understand something. #sprecher:erzaehler #musik:ambrose.scherzo #geist:ambrose
 * [“You put money in, and something falls out.”]
 - That much I've grasped. I only wonder who's sitting inside. #sprecher:ambrose #stimmung:lacht
 I'm saying nothing today. Not a word, not before, not during. #sprecher:ambrose #stimmung:laechelt

@@ -196,7 +196,8 @@ She sings softly while she works, something in French that sounds very old. #spr
 At the other end Remy is tuning his trumpet. He looks at the cart. #sprecher:erzaehler #schwenk:remy
 Then he looks away. #sprecher:erzaehler
 * [Go to the tent]
-- In the evening there's a postcard at your spot in the tent, forwarded by Juno. On the front, a bridge in the rain. #sprecher:erzaehler #musik:riverton.postkarte #uhr:abend #schwenk:held
+- Remy packs away his trumpet. He and Lou head out, down to the harbour. #sprecher:erzaehler #uhr:abend #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei
+In the evening there's a postcard at your spot in the tent, forwarded by Juno. On the front, a bridge in the rain. #sprecher:erzaehler #musik:riverton.postkarte #schwenk:held
 “Maple Falls! We play under the old stone bridge now.” #sprecher:erzaehler
 “We've got a roof, no walls. Tamsin says that counts as a pavilion.” #sprecher:erzaehler
 “Eleven kids last Saturday. The stone sits in the middle.” #sprecher:erzaehler

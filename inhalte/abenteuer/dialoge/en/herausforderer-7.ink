@@ -209,7 +209,7 @@ New hat, new idea. Will you play? #sprecher:botFiona #stimmung:laechelt
 {ambroseFehlt(): ->->}
 {
 - einschaetzungGrob == "leichter":
-    She looks for the feather and forgets the hat. Play soberly, and her beauty fizzles out. #sprecher:ambrose #stimmung:nachdenklich
+    She looks for the feather and forgets the hat. Play simply and safely, and her beauty fizzles out. #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzungGrob == "gleich":
     She has a sense for the beautiful, like the ladies in the salons. Where she looks for the elegant move, the simple one is often enough for you. #sprecher:ambrose #stimmung:nachdenklich
 - else:
@@ -258,9 +258,9 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     - siegeHerausfordererFiona >= 3:
         I'll sew you a hat. A very plain one. You like that. #sprecher:botFiona #stimmung:laechelt
     - siegeHerausfordererFiona == 2:
-        Played too beautifully again. You stay plain. #sprecher:botFiona #stimmung:ueberrascht
+        Again I wanted to win too beautifully. And you just play it safe. #sprecher:botFiona #stimmung:ueberrascht
     - else:
-        You were sober and I was too beautiful. I'll remember that. #sprecher:botFiona #stimmung:ueberrascht
+        You simply played well, and I wanted to win too beautifully. I'll remember that. #sprecher:botFiona #stimmung:ueberrascht
     }
 - ausgangHerausfordererFiona == "niederlage":
     {

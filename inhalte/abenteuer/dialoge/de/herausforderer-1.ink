@@ -39,6 +39,7 @@ VAR spieltBotTom = false
 VAR ausgangHerausfordererTom = ""
 VAR siegeHerausfordererTom = 0
 VAR partienHerausfordererTom = 0
+VAR endeHerausfordererTom = ""
 VAR getroffenBotMarie = false
 VAR spieltBotMarie = false
 VAR ausgangHerausfordererMarie = ""
@@ -167,7 +168,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     - partienHerausfordererTom >= siegeHerausfordererTom + 2:
         Noch mal geklappt! Alle Figuren auf einmal, wie geplant! #sprecher:botTom #stimmung:lacht
     - else:
-        Matt! Hast du das gesehen? Es hat geklappt! #sprecher:botTom #stimmung:lacht
+        {endeHerausfordererTom == "matt":Matt! Hast du das gesehen? Es hat geklappt!|Gewonnen! Hast du das gesehen? Es hat geklappt!} #sprecher:botTom #stimmung:lacht
     }
 - ausgangHerausfordererTom == "remis":
     Unentschieden? Das gibt's? Das muss ich meiner Schwester erzählen. #sprecher:botTom #stimmung:laechelt

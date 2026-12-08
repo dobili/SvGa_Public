@@ -160,7 +160,7 @@ You don't know. #sprecher:erzaehler #pause:2
     There's nothing more to play for. Draw? #sprecher:victor #stimmung:laechelt
     -> verzaehlt ->
 }
-Ambrose stands beside the table and looks at the whole board. He is crying. #sprecher:erzaehler #stimmung:weintUndLaechelt #musik:aus
+Ambrose stands beside the table and looks at the whole board. He is crying. #sprecher:erzaehler #stimmung:weintUndLaechelt #musik:aus #geist:ambrose
 The tears run down his face, and he is smiling. #sprecher:erzaehler #stimmung:weintUndLaechelt #pause:3
 A hundred and sixty years. And it's beautiful. #sprecher:ambrose #stimmung:weintUndLaechelt
 It's finished. Someone played it to the end. #sprecher:ambrose #stimmung:nachdenklich

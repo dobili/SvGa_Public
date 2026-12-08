@@ -5,6 +5,10 @@ GEPRUEFT: Die Stelle passt, mit Grund. Bericht: docs/spiel/auftraege/auftritt_26
 """
 
 GEPRUEFT: dict[str, str] = {
+    "beamt:victor:silicon-bay-aussen.ankunft_zu_fuss@siliconBay.aussen": (
+        "{rivale} spricht von hinten („Die stören die Sensoren.“), erst danach dreht sich der Held um "
+        "(„Dich umdrehen“); {rivale} stand außer Bild hinter ihnen an der Glasbrücke (Spieltest Akt 3, 082)"
+    ),
     "beamt:victor:ironwood-aussen.kauf@ironwood.aussen": (
         "Zeitsprung: „Es dauert neun Tage.“ Die Zeile davor stellt auch den Helden um (#stelle:held), "
         "die Szene beginnt neu vor der Kantine; ein Schnitt, kein Wegspringen vor den Augen des Spielers"

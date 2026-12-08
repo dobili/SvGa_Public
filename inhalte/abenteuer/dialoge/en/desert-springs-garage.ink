@@ -187,7 +187,7 @@ The hand of someone who has felt the ground give way. #sprecher:erzaehler
     She stares at you. #sprecher:erzaehler #musik:atme
     * * [“Remember what you said about the sacrifice?”]
     - - “He sacrificed correctly and then got scared. You said so yourself.” #sprecher:erzaehler
-    “Your position isn't lost yet. Look at it and count.” #sprecher:erzaehler
+    “Stop rushing. Look at it and count, then you'll know how it really stands.” #sprecher:erzaehler
     It's quiet in the garage. Tomás has lowered his wrench. #sprecher:erzaehler
     Mira pulls her hand back and sits on her fingers. She looks, for a long time, her tongue between her teeth. #sprecher:erzaehler #musik:mira.held
 * [Stay silent]
@@ -316,7 +316,7 @@ Who played this? #sprecher:mira #stimmung:ueberrascht
 - But he hesitated afterwards. This here is nonsense. #sprecher:mira #stimmung:nachdenklich
 That's fear. #sprecher:mira #stimmung:nachdenklich
 He sacrificed correctly and then got scared. Tell him that. #sprecher:mira #stimmung:nachdenklich
-Ambrose is sitting on an oil drum. For the third time since his death. #sprecher:erzaehler #musik:aus
+Ambrose is sitting on an oil drum. For the third time since his death. #sprecher:erzaehler #musik:aus #geist:ambrose
 It was right. It was right the whole time. #sprecher:ambrose #stimmung:still
 I would have won the match. If after his bishop move I had taken one breath and counted. #sprecher:ambrose #stimmung:bitter
 I believed my mistake was the courage. My mistake came afterwards. #sprecher:ambrose #stimmung:nachdenklich

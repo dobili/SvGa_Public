@@ -95,7 +95,13 @@ export function standNachPartie(
       : stand.clubs;
   const dialogvariablen = {
     ...stand.dialogvariablen,
-    ...variablenNachPartie(begegnung, ergebnis.ausgang, stand.dialogvariablen, ergebnis.halbzuege),
+    ...variablenNachPartie(
+      begegnung,
+      ergebnis.ausgang,
+      stand.dialogvariablen,
+      ergebnis.halbzuege,
+      ergebnis.ende?.art ?? null,
+    ),
     ...(ort
       ? variablenNachNadel(ort.kennung, clubs.find((c) => c.kennung === ort.kennung)?.nadel ?? null)
       : {}),

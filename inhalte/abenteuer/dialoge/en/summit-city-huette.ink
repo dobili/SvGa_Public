@@ -49,6 +49,7 @@ VAR erinnerungHastingsBesprochen = false
 VAR victorKriseGesehen = false
 VAR victorSeiteGegeben = false
 VAR ausgangSummitCityClubkampf = ""
+VAR endeSummitCityClubkampf = ""
 VAR nadelSummitCity = 0
 VAR clubkampfSummitCityNadel = 0
 VAR kitGetroffen = false
@@ -256,7 +257,7 @@ Again, once you know. Not before. #sprecher:ward #stimmung:nachdenklich
     She takes the silver peak from the mantelpiece. A draw is enough. #sprecher:erzaehler
     -> ward_nadel
 }
-She plays it out to the end, every move, down to the last pawn. Then she leans back and looks at you for a long time. #sprecher:erzaehler
+{endeSummitCityClubkampf == "matt":She plays it out to the end, every move, until her king has no square left.|She plays it out to the end, every move, down to the last pawn.} Then she leans back and looks at you for a long time. #sprecher:erzaehler
 You beat me. Good. #sprecher:ward #stimmung:neutral #pause
 She takes the silver peak from the mantelpiece. She doesn't hand it to you. #sprecher:erzaehler
 Now show me how. #sprecher:ward #stimmung:nachdenklich
@@ -269,7 +270,7 @@ The thought. #sprecher:ward #stimmung:nachdenklich
 That you counted as well as you could, and then went for it. #sprecher:erzaehler
 You hoped. #sprecher:ward #stimmung:ueberrascht
 * [“Yes.”]
-- In an endgame. For forty years I believed there was nothing to hope for in an endgame. #sprecher:ward #stimmung:nachdenklich
+- {endeSummitCityClubkampf == "matt":Against me. For forty years I believed there was nothing to hope for against me. You didn't even let it reach the endgame.|In an endgame. For forty years I believed there was nothing to hope for in an endgame.} #sprecher:ward #stimmung:nachdenklich
 Only things to know. #sprecher:ward #stimmung:nachdenklich
 {erinnerungHastingsBesprochen:She smiles, for the second time in six days.|Then she smiles. It makes her twenty years younger.} #sprecher:erzaehler
 There you see how old one can get without being finished. #sprecher:ward #stimmung:laechelt

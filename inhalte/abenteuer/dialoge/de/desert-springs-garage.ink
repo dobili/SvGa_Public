@@ -187,7 +187,7 @@ Die Hand von jemandem, unter dem der Boden weggebrochen ist. #sprecher:erzaehler
     Sie starrt dich an. #sprecher:erzaehler #musik:atme
     * * [„Weißt du noch, was du über das Opfer gesagt hast?“]
     - - „Er hat richtig geopfert und dann Angst gekriegt. Du hast es selbst gesagt.“ #sprecher:erzaehler
-    „Deine Stellung ist noch nicht verloren. Guck hin und zähl.“ #sprecher:erzaehler
+    „Hör auf zu rennen. Guck hin und zähl, dann weißt du, wie es wirklich steht.“ #sprecher:erzaehler
     In der Garage ist es still. Tomás hat den Schraubenschlüssel sinken lassen. #sprecher:erzaehler
     Mira zieht die Hand zurück und setzt sich auf ihre Finger. Sie sieht hin, lange, die Zunge zwischen den Zähnen. #sprecher:erzaehler #musik:mira.held
 * [Schweigen]
@@ -316,7 +316,7 @@ Wer hat das gespielt? #sprecher:mira #stimmung:ueberrascht
 - Der hat aber danach gezögert. Das hier ist Quatsch. #sprecher:mira #stimmung:nachdenklich
 Das ist Angst. #sprecher:mira #stimmung:nachdenklich
 Er hat richtig geopfert und dann Angst gekriegt. Sag ihm das. #sprecher:mira #stimmung:nachdenklich
-Ambrose sitzt auf einem Ölkanister. Zum dritten Mal in seinem Tod. #sprecher:erzaehler #musik:aus
+Ambrose sitzt auf einem Ölkanister. Zum dritten Mal in seinem Tod. #sprecher:erzaehler #musik:aus #geist:ambrose
 Es hat gestimmt. Es hat die ganze Zeit gestimmt. #sprecher:ambrose #stimmung:still
 Ich hätte das Match gewonnen. Wenn ich nach seinem Läuferzug einmal durchgeatmet und gezählt hätte. #sprecher:ambrose #stimmung:bitter
 Ich habe geglaubt, mein Fehler sei der Mut gewesen. Mein Fehler kam danach. #sprecher:ambrose #stimmung:nachdenklich

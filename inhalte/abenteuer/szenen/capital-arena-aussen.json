@@ -828,6 +828,16 @@
       "name": "junoAbschied",
       "feld": [42, 35],
       "blick": "links"
+    },
+    {
+      "name": "victorAbschied",
+      "feld": [43, 38],
+      "blick": "rechts"
+    },
+    {
+      "name": "grahamAbschied",
+      "feld": [44, 38],
+      "blick": "links"
     }
   ],
   "belebung": [

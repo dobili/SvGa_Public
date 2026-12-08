@@ -19,6 +19,7 @@ VAR abeGetroffen = false
 VAR ausgangGhostTownFernpartie = ""
 VAR finaleBesprochen = false
 VAR rivalin = false
+VAR halbfinaleVorne = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
 VAR rv_Er = "Er"
@@ -83,12 +84,12 @@ A minibus with “RIVERTON” spelled out in tape. #sprecher:erzaehler
 A turquoise truck with steam rising from it. A pickup with a toothpick hanging from the rearview mirror. #sprecher:erzaehler
 They all came. #sprecher:mutter #stimmung:ueberrascht
 * [Look at the steps]
-- Coach Delgado is counting heads. Mrs. Okafor, very upright, next to Mr. Boateng in his best hat. #sprecher:erzaehler #schwenk:held
-Slick on the railing, with three kids. #sprecher:erzaehler
-Big Joe takes up two steps by himself. Dr. Lin without her lab coat. #sprecher:erzaehler
-Miss Odile, Remy, Lou. Mira on Tomás's shoulders – Dot in hair curlers. #sprecher:erzaehler
-Ward stands a little apart and studies everything as if it were a position. #sprecher:erzaehler
-Eight clubs. Eight pins on your jacket, and each one has a face. #sprecher:erzaehler #pause
+- Coach Delgado is counting heads. Mrs. Okafor, very upright, next to Mr. Boateng in his best hat. #sprecher:erzaehler #schwenk:coachDelgadoTreppe
+Slick on the railing, with three kids. #sprecher:erzaehler #schwenk:slickTreppe
+Big Joe takes up two steps by himself. Dr. Lin without her lab coat. #sprecher:erzaehler #schwenk:bigJoeTreppe
+Miss Odile, Remy, Lou. Mira on Tomás's shoulders – Dot in hair curlers. #sprecher:erzaehler #schwenk:odileTreppe
+Ward stands a little apart and studies everything as if it were a position. #sprecher:erzaehler #schwenk:wardTreppe
+Eight clubs. Eight pins on your jacket, and each one has a face. #sprecher:erzaehler #pause #schwenk:held
 This is going in the journal. I brought two. #sprecher:juno #stimmung:froh
 One for the pins, one for the faces. #sprecher:juno #stimmung:froh
 -> END
@@ -120,8 +121,8 @@ Sixteen points for Silver, twenty-two for Gold. You have … {ligapunkte()}. #sp
     Bronze League. You're in, and I couldn't care less about anything else. #sprecher:juno #stimmung:froh
 }
 At the tournament desk stand Dr. Lin with a folder and a girl in a sweater that's too big for her. #sprecher:erzaehler
-Nova turns around. She sees you from across the whole hall and nods – once. #sprecher:erzaehler #pause
-The tournament director holds a list above her head. Anyone playing checks in with her; the first round starts soon. #sprecher:erzaehler
+Nova turns around. She sees you from across the whole hall and nods – once. #sprecher:erzaehler #pause #schwenk:nova
+The tournament director holds a list above her head. Anyone playing checks in with her; the first round starts soon. #sprecher:erzaehler #schwenk:held
 ~ gibFund("teilnehmerausweis")
 * [Pin on your player badge]
 - Today there's calm at the board. And today people play honestly. #sprecher:ambrose #stimmung:froh
@@ -185,9 +186,9 @@ This is three thousand. And not a single one is smoking. #sprecher:ambrose #stim
 // fand danach nur noch „Auf der Treppe … still geworden“, ohne Abspann und Epilog (schwacher
 // Spieler im Spieler-Durchlauf, 19.11.2026). So beginnt der Abschied nach dem Neuladen von vorn.
 The evening is long and golden. Kids from eight towns are running around between the flagpoles. #sprecher:erzaehler #musik:abschied.treppe #uhr:abend #licht:abend
-You sit down on the steps, right at the top. #sprecher:erzaehler
+You sit down on the steps, right at the top. #sprecher:erzaehler #gehe:held>39,30
 You lay the old board on the step and set out the pieces from Juno's travel board on it. The final position of the correspondence game, just as it stood in the saloon. #sprecher:erzaehler
-He sits beside you, hands on his knees. You can see the flags through him. #sprecher:erzaehler
+He sits beside you, hands on his knees. You can see the flags through him. #sprecher:erzaehler #geist:ambrose
 * [“Did you see it?”]
 - Every move. I stood by the wall and bit my tongue. #sprecher:ambrose #stimmung:laechelt
 The grandmaster looked at me as if she knew. #sprecher:ambrose #stimmung:laechelt
@@ -195,11 +196,11 @@ I wished you would notice it. That you would play like that afterwards, I didn't
 * [“Was it right?”]
 - I don't know. I didn't calculate it. #sprecher:ambrose #stimmung:lacht
 I didn't want to. #sprecher:ambrose #stimmung:lacht
-Down below, {rivale} and Graham Hale walk side by side, the score sheet between them, each holding one corner. There is no pen in the father's hand. #sprecher:erzaehler
+Down below, {rivale} and Graham Hale walk side by side, the score sheet between them, each holding one corner. There is no pen in the father's hand. #sprecher:erzaehler #gehe:victorAbschied>wegGhost>nebenbei;grahamAbschied>wegGhost>nebenbei #schwenk:victorAbschied
 -> abschied_rede
 
 === abschied_rede ===
-I have to tell you something. Listen, I'll only say it once. #sprecher:ambrose #stimmung:nachdenklich
+I have to tell you something. Listen, I'll only say it once. #sprecher:ambrose #stimmung:nachdenklich #schwenk:held
 I wanted a flawless game. I didn't get one. #sprecher:ambrose #stimmung:nachdenklich
 {
 - ausgangGhostTownFernpartie == "sieg":
@@ -209,7 +210,7 @@ I wanted a flawless game. I didn't get one. #sprecher:ambrose #stimmung:nachdenk
 - else:
     The correspondence game had a mistake in it. #sprecher:ambrose #stimmung:nachdenklich
 }
-Until move twenty, the semifinal was a shipwreck. #sprecher:ambrose #stimmung:nachdenklich
+{halbfinaleVorne:In the semifinal you counted instead of hoping. It still wasn't flawless.|Until move twenty, the semifinal was one long shiver.} #sprecher:ambrose #stimmung:nachdenklich
 * [“I'm sorry.”]
 - Hush. I'm not finished yet. #sprecher:ambrose #stimmung:froh #musik:abschied
 I got something better. #sprecher:ambrose #stimmung:froh
@@ -309,4 +310,15 @@ For you. Thirteen sheets were missing, and you've held every one of them in your
 At the lemonade stand are three people you know. No vests, no tablets. #sprecher:erzaehler
 Dr. Lin has our logs. Twenty thousand games, all ours, none by ZERO. #sprecher:zoe #stimmung:laechelt
 She says that carries weight. #sprecher:imani #stimmung:nachdenklich
+-> END
+
+// Spieltest Akt 4 (271): {rivale} und Graham warten nach dem Finale vor der Arena, bis sie beim
+// Abschied unten über den Platz gehen (orte.json victorAbschied, grahamAbschied).
+=== victor_abschied ===
+Rematch? Anytime. #sprecher:victor #stimmung:froh
+But not today. Today we celebrate. #sprecher:victor #stimmung:froh
+-> END
+
+=== graham_abschied ===
+{rivalin:My daughter played for herself|My son played for himself}. And for the first time I simply watched. #sprecher:grahamHale #stimmung:laechelt
 -> END

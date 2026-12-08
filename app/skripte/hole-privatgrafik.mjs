@@ -7,8 +7,8 @@
  * Dashboard von Cloudflare eingetragen, nie im Repository) nach `app/inhalte-privat/quelle/`.
  * Ohne Schlüssel oder schon vorhandenen Ordner passiert nichts: Der Paketbau nimmt dann die
  * eigenen Platzhalter, die App baut wie bisher.
- * Ausnahme main (Vorbereitung des Schritts nach main, 20.11.2026): Beim Bau der Leser-App bei
- * Cloudflare (WORKERS_CI_BRANCH=main) bricht ein fehlender oder falscher Schlüssel den Bau ab.
+ * Ausnahme main und beta (main seit 20.11.2026, beta seit 8.12.2026): Beim Bau bei Cloudflare
+ * (WORKERS_CI_BRANCH=main oder beta) bricht ein fehlender oder falscher Schlüssel den Bau ab.
  * Sonst ginge das Spiel still mit Platzhaltergrafik an echte Leser; so bleibt die alte Fassung
  * online, und das Protokoll von Cloudflare nennt den Grund.
  * Nur die Ordner, die der Paketbau liest (Schlussrunde 8.12.2026): Das private Repository ist auf
@@ -26,8 +26,12 @@ import { fileURLToPath } from "node:url";
 const HIER = dirname(fileURLToPath(import.meta.url));
 const ZIEL = resolve(HIER, "../inhalte-privat/quelle");
 const REPOSITORY = "github.com/dobili/schach-abenteuer-inhalte";
-/** Baut Cloudflare gerade die Leser-App (Zweig main)? */
-const LESER_APP = process.env.WORKERS_CI_BRANCH === "main";
+/**
+ * Baut Cloudflare gerade eine Fassung, die Menschen installieren (main oder beta)? Seit dem
+ * 8.12.2026 auch beta: Die Vorschau „beta“ baute ohne gültiges GRAFIK_TOKEN still mit
+ * Platzhaltern, und die installierte Beta des Autors zeigte nur Farbquadrate.
+ */
+const LESER_APP = ["main", "beta"].includes(process.env.WORKERS_CI_BRANCH ?? "");
 /**
  * Ordner des privaten Repositorys, die der Bau liest: spiel/ (Paket, Musik, Figuren), die
  * Grafikpakete, auf die die Möbel mit `quelle` zeigen (inhalte/abenteuer/moebel), und werbung/
@@ -44,10 +48,10 @@ export const ORDNER_FUER_DAS_PAKET = [
   "werbung",
 ];
 
-/** Ohne Grafik weiter (Platzhalter), außer beim Bau der Leser-App: dort Abbruch. */
+/** Ohne Grafik weiter (Platzhalter), außer beim Bau von main und beta: dort Abbruch. */
 function ohneGrafik(grund) {
   if (LESER_APP) {
-    console.error(`Privatgrafik: ${grund}. Die Leser-App (main) baut nicht mit Platzhaltern.`);
+    console.error(`Privatgrafik: ${grund}. main und beta bauen nicht mit Platzhaltern.`);
     process.exit(1);
   }
   console.log(`Privatgrafik: ${grund}, das Spiel nutzt die Platzhalter.`);

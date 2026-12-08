@@ -149,3 +149,17 @@ Halle), Bühne mit Lichtkreis beim Händedruck (`#gehe`), Brett auf der Stufe be
 Für S1 und den Hauptchat: Owen Fisk auf der Bank (Figur), Coach und Lily übereinander, Calloway spricht außer Bild,
 Wasserfall vom Steg (Schwenk), Diner-Gäste (Figuren nach Hectors Liste), Ankunftsfeld im Diner nachts,
 Held Gesicht an Gesicht mit Hector. Herbst im Epilog: Es gibt keine Jahreszeit „herbst“ (nur winter und winter_mild).
+
+## Herbst im Epilog (8.12.2026 abends, Auftrag des Hauptchats)
+
+Neue Jahreszeit `herbst` für die Außenkarten von Maple Falls ab `epilogHerbst` (S1 setzt sie zu Beginn der
+Herbst-Montage): `orte.json` `jahreszeit_zustaende` für `mapleFalls.aussen` und `mapleFalls.park`.
+
+- Pipeline (`winter.py`): `herbstgras` (Grün 30 % zum Stroh), `herbstlaub` (grünes Laub nach Helligkeit
+  dunkelrot, orange, gelb; dunkler Rand tiefes Rotbraun; in der Krone auch Blaugrün), `herbstbaum` (nur die
+  Krone nach `kahlbaum`, Schatten gilbt wie Gras), `herbstbusch` (halb). Nadelbäume, Häuser, Blumen, Wasser
+  bleiben. `kartenbild` zeichnet `mapleFalls.aussen.herbst.png` und `mapleFalls.park-steg-neu.herbst.png`.
+- App (`jahreszeitfarben.ts`, `kartenjahreszeit.ts`, `kahlbaum.ts`): dieselben Regeln, Prüfsummen gleich
+  (`jahreszeitfarben.test.ts`, `test_abenteuer_winter.py`); im Herbst bleiben Blumen und Pfützen.
+- `jahreszeit.py`: Herbst nur in Maple Falls, Schnee neben Herbst ist ein Sprung, Stand „Epilog im Herbst“;
+  0 Befunde. `jahreszeit_wetter.py` braucht nichts (Herbst ändert das Wetter nicht).

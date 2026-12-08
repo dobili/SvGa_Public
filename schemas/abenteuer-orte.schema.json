@@ -99,9 +99,9 @@
           "$ref": "#/$defs/licht"
         },
         "jahreszeit_zustaende": {
-          "description": "Jahreszeit je Stand der Geschichte (pipeline/abenteuer/jahreszeit.py, oberwelt/kartenjahreszeit.ts): Bedingung (Sprache wie bei wenn) → winter (Schnee) oder winter_mild; der letzte Eintrag, dessen Bedingung gilt, ersetzt die Jahreszeit der Szene, für jede Fassung der Karte. Den Hintergrund dazu zeichnet kartenbild.py als <kennung>-<zustand>.<jahreszeit>.png. Beispiel: {\"kaufGesehen und nadelDesertSprings < 1\": \"winter\"} (erster Schnee mit dem Kauf des Werks)",
+          "description": "Jahreszeit je Stand der Geschichte (pipeline/abenteuer/jahreszeit.py, oberwelt/kartenjahreszeit.ts): Bedingung (Sprache wie bei wenn) → winter (Schnee), winter_mild oder herbst (Epilog in Maple Falls, epilogHerbst); der letzte Eintrag, dessen Bedingung gilt, ersetzt die Jahreszeit der Szene, für jede Fassung der Karte. Den Hintergrund dazu zeichnet kartenbild.py als <kennung>-<zustand>.<jahreszeit>.png. Beispiel: {\"kaufGesehen und nadelDesertSprings < 1\": \"winter\"} (erster Schnee mit dem Kauf des Werks)",
           "type": "object",
-          "additionalProperties": { "enum": ["winter", "winter_mild"] }
+          "additionalProperties": { "enum": ["winter", "winter_mild", "herbst"] }
         },
         "licht_zustaende": {
           "description": "Licht je Zustand (Atmosphäre T6): Bedingung (Sprache wie bei wenn) → Licht; der letzte Eintrag, dessen Bedingung gilt, ersetzt licht. Beispiel: {\"ausgangGhostGus == \\\"sieg\\\"\": \"abend\"}",

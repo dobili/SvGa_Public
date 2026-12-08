@@ -60,6 +60,7 @@ interface Ebene {
 
 /** Gehört dieses Möbel nicht in diese Jahreszeit? Beispiel: „wc5Wildblumen“ im Winter → true. */
 export function winterfremd(name: string, jahreszeit: Jahreszeit): boolean {
+  if (jahreszeit === "herbst") return false; // im Herbst bleiben Blumen und Pfützen
   return BLUEHT.test(name) || (jahreszeit === "winter" && PFUETZE.test(name));
 }
 

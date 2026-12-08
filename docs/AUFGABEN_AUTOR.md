@@ -1067,3 +1067,6 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       unter dem runden Fenster, der Geigenkasten liegt daneben. Im Park steht nach deiner ersten
       Ankunft in Cedar Creek der Bus an der Haltestelle. Beim Schachabend im Diner stehen auf fünf
       Tischen Bretter. Im Clubraum sitzen zwei Sechstklässler bei Carla. Passt es?
+- [ ] N3309. **Herbst im Epilog:** Nach dem Zeitsprung in den Herbst sind in Maple Falls (Straße und
+      Park) die Laubbäume rot, orange und gelb, das Gras etwas gelber; Nadelbäume, Häuser und
+      Blumen bleiben. Gefällt dir die Farbe, oder soll es weniger kräftig sein?

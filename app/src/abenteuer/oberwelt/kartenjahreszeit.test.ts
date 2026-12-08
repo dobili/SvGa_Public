@@ -44,6 +44,9 @@ describe("Jahreszeit nach dem Stand", () => {
     expect(winter.layers[0]?.objects.map((o) => o.name)).toEqual(["pilzkiosk", "pfuetze"]);
     expect(mitJahreszeit(karte, null)).toBe(karte);
     expect(winterfremd("rv9PfuetzeKlein", "winter_mild")).toBe(false);
+    // Herbst im Epilog: Blumen und Pfützen bleiben
+    expect(winterfremd("mf4Blumenbeet", "herbst")).toBe(false);
+    expect(winterfremd("rv9PfuetzeKlein", "herbst")).toBe(false);
   });
 
   it("Hintergrund mit Jahreszeit nur, wenn sie von der Szene abweicht", () => {

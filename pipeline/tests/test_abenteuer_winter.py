@@ -81,6 +81,27 @@ def test_fahles_gras_im_winter_ohne_schnee():
     assert fahlfarbe(150, 110, 70) == (150, 110, 70)  # Erde bleibt
 
 
+def test_herbst_wie_in_der_app():
+    """Herbst im Epilog (epilogHerbst, 8.12.2026): Krone bunt, Schatten gilbt wie das Gras, Busch halb;
+    dieselben Werte und Prüfsummen stehen in jahreszeitfarben.test.ts."""
+    from pipeline.abenteuer.herbst import herbstgras, herbstlaub
+    from pipeline.abenteuer.winter import faerbe
+
+    assert herbstgras(106, 170, 72) == (114, 155, 75)
+    assert herbstgras(150, 110, 70) == (150, 110, 70)  # Erde bleibt
+    assert herbstlaub(60, 120, 50) == (187, 84, 33)
+    assert herbstlaub(150, 210, 110) == (232, 180, 64)
+    assert herbstlaub(20, 50, 20) == (70, 22, 15)  # dunkler Rand
+    assert herbstlaub(31, 97, 79) == (31, 97, 79)  # Blaugrün bleibt außerhalb der Krone
+    assert herbstlaub(31, 97, 79, 0.5) == (151, 57, 30)  # in der Krone (Schattenseite) bunt
+    breite, hoehe, pixel = _probebaum()
+    baum = faerbe("laubbaum", "herbst", breite, hoehe, pixel)
+    assert _pruefsumme(baum) == 515226902
+    assert baum[30 * breite + 12] == (69, 101, 59, 160)  # Schatten nur gegilbt
+    assert _pruefsumme(faerbe("busch", "herbst", breite, hoehe, pixel)) == 515554265
+    assert faerbe("nadelbaum", "herbst", breite, hoehe, pixel) == pixel
+
+
 def test_kahler_baum_wie_in_der_app():
     from pipeline.abenteuer.kahlbaum import kahl
 

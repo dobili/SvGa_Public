@@ -69,6 +69,8 @@ const ANGEKOMMEN_PX = 0.5;
 /** Texturschlüssel des Platzhalterbogens (szene.ts lädt ihn als „figur“), Ursprung in der Mitte. */
 const PLATZHALTER = "figur";
 const MITTE = 0.5;
+/** Namensanfang des Geists neben dem Helden (begleiterschicht.ts). */
+const GEIST_PRAEFIX = "begleiter:";
 
 interface Glied {
   readonly name: string;
@@ -95,9 +97,18 @@ function standVon(z: Gefolgezugang): Begehbar {
 }
 
 /**
+ * Ist das Bild der Geist neben dem Helden (begleiterschicht.ts, Name „begleiter:ambrose“)? Er ist
+ * kein Physik-Sprite, steht aber auf einem Feld (Spieltest Akt 3, 8.12.2026: Juno und Ambrose auf
+ * einem Feld).
+ */
+function istGeistbegleiter(ding: Phaser.GameObjects.GameObject): ding is Phaser.GameObjects.Sprite {
+  return ding instanceof Phaser.GameObjects.Sprite && ding.name.startsWith(GEIST_PRAEFIX);
+}
+
+/**
  * Felder, die ein Begleiter nicht betritt: das des Helden, die der sichtbaren Figuren der Karte
  * (wer gerade einen geführten Weg geht, zählt mit seinem reservierten Zielfeld, wegregister.ts) und
- * die Zielfelder laufender Wege, auch eines geführten Wegs des Helden.
+ * die Zielfelder laufender Wege, auch eines geführten Wegs des Helden, dazu das Feld des Geists.
  * Warum: Juno stand auf dem Feld von Mrs. Okafor und auf dem des Helden (Bündel 1, 7.12.2026).
  */
 function besetzteFelder(z: Gefolgezugang): Set<string> {
@@ -105,7 +116,8 @@ function besetzteFelder(z: Gefolgezugang): Set<string> {
   const besetzt = new Set([`${held.x},${held.y}`]);
   for (const f of reservierteFelder(z.szene, z.held)) besetzt.add(`${f.x},${f.y}`);
   for (const kind of z.szene.children.list) {
-    if (!(kind instanceof Phaser.Physics.Arcade.Sprite) || kind === z.held) continue;
+    if (!(kind instanceof Phaser.Physics.Arcade.Sprite || istGeistbegleiter(kind))) continue;
+    if (kind === z.held) continue;
     if (!kind.name || !kind.visible || kind.alpha <= 0 || gehtGerade(z.szene, kind)) continue;
     const f = fusskachel(kind, z.kachel);
     besetzt.add(`${f.x},${f.y}`);

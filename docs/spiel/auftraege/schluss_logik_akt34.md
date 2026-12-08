@@ -103,6 +103,13 @@ lageangabe, ortstreue, auftritt, ansage) meldeten am Stand 0.3.159 je 0 offen.
 - „Die Glasschachtel von dem Jungen mit den Zahlen“ ist jetzt „Das Tablet von Theo“.
 - Nicht gemacht: Ambrose „noch blass“, Odiles Botschaft und sofortige Abfahrt, Bildfunde (Boot, Handkarren, Zug, Geier, Enten, Statistenbild), Mrs. Arceneaux’ Wiederholung, Lorenz’ Spielstärke (Gegner-Helfer).
 
+## Nachprüfung UEBERSICHT.md (8.12.2026, 0.3.164)
+
+- Pkt 6 Uhr und Licht: Partien schieben die Uhr seit 0.3.160 (spieluhrNachPartie). Das Licht einer Gesprächszeile gilt sofort, und Cedar Creek hat kein festes Licht mehr (4a400c41, 0.3.163). Rücksprung 22 → 19 hat S1 behoben (DUNKEL_BIS), ebenso den Epilog mit Zeitsprung. Pinewood: „Ein Jahr später“ am Steg ist jetzt „Monate später“ (Oktober bis Juli).
+- Pkt 8 Begleiter: Juno blendet beim Abschied an der Glasbrücke aus (`#figur:juno:aus` trifft seit 0.3.160 auch das Gefolge, figurblende.ts). Neu: Begleiter meiden auch das Feld des Geists neben dem Helden (gefolgeschicht.ts, `istGeistbegleiter`); Figuren und andere Begleiter mieden sie schon.
+- Pkt 9: Pavillon Riverton hat S1 behoben; die Klapptische unter der Brücke hängen seit P6 an `nadelIronwood` („für den Winter weggeräumt“).
+- Pkt 10: hat S1 behoben (Satz nach Partielänge).
+
 ## Offen (mit Grund)
 
 - Beleuchtete Fenster nachts: bräuchte je Gebäudebild die Lage der Fenster (Bildarbeit), nicht in diesem Auftrag.

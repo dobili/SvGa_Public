@@ -1,13 +1,41 @@
-# Vor dem Schritt nach main: Prüfung der Leserfassung und Checkliste (20.11.2026, nachgeprüft 3.12.2026)
+# Vor dem Schritt nach main: Prüfung der Leserfassung und Checkliste (20.11.2026, nachgeprüft 3.12. und 8.12.2026)
 
 Auftrag des Hauptchats vom 20.11.2026 (Vorbereitung, nichts nach main). Das Spiel geht auf main,
 wenn der Autor nach seinem Durchspielen freigibt. Dieses Blatt hat drei Teile:
 
-- Neu vorn: Nachprüfung am 3.12.2026 auf Stand 0.3.84, Ergebnis je Punkt.
+- Neu vorn: Nachprüfung am 8.12.2026 (Schlussrunde) auf Stand 0.3.159, Ergebnis je Punkt.
+- Darunter: Nachprüfung am 3.12.2026 auf Stand 0.3.84.
 - A: Was ich am 20.11.2026 am Bau für die Leser geprüft habe (Stand 0.3.56).
 - B: Die Checkliste für den Schritt selbst.
 
 Die Versionsnotizen stehen in `versionsnotizen_entwurf.md`.
+
+## Nachprüfung 8.12.2026 (Schlussrunde, beta 0.3.159, Zweig `schluss/release`)
+
+Ausgeführt im Klon von beta mit dem privaten Paket (Liste aller Schritte:
+`schluss_release.md`). **Kurz: Alles, was nicht nur der Autor kann, ist erledigt. Offen sind B1
+(Durchspielen), F1 (sichtbar oder verborgen) mit B4 (Cloudflare), der Schritt selbst (B5, nur auf
+Zuruf des Hauptchats) und danach B8 bis B10.**
+
+| Punkt | Stand 8.12.2026 | Ergebnis |
+| ----- | --------------- | -------- |
+| A1 Testhilfen | erledigt | Leserbau „ohne Aufgabenseite und ohne Testhilfen des Spiels“, Leserfassungstest 2 von 2 grün. |
+| A2 Zugang | **beim Autor (F1)** | unverändert: Der Reiter „Abenteuer“ erscheint in jeder Fassung außer der Leserfassung. Baut Cloudflare main mit `npm run build`, sieht jeder Leser das Spiel. Empfehlung unten bei F1. |
+| A3 Fassung auf main | **beim Autor (F1, B4)** | hängt an F1. |
+| A4 Spielpaket | erledigt | 362,4 MB (Musik in zwei Formaten), `dist/` 3878 Dateien, 494 MB, größte Datei 15 MB; Grenzen von Cloudflare passen. Neu: Der Bau holt die Privatgrafik als Teilklon (1,2 statt 3,3 GB), seitdem bauen die Vorschauen wieder grün (siehe B4). |
+| A5 beta gegen main | erledigt | main steht auf 0.3.55 (7bae5b35) und ist in beta enthalten (`git log HEAD..origin/main` leer, nach vollem Holen der Geschichte). |
+| A6 Speicherstände | erledigt, verstärkt | main Format 10, beta Format 12. Neuer Test mit einem gefüllten Stand, den der Code von main geschrieben hat: kein Wert geht verloren (`format10.test.ts`, `testdaten/format10-main.json`). |
+| A7 Lizenzen | erledigt | Neuzugänge seit 3.12. geprüft, kein Befund (Gemini-Schnittstelle auf der Lizenzseite, 442 von 442 Geräuschen in HERKUNFT, Fairy-Stockfish, Grafikpakete). Offen wie bisher nur Winterwald (Maru). |
+| B1 Freigabe | **beim Autor** | Durchspielen steht aus. Empfehlung: mit dem Spieltest-Stand 0.3.159 und `DURCHLAUF_STAND` je Akt, Befunde wie bisher als Text. |
+| B2 F1 und F2 | F2 erledigt, **F1 beim Autor** | Empfehlung weiter „verborgen lassen“, dann vor dem Schritt den Reiter in der Fassung für main verbergen (ein Schalter, umsetzbar in wenigen Minuten, sobald F1 entschieden ist). |
+| B3 main nach beta | erledigt | nichts nachzuholen. |
+| B4 Cloudflare | **beim Autor** | `GRAFIK_TOKEN` für die Produktion prüfen, Build-Befehl nach F1, `NODE_VERSION` 22. Neu: Die roten Bauten von beta seit 7.12. kamen sehr wahrscheinlich vom vollen Klon des privaten Repositorys (3,3 GB); mit Teilklon liefen die Bauten von `schluss/release` grün. Rückfrage Q-CF1 in AUFGABEN_AUTOR. |
+| B5 Versionsnummer | offen (Schritt) | Empfehlung weiter 0.4.0; in dieser Runde bewusst nicht erhöht. Versionsnotizen bis 0.3.159 im Entwurf. |
+| B6 Prüfungen | erledigt bis auf CI | `npm run build` und `build:veroeffentlichung` grün, Leserfassungstest grün, Typen grün. CI auf dem Freigabestand ganz grün abwarten. |
+| B7 Werkzeug | erledigt | `pruefe-vor-main.mjs` auf dem eingecheckten Stand: siehe `schluss_release.md` (letzter Lauf). |
+| B8 Update am Handy | **beim Autor** | nach dem Push. |
+| B9 Spiel auf main | **beim Autor** | nach dem Push. |
+| B10 Nachher | offen | nach dem Schritt. |
 
 ## Nachprüfung 3.12.2026 (beta 0.3.84, Commit 86a87e4a)
 

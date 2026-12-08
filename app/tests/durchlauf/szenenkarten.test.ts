@@ -259,4 +259,15 @@ describe("Werkzeugmängel aus P6 (Akt 1, 7.12.2026)", () => {
     const szenen = baueSzenen([zeile("a.weg", "", 0, { textVerdeckt: true })]);
     expect(schreibeKarte(erste(szenen, 0), "Davor: …", (f) => f.foto)).toContain("Kameraschwenk");
   });
+
+  it("trennt Erzählerzeilen vom Merkmal „Sprecher im Ausschnitt“", () => {
+    zaehler = 0;
+    const md = schreibeKarte(
+      erste(baueSzenen([zeile("a.weg", "", 0)]), 0),
+      "Davor: …",
+      (f) => f.foto,
+    );
+    expect(md).toContain("Erzählerzeile (niemand muss im Bild sein)");
+    expect(md).not.toContain("Sprecher im Ausschnitt: Erzähler");
+  });
 });

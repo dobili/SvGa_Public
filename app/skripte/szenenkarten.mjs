@@ -219,7 +219,22 @@ function kopfzeilen(szene, davor) {
   return t;
 }
 
-/** Fotos mit Bildunterschrift (Uhr, Held, Sprecher im Ausschnitt, Figuren). */
+/**
+ * Sprecher und Ausschnitt in einem Satz. Erzählerzeilen getrennt von ja/nein, damit ein Modell
+ * „Erzähler“ nicht als dritten Wert desselben Merkmals liest (P1 Akt 2, Neulauf).
+ */
+function sprecherSatz(f, alias) {
+  const im = sprecherImBild(f, alias);
+  return im === "Erzähler"
+    ? "Erzählerzeile (niemand muss im Bild sein)"
+    : `Sprecher im Ausschnitt: ${im}`;
+}
+
+/**
+ * Fotos mit Bildunterschrift (Uhr, Sprecher im Ausschnitt, Figuren mit Feld und Blick, der Held
+ * darunter). Das Feld des Helden steht nur in der Figurenliste: Die frühere Angabe „Held x,y“ kam
+ * aus einer anderen Messung und wich bei Kameraschwenks ab (Zeile 487, P1 Akt 2).
+ */
 function fotozeilen(szene, fotoPfad, alias) {
   const t = [];
   for (const f of waehleFotos(szene.zeilen)) {
@@ -228,7 +243,7 @@ function fotozeilen(szene, fotoPfad, alias) {
       ? " Der Text war beim Foto noch ausgeblendet (Kameraschwenk), kein Spielfehler."
       : "";
     t.push(
-      `*Zeile ${f.nr}, ${uhr(f.stunde)} (${f.licht}), Held ${f.held}; Sprecher im Ausschnitt: ${sprecherImBild(f, alias)}; Figuren in diesem Foto: ${figurenText(f.figuren, alias)}.${verdeckt}*`,
+      `*Zeile ${f.nr}, ${uhr(f.stunde)} (${f.licht}); ${sprecherSatz(f, alias)}; Figuren in diesem Foto: ${figurenText(f.figuren, alias)}.${verdeckt}*`,
       "",
     );
   }

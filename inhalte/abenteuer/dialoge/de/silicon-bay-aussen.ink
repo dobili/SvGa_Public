@@ -139,7 +139,7 @@ Ich bin Dash. Ich rede dabei. #sprecher:dash #stimmung:lacht
 Stört dich das? Mich nicht. #sprecher:dash #stimmung:lacht
 * [„Mich auch nicht.“]
 - Im Park redet man. Und das hier ist ein Park. #sprecher:ambrose #stimmung:froh
-Wenn auch einer aus Glas, mit einer einzigen Bank. #sprecher:ambrose #stimmung:froh
+Wenn auch einer aus Glas, in dem keiner mit dem Nachbarn spricht. #sprecher:ambrose #stimmung:froh
 -> dash_angebot
 
 === dash_angebot ===
@@ -196,7 +196,7 @@ Nach der Partie lacht er, laut und ohne Groll. #sprecher:erzaehler #gehe:victor>
 Das war nicht fein. #sprecher:ambrose #stimmung:nachdenklich
 * [„Du hast gesagt, im Park redet man.“]
 - Ich habe nicht gesagt, dass es fein ist. #sprecher:ambrose #stimmung:laechelt
-Dash kauft dir den Burrito selbst. Rosie reicht eine Karte durch die Klappe, ein Gesicht mit gerunzelter Stirn. #sprecher:erzaehler
+Dash kauft dir den Burrito selbst. Rosie kommt aus ihrem Wagen herüber und reicht dir eine Karte, ein Gesicht mit gerunzelter Stirn. #sprecher:erzaehler
 Die lag in der Kasse, seit ich den Wagen gekauft hab. Von einem alten Mann in Riverton. #sprecher:rosie #stimmung:laechelt
 Er hat gesagt, die gehört dem, der Dash zum Schweigen bringt. #sprecher:rosie #stimmung:lacht
 * [Die Karte nehmen]
@@ -230,7 +230,7 @@ Das kann man nicht messen. #sprecher:victor #stimmung:nachdenklich
 }
 ~ rosieGetroffen = true
 Ein alter Lastwagen, türkis, mit Beulen. Aus der Klappe kommen Dampf und der Geruch von gebratenen Zwiebeln. #sprecher:erzaehler #musik:rosie
-Auf dem Dach dreht sich ein Blechschild, von Hand gemalt: „Rosies“. Die Frau in der Klappe hat Mehl an den Armen. #sprecher:erzaehler
+Auf dem Dach dreht sich ein Blechschild, von Hand gemalt: „Rosies“. Die Frau vor dem Wagen hat Mehl an den Armen. #sprecher:erzaehler
 Ich bin das Einzige in dieser Stadt, das nicht leuchtet. Was darf's sein? #sprecher:rosie #stimmung:lacht
 Sag nicht Salat. #sprecher:rosie #stimmung:lacht
 Karten verkauf ich auch. Auf Papier, nicht auf dem Bildschirm. #sprecher:rosie #stimmung:laechelt
@@ -249,7 +249,7 @@ Karten verkauf ich auch. Auf Papier, nicht auf dem Bildschirm. #sprecher:rosie #
     Schlafen kannst du nach der Partie gegen Dr. Lin. #sprecher:erzaehler
     -> END
 - tabletNachtGesehen:
-    Im Hotelzimmer liegt das Tablet neben dem Brett. Der Bildschirm ist dunkel. #sprecher:erzaehler
+    Das Hotelzimmer ist aufgeräumt. Das Tablet trägst du im Rucksack; der Bildschirm bleibt dunkel. #sprecher:erzaehler
     -> END
 }
 -> hotel_nacht
@@ -311,7 +311,7 @@ Du machst die Augen zu und siehst es trotzdem. #sprecher:erzaehler
 // Kapitel 34, Schluss: Juno fährt zurück und merkt, dass der Held nichts mehr erzählt.
 === hotel_morgen ===
 ~ junoHeimGesehen = true
-Am Morgen fährt Juno zurück. Ihr steht an der Glasbrücke, sie hat die Mütze auf. #sprecher:erzaehler #musik:aus #geraeusch:stadtpuls #uhr:morgen #szenenbild:aus
+Am Morgen fährt Juno zurück. Ihr steht an der Glasbrücke, sie hat die Mütze auf. #sprecher:erzaehler #musik:aus #geraeusch:stadtpuls #uhr:morgen #szenenbild:aus #stelle:held>70,31
 Pass auf ihn auf. #sprecher:juno #stimmung:nachdenklich
 * [„Du hörst ihn doch gar nicht.“]
 - Nein. Aber ich höre dich. #sprecher:juno #stimmung:nachdenklich
@@ -364,7 +364,7 @@ Hol dir die Nadel im Club, dann kennt man dich. #sprecher:faehrmann #stimmung:na
 === werbetafel ===
 Auf der Werbetafel leuchtet ZERO in weißer Schrift auf blauem Grund: „No more mistakes.“ Nie wieder Fehler. #sprecher:erzaehler
 {abschiedGesehen or ambroseSchweigt(): -> END}
-{tabletNachtGesehen: Ambrose sieht lange hin. Er sagt nichts dazu. #sprecher:erzaehler|Nie wieder Fehler. Das ist ein großes Versprechen. #sprecher:ambrose #stimmung:nachdenklich}
+{tabletNachtGesehen: Ambrose sieht lange hin. Er sagt nichts dazu. #sprecher:erzaehler #geist:ambrose|Nie wieder Fehler. Das ist ein großes Versprechen. #sprecher:ambrose #stimmung:nachdenklich}
 -> END
 
 === netze ===
@@ -387,7 +387,7 @@ An der Fassade der alten Fischhalle hängen Netze zum Trocknen, steif vor Salz. 
     Im Schaufenster des Eisenwarenladens liegen Schrauben, Taschenlampen und ein Schild: „Wir reparieren noch selbst.“ #sprecher:erzaehler
     -> END
 }
-Der Eisenwarenladen riecht nach Öl und Holz. Hinter der Theke sortiert ein alter Mann Schrauben in Gläser. #sprecher:erzaehler
+Die Tür des Eisenwarenladens steht offen, es riecht nach Öl und Holz. Drinnen sortiert ein alter Mann Schrauben in Gläser und ruft dir zu: #sprecher:erzaehler
 „Was brauchst du? Bei mir gibt es noch Dinge, die man mit den Händen repariert.“ #sprecher:erzaehler
 + {leuchtfeuerAuftrag} [„Eine Batterie für das Leuchtfeuer auf der Pelikaninsel.“]
     -> eisenwaren_batterie

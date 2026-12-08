@@ -106,7 +106,7 @@ VAR angesehenLandstrasseHolztor = false
 
 === bergstation_plattformtuer ===
 {angesehenBergstationPlattformtuer:
-    The door stays shut. The glass is cold. #sprecher:erzaehler
+    The glass door rattles in the wind. Out on the platform it's cold. #sprecher:erzaehler
 - else:
     ~ angesehenBergstationPlattformtuer = true
     A glass door to the platform. Outside, the wind whistles. #sprecher:erzaehler

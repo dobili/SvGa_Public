@@ -17,6 +17,7 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 EXTERNAL beginneGedaechtnis(kennung)
 
+VAR tageszeit = "tag"
 VAR held = "Du"
 VAR ambroseSprichtWieder = false
 VAR wegDelacroixDesertTafelBestanden = false
@@ -69,7 +70,7 @@ It's pleasant. #sprecher:ambrose #stimmung:still
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegDelacroixDesertTafelVersucht: Your marks from the last attempt are still on the board. It isn't fully solved. #sprecher:erzaehler}
-On the trail sign “Desert Springs, 4 miles” hangs a puzzle board, the metal hot from the sun: “The king stands in the open. Attack!” #sprecher:erzaehler
+On the trail sign “Desert Springs, 4 miles” hangs a puzzle board, {tageszeit == "nacht":the metal cool in the night wind|the metal hot from the sun}: “The king stands in the open. Attack!” #sprecher:erzaehler
 + [Solve the puzzles]
     ~ beginneAufgaben("wegDelacroixDesert.tafel")
     -> END
@@ -134,7 +135,7 @@ In the canyon, the echo answers. At the board, it doesn't. #sprecher:mira #stimm
 That's why I like the board. #sprecher:mira #stimmung:nachdenklich
 I'm Mira. Come to the garage by the motel tomorrow. #sprecher:mira #stimmung:laechelt
 If you're good, we'll play. If not, we'll play anyway, but shorter. #sprecher:mira #stimmung:laechelt
-She jumps off the stone and runs off barefoot across the hot sand, the board under her arm. #sprecher:erzaehler
+She jumps off the stone and runs off barefoot across the hot sand, the board under her arm. #sprecher:erzaehler #gehe:miraStein>weiterFelsbogen>rennt>nebenbei
 -> END
 
 // ---------------------------------------------------------------- Die Versöhnung
@@ -250,7 +251,7 @@ As you climb down, in the last gray light, you see something you hadn't noticed 
 
 === fund_eidechsenhaut ===
 {eidechsenhautGefunden:
-    A lizard is sunning itself between the stones. It has a new skin. #sprecher:erzaehler
+    {tageszeit == "nacht":A lizard sleeps between the stones.|A lizard is sunning itself between the stones.} It has a new skin. #sprecher:erzaehler
     -> END
 }
 ~ eidechsenhautGefunden = true

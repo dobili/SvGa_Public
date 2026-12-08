@@ -25,6 +25,7 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibKarte(kennung)
 EXTERNAL gibFund(kennung)
 
+VAR tageszeit = "tag"
 VAR rivalin = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
@@ -107,10 +108,10 @@ Sie hat mich in neunzehn Zügen geschlagen. Ich will ihr nicht gleich am ersten 
 // zweite Vorstellung.
 {
 - drachenschuppeGefunden:
-    Auf dem Gipfelfelsen sitzt Sol, das Kletterseil über der Schulter. Vor ihr ein Brett und eine Uhr. #sprecher:erzaehler
+    Auf dem Gipfelfelsen steht Sol, das Kletterseil über der Schulter, ein Reisebrett und eine Uhr unter dem Arm. #sprecher:erzaehler
     Du schon wieder! Der Drache hat heute frei. #sprecher:sol #stimmung:lacht
 - else:
-    Auf dem Gipfelfelsen sitzt eine Frau mit Kletterseil über der Schulter. Vor ihr ein Brett und eine Uhr. #sprecher:erzaehler
+    Auf dem Gipfelfelsen steht eine Frau mit Kletterseil über der Schulter, ein Reisebrett und eine Uhr unter dem Arm. #sprecher:erzaehler
     Sol. Bergführerin. #sprecher:sol #stimmung:laechelt
 }
 Wer hier oben ankommt, spielt eine Partie gegen mich. #sprecher:sol #stimmung:laechelt
@@ -143,7 +144,7 @@ Bevor die Wolken kommen? #sprecher:sol #stimmung:laechelt
         Eine Spruchkarte aus derselben Serie wie dein Fingerzeig. Den Spruch sagst du selbst, das ist deine Sache, nicht meine. #sprecher:ambrose #stimmung:laechelt
     }
 }
-Noch eine? Die Sonne hält noch eine Weile. #sprecher:sol #stimmung:laechelt
+{tageszeit == "abend" or tageszeit == "nacht":Noch eine? Bis es ganz dunkel ist, reicht es.|Noch eine? Die Sonne hält noch eine Weile.} #sprecher:sol #stimmung:laechelt
 + [„Noch eine.“]
     ~ beginnePartie("summitCity.sol")
     -> END
@@ -181,7 +182,7 @@ Noch mal, bevor es regnet? #sprecher:sol #stimmung:laechelt
     Oben an der Bergstation sitzt {rivale} noch am Geländer. #sprecher:erzaehler
 - victorKriseGesehen and not victorSeiteGegeben:
     Der Wärter an der Talstation zeigt nach oben: {rivalin:„Ein Mädchen ist eben den Pfad hinaufgerannt.“|„Ein Junge ist eben den Pfad hinaufgerannt.“} #sprecher:erzaehler
-    „Nicht hinunter. Allein.“ #sprecher:erzaehler
+    {rv_Er} hat gerufen, {rv_er} will allein sein. #sprecher:erzaehler
 - else:
     Die Gondel schaukelt bergauf, über Tannen und Murmeltierbauten, bis über die Wolken. #sprecher:erzaehler
 }
@@ -261,7 +262,7 @@ Der Drache kommt aufs Brett, wenn eine Figur von der Grundreihe zum ersten Mal z
 === drachenfest_danach ===
 {ausgangSummitCityDrachenfest:
 - "sieg":
-    Sol lacht und hebt ihren gefangenen Drachen hoch. Die Kinder am Nebentisch klatschen. #sprecher:erzaehler
+    Sol lacht und schiebt dir ihren Drachen über den Tisch. Die Kinder am Nebentisch klatschen. #sprecher:erzaehler
     Den hast du dir verdient. Am Fest gewinnt, wer den Drachen zuletzt noch hat. #sprecher:sol #stimmung:lacht
 - "remis":
     Remis am Drachenfest. Das bringt Glück für das ganze Jahr, sagt man hier. #sprecher:sol #stimmung:laechelt
@@ -315,7 +316,7 @@ Rote Felstürme, und darüber kreisen Falken. #sprecher:erzaehler
     -> END
 }
 ~ abschiedSummitGesehen = true
-Am Ortsausgang steht Mama mit dem Auto, Juno sitzt schon hinten. #sprecher:erzaehler
+Am Ortsausgang schultert Mama den Rucksack. Juno ist schon ein Stück voraus. #sprecher:erzaehler
 Die Seite für die achte Nadel ist voll. Jetzt fehlt nur noch die Meisterschaft. #sprecher:juno #stimmung:froh
 Bis zur Capital Arena sind es noch ein paar Tage. Über die Geysire, dann nach Crossroads. #sprecher:mutter #stimmung:nachdenklich
 Hinter Summit City wird die Straße flacher. Weit vorn dampft der Boden. #sprecher:erzaehler

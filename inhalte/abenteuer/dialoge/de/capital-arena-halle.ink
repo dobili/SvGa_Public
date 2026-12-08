@@ -169,7 +169,7 @@ CONST NACHSPIEL_NACH_NIEDERLAGEN = 6
     Tisch eins. Sinclair gegen … #sprecher:turnierleiterin #stimmung:ernst #musik:aus
     -> runde3_vorher
 - else:
-    Runde 4 gegen Tobias Wren, mit fester Uhr: fünf Minuten und drei Sekunden je Zug. #sprecher:turnierleiterin #stimmung:neutral
+    Runde 4 gegen Tobias Wren, mit fester Uhr: fünf Minuten für die ganze Partie und drei Sekunden dazu bei jedem Zug. #sprecher:turnierleiterin #stimmung:neutral
     Er spielt, als würde das Haus brennen. Du lässt die Uhr eine Figur sein. #sprecher:erzaehler
     Sie ist nicht der König. #sprecher:erzaehler
     -> runde4_spielen
@@ -208,7 +208,7 @@ CONST NACHSPIEL_NACH_NIEDERLAGEN = 6
 }
 ~ novaHandGesehen = true
 Sie sitzt schon da, im zu großen Pullover, die Haare zurückgebunden, sodass man beide Ohren sieht. Das soll man bemerken. #sprecher:erzaehler
-Neben der Uhr liegt etwas Kleines, Hautfarbenes, offen, wo jeder es sehen kann. Am Rand steht ein Mann mit einem Prüfgerät. #sprecher:erzaehler
+Neben der Uhr liegt etwas Kleines, Hautfarbenes, offen, wo jeder es sehen kann. Die Turnierleiterin hält ein Prüfgerät in der Hand. #sprecher:erzaehler
 Nova gibt dir die Hand. Ihre zittert so, dass du es bis in den Ellbogen spürst. #sprecher:erzaehler
 Ich hab seit zwei Jahren keine Turnierpartie allein gespielt. Ich weiß nicht, wie ich anfange. #sprecher:nova #stimmung:nachdenklich
 + [„Mit einem Bauern in der Mitte. Das machen alle.“]
@@ -314,7 +314,7 @@ Seine Haare fallen ihm über die Ohren. #sprecher:erzaehler
 Die Scheinwerfer gehen an. Die Turnierleiterin klopft an das Mikrofon. #sprecher:erzaehler #musik:aus #klang:scheinwerfer #schwenk:turnierleiterin #uhr:mittag
 Es wird nicht sofort still. Dann wird es still. #sprecher:erzaehler
 Die Turnierleitung hat eine Erklärung entgegengenommen. Die Betroffene möchte selbst sprechen. #sprecher:turnierleiterin #stimmung:nachdenklich
-Nova geht nach vorn. Allein. #sprecher:erzaehler
+Nova geht nach vorn. Allein. #sprecher:erzaehler #gehe:nova>turnierleiterin
 Dr. Lin bleibt zwei Schritte hinter ihr. Novas Knie zittern, und sie drückt sie durch. #sprecher:erzaehler #gehe:lin>nova #schwenk:nova
 {novaHilfeZugesagt: Du stehst in der ersten Reihe, wie versprochen. Sie sucht dich und findet dich. #sprecher:erzaehler}
 Ich bin sechzehn. Seit zwei Jahren habe ich in jedem Turnier ein Gerät im Ohr getragen, das mir Züge angesagt hat. #sprecher:nova #stimmung:ernst
@@ -346,17 +346,20 @@ Ich nenne einen Namen, weil er auf den Verträgen steht: Mr. Dorrance, Vertrieb.
 Graham Hale steht bei den Sponsoren, ein Telefon in der Hand und eines am Ohr, und hat beide vergessen. Sein Gesicht ist grau. #sprecher:erzaehler #schwenk:grahamHale
 Das wusste ich nicht. Ich habe die Engine gebaut. #sprecher:grahamHale #stimmung:ueberrascht
 Für das Training. Ich habe nie … #sprecher:grahamHale #stimmung:ueberrascht
-Neben ihm steht {rivale}, im zu großen Pullover. {rv_Er} geht los, quer durch die Halle, und stellt sich neben Nova. #sprecher:erzaehler #musik:victor.warm #gehe:victor>nova #schwenk:nova
+Auf der Bühne steht {rivale} auf, im zu großen Pullover. {rv_Er} geht los, quer durch die Halle, und stellt sich neben Nova. #sprecher:erzaehler #musik:victor.warm #gehe:victor>nova #schwenk:nova
 Nicht vor sie. Neben sie. #sprecher:erzaehler
 Ich hab es gesehen. In Silicon Bay, im Januar. #sprecher:victor #stimmung:bitter
 Und ich hab es keinem gesagt, der etwas hätte tun können. #sprecher:victor #stimmung:bitter
 In Summit City hatte ich selbst eines in der Tasche. Ich hab es getragen. #sprecher:victor #stimmung:bitter
 * [{rivale} ansehen]
 - {victorCedarCreekGesehen:Jemand hat mich gefragt, ob mir das Spaß macht. Vor einem Jahr, an einer Bushaltestelle. Ich hab ein Jahr für die Antwort gebraucht.|Ich hab mich jahrelang nicht gefragt, ob mir das Spaß macht. Ich hab ein Jahr für die Frage gebraucht.} #sprecher:victor #stimmung:nachdenklich
-Niemand klatscht. Aber auf der Tribüne steht eine kleine, aufrechte Frau im dunkelblauen Kleid auf. #sprecher:erzaehler
-Dann ein Mann mit Händen wie Schaufeln. #sprecher:erzaehler
-Acht Clubs stehen. Nova sucht, und sie findet ihre Eltern – sie stehen auch. #sprecher:erzaehler #pause:2
--> END
+Niemand klatscht. Aber auf der Tribüne steht Ward auf, ganz gerade. #sprecher:erzaehler #schwenk:wardHalle
+Dann Big Joe, mit Händen wie Schaufeln. #sprecher:erzaehler #schwenk:bigJoeHalle
+Acht Clubs stehen. Nova sucht, und sie findet ihre Eltern – sie stehen auch. #sprecher:erzaehler #pause:2 #schwenk:held
+Die Turnierleiterin räuspert sich. Das Halbfinale beginnt gleich. Kade Sterling, Tisch zwei. #sprecher:turnierleiterin #stimmung:neutral #gehe:held>turnierleiterin;lin>5,14>nebenbei;victor>16,4>nebenbei;nova>10,10>nebenbei
+// Spieltest Akt 4 (242): Lin, {rivale} und Nova standen danach vor der Turnierleiterin und
+// fingen das Ansprechen ab; der Fortgang klemmte. Sie gehen zurück, das Halbfinale schließt an.
+-> halbfinale_angebot
 
 // ---------------------------------------------------------------- Halbfinale (Szene 106)
 
@@ -409,7 +412,7 @@ Dann erfahre ich, dass du mich nicht gebraucht hast. Das wäre auch ein schöner
 ~ halbfinaleVorne = zugerratenVorne
 {zugerratenTurm:
     {zugerratenVorne:Du stehst schon gut. Aber du siehst noch etwas.|Du siehst etwas. Keinen Rettungszug, einen Angriff.} #sprecher:erzaehler #musik:aus
-    Einen Turm, und ein Feld mitten in seiner Stellung. Der Bauer würde fehlen, und dahinter ist sein König. #sprecher:erzaehler
+    Einen Turm, und ein Feld mitten in seiner Stellung. Der Turm geht mitten in seine Stellung, und dahinter ist sein König. #sprecher:erzaehler
 - else:
     {zugerratenVorne:Du stehst schon gut. Aber du siehst noch etwas.|Du siehst etwas. Keinen Rettungszug, einen Angriff.} #sprecher:erzaehler #musik:aus
     Da ist ein Zug. Er sieht falsch aus, und dahinter ist sein König. #sprecher:erzaehler
@@ -467,7 +470,7 @@ Ich habe nur zugesehen. Es war ein schöner Tag. #sprecher:ambrose #stimmung:fro
 -> halbfinale_zum_gang
 
 === halbfinale_mit_dir ===
-{zugerratenTurm:Ambrose sieht auf den geschlagenen Turm neben der Uhr.|Ambrose sieht auf das Brett, auf den Zug, den ihr zusammen gemacht habt.} #sprecher:erzaehler #musik:mit.dir
+{zugerratenTurm:Ambrose sieht auf deinen Turm, mitten in seiner Stellung.|Ambrose sieht auf das Brett, auf den Zug, den ihr zusammen gemacht habt.} #sprecher:erzaehler #musik:mit.dir
 {zugerratenTurm:Achtzehnhundertachtundfünfzig. Ein Turm, mitten in seine Stellung.|Achtzehnhundertachtundfünfzig. Ein Zug, der falsch aussah, mitten in seine Stellung.} #sprecher:ambrose #stimmung:nachdenklich
 Er hebt die Hand, die auf deiner gelegen hat. Sie ist fast durchsichtig. #sprecher:erzaehler
 Das ist meine unsterbliche Partie. Mit dir. #sprecher:ambrose #stimmung:froh #pause:2

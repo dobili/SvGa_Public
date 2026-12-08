@@ -70,7 +70,7 @@ Behind the bar. The mail rider waited down here. #sprecher:ambrose #stimmung:fer
 In the morning Mr. Pruitt sweeps the saloon, right into the corners, as if company were coming. He moves a table under the hole in the roof, where the sun falls in a slanting column. #sprecher:erzaehler #klang:besen #uhr:morgen
 I spent thirty years here looking for gold. I think the whole time I was waiting for something else. #sprecher:pruitt #stimmung:nachdenklich
 You lay the board on the table. Old wood, dark corners. #sprecher:erzaehler #bild:tagebuch_zettel
-A. W. 1857. Next to it, Juno's journal with eight slips of paper glued in from seven towns. #sprecher:erzaehler
+A. W. 1857. Next to it, Juno's journal with eight slips of paper glued in from eight towns. #sprecher:erzaehler
 {briefGelesen:
     And Hale's letter with the broken seal, four moves on the back in upright handwriting. #sprecher:erzaehler
 }

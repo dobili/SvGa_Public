@@ -125,7 +125,7 @@ Once more, while the sea is calm? #sprecher:schiffskoch #stimmung:lacht
 }
 ~ guidryGetroffen = true
 On the levee, men and women in rubber boots are stacking sandbags. One straightens up, a hand on the small of his back. #sprecher:erzaehler
-A hole in a levee is like a hole in a pawn chain. You plug it before it gets bigger. #sprecher:guidry #stimmung:nachdenklich
+Every sandbag holds up the next one. Like pawns that protect each other. #sprecher:guidry #stimmung:nachdenklich
 Hindsight is always twenty-twenty. #sprecher:guidry #stimmung:nachdenklich
 -> END
 

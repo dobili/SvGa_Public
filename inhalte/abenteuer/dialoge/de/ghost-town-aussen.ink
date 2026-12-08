@@ -93,7 +93,7 @@ Die Staubstraße führt zurück zum Canyon und weiter zum Camp. #sprecher:erzaeh
 {epilogGesehen and not steinSchildGesehen: -> stein_pruitt}
 {steinSchildGesehen: -> stein_pruitt_alltag}
 {pruittGetroffen:
-    {~Hufnagel. Der dreiundvierzigste diese Woche.|Ich bin die Einwohnerzahl.|Die meisten fragen nach dem Gold.} #sprecher:pruitt #stimmung:laechelt
+    {~Hufnagel. Der dreiundvierzigste diese Woche.|Ich bin die Einwohnerzahl. Die drei da drüben sind nur über den Sommer hier.|Die meisten fragen nach dem Gold.} #sprecher:pruitt #stimmung:laechelt
     -> END
 }
 ~ pruittGetroffen = true

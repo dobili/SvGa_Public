@@ -26,6 +26,7 @@ EXTERNAL oeffneLaden(laden)
 EXTERNAL gibKarte(kennung)
 EXTERNAL reise(karte, ausloeser)
 
+VAR hatKarteBauernkompass = false
 VAR celesteNachPartieGesehen = false
 VAR held = "Du"
 VAR ankunftPortDelacroixGesehen = false
@@ -83,6 +84,7 @@ Ich habe unter der Empore gesessen und gewartet, bis er fertig war. #sprecher:am
 - Er macht einen Schritt darauf zu. Dann noch einen. #sprecher:erzaehler
 Aus einem Zelt neben der Ruine kommt eine Trompete, erst langsam, dann plötzlich schnell, als könne sie sich nicht entscheiden. #sprecher:erzaehler #musik:karte #schwenk:pd6Zelt
 Ich geh zum Notzelt, da brauchen sie Hände. Das Turnier ist in der Turnhalle. #sprecher:mutter #stimmung:ernst
+Sie geht hinüber zum Zelt. #sprecher:erzaehler
 Wir sehen uns heute Abend. #sprecher:mutter #stimmung:ernst
 -> END
 
@@ -197,7 +199,7 @@ Remy stimmt am anderen Ende seine Trompete. Er sieht auf den Karren. #sprecher:e
 Dann sieht er weg. #sprecher:erzaehler
 * [Zum Zelt gehen]
 - Remy packt die Trompete ein. Lou und er gehen hinaus, zum Hafen. #sprecher:erzaehler #uhr:abend #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei
-Am Abend liegt an deinem Platz im Zelt eine Postkarte, von Juno nachgeschickt. Vorn eine Brücke im Regen. #sprecher:erzaehler #musik:riverton.postkarte #schwenk:held
+Am Abend liegt an deinem Platz im Zelt eine Postkarte, von Juno nachgeschickt. Vorn eine Brücke im Regen. #sprecher:erzaehler #musik:riverton.postkarte #schwenk:held #uhr:abend
 „Maple Falls! Wir spielen jetzt unter der alten Steinbrücke.“ #sprecher:erzaehler
 „Dach haben wir, Wände nicht. Tamsin sagt, das zählt als Pavillon.“ #sprecher:erzaehler
 „Elf Kinder letzten Samstag. Der Stein liegt in der Mitte.“ #sprecher:erzaehler
@@ -266,10 +268,15 @@ Eine Stellung, in der nichts hängt und alles davon abhängt, welchen Bauern man
     Auch du nicht, eine Weile. #sprecher:batiste #stimmung:laechelt
     // „Kühler Kopf“ hat schon Mr. Quinn geschenkt; Batiste gibt den Bauernkompass (Bauer um Bauer,
     // ohne Uhr; Dokument 11 schlug ihn für Port Delacroix vor).
-    Er schiebt dir zwei Karten über das Brett. Eine für einen zweiten Versuch, eine mit einem Bauern und einer Kompassnadel. #sprecher:erzaehler
-    Welchen Bauern man wohin stellt. Das ist das Ganze. #sprecher:batiste #stimmung:nachdenklich
-    ~ gibKarte("zweiteChance")
-    ~ gibKarte("bauernkompass")
+    {hatKarteBauernkompass:
+        Er schiebt dir eine Karte über das Brett, für einen zweiten Versuch. Den Kompass hast du schon, sieht er, und nickt. #sprecher:erzaehler
+        ~ gibKarte("zweiteChance")
+    - else:
+        Er schiebt dir zwei Karten über das Brett. Eine für einen zweiten Versuch, eine mit einem Bauern und einer Kompassnadel. #sprecher:erzaehler
+        Welchen Bauern man wohin stellt. Das ist das Ganze. #sprecher:batiste #stimmung:nachdenklich
+        ~ gibKarte("zweiteChance")
+        ~ gibKarte("bauernkompass")
+    }
 - else:
     Gut gespielt. Keine Worte, nur Züge. #sprecher:batiste #stimmung:laechelt
     So mag ich das. #sprecher:batiste #stimmung:laechelt
@@ -357,6 +364,6 @@ Karten hab ich auch. Der Erlös geht ins Musikhaus. #sprecher:arceneaux #stimmun
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === batiste_unterwegs ===
-Mr. Batiste sitzt auf der Bank am Rand der Turnhalle und sieht beim Spielen zu. An seinen Händen klebt noch Pech. #sprecher:erzaehler
+Mr. Batiste sitzt auf der Bank am Rand der Turnhalle und sieht den Kindern zu, die um die Bretter rennen. An seinen Händen klebt noch Pech. #sprecher:erzaehler
 Das Boot muss über Nacht trocknen. So lange schaue ich zu. #sprecher:batiste #stimmung:laechelt
 -> END

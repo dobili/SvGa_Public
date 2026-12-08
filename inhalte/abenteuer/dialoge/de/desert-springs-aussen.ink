@@ -176,7 +176,7 @@ Das Telefon summt. Juno. #sprecher:erzaehler #klang:handy
 Sieben! Ich hab's nachgezählt. #sprecher:juno #stimmung:froh
 Blatt, Buch, Achteck, Zahnrad, Glas, Lyra, Kaktus. Der Kaktus kriegt Glitzer. #sprecher:juno #stimmung:froh
 Wie geht es ihm? #sprecher:juno #stimmung:nachdenklich
-Er steht am Beckenrand und sieht hinauf. #sprecher:erzaehler
+Er steht am Beckenrand und sieht hinauf. #sprecher:erzaehler #geist:ambrose
 * [„Er hat gelacht. Eine Viertelstunde lang.“]
 - Worüber? #sprecher:juno #stimmung:ueberrascht
 * [„Über sich.“]

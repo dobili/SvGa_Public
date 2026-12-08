@@ -125,7 +125,7 @@ Noch einmal, solange das Meer ruhig ist? #sprecher:schiffskoch #stimmung:lacht
 }
 ~ guidryGetroffen = true
 Am Deich stapeln Männer und Frauen in Gummistiefeln Sandsäcke. Einer richtet sich auf, die Hand im Kreuz. #sprecher:erzaehler
-Ein Loch im Deich ist wie ein Loch in einer Kette. Man stopft es, bevor es größer wird. #sprecher:guidry #stimmung:nachdenklich
+Jeder Sandsack hält den nächsten. Wie Bauern, die sich gegenseitig decken. #sprecher:guidry #stimmung:nachdenklich
 Hinterher ist man immer klüger. #sprecher:guidry #stimmung:nachdenklich
 -> END
 

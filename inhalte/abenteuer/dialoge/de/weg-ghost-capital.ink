@@ -173,11 +173,11 @@ Am Steg hängt eine Tafel mit drei Diagrammen: „Im Endspiel ist der König ein
 
 === fund_linse ===
 {linseGefunden:
-    Im Wärterhaus liegt nur noch ein altes Logbuch. #sprecher:erzaehler
+    Der Ständer neben dem Leuchtturm ist leer. #sprecher:erzaehler
     -> END
 }
 ~ linseGefunden = true
-Im Wärterhaus liegt eine alte Linse aus dickem Glas, so groß wie ein Teller. #sprecher:erzaehler
+Neben dem Leuchtturm steht eine alte Linse aus dickem Glas auf einem Ständer, so groß wie ein Teller. #sprecher:erzaehler
 {not abeVorgestellt:
     ~ abeVorgestellt = true
     Ein Mann mit Netznadel steht in der Tür. Abe Lindgren, ich pass hier auf den Turm auf. #sprecher:abe #stimmung:laechelt #gehe:abe>held
@@ -265,11 +265,11 @@ Und ein Foto für dich, damit du den Tag nicht vergisst. #sprecher:abe #stimmung
 
 === plakat_weltschachtag ===
 {angesehenPlakatWeltschachtag:
-    „20. Juli. Weltschachtag am Leuchtturm.“ #sprecher:erzaehler
+    „20. Juli. Weltschachtag am Seeufer.“ #sprecher:erzaehler
     -> END
 }
 ~ angesehenPlakatWeltschachtag = true
-Am Fuß des Leuchtturms steht ein Aufsteller: „20. Juli. Weltschachtag am Leuchtturm. Alle Bretter willkommen.“ #sprecher:erzaehler
+Am Fuß des Leuchtturms steht ein Aufsteller: „20. Juli. Weltschachtag am Seeufer. Alle Bretter willkommen.“ #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Odette Finch (Ende der Finch-Jagd, 15, 1.1)

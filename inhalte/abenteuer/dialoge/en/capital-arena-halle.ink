@@ -169,7 +169,7 @@ CONST NACHSPIEL_NACH_NIEDERLAGEN = 6
     Table one. Sinclair against … #sprecher:turnierleiterin #stimmung:ernst #musik:aus
     -> runde3_vorher
 - else:
-    Round 4 against Tobias Wren, with a fixed clock: five minutes and three seconds per move. #sprecher:turnierleiterin #stimmung:neutral
+    Round 4 against Tobias Wren, with a fixed clock: five minutes for the whole game and three seconds added for every move. #sprecher:turnierleiterin #stimmung:neutral
     He plays as if the house were on fire. You let the clock be just another piece. #sprecher:erzaehler
     It isn't the king. #sprecher:erzaehler
     -> runde4_spielen
@@ -208,7 +208,7 @@ CONST NACHSPIEL_NACH_NIEDERLAGEN = 6
 }
 ~ novaHandGesehen = true
 She's already sitting there, in an oversized sweater, her hair tied back so you can see both ears. You're meant to notice. #sprecher:erzaehler
-Next to the clock lies something small and skin-colored, out in the open where everyone can see it. At the edge stands a man with a detector. #sprecher:erzaehler
+Next to the clock lies something small and skin-colored, out in the open where everyone can see it. The tournament director is holding a detector. #sprecher:erzaehler
 Nova shakes your hand. Hers is trembling so hard you feel it up to your elbow. #sprecher:erzaehler
 I haven't played a tournament game on my own in two years. I don't know how to start. #sprecher:nova #stimmung:nachdenklich
 + [“With a pawn in the center. Everybody does that.”]
@@ -314,7 +314,7 @@ His hair falls over his ears. #sprecher:erzaehler
 The spotlights come on. The tournament director taps the microphone. #sprecher:erzaehler #musik:aus #klang:scheinwerfer #schwenk:turnierleiterin #uhr:mittag
 It doesn't go quiet right away. Then it goes quiet. #sprecher:erzaehler
 The tournament committee has received a statement. The person concerned would like to speak for herself. #sprecher:turnierleiterin #stimmung:nachdenklich
-Nova walks to the front. Alone. #sprecher:erzaehler
+Nova walks to the front. Alone. #sprecher:erzaehler #gehe:nova>turnierleiterin
 Dr. Lin stays two steps behind her. Nova's knees are shaking, and she locks them straight. #sprecher:erzaehler #gehe:lin>nova #schwenk:nova
 {novaHilfeZugesagt: You're standing in the front row, as promised. She looks for you and finds you. #sprecher:erzaehler}
 I'm sixteen. For two years, in every tournament, I wore a device in my ear that told me moves. #sprecher:nova #stimmung:ernst
@@ -346,17 +346,20 @@ I'll name one name, because it's on the contracts: Mr. Dorrance, Sales. He no lo
 Graham Hale stands with the sponsors, one phone in his hand and one at his ear, and has forgotten both. His face is gray. #sprecher:erzaehler #schwenk:grahamHale
 I didn't know that. I built the engine. #sprecher:grahamHale #stimmung:ueberrascht
 For training. I never … #sprecher:grahamHale #stimmung:ueberrascht
-{rivale} is standing beside him, in an oversized sweater. Then {rivale} sets off, straight across the hall, and stands next to Nova. #sprecher:erzaehler #musik:victor.warm #gehe:victor>nova #schwenk:nova
+Up on the stage {rivale} gets up, in an oversized sweater, and sets off, straight across the hall, and stands next to Nova. #sprecher:erzaehler #musik:victor.warm #gehe:victor>nova #schwenk:nova
 Not in front of her. Next to her. #sprecher:erzaehler
 I saw it. In Silicon Bay, in January. #sprecher:victor #stimmung:bitter
 And I didn't tell anyone who could have done something. #sprecher:victor #stimmung:bitter
 In Summit City I had one in my own pocket. I wore it. #sprecher:victor #stimmung:bitter
 * [Look at {rivale}]
 - {victorCedarCreekGesehen:Someone asked me whether I enjoy this. A year ago, at a bus stop. It took me a year to answer.|For years I never asked myself whether I enjoy this. It took me a year to ask.} #sprecher:victor #stimmung:nachdenklich
-Nobody claps. But up in the stands a small, upright woman in a navy blue dress stands up. #sprecher:erzaehler
-Then a man with hands like shovels. #sprecher:erzaehler
-Eight clubs are standing. Nova searches, and she finds her parents – they're standing too. #sprecher:erzaehler #pause:2
--> END
+Nobody claps. But up in the stands Ward gets to her feet, very straight. #sprecher:erzaehler #schwenk:wardHalle
+Then Big Joe, with hands like shovels. #sprecher:erzaehler #schwenk:bigJoeHalle
+Eight clubs are standing. Nova searches, and she finds her parents – they're standing too. #sprecher:erzaehler #pause:2 #schwenk:held
+The tournament director clears her throat. The semifinal starts soon. Kade Sterling, table two. #sprecher:turnierleiterin #stimmung:neutral #gehe:held>turnierleiterin;lin>5,14>nebenbei;victor>16,4>nebenbei;nova>10,10>nebenbei
+// Spieltest Akt 4 (242): Lin, {rivale} und Nova standen danach vor der Turnierleiterin und
+// fingen das Ansprechen ab; der Fortgang klemmte. Sie gehen zurück, das Halbfinale schließt an.
+-> halbfinale_angebot
 
 // ---------------------------------------------------------------- Halbfinale (Szene 106)
 
@@ -409,7 +412,7 @@ Then I'll learn that you didn't need me. That would be a lovely day too. #sprech
 ~ halbfinaleVorne = zugerratenVorne
 {zugerratenTurm:
     {zugerratenVorne:You are already doing well. But you see something more.|You see something. Not a rescue: an attack.} #sprecher:erzaehler #musik:aus
-    A rook, and a square right in the middle of his position. The pawn would be gone, and behind it is his king. #sprecher:erzaehler
+    A rook, and a square right in the middle of his position. The rook goes right into his position, and behind it is his king. #sprecher:erzaehler
 - else:
     {zugerratenVorne:You are already doing well. But you see something more.|You see something. Not a rescue: an attack.} #sprecher:erzaehler #musik:aus
     There's a move. It looks wrong, and behind it is his king. #sprecher:erzaehler
@@ -467,7 +470,7 @@ I only watched. It was a lovely day. #sprecher:ambrose #stimmung:froh
 -> halbfinale_zum_gang
 
 === halbfinale_mit_dir ===
-{zugerratenTurm:Ambrose looks at the captured rook beside the clock.|Ambrose looks at the board, at the move you made together.} #sprecher:erzaehler #musik:mit.dir
+{zugerratenTurm:Ambrose looks at your rook, right in the middle of his position.|Ambrose looks at the board, at the move you made together.} #sprecher:erzaehler #musik:mit.dir
 {zugerratenTurm:Eighteen fifty-eight. A rook, right into the middle of his position.|Eighteen fifty-eight. A move that looked wrong, right into the middle of his position.} #sprecher:ambrose #stimmung:nachdenklich
 He raises the hand that lay on yours. It's almost transparent. #sprecher:erzaehler
 That is my immortal game. With you. #sprecher:ambrose #stimmung:froh #pause:2

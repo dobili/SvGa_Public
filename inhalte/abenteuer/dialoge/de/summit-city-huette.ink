@@ -163,7 +163,7 @@ Dann sehen wir weiter. #sprecher:ward #stimmung:neutral
 === abend_fernpartie ===
 ~ fernpartieEndspielGesagt = true
 Genug für heute. Morgen wieder, gleich nach dem Frühstück. #sprecher:ward #stimmung:neutral
-Am dritten Abend, auf dem Weg hinunter, gehen in der Stadt die Lichter an. #sprecher:erzaehler #uhr:abend
+Am dritten Abend gehen unten in der Stadt die Lichter an. #sprecher:erzaehler #uhr:abend
 * [„Die Fernpartie. Das ist auch ein Endspiel.“]
 - Ein Turm gegen zwei Springer. Und Bauern. #sprecher:ambrose #stimmung:nachdenklich
 Ich habe hundertsechzig Jahre lang darauf gestarrt. #sprecher:ambrose #stimmung:nachdenklich
@@ -267,7 +267,7 @@ Jetzt zeig mir, wie. #sprecher:ward #stimmung:nachdenklich
 Der Gedanke. #sprecher:ward #stimmung:nachdenklich
 * [Den König aus der Ecke zeigen]
 // Lektorat 1.12.2026: Earls Königsrennen am Diner ist eine Nebenbegegnung; ohne sie kein Fernfahrer.
-- Du zeigst ihr, dass du ein Jahr gelernt hast, ihn zu verstecken.{ausgangWegDesertSummitKoenigsrennen != "": Dass ein Fernfahrer dir gezeigt hat, wie er läuft.| Und dass er im Endspiel laufen muss.} #sprecher:erzaehler
+- Du zeigst ihr, dass du ein Jahr gelernt hast, ihn zu verstecken.{ausgangWegDesertSummitKoenigsrennen != "": Dass ein Fernfahrer dir gezeigt hat, wie er läuft.|{endeSummitCityClubkampf == "matt": Und dass er stehen bleiben darf, wenn ihrer zuerst fällt.| Und dass er im Endspiel laufen muss.}} #sprecher:erzaehler
 Dass du gezählt hast, so gut du konntest, und dann gegangen bist. #sprecher:erzaehler
 Du hast gehofft. #sprecher:ward #stimmung:ueberrascht
 * [„Ja.“]
@@ -312,7 +312,7 @@ Ich lerne noch. Stell dir das vor. #sprecher:ambrose #stimmung:lacht
 // noch eine Weiterleitung hierher ohne Verweis, ist am 16.11.2026 entfallen.)
 === ward_bleib ===
 ~ wardBleibGesehen = true
-Bleib. Unten ist heute das Drachenfest. #sprecher:ward #stimmung:neutral #uhr:abend
+Bleib. Unten fängt heute das Drachenfest an. Es geht die ganze Woche. #sprecher:ward #stimmung:neutral #uhr:abend
 Die halbe Stadt spielt mit einer Figur, die es nicht gibt. #sprecher:ward #stimmung:neutral
 Big Joe hat mich angerufen. Da komme ein Kind, das zählt, bevor es schlägt, und trotzdem opfert. #sprecher:ward #stimmung:neutral
 Das Kind sei von Laurie. #sprecher:ward #stimmung:neutral
@@ -377,7 +377,7 @@ Ward weiß nicht, woher er kommt. #sprecher:erzaehler
     Das ist meine Partie gegen Hale. #sprecher:ambrose #stimmung:ueberrascht #pause
 }
 * [Hinaussehen]
-- {victorKriseGesehen:Unten im Tal hängen noch die Laternen vom Fest.|Unten im Tal steigt ein Feuerwerk auf, grün, in der Form von etwas mit Flügeln.} #sprecher:erzaehler
+- {victorKriseGesehen or drachenfestVorbei:Unten im Tal hängen noch die Laternen vom Fest.|Unten im Tal steigt ein Feuerwerk auf, grün, in der Form von etwas mit Flügeln.} #sprecher:erzaehler
 {not abschiedGesehen and not victorKriseGesehen:
     Ein Drache auf dem Brett. Dame und Springer in einer Figur. #sprecher:ambrose #stimmung:lacht
     Zu meiner Zeit hätte man mich dafür aus dem Kaffeehaus geworfen. Herrlich. #sprecher:ambrose #stimmung:lacht
@@ -407,7 +407,7 @@ Ward weiß nicht, woher er kommt. #sprecher:erzaehler
 Am fünften Tag ist {rivale} an der Reihe. Der Mann im grauen Anzug wartet draußen. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>9,7 #uhr:tag+1
 In die Hütte lässt Ward ihn nicht. #sprecher:erzaehler
 Hier drin sind Spieler und ein Feuer. Sie sind keines von beiden. #sprecher:ward #stimmung:bitter
-Du sitzt am Clubtisch. {rivale} legt nichts auf den Tisch. #sprecher:erzaehler
+Du sitzt am Clubtisch. {rivale} steht neben dir und legt nichts auf den Tisch. #sprecher:erzaehler
 {rv_Sein}e rechte Hand hat {rv_er} in der Jackentasche. #sprecher:erzaehler
 Nach dreißig Zügen hat {rv_er} einen Bauern mehr und ein Turmendspiel, das du kennst. Haraldsen hat es dir gezeigt, die Brücke. #sprecher:erzaehler
 * [Zusehen]

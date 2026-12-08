@@ -93,7 +93,7 @@ The dusty road leads back to the canyon and on to the camp. #sprecher:erzaehler
 {epilogGesehen and not steinSchildGesehen: -> stein_pruitt}
 {steinSchildGesehen: -> stein_pruitt_alltag}
 {pruittGetroffen:
-    {~Horseshoe nail. The forty-third this week.|I'm the population.|Most folks ask about the gold.} #sprecher:pruitt #stimmung:laechelt
+    {~Horseshoe nail. The forty-third this week.|I'm the population. Those three over there are only here for the summer.|Most folks ask about the gold.} #sprecher:pruitt #stimmung:laechelt
     -> END
 }
 ~ pruittGetroffen = true

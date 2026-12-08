@@ -295,7 +295,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 === bot_gm_okoro_erst ===
 ~ getroffenBotGmOkoro = true
 Ein Mann mit Lesebrille murmelt Zugfolgen vor sich hin, Nummer um Nummer. #sprecher:erzaehler
-Okoro. Ja, wie der Antiquar in Desert Springs. Samuel ist mein Onkel. #sprecher:botGmOkoro #stimmung:laechelt
+Okoro. Den Namen kennst du vielleicht vom Antiquar in Desert Springs. Samuel ist mein Onkel. #sprecher:botGmOkoro #stimmung:laechelt
 Als Junge habe ich in seinem Laden jedes Schachbuch gelesen, das er hatte. Manche zweimal. Daher kenne ich die Theorie bis zur zwanzigsten Variante. #sprecher:botGmOkoro #stimmung:laechelt
 Wer mich schlagen will, muss mich von den bekannten Wegen locken. Das versuchen viele. Die meisten landen nur auf der nächsten Seite. #sprecher:botGmOkoro #stimmung:laechelt
 -> bot_gm_okoro_rat ->

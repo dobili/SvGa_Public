@@ -5,6 +5,10 @@ GEPRUEFT: Die Stelle passt, mit Grund. Bericht: docs/spiel/auftraege/auftritt_26
 """
 
 GEPRUEFT: dict[str, str] = {
+    "abgang:okoro:desert-springs-antiquariat.okoro_kiste@desertSprings.antiquariat": (
+        "Mr. Okoro holt die Kiste aus dem Keller und kommt in derselben Zeile wieder; er bleibt "
+        "danach am Schalter (Spieltest Akt 3: der Held ging vorher nicht in den Keller)"
+    ),
     "beamt:victor:silicon-bay-aussen.ankunft_zu_fuss@siliconBay.aussen": (
         "{rivale} spricht von hinten („Die stören die Sensoren.“), erst danach dreht sich der Held um "
         "(„Dich umdrehen“); {rivale} stand außer Bild hinter ihnen an der Glasbrücke (Spieltest Akt 3, 082)"
@@ -16,11 +20,6 @@ GEPRUEFT: dict[str, str] = {
     "beamt:grahamHale:ironwood-aussen.kauf@ironwood.aussen": (
         "Zeitsprung: „Es dauert neun Tage.“ Die Zeile davor stellt auch den Helden um (#stelle:held), "
         "die Szene beginnt neu vor der Kantine; ein Schnitt, kein Wegspringen vor den Augen des Spielers"
-    ),
-    "kommt_wieder:victor:capital-arena-halle.finale_lauf@capitalArena.halle": (
-        "{rivale} rennt nach dem Finale zum Vater hinaus und blendet am Ausgang aus (auftrittsbild.ts); "
-        "wer später in die Halle zurückkehrt, trifft {rivale} wieder dort an (victor: „Revanche? "
-        "Jederzeit. Aber nicht heute. Heute feiern wir.“), das passt: Er ist zurückgekommen"
     ),
     "spricht_vor_auftritt:mama:ironwood-kantine.mama_nach_partie@ironwood.kantine": (
         "Mama hat gerade gespielt und steht da (mamaInKantine; die Partie mit ihr kommt vor dem Kauf, "

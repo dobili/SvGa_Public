@@ -26,6 +26,7 @@ EXTERNAL oeffneLaden(laden)
 EXTERNAL gibKarte(kennung)
 EXTERNAL reise(karte, ausloeser)
 
+VAR hatKarteBauernkompass = false
 VAR celesteNachPartieGesehen = false
 VAR held = "Du"
 VAR ankunftPortDelacroixGesehen = false
@@ -83,6 +84,7 @@ I used to sit under the gallery and wait until he was finished. #sprecher:ambros
 - He takes a step toward it. Then another. #sprecher:erzaehler
 From a tent next to the ruin comes a trumpet, slow at first, then suddenly fast, as if it can't make up its mind. #sprecher:erzaehler #musik:karte #schwenk:pd6Zelt
 I'm going to the relief tent, they need hands there. The tournament is in the gym. #sprecher:mutter #stimmung:ernst
+She walks over to the tent. #sprecher:erzaehler
 See you tonight. #sprecher:mutter #stimmung:ernst
 -> END
 
@@ -197,7 +199,7 @@ At the other end Remy is tuning his trumpet. He looks at the cart. #sprecher:erz
 Then he looks away. #sprecher:erzaehler
 * [Go to the tent]
 - Remy packs away his trumpet. He and Lou head out, down to the harbour. #sprecher:erzaehler #uhr:abend #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei
-In the evening there's a postcard at your spot in the tent, forwarded by Juno. On the front, a bridge in the rain. #sprecher:erzaehler #musik:riverton.postkarte #schwenk:held
+In the evening there's a postcard at your spot in the tent, forwarded by Juno. On the front, a bridge in the rain. #sprecher:erzaehler #musik:riverton.postkarte #schwenk:held #uhr:abend
 “Maple Falls! We play under the old stone bridge now.” #sprecher:erzaehler
 “We've got a roof, no walls. Tamsin says that counts as a pavilion.” #sprecher:erzaehler
 “Eleven kids last Saturday. The stone sits in the middle.” #sprecher:erzaehler
@@ -266,10 +268,15 @@ A position where nothing is hanging and everything depends on which pawn goes wh
     Not even you, for a while. #sprecher:batiste #stimmung:laechelt
     // „Kühler Kopf“ hat schon Mr. Quinn geschenkt; Batiste gibt den Bauernkompass (Bauer um Bauer,
     // ohne Uhr; Dokument 11 schlug ihn für Port Delacroix vor).
-    He slides two cards across the board to you. One for a second try, one with a pawn and a compass needle. #sprecher:erzaehler
-    Which pawn goes where. That's the whole thing. #sprecher:batiste #stimmung:nachdenklich
-    ~ gibKarte("zweiteChance")
-    ~ gibKarte("bauernkompass")
+    {hatKarteBauernkompass:
+        He slides one card across the board, for a second try. He sees you already have the compass, and nods. #sprecher:erzaehler
+        ~ gibKarte("zweiteChance")
+    - else:
+        He slides two cards across the board to you. One for a second try, one with a pawn and a compass needle. #sprecher:erzaehler
+        Which pawn goes where. That's the whole thing. #sprecher:batiste #stimmung:nachdenklich
+        ~ gibKarte("zweiteChance")
+        ~ gibKarte("bauernkompass")
+    }
 - else:
     Well played. No words, just moves. #sprecher:batiste #stimmung:laechelt
     That's how I like it. #sprecher:batiste #stimmung:laechelt
@@ -357,6 +364,6 @@ I've got cards too. The proceeds go to the music house. #sprecher:arceneaux #sti
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === batiste_unterwegs ===
-Mr. Batiste sits on the bench at the edge of the gym, watching the games. There's still pitch on his hands. #sprecher:erzaehler
+Mr. Batiste sits on the bench at the edge of the gym, watching the children chase each other round the boards. There's still pitch on his hands. #sprecher:erzaehler
 The boat has to dry overnight. Till then, I'm watching. #sprecher:batiste #stimmung:laechelt
 -> END

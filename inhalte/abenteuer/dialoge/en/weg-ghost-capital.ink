@@ -173,11 +173,11 @@ A board with three diagrams hangs at the pier: “In the endgame the king is a p
 
 === fund_linse ===
 {linseGefunden:
-    Only an old logbook lies in the keeper's house now. #sprecher:erzaehler
+    The stand next to the lighthouse is empty. #sprecher:erzaehler
     -> END
 }
 ~ linseGefunden = true
-In the keeper's house lies an old lens of thick glass, as big as a plate. #sprecher:erzaehler
+Next to the lighthouse an old lens of thick glass stands on a stand, as big as a plate. #sprecher:erzaehler
 {not abeVorgestellt:
     ~ abeVorgestellt = true
     A man with a netting needle stands in the doorway. Abe Lindgren, I look after the tower here. #sprecher:abe #stimmung:laechelt #gehe:abe>held
@@ -265,11 +265,11 @@ And a photo for you, so you won't forget the day. #sprecher:abe #stimmung:laeche
 
 === plakat_weltschachtag ===
 {angesehenPlakatWeltschachtag:
-    “July 20. World Chess Day at the lighthouse.” #sprecher:erzaehler
+    “July 20. World Chess Day at the lakeshore.” #sprecher:erzaehler
     -> END
 }
 ~ angesehenPlakatWeltschachtag = true
-At the foot of the lighthouse stands a sign: “July 20. World Chess Day at the lighthouse. All boards welcome.” #sprecher:erzaehler
+At the foot of the lighthouse stands a sign: “July 20. World Chess Day at the lakeshore. All boards welcome.” #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Odette Finch (Ende der Finch-Jagd, 15, 1.1)

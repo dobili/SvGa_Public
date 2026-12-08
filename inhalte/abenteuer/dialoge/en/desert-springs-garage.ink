@@ -136,11 +136,11 @@ Dot says you should go see Mr. Okoro first. #sprecher:mira #stimmung:neutral
 // Kapitel 46 (Roman): ganz Desert Springs in der Garage; Nadel als Kupferkaktus mit Blüte.
 // Lektorat 20.11.2026: Nach „Noch nicht“ läuft die Einleitung nicht noch einmal.
 {miraClubkampfEingeleitet:
-    The garage is still full. Mira is already seated, swinging her feet. #sprecher:erzaehler
+    Outside they are still talking. Mira is already seated, swinging her feet. #sprecher:erzaehler
     -> wahl
 }
 ~ miraClubkampfEingeleitet = true
-All of Desert Springs fits into the garage. Buck with a toothpick, Dot in hair curlers, Mr. Okoro with a book, in case it gets boring. #sprecher:erzaehler
+Through the open door you hear half of Desert Springs talking out on the street. Buck, Dot and Mr. Okoro want to know afterwards how it went. #sprecher:erzaehler
 The pin lies on an oil drum. A little copper cactus with a single blossom. #sprecher:erzaehler #bild:nadel_kaktus
 Cards? #sprecher:tomas #stimmung:ueberrascht #bild:aus #gehe:tomas>held
 Only if you want. Then I'll comment. #sprecher:ambrose #stimmung:nachdenklich
@@ -414,7 +414,7 @@ Tomás first, honey. I'm after him. #sprecher:dot #stimmung:laechelt
 === dot_margaret ===
 ~ dotGetroffen = true
 ~ margaretErzaehlt = true
-Dot is seventy and wears hair curlers at any time of day. Behind the motel counter hangs a world map full of pins. #sprecher:erzaehler #geraeusch:motel
+Dot is seventy and wears hair curlers at any time of day. In the motel, behind her counter, hangs a world map full of pins, she says. #sprecher:erzaehler #geraeusch:motel
 From every pin a thread runs to a postcard. #sprecher:erzaehler #bild:weltkarte_nadeln
 Correspondence chess. Fifty years. #sprecher:dot #stimmung:laechelt
 One fellow in Reykjavík takes four months per move; he goes to sea. #sprecher:dot #stimmung:laechelt
@@ -463,7 +463,7 @@ Boxes full of letters. Ask him. #sprecher:dot #stimmung:laechelt
 
 // Nebenaufgabe: Margarets Partie zu Ende spielen (Dot steht besser, Turm auf der siebten Reihe).
 === dot_fernpartie ===
-Dot sets a small pegboard chess set on the counter. The position after move thirty-one, unchanged for years. #sprecher:erzaehler
+Dot takes a small pegboard chess set out of her apron pocket. The position after move thirty-one, unchanged for years. #sprecher:erzaehler
 Margaret had Black. My rook is on the seventh rank, right in the middle of her camp. #sprecher:dot #stimmung:nachdenklich
 Will you play on for her, honey? #sprecher:dot #stimmung:nachdenklich
 + [“I'll play for Margaret.”]
@@ -482,7 +482,7 @@ Will you play on for her, honey? #sprecher:dot #stimmung:nachdenklich
 - "sieg":
     Dot takes off her reading glasses. #sprecher:erzaehler
     You beat me. With her pieces. #sprecher:dot #stimmung:froh
-    She would have laughed, I think. She never laughed when she lost. #sprecher:dot #stimmung:laechelt
+    She'd have been glad, I think. That her pieces won in the end after all. #sprecher:dot #stimmung:laechelt
 - "remis":
     A draw. That's fair. #sprecher:dot #stimmung:laechelt
     We never would have agreed on who was better. #sprecher:dot #stimmung:laechelt
@@ -536,7 +536,7 @@ Mira's waiting for her club match. But first something else. #sprecher:dot #stim
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === mira_unterwegs ===
-Mira is sitting on the bench in front of the garage, knees drawn up, turning a stone in her hand. #sprecher:erzaehler
+Mira is sitting on the bench by the platform, knees drawn up, turning a stone in her hand. #sprecher:erzaehler
 Not now. I'm thinking. #sprecher:mira #stimmung:neutral
 -> END
 
@@ -545,6 +545,6 @@ Not now. I'm thinking. #sprecher:mira #stimmung:neutral
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === tomas_unterwegs ===
-Tomás is sitting on the bench in front of the garage, wiping oil off his hands with a rag that's oilier than his hands. #sprecher:erzaehler
+Tomás is sitting on the bench by the platform, wiping oil off his hands with a rag that's oilier than his hands. #sprecher:erzaehler
 Quitting time. The engines are cooling down, and so am I. #sprecher:tomas #stimmung:laechelt
 -> END

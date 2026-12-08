@@ -295,7 +295,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 === bot_gm_okoro_erst ===
 ~ getroffenBotGmOkoro = true
 A man in reading glasses mutters move sequences to himself, number after number. #sprecher:erzaehler
-Okoro. Yes, like the bookseller in Desert Springs. Samuel is my uncle. #sprecher:botGmOkoro #stimmung:laechelt
+Okoro. You may know the name from the bookseller in Desert Springs. Samuel is my uncle. #sprecher:botGmOkoro #stimmung:laechelt
 As a boy I read every chess book in his shop. Some of them twice. That's why I know the theory down to the twentieth variation. #sprecher:botGmOkoro #stimmung:laechelt
 If you want to beat me, you have to lure me off the known paths. Many try. Most only end up on the next page. #sprecher:botGmOkoro #stimmung:laechelt
 -> bot_gm_okoro_rat ->

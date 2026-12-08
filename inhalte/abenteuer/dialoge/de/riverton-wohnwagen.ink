@@ -26,7 +26,7 @@ VAR slickAbschiedGesehen = false
 
 === slick_abschied ===
 ~ slickAbschiedGesehen = true
-Drinnen ist es eng und warm. In der Ecke lehnt seine Kuriertasche. #sprecher:erzaehler #musik:riverton.wohnwagen
+Drinnen ist es eng und warm. Die Kuriertasche hat Slick immer noch umgehängt. #sprecher:erzaehler #musik:riverton.wohnwagen
 Auf einem Brett über dem Bett stehen Pokale. #sprecher:erzaehler
 Sie sind aus Limonadendosen, aufgeschnitten, gebogen, mit Draht. „Parkmeister 2019.“ „Bester Verlierer 2017.“ #sprecher:erzaehler
 Der Alte hat die gebaut. Jedes Jahr einen. #sprecher:slick #stimmung:nachdenklich

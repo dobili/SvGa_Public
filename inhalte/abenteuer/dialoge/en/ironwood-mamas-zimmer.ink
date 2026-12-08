@@ -47,15 +47,15 @@ She makes hot chocolate and asks Juno questions as if Juno were the guest of hon
 Come. I'll show you something. #sprecher:omaRuth #stimmung:laechelt #gehe:omaRuth>11,5>nebenbei #schwenk:omaRuth
 She'll be cross with me. Let her. #sprecher:omaRuth #stimmung:laechelt
 Mom's old room, right next to the kitchen. From back then you only remember the hot chocolate, not this door. #sprecher:erzaehler #gehe:held>10,5 #schwenk:held
-Band posters, a crocheted blanket. Through the window you can see the chimneys. #sprecher:erzaehler
-On the wall, a photo: a girl, hands tucked into her sleeves, bent over a board. #sprecher:erzaehler #bild:foto2001
+A narrow bed with a purple blanket, a desk, a wardrobe. All still there. #sprecher:erzaehler
+Grandma Ruth takes a photo out of the desk drawer: a girl, hands tucked into her sleeves, bent over a board. #sprecher:erzaehler #bild:foto2001
 “State Youth Championship 2001. Final. Laura M., Steelworkers' Club Ironwood.” #sprecher:erzaehler
 ~ gibFund("foto2001")
 She looks so sure of herself. #sprecher:erzaehler #bild:aus #pause
 // Lektorat Akt 2 (17.11.2026): Das Formular ist damit gesehen; beim Ansehen danach kommt nur
 // noch der kurze Satz, nicht dieselbe Beschreibung ein zweites Mal.
 ~ partieformular2001Gesehen = true
-Next to it, under glass, a score sheet. Move thirty-three is circled, pressed so hard the paper is almost worn through. #sprecher:erzaehler #bild:partieformular2001
+On the wall, under glass, hangs a score sheet. Move thirty-three is circled, pressed so hard the paper is almost worn through. #sprecher:erzaehler #bild:partieformular2001
 She framed it and never looked at it again. #sprecher:omaRuth #stimmung:nachdenklich #bild:aus
 Your mother was the quietest child on the street. Except when she won. #sprecher:omaRuth #stimmung:laechelt
 Then you could hear her all the way to the factory gate. #sprecher:omaRuth #stimmung:laechelt

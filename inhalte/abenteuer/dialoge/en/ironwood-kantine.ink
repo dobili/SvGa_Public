@@ -79,11 +79,11 @@ VAR amplatz = true
 // Lektorat 19.11.2026: Vor dem ersten Treffen fällt sein Name nicht, und am Morgen nach der Feier
 // baut er nicht behutsam auf, er hält sich am Kaffee fest.
 - not bigJoeGetroffen or (feierGesehen and not morgenNachFeier):
-    The stove in the corner crackles; pieces clatter at the long tables. #sprecher:erzaehler
+    The stove in the corner crackles. Boards stand set up on the tables, waiting. #sprecher:erzaehler
 - nadelIronwood > clubkampfIronwoodNadel:
     It smells of coffee, iron and wet jackets. #sprecher:erzaehler
 - else:
-    {~The stove in the corner crackles; pieces clatter at the long tables.|Big Joe sets pieces on his steel board, one after another. Not a single clink.|It smells of coffee, iron and wet jackets.} #sprecher:erzaehler
+    {~The stove in the corner crackles. Boards stand set up on the tables, waiting.|Big Joe sets pieces on his steel board, one after another. Not a single clink.|It smells of coffee, iron and wet jackets.} #sprecher:erzaehler
 }
 {
 - not bigJoeGetroffen: -> big_joe_erkennt
@@ -133,7 +133,7 @@ Does she still tuck her hands into her sleeves? When she's thinking? #sprecher:b
     A gap as wide as a hand. Beneath it a little brass plate: 2001. #sprecher:erzaehler
 }
 ~ pokalregalGesehen = true
-Your grandma still lives on Elm Street. Number ten, the corner house with the green railing. #sprecher:bigJoe #stimmung:nachdenklich
+Your grandma still lives on Elm Street. Number ten, the brown house with the window boxes. #sprecher:bigJoe #stimmung:nachdenklich
 Go see her. Ruth hasn't seen you since you were this small. #sprecher:bigJoe #stimmung:nachdenklich
 And when you see your mother: Big Joe says hello. #sprecher:bigJoe #stimmung:laechelt
 And that he's sorry. #sprecher:bigJoe #stimmung:ernst #pause:2
@@ -171,7 +171,7 @@ You don't know. #sprecher:erzaehler
 
 = morgen
 ~ morgenNachFeier = true
-Big Joe has rings under his eyes like charcoal lines. He's holding on to his coffee. #sprecher:erzaehler #musik:aus
+Big Joe has rings under his eyes like charcoal lines. He yawns twice in a row. #sprecher:erzaehler #musik:aus
 Pal, I slept three hours. If I lose today, blame your mother and the ham. #sprecher:bigJoe #stimmung:muede
 * [“You could postpone it.”]
     Postpone! Around here we don't postpone, we work the shift. #sprecher:bigJoe #stimmung:lacht
@@ -236,14 +236,14 @@ Held tight, pal. Another one? #sprecher:bigJoe #stimmung:laechelt
 }
 Ah, pal. Ah, pal. #sprecher:bigJoe #stimmung:muede #musik:aus
 He tips over his king with one finger. On the steel it makes a soft sound. #sprecher:erzaehler #pause
-In the front row Mama has both hands over her mouth. #sprecher:erzaehler
+Next to the table Mama has both hands over her mouth. #sprecher:erzaehler
 Back rank. You told the kid, Laurie. #sprecher:bigJoe #stimmung:froh
 Thirty years, and you still know me. #sprecher:bigJoe #stimmung:froh
 He pins the gear to your jacket, next to the other pins. #sprecher:erzaehler #klang:fanfare
 {feierGesehen:
     Rematch once I've had some sleep! #sprecher:bigJoe #stimmung:froh
 }
-The canteen roars. #sprecher:erzaehler
+Big Joe laughs so loudly the windows rattle. #sprecher:erzaehler
 {not abschiedGesehen:
     In all the noise, Ambrose says something. You almost don't catch it. #sprecher:erzaehler #pause
     It was beautiful, and it was sound. Both. #sprecher:ambrose #stimmung:still #musik:ambrose.mama
@@ -304,7 +304,7 @@ Are you staying? It'll get late. #sprecher:bigJoe #stimmung:laechelt
 === feier ===
 // Kapitel 28 (Roman): das Fest; bei Big Joes Pokal wird es kurz leise.
 ~ feierGesehen = true
-{kaufGesehen:Big Joe gets a ham out of the chest freezer in his garage.|Somebody fetches a ham from the cold room.} Priya climbs onto a chair and gives a speech about load-bearing structures. Everyone applauds. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend
+{kaufGesehen:Big Joe gets a ham out of the chest freezer in his garage.|Big Joe fetches a ham from the cold room.} Priya gives a speech about load-bearing structures. You all applaud. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend
 Hank, who usually says three words a day, tells Mama what became of everyone. In order, with years. #sprecher:erzaehler #schwenk:hank
 Laurie first came here at nine, holding her father's hand. Touched the steel board and said: It's cold. #sprecher:bigJoe #stimmung:froh #schwenk:held
 I'd already bought the trophy for 2001. Beforehand. #sprecher:bigJoe #stimmung:nachdenklich
@@ -313,11 +313,11 @@ Where is it? #sprecher:mutter #stimmung:ueberrascht #musik:aus
 In the cupboard. At my place. #sprecher:bigJoe #stimmung:traurig
 I couldn't give it back. And I couldn't put it on display either. #sprecher:bigJoe #stimmung:traurig
 Mama lays her hand on his arm. Nothing more. #sprecher:erzaehler #pause:2
-You've never seen Mama like this: red cheeks, sleeves pushed up, in the middle of people who call her Laurie. #sprecher:erzaehler #musik:ironwood.feier
-At one o'clock somebody sings. At half past one Juno is asleep across two chairs. #sprecher:erzaehler #uhr:1
+You've never seen Mama like this: red cheeks, sleeves pushed up, between Big Joe, Hank and Priya, who call her Laurie. #sprecher:erzaehler #musik:ironwood.feier
+At one o'clock Big Joe sings. At half past one Juno's eyes close. #sprecher:erzaehler #uhr:1
 // Spieltest Akt 2 (8.12.2026, Bündel A): Die Feier endet in der Nacht; Big Joes Morgen danach
 // (big_joe_clubkampf.morgen) beginnt am Morgen, nicht um halb zwei in freier Oberwelt.
-In the morning the canteen smells of cold coffee. Somebody has put a work jacket over you. #sprecher:erzaehler #uhr:morgen
+In the morning the canteen smells of cold coffee. #sprecher:erzaehler #uhr:morgen
 ~ setzeZustand("ironwood.bigJoe", 1.4, "zustand.schlechtGeschlafen")
 -> END
 
@@ -351,10 +351,10 @@ In the morning the canteen smells of cold coffee. Somebody has put a work jacket
 // Szenenbild (29.11.2026): Fahrt und Warten vor Oma Ruths Haus, bevor die Kantine zu sehen ist.
 You drive on Saturday, in the car, Juno in the back seat. Mama talks about the weather the whole way. #sprecher:erzaehler #szenenbild:autofahrtIronwood #uhr:10+6
 At the iron bridge she goes quiet. #sprecher:erzaehler
-In front of the house with the green railing she sits for a minute, hands on the steering wheel. #sprecher:erzaehler #pause:2
+In front of the house with the window boxes she sits for a minute, hands on the steering wheel. #sprecher:erzaehler #pause:2
 What she and Grandma Ruth say at the door, you don't know. You stay in the car. #sprecher:erzaehler
 Some things don't belong to you. #sprecher:erzaehler
-In the canteen the stove is rumbling. They're all there, Hank and Priya and a dozen others in work jackets. #sprecher:erzaehler #musik:aus #schwenk:hank #szenenbild:aus
+In the canteen the stove is rumbling. Hank and Priya are already there, in their work jackets. #sprecher:erzaehler #musik:aus #schwenk:hank #szenenbild:aus
 // Auftritt (Befund des Autors, 26.11.2026): Mama wartet unsichtbar in der Tür (orte.json,
 // auftritt.wartet „nicht mamaInKantine“) und kommt mit dieser Zeile herein, zu Big Joe.
 When Mama appears in the doorway, it goes as quiet as a church. #sprecher:erzaehler #schwenk:held #gehe:mama>bigJoe>nebenbei

@@ -297,7 +297,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_derya_erst ===
 ~ getroffenBotDerya = true
-A girl with headphones around her neck taps her foot to the beat. #sprecher:erzaehler
+A girl in a purple sweater taps her foot to a beat only she can hear. #sprecher:erzaehler
 Hey. Derya. My train doesn't come for an hour. Chess? #sprecher:botDerya #stimmung:laechelt
 I hunt for forks faster than anyone in my class, and faster than my cousin Yusuf. Finding them is another thing. #sprecher:botDerya #stimmung:laechelt
 It's just my own mistakes I don't see as fast. They're quieter. #sprecher:botDerya #stimmung:laechelt

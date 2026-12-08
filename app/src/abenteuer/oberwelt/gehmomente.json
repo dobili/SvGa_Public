@@ -2469,6 +2469,81 @@
       }
     },
     {
+      "datei": "ironwood-aussen",
+      "zeile": 347,
+      "knoten": "einladung",
+      "karte": "ironwood.aussen",
+      "nr": 0,
+      "wer": "held",
+      "ziel": "5,29",
+      "zusatz": [],
+      "start": [
+        [7, 32],
+        [8, 31],
+        [8, 33],
+        [9, 32]
+      ],
+      "held": [
+        [7, 32],
+        [8, 31],
+        [8, 33],
+        [9, 32]
+      ],
+      "lagen": {
+        "bigJoeKauf": [
+          [66, 17],
+          [67, 17]
+        ],
+        "hankKauf": [
+          [66, 17],
+          [67, 17]
+        ],
+        "mamaKauf": [
+          [66, 17],
+          [67, 17]
+        ],
+        "priyaKauf": [
+          [66, 17],
+          [67, 17]
+        ]
+      }
+    },
+    {
+      "datei": "ironwood-aussen",
+      "zeile": 347,
+      "knoten": "einladung",
+      "karte": "ironwood.aussen",
+      "nr": 1,
+      "wer": "victor",
+      "ziel": "7,29",
+      "zusatz": [],
+      "start": [[8, 32]],
+      "held": [
+        [7, 32],
+        [8, 31],
+        [8, 33],
+        [9, 32]
+      ],
+      "lagen": {
+        "bigJoeKauf": [
+          [66, 17],
+          [67, 17]
+        ],
+        "hankKauf": [
+          [66, 17],
+          [67, 17]
+        ],
+        "mamaKauf": [
+          [66, 17],
+          [67, 17]
+        ],
+        "priyaKauf": [
+          [66, 17],
+          [67, 17]
+        ]
+      }
+    },
+    {
       "datei": "ironwood-kantine",
       "zeile": 111,
       "knoten": "big_joe_erkennt",
@@ -4489,6 +4564,29 @@
       "ziel": "18,9",
       "zusatz": [],
       "start": [[19, 11]],
+      "held": [
+        [18, 11],
+        [19, 10],
+        [19, 12],
+        [20, 11]
+      ],
+      "lagen": {}
+    },
+    {
+      "datei": "riverton-pavillon",
+      "zeile": 395,
+      "knoten": "ray_mulde",
+      "karte": "riverton.pavillon",
+      "nr": 1,
+      "wer": "held",
+      "ziel": "20,10",
+      "zusatz": [],
+      "start": [
+        [18, 11],
+        [19, 10],
+        [19, 12],
+        [20, 11]
+      ],
       "held": [
         [18, 11],
         [19, 10],

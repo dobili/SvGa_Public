@@ -57,6 +57,7 @@ VAR wegRivertonIronwoodTafelVersucht = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = "tag"
 VAR ablauf = "szene"
 // Nach dem Abspann, Abenteuer 6 „Bitte klopfen“ (docs/spiel/34_Nach_dem_Abspann.md): epilogGesehen
 // setzt maple-falls-dachboden.ink, die Ausgänge der Fensterpartie und der Partie gegen Eli die Hülle
@@ -135,13 +136,13 @@ An einem alten Wartehäuschen aus Holz, an dem kein Bus mehr hält, hängt eine 
 
 === fund_zahnrad ===
 {zahnradGefunden:
-    Am Zaun der leeren Fabrik sitzen Krähen. Sie sehen dir nach, als hätten sie hier das Sagen. #sprecher:erzaehler
+    Hinter dem Zaun steht die leere Fabrik. Niemand ist darin. #sprecher:erzaehler #schwenk:wr12Fabrikruine
     -> END
 }
 ~ zahnradGefunden = true
-Eine Fabrik aus rotem Stein, und niemand ist darin. Fenster ohne Glas. #sprecher:erzaehler
+Eine Fabrik aus rotem Stein, und niemand ist darin. Fenster ohne Glas. #sprecher:erzaehler #schwenk:wr12Fabrikruine
 Aus dem Schornstein wächst ein Baum. #sprecher:erzaehler
-Am Zaun liegt ein Zahnrad, so groß wie eine Hand. #sprecher:erzaehler
+Am Zaun liegt ein Zahnrad, so groß wie eine Hand. #sprecher:erzaehler #schwenk:held
 ~ gibFund("zahnrad")
 {not abschiedGesehen:
     Ein Rad, das kein anderes mehr dreht. #sprecher:ambrose #stimmung:nachdenklich
@@ -172,14 +173,14 @@ Der Erbauer. Der hat überall unterschrieben – Angeber! #sprecher:juno #stimmu
     Du weißt inzwischen, wessen Brücke das ist. #sprecher:erzaehler
     ->->
 }
-Ambrose sieht auf die Buchstaben. Sein Gesicht ist leer. #sprecher:erzaehler #bild:aus
+Ambrose sieht auf die Buchstaben. Sein Gesicht ist leer. #sprecher:erzaehler #bild:aus #geist:ambrose
 Wie ein Zimmer, aus dem gerade jemand hinausgegangen ist. #sprecher:erzaehler
 * [„Ambrose?“]
 - Ein Brückenbauer. Es gibt viele. #sprecher:ambrose #stimmung:still
 * [„Du hast gesagt, er war Brückenbauer. Aus dem Norden.“]
 - Es gibt viele Brücken. #sprecher:ambrose #stimmung:still
 Der Wind pfeift durch die Dreiecke. #sprecher:erzaehler #pause
-Ambrose steht noch einen Augenblick am Geländer. Eine Hand ausgestreckt, dicht über dem Eisen, ohne es zu berühren. #sprecher:erzaehler
+Ambrose steht noch einen Augenblick am Geländer. Eine Hand ausgestreckt, dicht über dem Eisen, ohne es zu berühren. #sprecher:erzaehler #geist:ambrose
 ->->
 
 // ---------------------------------------------------------------- Der Zeitnot-Trick
@@ -203,7 +204,7 @@ Und Tausende Nieten, runde Köpfe in geraden Reihen. #sprecher:erzaehler
 // Lektorat 27.11.2026: Nach den Nieten kennt Juno den Erbauer schon als „J. H.“.
 {nietenkopfGefunden:Dieser J. H. Wer baut so etwas?|Wer baut so etwas?} #sprecher:juno #stimmung:ueberrascht
 * [„Jemand, der nichts dem Zufall überlässt.“]
-- Du weißt nicht, warum du das sagst. Ambrose ist sehr still. #sprecher:erzaehler #pause
+- Du weißt nicht, warum du das sagst. Ambrose ist sehr still. #sprecher:erzaehler #pause #geist:ambrose
 Dann redet er von etwas ganz anderem, ein wenig zu schnell. #sprecher:erzaehler
 Im Kaffeehaus gab es einen Trick. Man tat, als brenne die Kerze des Gegners schon herunter. #sprecher:ambrose #stimmung:laechelt
 Man sah darauf. Man seufzte. #sprecher:ambrose #stimmung:laechelt
@@ -211,7 +212,7 @@ Er glaubte es, und er eilte. #sprecher:ambrose #stimmung:laechelt
 * [„Ist das nicht Schummeln?“]
 - Es ist Theater. Der Gegner sieht dieselbe Kerze wie du. #sprecher:ambrose #stimmung:laechelt
 // Ambrose kann nichts anfassen (Karten als Sammelbilder, 3.12.2026): Er zeigt auf die Karte.
-Er zeigt auf eine Karte, die zwischen zwei Trägern klemmt. Darauf ein Kind mit einer Sprechblase voller Sterne, und gegenüber zieht einer hastig. #sprecher:erzaehler
+Er zeigt auf eine Karte, die zwischen zwei Trägern klemmt. Darauf ein Kind mit einer Sprechblase voller Sterne, und gegenüber zieht einer hastig. #sprecher:erzaehler #geist:ambrose
 ~ gibKarte("grossesMaul")
 Sie ist nicht ganz sauber. Wenn du sie spielst, glänzt deine Nadel weniger. #sprecher:ambrose #stimmung:nachdenklich
 Ich sage es dir, weil ich es früher niemandem gesagt habe. #sprecher:ambrose #stimmung:nachdenklich
@@ -226,7 +227,7 @@ Das habe ich spät gelernt. Dann war ich tot. #sprecher:ambrose #stimmung:alt
 // ---------------------------------------------------------------- Kanalweg: Ansehen (Runde 6)
 
 === meilenstein ===
-Ein Meilenstein aus rotem Sandstein, halb im Gras: „Meile 0“. Von hier an zählt der Kanal. #sprecher:erzaehler
+Ein Meilenstein aus rotem Sandstein, halb {wetter == "schnee":im Schnee|im Gras}: „Meile 0“. Von hier an zählt der Kanal. #sprecher:erzaehler #schwenk:wr12Meilenstein
 -> END
 
 === rast_kanal ===
@@ -357,8 +358,8 @@ Auf dem Zettel an der Tür streicht er „Wirklich“ durch. #sprecher:erzaehler
 -> END
 
 === aussicht_tal ===
-Unter dir zieht der Kanal breit und langsam nach Süden. Weit hinten stehen Schornsteine im Dunst. #sprecher:erzaehler
-Aus einem kommt Rauch. #sprecher:erzaehler
+Unter dir zieht der Kanal breit und langsam nach Süden. #sprecher:erzaehler
+Ironwood liegt hinter dem Dunst. Von dort kommt ab und zu ein tiefes Fauchen. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Ereignis „Die Brückenbauern“
@@ -400,6 +401,7 @@ Das Wort ist „Td8“. #sprecher:erzaehler
 
 === brueckenbauern ===
 {not amplatz: -> brueckenbauern_unterwegs}
+{tageszeit == "abend" or tageszeit == "nacht": -> brueckenbauern_feierabend}
 {gefundenKreide1 == false:
     // Spieltest P6 Akt 2 (8.12.2026): Nach der Nadel in Ironwood sind die Klapptische weggeräumt
     // (Fassung ohne-tische, orte.json); Dime spielt dann im Stehen.
@@ -512,4 +514,10 @@ Am Brückenfuß hängt ein kleiner Fink aus Blech. Darunter, im Spalt zwischen z
 === brueckenbauern_unterwegs ===
 Dime sitzt auf der Bank an der Haltestelle am Kanal, die Schiebermütze tief in der Stirn, und redet mit einer Taube. #sprecher:erzaehler
 Die Tische unter der Brücke haben Feierabend. Ich nicht, ich rede noch. #sprecher:dime #stimmung:lacht
+-> END
+
+=== brueckenbauern_feierabend ===
+// Strenge Nachprüfung Akt 2 (8.12.2026): Der Auslöser unter der Brücke läuft auch, wenn Dime nach
+// seinem Tagesablauf am Kanalweg sitzt (ab 18 Uhr). Dann ist er hier nicht.
+Unter der Brücke ist niemand. Abends sitzt Dime am Kanalweg und redet mit den Tauben. #sprecher:erzaehler
 -> END

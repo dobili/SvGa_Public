@@ -110,3 +110,13 @@ Offen für die Logik-Helfer (Bild steht, Text spielt woanders):
   `#schwenk`; die Akademie hat Tischreihen statt „dreißig Plätze im Halbkreis“.
 - Riverton: Zwei Beschreibungen desselben Ladens direkt hintereinander (Ambrose-Blickpunkt und Auslöser).
 - Ironwood: Hank und Priya tragen das Stahlbrett (Figurenhandlung); Dime hält die Mütze nicht in der Hand.
+
+## Runde 4 (8.12.2026, Durchsicht Akt 4 und Nachspiel gegen den Text)
+
+| Ort | Fund | Lösung |
+| --- | --- | --- |
+| Capital Arena, Vorplatz | Arena als gelber Palast mit Säulen; Text, Roman und Szenenbild „hotel-arena“: „rund und weiß, mit einem Dach wie eine Muschel“ | neue Arena (Gemini S31): rund und weiß, Muscheldach mit Rippen, Fensterband, Glastüren über der breiten Treppe; Fußabdruck, Tür und Treppe an derselben Stelle, Maske nach dem runden Umriss neu |
+| Capital Arena, Vorplatz | Banner „STATE CHAMPIONSHIP“ statt „Band mit acht Gesichtern“ | Band mit acht Porträts über der Tür, das vierte mit Ketchup am Kinn (flach); das Banner bleibt in der Halle und in Desert Springs |
+| Capital Arena, Vorplatz | rote Wimpel; Text: „Auf jeder ein König, schwarz auf weiß“ | Fahnen mit weißem Tuch und schwarzem König (flach) |
+| Maple Falls, Wohnzimmer nach dem Epilog | kein Poststapel | ein Jahr Post mit Gummiband auf dem Esstisch, bis Mama sie übergeben hat (flach) |
+| Maple Falls, Dachboden, Diner, Halle | rundes Fenster, Schaukelstuhl, Tisch mit Brett; Tischset-Rahmen; Tribünen, Scheinwerfer, Bildschirme | passen schon |

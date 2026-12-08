@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 47,
+ "nextobjectid": 48,
  "layers": [
   {
    "id": 1,
@@ -1932,6 +1932,34 @@
        "name": "deckkraft",
        "type": "int",
        "value": 50
+      }
+     ]
+    },
+    {
+     "id": 47,
+     "name": "mf12Postbuendel",
+     "type": "moebel",
+     "x": 234,
+     "y": 110,
+     "width": 12,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 115.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "epilogGesehen und nicht postGesehen"
       }
      ]
     }

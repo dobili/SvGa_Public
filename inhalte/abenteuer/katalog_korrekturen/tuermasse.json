@@ -650,6 +650,10 @@
     "rahmen": [186, 403, 214, 437],
     "herkunft": "von Hand"
   },
+  "spiel/eigene/arena_muschel.png": {
+    "rahmen": [176, 388, 224, 434],
+    "herkunft": "von Hand"
+  },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Pergola_Structure.png": {
     "herkunft": "nicht messbar",
     "grund": "keine Tür im Bild (Pergola), im Bild geprüft 24.11.2026"

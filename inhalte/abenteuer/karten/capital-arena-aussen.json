@@ -18344,19 +18344,19 @@
     },
     {
      "id": 171,
-     "name": "ca7Banner",
+     "name": "ca12BandGesichter",
      "type": "moebel",
-     "x": 584,
-     "y": 374,
-     "width": 96,
-     "height": 32,
+     "x": 556,
+     "y": 346,
+     "width": 152,
+     "height": 22,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 472.001
+       "value": 452.001
       },
       {
        "name": "kollision",

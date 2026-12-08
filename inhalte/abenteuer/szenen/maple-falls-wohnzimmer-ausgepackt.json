@@ -231,6 +231,11 @@
       "ebene": -1,
       "versatz": [16, -15],
       "deckkraft": 50
+    },
+    {
+      "moebel": "mf12Postbuendel",
+      "auf": "esstisch",
+      "wenn": "epilogGesehen und nicht postGesehen"
     }
   ],
   "ausloeser": [

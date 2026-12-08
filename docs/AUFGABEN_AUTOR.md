@@ -1052,3 +1052,8 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       liegt ein rostiges Zahnrad am Zaun (bis du es aufhebst), dort sitzen jetzt die Krähen; am
       Rastanleger treibt die Konservendose neben dem Steg; bei Dime läuft eine Taube herum.
       Passt es?
+- [ ] N3306. **Akt 4 und Nachspiel:** Die Capital Arena ist jetzt rund und weiß mit einem Dach wie
+      eine Muschel (wie das Bild aus dem Hotelfenster), über dem Eingang hängt ein Band mit acht
+      Gesichtern, eines mit Ketchup am Kinn; die zwei Fahnen vor der Treppe sind weiß mit einem
+      schwarzen König. Kommst du über die Treppe zur Tür hinein? Im Wohnzimmer liegt nach dem
+      Epilog der Poststapel mit Gummiband auf dem Esstisch. Passt es?

@@ -220,3 +220,12 @@ Nachtrag (8.12.2026 abends):
   aus Ink mit Blick zum Betrachter stehen auf Möbeln mit Katalogangabe.
 - Fotos aus dem Spiel (verdeckungsfoto, Stand Akt 2, sechs Stellen: Park lange Bank und Parkbank, Diner,
   Pavillon, Bahnhofshalle, Klapphocker vor Albescu Bikes) privat in `arbeit/sitzkante/spiel/`.
+
+## Riverton: Blechschild am Anleger und Plakate an den Laternen (8.12.2026 abends)
+
+- `rv12BlechschildAnleger` (16 × 32, flach gezeichnet, `werkzeuge/riverton_schilder_0812.py`): verzinktes
+  Blechschild mit Nieten an einem Holzpfahl, bei [58,45] neben dem Auslöser `anlegerSchild` (Text „Am Anleger
+  hängt ein Blechschild …“), in allen Fassungen von riverton.aussen außer dem Nachspiel.
+- `rv12LaternePlakat`: die Straßenlaterne mit kleinem Plakat „Perfect Move Park“ am Mast (weiß, blauer Kopf,
+  Springer), gleiche Sperre wie `mf4Laterne`; alle zwölf Laternen in denselben Fassungen. Der Kameraschwenk der
+  Ankunft zeigt jetzt auf `rv12LaternePlakat` (de und en). Im Nachspiel bleiben die Laternen ohne Plakat.

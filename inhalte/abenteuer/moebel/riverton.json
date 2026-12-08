@@ -1,5 +1,33 @@
 {
   "moebel": {
+    "rv12LaternePlakat": {
+      "quelle": "spiel/eigene/laterne_plakat.png",
+      "breite": 16,
+      "hoehe": 64,
+      "kollision": true,
+      "art": "lampe",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "blick": "unten",
+      "beschreibung": "Straßenlaterne mit kleinem Plakat „Perfect Move Park“ am Mast (flach gezeichnet, werkzeuge/riverton_schilder_0812.py, 8.12.2026; Text: An jeder Laterne ein Plakat)",
+      "maske_fein": ["....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "####", "####"],
+      "maske_fein_von_hand": "wie mf4Laterne: nur der Sockel sperrt; Claude 8.12.2026",
+      "sortierlinie": 63
+    },
+    "rv12BlechschildAnleger": {
+      "quelle": "spiel/eigene/blechschild_anleger.png",
+      "breite": 16,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "schild",
+      "blick": "unten",
+      "zustand": "alt",
+      "stil": "klassisch",
+      "beschreibung": "Blechschild am Holzpfahl, Lastkahn Ashford Belle (flach gezeichnet, werkzeuge/riverton_schilder_0812.py, 8.12.2026; Text am Anleger)",
+      "maske_fein": ["....", "....", "....", "....", "....", "....", ".##.", ".##."],
+      "maske_fein_von_hand": "Kontur: nur der Pfahl am Fuß sperrt; Claude 8.12.2026",
+      "sortierlinie": 31
+    },
     "rvBahnsteigbankRuecken": {
       "quelle": "spiel/eigene/bahnsteigbank_ruecken.png",
       "breite": 48,

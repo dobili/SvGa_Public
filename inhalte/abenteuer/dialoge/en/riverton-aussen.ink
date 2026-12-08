@@ -84,7 +84,7 @@ A bus honks. Someone shouts across the street for an Earl. #sprecher:erzaehler #
 Two kinds of music come out of two windows and argue. #sprecher:erzaehler
 I was born here. Well, almost. #sprecher:juno #stimmung:froh
 My cousin. She was born here. #sprecher:juno #stimmung:froh
-On every lamppost a poster, clean and glossy against the wet stone: “Perfect Move Park. Chess for everyone. No waiting.” #sprecher:erzaehler #schwenk:mf4Laterne
+On every lamppost a poster, clean and glossy against the wet stone: “Perfect Move Park. Chess for everyone. No waiting.” #sprecher:erzaehler #schwenk:rv12LaternePlakat
 No waiting. As if the waiting weren't the best part. #sprecher:ambrose #stimmung:laechelt
 // Wiedereinstieg (20.11.2026): Wer nach einer Pause mit Akt 2 beginnt, hört hier, worum es geht.
 {nadelCedarCreek > 0:

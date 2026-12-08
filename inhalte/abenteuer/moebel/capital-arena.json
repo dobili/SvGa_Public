@@ -225,6 +225,7 @@
     },
     "ca7StuhlVorn": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_1.png",
+      "sitzkante": 0.82,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -802,6 +803,7 @@
     },
     "ca7Bank": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png",
+      "sitzkante": 0.85,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,
@@ -1022,6 +1024,7 @@
     },
     "ca7BankGarten": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Big_Bench_Horizontal.png",
+      "sitzkante": 0.8,
       "breite": 48,
       "hoehe": 16,
       "kollision": true,
@@ -3970,6 +3973,7 @@
     },
     "ci8Bank": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Three_Seats_Grey_Bench_Frontal_1.png",
+      "sitzkante": 0.77,
       "breite": 48,
       "hoehe": 16,
       "kollision": true,
@@ -4146,6 +4150,7 @@
     },
     "ca9Hocker": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/6_Music_and_Sport_Black_Shadow_Singles_16x16/Music_and_Sport_Black_Shadow_Singles_171.png",
+      "sitzkante": 0.67,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,
@@ -5736,6 +5741,7 @@
     },
     "ca27Bierkastenhocker": {
       "quelle": "spiel/eigene/bierkasten_hocker.png",
+      "sitzkante": 0.45,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,

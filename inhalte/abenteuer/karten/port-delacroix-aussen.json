@@ -14748,7 +14748,7 @@
      "name": "pelikane",
      "type": "tier",
      "x": 880,
-     "y": 320,
+     "y": 368,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -14757,7 +14757,7 @@
       {
        "name": "von",
        "type": "string",
-       "value": "55,19"
+       "value": "55,22"
       },
       {
        "name": "bis",

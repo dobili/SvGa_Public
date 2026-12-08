@@ -5831,6 +5831,7 @@
     },
     "sb27Loungesofa": {
       "quelle": "spiel/eigene/loungesofa.png",
+      "sitzkante": 0.81,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,

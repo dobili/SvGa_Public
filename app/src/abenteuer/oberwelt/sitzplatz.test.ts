@@ -126,9 +126,9 @@ describe("sitzlage", () => {
     const bank: Sitzmoebel = { ...stuhlrechteck, name: "mfc9BankWest", x: 16, y: 144, hoehe: 48 };
     expect(sitzlage(bank, { x: 1, y: 10 }, K)).toMatchObject({ dx: 0, dy: 0 });
   });
-  it("nach vorn auf einem schmalen Sitz: Beine des Möbels bleiben unter den Füßen sichtbar", () => {
+  it("nach vorn: Knie an der Sitzkante, Unterschenkel hängen davor (Befund 8.12.2026)", () => {
     // Mrs. Albescu (12, 53) auf dem Klapphocker (192, 848), sichtbar 194–206 × 851–864:
-    // Unterkante 864, 35 % von 13 → 5 Pixel frei, Füße auf 859 statt 864 (Sichtprüfung 30.11.2026).
+    // Sitzkante 0,31 → Kante 855, Knie dort, Füße 5 darunter auf 860 (vorher 859, Figur zu weit hinten).
     const hocker: Sitzmoebel = {
       name: "ri8Klapphocker",
       einzeln: true,
@@ -138,8 +138,12 @@ describe("sitzlage", () => {
       hoehe: 16,
       tiefe: 856,
       sichtbar: { x: 194, y: 851, breite: 12, hoehe: 13 },
+      sitzkante: 0.31,
     };
-    expect(sitzlage(hocker, { x: 12, y: 53 }, K, "unten")).toMatchObject({ dx: 0, dy: -5 });
+    expect(sitzlage(hocker, { x: 12, y: 53 }, K, "unten")).toMatchObject({ dx: 0, dy: -4 });
+    // Ohne Katalogangabe gilt die Vorgabe 0,7: Kante 860, Füße 865 (höchstens 2 unter dem Möbel).
+    const ohneKante = { ...hocker, sitzkante: undefined };
+    expect(sitzlage(ohneKante, { x: 12, y: 53 }, K, "unten").dy).toBe(1);
     expect(sitzlage(hocker, { x: 12, y: 53 }, K, "links")).toMatchObject({ dy: 0 });
     // Der Klapphocker hat keine Kollision (Tiefe 1): Mrs. Albescu liegt in der Tiefe ihrer Kachel.
     const flach = { ...hocker, tiefe: 1 };
@@ -327,8 +331,8 @@ describe("Bänke im Park von Maple Falls (Befund 25.11.2026 abends)", () => {
       blick: "unten",
       sichtbar: { x: 52, y: 184, breite: 24, hoehe: 24 },
     };
-    // Füße 208 an der Unterkante → 4 Pixel darüber.
-    expect(sitzlage(schachbank, { x: 3, y: 12 }, K).dy).toBe(-4);
+    // Ohne Katalogangabe Sitzkante 0,7: Kante 201, Knie dort, Füße 206 (2 über der Kachelkante 208).
+    expect(sitzlage(schachbank, { x: 3, y: 12 }, K).dy).toBe(-2);
   });
 });
 

@@ -82,6 +82,20 @@ VAR ablauf = "szene"
 // Nach so vielen Niederlagen in der Vorrunde gilt die Nachspielregel (Schwelle 1,5 statt 2).
 CONST NACHSPIEL_NACH_NIEDERLAGEN = 6
 
+// Liga bei der Siegerehrung (Spieltest 8.12.2026): Nadeln aus den Clubs, wie ligapunkte() in
+// capital-arena-aussen.ink (16 Punkte Silber, 22 Gold).
+VAR nadelMapleFalls = 0
+VAR nadelCedarCreek = 0
+VAR nadelRiverton = 0
+VAR nadelIronwood = 0
+VAR nadelSiliconBay = 0
+VAR nadelPortDelacroix = 0
+VAR nadelDesertSprings = 0
+VAR nadelSummitCity = 0
+
+=== function ligapunkte() ===
+~ return nadelMapleFalls + nadelCedarCreek + nadelRiverton + nadelIronwood + nadelSiliconBay + nadelPortDelacroix + nadelDesertSprings + nadelSummitCity
+
 === function punkt(ausgang) ===
 {
 - ausgang == "sieg":
@@ -608,6 +622,7 @@ Next to her is a paler patch against the wall, slender, buttoned up high. He is 
 You can't hear him. But you know he's smiling. #sprecher:erzaehler #pause:2
 {ausgangCapitalArenaFinale == "sieg":At the award ceremony the tournament director presses a trophy into your hands that is too big.|At the award ceremony you stand next to {rivale}, with a medal heavier than it looks.} #sprecher:erzaehler #schwenk:held #gehe:turnierleiterin>held
 {ausgangCapitalArenaFinale == "sieg":The state championship goes to Maple Falls. Played honestly, from the first round to the final.|Second place in the state championship. Played honestly, from the first round to the final.} #sprecher:turnierleiterin #stimmung:laechelt
+Played in the {ligapunkte() >= 22:gold league|{ligapunkte() >= 16:silver league|bronze league}}, with {ligapunkte()} points from the clubs. #sprecher:turnierleiterin #stimmung:laechelt
 Mom makes her way through the crowd and holds you tight, for a long time. #sprecher:erzaehler #gehe:mama>held
 I saw every move. The back rank too. #sprecher:mutter #stimmung:froh
 // Wohin danach (Wunsch des Autors, 19.11.2026): der Abschied auf der Treppe vor der Arena.

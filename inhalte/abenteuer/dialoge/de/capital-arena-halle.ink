@@ -82,6 +82,20 @@ VAR ablauf = "szene"
 // Nach so vielen Niederlagen in der Vorrunde gilt die Nachspielregel (Schwelle 1,5 statt 2).
 CONST NACHSPIEL_NACH_NIEDERLAGEN = 6
 
+// Liga bei der Siegerehrung (Spieltest 8.12.2026): Nadeln aus den Clubs, wie ligapunkte() in
+// capital-arena-aussen.ink (16 Punkte Silber, 22 Gold).
+VAR nadelMapleFalls = 0
+VAR nadelCedarCreek = 0
+VAR nadelRiverton = 0
+VAR nadelIronwood = 0
+VAR nadelSiliconBay = 0
+VAR nadelPortDelacroix = 0
+VAR nadelDesertSprings = 0
+VAR nadelSummitCity = 0
+
+=== function ligapunkte() ===
+~ return nadelMapleFalls + nadelCedarCreek + nadelRiverton + nadelIronwood + nadelSiliconBay + nadelPortDelacroix + nadelDesertSprings + nadelSummitCity
+
 === function punkt(ausgang) ===
 {
 - ausgang == "sieg":
@@ -608,6 +622,7 @@ Neben ihr ist ein hellerer Fleck vor der Wand, schmal, hochgeschlossen. Er sieht
 Du kannst ihn nicht hören. Aber du weißt, dass er lächelt. #sprecher:erzaehler #pause:2
 {ausgangCapitalArenaFinale == "sieg":Bei der Siegerehrung drückt dir die Turnierleiterin einen Pokal in die Hände, der zu groß ist.|Bei der Siegerehrung stehst du neben {rivale}, mit einer Medaille, die schwerer ist, als sie aussieht.} #sprecher:erzaehler #schwenk:held #gehe:turnierleiterin>held
 {ausgangCapitalArenaFinale == "sieg":Die Landesmeisterschaft geht nach Maple Falls. Ehrlich gespielt, von der ersten Runde bis zum Finale.|Zweiter Platz der Landesmeisterschaft. Ehrlich gespielt, von der ersten Runde bis zum Finale.} #sprecher:turnierleiterin #stimmung:laechelt
+Gespielt in der {ligapunkte() >= 22:Gold-Liga|{ligapunkte() >= 16:Silberliga|Bronze-Liga}}, mit {ligapunkte()} Punkten aus den Clubs. #sprecher:turnierleiterin #stimmung:laechelt
 Mama kommt durch die Leute und hält dich fest, lange. #sprecher:erzaehler #gehe:mama>held
 Ich hab jeden Zug gesehen. Die Grundreihe auch. #sprecher:mutter #stimmung:froh
 // Wohin danach (Wunsch des Autors, 19.11.2026): der Abschied auf der Treppe vor der Arena.

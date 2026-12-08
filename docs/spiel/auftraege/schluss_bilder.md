@@ -163,3 +163,60 @@ Herbst-Montage): `orte.json` `jahreszeit_zustaende` für `mapleFalls.aussen` und
   (`jahreszeitfarben.test.ts`, `test_abenteuer_winter.py`); im Herbst bleiben Blumen und Pfützen.
 - `jahreszeit.py`: Herbst nur in Maple Falls, Schnee neben Herbst ist ein Sprung, Stand „Epilog im Herbst“;
   0 Befunde. `jahreszeit_wetter.py` braucht nichts (Herbst ändert das Wetter nicht).
+
+## Runde 7: Bündel Akt 2 bis 4 auf Bildfunde (8.12.2026 abends, Auftrag des Hauptchats)
+
+Durchgesehen: `akt2-` bis `akt4-buendel.md` mit den Einzelfunden (Kennung B7 Verdeckung, X2 Text gegen Bild).
+Ein Bündel für Akt 1 und das Nachspiel liegt nicht vor; aus den Akt-1-Fotos kam der Fund im Gras.
+
+| Szene | Fund | Lösung |
+| --- | --- | --- |
+| Akt 1, Landstraße | Fund „Formular“ unter dem Flohmarktschild, Held steht im Schild (Text: „im Gras unter einem Busch“) | Auslöser von [97,13] nach [99,13] in allen vier Fassungen |
+| Akt 3, 200–204, 305–308, 355 | Pelikan sitzt vor Elias (55,17) am Kai von Port Delacroix | Sitzplatz der Pelikane drei Felder weiter südlich (55,22 bis 55,24), beide Fassungen |
+| Akt 3, 313, 366 | Held steht im Fachwerk der Canyonbrücke | Fund „Nieten“ vom Brückenträger [52,19] an den Fuß des Pfeilers mit der Platte 1879 [52,21]; der Text nennt die Platte am Pfeiler |
+| Akt 3, 189 | Held hinter dem Gebäckwagen, nur die Haare sichtbar | Sperre des Wagens deckt den ganzen Kasten (zwei Reihen mehr); hinter den Wagen kommt man nicht mehr |
+| Akt 3, 283, 296, 347 | Held hinter dem geparkten Auto vor dem Motel, Liegestuhl und Tisch fehlen (Text) | Fassung „meisterschaft“: Auto drei Felder nach rechts, Liegestuhl und Tisch wie in der Grundfassung, Katze daneben |
+| Akt 4, 174 | Held am Viehgatter hinter der Straßenlaterne | Laterne drei Felder nach links (53,23), beide Fassungen |
+
+Schon behoben (kein Handgriff nötig): Wegweiser „Capital Arena“ (Runde 6), Bus in Ghost Town steht an der
+Haltestelle, Erik steht in Cedar Creek nicht mehr unter einer Laterne, Drachenfest hat 18 Bretter auf sechs
+Bierbänken und zwei Drachenbretter (ab `wardBleibGesehen`).
+
+Für den Hauptchat (Logik, Ansprechen, Text): Held und Begleiter hinter der Theke bei Mr. Okoro (287, 335),
+bei Darlene (170) und am Ticketschalter (370–375): Die App sucht für das Ansprechen ein Nachbarfeld der
+Figur und findet es auf der Verkäuferseite. Abhilfe in der Ansprechlogik (über die Theke ansprechen) oder ein
+Auslöser vor der Theke. Linse am Leuchtturm (228): Draußen steht ein Rettungsring, die Linse liegt im
+Wärterhaus; Abes Zeile draußen erzählt das Wärterhaus. Feldbelegung (Juno, Mama, Pruitt, Abe, Ward, Dash,
+Rosie) gehört zu `feldbelegung.py`, ebenso Mama im Busch am Fernrohr (Akt 4, 116–119, Begleiterplatz 12,8).
+
+## Knie an der Sitzkante (8.12.2026 abends, Befund des Autors über den Hauptchat)
+
+Befund: Fast jede Sitzende saß zu weit hinten, wie auf der Lehne; auf den Hockern im Turnier standen
+Unterschenkel und Schuhe auf dem Hocker. Regel des Autors: Das Knie liegt an der vorderen Sitzkante, die
+Unterschenkel hängen davor.
+
+- Gemessen: Knie der PixelLab-Sitzbilder („sitzstuhl“, Süd) etwa 8 Figurenpixel über der Fußsohle, auf der
+  Karte (Maßstab 2/3) 5 Kartenpixel (`KNIE_UEBER_FUSS`).
+- Katalogfeld `sitzkante` (Anteil der sichtbaren Höhe ab Oberkante, von Claude am Bild abgelesen) für alle 21
+  Sitzmöbel, auf denen in den Szenen jemand nach vorn sitzt (Hocker 0,5, Klapphocker 0,31, Schulstuhl 0,82,
+  Parkbank 0,69, Wartebänke 0,88 …); ohne Angabe gilt 0,7.
+- Regel (App `oberwelt/sitzkante.ts`, Pipeline `sitzplatz.fusslinie_vorn`): Blick zum Betrachter → Füße =
+  Sitzkante + 5, höchstens 2 Pixel unter der Unterkante des Möbels. Ersetzt `EINZELSITZ_FREI` (ein Drittel
+  des Hockers frei unter den Füßen, Sichtprüfung 30.11.2026), das genau das Sitzen auf der Lehne erzwang.
+  Zeichentiefe unverändert knapp über dem Möbel: Die Unterschenkel liegen vor ihm.
+- Dauertest `test_abenteuer_sitzvorn.py` „Knie an der Sitzkante“ (jede nach vorn Sitzende der Szenen, Möbel
+  mit Katalogangabe); `stationslage.py` erlaubt die Füße bis 2 Pixel unter dem Möbel.
+- Beleg: `arbeit/sitzkante/vorher_nachher.png` im privaten Repository (acht Sitzmöbel, je vorher und nachher).
+- Offen: Seitlich und von hinten Sitzende bleiben, wie sie waren (Stühle einer Kachel stehen schon mittig mit
+  dem Knie an der Vorderkante; seitliche Bänke ohne Lehne). Fotos im Spiel (Turnierhalle, Parkbank, Diner,
+  Bus) habe ich nicht gemacht.
+
+Nachtrag (8.12.2026 abends):
+- Turnierhocker: Die Turnierfotos des Autors (graue Tischreihe, helle Dielen, Topfpflanze) sind der Pavillon
+  in Riverton; die Spieler sitzen auf `rv5StuhlVorn` (Sitzkante 0,82, schon eingetragen).
+- 19 weitere Sitzmöbel mit `sitzkante` (Bahnsteigbänke, Holzbänke, Stammbänke, Bierkastenhocker, Diner-Stuhl,
+  Klavier- und Holzhocker …). `stationslage_sitze.py` reichte das Feld nicht weiter (Tagesabläufe rechneten
+  mit der Vorgabe); behoben. Dauertest `test_stationen_mit_sitzkante`: Auch Sitzstationen der Tagesabläufe und
+  aus Ink mit Blick zum Betrachter stehen auf Möbeln mit Katalogangabe.
+- Fotos aus dem Spiel (verdeckungsfoto, Stand Akt 2, sechs Stellen: Park lange Bank und Parkbank, Diner,
+  Pavillon, Bahnhofshalle, Klapphocker vor Albescu Bikes) privat in `arbeit/sitzkante/spiel/`.

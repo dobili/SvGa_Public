@@ -1177,3 +1177,13 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       dem schweren Zug im Halbfinale passt jetzt zur Stellung („Keine Rettung“ nur, wenn es eng
       ist). Beim Abschied auf der Treppe hältst du das Brett in den Händen, Ambrose steht neben
       dir. Das Abzeichen im Saloon verschwindet sofort, wenn du es aufhebst. Passt es?
+- [ ] N3310. **Bilder nach dem Spieltest (Akt 1 bis 4):** Auf der Landstraße liegt das Formular jetzt
+      im Gras neben dem Flohmarktschild. Am Kai von Port Delacroix sitzen die Pelikane weiter
+      südlich, Elias ist frei zu sehen. An der Canyonbrücke findest du die Nieten vor dem Pfeiler mit
+      der Platte 1879. Hinter den Gebäckwagen von Mrs. Arceneaux kommst du nicht mehr. Vor dem Motel
+      in Desert Springs steht das Auto weiter rechts, daneben Liegestuhl und Tisch. Am Viehgatter in
+      Crossroads verdeckt dich keine Laterne mehr. Passt es?
+- [ ] N3311. **Sitzende sitzen vorn auf der Sitzfläche:** Wer auf einem Stuhl, Hocker oder einer
+      Bank zu dir schaut, sitzt jetzt mit dem Knie an der vorderen Kante, die Unterschenkel hängen
+      davor herunter (etwa im Turnier, auf der Parkbank, im Diner, im Bus). Sieht es richtig aus,
+      oder sitzt noch jemand zu weit hinten oder schon zu weit vorn?

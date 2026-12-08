@@ -1,7 +1,7 @@
-# Versionsnotizen: Schach-Abenteuer (Entwurf, 20.11.2026, nachgeführt 3.12.2026 bis 0.3.84 und 8.12.2026 bis 0.3.159)
+# Versionsnotizen: Schach-Abenteuer (Entwurf, 20.11.2026, nachgeführt 3.12.2026 bis 0.3.84 und 8.12.2026 bis 0.3.160)
 
 Entwurf für den Schritt nach main. Er umfasst alles am Spiel seit Beta 0.3.56 (8.11.2026) bis
-0.3.159 (8.12.2026), dazu seit dem 8.12. die Neuerungen der Schach-App seit main 0.3.55. Er ist für Leser geschrieben, also für Kinder, Jugendliche und Eltern, und
+0.3.160 (8.12.2026), dazu seit dem 8.12. die Neuerungen der Schach-App seit main 0.3.55. Er ist für Leser geschrieben, also für Kinder, Jugendliche und Eltern, und
 verrät nichts von der Geschichte. Die Versionsnummer setzt der Hauptchat beim Schritt (Empfehlung
 0.4.0, `vor_main_checkliste.md`).
 
@@ -118,6 +118,13 @@ Das Spiel öffnest du über den Reiter „Abenteuer“ in der Leiste.
   Gegner halten, was sie vor der Partie ankündigen.
 - **Texte und Bilder passen zusammen:** Figuren sehen so aus, wie sie beschrieben werden.
 - **Musik:** weniger Melancholie, dafür Kampfmusik in jeder Partie.
+- **Die Uhr läuft auch beim Schach:** Jede Partie kostet Spielzeit (eine Minute je Zug), Abende
+  werden dunkel, im Winter früher als im Sommer.
+- **Mehr Leben:** Wer es eilig hat, rennt jetzt sichtbar; rund 30 neue Bilder zeigen, was die
+  Texte erzählen (Fähre, Kantine, Plattenladen, Leuchtturm, Arena …).
+- **Gegner, die glaubwürdig schwach spielen:** Die Spaß-Bots ziehen nicht mehr ohne Not den König.
+- **Nadeln:** Das Fenster nach dem Clubkampf nennt die Stufe („Clubnadel …, Stufe Gold“), passend
+  zu Nadeln aus Glas oder Metall; Turnierpreise werden genannt.
 
 ## Behoben
 
@@ -138,7 +145,10 @@ Das Spiel öffnest du über den Reiter „Abenteuer“ in der Leiste.
 - Das Bild wackelte beim Laufen und beim Vorauseilen der Kamera um einen Pixel.
 - Der Held lief an einigen Stellen durch Zäune.
 - Tiere ließen sich nicht verscheuchen.
-- Die Münzmeldung erschien manchmal doppelt.
+- Die Münzmeldung erschien manchmal doppelt; auch „Neu im Tagebuch“ und „Simultan beendet“ kommen
+  nur noch einmal.
+- Aufgehobene Dinge blieben auf der Karte liegen (Abzeichen im Saloon).
+- Die Lupe nannte Eröffnungen mit englischen Namen.
 
 ## Schach-App: neu seit der letzten Version (0.3.55)
 
@@ -146,10 +156,18 @@ Das Spiel öffnest du über den Reiter „Abenteuer“ in der Leiste.
   Profil lassen sich zuklappen; Bot-Porträts als Belohnung und ein Bot-Album.
 - **Spielen:** Monatsturnier und Kapiteltest am Ende jedes Kapitels; die Namen der Spielstufen
   passen jetzt zu ihrer gemessenen Stärke, Titel wie GM oder IM tragen nur Bots ab 2400.
-- **Deine Wertung:** Schätzung für chess.com und FIDE, auch außerhalb der Vergleichstabelle.
+- **Deine Wertung:** Schätzung für chess.com und FIDE, auch außerhalb der Vergleichstabelle. Eine
+  Partie zählt in der Zeitklasse, die du wirklich genutzt hast: Wer bei Klassisch nur wenige
+  Minuten braucht, hat geblitzt (abschaltbar unter Bots und Wertung).
+- **Uhr je Zug:** Beim Nachspielen und in der Auswertung siehst du, wie viel Zeit bei jedem Zug
+  noch auf der Uhr war und wie lange du überlegt hast; der PGN-Export enthält die Uhrzeiten.
+- **Spielstufen:** Stufe 7 bis 9 heißen nach ihrer gemessenen Stärke Erfahrener Vereinsspieler,
+  Turnierspieler und Starker Turnierspieler.
 - **Partien holen:** eigene Partien von Lichess und Chess.com laden und auswerten.
 - **Üben:** Wochenrückblick mit deinen Schwächen, Abweichungen von deiner Eröffnung als
   Wiederholungskarten, Blindschach im Trainer, Druckansicht für Kapitel und Taktik.
+- **Webseiten:** eigene Seiten für chessfare.com (das Spiel) und chess-from-the-ground-up.com (die
+  englische Buchseite, die App startet dort auf Englisch).
 - **Sicher:** Erinnerung an die Datensicherung; der Speicher löscht nie bei Fehlern oder in einem
   zweiten Tab.
 
@@ -183,6 +201,12 @@ Das Spiel öffnest du über den Reiter „Abenteuer“ in der Leiste.
 - **Spielzeit:** FORTSCHRITT nannte 12 bis 17 Stunden, `ausdauer_19-11.md` 13 bis 18; hier „grob
   12 bis 18“. Mit den 84 Bots und 37 neuen Innenräumen kann mehr dazukommen.
 - **Noch offen:** ein Gerätetest am echten iPhone (`ios_20-11.md`), das Durchspielen des Autors.
+- **Nachtrag 0.3.160 (8.12.2026, Schlussrunde):** Pruitt rennt (neue Rennreihe), Wertung nach
+  genutzter Zeit und Uhrstand je Zug (App-Chat), Webseiten chessfare.com und
+  chess-from-the-ground-up.com, Inhalte der Schlussrunde (Logik Akt 1 bis 4, Bilder „Text gegen
+  Bild“, Bündel H, Wirtschaft, Stufennamen, Lupe, Spaß-Bots). Größenbudget mit 0.3.160: 33,0 von
+  35 MB vorab (24,6 MB höchstens vorab geladen); vor dem nächsten großen Bildzuwachs im Auge
+  behalten.
 - **Nachtrag 8.12.2026 (0.3.85 bis 0.3.159):** Quellen waren die Versionscommits und die Punkte
   N2897 bis N3042 in `docs/AUFGABEN_AUTOR.md`. Neu ist der Abschnitt zur Schach-App, weil main
   noch 0.3.55 ist und Leser beim Schritt beides zugleich bekommen. Größe am 8.12.: Paket 362 MB

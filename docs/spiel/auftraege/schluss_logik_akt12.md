@@ -173,6 +173,10 @@ Erledigt:
   ereignisfolge_geprueft.py (Figuren kommen und gehen sichtbar über die Auftrittsregel; Dialoge,
   die mit Szenenbild oder Reise enden, weil die App erst am Dialogende umbaut; unmittelbare Folgen
   einer Handlung: Kartons, Steg, Taue, Fahrrad, Tisch). Obergrenze 52 → 30.
+- **Kartenfassung erst beim nächsten Betreten (fassung_beim_betreten von S2):** Cedar Creek „samstag“
+  (den Bus hört man in der Szene nur), Clubraum „bildschirm“ (Hale lässt in der Szene einen Prospekt
+  da, der Bildschirm steht beim nächsten Besuch), Ironwood „vermietet“ (das Schild zeigt die Szene als
+  Bild, der Schnee beginnt im Text). ereignisfolge 0 offen, Obergrenze 0.
 - **Mama und die Frühschicht (Akt 2 C):** `#uhr:15+1` mit „Am nächsten Nachmittag“, statt eines
   stillen Tagessprungs.
 
@@ -187,9 +191,6 @@ Offen, mit Grund:
 | Held Gesicht an Gesicht mit Hector (041 bis 049) | Hector steht auf 6,3 hinter der Theke; das Feld davor ist Theke, also kommt man nur seitlich auf 7,3 an ihn heran. Empfehlung: Ansprechen über einen Tresen (Treffer zwei Felder weit, wenn das Feld davor Tresen ist), eigene Regel in ausloeserebene.ts mit Kollisionswissen; nicht in dieser Runde |
 | Held auf der Tischplatte im Diner (051) | Kein Ankunftsfeld (die Ankunft liegt in beiden Fassungen auf 5,11, freier Boden); er stand zum Ansprechen von Delgado in der Nische auf 13,4, also eine Kollisionslücke am Nischentisch, an S3 (Bauteile) |
 | Wasserfall vom Steg nicht zu sehen (029) | Das Schwenkziel `mf12WasserfallBand` liegt am oberen Kartenrand (30,1), das Bild ragt fast ganz hinaus; Kartenbild, an S3 |
-| Team kommt in Cedar Creek an (ereignisfolge, teamAngekommen) | Die Fassung „samstag“ mit dem Bus erscheint erst nach dem Gespräch, der Text sagt aber gleich „Auf der Straße steht der Bus“. Empfehlung: Schnitt wie beim Pavillon (Variable setzen, Reise auf dieselbe Karte, Rest als Eingang); cedarCreek.aussen hat schon einen Eingang (ankunft), daher Verteilerknoten nötig |
-| Kauf des Werks in Ironwood (ereignisfolge, kaufGesehen) | Schnee, Schild und vermietete Fassung kommen erst nach dem Gespräch („Es dauert neun Tage“). Big Joe, Hank, Priya, Mama hängen mit `nicht kaufGesehen` und Auftritt am Beginn der Szene. Empfehlung: neue Variable kaufSzene für die Figuren, Schnitt mit Reise auf dieselbe Karte, Rest als Eingang |
-| Bildschirm im Clubraum (ereignisfolge, victorGesehen) | Hale lässt den Bildschirm da, er erscheint erst nach dem Gespräch. Empfehlung: Rollpult als Möbel mit Auftritt (wie Figuren) oder Fassung erst beim nächsten Betreten |
 | Flussweg-Gegnerin ohne Aktion | Kein Auslöser in der Nähe, also nicht der Ansprechvorrang; Ursache noch nicht gefunden |
 
 ## Bildwünsche (an den Bild-Helfer)

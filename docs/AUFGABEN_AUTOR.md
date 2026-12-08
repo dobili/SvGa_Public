@@ -1177,11 +1177,6 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       dem schweren Zug im Halbfinale passt jetzt zur Stellung („Keine Rettung“ nur, wenn es eng
       ist). Beim Abschied auf der Treppe hältst du das Brett in den Händen, Ambrose steht neben
       dir. Das Abzeichen im Saloon verschwindet sofort, wenn du es aufhebst. Passt es?
-- [ ] N3107. **Montag im Pavillon (Akt 2, Riverton):** Schon umgesetzt, Widerspruch genügt. Nach
-      dem Sieg gegen Slick bleibt der Pavillon, wie er ist; Slick packt die Uhren ein und sagt „Komm
-      am Montag wieder“. Erst wenn du den Pavillon verlässt und wieder betrittst, springt die
-      Geschichte zum Montag (Nachmittag am nächsten Tag) und du siehst die Bildschirmtische.
-      **Antwort:** „N3107 ok“ oder was stört.
 - [ ] N3310. **Bilder nach dem Spieltest (Akt 1 bis 4):** Auf der Landstraße liegt das Formular jetzt
       im Gras neben dem Flohmarktschild. Am Kai von Port Delacroix sitzen die Pelikane weiter
       südlich, Elias ist frei zu sehen. An der Canyonbrücke findest du die Nieten vor dem Pfeiler mit
@@ -1219,3 +1214,17 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Floskeln: „Ich suche die Stelle, an der die Partie gekippt ist.“ / „Ich zähle die Patzer. Keine Sorge, nicht laut.“ / „Ich schaue, wo es besser gegangen wäre.“ / „Ungenauigkeiten sammle ich wie Briefmarken.“ / „Ich suche auch die guten Züge. Die gibt es immer.“ / „Manche Züge lese ich zweimal. Das ist kein schlechtes Zeichen.“ / „Ich merke mir, was du gut gemacht hast. Das vergisst man so leicht.“ / „Ein alter Mann braucht etwas länger. Dafür sieht er mehr.“
       Prüfe: Klingen die Sätze nach Ambrose? Passt der Takt? Antwort etwa „N3420 ok“ oder
       „N3420: Takt langsamer“ oder einzelne Sätze ändern.
+- [ ] N3313. **Bahnhof Riverton:** Unter dem Bogen des Uhrturms, wo du in den Bahnhof gehst, ist
+      jetzt eine zweiflügelige Holztür mit kleinen Fenstern und Messinggriffen statt des großen
+      Sprossenfensters. Sieht es wie ein Eingang aus?
+- [ ] N3107. **Montag im Pavillon (Akt 2, Riverton):** Schon umgesetzt, Widerspruch genügt. Nach
+      dem Sieg gegen Slick bleibt der Pavillon, wie er ist; Slick packt die Uhren ein und sagt „Komm
+      am Montag wieder“. Erst wenn du den Pavillon verlässt und wieder betrittst, springt die
+      Geschichte zum Montag (Nachmittag am nächsten Tag) und du siehst die Bildschirmtische.
+      **Antwort:** „N3107 ok“ oder was stört.
+- [ ] N3108. **Karten ändern sich erst beim nächsten Besuch (Akt 1 und 2):** Schon umgesetzt,
+      Widerspruch genügt. Nach dem Besuch von Graham Hale im Clubraum liegt nur sein Prospekt auf
+      dem Pult; der Bildschirm steht erst da, wenn du das nächste Mal kommst. Am Samstag in Cedar
+      Creek hörst du den Bus nur; vor der Bibliothek steht er, wenn du wiederkommst. Nach dem Kauf
+      des Werks in Ironwood siehst du das neue Schild als Bild, die vermietete Straße beim nächsten
+      Betreten. **Antwort:** „N3108 ok“ oder Ort.

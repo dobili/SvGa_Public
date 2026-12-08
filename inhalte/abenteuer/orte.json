@@ -78,7 +78,8 @@
           "zustaende": {
             "nadelMapleFalls >= 1": "karten/maple-falls-clubraum-pokal.json",
             "victorGesehen": "karten/maple-falls-clubraum-bildschirm.json"
-          }
+          },
+          "fassung_beim_betreten": ["victorGesehen"]
         },
         {
           "kennung": "mapleFalls.park",
@@ -626,6 +627,7 @@
           "zustaende": {
             "teamAngekommen und nicht endeAkt1Gesehen": "karten/cedar-creek-aussen-samstag.json"
           },
+          "fassung_beim_betreten": ["teamAngekommen und nicht endeAkt1Gesehen"],
           "musik_nacht": "musik/cedar-creek.nacht.m4a"
         },
         {
@@ -2438,7 +2440,8 @@
           "zustaende": {
             "kaufGesehen": "karten/ironwood-aussen-vermietet.json",
             "endeAkt3Gesehen": "karten/ironwood-aussen-meisterschaft.json"
-          }
+          },
+          "fassung_beim_betreten": ["kaufGesehen"]
         },
         {
           "kennung": "ironwood.kantine",
@@ -4362,8 +4365,9 @@
           "innen": true,
           "musik": "musik/port-delacroix.innen.m4a",
           "zustaende": {
-            "musikhausOffen": "karten/port-delacroix-musikhaus-neu.json"
-          }
+            "simultanGedankt und nadelDesertSprings > 0": "karten/port-delacroix-musikhaus-neu.json"
+          },
+          "fassung_beim_betreten": ["simultanGedankt und nadelDesertSprings > 0"]
         },
         {
           "kennung": "portDelacroix.villa",
@@ -4892,7 +4896,7 @@
           "kennung": "desertSprings.aussen",
           "datei": "karten/desert-springs-aussen.json",
           "zustaende": {
-            "endeAkt3Gesehen": "karten/desert-springs-aussen-meisterschaft.json"
+            "highwayAufbruchGesehen": "karten/desert-springs-aussen-meisterschaft.json"
           },
           "name": "ort.desertSprings.aussen",
           "innen": false,
@@ -5380,6 +5384,11 @@
           "musik_nacht": "musik/hochebene.nacht.m4a",
           "zustaende": {
             "nicht annekSchachGelernt": "karten/hochebene-schule-vor-diplom.json"
+          },
+          "fassung_beim_betreten": ["nicht annekSchachGelernt"],
+          "eingang": {
+            "dialog": "hochebene.diplomtag_aufgebaut",
+            "wenn": "annekSchachGelernt und nicht diplomtagAufgebaut"
           }
         },
         {
@@ -5396,7 +5405,7 @@
           "name": "figur.kira.name",
           "sprite": "figuren/kira.png",
           "dialog": "hochebene.ereignis_diplom",
-          "wenn": "annekSchachGelernt und nicht diplomFertig"
+          "wenn": "diplomtagAufgebaut und nicht diplomFertig"
         },
         {
           "kennung": "hochebene.kira",

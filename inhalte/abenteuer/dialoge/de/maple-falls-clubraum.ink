@@ -561,12 +561,14 @@ Glück. Das passiert einmal. #sprecher:victor #stimmung:kalt
 -> victor_ambrose
 
 === victor_ambrose ===
+// ereignisfolge (8.12.2026): Die Fassung „bildschirm“ gilt erst beim nächsten Betreten (orte.json
+// fassung_beim_betreten); in dieser Szene liegt nur Hales Prospekt auf dem Pult.
 ~ kenntHale = true
 // Roman, Kapitel 9 (neu): Der Bildschirm bleibt im Clubraum stehen; Coach Delgado ist verlockt,
 // nicht böse (docs/spiel/19, Abschnitt 3). Ihre Entscheidung fällt in Akt 2. Klang: Konzernmotiv
 // (ein kalter Ton), dann Stille. Danach still wie auf dem Dachboden im Roman: nur Wind.
-Auf dem Pult steht noch der Bildschirm. Darauf ziehen die Figuren von selbst. #sprecher:erzaehler #klang:konzern #schwenk:coachDelgado
-Coach Delgado schaltet ihn aus. Sie steht eine Weile davor. #sprecher:erzaehler #pause
+Auf dem Pult liegt Hales Prospekt. Ein Bildschirm darauf, und der Satz: „Kommt nächste Woche. Kostenlos.“ #sprecher:erzaehler #klang:konzern #schwenk:coachDelgado
+Coach Delgado dreht ihn um. Sie steht eine Weile davor. #sprecher:erzaehler #pause
 Kostet zunächst nichts. #sprecher:coachDelgado #stimmung:ernst
 Sie sagt es zu niemandem. #sprecher:erzaehler
 Während die anderen einpacken, holst du das Brett aus der Tasche und legst es auf einen Tisch. #sprecher:erzaehler #schwenk:held
@@ -593,7 +595,7 @@ In deiner eigenen Schrift, ohne Glitzer. #sprecher:erzaehler #klang:tagebuch
 -> END
 
 === victor_weg ===
-{rivale} und {rv_sein} Vater sind gegangen. Der Bildschirm steht noch auf dem Pult – ausgeschaltet. #sprecher:erzaehler
+{rivale} und {rv_sein} Vater sind gegangen. Auf dem Pult liegt noch Hales Prospekt. #sprecher:erzaehler
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Juno, sonst wie bisher.

@@ -48,35 +48,7 @@ GEPRUEFT: dict[str, str] = {
         "Akt 1 (Logik Akt 1/2, 8.12.2026): Erzählt den Übergang: Juno wartet am Ortsschild der "
         "Landstraße, auf die der Auslöser führt"
     ),
-    # ---- Akt 4 (Spieltest-Helfer, 8.12.2026 abends; jeder Fall am Ink gelesen)
-    "handlung_ort:turnierleiterin:buehne:capital-arena-halle.turnierleiterin@capitalArena.halle": (
-        "Ankündigung („Das Finale spielst du auf der Bühne“), keine Lage der Turnierleiterin"
-    ),
-    "fehlt_im_bild:kiste:crossroads-raststaette.darlene_lieferung@crossroads.raststaette": (
-        "Darlene bringt die Kiste in diesem Satz, sie liegt vorher nirgends"
-    ),
-    "fehlt_auf_karte:laterne:goldmine.eingang_offen@ghostTown.aussen": (
-        "Pruitts Laterne ist der Lichtkreis der Tönung „dunkel“ (toenung.ts), kein Möbel"
-    ),
-    "fehlt_auf_karte:schild:herausforderer-9.nora_gaestebuch_ende@ghostTown.hotel": (
-        "„Das reicht für ein Schild“: das Schild entsteht erst am Grab (ghost-town-aussen, grab)"
-    ),
-    "handlung_ort:kira:tisch:hochebene.kira_vorfuehren@hochebene.felsentuerme": (
-        "Kira zeigt eine kurze Partie im Gespräch (Brettbeispiel), kein Tisch nötig"
-    ),
-    "handlung_ort:kira:tisch:hochebene.kira_geschenk@hochebene.felsentuerme": (
-        "„Aber er zieht trotzdem“ erzählt von einem Schüler, nicht von Kiras Platz"
-    ),
-    "fehlt_auf_karte:fernrohr:pinewood-camp-aussen.ankunft_camp@pinewoodCamp.aussen": (
-        "Mae hat ihr Teleskop dabei (Gepäck), es steht erst am Abend am Steg"
-    ),
-    "buehne_kollision:ca7Buehne:karte.capitalArena.halle@capitalArena.halle": (
-        "Szene übersteuert mit begehbar_grund: mit Sperre kommt niemand von der Bühne (gehweg, 10 Wege); "
-        "erst Treppe frei räumen"
-    ),
-    "fehlt_auf_karte:leiter:weg-desert-summit.earl_k@wegDesertSummit.diner": (
-        "Earl holt die Leiter in diesem Satz aus dem Lastwagen"
-    ),
+    # Akt 2/3 (S2)
     "fehlt_im_bild:laterne:ironwood-aussen.steinbruch_sperre@ironwood.aussen": (
         "Die Laterne des Helden (hatLaterne, Fund aus Ironwood): Er trägt sie, sie ist kein Kartenobjekt."
     ),
@@ -107,5 +79,34 @@ GEPRUEFT: dict[str, str] = {
     ),
     "fehlt_im_bild:kiste:desert-springs-antiquariat.okoro_kiste@desertSprings.antiquariat": (
         "Mr. Okoro holt die Kiste aus dem Keller (Handlung im Text); sie ist kein Kartenobjekt."
+    ),
+    # ---- Akt 4 (Spieltest-Helfer, 8.12.2026 abends; jeder Fall am Ink gelesen)
+    "handlung_ort:turnierleiterin:buehne:capital-arena-halle.turnierleiterin@capitalArena.halle": (
+        "Ankündigung („Das Finale spielst du auf der Bühne“), keine Lage der Turnierleiterin"
+    ),
+    "fehlt_im_bild:kiste:crossroads-raststaette.darlene_lieferung@crossroads.raststaette": (
+        "Darlene bringt die Kiste in diesem Satz, sie liegt vorher nirgends"
+    ),
+    "fehlt_auf_karte:laterne:goldmine.eingang_offen@ghostTown.aussen": (
+        "Pruitts Laterne ist der Lichtkreis der Tönung „dunkel“ (toenung.ts), kein Möbel"
+    ),
+    "fehlt_auf_karte:schild:herausforderer-9.nora_gaestebuch_ende@ghostTown.hotel": (
+        "„Das reicht für ein Schild“: das Schild entsteht erst am Grab (ghost-town-aussen, grab)"
+    ),
+    "handlung_ort:kira:tisch:hochebene.kira_vorfuehren@hochebene.felsentuerme": (
+        "Kira zeigt eine kurze Partie im Gespräch (Brettbeispiel), kein Tisch nötig"
+    ),
+    "handlung_ort:kira:tisch:hochebene.kira_geschenk@hochebene.felsentuerme": (
+        "„Aber er zieht trotzdem“ erzählt von einem Schüler, nicht von Kiras Platz"
+    ),
+    "fehlt_auf_karte:fernrohr:pinewood-camp-aussen.ankunft_camp@pinewoodCamp.aussen": (
+        "Mae hat ihr Teleskop dabei (Gepäck), es steht erst am Abend am Steg"
+    ),
+    "buehne_kollision:ca7Buehne:karte.capitalArena.halle@capitalArena.halle": (
+        "Szene übersteuert mit begehbar_grund: mit Sperre kommt niemand von der Bühne (gehweg, 10 Wege); "
+        "erst Treppe frei räumen"
+    ),
+    "fehlt_auf_karte:leiter:weg-desert-summit.earl_k@wegDesertSummit.diner": (
+        "Earl holt die Leiter in diesem Satz aus dem Lastwagen"
     ),
 }

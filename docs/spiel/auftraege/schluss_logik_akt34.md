@@ -131,6 +131,15 @@ lageangabe, ortstreue, auftritt, ansage) meldeten am Stand 0.3.159 je 0 offen.
 - Pops, Mr. Harlan und Mrs. Albescu stehen am unteren Geländer (14/15/16,20), solange der Clubkampf aussteht (orte.json riverton.popsPavillon, harlanPavillon, albescuPavillon, `wenn` „reiheTamsinBestanden und reiheRayBestanden und nicht clubkampfRivertonBesprochen“), mit einem kurzen Zuschauer-Knoten. Text: „Pops, Mr. Harlan und Mrs. Albescu stehen am Geländer, die Mäntel nass, und sehen zu.“ Mr. Quinn (keine Figur) und „mit Schirm“ (kein Schirmbild) sind gestrichen.
 - Warum anwesenheit.py schwieg: Es meldet Namen am Zeilenanfang („genannt“) oder mit einem Handlungsverb („handelt“); eine Aufzählung am Satzende („Pops, Mr. Harlan …, zwischen zwei Zügen“) fällt durch beide Muster.
 
+## ereignisfolge, Akt 3–4 (8.12.2026 abends, Prüfung von S5)
+
+- Neues Feld `fassung_beim_betreten` je Karte in orte.json: Bedingungen aus `zustaende`, deren Fassung erst beim nächsten Laden der Karte gilt. Das Gespräch, das die Bedingung setzt, baut die Karte nicht mehr um. Umgesetzt in Schema, App (`fassungswechsel.ts`, mit Test) und Prüfung (`ereignisfolge.py`).
+- Hochebene: Der Schulhof wird über Nacht umgebaut. Annek sagt „Morgen ist Diplomtag“, beim nächsten Betreten erzählt ein Eingang den Umbau (#uhr:morgen), dann kommt Kira (Figur jetzt an `diplomtagAufgebaut`).
+- Desert Springs: Die Meisterschaftsfassung (Autos, Banner) hängt an `highwayAufbruchGesehen` statt `endeAkt3Gesehen` und wird erst unter dem Szenenbild der Fahrt gesetzt.
+- Musikhaus Port Delacroix: Innen gilt die neue Fassung ab „simultanGedankt und nadelDesertSprings > 0“ beim Betreten; außen erst mit dem aufgehängten Schild, wenn der Held drinnen ist.
+- Goldmine: Der Held schiebt die Bretter selbst zur Seite (statt „Pruitt hat … genommen“).
+- Geprüft mit Grund (ereignisfolge_geprueft.py, Abschnitt Akt 3–4): 21 Figurenfälle (die App führt Figuren sichtbar herein oder hinaus), Mamas Rollenwechsel am Bahnhof, Earls Neonschild vor den Augen des Helden, Leihgabe braucht abschiedGesehen, Highway ist ein Übergang. Obergrenze 52 → 26 (Rest: Akt 1–2).
+
 ## Offen (mit Grund)
 
 - Beleuchtete Fenster nachts: bräuchte je Gebäudebild die Lage der Fenster (Bildarbeit), nicht in diesem Auftrag.

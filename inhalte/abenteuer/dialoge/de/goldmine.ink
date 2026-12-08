@@ -35,7 +35,7 @@ VAR lorenVersucht = false
 // läuft auch vor dem vernagelten Stollen). Vorher verlangte sie ein Logbuch, von dem niemand sprach.
 === eingang_offen ===
 ~ goldmineOffen = true
-Mr. Pruitt hat die Bretter vom Stolleneingang genommen. Die Laterne wirft einen Kreis auf den Fels. #sprecher:erzaehler
+Die Bretter vor dem Stolleneingang sind nur noch angelehnt. Du schiebst sie zur Seite. Die Laterne wirft einen Kreis auf den Fels. #sprecher:erzaehler
 {not logbuchGefunden: Am ersten Balken steckt ein Zettel in Pruitts Schrift: „Hinten in der Kammer liegt noch das Logbuch der letzten Schicht. Lies es.“ #sprecher:erzaehler}
 -> END
 

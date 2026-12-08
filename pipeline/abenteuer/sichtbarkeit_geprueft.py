@@ -25,6 +25,12 @@ NACH_PARTIE_MONTAG = (
     "steht dann bei Slick in der Mitte des Pavillons"
 )
 GEPRUEFT: dict[str, str] = {
+    "naehe:nova:capital-arena-halle.runde3_vorher@capitalArena.halle": (
+        "Handschlag über Tisch eins: Held 7,10, Nova sitzt 10,10; der Abstand ist die Tischbreite."
+    ),
+    "naehe:kade:capital-arena-halle.halbfinale_vorher@capitalArena.halle": (
+        "Handschlag über Tisch fünf: Held 15,16, Kade sitzt 12,16; der Abstand ist die Tischbreite."
+    ),
     "ausser_sicht_quer:nova:capital-arena-aussen.arena_ankunft@capitalArena.halle": (
         "Wie ausser_sicht: Nova sieht über die ganze Halle, die Kamera bleibt beim Helden"
     ),

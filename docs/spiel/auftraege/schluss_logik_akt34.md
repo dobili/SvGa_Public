@@ -85,6 +85,14 @@ lageangabe, ortstreue, auftritt, ansage) meldeten am Stand 0.3.159 je 0 offen.
 - Weltschachtag-Aufsteller doppelt: Folge des Hängers am Leuchtturm im Lauf auf 0.3.159 (der Held lief immer wieder über den Auslöser), kein Textfehler.
 - Offen: Mama „wartet schon an Bord“ ohne Ankündigung, Pelikaninsel und „Vogel“ ohne Einführung, Kapitän Falls Horn (klein, nicht mehr geschafft).
 
+## Akt 4 Finale und Bündel E (8.12.2026 abends, mit zwei Helfern)
+
+- Halle (capital-arena-halle.ink): Vor jeder Runde gehen Held und Gegner an einen Tisch (`#gehe`), Runden als Wort mit Tischnummer, Bedenkzeit „fünf Minuten für die ganze Partie, dazu drei Sekunden bei jedem Zug“, Uhr-Satz klarer. Juno mit Schwenk und Held geht hin. Nova geht zur Rede nach vorn, der Held in die erste Reihe, Victor zurück auf die Bühne; weiße Jacke statt Pullover. Tribüne mit Schwenk, Ward hinten an der Wand mit Schwenk. Mentor-Zug an `halbfinaleVorne` gekoppelt; Ambrose nachdenklich statt lachend. Kade sitzt ohne Schuh-Geschichte, „Ich hab den Zug nicht gesehen“, Antwort auf „Frag Nova“. Gang mit Getränkeautomat zum Fanshop am Rand der Halle verlegt (keine eigene Karte). Finale: Held und Victor gehen an den Bühnentisch. Siegerehrung erzählt (Pokal oder Medaille, Turnierleiterin, Mama). Siegzeilen wechseln. Halbfinale `#uhr:15`, Finale `#uhr:abend`.
+- Vorplatz und Treppe (capital-arena-aussen.ink): Text nur, was die Figuren auf der Treppe zeigen; Abschied mit Fahnen-Schwenk, Brett in den Händen, Ambrose steht neben dir; „dass du im Halbfinale den stillen Zug siehst“. „Untergang“ hing schon an `halbfinaleVorne`.
+- Bündel E: Clubtisch, Haraldsen, Victors Jacke und Haraldsens Schal, Steg, Lagerfeuer, Ambrose beugt sich, Saloon-Nacht im Text wie im Bild.
+- Abzeichen im Saloon: Möbel mit `wenn` lösen nach einem Gespräch den Neuaufbau aus (regeln/figurbedingung.ts `moebelbedingungen`).
+- Nicht hier: „König um“ bei Matt (S4, 00da9c58d), Victors Einsteller (S4), Ligaergebnis bei der Siegerehrung, Busse und Dots Auto (Bild).
+
 ## Offen (mit Grund)
 
 - Beleuchtete Fenster nachts: bräuchte je Gebäudebild die Lage der Fenster (Bildarbeit), nicht in diesem Auftrag.

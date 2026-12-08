@@ -1030,3 +1030,11 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Sternenhimmel am Steg um 22 Uhr; über die Minenstraße übernachtet ihr am Gatter und kommt am
       Abend des nächsten Tages in Ghost Town an. Im Wärterhaus am Leuchtturm spricht Abe nur seine
       eigenen Worte und schickt dich danach zu seinem Brett am Turm. Passt es?
+- [ ] N3206. **Akt 4, Meisterschaft in der Capital Arena:** Vor jeder Runde gehst du mit deinem
+      Gegner an einen Tisch. Zu Novas Rede geht sie nach vorn, du stehst in der ersten Reihe. Das
+      Gespräch mit Victor und seinem Vater spielt jetzt am Fanshop am Rand der Halle (es gibt
+      keinen eigenen Gang). Zum Finale gehst du mit Victor an den Bühnentisch. Nach dem Sieg gibt
+      es eine Siegerehrung mit Pokal, die Turnierleiterin und Mama sagen etwas. Ambroses Satz vor
+      dem schweren Zug im Halbfinale passt jetzt zur Stellung („Keine Rettung“ nur, wenn es eng
+      ist). Beim Abschied auf der Treppe hältst du das Brett in den Händen, Ambrose steht neben
+      dir. Das Abzeichen im Saloon verschwindet sofort, wenn du es aufhebst. Passt es?

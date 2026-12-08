@@ -13,6 +13,8 @@ Neue Stellen erst mit ``#schwenk:ZIEL`` versuchen, sonst hier mit Grund eintrage
 # Einzeln begründet (seit 26.11.2026). Die Hotelzeile in capital-arena-aussen fiel am 3.12.2026
 # heraus: Sie trägt seit dem 30.11.2026 ein Szenenbild und zählt nicht mehr.
 EINZELN: dict[str, str] = {
+    "silicon-bay-aussen:Im Laden riecht es nach Öl und Holz": "Spielt im Eisenwarenladen (Karte "
+    "siliconBay.eisenwaren, 10 × 10, der alte Mann ganz im Bild); der Vorschlag gilt der Außenkarte.",
     "silicon-bay-lobby:Am nächsten Morgen wartet {rivale} draußen am Brunnen": "Der Brunnen steht "
     "draußen (siliconBay.aussen), dort wartet {rivale}; Spieltest Akt 3, 098.",
     "capital-arena-aussen:Am Pressetisch sitzt Dr. Lin mit einer Mappe": "Spielt in der Halle (halleTuer "
@@ -110,14 +112,12 @@ GRUENDE: dict[str, str] = {
 # fmt: off
 STELLEN: dict[str, tuple[str, ...]] = {
     "im Bild": (
-        "capital-arena-halle:Nova gibt dir noch einmal die", "capital-arena-halle:Nova sitzt noch an Tisch",
         "capital-arena-halle:Nova gibt dir die Hand. Ihre",
         "capital-arena-halle:Die Turnierleiterin ruft eine", "capital-arena-halle:{angesprochen:Die",
         "capital-arena-halle:Am Pressetisch sitzt Dr. Lin",
         "capital-arena-halle:Dr. Lin legt die Mappe auf",
-        "capital-arena-halle:Auf der Bühne steht ein",
         "capital-arena-halle:Nova sieht auf die Stellung,", "capital-arena-halle:Kade sitzt bei Nova. Sie",
-        "capital-arena-halle:Kade Sterling sieht auf einen",
+        "capital-arena-halle:Kade Sterling sieht auf einen", "capital-arena-halle:Kade Sterling gibt dir die",
         "capital-arena-halle:Du legst Dr. Lin deine eigene", "cedar-creek-aussen:Ein großes, glänzendes",
         "cedar-creek-aussen:Das Wort liegt zwischen euch", "cedar-creek-aussen:{gefundenSchluessel:Die Frau",
         "cedar-creek-aussen:Rosa legt die Angel quer über", "cedar-creek-aussen:Das Plakat hängt über",
@@ -222,8 +222,8 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "silicon-bay-akademie:Nova sieht dich an und dann", "silicon-bay-aussen:Dash kauft dir den Burrito",
         "silicon-bay-aussen:{rivale} sieht zurück zur", "summit-city-aussen:Ein Brunnen mit einem",
         "summit-city-aussen:Das Mädchen vom Brunnen", "summit-city-aussen:{~Am Drachenbrunnen liegt",
-        "summit-city-aussen:Ein Plakat am Platz:", "summit-city-huette:{rivale} wärmt sich am Kamin,",
-        "summit-city-huette:Sie und Ward sehen einander", "summit-city-huette:In die Hütte lässt Ward ihn",
+        "summit-city-aussen:Ein Plakat am Platz:",        "summit-city-huette:Sie und Ward sehen einander",
+        "summit-city-huette:In die Hütte lässt Ward ihn",
     ),
     "gespraech": (
         "silicon-bay-akademie:Am Abend ist die Akademie fast", "silicon-bay-lobby:{rivale} wartet draußen am",
@@ -278,8 +278,8 @@ STELLEN: dict[str, tuple[str, ...]] = {
     ),
     "schachbegriff": (
         "maple-falls-aussen:Du stellst ihr eine", "maple-falls-aussen:Dann nimmt sie den Turm",
-        "capital-arena-halle:Er spielt, als würde das Haus", "capital-arena-halle:Neben der Uhr liegt etwas",
-        "capital-arena-halle:Ambrose steht an der Bande", "capital-arena-halle:Einen Turm, und ein Feld",
+"capital-arena-halle:Neben der Uhr liegt etwas",
+"capital-arena-halle:Einen Turm, und ein Feld",
         "capital-arena-halle:{zugerratenTurm:Ambrose sieht", "ironwood-museum:Ins Wachs ist ein Turm",
         'capital-arena-ubahnhof:"remis": {rv_Er} hält dir die',
         "cedar-creek-aussen:Die Zwillinge sitzen noch auf",
@@ -357,8 +357,8 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "desert-springs-garage:{not abendMotelGesehen: Draußen ist es",
         "cedar-creek-aussen:Es ist Oktober geworden. Ihr", "maple-falls-park:Juno geht neben dir her, den",
         "maple-falls-park:Juno wartet am Ortsschild. Zwei",
-        "capital-arena-halle:Hinten in der Halle, beim", "capital-arena-halle:Als die Halle leer wird,",
-        "cedar-creek-aussen:Erst auf dem Weg zum Steg,", "ghost-town-saloon:In der Nacht schlaft ihr im",
+        "capital-arena-halle:Als die Halle leer wird,",
+        "cedar-creek-aussen:Erst auf dem Weg zum Steg,", "ghost-town-saloon:Die Nacht verbringt ihr im",
         "ironwood-aussen:Im Dezember, auf der Treppe", "maple-falls-park:Ihr geht ein Stück am Teich",
     ),
     "wort": (

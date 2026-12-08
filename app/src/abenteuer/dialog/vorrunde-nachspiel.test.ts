@@ -138,7 +138,7 @@ describe("Vorrunde: Nachspielregel nach sechs Niederlagen", () => {
     ];
     for (const abbruch of abbrueche) {
       const wieder = spreche("turnierleiterin", { ...begonnen.variablen, ...abbruch }, false);
-      expect(wieder.text).toContain("Runde 2 gegen Marcus");
+      expect(wieder.text).toContain("Runde zwei gegen Marcus");
       expect(wieder.partie).toBeNull();
       expect(wieder.variablen).toMatchObject({ vorrundePartieLaeuft: false });
       // Die Runde lässt sich wieder aufnehmen und zählt ihre Niederlage genau einmal.

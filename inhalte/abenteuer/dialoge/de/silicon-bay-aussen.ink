@@ -369,7 +369,7 @@ Auf der Werbetafel leuchtet ZERO in weißer Schrift auf blauem Grund: „No more
 -> END
 
 === netze ===
-An der Fassade der alten Fischhalle hängen Netze zum Trocknen, steif vor Salz. Über dem Tor steht verblichen: „Fresh Fish Daily“. #sprecher:erzaehler #schwenk:sb12Fischhalle
+An der Fassade der alten Fischhalle hängen Netze zum Trocknen, steif vor Salz. Über dem Tor steht verblichen: „Fresh Fish Daily“. #sprecher:erzaehler
 // Lektorat 20.11.2026: „Zum ersten Mal“ nur beim ersten Besuch.
 {not angesehenNetze and not abschiedGesehen and not ambroseSchweigt():
     Hier riecht es. Nach Salz, nach Fisch. #sprecher:ambrose #stimmung:laechelt

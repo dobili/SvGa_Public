@@ -1195,3 +1195,7 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Partien in den ersten 20 Zügen). Das Finale wird dadurch spürbar schwerer. Ward, Dr. Lin und
       Miss Odile bleiben, wie sie waren. Die Spaß-Bots ziehen nur noch selten früh den König (10
       statt 23 von 100 Partien). Wenn dir das Finale zu schwer wird: „N3411 leichter“.
+- [ ] N3312. **Riverton, Anleger und Laternen:** Am Anleger steht jetzt ein Blechschild an einem
+      Holzpfahl (Lastkahn Ashford Belle), und an jeder Laterne in Riverton hängt ein kleines
+      weißes Plakat „Perfect Move Park“ mit blauem Kopf. In der Bibliothek von Cedar Creek hängt
+      neben dem Fenster schief ein kleines Schild „Bitte flüstern“. Passen Schilder und Plakate?

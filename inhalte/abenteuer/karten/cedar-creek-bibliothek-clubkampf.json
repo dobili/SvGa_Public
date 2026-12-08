@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 61,
+ "nextobjectid": 62,
  "layers": [
   {
    "id": 1,
@@ -1474,6 +1474,29 @@
     },
     {
      "id": 22,
+     "name": "cc12SchildFluestern",
+     "type": "moebel",
+     "x": 160,
+     "y": 19,
+     "width": 14,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 0
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 23,
      "name": "cc4RegalB",
      "type": "moebel",
      "x": 176,
@@ -1496,7 +1519,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 24,
      "name": "cc13Bibliotheksleiter",
      "type": "moebel",
      "x": 192,
@@ -1519,7 +1542,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 25,
      "name": "cc4PinnwandK",
      "type": "moebel",
      "x": 208,
@@ -1542,7 +1565,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 26,
      "name": "cc12Zeitungsregal",
      "type": "moebel",
      "x": 240,
@@ -1565,7 +1588,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 27,
      "name": "cc24Clubtisch",
      "type": "moebel",
      "x": 144,
@@ -1598,7 +1621,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 28,
      "name": "cc4Brett",
      "type": "moebel",
      "x": 168,
@@ -1621,7 +1644,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 29,
      "name": "cc4StuhlVorn",
      "type": "moebel",
      "x": 168,
@@ -1644,7 +1667,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 30,
      "name": "cc4StuhlRuecken",
      "type": "moebel",
      "x": 168,
@@ -1667,7 +1690,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 31,
      "name": "cc4Tresen",
      "type": "moebel",
      "x": 96,
@@ -1690,7 +1713,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 32,
      "name": "cc4RegalD",
      "type": "moebel",
      "x": 224,
@@ -1713,7 +1736,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 33,
      "name": "cc4RegalB",
      "type": "moebel",
      "x": 256,
@@ -1736,7 +1759,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 34,
      "name": "cc4StuhlVorn",
      "type": "moebel",
      "x": 232,
@@ -1759,7 +1782,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 35,
      "name": "cc5Tisch",
      "type": "moebel",
      "x": 224,
@@ -1782,7 +1805,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 36,
      "name": "ccBankerlampe",
      "type": "moebel",
      "x": 239,
@@ -1805,7 +1828,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 37,
      "name": "cc4StuhlVorn",
      "type": "moebel",
      "x": 264,
@@ -1828,7 +1851,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 38,
      "name": "cc5Tisch",
      "type": "moebel",
      "x": 256,
@@ -1851,7 +1874,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 39,
      "name": "ccBankerlampe",
      "type": "moebel",
      "x": 271,
@@ -1874,7 +1897,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 40,
      "name": "ccBankerlampeSteh",
      "type": "moebel",
      "x": 384,
@@ -1897,7 +1920,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 41,
      "name": "cc5Anrichte",
      "type": "moebel",
      "x": 304,
@@ -1920,7 +1943,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 42,
      "name": "cc4Globus",
      "type": "moebel",
      "x": 312,
@@ -1943,7 +1966,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 43,
      "name": "ccDoppeltuerSuedHolz",
      "type": "moebel",
      "x": 32,
@@ -1971,7 +1994,7 @@
      ]
     },
     {
-     "id": 43,
+     "id": 44,
      "name": "cc5Fussmatte",
      "type": "moebel",
      "x": 33,
@@ -1994,7 +2017,7 @@
      ]
     },
     {
-     "id": 44,
+     "id": 45,
      "name": "cc6RegalSeiteHell",
      "type": "moebel",
      "x": 80,
@@ -2017,7 +2040,7 @@
      ]
     },
     {
-     "id": 45,
+     "id": 46,
      "name": "cc4Treppe",
      "type": "moebel",
      "x": 336,
@@ -2055,7 +2078,7 @@
      ]
     },
     {
-     "id": 46,
+     "id": 47,
      "name": "cc15GelaenderPfostenLinks",
      "type": "moebel",
      "x": 336,
@@ -2088,7 +2111,7 @@
      ]
     },
     {
-     "id": 47,
+     "id": 48,
      "name": "cc15GelaenderSeiteLinks",
      "type": "moebel",
      "x": 336,
@@ -2111,7 +2134,7 @@
      ]
     },
     {
-     "id": 48,
+     "id": 49,
      "name": "cc15GelaenderUntenLinks",
      "type": "moebel",
      "x": 336,
@@ -2134,7 +2157,7 @@
      ]
     },
     {
-     "id": 49,
+     "id": 50,
      "name": "cc15GelaenderPfostenRechts",
      "type": "moebel",
      "x": 363,
@@ -2167,7 +2190,7 @@
      ]
     },
     {
-     "id": 50,
+     "id": 51,
      "name": "cc15GelaenderSeiteRechts",
      "type": "moebel",
      "x": 352,
@@ -2190,7 +2213,7 @@
      ]
     },
     {
-     "id": 51,
+     "id": 52,
      "name": "cc15GelaenderUntenRechts",
      "type": "moebel",
      "x": 352,
@@ -2213,7 +2236,7 @@
      ]
     },
     {
-     "id": 52,
+     "id": 53,
      "name": "mf12InnentuerHolz",
      "type": "moebel",
      "x": 304,
@@ -2236,7 +2259,7 @@
      ]
     },
     {
-     "id": 53,
+     "id": 54,
      "name": "cc4Kellertuer",
      "type": "moebel",
      "x": 32,
@@ -2259,7 +2282,7 @@
      ]
     },
     {
-     "id": 54,
+     "id": 55,
      "name": "cc4PflanzeK",
      "type": "moebel",
      "x": 16,
@@ -2282,7 +2305,7 @@
      ]
     },
     {
-     "id": 55,
+     "id": 56,
      "name": "ccBankerlampe",
      "type": "moebel",
      "x": 189,
@@ -2305,7 +2328,7 @@
      ]
     },
     {
-     "id": 56,
+     "id": 57,
      "name": "cc4StuhlRuecken",
      "type": "moebel",
      "x": 176,
@@ -2328,7 +2351,7 @@
      ]
     },
     {
-     "id": 57,
+     "id": 58,
      "name": "cc4StuhlRuecken",
      "type": "moebel",
      "x": 192,
@@ -2351,7 +2374,7 @@
      ]
     },
     {
-     "id": 58,
+     "id": 59,
      "name": "cc5Fussmatte",
      "type": "moebel",
      "x": 47,
@@ -2374,7 +2397,7 @@
      ]
     },
     {
-     "id": 59,
+     "id": 60,
      "name": "cc27OhrensesselLinks",
      "type": "moebel",
      "x": 352,
@@ -2397,7 +2420,7 @@
      ]
     },
     {
-     "id": 60,
+     "id": 61,
      "name": "cc6RegalSeiteDunkel",
      "type": "moebel",
      "x": 384,

@@ -1,24 +1,33 @@
 <!doctype html>
 <!--
-  Wurzel der eigenen Spielseite Chessfare (Bau mit APP_FASSUNG=spiel, Wunsch des Autors 3.12.2026,
-  docs/spiel/CHESSFARE_WEB.md). Im Spielbau ersetzt vite.config.ts (Plugin „spielseiten“) die
-  Startseite des Buches unter / durch diese Seite: Symbol, Name, Knopf „Spielen“ nach /app/, kurzer
-  Hinweis zum Installieren, unten Impressum und Datenschutz (Pflicht). Buchseiten wie /training/
-  oder /installieren/ verlinkt sie nicht. Die installierte App geht sofort nach /app/, wie auf der
-  Startseite des Buches. Texte aus src/i18n/de.json (texteInHtml), Stil wie Impressum und
-  Datenschutz (rechtliches.ts).
+  Spielseite Chessfare (chessfare.com, Bau mit APP_FASSUNG=spiel). Im Spielbau ersetzt
+  vite.config.ts (Plugin „spielseiten“) die Startseite des Buches unter / und /en/ durch diese
+  Seite; unter /en/ setzt der Bau die englischen Texte ein (en.json), sonst die deutschen.
+  Aufbau nach Wunsch des Autors (8.12.2026): Kopf mit Logo, einem Satz und Google Play (bis zum
+  Erscheinen ein Platzhalter), Geschichte, Merkmale, Bildschirmfotos, ausführlich das Buch zum
+  Spiel mit Shops, aber ohne Link auf die Buchseite (dort gibt es die App mit dem Spiel kostenlos),
+  „Für Eltern und Lehrkräfte“, ganz unten der entfernbare Bereich zum Spielen im Browser
+  (teile/chessfaredownload.html), Fußzeile mit Impressum, Datenschutz und Quellcode.
+  Stil wie die Buchseite (startseite.css über rechtliches.ts).
 -->
-<html lang="de">
+<html lang="{{seite.sprache}}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="text-scale" content="scale" />
     <meta name="theme-color" content="#16253D" />
     <meta name="description" content="{{chessfareseite.meta}}" />
-    <meta name="robots" content="noindex" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{abenteuer.titel}}" />
+    <meta property="og:description" content="{{chessfareseite.meta}}" />
+    <meta property="og:image" content="https://chessfare.com/symbole/chessfare-512.png" />
+    <meta property="og:url" content="{{chessfareseite.adresse}}" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="{{abenteuer.titel}}" />
+    <link rel="canonical" href="{{chessfareseite.adresse}}" />
+    <link rel="alternate" hreflang="de" href="https://chessfare.com/" />
+    <link rel="alternate" hreflang="en" href="https://chessfare.com/en/" />
     <link rel="icon" href="/symbole/chessfare-192.png" type="image/png" />
     <link rel="apple-touch-icon" href="/symbole/chessfare-apple-touch-icon.png" />
     <title>{{abenteuer.titel}}</title>
@@ -42,25 +51,80 @@
           <p class="startseite-untertitel">{{chessfareseite.untertitel}}</p>
         </div>
         <nav class="startseite-aktionen" aria-label="{{startseite.aktionen}}">
-          <a class="startseite-aktion-haupt" href="/app/" data-testid="chessfare-spielen"
-            >{{chessfareseite.spielen}}</a
+          <!-- Platzhalter bis zum Erscheinen: durch einen Link auf den Eintrag bei Google Play
+               ersetzen (<a class="startseite-aktion-haupt" href="…">). -->
+          <span class="startseite-aktion-haupt platzhalter" data-testid="chessfare-play"
+            >{{chessfareseite.play.bald}}</span
+          >
+          <a
+            class="startseite-aktion-zweit"
+            href="{{seite.sprachwechsel.chessfare}}"
+            hreflang="{{seite.sprachwechsel.code}}"
+            lang="{{seite.sprachwechsel.code}}"
+            aria-label="{{seite.sprachwechsel.titel}}: {{seite.sprachwechsel.text}}"
+            data-testid="sprachwechsel"
+            >{{seite.sprachwechsel.text}}</a
           >
         </nav>
       </header>
       <main class="startseite-inhalt">
-        <section class="karte" aria-labelledby="chessfare-installieren">
-          <h2 id="chessfare-installieren" class="karte-titel">
-            {{chessfareseite.installieren.titel}}
-          </h2>
-          <p>{{chessfareseite.installieren.text}}</p>
-          <p>{{chessfareseite.speicher}}</p>
+        <section class="karte" aria-labelledby="chessfare-geschichte">
+          <h2 id="chessfare-geschichte" class="karte-titel">{{chessfareseite.geschichte.titel}}</h2>
+          <p>{{chessfareseite.geschichte.text1}}</p>
+          <p>{{chessfareseite.geschichte.text2}}</p>
         </section>
+        <section class="karte" aria-labelledby="chessfare-merkmale">
+          <h2 id="chessfare-merkmale" class="karte-titel">{{chessfareseite.merkmale.titel}}</h2>
+          <ul class="vorzuege">
+            <li>{{chessfareseite.merkmal1}}</li>
+            <li>{{chessfareseite.merkmal2}}</li>
+            <li>{{chessfareseite.merkmal3}}</li>
+            <li>{{chessfareseite.merkmal4}}</li>
+            <li>{{chessfareseite.merkmal5}}</li>
+          </ul>
+        </section>
+        <section class="karte" aria-labelledby="chessfare-bilder">
+          <h2 id="chessfare-bilder" class="karte-titel">{{chessfareseite.bilder.titel}}</h2>
+          <!-- bilder: spiel -->
+        </section>
+        <section class="karte" aria-labelledby="chessfare-buch" data-testid="chessfare-buch">
+          <h2 id="chessfare-buch" class="karte-titel">{{chessfareseite.buch.titel}}</h2>
+          <div class="buchwerbung">
+            <img
+              src="{{seite.cover}}"
+              alt="{{buchseite.cover}}"
+              width="120"
+              height="170"
+              loading="lazy"
+            />
+            <p>{{chessfareseite.buch.text1}}</p>
+          </div>
+          <ul class="vorzuege">
+            <li>{{chessfareseite.buch.vorzug1}}</li>
+            <li>{{chessfareseite.buch.vorzug2}}</li>
+            <li>{{chessfareseite.buch.vorzug3}}</li>
+            <li>{{chessfareseite.buch.vorzug4}}</li>
+          </ul>
+          <p>{{chessfareseite.buch.text2}}</p>
+        </section>
+        <!-- teil: buchkauf -->
+        <section class="karte" aria-labelledby="chessfare-eltern" data-testid="chessfare-eltern">
+          <h2 id="chessfare-eltern" class="karte-titel">{{chessfareseite.eltern.titel}}</h2>
+          <ul class="vorzuege">
+            <li>{{chessfareseite.eltern.punkt1}}</li>
+            <li>{{chessfareseite.eltern.punkt2}}</li>
+            <li>{{chessfareseite.eltern.punkt3}}</li>
+            <li>{{chessfareseite.eltern.punkt4}}</li>
+            <li>{{chessfareseite.eltern.punkt5}}</li>
+          </ul>
+        </section>
+        <!-- teil: chessfaredownload -->
       </main>
       <footer class="startseite-fuss">
         <a class="knopf-link klein" href="/impressum/">{{installation.impressum}}</a>
         <a class="knopf-link klein" href="/datenschutz/">{{installation.datenschutz}}</a>
-        <a class="knopf-link klein" href="https://schach-von-grund-auf.com/"
-          >{{chessfareseite.zumBuch}}</a
+        <a class="knopf-link klein" href="https://github.com/dobili/SvGa_Public"
+          >{{seite.quellcode}}</a
         >
       </footer>
     </div>

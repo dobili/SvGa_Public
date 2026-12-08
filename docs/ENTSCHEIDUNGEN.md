@@ -9842,3 +9842,33 @@ Das Bild (Dutt, Brille, grünes T-Shirt) zeigt eine Frau, der Text sagte „jung
 bleiben (`erik`, `alt-erik`, `botErik`, `geschwisterMaraErik`), geändert sind Anzeigename,
 Pronomen und Beschreibung in App und Abenteuer (de und en). Mara ist die ältere Schwester von
 Erika.
+
+## Drei Webseiten: chessfare.com, chess-from-the-ground-up.com, Buchseite mit App und Spiel (8.12.2026, Wunsch des Autors)
+
+Der Autor hat chessfare.com und chess-from-the-ground-up.com gekauft (Ablauf 8.12.2027,
+automatische Verlängerung). Umsetzung im Zweig `webseiten-domains`:
+
+- **chessfare.com** (Worker `chessfare`, Spielbau): neue Spielseite `app/src/startseite/chessfare.html`
+  in Deutsch (/) und Englisch (/en/, Texte aus en.json; `seitensprache` in
+  `src/startseite/werbebilder.ts`). Kopf mit Logo, einem Satz und „Bald bei Google Play“
+  (Platzhalter), Geschichte, Merkmale, Bildschirmfotos, ausführlich das Buch mit Shops und
+  Vorzügen als Ergänzung zum Spiel, aber **ohne Link auf die Buchseite** (dort gibt es App und
+  Spiel kostenlos; das Spiel soll später bei Google Play gekauft werden). „Für Eltern und
+  Lehrkräfte“ ohne das Wort „kostenlos“ (aus demselben Grund). Spielen im Browser und
+  Installieren stehen ganz unten im Baustein `teile/chessfaredownload.html`, der sich mit einer
+  Zeile entfernen lässt. Fußzeile mit Impressum, Datenschutz, Quellcode (GPL). Ohne `noindex`.
+- **chess-from-the-ground-up.com** (Haupt-Worker): englische Buchseite `app/en/index.html` mit
+  englischem Cover (`public/cover-en.webp`, `cover-en-teilen.jpg` aus den Buchquellen gerendert),
+  Shops als Platzhalter bis zum Erscheinen (`teile/buchkauf.en.html`). Der Worker liefert dort
+  unter / die Seite /en/ aus und benennt App-Seite und Manifest englisch (`worker/domains.ts`);
+  die App startet dort ohne gemerkte Wahl auf Englisch (`ohneWahl` in `src/app/sprachwahl.ts`).
+- **schach-von-grund-auf.com**: nach den Shops „Was die App kann“ und „Chessfare: das
+  Schach-Abenteuer in der App“ mit Bildschirmfotos (`teile/appvorzuege.html`), oben „English“.
+- **Bildschirmfotos**: zeigen die gekaufte Grafik, liegen deshalb im privaten Repository unter
+  `werbung/{app,spiel}/{de,en}/` und kommen beim Bau nach `public/werbung/`
+  (`skripte/kopiere-werbebilder.mjs`); ohne sie entfällt die Bilderreihe. Nicht im
+  Offline-Speicher der App.
+- **Umleitungen** (`worker/domains.ts`): www. auf die Domain ohne www; die Startseite von
+  chessfare.schach-von-grund-auf.com auf chessfare.com, die App dort bleibt (Spielstände hängen
+  an der Adresse). `SPIELDOMAIN` der Android-Hülle ist jetzt chessfare.com
+  (`android/twa-manifest-spiel.json` neu erzeugt).

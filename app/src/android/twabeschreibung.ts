@@ -3,8 +3,8 @@
 // Rolle im Gesamtbild: Im Play Store stehen zwei Apps, beide schmale Hüllen um die Web-App
 // (Entscheidungen 3.12.2026, docs/ANDROID.md): die Buch-App „Schach von Grund auf“ ohne das Spiel
 // unter https://schach-von-grund-auf.com/app/?fassung=buch und „Chessfare“, das Schach-Abenteuer
-// allein, unter der eigenen Spielseite https://chessfare.schach-von-grund-auf.com/app/ (seit
-// 3.12.2026 abends, docs/spiel/CHESSFARE_WEB.md; dort ist „spiel“ die Standardfassung des Baus,
+// allein, unter der eigenen Spielseite https://chessfare.com/app/ (seit 3.12.2026 abends, Domain
+// seit 8.12.2026, docs/spiel/CHESSFARE_WEB.md; dort ist „spiel“ die Standardfassung des Baus,
 // pwa/fassung.ts). So hängt Chessfare nicht davon ab, dass das Spiel auf main liegt.
 // Bubblewrap baut jede Hülle aus einer Projektbeschreibung, android/twa-manifest-<fassung>.json.
 // Diese Datei rechnet sie aus dem Manifest der App (src/pwa/manifest.ts) und der Version aus
@@ -22,11 +22,11 @@ import { pwaManifest, SPIELNAME, type ManifestSymbol, type PwaManifest } from ".
 export const DOMAIN = "schach-von-grund-auf.com";
 
 /**
- * Domain der eigenen Spielseite Chessfare (Worker „chessfare“, wrangler.chessfare.jsonc). Die
- * einzige Stelle mit dieser Adresse im Code: Bis der Autor eine eigene Domain wählt (etwa
- * chessfare.de), gilt die kostenlose Subdomain der Buch-Domain (Empfehlung 3.12.2026).
+ * Domain der eigenen Spielseite Chessfare (Worker „chessfare“, wrangler.chessfare.jsonc), vom
+ * Autor am 8.12.2026 gekauft. Vorher galt chessfare.schach-von-grund-auf.com; deren Startseite
+ * leitet der Worker hierher um (worker/domains.ts).
  */
-export const SPIELDOMAIN = "chessfare.schach-von-grund-auf.com";
+export const SPIELDOMAIN = "chessfare.com";
 
 /** Domain je App. */
 export const DOMAINS: Readonly<Record<Appfassung, string>> = { buch: DOMAIN, spiel: SPIELDOMAIN };
@@ -164,7 +164,7 @@ function manifestDerApp(fassung: Appfassung): PwaManifest {
  * Fingerabdrücke dieser App (bleiben erhalten), auf Wunsch ein anderes Manifest (Tests).
  * Ausgabe: die Beschreibung, bereit für JSON.stringify.
  * Beispiel: („spiel“, „0.3.84“) ergibt Paket „com.schachvongrundauf.chessfare“, Host
- * „chessfare.schach-von-grund-auf.com“, Name „Chessfare“, Startadresse „/app/“, appVersionCode 3084.
+ * „chessfare.com“, Name „Chessfare“, Startadresse „/app/“, appVersionCode 3084.
  * Sonderfälle: Immer das Manifest der Leserfassung, nie das der Beta. Benachrichtigungen bleiben
  * aus, weil die App keine sendet (sonst fragte Android nach einer Berechtigung, die
  * Datensicherheitsangabe im Play Store würde länger). Die Spiel-App trägt die Symbole der

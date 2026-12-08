@@ -1,0 +1,20 @@
+<!--
+  Baustein „Download“ der Spielseite Chessfare (8.12.2026). Wunsch des Autors: Spielen im Browser
+  und Installieren stehen ganz unten in einem eigenen Bereich, weil es das Spiel später nur noch
+  bei Google Play und als Teil der App zum Buch gibt. Zum Entfernen genügt es, in
+  src/startseite/chessfare.html die Zeile „<!- - teil: chessfaredownload - ->“ zu löschen (und
+  diese Datei samt ihrer Texte chessfareseite.download.*, .spielen, .installieren.*, .speicher).
+-->
+<section
+  id="spielen"
+  class="karte chessfare-download"
+  aria-labelledby="chessfare-download"
+  data-testid="chessfare-download"
+>
+  <h2 id="chessfare-download" class="karte-titel">{{chessfareseite.download.titel}}</h2>
+  <p>{{chessfareseite.download.text}}</p>
+  <a class="knopf-haupt" href="/app/" data-testid="chessfare-spielen">{{chessfareseite.spielen}}</a>
+  <h3>{{chessfareseite.installieren.titel}}</h3>
+  <p>{{chessfareseite.installieren.text}}</p>
+  <p class="hinweis">{{chessfareseite.speicher}}</p>
+</section>

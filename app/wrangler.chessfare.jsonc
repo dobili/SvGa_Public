@@ -20,7 +20,19 @@
     "binding": "ASSETS",
     // Eine unbekannte Adresse liefert die Wurzel aus, im Spielbau die Spielseite mit „Spielen“.
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/admin", "/admin/*"],
+    // Seit 8.12.2026 auch die Startseiten, die App-Seite und das Manifest: Weiche nach Domain
+    // (worker/domains.ts: englische Buchdomain, www., alte Spieladresse). Nur diese wenigen
+    // Seiten, nicht die Dateien der App.
+    "run_worker_first": [
+      "/api/*",
+      "/admin",
+      "/admin/*",
+      "/",
+      "/index.html",
+      "/app/",
+      "/app/index.html",
+      "/manifest.webmanifest",
+    ],
   },
   // Dieselbe Datenbank wie der Buch-Worker (die ID ist kein Geheimnis).
   "d1_databases": [

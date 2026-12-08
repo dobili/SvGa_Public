@@ -672,6 +672,18 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### App: Website, erster Start und Rundgang
 
+- [ ] N3043. **Drei Webseiten (8.12.2026):** Erst nach dem Einrichten in Cloudflare (Teil 2,
+      W1). Auf dem Handy nacheinander öffnen:
+      chessfare.com: Logo, ein Satz, „Bald bei Google Play“, Geschichte, Merkmale, Fotos aus dem
+      Spiel, das Buch mit Thalia, Amazon und ISBN (kein Link auf schach-von-grund-auf.com), „Für
+      Eltern und Lehrkräfte“, ganz unten „Jetzt schon spielen“; oben „English“ wechselt auf
+      chessfare.com/en/.
+      chess-from-the-ground-up.com: englische Buchseite mit englischem Cover, bei den Shops
+      Platzhalter („link to follow“), Vorzüge von App und Spiel mit Fotos; „Open the app“ startet
+      die App auf Englisch.
+      schach-von-grund-auf.com: nach den Shops neu „Was die App kann“ und „Chessfare: das
+      Schach-Abenteuer in der App“ mit Fotos, oben „English“.
+      Stimmen Texte und Reihenfolge? Gibt es einen Satz, den du anders willst?
 - [ ] N2156. **Website, Shops:** Fehlt auf schach-von-grund-auf.com neben „bei Thalia“ und „bei
       Amazon“ ein Shop (etwa der Verlag)? Vorgeprüft: Links, ISBN, Lizenzen-Link, Wortlaut im
       Impressum (GPL „oder jeder späteren Version“) und Absatz zum Teilen im Datenschutz.
@@ -789,6 +801,22 @@ bitte“).
 Zum Abhaken gibt es die Fragen zum Schach-Abenteuer auch als Seite mit „Empfehlung folgen“, „Nein“
 und Notiz (Wunsch des Autors, 8.11.2026): https://claude.ai/artifact/Kumk513LwSbbDJ3wJ2aJC3 (privat,
 nur für dich). Der Spiel-Chat liest die Antworten von dort und arbeitet sie hier ein.
+
+### W1 Webseiten: in Cloudflare einrichten (8.12.2026)
+
+Die Seiten sind gebaut; damit sie unter den neuen Domains erscheinen, braucht es drei Schritte
+im Dashboard von Cloudflare (Workers & Pages):
+
+1. Worker `schach-von-grund-auf` › Settings › „Domains & Routes“ › „Add“ › „Custom domain“:
+   `chess-from-the-ground-up.com`, danach ebenso `www.chess-from-the-ground-up.com`.
+2. Worker `chessfare` › Settings › „Domains & Routes“ › „Add“ › „Custom domain“:
+   `www.chessfare.com` (chessfare.com selbst ist schon eingetragen).
+3. Die alte Adresse `chessfare.schach-von-grund-auf.com` bleibt eingetragen: Ihre Startseite
+   leitet jetzt auf chessfare.com um, die App darunter bleibt, damit dein Spielstand dort nicht
+   verloren geht.
+
+Die englische Buchseite kommt vom Haupt-Worker und erscheint deshalb erst, wenn die Änderung auf
+main ist; chessfare.com zeigt sie, sobald sie auf beta ist. Danach N3043 testen.
 
 ### Q22 Schach-Abenteuer: Runde 7 (10.11.2026)
 

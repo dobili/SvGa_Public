@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 22,
+ "nextobjectid": 23,
  "layers": [
   {
    "id": 1,
@@ -988,6 +988,29 @@
        "name": "tiefe",
        "type": "int",
        "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "name": "sc12Gipfelkarten",
+     "type": "moebel",
+     "x": 16,
+     "y": 8,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 0
       },
       {
        "name": "kollision",

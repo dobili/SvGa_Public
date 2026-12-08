@@ -56,3 +56,20 @@ Werkzeuge (privates Paket): `werkzeuge/gemini_schluss_0812.py` (Gemini-Bilder, A
 | 3, 080 Glasbrücke, 4, Diner-Anreise | Lage von Auslöser und Anreise (Logik, nicht Bild), siehe r155c |
 | 3, 154 „Im Salon der Fähre“ | braucht einen Innenraum der Fähre; offen |
 | 3, 283 Tomás unter dem Auto, 287 Keller, 2, 120 Dachzimmer | Figurenhaltung oder neue Innenräume; offen |
+
+## Runde 2 (8.12.2026, nach 0.3.160)
+
+Bildfunde B6, B9, B13, X2 der Bündel; Text folgt dem Bild, wo nur der Text abweicht (Logik-Helfer).
+
+| Akt, Szene | Fund | Lösung |
+| --- | --- | --- |
+| 4, 083 bis 090 | Wards Hütte: Thermometer am Auslöser „leerer Haken“, keine Teekanne, Holz nur halb hoch | Auslöser `pokal` (Thermometer) und `foto` (leerer Haken) getauscht, leerer Haken mit hellem Fleck an der Wand (flach), hohe Holzstapel bis unter die Mauerkrone (zwei LimeZu-Stapel, flach), Teekanne (Gemini) auf der Kommode; auf Wards rundem Tisch ist neben dem Brett kein Platz (Regel 10.81), die drei Tassen bleiben offen |
+| 4, 137 | Bergladen: keine Gipfelkarten | drei gerahmte Gipfelkarten über der Theke (Gemini); Seile im Regal gab es schon |
+| 3, 087 | Akademie: Ringlicht ohne Kamera | Fernsehkamera auf Stativ neben dem Ringlicht |
+| 3, 253 und 257 | Henris Werkstatt: Foto rechteckig statt oval | ovales Foto: junger Mann mit hohem Kragen vor einem Brett (Gemini) |
+| 3, 326 und 327 | Buck: roter Pkw, kein Brett auf der Haube | rostiger Pick-up mit Brett auf der Motorhaube, beide Fassungen |
+| 3, 392 | Tankstelle: Tür ohne Schild | Lagertür mit Blechschild „LAGER“ und Ölfleck am Griff (flach) |
+| 3, 188 | Musikhaus-Ruine: Schild leer und gerade | Schild „MAISON DE / MUSIQUE“ hängt schief an einer Schraube (flach, neue Fassung des Ruinenbilds) |
+| 3, 333 | Bodenluke mit Teppich und Ring | war schon da (Luke der Vorrunde mit Teppichecke und Eisenring) |
+| 2, 207 bis 213 | Drohne über dem Kanal | war schon da (fliegt über dem Kanal) |
+| 4, 182 und 183 | Nachtszene hell | trägt inzwischen `#licht:nacht` (anderer Helfer) |

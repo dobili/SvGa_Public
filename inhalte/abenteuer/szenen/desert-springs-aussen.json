@@ -85,9 +85,10 @@
       "id": "tankstelle"
     },
     {
-      "moebel": "iw5AutoB",
-      "feld": [35, 11],
-      "id": "bucksWagen"
+      "moebel": "ds30PickupAlt",
+      "feld": [34, 13],
+      "id": "bucksWagen",
+      "bauteil_ok": true
     },
     {
       "moebel": "wds6Motelzeile",
@@ -775,6 +776,11 @@
     {
       "moebel": "ds12Fernschachbrief",
       "auf": "motelTisch"
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "bucksWagen",
+      "versatz": [-19, -6]
     }
   ],
   "ausloeser": [

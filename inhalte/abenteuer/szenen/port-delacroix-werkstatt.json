@@ -32,10 +32,10 @@
       "an_wand": true
     },
     {
-      "moebel": "pd6FotoAlt",
+      "moebel": "pd12FotoOval",
       "feld": [14, 1],
       "an_wand": true,
-      "versatz": [0, 4]
+      "versatz": [0, 2]
     },
     {
       "moebel": "pd6Werkzeugschrank",

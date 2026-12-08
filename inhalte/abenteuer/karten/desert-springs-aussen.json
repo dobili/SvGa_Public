@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 166,
+ "nextobjectid": 167,
  "layers": [
   {
    "id": 1,
@@ -8204,19 +8204,19 @@
     },
     {
      "id": 41,
-     "name": "iw5AutoB",
+     "name": "ds30PickupAlt",
      "type": "moebel",
-     "x": 560,
-     "y": 176,
-     "width": 32,
-     "height": 64,
+     "x": 544,
+     "y": 208,
+     "width": 64,
+     "height": 48,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 232
+       "value": 248
       },
       {
        "name": "kollision",
@@ -11144,6 +11144,29 @@
        "name": "tiefe",
        "type": "float",
        "value": 496.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 166,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 551,
+     "y": 221,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 248.001
       },
       {
        "name": "kollision",

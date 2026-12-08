@@ -57,6 +57,7 @@ VAR hatKarteAbzaehlen = false
 // Dialogprüfung 17.11.2026: endeAkt1Gesehen setzt cedar-creek-aussen.ink; hier nur gelesen, damit
 // Coach und Sam nach Akt 1 nicht mehr vom kommenden Samstag in Cedar Creek reden.
 VAR endeAkt1Gesehen = false
+VAR zuegeMapleFallsClubkampf = 0
 VAR nadelRiverton = 0
 VAR nadelIronwood = 0
 VAR einladungGesehen = false
@@ -208,12 +209,14 @@ Sie steckt dir die Nadel an. Selbst, etwas schief. #sprecher:erzaehler #klang:fa
 -> END
 
 === coach_nach_niederlage ===
-Das war nichts für heute. Aber du hast in der Eröffnung gut gekämpft. #sprecher:coachDelgado #stimmung:laechelt
+// Spieltest Akt 1 (8.12.2026 abends, Bündel M): Nach einer kurzen Niederlage (Aufgabe nach wenigen
+// Zügen, schnelles Matt) passte „gut gekämpft“ / „lange gehalten“ nicht; die Länge entscheidet.
+{zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:Das ging schnell. Zu schnell, für dich und für mich.|Das war nichts für heute. Aber du hast in der Eröffnung gut gekämpft.} #sprecher:coachDelgado #stimmung:laechelt
 Noch einmal? Ich habe Zeit, und Kekse. #sprecher:coachDelgado #stimmung:laechelt
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    Der Coach hat recht mit der Eröffnung. Danach hast du aufgehört zu zählen. #sprecher:ambrose #stimmung:nachdenklich
+    {zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:Du hast nicht gezählt. Kein einziges Mal.|Der Coach hat recht mit der Eröffnung. Danach hast du aufgehört zu zählen.} #sprecher:ambrose #stimmung:nachdenklich
     Erst zählen, dann noch einmal. #sprecher:ambrose #stimmung:nachdenklich
     -> besprechung_ankuendigen ->
 }
@@ -639,7 +642,7 @@ Na gut. Juno hat auch noch Aufgaben, mit Glitzer, wahrscheinlich. #sprecher:sam 
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === coach_unterwegs ===
 {ablauf == "nacht": Im Diner sitzt Coach Delgado in einer Nische, ein Heft mit Partien vor sich und einen Kaffee, der längst kalt ist.|Coach Delgado sitzt im Park auf der Bank an der Halfpipe und sieht den Skatern zu, ein Heft mit Partien auf dem Knie.} #sprecher:erzaehler
-Auch Trainer haben Feierabend. Meistens denken sie dann trotzdem an Eröffnungen. #sprecher:coachDelgado #stimmung:laechelt
+{ablauf == "nacht":Der Kaffee hier ist schlecht, aber Hector schenkt nach, ohne zu fragen. Dafür komme ich.|Auch Trainer haben Feierabend. Meistens denken sie dann trotzdem an Eröffnungen.} #sprecher:coachDelgado #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt sam zu manchen Stunden

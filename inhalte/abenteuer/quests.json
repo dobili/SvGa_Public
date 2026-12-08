@@ -2529,7 +2529,8 @@
           "text": "quest.epilog.schritt1",
           "ereignis": {
             "art": "dialog",
-            "knoten": "maple-falls-dachboden.epilog"
+            "knoten": "maple-falls-dachboden.epilog",
+            "variable": "epilogGesehen"
           },
           "wirkungen": [
             {

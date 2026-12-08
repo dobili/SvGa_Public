@@ -171,7 +171,7 @@ Back onto the dirt road along the railway embankment. The train would be faster,
 // Handyladen); ihr Mann lebt nicht mehr. Juno fragt, weil sie mit jedem redet.
 ~ albescuGetroffen = true
 Behind the park, a workshop with its shutter pulled down: “Albescu. Bicycles. Same-day repair.” The letters are peeling. #sprecher:erzaehler
-In front of it a woman sits on a stool, her broom leaning against her knees, watching the wind push the leaves across the square. #sprecher:erzaehler
+In front of it a woman sits on a stool, her broom leaning against her knees, watching the wind push {wetter == "schnee":the snow|the leaves} across the square. #sprecher:erzaehler
 Juno asks the way to a shop she isn't even looking for. The woman rests her chin on the broom handle. #sprecher:erzaehler
 I closed in the spring. People order their bikes at the phone store now. #sprecher:albescu #stimmung:bitter
 You type in a number, and three days later a box shows up. #sprecher:albescu #stimmung:bitter
@@ -333,10 +333,9 @@ He says it loudly, in his old voice. But he keeps watching. #sprecher:erzaehler
 -> END
 
 === handyladen ===
-A shop full of tablets with the Perfect Move logo. In the window: “Your personal trainer, starting today.” #sprecher:erzaehler
-{not abschiedGesehen:
-    A trainer in a glass box. I hope he gets enough air. #sprecher:ambrose #stimmung:laechelt
-}
+// Spieltest 8.12.2026 abends (Bildhelfer): Ambroses Blickpunkt beschreibt den Laden schon; hier nur
+// noch das Schaufenster, ohne zweite Beschreibung.
+In the window, under the Perfect Move logo: “Your personal trainer, starting today.” #sprecher:erzaehler
 -> END
 
 === fund_laeufer ===

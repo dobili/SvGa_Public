@@ -57,6 +57,7 @@ VAR hatKarteAbzaehlen = false
 // Dialogprüfung 17.11.2026: endeAkt1Gesehen setzt cedar-creek-aussen.ink; hier nur gelesen, damit
 // Coach und Sam nach Akt 1 nicht mehr vom kommenden Samstag in Cedar Creek reden.
 VAR endeAkt1Gesehen = false
+VAR zuegeMapleFallsClubkampf = 0
 VAR nadelRiverton = 0
 VAR nadelIronwood = 0
 VAR einladungGesehen = false
@@ -207,12 +208,14 @@ She pins it on you herself, a little crooked. #sprecher:erzaehler #klang:fanfare
 -> END
 
 === coach_nach_niederlage ===
-That wasn't it for today. But you fought well in the opening. #sprecher:coachDelgado #stimmung:laechelt
+// Spieltest Akt 1 (8.12.2026 abends, Bündel M): Nach einer kurzen Niederlage (Aufgabe nach wenigen
+// Zügen, schnelles Matt) passte „gut gekämpft“ / „lange gehalten“ nicht; die Länge entscheidet.
+{zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:That was quick. Too quick, for you and for me.|That wasn't it for today. But you fought well in the opening.} #sprecher:coachDelgado #stimmung:laechelt
 Again? I've got time, and cookies. #sprecher:coachDelgado #stimmung:laechelt
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    The coach is right about the opening. After that you stopped counting. #sprecher:ambrose #stimmung:nachdenklich
+    {zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:You didn't count. Not once.|The coach is right about the opening. After that you stopped counting.} #sprecher:ambrose #stimmung:nachdenklich
     Count first, then count again. #sprecher:ambrose #stimmung:nachdenklich
     -> besprechung_ankuendigen ->
 }
@@ -638,7 +641,7 @@ Fine. Juno's got puzzles too, with glitter, probably. #sprecher:sam #stimmung:la
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === coach_unterwegs ===
 {ablauf == "nacht": Coach Delgado sits in a booth at the diner, a notebook of games in front of her and a coffee that went cold long ago.|Coach Delgado sits in the park on the bench by the halfpipe, watching the skaters, a notebook of games on her knee.} #sprecher:erzaehler
-Coaches get time off too. Mostly they still think about openings. #sprecher:coachDelgado #stimmung:laechelt
+{ablauf == "nacht":The coffee here is bad, but Hector refills it without asking. That's why I come.|Coaches get time off too. Mostly they still think about openings.} #sprecher:coachDelgado #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt sam zu manchen Stunden

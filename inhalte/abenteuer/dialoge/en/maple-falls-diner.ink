@@ -207,7 +207,9 @@ See? Nasty. Just right for the poster. #sprecher:hector #stimmung:laechelt
 
 === pacht_sets_geloest ===
 Hector pins the three placemats to the bulletin board and writes above them: “Chess Night. Tonight.” #sprecher:erzaehler #schwenk:hector
-I'll call a few people. Your mother, Juno, Sam, Mr. Abernathy and the coach. #sprecher:hector #stimmung:froh
+// Nachspiel S5 (8.12.2026, Bündel C): Hector rief Mama und Juno an, die nie kamen; Calloway und Sam
+// saßen schon vorher im Diner.
+Mrs. Calloway and Sam are already sitting here. The poster does the rest, everybody in Maple Falls reads it. #sprecher:hector #stimmung:froh
 Come back to me at the counter when you're ready. #sprecher:hector #stimmung:froh
 -> END
 
@@ -238,7 +240,7 @@ One more round? The boards are still set up, and the coffee's fresh. #sprecher:h
 {pachtFertig: -> END}
 ~ pachtFertig = true
 After the last board the whole diner applauds. Hector empties the can onto the counter and counts, twice. #sprecher:erzaehler #schwenk:hector
-{schachabendPunkte >= 4:You beat almost everybody, and they paid anyway. Double, most of them.|Three wins. Just like I figured.} #sprecher:hector #stimmung:froh
+{schachabendPunkte >= 4:You beat almost everybody, and nobody left. Most of them ordered something else.|Three wins. Just like I figured.} #sprecher:hector #stimmung:froh
 With what people ordered tonight, I can pay the lease a year in advance. Barely. But it's enough. #sprecher:hector #stimmung:froh
 And the owner called. He heard about tonight. He won't sell as long as somebody's playing chess in here. #sprecher:hector #stimmung:laechelt
 Hector takes the picture of the plant off the wall and hangs up a second frame. Inside it, a placemat with an arrow drawn on it. #sprecher:erzaehler

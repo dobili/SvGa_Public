@@ -59,7 +59,12 @@ describe("Spieluhr", () => {
     // Nachlauf (Spieltest Akt 1, 7.12.2026): kurz nach dem Ziel bleibt die Uhr, statt einen Tag zu springen.
     expect(uhrNachAngabe(um(22), "abend")).toBe(um(22));
     expect(uhrNachAngabe(um(1, 2), "nacht")).toBe(um(1, 2));
-    expect(uhrNachAngabe(um(23), "abend")).toBe(um(19, 2));
+    // Abend und Nacht bis in den frühen Morgen (Spieltest Akt 1, 8.12.2026 abends): „Es wird dunkel“
+    // um 23 Uhr springt nicht auf den nächsten Abend.
+    expect(uhrNachAngabe(um(23), "abend")).toBe(um(23));
+    expect(uhrNachAngabe(um(2, 2), "abend")).toBe(um(2, 2));
+    expect(uhrNachAngabe(um(6, 2), "abend")).toBe(um(19, 2));
+    expect(uhrNachAngabe(um(23), "mittag")).toBe(um(12, 2));
     expect(uhrNachAngabe(um(16), "mittag")).toBe(um(16));
     // Mehrtägige Sprünge (Spieltest Akt 2, 8.12.2026): „Es dauert neun Tage.“
     expect(uhrNachAngabe(um(22), "morgen+1")).toBe(um(7, 2));

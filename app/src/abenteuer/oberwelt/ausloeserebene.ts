@@ -137,6 +137,8 @@ export function mitDurchgang(
 /**
  * Was der Held trifft: der Auslöser auf seiner Kachel, sonst der vor ihm (Gegenstände wie das
  * Brett sind Kollision, man steht davor und schaut sie an). `darauf` ist der auf seiner Kachel.
+ * Figuren gehen vor (mitVorrang): auf derselben Kachel vor Dingen, und eine Figur vor dem Helden
+ * vor einem Ding ohne Durchgang unter seinen Füßen.
  * Beispiel: Held auf (3, 3) mit Blick nach oben, Brett auf (3, 2) → Treffer Brett, darauf null.
  */
 export function triffAusloeser(
@@ -144,9 +146,29 @@ export function triffAusloeser(
   held: { readonly x: number; readonly y: number; readonly richtung: string },
 ): { readonly treffer: Ausloeser | null; readonly darauf: Ausloeser | null } {
   const vorne = KACHEL_VOR[held.richtung] ?? { x: 0, y: 0 };
-  const darauf = alle.find((a) => a.x === held.x && a.y === held.y) ?? null;
-  const davor = alle.find((a) => a.x === held.x + vorne.x && a.y === held.y + vorne.y) ?? null;
-  return { treffer: darauf ?? davor, darauf };
+  const darauf = mitVorrang(alle.filter((a) => a.x === held.x && a.y === held.y));
+  const davor = mitVorrang(
+    alle.filter((a) => a.x === held.x + vorne.x && a.y === held.y + vorne.y),
+  );
+  // Ein Ding unter den Füßen (kein Durchgang) tritt hinter die Figur zurück, die man ansieht.
+  const figurVorne = davor?.typ === "figur" && darauf?.typ === "ausloeser" && !darauf.durchgang;
+  return { treffer: figurVorne ? davor : (darauf ?? davor), darauf };
+}
+
+/**
+ * Teilen sich mehrere Auslöser eine Kachel, gilt zuerst die Figur, dann ein Statist, dann ein Ding.
+ * Warum (Spieltest Akt 1, 8.12.2026 abends, Bündel K): Vor Coach Delgado in Cedar Creek griff der
+ * Aktionsknopf das Plakat auf demselben Feld statt den Coach, obwohl der Questpfeil auf sie
+ * zeigte; dasselbe Muster hing in Akt 4. Wer vor einer Figur steht, will mit ihr reden.
+ * Beispiel: [plakat (ausloeser), coachCedar (figur)] → coachCedar. Sonderfall: leer → null.
+ */
+function mitVorrang(liste: readonly Ausloeser[]): Ausloeser | null {
+  return (
+    liste.find((a) => a.typ === "figur") ??
+    liste.find((a) => a.typ === "statist") ??
+    liste[0] ??
+    null
+  );
 }
 
 /** Was die Szene sich zwischen zwei Bildern über den letzten Treffer merkt. */

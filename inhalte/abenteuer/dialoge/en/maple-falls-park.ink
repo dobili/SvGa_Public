@@ -131,7 +131,7 @@ There's a pawn missing. #sprecher:ambrose #stimmung:lacht
 - not parkbankBrettGefunden: -> parkbank_fund
 - not parkbankRaetselBestanden: -> parkbank_raetsel
 - else:
-    The bench is empty. Mr. Abernathy has his board back. #sprecher:erzaehler
+    Nothing lies on the bench any more. Mr. Abernathy has his board back. #sprecher:erzaehler
     -> END
 }
 
@@ -261,7 +261,7 @@ You hand Jo the cold lemon soda. She drinks half the bottle in one go, sits down
     Not on the board either. #sprecher:skaterJo #stimmung:laechelt
 - else:
     Thanks. You already beat me, so I won't give away much more. #sprecher:skaterJo #stimmung:laechelt
-    Just this much: I don't like moving backward. Rematch when I'm full. #sprecher:skaterJo #stimmung:laechelt
+    Just this much: I don't like moving backward. Rematch when the lemonade's gone. #sprecher:skaterJo #stimmung:laechelt
 }
 {not abschiedGesehen:
     A lemonade for a weakness. A good trade. #sprecher:ambrose #stimmung:lacht

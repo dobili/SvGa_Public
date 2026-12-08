@@ -1065,3 +1065,23 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Creek (Anfang Akt 2) ist sie dabei, wenn sie dir das Foto zeigt. Die Aufgabe „Mit Juno zu
       Fuß nach Cedar Creek“ erledigt sich erst in Cedar Creek, nicht schon an der Bushaltestelle.
       **Antwort:** „N3102 ok“ oder wo.
+- [ ] N3103. **Knopf spricht die Figur an (Akt 1):** Schon umgesetzt, Widerspruch genügt. Stehst du
+      vor Coach Cedar und zugleich auf dem Plakat, spricht der Knopf jetzt Coach Cedar an. Das
+      gilt überall: Eine Figur vor dir geht vor einem Schild oder Plakat unter dir; Türen gehen
+      weiter vor. **Antwort:** „N3103 ok“ oder wo der Knopf das Falsche nimmt.
+- [ ] N3104. **Uhr und Licht am Abend (Akt 1 und 2):** Schon umgesetzt, Widerspruch genügt. Sagt
+      ein Gespräch „Es wird dunkel“, obwohl es schon 23 Uhr ist, bleibt die Uhr stehen und springt
+      nicht auf den nächsten Abend. Springt die Uhr in einem Gespräch, wird es gleich hell oder
+      dunkel, nicht erst nach dem Kartenwechsel. Mama kommt nach dem Foto „am nächsten
+      Nachmittag“ von der Frühschicht. **Antwort:** „N3104 ok“ oder Stelle und Uhrzeit.
+- [ ] N3105. **Nach der Niederlage (Akt 1 und 2):** Schon umgesetzt, Widerspruch genügt. Verlierst
+      du den Clubkampf in weniger als 15 Zügen, sagen Coach Cedar, Okafor und Ambrose etwas
+      anderes als nach einer langen Partie. Nach Herausforderern hat Ambrose vier Sätze mehr.
+      Kein Sommer mehr im Schnee (Libellen, Beet, Laub). **Antwort:** „N3105 ok“ oder welcher
+      Satz stört.
+- [ ] N3106. **Epilog nach dem Abspann:** Schon umgesetzt, Widerspruch genügt. Nach „Zurück in die
+      Welt“ stehst du in deinem Zimmer, nicht auf dem Dachboden. Das Brett auf dem Schreibtisch
+      zeigt den Herbst (Birch Lane, Veranda, Keller), danach ist es Nachmittag. Dann gehst du
+      hinauf, und Lily kommt die Treppe herauf. Die Aufgabe „Epilog“ wird danach erledigt. Im
+      Nachspiel: Mama erzählt nicht mehr, dass Lily dringend geklingelt hat; Hector ruft niemanden
+      an, der nicht kommt; Carla räumt nachts auf, statt auf Kinder zu warten. **Antwort:** „N3106 ok“ oder was fehlt.

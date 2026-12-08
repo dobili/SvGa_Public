@@ -132,7 +132,7 @@ Es fehlt ein Bauer. #sprecher:ambrose #stimmung:lacht
 - not parkbankBrettGefunden: -> parkbank_fund
 - not parkbankRaetselBestanden: -> parkbank_raetsel
 - else:
-    Die Bank ist leer. Mr. Abernathy hat sein Brett wieder. #sprecher:erzaehler
+    Auf der Bank liegt nichts mehr. Mr. Abernathy hat sein Brett wieder. #sprecher:erzaehler
     -> END
 }
 
@@ -264,7 +264,7 @@ Du reichst Jo die kalte Zitronenlimo. Sie trinkt die halbe Flasche in einem Zug,
     Auf dem Board auch nicht. #sprecher:skaterJo #stimmung:laechelt
 - else:
     Danke. Du hast mich ja schon geschlagen, also verrat ich nicht mehr viel. #sprecher:skaterJo #stimmung:laechelt
-    Nur so viel: Rückwärts zieh ich nicht gern. Revanche, wenn ich satt bin. #sprecher:skaterJo #stimmung:laechelt
+    Nur so viel: Rückwärts zieh ich nicht gern. Revanche, wenn die Limo leer ist. #sprecher:skaterJo #stimmung:laechelt
 }
 {not abschiedGesehen:
     Eine Limonade für eine Schwäche. Ein guter Handel. #sprecher:ambrose #stimmung:lacht

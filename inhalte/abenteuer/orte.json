@@ -222,7 +222,7 @@
           "name": "figur.lily.name",
           "sprite": "figuren/lily.png",
           "dialog": "maple-falls-dachboden.epilog_lily",
-          "wenn": "abschiedGesehen und nicht epilogGesehen"
+          "wenn": "epilogHinauf und nicht epilogGesehen"
         },
         {
           "kennung": "mapleFalls.hector",

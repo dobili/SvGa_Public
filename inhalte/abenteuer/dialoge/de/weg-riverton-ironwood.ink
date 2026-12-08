@@ -20,6 +20,7 @@ EXTERNAL gibKarte(kennung)
 EXTERNAL schreibeTagebuch(name)
 
 VAR dimeGetroffen = false
+VAR wetter = ""
 VAR wegRivertonIronwoodTafelBestanden = false
 VAR daleGetroffen = false
 VAR zahnradGefunden = false
@@ -229,7 +230,7 @@ Ein Meilenstein aus rotem Sandstein, halb im Gras: „Meile 0“. Von hier an z�
 -> END
 
 === rast_kanal ===
-Eine Bank am Schilf. Über dem Wasser stehen Libellen in der Luft, als hätten sie alle Zeit der Welt. #sprecher:erzaehler
+{wetter == "schnee":Eine Bank am Schilf. Das Schilf steht braun und still, am Ufer ist das Wasser gefroren.|Eine Bank am Schilf. Über dem Wasser stehen Libellen in der Luft, als hätten sie alle Zeit der Welt.} #sprecher:erzaehler
 -> END
 
 === fund_konservendose ===
@@ -501,7 +502,7 @@ Am Brückenfuß hängt ein kleiner Fink aus Blech. Darunter, im Spalt zwischen z
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === dale_unterwegs ===
 {ablauf == "nacht": Mr. Dale sitzt unter der Laterne an der Haltestelle und kaut einen Halm, als wartete er auf einen Bus, der nicht mehr kommt.|Mr. Dale sitzt auf einer Bank unter einer Pappel am Kanal und kaut einen Halm.} #sprecher:erzaehler
-Das Beet wächst auch, wenn ich nicht hinsehe. Sagt man. #sprecher:dale #stimmung:nachdenklich
+{wetter == "schnee":Unter dem Schnee schläft das Beet. Im Frühjahr wächst es wieder, auch wenn ich nicht hinsehe.|Das Beet wächst auch, wenn ich nicht hinsehe. Sagt man.} #sprecher:dale #stimmung:nachdenklich
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt dime zu manchen Stunden
@@ -509,6 +510,6 @@ Das Beet wächst auch, wenn ich nicht hinsehe. Sagt man. #sprecher:dale #stimmun
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === brueckenbauern_unterwegs ===
-Dime sitzt auf der Bank an der Haltestelle am Kanal, die Schiebermütze in der Hand, und redet mit einer Taube. #sprecher:erzaehler
+Dime sitzt auf der Bank an der Haltestelle am Kanal, die Schiebermütze tief in der Stirn, und redet mit einer Taube. #sprecher:erzaehler
 Die Tische unter der Brücke haben Feierabend. Ich nicht, ich rede noch. #sprecher:dime #stimmung:lacht
 -> END

@@ -1172,7 +1172,7 @@ Jetzt findet man das Wirtshaus noch um Mitternacht. Ob das ein Fortschritt ist, 
 
 === blick_riverton_aussen_handyladen ===
 {ambroseFehlt(): -> END}
-Ein ganzer Laden voller Taschenspiegel mit Stimmen. Und die Leute stehen davor wie wir früher vor dem Juwelier. #sprecher:ambrose #stimmung:ueberrascht
+Ein ganzer Laden voller Taschenspiegel mit Stimmen. So standen wir früher vor dem Juwelier. #sprecher:ambrose #stimmung:ueberrascht
 * [Jeder hat so eins. #gedanke]
     Jeder trägt die halbe Welt in der Tasche und schaut darin nach dem Wetter. Ich hatte dafür ein Fenster. #sprecher:ambrose #stimmung:lacht
 * [Damit kann man auch Schach spielen. #gedanke]
@@ -1423,7 +1423,7 @@ Ein eisernes Zugpferd. Es frisst keinen Hafer und scheut vor nichts. #sprecher:a
 
 === blick_riverton_aussen_zebrastreifen ===
 {ambroseFehlt(): -> END}
-Weiße Streifen auf der Straße, und die Wagen halten davor an. Wer hat ihnen das beigebracht? #sprecher:ambrose #stimmung:ueberrascht
+Weiße Streifen quer über die Straße, wie ein Teppich für Fußgänger. Wer hat sich das ausgedacht? #sprecher:ambrose #stimmung:ueberrascht
 * [Das ist ein Zebrastreifen. #gedanke]
     Nach dem gestreiften Tier? Ich sehe es. Ihr habt mehr Humor, als ich dachte. #sprecher:ambrose #stimmung:lacht
 * [Wer zu Fuß geht, darf zuerst. #gedanke]

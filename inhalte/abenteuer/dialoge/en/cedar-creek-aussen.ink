@@ -715,7 +715,7 @@ Then you'll never move! #sprecher:ivy #stimmung:lacht
 
 === zwillinge_b ===
 The twins are standing on the sidewalk again. Ivy now has a slip of paper with tally marks. #sprecher:erzaehler
-Miss Ashby keeps count. She's the referee – she always watches. #sprecher:ivy #stimmung:laechelt
+Miss Ashby from the library keeps the list. She's the referee; the list hangs on the counter. #sprecher:ivy #stimmung:laechelt
 Thirteen to twelve. For me. #sprecher:jonah #stimmung:laechelt
 For me! #sprecher:ivy #stimmung:bitter
 -> END

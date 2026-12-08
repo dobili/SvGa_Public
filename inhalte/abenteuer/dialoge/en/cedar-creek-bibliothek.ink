@@ -169,7 +169,10 @@ I won't start without your team. The bus from Maple Falls stops outside at the b
 
 === lesesaal_morgen ===
 ~ lesesaalMorgen = true
-The mats lie between the shelves. Juno is asleep before you've got your shoes off. #sprecher:erzaehler #musik:aus #szenenbild:lesesaalNacht
+// Spieltest 8.12.2026 abends: Im Lesesaal liegen zwei Schlafsäcke (Fassung lesesaal), keine Matten;
+// Szenenbild lesesaalNacht (S3, 8.12.2026): Juno schläft im grünen Schlafsack, der graue ist leer.
+Two sleeping bags lie in front of the chess table, a green one and a grey one. Juno is yawning before you've got your shoes off. #sprecher:erzaehler #musik:aus
+Moonlight falls through the tall windows. Juno is already asleep in the green sleeping bag, one hand on the pillow. #sprecher:erzaehler #szenenbild:lesesaalNacht
 Above you the clock in the little tower ticks. Then you hear nothing more. #sprecher:erzaehler #pause:2
 In the morning, light falls through the tall windows. Outside, a bus honks. #sprecher:erzaehler #szenenbild:aus #uhr:morgen #licht:tag #klang:bus_hupe #musik:karte
 The team! #sprecher:juno #stimmung:froh
@@ -293,11 +296,12 @@ You've been looking all day like you need to talk to someone. #sprecher:juno #st
 
 === dex_erstes_treffen ===
 ~ dexGetroffen = true
-// Spieltest 8.12.2026 abends (Bündel F, 079): kein Roboter und keine Kabel im Bild; Dex erzählt davon.
+// S3 (8.12.2026): Der Roboter steht jetzt im Bild neben Dex (Klappe offen, ein Auge fehlt).
 A boy with goggles pushed up on his forehead, a board in front of him. #sprecher:erzaehler
+Next to him stands a tin robot. The hatch on its belly is open, colourful wires spill out, one eye is missing, and the right arm is just a bundle of wires. #sprecher:erzaehler
 Dex. Hold this. #sprecher:dex #stimmung:neutral
 He presses a pair of pliers into your hand. #sprecher:erzaehler
-My robot at home. Almost done. It's always almost done. #sprecher:dex #stimmung:nachdenklich
+My robot. Almost done. It's always almost done. #sprecher:dex #stimmung:nachdenklich
 Chess is like a circuit diagram. If the rook stands here, it's like a short circuit – everything's dead. #sprecher:dex #stimmung:nachdenklich
 -> dex_reihe
 

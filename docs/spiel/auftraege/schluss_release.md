@@ -387,3 +387,14 @@ ein neuer Satz, abwechselnd Abschnitt (Fortschritt gedrittelt, unter 50 Halbzüg
 Floskel, je Gruppe ohne Wiederholung (zieheAus). Texte `besprechung.ambrose.wartet.<eroeffnung|
 mittelspiel|endspiel|floskel>.<n>` in de/en (6/6/6/8). Ohne Ambrose bleibt `rechnet`. Die Höhe
 der Blase rechnet alle Wartesätze mit. Testpunkt N3420. Tests `besprechungswarten.test.ts`.
+
+## Begleiter verdecken den Helden im Gespräch nicht (8.12.2026, Akt-2-Nachprüfung S2)
+
+Juno stand im Gespräch auf oder direkt vor dem Feld des Helden und wurde über ihm gezeichnet.
+Ursache: Fand die Wahl „nicht über oder unter jemandem“ kein Feld (enge Stellen), fiel `folgeziel`
+auf das Spurfeld zurück, und das liegt nach dem Gehen zum Gesprächspartner direkt vor dem Helden.
+Jetzt (`regeln/gefolgeplatz.ts`, `verdecktHelden`): Steht der Held, nimmt der Begleiter nie sein
+Feld oder das Feld eine Zeile darunter, solange irgendein anderes Feld beim Helden frei ist.
+Ist gar nichts frei, zeichnet `oberwelt/gefolgeschicht.ts` ihn hinter den Helden. Tests in
+`gefolgeplatz.test.ts` (enge Stelle, Wiese, unterwegs unverändert); der Test der engen Stelle
+schlägt ohne die Änderung fehl.

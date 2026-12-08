@@ -17,6 +17,8 @@
  * Nie auf einem fremden Feld (Spieltest Akt 1, 7.12.2026, Bündel 1): Held, Figuren der Karte,
  * reservierte Zielfelder geführter Wege und andere Begleiter gelten als besetzt (besetzteFelder);
  * ist das Spurfeld besetzt oder das Feld des Helden, tritt der Begleiter neben ihn (gefolgeplatz.ts).
+ * Im Gespräch (Held steht) nie auf oder direkt vor dem Feld des Helden, notfalls hinter ihm
+ * gezeichnet (Akt-2-Nachprüfung S2, 8.12.2026; gefolgeplatz.ts, verdecktHelden).
  * Für die Oberflächentests steht die Lage am Attribut `data-gefolge` der Spielfläche
  * („juno@6,5“, mehrere mit Semikolon); im Spiel ohne Wirkung.
  * Abhängigkeiten: Phaser, figurbilder.ts, gefolgebahn.ts, standlage.ts, stehtiefe.ts,
@@ -25,7 +27,7 @@
 import Phaser from "phaser";
 import type { Blick, Kachelfeld } from "../regeln/begleiter";
 import { FOLGEABSTAND, Spur } from "../regeln/gefolge";
-import { folgeziel, freiesFeldBeim } from "../regeln/gefolgeplatz";
+import { folgeziel, freiesFeldBeim, verdecktHelden } from "../regeln/gefolgeplatz";
 import { blickZu, istSchraege, type Achtrichtung } from "./achtrichtung";
 import { sektorZu, winkelVon } from "./joystick";
 import { erzeugeLaufanimationen, fussUrsprungY, laufname, standbild } from "./figurbilder";
@@ -58,6 +60,8 @@ const NAEHE_PX = 12;
 const DURCH_PX = 6;
 /** So lange (ms) steht der Held still, bevor Begleiter Felder über und unter anderen meiden. */
 const RUHE_MS = 400;
+/** So viel tiefer als der Held liegt ein Begleiter, der im Gespräch nirgends sonst Platz hat. */
+const HINTER_DEM_HELDEN = 0.001;
 
 /** Läuft der Held gerade (Geschwindigkeit seines Körpers)? */
 function heldBewegtSich(held: Phaser.GameObjects.Sprite): boolean {
@@ -244,7 +248,7 @@ function bildrichtung(g: Glied): Achtrichtung {
  * Bild eines Glieds: Laufanimation in Bewegung, sonst Standbild seines Blicks. Hat es im Gespräch
  * gesprochen (ZUM_HELDEN, zuwendungsschicht.ts), schaut es stehend den Helden an (Bündel 8).
  */
-function zeige(g: Glied, geht: boolean, z: Gefolgezugang): void {
+function zeige(g: Glied, geht: boolean, z: Gefolgezugang, ruhig = false): void {
   const schluessel = `figur:${g.name}`;
   if (!geht && g.sprite.getData(ZUM_HELDEN) === true)
     g.blick = blickAuf(g.sprite, z.held) ?? g.blick;
@@ -256,6 +260,10 @@ function zeige(g: Glied, geht: boolean, z: Gefolgezugang): void {
     g.sprite.setFrame(standbild(g.blick));
   }
   g.sprite.setDepth(tiefeIn(z, g.sprite)); // wie der Held (stehtiefe.ts): Geländer deckt richtig
+  // Steht der Held (Gespräch), deckt ihn kein Begleiter zu, auch wenn ringsum nichts frei ist.
+  const feld = fusskachel(g.sprite, z.kachel);
+  if (ruhig && verdecktHelden(feld, fusskachel(z.held, z.kachel)))
+    g.sprite.setDepth(Math.min(g.sprite.depth, z.held.depth - HINTER_DEM_HELDEN));
 }
 
 /**
@@ -320,12 +328,13 @@ export function richteGefolgeEin(
   z.szene.events.on(Phaser.Scenes.Events.UPDATE, (zeit: number, delta: number) => {
     spur.merke(fusskachel(z.held, z.kachel), laenge, z.frei); // schräg, wo frei (regeln/gefolge.ts)
     if (heldBewegtSich(z.held)) stillSeit = zeit;
-    const felder = folgefelder(z, spur, glieder, blick(), zeit - stillSeit > RUHE_MS);
+    const ruhig = zeit - stillSeit > RUHE_MS;
+    const felder = folgefelder(z, spur, glieder, blick(), ruhig);
     const vorlauf = vorlaufVon(z.szene); // geführter Weg des Helden (vorlauf.ts)
     glieder.forEach((g, i) => {
       const voraus = vorlauf ? vorlaufziel(g.sprite, z.held, vorlauf) : null;
       const ziel = voraus ? { punkt: voraus } : (felder[i] ?? spur.ziel(FOLGEABSTAND + i));
-      zeige(g, gehe(g, ziel, z, delta), z);
+      zeige(g, gehe(g, ziel, z, delta), z, ruhig);
     });
     const lage = glieder.map((g) => {
       const f = fusskachel(g.sprite, z.kachel);

@@ -42,3 +42,9 @@ AUFGABEN_AUTOR Teil 2).
   „Tournament player“, „Strong tournament player“. Dauertest in `engine/titelregel.test.ts`: kein
   „Meister“/„Master“ in Stufennamen unter 2400. Großmeisterin Ward im Spiel bleibt (Figur der
   Geschichte, kein Bot der App).
+- **Bot-Beschreibungen (erledigt):** alle 81 Bots der App gegen gemessene Stärke, Persönlichkeit
+  und Stil gelesen. Persönlichkeit und Text passen überall (Damenfans greifen mit der Dame an,
+  Königswanderer lassen den König in der Mitte, Hektiker ziehen schnell …). Zu stark klangen nur
+  Holger (994, „grundsolide“, „Fehler seiner Stufe“), Lars („die Stufe verstanden“) und Nele (1012,
+  „verzeiht noch seltener“): deutsch und englisch neu gefasst. Henry (478, Angreifer mit kräftigem
+  Stil) passt: Er will sofort matt setzen und vergisst den eigenen König.

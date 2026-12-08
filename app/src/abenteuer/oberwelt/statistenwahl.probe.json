@@ -531,7 +531,7 @@
         },
         {
           "name": "feiergast2",
-          "x": 8,
+          "x": 14,
           "y": 13,
           "tun": "stößt mit Limonade an",
           "bild": null,
@@ -621,13 +621,13 @@
         },
         {
           "name": "feiergast11",
-          "x": 9,
+          "x": 7,
           "y": 14,
           "tun": "isst Eintopf und hört zu",
           "bild": null,
           "rolle": null,
           "sitzt": true,
-          "erwartet": "statist.wanderer"
+          "erwartet": "statist.mann"
         },
         {
           "name": "feiergast12",

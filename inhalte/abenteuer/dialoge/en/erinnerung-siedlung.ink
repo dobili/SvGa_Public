@@ -43,7 +43,7 @@ VAR kerzeRichtig = 0
     -> END
 }
 ~ kerzeRichtig = 0
-The moonlight turns yellow. It's a candle, burned far down. #sprecher:erzaehler #erinnerung #musik:kerzenton #geraeusch:feder
+The moonlight turns yellow. It's a candle, burned far down. #sprecher:erzaehler #erinnerung #musik:kerzenton #geraeusch:feder #stelle:held>2,3>liegt
 The roses on the wall dance in the flicker. #sprecher:erzaehler
 My hands lie on a blanket. They are very thin. #sprecher:ambrose #stimmung:jung
 Nothing hurts. The fever has just gone, the way the tide goes out. #sprecher:ambrose #stimmung:jung

@@ -40,21 +40,25 @@ VAR spieltBotDennis = false
 VAR ausgangHerausfordererDennis = ""
 VAR siegeHerausfordererDennis = 0
 VAR partienHerausfordererDennis = 0
+VAR remisHerausfordererDennis = 0
 VAR getroffenBotMara = false
 VAR spieltBotMara = false
 VAR ausgangHerausfordererMara = ""
 VAR siegeHerausfordererMara = 0
 VAR partienHerausfordererMara = 0
+VAR remisHerausfordererMara = 0
 VAR getroffenBotErik = false
 VAR spieltBotErik = false
 VAR ausgangHerausfordererErik = ""
 VAR siegeHerausfordererErik = 0
 VAR partienHerausfordererErik = 0
+VAR remisHerausfordererErik = 0
 VAR getroffenBotOpaHeinz = false
 VAR spieltBotOpaHeinz = false
 VAR ausgangHerausfordererOpaHeinz = ""
 VAR siegeHerausfordererOpaHeinz = 0
 VAR partienHerausfordererOpaHeinz = 0
+VAR remisHerausfordererOpaHeinz = 0
 // Nach dem Abspann, Abenteuer 4 „Die übrigen Säcke“: saeckeBriefe setzt ironwood-museum.ink,
 // briefHeinzZugestellt diese Datei (bot_opa_heinz_brief).
 VAR saeckeBriefe = false
@@ -64,21 +68,25 @@ VAR spieltBotLeyla = false
 VAR ausgangHerausfordererLeyla = ""
 VAR siegeHerausfordererLeyla = 0
 VAR partienHerausfordererLeyla = 0
+VAR remisHerausfordererLeyla = 0
 VAR getroffenBotSimon = false
 VAR spieltBotSimon = false
 VAR ausgangHerausfordererSimon = ""
 VAR siegeHerausfordererSimon = 0
 VAR partienHerausfordererSimon = 0
+VAR remisHerausfordererSimon = 0
 VAR getroffenBotLuca = false
 VAR spieltBotLuca = false
 VAR ausgangHerausfordererLuca = ""
 VAR siegeHerausfordererLuca = 0
 VAR partienHerausfordererLuca = 0
+VAR remisHerausfordererLuca = 0
 VAR getroffenBotHolger = false
 VAR spieltBotHolger = false
 VAR ausgangHerausfordererHolger = ""
 VAR siegeHerausfordererHolger = 0
 VAR partienHerausfordererHolger = 0
+VAR remisHerausfordererHolger = 0
 
 // ---------------------------------------------------------------- gemeinsam
 
@@ -174,7 +182,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         The plan held. I'll tell Philipp and Svenja right away. #sprecher:botDennis #stimmung:lacht
     }
 - ausgangHerausfordererDennis == "remis":
-    A draw. Two plans shaking hands. #sprecher:botDennis #stimmung:laechelt
+    {remisHerausfordererDennis >= 2:Another draw. Two plans shaking hands.|A draw. Two plans shaking hands.} #sprecher:botDennis #stimmung:laechelt
 - else:
     Fine. Then I'll keep planning. #sprecher:botDennis #stimmung:neutral
     -> END
@@ -272,7 +280,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Secured and won. That's how I like it. #sprecher:botMara #stimmung:laechelt
     }
 - ausgangHerausfordererMara == "remis":
-    A draw. Water level unchanged. #sprecher:botMara #stimmung:laechelt
+    {remisHerausfordererMara >= 2:Another draw. Water level unchanged.|A draw. Water level unchanged.} #sprecher:botMara #stimmung:laechelt
 - else:
     Fine. I'll keep measuring. #sprecher:botMara #stimmung:neutral
     -> END
@@ -370,7 +378,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Faster! Ha! #sprecher:botErik #stimmung:lacht
     }
 - ausgangHerausfordererErik == "remis":
-    A draw? That's too slow for me. #sprecher:botErik #stimmung:laechelt
+    {remisHerausfordererErik >= 2:A draw again! A draw? That's too slow for me.|A draw? That's too slow for me.} #sprecher:botErik #stimmung:laechelt
 - else:
     Too bad. I'll ride another lap. #sprecher:botErik #stimmung:neutral
     -> END
@@ -483,7 +491,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         In the end there's always not much left. And that little bit belongs to me. #sprecher:botOpaHeinz #stimmung:lacht
     }
 - ausgangHerausfordererOpaHeinz == "remis":
-    A draw. Two kings, no more water. #sprecher:botOpaHeinz #stimmung:laechelt
+    {remisHerausfordererOpaHeinz >= 2:Another draw. Two kings, no more water.|A draw. Two kings, no more water.} #sprecher:botOpaHeinz #stimmung:laechelt
 - else:
     Later, then. The water waits too. #sprecher:botOpaHeinz #stimmung:neutral
     -> END
@@ -581,7 +589,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Bam! Did you see the fork? I did. #sprecher:botLeyla #stimmung:lacht
     }
 - ausgangHerausfordererLeyla == "remis":
-    A draw. Nobody fell into the trap. #sprecher:botLeyla #stimmung:laechelt
+    {remisHerausfordererLeyla >= 2:Another draw. Nobody fell into the trap.|A draw. Nobody fell into the trap.} #sprecher:botLeyla #stimmung:laechelt
 - else:
     Too bad. I'll keep stocking the shelves, then. #sprecher:botLeyla #stimmung:neutral
     -> END
@@ -679,7 +687,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         You see? Sometimes beautiful is also correct. #sprecher:botSimon #stimmung:lacht
     }
 - ausgangHerausfordererSimon == "remis":
-    A draw. A poem without a last line. #sprecher:botSimon #stimmung:laechelt
+    {remisHerausfordererSimon >= 2:Another draw. A poem without a last line.|A draw. A poem without a last line.} #sprecher:botSimon #stimmung:laechelt
 - else:
     Then I'll think one up and wait. #sprecher:botSimon #stimmung:neutral
     -> END
@@ -777,7 +785,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         I'd learned all of that. Really. #sprecher:botLuca #stimmung:laechelt
     }
 - ausgangHerausfordererLuca == "remis":
-    A draw. I hadn't prepared for that, but okay. #sprecher:botLuca #stimmung:laechelt
+    {remisHerausfordererLuca >= 2:Another draw. I hadn't prepared for that, but okay.|A draw. I hadn't prepared for that, but okay.} #sprecher:botLuca #stimmung:laechelt
 - else:
     Fine. Then I'll keep reading. #sprecher:botLuca #stimmung:neutral
     -> END
@@ -875,7 +883,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         That's what hard work gets you. It pays off. #sprecher:botHolger #stimmung:laechelt
     }
 - ausgangHerausfordererHolger == "remis":
-    A draw. Lars and I always draw too. #sprecher:botHolger #stimmung:laechelt
+    {remisHerausfordererHolger >= 2:Another draw. Lars and I always draw too.|A draw. Lars and I always draw too.} #sprecher:botHolger #stimmung:laechelt
 - else:
     That's fine too. There's plenty of work. #sprecher:botHolger #stimmung:neutral
     -> END

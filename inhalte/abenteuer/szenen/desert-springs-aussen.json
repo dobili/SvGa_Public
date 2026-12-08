@@ -814,6 +814,11 @@
     }
   ],
   "figuren": [
+    {
+      "name": "mamaZug",
+      "feld": [33, 8],
+      "blick": "unten"
+    },
     { "name": "botMelek", "feld": [40, 21] },
     { "name": "botFrauSommer", "feld": [41, 31] },
     {

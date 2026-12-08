@@ -39,41 +39,49 @@ VAR spieltBotHerrKrause = false
 VAR ausgangHerausfordererHerrKrause = ""
 VAR siegeHerausfordererHerrKrause = 0
 VAR partienHerausfordererHerrKrause = 0
+VAR remisHerausfordererHerrKrause = 0
 VAR getroffenBotLina = false
 VAR spieltBotLina = false
 VAR ausgangHerausfordererLina = ""
 VAR siegeHerausfordererLina = 0
 VAR partienHerausfordererLina = 0
+VAR remisHerausfordererLina = 0
 VAR getroffenBotPia = false
 VAR spieltBotPia = false
 VAR ausgangHerausfordererPia = ""
 VAR siegeHerausfordererPia = 0
 VAR partienHerausfordererPia = 0
+VAR remisHerausfordererPia = 0
 VAR getroffenBotYusuf = false
 VAR spieltBotYusuf = false
 VAR ausgangHerausfordererYusuf = ""
 VAR siegeHerausfordererYusuf = 0
 VAR partienHerausfordererYusuf = 0
+VAR remisHerausfordererYusuf = 0
 VAR getroffenBotSvenja = false
 VAR spieltBotSvenja = false
 VAR ausgangHerausfordererSvenja = ""
 VAR siegeHerausfordererSvenja = 0
 VAR partienHerausfordererSvenja = 0
+VAR remisHerausfordererSvenja = 0
 VAR getroffenBotPhilipp = false
 VAR spieltBotPhilipp = false
 VAR ausgangHerausfordererPhilipp = ""
 VAR siegeHerausfordererPhilipp = 0
 VAR partienHerausfordererPhilipp = 0
+VAR remisHerausfordererPhilipp = 0
 VAR getroffenBotFrauAlbrecht = false
 VAR spieltBotFrauAlbrecht = false
 VAR ausgangHerausfordererFrauAlbrecht = ""
 VAR siegeHerausfordererFrauAlbrecht = 0
 VAR partienHerausfordererFrauAlbrecht = 0
+VAR remisHerausfordererFrauAlbrecht = 0
 VAR getroffenBotElla = false
 VAR spieltBotElla = false
 VAR ausgangHerausfordererElla = ""
 VAR siegeHerausfordererElla = 0
 VAR partienHerausfordererElla = 0
+VAR remisHerausfordererElla = 0
 
 // ---------------------------------------------------------------- gemeinsam
 
@@ -169,7 +177,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Zaun gehalten. Und am Ende doch gewonnen. #sprecher:botHerrKrause #stimmung:lacht
     }
 - ausgangHerausfordererHerrKrause == "remis":
-    Remis. Zaun gegen Zaun. #sprecher:botHerrKrause #stimmung:laechelt
+    {remisHerausfordererHerrKrause >= 2:Schon wieder remis. Zaun gegen Zaun.|Remis. Zaun gegen Zaun.} #sprecher:botHerrKrause #stimmung:laechelt
 - else:
     Gut. Ich hab zu tun. #sprecher:botHerrKrause #stimmung:neutral
     -> END
@@ -267,7 +275,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Durchmarsch! Die Bauern sind angekommen! #sprecher:botLina #stimmung:lacht
     }
 - ausgangHerausfordererLina == "remis":
-    Remis. Die Bauern machen Rast. #sprecher:botLina #stimmung:laechelt
+    {remisHerausfordererLina >= 2:Schon wieder remis. Die Bauern machen Rast.|Remis. Die Bauern machen Rast.} #sprecher:botLina #stimmung:laechelt
 - else:
     Dann marschiere ich allein weiter. #sprecher:botLina #stimmung:neutral
     -> END
@@ -365,7 +373,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Bumm! Ich hab doch gesagt, sie ist die Beste. #sprecher:botPia #stimmung:lacht
     }
 - ausgangHerausfordererPia == "remis":
-    Remis. Meine Dame braucht eine Pause. #sprecher:botPia #stimmung:laechelt
+    {remisHerausfordererPia >= 2:Schon wieder remis. Meine Dame braucht eine Pause.|Remis. Meine Dame braucht eine Pause.} #sprecher:botPia #stimmung:laechelt
 - else:
     Okay. Meine Dame wartet. #sprecher:botPia #stimmung:neutral
     -> END
@@ -463,7 +471,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Zack! Siehst du, manchmal knallt es doch. #sprecher:botYusuf #stimmung:lacht
     }
 - ausgangHerausfordererYusuf == "remis":
-    Remis? Ohne Knall? Schade. #sprecher:botYusuf #stimmung:laechelt
+    {remisHerausfordererYusuf >= 2:Noch mal unentschieden! Remis? Ohne Knall? Schade.|Remis? Ohne Knall? Schade.} #sprecher:botYusuf #stimmung:laechelt
 - else:
     Dann werf ich weiter Kiesel. #sprecher:botYusuf #stimmung:neutral
     -> END
@@ -561,7 +569,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Es hat geklappt! Das große Opfer! Ich glaub's nicht. #sprecher:botSvenja #stimmung:lacht
     }
 - ausgangHerausfordererSvenja == "remis":
-    Remis. Ein halber Traum. #sprecher:botSvenja #stimmung:laechelt
+    {remisHerausfordererSvenja >= 2:Schon wieder remis. Ein halber Traum.|Remis. Ein halber Traum.} #sprecher:botSvenja #stimmung:laechelt
 - else:
     Dann träume ich weiter. #sprecher:botSvenja #stimmung:neutral
     -> END
@@ -659,7 +667,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Bilanz: ein Bauer mehr, eine Partie gewonnen. Ordentlich. #sprecher:botPhilipp #stimmung:lacht
     }
 - ausgangHerausfordererPhilipp == "remis":
-    Remis. Ausgeglichene Bilanz. #sprecher:botPhilipp #stimmung:laechelt
+    {remisHerausfordererPhilipp >= 2:Schon wieder remis. Ausgeglichene Bilanz.|Remis. Ausgeglichene Bilanz.} #sprecher:botPhilipp #stimmung:laechelt
 - else:
     Gut. Ich zähle weiter. #sprecher:botPhilipp #stimmung:neutral
     -> END
@@ -757,7 +765,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Hast du meinen Läuferzug gesehen? Herrlich, nicht? #sprecher:botFrauAlbrecht #stimmung:lacht
     }
 - ausgangHerausfordererFrauAlbrecht == "remis":
-    Remis. Ein hübsches Gleichgewicht. #sprecher:botFrauAlbrecht #stimmung:laechelt
+    {remisHerausfordererFrauAlbrecht >= 2:Schon wieder remis. Ein hübsches Gleichgewicht.|Remis. Ein hübsches Gleichgewicht.} #sprecher:botFrauAlbrecht #stimmung:laechelt
 - else:
     Dann betrachte ich weiter den Pavillon. #sprecher:botFrauAlbrecht #stimmung:neutral
     -> END
@@ -855,7 +863,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Aufgeschrieben: verloren. Nächstes Mal vielleicht. #sprecher:botElla #stimmung:lacht
     }
 - ausgangHerausfordererElla == "remis":
-    Aufgeschrieben: remis. Genau gleich gut. #sprecher:botElla #stimmung:laechelt
+    {remisHerausfordererElla >= 2:Noch mal unentschieden! Aufgeschrieben: remis. Genau gleich gut.|Aufgeschrieben: remis. Genau gleich gut.} #sprecher:botElla #stimmung:laechelt
 - else:
     Dann schreibe ich nichts auf. #sprecher:botElla #stimmung:neutral
     -> END

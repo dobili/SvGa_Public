@@ -211,7 +211,7 @@ And I've tested it as well as I can. #sprecher:ambrose #stimmung:lachtOhneSpott
 // Kapitel 46, Schluss: Mama holt {held} ab; Mamas Thema, Schluss auf dem Endspielmotiv.
 ~ endeAkt3Gesehen = true
 // Spieltest Akt 3 (Bündel A): Mama kommt nach der Nacht am Becken mit dem Morgenzug.
-The next morning Mom steps off the train from Port Delacroix. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen
+The next morning Mom steps off the train from Port Delacroix. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #gehe:mamaZug>held
 It's gotten thicker. #sprecher:erzaehler
 Port Delacroix says hello. They're roofing the music house, and Miss Odile says you're hanging the sign. #sprecher:mutter #stimmung:froh
 And after that: Summit City. Grandmaster Ward. #sprecher:mutter #stimmung:laechelt

@@ -44,41 +44,49 @@ VAR spieltBotHerrHartmann = false
 VAR ausgangHerausfordererHerrHartmann = ""
 VAR siegeHerausfordererHerrHartmann = 0
 VAR partienHerausfordererHerrHartmann = 0
+VAR remisHerausfordererHerrHartmann = 0
 VAR getroffenBotDavid = false
 VAR spieltBotDavid = false
 VAR ausgangHerausfordererDavid = ""
 VAR siegeHerausfordererDavid = 0
 VAR partienHerausfordererDavid = 0
+VAR remisHerausfordererDavid = 0
 VAR getroffenBotIgor = false
 VAR spieltBotIgor = false
 VAR ausgangHerausfordererIgor = ""
 VAR siegeHerausfordererIgor = 0
 VAR partienHerausfordererIgor = 0
+VAR remisHerausfordererIgor = 0
 VAR getroffenBotHerrVogel = false
 VAR spieltBotHerrVogel = false
 VAR ausgangHerausfordererHerrVogel = ""
 VAR siegeHerausfordererHerrVogel = 0
 VAR partienHerausfordererHerrVogel = 0
+VAR remisHerausfordererHerrVogel = 0
 VAR getroffenBotMiriam = false
 VAR spieltBotMiriam = false
 VAR ausgangHerausfordererMiriam = ""
 VAR siegeHerausfordererMiriam = 0
 VAR partienHerausfordererMiriam = 0
+VAR remisHerausfordererMiriam = 0
 VAR getroffenBotSamira = false
 VAR spieltBotSamira = false
 VAR ausgangHerausfordererSamira = ""
 VAR siegeHerausfordererSamira = 0
 VAR partienHerausfordererSamira = 0
+VAR remisHerausfordererSamira = 0
 VAR getroffenBotFrauWagner = false
 VAR spieltBotFrauWagner = false
 VAR ausgangHerausfordererFrauWagner = ""
 VAR siegeHerausfordererFrauWagner = 0
 VAR partienHerausfordererFrauWagner = 0
+VAR remisHerausfordererFrauWagner = 0
 VAR getroffenBotGuenter = false
 VAR spieltBotGuenter = false
 VAR ausgangHerausfordererGuenter = ""
 VAR siegeHerausfordererGuenter = 0
 VAR partienHerausfordererGuenter = 0
+VAR remisHerausfordererGuenter = 0
 
 // ---------------------------------------------------------------- gemeinsam
 
@@ -174,7 +182,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Ganz nach Theorie. Fast bis zum Ende. #sprecher:botHerrHartmann #stimmung:lacht
     }
 - ausgangHerausfordererHerrHartmann == "remis":
-    Remis. Theoretisch einwandfrei. #sprecher:botHerrHartmann #stimmung:laechelt
+    {remisHerausfordererHerrHartmann >= 2:Schon wieder remis. Theoretisch einwandfrei.|Remis. Theoretisch einwandfrei.} #sprecher:botHerrHartmann #stimmung:laechelt
 - else:
     Dann lese ich weiter. #sprecher:botHerrHartmann #stimmung:neutral
     -> END
@@ -272,7 +280,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Hörst du das? Das war der Schlussakkord. #sprecher:botDavid #stimmung:lacht
     }
 - ausgangHerausfordererDavid == "remis":
-    Remis. Wie ein Lied, das offen endet. #sprecher:botDavid #stimmung:laechelt
+    {remisHerausfordererDavid >= 2:Schon wieder remis. Wie ein Lied, das offen endet.|Remis. Wie ein Lied, das offen endet.} #sprecher:botDavid #stimmung:laechelt
 - else:
     Dann lege ich noch eine auf. #sprecher:botDavid #stimmung:neutral
     -> END
@@ -370,7 +378,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Alles gezählt. Alles meins. #sprecher:botIgor #stimmung:lacht
     }
 - ausgangHerausfordererIgor == "remis":
-    Remis. Die Rechnung geht auf. #sprecher:botIgor #stimmung:laechelt
+    {remisHerausfordererIgor >= 2:Schon wieder remis. Die Rechnung geht auf.|Remis. Die Rechnung geht auf.} #sprecher:botIgor #stimmung:laechelt
 - else:
     Gut. Ich zähle weiter. #sprecher:botIgor #stimmung:neutral
     -> END
@@ -468,7 +476,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Endspiel. Da fühle ich mich wohl. #sprecher:botHerrVogel #stimmung:lacht
     }
 - ausgangHerausfordererHerrVogel == "remis":
-    Remis. Zwei Könige und ein bisschen Wind. #sprecher:botHerrVogel #stimmung:laechelt
+    {remisHerausfordererHerrVogel >= 2:Schon wieder remis. Zwei Könige und ein bisschen Wind.|Remis. Zwei Könige und ein bisschen Wind.} #sprecher:botHerrVogel #stimmung:laechelt
 - else:
     Dann zähle ich weiter. #sprecher:botHerrVogel #stimmung:neutral
     -> END
@@ -566,7 +574,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Angebissen. #sprecher:botMiriam #stimmung:lacht
     }
 - ausgangHerausfordererMiriam == "remis":
-    Remis. Keiner hat angebissen. #sprecher:botMiriam #stimmung:laechelt
+    {remisHerausfordererMiriam >= 2:Schon wieder remis. Keiner hat angebissen.|Remis. Keiner hat angebissen.} #sprecher:botMiriam #stimmung:laechelt
 - else:
     Gut. Ich habe Zeit. #sprecher:botMiriam #stimmung:neutral
     -> END
@@ -664,7 +672,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Siehst du? Das Bild ist fertig. #sprecher:botSamira #stimmung:lacht
     }
 - ausgangHerausfordererSamira == "remis":
-    Remis. Zwei Farben, die sich nicht mischen. #sprecher:botSamira #stimmung:laechelt
+    {remisHerausfordererSamira >= 2:Schon wieder remis. Zwei Farben, die sich nicht mischen.|Remis. Zwei Farben, die sich nicht mischen.} #sprecher:botSamira #stimmung:laechelt
 - else:
     Dann male ich weiter. #sprecher:botSamira #stimmung:neutral
     -> END
@@ -762,7 +770,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Endstation Endspiel. #sprecher:botFrauWagner #stimmung:lacht
     }
 - ausgangHerausfordererFrauWagner == "remis":
-    Remis. Halber Tank. #sprecher:botFrauWagner #stimmung:laechelt
+    {remisHerausfordererFrauWagner >= 2:Schon wieder remis. Halber Tank.|Remis. Halber Tank.} #sprecher:botFrauWagner #stimmung:laechelt
 - else:
     Gute Fahrt. #sprecher:botFrauWagner #stimmung:neutral
     -> END
@@ -860,7 +868,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Schneller als du! Ha! #sprecher:botGuenter #stimmung:lacht
     }
 - ausgangHerausfordererGuenter == "remis":
-    Remis? Dafür bin ich doch nicht gelaufen. #sprecher:botGuenter #stimmung:laechelt
+    {remisHerausfordererGuenter >= 2:Noch mal unentschieden! Remis? Dafür bin ich doch nicht gelaufen.|Remis? Dafür bin ich doch nicht gelaufen.} #sprecher:botGuenter #stimmung:laechelt
 - else:
     Dann laufe ich weiter! #sprecher:botGuenter #stimmung:neutral
     -> END

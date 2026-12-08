@@ -136,7 +136,7 @@ Before the clouds come in? #sprecher:sol #stimmung:laechelt
 {not solKarteGegeben:
     ~ solKarteGegeben = true
     You won, and not one second of panic. That's how you climb a mountain. #sprecher:sol #stimmung:froh
-    Take this. For the game where the clock is chasing you. #sprecher:sol #stimmung:laechelt
+    Take this card. Cool Head – for the game where the clock is chasing you. #sprecher:sol #stimmung:laechelt
     ~ gibKarte("kuehlerKopf")
     // Spruchkarten (Wunsch des Autors, 3.12.2026): Sammelbilder derselben Serie, auf denen der Spruch
     // steht; {held} sagt ihn selbst, Ambrose braucht es dafür nicht. Einmal je Spielstand (spruchkarteErklaert).

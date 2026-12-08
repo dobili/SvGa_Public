@@ -9862,5 +9862,5 @@ Grundlage: alle Spieltestfunde P6 Akt 3 und 4, am heutigen Stand nachgesehen; La
 - **Zugerraten im Halbfinale** setzt zusätzlich `zugerratenVorne` (Held hat mindestens 3
   Bauerneinheiten mehr); der Text erzählt dann keine Not, Ambrose beim Abschied ebenso.
 - **Prüfung `sichtbarkeit`:** Dialoge an Übergängen mit `nachher` werden auf der Zielkarte geprüft.
-- **Meldungen:** Dieselbe Meldung direkt hintereinander erscheint nur einmal.
+- **Meldungen:** doppelte Meldungen erledigt der Release-Helfer (schluss/release).
 - **Steckbrief:** Eröffnungsnamen mit deutscher Familie (wie theorienamen.ts, Entscheidung R12).

@@ -136,7 +136,7 @@ Bevor die Wolken kommen? #sprecher:sol #stimmung:laechelt
 {not solKarteGegeben:
     ~ solKarteGegeben = true
     Gewonnen, und keine Sekunde Panik. So steigt man auf einen Berg. #sprecher:sol #stimmung:froh
-    Nimm die. Für die Partie, in der die Uhr dich jagt. #sprecher:sol #stimmung:laechelt
+    Nimm die Karte. Kühler Kopf – für die Partie, in der die Uhr dich jagt. #sprecher:sol #stimmung:laechelt
     ~ gibKarte("kuehlerKopf")
     // Spruchkarten (Wunsch des Autors, 3.12.2026): Sammelbilder derselben Serie, auf denen der Spruch
     // steht; {held} sagt ihn selbst, Ambrose braucht es dafür nicht. Einmal je Spielstand (spruchkarteErklaert).

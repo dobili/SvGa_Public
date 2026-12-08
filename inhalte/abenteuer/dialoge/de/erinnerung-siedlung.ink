@@ -43,7 +43,7 @@ VAR kerzeRichtig = 0
     -> END
 }
 ~ kerzeRichtig = 0
-Das Mondlicht wird gelb. Es ist eine Kerze, weit heruntergebrannt. #sprecher:erzaehler #erinnerung #musik:kerzenton #geraeusch:feder
+Das Mondlicht wird gelb. Es ist eine Kerze, weit heruntergebrannt. #sprecher:erzaehler #erinnerung #musik:kerzenton #geraeusch:feder #stelle:held>2,3>liegt
 Die Rosen an der Wand tanzen im Flackern. #sprecher:erzaehler
 Meine Hände liegen auf einer Decke. Sie sind sehr dünn. #sprecher:ambrose #stimmung:jung
 Es tut nichts weh. Das Fieber ist gerade fort, wie die Flut fortgeht. #sprecher:ambrose #stimmung:jung

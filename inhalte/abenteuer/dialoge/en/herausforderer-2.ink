@@ -39,42 +39,50 @@ VAR spieltBotHenry = false
 VAR ausgangHerausfordererHenry = ""
 VAR siegeHerausfordererHenry = 0
 VAR partienHerausfordererHenry = 0
+VAR remisHerausfordererHenry = 0
 VAR endeHerausfordererHenry = ""
 VAR getroffenBotMoritz = false
 VAR spieltBotMoritz = false
 VAR ausgangHerausfordererMoritz = ""
 VAR siegeHerausfordererMoritz = 0
 VAR partienHerausfordererMoritz = 0
+VAR remisHerausfordererMoritz = 0
 VAR getroffenBotDerya = false
 VAR spieltBotDerya = false
 VAR ausgangHerausfordererDerya = ""
 VAR siegeHerausfordererDerya = 0
 VAR partienHerausfordererDerya = 0
+VAR remisHerausfordererDerya = 0
 VAR getroffenBotJakob = false
 VAR spieltBotJakob = false
 VAR ausgangHerausfordererJakob = ""
 VAR siegeHerausfordererJakob = 0
 VAR partienHerausfordererJakob = 0
+VAR remisHerausfordererJakob = 0
 VAR getroffenBotRolf = false
 VAR spieltBotRolf = false
 VAR ausgangHerausfordererRolf = ""
 VAR siegeHerausfordererRolf = 0
 VAR partienHerausfordererRolf = 0
+VAR remisHerausfordererRolf = 0
 VAR getroffenBotHerrWolff = false
 VAR spieltBotHerrWolff = false
 VAR ausgangHerausfordererHerrWolff = ""
 VAR siegeHerausfordererHerrWolff = 0
 VAR partienHerausfordererHerrWolff = 0
+VAR remisHerausfordererHerrWolff = 0
 VAR getroffenBotFelix = false
 VAR spieltBotFelix = false
 VAR ausgangHerausfordererFelix = ""
 VAR siegeHerausfordererFelix = 0
 VAR partienHerausfordererFelix = 0
+VAR remisHerausfordererFelix = 0
 VAR getroffenBotRonja = false
 VAR spieltBotRonja = false
 VAR ausgangHerausfordererRonja = ""
 VAR siegeHerausfordererRonja = 0
 VAR partienHerausfordererRonja = 0
+VAR remisHerausfordererRonja = 0
 
 // ---------------------------------------------------------------- gemeinsam
 
@@ -170,7 +178,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
         {endeHerausfordererHenry == "matt":Mate! Told you so. Right away!|Won! Told you so. Right away!} #sprecher:botHenry #stimmung:lacht
     }
 - ausgangHerausfordererHenry == "remis":
-    A draw? Man. I went too fast. #sprecher:botHenry #stimmung:laechelt
+    {remisHerausfordererHenry >= 2:A draw again! A draw? Man. I went too fast.|A draw? Man. I went too fast.} #sprecher:botHenry #stimmung:laechelt
 - else:
     Then I'll just shoot some hoops. #sprecher:botHenry #stimmung:neutral
     -> END
@@ -268,7 +276,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
         Won! See? Center! #sprecher:botMoritz #stimmung:lacht
     }
 - ausgangHerausfordererMoritz == "remis":
-    A draw. Right in the middle between winning and losing. #sprecher:botMoritz #stimmung:laechelt
+    {remisHerausfordererMoritz >= 2:Another draw. Right in the middle between winning and losing.|A draw. Right in the middle between winning and losing.} #sprecher:botMoritz #stimmung:laechelt
 - else:
     I'll keep reading in the meantime. #sprecher:botMoritz #stimmung:neutral
     -> END
@@ -366,7 +374,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
         Zap! Won. Whether it was a fork, I don't even remember. #sprecher:botDerya #stimmung:lacht
     }
 - ausgangHerausfordererDerya == "remis":
-    A draw. Then one more, until the train comes. #sprecher:botDerya #stimmung:laechelt
+    {remisHerausfordererDerya >= 2:Another draw. Then one more, until the train comes.|A draw. Then one more, until the train comes.} #sprecher:botDerya #stimmung:laechelt
 - else:
     Okay. Back to my music. #sprecher:botDerya #stimmung:neutral
     -> END
@@ -464,7 +472,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
         King and pawn against king. My favorite ending! #sprecher:botJakob #stimmung:lacht
     }
 - ausgangHerausfordererJakob == "remis":
-    A draw. Two kings alone, that's a nice ending too. #sprecher:botJakob #stimmung:laechelt
+    {remisHerausfordererJakob >= 2:Another draw. Two kings alone, that's a nice ending too.|A draw. Two kings alone, that's a nice ending too.} #sprecher:botJakob #stimmung:laechelt
 - else:
     Okay. I'll keep counting apples. #sprecher:botJakob #stimmung:neutral
     -> END
@@ -562,7 +570,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
         Did you see that sacrifice? I think it was even sound! #sprecher:botRolf #stimmung:lacht
     }
 - ausgangHerausfordererRolf == "remis":
-    A draw. Not a beautiful finish, but an honest one. #sprecher:botRolf #stimmung:laechelt
+    {remisHerausfordererRolf >= 2:Another draw. Not a beautiful finish, but an honest one.|A draw. Not a beautiful finish, but an honest one.} #sprecher:botRolf #stimmung:laechelt
 - else:
     Then I'll keep searching. #sprecher:botRolf #stimmung:neutral
     -> END
@@ -660,7 +668,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
         I won. Without tricks. So that works too. #sprecher:botHerrWolff #stimmung:lacht
     }
 - ausgangHerausfordererHerrWolff == "remis":
-    A draw. The board didn't want a winner today. #sprecher:botHerrWolff #stimmung:laechelt
+    {remisHerausfordererHerrWolff >= 2:Another draw. The board didn't want a winner today.|A draw. The board didn't want a winner today.} #sprecher:botHerrWolff #stimmung:laechelt
 - else:
     All right. The hedge is waiting anyway. #sprecher:botHerrWolff #stimmung:neutral
     -> END
@@ -758,7 +766,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
         Won! And all according to plan. Well, up to move ten. #sprecher:botFelix #stimmung:lacht
     }
 - ausgangHerausfordererFelix == "remis":
-    A draw. That's one way to survive the opening too. #sprecher:botFelix #stimmung:laechelt
+    {remisHerausfordererFelix >= 2:Another draw. That's one way to survive the opening too.|A draw. That's one way to survive the opening too.} #sprecher:botFelix #stimmung:laechelt
 - else:
     Okay, then I'll keep studying. #sprecher:botFelix #stimmung:neutral
     -> END
@@ -856,7 +864,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
         Got a bite! I knew you'd try something. #sprecher:botRonja #stimmung:lacht
     }
 - ausgangHerausfordererRonja == "remis":
-    A draw. No fish today. That's fine too. #sprecher:botRonja #stimmung:laechelt
+    {remisHerausfordererRonja >= 2:Another draw. No fish today. That's fine too.|A draw. No fish today. That's fine too.} #sprecher:botRonja #stimmung:laechelt
 - else:
     Okay. Back to fishing. #sprecher:botRonja #stimmung:neutral
     -> END

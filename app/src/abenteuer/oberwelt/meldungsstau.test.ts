@@ -29,13 +29,6 @@ describe("mitMeldung", () => {
     const danach = mitMeldung(nachDialog(imDialog), TESTTEAM, false);
     expect(danach).toEqual({ gezeigt: FUND, wartend: [ERLEDIGT, TESTTEAM] });
   });
-
-  it("zeigt dieselbe Meldung direkt hintereinander nur einmal (Spieltest Akt 4)", () => {
-    const imDialog = mitMeldung(mitMeldung(LEERER_STAU, TESTTEAM, true), TESTTEAM, true);
-    expect(imDialog).toEqual({ gezeigt: null, wartend: [TESTTEAM] });
-    const gezeigt = mitMeldung(mitMeldung(LEERER_STAU, FUND, false), FUND, false);
-    expect(gezeigt).toEqual({ gezeigt: FUND, wartend: [] });
-  });
 });
 
 describe("nachDialog und ohneGezeigte", () => {

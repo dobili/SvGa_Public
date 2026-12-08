@@ -293,7 +293,7 @@ I'm still learning. Imagine that. #sprecher:ambrose #stimmung:lacht
 
 === ward_alltag ===
 // Tee gibt es nur in der Hütte; auf der Parkbank (abends, Tagesablauf) eine Zeile zum Platz.
-{~An endgame is a truth. You can't talk it away.|{hierKarte == "summitCity.huette":Tea? The pot has a crack and has held for forty years anyway.|In the evenings I sit here and watch the cable car. It always goes all the way to the top.}|I once played seven hours for half a point. It was worth it.} #sprecher:ward #stimmung:laechelt
+{~An endgame is a truth. You can't talk it away.|{hierKarte == "summitCity.huette":The tea is still steeping. The pot has a crack and has held for forty years anyway.|In the evenings I sit here and watch the cable car. It always goes all the way to the top.}|I once played seven hours for half a point. It was worth it.} #sprecher:ward #stimmung:laechelt
 + {wardBleibGesehen and not erinnerungHastingsBestanden} [“The notebook in the brown paper.”]
     -> ward_heft
 + {nadelSummitCity > 0 and nadelSummitCity < 3} [“A rematch for a better pin?”]

@@ -43,10 +43,6 @@ function rueckeNach(stau: Meldungsstau): Meldungsstau {
  * `nachDialog` zeigt sie nach „Später.“.
  */
 export function mitMeldung(stau: Meldungsstau, neu: Meldung, dialogOffen: boolean): Meldungsstau {
-  // Dieselbe Meldung gleich zweimal hintereinander zeigt sie nur einmal (Spieltest Akt 4: „Neu im
-  // Tagebuch …“ und „Simultan beendet …“ kamen doppelt).
-  const letzte = stau.wartend[stau.wartend.length - 1] ?? stau.gezeigt;
-  if (letzte?.text === neu.text) return stau;
   if (dialogOffen || stau.wartend.length > 0) return { ...stau, wartend: [...stau.wartend, neu] };
   return { gezeigt: neu, wartend: [] };
 }

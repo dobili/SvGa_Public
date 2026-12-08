@@ -6,6 +6,14 @@ Stelle passt, obwohl das Werkzeug sie meldet. Neue Kandidaten erst ansehen, dann
 """
 
 GEPRUEFT: dict[str, str] = {
+    "ort:desertSprings.mamaZug:desert-springs-aussen.bahnhof": (
+        "mamaZug wartet unsichtbar am Bahnhof (auftritt.wartet) und kommt nur in bahnhof_ende mit dem "
+        "Morgenzug herein; danach geht sie als Begleiterin mit (Spieltest Akt 3)."
+    ),
+    "abschied:desertSprings.mamaZug:desert-springs-aussen.highway": (
+        "mamaZug steht nur bis endeAkt3Gesehen auf der Karte; beim Aufbruch zum Highway ist Mama "
+        "Begleiterin, nicht diese Kartenfigur."
+    ),
     "abschied:capitalArena.junoAbschied:capital-arena-aussen.abschied_ende": (
         "Juno kommt gerade im Abschied aus der Hallentür und setzt sich neben {held} (auftritt.wartet "
         "nicht abschiedGesehen); danach reist die Szene auf den Dachboden"

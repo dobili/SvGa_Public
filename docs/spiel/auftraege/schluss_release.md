@@ -316,3 +316,54 @@ Schluss: eine zweite Bau-Einstellung für den Zweig beta im Dashboard. Rückfrag
   Pia „Wenn der Weg frei ist, greift sie an. Bumm. Gegen starke Leute ist er selten frei.“, Leyla
   „Taktik sehe ich schnell … zack, wenn eine da ist.“ (de und en); Grenzen nach beiden Messungen
   (Pia 0,5, Leyla 0,25), beide erfüllt.
+
+## Spieltest Punkt 4: Spaß-Bots und Clubchefs, mit Messlauf (Auftrag des Hauptchats, 18 Uhr)
+
+Messlauf: `ansagen.messung.ts` mit neuem `ANSAGE_ZUSATZ` (Gegner ohne Ansage) und neuem Merkmal
+`figurEingestellt` (Figur ab Leichtfigur ohne Rückschlag verloren, erste 40 Halbzüge, Test in
+`ansagemerkmale.test.ts`). „Vorher“ ist der Spieltest-Stand 0.3.159 (52d6b440) in einem eigenen
+Arbeitsbaum, „nachher“ der aktuelle Stand; Lesestärke 800.
+
+| Gegner | König früh vorher → nachher | Figur eingestellt vorher → nachher (30 Partien) |
+| --- | --- | --- |
+| Kiki, Onkel Otto, Tante Hilde, Bodo (10 Partien je) | 0,2 · 0,2 · 0,4 · 0,1 → 0,2 · 0,2 · 0,0 · 0,0 | – |
+| Dr. Lin | 0,07 → 0,10 | 0,20 → 0,30 |
+| Miss Odile | 0,17 → 0,13 | 0,27 → 0,20 |
+| Ward | 0,07 → 0,07 | 0,27 → 0,20 |
+| Victor im Finale (+700) | 0,07 → 0,03 | 0,23 → 0,23 |
+| Victor im Finale (+900, neu) | – | 0,23 → **0,13** |
+
+- **Spaß-Bots:** Die Zufallszüge sind seit 0.3.161 gewichtet; Königszüge ohne Not unter den
+  Zufallszügen fielen von gut 5 % auf unter 1 % (Test über 10 000 Züge). In ganzen Partien sinkt der
+  Anteil mit frühem Königszug von 0,23 auf 0,10 im Mittel; was bleibt, kommt aus ihren normalen
+  Zügen auf Stufe 3 bis 6.
+- **Fehlergewichte wirken kaum:** Die halben Gewichte für `figurHaengen` und `drohungIgnoriert`
+  (Ward, Victor, jetzt auch Lin und Odile) ändern den Anteil eingestellter Figuren nicht messbar
+  (Unterschiede im Rauschen von 30 Partien, ±0,08). Bei Victor (menschlich, Maia) greifen sie
+  vermutlich gar nicht. Die Gewichte bleiben als Beschreibung des Profils, die Aussagen in N3409 und
+  N3410 („lässt seltener hängen“) sind damit nicht belegt (Korrektur N3411).
+- **Victor im Finale ernst (geändert):** Der wirksame Hebel ist die Stärke: Abstand zum Leser
+  +900 statt +700. Eingestellte Figuren 0,23 → 0,13. Das Finale wird damit schwerer; es ist die
+  letzte Partie, und Victor soll ernst spielen (Auftrag). Ward, Lin und Odile bleiben bei ihrer
+  Stärke.
+
+## Ansprechen über die Theke (Auftrag des Hauptchats, teilweise)
+
+- **Gebaut:** `ueberDieTheke` (gefuehrterweg.ts, Test mit Theke, offenem Raum und Gehendem auf der
+  Verkäuferseite): Geht eine Figur oder der Held geführt zu einer Figur (`fuehre`, also `#gehe:X>Figur`
+  und Auftritte), und liegt zwischen ihr und einem freien Feld zwei Felder davor ein gesperrtes
+  Feld (Theke, Tresen, Schalter), endet der Weg dort, wenn er um mehr als drei Schritte kürzer ist
+  als der Weg neben die Figur. Sonst wie bisher.
+- **Offen:** In den Dialogen von Antiquariat (Okoro), Raststätte (Darlene) und Wartesaal gibt es
+  keinen `#gehe` des Helden oder der Begleiter zur Figur; das Ansprechen (ansprechschicht.ts) lässt
+  nur die Figur zum Helden gehen. Welcher Ablauf den Helden hinter die Theke führt, ist ohne
+  Szenennummern nicht sicher; Rückfrage an den Hauptchat.
+
+## Theke: Ansprechen über den Tresen (8.12.2026, Spieltest S1, Hector)
+
+Ursache: Hector steht auf 6,3 hinter der Theke, das Feld davor (6,4) ist Theke; erreichbar war er
+nur von der Seite (7,3), Kopf an Kopf. Abhilfe in `oberwelt/ausloeserebene.ts` (`ueberTheke`):
+Ist das Feld vor dem Helden gesperrt (Sperrkarte, `kachel` = frei), trifft er eine Figur oder einen
+Statisten zwei Felder weit. Dinge (Typ `ausloeser`) nicht, damit man nicht über Möbel hinweg Bretter
+oder Türen auslöst. `szene.ts` gibt `this.sperren.kachel` an `meldeschritt`. Drei neue Tests in
+`ausloeserebene.test.ts`; oberwelt 127 Dateien, 748 Tests grün, tsc und eslint sauber.

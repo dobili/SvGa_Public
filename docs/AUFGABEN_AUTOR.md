@@ -1187,3 +1187,11 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Bank zu dir schaut, sitzt jetzt mit dem Knie an der vorderen Kante, die Unterschenkel hängen
       davor herunter (etwa im Turnier, auf der Parkbank, im Diner, im Bus). Sieht es richtig aus,
       oder sitzt noch jemand zu weit hinten oder schon zu weit vorn?
+- [ ] N3415. **Victor spielt im Finale ernst, Korrektur zu N3409 und N3410 (Schach-Abenteuer):**
+      Schon umgesetzt, Widerspruch genügt. Ein Messlauf mit je 30 Partien zeigt: Die Fehlergewichte
+      („lässt seltener eine Figur hängen“), die ich Ward und Victor gegeben hatte, ändern fast
+      nichts. Wirksam ist nur die Stärke. Victor spielt im Finale deshalb jetzt 900 statt 700 Punkte
+      über deinem Einstieg; er stellt nur noch halb so oft eine Figur ein (13 statt 23 von 100
+      Partien in den ersten 20 Zügen). Das Finale wird dadurch spürbar schwerer. Ward, Dr. Lin und
+      Miss Odile bleiben, wie sie waren. Die Spaß-Bots ziehen nur noch selten früh den König (10
+      statt 23 von 100 Partien). Wenn dir das Finale zu schwer wird: „N3411 leichter“.

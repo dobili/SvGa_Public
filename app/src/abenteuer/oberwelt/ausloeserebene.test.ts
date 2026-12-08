@@ -185,3 +185,23 @@ describe("Auslöser der Karte", () => {
     expect(hinein.meldung).toBeUndefined();
   });
 });
+
+describe("triffAusloeser über die Theke (Spieltest 8.12.2026, Hector)", () => {
+  const hector: Ausloeser = { name: "hector", x: 6, y: 3, typ: "figur" };
+  const theke = (x: number, y: number) => !(y === 4 && x >= 4 && x <= 8);
+
+  it("trifft die Figur hinter der Theke zwei Felder weit", () => {
+    expect(triffAusloeser([hector], { x: 6, y: 5, richtung: "oben" }, theke).treffer).toBe(hector);
+  });
+
+  it("nicht ohne Theke dazwischen und nicht ohne Angabe der Sperren", () => {
+    const offen = () => true;
+    expect(triffAusloeser([hector], { x: 6, y: 5, richtung: "oben" }, offen).treffer).toBeNull();
+    expect(triffAusloeser([hector], { x: 6, y: 5, richtung: "oben" }).treffer).toBeNull();
+  });
+
+  it("trifft über die Theke kein Ding, nur Figuren und Statisten", () => {
+    const kasse: Ausloeser = { name: "kasse", x: 6, y: 3, typ: "ausloeser" };
+    expect(triffAusloeser([kasse], { x: 6, y: 5, richtung: "oben" }, theke).treffer).toBeNull();
+  });
+});

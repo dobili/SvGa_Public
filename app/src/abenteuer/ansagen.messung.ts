@@ -19,7 +19,9 @@
  * Aufruf (im Ordner app/, nie zwei Läufe zugleich):
  *   ANSAGE=herausforderer.clara ANSAGE_PARTIEN=12 npx vitest run \
  *     --config vitest.messung.config.ts src/abenteuer/ansagen.messung.ts
- * ANSAGE=alle misst jeden Gegner aus ansagen.json. Weitere Umgebung: ANSAGE_E (800, 1200, 1600;
+ * ANSAGE=alle misst jeden Gegner aus ansagen.json. ANSAGE_ZUSATZ=kennung,… misst dazu Gegner ohne
+ * Ansage und gibt nur ihre Merkmale aus (Schlussrunde 8.12.2026: Königszüge der Spaß-Bots,
+ * Einsteller der Clubchefs), etwa „Dame verloren 0,30, König früh 0,10“. Weitere Umgebung: ANSAGE_E (800, 1200, 1600;
  * Vorgabe 800, das Kind im Spieltest spielte etwa 600), ANSAGE_ZIEL (Ordner, sonst
  * buch/arbeit/ansagen, nur lokal). Ergebnis: je Gegner eine JSON-Datei mit Partien und
  * Merkmalen, auf der Konsole je Ankündigung „erfüllt“ oder „VERFEHLT“.
@@ -263,9 +265,26 @@ function urteil(a: Ansage, partien: readonly Ansagepartie[]): { zeile: string; o
 }
 
 const gewaehlt = process.env.ANSAGE ?? "alle";
-const gegnerListe = [...new Set(ANSAGEN.map((a) => a.gegner))].filter(
-  (g) => gewaehlt === "alle" || gewaehlt.split(",").includes(g),
-);
+const zusatz = (process.env.ANSAGE_ZUSATZ ?? "").split(",").filter(Boolean);
+const gegnerListe = [
+  ...new Set([
+    ...[...new Set(ANSAGEN.map((a) => a.gegner))].filter(
+      (g) => gewaehlt === "alle" || gewaehlt.split(",").includes(g),
+    ),
+    ...zusatz,
+  ]),
+];
+
+/** Kurzbericht der Merkmale eines Gegners ohne Ansage (ANSAGE_ZUSATZ). */
+function merkmalszeile(gegner: string, partien: readonly Ansagepartie[]): string {
+  const anteil = (f: (p: Ansagepartie) => boolean) =>
+    (partien.filter(f).length / Math.max(1, partien.length)).toFixed(2);
+  return (
+    `MERKMALE ${gegner}: Dame verloren ${anteil((p) => p.merkmale.dameVerloren)}, ` +
+    `Figur eingestellt ${anteil((p) => p.merkmale.figurEingestellt)}, ` +
+    `König früh ${anteil((p) => p.merkmale.koenigFrueh)}, Partien ${partien.length}`
+  );
+}
 
 describe(`Ansage gegen Spiel, Lesestärke ${lesestaerke}`, () => {
   const engine = nodeEngine();
@@ -282,6 +301,7 @@ describe(`Ansage gegen Spiel, Lesestärke ${lesestaerke}`, () => {
       JSON.stringify({ gegner, urteile, partien }, null, 1),
     );
     for (const u of urteile) console.log(u.zeile);
+    if (zusatz.includes(gegner)) console.log(merkmalszeile(gegner, partien));
     expect(partien.length).toBe(partienZahl);
   });
 });

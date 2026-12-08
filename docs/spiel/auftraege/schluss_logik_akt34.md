@@ -47,7 +47,8 @@ lageangabe, ortstreue, auftritt, ansage) meldeten am Stand 0.3.159 je 0 offen.
 ## Gegenprobe: Spieler-Durchlauf
 
 - Akt 3 (aus `aktstand.cjs --akt 3`, nur Hauptquest): ohne Hänger in 21 Minuten bis zum Beginn von Akt 4.
-- Akt 4 (erster Lauf, Stand vor dem Zusammenführen mit beta): bis Ghost Town und Seeufer ohne Hänger, dann am Leuchtturm fest: Die Linse lag neben Abe, der Aktionsknopf meinte sie statt Abe, ohne `abeGetroffen` blieb der Übergang zur Capital Arena zu. Im zusammengeführten Stand liegt die Linse im Wärterhaus; Ansprechprobe am Leuchtturm danach: Abe ansprechbar, Übergang zur Capital Arena offen; zweiter Lauf folgt.
+- Akt 4 (erster Lauf, Stand vor dem Zusammenführen mit beta): bis Ghost Town und Seeufer ohne Hänger, dann am Leuchtturm fest: Die Linse lag neben Abe, der Aktionsknopf meinte sie statt Abe, ohne `abeGetroffen` blieb der Übergang zur Capital Arena zu. Im zusammengeführten Stand liegt die Linse im Wärterhaus; Ansprechprobe am Leuchtturm danach: Abe ansprechbar, Übergang zur Capital Arena offen.
+- Akt 4 (zweiter Lauf): bis zum Leuchtturm ohne Hänger, dann wieder Pendeln am gesperrten Übergang: Der Pfeil („Was jetzt?“ zwischen Fernpartie und Meisterschaft) zeigte auf die Arena, der Weg öffnet aber erst nach Abe (`abeGetroffen`). Behoben: Umweg in zielsuche.ts (`LUECKENUMWEGE`), der Pfeil zeigt zuerst auf Abe.
 
 ## Offen (mit Grund)
 

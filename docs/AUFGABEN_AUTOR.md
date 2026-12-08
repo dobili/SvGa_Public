@@ -1030,3 +1030,17 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Rätseltafel aus Blech statt des Holzhäuschens. Ironwood: Straßenbrücke mit grünem,
       genietetem Stahlgeländer („alte Stahlbrücke“), blauer Bus an der Haltestelle bis zur
       Abfahrt nach Silicon Bay. Passt es?
+- [ ] Q-CF2. **Cloudflare: Beta baut rot, weil die Vorschau „beta“ voll ist (ersetzt Q-CF1):** Der
+      Bau von beta ist lokal genau nachgestellt (Stand 00f9419d, `npm ci && npm run build` mit
+      Zweig beta): grün in 2 Minuten, Größe und Dateizahl in den Grenzen. Bei Cloudflare baut
+      derselbe Inhalt unter einem anderen Zweignamen grün (Vorschau `schluss-release`, viermal),
+      ebenso main und chessfare. Rot ist nur die Vorschau „beta“ des Workers
+      `schach-von-grund-auf`. Cloudflare erlaubt höchstens 100 Deployments je Vorschau; die
+      Beta bekommt seit dem 7.11. bei jedem Push eines und ist am 7.12. an diese Grenze gestoßen.
+      **Empfehlung:** Workers & Pages › `schach-von-grund-auf` › Deployments (oder „Previews“) ›
+      die Vorschau „beta“ löschen (alte Deployments gehen weg, der nächste Push legt sie neu an;
+      die Adresse `beta-schach-von-grund-auf…workers.dev` bleibt gleich, Access bleibt bestehen).
+      Zum Bestätigen vorher: den roten Bau öffnen (etwa ba46de19 vom 8.12., 0.3.161) und in den
+      letzten Zeilen nach „limit“, „preview“ oder „deployments“ sehen; die Zeilen gern in den Chat.
+      Steht dort etwas anderes (etwa „timed out“ oder „cache“), stattdessen Settings › Build ›
+      Build cache › „Clear cache“. **Antwort:** „Q-CF2 gelöscht“ oder die Protokollzeilen.

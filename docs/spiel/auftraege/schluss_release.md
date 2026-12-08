@@ -195,3 +195,19 @@ Kinderberichte mit den Szenennummern.
   `pruefe-vor-main.mjs` danach: alle Punkte „ok“ (0.3.160 über 0.3.56, alles von main enthalten,
   Spielpaket 0.3.160-20468f12, echte Grafik).
 - **Größenbudget 0.3.160:** 33,0 von 35 MB (vorab höchstens 24,6 MB); vorher 31,4.
+
+## B Nachtrag: beta weiter rot (Vorrang des Hauptchats, 8.12.2026 nachmittags)
+
+- Rot: 3a0455e1 (0.3.155), 52d6b440 (0.3.159), e5771777 (0.3.160), 00f9419d (0.3.161). Grün:
+  `schluss/release` viermal (f5b021e1, 7cf11ec1, c2d9e3bb, ac4840c6; ac4840c6 enthält beta 0.3.160
+  und main), main ef30d9f1, chessfare auf jedem beta-Stand.
+- Lokal nachgestellt am Stand 00f9419d, frischer Checkout, `WORKERS_CI_BRANCH=beta`,
+  `GRAFIK_TOKEN` gesetzt, ohne lokales Paket: `npm ci` 14 s, `npm run build` 114 s, grün;
+  Teilklon mit `werbung/`, Spielpaket 0.3.161-3f6e73ee (3030 Dateien), Budget 33,0 von 35 MB,
+  `dist/` 3831 Dateien, 496 MB, größte Datei 15 MB. Keine Abfrage im Bau unterscheidet beta von
+  anderen Nicht-main-Zweigen (`hole-privatgrafik.mjs` prüft nur `main`, `vite.config.ts` nur
+  „nicht main“).
+- Schluss: Nicht der Inhalt, sondern die Vorschau „beta“ selbst. Cloudflare Workers Previews:
+  höchstens 100 Deployments je Vorschau (developers.cloudflare.com/workers/previews). Die Beta
+  bekommt seit dem 7.11. bei jedem Push ein Deployment; neue Vorschauen (`schluss-release`) und
+  chessfare (seit 3.12.) liegen darunter. Abhilfe beim Autor: Vorschau „beta“ löschen (Q-CF2).

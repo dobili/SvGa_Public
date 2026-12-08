@@ -1105,6 +1105,14 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       abgedunkelt. In „Die Partie in Momenten“ gibt es dazu eine Karte mit Schloss: „Ab hier stand
       Weiß bis zum Schluss auf Gewinn (96 %) …“ mit dem Hinweis, dass die Züge danach nicht mehr für
       die Spielstärke zählen. Bleibt die Partie bis zum Ende offen, fehlen Linie und Karte.
+- [ ] N3414. **Spielkarten in der Werbung:** Schon umgesetzt, Widerspruch genügt. Auf
+      chessfare.com steht als zweiter Punkt unter „Was dich erwartet“ ein neuer Absatz „Deine
+      Karten, dein Vorteil“ (Deck aus bis zu fünf Karten, Zweite Chance, Ambroses Flüstern,
+      Mentor-Zug, damit auch Stärkere schlagen, Ambrose erklärt jede Karte, Gold nur ohne Karten).
+      Der Spieltext auf der Buchseite nennt die Karten jetzt als „Ass im Ärmel“. In der Bilderreihe
+      stehen zwei neue Fotos: die Deckwahl vor einer Partie und Ambrose, der „Ambroses Flüstern“ am
+      Brett mit den goldenen Pfeilen erklärt. Die englische Seite zeigt vorerst die deutschen Fotos.
+      Gefallen dir Texte und Fotos?
 - [ ] N3413. **Chessfare als Kachel:** Auf „Spielen“ steht Chessfare jetzt als Kachel mit einem
       Geist rechts neben dem Monatsturnier („Dein Abenteuer wartet, …“), statt als breite Karte
       darunter. Ein Tipp öffnet das Spiel wie bisher. Passt das?

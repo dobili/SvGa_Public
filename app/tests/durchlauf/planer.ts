@@ -17,6 +17,7 @@ import { createRequire } from "node:module";
 import {
   kartenbildAus,
   zielangabe,
+  lueckenziel,
   zielangaben,
   zielkarte,
   type Kartenbild,
@@ -209,6 +210,12 @@ export class Planer {
     // „stur“ (nurHauptquest): nur die Anfänge, die jetzt dran sind, keine Nebenquests.
     const anfaenge = art === "haupt" ? [] : this.naechsteHauptquests(stand);
     const angaben: { a: Zielangabe; grund: string }[] = anfaenge.filter((h) => !h.spaeter);
+    // Ohne laufende Hauptquest zuerst „Was jetzt?“ wie der Pfeil im Spiel: Es kennt Umwege (Abe am
+    // Leuchtturm vor der Meisterschaft, zielsuche.ts LUECKENUMWEGE; Durchlauf Akt 4, 8.12.2026).
+    const luecke = laufend.some(({ d }) => d?.haupt === true)
+      ? null
+      : lueckenziel(stand.dialogvariablen, stand.quests);
+    if (art !== "haupt" && luecke) angaben.unshift({ a: luecke.angabe, grund: "Was jetzt?" });
     for (const { q, d } of art === "stur" ? [] : laufend) {
       const schritt = d?.schritte[q.schritt] as Schritt | undefined;
       const a =

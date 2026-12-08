@@ -1030,20 +1030,21 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Rätseltafel aus Blech statt des Holzhäuschens. Ironwood: Straßenbrücke mit grünem,
       genietetem Stahlgeländer („alte Stahlbrücke“), blauer Bus an der Haltestelle bis zur
       Abfahrt nach Silicon Bay. Passt es?
-- [ ] Q-CF2. **Cloudflare: Beta baut rot, weil die Vorschau „beta“ voll ist (ersetzt Q-CF1):** Der
-      Bau von beta ist lokal genau nachgestellt (Stand 00f9419d, `npm ci && npm run build` mit
-      Zweig beta): grün in 2 Minuten, Größe und Dateizahl in den Grenzen. Bei Cloudflare baut
-      derselbe Inhalt unter einem anderen Zweignamen grün (Vorschau `schluss-release`, viermal),
-      ebenso main und chessfare. Rot ist nur die Vorschau „beta“ des Workers
-      `schach-von-grund-auf`. Cloudflare erlaubt höchstens 100 Deployments je Vorschau; die
-      Beta bekommt seit dem 7.11. bei jedem Push eines und ist am 7.12. an diese Grenze gestoßen.
-      **Empfehlung:** Workers & Pages › `schach-von-grund-auf` › Deployments (oder „Previews“) ›
-      die Vorschau „beta“ löschen (alte Deployments gehen weg, der nächste Push legt sie neu an;
-      die Adresse `beta-schach-von-grund-auf…workers.dev` bleibt gleich, Access bleibt bestehen).
-      Zum Bestätigen vorher: den roten Bau öffnen (etwa ba46de19 vom 8.12., 0.3.161) und in den
-      letzten Zeilen nach „limit“, „preview“ oder „deployments“ sehen; die Zeilen gern in den Chat.
-      Steht dort etwas anderes (etwa „timed out“ oder „cache“), stattdessen Settings › Build ›
-      Build cache › „Clear cache“. **Antwort:** „Q-CF2 gelöscht“ oder die Protokollzeilen.
+- [ ] Q-CF3. **Cloudflare: zweiter, roter Bau bei jedem Push auf beta (ersetzt Q-CF1 und Q-CF2):**
+      Die Beta selbst ist in Ordnung: Ihre Vorschau baut bei jedem Push grün („Ready“, wie du
+      gesehen hast). Seit dem 7.12.2026, 18 Uhr, startet derselbe Push auf beta aber einen
+      zweiten Bau von `schach-von-grund-auf`, der keine Vorschau ist und scheitert; GitHub zeigt
+      unter „Workers Builds: schach-von-grund-auf“ den zuletzt fertigen, also den roten. Andere
+      Zweige bekommen diesen zweiten Bau nicht, main baut grün. Es liegt also an einer Einstellung
+      für den Zweig beta, nicht am Code. Beispiel 0.3.162 (fcdb22b2): grün die Vorschau
+      0bf2157f, rot der Bau 9e753d16.
+      **Bitte nachsehen:** Workers & Pages › `schach-von-grund-auf` › Deployments, oben „View
+      build history“ (alle Bauten, nicht nur die Vorschau „beta“): den roten Bau 9e753d16 öffnen.
+      Dort stehen Zweig, Build command, Deploy command und unten das Protokoll. Die letzten
+      30 Zeilen bitte in den Chat. **Empfehlung:** Steht dort ein eigener Auftrag für den Zweig
+      beta (etwa unter Settings › Build ein zweiter Eintrag, eine zweite Git-Verbindung oder ein
+      Deploy command `npx wrangler deploy` für beta), diesen Eintrag entfernen; für beta reicht
+      die Vorschau. Löschen musst du sonst nichts. **Antwort:** „Q-CF3: …“ mit den Zeilen.
 - [ ] N3408. **Licht und Clubchefs aus dem Spieltest Akt 3 (Schach-Abenteuer):** Schon umgesetzt,
       Widerspruch genügt. (1) Erzählt eine Gesprächszeile die Nacht („In der Nacht sitzt du am Rand
       des Schwimmbeckens …“), ist es in dieser Zeile schon dunkel, nicht erst zwei Sekunden später.

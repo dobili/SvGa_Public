@@ -3762,10 +3762,7 @@
       "auf": "flohmarktTischA",
       "versatz": [5, 3]
     },
-    {
-      "moebel": "mf8FlohmarktTischB",
-      "feld": [92, 23]
-    },
+    { "moebel": "mf8FlohmarktTischB", "feld": [92, 23], "id": "flohmarktTischB" },
     {
       "moebel": "mf8FlohmarktTischC",
       "feld": [96, 22]
@@ -4702,7 +4699,9 @@
     {
       "moebel": "ccKorn",
       "feld": [38, 5]
-    }
+    },
+    { "moebel": "ccBankerlampe", "auf": "flohmarktTischB", "versatz": [-18, -2] },
+    { "moebel": "ccBankerlampe", "auf": "flohmarktTischB", "versatz": [-2, -2] }
   ],
   "ausloeser": [
     {

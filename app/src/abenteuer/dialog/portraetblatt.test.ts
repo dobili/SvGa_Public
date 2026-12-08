@@ -26,10 +26,11 @@ describe("Porträtblatt", () => {
     expect(blattpfad("ambrose", "jung")).toBe("portraets/blatt/ambrose-jung.png");
   });
 
-  it("zeigt bei Ambrose statt des älter gezeichneten „nachdenklich“ die Grundfassung (Bündel H)", () => {
-    expect(blattfeld(AUFBAU, "nachdenklich", "ambrose")).toEqual({ spalte: 0, zeile: 0 });
-    expect(blattfeld(AUFBAU, "still", "ambrose")).toEqual({ spalte: 0, zeile: 0 });
-    expect(blattfeld(AUFBAU, "nachdenklich", "ward")).toEqual({ spalte: 2, zeile: 0 });
+  it("weicht je Figur ab, wenn die Datei es verlangt (Bündel H; Ambrose seit 8.12.2026 neu gezeichnet)", () => {
+    const mitAbweichung = { ...AUFBAU, abweichungen: { ambrose: { nachdenklich: "neutral" } } };
+    expect(blattfeld(mitAbweichung, "nachdenklich", "ambrose")).toEqual({ spalte: 0, zeile: 0 });
+    expect(blattfeld(mitAbweichung, "nachdenklich", "ward")).toEqual({ spalte: 2, zeile: 0 });
+    expect(blattfeld(AUFBAU, "nachdenklich", "ambrose")).toEqual({ spalte: 2, zeile: 0 });
     expect(blattfeld(AUFBAU, "laechelt", "ambrose")).toEqual({ spalte: 1, zeile: 0 });
   });
 });

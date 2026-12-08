@@ -17,6 +17,7 @@ Außerhalb von Akt 1 sind fünf Sätze an die Karte angepasst (Pepe, Edna, Old P
 KLEIN = "Kleiner Gegenstand in der Hand, im Figurenbild nicht darstellbar und nicht nötig."
 
 GEPRUEFT: dict[str, str] = {
+    "bild:mamaZug:desert-springs-aussen.bahnhof_ende": KLEIN + " (das blaue Heft unter dem Arm)",
     "bild:turnierleiterin:capital-arena-halle.runde3_vorher": (
         "Kleiner Gegenstand in der Hand (Prüfgerät), im Figurenbild nicht darstellbar und nicht nötig "
         "(Spieltest Akt 4, 242: vorher stand dort ein Mann, den es nicht gab)."
@@ -103,8 +104,5 @@ GEMELDET: dict[str, str] = {
     "bank:ward:summit-city-huette.ward_lektion": (
         "Text sagt „Parkbank“, Ward sitzt in der Hütte ohne Bank: Wort anpassen (Bank am Kamin) "
         "oder eine Bank stellen."
-    ),
-    "sitzt:victor:summit-city-bergstation.victor_bergstation": (
-        "{rivale} sitzt am Geländer, Knie angezogen (Tiefpunkt): Karte am Boden sitzen lassen, Text behalten."
     ),
 }

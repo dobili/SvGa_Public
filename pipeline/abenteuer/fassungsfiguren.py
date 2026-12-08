@@ -58,6 +58,9 @@ GEPRUEFT = {
         "ray",
     ): "Am Montag ist nur Slick im Pavillon (Spieltest P6 Akt 2); Ray spielt danach auf der Treppe",
     ("riverton.schuppen", "fahrradErhalten", "albescuSchuppen"): "Bedingung „nicht fahrradErhalten“",
+    ("desertSprings.aussen", "endeAkt3Gesehen", "mamaZug"): (
+        "Bedingung „nicht endeAkt3Gesehen“: Mama kommt mit dem Morgenzug und begleitet danach den Helden"
+    ),
     **{
         ("ironwood.aussen", "kaufGesehen", name): _KAUF
         for name in ("bigJoeKauf", "hankKauf", "mamaKauf", "priyaKauf")

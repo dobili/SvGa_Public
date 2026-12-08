@@ -148,7 +148,7 @@ Aber du entscheidest. #sprecher:ambrose #stimmung:nachdenklich
 Ich habe gelernt, was geschieht, wenn es andersherum läuft. #sprecher:ambrose #stimmung:still
 Mira setzt sich. Ihre Füße reichen nicht bis zum Boden. #sprecher:erzaehler
 - (wahl)
-Ich opfere früh. Du kannst es nicht verhindern. #sprecher:mira #stimmung:laechelt
+Ich opfere früh. Meistens kannst du es nicht verhindern. #sprecher:mira #stimmung:laechelt
 + [„Ich will sehen, ob es stimmt.“]
     Sie grinst. Zum ersten Mal sieht sie aus wie zehn. #sprecher:erzaehler #musik:desertSprings.clubkampf
     ~ atmeInDieserPartie = false

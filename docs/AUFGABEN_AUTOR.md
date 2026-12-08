@@ -1087,3 +1087,18 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       liegt ein rostiges Zahnrad am Zaun (bis du es aufhebst), dort sitzen jetzt die Krähen; am
       Rastanleger treibt die Konservendose neben dem Steg; bei Dime läuft eine Taube herum.
       Passt es?
+- [ ] N3408. **Licht und Clubchefs aus dem Spieltest Akt 3 (Schach-Abenteuer):** Schon umgesetzt,
+      Widerspruch genügt. (1) Erzählt eine Gesprächszeile die Nacht („In der Nacht sitzt du am Rand
+      des Schwimmbeckens …“), ist es in dieser Zeile schon dunkel, nicht erst zwei Sekunden später.
+      (2) Cedar Creek blieb nach dem Ende von Akt 1 zu jeder Stunde im Abendlicht; jetzt folgt es
+      der Uhr (mittags hell, nachts dunkel). (3) Mira spielt ihre Gambits jetzt auch mit Schwarz
+      (Lettisch, Elefant, Englund), und Ambrose spricht nur noch von ihrem Opfer, wenn sie wirklich
+      etwas hergegeben hat. (4) Dr. Lin sagt „In der Eröffnung spiele ich, was die Theorie sagt“,
+      Miss Odile „Ich will langsam spielen“; beide bleiben bei ihrer Eröffnung. Ansehen: Clubkampf
+      in Desert Springs, abends am Motel.
+- [ ] N3409. **Ward patzt seltener, Ambrose lobt nur lange Partien (Schach-Abenteuer):** Schon
+      umgesetzt, Widerspruch genügt. Im Spieltest stellte Großmeisterin Ward nach zehn Zügen die
+      Dame ein, und Ambrose nannte die Partie danach „makellos“. Ward lässt jetzt seltener eine
+      Figur hängen und übersieht seltener eine Drohung (ihre Stärke gegenüber den anderen
+      Clubchefs bleibt die höchste). Nach einem Sieg in weniger als 20 Zügen sagt Ambrose: „Kurz
+      war sie. Sie hat sich einmal verrechnet, und du hast es gesehen.“

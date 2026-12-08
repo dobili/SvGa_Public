@@ -139,7 +139,7 @@ Du lässt es. #sprecher:erzaehler
 -> lin_clubkampf
 
 === lin_clubkampf ===
-Bereit? Ich spiele, was die Theorie sagt. #sprecher:lin #stimmung:laechelt
+Bereit? In der Eröffnung spiele ich, was die Theorie sagt. #sprecher:lin #stimmung:laechelt
 Mal sehen, was du dagegen hast. #sprecher:lin #stimmung:laechelt
 + [„Ich bin bereit.“]
     ~ beginnePartie("siliconBay.clubkampf")

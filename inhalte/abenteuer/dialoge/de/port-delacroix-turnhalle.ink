@@ -245,7 +245,7 @@ Den Geigenkasten gibt sie dir mit. #sprecher:erzaehler
 Es ist Abend. Nach und nach kommen Leute {musikhausOffen:ins Musikhaus|in die Turnhalle}, um zu sehen, wer da in einen Rucksack flüstert. #sprecher:erzaehler #musik:aus #uhr:abend
 Du stellst den Geigenkasten auf den Schiedsrichtertisch, geschlossen. Deine Karten liegen daneben, mit dem Bild nach unten. #sprecher:erzaehler
 Miss Odile setzt sich dir gegenüber, in einem Kleid mit kleinen Notenschlüsseln. #sprecher:erzaehler
-Ein Plan ist kein Sprint. Ich spiele langsam. #sprecher:odile #stimmung:laechelt
+Ein Plan ist kein Sprint. Ich will langsam spielen. #sprecher:odile #stimmung:laechelt
 Du wirst denken, es passiert nichts. #sprecher:odile #stimmung:laechelt
 Es passiert die ganze Zeit etwas. Hör auf die Bauern. #sprecher:odile #stimmung:laechelt
 * [Die Hände auf den Tisch legen]

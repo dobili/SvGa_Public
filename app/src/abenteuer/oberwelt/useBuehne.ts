@@ -183,7 +183,8 @@ export function useBuehne(k: Oberweltkern): Buehne {
       if (!szene) return;
       const anweisung = buehnenanweisung(tags);
       if (anweisung.licht !== undefined) {
-        szene.setzeToenung(lichtAus(anweisung.licht));
+        // Sofort: Die Zeile erzählt das Licht, sie soll es auch zeigen (toenungsschicht.ts).
+        szene.setzeToenung(lichtAus(anweisung.licht), true);
         lichtGeaendert.current = true;
       }
       if (anweisung.teilchen !== undefined) {

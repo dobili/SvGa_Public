@@ -50,6 +50,9 @@ VAR victorKriseGesehen = false
 VAR victorSeiteGegeben = false
 VAR ausgangSummitCityClubkampf = ""
 VAR endeSummitCityClubkampf = ""
+VAR zuegeSummitCityClubkampf = 0
+// Below this many moves a game against Ward is short (like KURZE_PARTIE in the attic).
+CONST KURZE_WARDPARTIE = 20
 VAR nadelSummitCity = 0
 VAR clubkampfSummitCityNadel = 0
 VAR kitGetroffen = false
@@ -285,10 +288,16 @@ I left a page free! #sprecher:juno #stimmung:froh
 // Nach dem Abschied (abschiedGesehen) antwortet Ambrose nicht mehr; die Szene endet bei Juno.
 {abschiedGesehen: -> END}
 * [“It wasn't a beautiful game.”]
-- It was flawless. #sprecher:ambrose #stimmung:laechelt
+- {zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < KURZE_WARDPARTIE: -> ward_kurze_partie}
+It was flawless. #sprecher:ambrose #stimmung:laechelt
 Almost. One or two moves were inaccurate. #sprecher:ambrose #stimmung:froh
 But it was beautiful. I didn't know something so quiet could be beautiful. #sprecher:ambrose #stimmung:froh
 I'm still learning. Imagine that. #sprecher:ambrose #stimmung:lacht
+-> END
+
+=== ward_kurze_partie ===
+It was short. She miscalculated once, and you saw it. #sprecher:ambrose #stimmung:laechelt
+That is no small thing. Against her you see that once a year. #sprecher:ambrose #stimmung:froh
 -> END
 
 === ward_alltag ===

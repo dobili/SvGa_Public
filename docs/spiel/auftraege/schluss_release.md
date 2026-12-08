@@ -211,3 +211,65 @@ Kinderberichte mit den Szenennummern.
   höchstens 100 Deployments je Vorschau (developers.cloudflare.com/workers/previews). Die Beta
   bekommt seit dem 7.11. bei jedem Push ein Deployment; neue Vorschauen (`schluss-release`) und
   chessfare (seit 3.12.) liegen darunter. Abhilfe beim Autor: Vorschau „beta“ löschen (Q-CF2).
+
+## Oberflächentests Chromium gegen 0.3.160 (Auftrag des Hauptchats)
+
+Alle 680 Tests lokal (mit privatem Paket, also auch mit Werbebildern und echter Grafik): 656 grün,
+21 übersprungen, 3 rot, alle behoben und einzeln grün nachgeprüft:
+- **Barrierefreiheit hell und dunkel:** Die neuen Bilderreihen der Webseiten lassen sich wischen,
+  waren aber nicht mit der Tastatur erreichbar (axe „scrollable-region-focusable“). Jetzt
+  `tabindex="0"`, `role="region"` und ein Name („Bilder der App, waagerecht wischen“). In CI fiel
+  das nicht auf, weil dort die Werbebilder fehlen.
+- **„Karten wirken über mehrere Züge“ (Abenteuer):** Der Test tippte fest auf den Bauern e4; in
+  diesem Lauf hatte der Gegner ihn schon geschlagen, der Test wartete bis zur Frist. Jetzt tippt
+  er eine eigene Figur an, die noch steht.
+
+## Spieltest Akt 3, Bündel A: Nachtlicht draußen (Auftrag des Hauptchats)
+
+- **Nachgestellt:** Lichtfotos Desert Springs, Silicon Bay, Port Delacroix (Stand Akt 3) beim
+  Betreten um 12, 20, 22 Uhr: das Nachtlicht stimmt (mittlere Helligkeit etwa halb so groß wie
+  mittags). Die hellen 20-Uhr-Fotos des Spieltests stammen von 0.3.159, vor dem Winterlicht
+  (c80903e4, seit 0.3.160).
+- **Behoben 1 (Nachtzeile hell):** Setzt eine Gesprächszeile das Licht (`#licht:nacht`), blendete
+  der Schleier in zwei Sekunden ein; die Zeile „In der Nacht sitzt du am Rand des Schwimmbeckens …“
+  stand selbst im Tageslicht. Licht aus einer Gesprächszeile gilt jetzt sofort
+  (`toenungsschicht.setze(…, sofort)`, `szene.setzeToenung`, `useBuehne.ts`); Wechsel der Uhr
+  blenden weiter weich über. Gesprächsprobe Motel: Foto der Nachtzeile vorher hell (132, 103, 90),
+  jetzt dunkel (82, 74, 78), wie die Zeilen danach.
+- **Behoben 2 (Cedar Creek):** `orte.json` hielt `cedarCreek.aussen` nach `endeAkt1Gesehen` fest
+  auf „abend“, zu jeder Stunde (Lichtfotos 12, 19, 20, 22 Uhr gleich). Die Endszene setzt Uhr und
+  Licht selbst (`#uhr:abend #licht:abend`); der Zustand und das wirkungslose `licht: tag` sind
+  entfernt. Danach folgt das Licht der Uhr (12 Uhr hell, 22 Uhr Nacht).
+
+## Spieltest Akt 3, Bündel G: Gegner wie angekündigt (Auftrag des Hauptchats)
+
+Die Clubchefs haben keine Zufallszüge; ihre Patzer kommen aus der Stärke, die dem Leser folgt
+(`staerke: eingang`), und bleiben. Angepasst sind Eröffnung, Ansage und Ambroses Kommentar:
+- **Mira (Desert Springs):** „Ich opfere früh“, im Spieltest tauschte sie im 8. Zug die Damen, und
+  Ambrose sprach trotzdem von ihrem Opfer (Moment fest ab Zug 8). Jetzt spielt sie ihre Gambits
+  ohne Abweichung und als Systemeröffnung, mit Schwarz das Lettische, das Elefanten- oder das
+  Englund-Gambit (`alsSchwarz`, bisher fiel sie mit Schwarz ins Praxisbuch). Ambroses „Sie opfert,
+  weil es schön ist“ kommt nur noch, wenn der Held tatsächlich im Material vorn liegt (neues
+  Partiemerkmal `materialPlus1`, Schema und Test). Ihre Zeile: „Ich opfere früh. Meistens kannst du
+  es nicht verhindern.“
+- **Dr. Lin (Silicon Bay):** „Ich spiele, was die Theorie sagt“, dann 6. Lg5? mit Figurverlust.
+  Eröffnung ohne Abweichung und als System; Zeile jetzt „In der Eröffnung spiele ich, was die
+  Theorie sagt“ (danach patzt sie auf ihrer Stärke, das darf sie).
+- **Miss Odile (Port Delacroix):** „Ich spiele langsam … Hör auf die Bauern“, dann h5, h4 und ein
+  Läuferopfer. Die Bauernzüge vor dem König passen zu ihrem Steckbrief (Königsschild); Eröffnung
+  ohne Abweichung und als System, Zeile jetzt „Ich will langsam spielen“.
+
+## Spieltest Akt 4, Bündel B: Ward (Auftrag des Hauptchats)
+
+- **Stärke:** Ward steht 640 über dem Einstieg des Lesers, der höchste Abstand aller Clubchefs
+  (Kurve Lin 460, Odile 520, Mira 580, Ward 640); keine Zufallszüge. Gegen einen schwachen
+  Durchlauf-Spieler (um 600) spielt sie also um 1240 und kann eine Dame einstellen. Die Kurve bleibt.
+- **Fehlerprofil (geändert):** Als Endspielspielerin, die vereinfacht, lässt sie seltener eine Figur
+  hängen und übersieht seltener eine Drohung (`gewichte` figurHaengen 0,5, drohungIgnoriert 0,5;
+  dazu weiter tempoverlust 1,6). Die Gewichte vervielfachen die Häufigkeit dieser Fehlerarten; Ward
+  wird dadurch etwas stärker, bleibt aber die Clubchefin mit dem größten Abstand. Wer den Dameneinsteller
+  aus dem Spieltest sah (…Df4 und Dd8#), sieht ihn jetzt etwa halb so oft.
+- **Nachtext (geändert):** „Sie war makellos“ von Ambrose kommt nur nach einer Partie ab 20 Zügen
+  (`zuegeSummitCityClubkampf`, wie die kurze Partie auf dem Dachboden); nach einer kürzeren:
+  „Kurz war sie. Sie hat sich einmal verrechnet, und du hast es gesehen. Das ist nicht wenig.“
+  (de und en). Wards eigener Satz unterscheidet schon Matt und Endspiel (`endeSummitCityClubkampf`).

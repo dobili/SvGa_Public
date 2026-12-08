@@ -660,7 +660,7 @@
       "momente": [
         {
           "wenn": {
-            "abZug": 8
+            "merkmal": "materialPlus1"
           },
           "sprecher": "ambrose",
           "dialog": "desert-springs-garage.clubkampf_sturm"

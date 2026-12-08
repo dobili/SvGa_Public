@@ -485,7 +485,7 @@
                   },
                   "merkmal": {
                     "type": "string",
-                    "pattern": "^(schachGegen|schachGegeben|damenTausch|materialMinus3|koeder|turmopfer|opposition|oppositionGegeben|oppositionGegen|gabel|gabelGegeben|gabelGegen|geschlagen:(bauer|springer|laeufer|turm|dame))$"
+                    "pattern": "^(schachGegen|schachGegeben|damenTausch|materialMinus3|materialPlus1|koeder|turmopfer|opposition|oppositionGegeben|oppositionGegen|gabel|gabelGegeben|gabelGegen|geschlagen:(bauer|springer|laeufer|turm|dame))$"
                   },
                   "uhrUnter": {
                     "description": "Sekunden auf der Uhr des Helden: nur wenn weniger übrig sind (Partie mit Uhr)",

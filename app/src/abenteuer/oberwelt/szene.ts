@@ -246,9 +246,12 @@ export class Oberweltszene extends Phaser.Scene {
     if (this.held) erscheineAlsGeist(this, name, this.held, this.blick, KACHEL);
   }
 
-  /** Neues Licht, etwa nach `setzeToenung` in einem Dialog oder einer Viertelstunde der Uhr. */
-  setzeToenung(licht: Licht): void {
-    this.toenungsschicht?.setze(licht, this.daten.laterne ?? false);
+  /**
+   * Neues Licht, etwa nach `setzeToenung` in einem Dialog oder einer Viertelstunde der Uhr; mit
+   * `sofort` ohne Umblenden (Licht aus einer Gesprächszeile, useBuehne.ts).
+   */
+  setzeToenung(licht: Licht, sofort = false): void {
+    this.toenungsschicht?.setze(licht, this.daten.laterne ?? false, sofort);
   }
 
   /** Dialog offen: Der Held bleibt stehen, Eingaben werden verworfen. */

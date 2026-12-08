@@ -210,13 +210,18 @@ test("Karten wirken über mehrere Züge, mit Einsätzen und Wahl", async ({ page
   await ziehe(page);
   await knopf(page, "abzaehlen", "abenteuer-karte-ausspielen");
   await expect(page.getByTestId("abenteuer-karte-rest-abzaehlen")).toHaveText("aktiv");
-  await page.getByRole("button", { name: /^e4, / }).click();
+  // Eine eigene Figur im Feld antippen; welche, hängt von den Zügen des Gegners ab (Lauf 8.12.2026:
+  // der Bauer e4 war schon geschlagen, der Test wartete bis zur Frist).
+  const eigeneFigur = page
+    .getByRole("button", { name: /^[a-h][2-7], (Bauer|Springer|Läufer) \(Weiß\)$/ })
+    .first();
+  await eigeneFigur.click();
   await expect(page.getByTestId("abenteuer-abzaehlen-zeile")).toBeVisible();
   await foto(page, "4-abzaehlen-e4");
   // Ein Tipp auf die Karte schaltet das Zählen aus und wieder an.
   await schalte(page, "abzaehlen");
   await expect(page.getByTestId("abenteuer-karte-rest-abzaehlen")).toHaveText("aus");
-  await page.getByRole("button", { name: /^e4, / }).click();
+  await eigeneFigur.click();
   await expect(page.getByTestId("abenteuer-abzaehlen-zeile")).toHaveCount(0);
   await schalte(page, "abzaehlen");
   await expect(page.getByTestId("abenteuer-karte-rest-abzaehlen")).toHaveText("aktiv");

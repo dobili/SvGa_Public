@@ -139,7 +139,7 @@ You let it go. #sprecher:erzaehler
 -> lin_clubkampf
 
 === lin_clubkampf ===
-Ready? I'll play what the theory says. #sprecher:lin #stimmung:laechelt
+Ready? In the opening I'll play what the theory says. #sprecher:lin #stimmung:laechelt
 Let's see what you have against it. #sprecher:lin #stimmung:laechelt
 + [“I'm ready.”]
     ~ beginnePartie("siliconBay.clubkampf")

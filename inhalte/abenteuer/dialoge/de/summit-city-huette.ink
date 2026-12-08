@@ -50,6 +50,9 @@ VAR victorKriseGesehen = false
 VAR victorSeiteGegeben = false
 VAR ausgangSummitCityClubkampf = ""
 VAR endeSummitCityClubkampf = ""
+VAR zuegeSummitCityClubkampf = 0
+// Unter so vielen Zügen ist eine Partie gegen Ward kurz (wie KURZE_PARTIE im Dachboden).
+CONST KURZE_WARDPARTIE = 20
 VAR nadelSummitCity = 0
 VAR clubkampfSummitCityNadel = 0
 VAR kitGetroffen = false
@@ -286,10 +289,18 @@ Ich hab eine Seite frei gelassen! #sprecher:juno #stimmung:froh
 // Nach dem Abschied (abschiedGesehen) antwortet Ambrose nicht mehr; die Szene endet bei Juno.
 {abschiedGesehen: -> END}
 * [„Es war keine schöne Partie.“]
-- Sie war makellos. #sprecher:ambrose #stimmung:laechelt
+// Spieltest Akt 4 (Bündel B, 8.12.2026): Nach einem Sieg in zehn Zügen (Ward stellte die Dame
+// ein) lobte Ambrose eine makellose Partie. Kurze Partien bekommen jetzt eigene Sätze.
+- {zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < KURZE_WARDPARTIE: -> ward_kurze_partie}
+Sie war makellos. #sprecher:ambrose #stimmung:laechelt
 Fast. Ein, zwei Züge waren ungenau. #sprecher:ambrose #stimmung:froh
 Aber sie war schön. Ich wusste nicht, dass etwas so Stilles schön sein kann. #sprecher:ambrose #stimmung:froh
 Ich lerne noch. Stell dir das vor. #sprecher:ambrose #stimmung:lacht
+-> END
+
+=== ward_kurze_partie ===
+Kurz war sie. Sie hat sich einmal verrechnet, und du hast es gesehen. #sprecher:ambrose #stimmung:laechelt
+Das ist nicht wenig. Gegen sie sieht man so etwas einmal im Jahr. #sprecher:ambrose #stimmung:froh
 -> END
 
 === ward_alltag ===

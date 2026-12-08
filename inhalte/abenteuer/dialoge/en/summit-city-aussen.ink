@@ -182,7 +182,7 @@ Again, before it rains? #sprecher:sol #stimmung:laechelt
     Up at the mountain station, {rivale} is still sitting by the railing. #sprecher:erzaehler
 - victorKriseGesehen and not victorSeiteGegeben:
     The attendant at the valley station points upward: {rivalin:“A girl just ran up the path.”|“A boy just ran up the path.”} #sprecher:erzaehler
-    {rv_He} shouted that {rv_he} wants to be alone. #sprecher:erzaehler
+    {rv_Er} shouted that {rv_er} wants to be alone. #sprecher:erzaehler
 - else:
     The gondola sways uphill, over fir trees and marmot burrows, until it's above the clouds. #sprecher:erzaehler
 }

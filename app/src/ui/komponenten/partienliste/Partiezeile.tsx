@@ -35,6 +35,7 @@ import { GegnerBild } from "../gegner/GegnerBild";
 import { partiezahlen, type Seitenzahl } from "./partiezahlen";
 import { Stufenmarke } from "../gegner/Stufenmarke";
 import { ZEITARTZEICHEN } from "../bausteine/zeitartzeichen";
+import { zeitklassenname } from "../fortschritt/wertungstext";
 import { Variantenmarke } from "../varianten/VariantenHinweis";
 
 /** Größe der Figur für die gespielte Farbe (Bildpunkte). */
@@ -250,13 +251,22 @@ function Zahlen({ eintrag, kennung }: { eintrag: Partieeintrag; kennung: string 
   );
 }
 
-/** Teile der kleinen Zeile: „Blitz 3 + 2“, „25.10.2026“, „32 Züge“ (Einzahl „1 Zug“, ohne Uhr ohne Zeitart). */
+/** Teile der kleinen Zeile: „Blitz 3 + 2“, wahlweise „gewertet als Blitz“, „25.10.2026“, „32 Züge“ (Einzahl „1 Zug“, ohne Uhr ohne Zeitart). */
 function kleingedruckt(partie: Partie): string[] {
   const datum = datumText(new Date(partie.begonnen));
   const zuege = Math.ceil(partie.zuege.length / 2);
   const zugtext = t(zuege === 1 ? "spielen.partieZugEins" : "spielen.partieZuege", { zuege });
   const zeit = zeittext(partie);
-  return zeit ? [zeit, datum, zugtext] : [datum, zugtext];
+  const umgestuft = umgestufttext(partie);
+  if (!zeit) return [datum, zugtext];
+  return umgestuft ? [zeit, umgestuft, datum, zugtext] : [zeit, datum, zugtext];
+}
+
+/** „gewertet als Blitz“, wenn die genutzte Zeit die Partie herabgestuft hat; sonst null. */
+function umgestufttext(partie: Partie): string | null {
+  const klasse = partie.zeitklasse;
+  if (!klasse || klasse === wertungstempo(partie.einstellung.uhr)) return null;
+  return t("wertung.genutzteZeit.gewertetAls", { klasse: zeitklassenname(klasse) });
 }
 
 /** Die kleine Zeile; jeder Teil bleibt beisammen, umbrochen wird nur an „ · “. */

@@ -11,7 +11,8 @@
  */
 import { GEGNER, type Gegner } from "../../../engine/gegner";
 import { datumText, t } from "../../../i18n/sprache";
-import { WERTUNGSTEMPI, wertungstempo, type Wertungstempo } from "../../../spiel/elomodell";
+import { WERTUNGSTEMPI, type Wertungstempo } from "../../../spiel/elomodell";
+import { tempoDerPartie } from "../../../spiel/genutztezeit";
 import type { Partie } from "../../../spiel/partie";
 import { irgendwoBesiegt, type Besiegte } from "../../../speicher/besiegt";
 import type { ErsteSiege } from "../../../speicher/ersterSieg";
@@ -61,7 +62,7 @@ export function bilanzJeTempo(partien: readonly Partie[], bot: string): BilanzJe
   for (const partie of partien) {
     const ergebnis = ergebnisGegen(partie, bot);
     if (!ergebnis) continue;
-    const tempo = wertungstempo(partie.einstellung.uhr);
+    const tempo = tempoDerPartie(partie);
     je[tempo] = { ...je[tempo], [ergebnis]: je[tempo][ergebnis] + 1 };
   }
   return je;

@@ -4,6 +4,31 @@ Protokoll aller Entscheidungen mit Datum und Begründung. Die Entscheidungen bis
 stehen ausführlich im Pflichtenheft (Abschnitt „Entscheidungen vom 13.10.2026“) und im
 technischen Konzept; hier nur die Kurzfassung und alles, was danach dazukam.
 
+## Zeitklasse der Wertung nach genutzter Bedenkzeit (8.12.2026)
+
+Wunsch des Autors (8.12.2026): Wer Klassisch einstellt und nach drei Minuten fertig ist, hat
+geblitzt; die Partie gehört in die Blitz-Wertung. Nach jeder gewerteten Partie legt die App die
+Zeitklasse fest (spiel/genutztezeit.ts, aufgerufen beim Ablegen in speicher/partien.ts) und
+vermerkt sie an der Partie (`zeitklasse`). Wertung, besiegte Bots, Sammelalbum und Rivale lesen
+diese Klasse. Das gilt für alle gewerteten Partien, auch für Partien gegen Bots aus dem
+Abenteuer, die für die App zählen.
+
+- Regel wie im Abenteuer (regeln/zeitwertung.ts, 19.11.2026): genutzte Zeit = Grundzeit +
+  Zuschläge − Restzeit, Schnitt je eigenem Zug mal 40 Züge, Grenzen wie bei der Uhr.
+- Nur herabstufen, nie hinauf: Wer in Zeitnot gerät, hat trotzdem schnell gespielt.
+- Erst ab 20 eigenen Zügen: Ein frühes Matt oder eine frühe Aufgabe sagt nichts über das Tempo.
+- Vorgabe an. Abschaltbar unter Einstellungen, „Bots und Wertung“ (Spielvorlieben
+  `zeitklasseNachUhr`); dann zählt jede Partie in der Klasse der eingestellten Uhr.
+- Die Klasse wird am Ende festgelegt; ein späteres Umschalten ändert alte Partien nicht.
+- Die Partienliste zeigt „gewertet als Blitz“, wenn herabgestuft wurde.
+
+Dazu (Wunsch des Autors, 8.12.2026): Jeder Zug speichert die Restzeit des Ziehenden beim Ziehen
+(`Partiezug.uhrMs`, spiel/ablauf.ts; auch die simulierte Zeit des Bots). Daraus rechnet
+spiel/zugzeiten.ts die Uhr beim Nachspielen einer beendeten Partie, die Zeile „4:32 auf der Uhr
+· 3 s überlegt“ in den Momentkarten und den Uhrstand im PGN-Export ([%clk] nach dem Zuschlag wie
+bei Lichess). Das Feld ist optional; ältere Partien laden wie bisher und zeigen keine Zeiten. Der
+Autor erlaubt Änderungen am Speicherformat, solange es nur Beta-Tester gibt.
+
 ## Selbst geprüft (5.12.2026)
 
 Wunsch des Autors (5.12.2026): möglichst viele Punkte in docs/AUFGABEN_AUTOR.md selbst prüfen.

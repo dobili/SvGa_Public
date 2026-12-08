@@ -7,7 +7,7 @@ senken. Abhängigkeiten: pipeline/abenteuer/eingangstuer.py, pytest.
 from pipeline.abenteuer import eingangstuer as et
 
 # Stand 8.12.2026 abends (Spieltest-Helfer): nur senken.
-OBERGRENZE = 10
+OBERGRENZE = 0
 
 
 def test_offene_funde_unter_obergrenze():

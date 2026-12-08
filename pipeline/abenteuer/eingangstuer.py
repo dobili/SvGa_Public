@@ -53,7 +53,35 @@ DURCHGANG = (
     "abgang",
 )
 
-GEPRUEFT: dict[str, str] = {}
+GEPRUEFT: dict[str, str] = {
+    # Von Claude am Kartenbild geprüft (Spieltest-Helfer, 8.12.2026 abends): Tür ist da.
+    "ohne_tuer:crossroads-aussen:raststaetteTuer": (
+        "Diner-Tür mit Glasfeldern und Stufen im Bild (Kartenbild 8.12.2026, tuerbild S3); Tür fehlt nur "
+        "in den Bauteilen"
+    ),
+    "ohne_tuer:crossroads-aussen-gatter-offen:raststaetteTuer": ("wie crossroads-aussen"),
+    "ohne_tuer:ironwood-aussen:kantineTuer": (
+        "Doppeltür mit Stufen unter „CANTEEN“ im Bild (Kartenbild 8.12.2026); dem Gebäude fehlt nur die "
+        "Tür in den Bauteilen"
+    ),
+    "ohne_tuer:ironwood-aussen-meisterschaft:kantineTuer": ("wie ironwood-aussen"),
+    "ohne_tuer:ironwood-aussen-vermietet:kantineTuer": ("wie ironwood-aussen"),
+    "ohne_tuer:pelikaninsel-dorf:pfahlhausTuer": (
+        "rote Tür mit Treppe vom Steg im Bild (Kartenbild 8.12.2026); Tür fehlt nur in den Bauteilen"
+    ),
+    "ohne_tuer:port-delacroix-aussen:musikhausTuer": (
+        "verfallene Holztür unter „Maison de Musique“ im Bild (Kartenbild 8.12.2026); Tür fehlt nur in den "
+        "Bauteilen"
+    ),
+    "ohne_tuer:port-delacroix-aussen-musikhaus-neu:musikhausTuer": (
+        "wie port-delacroix-aussen (neues Musikhaus, Tür an derselben Stelle)"
+    ),
+    "ohne_tuer:weg-desert-summit-diner:hinterzimmerTuer": (
+        "Diner-Tür mit Glasfeldern, zwei Stufen davor (tuerbild S3, 8.12.2026); Tür fehlt nur in den "
+        "Bauteilen"
+    ),
+    "ohne_tuer:weg-desert-summit-diner-neon:hinterzimmerTuer": ("wie weg-desert-summit-diner"),
+}
 
 Rechteck = tuple[float, float, float, float]
 

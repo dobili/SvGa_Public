@@ -7,6 +7,10 @@ Figur nach Regel 1 am Platz). Neue Funde erst beheben (Fassung mit ``amplatz``, 
 """
 
 GEPRUEFT: dict[str, str] = {
+    "schwenk:okoro:desert-springs-antiquariat.kiste_keller": (
+        "Mr. Okoro steht rund um die Uhr hinter dem Tresen des Antiquariats (Tagesablauf 0 bis 0,"
+        " Dienst ohne Schlaf); Kiste sieben kommt aus dem Keller desselben Ladens (8.12.2026)."
+    ),
     "schwenk:darlene:crossroads-raststaette.eingang": (
         "Darlene steht rund um die Uhr am Platz hinter der Theke (Tagesablauf 0 bis 0, Dienst ohne Schlaf)."
     ),

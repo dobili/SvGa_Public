@@ -1415,6 +1415,7 @@
       "quelle": "spiel/eigene/bierbank_garnitur.png",
       "breite": 48,
       "hoehe": 32,
+      "platte": [2, 4, 46, 16],
       "kollision": true,
       "art": "tisch",
       "zustand": "neu",
@@ -1525,6 +1526,18 @@
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung)",
       "maske": [".....", "####.", "####.", "####.", "####.", "####."],
       "sortierlinie": 88
+    },
+    "sc12Schachuhr": {
+      "quelle": "spiel/eigene/schachuhr_klein.png",
+      "breite": 8,
+      "hoehe": 6,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "natur",
+      "begehbar": true,
+      "begehbar_grund": "liegt flach am Boden neben Sols Brett",
+      "beschreibung": "Kleine Schachuhr am Boden vor Sol auf dem Gipfel (wie rv16Schachuhr, Stil des Orts; Spieltest Akt 4, 115, 8.12.2026)"
     }
   }
 }

@@ -1419,6 +1419,11 @@
     {
       "moebel": "mf4Busch",
       "feld": [13, 46]
+    },
+    {
+      "moebel": "rv12Lastkahn",
+      "feld": [60, 44],
+      "wenn": "lastkahnFrei"
     }
   ],
   "ausloeser": [

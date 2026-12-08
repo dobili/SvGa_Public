@@ -570,6 +570,10 @@
     {
       "moebel": "gt7SteinRot",
       "feld": [33, 37]
+    },
+    {
+      "moebel": "gt12AmbossHufeisen",
+      "feld": [11, 21]
     }
   ],
   "ausloeser": [

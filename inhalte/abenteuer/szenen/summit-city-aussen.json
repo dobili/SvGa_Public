@@ -428,7 +428,7 @@
     },
     {
       "moebel": "wg4Wildblumen",
-      "feld": [8, 56]
+      "feld": [11, 57]
     },
     {
       "moebel": "wds6Wacholder",
@@ -595,11 +595,13 @@
     },
     {
       "moebel": "sc27Bierbank",
-      "feld": [30, 26]
+      "feld": [30, 26],
+      "id": "bierbank30"
     },
     {
       "moebel": "sc27Bierbank",
-      "feld": [42, 26]
+      "feld": [42, 26],
+      "id": "bierbank42"
     },
     {
       "moebel": "sc27Latschenkiefer",
@@ -1080,6 +1082,143 @@
       "feld": [0, 53],
       "versatz": [0, 2],
       "spiegeln": true
+    },
+    {
+      "moebel": "sc27Bierbank",
+      "feld": [23, 31],
+      "id": "fest1",
+      "wenn": "wardBleibGesehen und nicht drachenfestVorbei"
+    },
+    {
+      "moebel": "sc27Bierbank",
+      "feld": [42, 33],
+      "id": "fest2",
+      "wenn": "wardBleibGesehen und nicht drachenfestVorbei"
+    },
+    {
+      "moebel": "sc27Bierbank",
+      "feld": [38, 35],
+      "id": "fest3",
+      "wenn": "wardBleibGesehen und nicht drachenfestVorbei"
+    },
+    {
+      "moebel": "sc27Bierbank",
+      "feld": [27, 39],
+      "id": "fest4",
+      "wenn": "wardBleibGesehen und nicht drachenfestVorbei"
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "bierbank30",
+      "versatz": [-14, -4],
+      "wenn": "wardBleibGesehen und nicht drachenfestVorbei"
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "bierbank30",
+      "versatz": [0, -4],
+      "wenn": "wardBleibGesehen und nicht drachenfestVorbei"
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "bierbank30",
+      "versatz": [14, -4],
+      "wenn": "wardBleibGesehen und nicht drachenfestVorbei"
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "bierbank42",
+      "versatz": [-14, -4],
+      "wenn": "wardBleibGesehen und nicht drachenfestVorbei"
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "bierbank42",
+      "versatz": [0, -4],
+      "wenn": "wardBleibGesehen und nicht drachenfestVorbei"
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "bierbank42",
+      "versatz": [14, -4],
+      "wenn": "wardBleibGesehen und nicht drachenfestVorbei"
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "fest1",
+      "versatz": [-14, -4]
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "fest1",
+      "versatz": [0, -4]
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "fest1",
+      "versatz": [14, -4]
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "fest2",
+      "versatz": [-14, -4]
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "fest2",
+      "versatz": [0, -4]
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "fest2",
+      "versatz": [14, -4]
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "fest3",
+      "versatz": [-14, -4]
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "fest3",
+      "versatz": [0, -4]
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "fest3",
+      "versatz": [14, -4]
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "fest4",
+      "versatz": [-14, -4]
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "fest4",
+      "versatz": [0, -4]
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "fest4",
+      "versatz": [14, -4]
+    },
+    {
+      "moebel": "ws5AutoBlau",
+      "feld": [7, 54],
+      "wenn": "nadelSummitCity und nicht abschiedSummitGesehen"
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "feld": [11, 10],
+      "versatz": [2, 4],
+      "kollision": false,
+      "begehbar_grund": "Brett liegt flach am Boden vor Sol"
+    },
+    {
+      "moebel": "sc12Schachuhr",
+      "feld": [10, 10],
+      "versatz": [10, 6]
     }
   ],
   "ausloeser": [

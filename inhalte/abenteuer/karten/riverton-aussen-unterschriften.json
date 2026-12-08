@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 309,
+ "nextobjectid": 310,
  "layers": [
   {
    "id": 1,
@@ -19421,6 +19421,34 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      }
+     ]
+    },
+    {
+     "id": 309,
+     "name": "rv12Lastkahn",
+     "type": "moebel",
+     "x": 960,
+     "y": 704,
+     "width": 112,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "lastkahnFrei"
       }
      ]
     }

@@ -9842,3 +9842,14 @@ Das Bild (Dutt, Brille, grünes T-Shirt) zeigt eine Frau, der Text sagte „jung
 bleiben (`erik`, `alt-erik`, `botErik`, `geschwisterMaraErik`), geändert sind Anzeigename,
 Pronomen und Beschreibung in App und Abenteuer (de und en). Mara ist die ältere Schwester von
 Erika.
+
+## Schlussrunde „Text gegen Bild“: Bilder statt gekürzter Texte (8.12.2026)
+
+Wunsch des Autors: in der Schlussrunde alle offenen Bildwünsche „Text gegen Bild“ der Akte 1 bis 4
+und des Nachspiels automatisch erledigen, bei Bildern großzügig. 31 neue Bilder (Gemini zeichnet
+nur, Regel 7a; flache Teile selbst gezeichnet) mit Kollision und Tiefe in 30 Szenen, dazu ein neuer
+Innenraum (Eisenwarenladen Silicon Bay, der Dialog und das Quest-Ziel der Batterie liegen jetzt
+drinnen) und die Linse im Wärterhaus (Abe kommt mit eigener Kennung `abeWaerterhaus` herein).
+Dinge, die nur zu einem Stand der Geschichte passen (Festtische, Kameras, Busse, Lastkahn, Auto),
+tragen `wenn`. Liste mit Lösung und Offenem: `docs/spiel/auftraege/schluss_bilder.md`. Offen
+bleiben Figurenbilder (PixelLab) und Funde, die einen weiteren Innenraum oder Logik brauchen.

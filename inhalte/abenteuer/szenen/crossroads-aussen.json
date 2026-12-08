@@ -83,7 +83,7 @@
     },
     {
       "moebel": "cr7WegweiserStaedte",
-      "feld": [28, 16]
+      "feld": [28, 15]
     },
     {
       "moebel": "cc3ZaunEnde",
@@ -940,7 +940,7 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "fz11BusAb",
+      "moebel": "cr12WerksbusRost",
       "feld": [4, 28],
       "bauteil_ok": true
     },

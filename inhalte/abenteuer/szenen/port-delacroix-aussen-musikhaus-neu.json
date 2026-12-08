@@ -664,11 +664,12 @@
     },
     {
       "moebel": "pdEimer",
-      "feld": [53, 30]
+      "feld": [53, 30],
+      "id": "eimer"
     },
     {
       "moebel": "pdSeil",
-      "feld": [54, 32]
+      "feld": [52, 33]
     },
     {
       "moebel": "pd6DielenNass",
@@ -1048,6 +1049,14 @@
       "moebel": "mf27DachKlimageraet",
       "auf": "th",
       "versatz": [-28, -47]
+    },
+    {
+      "moebel": "pd12BootKieloben",
+      "feld": [53, 31]
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "eimer"
     }
   ],
   "ausloeser": [
@@ -1144,7 +1153,8 @@
     { "name": "botOle", "feld": [55, 17] },
     {
       "name": "batiste",
-      "feld": [54, 30]
+      "feld": [54, 30],
+      "blick": "links"
     },
     {
       "name": "arceneaux",

@@ -179,9 +179,9 @@ A board with three diagrams hangs at the pier: “In the endgame the king is a p
 In the keeper's house lies an old lens of thick glass, as big as a plate. #sprecher:erzaehler
 {not abeVorgestellt:
     ~ abeVorgestellt = true
-    A man with a netting needle stands in the doorway. Abe Lindgren, I look after the tower here. #sprecher:abe #stimmung:laechelt #gehe:abe>held
+    A man with a netting needle stands in the doorway. Abe Lindgren, I look after the tower here. #sprecher:abe #stimmung:laechelt #gehe:abeWaerterhaus>held
 }
-That one brought a hundred ships home. Take it with you. #sprecher:abe #stimmung:laechelt #gehe:abe>held
+That one brought a hundred ships home. Take it with you. #sprecher:abe #stimmung:laechelt #gehe:abeWaerterhaus>held
 I've got a new one. #sprecher:abe #stimmung:laechelt
 ~ gibFund("leuchtturmlinse")
 -> END

@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 142,
+ "nextobjectid": 143,
  "layers": [
   {
    "id": 1,
@@ -9839,6 +9839,29 @@
        "name": "tiefe",
        "type": "int",
        "value": 616
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 142,
+     "name": "gt12AmbossHufeisen",
+     "type": "moebel",
+     "x": 176,
+     "y": 336,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 344
       },
       {
        "name": "kollision",

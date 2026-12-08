@@ -677,6 +677,24 @@
       "moebel": "ca7Banner",
       "auf": "arena",
       "versatz": [0, 64]
+    },
+    {
+      "moebel": "sbFoodtruck",
+      "feld": [21, 39]
+    },
+    {
+      "moebel": "ca12KleinbusRiverton",
+      "feld": [25, 44]
+    },
+    {
+      "moebel": "cr12WerksbusRost",
+      "feld": [59, 39],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "ds30PickupAlt",
+      "feld": [54, 40],
+      "bauteil_ok": true
     }
   ],
   "ausloeser": [
@@ -929,10 +947,10 @@
     {
       "name": "student",
       "typ": "statist",
-      "feld": [60, 45],
+      "feld": [57, 46],
       "eigenschaften": {
-        "von": "60,45",
-        "bis": "60,45",
+        "von": "57,46",
+        "bis": "57,46",
         "tun": "liest im Stehen ein dickes Buch",
         "wann": "tag",
         "sagt": "statist.capitalArena.aussen.student"
@@ -1056,9 +1074,9 @@
     {
       "name": "eichhoernchen",
       "typ": "tier",
-      "feld": [60, 43],
+      "feld": [63, 43],
       "eigenschaften": {
-        "von": "55,43",
+        "von": "62,43",
         "bis": "66,44",
         "verhalten": "flitzen"
       }
@@ -1086,7 +1104,7 @@
       }
     }
   ],
-  "zustand": ["neu", "gebraucht"],
-  "stil": ["klassisch", "modern", "natur"],
+  "zustand": ["neu", "gebraucht", "alt"],
+  "stil": ["klassisch", "modern", "natur", "rustikal"],
   "markierung": ["s"]
 }

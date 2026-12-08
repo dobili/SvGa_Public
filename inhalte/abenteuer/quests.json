@@ -3838,7 +3838,7 @@
             "knoten": "silicon-bay-aussen.eisenwaren_batterie"
           },
           "ziel": {
-            "karte": "siliconBay.altstadt",
+            "karte": "siliconBay.eisenwaren",
             "objekt": "eisenwaren"
           },
           "wirkungen": [

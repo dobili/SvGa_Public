@@ -2148,6 +2148,92 @@
       ],
       "maske_fein_von_hand": "Claude, Ansicht 8.12.2026: Schränkchen an der Wand (unterste 12 Pixel)",
       "sortierlinie": 47
+    },
+    "gt12Postfaecher": {
+      "quelle": "spiel/eigene/postfaecher.png",
+      "breite": 32,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "regal",
+      "blick": "unten",
+      "zustand": "alt",
+      "stil": "klassisch",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        ".#######",
+        ".#######",
+        ".#######",
+        ".#######",
+        "........",
+        "........"
+      ],
+      "sortierlinie": 40,
+      "maske_fein_von_hand": "wie cc4Archivregal (gleiche Vorlage und Größe, Claude am vergrößerten Bild 8.12.2026)",
+      "beschreibung": "Postfächer aus dunklem Holz mit Briefen und Bündeln (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Post Ghost Town soll sich vom Hotel unterscheiden, Spieltest Akt 4, 202 bis 207)"
+    },
+    "gt12Postschalter": {
+      "quelle": "spiel/eigene/postschalter.png",
+      "lauf": "waagrecht",
+      "breite": 80,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "tresen",
+      "blick": "unten",
+      "zustand": "alt",
+      "stil": "rustikal",
+      "beschreibung": "Postschalter: Holztheke wie gt14Theke5 mit Messinggitter, zwei Schalteröffnungen und Schild (selbst gezeichnet, flach, werkzeuge/schluss_flach_0812.py, 8.12.2026)",
+      "maske_fein": [
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "####################",
+        "####################",
+        "####################",
+        "####################",
+        "####################",
+        "####################",
+        "####################"
+      ],
+      "maske_fein_von_hand": "Kontur wie gt14Theke5 (Platte sperrt ab der Zelle unter der hinteren Kante, y 20), das Gitter darüber steht auf der Platte und sperrt nicht zusätzlich; Claude 8.12.2026",
+      "sortierlinie": 46
+    },
+    "gt12Schluesselbrett": {
+      "quelle": "spiel/eigene/schluesselbrett.png",
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "alt",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Wand",
+      "beschreibung": "Schlüsselbrett der Hotelrezeption: zwei Reihen Messinghaken, acht Schlüssel mit roten Anhängern (selbst gezeichnet, flach, werkzeuge/schluss_flach_0812.py, 8.12.2026)"
+    },
+    "gt12AmbossHufeisen": {
+      "quelle": "spiel/eigene/amboss_hufeisen.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "werkzeug",
+      "blick": "keine",
+      "zustand": "verwittert",
+      "stil": "rustikal",
+      "beschreibung": "Rostiger Amboss auf einem Holzklotz im Sand, ein Hufeisen darauf (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Spieltest Akt 4, 188)",
+      "maske_fein": [
+        "....",
+        "....",
+        ".##.",
+        ".##."
+      ],
+      "maske_fein_von_hand": "Kontur: Holzklotz und Amboss sperren unten mittig, der Sand ringsum ist begehbar; Claude 8.12.2026",
+      "sortierlinie": 14
     }
   }
 }

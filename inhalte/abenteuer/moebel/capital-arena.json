@@ -5774,6 +5774,74 @@
         "############"
       ],
       "sortierlinie": 24
+    },
+    "ca12KleinbusRiverton": {
+      "quelle": "spiel/eigene/kleinbus_riverton.png",
+      "lauf": "senkrecht",
+      "breite": 48,
+      "hoehe": 64,
+      "kollision": true,
+      "art": "fahrzeug",
+      "blick": "unten",
+      "zustand": "gebraucht",
+      "stil": "modern",
+      "maske_fein": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "..########..",
+        "..########..",
+        "..#########.",
+        "..########..",
+        "..########..",
+        "..########..",
+        "..########..",
+        "..########..",
+        "..########..",
+        "...######..."
+      ],
+      "maske_fein_von_hand": "wie ws5AutoGrau (LimeZu-Auto gleicher Größe und Form; Claude 8.12.2026)",
+      "sortierlinie": 60,
+      "beschreibung": "Grüner Kleinbus mit RIVERTON aus Klebeband auf dem Dach (LimeZu Car_Down_17 flach nachgearbeitet, werkzeuge/schluss_flach_0812.py, Spieltest Akt 4, 248, 8.12.2026)"
+    },
+    "ca12Scheinwerfer": {
+      "quelle": "spiel/eigene/scheinwerfer.png",
+      "breite": 16,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "lampe",
+      "blick": "unten",
+      "zustand": "neu",
+      "stil": "modern",
+      "leuchtet": true,
+      "beschreibung": "Bühnenscheinwerfer auf Stativ (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Turnierhalle: „Tribünen im Kreis, Scheinwerfer“, Spieltest Akt 4, 249)",
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        ".##.",
+        ".##."
+      ],
+      "maske_fein_von_hand": "Kontur: nur der runde Fuß sperrt; Claude 8.12.2026",
+      "sortierlinie": 30
+    },
+    "ca12Wandbildschirm": {
+      "quelle": "spiel/eigene/wandbildschirm.png",
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "neu",
+      "stil": "modern",
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Wand",
+      "beschreibung": "Flachbildschirm an der Wand mit laufender Partie (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Turnierhalle: „An den Wänden laufen Partien“, Spieltest Akt 4, 249)"
     }
   }
 }

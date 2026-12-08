@@ -34,7 +34,8 @@
     },
     {
       "moebel": "gt7Theke",
-      "feld": [2, 5]
+      "feld": [2, 5],
+      "id": "theke"
     },
     {
       "moebel": "gt7Klavier",
@@ -155,6 +156,11 @@
     {
       "moebel": "gt10Abzeichen",
       "feld": [14, 4]
+    },
+    {
+      "moebel": "gt7Laterne",
+      "auf": "theke",
+      "versatz": [36, -5]
     }
   ],
   "ausloeser": [

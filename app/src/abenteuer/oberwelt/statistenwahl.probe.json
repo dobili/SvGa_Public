@@ -86,8 +86,8 @@
         },
         {
           "name": "student",
-          "x": 60,
-          "y": 45,
+          "x": 57,
+          "y": 46,
           "tun": "liest im Stehen ein dickes Buch",
           "bild": null,
           "rolle": null,
@@ -132,7 +132,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.rentner"
+          "erwartet": "statist.jugend"
         },
         {
           "name": "schuelerin",

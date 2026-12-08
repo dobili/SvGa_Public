@@ -79,10 +79,10 @@ Der Feldweg neben den Gleisen endet an einem Bahnhof aus rotem Backstein. Es beg
 === ankunft ===
 // Kapitel 18: laut, nass, lebendig. Musik und Regen kommen von der Karte (riverton, regen).
 ~ ankunftRivertonGesehen = true
-Riverton riecht nach Regen auf Stein. Backstein, rot und rußig, Feuerleitern, Schornsteine, aus denen nichts mehr kommt. #sprecher:erzaehler
-Ein Bus hupt. Jemand ruft über die Straße nach einem Earl. #sprecher:erzaehler #schwenk:held
+Riverton riecht nach Regen auf Stein. Hinter dem Park Reihenhäuser aus Backstein, rot und rußig. #sprecher:erzaehler #schwenk:rv01ReihenhausZiegel
+Irgendwo hupt ein Bus. Jemand ruft über die Straße nach einem Earl. #sprecher:erzaehler
 Aus zwei Fenstern kommen zwei Musiken und streiten sich. #sprecher:erzaehler
-Hier bin ich geboren. Also fast. #sprecher:juno #stimmung:froh
+Hier bin ich geboren. Also fast. #sprecher:juno #stimmung:froh #schwenk:held
 Meine Cousine. Die ist hier geboren. #sprecher:juno #stimmung:froh
 An jeder Laterne ein Plakat, sauber und glänzend auf dem nassen Stein: „Perfect Move Park. Schach für alle. Ohne Wartezeit.“ #sprecher:erzaehler #schwenk:rv12LaternePlakat
 Ohne Wartezeit. Als wäre das Warten nicht das Schönste daran. #sprecher:ambrose #stimmung:laechelt
@@ -110,7 +110,7 @@ Zurück auf den Feldweg am Bahndamm. Der Zug wäre schneller, aber der Weg ist s
     -> kanalweg_heim
 }
 {nadelRiverton > 0:
-    Der Treidelpfad am Kanal führt nach Ironwood. Zu Fuß ist es weit, mit dem Rad geht es schneller. #sprecher:erzaehler
+    Der Treidelpfad am Kanal führt nach Ironwood. Zu Fuß ist es ein gutes Stück. #sprecher:erzaehler
     // Spieltest Akt 2 (8.12.2026, Bündel G): Wer schon in Ironwood war, hört keinen Erstbesuch.
     {not abschiedGesehen and not ankunftIronwoodGesehen:
         Ironwood. Dort riecht die Luft nach Eisen, sagt man. #sprecher:ambrose #stimmung:laechelt
@@ -291,8 +291,8 @@ Sie machen keine Fehler. Das ist der Punkt. #sprecher:victor #stimmung:bitter
 - bildschirmtischeGesehen: -> bildschirmtische_wieder
 }
 ~ bildschirmtischeGesehen = true
-Auf der Wiese stehen sechs Tische in einer Reihe, weiß, mit Bildschirmen, die {wetter == "schnee":im Schneetreiben|im Regen} leuchten. Über jedem ein kleines Dach aus Glas. #sprecher:erzaehler #musik:konzern.flaeche
-Auf einem läuft eine Partie. Niemand sitzt davor. #sprecher:erzaehler
+Auf der Wiese stehen Tische mit Bildschirmen, {wetter == "schnee":im Schneetreiben|im Regen}.{nadelIronwood >= 1: Einer der Bildschirme ist zersplittert.} #sprecher:erzaehler #musik:konzern.flaeche
+Auf den anderen laufen Partien. Niemand sitzt davor. #sprecher:erzaehler
 Die Figuren ziehen von selbst, wie Wasser einen Hang hinunter. #sprecher:erzaehler
 * [„Ambrose?“]
     Er dreht sich nicht um. #sprecher:erzaehler

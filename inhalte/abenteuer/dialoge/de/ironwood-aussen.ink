@@ -74,12 +74,12 @@ VAR ablauf = "szene"
 // einem langsamen Schlag, dazu das Fauchen des Hochofens in Abständen; Lichtwechsel orange.
 Ironwood ist grau. Nicht hässlich. #sprecher:erzaehler #musik:ironwood
 Grau, wie Dinge grau sind, die gearbeitet haben. #sprecher:erzaehler
-Reihenhäuser, eins am anderen, alle gleich, mit schmalen Treppen und Eisengeländern. #sprecher:erzaehler #schwenk:iw5Reihenhaus
+Reihenhäuser, eins am anderen, mit Treppen vor den Türen. #sprecher:erzaehler #schwenk:iw5Reihenhaus
 Über den Hallen leuchtet der Himmel orange auf. Einen Atemzug später kommt das Geräusch, ein tiefes Fauchen. #sprecher:erzaehler #klang:hochofen #licht:ironwood
 {verbotGesehen:
     Auf den Gehwegen malen Kinder Schachbretter mit Kreide. Richtige, acht mal acht. #sprecher:erzaehler #schwenk:iw5Kreidebrett
-    Die können hier zählen. #sprecher:juno #stimmung:laechelt
-    Ich zähl die Kreidebretter. Elf! Ironwood ist ein Brett. #sprecher:juno #stimmung:laechelt
+    Die können hier zählen. #sprecher:juno #stimmung:laechelt #schwenk:juno
+    Ich zähl die Kreidebretter. Ironwood ist ein Brett. #sprecher:juno #stimmung:laechelt
     -> END
 }
 ~ verbotGesehen = true
@@ -117,15 +117,15 @@ Zurück zur Eisenbrücke und dem Kanalweg nach Riverton. #sprecher:erzaehler
 
 === haustuer_ruth ===
 {elmStreetBekannt:
-    Elm Street, Nummer zehn. Das Eckhaus mit dem grünen Geländer. #sprecher:erzaehler #musik:aus #geraeusch:schritte_pflaster
-    Du klingelst. Drinnen schlurfen Hausschuhe. #sprecher:erzaehler
+    Elm Street, Nummer zehn. Das braune Haus mit den Blumenkästen. #sprecher:erzaehler #musik:aus #geraeusch:schritte_pflaster
+    Du klopfst. Drinnen schlurfen Hausschuhe. #sprecher:erzaehler
 - else:
-    Reihenhäuser, eins am anderen, alle gleich. Nur das Eckhaus hat ein grünes Geländer. #sprecher:erzaehler
+    Reihenhäuser, eins am anderen. Vor einem braunen Haus stehen Blumenkästen. #sprecher:erzaehler
 }
 -> END
 
 === bus_riverton ===
-Der Bus nach Riverton fährt am Bahnhof ab. Er braucht zwanzig Minuten. #sprecher:erzaehler
+Der Bus nach Riverton fährt an der Haltestelle an der Schnellstraße ab. Er braucht zwanzig Minuten. #sprecher:erzaehler
 Zu Fuß, am Kanal entlang, dauert es länger. #sprecher:erzaehler
 * [Einsteigen]
     Der Bus rumpelt über die Brücke. Unten glitzert der Kanal. #sprecher:erzaehler #szenenbild:busKanalbruecke
@@ -345,7 +345,7 @@ Sie tragen die Kisten zum Lieferwagen. #sprecher:erzaehler
 // Kapitel 29, Ende von Akt 2: Victors Thema zum ersten Mal unsicher; bei „J. H.“ Ambroses und
 // Victors Thema gleichzeitig. Ambrose legt diesmal die Hand auf die Niete (Kapitel 24 nur darüber).
 ~ einladungGesehen = true
-An der alten Stahlbrücke über den Kanal, am Ortsrand. {rivale} kommt allein, ohne Tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend
+An der alten Stahlbrücke über den Kanal, am Ortsrand. {rivale} kommt allein, ohne Tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victor>7,29
 {rv_Er} weiß nicht, wohin mit den Händen. #sprecher:erzaehler
 {held}. #sprecher:victor #stimmung:nachdenklich
 Du hast vier. #sprecher:victor #stimmung:nachdenklich
@@ -358,7 +358,7 @@ Komm. Dann siehst du, wogegen du spielst. #sprecher:victor #stimmung:nachdenklic
 {rv_Er} geht nicht. {rv_Er} sieht auf das Geländer zwischen euch. #sprecher:erzaehler #bild:aus
 Mehr als drei Sekunden. #sprecher:erzaehler #pause:3
 Und vielleicht sagst du mir dann, ob ich auf der richtigen Seite stehe. #sprecher:victor #stimmung:muede
-{rv_Er} steigt in den Bus an der Schnellstraße, ohne sich umzusehen. Die Rücklichter werden kleiner im Schneetreiben. #sprecher:erzaehler #figur:victor:aus
+{rv_Er} geht zur Schnellstraße, ohne sich umzusehen, und ist bald nicht mehr zu sehen. #sprecher:erzaehler #figur:victor:aus
 {rivalin:Eine Hale, die|Ein Hale, der} fragt. Das ist neu. #sprecher:ambrose #stimmung:ueberrascht
 Auf dem ersten Pfosten des Geländers, klein und sauber: J. H. #sprecher:erzaehler
 Ambrose legt die Hand darauf. Diesmal lässt er sie dort. #sprecher:erzaehler #musik:ambrose.victor
@@ -369,7 +369,7 @@ Was für ein unerträglicher, gewissenhafter Mensch. #sprecher:ambrose #stimmung
     Und er hat mir geschrieben. #sprecher:ambrose #stimmung:riss
 }
 // Spieltest Akt 2 (8.12.2026, Bündel G): Juno folgt als Begleiterin und steht schon da.
-Juno hat ein paar Schritte weiter am Geländer gewartet, das Tagebuch unter der Jacke. #sprecher:erzaehler
+Juno hat ein paar Schritte weiter gewartet, das Tagebuch unter der Jacke. #sprecher:erzaehler
 Was hat {rv_er} gewollt? #sprecher:juno #stimmung:nachdenklich
 * [Ihr die Karte zeigen]
 - Sie liest. Sie schlägt das Tagebuch auf und schreibt quer über die Seite: „Silicon Bay“. #sprecher:erzaehler

@@ -57,6 +57,7 @@ VAR wegRivertonIronwoodTafelVersucht = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = "tag"
 VAR ablauf = "szene"
 // Nach dem Abspann, Abenteuer 6 „Bitte klopfen“ (docs/spiel/34_Nach_dem_Abspann.md): epilogGesehen
 // setzt maple-falls-dachboden.ink, die Ausgänge der Fensterpartie und der Partie gegen Eli die Hülle
@@ -135,13 +136,13 @@ On an old wooden shelter where no bus stops anymore hangs a tin puzzle board: �
 
 === fund_zahnrad ===
 {zahnradGefunden:
-    Crows sit on the fence of the empty factory. They watch you go as if they were in charge here. #sprecher:erzaehler
+    Behind the fence stands the empty factory. Nobody is inside. #sprecher:erzaehler #schwenk:wr12Fabrikruine
     -> END
 }
 ~ zahnradGefunden = true
-A factory of red brick, and nobody inside. Windows without glass. #sprecher:erzaehler
+A factory of red brick, and nobody inside. Windows without glass. #sprecher:erzaehler #schwenk:wr12Fabrikruine
 A tree is growing out of the chimney. #sprecher:erzaehler
-By the fence lies a gear wheel as big as a hand. #sprecher:erzaehler
+By the fence lies a gear wheel as big as a hand. #sprecher:erzaehler #schwenk:held
 ~ gibFund("zahnrad")
 {not abschiedGesehen:
     A wheel that no longer turns any other. #sprecher:ambrose #stimmung:nachdenklich
@@ -172,14 +173,14 @@ The builder. He signed everything – show-off! #sprecher:juno #stimmung:lacht
     By now you know whose bridge this is. #sprecher:erzaehler
     ->->
 }
-Ambrose looks at the letters. His face is empty. #sprecher:erzaehler #bild:aus
+Ambrose looks at the letters. His face is empty. #sprecher:erzaehler #bild:aus #geist:ambrose
 Like a room someone has just walked out of. #sprecher:erzaehler
 * [“Ambrose?”]
 - A bridge builder. There are many. #sprecher:ambrose #stimmung:still
 * [“You said he was a bridge builder. From the north.”]
 - There are many bridges. #sprecher:ambrose #stimmung:still
 The wind whistles through the triangles. #sprecher:erzaehler #pause
-Ambrose stays at the railing a moment longer. One hand stretched out, just above the iron, not touching it. #sprecher:erzaehler
+Ambrose stays at the railing a moment longer. One hand stretched out, just above the iron, not touching it. #sprecher:erzaehler #geist:ambrose
 ->->
 
 // ---------------------------------------------------------------- Der Zeitnot-Trick
@@ -203,7 +204,7 @@ And thousands of rivets, round heads in straight rows. #sprecher:erzaehler
 // Lektorat 27.11.2026: Nach den Nieten kennt Juno den Erbauer schon als „J. H.“.
 {nietenkopfGefunden:This J. H. Who builds something like this?|Who builds something like this?} #sprecher:juno #stimmung:ueberrascht
 * [“Someone who leaves nothing to chance.”]
-- You don't know why you said that. Ambrose is very quiet. #sprecher:erzaehler #pause
+- You don't know why you said that. Ambrose is very quiet. #sprecher:erzaehler #pause #geist:ambrose
 Then he talks about something else entirely, a little too fast. #sprecher:erzaehler
 In the coffeehouse there was a trick. You'd act as if your opponent's candle were already burning down. #sprecher:ambrose #stimmung:laechelt
 You'd look at it. You'd sigh. #sprecher:ambrose #stimmung:laechelt
@@ -211,7 +212,7 @@ He'd believe it, and he'd hurry. #sprecher:ambrose #stimmung:laechelt
 * [“Isn't that cheating?”]
 - It's theater. Your opponent sees the same candle you do. #sprecher:ambrose #stimmung:laechelt
 // Ambrose kann nichts anfassen (Karten als Sammelbilder, 3.12.2026): Er zeigt auf die Karte.
-He points to a card wedged between two girders. On it a child with a speech bubble full of stars, and opposite, someone moving in a hurry. #sprecher:erzaehler
+He points to a card wedged between two girders. On it a child with a speech bubble full of stars, and opposite, someone moving in a hurry. #sprecher:erzaehler #geist:ambrose
 ~ gibKarte("grossesMaul")
 It's not entirely clean. If you play it, your pin shines a little less. #sprecher:ambrose #stimmung:nachdenklich
 I'm telling you because I never told anyone back then. #sprecher:ambrose #stimmung:nachdenklich
@@ -226,7 +227,7 @@ I learned that late. Then I was dead. #sprecher:ambrose #stimmung:alt
 // ---------------------------------------------------------------- Kanalweg: Ansehen (Runde 6)
 
 === meilenstein ===
-A milestone of red sandstone, half sunk in the grass: “Mile 0”. From here on, the canal counts. #sprecher:erzaehler
+A milestone of red sandstone, half sunk in the {wetter == "schnee":snow|grass}: “Mile 0”. From here on, the canal counts. #sprecher:erzaehler #schwenk:wr12Meilenstein
 -> END
 
 === rast_kanal ===
@@ -357,8 +358,8 @@ On the note on the door, he crosses out “Really.” #sprecher:erzaehler
 -> END
 
 === aussicht_tal ===
-Below you the canal runs wide and slow to the south. Far off, chimneys stand in the haze. #sprecher:erzaehler
-Smoke rises from one of them. #sprecher:erzaehler
+Below you the canal runs wide and slow to the south. #sprecher:erzaehler
+Ironwood lies beyond the haze. Now and then a deep roar comes from there. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Ereignis „Die Brückenbauern“
@@ -400,6 +401,7 @@ The password is “Rd8”. #sprecher:erzaehler
 
 === brueckenbauern ===
 {not amplatz: -> brueckenbauern_unterwegs}
+{tageszeit == "abend" or tageszeit == "nacht": -> brueckenbauern_feierabend}
 {gefundenKreide1 == false:
     // Spieltest P6 Akt 2 (8.12.2026): Nach der Nadel in Ironwood sind die Klapptische weggeräumt
     // (Fassung ohne-tische, orte.json); Dime spielt dann im Stehen.
@@ -512,4 +514,10 @@ A little tin finch hangs at the foot of the bridge. Beneath it, in the gap betwe
 === brueckenbauern_unterwegs ===
 Dime sits on the bench at the canal bus stop, flat cap pulled low, talking to a pigeon. #sprecher:erzaehler
 The tables under the bridge are closed for the day. I'm not; I'm still talking. #sprecher:dime #stimmung:lacht
+-> END
+
+=== brueckenbauern_feierabend ===
+// Strenge Nachprüfung Akt 2 (8.12.2026): Der Auslöser unter der Brücke läuft auch, wenn Dime nach
+// seinem Tagesablauf am Kanalweg sitzt (ab 18 Uhr). Dann ist er hier nicht.
+Nobody is under the bridge. In the evening Dime sits by the canal path, talking to the pigeons. #sprecher:erzaehler
 -> END

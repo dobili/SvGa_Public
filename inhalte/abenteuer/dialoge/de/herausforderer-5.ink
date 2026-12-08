@@ -493,7 +493,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_johanna_erst ===
 ~ getroffenBotJohanna = true
-Eine junge Frau bremst ihr Skateboard mit der Ferse und springt ab. #sprecher:erzaehler
+Eine junge Frau mit aufgeschürften Knien kommt herüber, die Hände in den Taschen. #sprecher:erzaehler
 Yo! Johanna. Ich bin übers Wochenende aus Ironwood rübergekommen, weil der Platz hier so schön glatt ist. #sprecher:botJohanna #stimmung:lacht
 Am Brett lasse ich den König in der Mitte und stürme mit den Bauern vor. Sieht wild aus. Ist es auch. #sprecher:botJohanna #stimmung:lacht
 Meine Schwester Jana wohnt in Ironwood im blauen Stadthaus und träumt von schönen Zügen. Ich träume vom Vorwärtsgehen. #sprecher:botJohanna #stimmung:laechelt

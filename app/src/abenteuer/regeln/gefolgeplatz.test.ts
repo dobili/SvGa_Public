@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { Spur } from "./gefolge";
-import { folgeziel, freiesFeldBeim, schritteVom } from "./gefolgeplatz";
+import { folgeziel, freiesFeldBeim, schritteVom, verdecktHelden } from "./gefolgeplatz";
 
 const HELD = { x: 5, y: 5 };
 const WIESE = () => true;
@@ -92,5 +92,44 @@ describe("folgeziel", () => {
       return f;
     });
     expect(felder[0]).not.toEqual(felder[1]);
+  });
+});
+
+describe("Begleiter im Gespräch verdecken den Helden nie (Akt-2-Nachprüfung S2, 8.12.2026)", () => {
+  // Enge Stelle: Held (5, 5) spricht nach oben; links neben ihm steht eine Figur (4, 5). Begehbar
+  // sind nur sein Feld, das Feld vor ihm (5, 6) und das schräg links davor (4, 6).
+  const offen = (x: number, y: number) =>
+    (x === 5 && y === 5) || (x === 5 && y === 6) || (x === 4 && y === 6);
+  const besetzt = (x: number, y: number) => (x === 5 && y === 5) || (x === 4 && y === 5);
+  const frei = (x: number, y: number) => offen(x, y) && !besetzt(x, y);
+  const lage = {
+    held: HELD,
+    blick: "oben" as const,
+    ziel: { x: 5, y: 6 },
+    aktuell: { x: 5, y: 6 },
+  };
+
+  it("erkennt das Feld des Helden und das direkt davor", () => {
+    expect(verdecktHelden({ x: 5, y: 5 }, HELD)).toBe(true);
+    expect(verdecktHelden({ x: 5, y: 6 }, HELD)).toBe(true);
+    expect(verdecktHelden({ x: 4, y: 5 }, HELD)).toBe(false);
+    expect(verdecktHelden({ x: 5, y: 4 }, HELD)).toBe(false);
+  });
+
+  it("tritt im Gespräch zur Seite statt vor den Helden", () => {
+    const feld = folgeziel({ ...lage, andere: besetzt }, frei, offen);
+    expect(verdecktHelden(feld, HELD)).toBe(false);
+    expect(feld).toEqual({ x: 4, y: 6 });
+  });
+
+  it("nimmt im Gespräch auf freier Wiese ein Seitenfeld", () => {
+    const wiese = (x: number, y: number) => !besetzt(x, y);
+    const feld = folgeziel({ ...lage, andere: besetzt }, wiese, WIESE);
+    expect(feld.y).toBe(HELD.y);
+    expect(Math.abs(feld.x - HELD.x)).toBe(1);
+  });
+
+  it("geht unterwegs (ohne Gespräch) weiter der Spur nach", () => {
+    expect(folgeziel(lage, frei, offen)).toEqual({ x: 5, y: 6 });
   });
 });

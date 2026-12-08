@@ -372,5 +372,5 @@ On the bench next to {harlanGetroffen:Mr. Harlan|the man with the magnifying spe
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === harlan_unterwegs ===
 Mr. Harlan is sitting outside on the green bench under the station sign, winding his pocket watch. #sprecher:erzaehler
-The big clock runs without me. It has to learn that. #sprecher:harlan #stimmung:laechelt
+{~The big clock runs without me. It has to learn that.|Out here it ticks louder. Or I hear better.} #sprecher:harlan #stimmung:laechelt
 -> END

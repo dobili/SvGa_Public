@@ -1030,3 +1030,10 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Rätseltafel aus Blech statt des Holzhäuschens. Ironwood: Straßenbrücke mit grünem,
       genietetem Stahlgeländer („alte Stahlbrücke“), blauer Bus an der Haltestelle bis zur
       Abfahrt nach Silicon Bay. Passt es?
+- [ ] N3303. **Akt 3 und 4, Bilder aus dem Spieltest:** Summit City, Wards Hütte: Thermometer
+      und leerer Haken (mit hellem Fleck an der Wand) liegen jetzt dort, wo Ward von ihnen
+      spricht; Holz bis unter die Decke, Teekanne auf der Kommode. Bergladen: drei gerahmte
+      Gipfelkarten über der Theke. Silicon Bay, Akademie: Fernsehkamera neben Novas Ringlicht.
+      Port Delacroix: Henris Werkstatt mit ovalem Foto, Musikhaus-Ruine mit schief hängendem
+      Schild „MAISON DE MUSIQUE“. Desert Springs: Buck hat einen rostigen Pick-up mit Brett auf
+      der Motorhaube, an der Tankstelle eine Lagertür mit Blechschild „LAGER“. Passt es?

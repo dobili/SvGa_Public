@@ -179,11 +179,9 @@ Ohne dein Team fange ich nicht an. Der Bus aus Maple Falls hält draußen an der
 // um 22 Uhr. Jetzt erzählt der Eingang den Schlaf und stellt die Uhr auf den Morgen.
 === lesesaal_morgen ===
 ~ lesesaalMorgen = true
-// Spieltest 8.12.2026 abends: Im Lesesaal liegen zwei Schlafsäcke (Fassung lesesaal), keine Matten;
-// Juno hat kein Liegebild, also erzählt der Text sie nicht schlafend.
-Vor dem Schachtisch liegen zwei Schlafsäcke, ein grüner und ein grauer. Juno gähnt, bevor du die Schuhe aus hast. #sprecher:erzaehler #musik:aus
+Zwischen den Regalen liegen die Matten. Juno schläft, bevor du die Schuhe aus hast. #sprecher:erzaehler #musik:aus #szenenbild:lesesaalNacht
 Über euch tickt die Uhr im Türmchen. Dann hörst du nichts mehr. #sprecher:erzaehler #pause:2
-Am Morgen fällt Licht durch die hohen Fenster. Draußen hupt ein Bus. #sprecher:erzaehler #uhr:morgen #licht:tag #klang:bus_hupe #musik:karte
+Am Morgen fällt Licht durch die hohen Fenster. Draußen hupt ein Bus. #sprecher:erzaehler #szenenbild:aus #uhr:morgen #licht:tag #klang:bus_hupe #musik:karte
 Das Team! #sprecher:juno #stimmung:froh
 -> END
 

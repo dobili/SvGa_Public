@@ -169,11 +169,9 @@ I won't start without your team. The bus from Maple Falls stops outside at the b
 
 === lesesaal_morgen ===
 ~ lesesaalMorgen = true
-// Spieltest 8.12.2026 abends: Im Lesesaal liegen zwei Schlafsäcke (Fassung lesesaal), keine Matten;
-// Juno hat kein Liegebild, also erzählt der Text sie nicht schlafend.
-Two sleeping bags lie in front of the chess table, a green one and a grey one. Juno is yawning before you've got your shoes off. #sprecher:erzaehler #musik:aus
+The mats lie between the shelves. Juno is asleep before you've got your shoes off. #sprecher:erzaehler #musik:aus #szenenbild:lesesaalNacht
 Above you the clock in the little tower ticks. Then you hear nothing more. #sprecher:erzaehler #pause:2
-In the morning, light falls through the tall windows. Outside, a bus honks. #sprecher:erzaehler #uhr:morgen #licht:tag #klang:bus_hupe #musik:karte
+In the morning, light falls through the tall windows. Outside, a bus honks. #sprecher:erzaehler #szenenbild:aus #uhr:morgen #licht:tag #klang:bus_hupe #musik:karte
 The team! #sprecher:juno #stimmung:froh
 -> END
 

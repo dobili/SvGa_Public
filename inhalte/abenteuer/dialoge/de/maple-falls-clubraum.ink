@@ -269,7 +269,7 @@ Der Hausmeister wischt über den Rahmen der Vitrine und nickt dir zu. Erst der C
 ~ heimwegNadelGesehen = true
 // Anwesenheit (25.11.2026): Mr. Pratt steht nach der ersten Nadel an der Tür des Clubraums
 // (mapleFalls.prattClub, bis zu diesem Gespräch) und geht danach hinaus.
-An der Tür steht der Hausmeister, einen Lappen in der Hand, und sieht auf die Pokale von 1994. #sprecher:erzaehler #schwenk:10,12
+An der Tür steht der Hausmeister, einen Lappen in der Hand, und sieht auf die Pokale von 1994. #sprecher:erzaehler #schwenk:12,13
 Die haben auch gezählt. Bevor sie geschlagen haben. #sprecher:pratt #stimmung:nachdenklich
 Dann geht er wieder. #sprecher:erzaehler #gehe:prattClub>schule #schwenk:held
 Ambrose sagt lange nichts. Draußen vor dem Fenster gehen die Laternen an, eine nach der anderen. #sprecher:erzaehler #pause #licht:abend #musik:aus #uhr:abend

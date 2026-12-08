@@ -360,7 +360,7 @@ You can't answer him out loud, not in front of the others. In your thoughts you 
 // Übergreifender Fund E4.2 (Bibel, Szene 23): Auflösung in Riverton bei Mrs. Albescu (Szene 33).
 // gefundenSchluessel setzt die Hülle bei gibFund (regeln/dialogvariablen.ts). Runde 11 (VC84,
 // VC85, Roman Kapitel 14): Rosa sagt es einfach, Ambrose schweigt.
-{nachtImLesesaal: In the morning there is mist on the creek. Somewhere a fishing line whirs. #sprecher:erzaehler #klang:angelschnur}
+{nachtImLesesaal and tageszeit == "morgen": In the morning there is mist on the creek. Somewhere a fishing line whirs. #sprecher:erzaehler #klang:angelschnur}
 In the reeds by the jetty something rusty glints: a big key with a round bow. #sprecher:erzaehler
 {not rosaGetroffen: At the end of the jetty sits a woman with a fishing rod. She doesn't turn around. #sprecher:erzaehler}
 An angler lost that. Two years ago already. #sprecher:rosa #stimmung:nachdenklich #schwenk:rosa

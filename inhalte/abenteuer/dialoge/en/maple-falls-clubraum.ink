@@ -268,7 +268,7 @@ The janitor wipes the frame of the trophy case and nods at you. The coach first,
 ~ heimwegNadelGesehen = true
 // Anwesenheit (25.11.2026): Mr. Pratt steht nach der ersten Nadel an der Tür des Clubraums
 // (mapleFalls.prattClub, bis zu diesem Gespräch) und geht danach hinaus.
-The janitor stands in the doorway, a rag in his hand, looking at the trophies from 1994. #sprecher:erzaehler #schwenk:10,12
+The janitor stands in the doorway, a rag in his hand, looking at the trophies from 1994. #sprecher:erzaehler #schwenk:12,13
 They counted too. Before they captured. #sprecher:pratt #stimmung:nachdenklich
 Then he leaves again. #sprecher:erzaehler #gehe:prattClub>schule #schwenk:held
 For a long time Ambrose says nothing. Outside the window the streetlights come on, one after another. #sprecher:erzaehler #pause #licht:abend #musik:aus #uhr:abend

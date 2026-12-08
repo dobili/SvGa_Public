@@ -52,7 +52,7 @@ VAR abschiedGesehen = false
     The “Please whisper” sign hangs crooked. Maybe someone laughed too loud. #sprecher:erzaehler
 - else:
     ~ angesehenSchildFluestern = true
-    A sign on the counter: “Please whisper”. #sprecher:erzaehler
+    A small sign hangs next to the window: “Please whisper”. #sprecher:erzaehler
     {not abschiedGesehen:
         Whispering. That I can do. #sprecher:ambrose #stimmung:laechelt
         You're the only one who can hear me anyway. #sprecher:ambrose #stimmung:laechelt
@@ -79,7 +79,7 @@ VAR abschiedGesehen = false
     The basement door stays shut. Behind it, something drips quietly. #sprecher:erzaehler
 - else:
     ~ angesehenKellertuer = true
-    A heavy door with a rusty bolt. A note says: “Heating and storage. Key with the janitor.” #sprecher:erzaehler
+    A plain wooden door, locked. Behind it are the heating and the storeroom; the janitor has the key. #sprecher:erzaehler
     Locked. #sprecher:erzaehler
 }
 -> END
@@ -101,7 +101,7 @@ VAR abschiedGesehen = false
     From its square, the knight on the wall attacks three boxes at once. #sprecher:erzaehler
 - else:
     ~ angesehenWasserfleck = true
-    A water stain on the wall, exactly in the shape of a knight. #sprecher:erzaehler
+    A dark stain on the floor, exactly in the shape of a knight. #sprecher:erzaehler
     {not abschiedGesehen:
         A knight. The water really made an effort. #sprecher:ambrose #stimmung:laechelt
     }

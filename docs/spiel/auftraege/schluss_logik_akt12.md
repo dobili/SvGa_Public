@@ -177,6 +177,12 @@ Erledigt:
   (den Bus hört man in der Szene nur), Clubraum „bildschirm“ (Hale lässt in der Szene einen Prospekt
   da, der Bildschirm steht beim nächsten Besuch), Ironwood „vermietet“ (das Schild zeigt die Szene als
   Bild, der Schnee beginnt im Text). ereignisfolge 0 offen, Obergrenze 0.
+- **Strenge Akt-1-Funde, Rest nach Absprache mit S5:** Ein Auslöser, der den Dialog einer Figur
+  öffnet (Steg → Pratt, Karton → Okafor, 18 Stellen), nimmt jetzt deren Ortsvariablen (`amplatz`,
+  `ablauf`; regeln/ortstreue.ts ausloeserfigur, Test). Texte gegen Bild: Lucas Eröffnungsbuch,
+  Erikas Rad, Jo auf dem Skateboard (ambrose-blick), Schild „am Tresen“, Wasserfleck „an der Wand“,
+  Kellertür mit Riegel und Zettel. Uhr 22 → 19 bei „Es wird dunkel“ war schon mit DUNKEL_BIS
+  behoben, Juno beim Aufbruch mit der Begleiterregel cedarCreek.
 - **Mama und die Frühschicht (Akt 2 C):** `#uhr:15+1` mit „Am nächsten Nachmittag“, statt eines
   stillen Tagessprungs.
 
@@ -191,6 +197,9 @@ Offen, mit Grund:
 | Held Gesicht an Gesicht mit Hector (041 bis 049) | Hector steht auf 6,3 hinter der Theke; das Feld davor ist Theke, also kommt man nur seitlich auf 7,3 an ihn heran. Empfehlung: Ansprechen über einen Tresen (Treffer zwei Felder weit, wenn das Feld davor Tresen ist), eigene Regel in ausloeserebene.ts mit Kollisionswissen; nicht in dieser Runde |
 | Held auf der Tischplatte im Diner (051) | Kein Ankunftsfeld (die Ankunft liegt in beiden Fassungen auf 5,11, freier Boden); er stand zum Ansprechen von Delgado in der Nische auf 13,4, also eine Kollisionslücke am Nischentisch, an S3 (Bauteile) |
 | Wasserfall vom Steg nicht zu sehen (029) | Das Schwenkziel `mf12WasserfallBand` liegt am oberen Kartenrand (30,1), das Bild ragt fast ganz hinaus; Kartenbild, an S3 |
+| Wolff spricht mit dem Rücken zum Helden (052) | Die Zuwendung (zuwendungsschicht.ts) dreht ihn eigentlich; das Protokoll zeigt „blickt unten“ bei Held darüber, also hat sie nicht gegriffen. Ursache ohne Nachstellen nicht sicher (Kandidaten: Tagesablauf-Standbildrahmen, Ansprechen durch die Figur); Ansprechprobe auf mapleFalls.aussen empfohlen |
+| Okafor und Juno auf einem Feld (085), Held überdeckt die Stammbank (128) | Begleiterin auf einem Spurfeld, auf das Okafor geht; Ansprechfeld vor Sitzbänken wie die Theken-Regel von S4; nicht in dieser Runde |
+| Offene Treppe neben der verschlossenen Treppenhaustür (Bibliothek) | Karte oder Bauteile (S3) |
 | Flussweg-Gegnerin ohne Aktion | Kein Auslöser in der Nähe, also nicht der Ansprechvorrang; Ursache noch nicht gefunden |
 
 ## Bildwünsche (an den Bild-Helfer)

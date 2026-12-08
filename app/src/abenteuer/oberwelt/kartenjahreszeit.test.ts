@@ -9,6 +9,7 @@ import {
   jahreszeitvorgabe,
   mitJahreszeit,
   wetterDer,
+  ruhendesTier,
   winterfremd,
 } from "./kartenjahreszeit";
 import { jahreszeitDer } from "./jahreszeitfarben";
@@ -35,15 +36,22 @@ describe("Jahreszeit nach dem Stand", () => {
             { name: "rv9PfuetzeKlein", type: "moebel" },
             { name: "pilzkiosk", type: "moebel" },
             { name: "pfuetze", type: "ausloeser" },
+            { name: "libellen", type: "tier" },
+            { name: "enten", type: "tier" },
           ],
         },
       ],
     };
     const winter = mitJahreszeit(karte, "winter");
     expect(jahreszeitDer(winter)).toBe("winter");
-    expect(winter.layers[0]?.objects.map((o) => o.name)).toEqual(["pilzkiosk", "pfuetze"]);
+    expect(winter.layers[0]?.objects.map((o) => o.name)).toEqual(["pilzkiosk", "pfuetze", "enten"]);
     expect(mitJahreszeit(karte, null)).toBe(karte);
     expect(winterfremd("rv9PfuetzeKlein", "winter_mild")).toBe(false);
+    // Sommertiere ruhen im Winter (Libellen im Schneetreiben am Kanalweg, Spieltest 8.12.2026)
+    expect(ruhendesTier("libellen", "winter")).toBe(true);
+    expect(ruhendesTier("schmetterlinge", "winter_mild")).toBe(true);
+    expect(ruhendesTier("libellen", "herbst")).toBe(false);
+    expect(ruhendesTier("enten", "winter")).toBe(false);
     // Herbst im Epilog: Blumen und Pfützen bleiben
     expect(winterfremd("mf4Blumenbeet", "herbst")).toBe(false);
     expect(winterfremd("rv9PfuetzeKlein", "herbst")).toBe(false);

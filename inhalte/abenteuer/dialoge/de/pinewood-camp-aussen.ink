@@ -225,7 +225,7 @@ Als die Kleinen in den Zelten sind, geht ihr hinaus auf den Steg. Mae zeigt nach
 Kassiopeia. Sieht aus wie ein W. #sprecher:mae #stimmung:laechelt
 Du musst nicht alles benennen. #sprecher:dex #stimmung:laechelt
 Doch. #sprecher:mae #stimmung:laechelt
-Dieselbe Stelle am Himmel. Ein Jahr später, fünfhundert Meilen weiter. #sprecher:erzaehler
+Dieselbe Stelle am Himmel. Monate später, fünfhundert Meilen weiter. #sprecher:erzaehler
 {not stockGefunden:
     ~ stockGefunden = true
     Sam reicht dir einen Stock, vom Feuer geschwärzt, mit Kerben in der Rinde. #sprecher:erzaehler #gehe:sam>held

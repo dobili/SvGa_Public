@@ -328,16 +328,38 @@ BLUEHT = re.compile(r"blume|pilz(?!kiosk)", re.I)
 # Promenade im Zustand „tische-kaputt“). Im Winter ohne Schnee (Süden, Regen) dürfen sie bleiben.
 PFUETZE = re.compile(r"pfuetze", re.I)
 
+# Tiere, die man im Winter (mit und ohne Schnee) nicht sieht: Insekten fliegen nicht, Frösche, Echsen,
+# Schildkröten, Fledermäuse und Murmeltiere ruhen (Spieltest 8.12.2026: Libellen im Schneetreiben am
+# Kanalweg). Gleiche Regel in app/src/abenteuer/oberwelt/kartenjahreszeit.ts (SOMMERTIER).
+SOMMERTIER = re.compile(
+    r"libell|schmetterling|nachtfalter|frosch|echse|schildkroete|flederm|murmeltier", re.I
+)
+
+
+def sommertiere(szene: dict) -> list[str]:
+    """Namen der Tiere der Belebung, die im Winter fortbleiben. Beispiel: „libellen“ → ja, „enten“ → nein."""
+    return sorted(
+        {
+            b["name"]
+            for b in szene.get("belebung", [])
+            if b.get("typ") == "tier" and SOMMERTIER.search(b["name"])
+        }
+    )
+
 
 def winterbefunde(szene: dict) -> list[str]:
-    """Blumen und Pilze in einer Winterszene, Pfützen in einer Szene mit Schnee (sie gehören weg).
-    Im Herbst bleiben beide."""
+    """Blumen, Pilze und Sommertiere (``SOMMERTIER``) in einer Winterszene, Pfützen in einer Szene mit
+    Schnee (sie gehören weg). Im Herbst bleiben alle."""
     if jahreszeit(szene) in (None, "herbst"):
         return []
     objekte = [o.get("moebel", "") for o in szene.get("objekte", [])]
     befunde = [
         f"{n}: Blumen und Pilze gehören nicht in eine Winterszene"
         for n in sorted(set(filter(BLUEHT.search, objekte)))
+    ]
+    befunde += [
+        f"{n}: Tier ruht im Winter oder fliegt nicht, gehört nicht in eine Winterszene"
+        for n in sommertiere(szene)
     ]
     if ist_winter(szene):
         pfuetzen = sorted(set(filter(PFUETZE.search, objekte)))

@@ -17,11 +17,6 @@ GEPRUEFT: dict[str, str] = {
         "Zeitsprung: „Es dauert neun Tage.“ Die Zeile davor stellt auch den Helden um (#stelle:held), "
         "die Szene beginnt neu vor der Kantine; ein Schnitt, kein Wegspringen vor den Augen des Spielers"
     ),
-    "kommt_wieder:victor:capital-arena-halle.finale_lauf@capitalArena.halle": (
-        "{rivale} rennt nach dem Finale zum Vater hinaus und blendet am Ausgang aus (auftrittsbild.ts); "
-        "wer später in die Halle zurückkehrt, trifft {rivale} wieder dort an (victor: „Revanche? "
-        "Jederzeit. Aber nicht heute. Heute feiern wir.“), das passt: Er ist zurückgekommen"
-    ),
     "spricht_vor_auftritt:mama:ironwood-kantine.mama_nach_partie@ironwood.kantine": (
         "Mama hat gerade gespielt und steht da (mamaInKantine; die Partie mit ihr kommt vor dem Kauf, "
         "der Clubkampf erzählt sie in der ersten Reihe); die Prüfung probiert kaufGesehen wahr und "

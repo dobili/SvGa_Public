@@ -26,7 +26,7 @@ import { herausfordererMuenzen, herausforderungGewertet } from "./herausforderer
 import { MUENZEN, strassensiegMuenzen } from "./muenzen";
 import { gegnerDerTagespartie, standNachTagespartie } from "./tagesgegner";
 import { standNachTagesraetsel, tagDesAuftrags } from "./tagesraetsel";
-import { zaehltNurUeberApp } from "./appwertung";
+import { volleUhrbilanz, zaehltNurUeberApp } from "./appwertung";
 import { nachStoryPartie } from "./wertung";
 import { gegnerDerRevanche, standNachRevanche } from "./revanche";
 
@@ -301,7 +301,8 @@ function gewerteterStand(stand: Abenteuerstand, ergebnis: Partieergebnis): Abent
   const laufend = stand.laufendeWertung;
   // Herausforderung mit eingesetzter Karte: ungewertet wie eine App-Partie mit Werkzeugen.
   const begegnung = ergebnis.kennung.split("#")[0] ?? "";
-  if (zaehltNurUeberApp(stand, ergebnis)) return stand;
+  if (zaehltNurUeberApp(stand, { ...ergebnis, uhrbilanz: volleUhrbilanz(stand, ergebnis) }))
+    return stand;
   return laufend?.zaehlt && herausforderungGewertet(begegnung, ergebnis.gespielteKarten)
     ? nachStoryPartie(
         stand,

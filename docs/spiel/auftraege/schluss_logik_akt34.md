@@ -68,6 +68,7 @@ lageangabe, ortstreue, auftritt, ansage) meldeten am Stand 0.3.159 je 0 offen.
 - F 031: Abes Zeile im Wärterhaus geteilt: Erzähler („steht in der Tür und kommt herein“, mit `#gehe`), dann Abe.
 - C: Juno und Mama gehen nach Victors Flucht nicht mit zur Bergstation (orte.json `wenn_karte` für `summitCity.bergstation`: „nicht victorKriseGesehen oder wardLaurieGesagt“), die Seilbahn erzählt es. Wards Hütte: „Mama ist mit dir hier oben, zum ersten Mal.“ Seilbahn: Victor „lehnt“ statt „sitzt“ am Geländer. Crossroads: Die Frau hinter der Theke wird mit `#schwenk:darlene` gezeigt.
 - D: Pinewood-Ankunft `#uhr:tag` (Mittag), Steg `#uhr:22`, Minenstraße mit Nachtlager am Gatter (`#uhr:morgen`, dann `#uhr:abend`).
+- Gegenprobe (Spieler-Durchlauf „nur Hauptquest“ ab `aktstand --akt 4`, Stand 41cdc18e): Desert Springs bis Abspann in 26 Minuten ohne Hänger; Juno und Mama bleiben an der Talstation, „Mama ist mit dir hier oben“ in der Hütte, „Was jetzt?“ führt über Ghost Town und Seeufer direkt zu Abe am Turm.
 - Nicht hier: B (Ward, S4), Bildanteile aus E (S3), Überlandbus und Dots Auto (Bild).
 
 ## Offen (mit Grund)

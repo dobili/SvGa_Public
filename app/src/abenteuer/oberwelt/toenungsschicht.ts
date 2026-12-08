@@ -73,14 +73,19 @@ export class Toenungsschicht {
     this.schein.setzeLampen(liste, breite, hoehe, waende);
   }
 
-  /** Setzt das Licht neu (Tönung und Schleier) und ob der Held eine Laterne trägt. */
-  setze(licht: Licht, laterne: boolean): void {
+  /**
+   * Setzt das Licht neu (Tönung und Schleier) und ob der Held eine Laterne trägt. Mit `sofort`
+   * ohne Umblenden: Erzählt eine Gesprächszeile die Nacht (`#licht:nacht`), ist sie in dieser
+   * Zeile schon zu sehen (Spieltest Akt 3, 8.12.2026: „In der Nacht …“ stand zwei Sekunden lang
+   * im Tageslicht, das Foto der Zeile war hell).
+   */
+  setze(licht: Licht, laterne: boolean, sofortGewuenscht = false): void {
     const vorher = this.zuletzt;
     if (vorher && gleich(vorher.licht, licht) && vorher.laterne === laterne) return;
     this.zuletzt = { licht, laterne };
-    this.schein.zeige(lampenscheinStaerke(licht), !this.gesetzt);
-    if (this.gleite(vorher?.licht ?? null, licht)) return;
-    const sofort = !this.gesetzt;
+    const sofort = sofortGewuenscht || !this.gesetzt;
+    this.schein.zeige(lampenscheinStaerke(licht), sofort);
+    if (!sofort && this.gleite(vorher?.licht ?? null, licht)) return;
     this.gesetzt = true;
     this.farbwechsel?.stop();
     this.blendeAus(this.schleier, sofort);

@@ -223,3 +223,20 @@ Alle 680 Tests lokal (mit privatem Paket, also auch mit Werbebildern und echter 
 - **„Karten wirken über mehrere Züge“ (Abenteuer):** Der Test tippte fest auf den Bauern e4; in
   diesem Lauf hatte der Gegner ihn schon geschlagen, der Test wartete bis zur Frist. Jetzt tippt
   er eine eigene Figur an, die noch steht.
+
+## Spieltest Akt 3, Bündel A: Nachtlicht draußen (Auftrag des Hauptchats)
+
+- **Nachgestellt:** Lichtfotos Desert Springs, Silicon Bay, Port Delacroix (Stand Akt 3) beim
+  Betreten um 12, 20, 22 Uhr: das Nachtlicht stimmt (mittlere Helligkeit etwa halb so groß wie
+  mittags). Die hellen 20-Uhr-Fotos des Spieltests stammen von 0.3.159, vor dem Winterlicht
+  (c80903e4, seit 0.3.160).
+- **Behoben 1 (Nachtzeile hell):** Setzt eine Gesprächszeile das Licht (`#licht:nacht`), blendete
+  der Schleier in zwei Sekunden ein; die Zeile „In der Nacht sitzt du am Rand des Schwimmbeckens …“
+  stand selbst im Tageslicht. Licht aus einer Gesprächszeile gilt jetzt sofort
+  (`toenungsschicht.setze(…, sofort)`, `szene.setzeToenung`, `useBuehne.ts`); Wechsel der Uhr
+  blenden weiter weich über. Gesprächsprobe Motel: Foto der Nachtzeile vorher hell (132, 103, 90),
+  jetzt dunkel (82, 74, 78), wie die Zeilen danach.
+- **Behoben 2 (Cedar Creek):** `orte.json` hielt `cedarCreek.aussen` nach `endeAkt1Gesehen` fest
+  auf „abend“, zu jeder Stunde (Lichtfotos 12, 19, 20, 22 Uhr gleich). Die Endszene setzt Uhr und
+  Licht selbst (`#uhr:abend #licht:abend`); der Zustand und das wirkungslose `licht: tag` sind
+  entfernt. Danach folgt das Licht der Uhr (12 Uhr hell, 22 Uhr Nacht).

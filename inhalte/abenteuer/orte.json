@@ -604,10 +604,6 @@
           },
           "musik": "musik/cedar-creek.m4a",
           "geraeusch": "klang/bach.m4a",
-          "licht": "tag",
-          "licht_zustaende": {
-            "endeAkt1Gesehen": "abend"
-          },
           "klangquellen": [
             {
               "objekt": "mf2Bibliothek",

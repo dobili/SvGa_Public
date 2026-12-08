@@ -26,8 +26,28 @@ Geht das nicht, folgt der volle Klon wie bisher. Geprüft: Paket aus Teilklon un
 gleich (`0.3.159-4b459452`, 3026 Dateien). Dauertest `paket/privatgrafik.test.ts`: Jeder Ordner,
 auf den ein Möbel zeigt, ist dabei.
 
-**Beim Autor:** nach dem nächsten Bau von beta im Dashboard nachsehen (Rückfrage in
-AUFGABEN_AUTOR Teil 2).
+**Nachtrag 10:30 Uhr:** Auch der Bau dieses Zweigs mit Teilklon (`e1fe6126`) scheiterte, nach
+etwa 6 Minuten. Der Klon war also höchstens ein Teil der Ursache; der Teilklon bleibt als
+Verbesserung (2 GB weniger, schneller). Lokal weiter geprüft, ohne Befund:
+- Speicher: Paketbau 0,6 GB, `tsc` 1,7 GB, `vite build` 4 s (Cloudflare gibt 8 GB).
+- Bau gesamt grün, Größenbudget 31,4 von 35 MB, `dist/` 3878 Dateien, 494 MB, größte Datei
+  15 MB (Grenzen: 20 000 Dateien, 25 MiB je Datei).
+- `wrangler deploy --dry-run` (Wrangler 4.150) liest Konfiguration und Dateien ohne Fehler.
+- Der Befehl der Vorschauen `wrangler preview` ist bei Cloudflare noch „open beta“.
+Muster: Fehlgeschlagene Bauten haben in GitHub einen Link ohne Vorschau
+(`…/production/builds/ID`), erfolgreiche einen mit (`…/production/previews/beta/builds/ID`). Der
+Bau scheitert also vor oder beim Anlegen der Vorschau, vermutlich im Schritt `wrangler preview`
+(Hochladen von rund 500 MB, Grenze für Vorschauen, Zeit). Klären kann das nur das Protokoll.
+
+**Nachtrag 10:40 Uhr:** Die beiden folgenden Bauten dieses Zweigs mit Teilklon liefen grün
+(10:33 und 10:36, Vorschau `schluss-release`, etwa 4 Minuten nach dem Push). Der eine
+gescheiterte Bau (10:29) lief zeitgleich mit einem Bau von beta (52d6b44, noch voller Klon,
+ebenfalls gescheitert um 10:26). Das spricht für Platte, Zeit oder Netz beim Holen des großen
+Repositorys, verstärkt durch parallele Bauten. Sobald der Teilklon auf beta ist, sollte beta
+wieder grün bauen; bleibt es rot, hilft nur das Protokoll.
+
+**Beim Autor (Rückfrage in AUFGABEN_AUTOR Teil 2, Q-CF1):** im Dashboard das Protokoll eines
+fehlgeschlagenen Baus öffnen und die letzten Zeilen schicken; Empfehlung mit Möglichkeiten dort.
 
 ## C Feinschliff
 
@@ -48,3 +68,102 @@ AUFGABEN_AUTOR Teil 2).
   Holger (994, „grundsolide“, „Fehler seiner Stufe“), Lars („die Stufe verstanden“) und Nele (1012,
   „verzeiht noch seltener“): deutsch und englisch neu gefasst. Henry (478, Angreifer mit kräftigem
   Stil) passt: Er will sofort matt setzen und vergisst den eigenen König.
+- **Wirtschaft: Rest am Ende (erledigt):** `test_wirtschaft_ziele` (ABENTEUER_SIMULATION=1) meldete
+  925 Münzen Rest beim sparsamen Spieler (Ziel höchstens 600). Ursache (Vergleich mit dem Stand
+  vom 6.12., a5709247): Die Einnahmen sind gleich, die Ausgaben fielen in Akt 3 um 110 und in Akt 4
+  um 300. Seit den zusammengelegten Karten (7.12.) schenkt Ward die Endspielfibel, die Turmregel,
+  Opposition und Schlüsselfelder ersetzt (früher kaufte der sparsame Spieler Opposition und
+  Schlüsselfelder für 300), und der geschenkte Bauernkompass enthält die schwachen Felder (früher
+  110 im Laden). Dazu fielen Kartentasche und Reisebrett weg.
+  Umsetzung, ohne Pflichtkäufe und leichte Karten vor den Clubkämpfen zu berühren:
+  - Dauerkarten ab Akt 3 teurer, weil dort die Münzen auflaufen: Silicon Bay Warnsignale 160→200,
+    Taktikspürnase 140→180; Port Delacroix Figurenplatz 120→160; Summit City Elementarmatt
+    150→220, Endspielkompass 80→120; Crossroads Erkennungsbild 180→260, Planfinder 120→180;
+    Capital Arena Phasenblick 90→140, Elementarmatt 150→220.
+  - Lohn der Nachspiel-Abenteuer halbiert (nach dem Abspann gibt es nichts mehr zu kaufen):
+    Kiste sieben 20→10, Was hängt 15→10, Übrige Säcke 30→15, Pacht 25→15, Bitte klopfen 15→10,
+    Kellerclub 30→15.
+  Ergebnis: Rest 455 (beim Abspann 155), mindestens Silber in jedem Clubkampf, leichte Karte vor
+  jedem Clubkampf kaufbar, alle Dauerkarten erreichbar, normaler Spieler 150 beim Abspann.
+
+## A Freigabestand vorbereiten
+
+- **`npm run build` (Fassung des Autors, erledigt):** grün, Größenbudget 31,4 von 35 MB (vorab
+  höchstens 22,9 MB, Sprachpakete 8,1 MB), Maia 91,7 MB, Spielpaket 362,4 MB.
+- **`npm run build:veroeffentlichung` (erledigt):** grün, 31,3 MB, „ohne Aufgabenseite und ohne
+  Testhilfen des Spiels“; `pipeline.pruefen.daten --veroeffentlichung`: Daten passen.
+- **Leserfassungstest (erledigt):** `LESERFASSUNG=1 … abenteuer-leserfassung` 2 von 2 grün.
+- **Speicherformat main → beta (erledigt, verstärkt):** main schreibt Format 10, beta Format 12.
+  Der alte Test baute „Format 10“ aus den leeren Daten von beta nach und hätte einen Verlust in
+  Feldern, die es auf main gibt, nicht bemerkt. Neu: `speicher/testdaten/format10-main.json`, mit
+  dem Code von main (7bae5b35) erzeugt und von main gelesen (Einstellungen, Lernstand,
+  Fortschritt, Partie mit Fehlerzug, Wiederholungskarte, Fehler, Lernsammlung, Profil, Variante);
+  `format10.test.ts` prüft jeden Wert darin nach dem Umwandeln: nichts verloren.
+- **Lizenzen gegen Neuzugänge seit 3.12. (erledigt, ohne Befund):** Gemini-Schnittstelle steht auf
+  der Lizenzseite der App (Porträts, Profilschmuck, Bot-Porträts: „aistudio.google.com
+  (Gemini-Schnittstelle)“) und in `docs/spiel/LIZENZEN.md` (Gemini API Additional Terms). Alle 442
+  Tondateien in `spiel/klang` haben eine Zeile in `HERKUNFT.md` (Abgleich per Skript). Neue
+  Gemini-Bilder fallen unter dieselbe Zeile. Fairy-Stockfish: Lizenz und Autoren liegen im Bau
+  unter `engine-varianten/`, Nennung auf der Lizenzseite und in `docs/LIZENZEN.md`. Neu im
+  privaten Paket seit 3.12. sind die Lizenzdateien von Small Town, Modern Exteriors und Interiors
+  (schon genannt); Modern Farm und Office (Möbel) stehen in der LimeZu-Zeile. Offen wie bisher:
+  Winterwald (Maru) ohne Lizenzangabe.
+- **Versionsnotizen (erledigt):** `versionsnotizen_entwurf.md` bis 0.3.159 nachgeführt, dazu ein
+  Abschnitt „Schach-App: neu seit 0.3.55“, weil Leser beim Schritt beides bekommen.
+- **`pruefe-vor-main.mjs` (erledigt):** auf dem eingecheckten Stand nach `npm run build` alle
+  Punkte „ok“ (eingecheckt, 0.3.159 über 0.3.55, alles von main enthalten, Spielpaket
+  0.3.159-34bfd776 mit 3026 Dateien, echte Grafik, Fassung des Autors).
+- **CI (erledigt bis auf den Lauf des Freigabestands):** Auf beta 0.3.159 war der Oberflächentest
+  „Profil: Wertung in drei Kacheln“ in Chromium und WebKit rot: Er erwartete bei FIDE unter der
+  Tabelle noch „–“, seit 0.3.159 steht dort „unter 1660“. Test angepasst, lokal grün.
+- **Checkliste (erledigt):** `vor_main_checkliste.md` mit Stand 8.12. und Tabelle; Autorpunkte
+  B1, B4, B8, B9 und F1 als „beim Autor“ mit Empfehlung, gesammelt in AUFGABEN_AUTOR Q-REL1.
+- **AUFGABEN Teil 1 durchgesehen (erledigt):** 54 Punkte ohne Vorprüfung; selbst prüfbar und jetzt
+  vorgeprüft (N3400): N3034, N3020, N2997, N3026. Die übrigen brauchen Gerät, Ohr oder Geschmack
+  des Autors (Musik, Kamera, Joystick, Safari, Schwierigkeit, Bilder ansehen) oder sind
+  „Schon umgesetzt, Widerspruch genügt“. N3041 nennt veraltete Zahlen, N3403 korrigiert sie.
+
+## Offen mit Grund
+
+- **„Doppelte Meldungen, Banner“ (C):** Kein konkreter Befund in Docs und Spieltestberichten
+  gefunden; Rückfrage an den Hauptchat gestellt. Die doppelte Münzmeldung ist seit 0.3.153
+  behoben.
+- **Schritt nach main, Versionsnummer:** bewusst nicht erhöht (Auftrag), beim Autor (Q-REL1).
+- **Cloudflare-Protokoll:** nur einsehbar für den Autor; nötig nur, wenn beta nach der Übernahme
+  des Teilklons weiter rot baut (Q-CF1).
+
+## C Nachtrag: Spieltest Akt 4, Bündel H „Kleines“ (Auftrag des Hauptchats, 8.12.2026)
+
+Quelle: `arbeit/spieltest-0812/p6akt4/akt4-buendel.md` im privaten Paket (Bündel H) und die
+Kinderberichte mit den Szenennummern.
+- **Doppelte Meldungen (erledigt):** „Neu im Tagebuch: …“ (Szenen 158, 175, 248) und „Simultan
+  beendet“ (222) kamen zweimal direkt hintereinander. Wahrscheinliche Ursache ist dieselbe wie bei
+  der doppelten Münzmeldung (behoben in 0.3.153: ein Effekt setzte den Stand zurück, Ereignisse
+  wurden zweimal ausgewertet); der Spieltest lief auf dem Stand davor. Zusätzlich jetzt im
+  Meldungsstau: Dieselbe Meldung wie die zuletzt gezeigte oder wartende fällt weg
+  (`meldungsstau.ts`, Test).
+- **Banner „STATE CHAMPIONSHIP“ (erledigt):** Das Bild zeigt die englische Aufschrift über der
+  Bühne (Name, nach RO53.6 englisch). Der Text sagte „Über den Tribünen … ‚Landesmeisterschaft‘“;
+  jetzt „Über der Bühne hängt ein langes Banner: ‚STATE CHAMPIONSHIP‘, die Landesmeisterschaft.“
+  (de und en).
+- **Goldnadel gegen Silber (erledigt):** Das Fenster nennt die erspielte Stufe (Gold, Silber,
+  Bronze), der Text beschrieb Wards Nadel fest als „Berggipfel aus Silber“. Jetzt „ein kleiner
+  Berggipfel aus Metall“ und „der kleine Gipfel“ (de und en).
+- **Stern am Tresen (erledigt):** Das Abzeichen in Ghost Town (Saloon, `gt10Abzeichen`) lag nach
+  dem Aufheben weiter da. Jetzt mit `wenn: nicht abzeichenGefunden`, Karte neu gebaut.
+- **Ambrose-Porträt wechselt (erledigt, Bildwunsch offen):** Auf Ambroses Porträtblatt ist das
+  Feld „nachdenklich“ deutlich älter gezeichnet (Falten, graue Schläfen, Hand am Kinn) als die
+  anderen fünf. Neu im Porträtblatt: `abweichungen` je Figur (Schema, `blattfeld`); für Ambrose
+  zeigt „nachdenklich“ (auch „still“, „ernst“ …) die Grundfassung. Ein neues Feld „nachdenklich“
+  im Stil der übrigen bleibt als Bildwunsch (Gemini), dann die Abweichung streichen.
+- **Mamas Rückansicht:** schon erledigt (Bericht r155c, Etappe 1). **Erzähler du/ich** (179) und
+  die übrigen Punkte aus Akt 4 bearbeitet laut Hauptchat „Schluss 2“.
+- **Nachtrag des Hauptchats zu H (erledigt):** (a) Das Ergebnisfenster nannte „Goldnadel für …“,
+  während der Text die Nadel aus Glas (Silicon Bay, Akt 3 Nr. 15) oder als Gipfel beschreibt.
+  Gold, Silber und Bronze sind Stufen, kein Material: Fenster und Tagebuch sagen jetzt „Clubnadel
+  für …, Stufe Gold!“ bzw. „Nadel, Stufe Gold“, Sammlung und Erfolg „Nadel der Stufe Gold“
+  (de und en). Gesprochene Sätze wie Coach Delgados „Goldnadel, ganz ohne Hilfe!“ bleiben. (b)
+  Schneeturnier (Akt 4 Nr. 6, Szene 149): Die Turnierleiterin nennt den Preis („die Karte Kühler
+  Kopf“); besaß man die Karte schon, kam keine Meldung. Ebenso beim Strandturnier („die Karte
+  Auszeit“). (c) Saloon: „Hinter dem Tresen ist nichts mehr“ statt „nur noch Staub“ (Pruitt hat
+  bis in die Ecken gefegt).

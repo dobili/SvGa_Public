@@ -41,8 +41,13 @@ function rueckeNach(stau: Meldungsstau): Meldungsstau {
  * Eingaben: Stau, Meldung, ob ein Dialog offen ist. Ausgabe: der neue Stau.
  * Beispiel: Im Gespräch mit der Truppe beginnt die Quest „Das Testteam“ → die Meldung wartet;
  * `nachDialog` zeigt sie nach „Später.“.
+ * Sonderfall: Dieselbe Meldung wie die zuletzt gezeigte oder wartende fällt weg. Warum: Im
+ * Spieltest Akt 4 (Bündel H, 8.12.2026) kamen „Neu im Tagebuch: …“ und „Simultan beendet“ zweimal
+ * direkt hintereinander; zweimal derselbe Text ist nie gewollt.
  */
 export function mitMeldung(stau: Meldungsstau, neu: Meldung, dialogOffen: boolean): Meldungsstau {
+  const letzte = stau.wartend.at(-1) ?? stau.gezeigt;
+  if (letzte?.text === neu.text && letzte.bild === neu.bild) return stau;
   if (dialogOffen || stau.wartend.length > 0) return { ...stau, wartend: [...stau.wartend, neu] };
   return { gezeigt: neu, wartend: [] };
 }

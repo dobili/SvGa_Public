@@ -757,11 +757,11 @@ At the fan shop there are championship scarves and pins. #sprecher:erzaehler
 
 === banner ===
 {angesehenBanner:
-    “State Championship”. Underneath, someone has drawn a little knight in pencil. #sprecher:erzaehler
+    “STATE CHAMPIONSHIP”. Underneath, someone has drawn a little knight in pencil. #sprecher:erzaehler
     -> END
 }
 ~ angesehenBanner = true
-A long banner hangs above the stands: “State Championship”. At one corner the seam has come loose and flutters. #sprecher:erzaehler
+A long banner hangs above the stage: “STATE CHAMPIONSHIP”. At one corner the seam has come loose and flutters. #sprecher:erzaehler
 -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).

@@ -1698,6 +1698,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht abzeichenGefunden"
       }
      ]
     }

@@ -4488,7 +4488,7 @@
           "wirkungen": [
             {
               "art": "muenzen",
-              "anzahl": 20
+              "anzahl": 10
             }
           ],
           "ziel": {
@@ -4542,7 +4542,7 @@
           "wirkungen": [
             {
               "art": "muenzen",
-              "anzahl": 15
+              "anzahl": 10
             }
           ],
           "ziel": {
@@ -4613,7 +4613,7 @@
             },
             {
               "art": "muenzen",
-              "anzahl": 30
+              "anzahl": 15
             }
           ],
           "ziel": {
@@ -4714,7 +4714,7 @@
           "wirkungen": [
             {
               "art": "muenzen",
-              "anzahl": 25
+              "anzahl": 15
             }
           ],
           "ziel": {
@@ -4794,7 +4794,7 @@
           "wirkungen": [
             {
               "art": "muenzen",
-              "anzahl": 15
+              "anzahl": 10
             }
           ],
           "ziel": {
@@ -4873,7 +4873,7 @@
           "wirkungen": [
             {
               "art": "muenzen",
-              "anzahl": 30
+              "anzahl": 15
             }
           ],
           "ziel": {

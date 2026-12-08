@@ -112,11 +112,13 @@ async function suche(sprecher: string, stimmung: string | null): Promise<Bild | 
 function Blattbild({
   bild,
   stimmung,
+  sprecher,
 }: {
   bild: Extract<Bild, { art: "blatt" }>;
   stimmung: string | null;
+  sprecher: string;
 }) {
-  const feld = blattfeld(bild.aufbau, stimmung);
+  const feld = blattfeld(bild.aufbau, stimmung, sprecher);
   return (
     <span
       className="abenteuer-dialog-portraet abenteuer-portraet-gross abenteuer-portraet-blatt"
@@ -163,7 +165,7 @@ export function Portraet({
     (bild?.schluessel.startsWith(`${gesucht}:`) && bild.schluessel.endsWith(`:${paketstand}`));
   if (!bild || !passt || !bild.bild) return null;
   const b = bild.bild;
-  if (b.art === "blatt") return <Blattbild bild={b} stimmung={stimmung} />;
+  if (b.art === "blatt") return <Blattbild bild={b} stimmung={stimmung} sprecher={gesucht} />;
   if (b.art === "bogen") {
     return (
       <span

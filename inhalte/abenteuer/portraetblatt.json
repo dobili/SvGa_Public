@@ -38,5 +38,8 @@
     "hatIhnGesehen": "ueberrascht",
     "jung": "neutral",
     "alt": "neutral"
+  },
+  "abweichungen": {
+    "ambrose": { "nachdenklich": "neutral" }
   }
 }

@@ -757,11 +757,11 @@ Am Fanshop gibt es Schals und Anstecker der Meisterschaft. #sprecher:erzaehler
 
 === banner ===
 {angesehenBanner:
-    „Landesmeisterschaft“. Darunter hat jemand mit Bleistift einen kleinen Springer gemalt. #sprecher:erzaehler
+    „STATE CHAMPIONSHIP“, die Landesmeisterschaft. Darunter hat jemand mit Bleistift einen kleinen Springer gemalt. #sprecher:erzaehler
     -> END
 }
 ~ angesehenBanner = true
-Über den Tribünen hängt ein langes Banner: „Landesmeisterschaft“. An einer Ecke hat sich die Naht gelöst und flattert. #sprecher:erzaehler
+Über der Bühne hängt ein langes Banner: „STATE CHAMPIONSHIP“, die Landesmeisterschaft. An einer Ecke hat sich die Naht gelöst und flattert. #sprecher:erzaehler
 -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).

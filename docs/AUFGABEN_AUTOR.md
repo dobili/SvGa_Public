@@ -1163,4 +1163,5 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       oder sitzt noch jemand zu weit hinten oder schon zu weit vorn?
 - [ ] N3312. **Riverton, Anleger und Laternen:** Am Anleger steht jetzt ein Blechschild an einem
       Holzpfahl (Lastkahn Ashford Belle), und an jeder Laterne in Riverton hängt ein kleines
-      weißes Plakat „Perfect Move Park“ mit blauem Kopf. Passen Schild und Plakate?
+      weißes Plakat „Perfect Move Park“ mit blauem Kopf. In der Bibliothek von Cedar Creek hängt
+      neben dem Fenster schief ein kleines Schild „Bitte flüstern“. Passen Schilder und Plakate?

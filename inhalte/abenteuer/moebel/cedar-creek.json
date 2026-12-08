@@ -1,5 +1,18 @@
 {
   "moebel": {
+    "cc12SchildFluestern": {
+      "quelle": "spiel/eigene/schild_fluestern.png",
+      "breite": 14,
+      "hoehe": 9,
+      "kollision": false,
+      "art": "schild",
+      "blick": "unten",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Wand über dem Boden, nur Bild",
+      "beschreibung": "Holzschild „Bitte flüstern“, schief an der Wand (flach gezeichnet, werkzeuge/riverton_schilder_0812.py, 8.12.2026; Text: Das Schild hängt schief)"
+    },
     "ccGraureiher": {
       "begehbar": true,
       "begehbar_grund": "steht im Wasser des Bachs, dort läuft niemand",

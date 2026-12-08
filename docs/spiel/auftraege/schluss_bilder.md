@@ -229,3 +229,8 @@ Nachtrag (8.12.2026 abends):
 - `rv12LaternePlakat`: die Straßenlaterne mit kleinem Plakat „Perfect Move Park“ am Mast (weiß, blauer Kopf,
   Springer), gleiche Sperre wie `mf4Laterne`; alle zwölf Laternen in denselben Fassungen. Der Kameraschwenk der
   Ankunft zeigt jetzt auf `rv12LaternePlakat` (de und en). Im Nachspiel bleiben die Laternen ohne Plakat.
+- Nachtrag Schilder (textgegenstand): `cc12SchildFluestern` (14 × 9, flach gezeichnet) hängt schief an der
+  Wand neben dem Fenster der Bibliothek Cedar Creek (alle drei Fassungen), für „Das Schild „Bitte flüstern“
+  hängt schief“. Offen für später: Werkstatt-Schild Riverton („Reparatur am selben Tag“), Trainingszentrum
+  Ironwood, Musikhaus Port Delacroix, Heimatmuseum (über der Tür; im Innenraum liegt die Tür in der
+  Südwand), Whitlock-Duval in der Werkstatt Port Delacroix.

@@ -1222,3 +1222,9 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       am Montag wieder“. Erst wenn du den Pavillon verlässt und wieder betrittst, springt die
       Geschichte zum Montag (Nachmittag am nächsten Tag) und du siehst die Bildschirmtische.
       **Antwort:** „N3107 ok“ oder was stört.
+- [ ] N3314. **Bilder aus der strengen Nachprüfung:** In Ironwood führt oben aus der Gasse eine
+      Steintreppe zur Brücke, in Riverton steht am Treidelpfad ein Wegweiser. Im Pavillon sitzen
+      sich die Spieler am Steintisch gegenüber. Die Kantinenfeier ist voll besetzt. Über Slicks Bett
+      stehen drei Dosenpokale. Am Brückenwärterhaus hängt das Schild. Die Busfahrt nach Silicon Bay
+      zeigt erst Schnee, dann die Küste mit Palmen. Imani hat ein Tablet auf dem Tisch. Die Busse in
+      Cedar Creek und im Park sind gelb, der Steg in Cedar Creek hat ein Geländer. Passt alles?

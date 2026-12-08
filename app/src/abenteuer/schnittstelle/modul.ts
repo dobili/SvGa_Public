@@ -51,7 +51,7 @@ export const ANSICHT_BESPRECHUNG = "abenteuer-besprechung";
  * geht durch dieses Objekt; nichts anderes importiert das Spiel aus `ui/` oder `speicher/`.
  */
 export interface Appdienste {
-  /** Aktuelle Wertung des Lesers (klassische Zeitklasse) oder null ohne Wertung. */
+  /** Aktuelle Wertung des Lesers in Schnellschach (Maßstab von A) oder null ohne Wertung. */
   readonly wertung: () => number | null;
   /**
    * Rechnet Profil und Zustand in Stufe je Phase und Häufigkeit um (reine Funktion des Spiels, hier

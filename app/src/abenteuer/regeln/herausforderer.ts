@@ -185,24 +185,32 @@ export function herausfordererMuenzen(
 }
 
 /**
- * Zählt eine Partie nach den eingesetzten Karten für die Abenteuerwertung? Herausforderungen
+ * Lassen die gespielten Karten eine Partie gewertet (R38)? Freie Karten der Begegnung und leichte
+ * Karten ja, mittlere und starke nein. Entscheidung des Autors, 8.12.2026: „keine Karte außer
+ * freien oder leichten (wie R38)“, für die Abenteuerwertung A und die Wertung der App gleich.
+ * Beispiel: [Fingerzeig (leicht)] → true; [Flüstern (mittel)] → false; [] → true.
+ */
+export function kartenLassenWertung(
+  karten: readonly Pick<Kartenspiel, "frei" | "stufe">[],
+): boolean {
+  return karten.every((k) => k.frei === true || k.stufe === "leicht");
+}
+
+/**
+ * Zählt eine Herausforderung nach den eingesetzten Karten für die Abenteuerwertung? Herausforderungen
  * erlauben Karten (Wunsch des Autors, 7.12.2026: einen zu starken Bot „mit intensivem
- * Karteneinsatz“ schlagen), aber eine eingesetzte Karte macht die Partie ungewertet, genau wie
- * eingeschaltete Werkzeuge in der App (ui/komponenten/spielstart/spielwahl.ts, `wirdGewertet`:
- * wer Hilfen hat, spielt stärker, als er ist). Die Partie der App ist im Abenteuer ohnehin nie
- * gewertet (`gewertet: false`, anbindung/partiestart.ts, Entscheidung A2); die Wertung, die hier
- * fällt, ist die Abenteuerwertung A. Anders als R38 (nur mittlere und starke Karten) zählt jede
- * Karte, auch eine leichte; freie Karten der Begegnung zählen nicht, sie hat sich keiner ausgesucht.
- * Andere Begegnungen bleiben bei R38 (true).
- * Beispiel: „herausforderer.luca“ mit Fingerzeig → false; ohne Karte → true;
- * „ironwood.clubkampf“ mit Fingerzeig → true (dort entscheidet R38).
+ * Karteneinsatz“ schlagen). Seit 8.12.2026 (Entscheidung des Autors) gilt dafür R38 wie überall:
+ * freie und leichte Karten lassen die Partie gewertet, mittlere und starke nicht
+ * (kartenLassenWertung); die Wertung der App folgt derselben Regel (regeln/appwertung.ts).
+ * Andere Begegnungen: true (dort prüft nachStoryPartie R38 selbst).
+ * Beispiel: „herausforderer.luca“ mit Fingerzeig → true; mit Flüstern → false.
  */
 export function herausforderungGewertet(
   begegnung: string,
-  karten: readonly Pick<Kartenspiel, "frei">[],
+  karten: readonly Pick<Kartenspiel, "frei" | "stufe">[],
 ): boolean {
   if (!botDerBegegnung(begegnung)) return true;
-  return karten.every((k) => k.frei === true);
+  return kartenLassenWertung(karten);
 }
 
 /** Eine Zeile der Liste im Tagebuch. */

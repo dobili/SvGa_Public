@@ -196,7 +196,8 @@ function bestand(stand: Abenteuerstand, daten: Spieldaten): Sammelziel[] {
     zeile("karten", dauerhaft, new Set(stand.karten.map((k) => k.kennung))),
     zeile(
       "raetsel",
-      daten.runden.map((r) => r.kennung),
+      // Proben (`einmal`, Ambrose auf dem Dachboden) gibt es nur einmal: kein Sammelziel.
+      daten.runden.filter((r) => !r.einmal).map((r) => r.kennung),
       runden,
     ),
     zeile("orte", orte, new Set(stand.besuchteOrte)),

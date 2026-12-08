@@ -3,7 +3,7 @@
 //
 // Zweck: Jeder Bot der App wohnt irgendwo im Abenteuer und spielt so stark wie in der App, fest,
 // ohne sich dem Helden anzupassen (regeln/herausforderer.ts). Hier stehen die Bots der Gruppe
-// 7: Herr Kühn, Fiona, Defne, Elias, Juna, Amaya, Frau Sommer, Herr Lorenz.
+// 7: Herr Kühn, Fiona, Defne, Elias, Ida, Amaya, Frau Sommer, Herr Lorenz.
 // Aufbau je Bot (Knoten = Figurname in orte.json, etwa `botTom`): beim ersten Treffen Erzählzeile
 // und Vorstellung (wie der Bot spielt, seine Schachgeschichte), dann Ambroses Einschätzung, dann
 // das Angebot. Nach der Partie öffnet die App denselben Knoten wieder; `spieltBot…` sagt, dass das
@@ -11,7 +11,7 @@
 // `siegeHerausforderer…` (regeln/dialogvariablen.ts). `getroffenBot…` füllt die Liste
 // „Herausforderungen“ im Tagebuch.
 // Haushalte und Freundschaften (Abschnitt 2a): Herr Kühn und seine Tochter Fiona (`familieKuehn`), Defne und Frau Sommer
-// treffen sich nach der Nachtschicht (`morgenrundeDesert`), Juna war Schülerin von Trainer Maier
+// treffen sich nach der Nachtschicht (`morgenrundeDesert`), Ida war Schülerin von Trainer Maier
 // (`trainerUndSchuelerin`, Welle 6).
 // Ambroses Einschätzung (Story-Bibel 5.3, keine Zahlen): Die App setzt beim Ansprechen
 // `einschaetzung` (leicht, machbar, ebenbuertig, schwer, sehrSchwer, aussichtslos) aus der
@@ -477,7 +477,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 + [„Gleich.“]
     -> END
 
-// ---------------------------------------------------------------- Juna
+// ---------------------------------------------------------------- Ida
 
 === bot_juna ===
 {
@@ -489,7 +489,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 === bot_juna_erst ===
 ~ getroffenBotJuna = true
 Ein Mädchen blättert in einem alten Schachbuch, so schnell, als kenne es die Seiten schon. #sprecher:erzaehler
-Juna. Ich lese die alten Bücher, die mit den Nebenvarianten. #sprecher:botJuna #stimmung:laechelt
+Ida. Ich lese die alten Bücher, die mit den Nebenvarianten. #sprecher:botJuna #stimmung:laechelt
 Trainer Maier oben auf der Hochebene hat mir das beigebracht. Er sagt, ich spiele zu schnell für mein Alter. #sprecher:botJuna #stimmung:laechelt
 Ich habe keine Vorlieben. Ich spiele, was in den alten Büchern steht, auch das, was heute keiner mehr spielt. #sprecher:botJuna #stimmung:laechelt
 -> bot_juna_rat ->

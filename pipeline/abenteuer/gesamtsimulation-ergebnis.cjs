@@ -14,7 +14,6 @@ const {
 
 const MUENZEN_STRASSENSIEG = 10;
 const MUENZEN_RUNDE = 10;
-const MUENZEN_WIEDERHOLT = 2;
 const AUSGAENGE = ["abgebrochen", "niederlage", "remis", "sieg"];
 
 function spielePartie(welt, st, b) {
@@ -25,12 +24,10 @@ function spielePartie(welt, st, b) {
     : AUSGAENGE[Math.min(n, AUSGAENGE.length) - 1];
   const name = variablenname(b);
   st.vars["ausgang" + name] = a;
-  // Wirtschaft: erster Sieg gegen einen Straßengegner (MUENZEN.strassensieg), erster Clubkampf.
-  // Mit echten Preisen (st.echt, Chaos-Prüfung) bringt jeder weitere Sieg MUENZEN_WIEDERHOLT wie
-  // ein Sieg am selben Tag (regeln/muenzen.ts, strassensiegWiederholt).
+  // Wirtschaft: nur der erste Sieg gegen einen Straßengegner (MUENZEN.strassensieg, regeln/muenzen.ts
+  // strassensiegMuenzen; Entscheidung des Autors 8.12.2026: Revanchen bringen keine Münzen).
   if (a === "sieg" && welt.rolle[b] === "strasse") {
     if (!st.vars["siege" + name]) verdiene(st, MUENZEN_STRASSENSIEG, "strasse");
-    else if (st.echt) verdiene(st, MUENZEN_WIEDERHOLT, "strasse");
   }
   if (welt.rolle[b] === "clubchef" && n === 1)
     st.zeitachse.push({ art: "clubkampf", begegnung: b });
@@ -62,7 +59,9 @@ function spieleRunde(welt, st, r) {
   if (st.chaos ? !st.chaos.bestanden(r) : n < 2) return "nicht bestanden";
   const teile = r.split("."),
     name = teile.pop();
-  if (!st.rundeBezahlt?.has(r)) verdiene(st, MUENZEN_RUNDE, "runde");
+  // Proben (`einmal`, regeln/rueckweg.ts rundenmuenzen) bringen keine Münzen.
+  if (!st.rundeBezahlt?.has(r) && !welt.rundenEinmal.has(r))
+    verdiene(st, MUENZEN_RUNDE, "runde");
   (st.rundeBezahlt = st.rundeBezahlt || new Set()).add(r);
   st.vars[name + "Bestanden"] = true;
   st.vars[teile.join("") + gross(name) + "Bestanden"] = true;

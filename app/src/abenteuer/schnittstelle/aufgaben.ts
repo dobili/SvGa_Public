@@ -54,6 +54,17 @@ export interface Aufgabenauftrag {
    */
   readonly buchraetsel?: boolean;
   /**
+   * Feste Aufgaben des Taktiktrainers in dieser Reihenfolge (runden.json `aufgaben`) statt
+   * Buchübungen und Themen. Beispiel: Ambroses Probe auf dem Dachboden → [„taktik-l-gBG5o“]
+   * (Grundreihenmatt in einem Zug; regeln/selbsteinschaetzung.ts).
+   */
+  readonly aufgaben?: readonly string[];
+  /**
+   * Probe statt Übung (runden.json `einmal`): kein „Noch einmal“, keine Münzen, und eine Aufgabe
+   * mit geholtem Hinweis zählt nur halb (`mitHilfe`), damit die Probe ehrlich misst.
+   */
+  readonly einmal?: boolean;
+  /**
    * Erinnerung Ambroses (docs/spiel/08, F1; Entscheidung C3): statt Motivaufgaben eine
    * Klassikerpartie aus inhalte/zusatzpartien/klassiker.json Zug für Zug erraten, ab `abZug` mit
    * der Seite `seite`, bis `bisZug` (ohne Angabe bis zum Ende der Partie). Beispiel: Paulsen gegen

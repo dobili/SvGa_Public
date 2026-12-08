@@ -97,7 +97,7 @@ Alles Folgende gilt als Empfehlung „schon so geplant, Widerspruch genügt“ (
 ## 5. Geld und Läden (G1 bis G6, vom Autor am 8.11.2026 gewünscht: „bitte gerne einbauen“)
 
 - **G1 Münzen** (Spielwährung, nie Echtgeld, keine Käufe in der App): Siege gegen Straßengegner
-  (10), bestandene Aufgabenrunden (5 bis 15), Rätseltafeln (5), Funde (5 bis 20), Clubnadel (50).
+  (10, nur der erste Sieg je Gegner, Entscheidung des Autors 8.12.2026), bestandene Aufgabenrunden (5 bis 15), Rätseltafeln (5), Funde (5 bis 20), Clubnadel (50).
   Im Spielstand `muenzen`.
 - **G2 Ein Laden je Stadt** (Kiosk, Buchladen, Waschsalon-Automat): verkauft Verbrauchskarten
   (Fingerzeig 15, Zweite Chance 20, Flüstern 40), Fahrkarten (10), Gegenstände (Fahrrad 120,

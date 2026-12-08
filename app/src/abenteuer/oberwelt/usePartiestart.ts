@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from "react";
 import { ladeSpieldaten } from "../daten/laden";
 import { uebungspartie } from "../regeln/abwesenheit";
 import { standNachPartie } from "../regeln/rueckweg";
+import { wertungshinweise } from "../regeln/wertungshinweis";
 import { gegnerDerRevanche } from "../regeln/revanche";
 import { kampfthemaFuer, type Kampfbegegnung } from "../ton/kampfmusik";
 import { tonregie } from "../ton/tonregie";
@@ -140,7 +141,9 @@ export function werteRueckwegAus(k: Oberweltkern, setzen: Rueckwegsetzer): Promi
     // Steigerung des Kampfthemas je Sieg (Klangplan A0.1, ton/mischregie.ts).
     tonregie.ergebnis(e.ausgang === "sieg");
     return ladeSpieldaten().then((daten) => {
-      const r = standNachPartie(k.standRef.current ?? aktuell, e, daten);
+      const vorher = k.standRef.current ?? aktuell;
+      const r = standNachPartie(vorher, e, daten);
+      const hinweise = wertungshinweise(vorher, r.stand, e);
       setzen.nadel(r.nadel);
       setzen.vorherigeKarten(aktuell.partiekarten);
       const wiedereinstieg = wiedereinstiegMoeglich(e, r.begegnung, daten, aktuell);
@@ -153,6 +156,7 @@ export function werteRueckwegAus(k: Oberweltkern, setzen: Rueckwegsetzer): Promi
         nadel: r.nadel,
         karten,
         wiedereinstieg,
+        ...(hinweise.length > 0 ? { hinweise } : {}),
       } as const;
       k.schreibe({ ...r.stand, ergebniskarte: karte });
     });

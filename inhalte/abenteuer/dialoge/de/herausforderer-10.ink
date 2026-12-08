@@ -684,7 +684,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 Ein hagerer alter Mann mit weißem Bart hebt den Kopf, als hätte er schon lange Besuch erwartet. #sprecher:erzaehler
 Berglund. Früher Großmeister, heute einer, der den Fröschen zuhört. #sprecher:botGmBerglund #stimmung:laechelt
 Ich spiele alles: Angriff, Verteidigung, Endspiel. Ich hatte vierzig Jahre Zeit, jede Ecke des Bretts kennenzulernen. #sprecher:botGmBerglund #stimmung:laechelt
-In Summit City wohnt Novak und baut immer noch seine großen Pläne. Wir haben uns zwanzigmal gegenübergesessen. Er führt mit einem Punkt. Das ärgert mich bis heute. #sprecher:botGmBerglund #stimmung:laechelt
+In Summit City wohnt Novak und baut immer noch seine großen Pläne. Als Jungen haben wir jede Woche gespielt, und er hat mich fast immer geschlagen. Später bin ich ihm davongezogen, aber im direkten Vergleich führt er bis heute. Das ärgert mich mehr als jede verlorene Turnierpartie. #sprecher:botGmBerglund #stimmung:laechelt
 Hierher kommt fast niemand. Wer kommt, will meistens spielen. #sprecher:botGmBerglund #stimmung:laechelt
 -> bot_gm_berglund_rat ->
 -> bot_gm_berglund_angebot

@@ -20,14 +20,20 @@ Regel je Farbe (Farbton H, Helligkeit L, Sättigung S nach ``colorsys.rgb_to_hls
 Beispiel: Gras (106, 170, 72) → Schnee (222, 221, 219); Erde (150, 110, 70) → (130, 110, 90).
 """
 
+from __future__ import annotations
+
 import colorsys
 import math
 import re
-
-from PIL import Image
+from typing import TYPE_CHECKING
 
 from pipeline.abenteuer.kahlbaum import ist_herbstbaum, ist_warm, kahl
 from pipeline.abenteuer.kartentiled import JAHRESZEITEN
+
+if TYPE_CHECKING:
+    # Pillow nur für die Bildfunktionen: jahreszeit.py braucht hier bloß Konstanten, und die CI
+    # installiert Pillow nicht (Pipeline-Lauf 8.12.2026 brach beim Sammeln der Tests ab).
+    from PIL import Image
 
 GRUEN = (0.17, 0.45)
 GRUEN_SAETTIGUNG = 0.15
@@ -258,6 +264,8 @@ def winterliche_moebel(
     zeit = jahreszeit(szene) if szene is not None else "winter"
     dach = (angabe or {}).get("dach")
     zeilen = _umgerechnet(dach, rgba.height / angabe["hoehe"]) if dach is not None and angabe else None
+    from PIL import Image
+
     neu = Image.new("RGBA", rgba.size)
     pixel = list(rgba.getdata())
     hell = bool((angabe or {}).get("boden_hell"))
@@ -279,6 +287,8 @@ def winterlich(bild: Image.Image, szene=None, wasser: bool = True) -> Image.Imag
         if rgb not in gemerkt:
             gemerkt[rgb] = fahlfarbe(*rgb) if mild else winterfarbe(*rgb, wasser=wasser)
         return (*gemerkt[rgb], px[3])
+
+    from PIL import Image
 
     neu = Image.new("RGBA", rgba.size)
     neu.putdata([farbe(px) for px in rgba.getdata()])

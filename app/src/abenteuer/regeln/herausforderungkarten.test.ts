@@ -1,6 +1,6 @@
 // Karten in Herausforderungen (Wunsch des Autors, 7.12.2026; docs/spiel/33_Botbegegnungen.md,
-// Abschnitt 9): erlaubt, aber eine eingesetzte Karte macht die Partie ungewertet wie eingeschaltete
-// Werkzeuge in der App. Prüft die Regel und den Rückweg in die Abenteuerwertung.
+// Abschnitt 9): erlaubt; seit 8.12.2026 (Entscheidung des Autors) wie R38: freie und leichte Karten
+// lassen die Partie gewertet, mittlere und starke nicht. Prüft die Regel und den Rückweg in A.
 import { describe, expect, it } from "vitest";
 import type { Spieldaten } from "../daten/laden";
 import type { Kartenspiel } from "../schnittstelle/karten";
@@ -10,12 +10,14 @@ import { standNachPartie } from "./rueckweg";
 import { leererAbenteuerstand } from "./spielstand";
 
 const LEICHT: Kartenspiel = { kennung: "fingerzeig", stufe: "leicht", halbzug: 12 };
+const MITTEL: Kartenspiel = { kennung: "fluestern", stufe: "mittel", halbzug: 14 };
 const FREI: Kartenspiel = { kennung: "mentorzug", stufe: "stark", halbzug: 20, frei: true };
 
 describe("herausforderungGewertet", () => {
-  it("wertet eine Herausforderung nur ohne eigene Karte", () => {
+  it("wertet eine Herausforderung ohne mittlere oder starke Karte", () => {
     expect(herausforderungGewertet("herausforderer.luca", [])).toBe(true);
-    expect(herausforderungGewertet("herausforderer.luca", [LEICHT])).toBe(false);
+    expect(herausforderungGewertet("herausforderer.luca", [LEICHT])).toBe(true);
+    expect(herausforderungGewertet("herausforderer.luca", [MITTEL])).toBe(false);
     expect(herausforderungGewertet("herausforderer.luca", [FREI])).toBe(true);
   });
 
@@ -69,8 +71,13 @@ describe("Rückweg einer Herausforderung", () => {
     expect(r.stand.wertungPartien).toBe(STAND.wertungPartien + 1);
   });
 
-  it("lässt sie nach einem Sieg mit Karte stehen, Münzen und Bilanz gibt es trotzdem", () => {
+  it("zählt einen Sieg mit leichter Karte (R38)", () => {
     const r = standNachPartie(STAND, sieg([LEICHT]), DATEN);
+    expect(r.stand.wertungPartien).toBe(STAND.wertungPartien + 1);
+  });
+
+  it("lässt sie nach einem Sieg mit mittlerer Karte stehen, Münzen und Bilanz gibt es trotzdem", () => {
+    const r = standNachPartie(STAND, sieg([MITTEL]), DATEN);
     expect(r.stand.wertung).toBe(STAND.wertung);
     expect(r.stand.wertungPartien).toBe(STAND.wertungPartien);
     expect(r.stand.muenzen).toBeGreaterThan(STAND.muenzen);

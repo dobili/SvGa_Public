@@ -94,6 +94,13 @@ describe("partieeinstellungAus", () => {
     expect(e.eroeffnung).toBeNull();
   });
 
+  it("wertet nur Aufträge mit appWertung aus der Grundstellung (A2 seit 8.12.2026)", () => {
+    expect(partieeinstellungAus({ ...AUFTRAG, appWertung: true }, false).gewertet).toBe(true);
+    const fen = "rnbqkb1r/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+    const vorgabe = { ...AUFTRAG, appWertung: true, startstellung: { art: "fen" as const, fen } };
+    expect(partieeinstellungAus(vorgabe, false).gewertet).toBe(false);
+  });
+
   it("Uhr nur, wenn der Auftrag eine hat (Sekunden → Millisekunden)", () => {
     const e = partieeinstellungAus({ ...AUFTRAG, uhr: { sekunden: 300, zuschlag: 2 } }, false);
     expect(e.uhr).toEqual({ grundzeitMs: 300_000, zuschlagMs: 2000 });

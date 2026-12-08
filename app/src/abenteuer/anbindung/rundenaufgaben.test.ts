@@ -194,3 +194,14 @@ describe("rundenstartAus (R5)", () => {
     ).toEqual({ index: 2, richtig: 1, sekunden: 95 });
   });
 });
+
+describe("feste Aufgaben (Ambroses Probe, runden.json `aufgaben`)", () => {
+  it("nimmt genau die genannten Aufgaben in ihrer Reihenfolge, Unbekanntes fällt weg", () => {
+    const daten = [taktik("t1", null), taktik("t2", null), taktik("t3", null)];
+    const probe = { ...AUFTRAG, aufgaben: ["t3", "fehlt", "t1"], anzahl: 3 };
+    const ids = rundenaufgaben(probe, daten, []).map((a) =>
+      a.art === "taktik" ? a.aufgabe.id : "",
+    );
+    expect(ids).toEqual(["t3", "t1"]);
+  });
+});

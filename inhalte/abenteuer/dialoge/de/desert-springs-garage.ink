@@ -492,7 +492,7 @@ Spielst du für sie weiter, Liebes? #sprecher:dot #stimmung:nachdenklich
 Sie zieht einen Faden von der Nadel im Nordosten zu einer leeren Postkarte und knotet ihn fest. #sprecher:erzaehler
 Jetzt ist die Partie fertig. #sprecher:dot #stimmung:nachdenklich
 {not abschiedGesehen:
-    An meinem Tisch hat sie das Brett abgestaubt. Jeden Tag. #sprecher:ambrose #stimmung:still
+    An meinem Tisch hat Margaret das Brett abgestaubt. Jeden Tag. #sprecher:ambrose #stimmung:still
     Jetzt weiß ich, wofür. #sprecher:ambrose #stimmung:still
 }
 -> END

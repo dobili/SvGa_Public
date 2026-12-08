@@ -19,7 +19,7 @@ import { kannWeichen, stelleZurueck } from "../../speicher/zurueckstellen";
 import { neuePartie, type Partie } from "../../spiel/partie";
 import { varianteVon } from "../varianten/alle";
 import { variantenengine } from "../../spiel/varianten/variantenengine";
-import { aktuelleWertung } from "../../spiel/wertung";
+import { aktuelleWertung, verlaufDerZeitklasse } from "../../spiel/wertung";
 import { useMaiaBereit } from "../../ui/komponenten/einstellungen/maiastand";
 import { neueKennung } from "../../ui/komponenten/spielstart/spielwahl";
 import { auswertungsEngine } from "../../engine/engineDienst";
@@ -155,7 +155,10 @@ export function useAppdienste(): Appdienste {
   const mitMaia = useMaiaBereit();
   return useMemo<Appdienste>(
     () => ({
-      wertung: () => aktuelleWertung(speicherzustand().daten.spiel.wertung),
+      // A steht auf dem Schnellschach-Maßstab (regeln/wertung.ts): nur die Kette dieser
+      // Zeitklasse, damit eine Blitz- oder Klassikpartie der App A nicht springen lässt.
+      wertung: () =>
+        aktuelleWertung(verlaufDerZeitklasse(speicherzustand().daten.spiel.wertung, "rapid")),
       baueEinstellung: (auftrag) => partieeinstellungAus(auftrag, mitMaia),
       startePartie: async (auftrag) => {
         const id = await legePartieAn(auftrag, mitMaia);

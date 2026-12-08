@@ -14,6 +14,11 @@ Regeln (je Fund Ort und Ausschnitt):
 - ``apostroph``: Apostroph einheitlich als ' (die Mehrheit der Texte, 15.11.2026), nicht ’.
 - ``anrede``: „du“, „dich“, „dir“, „dein…“ klein, auch mitten im Satz (Story-Bibel 5.2).
 - ``doppelwort``: dasselbe Wort zweimal hintereinander.
+- ``ambrose_sie``: Ambrose duzt überall (Entscheidung des Autors, 8.12.2026). Gemeldet wird in
+  seinen Zeilen (``#sprecher:ambrose``, Schlüssel mit „ambrose“ in texte/de.json) ein großes
+  „Sie“ oder „Ihr…“ mitten im Satz (die Höflichkeitsform; „sie“ als dritte Person steht dort
+  klein) und jedes „Ihnen“. Am Satzanfang
+  ist „Sie“ meist die dritte Person („Sie hält den König richtig.“) und bleibt ungemeldet.
 - ``name``: Figurennamen aus texte/de.json (figur.*.name) nur in einer Schreibweise, auch bei
   Akzenten (Tomás, nicht Tomas).
 
@@ -56,6 +61,9 @@ FUNKTION = re.compile(r"\b\w+\([^()]*\)")
 WAHLBEDINGUNG = re.compile(r"^\{[^{}]*\}\s*")
 # Für die Anrede: ein großes Du nach einem Kleinbuchstaben oder Komma ist mitten im Satz.
 ANREDE = re.compile(r"(?<=[a-zäöüß,]) (Du|Dich|Dir|Dein|Deine|Deinen|Deinem|Deiner|Deines)\b")
+# Höflichkeitsform bei Ambrose: großes Sie/Ihr… mitten im Satz oder Ihnen (Regel ambrose_sie).
+AMBROSE_SIE = re.compile(r"(?<=[a-zäöüß,]) (Sie|Ihr|Ihre|Ihren|Ihrem|Ihrer|Ihres)\b|\bIhnen\b")
+AMBROSE_SPRECHER = "#sprecher:ambrose"
 DOPPELWORT = re.compile(r"\b(\w+) \1\b", re.I)
 # Wiederholungen, die so gemeint sind (Satz im Ausschnitt): „stellt sie sie“, „der Turm Turm“.
 DOPPELWORT_ERLAUBT = ("sie sie", "turm turm")
@@ -106,6 +114,25 @@ def sammle_ink(ordner: Path = DIALOGE) -> list[tuple[str, str]]:
         for nummer, zeile in enumerate(datei.read_text(encoding="utf-8").split("\n"), 1):
             texte += [(f"{datei.name}:{nummer}", teil) for teil in ink_text(zeile)]
     return texte
+
+
+def pruefe_ambrose_sie(ordner: Path = DIALOGE) -> list[Fund]:
+    """Höflichkeitsform in Ambroses Zeilen (Regel ambrose_sie).
+
+    Warum: Ambrose duzt den Helden überall (Entscheidung des Autors, 8.12.2026); ein „Sie“ an
+    der falschen Stelle fiel Kindern im Spieltest als fremd auf. Eingabe: Ordner der Ink-Dateien.
+    Ausgabe: Funde mit Datei:Zeile. Beispiel: ``Sehen Sie das? #sprecher:ambrose`` → Fund.
+    Sonderfall: „Sie“ am Satzanfang (meist dritte Person) bleibt ungemeldet.
+    """
+    funde = []
+    for datei in sorted(ordner.glob("*.ink")):
+        for nummer, zeile in enumerate(datei.read_text(encoding="utf-8").split("\n"), 1):
+            if AMBROSE_SPRECHER not in zeile:
+                continue
+            for teil in ink_text(zeile):
+                if AMBROSE_SIE.search(teil):
+                    funde.append(Fund("ambrose_sie", f"{datei.name}:{nummer}", teil))
+    return funde
 
 
 def sammle_texte(datei: Path = TEXTE) -> list[tuple[str, str]]:
@@ -198,6 +225,12 @@ def pruefe_alles(
     funde = []
     for ort, text in alle:
         funde += pruefe_zeichen(ort, text) + pruefe_woerter(ort, text)
+    funde += pruefe_ambrose_sie() if ink is None else []
+    funde += [
+        Fund("ambrose_sie", ort, text)
+        for ort, text in alle
+        if "ambrose" in ort.lower() and ":" not in ort and AMBROSE_SIE.search(text)
+    ]
     return funde + pruefe_namen(alle, figurennamen())
 
 

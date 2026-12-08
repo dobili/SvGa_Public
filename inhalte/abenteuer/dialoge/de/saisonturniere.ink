@@ -114,6 +114,10 @@ Das Schneeturnier ist vorbei. Im nächsten Winter wieder. #sprecher:turnierleite
 // Die drei Gegner an ihren Brettern (orte.json summitCity.kitTurnier, solTurnier, haraldsenTurnier;
 // Kartenfassung summit-city-bergstation-schneeturnier): Sie spielen erst, wenn die Turnierleiterin
 // das Turnier eröffnet, und schicken zu ihr.
+// Keine Figur zweimal (Spieltest Akt 4, 8.12.2026): Am Brett steht eine Figur nur, wenn an ihrem
+// gewohnten Platz nichts mehr offen ist (Kit: Reihe und Endspielkompass, Haraldsen: Reihe und
+// Turmregel, Sol: Sieg mit Karte, Drachenfest vorbei); dann blendet orte.json sie dort aus. Sonst
+// bleibt sie an ihrem Platz, das Brett bleibt leer, und das Simultan läuft trotzdem.
 === schnee_brett_kit ===
 {
 - saisonJahr > schneeturnierJahr:

@@ -401,6 +401,12 @@ body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
   color: var(--navy);
 }
 
+/* Hinweise zur Wertung auf der Ergebniskarte (8.12.2026): klein und ruhig unter dem Ergebnis. */
+.abenteuer-ergebnis-hinweis {
+  font-size: 0.9em;
+  opacity: 0.85;
+}
+
 /* Der Knopf zum Weitermachen am Ende eines Fensters bleibt immer sichtbar (Wunsch des Autors,
    25.11.2026): Ist der Inhalt höher als der Bildschirm, rollt nur der Inhalt, der Knopf klebt
    unten am Fensterrand. Gilt für Ergebnis, Belohnung, Tagebuchseite, Vorführung,

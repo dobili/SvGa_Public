@@ -3,7 +3,7 @@
 //
 // Zweck: Jeder Bot der App wohnt irgendwo im Abenteuer und spielt so stark wie in der App, fest,
 // ohne sich dem Helden anzupassen (regeln/herausforderer.ts). Hier stehen die Bots der Gruppe
-// 7: Herr Kühn, Fiona, Defne, Elias, Juna, Amaya, Frau Sommer, Herr Lorenz.
+// 7: Herr Kühn, Fiona, Defne, Elias, Ida, Amaya, Frau Sommer, Herr Lorenz.
 // Aufbau je Bot (Knoten = Figurname in orte.json, etwa `botTom`): beim ersten Treffen Erzählzeile
 // und Vorstellung (wie der Bot spielt, seine Schachgeschichte), dann Ambroses Einschätzung, dann
 // das Angebot. Nach der Partie öffnet die App denselben Knoten wieder; `spieltBot…` sagt, dass das
@@ -11,7 +11,7 @@
 // `siegeHerausforderer…` (regeln/dialogvariablen.ts). `getroffenBot…` füllt die Liste
 // „Herausforderungen“ im Tagebuch.
 // Haushalte und Freundschaften (Abschnitt 2a): Herr Kühn und seine Tochter Fiona (`familieKuehn`), Defne und Frau Sommer
-// treffen sich nach der Nachtschicht (`morgenrundeDesert`), Juna war Schülerin von Trainer Maier
+// treffen sich nach der Nachtschicht (`morgenrundeDesert`), Ida war Schülerin von Trainer Maier
 // (`trainerUndSchuelerin`, Welle 6).
 // Ambroses Einschätzung (Story-Bibel 5.3, keine Zahlen): Die App setzt beim Ansprechen
 // `einschaetzung` (leicht, machbar, ebenbuertig, schwer, sehrSchwer, aussichtslos) aus der
@@ -477,7 +477,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 + [“In a minute.”]
     -> END
 
-// ---------------------------------------------------------------- Juna
+// ---------------------------------------------------------------- Ida
 
 === bot_juna ===
 {
@@ -489,7 +489,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 === bot_juna_erst ===
 ~ getroffenBotJuna = true
 A girl is leafing through an old chess book so fast it's as if she already knows the pages. #sprecher:erzaehler
-Juna. I read the old books, the ones with the sidelines. #sprecher:botJuna #stimmung:laechelt
+Ida. I read the old books, the ones with the sidelines. #sprecher:botJuna #stimmung:laechelt
 Coach Maier up on the high plateau taught me. He says I play too fast for my age. #sprecher:botJuna #stimmung:laechelt
 I have no preferences. I play what's in the old books, even what nobody plays anymore. #sprecher:botJuna #stimmung:laechelt
 -> bot_juna_rat ->

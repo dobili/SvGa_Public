@@ -102,9 +102,15 @@ export interface Partieauftrag {
   readonly kartenErlaubt: boolean;
   /**
    * Zählt die Partie für Partienliste, Tagesprotokoll, Erfahrung und Rekorde der App
-   * (Entscheidung A2)? Für Elo-Wertung, Rivalen und Duelle zählt sie nie.
+   * (Entscheidung A2)? Für die Elo-Wertung der App zählt sie nur mit `appWertung`.
    */
   readonly zaehltFuerApp: boolean;
+  /**
+   * Wertet die App diese Partie in ihrer Elo-Wertung (Entscheidung A2, seit 8.12.2026: Bot der
+   * App, ganze Partie aus der Grundstellung, keine eigene Karte vorher; regeln/appwertung.ts)?
+   * Gesetzt beim Start (oberwelt/partiestart.ts); fehlt sonst.
+   */
+  readonly appWertung?: boolean;
   /**
    * Bedenkzeit der Partie; null: ohne Uhr. Fest aus der Begegnung (Schaffner 3 + 2) oder vom
    * Leser vor der Partie gewählt (Schritt 13, Deckwahl).

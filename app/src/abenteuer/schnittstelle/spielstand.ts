@@ -162,8 +162,9 @@ export type Ergebniskarte =
       readonly nadel: Nadelstufe | null;
       /** Deck der Partie, für den Wiedereinstieg am Kipppunkt (R15). */
       readonly karten: Partiekarten | null;
-      /** Ist ein Wiedereinstieg möglich (dann sucht die Oberwelt den Kipppunkt erneut)? */
+      /** Wiedereinstieg möglich? Hinweise zur Wertung (regeln/wertungshinweis.ts), fehlt: keine. */
       readonly wiedereinstieg: boolean;
+      readonly hinweise?: readonly ("revanche" | "karte" | "app")[];
     }
   | {
       readonly art: "runde";
@@ -205,6 +206,11 @@ export interface Abenteuerstand {
   readonly appWertungZuletzt: number | null;
   /** Zahl der Story-Partien, die für A gezählt haben (K = 32 in den ersten 10, dann 20). */
   readonly wertungPartien: number;
+  /** Aufholmodus (R2b, regeln/wertung.ts): Datum, Serie, offene Partien, gleitende Abweichung. */
+  readonly letzteWertungspartie?: string;
+  readonly aufholserie?: number;
+  readonly aufholPartien?: number;
+  readonly aufholverlauf?: readonly number[];
   /**
    * Zielstärke der laufenden Partie vor dem Zustandsfaktor und ob sie für A zählt (R38, geprüft
    * beim Start); null ohne laufende Partie.
@@ -218,6 +224,8 @@ export interface Abenteuerstand {
     readonly zeitwahl?: boolean;
     /** Abzug der Uhr für den Bot in Elo, beim Start gerechnet (engine/botstaerke.ts). */
     readonly uhrAbzug?: number;
+    /** Zeitklasse der App-Wertung (Bot der App, A2 seit 8.12.2026, regeln/appwertung.ts). */
+    readonly appKlasse?: "blitz" | "rapid" | "classical";
   } | null;
   /**
    * Name und Figur des Helden (nur Vorname oder Spitzname, bleibt lokal). Die Figur wählt der

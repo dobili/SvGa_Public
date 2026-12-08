@@ -83,4 +83,24 @@ describe("partiestart", () => {
     expect(r.auftrag.deck).toEqual({ karten: [] });
     expect(r.stand.partiekarten?.deck).toEqual(["mentorzug"]);
   });
+
+  it("Bot der App ohne Karte vorher: zählt in der Zeitklasse der Uhr auch für die App (A2)", () => {
+    const tom: Partieauftrag = {
+      ...AUFTRAG,
+      kennung: "herausforderer.tom#1",
+      begegnung: "herausforderer.tom",
+      profil: { ...PROFIL, kennung: "herausforderer.tom", staerke: { art: "bot", bot: "tom" } },
+      uhr: { sekunden: 600, zuschlag: 0 },
+    };
+    const r = partiestart(STAND, tom, [], [], SORTEN, POSITION);
+    expect(r.stand.laufendeWertung?.appKlasse).toBe("rapid");
+    expect(r.auftrag.appWertung).toBe(true);
+    // Mit Bauernvorgabe nicht, Story-Gegner nie.
+    const vorgabe = partiestart(STAND, tom, ["bauernvorgabe"], [], SORTEN, POSITION);
+    expect(vorgabe.stand.laufendeWertung?.appKlasse).toBeUndefined();
+    expect(vorgabe.auftrag.appWertung).toBeUndefined();
+    expect(
+      partiestart(STAND, AUFTRAG, [], [], SORTEN, POSITION).auftrag.appWertung,
+    ).toBeUndefined();
+  });
 });

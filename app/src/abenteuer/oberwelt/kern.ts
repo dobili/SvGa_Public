@@ -213,7 +213,10 @@ export function useOberweltkern(): Oberweltkern {
     if (offeneSchreibvorgaenge.current > 0) return;
     if (aussen && aussen !== standRef.current) merke(aussen);
   }, [aussen]);
-  const schreibe = (neu: Abenteuerstand) => {
+  const schreibe = (stand: Abenteuerstand) => {
+    // A folgt der App-Wertung auch mitten im Spiel: Eine Partie gegen einen Bot der App bucht die
+    // App erst nach ihrer Auswertung im Hintergrund (A2 seit 8.12.2026, regeln/appwertung.ts).
+    const neu = mitAppWertung(stand, dienste.wertung());
     merke(neu);
     offeneSchreibvorgaenge.current += 1;
     void dienste.schreibeStand(neu).finally(() => {

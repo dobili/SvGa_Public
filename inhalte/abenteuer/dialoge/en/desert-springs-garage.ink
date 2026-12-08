@@ -492,7 +492,7 @@ Will you play on for her, honey? #sprecher:dot #stimmung:nachdenklich
 She runs a thread from the pin in the northeast to an empty postcard and ties it tight. #sprecher:erzaehler
 Now the game is finished. #sprecher:dot #stimmung:nachdenklich
 {not abschiedGesehen:
-    At my table she dusted the board. Every day. #sprecher:ambrose #stimmung:still
+    At my table Margaret dusted the board. Every day. #sprecher:ambrose #stimmung:still
     Now I know what for. #sprecher:ambrose #stimmung:still
 }
 -> END

@@ -23,8 +23,9 @@
  * Buchrätsel (Auftrag F, `buchraetsel` im Auftrag): statt Buchübungen und Themen die fälligen
  * Wiederholungskarten des Lesers (anbindung/buchraetsel.ts); die Karte wertet nur „richtig auf
  * Anhieb“ (KartenwertungKontext), ein Fehlversuch wertet nichts.
- * Sonderfall: Taktikaufgaben melden nur richtig oder falsch; „mit Hilfe“ (halber Punkt) bleibt
- * den Buchübungen der App vorbehalten und kommt hier noch nicht vor.
+ * Sonderfall: Taktikaufgaben melden nur richtig oder falsch; „mit Hilfe“ (halber Punkt) gibt es
+ * hier nur in Proben (`einmal`, Ambroses Selbsteinschätzung): Wer dort einen Hinweis holt und
+ * dann löst, bekommt den halben Punkt, die Probe gilt damit als nicht bestanden.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ladeZusatzaufgaben } from "../../daten/laden";
@@ -82,8 +83,11 @@ function Runde({
   kennung,
   bisher,
   beiAntwort,
+  hilfeHalb,
 }: {
   aufgaben: readonly Rundenaufgabe[];
+  /** Probe (`einmal`): Eine Aufgabe mit geholtem Hinweis zählt nur halb („mitHilfe“). */
+  hilfeHalb: boolean;
   /** Antworten einer unterbrochenen Runde (R5); null: von vorn. */
   bisher: Aufgabenergebnis | null;
   /** Nach jeder Antwort: alle Antworten bis jetzt und die verbrauchten Sekunden (R5). */
@@ -117,6 +121,8 @@ function Runde({
   }, [index, anzahl]);
   // „Ich komme nicht drauf“ (R4): Die nächste falsche Antwort ist die gezeigte Lösung.
   const loesungGezeigt = useRef(false);
+  // Aufgaben, zu denen der Leser einen Hinweis geholt hat (nur für Proben von Belang).
+  const hilfeBei = useRef(new Set<number>());
   const gemeldet = useRef(false);
   // Testhilfe des Autors: die ganze Runde sofort bestehen (true) oder verfehlen (false).
   const [test, setzeTest] = useState<boolean | null>(null);
@@ -143,7 +149,8 @@ function Runde({
     ...runde,
     beantworte: (richtig) => {
       if (runde.ergebnis === null) {
-        ergebnisse.current[runde.index] = richtig ? "richtig" : "falsch";
+        const mitHilfe = hilfeHalb && hilfeBei.current.has(runde.index);
+        ergebnisse.current[runde.index] = richtig ? (mitHilfe ? "mitHilfe" : "richtig") : "falsch";
         setzeAntworten([...ergebnisse.current]);
         beiAntwort([...ergebnisse.current], Math.round((Date.now() - beginn) / MS_JE_SEKUNDE));
         if (loesungGezeigt.current) gespraech.beiLoesungGezeigt(runde.index);
@@ -155,7 +162,12 @@ function Runde({
   };
   return (
     <>
-      <HinweisKontext value={() => gespraech.beiHinweis(runde.index)}>
+      <HinweisKontext
+        value={() => {
+          hilfeBei.current.add(runde.index);
+          gespraech.beiHinweis(runde.index);
+        }}
+      >
         <SpielanzeigeKontext value={anzeige}>
           <LoesungGezeigtKontext
             value={() => {
@@ -352,6 +364,7 @@ export function AufgabenAnsicht({ wert }: { readonly wert: string | null }) {
                 kennung={auftrag.kennung}
                 bisher={bisher}
                 beiAntwort={sichereZwischenstand}
+                hilfeHalb={auftrag.einmal === true}
               />
             </KartenwertungKontext>
           )}

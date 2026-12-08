@@ -126,6 +126,20 @@ function abwechselnd<T>(listen: readonly (readonly T[])[], anzahl: number): T[] 
 }
 
 /**
+ * Feste Aufgaben einer Runde (runden.json `aufgaben`) in ihrer Reihenfolge; Kennungen, die die
+ * Taktikdaten nicht kennen, fallen weg. Beispiel: Ambroses Probe [„taktik-l-gBG5o“] → das
+ * Grundreihenmatt Td8#.
+ */
+function festeAufgaben(kennungen: readonly string[], taktik: readonly Aufgabe[]): Rundenaufgabe[] {
+  return kennungen.flatMap((id) =>
+    taktik
+      .filter((a) => a.id === id)
+      .slice(0, 1)
+      .map((aufgabe) => ({ art: "taktik" as const, aufgabe, motivAbfragen: false })),
+  );
+}
+
+/**
  * Stellt die Aufgaben des Auftrags zusammen: zuerst die Buchübungen (R31), dann die Motive
  * abwechselnd nach Thema in der Zielschwierigkeit. Unbekannte Themen fallen weg.
  */
@@ -136,6 +150,7 @@ export function rundenaufgaben(
   zufall: Zufall = ZUFALL,
   weitere: Weitere = { fallen: [], strukturen: [] },
 ): Rundenaufgabe[] {
+  if (auftrag.aufgaben) return festeAufgaben(auftrag.aufgaben, taktik);
   const buch: Rundenaufgabe[] = auftrag.buchuebungen.flatMap((id) =>
     taktik
       .filter((a) => a.herkunft.quelle === "buch" && a.herkunft.uebung === id)

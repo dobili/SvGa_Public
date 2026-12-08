@@ -13,9 +13,8 @@ import { wendeWirkungenAn } from "./quests";
 
 /** Münzen je Anlass (G1, G4: ein Clubbesuch bringt etwa 60 bis 100). */
 export const MUENZEN = {
+  /** Nur der erste Sieg gegen einen Straßengegner (Entscheidung des Autors, 8.12.2026). */
   strassensieg: 10,
-  /** Jeder weitere Sieg gegen denselben Straßengegner am selben Tag (Befund mittel-2, 11, 7.4). */
-  strassensiegWiederholt: 2,
   rundeBestanden: 10,
   ersteNadel: 50,
 } as const;
@@ -96,28 +95,22 @@ export function bezahle(stand: Abenteuerstand, preis: number): Abenteuerstand {
   return { ...stand, muenzen: stand.muenzen - preis };
 }
 
-/** Länge des Datums in einer ISO-Zeit („2026-11-08“). */
-const DATUMSLAENGE = 10;
-
 /**
- * Münzen für einen Sieg gegen einen Straßengegner: der erste Sieg je Gegner und Tag voll, jeder
- * weitere wenig, damit Münzen nicht durch Wiederholen des leichtesten Gegners entstehen.
- * Beispiel: Jo heute schon einmal besiegt → 2; erster Sieg heute → 10.
+ * Münzen für einen Sieg gegen einen Straßengegner: nur der erste Sieg gegen ihn bringt Münzen,
+ * jede Revanche keine (Entscheidung des Autors, 8.12.2026; vorher der erste Sieg je Tag voll und
+ * jeder weitere 2). Warum: Münzen sollen nicht durch Wiederholen des leichtesten Gegners entstehen;
+ * die Revanche zählt weiter für die Spielstärke, das sagt die Ergebniskarte
+ * (regeln/wertungshinweis.ts). Die Wirtschaft reicht trotzdem für alle Käufe (Gesamtsimulation
+ * 8.12.2026, ENTSCHEIDUNGEN).
+ * Beispiel: Jo noch nie besiegt → 10; Jo gestern besiegt → 0.
  */
 export function strassensiegMuenzen(
   protokoll: readonly {
     readonly gegner: string;
-    readonly ergebnis: { readonly ausgang: string; readonly beendet: string };
+    readonly ergebnis: { readonly ausgang: string };
   }[],
   gegner: string,
-  beendet: string,
 ): number {
-  const tag = beendet.slice(0, DATUMSLAENGE);
-  const schonHeute = protokoll.some(
-    (e) =>
-      e.gegner === gegner &&
-      e.ergebnis.ausgang === "sieg" &&
-      e.ergebnis.beendet.slice(0, DATUMSLAENGE) === tag,
-  );
-  return schonHeute ? MUENZEN.strassensiegWiederholt : MUENZEN.strassensieg;
+  const schon = protokoll.some((e) => e.gegner === gegner && e.ergebnis.ausgang === "sieg");
+  return schon ? 0 : MUENZEN.strassensieg;
 }

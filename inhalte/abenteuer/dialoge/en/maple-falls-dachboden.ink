@@ -18,6 +18,7 @@ EXTERNAL setzeSzene(kennung)
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL zeigeFensterbank()
 EXTERNAL schaetzeStaerke(punkte)
+EXTERNAL beginneAufgaben(runde)
 
 VAR ausgangCapitalArenaFinale = ""
 VAR held = "Du"
@@ -30,8 +31,14 @@ VAR abschiedGesehen = false
 // Durchlauf der Geschichte (1, ab „Neues Spiel+“ 2 und mehr; regeln/durchlauf.ts).
 VAR durchlauf = 1
 VAR ambroseVertrauen = 0
-// Punkte der Selbsteinschätzung (0 bis 6, ambrose_fragt); -1, solange nicht gefragt.
+// Punkte der Selbsteinschätzung (0 bis 8, ambrose_fragt); -1, solange nicht gefragt.
 VAR selbsteinschaetzung = -1
+// Eine Runde der Probe läuft (probe_matt, probe_grundreihe); die Hülle setzt nach der Runde
+// mapleFallsAmbroseMattVersucht und …Bestanden (regeln/dialogvariablen.ts, Langform mit Ort).
+VAR probeOffen = false
+VAR mapleFallsAmbroseMattVersucht = false
+VAR mapleFallsAmbroseMattBestanden = false
+VAR mapleFallsAmbroseGrundreiheBestanden = false
 VAR brettBeruehrt = false
 // Ergänzt mit dem Auftrag mittel-1 (Dialoge Maple Falls): ausgangMapleFallsErsteLektion,
 // reiheSamBestanden, reiheJunoBestanden und nadelMapleFalls setzt die Hülle nach Partie,
@@ -135,43 +142,99 @@ You're holding the king like a soup spoon. #sprecher:ambrose #stimmung:laechelt
 * [“Maybe we have.”]
     -> erste_lektion
 
-// Selbsteinschätzung (Wunsch des Autors, 7.12.2026; regeln/selbsteinschaetzung.ts, R2): drei
-// Fragen, je Antwort 0, 1 oder 2 Punkte (Anfänger zuerst). Die Summe setzt die Startstärke vor
-// der ersten Partie: 0 bis 1 → 600, 2 → 800, 3 → 1000, 4 → 1200, 5 → 1400, 6 → 1600. Wer immer die
-// erste Antwort nimmt (Simulation „eilig“), bleibt bei 600 wie bisher.
+// Selbsteinschätzung (Wunsch des Autors, 7.12.2026, kindgerecht seit 8.12.2026;
+// regeln/selbsteinschaetzung.ts, R2a): zwei Fragen und eine Probe am Brett. En passant gibt 0 oder
+// 1 Punkt, die Gegner 0 bis 3, die Probe 2 je gelöster Aufgabe (Runden mapleFalls.ambroseMatt und
+// mapleFalls.ambroseGrundreihe in runden.json; nach der Ergebniskarte geht es in probe_matt_danach
+// und probe_grundreihe_danach weiter). Die Summe (0 bis 8) setzt in probe_schluss die Startstärke
+// vor der ersten Partie (Tabelle STAERKE_JE_PUNKTE). Wer immer die erste Antwort nimmt und die
+// Probe verfehlt (Simulation „eilig“), bleibt bei 600 wie bisher.
 === ambrose_fragt ===
 ~ selbsteinschaetzung = 0
-Do you at least know the rules? All of them? Castling, en passant, the whole ceremony? #sprecher:ambrose #stimmung:streng
-* [“How the pieces move, yes.”]
-    ~ ambroseVertrauen = ambroseVertrauen + 1
-    Honest. That's more than most people bring with them. #sprecher:ambrose #stimmung:laechelt
-* [“All of them, en passant too.”]
-    ~ selbsteinschaetzung = selbsteinschaetzung + 1
-* [“All of them. And I write down my games.”]
-    ~ selbsteinschaetzung = selbsteinschaetzung + 2
-    Notation. Well, well. #sprecher:ambrose #stimmung:ueberrascht
-- And whom do you play against? Without an opponent, you are a sword without an arm. #sprecher:ambrose #stimmung:streng
-* [“Hardly anyone.”]
-* [“Often. With friends or on the internet.”]
-    ~ selbsteinschaetzung = selbsteinschaetzung + 1
-    The internet. I won't ask what that is. Not yet. #sprecher:ambrose #stimmung:nachdenklich
-* [“At a club. In tournaments too.”]
-    ~ selbsteinschaetzung = selbsteinschaetzung + 2
-    Tournaments. Then you have already lost in front of an audience. Good. That teaches more than any win. #sprecher:ambrose #stimmung:laechelt
-- Last question. King and rook against the bare king: can you deliver mate? #sprecher:ambrose #stimmung:nachdenklich
+Before we play, I want to know whom I am dealing with. Three questions. #sprecher:ambrose #stimmung:streng
+First: do you know what “en passant” means? #sprecher:ambrose #stimmung:streng
 * [“No.”]
-* [“I think so.”]
+    ~ ambroseVertrauen = ambroseVertrauen + 1
+    Honest. I prefer that to a guess. #sprecher:ambrose #stimmung:laechelt
+* [“Yes, a pawn captures in passing.”]
     ~ selbsteinschaetzung = selbsteinschaetzung + 1
-* [“Certainly. That's craft.”]
+    In passing. That is exactly how it was explained to me, a very long time ago. #sprecher:ambrose #stimmung:ueberrascht
+- Second: whom do you play against? Without an opponent, you only learn half of it. #sprecher:ambrose #stimmung:streng
+* [“Hardly anyone.”]
+    Then I shall be the first. Good enough. #sprecher:ambrose #stimmung:laechelt
+* [“Friends, family or the computer.”]
+    ~ selbsteinschaetzung = selbsteinschaetzung + 1
+    Against a calculating machine? In my day, a man sat hidden inside such a machine. #sprecher:ambrose #stimmung:nachdenklich
+* [“Online against people, with a rating.”]
     ~ selbsteinschaetzung = selbsteinschaetzung + 2
-- ~ schaetzeStaerke(selbsteinschaetzung)
-{
-- selbsteinschaetzung <= 1:
-    Good. Then we start at the beginning. The beginning is not a bad place. #sprecher:ambrose #stimmung:laechelt
-- selbsteinschaetzung <= 3:
-    A foundation. We shall see whether it holds. #sprecher:ambrose #stimmung:nachdenklich
+    Against strangers you never see, and someone counts the points. I won't ask further. Not yet. #sprecher:ambrose #stimmung:nachdenklich
+* [“At a club, with a rating or tournaments.”]
+    ~ selbsteinschaetzung = selbsteinschaetzung + 3
+    Tournaments. Then you have already lost in front of an audience. Good. That teaches more than any win. #sprecher:ambrose #stimmung:laechelt
+- Third. You don't say this answer, you show it. #sprecher:ambrose #stimmung:nachdenklich
+He makes a motion with two fingers. Next to the old board lies a second one, made of the same light as he is. The pieces are already set up. #sprecher:erzaehler
+* [Take a look]
+- -> probe_matt
+
+// Die Runden der Probe beginnen, sobald der Dialog zu ist. `probeOffen` merkt, dass eine Runde
+// läuft: Bricht {held} sie ab (keine Ergebniskarte, kein `danach`), bietet das Brett sie wieder
+// an (Knoten ambrose, probe_fortsetzen), statt ohne Einschätzung zur ersten Partie zu springen.
+=== probe_matt ===
+~ probeOffen = true
+White to move gives mate, with one single move. Show me. #sprecher:ambrose #stimmung:laechelt
+~ beginneAufgaben("mapleFalls.ambroseMatt")
+-> END
+
+=== probe_grundreihe ===
+~ probeOffen = true
+White again. This time you need two moves to mate. #sprecher:ambrose #stimmung:laechelt
+~ beginneAufgaben("mapleFalls.ambroseGrundreihe")
+-> END
+
+=== probe_fortsetzen ===
+The board of light still lies next to the old one. The pieces are waiting. #sprecher:erzaehler
+Where were we? Right, you wanted to show me something. #sprecher:ambrose #stimmung:laechelt
+* [Take a look]
+- {mapleFallsAmbroseMattVersucht: -> probe_grundreihe|-> probe_matt}
+
+// Nach der ersten Aufgabe (runden.json „danach“): gelöst → 2 Punkte und die zweite Aufgabe;
+// sonst erklärt Ambrose das Matt und die Probe ist vorbei.
+=== probe_matt_danach ===
+~ probeOffen = false
+{mapleFallsAmbroseMattBestanden:
+    ~ selbsteinschaetzung = selbsteinschaetzung + 2
+    The rook to the last rank, and the king cannot get away. His own pawns block his path. #sprecher:ambrose #stimmung:stolz
+    That kind of mate is called a back-rank mate. One more puzzle, a harder one. #sprecher:ambrose #stimmung:laechelt
+    * [“Show me.”]
+        -> probe_grundreihe
 - else:
-    Big words, spoken over a king held like a spoon. Then show me whether they are true. #sprecher:ambrose #stimmung:streng
+    The rook goes all the way back, and the king is stuck behind his own pawns. That kind of mate is called a back-rank mate. #sprecher:ambrose #stimmung:laechelt
+    Now you know it. That is something already. #sprecher:ambrose #stimmung:laechelt
+    -> probe_schluss
+}
+
+=== probe_grundreihe_danach ===
+~ probeOffen = false
+{mapleFallsAmbroseGrundreiheBestanden:
+    ~ selbsteinschaetzung = selbsteinschaetzung + 2
+    First the rook sacrifices itself so the king has to take it. Then the queen comes to the last rank. Clean. #sprecher:ambrose #stimmung:ueberrascht
+- else:
+    The rook takes the rook, the king has to take back, and then the queen comes to the last rank. A back-rank mate again. #sprecher:ambrose #stimmung:laechelt
+    That one was hard. Many grown-ups don't see it. #sprecher:ambrose #stimmung:laechelt
+}
+-> probe_schluss
+
+// Die Summe setzt die Startstärke (schaetzeStaerke vor beginnePartie); höchstens 4 Punkte ohne
+// gelöste Aufgabe, ab 6 hat {held} mindestens eine Aufgabe gelöst.
+=== probe_schluss ===
+~ schaetzeStaerke(selbsteinschaetzung)
+{
+- selbsteinschaetzung <= 2:
+    Good. Then we start at the beginning. The beginning is not a bad place. #sprecher:ambrose #stimmung:laechelt
+- selbsteinschaetzung <= 5:
+    You know a good deal already. Let us see how much of it holds at the board. #sprecher:ambrose #stimmung:nachdenklich
+- else:
+    You hold the king like a spoon, but you see mate where others only see wood. Then don't spare me. #sprecher:ambrose #stimmung:streng
 }
 -> erste_lektion
 
@@ -192,7 +255,8 @@ I can't touch anything anymore. But a picture we both look at is a door. #sprech
 // Karte und Szene vergibt die Quest „Das Brett auf dem Dachboden“ (quests.json), sobald dieser
 // Knoten erreicht ist; gibKarte/setzeSzene bleiben für Belohnungen ohne Quest. Der Fingerzeig
 // kommt vor der Partie (Entscheidung 13.11.2026); der Roman erzählt ihn danach.
-He makes a motion with two fingers. On the other half of the table lies a second board, made of the same light as he is. #sprecher:erzaehler
+// Nach der Probe liegt das Brett aus Licht schon da (ambrose_fragt); im Neuen Spiel+ erst hier.
+{selbsteinschaetzung >= 0:He makes a motion with two fingers. On the board of light, the pieces arrange themselves in the starting position.|He makes a motion with two fingers. On the other half of the table lies a second board, made of the same light as he is.} #sprecher:erzaehler
 Nobody touches the old position. We'll play beside it, you against me. #sprecher:ambrose #stimmung:laechelt
 I'd like to see how you think. #sprecher:ambrose #stimmung:laechelt
 * [“Now?”]
@@ -231,6 +295,7 @@ Well? The pieces are set up, and I have time – too much of it. #sprecher:ambro
     The room is quiet. Outside, the waterfall rushes. #sprecher:erzaehler
     -> END
 - not ambroseErwachtGesehen: -> ambrose_erwacht
+- probeOffen: -> probe_fortsetzen
 - ausgangMapleFallsErsteLektion == "" or ausgangMapleFallsErsteLektion == "abgebrochen": -> ambrose_wartet
 - not ersteLektionBesprochen: -> nach_erster_partie
 - ersterAbendGesehen and not ersteNachtGesehen: -> erste_nacht

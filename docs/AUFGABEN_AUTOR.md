@@ -110,15 +110,65 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Gespräch zu dir kommen, suchen sich lieber ein Feld, auf dem man sie sieht. Bitte prüfen:
       im Park von Maple Falls hinter den rechten Basketballkorb und unter einen Baum gehen. Wird
       das Bild durchscheinend, und wirkt es ruhig (kein Flackern)?
-- [ ] N3027. **Ambrose fragt nach deinem Können (0.3.152, Schach-Abenteuer):** Schon umgesetzt,
-      Widerspruch genügt. Im ersten Gespräch auf dem Dachboden stellt Ambrose drei Fragen: ob du
-      alle Regeln kennst (Rochade, en passant), gegen wen du spielst (fast nie, Freunde oder
-      Internet, Verein und Turniere) und ob du mit König und Turm mattsetzen kannst. Jede Antwort
-      zählt 0, 1 oder 2 Punkte; die Summe setzt die Startstärke vor der ersten Partie: 0 bis 1
-      → 600 wie bisher, 2 → 800, 3 → 1000, 4 → 1200, 5 → 1400, 6 → 1600. Eine Wertung aus der
-      Schach-App geht vor, im Neuen Spiel+ fragt er nicht, die ersten 10 Partien korrigieren
-      schnell. Bitte prüfen: Neues Spiel, die Fragen einmal bescheiden und einmal stark
-      beantworten. Passt der Ton zu Ambrose, und fühlt sich die erste Partie danach richtig an?
+- [ ] N3037. **Ambrose prüft dein Können, auch am Brett (Schach-Abenteuer, dein Wunsch vom
+      8.12., früher N3027):** Schon umgesetzt, Widerspruch genügt. Im ersten Gespräch auf dem
+      Dachboden fragt Ambrose jetzt in Worten, die ein 8-jähriges Kind versteht: „Weißt du, was
+      ‚en passant‘ heißt?“ („Nein.“ oder „Ja, ein Bauer schlägt im Vorbeigehen.“) und „Gegen wen
+      spielst du?“ („Kaum gegen andere.“, „Gegen Freunde, Familie oder den Computer.“, „Online
+      gegen Menschen, mit Wertung.“, „Im Verein, mit DWZ oder Turnieren.“). Dann legt er ein Brett
+      aus Licht hin: Weiß setzt in einem Zug matt (Grundreihenmatt, Turm nach d8). Wer das löst,
+      bekommt ein Matt in zwei Zügen (Turm schlägt auf f8, König schlägt zurück, Dame nach d8).
+      Punkte: en passant 0 oder 1, Gegner 0 bis 3, je gelöste Aufgabe 2; Startstärke 0 bis 1 →
+      600, 2 → 700, 3 → 800, 4 → 900, 5 → 1000, 6 → 1100, 7 → 1300, 8 → 1500. Ohne gelöste Aufgabe
+      also höchstens 900. Ein Hinweis („Ambrose fragen“) zählt die Aufgabe nur halb, „Noch einmal“
+      gibt es bei der Probe nicht. Bitte prüfen: Neues Spiel, einmal als Anfänger (alles „Nein“,
+      die Aufgabe falsch) und einmal stark (Verein, beide Aufgaben gelöst). Passen Ton und
+      Erklärungen nach einem Fehlversuch, und fühlt sich die erste Partie danach richtig an?
+- [ ] N3038. **Aufholmodus der Spielstärke im Abenteuer, jetzt kräftiger (dein Wunsch vom
+      8.12.):** Schon umgesetzt, Widerspruch genügt. Die Spielstärke im Abenteuer lernt wieder
+      schnell (wie in den ersten 10 Partien) für die nächsten 10 Partien, wenn du mehr als 30
+      Tage keine gewertete Partie gespielt hast, oder nach 4 Siegen gegen gleich starke oder
+      stärkere Gegner (4 Niederlagen gegen gleich starke oder schwächere). Erwartete Ergebnisse
+      dazwischen unterbrechen diese Serie nicht mehr, nur ein Ergebnis in die andere Richtung.
+      Neu dazu: Die Spielstärke merkt sich, wie viel besser oder schlechter als erwartet du in
+      den letzten 10 Partien warst. Liegst du zusammen 2,5 Punkte daneben (etwa fünf Siege, wo
+      Remis erwartet war), lernt sie schnell; ab 3 Punkten doppelt so schnell wie am Anfang.
+      Messung mit simulierten Spielern (Partien, bis die Stärke auf 100 genau stimmt, ohne/mit):
+      Rückkehrer 400 stärker nach 60 Tagen Pause 55/26, Kind 500 zu hoch eingestuft 60/30,
+      normaler Spieler 200 unterschätzt 24/21. Ein Spieler, dessen Stärke stimmt, schwankt nur
+      5 % mehr als bisher (Ziel: höchstens 10 %). Bitte prüfen: Ein paar Partien in Folge gegen
+      stärkere Gegner gewinnen; steigt die Stärke im Tagebuch danach spürbar schneller, ohne
+      nach einer einzelnen Niederlage wild zu springen?
+- [ ] N3039. **Herausforderungen zählen auch für die Wertung der App (dein Wunsch vom 8.12.,
+      mit dem App-Chat abgestimmt, Karten nach deiner Entscheidung):** Eine Partie gegen einen
+      Bot der App im Abenteuer (Tom, Oma Erna, Luca …) zählt jetzt wie eine gewertete Partie in
+      der App, wenn sie ganz aus der Grundstellung läuft. Sie zählt in der Zeitklasse der
+      Bedenkzeit, die du wählst (3 + 2 Blitz, 10 + 0 Schnellschach), und auch für „besiegte
+      Bots“ und deinen Rivalen in der App. Karten wie du entschieden hast: Freie und leichte
+      Karten (etwa Fingerzeig) lassen die Partie gewertet, für die App und für die Spielstärke im
+      Abenteuer; eine mittlere oder starke Karte nimmt sie aus beiden Wertungen. Zurücknehmen mit
+      „Zweite Chance“ ist in der App eine Rücknahme, die Partie zählt dann nur im Abenteuer.
+      Story-Gegner (Jo, Clubchefs …) zählen weiter nur für die Spielstärke im Abenteuer. Doppelt
+      zählt nichts: Die Spielstärke im Abenteuer folgt der Schnellschach-Wertung der App und
+      rechnet so eine Partie nicht noch einmal selbst. Bitte prüfen: Im Abenteuer eine
+      Herausforderung mit 10 + 0 mit Fingerzeig spielen, dann in der App unter Wertung
+      nachsehen: Steht die Partie dort, mit dem Bot als Gegner? Und einmal mit einer starken
+      Karte (Mentor-Zug): Bleibt sie draußen?
+- [ ] N3040. **Ergebniskarte sagt, was zählt (dein Wunsch vom 8.12.):** Schon umgesetzt,
+      Widerspruch genügt. Unter dem Ergebnis stehen jetzt kurze Hinweise: nach jedem Sieg, der
+      keine Münzen bringt, weil du diesen Gegner schon einmal besiegt hast (Straßengegner,
+      Herausforderer, Clubspieler, Revanche aus der Gegnergalerie), „Revanche: Diesmal gibt es
+      keine Münzen, aber der Sieg zählt für deine Spielstärke.“; nach einem Sieg mit einer
+      mittleren oder starken Karte „Weil du eine mittlere oder starke Karte gespielt hast, zählt
+      dieser Sieg nicht für deine Spielstärke.“; nach einer Partie gegen einen Bot der App, die zählt, „Diese
+      Partie zählt auch für deine Wertung in der App.“ Bitte prüfen: Sind die Sätze für Kinder
+      verständlich und stören sie nicht?
+- [ ] N3041. **Münzen nur beim ersten Sieg gegen denselben Gegner (deine Entscheidung vom
+      8.12.):** Jeder Gegner bringt Münzen nur beim ersten Sieg, auch die Straßengegner: Ihre
+      10 Münzen gab es bisher an jedem neuen Tag wieder, jetzt nur einmal. Die Rechnung der
+      Gesamtsimulation: Am Ende bleiben dem sparsamen Spieler 925, dem normalen 870, dem
+      verschwenderischen 40 Münzen; alle Pflichtkäufe bleiben bezahlbar. Bitte prüfen: Einen Straßengegner zweimal besiegen: Gibt es beim zweiten Mal keine Münzen und
+      den Revanche-Hinweis, auch am nächsten Spieltag?
 - [ ] N3026. **Ein Brocken in jedem Ort, Karten in Herausforderungen (0.3.152):** Schon
       umgesetzt, Widerspruch genügt. In jedem Hauptort steht jetzt ein Bot 550 bis 765 Elo über
       dem Niveau des Orts: Luca (945) in Maple Falls vor dem Diner, Erik (886) in Cedar Creek,

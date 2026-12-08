@@ -72,6 +72,16 @@
           "description": "Fällige Wiederholungskarten des Taktiktrainers der Buch-App als Rätsel (Auftrag F, 5.12.2026): statt Buchübungen und Themen stellt die Runde bis zu `anzahl` fällige Buchrätsel des Lesers; richtig beim ersten Versuch ohne Hilfe zählt in der Wiederholung, ein Fehlversuch wertet nichts. Ohne Buch (Chessfare allein) bietet der Dialog die Runde nicht an (Dialogvariable buchraetsel = -1)",
           "type": "boolean"
         },
+        "aufgaben": {
+          "description": "Feste Aufgaben des Taktiktrainers (Kennungen aus inhalte/de/trainer/taktik.json) in dieser Reihenfolge statt Buchübungen und Themen; die Zahl ersetzt anzahl. Beispiel: Ambroses Probe auf dem Dachboden (Selbsteinschätzung, Wunsch des Autors 8.12.2026)",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^taktik-[a-zA-Z0-9-]+$" }
+        },
+        "einmal": {
+          "description": "Probe statt Übung: kein „Noch einmal“ nach einer verfehlten Runde, und eine Aufgabe, zu der der Leser einen Hinweis geholt hat, zählt nur halb (Selbsteinschätzung, 8.12.2026)",
+          "type": "boolean"
+        },
         "danach": {
           "description": "Ink-Knoten (Datei.Knoten), der nach der Runde von selbst startet, sobald die Ergebniskarte geschlossen ist (Wunsch von mittel-3); der Knoten kann über Dialogvariablen nach dem Ergebnis verzweigen",
           "type": "string",

@@ -34,6 +34,10 @@ OHNE: dict[tuple[str, str], str] = {
     ("crossroads-raststaette.ink", "tisch_nach_partie"): NEBENBEI + " (Rat nach der Partie)",
     ("crossroads-raststaette.ink", "varianten_tisch"): NEBENBEI + " (Erzähler am Variantentisch)",
     ("desert-springs-antiquariat.ink", "okoro_kiste"): RAETSEL + " (Siegelstellung)",
+    # Selbsteinschätzung (8.12.2026): Ambrose bespricht die Aufgabe, die eben auf dem Brett der
+    # Probe stand; nach einem Fehlversuch zeigte die Runde die Lösung schon mit Pfeilen.
+    ("maple-falls-dachboden.ink", "probe_matt_danach"): "Rückblick auf die Aufgabe der Probe am Brett",
+    ("maple-falls-dachboden.ink", "probe_grundreihe_danach"): "Rückblick auf die Aufgabe der Probe am Brett",
     ("desert-springs-garage.ink", "clubkampf_sturm"): PARTIE,
     ("desert-springs-garage.ink", "mira_erinnerung"): "Erinnerung mit eigenem Bild (#bild:stellung18)",
     ("desert-springs-garage.ink", "mira_nach_erinnerung"): PARTIE,

@@ -52,7 +52,7 @@ export interface Wirkungen {
   /** Tönung der aktuellen Karte: nebel, nacht, abend, sepia, dunkel oder „keine“ (toenung.ts). */
   readonly setzeToenung: (name: string) => void;
   /**
-   * Selbsteinschätzung beim ersten Gespräch mit Ambrose (0 bis 6 Punkte,
+   * Selbsteinschätzung beim ersten Gespräch mit Ambrose (0 bis 8 Punkte,
    * regeln/selbsteinschaetzung.ts): setzt die Startstärke sofort, vor `beginnePartie`.
    */
   readonly schaetzeStaerke?: (punkte: number) => void;

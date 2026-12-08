@@ -35,7 +35,8 @@ describe("Sammelziele: Gesamtzahlen aus den Spieldaten", () => {
     expect(ziel(leer, "karten").gesamt).toBe(
       SPIELDATEN.karten.filter((k) => k.art === "dauerhaft").length,
     );
-    expect(ziel(leer, "raetsel").gesamt).toBe(SPIELDATEN.runden.length);
+    // Ohne Ambroses Probe (`einmal`, Selbsteinschätzung): Sie gibt es nur einmal.
+    expect(ziel(leer, "raetsel").gesamt).toBe(SPIELDATEN.runden.filter((r) => !r.einmal).length);
     // Ohne die beiden Erinnerungen (London 1851, Siedlung 1866): Dorthin reist man nicht.
     expect(ziel(leer, "orte").gesamt).toBe(SPIELDATEN.orte.length - 2);
     expect(ziel(leer, "aufgaben").gesamt).toBe(SPIELDATEN.quests.length);

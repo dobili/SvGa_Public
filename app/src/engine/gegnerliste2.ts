@@ -22,7 +22,7 @@ export const GEGNER_GRUPPE_6_BIS_10: readonly Gegner[] = [
   bot("elias", "Elias", "noah", [6, 7, 7], "damenfan", 0, "draufgaenger"),
   bot("frau-wagner", "Frau Wagner", "frau-stein", [5, 6, 6], "stratege", 0, "vereinfacher"),
   bot("fiona", "Fiona", "fiona", [8, 7, 6], "traeumer", 0, "universell"),
-  bot("juna", "Juna", "juna", [7, 7, 6], "theoretiker", 0, "universell"),
+  bot("juna", "Ida", "juna", [7, 7, 6], "theoretiker", 0, "universell"),
   bot(
     "doktor-falk",
     "Doktor Falk",

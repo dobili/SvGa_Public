@@ -224,8 +224,10 @@ def test_querverweise_stimmen():
         fremd = set(runde["buchuebungen"]) - erlaubt
         if fremd:
             fehler.append(f"{runde['kennung']}: Buchübungen {sorted(fremd)} nicht beim Club")
-        # Buchrätsel (Auftrag F) stellen fällige Wiederholungskarten statt Themen und Übungen.
-        if not runde["themen"] and not runde["buchuebungen"] and not runde.get("buchraetsel"):
+        # Buchrätsel (Auftrag F) stellen fällige Wiederholungskarten statt Themen und Übungen,
+        # Proben (Ambrose, 8.12.2026) feste Aufgaben (`aufgaben`).
+        ohne_auswahl = not runde.get("buchraetsel") and not runde.get("aufgaben")
+        if not runde["themen"] and not runde["buchuebungen"] and ohne_auswahl:
             fehler.append(f"{runde['kennung']}: weder Themen noch Buchübungen")
     for quest in quests:
         for schritt in quest["schritte"]:
@@ -315,6 +317,60 @@ def test_dialog_nach_der_runde_gibt_es():
         ink = INHALTE / "dialoge" / "de" / f"{datei}.ink"
         if not ink.exists() or f"=== {knoten} ===" not in ink.read_text(encoding="utf-8"):
             fehler.append(f"{runde['kennung']}: Dialog {runde['danach']} fehlt")
+    assert fehler == []
+
+
+def _mattzuege(brett, zuege: int) -> list:
+    """Alle Züge, die in höchstens `zuege` eigenen Zügen erzwungen mattsetzen (python-chess)."""
+    gefunden = []
+    for zug in list(brett.legal_moves):
+        brett.push(zug)
+        if brett.is_checkmate():
+            erzwungen = True
+        elif zuege == 1 or brett.is_game_over():
+            erzwungen = False
+        else:
+            erzwungen = True
+            for antwort in list(brett.legal_moves):
+                brett.push(antwort)
+                erzwungen = erzwungen and bool(_mattzuege(brett, zuege - 1))
+                brett.pop()
+        brett.pop()
+        if erzwungen:
+            gefunden.append(zug)
+    return gefunden
+
+
+def test_feste_aufgaben_der_runden_sind_eindeutig():
+    """Feste Aufgaben (runden.json `aufgaben`) gibt es im Taktiktrainer, und ein Matt hat genau
+    eine Lösung, auch in jedem Zwischenschritt (Ambroses Probe, Selbsteinschätzung 8.12.2026):
+    sonst wiese das Brett einen gleich guten Zug als falsch zurück."""
+    import chess
+
+    taktik = json.loads(
+        (HAUPTORDNER / "inhalte" / "de" / "trainer" / "taktik.json").read_text(encoding="utf-8")
+    )
+    aufgaben = {a["id"]: a for a in taktik["aufgaben"]}
+    fehler: list[str] = []
+    for runde in _lade("runden.json")["runden"]:
+        for kennung in runde.get("aufgaben", []):
+            aufgabe = aufgaben.get(kennung)
+            if aufgabe is None:
+                fehler.append(f"{runde['kennung']}: Aufgabe {kennung} fehlt im Taktiktrainer")
+                continue
+            if aufgabe["ziel"] != "matt":
+                continue
+            brett = chess.Board(aufgabe["fen"])
+            for i, san in enumerate(aufgabe["loesung"]):
+                zug = brett.parse_san(san)
+                if i % 2 == 0:
+                    rest = (len(aufgabe["loesung"]) - i + 1) // 2
+                    loesungen = _mattzuege(brett, rest)
+                    if loesungen != [zug]:
+                        fehler.append(f"{kennung}: Zug {i + 1} nicht eindeutig ({loesungen})")
+                brett.push(zug)
+            if not brett.is_checkmate():
+                fehler.append(f"{kennung}: Lösung endet nicht im Matt")
     assert fehler == []
 
 

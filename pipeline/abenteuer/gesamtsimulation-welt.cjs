@@ -33,6 +33,12 @@ function ladeWelt() {
         .runden.filter((r) => r.danach)
         .map((r) => [r.kennung, r.danach]),
     ),
+    // Proben (runden.json `einmal`, Ambrose auf dem Dachboden): keine Münzen, wie die App.
+    rundenEinmal: new Set(
+      lade("runden.json")
+        .runden.filter((r) => r.einmal)
+        .map((r) => r.kennung),
+    ),
     // Bretter je Simultan (partieformen.json): Die App setzt den Ausgang jedes Bretts.
     simultanBretter: Object.fromEntries(
       lade("partieformen.json").simultan.map((x) => [x.kennung, x.begegnungen]),

@@ -129,7 +129,8 @@ export function beobachte(seite: Page): string[] {
     // WebKit meldet abgebrochene Cache-Vorgänge der schon verlassenen Seite beim Neuladen ohne
     // Stapel als „Cache API operation failed: Context is stopped“ (wie abenteuer-hintergrund.spec.ts,
     // WEBKIT_ABBRUCH); der Spieler sieht davon nichts, Chromium bricht dieselben Vorgänge still ab.
-    if (/Cache API operation failed: Context is stopped/.test(e.message) && !stelle) return;
+    // Manchmal trägt der Name „Cache API operation failed“ und die Meldung nur „Context is stopped“.
+    if (/Context is stopped/.test(`${e.name}: ${e.message}`) && !stelle) return;
     funde.push(`Ausnahme: ${e.message}`);
     // WebKit liefert für Ablehnungen des Browsers oft keinen Stapel; dann wenigstens der Name.
     console.log(`Ausnahme im Browser: ${e.name}: ${e.message} @ ${stelle || "ohne Stapel"}`);

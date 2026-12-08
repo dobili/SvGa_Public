@@ -153,6 +153,10 @@ export function naechsterDurchlauf(
     wertung: alt.wertung,
     appWertungZuletzt: alt.appWertungZuletzt,
     wertungPartien: alt.wertungPartien,
+    // Aufholmodus (R2b) gehört zur Wertung und läuft weiter.
+    ...(alt.letzteWertungspartie ? { letzteWertungspartie: alt.letzteWertungspartie } : {}),
+    aufholserie: alt.aufholserie ?? 0,
+    aufholPartien: alt.aufholPartien ?? 0,
     held: { name: alt.held.name, figur: wahl.figur },
     handlung: {
       ...leer.handlung,

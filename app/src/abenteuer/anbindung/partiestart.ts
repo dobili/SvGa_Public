@@ -6,12 +6,14 @@
  * Funktion übersetzt: Story-Gegner spielen wie „eigene Stufe mit Stil“ (bot null, stilname
  * gesetzt; ui/komponenten/partie/botzug.ts, profilDerPartie), mit Stufen je Phase, Häufigkeit
  * und Gewichten aus dem Profil, ohne Spielhilfen der App (die Hilfen des Abenteuers sind die
- * Karten), nie gewertet (Entscheidung A2), mit dem Feld `abenteuer`.
+ * Karten), gewertet nur für Bots der App ohne eigene Karte (Entscheidung A2, seit 8.12.2026;
+ * `appWertung` im Auftrag, regeln/appwertung.ts), mit dem Feld `abenteuer`.
  * Abhängigkeiten: spiel/partie.ts, spiel/boteroeffnung.ts, engine/stile.ts,
  * schnittstelle/*, regeln/gegnerstaerke.ts.
  * Beispiel: Begegnung „mapleFalls.ersteLektion“ gegen Ambrose (Stil Angreifer, Ziel 800, feste
  * Eröffnung Königsgambit) → Stufe 3 je Phase, Häufigkeit 1,17, stilname „angreifer“, Eröffnung
- * „praxis:King's Gambit“, gewertet false, hilfen aus.
+ * „praxis:King's Gambit“, gewertet false, hilfen aus. Herausforderung Tom aus der Grundstellung
+ * ohne Karte (appWertung) → gewertet true; die App bucht sie in der Zeitklasse ihrer Uhr.
  */
 import type { Color } from "chessops/types";
 import type { Stilmix, Stilname } from "../../engine/stile";
@@ -171,7 +173,9 @@ export function partieeinstellungAus(
     ...(profil.hoechstverlust ? { hoechstverlust: profil.hoechstverlust } : {}),
     ...(mitMaia && profil.menschlich !== false ? { maia: true } : {}),
     hilfen: { symbole: false, werkzeuge: false },
-    gewertet: false,
+    // Die App wertet nur aus der Grundstellung (spiel/wertung.ts); eine Karte in der Partie nimmt
+    // die Wertung wieder weg (anbindung/appwertung.ts, ohneAppWertung).
+    gewertet: auftrag.appWertung === true && startFen === GRUNDSTELLUNG,
     abenteuer: {
       kennung: auftrag.kennung,
       zaehltFuerApp: auftrag.zaehltFuerApp,

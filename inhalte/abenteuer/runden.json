@@ -29,6 +29,28 @@
       "anzahl": 5
     },
     {
+      "kennung": "mapleFalls.ambroseMatt",
+      "ort": "mapleFalls",
+      "steller": "mapleFalls.ambrose",
+      "reihe": false,
+      "buchuebungen": [],
+      "themen": [],
+      "aufgaben": ["taktik-l-gBG5o"],
+      "einmal": true,
+      "danach": "maple-falls-dachboden.probe_matt_danach"
+    },
+    {
+      "kennung": "mapleFalls.ambroseGrundreihe",
+      "ort": "mapleFalls",
+      "steller": "mapleFalls.ambrose",
+      "reihe": false,
+      "buchuebungen": [],
+      "themen": [],
+      "aufgaben": ["taktik-l-hxAD8"],
+      "einmal": true,
+      "danach": "maple-falls-dachboden.probe_grundreihe_danach"
+    },
+    {
       "kennung": "mapleFalls.parkbankRaetsel",
       "danach": "maple-falls-park.parkbank_danach",
       "ort": "mapleFalls",

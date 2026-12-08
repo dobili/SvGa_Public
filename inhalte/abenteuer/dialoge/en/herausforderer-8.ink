@@ -20,7 +20,7 @@
 // Ambrose noch einen Satz dazu. Ambrose spricht nur, wenn er da ist
 // (`ambroseFehlt`, wie ambrose-blick.ink und regeln/abwesenheit.ts). Er nennt {held} hier nicht
 // beim Namen (Story-Bibel 5.2).
-// Querbezüge (nur im eigenen Dialog, Abschnitt 2a): Novak und GM Berglund (Bayou, Welle 8) sind alte Rivalen; Trainer Maier und Juna
+// Querbezüge (nur im eigenen Dialog, Abschnitt 2a): Novak und GM Berglund (Bayou, Welle 8) sind Jugendrivalen (Novak gewann damals fast immer und führt im direkten Vergleich, Berglund zog später davon); Trainer Maier und Ida
 // (Desert Springs, Welle 5) waren Trainer und Schülerin; Okoro ist der Neffe von Mr. Okoro
 // (Antiquariat Desert Springs, N2876); Lindgren und Becker sind Nachbarn in den Ferienhütten.
 
@@ -101,7 +101,7 @@ VAR partienHerausfordererWgmTanaka = 0
 An old gentleman in a cardigan keeps his hands behind his back and thinks in whole campaigns. #sprecher:erzaehler
 Novak. Tournament player, a long time ago. Now a retired tournament player, whatever that means. #sprecher:botGmNovak #stimmung:laechelt
 I don't play moves, I play plans. Every piece gets its best square, one after another. If you want to beat me, you have to disrupt the plan early. #sprecher:botGmNovak #stimmung:laechelt
-I learned that against Berglund. We played each other for forty years. He lives somewhere in the swamp now and doesn't send me postcards. #sprecher:botGmNovak #stimmung:laechelt
+I learned that against Berglund. As boys we played every week, and I usually won. Then he pulled away from me, all the way to grandmaster. He lives somewhere in the swamp now and doesn't send me postcards. #sprecher:botGmNovak #stimmung:laechelt
 -> bot_gm_novak_rat ->
 -> bot_gm_novak_angebot
 
@@ -199,7 +199,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 A man with a whistle around his neck bounces impatiently on his toes. #sprecher:erzaehler
 Maier, coach. Chess training for anyone who wants it. I calculate fast, and afterwards I tell you what you should have done. #sprecher:botTrainerMaier #stimmung:laechelt
 Tactics, tactics, tactics. The moment I see a combination, I strike. Sometimes too fast, I admit. #sprecher:botTrainerMaier #stimmung:laechelt
-My best student was Juna. She reads old books in Desert Springs now and writes to tell me I should move more slowly. #sprecher:botTrainerMaier #stimmung:laechelt
+My best student was Ida. She reads old books in Desert Springs now and writes to tell me I should move more slowly. #sprecher:botTrainerMaier #stimmung:laechelt
 -> bot_trainer_maier_rat ->
 -> bot_trainer_maier_angebot
 
@@ -259,7 +259,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 - ausgangHerausfordererTrainerMaier == "sieg":
     {
     - siegeHerausfordererTrainerMaier >= 3:
-        You should be training me. Don't tell Juna. #sprecher:botTrainerMaier #stimmung:laechelt
+        You should be training me. Don't tell Ida. #sprecher:botTrainerMaier #stimmung:laechelt
     - siegeHerausfordererTrainerMaier == 2:
         Moved too fast again. Exactly what I always explain, and then I do it myself. #sprecher:botTrainerMaier #stimmung:ueberrascht
     - else:

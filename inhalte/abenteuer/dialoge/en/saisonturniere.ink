@@ -114,6 +114,10 @@ The snow tournament is over. Next winter again. #sprecher:turnierleiterin #stimm
 // The three opponents at their boards (orte.json summitCity.kitTurnier, solTurnier, haraldsenTurnier;
 // map version summit-city-bergstation-schneeturnier): they play once the tournament director opens
 // the tournament, and send you to her.
+// Keine Figur zweimal (Spieltest Akt 4, 8.12.2026): Am Brett steht eine Figur nur, wenn an ihrem
+// gewohnten Platz nichts mehr offen ist (Kit: Reihe und Endspielkompass, Haraldsen: Reihe und
+// Turmregel, Sol: Sieg mit Karte, Drachenfest vorbei); dann blendet orte.json sie dort aus. Sonst
+// bleibt sie an ihrem Platz, das Brett bleibt leer, und das Simultan läuft trotzdem.
 === schnee_brett_kit ===
 {
 - saisonJahr > schneeturnierJahr:

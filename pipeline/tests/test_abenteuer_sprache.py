@@ -6,9 +6,11 @@ Figurennamen sollen in allen Dialogen und Texten gleich bleiben, auch wenn neue 
 """
 
 from pipeline.abenteuer.sprache import (
+    AMBROSE_SIE,
     figurennamen,
     ink_text,
     pruefe_alles,
+    pruefe_ambrose_sie,
     pruefe_namen,
     pruefe_woerter,
     pruefe_zeichen,
@@ -58,3 +60,17 @@ def test_namen_mit_akzent():
     funde = pruefe_namen([("t", "Tomas zählt.")], namen)
     assert _regeln(funde) == {"name"}
     assert pruefe_namen([("t", "Tomás zählt.")], namen) == []
+
+
+def test_ambrose_duzt(tmp_path):
+    """Ambrose duzt überall (Entscheidung des Autors, 8.12.2026): Höflichkeitsform wird gemeldet."""
+    assert AMBROSE_SIE.search("Das sehen Sie doch.") and AMBROSE_SIE.search("Ich danke Ihnen.")
+    assert AMBROSE_SIE.search("Ist das Ihre Dame?")
+    assert AMBROSE_SIE.search("Sie hält den König richtig. Ihr nennt es Glück.") is None
+    datei = tmp_path / "probe.ink"
+    datei.write_text(
+        "Nehmen wir an, Sie ziehen den Läufer. #sprecher:ambrose\nKommen Sie herein. #sprecher:dot\n",
+        encoding="utf-8",
+    )
+    funde = pruefe_ambrose_sie(tmp_path)
+    assert [(f.regel, f.ort) for f in funde] == [("ambrose_sie", "probe.ink:1")]

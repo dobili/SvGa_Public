@@ -366,6 +366,9 @@ export function Oberwelt() {
           neueNadel={partie.neueNadel}
           kipppunkt={partie.kipppunkt}
           ohneAmbrose={ambroseNichtDa(stand.dialogvariablen)}
+          hinweise={
+            stand.ergebniskarte?.art === "partie" ? stand.ergebniskarte.hinweise : undefined
+          }
           beiWiedereinstieg={(p) => partie.starteWiedereinstieg(ergebnis, p)}
           beiWeiter={() => {
             partie.schliesseErgebnis();

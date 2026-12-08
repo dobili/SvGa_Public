@@ -15,11 +15,13 @@
  * Nicht ausbeutbar: gewertet wird nur ein Tag nach dem zuletzt gespielten; ein Rückschritt der Uhr
  * bringt nichts, und ein zweiter Versuch am selben Tag auch nicht.
  * Speicher: nur Dialogvariablen (`tagesraetselAm`, `tagesraetselSerie`), kein neues Feld.
- * Abhängigkeiten: regeln/tageskalender.ts, regeln/abwesenheit.ts, schnittstelle (nur Typen).
+ * Abhängigkeiten: regeln/tageskalender.ts, regeln/abwesenheit.ts, regeln/selbsteinschaetzung.ts
+ * (Proberunden), schnittstelle (nur Typen).
  */
 import type { Aufgabenauftrag, Tagesraetselergebnis } from "../schnittstelle/aufgaben";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { ambroseNichtDa } from "./abwesenheit";
+import { PROBERUNDEN } from "./selbsteinschaetzung";
 import { tagnummer } from "./tageskalender";
 
 /** Kennung der Runde (kein Eintrag in runden.json; der Auftrag entsteht hier). */
@@ -82,10 +84,13 @@ export function vortag(tag: string): string {
 /**
  * Ist das Tagesrätsel schon frei? Nach dem Einstieg: sobald {held} die erste Runde eines Clubs
  * bestanden hat (in Maple Falls Sams Block), dann kennt der Leser Rätselansicht und Ambrose.
+ * Ambroses Probe auf dem Dachboden (PROBERUNDEN, regeln/selbsteinschaetzung.ts) zählt nicht.
  * Beispiel: neuer Spielstand → false; Sams Block bestanden → true.
  */
 export function tagesraetselFrei(stand: Pick<Abenteuerstand, "runden">): boolean {
-  return stand.runden.some((r) => r.bestanden && r.kennung !== TAGESRAETSEL);
+  return stand.runden.some(
+    (r) => r.bestanden && r.kennung !== TAGESRAETSEL && !PROBERUNDEN.includes(r.kennung),
+  );
 }
 
 /** Der zuletzt gewertete Tag, "" ohne. */

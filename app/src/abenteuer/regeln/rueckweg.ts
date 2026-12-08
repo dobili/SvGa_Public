@@ -26,6 +26,7 @@ import { herausfordererMuenzen, herausforderungGewertet } from "./herausforderer
 import { MUENZEN, strassensiegMuenzen } from "./muenzen";
 import { gegnerDerTagespartie, standNachTagespartie } from "./tagesgegner";
 import { standNachTagesraetsel, tagDesAuftrags } from "./tagesraetsel";
+import { zaehltNurUeberApp } from "./appwertung";
 import { nachStoryPartie } from "./wertung";
 import { gegnerDerRevanche, standNachRevanche } from "./revanche";
 
@@ -202,8 +203,8 @@ function tagesraetselRueckweg(
 }
 
 /**
- * Münzen einer Aufgabenrunde (G1): jede bestandene Runde einmal, auch nach einem Fehlversuch;
- * Buchrätsel (Auftrag F) je richtige Antwort, jedes Mal (regeln/buchraetsel.ts).
+ * Münzen einer Aufgabenrunde (G1): jede bestandene Runde einmal, auch nach einem Fehlversuch,
+ * Proben (`einmal`) nie; Buchrätsel (Auftrag F) je richtige Antwort, jedes Mal (regeln/buchraetsel.ts).
  */
 function rundenmuenzen(
   stand: Abenteuerstand,
@@ -212,6 +213,8 @@ function rundenmuenzen(
   bestanden: boolean,
 ): number {
   if (auftrag.buchraetsel) return buchraetselMuenzen(ergebnis.ergebnisse);
+  // Proben (Ambrose auf dem Dachboden, `einmal`) messen nur, sie bringen nichts ein.
+  if (auftrag.einmal) return 0;
   const schon = stand.runden.find((x) => x.kennung === auftrag.runde)?.bestanden ?? false;
   return bestanden && !schon ? MUENZEN.rundeBestanden : 0;
 }
@@ -259,9 +262,9 @@ export function standNachRunde(
 }
 
 /**
- * Münzen für eine beendete Partie (G1): Sieg gegen einen Straßengegner (weniger bei Wiederholung,
- * strassensiegMuenzen), der erste Sieg gegen einen Bot der App und die erste Nadel eines Clubs. Beispiel: erster Sieg gegen Dash → Münzen
- * des Straßensiegs.
+ * Münzen für eine beendete Partie (G1): der erste Sieg gegen einen Straßengegner
+ * (strassensiegMuenzen; Revanchen keine, 8.12.2026), der erste Sieg gegen einen Bot der App und
+ * die erste Nadel eines Clubs. Beispiel: erster Sieg gegen Dash → Münzen des Straßensiegs.
  */
 function verdienteMuenzen(
   stand: Abenteuerstand,
@@ -273,7 +276,7 @@ function verdienteMuenzen(
   const rolle = daten.gegner.find((g) => g.kennung === gegner)?.rolle;
   const strasse =
     rolle === "strasse" && ergebnis.ausgang === "sieg" && gegner
-      ? strassensiegMuenzen(stand.protokoll, gegner, ergebnis.beendet)
+      ? strassensiegMuenzen(stand.protokoll, gegner)
       : 0;
   // Bots der App (regeln/herausforderer.ts): der erste Sieg je Bot nach seiner Gruppe.
   const bot = gegner ? herausfordererMuenzen(stand.protokoll, gegner, ergebnis.ausgang) : 0;
@@ -282,13 +285,17 @@ function verdienteMuenzen(
 
 /**
  * Der Stand nach der Abenteuerwertung (R2, R38): nur Partien, die beim Start als zählend vermerkt
- * wurden und keine Herausforderung mit eingesetzter Karte sind (herausforderungGewertet); sonst
- * unverändert. Mit Zeitwahl zählen Uhr und Abzug mit.
+ * wurden und keine Herausforderung mit mittlerer oder starker Karte sind (herausforderungGewertet,
+ * R38); sonst
+ * unverändert. Mit Zeitwahl zählen Uhr und Abzug mit. Eine Partie gegen einen Bot der App, die
+ * die App in Schnellschach wertet, zählt für A nur über die App (mitAppWertung, A2 seit
+ * 8.12.2026, regeln/appwertung.ts); sonst zählte sie doppelt.
  */
 function gewerteterStand(stand: Abenteuerstand, ergebnis: Partieergebnis): Abenteuerstand {
   const laufend = stand.laufendeWertung;
   // Herausforderung mit eingesetzter Karte: ungewertet wie eine App-Partie mit Werkzeugen.
   const begegnung = ergebnis.kennung.split("#")[0] ?? "";
+  if (zaehltNurUeberApp(stand, ergebnis)) return stand;
   return laufend?.zaehlt && herausforderungGewertet(begegnung, ergebnis.gespielteKarten)
     ? nachStoryPartie(
         stand,
@@ -303,6 +310,7 @@ function gewerteterStand(stand: Abenteuerstand, ergebnis: Partieergebnis): Abent
               abzug: laufend.uhrAbzug ?? 0,
             }
           : null,
+        ergebnis.beendet,
       )
     : stand;
 }

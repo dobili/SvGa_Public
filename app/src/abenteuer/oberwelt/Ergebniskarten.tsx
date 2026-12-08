@@ -12,6 +12,7 @@ import { noetigePunkte, punktetext } from "../regeln/aufgaben";
 import { MUENZEN_JE_BUCHRAETSEL } from "../regeln/buchraetsel";
 import type { Rundenrueckweg } from "../regeln/rueckweg";
 import type { Aufgabenauftrag } from "../schnittstelle/aufgaben";
+import type { Wertungshinweis } from "../regeln/wertungshinweis";
 import type { Kipppunkt, Nadelstufe, Partieergebnis } from "../schnittstelle/partie";
 import { nameNachGegen, tSpiel } from "../texte/texte";
 import { Tagesraetselkarte } from "./Tagesraetsel";
@@ -25,6 +26,8 @@ function zugNummer(k: Kipppunkt): number {
  * Ergebnis der Partie, knapp (Spielhülle, docs/spiel/18, Abschnitt 4): Ausgang, die neue Nadel und
  * nach einer Niederlage Ambroses Satz zum Kipppunkt mit dem Wiedereinstieg, wo das Regelwerk ihn
  * erlaubt (R14, R15). Zahl der Züge, Karten und Momente stehen nicht mehr hier; sie lenken ab.
+ * Darunter kurze Hinweise zur Wertung (Wunsch des Autors, 8.12.2026): Revanche ohne Münzen, Sieg
+ * mit Karte ohne Wertung, Partie gegen einen Bot der App zählt auch in der App.
  * Ist Ambrose nicht da (`ohneAmbrose`, regeln/abwesenheit.ts: Tiefpunkt, nach dem Abschied),
  * bleibt der Wiedereinstieg, aber der Satz ist der des Helden, ohne Ambroses Namen.
  */
@@ -37,6 +40,8 @@ export function Partieergebniskarte(props: {
   readonly kipppunkt: Kipppunkt | "suche" | null;
   /** Ambrose ist nicht da: Kipppunkt ohne seinen Namen (Vorgabe: er ist da). */
   readonly ohneAmbrose?: boolean;
+  /** Hinweise zur Wertung (regeln/wertungshinweis.ts): Revanche, Karte, App; fehlt: keine. */
+  readonly hinweise?: readonly Wertungshinweis[];
   readonly beiWiedereinstieg: (k: Kipppunkt) => void;
   readonly beiWeiter: () => void;
 }) {
@@ -61,6 +66,11 @@ export function Partieergebniskarte(props: {
           </strong>
         </p>
       )}
+      {(props.hinweise ?? []).map((h) => (
+        <p key={h} className="abenteuer-ergebnis-hinweis" data-testid={`abenteuer-hinweis-${h}`}>
+          {tSpiel(`ergebnis.hinweis.${h}`)}
+        </p>
+      ))}
       {kipppunkt === "suche" && <p className="lade">{tSpiel(suche)}</p>}
       {mitKipppunkt && (
         <>
@@ -117,7 +127,8 @@ export function Rundenergebniskarte(props: {
         </strong>
       </p>
       {e.reiheGeschafft && <p>{tSpiel("aufgaben.reiheBestanden", { club: props.club })}</p>}
-      {!e.bestanden && !buch && (
+      {/* Proben (`einmal`, Ambrose auf dem Dachboden) gibt es nur einmal. */}
+      {!e.bestanden && !buch && !e.auftrag.einmal && (
         <button
           type="button"
           className="knopf-haupt"
@@ -129,7 +140,7 @@ export function Rundenergebniskarte(props: {
       )}
       <button
         type="button"
-        className={e.bestanden || buch ? "knopf-haupt" : "knopf-zweit"}
+        className={e.bestanden || buch || e.auftrag.einmal ? "knopf-haupt" : "knopf-zweit"}
         onClick={props.beiWeiter}
       >
         {tSpiel("ergebnis.weiter")}

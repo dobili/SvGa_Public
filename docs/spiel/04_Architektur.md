@@ -56,7 +56,7 @@ Regeln für die Verträge: alles `readonly`, keine Klassen, keine Funktionen au�
 6. **Kipppunkt** (Entscheidung B1): Nach einer Niederlage sucht das Spiel rückwärts die letzte Stellung des Lesers mit Bewertung innerhalb ±1 Bauer vor dem größten Verlust. Liegt sie nach Zug 10, bietet Ambrose den Wiedereinstieg an: neuer `Partieauftrag` mit `format: wiedereinstieg`, `startstellung: fen`, gleichem Profil und Zustand. Die Clubnadel ist dann höchstens Silber (B2); Straßengegner ohne Folgen.
 7. **Spielstand**: Das Ergebnis wandert vollständig ins `protokoll` des Abenteuerstands (die Partienliste der App hält nur 50 Partien), `laufendePartie` wird null, Clubnadel, Belohnungskarten und Quest-Schritte werden gesetzt, Ambrose zeigt die zwei Momente.
 
-Zählen für die App (Entscheidung A2): Mit `zaehltFuerApp: true` landet die Partie in der Partienliste und läuft durch `NACH_PARTIEENDE` (Tagesprotokoll, Rekorde, Erfahrung). Die Wirkungen „Wertung“, „Rivale“ und „Duell“ prüfen das Feld `abenteuer` und lassen die Partie aus; `gewertet` ist ohnehin false.
+Zählen für die App (Entscheidung A2): Mit `zaehltFuerApp: true` landet die Partie in der Partienliste und läuft durch `NACH_PARTIEENDE` (Tagesprotokoll, Rekorde, Erfahrung). Die Wirkungen „Wertung“, „Rivale“ und „Duell“ prüfen das Feld `abenteuer` und lassen die Partie aus; `gewertet` ist ohnehin false. Ausnahme seit 8.12.2026: Partien gegen Bots der App aus der Grundstellung ohne eigene Karte sind `gewertet: true` und zählen für Elo-Wertung, besiegte Bots und Rivalen der App (Regelwerk R37, `regeln/appwertung.ts`).
 
 ## 4. Spielstärke: Kurve und Umrechnung (Entscheidung A6, Erläuterung für den Autor)
 

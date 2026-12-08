@@ -50,6 +50,9 @@ VAR slickBeobachtenBestanden = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Aus capital-arena-aussen.ink: Wer die Halle schon betreten hat (ältere Spielstände), darf ohne
+// Lagerfeuer weiter (N3030). Hier nur gelesen.
+VAR arenaGesehen = false
 
 // ---------------------------------------------------------------- Ankunft (Szene 95)
 
@@ -410,7 +413,17 @@ Want to see it? Watch for what Slick doesn't see. #sprecher:tamsin #stimmung:nac
 The long-distance trail leads back under the giant trees, toward Crossroads. #sprecher:erzaehler
 -> END
 
+// Entscheidung des Autors zu N3030 (8.12.2026): Das Finale wartet, bis das Sommercamp erledigt ist.
+// Der Weg nach Ghost Town (und weiter zur Capital Arena) öffnet sich erst nach dem Lagerfeuer
+// (orte.json, Übergang wegGhost: „lagerfeuerGesehen oder arenaGesehen“); vorher bleibt der Held.
 === weg_ghost ===
+{not lagerfeuerGesehen and not arenaGesehen:
+    Behind the camp a dust road leads east. A weathered sign: “Ghost Town, 20 miles”. #sprecher:erzaehler
+    You want to leave now? There's a campfire tonight! #sprecher:juno #stimmung:ueberrascht
+    The championship doesn't start for a few more days. One night by the fire is fine. #sprecher:mutter #stimmung:laechelt
+    At the fire pit by the lake, the wood is already stacked. #sprecher:erzaehler
+    -> END
+}
 Behind the camp a dust road leads east, to the rim of a canyon. A weathered sign: “Ghost Town, 20 miles”. #sprecher:erzaehler
 -> END
 

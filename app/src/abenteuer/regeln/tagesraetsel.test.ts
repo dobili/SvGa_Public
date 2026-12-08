@@ -78,6 +78,9 @@ describe("Kalender", () => {
     };
     expect(tagesraetselFrei({ runden: [runde] })).toBe(true);
     expect(tagesraetselFrei({ runden: [{ ...runde, bestanden: false }] })).toBe(false);
+    // Ambroses Probe auf dem Dachboden (Selbsteinschätzung) schaltet nichts frei.
+    const probe = { ...runde, kennung: "mapleFalls.ambroseMatt", punkte: 1, moeglich: 1 };
+    expect(tagesraetselFrei({ runden: [probe] })).toBe(false);
   });
 
   it("offen nur nach dem zuletzt gewerteten Tag; Uhr zurück zählt nicht", () => {

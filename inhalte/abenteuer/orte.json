@@ -1328,7 +1328,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder ankunftSummitGesehen)"
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
         }
       ],
       "name": "ort.wegCedarRiverton.name",
@@ -1489,7 +1489,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder ankunftSummitGesehen)"
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
         }
       ],
       "brett": "steintisch",
@@ -1919,7 +1919,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder ankunftSummitGesehen)"
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
         }
       ],
       "name": "ort.wegRivertonIronwood.name",
@@ -2382,7 +2382,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder ankunftSummitGesehen)"
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
         }
       ],
       "brett": "stahl",
@@ -3256,7 +3256,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder ankunftSummitGesehen)"
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
         }
       ],
       "name": "ort.wegIronwoodSilicon.name",
@@ -3484,7 +3484,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder ankunftSummitGesehen)"
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
         }
       ],
       "brett": "glas",
@@ -4816,7 +4816,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder ankunftSummitGesehen)"
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
         },
         {
           "name": "mutter",
@@ -5057,7 +5057,7 @@
       "begleiter": [
         {
           "name": "juno",
-          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder ankunftSummitGesehen)"
+          "wenn": "endeAkt1Gesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
         },
         {
           "name": "mutter",
@@ -5567,14 +5567,16 @@
           "name": "figur.kit.name",
           "sprite": "figuren/kit.png",
           "dialog": "summit-city-huette.kit",
-          "gegner": "summitCity.kit"
+          "gegner": "summitCity.kit",
+          "wenn": "nicht (saison == \"winter\" und abschiedGesehen und reiheKitBestanden und lernkarteEndspielkompass)"
         },
         {
           "kennung": "summitCity.haraldsen",
           "name": "figur.haraldsen.name",
           "sprite": "figuren/haraldsen.png",
           "dialog": "summit-city-huette.haraldsen",
-          "gegner": "summitCity.haraldsen"
+          "gegner": "summitCity.haraldsen",
+          "wenn": "nicht (saison == \"winter\" und abschiedGesehen und reiheHaraldsenBestanden und lernkarteTurmregel)"
         },
         {
           "kennung": "summitCity.sol",
@@ -5582,7 +5584,7 @@
           "sprite": "figuren/sol.png",
           "dialog": "summit-city-aussen.sol",
           "gegner": "summitCity.sol",
-          "wenn": "nicht wardBleibGesehen oder drachenfestVorbei"
+          "wenn": "(nicht wardBleibGesehen oder drachenfestVorbei) und nicht (saison == \"winter\" und abschiedGesehen und solKarteGegeben)"
         },
         {
           "kennung": "summitCity.solFest",
@@ -5652,21 +5654,21 @@
           "name": "figur.kit.name",
           "sprite": "figuren/kit.png",
           "dialog": "saisonturniere.schnee_brett_kit",
-          "wenn": "saison == \"winter\" und abschiedGesehen"
+          "wenn": "saison == \"winter\" und abschiedGesehen und reiheKitBestanden und lernkarteEndspielkompass"
         },
         {
           "kennung": "summitCity.solTurnier",
           "name": "figur.sol.name",
           "sprite": "figuren/sol.png",
           "dialog": "saisonturniere.schnee_brett_sol",
-          "wenn": "saison == \"winter\" und abschiedGesehen"
+          "wenn": "saison == \"winter\" und abschiedGesehen und solKarteGegeben und (nicht wardBleibGesehen oder drachenfestVorbei)"
         },
         {
           "kennung": "summitCity.haraldsenTurnier",
           "name": "figur.haraldsen.name",
           "sprite": "figuren/haraldsen.png",
           "dialog": "saisonturniere.schnee_brett_haraldsen",
-          "wenn": "saison == \"winter\" und abschiedGesehen"
+          "wenn": "saison == \"winter\" und abschiedGesehen und reiheHaraldsenBestanden und lernkarteTurmregel"
         },
         {
           "kennung": "summitCity.botOpaWalter",
@@ -6653,6 +6655,7 @@
           "karte": "pinewoodCamp.aussen",
           "art": "uebergang",
           "dialog": "pinewood-camp-aussen.weg_ghost",
+          "wenn": "lagerfeuerGesehen oder arenaGesehen",
           "ziel": {
             "karte": "wegPinewoodGhost.canyonrand",
             "ausloeser": "zurueckCamp"

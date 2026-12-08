@@ -1,15 +1,18 @@
 /**
- * Tests für selbsteinschaetzung.ts (R2, Wunsch des Autors 7.12.2026): Punkte → Startstärke,
- * Vorrang der App-Wertung und gezählter Partien, und der Dialog auf dem Dachboden
- * (maple-falls-dachboden.ink, ambrose_fragt) meldet die Summe in beiden Sprachen.
+ * Tests für selbsteinschaetzung.ts (R2a, Wunsch des Autors 7.12.2026, neu 8.12.2026): Punkte →
+ * Startstärke für die Spielertypen des Autors, höchstens 1000 ohne gelöste Aufgabe, Vorrang der
+ * App-Wertung und gezählter Partien, und der Dialog auf dem Dachboden (maple-falls-dachboden.ink,
+ * ambrose_fragt mit Probe am Brett) meldet die Summe in beiden Sprachen.
  */
 import { readFileSync } from "node:fs";
 import { Compiler } from "inkjs/compiler/Compiler";
 import { CompilerOptions } from "inkjs/compiler/CompilerOptions";
 import { describe, expect, it } from "vitest";
-import { Geschichte, type Wirkungen } from "../dialog/geschichte";
+import { Geschichte, type Dialogvariablen, type Wirkungen } from "../dialog/geschichte";
 import {
   mitSelbsteinschaetzung,
+  OHNE_AUFGABE_HOECHSTENS,
+  PUNKTE_JE_AUFGABE,
   SELBSTEINSCHAETZUNG_HOECHSTENS,
   staerkeNachSelbsteinschaetzung,
 } from "./selbsteinschaetzung";
@@ -20,72 +23,168 @@ const JETZT = new Date("2026-12-07T09:00:00Z");
 /** Höchstens so viele Schritte, bis die erste Partie beginnt. */
 const MAX_SCHRITTE = 80;
 
+/** Startstärke aus den drei Teilen (en passant 0/1, Gegner 0 bis 3, gelöste Aufgaben 0 bis 2). */
+function staerkeFuer(enPassant: number, gegner: number, aufgaben: number): number {
+  return staerkeNachSelbsteinschaetzung(enPassant + gegner + aufgaben * PUNKTE_JE_AUFGABE);
+}
+
 describe("Selbsteinschätzung: Punkte und Startstärke", () => {
-  it("ordnet 0 bis 6 Punkte 600 bis 1600 zu und begrenzt Ausreißer", () => {
-    const staerken = [0, 1, 2, 3, 4, 5, 6].map(staerkeNachSelbsteinschaetzung);
-    expect(staerken).toEqual([600, 600, 800, 1000, 1200, 1400, 1600]);
+  it("ordnet 0 bis 8 Punkte 600 bis 1500 zu und begrenzt Ausreißer", () => {
+    const staerken = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(staerkeNachSelbsteinschaetzung);
+    expect(staerken).toEqual([600, 600, 700, 800, 900, 1000, 1100, 1300, 1500]);
+    expect(SELBSTEINSCHAETZUNG_HOECHSTENS).toBe(8);
     expect(staerkeNachSelbsteinschaetzung(-1)).toBe(600);
-    expect(staerkeNachSelbsteinschaetzung(SELBSTEINSCHAETZUNG_HOECHSTENS + 3)).toBe(1600);
+    expect(staerkeNachSelbsteinschaetzung(SELBSTEINSCHAETZUNG_HOECHSTENS + 3)).toBe(1500);
     expect(staerkeNachSelbsteinschaetzung(Number.NaN)).toBe(600);
+  });
+
+  // Die Spielertypen des Autors (8.12.2026), Antworten en passant/Gegner/gelöste Aufgaben.
+  it("passt zu den Spielertypen des Autors", () => {
+    // Kind, 8 bis 10, spielt mit dem Opa: 0/1/0.
+    expect(staerkeFuer(0, 1, 0)).toBe(600);
+    // Kind, 8 bis 10, Schach-AG: 0 oder 1/1/eine Aufgabe → um 800.
+    expect(staerkeFuer(0, 1, 1)).toBe(800);
+    expect(staerkeFuer(1, 1, 1)).toBe(900);
+    // Kind, 10 bis 14, online: 1/2/eine Aufgabe → 1000 bis 1100.
+    expect(staerkeFuer(1, 2, 1)).toBeGreaterThanOrEqual(1000);
+    expect(staerkeFuer(1, 2, 1)).toBeLessThanOrEqual(1100);
+    // Jugend im Verein (1400 bis 1500) und Erwachsene im Verein (1500 bis 1600): 1/3/beide.
+    expect(staerkeFuer(1, 3, 2)).toBe(1500);
+  });
+
+  it("gibt ohne gelöste Aufgabe höchstens 1000", () => {
+    for (const enPassant of [0, 1])
+      for (const gegner of [0, 1, 2, 3])
+        expect(staerkeFuer(enPassant, gegner, 0)).toBeLessThanOrEqual(OHNE_AUFGABE_HOECHSTENS);
+  });
+
+  it("steigt nie mit weniger Punkten", () => {
+    for (let p = 1; p <= SELBSTEINSCHAETZUNG_HOECHSTENS; p++)
+      expect(staerkeNachSelbsteinschaetzung(p)).toBeGreaterThanOrEqual(
+        staerkeNachSelbsteinschaetzung(p - 1),
+      );
   });
 
   it("setzt A und E bei einem neuen Stand ohne App-Wertung", () => {
     const neu = leererAbenteuerstand(JETZT, "Kim", null, false);
-    const geschaetzt = mitSelbsteinschaetzung(neu, 4);
-    expect(geschaetzt.wertung).toBe(1200);
-    expect(geschaetzt.eingangswertung).toBe(1200);
+    const geschaetzt = mitSelbsteinschaetzung(neu, 5);
+    expect(geschaetzt.wertung).toBe(1000);
+    expect(geschaetzt.eingangswertung).toBe(1000);
     // Bei 0 Punkten bleibt der Stand derselbe.
     expect(mitSelbsteinschaetzung(neu, 0)).toBe(neu);
   });
 
   it("ändert nichts, wenn die App-Wertung schon gilt oder eine Partie für A zählte", () => {
     const mitApp = leererAbenteuerstand(JETZT, "Kim", 900, false);
-    expect(mitSelbsteinschaetzung(mitApp, 6)).toBe(mitApp);
+    expect(mitSelbsteinschaetzung(mitApp, 8)).toBe(mitApp);
     const gespielt = { ...leererAbenteuerstand(JETZT, "Kim", null, false), wertungPartien: 1 };
-    expect(mitSelbsteinschaetzung(gespielt, 6)).toBe(gespielt);
+    expect(mitSelbsteinschaetzung(gespielt, 8)).toBe(gespielt);
   });
 
   it("weicht einer später erstmals gelesenen App-Wertung", () => {
-    const geschaetzt = mitSelbsteinschaetzung(leererAbenteuerstand(JETZT, "Kim", null, false), 6);
+    const geschaetzt = mitSelbsteinschaetzung(leererAbenteuerstand(JETZT, "Kim", null, false), 8);
     expect(mitAppWertung(geschaetzt, 750).wertung).toBe(750);
   });
 });
 
-/** Spielt ambrose_erwacht mit festen Wahlen und gibt die gemeldeten Punkte zurück. */
-function punkteImDialog(sprache: "de" | "en", wahl: number, durchlauf = 1): number[] {
+/** Die übersetzte Dachboden-Geschichte einer Sprache. */
+function dachboden(sprache: "de" | "en"): string {
   const datei = new URL(
     `../../../../inhalte/abenteuer/dialoge/${sprache}/maple-falls-dachboden.ink`,
     import.meta.url,
   );
-  const json =
+  return (
     new Compiler(readFileSync(datei, "utf8"), new CompilerOptions(null, [], true))
       .Compile()
-      .ToJson() ?? "";
-  const gemeldet: number[] = [];
+      .ToJson() ?? ""
+  );
+}
+
+/** Was ein Stück Dialog auslöst: gemeldete Punkte, begonnene Runden, Variablen am Ende. */
+interface Verlauf {
+  readonly punkte: number[];
+  readonly runden: string[];
+  readonly variablen: Dialogvariablen;
+}
+
+/** Spielt einen Knoten mit fester Wahl (Index, gekappt) ab. */
+function spiele(
+  json: string,
+  knoten: string,
+  wahl: number,
+  variablen: Dialogvariablen = { durchlauf: 1 },
+): Verlauf {
+  const punkte: number[] = [];
+  const runden: string[] = [];
   const wirkungen = new Proxy<Wirkungen>({} as Wirkungen, {
     get: (_ziel, name) =>
-      name === "schaetzeStaerke" ? (p: number) => gemeldet.push(p) : () => undefined,
+      name === "schaetzeStaerke"
+        ? (p: number) => punkte.push(p)
+        : name === "beginneAufgaben"
+          ? (r: string) => runden.push(r)
+          : () => undefined,
   });
-  const geschichte = new Geschichte(json, wirkungen, { durchlauf }, "Kim");
-  geschichte.starte("ambrose_erwacht");
+  const geschichte = new Geschichte(json, wirkungen, variablen, "Kim");
+  geschichte.starte(knoten);
   for (let i = 0; i < MAX_SCHRITTE; i++) {
     const schritt = geschichte.weiter();
     if (schritt.art === "ende") break;
     if (schritt.art === "wahl") geschichte.waehle(Math.min(wahl, schritt.wahlen.length - 1));
   }
-  return gemeldet;
+  return { punkte, runden, variablen: geschichte.variablen() };
 }
+
+/**
+ * Das ganze Gespräch: Fragen mit Wahl `wahl`, dann die Probe mit `geloest` gelösten Aufgaben
+ * (die Hülle setzt nach jeder Runde die Variablen wie regeln/dialogvariablen.ts). Gibt die
+ * gemeldeten Punkte und die begonnenen Runden zurück.
+ */
+function gespraech(sprache: "de" | "en", wahl: number, geloest: number, durchlauf = 1) {
+  const json = dachboden(sprache);
+  const fragen = spiele(json, "ambrose_erwacht", wahl, { durchlauf });
+  const runden = [...fragen.runden];
+  if (runden.length === 0) return { punkte: fragen.punkte, runden };
+  const nachMatt = spiele(json, "probe_matt_danach", 0, {
+    ...fragen.variablen,
+    mapleFallsAmbroseMattVersucht: true,
+    mapleFallsAmbroseMattBestanden: geloest >= 1,
+  });
+  runden.push(...nachMatt.runden);
+  if (nachMatt.runden.length === 0) return { punkte: nachMatt.punkte, runden };
+  const nachZwei = spiele(json, "probe_grundreihe_danach", 0, {
+    ...nachMatt.variablen,
+    mapleFallsAmbroseGrundreiheBestanden: geloest >= 2,
+  });
+  return { punkte: nachZwei.punkte, runden };
+}
+
+const MATT = "mapleFalls.ambroseMatt";
+const GRUNDREIHE = "mapleFalls.ambroseGrundreihe";
 
 describe("Selbsteinschätzung im ersten Gespräch mit Ambrose", () => {
   for (const sprache of ["de", "en"] as const) {
-    it(`meldet die Summe der drei Antworten (${sprache})`, () => {
-      expect(punkteImDialog(sprache, 0)).toEqual([0]);
-      expect(punkteImDialog(sprache, 1)).toEqual([3]);
-      expect(punkteImDialog(sprache, 2)).toEqual([6]);
+    it(`meldet die Summe aus Fragen und Probe (${sprache})`, () => {
+      // Erste Antworten, nichts gelöst: 0 Punkte, nur die erste Aufgabe.
+      expect(gespraech(sprache, 0, 0)).toEqual({ punkte: [0], runden: [MATT] });
+      // En passant ja, Freunde/Computer, erste gelöst: 1 + 1 + 2.
+      expect(gespraech(sprache, 1, 1)).toEqual({ punkte: [4], runden: [MATT, GRUNDREIHE] });
+      // Letzte Antworten (Verein), beide gelöst: 1 + 3 + 4.
+      expect(gespraech(sprache, 3, 2)).toEqual({ punkte: [8], runden: [MATT, GRUNDREIHE] });
+    });
+
+    it(`bietet eine abgebrochene Probe am Brett wieder an (${sprache})`, () => {
+      const json = dachboden(sprache);
+      const fragen = spiele(json, "ambrose_erwacht", 0);
+      expect(fragen.variablen.probeOffen).toBe(true);
+      const wieder = spiele(json, "ambrose", 0, {
+        ...fragen.variablen,
+        ambroseErwachtGesehen: true,
+      });
+      expect(wieder.runden).toEqual([MATT]);
     });
 
     it(`fragt im Neuen Spiel+ nicht (${sprache})`, () => {
-      expect(punkteImDialog(sprache, 2, 2)).toEqual([]);
+      expect(gespraech(sprache, 3, 2, 2)).toEqual({ punkte: [], runden: [] });
     });
   }
 });

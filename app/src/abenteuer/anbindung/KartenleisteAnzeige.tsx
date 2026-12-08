@@ -43,6 +43,7 @@ import { mitEinsatz, mitUmgeschalteterAnzeige } from "../regeln/kartendauer";
 import { lehreVorWirkung, mitErklaerterKarte, mitLanghinweis } from "../regeln/kartenlehre";
 import { remisMoeglich, spruecheErlaubt } from "../regeln/zeitkarten";
 import { ambroseNichtDa } from "../regeln/abwesenheit";
+import { nachKarteInDerPartie } from "./appwertung";
 import { gegnerName, sprecherAusPfad } from "./huellentexte";
 import { meldungstext, stimmenDerKarte } from "./kartenstimme";
 import { useTischblasen } from "./tischkontext";
@@ -218,6 +219,13 @@ export function KartenleisteAnzeige({
       const ausspielen = { eigeneZuege: lage.eigeneZuege, werkzeug };
       await aendere((d) => ({
         ...d,
+        // Mittlere oder starke Karte: keine Wertung der App für diese Partie (A2, R38).
+        spiel: nachKarteInDerPartie(
+          d.spiel,
+          partie.id,
+          sorte.stufe === "leicht" ||
+            d.abenteuer?.partiekarten?.frei?.includes(sorte.kennung) === true,
+        ),
         abenteuer: d.abenteuer
           ? mitErklaerung(
               mitGespielterKarte(d.abenteuer, sorte, lage.halbzug, ausspielen),

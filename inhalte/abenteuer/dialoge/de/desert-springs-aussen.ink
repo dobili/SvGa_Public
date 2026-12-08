@@ -258,10 +258,13 @@ Der Zug fährt gleich. Wohin? #sprecher:erzaehler
 ~ highwayAufbruchGesehen = true
 // Spieltest Akt 3 (Bündel A): Bis zum Sommer vergehen Monate; die Uhr springt mit.
 Es ist Sommer, und du bist fünfzehn. #sprecher:erzaehler #uhr:9+90
-Juno hat dir eine Seite im Tagebuch geschenkt, leer, mit einem Rahmen aus Glitzer: Für das, was noch kommt. #sprecher:erzaehler
-Am Ende der Hauptstraße beginnt der Highway. Mama klimpert mit einem Autoschlüssel. #sprecher:erzaehler
-Dot leiht uns ihr Auto. Drei Wochen Urlaub, und wir sehen mehr als vom Zug aus. #sprecher:mutter #stimmung:laechelt
-Juno kommt in Summit City dazu, mit dem Bus. Sommerferien. #sprecher:mutter #stimmung:froh
+// Entscheidung des Autors (8.12.2026): Mama und Juno fahren mit nach Summit City. Juno kommt in
+// den Sommerferien mit dem Bus nach Desert Springs und folgt ab hier (orte.json `begleiter`:
+// highwayAufbruchGesehen).
+Juno ist am Morgen mit dem Bus aus Maple Falls gekommen. Sommerferien. Sie sitzt schon hinten in Dots Auto, das Tagebuch auf den Knien. #sprecher:erzaehler
+Sie hat dir eine Seite darin geschenkt, leer, mit einem Rahmen aus Glitzer: Für das, was noch kommt. #sprecher:erzaehler
+Am Ende der Hauptstraße beginnt der Highway. Mama klimpert mit dem Autoschlüssel. #sprecher:erzaehler
+Dot leiht uns ihr Auto. Drei Wochen Urlaub, wir drei, und wir sehen mehr als vom Zug aus. #sprecher:mutter #stimmung:laechelt
 Eine Kutsche ohne Pferde. Zu meiner Zeit nahm man die Postkutsche, und die nahm einen nicht immer mit. #sprecher:ambrose #stimmung:lacht
 * [Weiterfahren]
 // Szenenbild (29.11.2026): die Fahrt auf dem Highway bis zum Diner; danach wechselt der Übergang die Karte.

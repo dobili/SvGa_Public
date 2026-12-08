@@ -20,7 +20,7 @@
 // Ambrose noch einen Satz dazu. Ambrose spricht nur, wenn er da ist
 // (`ambroseFehlt`, wie ambrose-blick.ink und regeln/abwesenheit.ts). Er nennt {held} hier nicht
 // beim Namen (Story-Bibel 5.2).
-// Querbezüge (nur im eigenen Dialog, Abschnitt 2a): Novak und GM Berglund (Bayou, Welle 8) sind alte Rivalen; Trainer Maier und Juna
+// Querbezüge (nur im eigenen Dialog, Abschnitt 2a): Novak und GM Berglund (Bayou, Welle 8) sind Jugendrivalen (Novak gewann damals fast immer und führt im direkten Vergleich, Berglund zog später davon); Trainer Maier und Ida
 // (Desert Springs, Welle 5) waren Trainer und Schülerin; Okoro ist der Neffe von Mr. Okoro
 // (Antiquariat Desert Springs, N2876); Lindgren und Becker sind Nachbarn in den Ferienhütten.
 
@@ -101,7 +101,7 @@ VAR partienHerausfordererWgmTanaka = 0
 Ein alter Herr in Strickjacke hält die Hände auf dem Rücken und denkt in ganzen Feldzügen. #sprecher:erzaehler
 Novak. Turnierspieler, vor langer Zeit. Jetzt Turnierspieler im Ruhestand, was immer das heißt. #sprecher:botGmNovak #stimmung:laechelt
 Ich spiele keine Züge, ich spiele Pläne. Jede Figur bekommt ihr bestes Feld, eine nach der anderen. Wer mich schlagen will, muss den Plan früh stören. #sprecher:botGmNovak #stimmung:laechelt
-Gelernt habe ich das gegen Berglund. Vierzig Jahre lang haben wir gegeneinander gespielt. Er wohnt jetzt irgendwo im Sumpf und schreibt mir keine Karten. #sprecher:botGmNovak #stimmung:laechelt
+Gelernt habe ich das gegen Berglund. Als Jungen haben wir jede Woche gespielt, und meistens habe ich gewonnen. Dann ist er mir davongezogen, bis zum Großmeister. Jetzt wohnt er irgendwo im Sumpf und schreibt mir keine Karten. #sprecher:botGmNovak #stimmung:laechelt
 -> bot_gm_novak_rat ->
 -> bot_gm_novak_angebot
 
@@ -199,7 +199,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 Ein Mann mit Trillerpfeife um den Hals wippt ungeduldig auf den Fußspitzen. #sprecher:erzaehler
 Maier, Trainer. Schachtraining für jeden, der will. Ich rechne schnell, und hinterher sage ich dir, was du hättest tun sollen. #sprecher:botTrainerMaier #stimmung:laechelt
 Taktik, Taktik, Taktik. Sobald ich eine Kombination sehe, schlage ich zu. Manchmal zu schnell, gebe ich zu. #sprecher:botTrainerMaier #stimmung:laechelt
-Meine beste Schülerin war Juna. Die liest jetzt in Desert Springs alte Bücher und schreibt mir, ich soll langsamer ziehen. #sprecher:botTrainerMaier #stimmung:laechelt
+Meine beste Schülerin war Ida. Die liest jetzt in Desert Springs alte Bücher und schreibt mir, ich soll langsamer ziehen. #sprecher:botTrainerMaier #stimmung:laechelt
 -> bot_trainer_maier_rat ->
 -> bot_trainer_maier_angebot
 
@@ -259,7 +259,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 - ausgangHerausfordererTrainerMaier == "sieg":
     {
     - siegeHerausfordererTrainerMaier >= 3:
-        Du solltest mich trainieren. Sag's nicht Juna. #sprecher:botTrainerMaier #stimmung:laechelt
+        Du solltest mich trainieren. Sag's nicht Ida. #sprecher:botTrainerMaier #stimmung:laechelt
     - siegeHerausfordererTrainerMaier == 2:
         Schon wieder zu schnell gezogen. Genau das erkläre ich immer, und dann mache ich es selbst. #sprecher:botTrainerMaier #stimmung:ueberrascht
     - else:

@@ -49,6 +49,11 @@ describe("Begleiter", () => {
     expect(begleiterIm("desertSprings", { ...daheim, ankunftSummitGesehen: true })).toContain(
       "juno",
     );
+    // Entscheidung des Autors (8.12.2026): Mama und Juno fahren ab dem Highway mit nach Summit City.
+    const aufbruch = { ...daheim, endeAkt3Gesehen: true, highwayAufbruchGesehen: true };
+    for (const ort of ["desertSprings", "wegDesertSummit", "summitCity"]) {
+      expect(begleiterIm(ort, aufbruch)).toEqual(expect.arrayContaining(["juno", "mutter"]));
+    }
     expect(begleiterIm("portDelacroix", {})).toContain("mutter");
     expect(begleiterIm("portDelacroix", { ankunftPortDelacroixGesehen: true })).not.toContain(
       "mutter",

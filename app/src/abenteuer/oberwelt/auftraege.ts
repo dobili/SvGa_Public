@@ -321,5 +321,7 @@ export function auftragFuerRunde(
     ...(r.erinnerung ? { erinnerung: r.erinnerung } : {}),
     ...(r.kulisse ? { kulisse: r.kulisse } : {}),
     ...(r.buchraetsel ? { buchraetsel: true } : {}),
+    ...(r.aufgaben ? { aufgaben: r.aufgaben, anzahl: r.aufgaben.length } : {}),
+    ...(r.einmal ? { einmal: true } : {}),
   };
 }

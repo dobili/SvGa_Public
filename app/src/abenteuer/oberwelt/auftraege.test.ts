@@ -57,6 +57,13 @@ describe("Auftrag einer Aufgabenrunde", () => {
     }
   });
 
+  it("Ambroses Probe bringt ihre feste Aufgabe mit und gilt nur einmal", () => {
+    const auftrag = auftragFuerRunde("mapleFalls.ambroseMatt", daten, stand);
+    expect(auftrag?.aufgaben).toEqual(["taktik-l-gBG5o"]);
+    expect(auftrag?.anzahl).toBe(1);
+    expect(auftrag?.einmal).toBe(true);
+  });
+
   it("gewöhnliche Runden haben keine Kulisse", () => {
     const auftrag = auftragFuerRunde("wegCrossroadsPinewood.lebendschach", daten, stand);
     const andere = runden.runden.find((r) => r.ort === "mapleFalls");

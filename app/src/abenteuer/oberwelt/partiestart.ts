@@ -10,6 +10,7 @@
 import { GRUNDSTELLUNG } from "../anbindung/partiestart";
 import { vorgabeFen } from "../regeln/karten";
 import { deckNachKartenregel } from "../regeln/kartenregel";
+import { appWertungsklasse } from "../regeln/appwertung";
 import { zaehltFuerA } from "../regeln/wertung";
 import { abzugDerUhr } from "../regeln/zeitklassenwertung";
 import { spruecheErlaubt } from "../regeln/zeitkarten";
@@ -81,6 +82,8 @@ export function partiestart(
   const deck = deckNachKartenregel(aktuell, gewaehlt);
   const v = wendeVorherAn(aktuell, begegnung, deck, schonGespielt, sorten);
   const auftrag = v.auftrag;
+  // Bot der App ohne eigene Karte vorher: zählt auch für die Wertung der App (A2, 8.12.2026).
+  const appKlasse = appWertungsklasse({ ...auftrag, startstellung: v.startstellung }, v.gespielt);
   const stand: Abenteuerstand = {
     ...aktuell,
     karten: v.karten,
@@ -98,6 +101,7 @@ export function partiestart(
             uhrAbzug: abzugDerUhr(true, auftrag.uhr, auftrag.staerke.stufenJePhase),
           }
         : {}),
+      ...(appKlasse ? { appKlasse } : {}),
     },
     partiekarten: {
       deck: [
@@ -117,5 +121,13 @@ export function partiestart(
       uhr: auftrag.uhr,
     },
   };
-  return { stand, auftrag: { ...auftrag, startstellung: v.startstellung, deck: { karten: deck } } };
+  return {
+    stand,
+    auftrag: {
+      ...auftrag,
+      startstellung: v.startstellung,
+      deck: { karten: deck },
+      ...(appKlasse ? { appWertung: true } : {}),
+    },
+  };
 }

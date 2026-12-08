@@ -9702,3 +9702,110 @@ bis zum Neuladen der Karte. Ursache: Der Rückruf für POST_UPDATE in durchblick
 drei Argumente, Phaser übergibt nur Zeit und Delta; der Zeitschritt war `undefined`, die Deckkraft
 wurde NaN und kam nie zurück. Behoben; `deckkraftSchritt` setzt bei nicht endlichen Werten
 sofort das Ziel. Test durchblickschicht.test.ts stellt das Entlanggehen nach.
+
+## Selbsteinschätzung mit Probe am Brett, Aufholmodus der Wertung (8.12.2026, Wunsch des Autors)
+
+- **Selbsteinschätzung kindgerecht und belastbarer** (früher N3027, jetzt N3037): Ambrose fragt
+  „Weißt du, was ‚en passant‘ heißt?“ (0/1) und „Gegen wen spielst du?“ (0 kaum, 1 Freunde,
+  Familie, Computer oder Schach-AG, 2 online mit Wertung, 3 Verein mit DWZ oder Turnieren). Die
+  dritte Frage ist eine Probe am Brett: zwei Aufgabenrunden mit fester Aufgabe aus dem
+  Taktiktrainer (`runden.json`: `aufgaben`, `einmal`), erst Grundreihenmatt in einem Zug
+  (`taktik-l-gBG5o`, Td8#), gelöst dann Matt in zwei (`taktik-l-hxAD8`, Txf8+ Kxf8 Dd8#); beide
+  eindeutig (python-chess, Dauertest). Keine gelöst 0, eine 2, beide 4 Punkte. Startstärke für 0
+  bis 8 Punkte: 600, 600, 700, 800, 900, 1000, 1100, 1300, 1500 (`STAERKE_JE_PUNKTE`). Grund: Die
+  alten Fragen (Notation, König und Turm gegen König) verstanden Kinder nicht, und eine Antwort
+  allein ist kein Beleg; die Probe trennt Vereinsspieler von Freizeitspielern, ohne gelöste
+  Aufgabe bleibt der Start bei höchstens 900 (Regel: höchstens 1000). Jugend und Erwachsene im
+  Verein antworten gleich, beide starten bei 1500. Proben sind ehrlich: Hinweis zählt halb, kein
+  „Noch einmal“, keine Münzen, kein Sammelziel, schalten das Tagesrätsel nicht frei; eine
+  abgebrochene Probe bietet das Brett wieder an.
+- **Aufholmodus** (Regelwerk R2b, N3038): K = 32 wieder für 10 gezählte Partien nach mehr als 30
+  Tagen Pause oder nach 4 Überraschungen in Folge (Siege mit Erwartung ≤ 0,5 oder Niederlagen mit
+  Erwartung ≥ 0,5). Neue Felder `letzteWertungspartie`, `aufholserie`, `aufholPartien`; alte
+  Stände ergänzt das Laden (Datum aus dem Protokoll). `E_NACHFUEHRUNG_ABSTAND` bleibt 200.
+  Messung (Median der Partien bis ±100, ohne/mit): Rückkehrer +400 nach Pause 55/47, Kind 500 zu
+  hoch 60/58, normal 24/24. Die Wirkung war zu klein, weil vier Überraschungen in Folge selten
+  sind; deshalb kräftiger (nächster Abschnitt).
+
+## Aufholmodus kräftiger (8.12.2026 abends, Auftrag des Hauptchats, Ziel des Autors)
+
+Ziel: Rückkehrer und zu hoch eingestufte Kinder in höchstens etwa 25 bis 30 Partien auf ±100,
+ohne dass ein stabiler Spieler mehr als 10 % stärker schwankt (Regelwerk R2b, N3038).
+
+- Die Serie bricht bei erwarteten Ergebnissen nicht mehr ab; nur ein Ergebnis gegen ihre Richtung
+  (S − W mit anderem Vorzeichen) beendet sie (`naechsteSerie`).
+- Gleitende Abweichung: Σ (S − W) der letzten 10 gezählten Partien (neues Feld `aufholverlauf`).
+  |Σ| ≥ 2,5 → K = 32, |Σ| ≥ 3 → K = 64 (`AUFHOL_SCHWELLE`, `AUFHOL_SCHWELLE_STARK`,
+  `K_AUFHOL_STARK`).
+- Warum K = 64 und nicht nur 32: Gemessen mit K = 32 in **jeder** Partie braucht der Rückkehrer
+  im Median 33 Partien, das Kind 41; K = 32 allein kann das Ziel nicht erreichen, weil die
+  Erwartung kurz vor dem Ziel kaum Abstand lässt. Schwellen gemessen (Rückkehrer/Kind/Streuung
+  stabil, ohne 37,7): nur 32 ab 2,5: 37/45/38,8; 32 ab 1,0: 34/41/44; 48 ab 2,5: 29/34/40;
+  64 ab 2,5: 23/26/42 (+11 %, zu viel); 64 ab 3: 26/30/39,6 (+5 %, gewählt).
+- Ergebnis (aufholen.messung.ts, 2000 Folgen, Median ohne/mit): Rückkehrer 55/26, Kind 60/30,
+  normal 24/21, stabil Median 1/1, Standardabweichung von A 37,7/39,6. Dauertest in
+  wertung.test.ts (400 Folgen): Rückkehrer und Kind höchstens 30, stabil höchstens +10 %.
+
+## Bots der App zählen für die App-Wertung (Entscheidung A2 geändert, 8.12.2026)
+
+Wunsch des Autors, mit dem App-Chat abgestimmt (Regelwerk R2, R37; N3039):
+
+- Partien gegen Herausforderer (`gegner.json` `staerke.art` „bot“) zählen für die Elo-Wertung der
+  App, wenn sie ganze Partien aus der Grundstellung ohne Variante sind und keine eigene Karte
+  gespielt wurde. Weg wie in der App: `gewertet: true` in der Partieeinstellung, die App bucht nach
+  ihrer Auswertung (`mitWerten`, `wertungspunktFuer`) mit der festen Zahl des Bots in der
+  Zeitklasse der Uhr (`wertungstempo`, ohne Uhr Schnellschach). Damit zählen auch „besiegte
+  Bots“ und der Rivale der App; Duelle lassen Abenteuerpartien weiter aus.
+- Karten (Entscheidung des Autors, 8.12.2026: „keine Karte außer freien oder leichten, wie
+  R38“): Freie und leichte Karten lassen die Partie gewertet, für die App und für A; mittlere und
+  starke nehmen sie aus beiden (`kartenLassenWertung` in `regeln/herausforderer.ts`, gleich in
+  `appWertungsklasse` und `herausforderungGewertet`). Damit gilt für Herausforderungen wieder R38
+  wie für alle Partien; die strengere Regel vom 7.12.2026 (jede eigene Karte) ist aufgehoben.
+  „Zweite Chance“ (leicht) ist in der App eine Rücknahme und schließt die App-Wertung aus; A
+  rechnet die Partie dann selbst.
+- Keine Doppelzählung: Wertet die App die Partie in Schnellschach, rechnet `nachStoryPartie` sie
+  nicht (`zaehltNurUeberApp`); A folgt über `mitAppWertung`. `Appdienste.wertung` liest dafür nur
+  noch die Schnellschach-Kette der App (vorher den letzten Punkt jeder Zeitklasse; eine
+  Blitzpartie hätte A sonst auf die Blitzwertung springen lassen). Blitz- und Klassikpartien gegen
+  Bots rechnet A deshalb weiter selbst (halb gewichtet, Zeitklassenwertung 19.11.2026), die App in
+  ihrer Kette. `mitAppWertung` läuft jetzt auch bei jedem Schreiben des Stands in der Oberwelt,
+  weil die App die Partie erst nach der Hintergrundauswertung bucht.
+- Story-Gegner bleiben draußen (`gewertet: false`).
+
+## Hinweise zur Wertung auf der Ergebniskarte (8.12.2026, Wunsch des Autors; N3040)
+
+`regeln/wertungshinweis.ts`, Texte `ergebnis.hinweis.revanche|karte|app` (de, en):
+„Revanche“ nach jedem Sieg gegen einen schon besiegten Gegner, der keine Münzen brachte und zählt
+(seit der Münzregel unten auch bei Straßengegnern);
+„karte“ nach einem Sieg, den eine mittlere oder starke Karte aus der Wertung nimmt (R38, auch bei
+Herausforderungen); „app“ nach jeder nicht abgebrochenen Partie, die die App wertet. Die Hinweise
+liegen in der Ergebniskarte des Spielstands und überstehen das Neuladen.
+
+## Münzen nur beim ersten Sieg gegen denselben Gegner (Entscheidung des Autors, 8.12.2026; N3041)
+
+Jeder Gegner bringt Münzen nur beim ersten Sieg. Das gilt jetzt auch für Straßengegner: Ihre
+10 Münzen (`MUENZEN.strassensieg`) gab es bisher an jedem neuen Spieltag wieder
+(`strassensiegWiederholt`), jetzt nur, wenn das Protokoll noch keinen Sieg gegen diesen Gegner
+hat (`strassensiegMuenzen` in `regeln/muenzen.ts`). Die Gesamtsimulation verdient im echten Modus
+für Wiederholungen nichts mehr (`MUENZEN_WIEDERHOLT` entfällt); die Wirtschaftsrechnung danach
+steht im Abschnitt Wirtschaft des Berichts zu 0.3.155. Unverändert: Der Tagespreis des
+Tagesgegners ist ein täglicher Preis und bleibt. Der Revanche-Hinweis der Ergebniskarte kommt
+überall, wo ein Sieg deshalb keine Münzen bringt.
+
+## Story-Entscheidungen umgesetzt (8.12.2026, Entscheidungen des Autors; 0.3.155)
+
+- **Finale nach dem Sommercamp (N3030):** Der Ausgang des Pinewood Camps nach Ghost Town öffnet
+  erst nach dem Lagerfeuer (`lagerfeuerGesehen`, für alte Stände auch `arenaGesehen`). Der einzige
+  Weg zur Capital Arena führt über Ghost Town; so muss niemand aus Ghost Town zurücklaufen. Juno
+  und Mama sagen am Ausgang, warum es noch nicht weitergeht.
+- **Juna heißt jetzt Ida:** „Greta“ ist schon die Hüttenwirtin mit dem Blindschach. Kennungen
+  (`botJuna`, `juna`) bleiben, nur Anzeige und Texte ändern sich.
+- **Mama und Juno fahren mit nach Summit City:** Juno kommt am Morgen des Aufbruchs mit dem Bus und
+  sitzt in Dots Auto; ab dem Aufbruch folgen beide (orte.json, gefolge.test.ts).
+- **Ambrose duzt:** Eine Sie-Anrede gab es nicht; die gemeldeten Stellen waren ein unklares „sie“
+  und sind geklärt. Neue Sprachregel `ambrose_sie` meldet künftig jedes „Sie/Ihnen“ von Ambrose.
+- **Schneeturnier ohne Doppelte:** Kit, Haraldsen und Sol stehen im Winter am Turnierbrett nur,
+  wenn an ihrem gewohnten Platz nichts mehr offen ist; dort sind sie dann ausgeblendet. Sonst
+  bleiben sie an ihrem Platz und ihr Turnierbrett leer.
+- **Novak und Berglund:** Jugendrivalen; Novak gewann als Junge fast immer und führt deshalb noch
+  im direkten Vergleich, dann zog Berglund bis zum Großmeister davon.

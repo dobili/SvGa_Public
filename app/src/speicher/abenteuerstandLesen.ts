@@ -56,6 +56,7 @@ export function abenteuerstandAus(roh: unknown): Abenteuerstand | null {
     wertung: zahl(roh.wertung) || zahl(roh.eingangswertung) || A_START,
     appWertungZuletzt: typeof roh.appWertungZuletzt === "number" ? roh.appWertungZuletzt : null,
     wertungPartien: zahl(roh.wertungPartien),
+    ...aufholAus(roh),
     laufendeWertung: laufendeWertungAus(roh.laufendeWertung),
     held: { name: text(roh.held.name), figur: heldfigurAus(roh.held.figur) },
     handlung,
@@ -126,6 +127,46 @@ function istRevanche(roh: unknown): roh is Revanche {
   );
 }
 
+/**
+ * Felder des Aufholmodus (Regelwerk R2b, 8.12.2026). Ältere Stände kennen sie nicht: Serie und
+ * offene Aufholpartien beginnen bei 0, der Verlauf leer, das Datum der letzten gezählten Partie
+ * nimmt das Ende der letzten Partie im Protokoll (nur wenn schon eine für A zählte), damit auch
+ * eine Pause vor dem Update den Aufholmodus auslöst.
+ * Beispiel: { wertungPartien: 12, protokoll: [… beendet „2026-10-01T…“] } → letzteWertungspartie
+ * „2026-10-01T…“, aufholserie 0, aufholPartien 0, aufholverlauf [].
+ */
+function aufholAus(
+  roh: Roh,
+): Pick<
+  Abenteuerstand,
+  "letzteWertungspartie" | "aufholserie" | "aufholPartien" | "aufholverlauf"
+> {
+  const letzte =
+    typeof roh.letzteWertungspartie === "string"
+      ? roh.letzteWertungspartie
+      : zahl(roh.wertungPartien) > 0
+        ? letztesProtokollende(roh.protokoll)
+        : null;
+  return {
+    ...(letzte ? { letzteWertungspartie: letzte } : {}),
+    aufholserie: zahl(roh.aufholserie),
+    aufholPartien: zahl(roh.aufholPartien),
+    aufholverlauf: liste<unknown>(roh.aufholverlauf).filter(
+      (w): w is number => typeof w === "number" && Number.isFinite(w),
+    ),
+  };
+}
+
+/** Das späteste `ergebnis.beendet` im Protokoll, oder null. */
+function letztesProtokollende(protokoll: unknown): string | null {
+  const enden = liste<unknown>(protokoll).flatMap((e) =>
+    istObjekt(e) && istObjekt(e.ergebnis) && typeof e.ergebnis.beendet === "string"
+      ? [e.ergebnis.beendet]
+      : [],
+  );
+  return enden.length > 0 ? enden.reduce((a, b) => (a > b ? a : b)) : null;
+}
+
 /** Die Wertung der laufenden Partie (R8, R9), oder null. */
 function laufendeWertungAus(w: unknown): Abenteuerstand["laufendeWertung"] {
   if (!istObjekt(w)) return null;
@@ -140,6 +181,9 @@ function laufendeWertungAus(w: unknown): Abenteuerstand["laufendeWertung"] {
       : null,
     ...(w.zeitwahl === true ? { zeitwahl: true } : {}),
     ...(typeof w.uhrAbzug === "number" ? { uhrAbzug: w.uhrAbzug } : {}),
+    ...(w.appKlasse === "blitz" || w.appKlasse === "rapid" || w.appKlasse === "classical"
+      ? { appKlasse: w.appKlasse }
+      : {}),
   };
 }
 

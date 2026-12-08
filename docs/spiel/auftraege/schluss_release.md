@@ -367,3 +367,15 @@ Ist das Feld vor dem Helden gesperrt (Sperrkarte, `kachel` = frei), trifft er ei
 Statisten zwei Felder weit. Dinge (Typ `ausloeser`) nicht, damit man nicht über Möbel hinweg Bretter
 oder Türen auslöst. `szene.ts` gibt `this.sperren.kachel` an `meldeschritt`. Drei neue Tests in
 `ausloeserebene.test.ts`; oberwelt 127 Dateien, 748 Tests grün, tsc und eslint sauber.
+
+## Partiebesprechung: Ambrose bleibt stehen (8.12.2026, Wunsch des Autors)
+
+Vorher erschien der Kasten mit Ambrose nur an Halbzügen mit eigenem Satz, das Brett sprang.
+Jetzt (`anbindung/Besprechungsblase.tsx`, `besprechung.css`): Die Blase steht immer, mit Porträt;
+ohne eigenen Satz zeigt sie gedämpft den Zug in Worten („3. Lc4“), am Anfang „…“. Die Höhe folgt
+dem längsten Satz der Besprechung (unsichtbar in derselben Rasterzelle, `laengsterSatz` in
+`besprechungstexte.ts`), höchstens vier Zeilen, längere rollen in der Blase. Dazu hält ein
+unsichtbarer Platzhalter den Platz von „Soll ich es dir zeigen?“, damit die Seite (hoch rollt sie)
+nicht kürzer wird. Tests: `Besprechungsblase.test.tsx` (gleicher Maßsatz mit und ohne Satz),
+E2E `abenteuer-besprechung.spec.ts` misst die Lage des Bretts über Halbzug 4 bis 6 (hoch und quer,
+Chromium grün).

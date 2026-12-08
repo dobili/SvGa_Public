@@ -1,0 +1,50 @@
+/**
+ * Die Blase der Partiebesprechung (Besprechung.tsx) mit fester Höhe (Wunsch des Autors,
+ * 8.12.2026): Ambrose bleibt oben stehen, auch an Halbzügen ohne eigenen Satz, damit das Brett
+ * beim Blättern nie springt.
+ *
+ * Wie: Die Blase legt den längsten Satz der Besprechung unsichtbar unter den sichtbaren Text
+ * (gleiche Rasterzelle). So richtet sich die Höhe nach diesem Satz, höchstens vier Zeilen
+ * (besprechung.css, längere Sätze rollen in der Blase). Ohne eigenen Satz steht gedämpft der
+ * Zug in Worten („12. Sf3“) oder „…“ da, mit Porträt.
+ * Rolle im Gesamtbild: nur von Besprechung.tsx benutzt. Abhängigkeiten: dialog/Portraet.tsx,
+ * regeln/abwesenheit.ts, texte/texte.ts.
+ */
+import { Portraet } from "../dialog/Portraet";
+import { AMBROSE } from "../regeln/abwesenheit";
+import { tSpiel } from "../texte/texte";
+import { RUHIGE_ZEILE } from "./besprechungstexte";
+
+/**
+ * Die Sprechblase über dem Brett: mit Ambrose als Geist mit Porträt, sonst als Notiz.
+ * Eingaben: `text` (Satz an dieser Stelle, leer ohne Satz), `ruhig` (Zeile ohne Satz),
+ * `mass` (längster Satz, legt die Höhe fest), `mitAmbrose`.
+ */
+export function Besprechungsblase(props: {
+  readonly text: string;
+  readonly ruhig: string;
+  readonly mass: string;
+  readonly mitAmbrose: boolean;
+}) {
+  const { text, ruhig, mass, mitAmbrose } = props;
+  const zeile = text || ruhig || RUHIGE_ZEILE;
+  return (
+    <div
+      className="abenteuer-besprechung-blase"
+      data-erscheinung={mitAmbrose ? "geist" : "notiz"}
+      data-ruhig={text ? undefined : "ja"}
+      data-testid="abenteuer-besprechung-blase"
+    >
+      {mitAmbrose && <Portraet sprecher={AMBROSE} stimmung={null} zeile={zeile} />}
+      <div className="abenteuer-besprechung-zeilen">
+        <p className="abenteuer-besprechung-mass" aria-hidden="true" data-testid="besprechung-mass">
+          {mitAmbrose && <strong>{tSpiel(`figur.${AMBROSE}.name`)}</strong>} {mass}
+        </p>
+        <p role="status" aria-live="polite">
+          {mitAmbrose && <strong>{tSpiel(`figur.${AMBROSE}.name`)}</strong>}{" "}
+          <span className="abenteuer-besprechung-satz">{zeile}</span>
+        </p>
+      </div>
+    </div>
+  );
+}

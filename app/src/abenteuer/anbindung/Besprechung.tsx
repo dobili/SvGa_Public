@@ -1,7 +1,7 @@
 /**
  * Partiebesprechung mit Ambrose (Wunsch des Autors, 25.11.2026; Entwurf
  * docs/spiel/auftraege/partiebesprechung_25-11.md): eine beendete Partie noch einmal ansehen,
- * Ambrose spricht in der Blase über dem Brett, am Zielfeld steht die Marke der Zugklasse.
+ * Ambrose spricht in der Blase über dem Brett (fester Höhe, Besprechungsblase.tsx), am Zielfeld steht die Marke der Zugklasse.
  *
  * Rolle im Gesamtbild: Zusatzansicht „abenteuer-besprechung“ (Vollbild), Wert: Id der Partie in
  * der App; geöffnet aus dem Tagebuch („Meine Partien“, Knopf „Besprechen“). Im Rahmen der
@@ -31,15 +31,14 @@ import type { Brettbedienung } from "../../ui/komponenten/brettbedienung/useBret
 import { Brettbereich } from "../../ui/komponenten/brettbedienung/Brettbereich";
 import { Zugmarke } from "../../ui/komponenten/rueckblick/Zugmarke";
 import { partieBrettquelle, useAbenteuerBrettstil } from "../brett/useAbenteuerBrettstil";
-import { Portraet } from "../dialog/Portraet";
-import { AMBROSE } from "../regeln/abwesenheit";
 import { naechsteMomentstelle } from "../regeln/besprechungsmomente";
 import { tSpiel } from "../texte/texte";
+import { Besprechungsblase } from "./Besprechungsblase";
 import { useAbenteuerstand } from "./dienste";
 import { Huelle } from "./Huelle";
 import { gegnerName } from "./huellentexte";
 import type { Zeigefolge } from "./besprechungsfolge";
-import { zeigsatz } from "./besprechungstexte";
+import { laengsterSatz, zeigsatz } from "./besprechungstexte";
 import { useBesprechung, type Besprechungsstand, type Besprochenermoment } from "./useBesprechung";
 import { gezeigteZuege, useAbspielen, zeigeansicht, type Zeigeansicht } from "./useAbspielen";
 import { Zeigeknopf, Zeigeleiste } from "./Zeigefolge";
@@ -66,23 +65,6 @@ function satzAn(b: Besprechungsstand, stelle: number, anzahl: number): string {
   const moment = b.momente.find((m) => m.moment.index + 1 === stelle);
   const teile = [moment?.satz ?? "", stelle === anzahl ? b.schluss : ""];
   return teile.filter((t) => t !== "").join(" ");
-}
-
-/** Die Sprechblase über dem Brett: mit Ambrose als Geist mit Porträt, sonst als Notiz. */
-function Blase({ text, mitAmbrose }: { readonly text: string; readonly mitAmbrose: boolean }) {
-  if (!text) return <p className="abenteuer-besprechung-still" aria-hidden="true" />;
-  return (
-    <div
-      className="abenteuer-besprechung-blase"
-      data-erscheinung={mitAmbrose ? "geist" : "notiz"}
-      data-testid="abenteuer-besprechung-blase"
-    >
-      {mitAmbrose && <Portraet sprecher={AMBROSE} stimmung={null} zeile={text} />}
-      <p role="status" aria-live="polite">
-        {mitAmbrose && <strong>{tSpiel(`figur.${AMBROSE}.name`)}</strong>} {text}
-      </p>
-    </div>
-  );
 }
 
 /** Ein Knopf der Bedienung. */
@@ -248,6 +230,11 @@ function Inhalt({ eintrag }: { readonly eintrag: Partieeintrag }) {
   const text = zeigt
     ? zeigsatz(b.kontext, gezeigteZuege(zeigt, gezeigt) || "…")
     : satzAn(b, stelle, anzahl);
+  const ruhig = stelle > 0 ? zugtext(eintrag.partie, stelle - 1) : "";
+  const mass = laengsterSatz([
+    b.rechnet,
+    ...Array.from({ length: anzahl + 1 }, (_, i) => satzAn(b, i, anzahl)),
+  ]);
   return (
     <>
       <Besprechungsbrett
@@ -257,13 +244,19 @@ function Inhalt({ eintrag }: { readonly eintrag: Partieeintrag }) {
         zeigt={zeigt ? zeigeansicht(zeigt, gezeigt) : null}
       />
       <div className="abenteuer-partie-seite">
-        <Blase text={text} mitAmbrose={mitAmbrose} />
+        <Besprechungsblase text={text} ruhig={ruhig} mass={mass} mitAmbrose={mitAmbrose} />
         {b.auswertung.art === "fehler" && (
           <p className="fehlertext">{tSpiel("besprechung.fehler")}</p>
         )}
         {zeigt && <Zeigeleiste folge={zeigt} gezeigt={gezeigt} zurueck={() => setzeZeigt(null)} />}
         {!zeigt && folge && (
           <Zeigeknopf folge={folge} mitAmbrose={mitAmbrose} zeige={() => setzeZeigt(folge)} />
+        )}
+        {!zeigt && !folge && fertig && b.momente.some((m) => m.folge) && (
+          // Platz des Knopfs halten: Hoch rollt die Seite, fiel er weg, rückte alles mit (8.12.2026).
+          <span className="knopf-zweit abenteuer-besprechung-zeigeplatz" aria-hidden="true">
+            &nbsp;
+          </span>
         )}
         {fertig && !zeigt && (
           <Bedienung stelle={stelle} anzahl={anzahl} momente={b.momente} setze={setzeStelle} />

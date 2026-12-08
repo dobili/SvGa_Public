@@ -91,7 +91,7 @@ I thought he looked nice. #sprecher:henri #stimmung:laechelt
     -> tuer
 }
 {versoehnungGesehen:
-    Ambrose stands beside you in front of the photo. For a long time he says nothing. #sprecher:erzaehler #musik:aus #pause:2
+    Ambrose stands beside you in front of the photo. For a long time he says nothing. #sprecher:erzaehler #musik:aus #pause:2 #geist:ambrose
 - else:
     The lid of the violin case is closed. You haven't touched it. #sprecher:erzaehler #musik:aus #pause:2
 }

@@ -13,7 +13,12 @@
 import { parseSquare } from "chessops/util";
 import { stellungAusFen } from "../../schach/stellung";
 import { sanZuUci } from "../../spiel/zuege";
-import { gesprocheneMomente, type Partiemoment, type Partieverlauf } from "./partiemomente";
+import {
+  gesprocheneMomente,
+  materialbilanz,
+  type Partiemoment,
+  type Partieverlauf,
+} from "./partiemomente";
 
 /** Nach so vielen Fehlversuchen erscheint der Hinweis. */
 export const FEHLVERSUCHE_BIS_HINWEIS = 3;
@@ -56,6 +61,22 @@ export function istTurmzug(fen: string, gesuchtUci: string): boolean {
   const von = parseSquare(gesuchtUci.slice(0, 2));
   if (!gelesen.ok || von === undefined) return false;
   return gelesen.wert.brett.get(von)?.role === "rook";
+}
+
+/** Ab so vielen Bauerneinheiten mehr Material steht der Held „klar vorn“ (zugerratenVorne). */
+export const VORN_AB = 3;
+
+/**
+ * Steht der Held, der in `fen` am Zug ist, im Material klar vorn (mindestens VORN_AB)? Setzt vor
+ * dem Momentdialog die Ink-Variable zugerratenVorne. Warum (Spieltest Akt 4, 268): Der Text sagte
+ * „Keine Rettung“, als der Held mit zwei Türmen gegen einen glatt gewann.
+ * Beispiel: Held mit Turm mehr → ja; gleiches Material → nein; unlesbare Stellung → nein.
+ */
+export function heldKlarVorn(fen: string): boolean {
+  const gelesen = stellungAusFen(fen);
+  if (!gelesen.ok) return false;
+  const s = gelesen.wert;
+  return materialbilanz(s, s.amZug) >= VORN_AB;
 }
 
 /**

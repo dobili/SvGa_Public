@@ -112,7 +112,7 @@ You read aloud, by a single light bulb, for someone who has waited a very long t
 “We shall play the last moves at one board, face to face. I am having a room prepared.” #sprecher:erzaehler
 “I am waiting. J.” #sprecher:erzaehler
 “Hale” #sprecher:erzaehler #pause:5
-Ambrose has put his hand over his mouth. His shoulders shake, and you hear nothing, which is worse. #sprecher:erzaehler #bild:aus #pause:3
+Ambrose has put his hand over his mouth. His shoulders shake, and you hear nothing, which is worse. #sprecher:erzaehler #bild:aus #pause:3 #geist:ambrose
 He waited. #sprecher:ambrose #stimmung:riss #musik:ambrose.hale
 He really waited. He had a room prepared. #sprecher:ambrose #stimmung:ueberrascht
 Courage. He writes that it was courage. #sprecher:ambrose #stimmung:ueberrascht

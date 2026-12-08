@@ -49,6 +49,7 @@ VAR spieltBotBodo = false
 VAR ausgangHerausfordererBodo = ""
 VAR siegeHerausfordererBodo = 0
 VAR partienHerausfordererBodo = 0
+VAR endeHerausfordererBodo = ""
 
 // ---------------------------------------------------------------- gemeinsam
 
@@ -433,9 +434,9 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 - ausgangHerausfordererBodo == "niederlage":
     {
     - partienHerausfordererBodo >= siegeHerausfordererBodo + 2:
-        Full throttle and mate again! Vroom! #sprecher:botBodo #stimmung:lacht
+        {endeHerausfordererBodo == "matt":Full throttle and mate again! Vroom!|Full throttle and won again! Vroom!} #sprecher:botBodo #stimmung:lacht
     - else:
-        Full throttle and mate! That's how it's done! #sprecher:botBodo #stimmung:lacht
+        {endeHerausfordererBodo == "matt":Full throttle and mate! That's how it's done!|Full throttle and a win! That's how it's done!} #sprecher:botBodo #stimmung:lacht
     }
 - ausgangHerausfordererBodo == "remis":
     A draw? Boring. Like the carousel. #sprecher:botBodo #stimmung:laechelt

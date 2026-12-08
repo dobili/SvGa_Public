@@ -41,6 +41,8 @@ VAR rv_sein = "sein"
 VAR rv_Sein = "Sein"
 VAR held = "Du"
 VAR zugerratenTurm = false
+VAR zugerratenVorne = false
+VAR halbfinaleVorne = false
 VAR arenaGesehen = false
 VAR ausgangCapitalArenaRunde1 = ""
 VAR ausgangCapitalArenaRunde2 = ""
@@ -268,7 +270,7 @@ Er hat es nachgemessen. Leider stimmt es. #sprecher:victor #stimmung:lacht
 Spiel gut gegen sie. Richtig gut. #sprecher:victor #stimmung:nachdenklich
 Sie hat es verdient, dass heute jemand gut gegen sie spielt. #sprecher:victor #stimmung:nachdenklich
 {rv_Er} geht, bevor du fragen kannst, was {rv_er} meint. #sprecher:erzaehler
-Ambrose steht an der Bande und sieht zu, wie die Schiedsrichter die Uhren stellen. #sprecher:erzaehler
+Ambrose steht an der Bande und sieht zu, wie die Schiedsrichter die Uhren stellen. #sprecher:erzaehler #geist:ambrose
 {halbzeit >= 2:
     Geduld gegen Bea, ein stiller Zug gegen Marcus. Du hast nichts Neues gespielt, {held}. #sprecher:ambrose #stimmung:laechelt
     Du hast dich erinnert. #sprecher:ambrose #stimmung:laechelt
@@ -402,18 +404,21 @@ Dann erfahre ich, dass du mich nicht gebraucht hast. Das wäre auch ein schöner
 // sucht den besten Engine-Zug der echten Partie; nur wenn es ein Turmzug ist (zugerratenTurm, setzt
 // die Hülle), erzählen die Zeilen den Turm wie im Roman, sonst ohne Figur.
 === halbfinale_turm ===
+// Spieltest Akt 4 (268): Steht der Held klar vorn (zugerratenVorne, die Hülle zählt das Material),
+// erzählt der Text keine Not. Ambrose greift das beim Abschied auf (halbfinaleVorne).
+~ halbfinaleVorne = zugerratenVorne
 {zugerratenTurm:
-    Du siehst etwas. Keine Rettung. #sprecher:erzaehler #musik:aus
+    {zugerratenVorne:Du stehst schon gut. Aber du siehst noch etwas.|Du siehst etwas. Keinen Rettungszug, einen Angriff.} #sprecher:erzaehler #musik:aus
     Einen Turm, und ein Feld mitten in seiner Stellung. Der Bauer würde fehlen, und dahinter ist sein König. #sprecher:erzaehler
 - else:
-    Du siehst etwas. Keine Rettung. #sprecher:erzaehler #musik:aus
+    {zugerratenVorne:Du stehst schon gut. Aber du siehst noch etwas.|Du siehst etwas. Keinen Rettungszug, einen Angriff.} #sprecher:erzaehler #musik:aus
     Da ist ein Zug. Er sieht falsch aus, und dahinter ist sein König. #sprecher:erzaehler
 }
 Du zählst Angreifer und Verteidiger. Dann suchst du den stillen Zug für ihn. #sprecher:erzaehler
 Gibt es einen? Es ist zu tief. #sprecher:erzaehler
 // Lektorat 19.11.2026: „Ein einziges Mal. Heute.“ In der Wiederholungspartie ruft man ihn nicht noch einmal.
 {ambroseImHalbfinaleGerufen:
-    Ambrose steht hinter dir. Einmal hast du ihn gerufen. #sprecher:erzaehler
+    Ambrose steht hinter dir. Einmal hast du ihn gerufen. #sprecher:erzaehler #geist:ambrose
     Diesmal zählst du allein. #sprecher:erzaehler
 }
 + {not ambroseImHalbfinaleGerufen} [„Ambrose.“]
@@ -456,7 +461,7 @@ Ich hab ihn nicht gesehen. Ich hab seit dem Frühjahr kein Brett mehr angeguckt.
 Ich war mal richtig gut. In der achten Klasse. #sprecher:kade #stimmung:bitter
 * [„Dann bist du es noch. Frag Nova.“]
 - {ambroseImHalbfinaleGerufen or mentorzugFreiGespielt: -> halbfinale_mit_dir}
-Ambrose steht neben dem Brett. #sprecher:erzaehler
+Ambrose steht neben dem Brett. #sprecher:erzaehler #geist:ambrose
 Du hast mich nicht gerufen. #sprecher:ambrose #stimmung:froh
 Ich habe nur zugesehen. Es war ein schöner Tag. #sprecher:ambrose #stimmung:froh
 -> halbfinale_zum_gang
@@ -529,7 +534,7 @@ Und guck auf die Grundreihe. #sprecher:mutter #stimmung:laechelt
 -> vor_dem_finale_ambrose
 
 === vor_dem_finale_ambrose ===
-Ambrose steht am Getränkeautomaten, als versuche er ein letztes Mal, etwas zu verstehen. #sprecher:erzaehler #musik:ambrose.scherzo
+Ambrose steht am Getränkeautomaten, als versuche er ein letztes Mal, etwas zu verstehen. #sprecher:erzaehler #musik:ambrose.scherzo #geist:ambrose
 * [„Man wirft Geld hinein, und es fällt etwas heraus.“]
 - Das habe ich begriffen. Ich frage mich nur, wer darin sitzt. #sprecher:ambrose #stimmung:lacht
 Ich sage heute nichts. Kein Wort, nicht vorher, nicht währenddessen. #sprecher:ambrose #stimmung:laechelt

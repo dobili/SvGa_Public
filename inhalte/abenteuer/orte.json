@@ -7506,7 +7506,22 @@
           "kennung": "capitalArena.grahamHale",
           "name": "figur.grahamHale.name",
           "sprite": "figuren/graham-hale.png",
-          "dialog": "capital-arena-halle.graham_hale"
+          "dialog": "capital-arena-halle.graham_hale",
+          "wenn": "nicht finaleBesprochen oder abschiedGesehen"
+        },
+        {
+          "kennung": "capitalArena.victorAbschied",
+          "name": "figur.victor.name",
+          "sprite": "figuren/victor.png",
+          "dialog": "capital-arena-aussen.victor_abschied",
+          "wenn": "finaleBesprochen und nicht abschiedGesehen"
+        },
+        {
+          "kennung": "capitalArena.grahamAbschied",
+          "name": "figur.grahamHale.name",
+          "sprite": "figuren/graham-hale.png",
+          "dialog": "capital-arena-aussen.graham_abschied",
+          "wenn": "finaleBesprochen und nicht abschiedGesehen"
         },
         {
           "kennung": "capitalArena.bea",
@@ -7548,7 +7563,7 @@
           "name": "figur.victor.name",
           "sprite": "figuren/victor.png",
           "dialog": "capital-arena-halle.victor",
-          "wenn": "ankunftCapitalArenaGesehen",
+          "wenn": "ankunftCapitalArenaGesehen und (nicht finaleBesprochen oder abschiedGesehen)",
           "gegner": "capitalArena.victor"
         },
         {

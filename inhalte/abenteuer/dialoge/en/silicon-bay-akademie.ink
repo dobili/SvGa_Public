@@ -256,7 +256,7 @@ With it you'll train more in a week than in a year. #sprecher:theo #stimmung:lae
 The machine. The one that never loses. #sprecher:theo #stimmung:nachdenklich
 White and Black set themselves up, and it plays against itself. The moves fall like rain. #sprecher:erzaehler #musik:zero
 Twelve seconds, maybe thirteen, and the black king is tipped over. #sprecher:erzaehler
-Ambrose stands bent over the tablet. You've never seen him stand like that. #sprecher:erzaehler
+Ambrose stands bent over the tablet. You've never seen him stand like that. #sprecher:erzaehler #geist:ambrose
 Again. #sprecher:ambrose #stimmung:gebannt #musik:ambrose.gebannt
 * [Tap again]
 - A different game. A sacrifice in the center, a rook left standing, and everything meshes like clockwork. #sprecher:erzaehler

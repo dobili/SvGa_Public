@@ -138,11 +138,6 @@ GEMELDET: dict[str, str] = {
     "genannt:tobias:weg-delacroix-desert.ereignis_seilschaft@wegDelacroixDesert.felsbogen": KLETTERINNEN,
     "genannt:tobias:weg-delacroix-desert.seilschaft_nochmal@wegDelacroixDesert.felsbogen": KLETTERINNEN,
     "handelt:tobias:weg-delacroix-desert.seilschaft_ende@wegDelacroixDesert.felsbogen": KLETTERINNEN,
-    "handelt:tamsin:riverton-bahnhofshalle.harlan_spaeter@riverton.bahnhofshalle": (
-        "Tamsin spielt im Text auf der Bank unter der Uhr gegen Mr. Harlan, steht aber nicht in der "
-        "Bahnhofshalle. Vorschlag: riverton.tamsinHalle neben Harlan mit wenn slickAbschiedGesehen und "
-        "slickBeobachtenBestanden (dann ist sie nicht mehr am Pavillon), Szene und Kartenbau"
-    ),
     "sprecher:ruben:riverton-aussen.anleger_schild@riverton.aussen": RUBEN,
     "sprecher:ruben:ironwood-aussen.anleger@ironwood.aussen": RUBEN,
     "sprecher:henrik:lockport-aussen.taue_geloest@lockport.aussen": (

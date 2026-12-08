@@ -90,6 +90,7 @@ VAR abeGetroffen = false
 VAR varianteKoenigDerHuegelGelernt = false
 VAR logbuchSeiteGegeben = false
 VAR ausgangWegGhostCapitalKoenigDerHuegel = ""
+VAR endeWegGhostCapitalKoenigDerHuegel = ""
 // Abe stellt sich beim ersten Auftritt vor, wo immer der ist (Lektorat Akt 4, Frage 4).
 VAR abeVorgestellt = false
 VAR linseGefunden = false
@@ -137,10 +138,10 @@ Die Kapitäne haben das hier gespielt, wenn sie auf besseres Wetter gewartet hab
 === abe_koenigderhuegel_danach ===
 {ausgangWegGhostCapitalKoenigDerHuegel:
 - "sieg":
-    Im Hafen. Bei dem Wetter, Respekt. #sprecher:abe #stimmung:froh
+    {endeWegGhostCapitalKoenigDerHuegel == "matt":Matt statt Hafen. Auch so kommt man bei dem Wetter heim. Respekt.|Im Hafen. Bei dem Wetter, Respekt.} #sprecher:abe #stimmung:froh
     {not logbuchSeiteGegeben:
         ~ logbuchSeiteGegeben = true
-        Er reißt eine Seite aus seinem Logbuch und schreibt etwas darauf. „Heute kam der König in den Hafen.“ #sprecher:erzaehler
+        Er reißt eine Seite aus seinem Logbuch und schreibt etwas darauf. {endeWegGhostCapitalKoenigDerHuegel == "matt":„Heute ging ein König im Sturm unter.“|„Heute kam der König in den Hafen.“} #sprecher:erzaehler
         ~ gibFund("logbuchSeite")
     }
     -> END

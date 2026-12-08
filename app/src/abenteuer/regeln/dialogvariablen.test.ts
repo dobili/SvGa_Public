@@ -12,6 +12,23 @@ import {
 import { leererAbenteuerstand } from "./spielstand";
 
 describe("Dialogvariablen aus Ergebnissen", () => {
+  it("merkt sich die Art des Endes, damit „Matt!“ nur nach einem Matt kommt", () => {
+    expect(
+      variablenNachPartie("herausforderer.henry", "niederlage", {}, 40, "aufgabe")
+        .endeHerausfordererHenry,
+    ).toBe("aufgabe");
+    expect(
+      variablenNachPartie("herausforderer.henry", "sieg", {}, 30, "matt").endeHerausfordererHenry,
+    ).toBe("matt");
+    expect(variablenNachPartie("herausforderer.henry", "sieg", {}, 30, null)).toHaveProperty(
+      "endeHerausfordererHenry",
+      "",
+    );
+    expect(variablenNachPartie("herausforderer.henry", "sieg")).not.toHaveProperty(
+      "endeHerausfordererHenry",
+    );
+  });
+
   it("bildet die Langform mit Ort aus der Kennung der Begegnung", () => {
     expect(variablenNachPartie("mapleFalls.clubkampf", "sieg")).toEqual({
       ausgangMapleFallsClubkampf: "sieg",

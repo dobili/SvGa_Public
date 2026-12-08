@@ -7,7 +7,13 @@ import { describe, expect, it } from "vitest";
 import ablaeufe from "../../../../inhalte/abenteuer/tagesablaeufe.json" with { type: "json" };
 import { MINUTEN_JE_STUNDE, MINUTEN_JE_TAG } from "../regeln/spieluhr";
 import type { Tagesablaeufe } from "../regeln/tagesablauf";
-import { LICHTSCHRITT_MINUTEN, lichtschritt, lichtstaerke, tageslicht } from "./tageslicht";
+import {
+  LICHTSCHRITT_MINUTEN,
+  lichtminute,
+  lichtschritt,
+  lichtstaerke,
+  tageslicht,
+} from "./tageslicht";
 import type { Schleier } from "./toenung";
 
 const um = (stunde: number, minute = 0) => MINUTEN_JE_TAG + stunde * MINUTEN_JE_STUNDE + minute;
@@ -121,5 +127,25 @@ describe("Tageslicht nach der Spieluhr", () => {
     expect(lichtschritt(um(16, 14))).toBe(lichtschritt(um(16)));
     expect(lichtschritt(um(16, 15))).toBe(lichtschritt(um(16)) + 1);
     expect(tageslicht(um(16, 14), false)).toEqual(tageslicht(um(16), false));
+  });
+});
+
+describe("Tageslicht im Winter (Spieltest Akt 3 und 4: 19 Uhr im Dezember war taghell)", () => {
+  const um = (stunde: number) => stunde * MINUTEN_JE_STUNDE;
+  it("rechnet nachmittags später und morgens früher, mittags gleich", () => {
+    expect(lichtminute(um(19), true)).toBe(um(21));
+    expect(lichtminute(um(7), true)).toBe(um(6));
+    expect(lichtminute(um(12), true)).toBe(um(14));
+    expect(lichtminute(um(19), false)).toBe(um(19));
+  });
+  it("ist um 19 Uhr im Winter draußen Nacht, im Sommer Dämmerung", () => {
+    expect(tageslicht(um(19), false, true).toenung).toBe("nacht");
+    expect(tageslicht(um(19), false).toenung).not.toBe("nacht");
+    expect(tageslicht(um(11), false, true).toenung).toBeNull();
+  });
+  it("dunkelt im Winter um 17 Uhr stärker als im Sommer", () => {
+    const winter = lichtstaerke(tageslicht(um(17), false, true).schleier);
+    const sommer = lichtstaerke(tageslicht(um(17), false).schleier);
+    expect(winter).toBeGreaterThan(sommer);
   });
 });

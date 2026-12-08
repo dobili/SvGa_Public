@@ -196,7 +196,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 Ein Mädchen mit roten Zöpfen und Jeansrock zieht einen selbst genähten Hut aus der Tasche und lächelt verschmitzt. #sprecher:erzaehler
 Fiona! Kaffee oder Hut? Die Hüte nähe ich selbst. #sprecher:botFiona #stimmung:laechelt
 Am Brett suche ich den eleganten Zug. Ein Zug kann aussehen wie ein Hut mit Feder. #sprecher:botFiona #stimmung:laechelt
-Mein Vater plant zwanzig Züge, ich nur einen, aber der muss schön sein. Wenn ein nüchterner reicht, übersehe ich ihn manchmal. #sprecher:botFiona #stimmung:laechelt
+Mein Vater plant zwanzig Züge, ich nur einen, aber der muss schön sein. Wenn ein einfacher reicht, übersehe ich ihn manchmal. #sprecher:botFiona #stimmung:laechelt
 -> bot_fiona_rat ->
 -> bot_fiona_angebot
 
@@ -209,7 +209,7 @@ Neuer Hut, neue Idee. Spielst du? #sprecher:botFiona #stimmung:laechelt
 {ambroseFehlt(): ->->}
 {
 - einschaetzungGrob == "leichter":
-    Sie sucht die Feder und vergisst den Hut. Spiel nüchtern, und ihre Schönheit verpufft. #sprecher:ambrose #stimmung:nachdenklich
+    Sie sucht die Feder und vergisst den Hut. Spiel einfach und sicher, dann verpufft ihre Schönheit. #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzungGrob == "gleich":
     Sie hat Sinn für das Schöne, wie die Damen in den Salons. Wo sie den eleganten Zug sucht, genügt dir oft der schlichte. #sprecher:ambrose #stimmung:nachdenklich
 - else:
@@ -258,9 +258,9 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     - siegeHerausfordererFiona >= 3:
         Ich nähe dir einen Hut. Einen ganz schlichten. Du magst das ja. #sprecher:botFiona #stimmung:laechelt
     - siegeHerausfordererFiona == 2:
-        Schon wieder zu schön gespielt. Du bleibst nüchtern. #sprecher:botFiona #stimmung:ueberrascht
+        Schon wieder wollte ich zu schön gewinnen. Und du spielst einfach sicher. #sprecher:botFiona #stimmung:ueberrascht
     - else:
-        Du warst nüchtern und ich zu schön. Merke ich mir. #sprecher:botFiona #stimmung:ueberrascht
+        Du hast einfach gut gespielt, und ich wollte zu schön gewinnen. Merke ich mir. #sprecher:botFiona #stimmung:ueberrascht
     }
 - ausgangHerausfordererFiona == "niederlage":
     {

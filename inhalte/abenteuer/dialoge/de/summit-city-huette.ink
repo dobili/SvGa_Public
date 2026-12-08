@@ -49,6 +49,7 @@ VAR erinnerungHastingsBesprochen = false
 VAR victorKriseGesehen = false
 VAR victorSeiteGegeben = false
 VAR ausgangSummitCityClubkampf = ""
+VAR endeSummitCityClubkampf = ""
 VAR nadelSummitCity = 0
 VAR clubkampfSummitCityNadel = 0
 VAR kitGetroffen = false
@@ -257,7 +258,7 @@ Noch einmal, wenn du es weißt. Nicht vorher. #sprecher:ward #stimmung:nachdenkl
     Sie nimmt den Silbergipfel vom Kaminsims. Ein Remis genügt. #sprecher:erzaehler
     -> ward_nadel
 }
-Sie spielt es zu Ende, jeden Zug, bis zum letzten Bauern. Dann lehnt sie sich zurück und sieht dich lange an. #sprecher:erzaehler
+{endeSummitCityClubkampf == "matt":Sie spielt es zu Ende, jeden Zug, bis ihr König kein Feld mehr hat.|Sie spielt es zu Ende, jeden Zug, bis zum letzten Bauern.} Dann lehnt sie sich zurück und sieht dich lange an. #sprecher:erzaehler
 Du hast mich besiegt. Gut. #sprecher:ward #stimmung:neutral #pause
 Sie nimmt den Silbergipfel vom Kaminsims. Sie gibt ihn dir nicht. #sprecher:erzaehler
 Jetzt zeig mir, wie. #sprecher:ward #stimmung:nachdenklich
@@ -270,7 +271,7 @@ Der Gedanke. #sprecher:ward #stimmung:nachdenklich
 Dass du gezählt hast, so gut du konntest, und dann gegangen bist. #sprecher:erzaehler
 Du hast gehofft. #sprecher:ward #stimmung:ueberrascht
 * [„Ja.“]
-- In einem Endspiel. Ich habe vierzig Jahre geglaubt, im Endspiel gebe es nichts zu hoffen. #sprecher:ward #stimmung:nachdenklich
+- {endeSummitCityClubkampf == "matt":Gegen mich. Ich habe vierzig Jahre geglaubt, gegen mich gebe es nichts zu hoffen. Du hast es nicht einmal bis ins Endspiel kommen lassen.|In einem Endspiel. Ich habe vierzig Jahre geglaubt, im Endspiel gebe es nichts zu hoffen.} #sprecher:ward #stimmung:nachdenklich
 Nur zu wissen. #sprecher:ward #stimmung:nachdenklich
 {erinnerungHastingsBesprochen:Sie lächelt, zum zweiten Mal in sechs Tagen.|Dann lächelt sie. Es macht sie zwanzig Jahre jünger.} #sprecher:erzaehler
 Da siehst du, wie alt man werden kann, ohne fertig zu sein. #sprecher:ward #stimmung:laechelt

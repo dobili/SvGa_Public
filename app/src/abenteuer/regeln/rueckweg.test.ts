@@ -62,6 +62,7 @@ describe("standNachPartie", () => {
       siegeMapleFallsClubkampf: 1,
       partienMapleFallsClubkampf: 1,
       zuegeMapleFallsClubkampf: 20,
+      endeMapleFallsClubkampf: "",
       nadelMapleFalls: 3,
     });
   });

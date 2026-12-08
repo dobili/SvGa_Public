@@ -199,7 +199,7 @@ My father says it was the only waste of time he ever allowed himself. #sprecher:
 ~ notizbuchseiteFotografiert = true
 {tabletNachtGesehen:You take a photo for Juno.|Juno takes a photo.} The flash reflects in the glass. In the photo, every move on the left page is legible. #sprecher:erzaehler
 {(not abschiedGesehen and not ambroseSchweigt()):
-    Ambrose stands before the glass, hand raised, and doesn't touch it. #sprecher:erzaehler
+    Ambrose stands before the glass, hand raised, and doesn't touch it. #sprecher:erzaehler #geist:ambrose
     He kept them. My moves – in a book. #sprecher:ambrose #stimmung:lacht
 }
 -> END

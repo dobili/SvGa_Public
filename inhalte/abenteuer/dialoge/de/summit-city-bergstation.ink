@@ -180,7 +180,7 @@ Was sagt er? #sprecher:victor #stimmung:ueberrascht #pause:2
 * [„Wer?“]
 - Der, mit dem du redest. Ich hab dir geschrieben, dass ich dir glaube. #sprecher:victor #stimmung:nachdenklich
 Wegen des Bretts. #sprecher:victor #stimmung:nachdenklich
-Du siehst zu Ambrose. Er nickt. #sprecher:erzaehler #pause
+Du siehst zu Ambrose. Er nickt. #sprecher:erzaehler #pause #geist:ambrose
 * [„Er sagt, dein Vorfahr war gewissenhaft und unerträglich.“]
 - Und dass er ein Leben und länger auf diesen Zug gewartet hat. #sprecher:erzaehler
 Wie ist er? Der Zug. #sprecher:victor #stimmung:laechelt

@@ -95,7 +95,7 @@ Hinter dir liegt der einsame Bahnsteig, an dem der Wüstenzug hält. Wer will, f
 ~ ambroseSprichtWieder = true
 Die Wände sind rot und gestreift, Schicht über Schicht, als hätte jemand die Zeit aufgeschnitten. #sprecher:erzaehler #musik:aus #geraeusch:canyon
 Eine Eidechse rührt sich nicht. Hoch oben kreist ein Vogel, ohne die Flügel zu bewegen. #sprecher:erzaehler
-Ambrose ist noch blass, aber er ist da. #sprecher:erzaehler
+Ambrose ist noch blass, aber er ist da. #sprecher:erzaehler #geist:ambrose
 Ich war nie in einer Wüste. #sprecher:ambrose #stimmung:nachdenklich #musik:ambrose.gitarre
 Sie ist so still wie ein Club. Wie ein guter. #sprecher:ambrose #stimmung:laechelt
 Einer, in dem man hört, wenn jemand nachdenkt. #sprecher:ambrose #stimmung:laechelt

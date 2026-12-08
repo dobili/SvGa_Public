@@ -1,7 +1,8 @@
 /**
  * Der geführte Moment vor dem Zugerraten (Halbfinale, Story-Bibel 34.3): Der Dialog öffnet erst,
  * wenn der Held am Zug ist und die Engine den gesuchten Zug kennt. Dann steht die Ink-Variable
- * zugerratenTurm (true, wenn der gesuchte Zug ein Turmzug ist), und der Text kann verzweigen.
+ * zugerratenTurm (true, wenn der gesuchte Zug ein Turmzug ist) und zugerratenVorne (der Held hat
+ * klar mehr Material, regeln/zugerraten.ts heldKlarVorn), und der Text kann verzweigen.
  *
  * Rolle im Gesamtbild: anbindung/Momentzeile.tsx zeigt diesen Moment statt des einfachen
  * Momentdialogs, wenn der Moment `zugerraten` trägt. Der Moment spricht nach dem Zug des Helden;
@@ -12,7 +13,7 @@
 import { useEffect, useState } from "react";
 import { leserAmZug, type Partie } from "../../spiel/partie";
 import type { Partiesteuerung } from "../../ui/komponenten/partie/usePartie";
-import { istTurmzug } from "../regeln/zugerraten";
+import { heldKlarVorn, istTurmzug } from "../regeln/zugerraten";
 import { Momentdialog } from "./Momentdialog";
 import { gesuchterZug } from "./useZugerraten";
 
@@ -47,7 +48,7 @@ export function Zugerratenmoment({
       verweis={verweis}
       halteUhr={s.halteUhr}
       beiEnde={beiEnde}
-      zusatz={{ zugerratenTurm: turm.turm }}
+      zusatz={{ zugerratenTurm: turm.turm, zugerratenVorne: heldKlarVorn(fen) }}
     />
   );
 }

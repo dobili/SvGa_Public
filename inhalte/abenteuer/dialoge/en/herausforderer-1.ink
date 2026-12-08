@@ -39,6 +39,7 @@ VAR spieltBotTom = false
 VAR ausgangHerausfordererTom = ""
 VAR siegeHerausfordererTom = 0
 VAR partienHerausfordererTom = 0
+VAR endeHerausfordererTom = ""
 VAR getroffenBotMarie = false
 VAR spieltBotMarie = false
 VAR ausgangHerausfordererMarie = ""
@@ -167,7 +168,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     - partienHerausfordererTom >= siegeHerausfordererTom + 2:
         It worked again! All the pieces at once, just like I planned! #sprecher:botTom #stimmung:lacht
     - else:
-        Mate! Did you see that? It worked! #sprecher:botTom #stimmung:lacht
+        {endeHerausfordererTom == "matt":Mate! Did you see that? It worked!|I won! Did you see that? It worked!} #sprecher:botTom #stimmung:lacht
     }
 - ausgangHerausfordererTom == "remis":
     A draw? That's a thing? I've got to tell my sister. #sprecher:botTom #stimmung:laechelt

@@ -90,6 +90,7 @@ VAR abeGetroffen = false
 VAR varianteKoenigDerHuegelGelernt = false
 VAR logbuchSeiteGegeben = false
 VAR ausgangWegGhostCapitalKoenigDerHuegel = ""
+VAR endeWegGhostCapitalKoenigDerHuegel = ""
 // Abe stellt sich beim ersten Auftritt vor, wo immer der ist (Lektorat Akt 4, Frage 4).
 VAR abeVorgestellt = false
 VAR linseGefunden = false
@@ -137,10 +138,10 @@ The captains played it here while they waited for better weather. The king has t
 === abe_koenigderhuegel_danach ===
 {ausgangWegGhostCapitalKoenigDerHuegel:
 - "sieg":
-    In harbor. In this weather, respect. #sprecher:abe #stimmung:froh
+    {endeWegGhostCapitalKoenigDerHuegel == "matt":Mate instead of harbor. That gets you home in this weather too. Respect.|In harbor. In this weather, respect.} #sprecher:abe #stimmung:froh
     {not logbuchSeiteGegeben:
         ~ logbuchSeiteGegeben = true
-        He tears a page out of his logbook and writes something on it: “Today the king came into harbor.” #sprecher:erzaehler
+        He tears a page out of his logbook and writes something on it: {endeWegGhostCapitalKoenigDerHuegel == "matt":“Today a king went down in the storm.”|“Today the king came into harbor.”} #sprecher:erzaehler
         ~ gibFund("logbuchSeite")
     }
     -> END

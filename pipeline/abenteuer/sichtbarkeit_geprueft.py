@@ -68,6 +68,12 @@ GEPRUEFT: dict[str, str] = {
     "ausser_sicht_quer:harlan:riverton-bahnhofshalle.harlan_erstes_treffen@riverton.bahnhofshalle": (
         "Wie ausser_sicht: „Der Mann vom Zeitungsstand“ ist Pops, die Kamera schwenkt zu Pops"
     ),
+    "ausser_sicht:mutter:ironwood-aussen.ankunft_zu_fuss@ironwood.aussen": (
+        "Mama spricht am Telefon („Dein Handy klingelt. Mama.“); sie ist nicht in Ironwood"
+    ),
+    "ausser_sicht_quer:mutter:ironwood-aussen.ankunft_zu_fuss@ironwood.aussen": (
+        "Wie ausser_sicht: Mama spricht am Telefon"
+    ),
 }
 
 # Seit 28.11.2026 sind die 15 Kartenbefunde (Bell, Sol, Silas, Earl, Pops, Delphine) auf den Karten

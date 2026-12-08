@@ -142,7 +142,7 @@ Im Kirchenbuch steht eine Zeile dazu. Ich kann sie auswendig. #sprecher:pruitt #
 „Ein Reisender aus dem Süden, Februar 1866. Fieber. Führte ein Schachbrett mit sich und bat, es seiner Schwester zu senden.“ #sprecher:pruitt #stimmung:nachdenklich
 „Name unleserlich.“ #sprecher:pruitt #stimmung:nachdenklich
 Der Schmied hat den Stein gemacht. Der Fremde hat ihm in drei Tagen das Spiel beigebracht, zwischen zwei Fieberanfällen. #sprecher:pruitt #stimmung:nachdenklich
-Ambrose steht lange vor dem Stein. #sprecher:erzaehler #pause:3
+Ambrose steht lange vor dem Stein. #sprecher:erzaehler #pause:3 #geist:ambrose
 Hier bin ich angekommen. #sprecher:ambrose #stimmung:friedlich #musik:ambrose.angekommen
 Nur nicht dort, wo ich wollte. #sprecher:ambrose #stimmung:friedlich
 Er kniet nieder und legt die Hand auf den Stein. Sie geht nicht hindurch. #sprecher:erzaehler
@@ -185,7 +185,7 @@ Glitzer ist für alles, was man nicht vergessen will. Das ist die Regel. #sprech
 Ich hab sie gemacht. #sprecher:juno #stimmung:froh
 Draußen liegt Mondlicht auf den Brettern. Die Stadt kommt dir nicht mehr leer vor. #sprecher:erzaehler #geraeusch:ghosttown #musik:nachtstueck
 Sie kommt dir vor wie etwas, das fertig ist. #sprecher:erzaehler
-Ambrose wartet am Ende des Gehsteigs, wo die Bretter aufhören. #sprecher:erzaehler
+Ambrose wartet am Ende des Gehsteigs, wo die Bretter aufhören. #sprecher:erzaehler #geist:ambrose
 Setz dich. #sprecher:ambrose #stimmung:nachdenklich
 Du setzt dich auf die Kante. Der Staub ist noch warm vom Tag. #sprecher:erzaehler
 Ich muss dir etwas sagen. Ich glaube, du weißt es schon. #sprecher:ambrose #stimmung:still

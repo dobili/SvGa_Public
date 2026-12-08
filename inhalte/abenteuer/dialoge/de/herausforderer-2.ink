@@ -39,6 +39,7 @@ VAR spieltBotHenry = false
 VAR ausgangHerausfordererHenry = ""
 VAR siegeHerausfordererHenry = 0
 VAR partienHerausfordererHenry = 0
+VAR endeHerausfordererHenry = ""
 VAR getroffenBotMoritz = false
 VAR spieltBotMoritz = false
 VAR ausgangHerausfordererMoritz = ""
@@ -157,16 +158,16 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     - siegeHerausfordererHenry >= 3:
         Okay. Luis sagt, ich soll erst gucken, dann Schach geben. Vielleicht probier ich's. #sprecher:botHenry #stimmung:laechelt
     - siegeHerausfordererHenry == 2:
-        Schon wieder Matt. Diesmal bei mir. Wie geht das? #sprecher:botHenry #stimmung:ueberrascht
+        {endeHerausfordererHenry == "matt":Schon wieder Matt. Diesmal bei mir. Wie geht das?|Schon wieder verloren. Diesmal ich. Wie geht das?} #sprecher:botHenry #stimmung:ueberrascht
     - else:
-        Was? Matt? Ich wollte doch dich mattsetzen! #sprecher:botHenry #stimmung:ueberrascht
+        {endeHerausfordererHenry == "matt":Was? Matt? Ich wollte doch dich mattsetzen!|Was? Verloren? Ich wollte doch dich mattsetzen!} #sprecher:botHenry #stimmung:ueberrascht
     }
 - ausgangHerausfordererHenry == "niederlage":
     {
     - partienHerausfordererHenry >= siegeHerausfordererHenry + 2:
-        Schon wieder Matt! Zweimal hintereinander! #sprecher:botHenry #stimmung:lacht
+        {endeHerausfordererHenry == "matt":Schon wieder Matt! Zweimal hintereinander!|Schon wieder gewonnen! Zweimal hintereinander!} #sprecher:botHenry #stimmung:lacht
     - else:
-        Matt! Hab ich doch gesagt. Sofort! #sprecher:botHenry #stimmung:lacht
+        {endeHerausfordererHenry == "matt":Matt! Hab ich doch gesagt. Sofort!|Gewonnen! Hab ich doch gesagt. Sofort!} #sprecher:botHenry #stimmung:lacht
     }
 - ausgangHerausfordererHenry == "remis":
     Remis? Mann. Ich hab zu schnell gemacht. #sprecher:botHenry #stimmung:laechelt

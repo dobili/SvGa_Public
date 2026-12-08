@@ -48,6 +48,7 @@ VAR spieltBotFmDuarte = false
 VAR ausgangHerausfordererFmDuarte = ""
 VAR siegeHerausfordererFmDuarte = 0
 VAR partienHerausfordererFmDuarte = 0
+VAR endeHerausfordererFmDuarte = ""
 VAR getroffenBotGmIvanova = false
 VAR spieltBotGmIvanova = false
 VAR ausgangHerausfordererGmIvanova = ""
@@ -363,7 +364,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     - partienHerausfordererFmDuarte >= siegeHerausfordererFmDuarte + 2:
         Wieder zuerst am König. Aber knapp. #sprecher:botFmDuarte #stimmung:lacht
     - else:
-        Alarm, Angriff, Matt. Wie gemalt. #sprecher:botFmDuarte #stimmung:lacht
+        {endeHerausfordererFmDuarte == "matt":Alarm, Angriff, Matt. Wie gemalt.|Alarm, Angriff, gewonnen. Wie gemalt.} #sprecher:botFmDuarte #stimmung:lacht
     }
 - ausgangHerausfordererFmDuarte == "remis":
     Remis. Feuer aus, keiner verletzt. #sprecher:botFmDuarte #stimmung:laechelt

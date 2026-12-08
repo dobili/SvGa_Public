@@ -107,16 +107,34 @@ export function stuetzfarbe(
   return mische(a, b, (stunde - vorher) / (nachher - vorher));
 }
 
+/** Im Winter dunkelt es so viele Minuten früher (19 Uhr sieht aus wie sonst 21 Uhr). */
+export const WINTER_ABEND_VORLAUF = 120;
+/** Im Winter wird es so viele Minuten später hell (7 Uhr sieht aus wie sonst 6 Uhr). */
+export const WINTER_MORGEN_NACHLAUF = 60;
+const MITTAG_MINUTE = 12 * MINUTEN_JE_STUNDE;
+
+/**
+ * Die Minute im Tag, nach der sich das Licht richtet: im Sommer die Uhr, im Winter nachmittags
+ * später und vormittags früher gerechnet (kürzere Tage). Warum (Spieltest Akt 3 und 4, 8.12.2026):
+ * „19 Uhr im Dezember, Bild taghell, keine Laterne an“; die Kurve galt das ganze Jahr.
+ * Beispiel: 19:00 im Winter → 21:00 (Nacht); 7:00 → 6:00 (Dämmerung); 12:00 bleibt.
+ */
+export function lichtminute(minute: number, winter: boolean): number {
+  if (!winter) return minute;
+  return minute >= MITTAG_MINUTE ? minute + WINTER_ABEND_VORLAUF : minute - WINTER_MORGEN_NACHLAUF;
+}
+
 /**
  * Das Licht der Uhr zur Spielminute, draußen oder innen.
- * Eingaben: Spielminute (auch über mehrere Tage), ob die Karte innen liegt.
+ * Eingaben: Spielminute (auch über mehrere Tage), ob die Karte innen liegt, ob Winter ist
+ * (kurze Tage, lichtminute).
  * Ausgabe: Name (für die Hülle, `data-toenung`) und Schleier; mittags draußen ohne beides.
  * Beispiel: 12 Uhr draußen → keine Tönung; 17 Uhr draußen → „nachmittag“ mit 0xe8ccb4 zum
- * Malnehmen; 23 Uhr innen → „innennacht“.
+ * Malnehmen; 23 Uhr innen → „innennacht“; 19 Uhr im Winter draußen → „nacht“.
  * Sonderfälle: Die Nacht (21 bis 5 Uhr) nimmt die festen Schleier „nacht“ und „innennacht“.
  */
-export function tageslicht(spielminute: number, innen: boolean): Licht {
-  const minute = schrittImTag(spielminute);
+export function tageslicht(spielminute: number, innen: boolean, winter = false): Licht {
+  const minute = lichtminute(schrittImTag(spielminute), winter);
   const nachtname = innen ? "innennacht" : "nacht";
   const farbe = stuetzfarbe(innen ? INNEN : DRAUSSEN, minute);
   if (farbe === null) return { toenung: nachtname, schleier: SCHLEIER[nachtname] ?? null };

@@ -95,7 +95,7 @@ Behind you lies the lonely platform where the desert train stops. If you want, y
 ~ ambroseSprichtWieder = true
 The walls are red and striped, layer upon layer, as if someone had sliced time open. #sprecher:erzaehler #musik:aus #geraeusch:canyon
 A lizard doesn't move. High above, a bird circles without moving its wings. #sprecher:erzaehler
-Ambrose is still pale, but he's there. #sprecher:erzaehler
+Ambrose is still pale, but he's there. #sprecher:erzaehler #geist:ambrose
 I was never in a desert. #sprecher:ambrose #stimmung:nachdenklich #musik:ambrose.gitarre
 It's as quiet as a club. As a good one. #sprecher:ambrose #stimmung:laechelt
 One where you can hear someone thinking. #sprecher:ambrose #stimmung:laechelt

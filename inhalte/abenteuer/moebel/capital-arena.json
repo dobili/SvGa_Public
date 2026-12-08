@@ -343,8 +343,6 @@
       "art": "buehne",
       "zustand": "neu",
       "stil": "klassisch",
-      "begehbar": true,
-      "begehbar_grund": "Bühne, auf der Tische und Figuren stehen",
       "ebene": "boden",
       "maske": ["......", "......", "######"],
       "maske_fein": [

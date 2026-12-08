@@ -39,4 +39,5 @@ def test_menge_an_jeder_laterne():
 def test_beispiele_des_autors_werden_gefunden():
     schluessel = {f.schluessel for f in _offen()}
     assert any(s.startswith("menge:Plakat an Laterne:riverton-aussen.") for s in schluessel)
-    assert any(s.startswith("buehne_kollision:ca7Buehne") for s in schluessel)
+    # Die Bühne in Riverton sperrt seit 8.12.2026 abends (Katalog kollision true): kein Fund mehr.
+    assert not any(s.startswith("buehne_kollision:ca7Buehne:karte.riverton.aussen") for s in schluessel)

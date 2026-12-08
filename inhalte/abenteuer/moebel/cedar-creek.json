@@ -1465,6 +1465,7 @@
     },
     "cc4Stammbank": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Cut_Wood_Bench_2.png",
+      "sitzkante": 0.85,
       "breite": 48,
       "hoehe": 16,
       "kollision": true,
@@ -1615,6 +1616,7 @@
     },
     "cc4Bahnbank": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Three_Seats_Green_Bench_Frontal_1.png",
+      "sitzkante": 0.77,
       "breite": 48,
       "hoehe": 16,
       "kollision": true,

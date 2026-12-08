@@ -84,3 +84,23 @@ def test_knie_an_der_sitzkante() -> None:
             if not kante - KNIE_SPIELRAUM <= knie <= kante + 1:
                 funde.append(f"{pfad.name}: {name} auf {sitz['name']}: Knie {knie}, Sitzkante {kante}")
     assert funde == []
+
+
+def test_stationen_mit_sitzkante() -> None:
+    """Auch Sitzstationen der Tagesabläufe und aus Ink (stationslage.py) mit Blick zum Betrachter
+    stehen auf Möbeln mit Katalogangabe ``sitzkante`` (sonst gilt nur die Vorgabe 0,7)."""
+    from pipeline.abenteuer.stationslage import karten_und_stationen
+
+    karten, stationen = karten_und_stationen()
+    ohne = set()
+    for st in stationen:
+        if st.haltung != "sitzt":
+            continue
+        for karte in karten.get(st.karte, []):
+            if st.fassung and karte.fassung != st.fassung:
+                continue
+            sitz = finde_sitz(karte.sitze, st.feld)
+            vorn = sitz is not None and (st.richtung or sitz.get("blick") or "unten") == "unten"
+            if vorn and sitz["hoehe"] <= 2 * K and "sitzkante" not in sitz:
+                ohne.add(sitz["name"])
+    assert sorted(ohne) == []

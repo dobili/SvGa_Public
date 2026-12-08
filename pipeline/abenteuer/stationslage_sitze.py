@@ -49,6 +49,7 @@ def sitzmoebel_der_karte(gesetzt: list[dict], katalog: dict, rahmen: dict) -> li
                 "tiefe": app_tiefe(stueck, angabe),
                 "einzeln": art in EINZELSITZE,
                 **({"blick": blick} if blick else {}),
+                **({"sitzkante": angabe["sitzkante"]} if "sitzkante" in angabe else {}),  # Knie an der Kante
                 "sichtbar": sichtbar_in_welt(stueck, angabe, rahmen),
             }
         )

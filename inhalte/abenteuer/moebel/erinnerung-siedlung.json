@@ -164,6 +164,7 @@
     },
     "es7Hocker": {
       "quelle": "modern-farm/Single_Files_16x16/Props_and_Buildings_16x16/Stool_Wood_1_16x16.png",
+      "sitzkante": 0.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,

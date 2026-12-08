@@ -49,6 +49,7 @@ UEBERSTAND_ERLAUBT = 1
 # So viele Pixel dürfen die Füße unter der sichtbaren Unterkante des Möbels hängen; so weit unter
 # seiner Oberkante müssen sie mindestens liegen (sonst schwebt die Figur über dem Möbel).
 FUSS_UNTER_KANTE, FUSS_UEBER_OBERKANTE = FUSS_UNTER_MOEBEL, 4  # Knie an der Sitzkante (8.12.2026)
+RUNDUNG = 0.5  # halbes Pixel aus dem Runden der Verschiebung
 STELLE = re.compile(r"#(stelle|gehe):([^>\s#;]+)>(\d+),(\d+)(?:>(sitzt|liegt))?")
 
 
@@ -161,7 +162,7 @@ def ueberstand(lage: tuple[float, float], sitz: dict) -> list[tuple[str, str]]:
     for seite, mass in (("links", links - (mitte - SITZ_HALB)), ("rechts", mitte + SITZ_HALB - rechts)):
         if mass > UEBERSTAND_ERLAUBT and (rechts - links) >= 2 * SITZ_HALB:
             befunde.append(("ueberstand", f"steht {mass:.0f} px {seite} über {sitz['name']}"))
-    if fuss > sy + sh + FUSS_UNTER_KANTE:
+    if fuss > sy + sh + FUSS_UNTER_KANTE + RUNDUNG:  # dy ist gerundet, die Kante nicht
         befunde.append(("hoehe", f"Füße {fuss - sy - sh:.0f} px unter {sitz['name']}"))
     if fuss < sy + FUSS_UEBER_OBERKANTE:
         zu_hoch = sy + FUSS_UEBER_OBERKANTE - fuss

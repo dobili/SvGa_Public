@@ -210,3 +210,13 @@ Unterschenkel hängen davor.
 - Offen: Seitlich und von hinten Sitzende bleiben, wie sie waren (Stühle einer Kachel stehen schon mittig mit
   dem Knie an der Vorderkante; seitliche Bänke ohne Lehne). Fotos im Spiel (Turnierhalle, Parkbank, Diner,
   Bus) habe ich nicht gemacht.
+
+Nachtrag (8.12.2026 abends):
+- Turnierhocker: Die Turnierfotos des Autors (graue Tischreihe, helle Dielen, Topfpflanze) sind der Pavillon
+  in Riverton; die Spieler sitzen auf `rv5StuhlVorn` (Sitzkante 0,82, schon eingetragen).
+- 19 weitere Sitzmöbel mit `sitzkante` (Bahnsteigbänke, Holzbänke, Stammbänke, Bierkastenhocker, Diner-Stuhl,
+  Klavier- und Holzhocker …). `stationslage_sitze.py` reichte das Feld nicht weiter (Tagesabläufe rechneten
+  mit der Vorgabe); behoben. Dauertest `test_stationen_mit_sitzkante`: Auch Sitzstationen der Tagesabläufe und
+  aus Ink mit Blick zum Betrachter stehen auf Möbeln mit Katalogangabe.
+- Fotos aus dem Spiel (verdeckungsfoto, Stand Akt 2, sechs Stellen: Park lange Bank und Parkbank, Diner,
+  Pavillon, Bahnhofshalle, Klapphocker vor Albescu Bikes) privat in `arbeit/sitzkante/spiel/`.

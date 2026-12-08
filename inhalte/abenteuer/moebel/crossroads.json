@@ -339,6 +339,7 @@
     },
     "cr7Hocker": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/14_Basement_Black_Shadow_Singles_16x16/Basement_Shadow_Singles_103.png",
+      "sitzkante": 0.44,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,

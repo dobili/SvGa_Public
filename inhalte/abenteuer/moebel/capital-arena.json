@@ -339,7 +339,7 @@
       "blickziel": true,
       "breite": 96,
       "hoehe": 48,
-      "kollision": false,
+      "kollision": true,
       "art": "buehne",
       "zustand": "neu",
       "stil": "klassisch",

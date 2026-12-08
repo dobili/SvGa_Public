@@ -45,6 +45,7 @@ from pathlib import Path
 
 from pipeline.abenteuer.anwesenheit_geprueft import GEMELDET, GEPRUEFT
 from pipeline.abenteuer.anwesenheit_handlung import handelnde
+from pipeline.abenteuer.begleitende import feste_begleitung
 from pipeline.abenteuer.figurenort import DATEN, ORTSWOERTER, _fluss, lade_orte
 from pipeline.abenteuer.inkfluss import erreichbar
 from pipeline.abenteuer.ortstreue_ink import ist_abseits
@@ -229,10 +230,10 @@ def lade_welt(daten: Path = DATEN) -> Welt:
     return welt
 
 
-def _zeilenfunde(welt: Welt, text: str, marken: str, karte: str) -> list[tuple[str, str]]:
-    """Die Funde einer Zeile als (Prüfung, Figur oder Ortswort)."""
+def _zeilenfunde(welt: Welt, text: str, marken: str, karte: str, fest: set[str]) -> list[tuple[str, str]]:
+    """Die Funde einer Zeile als (Prüfung, Figur oder Ortswort); ``fest``: begleitende.feste_begleitung."""
     ort = karte.split(".")[0]
-    mit = {name for name, orte in BEGLEITUNG.items() if ort in orte} | welt.begleitung.get(ort, set())
+    mit = fest | welt.begleitung.get(ort, set())
     hier = welt.anwesend.get(karte, set()) | mit
     funde = []
     sprecher = SPRECHER.search(marken)
@@ -274,7 +275,8 @@ def _einstiegsfunde(welt: Welt, dialog: str, karte: str, ort: str, daten: Path) 
         # Abseits vom Szenenplatz (…_unterwegs) spielt der Dialog am Platz des Tagesablaufs: ortstreue.py.
         if ist_abseits(zeile.knoten):
             continue
-        for pruefung, wer in _zeilenfunde(welt, text.strip(), marken, karte):
+        fest = feste_begleitung(BEGLEITUNG, ort, datei, zeile.nummer)
+        for pruefung, wer in _zeilenfunde(welt, text.strip(), marken, karte, fest):
             stelle = f"{datei}.{zeile.knoten}"
             funde.append(
                 Fund(

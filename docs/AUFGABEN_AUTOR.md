@@ -865,3 +865,24 @@ Seiten werden nur verlinkt; die Tablebase passt offline nicht in die App (bis f�
       mit Gegnern im ganzen Land, die mit Hale war die letzte (so jetzt in der Story-Bibel). Der
       Roman sagt jetzt wie das Spiel „hundertsechzig Jahre lang darauf gestarrt“ statt „seit New
       York“. Schon umgesetzt, Widerspruch genügt.
+
+### Schlussrunde: Logik in Akt 1, Akt 2 und Nachspiel (8.12.2026)
+
+- [ ] N3100. **Montag im Pavillon (Akt 2, Schach-Abenteuer):** Schon umgesetzt, Widerspruch
+      genügt. Nach dem gewonnenen Clubkampf in Riverton Slick ansprechen: Er erzählt den Montag,
+      das Bild blendet um, und der Pavillon steht jetzt mit sechs weißen Bildschirmtischen da,
+      Kisten am Rand, Slick in der Mitte; du gehst zu ihm, und er packt die Steinplatte ein.
+      Vorher sah man am Montag noch die Steintische. Am Sonntag spielen jetzt drei Leute an den
+      Steintischen, die Zuschauer stehen draußen am Geländer.
+      **Antwort:** „N3100 ok“ oder was stört.
+- [ ] N3101. **Karte ändert sich gleich nach dem Gespräch (Akt 1 und 2):** Schon umgesetzt,
+      Widerspruch genügt. Wenn ein Gespräch einen Ort verändert, siehst du es jetzt sofort, nicht
+      erst nach dem Verlassen: das geordnete Archiv in Cedar Creek, der erste Schnee in Ironwood
+      nach dem Kauf des Werks, der geöffnete Schuppen in Riverton. Achte darauf, dass du dabei nicht
+      eingesperrt wirst und nichts flackert.
+      **Antwort:** „N3101 ok“ oder Ort und was stört.
+- [ ] N3102. **Juno geht mit (Akt 1 und 2):** Schon umgesetzt, Widerspruch genügt. Juno steht nicht
+      mehr auf dem Feld von Big Joe oder Mama fest, sondern tritt zur Seite. Im Oktober in Cedar
+      Creek (Anfang Akt 2) ist sie dabei, wenn sie dir das Foto zeigt. Die Aufgabe „Mit Juno zu
+      Fuß nach Cedar Creek“ erledigt sich erst in Cedar Creek, nicht schon an der Bushaltestelle.
+      **Antwort:** „N3102 ok“ oder wo.

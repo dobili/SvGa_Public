@@ -223,7 +223,7 @@ When the little ones are in their tents, you all go out onto the dock. Mae point
 Cassiopeia. Looks like a W. #sprecher:mae #stimmung:laechelt
 You don't have to name everything. #sprecher:dex #stimmung:laechelt
 Yes, I do. #sprecher:mae #stimmung:laechelt
-The same patch of sky. A year later, five hundred miles further on. #sprecher:erzaehler
+The same patch of sky. Months later, five hundred miles further on. #sprecher:erzaehler
 {not stockGefunden:
     ~ stockGefunden = true
     Sam hands you a stick, blackened by the fire, with notches in the bark. #sprecher:erzaehler #gehe:sam>held

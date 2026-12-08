@@ -490,11 +490,11 @@
       "feld": [25, 3]
     },
     {
-      "moebel": "mf4Laterne",
+      "moebel": "rv12LaternePlakat",
       "feld": [4, 4]
     },
     {
-      "moebel": "mf4Laterne",
+      "moebel": "rv12LaternePlakat",
       "feld": [9, 4]
     },
     {
@@ -525,39 +525,41 @@
     {
       "moebel": "ca7Buehne",
       "feld": [37, 18],
-      "id": "podium"
+      "id": "podium",
+      "kollision": true
     },
     {
       "moebel": "ca7Mikrofon2",
       "feld": [40, 18]
     },
     {
-      "moebel": "mf4Laterne",
+      "moebel": "rv12LaternePlakat",
       "feld": [30, 18]
     },
     {
-      "moebel": "mf4Laterne",
+      "moebel": "rv12LaternePlakat",
       "feld": [45, 18]
     },
     {
-      "moebel": "mf4Laterne",
+      "moebel": "rv12LaternePlakat",
       "feld": [58, 18]
     },
     {
-      "moebel": "mf4Laterne",
+      "moebel": "rv12LaternePlakat",
       "feld": [12, 44],
       "vorn": true
     },
     {
-      "moebel": "mf4Laterne",
+      "moebel": "rv12LaternePlakat",
       "feld": [33, 45],
       "vorn": true,
       "versatz": [12, 0]
     },
     {
-      "moebel": "mf4Laterne",
+      "moebel": "rv12LaternePlakat",
       "feld": [56, 44]
     },
+    { "moebel": "rv12BlechschildAnleger", "feld": [58, 45] },
     {
       "moebel": "pw7Kiefer",
       "feld": [18, 46],
@@ -717,19 +719,19 @@
       "feld": [62, 30]
     },
     {
-      "moebel": "mf4Laterne",
+      "moebel": "rv12LaternePlakat",
       "feld": [13, 34]
     },
     {
-      "moebel": "mf4Laterne",
+      "moebel": "rv12LaternePlakat",
       "feld": [27, 34]
     },
     {
-      "moebel": "mf4Laterne",
+      "moebel": "rv12LaternePlakat",
       "feld": [39, 34]
     },
     {
-      "moebel": "mf4Laterne",
+      "moebel": "rv12LaternePlakat",
       "feld": [48, 34]
     },
     {
@@ -1602,9 +1604,8 @@
     },
     {
       "name": "nova",
-      "feld": [37, 20],
-      "sitzt": "unten",
-      "versatz": [0, -8]
+      "feld": [39, 20],
+      "blick": "unten"
     },
     {
       "name": "victor",

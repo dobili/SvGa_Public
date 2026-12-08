@@ -64,6 +64,7 @@
     },
     "pd6StuhlVorn": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_1.png",
+      "sitzkante": 0.82,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -256,6 +257,7 @@
     },
     "pd6Bank": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Big_Bench_Horizontal.png",
+      "sitzkante": 0.8,
       "breite": 48,
       "hoehe": 16,
       "kollision": true,
@@ -346,6 +348,7 @@
     },
     "pd6Hocker": {
       "quelle": "modern-farm/Single_Files_16x16/0_Complete_Tileset_Singles_16x16/Stool_Wood_1_16x16.png",
+      "sitzkante": 0.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,
@@ -1153,14 +1156,14 @@
         "............",
         "............",
         "............",
-        "............",
-        ".#.......#..",
-        "##..........",
+        ".#########..",
+        ".#########..",
+        "##########..",
         ".#########..",
         ".#########..",
         "............"
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026; Kasten ganz gesperrt (P6 Akt 3, 189: Held stand hinter dem Wagen), 8.12.2026",
       "maske": ["...", "...", "##."],
       "sortierlinie": 44,
       "teilbereiche": [
@@ -3104,6 +3107,7 @@
     },
     "pd9Klavierhocker": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/6_Music_and_Sport_Black_Shadow_Singles_16x16/Music_and_Sport_Black_Shadow_Singles_171.png",
+      "sitzkante": 0.67,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,

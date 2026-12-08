@@ -8,6 +8,7 @@
     },
     "pw30Campingstuhl": {
       "quelle": "spiel/eigene/campingstuhl.png",
+      "sitzkante": 0.45,
       "breite": 16,
       "hoehe": 32,
       "art": "stuhl",

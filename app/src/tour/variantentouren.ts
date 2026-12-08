@@ -10,6 +10,7 @@
  */
 import type { Textschluessel } from "../i18n/sprache";
 import type { Tour, Tourschritt } from "./touren";
+import { zusatzbildschirmtour, type Zusatztour } from "./zusatztouren";
 
 /**
  * Kennungen der Touren; zugleich die Kennungen der Bildschirme in ZUSATZANSICHTEN. Stufe 4:
@@ -47,8 +48,9 @@ export const VARIANTENTOUREN: Readonly<Record<Variantentour, Tour>> = {
       am("variante-titel", "tour.variante.titel"),
       am("variante-leiste", "tour.variante.leiste"),
       am("brett", "tour.variante.brett"),
-      am("variante-kommentar", "tour.variante.kommentar"),
+      // Stift neben „Brett drehen“, darunter der Kommentar (Reihenfolge wie auf dem Bildschirm).
       am("variante-stift", "tour.variante.stift"),
+      am("variante-kommentar", "tour.variante.kommentar"),
       // Stufe 3: Analyse auf Knopfdruck, Symbole, Balken und Engine-Pfeil ausblendbar.
       am("variante-analyse", "tour.variante.analyse"),
       am("variante-baum", "tour.variante.baum"),
@@ -71,7 +73,7 @@ export const VARIANTENTOUREN: Readonly<Record<Variantentour, Tour>> = {
 };
 
 /** Die Tour zu einem Bildschirm der Ansicht „zusatz“; der Lernpfad hat seine eigene. */
-export function zusatztour(kennung: string): Variantentour | "lernpfad" | null {
+export function zusatztour(kennung: string): Variantentour | Zusatztour | "lernpfad" | null {
   if (kennung === "lernpfad") return kennung;
-  return VARIANTENBILDSCHIRME.find((k) => k === kennung) ?? null;
+  return VARIANTENBILDSCHIRME.find((k) => k === kennung) ?? zusatzbildschirmtour(kennung);
 }

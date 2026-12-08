@@ -371,7 +371,7 @@ Nimm ihn mit. Vielleicht findest du das Schloss. #sprecher:rosa #stimmung:laeche
 
 === steg_alltag ===
 {nadelCedarCreek > 0:
-    Der Steg liegt still. Der Bus nach Maple Falls wartet an der Haltestelle. #sprecher:erzaehler
+    Der Steg liegt still. Von der Haltestelle fahren die Busse zurück nach Maple Falls. #sprecher:erzaehler
 - else:
     Der Bach glitzert unter dem Steg. {sternennachtGesehen:Hier habt ihr elf Sternschnuppen gezählt.|Hier sieht man abends bestimmt gut die Sterne.} #sprecher:erzaehler
 }
@@ -558,7 +558,7 @@ Der Flussweg endet an der Bushaltestelle von Cedar Creek. #sprecher:erzaehler
 === zedernwald ===
 {
 - not endeAkt1Gesehen:
-    Ein schmaler Waldweg führt zwischen die Zedern. Für heute ist es zu spät, der Bus wartet. #sprecher:erzaehler
+    Ein schmaler Waldweg führt zwischen die Zedern. Für heute ist es zu spät, nimm lieber den Bus. #sprecher:erzaehler
     -> END
 - aufbruchRivertonGesehen:
     Der Waldweg nach Riverton. Juno läuft schon ein Stück voraus. #sprecher:erzaehler
@@ -572,11 +572,11 @@ Der Flussweg endet an der Bushaltestelle von Cedar Creek. #sprecher:erzaehler
 Es ist Oktober geworden. Ihr seid mit dem Bus bis Cedar Creek gefahren und steht am Steg, wo der Bach in den Wald läuft. #sprecher:erzaehler #uhr:morgen
 Juno hält dir ihr Handy hin. Dasselbe Foto wie im Bus: eine Wiese, eine Reihe Tische mit Bildschirmen. #sprecher:erzaehler
 Sie zeigt es dir jeden Tag. Als könnte es sich ändern, wenn man es oft genug ansieht. #sprecher:erzaehler
-Wir müssen hin. Bevor es weg ist. #sprecher:juno #stimmung:ueberrascht
+Wir müssen hin. Bevor es weg ist. #sprecher:juno #stimmung:ueberrascht #schwenk:juno
 * [„Was weg ist?“]
     Weiß ich nicht. Das, was vorher da war. #sprecher:juno #stimmung:nachdenklich
 * [Nicken]
-- Coach Delgado kann nicht mit. Sitzung im Schulamt. #sprecher:erzaehler
+- Coach Delgado kann nicht mit. Sitzung im Schulamt. #sprecher:erzaehler #schwenk:held
 Als sie das sagte, sah sie zum Bildschirm auf ihrem Pult. #sprecher:erzaehler
 Auf dem Handy eine Nachricht von Mama: „Riverton. Mit dem Zug zurück, vor dem Dunkelwerden.“ #sprecher:erzaehler
 Sie hat nicht gefragt, warum. Sie fragt in letzter Zeit weniger. #sprecher:erzaehler

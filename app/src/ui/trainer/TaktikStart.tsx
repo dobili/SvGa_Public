@@ -61,6 +61,8 @@ interface Taktikmodus {
   readonly titel: () => string;
   readonly text: (rekord: number) => string;
   readonly start: (thema: Taktikthema) => Taktikstart;
+  /** Ziel des Rundgangschritts (data-tour). */
+  readonly tour?: string;
 }
 
 /** Die weiteren Modi neben der Runde; ein neuer Modus trägt eine Zeile ein (Wunsch des Autors). */
@@ -74,6 +76,7 @@ const TAKTIKMODI: readonly Taktikmodus[] = [
         ? t("trainerstart.modus.serieRekord", { anzahl: rekord })
         : t("trainerstart.modus.serie"),
     start: (thema) => ({ serie: thema }),
+    tour: "taktik-serie",
   },
 ];
 
@@ -163,6 +166,7 @@ function useModi(
       titel: m.titel(),
       text: m.text(rekord),
       symbol: m.symbol,
+      tour: m.tour,
       starte: () => starte(m.start(thema)),
       testkennung: `taktik-start-${m.kennung}`,
     })),

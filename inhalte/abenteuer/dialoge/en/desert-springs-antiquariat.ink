@@ -60,7 +60,7 @@ Everything here once belonged to somebody. #sprecher:okoro #stimmung:laechelt
 
 === okoro_kiste ===
 {kisteGesehen:
-    The sheet with the seal is still lying on the crate at the counter. #sprecher:erzaehler
+    The sheet with the seal is still lying on the counter. #sprecher:erzaehler
     -> kiste_wahl
 }
 // Kapitel 44 (Roman): sieben Kisten im Keller, Ambroses eigene Briefe nach Jahren gebündelt,

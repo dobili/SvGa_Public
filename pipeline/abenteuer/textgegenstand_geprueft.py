@@ -38,4 +38,74 @@ GEPRUEFT: dict[str, str] = {
     "fehlt_auf_karte:leiter:weg-desert-summit.earl_k@wegDesertSummit.diner": (
         "Earl holt die Leiter in diesem Satz aus dem Lastwagen"
     ),
+    "fehlt_im_bild:bus:cedar-creek-aussen.zedernwald@cedarCreek.aussen": (
+        "Akt 1 (Logik Akt 1/2, 8.12.2026): Rat („nimm lieber den Bus“), seit dem Umbau kein "
+        "wartender Bus mehr behauptet"
+    ),
+    "fehlt_im_bild:bus:maple-falls-aussen.juno_frueh@mapleFalls.aussen": (
+        "Akt 1 (Logik Akt 1/2, 8.12.2026): Juno läuft zum Bus („sie muss los, zum Bus“), der Bus "
+        "selbst steht nicht im Text"
+    ),
+    "fehlt_im_bild:bus:cedar-creek-aussen.zedernpfad_zu@cedarCreek.aussen": (
+        "Akt 1 (Logik Akt 1/2, 8.12.2026): Rat („Mit dem Bus geht es schneller“), behauptet "
+        "keinen Bus im Bild"
+    ),
+    "fehlt_im_bild:bus:maple-falls-park.bushaltestelle@mapleFalls.park": (
+        "Akt 1 (Logik Akt 1/2, 8.12.2026): „Hier hält der Bus“ beschreibt die Haltestelle "
+        "allgemein, kein Bus im Bild behauptet"
+    ),
+    "fehlt_auf_karte:auto:maple-falls-aussen.einleitung@mapleFalls.aussen": (
+        "Akt 1 (Logik Akt 1/2, 8.12.2026): Rückblick auf die Anreise („ein langer Tag im Auto“), "
+        "nicht auf der Karte"
+    ),
+    "fehlt_auf_karte:auto:maple-falls-clubraum.victor_trifft@mapleFalls.clubraum": (
+        "Akt 1 (Logik Akt 1/2, 8.12.2026): Der Wagen hält vor der Schule, außerhalb des "
+        "Clubraums; erzählt, was man durchs Fenster sieht"
+    ),
+    "fehlt_auf_karte:auto:maple-falls-wohnzimmer.nicht_ironwood@mapleFalls.wohnzimmer": (
+        "Akt 1 (Logik Akt 1/2, 8.12.2026): Mama fährt draußen weg, nach dem Schließen der Tür; "
+        "man hört den Wagen, sieht ihn nicht"
+    ),
+    "fehlt_auf_karte:fernrohr:cedar-creek-bibliothek.mae_erstes_treffen@cedarCreek.bibliothek": (
+        "Akt 1 (Logik Akt 1/2, 8.12.2026): „Teleskop-Anstecker“ ist ein Anstecker am Pullover, kein Fernrohr"
+    ),
+    "fehlt_im_bild:tafel:weg-maple-cedar.gatter_s1@wegMapleCedar.landstrasse": (
+        "Akt 1 (Logik Akt 1/2, 8.12.2026): Die Tafel steht am Ortsausgang von Maple Falls "
+        "(anderer Ort); der Zettel verweist nur darauf"
+    ),
+    "fehlt_im_bild:schild:maple-falls-park.landstrasse@mapleFalls.park": (
+        "Akt 1 (Logik Akt 1/2, 8.12.2026): Erzählt den Übergang: Juno wartet am Ortsschild der "
+        "Landstraße, auf die der Auslöser führt"
+    ),
+    "fehlt_im_bild:laterne:ironwood-aussen.steinbruch_sperre@ironwood.aussen": (
+        "Die Laterne des Helden (hatLaterne, Fund aus Ironwood): Er trägt sie, sie ist kein Kartenobjekt."
+    ),
+    "fehlt_auf_karte:laterne:ironwood-umkleide.schliessfach@ironwood.umkleide": (
+        "Die Laterne des Helden (hatLaterne, Fund aus Ironwood): Er trägt sie, sie ist kein Kartenobjekt."
+    ),
+    "fehlt_im_bild:laterne:weg-cedar-riverton.durchlass@wegCedarRiverton.bahndamm": (
+        "Die Laterne des Helden (hatLaterne, Fund aus Ironwood): Er trägt sie, sie ist kein Kartenobjekt."
+    ),
+    "fehlt_auf_karte:laterne:weg-delacroix-desert.sternwarte_abzweig@wegDelacroixDesert.canyonpfad": (
+        "Die Laterne des Helden (hatLaterne, Fund aus Ironwood): Er trägt sie, sie ist kein Kartenobjekt."
+    ),
+    "fehlt_im_bild:bus:riverton-aussen.ankunft@riverton.aussen": (
+        "Der Bus ist nur zu hören („Ein Bus hupt“), er fährt durch die Straße."
+    ),
+    "fehlt_auf_karte:auto:weg-cedar-riverton.gueterzug@wegCedarRiverton.bahndamm": (
+        "Der Güterzug rattert vorbei (Ereignis mit Klang), er hält nicht; kein Kartenobjekt."
+    ),
+    "fehlt_im_bild:boot:lockport-aussen.glocke@lockport.aussen": (
+        "Allgemeine Aussage über Imogens Gewohnheit („für jeden Kahn, der kommt“), kein Kahn in der Szene."
+    ),
+    "fehlt_im_bild:boot:weg-riverton-ironwood.waerterhaus_klopfen@wegRivertonIronwood.bruecke": (
+        "Erinnerung an früher („Jeder Kahn, der … durchfuhr“), keine Szene auf der Karte."
+    ),
+    "fehlt_im_bild:kiste:desert-springs-antiquariat.kiste_keller@desertSprings.antiquariat": (
+        "Mr. Okoro holt die Kiste eben aus dem Keller herauf (Handlung im Text, Schwenk auf ihn); "
+        "sie ist kein Kartenobjekt."
+    ),
+    "fehlt_im_bild:kiste:desert-springs-antiquariat.okoro_kiste@desertSprings.antiquariat": (
+        "Mr. Okoro holt die Kiste aus dem Keller (Handlung im Text); sie ist kein Kartenobjekt."
+    ),
 }

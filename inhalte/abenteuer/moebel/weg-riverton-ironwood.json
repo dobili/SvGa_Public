@@ -926,6 +926,7 @@
     },
     "ri8Klapphocker": {
       "quelle": "spiel/eigene/klapphocker.png",
+      "sitzkante": 0.31,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,

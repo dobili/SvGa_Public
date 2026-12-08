@@ -106,6 +106,11 @@ class Stelle:
     hinweis: str = ""
 
 
+# Begleiter (orte.json `begleiter`) stehen als „gefolge:<name>“ neben dem Helden; der Schwenk findet sie
+# dort (oberwelt/schwenkschicht.ts, seit 8.12.2026: Juno an der Holzbrücke).
+BEGLEITERNAMEN = frozenset({"juno", "mutter"})
+
+
 @dataclass
 class Kartenobjekte:
     """Namen der Objekte einer Karte, nach Art."""
@@ -145,6 +150,8 @@ def aufloesbar(ziel: str, obj: Kartenobjekte) -> bool:
     feld = re.fullmatch(r"(\d+)\s*,\s*(\d+)", ziel)
     if feld:
         return int(feld[1]) < obj.breite and int(feld[2]) < obj.hoehe
+    if ziel in BEGLEITERNAMEN:
+        return True
     return ziel in obj.figuren or ziel in obj.ausloeser or ziel in obj.moebel
 
 

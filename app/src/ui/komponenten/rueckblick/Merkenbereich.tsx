@@ -46,6 +46,7 @@ export function MerkenSchalter({
       type="button"
       className={leuchtet ? "knopf-symbol brettschalter leuchtet" : "knopf-symbol brettschalter"}
       data-testid="merken-schalter"
+      data-tour="partie-merken"
       aria-pressed={an}
       aria-label={t("merken.name")}
       title={t("merken.name")}

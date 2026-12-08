@@ -281,6 +281,7 @@
     },
     "el7Lederbank3": {
       "quelle": "spiel/eigene/lederbank_laengs_3.png",
+      "sitzkante": 0.93,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,

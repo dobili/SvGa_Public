@@ -717,6 +717,21 @@
       "feld": [19, 11]
     },
     {
+      "name": "popsPavillon",
+      "feld": [12, 20],
+      "blick": "oben"
+    },
+    {
+      "name": "harlanPavillon",
+      "feld": [11, 20],
+      "blick": "oben"
+    },
+    {
+      "name": "albescuPavillon",
+      "feld": [15, 20],
+      "blick": "oben"
+    },
+    {
       "name": "tamsin",
       "feld": [9, 19],
       "sitzt": "rechts",

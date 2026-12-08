@@ -48,8 +48,15 @@ def app_durchgang(feld: Feld, angabe: str | None, frei, gleiche: set[Feld]) -> l
     return hinein or list(RICHTUNGEN)
 
 
+# Große Möbel mit Kollision, die kein Haus sind: Die Bühne in Riverton sperrt seit dem 8.12.2026
+# (Spieltest abends, Kollision der Bühne), die Bahnhofstür daneben führt aber in den Bahnhof.
+KEIN_GEBAEUDE = {"ca7Buehne"}
+
+
 def ist_gebaeude(stueck: dict) -> bool:
-    """Ein gesetztes Möbel mit Kollision, groß genug für ein Haus."""
+    """Ein gesetztes Möbel mit Kollision, groß genug für ein Haus (ohne Bühnen, KEIN_GEBAEUDE)."""
+    if stueck["name"] in KEIN_GEBAEUDE:
+        return False
     return bool(stueck["kollision"]) and min(stueck["breite"], stueck["hoehe"]) >= GEBAEUDE_MIN * K
 
 

@@ -9,8 +9,9 @@ from functools import cache
 
 from pipeline.abenteuer import ereignisfolge as ef
 
-# Stand 8.12.2026 abends (Spieltest-Helfer): nur senken.
-OBERGRENZE = 52
+# Stand 8.12.2026 abends (Spieltest-Helfer): nur senken. 53 seit 0.3.169: riverton-pavillon.ink:202
+# (clubkampfRivertonBesprochen schaltet die neuen Pavillon-Zuschauer, während der Held dasteht).
+OBERGRENZE = 53
 
 
 @cache

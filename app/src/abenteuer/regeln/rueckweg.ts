@@ -24,6 +24,7 @@ import { BUCHRAETSEL_GELOEST, buchraetselMuenzen } from "./buchraetsel";
 import { besteNadel, clubnadel } from "./karten";
 import { herausfordererMuenzen, herausforderungGewertet } from "./herausforderer";
 import { MUENZEN, strassensiegMuenzen } from "./muenzen";
+import { spielminuteJetzt, spieluhrNachPartie } from "./spieluhr";
 import { gegnerDerTagespartie, standNachTagespartie } from "./tagesgegner";
 import { standNachTagesraetsel, tagDesAuftrags } from "./tagesraetsel";
 import { volleUhrbilanz, zaehltNurUeberApp } from "./appwertung";
@@ -66,12 +67,26 @@ export interface Partierueckweg {
  * Clubnadel und Versuch; Protokolleintrag; Dialogvariablen; laufende Partie und Karten gelöscht.
  * Eine Partie gegen den Gegner des Tages (regeln/tagesgegner.ts) schreibt statt der Variablen
  * einer Begegnung `ausgangTagesgegner` und beim ersten Sieg des Tages den Preis; `zufall` wählt ihn.
+ * Die Spieluhr rückt um die Dauer der Partie vor (spieluhrNachPartie), außer beim Abbruch.
  */
 export function standNachPartie(
   stand: Abenteuerstand,
   ergebnis: Partieergebnis,
   daten: Spieldaten,
   zufall: () => number = Math.random,
+): Partierueckweg {
+  const r = rueckwegOhneUhr(stand, ergebnis, daten, zufall);
+  if (ergebnis.ausgang === "abgebrochen") return r;
+  const spieluhr = spieluhrNachPartie(spielminuteJetzt(stand), ergebnis.halbzuege);
+  return { ...r, stand: { ...r.stand, spieluhr } };
+}
+
+/** standNachPartie ohne die Spieluhr. */
+function rueckwegOhneUhr(
+  stand: Abenteuerstand,
+  ergebnis: Partieergebnis,
+  daten: Spieldaten,
+  zufall: () => number,
 ): Partierueckweg {
   const begegnung = ergebnis.kennung.split("#")[0] ?? "";
   // Revanche aus der Gegnergalerie: nur Bilanz, keine Folgen (regeln/revanche.ts).

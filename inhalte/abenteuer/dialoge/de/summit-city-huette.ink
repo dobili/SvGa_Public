@@ -294,7 +294,7 @@ Ich lerne noch. Stell dir das vor. #sprecher:ambrose #stimmung:lacht
 
 === ward_alltag ===
 // Tee gibt es nur in der Hütte; auf der Parkbank (abends, Tagesablauf) eine Zeile zum Platz.
-{~Ein Endspiel ist eine Wahrheit. Man kann sie nicht wegreden.|{hierKarte == "summitCity.huette":Tee? Die Kanne hat einen Sprung und hält trotzdem seit vierzig Jahren.|Abends sitze ich hier und sehe der Seilbahn zu. Sie fährt immer bis ganz oben.}|Ich habe einmal sieben Stunden um einen halben Punkt gespielt. Es hat sich gelohnt.} #sprecher:ward #stimmung:laechelt
+{~Ein Endspiel ist eine Wahrheit. Man kann sie nicht wegreden.|{hierKarte == "summitCity.huette":Der Tee zieht noch. Die Kanne hat einen Sprung und hält trotzdem seit vierzig Jahren.|Abends sitze ich hier und sehe der Seilbahn zu. Sie fährt immer bis ganz oben.}|Ich habe einmal sieben Stunden um einen halben Punkt gespielt. Es hat sich gelohnt.} #sprecher:ward #stimmung:laechelt
 + {wardBleibGesehen and not erinnerungHastingsBestanden} [„Das Heft im Packpapier.“]
     -> ward_heft
 + {nadelSummitCity > 0 and nadelSummitCity < 3} [„Revanche um eine bessere Nadel?“]
@@ -646,9 +646,8 @@ Steinitz hätte auch nicht jeden Zug gefunden. Nicht beim ersten Mal. #sprecher:
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === ward_unterwegs ===
-{drachenschuppeGefunden and not drachenfestVorbei:
-    ~ drachenfestVorbei = true
-}
+// Spieltest Akt 4 (097): drachenfestVorbei nur in der Hütte setzen; auf der Parkbank verschwand
+// solFest vor den Augen des Spielers, während Sol schon am Gipfelfelsen stand.
 {not wardLektionGesehen: -> ward_lektion}
 Eleanor Ward sitzt auf der Parkbank, ein Taschenschach auf den Knien, und spielt eine Stellung zu Ende. #sprecher:erzaehler
 Die Hütte ist zum Lernen. Die Bank ist zum Nachdenken. Morgen wieder. #sprecher:ward #stimmung:nachdenklich

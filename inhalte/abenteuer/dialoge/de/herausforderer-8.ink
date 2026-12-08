@@ -45,41 +45,49 @@ VAR spieltBotGmNovak = false
 VAR ausgangHerausfordererGmNovak = ""
 VAR siegeHerausfordererGmNovak = 0
 VAR partienHerausfordererGmNovak = 0
+VAR remisHerausfordererGmNovak = 0
 VAR getroffenBotTrainerMaier = false
 VAR spieltBotTrainerMaier = false
 VAR ausgangHerausfordererTrainerMaier = ""
 VAR siegeHerausfordererTrainerMaier = 0
 VAR partienHerausfordererTrainerMaier = 0
+VAR remisHerausfordererTrainerMaier = 0
 VAR getroffenBotGmOkoro = false
 VAR spieltBotGmOkoro = false
 VAR ausgangHerausfordererGmOkoro = ""
 VAR siegeHerausfordererGmOkoro = 0
 VAR partienHerausfordererGmOkoro = 0
+VAR remisHerausfordererGmOkoro = 0
 VAR getroffenBotImLindgren = false
 VAR spieltBotImLindgren = false
 VAR ausgangHerausfordererImLindgren = ""
 VAR siegeHerausfordererImLindgren = 0
 VAR partienHerausfordererImLindgren = 0
+VAR remisHerausfordererImLindgren = 0
 VAR getroffenBotImBecker = false
 VAR spieltBotImBecker = false
 VAR ausgangHerausfordererImBecker = ""
 VAR siegeHerausfordererImBecker = 0
 VAR partienHerausfordererImBecker = 0
+VAR remisHerausfordererImBecker = 0
 VAR getroffenBotFrauProfReich = false
 VAR spieltBotFrauProfReich = false
 VAR ausgangHerausfordererFrauProfReich = ""
 VAR siegeHerausfordererFrauProfReich = 0
 VAR partienHerausfordererFrauProfReich = 0
+VAR remisHerausfordererFrauProfReich = 0
 VAR getroffenBotDoktorFalk = false
 VAR spieltBotDoktorFalk = false
 VAR ausgangHerausfordererDoktorFalk = ""
 VAR siegeHerausfordererDoktorFalk = 0
 VAR partienHerausfordererDoktorFalk = 0
+VAR remisHerausfordererDoktorFalk = 0
 VAR getroffenBotWgmTanaka = false
 VAR spieltBotWgmTanaka = false
 VAR ausgangHerausfordererWgmTanaka = ""
 VAR siegeHerausfordererWgmTanaka = 0
 VAR partienHerausfordererWgmTanaka = 0
+VAR remisHerausfordererWgmTanaka = 0
 
 // ---------------------------------------------------------------- gemeinsam
 
@@ -175,7 +183,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Jede Figur auf ihrem Feld. So geht das. #sprecher:botGmNovak #stimmung:lacht
     }
 - ausgangHerausfordererGmNovak == "remis":
-    Remis. Zwei Pläne, die sich in der Mitte treffen. #sprecher:botGmNovak #stimmung:laechelt
+    {remisHerausfordererGmNovak >= 2:Schon wieder remis. Zwei Pläne, die sich in der Mitte treffen.|Remis. Zwei Pläne, die sich in der Mitte treffen.} #sprecher:botGmNovak #stimmung:laechelt
 - else:
     Gut. Der Plan wartet. #sprecher:botGmNovak #stimmung:neutral
     -> END
@@ -273,7 +281,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Kombination! Hast du gesehen? Ich zeig dir, wo du hättest decken müssen. #sprecher:botTrainerMaier #stimmung:lacht
     }
 - ausgangHerausfordererTrainerMaier == "remis":
-    Remis. Gutes Training für beide. #sprecher:botTrainerMaier #stimmung:laechelt
+    {remisHerausfordererTrainerMaier >= 2:Schon wieder remis. Gutes Training für beide.|Remis. Gutes Training für beide.} #sprecher:botTrainerMaier #stimmung:laechelt
 - else:
     Dann eben später. Training ist jeden Tag. #sprecher:botTrainerMaier #stimmung:neutral
     -> END
@@ -371,7 +379,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Variante siebzehn, Unterpunkt drei. Wie vorhergesagt. #sprecher:botGmOkoro #stimmung:lacht
     }
 - ausgangHerausfordererGmOkoro == "remis":
-    Remis. Ein Ende, das in jeder Sammlung steht. #sprecher:botGmOkoro #stimmung:laechelt
+    {remisHerausfordererGmOkoro >= 2:Schon wieder remis. Ein Ende, das in jeder Sammlung steht.|Remis. Ein Ende, das in jeder Sammlung steht.} #sprecher:botGmOkoro #stimmung:laechelt
 - else:
     Gut. Ich lese weiter. #sprecher:botGmOkoro #stimmung:neutral
     -> END
@@ -469,7 +477,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Die Stellung war reif. Ich musste nur warten. #sprecher:botImLindgren #stimmung:lacht
     }
 - ausgangHerausfordererImLindgren == "remis":
-    Remis. Sicher angekommen, beide. #sprecher:botImLindgren #stimmung:laechelt
+    {remisHerausfordererImLindgren >= 2:Schon wieder remis. Sicher angekommen, beide.|Remis. Sicher angekommen, beide.} #sprecher:botImLindgren #stimmung:laechelt
 - else:
     Dann wandere ich noch ein Stück. #sprecher:botImLindgren #stimmung:neutral
     -> END
@@ -567,7 +575,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Da war der eine Fehler. Ich habe nur gewartet. #sprecher:botImBecker #stimmung:lacht
     }
 - ausgangHerausfordererImBecker == "remis":
-    Remis. Eine saubere Naht. #sprecher:botImBecker #stimmung:laechelt
+    {remisHerausfordererImBecker >= 2:Schon wieder remis. Eine saubere Naht.|Remis. Eine saubere Naht.} #sprecher:botImBecker #stimmung:laechelt
 - else:
     Gut. Ich habe Zeit. #sprecher:botImBecker #stimmung:neutral
     -> END
@@ -665,7 +673,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         König und Bauer gegen König. Berechenbar. #sprecher:botFrauProfReich #stimmung:lacht
     }
 - ausgangHerausfordererFrauProfReich == "remis":
-    Remis. Ein stabiles Gleichgewicht. #sprecher:botFrauProfReich #stimmung:laechelt
+    {remisHerausfordererFrauProfReich >= 2:Schon wieder remis. Ein stabiles Gleichgewicht.|Remis. Ein stabiles Gleichgewicht.} #sprecher:botFrauProfReich #stimmung:laechelt
 - else:
     Gut. Ich messe weiter. #sprecher:botFrauProfReich #stimmung:neutral
     -> END
@@ -763,7 +771,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Gipfel erreicht. Mein König hat es gar nicht gemerkt. #sprecher:botDoktorFalk #stimmung:lacht
     }
 - ausgangHerausfordererDoktorFalk == "remis":
-    Remis. Biwak auf halber Höhe. #sprecher:botDoktorFalk #stimmung:laechelt
+    {remisHerausfordererDoktorFalk >= 2:Schon wieder remis. Biwak auf halber Höhe.|Remis. Biwak auf halber Höhe.} #sprecher:botDoktorFalk #stimmung:laechelt
 - else:
     Gut. Ich halte Funkbereitschaft. #sprecher:botDoktorFalk #stimmung:neutral
     -> END
@@ -862,7 +870,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Hat gehalten! Das Opfer und der Griff. #sprecher:botWgmTanaka #stimmung:lacht
     }
 - ausgangHerausfordererWgmTanaka == "remis":
-    Remis. Hängen geblieben, beide. #sprecher:botWgmTanaka #stimmung:laechelt
+    {remisHerausfordererWgmTanaka >= 2:Schon wieder remis. Hängen geblieben, beide.|Remis. Hängen geblieben, beide.} #sprecher:botWgmTanaka #stimmung:laechelt
 - else:
     Dann schlendere ich allein weiter. #sprecher:botWgmTanaka #stimmung:neutral
     -> END

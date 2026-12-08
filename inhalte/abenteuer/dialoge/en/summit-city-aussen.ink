@@ -44,6 +44,7 @@ VAR solKarteGegeben = false
 VAR ausgangSummitCitySol = ""
 // Setzt die Hülle nach der Partie am Drachenfest (R42).
 VAR ausgangSummitCityDrachenfest = ""
+VAR partienSummitCityDrachenfest = 0
 VAR nadelSummitCity = 0
 VAR victorKriseGesehen = false
 VAR victorSeiteGegeben = false
@@ -135,7 +136,7 @@ Before the clouds come in? #sprecher:sol #stimmung:laechelt
 {not solKarteGegeben:
     ~ solKarteGegeben = true
     You won, and not one second of panic. That's how you climb a mountain. #sprecher:sol #stimmung:froh
-    Take this. For the game where the clock is chasing you. #sprecher:sol #stimmung:laechelt
+    Take this card. Cool Head – for the game where the clock is chasing you. #sprecher:sol #stimmung:laechelt
     ~ gibKarte("kuehlerKopf")
     // Spruchkarten (Wunsch des Autors, 3.12.2026): Sammelbilder derselben Serie, auf denen der Spruch
     // steht; {held} sagt ihn selbst, Ambrose braucht es dafür nicht. Einmal je Spielstand (spruchkarteErklaert).
@@ -269,7 +270,7 @@ The dragon comes onto the board when a piece moves off the back rank for the fir
 - else:
     My dragon was faster. It's always faster when you bring yours out too early. #sprecher:sol #stimmung:laechelt
 }
-{not abschiedGesehen:
+{not abschiedGesehen and partienSummitCityDrachenfest <= 1:
     You played against a dragon. Nobody in the coffeehouse would have believed me. #sprecher:ambrose #stimmung:lacht
 }
 + [“Another game.”]

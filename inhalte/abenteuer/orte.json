@@ -4880,6 +4880,17 @@
           "wenn": "versoehnungGesehen"
         },
         {
+          "kennung": "desertSprings.mamaZug",
+          "name": "figur.mutter.name",
+          "sprite": "figuren/mutter.png",
+          "dialog": "desert-springs-aussen.bahnhof",
+          "wenn": "abendMotelGesehen und nicht endeAkt3Gesehen",
+          "auftritt": {
+            "wartet": "nicht endeAkt3Gesehen",
+            "von": "antiquariatTuer"
+          }
+        },
+        {
           "kennung": "desertSprings.tomas",
           "name": "figur.tomas.name",
           "sprite": "figuren/tomas.png",

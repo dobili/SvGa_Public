@@ -49,9 +49,6 @@ GEPRUEFT: dict[str, str] = {
     "liegt:slickWohnwagen:riverton-wohnwagen.dosentrophaeen": (
         "Die Steinplatte liegt auf dem Bett, nicht Slick."
     ),
-    "sitzt:abeUfer:weg-ghost-capital.ereignis_weltschachtag": (
-        "An den fünf Brettern sitzen die Bekannten des Simultans, nicht Abe; Abe steht als Schiedsrichter."
-    ),
     "bild:miraStein:weg-delacroix-desert.mira_stein": (
         KLEIN + " (Reisebrett): Mira läuft damit davon; im Abgang nicht nötig"
     ),

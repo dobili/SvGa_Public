@@ -7,17 +7,37 @@
  * gegner.json als Art und Wert; die Namen der Fehlerarten und Stile kommen aus den Texten der App
  * (dieselben Bots, Entscheidung A3), Flecken, Eröffnungen und freie Sätze (Art „text“) aus den
  * Texten des Spiels.
- * Abhängigkeiten: i18n/sprache.ts, texte/texte.ts, daten/laden.ts.
+ * Abhängigkeiten: i18n/sprache.ts, texte/texte.ts, daten/laden.ts, inhalte/de/eroeffnungsfamilien.json.
  */
 import { istTextschluessel, t } from "../../i18n/sprache";
 import type { Gegnerdaten } from "../daten/laden";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
-import { tSpiel } from "../texte/texte";
+import familien from "../../../../inhalte/de/eroeffnungsfamilien.json";
+import { spielsprache, tSpiel } from "../texte/texte";
 
 /** So viele Zeilen verrät die Lupe. */
 export const LUPENZEILEN = 2;
 /** Präfix der Eröffnungen aus der Praxis („praxis:Italian Game“). */
 const PRAXIS = "praxis:";
+
+/** Lichess-Familien, längste zuerst (sonst träfe „Queen's Gambit“ vor „… Declined“). */
+const FAMILIEN: readonly (readonly [string, string])[] = Object.entries(
+  familien.familien as Record<string, string>,
+).sort((a, b) => b[0].length - a[0].length);
+
+/**
+ * Der Eröffnungsname im Steckbrief in der Spielsprache: im Deutschen die Familie übersetzt
+ * (inhalte/de/eroeffnungsfamilien.json), die Variante bleibt englisch (Entscheidung R12, wie
+ * schach/theorienamen.ts). Warum (Spieltest Akt 3 und 4): Die Lupe zeigte „Queen's Gambit Declined“.
+ * Beispiel: „praxis:Queen's Gambit Declined“ → „Abgelehntes Damengambit“; „Italian Game: Two
+ * Knights“ → „Italienische Partie: Two Knights“; Englisch bleibt, wie es ist.
+ */
+export function eroeffnungsname(wert: string): string {
+  const name = wert.replace(PRAXIS, "");
+  if (spielsprache() !== "de") return name;
+  const treffer = FAMILIEN.find(([englisch]) => name.startsWith(englisch));
+  return treffer ? treffer[1] + name.slice(treffer[0].length) : name;
+}
 
 /**
  * Name einer Eröffnung des Steckbriefs in der Sprache des Spiels (Schlussrunde 8.12.2026: die Lupe

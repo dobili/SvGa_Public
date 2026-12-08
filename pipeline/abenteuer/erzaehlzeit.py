@@ -40,6 +40,9 @@ ANKOMMEN = re.compile(
 
 # Angesehen und passend: „datei:knoten:Anfang der Zeile“ → Grund.
 GEPRUEFT: dict[str, str] = {
+    "desert-springs-antiquariat:okoro_kiste:Er verschwindet die Kellertreppe hinunter": (
+        "Mr. Okoro holt die Kiste im Gespräch herauf; der Held bleibt am Schalter (Spieltest Akt 3)."
+    ),
     # Anwesenheit (25.11.2026, pipeline/abenteuer/anwesenheit.py): Wege, die der Dialog selbst geht.
     "cedar-creek-archiv:ordnen:Mrs. Okafor kommt von der Treppe herüber": "Sie kommt im Gespräch (#gehe).",
     "cedar-creek-archiv:ordnen_fertig:Ihre Schritte auf der Wendeltreppe": "Sie geht im Gespräch (#gehe).",

@@ -293,7 +293,7 @@ I'm still learning. Imagine that. #sprecher:ambrose #stimmung:lacht
 
 === ward_alltag ===
 // Tee gibt es nur in der Hütte; auf der Parkbank (abends, Tagesablauf) eine Zeile zum Platz.
-{~An endgame is a truth. You can't talk it away.|{hierKarte == "summitCity.huette":Tea? The pot has a crack and has held for forty years anyway.|In the evenings I sit here and watch the cable car. It always goes all the way to the top.}|I once played seven hours for half a point. It was worth it.} #sprecher:ward #stimmung:laechelt
+{~An endgame is a truth. You can't talk it away.|{hierKarte == "summitCity.huette":The tea is still steeping. The pot has a crack and has held for forty years anyway.|In the evenings I sit here and watch the cable car. It always goes all the way to the top.}|I once played seven hours for half a point. It was worth it.} #sprecher:ward #stimmung:laechelt
 + {wardBleibGesehen and not erinnerungHastingsBestanden} [“The notebook in the brown paper.”]
     -> ward_heft
 + {nadelSummitCity > 0 and nadelSummitCity < 3} [“A rematch for a better pin?”]
@@ -645,9 +645,8 @@ Steinitz wouldn't have found every move either. Not the first time. #sprecher:wa
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === ward_unterwegs ===
-{drachenschuppeGefunden and not drachenfestVorbei:
-    ~ drachenfestVorbei = true
-}
+// Spieltest Akt 4 (097): drachenfestVorbei nur in der Hütte setzen; auf der Parkbank verschwand
+// solFest vor den Augen des Spielers, während Sol schon am Gipfelfelsen stand.
 {not wardLektionGesehen: -> ward_lektion}
 Eleanor Ward sits on the park bench, a pocket chess set on her knees, playing a position out to the end. #sprecher:erzaehler
 The hut is for learning. The bench is for thinking. Tomorrow again. #sprecher:ward #stimmung:nachdenklich

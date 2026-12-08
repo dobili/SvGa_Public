@@ -44,6 +44,7 @@ VAR solKarteGegeben = false
 VAR ausgangSummitCitySol = ""
 // Setzt die Hülle nach der Partie am Drachenfest (R42).
 VAR ausgangSummitCityDrachenfest = ""
+VAR partienSummitCityDrachenfest = 0
 VAR nadelSummitCity = 0
 VAR victorKriseGesehen = false
 VAR victorSeiteGegeben = false
@@ -135,7 +136,7 @@ Bevor die Wolken kommen? #sprecher:sol #stimmung:laechelt
 {not solKarteGegeben:
     ~ solKarteGegeben = true
     Gewonnen, und keine Sekunde Panik. So steigt man auf einen Berg. #sprecher:sol #stimmung:froh
-    Nimm die. Für die Partie, in der die Uhr dich jagt. #sprecher:sol #stimmung:laechelt
+    Nimm die Karte. Kühler Kopf – für die Partie, in der die Uhr dich jagt. #sprecher:sol #stimmung:laechelt
     ~ gibKarte("kuehlerKopf")
     // Spruchkarten (Wunsch des Autors, 3.12.2026): Sammelbilder derselben Serie, auf denen der Spruch
     // steht; {held} sagt ihn selbst, Ambrose braucht es dafür nicht. Einmal je Spielstand (spruchkarteErklaert).
@@ -269,7 +270,7 @@ Der Drache kommt aufs Brett, wenn eine Figur von der Grundreihe zum ersten Mal z
 - else:
     Mein Drache war schneller. Er ist immer schneller, wenn man ihn zu früh holt. #sprecher:sol #stimmung:laechelt
 }
-{not abschiedGesehen:
+{not abschiedGesehen and partienSummitCityDrachenfest <= 1:
     Du hast gegen einen Drachen gespielt. Das hätte mir im Kaffeehaus keiner geglaubt. #sprecher:ambrose #stimmung:lacht
 }
 + [„Noch eine Partie.“]

@@ -52,7 +52,8 @@ function gezaehlt(bisher: Variablen, name: string, zaehlt: boolean): Variablen {
  * Variablen zum Ausgang einer Begegnung: `ausgangMapleFallsClubkampf` = „sieg“, dazu bei einem Sieg
  * der Zähler `siegeRivertonHarlan` (wie oft gewonnen; Ink fragt etwa „drei Siege“ ab, Harlans
  * Lupe, docs/spiel/05, Szene 31a). `bisher` sind die Variablen vor der Partie.
- * Seit 8.12.2026 zählt `partienRivertonHarlan` jede zu Ende gespielte Partie (nicht abgebrochen):
+ * Seit 8.12.2026 zählt `partienRivertonHarlan` jede zu Ende gespielte Partie (nicht abgebrochen),
+ * `remisRivertonHarlan` jedes Remis:
  * Nach der ersten, zweiten und vielen Partien sagt ein Gegner etwas anderes (Spieltest Akt 2,
  * Bündel F: Holger und Yusuf sagten nach jeder Revanche denselben Satz).
  * Mit `halbzuege` kommt die Länge dazu: `zuegeMapleFallsErsteLektion` = Züge der Partie
@@ -77,7 +78,10 @@ export function variablenNachPartie(
     halbzuege === undefined ? {} : { [`zuege${name}`]: Math.ceil(halbzuege / HALBZUEGE_JE_ZUG) };
   const ende = endeart === undefined ? {} : { [`ende${name}`]: endeart ?? "" };
   const partien = gezaehlt(bisher, `partien${name}`, ausgang !== "abgebrochen");
-  if (ausgang !== "sieg") return { [`ausgang${name}`]: ausgang, ...partien, ...laenge, ...ende };
+  // Remis gezählt wie Siege: Nach dem zweiten Remis sagt der Gegner etwas anderes (Spieltest Akt 4).
+  const remis = gezaehlt(bisher, `remis${name}`, ausgang === "remis");
+  if (ausgang !== "sieg")
+    return { [`ausgang${name}`]: ausgang, ...partien, ...remis, ...laenge, ...ende };
   const siege = gezaehlt(bisher, `siege${name}`, true);
   return { [`ausgang${name}`]: ausgang, ...siege, ...partien, ...laenge, ...ende };
 }

@@ -29,6 +29,16 @@ describe("Dialogvariablen aus Ergebnissen", () => {
     );
   });
 
+  it("zählt Remis, damit der zweite Remis-Nachsatz anders klingt (Spieltest Akt 4)", () => {
+    expect(
+      variablenNachPartie("herausforderer.mats", "remis", { remisHerausfordererMats: 1 })
+        .remisHerausfordererMats,
+    ).toBe(2);
+    expect(variablenNachPartie("herausforderer.mats", "sieg")).not.toHaveProperty(
+      "remisHerausfordererMats",
+    );
+  });
+
   it("bildet die Langform mit Ort aus der Kennung der Begegnung", () => {
     expect(variablenNachPartie("mapleFalls.clubkampf", "sieg")).toEqual({
       ausgangMapleFallsClubkampf: "sieg",

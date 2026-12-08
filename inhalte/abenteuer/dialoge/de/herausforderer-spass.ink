@@ -34,21 +34,25 @@ VAR spieltBotKiki = false
 VAR ausgangHerausfordererKiki = ""
 VAR siegeHerausfordererKiki = 0
 VAR partienHerausfordererKiki = 0
+VAR remisHerausfordererKiki = 0
 VAR getroffenBotOnkelOtto = false
 VAR spieltBotOnkelOtto = false
 VAR ausgangHerausfordererOnkelOtto = ""
 VAR siegeHerausfordererOnkelOtto = 0
 VAR partienHerausfordererOnkelOtto = 0
+VAR remisHerausfordererOnkelOtto = 0
 VAR getroffenBotTanteHilde = false
 VAR spieltBotTanteHilde = false
 VAR ausgangHerausfordererTanteHilde = ""
 VAR siegeHerausfordererTanteHilde = 0
 VAR partienHerausfordererTanteHilde = 0
+VAR remisHerausfordererTanteHilde = 0
 VAR getroffenBotBodo = false
 VAR spieltBotBodo = false
 VAR ausgangHerausfordererBodo = ""
 VAR siegeHerausfordererBodo = 0
 VAR partienHerausfordererBodo = 0
+VAR remisHerausfordererBodo = 0
 VAR endeHerausfordererBodo = ""
 
 // ---------------------------------------------------------------- gemeinsam
@@ -145,7 +149,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Hauptgewinn! Ich hab gewonnen! #sprecher:botKiki #stimmung:lacht
     }
 - ausgangHerausfordererKiki == "remis":
-    Remis! Ist das ein Trostpreis? #sprecher:botKiki #stimmung:laechelt
+    {remisHerausfordererKiki >= 2:Noch mal unentschieden! Remis! Ist das ein Trostpreis?|Remis! Ist das ein Trostpreis?} #sprecher:botKiki #stimmung:laechelt
 - else:
     Dann zieh ich eben ein Los! #sprecher:botKiki #stimmung:neutral
     -> END
@@ -243,7 +247,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Alles eingesackt, was herumlag. Wie am Stand! #sprecher:botOnkelOtto #stimmung:lacht
     }
 - ausgangHerausfordererOnkelOtto == "remis":
-    Remis. Eine halbe Portion für jeden. #sprecher:botOnkelOtto #stimmung:laechelt
+    {remisHerausfordererOnkelOtto >= 2:Schon wieder remis. Eine halbe Portion für jeden.|Remis. Eine halbe Portion für jeden.} #sprecher:botOnkelOtto #stimmung:laechelt
 - else:
     Dann eben Zuckerwatte. #sprecher:botOnkelOtto #stimmung:neutral
     -> END
@@ -341,7 +345,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Gewonnen! Und ich weiß nicht mal, wie. #sprecher:botTanteHilde #stimmung:lacht
     }
 - ausgangHerausfordererTanteHilde == "remis":
-    Remis. Wie schön, keiner muss traurig sein. #sprecher:botTanteHilde #stimmung:laechelt
+    {remisHerausfordererTanteHilde >= 2:Schon wieder remis. Wie schön, keiner muss traurig sein.|Remis. Wie schön, keiner muss traurig sein.} #sprecher:botTanteHilde #stimmung:laechelt
 - else:
     Dann pass ich weiter auf die Dosen auf. #sprecher:botTanteHilde #stimmung:neutral
     -> END
@@ -439,7 +443,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         {endeHerausfordererBodo == "matt":Vollgas und Matt! So geht das!|Vollgas und gewonnen! So geht das!} #sprecher:botBodo #stimmung:lacht
     }
 - ausgangHerausfordererBodo == "remis":
-    Remis? Langweilig. Wie das Karussell. #sprecher:botBodo #stimmung:laechelt
+    {remisHerausfordererBodo >= 2:Noch mal unentschieden! Remis? Langweilig. Wie das Karussell.|Remis? Langweilig. Wie das Karussell.} #sprecher:botBodo #stimmung:laechelt
 - else:
     Dann eben nicht. Brumm, brumm. #sprecher:botBodo #stimmung:neutral
     -> END

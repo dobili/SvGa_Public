@@ -34,21 +34,25 @@ VAR spieltBotKiki = false
 VAR ausgangHerausfordererKiki = ""
 VAR siegeHerausfordererKiki = 0
 VAR partienHerausfordererKiki = 0
+VAR remisHerausfordererKiki = 0
 VAR getroffenBotOnkelOtto = false
 VAR spieltBotOnkelOtto = false
 VAR ausgangHerausfordererOnkelOtto = ""
 VAR siegeHerausfordererOnkelOtto = 0
 VAR partienHerausfordererOnkelOtto = 0
+VAR remisHerausfordererOnkelOtto = 0
 VAR getroffenBotTanteHilde = false
 VAR spieltBotTanteHilde = false
 VAR ausgangHerausfordererTanteHilde = ""
 VAR siegeHerausfordererTanteHilde = 0
 VAR partienHerausfordererTanteHilde = 0
+VAR remisHerausfordererTanteHilde = 0
 VAR getroffenBotBodo = false
 VAR spieltBotBodo = false
 VAR ausgangHerausfordererBodo = ""
 VAR siegeHerausfordererBodo = 0
 VAR partienHerausfordererBodo = 0
+VAR remisHerausfordererBodo = 0
 VAR endeHerausfordererBodo = ""
 
 // ---------------------------------------------------------------- gemeinsam
@@ -145,7 +149,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Grand prize! I won! #sprecher:botKiki #stimmung:lacht
     }
 - ausgangHerausfordererKiki == "remis":
-    A draw! Is that a consolation prize? #sprecher:botKiki #stimmung:laechelt
+    {remisHerausfordererKiki >= 2:A draw again! A draw! Is that a consolation prize?|A draw! Is that a consolation prize?} #sprecher:botKiki #stimmung:laechelt
 - else:
     Then I'll just draw a ticket! #sprecher:botKiki #stimmung:neutral
     -> END
@@ -243,7 +247,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Bagged everything that was lying around. Just like at the stand! #sprecher:botOnkelOtto #stimmung:lacht
     }
 - ausgangHerausfordererOnkelOtto == "remis":
-    A draw. Half a portion each. #sprecher:botOnkelOtto #stimmung:laechelt
+    {remisHerausfordererOnkelOtto >= 2:Another draw. Half a portion each.|A draw. Half a portion each.} #sprecher:botOnkelOtto #stimmung:laechelt
 - else:
     Cotton candy, then. #sprecher:botOnkelOtto #stimmung:neutral
     -> END
@@ -341,7 +345,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         I won! And I don't even know how. #sprecher:botTanteHilde #stimmung:lacht
     }
 - ausgangHerausfordererTanteHilde == "remis":
-    A draw. How nice, nobody has to be sad. #sprecher:botTanteHilde #stimmung:laechelt
+    {remisHerausfordererTanteHilde >= 2:Another draw. How nice, nobody has to be sad.|A draw. How nice, nobody has to be sad.} #sprecher:botTanteHilde #stimmung:laechelt
 - else:
     Then I'll keep watching the cans. #sprecher:botTanteHilde #stimmung:neutral
     -> END
@@ -439,7 +443,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         {endeHerausfordererBodo == "matt":Full throttle and mate! That's how it's done!|Full throttle and a win! That's how it's done!} #sprecher:botBodo #stimmung:lacht
     }
 - ausgangHerausfordererBodo == "remis":
-    A draw? Boring. Like the carousel. #sprecher:botBodo #stimmung:laechelt
+    {remisHerausfordererBodo >= 2:A draw again! A draw? Boring. Like the carousel.|A draw? Boring. Like the carousel.} #sprecher:botBodo #stimmung:laechelt
 - else:
     Fine, then not. Vroom, vroom. #sprecher:botBodo #stimmung:neutral
     -> END

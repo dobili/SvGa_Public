@@ -39,6 +39,13 @@ Muster: Fehlgeschlagene Bauten haben in GitHub einen Link ohne Vorschau
 Bau scheitert also vor oder beim Anlegen der Vorschau, vermutlich im Schritt `wrangler preview`
 (Hochladen von rund 500 MB, Grenze für Vorschauen, Zeit). Klären kann das nur das Protokoll.
 
+**Nachtrag 10:40 Uhr:** Die beiden folgenden Bauten dieses Zweigs mit Teilklon liefen grün
+(10:33 und 10:36, Vorschau `schluss-release`, etwa 4 Minuten nach dem Push). Der eine
+gescheiterte Bau (10:29) lief zeitgleich mit einem Bau von beta (52d6b44, noch voller Klon,
+ebenfalls gescheitert um 10:26). Das spricht für Platte, Zeit oder Netz beim Holen des großen
+Repositorys, verstärkt durch parallele Bauten. Sobald der Teilklon auf beta ist, sollte beta
+wieder grün bauen; bleibt es rot, hilft nur das Protokoll.
+
 **Beim Autor (Rückfrage in AUFGABEN_AUTOR Teil 2, Q-CF1):** im Dashboard das Protokoll eines
 fehlgeschlagenen Baus öffnen und die letzten Zeilen schicken; Empfehlung mit Möglichkeiten dort.
 
@@ -78,3 +85,28 @@ fehlgeschlagenen Baus öffnen und die letzten Zeilen schicken; Empfehlung mit M�
     Kellerclub 30→15.
   Ergebnis: Rest 455 (beim Abspann 155), mindestens Silber in jedem Clubkampf, leichte Karte vor
   jedem Clubkampf kaufbar, alle Dauerkarten erreichbar, normaler Spieler 150 beim Abspann.
+
+## A Freigabestand vorbereiten
+
+- **`npm run build` (Fassung des Autors, erledigt):** grün, Größenbudget 31,4 von 35 MB (vorab
+  höchstens 22,9 MB, Sprachpakete 8,1 MB), Maia 91,7 MB, Spielpaket 362,4 MB.
+- **`npm run build:veroeffentlichung` (erledigt):** grün, 31,3 MB, „ohne Aufgabenseite und ohne
+  Testhilfen des Spiels“; `pipeline.pruefen.daten --veroeffentlichung`: Daten passen.
+- **Leserfassungstest (erledigt):** `LESERFASSUNG=1 … abenteuer-leserfassung` 2 von 2 grün.
+- **Speicherformat main → beta (erledigt, verstärkt):** main schreibt Format 10, beta Format 12.
+  Der alte Test baute „Format 10“ aus den leeren Daten von beta nach und hätte einen Verlust in
+  Feldern, die es auf main gibt, nicht bemerkt. Neu: `speicher/testdaten/format10-main.json`, mit
+  dem Code von main (7bae5b35) erzeugt und von main gelesen (Einstellungen, Lernstand,
+  Fortschritt, Partie mit Fehlerzug, Wiederholungskarte, Fehler, Lernsammlung, Profil, Variante);
+  `format10.test.ts` prüft jeden Wert darin nach dem Umwandeln: nichts verloren.
+- **Lizenzen gegen Neuzugänge seit 3.12. (erledigt, ohne Befund):** Gemini-Schnittstelle steht auf
+  der Lizenzseite der App (Porträts, Profilschmuck, Bot-Porträts: „aistudio.google.com
+  (Gemini-Schnittstelle)“) und in `docs/spiel/LIZENZEN.md` (Gemini API Additional Terms). Alle 442
+  Tondateien in `spiel/klang` haben eine Zeile in `HERKUNFT.md` (Abgleich per Skript). Neue
+  Gemini-Bilder fallen unter dieselbe Zeile. Fairy-Stockfish: Lizenz und Autoren liegen im Bau
+  unter `engine-varianten/`, Nennung auf der Lizenzseite und in `docs/LIZENZEN.md`. Neu im
+  privaten Paket seit 3.12. sind die Lizenzdateien von Small Town, Modern Exteriors und Interiors
+  (schon genannt); Modern Farm und Office (Möbel) stehen in der LimeZu-Zeile. Offen wie bisher:
+  Winterwald (Maru) ohne Lizenzangabe.
+- **Versionsnotizen (erledigt):** `versionsnotizen_entwurf.md` bis 0.3.159 nachgeführt, dazu ein
+  Abschnitt „Schach-App: neu seit 0.3.55“, weil Leser beim Schritt beides bekommen.

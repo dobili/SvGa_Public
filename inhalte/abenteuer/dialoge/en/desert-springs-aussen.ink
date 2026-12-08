@@ -198,7 +198,7 @@ After she hangs up, there's one more message. No greeting, from {rivale}. #sprec
 A minute later: “State championship in the summer. Nova's playing too.” #sprecher:erzaehler
 “My father got me a trainer. It's not a person.” #sprecher:erzaehler
 You don't like that last sentence. #sprecher:erzaehler #pause
-The glass box from the boy with the numbers. It's in your backpack. #sprecher:ambrose #stimmung:nachdenklich #musik:motel.nacht
+Theo's tablet, the boy with the numbers. It's in your backpack. #sprecher:ambrose #stimmung:nachdenklich #musik:motel.nacht
 Give it back to him when you see him. #sprecher:ambrose #stimmung:nachdenklich
 I don't need it anymore. #sprecher:ambrose #stimmung:still
 * [“Are you sure?”]
@@ -221,7 +221,7 @@ And I've tested it as well as I can. #sprecher:ambrose #stimmung:lachtOhneSpott
 // Kapitel 46, Schluss: Mama holt {held} ab; Mamas Thema, Schluss auf dem Endspielmotiv.
 ~ endeAkt3Gesehen = true
 // Spieltest Akt 3 (Bündel A): Mama kommt nach der Nacht am Becken mit dem Morgenzug.
-The next morning Mom steps off the train from Port Delacroix. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #gehe:mamaZug>held
+Two days later, in the morning, Mom steps off the train from Port Delacroix. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen+2 #gehe:mamaZug>held
 It's gotten thicker. #sprecher:erzaehler
 Port Delacroix says hello. They're roofing the music house, and Miss Odile says you're hanging the sign. #sprecher:mutter #stimmung:froh
 And after that: Summit City. Grandmaster Ward. #sprecher:mutter #stimmung:laechelt

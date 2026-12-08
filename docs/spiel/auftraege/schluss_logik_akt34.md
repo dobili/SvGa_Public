@@ -93,6 +93,16 @@ lageangabe, ortstreue, auftritt, ansage) meldeten am Stand 0.3.159 je 0 offen.
 - Abzeichen im Saloon: Möbel mit `wenn` lösen nach einem Gespräch den Neuaufbau aus (regeln/figurbedingung.ts `moebelbedingungen`).
 - Nicht hier: „König um“ bei Matt (S4, 00da9c58d), Victors Einsteller (S4), Ligaergebnis bei der Siegerehrung, Busse und Dots Auto (Bild).
 
+## Akt-3-Bündel K und L (S5, 8.12.2026 abends)
+
+- Mama bleibt „noch ein paar Tage“ im Notzelt und steigt „zwei Tage später“ in Desert Springs aus dem Zug (`#uhr:morgen+2`).
+- Wüstenzug bei späteren Fahrten: Fahrzeile mit `#uhr:tag` (die erste Fahrt hatte schon „Gegen Mittag“).
+- Antiquariat ohne Keller: Mr. Okoro holt Kiste sieben herauf und stellt sie auf den Tresen (mit Schwenk); kein Bildauftrag nötig.
+- Remy fragt erst nach der Glasnadel, dann „Aus Silicon Bay, oder?“.
+- Herr Lorenz: „dir fehlt noch das Werkzeug, um ihn aufzubrechen“ statt „Hacke“.
+- „Die Glasschachtel von dem Jungen mit den Zahlen“ ist jetzt „Das Tablet von Theo“.
+- Nicht gemacht: Ambrose „noch blass“, Odiles Botschaft und sofortige Abfahrt, Bildfunde (Boot, Handkarren, Zug, Geier, Enten, Statistenbild), Mrs. Arceneaux’ Wiederholung, Lorenz’ Spielstärke (Gegner-Helfer).
+
 ## Offen (mit Grund)
 
 - Beleuchtete Fenster nachts: bräuchte je Gebäudebild die Lage der Fenster (Bildarbeit), nicht in diesem Auftrag.

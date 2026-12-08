@@ -810,7 +810,7 @@ Everything's holding. Want to test it? #sprecher:botHerrLorenz #stimmung:laechel
 - einschaetzungGrob == "gleich":
     A dike reeve, like the ones who kept watch on the North Sea. He won't break on his own; stir things up and make two threats at once. #sprecher:ambrose #stimmung:nachdenklich
 - else:
-    His position holds like granite, and you don't have a pick for it yet. Play safe and watch how he plugs holes. #sprecher:ambrose #stimmung:nachdenklich
+    His position holds like granite, and you don't have the tools to break it open yet. Play safe and watch how he plugs holes. #sprecher:ambrose #stimmung:nachdenklich
 }
 {
 - einschaetzung == "leicht":

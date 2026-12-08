@@ -205,15 +205,15 @@ A rematch. I've owed you one since the final. #sprecher:victor #stimmung:laechel
 }
 Mr. Okoro has been watching from behind his counter the whole time. Now he takes off his glasses. #sprecher:erzaehler
 You play like people, not like companies. #sprecher:okoro #stimmung:laechelt
-Come. Down the stairs and then to the left. Crate seven. #sprecher:okoro #stimmung:laechelt
+Wait here. I'll bring crate seven up. #sprecher:okoro #stimmung:laechelt
 -> kiste_keller
 
 === kiste_keller_angebot ===
-Crate seven. Are you coming down with me? #sprecher:victor #stimmung:ernst
+Crate seven. Mr. Okoro is bringing it up. #sprecher:victor #stimmung:ernst
 -> kiste_keller
 
 === kiste_keller ===
-In the cellar the seven crates stand just as you remember them. The seventh is the heaviest. #sprecher:erzaehler
+Mr. Okoro sets the seventh crate on the counter. It is the heaviest of them all. #sprecher:erzaehler #schwenk:okoro
 On top lies a cloth-bound notebook: bridge calculations, load cases, rivets. In between, endgame studies, neat as if drawn with a ruler. #sprecher:erzaehler
 On one page there is a study with no solution. Just one sentence beneath it: “Whoever is to move, wins. For whoever comes after me.” #sprecher:erzaehler
 {rivale} slides the notebook over to you. Together? #sprecher:erzaehler

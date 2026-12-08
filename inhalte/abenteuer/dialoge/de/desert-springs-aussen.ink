@@ -198,9 +198,9 @@ Als sie aufgelegt hat, ist da noch eine Nachricht. Ohne Gruß, von {rivale}. #sp
 Eine Minute später: „Landesmeisterschaft im Sommer. Nova spielt auch.“ #sprecher:erzaehler
 „Mein Vater hat mir einen Trainer besorgt. Er ist kein Mensch.“ #sprecher:erzaehler
 Der letzte Satz gefällt dir nicht. #sprecher:erzaehler #pause
-Die Glasschachtel von dem Jungen mit den Zahlen. Sie liegt in deinem Rucksack. #sprecher:ambrose #stimmung:nachdenklich #musik:motel.nacht
-Gib sie ihm zurück, wenn du ihn siehst. #sprecher:ambrose #stimmung:nachdenklich
-Ich brauche sie nicht mehr. #sprecher:ambrose #stimmung:still
+Das Tablet von Theo, dem Jungen mit den Zahlen. Es liegt in deinem Rucksack. #sprecher:ambrose #stimmung:nachdenklich #musik:motel.nacht
+Gib es ihm zurück, wenn du ihn siehst. #sprecher:ambrose #stimmung:nachdenklich
+Ich brauche es nicht mehr. #sprecher:ambrose #stimmung:still
 * [„Sicher?“]
 - Nein. Aber ich hoffe es. #sprecher:ambrose #stimmung:lachtOhneSpott
 Und ich habe es geprüft, so gut ich kann. #sprecher:ambrose #stimmung:lachtOhneSpott
@@ -221,7 +221,7 @@ Und ich habe es geprüft, so gut ich kann. #sprecher:ambrose #stimmung:lachtOhne
 // Kapitel 46, Schluss: Mama holt {held} ab; Mamas Thema, Schluss auf dem Endspielmotiv.
 ~ endeAkt3Gesehen = true
 // Spieltest Akt 3 (Bündel A): Mama kommt nach der Nacht am Becken mit dem Morgenzug.
-Am nächsten Morgen steigt Mama aus dem Zug aus Port Delacroix. Sonnenbrand auf der Nase, das blaue Heft unter dem Arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #gehe:mamaZug>held
+Zwei Tage später steigt Mama morgens aus dem Zug aus Port Delacroix. Sonnenbrand auf der Nase, das blaue Heft unter dem Arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen+2 #gehe:mamaZug>held
 Es ist dicker geworden. #sprecher:erzaehler
 Port Delacroix lässt grüßen. Am Musikhaus decken sie das Dach, und Miss Odile sagt, das Schild hängst du auf. #sprecher:mutter #stimmung:froh
 Und danach: Summit City. Großmeisterin Ward. #sprecher:mutter #stimmung:laechelt

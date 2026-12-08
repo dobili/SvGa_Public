@@ -810,7 +810,7 @@ Hält alles. Willst du es prüfen? #sprecher:botHerrLorenz #stimmung:laechelt
 - einschaetzungGrob == "gleich":
     Ein Deichgraf, wie sie an der Nordsee wachten. Er bricht nicht von selbst; bring Unruhe ins Spiel und stelle zwei Drohungen zugleich. #sprecher:ambrose #stimmung:nachdenklich
 - else:
-    Seine Stellung hält wie Granit, und du hast noch keine Hacke dafür. Spiele sicher und schau dir an, wie er Löcher stopft. #sprecher:ambrose #stimmung:nachdenklich
+    Seine Stellung hält wie Granit, und dir fehlt noch das Werkzeug, um ihn aufzubrechen. Spiele sicher und schau dir an, wie er Löcher stopft. #sprecher:ambrose #stimmung:nachdenklich
 }
 {
 - einschaetzung == "leicht":

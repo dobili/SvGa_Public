@@ -88,7 +88,8 @@ VAR amplatz = true
 ~ tiefpunktGesehen = true
 Das Turnier ist in der Turnhalle der Schule. Unter dem Basketballkorb stehen Klapptische, die Bretter passen nicht zusammen. #sprecher:erzaehler
 Wenn jemand Fremdes hereinkommt, wird es einen Moment leiser. Du bist fremd hier, mit fünf Nadeln, eine aus Glas. #sprecher:erzaehler
-Aus Silicon Bay. Die waren hier, nach dem Sturm. #sprecher:remy #stimmung:bitter #gehe:remy>held
+Die aus Glas, woher hast du die? #sprecher:remy #stimmung:bitter #gehe:remy>held
+Aus Silicon Bay, oder? Die waren hier, nach dem Sturm. #sprecher:remy #stimmung:bitter
 Mit einem Lastwagen. Wir dachten, die bringen Decken. #sprecher:remy #stimmung:bitter
 Bildschirme haben sie gebracht, vierzig Stück. Damit die Kinder etwas zu tun haben. #sprecher:remy #stimmung:bitter
 Er stößt seinen Trompetenkasten mit dem Fuß an. #sprecher:erzaehler

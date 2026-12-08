@@ -205,15 +205,15 @@ Revanche. Seit dem Finale schulde ich dir eine. #sprecher:victor #stimmung:laech
 }
 Mr. Okoro hat die ganze Zeit hinter seinem Tresen zugesehen. Jetzt nimmt er die Brille ab. #sprecher:erzaehler
 Ihr spielt wie Leute, nicht wie Firmen. #sprecher:okoro #stimmung:laechelt
-Kommt. Die Treppe hinunter und dann links. Kiste sieben. #sprecher:okoro #stimmung:laechelt
+Wartet. Ich hole Kiste sieben herauf. #sprecher:okoro #stimmung:laechelt
 -> kiste_keller
 
 === kiste_keller_angebot ===
-Kiste sieben. Kommst du mit runter? #sprecher:victor #stimmung:ernst
+Kiste sieben. Mr. Okoro holt sie herauf. #sprecher:victor #stimmung:ernst
 -> kiste_keller
 
 === kiste_keller ===
-Im Keller stehen die sieben Kisten noch so, wie du sie kennst. Die siebte ist die schwerste. #sprecher:erzaehler
+Mr. Okoro stellt die siebte Kiste auf den Tresen. Sie ist die schwerste von allen. #sprecher:erzaehler #schwenk:okoro
 Obenauf liegt ein Heft mit Leineneinband: Brückenrechnungen, Lastfälle, Nieten. Dazwischen Endspielstudien, sauber wie mit dem Lineal gezogen. #sprecher:erzaehler
 Auf einer Seite steht eine Studie ohne Lösung. Nur ein Satz darunter: „Wer am Zug ist, gewinnt. Für den, der nach mir kommt.“ #sprecher:erzaehler
 {rivale} schiebt dir das Heft hin. Zusammen? #sprecher:erzaehler

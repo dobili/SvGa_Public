@@ -303,7 +303,7 @@ Von weit vorn, hinter den Bäumen, schlägt eine Uhr, langsam, Schlag um Schlag.
 {wegMapleCedarFinchFallenBestanden: -> flohmarkt_karte}
 {odetteGetroffen: -> flohmarkt_angebot}
 ~ odetteGetroffen = true
-Auf den Tischen liegen Kisten und ein Fahrrad ohne Kette. Vor dem Wohnmobil steht eine alte Dame und lacht. #sprecher:erzaehler
+Auf den Tischen liegen Lampen, Kisten und ein Fahrrad ohne Kette. Vor dem Wohnmobil sitzt eine alte Dame auf einem Campingstuhl und lacht. #sprecher:erzaehler
 Odette Finch. Problemhefte, fünfzig Cent das Stück. #sprecher:odette #stimmung:laechelt
 Aber erst stelle ich dir eine Falle. #sprecher:odette #stimmung:laechelt
 -> flohmarkt_angebot

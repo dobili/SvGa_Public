@@ -325,7 +325,7 @@ Er glaubt es. Das ist das Schlimme. #sprecher:erzaehler
 Er hält es wirklich für ein Geschenk. #sprecher:erzaehler
 Big Joe kommt heraus. Er trägt einen Karton vor dem Bauch, oben schauen die Pokale heraus und klirren bei jedem Schritt. #sprecher:erzaehler #geraeusch:pokale #gehe:bigJoeKauf>65,21
 Er sieht Graham Hale nicht an. Hinter ihm tragen Hank und Priya das Stahlbrett, zu zweit. #sprecher:erzaehler #gehe:hankKauf>64,20;priyaKauf>66,20
-Neben {rv_sein}em Vater steht {rivale}, in Weiß, das Tablet unter dem Arm. {rv_Er} sieht Big Joe nach, den großen Händen, die den Karton halten, als wäre er aus Glas. #sprecher:erzaehler
+Neben {rv_sein}em Vater steht {rivale}, in Weiß, die Hände in den Jackentaschen. {rv_Er} sieht Big Joe nach, den großen Händen, die den Karton halten, als wäre er aus Glas. #sprecher:erzaehler
 Vater. Vielleicht … #sprecher:victor #stimmung:nachdenklich #pause
 Graham Hale dreht sich zu {rv_ihm} um. Freundlich – fragend. #sprecher:erzaehler
 Nichts. #sprecher:victor #stimmung:bitter

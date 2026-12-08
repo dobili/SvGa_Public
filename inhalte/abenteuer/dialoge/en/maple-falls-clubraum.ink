@@ -497,7 +497,7 @@ A program that never gets sick and never loses patience. Perfect Move. #sprecher
 Chess for the future. #sprecher:grahamHale #stimmung:laechelt
 What does it cost? #sprecher:coachDelgado #stimmung:nachdenklich
 For pilot schools, nothing at first. #sprecher:grahamHale #stimmung:laechelt
-By the window stands {rivalin:a girl|a boy} with a tablet under one arm, not sitting down. #sprecher:erzaehler #schwenk:9,3
+By the window stands {rivalin:a girl|a boy} with arms folded, not sitting down. #sprecher:erzaehler #schwenk:9,3
 The kid comes over and looks at your pin. #sprecher:erzaehler #gehe:victorClub>13,6 #schwenk:held
 {rivale} Hale. Show me what a pin is worth around here. #sprecher:victor #stimmung:kalt #musik:victor
 In your bag, Ambrose breaks off in the middle of a sentence. #sprecher:erzaehler #klang:hale #pause:3 #schwenk:held

@@ -1166,6 +1166,13 @@
           }
         },
         {
+          "kennung": "wegMapleCedar.odette",
+          "name": "figur.odette.name",
+          "sprite": "figuren/odette.png",
+          "dialog": "weg-maple-cedar.ereignis_flohmarkt",
+          "wenn": "nadelMapleFalls >= 1 und nicht endeAkt1Gesehen"
+        },
+        {
           "kennung": "wegMapleCedar.tessaFluss",
           "name": "figur.tessa.name",
           "sprite": "figuren/joggerin.png",

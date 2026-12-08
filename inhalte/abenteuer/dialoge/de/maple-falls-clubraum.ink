@@ -498,7 +498,7 @@ Ein Programm, das nie krank wird und nie die Geduld verliert. Perfect Move. #spr
 Schach für die Zukunft. #sprecher:grahamHale #stimmung:laechelt
 Was kostet das? #sprecher:coachDelgado #stimmung:nachdenklich
 Für Pilotschulen zunächst nichts. #sprecher:grahamHale #stimmung:laechelt
-Am Fenster steht {rivalin:ein Mädchen|ein Junge}, ein Tablet unter dem Arm. {rv_Er} hat sich nicht gesetzt. #sprecher:erzaehler #schwenk:9,3
+Am Fenster steht {rivalin:ein Mädchen|ein Junge}, die Arme verschränkt. {rv_Er} hat sich nicht gesetzt. #sprecher:erzaehler #schwenk:9,3
 {rv_Er} kommt herüber und sieht auf deine Nadel. #sprecher:erzaehler #gehe:victorClub>13,6 #schwenk:held
 {rivale} Hale. Zeig mal, was eine Nadel hier wert ist. #sprecher:victor #stimmung:kalt #musik:victor
 In deiner Tasche bricht Ambrose mitten im Satz ab. #sprecher:erzaehler #klang:hale #pause:3 #schwenk:held

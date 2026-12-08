@@ -301,7 +301,7 @@ From far ahead, beyond the trees, a clock strikes, slowly, stroke after stroke. 
 {wegMapleCedarFinchFallenBestanden: -> flohmarkt_karte}
 {odetteGetroffen: -> flohmarkt_angebot}
 ~ odetteGetroffen = true
-Crates and a bicycle without a chain lie on the tables. In front of the RV an old lady stands and laughs. #sprecher:erzaehler
+Lamps, crates and a bicycle without a chain lie on the tables. In front of the RV an old lady sits on a camping chair and laughs. #sprecher:erzaehler
 Odette Finch. Problem booklets, fifty cents apiece. #sprecher:odette #stimmung:laechelt
 But first I'll set you a trap. #sprecher:odette #stimmung:laechelt
 -> flohmarkt_angebot

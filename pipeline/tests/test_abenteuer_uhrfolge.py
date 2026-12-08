@@ -38,7 +38,7 @@ def _uhr(minute: int, angabe: str) -> int:
 
 @ohne_node
 def test_uhrregel_wie_die_app():
-    """Vorwärts, gleiche Phase bleibt, Nachlauf bis 3 Stunden nach dem Ziel und Dunkelheit bleiben (spieluhr.ts)."""
+    """Vorwärts, gleiche Phase bleibt, Nachlauf bis 3 Stunden, Dunkelheit bleibt (spieluhr.ts)."""
     assert _uhr(14 * STUNDE, "abend") == 19 * STUNDE
     assert _uhr(22 * STUNDE, "abend") == 22 * STUNDE
     # Schon dunkel (bis 5 Uhr, DUNKEL_BIS, 8.12.2026 abends): „abend“ um 23 Uhr bleibt stehen.

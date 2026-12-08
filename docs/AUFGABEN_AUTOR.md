@@ -1093,6 +1093,11 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Figur hängen und übersieht seltener eine Drohung (ihre Stärke gegenüber den anderen
       Clubchefs bleibt die höchste). Nach einem Sieg in weniger als 20 Zügen sagt Ambrose: „Kurz
       war sie. Sie hat sich einmal verrechnet, und du hast es gesehen.“
+- [ ] N3410. **Victor im Finale (Schach-Abenteuer):** Schon umgesetzt, Widerspruch genügt. Im
+      Spieltest stellte Victor im Finale nach 4…a6 eine Figur ein; er lässt jetzt wie Ward seltener
+      eine Figur hängen und übersieht seltener eine Drohung (seine Stärke im Verhältnis zu dir bleibt
+      die höchste im Spiel). Endet das Finale mit Matt, erzählt der Text jetzt das Matt statt „legt
+      seinen König mit einem Finger um“.
 - [ ] N3306. **Akt 4 und Nachspiel:** Die Capital Arena ist jetzt rund und weiß mit einem Dach wie
       eine Muschel (wie das Bild aus dem Hotelfenster), über dem Eingang hängt ein Band mit acht
       Gesichtern, eines mit Ketchup am Kinn; die zwei Fahnen vor der Treppe sind weiß mit einem

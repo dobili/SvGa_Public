@@ -514,7 +514,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 ~ getroffenBotLeyla = true
 Hinter dem Spieltisch des Ladens stellt eine Frau Figuren auf, als würde sie einem Kind eine Gabel zeigen. #sprecher:erzaehler
 Willkommen im „Bim Bum“. Ich bin Leyla. Kostüme, Spiele und Schach, alles, was Spaß macht. #sprecher:botLeyla #stimmung:lacht
-Taktik sehe ich sofort, so wie andere Farben sehen. Gabel, Spieß, Fesselung, zack. #sprecher:botLeyla #stimmung:laechelt
+Taktik sehe ich schnell, so wie andere Farben sehen. Gabel, Spieß, Fesselung, zack, wenn eine da ist. #sprecher:botLeyla #stimmung:laechelt
 Nur wenn es ruhig wird, verliere ich den Faden. Mein Mann Simon spielt abends im Pavillon, der sucht die schönen Züge. Ich finde die schnellen. #sprecher:botLeyla #stimmung:laechelt
 -> bot_leyla_rat ->
 -> bot_leyla_angebot
@@ -808,7 +808,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 ~ getroffenBotHolger = true
 Ein kräftiger Mann wischt sich in der Scheune die Hände an der Hose ab und nickt dir zu. #sprecher:erzaehler
 Holger. Bauer hier am Kanal, seit ich denken kann. #sprecher:botHolger #stimmung:laechelt
-Ich spiele ohne Vorlieben, so wie man es im Dorf lernt. Ich mache die üblichen Fehler, und ab und zu einen großen. #sprecher:botHolger #stimmung:laechelt
+Ich spiele ohne Vorlieben, so wie man es im Dorf lernt. Ich mache die üblichen Fehler, mal kleine, mal größere. #sprecher:botHolger #stimmung:laechelt
 Mein Zwillingsbruder Lars ist Vorarbeiter im Steinbruch hinter Ironwood. Wir spielen gleich stark. Er ist nur eine Minute älter und erzählt das jedem. #sprecher:botHolger #stimmung:lacht
 -> bot_holger_rat ->
 -> bot_holger_angebot

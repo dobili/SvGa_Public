@@ -50,6 +50,7 @@ VAR ausgangCapitalArenaRunde3 = ""
 VAR ausgangCapitalArenaRunde4 = ""
 VAR ausgangCapitalArenaHalbfinale = ""
 VAR ausgangCapitalArenaFinale = ""
+VAR endeCapitalArenaFinale = ""
 VAR mentorzugFreiGespielt = false
 VAR novaBitteGehoert = false
 VAR novaHilfeZugesagt = false
@@ -573,7 +574,7 @@ No cards. No aids. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiter
 ~ finaleBesprochen = true
 {
 - ausgangCapitalArenaFinale == "sieg":
-    {rivale} tips over the king with one finger. The hall is silent. #sprecher:erzaehler
+    {endeCapitalArenaFinale == "matt":Checkmate. {rivale} looks for a long time at the king that has no square left. The hall is silent.|{rivale} tips over the king with one finger. The hall is silent.} #sprecher:erzaehler
     It doesn't know yet what it has seen. #sprecher:erzaehler
     Then {rivale} starts to laugh, the bright laugh from the mountain station, and takes your hand in both hands. #sprecher:erzaehler
     Did you see it? All the way to the end? #sprecher:victor #stimmung:lacht
@@ -582,7 +583,7 @@ No cards. No aids. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiter
     {rivale} takes your hand in both hands. #sprecher:erzaehler
     Did you see how we played? #sprecher:victor #stimmung:lacht
 - else:
-    You tip over your king. {rivale} looks at the board and starts to laugh. #sprecher:erzaehler
+    {endeCapitalArenaFinale == "matt":Checkmate. Your king has no square left.|You tip over your king.} {rivale} looks at the board and starts to laugh. #sprecher:erzaehler
     {rivale} takes your hand in both hands. #sprecher:erzaehler
     You made me play well, {held}. Thank you. #sprecher:victor #stimmung:lacht
 }

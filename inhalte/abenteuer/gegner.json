@@ -1614,7 +1614,9 @@
       },
       "menschlich": true,
       "gewichte": {
-        "ungenau": 0.6
+        "ungenau": 0.6,
+        "figurHaengen": 0.5,
+        "drohungIgnoriert": 0.5
       },
       "stil": "positionsspieler",
       "eroeffnung": {
@@ -3913,7 +3915,14 @@
       },
       "stil": "vereinfacher",
       "eroeffnung": {
-        "art": "praxis"
+        "art": "fest",
+        "eroeffnungen": [
+          "praxis:Queen's Gambit Declined: Exchange Variation",
+          "praxis:French Defense: Exchange Variation"
+        ],
+        "alsSchwarz": ["praxis:Philidor Defense: Exchange Variation"],
+        "abweichung": 0,
+        "system": true
       },
       "steckbrief": [
         {

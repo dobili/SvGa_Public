@@ -514,7 +514,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 ~ getroffenBotLeyla = true
 Behind the shop's game table a woman is setting up pieces as if showing a child a fork. #sprecher:erzaehler
 Welcome to “Bim Bum”. I'm Leyla. Costumes, games and chess, everything that's fun. #sprecher:botLeyla #stimmung:lacht
-I see tactics instantly, the way other people see colors. Fork, skewer, pin, bam. #sprecher:botLeyla #stimmung:laechelt
+I see tactics quickly, the way other people see colors. Fork, skewer, pin, bam, when there is one. #sprecher:botLeyla #stimmung:laechelt
 Only when things get quiet do I lose the thread. My husband Simon plays in the pavilion in the evenings, he looks for the beautiful moves. I find the fast ones. #sprecher:botLeyla #stimmung:laechelt
 -> bot_leyla_rat ->
 -> bot_leyla_angebot
@@ -808,7 +808,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 ~ getroffenBotHolger = true
 A sturdy man in the barn wipes his hands on his trousers and nods to you. #sprecher:erzaehler
 Holger. Farmer here by the canal, for as long as I can remember. #sprecher:botHolger #stimmung:laechelt
-I play without preferences, the way you learn it in the village. I make the usual mistakes, and now and then a big one. #sprecher:botHolger #stimmung:laechelt
+I play without preferences, the way you learn it in the village. I make the usual mistakes, some small, some bigger. #sprecher:botHolger #stimmung:laechelt
 My twin brother Lars is foreman at the quarry behind Ironwood. We play exactly as strong as each other. He's only a minute older and tells everyone. #sprecher:botHolger #stimmung:lacht
 -> bot_holger_rat ->
 -> bot_holger_angebot

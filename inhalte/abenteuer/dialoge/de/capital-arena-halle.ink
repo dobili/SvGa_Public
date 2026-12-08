@@ -50,6 +50,7 @@ VAR ausgangCapitalArenaRunde3 = ""
 VAR ausgangCapitalArenaRunde4 = ""
 VAR ausgangCapitalArenaHalbfinale = ""
 VAR ausgangCapitalArenaFinale = ""
+VAR endeCapitalArenaFinale = ""
 VAR mentorzugFreiGespielt = false
 VAR novaBitteGehoert = false
 VAR novaHilfeZugesagt = false
@@ -573,7 +574,7 @@ Keine Karten. Keine Hilfen. #sprecher:turnierleiterin #stimmung:ernst #gehe:turn
 ~ finaleBesprochen = true
 {
 - ausgangCapitalArenaFinale == "sieg":
-    {rivale} legt {rv_sein}en König mit einem Finger um. Die Halle ist still. #sprecher:erzaehler
+    {endeCapitalArenaFinale == "matt":Matt. {rivale} sieht lange auf {rv_sein}en König, der kein Feld mehr hat. Die Halle ist still.|{rivale} legt {rv_sein}en König mit einem Finger um. Die Halle ist still.} #sprecher:erzaehler
     Sie weiß noch nicht, was sie gesehen hat. #sprecher:erzaehler
     Dann fängt {rv_er} an zu lachen, das helle Lachen von der Bergstation. {rv_Er} nimmt deine Hand mit beiden Händen. #sprecher:erzaehler
     Hast du es gesehen? Bis zum Ende? #sprecher:victor #stimmung:lacht
@@ -582,7 +583,7 @@ Keine Karten. Keine Hilfen. #sprecher:turnierleiterin #stimmung:ernst #gehe:turn
     {rv_Er} nimmt deine Hand mit beiden Händen. #sprecher:erzaehler
     Hast du gesehen, wie wir gespielt haben? #sprecher:victor #stimmung:lacht
 - else:
-    Du legst deinen König um. {rivale} sieht auf das Brett und fängt an zu lachen. #sprecher:erzaehler
+    {endeCapitalArenaFinale == "matt":Matt. Dein König hat kein Feld mehr.|Du legst deinen König um.} {rivale} sieht auf das Brett und fängt an zu lachen. #sprecher:erzaehler
     {rv_Er} nimmt deine Hand mit beiden Händen. #sprecher:erzaehler
     Du hast mich gezwungen, gut zu spielen, {held}. Danke. #sprecher:victor #stimmung:lacht
 }

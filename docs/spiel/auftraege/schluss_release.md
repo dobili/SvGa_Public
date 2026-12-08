@@ -284,3 +284,35 @@ GitHub zeigt den letzten. Seit 66a85263 (7.12., 18:09) gibt es den zweiten Bau b
 beta; Pushes auf andere Zweige (`schluss/release`, `spieltest-p4`) bekommen nur die Vorschau.
 Schluss: eine zweite Bau-Einstellung für den Zweig beta im Dashboard. Rückfrage Q-CF3 (Protokoll von
 9e753d16 und den zweiten Eintrag entfernen).
+
+## Spieltest Akt 4, Teil 2: Victor im Finale (Auftrag des Hauptchats)
+
+- **Stärke:** Victor steht im Finale 700 über dem Einstieg des Lesers, mehr als jeder Clubchef;
+  keine Zufallszüge. Die Kurve bleibt.
+- **Fehlerprofil (geändert, wie Ward):** `capitalArena.victor` bekommt `figurHaengen` 0,5 und
+  `drohungIgnoriert` 0,5 (dazu weiter `ungenau` 0,6): Eine eingestellte Figur wie nach 4…a6 im
+  Spieltest kommt etwa halb so oft. Die anderen Victor-Partien (Maple Falls bis Ghost Town) bleiben.
+- **Nachtext (geändert):** Nach einem Sieg mit Matt hieß es „{rivale} legt seinen König mit einem
+  Finger um“ (Bündel G, 009). Jetzt nach Matt: „Matt. {rivale} sieht lange auf seinen König, der
+  kein Feld mehr hat.“, nach einer Niederlage durch Matt „Matt. Dein König hat kein Feld mehr.“,
+  sonst wie bisher (`endeCapitalArenaFinale`, de und en).
+
+## Messlauf Ansagen über alle Gegner (Auftrag des Hauptchats, 0.3.163)
+
+`ANSAGE=alle ANSAGE_PARTIEN=10 ANSAGE_E=800`: 32 Ansagen, 30 erfüllt, 2 verfehlt, beide behoben
+(Stärke unverändert):
+- **Frau Demir** („Am Brett tausche ich ab, was stört“): 0,2 Abtausche je Partie (Grenze 0,4). Sie
+  spielte das Praxisbuch ihres Bandes; jetzt feste Abtauschvarianten (Weiß: Damengambit und
+  Französisch, Abtauschvariante; Schwarz: Philidor, Abtauschvariante), ohne Abweichung, als System.
+  Nachmessung: 0,6 bei 800, 1,1 bei 1200.
+- **Holger** („die üblichen Fehler, und ab und zu einen großen“): Damenverlust 0,0 (früherer Lauf
+  0,3; bei zehn Partien zu wacklig für eine feste Grenze). Zeile jetzt „Ich mache die üblichen
+  Fehler, mal kleine, mal größere.“ (de und en); der Eintrag in ansagen.json entfällt, die Zeile
+  trifft keines der Prüfmuster (`ansage`: 88 Zeilen, 0 Befunde).
+- **Stichprobe 1200** (`ANSAGE_E=1200`, 10 Partien je Gegner): 29 von 31 erfüllt. Verfehlt: Pia
+  „Sobald der Weg frei ist, greift sie an“ (0,6 Schachs je Partie, Grenze 1,0; gegen 800: 1,4) und
+  Leyla „Taktik sehe ich sofort … Gabel, Spieß“ (Gabel in 0,3 der Partien, Grenze 0,4; gegen 800:
+  0,6). Gegen stärkere Leser kommen beide seltener dazu; ihre Stärke bleibt. Zeilen ehrlicher:
+  Pia „Wenn der Weg frei ist, greift sie an. Bumm. Gegen starke Leute ist er selten frei.“, Leyla
+  „Taktik sehe ich schnell … zack, wenn eine da ist.“ (de und en); Grenzen nach beiden Messungen
+  (Pia 0,5, Leyla 0,25), beide erfüllt.

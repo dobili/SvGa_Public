@@ -299,7 +299,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 ~ getroffenBotPia = true
 A young woman twirls a chess queen between her fingers like a lucky charm. #sprecher:erzaehler
 I'm Pia. This is my queen. She's the best piece on the board, and she knows it. #sprecher:botPia #stimmung:laechelt
-As soon as the path is clear, she attacks. Boom. #sprecher:botPia #stimmung:laechelt
+When the path is clear, she attacks. Boom. Against strong players it is rarely clear. #sprecher:botPia #stimmung:laechelt
 Jakob always wants to trade her off. Sometimes I trade her myself by accident. And when someone chases her away, I forget what I wanted. #sprecher:botPia #stimmung:laechelt
 -> bot_pia_rat ->
 -> bot_pia_angebot

@@ -12200,9 +12200,9 @@
     },
     {
      "id": 4,
-     "name": "eisenwaren",
+     "name": "eisenwarenTuer",
      "type": "ausloeser",
-     "x": 400,
+     "x": 368,
      "y": 656,
      "width": 16,
      "height": 16,

@@ -48,7 +48,7 @@
       "versatz": [4, 6]
     },
     {
-      "moebel": "gt7Bild",
+      "moebel": "gt12Schluesselbrett",
       "feld": [4, 1],
       "an_wand": true
     },
@@ -67,7 +67,7 @@
       "id": "rezeption"
     },
     {
-      "moebel": "cc4Kasse",
+      "moebel": "cc12BuchOffen",
       "auf": "rezeption",
       "versatz": [-24, -9]
     },

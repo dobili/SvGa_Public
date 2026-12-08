@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 255,
+ "nextobjectid": 257,
  "layers": [
   {
    "id": 1,
@@ -14225,7 +14225,14 @@
      "width": 16,
      "height": 16,
      "rotation": 0,
-     "visible": true
+     "visible": true,
+     "properties": [
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "links"
+      }
+     ]
     },
     {
      "id": 22,
@@ -17586,8 +17593,8 @@
      "id": 160,
      "name": "pdSeil",
      "type": "moebel",
-     "x": 864,
-     "y": 512,
+     "x": 832,
+     "y": 528,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -17596,7 +17603,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 520
+       "value": 536
       },
       {
        "name": "kollision",
@@ -19774,6 +19781,52 @@
        "name": "tiefe",
        "type": "float",
        "value": 392.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 255,
+     "name": "pd12BootKieloben",
+     "type": "moebel",
+     "x": 848,
+     "y": 496,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 520
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 256,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 850,
+     "y": 480,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 488.001
       },
       {
        "name": "kollision",

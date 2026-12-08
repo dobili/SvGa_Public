@@ -139,10 +139,6 @@
       "feld": [67, 13]
     },
     {
-      "moebel": "gc10Linse",
-      "feld": [63, 19]
-    },
-    {
       "moebel": "gc7Kisten",
       "feld": [76, 12]
     },
@@ -1758,6 +1754,19 @@
       "moebel": "gc7Kiefer",
       "feld": [14, 26],
       "versatz": [15, 3]
+    },
+    {
+      "moebel": "n4Netzgestell",
+      "feld": [69, 13]
+    },
+    {
+      "moebel": "gc7LinsenKiste",
+      "feld": [69, 16],
+      "id": "abeKiste"
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "abeKiste"
     }
   ],
   "ausloeser": [
@@ -1784,10 +1793,6 @@
     {
       "name": "weiterCapital",
       "feld": [139, 21]
-    },
-    {
-      "name": "fundLinse",
-      "feld": [62, 19]
     },
     {
       "name": "plakatWeltschachtag",
@@ -1915,7 +1920,7 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": ["natur", "klassisch", "rustikal", "modern"],
+  "stil": ["natur", "klassisch", "rustikal", "modern", "maritim"],
   "wasserton": "see",
   "sperren": [
     [41, 28],

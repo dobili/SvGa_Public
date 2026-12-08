@@ -293,6 +293,32 @@
     {
       "moebel": "ca27Kordel",
       "feld": [22, 6]
+    },
+    {
+      "moebel": "ca12Scheinwerfer",
+      "feld": [11, 3]
+    },
+    {
+      "moebel": "ca12Scheinwerfer",
+      "feld": [18, 3]
+    },
+    {
+      "moebel": "ca12Wandbildschirm",
+      "feld": [5, 0],
+      "an_wand": true,
+      "versatz": [0, 8]
+    },
+    {
+      "moebel": "ca12Wandbildschirm",
+      "feld": [8, 0],
+      "an_wand": true,
+      "versatz": [0, 8]
+    },
+    {
+      "moebel": "ca12Wandbildschirm",
+      "feld": [23, 0],
+      "an_wand": true,
+      "versatz": [0, 8]
     }
   ],
   "ausloeser": [

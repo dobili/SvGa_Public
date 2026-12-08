@@ -65,6 +65,10 @@ GEPRUEFT: dict[tuple[tuple[str, ...], Feld], str] = {
     (KANALWEG, (8, 119)): "Weg führt in die Lücke des Hühnerhofzauns (verlängert 4.12.2026)",
     (BRUECKE, (9, 19)): "Weg reicht bis an die Stufe des Wärterhauses (verlängert 4.12.2026)",
     (("weg-silicon-delacroix-deich",), (208, 18)): "Weg endet vor dem Zelt im Lager",
+    (
+        ("weg-silicon-delacroix-deich",),
+        (105, 23),
+    ): "Erdweg mündet in die Sandstelle mit der Muschel (Schlussrunde 8.12.2026)",
     (("weg-summit-crossroads-geysirbecken",), (4, 20)): "Weg endet an der Tür der Rangerstation",
     (("weg-summit-crossroads-praerie",), (24, 122)): "Weg endet an der Tür des Silos",
 }

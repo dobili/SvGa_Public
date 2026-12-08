@@ -995,3 +995,31 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
 - [ ] N3204. **Halbfinale und Abschied:** Nach der Aussage in der Capital Arena kündigt die
       Turnierleiterin das Halbfinale gleich an; es geht ohne Suchen weiter. Beim Abschied auf der
       Treppe sitzt du oben, Victor und sein Vater gehen unten sichtbar über den Platz.
+### Schlussrunde Bilder „Text gegen Bild“ (8.12.2026, Tests)
+
+- [ ] N3300. **Akt 4, neue Bilder an der Strecke:** Crossroads: Wegweiser mit neuem Blechschild
+      „CAPITAL ARENA“ oben, grauer Werksbus mit Rost und „IRONWOOD“ auf dem Parkplatz, Rinder am
+      Straßenrand nach dem Öffnen des Gatters. Raststätte: Variantentisch mit Brett, Reisebrett,
+      Kiste mit Märchenfiguren, Holzente und Glasdrache, Postkarten an der Wand. Summit City: am
+      Festabend Biertische mit Brettern rund um den Drachenbrunnen, Mamas blaues Auto am
+      Ortsausgang, Brett und Uhr vor Sol auf dem Gipfel. Ghost Town: Überlandbus an der
+      Haltestelle bis zur Grabszene, Amboss mit Hufeisen vor der Schmiede, Laterne auf der Theke
+      im Saloon, Hotel mit Schlüsselbrett und Gästebuch, Post mit Postfächern und Schaltergitter.
+      Seeufer: lange Tafel mit fünf Brettern vor der Bühne, Spieler und Zuschauer; Bank unter dem
+      Wanderer. Leuchtturm: die Linse liegt jetzt im Wärterhaus, Abe kommt durch die Tür herein,
+      auf der Truhe ein Logbuch; vor dem Turm Netzgestell und Kiste mit Brett. Capital Arena: vor
+      der Arena Werksbus, Kleinbus „RIVERTON“, türkiser Foodtruck, Pick-up; in der Halle
+      Scheinwerfer und Bildschirme mit Partien. Sieht alles passend aus und steht nichts im Weg?
+- [ ] N3301. **Akt 3, neue Bilder:** Silicon Bay: alte Fischhalle mit Netzen und „FRESH FISH
+      DAILY“ am Hafen; der Eisenwarenladen in der Altstadt hat jetzt einen Innenraum (Tür an der
+      Fassade „HARDWARE“) mit altem Mann hinter der Theke und Gläsern voller Schrauben, die
+      Batterie für das Leuchtfeuer gibt es dort. Port Delacroix: Boot kieloben auf Böcken am Kai
+      bei Batiste, Brett auf seinem Eimer. Desert Springs: leeres Schwimmbecken mit Kakteen,
+      Liegestuhl und Tisch mit Fernschachbrief vor dem Motel; in der Garage Dots kleine Theke mit
+      Steckbrett, dahinter die Weltkarte voller Nadeln. Deich: Muschel in einer Sandstelle. Passt
+      es, und findest du den Eisenwarenladen?
+- [ ] N3302. **Akt 2, neue Bilder:** Riverton: Kameras vor Novas Podium (bis zu ihrer Szene),
+      Lastkahn Ashford Belle am Anleger, wenn er fährt. Kanalweg: Haltestellenschild und
+      Rätseltafel aus Blech statt des Holzhäuschens. Ironwood: Straßenbrücke mit grünem,
+      genietetem Stahlgeländer („alte Stahlbrücke“), blauer Bus an der Haltestelle bis zur
+      Abfahrt nach Silicon Bay. Passt es?

@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 172,
+ "nextobjectid": 176,
  "layers": [
   {
    "id": 1,
@@ -15346,8 +15346,8 @@
      "id": 51,
      "name": "student",
      "type": "statist",
-     "x": 960,
-     "y": 720,
+     "x": 912,
+     "y": 736,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -15356,12 +15356,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "60,45"
+       "value": "57,46"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "60,45"
+       "value": "57,46"
       },
       {
        "name": "tun",
@@ -15739,7 +15739,7 @@
      "id": 62,
      "name": "eichhoernchen",
      "type": "tier",
-     "x": 960,
+     "x": 1008,
      "y": 688,
      "width": 16,
      "height": 16,
@@ -15749,7 +15749,7 @@
       {
        "name": "von",
        "type": "string",
-       "value": "55,43"
+       "value": "62,43"
       },
       {
        "name": "bis",
@@ -18362,6 +18362,98 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      }
+     ]
+    },
+    {
+     "id": 172,
+     "name": "sbFoodtruck",
+     "type": "moebel",
+     "x": 336,
+     "y": 624,
+     "width": 128,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 696
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 173,
+     "name": "ca12KleinbusRiverton",
+     "type": "moebel",
+     "x": 400,
+     "y": 704,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 760
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 174,
+     "name": "cr12WerksbusRost",
+     "type": "moebel",
+     "x": 944,
+     "y": 624,
+     "width": 48,
+     "height": 112,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 728
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 175,
+     "name": "ds30PickupAlt",
+     "type": "moebel",
+     "x": 864,
+     "y": 640,
+     "width": 64,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 680
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
       }
      ]
     }

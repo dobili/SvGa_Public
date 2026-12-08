@@ -1432,6 +1432,21 @@
     {
       "moebel": "wc5Wildblumen",
       "feld": [6, 52]
+    },
+    {
+      "moebel": "rv12TvKamera",
+      "feld": [36, 21],
+      "wenn": "nicht novaGesehen"
+    },
+    {
+      "moebel": "rv12TvKamera",
+      "feld": [43, 21],
+      "wenn": "nicht novaGesehen"
+    },
+    {
+      "moebel": "rv12Lastkahn",
+      "feld": [60, 44],
+      "wenn": "lastkahnFrei"
     }
   ],
   "ausloeser": [

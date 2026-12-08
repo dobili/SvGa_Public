@@ -197,10 +197,10 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "ccSchachbrettKlein",
+      "moebel": "cr12Glasdrache",
       "feld": [0, 0],
       "auf": "vtL",
-      "versatz": [10, -5]
+      "versatz": [10, -3]
     },
     {
       "moebel": "ccSchachbrettKlein",
@@ -209,10 +209,10 @@
       "versatz": [-8, -5]
     },
     {
-      "moebel": "ccSchachbrettKlein",
+      "moebel": "cr12KisteMaerchenfiguren",
       "feld": [0, 0],
       "auf": "vtM2",
-      "versatz": [0, -5]
+      "versatz": [0, -4]
     },
     {
       "moebel": "rv9Figurentruhe",
@@ -289,6 +289,22 @@
       "moebel": "cc4Fenster",
       "feld": [11, 1],
       "an_wand": true
+    },
+    {
+      "moebel": "cr12Reisebrett",
+      "auf": "vtL",
+      "versatz": [-3, -6]
+    },
+    {
+      "moebel": "cr12Holzente",
+      "auf": "vtM0",
+      "versatz": [-3, -4]
+    },
+    {
+      "moebel": "cr12Postkartenwand",
+      "feld": [9, 0],
+      "an_wand": true,
+      "versatz": [0, 7]
     }
   ],
   "ausloeser": [

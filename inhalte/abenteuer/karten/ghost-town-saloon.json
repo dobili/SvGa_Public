@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 39,
+ "nextobjectid": 40,
  "layers": [
   {
    "id": 1,
@@ -1703,6 +1703,29 @@
        "name": "wenn",
        "type": "string",
        "value": "nicht abzeichenGefunden"
+      }
+     ]
+    },
+    {
+     "id": 39,
+     "name": "gt7Laterne",
+     "type": "moebel",
+     "x": 116,
+     "y": 78,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 104.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
       }
      ]
     }

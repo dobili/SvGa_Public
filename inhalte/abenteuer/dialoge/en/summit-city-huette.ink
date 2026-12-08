@@ -203,7 +203,7 @@ What do you want? #sprecher:ward #stimmung:nachdenklich
 === ward_laurie ===
 ~ wardLaurieGesagt = true
 {rivale} is warming up by the fire in one of Mr. Haraldsen's sweaters, much too big. The white jacket has been given back. #sprecher:erzaehler
-Mom has come up the path with you, for the first time. #sprecher:erzaehler
+Mom is up here with you, for the first time. #sprecher:erzaehler
 She and Ward look at each other across the hut. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
 Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich

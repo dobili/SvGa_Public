@@ -215,7 +215,8 @@ A sign hangs on the gate: “Private road. Key at Darlene's.” #sprecher:erzaeh
 Darlene's key fits. Beyond the gate, the Old Mine Road leads over the hills to Ghost Town. #sprecher:erzaehler
 The cattle reluctantly make way. #sprecher:erzaehler
 + [Take the mine road to Ghost Town]
-    The mine road winds on over the hills. By the time you reach Ghost Town, it is evening. #sprecher:erzaehler #uhr:abend
+    You make camp at the gate for the night and set off in the morning. #sprecher:erzaehler #uhr:morgen
+    The mine road winds over the hills all day. By the time you reach Ghost Town, it is evening. #sprecher:erzaehler #uhr:abend
     ~ reise("ghostTown.aussen", "wegPinewood")
     -> END
 + [Stay here]

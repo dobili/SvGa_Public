@@ -55,6 +55,21 @@ lageangabe, ortstreue, auftritt, ansage) meldeten am Stand 0.3.159 je 0 offen.
 - Akt 4 (zweiter Lauf): bis zum Leuchtturm ohne Hänger, dann wieder Pendeln am gesperrten Übergang: Der Pfeil („Was jetzt?“ zwischen Fernpartie und Meisterschaft) zeigte auf die Arena, der Weg öffnet aber erst nach Abe (`abeGetroffen`). Behoben: Umweg in zielsuche.ts (`LUECKENUMWEGE`), der Pfeil zeigt zuerst auf Abe; der Planer des Durchlaufs nimmt ohne laufende Hauptquest „Was jetzt?“ wie das Spiel.
 - Akt 4 (dritter Lauf, ab `kerzeGesehen`): über Abe, Meisterschaft, Halbfinale, Finale und Abschied ohne Hänger bis zum Abspann (9 Minuten).
 
+## Kamera und Text nach dem Bildhelfer (8.12.2026)
+
+- Glasbrücke (Weg Ironwood–Silicon): Der Held steht bei den Zeilen auf dem Deck (`#stelle:held>92,19`).
+- Felsbogen (Weg Delacroix–Desert): Die Kamera schwenkt bei „an der Brücke“ auf die Eisenbrücke (`#schwenk:dd6Bruecke1879`) und danach zurück; „Hand auf dem Eisen“ ist jetzt ein Blick hinüber, weil der Aussichtspunkt 40 Felder von der Brücke liegt.
+- Desert Springs: Nachts am Schwimmbecken sitzt der Held am Becken (`#stelle:held>9,34`), der alte Bahnhof wird mit `#schwenk:ds6BahnhofAlt` gezeigt.
+- Akademie Silicon Bay: Text an das Bild angeglichen („Dreißig Plätze in langen Tischreihen“ statt Halbkreis).
+
+## Akt-4-Bündel von S5 (8.12.2026 abends, beta 0.3.159)
+
+- A Hänger am Leuchtturm: lief auf 0.3.159, als die Linse noch neben Abe auf der Außenkarte lag. Seit dem Zusammenführen (0.3.160) liegt sie im Wärterhaus, Abe am Turm (68,15) hat keine Bedingung und setzt `abeGetroffen`, der Pfeil zeigt über `LUECKENUMWEGE` auf ihn. Zusätzlich sagt Abe im Wärterhaus jetzt, ohne `abeGetroffen`, dass sein Brett draußen am Turm steht.
+- F 031: Abes Zeile im Wärterhaus geteilt: Erzähler („steht in der Tür und kommt herein“, mit `#gehe`), dann Abe.
+- C: Juno und Mama gehen nach Victors Flucht nicht mit zur Bergstation (orte.json `wenn_karte` für `summitCity.bergstation`: „nicht victorKriseGesehen oder wardLaurieGesagt“), die Seilbahn erzählt es. Wards Hütte: „Mama ist mit dir hier oben, zum ersten Mal.“ Seilbahn: Victor „lehnt“ statt „sitzt“ am Geländer. Crossroads: Die Frau hinter der Theke wird mit `#schwenk:darlene` gezeigt.
+- D: Pinewood-Ankunft `#uhr:tag` (Mittag), Steg `#uhr:22`, Minenstraße mit Nachtlager am Gatter (`#uhr:morgen`, dann `#uhr:abend`).
+- Nicht hier: B (Ward, S4), Bildanteile aus E (S3), Überlandbus und Dots Auto (Bild).
+
 ## Offen (mit Grund)
 
 - Beleuchtete Fenster nachts: bräuchte je Gebäudebild die Lage der Fenster (Bildarbeit), nicht in diesem Auftrag.

@@ -1023,3 +1023,10 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Rätseltafel aus Blech statt des Holzhäuschens. Ironwood: Straßenbrücke mit grünem,
       genietetem Stahlgeländer („alte Stahlbrücke“), blauer Bus an der Haltestelle bis zur
       Abfahrt nach Silicon Bay. Passt es?
+- [ ] N3205. **Akt 4, Summit City bis Ghost Town:** Nach Victors Flucht fährst du allein zur
+      Bergstation: Juno und Mama bleiben an der Talstation und sind beim Gespräch am Geländer nicht
+      dabei. In Wards Hütte heißt es danach „Mama ist mit dir hier oben, zum ersten Mal“. Auf der
+      Reise läuft die Uhr: Pinewood Camp erreichst du am Mittag, das Lagerfeuer ist am Abend, der
+      Sternenhimmel am Steg um 22 Uhr; über die Minenstraße übernachtet ihr am Gatter und kommt am
+      Abend des nächsten Tages in Ghost Town an. Im Wärterhaus am Leuchtturm spricht Abe nur seine
+      eigenen Worte und schickt dich danach zu seinem Brett am Turm. Passt es?

@@ -69,7 +69,7 @@ VAR arenaGesehen = false
 // Kapitel 55 (Roman): vierzig Kinder aus dem ganzen Staat, ein Drittel kennt {held}.
 {not esIstStillGesagt: -> es_ist_still ->}
 ~ ankunftCampGesehen = true
-Das Camp liegt an einem See zwischen den Bäumen. Zelte im Halbkreis, ein Steg, Kanus kieloben. #sprecher:erzaehler #musik:pinewood #geraeusch:camp #schwenk:pwZeltGruen
+Das Camp liegt an einem See zwischen den Bäumen. Zelte im Halbkreis, ein Steg, Kanus kieloben. #sprecher:erzaehler #musik:pinewood #geraeusch:camp #schwenk:pwZeltGruen #uhr:tag
 Ein Schild aus einem halben Baumstamm: „Pinewood Camp. Schach, Schwimmen, Schlafen. In dieser Reihenfolge.“ #sprecher:erzaehler #bild:schild_camp
 Vierzig Kinder aus dem ganzen Staat. Ein Drittel davon kennst du. #sprecher:erzaehler #bild:aus
 Dex hat etwas gebaut, das Marshmallows von selbst dreht. Es funktioniert fast. #sprecher:erzaehler #schwenk:dex
@@ -221,7 +221,7 @@ Lou gewinnt. Sie hatte einen Plan. #sprecher:erzaehler
 
 // Am Steg: derselbe Himmelsausschnitt wie in Cedar Creek (Kapitel 14), Nachtstück zum zweiten Mal.
 = steg_nacht
-Als die Kleinen in den Zelten sind, liegt ihr am Steg. Mae zeigt nach oben. #sprecher:erzaehler #musik:nachtstueck #teilchen:sternschnuppen
+Als die Kleinen in den Zelten sind, liegt ihr am Steg. Mae zeigt nach oben. #sprecher:erzaehler #musik:nachtstueck #teilchen:sternschnuppen #uhr:22
 Kassiopeia. Sieht aus wie ein W. #sprecher:mae #stimmung:laechelt
 Du musst nicht alles benennen. #sprecher:dex #stimmung:laechelt
 Doch. #sprecher:mae #stimmung:laechelt

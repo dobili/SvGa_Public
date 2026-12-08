@@ -180,10 +180,12 @@ Again, before it rains? #sprecher:sol #stimmung:laechelt
 {
 // Lektorat 20.11.2026: „eben“ nur, bis {held} oben bei Victor war.
 - victorKriseGesehen and not victorSeiteGegeben and victorBergstationGesprochen:
-    Up at the mountain station, {rivale} is still sitting by the railing. #sprecher:erzaehler
+    Up at the mountain station, {rivale} is still leaning on the railing. #sprecher:erzaehler
 - victorKriseGesehen and not victorSeiteGegeben:
     The attendant at the valley station points upward: {rivalin:“A girl just ran up the path.”|“A boy just ran up the path.”} #sprecher:erzaehler
     {rv_Er} shouted that {rv_er} wants to be alone. #sprecher:erzaehler
+    Juno and Mom stay at the valley station. #sprecher:erzaehler
+    You go. It's you {rv_er} wants to see. #sprecher:juno #stimmung:nachdenklich
 - else:
     The gondola sways uphill, over fir trees and marmot burrows, until it's above the clouds. #sprecher:erzaehler
 }

@@ -87,7 +87,7 @@ VAR amplatz = true
 
 === lin_erstes_treffen ===
 ~ linGetroffen = true
-A room without corners. Thirty seats in a semicircle, a glowing board set into every table. #sprecher:erzaehler
+A bright hall. Thirty seats in long rows of tables, a glowing board set into every table. #sprecher:erzaehler
 It smells of nothing. #sprecher:erzaehler
 The woman coming toward you is the first person in this city to look you in the eye. On her lab coat: “Dr. E. Lin”. #sprecher:erzaehler #gehe:lin>held
 You're the kid with the four pins. {rivale} told me about you. #sprecher:lin #stimmung:froh

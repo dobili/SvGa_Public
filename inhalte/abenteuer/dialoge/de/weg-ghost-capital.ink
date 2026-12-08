@@ -180,10 +180,14 @@ Am Steg hängt eine Tafel mit drei Diagrammen: „Im Endspiel ist der König ein
 Im Wärterhaus steht eine alte Linse aus dickem Glas auf einem Ständer, so groß wie ein Teller. #sprecher:erzaehler
 {not abeVorgestellt:
     ~ abeVorgestellt = true
-    Ein Mann mit Netznadel steht in der Tür. Abe Lindgren, ich pass hier auf den Turm auf. #sprecher:abe #stimmung:laechelt #gehe:abeWaerterhaus>held
+    Ein Mann mit Netznadel steht in der Tür und kommt herein. #sprecher:erzaehler #gehe:abeWaerterhaus>held
+    Abe Lindgren, ich pass hier auf den Turm auf. #sprecher:abe #stimmung:laechelt
 }
 Die hat hundert Schiffe heimgebracht. Nimm sie mit. #sprecher:abe #stimmung:laechelt #gehe:abeWaerterhaus>held
 Ich hab eine neue. #sprecher:abe #stimmung:laechelt
+{not abeGetroffen:
+    Draußen am Turm steht mein Brett. Komm vorbei, bevor du weiterziehst. #sprecher:abe #stimmung:laechelt
+}
 ~ gibFund("leuchtturmlinse")
 -> END
 

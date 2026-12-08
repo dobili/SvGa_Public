@@ -204,7 +204,7 @@ Was willst du? #sprecher:ward #stimmung:nachdenklich
 === ward_laurie ===
 ~ wardLaurieGesagt = true
 {rivale} wärmt sich am Kamin, in einem Pullover von Mr. Haraldsen, der {rv_ihm} zu groß ist. Die weiße Jacke hat {rv_er} zurückgegeben. #sprecher:erzaehler
-Mama ist mit dir den Pfad heraufgekommen, zum ersten Mal. #sprecher:erzaehler
+Mama ist mit dir hier oben, zum ersten Mal. #sprecher:erzaehler
 Sie und Ward sehen einander an, quer durch die Hütte. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
 Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich

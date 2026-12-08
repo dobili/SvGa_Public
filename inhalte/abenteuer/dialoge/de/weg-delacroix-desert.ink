@@ -240,7 +240,7 @@ Ihr übt, bis das Licht fort ist. #sprecher:erzaehler
 Morgen in die Garage am Motel, hat Mira gesagt. Wenn du gut bist, spielt ihr. #sprecher:erzaehler
 Im Geigenkasten liegt eine Karte, die du seit Port Delacroix nicht angefasst hast. #sprecher:erzaehler
 {nietenCanyonGefunden:
-    Als ihr absteigt, im letzten Grau, bleibt ihr an der Brücke unter dem Felsbogen stehen. J. #sprecher:erzaehler
+    Als ihr absteigt, im letzten Grau, bleibt ihr an der Brücke unter dem Felsbogen stehen. J. #sprecher:erzaehler #schwenk:dd6Bruecke1879
     H. auf jeder Niete, am Pfeiler die Platte: 1879. #sprecher:erzaehler
     -> fund_nieten.nieten_ambrose
 }
@@ -282,7 +282,7 @@ Zwischen zwei Steinen liegt eine Eidechsenhaut, dünn wie Papier und ganz heil. 
 }
 {nietenCanyonGefunden: -> nieten_ambrose}
 ~ nietenCanyonGefunden = true
-Unter dem Felsbogen überspannt eine Brücke die Schlucht, wo sie am engsten ist. Schwarzes Eisen, lauter Dreiecke. #sprecher:erzaehler
+Unter dem Felsbogen überspannt eine Brücke die Schlucht, wo sie am engsten ist. Schwarzes Eisen, lauter Dreiecke. #sprecher:erzaehler #schwenk:dd6Bruecke1879
 Auf jeder Niete, klein und sauber: J. H. #sprecher:erzaehler #bild:platte_1879
 Am Pfeiler, eingegossen in eine Platte: 1879. #sprecher:erzaehler
 ~ gibFund("nietenCanyonbruecke")
@@ -293,7 +293,7 @@ Am Pfeiler, eingegossen in eine Platte: 1879. #sprecher:erzaehler
 {versoehnungGesehen:
     -> nieten_ambrose
 }
-Ambrose sagt nichts. Aber du spürst, dass er hinsieht. #sprecher:erzaehler #bild:aus
+Ambrose sagt nichts. Aber du spürst, dass er hinsieht. #sprecher:erzaehler #bild:aus #schwenk:held
 -> END
 
 = nieten_ambrose
@@ -301,8 +301,8 @@ Ambrose sagt nichts. Aber du spürst, dass er hinsieht. #sprecher:erzaehler #bil
 * [„Dreizehn Jahre danach.“]
 - Er hat gelebt. Lange. #sprecher:ambrose #stimmung:laechelt #musik:hale.horn #bild:aus
 Er hat weitergebaut, bis hierher, ans Ende von allem. #sprecher:ambrose #stimmung:laechelt
-Er legt die Hand auf das Eisen. #sprecher:erzaehler
-Gut so. #sprecher:ambrose #stimmung:still
+Er sieht hinüber zur Brücke, als läge seine Hand schon auf dem Eisen. #sprecher:erzaehler
+Gut so. #sprecher:ambrose #stimmung:still #schwenk:held
 -> END
 
 // >>> Runde 6 (mittel-4)

@@ -32,9 +32,12 @@ const LESER_APP = process.env.WORKERS_CI_BRANCH === "main";
  * Ordner des privaten Repositorys, aus denen der Paketbau liest: spiel/ (Paket, Musik, Figuren)
  * und die Grafikpakete, auf die die Möbel mit `quelle` zeigen (inhalte/abenteuer/moebel). Kommt
  * ein neues Grafikpaket dazu, gehört es hierher; der Dauertest hole-privatgrafik.test.ts prüft das.
+ * Dazu werbung/: die Bildschirmfotos der Webseiten (skripte/kopiere-werbebilder.mjs, 8.12.2026);
+ * ohne diesen Ordner baute chessfare.com ohne Bilderreihe.
  */
 export const ORDNER_FUER_DAS_PAKET = [
   "spiel",
+  "werbung",
   "modern-exteriors",
   "modern-interiors",
   "modern-farm",

@@ -674,9 +674,9 @@
       "massstab": 0.75
     },
     {
-      "moebel": "ca7Banner",
+      "moebel": "ca12BandGesichter",
       "auf": "arena",
-      "versatz": [0, 64]
+      "versatz": [0, 26]
     },
     {
       "moebel": "sbFoodtruck",

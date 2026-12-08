@@ -1102,3 +1102,8 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Figur hängen und übersieht seltener eine Drohung (ihre Stärke gegenüber den anderen
       Clubchefs bleibt die höchste). Nach einem Sieg in weniger als 20 Zügen sagt Ambrose: „Kurz
       war sie. Sie hat sich einmal verrechnet, und du hast es gesehen.“
+- [ ] N3306. **Akt 4 und Nachspiel:** Die Capital Arena ist jetzt rund und weiß mit einem Dach wie
+      eine Muschel (wie das Bild aus dem Hotelfenster), über dem Eingang hängt ein Band mit acht
+      Gesichtern, eines mit Ketchup am Kinn; die zwei Fahnen vor der Treppe sind weiß mit einem
+      schwarzen König. Kommst du über die Treppe zur Tür hinein? Im Wohnzimmer liegt nach dem
+      Epilog der Poststapel mit Gummiband auf dem Esstisch. Passt es?

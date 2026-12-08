@@ -1659,6 +1659,135 @@
     },
     "nur_pfad": true
   },
+  "spiel/eigene/arena_muschel.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 25,
+      "tiefe": 17,
+      "geschosse": 3,
+      "tueren": [
+        {
+          "von": 12,
+          "bis": 14
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 2,
+            "bis": 2
+          },
+          {
+            "von": 4,
+            "bis": 4
+          },
+          {
+            "von": 6,
+            "bis": 6
+          },
+          {
+            "von": 8,
+            "bis": 8
+          },
+          {
+            "von": 18,
+            "bis": 18
+          },
+          {
+            "von": 20,
+            "bis": 20
+          },
+          {
+            "von": 22,
+            "bis": 22
+          },
+          {
+            "von": 24,
+            "bis": 24
+          }
+        ],
+        "OG1": [
+          {
+            "von": 2,
+            "bis": 2
+          },
+          {
+            "von": 4,
+            "bis": 4
+          },
+          {
+            "von": 6,
+            "bis": 6
+          },
+          {
+            "von": 8,
+            "bis": 8
+          },
+          {
+            "von": 12,
+            "bis": 14
+          },
+          {
+            "von": 18,
+            "bis": 18
+          },
+          {
+            "von": 20,
+            "bis": 20
+          },
+          {
+            "von": 22,
+            "bis": 22
+          },
+          {
+            "von": 24,
+            "bis": 24
+          }
+        ],
+        "OG2": [
+          {
+            "von": 2,
+            "bis": 2
+          },
+          {
+            "von": 4,
+            "bis": 4
+          },
+          {
+            "von": 6,
+            "bis": 6
+          },
+          {
+            "von": 8,
+            "bis": 8
+          },
+          {
+            "von": 18,
+            "bis": 18
+          },
+          {
+            "von": 20,
+            "bis": 20
+          },
+          {
+            "von": 22,
+            "bis": 22
+          },
+          {
+            "von": 24,
+            "bis": 24
+          }
+        ]
+      },
+      "hinweis": "Palast: Mittelportal mit Freitreppe Spalten 10-16 (6 Reihen tief), Eckrisalite Spalten 1-5 und 21-25, zwei Glaskuppeln im Dach; Innen: Halle in der Mitte, Flügel links und rechts",
+      "aufgang": {
+        "art": "treppenhaus",
+        "lage": "hinten in der Mittelhalle (Spalten 11-15)",
+        "hinweis": "große zweiläufige Prunktreppe in der Achse des Portals; Nebentreppen in den Eckrisaliten"
+      }
+    },
+    "nur_pfad": true
+  },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Palace_Example_2.png": {
     "grundriss": {
       "form": "rechteck",

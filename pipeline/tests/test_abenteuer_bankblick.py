@@ -25,7 +25,7 @@ def test_sitzlage_auf_der_sitzflaeche_wie_in_der_app():
     assert sitzlage(bank, (15, 22))[1] == 8
     assert sitzlage(bank, (15, 24))[1] == -6
     schach = {"x": 52, "y": 184, "breite": 24, "hoehe": 24, "tiefe": 200, "blick": "unten", "sichtbar": None}
-    assert sitzlage(schach, (3, 12))[1] == -4
+    assert sitzlage(schach, (3, 12))[1] == -2  # Knie an der Sitzkante (Vorgabe 0,7), 8.12.2026
 
 
 def test_alle_sitzstellen_ohne_befund():

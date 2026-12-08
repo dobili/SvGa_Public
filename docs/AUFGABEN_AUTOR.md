@@ -1157,3 +1157,7 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       der Platte 1879. Hinter den Gebäckwagen von Mrs. Arceneaux kommst du nicht mehr. Vor dem Motel
       in Desert Springs steht das Auto weiter rechts, daneben Liegestuhl und Tisch. Am Viehgatter in
       Crossroads verdeckt dich keine Laterne mehr. Passt es?
+- [ ] N3311. **Sitzende sitzen vorn auf der Sitzfläche:** Wer auf einem Stuhl, Hocker oder einer
+      Bank zu dir schaut, sitzt jetzt mit dem Knie an der vorderen Kante, die Unterschenkel hängen
+      davor herunter (etwa im Turnier, auf der Parkbank, im Diner, im Bus). Sieht es richtig aus,
+      oder sitzt noch jemand zu weit hinten oder schon zu weit vorn?

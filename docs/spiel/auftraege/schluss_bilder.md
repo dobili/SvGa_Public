@@ -188,3 +188,25 @@ Figur und findet es auf der Verkäuferseite. Abhilfe in der Ansprechlogik (über
 Auslöser vor der Theke. Linse am Leuchtturm (228): Draußen steht ein Rettungsring, die Linse liegt im
 Wärterhaus; Abes Zeile draußen erzählt das Wärterhaus. Feldbelegung (Juno, Mama, Pruitt, Abe, Ward, Dash,
 Rosie) gehört zu `feldbelegung.py`, ebenso Mama im Busch am Fernrohr (Akt 4, 116–119, Begleiterplatz 12,8).
+
+## Knie an der Sitzkante (8.12.2026 abends, Befund des Autors über den Hauptchat)
+
+Befund: Fast jede Sitzende saß zu weit hinten, wie auf der Lehne; auf den Hockern im Turnier standen
+Unterschenkel und Schuhe auf dem Hocker. Regel des Autors: Das Knie liegt an der vorderen Sitzkante, die
+Unterschenkel hängen davor.
+
+- Gemessen: Knie der PixelLab-Sitzbilder („sitzstuhl“, Süd) etwa 8 Figurenpixel über der Fußsohle, auf der
+  Karte (Maßstab 2/3) 5 Kartenpixel (`KNIE_UEBER_FUSS`).
+- Katalogfeld `sitzkante` (Anteil der sichtbaren Höhe ab Oberkante, von Claude am Bild abgelesen) für alle 21
+  Sitzmöbel, auf denen in den Szenen jemand nach vorn sitzt (Hocker 0,5, Klapphocker 0,31, Schulstuhl 0,82,
+  Parkbank 0,69, Wartebänke 0,88 …); ohne Angabe gilt 0,7.
+- Regel (App `oberwelt/sitzkante.ts`, Pipeline `sitzplatz.fusslinie_vorn`): Blick zum Betrachter → Füße =
+  Sitzkante + 5, höchstens 2 Pixel unter der Unterkante des Möbels. Ersetzt `EINZELSITZ_FREI` (ein Drittel
+  des Hockers frei unter den Füßen, Sichtprüfung 30.11.2026), das genau das Sitzen auf der Lehne erzwang.
+  Zeichentiefe unverändert knapp über dem Möbel: Die Unterschenkel liegen vor ihm.
+- Dauertest `test_abenteuer_sitzvorn.py` „Knie an der Sitzkante“ (jede nach vorn Sitzende der Szenen, Möbel
+  mit Katalogangabe); `stationslage.py` erlaubt die Füße bis 2 Pixel unter dem Möbel.
+- Beleg: `arbeit/sitzkante/vorher_nachher.png` im privaten Repository (acht Sitzmöbel, je vorher und nachher).
+- Offen: Seitlich und von hinten Sitzende bleiben, wie sie waren (Stühle einer Kachel stehen schon mittig mit
+  dem Knie an der Vorderkante; seitliche Bänke ohne Lehne). Fotos im Spiel (Turnierhalle, Parkbank, Diner,
+  Bus) habe ich nicht gemacht.

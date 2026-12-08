@@ -802,6 +802,7 @@
     },
     "ca7Bank": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png",
+      "sitzkante": 0.85,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,
@@ -1022,6 +1023,7 @@
     },
     "ca7BankGarten": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Big_Bench_Horizontal.png",
+      "sitzkante": 0.8,
       "breite": 48,
       "hoehe": 16,
       "kollision": true,

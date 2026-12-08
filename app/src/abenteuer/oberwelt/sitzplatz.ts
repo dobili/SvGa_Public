@@ -31,6 +31,7 @@
 import { FUSSFLAECHE } from "./heldkoerper";
 import type { Moebel } from "./moebel";
 import type { Moebelform } from "./moebelform";
+import { fusslinieVorn } from "./sitzkante";
 import { blickrichtung } from "./sitzrichtung";
 import type { Richtung } from "./szene";
 import { moebelschluessel } from "./vordergrund";
@@ -50,21 +51,15 @@ export const SITZ_TIEFENABSTAND = 0.5;
  * - Hohe Sitzmöbel (mehr als zwei Kacheln, die senkrechte Bank): Die Füße bleiben mindestens
  *   ARMLEHNE_OBEN unter der Oberkante und ARMLEHNE_UNTEN über der Unterkante des sichtbaren Bildes,
  *   sonst saß Coach Delgado halb auf der oberen Armlehne.
- * - Von vorn gesehene Bank: Die Füße hängen FUSS_UEBER_KANTE über der sichtbaren Unterkante, die
- *   Hüfte liegt auf der Sitzfläche (Abernathy an der Schachbank stand sonst davor).
- * - Wer auf einem schmalen Sitz (eine Kachel breit: Stuhl, Hocker) zum Betrachter schaut, sitzt um
- *   EINZELSITZ_FREI der sichtbaren Höhe über der Unterkante (Sichtprüfung 30.11.2026: Mrs. Albescu
- *   auf dem Klapphocker, Big Joe auf dem Stuhl in der Kantine verdeckten ihr Möbel ganz und saßen
- *   wie in der Luft). So bleiben Beine und Unterkante des Möbels unter den Füßen sichtbar.
+ * - Wer zum Betrachter schaut (Stuhl, Hocker, Bank von vorn), sitzt mit dem Knie an der vorderen
+ *   Sitzkante, die Unterschenkel hängen davor (sitzkante.ts, Befund des Autors 8.12.2026; vorher
+ *   ein fester Anteil über der Unterkante, die Figur saß dadurch wie auf der Lehne).
  */
 const LEHNENANTEIL = 0.3;
 /** Breite eines Platzes auf einer langen Bank in Pixeln: eine Sitzende (12) und 2 Pixel Luft. */
 const PLATZBREITE = 14;
 const ARMLEHNE_OBEN_KACHELN = 1.5;
 const ARMLEHNE_UNTEN_KACHELN = 0.375;
-const FUSS_UEBER_KANTE_KACHELN = 0.25;
-/** Anteil der sichtbaren Höhe eines schmalen Sitzes, der unter einer nach vorn Sitzenden frei bleibt. */
-export const EINZELSITZ_FREI = 0.35;
 /** Blickrichtungen gegen den Uhrzeigersinn (wie REIHENFOLGE in sitzrichtung.ts). */
 const RINGSUM: readonly Richtung[] = ["rechts", "oben", "links", "unten"];
 const VIERTELDREHUNG = 90;
@@ -112,6 +107,8 @@ export interface Sitzmoebel extends Umriss {
   readonly schluessel?: string;
   /** Was das Bild wirklich zeigt (ohne durchsichtigen Rand); ohne Angabe das ganze Rechteck. */
   readonly sichtbar?: Umriss;
+  /** Vordere Sitzkante als Anteil der sichtbaren Höhe (Katalog `sitzkante`, sitzkante.ts). */
+  readonly sitzkante?: number;
 }
 
 /** Wie eine Sitzende gezeichnet wird: Verschiebung des Bildes in Kartenpixeln und Tiefe. */
@@ -177,6 +174,7 @@ export function sitzmoebelAus(
         hoehe: m.angabe.hoehe,
         tiefe: moebeltiefe(m, kachel),
         ...(sichtbar ? { sichtbar } : {}),
+        ...(m.angabe.sitzkante !== undefined ? { sitzkante: m.angabe.sitzkante } : {}),
       };
     });
 }
@@ -339,11 +337,9 @@ function sitzhoehe(
 ): number {
   if (sitz.hoehe <= 2 * kachel) {
     // Schmale Sitze (eine Kachel: Stuhl, Hocker); ein Sessel zeigt seine Sitzfläche ohnehin.
-    if (sitz.breite <= kachel && (richtung ?? sitz.blick) === "unten") {
-      return s.y + s.hoehe - Math.round(s.hoehe * EINZELSITZ_FREI);
-    }
-    const vorn = sitz.blick === "unten" && sitz.einzeln !== true;
-    return s.y + s.hoehe - (vorn ? kachel * FUSS_UEBER_KANTE_KACHELN : 0);
+    // Zum Betrachter: Knie an der vorderen Sitzkante (sitzkante.ts, Befund 8.12.2026).
+    if ((richtung ?? sitz.blick) === "unten") return fusslinieVorn(s, sitz.sitzkante);
+    return s.y + s.hoehe;
   }
   const roh = fuss + rasterrest(sitz.y, kachel);
   const oben = s.y + kachel * ARMLEHNE_OBEN_KACHELN;

@@ -871,6 +871,7 @@
     },
     "cc4Hocker": {
       "quelle": "modern-farm/Single_Files_16x16/Props_and_Buildings_16x16/Stool_Wood_1_16x16.png",
+      "sitzkante": 0.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,
@@ -1114,6 +1115,7 @@
     },
     "cc4StuhlVorn": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_1.png",
+      "sitzkante": 0.82,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,

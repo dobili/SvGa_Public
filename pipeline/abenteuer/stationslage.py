@@ -37,7 +37,7 @@ from pipeline.abenteuer.engstelle import KOERPER_HALB, KOERPER_OBEN, KOERPER_UNT
 from pipeline.abenteuer.heldtiefe import heldbild, heldtiefe, schneiden, steht_dahinter, tiefenmoebel
 from pipeline.abenteuer.kartenbau import INHALTE
 from pipeline.abenteuer.kollisionfein import ZP, sperrzellen
-from pipeline.abenteuer.sitzplatz import LEHNENANTEIL, K, finde_sitz, sitzlage
+from pipeline.abenteuer.sitzplatz import FUSS_UNTER_MOEBEL, LEHNENANTEIL, K, finde_sitz, sitzlage
 from pipeline.abenteuer.stationslage_geprueft import GEPRUEFT
 from pipeline.abenteuer.stationslage_sitze import sitzmoebel_der_karte
 
@@ -48,7 +48,7 @@ SITZ_HALB, SITZ_HOEHE = 6, 20
 UEBERSTAND_ERLAUBT = 1
 # So viele Pixel dürfen die Füße unter der sichtbaren Unterkante des Möbels hängen; so weit unter
 # seiner Oberkante müssen sie mindestens liegen (sonst schwebt die Figur über dem Möbel).
-FUSS_UNTER_KANTE, FUSS_UEBER_OBERKANTE = 1, 4
+FUSS_UNTER_KANTE, FUSS_UEBER_OBERKANTE = FUSS_UNTER_MOEBEL, 4  # Knie an der Sitzkante (8.12.2026)
 STELLE = re.compile(r"#(stelle|gehe):([^>\s#;]+)>(\d+),(\d+)(?:>(sitzt|liegt))?")
 
 

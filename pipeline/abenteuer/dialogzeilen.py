@@ -25,6 +25,10 @@ SPRECHER = re.compile(r"#sprecher:\w+")
 # Datei → Grund, warum sie weniger Zeilen hat als im Stand (verlegt in welche Datei, gestrichen weil).
 # Nach dem Eintrag den Stand mit --merken neu schreiben; der Eintrag bleibt als Beleg.
 GESENKT: dict[str, str] = {
+    "crossroads-raststaette.ink": (
+        "8.12.2026 (Spieltest Akt 4, 155-183 Nr. 8): Die Rede des Helden in Anführungszeichen im "
+        "Erzählerfenster wurde zu einer Erzählzeile über das Gesagte zusammengefasst; Inhalt erhalten"
+    ),
     "maple-falls-dachboden.ink": (
         "26.11.2026: Mamas erster Morgen (zwei Zeilen) nach maple-falls-wohnzimmer.ink verlegt "
         "(morgen_mama), wo Mama steht; Wortlaut erhalten, im Zimmer bleibt „Unten klappern Schlüssel“"

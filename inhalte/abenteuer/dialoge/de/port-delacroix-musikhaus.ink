@@ -13,6 +13,7 @@
 EXTERNAL gibFund(kennung)
 EXTERNAL beginnePartie(begegnung)
 
+VAR tageszeit = "tag"
 VAR set1GelobtGesehen = false
 VAR ambroseSprichtWieder = false
 VAR simultanGedankt = false
@@ -42,7 +43,7 @@ VAR amplatz = true
 }
 
 === schild_ruine ===
-Durch das Dach fällt Regen. An der Wand lehnt das Schild vom Eingang, die Buchstaben halb abgeblättert. #sprecher:erzaehler
+Durch das Loch im Dach tropft es. An der Wand lehnt das Schild vom Eingang, die Buchstaben halb abgeblättert. #sprecher:erzaehler
 „Maison de Musique. Club d'Échecs, depuis 1889.“ Darunter Schlamm, bis auf Kniehöhe. #sprecher:erzaehler
 -> END
 
@@ -75,7 +76,7 @@ Seit 1889. Und wieder. #sprecher:odile #stimmung:froh
 {not amplatz: -> blaeser_unterwegs}
 {
 - not musikhausOffen:
-    In der Ruine liegt ein verbeultes Notenpult. Noch spielt hier niemand. #sprecher:erzaehler
+    In der Ruine liegt ein verbeultes Notenpult. Nur eine Bläserin übt zwischen Kisten und Planen; Schach gibt es erst, wenn das Musikhaus wieder offen ist. #sprecher:erzaehler
     -> END
 - not blaeserGetroffen: -> blaeser_regel
 - not (ausgangPortDelacroixSchach960Set1 == "sieg" or ausgangPortDelacroixSchach960Set1 == "remis"): -> blaeser_set1
@@ -170,11 +171,11 @@ Sie gibt dir ein zerknittertes Blatt: neben jedem Lied eine Nummer zwischen 0 un
     -> END
 }
 {angesehenLochImDach:
-    Durch das Loch im Dach fällt Licht auf die nassen Dielen. #sprecher:erzaehler
+    {tageszeit == "nacht" or tageszeit == "abend":Durch das Loch im Dach sieht man dunklen Himmel über den nassen Dielen.|Durch das Loch im Dach fällt Licht auf die nassen Dielen.} #sprecher:erzaehler
     -> END
 }
 ~ angesehenLochImDach = true
-Über dir ein Loch im Dach, so groß wie ein Tisch. Ein Lichtstreifen fällt auf die Dielen, mitten in eine Pfütze. #sprecher:erzaehler
+Über dir ein Loch im Dach, so groß wie ein Tisch. {tageszeit == "nacht" or tageszeit == "abend":Durch das Loch sieht man dunklen Himmel. Es tropft in eine Pfütze auf den Dielen.|Ein Lichtstreifen fällt auf die Dielen, mitten in eine Pfütze.} #sprecher:erzaehler
 {ambroseSprichtWieder and not abschiedGesehen: Früher hat hier jemand Trompete gespielt, bis die Fenster zitterten. Jetzt zittert nur das Wasser. #sprecher:ambrose #stimmung:fern}
 -> END
 
@@ -254,6 +255,6 @@ Sie gibt dir ein zerknittertes Blatt: neben jedem Lied eine Nummer zwischen 0 un
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === blaeser_unterwegs ===
-Die Bläserin sitzt in der Turnhalle auf der Bank, die Posaune quer über den Knien, und sieht beim Spielen zu. #sprecher:erzaehler
+Die Bläserin sitzt in der Turnhalle auf der Bank, die Posaune quer über den Knien, und sieht den Kindern zu, die um die Bretter rennen. #sprecher:erzaehler
 Üben darf ich hier nicht, sagt Miss Odile. Also höre ich zu. Ist auch Musik. #sprecher:blaeser #stimmung:lacht
 -> END

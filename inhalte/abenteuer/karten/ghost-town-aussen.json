@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 143,
+ "nextobjectid": 145,
  "layers": [
   {
    "id": 1,
@@ -9793,8 +9793,8 @@
      "id": 140,
      "name": "gt7SteinRot",
      "type": "moebel",
-     "x": 752,
-     "y": 336,
+     "x": 832,
+     "y": 304,
      "width": 48,
      "height": 32,
      "rotation": 0,
@@ -9803,7 +9803,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 360
+       "value": 328
       },
       {
        "name": "kollision",
@@ -9850,6 +9850,57 @@
        "name": "tiefe",
        "type": "int",
        "value": 616
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 143,
+     "name": "caBus",
+     "type": "moebel",
+     "x": 704,
+     "y": 320,
+     "width": 112,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 376
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht grabGesehen"
+      }
+     ]
+    },
+    {
+     "id": 144,
+     "name": "gt12AmbossHufeisen",
+     "type": "moebel",
+     "x": 176,
+     "y": 336,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 344
       },
       {
        "name": "kollision",

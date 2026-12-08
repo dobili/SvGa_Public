@@ -3529,6 +3529,13 @@
           "musik_nacht": "musik/silicon-bay.nacht.m4a"
         },
         {
+          "kennung": "siliconBay.eisenwaren",
+          "datei": "karten/silicon-bay-eisenwaren.json",
+          "name": "ort.siliconBay.eisenwaren",
+          "innen": true,
+          "musik": "musik/silicon-bay.m4a"
+        },
+        {
           "kennung": "siliconBay.akademie",
           "datei": "karten/silicon-bay-akademie.json",
           "name": "ort.siliconBay.akademie",
@@ -3868,9 +3875,27 @@
         },
         {
           "name": "eisenwaren",
-          "karte": "siliconBay.altstadt",
+          "karte": "siliconBay.eisenwaren",
           "art": "dialog",
           "dialog": "silicon-bay-aussen.eisenwaren"
+        },
+        {
+          "name": "eisenwarenTuer",
+          "karte": "siliconBay.altstadt",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "siliconBay.eisenwaren",
+            "ausloeser": "eisenwarenAusgang"
+          }
+        },
+        {
+          "name": "eisenwarenAusgang",
+          "karte": "siliconBay.eisenwaren",
+          "art": "uebergang",
+          "ziel": {
+            "karte": "siliconBay.altstadt",
+            "ausloeser": "eisenwarenTuer"
+          }
         },
         {
           "name": "plattenladenTuer",
@@ -4884,6 +4909,17 @@
           "dialog": "desert-springs-garage.mira",
           "gegner": "desertSprings.mira",
           "wenn": "versoehnungGesehen"
+        },
+        {
+          "kennung": "desertSprings.mamaZug",
+          "name": "figur.mutter.name",
+          "sprite": "figuren/mutter.png",
+          "dialog": "desert-springs-aussen.bahnhof",
+          "wenn": "abendMotelGesehen und nicht endeAkt3Gesehen",
+          "auftritt": {
+            "wartet": "nicht endeAkt3Gesehen",
+            "von": "antiquariatTuer"
+          }
         },
         {
           "kennung": "desertSprings.tomas",
@@ -7250,6 +7286,17 @@
           "dialog": "weg-ghost-capital.abe"
         },
         {
+          "kennung": "wegGhostCapital.abeWaerterhaus",
+          "name": "figur.abe.name",
+          "sprite": "figuren/abe.png",
+          "dialog": "weg-ghost-capital.abe",
+          "wenn": "nicht linseGefunden",
+          "auftritt": {
+            "wartet": "nicht linseGefunden",
+            "von": "waerterhausAusgang"
+          }
+        },
+        {
           "kennung": "wegGhostCapital.odette",
           "name": "figur.odette.name",
           "sprite": "figuren/odette.png",
@@ -7311,7 +7358,7 @@
         },
         {
           "name": "fundLinse",
-          "karte": "wegGhostCapital.leuchtturm",
+          "karte": "wegGhostCapital.waerterhaus",
           "art": "gegenstand",
           "dialog": "weg-ghost-capital.fund_linse"
         },
@@ -7517,7 +7564,22 @@
           "kennung": "capitalArena.grahamHale",
           "name": "figur.grahamHale.name",
           "sprite": "figuren/graham-hale.png",
-          "dialog": "capital-arena-halle.graham_hale"
+          "dialog": "capital-arena-halle.graham_hale",
+          "wenn": "nicht finaleBesprochen oder abschiedGesehen"
+        },
+        {
+          "kennung": "capitalArena.victorAbschied",
+          "name": "figur.victor.name",
+          "sprite": "figuren/victor.png",
+          "dialog": "capital-arena-aussen.victor_abschied",
+          "wenn": "finaleBesprochen und nicht abschiedGesehen"
+        },
+        {
+          "kennung": "capitalArena.grahamAbschied",
+          "name": "figur.grahamHale.name",
+          "sprite": "figuren/graham-hale.png",
+          "dialog": "capital-arena-aussen.graham_abschied",
+          "wenn": "finaleBesprochen und nicht abschiedGesehen"
         },
         {
           "kennung": "capitalArena.bea",
@@ -7559,7 +7621,7 @@
           "name": "figur.victor.name",
           "sprite": "figuren/victor.png",
           "dialog": "capital-arena-halle.victor",
-          "wenn": "ankunftCapitalArenaGesehen",
+          "wenn": "ankunftCapitalArenaGesehen und (nicht finaleBesprochen oder abschiedGesehen)",
           "gegner": "capitalArena.victor"
         },
         {

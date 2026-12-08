@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 10,
+  "angelegt": "2026-11-20T10:00:00.000Z",
+  "einstellungen": {
+    "brettfarben": "holz",
+    "strenge": "streng",
+    "figurensatz": "buch",
+    "ton": "an",
+    "vorWerkzeugen": "aus",
+    "maia": "an"
+  },
+  "lernstand": {
+    "2": [0, 1],
+    "6": [3]
+  },
+  "fortschritt": {
+    "gesehen": {
+      "1.1": "2026-11-01T09:00:00.000Z"
+    },
+    "uebungen": {},
+    "trainer": {},
+    "warum": {},
+    "eingeschaetzt": {
+      "2.3": "2026-11-02T09:00:00.000Z"
+    }
+  },
+  "letzteSicherung": "2026-11-10T09:00:00.000Z",
+  "spiel": {
+    "laufend": null,
+    "probe": null,
+    "partien": [
+      {
+        "partie": {
+          "id": "p1",
+          "begonnen": "2026-11-20T10:00:00.000Z",
+          "einstellung": {
+            "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+            "eigeneFarbe": "white",
+            "stufe": 4,
+            "stufenJePhase": {
+              "eroeffnung": 4,
+              "mittelspiel": 4,
+              "endspiel": 4
+            },
+            "uhr": {
+              "grundzeitMs": 900000,
+              "zuschlagMs": 10000
+            },
+            "ruecknahmeErlaubt": true,
+            "abbildung": "1.26",
+            "eroeffnung": null,
+            "gegner": "engine",
+            "bot": null,
+            "hilfen": {
+              "symbole": true,
+              "werkzeuge": true
+            },
+            "gewertet": true
+          },
+          "zuege": [
+            {
+              "san": "e4",
+              "von": "leser",
+              "quelle": "leser",
+              "fehler": null,
+              "verlust": 0
+            },
+            {
+              "san": "f6",
+              "von": "engine",
+              "quelle": "fehler",
+              "fehler": "ungenau",
+              "verlust": 0.8
+            },
+            {
+              "san": "Qh5+",
+              "von": "leser",
+              "quelle": "leser",
+              "fehler": null,
+              "verlust": 0
+            }
+          ],
+          "ruecknahmen": 0,
+          "uhr": {
+            "restMs": {
+              "white": 900000,
+              "black": 900000
+            },
+            "laeuft": null,
+            "seitMs": 0
+          },
+          "ende": {
+            "art": "aufgabe",
+            "sieger": "white"
+          }
+        },
+        "werte": [],
+        "beste": [],
+        "abstaende": [],
+        "varianten": []
+      }
+    ],
+    "vorlieben": {
+      "gegner": "engine",
+      "bot": null,
+      "hilfen": {
+        "symbole": true,
+        "werkzeuge": true
+      },
+      "gewertet": true,
+      "stufe": 1,
+      "stufenJePhase": {
+        "eroeffnung": 1,
+        "mittelspiel": 1,
+        "endspiel": 1
+      },
+      "uhr": null,
+      "ruecknahmeErlaubt": true,
+      "ruhigeAnsicht": false,
+      "erlaubteFehlerarten": [
+        "figurHaengen",
+        "schlagreflex",
+        "verfruehteDame",
+        "koenigMitte",
+        "taktikUebersehen",
+        "drohungIgnoriert",
+        "tempoverlust",
+        "bauernraub",
+        "koenigsschild",
+        "falscherAbtausch",
+        "koenigPassiv",
+        "bauernvorstoss",
+        "pattGesetzt",
+        "bauerEingestellt",
+        "schlagVerpasst",
+        "bauernzugOhneNot",
+        "koenigszugOhneNot",
+        "ungenau"
+      ],
+      "blindeFlecken": []
+    },
+    "wertung": [],
+    "eigeneGegner": [],
+    "besiegt": {
+      "blitz": [],
+      "rapid": [],
+      "classical": []
+    }
+  },
+  "karten": {
+    "k1-angriffsregel:3": {
+      "kasten": 2,
+      "faellig": "2026-11-21T20:00:00.000Z",
+      "verlauf": []
+    }
+  },
+  "fehler": [
+    {
+      "id": "f1",
+      "datum": "2026-10-18T08:00:00.000Z",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "satz": "Schach übersehen",
+      "fehlerart": 1
+    }
+  ],
+  "sammlung": [
+    {
+      "id": "s1",
+      "datum": "2026-10-18T08:00:00.000Z",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "herkunft": "abbildung",
+      "quelle": "2.2",
+      "eroeffnung": "Spanische Partie",
+      "plan": "Druck auf e5",
+      "notiz": ""
+    }
+  ],
+  "zugErraten": {},
+  "planstand": null,
+  "profil": {
+    "name": "Kim",
+    "bild": null
+  },
+  "variationen": [
+    {
+      "id": "var-1",
+      "titel": "Petroff-Falle",
+      "angelegt": "2026-11-01T10:00:00.000Z",
+      "geaendert": "2026-11-01T10:05:00.000Z",
+      "quelle": {
+        "art": "abbildung",
+        "nummer": "2.40"
+      },
+      "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "startpfad": ["e4"],
+      "start": {},
+      "zuege": [
+        {
+          "zug": "e4",
+          "weiter": [
+            {
+              "zug": "e5",
+              "weiter": []
+            }
+          ]
+        }
+      ],
+      "kommentar": "Warum Sxe4 nicht geht",
+      "legende": {},
+      "analysiert": false
+    }
+  ],
+  "themen": {},
+  "aktivitaet": {},
+  "verdient": {},
+  "rekorde": {},
+  "duelle": {},
+  "rivale": null,
+  "wochen": {
+    "ziel": null,
+    "auftraege": null
+  },
+  "fundstuecke": [],
+  "uebungsplan": null,
+  "ziele": {
+    "angeheftet": [],
+    "erreicht": []
+  }
+}

@@ -91,7 +91,7 @@ Ich fand, er sieht nett aus. #sprecher:henri #stimmung:laechelt
     -> tuer
 }
 {versoehnungGesehen:
-    Ambrose steht neben dir vor dem Foto. Er sagt lange nichts. #sprecher:erzaehler #musik:aus #pause:2
+    Ambrose steht neben dir vor dem Foto. Er sagt lange nichts. #sprecher:erzaehler #musik:aus #pause:2 #geist:ambrose
 - else:
     Der Deckel des Geigenkastens ist zu. Du hast ihn nicht angerührt. #sprecher:erzaehler #musik:aus #pause:2
 }

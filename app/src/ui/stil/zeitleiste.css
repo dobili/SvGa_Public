@@ -240,6 +240,16 @@
   color: var(--gold-text);
 }
 
+/* Uhrstand und Bedenkzeit des Zuges (Wunsch des Autors, 8.12.2026): klein und leise. */
+.zeitleiste-zugzeit {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin: 2px 0 0;
+  color: var(--text-leise);
+  font-size: var(--groesse-klein);
+}
+
 .zeitleiste-zusatz {
   margin: 0 0 4px;
   color: var(--text-leise);

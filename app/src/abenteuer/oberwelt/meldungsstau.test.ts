@@ -31,6 +31,19 @@ describe("mitMeldung", () => {
   });
 });
 
+describe("mitMeldung: keine doppelte Meldung (Spieltest Akt 4, Bündel H)", () => {
+  it("lässt dieselbe Meldung wie die gezeigte weg", () => {
+    const stau = mitMeldung(LEERER_STAU, TESTTEAM, false);
+    expect(mitMeldung(stau, { ...TESTTEAM }, false)).toBe(stau);
+  });
+
+  it("lässt dieselbe Meldung wie die zuletzt wartende weg, eine andere reiht sich an", () => {
+    const stau = mitMeldung(mitMeldung(LEERER_STAU, FUND, true), TESTTEAM, true);
+    expect(mitMeldung(stau, TESTTEAM, true).wartend).toEqual([FUND, TESTTEAM]);
+    expect(mitMeldung(stau, ERLEDIGT, true).wartend).toEqual([FUND, TESTTEAM, ERLEDIGT]);
+  });
+});
+
 describe("nachDialog und ohneGezeigte", () => {
   it("zeigt nach dem Dialog alle Meldungen in ihrer Reihenfolge, eine je „Weiter“", () => {
     let stau = LEERER_STAU;

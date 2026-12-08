@@ -40,41 +40,49 @@ VAR spieltBotNele = false
 VAR ausgangHerausfordererNele = ""
 VAR siegeHerausfordererNele = 0
 VAR partienHerausfordererNele = 0
+VAR remisHerausfordererNele = 0
 VAR getroffenBotLars = false
 VAR spieltBotLars = false
 VAR ausgangHerausfordererLars = ""
 VAR siegeHerausfordererLars = 0
 VAR partienHerausfordererLars = 0
+VAR remisHerausfordererLars = 0
 VAR getroffenBotJana = false
 VAR spieltBotJana = false
 VAR ausgangHerausfordererJana = ""
 VAR siegeHerausfordererJana = 0
 VAR partienHerausfordererJana = 0
+VAR remisHerausfordererJana = 0
 VAR getroffenBotFrauDemir = false
 VAR spieltBotFrauDemir = false
 VAR ausgangHerausfordererFrauDemir = ""
 VAR siegeHerausfordererFrauDemir = 0
 VAR partienHerausfordererFrauDemir = 0
+VAR remisHerausfordererFrauDemir = 0
 VAR getroffenBotJohanna = false
 VAR spieltBotJohanna = false
 VAR ausgangHerausfordererJohanna = ""
 VAR siegeHerausfordererJohanna = 0
 VAR partienHerausfordererJohanna = 0
+VAR remisHerausfordererJohanna = 0
 VAR getroffenBotMarco = false
 VAR spieltBotMarco = false
 VAR ausgangHerausfordererMarco = ""
 VAR siegeHerausfordererMarco = 0
 VAR partienHerausfordererMarco = 0
+VAR remisHerausfordererMarco = 0
 VAR getroffenBotKatrin = false
 VAR spieltBotKatrin = false
 VAR ausgangHerausfordererKatrin = ""
 VAR siegeHerausfordererKatrin = 0
 VAR partienHerausfordererKatrin = 0
+VAR remisHerausfordererKatrin = 0
 VAR getroffenBotFrauRomero = false
 VAR spieltBotFrauRomero = false
 VAR ausgangHerausfordererFrauRomero = ""
 VAR siegeHerausfordererFrauRomero = 0
 VAR partienHerausfordererFrauRomero = 0
+VAR remisHerausfordererFrauRomero = 0
 
 // ---------------------------------------------------------------- gemeinsam
 
@@ -170,7 +178,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Wall held. Mistake punished. That's how it goes at the gate. #sprecher:botNele #stimmung:laechelt
     }
 - ausgangHerausfordererNele == "remis":
-    A draw. Nobody gets through. #sprecher:botNele #stimmung:laechelt
+    {remisHerausfordererNele >= 2:Another draw. Nobody gets through.|A draw. Nobody gets through.} #sprecher:botNele #stimmung:laechelt
 - else:
     Then I'll keep standing guard. #sprecher:botNele #stimmung:neutral
     -> END
@@ -268,7 +276,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Patience. That's all it takes. #sprecher:botLars #stimmung:laechelt
     }
 - ausgangHerausfordererLars == "remis":
-    A draw. Like against my brother. #sprecher:botLars #stimmung:laechelt
+    {remisHerausfordererLars >= 2:Another draw. Like against my brother.|A draw. Like against my brother.} #sprecher:botLars #stimmung:laechelt
 - else:
     Fine. The stone isn't going anywhere. #sprecher:botLars #stimmung:neutral
     -> END
@@ -366,7 +374,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         The elegant solution! Did you see it? #sprecher:botJana #stimmung:lacht
     }
 - ausgangHerausfordererJana == "remis":
-    A draw. Half dream, half reality. #sprecher:botJana #stimmung:laechelt
+    {remisHerausfordererJana >= 2:Another draw. Half dream, half reality.|A draw. Half dream, half reality.} #sprecher:botJana #stimmung:laechelt
 - else:
     Then I'll dream a little longer. #sprecher:botJana #stimmung:neutral
     -> END
@@ -464,7 +472,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Endgame, as planned. Thank you. #sprecher:botFrauDemir #stimmung:laechelt
     }
 - ausgangHerausfordererFrauDemir == "remis":
-    A draw. The numbers come out even. #sprecher:botFrauDemir #stimmung:laechelt
+    {remisHerausfordererFrauDemir >= 2:Another draw. The numbers come out even.|A draw. The numbers come out even.} #sprecher:botFrauDemir #stimmung:laechelt
 - else:
     All right. I'll keep drawing. #sprecher:botFrauDemir #stimmung:neutral
     -> END
@@ -562,7 +570,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Full speed ahead! Worked out! #sprecher:botJohanna #stimmung:lacht
     }
 - ausgangHerausfordererJohanna == "remis":
-    A draw. Braked just before the wall. #sprecher:botJohanna #stimmung:laechelt
+    {remisHerausfordererJohanna >= 2:Another draw. Braked just before the wall.|A draw. Braked just before the wall.} #sprecher:botJohanna #stimmung:laechelt
 - else:
     Okay, I'll skate another lap. #sprecher:botJohanna #stimmung:neutral
     -> END
@@ -660,7 +668,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Theory wins. Like in the museum. #sprecher:botMarco #stimmung:laechelt
     }
 - ausgangHerausfordererMarco == "remis":
-    A draw. An exhibit for the display case. #sprecher:botMarco #stimmung:laechelt
+    {remisHerausfordererMarco >= 2:Another draw. An exhibit for the display case.|A draw. An exhibit for the display case.} #sprecher:botMarco #stimmung:laechelt
 - else:
     Off to the tour, then. It's about to start. #sprecher:botMarco #stimmung:neutral
     -> END
@@ -758,7 +766,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Queen out front, and bam. That's how I like it. #sprecher:botKatrin #stimmung:lacht
     }
 - ausgangHerausfordererKatrin == "remis":
-    A draw. The queen got stuck. #sprecher:botKatrin #stimmung:laechelt
+    {remisHerausfordererKatrin >= 2:Another draw. The queen got stuck.|A draw. The queen got stuck.} #sprecher:botKatrin #stimmung:laechelt
 - else:
     That's okay. I've got wrenching to do anyway. #sprecher:botKatrin #stimmung:neutral
     -> END
@@ -856,7 +864,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Material is material. Enjoy your meal. #sprecher:botFrauRomero #stimmung:lacht
     }
 - ausgangHerausfordererFrauRomero == "remis":
-    A draw. Same amount on both plates. #sprecher:botFrauRomero #stimmung:laechelt
+    {remisHerausfordererFrauRomero >= 2:Another draw. Same amount on both plates.|A draw. Same amount on both plates.} #sprecher:botFrauRomero #stimmung:laechelt
 - else:
     Then I'll keep stirring. #sprecher:botFrauRomero #stimmung:neutral
     -> END

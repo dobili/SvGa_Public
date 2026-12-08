@@ -16,7 +16,19 @@
     // Eine unbekannte Adresse liefert die Startseite des Buches aus (Entscheidung 15.10.2026:
     // Startseite unter /, App unter /app/, beides auf derselben Domain).
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/admin", "/admin/*"],
+    // Seit 8.12.2026 auch die Startseiten, die App-Seite und das Manifest: Weiche nach Domain
+    // (worker/domains.ts: englische Buchdomain, www., alte Spieladresse). Nur diese wenigen
+    // Seiten, nicht die Dateien der App.
+    "run_worker_first": [
+      "/api/*",
+      "/admin",
+      "/admin/*",
+      "/",
+      "/index.html",
+      "/app/",
+      "/app/index.html",
+      "/manifest.webmanifest",
+    ],
   },
   // Datenbank des Dashboards (vom Autor am 24.10.2026 angelegt; die ID ist kein Geheimnis).
   "d1_databases": [

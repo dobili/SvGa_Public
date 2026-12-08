@@ -49,6 +49,14 @@ const STAND = {
 };
 
 describe("standNachPartie", () => {
+  it("stellt die Spieluhr um die Dauer der Partie weiter, beim Abbruch nicht", () => {
+    const vorher = STAND.spieluhr ?? 8 * 60;
+    const sieg = standNachPartie(STAND, ergebnis("sieg"), DATEN);
+    expect(sieg.stand.spieluhr).toBeGreaterThan(vorher);
+    const abbruch = standNachPartie(STAND, ergebnis("abgebrochen"), DATEN);
+    expect(abbruch.stand.spieluhr ?? vorher).toBe(vorher);
+  });
+
   it("gibt beim Sieg gegen den Clubchef ohne Karten Gold, protokolliert und setzt Variablen", () => {
     const r = standNachPartie(STAND, ergebnis("sieg"), DATEN);
     expect(r.nadel).toBe("gold");
@@ -62,6 +70,7 @@ describe("standNachPartie", () => {
       siegeMapleFallsClubkampf: 1,
       partienMapleFallsClubkampf: 1,
       zuegeMapleFallsClubkampf: 20,
+      endeMapleFallsClubkampf: "",
       nadelMapleFalls: 3,
     });
   });

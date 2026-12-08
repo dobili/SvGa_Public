@@ -35,26 +35,19 @@ function rueckeNach(stau: Meldungsstau): Meldungsstau {
 }
 
 /**
- * Steht dieselbe Meldung schon da oder wartet sie schon? Spieltest P6 Akt 2 (8.12.2026): „Erledigt:
- * Der letzte Tisch“, „Neu im Tagebuch: Mamas Turnierheft“ und „Erledigt: Der Stahlwerker-Club“
- * kamen zweimal hintereinander, weil dasselbe Ereignis aus Knoten und Dialogende gemeldet wurde.
- * Eine gleichlautende Meldung bringt nichts Neues; sie fällt weg.
- */
-function schonDa(stau: Meldungsstau, neu: Meldung): boolean {
-  const gleich = (m: Meldung | null) => m !== null && m.text === neu.text && m.bild === neu.bild;
-  return gleich(stau.gezeigt) || stau.wartend.some(gleich);
-}
-
-/**
  * Eine neue Meldung. Ohne offenen Dialog ersetzt sie die gezeigte, wie bisher; warten aber noch
  * Meldungen aus einem Dialog, stellt sie sich hinten an, damit keine verloren geht. Mit offenem
- * Dialog wartet sie immer. Eine gleichlautende Meldung, die schon steht oder wartet, fällt weg.
+ * Dialog wartet sie immer.
  * Eingaben: Stau, Meldung, ob ein Dialog offen ist. Ausgabe: der neue Stau.
  * Beispiel: Im Gespräch mit der Truppe beginnt die Quest „Das Testteam“ → die Meldung wartet;
  * `nachDialog` zeigt sie nach „Später.“.
+ * Sonderfall: Dieselbe Meldung wie die zuletzt gezeigte oder wartende fällt weg. Warum: Im
+ * Spieltest Akt 4 (Bündel H, 8.12.2026) kamen „Neu im Tagebuch: …“ und „Simultan beendet“ zweimal
+ * direkt hintereinander; zweimal derselbe Text ist nie gewollt.
  */
 export function mitMeldung(stau: Meldungsstau, neu: Meldung, dialogOffen: boolean): Meldungsstau {
-  if (schonDa(stau, neu)) return stau;
+  const letzte = stau.wartend.at(-1) ?? stau.gezeigt;
+  if (letzte?.text === neu.text && letzte.bild === neu.bild) return stau;
   if (dialogOffen || stau.wartend.length > 0) return { ...stau, wartend: [...stau.wartend, neu] };
   return { gezeigt: neu, wartend: [] };
 }

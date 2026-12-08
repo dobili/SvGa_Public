@@ -91,8 +91,8 @@ Mein Trainer sagt, ich darf mit niemandem spielen, der nicht im Plan steht. #spr
 === victor_bergstation ===
 ~ victorBergstationGesprochen = true
 Unter der Plattform liegen die Wolken im Tal wie Milch in einer Schüssel. Die Gipfel ragen daraus hervor wie Inseln. #sprecher:erzaehler #musik:aus
-{rivale} sitzt am Geländer, die Knie angezogen, nur im Hemd. Die weiße Jacke liegt neben {rv_ihm}. #sprecher:erzaehler
-* [Dich zwei Meter weiter hinsetzen]
+{rivale} lehnt am Geländer, nur im Hemd, die weiße Jacke über dem Arm. #sprecher:erzaehler
+* [Dich zwei Meter weiter ans Geländer stellen]
 - Du sagst nichts. Von Mrs. Okafor hast du gelernt, wie man das macht. #sprecher:erzaehler
 Hinter dem Glastor dreht sich das Rad, eine Gondel fährt hinunter. #sprecher:erzaehler
 Ich war fünf, da hat er mir das erste Brett hingestellt. Das Einzige, bei dem man immer weiß, wer besser ist. #sprecher:victor #stimmung:nachdenklich
@@ -126,7 +126,7 @@ Du nimmst die Figuren herunter, eine nach der anderen, und merkst dir, wo sie hi
 + [„Ohne Uhr. Ohne Gerät. Es zählt für nichts.“]
 - Das ist ein Kinderbrett. #sprecher:victor #stimmung:nachdenklich
 + [„Juno verliert darauf seit Jahren, und es geht ihr gut.“]
-- {rv_Er} sieht dich an. Dann rückt {rv_er} herüber. #sprecher:erzaehler
+- {rv_Er} sieht dich an. Dann kommt {rv_er} herüber. #sprecher:erzaehler
 ~ victorReisebrettBereit = true
 ~ beginnePartie("summitCity.victorFrei")
 -> END
@@ -180,7 +180,7 @@ Was sagt er? #sprecher:victor #stimmung:ueberrascht #pause:2
 * [„Wer?“]
 - Der, mit dem du redest. Ich hab dir geschrieben, dass ich dir glaube. #sprecher:victor #stimmung:nachdenklich
 Wegen des Bretts. #sprecher:victor #stimmung:nachdenklich
-Du siehst zu Ambrose. Er nickt. #sprecher:erzaehler #pause
+Du siehst zu Ambrose. Er nickt. #sprecher:erzaehler #pause #geist:ambrose
 * [„Er sagt, dein Vorfahr war gewissenhaft und unerträglich.“]
 - Und dass er ein Leben und länger auf diesen Zug gewartet hat. #sprecher:erzaehler
 Wie ist er? Der Zug. #sprecher:victor #stimmung:laechelt

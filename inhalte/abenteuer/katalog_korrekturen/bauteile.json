@@ -9276,6 +9276,26 @@
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
   },
+  "iw12StahlbrueckeQuer10": {
+    "bauteile": [
+      {
+        "typ": "gelaender",
+        "rahmen": [0, 0, 160, 6],
+        "hinweis": "Brüstung hinten"
+      },
+      {
+        "typ": "bruecke",
+        "rahmen": [0, 6, 160, 74],
+        "hinweis": "Gehwege und Fahrbahn, begehbar"
+      },
+      {
+        "typ": "gelaender",
+        "rahmen": [0, 74, 160, 84],
+        "hinweis": "Brüstung vorn mit Brückenkante"
+      }
+    ],
+    "geprueft": "Claude, 8.12.2026: gleiche Form wie iw8StrassenbrueckeGehwegQuer10, nur Geländer umgefärbt"
+  },
   "iw8Werkstatt": {
     "bauteile": [
       {

@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 220,
+ "nextobjectid": 221,
  "layers": [
   {
    "id": 1,
@@ -24878,6 +24878,34 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      }
+     ]
+    },
+    {
+     "id": 220,
+     "name": "sd12Muschel",
+     "type": "moebel",
+     "x": 1700,
+     "y": 402,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht muschelGefunden"
       }
      ]
     }

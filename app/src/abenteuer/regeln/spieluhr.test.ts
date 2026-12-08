@@ -2,11 +2,12 @@
 import { describe, expect, it } from "vitest";
 import {
   MINUTEN_JE_TAG,
+  START_SPIELMINUTE,
   naechsteStunde,
   phase,
   rueckeVor,
   spieltag,
-  START_SPIELMINUTE,
+  spieluhrNachPartie,
   stundeAus,
   stundeJetzt,
   uhrNachAngabe,
@@ -79,5 +80,14 @@ describe("Spieluhr im gespeicherten Stand (23.11.2026)", () => {
       JSON.parse(JSON.stringify(leererAbenteuerstand(jetzt, "Kim", 600, false))),
     );
     expect(alt?.spieluhr).toBeUndefined();
+  });
+});
+
+describe("spieluhrNachPartie (Spieltest Akt 3 und 4: 13 Partien um 19 Uhr)", () => {
+  const neunzehn = 19 * 60;
+  it("rückt eine Minute je Zug vor, mindestens 10, höchstens 60", () => {
+    expect(spieluhrNachPartie(neunzehn, 60)).toBe(neunzehn + 30);
+    expect(spieluhrNachPartie(neunzehn, 3)).toBe(neunzehn + 10);
+    expect(spieluhrNachPartie(neunzehn, 200)).toBe(neunzehn + 60);
   });
 });

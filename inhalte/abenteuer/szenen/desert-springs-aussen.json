@@ -52,7 +52,7 @@
     "...kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkq..............",
     "...kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkqpppppppppp....",
     "...kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkqkkkkkkkkkkkkkk",
-    "...kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkqkkkkkkkkkkkkkk",
+    "...kkkk......kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkqkkkkkkkkkkkkkk",
     "............................................................",
     "............................................................",
     "............................................................",
@@ -758,6 +758,23 @@
       "moebel": "mf27DachLuke",
       "auf": "tankstelle",
       "versatz": [68, -45]
+    },
+    {
+      "moebel": "wdsPoolKakteen",
+      "feld": [7, 33]
+    },
+    {
+      "moebel": "sd6Liegestuhl",
+      "feld": [9, 30]
+    },
+    {
+      "moebel": "sb8Beistelltisch",
+      "feld": [11, 30],
+      "id": "motelTisch"
+    },
+    {
+      "moebel": "ds12Fernschachbrief",
+      "auf": "motelTisch"
     }
   ],
   "ausloeser": [
@@ -814,6 +831,11 @@
     }
   ],
   "figuren": [
+    {
+      "name": "mamaZug",
+      "feld": [33, 8],
+      "blick": "unten"
+    },
     { "name": "botMelek", "feld": [40, 21] },
     { "name": "botFrauSommer", "feld": [41, 31] },
     {

@@ -1231,8 +1231,8 @@
       "feld": [71, 22]
     },
     {
-      "name": "eisenwaren",
-      "feld": [25, 41]
+      "name": "eisenwarenTuer",
+      "feld": [23, 41]
     },
     {
       "name": "plattenladenTuer",

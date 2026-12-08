@@ -17,6 +17,7 @@ import type { Color } from "chessops/types";
 import type { BlinderFleck } from "../engine/blindeFlecken";
 import type { Fehlerart } from "../engine/fehlerart";
 import type { Stufennummer } from "../engine/stufen";
+import type { Wertungstempo } from "./elomodell";
 import type { Phase } from "../schach/phase";
 import { partieendeDurchZeit, partieendeNach, type Partieende } from "./ergebnis";
 import { makeFen } from "chessops/fen";
@@ -196,6 +197,8 @@ export interface Partiezug {
   readonly verlust: number;
   /** Bei Zügen der Engine: die Stufe, mit der sie diesen Zug gespielt hat. */
   readonly stufe?: Stufennummer;
+  /** Restzeit des Ziehenden beim Ziehen, vor dem Zuschlag (spiel/zugzeiten.ts); ohne Uhr fehlt sie. */
+  readonly uhrMs?: number;
 }
 
 export interface Partie {
@@ -208,6 +211,8 @@ export interface Partie {
   readonly ruecknahmen: number;
   readonly uhr: Uhrstand | null;
   readonly ende: Partieende | null;
+  /** Zeitklasse der Wertung, am Ende nach der genutzten Zeit festgelegt (spiel/genutztezeit.ts). */
+  readonly zeitklasse?: Wertungstempo;
 }
 
 /**

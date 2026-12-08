@@ -83,7 +83,7 @@
     },
     {
       "moebel": "cr7WegweiserStaedte",
-      "feld": [28, 16]
+      "feld": [28, 15]
     },
     {
       "moebel": "cc3ZaunEnde",
@@ -944,7 +944,7 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "fz11BusAb",
+      "moebel": "cr12WerksbusRost",
       "feld": [4, 28],
       "bauteil_ok": true
     },
@@ -1256,6 +1256,16 @@
         "von": "34,1",
         "bis": "60,6",
         "verhalten": "fliegen"
+      }
+    },
+    {
+      "name": "rinderRand",
+      "typ": "tier",
+      "feld": [60, 27],
+      "eigenschaften": {
+        "von": "59,26",
+        "bis": "62,27",
+        "verhalten": "ausweichen"
       }
     },
     {

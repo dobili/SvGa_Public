@@ -672,6 +672,18 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### App: Website, erster Start und Rundgang
 
+- [ ] N3043. **Drei Webseiten (8.12.2026):** Erst nach dem Einrichten in Cloudflare (Teil 2,
+      W1). Auf dem Handy nacheinander öffnen:
+      chessfare.com: Logo, ein Satz, „Bald bei Google Play“, Geschichte, Merkmale, Fotos aus dem
+      Spiel, das Buch mit Thalia, Amazon und ISBN (kein Link auf schach-von-grund-auf.com), „Für
+      Eltern und Lehrkräfte“, ganz unten „Jetzt schon spielen“; oben „English“ wechselt auf
+      chessfare.com/en/.
+      chess-from-the-ground-up.com: englische Buchseite mit englischem Cover, bei den Shops
+      Platzhalter („link to follow“), Vorzüge von App und Spiel mit Fotos; „Open the app“ startet
+      die App auf Englisch.
+      schach-von-grund-auf.com: nach den Shops neu „Was die App kann“ und „Chessfare: das
+      Schach-Abenteuer in der App“ mit Fotos, oben „English“.
+      Stimmen Texte und Reihenfolge? Gibt es einen Satz, den du anders willst?
 - [ ] N2156. **Website, Shops:** Fehlt auf schach-von-grund-auf.com neben „bei Thalia“ und „bei
       Amazon“ ein Shop (etwa der Verlag)? Vorgeprüft: Links, ISBN, Lizenzen-Link, Wortlaut im
       Impressum (GPL „oder jeder späteren Version“) und Absatz zum Teilen im Datenschutz.
@@ -714,6 +726,21 @@ einige Sekunden.
       Tablet gut an?
       Vorgeprüft: Karten lesbar, die nächste schaut rechts hervor, wirkt nicht wie ein Formular;
       Zähler, Pfeile, Phasenkarten, hell, dunkel, quer (Chromium, Handygröße).
+- [ ] N3044. **Zeitklasse nach genutzter Zeit:** Eine gewertete Partie mit „Klassisch 30 + 20“
+      gegen einen schwachen Bot schnell herunterspielen (mindestens 20 eigene Züge, zusammen nur
+      wenige Minuten), dann aufgeben. Steht in „Zuletzt gespielt“ (Partienliste) „gewertet als
+      Blitz“, und bewegt sich im Profil die Blitz-Wertung statt der klassischen? Danach unter
+      Einstellungen, „Bots und Wertung“, den Schalter „Zeitklasse nach genutzter Zeit“ ausschalten
+      und dasselbe noch einmal: Jetzt zählt die Partie für Klassisch.
+      Regel: Nur herabstufen, nie hinauf, erst ab 20 eigenen Zügen, Grenzen wie bei der Uhrwahl
+      (Schnitt je Zug mal 40 Züge: unter 8 Minuten Blitz, unter 25 Schnellschach). Gilt auch für
+      Partien gegen Bots aus dem Abenteuer, die für die App zählen.
+- [ ] N3045. **Uhrstand je Zug:** Nach einer Partie mit Uhr in der Zugliste zurückgehen: Zeigen
+      die Uhren über und unter dem Brett den Stand nach dem gezeigten Zug? In der Zeitleiste der
+      Auswertung trägt jede Momentkarte klein „4:32 auf der Uhr · 3 s überlegt“; passt das zu
+      dem, was du gespielt hast? Beim PGN-Export steht hinter jedem Zug {[%clk 0:04:32]}; Lichess
+      zeigt das beim Einlesen als Uhr an. Gilt nur für Partien, die ab dieser Version gespielt
+      werden.
 
 ### App: Varianten
 
@@ -790,6 +817,22 @@ Zum Abhaken gibt es die Fragen zum Schach-Abenteuer auch als Seite mit „Empfeh
 und Notiz (Wunsch des Autors, 8.11.2026): https://claude.ai/artifact/Kumk513LwSbbDJ3wJ2aJC3 (privat,
 nur für dich). Der Spiel-Chat liest die Antworten von dort und arbeitet sie hier ein.
 
+### W1 Webseiten: in Cloudflare einrichten (8.12.2026)
+
+Die Seiten sind gebaut; damit sie unter den neuen Domains erscheinen, braucht es drei Schritte
+im Dashboard von Cloudflare (Workers & Pages):
+
+1. Worker `schach-von-grund-auf` › Settings › „Domains & Routes“ › „Add“ › „Custom domain“:
+   `chess-from-the-ground-up.com`, danach ebenso `www.chess-from-the-ground-up.com`.
+2. Worker `chessfare` › Settings › „Domains & Routes“ › „Add“ › „Custom domain“:
+   `www.chessfare.com` (chessfare.com selbst ist schon eingetragen).
+3. Die alte Adresse `chessfare.schach-von-grund-auf.com` bleibt eingetragen: Ihre Startseite
+   leitet jetzt auf chessfare.com um, die App darunter bleibt, damit dein Spielstand dort nicht
+   verloren geht.
+
+Die englische Buchseite kommt vom Haupt-Worker und erscheint deshalb erst, wenn die Änderung auf
+main ist; chessfare.com zeigt sie, sobald sie auf beta ist. Danach N3043 testen.
+
 ### Q22 Schach-Abenteuer: Runde 7 (10.11.2026)
 
 - [ ] Q22-1. **Der Wanderer mit dem gelben Rucksack:** Seit „Das Spiel steht für sich“ (13.11.2026)
@@ -865,6 +908,142 @@ Seiten werden nur verlinkt; die Tablebase passt offline nicht in die App (bis f�
       mit Gegnern im ganzen Land, die mit Hale war die letzte (so jetzt in der Story-Bibel). Der
       Roman sagt jetzt wie das Spiel „hundertsechzig Jahre lang darauf gestarrt“ statt „seit New
       York“. Schon umgesetzt, Widerspruch genügt.
+
+### Schlussrunde 8.12.2026 (Helfer, Zweig `schluss/release`)
+
+Test- und Entscheidungspunkte aus der Schlussrunde. Sie gehören inhaltlich zu Teil 1 (N34xx) und
+Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige nicht stören.
+
+- [ ] N3400. **Vorgeprüft in der Schlussrunde:** N3034 (Bots ohne Titel unter 2400: Dauertest
+      `titelregel.test.ts` grün, dazu jetzt auch die Stufennamen, siehe N3401), N3020 (Profilkarten
+      zuklappen: Oberflächentest „zuklappen, nach Neuladen zu, wieder aufklappen“ grün), N2997
+      (Besiegte Bots und Bot-Album: Oberflächentests grün), N3026 (Brocken: Luca, Erika, Johanna,
+      Samira, Elias, Tanaka, Ole, Melek und Opa Walter stehen mit ihren Stärken 945 bis 2496 in den
+      Daten der Orte). Bei diesen Punkten bleibt für dich nur der Eindruck am Handy.
+- [ ] N3401. **Namen der Spielstufen nach ihrer Stärke (Schach-App):** Schon umgesetzt,
+      Widerspruch genügt. Stufe 9 hieß „Großmeister“, gemessen spielt sie um 2050 (Lichess
+      Schnellschach, etwa FIDE 1800); Stufe 8 „Meister“ bei 1977. Nach deiner Titelregel (Titel erst
+      ab 2400) heißen sie jetzt: Stufe 7 „Erfahrener Vereinsspieler“ (vorher „Experte“), Stufe 8
+      „Turnierspieler“, Stufe 9 „Starker Turnierspieler“. Stufe 1 bis 6 und 10 (Engine) bleiben.
+      Ansehen unter Spielen › Gegner › Stufe.
+- [ ] N3402. **Lupe mit deutschen Eröffnungsnamen (Schach-Abenteuer):** Schon umgesetzt,
+      Widerspruch genügt. Die Lupe vor einer Partie zeigte englische Namen („Eröffnung: French
+      Defense“), jetzt „Französische Verteidigung“, „Italienische Partie“, „Spanische Partie“,
+      „Londoner System“ usw. Ansehen: vor einer Herausforderung mit der Lupe im Deck.
+- [ ] N3403. **Wirtschaft nachgestimmt (Schach-Abenteuer, ändert N3041):** Schon umgesetzt,
+      Widerspruch genügt. Seit die Endspielkarten zur Endspielfibel zusammengelegt sind, schenkt
+      Ward Karten, die man früher für 300 Münzen kaufte, und der geschenkte Bauernkompass enthält
+      die schwachen Felder (früher 110). Am Ende blieben 925 Münzen übrig. Jetzt kosten die
+      Dauerkarten ab Akt 3 mehr: Warnsignale 200 (vorher 160), Taktikspürnase 180 (140),
+      Figurenplatz 160 (120), Elementarmatt 220 (150), Endspielkompass 120 (80), Erkennungsbild 260
+      (180), Planfinder 180 (120), Phasenblick 140 (90). Der Lohn der Nachspiel-Abenteuer ist
+      halbiert (10 bis 15 Münzen), weil es danach nichts mehr zu kaufen gibt. Rechnung der
+      Gesamtsimulation: Am Ende hat der sparsame Spieler 455 Münzen (beim Abspann 155), der normale
+      450; jeder Clubkampf mindestens Silber, vor jedem Clubkampf eine leichte Karte kaufbar, jede
+      Dauerkarte erreichbar. Die Zahlen in N3041 (925 und 870) gelten nicht mehr.
+- [ ] N3404. **Bot-Texte zu ihrer Stärke (Schach-App):** Schon umgesetzt, Widerspruch genügt. Alle
+      81 Beschreibungen gelesen: Fast alle passen zu Stärke und Spielweise. Zu stark klangen nur
+      Holger (994, „grundsolide“), Lars („hat die Stufe verstanden“) und Nele (1012, „verzeiht noch
+      seltener“); sie sind neu gefasst. Henry (478) passt: Er will sofort matt setzen.
+- [ ] Q-CF1. **Cloudflare baute beta seit dem 7.12. meist rot:** Ursache aus dem Repository: Der
+      Bau holte bei jedem Push das ganze private Repository mit den Spielbildern, inzwischen etwa
+      3,3 GB (davon 944 MB Rohbilder). Jetzt holt er nur die Ordner, die das Spiel braucht (1,2 GB,
+      30 Sekunden). Danach liefen die Vorschauen des Zweigs `schluss-release` grün; rot war nur ein
+      Bau, der gleichzeitig mit einem Bau von beta lief. **Empfehlung:** nichts tun, solange beta
+      nach der Übernahme grün baut. Bleibt es rot: Cloudflare › Workers & Pages ›
+      `schach-von-grund-auf` › Deployments › den roten Bau öffnen und die letzten 30 Zeilen des
+      Protokolls in den Chat kopieren. Dazu **Empfehlung:** unter Settings › Build die Bauten für
+      andere Zweige als beta (Vorschauen der Arbeitszweige) abschalten, damit nicht zwei große
+      Bauten zugleich laufen. **Antwort:** „Q-CF1 ok“ oder die Protokollzeilen.
+- [ ] Q-REL1. **Schritt nach main: was nur du tun kannst** (alles andere ist vorbereitet und
+      geprüft: Bau, Leserbau, Leserfassung, Übernahme der Speicherstände von main, Lizenzen,
+      Versionsnotizen bis 0.3.159). (1) **Durchspielen und Freigabe** (B1). (2) **Sichtbar oder
+      verborgen** (F1, früher N2896): **Empfehlung verborgen lassen**, bis Sensibilitätslesung und
+      Datenschutz geklärt sind; dann blendet Claude den Reiter „Abenteuer“ in der Fassung für main
+      aus. (3) **Cloudflare** (B4): Ist `GRAFIK_TOKEN` auch für die Produktion eingetragen?
+      `NODE_VERSION` 22? Ohne Schlüssel bricht der Bau von main bewusst ab, die alte Fassung bleibt
+      online. (4) **Nach dem Push** (B8, B9): am Handy „Neue Version“ antippen, Nummer prüfen, Daten
+      noch da; `/app/#abenteuer` öffnen, eine Partie und ein Rätsel, im Flugmodus neu öffnen.
+      **Antwort:** etwa „Q-REL1: verborgen, Token ist da“.
+- [ ] N3405. **Kleines aus dem Spieltest Akt 4 (Schach-Abenteuer):** Schon umgesetzt, Widerspruch
+      genügt. (1) „Neu im Tagebuch“ und „Simultan beendet“ kommen nie mehr zweimal hintereinander.
+      (2) Capital Arena, Halle: Das Banner über der Bühne heißt im Text wie im Bild „STATE
+      CHAMPIONSHIP“, die Landesmeisterschaft. (3) Wards Nadel ist im Text „ein kleiner Berggipfel
+      aus Metall“, damit „Goldnadel“ im Fenster nicht dem „Silbergipfel“ widerspricht. (4) Ghost
+      Town, Saloon: Das Abzeichen hinter dem Tresen ist nach dem Aufheben weg. (5) Ambroses Gesicht
+      wechselte im Gespräch, weil sein Porträt „nachdenklich“ älter gezeichnet ist als die anderen;
+      bis zu einem neuen Bild zeigt er dort sein Grundgesicht. Ansehen: Ghost Town mit Ambrose an
+      den Fassaden.
+- [ ] N3406. **Nadelstufen statt Nadelmaterial (Schach-Abenteuer):** Schon umgesetzt, Widerspruch
+      genügt. Gold, Silber und Bronze sind die Stufe deines Clubkampfs, die Nadeln selbst sind aus
+      Glas, Metall usw. Das Fenster nach dem Clubkampf sagt jetzt „Clubnadel für Schachakademie
+      Silicon Bay, Stufe Gold!“ statt „Goldnadel …“, das Tagebuch „Nadel, Stufe Gold“. Dazu nennt die
+      Turnierleiterin beim Schnee- und Strandturnier den Preis („die Karte Kühler Kopf“).
+- [ ] N3407. **Spaß-Bots ziehen nicht mehr ohne Not den König (App und Schach-Abenteuer):** Schon
+      umgesetzt, Widerspruch genügt. Kiki, Onkel Otto, Tante Hilde und Bodo spielen einen Teil ihrer
+      Züge zufällig; bisher war jeder legale Zug gleich wahrscheinlich, deshalb kamen Züge wie
+      1. e4 e5 2. Sf3 Ke7 oft vor. Jetzt sind Königszüge ohne Schach und außerhalb des Endspiels
+      selten, Figuren entwickeln, rochieren und schlagen häufiger. Die Stärke bleibt gemessen fast
+      gleich (der Zufallszug verliert im Mittel 4,3 statt 4,5 Bauern). Ansehen: eine Partie gegen
+      Kiki unter Spielen oder einen Spaß-Bot im Abenteuer.
+### Schlussrunde: Logik der Akte 3 und 4 (8.12.2026, Helfer schluss/logik-akt34)
+
+- [ ] N3200. **Rückfrage: Partien kosten Spielzeit.** Bisher stand die Spieluhr während Partien;
+      im Spieltest war es nach 13 Partien noch immer 19 Uhr. Jetzt rückt sie nach jeder zu Ende
+      gespielten Partie um eine Spielminute je Zug vor, mindestens 10 und höchstens 60 Minuten
+      (abgebrochene Partien kosten nichts). Schon umgesetzt, Widerspruch genügt.
+- [ ] N3201. **Winterabende:** Akt 3 spielen (nach dem Kauf des Werks in Ironwood). Um 17 Uhr
+      dämmert es, um 19 Uhr ist draußen Nacht und die Laternen brennen. Nach „Es ist Sommer“ in
+      Desert Springs ist es um 19 Uhr wieder hell.
+- [ ] N3202. **Ambrose als Geist in Erzählzeilen:** Auf der Fähre den Bug ansehen („Am Bug steht
+      Ambrose“). Ambrose erscheint durchsichtig neben dir und blendet nach dem Gespräch aus.
+- [ ] N3203. **„Matt!“ nur nach Matt:** Gegen Henry (oder Tom) eine Partie durch Aufgeben
+      verlieren. Henry sagt „Gewonnen!“ statt „Matt!“. Nach einem echten Matt sagt er „Matt!“.
+- [ ] N3204. **Halbfinale und Abschied:** Nach der Aussage in der Capital Arena kündigt die
+      Turnierleiterin das Halbfinale gleich an; es geht ohne Suchen weiter. Beim Abschied auf der
+      Treppe sitzt du oben, Victor und sein Vater gehen unten sichtbar über den Platz.
+### Schlussrunde Bilder „Text gegen Bild“ (8.12.2026, Tests)
+
+- [ ] N3300. **Akt 4, neue Bilder an der Strecke:** Crossroads: Wegweiser mit neuem Blechschild
+      „CAPITAL ARENA“ oben, grauer Werksbus mit Rost und „IRONWOOD“ auf dem Parkplatz, Rinder am
+      Straßenrand nach dem Öffnen des Gatters. Raststätte: Variantentisch mit Brett, Reisebrett,
+      Kiste mit Märchenfiguren, Holzente und Glasdrache, Postkarten an der Wand. Summit City: am
+      Festabend Biertische mit Brettern rund um den Drachenbrunnen, Mamas blaues Auto am
+      Ortsausgang, Brett und Uhr vor Sol auf dem Gipfel. Ghost Town: Überlandbus an der
+      Haltestelle bis zur Grabszene, Amboss mit Hufeisen vor der Schmiede, Laterne auf der Theke
+      im Saloon, Hotel mit Schlüsselbrett und Gästebuch, Post mit Postfächern und Schaltergitter.
+      Seeufer: lange Tafel mit fünf Brettern vor der Bühne, Spieler und Zuschauer; Bank unter dem
+      Wanderer. Leuchtturm: die Linse liegt jetzt im Wärterhaus, Abe kommt durch die Tür herein,
+      auf der Truhe ein Logbuch; vor dem Turm Netzgestell und Kiste mit Brett. Capital Arena: vor
+      der Arena Werksbus, Kleinbus „RIVERTON“, türkiser Foodtruck, Pick-up; in der Halle
+      Scheinwerfer und Bildschirme mit Partien. Sieht alles passend aus und steht nichts im Weg?
+- [ ] N3301. **Akt 3, neue Bilder:** Silicon Bay: alte Fischhalle mit Netzen und „FRESH FISH
+      DAILY“ am Hafen; der Eisenwarenladen in der Altstadt hat jetzt einen Innenraum (Tür an der
+      Fassade „HARDWARE“) mit altem Mann hinter der Theke und Gläsern voller Schrauben, die
+      Batterie für das Leuchtfeuer gibt es dort. Port Delacroix: Boot kieloben auf Böcken am Kai
+      bei Batiste, Brett auf seinem Eimer. Desert Springs: leeres Schwimmbecken mit Kakteen,
+      Liegestuhl und Tisch mit Fernschachbrief vor dem Motel; in der Garage Dots kleine Theke mit
+      Steckbrett, dahinter die Weltkarte voller Nadeln. Deich: Muschel in einer Sandstelle. Passt
+      es, und findest du den Eisenwarenladen?
+- [ ] N3302. **Akt 2, neue Bilder:** Riverton: Kameras vor Novas Podium (bis zu ihrer Szene),
+      Lastkahn Ashford Belle am Anleger, wenn er fährt. Kanalweg: Haltestellenschild und
+      Rätseltafel aus Blech statt des Holzhäuschens. Ironwood: Straßenbrücke mit grünem,
+      genietetem Stahlgeländer („alte Stahlbrücke“), blauer Bus an der Haltestelle bis zur
+      Abfahrt nach Silicon Bay. Passt es?
+- [ ] Q-CF2. **Cloudflare: Beta baut rot, weil die Vorschau „beta“ voll ist (ersetzt Q-CF1):** Der
+      Bau von beta ist lokal genau nachgestellt (Stand 00f9419d, `npm ci && npm run build` mit
+      Zweig beta): grün in 2 Minuten, Größe und Dateizahl in den Grenzen. Bei Cloudflare baut
+      derselbe Inhalt unter einem anderen Zweignamen grün (Vorschau `schluss-release`, viermal),
+      ebenso main und chessfare. Rot ist nur die Vorschau „beta“ des Workers
+      `schach-von-grund-auf`. Cloudflare erlaubt höchstens 100 Deployments je Vorschau; die
+      Beta bekommt seit dem 7.11. bei jedem Push eines und ist am 7.12. an diese Grenze gestoßen.
+      **Empfehlung:** Workers & Pages › `schach-von-grund-auf` › Deployments (oder „Previews“) ›
+      die Vorschau „beta“ löschen (alte Deployments gehen weg, der nächste Push legt sie neu an;
+      die Adresse `beta-schach-von-grund-auf…workers.dev` bleibt gleich, Access bleibt bestehen).
+      Zum Bestätigen vorher: den roten Bau öffnen (etwa ba46de19 vom 8.12., 0.3.161) und in den
+      letzten Zeilen nach „limit“, „preview“ oder „deployments“ sehen; die Zeilen gern in den Chat.
+      Steht dort etwas anderes (etwa „timed out“ oder „cache“), stattdessen Settings › Build ›
+      Build cache › „Clear cache“. **Antwort:** „Q-CF2 gelöscht“ oder die Protokollzeilen.
 
 ### Schlussrunde: Logik in Akt 1, Akt 2 und Nachspiel (8.12.2026)
 

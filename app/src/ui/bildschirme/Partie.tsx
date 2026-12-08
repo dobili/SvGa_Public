@@ -43,7 +43,7 @@ import { Ergebnisblende } from "../komponenten/partie/Ergebnisblende";
 import { Zugmarke } from "../komponenten/rueckblick/Zugmarke";
 import { Partiestatus } from "../komponenten/partie/Partiestatus";
 import { Partietitel } from "../komponenten/partie/Partietitel";
-import { Partieuhr } from "../komponenten/partie/Partieuhr";
+import { Stellenuhr } from "../komponenten/partie/Partieuhr";
 import { Partiezuege } from "../komponenten/partie/Partiezuege";
 import { useLinie, useLiniennavigation } from "../komponenten/partie/useLinie";
 import type { Zweigart } from "../../spiel/nebenzweig";
@@ -75,11 +75,12 @@ function gegnerVon(farbe: Farbe): Farbe {
   return farbe === "white" ? "black" : "white";
 }
 
-/** Uhr einer Seite, falls die Partie eine Uhr hat. */
-function Uhr({ s, farbe }: { s: Partiesteuerung; farbe: Farbe }) {
-  const partie = s.partie;
-  if (!partie?.uhr) return null;
-  return <Partieuhr partie={partie} farbe={farbe} uhr={partie.uhr} jetztMs={s.jetztMs} />;
+/** Uhr einer Seite, falls die Partie eine Uhr hat; beim Nachspielen der Stand an der Stelle. */
+function Uhr({ s, farbe, stelle }: { s: Partiesteuerung; farbe: Farbe; stelle: number }) {
+  const p = s.partie;
+  return p?.uhr ? (
+    <Stellenuhr partie={p} farbe={farbe} stelle={stelle} jetztMs={s.jetztMs} />
+  ) : null;
 }
 
 /** Eine gewählte Stelle in der Zugliste, mit Markierungen (Sprung aus der Auswertung). */
@@ -189,7 +190,7 @@ function Spielfeld({
           }
         }
       />
-      <Uhr s={s} farbe={gegnerVon(partie.einstellung.eigeneFarbe)} />
+      <Uhr s={s} farbe={gegnerVon(partie.einstellung.eigeneFarbe)} stelle={stelle} />
       <Brettbereich
         stellung={stellung.wert}
         markierungen={markierungen}
@@ -236,7 +237,7 @@ function Spielfeld({
           </>
         )}
       />
-      <Uhr s={s} farbe={partie.einstellung.eigeneFarbe} />
+      <Uhr s={s} farbe={partie.einstellung.eigeneFarbe} stelle={stelle} />
       {engineKarte}
       {rb.karte}
       {!ruhig && mitWerkzeugen && <PartieLeiste werkzeug={werkzeug} />}

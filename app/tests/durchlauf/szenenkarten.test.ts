@@ -15,6 +15,8 @@ import {
   schreibeKarte,
   FOTOS_HOECHSTENS,
   figurName,
+  merkeRivale,
+  uhrwechsel,
   sprecherImBild,
   sprecherName,
   waehleFotos,
@@ -173,6 +175,26 @@ describe("Namen und Fotos (Lauf Akt 3, 7.12.2026)", () => {
     expect(figurName("unbekannteKennung")).toBe("unbekannteKennung");
     expect(figurName("junoClub")).toBe(figurName("juno"));
     expect(figurName("begleiter:ambrose")).toBe(`${figurName("ambrose")} (Begleitung)`);
+  });
+
+  it("setzt den Rivalen des Laufs ein und kennt Graham Hale (Spieltest 8.12.2026 abends)", () => {
+    merkeRivale([zeile("mapleFalls.clubraum", "Victoria Hale", 1)]);
+    expect(figurName("victor")).toBe("Victoria Hale");
+    expect(figurName("haleClub")).toBe("Graham Hale");
+    merkeRivale([zeile("mapleFalls.clubraum", "Victor Hale", 1)]);
+    expect(figurName("victor")).toBe("Victor Hale");
+    merkeRivale([]);
+    expect(figurName("victor")).toContain("{rivale}");
+  });
+
+  it("vermerkt einen Uhrsprung mitten in der Szene", () => {
+    const vorher = zeile("a.diner", "Mae", 1);
+    const nachher = { ...zeile("a.diner", "Mae", 2), stunde: vorher.stunde + 7 };
+    const s = baueSzenen([vorher, nachher])[0];
+    if (!s) throw new Error("Szene fehlt");
+    const karte = schreibeKarte(s, "", () => "x.jpg");
+    expect(karte).toContain(uhrwechsel(nachher));
+    expect(karte.split("Uhr ab dieser Zeile")).toHaveLength(2);
   });
 
   it("zeigt lange Szenen mit mehr Fotos, höchstens FOTOS_HOECHSTENS", () => {

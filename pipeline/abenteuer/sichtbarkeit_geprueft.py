@@ -25,6 +25,13 @@ NACH_PARTIE_MONTAG = (
     "steht dann bei Slick in der Mitte des Pavillons"
 )
 GEPRUEFT: dict[str, str] = {
+    "ausser_sicht_quer:nova:capital-arena-aussen.arena_ankunft@capitalArena.halle": (
+        "Wie ausser_sicht: Nova sieht über die ganze Halle, die Kamera bleibt beim Helden"
+    ),
+    "ausser_sicht:nova:capital-arena-aussen.arena_ankunft@capitalArena.halle": (
+        "Nova sieht „über die ganze Halle hinweg“; der Blick geht von ihr zum Helden, die Kamera bleibt "
+        "bewusst bei ihm (schwenkstellen_geprueft, EINZELN)"
+    ),
     "naehe:slick:riverton-pavillon.slick_nach_sieg@riverton.pavillon": NACH_PARTIE_MONTAG,
     "ausser_sicht_quer:slick:riverton-pavillon.slick_erstes_treffen@riverton.pavillon": NACH_PARTIE_MONTAG,
     "ausser_sicht_quer:slick:riverton-pavillon.slick_reihe_offen@riverton.pavillon": NACH_PARTIE_MONTAG,
@@ -84,6 +91,12 @@ GEPRUEFT: dict[str, str] = {
     ),
     "ausser_sicht_quer:harlan:riverton-bahnhofshalle.harlan_erstes_treffen@riverton.bahnhofshalle": (
         "Wie ausser_sicht: „Der Mann vom Zeitungsstand“ ist Pops, die Kamera schwenkt zu Pops"
+    ),
+    "ausser_sicht:mutter:ironwood-aussen.ankunft_zu_fuss@ironwood.aussen": (
+        "Mama spricht am Telefon („Dein Handy klingelt. Mama.“); sie ist nicht in Ironwood"
+    ),
+    "ausser_sicht_quer:mutter:ironwood-aussen.ankunft_zu_fuss@ironwood.aussen": (
+        "Wie ausser_sicht: Mama spricht am Telefon"
     ),
 }
 

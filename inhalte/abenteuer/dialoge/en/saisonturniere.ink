@@ -72,7 +72,7 @@ Board one. The clock is running. #sprecher:turnierleiterin #stimmung:neutral
 === schnee_preis ===
 ~ schneeturnierJahr = saisonJahr
 For the record: {schneeturnierPunkte} out of 3. #sprecher:erzaehler
-You won! Here is your prize. Whoever stays calm in the cold stays calm anywhere. #sprecher:turnierleiterin #stimmung:froh
+You won! Here is your prize: the Cool Head card. Whoever stays calm in the cold stays calm anywhere. #sprecher:turnierleiterin #stimmung:froh
 ~ gibKarte("kuehlerKopf")
 Next winter there will be another snow tournament. I’m counting on you. #sprecher:turnierleiterin #stimmung:laechelt
 -> END
@@ -183,7 +183,7 @@ Board one. The clock is running. #sprecher:turnierleiterin #stimmung:neutral
 === strand_preis ===
 ~ strandturnierJahr = saisonJahr
 For the record: {strandturnierPunkte} out of 3. #sprecher:erzaehler
-You won! Here is your prize. A time-out, for the game where it counts. #sprecher:turnierleiterin #stimmung:froh
+You won! Here is your prize: the Time-Out card, for the game where it counts. #sprecher:turnierleiterin #stimmung:froh
 ~ gibKarte("auszeit")
 Next summer there will be another beach tournament. I’m counting on you. #sprecher:turnierleiterin #stimmung:laechelt
 -> END

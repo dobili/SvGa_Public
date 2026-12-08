@@ -33,11 +33,11 @@
       "ebene": -2
     },
     {
-      "moebel": "cc4Archivregal",
+      "moebel": "gt12Postfaecher",
       "feld": [1, 1]
     },
     {
-      "moebel": "cc4ArchivregalB",
+      "moebel": "gt12Postfaecher",
       "feld": [3, 1]
     },
     {
@@ -53,8 +53,8 @@
       "an_wand": true
     },
     {
-      "moebel": "gt14Theke5",
-      "feld": [1, 6],
+      "moebel": "gt12Postschalter",
+      "feld": [1, 5],
       "id": "schalter"
     },
     {

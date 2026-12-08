@@ -39,41 +39,50 @@ VAR spieltBotTom = false
 VAR ausgangHerausfordererTom = ""
 VAR siegeHerausfordererTom = 0
 VAR partienHerausfordererTom = 0
+VAR remisHerausfordererTom = 0
+VAR endeHerausfordererTom = ""
 VAR getroffenBotMarie = false
 VAR spieltBotMarie = false
 VAR ausgangHerausfordererMarie = ""
 VAR siegeHerausfordererMarie = 0
 VAR partienHerausfordererMarie = 0
+VAR remisHerausfordererMarie = 0
 VAR getroffenBotOmaErna = false
 VAR spieltBotOmaErna = false
 VAR ausgangHerausfordererOmaErna = ""
 VAR siegeHerausfordererOmaErna = 0
 VAR partienHerausfordererOmaErna = 0
+VAR remisHerausfordererOmaErna = 0
 VAR getroffenBotLuis = false
 VAR spieltBotLuis = false
 VAR ausgangHerausfordererLuis = ""
 VAR siegeHerausfordererLuis = 0
 VAR partienHerausfordererLuis = 0
+VAR remisHerausfordererLuis = 0
 VAR getroffenBotClara = false
 VAR spieltBotClara = false
 VAR ausgangHerausfordererClara = ""
 VAR siegeHerausfordererClara = 0
 VAR partienHerausfordererClara = 0
+VAR remisHerausfordererClara = 0
 VAR getroffenBotOnkelBernd = false
 VAR spieltBotOnkelBernd = false
 VAR ausgangHerausfordererOnkelBernd = ""
 VAR siegeHerausfordererOnkelBernd = 0
 VAR partienHerausfordererOnkelBernd = 0
+VAR remisHerausfordererOnkelBernd = 0
 VAR getroffenBotFrauSchulz = false
 VAR spieltBotFrauSchulz = false
 VAR ausgangHerausfordererFrauSchulz = ""
 VAR siegeHerausfordererFrauSchulz = 0
 VAR partienHerausfordererFrauSchulz = 0
+VAR remisHerausfordererFrauSchulz = 0
 VAR getroffenBotLotte = false
 VAR spieltBotLotte = false
 VAR ausgangHerausfordererLotte = ""
 VAR siegeHerausfordererLotte = 0
 VAR partienHerausfordererLotte = 0
+VAR remisHerausfordererLotte = 0
 
 // ---------------------------------------------------------------- gemeinsam
 
@@ -167,10 +176,10 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     - partienHerausfordererTom >= siegeHerausfordererTom + 2:
         It worked again! All the pieces at once, just like I planned! #sprecher:botTom #stimmung:lacht
     - else:
-        Mate! Did you see that? It worked! #sprecher:botTom #stimmung:lacht
+        {endeHerausfordererTom == "matt":Mate! Did you see that? It worked!|I won! Did you see that? It worked!} #sprecher:botTom #stimmung:lacht
     }
 - ausgangHerausfordererTom == "remis":
-    A draw? That's a thing? I've got to tell my sister. #sprecher:botTom #stimmung:laechelt
+    {remisHerausfordererTom >= 2:A draw again! A draw? That's a thing? I've got to tell my sister.|A draw? That's a thing? I've got to tell my sister.} #sprecher:botTom #stimmung:laechelt
 - else:
     Over already? Okay. I'll stay here. #sprecher:botTom #stimmung:neutral
     -> END
@@ -268,7 +277,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         I won! And everything is still neat. #sprecher:botMarie #stimmung:lacht
     }
 - ausgangHerausfordererMarie == "remis":
-    A draw. That's neat too, right? #sprecher:botMarie #stimmung:laechelt
+    {remisHerausfordererMarie >= 2:Another draw. That's neat too, right?|A draw. That's neat too, right?} #sprecher:botMarie #stimmung:laechelt
 - else:
     We'll finish tidying another time. #sprecher:botMarie #stimmung:neutral
     -> END
@@ -367,7 +376,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Fork! Did you hear me cheer? The ducks flew off. #sprecher:botOmaErna #stimmung:lacht
     }
 - ausgangHerausfordererOmaErna == "remis":
-    A draw. That's what the sailor always said back then, when he was tired. #sprecher:botOmaErna #stimmung:laechelt
+    {remisHerausfordererOmaErna >= 2:Another draw. That's what the sailor always said back then, when he was tired.|A draw. That's what the sailor always said back then, when he was tired.} #sprecher:botOmaErna #stimmung:laechelt
 - else:
     That's fine too. The ducks are happy. #sprecher:botOmaErna #stimmung:neutral
     -> END
@@ -465,7 +474,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         I won? I hardly did anything. #sprecher:botLuis #stimmung:lacht
     }
 - ausgangHerausfordererLuis == "remis":
-    A draw. That's the safest thing there is. #sprecher:botLuis #stimmung:laechelt
+    {remisHerausfordererLuis >= 2:Another draw. That's the safest thing there is.|A draw. That's the safest thing there is.} #sprecher:botLuis #stimmung:laechelt
 - else:
     Fine. Then I'll think a bit longer. #sprecher:botLuis #stimmung:neutral
     -> END
@@ -563,7 +572,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         I won! My queen made it all the way to your back rank. That was the best trip ever. #sprecher:botClara #stimmung:lacht
     }
 - ausgangHerausfordererClara == "remis":
-    A draw? Then the queen is tired and taking a rest. #sprecher:botClara #stimmung:laechelt
+    {remisHerausfordererClara >= 2:A draw again! A draw? Then the queen is tired and taking a rest.|A draw? Then the queen is tired and taking a rest.} #sprecher:botClara #stimmung:laechelt
 - else:
     All right. Then we'll hike on alone. #sprecher:botClara #stimmung:neutral
     -> END
@@ -661,7 +670,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         I won. You see, the endgame is like pumpkins: you just have to be able to wait. #sprecher:botOnkelBernd #stimmung:lacht
     }
 - ausgangHerausfordererOnkelBernd == "remis":
-    A draw. Honestly earned, I'd say. #sprecher:botOnkelBernd #stimmung:laechelt
+    {remisHerausfordererOnkelBernd >= 2:Another draw. Honestly earned, I'd say.|A draw. Honestly earned, I'd say.} #sprecher:botOnkelBernd #stimmung:laechelt
 - else:
     No problem. The pumpkins aren't going anywhere. #sprecher:botOnkelBernd #stimmung:neutral
     -> END
@@ -759,7 +768,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         I won! And I've still got four minutes of break. #sprecher:botFrauSchulz #stimmung:lacht
     }
 - ausgangHerausfordererFrauSchulz == "remis":
-    A draw? Fine, then there's still time for a coffee. #sprecher:botFrauSchulz #stimmung:laechelt
+    {remisHerausfordererFrauSchulz >= 2:A draw again! A draw? Fine, then there's still time for a coffee.|A draw? Fine, then there's still time for a coffee.} #sprecher:botFrauSchulz #stimmung:laechelt
 - else:
     That's fine too. The laundry's almost done anyway. #sprecher:botFrauSchulz #stimmung:neutral
     -> END
@@ -857,7 +866,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         I won! Your pieces all go in the tin. Just for looking at, I promise. #sprecher:botLotte #stimmung:lacht
     }
 - ausgangHerausfordererLotte == "remis":
-    A draw. Then we'll share the tin. #sprecher:botLotte #stimmung:laechelt
+    {remisHerausfordererLotte >= 2:Another draw. Then we'll share the tin.|A draw. Then we'll share the tin.} #sprecher:botLotte #stimmung:laechelt
 - else:
     Okay. I'll collect pebbles till then. #sprecher:botLotte #stimmung:neutral
     -> END

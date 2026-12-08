@@ -19,6 +19,7 @@ VAR abeGetroffen = false
 VAR ausgangGhostTownFernpartie = ""
 VAR finaleBesprochen = false
 VAR rivalin = false
+VAR halbfinaleVorne = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
 VAR rv_Er = "Er"
@@ -83,12 +84,12 @@ Ein Kleinbus mit „RIVERTON“ aus Klebeband. #sprecher:erzaehler
 Ein türkisfarbener Lastwagen, aus dem es dampft. Ein Pick-up mit einem Zahnstocher am Rückspiegel. #sprecher:erzaehler
 Sie sind alle gekommen. #sprecher:mutter #stimmung:ueberrascht
 * [Zur Treppe sehen]
-- Coach Delgado zählt Köpfe. Mrs. Okafor sehr aufrecht neben Mr. Boateng mit seinem besten Hut. #sprecher:erzaehler #schwenk:held
-Slick auf dem Geländer, mit drei Kindern. #sprecher:erzaehler
-Big Joe braucht allein zwei Stufen. Dr. Lin ohne Kittel. #sprecher:erzaehler
-Miss Odile, Remy, Lou. Mira auf Tomás' Schultern – Dot mit Lockenwicklern. #sprecher:erzaehler
-Ward steht ein wenig abseits und betrachtet alles, als wäre es eine Stellung. #sprecher:erzaehler
-Acht Clubs. Acht Nadeln an deiner Jacke, und zu jeder gehört ein Gesicht. #sprecher:erzaehler #pause
+- Coach Delgado zählt Köpfe. Mrs. Okafor sehr aufrecht neben Mr. Boateng mit seinem besten Hut. #sprecher:erzaehler #schwenk:coachDelgadoTreppe
+Slick auf dem Geländer, mit drei Kindern. #sprecher:erzaehler #schwenk:slickTreppe
+Big Joe braucht allein zwei Stufen. Dr. Lin ohne Kittel. #sprecher:erzaehler #schwenk:bigJoeTreppe
+Miss Odile, Remy, Lou. Mira auf Tomás' Schultern – Dot mit Lockenwicklern. #sprecher:erzaehler #schwenk:odileTreppe
+Ward steht ein wenig abseits und betrachtet alles, als wäre es eine Stellung. #sprecher:erzaehler #schwenk:wardTreppe
+Acht Clubs. Acht Nadeln an deiner Jacke, und zu jeder gehört ein Gesicht. #sprecher:erzaehler #pause #schwenk:held
 Das kommt ins Tagebuch. Ich hab zwei dabei. #sprecher:juno #stimmung:froh
 Eins für die Nadeln, eins für die Gesichter. #sprecher:juno #stimmung:froh
 -> END
@@ -119,7 +120,7 @@ Sechzehn Punkte für Silber, zweiundzwanzig für Gold. Du hast … {ligapunkte()
 - else:
     Bronze-Liga. Du bist dabei, und alles andere ist mir vollkommen egal. #sprecher:juno #stimmung:froh
 }
-Am Tisch der Turnierleitung stehen Dr. Lin mit einer Mappe und ein Mädchen in einem zu großen Pullover. #sprecher:erzaehler
+Am Pressetisch sitzt Dr. Lin mit einer Mappe. Mitten in der Halle steht ein Mädchen in einem zu großen Pullover. #sprecher:erzaehler
 Nova dreht sich um. Sie sieht dich über die ganze Halle hinweg und nickt – einmal. #sprecher:erzaehler #pause
 Die Turnierleiterin hebt eine Liste über den Kopf. Wer spielt, meldet sich bei ihr, die erste Runde beginnt gleich. #sprecher:erzaehler
 ~ gibFund("teilnehmerausweis")
@@ -185,9 +186,9 @@ Das hier sind dreitausend. Und kein Einziger raucht. #sprecher:ambrose #stimmung
 // fand danach nur noch „Auf der Treppe … still geworden“, ohne Abspann und Epilog (schwacher
 // Spieler im Spieler-Durchlauf, 19.11.2026). So beginnt der Abschied nach dem Neuladen von vorn.
 Der Abend ist lang und golden. Kinder aus acht Städten rennen zwischen den Fahnenmasten herum. #sprecher:erzaehler #musik:abschied.treppe #uhr:abend #licht:abend
-Du setzt dich auf die Treppe, ganz oben. #sprecher:erzaehler
+Du setzt dich auf die Treppe, ganz oben. #sprecher:erzaehler #gehe:held>39,30
 Du legst das alte Brett auf die Stufe und stellst die Figuren von Junos Reisebrett darauf. Die Schlussstellung der Fernpartie, so wie sie im Saloon stand. #sprecher:erzaehler
-Er sitzt neben dir, die Hände auf den Knien. Durch ihn hindurch siehst du die Fahnen. #sprecher:erzaehler
+Er sitzt neben dir, die Hände auf den Knien. Durch ihn hindurch siehst du die Fahnen. #sprecher:erzaehler #geist:ambrose
 * [„Hast du es gesehen?“]
 - Jeden Zug. Ich habe an der Wand gestanden und mir auf die Zunge gebissen. #sprecher:ambrose #stimmung:laechelt
 Die Großmeisterin hat mich angesehen, als wüsste sie es. #sprecher:ambrose #stimmung:laechelt
@@ -195,11 +196,11 @@ Ich habe mir gewünscht, dass du ihn merkst. Dass du danach so spielst, habe ich
 * [„War es richtig?“]
 - Ich weiß es nicht. Ich habe es nicht nachgerechnet. #sprecher:ambrose #stimmung:lacht
 Ich wollte nicht. #sprecher:ambrose #stimmung:lacht
-Unten gehen {rivale} und {rv_sein} Vater, das Formular zwischen sich, jeder hält eine Ecke. Graham Hale hat keinen Stift in der Hand. #sprecher:erzaehler
+Unten gehen {rivale} und {rv_sein} Vater, das Formular zwischen sich, jeder hält eine Ecke. Graham Hale hat keinen Stift in der Hand. #sprecher:erzaehler #gehe:victorAbschied>wegGhost>nebenbei;grahamAbschied>wegGhost>nebenbei #schwenk:victorAbschied
 -> abschied_rede
 
 === abschied_rede ===
-Ich muss dir etwas sagen. Hör zu, ich sage es nur einmal. #sprecher:ambrose #stimmung:nachdenklich
+Ich muss dir etwas sagen. Hör zu, ich sage es nur einmal. #sprecher:ambrose #stimmung:nachdenklich #schwenk:held
 Ich wollte eine Partie ohne Makel. Ich habe sie nicht bekommen. #sprecher:ambrose #stimmung:nachdenklich
 {
 - ausgangGhostTownFernpartie == "sieg":
@@ -209,7 +210,7 @@ Ich wollte eine Partie ohne Makel. Ich habe sie nicht bekommen. #sprecher:ambros
 - else:
     Die Fernpartie hatte einen Fehler darin. #sprecher:ambrose #stimmung:nachdenklich
 }
-Das Halbfinale war bis zum zwanzigsten Zug ein Untergang. #sprecher:ambrose #stimmung:nachdenklich
+{halbfinaleVorne:Im Halbfinale hast du gezählt, statt zu hoffen. Ohne Makel war es trotzdem nicht.|Das Halbfinale war bis zum zwanzigsten Zug ein einziges Zittern.} #sprecher:ambrose #stimmung:nachdenklich
 * [„Tut mir leid.“]
 - Sei still. Ich bin noch nicht fertig. #sprecher:ambrose #stimmung:froh #musik:abschied
 Ich habe etwas Besseres bekommen. #sprecher:ambrose #stimmung:froh
@@ -309,4 +310,15 @@ Für dich. Dreizehn Blätter haben gefehlt, und jedes hast du einmal in der Hand
 Am Limonadenwagen stehen drei, die du kennst. Ohne Westen, ohne Tablets. #sprecher:erzaehler
 Dr. Lin hat unsere Protokolle. Zwanzigtausend Partien, alle von uns, keine von ZERO. #sprecher:zoe #stimmung:laechelt
 Sie sagt, das wiegt. #sprecher:imani #stimmung:nachdenklich
+-> END
+
+// Spieltest Akt 4 (271): {rivale} und Graham warten nach dem Finale vor der Arena, bis sie beim
+// Abschied unten über den Platz gehen (orte.json victorAbschied, grahamAbschied).
+=== victor_abschied ===
+Revanche? Jederzeit. #sprecher:victor #stimmung:froh
+Aber nicht heute. Heute feiern wir. #sprecher:victor #stimmung:froh
+-> END
+
+=== graham_abschied ===
+{rivalin:Meine Tochter|Mein Sohn} hat für sich gespielt. Und ich habe zum ersten Mal einfach nur zugesehen. #sprecher:grahamHale #stimmung:laechelt
 -> END

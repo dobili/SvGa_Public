@@ -4477,6 +4477,29 @@
       ],
       "maske_fein_von_hand": "Claude, Ansicht 8.12.2026: Dreibeinfuß (unterste 4 Pixel)",
       "sortierlinie": 31
+    },
+    "pd12BootKieloben": {
+      "quelle": "spiel/eigene/boot_kieloben.png",
+      "breite": 48,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "boot",
+      "blick": "keine",
+      "zustand": "alt",
+      "stil": "klassisch",
+      "beschreibung": "Altes Ruderboot kieloben auf zwei Böcken, blaue Farbe blättert (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Batiste am Kai, Spieltest Akt 3, 195)",
+      "maske_fein": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "############",
+        "############",
+        "############",
+        ".#........#."
+      ],
+      "maske_fein_von_hand": "Kontur: der Rumpf sperrt ab der Zelle unter seiner hinteren Kante (y 16), unten nur die Beine der Böcke; Claude am vergrößerten Bild 8.12.2026",
+      "sortierlinie": 30
     }
   }
 }

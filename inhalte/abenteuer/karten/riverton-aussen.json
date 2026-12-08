@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 304,
+ "nextobjectid": 307,
  "layers": [
   {
    "id": 1,
@@ -19276,6 +19276,90 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      }
+     ]
+    },
+    {
+     "id": 304,
+     "name": "rv12TvKamera",
+     "type": "moebel",
+     "x": 576,
+     "y": 336,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 360
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht novaGesehen"
+      }
+     ]
+    },
+    {
+     "id": 305,
+     "name": "rv12TvKamera",
+     "type": "moebel",
+     "x": 688,
+     "y": 336,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 360
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht novaGesehen"
+      }
+     ]
+    },
+    {
+     "id": 306,
+     "name": "rv12Lastkahn",
+     "type": "moebel",
+     "x": 960,
+     "y": 704,
+     "width": 112,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "lastkahnFrei"
       }
      ]
     }

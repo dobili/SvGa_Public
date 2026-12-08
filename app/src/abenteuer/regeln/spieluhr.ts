@@ -6,7 +6,8 @@
  *
  * Gezählt wird in Spielminuten seit Spielbeginn (Feld `spieluhr` im Spielstand); ein neuer Stand
  * beginnt am ersten Morgen um 8 Uhr. Die Uhr läuft nur in freier Oberwelt (useSpieluhr.ts), nicht
- * in Dialogen, Partien, Läden, im Tagebuch und nicht, während die App zu ist. Die Geschichte geht
+ * in Dialogen, Partien, Läden, im Tagebuch und nicht, während die App zu ist; nach einer Partie
+ * rückt sie um deren Dauer vor (spieluhrNachPartie). Die Geschichte geht
  * vor: Ink setzt die Uhr mit `#uhr:abend` oder `#uhr:22` (uhrNachAngabe).
  *
  * Schnittstelle für andere Teile (Statisten, Tagesabläufe der Figuren, Tönung, Musik):
@@ -49,6 +50,23 @@ export const ZIELE: Readonly<Record<string, number>> = {
 /** Spielminute des Stands; ältere Stände ohne Uhr stehen am ersten Morgen. */
 export function spielminuteJetzt(stand: Pick<Abenteuerstand, "spieluhr">): number {
   return stand.spieluhr ?? START_SPIELMINUTE;
+}
+
+/** Eine Partie dauert auf der Spieluhr mindestens so viele Minuten … */
+export const PARTIE_MINUTEN_MIN = 10;
+/** … und höchstens so viele (eine lange Partie kostet keinen halben Abend). */
+export const PARTIE_MINUTEN_MAX = 60;
+const HALBZUEGE_JE_ZUG = 2;
+
+/**
+ * Die Spieluhr nach einer zu Ende gespielten Partie: eine Spielminute je Zug, zwischen
+ * PARTIE_MINUTEN_MIN und PARTIE_MINUTEN_MAX. Warum (Spieltest Akt 3 und 4, 8.12.2026): Die Uhr steht
+ * in Partien; nach 13 Partien war es noch immer 19 Uhr. Abgebrochene Partien kosten keine Zeit.
+ * Beispiel: 19:00, Partie mit 60 Halbzügen → 19:30; 3 Halbzüge → 19:10; 200 Halbzüge → 20:00.
+ */
+export function spieluhrNachPartie(spielminute: number, halbzuege: number): number {
+  const zuege = Math.ceil(halbzuege / HALBZUEGE_JE_ZUG);
+  return spielminute + Math.min(PARTIE_MINUTEN_MAX, Math.max(PARTIE_MINUTEN_MIN, zuege));
 }
 
 /** Stunde (0 bis 23) zu einer Spielminute. Beispiel: 1500 (Tag 2, 1 Uhr) → 1. */

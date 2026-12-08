@@ -561,7 +561,7 @@
     },
     {
       "moebel": "gt7SteinRot",
-      "feld": [47, 21]
+      "feld": [52, 19]
     },
     {
       "moebel": "gt7SteinRot",
@@ -570,6 +570,16 @@
     {
       "moebel": "gt7SteinRot",
       "feld": [33, 37]
+    },
+    {
+      "moebel": "caBus",
+      "feld": [44, 20],
+      "bauteil_ok": true,
+      "wenn": "nicht grabGesehen"
+    },
+    {
+      "moebel": "gt12AmbossHufeisen",
+      "feld": [11, 21]
     }
   ],
   "ausloeser": [

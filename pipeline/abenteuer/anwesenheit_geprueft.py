@@ -118,9 +118,9 @@ KLETTERINNEN = (
     "wenn versoehnungGesehen und nicht seilschaftFertig; braucht PixelLab-Bilder"
 )
 RUBEN = (
-    "Kapitän Ruben und die Ashford Belle am Anleger sind nicht im Bild (Ruben ist nur in Lockport "
-    "als Statist). Vorschlag: Kahn als Möbel mit wenn lastkahnFrei und Ruben als Figur daneben; "
-    "braucht ein Figurenbild für Ruben"
+    "Kapitän Ruben ist am Anleger nicht im Bild (er ist nur in Lockport als Statist). Die Ashford Belle "
+    "liegt seit der Schlussrunde (8.12.2026) als Bild am Anleger, wenn lastkahnFrei gilt "
+    "(rv12Lastkahn); Ruben als Figur daneben braucht noch ein Figurenbild"
 )
 GARAGE = (
     "Big Joes Garage (neuer Clubort nach dem Verkauf) hat keine Karte; Feier und Revanche nach dem "
@@ -138,11 +138,6 @@ GEMELDET: dict[str, str] = {
     "genannt:tobias:weg-delacroix-desert.ereignis_seilschaft@wegDelacroixDesert.felsbogen": KLETTERINNEN,
     "genannt:tobias:weg-delacroix-desert.seilschaft_nochmal@wegDelacroixDesert.felsbogen": KLETTERINNEN,
     "handelt:tobias:weg-delacroix-desert.seilschaft_ende@wegDelacroixDesert.felsbogen": KLETTERINNEN,
-    "handelt:tamsin:riverton-bahnhofshalle.harlan_spaeter@riverton.bahnhofshalle": (
-        "Tamsin spielt im Text auf der Bank unter der Uhr gegen Mr. Harlan, steht aber nicht in der "
-        "Bahnhofshalle. Vorschlag: riverton.tamsinHalle neben Harlan mit wenn slickAbschiedGesehen und "
-        "slickBeobachtenBestanden (dann ist sie nicht mehr am Pavillon), Szene und Kartenbau"
-    ),
     "sprecher:ruben:riverton-aussen.anleger_schild@riverton.aussen": RUBEN,
     "sprecher:ruben:ironwood-aussen.anleger@ironwood.aussen": RUBEN,
     "sprecher:henrik:lockport-aussen.taue_geloest@lockport.aussen": (

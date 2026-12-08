@@ -45,41 +45,52 @@ VAR spieltBotOmaIlse = false
 VAR ausgangHerausfordererOmaIlse = ""
 VAR siegeHerausfordererOmaIlse = 0
 VAR partienHerausfordererOmaIlse = 0
+VAR remisHerausfordererOmaIlse = 0
 VAR getroffenBotTarik = false
 VAR spieltBotTarik = false
 VAR ausgangHerausfordererTarik = ""
 VAR siegeHerausfordererTarik = 0
 VAR partienHerausfordererTarik = 0
+VAR remisHerausfordererTarik = 0
 VAR getroffenBotOle = false
 VAR spieltBotOle = false
 VAR ausgangHerausfordererOle = ""
 VAR siegeHerausfordererOle = 0
 VAR partienHerausfordererOle = 0
+VAR remisHerausfordererOle = 0
+VAR endeHerausfordererOle = ""
 VAR getroffenBotHerrYilmaz = false
 VAR spieltBotHerrYilmaz = false
 VAR ausgangHerausfordererHerrYilmaz = ""
 VAR siegeHerausfordererHerrYilmaz = 0
 VAR partienHerausfordererHerrYilmaz = 0
+VAR remisHerausfordererHerrYilmaz = 0
 VAR getroffenBotMelek = false
 VAR spieltBotMelek = false
 VAR ausgangHerausfordererMelek = ""
 VAR siegeHerausfordererMelek = 0
 VAR partienHerausfordererMelek = 0
+VAR remisHerausfordererMelek = 0
+VAR endeHerausfordererMelek = ""
 VAR getroffenBotArjun = false
 VAR spieltBotArjun = false
 VAR ausgangHerausfordererArjun = ""
 VAR siegeHerausfordererArjun = 0
 VAR partienHerausfordererArjun = 0
+VAR remisHerausfordererArjun = 0
+VAR endeHerausfordererArjun = ""
 VAR getroffenBotNora = false
 VAR spieltBotNora = false
 VAR ausgangHerausfordererNora = ""
 VAR siegeHerausfordererNora = 0
 VAR partienHerausfordererNora = 0
+VAR remisHerausfordererNora = 0
 VAR getroffenBotBastian = false
 VAR spieltBotBastian = false
 VAR ausgangHerausfordererBastian = ""
 VAR siegeHerausfordererBastian = 0
 VAR partienHerausfordererBastian = 0
+VAR remisHerausfordererBastian = 0
 // Nach dem Abspann, Abenteuer 2 „Ein Name für den Stein“ (docs/spiel/34_Nach_dem_Abspann.md):
 // steinAuftragGesehen setzt ghost-town-aussen.ink (Mr. Pruitt), gaestebuchGesehen diese Datei.
 // Die Gedächtnisstellung ghostTown.gaestebuch (partieformen.json) setzt über die Hülle
@@ -184,7 +195,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Did you see the bishop move? I searched sixty years for that one. #sprecher:botOmaIlse #stimmung:lacht
     }
 - ausgangHerausfordererOmaIlse == "remis":
-    A draw. Walter would say: play on. I say: lovely as it is. #sprecher:botOmaIlse #stimmung:laechelt
+    {remisHerausfordererOmaIlse >= 2:Another draw. Walter would say: play on. I say: lovely as it is.|A draw. Walter would say: play on. I say: lovely as it is.} #sprecher:botOmaIlse #stimmung:laechelt
 - else:
     Another time, then. I'm not going anywhere. #sprecher:botOmaIlse #stimmung:neutral
     -> END
@@ -282,7 +293,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         King and rook. Shaved clean. #sprecher:botTarik #stimmung:lacht
     }
 - ausgangHerausfordererTarik == "remis":
-    A draw. Half a haircut. #sprecher:botTarik #stimmung:laechelt
+    {remisHerausfordererTarik >= 2:Another draw. Half a haircut.|A draw. Half a haircut.} #sprecher:botTarik #stimmung:laechelt
 - else:
     Fine. I'll sharpen my scissors in the meantime. #sprecher:botTarik #stimmung:neutral
     -> END
@@ -375,12 +386,12 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 - ausgangHerausfordererOle == "niederlage":
     {
     - partienHerausfordererOle >= siegeHerausfordererOle + 2:
-        Stroke, stroke, mate again! Every stroke counted. #sprecher:botOle #stimmung:lacht
+        {endeHerausfordererOle == "matt":Stroke, stroke, mate again! Every stroke counted.|Stroke, stroke, won again! Every stroke counted.} #sprecher:botOle #stimmung:lacht
     - else:
-        Stroke, stroke, mate! Told you so. #sprecher:botOle #stimmung:lacht
+        {endeHerausfordererOle == "matt":Stroke, stroke, mate! Told you so.|Stroke, stroke, won! Told you so.} #sprecher:botOle #stimmung:lacht
     }
 - ausgangHerausfordererOle == "remis":
-    A draw. We both paddled in circles. #sprecher:botOle #stimmung:laechelt
+    {remisHerausfordererOle >= 2:Another draw. We both paddled in circles.|A draw. We both paddled in circles.} #sprecher:botOle #stimmung:laechelt
 - else:
     All right! I'm here if you need a canoe. #sprecher:botOle #stimmung:neutral
     -> END
@@ -478,7 +489,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Did you see the knight? The second look pays off. #sprecher:botHerrYilmaz #stimmung:lacht
     }
 - ausgangHerausfordererHerrYilmaz == "remis":
-    A draw. A balance like a good bill. #sprecher:botHerrYilmaz #stimmung:laechelt
+    {remisHerausfordererHerrYilmaz >= 2:Another draw. A balance like a good bill.|A draw. A balance like a good bill.} #sprecher:botHerrYilmaz #stimmung:laechelt
 - else:
     Fine. The door is open. #sprecher:botHerrYilmaz #stimmung:neutral
     -> END
@@ -574,10 +585,10 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     - partienHerausfordererMelek >= siegeHerausfordererMelek + 2:
         Full throttle again. The road was clear. #sprecher:botMelek #stimmung:lacht
     - else:
-        Open file, full throttle, mate. #sprecher:botMelek #stimmung:lacht
+        {endeHerausfordererMelek == "matt":Open file, full throttle, mate.|Open file, full throttle, finish line.} #sprecher:botMelek #stimmung:lacht
     }
 - ausgangHerausfordererMelek == "remis":
-    A draw. Neck and neck over the line. #sprecher:botMelek #stimmung:laechelt
+    {remisHerausfordererMelek >= 2:Another draw. Neck and neck over the line.|A draw. Neck and neck over the line.} #sprecher:botMelek #stimmung:laechelt
 - else:
     Then I'll ride on. Maybe. #sprecher:botMelek #stimmung:neutral
     -> END
@@ -598,7 +609,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_arjun_erst ===
 ~ getroffenBotArjun = true
-A young man with a brown bun and big glasses, in a green checked shirt, taps a quick rhythm on his knee with his finger. #sprecher:erzaehler
+A young man with a brown bun and big glasses, in a green checked shirt, taps a quick rhythm on the counter with his finger. #sprecher:erzaehler
 Arjun. I do radio. Short, long, short. I play correspondence games with people I've never seen. #sprecher:botArjun #stimmung:laechelt
 I calculate tactics like a machine. Almost never a mistake. #sprecher:botArjun #stimmung:laechelt
 My only weakness: I like it when things get sharp. Then sometimes I calculate one move too far. #sprecher:botArjun #stimmung:laechelt
@@ -672,10 +683,10 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     - partienHerausfordererArjun >= siegeHerausfordererArjun + 2:
         Short, long, short again. Reception good. #sprecher:botArjun #stimmung:lacht
     - else:
-        Short, long, short: mate. #sprecher:botArjun #stimmung:lacht
+        {endeHerausfordererArjun == "matt":Short, long, short: mate.|Short, long, short: win.} #sprecher:botArjun #stimmung:lacht
     }
 - ausgangHerausfordererArjun == "remis":
-    A draw. Static on both ends. #sprecher:botArjun #stimmung:laechelt
+    {remisHerausfordererArjun >= 2:Another draw. Static on both ends.|A draw. Static on both ends.} #sprecher:botArjun #stimmung:laechelt
 - else:
     Copy. Over and out. #sprecher:botArjun #stimmung:neutral
     -> END
@@ -774,7 +785,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Secure first, then attack. It held. #sprecher:botNora #stimmung:lacht
     }
 - ausgangHerausfordererNora == "remis":
-    A draw. The shell is standing. #sprecher:botNora #stimmung:laechelt
+    {remisHerausfordererNora >= 2:Another draw. The shell is standing.|A draw. The shell is standing.} #sprecher:botNora #stimmung:laechelt
 - else:
     Fine. I'll keep painting. #sprecher:botNora #stimmung:neutral
     -> END
@@ -924,7 +935,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Sideline twelve. It was in the catalog. #sprecher:botBastian #stimmung:lacht
     }
 - ausgangHerausfordererBastian == "remis":
-    A draw. Fits like a nut on a bolt. #sprecher:botBastian #stimmung:laechelt
+    {remisHerausfordererBastian >= 2:Another draw. Fits like a nut on a bolt.|A draw. Fits like a nut on a bolt.} #sprecher:botBastian #stimmung:laechelt
 - else:
     Fine. I'll keep stocking the shelves. #sprecher:botBastian #stimmung:neutral
     -> END

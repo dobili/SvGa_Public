@@ -13,6 +13,7 @@
 EXTERNAL gibFund(kennung)
 EXTERNAL beginnePartie(begegnung)
 
+VAR tageszeit = "tag"
 VAR set1GelobtGesehen = false
 VAR ambroseSprichtWieder = false
 VAR simultanGedankt = false
@@ -42,7 +43,7 @@ VAR amplatz = true
 }
 
 === schild_ruine ===
-Rain falls through the roof. The sign from the entrance leans against the wall, its letters half peeled away. #sprecher:erzaehler
+It drips through the hole in the roof. The sign from the entrance leans against the wall, its letters half peeled away. #sprecher:erzaehler
 “Maison de Musique. Club d'Échecs, depuis 1889.” Below it, mud up to knee height. #sprecher:erzaehler
 -> END
 
@@ -75,7 +76,7 @@ Since 1889. And once again. #sprecher:odile #stimmung:froh
 {not amplatz: -> blaeser_unterwegs}
 {
 - not musikhausOffen:
-    A battered music stand lies in the ruin. Nobody plays here yet. #sprecher:erzaehler
+    A battered music stand lies in the ruin. Only a brass player practises among crates and tarps; chess comes back once the music house is open again. #sprecher:erzaehler
     -> END
 - not blaeserGetroffen: -> blaeser_regel
 - not (ausgangPortDelacroixSchach960Set1 == "sieg" or ausgangPortDelacroixSchach960Set1 == "remis"): -> blaeser_set1
@@ -170,11 +171,11 @@ She hands you a crumpled sheet: next to every song a number between 0 and 959, t
     -> END
 }
 {angesehenLochImDach:
-    Light falls through the hole in the roof onto the wet floorboards. #sprecher:erzaehler
+    {tageszeit == "nacht" or tageszeit == "abend":Through the hole in the roof you see dark sky above the wet floorboards.|Light falls through the hole in the roof onto the wet floorboards.} #sprecher:erzaehler
     -> END
 }
 ~ angesehenLochImDach = true
-Above you, a hole in the roof as big as a table. A strip of light falls on the floorboards, right into a puddle. #sprecher:erzaehler
+Above you, a hole in the roof as big as a table. {tageszeit == "nacht" or tageszeit == "abend":Through the hole you see dark sky. It drips into a puddle on the floorboards.|A strip of light falls on the floorboards, right into a puddle.} #sprecher:erzaehler
 {ambroseSprichtWieder and not abschiedGesehen: Once someone played the trumpet here until the windows shook. Now only the water trembles. #sprecher:ambrose #stimmung:fern}
 -> END
 
@@ -254,6 +255,6 @@ Above you, a hole in the roof as big as a table. A strip of light falls on the f
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === blaeser_unterwegs ===
-The trombonist is sitting on the bench in the gym, her trombone across her knees, watching the games. #sprecher:erzaehler
+The trombonist is sitting on the bench in the gym, her trombone across her knees, watching the children chase each other round the boards. #sprecher:erzaehler
 Miss Odile says I'm not allowed to practice in here. So I listen. That's music too. #sprecher:blaeser #stimmung:lacht
 -> END

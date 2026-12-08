@@ -21,10 +21,11 @@
  * Endspiel mit einer Karte zum Typ der Stellung (Struktur bzw. Material) mit „Typischer Plan“,
  * Buchstelle und „Üben“ (Phasenverweise.tsx).
  * Abhängigkeiten: momente.ts, zeitleiste.ts, momentdarstellung.ts, useWischreihe.ts,
- * Buchzeilen.tsx, buchzeilen.ts, spiel/buchzuege.ts, ui/brett/Brett.tsx, i18n, lucide.
+ * Buchzeilen.tsx, buchzeilen.ts, Zugzeit.tsx (Uhrstand und Bedenkzeit), spiel/buchzuege.ts, ui/brett/Brett.tsx, i18n, lucide.
  */
 import { Bot, ChevronLeft, ChevronRight, Flag, RotateCcw, ThumbsUp } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { Zugzeit } from "./Zugzeit";
 import { t } from "../../../i18n/sprache";
 import { phasenurteil, type Phasenurteil, type Seitenbilanz } from "../../../spiel/genauigkeit";
 import { stellungen } from "../../../spiel/partie";
@@ -196,6 +197,7 @@ function Momentkarte({
             <h4 className="zeitleiste-titel">{bild.titel}</h4>
           </div>
           <p className="zeitleiste-text">{bild.text}</p>
+          <Zugzeit partie={grund.eintrag.partie} index={moment.index} />
         </div>
         {bild.brett && sprung && (
           <Kleinbrett

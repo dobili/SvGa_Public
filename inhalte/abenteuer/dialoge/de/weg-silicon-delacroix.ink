@@ -125,7 +125,7 @@ Noch einmal, solange das Meer ruhig ist? #sprecher:schiffskoch #stimmung:lacht
 }
 ~ guidryGetroffen = true
 Am Deich stapeln Männer und Frauen in Gummistiefeln Sandsäcke. Einer richtet sich auf, die Hand im Kreuz. #sprecher:erzaehler
-Ein Loch im Deich ist wie ein Loch in einer Kette. Man stopft es, bevor es größer wird. #sprecher:guidry #stimmung:nachdenklich
+Jeder Sandsack hält den nächsten. Wie Bauern, die sich gegenseitig decken. #sprecher:guidry #stimmung:nachdenklich
 Hinterher ist man immer klüger. #sprecher:guidry #stimmung:nachdenklich
 -> END
 
@@ -239,14 +239,17 @@ Auf dem Achterdeck stehen Container mit der Aufschrift „Hochwasserhilfe“. Ei
 
 === delfin ===
 {angesehenDelfin:
-    Das Wasser ist ruhig. {(not abschiedGesehen and not ambroseSchweigt()):Am Bug steht Ambrose und sieht nach vorn.} #sprecher:erzaehler
+    Das Wasser ist ruhig. #sprecher:erzaehler
+    {not abschiedGesehen and not ambroseSchweigt():
+        Am Bug steht Ambrose und sieht nach vorn. #sprecher:erzaehler #geist:ambrose
+    }
     -> END
 }
 ~ angesehenDelfin = true
 Neben dem Schiff springt ein Delfin, grau und glänzend, und ist wieder weg. #sprecher:erzaehler #klang:delfin
 {not ankunftPortDelacroixGesehen: Mama schreit auf wie ein Kind. #sprecher:erzaehler}
 {bugGesehen and (not abschiedGesehen and not ambroseSchweigt()):
-    Du drehst dich nach Ambrose um. Er hat es nicht gesehen. #sprecher:erzaehler
+    Du drehst dich nach Ambrose um. Er hat es nicht gesehen. #sprecher:erzaehler #geist:ambrose
     Er sieht nach vorn, auf die Küste. #sprecher:erzaehler
 }
 -> END
@@ -257,7 +260,7 @@ Neben dem Schiff springt ein Delfin, grau und glänzend, und ist wieder weg. #sp
 {bugGesehen: -> END}
 ~ bugGesehen = true
 Mama steht viel an der Reling. Ihr beide spielt auf Junos Reisebrett, das bei jedem Wellenschlag verrutscht – sie gewinnt öfter. #sprecher:erzaehler
-Ambrose steht am Bug. Früher bedachte er deine Fehler mit einem Seufzen. #sprecher:erzaehler #musik:ambrose.verzerrt
+Ambrose steht am Bug. Früher bedachte er deine Fehler mit einem Seufzen. #sprecher:erzaehler #musik:ambrose.verzerrt #geist:ambrose
 Jetzt sagt er die Zugnummer. #sprecher:erzaehler
 Zug vierzehn. #sprecher:ambrose #stimmung:nachdenklich
 * [„Was war da?“]

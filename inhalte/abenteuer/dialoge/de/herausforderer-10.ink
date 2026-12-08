@@ -38,41 +38,50 @@ VAR spieltBotMats = false
 VAR ausgangHerausfordererMats = ""
 VAR siegeHerausfordererMats = 0
 VAR partienHerausfordererMats = 0
+VAR remisHerausfordererMats = 0
 VAR getroffenBotOpaWalter = false
 VAR spieltBotOpaWalter = false
 VAR ausgangHerausfordererOpaWalter = ""
 VAR siegeHerausfordererOpaWalter = 0
 VAR partienHerausfordererOpaWalter = 0
+VAR remisHerausfordererOpaWalter = 0
 VAR getroffenBotFmDuarte = false
 VAR spieltBotFmDuarte = false
 VAR ausgangHerausfordererFmDuarte = ""
 VAR siegeHerausfordererFmDuarte = 0
 VAR partienHerausfordererFmDuarte = 0
+VAR remisHerausfordererFmDuarte = 0
+VAR endeHerausfordererFmDuarte = ""
 VAR getroffenBotGmIvanova = false
 VAR spieltBotGmIvanova = false
 VAR ausgangHerausfordererGmIvanova = ""
 VAR siegeHerausfordererGmIvanova = 0
 VAR partienHerausfordererGmIvanova = 0
+VAR remisHerausfordererGmIvanova = 0
 VAR getroffenBotImKraft = false
 VAR spieltBotImKraft = false
 VAR ausgangHerausfordererImKraft = ""
 VAR siegeHerausfordererImKraft = 0
 VAR partienHerausfordererImKraft = 0
+VAR remisHerausfordererImKraft = 0
 VAR getroffenBotFrauHoffmann = false
 VAR spieltBotFrauHoffmann = false
 VAR ausgangHerausfordererFrauHoffmann = ""
 VAR siegeHerausfordererFrauHoffmann = 0
 VAR partienHerausfordererFrauHoffmann = 0
+VAR remisHerausfordererFrauHoffmann = 0
 VAR getroffenBotGmBerglund = false
 VAR spieltBotGmBerglund = false
 VAR ausgangHerausfordererGmBerglund = ""
 VAR siegeHerausfordererGmBerglund = 0
 VAR partienHerausfordererGmBerglund = 0
+VAR remisHerausfordererGmBerglund = 0
 VAR getroffenBotWimOkafor = false
 VAR spieltBotWimOkafor = false
 VAR ausgangHerausfordererWimOkafor = ""
 VAR siegeHerausfordererWimOkafor = 0
 VAR partienHerausfordererWimOkafor = 0
+VAR remisHerausfordererWimOkafor = 0
 
 // ---------------------------------------------------------------- gemeinsam
 
@@ -92,7 +101,7 @@ VAR partienHerausfordererWimOkafor = 0
 === bot_mats_erst ===
 ~ getroffenBotMats = true
 Ein junger Mann mit oranger Basecap und gelbem T-Shirt reibt sich die Augen und schraubt eine Thermoskanne auf. #sprecher:erzaehler
-Mats. Ich halte hier die Nachtwache, wenn Abe schläft. Einer muss aufs Licht achten. #sprecher:botMats #stimmung:laechelt
+Mats. Ich halte hier nachts Wache, damit Abe schlafen kann. Einer muss aufs Licht achten. #sprecher:botMats #stimmung:laechelt
 Auf dem Brett mache ich es genauso: jede Figur gedeckt, jeder Bauer bewacht. Dann kann nichts passieren. #sprecher:botMats #stimmung:laechelt
 Gelernt hab ich das in langen Wachen. Wer wach bleibt, während andere schlafen, sieht jede Lücke. #sprecher:botMats #stimmung:laechelt
 -> bot_mats_rat ->
@@ -168,7 +177,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Alles gedeckt, nichts verloren. So mag ich das. #sprecher:botMats #stimmung:lacht
     }
 - ausgangHerausfordererMats == "remis":
-    Remis. Zwei Wächter, kein Einbruch. #sprecher:botMats #stimmung:laechelt
+    {remisHerausfordererMats >= 2:Schon wieder remis. Zwei Wächter, kein Einbruch.|Remis. Zwei Wächter, kein Einbruch.} #sprecher:botMats #stimmung:laechelt
 - else:
     Dann schaue ich wieder nach dem Licht. #sprecher:botMats #stimmung:neutral
     -> END
@@ -268,7 +277,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Zack, fertig! Kaum ausgeatmet, was? #sprecher:botOpaWalter #stimmung:lacht
     }
 - ausgangHerausfordererOpaWalter == "remis":
-    Remis. Da hätte Ilse den schönen Zug gefunden. #sprecher:botOpaWalter #stimmung:laechelt
+    {remisHerausfordererOpaWalter >= 2:Schon wieder remis. Da hätte Ilse den schönen Zug gefunden.|Remis. Da hätte Ilse den schönen Zug gefunden.} #sprecher:botOpaWalter #stimmung:laechelt
 - else:
     Dann eben nicht. Ich hab noch was vor. #sprecher:botOpaWalter #stimmung:neutral
     -> END
@@ -363,10 +372,10 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     - partienHerausfordererFmDuarte >= siegeHerausfordererFmDuarte + 2:
         Wieder zuerst am König. Aber knapp. #sprecher:botFmDuarte #stimmung:lacht
     - else:
-        Alarm, Angriff, Matt. Wie gemalt. #sprecher:botFmDuarte #stimmung:lacht
+        {endeHerausfordererFmDuarte == "matt":Alarm, Angriff, Matt. Wie gemalt.|Alarm, Angriff, gewonnen. Wie gemalt.} #sprecher:botFmDuarte #stimmung:lacht
     }
 - ausgangHerausfordererFmDuarte == "remis":
-    Remis. Feuer aus, keiner verletzt. #sprecher:botFmDuarte #stimmung:laechelt
+    {remisHerausfordererFmDuarte >= 2:Schon wieder remis. Feuer aus, keiner verletzt.|Remis. Feuer aus, keiner verletzt.} #sprecher:botFmDuarte #stimmung:laechelt
 - else:
     Gut. Ich halte mich bereit. #sprecher:botFmDuarte #stimmung:neutral
     -> END
@@ -464,7 +473,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Turm und Bauer gegen Turm. Wie in meinen Büchern. #sprecher:botGmIvanova #stimmung:lacht
     }
 - ausgangHerausfordererGmIvanova == "remis":
-    Remis. Das Endspiel war ausgeglichen. Korrekt. #sprecher:botGmIvanova #stimmung:laechelt
+    {remisHerausfordererGmIvanova >= 2:Schon wieder remis. Das Endspiel war ausgeglichen. Korrekt.|Remis. Das Endspiel war ausgeglichen. Korrekt.} #sprecher:botGmIvanova #stimmung:laechelt
 - else:
     Dann lese ich weiter. #sprecher:botGmIvanova #stimmung:neutral
     -> END
@@ -562,7 +571,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Angenommen, geprüft, zugestellt. #sprecher:botImKraft #stimmung:lacht
     }
 - ausgangHerausfordererImKraft == "remis":
-    Remis. Ordnungsgemäß. #sprecher:botImKraft #stimmung:laechelt
+    {remisHerausfordererImKraft >= 2:Schon wieder remis. Ordnungsgemäß.|Remis. Ordnungsgemäß.} #sprecher:botImKraft #stimmung:laechelt
 - else:
     Bitte. Der Nächste. #sprecher:botImKraft #stimmung:neutral
     -> END
@@ -660,7 +669,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Und abkassiert! Noch einen Kaffee dazu? #sprecher:botFrauHoffmann #stimmung:lacht
     }
 - ausgangHerausfordererFrauHoffmann == "remis":
-    Remis. Wir teilen uns den Kuchen. #sprecher:botFrauHoffmann #stimmung:laechelt
+    {remisHerausfordererFrauHoffmann >= 2:Schon wieder remis. Wir teilen uns den Kuchen.|Remis. Wir teilen uns den Kuchen.} #sprecher:botFrauHoffmann #stimmung:laechelt
 - else:
     Dann eben Kaffee. #sprecher:botFrauHoffmann #stimmung:neutral
     -> END
@@ -759,7 +768,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Gut gespielt bis zum dreißigsten Zug. Dann nicht mehr. #sprecher:botGmBerglund #stimmung:lacht
     }
 - ausgangHerausfordererGmBerglund == "remis":
-    Remis gegen mich. Das schaffen nicht viele. #sprecher:botGmBerglund #stimmung:laechelt
+    {remisHerausfordererGmBerglund >= 2:Noch mal unentschieden! Remis gegen mich. Das schaffen nicht viele.|Remis gegen mich. Das schaffen nicht viele.} #sprecher:botGmBerglund #stimmung:laechelt
 - else:
     Ich warte. Darin bin ich gut. #sprecher:botGmBerglund #stimmung:neutral
     -> END
@@ -857,7 +866,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Alles gesichert, dann zugegriffen. Nach Vorschrift. #sprecher:botWimOkafor #stimmung:lacht
     }
 - ausgangHerausfordererWimOkafor == "remis":
-    Remis. Keiner kommt durch, keiner gibt nach. #sprecher:botWimOkafor #stimmung:laechelt
+    {remisHerausfordererWimOkafor >= 2:Schon wieder remis. Keiner kommt durch, keiner gibt nach.|Remis. Keiner kommt durch, keiner gibt nach.} #sprecher:botWimOkafor #stimmung:laechelt
 - else:
     Weitermachen. #sprecher:botWimOkafor #stimmung:neutral
     -> END

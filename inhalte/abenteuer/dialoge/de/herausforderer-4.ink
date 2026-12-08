@@ -40,21 +40,25 @@ VAR spieltBotDennis = false
 VAR ausgangHerausfordererDennis = ""
 VAR siegeHerausfordererDennis = 0
 VAR partienHerausfordererDennis = 0
+VAR remisHerausfordererDennis = 0
 VAR getroffenBotMara = false
 VAR spieltBotMara = false
 VAR ausgangHerausfordererMara = ""
 VAR siegeHerausfordererMara = 0
 VAR partienHerausfordererMara = 0
+VAR remisHerausfordererMara = 0
 VAR getroffenBotErik = false
 VAR spieltBotErik = false
 VAR ausgangHerausfordererErik = ""
 VAR siegeHerausfordererErik = 0
 VAR partienHerausfordererErik = 0
+VAR remisHerausfordererErik = 0
 VAR getroffenBotOpaHeinz = false
 VAR spieltBotOpaHeinz = false
 VAR ausgangHerausfordererOpaHeinz = ""
 VAR siegeHerausfordererOpaHeinz = 0
 VAR partienHerausfordererOpaHeinz = 0
+VAR remisHerausfordererOpaHeinz = 0
 // Nach dem Abspann, Abenteuer 4 „Die übrigen Säcke“: saeckeBriefe setzt ironwood-museum.ink,
 // briefHeinzZugestellt diese Datei (bot_opa_heinz_brief).
 VAR saeckeBriefe = false
@@ -64,21 +68,25 @@ VAR spieltBotLeyla = false
 VAR ausgangHerausfordererLeyla = ""
 VAR siegeHerausfordererLeyla = 0
 VAR partienHerausfordererLeyla = 0
+VAR remisHerausfordererLeyla = 0
 VAR getroffenBotSimon = false
 VAR spieltBotSimon = false
 VAR ausgangHerausfordererSimon = ""
 VAR siegeHerausfordererSimon = 0
 VAR partienHerausfordererSimon = 0
+VAR remisHerausfordererSimon = 0
 VAR getroffenBotLuca = false
 VAR spieltBotLuca = false
 VAR ausgangHerausfordererLuca = ""
 VAR siegeHerausfordererLuca = 0
 VAR partienHerausfordererLuca = 0
+VAR remisHerausfordererLuca = 0
 VAR getroffenBotHolger = false
 VAR spieltBotHolger = false
 VAR ausgangHerausfordererHolger = ""
 VAR siegeHerausfordererHolger = 0
 VAR partienHerausfordererHolger = 0
+VAR remisHerausfordererHolger = 0
 
 // ---------------------------------------------------------------- gemeinsam
 
@@ -174,7 +182,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Plan gehalten. Das sage ich gleich Philipp und Svenja. #sprecher:botDennis #stimmung:lacht
     }
 - ausgangHerausfordererDennis == "remis":
-    Remis. Zwei Pläne, die sich die Hand geben. #sprecher:botDennis #stimmung:laechelt
+    {remisHerausfordererDennis >= 2:Schon wieder remis. Zwei Pläne, die sich die Hand geben.|Remis. Zwei Pläne, die sich die Hand geben.} #sprecher:botDennis #stimmung:laechelt
 - else:
     Gut. Dann plane ich weiter. #sprecher:botDennis #stimmung:neutral
     -> END
@@ -272,7 +280,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Abgesichert und gewonnen. So mag ich das. #sprecher:botMara #stimmung:laechelt
     }
 - ausgangHerausfordererMara == "remis":
-    Remis. Pegel unverändert. #sprecher:botMara #stimmung:laechelt
+    {remisHerausfordererMara >= 2:Schon wieder remis. Pegel unverändert.|Remis. Pegel unverändert.} #sprecher:botMara #stimmung:laechelt
 - else:
     Gut. Ich messe weiter. #sprecher:botMara #stimmung:neutral
     -> END
@@ -370,7 +378,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Schneller gewesen! Ha! #sprecher:botErik #stimmung:lacht
     }
 - ausgangHerausfordererErik == "remis":
-    Remis? Das ist mir zu langsam. #sprecher:botErik #stimmung:laechelt
+    {remisHerausfordererErik >= 2:Noch mal unentschieden! Remis? Das ist mir zu langsam.|Remis? Das ist mir zu langsam.} #sprecher:botErik #stimmung:laechelt
 - else:
     Schade. Ich fahre noch eine Runde. #sprecher:botErik #stimmung:neutral
     -> END
@@ -483,7 +491,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Am Ende bleibt immer wenig übrig. Und das wenige gehört mir. #sprecher:botOpaHeinz #stimmung:lacht
     }
 - ausgangHerausfordererOpaHeinz == "remis":
-    Remis. Zwei Könige, kein Wasser mehr. #sprecher:botOpaHeinz #stimmung:laechelt
+    {remisHerausfordererOpaHeinz >= 2:Schon wieder remis. Zwei Könige, kein Wasser mehr.|Remis. Zwei Könige, kein Wasser mehr.} #sprecher:botOpaHeinz #stimmung:laechelt
 - else:
     Dann eben später. Das Wasser wartet auch. #sprecher:botOpaHeinz #stimmung:neutral
     -> END
@@ -581,7 +589,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Zack! Hast du die Gabel gesehen? Ich schon. #sprecher:botLeyla #stimmung:lacht
     }
 - ausgangHerausfordererLeyla == "remis":
-    Remis. Keiner ist in die Falle getappt. #sprecher:botLeyla #stimmung:laechelt
+    {remisHerausfordererLeyla >= 2:Schon wieder remis. Keiner ist in die Falle getappt.|Remis. Keiner ist in die Falle getappt.} #sprecher:botLeyla #stimmung:laechelt
 - else:
     Schade. Ich räume dann weiter ein. #sprecher:botLeyla #stimmung:neutral
     -> END
@@ -679,7 +687,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Siehst du? Manchmal ist schön auch richtig. #sprecher:botSimon #stimmung:lacht
     }
 - ausgangHerausfordererSimon == "remis":
-    Remis. Ein Gedicht ohne letzte Zeile. #sprecher:botSimon #stimmung:laechelt
+    {remisHerausfordererSimon >= 2:Schon wieder remis. Ein Gedicht ohne letzte Zeile.|Remis. Ein Gedicht ohne letzte Zeile.} #sprecher:botSimon #stimmung:laechelt
 - else:
     Dann denke ich mir eine aus und warte. #sprecher:botSimon #stimmung:neutral
     -> END
@@ -777,7 +785,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Das hatte ich alles gelernt. Wirklich. #sprecher:botLuca #stimmung:laechelt
     }
 - ausgangHerausfordererLuca == "remis":
-    Remis. Das hatte ich nicht vorbereitet, aber gut. #sprecher:botLuca #stimmung:laechelt
+    {remisHerausfordererLuca >= 2:Schon wieder remis. Das hatte ich nicht vorbereitet, aber gut.|Remis. Das hatte ich nicht vorbereitet, aber gut.} #sprecher:botLuca #stimmung:laechelt
 - else:
     Gut. Dann lese ich weiter. #sprecher:botLuca #stimmung:neutral
     -> END
@@ -875,7 +883,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         So ist das mit dem Fleiß. Der zahlt sich aus. #sprecher:botHolger #stimmung:laechelt
     }
 - ausgangHerausfordererHolger == "remis":
-    Remis. Lars und ich spielen auch immer remis. #sprecher:botHolger #stimmung:laechelt
+    {remisHerausfordererHolger >= 2:Schon wieder remis. Lars und ich spielen auch immer remis.|Remis. Lars und ich spielen auch immer remis.} #sprecher:botHolger #stimmung:laechelt
 - else:
     Auch gut. Arbeit gibt es genug. #sprecher:botHolger #stimmung:neutral
     -> END

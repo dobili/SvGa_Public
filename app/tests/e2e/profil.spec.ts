@@ -158,14 +158,14 @@ test("Profil: Wertung in drei Kacheln, Kurve und Zahl im Maßstab der Einstellun
   await expect(karte.getByTestId("wertungskurve")).toBeVisible();
   await page.setViewportSize({ width: 400, height: 900 });
   await karte.screenshot({ path: "test-results/bilder/wertung-kacheln.png" });
-  // Klassisch 1500 liegt unter der FIDE-Tabelle: „–“ und die Grenze.
+  // Klassisch 1500 liegt unter der FIDE-Tabelle: „unter 1660“ (seit 0.3.159 statt „–“) und die Grenze.
   await page.getByRole("button", { name: "Einstellungen" }).click();
   await page.getByRole("button", { name: /^Bots und Wertung/ }).click();
   await massstab.getByRole("radio", { name: "FIDE" }).click();
   await page.reload();
   await oeffneProfil(page);
   await karte.getByTestId("wertung-kachel-classical").click();
-  await expect(karte.getByTestId("wertung-zahl-classical")).toHaveText("–");
+  await expect(karte.getByTestId("wertung-zahl-classical")).toHaveText("unter 1660");
   await expect(karte.getByTestId("massstab-ausserhalb")).toHaveText(
     "FIDE erst ab etwa 1730 (Lichess Klassisch)",
   );

@@ -128,21 +128,26 @@ export function useBuehne(k: Oberweltkern): Buehne {
   const [laeuft, setzeLaeuft] = useState(false);
   // `#erinnerung` bis `#erinnerung:aus` im Dialog: Dort lebt Ambrose, kein Begleiter.
   const erinnerung = useRef(false);
-  /** Der Geist spricht und steht nicht auf der Karte: Er erscheint neben dem Helden. */
+  /**
+   * Der Geist spricht und steht nicht auf der Karte: Er erscheint neben dem Helden. `#geist:NAME`
+   * zeigt ihn auch in einer Erzählzeile, die ihn als anwesend beschreibt („Am Bug steht Ambrose“;
+   * Spieltest Akt 3, Szene 165: Ambrose war auf der ganzen Fähre nicht zu sehen).
+   */
   const begleite = (tags: Readonly<Record<string, string>>) => {
     if (tags.erinnerung !== undefined) erinnerung.current = tags.erinnerung !== "aus";
     const szene = szeneAus(k.spiel);
     const zugang = szene?.fuehrungszugang();
     const welt = k.weltRef.current;
-    if (!szene || !zugang || !welt || !tags.sprecher) return;
+    const wer = tags.geist ?? tags.sprecher;
+    if (!szene || !zugang || !welt || !wer) return;
     const lage = {
-      sprecher: tags.sprecher,
+      sprecher: wer,
       geister: geistsprecher(welt.daten.orte),
       erinnerung: welt.erinnerung || erinnerung.current,
       nichtDa: ambroseNichtDa(k.standRef.current?.dialogvariablen ?? {}),
-      aufKarte: szene.children.getByName(tags.sprecher) !== null,
+      aufKarte: szene.children.getByName(wer) !== null,
     };
-    if (begleiterErscheint(lage)) zeigeBegleiter(zugang, tags.sprecher, szene.position().richtung);
+    if (begleiterErscheint(lage)) zeigeBegleiter(zugang, wer, szene.position().richtung);
   };
   /**
    * Versetzen sofort, dann alle Wege der Zeile zugleich; der Dialog wartet auf den letzten (nicht

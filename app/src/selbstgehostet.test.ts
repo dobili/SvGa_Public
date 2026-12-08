@@ -45,7 +45,8 @@ describe("nichts von fremden Websites", () => {
       ...html.matchAll(/<(script|link|img)\b[^>]*\b(?:src|href)="https?:\/\/[^"]*"[^>]*>/g),
     ]
       .map((m) => m[0])
-      .filter((tag) => !tag.includes('rel="canonical"'));
+      // canonical und alternate (Sprachfassungen, 8.12.2026) laden nichts, sie nennen nur Adressen.
+      .filter((tag) => !tag.includes('rel="canonical"') && !tag.includes('rel="alternate"'));
     expect(fremd).toEqual([]);
   });
 });

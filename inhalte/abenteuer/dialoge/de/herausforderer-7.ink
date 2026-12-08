@@ -42,41 +42,49 @@ VAR spieltBotHerrKuehn = false
 VAR ausgangHerausfordererHerrKuehn = ""
 VAR siegeHerausfordererHerrKuehn = 0
 VAR partienHerausfordererHerrKuehn = 0
+VAR remisHerausfordererHerrKuehn = 0
 VAR getroffenBotFiona = false
 VAR spieltBotFiona = false
 VAR ausgangHerausfordererFiona = ""
 VAR siegeHerausfordererFiona = 0
 VAR partienHerausfordererFiona = 0
+VAR remisHerausfordererFiona = 0
 VAR getroffenBotDefne = false
 VAR spieltBotDefne = false
 VAR ausgangHerausfordererDefne = ""
 VAR siegeHerausfordererDefne = 0
 VAR partienHerausfordererDefne = 0
+VAR remisHerausfordererDefne = 0
 VAR getroffenBotElias = false
 VAR spieltBotElias = false
 VAR ausgangHerausfordererElias = ""
 VAR siegeHerausfordererElias = 0
 VAR partienHerausfordererElias = 0
+VAR remisHerausfordererElias = 0
 VAR getroffenBotJuna = false
 VAR spieltBotJuna = false
 VAR ausgangHerausfordererJuna = ""
 VAR siegeHerausfordererJuna = 0
 VAR partienHerausfordererJuna = 0
+VAR remisHerausfordererJuna = 0
 VAR getroffenBotAmaya = false
 VAR spieltBotAmaya = false
 VAR ausgangHerausfordererAmaya = ""
 VAR siegeHerausfordererAmaya = 0
 VAR partienHerausfordererAmaya = 0
+VAR remisHerausfordererAmaya = 0
 VAR getroffenBotFrauSommer = false
 VAR spieltBotFrauSommer = false
 VAR ausgangHerausfordererFrauSommer = ""
 VAR siegeHerausfordererFrauSommer = 0
 VAR partienHerausfordererFrauSommer = 0
+VAR remisHerausfordererFrauSommer = 0
 VAR getroffenBotHerrLorenz = false
 VAR spieltBotHerrLorenz = false
 VAR ausgangHerausfordererHerrLorenz = ""
 VAR siegeHerausfordererHerrLorenz = 0
 VAR partienHerausfordererHerrLorenz = 0
+VAR remisHerausfordererHerrLorenz = 0
 
 // ---------------------------------------------------------------- gemeinsam
 
@@ -172,7 +180,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Plan aufgegangen. Wie gezeichnet. #sprecher:botHerrKuehn #stimmung:lacht
     }
 - ausgangHerausfordererHerrKuehn == "remis":
-    Remis. Die Statik hält. #sprecher:botHerrKuehn #stimmung:laechelt
+    {remisHerausfordererHerrKuehn >= 2:Schon wieder remis. Die Statik hält.|Remis. Die Statik hält.} #sprecher:botHerrKuehn #stimmung:laechelt
 - else:
     Dann zeichne ich weiter. #sprecher:botHerrKuehn #stimmung:neutral
     -> END
@@ -196,7 +204,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 Ein Mädchen mit roten Zöpfen und Jeansrock zieht einen selbst genähten Hut aus der Tasche und lächelt verschmitzt. #sprecher:erzaehler
 Fiona! Kaffee oder Hut? Die Hüte nähe ich selbst. #sprecher:botFiona #stimmung:laechelt
 Am Brett suche ich den eleganten Zug. Ein Zug kann aussehen wie ein Hut mit Feder. #sprecher:botFiona #stimmung:laechelt
-Mein Vater plant zwanzig Züge, ich nur einen, aber der muss schön sein. Wenn ein nüchterner reicht, übersehe ich ihn manchmal. #sprecher:botFiona #stimmung:laechelt
+Mein Vater plant zwanzig Züge, ich nur einen, aber der muss schön sein. Wenn ein einfacher reicht, übersehe ich ihn manchmal. #sprecher:botFiona #stimmung:laechelt
 -> bot_fiona_rat ->
 -> bot_fiona_angebot
 
@@ -209,7 +217,7 @@ Neuer Hut, neue Idee. Spielst du? #sprecher:botFiona #stimmung:laechelt
 {ambroseFehlt(): ->->}
 {
 - einschaetzungGrob == "leichter":
-    Sie sucht die Feder und vergisst den Hut. Spiel nüchtern, und ihre Schönheit verpufft. #sprecher:ambrose #stimmung:nachdenklich
+    Sie sucht die Feder und vergisst den Hut. Spiel einfach und sicher, dann verpufft ihre Schönheit. #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzungGrob == "gleich":
     Sie hat Sinn für das Schöne, wie die Damen in den Salons. Wo sie den eleganten Zug sucht, genügt dir oft der schlichte. #sprecher:ambrose #stimmung:nachdenklich
 - else:
@@ -258,9 +266,9 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     - siegeHerausfordererFiona >= 3:
         Ich nähe dir einen Hut. Einen ganz schlichten. Du magst das ja. #sprecher:botFiona #stimmung:laechelt
     - siegeHerausfordererFiona == 2:
-        Schon wieder zu schön gespielt. Du bleibst nüchtern. #sprecher:botFiona #stimmung:ueberrascht
+        Schon wieder wollte ich zu schön gewinnen. Und du spielst einfach sicher. #sprecher:botFiona #stimmung:ueberrascht
     - else:
-        Du warst nüchtern und ich zu schön. Merke ich mir. #sprecher:botFiona #stimmung:ueberrascht
+        Du hast einfach gut gespielt, und ich wollte zu schön gewinnen. Merke ich mir. #sprecher:botFiona #stimmung:ueberrascht
     }
 - ausgangHerausfordererFiona == "niederlage":
     {
@@ -270,7 +278,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Na? Elegant genug? #sprecher:botFiona #stimmung:lacht
     }
 - ausgangHerausfordererFiona == "remis":
-    Remis. Steht mir auch. #sprecher:botFiona #stimmung:laechelt
+    {remisHerausfordererFiona >= 2:Schon wieder remis. Steht mir auch.|Remis. Steht mir auch.} #sprecher:botFiona #stimmung:laechelt
 - else:
     Dann nähe ich weiter. #sprecher:botFiona #stimmung:neutral
     -> END
@@ -368,7 +376,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Drei Züge tief. Wie gesagt. #sprecher:botDefne #stimmung:lacht
     }
 - ausgangHerausfordererDefne == "remis":
-    Remis. Rechnung null zu null. #sprecher:botDefne #stimmung:laechelt
+    {remisHerausfordererDefne >= 2:Schon wieder remis. Rechnung null zu null.|Remis. Rechnung null zu null.} #sprecher:botDefne #stimmung:laechelt
 - else:
     Gut. Ich rechne weiter. #sprecher:botDefne #stimmung:neutral
     -> END
@@ -467,7 +475,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Tusch! Schachmatt! #sprecher:botElias #stimmung:lacht
     }
 - ausgangHerausfordererElias == "remis":
-    Remis. Zwei Trompeten, kein Sieger. #sprecher:botElias #stimmung:laechelt
+    {remisHerausfordererElias >= 2:Schon wieder remis. Zwei Trompeten, kein Sieger.|Remis. Zwei Trompeten, kein Sieger.} #sprecher:botElias #stimmung:laechelt
 - else:
     Dann spiele ich für die Tauben. #sprecher:botElias #stimmung:neutral
     -> END
@@ -565,7 +573,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Seite einundvierzig. Genau so. #sprecher:botJuna #stimmung:lacht
     }
 - ausgangHerausfordererJuna == "remis":
-    Remis. Wie in der Fußnote. #sprecher:botJuna #stimmung:laechelt
+    {remisHerausfordererJuna >= 2:Schon wieder remis. Wie in der Fußnote.|Remis. Wie in der Fußnote.} #sprecher:botJuna #stimmung:laechelt
 - else:
     Dann lese ich weiter. #sprecher:botJuna #stimmung:neutral
     -> END
@@ -663,7 +671,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Pünktlich angekommen. Endstation. #sprecher:botAmaya #stimmung:lacht
     }
 - ausgangHerausfordererAmaya == "remis":
-    Remis. Beide Züge im Bahnhof. #sprecher:botAmaya #stimmung:laechelt
+    {remisHerausfordererAmaya >= 2:Schon wieder remis. Beide Züge im Bahnhof.|Remis. Beide Züge im Bahnhof.} #sprecher:botAmaya #stimmung:laechelt
 - else:
     Gute Reise. #sprecher:botAmaya #stimmung:neutral
     -> END
@@ -761,7 +769,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Erste im Ziel! #sprecher:botFrauSommer #stimmung:lacht
     }
 - ausgangHerausfordererFrauSommer == "remis":
-    Remis. Kopf an Kopf. #sprecher:botFrauSommer #stimmung:laechelt
+    {remisHerausfordererFrauSommer >= 2:Schon wieder remis. Kopf an Kopf.|Remis. Kopf an Kopf.} #sprecher:botFrauSommer #stimmung:laechelt
 - else:
     Dann laufe ich weiter. #sprecher:botFrauSommer #stimmung:neutral
     -> END
@@ -859,7 +867,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Gehalten. Wie immer. #sprecher:botHerrLorenz #stimmung:lacht
     }
 - ausgangHerausfordererHerrLorenz == "remis":
-    Remis. Der Deich hält, das Meer auch. #sprecher:botHerrLorenz #stimmung:laechelt
+    {remisHerausfordererHerrLorenz >= 2:Schon wieder remis. Der Deich hält, das Meer auch.|Remis. Der Deich hält, das Meer auch.} #sprecher:botHerrLorenz #stimmung:laechelt
 - else:
     Gut. Ich gehe nachsehen. #sprecher:botHerrLorenz #stimmung:neutral
     -> END

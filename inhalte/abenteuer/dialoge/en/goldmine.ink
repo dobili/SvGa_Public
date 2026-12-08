@@ -35,7 +35,7 @@ VAR lorenVersucht = false
 // läuft auch vor dem vernagelten Stollen). Vorher verlangte sie ein Logbuch, von dem niemand sprach.
 === eingang_offen ===
 ~ goldmineOffen = true
-Mr. Pruitt has taken the boards off the mine entrance. The lantern throws a circle of light onto the rock. #sprecher:erzaehler
+The boards in front of the mine entrance are only leaning there now. You push them aside. The lantern throws a circle of light onto the rock. #sprecher:erzaehler
 {not logbuchGefunden: A note in Pruitt's handwriting is tucked into the first beam: “The log of the last shift is still lying in the chamber at the back. Read it.” #sprecher:erzaehler}
 -> END
 

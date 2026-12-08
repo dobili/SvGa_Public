@@ -11356,7 +11356,7 @@
   {
    "name": "zustand_der_karte",
    "type": "string",
-   "value": "endeAkt3Gesehen"
+   "value": "highwayAufbruchGesehen"
   },
   {
    "name": "sperren",

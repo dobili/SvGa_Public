@@ -48,6 +48,7 @@ GEPRUEFT: dict[str, str] = {
         "Akt 1 (Logik Akt 1/2, 8.12.2026): Erzählt den Übergang: Juno wartet am Ortsschild der "
         "Landstraße, auf die der Auslöser führt"
     ),
+    # Akt 2/3 (S2)
     "fehlt_im_bild:laterne:ironwood-aussen.steinbruch_sperre@ironwood.aussen": (
         "Die Laterne des Helden (hatLaterne, Fund aus Ironwood): Er trägt sie, sie ist kein Kartenobjekt."
     ),

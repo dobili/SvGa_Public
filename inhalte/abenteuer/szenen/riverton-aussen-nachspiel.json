@@ -525,8 +525,7 @@
     {
       "moebel": "ca7Buehne",
       "feld": [37, 18],
-      "id": "podium",
-      "kollision": true
+      "id": "podium"
     },
     {
       "moebel": "ca7Mikrofon2",

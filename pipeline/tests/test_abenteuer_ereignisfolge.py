@@ -10,7 +10,7 @@ from functools import cache
 from pipeline.abenteuer import ereignisfolge as ef
 
 # Stand 8.12.2026 abends (Spieltest-Helfer): nur senken.
-OBERGRENZE = 53  # 53 nach dem Zusammenführen mit beta (8.12.2026 abends), S1/S2 senken
+OBERGRENZE = 26
 
 
 @cache

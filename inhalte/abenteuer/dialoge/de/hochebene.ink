@@ -29,6 +29,7 @@ VAR held = "Du"
 VAR kiraGetroffen = false
 VAR annekGetroffen = false
 VAR annekSchachGelernt = false
+VAR diplomtagAufgebaut = false
 VAR jossGetroffen = false
 // Setzt die Hülle nach der Partie gegen Kira (R42).
 VAR ausgangHochebeneFalkeUndBison = ""
@@ -165,6 +166,7 @@ Euer Springer springt wie unser Falke. Nur feiger. #sprecher:annek #stimmung:lac
 Er darf danach nicht weiterfliegen. #sprecher:annek #stimmung:lacht
 Und der Turm ist ein Bison, der das Springen verlernt hat. Armes Tier. #sprecher:annek #stimmung:lacht
 Nach einer Viertelstunde spielt sie ihre erste Partie. Sie verliert, lacht und baut sofort neu auf. #sprecher:erzaehler
+Morgen ist Diplomtag. Komm wieder vorbei, dann erkennst du den Schulhof nicht wieder. #sprecher:annek #stimmung:froh
 {not abschiedGesehen:
     Zwei Spiele auf demselben Brett. Ich dachte immer, es gäbe nur eins. #sprecher:ambrose #stimmung:friedlich
 }
@@ -258,6 +260,9 @@ VAR ambroseSprichtWieder = false
 - not annekSchachGelernt:
     Auf dem Plakat steht „Diplomtag – bald!“. Drei Steintische warten schon mit Brettern. #sprecher:erzaehler
     -> END
+- not diplomtagAufgebaut:
+    Auf dem Plakat steht jetzt „Diplomtag – morgen!“. #sprecher:erzaehler
+    -> END
 - diplomFertig:
     Kira hat ihr Diplom an die Tribüne geklebt. Mit Falke und Bison. #sprecher:erzaehler
     -> END
@@ -339,3 +344,11 @@ Ein Wegweiser: „Schule 400 m“. Jemand hat einen kleinen Bison darunter gemal
 Der gelbe Schulbus. Auf der Rückbank liegt ein vergessenes Taschenschach. #sprecher:erzaehler
 -> END
 // <<< Runde 6 (mittel-4)
+
+// Ereignisfolge (Wunsch des Autors, 8.12.2026): Der Schulhof wird über Nacht umgebaut. Die Fassung
+// gilt erst beim nächsten Betreten (orte.json `fassung_beim_betreten`); dieser Eingang erzählt es.
+=== diplomtag_aufgebaut ===
+~ diplomtagAufgebaut = true
+Über Nacht haben sie den Schulhof umgebaut: eine Tribüne aus Brettern, Steintische mit Brettern, Wimpel zwischen den Laternen. #sprecher:erzaehler #uhr:morgen
+Kira kommt über den Hof gerannt, einen Stapel gemalter Diplome in den Händen. #sprecher:erzaehler
+-> END

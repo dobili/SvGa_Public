@@ -1796,7 +1796,7 @@
     },
     {
       "moebel": "iw12BusRechts",
-      "feld": [15, 29],
+      "feld": [14, 29],
       "bauteil_ok": true,
       "wenn": "nadelIronwood > 0 und nicht abfahrtSiliconGesehen"
     }

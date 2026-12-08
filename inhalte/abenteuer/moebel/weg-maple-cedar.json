@@ -1,5 +1,19 @@
 {
   "moebel": {
+    "wg12OrtsschildTafel": {
+      "quelle": "spiel/eigene/ortsschild_maple_falls.png",
+      "breite": 48,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "schild",
+      "blick": "unten",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "beschreibung": "Ortsschild MAPLE FALLS, POP. 2140 auf zwei Pfosten, darunter die Blechtafel mit Magnetfiguren (flach gezeichnet, werkzeuge/akt1_bilder_0812.py, 8.12.2026; strenge Prüfung Akt 1, Fund 26)",
+      "maske_fein": ["............", "............", "............", "............", "............", "............", "............", "............", "............", "............", "............", "..#......#.."],
+      "maske_fein_von_hand": "nur die beiden Pfosten am Fuß sperren; Claude 8.12.2026",
+      "sortierlinie": 47
+    },
     "wg4Laubbaum": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Tree_1.png",
       "breite": 64,

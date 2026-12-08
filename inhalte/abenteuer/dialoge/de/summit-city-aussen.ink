@@ -334,7 +334,12 @@ Ein Plakat am Platz: „Landesmeisterschaft – Finale in der Capital Arena“. 
 -> END
 
 === fernrohr ===
-Vom Felsplateau sieht man über das ganze Tal. Die Gondel hängt wie eine Figur am Faden über dem Abgrund. #sprecher:erzaehler
+// Bild Tal mit Gondel (Spieltest P6 Akt 4, 8.12.2026), taghell: nur am Tag und Morgen (tageszeit, regeln/ortstreue.ts).
+{tageszeit == "tag" or tageszeit == "morgen":
+    Vom Felsplateau sieht man über das ganze Tal. Die Gondel hängt wie eine Figur am Faden über dem Abgrund. #sprecher:erzaehler #bild:talGondel
+- else:
+    Vom Felsplateau sieht man über das ganze Tal. Die Gondel hängt wie eine Figur am Faden über dem Abgrund. #sprecher:erzaehler
+}
 {ambroseSprichtWieder:
     {not abschiedGesehen:
         Von hier oben sieht das Tal aus wie ein Brett nach der Eröffnung. Alles steht noch, nichts ist entschieden. #sprecher:ambrose #stimmung:nachdenklich

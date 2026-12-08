@@ -1065,3 +1065,25 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Creek (Anfang Akt 2) ist sie dabei, wenn sie dir das Foto zeigt. Die Aufgabe „Mit Juno zu
       Fuß nach Cedar Creek“ erledigt sich erst in Cedar Creek, nicht schon an der Bushaltestelle.
       **Antwort:** „N3102 ok“ oder wo.
+- [ ] N3303. **Akt 3 und 4, Bilder aus dem Spieltest:** Summit City, Wards Hütte: Thermometer
+      und leerer Haken (mit hellem Fleck an der Wand) liegen jetzt dort, wo Ward von ihnen
+      spricht; Holz bis unter die Decke, Teekanne auf der Kommode. Bergladen: drei gerahmte
+      Gipfelkarten über der Theke. Silicon Bay, Akademie: Fernsehkamera neben Novas Ringlicht.
+      Port Delacroix: Henris Werkstatt mit ovalem Foto, Musikhaus-Ruine mit schief hängendem
+      Schild „MAISON DE MUSIQUE“. Desert Springs: Buck hat einen rostigen Pick-up mit Brett auf
+      der Motorhaube, an der Tankstelle eine Lagertür mit Blechschild „LAGER“. Passt es?
+- [ ] N3304. **Akt 2 bis 4, weitere Bilder aus dem Spieltest:** Riverton: Über jedem
+      Bildschirmtisch im Park steht ein kleines Glasdach auf vier Stützen; Mrs. Albescus Werkstatt
+      hat einen heruntergelassenen Rollladen und ein abblätterndes Schild „ALBESCU BIKES“, neben
+      ihrem Hocker lehnt ein Besen. Silicon Bay: neben Dashs Bank steht ein Fahrrad mit grüner
+      Lieferkiste. Port Delacroix: In der Musikhaus-Ruine fällt Regen durch das Dachloch in die
+      Pfütze. Diner an der Wüstenstraße: Über dem Tisch des Testteams parkt der blaue Lastwagen.
+      Summit City: Am Fernrohr erscheint tagsüber ein Bild vom Tal mit der Gondel, am Geländer
+      der Bergstation (außer nachts) ein Bild vom Wolkenmeer mit Gipfeln und Gondel. Passt es?
+- [ ] N3305. **Akt 2, Gegenstände aus dem Text:** Riverton: Der Handyladen trägt das Springer-Logo
+      von Perfect Move, im Schaufenster liegen Tablets, tagsüber stehen zwei Leute davor; neben
+      Johanna liegt ihr Skateboard. Ironwood: Während des Verkaufs der Kantine stehen Graham Hales
+      schwarzer Wagen und Big Joes weißer Lieferwagen auf dem Platz. Kanalweg: An der Fabrikruine
+      liegt ein rostiges Zahnrad am Zaun (bis du es aufhebst), dort sitzen jetzt die Krähen; am
+      Rastanleger treibt die Konservendose neben dem Steg; bei Dime läuft eine Taube herum.
+      Passt es?

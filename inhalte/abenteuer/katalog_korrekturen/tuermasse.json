@@ -20,6 +20,10 @@
     "rahmen": [89, 90, 116, 128],
     "herkunft": "gemessen"
   },
+  "spiel/eigene/musikhaus_ruine_schild.png": {
+    "rahmen": [89, 90, 116, 128],
+    "herkunft": "gemessen"
+  },
   "spiel/eigene/musikhaus_neu.png": {
     "rahmen": [88, 95, 120, 129],
     "herkunft": "gemessen"
@@ -334,6 +338,10 @@
     "rahmen": [14, 55, 37, 77],
     "herkunft": "gemessen"
   },
+  "spiel/eigene/werkstatt_albescu.png": {
+    "rahmen": [14, 55, 37, 77],
+    "herkunft": "gemessen"
+  },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Large_Greenhouse_Example.png": {
     "rahmen": [53, 88, 75, 108],
     "herkunft": "gemessen"
@@ -387,6 +395,10 @@
     "herkunft": "gemessen"
   },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/9_Shopping_Center_and_Markets_Singles_16x16/ME_Singles_Shopping_Center_and_Markets_16x16_Market_Small_1.png": {
+    "rahmen": [10, 89, 41, 124],
+    "herkunft": "gemessen"
+  },
+  "spiel/eigene/laden_perfect_move.png": {
     "rahmen": [10, 89, 41, 124],
     "herkunft": "gemessen"
   },

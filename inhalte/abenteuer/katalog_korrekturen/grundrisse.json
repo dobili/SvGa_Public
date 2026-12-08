@@ -1013,6 +1013,35 @@
     },
     "nur_pfad": true
   },
+  "spiel/eigene/werkstatt_albescu.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 4,
+      "tiefe": 3,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 2,
+          "bis": 2
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 1,
+            "bis": 1
+          },
+          {
+            "von": 3,
+            "bis": 4
+          }
+        ]
+      },
+      "hinweis": "Pförtnerhäuschen, Schalterfenster rechts der Tür",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/15_Police_Station_Singles_16x16/ME_Singles_Police_Station_16x16_Police_Station_1.png": {
     "grundriss": {
       "form": "L",
@@ -6178,6 +6207,31 @@
     "nur_pfad": true
   },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/9_Shopping_Center_and_Markets_Singles_16x16/ME_Singles_Shopping_Center_and_Markets_16x16_Market_Small_1.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 5,
+      "tiefe": 4,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 2,
+          "bis": 2
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 3,
+            "bis": 4
+          }
+        ]
+      },
+      "hinweis": "Laden, klein: Tür links, Schaufenster mit Markise rechts",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
+  "spiel/eigene/laden_perfect_move.png": {
     "grundriss": {
       "form": "rechteck",
       "breite": 5,
@@ -12652,6 +12706,43 @@
     "nur_pfad": true
   },
   "spiel/eigene/musikhaus_ruine.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 10,
+      "tiefe": 6,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 7,
+          "bis": 8
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 3,
+            "bis": 3
+          },
+          {
+            "von": 4,
+            "bis": 5
+          },
+          {
+            "von": 9,
+            "bis": 10
+          },
+          {
+            "von": 11,
+            "bis": 11
+          }
+        ]
+      },
+      "hinweis": "Musikhaus Port Delacroix als Ruine (Gemini K6): Schindeldach über sechs Reihen, Front mit vernagelten Fenstern, schiefe Tür mittig; Haus etwa 10 Kacheln breit, mittig auf dem 13 Kacheln breiten Bild",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
+  "spiel/eigene/musikhaus_ruine_schild.png": {
     "grundriss": {
       "form": "rechteck",
       "breite": 10,

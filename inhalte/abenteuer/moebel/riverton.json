@@ -1464,7 +1464,7 @@
       "sortierlinie": 104
     },
     "rv5Handyladen": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/9_Shopping_Center_and_Markets_Singles_16x16/ME_Singles_Shopping_Center_and_Markets_16x16_Market_Small_1.png",
+      "quelle": "spiel/eigene/laden_perfect_move.png",
       "breite": 80,
       "hoehe": 128,
       "dach": 66,
@@ -1665,7 +1665,7 @@
       "teilbereiche": [{"rechteck": [0, 80, 80, 92], "sortierlinie": 84}]
     },
     "rv5Werkstatt": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Orange_Structure.png",
+      "quelle": "spiel/eigene/werkstatt_albescu.png",
       "breite": 64,
       "hoehe": 80,
       "kollision": true,
@@ -4693,6 +4693,43 @@
       ],
       "maske_fein_von_hand": "Kontur: nur der Fuß des Stativs sperrt; Claude 8.12.2026",
       "sortierlinie": 30
+    },
+    "rv12GlasdachTisch": {
+      "quelle": "spiel/eigene/glasdach_tisch.png",
+      "breite": 32,
+      "hoehe": 49,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "neu",
+      "stil": "modern",
+      "begehbar": true,
+      "begehbar_grund": "Dach über dem Tisch, die Stützen stehen auf der Platte",
+      "beschreibung": "Kleines Glasdach auf vier Stahlstützen über einem Bildschirmtisch (flach gezeichnet 8.12.2026, werkzeuge/schluss_flach_0812.py; Riverton: „Über jedem ein kleines Dach aus Glas“, Spieltest Akt 2, 138)"
+    },
+    "rv12Besen": {
+      "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/2_LivingRoom_Black_Shadow_Singles_16x16/Living_Room_Black_Shadow_Singles_104.png",
+      "breite": 16,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "einfach",
+      "begehbar": true,
+      "begehbar_grund": "lehnt an Mrs. Albescus Knien neben dem Hocker",
+      "beschreibung": "Besen mit Kehrblech (LimeZu Wohnzimmer 104) bei Mrs. Albescu (Riverton: „den Besen an die Knie gelehnt“, Spieltest Akt 2, 145)"
+    },
+    "rv12Skateboard": {
+      "quelle": "spiel/eigene/skateboard.png",
+      "breite": 16,
+      "hoehe": 8,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "modern",
+      "begehbar": true,
+      "begehbar_grund": "flach am Boden, man steigt darüber",
+      "ebene": "boden",
+      "beschreibung": "Skateboard neben Johanna (flach gezeichnet 8.12.2026, werkzeuge/schluss_flach_0812.py; Spieltest Akt 2 abends, 055)"
     }
   }
 }

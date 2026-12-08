@@ -1538,6 +1538,74 @@
       "begehbar": true,
       "begehbar_grund": "liegt flach am Boden neben Sols Brett",
       "beschreibung": "Kleine Schachuhr am Boden vor Sol auf dem Gipfel (wie rv16Schachuhr, Stil des Orts; Spieltest Akt 4, 115, 8.12.2026)"
+    },
+    "sc12HolzstapelHoch": {
+      "quelle": "spiel/eigene/holzstapel_hoch.png",
+      "breite": 32,
+      "hoehe": 64,
+      "kollision": true,
+      "art": "kiste",
+      "blick": "unten",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "beschreibung": "Holzstapel bis unter die Decke: zwei LimeZu-Stapel übereinander (flach, werkzeuge/schluss_flach_0812.py, Wards Hütte, Spieltest Akt 4, 087)",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      "maske_fein_von_hand": "wie cc4Holzstapel: der untere Stapel sperrt seinen Fuß; Claude 8.12.2026",
+      "sortierlinie": 60
+    },
+    "sc12Teekanne": {
+      "quelle": "spiel/eigene/teekanne.png",
+      "breite": 16,
+      "hoehe": 16,
+      "sichtbar_breite": 12,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "begehbar": true,
+      "begehbar_grund": "steht nur auf dem Tisch",
+      "beschreibung": "Weiße Emaille-Teekanne (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Wards Hütte, Spieltest Akt 4, 090)"
+    },
+    "sc12HakenLeer": {
+      "quelle": "spiel/eigene/haken_leer.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "alt",
+      "stil": "rustikal",
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Wand",
+      "beschreibung": "Leerer Haken mit hellem Fleck, wo ein Bild hing (flach, werkzeuge/schluss_flach_0812.py, Wards Hütte, Spieltest Akt 4, 089)"
+    },
+    "sc12Gipfelkarten": {
+      "quelle": "spiel/eigene/gipfelkarten.png",
+      "breite": 48,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Wand",
+      "beschreibung": "Drei gerahmte Gipfelkarten mit Route (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Bergladen: „an der Wand Karten von jedem Gipfel“, Spieltest Akt 4, 137)"
     }
   }
 }

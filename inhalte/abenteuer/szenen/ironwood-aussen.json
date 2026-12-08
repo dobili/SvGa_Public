@@ -1799,6 +1799,16 @@
       "feld": [14, 29],
       "bauteil_ok": true,
       "wenn": "nadelIronwood > 0 und nicht abfahrtSiliconGesehen"
+    },
+    {
+      "moebel": "dz12Lieferwagen",
+      "feld": [54, 18],
+      "wenn": "nadelIronwood > 0 und nicht kaufGesehen"
+    },
+    {
+      "moebel": "iw12AutoSchwarz",
+      "feld": [57, 18],
+      "wenn": "nadelIronwood > 0 und nicht kaufGesehen"
     }
   ],
   "ausloeser": [

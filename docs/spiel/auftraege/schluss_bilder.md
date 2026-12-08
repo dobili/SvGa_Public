@@ -56,3 +56,57 @@ Werkzeuge (privates Paket): `werkzeuge/gemini_schluss_0812.py` (Gemini-Bilder, A
 | 3, 080 Glasbrücke, 4, Diner-Anreise | Lage von Auslöser und Anreise (Logik, nicht Bild), siehe r155c |
 | 3, 154 „Im Salon der Fähre“ | braucht einen Innenraum der Fähre; offen |
 | 3, 283 Tomás unter dem Auto, 287 Keller, 2, 120 Dachzimmer | Figurenhaltung oder neue Innenräume; offen |
+
+## Runde 2 (8.12.2026, nach 0.3.160)
+
+Bildfunde B6, B9, B13, X2 der Bündel; Text folgt dem Bild, wo nur der Text abweicht (Logik-Helfer).
+
+| Akt, Szene | Fund | Lösung |
+| --- | --- | --- |
+| 4, 083 bis 090 | Wards Hütte: Thermometer am Auslöser „leerer Haken“, keine Teekanne, Holz nur halb hoch | Auslöser `pokal` (Thermometer) und `foto` (leerer Haken) getauscht, leerer Haken mit hellem Fleck an der Wand (flach), hohe Holzstapel bis unter die Mauerkrone (zwei LimeZu-Stapel, flach), Teekanne (Gemini) auf der Kommode; auf Wards rundem Tisch ist neben dem Brett kein Platz (Regel 10.81), die drei Tassen bleiben offen |
+| 4, 137 | Bergladen: keine Gipfelkarten | drei gerahmte Gipfelkarten über der Theke (Gemini); Seile im Regal gab es schon |
+| 3, 087 | Akademie: Ringlicht ohne Kamera | Fernsehkamera auf Stativ neben dem Ringlicht |
+| 3, 253 und 257 | Henris Werkstatt: Foto rechteckig statt oval | ovales Foto: junger Mann mit hohem Kragen vor einem Brett (Gemini) |
+| 3, 326 und 327 | Buck: roter Pkw, kein Brett auf der Haube | rostiger Pick-up mit Brett auf der Motorhaube, beide Fassungen |
+| 3, 392 | Tankstelle: Tür ohne Schild | Lagertür mit Blechschild „LAGER“ und Ölfleck am Griff (flach) |
+| 3, 188 | Musikhaus-Ruine: Schild leer und gerade | Schild „MAISON DE / MUSIQUE“ hängt schief an einer Schraube (flach, neue Fassung des Ruinenbilds) |
+| 3, 333 | Bodenluke mit Teppich und Ring | war schon da (Luke der Vorrunde mit Teppichecke und Eisenring) |
+| 2, 207 bis 213 | Drohne über dem Kanal | war schon da (fliegt über dem Kanal) |
+| 4, 182 und 183 | Nachtszene hell | trägt inzwischen `#licht:nacht` (anderer Helfer) |
+| 4, 102 | Felsplateau: kein Tal, keine Gondel | Großbild „Tal mit Gondel“ (Gemini) zur Zeile am Fernrohr, nur am Tag und Morgen (`tageszeit`) |
+| 4, 142 und 143 | Bergstation: Wolkenmeer ohne Gipfel und Gondel | Szenenbild „Wolkenmeer“ (Gemini) für die zwei Zeilen am Geländer, außer nachts |
+| 2, 138 | Bildschirmtische ohne Glasdach | kleines Glasdach auf vier Stahlstützen über jedem Tisch, alle vier Kartenfassungen (flach) |
+| 2, 145 | Albescus Werkstatt ohne Rollladen und Schild, kein Besen | Rollladen vor dem Schaufenster, abblätterndes Schild „ALBESCU BIKES“ (flach), Besen mit Kehrblech am Hocker |
+| 3, 101 | Dash ohne Lieferrad | Fahrrad mit grüner Lieferkiste neben der Bank (flach) |
+| 3, 259 | Musikhaus-Ruine: drinnen kein Regen | Regenfäden durch das Dachloch in die Pfütze (flach) |
+| 3, 394 bis 396 | Diner: blauer Laster fehlt | blauer Lastwagen des Testteams über ihrem Tisch, solange es dort steht; Diner, Leuchtschild und Tankstelle standen schon auf der Karte |
+
+Offen für die Logik-Helfer (Text gegen Bild, nicht meins):
+
+- Akt 3, 188 gegen 259: Außen hängt das Schild „an einer einzigen Schraube“ über dem Eingang (so jetzt auch das
+  Bild), innen „lehnt das Schild vom Eingang an der Wand“, beides im Ruinenzustand.
+- Akt 3, 259 gegen 261: Erst fällt Regen durch das Dach, dann um 19 Uhr ein Lichtstreifen in die Pfütze.
+- Akt 3, 101: Der Mann im Anzug, der aufsteht und geht, ist eine Figurenhandlung.
+
+## Runde 3 (8.12.2026 nachmittags, Bündel D der Abendläufe)
+
+| Akt, Szene | Fund | Lösung |
+| --- | --- | --- |
+| 2, 139 und 140 (abends 032) | Laden „STORE“ ohne Logo, Tablets, Leute | Tafel mit dem Springer-Logo von Perfect Move, acht Tablets und Werbestreifen im Schaufenster (flach), zwei Schaulustige tagsüber |
+| 2 abends, 028 | Ironwood beim Verkauf: kein schwarzer Wagen, kein Lieferwagen | Graham Hales schwarzer Wagen (LimeZu-Auto schwarz lackiert) und Big Joes Lieferwagen auf dem Platz, solange die Kaufszene ansteht |
+| 2 abends, 055 | Johanna ohne Skateboard | Skateboard neben ihr (flach) |
+| 2 abends, 062 | Kein Zahnrad, keine Krähen am Zaun | rostiges Zahnrad am Zaun bis zum Fund (flach), die drei Krähen sitzen jetzt am Zaun; Fabrikruine mit Baum und Meilenstein standen schon |
+| 2 abends, 064 | Keine Konservendose am Rastanleger | treibende Dose neben dem Steg bis zum Fund (flach) |
+| 2 abends, 072 | Keine Taube bei Dime | eine Taube läuft vor Dime herum |
+| 3 abends, D | Glasbrücke, Felsbogen, Eisenbrücke, Glashäuser, Weltkarte, Seilbahn | stehen auf den Karten (zum Teil nach dem Lauf gebaut); Glashäuser und Summit City haben inzwischen einen Schwenk |
+
+Offen für die Logik-Helfer (Bild steht, Text spielt woanders):
+
+- Glasbrücke: Der Dialog läuft bei der Ankunft am Ostrand, das Glasdeck beginnt etwa 50 Felder weiter
+  westlich (x 42 bis 90). Schwenk auf das Deck oder Text an einen Auslöser auf der Brücke.
+- Felsbogen: Der Bogen ist am Aussichtspunkt zu sehen, die Brücke von 1879 steht 42 Felder weiter westlich;
+  „bleibt ihr an der Brücke stehen“ und „Er legt die Hand auf das Eisen“ laufen am Aussichtspunkt.
+- Desert Springs: Pool (Held „am Rand des Schwimmbeckens“) und Bahnhof mit Veranda brauchen `#stelle` oder
+  `#schwenk`; die Akademie hat Tischreihen statt „dreißig Plätze im Halbkreis“.
+- Riverton: Zwei Beschreibungen desselben Ladens direkt hintereinander (Ambrose-Blickpunkt und Auslöser).
+- Ironwood: Hank und Priya tragen das Stahlbrett (Figurenhandlung); Dime hält die Mütze nicht in der Hand.

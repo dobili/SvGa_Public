@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 113,
+ "nextobjectid": 114,
  "layers": [
   {
    "id": 1,
@@ -16184,8 +16184,8 @@
      "id": 60,
      "name": "ntWuestenstrauch",
      "type": "moebel",
-     "x": 112,
-     "y": 96,
+     "x": 176,
+     "y": 192,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -16194,7 +16194,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 120
+       "value": 216
       },
       {
        "name": "kollision",
@@ -16207,7 +16207,7 @@
      "id": 61,
      "name": "wds6Saguaro",
      "type": "moebel",
-     "x": 192,
+     "x": 208,
      "y": 96,
      "width": 32,
      "height": 64,
@@ -16230,8 +16230,8 @@
      "id": 62,
      "name": "ntWuestenstrauch",
      "type": "moebel",
-     "x": 48,
-     "y": 144,
+     "x": 96,
+     "y": 192,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -16240,7 +16240,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 168
+       "value": 216
       },
       {
        "name": "kollision",
@@ -16276,8 +16276,8 @@
      "id": 64,
      "name": "wds6SteinRot",
      "type": "moebel",
-     "x": 128,
-     "y": 144,
+     "x": 416,
+     "y": 160,
      "width": 48,
      "height": 32,
      "rotation": 0,
@@ -16286,7 +16286,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 168
+       "value": 184
       },
       {
        "name": "kollision",
@@ -17411,6 +17411,39 @@
        "name": "maske_fein",
        "type": "string",
        "value": "................/................/................/................/................/................/################/################/################/################/.##############./...###.....###.."
+      }
+     ]
+    },
+    {
+     "id": 113,
+     "name": "wsrLkw",
+     "type": "moebel",
+     "x": 16,
+     "y": 112,
+     "width": 176,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 184
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "endeAkt3Gesehen und nicht ankunftSummitGesehen"
       }
      ]
     }

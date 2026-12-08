@@ -22,6 +22,7 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 
+VAR tageszeit = "tag"
 VAR rivalin = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
@@ -228,8 +229,14 @@ The cable car timetable: a gondola every half hour, none in a storm. Below it, a
 
 // Aussicht vom Geländer der Plattform (Umbau 15.11.2026: Plattform mit Wolkenmeer, Wunsch des Autors).
 === aussicht ===
-Beyond the railing the rock drops straight down. Below, the sea of clouds rolls to the horizon, white and silent; a few peaks stand in it like pieces on an empty board. #sprecher:erzaehler
-A gondola glides down the cable and dips into the white as if it were sinking. #sprecher:erzaehler
+// Szenenbild Wolkenmeer (Spieltest P6 Akt 4, 8.12.2026): Abendlicht, nachts ohne Bild.
+{tageszeit != "nacht":
+    Beyond the railing the rock drops straight down. Below, the sea of clouds rolls to the horizon, white and silent; a few peaks stand in it like pieces on an empty board. #sprecher:erzaehler #szenenbild:wolkenmeer
+    A gondola glides down the cable and dips into the white as if it were sinking. #sprecher:erzaehler
+- else:
+    Beyond the railing the rock drops straight down. Below, the sea of clouds rolls to the horizon, white and silent; a few peaks stand in it like pieces on an empty board. #sprecher:erzaehler
+    A gondola glides down the cable and dips into the white as if it were sinking. #sprecher:erzaehler
+}
 -> END
 
 // Gutachten M2.9: geführter Moment in der freien Partie (begegnungen.json, summitCity.victorFrei, ab dem

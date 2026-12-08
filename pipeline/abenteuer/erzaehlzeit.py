@@ -76,7 +76,6 @@ GEPRUEFT: dict[str, str] = {
     "Slick (slickWohnwagen); der Held ist schon drinnen.",
     "port-delacroix-turnhalle:odile_hand:- Du legst die Hand auf den Geigenkasten": "Im Gespräch.",
     "riverton-pavillon:slick_alltag:Slick spielt unten auf der Treppe": "Hinweis, wo Slick ist.",
-    "maple-falls-aussen:juno_frueh:Ein Mädchen mit einem Heft voller Sticker": "Der Bus kommt, nicht du.",
     "maple-falls-aussen:juno_trifft:An der Bushaltestelle steht ein Mädchen": "„geht auf“: ihr Gesicht.",
     "ironwood-kantine:big_joe:Es riecht nach Kaffee, Eisen und nassen Jacken": "Stimmung im Raum, in "
     "dem man schon steht.",

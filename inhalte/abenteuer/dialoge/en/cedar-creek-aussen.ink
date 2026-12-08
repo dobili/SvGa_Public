@@ -370,7 +370,7 @@ Take it with you. Maybe you'll find the lock. #sprecher:rosa #stimmung:laechelt
 
 === steg_alltag ===
 {nadelCedarCreek > 0:
-    The jetty lies quiet. The bus to Maple Falls is waiting at the stop. #sprecher:erzaehler
+    The jetty lies quiet. From the stop, the buses run back to Maple Falls. #sprecher:erzaehler
 - else:
     The creek glitters under the jetty. {sternennachtGesehen:This is where you counted eleven shooting stars.|You could probably see the stars well from here in the evening.} #sprecher:erzaehler
 }
@@ -557,7 +557,7 @@ The river path ends at the Cedar Creek bus stop. #sprecher:erzaehler
 === zedernwald ===
 {
 - not endeAkt1Gesehen:
-    A narrow forest track leads in among the cedars. It's too late for that today; the bus is waiting. #sprecher:erzaehler
+    A narrow forest track leads in among the cedars. It's too late for that today; better take the bus. #sprecher:erzaehler
     -> END
 - aufbruchRivertonGesehen:
     The forest track to Riverton. Juno is already walking a little way ahead. #sprecher:erzaehler

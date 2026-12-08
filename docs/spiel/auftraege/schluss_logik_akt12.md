@@ -153,6 +153,13 @@ Erledigt:
   der Ansprechvorrang nimmt sie (Testfall in ausloeserebene.test.ts). Delgado und Lily im Park nicht
   mehr übereinander (Lily auf 15,26 der unteren Bank, stationslage 0). Siegerehrung: Die
   Turnierleiterin nennt Liga und Punkte (capital-arena-halle.ink, ligapunkte()).
+- **Text gegen Bild, Akt 1 (textgegenstand, 20 Funde):** 4 Texte geändert (Bus wartet nicht mehr in
+  Cedar Creek und bei Juno früh, Lily „rutscht nach vorn“ statt sich zu setzen), 10 Fehlalarme mit Grund
+  in textgegenstand_geprueft.py (Rückblick, Gehörtes, Rat, anderer Ort, Teleskop-Anstecker), Obergrenze
+  auf 84. Offen als Bildwunsch: Schild „Bitte flüstern“, Schild „Lager“ (Tankstelle), Schild „Nur für
+  Lieferungen“, Kiste unter Maries Brett, Kiste am Flussufer, Blechschild mit Finken, Schild am Steg.
+  Juno im Zedernwald (begleiter_fort): im Spiel über die Begleiterregel cedarCreek dabei; das Werkzeug
+  kennt `begleiter` aus orte.json nicht und sein Test hält den Fund als Beispiel des Autors offen.
 - **Mama und die Frühschicht (Akt 2 C):** `#uhr:15+1` mit „Am nächsten Nachmittag“, statt eines
   stillen Tagessprungs.
 

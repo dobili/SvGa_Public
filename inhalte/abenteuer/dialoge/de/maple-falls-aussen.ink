@@ -89,7 +89,7 @@ VAR tageszeit = "tag"
 }
 
 === juno_frueh ===
-Ein Mädchen mit einem Heft voller Sticker winkt dir zu, aber ihr Bus kommt gerade. #sprecher:erzaehler
+Ein Mädchen mit einem Heft voller Sticker winkt dir zu, aber sie muss los, zum Bus. #sprecher:erzaehler
 Morgen! Ich erklär dir morgen alles! #sprecher:juno #stimmung:froh
 -> END
 
@@ -635,7 +635,7 @@ Caleb baut eine Stellung auf, die er aus einem Buch abgeschrieben hat. Du hast W
 - else:
     Caleb grinst. „Siehst du. Und jetzt du, Lily.“ #sprecher:erzaehler
 }
-Lily setzt sich ans Kreidebrett. Sie hat Weiß. Du stellst dich daneben, die Hände in den Taschen. #sprecher:erzaehler
+Lily rutscht am Kreidebrett nach vorn. Sie hat Weiß. Du stellst dich daneben, die Hände in den Taschen. #sprecher:erzaehler
 Du sagst nichts. Das ist das Schwerste an diesem Samstag. #sprecher:erzaehler
 Im zwölften Zug zieht Caleb seinen Turm in die Mitte. Lily zählt mit dem Finger, ganz leise. #sprecher:erzaehler #brett:haengenderturm
 Dann nimmt sie den Turm mit dem Springer und schaut kurz zu dir herüber. #sprecher:erzaehler

@@ -971,11 +971,11 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Turnierleiterin beim Schnee- und Strandturnier den Preis („die Karte Kühler Kopf“).
 - [ ] N3407. **Spaß-Bots ziehen nicht mehr ohne Not den König (App und Schach-Abenteuer):** Schon
       umgesetzt, Widerspruch genügt. Kiki, Onkel Otto, Tante Hilde und Bodo spielen einen Teil ihrer
-      Züge zufällig; bisher war jeder legale Zug gleich wahrscheinlich, deshalb kamen Züge wie
-      1. e4 e5 2. Sf3 Ke7 oft vor. Jetzt sind Königszüge ohne Schach und außerhalb des Endspiels
+      Züge zufällig; bisher war jeder legale Zug gleich wahrscheinlich, deshalb kamen Züge wie 1. e4 e5 2. Sf3 Ke7 oft vor. Jetzt sind Königszüge ohne Schach und außerhalb des Endspiels
       selten, Figuren entwickeln, rochieren und schlagen häufiger. Die Stärke bleibt gemessen fast
       gleich (der Zufallszug verliert im Mittel 4,3 statt 4,5 Bauern). Ansehen: eine Partie gegen
       Kiki unter Spielen oder einen Spaß-Bot im Abenteuer.
+
 ### Schlussrunde: Logik der Akte 3 und 4 (8.12.2026, Helfer schluss/logik-akt34)
 
 - [ ] N3200. **Rückfrage: Partien kosten Spielzeit.** Bisher stand die Spieluhr während Partien;
@@ -992,6 +992,7 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
 - [ ] N3204. **Halbfinale und Abschied:** Nach der Aussage in der Capital Arena kündigt die
       Turnierleiterin das Halbfinale gleich an; es geht ohne Suchen weiter. Beim Abschied auf der
       Treppe sitzt du oben, Victor und sein Vater gehen unten sichtbar über den Platz.
+
 ### Schlussrunde Bilder „Text gegen Bild“ (8.12.2026, Tests)
 
 - [ ] N3300. **Akt 4, neue Bilder an der Strecke:** Crossroads: Wegweiser mit neuem Blechschild
@@ -1104,6 +1105,14 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       abgedunkelt. In „Die Partie in Momenten“ gibt es dazu eine Karte mit Schloss: „Ab hier stand
       Weiß bis zum Schluss auf Gewinn (96 %) …“ mit dem Hinweis, dass die Züge danach nicht mehr für
       die Spielstärke zählen. Bleibt die Partie bis zum Ende offen, fehlen Linie und Karte.
+- [ ] N3412. **Tour auf allen Seiten:** Starte auf einigen Seiten das Toursymbol (Fragezeichen
+      oben): Buch, Kapitel (neu: Kapiteltest und Drucken), Abbildung und Übung (neu: Variante),
+      Training und mehrere Trainer (Taktik: neu Serie und Drucken; Fehlerdatenbank,
+      30-Minuten-Plan), Spielen (neu: Rivale, Monatsturnier, Abenteuer), eine beendete Partie (neu:
+      Merken, Variante, Buchabweichung, Entscheidungszug mit Schloss), Profil (neu: Karten
+      zuklappen, App weitergeben, Ziele, Rückblicke, Fundstücke, Bot-Album) und Einstellungen. Neu
+      haben eine Tour: Drucken, Steckbrief, Kapiteltest und Bot-Album. Zeigt jeder Schritt auf das
+      richtige Element, und stimmt der Text mit dem überein, was du siehst?
 - [ ] N3306. **Akt 4 und Nachspiel:** Die Capital Arena ist jetzt rund und weiß mit einem Dach wie
       eine Muschel (wie das Bild aus dem Hotelfenster), über dem Eingang hängt ein Band mit acht
       Gesichtern, eines mit Ketchup am Kinn; die zwei Fahnen vor der Treppe sind weiß mit einem

@@ -169,9 +169,9 @@ I won't start without your team. The bus from Maple Falls stops outside at the b
 
 === lesesaal_morgen ===
 ~ lesesaalMorgen = true
-The mats lie between the shelves. Juno is asleep before you've got your shoes off. #sprecher:erzaehler #musik:aus
+The mats lie between the shelves. Juno is asleep before you've got your shoes off. #sprecher:erzaehler #musik:aus #szenenbild:lesesaalNacht
 Above you the clock in the little tower ticks. Then you hear nothing more. #sprecher:erzaehler #pause:2
-In the morning, light falls through the tall windows. Outside, a bus honks. #sprecher:erzaehler #uhr:morgen #licht:tag #klang:bus_hupe #musik:karte
+In the morning, light falls through the tall windows. Outside, a bus honks. #sprecher:erzaehler #szenenbild:aus #uhr:morgen #licht:tag #klang:bus_hupe #musik:karte
 The team! #sprecher:juno #stimmung:froh
 -> END
 

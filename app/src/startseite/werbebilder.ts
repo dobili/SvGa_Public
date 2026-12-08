@@ -21,7 +21,8 @@ export type Werbebereich = "app" | "spiel";
 /** Die Fotos je Bereich in der Reihenfolge auf der Seite (Dateien NAME.webp, 390 × 844). */
 export const WERBEBILDER: Readonly<Record<Werbebereich, readonly string[]>> = {
   app: ["abbildung", "training", "partie", "fortschritt"],
-  spiel: ["titel", "welt", "gespraech", "partie", "karte"],
+  // Karten seit 8.12.2026 (Wunsch des Autors: „das ist ja das Besondere“): Deckwahl, Ambroses Flüstern.
+  spiel: ["titel", "welt", "gespraech", "karten", "fluestern", "partie", "karte"],
 };
 
 /** Maße der Hochformat-Fotos in CSS-Pixeln (aufgenommen mit doppelter Pixeldichte). */

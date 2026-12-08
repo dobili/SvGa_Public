@@ -7,7 +7,9 @@
  * Abhängigkeiten: engine/gegnerliste.ts, engine/messung/botarchiv.ts, engine/botstaerke-daten.ts.
  */
 import { describe, expect, it } from "vitest";
-import { BOT_STAERKE } from "./botstaerke-daten";
+import de from "../i18n/de.json";
+import en from "../i18n/en.json";
+import { BOT_STAERKE, STUFEN_STAERKE } from "./botstaerke-daten";
 import { GEGNER, type Gegner } from "./gegnerliste";
 import { BOTARCHIV } from "./messung/botarchiv";
 
@@ -43,5 +45,15 @@ describe("Titel der Bots erst ab 2400", () => {
     const mitTitel = GEGNER.filter((gegner) => TITELKUERZEL.test(gegner.name));
     expect(mitTitel.map((gegner) => gegner.kennung)).toContain("gm-berglund");
     expect(GEGNER.find((gegner) => gegner.kennung === "gm-novak")?.name).toBe("Novak");
+  });
+
+  it("Stufennamen unter 2400 tragen kein Titelwort (Schlussrunde 8.12.2026: Stufe 9 hieß „Großmeister“ bei 2050)", () => {
+    const titelwort = /meister|master/i;
+    const texte: Readonly<Record<string, string>>[] = [de, en];
+    const falsch = Object.entries(STUFEN_STAERKE)
+      .filter(([, staerke]) => staerke < TITEL_MINDESTSTAERKE)
+      .flatMap(([nummer]) => texte.map((t) => t[`stufe.${nummer}`] ?? ""))
+      .filter((name) => titelwort.test(name));
+    expect(falsch).toEqual([]);
   });
 });

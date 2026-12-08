@@ -35,3 +35,10 @@ AUFGABEN_AUTOR Teil 2).
   Lichess-Namen („Eröffnung: French Defense“). Jetzt deutsche Namen über die Spieltexte
   (`steckbrief.eroeffnungsname.*`, englisch weiter die Lichess-Namen), Test: jede Eröffnung aller
   Gegner hat einen deutschen Namen.
+- **Namen der Stufen nach Messung (erledigt):** Stufe 9 hieß „Großmeister“, gemessen sind 2050
+  (Lichess-Schnellschach, etwa FIDE 1800), Stufe 8 „Meister“ bei 1977. Nach der Titelregel (ab
+  2400) heißen sie jetzt: 7 „Erfahrener Vereinsspieler“ (1746, vorher „Experte“), 8
+  „Turnierspieler“ (1977), 9 „Starker Turnierspieler“ (2050); englisch „Experienced club player“,
+  „Tournament player“, „Strong tournament player“. Dauertest in `engine/titelregel.test.ts`: kein
+  „Meister“/„Master“ in Stufennamen unter 2400. Großmeisterin Ward im Spiel bleibt (Figur der
+  Geschichte, kein Bot der App).

@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 75,
+ "nextobjectid": 78,
  "layers": [
   {
    "id": 1,
@@ -4462,12 +4462,19 @@
      "id": 16,
      "name": "botOmaErna",
      "type": "figur",
-     "x": 496,
-     "y": 384,
+     "x": 480,
+     "y": 400,
      "width": 16,
      "height": 16,
      "rotation": 0,
-     "visible": true
+     "visible": true,
+     "properties": [
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "links"
+      }
+     ]
     },
     {
      "id": 17,
@@ -4496,7 +4503,14 @@
      "width": 16,
      "height": 16,
      "rotation": 0,
-     "visible": true
+     "visible": true,
+     "properties": [
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "rechts"
+      }
+     ]
     },
     {
      "id": 19,
@@ -5793,6 +5807,75 @@
     },
     {
      "id": 70,
+     "name": "mf3BrettKleinFiguren",
+     "type": "moebel",
+     "x": 280,
+     "y": 390,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 391
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 71,
+     "name": "rv12Skateboard",
+     "type": "moebel",
+     "x": 256,
+     "y": 406,
+     "width": 16,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 72,
+     "name": "pd6Ball",
+     "type": "moebel",
+     "x": 128,
+     "y": 368,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 73,
      "name": "mf4BaumRot",
      "type": "moebel",
      "x": 480,
@@ -5815,7 +5898,7 @@
      ]
     },
     {
-     "id": 71,
+     "id": 74,
      "name": "mf4Busch",
      "type": "moebel",
      "x": 608,
@@ -5838,7 +5921,7 @@
      ]
     },
     {
-     "id": 72,
+     "id": 75,
      "name": "mf6Busch",
      "type": "moebel",
      "x": 528,
@@ -5861,7 +5944,7 @@
      ]
     },
     {
-     "id": 73,
+     "id": 76,
      "name": "mf9Trinkbrunnen",
      "type": "moebel",
      "x": 192,
@@ -5884,7 +5967,7 @@
      ]
     },
     {
-     "id": 74,
+     "id": 77,
      "name": "fz11BusRechts",
      "type": "moebel",
      "x": 240,

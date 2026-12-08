@@ -133,7 +133,7 @@ VAR rv_Sein = "Sein"
 // trifft Mama an der Haustür.
 === morgen_mama ===
 ~ morgenMamaGesehen = true
-Am Morgen steht Mama schon in der Tür, den Autoschlüssel in der Hand. #sprecher:erzaehler #licht:tag #uhr:morgen #gehe:mutter>5,10
+Am Morgen geht Mama schon zur Tür, den Autoschlüssel in der Hand. #sprecher:erzaehler #licht:tag #uhr:morgen #gehe:mutter>5,10
 Die Schule ist die Straße runter. Frag nach Coach Delgado und dem Schachteam, ja? #sprecher:mutter #stimmung:laechelt
 -> END
 
@@ -198,7 +198,7 @@ Etwas darin verrutscht, als du sie anhebst. Ein leises hölzernes Klacken, wie K
 // Klang: Bei Mamas Satz setzt die Musik zwei Sekunden aus. Porträt „ertappt“ fehlt noch als Tag.
 ~ ersterAbendGesehen = true
 // Das Herunterkommen über die knarrende Treppe steht seit dem 19.11.2026 in treppe_abend (Eingang).
-Du stellst dich mit dem Brett neben sie. Mama schraubt weiter am Tisch. #sprecher:erzaehler
+Du stellst dich mit dem Brett neben sie. Mama reißt das flache Paket mit dem Tisch auf und sucht weiter. #sprecher:erzaehler
 Ihr Blick fällt auf das Brett. Sie sieht nicht dich an, sondern die Stellung. #sprecher:erzaehler #pause:2
 Weiß steht besser. #sprecher:mutter #stimmung:nachdenklich #pause:2 #musik:aus
 Dann hört sie, was sie gesagt hat. Ihr Gesicht macht zu, wie eine Tür, die jemand leise schließt. #sprecher:erzaehler #musik:karte
@@ -244,7 +244,7 @@ Coach Delgado hat angerufen. Ihr spielt Samstag in Cedar Creek? #sprecher:mutter
 // Lektorat Akt 1, 17.11.2026: der Grund für Freitag und zu Fuß, für jeden Spieler (Roman, Kapitel 10:
 // „in einem Atemzug“; der Bus fährt nur samstags, Zettel an der Haltestelle im Park).
 - Du sagst alles in einem Atemzug: Der Bus fährt erst Samstag früh, Juno kennt den Weg, und die Vorhut schläft immer in der Bibliothek. #sprecher:erzaehler
-Sie sieht dich an, über den Rand ihrer Kaffeetasse. Der Tisch wackelt nicht mehr; der Pizzakarton liegt noch unter dem Bein. #sprecher:erzaehler
+Sie sieht dich lange an. Der Tisch wackelt nicht mehr; der Pizzakarton liegt noch unter dem Bein. #sprecher:erzaehler
 // Spieltest Akt 1 (7.12.2026, Bündel 3): „in vier Wochen“ passte nicht zur Spieluhr (wenige Tage seit dem Einzug).
 Du hast in den paar Tagen hier mehr geredet als im ganzen letzten Jahr. #sprecher:mutter #stimmung:laechelt
 * [„Zwei Stunden. Am Fluss entlang.“]
@@ -340,7 +340,7 @@ Und wenn ich gewinne, räumst du die Spülmaschine aus. #sprecher:mutter #stimmu
 - not ersteNachtGesehen:
     Geh schlafen, Spatz. Morgen sieht alles weniger nach Kartons aus. #sprecher:mutter #stimmung:muede
 - else:
-    {~{dinerAbendErlebt and not aufbruchGesehen:Im Kühlschrank sind noch Pommes vom Diner.|{tageszeit == "abend":Ich hab gleich Nachtschicht.|Ich hab diese Woche Nachtschicht.} Im Kühlschrank ist noch Pizza.}|{aufbruchGesehen:Dein Zimmer sieht fast bewohnt aus. Fast.|Hast du die Kartons in deinem Zimmer schon ausgepackt? Einen wenigstens?}|Wenn du rausgehst: Hauptsache, du bist vor zehn zu Hause.|Mrs. Calloway von gegenüber hat Kuchen gebracht. Die Leute hier sind nett.} #sprecher:mutter #stimmung:laechelt
+    {~{dinerAbendErlebt and not aufbruchGesehen:Im Kühlschrank sind noch Pommes vom Diner.|{tageszeit == "abend":Ich hab gleich Nachtschicht.|Ich hab diese Woche Nachtschicht.} Im Kühlschrank ist noch Pizza.}|{aufbruchGesehen:Dein Zimmer sieht fast bewohnt aus. Fast.|Hast du die Kartons in deinem Zimmer schon ausgepackt? Einen wenigstens?}|Wenn du rausgehst: Hauptsache, du bist vor zehn zu Hause.|Mrs. Calloway von gegenüber hat Kuchen gebracht. Er ist schon weg. Die Leute hier sind nett.} #sprecher:mutter #stimmung:laechelt
 }
 -> END
 
@@ -433,7 +433,7 @@ Deine Mutter war schneller. Ich sage es nur, damit du es weißt. #sprecher:ambro
     Gentlemen schweigen über Damen. #sprecher:ambrose #stimmung:lacht
 * [„Pst.“]
     Mama sieht auf. „Was?“ Du zeigst auf die Musikbox. #sprecher:erzaehler
-- Die Pommes kommen. Hector bleibt am Tisch stehen, das Geschirrtuch über der Schulter. #sprecher:erzaehler
+- Die Pommes kommen. Hector bleibt bei euch stehen, das Geschirrtuch über der Schulter. #sprecher:erzaehler
 Gestern saß hier einer. Anzug, zwei Telefone, kein Lächeln. #sprecher:hector #stimmung:nachdenklich
 Hat Kaffee bestellt und nur auf Zahlen geguckt. Wollte wissen, wem das Schulgebäude gehört. #sprecher:hector #stimmung:nachdenklich
 Hab gesagt: der Schule. #sprecher:hector #stimmung:lacht

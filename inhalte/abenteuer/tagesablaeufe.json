@@ -887,7 +887,7 @@
           "von": 2,
           "bis": 6,
           "karte": "mapleFalls.park",
-          "feld": [31, 24],
+          "feld": [30, 25],
           "tut": "steht"
         },
         {
@@ -895,7 +895,7 @@
           "von": 6,
           "bis": 21,
           "karte": "mapleFalls.park",
-          "feld": [31, 24],
+          "feld": [30, 25],
           "tut": "steht"
         },
         {
@@ -903,7 +903,7 @@
           "von": 21,
           "bis": 23,
           "karte": "mapleFalls.park",
-          "feld": [31, 24],
+          "feld": [30, 25],
           "tut": "steht"
         },
         {
@@ -1043,7 +1043,7 @@
           "von": 7,
           "bis": 21,
           "karte": "wegMapleCedar.flussweg",
-          "feld": [92, 19],
+          "feld": [92, 20],
           "tut": "steht"
         },
         {
@@ -2486,8 +2486,9 @@
           "von": 16,
           "bis": 21,
           "karte": "cedarCreek.aussen",
-          "feld": [50, 26],
-          "tut": "sitzt"
+          "feld": [51, 25],
+          "tut": "steht",
+          "blick": "links"
         },
         {
           "art": "zuhause",

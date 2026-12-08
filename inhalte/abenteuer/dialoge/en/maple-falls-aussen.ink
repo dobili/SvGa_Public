@@ -493,7 +493,7 @@ And an attic as big as our whole old kitchen. #sprecher:mutter #stimmung:laechel
 * [“Are we staying this time?”]
     This time we're staying. The house is ours now. #sprecher:mutter #stimmung:laechelt
 The bank sees it a little differently. #sprecher:mutter #stimmung:laechelt
-- The movers carry the sofa inside, crooked, like everything today. #sprecher:erzaehler
+- The moving truck is already half empty. Everything's a little crooked today. #sprecher:erzaehler
 Grab a box, any box. We'll go in together. #sprecher:mutter #stimmung:muede
 -> einleitung_hinein
 

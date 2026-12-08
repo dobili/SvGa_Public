@@ -130,7 +130,7 @@ VAR rv_Sein = "Sein"
 // trifft Mama an der Haustür.
 === morgen_mama ===
 ~ morgenMamaGesehen = true
-In the morning Mom is already standing in the doorway, car keys in her hand. #sprecher:erzaehler #licht:tag #uhr:morgen #gehe:mutter>5,10
+In the morning Mom is already heading for the door, car keys in her hand. #sprecher:erzaehler #licht:tag #uhr:morgen #gehe:mutter>5,10
 The school's just down the street. Ask about Coach Delgado and the chess team, okay? #sprecher:mutter #stimmung:laechelt
 -> END
 
@@ -195,7 +195,7 @@ Something inside slides as you lift it. A soft wooden clack, like skittles knock
 // Klang: Bei Mamas Satz setzt die Musik zwei Sekunden aus. Porträt „ertappt“ fehlt noch als Tag.
 ~ ersterAbendGesehen = true
 // Das Herunterkommen über die knarrende Treppe steht seit dem 19.11.2026 in treppe_abend (Eingang).
-You stand next to her with the board. Mom keeps working on the table. #sprecher:erzaehler
+You stand next to her with the board. Mom tears open the flat box with the table and keeps searching. #sprecher:erzaehler
 Her eyes fall on the board. She isn't looking at you, but at the position. #sprecher:erzaehler #pause:2
 White is better. #sprecher:mutter #stimmung:nachdenklich #pause:2 #musik:aus
 Then she hears what she said. Her face closes, like a door someone shuts quietly. #sprecher:erzaehler #musik:karte
@@ -241,7 +241,7 @@ Coach Delgado called. You're playing in Cedar Creek on Saturday? #sprecher:mutte
 // Lektorat Akt 1, 17.11.2026: der Grund für Freitag und zu Fuß, für jeden Spieler (Roman, Kapitel 10:
 // „in einem Atemzug“; der Bus fährt nur samstags, Zettel an der Haltestelle im Park).
 - You say it all in one breath: the bus doesn't leave until early Saturday, Juno knows the way, and the advance party always sleeps in the library. #sprecher:erzaehler
-She looks at you over the rim of her coffee cup. The table doesn't wobble anymore; the pizza box is still under the leg. #sprecher:erzaehler
+She looks at you for a long moment. The table doesn't wobble anymore; the pizza box is still under the leg. #sprecher:erzaehler
 You've talked more in these few days here than in the whole of last year. #sprecher:mutter #stimmung:laechelt
 * [“Two hours. Along the river.”]
 * [“There are even mats.”]
@@ -336,7 +336,7 @@ And if I win, you empty the dishwasher. #sprecher:mutter #stimmung:laechelt
 - not ersteNachtGesehen:
     Go to bed, sweetheart. Tomorrow everything will look less like boxes. #sprecher:mutter #stimmung:muede
 - else:
-    {~{dinerAbendErlebt and not aufbruchGesehen:There are still fries from the diner in the fridge.|{tageszeit == "abend":I've got night shift soon.|I'm on night shift this week.} There's still pizza in the fridge.}|{aufbruchGesehen:Your room looks almost lived-in. Almost.|Have you unpacked the boxes in your room yet? At least one?}|If you go out: just be home before ten.|Mrs. Calloway from across the street brought cake. People here are nice.} #sprecher:mutter #stimmung:laechelt
+    {~{dinerAbendErlebt and not aufbruchGesehen:There are still fries from the diner in the fridge.|{tageszeit == "abend":I've got night shift soon.|I'm on night shift this week.} There's still pizza in the fridge.}|{aufbruchGesehen:Your room looks almost lived-in. Almost.|Have you unpacked the boxes in your room yet? At least one?}|If you go out: just be home before ten.|Mrs. Calloway from across the street brought cake. It's already gone. People here are nice.} #sprecher:mutter #stimmung:laechelt
 }
 -> END
 
@@ -427,7 +427,7 @@ Your mother was faster. I only mention it so you know. #sprecher:ambrose #stimmu
     A gentleman keeps quiet about ladies. #sprecher:ambrose #stimmung:lacht
 * [“Shh.”]
     Mom looks up. “What?” You point at the jukebox. #sprecher:erzaehler
-- The fries arrive. Hector stays standing at the table, the dish towel over his shoulder. #sprecher:erzaehler
+- The fries arrive. Hector stays standing with you, the dish towel over his shoulder. #sprecher:erzaehler
 Yesterday a guy sat here. Suit, two phones, no smile. #sprecher:hector #stimmung:nachdenklich
 Ordered coffee and just stared at numbers. Wanted to know who owns the school building. #sprecher:hector #stimmung:nachdenklich
 I said: the school. #sprecher:hector #stimmung:lacht

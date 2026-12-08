@@ -93,7 +93,7 @@ VAR abschiedGesehen = false
     Das Plastikpferd liegt noch auf dem Kreidebrett. Es wartet. #sprecher:erzaehler
 - else:
     ~ angesehenKreidebrett = true
-    Ein Schachbrett aus Kreide auf dem Gehweg, schief, mit neun Feldern in einer Reihe. Darauf steht ein Plastikpferd. #sprecher:erzaehler #klang:kreide
+    Ein Schachbrett aus Kreide auf dem Gehweg, schief, mit neun Feldern in einer Reihe, eins zu viel. Darauf steht ein Plastikpferd. #sprecher:erzaehler #klang:kreide
 }
 -> END
 
@@ -171,7 +171,7 @@ VAR abschiedGesehen = false
     Ein Platz in der Vitrine ist leer. Daneben klebt ein Zettel in Coach Delgados Schrift: „Reserviert“. #sprecher:erzaehler
 - else:
     ~ angesehenPokalvitrine = true
-    In der Vitrine stehen drei Pokale, alle von 1994, darauf „Kreismeister Schach, Schule Maple Falls“. #sprecher:erzaehler
+    In der Vitrine stehen zwei Pokale, beide von 1994, darauf „Kreismeister Schach, Schule Maple Falls“. #sprecher:erzaehler
 }
 -> END
 
@@ -207,10 +207,10 @@ VAR abschiedGesehen = false
     Jemand hat den Bildschirm wieder eingeschaltet. Die Figuren ziehen von selbst. #sprecher:erzaehler
     Niemand sieht hin. Fast niemand. #sprecher:erzaehler
 - angesehenBildschirmPult:
-    Coach Delgado hat ein Handtuch über den Bildschirm gehängt. Es rutscht immer wieder herunter. #sprecher:erzaehler
+    Der Bildschirm ist immer noch aus. Coach Delgado macht jedes Mal einen kleinen Bogen um ihn. #sprecher:erzaehler
 - else:
     ~ angesehenBildschirmPult = true
-    Ein Bildschirm auf dem Pult, ausgeschaltet. Auf dem Rahmen ein Aufkleber: „Perfect Move – Pilotschule“. #sprecher:erzaehler
+    Ein Bildschirm auf einem Ständer neben dem Lehrertisch, ausgeschaltet. Auf dem Rahmen ein Aufkleber: „Perfect Move – Pilotschule“. #sprecher:erzaehler
     {not abschiedGesehen:
         Ein Brett, das allein spielt. Gegen wen eigentlich? #sprecher:ambrose #stimmung:still
     }

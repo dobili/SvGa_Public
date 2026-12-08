@@ -69,7 +69,7 @@ VAR ablauf = "szene"
 // Enten, der Wasserfall lauter als in der Stadt.
 ~ abernathyGetroffen = true
 From here you can see the waterfall properly for the first time, a white ribbon between the trees. #sprecher:erzaehler #schwenk:mf12WasserfallBand
-On the next bench a very old man is patting down his pockets. Beside him, a thermos. #sprecher:erzaehler #schwenk:abernathy
+On the next bench a very old man is patting down his pockets. #sprecher:erzaehler #schwenk:abernathy
 But I had … no, those are my glasses. The board, the board! #sprecher:abernathy #stimmung:ueberrascht
 Abernathy, delighted to meet you. Formerly a librarian, nowadays a searcher for things. #sprecher:abernathy #stimmung:laechelt
 My travel chess set. I left it on a bench, but which one? #sprecher:abernathy #stimmung:nachdenklich
@@ -246,7 +246,7 @@ A draw! That doesn't count – another one? #sprecher:skaterJo #stimmung:laechel
     The lemonade's actually on me. But I'm broke. #sprecher:skaterJo #stimmung:laechelt
     Will you get one? Then I'll tell you something. #sprecher:skaterJo #stimmung:laechelt
 }
-Lemon. Mr. Patel knows; the kiosk is right over there. #sprecher:skaterJo #stimmung:laechelt
+Lemon. Mr. Patel knows; the kiosk is up by the path. #sprecher:skaterJo #stimmung:laechelt
 + [“I'll get one.”]
     I'll wait. #sprecher:skaterJo #stimmung:neutral
     -> END
@@ -255,7 +255,7 @@ Lemon. Mr. Patel knows; the kiosk is right over there. #sprecher:skaterJo #stimm
 
 === jo_limo_gebracht ===
 ~ limoGebracht = true
-You hand Jo the cold lemon soda. She drinks half the bottle in one go, sits down on the edge and lets her legs dangle. #sprecher:erzaehler
+You hand Jo the cold lemon soda. She drinks half the bottle in one go and leans against the edge of the half-pipe. #sprecher:erzaehler
 {ausgangMapleFallsSkaterJo == "niederlage":
     I always attack. I don't like moving backward – that's just how it is. #sprecher:skaterJo #stimmung:laechelt #pause
     Not on the board either. #sprecher:skaterJo #stimmung:laechelt
@@ -301,7 +301,7 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
     {~Well, back again? Fresh cards just came in, and lemonade, in case Jo's thirsty again.|Welcome back. For coins you can get almost anything here, except victories.} #sprecher:patel #stimmung:laechelt
 - else:
     ~ patelGetroffen = true
-    A little sales cart with a colorful awning. Behind the hatch a man is sorting magazines. #sprecher:erzaehler
+    A little sales cart with a colorful awning. Next to the cart a man is sorting magazines. #sprecher:erzaehler
     Welcome to Patel's! Newspapers, lemonade and chess cards for the road. #sprecher:patel #stimmung:froh
     // Karten als Sammelbilder (Wunsch des Autors, 3.12.2026): eine alte Serie, noch heute gedruckt.
     The chess cards are an ancient series. They still print it, and people still collect it. #sprecher:patel #stimmung:laechelt
@@ -403,7 +403,7 @@ Someone has carved letters into the railing: “M. W. + E. C. 1952”. #sprecher
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === bibliothekar_unterwegs ===
-{ablauf == "nacht": In the diner Mr. Abernathy sits at a round table, a cup of tea and a book without a cover in front of him.|Mr. Abernathy sits on the long bench in the park, the thermos beside him, reading.} #sprecher:erzaehler
+{ablauf == "nacht": In the diner Mr. Abernathy sits at a round table, reading a book without a cover.|Mr. Abernathy sits on a bench in the park, reading.} #sprecher:erzaehler
 Reading is a kind of searching too. Just sitting down. #sprecher:abernathy #stimmung:laechelt
 -> END
 

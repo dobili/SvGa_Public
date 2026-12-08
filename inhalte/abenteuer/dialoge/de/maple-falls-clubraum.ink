@@ -269,7 +269,7 @@ Der Hausmeister wischt über den Rahmen der Vitrine und nickt dir zu. Erst der C
 ~ heimwegNadelGesehen = true
 // Anwesenheit (25.11.2026): Mr. Pratt steht nach der ersten Nadel an der Tür des Clubraums
 // (mapleFalls.prattClub, bis zu diesem Gespräch) und geht danach hinaus.
-An der Tür steht der Hausmeister, einen Lappen in der Hand, und sieht auf die Pokale von 1994. #sprecher:erzaehler #schwenk:10,12
+Nicht weit von der Tür steht der Hausmeister, einen Lappen in der Hand, und sieht auf die Pokale von 1994. #sprecher:erzaehler #schwenk:10,12
 Die haben auch gezählt. Bevor sie geschlagen haben. #sprecher:pratt #stimmung:nachdenklich
 Dann geht er wieder. #sprecher:erzaehler #gehe:prattClub>schule #schwenk:held
 Ambrose sagt lange nichts. Draußen vor dem Fenster gehen die Laternen an, eine nach der anderen. #sprecher:erzaehler #pause #licht:abend #musik:aus #uhr:abend
@@ -565,11 +565,11 @@ Glück. Das passiert einmal. #sprecher:victor #stimmung:kalt
 // Roman, Kapitel 9 (neu): Der Bildschirm bleibt im Clubraum stehen; Coach Delgado ist verlockt,
 // nicht böse (docs/spiel/19, Abschnitt 3). Ihre Entscheidung fällt in Akt 2. Klang: Konzernmotiv
 // (ein kalter Ton), dann Stille. Danach still wie auf dem Dachboden im Roman: nur Wind.
-Auf dem Pult steht noch der Bildschirm. Darauf ziehen die Figuren von selbst. #sprecher:erzaehler #klang:konzern #schwenk:coachDelgado
+Neben dem Lehrertisch steht noch der Bildschirm auf seinem Ständer. Darauf ziehen die Figuren von selbst. #sprecher:erzaehler #klang:konzern #schwenk:coachDelgado
 Coach Delgado schaltet ihn aus. Sie steht eine Weile davor. #sprecher:erzaehler #pause
 Kostet zunächst nichts. #sprecher:coachDelgado #stimmung:ernst
 Sie sagt es zu niemandem. #sprecher:erzaehler
-Während die anderen einpacken, holst du das Brett aus der Tasche und legst es auf einen Tisch. #sprecher:erzaehler #schwenk:held
+Während die anderen einpacken, holst du das Brett aus der Tasche und legst es auf einen Tisch. #sprecher:erzaehler #schwenk:held #gehe:junoClub>22,8;sam>21,5
 {ausgangMapleFallsVictor == "niederlage":
     Ambrose zeigt dir zwei Stellen. Genau und ohne ein Wort zu viel. #sprecher:erzaehler
 - else:
@@ -593,7 +593,7 @@ In deiner eigenen Schrift, ohne Glitzer. #sprecher:erzaehler #klang:tagebuch
 -> END
 
 === victor_weg ===
-{rivale} und {rv_sein} Vater sind gegangen. Der Bildschirm steht noch auf dem Pult – ausgeschaltet. #sprecher:erzaehler
+{rivale} und {rv_sein} Vater sind gegangen. Der Bildschirm steht noch neben dem Lehrertisch – ausgeschaltet. #sprecher:erzaehler
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Juno, sonst wie bisher.
@@ -641,7 +641,7 @@ Na gut. Juno hat auch noch Aufgaben, mit Glitzer, wahrscheinlich. #sprecher:sam 
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === coach_unterwegs ===
-{ablauf == "nacht": Im Diner sitzt Coach Delgado in einer Nische, ein Heft mit Partien vor sich und einen Kaffee, der längst kalt ist.|Coach Delgado sitzt im Park auf der Bank an der Halfpipe und sieht den Skatern zu, ein Heft mit Partien auf dem Knie.} #sprecher:erzaehler
+{ablauf == "nacht": Im Diner sitzt Coach Delgado in einer Nische, ein Heft mit Partien vor sich und einen Kaffee, der längst kalt ist.|Coach Delgado sitzt im Park auf der Bank an der Halfpipe, ein Heft mit Partien auf dem Knie.} #sprecher:erzaehler
 {ablauf == "nacht":Der Kaffee hier ist schlecht, aber Hector schenkt nach, ohne zu fragen. Dafür komme ich.|Auch Trainer haben Feierabend. Meistens denken sie dann trotzdem an Eröffnungen.} #sprecher:coachDelgado #stimmung:laechelt
 -> END
 
@@ -650,6 +650,6 @@ Na gut. Juno hat auch noch Aufgaben, mit Glitzer, wahrscheinlich. #sprecher:sam 
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === sam_unterwegs ===
-{ablauf == "nacht": Sam sitzt im Diner auf einem Hocker an der Theke, die Füße auf der Stange, und dreht einen Strohhalm zwischen den Fingern.|Sam sitzt im Park auf einer Bank unter einem Baum, die Füße auf der Sitzfläche, und sieht nicht hoch.} #sprecher:erzaehler
+{ablauf == "nacht": Sam sitzt im Diner auf einem Hocker an der Theke, die Füße auf der Stange, und dreht einen Strohhalm zwischen den Fingern.|Sam sitzt im Park auf einer Bank und sieht nicht hoch.} #sprecher:erzaehler
 Kein Brett, kein Coach. Nur Pause. #sprecher:sam #stimmung:laechelt
 -> END

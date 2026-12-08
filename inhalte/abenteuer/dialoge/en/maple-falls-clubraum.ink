@@ -268,7 +268,7 @@ The janitor wipes the frame of the trophy case and nods at you. The coach first,
 ~ heimwegNadelGesehen = true
 // Anwesenheit (25.11.2026): Mr. Pratt steht nach der ersten Nadel an der Tür des Clubraums
 // (mapleFalls.prattClub, bis zu diesem Gespräch) und geht danach hinaus.
-The janitor stands in the doorway, a rag in his hand, looking at the trophies from 1994. #sprecher:erzaehler #schwenk:10,12
+The janitor stands not far from the door, a rag in his hand, looking at the trophies from 1994. #sprecher:erzaehler #schwenk:10,12
 They counted too. Before they captured. #sprecher:pratt #stimmung:nachdenklich
 Then he leaves again. #sprecher:erzaehler #gehe:prattClub>schule #schwenk:held
 For a long time Ambrose says nothing. Outside the window the streetlights come on, one after another. #sprecher:erzaehler #pause #licht:abend #musik:aus #uhr:abend
@@ -564,11 +564,11 @@ Luck. That happens once. #sprecher:victor #stimmung:kalt
 // Roman, Kapitel 9 (neu): Der Bildschirm bleibt im Clubraum stehen; Coach Delgado ist verlockt,
 // nicht böse (docs/spiel/19, Abschnitt 3). Ihre Entscheidung fällt in Akt 2. Klang: Konzernmotiv
 // (ein kalter Ton), dann Stille. Danach still wie auf dem Dachboden im Roman: nur Wind.
-The screen is still standing on the desk. On it the pieces move by themselves. #sprecher:erzaehler #klang:konzern #schwenk:coachDelgado
+The screen is still standing on its stand next to the teacher's desk. On it the pieces move by themselves. #sprecher:erzaehler #klang:konzern #schwenk:coachDelgado
 Coach Delgado switches it off. She stands in front of it for a while. #sprecher:erzaehler #pause
 Costs nothing at first. #sprecher:coachDelgado #stimmung:ernst
 She says it to nobody. #sprecher:erzaehler
-While the others pack up, you take the board out of your bag and lay it on a desk. #sprecher:erzaehler #schwenk:held
+While the others pack up, you take the board out of your bag and lay it on a desk. #sprecher:erzaehler #schwenk:held #gehe:junoClub>22,8;sam>21,5
 {ausgangMapleFallsVictor == "niederlage":
     Ambrose shows you two moments. Precisely, and without a word too many. #sprecher:erzaehler
 - else:
@@ -592,7 +592,7 @@ In your own handwriting, without glitter. #sprecher:erzaehler #klang:tagebuch
 -> END
 
 === victor_weg ===
-{rivale} and Graham Hale have left. The screen is still on the desk – switched off. #sprecher:erzaehler
+{rivale} and Graham Hale have left. The screen is still next to the teacher's desk – switched off. #sprecher:erzaehler
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Juno, sonst wie bisher.
@@ -640,7 +640,7 @@ Fine. Juno's got puzzles too, with glitter, probably. #sprecher:sam #stimmung:la
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === coach_unterwegs ===
-{ablauf == "nacht": Coach Delgado sits in a booth at the diner, a notebook of games in front of her and a coffee that went cold long ago.|Coach Delgado sits in the park on the bench by the halfpipe, watching the skaters, a notebook of games on her knee.} #sprecher:erzaehler
+{ablauf == "nacht": Coach Delgado sits in a booth at the diner, a notebook of games in front of her and a coffee that went cold long ago.|Coach Delgado sits in the park on the bench by the halfpipe, a notebook of games on her knee.} #sprecher:erzaehler
 {ablauf == "nacht":The coffee here is bad, but Hector refills it without asking. That's why I come.|Coaches get time off too. Mostly they still think about openings.} #sprecher:coachDelgado #stimmung:laechelt
 -> END
 
@@ -649,6 +649,6 @@ Fine. Juno's got puzzles too, with glitter, probably. #sprecher:sam #stimmung:la
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === sam_unterwegs ===
-{ablauf == "nacht": Sam sits on a stool at the diner counter, feet on the rail, twirling a straw between his fingers.|Sam sits in the park on a bench under a tree, feet up on the seat, not looking up.} #sprecher:erzaehler
+{ablauf == "nacht": Sam sits on a stool at the diner counter, feet on the rail, twirling a straw between his fingers.|Sam sits in the park on a bench, not looking up.} #sprecher:erzaehler
 No board, no coach. Just a break. #sprecher:sam #stimmung:laechelt
 -> END

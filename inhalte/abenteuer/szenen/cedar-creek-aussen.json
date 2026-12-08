@@ -695,8 +695,8 @@
       "feld": [44, 38]
     },
     {
-      "moebel": "caBus",
-      "feld": [31, 23],
+      "moebel": "fz11SchulbusRechts",
+      "feld": [33, 23],
       "bauteil_ok": true
     },
     {
@@ -1201,12 +1201,12 @@
     },
     {
       "name": "coachCedar",
-      "feld": [38, 29],
+      "feld": [39, 29],
       "blick": "links"
     },
     {
       "name": "samCedar",
-      "feld": [39, 29],
+      "feld": [40, 29],
       "blick": "links"
     },
     {

@@ -72,7 +72,7 @@ VAR ablauf = "szene"
 // Erster Blick: aus der VAR, nicht aus dem Besuchszähler; die App beginnt jeden Dialog als neue
 // Geschichte, „tafel == 1“ galt deshalb immer (python -m pipeline.abenteuer.inkbesuche, 17.11.2026).
 {not tafelGesehen: Hinter dem Park hört die Stadt einfach auf. Ein Schild: „Maple Falls, 2 140 Einwohner.“ #sprecher:erzaehler}
-Unter dem Ortsschild hängt eine Blechtafel mit Magnetfiguren: „Rätsel am Ortsausgang. Wer es löst, darf gehen. Wer nicht, auch.“ #sprecher:erzaehler
+Neben dem Ortsschild steht ein kleiner Holzkasten mit Dach, darin eine Tafel mit Magnetfiguren: „Rätsel am Ortsausgang. Wer es löst, darf gehen. Wer nicht, auch.“ #sprecher:erzaehler
 {not tafelGesehen:
     Das macht Mr. Pratt. Jeden Monat ein neues – niemand weiß, warum. #sprecher:juno #stimmung:froh
 }
@@ -235,14 +235,14 @@ Ein Partieformular, eng beschrieben, die Tinte verblasst. #sprecher:erzaehler
 
 === fund_muenzen ===
 {muenzenGefunden:
-    Die alte Kiste am Flussufer ist leer. #sprecher:erzaehler
+    Die alte Kiste unter dem Baum ist leer. #sprecher:erzaehler
     -> END
 }
 ~ muenzenGefunden = true
-Zwischen zwei Steinen am Ufer klemmt eine kleine Holzkiste. Darin klimpern Münzen. #sprecher:erzaehler
+Unter dem großen Baum steht eine kleine Holzkiste. Darin klimpern Münzen. #sprecher:erzaehler
 ~ gibFund("muenzenFlussweg")
 // Dialogprüfung, 17.11.2026: Die Kiste liegt vor der Fährstelle; bis dorthin schweigt Ambrose.
-{faehrsteinGesehen and not abschiedGesehen: Münzen im Fluss. Jemand hat sich hier etwas gewünscht und es sich anders überlegt. #sprecher:ambrose #stimmung:nachdenklich|Im Rucksack bleibt es still. #sprecher:erzaehler #pause:2}
+{faehrsteinGesehen and not abschiedGesehen: Münzen unter einem Baum. Jemand hat sich hier etwas gewünscht und es sich anders überlegt. #sprecher:ambrose #stimmung:nachdenklich|Im Rucksack bleibt es still. #sprecher:erzaehler #pause:2}
 -> END
 
 // ---------------------------------------------------------------- Rast und Schild
@@ -253,9 +253,9 @@ Zwischen zwei Steinen am Ufer klemmt eine kleine Holzkiste. Darin klimpern Münz
 // 28.11.2026 spielte auch die Bank den Fährstein-Dialog, Silas stand dabei weit außer Sicht
 // (Sichtprüfung). Die Bank zeigt nur noch hinüber.
 {faehrsteinGesehen:
-    Eine Bank über dem Fluss. Weiter westlich sieht man den Steg der alten Fährstelle. #sprecher:erzaehler
+    Eine Bank am Weg, mit Blick auf den Fluss. Weiter westlich sieht man den Steg der alten Fährstelle. #sprecher:erzaehler
 - else:
-    Eine Bank über dem Fluss. Weiter westlich, wo das Ufer flach wird, liegt ein großer Stein im Gras, daneben ein Steg. #sprecher:erzaehler
+    Eine Bank am Weg, mit Blick auf den Fluss. Weiter westlich, wo das Ufer flach wird, liegt ein großer Stein im Gras, daneben ein Steg. #sprecher:erzaehler
 }
 -> END
 
@@ -264,9 +264,9 @@ Zwischen zwei Steinen am Ufer klemmt eine kleine Holzkiste. Darin klimpern Münz
 // Spieltest Akt 1 (7.12.2026, Bündel 3): „Viermal“ auch um 19 Uhr; jetzt schlägt die Uhr nach der
 // Spieluhr (`#klang:turmuhr`, ton/glockenschlag.ts), und der Text nennt keine Zahl.
 ~ schildCedarGesehen = true
-Die Zedern stehen so dicht, dass die Schritte auf den Nadeln kein Geräusch mehr machen. Selbst Juno redet leiser. #sprecher:erzaehler
+Hier wird es still. Weiter vorn, wo der Pfad beginnt, stehen die ersten Zedern. Selbst Juno redet leiser. #sprecher:erzaehler
 Ein Schild aus Holz: „Cedar Creek. Gegr. 1851.“ #sprecher:erzaehler
-Dahinter, zwischen den Bäumen, schlägt eine Uhr, langsam, Schlag um Schlag. #sprecher:erzaehler #klang:turmuhr
+Von weit vorn, hinter den Bäumen, schlägt eine Uhr, langsam, Schlag um Schlag. #sprecher:erzaehler #klang:turmuhr
 -> END
 
 // ---------------------------------------------------------------- Runde 6: Gatter S1 (Kürbishof)
@@ -303,7 +303,7 @@ Dahinter, zwischen den Bäumen, schlägt eine Uhr, langsam, Schlag um Schlag. #s
 {wegMapleCedarFinchFallenBestanden: -> flohmarkt_karte}
 {odetteGetroffen: -> flohmarkt_angebot}
 ~ odetteGetroffen = true
-Auf den Tischen liegen Lampen, Kisten und ein Fahrrad ohne Kette. Vor dem Wohnmobil sitzt eine alte Dame und lacht. #sprecher:erzaehler
+Auf den Tischen liegen Kisten und ein Fahrrad ohne Kette. Vor dem Wohnmobil steht eine alte Dame und lacht. #sprecher:erzaehler
 Odette Finch. Problemhefte, fünfzig Cent das Stück. #sprecher:odette #stimmung:laechelt
 Aber erst stelle ich dir eine Falle. #sprecher:odette #stimmung:laechelt
 -> flohmarkt_angebot
@@ -335,7 +335,7 @@ Wo eine liegt, hab ich einen Finken hingemalt. Und das Heft nimmst du mit, drei 
 
 === flohmarkt_spaeter ===
 Hast du schon einen Finken gesehen? Die Figuren liegen nie ohne Zeichen. #sprecher:odette #stimmung:laechelt
-Odette packt eine Lampe in Zeitungspapier. #sprecher:erzaehler
+Odette klebt einen Karton zu. #sprecher:erzaehler
 Wir sehen uns wieder. Ich fahre weiter, als du denkst. #sprecher:odette #stimmung:laechelt
 -> END
 
@@ -411,10 +411,11 @@ Ein weißer Bauer aus Buchsbaum. Unter dem Fuß ist ein Feld eingebrannt. #sprec
 }
 
 === apfelstand_a ===
-Ein Tisch am Gatter: Äpfel, Flaschen mit dunklem Sirup und eine Blechdose mit Schlitz. Niemand ist da. #sprecher:erzaehler
-Auf einem Pappschild steht: „Äpfel 1 Dollar. Sirup 4. Bitte ehrlich.“ #sprecher:erzaehler
+Ein Marktstand mit gestreiftem Dach: Äpfel und eine Blechdose mit Schlitz. Niemand verkauft. #sprecher:erzaehler
+Auf einem Zettel am Stand steht: „Äpfel 1 Dollar. Sirup 4. Bitte ehrlich.“ #sprecher:erzaehler
 Juno legt einen Dollar in die Dose und nimmt zwei Äpfel. Einen gibt sie dir. #sprecher:erzaehler
-{not adaGetroffen: -> ada}
+// Spieltest 8.12.2026 abends (Akt 1, Szene 029): Der Stand sprang hier in Adas Dialog, auch wenn
+// Ada nach ihrem Tagesablauf auf der Bank am Wegrand saß (außer Bild). Ada spricht man jetzt selbst an.
 -> END
 
 === apfelstand_b ===
@@ -444,9 +445,9 @@ Ein Foto von der Joggerin, die Arme oben, hinter ihr ein Zielband. Sie selbst is
 {not amplatz: -> ada_unterwegs}
 {adaGetroffen: -> ada_alltag}
 ~ adaGetroffen = true
-Eine Frau in Gummistiefeln kommt über die Wiese, in jeder Hand einen Eimer. #sprecher:erzaehler
+Neben dem Stand steht eine Frau in Gummistiefeln. #sprecher:erzaehler
 Die Kasse stimmt fast immer. Fast. #sprecher:ada #stimmung:laechelt
-Sie stellt die Eimer ab und sieht auf das Feld. #sprecher:erzaehler
+Sie sieht auf das Feld. #sprecher:erzaehler
 Drei Krähen, zwei Vogelscheuchen. Wer gewinnt? #sprecher:ada #stimmung:laechelt #klang:kraehen
 * [„Die Krähen. Drei gegen zwei.“]
     Sie sieht dich an, zum ersten Mal richtig. #sprecher:erzaehler
@@ -456,7 +457,7 @@ Drei Krähen, zwei Vogelscheuchen. Wer gewinnt? #sprecher:ada #stimmung:laechelt
 - Sie nimmt den Deckel von der Dose, zählt mit den Lippen und seufzt. #sprecher:erzaehler #klang:kasse_muenzen
 Diese Woche fehlen wieder sechs. Ich frag nicht, wer. #sprecher:ada #stimmung:nachdenklich
 Ich schreib bloß einen Zettel. #sprecher:ada #stimmung:nachdenklich
-Ein Traktor fährt vorbei. Der Mann darauf hebt zwei Finger vom Lenkrad, das ist alles. #sprecher:erzaehler
+Drüben am Feld hebt ein Mann zwei Finger zum Gruß, das ist alles. #sprecher:erzaehler
 Otis. Redet mit den Kühen. #sprecher:ada #stimmung:laechelt
 Gatter zu, wenn ihr geht. #sprecher:ada #stimmung:neutral
 -> END
@@ -479,7 +480,7 @@ Man weiß ja nie. #sprecher:ada #stimmung:laechelt
 Hier ist es schöner. #sprecher:ambrose #stimmung:still
 Seit dem Aufbruch hat er kaum ein Wort gesagt. #sprecher:erzaehler #pause:2
 Wo das Ufer flach ist, liegt ein großer Stein im Gras. Darin sind Linien eingeritzt, acht mal acht. #sprecher:erzaehler
-Daneben sitzt ein alter Mann auf einem Klappstuhl. Die Angel hängt im Wasser, der Eimer ist leer. #sprecher:erzaehler
+Am Ende des Stegs steht ein alter Mann und angelt. Der Eimer neben ihm ist leer. #sprecher:erzaehler
 Mein Großvater hat hier Leute übergesetzt. Als es die Brücke noch nicht gab. #sprecher:silas #stimmung:nachdenklich
 Die Fährleute haben auf dem Stein gespielt, während sie warteten. Mit Kieseln – helle und dunkle. #sprecher:silas #stimmung:laechelt
 * [Die Hand auf den Stein legen]
@@ -559,7 +560,7 @@ Komm wieder, wenn du sie noch einmal sehen willst. Ich bin das ganze Wochenende 
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === ada_unterwegs ===
-{ablauf == "nacht": Ada sitzt noch auf der Bank am Wegrand und sieht in die Dunkelheit über der Wiese.|Ada sitzt auf der Bank am Wegrand, die leeren Eimer neben sich, die Gummistiefel ausgezogen.} #sprecher:erzaehler
+{ablauf == "nacht": Ada sitzt noch auf der Bank am Wegrand und sieht in die Dunkelheit über der Wiese.|Ada sitzt auf der Bank am Wegrand, die Gummistiefel ausgezogen.} #sprecher:erzaehler
 Für heute sind die Eimer leer. Man weiß ja nie, was morgen reinkommt. #sprecher:ada #stimmung:laechelt
 -> END
 
@@ -578,5 +579,5 @@ Blitz gibt's morgen wieder. Heute bin ich langsam. #sprecher:nia #stimmung:laech
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === tafel_unterwegs ===
 Mr. Pratt, der Hausmeister, sitzt auf einer Bank am Steg und wischt sich Kreide von den Fingern. #sprecher:erzaehler
-Er nickt dir zu. Die Rätseltafel hängt unter dem Ortsschild. #sprecher:erzaehler
+Er nickt dir zu. Die Rätseltafel hängt in ihrem Kasten neben dem Ortsschild. #sprecher:erzaehler
 -> END

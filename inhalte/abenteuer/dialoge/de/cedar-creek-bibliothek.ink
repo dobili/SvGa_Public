@@ -98,7 +98,7 @@ Eine Bitte noch. Unten im Archiv stehen die nassen Kartons, und allein schaffe i
 ~ okaforGetroffen = true
 Hohe Regale, grüne Leselampen, zwei Bretter, an denen niemand sitzt. Eine kleine Frau stellt auf Zehenspitzen ein Buch ganz oben ins Regal. #sprecher:erzaehler
 Dann dreht sie sich um, ohne Eile. #sprecher:erzaehler
-{teamAngekommen: Das Team aus Maple Falls. Grace Okafor. #sprecher:okafor #stimmung:laechelt|Ihr seid die Vorhut. Grace Okafor. Die Matten liegen im Lesesaal. #sprecher:okafor #stimmung:laechelt}
+{teamAngekommen: Das Team aus Maple Falls. Grace Okafor. #sprecher:okafor #stimmung:laechelt|Ihr seid die Vorhut. Grace Okafor. Schlafsäcke habe ich für euch. #sprecher:okafor #stimmung:laechelt}
 Juno Martínez. Du hast im Frühjahr gegen Mae deine Dame auf ein Feld gestellt, auf dem ein Springer stand. #sprecher:okafor #stimmung:nachdenklich
 Ich dachte, der gehört mir. #sprecher:juno #stimmung:ueberrascht
 Was glaubst du denn, warum er dort stand? #sprecher:okafor #stimmung:nachdenklich
@@ -151,7 +151,7 @@ Sie kennt mehr Mattbilder als ich. #sprecher:okafor #stimmung:laechelt
 // nicht zu verpassen (19.11.2026); wer schlafen will, schickt Mrs. Okafor erst zum Steg.
 === okafor_bis_morgen ===
 Die Aufgaben sind gelöst. Gespielt wird morgen. Dein Team kommt mit dem ersten Bus. #sprecher:okafor #stimmung:laechelt
-{maeEingeladen and not sternennachtGesehen: Heute Abend schauen die Kinder am Steg nach den Sternen. Danach: die Matten im Lesesaal. #sprecher:okafor #stimmung:laechelt}
+{maeEingeladen and not sternennachtGesehen: Heute Abend schauen die Kinder am Steg nach den Sternen. Danach: die Schlafsäcke im Lesesaal. #sprecher:okafor #stimmung:laechelt}
 // Wer schlafen ginge, bevor Mae eingeladen hat, bekäme die Sternennacht nie angeboten (die Quest
 // beginnt in mae_einladung, und nach der Nacht lädt Mae nicht mehr ein). Deshalb schickt
 // Mrs. Okafor erst zu Mae; schlafen geht man danach.
@@ -164,7 +164,7 @@ Die Aufgaben sind gelöst. Gespielt wird morgen. Dein Team kommt mit dem ersten 
     -> END
 * {maeEingeladen} [„Ich geh schlafen.“]
     Erst die Sterne. Mae redet seit Tagen von nichts anderem, und ich habe Tee gekocht. #sprecher:okafor #stimmung:laechelt
-    Die Matten laufen nicht weg. #sprecher:okafor #stimmung:laechelt
+    Die Schlafsäcke laufen nicht weg. #sprecher:okafor #stimmung:laechelt
     -> END
 
 // Ohne Team kein Clubkampf; der Hauptpfeil zeigt in dieser Zeit auf den Coach an der Haltestelle
@@ -179,7 +179,9 @@ Ohne dein Team fange ich nicht an. Der Bus aus Maple Falls hält draußen an der
 // um 22 Uhr. Jetzt erzählt der Eingang den Schlaf und stellt die Uhr auf den Morgen.
 === lesesaal_morgen ===
 ~ lesesaalMorgen = true
-Zwischen den Regalen liegen die Matten. Juno schläft, bevor du die Schuhe aus hast. #sprecher:erzaehler #musik:aus
+// Spieltest 8.12.2026 abends: Im Lesesaal liegen zwei Schlafsäcke (Fassung lesesaal), keine Matten;
+// Juno hat kein Liegebild, also erzählt der Text sie nicht schlafend.
+Vor dem Schachtisch liegen zwei Schlafsäcke, ein grüner und ein grauer. Juno gähnt, bevor du die Schuhe aus hast. #sprecher:erzaehler #musik:aus
 Über euch tickt die Uhr im Türmchen. Dann hörst du nichts mehr. #sprecher:erzaehler #pause:2
 Am Morgen fällt Licht durch die hohen Fenster. Draußen hupt ein Bus. #sprecher:erzaehler #uhr:morgen #licht:tag #klang:bus_hupe #musik:karte
 Das Team! #sprecher:juno #stimmung:froh
@@ -190,7 +192,9 @@ Das Team! #sprecher:juno #stimmung:froh
 // Falle vor der Partie. Mrs. Okafor nach der Sternennacht in der Fassung „müde“ (gibt es noch
 // nicht). Die Partie spielt cedarCreek.clubkampf; die Momente darin stehen in begegnungen.json.
 In der Bibliothek flüstert man auch beim Schach. Der lange Tisch ist geräumt bis auf ein Brett. #sprecher:erzaehler
-Daneben liegt die Nadel: ein kleines Buch aus Metall, aufgeschlagen, mit einem Springer. #sprecher:erzaehler
+// Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 29, 30): keine Nadel auf dem Tisch; der Coach
+// pfeift außer Bild (nur Ton), Miss Ashby steht auf keiner Karte.
+Mrs. Okafor zeigt dir die Nadel und steckt sie wieder ein: ein kleines Buch aus Metall, aufgeschlagen, mit einem Springer. #sprecher:erzaehler
 {teamAngekommen: Außerhalb des Lichtkreises hält das ganze Team den Atem an. #sprecher:erzaehler}
 {sternennachtGesehen:
     Ich bin gestern zu lange aufgeblieben. Das ist deine Schuld und die der Sterne. #sprecher:okafor #stimmung:laechelt
@@ -241,7 +245,7 @@ Sie reicht dir die Nadel über das Brett. #sprecher:erzaehler #klang:fanfare
 {sternennachtGesehen:Revanche, wenn ich ausgeschlafen bin.|Noch einmal, wenn du magst.} #sprecher:okafor #stimmung:laechelt
 {teamAngekommen:
     Coach Delgado pfeift. In der Bibliothek. #sprecher:erzaehler #klang:pfiff
-    Miss Ashby lässt einen Stempel fallen. #sprecher:erzaehler
+    Irgendwo fällt ein Stempel herunter. #sprecher:erzaehler
 }
 // Befund des Autors 7.12.2026: Ohne angereistes Team spielt die Partie im Lesesaal, dort ist Mae nicht.
 {teamAngekommen:
@@ -301,10 +305,11 @@ Du guckst schon den ganzen Tag so, als müsstest du mit jemandem reden. #spreche
 
 === dex_erstes_treffen ===
 ~ dexGetroffen = true
-Ein Junge steht zwischen Kabeln und einem halb gebauten Roboter. Daneben ein Brett. #sprecher:erzaehler
+// Spieltest 8.12.2026 abends (Bündel F, 079): kein Roboter und keine Kabel im Bild; Dex erzählt davon.
+Ein Junge mit einer Schutzbrille auf der Stirn, vor sich ein Brett. #sprecher:erzaehler
 Dex. Halt mal. #sprecher:dex #stimmung:neutral
 Er drückt dir eine Zange in die Hand. #sprecher:erzaehler
-Fast fertig. Es ist immer fast fertig. #sprecher:dex #stimmung:nachdenklich
+Mein Roboter zu Hause. Fast fertig. Es ist immer fast fertig. #sprecher:dex #stimmung:nachdenklich
 Schach ist wie ein Schaltplan. Wenn der Turm hier steht, ist das wie ein Kurzschluss – alles ist tot. #sprecher:dex #stimmung:nachdenklich
 -> dex_reihe
 

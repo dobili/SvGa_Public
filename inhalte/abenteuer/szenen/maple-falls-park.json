@@ -256,6 +256,14 @@
       "versatz": [8, 0]
     },
     {
+      "moebel": "mf3BrettKleinFiguren",
+      "feld": [17, 24],
+      "versatz": [8, 6],
+      "vorn": true
+    },
+    { "moebel": "rv12Skateboard", "feld": [16, 25], "versatz": [0, 6] },
+    { "moebel": "pd6Ball", "feld": [8, 23] },
+    {
       "moebel": "mf4BaumRot",
       "feld": [30, 26]
     },
@@ -339,16 +347,13 @@
   "figuren": [
     { "name": "botHenry", "feld": [7, 22] },
     { "name": "botLuis", "feld": [36, 9] },
-    { "name": "botOmaErna", "feld": [31, 24] },
+    { "name": "botOmaErna", "feld": [30, 25], "blick": "links" },
     {
       "name": "junoLandstrasse",
       "feld": [41, 14],
       "blick": "links"
     },
-    {
-      "name": "skaterJo",
-      "feld": [16, 24]
-    },
+    { "name": "skaterJo", "feld": [16, 24], "blick": "rechts" },
     {
       "name": "abernathy",
       "feld": [3, 12],

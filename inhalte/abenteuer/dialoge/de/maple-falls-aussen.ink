@@ -493,7 +493,7 @@ Und einen Dachboden, so groß wie unsere ganze alte Küche. #sprecher:mutter #st
 * [„Bleiben wir diesmal?“]
     Diesmal bleiben wir. Das Haus gehört jetzt uns. #sprecher:mutter #stimmung:laechelt
 Die Bank sieht das noch etwas anders. #sprecher:mutter #stimmung:laechelt
-- Die Möbelpacker tragen das Sofa hinein, schief, wie alles heute. #sprecher:erzaehler
+- Der Umzugswagen ist schon halb leer. Heute steht alles ein bisschen schief. #sprecher:erzaehler
 Nimm einen Karton, irgendeinen. Wir gehen zusammen rein. #sprecher:mutter #stimmung:muede
 -> einleitung_hinein
 

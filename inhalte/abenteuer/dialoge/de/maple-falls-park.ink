@@ -70,7 +70,7 @@ VAR ablauf = "szene"
 // Enten, der Wasserfall lauter als in der Stadt.
 ~ abernathyGetroffen = true
 Von hier sieht man den Wasserfall zum ersten Mal richtig, ein weißes Band zwischen den Bäumen. #sprecher:erzaehler #schwenk:mf12WasserfallBand
-Auf der Nachbarbank klopft ein sehr alter Mann seine Taschen ab. Neben ihm eine Thermoskanne. #sprecher:erzaehler #schwenk:abernathy
+Auf der Nachbarbank klopft ein sehr alter Mann seine Taschen ab. #sprecher:erzaehler #schwenk:abernathy
 Ich hatte doch … nein, das ist meine Brille. Das Brett, das Brett! #sprecher:abernathy #stimmung:ueberrascht
 Abernathy, sehr erfreut. Früher Bibliothekar, heute Sucher von Dingen. #sprecher:abernathy #stimmung:laechelt
 Mein Reisebrett. Ich habe es auf einer Bank vergessen, aber auf welcher? #sprecher:abernathy #stimmung:nachdenklich
@@ -249,7 +249,7 @@ Unentschieden! Das zählt nicht – noch eine? #sprecher:skaterJo #stimmung:laec
     Limo geht eigentlich auf mich. Aber ich bin pleite. #sprecher:skaterJo #stimmung:laechelt
     Holst du eine? Dann erzähl ich dir was. #sprecher:skaterJo #stimmung:laechelt
 }
-Zitrone. Mr. Patel weiß Bescheid, der Kiosk ist gleich da drüben. #sprecher:skaterJo #stimmung:laechelt
+Zitrone. Mr. Patel weiß Bescheid, der Kiosk ist oben am Weg. #sprecher:skaterJo #stimmung:laechelt
 + [„Ich hol eine.“]
     Ich warte. #sprecher:skaterJo #stimmung:neutral
     -> END
@@ -258,7 +258,7 @@ Zitrone. Mr. Patel weiß Bescheid, der Kiosk ist gleich da drüben. #sprecher:sk
 
 === jo_limo_gebracht ===
 ~ limoGebracht = true
-Du reichst Jo die kalte Zitronenlimo. Sie trinkt die halbe Flasche in einem Zug, setzt sich auf die Kante und lässt die Beine baumeln. #sprecher:erzaehler
+Du reichst Jo die kalte Zitronenlimo. Sie trinkt die halbe Flasche in einem Zug und lehnt sich an die Kante der Halfpipe. #sprecher:erzaehler
 {ausgangMapleFallsSkaterJo == "niederlage":
     Ich greif immer an. Rückwärts zieh ich nicht gern – ist so. #sprecher:skaterJo #stimmung:laechelt #pause
     Auf dem Board auch nicht. #sprecher:skaterJo #stimmung:laechelt
@@ -304,7 +304,7 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
     {~Na, wieder da? Frische Karten sind da, und Limo, falls Jo wieder Durst hat.|Willkommen zurück. Für Münzen gibt es hier fast alles, nur keine Siege.} #sprecher:patel #stimmung:laechelt
 - else:
     ~ patelGetroffen = true
-    Ein kleiner Verkaufswagen mit bunter Markise. Hinter der Klappe sortiert ein Mann Zeitschriften. #sprecher:erzaehler
+    Ein kleiner Verkaufswagen mit bunter Markise. Neben dem Wagen sortiert ein Mann Zeitschriften. #sprecher:erzaehler
     Willkommen bei Patel! Zeitungen, Limo und Schachkarten für unterwegs. #sprecher:patel #stimmung:froh
     // Karten als Sammelbilder (Wunsch des Autors, 3.12.2026): eine alte Serie, noch heute gedruckt.
     Die Schachbilder sind eine uralte Serie. Gedruckt wird sie immer noch, und gesammelt auch. #sprecher:patel #stimmung:laechelt
@@ -406,7 +406,7 @@ Ins Geländer hat jemand Buchstaben geritzt: „M. W. + E. C. 1952“. #sprecher
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === bibliothekar_unterwegs ===
-{ablauf == "nacht": Im Diner sitzt Mr. Abernathy an einem runden Tisch, vor sich eine Tasse Tee und ein Buch ohne Umschlag.|Mr. Abernathy sitzt auf der langen Bank im Park, die Thermoskanne neben sich, und liest.} #sprecher:erzaehler
+{ablauf == "nacht": Im Diner sitzt Mr. Abernathy an einem runden Tisch und liest in einem Buch ohne Umschlag.|Mr. Abernathy sitzt auf einer Bank im Park und liest.} #sprecher:erzaehler
 Lesen ist auch eine Art zu suchen. Nur im Sitzen. #sprecher:abernathy #stimmung:laechelt
 -> END
 

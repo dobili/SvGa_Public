@@ -94,7 +94,7 @@ One more request. Down in the archive there are the wet boxes, and I can't manag
 ~ okaforGetroffen = true
 Tall shelves, green reading lamps, two boards with nobody sitting at them. A small woman stands on tiptoe, putting a book back on the top shelf. #sprecher:erzaehler
 Then she turns around, unhurried. #sprecher:erzaehler
-{teamAngekommen: The team from Maple Falls. Grace Okafor. #sprecher:okafor #stimmung:laechelt|You're the advance party. Grace Okafor. The mats are in the reading room. #sprecher:okafor #stimmung:laechelt}
+{teamAngekommen: The team from Maple Falls. Grace Okafor. #sprecher:okafor #stimmung:laechelt|You're the advance party. Grace Okafor. I have sleeping bags for you. #sprecher:okafor #stimmung:laechelt}
 Juno Martínez. This spring against Mae you put your queen on a square where a knight was standing. #sprecher:okafor #stimmung:nachdenklich
 I thought it was mine for the taking. #sprecher:juno #stimmung:ueberrascht
 And why do you suppose it was standing there? #sprecher:okafor #stimmung:nachdenklich
@@ -147,7 +147,7 @@ She knows more mating patterns than I do. #sprecher:okafor #stimmung:laechelt
 // nicht zu verpassen (19.11.2026); wer schlafen will, schickt Mrs. Okafor erst zum Steg.
 === okafor_bis_morgen ===
 The puzzles are solved. The match is tomorrow. Your team is coming on the first bus. #sprecher:okafor #stimmung:laechelt
-{maeEingeladen and not sternennachtGesehen: Tonight the children are watching the stars at the dock. After that: the mats in the reading room. #sprecher:okafor #stimmung:laechelt}
+{maeEingeladen and not sternennachtGesehen: Tonight the children are watching the stars at the dock. After that: the sleeping bags in the reading room. #sprecher:okafor #stimmung:laechelt}
 // Wer schlafen ginge, bevor Mae eingeladen hat, bekäme die Sternennacht nie angeboten (die Quest
 // beginnt in mae_einladung, und nach der Nacht lädt Mae nicht mehr ein). Deshalb schickt
 // Mrs. Okafor erst zu Mae; schlafen geht man danach.
@@ -160,7 +160,7 @@ The puzzles are solved. The match is tomorrow. Your team is coming on the first 
     -> END
 * {maeEingeladen} [“I'm going to bed.”]
     Stars first. Mae has talked about nothing else for days, and I've made tea. #sprecher:okafor #stimmung:laechelt
-    The mats aren't going anywhere. #sprecher:okafor #stimmung:laechelt
+    The sleeping bags aren't going anywhere. #sprecher:okafor #stimmung:laechelt
     -> END
 
 === okafor_wartet_team ===
@@ -169,7 +169,9 @@ I won't start without your team. The bus from Maple Falls stops outside at the b
 
 === lesesaal_morgen ===
 ~ lesesaalMorgen = true
-The mats lie between the shelves. Juno is asleep before you've got your shoes off. #sprecher:erzaehler #musik:aus
+// Spieltest 8.12.2026 abends: Im Lesesaal liegen zwei Schlafsäcke (Fassung lesesaal), keine Matten;
+// Juno hat kein Liegebild, also erzählt der Text sie nicht schlafend.
+Two sleeping bags lie in front of the chess table, a green one and a grey one. Juno is yawning before you've got your shoes off. #sprecher:erzaehler #musik:aus
 Above you the clock in the little tower ticks. Then you hear nothing more. #sprecher:erzaehler #pause:2
 In the morning, light falls through the tall windows. Outside, a bus honks. #sprecher:erzaehler #uhr:morgen #licht:tag #klang:bus_hupe #musik:karte
 The team! #sprecher:juno #stimmung:froh
@@ -180,7 +182,9 @@ The team! #sprecher:juno #stimmung:froh
 // Falle vor der Partie. Mrs. Okafor nach der Sternennacht in der Fassung „müde“ (gibt es noch
 // nicht). Die Partie spielt cedarCreek.clubkampf; die Momente darin stehen in begegnungen.json.
 In the library you whisper even at chess. The long table has been cleared except for one board. #sprecher:erzaehler
-Next to it lies the pin: a little metal book, open, with a knight on it. #sprecher:erzaehler
+// Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 29, 30): keine Nadel auf dem Tisch; der Coach
+// pfeift außer Bild (nur Ton), Miss Ashby steht auf keiner Karte.
+Mrs. Okafor shows you the pin and puts it away again: a little metal book, open, with a knight on it. #sprecher:erzaehler
 {teamAngekommen: Outside the circle of light the whole team holds its breath. #sprecher:erzaehler}
 {sternennachtGesehen:
     I stayed up too late last night. That's your fault, and the stars'. #sprecher:okafor #stimmung:laechelt
@@ -230,8 +234,8 @@ Above you the clock strikes, stroke after stroke. #sprecher:erzaehler #klang:tur
 She hands you the pin across the board. #sprecher:erzaehler #klang:fanfare
 {sternennachtGesehen:Rematch, once I've had some sleep.|Again, if you like.} #sprecher:okafor #stimmung:laechelt
 {teamAngekommen:
-    Coach Delgado blows his whistle. In the library. #sprecher:erzaehler #klang:pfiff
-    Miss Ashby drops a stamp. #sprecher:erzaehler
+    Coach Delgado whistles. In the library. #sprecher:erzaehler #klang:pfiff
+    Somewhere a stamp falls to the floor. #sprecher:erzaehler
 }
 // Author finding 7.12.2026: without the team the game is played in the reading room, Mae is not there.
 {teamAngekommen:
@@ -291,10 +295,11 @@ You've been looking all day like you need to talk to someone. #sprecher:juno #st
 
 === dex_erstes_treffen ===
 ~ dexGetroffen = true
-A boy stands among cables and a half-built robot. Next to him, a board. #sprecher:erzaehler
+// Spieltest 8.12.2026 abends (Bündel F, 079): kein Roboter und keine Kabel im Bild; Dex erzählt davon.
+A boy with goggles pushed up on his forehead, a board in front of him. #sprecher:erzaehler
 Dex. Hold this. #sprecher:dex #stimmung:neutral
 He presses a pair of pliers into your hand. #sprecher:erzaehler
-Almost done. It's always almost done. #sprecher:dex #stimmung:nachdenklich
+My robot at home. Almost done. It's always almost done. #sprecher:dex #stimmung:nachdenklich
 Chess is like a circuit diagram. If the rook stands here, it's like a short circuit – everything's dead. #sprecher:dex #stimmung:nachdenklich
 -> dex_reihe
 

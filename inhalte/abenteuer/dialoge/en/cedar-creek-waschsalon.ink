@@ -143,6 +143,7 @@ Line by line he writes the moves out in modern notation on a slip of paper and h
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === boateng_unterwegs ===
-{ablauf == "nacht": Mr. Boateng is still sitting on the green bench on the platform. The laundromat windows are dark.|Mr. Boateng sits on the green bench on the platform, a laundry basket on his knees, folding towels.} #sprecher:erzaehler
-The machines are done for the day. I'm folding a little longer. #sprecher:boateng #stimmung:laechelt
+// Spieltest 8.12.2026 abends (streng-akt1-101-143, Nr. 6): Wäschekorb und Handtücher sind nicht im Bild.
+{ablauf == "nacht": Mr. Boateng is still sitting on the green bench on the platform. The laundromat windows are dark.|Mr. Boateng sits on the green bench on the platform, watching the tracks.} #sprecher:erzaehler
+The machines are done for the day. So am I, for a bit. #sprecher:boateng #stimmung:laechelt
 -> END

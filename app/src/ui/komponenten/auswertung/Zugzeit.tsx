@@ -18,7 +18,7 @@ const SEKUNDE_MS = 1000;
 const MINUTE_MS = 60_000;
 
 /** Bedenkzeit als „3 s“, ab einer Minute „1:05“. Beispiel: 2 600 ms → „3 s“. */
-export function bedenkzeittext(ms: number): string {
+function bedenkzeittext(ms: number): string {
   if (ms >= MINUTE_MS) return zeitAlsText(ms);
   return t("auswertung.zugzeit.sekunden", { zahl: Math.round(ms / SEKUNDE_MS) });
 }

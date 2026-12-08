@@ -125,6 +125,22 @@ export function waehleFotos(zeilen) {
 }
 
 let namen = null;
+/** Name des Rivalen im Lauf („Victor“ oder „Victoria“), aus den Sprechernamen; ersetzt „{rivale}“. */
+let rivale = "";
+/**
+ * Kennungen der Szenen, deren Grundname anders heißt als die Kennung der Spieltexte
+ * (Szene „haleClub“ ist Graham Hale, Spieltext `figur.grahamHale.name`).
+ */
+const KENNUNG_ALIAS = { hale: "grahamHale" };
+
+/**
+ * Merkt sich die Fassung des Rivalen aus den Sprechern des Protokolls („Victoria Hale“).
+ * Warum: `figur.victor.name` ist „{rivale} Hale“; ohne Ersetzung stand der Platzhalter in den Karten.
+ */
+export function merkeRivale(ereignisse) {
+  const treffer = ereignisse.find((e) => /^Victoria? Hale/.test(e.sprecher ?? ""));
+  rivale = treffer ? treffer.sprecher.split(" ")[0] : "";
+}
 /** Präfixe der Szene für Begleiter (gefolge:, begleiter:), im Bericht als „(Begleitung)“. */
 const BEGLEITPRAEFIX = /^(?:gefolge|begleiter):/;
 
@@ -133,7 +149,8 @@ function grundname(roh) {
   if (roh === "held") return "Held";
   if (namen[`figur.${roh}.name`]) return namen[`figur.${roh}.name`];
   for (let ende = roh.length - 1; ende >= 3; ende--) {
-    const name = namen[`figur.${roh.slice(0, ende)}.name`];
+    const kurz = roh.slice(0, ende);
+    const name = namen[`figur.${KENNUNG_ALIAS[kurz] ?? kurz}.name`];
     if (name && /[A-Z0-9]/.test(roh[ende] ?? "")) return name;
   }
   return roh;
@@ -149,7 +166,8 @@ export function figurName(kennung) {
     namen = existsSync(SPIELTEXTE) ? JSON.parse(readFileSync(SPIELTEXTE, "utf8")) : {};
   }
   const begleitung = BEGLEITPRAEFIX.test(kennung);
-  const name = grundname(kennung.replace(BEGLEITPRAEFIX, ""));
+  const roh = grundname(kennung.replace(BEGLEITPRAEFIX, ""));
+  const name = rivale ? roh.replace("{rivale}", rivale) : roh;
   return begleitung ? `${name} (Begleitung)` : name;
 }
 
@@ -294,6 +312,7 @@ export function schreibeKarte(szene, davor, fotoPfad) {
 export function schreibeAlle(protokoll, ziel, akt = 0) {
   const datei = join(protokoll, "ereignisse.jsonl");
   const alle = liesEreignisse(readFileSync(datei, "utf8"));
+  merkeRivale(alle);
   const szenen = baueSzenen(alle).filter(
     (s) => !akt || (s.zeilen[0]?.akt ?? s.partien[0]?.akt) === akt,
   );

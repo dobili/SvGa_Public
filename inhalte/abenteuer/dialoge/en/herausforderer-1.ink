@@ -101,7 +101,7 @@ VAR remisHerausfordererLotte = 0
 
 === bot_tom_erst ===
 ~ getroffenBotTom = true
-A boy is balancing a folding board on his arm and looks at you as if he'd been waiting for you. #sprecher:erzaehler
+A boy is shifting from one foot to the other and looks at you as if he'd been waiting for you. #sprecher:erzaehler
 I'm Tom. My grandpa Wolff showed me chess, and since Monday I know how! #sprecher:botTom #stimmung:laechelt
 My plan is really simple: all my pieces at your king. All at once. #sprecher:botTom #stimmung:laechelt
 So far it's never worked. But someday it will. #sprecher:botTom #stimmung:laechelt

@@ -2497,6 +2497,34 @@
       ],
       "fest_wenn": "nicht ankunftCedarCreekGesehen"
     },
+    "zwillinge": {
+      "ort": "cedarCreek",
+      "kind": true,
+      "bloecke": [
+        {
+          "art": "arbeit",
+          "von": 7,
+          "bis": 16,
+          "karte": "cedarCreek.aussen",
+          "feld": [22, 23],
+          "tut": "steht"
+        },
+        {
+          "art": "freizeit",
+          "von": 16,
+          "bis": 21,
+          "karte": "cedarCreek.aussen",
+          "feld": [50, 24],
+          "tut": "sitzt"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 7
+        }
+      ],
+      "fest_wenn": "nicht ankunftCedarCreekGesehen"
+    },
     "joss": {
       "ort": "hochebene",
       "kind": false,

@@ -303,7 +303,7 @@ Dahinter, zwischen den Bäumen, schlägt eine Uhr, langsam, Schlag um Schlag. #s
 {wegMapleCedarFinchFallenBestanden: -> flohmarkt_karte}
 {odetteGetroffen: -> flohmarkt_angebot}
 ~ odetteGetroffen = true
-Auf den Tischen liegen Lampen, Kisten und ein Fahrrad ohne Kette. Vor dem Wohnmobil sitzt eine alte Dame und lacht. #sprecher:erzaehler
+Auf den Tischen liegen Lampen, Kisten und ein Fahrrad ohne Kette. Vor dem Wohnmobil sitzt eine alte Dame auf einem Campingstuhl und lacht. #sprecher:erzaehler
 Odette Finch. Problemhefte, fünfzig Cent das Stück. #sprecher:odette #stimmung:laechelt
 Aber erst stelle ich dir eine Falle. #sprecher:odette #stimmung:laechelt
 -> flohmarkt_angebot
@@ -479,7 +479,7 @@ Man weiß ja nie. #sprecher:ada #stimmung:laechelt
 Hier ist es schöner. #sprecher:ambrose #stimmung:still
 Seit dem Aufbruch hat er kaum ein Wort gesagt. #sprecher:erzaehler #pause:2
 Wo das Ufer flach ist, liegt ein großer Stein im Gras. Darin sind Linien eingeritzt, acht mal acht. #sprecher:erzaehler
-Daneben sitzt ein alter Mann auf einem Klappstuhl. Die Angel hängt im Wasser, der Eimer ist leer. #sprecher:erzaehler
+Daneben steht ein alter Mann am Ufer, die Angel in beiden Händen. Der Eimer zu seinen Füßen ist leer. #sprecher:erzaehler
 Mein Großvater hat hier Leute übergesetzt. Als es die Brücke noch nicht gab. #sprecher:silas #stimmung:nachdenklich
 Die Fährleute haben auf dem Stein gespielt, während sie warteten. Mit Kieseln – helle und dunkle. #sprecher:silas #stimmung:laechelt
 * [Die Hand auf den Stein legen]

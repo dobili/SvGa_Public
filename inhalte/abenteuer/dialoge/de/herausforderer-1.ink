@@ -101,7 +101,7 @@ VAR remisHerausfordererLotte = 0
 
 === bot_tom_erst ===
 ~ getroffenBotTom = true
-Ein Junge balanciert ein Klappbrett auf dem Arm und schaut dich an, als hätte er auf dich gewartet. #sprecher:erzaehler
+Ein Junge tritt von einem Fuß auf den anderen und schaut dich an, als hätte er auf dich gewartet. #sprecher:erzaehler
 Ich bin Tom. Mein Opa Wolff hat mir Schach gezeigt, seit Montag kann ich es! #sprecher:botTom #stimmung:laechelt
 Mein Plan ist ganz einfach: alle Figuren auf deinen König. Alle auf einmal. #sprecher:botTom #stimmung:laechelt
 Bis jetzt hat das noch nie geklappt. Aber irgendwann klappt es. #sprecher:botTom #stimmung:laechelt

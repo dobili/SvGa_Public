@@ -30,6 +30,13 @@ _KAUF = "Bedingung „nicht kaufGesehen“: Die Szene vor dem Kauf ist vorbei"
 
 # (Karte, Bedingung der Fassung, Figur) → Grund, warum die Figur dort fehlen darf.
 GEPRUEFT = {
+    **{
+        ("wegMapleCedar.landstrasse", fassung, "odette"): (
+            "Odette sitzt nur bei geöffnetem Flohmarkt (nadelMapleFalls >= 1); die leeren Fassungen "
+            "gelten bei nadelMapleFalls < 1 (Spieltest 8.12.2026, Figur neu)"
+        )
+        for fassung in ("nadelMapleFalls < 1", "wegMapleCedarTafelBestanden und nadelMapleFalls < 1")
+    },
     ("desertSprings.aussen", "highwayAufbruchGesehen", "mamaZug"): (
         "Mama kommt nur bis endeAkt3Gesehen mit dem Zug; die Sommerfassung folgt erst nach dem Highway"
     ),

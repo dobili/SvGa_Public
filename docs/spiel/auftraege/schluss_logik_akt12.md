@@ -188,6 +188,12 @@ Erledigt:
   `endeAkt1Gesehen` (in Akt 1 fährt Mr. Kettering nur samstags, der Samstag hat seine eigene
   Fassung). Nebel „am Morgen“ nur bei `tageszeit == "morgen"`; Wolff grüßt nach der Tageszeit
   (`VAR tageszeit` in herausforderer-2).
+- **Logikreste von S3 (Akt 1):** Odette sitzt beim offenen Flohmarkt als Figur auf einem Campingstuhl
+  vor dem Wohnmobil (87,21; orte.json wegMapleCedar.odette, Dialog des Flohmarkts); Ivy (Figur
+  zwillinge) hat einen Tagesablauf, abends auf der Bank am Bach neben Jonah; Silas steht am Ufer statt
+  auf einem Klappstuhl zu sitzen; Tom ohne Klappbrett; {rivale} in Ironwood ohne Tablet. Kettering mit
+  Zeitung, Victoria mit Tablet in Cedar Creek und im Clubraum sowie Mae und die Decke bleiben bis zur
+  Meldung von S5 liegen (Dateien bei S5).
 - **Mama und die Frühschicht (Akt 2 C):** `#uhr:15+1` mit „Am nächsten Nachmittag“, statt eines
   stillen Tagessprungs.
 

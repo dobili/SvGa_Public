@@ -325,7 +325,7 @@ He believes it. That's the terrible part. #sprecher:erzaehler
 He really thinks it's a gift. #sprecher:erzaehler
 Big Joe comes out. He's carrying a cardboard box in front of his belly, the trophies sticking out the top and clinking with every step. #sprecher:erzaehler #geraeusch:pokale #gehe:bigJoeKauf>65,21
 He doesn't look at Graham Hale. Behind him, Hank and Priya carry the steel board, the two of them together. #sprecher:erzaehler #gehe:hankKauf>64,20;priyaKauf>66,20
-{rivale} stands beside Graham Hale, all in white, tablet under one arm, and watches Big Joe go: the big hands holding the box as if it were made of glass. #sprecher:erzaehler
+{rivale} stands beside Graham Hale, all in white, hands in jacket pockets, and watches Big Joe go: the big hands holding the box as if it were made of glass. #sprecher:erzaehler
 Father. Maybe … #sprecher:victor #stimmung:nachdenklich #pause
 Graham Hale turns around. Friendly – questioning. #sprecher:erzaehler
 Nothing. #sprecher:victor #stimmung:bitter

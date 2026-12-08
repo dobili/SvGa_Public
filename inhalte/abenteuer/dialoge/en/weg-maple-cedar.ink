@@ -301,7 +301,7 @@ Beyond it, among the trees, a clock strikes, slowly, stroke after stroke. #sprec
 {wegMapleCedarFinchFallenBestanden: -> flohmarkt_karte}
 {odetteGetroffen: -> flohmarkt_angebot}
 ~ odetteGetroffen = true
-Lamps, crates and a bicycle without a chain lie on the tables. In front of the RV an old lady sits and laughs. #sprecher:erzaehler
+Lamps, crates and a bicycle without a chain lie on the tables. In front of the RV an old lady sits on a camping chair and laughs. #sprecher:erzaehler
 Odette Finch. Problem booklets, fifty cents apiece. #sprecher:odette #stimmung:laechelt
 But first I'll set you a trap. #sprecher:odette #stimmung:laechelt
 -> flohmarkt_angebot
@@ -477,7 +477,7 @@ You never know. #sprecher:ada #stimmung:laechelt
 It's nicer here. #sprecher:ambrose #stimmung:still
 Since setting out he has hardly said a word. #sprecher:erzaehler #pause:2
 Where the bank is flat, a big stone lies in the grass. Lines are carved into it, eight by eight. #sprecher:erzaehler
-Next to it an old man sits on a folding chair. His fishing line hangs in the water; the bucket is empty. #sprecher:erzaehler
+Next to it an old man stands on the bank, the rod in both hands. The bucket at his feet is empty. #sprecher:erzaehler
 My grandfather ferried people across here. Back when there was no bridge yet. #sprecher:silas #stimmung:nachdenklich
 The ferrymen played on the stone while they waited. With pebbles – light ones and dark ones. #sprecher:silas #stimmung:laechelt
 * [Put your hand on the stone]

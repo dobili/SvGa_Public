@@ -4492,6 +4492,10 @@
       "feld": [34, 5]
     },
     {
+      "moebel": "pw30Campingstuhl",
+      "feld": [87, 21]
+    },
+    {
       "moebel": "mf8Wohnmobil",
       "feld": [88, 19],
       "bauteil_ok": true
@@ -4768,6 +4772,11 @@
     }
   ],
   "figuren": [
+    {
+      "name": "odette",
+      "feld": [87, 21],
+      "sitzt": "unten"
+    },
     {
       "name": "botClara",
       "feld": [68, 18]

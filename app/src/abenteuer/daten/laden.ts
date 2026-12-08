@@ -14,7 +14,7 @@ import type { LadenDesSchachAbenteuers } from "../../daten/generiert/abenteuer-l
 import type { HilfskartenDesSchachAbenteuers } from "../../daten/generiert/abenteuer-karten";
 import type { OrteDesSchachAbenteuers } from "../../daten/generiert/abenteuer-orte";
 import type { QuestsDesSchachAbenteuers } from "../../daten/generiert/abenteuer-quests";
-import { liesPaketJson } from "../paket/paketlader";
+import { beiPaketAenderung, liesPaketJson } from "../paket/paketlader";
 
 export type Gegnerdaten = GegnerDesSchachAbenteuers["gegner"][number];
 export type Kartendaten = HilfskartenDesSchachAbenteuers["karten"][number];
@@ -38,6 +38,10 @@ export interface Spieldaten {
 }
 
 let vorrat: Promise<Spieldaten> | null = null;
+/** Nach einem Paket-Update neu lesen (wie oberwelt/moebel.ts, Befund des Autors 8.12.2026). */
+beiPaketAenderung(() => {
+  vorrat = null;
+});
 
 /** Lädt die Spieldaten einmal; ein Fehler verwirft den Vorrat, damit ein neuer Versuch möglich ist. */
 export function ladeSpieldaten(): Promise<Spieldaten> {

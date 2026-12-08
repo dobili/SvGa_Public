@@ -16,6 +16,7 @@
  * Abhängigkeiten: kern.ts, zielsuche.ts, zielwege.ts, weltdaten.ts, daten/laden.ts, paket/paketlader.ts,
  * useTagesbrief.ts.
  */
+import { zielVonHier } from "./erinnerungsziel";
 import { useEffect, useState } from "react";
 import { findeKarte, type Ortdaten } from "../daten/laden";
 import { beiPaketAenderung, liesPaketJson } from "../paket/paketlader";
@@ -68,8 +69,11 @@ async function kartenbilderDesOrtes(ort: Ortdaten, w: Weltdaten): Promise<Karten
  * Beispiel: im Zimmer, verfolgt „Mama ist in der Küche“ → Feld des Auslösers „treppeUnten“.
  */
 export async function zielfeld(w: Weltdaten, stand: Abenteuerstand): Promise<Feld | null> {
-  const angabe = verfolgtesZiel(stand, w.daten);
-  if (!angabe) return null;
+  const roh = verfolgtesZiel(stand, w.daten);
+  if (!roh) return null;
+  // Ziel in einer Erinnerung (London, Siedlung): von draußen auf den Einstieg (erinnerungsziel.ts).
+  const quest = w.daten.quests.find((q) => q.kennung === stand.verfolgteQuest);
+  const angabe = zielVonHier(roh, quest, w.ort.kennung, w.daten);
   const ort =
     angabe.ort ?? (angabe.karte ? findeKarte(w.daten, angabe.karte)?.ort.kennung : undefined);
   const stufen = ort ? ortsstufen(w.daten, w.ort.kennung, ort) : [[w.ort.kennung]];

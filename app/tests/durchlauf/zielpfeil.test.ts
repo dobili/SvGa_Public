@@ -28,6 +28,8 @@ import {
   type Zielangabe,
 } from "../../src/abenteuer/oberwelt/zielsuche";
 import { ausgangsziel, ortsstufen } from "../../src/abenteuer/oberwelt/zielwege";
+import { erinnerungseinstieg } from "../../src/abenteuer/oberwelt/erinnerungsziel";
+import { TAGESGEGNER_KANDIDATEN } from "../../src/abenteuer/regeln/tageskalender";
 import { findeKarte, kartenwissen, ladeSpieldaten, lies, type Kartenwissen } from "./welt";
 
 /** Schritte ohne Ziel oder ohne Weg, mit Grund. Schlüssel „quest#schritt“. */
@@ -35,9 +37,6 @@ const AUSNAHMEN: Readonly<Record<string, string>> = {
   "capitalArena.verloreneSeiten#0":
     "Die Seiten liegen verstreut auf acht Karten; der Schritt zählt die Funde, kein einzelnes Ziel.",
 };
-
-/** Orte, die nur über einen Dialog erreicht werden (Erinnerung): kein Ausgang führt hinein. */
-const NUR_UEBER_DIALOG = new Set(["erinnerungLondon"]);
 
 const INHALTE = new URL("../../../inhalte/abenteuer/", import.meta.url);
 const liesInhalt = <T>(p: string): T => JSON.parse(readFileSync(new URL(p, INHALTE), "utf8")) as T;
@@ -47,6 +46,10 @@ const app = {
   runden: liesInhalt<AppDaten>("runden.json").runden,
   begegnungen: liesInhalt<AppDaten>("begegnungen.json").begegnungen,
 } as unknown as AppDaten;
+/** Orte, die nur über einen Dialog erreicht werden (Erinnerung): kein Ausgang führt hinein. */
+const NUR_UEBER_DIALOG = new Set(
+  app.orte.filter((o) => o.art === "erinnerung").map((o) => o.kennung),
+);
 const daten = ladeSpieldaten();
 const stand = leererAbenteuerstand(new Date(), "Kim", null, false);
 
@@ -119,6 +122,7 @@ function ohneWeg(karte: string, angabe: Zielangabe, bilder: Kartenbild[]): strin
 function pruefeSchritt(
   schritt: AppDaten["quests"][number]["schritte"][number],
   bilder: Kartenbild[],
+  quest?: AppDaten["quests"][number],
 ): string[] {
   const angabe = zielangabe(schritt, app);
   if (!angabe) return ["ohne Ziel (kein Symbol im Tagebuch)"];
@@ -135,7 +139,17 @@ function pruefeSchritt(
   } else if (objektErreichbar(karte, angabe.objekt) === false) {
     funde.push(`${karte}.${angabe.objekt} zu Fuß nicht erreichbar`);
   }
-  if (!NUR_UEBER_DIALOG.has(ortVon(karte))) {
+  // Ziel in einer Erinnerung: Von draußen zeigt der Pfeil auf den Einstieg (erinnerungsziel.ts;
+  // Befund des Autors 8.12.2026, Züge im Kaffeehaus erraten). Den muss er von überall finden.
+  if (NUR_UEBER_DIALOG.has(ortVon(karte))) {
+    const einstieg = erinnerungseinstieg(quest, ortVon(karte), app);
+    if (!einstieg) return [...funde, `Erinnerung ${karte} ohne Einstieg für den Pfeil`];
+    const einstiegskarte = zielkarte(einstieg, bilder);
+    if (!einstiegskarte) return [...funde, `keine Karte zum Einstieg ${JSON.stringify(einstieg)}`];
+    const fehlt = ohneWeg(einstiegskarte, einstieg, bilder);
+    if (fehlt.length)
+      funde.push(`kein Weg zum Einstieg ${einstiegskarte} von ${fehlt.length} Karten`);
+  } else {
     const fehlt = ohneWeg(karte, angabe, bilder);
     if (fehlt.length)
       funde.push(
@@ -154,14 +168,32 @@ it("jeder Questschritt hat ein Ziel, das der Pfeil von überall findet", () => {
       schritte++;
       const wo = `${q.kennung}#${i}`;
       if (AUSNAHMEN[wo]) return;
-      funde.push(...pruefeSchritt(s, bilder).map((f) => `${wo}: ${f}`));
+      funde.push(...pruefeSchritt(s, bilder, q).map((f) => `${wo}: ${f}`));
       // Jeder Umweg (quests.json `umwege`) braucht ein Ziel, das der Pfeil genauso findet.
       for (const u of s.umwege ?? []) {
         const umweg = { ...s, umwege: [], ziel: u.ziel };
-        funde.push(...pruefeSchritt(umweg, bilder).map((f) => `${wo} (Umweg ${u.wenn}): ${f}`));
+        funde.push(...pruefeSchritt(umweg, bilder, q).map((f) => `${wo} (Umweg ${u.wenn}): ${f}`));
       }
     });
   }
   expect(schritte).toBeGreaterThan(150);
+  expect(funde).toEqual([]);
+}, 120_000);
+
+it("der Gegner des Tages (Aufgabenliste nach dem Abspann) ist von überall zu finden", () => {
+  const bilder = alleKartenbilder();
+  const funde = TAGESGEGNER_KANDIDATEN.flatMap((kennung) => {
+    const punkt = kennung.indexOf(".");
+    const angabe = { ort: kennung.slice(0, punkt), objekt: kennung.slice(punkt + 1) };
+    // Wie ein Schritt mit festem Ziel (zielsuche.ts verfolgtesZiel, figurangabe des Gegners).
+    const karte = zielkarte(angabe, bilder);
+    if (!karte) return [`${kennung}: auf keiner Karte`];
+    const schritt: AppDaten["quests"][number]["schritte"][number] = {
+      text: "",
+      ereignis: { art: "partie", begegnung: "", ausgang: ["sieg"] },
+      ziel: { karte, objekt: angabe.objekt },
+    };
+    return pruefeSchritt(schritt, bilder).map((f) => `${kennung}: ${f}`);
+  });
   expect(funde).toEqual([]);
 }, 120_000);

@@ -132,17 +132,7 @@ export function feinheit(angabe: { readonly fein?: number }): number {
 }
 
 let angaben: Promise<Readonly<Record<string, Moebelangabe>>> | null = null;
-/*
- * Nach jeder Änderung am Paket (neue Version im laufenden Spiel nachgeladen) neu lesen.
- * Warum (Befund des Autors, 8.12.2026, Beta 0.3.168 → 0.3.169): Die Bögen kommen nach dem Update
- * aus dem neuen Paket (paketlader.ts gibt die alten Bildadressen frei), die Rahmen standen aber
- * noch aus dem alten moebel.json im Speicher. Wo ein Bogen neu gepackt war (Riverton mit den neuen
- * Laternen), schnitt das Spiel falsche Stücke aus: Glasflächen und Masten über dem Park und in den
- * Häusern von Riverton, bis zum Neustart der App.
- */
-beiPaketAenderung(() => {
-  angaben = null;
-});
+beiPaketAenderung(() => (angaben = null)); // nach Update neu: alte Rahmen, neue Bögen (8.12.2026)
 
 /**
  * Die Möbel einer Tiled-Karte mit Bildadressen; unbekannte Namen werden übergangen. `ort` (Kennung

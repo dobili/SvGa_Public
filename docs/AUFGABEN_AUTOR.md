@@ -1195,6 +1195,12 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Partien in den ersten 20 Zügen). Das Finale wird dadurch spürbar schwerer. Ward, Dr. Lin und
       Miss Odile bleiben, wie sie waren. Die Spaß-Bots ziehen nur noch selten früh den König (10
       statt 23 von 100 Partien). Wenn dir das Finale zu schwer wird: „N3411 leichter“.
+- [ ] N3422. **Zielpfeil zu Aufgaben in Erinnerungen:** „Mit Ambrose die Züge im Kaffeehaus
+      erraten“ verfolgen (Tagebuch, Pfeilsymbol) und irgendwo außerhalb der Erinnerung stehen. Der
+      Pfeil zeigt jetzt auf die große Uhr in der Bahnhofshalle von Riverton (dort geht es in die
+      Erinnerung London), in London selbst auf den Schachtisch im Kaffeehaus. Ebenso führt er zur
+      Siedlung über die Treppe im Laden von Ghost Town. Der Dauertest prüft das jetzt für alle
+      Aufgaben und für jeden Gegner des Tages. Erscheint der Pfeil bei dir überall?
 - [ ] N3421. **Grafik nach einem Update im laufenden Spiel:** Lädt die App nach einer Partie eine
       neue Spielversion nach, zeigten Orte mit geänderten Möbeln (zuletzt Riverton, draußen und in
       den Häusern) bis zum Neustart falsche Bildstücke, etwa Glasflächen mit Masten über dem Park.

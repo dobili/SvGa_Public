@@ -379,3 +379,11 @@ unsichtbarer Platzhalter den Platz von „Soll ich es dir zeigen?“, damit die 
 nicht kürzer wird. Tests: `Besprechungsblase.test.tsx` (gleicher Maßsatz mit und ohne Satz),
 E2E `abenteuer-besprechung.spec.ts` misst die Lage des Bretts über Halbzug 4 bis 6 (hoch und quer,
 Chromium grün).
+
+## Partiebesprechung: Wartesätze beim Auswerten (8.12.2026, Wunsch des Autors)
+
+`anbindung/besprechungswarten.ts`: Solange die Auswertung läuft und Ambrose spricht, alle 3,5 s
+ein neuer Satz, abwechselnd Abschnitt (Fortschritt gedrittelt, unter 50 Halbzügen halbiert) und
+Floskel, je Gruppe ohne Wiederholung (zieheAus). Texte `besprechung.ambrose.wartet.<eroeffnung|
+mittelspiel|endspiel|floskel>.<n>` in de/en (6/6/6/8). Ohne Ambrose bleibt `rechnet`. Die Höhe
+der Blase rechnet alle Wartesätze mit. Testpunkt N3420. Tests `besprechungswarten.test.ts`.

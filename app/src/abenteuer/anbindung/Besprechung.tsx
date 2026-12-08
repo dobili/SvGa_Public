@@ -8,7 +8,7 @@
  * Spielhülle (Huelle.tsx) mit dem Brett des Ortes. Bedienung: ◀ ▶ je Halbzug, ⏮ ⏭ zur vorigen und
  * nächsten Stelle, über die Ambrose spricht, darunter eine Reihe Marken zum direkten Sprung. Ist
  * die Partie noch nicht ausgewertet, rechnet die Auswertungs-Engine der App (useBesprechung.ts);
- * Ambrose „sieht sie sich an“. Fehlt Ambrose (Tiefpunkt, nach dem Abschied), spricht niemand mit
+ * Ambrose „sieht sie sich an“ und sagt dabei, wo er ist (besprechungswarten.ts). Fehlt Ambrose (Tiefpunkt, nach dem Abschied), spricht niemand mit
  * Porträt: Die Sätze stehen als Notizen da (regeln/besprechung.ts, besprechungsstimme).
  * „Soll ich es dir zeigen?“ (26.11.2026): An Fehlern und Chancen spielt das Brett auf Wunsch den
  * besseren Weg vor, danach „Zurück zur Partie“ (Zeigefolge.tsx, besprechungsfolge.ts).
@@ -39,6 +39,7 @@ import { Huelle } from "./Huelle";
 import { gegnerName } from "./huellentexte";
 import type { Zeigefolge } from "./besprechungsfolge";
 import { laengsterSatz, zeigsatz } from "./besprechungstexte";
+import { alleWartesaetze, useWartesatz } from "./besprechungswarten";
 import { useBesprechung, type Besprechungsstand, type Besprochenermoment } from "./useBesprechung";
 import { gezeigteZuege, useAbspielen, zeigeansicht, type Zeigeansicht } from "./useAbspielen";
 import { Zeigeknopf, Zeigeleiste } from "./Zeigefolge";
@@ -227,12 +228,14 @@ function Inhalt({ eintrag }: { readonly eintrag: Partieeintrag }) {
   const fertig = b.auswertung.art === "fertig";
   const mitAmbrose = b.kontext.stimme === "ambrose";
   const folge = fertig ? folgeAn(b, stelle) : null;
+  const warte = useWartesatz(b.auswertung, mitAmbrose, anzahl, eintrag.partie.id);
   const text = zeigt
     ? zeigsatz(b.kontext, gezeigteZuege(zeigt, gezeigt) || "…")
-    : satzAn(b, stelle, anzahl);
+    : (warte ?? satzAn(b, stelle, anzahl));
   const ruhig = stelle > 0 ? zugtext(eintrag.partie, stelle - 1) : "";
   const mass = laengsterSatz([
     b.rechnet,
+    ...(mitAmbrose ? alleWartesaetze() : []),
     ...Array.from({ length: anzahl + 1 }, (_, i) => satzAn(b, i, anzahl)),
   ]);
   return (

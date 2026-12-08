@@ -1165,3 +1165,18 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Partien in den ersten 20 Zügen). Das Finale wird dadurch spürbar schwerer. Ward, Dr. Lin und
       Miss Odile bleiben, wie sie waren. Die Spaß-Bots ziehen nur noch selten früh den König (10
       statt 23 von 100 Partien). Wenn dir das Finale zu schwer wird: „N3411 leichter“.
+
+- [ ] N3420. **Ambrose sagt beim Auswerten, wo er ist (Schach-Abenteuer, Partiebesprechung):**
+      Schon umgesetzt, Widerspruch genügt. Öffne im Tagebuch bei „Meine Partien“ eine Partie, die
+      noch nicht ausgewertet ist, mit „Besprechen“. Solange die Auswertung läuft, sagt Ambrose
+      alle 3,5 Sekunden einen neuen Satz: abwechselnd, wo er gerade ist, und eine Floskel. Die
+      Partie wird nach Fortschritt gedrittelt (Eröffnung, Mittelspiel, Endspiel); Partien unter 50
+      Halbzügen haben kein Endspiel und werden halbiert. Kein Satz wiederholt sich, solange es
+      andere gibt. Der Kasten bleibt dabei gleich hoch. Ist er fertig, geht es weiter wie bisher.
+      Die Sätze (englisch gleichwertig):
+      Eröffnung: „Ich sehe mir noch die Eröffnung an. Der Rest kommt danach.“ / „Erst die Eröffnung. Wie man anfängt, sagt viel.“ / „Ich bin noch bei den ersten Zügen. Geduld, mein Lehrling.“ / „Die Eröffnung lese ich langsam. Da wird der Tisch gedeckt.“ / „Noch in der Eröffnung. Wer hat seine Figuren zuerst geweckt?“ / „Ich schaue, wie ihr ins Spiel gekommen seid. Das Weitere folgt.“
+      Mittelspiel: „Jetzt bin ich im Mittelspiel. Einen Moment noch.“ / „Das Mittelspiel. Hier wird es meistens spannend.“ / „Ich bin mitten im Getümmel. Gleich habe ich es.“ / „Mittelspiel. Viele Figuren, viele Möglichkeiten, viel zu lesen.“ / „Ich folge den Figuren durchs Mittelspiel. Nicht mehr lange.“ / „Hier im Mittelspiel stecken die Geschichten. Ich lese sie noch.“
+      Endspiel: „Das Endspiel noch, dann reden wir.“ / „Ich bin beim Endspiel. Wenige Figuren, aber jede zählt.“ / „Fast fertig. Nur noch die letzten Züge.“ / „Das Endspiel. Hier zeigt sich, wer geduldig war.“ / „Noch ein Blick aufs Ende, dann setzen wir uns.“ / „Die letzten Züge. Gleich bin ich bei dir.“
+      Floskeln: „Ich suche die Stelle, an der die Partie gekippt ist.“ / „Ich zähle die Patzer. Keine Sorge, nicht laut.“ / „Ich schaue, wo es besser gegangen wäre.“ / „Ungenauigkeiten sammle ich wie Briefmarken.“ / „Ich suche auch die guten Züge. Die gibt es immer.“ / „Manche Züge lese ich zweimal. Das ist kein schlechtes Zeichen.“ / „Ich merke mir, was du gut gemacht hast. Das vergisst man so leicht.“ / „Ein alter Mann braucht etwas länger. Dafür sieht er mehr.“
+      Prüfe: Klingen die Sätze nach Ambrose? Passt der Takt? Antwort etwa „N3420 ok“ oder
+      „N3420: Takt langsamer“ oder einzelne Sätze ändern.

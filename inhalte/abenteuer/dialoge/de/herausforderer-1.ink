@@ -101,7 +101,7 @@ VAR remisHerausfordererLotte = 0
 
 === bot_tom_erst ===
 ~ getroffenBotTom = true
-Ein Junge tritt von einem Fuß auf den anderen und schaut dich an, als hätte er auf dich gewartet. #sprecher:erzaehler
+Ein Junge schaut dich an, als hätte er auf dich gewartet. #sprecher:erzaehler
 Ich bin Tom. Mein Opa Wolff hat mir Schach gezeigt, seit Montag kann ich es! #sprecher:botTom #stimmung:laechelt
 Mein Plan ist ganz einfach: alle Figuren auf deinen König. Alle auf einmal. #sprecher:botTom #stimmung:laechelt
 Bis jetzt hat das noch nie geklappt. Aber irgendwann klappt es. #sprecher:botTom #stimmung:laechelt
@@ -298,7 +298,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_oma_erna_erst ===
 ~ getroffenBotOmaErna = true
-Eine alte Dame füttert die Enten. Aus ihrer Handtasche schaut ein kleines Reisebrett aus Holz. #sprecher:erzaehler
+Eine alte Dame steht am Teich und sieht den Enten zu. #sprecher:erzaehler
 Ach, Kundschaft! Hier sagen alle Oma Erna zu mir, nicht nur meine Enkel Luis und Henry. #sprecher:botOmaErna #stimmung:laechelt
 Schach hab ich auf dem Schiff gelernt, als ich jung war. Zwei Wochen übers Meer, und ein Matrose hatte ein Brett. #sprecher:botOmaErna #stimmung:laechelt
 Seitdem liebe ich die Gabel. Ein Springer, zwei Opfer! Wenn ich mal eine finde, juble ich laut. Leider finde ich nicht oft eine. #sprecher:botOmaErna #stimmung:laechelt
@@ -397,7 +397,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_luis_erst ===
 ~ getroffenBotLuis = true
-Ein Junge steht über ein Brett gebeugt und rührt sich nicht. Er denkt offenbar schon sehr lange. #sprecher:erzaehler
+Ein Junge steht mitten auf der Wiese und rührt sich nicht. Er denkt offenbar schon sehr lange. #sprecher:erzaehler
 Psst. Ich überlege. Ach so, du willst spielen? #sprecher:botLuis #stimmung:laechelt
 Ich bin Luis. Ich decke immer alles ab. Doppelt. Manchmal dreifach. #sprecher:botLuis #stimmung:laechelt
 Trotzdem verliere ich Figuren. Mein Bruder Henry sagt, ich gucke hin, aber sehe nichts. #sprecher:botLuis #stimmung:laechelt

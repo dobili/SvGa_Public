@@ -84,7 +84,7 @@ VAR ersterTagSpaeter = false
     Der weiße König liegt auf den Dielen, wo er hingerollt ist. Du gehst zurück und hebst ihn auf. #sprecher:erzaehler #musik:aus
     -> ambrose
 }
-{brettBeruehrt:Staub, Kisten, ein Lampenschirm ohne Lampe. Die Decke liegt zusammengeschoben neben dem Tisch.|Staub, Kisten, ein Lampenschirm ohne Lampe. Unter einer Decke liegt etwas Flaches, Schweres.} #sprecher:erzaehler #musik:aus
+{brettBeruehrt:Staub, Kisten, ein Standspiegel mit einem Sprung. Die Decke liegt zusammengeschoben neben dem Tisch.|Staub, Kisten, ein Standspiegel mit einem Sprung. Unter einer Decke liegt etwas Flaches, Schweres.} #sprecher:erzaehler #musik:aus
 // Roman, Kapitel 2: Die Decke ist das Einzige ohne Staub (Mrs. Whitlock hat das Brett gepflegt).
 { not brettBeruehrt:
     Auf allem hier oben liegt Staub. Nur auf dieser Decke nicht. #sprecher:erzaehler
@@ -399,7 +399,7 @@ Ich war allerdings eine Weile verhindert. #sprecher:ambrose #stimmung:lacht
 // Fragen steht {held} auf und geht zu Ambrose ans Fenster (#stelle, #gehe; oberwelt/gefuehrterweg.ts).
 Nacht. Das Haus ist still, nur du nicht. #sprecher:erzaehler #musik:aus #licht:nacht #geraeusch:kuehlschrank #stelle:held>13,8>liegt #uhr:nacht
 Die Schatten stehen an den falschen Stellen. #sprecher:erzaehler
-Das Brett vom Dachboden steht auf dem Schreibtisch unter deinem Fenster. #sprecher:erzaehler #klang:knarren
+Das Brett vom Dachboden steht auf dem Schreibtisch in deinem Zimmer. #sprecher:erzaehler #klang:knarren
 Unten summt der Kühlschrank. Von weit her rauscht der Wasserfall. #sprecher:erzaehler
 * [„Bist du wach?“]
     Ich schlafe nicht. Das ist eine der Unannehmlichkeiten. #sprecher:ambrose #stimmung:laechelt
@@ -418,7 +418,7 @@ Er hat keine Ahnung, was ein Kühlschrank ist. Und er ist zu stolz, um zu fragen
     Mir darf einiges entgangen sein. #sprecher:ambrose #stimmung:lacht
 * [„Ein Kasten, der das Essen kalt hält.“]
     Ein Eiskeller in der Küche. Herrje – ihr seid verwöhnt. #sprecher:ambrose #stimmung:lacht
-- Unter dem Fenster liegt die alte Stellung. Niemand hat sie angerührt. #sprecher:erzaehler #klang:auto_nacht
+- Auf dem Schreibtisch liegt die alte Stellung. Niemand hat sie angerührt. #sprecher:erzaehler #klang:auto_nacht
 * [„Wer hat diese Partie gespielt?“]
 * (warum) [„Warum darf niemand die Figuren anrühren?“]
 - Lange kommt keine Antwort. Der Wasserfall rauscht. #sprecher:erzaehler #pause:3
@@ -447,8 +447,8 @@ Am Morgen klappern unten Schlüssel. #sprecher:erzaehler #licht:tag #uhr:morgen
 ~ abendSamGesehen = true
 Abend. Durch das offene Fenster zirpen Grillen. #sprecher:erzaehler #licht:abend #musik:mapleFalls.lernen #uhr:abend
 Ihr geht Sams Stellungen noch einmal durch. #sprecher:erzaehler
-Ambrose geht am Fenster auf und ab. Bei jemandem, durch den man hindurchsehen kann, lenkt das sehr ab. #sprecher:erzaehler
-Du zählst richtig. Aber du zählst wie ein Buchhalter. #sprecher:ambrose #stimmung:streng
+Ambrose geht am Fenster auf und ab. Bei jemandem, durch den man hindurchsehen kann, lenkt das sehr ab. #sprecher:erzaehler #gehe:ambrose>9,3
+Du zählst richtig. Aber du zählst wie ein Buchhalter. #sprecher:ambrose #stimmung:streng #gehe:ambrose>11,3
 Es geht nicht nur darum, wie viele. Es geht darum, wer zuerst schlägt und was er dabei aufs Spiel setzt. #sprecher:ambrose #stimmung:nachdenklich
 Mit der Dame fängt man keinen Tausch an. Man schickt den Bauern vor. #sprecher:ambrose #stimmung:nachdenklich
 * [„Warum?“]
@@ -460,7 +460,7 @@ Mit der Dame fängt man keinen Tausch an. Man schickt den Bauern vor. #sprecher:
 
 === abend_nach_juno ===
 ~ abendJunoGesehen = true
-Abend. Junos Aufgaben liegen ausgebreitet auf deinem Bett, in rosa Tinte. #sprecher:erzaehler #licht:abend #musik:mapleFalls.lernen #uhr:abend
+Abend. Junos Aufgaben liegen vor dir, in rosa Tinte. #sprecher:erzaehler #licht:abend #musik:mapleFalls.lernen #uhr:abend
 Neben guten Zügen klebt ein Stern. #sprecher:erzaehler
 Es gibt wenige Sterne. Es stört sie nicht. #sprecher:erzaehler
 Sie schreibt alles auf. Das ist mehr wert, als sie glaubt. #sprecher:ambrose #stimmung:laechelt
@@ -468,7 +468,7 @@ Wer aufschreibt, kann zurückblättern. #sprecher:ambrose #stimmung:laechelt
 * [„Und du? Hast du deine Partien aufgeschrieben?“]
     Jede. Auf Zettel, die nach Kaffee und Kerzenwachs rochen. #sprecher:ambrose #stimmung:still
     Ich habe sie alle verloren. #sprecher:ambrose #stimmung:still
-    Bis auf eine. Die steht hier unter dem Fenster. #sprecher:ambrose #stimmung:still
+    Bis auf eine. Die steht hier auf dem Schreibtisch. #sprecher:ambrose #stimmung:still
 * [„Sie kann ihre eigene Schrift nicht lesen.“]
     Dann bist du ihre Brille. Auch eine Aufgabe. #sprecher:ambrose #stimmung:lacht
 - -> END
@@ -494,7 +494,7 @@ Ich hätte ihm von Morphy erzählt, und er wäre eingeschlafen. #sprecher:ambros
 // Kartenpunkt fest (Einstieg maple-falls-dachboden.fensterbank).
 === fensterbank ===
 // Lektorat 19.11.2026: Am Einzugstag ist noch nichts gefunden.
-{ersteNachtGesehen:Auf der Fensterbank steht, was du unterwegs gefunden hast. Das Zimmer erzählt die Reise.|Die Fensterbank ist noch leer. Hier ist Platz für alles, was du noch findest.} #sprecher:erzaehler
+{ersteNachtGesehen:Du siehst dir an, was du unterwegs gefunden hast. Das Zimmer erzählt die Reise.|Die Fensterbank ist noch leer. Hier ist Platz für alles, was du noch findest.} #sprecher:erzaehler
 ~ zeigeFensterbank()
 -> END
 

@@ -82,7 +82,9 @@ VAR briefKetteringZugestellt = false
 ~ ankunftCedarCreekGesehen = true
 {not schildCedarGesehen: Zwischen den Bäumen schlägt eine Uhr, langsam, Schlag um Schlag. #sprecher:erzaehler #klang:turmuhr #musik:aus #pause:3}
 Cedar Creek ist kleiner als Maple Falls und sieht älter aus. In der Mitte, wo woanders eine Kirche steht, steht die Bibliothek. #sprecher:erzaehler #musik:karte #schwenk:mf2Bibliothek
-Auf ihrer Treppe sitzen zwei Kinder, die gleich aussehen, mit Figuren in den Händen und ohne Brett. #sprecher:erzaehler #schwenk:zwillinge
+// Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 20): Die Zwillinge stehen auf dem Gehweg gegenüber,
+// nicht auf der Treppe; der Text folgt dem Bild.
+Gegenüber, auf dem Gehweg, stehen zwei Kinder, die gleich aussehen, mit Figuren in den Händen und ohne Brett. #sprecher:erzaehler #schwenk:zwillinge
 Ich hab gewonnen! #sprecher:ivy #stimmung:laechelt
 Du hast den Turm bewegt, als ich nicht geguckt hab! #sprecher:jonah #stimmung:bitter
 Du guckst nie! #sprecher:ivy #stimmung:lacht
@@ -151,7 +153,7 @@ Zwischen den Büchern liegen eine alte Schachuhr, ein abgegriffenes Schachbuch u
 // „steg“); der Hinweis muss dann allein verständlich sein: wohin und warum erst dorthin. Er kommt
 // wieder, wenn {held} den Steg verlässt und wiederkommt, nicht im Stehen (regeln/vorbeilauf.ts).
 === steg_vor_archiv ===
-Ambrose steht am Geländer und sieht aufs Wasser. Er sagt nichts. #sprecher:erzaehler #pause:2
+Ambrose bleibt am Geländer stehen und sieht aufs Wasser. Er sagt nichts. #sprecher:erzaehler #pause:2
 Unten im Archiv der Bibliothek steht noch der Karton mit den Jahren 1850 bis 1859. Erst der, denkst du. Dann der Steg. #sprecher:erzaehler
 -> END
 
@@ -160,8 +162,8 @@ Unten im Archiv der Bibliothek steht noch der Karton mit den Jahren 1850 bis 185
 // ist ein Gedanke: Ambrose hört ihn, Juno nicht. Wer den Steg selbst ansieht (Aktionsknopf), will
 // hin: ohne Frage gleich ende_akt1.
 === steg_abend ===
-Ambrose steht schon am Geländer und sieht aufs Wasser. Er wartet auf dich. #sprecher:erzaehler
-* [Zu ihm auf den Steg gehen]
+Ambrose bleibt am Geländer stehen und sieht aufs Wasser, als warte er auf etwas. #sprecher:erzaehler
+* [Mit ihm auf den Steg gehen]
     -> ende_akt1
 * [Gleich. Erst noch etwas anderes. #gedanke]
     Er nickt, ohne sich umzudrehen. #sprecher:erzaehler
@@ -170,17 +172,20 @@ Ambrose steht schon am Geländer und sieht aufs Wasser. Er wartet auf dich. #spr
 === sterne_angebot ===
 // Anwesenheit (25.11.2026): Mae, Dex und Mrs. Okafor stehen jetzt am Steg (cedarCreek.maeSteg,
 // dexSteg, okaforSteg), solange die Sternennacht aussteht; Maes Teleskop steht schon dort.
-Es wird dunkel. Am Steg breiten Mae, Dex und Juno eine Decke aus. #sprecher:erzaehler #uhr:abend #schwenk:maeSteg
+// Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 25, 26): Die drei stehen am Fernrohr beim roten
+// Schuppen, oberhalb des Stegs, die Decke (rv8Plane) liegt darunter; Juno geht mit {held}. Niemand hat ein
+// Bild für das Sitzen am Boden, also erzählt der Text kein Hinsetzen.
+Es wird dunkel. Oberhalb des Stegs, beim großen Fernrohr, haben Mae und Dex eine Decke ausgebreitet. #sprecher:erzaehler #uhr:abend #schwenk:maeSteg
 Mrs. Okafor hat eine Thermoskanne dabei. #sprecher:erzaehler
 Da bist du ja! Gleich geht es los! #sprecher:mae #stimmung:froh
-* [Dazusetzen]
+* [Zu ihnen gehen]
     -> sterne
 // Nicht zu verpassen (19.11.2026): Die Nacht im Lesesaal beginnt erst nach den Sternen (sterne_ende).
 // Wer müde ist, wird von Mae überredet; vorher ging die Szene hier verloren, in der Simulation in
 // neun von zwölf Läufen.
 * [„Ich bin zu müde. Ein andermal.“]
     Nur ein paar Minuten! Die erste kommt bestimmt gleich. #sprecher:mae #stimmung:froh
-    Juno rückt auf der Decke zur Seite und klopft neben sich. #sprecher:erzaehler
+    Juno nimmt dich am Ärmel und zieht dich mit zum Fernrohr. #sprecher:erzaehler
     -> sterne
 
 === sterne ===
@@ -190,14 +195,14 @@ Da bist du ja! Gleich geht es los! #sprecher:mae #stimmung:froh
 // dann das Nachtstück.
 // sternennachtGesehen erst am Ende (sterne_ende): Wer mitten in der Nacht abbricht, bekommt die
 // Sternennacht am Steg wieder angeboten, sonst bliebe die Quest offen (19.11.2026).
-Mae hat ein Teleskop aufgebaut, das größer ist als sie selbst. #sprecher:erzaehler #musik:aus #geraeusch:grillen #licht:nacht #teilchen:sternschnuppen #uhr:nacht #gehe:held>maeSteg #schwenk:held
+Mae hat das Fernrohr ausgerichtet, das größer ist als sie selbst. #sprecher:erzaehler #musik:aus #geraeusch:grillen #licht:nacht #teilchen:sternschnuppen #uhr:nacht #gehe:held>maeSteg #schwenk:held
 Dex hat eine rote Lampe gebastelt, „damit die Augen sich nicht erschrecken“. Alle paar Minuten geht sie aus. #sprecher:erzaehler
 Die da ist Kassiopeia. Sieht aus wie ein W. #sprecher:mae #stimmung:laechelt
 Und das ist der Große Wagen, und das … #sprecher:mae #stimmung:laechelt
 Mae. Du musst nicht alles benennen. #sprecher:dex #stimmung:laechelt
 Doch. Sonst weiß man nicht, was man sieht. #sprecher:mae #stimmung:laechelt
 * {not abschiedGesehen} [Die Hand auf das Brett legen]
-    Das Brett liegt neben dir auf der Decke, in sein Handtuch gewickelt. #sprecher:erzaehler
+    Das Brett steckt in deinem Rucksack, in sein Handtuch gewickelt. Du legst die Hand darauf. #sprecher:erzaehler
     -> sterne_ambrose ->
 * [Nach oben sehen]
     Über den Zedern kommen mehr Sterne heraus, als du je gesehen hast. #sprecher:erzaehler #bild:sternenhimmel
@@ -209,7 +214,7 @@ Hast du dir was gewünscht? #sprecher:juno #stimmung:laechelt #musik:nachtstueck
 * [Nach oben sehen]
 - Man darf es nicht sagen. #sprecher:mae #stimmung:laechelt
 Du hast dir etwas gewünscht. Es hat mit dem Brett zu tun, und mit jemandem, der einen Zug schuldig ist. #sprecher:erzaehler #pause
-Mrs. Okafor ist aufgestanden und steht hinter euch, die Decke um die Schultern. #sprecher:erzaehler
+Mrs. Okafor zieht die Strickjacke enger um die Schultern. #sprecher:erzaehler
 Als ich so alt war wie ihr, hat mein Onkel mir Schach beigebracht. Auf einem Dach in Lagos. #sprecher:okafor #stimmung:laechelt
 Er sagte: Geduld, Grace. Die Nacht ist lang, und der Gegner wird müde vor dir. #sprecher:okafor #stimmung:laechelt #pause
 Ich habe sechzig Jahre geglaubt, das sei ein Rat fürs Schach. #sprecher:okafor #stimmung:nachdenklich
@@ -231,9 +236,9 @@ Dex' Lampe geht endgültig aus. Niemand vermisst sie. #sprecher:erzaehler
 // Befund des Autors 30.11.2026 („teleportiert“): Der Weg zur Bibliothek ist zu sehen. {held} geht
 // in zwei Zeilen bis vor die Tür (je unter 8 Sekunden; Juno folgt, regeln/gefolge.ts), Mrs. Okafor
 // geht voraus und hinein (`>nebenbei`, ihr Weg ist länger als eine Zeile). Erst dann der Wechsel.
-Irgendwann rollt ihr die Decke ein. Mae und Dex packen das Teleskop zusammen. #sprecher:erzaehler
+Irgendwann rollt ihr die Decke ein. Mae setzt die Kappe auf das Fernrohr. #sprecher:erzaehler
 Mrs. Okafor geht mit der Thermoskanne voraus und schließt die Bibliothek auf. #sprecher:erzaehler #gehe:okaforSteg>bibliothekTuer>nebenbei #gehe:held>34,20
-Du gehst mit Juno hinterher, über die stille Straße zur Bibliothek. Drinnen warten Matten und Schlafsäcke zwischen den Regalen. #sprecher:erzaehler #gehe:held>23,17
+Du gehst mit Juno hinterher, über die stille Straße zur Bibliothek. Drinnen warten zwei Schlafsäcke vor dem Schachtisch. #sprecher:erzaehler #gehe:held>23,17
 // Auftritt (26.11.2026): Der Text bringt {held} in den Lesesaal, also geht die Szene dorthin. Sonst
 // stand {held} um Mitternacht noch am Steg, und der Coach und Sam (nachtImLesesaal) kamen dort an,
 // Stunden vor ihrem Bus am Morgen (team_kommt).
@@ -248,9 +253,11 @@ Du gehst mit Juno hinterher, über die stille Straße zur Bibliothek. Drinnen wa
 ~ endeAkt1Gesehen = true
 // Befund des Autors 30.11.2026: Es war Tag, der Schritt hieß „Am Abend“. Jetzt wartet {held} hier
 // bis zum Abend (Juno hat es nach dem Clubkampf vorgeschlagen), und die Uhr springt mit dieser Zeile.
-Ihr bleibt am Bach, bis der Nachmittag vergeht. Juno hat die Kopfhörer in den Ohren und zählt die Wolken. #sprecher:erzaehler #uhr:abend #licht:abend
-Das Wasser ist rot von der Sonne. Die Zedern stehen schwarz dagegen. #sprecher:erzaehler #musik:cedarCreek.steg
-Du setzt dich ans Ende der Bretter und legst das Brett neben dich, ohne Handtuch. Er steht am Geländer. #sprecher:erzaehler #gehe:held>52,15
+Ihr bleibt am Bach, bis der Nachmittag vergeht. Juno zählt die Wolken. #sprecher:erzaehler #uhr:abend #licht:abend
+// Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 31): kein rotes Wasser, niemand
+// sitzt; der Text folgt dem Bild ({held} steht, Ambrose als Begleiter daneben; Geländer seit dem Bilder-Helfer).
+Die Sonne steht tief über dem Bach. Das Wasser glitzert. #sprecher:erzaehler #musik:cedarCreek.steg
+Du gehst bis ans Ende der Bretter, das Brett ohne Handtuch unter dem Arm. Ambrose bleibt neben dir stehen. #sprecher:erzaehler #gehe:held>52,15
 -> fehler_am_steg ->
 * [„Was willst du eigentlich?“]
 * [„Du findest das Zählen langweilig. Was willst du?“]
@@ -310,7 +317,7 @@ Vorn rechnet der Coach etwas auf einem Spielbericht. Keine Schachaufgabe: Zahlen
 * [Juno fragen, was der Coach rechnet]
     Weiß ich nicht. Sie hat das Blatt umgedreht, als ich geguckt hab. #sprecher:juno #stimmung:nachdenklich
 * [Aus dem Fenster sehen]
-    Die Zedern bleiben zurück, eine nach der anderen. #sprecher:erzaehler
+    Draußen ziehen die Zedern vorbei, eine nach der anderen. #sprecher:erzaehler
 - Zwei Clubnadeln. Ein Ahornblatt, ein Buch. {sternennachtGesehen:Sternschnuppen: elf.} #sprecher:juno #stimmung:laechelt
 Ihr Handy summt. Ihr Gesicht verändert sich. #sprecher:erzaehler #klang:handy
 Meine Cousine. Aus Riverton. #sprecher:juno #stimmung:laechelt
@@ -352,7 +359,7 @@ Ich sah hinauf und dachte, ich würde einmal so bekannt wie einer von denen. Ein
 Laut antworten kannst du ihm nicht, nicht vor den anderen. In Gedanken schon. #sprecher:erzaehler
 * [Ich kenne deinen Namen. Das ist schon einer. #gedanke]
     Er sieht lange hinauf. #sprecher:erzaehler
-    Ein Kind auf einer Decke kennt ihn. Vielleicht genügt das. #sprecher:ambrose #stimmung:still
+    Ein Kind unter diesem Himmel kennt ihn. Vielleicht genügt das. #sprecher:ambrose #stimmung:still
 * [Die Hand auf dem Brett lassen]
 * [Nach oben sehen]
 - ->->
@@ -362,8 +369,9 @@ Laut antworten kannst du ihm nicht, nicht vor den anderen. In Gedanken schon. #s
 // gefundenSchluessel setzt die Hülle bei gibFund (regeln/dialogvariablen.ts). Runde 11 (VC84,
 // VC85, Roman Kapitel 14): Rosa sagt es einfach, Ambrose schweigt.
 {nachtImLesesaal and tageszeit == "morgen": Am Morgen liegt Nebel auf dem Bach. Irgendwo surrt eine Angelschnur. #sprecher:erzaehler #klang:angelschnur}
-Im Schilf am Steg glänzt etwas Rostiges: ein großer Schlüssel mit einem runden Griff. #sprecher:erzaehler
-{not rosaGetroffen: Am Ende des Stegs sitzt eine Frau mit Angel. Sie dreht sich nicht um. #sprecher:erzaehler}
+Du bückst dich am Schilf neben dem Steg. Zwischen den Halmen steckt etwas Rostiges: ein großer Schlüssel mit einem runden Griff. #sprecher:erzaehler
+// Spieltest 8.12.2026 abends (streng-akt1-101-143, Nr. 5): Rosa steht auf dem Steg, ohne Angel im Bild.
+{not rosaGetroffen: Am Ende des Stegs steht eine Frau mit Strohhut, die Angel im Halter neben sich, und sieht aufs Wasser. Sie dreht sich nicht um. #sprecher:erzaehler}
 Den hat ein Angler verloren. Vor zwei Jahren schon. #sprecher:rosa #stimmung:nachdenklich #schwenk:rosa
 Nimm ihn mit. Vielleicht findest du das Schloss. #sprecher:rosa #stimmung:laechelt
 ~ gibFund("schluessel")
@@ -392,7 +400,7 @@ Nimm ihn mit. Vielleicht findest du das Schloss. #sprecher:rosa #stimmung:laeche
 
 === rosa_erstes_treffen ===
 ~ rosaGetroffen = true
-{gefundenSchluessel:Die Frau mit der Angel dreht sich jetzt doch um. Neben ihr ein Brett mit Magnetfiguren.|Am Ende des Stegs sitzt eine Frau mit Angel. Neben ihr ein Brett mit Magnetfiguren.} #sprecher:erzaehler
+{gefundenSchluessel:Die Frau mit dem Strohhut dreht sich jetzt doch um. Aus ihrer Westentasche zieht sie ein kleines Brett mit Magnetfiguren.|Am Ende des Stegs steht eine Frau mit Strohhut. Aus ihrer Westentasche zieht sie ein kleines Brett mit Magnetfiguren.} #sprecher:erzaehler
 Ruhig, ruhig. Der Fisch merkt, wenn du zappelst. #sprecher:rosa #stimmung:laechelt
 Der Gegner auch. Ich bin Rosa. #sprecher:rosa #stimmung:laechelt
 -> rosa_angebot
@@ -408,7 +416,7 @@ Zehn Züge. Nicht zappeln. #sprecher:rosa #stimmung:laechelt
 
 === rosa_duell ===
 ~ beginnePartie("cedarCreek.rosaDuell")
-Rosa legt die Angel quer über die Knie und stellt die Figuren auf. #sprecher:erzaehler
+Rosa klappt das Magnetbrett auf und stellt die Figuren auf. #sprecher:erzaehler
 -> END
 
 === rosa_nach_sieg ===
@@ -502,9 +510,10 @@ Erst auf dem Weg zum Steg, zwischen den Zedernhecken, hörst du Ambrose wieder. 
 - not ankunftCedarCreekGesehen: -> ankunft
 - nachtImLesesaal and not teamAngekommen and not endeAkt1Gesehen: -> team_kommt
 - endeAkt1Gesehen:
-    Der Bus nach Maple Falls. {tageszeit == "abend":Die Fenster sind golden vom Abendlicht.|Der Motor tuckert im Leerlauf.} #sprecher:erzaehler #klang:bus
+    // Spieltest 8.12.2026 abends (Nr. 3, 32): „golden vom Abendlicht“ zeigte das Bild nicht.
+Der Bus nach Maple Falls. Der Motor tuckert im Leerlauf. #sprecher:erzaehler #klang:bus
 - nadelCedarCreek > 0:
-    Der Bus fährt um sieben. Am Steg ist das Wasser rot von der Sonne. #sprecher:erzaehler
+    Der Bus fährt um sieben. Bis dahin ist noch Zeit. #sprecher:erzaehler
 - else:
     // Lektorat der Lesefassung, 17.11.2026: nicht mehr „fährt jede Stunde“; in Maple Falls hängt der
     // Zettel „Mr. Kettering fährt nach Cedar Creek nur samstags“, deshalb gehen die beiden zu Fuß.
@@ -519,7 +528,7 @@ Erst auf dem Weg zum Steg, zwischen den Zedernhecken, hörst du Ambrose wieder. 
 {not nachtImLesesaal and not endeAkt1Gesehen: Du fährst noch nicht mit. Ihr seid die Vorhut. #sprecher:erzaehler}
 - (wahl)
 + {nachtImLesesaal or endeAkt1Gesehen} [Nach Maple Falls fahren]
-    Der Bus rollt die Landstraße entlang. Hinter dir werden die Zedern kleiner. #sprecher:erzaehler #szenenbild:busfahrt
+    Der Bus rollt die Landstraße entlang. Draußen ziehen die Zedern vorbei. #sprecher:erzaehler #szenenbild:busfahrt
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [Mit dem Busfahrer reden]
@@ -577,7 +586,8 @@ Wir müssen hin. Bevor es weg ist. #sprecher:juno #stimmung:ueberrascht #schwenk
     Weiß ich nicht. Das, was vorher da war. #sprecher:juno #stimmung:nachdenklich
 * [Nicken]
 - Coach Delgado kann nicht mit. Sitzung im Schulamt. #sprecher:erzaehler #schwenk:held
-Als sie das sagte, sah sie zum Bildschirm auf ihrem Pult. #sprecher:erzaehler
+// Spieltest 8.12.2026 abends (Bündel E, 141): {held} war nicht dabei, also erzählt es Juno.
+Juno sagt, der Coach habe dabei zum Bildschirm auf ihrem Pult gesehen. #sprecher:erzaehler
 Auf dem Handy eine Nachricht von Mama: „Riverton. Mit dem Zug zurück, vor dem Dunkelwerden.“ #sprecher:erzaehler
 Sie hat nicht gefragt, warum. Sie fragt in letzter Zeit weniger. #sprecher:erzaehler
 * [„Dann los. Zu Fuß durch den Wald.“]
@@ -611,7 +621,7 @@ Morgen, Vorhut! Steht die Bibliothek noch? #sprecher:coachDelgado #stimmung:laec
 Ich hab im Bus geschlafen. Mit dem Kopf auf dem Schachkoffer, der ist hart. #sprecher:sam #stimmung:laechelt
 * {sternennachtGesehen} [„Wir haben elf Sternschnuppen gesehen.“]
     Elf? Und ich hab geschlafen – typisch. #sprecher:sam #stimmung:ueberrascht
-* [„Wir haben auf Matten geschlafen. Zwischen den Regalen.“]
+* [„Wir haben in Schlafsäcken geschlafen. Zwischen den Regalen.“]
     Zwischen Büchern? Da wär ich nie eingeschlafen. #sprecher:sam #stimmung:lacht
     Doch. Wär ich. #sprecher:sam #stimmung:lacht
 - Clubkampf am Vormittag. Bis dahin: Kopf frei, Figuren sortiert. #sprecher:coachDelgado #stimmung:froh #klang:pfiff
@@ -653,7 +663,7 @@ Sag dem Mann im Museum, die Linie fährt noch. #sprecher:kettering #stimmung:lae
 -> bus_zurueck.wahl
 
 === kettering_a ===
-Der Busfahrer hat die Mütze in den Nacken geschoben und liest Zeitung. #sprecher:erzaehler #gehe:held>kettering
+Der Busfahrer hat die Mütze in den Nacken geschoben. #sprecher:erzaehler #gehe:held>kettering
 Einunddreißig Jahre fahr ich diese Strecke. Jede Kurve hat einen Namen. #sprecher:kettering #stimmung:laechelt
 Die meisten hab ich vergeben. #sprecher:kettering #stimmung:laechelt
 + [„Welche Kurve ist die schönste?“]
@@ -664,7 +674,7 @@ Die meisten hab ich vergeben. #sprecher:kettering #stimmung:laechelt
 
 === kettering_b ===
 Die Linie wird geprüft, haben sie gesagt. Was es da zu prüfen gibt, weiß ich nicht. #sprecher:kettering #stimmung:nachdenklich #gehe:held>kettering
-Er faltet die Zeitung zusammen. #sprecher:erzaehler
+Er sieht die Straße hinunter. #sprecher:erzaehler
 Ich fahr sie jedenfalls, solange sie mich lassen. #sprecher:kettering #stimmung:nachdenklich
 -> bus_zurueck.wahl
 
@@ -683,9 +693,9 @@ Einunddreißig Jahre. Und ein paar Monate, wer zählt mit? #sprecher:kettering #
 
 // ================================================================ Runde 11: Roman, Kapitel 11
 // Kleine Geschichte der Zwillinge Ivy und Jonah Pell (Dokument 20, Cedar Creek), draußen auf der
-// Bibliothekstreppe: A bis zur Nadel von Cedar Creek, B danach bis zur Nadel von Riverton. Ab
-// Stufe C sitzen sie drinnen (cedar-creek-bibliothek.zwillinge). Kennungen ivy und jonah.
-// Auslöser für die Karte (fehlt noch): zwillinge (Figur auf der Treppe, Stufe A und B).
+// Bibliothek, auf dem Gehweg gegenüber (Spieltest 8.12.2026 abends: nicht auf der Treppe): A bis zur
+// Nadel von Cedar Creek, B danach bis zur Nadel von Riverton. Ab Stufe C sitzen sie drinnen
+// (cedar-creek-bibliothek.zwillinge). Kennungen ivy und jonah.
 
 === zwillinge ===
 {not amplatz: -> zwillinge_unterwegs}
@@ -699,7 +709,7 @@ Einunddreißig Jahre. Und ein paar Monate, wer zählt mit? #sprecher:kettering #
 
 === zwillinge_a ===
 // Gutachten K1 (Nachtrag): Der Streit steht schon in „ankunft“; hier eine neue Runde.
-Die Zwillinge sitzen noch auf der Treppe. Jetzt hat jeder einen Turm in der Faust. #sprecher:erzaehler
+Die Zwillinge stehen noch auf dem Gehweg. Jetzt hat jeder einen Turm in der Faust. #sprecher:erzaehler
 Diesmal guck ich die ganze Zeit. #sprecher:jonah #stimmung:nachdenklich
 Dann ziehst du ja nie! #sprecher:ivy #stimmung:lacht
 * [„Wer hat denn gewonnen?“]
@@ -711,18 +721,19 @@ Dann ziehst du ja nie! #sprecher:ivy #stimmung:lacht
 -> END
 
 === zwillinge_b ===
-Die Zwillinge sitzen wieder auf der Treppe. Zwischen ihnen liegt jetzt ein Zettel mit Strichen. #sprecher:erzaehler
+Die Zwillinge stehen wieder auf dem Gehweg. Ivy hat jetzt einen Zettel mit Strichen dabei. #sprecher:erzaehler
 Miss Ashby zählt mit. Sie ist die Schiedsrichterin – sie guckt immer. #sprecher:ivy #stimmung:laechelt
 Dreizehn zu zwölf. Für mich. #sprecher:jonah #stimmung:laechelt
 Für mich! #sprecher:ivy #stimmung:bitter
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt zwillinge zu manchen Stunden
-// woanders hin (Ivy und Jonah auf der Bank am Bach, nicht auf der Bibliothekstreppe);
+// woanders hin (Ivy auf der Bank am Bach, Jonah daneben, nicht vor der Bibliothek);
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === zwillinge_unterwegs ===
-Die Zwillinge sitzen auf der Bank am Bach und lassen die Beine baumeln. Zwischen ihnen liegt ein Turm. #sprecher:erzaehler
+// Spieltest 8.12.2026 abends (streng-akt1-101-143, Nr. 12): Die Bank hat einen Platz; Jonah steht daneben.
+Die Zwillinge sind an der Bank am Bach. Ivy lässt die Beine baumeln, Jonah zählt Boote. #sprecher:erzaehler
 Heute gewinnt keiner. Wir haben ausgemacht: unentschieden bis morgen. #sprecher:ivy #stimmung:lacht
 Bis morgen früh. #sprecher:jonah #stimmung:laechelt
 -> END
@@ -732,6 +743,6 @@ Bis morgen früh. #sprecher:jonah #stimmung:laechelt
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === rosa_unterwegs ===
-Rosa sitzt auf der Bank am Bach, die Angel zerlegt neben sich, und bindet einen neuen Haken an. #sprecher:erzaehler
+Rosa sitzt auf der Bank am Bach und sieht aufs dunkle Wasser. #sprecher:erzaehler
 Die Fische haben jetzt Pause. Ich auch. #sprecher:rosa #stimmung:laechelt
 -> END

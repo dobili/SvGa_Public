@@ -103,7 +103,7 @@ VAR remisHerausfordererRonja = 0
 
 === bot_henry_erst ===
 ~ getroffenBotHenry = true
-On the basketball court a boy is dribbling a ball. When he sees you, he stops. #sprecher:erzaehler
+On the basketball court a boy stands with a ball at his feet. When he sees you, he grins. #sprecher:erzaehler
 I'm Henry. My brother Luis takes forever to think. I'd rather checkmate you right away. #sprecher:botHenry #stimmung:laechelt
 Check, check, check, and then mate. That's how I picture it. #sprecher:botHenry #stimmung:laechelt
 Most of the time I don't even get to the first check. Then my king suddenly stands funny. #sprecher:botHenry #stimmung:laechelt
@@ -789,7 +789,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_ronja_erst ===
 ~ getroffenBotRonja = true
-A young woman holds a fishing rod. The float drifts quietly on the water. #sprecher:erzaehler
+A young woman stands on the bank, a fishing rod beside her. The float drifts quietly on the water. #sprecher:erzaehler
 Shh. The fish hear everything. I'm Ronja. #sprecher:botRonja #stimmung:laechelt
 Fishing teaches you to wait. My friend Clara never learns that. #sprecher:botRonja #stimmung:laechelt
 I want to defend and wait until you try something. Only, while I'm waiting I sometimes forget where my queen is. #sprecher:botRonja #stimmung:laechelt

@@ -497,7 +497,7 @@ A program that never gets sick and never loses patience. Perfect Move. #sprecher
 Chess for the future. #sprecher:grahamHale #stimmung:laechelt
 What does it cost? #sprecher:coachDelgado #stimmung:nachdenklich
 For pilot schools, nothing at first. #sprecher:grahamHale #stimmung:laechelt
-By the window stands {rivalin:a girl|a boy} with a tablet under one arm, not sitting down. #sprecher:erzaehler #schwenk:9,3
+By the window stands {rivalin:a girl|a boy} with arms folded, not sitting down. #sprecher:erzaehler #schwenk:9,3
 The kid comes over and looks at your pin. #sprecher:erzaehler #gehe:victorClub>13,6 #schwenk:held
 {rivale} Hale. Show me what a pin is worth around here. #sprecher:victor #stimmung:kalt #musik:victor
 In your bag, Ambrose breaks off in the middle of a sentence. #sprecher:erzaehler #klang:hale #pause:3 #schwenk:held
@@ -570,7 +570,7 @@ Hale's brochure lies on the desk. A screen on it, and the line: “Arrives next 
 Coach Delgado turns it face down. She stands in front of it for a while. #sprecher:erzaehler #pause
 Costs nothing at first. #sprecher:coachDelgado #stimmung:ernst
 She says it to nobody. #sprecher:erzaehler
-While the others pack up, you take the board out of your bag and lay it on a desk. #sprecher:erzaehler #schwenk:held
+While the others pack up, you take the board out of your bag and lay it on a desk. #sprecher:erzaehler #schwenk:held #gehe:junoClub>22,8;sam>21,5
 {ausgangMapleFallsVictor == "niederlage":
     Ambrose shows you two moments. Precisely, and without a word too many. #sprecher:erzaehler
 - else:
@@ -642,7 +642,7 @@ Fine. Juno's got puzzles too, with glitter, probably. #sprecher:sam #stimmung:la
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === coach_unterwegs ===
-{ablauf == "nacht": Coach Delgado sits in a booth at the diner, a notebook of games in front of her and a coffee that went cold long ago.|Coach Delgado sits in the park on the bench by the halfpipe, watching the skaters, a notebook of games on her knee.} #sprecher:erzaehler
+{ablauf == "nacht": Coach Delgado sits in a booth at the diner, a notebook of games in front of her and a coffee that went cold long ago.|Coach Delgado sits in the park on the bench by the halfpipe, a notebook of games on her knee.} #sprecher:erzaehler
 {ablauf == "nacht":The coffee here is bad, but Hector refills it without asking. That's why I come.|Coaches get time off too. Mostly they still think about openings.} #sprecher:coachDelgado #stimmung:laechelt
 -> END
 
@@ -651,6 +651,6 @@ Fine. Juno's got puzzles too, with glitter, probably. #sprecher:sam #stimmung:la
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === sam_unterwegs ===
-{ablauf == "nacht": Sam sits on a stool at the diner counter, feet on the rail, twirling a straw between his fingers.|Sam sits in the park on a bench under a tree, feet up on the seat, not looking up.} #sprecher:erzaehler
+{ablauf == "nacht": Sam sits on a stool at the diner counter, feet on the rail, twirling a straw between his fingers.|Sam sits in the park on a bench, not looking up.} #sprecher:erzaehler
 No board, no coach. Just a break. #sprecher:sam #stimmung:laechelt
 -> END

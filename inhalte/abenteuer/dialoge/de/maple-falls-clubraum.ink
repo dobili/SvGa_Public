@@ -498,7 +498,7 @@ Ein Programm, das nie krank wird und nie die Geduld verliert. Perfect Move. #spr
 Schach für die Zukunft. #sprecher:grahamHale #stimmung:laechelt
 Was kostet das? #sprecher:coachDelgado #stimmung:nachdenklich
 Für Pilotschulen zunächst nichts. #sprecher:grahamHale #stimmung:laechelt
-Am Fenster steht {rivalin:ein Mädchen|ein Junge}, ein Tablet unter dem Arm. {rv_Er} hat sich nicht gesetzt. #sprecher:erzaehler #schwenk:9,3
+Am Fenster steht {rivalin:ein Mädchen|ein Junge}, die Arme verschränkt. {rv_Er} hat sich nicht gesetzt. #sprecher:erzaehler #schwenk:9,3
 {rv_Er} kommt herüber und sieht auf deine Nadel. #sprecher:erzaehler #gehe:victorClub>13,6 #schwenk:held
 {rivale} Hale. Zeig mal, was eine Nadel hier wert ist. #sprecher:victor #stimmung:kalt #musik:victor
 In deiner Tasche bricht Ambrose mitten im Satz ab. #sprecher:erzaehler #klang:hale #pause:3 #schwenk:held
@@ -571,7 +571,7 @@ Auf dem Pult liegt Hales Prospekt. Ein Bildschirm darauf, und der Satz: „Kommt
 Coach Delgado dreht ihn um. Sie steht eine Weile davor. #sprecher:erzaehler #pause
 Kostet zunächst nichts. #sprecher:coachDelgado #stimmung:ernst
 Sie sagt es zu niemandem. #sprecher:erzaehler
-Während die anderen einpacken, holst du das Brett aus der Tasche und legst es auf einen Tisch. #sprecher:erzaehler #schwenk:held
+Während die anderen einpacken, holst du das Brett aus der Tasche und legst es auf einen Tisch. #sprecher:erzaehler #schwenk:held #gehe:junoClub>22,8;sam>21,5
 {ausgangMapleFallsVictor == "niederlage":
     Ambrose zeigt dir zwei Stellen. Genau und ohne ein Wort zu viel. #sprecher:erzaehler
 - else:
@@ -643,7 +643,7 @@ Na gut. Juno hat auch noch Aufgaben, mit Glitzer, wahrscheinlich. #sprecher:sam 
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === coach_unterwegs ===
-{ablauf == "nacht": Im Diner sitzt Coach Delgado in einer Nische, ein Heft mit Partien vor sich und einen Kaffee, der längst kalt ist.|Coach Delgado sitzt im Park auf der Bank an der Halfpipe und sieht den Skatern zu, ein Heft mit Partien auf dem Knie.} #sprecher:erzaehler
+{ablauf == "nacht": Im Diner sitzt Coach Delgado in einer Nische, ein Heft mit Partien vor sich und einen Kaffee, der längst kalt ist.|Coach Delgado sitzt im Park auf der Bank an der Halfpipe, ein Heft mit Partien auf dem Knie.} #sprecher:erzaehler
 {ablauf == "nacht":Der Kaffee hier ist schlecht, aber Hector schenkt nach, ohne zu fragen. Dafür komme ich.|Auch Trainer haben Feierabend. Meistens denken sie dann trotzdem an Eröffnungen.} #sprecher:coachDelgado #stimmung:laechelt
 -> END
 
@@ -652,6 +652,6 @@ Na gut. Juno hat auch noch Aufgaben, mit Glitzer, wahrscheinlich. #sprecher:sam 
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === sam_unterwegs ===
-{ablauf == "nacht": Sam sitzt im Diner auf einem Hocker an der Theke, die Füße auf der Stange, und dreht einen Strohhalm zwischen den Fingern.|Sam sitzt im Park auf einer Bank unter einem Baum, die Füße auf der Sitzfläche, und sieht nicht hoch.} #sprecher:erzaehler
+{ablauf == "nacht": Sam sitzt im Diner auf einem Hocker an der Theke, die Füße auf der Stange, und dreht einen Strohhalm zwischen den Fingern.|Sam sitzt im Park auf einer Bank und sieht nicht hoch.} #sprecher:erzaehler
 Kein Brett, kein Coach. Nur Pause. #sprecher:sam #stimmung:laechelt
 -> END

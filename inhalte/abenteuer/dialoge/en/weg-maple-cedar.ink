@@ -72,7 +72,7 @@ VAR ablauf = "szene"
 // Erster Blick: aus der VAR, nicht aus dem Besuchszähler; die App beginnt jeden Dialog als neue
 // Geschichte, „tafel == 1“ galt deshalb immer (python -m pipeline.abenteuer.inkbesuche, 17.11.2026).
 {not tafelGesehen: Behind the park the town simply stops. A sign: “Maple Falls, pop. 2,140.” #sprecher:erzaehler}
-Below the town sign hangs a tin board with magnetic pieces: “Puzzle at the edge of town. Solve it and you may leave. Don't, and you may too.” #sprecher:erzaehler
+Next to the town sign stands a little wooden box with a roof, a board with magnetic pieces inside: “Puzzle at the edge of town. Solve it and you may leave. Don't, and you may too.” #sprecher:erzaehler
 {not tafelGesehen:
     Mr. Pratt does that. A new one every month – nobody knows why. #sprecher:juno #stimmung:froh
 }
@@ -235,14 +235,14 @@ A score sheet, closely written, the ink faded. #sprecher:erzaehler
 
 === fund_muenzen ===
 {muenzenGefunden:
-    The old box on the riverbank is empty. #sprecher:erzaehler
+    The old box under the tree is empty. #sprecher:erzaehler
     -> END
 }
 ~ muenzenGefunden = true
-A small wooden box is wedged between two stones on the bank. Coins jingle inside. #sprecher:erzaehler
+A small wooden box sits under the big tree. Coins jingle inside. #sprecher:erzaehler
 ~ gibFund("muenzenFlussweg")
 // Dialogprüfung, 17.11.2026: Die Kiste liegt vor der Fährstelle; bis dorthin schweigt Ambrose.
-{faehrsteinGesehen and not abschiedGesehen: Coins in the river. Someone made a wish here and then thought better of it. #sprecher:ambrose #stimmung:nachdenklich|Im Rucksack bleibt es still. #sprecher:erzaehler #pause:2}
+{faehrsteinGesehen and not abschiedGesehen: Coins under a tree. Someone made a wish here and then thought better of it. #sprecher:ambrose #stimmung:nachdenklich|The backpack stays silent. #sprecher:erzaehler #pause:2}
 -> END
 
 // ---------------------------------------------------------------- Rast und Schild
@@ -253,18 +253,18 @@ A small wooden box is wedged between two stones on the bank. Coins jingle inside
 // 28.11.2026 spielte auch die Bank den Fährstein-Dialog, Silas stand dabei weit außer Sicht
 // (Sichtprüfung). Die Bank zeigt nur noch hinüber.
 {faehrsteinGesehen:
-    A bench above the river. Further west you can see the dock of the old ferry crossing. #sprecher:erzaehler
+    A bench by the path, looking out over the river. Further west you can see the dock of the old ferry crossing. #sprecher:erzaehler
 - else:
-    A bench above the river. Further west, where the bank flattens out, a big stone lies in the grass, with a dock next to it. #sprecher:erzaehler
+    A bench by the path, looking out over the river. Further west, where the bank flattens out, a big stone lies in the grass, with a dock next to it. #sprecher:erzaehler
 }
 -> END
 
 === schild_cedar ===
 // VC19, VC20: Gründungsjahr statt Witz; die Uhr spricht. Am Ende des Flusswegs stehen die Zedern.
 ~ schildCedarGesehen = true
-The cedars stand so close that footsteps on the needles no longer make a sound. Even Juno talks more quietly. #sprecher:erzaehler
+It gets quiet here. Further ahead, where the trail begins, the first cedars stand. Even Juno talks more quietly. #sprecher:erzaehler
 A wooden sign: “Cedar Creek. Founded 1851.” #sprecher:erzaehler
-Beyond it, among the trees, a clock strikes, slowly, stroke after stroke. #sprecher:erzaehler #klang:turmuhr
+From far ahead, beyond the trees, a clock strikes, slowly, stroke after stroke. #sprecher:erzaehler #klang:turmuhr
 -> END
 
 // ---------------------------------------------------------------- Runde 6: Gatter S1 (Kürbishof)
@@ -333,7 +333,7 @@ Wherever one lies, I've painted a finch. And take the booklet with you, three pu
 
 === flohmarkt_spaeter ===
 Have you seen a finch yet? The pieces never lie without a sign. #sprecher:odette #stimmung:laechelt
-Odette wraps a lamp in newspaper. #sprecher:erzaehler
+Odette tapes a box shut. #sprecher:erzaehler
 We'll meet again. I drive farther than you think. #sprecher:odette #stimmung:laechelt
 -> END
 
@@ -351,7 +351,7 @@ A loose page with a drawn position. Someone has written “White to move” unde
 ~ seite00Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite00")
-{faehrsteinGesehen and not abschiedGesehen: A position the wind brought. Pick it up, you never know. #sprecher:ambrose #stimmung:nachdenklich|Im Rucksack bleibt es still. #sprecher:erzaehler #pause:2}
+{faehrsteinGesehen and not abschiedGesehen: A position the wind brought. Pick it up, you never know. #sprecher:ambrose #stimmung:nachdenklich|The backpack stays silent. #sprecher:erzaehler #pause:2}
 -> END
 
 === finch_bauer_a ===
@@ -409,10 +409,11 @@ A white boxwood pawn. A square is burned into the underside of its base. #sprech
 }
 
 === apfelstand_a ===
-A table by the gate: apples, bottles of dark syrup and a tin box with a slot. Nobody's there. #sprecher:erzaehler
-A cardboard sign says: “Apples 1 dollar. Syrup 4. Please be honest.” #sprecher:erzaehler
+A market stall with a striped roof: apples and a tin box with a slot. Nobody's selling. #sprecher:erzaehler
+A note on the stall says: “Apples 1 dollar. Syrup 4. Please be honest.” #sprecher:erzaehler
 Juno puts a dollar in the box and takes two apples. She gives you one. #sprecher:erzaehler
-{not adaGetroffen: -> ada}
+// Spieltest 8.12.2026 abends (Akt 1, Szene 029): Der Stand sprang hier in Adas Dialog, auch wenn
+// Ada nach ihrem Tagesablauf auf der Bank am Wegrand saß (außer Bild). Ada spricht man jetzt selbst an.
 -> END
 
 === apfelstand_b ===
@@ -442,9 +443,9 @@ A photo of the jogger, arms raised, a finish tape behind her. She herself isn't 
 {not amplatz: -> ada_unterwegs}
 {adaGetroffen: -> ada_alltag}
 ~ adaGetroffen = true
-A woman in rubber boots comes across the meadow, a bucket in each hand. #sprecher:erzaehler
+Next to the stall stands a woman in rubber boots, two buckets at her feet. #sprecher:erzaehler
 The cash box is almost always right. Almost. #sprecher:ada #stimmung:laechelt
-She sets the buckets down and looks out at the field. #sprecher:erzaehler
+She looks out at the field. #sprecher:erzaehler
 Three crows, two scarecrows. Who wins? #sprecher:ada #stimmung:laechelt #klang:kraehen
 * [“The crows. Three against two.”]
     She looks at you, properly, for the first time. #sprecher:erzaehler
@@ -454,7 +455,7 @@ Three crows, two scarecrows. Who wins? #sprecher:ada #stimmung:laechelt #klang:k
 - She takes the lid off the box, counts with moving lips and sighs. #sprecher:erzaehler #klang:kasse_muenzen
 Six missing again this week. I won't ask who. #sprecher:ada #stimmung:nachdenklich
 I'll just write a note. #sprecher:ada #stimmung:nachdenklich
-A tractor drives past. The man on it lifts two fingers off the steering wheel, and that's all. #sprecher:erzaehler
+Over by the field a man lifts two fingers in greeting, and that's all. #sprecher:erzaehler
 Otis. Talks to the cows. #sprecher:ada #stimmung:laechelt
 Gate shut when you leave. #sprecher:ada #stimmung:neutral
 -> END
@@ -477,7 +478,7 @@ You never know. #sprecher:ada #stimmung:laechelt
 It's nicer here. #sprecher:ambrose #stimmung:still
 Since setting out he has hardly said a word. #sprecher:erzaehler #pause:2
 Where the bank is flat, a big stone lies in the grass. Lines are carved into it, eight by eight. #sprecher:erzaehler
-Next to it an old man stands on the bank, the rod in both hands. The bucket at his feet is empty. #sprecher:erzaehler
+At the end of the dock an old man stands fishing. The bucket next to him is empty. #sprecher:erzaehler
 My grandfather ferried people across here. Back when there was no bridge yet. #sprecher:silas #stimmung:nachdenklich
 The ferrymen played on the stone while they waited. With pebbles – light ones and dark ones. #sprecher:silas #stimmung:laechelt
 * [Put your hand on the stone]
@@ -557,7 +558,7 @@ Come back if you want to see them again. I'm here all weekend. #sprecher:odette 
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === ada_unterwegs ===
-{ablauf == "nacht": Ada is still sitting on the bench by the roadside, looking into the darkness over the meadow.|Ada sits on the bench by the roadside, the empty buckets beside her, her rubber boots off.} #sprecher:erzaehler
+{ablauf == "nacht": Ada is still sitting on the bench by the roadside, looking into the darkness over the meadow.|Ada sits on the bench by the roadside, her rubber boots off.} #sprecher:erzaehler
 The buckets are empty for today. You never know what'll come in tomorrow. #sprecher:ada #stimmung:laechelt
 -> END
 
@@ -576,5 +577,5 @@ Blitz again tomorrow. Today I'm slow. #sprecher:nia #stimmung:laechelt
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === tafel_unterwegs ===
 Mr. Pratt, the janitor, sits on a bench by the dock, wiping chalk off his fingers. #sprecher:erzaehler
-He nods to you. The puzzle board hangs below the town sign. #sprecher:erzaehler
+He nods to you. The puzzle board hangs in its box next to the town sign. #sprecher:erzaehler
 -> END

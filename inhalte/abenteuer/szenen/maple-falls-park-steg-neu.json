@@ -250,6 +250,12 @@
       "versatz": [8, 0]
     },
     {
+      "moebel": "mf3BrettKleinFiguren",
+      "feld": [17, 24],
+      "versatz": [8, 6],
+      "vorn": true
+    },
+    {
       "moebel": "mf4BaumRot",
       "feld": [30, 26]
     },
@@ -270,7 +276,10 @@
       "feld": [15, 14],
       "bauteil_ok": true,
       "wenn": "ankunftCedarCreekGesehen"
-    }
+    },
+    { "moebel": "rq12Thermoskanne", "auf": "bank", "versatz": [7, 6] },
+    { "moebel": "pd6Ball", "auf": "platz", "versatz": [6, -51] },
+    { "moebel": "rv12Skateboard", "feld": [15, 24], "versatz": [6, 6] }
   ],
   "ausloeser": [
     {
@@ -333,7 +342,7 @@
   "figuren": [
     { "name": "botHenry", "feld": [7, 22] },
     { "name": "botLuis", "feld": [36, 9] },
-    { "name": "botOmaErna", "feld": [31, 24] },
+    { "name": "botOmaErna", "feld": [30, 25], "blick": "links" },
     {
       "name": "junoLandstrasse",
       "feld": [41, 14],
@@ -343,10 +352,7 @@
       "name": "prattSteg",
       "feld": [7, 6]
     },
-    {
-      "name": "skaterJo",
-      "feld": [16, 24]
-    },
+    { "name": "skaterJo", "feld": [16, 24], "blick": "rechts" },
     {
       "name": "abernathy",
       "feld": [3, 12],

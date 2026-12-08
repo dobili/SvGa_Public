@@ -103,7 +103,7 @@ VAR remisHerausfordererRonja = 0
 
 === bot_henry_erst ===
 ~ getroffenBotHenry = true
-Auf dem Basketballplatz dribbelt ein Junge mit einem Ball. Als er dich sieht, hört er auf. #sprecher:erzaehler
+Auf dem Basketballplatz steht ein Junge, vor ihm liegt ein Ball. Als er dich sieht, grinst er. #sprecher:erzaehler
 Ich bin Henry. Mein Bruder Luis denkt ewig. Ich will dich lieber sofort matt setzen. #sprecher:botHenry #stimmung:laechelt
 Schach, Schach, Schach, und dann Matt. So stell ich mir das vor. #sprecher:botHenry #stimmung:laechelt
 Meistens komm ich gar nicht bis zum ersten Schach. Dann steht mein König plötzlich komisch. #sprecher:botHenry #stimmung:laechelt
@@ -789,7 +789,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_ronja_erst ===
 ~ getroffenBotRonja = true
-Eine junge Frau hält eine Angel. Die Pose treibt still auf dem Wasser. #sprecher:erzaehler
+Eine junge Frau steht am Ufer, neben sich eine Angel. Die Pose treibt still auf dem Wasser. #sprecher:erzaehler
 Pst. Die Fische hören alles. Ich bin Ronja. #sprecher:botRonja #stimmung:laechelt
 Beim Angeln lernt man warten. Meine Freundin Clara lernt das nie. #sprecher:botRonja #stimmung:laechelt
 Ich will verteidigen und warten, bis du etwas versuchst. Nur vergesse ich beim Warten manchmal, wo meine Dame steht. #sprecher:botRonja #stimmung:laechelt

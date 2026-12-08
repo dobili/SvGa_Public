@@ -60,7 +60,8 @@ VAR abschiedGesehen = false
 
 === eingang ===
 ~ archivBetreten = true
-Eine schmale Treppe hinunter. Es riecht nach Büchern, die nass geworden sind. #sprecher:erzaehler
+// Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 22): Die Treppe ist gerade; der Text folgt dem Bild.
+Eine steile Holztreppe hinunter. Es riecht nach Büchern, die nass geworden sind. #sprecher:erzaehler
 Eine einzige Lampe hängt am Kabel von der Decke. Sie flackert. #sprecher:erzaehler
 -> END
 
@@ -121,9 +122,9 @@ Bei uns sagte man: Wer nur auf seinen Weg schaut, fällt in das Loch daneben. #s
 Ich habe den Kalender gelesen und nie in den Karton daneben geschaut. #sprecher:okafor #stimmung:bitter
 Ich muss nach oben. Prudence schließt sonst die Kasse falsch ab. #sprecher:okafor #stimmung:laechelt
 Du findest dich zurecht. #sprecher:okafor #stimmung:laechelt
-// Gehweg (gehweg.karten.test.ts, 7.12.2026): Das Ziel 10,2 lag in der Wand an der Wendeltreppe,
+// Gehweg (gehweg.karten.test.ts, 7.12.2026): Das Ziel 10,2 lag in der Wand an der Treppe,
 // Mrs. Okafor blieb stehen. Sie geht jetzt durch den Kellerausgang hinaus (auftrittsbild.ts).
-Ihre Schritte auf der Treppe. Dann nichts mehr. #sprecher:erzaehler #pause:2 #gehe:okaforArchiv>kellerAusgang
+Ihre Schritte auf der Holztreppe. Dann nichts mehr. #sprecher:erzaehler #pause:2 #gehe:okaforArchiv>kellerAusgang
 * [Den Karton öffnen]
     -> karton_1858
 * [Nicht jetzt]
@@ -144,7 +145,9 @@ Auf der dritten Seite, zwischen einer Anzeige für Schiffspassagen und dem Preis
 „Mr. Whitlocks Opfer im letzten Spiel wird noch lange besprochen werden. Mr. Hale nannte es ‚bemerkenswert unnötig‘.“ #sprecher:erzaehler #musik:aus #pause:3
 Du liest es zweimal. #sprecher:erzaehler
 Leg es weg. #sprecher:ambrose #stimmung:bitter #pause:2
-Er steht neben dem Tisch, im Lichtkegel. Zum ersten Mal sieht er alt aus. #sprecher:erzaehler
+// Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 24): Ambrose geht als Begleiter hinter {held} her
+// und steht bei den Kartons, nicht am Tisch; er geht auch nicht auf und ab.
+Er steht hinter dir zwischen den Kartons, weit weg vom Licht der Lampe. Zum ersten Mal sieht er alt aus. #sprecher:erzaehler
 * [Hale. #gedanke]
     Es gibt viele. #sprecher:ambrose #stimmung:bitter
 * [Ambrose. #gedanke]
@@ -154,7 +157,7 @@ Ich war siebenundzwanzig und der Beste, den sie hatten. Ich wusste es. #sprecher
 Das war das Unglück. #sprecher:ambrose #stimmung:bitter
 * [Und der andere? #gedanke]
 * [Warten]
-- Er beginnt, auf und ab zu gehen. Drei Schritte, die Wand, drei Schritte zurück. #sprecher:erzaehler
+- Er sieht über die Kartons hinweg, als stünde dort jemand. #sprecher:erzaehler
 Ein Ingenieur, Brückenbauer aus dem Norden. Er spielte, wie man eine Brücke baut. #sprecher:ambrose #stimmung:nachdenklich
 Jeder Stein auf den anderen. Nichts Überflüssiges, nichts Schönes. #sprecher:ambrose #stimmung:bitter
 Ich fand ihn unerträglich. #sprecher:ambrose #stimmung:bitter

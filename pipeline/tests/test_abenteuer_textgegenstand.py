@@ -17,7 +17,7 @@ def _offen() -> tuple:
 
 
 # Stand 8.12.2026 abends (Spieltest-Helfer): nur senken.
-OBERGRENZE = 59
+OBERGRENZE = 58
 
 
 def test_offene_funde_unter_obergrenze():

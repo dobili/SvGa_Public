@@ -60,7 +60,8 @@ VAR abschiedGesehen = false
 
 === eingang ===
 ~ archivBetreten = true
-A narrow staircase leads down. It smells of books that got wet. #sprecher:erzaehler
+// Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 22): Die Treppe ist gerade; der Text folgt dem Bild.
+A steep wooden staircase leads down. It smells of books that got wet. #sprecher:erzaehler
 A single lamp hangs from the ceiling on its cord. It flickers. #sprecher:erzaehler
 -> END
 
@@ -121,9 +122,9 @@ Where I come from we say: whoever only watches their own path falls into the hol
 I read the calendar and never looked in the box next to it. #sprecher:okafor #stimmung:bitter
 I have to go up. Otherwise Prudence will close out the register wrong. #sprecher:okafor #stimmung:laechelt
 You'll find your way. #sprecher:okafor #stimmung:laechelt
-// Gehweg (gehweg.karten.test.ts, 7.12.2026): Das Ziel 10,2 lag in der Wand an der Wendeltreppe,
+// Gehweg (gehweg.karten.test.ts, 7.12.2026): Das Ziel 10,2 lag in der Wand an der Treppe,
 // Mrs. Okafor blieb stehen. Sie geht jetzt durch den Kellerausgang hinaus (auftrittsbild.ts).
-Her steps on the stairs. Then nothing. #sprecher:erzaehler #pause:2 #gehe:okaforArchiv>kellerAusgang
+Her steps on the wooden stairs. Then nothing. #sprecher:erzaehler #pause:2 #gehe:okaforArchiv>kellerAusgang
 * [Open the box]
     -> karton_1858
 * [Not now]
@@ -144,7 +145,9 @@ On the third page, between an advertisement for ship passages and the price of c
 “Mr. Whitlock's sacrifice in the final game will long be discussed. Mr. Hale called it ‘remarkably unnecessary’.” #sprecher:erzaehler #musik:aus #pause:3
 You read it twice. #sprecher:erzaehler
 Put it away. #sprecher:ambrose #stimmung:bitter #pause:2
-He stands beside the table, in the circle of light. For the first time he looks old. #sprecher:erzaehler
+// Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 24): Ambrose geht als Begleiter hinter {held} her
+// und steht bei den Kartons, nicht am Tisch; er geht auch nicht auf und ab.
+He stands behind you among the boxes, far from the light of the lamp. For the first time he looks old. #sprecher:erzaehler
 * [Hale. #gedanke]
     There are many. #sprecher:ambrose #stimmung:bitter
 * [Ambrose. #gedanke]
@@ -154,7 +157,7 @@ I was twenty-seven and the best they had. I knew it. #sprecher:ambrose #stimmung
 That was the misfortune. #sprecher:ambrose #stimmung:bitter
 * [And the other one? #gedanke]
 * [Wait]
-- He begins to pace. Three steps, the wall, three steps back. #sprecher:erzaehler
+- He looks out over the boxes, as if someone were standing there. #sprecher:erzaehler
 An engineer, a bridge builder from the North. He played the way you build a bridge. #sprecher:ambrose #stimmung:nachdenklich
 Each stone on top of the last. Nothing superfluous, nothing beautiful. #sprecher:ambrose #stimmung:bitter
 I found him unbearable. #sprecher:ambrose #stimmung:bitter

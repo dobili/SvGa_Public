@@ -45,14 +45,12 @@ GEPRUEFT: dict[str, str] = {
     ),
     # Anwesenheit (25.11.2026, pipeline/abenteuer/anwesenheit.py): Wege, die der Dialog selbst geht.
     "cedar-creek-archiv:ordnen:Mrs. Okafor kommt von der Treppe herüber": "Sie kommt im Gespräch (#gehe).",
-    "cedar-creek-archiv:ordnen_fertig:Ihre Schritte auf der Treppe": "Sie geht im Gespräch (#gehe).",
+    "cedar-creek-archiv:ordnen_fertig:Ihre Schritte auf der Holztreppe": "Sie geht im Gespräch (#gehe).",
+    "cedar-creek-aussen:ende_akt1:Du gehst bis ans Ende der Bretter": "Bewegung (#gehe:held>52,15).",
     "capital-arena-halle:finale_lauf:Als die Halle leer wird, gehst du hinaus auf die Treppe": (
         "Erzählter Szenenwechsel nach dem Finale (Rückmeldung, mittel-3)."
     ),
     "capital-arena-halle:halbfinale_danach:Du gehst um den Tisch": "Bewegung im Gespräch.",
-    "cedar-creek-aussen:ankunft:Auf ihrer Treppe sitzen zwei Kinder": "Ankunftsdialog beim Betreten.",
-    "cedar-creek-aussen:zwillinge_a:Die Zwillinge sitzen noch auf der Treppe": "Sie sitzen dort.",
-    "cedar-creek-aussen:zwillinge_b:Die Zwillinge sitzen wieder auf der Treppe": "Sie sitzen dort.",
     "cedar-creek-bibliothek:zwillinge:Die Zwillinge sitzen draußen auf der Treppe": "Hinweis, wo sie sind.",
     "crossroads-aussen:slick:Auf den Stufen vor dem Speisewagen sitzt jemand": "Er sitzt dort.",
     "crossroads-aussen:slick:Er sieht dich und springt von den Stufen": "Bewegung im Gespräch.",

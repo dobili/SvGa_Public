@@ -806,7 +806,7 @@ Mein Zwillingsbruder Lars ist Vorarbeiter im Steinbruch hinter Ironwood. Wir spi
 -> bot_holger_angebot
 
 === bot_holger_wieder ===
-Die Kühe sind versorgt. Zeit für eine Partie? #sprecher:botHolger #stimmung:laechelt
+Die Arbeit in der Scheune ist gemacht. Zeit für eine Partie? #sprecher:botHolger #stimmung:laechelt
 {siegeHerausfordererHolger == 0: -> bot_holger_rat ->}
 -> bot_holger_angebot
 

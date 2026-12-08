@@ -4264,7 +4264,7 @@
       ],
       "questorte": ["riverton.pavillon"],
       "festhalten": "regel1",
-      "fest_wenn": "nicht clubkampfRivertonBesprochen"
+      "fest_wenn": "nicht clubkampfRivertonBesprochen oder nicht rivertonMontagErlebt"
     },
     "sol": {
       "ort": "summitCity",

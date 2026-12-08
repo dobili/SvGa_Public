@@ -105,13 +105,13 @@ VAR amplatz = true
 // der Frage setzt alles aus (Klangplan S35), danach kommt die Musik der Karte zurück.
 ~ bigJoeGetroffen = true
 ~ elmStreetBekannt = true
-{angesprochen:Vom Pokalregal kommt ein Mann herüber wie aus demselben Stück wie der Ofen. Er stellt ein Schachbrett aus Stahl vor dir ab.|Am Ende des Raums, unter dem Pokalregal, sitzt ein Mann wie aus demselben Stück wie der Ofen. Vor ihm ein Schachbrett aus Stahl.} #sprecher:erzaehler
+{angesprochen:Vom Pokalregal kommt ein Mann herüber wie aus demselben Stück wie der Ofen. Er stellt ein Schachbrett aus Stahl vor dir ab.|Am Ende des Raums, unter dem Pokalregal, steht ein Mann wie aus demselben Stück wie der Ofen, über ein Schachbrett aus Stahl gebeugt.} #sprecher:erzaehler
 Er setzt eine Figur hin, als wäre sie aus Glas. #sprecher:erzaehler #gehe:priya>bigJoe
 Eine Fesselung ist wie ein Kranhaken, Priya. Was dranhängt, kann nicht weg. #sprecher:bigJoe #stimmung:laechelt #brett:fesselung
 Ein Spieß ist eine Fesselung von hinten. Statik. #sprecher:priya #stimmung:nachdenklich #brett:turmspiess.1
 Statik! #sprecher:bigJoe #stimmung:lacht
 Er lacht, dass die Tassen klirren. Dann sieht er dich und hört auf. #sprecher:erzaehler
-Er steht auf. Es dauert, bis er oben ist. #sprecher:erzaehler
+Er richtet sich auf. Es dauert, bis er oben ist. #sprecher:erzaehler
 Kumpel. Du hast ein Gesicht, das ich kenne. #sprecher:bigJoe #stimmung:ueberrascht
 Die Augen. Wie du auf das Brett guckst, bevor du auf mich guckst. #sprecher:bigJoe #stimmung:nachdenklich
 Bist du Lauries Kind? #sprecher:bigJoe #stimmung:ueberrascht #musik:aus #pause:3
@@ -243,7 +243,7 @@ Er steckt dir das Zahnrad an die Jacke, neben die anderen Nadeln. #sprecher:erza
 }
 Die Kantine brüllt. #sprecher:erzaehler
 {not abschiedGesehen:
-    Auf dem Weg hinaus, im Lärm, sagt Ambrose etwas. Du verstehst es fast nicht. #sprecher:erzaehler #pause
+    Im Lärm sagt Ambrose etwas. Du verstehst es fast nicht. #sprecher:erzaehler #pause
     Es war schön, und es hat gestimmt. Beides. #sprecher:ambrose #stimmung:still #musik:ambrose.mama
 }
 -> END
@@ -505,12 +505,12 @@ Wer nur die Figuren zählt, versteht das nie. #sprecher:mutter #stimmung:nachden
 // Hanks Reihe erst nach Big Joe: Die Quest „Clubkampf in Ironwood“ wartet zuerst auf Big Joe und
 // dann auf Hanks Reihe; vorher bestanden, hing sie für immer (Chaos-Prüfung, 14.11.2026).
 - not bigJoeGetroffen:
-    Ein Mann im Blaumann steht allein am Ende des Tischs und sieht kaum hoch. #sprecher:erzaehler
+    Ein Mann im Blaumann steht allein zwischen den Tischen und sieht kaum hoch. #sprecher:erzaehler
     Erst zu Big Joe. Der entscheidet, wer hier mitspielt. #sprecher:hank #stimmung:neutral
     -> END
 - not hankGetroffen:
     ~ hankGetroffen = true
-    Ein Mann im Blaumann steht allein am Ende des Tischs und schiebt eine Figur hin und her. #sprecher:erzaehler
+    Ein Mann im Blaumann steht allein zwischen den Tischen und sieht dir entgegen. #sprecher:erzaehler
     Hank. Gefesselt. #sprecher:hank #stimmung:neutral
     Nicht bewegen. Wie ich nach der Nachtschicht. #sprecher:hank #stimmung:laechelt
     -> hank_reihe

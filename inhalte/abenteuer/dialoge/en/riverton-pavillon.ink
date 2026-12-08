@@ -18,6 +18,7 @@
 
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
+EXTERNAL reise(karte, ausloeser)
 
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
 VAR angesprochen = false
@@ -25,6 +26,7 @@ VAR slickNiederlageGesehen = false
 VAR odumMomentGesehen = false
 VAR held = "Du"
 VAR rivertonMontagGesehen = false
+VAR rivertonMontagErlebt = false
 VAR sonntagRivertonGesehen = false
 VAR slickGetroffen = false
 VAR tamsinGetroffen = false
@@ -85,8 +87,8 @@ VAR ablauf = "szene"
 === slick_erstes_treffen ===
 // Kapitel 18: Slick redet schnell und verstummt bei Mr. Odum (Stille S29: die Trompete setzt aus).
 ~ slickGetroffen = true
-Stone tables with boards set into them, worn smooth by a great many hands. At each one, two people slap their clocks. #sprecher:erzaehler
-In the middle, a guy with a courier bag, one leg over the bench. He plays without looking and talks the whole time. #sprecher:erzaehler
+Stone tables with boards set into them, worn smooth by a great many hands. At two of them, people slap their clocks. #sprecher:erzaehler
+Next to them stands a guy with a courier bag. He plays standing up against the ones at the table, without looking, and talks the whole time. #sprecher:erzaehler
 Two attacks, one move. That's called a fork, and I eat with it. #sprecher:slick #stimmung:froh #brett:bauerngabel.1
 Shame about your rook. #sprecher:slick #stimmung:froh
 He slaps the clock. Then he sees you. #sprecher:erzaehler
@@ -140,14 +142,14 @@ Sunday's the last game. Are you ready? #sprecher:slick #stimmung:nachdenklich
     ~ sonntagRivertonGesehen = true
     On Sunday it really pours. It drums so loudly on the tin roof that you have to shout. #sprecher:erzaehler #musik:riverton.clubkampf #uhr:14+1
 }
-Everyone came anyway, under umbrellas, three rows deep. Pops, Mr. Harlan, Mrs. Albescu, Mr. Quinn between two moves. #sprecher:erzaehler
-Slick has cleared off the table with the hollow. He has put down his courier bag, for the first time. #sprecher:erzaehler
+Everyone came anyway. Whoever can't find a spot under the roof stands outside at the railing with an umbrella. Pops, Mr. Harlan, Mrs. Albescu, Mr. Quinn between two moves. #sprecher:erzaehler
+Slick has cleared off the table with the hollow. The courier bag still hangs from his shoulder, but he doesn't touch it. #sprecher:erzaehler
 He hardly talks. #sprecher:erzaehler
 Blitz? Three minutes. #sprecher:slick #stimmung:laechelt
 The way it should be. #sprecher:slick #stimmung:laechelt
 Haste is his horse. Don't climb on with him. #sprecher:ambrose #stimmung:nachdenklich
 * [“Forty-five minutes.”]
-    A murmur goes through the umbrellas. Tamsin rolls her eyes. #sprecher:erzaehler
+    Outside at the railing, a murmur goes through the umbrellas. Tamsin rolls her eyes. #sprecher:erzaehler
     Slick grins, crooked, with one corner of his mouth. #sprecher:erzaehler
     Okafor's spoiled you. #sprecher:slick #stimmung:lacht
     Fine. Long, then. #sprecher:slick #stimmung:laechelt
@@ -223,17 +225,29 @@ Who'd have thought. #sprecher:slick #stimmung:laechelt
 // Den Montag gibt es einmal; danach sitzt Slick auf der Treppe (Lektorat mittel-1, 19.11.2026: nach
 // einer verlorenen Revanche spielte er den Montag noch einmal).
 {rivertonMontagGesehen:
-    Slick has the stone slab with the hollow on his knees and nods at you. #sprecher:erzaehler
+    Slick nods at you. The stone slab with the hollow is already in his courier bag. #sprecher:erzaehler
     The trailer's open. Come in if you like. #sprecher:slick #stimmung:laechelt
     -> slick_alltag_wahl
 }
 // Gutachten K2.8: der Montag als eigener Zustand; erst danach öffnet der Wohnwagen.
+// Spieltest P6 Akt 2 (8.12.2026, Fund 13): Am Montag zeigte die Karte noch die Steintische. Der
+// Montag ist jetzt ein Schnitt: die Reise lädt den Pavillon in der Fassung „montag“ (orte.json),
+// und der Eingangsdialog `montag` erzählt, was man dort sieht.
 ~ rivertonMontagGesehen = true
 On Monday, after school, you go there once more. Juno said you had to see it. #sprecher:erzaehler #musik:aus #uhr:15+1
-There are screen tables in the pavilion. Four of them, in a circle, white. #sprecher:erzaehler #musik:konzern.flaeche
-The stone tables are gone. #sprecher:erzaehler
+~ reise("riverton.pavillon", "start")
+-> END
+
+=== montag ===
+// Eingang des Pavillons nach dem Schnitt (orte.json `eingang`, wenn rivertonMontagGesehen und
+// nicht rivertonMontagErlebt): die Bildschirmtische, Slick mit der Steinplatte. Nach einer Revanche
+// öffnet die App den Dialog wieder: dann gleich zu Slick.
+{rivertonMontagErlebt: -> slick}
+~ rivertonMontagErlebt = true
+There are screen tables in the pavilion. Six of them, three on each side, white. #sprecher:erzaehler #musik:konzern.flaeche #gehe:held>slick
+The stone tables are gone. Crates with the Perfect Move logo stand along the edge. #sprecher:erzaehler
 You can still see on the floor where they stood: four pale patches in the wood. #sprecher:erzaehler #pause:2
-Slick kneels in the middle, packing the stone slab with the hollow into his courier bag. Without the talking he looks younger. #sprecher:erzaehler
+Slick stands in the middle, packing the stone slab with the hollow into his courier bag. Without the talking he looks younger. #sprecher:erzaehler #schwenk:slick
 They let me have that. One of the workers looked the other way. #sprecher:slick #stimmung:laechelt
 * [Wait]
 - He pulls the strap tight. #sprecher:erzaehler
@@ -374,7 +388,7 @@ And every year after. The stone is thinner here than over there – feel it. #sp
     You nod. Then you put your hand down after all. #sprecher:erzaehler
 - It's true. A shallow hollow where hands have rested for sixty years. #sprecher:erzaehler #pause:2
 A fork is a move that delivers two letters at once. #sprecher:ambrose #stimmung:laechelt
-He says it kindly. But between two sentences his gaze drifts out to the lawn. #sprecher:erzaehler
+Ambrose says it kindly. But between two sentences his gaze drifts out to the lawn. #sprecher:erzaehler
 -> ray_reihe_wahl
 
 === ray_reihe_wahl ===
@@ -468,5 +482,6 @@ Did you see? He only looks forward. #sprecher:tamsin #stimmung:nachdenklich
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === slick_unterwegs ===
 {ablauf == "nacht": In the station hall Slick sits on a bench, his backpack for a pillow, playing blitz against himself.|Slick sits on a bench by the fountain, turning a lemonade can in his hand.} #sprecher:erzaehler
-Blitz later. Right now it's break time, even for me. #sprecher:slick #stimmung:lacht
+// Spieltest P6 Akt 2 (8.12.2026): Nach dem Clubkampf sagt er, wo es weitergeht.
+{rivertonMontagGesehen:No pavilion, no games for now. Blitz is back on the stairs under the stone bridge.|Blitz later. Right now it's break time, even for me.} #sprecher:slick #stimmung:lacht
 -> END

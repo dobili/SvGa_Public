@@ -806,7 +806,7 @@ My twin brother Lars is foreman at the quarry behind Ironwood. We play exactly a
 -> bot_holger_angebot
 
 === bot_holger_wieder ===
-The cows are seen to. Time for a game? #sprecher:botHolger #stimmung:laechelt
+The barn work is done. Time for a game? #sprecher:botHolger #stimmung:laechelt
 {siegeHerausfordererHolger == 0: -> bot_holger_rat ->}
 -> bot_holger_angebot
 

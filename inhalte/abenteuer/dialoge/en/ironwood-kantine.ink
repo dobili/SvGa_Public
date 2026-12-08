@@ -105,13 +105,13 @@ VAR amplatz = true
 // der Frage setzt alles aus (Klangplan S35), danach kommt die Musik der Karte zurück.
 ~ bigJoeGetroffen = true
 ~ elmStreetBekannt = true
-{angesprochen:From the trophy shelf comes a man who looks cast from the same iron as the stove. He sets a steel chessboard down in front of you.|At the end of the room, under the trophy shelf, sits a man who looks cast from the same iron as the stove. In front of him, a steel chessboard.} #sprecher:erzaehler
+{angesprochen:From the trophy shelf comes a man who looks cast from the same iron as the stove. He sets a steel chessboard down in front of you.|At the end of the room, under the trophy shelf, stands a man who looks cast from the same iron as the stove, bent over a steel chessboard.} #sprecher:erzaehler
 He sets a piece down as if it were made of glass. #sprecher:erzaehler #gehe:priya>bigJoe
 A pin is like a crane hook, Priya. Whatever hangs on it can't get away. #sprecher:bigJoe #stimmung:laechelt #brett:fesselung
 A skewer is a pin from behind. Statics. #sprecher:priya #stimmung:nachdenklich #brett:turmspiess.1
 Statics! #sprecher:bigJoe #stimmung:lacht
 He laughs so hard the cups rattle. Then he sees you and stops. #sprecher:erzaehler
-He stands up. It takes a while for him to get all the way up. #sprecher:erzaehler
+He straightens up. It takes a while for him to get all the way up. #sprecher:erzaehler
 Pal. You've got a face I know. #sprecher:bigJoe #stimmung:ueberrascht
 The eyes. The way you look at the board before you look at me. #sprecher:bigJoe #stimmung:nachdenklich
 Are you Laurie's kid? #sprecher:bigJoe #stimmung:ueberrascht #musik:aus #pause:3
@@ -243,7 +243,7 @@ He pins the gear to your jacket, next to the other pins. #sprecher:erzaehler #kl
 }
 The canteen roars. #sprecher:erzaehler
 {not abschiedGesehen:
-    On the way out, in all the noise, Ambrose says something. You almost don't catch it. #sprecher:erzaehler #pause
+    In all the noise, Ambrose says something. You almost don't catch it. #sprecher:erzaehler #pause
     It was beautiful, and it was sound. Both. #sprecher:ambrose #stimmung:still #musik:ambrose.mama
 }
 -> END
@@ -505,12 +505,12 @@ Anyone who only counts pieces will never understand it. #sprecher:mutter #stimmu
 // Hanks Reihe erst nach Big Joe: Die Quest „Clubkampf in Ironwood“ wartet zuerst auf Big Joe und
 // dann auf Hanks Reihe; vorher bestanden, hing sie für immer (Chaos-Prüfung, 14.11.2026).
 - not bigJoeGetroffen:
-    A man in overalls stands alone at the end of the table and barely looks up. #sprecher:erzaehler
+    A man in overalls stands alone between the tables and barely looks up. #sprecher:erzaehler
     See Big Joe first. He decides who plays here. #sprecher:hank #stimmung:neutral
     -> END
 - not hankGetroffen:
     ~ hankGetroffen = true
-    A man in overalls stands alone at the end of the table, pushing a piece back and forth. #sprecher:erzaehler
+    A man in overalls stands alone between the tables and watches you come over. #sprecher:erzaehler
     Hank. Pinned. #sprecher:hank #stimmung:neutral
     Can't move. Like me after the night shift. #sprecher:hank #stimmung:laechelt
     -> hank_reihe

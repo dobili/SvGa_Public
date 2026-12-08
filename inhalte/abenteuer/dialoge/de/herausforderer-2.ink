@@ -387,7 +387,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_jakob_erst ===
 ~ getroffenBotJakob = true
-Ein junger Mann zählt am Obststand Äpfel ab. Dann holt er ein kleines Brett hervor. #sprecher:erzaehler
+Ein junger Mann kommt vom Obststand herüber und zählt halblaut Äpfel auf. Dann holt er ein kleines Brett hervor. #sprecher:erzaehler
 Ich bin Jakob und wohne mit Pia und Ella am Markt. Ich mag es, wenn das Brett leer wird. #sprecher:botJakob #stimmung:laechelt
 Am liebsten tauschen, tauschen, tauschen, bis nur noch Könige und Bauern übrig sind. Dann wär ich gut. #sprecher:botJakob #stimmung:laechelt
 Nur geht mir vorher meistens was verloren, bevor ich zum Tauschen komme. Stört mich aber nicht. #sprecher:botJakob #stimmung:laechelt

@@ -52,6 +52,11 @@ GEPRUEFT = {
         "slickAbschiedGesehen",
         "ray",
     ): "Slick und Ray ziehen nach dem Abschied ins Trainingszentrum",
+    (
+        "riverton.pavillon",
+        "rivertonMontagGesehen",
+        "ray",
+    ): "Am Montag ist nur Slick im Pavillon (Spieltest P6 Akt 2); Ray spielt danach auf der Treppe",
     ("riverton.schuppen", "fahrradErhalten", "albescuSchuppen"): "Bedingung „nicht fahrradErhalten“",
     **{
         ("ironwood.aussen", "kaufGesehen", name): _KAUF

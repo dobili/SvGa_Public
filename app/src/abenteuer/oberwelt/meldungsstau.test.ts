@@ -75,4 +75,11 @@ describe("nachDialog und ohneGezeigte", () => {
     expect(nachDialog(LEERER_STAU)).toBe(LEERER_STAU);
     expect(ohneGezeigte(LEERER_STAU, false)).toEqual(LEERER_STAU);
   });
+  it("nimmt dieselbe Meldung nicht zweimal (Spieltest P6: „Erledigt: Der letzte Tisch“ doppelt)", () => {
+    const einmal = mitMeldung(LEERER_STAU, TESTTEAM, true);
+    expect(mitMeldung(einmal, TESTTEAM, true)).toBe(einmal);
+    const gezeigt = nachDialog(einmal);
+    expect(mitMeldung(gezeigt, TESTTEAM, false)).toBe(gezeigt);
+    expect(mitMeldung(gezeigt, FUND, false).gezeigt).toEqual(FUND);
+  });
 });

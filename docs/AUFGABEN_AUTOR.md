@@ -1157,3 +1157,8 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       dem schweren Zug im Halbfinale passt jetzt zur Stellung („Keine Rettung“ nur, wenn es eng
       ist). Beim Abschied auf der Treppe hältst du das Brett in den Händen, Ambrose steht neben
       dir. Das Abzeichen im Saloon verschwindet sofort, wenn du es aufhebst. Passt es?
+- [ ] N3107. **Montag im Pavillon (Akt 2, Riverton):** Schon umgesetzt, Widerspruch genügt. Nach
+      dem Sieg gegen Slick bleibt der Pavillon, wie er ist; Slick packt die Uhren ein und sagt „Komm
+      am Montag wieder“. Erst wenn du den Pavillon verlässt und wieder betrittst, springt die
+      Geschichte zum Montag (Nachmittag am nächsten Tag) und du siehst die Bildschirmtische.
+      **Antwort:** „N3107 ok“ oder was stört.

@@ -160,6 +160,13 @@ Erledigt:
   Lieferungen“, Kiste unter Maries Brett, Kiste am Flussufer, Blechschild mit Finken, Schild am Steg.
   Juno im Zedernwald (begleiter_fort): im Spiel über die Begleiterregel cedarCreek dabei; das Werkzeug
   kennt `begleiter` aus orte.json nicht und sein Test hält den Fund als Beispiel des Autors offen.
+- **Montag im Pavillon erst nach dem Verlassen (Befund des Autors, 8.12.2026 abends):** Nach dem
+  Sieg gegen Slick sprang das nächste Gespräch sofort zum Montag („fahrt ihr noch einmal hin“), der
+  Held stand noch im Pavillon. Grundsatz des Autors: Eine Karte wechselt ihre Fassung nicht, solange
+  der Held auf ihr steht. Jetzt sagt Slick nach dem Clubkampf nur „Komm am Montag wieder“
+  (slick_bis_montag); der Schnitt mit `#uhr:15+1` und der Reise in die Montagsfassung kommt als
+  Eingang beim nächsten Betreten (eingang_pavillon, orte.json). Der Questschritt „Montag“ wartet auf
+  den Knoten `montag` und zeigt auf den Pavilloneingang in Riverton.
 - **Mama und die Frühschicht (Akt 2 C):** `#uhr:15+1` mit „Am nächsten Nachmittag“, statt eines
   stillen Tagessprungs.
 

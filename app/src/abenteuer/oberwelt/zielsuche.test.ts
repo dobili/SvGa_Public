@@ -86,10 +86,12 @@ describe("zielangabe", () => {
     const kampf = schritte.findIndex((s) => s.ereignis.art === "partie");
     const montag = schritte[kampf + 1];
     const wagen = schritte[kampf + 2];
-    expect(montag?.ereignis).toEqual({ art: "dialog", knoten: "riverton-pavillon.slick_alltag" });
+    // Befund des Autors (8.12.2026 abends): Der Montag kommt erst beim nächsten Betreten des
+    // Pavillons (Eingang `montag`); der Pfeil zeigt deshalb auf den Pavilloneingang in Riverton.
+    expect(montag?.ereignis).toEqual({ art: "dialog", knoten: "riverton-pavillon.montag" });
     expect(montag && zielangabe(montag, daten)).toEqual({
-      karte: "riverton.pavillon",
-      objekt: "slick",
+      karte: "riverton.aussen",
+      objekt: "pavillonEingang",
     });
     expect(wagen?.ereignis).toEqual({
       art: "dialog",

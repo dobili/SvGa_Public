@@ -1531,8 +1531,8 @@
           "innen": true,
           "musik": "musik/riverton.pavillon.m4a",
           "eingang": {
-            "dialog": "riverton-pavillon.montag",
-            "wenn": "rivertonMontagGesehen und nicht rivertonMontagErlebt"
+            "dialog": "riverton-pavillon.eingang_pavillon",
+            "wenn": "clubkampfRivertonBesprochen und nicht rivertonMontagErlebt"
           },
           "zustaende": {
             "rivertonMontagGesehen": "karten/riverton-pavillon-montag.json",

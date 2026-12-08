@@ -51,6 +51,9 @@ VAR schachbuchErkannt = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR ablauf = "szene"
+// Die Nacht im Lesesaal ist vorbei (lesesaal_morgen): Danach steht der Lesesaal im Tageslicht
+// (orte.json, licht_zustaende), und die Uhr steht am Morgen.
+VAR lesesaalMorgen = false
 
 // ---------------------------------------------------------------- Mrs. Okafor
 
@@ -64,6 +67,9 @@ VAR ablauf = "szene"
 - revancheCedarCreek: -> okafor_nach_revanche
 - nadelCedarCreek == 0 and ausgangCedarCreekClubkampf == "niederlage": -> okafor_nach_niederlage
 - nadelCedarCreek == 0 and not nachtImLesesaal: -> okafor_bis_morgen
+// Spieltest Akt 1 (7.12.2026, Bündel 4): Der Clubkampf lief um 22 Uhr ohne Coach, und das Team
+// kam danach „Stunden zu spät“. Gespielt wird erst, wenn das Team da ist (cedar-creek-aussen.team_kommt).
+- nadelCedarCreek == 0 and not teamAngekommen: -> okafor_wartet_team
 - nadelCedarCreek == 0: -> okafor_clubkampf
 // Quests verfehlen (20.11.2026): Wer vor der Nadel nie im Archiv war, bekam das Ordnen nie
 // angeboten (cedarCreek.archivOrdnen). Einmal nach der Nadel bittet Mrs. Okafor darum.
@@ -160,6 +166,24 @@ Die Aufgaben sind gelöst. Gespielt wird morgen. Dein Team kommt mit dem ersten 
     Die Matten laufen nicht weg. #sprecher:okafor #stimmung:laechelt
     -> END
 
+// Ohne Team kein Clubkampf; der Hauptpfeil zeigt in dieser Zeit auf den Coach an der Haltestelle
+// (quests.json, Umweg im Schritt der Partie).
+=== okafor_wartet_team ===
+Ohne dein Team fange ich nicht an. Der Bus aus Maple Falls hält draußen an der Haltestelle. #sprecher:okafor #stimmung:laechelt
+-> END
+
+// Die Nacht im Lesesaal (Eingang der Bibliothek in orte.json, sobald sterne_ende {held} hierher
+// bringt). Spieltest Akt 1 (7.12.2026, Bündel 3): Vorher stand die Uhr nach der Sternennacht die
+// ganze Zeit auf der Nacht; der Bus des Teams kam „um acht“, und der Clubkampf „am Vormittag“ lief
+// um 22 Uhr. Jetzt erzählt der Eingang den Schlaf und stellt die Uhr auf den Morgen.
+=== lesesaal_morgen ===
+~ lesesaalMorgen = true
+Zwischen den Regalen liegen die Matten. Juno schläft, bevor du die Schuhe aus hast. #sprecher:erzaehler #musik:aus
+Über euch tickt die Uhr im Türmchen. Dann hörst du nichts mehr. #sprecher:erzaehler #pause:2
+Am Morgen fällt Licht durch die hohen Fenster. Draußen hupt ein Bus. #sprecher:erzaehler #uhr:morgen #licht:tag #klang:bus_hupe #musik:karte
+Das Team! #sprecher:juno #stimmung:froh
+-> END
+
 === okafor_clubkampf ===
 // Runde 11 (VC86 bis VC88, Roman Kapitel 15): still gespannt, die Uhr zählt mit. Keine Ansage der
 // Falle vor der Partie. Mrs. Okafor nach der Sternennacht in der Fassung „müde“ (gibt es noch
@@ -187,7 +211,7 @@ Setz dich. #sprecher:okafor #stimmung:laechelt
 ~ revancheCedarCreek = false
 // Runde 11 (VC91, VC92, Roman Kapitel 15): Ambrose schweigt nach der Partie („Er sagt nichts.
 // Aber er ist da.“); die Karte Mentor-Zug vergibt die Quest ohne Kommentar; zum Steg schickt Juno.
-// Klang: Stille S24 (zwölf Uhrschläge), dann die Fanfare.
+// Klang: Stille S24 (Uhrschläge nach der Spieluhr, ton/glockenschlag.ts), dann die Fanfare.
 // Lektorat 19.11.2026: Eine Revanche, die eine bessere Nadel bringt, spielt nicht die ganze Szene
 // des ersten Siegs noch einmal (Glocken, Kantine, „Noch mal. Jetzt.“).
 {clubkampfCedarCreekBesprochen > 0:
@@ -210,7 +234,7 @@ Sie legt die Hände in den Schoß und sieht dich über die Brille an. #sprecher:
 -> okafor_nadel
 
 === okafor_nadel ===
-Über euch schlägt die Uhr. Zwölf Schläge, einer nach dem anderen. #sprecher:erzaehler #klang:turmuhr12 #musik:aus #pause:3
+Über euch schlägt die Uhr, Schlag um Schlag. #sprecher:erzaehler #klang:turmuhr #musik:aus #pause:3
 // Lektorat der Lesefassung, 17.11.2026: Der Erzählsatz stand in Mrs. Okafors Sprechzeile.
 Sie reicht dir die Nadel über das Brett. #sprecher:erzaehler #klang:fanfare
 {sternennachtGesehen:Revanche, wenn ich ausgeschlafen bin.|Noch einmal, wenn du magst.} #sprecher:okafor #stimmung:laechelt
@@ -483,5 +507,6 @@ Du hast jedes Bild erkannt! Auch das Erstickte! #sprecher:mae #stimmung:froh
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === okafor_unterwegs ===
 {ablauf == "nacht": Mrs. Okafor sitzt noch draußen auf der Stammbank, das Buch zugeklappt, und sieht zu den dunklen Fenstern der Bibliothek hinauf.|Mrs. Okafor sitzt draußen auf der Stammbank, ein Buch auf dem Schoß, und hebt nur kurz den Blick.} #sprecher:erzaehler
-Die Bibliothek ist zu. Ich bin es nie ganz. #sprecher:okafor #stimmung:laechelt
+// Spieltest Akt 1 (7.12.2026, Bündel 4): „Die Bibliothek ist zu“ stimmte nicht, die Tür ist immer offen.
+{ablauf == "nacht":Die Bücher schlafen schon. Ich nie ganz.|Drinnen findet mich jeder. Hier draußen nur, wer mich sucht.} #sprecher:okafor #stimmung:laechelt
 -> END

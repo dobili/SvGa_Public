@@ -35,6 +35,7 @@ VAR dinerAbendGesehen = false
 // Der Abend im Diner ist erlebt (Ende von diner_abend): Mama sitzt danach nicht mehr in der Nische,
 // und der Eingang des Diners spielt die Szene nicht noch einmal (orte.json, mapleFalls.diner).
 VAR dinerAbendErlebt = false
+VAR tageszeit = "tag"
 VAR hectorGetroffen = false
 // Eingang des Wohnzimmers (19.11.2026, Wunsch des Autors): Das Knarren der Treppe gehört zum
 // Herunterkommen, nicht ins Gespräch mit Mama. treppeAbendGesehen setzt treppe_abend.
@@ -241,7 +242,7 @@ Coach Delgado called. You're playing in Cedar Creek on Saturday? #sprecher:mutte
 // „in einem Atemzug“; der Bus fährt nur samstags, Zettel an der Haltestelle im Park).
 - You say it all in one breath: the bus doesn't leave until early Saturday, Juno knows the way, and the advance party always sleeps in the library. #sprecher:erzaehler
 She looks at you over the rim of her coffee cup. The table doesn't wobble anymore; the pizza box is still under the leg. #sprecher:erzaehler
-You've talked more in four weeks than in the whole of last year. #sprecher:mutter #stimmung:laechelt
+You've talked more in these few days here than in the whole of last year. #sprecher:mutter #stimmung:laechelt
 * [“Two hours. Along the river.”]
 * [“There are even mats.”]
 - She looks at the board. She wants to say something and doesn't. #sprecher:erzaehler #pause:2
@@ -327,15 +328,15 @@ And if I win, you empty the dishwasher. #sprecher:mutter #stimmung:laechelt
     {~I bought myself a pocket chess set. For the night shift.|The blue notebook is on the kitchen table. Write in it when you've played.|Twenty-five years. And the pieces feel like yesterday.} #sprecher:mutter #stimmung:laechelt
 - endeAkt1Gesehen:
     {verbotGesehen:
-        {~Not Ironwood. I know you want to ask. Please don't.|Riverton is fine. Call if the train's late.|I've got night shift soon. Lock up when you go.} #sprecher:mutter #stimmung:nachdenklich
+        {~Not Ironwood. I know you want to ask. Please don't.|Riverton is fine. Call if the train's late.|{tageszeit == "abend":I've got night shift soon.|I'm on night shift this week.} Lock up when you go.} #sprecher:mutter #stimmung:nachdenklich
     - else:
-        {~Riverton, right? Back on the train, before dark.|You're walking through forests all the way to Riverton now. I'm not saying anything about it, almost nothing.|I've got night shift soon. There's still pizza in the fridge.} #sprecher:mutter #stimmung:nachdenklich
+        {~Riverton, right? {tageszeit == "tag" or tageszeit == "morgen":Back on the train, before dark.|Next time back on the train, before dark.}|You're walking through forests all the way to Riverton now. I'm not saying anything about it, almost nothing.|{tageszeit == "abend":I've got night shift soon.|I'm on night shift this week.} There's still pizza in the fridge.} #sprecher:mutter #stimmung:nachdenklich
     }
 // Lektorat 20.11.2026: Am Einzugsabend fängt Mama noch nicht an, und Mrs. Calloway kennt man nicht.
 - not ersteNachtGesehen:
     Go to bed, sweetheart. Tomorrow everything will look less like boxes. #sprecher:mutter #stimmung:muede
 - else:
-    {~I've got night shift soon. There's still pizza in the fridge.|{aufbruchGesehen:Your room looks almost lived-in. Almost.|Have you unpacked the boxes in your room yet? At least one?}|If you go out: just be home before ten.|Mrs. Calloway from across the street brought cake. People here are nice.} #sprecher:mutter #stimmung:laechelt
+    {~{dinerAbendErlebt and not aufbruchGesehen:There are still fries from the diner in the fridge.|{tageszeit == "abend":I've got night shift soon.|I'm on night shift this week.} There's still pizza in the fridge.}|{aufbruchGesehen:Your room looks almost lived-in. Almost.|Have you unpacked the boxes in your room yet? At least one?}|If you go out: just be home before ten.|Mrs. Calloway from across the street brought cake. People here are nice.} #sprecher:mutter #stimmung:laechelt
 }
 -> END
 
@@ -391,7 +392,7 @@ Diner? My treat. #sprecher:mutter #stimmung:froh
 // dort, und Mama fragte „Gibt es hier Ketchup?“. Jetzt geht ihr ins Diner; dort sitzt Mama in der
 // Nische (mapleFalls.mutterDiner), Hector steht hinter der Theke, und der Eingang des Diners
 // spielt den Abend (diner_abend).
-- Mom takes her jacket off the hook. You walk down Main Street until the diner's neon sign is humming above you. #sprecher:erzaehler #szenenbild:dinerWeg
+- In the evening Mom takes her jacket off the hook. You walk down Main Street until the diner's neon sign is humming above you. #sprecher:erzaehler #szenenbild:dinerWeg #uhr:abend
 ~ reise("mapleFalls.diner", "dinerAusgang")
 -> END
 
@@ -432,9 +433,11 @@ Ordered coffee and just stared at numbers. Wanted to know who owns the school bu
 I said: the school. #sprecher:hector #stimmung:lacht
 Then he stops laughing. The jukebox skips a beat. #sprecher:erzaehler #pause #musik:aus
 He didn't think it was funny. #sprecher:hector #stimmung:laechelt #musik:diner
-* [“Who was that?”]
+* {not kenntHale} [“Who was that?”]
     No idea. Didn't even leave a tip. #sprecher:hector #stimmung:bitter
     Coffee black, nothing in it. #sprecher:hector #stimmung:bitter
+* {kenntHale} [“Graham Hale. He came to the school.”]
+    Hale. I'll remember that. Didn't even leave a tip. #sprecher:hector #stimmung:bitter
 * [Say nothing]
 - Is there ketchup here? #sprecher:mutter #stimmung:laechelt
 Outside it has gotten dark. Beyond the window, Main Street, the only traffic light, black trees behind it. #sprecher:erzaehler

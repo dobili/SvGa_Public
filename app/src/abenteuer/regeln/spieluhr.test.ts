@@ -55,6 +55,11 @@ describe("Spieluhr", () => {
     expect(uhrNachAngabe(um(22) + 10, "22")).toBe(um(22) + 10);
     expect(uhrNachAngabe(um(23), "morgen")).toBe(um(7, 2));
     expect(uhrNachAngabe(um(10), "unsinn")).toBeNull();
+    // Nachlauf (Spieltest Akt 1, 7.12.2026): kurz nach dem Ziel bleibt die Uhr, statt einen Tag zu springen.
+    expect(uhrNachAngabe(um(22), "abend")).toBe(um(22));
+    expect(uhrNachAngabe(um(1, 2), "nacht")).toBe(um(1, 2));
+    expect(uhrNachAngabe(um(23), "abend")).toBe(um(19, 2));
+    expect(uhrNachAngabe(um(16), "mittag")).toBe(um(16));
   });
 });
 

@@ -154,3 +154,15 @@ export function bodenbereiche(m: Moebel): Bildausschnitt[] {
     hoehe: y1 - y0,
   }));
 }
+
+/**
+ * Ein Ausschnitt in Spielpixeln als Rechteck in Bildpixeln eines Bildes in `fein`-facher Auflösung
+ * (Katalogfeld `quelle_fein`, moebel.ts feinheit): für Phasers Zuschnitt (setCrop).
+ * Beispiel: (2, 4, 8 × 6), fein 2 → (4, 8, 16 × 12).
+ */
+export const inBildpixeln = (a: Bildausschnitt, fein: number): Bildausschnitt => ({
+  x: a.x * fein,
+  y: a.y * fein,
+  breite: a.breite * fein,
+  hoehe: a.hoehe * fein,
+});

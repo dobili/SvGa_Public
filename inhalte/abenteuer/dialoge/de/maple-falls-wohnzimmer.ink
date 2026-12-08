@@ -35,6 +35,10 @@ VAR dinerAbendGesehen = false
 // Der Abend im Diner ist erlebt (Ende von diner_abend): Mama sitzt danach nicht mehr in der Nische,
 // und der Eingang des Diners spielt die Szene nicht noch einmal (orte.json, mapleFalls.diner).
 VAR dinerAbendErlebt = false
+// Ortstreue (28.11.2026): die Tageszeit beim Ansprechen (regeln/ortstreue.ts). Spieltest Akt 1
+// (7.12.2026, Bündel 3): Mamas Sätze mit Tageszeit („gleich Nachtschicht“, „vor dem Dunkelwerden“)
+// kamen auch morgens und am Abend, an dem sie frei hatte.
+VAR tageszeit = "tag"
 VAR hectorGetroffen = false
 // Eingang des Wohnzimmers (19.11.2026, Wunsch des Autors): Das Knarren der Treppe gehört zum
 // Herunterkommen, nicht ins Gespräch mit Mama. treppeAbendGesehen setzt treppe_abend.
@@ -241,7 +245,8 @@ Coach Delgado hat angerufen. Ihr spielt Samstag in Cedar Creek? #sprecher:mutter
 // „in einem Atemzug“; der Bus fährt nur samstags, Zettel an der Haltestelle im Park).
 - Du sagst alles in einem Atemzug: Der Bus fährt erst Samstag früh, Juno kennt den Weg, und die Vorhut schläft immer in der Bibliothek. #sprecher:erzaehler
 Sie sieht dich an, über den Rand ihrer Kaffeetasse. Der Tisch wackelt nicht mehr; der Pizzakarton liegt noch unter dem Bein. #sprecher:erzaehler
-Du hast in vier Wochen mehr geredet als im ganzen letzten Jahr. #sprecher:mutter #stimmung:laechelt
+// Spieltest Akt 1 (7.12.2026, Bündel 3): „in vier Wochen“ passte nicht zur Spieluhr (wenige Tage seit dem Einzug).
+Du hast in den paar Tagen hier mehr geredet als im ganzen letzten Jahr. #sprecher:mutter #stimmung:laechelt
 * [„Zwei Stunden. Am Fluss entlang.“]
 * [„Es gibt sogar Matten.“]
 - Sie sieht auf das Brett. Sie will etwas sagen und sagt es nicht. #sprecher:erzaehler #pause:2
@@ -327,15 +332,15 @@ Und wenn ich gewinne, räumst du die Spülmaschine aus. #sprecher:mutter #stimmu
     {~Ich hab mir ein Taschenschach gekauft. Für die Nachtschicht.|Das blaue Heft liegt auf dem Küchentisch. Schreib rein, wenn du gespielt hast.|Fünfundzwanzig Jahre. Und die Figuren fühlen sich an wie gestern.} #sprecher:mutter #stimmung:laechelt
 - endeAkt1Gesehen:
     {verbotGesehen:
-        {~Ironwood nicht. Ich weiß, dass du fragen willst, bitte nicht.|Riverton ist in Ordnung. Ruf an, wenn der Zug Verspätung hat.|Ich hab gleich Nachtschicht. Schließ ab, wenn du gehst.} #sprecher:mutter #stimmung:nachdenklich
+        {~Ironwood nicht. Ich weiß, dass du fragen willst, bitte nicht.|Riverton ist in Ordnung. Ruf an, wenn der Zug Verspätung hat.|{tageszeit == "abend":Ich hab gleich Nachtschicht.|Ich hab diese Woche Nachtschicht.} Schließ ab, wenn du gehst.} #sprecher:mutter #stimmung:nachdenklich
     - else:
-        {~Riverton, ja? Mit dem Zug zurück, vor dem Dunkelwerden.|Du läufst jetzt durch Wälder bis nach Riverton. Ich sag dazu nichts, fast nichts.|Ich hab gleich Nachtschicht. Im Kühlschrank ist noch Pizza.} #sprecher:mutter #stimmung:nachdenklich
+        {~Riverton, ja? {tageszeit == "tag" or tageszeit == "morgen":Mit dem Zug zurück, vor dem Dunkelwerden.|Nächstes Mal mit dem Zug zurück, vor dem Dunkelwerden.}|Du läufst jetzt durch Wälder bis nach Riverton. Ich sag dazu nichts, fast nichts.|{tageszeit == "abend":Ich hab gleich Nachtschicht.|Ich hab diese Woche Nachtschicht.} Im Kühlschrank ist noch Pizza.} #sprecher:mutter #stimmung:nachdenklich
     }
 // Lektorat 20.11.2026: Am Einzugsabend fängt Mama noch nicht an, und Mrs. Calloway kennt man nicht.
 - not ersteNachtGesehen:
     Geh schlafen, Spatz. Morgen sieht alles weniger nach Kartons aus. #sprecher:mutter #stimmung:muede
 - else:
-    {~Ich hab gleich Nachtschicht. Im Kühlschrank ist noch Pizza.|{aufbruchGesehen:Dein Zimmer sieht fast bewohnt aus. Fast.|Hast du die Kartons in deinem Zimmer schon ausgepackt? Einen wenigstens?}|Wenn du rausgehst: Hauptsache, du bist vor zehn zu Hause.|Mrs. Calloway von gegenüber hat Kuchen gebracht. Die Leute hier sind nett.} #sprecher:mutter #stimmung:laechelt
+    {~{dinerAbendErlebt and not aufbruchGesehen:Im Kühlschrank sind noch Pommes vom Diner.|{tageszeit == "abend":Ich hab gleich Nachtschicht.|Ich hab diese Woche Nachtschicht.} Im Kühlschrank ist noch Pizza.}|{aufbruchGesehen:Dein Zimmer sieht fast bewohnt aus. Fast.|Hast du die Kartons in deinem Zimmer schon ausgepackt? Einen wenigstens?}|Wenn du rausgehst: Hauptsache, du bist vor zehn zu Hause.|Mrs. Calloway von gegenüber hat Kuchen gebracht. Die Leute hier sind nett.} #sprecher:mutter #stimmung:laechelt
 }
 -> END
 
@@ -391,7 +396,9 @@ Diner? Ich lade dich ein. #sprecher:mutter #stimmung:froh
 // dort, und Mama fragte „Gibt es hier Ketchup?“. Jetzt geht ihr ins Diner; dort sitzt Mama in der
 // Nische (mapleFalls.mutterDiner), Hector steht hinter der Theke, und der Eingang des Diners
 // spielt den Abend (diner_abend).
-- Mama nimmt die Jacke vom Haken. Ihr geht die Hauptstraße hinunter, bis die Leuchtschrift vom Diner über euch summt. #sprecher:erzaehler #szenenbild:dinerWeg
+// Spieltest Akt 1 (7.12.2026, Bündel 3): Der Abend im Diner lief um 8 Uhr morgens („Draußen ist es dunkel
+// geworden“); jetzt stellt der Weg dorthin die Uhr auf den Abend.
+- Am Abend nimmt Mama die Jacke vom Haken. Ihr geht die Hauptstraße hinunter, bis die Leuchtschrift vom Diner über euch summt. #sprecher:erzaehler #szenenbild:dinerWeg #uhr:abend
 ~ reise("mapleFalls.diner", "dinerAusgang")
 -> END
 
@@ -432,9 +439,12 @@ Hat Kaffee bestellt und nur auf Zahlen geguckt. Wollte wissen, wem das Schulgeb�
 Hab gesagt: der Schule. #sprecher:hector #stimmung:lacht
 Dann lacht er nicht mehr. Die Musikbox setzt für einen Takt aus. #sprecher:erzaehler #pause #musik:aus
 Hat er nicht komisch gefunden. #sprecher:hector #stimmung:laechelt #musik:diner
-* [„Wer war das?“]
+// Spieltest Akt 1 (7.12.2026, Bündel 4): Wer Hale schon kennt (kenntHale), fragt nicht „Wer war das?“.
+* {not kenntHale} [„Wer war das?“]
     Keine Ahnung. Hat nicht mal Trinkgeld gegeben. #sprecher:hector #stimmung:bitter
     Kaffee schwarz, ohne alles. #sprecher:hector #stimmung:bitter
+* {kenntHale} [„Graham Hale. Der war schon in der Schule.“]
+    Hale. Merk ich mir. Hat nicht mal Trinkgeld gegeben. #sprecher:hector #stimmung:bitter
 * [Nichts sagen]
 - Gibt es hier Ketchup? #sprecher:mutter #stimmung:laechelt
 Draußen ist es dunkel geworden. Hinter dem Fenster die Hauptstraße, die einzige Ampel, dahinter schwarze Bäume. #sprecher:erzaehler

@@ -129,10 +129,20 @@ export function naechsteStunde(spielminute: number, stunde: number): number {
 }
 
 /**
+ * Stunden nach dem Ziel einer Phase, in denen `#uhr:<phase>` die Uhr stehen lässt (Nachlauf).
+ * Warum: Spieltest Akt 1 (7.12.2026, Bündel 3). Die Uhr geht nur vorwärts; `#uhr:abend` um 22 Uhr
+ * sprang deshalb auf 19 Uhr am nächsten Tag (21 Stunden). Steht die Uhr kurz nach dem Ziel, ist es
+ * noch derselbe Abend: Die Geschichte ist der Uhr nur ein wenig hinterher.
+ */
+export const NACHLAUF_STUNDEN = 3;
+
+/**
  * Die Uhr nach einer Angabe aus Ink (`#uhr:abend`, `#uhr:22`): die nächste solche Zeit, oder die
- * Uhr unverändert, wenn sie schon in derselben Stunde (Zahl) oder Phase (Name) steht.
+ * Uhr unverändert, wenn sie schon in derselben Stunde (Zahl) oder Phase (Name) steht oder bei einem
+ * Namen höchstens NACHLAUF_STUNDEN nach dessen Ziel (auch über Mitternacht).
  * Ausgabe: null bei unbekannter Angabe.
- * Beispiel: 14 Uhr, „abend“ → 19 Uhr desselben Tages; 19:30, „abend“ → bleibt; „22“ um 22:10 → bleibt.
+ * Beispiel: 14 Uhr, „abend“ → 19 Uhr desselben Tages; 19:30, „abend“ → bleibt; „22“ um 22:10 → bleibt;
+ * 22 Uhr, „abend“ → bleibt (Nachlauf); 1 Uhr, „nacht“ → bleibt; 23 Uhr, „morgen“ → 7 Uhr am nächsten Tag.
  */
 export function uhrNachAngabe(spielminute: number, angabe: string): number | null {
   const text = angabe.trim().toLowerCase();
@@ -142,6 +152,8 @@ export function uhrNachAngabe(spielminute: number, angabe: string): number | nul
   }
   const ziel = ZIELE[text];
   if (ziel === undefined) return null;
-  const gleichePhase = phase(stundeAus(spielminute)) === phase(ziel);
-  return gleichePhase ? spielminute : naechsteStunde(spielminute, ziel);
+  const stunde = stundeAus(spielminute);
+  const danach = (stunde - ziel + STUNDEN_JE_TAG) % STUNDEN_JE_TAG;
+  const bleibt = phase(stunde) === phase(ziel) || danach <= NACHLAUF_STUNDEN;
+  return bleibt ? spielminute : naechsteStunde(spielminute, ziel);
 }

@@ -3492,11 +3492,11 @@
         "............",
         "............",
         "............",
-        "........###.",
-        "........###.",
-        "........###."
+        ".......###..",
+        ".......###..",
+        ".......###.."
       ],
-      "maske_fein_von_hand": "Kontur wie Laterne und mf4Basketballkorb: nur der Fuß des Masts sperrt; Mast, Brett und Ring verdecken den Helden dahinter (2.12.2026)"
+      "maske_fein_von_hand": "Kontur wie Laterne und mf4Basketballkorb: nur der Fuß des Masts sperrt; Mast, Brett und Ring verdecken den Helden dahinter (2.12.2026); Sperre auf den Fuß des Masts gerückt (Bildspalten 30 bis 40, vorher 32 bis 44: eine Zelle zu weit rechts, Spieltest P6, 7.12.2026)"
     },
     "mf6BankSeiteLinks": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_5.png",

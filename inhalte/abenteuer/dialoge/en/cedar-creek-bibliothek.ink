@@ -51,6 +51,7 @@ VAR schachbuchErkannt = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR ablauf = "szene"
+VAR lesesaalMorgen = false
 
 // ---------------------------------------------------------------- Mrs. Okafor
 
@@ -64,6 +65,7 @@ VAR ablauf = "szene"
 - revancheCedarCreek: -> okafor_nach_revanche
 - nadelCedarCreek == 0 and ausgangCedarCreekClubkampf == "niederlage": -> okafor_nach_niederlage
 - nadelCedarCreek == 0 and not nachtImLesesaal: -> okafor_bis_morgen
+- nadelCedarCreek == 0 and not teamAngekommen: -> okafor_wartet_team
 - nadelCedarCreek == 0: -> okafor_clubkampf
 // Quests verfehlen (20.11.2026): Wer vor der Nadel nie im Archiv war, bekam das Ordnen nie
 // angeboten (cedarCreek.archivOrdnen). Einmal nach der Nadel bittet Mrs. Okafor darum.
@@ -160,6 +162,18 @@ The puzzles are solved. The match is tomorrow. Your team is coming on the first 
     The mats aren't going anywhere. #sprecher:okafor #stimmung:laechelt
     -> END
 
+=== okafor_wartet_team ===
+I won't start without your team. The bus from Maple Falls stops outside at the bus stop. #sprecher:okafor #stimmung:laechelt
+-> END
+
+=== lesesaal_morgen ===
+~ lesesaalMorgen = true
+The mats lie between the shelves. Juno is asleep before you've got your shoes off. #sprecher:erzaehler #musik:aus
+Above you the clock in the little tower ticks. Then you hear nothing more. #sprecher:erzaehler #pause:2
+In the morning, light falls through the tall windows. Outside, a bus honks. #sprecher:erzaehler #uhr:morgen #licht:tag #klang:bus_hupe #musik:karte
+The team! #sprecher:juno #stimmung:froh
+-> END
+
 === okafor_clubkampf ===
 // Runde 11 (VC86 bis VC88, Roman Kapitel 15): still gespannt, die Uhr zählt mit. Keine Ansage der
 // Falle vor der Partie. Mrs. Okafor nach der Sternennacht in der Fassung „müde“ (gibt es noch
@@ -210,7 +224,7 @@ She folds her hands in her lap and looks at you over her glasses. #sprecher:erza
 -> okafor_nadel
 
 === okafor_nadel ===
-Above you the clock strikes. Twelve strokes, one after another. #sprecher:erzaehler #klang:turmuhr12 #musik:aus #pause:3
+Above you the clock strikes, stroke after stroke. #sprecher:erzaehler #klang:turmuhr #musik:aus #pause:3
 // Lektorat der Lesefassung, 17.11.2026: Der Erzählsatz stand in Mrs. Okafors Sprechzeile.
 She hands you the pin across the board. #sprecher:erzaehler #klang:fanfare
 {sternennachtGesehen:Rematch, once I've had some sleep.|Again, if you like.} #sprecher:okafor #stimmung:laechelt
@@ -483,5 +497,5 @@ You recognized every pattern! Even the smothered one! #sprecher:mae #stimmung:fr
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === okafor_unterwegs ===
 {ablauf == "nacht": Mrs. Okafor is still sitting outside on her usual bench, her book closed, looking up at the dark windows of the library.|Mrs. Okafor sits outside on her usual bench, a book in her lap, and only briefly looks up.} #sprecher:erzaehler
-The library is closed. I never quite am. #sprecher:okafor #stimmung:laechelt
+{ablauf == "nacht":The books are already asleep. I never quite am.|Inside, anyone can find me. Out here, only those who are looking.} #sprecher:okafor #stimmung:laechelt
 -> END

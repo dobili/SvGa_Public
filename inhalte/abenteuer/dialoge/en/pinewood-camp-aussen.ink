@@ -21,6 +21,7 @@ EXTERNAL gibKarte(kennung)
 EXTERNAL gibFund(kennung)
 EXTERNAL oeffneLaden(kennung)
 
+VAR tageszeit = "tag"
 VAR held = "Du"
 VAR ankunftCampGesehen = false
 VAR ezraGetroffen = false
@@ -138,7 +139,7 @@ I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmu
 -> END
 
 === ezra_alltag ===
-{~Canoes only with a life vest! You too, {held}!|The kiosk has lemonade and marshmallows. The marshmallows are for tonight.|Yesterday in Losing Chess, Lou gave away her queen on the very first move, on purpose. Genius.} #sprecher:ezra #stimmung:laechelt
+{~Canoes only with a life vest! You too, {held}!|The kiosk has lemonade and marshmallows. {tageszeit == "nacht":The marshmallows are all gone.|The marshmallows are for tonight.}|Yesterday in Losing Chess, Lou gave away her queen on the very first move, on purpose. Genius.} #sprecher:ezra #stimmung:laechelt
 + {lagerfeuerGesehen} [“Shall we play Bughouse?”]
     -> tandem_angebot
 + [“A round of Losing Chess?”]

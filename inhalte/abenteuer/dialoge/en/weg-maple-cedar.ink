@@ -264,7 +264,7 @@ A small wooden box is wedged between two stones on the bank. Coins jingle inside
 ~ schildCedarGesehen = true
 The cedars stand so close that footsteps on the needles no longer make a sound. Even Juno talks more quietly. #sprecher:erzaehler
 A wooden sign: “Cedar Creek. Founded 1851.” #sprecher:erzaehler
-Beyond it, among the trees, a clock strikes. Four times, slowly. #sprecher:erzaehler #klang:turmuhr4
+Beyond it, among the trees, a clock strikes, slowly, stroke after stroke. #sprecher:erzaehler #klang:turmuhr
 -> END
 
 // ---------------------------------------------------------------- Runde 6: Gatter S1 (Kürbishof)

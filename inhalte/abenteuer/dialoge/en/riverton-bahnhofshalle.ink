@@ -269,7 +269,7 @@ I heard nothing. I was thinking of something else. #sprecher:ambrose #stimmung:l
 
 = schlag
 ~ uhrAngebotGesehen = true
-The clock strikes. Nine times. #sprecher:erzaehler #klang:uhr_hufschlag #musik:aus
+The clock strikes, heavy and slow. #sprecher:erzaehler #klang:uhr_hufschlag #musik:aus
 With every stroke the hall grows brighter, and the echo turns into hooves on cobblestones. #sprecher:erzaehler
 {not abschiedGesehen:
     Come. I'll show you. #sprecher:ambrose #stimmung:laechelt

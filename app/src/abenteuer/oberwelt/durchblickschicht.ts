@@ -1,0 +1,226 @@
+/**
+ * Durchblick in der Szene (durchblick.ts): Möbelbilder, die über dem Helden oder einer Figur des
+ * laufenden Gesprächs liegen und sie verdecken (Baumkrone, Mast und Brett des Basketballkorbs,
+ * Teleskop), blenden weich auf DURCHSICHT ihrer Deckkraft und danach zurück. Die Zeichentiefe
+ * bleibt, wie sie ist; Kollision und Sperren ändern sich nicht.
+ *
+ * Warum: Spieltest P6 (Akt 1 aus Kindersicht, Bündel 2): Im Gespräch war der Held oft nicht zu
+ * sehen (unter der Krone neben Ronja und Luis, in der Tanne bei Lotte, im Ständer des Korbs).
+ * Sitz- und Liegemöbel blenden nicht: Ihr Vordergrund deckt Sitzende mit Absicht (vordergrund.ts),
+ * und eine Bank, in der eine Figur verschwände, meiden die Zielfelder (fuehrungsschicht.ts).
+ * Gemessen wird je Rahmen einmal (deckende Pixel, sitzumriss.ts); je Bild prüft die Schicht nur
+ * Bilder über der Figur, deren Rahmen sie schneidet: wenige Dutzend Punkte je Bild.
+ * Rolle im Gesamtbild: szene.ts legt die Schicht an (richteDurchblickEin, Bilder aus
+ * stelleMoebelAuf), sie prüft nach jedem update; useBuehne.ts nennt die Sprecher des Gesprächs (`beteilige`, `entlasse`).
+ * Abhängigkeiten: Phaser, durchblick.ts, heldtiefe.ts, sitzumriss.ts, vordergrund.ts.
+ */
+import Phaser from "phaser";
+import {
+  deckanteile,
+  deckkraftSchritt,
+  deckmaskeAus,
+  DURCHSICHT,
+  istVerdeckt,
+  ueberlappen,
+  ZIEL_ANTEIL,
+  type Bildlage,
+  type Deckmaske,
+  type Rechteck,
+} from "./durchblick";
+import { heldtiefe, sichtbaresHeldbild, type Tiefenmoebel } from "./heldtiefe";
+import type { Moebel } from "./moebel";
+import type { Fuehrungszugang } from "./fuehrungsschicht";
+import type { Feld } from "./gefuehrterweg";
+import { punktAuf } from "./standlage";
+import { pixelDesRahmens, sichtbarImSprite } from "./sitzumriss";
+import { VORGABE_AB } from "./vordergrund";
+
+/** Betten erkennt man am Namen (wie vordergrund.ts); ihre Decke deckt die Liegende mit Absicht. */
+const BETT = /Bett/;
+
+/** Ein Möbelbild, das blenden darf. */
+interface Blendbild {
+  readonly bild: Phaser.GameObjects.Image;
+  readonly zuschnitt: Rechteck | undefined;
+  /** Eigene Deckkraft des Bildes (Katalog `deckkraft`), Ziel ohne Verdeckung. */
+  readonly grund: number;
+  /** Figuren (Name, „held“), die es im letzten Bild verdeckte. */
+  readonly verdeckt: Set<string>;
+}
+
+/** Gemessene Deckmasken je „Textur|Rahmen“, jede einmal. */
+const masken = new Map<string, Deckmaske | null>();
+
+/** Die Deckmaske des aktuellen Rahmens eines Bildes, oder null ohne Pixel. */
+function maskeVon(bild: Phaser.GameObjects.Image): Deckmaske | null {
+  const schluessel = `${bild.texture.key}|${String(bild.frame.name)}`;
+  if (!masken.has(schluessel)) {
+    const daten = pixelDesRahmens(bild.frame);
+    const [b, h] = [bild.frame.cutWidth, bild.frame.cutHeight];
+    masken.set(schluessel, daten ? deckmaskeAus(daten, b, h) : null);
+  }
+  return masken.get(schluessel) ?? null;
+}
+
+/** Lage eines Phaser-Bildes für durchblick.ts (bildpixel). */
+function lageVon(bild: Phaser.GameObjects.Image, zuschnitt: Rechteck | undefined): Bildlage {
+  return {
+    x: bild.x,
+    y: bild.y,
+    ursprungX: bild.originX,
+    ursprungY: bild.originY,
+    massstabX: bild.scaleX,
+    massstabY: bild.scaleY,
+    drehung: bild.rotation,
+    spiegeln: bild.flipX,
+    breite: bild.frame.cutWidth,
+    hoehe: bild.frame.cutHeight,
+    zuschnitt,
+  };
+}
+
+/** Rahmen eines Bildes in Weltpixeln (für den schnellen Ausschluss). */
+function grenzenVon(bild: Phaser.GameObjects.Image): Rechteck {
+  const r = bild.getBounds();
+  return { x: r.x, y: r.y, breite: r.width, hoehe: r.height };
+}
+
+/** Darf das Möbel blenden? Nicht Sitz- und Liegemöbel (ihr Vordergrund deckt mit Absicht). */
+export function darfBlenden(m: Pick<Moebel, "name" | "angabe">): boolean {
+  const art = m.angabe.art ?? "";
+  return !(art in VORGABE_AB) && art !== "bett" && !BETT.test(m.name);
+}
+
+/** Durchblick einer Szene: Bilder merken, je Bild prüfen und blenden. */
+export class Durchblick {
+  private readonly bilder: Blendbild[] = [];
+  /** Sitz- und Liegemöbel: blenden nicht, zählen aber für Zielfelder (`verdecktAuf`). */
+  private readonly sitzbilder: { bild: Phaser.GameObjects.Image; zuschnitt?: Rechteck }[] = [];
+  private readonly beteiligte = new Set<string>();
+
+  constructor(private readonly szene: Phaser.Scene) {}
+
+  /** Rückruf für stelleMoebelAuf (moebel.ts): jedes Bild und Bildteil mit seinem Zuschnitt. */
+  merke(m: Moebel, bild: Phaser.GameObjects.Image, zuschnitt?: Rechteck): void {
+    if (!darfBlenden(m)) {
+      this.sitzbilder.push({ bild, ...(zuschnitt ? { zuschnitt } : {}) });
+      return;
+    }
+    this.bilder.push({ bild, zuschnitt, grund: m.deckkraft ?? 1, verdeckt: new Set() });
+  }
+
+  /** Eine Figur spricht im Gespräch (`#sprecher`, Name des Sprites): Sie darf nicht verdeckt sein. */
+  beteilige(name: string): void {
+    this.beteiligte.add(name);
+  }
+
+  /** Das Gespräch ist zu Ende: nur noch der Held zählt. */
+  entlasse(): void {
+    this.beteiligte.clear();
+  }
+
+  /** Jedes Bild (nach update der Szene, richteDurchblickEin): Verdeckung prüfen, Deckkraft einen Schritt zum Ziel. */
+  schritt(deltaMs: number, held: Phaser.GameObjects.Sprite): void {
+    const figuren = [{ name: "held", sprite: held }, ...this.figurenImGespraech()];
+    for (const eintrag of this.bilder) {
+      if (!eintrag.bild.active) continue;
+      for (const { name, sprite } of figuren) {
+        const vorher = eintrag.verdeckt.has(name);
+        if (this.verdeckt(eintrag, sprite, vorher)) eintrag.verdeckt.add(name);
+        else eintrag.verdeckt.delete(name);
+      }
+      const ziel = eintrag.verdeckt.size > 0 ? eintrag.grund * DURCHSICHT : eintrag.grund;
+      if (eintrag.bild.alpha !== ziel) {
+        eintrag.bild.setAlpha(deckkraftSchritt(eintrag.bild.alpha, ziel, deltaMs));
+      }
+    }
+  }
+
+  /**
+   * Stünde eine Figur auf dem Punkt (Fußpunkt in Weltpixeln) in einem Möbel oder unter einer Krone?
+   * Die Figur hat die Maße des Helden (sein sichtbarer Umriss, an den Punkt verschoben), ihre Tiefe
+   * die Regel des Helden (heldtiefe.ts). Verdeckt ab ZIEL_ANTEIL der ganzen Figur (auch Sitzmöbel
+   * zählen hier: Juno in der Parkbank). Für die Wahl der Zielfelder (fuehrungsschicht.ts).
+   */
+  verdecktAuf(
+    punkt: { x: number; y: number },
+    held: Phaser.GameObjects.Sprite,
+    tiefen: readonly Tiefenmoebel[],
+    kachel: number,
+  ): boolean {
+    const vorlage = sichtbaresHeldbild(held, sichtbarImSprite(held));
+    const figur = { ...vorlage, x: vorlage.x + punkt.x - held.x, y: vorlage.y + punkt.y - held.y };
+    const tiefe = heldtiefe(punkt.x, punkt.y, figur, tiefen, kachel).tiefe;
+    return [...this.bilder, ...this.sitzbilder].some(({ bild, zuschnitt }) => {
+      if (bild.depth <= tiefe || !ueberlappen(grenzenVon(bild), figur)) return false;
+      const maske = maskeVon(bild);
+      return (
+        maske !== null && deckanteile(lageVon(bild, zuschnitt), maske, figur).ganz >= ZIEL_ANTEIL
+      );
+    });
+  }
+
+  /** Die sichtbaren Figuren des Gesprächs, die auf der Karte stehen. */
+  private figurenImGespraech(): { name: string; sprite: Phaser.GameObjects.Sprite }[] {
+    const liste: { name: string; sprite: Phaser.GameObjects.Sprite }[] = [];
+    for (const name of this.beteiligte) {
+      const sprite = this.szene.children.getByName(name);
+      if (sprite instanceof Phaser.GameObjects.Sprite) liste.push({ name, sprite });
+    }
+    return liste;
+  }
+
+  /** Verdeckt das Bild die Figur? Nur über ihr, nur sichtbare Figuren, nur deckende Pixel. */
+  private verdeckt(eintrag: Blendbild, figur: Phaser.GameObjects.Sprite, vorher: boolean): boolean {
+    const { bild, zuschnitt } = eintrag;
+    if (!figur.visible || figur.alpha === 0 || bild.depth <= figur.depth) return false;
+    const rechteck = sichtbaresHeldbild(figur, sichtbarImSprite(figur));
+    if (!ueberlappen(grenzenVon(bild), rechteck)) return false;
+    const maske = maskeVon(bild);
+    if (!maske) return false;
+    return istVerdeckt(deckanteile(lageVon(bild, zuschnitt), maske, rechteck), vorher);
+  }
+}
+
+/** Der Durchblick je Szene (für useBuehne.ts und fuehrungsschicht.ts). */
+const jeSzene = new WeakMap<Phaser.Scene, Durchblick>();
+
+/** Der Durchblick der Szene, oder null vor create() und ohne Möbel. */
+export function durchblickDer(szene: Phaser.Scene): Durchblick | null {
+  return jeSzene.get(szene) ?? null;
+}
+
+/**
+ * Legt den Durchblick einer Szene an (szene.ts, create, vor stelleMoebelAuf) und prüft nach jedem
+ * update der Szene, wenn die Tiefen von Held und Figuren schon stehen (Phaser POST_UPDATE).
+ * Ausgabe: der Rückruf `jedes` für stelleMoebelAuf.
+ */
+export function richteDurchblickEin(
+  szene: Phaser.Scene,
+  held: Phaser.GameObjects.Sprite,
+): (m: Moebel, bild: Phaser.GameObjects.Image, zuschnitt?: Rechteck) => void {
+  const durchblick = new Durchblick(szene);
+  jeSzene.set(szene, durchblick);
+  const schritt = (_s: unknown, _zeit: number, delta: number) => {
+    if (held.active) durchblick.schritt(delta, held);
+  };
+  szene.events.on(Phaser.Scenes.Events.POST_UPDATE, schritt);
+  szene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+    szene.events.off(Phaser.Scenes.Events.POST_UPDATE, schritt);
+    jeSzene.delete(szene);
+  });
+  return (m, bild, zuschnitt) => durchblick.merke(m, bild, zuschnitt);
+}
+
+/**
+ * Prüfung „stünde eine Figur auf diesem Feld in einem Möbel?“ für die Wege im Gespräch
+ * (fuehrungsschicht.ts, fuehre; Spieltest P6: Juno in der Parkbank, im Teleskop). Punkt der Figur
+ * wie ihr Weg (standlage.ts, punktAuf). Ohne Durchblick (Szene ohne Möbel): undefined.
+ */
+export function feldVerdeckt(z: Fuehrungszugang): ((f: Feld) => boolean) | undefined {
+  const durchblick = durchblickDer(z.szene);
+  if (!durchblick) return undefined;
+  const tiefen = z.tiefen ?? [];
+  return (f) =>
+    durchblick.verdecktAuf(punktAuf(z.weg ?? z.frei, f, z.kachel), z.held, tiefen, z.kachel);
+}

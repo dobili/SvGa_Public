@@ -21,7 +21,15 @@ Hier stehen:
   (die Figur geht sichtbar), Vorbeilauf oder ``auftritt.wartet``; ein Schnitt in der Erzählung
   (Zeitsprung) steht mit Grund in auftritt_geprueft.GEPRUEFT.
 
-Abhängigkeiten: keine außer der Standardbibliothek; auftritt.py ruft ``beamen`` mit seinem Einstieg.
+- ``abgaenge`` (Prüfung 8, **abgang**, Spieltest Akt 1, 7.12.2026, Bündel 4): Eine Erzählzeile erzählt,
+  dass eine Figur dieser Karte geht („geht nach oben“, „Ihre Schritte auf der Wendeltreppe“,
+  „verlässt“), aber weder ein ``#gehe`` dieser oder der nächsten Zeile führt sie fort, noch schlägt
+  ihre Bedingung im Gespräch um, noch führt das Gespräch fort (``reise``): Sie bliebe stehen
+  (Mrs. Okafor im Archiv blieb nach „Dann nichts mehr“ neben dem Karton). Wer geht, ist die Figur,
+  die im Satz genannt ist, sonst bei „Er“, „Sie“, „Ihre“, „Seine“ die zuletzt Sprechende.
+
+Abhängigkeiten: keine außer der Standardbibliothek; auftritt.py ruft ``beamen`` und ``abgaenge``
+mit seinem Einstieg.
 """
 
 import re
@@ -36,6 +44,15 @@ AUFTRITT = re.compile(
     r"kommt .{0,30}entlanggelaufen|kommt gelaufen|kommt angerannt"
 )
 STELLE = re.compile(r"#stelle:([^>\s]+)>")
+# Wendungen, die einen Abgang erzählen (Erzählzeilen, Prüfung 8).
+ABGANG = re.compile(
+    r"geht nach (?:oben|unten|draußen|hinten|Hause)|gehen nach Hause|geht hinaus|gehen hinaus|"
+    r"geht davon|gehen davon|verlässt|verlassen den|verschwindet|verschwinden|"
+    r"Schritte auf der (?:Wendel)?[Tt]reppe|ist fort\b|sind fort\b|geht zurück (?:in|an|zu|nach)"
+)
+PRONOMEN = re.compile(r"^(?:Er|Sie|Ihre|Seine|Ihr|Sein)\b")
+SPRECHER = re.compile(r"#sprecher:(\w+)")
+REISE = re.compile(r"\breise\(")
 GEHE_WER = re.compile(r"#gehe:(\S+)")
 
 
@@ -70,4 +87,63 @@ def beamen(e, lage, angaben: dict, fund) -> list:
                 text = zeile.text.split(" #")[0].strip()
                 funde.append(fund("beamt", wer, stelle, e.karte, text))
         sichtbar |= _geholte(zeile.text) & lage.figuren
+    return funde
+
+
+def _gehende(satz: str, text: str, namen: dict[str, set[str]], zuletzt: str | None) -> set[str]:
+    """Sprecherkennungen der Figuren, die der Satz gehen lässt (genannt, sonst Pronomen).
+
+    Das Pronomen meint die zuletzt Sprechende nur, wenn die ganze Zeile niemanden nennt (auch nicht
+    Ambrose): „Ambrose ist still geworden. Er sieht nach Osten, wo die Straße verschwindet.“
+    """
+    genannt = {f for n, figuren in namen.items() if n in satz for f in figuren}
+    niemand = "Ambrose" not in text and not any(n in text for n in namen)
+    if not genannt and niemand and zuletzt and PRONOMEN.match(satz):
+        genannt = {zuletzt}
+    return genannt
+
+
+def _endet(zeilen: list, i: int) -> bool:
+    """Endet das Gespräch nach Zeile i (keine weitere Zeile oder ``-> END``)?"""
+    naechste = zeilen[i + 1].text.strip() if i + 1 < len(zeilen) else ""
+    return not naechste or naechste.startswith("-> END")
+
+
+def abgaenge(e, lage, angaben: dict, namen: dict[str, set[str]], fund, setzt, wennvars) -> list:
+    """Prüfung 8: erzählter Abgang einer Figur dieser Karte ohne ``#gehe``, Umschlag oder Reise.
+
+    Eingaben: Einstieg, Kartenlage, Figurenangaben je (Ort, Objekt), sichtbare Namen → Sprecher,
+    die Klasse ``Fund``, ``setzt`` (Zeile → gesetzte Variablen), ``wennvars`` (Bedingung → Variablen).
+    Beispiel: „Ihre Schritte auf der Wendeltreppe. Dann nichts mehr.“ nach Mrs. Okafor im Archiv
+    ohne ``#gehe:okaforArchiv>kellerAusgang`` → Befund ``abgang:okaforArchiv``.
+    """
+    if any(REISE.search(z.text) for z in e.zeilen):
+        return []
+    gesetzt = set().union(*(setzt(z.text) for z in e.zeilen))
+    objekte: dict[str, list[str]] = {}
+    for name in lage.figuren:
+        sprecher = angaben.get((e.ort, name), {}).get("name", "..").split(".")[1]
+        objekte.setdefault(sprecher, []).append(name)
+    funde, zuletzt = [], None
+    for i, zeile in enumerate(e.zeilen):
+        wer = SPRECHER.search(zeile.text)
+        if wer and wer.group(1) not in ("erzaehler", "held", "ambrose"):
+            zuletzt = wer.group(1)
+        if wer and wer.group(1) != "erzaehler":
+            continue
+        text = zeile.text.split(" #")[0].strip()
+        satz = next((t for t in re.split(r"(?<=[.!?])\s+", text) if ABGANG.search(t)), None)
+        if not satz:
+            continue
+        folgende = " ".join(z.text for z in e.zeilen[i : i + 2])
+        gehen = _geholte(folgende)
+        for sprecher in sorted(_gehende(satz, text, namen, zuletzt)):
+            for name in objekte.get(sprecher, []):
+                wenn = angaben.get((e.ort, name), {}).get("wenn")
+                # Ein Umschlag genügt nur, wenn das Gespräch hier endet (danach geht sie über den
+                # allgemeinen Auftritt hinaus); geht es weiter, stünde sie bis dahin da.
+                if name in gehen or (wenn and gesetzt & wennvars(wenn) and _endet(e.zeilen, i)):
+                    continue
+                stelle = f"{e.dialog.partition('.')[0]}.{zeile.knoten}"
+                funde.append(fund("abgang", name, stelle, e.karte, text))
     return funde

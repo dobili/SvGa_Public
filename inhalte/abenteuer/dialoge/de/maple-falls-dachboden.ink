@@ -49,6 +49,8 @@ VAR reiheSamBestanden = false
 VAR reiheJunoBestanden = false
 VAR nadelMapleFalls = 0
 VAR endeAkt1Gesehen = false
+// Aus cedar-creek-aussen.ink (Ankunft in Cedar Creek); hier nur gelesen (ambrose_rat).
+VAR ankunftCedarCreekGesehen = false
 // Ergänzt nach dem Roman zu Akt 1 (13.11.2026): ersterAbendGesehen setzt maple-falls-wohnzimmer.ink,
 // ersteNachtGesehen diese Datei (Szene akt1.ersteNacht).
 VAR ersterAbendGesehen = false
@@ -301,6 +303,9 @@ Ich habe es versucht. #sprecher:ambrose #stimmung:still
 - nadelMapleFalls == 0: Die Trainerin wartet. #sprecher:ambrose #stimmung:laechelt
 - not kenntHale: Eine Nadel am Kragen. Früher gab es dafür Wein, für dich gibt es Limonade. #sprecher:ambrose #stimmung:lacht
 - endeAkt1Gesehen: Der Weg führt weiter, aber nicht heute. Ruh dich aus. #sprecher:ambrose #stimmung:laechelt
+// Spieltest Akt 1 (7.12.2026, Bündel 4): „Den Namen habe ich nie gehört“ kam auch, nachdem Ambrose
+// mit {held} in Cedar Creek gewesen war.
+- ankunftCedarCreekGesehen: Cedar Creek. Eine Uhr, die man durch die Decke hört, und eine Frau, die Fußnoten liest. Dein Team wartet dort, Kind. #sprecher:ambrose #stimmung:nachdenklich
 - else: Cedar Creek? Den Namen habe ich nie gehört. #sprecher:ambrose #stimmung:lacht
 Ich war allerdings eine Weile verhindert. #sprecher:ambrose #stimmung:lacht
 }

@@ -47,7 +47,7 @@ export function sichtbarImSprite(sprite: Phaser.GameObjects.Sprite): Umriss | nu
 }
 
 /** RGBA-Pixel eines Rahmens einer geladenen Textur; ohne Bild oder Zeichenfläche null. */
-function pixelDesRahmens(rahmen: Phaser.Textures.Frame): Uint8ClampedArray | null {
+export function pixelDesRahmens(rahmen: Phaser.Textures.Frame): Uint8ClampedArray | null {
   const bild = rahmen.source.image as CanvasImageSource | undefined;
   const [b, h] = [rahmen.cutWidth, rahmen.cutHeight];
   if (!bild || b <= 0 || h <= 0) return null;

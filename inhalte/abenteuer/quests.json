@@ -544,6 +544,13 @@
                 "karte": "cedarCreek.aussen",
                 "objekt": "steg"
               }
+            },
+            {
+              "wenn": "nachtImLesesaal und nicht teamAngekommen",
+              "ziel": {
+                "karte": "cedarCreek.aussen",
+                "objekt": "coachCedar"
+              }
             }
           ]
         },

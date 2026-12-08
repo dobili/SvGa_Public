@@ -55,6 +55,8 @@ import {
 } from "./wegregister";
 import { mitSchritt, punktAuf, stelleAuf, type Begehbar, type Zellfrei } from "./standlage";
 import { tiefeIn } from "./stehtiefe";
+import { sichtbarZuerst } from "./durchblick";
+import { feldVerdeckt } from "./durchblickschicht";
 import type { Tiefenmoebel } from "./heldtiefe";
 export type { Heldfuehrung } from "./heldfuehrung";
 
@@ -185,7 +187,9 @@ export function fuehre(z: Fuehrungszugang, auftrag: Wegauftrag, platz = true): P
   const frei = freiFuer(z, wer);
   const { felder, blickAuf, weiter } = ziele(z, auftrag, frei);
   const start = kachelVon(wer, z.kachel);
-  const gefunden = wegZu(start, felder, frei) ?? (weiter ? wegZu(start, weiter, frei) : null);
+  // Lieber in den zweiten Ring als in eine Bank oder unter eine Krone (durchblickschicht.ts).
+  const suche = (ziele: readonly Feld[]) => wegZu(start, ziele, frei);
+  const gefunden = sichtbarZuerst([felder, weiter], suche, feldVerdeckt(z));
   // Steht der Held im einzigen Durchgang, tritt er zur Seite, dann geht die Figur (ausweichweg).
   const seite = gefunden || wer === z.held || !platz ? null : seitenschritt(z, wer, auftrag, start);
   if (seite) return seite.then(() => fuehre(z, auftrag, false));

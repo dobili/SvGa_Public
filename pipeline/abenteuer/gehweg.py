@@ -11,7 +11,8 @@ gibt und wo Held und Figuren dann stehen, weiß nur der Durchlauf der Dialoge hi
 Was es tut: Jeder Dialog wird wie in gehdauer.py von jedem Einstieg aus Zeile für Zeile durchlaufen
 (Held vor der Figur, auf dem Auslöser oder am Übergang der Ankunft; ``#gehe`` und ``#stelle``
 verschieben). Für jedes ``#gehe`` (auch ``>nebenbei``) schreibt es einen Moment: Fundstelle, Karte,
-Nummer des Wegs in der Zeile (``nr``, die App plant sie in dieser Reihenfolge), wer, Ziel, Zusätze, mögliche Startfelder, Felder des Helden und die Felder der Figuren, die ein
+Nummer des Wegs in der Zeile (``nr``, die App plant sie in dieser Reihenfolge), wer, Ziel, Zusätze,
+mögliche Startfelder, Felder des Helden und die Felder der Figuren, die ein
 früheres ``#gehe`` versetzt hat. Wege derselben Zeile tragen dieselbe Zeilennummer (sie laufen
 zugleich). Dazu je Karte die Dateien aller Fassungen (orte.json, ``zustaende``).
 
@@ -74,7 +75,8 @@ def _momente_der_zeile(lauf: sicht.Lauf, stand: sicht.Stand, tags, stelle: dict)
 
 
 def unsichtbar_wartende(daten: Path = DATEN) -> set[str]:
-    """Objektnamen der Figuren, die unsichtbar warten, bis ihr Dialog sie auftreten lässt (``auftritt.wartet``)."""
+    """Objektnamen der Figuren, die unsichtbar warten, bis ihr Dialog sie auftreten lässt
+    (``auftritt.wartet``)."""
     return {
         f["kennung"].split(".", 1)[1]
         for ort in lade_orte(daten)
@@ -83,7 +85,9 @@ def unsichtbar_wartende(daten: Path = DATEN) -> set[str]:
     }
 
 
-def _durchlaufe(lauf: sicht.Lauf, einstieg: Einstieg, warten: dict[str, str], unsichtbar: set[str]) -> list[dict]:
+def _durchlaufe(
+    lauf: sicht.Lauf, einstieg: Einstieg, warten: dict[str, str], unsichtbar: set[str]
+) -> list[dict]:
     """Alle Momente eines Einstiegs (Breitensuche über den Fluss wie gehdauer.py)."""
     datei, _, knoten = einstieg.dialog.partition(".")
     fluss = _fluss(DATEN, datei)
@@ -104,7 +108,12 @@ def _durchlaufe(lauf: sicht.Lauf, einstieg: Einstieg, warten: dict[str, str], un
         gelesen = sicht._zeile_lesen(zeile)
         if gelesen is not None:
             tags = sicht._tags(gelesen[1])
-            stelle = {"datei": datei, "zeile": zeile.nummer, "knoten": zeile.knoten, "karte": lauf.karte.kennung}
+            stelle = {
+                "datei": datei,
+                "zeile": zeile.nummer,
+                "knoten": zeile.knoten,
+                "karte": lauf.karte.kennung,
+            }
             momente += _momente_der_zeile(lauf, stand, tags, stelle)
             stand = sicht._bewege(lauf, stand, tags)
         for weiter in sorted(fluss.nachfolger.get(index, ())):
@@ -138,7 +147,10 @@ def alle_momente(daten: Path = DATEN) -> dict:
             gesehen.setdefault(json.dumps(moment, sort_keys=True, ensure_ascii=False), moment)
     momente = sorted(gesehen.values(), key=lambda m: (m["datei"], m["zeile"], m["nr"], json.dumps(m)))
     alle = fassungen(daten)
-    return {"karten": {k: alle[k] for k in sorted({m["karte"] for m in momente}) if k in alle}, "momente": momente}
+    return {
+        "karten": {k: alle[k] for k in sorted({m["karte"] for m in momente}) if k in alle},
+        "momente": momente,
+    }
 
 
 def als_text(inhalt: dict) -> str:
@@ -154,7 +166,11 @@ def main(argumente: list[str] | None = None) -> int:
     text = als_text(alle_momente())
     if "--pruefen" in argumente:
         gleich = ZIEL.exists() and json.loads(ZIEL.read_text(encoding="utf-8")) == json.loads(text)
-        print("gehmomente.json passt" if gleich else "gehmomente.json veraltet: python -m pipeline.abenteuer.gehweg")
+        print(
+            "gehmomente.json passt"
+            if gleich
+            else "gehmomente.json veraltet: python -m pipeline.abenteuer.gehweg"
+        )
         return 0 if gleich else 1
     ZIEL.write_text(text, encoding="utf-8")
     print(f"{len(json.loads(text)['momente'])} Momente nach {ZIEL.relative_to(HAUPT)}")

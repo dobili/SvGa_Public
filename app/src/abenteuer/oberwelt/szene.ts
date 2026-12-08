@@ -41,6 +41,7 @@ import { fusskachel } from "./heldkoerper";
 import { richteRueckenEin } from "./figurkoerper";
 import { ladeMoebelbilder, richteMoebelrahmenEin, stelleMoebelAuf, teileJeTextur } from "./moebel";
 import { stelleFigurenAuf } from "./figurenaufstellung";
+import { richteDurchblickEin } from "./durchblickschicht";
 import { richteGefolgeEin } from "./gefolgeschicht";
 import { sitzmoebelAus } from "./sitzplatz";
 import { LIEGT } from "./sitzrichtung";
@@ -89,11 +90,9 @@ export class Oberweltszene extends Phaser.Scene {
   private geht = false; // in diesem Bild ist eine Richtung gedrückt (Durchgang, R060)
   /** Rest der Eingabepause nach dem Kartenwechsel in Millisekunden (eingabepause.ts). */
   private pause = EINGABEPAUSE_MS;
-  /** Zuletzt gemeldete Kachel des Helden („x,y“), damit beiKachel nur bei Änderung feuert. */
-  private letzteKachel: string | null = null;
+  private letzteKachel: string | null = null; // zuletzt gemeldet („x,y“), beiKachel nur bei Änderung
   gangart = new Gangartsteuerung(false); // Rennen draußen (gangart.ts), Oberwelt setzt das Kreuz
-  /** Statisten und Tiere der Karte (aus der Objektebene) und ihre Schicht nach create(). */
-  private belebung: Belebung[] = [];
+  private belebung: Belebung[] = []; // Statisten und Tiere der Karte (Objektebene), Schicht darunter
   belebungsschicht: Belebungsschicht | null = null; // öffentlich: Verscheuchen (useVerscheuchen.ts)
   private toenungsschicht: Toenungsschicht | null = null;
   private sperren: Sperrkarte = LEERE_SPERRKARTE; // Tiere, Laufhilfe, Held (sperrkarte.ts)
@@ -178,8 +177,9 @@ export class Oberweltszene extends Phaser.Scene {
     richteMoebelrahmenEin(this, liste);
     const sitze = sitzmoebelAus(liste, KACHEL, sichtbarMesser(this)); // sitzplatz.ts, sitzumriss.ts
     this.tiefen = tiefenmoebelAus(liste, KACHEL, sichtbarMesser(this)); // Held, Stehende (sichtbar)
-    // Mit den feinen Sperren der Karte (feinsperren.ts); vor den Figuren, für den Vordergrund.
-    const moebel = stelleMoebelAuf(this, liste, KACHEL, this.daten.karte, moebelbildMerker(this));
+    // Feine Sperren der Karte (feinsperren.ts); Vordergrund (vordergrund.ts), Durchblick (Krone).
+    const merker = [moebelbildMerker(this), richteDurchblickEin(this, held)] as const;
+    const moebel = stelleMoebelAuf(this, liste, KACHEL, this.daten.karte, ...merker);
     const sperrkarte = baueSperrkarte(karte, feste, moebel, KACHEL);
     this.sperren = sperrkarte; // vor den Figuren: Standpunkt auf Stegen (standlage.ts)
     const lagen = { sitze, tiefen: this.tiefen, punkt: sperrkarte.stand.punkt };

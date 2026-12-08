@@ -25,6 +25,8 @@ VAR abernathyBrief = false
 VAR joGetroffen = false
 VAR ausgangMapleFallsSkaterJo = ""
 VAR siegeMapleFallsSkaterJo = 0
+// Wie viele Siege gegen Jo schon besprochen sind (jo_nach_sieg): „Du hast gewonnen“ nur nach einer neuen Partie.
+VAR joSiegeBesprochen = 0
 VAR aufbruchGesehen = false
 VAR ankunftCedarCreekGesehen = false
 // Wer mit {held} geht (regeln/gefolge.ts): Juno ab dem Ortsschild bis nach Cedar Creek.
@@ -194,8 +196,15 @@ Fünf Minuten. Eine Partie. #sprecher:skaterJo #stimmung:laechelt
 
 === jo_nach_sieg ===
 // Jo ist pleite (deshalb holt der Held die Limo); Lektorat mittel-1, 19.11.2026.
-Okay, okay. Du hast gewonnen. #sprecher:skaterJo #stimmung:laechelt
-Limo kann ich dir keine ausgeben, ich bin pleite. Aber ich sag's jedem im Park. #sprecher:skaterJo #stimmung:laechelt
+// Spieltest Akt 1 (7.12.2026, Bündel 4): „Du hast gewonnen“ kam bei jedem späteren Ansprechen, auch
+// ohne neue Partie. Jetzt nur nach einem neuen Sieg (siegeMapleFallsSkaterJo setzt die Hülle).
+{siegeMapleFallsSkaterJo > joSiegeBesprochen:
+    ~ joSiegeBesprochen = siegeMapleFallsSkaterJo
+    Okay, okay. Du hast gewonnen. #sprecher:skaterJo #stimmung:laechelt
+    Limo kann ich dir keine ausgeben, ich bin pleite. Aber ich sag's jedem im Park. #sprecher:skaterJo #stimmung:laechelt
+- else:
+    Da bist du ja wieder. Ich hab geübt. #sprecher:skaterJo #stimmung:laechelt
+}
 Noch eine? Aber diesmal von vorn, mit allen Figuren. #sprecher:skaterJo #stimmung:laechelt
 + [„Noch eine.“]
     -> jo_duell

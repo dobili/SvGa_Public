@@ -269,7 +269,8 @@ Ich habe nichts gehört. Ich dachte an etwas anderes. #sprecher:ambrose #stimmun
 
 = schlag
 ~ uhrAngebotGesehen = true
-Die Uhr schlägt. Neunmal. #sprecher:erzaehler #klang:uhr_hufschlag #musik:aus
+// Uhrprüfung (uhrstellen.py, 7.12.2026): „Neunmal“ widersprach der Spieluhr; der Klang schlägt neun, der Text zählt nicht mit.
+Die Uhr schlägt, schwer und langsam. #sprecher:erzaehler #klang:uhr_hufschlag #musik:aus
 Mit jedem Schlag wird die Halle heller, und der Hall wird zu Hufen auf Pflaster. #sprecher:erzaehler
 {not abschiedGesehen:
     Komm. Ich zeige es dir. #sprecher:ambrose #stimmung:laechelt

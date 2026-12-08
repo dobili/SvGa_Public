@@ -13,6 +13,12 @@
  * Abhängigkeiten: ton/tonplan.ts, ton/tonspieler.ts, ton/untertitel.ts, app/ton.ts (Tonerzeuger),
  * paket/paketlader.ts (Dateien).
  */
+import {
+  EINZELSCHLAG,
+  GLOCKE_NACH_UHR,
+  SCHLAGABSTAND_MS,
+  schlaegeFuerZeile,
+} from "./glockenschlag";
 import { istGestoppterTon, mitTon, verwirfTonerzeuger } from "../../app/ton";
 import { beiTonladestand, tonladestand } from "../paket/aktton";
 import { liesPaketdatei } from "../paket/paketlader";
@@ -230,11 +236,25 @@ export class Tonregie {
     for (const befehl of befehleAus(tags)) {
       if (befehl.art === "klang") {
         if (this.untertitelAn) this.melde("klang", befehl.kennung);
-        if (this.laut) this.mitWerk((w) => void w.spieleEinmal(befehl.kennung).catch(tonfehler));
+        if (this.laut) this.spieleKlang(befehl.kennung, tags);
       } else this.lage = wende(this.lage, befehl);
     }
     this.setzeDialog(true);
     this.spiele();
+  }
+
+  /** Ein Klang einmal; `turmuhr` ohne Zahl schlägt so oft, wie die Spieluhr zeigt (glockenschlag.ts). */
+  private spieleKlang(kennung: string, tags: Readonly<Record<string, string>>): void {
+    const schlaege = kennung === GLOCKE_NACH_UHR ? schlaegeFuerZeile(tags) : 0;
+    if (schlaege === 0) {
+      this.mitWerk((w) => void w.spieleEinmal(kennung).catch(tonfehler));
+      return;
+    }
+    for (let i = 0; i < schlaege; i++)
+      setTimeout(
+        () => this.mitWerk((w) => void w.spieleEinmal(EINZELSCHLAG).catch(tonfehler)),
+        i * SCHLAGABSTAND_MS,
+      );
   }
 
   /** Der Dialog ist zu Ende: zurück zum Ton der Karte (außer `#musik:bleibt`). */

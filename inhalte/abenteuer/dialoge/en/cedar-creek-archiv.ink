@@ -278,7 +278,7 @@ That is chess. Not all this counting. #sprecher:ambrose #stimmung:laechelt
 === name_im_archiv ===
 {ambroseNenntNamen: -> END}
 ~ ambroseNenntNamen = true
-Above you the clock strikes. Seven times. #sprecher:erzaehler #klang:turmuhr7 #musik:aus
+Above you the clock strikes. You don't count. #sprecher:erzaehler #klang:turmuhr #musik:aus
 You put the newspaper back, the program on top. #sprecher:erzaehler
 As you go to close the lid, he says: #sprecher:erzaehler
 {held}. #sprecher:ambrose #stimmung:nachdenklich #pause:2

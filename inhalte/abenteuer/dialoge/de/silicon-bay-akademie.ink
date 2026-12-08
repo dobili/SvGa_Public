@@ -185,7 +185,7 @@ Sie schaltet den Tisch aus. Darunter nur schwarzes Glas, in dem ihr euch beide s
 Ich habe die Spielberichte meiner Klasse nie so genau angesehen. #sprecher:lin #stimmung:ernst
 * [Schweigen]
 - {ohrempfaengerGefunden:Du hast es versprochen. Aber sie hat deinen Blick gesehen. Und sie ist eine Lehrerin.|Sie sieht dich an, als warte sie auf etwas. Du weißt nicht, worauf.} #sprecher:erzaehler
-{not tabletNachtGesehen: Draußen ist es dunkel geworden. Im Hotel der Akademie wartet dein Zimmer im zwölften Stock. #sprecher:erzaehler}
+{not tabletNachtGesehen: Draußen ist es dunkel geworden. Im Hotel der Akademie wartet dein Zimmer im zwölften Stock. #sprecher:erzaehler #uhr:abend}
 -> END
 
 === lin_alltag ===

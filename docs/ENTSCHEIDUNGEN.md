@@ -9610,3 +9610,27 @@ Anlass war „Dein Aussehen“, das viel Platz braucht und sich selten ändert.
 - **Neue Karte:** Die Einblendung (N3024) wartet 600 ms freie Welt, damit sie sich nicht vor das
   Gespräch nach einer Ergebniskarte drängt; sie baut auf `standRef` auf, damit sie gleichzeitig
   gesetzte Variablen (Münzerklärung) nicht überschreibt.
+
+## Spieltest Akt 1: Durchblick, Uhr und Reihenfolge (7.12.2026, Befunde aus P6, 0.3.153)
+
+- **Durchblick** (oberwelt/durchblick.ts, durchblickschicht.ts): Ein Bild mit größerer Zeichentiefe
+  als eine Figur blendet auf 0,45 seiner Deckkraft, wenn seine deckenden Pixel mindestens die Hälfte
+  der oberen Hälfte oder 60 % der ganzen Figur decken (Held und gerade sprechende Figur). Gemessen
+  an Pixeln, mit Abstand gegen Flackern, Zeichentiefe unverändert. Sitz- und Liegemöbel blenden
+  nie (vordergrund.ts deckt Sitzende mit Absicht). Herangehende Figuren (`fuehre`) nehmen zuerst
+  unverdeckte Zielfelder. Sperre des rechten Basketballkorbs im Park auf den Mastfuß gelegt.
+- **Uhr läuft nach, nicht vor:** `#uhr:ZEIT` lässt die Uhr stehen, wenn sie schon in der Tageszeit
+  oder bis 3 Stunden danach steht (regeln/spieluhr.ts, NACHLAUF_STUNDEN). Vorher sprang „Abend“
+  um 22 Uhr auf den nächsten Abend.
+- **Glocke nach der Spieluhr** (ton/glockenschlag.ts): `#klang:turmuhr` schlägt so oft, wie die Uhr
+  zeigt; Texte nennen keine Schlagzahl mehr.
+- **Reihenfolge:** Okafor wartet im Clubkampf auf das Team, `team_kommt` ist nach dem Ende von
+  Akt 1 gesperrt, Lesesaal mit eigenem Morgen-Eingang. Neue Prüfungen: uhrstellen (glocke,
+  zufall, ruecksprung), auftritt Prüfung 8 (erzählter Abgang ohne `#gehe`),
+  pipeline/abenteuer/uhrfolge-lauf.cjs (Tagessprünge und Reihenfolge über die Gesamtsimulation).
+- Offen als Rückfrage N3030: Lagerfeuer in Pinewood nach dem Finale.
+- Erklärungen (Münzen, Spielstärke) haken auf dem frischen Stand ab, wie die Kartenvorstellung.
+  Ursache der doppelten Münzmeldung (rote Oberflächentests in 0.3.152): Ein Effekt im Kern
+  (oberwelt/kern.ts) setzte `standRef` auf den Stand des Zeichnens zurück. Er lief nach den
+  Effekten der Kinder und warf deren Schreiben weg. Nur `merke` setzt den Stand, deshalb ist er
+  entfallen.

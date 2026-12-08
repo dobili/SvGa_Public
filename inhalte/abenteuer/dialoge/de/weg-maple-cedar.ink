@@ -261,10 +261,12 @@ Zwischen zwei Steinen am Ufer klemmt eine kleine Holzkiste. Darin klimpern Münz
 
 === schild_cedar ===
 // VC19, VC20: Gründungsjahr statt Witz; die Uhr spricht. Am Ende des Flusswegs stehen die Zedern.
+// Spieltest Akt 1 (7.12.2026, Bündel 3): „Viermal“ auch um 19 Uhr; jetzt schlägt die Uhr nach der
+// Spieluhr (`#klang:turmuhr`, ton/glockenschlag.ts), und der Text nennt keine Zahl.
 ~ schildCedarGesehen = true
 Die Zedern stehen so dicht, dass die Schritte auf den Nadeln kein Geräusch mehr machen. Selbst Juno redet leiser. #sprecher:erzaehler
 Ein Schild aus Holz: „Cedar Creek. Gegr. 1851.“ #sprecher:erzaehler
-Dahinter, zwischen den Bäumen, schlägt eine Uhr. Viermal, langsam. #sprecher:erzaehler #klang:turmuhr4
+Dahinter, zwischen den Bäumen, schlägt eine Uhr, langsam, Schlag um Schlag. #sprecher:erzaehler #klang:turmuhr
 -> END
 
 // ---------------------------------------------------------------- Runde 6: Gatter S1 (Kürbishof)

@@ -634,10 +634,14 @@
           "datei": "karten/cedar-creek-bibliothek.json",
           "name": "ort.cedarCreek.bibliothek",
           "innen": true,
+          "eingang": {
+            "dialog": "cedar-creek-bibliothek.lesesaal_morgen",
+            "wenn": "nachtImLesesaal und nicht teamAngekommen und nicht lesesaalMorgen"
+          },
           "musik": "musik/cedar-creek.bibliothek.m4a",
           "geraeusch": "klang/uhr_ticken.m4a",
           "licht_zustaende": {
-            "nachtImLesesaal und nicht teamAngekommen": "nacht"
+            "nachtImLesesaal und nicht teamAngekommen und nicht lesesaalMorgen": "nacht"
           },
           "zustaende": {
             "nachtImLesesaal und nicht teamAngekommen": "karten/cedar-creek-bibliothek-lesesaal.json",
@@ -783,14 +787,14 @@
           "name": "figur.coachDelgado.name",
           "sprite": "figuren/coach-delgado.png",
           "dialog": "cedar-creek-aussen.team_kommt",
-          "wenn": "nachtImLesesaal und nicht teamAngekommen"
+          "wenn": "nachtImLesesaal und nicht teamAngekommen und nicht endeAkt1Gesehen"
         },
         {
           "kennung": "cedarCreek.samCedar",
           "name": "figur.sam.name",
           "sprite": "figuren/sam.png",
           "dialog": "cedar-creek-aussen.team_kommt",
-          "wenn": "nachtImLesesaal und nicht teamAngekommen"
+          "wenn": "nachtImLesesaal und nicht teamAngekommen und nicht endeAkt1Gesehen"
         },
         {
           "kennung": "cedarCreek.coachBibliothek",

@@ -75,10 +75,11 @@ VAR briefKetteringZugestellt = false
 === ankunft ===
 // Runde 11 (VC26 bis VC30, Roman Kapitel 10 und 11): ein Knoten für beide Wege. {held} und Juno
 // kommen am Freitag still an; Coach und Bus kommen erst am Samstagmorgen (team_kommt). Ambrose
-// spricht in dieser Szene nur am Plakat. Klang: Stille S12 (Turmuhr, vier Schläge), dann die
-// Musik der Karte.
+// spricht in dieser Szene nur am Plakat. Klang: Stille S12 (Turmuhr), dann die Musik der Karte.
+// Spieltest Akt 1 (7.12.2026, Bündel 3): Die Uhr schlug „viermal“, auch um 19 Uhr. Der Text nennt
+// keine Zahl mehr; `#klang:turmuhr` schlägt so oft, wie die Spieluhr zeigt (ton/glockenschlag.ts).
 ~ ankunftCedarCreekGesehen = true
-{not schildCedarGesehen: Zwischen den Bäumen schlägt eine Uhr. Viermal, langsam. #sprecher:erzaehler #klang:turmuhr4 #musik:aus #pause:3}
+{not schildCedarGesehen: Zwischen den Bäumen schlägt eine Uhr, langsam, Schlag um Schlag. #sprecher:erzaehler #klang:turmuhr #musik:aus #pause:3}
 Cedar Creek ist kleiner als Maple Falls und sieht älter aus. In der Mitte, wo woanders eine Kirche steht, steht die Bibliothek. #sprecher:erzaehler #musik:karte #schwenk:mf2Bibliothek
 Auf ihrer Treppe sitzen zwei Kinder, die gleich aussehen, mit Figuren in den Händen und ohne Brett. #sprecher:erzaehler #schwenk:zwillinge
 Ich hab gewonnen! #sprecher:ivy #stimmung:laechelt
@@ -96,7 +97,7 @@ Mrs. Okafor erwartet uns. Der Coach kommt erst morgen mit dem Bus. #sprecher:jun
 
 === plakat ===
 {not ankunftCedarCreekGesehen: -> ankunft}
-{nachtImLesesaal and not teamAngekommen: -> team_kommt}
+{nachtImLesesaal and not teamAngekommen and not endeAkt1Gesehen: -> team_kommt}
 Ein großes, glänzendes Plakat: „Perfect Move – Schach für die Zukunft. Bald auch in deiner Stadt.“ #sprecher:erzaehler
 Darauf ein Kind, das in einen Bildschirm lächelt. Es ist das einzige Glänzende weit und breit. #sprecher:erzaehler
 {abschiedGesehen: -> END}
@@ -220,7 +221,7 @@ Ich habe sechzig Jahre geglaubt, das sei ein Rat fürs Schach. #sprecher:okafor 
 // nicht mehr (sterne_angebot, okafor_bis_morgen; 19.11.2026), deshalb bleibt sie nie offen.
 === sterne_ende ===
 ~ sternennachtGesehen = true
-Mrs. Okafor hatte gesagt, eine halbe Stunde. Sie bleibt bis nach Mitternacht. #sprecher:erzaehler
+Mrs. Okafor hatte gesagt, eine halbe Stunde. Sie bleibt bis nach Mitternacht. #sprecher:erzaehler #uhr:1
 Ihr zählt elf Sternschnuppen. #sprecher:erzaehler
 Dex' Lampe geht endgültig aus. Niemand vermisst sie. #sprecher:erzaehler
 ~ setzeZustand("cedarCreek.okafor", 1.3, "zustand.schlechtGeschlafen")
@@ -498,7 +499,7 @@ Erst auf dem Weg zum Steg, zwischen den Zedernhecken, hörst du Ambrose wieder. 
 === bus_zurueck ===
 {
 - not ankunftCedarCreekGesehen: -> ankunft
-- nachtImLesesaal and not teamAngekommen: -> team_kommt
+- nachtImLesesaal and not teamAngekommen and not endeAkt1Gesehen: -> team_kommt
 - endeAkt1Gesehen:
     Der Bus nach Maple Falls. Die Fenster sind golden vom Abendlicht. #sprecher:erzaehler #klang:bus
 - nadelCedarCreek > 0:
@@ -567,7 +568,7 @@ Der Flussweg endet an der Bushaltestelle von Cedar Creek. #sprecher:erzaehler
 // sieht dabei zum Bildschirm; Mama fragt weniger. Den Baumwitz sagt Ambrose nur hier (nicht mehr bei
 // der Ankunft in Akt 1). Musik: das Klavier von Cedar Creek mit gehendem Bass (Klangplan Akt 2).
 ~ aufbruchRivertonGesehen = true
-Es ist Oktober geworden. Ihr seid mit dem Bus bis Cedar Creek gefahren und steht am Steg, wo der Bach in den Wald läuft. #sprecher:erzaehler
+Es ist Oktober geworden. Ihr seid mit dem Bus bis Cedar Creek gefahren und steht am Steg, wo der Bach in den Wald läuft. #sprecher:erzaehler #uhr:morgen
 Juno hält dir ihr Handy hin. Dasselbe Foto wie im Bus: eine Wiese, eine Reihe Tische mit Bildschirmen. #sprecher:erzaehler
 Sie zeigt es dir jeden Tag. Als könnte es sich ändern, wenn man es oft genug ansieht. #sprecher:erzaehler
 Wir müssen hin. Bevor es weg ist. #sprecher:juno #stimmung:ueberrascht
@@ -597,26 +598,22 @@ Sie hat nicht gefragt, warum. Sie fragt in letzter Zeit weniger. #sprecher:erzae
 // angekommen ist (cedarCreek.coachCedar, samCedar); teamAngekommen erst am Ende, sonst verschwänden
 // sie mitten im Gespräch, und am Schluss gehen sie zur Bibliothek.
 === team_kommt ===
-// Auftragslogik (1.12.2026): Wer den Clubkampf schon gespielt hat, hörte die Uhr dabei zwölf
-// schlagen (okafor_nadel); dann kommt der Bus nicht mehr „um acht“ und nicht mit „Morgen“.
-{nadelCedarCreek > 0:Über dem Ort schlägt die Uhr. Auf der Straße klappert endlich ein Bus, Stunden zu spät.|Über dem Ort schlägt die Uhr acht. Auf der Straße klappert ein Bus.} #sprecher:erzaehler #klang:bus
+// Spieltest Akt 1 (7.12.2026, Bündel 4): Der Clubkampf wartet jetzt auf das Team
+// (cedar-creek-bibliothek.okafor_wartet_team), und nach dem Ende von Akt 1 kommt der Bus nicht mehr
+// (Bedingungen an plakat, bus_zurueck, kettering und an coachCedar, samCedar in orte.json). Vorher
+// kam der Coach „Stunden zu spät“, nachdem {held} schon nach Hause gefahren war. Die Uhr steht nach
+// der Nacht im Lesesaal (cedar-creek-bibliothek.lesesaal_morgen) schon am Morgen; `#uhr:morgen` hier
+// nur für Stände, die vor dieser Szene gespeichert wurden.
+Auf der Straße steht der Bus aus Maple Falls, der Motor tickt noch. #sprecher:erzaehler #klang:bus #uhr:morgen
 Dann ein Pfiff auf zwei Fingern. #sprecher:erzaehler #klang:pfiff_finger #gehe:coachCedar>held;samCedar>held
-{nadelCedarCreek > 0:Da seid ihr ja, Vorhut! Platten Reifen hinter der Witwe. Steht die Bibliothek noch?|Morgen, Vorhut! Steht die Bibliothek noch?} #sprecher:coachDelgado #stimmung:laechelt
+Morgen, Vorhut! Steht die Bibliothek noch? #sprecher:coachDelgado #stimmung:laechelt
 Ich hab im Bus geschlafen. Mit dem Kopf auf dem Schachkoffer, der ist hart. #sprecher:sam #stimmung:laechelt
 * {sternennachtGesehen} [„Wir haben elf Sternschnuppen gesehen.“]
     Elf? Und ich hab geschlafen – typisch. #sprecher:sam #stimmung:ueberrascht
 * [„Wir haben auf Matten geschlafen. Zwischen den Regalen.“]
     Zwischen Büchern? Da wär ich nie eingeschlafen. #sprecher:sam #stimmung:lacht
     Doch. Wär ich. #sprecher:sam #stimmung:lacht
-// Lektorat 27.11.2026: Wer am Morgen zuerst zu Mrs. Okafor geht, hat den Clubkampf schon gespielt,
-// wenn der Bus kommt (okafor_clubkampf wartet nicht auf das Team). Dann kein „Clubkampf am Vormittag“.
--
-{nadelCedarCreek > 0:
-    Ihr habt schon gespielt? Ohne Pfiff? #sprecher:coachDelgado #stimmung:laechelt #klang:pfiff
-    Dann zeigst du mir die Partie in der Bibliothek. Zug für Zug. #sprecher:coachDelgado #stimmung:froh
-- else:
-    Clubkampf am Vormittag. Bis dahin: Kopf frei, Figuren sortiert. #sprecher:coachDelgado #stimmung:froh #klang:pfiff
-}
+- Clubkampf am Vormittag. Bis dahin: Kopf frei, Figuren sortiert. #sprecher:coachDelgado #stimmung:froh #klang:pfiff
 Der Bus wartet bis heute Abend. Mr. Kettering fährt uns zurück. #sprecher:coachDelgado #stimmung:neutral
 ~ teamAngekommen = true
 // Gehdauer (gehdauer.py, 3.12.2026): Der Weg zur Bibliothekstür ist bis zu 32 Felder lang; als letzte
@@ -632,7 +629,7 @@ Der Coach und Sam gehen voraus zur Bibliothek. #sprecher:erzaehler #gehe:coachCe
 === kettering ===
 // Lektorat der Lesefassung, 17.11.2026: Am Samstagmorgen kommt zuerst der Bus mit dem Team. Sonst las
 // Mr. Kettering an der Haltestelle Zeitung, und gleich darauf klapperte sein Bus erst heran.
-{nachtImLesesaal and not teamAngekommen: -> team_kommt}
+{nachtImLesesaal and not teamAngekommen and not endeAkt1Gesehen: -> team_kommt}
 {saeckeBriefe and not briefKetteringZugestellt: -> kettering_brief}
 {
 - nadelIronwood > 0: -> kettering_d

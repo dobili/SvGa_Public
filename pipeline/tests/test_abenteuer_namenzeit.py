@@ -20,7 +20,8 @@ import pytest
 
 HAUPTORDNER = Path(__file__).resolve().parents[2]
 SKRIPT = HAUPTORDNER / "pipeline" / "abenteuer" / "namenzeit-lauf.cjs"
-# Obergrenzen je Prüfung für den Lauf des Dauertests (gruendlich, Startwert 1, ohne Uhr: mit Uhr kommt der Lauf in 15 Minuten nicht ans Ende; Stand 7.12.2026); dürfen nur sinken.
+# Obergrenzen je Prüfung für den Lauf des Dauertests (gruendlich, Startwert 1, ohne Uhr: mit Uhr kommt
+# der Lauf in 15 Minuten nicht ans Ende; Stand 7.12.2026); dürfen nur sinken.
 OBERGRENZEN = {"g3": 55, "g4": 10, "g6": 0, "g8": 64}
 ZEITBUDGET_SEKUNDEN = 900
 
@@ -28,8 +29,7 @@ ZEITBUDGET_SEKUNDEN = 900
 def _node(ausdruck: str):
     """Wertet einen JavaScript-Ausdruck mit den Textbausteinen aus und gibt das Ergebnis als JSON zurück."""
     code = (
-        "const T=require('./pipeline/abenteuer/namenzeit-text.cjs');"
-        f"console.log(JSON.stringify({ausdruck}))"
+        f"const T=require('./pipeline/abenteuer/namenzeit-text.cjs');console.log(JSON.stringify({ausdruck}))"
     )
     ergebnis = subprocess.run(
         ["node", "-e", code], cwd=HAUPTORDNER, capture_output=True, text=True, check=True
@@ -46,7 +46,9 @@ def test_vorstellung_ist_erkannt():
 
 def test_namen_in_texten_werden_gefunden():
     """„Frag Mae im Lesesaal“ nennt Mae; gewöhnliche Wörter („Trainer“) sind keine Namen."""
-    ausdruck = 'T.erwaehnt("Frag Mae in Cedar Creek. Der Trainer weiß es.", T.namenstabelle()).map(m=>m.schluessel)'
+    ausdruck = (
+        'T.erwaehnt("Frag Mae in Cedar Creek. Der Trainer weiß es.", T.namenstabelle()).map(m=>m.schluessel)'
+    )
     assert _node(ausdruck) == ["mae", "cedarCreek"]
 
 
@@ -69,9 +71,26 @@ def funde() -> dict[str, list[dict]]:
     ziel = HAUPTORDNER / "buch" / "arbeit" / "spieltest" / "dauertest.json"
     ziel.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(
-        ["node", str(SKRIPT), "--spieler", "gruendlich", "--startwerte", "1", "--parallel", "1", "--ohne-uhr",
-         "--sekunden", str(ZEITBUDGET_SEKUNDEN), "--json", str(ziel)],
-        cwd=HAUPTORDNER, capture_output=True, text=True, timeout=ZEITBUDGET_SEKUNDEN + 120, check=False,
+        [
+            "node",
+            str(SKRIPT),
+            "--spieler",
+            "gruendlich",
+            "--startwerte",
+            "1",
+            "--parallel",
+            "1",
+            "--ohne-uhr",
+            "--sekunden",
+            str(ZEITBUDGET_SEKUNDEN),
+            "--json",
+            str(ziel),
+        ],
+        cwd=HAUPTORDNER,
+        capture_output=True,
+        text=True,
+        timeout=ZEITBUDGET_SEKUNDEN + 120,
+        check=False,
     )
     daten = json.loads(ziel.read_text(encoding="utf-8"))
     assert all("fehler" not in e for e in daten["ergebnisse"]), daten["ergebnisse"]
@@ -86,4 +105,6 @@ def test_funde_unter_der_obergrenze(funde, pruefung):
     """Neue Stellen kommen nicht hinzu: je Prüfung höchstens OBERGRENZEN Funde."""
     liste = funde[pruefung]
     text = "\n".join(f"{f['stelle']} {f['beispiele'][0][:100]}" for f in liste)
-    assert len(liste) <= OBERGRENZEN[pruefung], f"{pruefung}: {len(liste)} Funde, Obergrenze {OBERGRENZEN[pruefung]}:\n{text}"
+    assert len(liste) <= OBERGRENZEN[pruefung], (
+        f"{pruefung}: {len(liste)} Funde, Obergrenze {OBERGRENZEN[pruefung]}:\n{text}"
+    )

@@ -17,7 +17,7 @@
  * moebelfelder), damit kein Möbel einen Auslöser zustellt.
  * Abhängigkeiten: Phaser, paket/paketlader.ts.
  */
-import { bildteile, type Teilbereich } from "./teilbereiche";
+import { bildteile, inBildpixeln, type Bildausschnitt, type Teilbereich } from "./teilbereiche";
 import { type Sorte, sorte, type Texturteil } from "./jahreszeitfarben";
 import type Phaser from "phaser";
 import { liesPaketJson, paketdateiAlsAdresse } from "../paket/paketlader";
@@ -275,7 +275,8 @@ export function teileJeTextur(
 /**
  * Stellt die Möbel auf: Tiefe nach der unteren Kante (Figuren davor oder dahinter), Kollision auf
  * der Fläche unter der obersten Kachelreihe; mit `karte` dazu deren feine Sperren (feinsperren.ts).
- * `merke` bekommt jedes Bild mit seinem Möbel (für den Vordergrund über Sitzenden, vordergrund.ts).
+ * `merke` bekommt jedes Bild mit seinem Möbel (für den Vordergrund über Sitzenden, vordergrund.ts),
+ * `jedes` dazu jedes Bildteil mit seinem Zuschnitt in Bildpixeln (Durchblick, durchblickschicht.ts).
  * Ausgabe: die Gruppe für den Zusammenstoß mit dem Helden.
  */
 export function stelleMoebelAuf(
@@ -284,6 +285,7 @@ export function stelleMoebelAuf(
   kachel: number,
   karte?: object,
   merke?: (m: Moebel, bild: Phaser.GameObjects.Image) => void,
+  jedes?: (m: Moebel, bild: Phaser.GameObjects.Image, zuschnitt?: Bildausschnitt) => void,
 ): Phaser.Physics.Arcade.StaticGroup {
   const gruppe = szene.physics.add.staticGroup();
   for (const m of moebel) {
@@ -295,18 +297,22 @@ export function stelleMoebelAuf(
     if (erstes && !erstes.ganz) {
       // Teilbereiche (teilbereiche.ts): je Teil ein beschnittenes Bild mit eigener Tiefe; nur
       // ungeformt, deshalb ohne Ursprung, Maßstab und Spiegeln.
-      const a = erstes.ausschnitt;
-      bild.setCrop(a.x * fein, a.y * fein, a.breite * fein, a.hoehe * fein).setDepth(erstes.tiefe);
+      const a = inBildpixeln(erstes.ausschnitt, fein);
+      bild.setCrop(a.x, a.y, a.breite, a.hoehe).setDepth(erstes.tiefe);
+      jedes?.(m, bild, a);
       for (const t of weitere) {
-        const s = t.ausschnitt;
-        szene.add
+        const s = inBildpixeln(t.ausschnitt, fein);
+        const teil = szene.add
           .image(m.x, m.y, m.schluessel, rahmenname(m))
           .setOrigin(0, 0)
           .setScale(1 / fein)
-          .setCrop(s.x * fein, s.y * fein, s.breite * fein, s.hoehe * fein)
+          .setCrop(s.x, s.y, s.breite, s.hoehe)
           .setAlpha(m.deckkraft ?? 1)
           .setDepth(t.tiefe);
+        jedes?.(m, teil, s);
       }
+    } else {
+      jedes?.(m, bild);
     }
     if (m.form) {
       // Gedreht, gespiegelt, skaliert oder beschnitten (moebelform.ts): um die Mitte des Rechtecks;

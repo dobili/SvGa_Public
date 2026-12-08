@@ -91,7 +91,8 @@ VAR ablauf = "szene"
 === coach_erstes_treffen ===
 // Szene 5, zweiter Teil, nach dem Roman, Kapitel 5, und der Dialogprüfung (VM30 bis VM33).
 ~ clubBeigetreten = true
-Raum 12, Erdgeschoss, Blick auf den Fahnenmast. Die Tische sind zu vier Inseln zusammengeschoben. #sprecher:erzaehler #klang:schulglocke #musik:mapleFalls.club
+// Spieltest Akt 1 (7.12.2026, Bündel 3): Der Club nach der Schule stand bis zum Heimweg auf 7 Uhr morgens.
+Nach der letzten Stunde: Raum 12, Erdgeschoss, Blick auf den Fahnenmast. Die Tische sind zu vier Inseln zusammengeschoben. #sprecher:erzaehler #klang:schulglocke #musik:mapleFalls.club #uhr:tag
 Pokale von 1994, ein Plakat: ERST ZÄHLEN. #sprecher:erzaehler #schwenk:plakatZaehlen
 // Auftritt (26.11.2026): Juno kommt mit {held} herein; bis hierher wartet sie unsichtbar in der Tür
 // (orte.json, junoClub auftritt.wartet „nicht clubBeigetreten“), sonst käme sie erst nach dem Gespräch.

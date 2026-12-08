@@ -185,7 +185,7 @@ She switches off the table. Underneath there's only black glass, with both of yo
 I've never looked at my class's game reports that closely. #sprecher:lin #stimmung:ernst
 * [Stay silent]
 - {ohrempfaengerGefunden:You promised. But she saw your look. And she's a teacher.|She looks at you as if waiting for something. You don't know what.} #sprecher:erzaehler
-{not tabletNachtGesehen: It's gotten dark outside. Your room on the twelfth floor of the academy hotel is waiting. #sprecher:erzaehler}
+{not tabletNachtGesehen: It's gotten dark outside. Your room on the twelfth floor of the academy hotel is waiting. #sprecher:erzaehler #uhr:abend}
 -> END
 
 === lin_alltag ===

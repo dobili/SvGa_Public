@@ -278,7 +278,8 @@ Das ist Schach. Nicht dieses Zählen. #sprecher:ambrose #stimmung:laechelt
 === name_im_archiv ===
 {ambroseNenntNamen: -> END}
 ~ ambroseNenntNamen = true
-Über dir schlägt die Uhr. Sieben Mal. #sprecher:erzaehler #klang:turmuhr7 #musik:aus
+// Spieltest Akt 1 (7.12.2026, Bündel 3): „Sieben Mal“ passte nur um sieben; die Uhr schlägt nach der Spieluhr.
+Über dir schlägt die Uhr. Du zählst nicht mit. #sprecher:erzaehler #klang:turmuhr #musik:aus
 Du legst die Zeitung zurück, das Programm obenauf. #sprecher:erzaehler
 Als du den Deckel schließen willst, sagt er: #sprecher:erzaehler
 {held}. #sprecher:ambrose #stimmung:nachdenklich #pause:2

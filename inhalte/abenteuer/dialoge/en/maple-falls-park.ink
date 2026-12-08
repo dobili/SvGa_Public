@@ -25,6 +25,7 @@ VAR abernathyBrief = false
 VAR joGetroffen = false
 VAR ausgangMapleFallsSkaterJo = ""
 VAR siegeMapleFallsSkaterJo = 0
+VAR joSiegeBesprochen = 0
 VAR aufbruchGesehen = false
 VAR ankunftCedarCreekGesehen = false
 // Wer mit {held} geht (regeln/gefolge.ts): Juno ab dem Ortsschild bis nach Cedar Creek.
@@ -194,8 +195,13 @@ Five minutes. One game. #sprecher:skaterJo #stimmung:laechelt
 
 === jo_nach_sieg ===
 // Jo ist pleite (deshalb holt der Held die Limo); Lektorat mittel-1, 19.11.2026.
-Okay, okay. You won. #sprecher:skaterJo #stimmung:laechelt
-I can't buy you a lemonade, I'm broke. But I'll tell everyone in the park. #sprecher:skaterJo #stimmung:laechelt
+{siegeMapleFallsSkaterJo > joSiegeBesprochen:
+    ~ joSiegeBesprochen = siegeMapleFallsSkaterJo
+    Okay, okay. You won. #sprecher:skaterJo #stimmung:laechelt
+    I can't buy you a lemonade, I'm broke. But I'll tell everyone in the park. #sprecher:skaterJo #stimmung:laechelt
+- else:
+    There you are again. I've been practicing. #sprecher:skaterJo #stimmung:laechelt
+}
 Another one? But this time from the start, with all the pieces. #sprecher:skaterJo #stimmung:laechelt
 + [“Another one.”]
     -> jo_duell

@@ -57,6 +57,22 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Schließe die App ganz und öffne sie wieder: Die Karte ist weiter zu, alle anderen offen.
       Tippe auf die schmale Zeile: Die Karte ist wieder ganz da. Prüfe auch, dass der Pfeil bei
       „Deine Wertung“ nicht das ⓘ verdeckt.
+- [ ] N3029. **Uhr und Reihenfolge der Geschichte in Akt 1 (0.3.153, Schach-Abenteuer):** Schon
+      umgesetzt, Widerspruch genügt. Aus dem Spieltest: Die Uhr springt nicht mehr einen ganzen
+      Tag weiter, wenn ein Gespräch „Abend“ sagt und es schon 22 Uhr ist. Wo der Text Abend,
+      Nacht oder Morgen erzählt (Diner, Clubraum, Sternennacht, Nacht im Lesesaal, Silicon Bay),
+      stellt sich jetzt die Uhr mit. Die Turmuhr schlägt so oft, wie die Spieluhr zeigt, statt
+      fest vier- oder siebenmal. Okafor wartet im Clubkampf auf das Team, der Pfeil zeigt dann
+      zum Coach. Jo sagt „Du hast gewonnen“ nur nach einem neuen Sieg. Bitte prüfen: Akt 1
+      einmal zügig spielen und auf Uhr, Glocke und Licht achten. Passt die Tageszeit immer zum
+      Text?
+- [ ] N3028. **Baumkronen und Möbel werden durchsichtig (0.3.153, Schach-Abenteuer):** Schon
+      umgesetzt, Widerspruch genügt. Steht der Held oder eine sprechende Figur hinter einer
+      Baumkrone, einem Basketballkorb oder einem hohen Schrank, blendet das Bild weich auf etwa
+      halbe Deckkraft, solange es die Figur verdeckt. Sitzmöbel bleiben deckend. Figuren, die im
+      Gespräch zu dir kommen, suchen sich lieber ein Feld, auf dem man sie sieht. Bitte prüfen:
+      im Park von Maple Falls hinter den rechten Basketballkorb und unter einen Baum gehen. Wird
+      das Bild durchscheinend, und wirkt es ruhig (kein Flackern)?
 - [ ] N3027. **Ambrose fragt nach deinem Können (0.3.152, Schach-Abenteuer):** Schon umgesetzt,
       Widerspruch genügt. Im ersten Gespräch auf dem Dachboden stellt Ambrose drei Fragen: ob du
       alle Regeln kennst (Rochade, en passant), gegen wen du spielst (fast nie, Freunde oder
@@ -670,6 +686,15 @@ die App“. Bitte im dunklen und im hellen Modus ansehen.
 Bei den Wünschen der Arbeitsliste nimmt Claude zunächst die eigene Empfehlung und setzt sie um
 („Schon umgesetzt, Widerspruch genügt“); was du nicht beantworten musst, steht nicht mehr hier.
 Buchbefunde bleiben Rückfragen, weil nur du das Buch änderst.
+
+- [ ] N3030. **Lagerfeuer in Pinewood erst nach dem Finale möglich (Rückfrage, Akt 4):** Wer
+      nach Capital Arena eilt, kann das Lagerfeuer („die letzte unbeschwerte Nacht“) erst nach
+      dem Abschied spielen, weil das Finale das Sommercamp nicht verlangt. Dann stimmt der Text
+      nicht mehr. Möglich: (a) Das Finale wartet, bis das Sommercamp erledigt ist (die
+      Turnierleiterin schickt dich vorher ins Camp, das Camp liegt auf dem Weg); (b) eine eigene
+      Fassung des Lagerfeuers für danach („die erste Nacht nach dem Turnier“). Empfehlung: (a),
+      weil die Geschichte das Camp als Ruhe vor dem Sturm erzählt. Das greift in die Hauptquest
+      ein, deshalb warte ich auf dein Ja.
 
 Offen aus deinen Antworten über die Entscheidungsseite (8.11.2026): deine Rückfragen zu Q10-2
 („Betrifft das die Anzeige im Spiel oder unter Profil?“: gemeint ist die Karte „Deine

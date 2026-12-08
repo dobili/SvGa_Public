@@ -10,6 +10,20 @@ Bewusst ohne ``#uhr`` (GEPRUEFT, mit Grund): Ortsbeschreibungen, die bei jedem B
 würden die Uhr jedes Mal weiterdrehen), Erinnerungen und Zeilen in Sprechrollen. Ein Dauertest
 verlangt 0 Befunde.
 
+Seit dem Spieltest Akt 1 (7.12.2026, Bündel 3) dazu (uhrstellen_mehr.py):
+
+- mehr Zeitwörter („dunkel geworden“, „Nachmittag vergeht“, „Abendsonne“, „Laternen gehen an“);
+- **glocke**: Glockenschläge mit fester Zahl („Viermal“, ``#klang:turmuhr4``). Die Uhr läuft frei;
+  die Zahl stimmt nur zufällig. Abhilfe: Text ohne Zahl und ``#klang:turmuhr`` (schlägt nach der
+  Spieluhr, app/src/abenteuer/ton/glockenschlag.ts);
+- **zufall**: eine Zufallszeile ``{~…}`` mit Tageszeit („gleich Nachtschicht“, „heute Abend“) ohne
+  Bedingung auf ``tageszeit`` (die App setzt sie beim Ansprechen, regeln/ortstreue.ts);
+- **ruecksprung**: in einem Knoten ein ``#uhr`` auf eine frühere Tageszeit als das ``#uhr`` davor,
+  ohne dass die Zeile einen neuen Tag erzählt. Die App stellt die Uhr nur vorwärts
+  (regeln/spieluhr.ts): ``#uhr:abend`` nach ``#uhr:nacht`` springt 21 Stunden weiter. Über Knoten
+  hinweg (in der Reihenfolge, in der das Spiel sie spielt) prüft das die Gesamtsimulation:
+  ``node pipeline/abenteuer/uhrfolge-lauf.cjs``.
+
 Aufruf: ``python -m pipeline.abenteuer.uhrstellen`` (Liste der Befunde und der gesetzten Stellen).
 """
 
@@ -17,10 +31,13 @@ import re
 import sys
 from pathlib import Path
 
+from pipeline.abenteuer.uhrstellen_mehr import weitere_befunde
+
 DIALOGE = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer" / "dialoge" / "de"
 ZEITWORTE = re.compile(
     r"(Am (nächsten )?(Abend|Morgen)|^\s*-?\s*(Abend|Nacht)\.|In der Nacht|Es wird dunkel|dämmert"
-    r"|Mitternacht|Sonnenuntergang|Sonnenaufgang|Sonne berührt den Rand)"
+    r"|Mitternacht|Sonnenuntergang|Sonnenaufgang|Sonne berührt den Rand"
+    r"|dunkel geworden|Nachmittag vergeht|Abendsonne|Laternen gehen an|gehen die Laternen an|Morgengrauen)"
 )
 LICHTWECHSEL = re.compile(r"#licht:(abend|nacht|tag)\b")
 
@@ -29,14 +46,17 @@ GEPRUEFT = {
     ("capital-arena-aussen.ink", "Die breite Treppe vor der Arena. Am Abend wird hier gefeiert"): (
         "Ortsbeschreibung bei jedem Besuch; „am Abend“ ist eine Ankündigung, nicht die Zeit"
     ),
-    ("cedar-creek-aussen.ink", "Mrs. Okafor hatte gesagt, eine halbe Stunde."): (
-        "folgt auf das Nachtstück mit #uhr:nacht; „nach Mitternacht“ ist schon Nacht"
-    ),
     ("cedar-creek-aussen.ink", "{nachtImLesesaal: Am Morgen liegt Nebel"): (
         "bedingter Satz im Steg-Alltag (bei jedem Besuch); setzte sonst immer den Morgen"
     ),
     ("cedar-creek-aussen.ink", "Der Steg liegt still in der Abendsonne."): (
-        "Steg-Alltag bei jedem Besuch nach Akt 1; Stimmung, keine Zeitansage der Geschichte"
+        "Steg-Alltag nach der Nadel; Cedar Creek außen steht nach Akt 1 immer im Abendlicht "
+        "(orte.json, licht_zustaende endeAkt1Gesehen: abend), davor führt der Steg zu ende_akt1 "
+        "mit #uhr:abend"
+    ),
+    ("maple-falls-wohnzimmer.ink", "Draußen ist es dunkel geworden."): (
+        "diner_abend folgt direkt auf diner_einladung, deren Weg ins Diner („Am Abend …“) die Uhr "
+        "mit #uhr:abend stellt"
     ),
     ("maple-falls-dachboden.ink", "Eine Figur steht anders als am Abend."): (
         "Epilog: „als am Abend“ blickt zurück; die Zeit setzt die Szene davor"
@@ -64,7 +84,7 @@ def befunde(ordner: Path = DIALOGE) -> list[str]:
             if any(datei.name == d and text.lstrip("- ").startswith(a) for d, a in GEPRUEFT):
                 continue
             ergebnis.append(f"{datei.name}:{nummer}: {text[:100]}")
-    return ergebnis
+    return ergebnis + weitere_befunde(ordner)
 
 
 def gesetzt(ordner: Path = DIALOGE) -> list[str]:

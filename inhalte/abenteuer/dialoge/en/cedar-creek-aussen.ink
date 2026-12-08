@@ -78,7 +78,7 @@ VAR briefKetteringZugestellt = false
 // spricht in dieser Szene nur am Plakat. Klang: Stille S12 (Turmuhr, vier Schläge), dann die
 // Musik der Karte.
 ~ ankunftCedarCreekGesehen = true
-{not schildCedarGesehen: Somewhere between the trees a clock strikes. Four times, slowly. #sprecher:erzaehler #klang:turmuhr4 #musik:aus #pause:3}
+{not schildCedarGesehen: Somewhere between the trees a clock strikes, slowly, stroke after stroke. #sprecher:erzaehler #klang:turmuhr #musik:aus #pause:3}
 Cedar Creek is smaller than Maple Falls and looks older. In the middle, where other towns have a church, stands the library. #sprecher:erzaehler #musik:karte #schwenk:mf2Bibliothek
 On its steps sit two children who look exactly alike, chess pieces in their hands and no board. #sprecher:erzaehler #schwenk:zwillinge
 I won! #sprecher:ivy #stimmung:laechelt
@@ -96,7 +96,7 @@ Mrs. Okafor is expecting us. The coach only comes tomorrow, with the bus. #sprec
 
 === plakat ===
 {not ankunftCedarCreekGesehen: -> ankunft}
-{nachtImLesesaal and not teamAngekommen: -> team_kommt}
+{nachtImLesesaal and not teamAngekommen and not endeAkt1Gesehen: -> team_kommt}
 A big, glossy poster: “Perfect Move – Chess for the Future. Coming soon to your town.” #sprecher:erzaehler
 On it, a child smiling into a screen. It is the only shiny thing for miles. #sprecher:erzaehler
 {abschiedGesehen: -> END}
@@ -220,7 +220,7 @@ For sixty years I believed that was advice about chess. #sprecher:okafor #stimmu
 // nicht mehr (sterne_angebot, okafor_bis_morgen; 19.11.2026), deshalb bleibt sie nie offen.
 === sterne_ende ===
 ~ sternennachtGesehen = true
-Mrs. Okafor had said half an hour. She stays until after midnight. #sprecher:erzaehler
+Mrs. Okafor had said half an hour. She stays until after midnight. #sprecher:erzaehler #uhr:1
 You count eleven shooting stars. #sprecher:erzaehler
 Dex's lamp goes out for good. Nobody misses it. #sprecher:erzaehler
 ~ setzeZustand("cedarCreek.okafor", 1.3, "zustand.schlechtGeschlafen")
@@ -498,7 +498,7 @@ Only on the way to the jetty, between the cedar hedges, do you hear Ambrose agai
 === bus_zurueck ===
 {
 - not ankunftCedarCreekGesehen: -> ankunft
-- nachtImLesesaal and not teamAngekommen: -> team_kommt
+- nachtImLesesaal and not teamAngekommen and not endeAkt1Gesehen: -> team_kommt
 - endeAkt1Gesehen:
     The bus to Maple Falls. The windows are golden in the evening light. #sprecher:erzaehler #klang:bus
 - nadelCedarCreek > 0:
@@ -567,7 +567,7 @@ The river path ends at the Cedar Creek bus stop. #sprecher:erzaehler
 // sieht dabei zum Bildschirm; Mama fragt weniger. Den Baumwitz sagt Ambrose nur hier (nicht mehr bei
 // der Ankunft in Akt 1). Musik: das Klavier von Cedar Creek mit gehendem Bass (Klangplan Akt 2).
 ~ aufbruchRivertonGesehen = true
-It has turned October. You took the bus as far as Cedar Creek and are standing on the jetty, where the creek runs into the forest. #sprecher:erzaehler
+It has turned October. You took the bus as far as Cedar Creek and are standing on the jetty, where the creek runs into the forest. #sprecher:erzaehler #uhr:morgen
 Juno holds out her phone. The same photo as on the bus: a meadow, a row of tables with screens. #sprecher:erzaehler
 She shows it to you every day. As if it might change if you look at it often enough. #sprecher:erzaehler
 We have to go there. Before it's gone. #sprecher:juno #stimmung:ueberrascht
@@ -597,26 +597,16 @@ She didn't ask why. She asks less these days. #sprecher:erzaehler
 // angekommen ist (cedarCreek.coachCedar, samCedar); teamAngekommen erst am Ende, sonst verschwänden
 // sie mitten im Gespräch, und am Schluss gehen sie zur Bibliothek.
 === team_kommt ===
-// Auftragslogik (1.12.2026): Wer den Clubkampf schon gespielt hat, hörte die Uhr dabei zwölf
-// schlagen (okafor_nadel); dann kommt der Bus nicht mehr „um acht“ und nicht mit „Morgen“.
-{nadelCedarCreek > 0:The clock strikes over the town. Out on the street, a bus finally rattles in, hours late.|The clock over the town strikes eight. Out on the street, a bus rattles in.} #sprecher:erzaehler #klang:bus
+Out on the street stands the bus from Maple Falls, its engine still ticking. #sprecher:erzaehler #klang:bus #uhr:morgen
 Then a two-finger whistle. #sprecher:erzaehler #klang:pfiff_finger #gehe:coachCedar>held;samCedar>held
-{nadelCedarCreek > 0:There you are, advance party! Flat tire just past the Widow. Is the library still standing?|Morning, advance party! Is the library still standing?} #sprecher:coachDelgado #stimmung:laechelt
+Morning, advance party! Is the library still standing? #sprecher:coachDelgado #stimmung:laechelt
 I slept on the bus. With my head on the chess case, and that thing is hard. #sprecher:sam #stimmung:laechelt
 * {sternennachtGesehen} [“We saw eleven shooting stars.”]
     Eleven? And I was asleep – typical. #sprecher:sam #stimmung:ueberrascht
 * [“We slept on mats. Between the shelves.”]
     Between books? I'd never have fallen asleep there. #sprecher:sam #stimmung:lacht
     Yes, I would. #sprecher:sam #stimmung:lacht
-// Lektorat 27.11.2026: Wer am Morgen zuerst zu Mrs. Okafor geht, hat den Clubkampf schon gespielt,
-// wenn der Bus kommt (okafor_clubkampf wartet nicht auf das Team). Dann kein „Clubkampf am Vormittag“.
--
-{nadelCedarCreek > 0:
-    You've already played? Without the whistle? #sprecher:coachDelgado #stimmung:laechelt #klang:pfiff
-    Then you'll show me the game in the library. Move by move. #sprecher:coachDelgado #stimmung:froh
-- else:
-    Club match this morning. Until then: clear heads, pieces sorted. #sprecher:coachDelgado #stimmung:froh #klang:pfiff
-}
+- Club match this morning. Until then: clear heads, pieces sorted. #sprecher:coachDelgado #stimmung:froh #klang:pfiff
 The bus waits until this evening. Mr. Kettering will drive us back. #sprecher:coachDelgado #stimmung:neutral
 ~ teamAngekommen = true
 // Gehdauer (gehdauer.py, 3.12.2026): Der Weg zur Bibliothekstür ist bis zu 32 Felder lang; als letzte
@@ -632,7 +622,7 @@ The coach and Sam walk ahead to the library. #sprecher:erzaehler #gehe:coachCeda
 === kettering ===
 // Lektorat der Lesefassung, 17.11.2026: Am Samstagmorgen kommt zuerst der Bus mit dem Team. Sonst las
 // Mr. Kettering an der Haltestelle Zeitung, und gleich darauf klapperte sein Bus erst heran.
-{nachtImLesesaal and not teamAngekommen: -> team_kommt}
+{nachtImLesesaal and not teamAngekommen and not endeAkt1Gesehen: -> team_kommt}
 {saeckeBriefe and not briefKetteringZugestellt: -> kettering_brief}
 {
 - nadelIronwood > 0: -> kettering_d

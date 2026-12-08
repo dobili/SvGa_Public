@@ -87,3 +87,39 @@ def test_beamen_und_vorbeilauf():
 def test_tessa_laeuft_vorbei():
     """Tessas drei Stufen: kein Befund mehr, keine von ihnen springt mit #stelle."""
     assert not [f for f in funde() if f.figur.startswith("tessa") and f.pruefung != "umschlag"]
+
+
+def test_erzaehlter_abgang_ohne_gehe():
+    """Spieltest Akt 1 (7.12.2026, Bündel 4): „Ihre Schritte auf der Wendeltreppe“ ohne ``#gehe`` ist
+    ein Befund, mit ``#gehe`` in dieser Zeile nicht; „wo die Straße verschwindet“ nach Ambrose nicht."""
+    from types import SimpleNamespace as N
+
+    from pipeline.abenteuer.auftritt import Fund
+    from pipeline.abenteuer.auftritt_vorbei import abgaenge
+
+    def einstieg(*texte):
+        zeilen = [N(text=t, knoten="ordnen_fertig") for t in [*texte, "* [Den Karton öffnen]"]]
+        return N(
+            dialog="cedar-creek-archiv.ordnen_fertig",
+            karte="cedarCreek.archiv",
+            ort="cedarCreek",
+            zeilen=zeilen,
+        )
+
+    lage = Kartenlage({}, {"okaforArchiv"})
+    angaben = {("cedarCreek", "okaforArchiv"): {"name": "figur.okafor.name", "wenn": "nicht archivGeordnet"}}
+    namen = {"Mrs. Okafor": {"okafor"}}
+    sprich = "Ich muss nach oben. #sprecher:okafor"
+    ohne = einstieg(sprich, "Ihre Schritte auf der Wendeltreppe. Dann nichts mehr. #sprecher:erzaehler")
+    mit = einstieg(
+        sprich, "Ihre Schritte auf der Wendeltreppe. #sprecher:erzaehler #gehe:okaforArchiv>kellerAusgang"
+    )
+    strasse = einstieg(
+        sprich, "Ambrose ist still. Er sieht nach Osten, wo die Straße verschwindet. #sprecher:erzaehler"
+    )
+
+    def pruefe(e):
+        return [f.figur for f in abgaenge(e, lage, angaben, namen, Fund, gesetzte_variablen, lambda w: set())]
+
+    assert pruefe(ohne) == ["okaforArchiv"]
+    assert pruefe(mit) == [] and pruefe(strasse) == []

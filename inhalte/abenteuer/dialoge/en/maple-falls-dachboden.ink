@@ -49,6 +49,7 @@ VAR reiheSamBestanden = false
 VAR reiheJunoBestanden = false
 VAR nadelMapleFalls = 0
 VAR endeAkt1Gesehen = false
+VAR ankunftCedarCreekGesehen = false
 // Ergänzt nach dem Roman zu Akt 1 (13.11.2026): ersterAbendGesehen setzt maple-falls-wohnzimmer.ink,
 // ersteNachtGesehen diese Datei (Szene akt1.ersteNacht).
 VAR ersterAbendGesehen = false
@@ -301,6 +302,7 @@ I have tried. #sprecher:ambrose #stimmung:still
 - nadelMapleFalls == 0: The coach is waiting. #sprecher:ambrose #stimmung:laechelt
 - not kenntHale: A pin on your collar. In my day there was wine for that; for you there's lemonade. #sprecher:ambrose #stimmung:lacht
 - endeAkt1Gesehen: The road goes on, but not today. Get some rest. #sprecher:ambrose #stimmung:laechelt
+- ankunftCedarCreekGesehen: Cedar Creek. A clock you can hear through the ceiling, and a woman who reads footnotes. Your team is waiting there, child. #sprecher:ambrose #stimmung:nachdenklich
 - else: Cedar Creek? I've never heard the name. #sprecher:ambrose #stimmung:lacht
 Though I was, admittedly, indisposed for a while. #sprecher:ambrose #stimmung:lacht
 }

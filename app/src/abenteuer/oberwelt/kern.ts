@@ -187,10 +187,10 @@ export function useOberweltkern(): Oberweltkern {
   const [licht, setzeLicht] = useState<Licht>(() => lichtAus(null));
   const [aufbau, setzeAufbau] = useState(0);
   const spiel = useRef<Phaser.Game | null>(null);
+  // Nur `merke` setzt den Stand und führt die Referenz gleich mit. Ein Effekt, der sie auf den
+  // Stand des Zeichnens zurücksetzte, lief nach den Effekten der Kinder und warf deren Schreiben
+  // weg („Deine ersten Münzen“ kam zweimal, 7.12.2026).
   const standRef = useRef(stand);
-  useEffect(() => {
-    standRef.current = stand;
-  }, [stand]);
   const welt = geladeneWelt && geladeneWelt.kennung === stand?.position.karte ? geladeneWelt : null;
   const weltRef = useRef<Weltdaten | null>(null);
   useEffect(() => {
@@ -205,13 +205,20 @@ export function useOberweltkern(): Oberweltkern {
   // begonnen hatte (Affentest 14.11.2026: Reise im alten Tab, `laufendePartie` weg). Eigene
   // Stände kommen als dasselbe Objekt zurück und ändern nichts. Die Hülle zeichnet die Oberwelt
   // bei jeder Änderung des Spielstands neu; deshalb genügt das Lesen beim Zeichnen.
+  // Solange eigene Schreibvorgänge laufen, kann der Speicher noch einen älteren Stand zeigen; den
+  // nicht übernehmen (Probe 8.12.2026: „Münzen erklärt“ ging beim Laden der Karte verloren).
   const aussen = dienste.liesStand();
+  const offeneSchreibvorgaenge = useRef(0);
   useEffect(() => {
+    if (offeneSchreibvorgaenge.current > 0) return;
     if (aussen && aussen !== standRef.current) merke(aussen);
   }, [aussen]);
   const schreibe = (neu: Abenteuerstand) => {
     merke(neu);
-    void dienste.schreibeStand(neu);
+    offeneSchreibvorgaenge.current += 1;
+    void dienste.schreibeStand(neu).finally(() => {
+      offeneSchreibvorgaenge.current -= 1;
+    });
   };
   const k: Oberweltkern = {
     dienste,

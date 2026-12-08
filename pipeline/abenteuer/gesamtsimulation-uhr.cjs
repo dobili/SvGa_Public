@@ -235,14 +235,25 @@ function angesprochen(st, objekt) {
   return st;
 }
 
-/** `#uhr:…` aus Ink: die Uhr auf diese Stunde (nur mit Uhr). */
+/** Nachlauf nach dem Ziel einer Phase wie NACHLAUF_STUNDEN in regeln/spieluhr.ts. */
+const NACHLAUF_STUNDEN = 3;
+
+/**
+ * `#uhr:…` aus Ink: die Uhr auf diese Stunde (nur mit Uhr), wie uhrNachAngabe in regeln/spieluhr.ts:
+ * Ein Name lässt die Uhr in derselben Phase und kurz nach seinem Ziel stehen (Spieltest Akt 1,
+ * 7.12.2026: `#uhr:abend` um 22 Uhr ist noch derselbe Abend). Beispiel: 22, „abend“ → bleibt 22.
+ */
 function stelleUhr(st, tags) {
   if (st.stunde === null || st.stunde === undefined) return;
   for (const tag of tags || []) {
     const m = /^uhr:(\w+)$/.exec(tag.trim());
     if (!m) continue;
-    const ziel = ZIELE[m[1]] ?? Number(m[1]);
-    if (Number.isInteger(ziel)) st.stunde = ziel % STUNDEN;
+    const name = ZIELE[m[1]];
+    const ziel = name ?? Number(m[1]);
+    if (!Number.isInteger(ziel)) continue;
+    const danach = (st.stunde - ziel + STUNDEN) % STUNDEN;
+    const bleibt = name !== undefined && (phase(st.stunde) === phase(ziel) || danach <= NACHLAUF_STUNDEN);
+    if (!bleibt) st.stunde = ziel % STUNDEN;
   }
 }
 

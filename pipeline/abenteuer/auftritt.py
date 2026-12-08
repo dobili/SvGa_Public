@@ -33,6 +33,7 @@ Geprüft wird jeder Dialog von seinem Einstieg auf jeder Karte aus (wie anwesenh
 7. **beamt** (28.11.2026, auftritt_vorbei.py): ``#stelle`` versetzt eine Figur, die sichtbar dasteht
    (Tessa sprang beim Ansprechen weg). Prüfung 2 kennt dort auch „läuft vorbei“, „kommt entgegen“.
    Figuren mit Vorbeilauf (``auftritt.vorbei``) zählen wie Wartende; ihr Merker schlägt um.
+8. **abgang** (7.12.2026, auftritt_vorbei.py): erzählter Abgang ohne ``#gehe`` (Prüfung 8 dort).
 
 Jeder Befund ist behoben oder steht mit Grund in ``auftritt_geprueft.GEPRUEFT``. Dauertest:
 pipeline/tests/test_abenteuer_auftritt.py („0 Befunde“). Aufruf:
@@ -47,7 +48,7 @@ from pathlib import Path
 
 from pipeline.abenteuer.anwesenheit import lade_welt
 from pipeline.abenteuer.auftritt_geprueft import GEPRUEFT
-from pipeline.abenteuer.auftritt_vorbei import AUFTRITT, beamen, wartet_oder_vorbei
+from pipeline.abenteuer.auftritt_vorbei import AUFTRITT, abgaenge, beamen, wartet_oder_vorbei
 from pipeline.abenteuer.bedingung import erfuellt
 from pipeline.abenteuer.bedingung import variablen as bedingungsvariablen
 from pipeline.abenteuer.figurenort import DATEN, _fluss, lade_orte
@@ -351,6 +352,7 @@ def funde(daten: Path = DATEN) -> list[Fund]:
             *_ausgaenge(e, lage, angaben),
             *_sprechen_vorher(e, lage, angaben),
             *beamen(e, lage, angaben, Fund),
+            *abgaenge(e, lage, angaben, namen, Fund, gesetzte_variablen, bedingungsvariablen),
         ]:
             einmal.setdefault(fund.schluessel, fund)
     for fund in _wartende(alle, lagen, orte):

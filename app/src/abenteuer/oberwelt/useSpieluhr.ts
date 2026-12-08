@@ -16,6 +16,7 @@ import { rueckeVor, spielminuteJetzt } from "../regeln/spieluhr";
 import type { Oberweltkern } from "./kern";
 import { lichtschritt } from "./tageslicht";
 import { lichtJetzt } from "./uhrtoenung";
+import { setzeSpielminutenquelle } from "../ton/glockenschlag";
 
 /** Takt der Uhr in echten Millisekunden. */
 const TAKT_MS = 1000;
@@ -33,6 +34,14 @@ export function useSpieluhr(k: Oberweltkern, frei: boolean): void {
   useEffect(() => {
     freiRef.current = frei;
   }, [frei]);
+  // Die Turmuhr schlägt nach dieser Uhr (ton/glockenschlag.ts, Spieltest Akt 1, 7.12.2026).
+  useEffect(() => {
+    setzeSpielminutenquelle(() => {
+      const stand = k.standRef.current;
+      return stand ? spielminuteJetzt(stand) : null;
+    });
+    return () => setzeSpielminutenquelle(null);
+  }, [k]);
   useEffect(() => {
     let letzt = performance.now();
     let offen = 0;

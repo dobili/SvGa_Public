@@ -21,6 +21,9 @@ EXTERNAL gibKarte(kennung)
 EXTERNAL gibFund(kennung)
 EXTERNAL oeffneLaden(kennung)
 
+// Ortstreue (28.11.2026): Tageszeit beim Ansprechen (regeln/ortstreue.ts); Ezras Marshmallows
+// „für heute Abend“ nicht mitten in der Nacht (uhrstellen_mehr.py, zufall, 7.12.2026).
+VAR tageszeit = "tag"
 VAR held = "Du"
 VAR ankunftCampGesehen = false
 VAR ezraGetroffen = false
@@ -138,7 +141,7 @@ Ich hab ein Brett im Rucksack. Räuberschach, jetzt gleich? #sprecher:ezra #stim
 -> END
 
 === ezra_alltag ===
-{~Kanus nur mit Weste! Auch du, {held}!|Am Kiosk gibt's Limo und Marshmallows. Die Marshmallows sind für heute Abend.|Lou hat gestern im Räuberschach die Dame im ersten Zug verschenkt, absichtlich. Genial.} #sprecher:ezra #stimmung:laechelt
+{~Kanus nur mit Weste! Auch du, {held}!|Am Kiosk gibt's Limo und Marshmallows. {tageszeit == "nacht":Die Marshmallows sind schon alle.|Die Marshmallows sind für heute Abend.}|Lou hat gestern im Räuberschach die Dame im ersten Zug verschenkt, absichtlich. Genial.} #sprecher:ezra #stimmung:laechelt
 + {lagerfeuerGesehen} [„Spielen wir Tandem?“]
     -> tandem_angebot
 + [„Eine Runde Räuberschach?“]

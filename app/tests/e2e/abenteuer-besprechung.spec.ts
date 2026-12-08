@@ -166,6 +166,25 @@ async function besprechungAblaufen(seite: Page): Promise<void> {
   expect(b && brett && (b.y + b.height <= brett.y + 1 || b.x >= brett.x + brett.width - 1)).toBe(
     true,
   );
+  // Feste Höhe (8.12.2026): Das Brett springt beim Blättern nicht, auch an Halbzügen ohne Satz
+  // und ohne „Soll ich es dir zeigen?“.
+  // Lage im Dokument: Playwright rollt vor einem Klick die Knöpfe ins Bild, das zählt nicht.
+  const brettOben = async () =>
+    ((await seite.locator(".abenteuer-huelle .brett").first().boundingBox())?.y ?? -1) +
+    (await seite.evaluate(() => window.scrollY));
+  const obenMitSatz = await brettOben();
+  const schritte = [
+    ["zurueck", "Halbzug 5 von 7"],
+    ["zurueck", "Halbzug 4 von 7"],
+    ["vor", "Halbzug 5 von 7"],
+    ["vor", "Halbzug 6 von 7"],
+  ] as const;
+  for (const [knopf, ziel] of schritte) {
+    await seite.getByTestId(`abenteuer-besprechung-${knopf}`).click();
+    await expect(stand).toHaveText(ziel);
+    await expect(blase).toBeVisible();
+    expect(Math.abs((await brettOben()) - obenMitSatz)).toBeLessThan(1);
+  }
   // Bis zum Ende: Schluss nach der Niederlage, dann „Fertig“ zurück in die Welt.
   await seite.getByTestId("abenteuer-besprechung-vor").click();
   await expect(stand).toHaveText("Halbzug 7 von 7");

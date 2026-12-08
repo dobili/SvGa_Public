@@ -283,3 +283,15 @@ export function zeigsatz(k: Besprechungskontext, folge: string): string {
   const schluessel = zieheAus([gruppe], 0, k.partiekennung);
   return schluessel ? tSpiel(schluessel, { folge }) : folge;
 }
+
+/** Ruhige Zeile, wenn es weder Satz noch Zug gibt. */
+export const RUHIGE_ZEILE = "…";
+
+/**
+ * Der längste der Sätze (nach Zeichen), Maß für die Höhe der Blase.
+ * Beispiel: ["Schau mal.", "Hier hast du die Dame eingestellt."] → der zweite.
+ * Sonderfall: leere Liste → die ruhige Zeile.
+ */
+export function laengsterSatz(saetze: readonly string[]): string {
+  return saetze.reduce((a, s) => (s.length > a.length ? s : a), RUHIGE_ZEILE);
+}

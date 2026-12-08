@@ -7,8 +7,7 @@
 
 /* Hoch: Brett und Spalte stehen als Inhalt der Hülle untereinander (huellenlage.css); die Blase
    rückt vor das Brett. Quer steht sie ohnehin oben in der rechten Spalte. */
-.abenteuer-huelle-besprechung .abenteuer-besprechung-blase,
-.abenteuer-huelle-besprechung .abenteuer-besprechung-still {
+.abenteuer-huelle-besprechung .abenteuer-besprechung-blase {
   order: -1;
 }
 
@@ -27,8 +26,30 @@
   animation: abenteuer-moment-ein 0.4s ease-out;
 }
 
+/* Feste Höhe (8.12.2026): Der längste Satz liegt unsichtbar in derselben Rasterzelle wie der
+   sichtbare; höchstens vier Zeilen, längere rollen. Die Blase blendet nicht bei jedem Halbzug neu
+   ein, weil sie immer steht. */
+.abenteuer-besprechung-zeilen {
+  display: grid;
+  flex: 1;
+}
+
 .abenteuer-besprechung-blase p {
+  grid-area: 1 / 1;
   margin: 0;
+  line-height: 1.35;
+  max-height: calc(4 * 1.35em);
+  overflow-y: auto;
+}
+
+.abenteuer-besprechung-blase .abenteuer-besprechung-mass {
+  visibility: hidden;
+  overflow: hidden;
+}
+
+/* Ohne eigenen Satz: der Zug in Worten, gedämpft. */
+.abenteuer-besprechung-blase[data-ruhig="ja"] .abenteuer-besprechung-satz {
+  opacity: 0.55;
 }
 
 .abenteuer-besprechung-blase strong {
@@ -45,10 +66,9 @@
   font-style: italic;
 }
 
-/* Leere Stelle: Platz halten, damit das Brett beim Blättern nicht springt. */
-.abenteuer-besprechung-still {
-  min-height: 3.5em;
-  margin: 0;
+/* Platzhalter für „Soll ich es dir zeigen?“ an Stellen ohne Folge (Besprechung.tsx). */
+.abenteuer-besprechung-zeigeplatz {
+  visibility: hidden;
 }
 
 .abenteuer-besprechung-momente {

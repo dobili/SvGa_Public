@@ -122,9 +122,8 @@ function partiezugAus(roh: unknown): Partiezug | null {
   const fehler = auswahl([...FEHLERARTEN, ...BLINDE_FEHLERARTEN], roh.fehler) ?? null;
   const verlust = istZahl(roh.verlust) ? roh.verlust : 0;
   const stufe = auswahl(STUFENNUMMERN, roh.stufe);
-  return stufe
-    ? { san: roh.san, von, quelle, fehler, verlust, stufe }
-    : { san: roh.san, von, quelle, fehler, verlust };
+  const uhrMs = istZahl(roh.uhrMs) && roh.uhrMs >= 0 ? { uhrMs: Math.round(roh.uhrMs) } : {};
+  return { san: roh.san, von, quelle, fehler, verlust, ...(stufe ? { stufe } : {}), ...uhrMs };
 }
 
 /** Stufen je Phase; ältere Stände (vor 0.2.40) ohne diese Angabe bekommen überall die Stufe. */

@@ -197,6 +197,8 @@ export interface Partiezug {
   readonly verlust: number;
   /** Bei Zügen der Engine: die Stufe, mit der sie diesen Zug gespielt hat. */
   readonly stufe?: Stufennummer;
+  /** Restzeit des Ziehenden beim Ziehen, vor dem Zuschlag (spiel/zugzeiten.ts); ohne Uhr fehlt sie. */
+  readonly uhrMs?: number;
 }
 
 export interface Partie {

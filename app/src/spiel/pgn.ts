@@ -4,11 +4,13 @@
  * Rolle im Gesamtbild: Der Leser kann seine Partie kopieren oder als Datei sichern und in
  * anderen Programmen öffnen. Die Züge stehen in der international üblichen Schreibweise (englische
  * Buchstaben), damit jedes Programm sie lesen kann. Absichtliche Fehler der Engine stehen als
- * Kommentar hinter dem Zug.
- * Abhängigkeiten: spiel/partie.ts, spiel/ergebnis.ts.
+ * Kommentar hinter dem Zug, seit 0.3 auch der Uhrstand nach dem Zug als „[%clk 0:04:32]“ wie bei
+ * Lichess (spiel/zugzeiten.ts; Wunsch des Autors, 8.12.2026), den andere Programme anzeigen.
+ * Abhängigkeiten: spiel/partie.ts, spiel/ergebnis.ts, spiel/zugzeiten.ts.
  */
 import { pgnErgebnis } from "./ergebnis";
 import { stellungen, type Partie } from "./partie";
+import { uhrNachZug } from "./zugzeiten";
 
 /** Kopfangaben, die die Oberfläche in der Sprache des Lesers liefert. */
 export interface Pgnkopf {
@@ -47,6 +49,9 @@ export function namenNachFarbe(partie: Partie, farbnamen: Spielernamen): Spieler
 const GRUNDSTELLUNG = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 /** Zeilenlänge der Zugfolge, wie im PGN-Standard empfohlen. */
 const ZEILENLAENGE = 80;
+const SEKUNDE_MS = 1000;
+const MINUTE_S = 60;
+const STUNDE_S = 3600;
 
 function kopfzeile(name: string, wert: string): string {
   return `[${name} "${wert.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"]`;
@@ -60,15 +65,33 @@ function zugtext(
 ): string[] {
   const alle = stellungen(partie);
   const teile: string[] = [];
+  let nachKommentar = false;
   partie.zuege.forEach((zug, index) => {
     const [, seite = "w", , , , nummer = "1"] = (alle[index] ?? "").split(" ");
     if (seite === "w") teile.push(`${nummer}.`);
-    else if (index === 0 || kommentare.has(index - 1)) teile.push(`${nummer}...`);
+    else if (index === 0 || nachKommentar) teile.push(`${nummer}...`);
     teile.push(zug.san + (zeichen.get(index) ?? ""));
-    const kommentar = kommentare.get(index);
-    if (kommentar) teile.push(`{${kommentar.replace(/[{}]/g, "")}}`);
+    const kommentar = zugkommentar(uhrNachZug(partie, index), kommentare.get(index));
+    if (kommentar) teile.push(`{${kommentar}}`);
+    nachKommentar = kommentar !== null;
   });
   return teile;
+}
+
+/** Uhrstand als „[%clk 0:04:32]“ (Stunden, Minuten, Sekunden wie bei Lichess). */
+function clk(ms: number): string {
+  const sekunden = Math.floor(ms / SEKUNDE_MS);
+  const zwei = (zahl: number) => String(zahl).padStart(2, "0");
+  const stunden = Math.floor(sekunden / STUNDE_S);
+  const minuten = Math.floor((sekunden % STUNDE_S) / MINUTE_S);
+  return `[%clk ${stunden}:${zwei(minuten)}:${zwei(sekunden % MINUTE_S)}]`;
+}
+
+/** Kommentar hinter einem Zug: Uhrstand und Text, ohne geschweifte Klammern; null ohne beides. */
+function zugkommentar(uhrMs: number | null, text: string | undefined): string | null {
+  const teile = [uhrMs === null ? "" : clk(uhrMs), (text ?? "").replace(/[{}]/g, "")];
+  const kommentar = teile.filter((teil) => teil.length > 0).join(" ");
+  return kommentar.length > 0 ? kommentar : null;
 }
 
 /** Bricht die Wörter in Zeilen bis zur empfohlenen Länge um. */

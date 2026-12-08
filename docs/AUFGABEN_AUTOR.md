@@ -723,6 +723,12 @@ einige Sekunden.
       Regel: Nur herabstufen, nie hinauf, erst ab 20 eigenen Zügen, Grenzen wie bei der Uhrwahl
       (Schnitt je Zug mal 40 Züge: unter 8 Minuten Blitz, unter 25 Schnellschach). Gilt auch für
       Partien gegen Bots aus dem Abenteuer, die für die App zählen.
+- [ ] N3045. **Uhrstand je Zug:** Nach einer Partie mit Uhr in der Zugliste zurückgehen: Zeigen
+      die Uhren über und unter dem Brett den Stand nach dem gezeigten Zug? In der Zeitleiste der
+      Auswertung trägt jede Momentkarte klein „4:32 auf der Uhr · 3 s überlegt“; passt das zu
+      dem, was du gespielt hast? Beim PGN-Export steht hinter jedem Zug {[%clk 0:04:32]}; Lichess
+      zeigt das beim Einlesen als Uhr an. Gilt nur für Partien, die ab dieser Version gespielt
+      werden.
 
 ### App: Varianten
 

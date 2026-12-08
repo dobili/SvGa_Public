@@ -22,6 +22,13 @@ Abenteuer, die für die App zählen.
 - Die Klasse wird am Ende festgelegt; ein späteres Umschalten ändert alte Partien nicht.
 - Die Partienliste zeigt „gewertet als Blitz“, wenn herabgestuft wurde.
 
+Dazu (Wunsch des Autors, 8.12.2026): Jeder Zug speichert die Restzeit des Ziehenden beim Ziehen
+(`Partiezug.uhrMs`, spiel/ablauf.ts; auch die simulierte Zeit des Bots). Daraus rechnet
+spiel/zugzeiten.ts die Uhr beim Nachspielen einer beendeten Partie, die Zeile „4:32 auf der Uhr
+· 3 s überlegt“ in den Momentkarten und den Uhrstand im PGN-Export ([%clk] nach dem Zuschlag wie
+bei Lichess). Das Feld ist optional; ältere Partien laden wie bisher und zeigen keine Zeiten. Der
+Autor erlaubt Änderungen am Speicherformat, solange es nur Beta-Tester gibt.
+
 ## Selbst geprüft (5.12.2026)
 
 Wunsch des Autors (5.12.2026): möglichst viele Punkte in docs/AUFGABEN_AUTOR.md selbst prüfen.

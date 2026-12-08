@@ -136,7 +136,7 @@
 {"datei":"maple-falls-clubraum","zeile":166,"knoten":"pause_vor_clubkampf","karte":"mapleFalls.clubraum","nr":0,"wer":"junoClub","ziel":"held","zusatz":[],"start":[[22,8]],"held":[[14,4],[15,3],[15,5],[16,4]],"lagen":{}},
 {"datei":"maple-falls-clubraum","zeile":195,"knoten":"coach_nach_sieg","karte":"mapleFalls.clubraum","nr":0,"wer":"junoClub","ziel":"held","zusatz":[],"start":[[22,8]],"held":[[14,4],[15,3],[15,5],[16,4]],"lagen":{}},
 {"datei":"maple-falls-clubraum","zeile":196,"knoten":"coach_nach_sieg","karte":"mapleFalls.clubraum","nr":0,"wer":"sam","ziel":"held","zusatz":[],"start":[[5,8]],"held":[[14,4],[15,3],[15,5],[16,4]],"lagen":{"junoClub":[[14,5],[15,6],[16,3],[16,5]]}},
-{"datei":"maple-falls-clubraum","zeile":274,"knoten":"pratt_und_heimweg","karte":"mapleFalls.clubraum","nr":0,"wer":"prattClub","ziel":"schule","zusatz":[],"start":[[10,12]],"held":[[14,4],[15,3],[15,5],[16,4]],"lagen":{}},
+{"datei":"maple-falls-clubraum","zeile":274,"knoten":"pratt_und_heimweg","karte":"mapleFalls.clubraum","nr":0,"wer":"prattClub","ziel":"schule","zusatz":[],"start":[[12,13]],"held":[[14,4],[15,3],[15,5],[16,4]],"lagen":{}},
 {"datei":"maple-falls-clubraum","zeile":357,"knoten":"sam_klagt","karte":"mapleFalls.clubraum","nr":0,"wer":"junoClub","ziel":"held","zusatz":[],"start":[[22,8]],"held":[[4,8],[5,7],[5,9],[6,8]],"lagen":{}},
 {"datei":"maple-falls-clubraum","zeile":425,"knoten":"sam_nach_revanche","karte":"mapleFalls.clubraum","nr":0,"wer":"junoClub","ziel":"held","zusatz":[],"start":[[22,8]],"held":[[4,8],[5,7],[5,9],[6,8]],"lagen":{}},
 {"datei":"maple-falls-clubraum","zeile":494,"knoten":"victor_trifft","karte":"mapleFalls.clubraum","nr":0,"wer":"haleClub","ziel":"18,5","zusatz":[],"start":[[18,5]],"held":[[13,14],[14,14]],"lagen":{}},

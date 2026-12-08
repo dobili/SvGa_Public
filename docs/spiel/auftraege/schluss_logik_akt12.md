@@ -183,6 +183,11 @@ Erledigt:
   Erikas Rad, Jo auf dem Skateboard (ambrose-blick), Schild „am Tresen“, Wasserfleck „an der Wand“,
   Kellertür mit Riegel und Zettel. Uhr 22 → 19 bei „Es wird dunkel“ war schon mit DUNKEL_BIS
   behoben, Juno beim Aufbruch mit der Begleiterregel cedarCreek.
+- **Nachzügler Akt 1 (S3 und S5):** Mr. Pratt steht im Clubraum an der Doppeltür (12,13, Blick zu
+  den Pokalen), der Schwenk geht auf ihn; der Bus in der Grundfassung von Cedar Creek steht erst ab
+  `endeAkt1Gesehen` (in Akt 1 fährt Mr. Kettering nur samstags, der Samstag hat seine eigene
+  Fassung). Nebel „am Morgen“ nur bei `tageszeit == "morgen"`; Wolff grüßt nach der Tageszeit
+  (`VAR tageszeit` in herausforderer-2).
 - **Mama und die Frühschicht (Akt 2 C):** `#uhr:15+1` mit „Am nächsten Nachmittag“, statt eines
   stillen Tagessprungs.
 

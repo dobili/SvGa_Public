@@ -483,7 +483,7 @@ Does it hop straight now or crooked? Show me again, okay? #sprecher:lily #stimmu
 Late August. Three days of packing, one long day in the car. #sprecher:erzaehler #bild:einzug_fahrt #musik:aus
 Past the Maple Falls town sign, water is rushing somewhere. #sprecher:erzaehler
 Birch Lane. An old wooden house with a porch, a maple in front whose leaves are already red at the edges. #sprecher:erzaehler #bild:einzug_haus #schwenk:haustuer
-The moving truck stands at the curb with its tailgate open. #sprecher:erzaehler #schwenk:fz11LkwRechts
+The moving truck stands at the curb with its tailgate open. #sprecher:erzaehler #bild:einzug_haus #schwenk:fz11LkwRechts
 Mom turns off the engine. Then the two of you stand in front of the house. #sprecher:erzaehler #bild:aus #schwenk:held
 This is it. Our house. #sprecher:mutter #stimmung:muede
 I know it's not the old apartment. But it has a yard. #sprecher:mutter #stimmung:laechelt
@@ -493,7 +493,7 @@ And an attic as big as our whole old kitchen. #sprecher:mutter #stimmung:laechel
 * [“Are we staying this time?”]
     This time we're staying. The house is ours now. #sprecher:mutter #stimmung:laechelt
 The bank sees it a little differently. #sprecher:mutter #stimmung:laechelt
-- The moving truck is already half empty. Everything's a little crooked today. #sprecher:erzaehler
+- The movers carry the sofa inside, crooked, like everything today. #sprecher:erzaehler #bild:einzug_sofa
 Grab a box, any box. We'll go in together. #sprecher:mutter #stimmung:muede
 -> einleitung_hinein
 

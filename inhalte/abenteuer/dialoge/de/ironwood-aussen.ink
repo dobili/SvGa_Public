@@ -183,7 +183,8 @@ Eine Stadt aus Glas. Wie man wohl darin Schach spielt? #sprecher:ambrose #stimmu
 
 === bus_silicon_bay_einsteigen ===
 * [Einsteigen]
-    Der Bus fährt los, die Schnellstraße entlang nach Süden. Der Schnee bleibt hinter euch zurück, bis an der Küste nur noch Sand und Palmen am Straßenrand stehen, vor einer Raststätte vor der Stadt aus Glas. #sprecher:erzaehler #szenenbild:fernbusWinter
+    Der Bus fährt los, die Schnellstraße entlang nach Süden. Der Schnee bleibt hinter euch zurück. #sprecher:erzaehler #szenenbild:fernbusWinter
+    An der Küste stehen nur noch Sand und Palmen am Straßenrand, vor einer Raststätte vor der Stadt aus Glas. #sprecher:erzaehler #szenenbild:fernbusKueste
     ~ reise("wegIronwoodSilicon.raststaette", "start")
     -> END
 * [Noch nicht]

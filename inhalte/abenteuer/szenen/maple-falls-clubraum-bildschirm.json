@@ -922,8 +922,8 @@
     },
     {
       "name": "prattClub",
-      "feld": [10, 12],
-      "blick": "oben"
+      "feld": [12, 13],
+      "blick": "links"
     }
   ],
   "belebung": [

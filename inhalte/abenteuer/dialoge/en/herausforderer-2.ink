@@ -21,6 +21,8 @@
 EXTERNAL beginnePartie(begegnung)
 
 VAR held = "Du"
+// Tageszeit beim Ansprechen (App, regeln/ortstreue.ts): Wolffs Gruß (Spieltest 8.12.2026, Bündel B).
+VAR tageszeit = "tag"
 // Aus maple-falls-dachboden.ink, port-delacroix-turnhalle.ink, weg-delacroix-desert.ink und
 // capital-arena-aussen.ink: Wann Ambrose da ist. Hier nur gelesen.
 VAR ersteLektionBesprochen = false
@@ -591,8 +593,8 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_herr_wolff_erst ===
 ~ getroffenBotHerrWolff = true
-An elderly gentleman stands in his front yard and nods to you. #sprecher:erzaehler
-Wolff, good day. My great-grandfather came here from Germany a hundred years ago. #sprecher:botHerrWolff #stimmung:laechelt
+An elderly gentleman with garden shears nods to you over the hedge. #sprecher:erzaehler
+{tageszeit == "morgen":Wolff, good morning.|{tageszeit == "abend" or tageszeit == "nacht":Wolff, good evening.|Wolff, good day.}} My great-grandfather came here from Germany a hundred years ago. #sprecher:botHerrWolff #stimmung:laechelt
 In his suitcase he had three shirts and a chessboard. I still have the board. #sprecher:botHerrWolff #stimmung:laechelt
 I play without tricks, I just go for it. My grandson Tom charges ahead; I don't. #sprecher:botHerrWolff #stimmung:laechelt
 -> bot_herr_wolff_rat ->

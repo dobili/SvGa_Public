@@ -91,7 +91,7 @@ Only the porches I recognize. You sit on a porch the same way in every century. 
 === blick_mapleFalls_park_skater ===
 {ambroseFehlt(): -> END}
 A river, an oak, a bench. That's what a place looks like where one may lose in peace. #sprecher:ambrose #stimmung:laechelt
-And over there a child is standing on a board with wheels. Good heavens, it doesn't even fall. #sprecher:ambrose #stimmung:ueberrascht
+And that child over there has scrapes on both knees and laughs anyway. Good heavens. #sprecher:ambrose #stimmung:ueberrascht
 * [That's a skateboard. #gedanke]
     A board you ride instead of thinking. I'll stick with mine. #sprecher:ambrose #stimmung:lacht
 * [Is the river like the Mississippi? #gedanke]

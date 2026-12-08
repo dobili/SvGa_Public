@@ -302,7 +302,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 === bot_erik_erst ===
 ~ getroffenBotErik = true
 A young woman with an orange bun, glasses and a green T-shirt shifts impatiently from one foot to the other. #sprecher:erzaehler
-Erika! Quick, quick. I'm on a bike tour up the river and just taking a short break here. #sprecher:botErik #stimmung:lacht
+Erika! Quick, quick. I'm hiking up the river and just taking a short break here. #sprecher:botErik #stimmung:lacht
 Same at the board: move, attack, straight at your king. I often don't see your threats while I'm at it. #sprecher:botErik #stimmung:laechelt
 My big sister Mara measures the river in the gauge house in Riverton. She says I should brake. I never brake. #sprecher:botErik #stimmung:lacht
 -> bot_erik_rat ->
@@ -708,7 +708,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_luca_erst ===
 ~ getroffenBotLuca = true
-A young man is leafing through a thick opening book, following the moves with his finger. #sprecher:erzaehler
+A young man is muttering moves to himself and counting them off on his fingers. #sprecher:erzaehler
 Luca. I study in the city and I'm spending the holidays with my aunt. Out here it's quiet enough to study. #sprecher:botLuca #stimmung:laechelt
 I've studied lots of openings and know early on what I want. #sprecher:botLuca #stimmung:laechelt
 It's just that the longer the game goes, the less of it is in my notebooks. Then I sometimes lose the thread. #sprecher:botLuca #stimmung:nachdenklich

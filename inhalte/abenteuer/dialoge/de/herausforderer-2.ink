@@ -21,6 +21,8 @@
 EXTERNAL beginnePartie(begegnung)
 
 VAR held = "Du"
+// Tageszeit beim Ansprechen (App, regeln/ortstreue.ts): Wolffs Gruß (Spieltest 8.12.2026, Bündel B).
+VAR tageszeit = "tag"
 // Aus maple-falls-dachboden.ink, port-delacroix-turnhalle.ink, weg-delacroix-desert.ink und
 // capital-arena-aussen.ink: Wann Ambrose da ist. Hier nur gelesen.
 VAR ersteLektionBesprochen = false
@@ -591,8 +593,8 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_herr_wolff_erst ===
 ~ getroffenBotHerrWolff = true
-Ein älterer Herr steht in seinem Vorgarten und nickt dir zu. #sprecher:erzaehler
-Wolff, guten Tag. Mein Urgroßvater kam vor hundert Jahren aus Deutschland hierher. #sprecher:botHerrWolff #stimmung:laechelt
+Ein älterer Herr mit Gartenschere nickt dir über die Hecke zu. #sprecher:erzaehler
+{tageszeit == "morgen":Wolff, guten Morgen.|{tageszeit == "abend" or tageszeit == "nacht":Wolff, guten Abend.|Wolff, guten Tag.}} Mein Urgroßvater kam vor hundert Jahren aus Deutschland hierher. #sprecher:botHerrWolff #stimmung:laechelt
 Im Koffer hatte er drei Hemden und ein Schachbrett. Das Brett hab ich noch. #sprecher:botHerrWolff #stimmung:laechelt
 Ich spiele ohne Kniffe, einfach drauflos. Mein Enkel Tom stürmt los, ich nicht. #sprecher:botHerrWolff #stimmung:laechelt
 -> bot_herr_wolff_rat ->

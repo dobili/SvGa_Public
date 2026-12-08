@@ -368,7 +368,7 @@ Laut antworten kannst du ihm nicht, nicht vor den anderen. In Gedanken schon. #s
 // Übergreifender Fund E4.2 (Bibel, Szene 23): Auflösung in Riverton bei Mrs. Albescu (Szene 33).
 // gefundenSchluessel setzt die Hülle bei gibFund (regeln/dialogvariablen.ts). Runde 11 (VC84,
 // VC85, Roman Kapitel 14): Rosa sagt es einfach, Ambrose schweigt.
-{nachtImLesesaal: Am Morgen liegt Nebel auf dem Bach. Irgendwo surrt eine Angelschnur. #sprecher:erzaehler #klang:angelschnur}
+{nachtImLesesaal and tageszeit == "morgen": Am Morgen liegt Nebel auf dem Bach. Irgendwo surrt eine Angelschnur. #sprecher:erzaehler #klang:angelschnur}
 Du bückst dich am Schilf neben dem Steg. Zwischen den Halmen steckt etwas Rostiges: ein großer Schlüssel mit einem runden Griff. #sprecher:erzaehler
 // Spieltest 8.12.2026 abends (streng-akt1-101-143, Nr. 5): Rosa steht auf dem Steg, ohne Angel im Bild.
 {not rosaGetroffen: Am Ende des Stegs steht eine Frau mit Strohhut und sieht aufs Wasser. Sie dreht sich nicht um. #sprecher:erzaehler}
@@ -615,7 +615,7 @@ Sie hat nicht gefragt, warum. Sie fragt in letzter Zeit weniger. #sprecher:erzae
 // kam der Coach „Stunden zu spät“, nachdem {held} schon nach Hause gefahren war. Die Uhr steht nach
 // der Nacht im Lesesaal (cedar-creek-bibliothek.lesesaal_morgen) schon am Morgen; `#uhr:morgen` hier
 // nur für Stände, die vor dieser Szene gespeichert wurden.
-Auf der Straße steht der Bus aus Maple Falls, der Motor tickt noch. #sprecher:erzaehler #klang:bus #uhr:morgen
+Von der Straße her hörst du den Bus aus Maple Falls, der Motor tickt noch. #sprecher:erzaehler #klang:bus #uhr:morgen
 Dann ein Pfiff auf zwei Fingern. #sprecher:erzaehler #klang:pfiff_finger #gehe:coachCedar>held;samCedar>held
 Morgen, Vorhut! Steht die Bibliothek noch? #sprecher:coachDelgado #stimmung:laechelt
 Ich hab im Bus geschlafen. Mit dem Kopf auf dem Schachkoffer, der ist hart. #sprecher:sam #stimmung:laechelt

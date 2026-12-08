@@ -483,7 +483,7 @@ Hüpft der jetzt gerade oder schief? Zeig's mir noch mal, ja? #sprecher:lily #st
 Ende August. Drei Tage Packen, ein langer Tag im Auto. #sprecher:erzaehler #bild:einzug_fahrt #musik:aus
 Hinter dem Ortsschild von Maple Falls rauscht irgendwo Wasser. #sprecher:erzaehler
 Birch Lane. Ein altes Holzhaus mit Veranda, davor ein Ahorn, dessen Blätter an den Rändern schon rot sind. #sprecher:erzaehler #bild:einzug_haus #schwenk:haustuer
-Am Bordstein steht der Umzugswagen mit offener Klappe. #sprecher:erzaehler #schwenk:fz11LkwRechts
+Am Bordstein steht der Umzugswagen mit offener Klappe. #sprecher:erzaehler #bild:einzug_haus #schwenk:fz11LkwRechts
 Mama stellt den Motor ab. Dann steht ihr zusammen vor dem Haus. #sprecher:erzaehler #bild:aus #schwenk:held
 Das ist es. Unser Haus. #sprecher:mutter #stimmung:muede
 Ich weiß, es ist nicht die alte Wohnung. Aber es hat einen Garten. #sprecher:mutter #stimmung:laechelt
@@ -493,7 +493,7 @@ Und einen Dachboden, so groß wie unsere ganze alte Küche. #sprecher:mutter #st
 * [„Bleiben wir diesmal?“]
     Diesmal bleiben wir. Das Haus gehört jetzt uns. #sprecher:mutter #stimmung:laechelt
 Die Bank sieht das noch etwas anders. #sprecher:mutter #stimmung:laechelt
-- Der Umzugswagen ist schon halb leer. Heute steht alles ein bisschen schief. #sprecher:erzaehler
+- Die Möbelpacker tragen das Sofa hinein, schief, wie alles heute. #sprecher:erzaehler #bild:einzug_sofa
 Nimm einen Karton, irgendeinen. Wir gehen zusammen rein. #sprecher:mutter #stimmung:muede
 -> einleitung_hinein
 

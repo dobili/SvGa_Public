@@ -12,7 +12,7 @@
 import { useRef, useState } from "react";
 import { ambroseSprichtJetzt } from "../regeln/abwesenheit";
 import { ANGESPROCHEN } from "../regeln/ansprechen";
-import { figureigenschaften, ortsvariablen } from "../regeln/ortstreue";
+import { ausloeserfigur, figureigenschaften, ortsvariablen } from "../regeln/ortstreue";
 import { WERTUNG_OHNE } from "../regeln/gegnerstaerke";
 import { herausfordererVariablen } from "../regeln/herausforderer";
 import { ansprechenAmTag, tagDesGeraets } from "../regeln/tagesgegner";
@@ -138,8 +138,11 @@ export function useAusloeser(
     // Ein Auslöser ist keine Figur am falschen Platz: Ortsvariablen wie in der Szene. Die Tageszeit
     // nach der Uhr jetzt, nicht nach dem Aufbau der Karte (Nachspiel S5, 8.12.2026: Bus „golden vom
     // Abendlicht“ um 22 Uhr, weil die Karte um 19 Uhr aufgebaut war).
+    // Öffnet er den Dialog einer Figur dieser Karte, gelten ihre Ortsvariablen (amplatz, ablauf).
     const stunde = k.standRef.current ? stundeJetzt(k.standRef.current) : welt.stunde;
-    setzeVariablen({ [ANGESPROCHEN]: vonSelbst, ...ortsvariablen(undefined, stunde) });
+    const figur = ausloeserfigur(welt.ort.figuren, welt.ort.kennung, welt.karte, a.dialog);
+    const eigenschaften = figur ? figureigenschaften(welt.karte, figur) : undefined;
+    setzeVariablen({ [ANGESPROCHEN]: vonSelbst, ...ortsvariablen(eigenschaften, stunde) });
     dialoge.oeffneDialog(a.dialog);
   };
 

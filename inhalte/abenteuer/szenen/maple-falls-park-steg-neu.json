@@ -274,7 +274,7 @@
       "feld": [12, 17]
     },
     {
-      "moebel": "fz11BusRechts",
+      "moebel": "fz11SchulbusRechts",
       "feld": [15, 14],
       "bauteil_ok": true,
       "wenn": "ankunftCedarCreekGesehen"

@@ -489,5 +489,5 @@ Did you see? He only looks forward. #sprecher:tamsin #stimmung:nachdenklich
 // Zuschauer beim Clubkampf (Fund des Autors 8.12.2026): Pops, Harlan und Albescu stehen am Geländer,
 // solange der Clubkampf aussteht (orte.json, riverton.popsPavillon und Geschwister).
 === zuschauer ===
-{~“Shh. It's about to start.”|“We're only here to watch. You play.”|“In this rain you play better indoors anyway.”} #sprecher:erzaehler
+{~“Shh. It's about to start.”|“We're only here to watch. You play.”|“You can see every board from here.”} #sprecher:erzaehler
 -> END

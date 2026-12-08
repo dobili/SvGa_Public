@@ -40,6 +40,7 @@ from pathlib import Path
 
 from pipeline.abenteuer import sichtbarkeit_kamera as kamera
 from pipeline.abenteuer.anwesenheit import BEGLEITUNG, OHNE_PLATZ, SPRECHER_ALS_FIGUR, lade_welt
+from pipeline.abenteuer.begleitende import nach_akt1
 from pipeline.abenteuer.figurenort import DATEN, _fluss
 from pipeline.abenteuer.sichtbarkeit_geprueft import GEMELDET, GEPRUEFT
 from pipeline.abenteuer.sichtbarkeit_karte import Einstieg, Feld, Karte, heldfelder, lade_karten
@@ -234,7 +235,7 @@ def _handelnde(lauf: Lauf, stand: Stand, text: str, sprecher: str) -> str | None
 def _pruefe(lauf: Lauf, stand: Stand, zeile, datei: str, text: str, sprecher: str) -> None:
     """Befunde einer Zeile (außer Sicht hoch und quer, Nähe) für die handelnde Figur."""
     wer = _handelnde(lauf, stand, text, sprecher)
-    if wer is None or wer in OHNE_PLATZ or wer in lauf.begleiter:
+    if wer is None or wer in OHNE_PLATZ or (wer in lauf.begleiter and not _fort(wer, datei, zeile.nummer)):
         return
     objekte = [o for o in lauf.karte.objekte_von(wer) if _lage(lauf.karte, stand, o)]
     if not objekte:
@@ -251,6 +252,11 @@ def _pruefe(lauf: Lauf, stand: Stand, zeile, datei: str, text: str, sprecher: st
             lauf.funde.append((fund(pruefung), objekt))
     if sprecher == "erzaehler" and _naehe(text) and abstand > NAEHE_FELDER:
         lauf.funde.append((fund("naehe"), objekt))
+
+
+def _fort(wer: str, datei: str, nummer: int) -> bool:
+    """Folgt die feste Begleitung (BEGLEITUNG, Juno in Akt 1) in dieser Zeile nicht mehr? begleitende.py."""
+    return wer in BEGLEITUNG and nach_akt1(datei, nummer)
 
 
 def _naehe(text: str) -> bool:

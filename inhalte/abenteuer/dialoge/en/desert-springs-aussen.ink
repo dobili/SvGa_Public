@@ -265,7 +265,6 @@ The train's about to leave. Where to? #sprecher:erzaehler
     The highway leads north, through the desert, toward the mountains. #sprecher:erzaehler
     -> END
 }
-~ highwayAufbruchGesehen = true
 // Spieltest Akt 3 (Bündel A): Bis zum Sommer vergehen Monate; die Uhr springt mit.
 It's summer, and you're fifteen. #sprecher:erzaehler #uhr:9+90
 // Entscheidung des Autors (8.12.2026): Mama und Juno fahren mit nach Summit City. Juno kommt in
@@ -279,6 +278,9 @@ A carriage without horses. In my day you took the stagecoach, and it didn't alwa
 * [Drive on]
 // Szenenbild (29.11.2026): die Fahrt auf dem Highway bis zum Diner; danach wechselt der Übergang die Karte.
 - Ambrose has been lighter since the canyon. He praises a pawn that simply moves forward one square. #sprecher:erzaehler #szenenbild:wuestenhighway
+// Ereignisfolge (8.12.2026): erst unter dem Szenenbild, damit die Meisterschaftsfassung (Autos, Banner)
+// und Juno nicht vor den Augen des Helden erscheinen.
+~ highwayAufbruchGesehen = true
 Ugly. And perfectly right. #sprecher:ambrose #stimmung:lacht
 I'm beginning to enjoy ugly moves. Don't tell anyone. #sprecher:ambrose #stimmung:lacht
 The road shimmers. After an hour a diner appears, a neon sign over the door: “ING'S DINER”. #sprecher:erzaehler #uhr:10

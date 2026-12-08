@@ -29,3 +29,20 @@ describe("Fassungswechsel im Gespräch", () => {
     expect(fassungGewechselt(IRONWOOD, {}, { bigJoeGetroffen: true })).toBe(false);
   });
 });
+
+describe("fassung_beim_betreten", () => {
+  it("wechselt nach dem Gespräch nicht, wenn die Fassung erst beim nächsten Betreten gilt", () => {
+    const schule = {
+      datei: "karten/hochebene-schule.json",
+      zustaende: { "nicht annekSchachGelernt": "karten/hochebene-schule-vor-diplom.json" },
+      fassung_beim_betreten: ["nicht annekSchachGelernt"],
+    };
+    expect(
+      fassungGewechselt(schule, { annekSchachGelernt: false }, { annekSchachGelernt: true }),
+    ).toBe(false);
+    const ohne = { ...schule, fassung_beim_betreten: [] };
+    expect(
+      fassungGewechselt(ohne, { annekSchachGelernt: false }, { annekSchachGelernt: true }),
+    ).toBe(true);
+  });
+});

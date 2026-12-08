@@ -489,5 +489,5 @@ Hast du's gesehen? Er guckt nur nach vorn. #sprecher:tamsin #stimmung:nachdenkli
 // Zuschauer beim Clubkampf (Fund des Autors 8.12.2026): Pops, Harlan und Albescu stehen am Geländer,
 // solange der Clubkampf aussteht (orte.json, riverton.popsPavillon und Geschwister).
 === zuschauer ===
-{~„Psst. Gleich geht es los.“|„Wir sind nur zum Zusehen hier. Spiel du.“|„Bei dem Regen spielt man ohnehin besser drinnen.“} #sprecher:erzaehler
+{~„Psst. Gleich geht es los.“|„Wir sind nur zum Zusehen hier. Spiel du.“|„Von hier sieht man jedes Brett.“} #sprecher:erzaehler
 -> END

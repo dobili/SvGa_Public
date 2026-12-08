@@ -50,6 +50,7 @@ from pipeline.abenteuer.szenenbild import unter_szenenbild
 from pipeline.abenteuer.textgegenstand_geprueft import GEPRUEFT
 from pipeline.abenteuer.textgegenstand_muster import (
     ABWESEND,
+    AKT,
     BUEHNE,
     BUEHNE_BEGEHBAR,
     FERNE,
@@ -65,35 +66,6 @@ KACHEL = 16
 # cedar-creek-aussen.ink, ende_akt1_bus setzt `begleiter = ""`. Knoten, die erst danach laufen, nennen
 # eine dieser Variablen in ihrer Bedingung; dort folgt die Figur nicht mehr.
 NACH_AKT1 = ("endeAkt1Gesehen", "aufbruchRivertonGesehen")
-# Ort → Akt für den Bericht (Reihenfolge der Geschichte; Nebenorte beim Akt ihres Wegs).
-AKT = {
-    **dict.fromkeys(["mapleFalls", "wegMapleCedar", "cedarCreek", "kuerbishof"], 1),
-    **dict.fromkeys(
-        [
-            "wegCedarRiverton",
-            "riverton",
-            "wegRivertonIronwood",
-            "lockport",
-            "ironwood",
-            "steinbruch",
-            "erinnerungLondon",
-        ],
-        2,
-    ),
-    **dict.fromkeys(
-        [
-            "wegIronwoodSilicon",
-            "siliconBay",
-            "pelikaninsel",
-            "wegSiliconDelacroix",
-            "portDelacroix",
-            "wegDelacroixDesert",
-            "desertSprings",
-            "sternwarte",
-        ],
-        3,
-    ),
-}
 
 
 @dataclass
@@ -197,6 +169,7 @@ class Lauf:
     sitzend: set[str]
     funde: list[Fund] = field(default_factory=list)
     gesetzt: set[str] = field(default_factory=set)  # Figuren, die im Text schon aufgestanden sind
+    ortsbegleiter: set[str] = field(default_factory=set)  # orte.json, Feld begleiter
 
 
 def _passende(lauf: Lauf, muster) -> list[Moebel]:
@@ -241,8 +214,17 @@ def _pruefe_handlung(lauf: Lauf, stand: sv.Stand, zeile, datei: str, text: str, 
         return
     lage = frozenset(f for o in objekte for f in sv._lage(karte, stand, o))
     for name, (muster, moebel, weite) in HANDLUNGEN.items():
-        if not muster.search(text) or ABWESEND.search(_satz_um(text, muster.search(text).start())):
+        treffer = muster.search(text)
+        if not treffer or ABWESEND.search(_satz_um(text, treffer.start())):
             continue
+        # „Hinter ihr zieht Slick.“: Wer im Satz der Handlung mit Namen steht, ist gemeint.
+        satz = _satz_um(text, treffer.start())
+        genannt = next((w for n, w in lauf.sv.namen if n in satz and karte.objekte_von(w)), None)
+        if genannt and genannt != wer:
+            felder = [f for o in karte.objekte_von(genannt) for f in sv._lage(karte, stand, o)]
+            if not felder:
+                continue
+            lage, wer = frozenset(felder), genannt
         passende = _passende(lauf, moebel)
         if passende and min(_abstand(lage, m.felder) for m in passende) > weite:
             lauf.funde.append(
@@ -265,6 +247,8 @@ def _pruefe_begleiter(lauf: Lauf, zeile, datei: str, text: str, sprecher: str) -
     """begleiter_fort: Die feste Begleitung spricht nach ihrem Ende und steht nicht auf der Karte."""
     karte = lauf.sv.karte
     if karte.ort not in BEGLEITUNG.get(sprecher, ()) or karte.objekte_von(sprecher):
+        return
+    if sprecher in lauf.ortsbegleiter:  # Begleiterregel des Orts in orte.json (mit Bedingung) gilt dort
         return
     if _nach_akt1(datei, zeile.nummer):
         lauf.funde.append(
@@ -348,6 +332,7 @@ def funde(daten: Path = DATEN) -> list[Fund]:
             moebel.moebel.get(karte.kennung, []),
             moebel.sitzend.get(karte.kennung, set()),
         )
+        lauf.ortsbegleiter = welt.begleitung.get(karte.ort, set())
         durchlaufe(lauf, einstieg, daten)
         for fund in lauf.funde:
             einmal.setdefault(fund.schluessel, fund)

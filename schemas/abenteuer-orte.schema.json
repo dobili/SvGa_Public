@@ -128,6 +128,11 @@
             "type": "string",
             "pattern": "^karten/[a-z0-9-]+\\.json$"
           }
+        },
+        "fassung_beim_betreten": {
+          "description": "Bedingungen aus zustaende, deren Fassung erst beim nächsten Betreten gilt, nicht schon nach dem Gespräch, das sie setzt (Wunsch des Autors 8.12.2026: keine Karte wechselt unter den Füßen). Beispiel Hochebene: Der Schulhof wird über Nacht für den Diplomtag umgebaut.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
         }
       }
     },

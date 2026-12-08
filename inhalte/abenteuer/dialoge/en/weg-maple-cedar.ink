@@ -443,7 +443,7 @@ A photo of the jogger, arms raised, a finish tape behind her. She herself isn't 
 {not amplatz: -> ada_unterwegs}
 {adaGetroffen: -> ada_alltag}
 ~ adaGetroffen = true
-Next to the stall stands a woman in rubber boots. #sprecher:erzaehler
+Next to the stall stands a woman in rubber boots, two buckets at her feet. #sprecher:erzaehler
 The cash box is almost always right. Almost. #sprecher:ada #stimmung:laechelt
 She looks out at the field. #sprecher:erzaehler
 Three crows, two scarecrows. Who wins? #sprecher:ada #stimmung:laechelt #klang:kraehen

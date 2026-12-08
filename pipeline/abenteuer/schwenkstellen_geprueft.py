@@ -257,9 +257,6 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "summit-city-aussen:Sol schiebt den Drachen neben",
     ),
     "am ausloeser": (
-        # Spieltest 8.12.2026 abends: Ambrose (Begleiter) und der Held am Steg.
-        "cedar-creek-aussen:Ambrose bleibt am Steg stehen und sieht aufs Wasser.",
-        "cedar-creek-aussen:Ambrose bleibt am Steg stehen und sieht aufs Wasser,",
         "riverton-aussen:Die Tür des Wohnwagens steht",
         # Abenteuer 7 (6.12.2026): Ladentür am Hafen, der Held steht davor (Satz vor dem Wechsel).
         "silicon-bay-kellerclub:Die Tür des leeren Ladens", "silicon-bay-kellerclub:Die Ladentür ist offen",

@@ -261,8 +261,6 @@
       "versatz": [8, 6],
       "vorn": true
     },
-    { "moebel": "rv12Skateboard", "feld": [16, 25], "versatz": [0, 6] },
-    { "moebel": "pd6Ball", "feld": [8, 23] },
     {
       "moebel": "mf4BaumRot",
       "feld": [30, 26]

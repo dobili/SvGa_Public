@@ -153,7 +153,7 @@ Zwischen den Büchern liegen eine alte Schachuhr, ein abgegriffenes Schachbuch u
 // „steg“); der Hinweis muss dann allein verständlich sein: wohin und warum erst dorthin. Er kommt
 // wieder, wenn {held} den Steg verlässt und wiederkommt, nicht im Stehen (regeln/vorbeilauf.ts).
 === steg_vor_archiv ===
-Ambrose bleibt am Steg stehen und sieht aufs Wasser. Er sagt nichts. #sprecher:erzaehler #pause:2
+Ambrose bleibt am Geländer stehen und sieht aufs Wasser. Er sagt nichts. #sprecher:erzaehler #pause:2
 Unten im Archiv der Bibliothek steht noch der Karton mit den Jahren 1850 bis 1859. Erst der, denkst du. Dann der Steg. #sprecher:erzaehler
 -> END
 
@@ -162,7 +162,7 @@ Unten im Archiv der Bibliothek steht noch der Karton mit den Jahren 1850 bis 185
 // ist ein Gedanke: Ambrose hört ihn, Juno nicht. Wer den Steg selbst ansieht (Aktionsknopf), will
 // hin: ohne Frage gleich ende_akt1.
 === steg_abend ===
-Ambrose bleibt am Steg stehen und sieht aufs Wasser, als warte er auf etwas. #sprecher:erzaehler
+Ambrose bleibt am Geländer stehen und sieht aufs Wasser, als warte er auf etwas. #sprecher:erzaehler
 * [Mit ihm auf den Steg gehen]
     -> ende_akt1
 * [Gleich. Erst noch etwas anderes. #gedanke]
@@ -254,8 +254,8 @@ Du gehst mit Juno hinterher, über die stille Straße zur Bibliothek. Drinnen wa
 // Befund des Autors 30.11.2026: Es war Tag, der Schritt hieß „Am Abend“. Jetzt wartet {held} hier
 // bis zum Abend (Juno hat es nach dem Clubkampf vorgeschlagen), und die Uhr springt mit dieser Zeile.
 Ihr bleibt am Bach, bis der Nachmittag vergeht. Juno zählt die Wolken. #sprecher:erzaehler #uhr:abend #licht:abend
-// Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 31): kein Geländer, kein rotes Wasser, niemand
-// sitzt; der Text folgt dem Bild (Steg aus zwei Planken, {held} steht, Ambrose als Begleiter daneben).
+// Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 31): kein rotes Wasser, niemand
+// sitzt; der Text folgt dem Bild ({held} steht, Ambrose als Begleiter daneben; Geländer seit dem Bilder-Helfer).
 Die Sonne steht tief über dem Bach. Das Wasser glitzert. #sprecher:erzaehler #musik:cedarCreek.steg
 Du gehst bis ans Ende der Bretter, das Brett ohne Handtuch unter dem Arm. Ambrose bleibt neben dir stehen. #sprecher:erzaehler #gehe:held>52,15
 -> fehler_am_steg ->
@@ -371,7 +371,7 @@ Laut antworten kannst du ihm nicht, nicht vor den anderen. In Gedanken schon. #s
 {nachtImLesesaal and tageszeit == "morgen": Am Morgen liegt Nebel auf dem Bach. Irgendwo surrt eine Angelschnur. #sprecher:erzaehler #klang:angelschnur}
 Du bückst dich am Schilf neben dem Steg. Zwischen den Halmen steckt etwas Rostiges: ein großer Schlüssel mit einem runden Griff. #sprecher:erzaehler
 // Spieltest 8.12.2026 abends (streng-akt1-101-143, Nr. 5): Rosa steht auf dem Steg, ohne Angel im Bild.
-{not rosaGetroffen: Am Ende des Stegs steht eine Frau mit Strohhut und sieht aufs Wasser. Sie dreht sich nicht um. #sprecher:erzaehler}
+{not rosaGetroffen: Am Ende des Stegs steht eine Frau mit Strohhut, die Angel im Halter neben sich, und sieht aufs Wasser. Sie dreht sich nicht um. #sprecher:erzaehler}
 Den hat ein Angler verloren. Vor zwei Jahren schon. #sprecher:rosa #stimmung:nachdenklich #schwenk:rosa
 Nimm ihn mit. Vielleicht findest du das Schloss. #sprecher:rosa #stimmung:laechelt
 ~ gibFund("schluessel")

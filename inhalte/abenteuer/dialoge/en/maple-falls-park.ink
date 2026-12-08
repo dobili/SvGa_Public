@@ -69,7 +69,7 @@ VAR ablauf = "szene"
 // Enten, der Wasserfall lauter als in der Stadt.
 ~ abernathyGetroffen = true
 From here you can see the waterfall properly for the first time, a white ribbon between the trees. #sprecher:erzaehler #schwenk:mf12WasserfallBand
-On the next bench a very old man is patting down his pockets. #sprecher:erzaehler #schwenk:abernathy
+On the next bench a very old man is patting down his pockets. A thermos stands beside him. #sprecher:erzaehler #schwenk:abernathy
 But I had … no, those are my glasses. The board, the board! #sprecher:abernathy #stimmung:ueberrascht
 Abernathy, delighted to meet you. Formerly a librarian, nowadays a searcher for things. #sprecher:abernathy #stimmung:laechelt
 My travel chess set. I left it on a bench, but which one? #sprecher:abernathy #stimmung:nachdenklich
@@ -403,7 +403,7 @@ Someone has carved letters into the railing: “M. W. + E. C. 1952”. #sprecher
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === bibliothekar_unterwegs ===
-{ablauf == "nacht": In the diner Mr. Abernathy sits at a round table, reading a book without a cover.|Mr. Abernathy sits on a bench in the park, reading.} #sprecher:erzaehler
+{ablauf == "nacht": In the diner Mr. Abernathy sits at a round table, reading a book without a cover.|Mr. Abernathy sits on a bench in the park, his thermos beside him, reading.} #sprecher:erzaehler
 Reading is a kind of searching too. Just sitting down. #sprecher:abernathy #stimmung:laechelt
 -> END
 

@@ -152,7 +152,7 @@ Among the books lie an old chess clock, a well-thumbed chess book and a small wo
 // „steg“); der Hinweis muss dann allein verständlich sein: wohin und warum erst dorthin. Er kommt
 // wieder, wenn {held} den Steg verlässt und wiederkommt, nicht im Stehen (regeln/vorbeilauf.ts).
 === steg_vor_archiv ===
-Ambrose stops by the jetty and looks at the water. He says nothing. #sprecher:erzaehler #pause:2
+Ambrose stops at the railing and looks at the water. He says nothing. #sprecher:erzaehler #pause:2
 Down in the library archive, the box with the years 1850 to 1859 is still waiting. That first, you think. Then the jetty. #sprecher:erzaehler
 -> END
 
@@ -161,7 +161,7 @@ Down in the library archive, the box with the years 1850 to 1859 is still waitin
 // ist ein Gedanke: Ambrose hört ihn, Juno nicht. Wer den Steg selbst ansieht (Aktionsknopf), will
 // hin: ohne Frage gleich ende_akt1.
 === steg_abend ===
-Ambrose stops by the jetty and looks at the water, as if he were waiting for something. #sprecher:erzaehler
+Ambrose stops at the railing and looks at the water, as if he were waiting for something. #sprecher:erzaehler
 * [Go out on the jetty with him]
     -> ende_akt1
 * [In a moment. Something else first. #gedanke]
@@ -253,8 +253,8 @@ You follow with Juno, across the quiet street to the library. Inside, two sleepi
 // Befund des Autors 30.11.2026: Es war Tag, der Schritt hieß „Am Abend“. Jetzt wartet {held} hier
 // bis zum Abend (Juno hat es nach dem Clubkampf vorgeschlagen), und die Uhr springt mit dieser Zeile.
 You stay by the creek until the afternoon is gone. Juno is counting clouds. #sprecher:erzaehler #uhr:abend #licht:abend
-// Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 31): kein Geländer, kein rotes Wasser, niemand
-// sitzt; der Text folgt dem Bild (Steg aus zwei Planken, {held} steht, Ambrose als Begleiter daneben).
+// Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 31): kein rotes Wasser, niemand
+// sitzt; der Text folgt dem Bild ({held} steht, Ambrose als Begleiter daneben; Geländer seit dem Bilder-Helfer).
 The sun hangs low over the creek. The water glitters. #sprecher:erzaehler #musik:cedarCreek.steg
 You walk to the end of the planks, the board under your arm without its towel. Ambrose stops beside you. #sprecher:erzaehler #gehe:held>52,15
 -> fehler_am_steg ->
@@ -370,7 +370,7 @@ You can't answer him out loud, not in front of the others. In your thoughts you 
 {nachtImLesesaal and tageszeit == "morgen": In the morning there is mist on the creek. Somewhere a fishing line whirs. #sprecher:erzaehler #klang:angelschnur}
 You crouch by the reeds next to the jetty. Between the stalks something rusty is stuck: a big key with a round bow. #sprecher:erzaehler
 // Spieltest 8.12.2026 abends (streng-akt1-101-143, Nr. 5): Rosa steht auf dem Steg, ohne Angel im Bild.
-{not rosaGetroffen: At the end of the jetty stands a woman in a straw hat, looking at the water. She doesn't turn around. #sprecher:erzaehler}
+{not rosaGetroffen: At the end of the jetty stands a woman in a straw hat, her fishing rod in a holder beside her, looking at the water. She doesn't turn around. #sprecher:erzaehler}
 An angler lost that. Two years ago already. #sprecher:rosa #stimmung:nachdenklich #schwenk:rosa
 Take it with you. Maybe you'll find the lock. #sprecher:rosa #stimmung:laechelt
 ~ gibFund("schluessel")

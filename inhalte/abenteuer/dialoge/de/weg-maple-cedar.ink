@@ -445,7 +445,7 @@ Ein Foto von der Joggerin, die Arme oben, hinter ihr ein Zielband. Sie selbst is
 {not amplatz: -> ada_unterwegs}
 {adaGetroffen: -> ada_alltag}
 ~ adaGetroffen = true
-Neben dem Stand steht eine Frau in Gummistiefeln. #sprecher:erzaehler
+Neben dem Stand steht eine Frau in Gummistiefeln, zwei Eimer zu ihren Füßen. #sprecher:erzaehler
 Die Kasse stimmt fast immer. Fast. #sprecher:ada #stimmung:laechelt
 Sie sieht auf das Feld. #sprecher:erzaehler
 Drei Krähen, zwei Vogelscheuchen. Wer gewinnt? #sprecher:ada #stimmung:laechelt #klang:kraehen

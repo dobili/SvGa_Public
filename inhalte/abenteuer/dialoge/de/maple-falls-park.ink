@@ -70,7 +70,7 @@ VAR ablauf = "szene"
 // Enten, der Wasserfall lauter als in der Stadt.
 ~ abernathyGetroffen = true
 Von hier sieht man den Wasserfall zum ersten Mal richtig, ein weißes Band zwischen den Bäumen. #sprecher:erzaehler #schwenk:mf12WasserfallBand
-Auf der Nachbarbank klopft ein sehr alter Mann seine Taschen ab. #sprecher:erzaehler #schwenk:abernathy
+Auf der Nachbarbank klopft ein sehr alter Mann seine Taschen ab. Neben ihm eine Thermoskanne. #sprecher:erzaehler #schwenk:abernathy
 Ich hatte doch … nein, das ist meine Brille. Das Brett, das Brett! #sprecher:abernathy #stimmung:ueberrascht
 Abernathy, sehr erfreut. Früher Bibliothekar, heute Sucher von Dingen. #sprecher:abernathy #stimmung:laechelt
 Mein Reisebrett. Ich habe es auf einer Bank vergessen, aber auf welcher? #sprecher:abernathy #stimmung:nachdenklich
@@ -406,7 +406,7 @@ Ins Geländer hat jemand Buchstaben geritzt: „M. W. + E. C. 1952“. #sprecher
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === bibliothekar_unterwegs ===
-{ablauf == "nacht": Im Diner sitzt Mr. Abernathy an einem runden Tisch und liest in einem Buch ohne Umschlag.|Mr. Abernathy sitzt auf einer Bank im Park und liest.} #sprecher:erzaehler
+{ablauf == "nacht": Im Diner sitzt Mr. Abernathy an einem runden Tisch und liest in einem Buch ohne Umschlag.|Mr. Abernathy sitzt auf einer Bank im Park, die Thermoskanne neben sich, und liest.} #sprecher:erzaehler
 Lesen ist auch eine Art zu suchen. Nur im Sitzen. #sprecher:abernathy #stimmung:laechelt
 -> END
 

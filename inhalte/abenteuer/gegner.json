@@ -1208,7 +1208,9 @@
         "endspiel": 1
       },
       "gewichte": {
-        "tempoverlust": 1.6
+        "tempoverlust": 1.6,
+        "figurHaengen": 0.5,
+        "drohungIgnoriert": 0.5
       },
       "stil": {
         "vereinfacher": 120,

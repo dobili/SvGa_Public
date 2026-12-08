@@ -1053,3 +1053,9 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       etwas hergegeben hat. (4) Dr. Lin sagt „In der Eröffnung spiele ich, was die Theorie sagt“,
       Miss Odile „Ich will langsam spielen“; beide bleiben bei ihrer Eröffnung. Ansehen: Clubkampf
       in Desert Springs, abends am Motel.
+- [ ] N3409. **Ward patzt seltener, Ambrose lobt nur lange Partien (Schach-Abenteuer):** Schon
+      umgesetzt, Widerspruch genügt. Im Spieltest stellte Großmeisterin Ward nach zehn Zügen die
+      Dame ein, und Ambrose nannte die Partie danach „makellos“. Ward lässt jetzt seltener eine
+      Figur hängen und übersieht seltener eine Drohung (ihre Stärke gegenüber den anderen
+      Clubchefs bleibt die höchste). Nach einem Sieg in weniger als 20 Zügen sagt Ambrose: „Kurz
+      war sie. Sie hat sich einmal verrechnet, und du hast es gesehen.“

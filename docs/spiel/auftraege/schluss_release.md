@@ -258,3 +258,18 @@ Die Clubchefs haben keine Zufallszüge; ihre Patzer kommen aus der Stärke, die 
 - **Miss Odile (Port Delacroix):** „Ich spiele langsam … Hör auf die Bauern“, dann h5, h4 und ein
   Läuferopfer. Die Bauernzüge vor dem König passen zu ihrem Steckbrief (Königsschild); Eröffnung
   ohne Abweichung und als System, Zeile jetzt „Ich will langsam spielen“.
+
+## Spieltest Akt 4, Bündel B: Ward (Auftrag des Hauptchats)
+
+- **Stärke:** Ward steht 640 über dem Einstieg des Lesers, der höchste Abstand aller Clubchefs
+  (Kurve Lin 460, Odile 520, Mira 580, Ward 640); keine Zufallszüge. Gegen einen schwachen
+  Durchlauf-Spieler (um 600) spielt sie also um 1240 und kann eine Dame einstellen. Die Kurve bleibt.
+- **Fehlerprofil (geändert):** Als Endspielspielerin, die vereinfacht, lässt sie seltener eine Figur
+  hängen und übersieht seltener eine Drohung (`gewichte` figurHaengen 0,5, drohungIgnoriert 0,5;
+  dazu weiter tempoverlust 1,6). Die Gewichte vervielfachen die Häufigkeit dieser Fehlerarten; Ward
+  wird dadurch etwas stärker, bleibt aber die Clubchefin mit dem größten Abstand. Wer den Dameneinsteller
+  aus dem Spieltest sah (…Df4 und Dd8#), sieht ihn jetzt etwa halb so oft.
+- **Nachtext (geändert):** „Sie war makellos“ von Ambrose kommt nur nach einer Partie ab 20 Zügen
+  (`zuegeSummitCityClubkampf`, wie die kurze Partie auf dem Dachboden); nach einer kürzeren:
+  „Kurz war sie. Sie hat sich einmal verrechnet, und du hast es gesehen. Das ist nicht wenig.“
+  (de und en). Wards eigener Satz unterscheidet schon Matt und Endspiel (`endeSummitCityClubkampf`).

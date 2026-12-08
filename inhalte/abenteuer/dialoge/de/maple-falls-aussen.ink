@@ -31,6 +31,7 @@ VAR fahrradErhalten = false
 VAR epilogGesehen = false
 VAR wasHaengtBegonnen = false
 VAR wasHaengtFertig = false
+VAR samstagLilyGesehen = false
 VAR mapleFallsLilyLektionBestanden = false
 // Nach dem Abspann, Abenteuer 4 „Die übrigen Säcke“: saeckeBriefe setzt ironwood-museum.ink,
 // briefCallowayZugestellt diese Datei (calloway_brief).
@@ -432,7 +433,7 @@ Vor dem Fenster des Clubraums steht Carla und sieht hinein. Drinnen spielen zwei
 // Stufe D (nach Akt 2): Sie sitzt im Clubraum am Brett mit der fehlenden Dame und bringt Jüngeren
 // das Zählen bei. Gehört dann in den Clubraum.
 === carla_d ===
-Carla sitzt am Brett mit dem Radiergummi. Vor ihr zwei Kinder aus der Sechsten. #sprecher:erzaehler
+Carla sitzt am Brett mit dem Radiergummi und baut eine Stellung für die Kinder aus der Sechsten auf, die gleich kommen. #sprecher:erzaehler
 Wer greift an? Wer verteidigt? #sprecher:carla #stimmung:laechelt
 Erst zählen, dann schlagen. #sprecher:carla #stimmung:laechelt
 Sie sieht dich und zuckt die Schultern. #sprecher:erzaehler
@@ -598,7 +599,14 @@ Lily sagt es vor sich hin wie einen Abzählreim. #sprecher:erzaehler
 -> lily_samstag
 
 === lily_samstag ===
-Am Samstag steht ein Junge mit Kappe neben Lilys Kreidebrett und kickt gegen den Bordstein. Caleb. #sprecher:erzaehler
+// Schlussrunde 8.12.2026: Der Samstag stellt die Uhr einmal auf den nächsten Tag (nach „Gleich“
+// läuft der Knoten wieder, ohne noch einen Tag zu springen).
+{samstagLilyGesehen:
+    Caleb steht wieder neben Lilys Kreidebrett und kickt gegen den Bordstein. #sprecher:erzaehler
+- else:
+    ~ samstagLilyGesehen = true
+    Am Samstag steht ein Junge mit Kappe neben Lilys Kreidebrett und kickt gegen den Bordstein. Caleb. #sprecher:erzaehler #uhr:10+1
+}
 Er sieht dich an. „Du bist doch die Person aus der Zeitung. Wenn du so gut bist, spiel erst mal gegen mich.“ #sprecher:erzaehler
 Caleb baut eine Stellung auf, die er aus einem Buch abgeschrieben hat. Du hast Weiß. Acht Züge. #sprecher:erzaehler
 * [„Abgemacht.“]
@@ -626,7 +634,8 @@ Im zwölften Zug zieht Caleb seinen Turm in die Mitte. Lily zählt mit dem Finge
 Dann nimmt sie den Turm mit dem Springer und schaut kurz zu dir herüber. #sprecher:erzaehler
 Caleb sagt eine Weile gar nichts. Dann: „Noch mal.“ #sprecher:erzaehler
 Der hat gehangen! Ich hab's ganz allein gesehen! #sprecher:lily #stimmung:froh
-Sie drückt dir ein Stück Kreide in die Hand. Für dein Brett. Damit du nicht vergisst, wer's dir beigebracht hat. #sprecher:lily #stimmung:laechelt
+Sie drückt dir ein Stück Kreide in die Hand. #sprecher:erzaehler
+Für dein Brett. Damit du nicht vergisst, wer's dir beigebracht hat. #sprecher:lily #stimmung:laechelt
 ~ gibFund("kreideLily")
 ~ schreibeTagebuch("wasHaengt")
 -> END

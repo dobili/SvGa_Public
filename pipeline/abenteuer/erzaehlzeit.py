@@ -48,7 +48,6 @@ GEPRUEFT: dict[str, str] = {
     ),
     "capital-arena-halle:halbfinale_danach:Du gehst um den Tisch": "Bewegung im Gespräch.",
     "cedar-creek-aussen:ankunft:Auf ihrer Treppe sitzen zwei Kinder": "Ankunftsdialog beim Betreten.",
-    "cedar-creek-aussen:zwillinge:Die Treppe ist leer": "Beschreibt, was man vor sich sieht.",
     "cedar-creek-aussen:zwillinge_a:Die Zwillinge sitzen noch auf der Treppe": "Sie sitzen dort.",
     "cedar-creek-aussen:zwillinge_b:Die Zwillinge sitzen wieder auf der Treppe": "Sie sitzen dort.",
     "cedar-creek-bibliothek:zwillinge:Die Zwillinge sitzen draußen auf der Treppe": "Hinweis, wo sie sind.",

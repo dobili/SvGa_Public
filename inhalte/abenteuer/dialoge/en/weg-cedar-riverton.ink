@@ -302,8 +302,8 @@ Here, the old signal paddle from the signal box. I haven't needed it since we go
 -> END
 
 === zugpartie_danach ===
-“Clyde answered. He says that wasn't my move.” #sprecher:erzaehler
-“He knows me too well.” #sprecher:erzaehler
+A note in Rosalind's handwriting is tucked into the signal: “Clyde answered. He says that wasn't my move.” #sprecher:erzaehler
+Underneath, smaller: “He knows me too well.” #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Runde 6: Buchseite und Durchlass S14

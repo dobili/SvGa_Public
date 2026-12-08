@@ -358,7 +358,7 @@ Next to it, a note in scrawly handwriting: “Found it here. Keep it, I only pla
 === anleger_schild ===
 A tin sign hangs at the landing: “Barge Ashford Belle: Riverton – Lockport – Ironwood. Trips on announcement.” #sprecher:erzaehler
 {lastkahnFrei:
-    The Belle lies at the landing; Captain Ruben waves from the deck. #sprecher:erzaehler
+    The Belle lies at the landing. Captain Ruben calls over from the cabin without showing himself. #sprecher:erzaehler
     The trip costs 5 coins. #sprecher:ruben #stimmung:laechelt
     * {muenzen >= 5} [Take the Ashford Belle to Lockport (5 coins)]
         ~ zahle(5)

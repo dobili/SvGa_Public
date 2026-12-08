@@ -31,6 +31,7 @@ VAR fahrradErhalten = false
 VAR epilogGesehen = false
 VAR wasHaengtBegonnen = false
 VAR wasHaengtFertig = false
+VAR samstagLilyGesehen = false
 VAR mapleFallsLilyLektionBestanden = false
 // Nach dem Abspann, Abenteuer 4 „Die übrigen Säcke“: saeckeBriefe setzt ironwood-museum.ink,
 // briefCallowayZugestellt diese Datei (calloway_brief).
@@ -432,7 +433,7 @@ Carla is standing at the clubroom window, looking in. Inside, two sixth-graders 
 // Stufe D (nach Akt 2): Sie sitzt im Clubraum am Brett mit der fehlenden Dame und bringt Jüngeren
 // das Zählen bei. Gehört dann in den Clubraum.
 === carla_d ===
-Carla sits at the board with the eraser. In front of her, two sixth-graders. #sprecher:erzaehler
+Carla sits at the board with the eraser, setting up a position for the sixth-graders who are coming soon. #sprecher:erzaehler
 Who's attacking? Who's defending? #sprecher:carla #stimmung:laechelt
 Count first, then capture. #sprecher:carla #stimmung:laechelt
 She sees you and shrugs. #sprecher:erzaehler
@@ -598,7 +599,14 @@ Lily says it to herself like a counting rhyme. #sprecher:erzaehler
 -> lily_samstag
 
 === lily_samstag ===
-On Saturday a boy in a cap stands next to Lily's chalk board, kicking the curb. Caleb. #sprecher:erzaehler
+// Schlussrunde 8.12.2026: Der Samstag stellt die Uhr einmal auf den nächsten Tag (nach „Gleich“
+// läuft der Knoten wieder, ohne noch einen Tag zu springen).
+{samstagLilyGesehen:
+    Caleb is standing by Lily's chalk board again, kicking the curb. #sprecher:erzaehler
+- else:
+    ~ samstagLilyGesehen = true
+    On Saturday a boy in a cap stands next to Lily's chalk board, kicking the curb. Caleb. #sprecher:erzaehler #uhr:10+1
+}
 He looks at you. “You're the person from the newspaper. If you're so good, play me first.” #sprecher:erzaehler
 Caleb sets up a position he copied out of a book. You have White. Eight moves. #sprecher:erzaehler
 * [“Deal.”]
@@ -626,7 +634,8 @@ On move twelve Caleb puts his rook in the middle. Lily counts with her finger, v
 Then she takes the rook with her knight and glances over at you. #sprecher:erzaehler
 For a while Caleb says nothing at all. Then: “Again.” #sprecher:erzaehler
 That one was hanging! I saw it all by myself! #sprecher:lily #stimmung:froh
-She presses a piece of chalk into your hand. For your board. So you don't forget who taught you. #sprecher:lily #stimmung:laechelt
+She presses a piece of chalk into your hand. #sprecher:erzaehler
+For your board. So you don't forget who taught you. #sprecher:lily #stimmung:laechelt
 ~ gibFund("kreideLily")
 ~ schreibeTagebuch("wasHaengt")
 -> END

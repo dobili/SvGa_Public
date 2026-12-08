@@ -3,8 +3,8 @@
 Warum: Am 17.11.2026 stand in ironwood-kantine.ink zweimal ``VAR kaufGesehen``. Die Komponententests
 der App übersetzen die echten Dialoge nicht (nur kleine Beispiele im Test selbst) und blieben grün;
 erst die Gesamtsimulation brach mit „Compilation failed“ ab, ohne Datei und Zeile. Dieser Test
-übersetzt jede Datei unter inhalte/abenteuer/dialoge/de mit demselben Compiler und denselben
-Optionen wie Paketbau und Gesamtsimulation (inkjs, alle Besuche gezählt) und läuft ohne
+übersetzt jede Datei unter inhalte/abenteuer/dialoge/de und /en (seit 8.12.2026) mit demselben
+Compiler und denselben Optionen wie Paketbau und Gesamtsimulation (inkjs, alle Besuche gezählt) und läuft ohne
 Umgebungsschalter in jedem ``python -m pytest pipeline/tests`` (etwa zwei Sekunden).
 
 Übersprungen wird nur, wenn Node oder app/node_modules/inkjs fehlt (vorher im Ordner app/ ``npm ci``).
@@ -72,6 +72,16 @@ def test_alle_dialoge_uebersetzen_sich_ohne_fehler_und_warnungen():
     schluss = lauf.stdout.strip().splitlines()[-1]
     assert schluss.endswith(", 0 Warnungen, 0 Fehler"), bericht
     assert int(schluss.split()[0]) > 0, bericht
+
+
+def test_englische_dialoge_uebersetzen_sich_ohne_fehler_und_warnungen():
+    """Auch dialoge/en: Der Paketbau übersetzt beide Sprachen (Schlussrunde 8.12.2026: „{rv_He}“
+    war in der englischen Fassung unbekannt, der Build brach ab, dieser Test sah nur Deutsch)."""
+    lauf = _pruefe("--ordner", str(HAUPTORDNER / "inhalte" / "abenteuer" / "dialoge" / "en"))
+    bericht = "Ink-Übersetzung dialoge/en:\n" + lauf.stdout + lauf.stderr
+    assert lauf.returncode == 0, bericht
+    schluss = lauf.stdout.strip().splitlines()[-1]
+    assert schluss.endswith(", 0 Warnungen, 0 Fehler"), bericht
 
 
 def test_doppelte_var_wird_mit_datei_und_zeile_gemeldet(tmp_path):

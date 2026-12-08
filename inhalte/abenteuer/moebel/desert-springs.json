@@ -734,6 +734,43 @@
       "stil": "rustikal",
       "ebene": "boden",
       "beschreibung": "Geschlossene Bodenluke aus dunklen Brettern mit Eisenring, ein Teppich halb darübergeschoben (Gemini 8.12.2026, werkzeuge/gemini_textbild_0812.py, Spieltest Akt 2 bis 4, Antiquariat, Szene 333/340)"
+    },
+    "ds12Fernschachbrief": {
+      "quelle": "spiel/eigene/fernschachbrief.png",
+      "breite": 10,
+      "hoehe": 7,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "modern",
+      "begehbar": true,
+      "begehbar_grund": "liegt nur auf dem Tisch vor dem Motel",
+      "beschreibung": "Fernschachbrief mit Briefmarken aus aller Welt (selbst gezeichnet, flach, werkzeuge/schluss_flach_0812.py, 8.12.2026, Spieltest Akt 3, 296)"
+    },
+    "ds12WeltkarteNadeln": {
+      "quelle": "spiel/eigene/weltkarte_nadeln.png",
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Wand",
+      "beschreibung": "Weltkarte voller bunter Nadeln mit roten Fäden (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Dots Fernschach, Spieltest Akt 3, 284)"
+    },
+    "ds12Steckbrett": {
+      "quelle": "spiel/eigene/steckbrett.png",
+      "breite": 16,
+      "hoehe": 16,
+      "sichtbar_breite": 16,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "liegt nur auf Dots Theke",
+      "beschreibung": "Kleines Steckbrett aus Kork mit Nadeln und einem Faden zu einer leeren Postkarte (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Spieltest Akt 3, 330)"
     }
   }
 }

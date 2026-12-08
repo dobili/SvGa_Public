@@ -1288,6 +1288,29 @@
       ],
       "maske_fein_von_hand": "Claude, Ansicht 8.12.2026: Mauern und Schornstein ab der Oberkante der Hinterwand",
       "sortierlinie": 111
+    },
+    "wr12RaetseltafelBlech": {
+      "quelle": "spiel/eigene/raetseltafel_blech.png",
+      "breite": 16,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "schild",
+      "blick": "unten",
+      "zustand": "alt",
+      "stil": "klassisch",
+      "beschreibung": "Verbeulte Rätseltafel aus Blech an einem Pfosten, kleines Brettdiagramm und Fragezeichen (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Bushaltestelle am Kanalweg, Spieltest Akt 2, 176)",
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        ".##.",
+        ".##."
+      ],
+      "maske_fein_von_hand": "Kontur: nur der Pfosten am Fuß sperrt; Claude 8.12.2026",
+      "sortierlinie": 30
     }
   }
 }

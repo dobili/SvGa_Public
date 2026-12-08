@@ -4,6 +4,31 @@ Protokoll aller Entscheidungen mit Datum und Begründung. Die Entscheidungen bis
 stehen ausführlich im Pflichtenheft (Abschnitt „Entscheidungen vom 13.10.2026“) und im
 technischen Konzept; hier nur die Kurzfassung und alles, was danach dazukam.
 
+## Zeitklasse der Wertung nach genutzter Bedenkzeit (8.12.2026)
+
+Wunsch des Autors (8.12.2026): Wer Klassisch einstellt und nach drei Minuten fertig ist, hat
+geblitzt; die Partie gehört in die Blitz-Wertung. Nach jeder gewerteten Partie legt die App die
+Zeitklasse fest (spiel/genutztezeit.ts, aufgerufen beim Ablegen in speicher/partien.ts) und
+vermerkt sie an der Partie (`zeitklasse`). Wertung, besiegte Bots, Sammelalbum und Rivale lesen
+diese Klasse. Das gilt für alle gewerteten Partien, auch für Partien gegen Bots aus dem
+Abenteuer, die für die App zählen.
+
+- Regel wie im Abenteuer (regeln/zeitwertung.ts, 19.11.2026): genutzte Zeit = Grundzeit +
+  Zuschläge − Restzeit, Schnitt je eigenem Zug mal 40 Züge, Grenzen wie bei der Uhr.
+- Nur herabstufen, nie hinauf: Wer in Zeitnot gerät, hat trotzdem schnell gespielt.
+- Erst ab 20 eigenen Zügen: Ein frühes Matt oder eine frühe Aufgabe sagt nichts über das Tempo.
+- Vorgabe an. Abschaltbar unter Einstellungen, „Bots und Wertung“ (Spielvorlieben
+  `zeitklasseNachUhr`); dann zählt jede Partie in der Klasse der eingestellten Uhr.
+- Die Klasse wird am Ende festgelegt; ein späteres Umschalten ändert alte Partien nicht.
+- Die Partienliste zeigt „gewertet als Blitz“, wenn herabgestuft wurde.
+
+Dazu (Wunsch des Autors, 8.12.2026): Jeder Zug speichert die Restzeit des Ziehenden beim Ziehen
+(`Partiezug.uhrMs`, spiel/ablauf.ts; auch die simulierte Zeit des Bots). Daraus rechnet
+spiel/zugzeiten.ts die Uhr beim Nachspielen einer beendeten Partie, die Zeile „4:32 auf der Uhr
+· 3 s überlegt“ in den Momentkarten und den Uhrstand im PGN-Export ([%clk] nach dem Zuschlag wie
+bei Lichess). Das Feld ist optional; ältere Partien laden wie bisher und zeigen keine Zeiten. Der
+Autor erlaubt Änderungen am Speicherformat, solange es nur Beta-Tester gibt.
+
 ## Selbst geprüft (5.12.2026)
 
 Wunsch des Autors (5.12.2026): möglichst viele Punkte in docs/AUFGABEN_AUTOR.md selbst prüfen.
@@ -9842,3 +9867,64 @@ Das Bild (Dutt, Brille, grünes T-Shirt) zeigt eine Frau, der Text sagte „jung
 bleiben (`erik`, `alt-erik`, `botErik`, `geschwisterMaraErik`), geändert sind Anzeigename,
 Pronomen und Beschreibung in App und Abenteuer (de und en). Mara ist die ältere Schwester von
 Erika.
+
+## Drei Webseiten: chessfare.com, chess-from-the-ground-up.com, Buchseite mit App und Spiel (8.12.2026, Wunsch des Autors)
+
+Der Autor hat chessfare.com und chess-from-the-ground-up.com gekauft (Ablauf 8.12.2027,
+automatische Verlängerung). Umsetzung im Zweig `webseiten-domains`:
+
+- **chessfare.com** (Worker `chessfare`, Spielbau): neue Spielseite `app/src/startseite/chessfare.html`
+  in Deutsch (/) und Englisch (/en/, Texte aus en.json; `seitensprache` in
+  `src/startseite/werbebilder.ts`). Kopf mit Logo, einem Satz und „Bald bei Google Play“
+  (Platzhalter), Geschichte, Merkmale, Bildschirmfotos, ausführlich das Buch mit Shops und
+  Vorzügen als Ergänzung zum Spiel, aber **ohne Link auf die Buchseite** (dort gibt es App und
+  Spiel kostenlos; das Spiel soll später bei Google Play gekauft werden). „Für Eltern und
+  Lehrkräfte“ ohne das Wort „kostenlos“ (aus demselben Grund). Spielen im Browser und
+  Installieren stehen ganz unten im Baustein `teile/chessfaredownload.html`, der sich mit einer
+  Zeile entfernen lässt. Fußzeile mit Impressum, Datenschutz, Quellcode (GPL). Ohne `noindex`.
+- **chess-from-the-ground-up.com** (Haupt-Worker): englische Buchseite `app/en/index.html` mit
+  englischem Cover (`public/cover-en.webp`, `cover-en-teilen.jpg` aus den Buchquellen gerendert),
+  Shops als Platzhalter bis zum Erscheinen (`teile/buchkauf.en.html`). Der Worker liefert dort
+  unter / die Seite /en/ aus und benennt App-Seite und Manifest englisch (`worker/domains.ts`);
+  die App startet dort ohne gemerkte Wahl auf Englisch (`ohneWahl` in `src/app/sprachwahl.ts`).
+- **schach-von-grund-auf.com**: nach den Shops „Was die App kann“ und „Chessfare: das
+  Schach-Abenteuer in der App“ mit Bildschirmfotos (`teile/appvorzuege.html`), oben „English“.
+- **Bildschirmfotos**: zeigen die gekaufte Grafik, liegen deshalb im privaten Repository unter
+  `werbung/{app,spiel}/{de,en}/` und kommen beim Bau nach `public/werbung/`
+  (`skripte/kopiere-werbebilder.mjs`); ohne sie entfällt die Bilderreihe. Nicht im
+  Offline-Speicher der App.
+- **Umleitungen** (`worker/domains.ts`): www. auf die Domain ohne www; die Startseite von
+  chessfare.schach-von-grund-auf.com auf chessfare.com, die App dort bleibt (Spielstände hängen
+  an der Adresse). `SPIELDOMAIN` der Android-Hülle ist jetzt chessfare.com
+  (`android/twa-manifest-spiel.json` neu erzeugt).
+## Schlussrunde Akt 3 und 4: Uhr, Licht, Geist, Partieende (8.12.2026, Helfer schluss/logik-akt34)
+
+Grundlage: alle Spieltestfunde P6 Akt 3 und 4, am heutigen Stand nachgesehen; Laufliste in
+`docs/spiel/auftraege/schluss_logik_akt34.md`.
+
+- **Partien kosten Spielzeit** (Empfehlung umgesetzt, N3200): Nach jeder zu Ende gespielten
+  Partie rückt die Spieluhr um eine Minute je Zug vor, 10 bis 60 Minuten (`spieluhrNachPartie`,
+  regeln/rueckweg.ts). Die Uhr läuft in der Partie weiterhin nicht mit.
+- **Winterlicht:** Vom Kauf des Werks (`kaufGesehen`) bis zum Aufbruch zum Highway
+  (`highwayAufbruchGesehen`) dunkelt es abends 2 Stunden früher und wird morgens 1 Stunde später
+  hell, im ganzen Land (oberwelt/uhrtoenung.ts `WINTERLICHT`, tageslicht.ts `lichtminute`).
+  Tagesabläufe und Texte bleiben an der Uhr.
+- **`#geist:NAME`:** Ambrose erscheint als Geist auch in Erzählzeilen, die ihn als anwesend
+  beschreiben, nicht nur, wenn er spricht (oberwelt/useBuehne.ts).
+- **Art des Partieendes als Dialogvariable** `endeX` („matt“, „aufgabe“, „zeit“, …): Nachsätze
+  sagen „Matt“ nur nach einem Matt (regeln/dialogvariablen.ts).
+- **Zugerraten im Halbfinale** setzt zusätzlich `zugerratenVorne` (Held hat mindestens 3
+  Bauerneinheiten mehr); der Text erzählt dann keine Not, Ambrose beim Abschied ebenso.
+- **Prüfung `sichtbarkeit`:** Dialoge an Übergängen mit `nachher` werden auf der Zielkarte geprüft.
+- **Meldungen:** doppelte Meldungen erledigt der Release-Helfer (schluss/release).
+- **Steckbrief:** Eröffnungsnamen mit deutscher Familie (wie theorienamen.ts, Entscheidung R12).
+## Schlussrunde „Text gegen Bild“: Bilder statt gekürzter Texte (8.12.2026)
+
+Wunsch des Autors: in der Schlussrunde alle offenen Bildwünsche „Text gegen Bild“ der Akte 1 bis 4
+und des Nachspiels automatisch erledigen, bei Bildern großzügig. 31 neue Bilder (Gemini zeichnet
+nur, Regel 7a; flache Teile selbst gezeichnet) mit Kollision und Tiefe in 30 Szenen, dazu ein neuer
+Innenraum (Eisenwarenladen Silicon Bay, der Dialog und das Quest-Ziel der Batterie liegen jetzt
+drinnen) und die Linse im Wärterhaus (Abe kommt mit eigener Kennung `abeWaerterhaus` herein).
+Dinge, die nur zu einem Stand der Geschichte passen (Festtische, Kameras, Busse, Lastkahn, Auto),
+tragen `wenn`. Liste mit Lösung und Offenem: `docs/spiel/auftraege/schluss_bilder.md`. Offen
+bleiben Figurenbilder (PixelLab) und Funde, die einen weiteren Innenraum oder Logik brauchen.

@@ -4656,6 +4656,43 @@
       ],
       "maske_fein_von_hand": "wie rv8Holztisch (Kontur, 28.11.2026)",
       "sortierlinie": 16
+    },
+    "rv12Lastkahn": {
+      "quelle": "spiel/eigene/lastkahn.png",
+      "lauf": "waagrecht",
+      "breite": 112,
+      "hoehe": 48,
+      "kollision": false,
+      "art": "fahrzeug",
+      "blick": "keine",
+      "zustand": "alt",
+      "stil": "industrie",
+      "begehbar": true,
+      "begehbar_grund": "liegt im Wasser, dort läuft niemand (wie rv8Ruderboot)",
+      "beschreibung": "Lastkahn Ashford Belle: schwarzer Rumpf mit rotem Streifen, Ladedeck mit Kisten, Steuerhaus am Heck (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Anleger Riverton)"
+    },
+    "rv12TvKamera": {
+      "quelle": "spiel/eigene/tv_kamera.png",
+      "breite": 16,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "geraet",
+      "blick": "oben",
+      "zustand": "neu",
+      "stil": "modern",
+      "beschreibung": "Fernsehkamera auf Stativ, von hinten (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Novas Auftritt am Podium, Spieltest Akt 2, 137)",
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        ".##.",
+        ".##."
+      ],
+      "maske_fein_von_hand": "Kontur: nur der Fuß des Stativs sperrt; Claude 8.12.2026",
+      "sortierlinie": 30
     }
   }
 }

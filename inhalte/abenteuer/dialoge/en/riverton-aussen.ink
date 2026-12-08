@@ -171,8 +171,8 @@ Back onto the dirt road along the railway embankment. The train would be faster,
 // Handyladen); ihr Mann lebt nicht mehr. Juno fragt, weil sie mit jedem redet.
 ~ albescuGetroffen = true
 Behind the park, a workshop with its shutter pulled down: “Albescu. Bicycles. Same-day repair.” The letters are peeling. #sprecher:erzaehler
-In front of it a woman sweeps up leaves that the wind immediately lays back down. #sprecher:erzaehler #klang:besen_stein
-Juno asks the way to a shop she isn't even looking for. The woman leans on her broom. #sprecher:erzaehler
+In front of it a woman sits on a stool, her broom leaning against her knees, watching the wind push the leaves across the square. #sprecher:erzaehler
+Juno asks the way to a shop she isn't even looking for. The woman rests her chin on the broom handle. #sprecher:erzaehler
 I closed in the spring. People order their bikes at the phone store now. #sprecher:albescu #stimmung:bitter
 You type in a number, and three days later a box shows up. #sprecher:albescu #stimmung:bitter
 Out back in the shed, everything is still the way my husband left it. I can't get in. #sprecher:albescu #stimmung:bitter
@@ -181,7 +181,7 @@ Out back in the shed, everything is still the way my husband left it. I can't ge
 - The key. He always kept it on his fishing vest. #sprecher:albescu #stimmung:nachdenklich
 Two years ago he comes back from the creek near Cedar Creek, and the key is gone. #sprecher:albescu #stimmung:nachdenklich
 He searched all summer. Then he said we'd get a new lock made. #sprecher:albescu #stimmung:nachdenklich
-She sweeps a leaf aside. #sprecher:erzaehler
+She pushes a leaf aside with the broom. #sprecher:erzaehler
 We never got around to it. #sprecher:albescu #stimmung:bitter #pause:2
 {gefundenSchluessel: -> albescu_schluessel}
 -> END
@@ -238,14 +238,14 @@ Mrs. Albescu goes ahead into the shed. #sprecher:erzaehler #gehe:albescu>schuppe
     -> END
 }
 ~ novaGesehen = true
-On the stage stands a girl in a white jacket with the company logo, smiling into the cameras. #sprecher:erzaehler
+On the edge of the stage sits a girl in a white jacket with the company logo, smiling into the cameras. #sprecher:erzaehler
 With Perfect Move, everyone trains like a champion! No waiting for an opponent, no bad days. #sprecher:nova #stimmung:froh
 The table is always ready, always patient, always exactly as strong as you need it. #sprecher:nova #stimmung:froh
 Then the red lights on the cameras go out. Her smile drops like something let go. #sprecher:erzaehler #pause:2
-Can I sit down for a moment now? #sprecher:nova #stimmung:nachdenklich
+Can I just be quiet for a moment now? #sprecher:nova #stimmung:nachdenklich
 * [Look at Juno]
 * [Keep watching]
-- She doesn't ask anyone. She sits down on the edge of the stage, {wetter == "schnee":in the snow|in the rain}. #sprecher:erzaehler
+- She doesn't ask anyone. She pulls her knees up and stays sitting on the edge, {wetter == "schnee":in the snow|in the rain}. #sprecher:erzaehler
 Nova Sinclair. State champion. #sprecher:juno #stimmung:ueberrascht
 High school. She's never lost. #sprecher:juno #stimmung:ueberrascht
 -> END
@@ -341,12 +341,12 @@ A shop full of tablets with the Perfect Move logo. In the window: “Your person
 
 === fund_laeufer ===
 {holzlaeuferGefunden:
-    Under the bridge the street musician is playing the same song as before. #sprecher:erzaehler
+    It's quiet at the bridgehead. The street musician is playing somewhere else today. #sprecher:erzaehler
     -> END
 }
 ~ holzlaeuferGefunden = true
-Under the bridge a street musician plays guitar. Next to his hat lies a bishop of pale wood. #sprecher:erzaehler
-“Found it here,” he says. “Keep it, I only play guitar.” #sprecher:erzaehler
+At the bridgehead, where a street musician usually plays guitar, a bishop of pale wood lies on a crate. #sprecher:erzaehler
+Next to it, a note in scrawly handwriting: “Found it here. Keep it, I only play guitar.” #sprecher:erzaehler
 ~ gibFund("holzlaeufer")
 {not abschiedGesehen:
     A bishop of pale wood, all alone. Someone has lost a whole set. #sprecher:ambrose #stimmung:nachdenklich
@@ -373,7 +373,7 @@ A tin sign hangs at the landing: “Barge Ashford Belle: Riverton – Lockport �
     * [Stay here]
         -> END
 - else:
-    The landing is empty. Nobody has announced anything. #sprecher:erzaehler
+    A boat is tied up at the landing, but nobody is on board. Nobody has announced anything. #sprecher:erzaehler
 }
 -> END
 

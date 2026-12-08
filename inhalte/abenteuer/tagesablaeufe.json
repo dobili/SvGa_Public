@@ -3114,7 +3114,8 @@
           "bis": 7
         }
       ],
-      "questorte": ["desertSprings.garage"]
+      "questorte": ["desertSprings.garage"],
+      "fest_wenn": "miraGarageGesehen und nadelDesertSprings < 1"
     },
     "mo": {
       "ort": "capitalArena",
@@ -4263,7 +4264,7 @@
       ],
       "questorte": ["riverton.pavillon"],
       "festhalten": "regel1",
-      "fest_wenn": "nicht clubkampfRivertonBesprochen"
+      "fest_wenn": "nicht clubkampfRivertonBesprochen oder nicht rivertonMontagErlebt"
     },
     "sol": {
       "ort": "summitCity",
@@ -4632,7 +4633,8 @@
           "feld": [21, 6],
           "tut": "sitzt"
         }
-      ]
+      ],
+      "fest_wenn": "miraGarageGesehen und nadelDesertSprings < 1"
     },
     "turnierleiterin": {
       "ort": "capitalArena",

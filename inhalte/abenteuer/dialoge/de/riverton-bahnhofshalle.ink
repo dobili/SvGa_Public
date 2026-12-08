@@ -11,7 +11,7 @@
 //
 // Runde 11 (13.11.2026): an den Roman zu Akt 2 angeglichen (Kapitel 19 und 21), Klang nach
 // 21_Klangplan.md. Kleine Geschichte Mr. Harlan (Ortsblatt Riverton): A niemand spielt ohne Uhr
-// mit ihm, B nach drei Partien die Lupe, C Tamsin spielt mit ihm ohne Uhr (nadelIronwood > 0),
+// mit ihm, B nach drei Partien die Lupe, C Tamsin spielt mit ihm ohne Uhr (erzählt, sie steht im Pavillon) (nadelIronwood > 0),
 // D eine zweite kleine Uhr „Für Leute mit Zeit“ (endeAkt3Gesehen).
 //
 // Variablen: ausgangRivertonHarlan, odumAufgabeBestanden, flashbackLondonBestanden setzt die Hülle
@@ -86,8 +86,8 @@ Jetzt stimmt sie. Und eine Minute schenke ich dir dazu, für den Tag, an dem du 
     Mr. Harlan sieht von seinem Brett auf. #sprecher:erzaehler
     Setz dich. Hier tickt nichts. #sprecher:harlan #stimmung:laechelt
 - else:
-    Auf der Bank unter der Uhr spielt Tamsin gegen Mr. Harlan. Ohne Uhr. #sprecher:erzaehler
-    Sie zählt nicht. #sprecher:erzaehler
+    Auf der Bank unter der Uhr steht ein zweites Brett, die Figuren mitten in einer Partie. #sprecher:erzaehler
+    Tamsin kommt nach der Schule. Wir spielen ohne Uhr, und sie zählt nicht. #sprecher:harlan #stimmung:laechelt
     Sie ist die Erste seit Jahren, die wartet, bis ich ziehe. #sprecher:harlan #stimmung:laechelt
 }
 + [„Eine Partie, Mr. Harlan?“]

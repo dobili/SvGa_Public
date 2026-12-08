@@ -60,7 +60,7 @@ Everything here once belonged to somebody. #sprecher:okoro #stimmung:laechelt
 
 === okoro_kiste ===
 {kisteGesehen:
-    The sheet with the seal is still lying on the crate in the cellar. #sprecher:erzaehler
+    The sheet with the seal is still lying on the crate at the counter. #sprecher:erzaehler
     -> kiste_wahl
 }
 // Kapitel 44 (Roman): sieben Kisten im Keller, Ambroses eigene Briefe nach Jahren gebündelt,
@@ -73,8 +73,9 @@ Then a book always got in the way. #sprecher:okoro #stimmung:laechelt
 {gefundenUmschlag:
     You lay the envelope from Ironwood on the counter. Mr. Okoro looks at it for a long time. #sprecher:erzaehler
 }
-Down the stairs and then to the left. #sprecher:okoro #stimmung:neutral
-Seven crates. In the fourth, letters, bundled with string, one bundle per year. 1863. 1864. 1865. #sprecher:erzaehler #bild:briefbuendel
+Wait. I'll bring it up for you. #sprecher:okoro #stimmung:neutral
+He disappears down the cellar stairs and comes back with a dusty crate. #sprecher:erzaehler
+In the crate, letters, In the fourth, letters, bundled with string, one bundle per year. 1863. 1864. 1865. #sprecher:erzaehler #bild:briefbuendel
 The handwriting on them is slanted and impatient. Mine. #sprecher:ambrose #stimmung:still #bild:aus
 He kept them. Every one. #sprecher:ambrose #stimmung:still
 Under the 1866 bundle lies a single sheet, folded twice, sealed with wax. A position is pressed into the wax. #sprecher:erzaehler
@@ -112,7 +113,7 @@ You read aloud, by a single light bulb, for someone who has waited a very long t
 “We shall play the last moves at one board, face to face. I am having a room prepared.” #sprecher:erzaehler
 “I am waiting. J.” #sprecher:erzaehler
 “Hale” #sprecher:erzaehler #pause:5
-Ambrose has put his hand over his mouth. His shoulders shake, and you hear nothing, which is worse. #sprecher:erzaehler #bild:aus #pause:3
+Ambrose has put his hand over his mouth. His shoulders shake, and you hear nothing, which is worse. #sprecher:erzaehler #bild:aus #pause:3 #geist:ambrose
 He waited. #sprecher:ambrose #stimmung:riss #musik:ambrose.hale
 He really waited. He had a room prepared. #sprecher:ambrose #stimmung:ueberrascht
 Courage. He writes that it was courage. #sprecher:ambrose #stimmung:ueberrascht
@@ -135,7 +136,7 @@ It's on the page that's missing. #sprecher:ambrose #stimmung:still
     You fold the letter and put it in the envelope from Ironwood. It fits exactly. #sprecher:erzaehler
 }
 ~ gibFund("halesBrief")
-Upstairs, Mr. Okoro sees your face and asks nothing. #sprecher:erzaehler
+Mr. Okoro sees your face and asks nothing. #sprecher:erzaehler
 Some books sit on the shelf for fifty years until someone needs them. That's no misfortune. #sprecher:okoro #stimmung:laechelt
 That's what a secondhand bookshop is. #sprecher:okoro #stimmung:laechelt
 -> END

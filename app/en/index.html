@@ -1,0 +1,105 @@
+<!doctype html>
+<!--
+  Englische Buchseite „Chess from the Ground Up“ (chess-from-the-ground-up.com, 8.12.2026). Der
+  Worker liefert sie dort unter / aus (worker/domains.ts); im Bau der Buch-App liegt sie unter /en/.
+  Aufbau wie die deutsche Startseite (index.html), Texte aus src/i18n/en.json (texteInHtml nimmt
+  für Seiten unter /en/ die englischen Texte). Bis die englische Ausgabe erscheint, stehen bei den
+  Shops Platzhalter (teile/buchkauf.en.html); die App gibt es schon (Wunsch des Autors). Die
+  Trainingsseiten unter /training/ sind deutsch und fehlen hier deshalb.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="text-scale" content="scale" />
+    <meta name="theme-color" content="#16253D" />
+    <meta name="description" content="{{buchseite.meta}}" />
+    <meta property="og:type" content="book" />
+    <meta property="og:title" content="{{buchseite.titel}}" />
+    <meta property="og:description" content="{{buchseite.meta}}" />
+    <meta property="og:image" content="https://chess-from-the-ground-up.com/cover-en-teilen.jpg" />
+    <meta property="og:url" content="https://chess-from-the-ground-up.com/" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Chess" />
+    <link rel="canonical" href="https://chess-from-the-ground-up.com/" />
+    <link rel="alternate" hreflang="de" href="https://schach-von-grund-auf.com/" />
+    <link rel="alternate" hreflang="en" href="https://chess-from-the-ground-up.com/" />
+    <link rel="icon" href="/symbole/symbol.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/symbole/apple-touch-icon.png" />
+    <!-- Schriften vorab (V5, Nutzungsprüfung 25.10.2026): Sonst fragt der Browser sie erst nach dem
+         Stil an, und der Wechsel von der Ersatzschrift verschiebt die Seite (CLS 0,09). Nur Titel
+         und Grundschrift: Alle vier verzögerten das erste Bild gedrosselt um etwa 0,3 s, diese
+         zwei um etwa 0,15 s, und schon sie bringen die Verschiebung auf 0. -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/node_modules/@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2"
+    />
+    <title>{{buchseite.titel}} – {{startseite.untertitel}}</title>
+    <script>
+      // Die installierte App startet direkt in der App, auch wenn sie sich / gemerkt hat.
+      if (
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true
+      ) {
+        window.location.replace("/app/");
+      }
+      document.documentElement.classList.add("js");
+    </script>
+    <script type="module" src="/src/startseite/startseite.ts"></script>
+  </head>
+  <body>
+    <div class="startseite">
+      <header class="startseite-kopf">
+        <img src="/cover-en.webp" alt="{{buchseite.cover}}" width="140" height="198" />
+        <div>
+          <h1>{{buchseite.titel}}</h1>
+          <p class="startseite-untertitel">{{startseite.untertitel}}</p>
+          <p class="startseite-beta">{{buchseite.erscheint}}</p>
+          <p class="startseite-beta">{{startseite.beta}}</p>
+        </div>
+        <!-- DS47: Der Weg in die App gleich oben, statt drei Bildschirme tiefer. -->
+        <nav class="startseite-aktionen" aria-label="{{startseite.aktionen}}">
+          <a class="startseite-aktion-haupt" href="/app/">{{startseite.appOeffnen}}</a>
+          <a class="startseite-aktion-zweit" href="#installieren">{{startseite.zurInstallation}}</a>
+          <a
+            class="startseite-aktion-zweit"
+            href="{{seite.sprachwechsel.buch}}"
+            hreflang="{{seite.sprachwechsel.code}}"
+            lang="{{seite.sprachwechsel.code}}"
+            aria-label="{{seite.sprachwechsel.titel}}: {{seite.sprachwechsel.text}}"
+            data-testid="sprachwechsel"
+            >{{seite.sprachwechsel.text}}</a
+          >
+        </nav>
+      </header>
+      <main class="startseite-inhalt">
+        <section class="karte" aria-labelledby="buch-titel">
+          <h2 id="buch-titel" class="karte-titel">{{startseite.buch.titel}}</h2>
+          <p class="buch-untertitel">{{buchseite.untertitel}}</p>
+          <p>{{startseite.buch.text1}}</p>
+          <p>{{startseite.buch.text2}}</p>
+        </section>
+        <!-- teil: buchkauf -->
+        <!-- teil: appvorzuege -->
+        <!-- teil: installationsteil -->
+      </main>
+      <footer class="startseite-fuss">
+        <a class="knopf-link klein" href="/impressum/">{{installation.impressum}}</a>
+        <a class="knopf-link klein" href="/datenschutz/">{{installation.datenschutz}}</a>
+        <a class="knopf-link klein" href="/app/#lizenzen">{{installation.lizenzen}}</a>
+      </footer>
+    </div>
+  </body>
+</html>

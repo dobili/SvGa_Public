@@ -41,6 +41,8 @@ VAR rv_sein = "sein"
 VAR rv_Sein = "Sein"
 VAR held = "Du"
 VAR zugerratenTurm = false
+VAR zugerratenVorne = false
+VAR halbfinaleVorne = false
 VAR arenaGesehen = false
 VAR ausgangCapitalArenaRunde1 = ""
 VAR ausgangCapitalArenaRunde2 = ""
@@ -141,7 +143,7 @@ CONST NACHSPIEL_NACH_NIEDERLAGEN = 6
     The tournament has been played. The board stays up until tomorrow. #sprecher:turnierleiterin #stimmung:laechelt
     -> END
 - else:
-    {vorDemFinaleGesehen:You play the final on the stage. {rivale} is already sitting in the circle of light.|You play the final on the stage. {rivale} is waiting in the corridor.} #sprecher:turnierleiterin #stimmung:neutral
+    {vorDemFinaleGesehen:You play the final on the stage. {rivale} is already sitting in the circle of light.|You play the final on the stage. {rivale} is waiting back by the vending machine.} #sprecher:turnierleiterin #stimmung:neutral
     -> END
 }
 
@@ -167,7 +169,7 @@ CONST NACHSPIEL_NACH_NIEDERLAGEN = 6
     Table one. Sinclair against … #sprecher:turnierleiterin #stimmung:ernst #musik:aus
     -> runde3_vorher
 - else:
-    Round 4 against Tobias Wren, with a fixed clock: five minutes and three seconds per move. #sprecher:turnierleiterin #stimmung:neutral
+    Round 4 against Tobias Wren, with a fixed clock: five minutes for the whole game and three seconds added for every move. #sprecher:turnierleiterin #stimmung:neutral
     He plays as if the house were on fire. You let the clock be just another piece. #sprecher:erzaehler
     It isn't the king. #sprecher:erzaehler
     -> runde4_spielen
@@ -206,7 +208,7 @@ CONST NACHSPIEL_NACH_NIEDERLAGEN = 6
 }
 ~ novaHandGesehen = true
 She's already sitting there, in an oversized sweater, her hair tied back so you can see both ears. You're meant to notice. #sprecher:erzaehler
-Next to the clock lies something small and skin-colored, out in the open where everyone can see it. At the edge stands a man with a detector. #sprecher:erzaehler
+Next to the clock lies something small and skin-colored, out in the open where everyone can see it. The tournament director is holding a detector. #sprecher:erzaehler
 Nova shakes your hand. Hers is trembling so hard you feel it up to your elbow. #sprecher:erzaehler
 I haven't played a tournament game on my own in two years. I don't know how to start. #sprecher:nova #stimmung:nachdenklich
 + [“With a pawn in the center. Everybody does that.”]
@@ -268,7 +270,7 @@ He measured it. Unfortunately it's true. #sprecher:victor #stimmung:lacht
 Play well against her. Really well. #sprecher:victor #stimmung:nachdenklich
 She deserves to have someone play well against her today. #sprecher:victor #stimmung:nachdenklich
 {rivale} leaves before you can ask what that meant. #sprecher:erzaehler
-Ambrose stands at the barrier, watching the arbiters set the clocks. #sprecher:erzaehler
+Ambrose stands at the barrier, watching the arbiters set the clocks. #sprecher:erzaehler #geist:ambrose
 {halbzeit >= 2:
     Patience against Bea, a quiet move against Marcus. You didn't play anything new, {held}. #sprecher:ambrose #stimmung:laechelt
     You remembered. #sprecher:ambrose #stimmung:laechelt
@@ -284,7 +286,7 @@ That's the hardest thing in a tournament. Remembering, when everyone is loud. #s
 {angesprochen:The tournament director comes over to you. Behind her, your name is on the board, right at the top.|The tournament director writes your name on the board, right at the top.} #sprecher:erzaehler
 {punktetext()} out of 4 points. You're in the semifinal. Congratulations. #sprecher:turnierleiterin #stimmung:laechelt
 You stand up. Your legs are made of cotton wool. #sprecher:erzaehler
-Semifinal. Against someone called Kade Sterling. #sprecher:juno #stimmung:nachdenklich
+Semifinal. Against someone called Kade Sterling. #sprecher:juno #stimmung:nachdenklich #gehe:juno>held
 He's one of them. He won all four, none of them longer than an hour. #sprecher:juno #stimmung:nachdenklich
 At table two a boy in white is putting away his pieces. He holds his head perfectly straight. #sprecher:erzaehler
 His hair falls over his ears. #sprecher:erzaehler
@@ -312,7 +314,7 @@ His hair falls over his ears. #sprecher:erzaehler
 The spotlights come on. The tournament director taps the microphone. #sprecher:erzaehler #musik:aus #klang:scheinwerfer #schwenk:turnierleiterin #uhr:mittag
 It doesn't go quiet right away. Then it goes quiet. #sprecher:erzaehler
 The tournament committee has received a statement. The person concerned would like to speak for herself. #sprecher:turnierleiterin #stimmung:nachdenklich
-Nova walks to the front. Alone. #sprecher:erzaehler
+Nova walks to the front. Alone. #sprecher:erzaehler #gehe:nova>turnierleiterin
 Dr. Lin stays two steps behind her. Nova's knees are shaking, and she locks them straight. #sprecher:erzaehler #gehe:lin>nova #schwenk:nova
 {novaHilfeZugesagt: You're standing in the front row, as promised. She looks for you and finds you. #sprecher:erzaehler}
 I'm sixteen. For two years, in every tournament, I wore a device in my ear that told me moves. #sprecher:nova #stimmung:ernst
@@ -344,17 +346,20 @@ I'll name one name, because it's on the contracts: Mr. Dorrance, Sales. He no lo
 Graham Hale stands with the sponsors, one phone in his hand and one at his ear, and has forgotten both. His face is gray. #sprecher:erzaehler #schwenk:grahamHale
 I didn't know that. I built the engine. #sprecher:grahamHale #stimmung:ueberrascht
 For training. I never … #sprecher:grahamHale #stimmung:ueberrascht
-{rivale} is standing beside him, in an oversized sweater. Then {rivale} sets off, straight across the hall, and stands next to Nova. #sprecher:erzaehler #musik:victor.warm #gehe:victor>nova #schwenk:nova
+Up on the stage {rivale} gets up, in an oversized sweater, and sets off, straight across the hall, and stands next to Nova. #sprecher:erzaehler #musik:victor.warm #gehe:victor>nova #schwenk:nova
 Not in front of her. Next to her. #sprecher:erzaehler
 I saw it. In Silicon Bay, in January. #sprecher:victor #stimmung:bitter
 And I didn't tell anyone who could have done something. #sprecher:victor #stimmung:bitter
 In Summit City I had one in my own pocket. I wore it. #sprecher:victor #stimmung:bitter
 * [Look at {rivale}]
 - {victorCedarCreekGesehen:Someone asked me whether I enjoy this. A year ago, at a bus stop. It took me a year to answer.|For years I never asked myself whether I enjoy this. It took me a year to ask.} #sprecher:victor #stimmung:nachdenklich
-Nobody claps. But up in the stands a small, upright woman in a navy blue dress stands up. #sprecher:erzaehler
-Then a man with hands like shovels. #sprecher:erzaehler
-Eight clubs are standing. Nova searches, and she finds her parents – they're standing too. #sprecher:erzaehler #pause:2
--> END
+Nobody claps. But up in the stands Ward gets to her feet, very straight. #sprecher:erzaehler #schwenk:wardHalle
+Then Big Joe, with hands like shovels. #sprecher:erzaehler #schwenk:bigJoeHalle
+Eight clubs are standing. Nova searches, and she finds her parents – they're standing too. #sprecher:erzaehler #pause:2 #schwenk:held
+The tournament director clears her throat. The semifinal starts soon. Kade Sterling, table two. #sprecher:turnierleiterin #stimmung:neutral #gehe:held>turnierleiterin;lin>5,14>nebenbei;victor>16,4>nebenbei;nova>10,10>nebenbei
+// Spieltest Akt 4 (242): Lin, {rivale} und Nova standen danach vor der Turnierleiterin und
+// fingen das Ansprechen ab; der Fortgang klemmte. Sie gehen zurück, das Halbfinale schließt an.
+-> halbfinale_angebot
 
 // ---------------------------------------------------------------- Halbfinale (Szene 106)
 
@@ -402,18 +407,21 @@ Then I'll learn that you didn't need me. That would be a lovely day too. #sprech
 // sucht den besten Engine-Zug der echten Partie; nur wenn es ein Turmzug ist (zugerratenTurm, setzt
 // die Hülle), erzählen die Zeilen den Turm wie im Roman, sonst ohne Figur.
 === halbfinale_turm ===
+// Spieltest Akt 4 (268): Steht der Held klar vorn (zugerratenVorne, die Hülle zählt das Material),
+// erzählt der Text keine Not. Ambrose greift das beim Abschied auf (halbfinaleVorne).
+~ halbfinaleVorne = zugerratenVorne
 {zugerratenTurm:
-    You see something. Not a rescue. #sprecher:erzaehler #musik:aus
-    A rook, and a square right in the middle of his position. The pawn would be gone, and behind it is his king. #sprecher:erzaehler
+    {zugerratenVorne:You are already doing well. But you see something more.|You see something. Not a rescue: an attack.} #sprecher:erzaehler #musik:aus
+    A rook, and a square right in the middle of his position. The rook goes right into his position, and behind it is his king. #sprecher:erzaehler
 - else:
-    You see something. Not a rescue. #sprecher:erzaehler #musik:aus
+    {zugerratenVorne:You are already doing well. But you see something more.|You see something. Not a rescue: an attack.} #sprecher:erzaehler #musik:aus
     There's a move. It looks wrong, and behind it is his king. #sprecher:erzaehler
 }
 You count attackers and defenders. Then you look for the quiet move for him. #sprecher:erzaehler
 Is there one? It's too deep. #sprecher:erzaehler
 // Lektorat 19.11.2026: „Ein einziges Mal. Heute.“ In der Wiederholungspartie ruft man ihn nicht noch einmal.
 {ambroseImHalbfinaleGerufen:
-    Ambrose is standing behind you. You called him once. #sprecher:erzaehler
+    Ambrose is standing behind you. You called him once. #sprecher:erzaehler #geist:ambrose
     This time you count alone. #sprecher:erzaehler
 }
 + {not ambroseImHalbfinaleGerufen} [“Ambrose.”]
@@ -456,13 +464,13 @@ I didn't see it. I haven't really looked at a board since spring. #sprecher:kade
 I used to be really good. In eighth grade. #sprecher:kade #stimmung:bitter
 * [“Then you still are. Ask Nova.”]
 - {ambroseImHalbfinaleGerufen or mentorzugFreiGespielt: -> halbfinale_mit_dir}
-Ambrose stands beside the board. #sprecher:erzaehler
+Ambrose stands beside the board. #sprecher:erzaehler #geist:ambrose
 You didn't call me. #sprecher:ambrose #stimmung:froh
 I only watched. It was a lovely day. #sprecher:ambrose #stimmung:froh
 -> halbfinale_zum_gang
 
 === halbfinale_mit_dir ===
-{zugerratenTurm:Ambrose looks at the captured rook beside the clock.|Ambrose looks at the board, at the move you made together.} #sprecher:erzaehler #musik:mit.dir
+{zugerratenTurm:Ambrose looks at your rook, right in the middle of his position.|Ambrose looks at the board, at the move you made together.} #sprecher:erzaehler #musik:mit.dir
 {zugerratenTurm:Eighteen fifty-eight. A rook, right into the middle of his position.|Eighteen fifty-eight. A move that looked wrong, right into the middle of his position.} #sprecher:ambrose #stimmung:nachdenklich
 He raises the hand that lay on yours. It's almost transparent. #sprecher:erzaehler
 That is my immortal game. With you. #sprecher:ambrose #stimmung:froh #pause:2
@@ -474,7 +482,7 @@ And not even that one alone. #sprecher:ambrose #stimmung:lacht
 // Wohin danach (Wunsch des Autors, 19.11.2026): Victor wartet im Gang hinter der Halle
 // (vor_dem_finale); wer schon dort ist, hört den Satz nicht.
 === halbfinale_zum_gang ===
-{not vorDemFinaleGesehen: The tournament director announces the final. {rivale} is waiting in the corridor behind the hall. #sprecher:erzaehler}
+{not vorDemFinaleGesehen: The tournament director announces the final. {rivale} is waiting back by the vending machine. #sprecher:erzaehler}
 -> END
 
 // ---------------------------------------------------------------- Victor: vor dem Finale und Finale
@@ -498,9 +506,9 @@ And not even that one alone. #sprecher:ambrose #stimmung:lacht
 // Roman Kapitel 64: der Gang hinter der Halle, drei Gespräche nacheinander (Hales, Mama, Ambrose).
 {not halbfinaleDanachGesehen: -> halbfinale_danach}
 ~ vorDemFinaleGesehen = true
-Behind the hall is a long, bare corridor with neon light and a vending machine. #sprecher:erzaehler #musik:aus #geraeusch:gang
-You sit on the floor and wait for your hands to stop shaking. #sprecher:erzaehler
-At the other end stand Graham Hale and {rivale}. The corridor carries every word. #sprecher:erzaehler #gehe:victor>grahamHale>nebenbei #schwenk:grahamHale
+At the back of the hall, by the vending machine, it is quiet. The neon light hums. #sprecher:erzaehler #musik:aus #geraeusch:gang
+You lean against the wall and wait for your hands to stop shaking. #sprecher:erzaehler
+A few steps away stand Graham Hale and {rivale}. You can hear every word. #sprecher:erzaehler #gehe:victor>grahamHale>nebenbei #schwenk:grahamHale
 Graham isn't holding a phone. #sprecher:erzaehler
 For eight years I recalculated every game. I'm not a player. #sprecher:grahamHale #stimmung:nachdenklich
 I'm an engineer. I can measure. #sprecher:grahamHale #stimmung:nachdenklich
@@ -519,7 +527,7 @@ Try it. It feels lighter. #sprecher:victor #stimmung:laechelt
 -> vor_dem_finale_mama
 
 === vor_dem_finale_mama ===
-Mom comes down the corridor and sits next to you on the floor. #sprecher:erzaehler #musik:mama.ruhig #gehe:mama>held #schwenk:held
+Mom comes over and leans against the wall next to you. #sprecher:erzaehler #musik:mama.ruhig #gehe:mama>held #schwenk:held
 I had a final like this once too. For twenty-six years I thought the most important thing about it was losing. #sprecher:mutter #stimmung:nachdenklich
 I looked at the score sheet again. Not move thirty-three. #sprecher:mutter #stimmung:laechelt
 The other thirty-two. They were really good. #sprecher:mutter #stimmung:laechelt
@@ -529,7 +537,7 @@ And watch the back rank. #sprecher:mutter #stimmung:laechelt
 -> vor_dem_finale_ambrose
 
 === vor_dem_finale_ambrose ===
-Ambrose stands at the vending machine as if trying one last time to understand something. #sprecher:erzaehler #musik:ambrose.scherzo
+Ambrose stands at the vending machine as if trying one last time to understand something. #sprecher:erzaehler #musik:ambrose.scherzo #geist:ambrose
 * [“You put money in, and something falls out.”]
 - That much I've grasped. I only wonder who's sitting inside. #sprecher:ambrose #stimmung:lacht
 I'm saying nothing today. Not a word, not before, not during. #sprecher:ambrose #stimmung:laechelt
@@ -554,7 +562,7 @@ A gong sounds from the hall. Your hands aren't shaking anymore. #sprecher:erzaeh
 }
 No cards. No aids. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held
 + [“I'm ready.”]
-    The hand you shake is dry and warm. #sprecher:erzaehler
+    The hand you shake is dry and warm. #sprecher:erzaehler #gehe:held>victor
     ~ beginnePartie("capitalArena.finale")
     -> END
 + [“In a moment.”]
@@ -756,7 +764,7 @@ At the fan shop there are championship scarves and pins. #sprecher:erzaehler
     -> END
 }
 ~ angesehenBanner = true
-A long banner hangs above the stage: “STATE CHAMPIONSHIP”. At one corner the seam has come loose and flutters. #sprecher:erzaehler
+A long banner hangs above the stage: “STATE CHAMPIONSHIP”. At one corner the seam has come loose and flutters. #sprecher:erzaehler #schwenk:ca7Buehne
 -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).
@@ -781,7 +789,7 @@ A long banner hangs above the stage: “STATE CHAMPIONSHIP”. At one corner the
 {ausgangCapitalArenaHalbfinale == "sieg" and not halbfinaleDanachGesehen: -> halbfinale_danach}
 {ausgangCapitalArenaHalbfinale:
 - "sieg": Semifinal won. You play the final on the stage. #sprecher:turnierleiterin #stimmung:laechelt
-{rivale} is waiting in the corridor. #sprecher:turnierleiterin #stimmung:laechelt
+{rivale} is waiting back by the vending machine. #sprecher:turnierleiterin #stimmung:laechelt
 - "remis": Semifinal drawn. That isn't enough for the final. #sprecher:turnierleiterin #stimmung:neutral
 - else: The semifinal is lost. #sprecher:turnierleiterin #stimmung:neutral
 }

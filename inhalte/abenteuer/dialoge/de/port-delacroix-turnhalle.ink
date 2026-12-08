@@ -145,9 +145,10 @@ Du nimmst das Brett in beide Hände. Es ist so schwer wie am ersten Tag. #sprech
 // Ambroses Thema endet hier und fehlt bis Kapitel 38 (Klangplan S51).
 === vorwurf_ende ===
 Er antwortet nicht. Er nickt, ein einziges Mal, wie jemand, der ein Urteil annimmt. #sprecher:erzaehler #musik:ambrose.ende
-Am Schiedsrichtertisch sitzt eine Frau mit weißem Haar. Du legst das Brett vor sie hin. #sprecher:erzaehler #gehe:held>odile
+Am Schiedsrichtertisch steht eine Frau mit weißem Haar. Du legst das Brett vor sie hin. #sprecher:erzaehler #gehe:held>odile
 * [„Ich gebe die Partie auf. Die gegen ihn.“]
-- * [„Schreiben Sie null. Das Brett bleibt, solange ich spiele.“]
+- Die Frau sieht auf das Brett, nicht auf dich. Sie wartet. #sprecher:erzaehler
+* [„Schreiben Sie null. Das Brett bleibt, solange ich spiele.“]
 - Sie sieht dich lange an. Sie hat sehr ruhige Hände. #sprecher:erzaehler
 Das Wasser hat das Haus genommen, nicht die Musik. Setz dich, Kind. #sprecher:odile #stimmung:laechelt
 Wir fangen neu an. #sprecher:odile #stimmung:laechelt
@@ -161,7 +162,7 @@ Du gehst hinaus in den Regen. #sprecher:erzaehler
 ~ vorwurfStufenGesehen = true
 // Spieltest Akt 3 (Bündel A und C): Das Turnier dauert bis zum Abend („Wir sehen uns heute Abend“);
 // Mama kommt aus dem Notzelt und weiß es von den anderen, denn sie war nicht in der Halle.
-Es ist Abend geworden. Mama kommt im Kittel aus dem Notzelt herüber und setzt sich neben dich auf die Stufen. Sie fragt nichts. #sprecher:erzaehler #gehe:mamaStufen>held #uhr:abend
+Es ist Abend geworden. Mama kommt im Kittel aus dem Notzelt herüber und bleibt dicht neben dir stehen. Sie fragt nichts. #sprecher:erzaehler #gehe:mamaStufen>held #uhr:abend
 Sie riecht nach Desinfektionsmittel und Meer. #sprecher:erzaehler
 Im Zelt haben sie es schon erzählt. Ich weiß, wie sich das anfühlt. Wenn eine ganze Halle dich ansieht. #sprecher:mutter #stimmung:nachdenklich
 Fast. #sprecher:mutter #stimmung:laechelt #pause
@@ -241,7 +242,7 @@ Den Geigenkasten gibt sie dir mit. #sprecher:erzaehler
     -> odile_clubkampf_wahl
 }
 ~ odileClubkampfEingeleitet = true
-{musikhausOffen:Das Musikhaus|Die Turnhalle} ist voll, es ist Abend, und nach der Arbeit sind sie alle gekommen, um zu sehen, wer da in einen Rucksack flüstert. #sprecher:erzaehler #musik:aus #uhr:abend
+Es ist Abend. Nach und nach kommen Leute {musikhausOffen:ins Musikhaus|in die Turnhalle}, um zu sehen, wer da in einen Rucksack flüstert. #sprecher:erzaehler #musik:aus #uhr:abend
 Du stellst den Geigenkasten auf den Schiedsrichtertisch, geschlossen. Deine Karten liegen daneben, mit dem Bild nach unten. #sprecher:erzaehler
 Miss Odile setzt sich dir gegenüber, in einem Kleid mit kleinen Notenschlüsseln. #sprecher:erzaehler
 Ein Plan ist kein Sprint. Ich spiele langsam. #sprecher:odile #stimmung:laechelt
@@ -338,7 +339,7 @@ Sie steht auf. Sie ist nicht groß. #sprecher:erzaehler
 Aber als sie steht, steht die ganze Halle mit ihr. #sprecher:erzaehler
 Das war deine Partie. Jeder hier hat es gesehen. #sprecher:odile #stimmung:laechelt
 Niemand klatscht. Aber Gesichter, die dich nach dem Turnier nicht angesehen haben, sehen dich an. #sprecher:erzaehler
-Remy steht an der Wand, die Trompete unter dem Arm. Er sagt nichts. #sprecher:erzaehler #schwenk:remy
+Remy steht zwischen den Tischen, die Trompete unter dem Arm. Er sagt nichts. #sprecher:erzaehler #schwenk:remy
 Er nickt. Einmal. #sprecher:erzaehler #pause
 {nadelPortDelacroix > 0:
     Die Nadel ist eine kleine Lyra aus Messing, grün angelaufen, wo das Salzwasser war. Miss Odile steckt sie dir an, neben das Glas. #sprecher:erzaehler #schwenk:held

@@ -1,4 +1,32 @@
 """Geprüfte Ausnahmen der Prüfung B6 (anfassbares.py): Stelle → Grund. Regel: MENSCHLICHES_AUGE B6."""
 
 # Schlüssel: „Karte Möbel x,y“ wie im Bericht.
-GEPRUEFT: dict[str, str] = {}
+# Schlussrunde „Text gegen Bild“ (8.12.2026, docs/spiel/auftraege/schluss_bilder.md): Bretter und
+# Uhren, die ein Text erzählt; gespielt wird über die Figur oder den Auslöser daneben.
+_FEST = (
+    "Drachenfest: zwanzig Bretter auf Bierbänken rund um den Brunnen (Text 096); gespielt wird an Sols "
+    "Drachentisch (Figur solFest), die übrigen Bretter sind Kulisse des Fests"
+)
+GEPRUEFT: dict[str, str] = {
+    "summitCity.aussen ccSchachbrettKlein 30,26": _FEST,
+    "summitCity.aussen ccSchachbrettKlein 42,26": _FEST,
+    "summitCity.aussen ccSchachbrettKlein 23,31": _FEST,
+    "summitCity.aussen ccSchachbrettKlein 42,33": _FEST,
+    "summitCity.aussen ccSchachbrettKlein 38,35": _FEST,
+    "summitCity.aussen ccSchachbrettKlein 27,39": _FEST,
+    "summitCity.aussen ccSchachbrettKlein 11,10": (
+        "Sols Brett auf dem Gipfel (Text 115): gespielt wird über Sol daneben"
+    ),
+    "summitCity.aussen sc12Schachuhr 10,10": (
+        "Sols Uhr neben ihrem Brett auf dem Gipfel (Text 115): Sol daneben"
+    ),
+    "portDelacroix.aussen ccSchachbrettKlein 53,30": (
+        "Brett auf Batistes Eimer (Text 195): gespielt wird über Batiste daneben"
+    ),
+    "wegGhostCapital.leuchtturm ccSchachbrettKlein 69,16": (
+        "Abes Brett auf der Kiste (Text 243): gespielt wird über Abe daneben"
+    ),
+    "ghostTown.post gt12Postschalter 1,5": (
+        "Postschalter mit Waage und Lampe: Ansprechpartner ist Arjun im Raum"
+    ),
+}

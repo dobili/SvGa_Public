@@ -1008,6 +1008,19 @@
       ],
       "maske_fein_von_hand": "Claude, Ansicht 8.12.2026: Container und aufgeklappte Türen ab der Dachkante",
       "sortierlinie": 31
+    },
+    "sd12Muschel": {
+      "quelle": "spiel/eigene/muschel.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "natur",
+      "ebene": "boden",
+      "begehbar": true,
+      "begehbar_grund": "liegt flach im Sand",
+      "beschreibung": "Muschel im Sand am Deich (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Fund muschelMitLoch, Spieltest Akt 3, 175)"
     }
   }
 }

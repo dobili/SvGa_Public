@@ -16,7 +16,31 @@ NACH_PARTIE_KANTINE = (
     "Läuft nur nach der Partie (Eingang wieder geöffnet, {mamaInKantine: -> mama}); der Held steht "
     "dann am Stahlbrett bei Big Joe, Mama im Bild"
 )
+# Spieltest P6 Akt 2 (8.12.2026): Der Montag im Pavillon ist ein Eingangsdialog
+# (riverton-pavillon.montag); nach einer Revanche öffnet die App ihn wieder, und die Weiche
+# {rivertonMontagErlebt: -> slick} führt zu Slicks Knoten. Die Prüfung setzt den Helden dabei an den
+# Eingang; tatsächlich steht er bei Slick, mit dem er eben gespielt hat.
+NACH_PARTIE_MONTAG = (
+    "Läuft über den Eingang nur nach einer Revanche ({rivertonMontagErlebt: -> slick}); der Held "
+    "steht dann bei Slick in der Mitte des Pavillons"
+)
 GEPRUEFT: dict[str, str] = {
+    "ausser_sicht_quer:nova:capital-arena-aussen.arena_ankunft@capitalArena.halle": (
+        "Wie ausser_sicht: Nova sieht über die ganze Halle, die Kamera bleibt beim Helden"
+    ),
+    "ausser_sicht:nova:capital-arena-aussen.arena_ankunft@capitalArena.halle": (
+        "Nova sieht „über die ganze Halle hinweg“; der Blick geht von ihr zum Helden, die Kamera bleibt "
+        "bewusst bei ihm (schwenkstellen_geprueft, EINZELN)"
+    ),
+    "naehe:slick:riverton-pavillon.slick_nach_sieg@riverton.pavillon": NACH_PARTIE_MONTAG,
+    "ausser_sicht_quer:slick:riverton-pavillon.slick_erstes_treffen@riverton.pavillon": NACH_PARTIE_MONTAG,
+    "ausser_sicht_quer:slick:riverton-pavillon.slick_reihe_offen@riverton.pavillon": NACH_PARTIE_MONTAG,
+    "ausser_sicht_quer:slick:riverton-pavillon.slick_clubkampf@riverton.pavillon": NACH_PARTIE_MONTAG,
+    "ausser_sicht_quer:slick:riverton-pavillon.slick_nach_niederlage@riverton.pavillon": NACH_PARTIE_MONTAG,
+    "ausser_sicht_quer:slick:riverton-pavillon.slick_nach_sieg@riverton.pavillon": NACH_PARTIE_MONTAG,
+    "ausser_sicht_quer:slick:riverton-pavillon.slick_alltag@riverton.pavillon": NACH_PARTIE_MONTAG,
+    "ausser_sicht_quer:slick:riverton-pavillon.slick_nach_revanche@riverton.pavillon": NACH_PARTIE_MONTAG,
+    "ausser_sicht_quer:slick:riverton-pavillon.slick_unterwegs@riverton.pavillon": NACH_PARTIE_MONTAG,
     "ausser_sicht:pruitt:goldmine.eingang_offen@ghostTown.aussen": (
         "Erzählt, was Mr. Pruitt vorher getan hat (Bretter abgenommen); der Stollen ist erst nach "
         "grabGesehen offen, dann ist Pruitt im Saloon (ghostTown.pruittAussen nur bis zum Grab)"
@@ -67,6 +91,12 @@ GEPRUEFT: dict[str, str] = {
     ),
     "ausser_sicht_quer:harlan:riverton-bahnhofshalle.harlan_erstes_treffen@riverton.bahnhofshalle": (
         "Wie ausser_sicht: „Der Mann vom Zeitungsstand“ ist Pops, die Kamera schwenkt zu Pops"
+    ),
+    "ausser_sicht:mutter:ironwood-aussen.ankunft_zu_fuss@ironwood.aussen": (
+        "Mama spricht am Telefon („Dein Handy klingelt. Mama.“); sie ist nicht in Ironwood"
+    ),
+    "ausser_sicht_quer:mutter:ironwood-aussen.ankunft_zu_fuss@ironwood.aussen": (
+        "Wie ausser_sicht: Mama spricht am Telefon"
     ),
 }
 

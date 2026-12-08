@@ -80,7 +80,7 @@ GEPRUEFT: dict[tuple[str, str], str] = {
     ("weg-riverton-ironwood.ink", "Zehn Cent die Partie, drei Minuten"): (
         "Uhr 180 s + 2 s und Startstellung mit Alternativen in begegnungen.json"
     ),
-    ("weg-riverton-ironwood.ink", "Setz dich. Ich bin Dime, wie die Münze, und ich verliere nie"): (
+    ("weg-riverton-ironwood.ink", "Ich bin Dime, wie die Münze, und ich verliere nie"): (
         "die nächste Zeile nimmt es zurück („Fast nie. Na gut, manchmal. Ich übertreibe gern.“)"
     ),
     ("herausforderer-1.ink", "Schach hab ich auf dem Schiff gelernt"): "Erinnerung, keine Ansage",

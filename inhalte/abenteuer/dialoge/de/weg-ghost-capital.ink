@@ -90,6 +90,7 @@ VAR abeGetroffen = false
 VAR varianteKoenigDerHuegelGelernt = false
 VAR logbuchSeiteGegeben = false
 VAR ausgangWegGhostCapitalKoenigDerHuegel = ""
+VAR endeWegGhostCapitalKoenigDerHuegel = ""
 // Abe stellt sich beim ersten Auftritt vor, wo immer der ist (Lektorat Akt 4, Frage 4).
 VAR abeVorgestellt = false
 VAR linseGefunden = false
@@ -137,10 +138,10 @@ Die Kapitäne haben das hier gespielt, wenn sie auf besseres Wetter gewartet hab
 === abe_koenigderhuegel_danach ===
 {ausgangWegGhostCapitalKoenigDerHuegel:
 - "sieg":
-    Im Hafen. Bei dem Wetter, Respekt. #sprecher:abe #stimmung:froh
+    {endeWegGhostCapitalKoenigDerHuegel == "matt":Matt statt Hafen. Auch so kommt man bei dem Wetter heim. Respekt.|Im Hafen. Bei dem Wetter, Respekt.} #sprecher:abe #stimmung:froh
     {not logbuchSeiteGegeben:
         ~ logbuchSeiteGegeben = true
-        Er reißt eine Seite aus seinem Logbuch und schreibt etwas darauf. „Heute kam der König in den Hafen.“ #sprecher:erzaehler
+        Er reißt eine Seite aus seinem Logbuch und schreibt etwas darauf. {endeWegGhostCapitalKoenigDerHuegel == "matt":„Heute ging ein König im Sturm unter.“|„Heute kam der König in den Hafen.“} #sprecher:erzaehler
         ~ gibFund("logbuchSeite")
     }
     -> END
@@ -172,16 +173,16 @@ Am Steg hängt eine Tafel mit drei Diagrammen: „Im Endspiel ist der König ein
 
 === fund_linse ===
 {linseGefunden:
-    Im Wärterhaus liegt nur noch ein altes Logbuch. #sprecher:erzaehler
+    Der Ständer neben dem Leuchtturm ist leer. #sprecher:erzaehler
     -> END
 }
 ~ linseGefunden = true
-Im Wärterhaus liegt eine alte Linse aus dickem Glas, so groß wie ein Teller. #sprecher:erzaehler
+Neben dem Leuchtturm steht eine alte Linse aus dickem Glas auf einem Ständer, so groß wie ein Teller. #sprecher:erzaehler
 {not abeVorgestellt:
     ~ abeVorgestellt = true
-    Ein Mann mit Netznadel steht in der Tür. Abe Lindgren, ich pass hier auf den Turm auf. #sprecher:abe #stimmung:laechelt #gehe:abe>held
+    Ein Mann mit Netznadel steht in der Tür. Abe Lindgren, ich pass hier auf den Turm auf. #sprecher:abe #stimmung:laechelt #gehe:abeWaerterhaus>held
 }
-Die hat hundert Schiffe heimgebracht. Nimm sie mit. #sprecher:abe #stimmung:laechelt #gehe:abe>held
+Die hat hundert Schiffe heimgebracht. Nimm sie mit. #sprecher:abe #stimmung:laechelt #gehe:abeWaerterhaus>held
 Ich hab eine neue. #sprecher:abe #stimmung:laechelt
 ~ gibFund("leuchtturmlinse")
 -> END
@@ -214,7 +215,7 @@ Der Weg führt zurück nach Süden, nach Ghost Town. #sprecher:erzaehler
 - weltschachtagBegonnen: -> weltschachtag_angebot
 }
 ~ weltschachtagBegonnen = true
-Am Ufer steht eine Bühne mit zwei Fahnen, schwarz und weiß. Davor eine lange Tafel mit fünf Brettern, und an jedem sitzt jemand, den du kennst. #sprecher:erzaehler
+Am Ufer steht eine Bühne mit zwei Fahnen, schwarz und weiß. Davor eine lange Tafel mit fünf Brettern. Die Gegner warten im Schatten der Bühne und setzen sich, sobald du anfängst; du kennst jeden von ihnen. #sprecher:erzaehler
 {not abeVorgestellt:
     ~ abeVorgestellt = true
     Abe Lindgren, Leuchtturmwärter. Heute bin ich auch Schiedsrichter. #sprecher:abe #stimmung:laechelt
@@ -264,11 +265,11 @@ Und ein Foto für dich, damit du den Tag nicht vergisst. #sprecher:abe #stimmung
 
 === plakat_weltschachtag ===
 {angesehenPlakatWeltschachtag:
-    „20. Juli. Weltschachtag am Leuchtturm.“ #sprecher:erzaehler
+    „20. Juli. Weltschachtag am Seeufer.“ #sprecher:erzaehler
     -> END
 }
 ~ angesehenPlakatWeltschachtag = true
-Am Fuß des Leuchtturms steht ein Aufsteller: „20. Juli. Weltschachtag am Leuchtturm. Alle Bretter willkommen.“ #sprecher:erzaehler
+Am Fuß des Leuchtturms steht ein Aufsteller: „20. Juli. Weltschachtag am Seeufer. Alle Bretter willkommen.“ #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Odette Finch (Ende der Finch-Jagd, 15, 1.1)

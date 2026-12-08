@@ -17,6 +17,19 @@ Außerhalb von Akt 1 sind fünf Sätze an die Karte angepasst (Pepe, Edna, Old P
 KLEIN = "Kleiner Gegenstand in der Hand, im Figurenbild nicht darstellbar und nicht nötig."
 
 GEPRUEFT: dict[str, str] = {
+    "bild:mamaZug:desert-springs-aussen.bahnhof_ende": KLEIN + " (das blaue Heft unter dem Arm)",
+    "bild:turnierleiterin:capital-arena-halle.runde3_vorher": (
+        "Kleiner Gegenstand in der Hand (Prüfgerät), im Figurenbild nicht darstellbar und nicht nötig "
+        "(Spieltest Akt 4, 242: vorher stand dort ein Mann, den es nicht gab)."
+    ),
+    "bild:sol:summit-city-aussen.sol_erstes_treffen": (
+        "Reisebrett und Uhr unter dem Arm, im Figurenbild nicht darstellbar (Spieltest Akt 4, 097: "
+        "vorher saß sie im Text, stand aber)."
+    ),
+    "bild:grahamAbschied:capital-arena-aussen.abschied": (
+        "Kleiner Gegenstand in der Hand (Formular), im Figurenbild nicht darstellbar und nicht nötig; "
+        "die beiden gehen beim Satz über den Platz (Spieltest Akt 4, 271)."
+    ),
     # Benannte Orte (28.11.2026): Die Angabe gilt einem Ding, einem Rückblick oder einer anderen Zeit.
     "haltestelle:kettering:cedar-creek-aussen.kettering_c": (
         "An der Haltestelle hängt der neue Fahrplan, nicht Mr. Kettering; er steht am Ufer und erzählt davon."
@@ -37,9 +50,6 @@ GEPRUEFT: dict[str, str] = {
     "liegt:slickWohnwagen:riverton-wohnwagen.dosentrophaeen": (
         "Die Steinplatte liegt auf dem Bett, nicht Slick."
     ),
-    "sitzt:abeUfer:weg-ghost-capital.ereignis_weltschachtag": (
-        "An den fünf Brettern sitzen die Bekannten des Simultans, nicht Abe; Abe steht als Schiedsrichter."
-    ),
     "bild:miraStein:weg-delacroix-desert.mira_stein": (
         KLEIN + " (Reisebrett): Mira läuft damit davon; im Abgang nicht nötig"
     ),
@@ -54,7 +64,6 @@ GEPRUEFT: dict[str, str] = {
     ),
     # Akt 2 bis 4: andere Person, Rückblick, kleiner Gegenstand, Bild zeigt es
     "bild:pepe:bayou.pepe_erstes": KLEIN + " (Streichholz)",
-    "bild:grahamHale:capital-arena-halle.aussage_victor": KLEIN + " (Telefon)",
     "bild:victor:capital-arena-halle.aussage_victor": (
         "Der Satz handelt von Graham Hale (Telefon), nicht von {rivale}."
     ),
@@ -70,6 +79,11 @@ GEPRUEFT: dict[str, str] = {
         "Rückblick: „wo {rivale} saß“; die Bank ist leer, {rivale} ist fort."
     ),
     "bild:haraldsen:summit-city-huette.haraldsen_reihe": KLEIN + " (Turmfigur, Fassung „angesprochen“)",
+    "bank:ward:summit-city-huette.ward_lektion": (
+        "Zweig mit „hierKarte“: In der Hütte sagt der Text „Sessel am Feuer“; „Parkbank“ steht nur im "
+        "anderen Zweig, wenn Ward laut Tagesablauf (17 bis 21 Uhr) auf der Parkbank (41,38) am "
+        "Marktplatz von Summit City sitzt (Bank parkbank bei 40,38; Schlussrunde 8.12.2026)."
+    ),
     "sitzt:turnierleiterin:capital-arena-halle.runde3_vorher": (
         "„Sie sitzt schon da“ meint Nova (eigener Eintrag), nicht die Turnierleiterin."
     ),
@@ -86,9 +100,6 @@ GEMELDET: dict[str, str] = {
     # Sitzen mit Stuhl in der Nähe: Karte (Sitzplatz und Sitzrichtung, mit mittel-3 abstimmen).
     "sitzt:slick:crossroads-aussen.slick": (
         "Sitzt laut Text auf den Stufen vor dem Speisewagen: am Boden sitzen lassen (sitzboden) oder Text."
-    ),
-    "sitzt:victor:summit-city-bergstation.victor_bergstation": (
-        "{rivale} sitzt am Geländer, Knie angezogen (Tiefpunkt): Karte am Boden sitzen lassen, Text behalten."
     ),
     "bank:ward:summit-city-huette.ward_lektion": (
         "Text sagt „Parkbank“, Ward sitzt in der Hütte ohne Bank: Wort anpassen (Bank am Kamin) "

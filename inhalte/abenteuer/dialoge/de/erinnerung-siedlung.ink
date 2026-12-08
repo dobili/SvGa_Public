@@ -43,7 +43,7 @@ VAR kerzeRichtig = 0
     -> END
 }
 ~ kerzeRichtig = 0
-Das Mondlicht wird gelb. Es ist eine Kerze, weit heruntergebrannt. #sprecher:erzaehler #erinnerung #musik:kerzenton #geraeusch:feder
+Das Mondlicht wird gelb. Es ist eine Kerze, weit heruntergebrannt. #sprecher:erzaehler #erinnerung #musik:kerzenton #geraeusch:feder #stelle:held>2,3>liegt
 Die Rosen an der Wand tanzen im Flackern. #sprecher:erzaehler
 Meine Hände liegen auf einer Decke. Sie sind sehr dünn. #sprecher:ambrose #stimmung:jung
 Es tut nichts weh. Das Fieber ist gerade fort, wie die Flut fortgeht. #sprecher:ambrose #stimmung:jung
@@ -68,7 +68,7 @@ Was habe ich gespielt? #sprecher:ambrose #stimmung:jung
     Dann schlägt der Springer von a5 meine Dame. Ich nahm: 37. Txd7. #sprecher:ambrose #stimmung:jung
 * [37. Dxa5]
     Der Springer ist gedeckt. Ich nahm: 37. Txd7. #sprecher:ambrose #stimmung:jung
-- Seine Dame fährt in meine Stellung und nimmt einen Bauern. 37… Dxf2. #sprecher:erzaehler
+- Seine Dame fährt in meine Stellung und nimmt einen Bauern. 37… Dxf2. #sprecher:ambrose #stimmung:jung
 Grob, gierig, ganz unähnlich dem Mann, der sie führt. #sprecher:erzaehler
 -> zug38
 
@@ -122,7 +122,7 @@ Jedes Kind hätte ihn gefunden. #sprecher:ambrose #stimmung:jung
 
 === letzter_brief ===
 Gideon hält das Blatt. Die Feder kratzt. #sprecher:erzaehler
-Zweimal muss ich absetzen. #sprecher:erzaehler
+Zweimal muss ich absetzen. #sprecher:ambrose #stimmung:jung
 „40. König schlägt g3.“ #sprecher:erzaehler #pause
 Darunter wollte ich schreiben, dass ich ihm verziehen habe. Irgendwann um den zwanzigsten Zug, ohne es zu merken. #sprecher:ambrose #stimmung:jung
 Die Hand tut es nicht mehr. #sprecher:ambrose #stimmung:jung

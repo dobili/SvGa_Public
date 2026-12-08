@@ -256,7 +256,7 @@ Damit trainierst du in einer Woche mehr als in einem Jahr. #sprecher:theo #stimm
 Die Maschine. Die, die nie verliert. #sprecher:theo #stimmung:nachdenklich
 Weiß und Schwarz bauen sich auf, und es spielt gegen sich selbst. Die Züge fallen wie Regen. #sprecher:erzaehler #musik:zero
 Zwölf Sekunden, vielleicht dreizehn, und der schwarze König liegt um. #sprecher:erzaehler
-Ambrose steht über das Tablet gebeugt. So hast du ihn noch nie stehen sehen. #sprecher:erzaehler
+Ambrose steht über das Tablet gebeugt. So hast du ihn noch nie stehen sehen. #sprecher:erzaehler #geist:ambrose
 Noch einmal. #sprecher:ambrose #stimmung:gebannt #musik:ambrose.gebannt
 * [Noch einmal tippen]
 - Eine andere Partie. Ein Opfer in der Mitte, ein Turm, der stehen bleibt, und alles fällt ineinander wie ein Uhrwerk. #sprecher:erzaehler
@@ -306,7 +306,7 @@ Die Rohdaten liegen unten im Serverraum. Da schließt keiner ab, hier wird ja al
 
 === nova_erstes_treffen ===
 ~ novaGetroffen = true
-{angesprochen:Vom Ringlicht her kommt Nova Sinclair auf dich zu. Hinter ihr eine Kamera auf dem Stativ, das rote Licht ist aus.|Neben dem Ringlicht hockt Nova Sinclair, die Knie angezogen. Vor ihr eine Kamera auf dem Stativ, das rote Licht ist aus.} #sprecher:erzaehler
+{angesprochen:Vom Ringlicht her kommt Nova Sinclair auf dich zu. Hinter ihr eine Kamera auf dem Stativ, das rote Licht ist aus.|Am Tisch neben dem Ringlicht sitzt Nova Sinclair, mit dem Rücken zu dir. Neben ihr eine Kamera auf dem Stativ, das rote Licht ist aus.} #sprecher:erzaehler
 {angesprochen:Sie bleibt vor dir stehen und lächelt.|Als sie merkt, dass du sie ansiehst, lächelt sie.} Das Lächeln vom Podium in Riverton. #sprecher:erzaehler
 Es geht an und wieder aus. #sprecher:erzaehler #pause
 -> END
@@ -326,7 +326,7 @@ Die Frage ist, ob du sie siehst, bevor du reinfällst. #sprecher:nova #stimmung:
 
 === nova_karte ===
 ~ lernkarteWasDroht = true
-Du bist in keine reingefallen. Die meisten fragen erst hinterher, was ich vorhatte. #sprecher:nova #stimmung:laechelt
+Du hast fast jede gesehen, bevor du reingefallen bist. Die meisten fragen erst hinterher, was ich vorhatte. #sprecher:nova #stimmung:laechelt
 {hatKarteWasDroht:
     Die Karte hast du ja schon. Gut. #sprecher:nova #stimmung:laechelt
     Dann frag weiter vorher. #sprecher:nova #stimmung:laechelt

@@ -5,14 +5,16 @@
  * einen goldenen Streifen, unter zehn Sekunden erscheint die Zeit rot. Beim Gegner steht sein
  * Porträt, sein Name und seine Stufenmarke statt „Engine“, auf beiden Seiten ein Kreis in der
  * Farbe der Steine (Vorschlag DS42, vom Autor am 25.10.2026 freigegeben). Die Zeit rechnet
- * spiel/uhr.ts.
- * Abhängigkeiten: spiel/uhr.ts, engine/gegner.ts, GegnerBild, Stufenmarke, speicher, i18n.
+ * spiel/uhr.ts. Beim Nachspielen einer beendeten Partie zeigt sie seit 0.3 den Stand an der
+ * gezeigten Stelle (Stellenuhr, spiel/zugzeiten.ts; Wunsch des Autors, 8.12.2026).
+ * Abhängigkeiten: spiel/uhr.ts, spiel/zugzeiten.ts, engine/gegner.ts, GegnerBild, Stufenmarke, speicher, i18n.
  */
 import { gegnername } from "../../../engine/gegner";
 import { t } from "../../../i18n/sprache";
 import type { Farbe } from "../../../schach/stellung";
 import type { Partie } from "../../../spiel/partie";
 import { restzeit, zeitAlsText, type Uhrstand } from "../../../spiel/uhr";
+import { uhrBeiStelle } from "../../../spiel/zugzeiten";
 import { useSpeicher } from "../../../speicher/speicher";
 import { GegnerBild } from "../gegner/GegnerBild";
 import { Spielerbild } from "../../profil/Spielerbild";
@@ -94,4 +96,25 @@ export function Partieuhr({
       </span>
     </div>
   );
+}
+
+/**
+ * Die Uhr einer Seite an einer Stelle der Partie: Ist die Partie beendet und zeigt das Brett einen
+ * früheren Zug, steht dort die Restzeit nach diesem Zug (wenn die Züge Zeiten tragen), sonst die
+ * laufende Uhr. Beispiel: Rückblick auf den 12. Zug → Weiß 4:32, Schwarz 6:10.
+ */
+export function Stellenuhr({
+  partie,
+  farbe,
+  stelle,
+  jetztMs,
+}: {
+  partie: Partie;
+  farbe: Farbe;
+  stelle: number;
+  jetztMs: number;
+}) {
+  const frueher = partie.ende && stelle < partie.zuege.length ? uhrBeiStelle(partie, stelle) : null;
+  const uhr = frueher ?? partie.uhr;
+  return uhr ? <Partieuhr partie={partie} farbe={farbe} uhr={uhr} jetztMs={jetztMs} /> : null;
 }

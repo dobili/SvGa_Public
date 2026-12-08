@@ -49,6 +49,7 @@ VAR erinnerungHastingsBesprochen = false
 VAR victorKriseGesehen = false
 VAR victorSeiteGegeben = false
 VAR ausgangSummitCityClubkampf = ""
+VAR endeSummitCityClubkampf = ""
 VAR nadelSummitCity = 0
 VAR clubkampfSummitCityNadel = 0
 VAR kitGetroffen = false
@@ -162,7 +163,7 @@ Dann sehen wir weiter. #sprecher:ward #stimmung:neutral
 === abend_fernpartie ===
 ~ fernpartieEndspielGesagt = true
 Genug für heute. Morgen wieder, gleich nach dem Frühstück. #sprecher:ward #stimmung:neutral
-Am dritten Abend, auf dem Weg hinunter, gehen in der Stadt die Lichter an. #sprecher:erzaehler #uhr:abend
+Am dritten Abend gehen unten in der Stadt die Lichter an. #sprecher:erzaehler #uhr:abend
 * [„Die Fernpartie. Das ist auch ein Endspiel.“]
 - Ein Turm gegen zwei Springer. Und Bauern. #sprecher:ambrose #stimmung:nachdenklich
 Ich habe hundertsechzig Jahre lang darauf gestarrt. #sprecher:ambrose #stimmung:nachdenklich
@@ -257,7 +258,7 @@ Noch einmal, wenn du es weißt. Nicht vorher. #sprecher:ward #stimmung:nachdenkl
     Sie nimmt den kleinen Gipfel vom Kaminsims. Ein Remis genügt. #sprecher:erzaehler
     -> ward_nadel
 }
-Sie spielt es zu Ende, jeden Zug, bis zum letzten Bauern. Dann lehnt sie sich zurück und sieht dich lange an. #sprecher:erzaehler
+{endeSummitCityClubkampf == "matt":Sie spielt es zu Ende, jeden Zug, bis ihr König kein Feld mehr hat.|Sie spielt es zu Ende, jeden Zug, bis zum letzten Bauern.} Dann lehnt sie sich zurück und sieht dich lange an. #sprecher:erzaehler
 Du hast mich besiegt. Gut. #sprecher:ward #stimmung:neutral #pause
 Sie nimmt den kleinen Gipfel vom Kaminsims. Sie gibt ihn dir nicht. #sprecher:erzaehler
 Jetzt zeig mir, wie. #sprecher:ward #stimmung:nachdenklich
@@ -266,11 +267,11 @@ Jetzt zeig mir, wie. #sprecher:ward #stimmung:nachdenklich
 Der Gedanke. #sprecher:ward #stimmung:nachdenklich
 * [Den König aus der Ecke zeigen]
 // Lektorat 1.12.2026: Earls Königsrennen am Diner ist eine Nebenbegegnung; ohne sie kein Fernfahrer.
-- Du zeigst ihr, dass du ein Jahr gelernt hast, ihn zu verstecken.{ausgangWegDesertSummitKoenigsrennen != "": Dass ein Fernfahrer dir gezeigt hat, wie er läuft.| Und dass er im Endspiel laufen muss.} #sprecher:erzaehler
+- Du zeigst ihr, dass du ein Jahr gelernt hast, ihn zu verstecken.{ausgangWegDesertSummitKoenigsrennen != "": Dass ein Fernfahrer dir gezeigt hat, wie er läuft.|{endeSummitCityClubkampf == "matt": Und dass er stehen bleiben darf, wenn ihrer zuerst fällt.| Und dass er im Endspiel laufen muss.}} #sprecher:erzaehler
 Dass du gezählt hast, so gut du konntest, und dann gegangen bist. #sprecher:erzaehler
 Du hast gehofft. #sprecher:ward #stimmung:ueberrascht
 * [„Ja.“]
-- In einem Endspiel. Ich habe vierzig Jahre geglaubt, im Endspiel gebe es nichts zu hoffen. #sprecher:ward #stimmung:nachdenklich
+- {endeSummitCityClubkampf == "matt":Gegen mich. Ich habe vierzig Jahre geglaubt, gegen mich gebe es nichts zu hoffen. Du hast es nicht einmal bis ins Endspiel kommen lassen.|In einem Endspiel. Ich habe vierzig Jahre geglaubt, im Endspiel gebe es nichts zu hoffen.} #sprecher:ward #stimmung:nachdenklich
 Nur zu wissen. #sprecher:ward #stimmung:nachdenklich
 {erinnerungHastingsBesprochen:Sie lächelt, zum zweiten Mal in sechs Tagen.|Dann lächelt sie. Es macht sie zwanzig Jahre jünger.} #sprecher:erzaehler
 Da siehst du, wie alt man werden kann, ohne fertig zu sein. #sprecher:ward #stimmung:laechelt
@@ -293,7 +294,7 @@ Ich lerne noch. Stell dir das vor. #sprecher:ambrose #stimmung:lacht
 
 === ward_alltag ===
 // Tee gibt es nur in der Hütte; auf der Parkbank (abends, Tagesablauf) eine Zeile zum Platz.
-{~Ein Endspiel ist eine Wahrheit. Man kann sie nicht wegreden.|{hierKarte == "summitCity.huette":Tee? Die Kanne hat einen Sprung und hält trotzdem seit vierzig Jahren.|Abends sitze ich hier und sehe der Seilbahn zu. Sie fährt immer bis ganz oben.}|Ich habe einmal sieben Stunden um einen halben Punkt gespielt. Es hat sich gelohnt.} #sprecher:ward #stimmung:laechelt
+{~Ein Endspiel ist eine Wahrheit. Man kann sie nicht wegreden.|{hierKarte == "summitCity.huette":Der Tee zieht noch. Die Kanne hat einen Sprung und hält trotzdem seit vierzig Jahren.|Abends sitze ich hier und sehe der Seilbahn zu. Sie fährt immer bis ganz oben.}|Ich habe einmal sieben Stunden um einen halben Punkt gespielt. Es hat sich gelohnt.} #sprecher:ward #stimmung:laechelt
 + {wardBleibGesehen and not erinnerungHastingsBestanden} [„Das Heft im Packpapier.“]
     -> ward_heft
 + {nadelSummitCity > 0 and nadelSummitCity < 3} [„Revanche um eine bessere Nadel?“]
@@ -311,7 +312,7 @@ Ich lerne noch. Stell dir das vor. #sprecher:ambrose #stimmung:lacht
 // noch eine Weiterleitung hierher ohne Verweis, ist am 16.11.2026 entfallen.)
 === ward_bleib ===
 ~ wardBleibGesehen = true
-Bleib. Unten ist heute das Drachenfest. #sprecher:ward #stimmung:neutral #uhr:abend
+Bleib. Unten fängt heute das Drachenfest an. Es geht die ganze Woche. #sprecher:ward #stimmung:neutral #uhr:abend
 Die halbe Stadt spielt mit einer Figur, die es nicht gibt. #sprecher:ward #stimmung:neutral
 Big Joe hat mich angerufen. Da komme ein Kind, das zählt, bevor es schlägt, und trotzdem opfert. #sprecher:ward #stimmung:neutral
 Das Kind sei von Laurie. #sprecher:ward #stimmung:neutral
@@ -376,7 +377,7 @@ Ward weiß nicht, woher er kommt. #sprecher:erzaehler
     Das ist meine Partie gegen Hale. #sprecher:ambrose #stimmung:ueberrascht #pause
 }
 * [Hinaussehen]
-- {victorKriseGesehen:Unten im Tal hängen noch die Laternen vom Fest.|Unten im Tal steigt ein Feuerwerk auf, grün, in der Form von etwas mit Flügeln.} #sprecher:erzaehler
+- {victorKriseGesehen or drachenfestVorbei:Unten im Tal hängen noch die Laternen vom Fest.|Unten im Tal steigt ein Feuerwerk auf, grün, in der Form von etwas mit Flügeln.} #sprecher:erzaehler
 {not abschiedGesehen and not victorKriseGesehen:
     Ein Drache auf dem Brett. Dame und Springer in einer Figur. #sprecher:ambrose #stimmung:lacht
     Zu meiner Zeit hätte man mich dafür aus dem Kaffeehaus geworfen. Herrlich. #sprecher:ambrose #stimmung:lacht
@@ -406,7 +407,7 @@ Ward weiß nicht, woher er kommt. #sprecher:erzaehler
 Am fünften Tag ist {rivale} an der Reihe. Der Mann im grauen Anzug wartet draußen. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>9,7 #uhr:tag+1
 In die Hütte lässt Ward ihn nicht. #sprecher:erzaehler
 Hier drin sind Spieler und ein Feuer. Sie sind keines von beiden. #sprecher:ward #stimmung:bitter
-Du sitzt am Clubtisch. {rivale} legt nichts auf den Tisch. #sprecher:erzaehler
+Du sitzt am Clubtisch. {rivale} steht neben dir und legt nichts auf den Tisch. #sprecher:erzaehler
 {rv_Sein}e rechte Hand hat {rv_er} in der Jackentasche. #sprecher:erzaehler
 Nach dreißig Zügen hat {rv_er} einen Bauern mehr und ein Turmendspiel, das du kennst. Haraldsen hat es dir gezeigt, die Brücke. #sprecher:erzaehler
 * [Zusehen]
@@ -645,9 +646,8 @@ Steinitz hätte auch nicht jeden Zug gefunden. Nicht beim ersten Mal. #sprecher:
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === ward_unterwegs ===
-{drachenschuppeGefunden and not drachenfestVorbei:
-    ~ drachenfestVorbei = true
-}
+// Spieltest Akt 4 (097): drachenfestVorbei nur in der Hütte setzen; auf der Parkbank verschwand
+// solFest vor den Augen des Spielers, während Sol schon am Gipfelfelsen stand.
 {not wardLektionGesehen: -> ward_lektion}
 Eleanor Ward sitzt auf der Parkbank, ein Taschenschach auf den Knien, und spielt eine Stellung zu Ende. #sprecher:erzaehler
 Die Hütte ist zum Lernen. Die Bank ist zum Nachdenken. Morgen wieder. #sprecher:ward #stimmung:nachdenklich

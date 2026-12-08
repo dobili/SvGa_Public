@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 480,
+ "nextobjectid": 481,
  "layers": [
   {
    "id": 1,
@@ -23310,34 +23310,6 @@
     },
     {
      "id": 113,
-     "name": "cc3Raetseltafel",
-     "type": "moebel",
-     "x": 96,
-     "y": 599,
-     "width": 32,
-     "height": 24,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 615
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "zuschnitt",
-       "type": "string",
-       "value": "0,0,0,8"
-      }
-     ]
-    },
-    {
-     "id": 114,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 64,
@@ -23360,7 +23332,7 @@
      ]
     },
     {
-     "id": 115,
+     "id": 114,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 160,
@@ -23383,7 +23355,7 @@
      ]
     },
     {
-     "id": 116,
+     "id": 115,
      "name": "wg4ObstbaumKlein",
      "type": "moebel",
      "x": 48,
@@ -23406,7 +23378,7 @@
      ]
     },
     {
-     "id": 117,
+     "id": 116,
      "name": "wg4ObstbaumKlein",
      "type": "moebel",
      "x": 128,
@@ -23429,7 +23401,7 @@
      ]
     },
     {
-     "id": 118,
+     "id": 117,
      "name": "wg4ObstbaumKlein",
      "type": "moebel",
      "x": 192,
@@ -23452,7 +23424,7 @@
      ]
     },
     {
-     "id": 119,
+     "id": 118,
      "name": "wg4ObstbaumKlein",
      "type": "moebel",
      "x": 80,
@@ -23475,7 +23447,7 @@
      ]
     },
     {
-     "id": 120,
+     "id": 119,
      "name": "wg4ObstbaumKlein",
      "type": "moebel",
      "x": 176,
@@ -23498,7 +23470,7 @@
      ]
     },
     {
-     "id": 121,
+     "id": 120,
      "name": "cc7Picknicktisch",
      "type": "moebel",
      "x": 117,
@@ -23536,7 +23508,7 @@
      ]
     },
     {
-     "id": 122,
+     "id": 121,
      "name": "wg4Laubbaum",
      "type": "moebel",
      "x": 16,
@@ -23559,7 +23531,7 @@
      ]
     },
     {
-     "id": 123,
+     "id": 122,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 144,
@@ -23582,7 +23554,7 @@
      ]
     },
     {
-     "id": 124,
+     "id": 123,
      "name": "wg4BlumeBlau",
      "type": "moebel",
      "x": 208,
@@ -23605,7 +23577,7 @@
      ]
     },
     {
-     "id": 125,
+     "id": 124,
      "name": "ntWildblumenGelb",
      "type": "moebel",
      "x": 48,
@@ -23628,7 +23600,7 @@
      ]
     },
     {
-     "id": 126,
+     "id": 125,
      "name": "wg4BlumenWeiss",
      "type": "moebel",
      "x": 112,
@@ -23651,7 +23623,7 @@
      ]
     },
     {
-     "id": 127,
+     "id": 126,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 224,
@@ -23674,7 +23646,7 @@
      ]
     },
     {
-     "id": 128,
+     "id": 127,
      "name": "wg4BlumeBlau",
      "type": "moebel",
      "x": 80,
@@ -23697,7 +23669,7 @@
      ]
     },
     {
-     "id": 129,
+     "id": 128,
      "name": "wg4BlumeBlau",
      "type": "moebel",
      "x": 32,
@@ -23720,7 +23692,7 @@
      ]
     },
     {
-     "id": 130,
+     "id": 129,
      "name": "wg4BlumenWeiss",
      "type": "moebel",
      "x": 176,
@@ -23743,7 +23715,7 @@
      ]
     },
     {
-     "id": 131,
+     "id": 130,
      "name": "ntWildblumenGelb",
      "type": "moebel",
      "x": 208,
@@ -23766,7 +23738,7 @@
      ]
     },
     {
-     "id": 132,
+     "id": 131,
      "name": "wg4BlumenWeiss",
      "type": "moebel",
      "x": 128,
@@ -23789,7 +23761,7 @@
      ]
     },
     {
-     "id": 133,
+     "id": 132,
      "name": "wg4BlumenWeiss",
      "type": "moebel",
      "x": 64,
@@ -23812,7 +23784,7 @@
      ]
     },
     {
-     "id": 134,
+     "id": 133,
      "name": "ntWildblumenGelb",
      "type": "moebel",
      "x": 16,
@@ -23835,7 +23807,7 @@
      ]
     },
     {
-     "id": 135,
+     "id": 134,
      "name": "cc3ZaunEnde",
      "type": "moebel",
      "x": 16,
@@ -23858,7 +23830,7 @@
      ]
     },
     {
-     "id": 136,
+     "id": 135,
      "name": "cc3ZaunEnde",
      "type": "moebel",
      "x": 16,
@@ -23872,6 +23844,29 @@
        "name": "tiefe",
        "type": "int",
        "value": 1208
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 136,
+     "name": "ccZaun",
+     "type": "moebel",
+     "x": 32,
+     "y": 1072,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1080
       },
       {
        "name": "kollision",
@@ -23885,29 +23880,6 @@
      "name": "ccZaun",
      "type": "moebel",
      "x": 32,
-     "y": 1072,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1080
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 138,
-     "name": "ccZaun",
-     "type": "moebel",
-     "x": 32,
      "y": 1200,
      "width": 16,
      "height": 16,
@@ -23927,7 +23899,7 @@
      ]
     },
     {
-     "id": 139,
+     "id": 138,
      "name": "ccZaun",
      "type": "moebel",
      "x": 48,
@@ -23950,7 +23922,7 @@
      ]
     },
     {
-     "id": 140,
+     "id": 139,
      "name": "cc3ZaunEndeR",
      "type": "moebel",
      "x": 48,
@@ -23973,10 +23945,33 @@
      ]
     },
     {
-     "id": 141,
+     "id": 140,
      "name": "ccZaun",
      "type": "moebel",
      "x": 64,
+     "y": 1072,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1080
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 141,
+     "name": "ccZaun",
+     "type": "moebel",
+     "x": 80,
      "y": 1072,
      "width": 16,
      "height": 16,
@@ -23999,7 +23994,7 @@
      "id": 142,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 80,
+     "x": 96,
      "y": 1072,
      "width": 16,
      "height": 16,
@@ -24020,29 +24015,6 @@
     },
     {
      "id": 143,
-     "name": "ccZaun",
-     "type": "moebel",
-     "x": 96,
-     "y": 1072,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1080
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 144,
      "name": "cc3ZaunEnde",
      "type": "moebel",
      "x": 96,
@@ -24056,6 +24028,29 @@
        "name": "tiefe",
        "type": "int",
        "value": 1208
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 144,
+     "name": "ccZaun",
+     "type": "moebel",
+     "x": 112,
+     "y": 1072,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1080
       },
       {
        "name": "kollision",
@@ -24069,29 +24064,6 @@
      "name": "ccZaun",
      "type": "moebel",
      "x": 112,
-     "y": 1072,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1080
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 146,
-     "name": "ccZaun",
-     "type": "moebel",
-     "x": 112,
      "y": 1200,
      "width": 16,
      "height": 16,
@@ -24102,6 +24074,29 @@
        "name": "tiefe",
        "type": "int",
        "value": 1208
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 146,
+     "name": "cc3ZaunEndeR",
+     "type": "moebel",
+     "x": 128,
+     "y": 1072,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1080
       },
       {
        "name": "kollision",
@@ -24115,29 +24110,6 @@
      "name": "cc3ZaunEndeR",
      "type": "moebel",
      "x": 128,
-     "y": 1072,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1080
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 148,
-     "name": "cc3ZaunEndeR",
-     "type": "moebel",
-     "x": 128,
      "y": 1200,
      "width": 16,
      "height": 16,
@@ -24157,7 +24129,7 @@
      ]
     },
     {
-     "id": 149,
+     "id": 148,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 16,
@@ -24191,6 +24163,29 @@
        "name": "maske_fein",
        "type": "string",
        "value": "..../##../##../##.."
+      }
+     ]
+    },
+    {
+     "id": 149,
+     "name": "wr14ZaunSenkrecht",
+     "type": "moebel",
+     "x": 128,
+     "y": 1088,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1096
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
       }
      ]
     },
@@ -24198,8 +24193,8 @@
      "id": 150,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 128,
-     "y": 1088,
+     "x": 16,
+     "y": 1104,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -24208,12 +24203,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1096
+       "value": 1112
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../##../##../##.."
       }
      ]
     },
@@ -24221,7 +24231,7 @@
      "id": 151,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 16,
+     "x": 128,
      "y": 1104,
      "width": 16,
      "height": 16,
@@ -24237,21 +24247,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../##../##../##.."
       }
      ]
     },
@@ -24259,8 +24254,8 @@
      "id": 152,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 128,
-     "y": 1104,
+     "x": 16,
+     "y": 1120,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -24269,12 +24264,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1112
+       "value": 1128
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../##../##../##.."
       }
      ]
     },
@@ -24282,7 +24292,7 @@
      "id": 153,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 16,
+     "x": 128,
      "y": 1120,
      "width": 16,
      "height": 16,
@@ -24298,21 +24308,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../##../##../##.."
       }
      ]
     },
@@ -24320,8 +24315,8 @@
      "id": 154,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 128,
-     "y": 1120,
+     "x": 16,
+     "y": 1136,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -24330,12 +24325,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1128
+       "value": 1144
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../##../##../##.."
       }
      ]
     },
@@ -24343,7 +24353,7 @@
      "id": 155,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 16,
+     "x": 128,
      "y": 1136,
      "width": 16,
      "height": 16,
@@ -24359,21 +24369,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../##../##../##.."
       }
      ]
     },
@@ -24381,8 +24376,8 @@
      "id": 156,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 128,
-     "y": 1136,
+     "x": 16,
+     "y": 1152,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -24391,12 +24386,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1144
+       "value": 1160
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../##../##../##.."
       }
      ]
     },
@@ -24404,7 +24414,7 @@
      "id": 157,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 16,
+     "x": 128,
      "y": 1152,
      "width": 16,
      "height": 16,
@@ -24420,21 +24430,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../##../##../##.."
       }
      ]
     },
@@ -24442,8 +24437,8 @@
      "id": 158,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 128,
-     "y": 1152,
+     "x": 16,
+     "y": 1168,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -24452,12 +24447,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1160
+       "value": 1176
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../##../##../##.."
       }
      ]
     },
@@ -24465,7 +24475,7 @@
      "id": 159,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 16,
+     "x": 128,
      "y": 1168,
      "width": 16,
      "height": 16,
@@ -24481,21 +24491,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../##../##../##.."
       }
      ]
     },
@@ -24503,29 +24498,6 @@
      "id": 160,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 128,
-     "y": 1168,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1176
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 161,
-     "name": "wr14ZaunSenkrecht",
-     "type": "moebel",
      "x": 16,
      "y": 1184,
      "width": 16,
@@ -24561,7 +24533,7 @@
      ]
     },
     {
-     "id": 162,
+     "id": 161,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 128,
@@ -24575,6 +24547,29 @@
        "name": "tiefe",
        "type": "int",
        "value": 1192
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 162,
+     "name": "cc3ZaunEnde",
+     "type": "moebel",
+     "x": 144,
+     "y": 1072,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1080
       },
       {
        "name": "kollision",
@@ -24588,29 +24583,6 @@
      "name": "cc3ZaunEnde",
      "type": "moebel",
      "x": 144,
-     "y": 1072,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1080
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 164,
-     "name": "cc3ZaunEnde",
-     "type": "moebel",
-     "x": 144,
      "y": 1200,
      "width": 16,
      "height": 16,
@@ -24621,6 +24593,29 @@
        "name": "tiefe",
        "type": "int",
        "value": 1208
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 164,
+     "name": "ccZaun",
+     "type": "moebel",
+     "x": 160,
+     "y": 1072,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1080
       },
       {
        "name": "kollision",
@@ -24634,29 +24629,6 @@
      "name": "ccZaun",
      "type": "moebel",
      "x": 160,
-     "y": 1072,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1080
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 166,
-     "name": "ccZaun",
-     "type": "moebel",
-     "x": 160,
      "y": 1200,
      "width": 16,
      "height": 16,
@@ -24676,7 +24648,7 @@
      ]
     },
     {
-     "id": 167,
+     "id": 166,
      "name": "ccZaun",
      "type": "moebel",
      "x": 176,
@@ -24699,7 +24671,7 @@
      ]
     },
     {
-     "id": 168,
+     "id": 167,
      "name": "cc3ZaunEndeR",
      "type": "moebel",
      "x": 176,
@@ -24722,10 +24694,33 @@
      ]
     },
     {
-     "id": 169,
+     "id": 168,
      "name": "ccZaun",
      "type": "moebel",
      "x": 192,
+     "y": 1072,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1080
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 169,
+     "name": "ccZaun",
+     "type": "moebel",
+     "x": 208,
      "y": 1072,
      "width": 16,
      "height": 16,
@@ -24748,29 +24743,6 @@
      "id": 170,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 208,
-     "y": 1072,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1080
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 171,
-     "name": "ccZaun",
-     "type": "moebel",
      "x": 224,
      "y": 1072,
      "width": 16,
@@ -24791,7 +24763,7 @@
      ]
     },
     {
-     "id": 172,
+     "id": 171,
      "name": "cc3ZaunEnde",
      "type": "moebel",
      "x": 224,
@@ -24814,7 +24786,7 @@
      ]
     },
     {
-     "id": 173,
+     "id": 172,
      "name": "cc3ZaunEndeR",
      "type": "moebel",
      "x": 240,
@@ -24837,7 +24809,7 @@
      ]
     },
     {
-     "id": 174,
+     "id": 173,
      "name": "cc3ZaunEndeR",
      "type": "moebel",
      "x": 240,
@@ -24860,7 +24832,7 @@
      ]
     },
     {
-     "id": 175,
+     "id": 174,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -24883,7 +24855,7 @@
      ]
     },
     {
-     "id": 176,
+     "id": 175,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -24906,7 +24878,7 @@
      ]
     },
     {
-     "id": 177,
+     "id": 176,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -24929,7 +24901,7 @@
      ]
     },
     {
-     "id": 178,
+     "id": 177,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -24952,7 +24924,7 @@
      ]
     },
     {
-     "id": 179,
+     "id": 178,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -24975,7 +24947,7 @@
      ]
     },
     {
-     "id": 180,
+     "id": 179,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -24998,7 +24970,7 @@
      ]
     },
     {
-     "id": 181,
+     "id": 180,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -25021,7 +24993,7 @@
      ]
     },
     {
-     "id": 182,
+     "id": 181,
      "name": "cc3ZaunEnde",
      "type": "moebel",
      "x": 16,
@@ -25044,7 +25016,7 @@
      ]
     },
     {
-     "id": 183,
+     "id": 182,
      "name": "cc3ZaunEnde",
      "type": "moebel",
      "x": 16,
@@ -25058,6 +25030,29 @@
        "name": "tiefe",
        "type": "int",
        "value": 1368
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 183,
+     "name": "ccZaun",
+     "type": "moebel",
+     "x": 32,
+     "y": 1248,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1256
       },
       {
        "name": "kollision",
@@ -25071,29 +25066,6 @@
      "name": "ccZaun",
      "type": "moebel",
      "x": 32,
-     "y": 1248,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1256
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 185,
-     "name": "ccZaun",
-     "type": "moebel",
-     "x": 32,
      "y": 1360,
      "width": 16,
      "height": 16,
@@ -25113,7 +25085,7 @@
      ]
     },
     {
-     "id": 186,
+     "id": 185,
      "name": "ccZaun",
      "type": "moebel",
      "x": 48,
@@ -25136,7 +25108,7 @@
      ]
     },
     {
-     "id": 187,
+     "id": 186,
      "name": "cc3ZaunEndeR",
      "type": "moebel",
      "x": 48,
@@ -25159,7 +25131,7 @@
      ]
     },
     {
-     "id": 188,
+     "id": 187,
      "name": "ccZaun",
      "type": "moebel",
      "x": 64,
@@ -25182,7 +25154,7 @@
      ]
     },
     {
-     "id": 189,
+     "id": 188,
      "name": "ccZaun",
      "type": "moebel",
      "x": 80,
@@ -25205,7 +25177,7 @@
      ]
     },
     {
-     "id": 190,
+     "id": 189,
      "name": "ccZaun",
      "type": "moebel",
      "x": 96,
@@ -25228,7 +25200,7 @@
      ]
     },
     {
-     "id": 191,
+     "id": 190,
      "name": "cc3ZaunEnde",
      "type": "moebel",
      "x": 96,
@@ -25242,6 +25214,29 @@
        "name": "tiefe",
        "type": "int",
        "value": 1368
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 191,
+     "name": "ccZaun",
+     "type": "moebel",
+     "x": 112,
+     "y": 1248,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1256
       },
       {
        "name": "kollision",
@@ -25255,29 +25250,6 @@
      "name": "ccZaun",
      "type": "moebel",
      "x": 112,
-     "y": 1248,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1256
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 193,
-     "name": "ccZaun",
-     "type": "moebel",
-     "x": 112,
      "y": 1360,
      "width": 16,
      "height": 16,
@@ -25288,6 +25260,29 @@
        "name": "tiefe",
        "type": "int",
        "value": 1368
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 193,
+     "name": "cc3ZaunEndeR",
+     "type": "moebel",
+     "x": 128,
+     "y": 1248,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1256
       },
       {
        "name": "kollision",
@@ -25301,29 +25296,6 @@
      "name": "cc3ZaunEndeR",
      "type": "moebel",
      "x": 128,
-     "y": 1248,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1256
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 195,
-     "name": "cc3ZaunEndeR",
-     "type": "moebel",
-     "x": 128,
      "y": 1360,
      "width": 16,
      "height": 16,
@@ -25343,7 +25315,7 @@
      ]
     },
     {
-     "id": 196,
+     "id": 195,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 16,
@@ -25377,6 +25349,29 @@
        "name": "maske_fein",
        "type": "string",
        "value": "..../##../##../##.."
+      }
+     ]
+    },
+    {
+     "id": 196,
+     "name": "wr14ZaunSenkrecht",
+     "type": "moebel",
+     "x": 128,
+     "y": 1264,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1272
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
       }
      ]
     },
@@ -25384,8 +25379,8 @@
      "id": 197,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 128,
-     "y": 1264,
+     "x": 16,
+     "y": 1280,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -25394,12 +25389,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1272
+       "value": 1288
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../##../##../##.."
       }
      ]
     },
@@ -25407,7 +25417,7 @@
      "id": 198,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 16,
+     "x": 128,
      "y": 1280,
      "width": 16,
      "height": 16,
@@ -25423,21 +25433,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../##../##../##.."
       }
      ]
     },
@@ -25445,8 +25440,8 @@
      "id": 199,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 128,
-     "y": 1280,
+     "x": 16,
+     "y": 1296,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -25455,12 +25450,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1288
+       "value": 1304
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../##../##../##.."
       }
      ]
     },
@@ -25468,7 +25478,7 @@
      "id": 200,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 16,
+     "x": 128,
      "y": 1296,
      "width": 16,
      "height": 16,
@@ -25484,21 +25494,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../##../##../##.."
       }
      ]
     },
@@ -25506,8 +25501,8 @@
      "id": 201,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 128,
-     "y": 1296,
+     "x": 16,
+     "y": 1312,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -25516,12 +25511,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1304
+       "value": 1320
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../##../##../##.."
       }
      ]
     },
@@ -25529,7 +25539,7 @@
      "id": 202,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 16,
+     "x": 128,
      "y": 1312,
      "width": 16,
      "height": 16,
@@ -25545,21 +25555,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../##../##../##.."
       }
      ]
     },
@@ -25567,8 +25562,8 @@
      "id": 203,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 128,
-     "y": 1312,
+     "x": 16,
+     "y": 1328,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -25577,12 +25572,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1320
+       "value": 1336
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../##../##../##.."
       }
      ]
     },
@@ -25590,7 +25600,7 @@
      "id": 204,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 16,
+     "x": 128,
      "y": 1328,
      "width": 16,
      "height": 16,
@@ -25606,21 +25616,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../##../##../##.."
       }
      ]
     },
@@ -25628,29 +25623,6 @@
      "id": 205,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 128,
-     "y": 1328,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1336
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 206,
-     "name": "wr14ZaunSenkrecht",
-     "type": "moebel",
      "x": 16,
      "y": 1344,
      "width": 16,
@@ -25686,7 +25658,7 @@
      ]
     },
     {
-     "id": 207,
+     "id": 206,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 128,
@@ -25700,6 +25672,29 @@
        "name": "tiefe",
        "type": "int",
        "value": 1352
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 207,
+     "name": "cc3ZaunEnde",
+     "type": "moebel",
+     "x": 144,
+     "y": 1248,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1256
       },
       {
        "name": "kollision",
@@ -25713,29 +25708,6 @@
      "name": "cc3ZaunEnde",
      "type": "moebel",
      "x": 144,
-     "y": 1248,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1256
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 209,
-     "name": "cc3ZaunEnde",
-     "type": "moebel",
-     "x": 144,
      "y": 1360,
      "width": 16,
      "height": 16,
@@ -25746,6 +25718,29 @@
        "name": "tiefe",
        "type": "int",
        "value": 1368
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 209,
+     "name": "ccZaun",
+     "type": "moebel",
+     "x": 160,
+     "y": 1248,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1256
       },
       {
        "name": "kollision",
@@ -25759,29 +25754,6 @@
      "name": "ccZaun",
      "type": "moebel",
      "x": 160,
-     "y": 1248,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1256
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 211,
-     "name": "ccZaun",
-     "type": "moebel",
-     "x": 160,
      "y": 1360,
      "width": 16,
      "height": 16,
@@ -25801,7 +25773,7 @@
      ]
     },
     {
-     "id": 212,
+     "id": 211,
      "name": "ccZaun",
      "type": "moebel",
      "x": 176,
@@ -25824,7 +25796,7 @@
      ]
     },
     {
-     "id": 213,
+     "id": 212,
      "name": "cc3ZaunEndeR",
      "type": "moebel",
      "x": 176,
@@ -25847,7 +25819,7 @@
      ]
     },
     {
-     "id": 214,
+     "id": 213,
      "name": "ccZaun",
      "type": "moebel",
      "x": 192,
@@ -25870,7 +25842,7 @@
      ]
     },
     {
-     "id": 215,
+     "id": 214,
      "name": "ccZaun",
      "type": "moebel",
      "x": 208,
@@ -25893,7 +25865,7 @@
      ]
     },
     {
-     "id": 216,
+     "id": 215,
      "name": "ccZaun",
      "type": "moebel",
      "x": 224,
@@ -25916,7 +25888,7 @@
      ]
     },
     {
-     "id": 217,
+     "id": 216,
      "name": "cc3ZaunEnde",
      "type": "moebel",
      "x": 224,
@@ -25939,7 +25911,7 @@
      ]
     },
     {
-     "id": 218,
+     "id": 217,
      "name": "cc3ZaunEndeR",
      "type": "moebel",
      "x": 240,
@@ -25962,7 +25934,7 @@
      ]
     },
     {
-     "id": 219,
+     "id": 218,
      "name": "cc3ZaunEndeR",
      "type": "moebel",
      "x": 240,
@@ -25985,7 +25957,7 @@
      ]
     },
     {
-     "id": 220,
+     "id": 219,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -26008,7 +25980,7 @@
      ]
     },
     {
-     "id": 221,
+     "id": 220,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -26031,7 +26003,7 @@
      ]
     },
     {
-     "id": 222,
+     "id": 221,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -26054,7 +26026,7 @@
      ]
     },
     {
-     "id": 223,
+     "id": 222,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -26077,7 +26049,7 @@
      ]
     },
     {
-     "id": 224,
+     "id": 223,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -26100,7 +26072,7 @@
      ]
     },
     {
-     "id": 225,
+     "id": 224,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -26123,7 +26095,7 @@
      ]
     },
     {
-     "id": 226,
+     "id": 225,
      "name": "wc5Gartenhaus",
      "type": "moebel",
      "x": 32,
@@ -26146,7 +26118,7 @@
      ]
     },
     {
-     "id": 227,
+     "id": 226,
      "name": "wr8Acker4x4",
      "type": "moebel",
      "x": 64,
@@ -26169,7 +26141,7 @@
      ]
     },
     {
-     "id": 228,
+     "id": 227,
      "name": "wc5GartenhausB",
      "type": "moebel",
      "x": 160,
@@ -26192,7 +26164,7 @@
      ]
     },
     {
-     "id": 229,
+     "id": 228,
      "name": "cc7Picknicktisch",
      "type": "moebel",
      "x": 213,
@@ -26230,7 +26202,7 @@
      ]
     },
     {
-     "id": 230,
+     "id": 229,
      "name": "ntWildblumenGelb",
      "type": "moebel",
      "x": 176,
@@ -26253,7 +26225,7 @@
      ]
     },
     {
-     "id": 231,
+     "id": 230,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 208,
@@ -26276,7 +26248,7 @@
      ]
     },
     {
-     "id": 232,
+     "id": 231,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 160,
@@ -26299,7 +26271,7 @@
      ]
     },
     {
-     "id": 233,
+     "id": 232,
      "name": "wc5GartenhausB",
      "type": "moebel",
      "x": 32,
@@ -26322,7 +26294,7 @@
      ]
     },
     {
-     "id": 234,
+     "id": 233,
      "name": "mf4Gemuesebeet",
      "type": "moebel",
      "x": 80,
@@ -26345,7 +26317,7 @@
      ]
     },
     {
-     "id": 235,
+     "id": 234,
      "name": "ntWildblumenGelb",
      "type": "moebel",
      "x": 96,
@@ -26368,7 +26340,7 @@
      ]
     },
     {
-     "id": 236,
+     "id": 235,
      "name": "wg4ObstbaumKlein",
      "type": "moebel",
      "x": 160,
@@ -26391,7 +26363,7 @@
      ]
     },
     {
-     "id": 237,
+     "id": 236,
      "name": "wg4ObstbaumKlein",
      "type": "moebel",
      "x": 208,
@@ -26414,7 +26386,7 @@
      ]
     },
     {
-     "id": 238,
+     "id": 237,
      "name": "wg4BuschBluete",
      "type": "moebel",
      "x": 176,
@@ -26437,7 +26409,7 @@
      ]
     },
     {
-     "id": 239,
+     "id": 238,
      "name": "mf4Wegweiser",
      "type": "moebel",
      "x": 240,
@@ -26460,7 +26432,7 @@
      ]
     },
     {
-     "id": 240,
+     "id": 239,
      "name": "wr8BrueckeEisen7",
      "type": "moebel",
      "x": 256,
@@ -26483,7 +26455,7 @@
      ]
     },
     {
-     "id": 241,
+     "id": 240,
      "name": "mf9BankRechts",
      "type": "moebel",
      "x": 240,
@@ -26506,7 +26478,7 @@
      ]
     },
     {
-     "id": 242,
+     "id": 241,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 160,
@@ -26529,7 +26501,7 @@
      ]
     },
     {
-     "id": 243,
+     "id": 242,
      "name": "sd6SchilfBreit",
      "type": "moebel",
      "x": 176,
@@ -26552,7 +26524,7 @@
      ]
     },
     {
-     "id": 244,
+     "id": 243,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 224,
@@ -26575,7 +26547,7 @@
      ]
     },
     {
-     "id": 245,
+     "id": 244,
      "name": "sd6SchilfBreit",
      "type": "moebel",
      "x": 240,
@@ -26598,7 +26570,7 @@
      ]
     },
     {
-     "id": 246,
+     "id": 245,
      "name": "wr5Huehnerstall",
      "type": "moebel",
      "x": 48,
@@ -26621,10 +26593,33 @@
      ]
     },
     {
-     "id": 247,
+     "id": 246,
      "name": "cc3ZaunEnde",
      "type": "moebel",
      "x": 32,
+     "y": 1760,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1768
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 247,
+     "name": "ccZaun",
+     "type": "moebel",
+     "x": 48,
      "y": 1760,
      "width": 16,
      "height": 16,
@@ -26647,7 +26642,7 @@
      "id": 248,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 48,
+     "x": 64,
      "y": 1760,
      "width": 16,
      "height": 16,
@@ -26670,7 +26665,7 @@
      "id": 249,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 64,
+     "x": 80,
      "y": 1760,
      "width": 16,
      "height": 16,
@@ -26693,7 +26688,7 @@
      "id": 250,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 80,
+     "x": 96,
      "y": 1760,
      "width": 16,
      "height": 16,
@@ -26716,7 +26711,7 @@
      "id": 251,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 96,
+     "x": 112,
      "y": 1760,
      "width": 16,
      "height": 16,
@@ -26739,29 +26734,6 @@
      "id": 252,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 112,
-     "y": 1760,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1768
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 253,
-     "name": "ccZaun",
-     "type": "moebel",
      "x": 128,
      "y": 1760,
      "width": 16,
@@ -26782,7 +26754,7 @@
      ]
     },
     {
-     "id": 254,
+     "id": 253,
      "name": "cc3ZaunEndeR",
      "type": "moebel",
      "x": 144,
@@ -26805,7 +26777,7 @@
      ]
     },
     {
-     "id": 255,
+     "id": 254,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 32,
@@ -26839,6 +26811,29 @@
        "name": "maske_fein",
        "type": "string",
        "value": "..../##../##../##.."
+      }
+     ]
+    },
+    {
+     "id": 255,
+     "name": "wr14ZaunSenkrecht",
+     "type": "moebel",
+     "x": 144,
+     "y": 1776,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1784
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
       }
      ]
     },
@@ -26846,8 +26841,8 @@
      "id": 256,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 144,
-     "y": 1776,
+     "x": 32,
+     "y": 1792,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -26856,12 +26851,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1784
+       "value": 1800
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../##../##../##.."
       }
      ]
     },
@@ -26869,7 +26879,7 @@
      "id": 257,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 32,
+     "x": 144,
      "y": 1792,
      "width": 16,
      "height": 16,
@@ -26885,21 +26895,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../##../##../##.."
       }
      ]
     },
@@ -26907,8 +26902,8 @@
      "id": 258,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 144,
-     "y": 1792,
+     "x": 32,
+     "y": 1808,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -26917,12 +26912,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1800
+       "value": 1816
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../##../##../##.."
       }
      ]
     },
@@ -26930,7 +26940,7 @@
      "id": 259,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 32,
+     "x": 144,
      "y": 1808,
      "width": 16,
      "height": 16,
@@ -26946,21 +26956,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../##../##../##.."
       }
      ]
     },
@@ -26968,8 +26963,8 @@
      "id": 260,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 144,
-     "y": 1808,
+     "x": 32,
+     "y": 1824,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -26978,12 +26973,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1816
+       "value": 1832
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../##../##../##.."
       }
      ]
     },
@@ -26991,7 +27001,7 @@
      "id": 261,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 32,
+     "x": 144,
      "y": 1824,
      "width": 16,
      "height": 16,
@@ -27007,21 +27017,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../##../##../##.."
       }
      ]
     },
@@ -27029,8 +27024,8 @@
      "id": 262,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 144,
-     "y": 1824,
+     "x": 32,
+     "y": 1840,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -27039,12 +27034,27 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1832
+       "value": 1848
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "..../##../##../##.."
       }
      ]
     },
@@ -27052,7 +27062,7 @@
      "id": 263,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 32,
+     "x": 144,
      "y": 1840,
      "width": 16,
      "height": 16,
@@ -27068,21 +27078,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "..../##../##../##.."
       }
      ]
     },
@@ -27090,29 +27085,6 @@
      "id": 264,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
-     "x": 144,
-     "y": 1840,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1848
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 265,
-     "name": "wr14ZaunSenkrecht",
-     "type": "moebel",
      "x": 32,
      "y": 1856,
      "width": 16,
@@ -27148,7 +27120,7 @@
      ]
     },
     {
-     "id": 266,
+     "id": 265,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 144,
@@ -27162,6 +27134,29 @@
        "name": "tiefe",
        "type": "int",
        "value": 1864
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 266,
+     "name": "cc3ZaunEnde",
+     "type": "moebel",
+     "x": 32,
+     "y": 1872,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1880
       },
       {
        "name": "kollision",
@@ -27172,9 +27167,9 @@
     },
     {
      "id": 267,
-     "name": "cc3ZaunEnde",
+     "name": "ccZaun",
      "type": "moebel",
-     "x": 32,
+     "x": 48,
      "y": 1872,
      "width": 16,
      "height": 16,
@@ -27197,7 +27192,7 @@
      "id": 268,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 48,
+     "x": 64,
      "y": 1872,
      "width": 16,
      "height": 16,
@@ -27220,7 +27215,7 @@
      "id": 269,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 64,
+     "x": 80,
      "y": 1872,
      "width": 16,
      "height": 16,
@@ -27243,29 +27238,6 @@
      "id": 270,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 80,
-     "y": 1872,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1880
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 271,
-     "name": "ccZaun",
-     "type": "moebel",
      "x": 96,
      "y": 1872,
      "width": 16,
@@ -27286,7 +27258,7 @@
      ]
     },
     {
-     "id": 272,
+     "id": 271,
      "name": "cc3ZaunEndeR",
      "type": "moebel",
      "x": 112,
@@ -27309,7 +27281,7 @@
      ]
     },
     {
-     "id": 273,
+     "id": 272,
      "name": "mf8FlohmarktHof",
      "type": "moebel",
      "x": 16,
@@ -27332,7 +27304,7 @@
      ]
     },
     {
-     "id": 274,
+     "id": 273,
      "name": "wr5Scheune",
      "type": "moebel",
      "x": 32,
@@ -27355,7 +27327,7 @@
      ]
     },
     {
-     "id": 275,
+     "id": 274,
      "name": "wr8SiloKurz",
      "type": "moebel",
      "x": 176,
@@ -27378,7 +27350,7 @@
      ]
     },
     {
-     "id": 276,
+     "id": 275,
      "name": "wr5Leiterwagen",
      "type": "moebel",
      "x": 208,
@@ -27401,7 +27373,7 @@
      ]
     },
     {
-     "id": 277,
+     "id": 276,
      "name": "wr5Heu",
      "type": "moebel",
      "x": 176,
@@ -27424,10 +27396,33 @@
      ]
     },
     {
-     "id": 278,
+     "id": 277,
      "name": "wr8Acker6x5",
      "type": "moebel",
      "x": 16,
+     "y": 2368,
+     "width": 96,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 278,
+     "name": "wr8Acker6x5",
+     "type": "moebel",
+     "x": 144,
      "y": 2368,
      "width": 96,
      "height": 80,
@@ -27450,8 +27445,8 @@
      "id": 279,
      "name": "wr8Acker6x5",
      "type": "moebel",
-     "x": 144,
-     "y": 2368,
+     "x": 16,
+     "y": 2480,
      "width": 96,
      "height": 80,
      "rotation": 0,
@@ -27473,29 +27468,6 @@
      "id": 280,
      "name": "wr8Acker6x5",
      "type": "moebel",
-     "x": 16,
-     "y": 2480,
-     "width": 96,
-     "height": 80,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 281,
-     "name": "wr8Acker6x5",
-     "type": "moebel",
      "x": 144,
      "y": 2480,
      "width": 96,
@@ -27516,10 +27488,33 @@
      ]
     },
     {
-     "id": 282,
+     "id": 281,
      "name": "ccZaun",
      "type": "moebel",
      "x": 16,
+     "y": 2336,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 2344
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 282,
+     "name": "ccZaun",
+     "type": "moebel",
+     "x": 32,
      "y": 2336,
      "width": 16,
      "height": 16,
@@ -27542,7 +27537,7 @@
      "id": 283,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 32,
+     "x": 48,
      "y": 2336,
      "width": 16,
      "height": 16,
@@ -27565,7 +27560,7 @@
      "id": 284,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 48,
+     "x": 64,
      "y": 2336,
      "width": 16,
      "height": 16,
@@ -27588,29 +27583,6 @@
      "id": 285,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 64,
-     "y": 2336,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 2344
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 286,
-     "name": "ccZaun",
-     "type": "moebel",
      "x": 80,
      "y": 2336,
      "width": 16,
@@ -27631,7 +27603,7 @@
      ]
     },
     {
-     "id": 287,
+     "id": 286,
      "name": "cc3ZaunEndeR",
      "type": "moebel",
      "x": 96,
@@ -27654,10 +27626,33 @@
      ]
     },
     {
-     "id": 288,
+     "id": 287,
      "name": "cc3ZaunEnde",
      "type": "moebel",
      "x": 144,
+     "y": 2336,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 2344
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 288,
+     "name": "ccZaun",
+     "type": "moebel",
+     "x": 160,
      "y": 2336,
      "width": 16,
      "height": 16,
@@ -27680,7 +27675,7 @@
      "id": 289,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 160,
+     "x": 176,
      "y": 2336,
      "width": 16,
      "height": 16,
@@ -27703,7 +27698,7 @@
      "id": 290,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 176,
+     "x": 192,
      "y": 2336,
      "width": 16,
      "height": 16,
@@ -27726,7 +27721,7 @@
      "id": 291,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 192,
+     "x": 208,
      "y": 2336,
      "width": 16,
      "height": 16,
@@ -27749,7 +27744,7 @@
      "id": 292,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 208,
+     "x": 224,
      "y": 2336,
      "width": 16,
      "height": 16,
@@ -27772,7 +27767,7 @@
      "id": 293,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 224,
+     "x": 240,
      "y": 2336,
      "width": 16,
      "height": 16,
@@ -27795,29 +27790,6 @@
      "id": 294,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 240,
-     "y": 2336,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 2344
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 295,
-     "name": "ccZaun",
-     "type": "moebel",
      "x": 16,
      "y": 2576,
      "width": 16,
@@ -27838,7 +27810,7 @@
      ]
     },
     {
-     "id": 296,
+     "id": 295,
      "name": "ccZaun",
      "type": "moebel",
      "x": 32,
@@ -27861,7 +27833,7 @@
      ]
     },
     {
-     "id": 297,
+     "id": 296,
      "name": "ccZaun",
      "type": "moebel",
      "x": 48,
@@ -27884,7 +27856,7 @@
      ]
     },
     {
-     "id": 298,
+     "id": 297,
      "name": "ccZaun",
      "type": "moebel",
      "x": 64,
@@ -27907,7 +27879,7 @@
      ]
     },
     {
-     "id": 299,
+     "id": 298,
      "name": "ccZaun",
      "type": "moebel",
      "x": 80,
@@ -27930,7 +27902,7 @@
      ]
     },
     {
-     "id": 300,
+     "id": 299,
      "name": "cc3ZaunEndeR",
      "type": "moebel",
      "x": 96,
@@ -27953,7 +27925,7 @@
      ]
     },
     {
-     "id": 301,
+     "id": 300,
      "name": "cc3ZaunEnde",
      "type": "moebel",
      "x": 144,
@@ -27976,7 +27948,7 @@
      ]
     },
     {
-     "id": 302,
+     "id": 301,
      "name": "ccZaun",
      "type": "moebel",
      "x": 160,
@@ -27999,7 +27971,7 @@
      ]
     },
     {
-     "id": 303,
+     "id": 302,
      "name": "ccZaun",
      "type": "moebel",
      "x": 176,
@@ -28022,7 +27994,7 @@
      ]
     },
     {
-     "id": 304,
+     "id": 303,
      "name": "ccZaun",
      "type": "moebel",
      "x": 192,
@@ -28045,7 +28017,7 @@
      ]
     },
     {
-     "id": 305,
+     "id": 304,
      "name": "ccZaun",
      "type": "moebel",
      "x": 208,
@@ -28068,7 +28040,7 @@
      ]
     },
     {
-     "id": 306,
+     "id": 305,
      "name": "ccZaun",
      "type": "moebel",
      "x": 224,
@@ -28091,7 +28063,7 @@
      ]
     },
     {
-     "id": 307,
+     "id": 306,
      "name": "ccZaun",
      "type": "moebel",
      "x": 240,
@@ -28114,7 +28086,7 @@
      ]
     },
     {
-     "id": 308,
+     "id": 307,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -28137,7 +28109,7 @@
      ]
     },
     {
-     "id": 309,
+     "id": 308,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -28160,7 +28132,7 @@
      ]
     },
     {
-     "id": 310,
+     "id": 309,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -28183,7 +28155,7 @@
      ]
     },
     {
-     "id": 311,
+     "id": 310,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -28206,7 +28178,7 @@
      ]
     },
     {
-     "id": 312,
+     "id": 311,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -28229,7 +28201,7 @@
      ]
     },
     {
-     "id": 313,
+     "id": 312,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -28252,7 +28224,7 @@
      ]
     },
     {
-     "id": 314,
+     "id": 313,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -28275,7 +28247,7 @@
      ]
     },
     {
-     "id": 315,
+     "id": 314,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -28298,7 +28270,7 @@
      ]
     },
     {
-     "id": 316,
+     "id": 315,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -28321,7 +28293,7 @@
      ]
     },
     {
-     "id": 317,
+     "id": 316,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -28344,7 +28316,7 @@
      ]
     },
     {
-     "id": 318,
+     "id": 317,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -28367,7 +28339,7 @@
      ]
     },
     {
-     "id": 319,
+     "id": 318,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -28390,7 +28362,7 @@
      ]
     },
     {
-     "id": 320,
+     "id": 319,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -28413,7 +28385,7 @@
      ]
     },
     {
-     "id": 321,
+     "id": 320,
      "name": "wr14ZaunSenkrecht",
      "type": "moebel",
      "x": 240,
@@ -28436,7 +28408,7 @@
      ]
     },
     {
-     "id": 322,
+     "id": 321,
      "name": "wc5Steg3",
      "type": "moebel",
      "x": 320,
@@ -28459,7 +28431,7 @@
      ]
     },
     {
-     "id": 323,
+     "id": 322,
      "name": "wr8StegPfaehleKanal",
      "type": "moebel",
      "x": 320,
@@ -28482,7 +28454,7 @@
      ]
     },
     {
-     "id": 324,
+     "id": 323,
      "name": "wr8StegPfaehleKanal",
      "type": "moebel",
      "x": 336,
@@ -28505,7 +28477,7 @@
      ]
     },
     {
-     "id": 325,
+     "id": 324,
      "name": "wr8BootAmStegKanal",
      "type": "moebel",
      "x": 368,
@@ -28528,7 +28500,7 @@
      ]
     },
     {
-     "id": 326,
+     "id": 325,
      "name": "bqParkbank",
      "type": "moebel",
      "x": 228,
@@ -28566,7 +28538,7 @@
      ]
     },
     {
-     "id": 327,
+     "id": 326,
      "name": "wr5Pappel",
      "type": "moebel",
      "x": 224,
@@ -28589,7 +28561,7 @@
      ]
     },
     {
-     "id": 328,
+     "id": 327,
      "name": "wr5Pappel",
      "type": "moebel",
      "x": 192,
@@ -28612,7 +28584,7 @@
      ]
     },
     {
-     "id": 329,
+     "id": 328,
      "name": "wr5Pappel",
      "type": "moebel",
      "x": 224,
@@ -28635,7 +28607,7 @@
      ]
     },
     {
-     "id": 330,
+     "id": 329,
      "name": "wr5Pappel",
      "type": "moebel",
      "x": 192,
@@ -28658,7 +28630,7 @@
      ]
     },
     {
-     "id": 331,
+     "id": 330,
      "name": "wg4LaubbaumB",
      "type": "moebel",
      "x": 452,
@@ -28681,7 +28653,7 @@
      ]
     },
     {
-     "id": 332,
+     "id": 331,
      "name": "wg4LaubbaumB",
      "type": "moebel",
      "x": 447,
@@ -28704,7 +28676,7 @@
      ]
     },
     {
-     "id": 333,
+     "id": 332,
      "name": "wg4LaubbaumB",
      "type": "moebel",
      "x": 466,
@@ -28727,7 +28699,7 @@
      ]
     },
     {
-     "id": 334,
+     "id": 333,
      "name": "wg4LaubbaumB",
      "type": "moebel",
      "x": 481,
@@ -28750,7 +28722,7 @@
      ]
     },
     {
-     "id": 335,
+     "id": 334,
      "name": "wg4LaubbaumB",
      "type": "moebel",
      "x": 444,
@@ -28773,7 +28745,7 @@
      ]
     },
     {
-     "id": 336,
+     "id": 335,
      "name": "wg4Laubbaum",
      "type": "moebel",
      "x": 449,
@@ -28796,7 +28768,7 @@
      ]
     },
     {
-     "id": 337,
+     "id": 336,
      "name": "wg4LaubbaumB",
      "type": "moebel",
      "x": 475,
@@ -28819,7 +28791,7 @@
      ]
     },
     {
-     "id": 338,
+     "id": 337,
      "name": "wg4LaubbaumB",
      "type": "moebel",
      "x": 463,
@@ -28842,7 +28814,7 @@
      ]
     },
     {
-     "id": 339,
+     "id": 338,
      "name": "wg4Laubbaum",
      "type": "moebel",
      "x": 452,
@@ -28865,7 +28837,7 @@
      ]
     },
     {
-     "id": 340,
+     "id": 339,
      "name": "wg4Laubbaum",
      "type": "moebel",
      "x": 459,
@@ -28888,7 +28860,7 @@
      ]
     },
     {
-     "id": 341,
+     "id": 340,
      "name": "wg4LaubbaumB",
      "type": "moebel",
      "x": 453,
@@ -28911,7 +28883,7 @@
      ]
     },
     {
-     "id": 342,
+     "id": 341,
      "name": "wg4Laubbaum",
      "type": "moebel",
      "x": 449,
@@ -28934,7 +28906,7 @@
      ]
     },
     {
-     "id": 343,
+     "id": 342,
      "name": "wg4Laubbaum",
      "type": "moebel",
      "x": 449,
@@ -28957,7 +28929,7 @@
      ]
     },
     {
-     "id": 344,
+     "id": 343,
      "name": "wg4Laubbaum",
      "type": "moebel",
      "x": 451,
@@ -28980,7 +28952,7 @@
      ]
     },
     {
-     "id": 345,
+     "id": 344,
      "name": "wg4LaubbaumB",
      "type": "moebel",
      "x": 466,
@@ -29003,7 +28975,7 @@
      ]
     },
     {
-     "id": 346,
+     "id": 345,
      "name": "wg4Laubbaum",
      "type": "moebel",
      "x": 448,
@@ -29026,7 +28998,7 @@
      ]
     },
     {
-     "id": 347,
+     "id": 346,
      "name": "wg4BuschBreit",
      "type": "moebel",
      "x": 466,
@@ -29049,7 +29021,7 @@
      ]
     },
     {
-     "id": 348,
+     "id": 347,
      "name": "wg4Busch",
      "type": "moebel",
      "x": 449,
@@ -29072,7 +29044,7 @@
      ]
     },
     {
-     "id": 349,
+     "id": 348,
      "name": "wg4BuschBreit",
      "type": "moebel",
      "x": 445,
@@ -29095,7 +29067,7 @@
      ]
     },
     {
-     "id": 350,
+     "id": 349,
      "name": "wg4BuschBreit",
      "type": "moebel",
      "x": 476,
@@ -29118,7 +29090,7 @@
      ]
     },
     {
-     "id": 351,
+     "id": 350,
      "name": "wg4BuschB",
      "type": "moebel",
      "x": 483,
@@ -29141,7 +29113,7 @@
      ]
     },
     {
-     "id": 352,
+     "id": 351,
      "name": "wg4Busch",
      "type": "moebel",
      "x": 517,
@@ -29164,7 +29136,7 @@
      ]
     },
     {
-     "id": 353,
+     "id": 352,
      "name": "wg4BuschB",
      "type": "moebel",
      "x": 479,
@@ -29187,7 +29159,7 @@
      ]
     },
     {
-     "id": 354,
+     "id": 353,
      "name": "wg4BuschBreit",
      "type": "moebel",
      "x": 499,
@@ -29210,7 +29182,7 @@
      ]
     },
     {
-     "id": 355,
+     "id": 354,
      "name": "wg4BuschBreit",
      "type": "moebel",
      "x": 450,
@@ -29233,7 +29205,7 @@
      ]
     },
     {
-     "id": 356,
+     "id": 355,
      "name": "wg4BuschB",
      "type": "moebel",
      "x": 497,
@@ -29256,7 +29228,7 @@
      ]
     },
     {
-     "id": 357,
+     "id": 356,
      "name": "wg4Busch",
      "type": "moebel",
      "x": 464,
@@ -29279,7 +29251,7 @@
      ]
     },
     {
-     "id": 358,
+     "id": 357,
      "name": "wg4BuschB",
      "type": "moebel",
      "x": 508,
@@ -29302,7 +29274,7 @@
      ]
     },
     {
-     "id": 359,
+     "id": 358,
      "name": "wg4BuschB",
      "type": "moebel",
      "x": 508,
@@ -29325,7 +29297,7 @@
      ]
     },
     {
-     "id": 360,
+     "id": 359,
      "name": "wg4BuschBreit",
      "type": "moebel",
      "x": 467,
@@ -29348,7 +29320,7 @@
      ]
     },
     {
-     "id": 361,
+     "id": 360,
      "name": "wg4Busch",
      "type": "moebel",
      "x": 482,
@@ -29371,7 +29343,7 @@
      ]
     },
     {
-     "id": 362,
+     "id": 361,
      "name": "wg4BlumenWeiss",
      "type": "moebel",
      "x": 528,
@@ -29394,7 +29366,7 @@
      ]
     },
     {
-     "id": 363,
+     "id": 362,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 448,
@@ -29417,7 +29389,7 @@
      ]
     },
     {
-     "id": 364,
+     "id": 363,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 496,
@@ -29440,7 +29412,7 @@
      ]
     },
     {
-     "id": 365,
+     "id": 364,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 493,
@@ -29463,7 +29435,7 @@
      ]
     },
     {
-     "id": 366,
+     "id": 365,
      "name": "ntWildblumenGelb",
      "type": "moebel",
      "x": 448,
@@ -29486,7 +29458,7 @@
      ]
     },
     {
-     "id": 367,
+     "id": 366,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 544,
@@ -29509,7 +29481,7 @@
      ]
     },
     {
-     "id": 368,
+     "id": 367,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 490,
@@ -29532,7 +29504,7 @@
      ]
     },
     {
-     "id": 369,
+     "id": 368,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 448,
@@ -29555,7 +29527,7 @@
      ]
     },
     {
-     "id": 370,
+     "id": 369,
      "name": "wg4BlumeBlau",
      "type": "moebel",
      "x": 528,
@@ -29578,7 +29550,7 @@
      ]
     },
     {
-     "id": 371,
+     "id": 370,
      "name": "wg4BlumenWeiss",
      "type": "moebel",
      "x": 448,
@@ -29601,7 +29573,7 @@
      ]
     },
     {
-     "id": 372,
+     "id": 371,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 528,
@@ -29624,7 +29596,7 @@
      ]
     },
     {
-     "id": 373,
+     "id": 372,
      "name": "wg4BlumeBlau",
      "type": "moebel",
      "x": 464,
@@ -29647,7 +29619,7 @@
      ]
     },
     {
-     "id": 374,
+     "id": 373,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 512,
@@ -29670,7 +29642,7 @@
      ]
     },
     {
-     "id": 375,
+     "id": 374,
      "name": "ntWildblumenGelb",
      "type": "moebel",
      "x": 480,
@@ -29693,7 +29665,7 @@
      ]
     },
     {
-     "id": 376,
+     "id": 375,
      "name": "wg4BlumeBlau",
      "type": "moebel",
      "x": 464,
@@ -29716,7 +29688,7 @@
      ]
     },
     {
-     "id": 377,
+     "id": 376,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 528,
@@ -29739,7 +29711,7 @@
      ]
     },
     {
-     "id": 378,
+     "id": 377,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 467,
@@ -29762,7 +29734,7 @@
      ]
     },
     {
-     "id": 379,
+     "id": 378,
      "name": "wg4BlumeBlau",
      "type": "moebel",
      "x": 528,
@@ -29785,7 +29757,7 @@
      ]
     },
     {
-     "id": 380,
+     "id": 379,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 480,
@@ -29808,7 +29780,7 @@
      ]
     },
     {
-     "id": 381,
+     "id": 380,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 474,
@@ -29831,7 +29803,7 @@
      ]
     },
     {
-     "id": 382,
+     "id": 381,
      "name": "wg4BlumeBlau",
      "type": "moebel",
      "x": 512,
@@ -29854,7 +29826,7 @@
      ]
     },
     {
-     "id": 383,
+     "id": 382,
      "name": "wg4BlumeBlau",
      "type": "moebel",
      "x": 544,
@@ -29877,7 +29849,7 @@
      ]
     },
     {
-     "id": 384,
+     "id": 383,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 512,
@@ -29900,7 +29872,7 @@
      ]
     },
     {
-     "id": 385,
+     "id": 384,
      "name": "ntWildblumenGelb",
      "type": "moebel",
      "x": 464,
@@ -29923,7 +29895,7 @@
      ]
     },
     {
-     "id": 386,
+     "id": 385,
      "name": "wg4BlumenWeiss",
      "type": "moebel",
      "x": 528,
@@ -29946,7 +29918,7 @@
      ]
     },
     {
-     "id": 387,
+     "id": 386,
      "name": "ntWildblumenGelb",
      "type": "moebel",
      "x": 480,
@@ -29969,7 +29941,7 @@
      ]
     },
     {
-     "id": 388,
+     "id": 387,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 448,
@@ -29992,7 +29964,7 @@
      ]
     },
     {
-     "id": 389,
+     "id": 388,
      "name": "wg4BlumeBlau",
      "type": "moebel",
      "x": 544,
@@ -30015,7 +29987,7 @@
      ]
     },
     {
-     "id": 390,
+     "id": 389,
      "name": "ntWildblumenGelb",
      "type": "moebel",
      "x": 448,
@@ -30038,7 +30010,7 @@
      ]
     },
     {
-     "id": 391,
+     "id": 390,
      "name": "wg4LaubbaumB",
      "type": "moebel",
      "x": 48,
@@ -30061,7 +30033,7 @@
      ]
     },
     {
-     "id": 392,
+     "id": 391,
      "name": "wg4LaubbaumB",
      "type": "moebel",
      "x": 128,
@@ -30084,7 +30056,7 @@
      ]
     },
     {
-     "id": 393,
+     "id": 392,
      "name": "wg4LaubbaumB",
      "type": "moebel",
      "x": 48,
@@ -30107,7 +30079,7 @@
      ]
     },
     {
-     "id": 394,
+     "id": 393,
      "name": "wg4LaubbaumB",
      "type": "moebel",
      "x": 144,
@@ -30130,7 +30102,7 @@
      ]
     },
     {
-     "id": 395,
+     "id": 394,
      "name": "wg4LaubbaumB",
      "type": "moebel",
      "x": 96,
@@ -30153,7 +30125,7 @@
      ]
     },
     {
-     "id": 396,
+     "id": 395,
      "name": "wg4Laubbaum",
      "type": "moebel",
      "x": 176,
@@ -30176,7 +30148,7 @@
      ]
     },
     {
-     "id": 397,
+     "id": 396,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 16,
@@ -30199,7 +30171,7 @@
      ]
     },
     {
-     "id": 398,
+     "id": 397,
      "name": "wg4BlumenWeiss",
      "type": "moebel",
      "x": 64,
@@ -30222,7 +30194,7 @@
      ]
     },
     {
-     "id": 399,
+     "id": 398,
      "name": "wg4BlumeBlau",
      "type": "moebel",
      "x": 16,
@@ -30245,7 +30217,7 @@
      ]
     },
     {
-     "id": 400,
+     "id": 399,
      "name": "ntWildblumenGelb",
      "type": "moebel",
      "x": 192,
@@ -30268,7 +30240,7 @@
      ]
     },
     {
-     "id": 401,
+     "id": 400,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 16,
@@ -30291,7 +30263,7 @@
      ]
     },
     {
-     "id": 402,
+     "id": 401,
      "name": "ntWildblumenGelb",
      "type": "moebel",
      "x": 32,
@@ -30314,7 +30286,7 @@
      ]
     },
     {
-     "id": 403,
+     "id": 402,
      "name": "wg4BlumeBlau",
      "type": "moebel",
      "x": 80,
@@ -30337,7 +30309,7 @@
      ]
     },
     {
-     "id": 404,
+     "id": 403,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 144,
@@ -30360,7 +30332,7 @@
      ]
     },
     {
-     "id": 405,
+     "id": 404,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 80,
@@ -30383,7 +30355,7 @@
      ]
     },
     {
-     "id": 406,
+     "id": 405,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 64,
@@ -30406,7 +30378,7 @@
      ]
     },
     {
-     "id": 407,
+     "id": 406,
      "name": "wg4GrasB",
      "type": "moebel",
      "x": 144,
@@ -30429,7 +30401,7 @@
      ]
     },
     {
-     "id": 408,
+     "id": 407,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 96,
@@ -30452,7 +30424,7 @@
      ]
     },
     {
-     "id": 409,
+     "id": 408,
      "name": "wg4BlumenWeiss",
      "type": "moebel",
      "x": 64,
@@ -30475,7 +30447,7 @@
      ]
     },
     {
-     "id": 410,
+     "id": 409,
      "name": "ntWildblumenGelb",
      "type": "moebel",
      "x": 144,
@@ -30498,7 +30470,7 @@
      ]
     },
     {
-     "id": 411,
+     "id": 410,
      "name": "wr14Kutter",
      "type": "moebel",
      "x": 320,
@@ -30521,7 +30493,7 @@
      ]
     },
     {
-     "id": 412,
+     "id": 411,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 256,
@@ -30544,10 +30516,33 @@
      ]
     },
     {
-     "id": 413,
+     "id": 412,
      "name": "wr5Kohl",
      "type": "moebel",
      "x": 71,
+     "y": 1154,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1162
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 413,
+     "name": "wr5Kohl",
+     "type": "moebel",
+     "x": 88,
      "y": 1154,
      "width": 16,
      "height": 16,
@@ -30570,7 +30565,7 @@
      "id": 414,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 88,
+     "x": 105,
      "y": 1154,
      "width": 16,
      "height": 16,
@@ -30593,29 +30588,6 @@
      "id": 415,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 105,
-     "y": 1154,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1162
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 416,
-     "name": "wr5Kohl",
-     "type": "moebel",
      "x": 71,
      "y": 1170,
      "width": 16,
@@ -30636,7 +30608,7 @@
      ]
     },
     {
-     "id": 417,
+     "id": 416,
      "name": "wr5Kohl",
      "type": "moebel",
      "x": 88,
@@ -30659,7 +30631,7 @@
      ]
     },
     {
-     "id": 418,
+     "id": 417,
      "name": "wr5Kohl",
      "type": "moebel",
      "x": 105,
@@ -30682,10 +30654,33 @@
      ]
     },
     {
-     "id": 419,
+     "id": 418,
      "name": "wr5Kohl",
      "type": "moebel",
      "x": 23,
+     "y": 2382,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 2390
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 419,
+     "name": "wr5Kohl",
+     "type": "moebel",
+     "x": 39,
      "y": 2382,
      "width": 16,
      "height": 16,
@@ -30708,7 +30703,7 @@
      "id": 420,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 39,
+     "x": 56,
      "y": 2382,
      "width": 16,
      "height": 16,
@@ -30731,7 +30726,7 @@
      "id": 421,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 56,
+     "x": 73,
      "y": 2382,
      "width": 16,
      "height": 16,
@@ -30754,7 +30749,7 @@
      "id": 422,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 73,
+     "x": 89,
      "y": 2382,
      "width": 16,
      "height": 16,
@@ -30777,8 +30772,8 @@
      "id": 423,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 89,
-     "y": 2382,
+     "x": 23,
+     "y": 2395,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -30787,7 +30782,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 2390
+       "value": 2403
       },
       {
        "name": "kollision",
@@ -30800,7 +30795,7 @@
      "id": 424,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 23,
+     "x": 39,
      "y": 2395,
      "width": 16,
      "height": 16,
@@ -30823,7 +30818,7 @@
      "id": 425,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 39,
+     "x": 56,
      "y": 2395,
      "width": 16,
      "height": 16,
@@ -30846,7 +30841,7 @@
      "id": 426,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 56,
+     "x": 73,
      "y": 2395,
      "width": 16,
      "height": 16,
@@ -30869,7 +30864,7 @@
      "id": 427,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 73,
+     "x": 89,
      "y": 2395,
      "width": 16,
      "height": 16,
@@ -30892,8 +30887,8 @@
      "id": 428,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 89,
-     "y": 2395,
+     "x": 23,
+     "y": 2409,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -30902,7 +30897,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 2403
+       "value": 2417
       },
       {
        "name": "kollision",
@@ -30915,7 +30910,7 @@
      "id": 429,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 23,
+     "x": 39,
      "y": 2409,
      "width": 16,
      "height": 16,
@@ -30938,7 +30933,7 @@
      "id": 430,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 39,
+     "x": 56,
      "y": 2409,
      "width": 16,
      "height": 16,
@@ -30961,7 +30956,7 @@
      "id": 431,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 56,
+     "x": 73,
      "y": 2409,
      "width": 16,
      "height": 16,
@@ -30984,7 +30979,7 @@
      "id": 432,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 73,
+     "x": 89,
      "y": 2409,
      "width": 16,
      "height": 16,
@@ -31007,8 +31002,8 @@
      "id": 433,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 89,
-     "y": 2409,
+     "x": 23,
+     "y": 2422,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -31017,7 +31012,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 2417
+       "value": 2430
       },
       {
        "name": "kollision",
@@ -31030,7 +31025,7 @@
      "id": 434,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 23,
+     "x": 39,
      "y": 2422,
      "width": 16,
      "height": 16,
@@ -31053,7 +31048,7 @@
      "id": 435,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 39,
+     "x": 56,
      "y": 2422,
      "width": 16,
      "height": 16,
@@ -31076,7 +31071,7 @@
      "id": 436,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 56,
+     "x": 73,
      "y": 2422,
      "width": 16,
      "height": 16,
@@ -31099,29 +31094,6 @@
      "id": 437,
      "name": "wr5Kohl",
      "type": "moebel",
-     "x": 73,
-     "y": 2422,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 2430
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 438,
-     "name": "wr5Kohl",
-     "type": "moebel",
      "x": 89,
      "y": 2422,
      "width": 16,
@@ -31142,10 +31114,33 @@
      ]
     },
     {
-     "id": 439,
+     "id": 438,
      "name": "wr8Mais",
      "type": "moebel",
      "x": 151,
+     "y": 2377,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 2401
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 439,
+     "name": "wr8Mais",
+     "type": "moebel",
+     "x": 168,
      "y": 2377,
      "width": 16,
      "height": 32,
@@ -31168,7 +31163,7 @@
      "id": 440,
      "name": "wr8Mais",
      "type": "moebel",
-     "x": 168,
+     "x": 184,
      "y": 2377,
      "width": 16,
      "height": 32,
@@ -31191,7 +31186,7 @@
      "id": 441,
      "name": "wr8Mais",
      "type": "moebel",
-     "x": 184,
+     "x": 200,
      "y": 2377,
      "width": 16,
      "height": 32,
@@ -31214,7 +31209,7 @@
      "id": 442,
      "name": "wr8Mais",
      "type": "moebel",
-     "x": 200,
+     "x": 217,
      "y": 2377,
      "width": 16,
      "height": 32,
@@ -31237,29 +31232,6 @@
      "id": 443,
      "name": "wr8Mais",
      "type": "moebel",
-     "x": 217,
-     "y": 2377,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 2401
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 444,
-     "name": "wr8Mais",
-     "type": "moebel",
      "x": 151,
      "y": 2403,
      "width": 16,
@@ -31280,7 +31252,7 @@
      ]
     },
     {
-     "id": 445,
+     "id": 444,
      "name": "wr8Mais",
      "type": "moebel",
      "x": 168,
@@ -31303,7 +31275,7 @@
      ]
     },
     {
-     "id": 446,
+     "id": 445,
      "name": "wr8Mais",
      "type": "moebel",
      "x": 184,
@@ -31326,7 +31298,7 @@
      ]
     },
     {
-     "id": 447,
+     "id": 446,
      "name": "wr8Mais",
      "type": "moebel",
      "x": 200,
@@ -31349,7 +31321,7 @@
      ]
     },
     {
-     "id": 448,
+     "id": 447,
      "name": "wr8Mais",
      "type": "moebel",
      "x": 217,
@@ -31372,10 +31344,33 @@
      ]
     },
     {
-     "id": 449,
+     "id": 448,
      "name": "wr5Kuerbis",
      "type": "moebel",
      "x": 22,
+     "y": 2488,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 2512
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 449,
+     "name": "wr5Kuerbis",
+     "type": "moebel",
+     "x": 39,
      "y": 2488,
      "width": 16,
      "height": 32,
@@ -31398,7 +31393,7 @@
      "id": 450,
      "name": "wr5Kuerbis",
      "type": "moebel",
-     "x": 39,
+     "x": 56,
      "y": 2488,
      "width": 16,
      "height": 32,
@@ -31421,7 +31416,7 @@
      "id": 451,
      "name": "wr5Kuerbis",
      "type": "moebel",
-     "x": 56,
+     "x": 73,
      "y": 2488,
      "width": 16,
      "height": 32,
@@ -31444,7 +31439,7 @@
      "id": 452,
      "name": "wr5Kuerbis",
      "type": "moebel",
-     "x": 73,
+     "x": 90,
      "y": 2488,
      "width": 16,
      "height": 32,
@@ -31467,29 +31462,6 @@
      "id": 453,
      "name": "wr5Kuerbis",
      "type": "moebel",
-     "x": 90,
-     "y": 2488,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 2512
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 454,
-     "name": "wr5Kuerbis",
-     "type": "moebel",
      "x": 22,
      "y": 2513,
      "width": 16,
@@ -31510,7 +31482,7 @@
      ]
     },
     {
-     "id": 455,
+     "id": 454,
      "name": "wr5Kuerbis",
      "type": "moebel",
      "x": 39,
@@ -31533,7 +31505,7 @@
      ]
     },
     {
-     "id": 456,
+     "id": 455,
      "name": "wr5Kuerbis",
      "type": "moebel",
      "x": 56,
@@ -31556,7 +31528,7 @@
      ]
     },
     {
-     "id": 457,
+     "id": 456,
      "name": "wr5Kuerbis",
      "type": "moebel",
      "x": 73,
@@ -31579,7 +31551,7 @@
      ]
     },
     {
-     "id": 458,
+     "id": 457,
      "name": "wr5Kuerbis",
      "type": "moebel",
      "x": 90,
@@ -31602,10 +31574,33 @@
      ]
     },
     {
-     "id": 459,
+     "id": 458,
      "name": "wr8Karotte",
      "type": "moebel",
      "x": 152,
+     "y": 2493,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 2501
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 459,
+     "name": "wr8Karotte",
+     "type": "moebel",
+     "x": 169,
      "y": 2493,
      "width": 16,
      "height": 16,
@@ -31628,7 +31623,7 @@
      "id": 460,
      "name": "wr8Karotte",
      "type": "moebel",
-     "x": 169,
+     "x": 186,
      "y": 2493,
      "width": 16,
      "height": 16,
@@ -31651,7 +31646,7 @@
      "id": 461,
      "name": "wr8Karotte",
      "type": "moebel",
-     "x": 186,
+     "x": 202,
      "y": 2493,
      "width": 16,
      "height": 16,
@@ -31674,7 +31669,7 @@
      "id": 462,
      "name": "wr8Karotte",
      "type": "moebel",
-     "x": 202,
+     "x": 218,
      "y": 2493,
      "width": 16,
      "height": 16,
@@ -31697,8 +31692,8 @@
      "id": 463,
      "name": "wr8Karotte",
      "type": "moebel",
-     "x": 218,
-     "y": 2493,
+     "x": 152,
+     "y": 2506,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -31707,7 +31702,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 2501
+       "value": 2514
       },
       {
        "name": "kollision",
@@ -31720,7 +31715,7 @@
      "id": 464,
      "name": "wr8Karotte",
      "type": "moebel",
-     "x": 152,
+     "x": 169,
      "y": 2506,
      "width": 16,
      "height": 16,
@@ -31743,7 +31738,7 @@
      "id": 465,
      "name": "wr8Karotte",
      "type": "moebel",
-     "x": 169,
+     "x": 186,
      "y": 2506,
      "width": 16,
      "height": 16,
@@ -31766,7 +31761,7 @@
      "id": 466,
      "name": "wr8Karotte",
      "type": "moebel",
-     "x": 186,
+     "x": 202,
      "y": 2506,
      "width": 16,
      "height": 16,
@@ -31789,7 +31784,7 @@
      "id": 467,
      "name": "wr8Karotte",
      "type": "moebel",
-     "x": 202,
+     "x": 218,
      "y": 2506,
      "width": 16,
      "height": 16,
@@ -31812,8 +31807,8 @@
      "id": 468,
      "name": "wr8Karotte",
      "type": "moebel",
-     "x": 218,
-     "y": 2506,
+     "x": 152,
+     "y": 2520,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -31822,7 +31817,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 2514
+       "value": 2528
       },
       {
        "name": "kollision",
@@ -31835,7 +31830,7 @@
      "id": 469,
      "name": "wr8Karotte",
      "type": "moebel",
-     "x": 152,
+     "x": 169,
      "y": 2520,
      "width": 16,
      "height": 16,
@@ -31858,7 +31853,7 @@
      "id": 470,
      "name": "wr8Karotte",
      "type": "moebel",
-     "x": 169,
+     "x": 186,
      "y": 2520,
      "width": 16,
      "height": 16,
@@ -31881,7 +31876,7 @@
      "id": 471,
      "name": "wr8Karotte",
      "type": "moebel",
-     "x": 186,
+     "x": 202,
      "y": 2520,
      "width": 16,
      "height": 16,
@@ -31904,7 +31899,7 @@
      "id": 472,
      "name": "wr8Karotte",
      "type": "moebel",
-     "x": 202,
+     "x": 218,
      "y": 2520,
      "width": 16,
      "height": 16,
@@ -31927,29 +31922,6 @@
      "id": 473,
      "name": "wr8Karotte",
      "type": "moebel",
-     "x": 218,
-     "y": 2520,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 2528
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 474,
-     "name": "wr8Karotte",
-     "type": "moebel",
      "x": 152,
      "y": 2533,
      "width": 16,
@@ -31970,7 +31942,7 @@
      ]
     },
     {
-     "id": 475,
+     "id": 474,
      "name": "wr8Karotte",
      "type": "moebel",
      "x": 169,
@@ -31993,7 +31965,7 @@
      ]
     },
     {
-     "id": 476,
+     "id": 475,
      "name": "wr8Karotte",
      "type": "moebel",
      "x": 186,
@@ -32016,7 +31988,7 @@
      ]
     },
     {
-     "id": 477,
+     "id": 476,
      "name": "wr8Karotte",
      "type": "moebel",
      "x": 202,
@@ -32039,7 +32011,7 @@
      ]
     },
     {
-     "id": 478,
+     "id": 477,
      "name": "wr8Karotte",
      "type": "moebel",
      "x": 218,
@@ -32062,7 +32034,7 @@
      ]
     },
     {
-     "id": 479,
+     "id": 478,
      "name": "ld5Seil",
      "type": "moebel",
      "x": 352,
@@ -32081,6 +32053,52 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      }
+     ]
+    },
+    {
+     "id": 479,
+     "name": "iw5Haltestellenschild",
+     "type": "moebel",
+     "x": 80,
+     "y": 576,
+     "width": 16,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 616
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 480,
+     "name": "wr12RaetseltafelBlech",
+     "type": "moebel",
+     "x": 112,
+     "y": 592,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 616
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
       }
      ]
     }

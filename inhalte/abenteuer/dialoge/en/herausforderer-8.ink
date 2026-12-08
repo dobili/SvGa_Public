@@ -45,41 +45,49 @@ VAR spieltBotGmNovak = false
 VAR ausgangHerausfordererGmNovak = ""
 VAR siegeHerausfordererGmNovak = 0
 VAR partienHerausfordererGmNovak = 0
+VAR remisHerausfordererGmNovak = 0
 VAR getroffenBotTrainerMaier = false
 VAR spieltBotTrainerMaier = false
 VAR ausgangHerausfordererTrainerMaier = ""
 VAR siegeHerausfordererTrainerMaier = 0
 VAR partienHerausfordererTrainerMaier = 0
+VAR remisHerausfordererTrainerMaier = 0
 VAR getroffenBotGmOkoro = false
 VAR spieltBotGmOkoro = false
 VAR ausgangHerausfordererGmOkoro = ""
 VAR siegeHerausfordererGmOkoro = 0
 VAR partienHerausfordererGmOkoro = 0
+VAR remisHerausfordererGmOkoro = 0
 VAR getroffenBotImLindgren = false
 VAR spieltBotImLindgren = false
 VAR ausgangHerausfordererImLindgren = ""
 VAR siegeHerausfordererImLindgren = 0
 VAR partienHerausfordererImLindgren = 0
+VAR remisHerausfordererImLindgren = 0
 VAR getroffenBotImBecker = false
 VAR spieltBotImBecker = false
 VAR ausgangHerausfordererImBecker = ""
 VAR siegeHerausfordererImBecker = 0
 VAR partienHerausfordererImBecker = 0
+VAR remisHerausfordererImBecker = 0
 VAR getroffenBotFrauProfReich = false
 VAR spieltBotFrauProfReich = false
 VAR ausgangHerausfordererFrauProfReich = ""
 VAR siegeHerausfordererFrauProfReich = 0
 VAR partienHerausfordererFrauProfReich = 0
+VAR remisHerausfordererFrauProfReich = 0
 VAR getroffenBotDoktorFalk = false
 VAR spieltBotDoktorFalk = false
 VAR ausgangHerausfordererDoktorFalk = ""
 VAR siegeHerausfordererDoktorFalk = 0
 VAR partienHerausfordererDoktorFalk = 0
+VAR remisHerausfordererDoktorFalk = 0
 VAR getroffenBotWgmTanaka = false
 VAR spieltBotWgmTanaka = false
 VAR ausgangHerausfordererWgmTanaka = ""
 VAR siegeHerausfordererWgmTanaka = 0
 VAR partienHerausfordererWgmTanaka = 0
+VAR remisHerausfordererWgmTanaka = 0
 
 // ---------------------------------------------------------------- gemeinsam
 
@@ -175,7 +183,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Every piece on its square. That's how it's done. #sprecher:botGmNovak #stimmung:lacht
     }
 - ausgangHerausfordererGmNovak == "remis":
-    A draw. Two plans meeting in the middle. #sprecher:botGmNovak #stimmung:laechelt
+    {remisHerausfordererGmNovak >= 2:Another draw. Two plans meeting in the middle.|A draw. Two plans meeting in the middle.} #sprecher:botGmNovak #stimmung:laechelt
 - else:
     Fine. The plan will wait. #sprecher:botGmNovak #stimmung:neutral
     -> END
@@ -273,7 +281,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Combination! Did you see it? I'll show you where you should have defended. #sprecher:botTrainerMaier #stimmung:lacht
     }
 - ausgangHerausfordererTrainerMaier == "remis":
-    A draw. Good training for both of us. #sprecher:botTrainerMaier #stimmung:laechelt
+    {remisHerausfordererTrainerMaier >= 2:Another draw. Good training for both of us.|A draw. Good training for both of us.} #sprecher:botTrainerMaier #stimmung:laechelt
 - else:
     Later, then. There's training every day. #sprecher:botTrainerMaier #stimmung:neutral
     -> END
@@ -295,7 +303,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 === bot_gm_okoro_erst ===
 ~ getroffenBotGmOkoro = true
 A man in reading glasses mutters move sequences to himself, number after number. #sprecher:erzaehler
-Okoro. Yes, like the bookseller in Desert Springs. Samuel is my uncle. #sprecher:botGmOkoro #stimmung:laechelt
+Okoro. You may know the name from the bookseller in Desert Springs. Samuel is my uncle. #sprecher:botGmOkoro #stimmung:laechelt
 As a boy I read every chess book in his shop. Some of them twice. That's why I know the theory down to the twentieth variation. #sprecher:botGmOkoro #stimmung:laechelt
 If you want to beat me, you have to lure me off the known paths. Many try. Most only end up on the next page. #sprecher:botGmOkoro #stimmung:laechelt
 -> bot_gm_okoro_rat ->
@@ -371,7 +379,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Variation seventeen, subsection three. As predicted. #sprecher:botGmOkoro #stimmung:lacht
     }
 - ausgangHerausfordererGmOkoro == "remis":
-    A draw. An ending you'll find in every collection. #sprecher:botGmOkoro #stimmung:laechelt
+    {remisHerausfordererGmOkoro >= 2:Another draw. An ending you'll find in every collection.|A draw. An ending you'll find in every collection.} #sprecher:botGmOkoro #stimmung:laechelt
 - else:
     Fine. I'll keep reading. #sprecher:botGmOkoro #stimmung:neutral
     -> END
@@ -469,7 +477,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         The position was ripe. I only had to wait. #sprecher:botImLindgren #stimmung:lacht
     }
 - ausgangHerausfordererImLindgren == "remis":
-    A draw. Both arrived safely. #sprecher:botImLindgren #stimmung:laechelt
+    {remisHerausfordererImLindgren >= 2:Another draw. Both arrived safely.|A draw. Both arrived safely.} #sprecher:botImLindgren #stimmung:laechelt
 - else:
     Then I'll hike a little further. #sprecher:botImLindgren #stimmung:neutral
     -> END
@@ -567,7 +575,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         There was the one mistake. I only waited. #sprecher:botImBecker #stimmung:lacht
     }
 - ausgangHerausfordererImBecker == "remis":
-    A draw. A clean suture. #sprecher:botImBecker #stimmung:laechelt
+    {remisHerausfordererImBecker >= 2:Another draw. A clean suture.|A draw. A clean suture.} #sprecher:botImBecker #stimmung:laechelt
 - else:
     Fine. I have time. #sprecher:botImBecker #stimmung:neutral
     -> END
@@ -665,7 +673,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         King and pawn against king. Calculable. #sprecher:botFrauProfReich #stimmung:lacht
     }
 - ausgangHerausfordererFrauProfReich == "remis":
-    A draw. A stable equilibrium. #sprecher:botFrauProfReich #stimmung:laechelt
+    {remisHerausfordererFrauProfReich >= 2:Another draw. A stable equilibrium.|A draw. A stable equilibrium.} #sprecher:botFrauProfReich #stimmung:laechelt
 - else:
     Fine. I'll keep measuring. #sprecher:botFrauProfReich #stimmung:neutral
     -> END
@@ -763,7 +771,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Summit reached. My king didn't even notice. #sprecher:botDoktorFalk #stimmung:lacht
     }
 - ausgangHerausfordererDoktorFalk == "remis":
-    A draw. Bivouac halfway up. #sprecher:botDoktorFalk #stimmung:laechelt
+    {remisHerausfordererDoktorFalk >= 2:Another draw. Bivouac halfway up.|A draw. Bivouac halfway up.} #sprecher:botDoktorFalk #stimmung:laechelt
 - else:
     Fine. I'll stay on radio standby. #sprecher:botDoktorFalk #stimmung:neutral
     -> END
@@ -862,7 +870,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         It held! The sacrifice and the grip. #sprecher:botWgmTanaka #stimmung:lacht
     }
 - ausgangHerausfordererWgmTanaka == "remis":
-    A draw. Both of us stuck on the wall. #sprecher:botWgmTanaka #stimmung:laechelt
+    {remisHerausfordererWgmTanaka >= 2:Another draw. Both of us stuck on the wall.|A draw. Both of us stuck on the wall.} #sprecher:botWgmTanaka #stimmung:laechelt
 - else:
     Then I'll stroll on alone. #sprecher:botWgmTanaka #stimmung:neutral
     -> END

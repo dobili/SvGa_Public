@@ -256,7 +256,7 @@ With it you'll train more in a week than in a year. #sprecher:theo #stimmung:lae
 The machine. The one that never loses. #sprecher:theo #stimmung:nachdenklich
 White and Black set themselves up, and it plays against itself. The moves fall like rain. #sprecher:erzaehler #musik:zero
 Twelve seconds, maybe thirteen, and the black king is tipped over. #sprecher:erzaehler
-Ambrose stands bent over the tablet. You've never seen him stand like that. #sprecher:erzaehler
+Ambrose stands bent over the tablet. You've never seen him stand like that. #sprecher:erzaehler #geist:ambrose
 Again. #sprecher:ambrose #stimmung:gebannt #musik:ambrose.gebannt
 * [Tap again]
 - A different game. A sacrifice in the center, a rook left standing, and everything meshes like clockwork. #sprecher:erzaehler
@@ -306,7 +306,7 @@ The raw data is downstairs in the server room. Nobody locks it, everything here 
 
 === nova_erstes_treffen ===
 ~ novaGetroffen = true
-{angesprochen:Nova Sinclair comes toward you from the ring light. Behind her, a camera on a tripod, its red light off.|Nova Sinclair is crouching beside the ring light, knees drawn up. In front of her, a camera on a tripod, its red light off.} #sprecher:erzaehler
+{angesprochen:Nova Sinclair comes toward you from the ring light. Behind her, a camera on a tripod, its red light off.|At the table beside the ring light sits Nova Sinclair, her back to you. Next to her, a camera on a tripod, its red light off.} #sprecher:erzaehler
 {angesprochen:She stops in front of you and smiles.|When she notices you looking at her, she smiles.} The smile from the podium in Riverton. #sprecher:erzaehler
 It switches on and off again. #sprecher:erzaehler #pause
 -> END
@@ -326,7 +326,7 @@ The question is whether you see them before you fall in. #sprecher:nova #stimmun
 
 === nova_karte ===
 ~ lernkarteWasDroht = true
-You didn't fall into a single one. Most people only ask afterward what I was up to. #sprecher:nova #stimmung:laechelt
+You saw almost every one before you fell in. Most people only ask afterward what I was up to. #sprecher:nova #stimmung:laechelt
 {hatKarteWasDroht:
     You've already got the card. Good. #sprecher:nova #stimmung:laechelt
     Then keep asking beforehand. #sprecher:nova #stimmung:laechelt

@@ -27,6 +27,7 @@ VAR ersteLektionBesprochen = false
 VAR tiefpunktGesehen = false
 VAR versoehnungGesehen = false
 VAR abschiedGesehen = false
+VAR rivertonMontagGesehen = false
 // Die App setzt beim Ansprechen eines Bots (regeln/herausforderer.ts, herausfordererVariablen).
 VAR einschaetzung = "ebenbuertig"
 VAR einschaetzungGrob = "gleich"
@@ -39,41 +40,49 @@ VAR spieltBotHerrKrause = false
 VAR ausgangHerausfordererHerrKrause = ""
 VAR siegeHerausfordererHerrKrause = 0
 VAR partienHerausfordererHerrKrause = 0
+VAR remisHerausfordererHerrKrause = 0
 VAR getroffenBotLina = false
 VAR spieltBotLina = false
 VAR ausgangHerausfordererLina = ""
 VAR siegeHerausfordererLina = 0
 VAR partienHerausfordererLina = 0
+VAR remisHerausfordererLina = 0
 VAR getroffenBotPia = false
 VAR spieltBotPia = false
 VAR ausgangHerausfordererPia = ""
 VAR siegeHerausfordererPia = 0
 VAR partienHerausfordererPia = 0
+VAR remisHerausfordererPia = 0
 VAR getroffenBotYusuf = false
 VAR spieltBotYusuf = false
 VAR ausgangHerausfordererYusuf = ""
 VAR siegeHerausfordererYusuf = 0
 VAR partienHerausfordererYusuf = 0
+VAR remisHerausfordererYusuf = 0
 VAR getroffenBotSvenja = false
 VAR spieltBotSvenja = false
 VAR ausgangHerausfordererSvenja = ""
 VAR siegeHerausfordererSvenja = 0
 VAR partienHerausfordererSvenja = 0
+VAR remisHerausfordererSvenja = 0
 VAR getroffenBotPhilipp = false
 VAR spieltBotPhilipp = false
 VAR ausgangHerausfordererPhilipp = ""
 VAR siegeHerausfordererPhilipp = 0
 VAR partienHerausfordererPhilipp = 0
+VAR remisHerausfordererPhilipp = 0
 VAR getroffenBotFrauAlbrecht = false
 VAR spieltBotFrauAlbrecht = false
 VAR ausgangHerausfordererFrauAlbrecht = ""
 VAR siegeHerausfordererFrauAlbrecht = 0
 VAR partienHerausfordererFrauAlbrecht = 0
+VAR remisHerausfordererFrauAlbrecht = 0
 VAR getroffenBotElla = false
 VAR spieltBotElla = false
 VAR ausgangHerausfordererElla = ""
 VAR siegeHerausfordererElla = 0
 VAR partienHerausfordererElla = 0
+VAR remisHerausfordererElla = 0
 
 // ---------------------------------------------------------------- gemeinsam
 
@@ -169,7 +178,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
         Fence held. And I won in the end after all. #sprecher:botHerrKrause #stimmung:lacht
     }
 - ausgangHerausfordererHerrKrause == "remis":
-    A draw. Fence against fence. #sprecher:botHerrKrause #stimmung:laechelt
+    {remisHerausfordererHerrKrause >= 2:Another draw. Fence against fence.|A draw. Fence against fence.} #sprecher:botHerrKrause #stimmung:laechelt
 - else:
     All right. I've got work to do. #sprecher:botHerrKrause #stimmung:neutral
     -> END
@@ -267,7 +276,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
         Breakthrough! The pawns have arrived! #sprecher:botLina #stimmung:lacht
     }
 - ausgangHerausfordererLina == "remis":
-    A draw. The pawns are taking a rest. #sprecher:botLina #stimmung:laechelt
+    {remisHerausfordererLina >= 2:Another draw. The pawns are taking a rest.|A draw. The pawns are taking a rest.} #sprecher:botLina #stimmung:laechelt
 - else:
     Then I'll march on alone. #sprecher:botLina #stimmung:neutral
     -> END
@@ -365,7 +374,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
         Boom! I told you, she's the best. #sprecher:botPia #stimmung:lacht
     }
 - ausgangHerausfordererPia == "remis":
-    A draw. My queen needs a break. #sprecher:botPia #stimmung:laechelt
+    {remisHerausfordererPia >= 2:Another draw. My queen needs a break.|A draw. My queen needs a break.} #sprecher:botPia #stimmung:laechelt
 - else:
     Okay. My queen will wait. #sprecher:botPia #stimmung:neutral
     -> END
@@ -386,7 +395,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_yusuf_erst ===
 ~ getroffenBotYusuf = true
-A young man is throwing pebbles into the canal and counting the rings. #sprecher:erzaehler
+A young man looks over at the canal as if he were already counting the rings his pebbles are about to make. #sprecher:erzaehler
 Hey. Yusuf. I like to calculate short and fast. Two moves, three moves, bam. #sprecher:botYusuf #stimmung:laechelt
 When I see a combination, I play it right away, just like my cousin Derya. I just don't see as many as I'd like. #sprecher:botYusuf #stimmung:laechelt
 Pawn structure? Endgame? Boring. I want things to go bang. #sprecher:botYusuf #stimmung:laechelt
@@ -463,7 +472,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
         Bam! See, sometimes it does go bang. #sprecher:botYusuf #stimmung:lacht
     }
 - ausgangHerausfordererYusuf == "remis":
-    A draw? No bang? Too bad. #sprecher:botYusuf #stimmung:laechelt
+    {remisHerausfordererYusuf >= 2:A draw again! A draw? No bang? Too bad.|A draw? No bang? Too bad.} #sprecher:botYusuf #stimmung:laechelt
 - else:
     Then I'll keep throwing pebbles. #sprecher:botYusuf #stimmung:neutral
     -> END
@@ -561,7 +570,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
         It worked! The great sacrifice! I can't believe it. #sprecher:botSvenja #stimmung:lacht
     }
 - ausgangHerausfordererSvenja == "remis":
-    A draw. Half a dream. #sprecher:botSvenja #stimmung:laechelt
+    {remisHerausfordererSvenja >= 2:Another draw. Half a dream.|A draw. Half a dream.} #sprecher:botSvenja #stimmung:laechelt
 - else:
     Then I'll keep dreaming. #sprecher:botSvenja #stimmung:neutral
     -> END
@@ -659,7 +668,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
         Balance: one pawn up, one game won. Very tidy. #sprecher:botPhilipp #stimmung:lacht
     }
 - ausgangHerausfordererPhilipp == "remis":
-    A draw. Balanced books. #sprecher:botPhilipp #stimmung:laechelt
+    {remisHerausfordererPhilipp >= 2:Another draw. Balanced books.|A draw. Balanced books.} #sprecher:botPhilipp #stimmung:laechelt
 - else:
     All right. I'll keep counting. #sprecher:botPhilipp #stimmung:neutral
     -> END
@@ -681,7 +690,9 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 === bot_frau_albrecht_erst ===
 ~ getroffenBotFrauAlbrecht = true
 A lady with loose white hair in a checked blouse is studying the pavilion as if it were a painting. #sprecher:erzaehler
-Albrecht, pleased to meet you. Isn't it pretty, the pavilion? #sprecher:botFrauAlbrecht #stimmung:laechelt
+// Spieltest P6 Akt 2 (8.12.2026): Nach dem Montag stehen Bildschirmtische im Pavillon; sie schwärmt
+// dann von dem, was war.
+{rivertonMontagGesehen:Albrecht, pleased to meet you. It was so pretty, the pavilion. Now it only glows.|Albrecht, pleased to meet you. Isn't it pretty, the pavilion?} #sprecher:botFrauAlbrecht #stimmung:laechelt
 At chess I look for the pretty things too. The move that looks like something. #sprecher:botFrauAlbrecht #stimmung:laechelt
 The simple move would often have been better, says my pupil Ella. But it's so simple. #sprecher:botFrauAlbrecht #stimmung:laechelt
 -> bot_frau_albrecht_rat ->
@@ -757,7 +768,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
         Did you see my bishop move? Gorgeous, wasn't it? #sprecher:botFrauAlbrecht #stimmung:lacht
     }
 - ausgangHerausfordererFrauAlbrecht == "remis":
-    A draw. A pretty equilibrium. #sprecher:botFrauAlbrecht #stimmung:laechelt
+    {remisHerausfordererFrauAlbrecht >= 2:Another draw. A pretty equilibrium.|A draw. A pretty equilibrium.} #sprecher:botFrauAlbrecht #stimmung:laechelt
 - else:
     Then I'll go on admiring the pavilion. #sprecher:botFrauAlbrecht #stimmung:neutral
     -> END
@@ -855,7 +866,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
         Written down: lost. Next time maybe. #sprecher:botElla #stimmung:lacht
     }
 - ausgangHerausfordererElla == "remis":
-    Written down: draw. Exactly as good. #sprecher:botElla #stimmung:laechelt
+    {remisHerausfordererElla >= 2:A draw again! Written down: draw. Exactly as good.|Written down: draw. Exactly as good.} #sprecher:botElla #stimmung:laechelt
 - else:
     Then I won't write anything down. #sprecher:botElla #stimmung:neutral
     -> END

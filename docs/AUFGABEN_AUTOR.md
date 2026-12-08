@@ -672,6 +672,18 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
 
 ### App: Website, erster Start und Rundgang
 
+- [ ] N3043. **Drei Webseiten (8.12.2026):** Erst nach dem Einrichten in Cloudflare (Teil 2,
+      W1). Auf dem Handy nacheinander öffnen:
+      chessfare.com: Logo, ein Satz, „Bald bei Google Play“, Geschichte, Merkmale, Fotos aus dem
+      Spiel, das Buch mit Thalia, Amazon und ISBN (kein Link auf schach-von-grund-auf.com), „Für
+      Eltern und Lehrkräfte“, ganz unten „Jetzt schon spielen“; oben „English“ wechselt auf
+      chessfare.com/en/.
+      chess-from-the-ground-up.com: englische Buchseite mit englischem Cover, bei den Shops
+      Platzhalter („link to follow“), Vorzüge von App und Spiel mit Fotos; „Open the app“ startet
+      die App auf Englisch.
+      schach-von-grund-auf.com: nach den Shops neu „Was die App kann“ und „Chessfare: das
+      Schach-Abenteuer in der App“ mit Fotos, oben „English“.
+      Stimmen Texte und Reihenfolge? Gibt es einen Satz, den du anders willst?
 - [ ] N2156. **Website, Shops:** Fehlt auf schach-von-grund-auf.com neben „bei Thalia“ und „bei
       Amazon“ ein Shop (etwa der Verlag)? Vorgeprüft: Links, ISBN, Lizenzen-Link, Wortlaut im
       Impressum (GPL „oder jeder späteren Version“) und Absatz zum Teilen im Datenschutz.
@@ -714,6 +726,21 @@ einige Sekunden.
       Tablet gut an?
       Vorgeprüft: Karten lesbar, die nächste schaut rechts hervor, wirkt nicht wie ein Formular;
       Zähler, Pfeile, Phasenkarten, hell, dunkel, quer (Chromium, Handygröße).
+- [ ] N3044. **Zeitklasse nach genutzter Zeit:** Eine gewertete Partie mit „Klassisch 30 + 20“
+      gegen einen schwachen Bot schnell herunterspielen (mindestens 20 eigene Züge, zusammen nur
+      wenige Minuten), dann aufgeben. Steht in „Zuletzt gespielt“ (Partienliste) „gewertet als
+      Blitz“, und bewegt sich im Profil die Blitz-Wertung statt der klassischen? Danach unter
+      Einstellungen, „Bots und Wertung“, den Schalter „Zeitklasse nach genutzter Zeit“ ausschalten
+      und dasselbe noch einmal: Jetzt zählt die Partie für Klassisch.
+      Regel: Nur herabstufen, nie hinauf, erst ab 20 eigenen Zügen, Grenzen wie bei der Uhrwahl
+      (Schnitt je Zug mal 40 Züge: unter 8 Minuten Blitz, unter 25 Schnellschach). Gilt auch für
+      Partien gegen Bots aus dem Abenteuer, die für die App zählen.
+- [ ] N3045. **Uhrstand je Zug:** Nach einer Partie mit Uhr in der Zugliste zurückgehen: Zeigen
+      die Uhren über und unter dem Brett den Stand nach dem gezeigten Zug? In der Zeitleiste der
+      Auswertung trägt jede Momentkarte klein „4:32 auf der Uhr · 3 s überlegt“; passt das zu
+      dem, was du gespielt hast? Beim PGN-Export steht hinter jedem Zug {[%clk 0:04:32]}; Lichess
+      zeigt das beim Einlesen als Uhr an. Gilt nur für Partien, die ab dieser Version gespielt
+      werden.
 
 ### App: Varianten
 
@@ -789,6 +816,22 @@ bitte“).
 Zum Abhaken gibt es die Fragen zum Schach-Abenteuer auch als Seite mit „Empfehlung folgen“, „Nein“
 und Notiz (Wunsch des Autors, 8.11.2026): https://claude.ai/artifact/Kumk513LwSbbDJ3wJ2aJC3 (privat,
 nur für dich). Der Spiel-Chat liest die Antworten von dort und arbeitet sie hier ein.
+
+### W1 Webseiten: in Cloudflare einrichten (8.12.2026)
+
+Die Seiten sind gebaut; damit sie unter den neuen Domains erscheinen, braucht es drei Schritte
+im Dashboard von Cloudflare (Workers & Pages):
+
+1. Worker `schach-von-grund-auf` › Settings › „Domains & Routes“ › „Add“ › „Custom domain“:
+   `chess-from-the-ground-up.com`, danach ebenso `www.chess-from-the-ground-up.com`.
+2. Worker `chessfare` › Settings › „Domains & Routes“ › „Add“ › „Custom domain“:
+   `www.chessfare.com` (chessfare.com selbst ist schon eingetragen).
+3. Die alte Adresse `chessfare.schach-von-grund-auf.com` bleibt eingetragen: Ihre Startseite
+   leitet jetzt auf chessfare.com um, die App darunter bleibt, damit dein Spielstand dort nicht
+   verloren geht.
+
+Die englische Buchseite kommt vom Haupt-Worker und erscheint deshalb erst, wenn die Änderung auf
+main ist; chessfare.com zeigt sie, sobald sie auf beta ist. Danach N3043 testen.
 
 ### Q22 Schach-Abenteuer: Runde 7 (10.11.2026)
 
@@ -943,3 +986,47 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       selten, Figuren entwickeln, rochieren und schlagen häufiger. Die Stärke bleibt gemessen fast
       gleich (der Zufallszug verliert im Mittel 4,3 statt 4,5 Bauern). Ansehen: eine Partie gegen
       Kiki unter Spielen oder einen Spaß-Bot im Abenteuer.
+### Schlussrunde: Logik der Akte 3 und 4 (8.12.2026, Helfer schluss/logik-akt34)
+
+- [ ] N3200. **Rückfrage: Partien kosten Spielzeit.** Bisher stand die Spieluhr während Partien;
+      im Spieltest war es nach 13 Partien noch immer 19 Uhr. Jetzt rückt sie nach jeder zu Ende
+      gespielten Partie um eine Spielminute je Zug vor, mindestens 10 und höchstens 60 Minuten
+      (abgebrochene Partien kosten nichts). Schon umgesetzt, Widerspruch genügt.
+- [ ] N3201. **Winterabende:** Akt 3 spielen (nach dem Kauf des Werks in Ironwood). Um 17 Uhr
+      dämmert es, um 19 Uhr ist draußen Nacht und die Laternen brennen. Nach „Es ist Sommer“ in
+      Desert Springs ist es um 19 Uhr wieder hell.
+- [ ] N3202. **Ambrose als Geist in Erzählzeilen:** Auf der Fähre den Bug ansehen („Am Bug steht
+      Ambrose“). Ambrose erscheint durchsichtig neben dir und blendet nach dem Gespräch aus.
+- [ ] N3203. **„Matt!“ nur nach Matt:** Gegen Henry (oder Tom) eine Partie durch Aufgeben
+      verlieren. Henry sagt „Gewonnen!“ statt „Matt!“. Nach einem echten Matt sagt er „Matt!“.
+- [ ] N3204. **Halbfinale und Abschied:** Nach der Aussage in der Capital Arena kündigt die
+      Turnierleiterin das Halbfinale gleich an; es geht ohne Suchen weiter. Beim Abschied auf der
+      Treppe sitzt du oben, Victor und sein Vater gehen unten sichtbar über den Platz.
+### Schlussrunde Bilder „Text gegen Bild“ (8.12.2026, Tests)
+
+- [ ] N3300. **Akt 4, neue Bilder an der Strecke:** Crossroads: Wegweiser mit neuem Blechschild
+      „CAPITAL ARENA“ oben, grauer Werksbus mit Rost und „IRONWOOD“ auf dem Parkplatz, Rinder am
+      Straßenrand nach dem Öffnen des Gatters. Raststätte: Variantentisch mit Brett, Reisebrett,
+      Kiste mit Märchenfiguren, Holzente und Glasdrache, Postkarten an der Wand. Summit City: am
+      Festabend Biertische mit Brettern rund um den Drachenbrunnen, Mamas blaues Auto am
+      Ortsausgang, Brett und Uhr vor Sol auf dem Gipfel. Ghost Town: Überlandbus an der
+      Haltestelle bis zur Grabszene, Amboss mit Hufeisen vor der Schmiede, Laterne auf der Theke
+      im Saloon, Hotel mit Schlüsselbrett und Gästebuch, Post mit Postfächern und Schaltergitter.
+      Seeufer: lange Tafel mit fünf Brettern vor der Bühne, Spieler und Zuschauer; Bank unter dem
+      Wanderer. Leuchtturm: die Linse liegt jetzt im Wärterhaus, Abe kommt durch die Tür herein,
+      auf der Truhe ein Logbuch; vor dem Turm Netzgestell und Kiste mit Brett. Capital Arena: vor
+      der Arena Werksbus, Kleinbus „RIVERTON“, türkiser Foodtruck, Pick-up; in der Halle
+      Scheinwerfer und Bildschirme mit Partien. Sieht alles passend aus und steht nichts im Weg?
+- [ ] N3301. **Akt 3, neue Bilder:** Silicon Bay: alte Fischhalle mit Netzen und „FRESH FISH
+      DAILY“ am Hafen; der Eisenwarenladen in der Altstadt hat jetzt einen Innenraum (Tür an der
+      Fassade „HARDWARE“) mit altem Mann hinter der Theke und Gläsern voller Schrauben, die
+      Batterie für das Leuchtfeuer gibt es dort. Port Delacroix: Boot kieloben auf Böcken am Kai
+      bei Batiste, Brett auf seinem Eimer. Desert Springs: leeres Schwimmbecken mit Kakteen,
+      Liegestuhl und Tisch mit Fernschachbrief vor dem Motel; in der Garage Dots kleine Theke mit
+      Steckbrett, dahinter die Weltkarte voller Nadeln. Deich: Muschel in einer Sandstelle. Passt
+      es, und findest du den Eisenwarenladen?
+- [ ] N3302. **Akt 2, neue Bilder:** Riverton: Kameras vor Novas Podium (bis zu ihrer Szene),
+      Lastkahn Ashford Belle am Anleger, wenn er fährt. Kanalweg: Haltestellenschild und
+      Rätseltafel aus Blech statt des Holzhäuschens. Ironwood: Straßenbrücke mit grünem,
+      genietetem Stahlgeländer („alte Stahlbrücke“), blauer Bus an der Haltestelle bis zur
+      Abfahrt nach Silicon Bay. Passt es?

@@ -70,7 +70,7 @@ Hinter dem Tresen. Der Postreiter hat hier unten gewartet. #sprecher:ambrose #st
 Am Morgen fegt Mr. Pruitt den Saloon, bis in die Ecken, als käme Besuch. Er rückt einen Tisch unter das Loch im Dach, wo die Sonne in einer schrägen Säule fällt. #sprecher:erzaehler #klang:besen #uhr:morgen
 Ich hab hier dreißig Jahre nach Gold gesucht. Ich glaub, ich hab die ganze Zeit auf was anderes gewartet. #sprecher:pruitt #stimmung:nachdenklich
 Du legst das Brett auf den Tisch. Altes Holz, dunkle Ecken. #sprecher:erzaehler #bild:tagebuch_zettel
-A. W. 1857. Daneben Junos Tagebuch mit acht eingeklebten Zetteln aus sieben Städten. #sprecher:erzaehler
+A. W. 1857. Daneben Junos Tagebuch mit acht eingeklebten Zetteln aus acht Städten. #sprecher:erzaehler
 {briefGelesen:
     Und Hales Brief mit dem gebrochenen Siegel, auf der Rückseite vier Züge in senkrechter Schrift. #sprecher:erzaehler
 }
@@ -160,7 +160,7 @@ Du weißt es nicht. #sprecher:erzaehler #pause:2
     Mehr ist nicht mehr zu wollen. Remis? #sprecher:victor #stimmung:laechelt
     -> verzaehlt ->
 }
-Ambrose steht neben dem Tisch und sieht auf das ganze Brett. Er weint. #sprecher:erzaehler #stimmung:weintUndLaechelt #musik:aus
+Ambrose steht neben dem Tisch und sieht auf das ganze Brett. Er weint. #sprecher:erzaehler #stimmung:weintUndLaechelt #musik:aus #geist:ambrose
 Es läuft ihm über das Gesicht, und er lächelt dabei. #sprecher:erzaehler #stimmung:weintUndLaechelt #pause:3
 Hundertsechzig Jahre. Und sie ist schön. #sprecher:ambrose #stimmung:weintUndLaechelt
 Sie ist zu Ende. Jemand hat sie zu Ende gespielt. #sprecher:ambrose #stimmung:nachdenklich

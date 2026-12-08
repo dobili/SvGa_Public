@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 398,
+ "nextobjectid": 399,
  "layers": [
   {
    "id": 1,
@@ -14791,8 +14791,8 @@
      "id": 28,
      "name": "victor",
      "type": "figur",
-     "x": 192,
-     "y": 528,
+     "x": 128,
+     "y": 512,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -15632,7 +15632,7 @@
     },
     {
      "id": 53,
-     "name": "iw8StrassenbrueckeGehwegQuer10",
+     "name": "iw12StahlbrueckeQuer10",
      "type": "moebel",
      "x": 0,
      "y": 446,
@@ -23962,6 +23962,34 @@
        "name": "maske_fein",
        "type": "string",
        "value": "..../###./..../...."
+      }
+     ]
+    },
+    {
+     "id": 398,
+     "name": "iw12BusRechts",
+     "type": "moebel",
+     "x": 224,
+     "y": 464,
+     "width": 112,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 520
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nadelIronwood > 0 und nicht abfahrtSiliconGesehen"
       }
      ]
     }

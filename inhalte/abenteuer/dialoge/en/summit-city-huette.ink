@@ -49,6 +49,7 @@ VAR erinnerungHastingsBesprochen = false
 VAR victorKriseGesehen = false
 VAR victorSeiteGegeben = false
 VAR ausgangSummitCityClubkampf = ""
+VAR endeSummitCityClubkampf = ""
 VAR nadelSummitCity = 0
 VAR clubkampfSummitCityNadel = 0
 VAR kitGetroffen = false
@@ -162,7 +163,7 @@ Then we'll see. #sprecher:ward #stimmung:neutral
 === abend_fernpartie ===
 ~ fernpartieEndspielGesagt = true
 Enough for today. Again tomorrow, right after breakfast. #sprecher:ward #stimmung:neutral
-On the third evening, on the way down, the lights come on in the town. #sprecher:erzaehler #uhr:abend
+On the third evening the lights come on down in the town. #sprecher:erzaehler #uhr:abend
 * [“The correspondence game. That's an endgame too.”]
 - A rook against two knights. And pawns. #sprecher:ambrose #stimmung:nachdenklich
 I've stared at it for a hundred and sixty years. #sprecher:ambrose #stimmung:nachdenklich
@@ -256,7 +257,7 @@ Again, once you know. Not before. #sprecher:ward #stimmung:nachdenklich
     She takes the little peak from the mantelpiece. A draw is enough. #sprecher:erzaehler
     -> ward_nadel
 }
-She plays it out to the end, every move, down to the last pawn. Then she leans back and looks at you for a long time. #sprecher:erzaehler
+{endeSummitCityClubkampf == "matt":She plays it out to the end, every move, until her king has no square left.|She plays it out to the end, every move, down to the last pawn.} Then she leans back and looks at you for a long time. #sprecher:erzaehler
 You beat me. Good. #sprecher:ward #stimmung:neutral #pause
 She takes the little peak from the mantelpiece. She doesn't hand it to you. #sprecher:erzaehler
 Now show me how. #sprecher:ward #stimmung:nachdenklich
@@ -265,11 +266,11 @@ Now show me how. #sprecher:ward #stimmung:nachdenklich
 The thought. #sprecher:ward #stimmung:nachdenklich
 * [Show the king coming out of the corner]
 // Lektorat 1.12.2026: Earls Königsrennen am Diner ist eine Nebenbegegnung; ohne sie kein Fernfahrer.
-- You show her that you spent a year learning to hide it.{ausgangWegDesertSummitKoenigsrennen != "": That a trucker showed you how it runs.| And that in the endgame it has to run.} #sprecher:erzaehler
+- You show her that you spent a year learning to hide it.{ausgangWegDesertSummitKoenigsrennen != "": That a trucker showed you how it runs.|{endeSummitCityClubkampf == "matt": And that it may stay put when hers falls first.| And that in the endgame it has to run.}} #sprecher:erzaehler
 That you counted as well as you could, and then went for it. #sprecher:erzaehler
 You hoped. #sprecher:ward #stimmung:ueberrascht
 * [“Yes.”]
-- In an endgame. For forty years I believed there was nothing to hope for in an endgame. #sprecher:ward #stimmung:nachdenklich
+- {endeSummitCityClubkampf == "matt":Against me. For forty years I believed there was nothing to hope for against me. You didn't even let it reach the endgame.|In an endgame. For forty years I believed there was nothing to hope for in an endgame.} #sprecher:ward #stimmung:nachdenklich
 Only things to know. #sprecher:ward #stimmung:nachdenklich
 {erinnerungHastingsBesprochen:She smiles, for the second time in six days.|Then she smiles. It makes her twenty years younger.} #sprecher:erzaehler
 There you see how old one can get without being finished. #sprecher:ward #stimmung:laechelt
@@ -292,7 +293,7 @@ I'm still learning. Imagine that. #sprecher:ambrose #stimmung:lacht
 
 === ward_alltag ===
 // Tee gibt es nur in der Hütte; auf der Parkbank (abends, Tagesablauf) eine Zeile zum Platz.
-{~An endgame is a truth. You can't talk it away.|{hierKarte == "summitCity.huette":Tea? The pot has a crack and has held for forty years anyway.|In the evenings I sit here and watch the cable car. It always goes all the way to the top.}|I once played seven hours for half a point. It was worth it.} #sprecher:ward #stimmung:laechelt
+{~An endgame is a truth. You can't talk it away.|{hierKarte == "summitCity.huette":The tea is still steeping. The pot has a crack and has held for forty years anyway.|In the evenings I sit here and watch the cable car. It always goes all the way to the top.}|I once played seven hours for half a point. It was worth it.} #sprecher:ward #stimmung:laechelt
 + {wardBleibGesehen and not erinnerungHastingsBestanden} [“The notebook in the brown paper.”]
     -> ward_heft
 + {nadelSummitCity > 0 and nadelSummitCity < 3} [“A rematch for a better pin?”]
@@ -310,7 +311,7 @@ I'm still learning. Imagine that. #sprecher:ambrose #stimmung:lacht
 // noch eine Weiterleitung hierher ohne Verweis, ist am 16.11.2026 entfallen.)
 === ward_bleib ===
 ~ wardBleibGesehen = true
-Stay. Down in town it's the dragon festival tonight. #sprecher:ward #stimmung:neutral #uhr:abend
+Stay. The dragon festival starts down in town tonight. It lasts all week. #sprecher:ward #stimmung:neutral #uhr:abend
 Half the town is playing with a piece that doesn't exist. #sprecher:ward #stimmung:neutral
 Big Joe called me. Said a kid was coming who counts before capturing and sacrifices anyway. #sprecher:ward #stimmung:neutral
 Said the kid was Laurie's. #sprecher:ward #stimmung:neutral
@@ -375,7 +376,7 @@ Ward doesn't know where it came from. #sprecher:erzaehler
     That's my game against Hale. #sprecher:ambrose #stimmung:ueberrascht #pause
 }
 * [Look outside]
-- {victorKriseGesehen:Down in the valley the lanterns from the festival are still hanging.|Down in the valley fireworks rise, green, in the shape of something with wings.} #sprecher:erzaehler
+- {victorKriseGesehen or drachenfestVorbei:Down in the valley the lanterns from the festival are still hanging.|Down in the valley fireworks rise, green, in the shape of something with wings.} #sprecher:erzaehler
 {not abschiedGesehen and not victorKriseGesehen:
     A dragon on the board. Queen and knight in one piece. #sprecher:ambrose #stimmung:lacht
     In my day they would have thrown me out of the coffeehouse for that. Marvelous. #sprecher:ambrose #stimmung:lacht
@@ -405,7 +406,7 @@ Ward doesn't know where it came from. #sprecher:erzaehler
 On the fifth day it's {rivale}'s turn. The man in the gray suit waits outside. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>9,7 #uhr:tag+1
 Ward won't let him into the hut. #sprecher:erzaehler
 In here there are players and a fire. You are neither. #sprecher:ward #stimmung:bitter
-You sit at the club table. {rivale} puts nothing on the table. #sprecher:erzaehler
+You sit at the club table. {rivale} stands beside you and puts nothing on the table. #sprecher:erzaehler
 {rivale}'s right hand stays in the jacket pocket. #sprecher:erzaehler
 After thirty moves {rivale} is a pawn up in a rook endgame you know. Haraldsen showed it to you: the bridge. #sprecher:erzaehler
 * [Watch]
@@ -644,9 +645,8 @@ Steinitz wouldn't have found every move either. Not the first time. #sprecher:wa
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === ward_unterwegs ===
-{drachenschuppeGefunden and not drachenfestVorbei:
-    ~ drachenfestVorbei = true
-}
+// Spieltest Akt 4 (097): drachenfestVorbei nur in der Hütte setzen; auf der Parkbank verschwand
+// solFest vor den Augen des Spielers, während Sol schon am Gipfelfelsen stand.
 {not wardLektionGesehen: -> ward_lektion}
 Eleanor Ward sits on the park bench, a pocket chess set on her knees, playing a position out to the end. #sprecher:erzaehler
 The hut is for learning. The bench is for thinking. Tomorrow again. #sprecher:ward #stimmung:nachdenklich

@@ -61,6 +61,21 @@ describe("App-Wertung im Abenteuer", () => {
     expect(zaehltFuerAppWertung("blitz", [], 0)).toBe(true);
     expect(zaehltFuerAppWertung(undefined, [], 0)).toBe(false);
   });
+
+  it("nach genutzter Zeit herabgestuft: A rechnet wieder selbst", () => {
+    const rapid = { laufendeWertung: laufend("rapid") };
+    const zehnMinuten = { grundzeitMs: 600_000, zuschlagMs: 0, eigeneZuege: 30, begann: true };
+    // 30 Züge in 1 Minute: auf 40 Züge gerechnet Bullet, die App wertet nicht mehr in Schnellschach.
+    const eilig = { ...zehnMinuten, restMs: 540_000 };
+    expect(
+      zaehltNurUeberApp(rapid, { gespielteKarten: [], ruecknahmen: 0, uhrbilanz: eilig }),
+    ).toBe(false);
+    // 30 Züge in 9 Minuten: bleibt Schnellschach, zählt nur über die App.
+    const ruhig = { ...zehnMinuten, restMs: 60_000 };
+    expect(
+      zaehltNurUeberApp(rapid, { gespielteKarten: [], ruecknahmen: 0, uhrbilanz: ruhig }),
+    ).toBe(true);
+  });
 });
 
 describe("Hinweise der Ergebniskarte", () => {

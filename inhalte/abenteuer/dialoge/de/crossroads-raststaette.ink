@@ -149,9 +149,8 @@ Hilfst du mir? #sprecher:nova #stimmung:nachdenklich
 - Sie nickt und zieht den Kakao zu sich. #sprecher:erzaehler
 Ich hab Angst. Nicht vor denen. #sprecher:nova #stimmung:bitter
 Davor, was ich bin, wenn ich es nicht mehr im Ohr habe. Vielleicht bin ich schlecht. #sprecher:nova #stimmung:bitter
-* [„Vierundsiebzig Prozent.“]
-- „Ich hab deine Trainingspartien gesehen. Du bist besser als ich.“ #sprecher:erzaehler
-„Im Training hattest du es nie. Das waren deine.“ #sprecher:erzaehler #pause
+* [„Vierundsiebzig Prozent. Ich hab deine Trainingspartien gesehen.“]
+- Du erklärst es ihr: Im Training, ohne Gerät, hat sie besser gespielt als du. Diese Züge waren ihre eigenen. #sprecher:erzaehler #pause
 Sie starrt dich an. Dann geht etwas über ihr Gesicht. #sprecher:erzaehler #bild:nova_laechelt
 Kein Lächeln vom Podium. Es dauert länger, und es geht nicht wieder aus. #sprecher:erzaehler
 -> kaffeehaus_pruefen

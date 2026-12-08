@@ -82,7 +82,7 @@
   ],
   "objekte": [
     {
-      "moebel": "iw8StrassenbrueckeGehwegQuer10",
+      "moebel": "iw12StahlbrueckeQuer10",
       "feld": [0, 28],
       "versatz": [0, -2],
       "bauteil_ok": true
@@ -1898,7 +1898,7 @@
     },
     {
       "name": "victor",
-      "feld": [12, 33],
+      "feld": [8, 32],
       "standbild": "tablet"
     },
     {

@@ -93,7 +93,7 @@ The dusty road leads back to the canyon and on to the camp. #sprecher:erzaehler
 {epilogGesehen and not steinSchildGesehen: -> stein_pruitt}
 {steinSchildGesehen: -> stein_pruitt_alltag}
 {pruittGetroffen:
-    {~Horseshoe nail. The forty-third this week.|I'm the population.|Most folks ask about the gold.} #sprecher:pruitt #stimmung:laechelt
+    {~Horseshoe nail. The forty-third this week.|I'm the population. Those three over there are only here for the summer.|Most folks ask about the gold.} #sprecher:pruitt #stimmung:laechelt
     -> END
 }
 ~ pruittGetroffen = true
@@ -142,7 +142,7 @@ There's a line about it in the parish register. I know it by heart. #sprecher:pr
 “A traveler from the South, February 1866. Fever. Carried a chessboard with him and asked that it be sent to his sister.” #sprecher:pruitt #stimmung:nachdenklich
 “Name illegible.” #sprecher:pruitt #stimmung:nachdenklich
 The blacksmith made the stone. The stranger taught him the game in three days, between two bouts of fever. #sprecher:pruitt #stimmung:nachdenklich
-Ambrose stands in front of the stone for a long time. #sprecher:erzaehler #pause:3
+Ambrose stands in front of the stone for a long time. #sprecher:erzaehler #pause:3 #geist:ambrose
 This is where I arrived. #sprecher:ambrose #stimmung:friedlich #musik:ambrose.angekommen
 Just not where I meant to. #sprecher:ambrose #stimmung:friedlich
 He kneels and lays his hand on the stone. It doesn't pass through. #sprecher:erzaehler
@@ -185,7 +185,7 @@ Glitter is for everything you don't want to forget. That's the rule. #sprecher:j
 I made it. #sprecher:juno #stimmung:froh
 Outside, moonlight lies on the boards. The town doesn't seem empty to you anymore. #sprecher:erzaehler #geraeusch:ghosttown #musik:nachtstueck
 It seems like something that is finished. #sprecher:erzaehler
-Ambrose is waiting at the end of the boardwalk, where the planks stop. #sprecher:erzaehler
+Ambrose is waiting at the end of the boardwalk, where the planks stop. #sprecher:erzaehler #geist:ambrose
 Sit down. #sprecher:ambrose #stimmung:nachdenklich
 You sit down on the edge. The dust is still warm from the day. #sprecher:erzaehler
 I have to tell you something. I think you already know. #sprecher:ambrose #stimmung:still

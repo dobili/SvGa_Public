@@ -728,7 +728,7 @@
     },
     {
      "id": 9,
-     "name": "gt7Bild",
+     "name": "gt12Schluesselbrett",
      "type": "moebel",
      "x": 64,
      "y": 16,
@@ -820,12 +820,12 @@
     },
     {
      "id": 13,
-     "name": "cc4Kasse",
+     "name": "cc12BuchOffen",
      "type": "moebel",
-     "x": 24,
-     "y": 58,
-     "width": 16,
-     "height": 16,
+     "x": 26,
+     "y": 66,
+     "width": 12,
+     "height": 8,
      "rotation": 0,
      "visible": true,
      "properties": [

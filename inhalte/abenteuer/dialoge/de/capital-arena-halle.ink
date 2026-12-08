@@ -41,6 +41,8 @@ VAR rv_sein = "sein"
 VAR rv_Sein = "Sein"
 VAR held = "Du"
 VAR zugerratenTurm = false
+VAR zugerratenVorne = false
+VAR halbfinaleVorne = false
 VAR arenaGesehen = false
 VAR ausgangCapitalArenaRunde1 = ""
 VAR ausgangCapitalArenaRunde2 = ""
@@ -141,7 +143,7 @@ CONST NACHSPIEL_NACH_NIEDERLAGEN = 6
     Das Turnier ist gespielt. Die Tafel bleibt bis morgen hängen. #sprecher:turnierleiterin #stimmung:laechelt
     -> END
 - else:
-    {vorDemFinaleGesehen:Das Finale spielst du auf der Bühne. {rivale} sitzt schon im Lichtkreis.|Das Finale spielst du auf der Bühne. {rivale} wartet im Gang.} #sprecher:turnierleiterin #stimmung:neutral
+    {vorDemFinaleGesehen:Das Finale spielst du auf der Bühne. {rivale} sitzt schon im Lichtkreis.|Das Finale spielst du auf der Bühne. {rivale} wartet hinten beim Getränkeautomaten.} #sprecher:turnierleiterin #stimmung:neutral
     -> END
 }
 
@@ -167,7 +169,7 @@ CONST NACHSPIEL_NACH_NIEDERLAGEN = 6
     Tisch eins. Sinclair gegen … #sprecher:turnierleiterin #stimmung:ernst #musik:aus
     -> runde3_vorher
 - else:
-    Runde 4 gegen Tobias Wren, mit fester Uhr: fünf Minuten und drei Sekunden je Zug. #sprecher:turnierleiterin #stimmung:neutral
+    Runde 4 gegen Tobias Wren, mit fester Uhr: fünf Minuten für die ganze Partie und drei Sekunden dazu bei jedem Zug. #sprecher:turnierleiterin #stimmung:neutral
     Er spielt, als würde das Haus brennen. Du lässt die Uhr eine Figur sein. #sprecher:erzaehler
     Sie ist nicht der König. #sprecher:erzaehler
     -> runde4_spielen
@@ -206,7 +208,7 @@ CONST NACHSPIEL_NACH_NIEDERLAGEN = 6
 }
 ~ novaHandGesehen = true
 Sie sitzt schon da, im zu großen Pullover, die Haare zurückgebunden, sodass man beide Ohren sieht. Das soll man bemerken. #sprecher:erzaehler
-Neben der Uhr liegt etwas Kleines, Hautfarbenes, offen, wo jeder es sehen kann. Am Rand steht ein Mann mit einem Prüfgerät. #sprecher:erzaehler
+Neben der Uhr liegt etwas Kleines, Hautfarbenes, offen, wo jeder es sehen kann. Die Turnierleiterin hält ein Prüfgerät in der Hand. #sprecher:erzaehler
 Nova gibt dir die Hand. Ihre zittert so, dass du es bis in den Ellbogen spürst. #sprecher:erzaehler
 Ich hab seit zwei Jahren keine Turnierpartie allein gespielt. Ich weiß nicht, wie ich anfange. #sprecher:nova #stimmung:nachdenklich
 + [„Mit einem Bauern in der Mitte. Das machen alle.“]
@@ -268,7 +270,7 @@ Er hat es nachgemessen. Leider stimmt es. #sprecher:victor #stimmung:lacht
 Spiel gut gegen sie. Richtig gut. #sprecher:victor #stimmung:nachdenklich
 Sie hat es verdient, dass heute jemand gut gegen sie spielt. #sprecher:victor #stimmung:nachdenklich
 {rv_Er} geht, bevor du fragen kannst, was {rv_er} meint. #sprecher:erzaehler
-Ambrose steht an der Bande und sieht zu, wie die Schiedsrichter die Uhren stellen. #sprecher:erzaehler
+Ambrose steht an der Bande und sieht zu, wie die Schiedsrichter die Uhren stellen. #sprecher:erzaehler #geist:ambrose
 {halbzeit >= 2:
     Geduld gegen Bea, ein stiller Zug gegen Marcus. Du hast nichts Neues gespielt, {held}. #sprecher:ambrose #stimmung:laechelt
     Du hast dich erinnert. #sprecher:ambrose #stimmung:laechelt
@@ -284,7 +286,7 @@ Das ist im Turnier am schwersten. Sich erinnern, wenn alle laut sind. #sprecher:
 {angesprochen:Die Turnierleiterin kommt zu dir. Hinter ihr steht dein Name an der Tafel, ganz oben.|Die Turnierleiterin schreibt deinen Namen an die Tafel, ganz oben.} #sprecher:erzaehler
 {punktetext()} von 4 Punkten. Du stehst im Halbfinale. Gratuliere. #sprecher:turnierleiterin #stimmung:laechelt
 Du stehst auf. Deine Beine sind aus Watte. #sprecher:erzaehler
-Halbfinale. Gegen einen, der Kade Sterling heißt. #sprecher:juno #stimmung:nachdenklich
+Halbfinale. Gegen einen, der Kade Sterling heißt. #sprecher:juno #stimmung:nachdenklich #gehe:juno>held
 Der ist von denen. Er hat alle vier gewonnen, keine länger als eine Stunde. #sprecher:juno #stimmung:nachdenklich
 An Tisch zwei räumt ein Junge in Weiß seine Figuren ein. Er hält den Kopf ganz gerade. #sprecher:erzaehler
 Seine Haare fallen ihm über die Ohren. #sprecher:erzaehler
@@ -312,7 +314,7 @@ Seine Haare fallen ihm über die Ohren. #sprecher:erzaehler
 Die Scheinwerfer gehen an. Die Turnierleiterin klopft an das Mikrofon. #sprecher:erzaehler #musik:aus #klang:scheinwerfer #schwenk:turnierleiterin #uhr:mittag
 Es wird nicht sofort still. Dann wird es still. #sprecher:erzaehler
 Die Turnierleitung hat eine Erklärung entgegengenommen. Die Betroffene möchte selbst sprechen. #sprecher:turnierleiterin #stimmung:nachdenklich
-Nova geht nach vorn. Allein. #sprecher:erzaehler
+Nova geht nach vorn. Allein. #sprecher:erzaehler #gehe:nova>turnierleiterin
 Dr. Lin bleibt zwei Schritte hinter ihr. Novas Knie zittern, und sie drückt sie durch. #sprecher:erzaehler #gehe:lin>nova #schwenk:nova
 {novaHilfeZugesagt: Du stehst in der ersten Reihe, wie versprochen. Sie sucht dich und findet dich. #sprecher:erzaehler}
 Ich bin sechzehn. Seit zwei Jahren habe ich in jedem Turnier ein Gerät im Ohr getragen, das mir Züge angesagt hat. #sprecher:nova #stimmung:ernst
@@ -344,17 +346,20 @@ Ich nenne einen Namen, weil er auf den Verträgen steht: Mr. Dorrance, Vertrieb.
 Graham Hale steht bei den Sponsoren, ein Telefon in der Hand und eines am Ohr, und hat beide vergessen. Sein Gesicht ist grau. #sprecher:erzaehler #schwenk:grahamHale
 Das wusste ich nicht. Ich habe die Engine gebaut. #sprecher:grahamHale #stimmung:ueberrascht
 Für das Training. Ich habe nie … #sprecher:grahamHale #stimmung:ueberrascht
-Neben ihm steht {rivale}, im zu großen Pullover. {rv_Er} geht los, quer durch die Halle, und stellt sich neben Nova. #sprecher:erzaehler #musik:victor.warm #gehe:victor>nova #schwenk:nova
+Auf der Bühne steht {rivale} auf, im zu großen Pullover. {rv_Er} geht los, quer durch die Halle, und stellt sich neben Nova. #sprecher:erzaehler #musik:victor.warm #gehe:victor>nova #schwenk:nova
 Nicht vor sie. Neben sie. #sprecher:erzaehler
 Ich hab es gesehen. In Silicon Bay, im Januar. #sprecher:victor #stimmung:bitter
 Und ich hab es keinem gesagt, der etwas hätte tun können. #sprecher:victor #stimmung:bitter
 In Summit City hatte ich selbst eines in der Tasche. Ich hab es getragen. #sprecher:victor #stimmung:bitter
 * [{rivale} ansehen]
 - {victorCedarCreekGesehen:Jemand hat mich gefragt, ob mir das Spaß macht. Vor einem Jahr, an einer Bushaltestelle. Ich hab ein Jahr für die Antwort gebraucht.|Ich hab mich jahrelang nicht gefragt, ob mir das Spaß macht. Ich hab ein Jahr für die Frage gebraucht.} #sprecher:victor #stimmung:nachdenklich
-Niemand klatscht. Aber auf der Tribüne steht eine kleine, aufrechte Frau im dunkelblauen Kleid auf. #sprecher:erzaehler
-Dann ein Mann mit Händen wie Schaufeln. #sprecher:erzaehler
-Acht Clubs stehen. Nova sucht, und sie findet ihre Eltern – sie stehen auch. #sprecher:erzaehler #pause:2
--> END
+Niemand klatscht. Aber auf der Tribüne steht Ward auf, ganz gerade. #sprecher:erzaehler #schwenk:wardHalle
+Dann Big Joe, mit Händen wie Schaufeln. #sprecher:erzaehler #schwenk:bigJoeHalle
+Acht Clubs stehen. Nova sucht, und sie findet ihre Eltern – sie stehen auch. #sprecher:erzaehler #pause:2 #schwenk:held
+Die Turnierleiterin räuspert sich. Das Halbfinale beginnt gleich. Kade Sterling, Tisch zwei. #sprecher:turnierleiterin #stimmung:neutral #gehe:held>turnierleiterin;lin>5,14>nebenbei;victor>16,4>nebenbei;nova>10,10>nebenbei
+// Spieltest Akt 4 (242): Lin, {rivale} und Nova standen danach vor der Turnierleiterin und
+// fingen das Ansprechen ab; der Fortgang klemmte. Sie gehen zurück, das Halbfinale schließt an.
+-> halbfinale_angebot
 
 // ---------------------------------------------------------------- Halbfinale (Szene 106)
 
@@ -402,18 +407,21 @@ Dann erfahre ich, dass du mich nicht gebraucht hast. Das wäre auch ein schöner
 // sucht den besten Engine-Zug der echten Partie; nur wenn es ein Turmzug ist (zugerratenTurm, setzt
 // die Hülle), erzählen die Zeilen den Turm wie im Roman, sonst ohne Figur.
 === halbfinale_turm ===
+// Spieltest Akt 4 (268): Steht der Held klar vorn (zugerratenVorne, die Hülle zählt das Material),
+// erzählt der Text keine Not. Ambrose greift das beim Abschied auf (halbfinaleVorne).
+~ halbfinaleVorne = zugerratenVorne
 {zugerratenTurm:
-    Du siehst etwas. Keine Rettung. #sprecher:erzaehler #musik:aus
-    Einen Turm, und ein Feld mitten in seiner Stellung. Der Bauer würde fehlen, und dahinter ist sein König. #sprecher:erzaehler
+    {zugerratenVorne:Du stehst schon gut. Aber du siehst noch etwas.|Du siehst etwas. Keinen Rettungszug, einen Angriff.} #sprecher:erzaehler #musik:aus
+    Einen Turm, und ein Feld mitten in seiner Stellung. Der Turm geht mitten in seine Stellung, und dahinter ist sein König. #sprecher:erzaehler
 - else:
-    Du siehst etwas. Keine Rettung. #sprecher:erzaehler #musik:aus
+    {zugerratenVorne:Du stehst schon gut. Aber du siehst noch etwas.|Du siehst etwas. Keinen Rettungszug, einen Angriff.} #sprecher:erzaehler #musik:aus
     Da ist ein Zug. Er sieht falsch aus, und dahinter ist sein König. #sprecher:erzaehler
 }
 Du zählst Angreifer und Verteidiger. Dann suchst du den stillen Zug für ihn. #sprecher:erzaehler
 Gibt es einen? Es ist zu tief. #sprecher:erzaehler
 // Lektorat 19.11.2026: „Ein einziges Mal. Heute.“ In der Wiederholungspartie ruft man ihn nicht noch einmal.
 {ambroseImHalbfinaleGerufen:
-    Ambrose steht hinter dir. Einmal hast du ihn gerufen. #sprecher:erzaehler
+    Ambrose steht hinter dir. Einmal hast du ihn gerufen. #sprecher:erzaehler #geist:ambrose
     Diesmal zählst du allein. #sprecher:erzaehler
 }
 + {not ambroseImHalbfinaleGerufen} [„Ambrose.“]
@@ -456,13 +464,13 @@ Ich hab ihn nicht gesehen. Ich hab seit dem Frühjahr kein Brett mehr angeguckt.
 Ich war mal richtig gut. In der achten Klasse. #sprecher:kade #stimmung:bitter
 * [„Dann bist du es noch. Frag Nova.“]
 - {ambroseImHalbfinaleGerufen or mentorzugFreiGespielt: -> halbfinale_mit_dir}
-Ambrose steht neben dem Brett. #sprecher:erzaehler
+Ambrose steht neben dem Brett. #sprecher:erzaehler #geist:ambrose
 Du hast mich nicht gerufen. #sprecher:ambrose #stimmung:froh
 Ich habe nur zugesehen. Es war ein schöner Tag. #sprecher:ambrose #stimmung:froh
 -> halbfinale_zum_gang
 
 === halbfinale_mit_dir ===
-{zugerratenTurm:Ambrose sieht auf den geschlagenen Turm neben der Uhr.|Ambrose sieht auf das Brett, auf den Zug, den ihr zusammen gemacht habt.} #sprecher:erzaehler #musik:mit.dir
+{zugerratenTurm:Ambrose sieht auf deinen Turm, mitten in seiner Stellung.|Ambrose sieht auf das Brett, auf den Zug, den ihr zusammen gemacht habt.} #sprecher:erzaehler #musik:mit.dir
 {zugerratenTurm:Achtzehnhundertachtundfünfzig. Ein Turm, mitten in seine Stellung.|Achtzehnhundertachtundfünfzig. Ein Zug, der falsch aussah, mitten in seine Stellung.} #sprecher:ambrose #stimmung:nachdenklich
 Er hebt die Hand, die auf deiner gelegen hat. Sie ist fast durchsichtig. #sprecher:erzaehler
 Das ist meine unsterbliche Partie. Mit dir. #sprecher:ambrose #stimmung:froh #pause:2
@@ -474,7 +482,7 @@ Und den nicht einmal allein. #sprecher:ambrose #stimmung:lacht
 // Wohin danach (Wunsch des Autors, 19.11.2026): Victor wartet im Gang hinter der Halle
 // (vor_dem_finale); wer schon dort ist, hört den Satz nicht.
 === halbfinale_zum_gang ===
-{not vorDemFinaleGesehen: Die Turnierleiterin ruft das Finale aus. {rivale} wartet im Gang hinter der Halle. #sprecher:erzaehler}
+{not vorDemFinaleGesehen: Die Turnierleiterin ruft das Finale aus. {rivale} wartet hinten beim Getränkeautomaten. #sprecher:erzaehler}
 -> END
 
 // ---------------------------------------------------------------- Victor: vor dem Finale und Finale
@@ -498,9 +506,9 @@ Und den nicht einmal allein. #sprecher:ambrose #stimmung:lacht
 // Roman Kapitel 64: der Gang hinter der Halle, drei Gespräche nacheinander (Hales, Mama, Ambrose).
 {not halbfinaleDanachGesehen: -> halbfinale_danach}
 ~ vorDemFinaleGesehen = true
-Hinter der Halle ist ein langer, kahler Gang mit Neonlicht und einem Getränkeautomaten. #sprecher:erzaehler #musik:aus #geraeusch:gang
-Du sitzt auf dem Boden und wartest, dass deine Hände aufhören zu zittern. #sprecher:erzaehler
-Am anderen Ende stehen Graham Hale und {rivale}. Der Gang trägt jedes Wort. #sprecher:erzaehler #gehe:victor>grahamHale>nebenbei #schwenk:grahamHale
+Hinten in der Halle, beim Getränkeautomaten, ist es still. Das Neonlicht summt. #sprecher:erzaehler #musik:aus #geraeusch:gang
+Du lehnst an der Wand und wartest, dass deine Hände aufhören zu zittern. #sprecher:erzaehler
+Ein paar Schritte weiter stehen Graham Hale und {rivale}. Man hört jedes Wort. #sprecher:erzaehler #gehe:victor>grahamHale>nebenbei #schwenk:grahamHale
 Graham hält kein Telefon in der Hand. #sprecher:erzaehler
 Acht Jahre habe ich jede Partie nachgerechnet. Ich bin kein Spieler. #sprecher:grahamHale #stimmung:nachdenklich
 Ich bin Ingenieur. Ich kann messen. #sprecher:grahamHale #stimmung:nachdenklich
@@ -519,7 +527,7 @@ Probier's. Es ist luftig. #sprecher:victor #stimmung:laechelt
 -> vor_dem_finale_mama
 
 === vor_dem_finale_mama ===
-Mama kommt den Gang herunter und setzt sich neben dich auf den Boden. #sprecher:erzaehler #musik:mama.ruhig #gehe:mama>held #schwenk:held
+Mama kommt herüber und lehnt sich neben dich an die Wand. #sprecher:erzaehler #musik:mama.ruhig #gehe:mama>held #schwenk:held
 Ich hatte auch mal so ein Finale. Sechsundzwanzig Jahre dachte ich, das Wichtigste daran war das Verlieren. #sprecher:mutter #stimmung:nachdenklich
 Ich hab das Formular wieder angeguckt. Nicht Zug dreiunddreißig. #sprecher:mutter #stimmung:laechelt
 Die anderen zweiunddreißig. Die waren richtig gut. #sprecher:mutter #stimmung:laechelt
@@ -529,7 +537,7 @@ Und guck auf die Grundreihe. #sprecher:mutter #stimmung:laechelt
 -> vor_dem_finale_ambrose
 
 === vor_dem_finale_ambrose ===
-Ambrose steht am Getränkeautomaten, als versuche er ein letztes Mal, etwas zu verstehen. #sprecher:erzaehler #musik:ambrose.scherzo
+Ambrose steht am Getränkeautomaten, als versuche er ein letztes Mal, etwas zu verstehen. #sprecher:erzaehler #musik:ambrose.scherzo #geist:ambrose
 * [„Man wirft Geld hinein, und es fällt etwas heraus.“]
 - Das habe ich begriffen. Ich frage mich nur, wer darin sitzt. #sprecher:ambrose #stimmung:lacht
 Ich sage heute nichts. Kein Wort, nicht vorher, nicht währenddessen. #sprecher:ambrose #stimmung:laechelt
@@ -554,7 +562,7 @@ Aus der Halle kommt ein Gong. Deine Hände zittern nicht mehr. #sprecher:erzaehl
 }
 Keine Karten. Keine Hilfen. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held
 + [„Ich bin bereit.“]
-    {rv_Sein}e Hand ist trocken und warm. #sprecher:erzaehler
+    {rv_Sein}e Hand ist trocken und warm. #sprecher:erzaehler #gehe:held>victor
     ~ beginnePartie("capitalArena.finale")
     -> END
 + [„Gleich.“]
@@ -756,7 +764,7 @@ Am Fanshop gibt es Schals und Anstecker der Meisterschaft. #sprecher:erzaehler
     -> END
 }
 ~ angesehenBanner = true
-Über der Bühne hängt ein langes Banner: „STATE CHAMPIONSHIP“, die Landesmeisterschaft. An einer Ecke hat sich die Naht gelöst und flattert. #sprecher:erzaehler
+Über der Bühne hängt ein langes Banner: „STATE CHAMPIONSHIP“, die Landesmeisterschaft. An einer Ecke hat sich die Naht gelöst und flattert. #sprecher:erzaehler #schwenk:ca7Buehne
 -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).
@@ -781,7 +789,7 @@ Am Fanshop gibt es Schals und Anstecker der Meisterschaft. #sprecher:erzaehler
 {ausgangCapitalArenaHalbfinale == "sieg" and not halbfinaleDanachGesehen: -> halbfinale_danach}
 {ausgangCapitalArenaHalbfinale:
 - "sieg": Halbfinale gewonnen. Das Finale spielst du auf der Bühne. #sprecher:turnierleiterin #stimmung:laechelt
-{rivale} wartet im Gang. #sprecher:turnierleiterin #stimmung:laechelt
+{rivale} wartet hinten beim Getränkeautomaten. #sprecher:turnierleiterin #stimmung:laechelt
 - "remis": Halbfinale remis. Für das Finale reicht das nicht. #sprecher:turnierleiterin #stimmung:neutral
 - else: Das Halbfinale ist verloren. #sprecher:turnierleiterin #stimmung:neutral
 }

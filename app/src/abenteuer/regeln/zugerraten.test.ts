@@ -4,6 +4,7 @@ import type { Partiemoment, Partieverlauf } from "./partiemomente";
 import {
   HINWEIS_ALLGEMEIN,
   HINWEIS_TURM,
+  heldKlarVorn,
   hinweisschluessel,
   istTurmzug,
   versuchTrifft,
@@ -63,5 +64,15 @@ describe("istTurmzug", () => {
     expect(istTurmzug(TURMSTELLUNG, "f1f7")).toBe(true);
     expect(istTurmzug(TURMSTELLUNG, "g1f2")).toBe(false);
     expect(istTurmzug("kaputt", "f1f7")).toBe(false);
+  });
+});
+
+describe("heldKlarVorn (Spieltest Akt 4, 268: „Keine Rettung“ bei klarem Vorteil)", () => {
+  it("zählt das Material aus Sicht der Seite am Zug", () => {
+    // Schwarz am Zug mit zwei Türmen und Springer gegen Turm und Springer (Stellung aus dem Spieltest).
+    expect(heldKlarVorn("4rk2/5p2/6p1/1p1n2Pp/2p4P/7K/5r2/2NR4 b - - 0 45")).toBe(true);
+    expect(heldKlarVorn("4rk2/5p2/6p1/1p1n2Pp/2p4P/7K/5r2/2NR4 w - - 0 45")).toBe(false);
+    expect(heldKlarVorn("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")).toBe(false);
+    expect(heldKlarVorn("kein fen")).toBe(false);
   });
 });

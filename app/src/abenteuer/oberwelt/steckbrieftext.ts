@@ -7,30 +7,42 @@
  * gegner.json als Art und Wert; die Namen der Fehlerarten und Stile kommen aus den Texten der App
  * (dieselben Bots, Entscheidung A3), Flecken, Eröffnungen und freie Sätze (Art „text“) aus den
  * Texten des Spiels.
- * Abhängigkeiten: i18n/sprache.ts, texte/texte.ts, daten/laden.ts.
+ * Abhängigkeiten: i18n/sprache.ts, texte/texte.ts, daten/laden.ts, inhalte/de/eroeffnungsfamilien.json.
  */
 import { istTextschluessel, t } from "../../i18n/sprache";
 import type { Gegnerdaten } from "../daten/laden";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
-import { tSpiel } from "../texte/texte";
+import familien from "../../../../inhalte/de/eroeffnungsfamilien.json";
+import { spielsprache, tSpiel } from "../texte/texte";
 
 /** So viele Zeilen verrät die Lupe. */
 export const LUPENZEILEN = 2;
 /** Präfix der Eröffnungen aus der Praxis („praxis:Italian Game“). */
 const PRAXIS = "praxis:";
 
+/** Lichess-Familien, längste zuerst (sonst träfe „Queen's Gambit“ vor „… Declined“). */
+const FAMILIEN: readonly (readonly [string, string])[] = Object.entries(
+  familien.familien as Record<string, string>,
+).sort((a, b) => b[0].length - a[0].length);
+
 /**
  * Name einer Eröffnung des Steckbriefs in der Sprache des Spiels (Schlussrunde 8.12.2026: die Lupe
- * zeigte die englischen Lichess-Namen). Warum eigene Texte statt der Eröffnungsbänder der App:
- * Die Lupe zeigt vor der Partie, die Bänder laden erst mit dem Praxisbuch.
- * Eingabe: Wert aus gegner.json, etwa „praxis:French Defense“ oder „Italienisch“.
- * Ausgabe: „Französische Verteidigung“ (englisch „French Defense“); ohne Text der Wert selbst.
+ * zeigte die englischen Lichess-Namen, etwa „Queen's Gambit Declined“). Erst ein eigener Text des
+ * Spiels (steckbrief.eroeffnungsname.*), sonst im Deutschen die Familie übersetzt
+ * (inhalte/de/eroeffnungsfamilien.json), die Variante bleibt englisch (Entscheidung R12, wie
+ * schach/theorienamen.ts). Warum eigene Texte statt der Eröffnungsbänder der App: Die Lupe zeigt
+ * vor der Partie, die Bänder laden erst mit dem Praxisbuch.
+ * Beispiel: „praxis:French Defense“ → „Französische Verteidigung“; „Italian Game: Two Knights“ →
+ * „Italienische Partie: Two Knights“; ohne Text und Familie der Wert selbst; Englisch bleibt.
  */
 export function eroeffnungsname(wert: string): string {
   const name = wert.replace(PRAXIS, "");
   const schluessel = `steckbrief.eroeffnungsname.${name.toLowerCase().replace(/[^a-z]/g, "")}`;
   const text = tSpiel(schluessel);
-  return text === schluessel ? name : text;
+  if (text !== schluessel) return text;
+  if (spielsprache() !== "de") return name;
+  const treffer = FAMILIEN.find(([englisch]) => name.startsWith(englisch));
+  return treffer ? treffer[1] + name.slice(treffer[0].length) : name;
 }
 
 /**

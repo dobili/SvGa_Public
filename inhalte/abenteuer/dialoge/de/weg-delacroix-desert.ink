@@ -17,6 +17,7 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 EXTERNAL beginneGedaechtnis(kennung)
 
+VAR tageszeit = "tag"
 VAR held = "Du"
 VAR ambroseSprichtWieder = false
 VAR wegDelacroixDesertTafelBestanden = false
@@ -69,7 +70,7 @@ Es ist angenehm. #sprecher:ambrose #stimmung:still
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegDelacroixDesertTafelVersucht: Auf der Tafel stehen noch deine Striche vom letzten Versuch. Ganz gelöst ist sie nicht. #sprecher:erzaehler}
-Am Wanderschild „Desert Springs, 4 Meilen“ hängt eine Rätseltafel, das Blech heiß von der Sonne: „Der König steht im Freien. Greif an!“ #sprecher:erzaehler
+Am Wanderschild „Desert Springs, 4 Meilen“ hängt eine Rätseltafel, {tageszeit == "nacht":das Blech kühl vom Nachtwind|das Blech heiß von der Sonne}: „Der König steht im Freien. Greif an!“ #sprecher:erzaehler
 + [Die Aufgaben lösen]
     ~ beginneAufgaben("wegDelacroixDesert.tafel")
     -> END
@@ -95,7 +96,7 @@ Hinter dir liegt der einsame Bahnsteig, an dem der Wüstenzug hält. Wer will, f
 ~ ambroseSprichtWieder = true
 Die Wände sind rot und gestreift, Schicht über Schicht, als hätte jemand die Zeit aufgeschnitten. #sprecher:erzaehler #musik:aus #geraeusch:canyon
 Eine Eidechse rührt sich nicht. Hoch oben kreist ein Vogel, ohne die Flügel zu bewegen. #sprecher:erzaehler
-Ambrose ist noch blass, aber er ist da. #sprecher:erzaehler
+Ambrose ist noch blass, aber er ist da. #sprecher:erzaehler #geist:ambrose
 Ich war nie in einer Wüste. #sprecher:ambrose #stimmung:nachdenklich #musik:ambrose.gitarre
 Sie ist so still wie ein Club. Wie ein guter. #sprecher:ambrose #stimmung:laechelt
 Einer, in dem man hört, wenn jemand nachdenkt. #sprecher:ambrose #stimmung:laechelt
@@ -134,7 +135,7 @@ Im Canyon antwortet das Echo. Am Brett nicht. #sprecher:mira #stimmung:nachdenkl
 Deshalb mag ich das Brett. #sprecher:mira #stimmung:nachdenklich
 Ich bin Mira. Komm morgen in die Garage, am Motel. #sprecher:mira #stimmung:laechelt
 Wenn du gut bist, spielen wir. Wenn nicht, auch, aber kürzer. #sprecher:mira #stimmung:laechelt
-Sie springt vom Stein und läuft barfuß über den heißen Sand davon, das Brett unter dem Arm. #sprecher:erzaehler
+Sie springt vom Stein und läuft barfuß über den heißen Sand davon, das Brett unter dem Arm. #sprecher:erzaehler #gehe:miraStein>weiterFelsbogen>rennt>nebenbei
 -> END
 
 // ---------------------------------------------------------------- Die Versöhnung
@@ -250,7 +251,7 @@ Als ihr absteigt, im letzten Grau, siehst du etwas, das du vorher nicht bemerkt 
 
 === fund_eidechsenhaut ===
 {eidechsenhautGefunden:
-    Zwischen den Steinen sonnt sich eine Eidechse. Sie hat eine neue Haut. #sprecher:erzaehler
+    {tageszeit == "nacht":Zwischen den Steinen schläft eine Eidechse.|Zwischen den Steinen sonnt sich eine Eidechse.} Sie hat eine neue Haut. #sprecher:erzaehler
     -> END
 }
 ~ eidechsenhautGefunden = true

@@ -70,7 +70,8 @@
     },
     {
       "moebel": "rv8Truhe",
-      "feld": [1, 6]
+      "feld": [1, 6],
+      "id": "truhe"
     },
     {
       "moebel": "es7Brett",
@@ -93,6 +94,17 @@
     {
       "moebel": "es7Fass",
       "feld": [12, 7]
+    },
+    {
+      "moebel": "gc10Linse",
+      "feld": [8, 3],
+      "maske_fein": ["########", "########", "########", "########", "########", "########", "########", "########"],
+      "wenn": "nicht linseGefunden"
+    },
+    {
+      "moebel": "cc12BuchOffen",
+      "auf": "truhe",
+      "versatz": [0, -7]
     }
   ],
   "ausloeser": [
@@ -111,6 +123,10 @@
       "name": "truhe",
       "feld": [1, 7],
       "auf_moebel": true
+    },
+    {
+      "name": "fundLinse",
+      "feld": [9, 5]
     }
   ],
   "figuren": [
@@ -118,6 +134,10 @@
       "name": "botMats",
       "feld": [8, 6],
       "blick": "links"
+    },
+    {
+      "name": "abeWaerterhaus",
+      "feld": [10, 8]
     }
   ],
   "belebung": []

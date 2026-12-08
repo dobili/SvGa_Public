@@ -558,7 +558,7 @@
     },
     {
      "id": 6,
-     "name": "cc4Archivregal",
+     "name": "gt12Postfaecher",
      "type": "moebel",
      "x": 16,
      "y": 16,
@@ -581,7 +581,7 @@
     },
     {
      "id": 7,
-     "name": "cc4ArchivregalB",
+     "name": "gt12Postfaecher",
      "type": "moebel",
      "x": 48,
      "y": 16,
@@ -655,12 +655,12 @@
     },
     {
      "id": 10,
-     "name": "gt14Theke5",
+     "name": "gt12Postschalter",
      "type": "moebel",
      "x": 16,
-     "y": 96,
+     "y": 80,
      "width": 80,
-     "height": 32,
+     "height": 48,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -681,7 +681,7 @@
      "name": "gt14Waage",
      "type": "moebel",
      "x": 24,
-     "y": 90,
+     "y": 83,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -690,7 +690,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 120.001
+       "value": 126.001
       },
       {
        "name": "kollision",
@@ -704,7 +704,7 @@
      "name": "es7Petroleumlampe",
      "type": "moebel",
      "x": 72,
-     "y": 90,
+     "y": 83,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -713,7 +713,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 120.001
+       "value": 126.001
       },
       {
        "name": "kollision",

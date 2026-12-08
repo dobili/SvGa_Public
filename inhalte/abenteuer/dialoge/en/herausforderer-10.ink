@@ -38,41 +38,50 @@ VAR spieltBotMats = false
 VAR ausgangHerausfordererMats = ""
 VAR siegeHerausfordererMats = 0
 VAR partienHerausfordererMats = 0
+VAR remisHerausfordererMats = 0
 VAR getroffenBotOpaWalter = false
 VAR spieltBotOpaWalter = false
 VAR ausgangHerausfordererOpaWalter = ""
 VAR siegeHerausfordererOpaWalter = 0
 VAR partienHerausfordererOpaWalter = 0
+VAR remisHerausfordererOpaWalter = 0
 VAR getroffenBotFmDuarte = false
 VAR spieltBotFmDuarte = false
 VAR ausgangHerausfordererFmDuarte = ""
 VAR siegeHerausfordererFmDuarte = 0
 VAR partienHerausfordererFmDuarte = 0
+VAR remisHerausfordererFmDuarte = 0
+VAR endeHerausfordererFmDuarte = ""
 VAR getroffenBotGmIvanova = false
 VAR spieltBotGmIvanova = false
 VAR ausgangHerausfordererGmIvanova = ""
 VAR siegeHerausfordererGmIvanova = 0
 VAR partienHerausfordererGmIvanova = 0
+VAR remisHerausfordererGmIvanova = 0
 VAR getroffenBotImKraft = false
 VAR spieltBotImKraft = false
 VAR ausgangHerausfordererImKraft = ""
 VAR siegeHerausfordererImKraft = 0
 VAR partienHerausfordererImKraft = 0
+VAR remisHerausfordererImKraft = 0
 VAR getroffenBotFrauHoffmann = false
 VAR spieltBotFrauHoffmann = false
 VAR ausgangHerausfordererFrauHoffmann = ""
 VAR siegeHerausfordererFrauHoffmann = 0
 VAR partienHerausfordererFrauHoffmann = 0
+VAR remisHerausfordererFrauHoffmann = 0
 VAR getroffenBotGmBerglund = false
 VAR spieltBotGmBerglund = false
 VAR ausgangHerausfordererGmBerglund = ""
 VAR siegeHerausfordererGmBerglund = 0
 VAR partienHerausfordererGmBerglund = 0
+VAR remisHerausfordererGmBerglund = 0
 VAR getroffenBotWimOkafor = false
 VAR spieltBotWimOkafor = false
 VAR ausgangHerausfordererWimOkafor = ""
 VAR siegeHerausfordererWimOkafor = 0
 VAR partienHerausfordererWimOkafor = 0
+VAR remisHerausfordererWimOkafor = 0
 
 // ---------------------------------------------------------------- gemeinsam
 
@@ -92,7 +101,7 @@ VAR partienHerausfordererWimOkafor = 0
 === bot_mats_erst ===
 ~ getroffenBotMats = true
 A young man in an orange baseball cap and yellow T-shirt rubs his eyes and unscrews a thermos. #sprecher:erzaehler
-Mats. I keep the night watch when Abe's asleep. Somebody has to mind the light. #sprecher:botMats #stimmung:laechelt
+Mats. I keep watch at night so Abe can sleep. Somebody has to mind the light. #sprecher:botMats #stimmung:laechelt
 I do the same on the board: every piece protected, every pawn guarded. Then nothing can happen. #sprecher:botMats #stimmung:laechelt
 I learned that on long watches. If you stay awake while others sleep, you see every gap. #sprecher:botMats #stimmung:laechelt
 -> bot_mats_rat ->
@@ -168,7 +177,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Everything protected, nothing lost. That's how I like it. #sprecher:botMats #stimmung:lacht
     }
 - ausgangHerausfordererMats == "remis":
-    A draw. Two watchmen, no break-in. #sprecher:botMats #stimmung:laechelt
+    {remisHerausfordererMats >= 2:Another draw. Two watchmen, no break-in.|A draw. Two watchmen, no break-in.} #sprecher:botMats #stimmung:laechelt
 - else:
     Then I'll go check on the light again. #sprecher:botMats #stimmung:neutral
     -> END
@@ -268,7 +277,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Bam, done! Barely breathed out, eh? #sprecher:botOpaWalter #stimmung:lacht
     }
 - ausgangHerausfordererOpaWalter == "remis":
-    A draw. Ilse would have found the beautiful move there. #sprecher:botOpaWalter #stimmung:laechelt
+    {remisHerausfordererOpaWalter >= 2:Another draw. Ilse would have found the beautiful move there.|A draw. Ilse would have found the beautiful move there.} #sprecher:botOpaWalter #stimmung:laechelt
 - else:
     Suit yourself. I've got things to do. #sprecher:botOpaWalter #stimmung:neutral
     -> END
@@ -363,10 +372,10 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     - partienHerausfordererFmDuarte >= siegeHerausfordererFmDuarte + 2:
         First at the king again. But it was close. #sprecher:botFmDuarte #stimmung:lacht
     - else:
-        Alarm, attack, mate. Picture perfect. #sprecher:botFmDuarte #stimmung:lacht
+        {endeHerausfordererFmDuarte == "matt":Alarm, attack, mate. Picture perfect.|Alarm, attack, win. Picture perfect.} #sprecher:botFmDuarte #stimmung:lacht
     }
 - ausgangHerausfordererFmDuarte == "remis":
-    A draw. Fire's out, nobody hurt. #sprecher:botFmDuarte #stimmung:laechelt
+    {remisHerausfordererFmDuarte >= 2:Another draw. Fire's out, nobody hurt.|A draw. Fire's out, nobody hurt.} #sprecher:botFmDuarte #stimmung:laechelt
 - else:
     Fine. I'll stand by. #sprecher:botFmDuarte #stimmung:neutral
     -> END
@@ -464,7 +473,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Rook and pawn against rook. Just like in my books. #sprecher:botGmIvanova #stimmung:lacht
     }
 - ausgangHerausfordererGmIvanova == "remis":
-    A draw. The endgame was balanced. Correct. #sprecher:botGmIvanova #stimmung:laechelt
+    {remisHerausfordererGmIvanova >= 2:Another draw. The endgame was balanced. Correct.|A draw. The endgame was balanced. Correct.} #sprecher:botGmIvanova #stimmung:laechelt
 - else:
     Then I'll keep reading. #sprecher:botGmIvanova #stimmung:neutral
     -> END
@@ -562,7 +571,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Received, checked, delivered. #sprecher:botImKraft #stimmung:lacht
     }
 - ausgangHerausfordererImKraft == "remis":
-    A draw. In due order. #sprecher:botImKraft #stimmung:laechelt
+    {remisHerausfordererImKraft >= 2:Another draw. In due order.|A draw. In due order.} #sprecher:botImKraft #stimmung:laechelt
 - else:
     Please. Next. #sprecher:botImKraft #stimmung:neutral
     -> END
@@ -660,7 +669,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         And cashed in! Another coffee with that? #sprecher:botFrauHoffmann #stimmung:lacht
     }
 - ausgangHerausfordererFrauHoffmann == "remis":
-    A draw. We'll split the cake. #sprecher:botFrauHoffmann #stimmung:laechelt
+    {remisHerausfordererFrauHoffmann >= 2:Another draw. We'll split the cake.|A draw. We'll split the cake.} #sprecher:botFrauHoffmann #stimmung:laechelt
 - else:
     Coffee, then. #sprecher:botFrauHoffmann #stimmung:neutral
     -> END
@@ -759,7 +768,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Well played up to move thirty. Then not anymore. #sprecher:botGmBerglund #stimmung:lacht
     }
 - ausgangHerausfordererGmBerglund == "remis":
-    A draw against me. Not many manage that. #sprecher:botGmBerglund #stimmung:laechelt
+    {remisHerausfordererGmBerglund >= 2:A draw again! A draw against me. Not many manage that.|A draw against me. Not many manage that.} #sprecher:botGmBerglund #stimmung:laechelt
 - else:
     I'll wait. I'm good at that. #sprecher:botGmBerglund #stimmung:neutral
     -> END
@@ -857,7 +866,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         Everything secured, then strike. By the book. #sprecher:botWimOkafor #stimmung:lacht
     }
 - ausgangHerausfordererWimOkafor == "remis":
-    A draw. Nobody gets through, nobody gives in. #sprecher:botWimOkafor #stimmung:laechelt
+    {remisHerausfordererWimOkafor >= 2:Another draw. Nobody gets through, nobody gives in.|A draw. Nobody gets through, nobody gives in.} #sprecher:botWimOkafor #stimmung:laechelt
 - else:
     Carry on. #sprecher:botWimOkafor #stimmung:neutral
     -> END

@@ -1,0 +1,15 @@
+<!--
+  Baustein „Buchkauf“ (englisch, 8.12.2026): Die englische Ausgabe „Chess from the Ground Up“ ist
+  noch nicht erschienen. Bis dahin Platzhalter mit Hinweis; nach dem Erscheinen die zwei
+  <span class="shop shop-platzhalter"> durch Links (<a class="shop" href="…">) ersetzen, die ISBN
+  eintragen und den Text „buchkauf.bald“ streichen. Die deutsche Ausgabe steht als Hinweis darunter.
+-->
+<section class="karte" aria-labelledby="shops-titel" data-testid="shops">
+  <h2 id="shops-titel" class="karte-titel">{{startseite.shops.titel}}</h2>
+  <p>{{buchkauf.bald}}</p>
+  <ul class="shops">
+    <li><span class="shop shop-platzhalter">{{buchkauf.platzhalter.amazon}}</span></li>
+    <li><span class="shop shop-platzhalter">{{buchkauf.platzhalter.buchhandel}}</span></li>
+  </ul>
+  <p class="hinweis">{{buchkauf.deutsch}} <span class="isbn">978-3-9824715-8-7</span></p>
+</section>

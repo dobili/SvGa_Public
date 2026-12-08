@@ -1,0 +1,58 @@
+# Schlussrunde „Text gegen Bild“: laufende Liste (8.12.2026)
+
+Auftrag: alle offenen Bildwünsche „Text gegen Bild“ der Akte 1 bis 4 und des Nachspiels, die die
+Vorrunde (Bericht `arbeit/spieltest-0812/r155c-bericht.md` im privaten Paket) nicht geschafft hat,
+dazu die GEMELDET-Einträge mit Bildwunsch in `pipeline/abenteuer/lageangabe_geprueft.py`,
+`anwesenheit_geprueft.py` und `sprecherort_geprueft.py`. Figurenbilder (PixelLab) gehören nicht
+dazu: Seit 0.3.157 folgen die Texte den Figurenbildern.
+
+Werkzeuge (privates Paket): `werkzeuge/gemini_schluss_0812.py` (Gemini-Bilder, Aufträge in
+`ki-roh/gemini-api_08-12_schluss/auftraege_s.py`; Gemini zeichnet nur, Regel 7a) und
+`werkzeuge/schluss_flach_0812.py` (flache, selbst gezeichnete Bilder und Nacharbeiten).
+
+## Erledigt
+
+| Akt, Szene | Fund | Lösung |
+| --- | --- | --- |
+| 4, 172 | Wegweiser in Crossroads ohne Schild „Capital Arena“ | neues Blechschild „CAPITAL / ARENA“ oben am Städtewegweiser (`wegweiser_staedte_arena.png`, 32 × 80, flach), Wegweiser eine Kachel höher gesetzt, Fuß bleibt |
+| 4, 158 | Werksbus blau, ohne Rost und Aufschrift | grauer LimeZu-Bus mit Rostflecken und „IRONWOOD“ auf dem Dach (`werksbus_rost.png`, `cr12WerksbusRost`), Schwenk im Dialog auf den neuen Bus; der Parkplatz ist inzwischen voll |
+| 4, 174 | „Die Rinder machen widerwillig Platz“: in der Fassung „Gatter offen“ keine Rinder | Rinderschar `rinderRand` am Straßenrand hinter dem offenen Gatter; in der Grundfassung stehen Gatter und Rinder (Schar) schon |
+| 4, 161 | Variantentisch: drei gleiche Bretter | kleines Brett mittig, Mini-Reisebrett (flach), Kiste mit Märchenfiguren, Holzente, Glasdrache (Gemini) |
+| 4, 164 | „An der Wand hängen Postkarten aus allen Städten“ | Holztafel voller Postkarten an der Wand zwischen den Fenstern (Gemini, `cr12Postkartenwand`) |
+| 4, 096 bis 107 | Drachenfest: keine zwanzig Bretter auf Bierbänken | am Festabend (`wardBleibGesehen und nicht drachenfestVorbei`) vier Biertische rund um den Brunnen, die zwei Garnituren vom Aufbau dazu, je drei Bretter (18 + 2 Drachenbretter = 20); Bierbank mit Katalogangabe `platte` |
+| 4, 157 | „Am Ortsausgang steht Mama mit dem Auto“ | blaues Auto am Weg zum Ortsausgang, solange die Abfahrt bevorsteht (`nadelSummitCity und nicht abschiedSummitGesehen`) |
+| 4, 175 | Überlandbus fehlt | blauer Überlandbus an der Haltestelle am Ende der Hauptstraße von Ghost Town bis zur Grabszene; Zeile 21 bleibt frei zum Ausgang |
+| 4, 177 | „Mr. Pruitt hat eine Laterne auf die Theke gestellt“ | Laterne auf der Theke des Saloons (Theke mit Platte in `platten.json`) |
+| 4, 228 und 240 | Linse steht draußen im Gras, Text sagt „im Wärterhaus“; kein Logbuch | Linse und Auslöser `fundLinse` ins Wärterhaus, Abe kommt dort durch die Tür (`wegGhostCapital.abeWaerterhaus`, `auftritt.wartet`), offenes Logbuch auf der Truhe |
+| 4, 217 und 222 | Weltschachtag: keine Tafel, kein Publikum im Bild | die fünf Klapptische mit Brettern als lange Tafel direkt vor der Bühne, Abe auf der Bühnentreppe, Auslöser daneben; fünf Spieler an den Brettern, vier Zuschauer |
+| 3, 128 | Fischhalle ohne Netze, Tor, Aufschrift | alte Fischhalle (Gemini, gleicher Umriss wie der Fischladen) mit Holztor, Netzen an der Fassade und Schild „FRESH FISH / DAILY“ |
+| 3, 294 und 296 | Kein Schwimmbecken, kein Liegestuhl, kein Tisch mit Brief | leeres Motelbecken mit Kakteen (vorhandenes Bild) am Parkplatz im Bildausschnitt des Motel-Auslösers, Liegestuhl, Beistelltisch mit Fernschachbrief (flach) |
+| 4, 202 bis 207 | Hotel und Post in Ghost Town innen gleich (gleiche Theke mit Kasse und Kerze) | Post: Postfächer mit Briefen (Gemini) statt Archivregalen, Postschalter mit Messinggitter (flach); Hotel: Schlüsselbrett hinter der Rezeption (flach), Gästebuch statt Kasse |
+| 3, 195 | „Am Kai liegt ein Boot kieloben auf zwei Böcken“, „Auf einem Eimer steht ein Brett“ | Boot kieloben auf Böcken (Gemini, schmal, Kai bleibt begehbar), Brett auf dem Eimer, Batiste schaut zum Brett |
+| 4, 188 | Amboss mit Hufeisen nicht zu sehen | Amboss auf Holzklotz mit Hufeisen im Sand vor der Schmiede (Gemini) |
+| 2, 176 | Bushaltestelle: Holzhäuschen statt Blechtafel, kein Haltestellenschild | Haltestellenschild und Rätseltafel aus Blech (Gemini) statt des Holzhäuschens, beide Fassungen |
+| 3, 284 und 330 | „Hinter der Motel-Theke hängt eine Weltkarte voller Nadeln“, „Dot legt ein kleines Steckbrett auf die Theke“: Garage ohne Theke und Karte | in der Garage eine kleine Theke mit Steckbrett (Gemini), dahinter an der Wand die Weltkarte voller Nadeln (Gemini); Dot steht daneben |
+| 2, 135 | „An der alten Stahlbrücke“: Brücke aus Stein | Straßenbrücke von Ironwood mit grün gestrichenem, genietetem Stahlgeländer (flach), alle drei Fassungen |
+| 2, 135 und 227 | „Er steigt in den Bus an der Schnellstraße“, „Der Bus nach Silicon Bay hat den Motor an“: kein Bus | blauer Linienbus an der Haltestelle, solange beide Szenen bevorstehen (`nadelIronwood > 0 und nicht abfahrtSiliconGesehen`) |
+| 4, 243 | „Abe legt das Netz weg und stellt ein Brett auf die Kiste“ | Netzgestell neben Abe, Kiste mit Brett |
+| 4, 115 | Sol: „Vor ihr ein Brett und eine Uhr“ | Brett und Schachuhr vor Sol am Boden |
+| 4, 248 | „Auf dem Platz stehen Busse“: grauer Bus mit Rostflecken, Kleinbus „RIVERTON“ aus Klebeband, türkiser Lastwagen, Pick-up | Werksbus (wie in Crossroads), Kleinbus mit Klebebandschrift (flach), türkiser Foodtruck und Pick-up auf dem Platz vor der Arena |
+| 4, 225 | „Auf der Bank am Weg sitzt ein Mann mit gelbem Rucksack“ | Bank unter dem Wanderer am Seeufer |
+| 3, 135 und 136 | Eisenwarenladen: Held steht draußen, Text erzählt Öl, Holz, Theke und alten Mann | neuer Innenraum `siliconBay.eisenwaren` (10 × 10, passt in die Fassade „HARDWARE“) mit Lochwand, Regal, Werkzeugschrank, Theke mit Kasse und Schraubengläsern (flach), alter Mann dahinter (Statist); Tür an der Fassade, Dialog `eisenwaren` und Quest-Ziel der Batterie nach drinnen verlegt |
+| 2, 137 | Nova „lächelt in die Kameras“: keine Kameras | zwei Fernsehkameras auf Stativ vor dem Podium (Gemini), bis `novaGesehen` („Die Kameras sind weg“) |
+| 2, 143 | Anleger und Ashford Belle | Lastkahn Ashford Belle (Gemini) am Anleger, wenn `lastkahnFrei`, in allen Fassungen von Riverton; sonst ist der Anleger leer. Kapitän Ruben fehlt weiter (Figurenbild, GEMELDET angepasst) |
+| 3, 175 | „Im Sand am Deich liegt eine Muschel“: Wiese, kein Sand | Sandstelle am Ende des Wegs, Muschel (Gemini) bis `muschelGefunden` |
+| 4, 249 | Halle: „Scheinwerfer“, „An den Wänden laufen Partien“ | zwei Bühnenscheinwerfer neben der Bühne, drei Wandbildschirme mit laufender Partie (Gemini); Tribünen mit Publikum gab es schon |
+| 4, 271 | „Kinder aus acht Städten rennen zwischen den Fahnenmasten“ | gab es schon (kindA, kindB) |
+| GEMELDET | `bank:ward:summit-city-huette.ward_lektion` | Fehlalarm: „Parkbank“ steht nur im Zweig außerhalb der Hütte, Ward sitzt dann laut Tagesablauf auf der Parkbank am Marktplatz; nach GEPRUEFT verschoben |
+
+## Offen mit Grund
+
+| Fund | Grund |
+| --- | --- |
+| GEMELDET `bild:tamsin:riverton-pavillon.tamsin_erstes_treffen` | Text sagt „Schachuhr unter dem Arm“, Tamsin sitzt am Boden: braucht ein Sitzbild mit Uhr (PixelLab, nicht in diesem Auftrag) |
+| GEMELDET Kletterinnen, Kapitän Ruben, Henrik (anwesenheit) | brauchen Figurenbilder (PixelLab) |
+| 4, 271 „Auf der Stufe liegt ein Brett“ | der Held legt es mitten im Gespräch hin; Möbel mit `wenn` wechseln nur beim Betreten der Karte |
+| 3, 080 Glasbrücke, 4, Diner-Anreise | Lage von Auslöser und Anreise (Logik, nicht Bild), siehe r155c |
+| 3, 154 „Im Salon der Fähre“ | braucht einen Innenraum der Fähre; offen |
+| 3, 283 Tomás unter dem Auto, 287 Keller, 2, 120 Dachzimmer | Figurenhaltung oder neue Innenräume; offen |

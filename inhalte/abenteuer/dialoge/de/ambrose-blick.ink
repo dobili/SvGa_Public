@@ -986,7 +986,7 @@ Das Warten kenne ich. Nur hat er keinen, der ihm zuhört. #sprecher:ambrose #sti
 === blick_ghostTown_aussen_fassaden ===
 {ambroseFehlt(): -> END}
 Die Fassaden sind höher als die Häuser dahinter. Das war schon damals so: Man baute erst den Stolz und dann das Dach. #sprecher:ambrose #stimmung:laechelt
-Damals standen hier Maultiere bis ans Ende der Straße. Jetzt höre ich nur den Wind. #sprecher:ambrose #stimmung:still
+Damals standen hier Maultiere bis ans Ende der Straße. Heute steht nur noch Mr. Pruitts altes Pferd hier. #sprecher:ambrose #stimmung:still
 * [Möchtest du allein sein? #gedanke]
     Nein. Allein war ich hier schon. Bleib ruhig neben mir. #sprecher:ambrose #stimmung:friedlich
 * [Es ist nur eine leere Stadt. #gedanke]
@@ -1098,7 +1098,7 @@ Ich habe es immer gesagt. Es hat mir nur hundertsechzig Jahre lang niemand gegla
 Neun Bretter, eine Bühne, und alle flüstern. So klingt ein Saal, der weiß, worum es geht. #sprecher:ambrose #stimmung:nachdenklich
 Dort drüben verkaufen sie Andenken an ein Turnier, das noch gar nicht vorbei ist. Ihr seid ein zuversichtliches Jahrhundert. #sprecher:ambrose #stimmung:laechelt
 * [Soll ich dir etwas kaufen? #gedanke]
-    Ein Fähnchen, bitte. Steck es ans Brett. Für meine Verhältnisse war ich nie eitel genug. #sprecher:ambrose #stimmung:lacht
+    Einen Schal, bitte. Leg ihn um, wenn du spielst. Für meine Verhältnisse war ich nie eitel genug. #sprecher:ambrose #stimmung:lacht
 * [Alle schauen her. #gedanke]
     Lass sie schauen. Du siehst nur vierundsechzig Felder. Der Rest ist Tapete. #sprecher:ambrose #stimmung:stolz
 * [Bleibst du in der Nähe? #gedanke]

@@ -145,9 +145,10 @@ You take the board in both hands. It's as heavy as on the first day. #sprecher:e
 // Ambroses Thema endet hier und fehlt bis Kapitel 38 (Klangplan S51).
 === vorwurf_ende ===
 He doesn't answer. He nods, just once, like someone accepting a verdict. #sprecher:erzaehler #musik:ambrose.ende
-At the arbiter's table sits a woman with white hair. You lay the board down in front of her. #sprecher:erzaehler #gehe:held>odile
+At the arbiter's table stands a woman with white hair. You lay the board down in front of her. #sprecher:erzaehler #gehe:held>odile
 * [“I resign the game. The one against him.”]
-- * [“Write down zero. The board stays here as long as I'm playing.”]
+- The woman looks at the board, not at you. She waits. #sprecher:erzaehler
+* [“Write down zero. The board stays here as long as I'm playing.”]
 - She looks at you for a long time. She has very calm hands. #sprecher:erzaehler
 The water took the house, not the music. Sit down, child. #sprecher:odile #stimmung:laechelt
 We'll start over. #sprecher:odile #stimmung:laechelt
@@ -161,7 +162,7 @@ You go out into the rain. #sprecher:erzaehler
 ~ vorwurfStufenGesehen = true
 // Spieltest Akt 3 (Bündel A und C): Das Turnier dauert bis zum Abend („Wir sehen uns heute Abend“);
 // Mama kommt aus dem Notzelt und weiß es von den anderen, denn sie war nicht in der Halle.
-Evening has come. Mom comes over from the relief tent in her smock and sits down next to you on the steps. She doesn't ask anything. #sprecher:erzaehler #gehe:mamaStufen>held #uhr:abend
+Evening has come. Mom comes over from the relief tent in her smock and stops close beside you. She doesn't ask anything. #sprecher:erzaehler #gehe:mamaStufen>held #uhr:abend
 She smells of disinfectant and the sea. #sprecher:erzaehler
 They already told us in the tent. I know how that feels. When a whole hall is looking at you. #sprecher:mutter #stimmung:nachdenklich
 Almost. #sprecher:mutter #stimmung:laechelt #pause
@@ -241,7 +242,7 @@ She sends the violin case along with you. #sprecher:erzaehler
     -> odile_clubkampf_wahl
 }
 ~ odileClubkampfEingeleitet = true
-{musikhausOffen:The music house|The gym} is full. It's evening, and after work they've all come to see who it is that whispers into a backpack. #sprecher:erzaehler #musik:aus #uhr:abend
+It's evening. One by one people drift into {musikhausOffen:the music house|the gym} to see who it is that whispers into a backpack. #sprecher:erzaehler #musik:aus #uhr:abend
 You set the violin case on the arbiter's table, closed. Your cards lie next to it, face down. #sprecher:erzaehler
 Miss Odile sits down across from you, in a dress with little treble clefs. #sprecher:erzaehler
 A plan is not a sprint. I play slowly. #sprecher:odile #stimmung:laechelt
@@ -338,7 +339,7 @@ She stands up. She isn't tall. #sprecher:erzaehler
 But when she stands, the whole gym stands with her. #sprecher:erzaehler
 That was your game. Everyone here saw it. #sprecher:odile #stimmung:laechelt
 Nobody claps. But faces that wouldn't look at you after the tournament are looking at you. #sprecher:erzaehler
-Remy stands by the wall, the trumpet under his arm. He says nothing. #sprecher:erzaehler #schwenk:remy
+Remy stands between the tables, the trumpet under his arm. He says nothing. #sprecher:erzaehler #schwenk:remy
 He nods. Once. #sprecher:erzaehler #pause
 {nadelPortDelacroix > 0:
     The pin is a little brass lyre, tarnished green where the salt water was. Miss Odile pins it on you, next to the glass one. #sprecher:erzaehler #schwenk:held

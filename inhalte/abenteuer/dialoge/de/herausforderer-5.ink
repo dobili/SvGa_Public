@@ -40,41 +40,49 @@ VAR spieltBotNele = false
 VAR ausgangHerausfordererNele = ""
 VAR siegeHerausfordererNele = 0
 VAR partienHerausfordererNele = 0
+VAR remisHerausfordererNele = 0
 VAR getroffenBotLars = false
 VAR spieltBotLars = false
 VAR ausgangHerausfordererLars = ""
 VAR siegeHerausfordererLars = 0
 VAR partienHerausfordererLars = 0
+VAR remisHerausfordererLars = 0
 VAR getroffenBotJana = false
 VAR spieltBotJana = false
 VAR ausgangHerausfordererJana = ""
 VAR siegeHerausfordererJana = 0
 VAR partienHerausfordererJana = 0
+VAR remisHerausfordererJana = 0
 VAR getroffenBotFrauDemir = false
 VAR spieltBotFrauDemir = false
 VAR ausgangHerausfordererFrauDemir = ""
 VAR siegeHerausfordererFrauDemir = 0
 VAR partienHerausfordererFrauDemir = 0
+VAR remisHerausfordererFrauDemir = 0
 VAR getroffenBotJohanna = false
 VAR spieltBotJohanna = false
 VAR ausgangHerausfordererJohanna = ""
 VAR siegeHerausfordererJohanna = 0
 VAR partienHerausfordererJohanna = 0
+VAR remisHerausfordererJohanna = 0
 VAR getroffenBotMarco = false
 VAR spieltBotMarco = false
 VAR ausgangHerausfordererMarco = ""
 VAR siegeHerausfordererMarco = 0
 VAR partienHerausfordererMarco = 0
+VAR remisHerausfordererMarco = 0
 VAR getroffenBotKatrin = false
 VAR spieltBotKatrin = false
 VAR ausgangHerausfordererKatrin = ""
 VAR siegeHerausfordererKatrin = 0
 VAR partienHerausfordererKatrin = 0
+VAR remisHerausfordererKatrin = 0
 VAR getroffenBotFrauRomero = false
 VAR spieltBotFrauRomero = false
 VAR ausgangHerausfordererFrauRomero = ""
 VAR siegeHerausfordererFrauRomero = 0
 VAR partienHerausfordererFrauRomero = 0
+VAR remisHerausfordererFrauRomero = 0
 
 // ---------------------------------------------------------------- gemeinsam
 
@@ -170,7 +178,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Mauer gehalten. Fehler bestraft. So ist das am Tor. #sprecher:botNele #stimmung:laechelt
     }
 - ausgangHerausfordererNele == "remis":
-    Remis. Keiner kommt durch. #sprecher:botNele #stimmung:laechelt
+    {remisHerausfordererNele >= 2:Schon wieder remis. Keiner kommt durch.|Remis. Keiner kommt durch.} #sprecher:botNele #stimmung:laechelt
 - else:
     Dann halte ich weiter Wache. #sprecher:botNele #stimmung:neutral
     -> END
@@ -268,7 +276,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Geduld. Mehr braucht es nicht. #sprecher:botLars #stimmung:laechelt
     }
 - ausgangHerausfordererLars == "remis":
-    Remis. Wie gegen meinen Bruder. #sprecher:botLars #stimmung:laechelt
+    {remisHerausfordererLars >= 2:Schon wieder remis. Wie gegen meinen Bruder.|Remis. Wie gegen meinen Bruder.} #sprecher:botLars #stimmung:laechelt
 - else:
     Gut. Der Stein läuft nicht weg. #sprecher:botLars #stimmung:neutral
     -> END
@@ -366,7 +374,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Die elegante Lösung! Hast du sie gesehen? #sprecher:botJana #stimmung:lacht
     }
 - ausgangHerausfordererJana == "remis":
-    Remis. Halb Traum, halb Wirklichkeit. #sprecher:botJana #stimmung:laechelt
+    {remisHerausfordererJana >= 2:Schon wieder remis. Halb Traum, halb Wirklichkeit.|Remis. Halb Traum, halb Wirklichkeit.} #sprecher:botJana #stimmung:laechelt
 - else:
     Dann träume ich noch ein bisschen. #sprecher:botJana #stimmung:neutral
     -> END
@@ -464,7 +472,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Endspiel, wie geplant. Danke. #sprecher:botFrauDemir #stimmung:laechelt
     }
 - ausgangHerausfordererFrauDemir == "remis":
-    Remis. Die Rechnung geht auf null auf. #sprecher:botFrauDemir #stimmung:laechelt
+    {remisHerausfordererFrauDemir >= 2:Schon wieder remis. Die Rechnung geht auf null auf.|Remis. Die Rechnung geht auf null auf.} #sprecher:botFrauDemir #stimmung:laechelt
 - else:
     In Ordnung. Ich zeichne weiter. #sprecher:botFrauDemir #stimmung:neutral
     -> END
@@ -562,7 +570,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Volle Fahrt voraus! Hat gepasst! #sprecher:botJohanna #stimmung:lacht
     }
 - ausgangHerausfordererJohanna == "remis":
-    Remis. Kurz vor der Mauer gebremst. #sprecher:botJohanna #stimmung:laechelt
+    {remisHerausfordererJohanna >= 2:Schon wieder remis. Kurz vor der Mauer gebremst.|Remis. Kurz vor der Mauer gebremst.} #sprecher:botJohanna #stimmung:laechelt
 - else:
     Okay, ich dreh noch eine Runde. #sprecher:botJohanna #stimmung:neutral
     -> END
@@ -660,7 +668,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Die Theorie gewinnt. Wie im Museum. #sprecher:botMarco #stimmung:laechelt
     }
 - ausgangHerausfordererMarco == "remis":
-    Remis. Ein Ausstellungsstück für die Vitrine. #sprecher:botMarco #stimmung:laechelt
+    {remisHerausfordererMarco >= 2:Schon wieder remis. Ein Ausstellungsstück für die Vitrine.|Remis. Ein Ausstellungsstück für die Vitrine.} #sprecher:botMarco #stimmung:laechelt
 - else:
     Dann zur Führung. Sie fängt gleich an. #sprecher:botMarco #stimmung:neutral
     -> END
@@ -758,7 +766,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Dame vorneweg, und rums. So mag ich es. #sprecher:botKatrin #stimmung:lacht
     }
 - ausgangHerausfordererKatrin == "remis":
-    Remis. Die Dame hat sich festgefahren. #sprecher:botKatrin #stimmung:laechelt
+    {remisHerausfordererKatrin >= 2:Schon wieder remis. Die Dame hat sich festgefahren.|Remis. Die Dame hat sich festgefahren.} #sprecher:botKatrin #stimmung:laechelt
 - else:
     Schon gut. Ich hab eh noch zu schrauben. #sprecher:botKatrin #stimmung:neutral
     -> END
@@ -856,7 +864,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Material ist Material. Guten Appetit. #sprecher:botFrauRomero #stimmung:lacht
     }
 - ausgangHerausfordererFrauRomero == "remis":
-    Remis. Gleich viel auf beiden Tellern. #sprecher:botFrauRomero #stimmung:laechelt
+    {remisHerausfordererFrauRomero >= 2:Schon wieder remis. Gleich viel auf beiden Tellern.|Remis. Gleich viel auf beiden Tellern.} #sprecher:botFrauRomero #stimmung:laechelt
 - else:
     Dann rühre ich weiter. #sprecher:botFrauRomero #stimmung:neutral
     -> END

@@ -90,6 +90,7 @@ VAR abeGetroffen = false
 VAR varianteKoenigDerHuegelGelernt = false
 VAR logbuchSeiteGegeben = false
 VAR ausgangWegGhostCapitalKoenigDerHuegel = ""
+VAR endeWegGhostCapitalKoenigDerHuegel = ""
 // Abe stellt sich beim ersten Auftritt vor, wo immer der ist (Lektorat Akt 4, Frage 4).
 VAR abeVorgestellt = false
 VAR linseGefunden = false
@@ -137,10 +138,10 @@ The captains played it here while they waited for better weather. The king has t
 === abe_koenigderhuegel_danach ===
 {ausgangWegGhostCapitalKoenigDerHuegel:
 - "sieg":
-    In harbor. In this weather, respect. #sprecher:abe #stimmung:froh
+    {endeWegGhostCapitalKoenigDerHuegel == "matt":Mate instead of harbor. That gets you home in this weather too. Respect.|In harbor. In this weather, respect.} #sprecher:abe #stimmung:froh
     {not logbuchSeiteGegeben:
         ~ logbuchSeiteGegeben = true
-        He tears a page out of his logbook and writes something on it: “Today the king came into harbor.” #sprecher:erzaehler
+        He tears a page out of his logbook and writes something on it: {endeWegGhostCapitalKoenigDerHuegel == "matt":“Today a king went down in the storm.”|“Today the king came into harbor.”} #sprecher:erzaehler
         ~ gibFund("logbuchSeite")
     }
     -> END
@@ -172,16 +173,16 @@ A board with three diagrams hangs at the pier: “In the endgame the king is a p
 
 === fund_linse ===
 {linseGefunden:
-    Only an old logbook lies in the keeper's house now. #sprecher:erzaehler
+    The stand next to the lighthouse is empty. #sprecher:erzaehler
     -> END
 }
 ~ linseGefunden = true
-In the keeper's house lies an old lens of thick glass, as big as a plate. #sprecher:erzaehler
+Next to the lighthouse an old lens of thick glass stands on a stand, as big as a plate. #sprecher:erzaehler
 {not abeVorgestellt:
     ~ abeVorgestellt = true
-    A man with a netting needle stands in the doorway. Abe Lindgren, I look after the tower here. #sprecher:abe #stimmung:laechelt #gehe:abe>held
+    A man with a netting needle stands in the doorway. Abe Lindgren, I look after the tower here. #sprecher:abe #stimmung:laechelt #gehe:abeWaerterhaus>held
 }
-That one brought a hundred ships home. Take it with you. #sprecher:abe #stimmung:laechelt #gehe:abe>held
+That one brought a hundred ships home. Take it with you. #sprecher:abe #stimmung:laechelt #gehe:abeWaerterhaus>held
 I've got a new one. #sprecher:abe #stimmung:laechelt
 ~ gibFund("leuchtturmlinse")
 -> END
@@ -214,7 +215,7 @@ The path leads back south, to Ghost Town. #sprecher:erzaehler
 - weltschachtagBegonnen: -> weltschachtag_angebot
 }
 ~ weltschachtagBegonnen = true
-On the shore stands a stage with two flags, black and white. In front of it a long table with five boards, and at each one sits someone you know. #sprecher:erzaehler
+On the shore stands a stage with two flags, black and white. In front of it a long table with five boards. The opponents wait in the shade of the stage and sit down as soon as you begin; you know every one of them. #sprecher:erzaehler
 {not abeVorgestellt:
     ~ abeVorgestellt = true
     Abe Lindgren, lighthouse keeper. Today I'm also the arbiter. #sprecher:abe #stimmung:laechelt
@@ -264,11 +265,11 @@ And a photo for you, so you won't forget the day. #sprecher:abe #stimmung:laeche
 
 === plakat_weltschachtag ===
 {angesehenPlakatWeltschachtag:
-    “July 20. World Chess Day at the lighthouse.” #sprecher:erzaehler
+    “July 20. World Chess Day at the lakeshore.” #sprecher:erzaehler
     -> END
 }
 ~ angesehenPlakatWeltschachtag = true
-At the foot of the lighthouse stands a sign: “July 20. World Chess Day at the lighthouse. All boards welcome.” #sprecher:erzaehler
+At the foot of the lighthouse stands a sign: “July 20. World Chess Day at the lakeshore. All boards welcome.” #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Odette Finch (Ende der Finch-Jagd, 15, 1.1)

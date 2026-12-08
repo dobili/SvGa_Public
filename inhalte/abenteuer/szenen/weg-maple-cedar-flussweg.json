@@ -56,6 +56,12 @@
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~####"
   ],
   "objekte": [
+    { "moebel": "wg4Zeder", "feld": [104, 9] },
+    { "moebel": "wg4Zeder", "feld": [109, 8] },
+    { "moebel": "wg4Zeder", "feld": [113, 7] },
+    { "moebel": "wg4Zeder", "feld": [114, 20] },
+    { "moebel": "wg4Zeder", "feld": [116, 23] },
+    { "moebel": "wg4Zeder", "feld": [113, 22] },
     {
       "moebel": "wg14LandstrasseSchraegOben",
       "feld": [10, 14]

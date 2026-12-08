@@ -1,5 +1,41 @@
 {
   "moebel": {
+    "rq12AngelHalter": {
+      "quelle": "spiel/eigene/angel_halter.png",
+      "breite": 32,
+      "hoehe": 24,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "begehbar": true,
+      "begehbar_grund": "Angel im Halter am Stegrand, ragt über das Wasser",
+      "beschreibung": "Angel im Halter, Schnur mit Schwimmer im Wasser (flach gezeichnet, werkzeuge/akt1_bilder_0812.py, 8.12.2026; Rosa am Steg)"
+    },
+    "rq12Thermoskanne": {
+      "quelle": "spiel/eigene/thermoskanne.png",
+      "breite": 8,
+      "hoehe": 12,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "steht auf der Bank",
+      "beschreibung": "Thermoskanne mit Becher (flach gezeichnet, werkzeuge/akt1_bilder_0812.py, 8.12.2026; Abernathy auf der Parkbank)"
+    },
+    "rq12Heckenschere": {
+      "quelle": "spiel/eigene/heckenschere.png",
+      "breite": 16,
+      "hoehe": 8,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "liegt auf dem Busch",
+      "beschreibung": "Heckenschere, offen (flach gezeichnet, werkzeuge/akt1_bilder_0812.py, 8.12.2026; Herr Wolff an der Hecke)"
+    },
     "parkbank": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_1.png",
       "sitzkante": 0.9,

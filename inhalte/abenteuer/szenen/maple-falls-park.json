@@ -276,7 +276,10 @@
       "feld": [15, 14],
       "bauteil_ok": true,
       "wenn": "ankunftCedarCreekGesehen"
-    }
+    },
+    { "moebel": "rq12Thermoskanne", "auf": "bank", "versatz": [7, 6] },
+    { "moebel": "pd6Ball", "auf": "platz", "versatz": [6, -51] },
+    { "moebel": "rv12Skateboard", "feld": [15, 24], "versatz": [6, 6] }
   ],
   "ausloeser": [
     {

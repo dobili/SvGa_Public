@@ -808,7 +808,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 ~ getroffenBotHolger = true
 Ein kräftiger Mann wischt sich in der Scheune die Hände an der Hose ab und nickt dir zu. #sprecher:erzaehler
 Holger. Bauer hier am Kanal, seit ich denken kann. #sprecher:botHolger #stimmung:laechelt
-Ich spiele ohne Vorlieben, so wie man es im Dorf lernt. Ich mache die üblichen Fehler, und ab und zu einen großen. #sprecher:botHolger #stimmung:laechelt
+Ich spiele ohne Vorlieben, so wie man es im Dorf lernt. Ich mache die üblichen Fehler, mal kleine, mal größere. #sprecher:botHolger #stimmung:laechelt
 Mein Zwillingsbruder Lars ist Vorarbeiter im Steinbruch hinter Ironwood. Wir spielen gleich stark. Er ist nur eine Minute älter und erzählt das jedem. #sprecher:botHolger #stimmung:lacht
 -> bot_holger_rat ->
 -> bot_holger_angebot

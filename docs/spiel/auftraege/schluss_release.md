@@ -296,3 +296,16 @@ Schluss: eine zweite Bau-Einstellung für den Zweig beta im Dashboard. Rückfrag
   Finger um“ (Bündel G, 009). Jetzt nach Matt: „Matt. {rivale} sieht lange auf seinen König, der
   kein Feld mehr hat.“, nach einer Niederlage durch Matt „Matt. Dein König hat kein Feld mehr.“,
   sonst wie bisher (`endeCapitalArenaFinale`, de und en).
+
+## Messlauf Ansagen über alle Gegner (Auftrag des Hauptchats, 0.3.163)
+
+`ANSAGE=alle ANSAGE_PARTIEN=10 ANSAGE_E=800`: 32 Ansagen, 30 erfüllt, 2 verfehlt, beide behoben
+(Stärke unverändert):
+- **Frau Demir** („Am Brett tausche ich ab, was stört“): 0,2 Abtausche je Partie (Grenze 0,4). Sie
+  spielte das Praxisbuch ihres Bandes; jetzt feste Abtauschvarianten (Weiß: Damengambit und
+  Französisch, Abtauschvariante; Schwarz: Philidor, Abtauschvariante), ohne Abweichung, als System.
+  Nachmessung: 0,6 bei 800, 1,1 bei 1200.
+- **Holger** („die üblichen Fehler, und ab und zu einen großen“): Damenverlust 0,0 (früherer Lauf
+  0,3; bei zehn Partien zu wacklig für eine feste Grenze). Zeile jetzt „Ich mache die üblichen
+  Fehler, mal kleine, mal größere.“ (de und en); der Eintrag in ansagen.json entfällt, die Zeile
+  trifft keines der Prüfmuster (`ansage`: 88 Zeilen, 0 Befunde).

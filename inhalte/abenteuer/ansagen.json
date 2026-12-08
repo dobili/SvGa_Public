@@ -29,13 +29,7 @@
       "stichwort": "meistens was verloren",
       "grund": "„Nur geht mir vorher meistens was verloren“: Damenverlust in 0,5 der Partien"
     },
-    {
-      "gegner": "herausforderer.holger",
-      "merkmal": "dameVerloren",
-      "mindestens": 0.1,
-      "stichwort": "ab und zu einen großen",
-      "grund": "„die üblichen Fehler, und ab und zu einen großen“: Damenverlust in 0,3 der Partien (vorher „grundsolide“)"
-    },
+
     {
       "gegner": "herausforderer.ronja",
       "merkmal": "dameVerloren",

@@ -46,9 +46,9 @@ describe("Maßstab der eigenen Wertung", () => {
     expect(zahlImMassstab("rapid", 1680, "fide").ausserhalb).toBe(false);
   });
 
-  it("zeigt außerhalb der Tabelle „–“ und nennt die Grenze", () => {
+  it("zeigt unter der FIDE-Tabelle „unter 1660“ und nennt die Grenze", () => {
     expect(zahlImMassstab("classical", 1500, "fide")).toEqual({
-      zahl: "–",
+      zahl: "unter 1660",
       liste: "FIDE",
       ausserhalb: true,
     });

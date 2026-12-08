@@ -27,7 +27,11 @@ import "../../stil/wertungskarte.css";
 import { MitInfoblase } from "../bausteine/Infoblase";
 import { Leerzustand } from "../bausteine/Leerzustand";
 import { Titelsymbol } from "../bausteine/Titelsymbol";
-import { useWertungsmassstab, type Wertungsmassstab } from "../fortschritt/wertungsmassstab";
+import {
+  grenzText,
+  useWertungsmassstab,
+  type Wertungsmassstab,
+} from "../fortschritt/wertungsmassstab";
 import { zeitklassenname } from "../fortschritt/wertungstext";
 import { ausschnittsbereich, STANDARD_AUSSCHNITT } from "./ausschnitte";
 import { Phasenbalken } from "./Phasenbalken";
@@ -43,10 +47,11 @@ import {
 /** Steht für eine Zahl ohne Entsprechung im Maßstab. */
 const OHNE_ZAHL = "–";
 
-/** Die Zahl einer Kachel als Text: „1310“, „≈ 1460“ oder „–“. */
+/** Die Zahl einer Kachel als Text: „1310“, „≈ 1460“, „unter 1660“, „über 2480“ (FIDE) oder „–“. */
 function kachelzahl(kachel: Wertungskachel, massstab: Wertungsmassstab): string {
-  const zahl = kachel.wert === null ? null : zahlInMassstab(kachel.tempo, kachel.wert, massstab);
-  if (zahl === null) return OHNE_ZAHL;
+  if (kachel.wert === null) return OHNE_ZAHL;
+  const zahl = zahlInMassstab(kachel.tempo, kachel.wert, massstab);
+  if (zahl === null) return grenzText(kachel.tempo, kachel.wert, massstab) ?? OHNE_ZAHL;
   return kachel.geschaetzt ? t("profil.wertung.ungefaehr", { zahl }) : String(zahl);
 }
 

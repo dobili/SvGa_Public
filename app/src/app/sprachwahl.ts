@@ -45,6 +45,25 @@ function geraetesprachen(): readonly string[] {
   return navigator.languages.length > 0 ? navigator.languages : [navigator.language];
 }
 
+/** Domain der englischen Buchseite: Dort startet die App ohne gemerkte Wahl auf Englisch. */
+export const ENGLISCHE_BUCHDOMAIN = "chess-from-the-ground-up.com";
+
+/**
+ * Startsprache ohne gemerkte Wahl: auf der englischen Buchdomain Englisch (Wunsch des Autors,
+ * 8.12.2026: die englische App darf dort schon herunterladbar sein), sonst die passende fertige
+ * Sprache des Geräts.
+ * Sonderfall: Gibt es Englisch im Bau nicht (Fassung für die Leser ohne Vorschau), gilt das Gerät.
+ */
+export function ohneWahl(hostname: string = ortsname()): string {
+  if (hostname === ENGLISCHE_BUCHDOMAIN && verfuegbareSprachen().includes("en")) return "en";
+  return startsprache(null, geraetesprachen(), fertigeSprachen());
+}
+
+/** Rechnername der Seite, ohne Browser leer. */
+function ortsname(): string {
+  return typeof location === "undefined" ? "" : location.hostname;
+}
+
 /** Bittet im Hintergrund um das ganze Sprachpaket, damit die Sprache danach offline geht. */
 function vervollstaendigePaket(sprachcode: string): void {
   if (sprachcode === GRUNDSPRACHE) return;
@@ -66,7 +85,7 @@ function vervollstaendigePaket(sprachcode: string): void {
 export async function starteSprache(): Promise<void> {
   const gewaehlt = liesMerker(MERKER_SPRACHE);
   const wahlGilt = gewaehlt !== null && verfuegbareSprachen().includes(gewaehlt);
-  let ziel = wahlGilt ? gewaehlt : startsprache(null, geraetesprachen(), fertigeSprachen());
+  let ziel = wahlGilt ? gewaehlt : ohneWahl();
   if (!istGeladen(ziel)) {
     try {
       await ladeSprache(ziel);

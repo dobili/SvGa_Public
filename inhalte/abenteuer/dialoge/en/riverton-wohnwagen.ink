@@ -31,7 +31,7 @@ On a shelf above the bed stand trophies. #sprecher:erzaehler
 They're made of soda cans, cut open, bent, held with wire. “Park Champion 2019.” “Best Loser 2017.” #sprecher:erzaehler
 The old man built those. One every year. #sprecher:slick #stimmung:nachdenklich
 Real trophies cost money, he said, and I've drunk plenty of cans. #sprecher:slick #stimmung:nachdenklich
-He sits down on the bed and looks up at the cans. #sprecher:erzaehler
+He looks up at the cans. #sprecher:erzaehler
 I haven't had a new one since March. #sprecher:slick #stimmung:bitter #pause:2
 * [Say nothing]
 * [Look at Juno]
@@ -47,6 +47,7 @@ Put it somewhere people play. #sprecher:slick #stimmung:nachdenklich
 // Gutachten K2.3: kein Spruch-Tutorial an der stillsten Stelle. Die Grübelfalle gibt nach dem Roman
 // erst Rosie in Silicon Bay (Mr. Odums Karte, Kapitel 31).
 It's cold and heavy. #sprecher:erzaehler #pause:2
+There's already a barrier in front of the pavilion. They're stacking crates beside it. #sprecher:slick #stimmung:bitter
 * [Go outside]
 - -> slick_fluss
 
@@ -54,7 +55,6 @@ It's cold and heavy. #sprecher:erzaehler #pause:2
 === slick_fluss ===
 // Gutachten K2.4 und K2.5: drei Schläge mit Stille; Ambrose antwortet in keinem Zweig.
 Outside, the river runs black under the bridge. Up in the park the lights are on, in ten places now. #sprecher:erzaehler #musik:aus #geraeusch:fluss #uhr:abend
-A barrier already stands in front of the pavilion, Slick said. They are stacking crates beside it. #sprecher:erzaehler
 Slick is right. #sprecher:ambrose #stimmung:nachdenklich #pause:2
 He's right, and it's a wrong, and I'd like to tell the city council something you don't say in front of children. #sprecher:ambrose #stimmung:bitter
 And still the tables play better than he does. #sprecher:ambrose #stimmung:nachdenklich

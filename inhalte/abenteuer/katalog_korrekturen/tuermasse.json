@@ -961,5 +961,9 @@
   "spiel/eigene/fabrikruine.png": {
     "herkunft": "nicht messbar",
     "grund": "keine Tür im Bild (Ruine, das Tor unten in der Mitte ist eingestürzt und dunkel, Bogenfenster ohne Eingang; man betritt sie nicht), im Bild geprüft 8.12.2026"
+  },
+  "spiel/eigene/fischhalle.png": {
+    "herkunft": "nicht messbar",
+    "grund": "Holztor der alten Fischhalle ist zu und kein Eingang (die Halle betritt man nicht; Netze und Schild sind Kulisse für den Dialog netze), im Bild geprüft 8.12.2026"
   }
 }

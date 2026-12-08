@@ -118,9 +118,9 @@ KLETTERINNEN = (
     "wenn versoehnungGesehen und nicht seilschaftFertig; braucht PixelLab-Bilder"
 )
 RUBEN = (
-    "Kapitän Ruben und die Ashford Belle am Anleger sind nicht im Bild (Ruben ist nur in Lockport "
-    "als Statist). Vorschlag: Kahn als Möbel mit wenn lastkahnFrei und Ruben als Figur daneben; "
-    "braucht ein Figurenbild für Ruben"
+    "Kapitän Ruben ist am Anleger nicht im Bild (er ist nur in Lockport als Statist). Die Ashford Belle "
+    "liegt seit der Schlussrunde (8.12.2026) als Bild am Anleger, wenn lastkahnFrei gilt "
+    "(rv12Lastkahn); Ruben als Figur daneben braucht noch ein Figurenbild"
 )
 GARAGE = (
     "Big Joes Garage (neuer Clubort nach dem Verkauf) hat keine Karte; Feier und Revanche nach dem "

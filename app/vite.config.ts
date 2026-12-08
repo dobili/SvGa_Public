@@ -4,7 +4,14 @@
 // vite-plugin-pwa erzeugt den Service Worker aus src/sw.ts und trägt die Liste aller Dateien ein,
 // die das Gerät für die Offline-Nutzung vorab lädt (Konzept Abschnitt 11).
 import { createHash } from "node:crypto";
-import { appendFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  appendFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
@@ -21,6 +28,7 @@ import { eingebetteteSkripte, sicherheitsregel } from "./src/startseite/csp";
 import { pwaManifest } from "./src/pwa/manifest";
 import type { Fassung } from "./src/pwa/fassung";
 import { seiteImBau } from "./src/startseite/spielbau";
+import { bilderreiheHtml, seitensprache, type Seitensprache } from "./src/startseite/werbebilder";
 import { startpfadPruefung } from "./src/bau/startpfad";
 import { bausteinDateiname } from "./src/bau/bausteinnamen";
 
@@ -78,6 +86,9 @@ function erzeugeTrainingsseiten(): Record<string, string> {
  */
 const SEITEN = {
   startseite: "index.html",
+  // Englische Buchseite (chess-from-the-ground-up.com, 8.12.2026); im Spielbau die englische
+  // Spielseite von Chessfare (src/startseite/spielbau.ts).
+  englisch: "en/index.html",
   installieren: "installieren/index.html",
   app: "app/index.html",
   impressum: "impressum/index.html",
@@ -98,29 +109,62 @@ function maskiere(text: string): string {
     .replace(/"/g, "&quot;");
 }
 
+/** Texte einer Sprachdatei (flach, Schlüssel → Text). */
+function liesTexte(sprache: Seitensprache): Record<string, string> {
+  return JSON.parse(
+    readFileSync(new URL(`./src/i18n/${sprache}.json`, import.meta.url), "utf8"),
+  ) as Record<string, string>;
+}
+
 /**
- * Setzt in die statischen Seiten Bausteine und Texte ein.
+ * Ein Baustein der statischen Seiten ohne seinen Kopfkommentar; gibt es ihn eigens für die Sprache
+ * der Seite (NAME.en.html), gilt dieser, sonst NAME.html (seit 8.12.2026, etwa „buchkauf“: deutsch
+ * mit Shops, englisch mit Platzhaltern bis zum Erscheinen).
+ */
+function liesTeil(name: string, sprache: Seitensprache): string {
+  const eigen = new URL(`${name}.${sprache}.html`, TEILE);
+  const datei = existsSync(eigen) ? eigen : new URL(`${name}.html`, TEILE);
+  return readFileSync(datei, "utf8").replace(/^<!--[\s\S]*?-->\s*/, "");
+}
+
+/** Ordner der statischen Dateien; die Werbebilder kopiert skripte/kopiere-werbebilder.mjs hinein. */
+const OEFFENTLICH = new URL("./public/", import.meta.url);
+
+/**
+ * Setzt in die statischen Seiten Bausteine, Bilderreihen und Texte ein.
  *
  * Warum: Regel 6 aus CLAUDE.md, alle Oberflächentexte stehen in src/i18n/de.json, auch die der
  * statischen Startseite. „<!-- teil: name -->“ wird durch src/startseite/teile/name.html ersetzt
- * (ohne dessen Kopfkommentar), danach jedes Doppelklammer-Feld mit Schlüssel durch den Text aus
- * de.json. Ein fehlender Schlüssel bricht den Build ab, damit kein Platzhalter online geht.
+ * (ohne dessen Kopfkommentar), „<!-- bilder: app -->“ durch die Bildschirmfotos
+ * (src/startseite/werbebilder.ts), danach jedes Doppelklammer-Feld mit Schlüssel durch den Text.
+ * Seiten unter /en/ nehmen seit dem 8.12.2026 en.json (englische Buchseite und Spielseite).
+ * Ein fehlender Schlüssel bricht den Build ab, damit kein Platzhalter online geht.
  */
 function texteInHtml(): Plugin {
-  const texte = JSON.parse(
-    readFileSync(new URL("./src/i18n/de.json", import.meta.url), "utf8"),
-  ) as Record<string, string>;
+  const texte = { de: liesTexte("de"), en: liesTexte("en") };
   return {
     name: "texte-in-html",
-    transformIndexHtml(html) {
+    transformIndexHtml(html, kontext) {
+      const sprache = seitensprache(kontext.path);
+      const text = (schluessel: string): string => {
+        const gefunden = texte[sprache][schluessel];
+        if (gefunden === undefined) throw new Error(`Text fehlt in ${sprache}.json: ${schluessel}`);
+        return gefunden;
+      };
       const mitTeilen = html.replace(/<!-- teil: ([a-z]+) -->/g, (_ganz, name: string) =>
-        readFileSync(new URL(`${name}.html`, TEILE), "utf8").replace(/^<!--[\s\S]*?-->\s*/, ""),
+        liesTeil(name, sprache),
       );
-      return mitTeilen.replace(/\{\{([\w.-]+)\}\}/g, (_ganz, schluessel: string) => {
-        const text = texte[schluessel];
-        if (text === undefined) throw new Error(`Text fehlt in de.json: ${schluessel}`);
-        return maskiere(text);
-      });
+      const mitBildern = mitTeilen.replace(/<!-- bilder: (app|spiel) -->/g, (_ganz, bereich) =>
+        bilderreiheHtml(
+          bereich === "app" ? "app" : "spiel",
+          sprache,
+          (pfad) => existsSync(new URL(pfad, OEFFENTLICH)),
+          text,
+        ),
+      );
+      return mitBildern.replace(/\{\{([\w.-]+)\}\}/g, (_ganz, schluessel: string) =>
+        maskiere(text(schluessel)),
+      );
     },
   };
 }
@@ -298,6 +342,8 @@ export default defineConfig({
           // Laufzeitspeicher (sw/extrabilder.ts); offline vorher gilt das eigene SVG.
           "extras/bilder/**",
           ".well-known/**",
+          // Bildschirmfotos der Webseiten (8.12.2026): nur für die Werbung, nicht für die App.
+          "werbung/**",
         ],
         maximumFileSizeToCacheInBytes: GROESSTE_DATEI_BYTES,
       },

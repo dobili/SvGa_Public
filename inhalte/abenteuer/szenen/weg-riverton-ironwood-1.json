@@ -577,12 +577,6 @@
       "feld": [11, 37]
     },
     {
-      "moebel": "cc3Raetseltafel",
-      "feld": [6, 37],
-      "zuschnitt": [0, 0, 0, 8],
-      "versatz": [0, 7]
-    },
-    {
       "moebel": "mf4Laterne",
       "feld": [4, 36]
     },
@@ -2339,6 +2333,14 @@
     {
       "moebel": "ld5Seil",
       "feld": [22, 167]
+    },
+    {
+      "moebel": "iw5Haltestellenschild",
+      "feld": [5, 36]
+    },
+    {
+      "moebel": "wr12RaetseltafelBlech",
+      "feld": [7, 37]
     }
   ],
   "ausloeser": [

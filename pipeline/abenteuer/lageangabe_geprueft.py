@@ -17,7 +17,7 @@ Außerhalb von Akt 1 sind fünf Sätze an die Karte angepasst (Pepe, Edna, Old P
 KLEIN = "Kleiner Gegenstand in der Hand, im Figurenbild nicht darstellbar und nicht nötig."
 
 GEPRUEFT: dict[str, str] = {
-    "bild:mamaZug:desert-springs-aussen.bahnhof_ende": KLEIN + " (blaues Heft unter dem Arm)",
+    "bild:mamaZug:desert-springs-aussen.bahnhof_ende": KLEIN + " (das blaue Heft unter dem Arm)",
     "bild:turnierleiterin:capital-arena-halle.runde3_vorher": (
         "Kleiner Gegenstand in der Hand (Prüfgerät), im Figurenbild nicht darstellbar und nicht nötig "
         "(Spieltest Akt 4, 242: vorher stand dort ein Mann, den es nicht gab)."
@@ -79,6 +79,11 @@ GEPRUEFT: dict[str, str] = {
         "Rückblick: „wo {rivale} saß“; die Bank ist leer, {rivale} ist fort."
     ),
     "bild:haraldsen:summit-city-huette.haraldsen_reihe": KLEIN + " (Turmfigur, Fassung „angesprochen“)",
+    "bank:ward:summit-city-huette.ward_lektion": (
+        "Zweig mit „hierKarte“: In der Hütte sagt der Text „Sessel am Feuer“; „Parkbank“ steht nur im "
+        "anderen Zweig, wenn Ward laut Tagesablauf (17 bis 21 Uhr) auf der Parkbank (41,38) am "
+        "Marktplatz von Summit City sitzt (Bank parkbank bei 40,38; Schlussrunde 8.12.2026)."
+    ),
     "sitzt:turnierleiterin:capital-arena-halle.runde3_vorher": (
         "„Sie sitzt schon da“ meint Nova (eigener Eintrag), nicht die Turnierleiterin."
     ),

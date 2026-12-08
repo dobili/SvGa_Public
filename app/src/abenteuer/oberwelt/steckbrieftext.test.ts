@@ -25,6 +25,16 @@ describe("Steckbrief", () => {
     }
   });
 
+  it("nennt jede Eröffnung des Steckbriefs deutsch, nicht mit dem Lichess-Namen", () => {
+    expect(eroeffnungsname("praxis:French Defense")).toBe("Französische Verteidigung");
+    for (const g of GEGNER) {
+      for (const z of g.steckbrief) {
+        if (z.art !== "eroeffnung" || !z.wert.startsWith("praxis:")) continue;
+        expect(eroeffnungsname(z.wert), `${g.kennung} ${z.wert}`).not.toBe(z.wert.slice(7));
+      }
+    }
+  });
+
   it("zeigt den freien Satz über Mrs. Okafor", () => {
     expect(steckbriefzeile({ art: "text", wert: "steckbrief.okafor.lagos" })).toContain("Lagos");
   });

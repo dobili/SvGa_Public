@@ -211,7 +211,7 @@ Stay the night. When it's dark, there are more stars over Ghost Town than houses
 // erinnerung-siedlung.kerze); das Abzeichen selbst ist nur ein Fund fürs Album.
 {
 - abzeichenGefunden:
-    Behind the bar there's only dust now. You carry the badge with you. #sprecher:erzaehler
+    There's nothing left behind the bar. You carry the badge with you. #sprecher:erzaehler
     -> END
 - not grabGesehen:
     Behind the bar it's dark and dusty. Only junk lies here. #sprecher:erzaehler

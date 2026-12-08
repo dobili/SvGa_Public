@@ -151,7 +151,7 @@ You turn around. #sprecher:erzaehler #schwenk:held #gehe:juno>held
 }
 * [Ride to Riverton with Juno]
     On the train the green bike leans against the door. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
-    ~ reise("riverton.aussen", "kanalweg")
+    ~ reise("riverton.aussen", "bahnhof")
     -> END
 * [Not yet]
     I'll wait. So will the bike. #sprecher:juno #stimmung:laechelt

@@ -151,7 +151,7 @@ Du drehst dich um. #sprecher:erzaehler #schwenk:held #gehe:juno>held
 }
 * [Mit Juno nach Riverton fahren]
     Im Zug lehnt das grüne Rad an der Tür. Juno zählt die Stationen bis Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
-    ~ reise("riverton.aussen", "kanalweg")
+    ~ reise("riverton.aussen", "bahnhof")
     -> END
 * [Noch nicht]
     Ich warte. Das Rad auch. #sprecher:juno #stimmung:laechelt

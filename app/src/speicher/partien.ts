@@ -21,6 +21,7 @@ import type { Phase } from "../schach/phase";
 import type { Buchkuerzelstand } from "../spiel/buchkuerzel";
 import type { Gegnerart, Partie, Spielhilfen } from "../spiel/partie";
 import type { Uhreinstellung } from "../spiel/uhr";
+import { mitZeitklasse } from "../spiel/genutztezeit";
 import { mitGewerteterPartie, type Wertungspunkt } from "../spiel/wertung";
 import { KEINE_BESIEGTEN, mitBesiegtem, type Besiegte } from "./besiegt";
 import { KEINE_ERSTEN_SIEGE, mitErstemSieg, type ErsteSiege } from "./ersterSieg";
@@ -57,6 +58,11 @@ export interface Spielvorlieben {
    * gilt die Vorgabe.
    */
   readonly blindeFlecken: readonly BlinderFleck[];
+  /**
+   * Zeitklasse der Wertung immer nach der eingestellten Uhr (Einstellung, Wunsch des Autors
+   * 8.12.2026). Fehlt oder false: nach der genutzten Zeit festgelegt (spiel/genutztezeit.ts).
+   */
+  readonly zeitklasseNachUhr?: boolean;
   /**
    * Seit 0.2.126 (Wunsch des Autors: dieselben Einstellungen wie bei eigenen Bots): Stil, Stufen je
    * Fehlerart und Fleck auf den Quantilen der Menschen, Fehlerhäufigkeit und Höchstverlust der
@@ -161,7 +167,9 @@ function gleicheZuege(a: Partie, b: Partie): boolean {
  * eine beendete Partie noch einmal, etwa mit dem Nachwort, nachdem der Nachlauf der Auswertung
  * schon gespeichert hat; vorher gingen die Werte dabei verloren).
  */
-export function legeAb(stand: Spielstand, partie: Partie): Spielstand {
+export function legeAb(stand: Spielstand, beendet: Partie): Spielstand {
+  // Zeitklasse nach der genutzten Zeit, bevor besiegte Bots und Wertung sie lesen.
+  const partie = mitZeitklasse(beendet, stand.vorlieben.zeitklasseNachUhr === true);
   const alt = stand.partien.find((e) => e.partie.id === partie.id);
   const andere = stand.partien.filter((e) => e.partie.id !== partie.id);
   const laufend = stand.laufend?.id === partie.id ? null : stand.laufend;

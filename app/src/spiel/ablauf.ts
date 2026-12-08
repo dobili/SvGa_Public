@@ -8,13 +8,14 @@
  */
 import { amZug, mitUhr, nimmZurueck, ziehe, zeitUeberschritten } from "./partie";
 import type { Partie, Partiezug } from "./partie";
-import { abgelaufen, druecke, halte, neueUhr, starte } from "./uhr";
+import { abgelaufen, druecke, halte, neueUhr, restzeit, starte } from "./uhr";
 
 /**
  * Spielt einen Zug und drückt die Uhr; endet die Partie, hält die Uhr an.
  *
  * Ausgabe: neue Partie oder null, wenn der Zug nicht geht. Beispiel: 15+10, Weiß zieht 1. e4 →
  * die Uhr von Schwarz läuft.
+ * Jeder Zug trägt die Restzeit des Ziehenden beim Ziehen (`uhrMs`, spiel/zugzeiten.ts).
  * Sonderfall: Ist die App gerade nicht sichtbar (die Engine zieht, während die App im
  * Hintergrund ist), bleibt die Uhr danach stehen; sie läuft erst weiter, wenn der Leser
  * zurückkommt (setzeUhrFort). Sonst liefe seine Zeit, ohne dass er es sieht.
@@ -26,7 +27,11 @@ export function zieheMitUhr(
   appSichtbar = true,
 ): Partie | null {
   const gezogen = amZug(partie);
-  const danach = ziehe(partie, zug);
+  // Uhrstand je Zug (Wunsch des Autors, 8.12.2026): für Auswertung und PGN-Export.
+  const mitZeit = partie.uhr
+    ? { ...zug, uhrMs: Math.round(restzeit(partie.uhr, gezogen, jetztMs)) }
+    : zug;
+  const danach = ziehe(partie, mitZeit);
   if (!danach || !danach.uhr || !partie.einstellung.uhr) return danach;
   const gedrueckt = druecke(danach.uhr, partie.einstellung.uhr, gezogen, jetztMs);
   const laeuftWeiter = !danach.ende && appSichtbar;

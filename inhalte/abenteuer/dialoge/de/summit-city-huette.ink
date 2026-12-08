@@ -211,7 +211,7 @@ Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich
 Du warst die Beste in dem Jahr. Ich hätte es dir sagen sollen. #sprecher:ward #stimmung:nachdenklich #pause:2
 Mama sagt nichts. Sie setzt sich und steckt die Hände in die Ärmel, und ihre Augen glänzen. #sprecher:erzaehler
 * [Zum Brett gehen]
-- Die Nadel liegt auf dem Kaminsims. Ein Berggipfel aus Silber, schlicht, ohne alles. #sprecher:erzaehler
+- Die Nadel liegt auf dem Kaminsims. Ein kleiner Berggipfel aus Metall, schlicht, ohne alles. #sprecher:erzaehler
 -> ward_clubkampf
 
 // Geführter Moment beim Damentausch (begegnungen.json, summitCity.clubkampf).
@@ -255,12 +255,12 @@ Noch einmal, wenn du es weißt. Nicht vorher. #sprecher:ward #stimmung:nachdenkl
 ~ clubkampfSummitCityNadel = nadelSummitCity
 {ausgangSummitCityClubkampf == "remis":
     Remis. Bis zum letzten Bauern. #sprecher:ward #stimmung:neutral
-    Sie nimmt den Silbergipfel vom Kaminsims. Ein Remis genügt. #sprecher:erzaehler
+    Sie nimmt den kleinen Gipfel vom Kaminsims. Ein Remis genügt. #sprecher:erzaehler
     -> ward_nadel
 }
 {endeSummitCityClubkampf == "matt":Sie spielt es zu Ende, jeden Zug, bis ihr König kein Feld mehr hat.|Sie spielt es zu Ende, jeden Zug, bis zum letzten Bauern.} Dann lehnt sie sich zurück und sieht dich lange an. #sprecher:erzaehler
 Du hast mich besiegt. Gut. #sprecher:ward #stimmung:neutral #pause
-Sie nimmt den Silbergipfel vom Kaminsims. Sie gibt ihn dir nicht. #sprecher:erzaehler
+Sie nimmt den kleinen Gipfel vom Kaminsims. Sie gibt ihn dir nicht. #sprecher:erzaehler
 Jetzt zeig mir, wie. #sprecher:ward #stimmung:nachdenklich
 * [„Was?“]
 - Wo habe ich verloren? Nicht der Zug. #sprecher:ward #stimmung:nachdenklich

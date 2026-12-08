@@ -21,6 +21,7 @@ import "@fontsource/source-serif-4/latin-600.css";
 import "../ui/stil/basis.css";
 import "../ui/stil/ergaenzungen.css";
 import "./startseite.css";
+import "./webseiten.css";
 import { geraet } from "../app/geraet";
 import {
   abonniereInstallation,

@@ -18,6 +18,7 @@
 
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
+EXTERNAL reise(karte, ausloeser)
 
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
 VAR angesprochen = false
@@ -25,6 +26,7 @@ VAR slickNiederlageGesehen = false
 VAR odumMomentGesehen = false
 VAR held = "Du"
 VAR rivertonMontagGesehen = false
+VAR rivertonMontagErlebt = false
 VAR sonntagRivertonGesehen = false
 VAR slickGetroffen = false
 VAR tamsinGetroffen = false
@@ -85,8 +87,8 @@ VAR ablauf = "szene"
 === slick_erstes_treffen ===
 // Kapitel 18: Slick redet schnell und verstummt bei Mr. Odum (Stille S29: die Trompete setzt aus).
 ~ slickGetroffen = true
-Steintische mit eingelassenen Brettern, glatt gespielt von sehr vielen Händen. An jedem schlagen zwei Leute auf die Uhren. #sprecher:erzaehler
-Mittendrin einer mit Kuriertasche, ein Bein über der Bank. Er spielt, ohne hinzusehen, und redet dabei. #sprecher:erzaehler
+Steintische mit eingelassenen Brettern, glatt gespielt von sehr vielen Händen. An zweien schlagen Leute auf die Uhren. #sprecher:erzaehler
+Daneben steht einer mit Kuriertasche. Er spielt im Stehen gegen die am Tisch, ohne hinzusehen, und redet dabei. #sprecher:erzaehler
 Zwei Angriffe, ein Zug. Das nennt man Gabel, und ich esse damit. #sprecher:slick #stimmung:froh #brett:bauerngabel.1
 Schade um deinen Turm. #sprecher:slick #stimmung:froh
 Er schlägt auf die Uhr. Dann sieht er euch. #sprecher:erzaehler
@@ -140,14 +142,14 @@ Sonntag ist das letzte Spiel. Bist du so weit? #sprecher:slick #stimmung:nachden
     ~ sonntagRivertonGesehen = true
     Am Sonntag regnet es richtig. Es trommelt so laut aufs Blechdach, dass man schreien muss. #sprecher:erzaehler #musik:riverton.clubkampf #uhr:14+1
 }
-Trotzdem sind alle gekommen, unter Schirmen in drei Reihen. Pops, Mr. Harlan, Mrs. Albescu, Mr. Quinn zwischen zwei Zügen. #sprecher:erzaehler
-Slick hat den Tisch mit der Mulde freigeräumt. Er hat die Kuriertasche abgelegt, zum ersten Mal. #sprecher:erzaehler
+Trotzdem sind alle gekommen. Wer unter dem Dach keinen Platz findet, steht mit Schirm draußen am Geländer. Pops, Mr. Harlan, Mrs. Albescu, Mr. Quinn zwischen zwei Zügen. #sprecher:erzaehler
+Slick hat den Tisch mit der Mulde freigeräumt. Die Kuriertasche hängt ihm noch über der Schulter, aber er rührt sie nicht an. #sprecher:erzaehler
 Er redet kaum. #sprecher:erzaehler
 Blitz? Drei Minuten. #sprecher:slick #stimmung:laechelt
 Wie es sich gehört. #sprecher:slick #stimmung:laechelt
 Eile ist sein Pferd. Steig nicht mit auf. #sprecher:ambrose #stimmung:nachdenklich
 * [„Fünfundvierzig Minuten.“]
-    Ein Murmeln geht durch die Schirme. Tamsin verdreht die Augen. #sprecher:erzaehler
+    Draußen am Geländer geht ein Murmeln durch die Schirme. Tamsin verdreht die Augen. #sprecher:erzaehler
     Slick grinst, schief, mit einem Mundwinkel. #sprecher:erzaehler
     Die Okafor hat dich verdorben. #sprecher:slick #stimmung:lacht
     Gut. Dann eben lang. #sprecher:slick #stimmung:laechelt
@@ -223,17 +225,29 @@ Wer hätte das gedacht. #sprecher:slick #stimmung:laechelt
 // Den Montag gibt es einmal; danach sitzt Slick auf der Treppe (Lektorat mittel-1, 19.11.2026: nach
 // einer verlorenen Revanche spielte er den Montag noch einmal).
 {rivertonMontagGesehen:
-    Slick hat die Steinplatte mit der Mulde auf den Knien und nickt dir zu. #sprecher:erzaehler
+    Slick nickt dir zu. Die Steinplatte mit der Mulde steckt schon in seiner Kuriertasche. #sprecher:erzaehler
     Der Wohnwagen ist offen. Komm rein, wenn du magst. #sprecher:slick #stimmung:laechelt
     -> slick_alltag_wahl
 }
 // Gutachten K2.8: der Montag als eigener Zustand; erst danach öffnet der Wohnwagen.
+// Spieltest P6 Akt 2 (8.12.2026, Fund 13): Am Montag zeigte die Karte noch die Steintische. Der
+// Montag ist jetzt ein Schnitt: die Reise lädt den Pavillon in der Fassung „montag“ (orte.json),
+// und der Eingangsdialog `montag` erzählt, was man dort sieht.
 ~ rivertonMontagGesehen = true
 Am Montag, nach der Schule, fahrt ihr noch einmal hin. Juno hat gesagt, man müsse es sehen. #sprecher:erzaehler #musik:aus #uhr:15+1
-Im Pavillon stehen Bildschirmtische. Vier Stück, im Kreis, weiß. #sprecher:erzaehler #musik:konzern.flaeche
-Die Steintische sind weg. #sprecher:erzaehler
+~ reise("riverton.pavillon", "start")
+-> END
+
+=== montag ===
+// Eingang des Pavillons nach dem Schnitt (orte.json `eingang`, wenn rivertonMontagGesehen und
+// nicht rivertonMontagErlebt): die Bildschirmtische, Slick mit der Steinplatte. Nach einer Revanche
+// öffnet die App den Dialog wieder: dann gleich zu Slick.
+{rivertonMontagErlebt: -> slick}
+~ rivertonMontagErlebt = true
+Im Pavillon stehen Bildschirmtische. Sechs Stück, links und rechts je drei, weiß. #sprecher:erzaehler #musik:konzern.flaeche #gehe:held>slick
+Die Steintische sind weg. Am Rand stehen Kisten mit dem Logo von Perfect Move. #sprecher:erzaehler
 Auf dem Boden sieht man noch, wo sie standen: vier helle Flecken im Holz. #sprecher:erzaehler #pause:2
-Slick kniet in der Mitte und packt die Steinplatte mit der Mulde in seine Kuriertasche. Ohne das Reden sieht er jünger aus. #sprecher:erzaehler
+Slick steht in der Mitte und packt die Steinplatte mit der Mulde in seine Kuriertasche. Ohne das Reden sieht er jünger aus. #sprecher:erzaehler #schwenk:slick
 Die haben sie mir gelassen. Einer von den Arbeitern hat weggeguckt. #sprecher:slick #stimmung:laechelt
 * [Warten]
 - Er zieht den Riemen fest. #sprecher:erzaehler
@@ -374,7 +388,7 @@ Und jedes Jahr danach. Der Stein ist hier dünner als da drüben – fühl mal. 
     Du nickst. Dann legst du die Hand doch hin. #sprecher:erzaehler
 - Es stimmt. Eine flache Mulde, wo sechzig Jahre lang Hände gelegen haben. #sprecher:erzaehler #pause:2
 Eine Gabel ist ein Zug, der zwei Briefe auf einmal zustellt. #sprecher:ambrose #stimmung:laechelt
-Er sagt es freundlich. Aber zwischen zwei Sätzen geht sein Blick hinaus auf die Wiese. #sprecher:erzaehler
+Ambrose sagt es freundlich. Aber zwischen zwei Sätzen geht sein Blick hinaus auf die Wiese. #sprecher:erzaehler
 -> ray_reihe_wahl
 
 === ray_reihe_wahl ===
@@ -468,5 +482,6 @@ Hast du's gesehen? Er guckt nur nach vorn. #sprecher:tamsin #stimmung:nachdenkli
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === slick_unterwegs ===
 {ablauf == "nacht": In der Bahnhofshalle sitzt Slick auf einer Bank, den Rucksack als Kissen, und spielt Blitz gegen sich selbst.|Slick sitzt auf einer Bank am Brunnen und dreht eine Limonadendose in der Hand.} #sprecher:erzaehler
-Blitz gibt's später. Jetzt ist Pause, sogar für mich. #sprecher:slick #stimmung:lacht
+// Spieltest P6 Akt 2 (8.12.2026): Nach dem Clubkampf sagt er, wo es weitergeht.
+{rivertonMontagGesehen:Ohne Pavillon ist Pause. Blitz gibt's wieder auf der Treppe unter der Steinbrücke.|Blitz gibt's später. Jetzt ist Pause, sogar für mich.} #sprecher:slick #stimmung:lacht
 -> END

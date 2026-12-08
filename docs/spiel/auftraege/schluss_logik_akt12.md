@@ -1,0 +1,54 @@
+# Schlussrunde: Logik, Lage, Text in Akt 1, Akt 2 und Nachspiel (8.12.2026)
+
+Helfer der Schlussrunde, Zweig `schluss/logik-akt12`. Quellen: Spieltest P6 Akt 2 (Bündel und fünf
+Kinderberichte im privaten Paket, Szenen 098 bis 229), Zwischenbericht r155c (Abschnitt „Offen“),
+offene Spielpunkte in `docs/AUFGABEN_AUTOR.md`. Jeder Fund wurde zuerst am Stand 0.3.159 geprüft;
+vieles war in 0.3.153 bis 0.3.158 schon behoben (Uhr, Winter, Feldbelegung, Ansagen, Nachsätze,
+Juno als Begleiterin, Victor steigt in den Bus, Figurenbeschreibungen nach den Bildern).
+
+Bildwünsche (fehlendes Objekt ohne Bild) gehören dem Bild-Helfer und stehen hier nur als Liste.
+
+## Erledigt
+
+| Fund (Szene) | Ursache | Behebung |
+| --- | --- | --- |
+| Montag im Pavillon zeigt die Steintische (109) | Fassung mit Bildschirmtischen erst ab `slickAbschiedGesehen`, die Karte wechselt nie mitten im Gespräch | Montag ist ein Schnitt: Slick erzählt den Montag (`#uhr:15+1`), `reise` lädt den Pavillon neu, neue Fassung `montag` (Bildschirmtische, Slick in der Mitte) ab `rivertonMontagGesehen`, Eingangsdialog `riverton-pavillon.montag` erzählt den Rest |
+| Steintische ohne Spieler, Slick „ein Bein über der Bank“ (100) | Text größer als die Karte | Drei Statisten spielen an den Steintischen (Wettender bekommt einen Gegner); Text: „An zweien schlagen Leute auf die Uhren“, Slick spielt im Stehen |
+| Zuschauer „unter Schirmen in drei Reihen“, Kuriertasche abgelegt (106) | Figurenbild trägt die Tasche, Zuschauer nicht auf der Karte | Wer keinen Platz findet, steht draußen am Geländer; die Tasche hängt noch über der Schulter |
+| „Er sagt es freundlich“ nach Ambroses Zeile (104) | Bezug unklar | „Ambrose sagt es freundlich.“ |
+| Wohnwagen: Slick „setzt sich aufs Bett“, „Absperrbock, hat Slick gesagt“ (110) | Figur steht; Slick sagt es in keiner Zeile | Er sieht hinauf zu den Dosen; Slick sagt den Satz vom Absperrbock selbst |
+| Dieselbe Meldung zweimal hintereinander (111, 120, 135) | Ein Ereignis kam aus Knoten und Dialogende | Meldungsstau nimmt eine gleichlautende Meldung, die schon steht oder wartet, nicht noch einmal (Test) |
+| Big Joe „sitzt … steht auf“, steht aber (118) | Text gegen Karte | „steht … über ein Schachbrett aus Stahl gebeugt“, „richtet sich auf“ |
+| Hank „am Ende des Tischs“ (125) | Hank steht zwischen den Tischen | Text „zwischen den Tischen“ |
+| „Auf dem Weg hinaus“ nach dem Clubkampf, alle noch am Tisch (133) | Text | „Im Lärm sagt Ambrose etwas.“ |
+| Victor „an der alten Stahlbrücke“ steht auf der Wiese (135) | Victor stand neben der Brücke | Victor steht auf der Stahlbrücke der Schnellstraße bei der Haltestelle (alle drei Fassungen von Ironwood außen), Text nennt Brücke über den Kanal und Haltestelle |
+| Nova „steht auf dem Podium … setzt sich“, sitzt aber immer (137, 146) | Text gegen Karte | Sie sitzt auf der Kante, bleibt sitzen |
+| Mrs. Albescu „fegt Laub“, „stützt sich auf den Besen“ (145) | Sie sitzt auf einem Hocker | Sitzt, den Besen an die Knie gelehnt |
+| Straßenmusiker spricht, ist nicht da (141) | Keine Figur am Brückenkopf | Läufer liegt auf einer Kiste, daneben sein Zettel |
+| „Der Anleger ist leer“, dort liegt ein Boot (143) | Text | „Am Anleger liegt ein Boot, aber niemand ist an Bord.“ |
+| Frau Albrecht schwärmt nach der Verpachtung vom Pavillon (158) | Kein Bezug auf den Montag | Nach dem Montag: „Er war so hübsch, der Pavillon. Jetzt leuchtet er nur noch.“ |
+| Slick nach dem Nadelkampf: „Blitz gibt's später“ (173) | ohne Ort | Nach dem Montag nennt er die Treppe unter der Steinbrücke |
+| Jakob „zählt am Obststand Äpfel“ (163) | steht abseits vom Stand | kommt vom Obststand, die Tüte in der Hand |
+| Rätseltafel „an einer Bushaltestelle“, „unter dem Fahrplan“ (176, 177) | Bild zeigt ein Wartehäuschen aus Holz | Text nennt das Wartehäuschen und die Tafel |
+| Yusuf „wirft Kiesel in den Kanal“ (186) | steht auf der Wiese | wiegt die Kiesel und sieht zum Kanal |
+| Holger „Die Kühe sind versorgt“ (194) | keine Kühe | „Die Arbeit in der Scheune ist gemacht.“ |
+| Brücke „aus schwarzem Eisen über das Tal“, Kanal „tief unten wie ein Strich“ (198, 200) | Bild: rostrote Brücke flach über breitem Wasser | Text nach dem Bild (auch Rückblick in Akt 3) |
+| Dime erzählt drei Klapptische und „Setz dich“ in der Fassung ohne Tische (203) | Fassung `ohne-tische` ab `nadelIronwood ≥ 1` | Text nach Fassung; Drohne dreht sich „zu euch“, nicht zum Tisch |
+| „Der Bus nach Silicon Bay hat den Motor an“, kein Bus (227) | Bild | Man hört den Bus schon auf der Schnellstraße |
+| Zug mit dem Rad nach Riverton endet auf dem Ausgang zum Treidelpfad (225) | `reise` auf den Übergang `kanalweg` | Der Zug kommt am Bahnhof an |
+
+## Offen, mit Grund
+
+| Fund | Grund |
+| --- | --- |
+| Mama ist nach „Nachtschicht“ beim nächsten Betreten derselben Nacht wieder da (111) | Sie geht sichtbar hinaus (`#gehe`); ihr Tagesablauf hält sie als Questfigur zu Hause (Regel 1 der Tagesabläufe). Eine Nachtschicht im Tagesablauf würde Questschritte am Abend sperren; Empfehlung: erst nach dem Spieltest entscheiden |
+| Ambrose „im Bett“ (r155c) | Stelle nicht gefunden; Akt nicht genannt |
+| Plattformtür, Glasbrücke, Diner-Anreise, Bläserin (r155c) | Akt 3 und 4, nicht in diesem Auftrag |
+
+## Bildwünsche (an den Bild-Helfer)
+
+- Drohne über dem Kanal an der Brücke (203 bis 213).
+- Bus an der Haltestelle der Schnellstraße in Ironwood (227).
+- Werkstatt Albescu mit heruntergelassenem Rollladen und Schrift (145; Bild zeigt einen Kiosk).
+- Kameras am Podium im Park von Riverton (137).
+- Ironwood „grau“, Reihenhäuser mit Eisengeländern (116, 119).

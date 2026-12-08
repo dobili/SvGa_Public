@@ -167,12 +167,12 @@
         {
           "art": "karte",
           "kennung": "warnsignale",
-          "preis": 160
+          "preis": 200
         },
         {
           "art": "karte",
           "kennung": "taktikspuernase",
-          "preis": 140
+          "preis": 180
         }
       ]
     },
@@ -204,7 +204,7 @@
         {
           "art": "karte",
           "kennung": "figurenplatz",
-          "preis": 120
+          "preis": 160
         }
       ]
     },
@@ -273,12 +273,12 @@
         {
           "art": "karte",
           "kennung": "phasenblick",
-          "preis": 90
+          "preis": 140
         },
         {
           "art": "karte",
           "kennung": "elementarmatt",
-          "preis": 150
+          "preis": 220
         }
       ]
     },
@@ -300,7 +300,7 @@
         {
           "art": "karte",
           "kennung": "endspielkompass",
-          "preis": 80
+          "preis": 120
         },
         {
           "art": "gegenstand",
@@ -310,7 +310,7 @@
         {
           "art": "karte",
           "kennung": "elementarmatt",
-          "preis": 150
+          "preis": 220
         },
         {
           "art": "karte",
@@ -377,7 +377,7 @@
         {
           "art": "karte",
           "kennung": "erkennungsbild",
-          "preis": 180
+          "preis": 260
         },
         {
           "art": "karte",
@@ -392,7 +392,7 @@
         {
           "art": "karte",
           "kennung": "planfinder",
-          "preis": 120
+          "preis": 180
         },
         {
           "art": "karte",

@@ -32,6 +32,17 @@
         "type": "string",
         "pattern": "^[a-z][a-zA-Z]*$"
       }
+    },
+    "abweichungen": {
+      "description": "Je Figur (Sprecher wie in #sprecher): Fassung, deren Feld auf ihrem Blatt nicht zu den anderen passt → Fassung, die stattdessen gilt (bis ein neues Bild da ist)",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "pattern": "^[a-z][a-zA-Z]*$"
+        }
+      }
     }
   }
 }

@@ -1,7 +1,7 @@
-# Versionsnotizen: Schach-Abenteuer (Entwurf, 20.11.2026, nachgeführt 3.12.2026 bis 0.3.84)
+# Versionsnotizen: Schach-Abenteuer (Entwurf, 20.11.2026, nachgeführt 3.12.2026 bis 0.3.84 und 8.12.2026 bis 0.3.159)
 
 Entwurf für den Schritt nach main. Er umfasst alles am Spiel seit Beta 0.3.56 (8.11.2026) bis
-0.3.84 (3.12.2026). Er ist für Leser geschrieben, also für Kinder, Jugendliche und Eltern, und
+0.3.159 (8.12.2026), dazu seit dem 8.12. die Neuerungen der Schach-App seit main 0.3.55. Er ist für Leser geschrieben, also für Kinder, Jugendliche und Eltern, und
 verrät nichts von der Geschichte. Die Versionsnummer setzt der Hauptchat beim Schritt (Empfehlung
 0.4.0, `vor_main_checkliste.md`).
 
@@ -63,6 +63,19 @@ Das Spiel öffnest du über den Reiter „Abenteuer“ in der Leiste.
 - **Offline:** Einmal geladen, läuft das Spiel ohne Netz. Der Spielstand liegt in deinen
   Nutzerdaten und ist in der Sicherung der App enthalten.
 
+- **Spielkarten:** Vor jeder Partie wählst du bis zu fünf Karten, dieselbe bis zu dreimal. Manche
+  wirken über mehrere Züge, andere haben einige Einsätze; ein Tipp schaltet eine Karte an und aus.
+  Die Lupe verrät vor der Partie, wie dein Gegner spielt. Dein Mentor erklärt die Karten beim
+  ersten Mal an Beispielbrettern aus dem Buch.
+- **Nach dem Abspann geht es weiter:** sieben kleine Abenteuer mit Post von alten Bekannten, ein
+  Gegner des Tages und „Neues Spiel+“, mit dem du von vorn beginnst und deine Sammlung behältst.
+- **Sammlung im Tagebuch:** Karten, Funde und Bekanntschaften zum Durchblättern.
+- **Im Buch nachlesen:** Zeigt dir jemand im Gespräch eine Stellung am Brett, öffnet ein Tipp die
+  passende Stelle im Buch.
+- **Dein Können zählt:** Dein Mentor fragt zu Beginn, wie gut du spielst, und prüft es auch am
+  Brett. Fällt es dir schwer, holt das Spiel dich behutsam ein. Herausforderungen im Spiel zählen
+  auch für deine Wertung in der App.
+
 ## Besser
 
 - **Schneller Start:** Über Mobilfunk erscheint die Welt nach etwa 11 statt 95 Sekunden.
@@ -94,6 +107,18 @@ Das Spiel öffnest du über den Reiter „Abenteuer“ in der Leiste.
 - **Dunkelmodus:** Die Fenster des Spiels bleiben hell und gut lesbar.
 - **Tastatur:** Die Leertaste bestätigt in allen Fenstern.
 
+- **Spielmenüs im Stil des Spiels,** „Weiterspielen“ ganz oben, nichts mehr abgeschnitten.
+- **Feststecken?** Im Spielmenü bringt „Zum Kartenanfang“ dich an den Eingang der Karte.
+- **Durchblick:** Baumkronen, Dächer und Möbel werden durchsichtig, wenn du dahinter stehst;
+  Bäume und Laternen verschwinden nicht mehr.
+- **Neue Karten:** Kommst du an einen neuen Ort, blendet das Spiel kurz seine Karte ein.
+- **Gespräche unterwegs:** Wer im Gespräch mit dir geht, nimmt einen ruhigen Weg, ohne an Möbeln
+  hängen zu bleiben; Begleiter gehen voraus und machen Platz.
+- **Die Geschichte stimmt mit der Uhr:** Tag, Nacht und Winter passen zu dem, was erzählt wird, und
+  Gegner halten, was sie vor der Partie ankündigen.
+- **Texte und Bilder passen zusammen:** Figuren sehen so aus, wie sie beschrieben werden.
+- **Musik:** weniger Melancholie, dafür Kampfmusik in jeder Partie.
+
 ## Behoben
 
 - Wer kurz vor dem Ende neu lud, verpasste den Abspann.
@@ -109,6 +134,24 @@ Das Spiel öffnest du über den Reiter „Abenteuer“ in der Leiste.
 - Im Querformat waren Umwandlung und Kartenwahl verdeckt.
 - In Partien aus Stellungen des Buches spielte der Gegner die ersten Züge ohne Maia.
 - Auf schmalen Stegen und Brücken verschwand die Spielfigur hinter dem Geländer.
+
+- Das Bild wackelte beim Laufen und beim Vorauseilen der Kamera um einen Pixel.
+- Der Held lief an einigen Stellen durch Zäune.
+- Tiere ließen sich nicht verscheuchen.
+- Die Münzmeldung erschien manchmal doppelt.
+
+## Schach-App: neu seit der letzten Version (0.3.55)
+
+- **Profil:** eigenes Profilbild oder Pixelporträt, Rahmen, Hintergründe und Anstecker; Karten im
+  Profil lassen sich zuklappen; Bot-Porträts als Belohnung und ein Bot-Album.
+- **Spielen:** Monatsturnier und Kapiteltest am Ende jedes Kapitels; die Namen der Spielstufen
+  passen jetzt zu ihrer gemessenen Stärke, Titel wie GM oder IM tragen nur Bots ab 2400.
+- **Deine Wertung:** Schätzung für chess.com und FIDE, auch außerhalb der Vergleichstabelle.
+- **Partien holen:** eigene Partien von Lichess und Chess.com laden und auswerten.
+- **Üben:** Wochenrückblick mit deinen Schwächen, Abweichungen von deiner Eröffnung als
+  Wiederholungskarten, Blindschach im Trainer, Druckansicht für Kapitel und Taktik.
+- **Sicher:** Erinnerung an die Datensicherung; der Speicher löscht nie bei Fehlern oder in einem
+  zweiten Tab.
 
 ## Gut zu wissen
 
@@ -140,3 +183,9 @@ Das Spiel öffnest du über den Reiter „Abenteuer“ in der Leiste.
 - **Spielzeit:** FORTSCHRITT nannte 12 bis 17 Stunden, `ausdauer_19-11.md` 13 bis 18; hier „grob
   12 bis 18“. Mit den 84 Bots und 37 neuen Innenräumen kann mehr dazukommen.
 - **Noch offen:** ein Gerätetest am echten iPhone (`ios_20-11.md`), das Durchspielen des Autors.
+- **Nachtrag 8.12.2026 (0.3.85 bis 0.3.159):** Quellen waren die Versionscommits und die Punkte
+  N2897 bis N3042 in `docs/AUFGABEN_AUTOR.md`. Neu ist der Abschnitt zur Schach-App, weil main
+  noch 0.3.55 ist und Leser beim Schritt beides zugleich bekommen. Größe am 8.12.: Paket 362 MB
+  mit beiden Musikformaten, vorab geladen höchstens 22,9 MB (Größenbudget 31,4 von 35 MB);
+  „rund 300 MB“ im Abschnitt „Gut zu wissen“ bleibt als Schätzung je Gerät. „Neues Spiel+“ und die
+  Nachspiel-Abenteuer verraten nichts von der Geschichte, nur dass es nach dem Abspann weitergeht.

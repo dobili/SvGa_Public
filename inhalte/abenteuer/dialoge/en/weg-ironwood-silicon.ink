@@ -222,7 +222,7 @@ Juno walks on tiptoe, holding on to you. #sprecher:erzaehler
 How do you know this will hold? #sprecher:juno #stimmung:ueberrascht
 * [“It'll hold.”]
 * [“I don't know.”]
-- You think of another bridge, of black iron, with thousands of rivets, each one signed. You never doubted that one. #sprecher:erzaehler
+- You think of another bridge, of rust-red iron, with thousands of rivets, each one signed. You never doubted that one. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Ereignis: Live auf der Glasbrücke

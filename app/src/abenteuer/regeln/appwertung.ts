@@ -18,6 +18,7 @@
  * Abhängigkeiten: regeln/wertung.ts (zaehltFuerA), regeln/herausforderer.ts, spiel/elomodell.ts.
  */
 import { wertungstempo, type Wertungstempo } from "../../spiel/elomodell";
+import { zeitwertung, type Uhrbilanz } from "./zeitwertung";
 import type { Kartenspiel } from "../schnittstelle/karten";
 import type { Partieauftrag } from "../schnittstelle/partie";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
@@ -66,14 +67,20 @@ export function appWertungsklasse(
  * Beispiel: Tom, 10 + 0, ohne Karte → true; Tom, 3 + 2 (Blitz) → false (die App wertet sie in
  * Blitz, A rechnet selbst wie bisher); Tom mit Fingerzeig → true; mit Flüstern → false (zählt
  * nirgends).
+ * Sonderfall: Stuft die App die Partie nach der genutzten Zeit herab (spiel/genutztezeit.ts, Regel
+ * wie regeln/zeitwertung.ts, ab 20 eigenen Zügen), wertet sie sie nicht mehr in Schnellschach;
+ * dann rechnet A wieder selbst (false), sonst fehlte die Partie in A.
  */
 export function zaehltNurUeberApp(
   stand: Pick<Abenteuerstand, "laufendeWertung">,
   ergebnis: {
     readonly gespielteKarten: readonly Pick<Kartenspiel, "frei" | "stufe">[];
     readonly ruecknahmen: number;
+    readonly uhrbilanz?: Uhrbilanz | null;
   },
 ): boolean {
+  const gewertet = ergebnis.uhrbilanz ? zeitwertung(ergebnis.uhrbilanz)?.gewertet : undefined;
+  if (gewertet !== undefined && gewertet !== "schnell" && gewertet !== "klassisch") return false;
   return (
     stand.laufendeWertung?.appKlasse === "rapid" &&
     ergebnis.ruecknahmen === 0 &&
@@ -91,4 +98,22 @@ export function zaehltFuerAppWertung(
   ruecknahmen: number,
 ): boolean {
   return appKlasse !== undefined && ruecknahmen === 0 && kartenLassenWertung(gespielteKarten);
+}
+
+/**
+ * Die ganze Uhrbilanz der eben beendeten Partie für regeln/zeitwertung.ts: eingestellte Uhr aus
+ * den Partiekarten, Restzeit und Züge aus dem Ergebnis. Ohne Uhr oder ohne Bilanz null.
+ * Beispiel: Uhr 10 + 0, 30 Züge, 9 Minuten übrig → grundzeitMs 600000, restMs 540000.
+ */
+export function volleUhrbilanz(
+  stand: Pick<Abenteuerstand, "partiekarten">,
+  ergebnis: { readonly uhrbilanz?: Omit<Uhrbilanz, "grundzeitMs" | "zuschlagMs"> | null },
+): Uhrbilanz | null {
+  const uhr = stand.partiekarten?.uhr;
+  if (!uhr || !ergebnis.uhrbilanz) return null;
+  return {
+    grundzeitMs: uhr.sekunden * MS_JE_SEKUNDE,
+    zuschlagMs: uhr.zuschlag * MS_JE_SEKUNDE,
+    ...ergebnis.uhrbilanz,
+  };
 }

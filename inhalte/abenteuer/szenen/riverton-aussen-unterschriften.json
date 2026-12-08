@@ -1460,6 +1460,11 @@
     {
       "moebel": "wc5Wildblumen",
       "feld": [6, 52]
+    },
+    {
+      "moebel": "rv12Lastkahn",
+      "feld": [60, 44],
+      "wenn": "lastkahnFrei"
     }
   ],
   "ausloeser": [

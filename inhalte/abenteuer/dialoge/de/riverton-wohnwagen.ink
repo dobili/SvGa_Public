@@ -31,7 +31,7 @@ Auf einem Brett über dem Bett stehen Pokale. #sprecher:erzaehler
 Sie sind aus Limonadendosen, aufgeschnitten, gebogen, mit Draht. „Parkmeister 2019.“ „Bester Verlierer 2017.“ #sprecher:erzaehler
 Der Alte hat die gebaut. Jedes Jahr einen. #sprecher:slick #stimmung:nachdenklich
 Richtige Pokale kosten Geld, hat er gesagt, und Dosen hab ich genug getrunken. #sprecher:slick #stimmung:nachdenklich
-Er setzt sich aufs Bett und sieht hinauf zu den Dosen. #sprecher:erzaehler
+Er sieht hinauf zu den Dosen. #sprecher:erzaehler
 Ich hab seit März keinen neuen. #sprecher:slick #stimmung:bitter #pause:2
 * [Nichts sagen]
 * [Juno ansehen]
@@ -47,6 +47,7 @@ Stell ihn irgendwo hin, wo gespielt wird. #sprecher:slick #stimmung:nachdenklich
 // Gutachten K2.3: kein Spruch-Tutorial an der stillsten Stelle. Die Grübelfalle gibt nach dem Roman
 // erst Rosie in Silicon Bay (Mr. Odums Karte, Kapitel 31).
 Er ist kalt und schwer. #sprecher:erzaehler #pause:2
+Vor dem Pavillon steht schon ein Absperrbock. Daneben stapeln sie Kisten. #sprecher:slick #stimmung:bitter
 * [Hinausgehen]
 - -> slick_fluss
 
@@ -54,7 +55,6 @@ Er ist kalt und schwer. #sprecher:erzaehler #pause:2
 === slick_fluss ===
 // Gutachten K2.4 und K2.5: drei Schläge mit Stille; Ambrose antwortet in keinem Zweig.
 Draußen läuft der Fluss schwarz unter der Brücke. Oben im Park leuchtet es, jetzt an zehn Stellen. #sprecher:erzaehler #musik:aus #geraeusch:fluss #uhr:abend
-Vor dem Pavillon steht schon ein Absperrbock, hat Slick gesagt. Daneben stapeln sie Kisten. #sprecher:erzaehler
 Slick ist im Recht. #sprecher:ambrose #stimmung:nachdenklich #pause:2
 Er ist im Recht, und es ist ein Unrecht, und ich würde dem Stadtrat gern etwas sagen, das man vor Kindern nicht sagt. #sprecher:ambrose #stimmung:bitter
 Und die Tische spielen trotzdem besser als er. #sprecher:ambrose #stimmung:nachdenklich

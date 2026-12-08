@@ -1,0 +1,116 @@
+{
+  "karte": "siliconBay.eisenwaren",
+  "datei": "karten/silicon-bay-eisenwaren.json",
+  "art": "innen",
+  "beschreibung": "Der alte Eisenwarenladen in der Altstadt von Silicon Bay, 10 × 10 (passt nach R065 in die Fassade „HARDWARE“ außen, 10 Kacheln breit): helle Wände, Dielen, riecht nach Öl und Holz. An der Nordwand die Lochwand mit Säge und Hammer, ein Regal mit Seilen und der Werkzeugschrank. In der Mitte die Theke mit Kasse und Gläsern voller Schrauben, dahinter der alte Mann, der Schrauben in Gläser sortiert. Links ein Werkzeugregal, rechts eine Leiter und ein Eimer. Die gläserne Doppeltür liegt wie außen im linken Drittel der Südwand (Schlussrunde „Text gegen Bild“, 8.12.2026: der Text erzählt den Laden von innen).",
+  "wand": "hellgrau",
+  "boden": "dielen",
+  "zustand": ["gebraucht", "neu"],
+  "stil": ["einfach", "industrie", "rustikal", "klassisch", "modern"],
+  "raster": [
+    "##########",
+    "##########",
+    "##########",
+    "#........#",
+    "#........#",
+    "#........#",
+    "#........#",
+    "#........#",
+    "#........#",
+    "##..######"
+  ],
+  "objekte": [
+    {
+      "moebel": "cc13GlastuerSuedDoppel",
+      "feld": [2, 9],
+      "deckkraft": 75
+    },
+    {
+      "moebel": "cc4Fussmatte",
+      "feld": [2, 8],
+      "versatz": [0, 8],
+      "ebene": -2
+    },
+    {
+      "moebel": "cc4Fussmatte",
+      "feld": [3, 8],
+      "versatz": [0, 8],
+      "ebene": -2
+    },
+    {
+      "moebel": "rv27Lochwand",
+      "feld": [1, 1]
+    },
+    {
+      "moebel": "sc27RegalSeile",
+      "feld": [4, 1]
+    },
+    {
+      "moebel": "pd6Werkzeugschrank",
+      "feld": [7, 1]
+    },
+    {
+      "moebel": "sc7Theke",
+      "feld": [5, 5],
+      "id": "tresen"
+    },
+    {
+      "moebel": "rv5Kasse",
+      "auf": "tresen",
+      "versatz": [-14, -7]
+    },
+    {
+      "moebel": "sb12Schraubenglaeser",
+      "auf": "tresen",
+      "versatz": [8, -7]
+    },
+    {
+      "moebel": "pdWerkzeugregal",
+      "feld": [1, 5]
+    },
+    {
+      "moebel": "rv5Leiter",
+      "feld": [8, 5]
+    },
+    {
+      "moebel": "pdEimer",
+      "feld": [8, 8]
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [2, 8],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "eisenwarenAusgang",
+      "feld": [2, 9]
+    },
+    {
+      "name": "eisenwarenAusgang",
+      "feld": [3, 9]
+    },
+    {
+      "name": "eisenwaren",
+      "feld": [6, 7]
+    }
+  ],
+  "figuren": [],
+  "belebung": [
+    {
+      "name": "alterHerrEisenwaren",
+      "typ": "statist",
+      "feld": [6, 4],
+      "eigenschaften": {
+        "von": "6,4",
+        "bis": "6,4",
+        "tun": "sortiert hinter der Theke Schrauben in Gläser",
+        "wann": "immer",
+        "blick": "unten"
+      }
+    }
+  ]
+}

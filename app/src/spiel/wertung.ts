@@ -32,12 +32,12 @@ import {
   kennzahlenMittel,
   schaetzung,
   WERTUNGSTEMPI,
-  wertungstempo,
   type Partiekennzahlen,
   type Wertungsschaetzung,
   type Wertungstempo,
 } from "./elomodell";
 import { spielstaerke, type Spielstaerke } from "./genauigkeit";
+import { tempoDerPartie } from "./genutztezeit";
 import { stellungen, type Partie } from "./partie";
 import type { Phase } from "./phasen";
 import { sanZuUci } from "./zuege";
@@ -126,7 +126,7 @@ export function staerkeDerPartie(eintrag: Partieeintrag): Spielstaerke | null {
   const urteile = zugurteile(p, eintrag.werte, eintrag.beste, eintrag.abstaende);
   const alle = stellungen(p);
   const gespielte = p.zuege.map((zug, index) => sanZuUci(alle[index] ?? "", zug.san));
-  const tempo = wertungstempo(p.einstellung.uhr);
+  const tempo = tempoDerPartie(p);
   return spielstaerke(p, eintrag.werte, urteile, eintrag.beste, gespielte, tempo);
 }
 
@@ -153,8 +153,8 @@ export function staerkeLetzterPartien(
     if (kennzahlen.length >= HOECHSTENS_PARTIEN) break;
     // Nur gewertete Partien (R32, Wunsch des Autors 23.10.2026): Partien mit Rücknahme oder
     // Spielhilfen, aus Abbildungen oder eingelesene PGN spiegeln die eigene Stärke nicht.
-    const { gegner, gewertet, uhr } = eintrag.partie.einstellung;
-    if (gegner !== "engine" || !gewertet || wertungstempo(uhr) !== tempo) continue;
+    const { gegner, gewertet } = eintrag.partie.einstellung;
+    if (gegner !== "engine" || !gewertet || tempoDerPartie(eintrag.partie) !== tempo) continue;
     const seite = staerkeDerPartie(eintrag)?.[eintrag.partie.einstellung.eigeneFarbe];
     if (seite?.schaetzung && seite.kennzahlen) kennzahlen.push(seite.kennzahlen);
   }
@@ -226,7 +226,7 @@ export function wertungspunktFuer(
   // Seit 0.2.125 je Zeitklasse eine eigene Kette (wie bei Lichess): Die Wertung dieser Partie
   // hängt an der letzten Wertung derselben Zeitklasse, die erste Partie der Zeitklasse an der
   // Schätzung des Elo-Modells dieser Zeitklasse.
-  const tempo = wertungstempo(p.einstellung.uhr);
+  const tempo = tempoDerPartie(p);
   const kette = verlaufDerZeitklasse(punkte, tempo);
   const bisher = aktuelleWertung(kette);
   const eigene = bisher ?? staerke[p.einstellung.eigeneFarbe].spielstaerke;

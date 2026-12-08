@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 245,
+ "nextobjectid": 270,
  "layers": [
   {
    "id": 1,
@@ -17140,8 +17140,8 @@
      "id": 114,
      "name": "wg4Wildblumen",
      "type": "moebel",
-     "x": 128,
-     "y": 896,
+     "x": 176,
+     "y": 912,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -20726,6 +20726,696 @@
        "name": "maske_fein",
        "type": "string",
        "value": "............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/............/.....##...../.....##....."
+      }
+     ]
+    },
+    {
+     "id": 245,
+     "name": "sc27Bierbank",
+     "type": "moebel",
+     "x": 368,
+     "y": 496,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 520
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 246,
+     "name": "sc27Bierbank",
+     "type": "moebel",
+     "x": 672,
+     "y": 528,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 552
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 247,
+     "name": "sc27Bierbank",
+     "type": "moebel",
+     "x": 608,
+     "y": 560,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 584
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 248,
+     "name": "sc27Bierbank",
+     "type": "moebel",
+     "x": 432,
+     "y": 624,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 648
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 249,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 484,
+     "y": 422,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 432.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 250,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 498,
+     "y": 422,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 432.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 251,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 512,
+     "y": 422,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 432.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 252,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 676,
+     "y": 422,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 432.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 253,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 690,
+     "y": 422,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 432.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 254,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 704,
+     "y": 422,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 432.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 255,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 372,
+     "y": 502,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 512.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 256,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 386,
+     "y": 502,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 512.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 257,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 400,
+     "y": 502,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 512.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 258,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 676,
+     "y": 534,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 544.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 259,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 690,
+     "y": 534,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 544.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 260,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 704,
+     "y": 534,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 544.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 261,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 612,
+     "y": 566,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 576.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 262,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 626,
+     "y": 566,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 576.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 263,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 640,
+     "y": 566,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 576.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 264,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 436,
+     "y": 630,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 640.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 265,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 450,
+     "y": 630,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 640.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 266,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 464,
+     "y": 630,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 640.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "wardBleibGesehen und nicht drachenfestVorbei"
+      }
+     ]
+    },
+    {
+     "id": 267,
+     "name": "ws5AutoBlau",
+     "type": "moebel",
+     "x": 112,
+     "y": 864,
+     "width": 32,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 920
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nadelSummitCity und nicht abschiedSummitGesehen"
+      }
+     ]
+    },
+    {
+     "id": 268,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 178,
+     "y": 164,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 165
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 269,
+     "name": "sc12Schachuhr",
+     "type": "moebel",
+     "x": 170,
+     "y": 166,
+     "width": 8,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
       }
      ]
     }

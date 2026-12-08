@@ -68,6 +68,7 @@
     "##################################################~~~~~#####"
   ],
   "objekte": [
+    { "moebel": "rq12AngelHalter", "feld": [53, 15], "versatz": [-2, 6], "vorn": true },
     { "moebel": "gelaenderHolzWaagrecht", "feld": [50, 14], "versatz": [0, -12] },
     {
       "moebel": "cc4Drechslerei",

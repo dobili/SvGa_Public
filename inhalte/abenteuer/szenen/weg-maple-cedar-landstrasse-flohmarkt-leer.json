@@ -55,6 +55,9 @@
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
   ],
   "objekte": [
+    { "moebel": "fz11TraktorRechts", "feld": [37, 12], "bauteil_ok": true },
+    { "moebel": "pdEimer", "feld": [50, 16], "versatz": [-2, 2] },
+    { "moebel": "pdEimer", "feld": [50, 17], "versatz": [3, -4] },
     {
       "moebel": "ccKorn",
       "feld": [3, 1],

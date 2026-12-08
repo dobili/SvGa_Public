@@ -58,6 +58,7 @@
     "################################################################"
   ],
   "objekte": [
+    { "moebel": "rq12Heckenschere", "feld": [38, 38], "versatz": [6, 4], "vorn": true },
     {
       "moebel": "mfBaum",
       "feld": [12, 4]

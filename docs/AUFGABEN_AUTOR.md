@@ -1045,3 +1045,10 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Pfütze. Diner an der Wüstenstraße: Über dem Tisch des Testteams parkt der blaue Lastwagen.
       Summit City: Am Fernrohr erscheint tagsüber ein Bild vom Tal mit der Gondel, am Geländer
       der Bergstation (außer nachts) ein Bild vom Wolkenmeer mit Gipfeln und Gondel. Passt es?
+- [ ] N3305. **Akt 2, Gegenstände aus dem Text:** Riverton: Der Handyladen trägt das Springer-Logo
+      von Perfect Move, im Schaufenster liegen Tablets, tagsüber stehen zwei Leute davor; neben
+      Johanna liegt ihr Skateboard. Ironwood: Während des Verkaufs der Kantine stehen Graham Hales
+      schwarzer Wagen und Big Joes weißer Lieferwagen auf dem Platz. Kanalweg: An der Fabrikruine
+      liegt ein rostiges Zahnrad am Zaun (bis du es aufhebst), dort sitzen jetzt die Krähen; am
+      Rastanleger treibt die Konservendose neben dem Steg; bei Dime läuft eine Taube herum.
+      Passt es?

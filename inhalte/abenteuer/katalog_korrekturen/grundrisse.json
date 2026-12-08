@@ -6231,6 +6231,31 @@
     },
     "nur_pfad": true
   },
+  "spiel/eigene/laden_perfect_move.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 5,
+      "tiefe": 4,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 2,
+          "bis": 2
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 3,
+            "bis": 4
+          }
+        ]
+      },
+      "hinweis": "Laden, klein: Tür links, Schaufenster mit Markise rechts",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/9_Shopping_Center_and_Markets_Singles_16x16/ME_Singles_Shopping_Center_and_Markets_16x16_Market_Small_2.png": {
     "grundriss": {
       "form": "rechteck",

@@ -1476,7 +1476,12 @@
     {
       "moebel": "rv12Besen",
       "feld": [13, 52],
-      "versatz": [-10, 2]    }
+      "versatz": [-10, 2]    },
+    {
+      "moebel": "rv12Skateboard",
+      "feld": [53, 33],
+      "versatz": [2, 8]
+    }
   ],
   "ausloeser": [
     {
@@ -1796,6 +1801,18 @@
         "wann": "tag",
         "blick": "rechts"
       }
+    },
+    {
+      "name": "schaufensterteenager",
+      "typ": "statist",
+      "feld": [11, 36],
+      "eigenschaften": {"von": "11,36", "bis": "11,36", "tun": "steht vor dem Schaufenster und starrt auf die Tablets", "wann": "tag", "blick": "oben"}
+    },
+    {
+      "name": "schaufensterrentnerin",
+      "typ": "statist",
+      "feld": [12, 36],
+      "eigenschaften": {"von": "12,36", "bis": "12,36", "tun": "steht vor dem Schaufenster und liest das Plakat", "wann": "tag", "blick": "oben"}
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],

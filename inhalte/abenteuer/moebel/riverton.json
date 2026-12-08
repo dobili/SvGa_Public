@@ -1464,7 +1464,7 @@
       "sortierlinie": 104
     },
     "rv5Handyladen": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/9_Shopping_Center_and_Markets_Singles_16x16/ME_Singles_Shopping_Center_and_Markets_16x16_Market_Small_1.png",
+      "quelle": "spiel/eigene/laden_perfect_move.png",
       "breite": 80,
       "hoehe": 128,
       "dach": 66,
@@ -4717,6 +4717,19 @@
       "begehbar": true,
       "begehbar_grund": "lehnt an Mrs. Albescus Knien neben dem Hocker",
       "beschreibung": "Besen mit Kehrblech (LimeZu Wohnzimmer 104) bei Mrs. Albescu (Riverton: „den Besen an die Knie gelehnt“, Spieltest Akt 2, 145)"
+    },
+    "rv12Skateboard": {
+      "quelle": "spiel/eigene/skateboard.png",
+      "breite": 16,
+      "hoehe": 8,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "modern",
+      "begehbar": true,
+      "begehbar_grund": "flach am Boden, man steigt darüber",
+      "ebene": "boden",
+      "beschreibung": "Skateboard neben Johanna (flach gezeichnet 8.12.2026, werkzeuge/schluss_flach_0812.py; Spieltest Akt 2 abends, 055)"
     }
   }
 }

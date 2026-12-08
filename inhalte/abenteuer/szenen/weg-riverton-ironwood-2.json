@@ -2024,6 +2024,12 @@
         "bis": "2,68",
         "verhalten": "schwimmen"
       }
+    },
+    {
+      "name": "taube",
+      "typ": "tier",
+      "feld": [21, 67],
+      "eigenschaften": {"von": "21,67", "bis": "23,67", "verhalten": "ausweichen"}
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],

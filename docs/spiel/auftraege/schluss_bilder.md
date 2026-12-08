@@ -87,3 +87,26 @@ Offen für die Logik-Helfer (Text gegen Bild, nicht meins):
   Bild), innen „lehnt das Schild vom Eingang an der Wand“, beides im Ruinenzustand.
 - Akt 3, 259 gegen 261: Erst fällt Regen durch das Dach, dann um 19 Uhr ein Lichtstreifen in die Pfütze.
 - Akt 3, 101: Der Mann im Anzug, der aufsteht und geht, ist eine Figurenhandlung.
+
+## Runde 3 (8.12.2026 nachmittags, Bündel D der Abendläufe)
+
+| Akt, Szene | Fund | Lösung |
+| --- | --- | --- |
+| 2, 139 und 140 (abends 032) | Laden „STORE“ ohne Logo, Tablets, Leute | Tafel mit dem Springer-Logo von Perfect Move, acht Tablets und Werbestreifen im Schaufenster (flach), zwei Schaulustige tagsüber |
+| 2 abends, 028 | Ironwood beim Verkauf: kein schwarzer Wagen, kein Lieferwagen | Graham Hales schwarzer Wagen (LimeZu-Auto schwarz lackiert) und Big Joes Lieferwagen auf dem Platz, solange die Kaufszene ansteht |
+| 2 abends, 055 | Johanna ohne Skateboard | Skateboard neben ihr (flach) |
+| 2 abends, 062 | Kein Zahnrad, keine Krähen am Zaun | rostiges Zahnrad am Zaun bis zum Fund (flach), die drei Krähen sitzen jetzt am Zaun; Fabrikruine mit Baum und Meilenstein standen schon |
+| 2 abends, 064 | Keine Konservendose am Rastanleger | treibende Dose neben dem Steg bis zum Fund (flach) |
+| 2 abends, 072 | Keine Taube bei Dime | eine Taube läuft vor Dime herum |
+| 3 abends, D | Glasbrücke, Felsbogen, Eisenbrücke, Glashäuser, Weltkarte, Seilbahn | stehen auf den Karten (zum Teil nach dem Lauf gebaut); Glashäuser und Summit City haben inzwischen einen Schwenk |
+
+Offen für die Logik-Helfer (Bild steht, Text spielt woanders):
+
+- Glasbrücke: Der Dialog läuft bei der Ankunft am Ostrand, das Glasdeck beginnt etwa 50 Felder weiter
+  westlich (x 42 bis 90). Schwenk auf das Deck oder Text an einen Auslöser auf der Brücke.
+- Felsbogen: Der Bogen ist am Aussichtspunkt zu sehen, die Brücke von 1879 steht 42 Felder weiter westlich;
+  „bleibt ihr an der Brücke stehen“ und „Er legt die Hand auf das Eisen“ laufen am Aussichtspunkt.
+- Desert Springs: Pool (Held „am Rand des Schwimmbeckens“) und Bahnhof mit Veranda brauchen `#stelle` oder
+  `#schwenk`; die Akademie hat Tischreihen statt „dreißig Plätze im Halbkreis“.
+- Riverton: Zwei Beschreibungen desselben Ladens direkt hintereinander (Ambrose-Blickpunkt und Auslöser).
+- Ironwood: Hank und Priya tragen das Stahlbrett (Figurenhandlung); Dime hält die Mütze nicht in der Hand.

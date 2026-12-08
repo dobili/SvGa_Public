@@ -29,4 +29,22 @@ GEPRUEFT: dict[str, str] = {
     "ghostTown.post gt12Postschalter 1,5": (
         "Postschalter mit Waage und Lampe: Ansprechpartner ist Arjun im Raum"
     ),
+    "mapleFalls.dachboden mf2SchachbrettFiguren 7,5": (
+        "Brett im Epilog auf dem Tisch unter dem runden Fenster: Auslöser brett direkt davor (7,6)"
+    ),
+    "mapleFalls.diner mf2SchachbrettFiguren 12,3": (
+        "Brett am Schachabend (Nachspiel 044): gespielt wird das Simultan über Hector an der Theke"
+    ),
+    "mapleFalls.diner mf2SchachbrettFiguren 12,5": (
+        "Brett am Schachabend (Nachspiel 044): gespielt wird das Simultan über Hector an der Theke"
+    ),
+    "mapleFalls.diner mf2SchachbrettFiguren 12,8": (
+        "Brett am Schachabend (Nachspiel 044): gespielt wird das Simultan über Hector an der Theke"
+    ),
+    "mapleFalls.diner mf2SchachbrettFiguren 12,10": (
+        "Brett am Schachabend (Nachspiel 044): gespielt wird das Simultan über Hector an der Theke"
+    ),
+    "mapleFalls.diner mf2SchachbrettFiguren 7,8": (
+        "Brett am Schachabend (Nachspiel 044): gespielt wird das Simultan über Hector an der Theke"
+    ),
 }

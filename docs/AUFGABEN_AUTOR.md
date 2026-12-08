@@ -1063,3 +1063,7 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       fällt morgens Licht schräg auf den Spieltisch. Im Serverraum stehen acht Schränke in zwei
       Reihen. Auf der Fähre hängt an der Kajüte ein gerahmtes Brett mit drei Zetteln, am Deich
       liegt neben dem Messwagen die Mappe im Gras. Passt es?
+- [ ] N3308. **Nachspiel:** Auf dem Dachboden steht im Epilog das Brett mit Figuren auf dem Tisch
+      unter dem runden Fenster, der Geigenkasten liegt daneben. Im Park steht nach deiner ersten
+      Ankunft in Cedar Creek der Bus an der Haltestelle. Beim Schachabend im Diner stehen auf fünf
+      Tischen Bretter. Im Clubraum sitzen zwei Sechstklässler bei Carla. Passt es?

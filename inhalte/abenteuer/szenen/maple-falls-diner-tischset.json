@@ -307,6 +307,7 @@
     {
       "moebel": "mf16TellerBenutzt",
       "auf": "n3",
+      "wenn": "nicht (mapleFallsPachtSetsBestanden und nicht pachtFertig)",
       "versatz": [-5, 8]
     },
     {
@@ -350,6 +351,7 @@
     {
       "moebel": "mf16TellerBenutzt",
       "auf": "n1_2",
+      "wenn": "nicht (mapleFallsPachtSetsBestanden und nicht pachtFertig)",
       "versatz": [-5, 5]
     },
     {
@@ -410,7 +412,43 @@
     {
       "moebel": "mf16TellerBenutzt",
       "auf": "g2",
+      "wenn": "nicht (mapleFallsPachtSetsBestanden und nicht pachtFertig)",
       "versatz": [-5, 6]
+    },
+    {
+      "moebel": "mf2SchachbrettFiguren",
+      "auf": "n1",
+      "versatz": [0, 3],
+      "massstab": 0.7,
+      "wenn": "mapleFallsPachtSetsBestanden und nicht pachtFertig"
+    },
+    {
+      "moebel": "mf2SchachbrettFiguren",
+      "auf": "n1_2",
+      "versatz": [0, 3],
+      "massstab": 0.7,
+      "wenn": "mapleFallsPachtSetsBestanden und nicht pachtFertig"
+    },
+    {
+      "moebel": "mf2SchachbrettFiguren",
+      "auf": "n3_2",
+      "versatz": [0, 3],
+      "massstab": 0.7,
+      "wenn": "mapleFallsPachtSetsBestanden und nicht pachtFertig"
+    },
+    {
+      "moebel": "mf2SchachbrettFiguren",
+      "auf": "n3",
+      "versatz": [0, 3],
+      "massstab": 0.7,
+      "wenn": "mapleFallsPachtSetsBestanden und nicht pachtFertig"
+    },
+    {
+      "moebel": "mf2SchachbrettFiguren",
+      "auf": "g2",
+      "versatz": [0, 3],
+      "massstab": 0.7,
+      "wenn": "mapleFallsPachtSetsBestanden und nicht pachtFertig"
     }
   ],
   "ausloeser": [

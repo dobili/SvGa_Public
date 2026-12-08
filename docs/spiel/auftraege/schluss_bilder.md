@@ -136,3 +136,16 @@ Offen für die Logik-Helfer (Bild steht, Text spielt woanders):
 Offen für die Logik-Helfer: Gang hinter der Halle mit Neonlicht und Getränkeautomat (eigene Karte oder Text in die
 Halle), Bühne mit Lichtkreis beim Händedruck (`#gehe`), Brett auf der Stufe beim Abschied, Delfin außer Bild
 (`#schwenk`), Lobby, Rosie in der Klappe, Nova am Ringlicht, Mama setzt sich in der Kombüse.
+
+## Runde 6 (8.12.2026 abends, Nachspiel-Bündel D)
+
+| Szene | Fund | Lösung |
+| --- | --- | --- |
+| 011 | Dachboden im Epilog (Fassung ohne-brett) ohne Brett und Geigenkasten | Brett mit Figuren auf dem Tisch unter dem runden Fenster und Geigenkasten am Boden, ab `abschiedGesehen`; der Schaukelstuhl stand schon (bei [11,7]) |
+| 026/027 | Kein Bus an der Haltestelle im Park | blauer Bus vor dem Wartehäuschen ab `ankunftCedarCreekGesehen` (beide Fassungen) |
+| 044 | Schachabend im Diner ohne Bretter | fünf Bretter auf fünf Tischen, solange der Schachabend ansteht; die Teller weichen dafür (Prüfung 10.81 kennt jetzt Bedingungen der Form „nicht (…)“) |
+| 053 | Carla ohne die zwei Kinder | zwei Sechstklässler an Carlas Tisch im Clubraum (einer sitzt, eine steht) |
+
+Für S1 und den Hauptchat: Owen Fisk auf der Bank (Figur), Coach und Lily übereinander, Calloway spricht außer Bild,
+Wasserfall vom Steg (Schwenk), Diner-Gäste (Figuren nach Hectors Liste), Ankunftsfeld im Diner nachts,
+Held Gesicht an Gesicht mit Hector. Herbst im Epilog: Es gibt keine Jahreszeit „herbst“ (nur winter und winter_mild).

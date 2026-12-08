@@ -185,6 +185,19 @@
       "moebel": "mf12KartonAltHoch",
       "feld": [11, 9],
       "versatz": [0, -16]
+    },
+    {
+      "moebel": "mf2SchachbrettFiguren",
+      "auf": "tisch",
+      "versatz": [0, 3],
+      "massstab": 0.8,
+      "wenn": "abschiedGesehen"
+    },
+    {
+      "moebel": "mf12Geigenkasten",
+      "feld": [4, 7],
+      "versatz": [0, 4],
+      "wenn": "abschiedGesehen"
     }
   ],
   "ausloeser": [

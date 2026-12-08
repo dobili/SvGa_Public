@@ -92,5 +92,10 @@ export function bilderreiheHtml(
     ];
   });
   if (bilder.length === 0) return "";
-  return `<div class="bilderreihe" data-testid="bilderreihe-${bereich}">${bilder.join("")}</div>`;
+  // Wischbare Reihe: mit der Tastatur erreichbar und benannt (axe scrollable-region-focusable).
+  const name = maskiere(text(`werbung.${bereich}.reihe`));
+  return (
+    `<div class="bilderreihe" data-testid="bilderreihe-${bereich}" tabindex="0" role="region" ` +
+    `aria-label="${name}">${bilder.join("")}</div>`
+  );
 }

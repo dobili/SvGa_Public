@@ -211,3 +211,15 @@ Kinderberichte mit den Szenennummern.
   höchstens 100 Deployments je Vorschau (developers.cloudflare.com/workers/previews). Die Beta
   bekommt seit dem 7.11. bei jedem Push ein Deployment; neue Vorschauen (`schluss-release`) und
   chessfare (seit 3.12.) liegen darunter. Abhilfe beim Autor: Vorschau „beta“ löschen (Q-CF2).
+
+## Oberflächentests Chromium gegen 0.3.160 (Auftrag des Hauptchats)
+
+Alle 680 Tests lokal (mit privatem Paket, also auch mit Werbebildern und echter Grafik): 656 grün,
+21 übersprungen, 3 rot, alle behoben und einzeln grün nachgeprüft:
+- **Barrierefreiheit hell und dunkel:** Die neuen Bilderreihen der Webseiten lassen sich wischen,
+  waren aber nicht mit der Tastatur erreichbar (axe „scrollable-region-focusable“). Jetzt
+  `tabindex="0"`, `role="region"` und ein Name („Bilder der App, waagerecht wischen“). In CI fiel
+  das nicht auf, weil dort die Werbebilder fehlen.
+- **„Karten wirken über mehrere Züge“ (Abenteuer):** Der Test tippte fest auf den Bauern e4; in
+  diesem Lauf hatte der Gegner ihn schon geschlagen, der Test wartete bis zur Frist. Jetzt tippt
+  er eine eigene Figur an, die noch steht.

@@ -516,10 +516,10 @@ You built the bridge. And you got across. #sprecher:haraldsen #stimmung:laechelt
 // Ward nicht kennt, hält sie eine Nacht wach. Haraldsen bietet sie an; der Held entscheidet.
 === haraldsen_studie ===
 {studieAngeboten:
-    The study is still in my breast pocket. It isn't getting any younger, and neither am I. #sprecher:haraldsen #stimmung:laechelt
+    The study is still in my trouser pocket. It isn't getting any younger, and neither am I. #sprecher:haraldsen #stimmung:laechelt
 - else:
     ~ studieAngeboten = true
-    Haraldsen pats the breast pocket of his uniform. It crinkles. #sprecher:erzaehler
+    Haraldsen pats the pocket of his trousers. It crinkles. #sprecher:erzaehler
     There's a study in there. A rook endgame, White to move and hold. #sprecher:haraldsen #stimmung:nachdenklich
     I've been carrying it around for thirty years. #sprecher:haraldsen #stimmung:nachdenklich
     Eleanor doesn't know it. If she sees it in the evening, she won't sleep all night. #sprecher:haraldsen #stimmung:lacht
@@ -561,7 +561,7 @@ It holds. With a quiet king move – that old cable car conductor. #sprecher:war
 === haraldsen_reihe ===
 {not haraldsenGetroffen:
     ~ haraldsenGetroffen = true
-    {angesprochen:An old man in a cable car uniform comes over from the fireplace, a half-polished rook in his hand.|An old man in a cable car uniform sits by the fireplace, polishing a rook.} #sprecher:erzaehler
+    {angesprochen:An old man with a white beard, in a thick Norwegian sweater and wool cap, comes over from the fireplace, a half-polished rook in his hand.|An old man with a white beard, in a thick Norwegian sweater and wool cap, sits by the fireplace, polishing a rook.} #sprecher:erzaehler
     Haraldsen. I've run the cable car since it was built. #sprecher:haraldsen #stimmung:laechelt
     And I've played rook endgames as long as I can remember. #sprecher:haraldsen #stimmung:laechelt
 }

@@ -517,10 +517,10 @@ Die Brücke hast du gebaut. Und bist hinübergekommen. #sprecher:haraldsen #stim
 // Ward nicht kennt, hält sie eine Nacht wach. Haraldsen bietet sie an; der Held entscheidet.
 === haraldsen_studie ===
 {studieAngeboten:
-    Die Studie steckt noch in meiner Brusttasche. Sie wird nicht jünger, ich auch nicht. #sprecher:haraldsen #stimmung:laechelt
+    Die Studie steckt noch in meiner Hosentasche. Sie wird nicht jünger, ich auch nicht. #sprecher:haraldsen #stimmung:laechelt
 - else:
     ~ studieAngeboten = true
-    Haraldsen klopft auf die Brusttasche seiner Uniform. Es knistert. #sprecher:erzaehler
+    Haraldsen klopft auf die Tasche seiner Hose. Es knistert. #sprecher:erzaehler
     Da drin steckt eine Studie. Ein Turmendspiel, Weiß zieht und hält. #sprecher:haraldsen #stimmung:nachdenklich
     Seit dreißig Jahren trage ich sie mit mir herum. #sprecher:haraldsen #stimmung:nachdenklich
     Eleanor kennt sie nicht. Wenn sie die am Abend sieht, schläft sie die ganze Nacht nicht. #sprecher:haraldsen #stimmung:lacht
@@ -562,7 +562,7 @@ Es hält. Mit einem stillen Königszug – dieser alte Seilbahnschaffner. #sprec
 === haraldsen_reihe ===
 {not haraldsenGetroffen:
     ~ haraldsenGetroffen = true
-    {angesprochen:Ein alter Mann in Seilbahnuniform kommt vom Kamin herüber, eine halb polierte Turmfigur in der Hand.|Ein alter Mann in Seilbahnuniform sitzt am Kamin und poliert eine Turmfigur.} #sprecher:erzaehler
+    {angesprochen:Ein alter Mann mit weißem Bart, in dickem Norwegerpullover und Wollmütze, kommt vom Kamin herüber, eine halb polierte Turmfigur in der Hand.|Ein alter Mann mit weißem Bart, in dickem Norwegerpullover und Wollmütze, sitzt am Kamin und poliert eine Turmfigur.} #sprecher:erzaehler
     Haraldsen. Ich fahre die Seilbahn, seit sie gebaut wurde. #sprecher:haraldsen #stimmung:laechelt
     Und ich spiele Turmendspiele, seit ich denken kann. #sprecher:haraldsen #stimmung:laechelt
 }

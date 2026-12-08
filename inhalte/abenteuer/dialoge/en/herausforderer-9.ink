@@ -598,7 +598,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_arjun_erst ===
 ~ getroffenBotArjun = true
-A young man in headphones taps a quick rhythm on his knee with his finger. #sprecher:erzaehler
+A young man with a brown bun and big glasses, in a green checked shirt, taps a quick rhythm on his knee with his finger. #sprecher:erzaehler
 Arjun. I do radio. Short, long, short. I play correspondence games with people I've never seen. #sprecher:botArjun #stimmung:laechelt
 I calculate tactics like a machine. Almost never a mistake. #sprecher:botArjun #stimmung:laechelt
 My only weakness: I like it when things get sharp. Then sometimes I calculate one move too far. #sprecher:botArjun #stimmung:laechelt

@@ -97,7 +97,7 @@ VAR partienHerausfordererGuenter = 0
 
 === bot_herr_hartmann_erst ===
 ~ getroffenBotHerrHartmann = true
-A man in a jacket is leafing through a thick notebook full of variations. #sprecher:erzaehler
+A bald man with glasses and a white beard, in a green sweater, takes out a thick notebook full of variations and leafs through it. #sprecher:erzaehler
 Hartmann. I teach openings. I know twenty moves of theory by heart, as long as you play along. If you leave the book, I'm on my own. #sprecher:botHerrHartmann #stimmung:laechelt
 As a student I replayed every game from the old tournament books, one after another. #sprecher:botHerrHartmann #stimmung:laechelt
 Only when the theory runs out do I get unsure. In the middlegame, no notes help anymore. #sprecher:botHerrHartmann #stimmung:laechelt
@@ -195,7 +195,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_david_erst ===
 ~ getroffenBotDavid = true
-A man with headphones around his neck sways gently to a melody only he can hear. #sprecher:erzaehler
+A man in a purple sweater and light blue trousers sways gently to a melody only he can hear. #sprecher:erzaehler
 David. Welcome! I look for records nobody knows, and at the board, for moves that sound beautiful. #sprecher:botDavid #stimmung:laechelt
 My father had a chessboard and a record player, and he needed nothing else. I inherited both. #sprecher:botDavid #stimmung:laechelt
 Sometimes I search so long for the beautiful move that I miss hearing the simple one. My sister Samira is painting the lock in Lockport this week; she likes sacrificing even more than I do. #sprecher:botDavid #stimmung:laechelt
@@ -293,7 +293,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_igor_erst ===
 ~ getroffenBotIgor = true
-A broad man is counting half aloud and ticking off numbers on a list. #sprecher:erzaehler
+A slim young man with blond hair and a turquoise shirt pulls a list from his trouser pocket, counts half aloud and ticks off numbers. #sprecher:erzaehler
 Igor, harbor master. I count crates. Whatever isn't on any list belongs to me. #sprecher:botIgor #stimmung:laechelt
 It's the same at the board. A pawn standing alone is cargo without an owner. I take it. #sprecher:botIgor #stimmung:laechelt
 My wife Miriam says I should check first whether the pawn is poisoned. Sometimes I listen to her too late. #sprecher:botIgor #stimmung:laechelt

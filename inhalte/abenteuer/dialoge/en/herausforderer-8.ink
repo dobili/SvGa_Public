@@ -686,7 +686,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_doktor_falk_erst ===
 ~ getroffenBotDoktorFalk = true
-A man in a red jacket keeps glancing at the radio on his belt. #sprecher:erzaehler
+An old man with white hair and beard in a gray jacket keeps taking out his radio and glancing at it. #sprecher:erzaehler
 Falk. Doctor and mountain rescuer. If the radio beeps, I'm gone. #sprecher:botDoktorFalk #stimmung:laechelt
 I attack before my king is safe. In the mountains you don't wait for good weather either. #sprecher:botDoktorFalk #stimmung:laechelt
 Usually I've calculated it through. Only every few games does the calculation not add up. #sprecher:botDoktorFalk #stimmung:laechelt

@@ -193,7 +193,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_fiona_erst ===
 ~ getroffenBotFiona = true
-Ein Mädchen mit einem schief aufgesetzten, selbst genähten Hut lächelt verschmitzt. #sprecher:erzaehler
+Ein Mädchen mit roten Zöpfen und Jeansrock zieht einen selbst genähten Hut aus der Tasche und lächelt verschmitzt. #sprecher:erzaehler
 Fiona! Kaffee oder Hut? Die Hüte nähe ich selbst. #sprecher:botFiona #stimmung:laechelt
 Am Brett suche ich den eleganten Zug. Ein Zug kann aussehen wie ein Hut mit Feder. #sprecher:botFiona #stimmung:laechelt
 Mein Vater plant zwanzig Züge, ich nur einen, aber der muss schön sein. Wenn ein nüchterner reicht, übersehe ich ihn manchmal. #sprecher:botFiona #stimmung:laechelt
@@ -586,7 +586,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_amaya_erst ===
 ~ getroffenBotAmaya = true
-Eine Frau in Uniform rückt ihre Mütze zurecht und lächelt freundlich. #sprecher:erzaehler
+Eine Frau mit langen offenen roten Haaren und lila Oberteil streicht sich eine Strähne zurück und lächelt freundlich. #sprecher:erzaehler
 Amaya, Vorsteherin dieses Bahnhofs. Der Zug kommt, wann er kommt. Ich habe Zeit. #sprecher:botAmaya #stimmung:laechelt
 Am Brett verteidige ich ohne Hast. Jede Figur gedeckt, jeder Bauer an seinem Platz, wie die Weichen. #sprecher:botAmaya #stimmung:laechelt
 Wer mich schlagen will, braucht einen Plan über zwanzig Züge. Die meisten fahren vorher ab. #sprecher:botAmaya #stimmung:laechelt

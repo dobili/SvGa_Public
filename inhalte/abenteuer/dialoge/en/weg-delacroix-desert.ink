@@ -47,7 +47,7 @@ VAR finchLaeuferBGezaehlt = false
     -> END
 }
 ~ hollowayGetroffen = true
-A woman in a straw hat is filling her bottle at the trail sign, from a pipe that gives a thin trickle. #sprecher:erzaehler
+A woman in a sun-visor cap and purple jacket is filling her bottle at the trail sign, from a pipe that gives a thin trickle. #sprecher:erzaehler
 Whoever attacks needs more pieces at the king than the defender has. Otherwise it's not an attack, it's a field trip. #sprecher:holloway #stimmung:laechelt
 Same goes for hiking. More water than trail. #sprecher:holloway #stimmung:lacht
 -> END
@@ -422,6 +422,6 @@ A square is burned into its base. #sprecher:erzaehler
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === holloway_unterwegs ===
-Mrs. Holloway is sitting on a bench among the cacti, her straw hat on her knee, drinking from her bottle. #sprecher:erzaehler
-Fetching water is for mornings. Now's for drinking. #sprecher:holloway #stimmung:lacht
+Mrs. Holloway is sitting on a bench among the cacti, her sun visor low over her eyes, reading her map. #sprecher:erzaehler
+Fetching water is for mornings. Now's for reading the map. #sprecher:holloway #stimmung:lacht
 -> END

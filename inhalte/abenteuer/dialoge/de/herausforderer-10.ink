@@ -91,7 +91,7 @@ VAR partienHerausfordererWimOkafor = 0
 
 === bot_mats_erst ===
 ~ getroffenBotMats = true
-Ein Mann in dicker Wolljacke reibt sich die Augen und hält eine Thermoskanne fest. #sprecher:erzaehler
+Ein junger Mann mit oranger Basecap und gelbem T-Shirt reibt sich die Augen und schraubt eine Thermoskanne auf. #sprecher:erzaehler
 Mats. Ich halte hier die Nachtwache, wenn Abe schläft. Einer muss aufs Licht achten. #sprecher:botMats #stimmung:laechelt
 Auf dem Brett mache ich es genauso: jede Figur gedeckt, jeder Bauer bewacht. Dann kann nichts passieren. #sprecher:botMats #stimmung:laechelt
 Gelernt hab ich das in langen Wachen. Wer wach bleibt, während andere schlafen, sieht jede Lücke. #sprecher:botMats #stimmung:laechelt

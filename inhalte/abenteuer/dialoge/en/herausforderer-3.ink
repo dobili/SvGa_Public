@@ -680,7 +680,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_frau_albrecht_erst ===
 ~ getroffenBotFrauAlbrecht = true
-A lady with a hat and gloves is studying the pavilion as if it were a painting. #sprecher:erzaehler
+A lady with loose white hair in a checked blouse is studying the pavilion as if it were a painting. #sprecher:erzaehler
 Albrecht, pleased to meet you. Isn't it pretty, the pavilion? #sprecher:botFrauAlbrecht #stimmung:laechelt
 At chess I look for the pretty things too. The move that looks like something. #sprecher:botFrauAlbrecht #stimmung:laechelt
 The simple move would often have been better, says my pupil Ella. But it's so simple. #sprecher:botFrauAlbrecht #stimmung:laechelt
@@ -778,7 +778,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_ella_erst ===
 ~ getroffenBotElla = true
-A young woman with a braid writes moves in a notebook, neatly one below the other. #sprecher:erzaehler
+A young woman with a short red bob takes out a notebook and writes moves in it, neatly one below the other. #sprecher:erzaehler
 I'm Ella. I play completely normally, no tricks. With all the mistakes you make when you're starting out. #sprecher:botElla #stimmung:laechelt
 My coach, Mrs. Albrecht, says I'm a good yardstick. Whoever beats me has gotten better. #sprecher:botElla #stimmung:laechelt
 I write down every game, Jakob's and Pia's too. That way you can see who's improving. #sprecher:botElla #stimmung:laechelt

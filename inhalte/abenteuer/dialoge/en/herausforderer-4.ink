@@ -293,7 +293,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_erik_erst ===
 ~ getroffenBotErik = true
-A man in a bike helmet shifts impatiently from one foot to the other. #sprecher:erzaehler
+A young man with an orange bun, glasses and a green T-shirt shifts impatiently from one foot to the other. #sprecher:erzaehler
 Erik! Quick, quick. I'm on a bike tour up the river and just taking a short break here. #sprecher:botErik #stimmung:lacht
 Same at the board: move, attack, straight at your king. I often don't see your threats while I'm at it. #sprecher:botErik #stimmung:laechelt
 My big sister Mara measures the river in the gauge house in Riverton. She says I should brake. I never brake. #sprecher:botErik #stimmung:lacht

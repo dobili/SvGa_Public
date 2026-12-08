@@ -680,7 +680,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_frau_albrecht_erst ===
 ~ getroffenBotFrauAlbrecht = true
-Eine Dame mit Hut und Handschuhen betrachtet den Pavillon, als wäre er ein Gemälde. #sprecher:erzaehler
+Eine Dame mit offenem weißem Haar in karierter Bluse betrachtet den Pavillon, als wäre er ein Gemälde. #sprecher:erzaehler
 Albrecht, angenehm. Ist er nicht hübsch, der Pavillon? #sprecher:botFrauAlbrecht #stimmung:laechelt
 Beim Schach suche ich auch das Hübsche. Den Zug, der nach etwas aussieht. #sprecher:botFrauAlbrecht #stimmung:laechelt
 Der einfache Zug wäre oft besser gewesen, sagt meine Schülerin Ella. Aber er ist so einfach. #sprecher:botFrauAlbrecht #stimmung:laechelt
@@ -778,7 +778,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_ella_erst ===
 ~ getroffenBotElla = true
-Eine junge Frau mit Zopf schreibt Züge in ein Heft, sauber untereinander. #sprecher:erzaehler
+Eine junge Frau mit kurzem rotem Bob holt ein Heft hervor und schreibt Züge hinein, sauber untereinander. #sprecher:erzaehler
 Ich bin Ella. Ich spiele ganz normal, ohne Tricks. Mit allen Fehlern, die man am Anfang so macht. #sprecher:botElla #stimmung:laechelt
 Meine Trainerin Frau Albrecht sagt, ich bin ein guter Maßstab. Wer mich schlägt, ist besser geworden. #sprecher:botElla #stimmung:laechelt
 Ich schreibe jede Partie auf, auch die von Jakob und Pia. Dann sieht man, wer besser wird. #sprecher:botElla #stimmung:laechelt

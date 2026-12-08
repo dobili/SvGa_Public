@@ -112,7 +112,7 @@ Mein Vater hätte ihn sehr gemocht. #sprecher:ambrose #stimmung:still
 - -> tuer
 
 = tuer
-Am Laptop zieht das Mädchen die Kopfhörer herunter. Fünfzehn vielleicht, ein Skateboard lehnt an ihrem Stuhl. #sprecher:erzaehler #musik:celeste
+Am Laptop schiebt das Mädchen einen Kopfhörer vom Ohr. Fünfzehn vielleicht, ein Skateboard lehnt an ihrem Stuhl. #sprecher:erzaehler #musik:celeste
 Papa, wo ist mein Ladekabel … Schach? #sprecher:celeste #stimmung:ueberrascht
 Das ist doch was für alte Leute. #sprecher:celeste #stimmung:ueberrascht
 {abschiedGesehen: -> END}
@@ -360,6 +360,6 @@ Ein Laptop zwischen Hobelspänen. Auf dem Bildschirm Tonspuren in bunten Streife
 === celeste_unterwegs ===
 // Spieltest Akt 3 (237, 257): Der Laptop bleibt in der Werkstatt (Ansehen „laptop“); draußen sitzt
 // sie erst nach ihrer Partie (fest_wenn in tagesablaeufe.json), vorher wäre sie hier eine Fremde.
-Céleste sitzt draußen auf der Bank an den Gleisen, die Kopfhörer um den Hals, das Skateboard unter den Füßen. #sprecher:erzaehler
+Céleste sitzt draußen auf der Bank an den Gleisen, die Kopfhörer auf dem Kopf, das Skateboard unter den Füßen. #sprecher:erzaehler
 Mein Laptop lädt in der Werkstatt. Ich auch, ein bisschen. #sprecher:celeste #stimmung:laechelt
 -> END

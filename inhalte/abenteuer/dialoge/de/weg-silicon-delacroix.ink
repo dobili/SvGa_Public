@@ -187,7 +187,7 @@ Im Sand am Deich liegt eine Muschel mit einem kleinen, runden Loch, wie für ein
 
 === kapitaen_erstes ===
 ~ kapitaenGetroffen = true
-Am Steuer steht ein Mann mit weißem Bart und blauer Mütze. Er nickt zur Wand der Kajüte. #sprecher:erzaehler
+Am Steuer steht ein Mann mit weißem Bart und weißer Mütze. Er nickt zur Wand der Kajüte. #sprecher:erzaehler
 Fall, Amadou Fall. Du willst das Brett sehen. #sprecher:kapitaen #stimmung:laechelt
 Alle wollen das Brett sehen. #sprecher:kapitaen #stimmung:laechelt
 Mein Vorgänger hat es mir vererbt, mit drei Wörtern: Am Zug gewinnt. Seit dreißig Jahren hat es keiner gelöst. #sprecher:kapitaen #stimmung:nachdenklich
@@ -210,7 +210,7 @@ Er zeigt auf die Kordel über dem Steuer. #sprecher:erzaehler
 Zieh. Kräftig. #sprecher:kapitaen #stimmung:laechelt
 Ein tiefer Ton rollt über das Wasser. Auf einem Fischerboot in der Ferne winkt jemand zurück. #sprecher:erzaehler
 ~ gibFund("kapitaensmuetze")
-Er zieht eine zweite blaue Mütze aus der Jackentasche und setzt sie dir auf. #sprecher:erzaehler
+Er zieht eine blaue Mütze aus der Manteltasche und setzt sie dir auf. #sprecher:erzaehler
 Die gehört jetzt dir. Meine bleibt, wo sie ist. #sprecher:kapitaen #stimmung:laechelt
 -> END
 

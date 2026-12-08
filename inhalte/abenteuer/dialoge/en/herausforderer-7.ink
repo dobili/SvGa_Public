@@ -193,7 +193,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_fiona_erst ===
 ~ getroffenBotFiona = true
-A girl in a crooked, homemade hat smiles mischievously. #sprecher:erzaehler
+A girl with red braids and a denim skirt pulls a homemade hat from her bag and smiles mischievously. #sprecher:erzaehler
 Fiona! Coffee or hat? I sew the hats myself. #sprecher:botFiona #stimmung:laechelt
 At the board I look for the elegant move. A move can look like a hat with a feather. #sprecher:botFiona #stimmung:laechelt
 My father plans twenty moves, I plan just one, but it has to be beautiful. When a plain one would do, I sometimes miss it. #sprecher:botFiona #stimmung:laechelt
@@ -586,7 +586,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_amaya_erst ===
 ~ getroffenBotAmaya = true
-A woman in uniform straightens her cap and smiles kindly. #sprecher:erzaehler
+A woman with long loose red hair and a purple top tucks a strand back and smiles kindly. #sprecher:erzaehler
 Amaya, stationmaster here. The train comes when it comes. I've got time. #sprecher:botAmaya #stimmung:laechelt
 At the board I defend without haste. Every piece protected, every pawn in its place, like the switches. #sprecher:botAmaya #stimmung:laechelt
 Whoever wants to beat me needs a plan of twenty moves. Most people leave before then. #sprecher:botAmaya #stimmung:laechelt

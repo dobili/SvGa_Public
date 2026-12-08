@@ -686,7 +686,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_doktor_falk_erst ===
 ~ getroffenBotDoktorFalk = true
-Ein Mann in roter Jacke schaut immer wieder auf das Funkgerät an seinem Gürtel. #sprecher:erzaehler
+Ein alter Mann mit weißem Haar und Bart in grauer Jacke holt immer wieder sein Funkgerät hervor und schaut darauf. #sprecher:erzaehler
 Falk. Arzt und Bergretter. Wenn das Funkgerät piept, bin ich weg. #sprecher:botDoktorFalk #stimmung:laechelt
 Ich greife an, bevor mein König in Sicherheit ist. In den Bergen wartet man auch nicht, bis das Wetter schön ist. #sprecher:botDoktorFalk #stimmung:laechelt
 Meistens habe ich es durchgerechnet. Nur alle paar Partien stimmt die Rechnung nicht. #sprecher:botDoktorFalk #stimmung:laechelt

@@ -112,7 +112,7 @@ My father would have liked him very much. #sprecher:ambrose #stimmung:still
 - -> tuer
 
 = tuer
-At the laptop, the girl pulls down her headphones. Fifteen, maybe, a skateboard leaning against her chair. #sprecher:erzaehler #musik:celeste
+At the laptop, the girl pushes one headphone off her ear. Fifteen, maybe, a skateboard leaning against her chair. #sprecher:erzaehler #musik:celeste
 Dad, where's my charger … chess? #sprecher:celeste #stimmung:ueberrascht
 Isn't that for old people? #sprecher:celeste #stimmung:ueberrascht
 {abschiedGesehen: -> END}
@@ -360,6 +360,6 @@ A laptop among the wood shavings. On the screen, audio tracks in colorful stripe
 === celeste_unterwegs ===
 // Spieltest Akt 3 (237, 257): Der Laptop bleibt in der Werkstatt (Ansehen „laptop“); draußen sitzt
 // sie erst nach ihrer Partie (fest_wenn in tagesablaeufe.json), vorher wäre sie hier eine Fremde.
-Céleste is sitting outside on the bench by the tracks, headphones around her neck, her skateboard under her feet. #sprecher:erzaehler
+Céleste is sitting outside on the bench by the tracks, headphones on her head, her skateboard under her feet. #sprecher:erzaehler
 My laptop's charging in the workshop. So am I, a little. #sprecher:celeste #stimmung:laechelt
 -> END

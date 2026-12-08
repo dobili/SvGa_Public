@@ -348,7 +348,7 @@ Der Tisch redet auch nicht. Vielleicht deshalb. #sprecher:tamsin #stimmung:nachd
 
 === ray_erstes_treffen ===
 ~ rayGetroffen = true
-{angesprochen:Ein älterer Herr mit Busfahrermütze kommt zu dir, zwei Figuren noch in der Hand.|Ein älterer Herr mit Busfahrermütze stellt geduldig die Figuren auf.} #sprecher:erzaehler
+{angesprochen:Ein älterer Herr in seinem besten braunen Filzhut kommt zu dir, zwei Figuren noch in der Hand.|Ein älterer Herr in seinem besten braunen Filzhut stellt geduldig die Figuren auf.} #sprecher:erzaehler
 Ray. Dreißig Jahre Bus gefahren, sechzig Jahre hier gespielt, beides mit Fahrplan. #sprecher:ray #stimmung:laechelt
 {reiheTamsinBestanden: -> ray_reihe}
 -> ray_erst_tamsin

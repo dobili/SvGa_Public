@@ -97,7 +97,7 @@ VAR partienHerausfordererGuenter = 0
 
 === bot_herr_hartmann_erst ===
 ~ getroffenBotHerrHartmann = true
-Ein Mann im Jackett blättert in einem dicken Heft voller Varianten. #sprecher:erzaehler
+Ein Mann mit Glatze, Brille und weißem Bart im grünen Pullover holt ein dickes Heft voller Varianten hervor und blättert darin. #sprecher:erzaehler
 Hartmann. Ich unterrichte Eröffnungen. Zwanzig Züge Theorie kenne ich auswendig, solange du sie mitspielst. Weichst du ab, bin ich auf mich gestellt. #sprecher:botHerrHartmann #stimmung:laechelt
 Als Student habe ich jede Partie aus den alten Turnierbüchern nachgespielt, eine nach der anderen. #sprecher:botHerrHartmann #stimmung:laechelt
 Nur wenn die Theorie endet, werde ich unsicher. Im Mittelspiel helfen keine Notizen mehr. #sprecher:botHerrHartmann #stimmung:laechelt
@@ -195,7 +195,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_david_erst ===
 ~ getroffenBotDavid = true
-Ein Mann mit Kopfhörern um den Hals wippt leise zu einer Melodie, die nur er hört. #sprecher:erzaehler
+Ein Mann in violettem Pullover und hellblauer Hose wippt leise zu einer Melodie, die nur er hört. #sprecher:erzaehler
 David. Willkommen! Ich suche Platten, die keiner kennt, und am Brett Züge, die schön klingen. #sprecher:botDavid #stimmung:laechelt
 Mein Vater hatte ein Schachbrett und einen Plattenspieler, mehr brauchte er nicht. Ich habe beides geerbt. #sprecher:botDavid #stimmung:laechelt
 Manchmal suche ich so lange den schönen Zug, dass ich den einfachen überhöre. Meine Schwester Samira malt diese Woche die Schleuse in Lockport, sie opfert noch lieber als ich. #sprecher:botDavid #stimmung:laechelt
@@ -293,7 +293,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_igor_erst ===
 ~ getroffenBotIgor = true
-Ein breiter Mann zählt halblaut vor sich hin und hakt Zahlen auf einer Liste ab. #sprecher:erzaehler
+Ein schlanker junger Mann mit blondem Haar und türkisem Hemd zieht eine Liste aus der Hosentasche, zählt halblaut vor sich hin und hakt Zahlen ab. #sprecher:erzaehler
 Igor, Hafenmeister. Ich zähle Kisten. Was auf keiner Liste steht, gehört mir. #sprecher:botIgor #stimmung:laechelt
 Am Brett ist es genauso. Ein Bauer, der allein steht, ist Fracht ohne Besitzer. Ich nehme ihn. #sprecher:botIgor #stimmung:laechelt
 Meine Frau Miriam sagt, ich soll erst schauen, ob der Bauer vergiftet ist. Manchmal höre ich zu spät auf sie. #sprecher:botIgor #stimmung:laechelt

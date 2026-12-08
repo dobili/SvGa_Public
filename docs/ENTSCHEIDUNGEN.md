@@ -9819,3 +9819,14 @@ wirkte von hinten nackt, deshalb ist die Jacke dort dunkler und das Haar länger
 Kleidung nicht zum Text passt (Ray, Ella, Albrecht, Erik, David und weitere), brauchen neue
 PixelLab-Figuren; die Aufträge stehen in der PixelLab-Mappe für den Autor. Ein Rettungsring der
 Fähre wich der neuen Kajüte. Der Dachboden-Test spielt die Probe am Brett jetzt mit.
+
+## Text folgt dem Figurenbild (8.12.2026, Entscheidung des Autors; 0.3.157)
+
+Bei 16 Figuren beschrieb der Dialog ein anderes Aussehen als das fertige PixelLab-Bild (Spieltest
+Akt 2 bis 4). Die Bilder folgen den Prompts des Autors; die Texte waren unabhängig davon
+entstanden. Statt 18 Figuren neu zu erzeugen, beschreibt der Text jetzt das Bild (de und en): Ray
+im besten Filzhut, Haraldsen im Norwegerpullover statt in Uniform, Holloway mit Sonnenschild und
+Karte, Céleste mit Kopfhörern auf dem Kopf, der Kapitän mit weißer Mütze (die Ersatzmütze, die er
+dem Helden schenkt, bleibt blau wie das Fundbild), die Bots nach ihrem Bild; kleine Gegenstände
+holen sie im Text hervor. Gideon blieb, „hält das Blatt“ ist Handlung. Offen: Erik wirkt im Bild
+wie ein Mädchen, der Text sagt „junger Mann“.

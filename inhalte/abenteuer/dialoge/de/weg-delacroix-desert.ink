@@ -47,7 +47,7 @@ VAR finchLaeuferBGezaehlt = false
     -> END
 }
 ~ hollowayGetroffen = true
-Eine Frau mit Strohhut füllt am Wanderschild ihre Flasche an einem Rohr, aus dem ein dünner Strahl kommt. #sprecher:erzaehler
+Eine Frau mit Sonnenschild-Mütze und violetter Jacke füllt am Wanderschild ihre Flasche an einem Rohr, aus dem ein dünner Strahl kommt. #sprecher:erzaehler
 Wer angreift, braucht mehr Figuren am König als der Verteidiger. Sonst ist es kein Angriff, sondern ein Ausflug. #sprecher:holloway #stimmung:laechelt
 Gilt auch fürs Wandern. Mehr Wasser als Weg. #sprecher:holloway #stimmung:lacht
 -> END
@@ -422,6 +422,6 @@ Unter seinem Fuß ist ein Feld eingebrannt. #sprecher:erzaehler
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === holloway_unterwegs ===
-Mrs. Holloway sitzt auf einer Bank zwischen den Kakteen, den Strohhut auf dem Knie, und trinkt aus ihrer Flasche. #sprecher:erzaehler
-Wasser holen ist für morgens. Jetzt wird getrunken. #sprecher:holloway #stimmung:lacht
+Mrs. Holloway sitzt auf einer Bank zwischen den Kakteen, den Sonnenschild tief in der Stirn, und liest in ihrer Landkarte. #sprecher:erzaehler
+Wasser holen ist für morgens. Jetzt wird Karte gelesen. #sprecher:holloway #stimmung:lacht
 -> END

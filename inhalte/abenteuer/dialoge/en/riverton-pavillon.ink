@@ -348,7 +348,7 @@ The table doesn't talk either. Maybe that's why. #sprecher:tamsin #stimmung:nach
 
 === ray_erstes_treffen ===
 ~ rayGetroffen = true
-{angesprochen:An elderly man in a bus driver's cap comes up to you, two pieces still in his hand.|An elderly man in a bus driver's cap patiently sets up the pieces.} #sprecher:erzaehler
+{angesprochen:An elderly man in his best brown felt hat comes up to you, two pieces still in his hand.|An elderly man in his best brown felt hat patiently sets up the pieces.} #sprecher:erzaehler
 Ray. Drove a bus for thirty years, played here for sixty, both on a schedule. #sprecher:ray #stimmung:laechelt
 {reiheTamsinBestanden: -> ray_reihe}
 -> ray_erst_tamsin

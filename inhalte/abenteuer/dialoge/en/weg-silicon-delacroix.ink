@@ -187,7 +187,7 @@ In the sand by the levee lies a shell with a small round hole, as if made for a 
 
 === kapitaen_erstes ===
 ~ kapitaenGetroffen = true
-At the helm stands a man with a white beard and a blue cap. He nods toward the cabin wall. #sprecher:erzaehler
+At the helm stands a man with a white beard and a white cap. He nods toward the cabin wall. #sprecher:erzaehler
 Fall, Amadou Fall. You want to see the board. #sprecher:kapitaen #stimmung:laechelt
 Everyone wants to see the board. #sprecher:kapitaen #stimmung:laechelt
 My predecessor left it to me, with three words: To move, win. In thirty years nobody has solved it. #sprecher:kapitaen #stimmung:nachdenklich
@@ -210,7 +210,7 @@ He points to the cord above the helm. #sprecher:erzaehler
 Pull. Hard. #sprecher:kapitaen #stimmung:laechelt
 A deep note rolls across the water. On a fishing boat far off, someone waves back. #sprecher:erzaehler
 ~ gibFund("kapitaensmuetze")
-He pulls a second blue cap from his jacket pocket and puts it on your head. #sprecher:erzaehler
+He pulls a blue cap from his coat pocket and puts it on your head. #sprecher:erzaehler
 That one's yours now. Mine stays where it is. #sprecher:kapitaen #stimmung:laechelt
 -> END
 

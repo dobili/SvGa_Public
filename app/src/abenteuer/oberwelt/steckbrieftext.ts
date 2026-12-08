@@ -26,31 +26,23 @@ const FAMILIEN: readonly (readonly [string, string])[] = Object.entries(
 ).sort((a, b) => b[0].length - a[0].length);
 
 /**
- * Der Eröffnungsname im Steckbrief in der Spielsprache: im Deutschen die Familie übersetzt
- * (inhalte/de/eroeffnungsfamilien.json), die Variante bleibt englisch (Entscheidung R12, wie
- * schach/theorienamen.ts). Warum (Spieltest Akt 3 und 4): Die Lupe zeigte „Queen's Gambit Declined“.
- * Beispiel: „praxis:Queen's Gambit Declined“ → „Abgelehntes Damengambit“; „Italian Game: Two
- * Knights“ → „Italienische Partie: Two Knights“; Englisch bleibt, wie es ist.
- */
-export function eroeffnungsname(wert: string): string {
-  const name = wert.replace(PRAXIS, "");
-  if (spielsprache() !== "de") return name;
-  const treffer = FAMILIEN.find(([englisch]) => name.startsWith(englisch));
-  return treffer ? treffer[1] + name.slice(treffer[0].length) : name;
-}
-
-/**
  * Name einer Eröffnung des Steckbriefs in der Sprache des Spiels (Schlussrunde 8.12.2026: die Lupe
- * zeigte die englischen Lichess-Namen). Warum eigene Texte statt der Eröffnungsbänder der App:
- * Die Lupe zeigt vor der Partie, die Bänder laden erst mit dem Praxisbuch.
- * Eingabe: Wert aus gegner.json, etwa „praxis:French Defense“ oder „Italienisch“.
- * Ausgabe: „Französische Verteidigung“ (englisch „French Defense“); ohne Text der Wert selbst.
+ * zeigte die englischen Lichess-Namen, etwa „Queen's Gambit Declined“). Erst ein eigener Text des
+ * Spiels (steckbrief.eroeffnungsname.*), sonst im Deutschen die Familie übersetzt
+ * (inhalte/de/eroeffnungsfamilien.json), die Variante bleibt englisch (Entscheidung R12, wie
+ * schach/theorienamen.ts). Warum eigene Texte statt der Eröffnungsbänder der App: Die Lupe zeigt
+ * vor der Partie, die Bänder laden erst mit dem Praxisbuch.
+ * Beispiel: „praxis:French Defense“ → „Französische Verteidigung“; „Italian Game: Two Knights“ →
+ * „Italienische Partie: Two Knights“; ohne Text und Familie der Wert selbst; Englisch bleibt.
  */
 export function eroeffnungsname(wert: string): string {
   const name = wert.replace(PRAXIS, "");
   const schluessel = `steckbrief.eroeffnungsname.${name.toLowerCase().replace(/[^a-z]/g, "")}`;
   const text = tSpiel(schluessel);
-  return text === schluessel ? name : text;
+  if (text !== schluessel) return text;
+  if (spielsprache() !== "de") return name;
+  const treffer = FAMILIEN.find(([englisch]) => name.startsWith(englisch));
+  return treffer ? treffer[1] + name.slice(treffer[0].length) : name;
 }
 
 /**

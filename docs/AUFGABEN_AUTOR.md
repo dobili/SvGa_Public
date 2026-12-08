@@ -1214,3 +1214,6 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Floskeln: „Ich suche die Stelle, an der die Partie gekippt ist.“ / „Ich zähle die Patzer. Keine Sorge, nicht laut.“ / „Ich schaue, wo es besser gegangen wäre.“ / „Ungenauigkeiten sammle ich wie Briefmarken.“ / „Ich suche auch die guten Züge. Die gibt es immer.“ / „Manche Züge lese ich zweimal. Das ist kein schlechtes Zeichen.“ / „Ich merke mir, was du gut gemacht hast. Das vergisst man so leicht.“ / „Ein alter Mann braucht etwas länger. Dafür sieht er mehr.“
       Prüfe: Klingen die Sätze nach Ambrose? Passt der Takt? Antwort etwa „N3420 ok“ oder
       „N3420: Takt langsamer“ oder einzelne Sätze ändern.
+- [ ] N3313. **Bahnhof Riverton:** Unter dem Bogen des Uhrturms, wo du in den Bahnhof gehst, ist
+      jetzt eine zweiflügelige Holztür mit kleinen Fenstern und Messinggriffen statt des großen
+      Sprossenfensters. Sieht es wie ein Eingang aus?

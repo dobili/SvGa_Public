@@ -234,3 +234,20 @@ Nachtrag (8.12.2026 abends):
   hängt schief“. Offen für später: Werkstatt-Schild Riverton („Reparatur am selben Tag“), Trainingszentrum
   Ironwood, Musikhaus Port Delacroix, Heimatmuseum (über der Tür; im Innenraum liegt die Tür in der
   Südwand), Whitlock-Duval in der Werkstatt Port Delacroix.
+
+## Bahnhof Riverton: Tür statt Fenster (8.12.2026 abends, Befund des Autors)
+
+- Der Auslöser `bahnhofTuer` (35/36, 18) lag richtig unter dem Bogen des Uhrturms, das Bild `rv8Bahnhof`
+  (`spiel/eigene/riverton_bahnhof.png`) zeigte dort aber ein Sprossenfenster mit grüner Brüstung. Jetzt
+  steht unter dem Oberlicht eine zweiflügelige Holztür mit Glasfeldern, Messinggriffen und Schwelle
+  (privat `werkzeuge/bahnhof_tuer_0812.py`, Bild x 160 bis 191, y 186 bis 223). Gilt für alle fünf
+  Fassungen (gleiches Bild); Karten neu gezeichnet. tuerschwelle und durchgangsmitte 0 Befunde;
+  uebergangsbilder meldet nur den Absperrbock vor dem Pavillon (Fassungen tische-kaputt, trainingszentrum,
+  unterschriften, Ankunftsfeld 40,54), der schon vorher dort stand.
+- Neue Prüfung `pipeline/abenteuer/tuerbild.py`: Glasanteil und Brüstung über jedem Türauslöser in einen
+  Innenraum (147 Stellen). Verdacht ab Glas 0,25 und Brüstung 22 px; der Bahnhof vorher lag bei 0,31 und
+  28 px, Glastüren bis 18 px. Die heutigen Verdachtsfälle (Halle Capital Arena, Diner Desert–Summit,
+  Plattenladen Silicon Bay, Raststätte Crossroads) sind echte Türen mit Oberlicht oder Stufen, in
+  GEPRUEFT mit Grund. Weitere Fenster statt Türen gibt es nicht; auch die Glastüren mit dem höchsten
+  Glasanteil (Polizei, Post, Feuerwache, Lobby, Waschsalon, Diner Maple Falls) habe ich am Bild geprüft.
+  Dauertest `test_abenteuer_tuerbild.py` mit SVGA_PRIVAT (15 Sekunden).

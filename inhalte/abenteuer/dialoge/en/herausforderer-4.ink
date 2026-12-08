@@ -514,7 +514,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 ~ getroffenBotLeyla = true
 Behind the shop's game table a woman is setting up pieces as if showing a child a fork. #sprecher:erzaehler
 Welcome to “Bim Bum”. I'm Leyla. Costumes, games and chess, everything that's fun. #sprecher:botLeyla #stimmung:lacht
-I see tactics instantly, the way other people see colors. Fork, skewer, pin, bam. #sprecher:botLeyla #stimmung:laechelt
+I see tactics quickly, the way other people see colors. Fork, skewer, pin, bam, when there is one. #sprecher:botLeyla #stimmung:laechelt
 Only when things get quiet do I lose the thread. My husband Simon plays in the pavilion in the evenings, he looks for the beautiful moves. I find the fast ones. #sprecher:botLeyla #stimmung:laechelt
 -> bot_leyla_rat ->
 -> bot_leyla_angebot

@@ -299,7 +299,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 ~ getroffenBotPia = true
 Eine junge Frau dreht eine Schachdame zwischen den Fingern wie einen Glücksbringer. #sprecher:erzaehler
 Ich bin Pia. Das ist meine Dame. Sie ist die Beste auf dem Brett, und sie weiß es. #sprecher:botPia #stimmung:laechelt
-Sobald der Weg frei ist, greift sie an. Bumm. #sprecher:botPia #stimmung:laechelt
+Wenn der Weg frei ist, greift sie an. Bumm. Gegen starke Leute ist er selten frei. #sprecher:botPia #stimmung:laechelt
 Jakob will sie immer abtauschen. Manchmal tausch ich sie aus Versehen selbst. Und wenn jemand sie wegjagt, weiß ich nicht mehr, was ich wollte. #sprecher:botPia #stimmung:laechelt
 -> bot_pia_rat ->
 -> bot_pia_angebot

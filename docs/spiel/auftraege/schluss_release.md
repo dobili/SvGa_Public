@@ -309,3 +309,10 @@ Schluss: eine zweite Bau-Einstellung für den Zweig beta im Dashboard. Rückfrag
   0,3; bei zehn Partien zu wacklig für eine feste Grenze). Zeile jetzt „Ich mache die üblichen
   Fehler, mal kleine, mal größere.“ (de und en); der Eintrag in ansagen.json entfällt, die Zeile
   trifft keines der Prüfmuster (`ansage`: 88 Zeilen, 0 Befunde).
+- **Stichprobe 1200** (`ANSAGE_E=1200`, 10 Partien je Gegner): 29 von 31 erfüllt. Verfehlt: Pia
+  „Sobald der Weg frei ist, greift sie an“ (0,6 Schachs je Partie, Grenze 1,0; gegen 800: 1,4) und
+  Leyla „Taktik sehe ich sofort … Gabel, Spieß“ (Gabel in 0,3 der Partien, Grenze 0,4; gegen 800:
+  0,6). Gegen stärkere Leser kommen beide seltener dazu; ihre Stärke bleibt. Zeilen ehrlicher:
+  Pia „Wenn der Weg frei ist, greift sie an. Bumm. Gegen starke Leute ist er selten frei.“, Leyla
+  „Taktik sehe ich schnell … zack, wenn eine da ist.“ (de und en); Grenzen nach beiden Messungen
+  (Pia 0,5, Leyla 0,25), beide erfüllt.

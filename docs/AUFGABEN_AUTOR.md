@@ -979,6 +979,13 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Glas, Metall usw. Das Fenster nach dem Clubkampf sagt jetzt „Clubnadel für Schachakademie
       Silicon Bay, Stufe Gold!“ statt „Goldnadel …“, das Tagebuch „Nadel, Stufe Gold“. Dazu nennt die
       Turnierleiterin beim Schnee- und Strandturnier den Preis („die Karte Kühler Kopf“).
+- [ ] N3407. **Spaß-Bots ziehen nicht mehr ohne Not den König (App und Schach-Abenteuer):** Schon
+      umgesetzt, Widerspruch genügt. Kiki, Onkel Otto, Tante Hilde und Bodo spielen einen Teil ihrer
+      Züge zufällig; bisher war jeder legale Zug gleich wahrscheinlich, deshalb kamen Züge wie
+      1. e4 e5 2. Sf3 Ke7 oft vor. Jetzt sind Königszüge ohne Schach und außerhalb des Endspiels
+      selten, Figuren entwickeln, rochieren und schlagen häufiger. Die Stärke bleibt gemessen fast
+      gleich (der Zufallszug verliert im Mittel 4,3 statt 4,5 Bauern). Ansehen: eine Partie gegen
+      Kiki unter Spielen oder einen Spaß-Bot im Abenteuer.
 ### Schlussrunde: Logik der Akte 3 und 4 (8.12.2026, Helfer schluss/logik-akt34)
 
 - [ ] N3200. **Rückfrage: Partien kosten Spielzeit.** Bisher stand die Spieluhr während Partien;

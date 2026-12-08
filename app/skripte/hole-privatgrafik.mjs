@@ -29,9 +29,10 @@ const REPOSITORY = "github.com/dobili/schach-abenteuer-inhalte";
 /** Baut Cloudflare gerade die Leser-App (Zweig main)? */
 const LESER_APP = process.env.WORKERS_CI_BRANCH === "main";
 /**
- * Ordner des privaten Repositorys, aus denen der Paketbau liest: spiel/ (Paket, Musik, Figuren)
- * und die Grafikpakete, auf die die Möbel mit `quelle` zeigen (inhalte/abenteuer/moebel). Kommt
- * ein neues Grafikpaket dazu, gehört es hierher; der Dauertest hole-privatgrafik.test.ts prüft das.
+ * Ordner des privaten Repositorys, die der Bau liest: spiel/ (Paket, Musik, Figuren), die
+ * Grafikpakete, auf die die Möbel mit `quelle` zeigen (inhalte/abenteuer/moebel), und werbung/
+ * (Bildschirmfotos der Webseiten, skripte/kopiere-werbebilder.mjs). Kommt ein neuer Ordner dazu,
+ * gehört er hierher; der Dauertest paket/privatgrafik.test.ts prüft Möbel und Werbebilder.
  */
 export const ORDNER_FUER_DAS_PAKET = [
   "spiel",
@@ -40,6 +41,7 @@ export const ORDNER_FUER_DAS_PAKET = [
   "modern-farm",
   "modern-office",
   "hafen-16",
+  "werbung",
 ];
 
 /** Ohne Grafik weiter (Platzhalter), außer beim Bau der Leser-App: dort Abbruch. */

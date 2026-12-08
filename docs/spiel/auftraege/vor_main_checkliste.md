@@ -28,7 +28,7 @@ Zuruf des Hauptchats) und danach B8 bis B10.**
 | A7 Lizenzen | erledigt | Neuzugänge seit 3.12. geprüft, kein Befund (Gemini-Schnittstelle auf der Lizenzseite, 442 von 442 Geräuschen in HERKUNFT, Fairy-Stockfish, Grafikpakete). Offen wie bisher nur Winterwald (Maru). |
 | B1 Freigabe | **beim Autor** | Durchspielen steht aus. Empfehlung: mit dem Spieltest-Stand 0.3.159 und `DURCHLAUF_STAND` je Akt, Befunde wie bisher als Text. |
 | B2 F1 und F2 | F2 erledigt, **F1 beim Autor** | Empfehlung weiter „verborgen lassen“, dann vor dem Schritt den Reiter in der Fassung für main verbergen (ein Schalter, umsetzbar in wenigen Minuten, sobald F1 entschieden ist). |
-| B3 main nach beta | erledigt | nichts nachzuholen. |
+| B3 main nach beta | erledigt (Nachtrag) | main bekam am 8.12. ef30d9f1 (Buchseiten 0.3.56); auf `schluss/release` eingemischt, beta-Fassung bei Konflikten. `pruefe-vor-main` mit 0.3.160: alles „ok“. |
 | B4 Cloudflare | **beim Autor** | `GRAFIK_TOKEN` für die Produktion prüfen, Build-Befehl nach F1, `NODE_VERSION` 22. Neu: Die roten Bauten von beta seit 7.12. kamen sehr wahrscheinlich vom vollen Klon des privaten Repositorys (3,3 GB); mit Teilklon liefen die Bauten von `schluss/release` grün. Rückfrage Q-CF1 in AUFGABEN_AUTOR. |
 | B5 Versionsnummer | offen (Schritt) | Empfehlung weiter 0.4.0; in dieser Runde bewusst nicht erhöht. Versionsnotizen bis 0.3.159 im Entwurf. |
 | B6 Prüfungen | erledigt bis auf CI | `npm run build` und `build:veroeffentlichung` grün, Leserfassungstest grün, Typen grün. CI auf dem Freigabestand ganz grün abwarten. |

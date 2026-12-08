@@ -167,3 +167,31 @@ Kinderberichte mit den Szenennummern.
   Kopf“); besaß man die Karte schon, kam keine Meldung. Ebenso beim Strandturnier („die Karte
   Auszeit“). (c) Saloon: „Hinter dem Tresen ist nichts mehr“ statt „nur noch Staub“ (Pruitt hat
   bis in die Ecken gefegt).
+
+## Vorrang: Spaß-Bots ziehen ohne Not den König (Gesamtspieltest Akt 1, Bündel A)
+
+- **Befund:** In 46 von 62 Herausfordererpartien zogen Spaß-Bots per Zufallszug früh den König
+  (1. e4 e5 2. Sf3 Ke7); `engine/zufallszug.ts` wählte gleichverteilt.
+- **Umsetzung (erledigt):** gewichtete Wahl (`GEWICHT`): Königszug ohne Schach, ohne Rochade und
+  außerhalb des Endspiels 0,02; Rochade, Entwicklung einer Leichtfigur von der Grundreihe und
+  Schlagzug je 3; sonst 1. Im Schach und im Endspiel (höchstens 4 Figuren außer Bauern und Königen)
+  zieht der König normal.
+- **Test:** Gewichte je Zugart; über 20 zufällige Partien zu 30 Halbzügen (über 10 000 Züge) sind
+  Königszüge ohne Not unter 1 % (gleichverteilt gut 5 %).
+- **Messlauf** (`engine/zufallszug.messung.ts`, Stockfish, alle Züge bewertet, Verlust je Zug
+  höchstens 10 Bauern): 200 Stellungen, Tiefe 10: Verlust je Zufallszug gleichverteilt 4,53 Bauern,
+  gewichtet 4,29 Bauern (−5 %); 60 Stellungen, Tiefe 8: 4,19 gegen 4,02. Die Stärke der Spaß-Bots
+  bleibt damit etwa gleich (Grenze im Messlauf ±25 %).
+
+## Nach 0.3.160 (beta e5771777 eingemischt)
+
+- **Teilklon holt `werbung/` (erledigt):** Die neuen Webseiten setzen ihre Bilderreihen aus
+  `werbung/` im privaten Repository ein; der Teilklon checkte den Ordner nicht aus, die Seiten
+  hätten bei Cloudflare ohne Bilder gebaut. Ordner ergänzt (22 Dateien), Dauertest ergänzt.
+- **B3 main nach beta (erledigt auf `schluss/release`):** main hat seit dem 8.12. den Commit
+  ef30d9f1 (Buchseiten, 0.3.56). Fast alle Dateien sind in beta gleich oder neuer; bei Konflikten
+  gilt die Fassung von beta (Spiel in der App, Version 0.3.160). Neu kommt nur
+  `skripte/hole-werbebilder.mjs` (auf main statt des Teilklons, auf beta ungenutzt).
+  `pruefe-vor-main.mjs` danach: alle Punkte „ok“ (0.3.160 über 0.3.56, alles von main enthalten,
+  Spielpaket 0.3.160-20468f12, echte Grafik).
+- **Größenbudget 0.3.160:** 33,0 von 35 MB (vorab höchstens 24,6 MB); vorher 31,4.

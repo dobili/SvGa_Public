@@ -39,4 +39,10 @@ describe("Privatgrafik: Teilklon", () => {
     const fehlend = [...ordner].filter((name) => !ORDNER_FUER_DAS_PAKET.includes(name));
     expect(fehlend).toEqual([]);
   });
+
+  it("enthält den Ordner der Werbebilder, den kopiere-werbebilder.mjs liest", () => {
+    const skript = readFileSync(join(process.cwd(), "skripte", "kopiere-werbebilder.mjs"), "utf8");
+    expect(skript).toContain("quelle/werbung");
+    expect(ORDNER_FUER_DAS_PAKET).toContain("werbung");
+  });
 });

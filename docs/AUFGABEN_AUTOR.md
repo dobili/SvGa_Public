@@ -1165,3 +1165,6 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Holzpfahl (Lastkahn Ashford Belle), und an jeder Laterne in Riverton hängt ein kleines
       weißes Plakat „Perfect Move Park“ mit blauem Kopf. In der Bibliothek von Cedar Creek hängt
       neben dem Fenster schief ein kleines Schild „Bitte flüstern“. Passen Schilder und Plakate?
+- [ ] N3313. **Bahnhof Riverton:** Unter dem Bogen des Uhrturms, wo du in den Bahnhof gehst, ist
+      jetzt eine zweiflügelige Holztür mit kleinen Fenstern und Messinggriffen statt des großen
+      Sprossenfensters. Sieht es wie ein Eingang aus?

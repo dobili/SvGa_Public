@@ -119,6 +119,13 @@ lageangabe, ortstreue, auftritt, ansage) meldeten am Stand 0.3.159 je 0 offen.
 - 7 Slick: erste Zeilen mit `{angesprochen:…|…}`; kommt er selbst, lässt er seine Partie stehen und ruft über die Schulter zurück.
 - Offen für S3: 1 Blechschild am Anleger, 2 Perfect-Move-Plakate an den Laternen (kein passendes Bild im Katalog).
 
+## textgegenstand, Akt 2 und 3 (8.12.2026, bis 19:15 UTC)
+
+- Werkzeug von S5 (schluss/spieltest) eingemischt. Stand vorher: 94 offen gesamt, 47 in Akt 2/3. Stand jetzt: 81 offen gesamt.
+- Text angepasst: Das Blatt liegt auf dem Schalter, nicht auf einer Kiste (Antiquariat). Mira stützt sich auf den Tisch bzw. lehnt sich an den Tisch, statt sich zu setzen (Garage). Die Nadel liegt auf dem Tisch, nicht auf einem Ölkanister.
+- Geprüft mit Grund (textgegenstand_geprueft.py): Laterne des Helden (4 Stellen), Bus hupt (nur zu hören), Güterzug fährt vorbei, Imogens Glocke „für jeden Kahn“, Erinnerung an die Kähne, Okoros Kiste aus dem Keller (2).
+- Offen in Akt 2/3, meist Bildwünsche (Schilder, Wagen, Bus, Plakate, Tafeln) für S3: Anleger-Blechschild, Plakate an den Laternen, Werkstatt- und Trainingszentrum-Schilder, schwarzer Wagen und Lieferwagen beim Kauf des Werks, Bus an der Raststätte, Tafeln am Signal und Wegweiser, Schilder an Türen (Tankstelle, Serverraum, Brückenwärter), Salon-Tafel auf der Fähre; Ambrose „sitzt auf einem Ölkanister“ (Garage).
+
 ## Offen (mit Grund)
 
 - Beleuchtete Fenster nachts: bräuchte je Gebäudebild die Lage der Fenster (Bildarbeit), nicht in diesem Auftrag.

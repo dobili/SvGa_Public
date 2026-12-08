@@ -138,7 +138,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "desert-springs-aussen:{~Am Motel „Zur Quelle“ summt",
         "desert-springs-garage:Als es dunkel wird, kommt", "desert-springs-garage:Draußen reden sie noch.",
         "desert-springs-garage:Durch das offene Tor hört",
-        "desert-springs-garage:Mira setzt sich. Ihre Füße",
+        "desert-springs-garage:Mira lehnt sich an den T",
         "desert-springs-garage:Mira wirft dir die bessere", "desert-springs-garage:Mira hockt auf einem",
         "desert-springs-garage:Mira ist vom Reifenstapel", "desert-springs-garage:Mira sieht herüber, ob ihr",
         "desert-springs-garage:Dot ist siebzig und trägt Lockenwickler",

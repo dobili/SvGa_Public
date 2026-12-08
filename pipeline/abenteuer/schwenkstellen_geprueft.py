@@ -106,6 +106,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
     "im Bild": (
         "capital-arena-halle:Nova gibt dir noch einmal die", "capital-arena-halle:Nova sitzt noch an Tisch",
         "capital-arena-halle:Nova gibt dir die Hand. Ihre",
+        "capital-arena-halle:Über der Bühne hängt ein langes",  # Auslöser „banner“ liegt auf der Bühne
         "capital-arena-halle:Die Turnierleiterin ruft eine", "capital-arena-halle:{angesprochen:Die",
         "capital-arena-halle:Am Pressetisch sitzt Dr. Lin",
         "capital-arena-halle:Nova geht nach vorn. Allein.", "capital-arena-halle:Dr. Lin legt die Mappe auf",

@@ -358,3 +358,12 @@ Arbeitsbaum, „nachher“ der aktuelle Stand; Lesestärke 800.
   keinen `#gehe` des Helden oder der Begleiter zur Figur; das Ansprechen (ansprechschicht.ts) lässt
   nur die Figur zum Helden gehen. Welcher Ablauf den Helden hinter die Theke führt, ist ohne
   Szenennummern nicht sicher; Rückfrage an den Hauptchat.
+
+## Theke: Ansprechen über den Tresen (8.12.2026, Spieltest S1, Hector)
+
+Ursache: Hector steht auf 6,3 hinter der Theke, das Feld davor (6,4) ist Theke; erreichbar war er
+nur von der Seite (7,3), Kopf an Kopf. Abhilfe in `oberwelt/ausloeserebene.ts` (`ueberTheke`):
+Ist das Feld vor dem Helden gesperrt (Sperrkarte, `kachel` = frei), trifft er eine Figur oder einen
+Statisten zwei Felder weit. Dinge (Typ `ausloeser`) nicht, damit man nicht über Möbel hinweg Bretter
+oder Türen auslöst. `szene.ts` gibt `this.sperren.kachel` an `meldeschritt`. Drei neue Tests in
+`ausloeserebene.test.ts`; oberwelt 127 Dateien, 748 Tests grün, tsc und eslint sauber.

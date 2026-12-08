@@ -689,7 +689,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_frau_albrecht_erst ===
 ~ getroffenBotFrauAlbrecht = true
-Eine Dame mit offenem weißem Haar in karierter Bluse betrachtet den Pavillon, als wäre er ein Gemälde. #sprecher:erzaehler
+Eine Dame mit offenem weißem Haar in dunkelroter Bluse dreht sich vom Pavillon zu dir um, als hätte sie eben ein Gemälde betrachtet. #sprecher:erzaehler
 // Spieltest P6 Akt 2 (8.12.2026): Nach dem Montag stehen Bildschirmtische im Pavillon; sie schwärmt
 // dann von dem, was war.
 {rivertonMontagGesehen:Albrecht, angenehm. Er war so hübsch, der Pavillon. Jetzt leuchtet er nur noch.|Albrecht, angenehm. Ist er nicht hübsch, der Pavillon?} #sprecher:botFrauAlbrecht #stimmung:laechelt

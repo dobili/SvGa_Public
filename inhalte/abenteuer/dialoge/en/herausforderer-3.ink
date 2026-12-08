@@ -689,7 +689,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_frau_albrecht_erst ===
 ~ getroffenBotFrauAlbrecht = true
-A lady with loose white hair in a checked blouse is studying the pavilion as if it were a painting. #sprecher:erzaehler
+A lady with loose white hair in a dark red blouse turns from the pavilion to you, as if she had just been studying a painting. #sprecher:erzaehler
 // Spieltest P6 Akt 2 (8.12.2026): Nach dem Montag stehen Bildschirmtische im Pavillon; sie schwärmt
 // dann von dem, was war.
 {rivertonMontagGesehen:Albrecht, pleased to meet you. It was so pretty, the pavilion. Now it only glows.|Albrecht, pleased to meet you. Isn't it pretty, the pavilion?} #sprecher:botFrauAlbrecht #stimmung:laechelt

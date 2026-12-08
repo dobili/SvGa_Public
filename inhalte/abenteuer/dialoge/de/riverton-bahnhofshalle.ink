@@ -373,5 +373,5 @@ Auf der Bank neben {harlanGetroffen:Mr. Harlan|dem Mann mit der Lupenbrille} lie
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === harlan_unterwegs ===
 Mr. Harlan sitzt draußen auf der grünen Bank unter dem Stationsschild und zieht seine Taschenuhr auf. #sprecher:erzaehler
-Die große Uhr geht ohne mich. Das muss sie lernen. #sprecher:harlan #stimmung:laechelt
+{~Die große Uhr geht ohne mich. Das muss sie lernen.|Hier draußen tickt sie lauter. Oder ich höre besser.} #sprecher:harlan #stimmung:laechelt
 -> END

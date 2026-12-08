@@ -79,12 +79,12 @@ The dirt road beside the tracks ends at a red-brick station. It starts to rain. 
 === ankunft ===
 // Kapitel 18: laut, nass, lebendig. Musik und Regen kommen von der Karte (riverton, regen).
 ~ ankunftRivertonGesehen = true
-Riverton smells of rain on stone. Brick, red and sooty, fire escapes, chimneys that nothing comes out of anymore. #sprecher:erzaehler
-A bus honks. Someone shouts across the street for an Earl. #sprecher:erzaehler #schwenk:held
+Riverton smells of rain on stone. Beyond the park, terraced houses of brick, red and sooty. #sprecher:erzaehler #schwenk:rv01ReihenhausZiegel
+Somewhere a bus honks. Someone shouts across the street for an Earl. #sprecher:erzaehler
 Two kinds of music come out of two windows and argue. #sprecher:erzaehler
-I was born here. Well, almost. #sprecher:juno #stimmung:froh
+I was born here. Well, almost. #sprecher:juno #stimmung:froh #schwenk:held
 My cousin. She was born here. #sprecher:juno #stimmung:froh
-On every lamppost a poster, clean and glossy against the wet stone: “Perfect Move Park. Chess for everyone. No waiting.” #sprecher:erzaehler #schwenk:mf4Laterne
+Juno reads out from her phone what her cousin sent: “Perfect Move Park. Chess for everyone. No waiting.” The ad is everywhere here, she writes. #sprecher:erzaehler
 No waiting. As if the waiting weren't the best part. #sprecher:ambrose #stimmung:laechelt
 // Wiedereinstieg (20.11.2026): Wer nach einer Pause mit Akt 2 beginnt, hört hier, worum es geht.
 {nadelCedarCreek > 0:
@@ -110,7 +110,7 @@ Back onto the dirt road along the railway embankment. The train would be faster,
     -> kanalweg_heim
 }
 {nadelRiverton > 0:
-    The towpath along the canal leads to Ironwood. It's far on foot; by bike it's quicker. #sprecher:erzaehler
+    The towpath along the canal leads to Ironwood. It's a good walk. #sprecher:erzaehler
     // Spieltest Akt 2 (8.12.2026, Bündel G): Wer schon in Ironwood war, hört keinen Erstbesuch.
     {not abschiedGesehen and not ankunftIronwoodGesehen:
         Ironwood. They say the air there smells of iron. #sprecher:ambrose #stimmung:laechelt
@@ -291,8 +291,8 @@ They don't make mistakes. That's the point. #sprecher:victor #stimmung:bitter
 - bildschirmtischeGesehen: -> bildschirmtische_wieder
 }
 ~ bildschirmtischeGesehen = true
-Six tables stand in a row on the lawn, white, with screens glowing {wetter == "schnee":in the driving snow|in the rain}. Over each one a little glass roof. #sprecher:erzaehler #musik:konzern.flaeche
-A game is running on one of them. Nobody is sitting in front of it. #sprecher:erzaehler
+Tables with screens stand on the lawn, {wetter == "schnee":in the driving snow|in the rain}.{nadelIronwood >= 1: One of the screens is shattered.} #sprecher:erzaehler #musik:konzern.flaeche
+Games are running on the others. Nobody is sitting in front of them. #sprecher:erzaehler
 The pieces move by themselves, like water running down a slope. #sprecher:erzaehler
 * [“Ambrose?”]
     He doesn't turn around. #sprecher:erzaehler

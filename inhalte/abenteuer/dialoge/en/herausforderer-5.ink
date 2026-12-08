@@ -493,7 +493,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_johanna_erst ===
 ~ getroffenBotJohanna = true
-A young woman stops her skateboard with her heel and jumps off. #sprecher:erzaehler
+A young woman with scraped knees comes over, hands in her pockets. #sprecher:erzaehler
 Yo! Johanna. I came over from Ironwood for the weekend because the square here is nice and smooth. #sprecher:botJohanna #stimmung:lacht
 At the board I leave my king in the center and storm forward with the pawns. Looks wild. It is. #sprecher:botJohanna #stimmung:lacht
 My sister Jana lives in the blue townhouse in Ironwood and dreams of beautiful moves. I dream of going forward. #sprecher:botJohanna #stimmung:laechelt

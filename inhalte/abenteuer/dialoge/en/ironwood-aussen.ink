@@ -74,12 +74,12 @@ VAR ablauf = "szene"
 // einem langsamen Schlag, dazu das Fauchen des Hochofens in Abständen; Lichtwechsel orange.
 Ironwood is gray. Not ugly. #sprecher:erzaehler #musik:ironwood
 Gray, the way things are gray that have worked. #sprecher:erzaehler
-Row houses, one after another, all the same, with narrow stoops and iron railings. #sprecher:erzaehler #schwenk:iw5Reihenhaus
+Row houses, one after another, with steps up to the doors. #sprecher:erzaehler #schwenk:iw5Reihenhaus
 Above the halls the sky flares orange. A breath later comes the sound, a deep hiss. #sprecher:erzaehler #klang:hochofen #licht:ironwood
 {verbotGesehen:
     On the sidewalks, kids are drawing chessboards in chalk. Real ones, eight by eight. #sprecher:erzaehler #schwenk:iw5Kreidebrett
-    They can count here. #sprecher:juno #stimmung:laechelt
-    I'm counting the chalk boards. Eleven! Ironwood is one big board. #sprecher:juno #stimmung:laechelt
+    They can count here. #sprecher:juno #stimmung:laechelt #schwenk:juno
+    I'm counting the chalk boards. Ironwood is one big board. #sprecher:juno #stimmung:laechelt
     -> END
 }
 ~ verbotGesehen = true
@@ -117,15 +117,15 @@ Back to the iron bridge and the canal path to Riverton. #sprecher:erzaehler
 
 === haustuer_ruth ===
 {elmStreetBekannt:
-    Elm Street, number ten. The corner house with the green railing. #sprecher:erzaehler #musik:aus #geraeusch:schritte_pflaster
-    You ring the bell. Inside, slippers shuffle. #sprecher:erzaehler
+    Elm Street, number ten. The brown house with the window boxes. #sprecher:erzaehler #musik:aus #geraeusch:schritte_pflaster
+    You knock. Inside, slippers shuffle. #sprecher:erzaehler
 - else:
-    Row houses, one after another, all the same. Only the corner house has a green railing. #sprecher:erzaehler
+    Row houses, one after another. A brown house has window boxes. #sprecher:erzaehler
 }
 -> END
 
 === bus_riverton ===
-The bus to Riverton leaves from the station. It takes twenty minutes. #sprecher:erzaehler
+The bus to Riverton leaves from the stop on the highway. It takes twenty minutes. #sprecher:erzaehler
 On foot, along the canal, it takes longer. #sprecher:erzaehler
 * [Get on]
     The bus rumbles over the bridge. Below, the canal glitters. #sprecher:erzaehler #szenenbild:busKanalbruecke
@@ -344,7 +344,7 @@ They carry the boxes to the van. #sprecher:erzaehler
 // Kapitel 29, Ende von Akt 2: Victors Thema zum ersten Mal unsicher; bei „J. H.“ Ambroses und
 // Victors Thema gleichzeitig. Ambrose legt diesmal die Hand auf die Niete (Kapitel 24 nur darüber).
 ~ einladungGesehen = true
-At the old steel bridge over the canal, at the edge of town. {rivale} comes alone, without the tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend
+At the old steel bridge over the canal, at the edge of town. {rivale} comes alone, without the tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victor>7,29
 {rivale} doesn't seem to know what to do with those hands. #sprecher:erzaehler
 {held}. #sprecher:victor #stimmung:nachdenklich
 You've got four. #sprecher:victor #stimmung:nachdenklich
@@ -357,7 +357,7 @@ Come. Then you'll see what you're playing against. #sprecher:victor #stimmung:na
 {rivale} doesn't leave, but looks at the railing between you. #sprecher:erzaehler #bild:aus
 More than three seconds. #sprecher:erzaehler #pause:3
 And maybe then you'll tell me whether I'm on the right side. #sprecher:victor #stimmung:muede
-{rivale} gets on the bus at the highway without looking back. The taillights grow smaller in the driving snow. #sprecher:erzaehler #figur:victor:aus
+{rivale} walks off toward the highway without looking back and is soon out of sight. #sprecher:erzaehler #figur:victor:aus
 {rivalin:A Hale daughter|A Hale son} who asks. That's new. #sprecher:ambrose #stimmung:ueberrascht
 On the first post of the railing, small and neat: J. H. #sprecher:erzaehler
 Ambrose lays his hand on it. This time he leaves it there. #sprecher:erzaehler #musik:ambrose.victor
@@ -368,7 +368,7 @@ What an unbearable, conscientious man. #sprecher:ambrose #stimmung:riss
     And he wrote to me. #sprecher:ambrose #stimmung:riss
 }
 // Spieltest Akt 2 (8.12.2026, Bündel G): Juno folgt als Begleiterin und steht schon da.
-Juno has been waiting a few steps away at the railing, the journal under her jacket. #sprecher:erzaehler
+Juno has been waiting a few steps away, the journal under her jacket. #sprecher:erzaehler
 What did {rivale} want? #sprecher:juno #stimmung:nachdenklich
 * [Show her the card]
 - She reads. She opens the journal and writes across the page: “Silicon Bay”. #sprecher:erzaehler

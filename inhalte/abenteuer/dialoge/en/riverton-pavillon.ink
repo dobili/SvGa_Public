@@ -87,11 +87,11 @@ VAR ablauf = "szene"
 === slick_erstes_treffen ===
 // Kapitel 18: Slick redet schnell und verstummt bei Mr. Odum (Stille S29: die Trompete setzt aus).
 ~ slickGetroffen = true
-Stone tables with boards set into them, worn smooth by a great many hands. At two of them, people slap their clocks. #sprecher:erzaehler
-{angesprochen:Next to them stands a guy with a courier bag. He plays standing up against the ones at the table, without looking, and talks the whole time.|A guy with a courier bag leaves his game at the stone table and comes over. Over his shoulder he calls back to the table:} #sprecher:erzaehler
+Stone tables with boards set into them, worn smooth by a great many hands. #sprecher:erzaehler
+{angesprochen:In the middle of the pavilion stands a guy with a courier bag, talking without taking a breath.|A guy with a courier bag comes over, already talking before he gets there:} #sprecher:erzaehler #schwenk:slick
 Two attacks, one move. That's called a fork, and I eat with it. #sprecher:slick #stimmung:froh #brett:bauerngabel.1
 Shame about your rook. #sprecher:slick #stimmung:froh
-{angesprochen:He slaps the clock. Then he sees you.|At the table someone hits the clock for him. He grins at you.} #sprecher:erzaehler
+{angesprochen:Then he really looks at you.|He grins at you.} #sprecher:erzaehler
 Customers! #sprecher:slick #stimmung:lacht
 Slick. Marcus, really, but nobody calls me that. #sprecher:slick #stimmung:laechelt
 Not even my mother. #sprecher:slick #stimmung:laechelt
@@ -143,13 +143,13 @@ Sunday's the last game. Are you ready? #sprecher:slick #stimmung:nachdenklich
     On Sunday it really pours. It drums so loudly on the tin roof that you have to shout. #sprecher:erzaehler #musik:riverton.clubkampf #uhr:14+1
 }
 Everyone came anyway. Pops, Mr. Harlan and Mrs. Albescu stand at the railing, coats wet, watching. #sprecher:erzaehler
-Slick has cleared the stone table next to him. The courier bag still hangs from his shoulder, but he doesn't touch it. #sprecher:erzaehler
+Slick waits in the middle of the pavilion, by the big floor board. The courier bag still hangs from his shoulder, but he doesn't touch it. #sprecher:erzaehler #schwenk:slick
 He hardly talks. #sprecher:erzaehler
 Blitz? Three minutes. #sprecher:slick #stimmung:laechelt
 The way it should be. #sprecher:slick #stimmung:laechelt
 Haste is his horse. Don't climb on with him. #sprecher:ambrose #stimmung:nachdenklich
 * [“Forty-five minutes.”]
-    Outside at the railing, a murmur goes through the umbrellas. Tamsin rolls her eyes. #sprecher:erzaehler
+    At the railing, Pops and Mr. Harlan mutter. Tamsin rolls her eyes. #sprecher:erzaehler #schwenk:harlanPavillon
     Slick grins, crooked, with one corner of his mouth. #sprecher:erzaehler
     Okafor's spoiled you. #sprecher:slick #stimmung:lacht
     Fine. Long, then. #sprecher:slick #stimmung:laechelt
@@ -175,7 +175,7 @@ Every time. Fourteen years. #sprecher:slick #stimmung:nachdenklich
 
 === slick_nach_niederlage ===
 // Lektorat 19.11.2026: Der Applaus gehört zum Sonntag, nicht zu jedem späteren Ansprechen.
-{not slickNiederlageGesehen: The people under the umbrellas applaud. He was their man. #sprecher:erzaehler}
+{not slickNiederlageGesehen: At the railing they applaud. He was their man. #sprecher:erzaehler}
 ~ slickNiederlageGesehen = true
 Well fought. But Riverton stays with me. #sprecher:slick #stimmung:laechelt
 Once more, while the pavilion's still here? #sprecher:slick #stimmung:laechelt
@@ -246,8 +246,8 @@ On Monday, after school, you go there once more. Juno said you had to see it. #s
 ~ rivertonMontagErlebt = true
 There are screen tables in the pavilion. Six of them, three on each side, white. #sprecher:erzaehler #musik:konzern.flaeche #gehe:held>slick
 The stone tables are gone. Crates with the Perfect Move logo stand along the edge. #sprecher:erzaehler
-You can still see on the floor where they stood: four pale patches in the wood. #sprecher:erzaehler #pause:2
-Slick stands in the middle, packing the stone slab with the hollow into his courier bag. Without the talking he looks younger. #sprecher:erzaehler #schwenk:slick
+Nothing is left of the stone tables. #sprecher:erzaehler #pause:2
+Slick stands in the middle, the courier bag over his shoulder. The stone slab with the hollow is inside it. Without the talking he looks younger. #sprecher:erzaehler #schwenk:slick
 They let me have that. One of the workers looked the other way. #sprecher:slick #stimmung:laechelt
 * [Wait]
 - He pulls the strap tight. #sprecher:erzaehler
@@ -362,7 +362,7 @@ The table doesn't talk either. Maybe that's why. #sprecher:tamsin #stimmung:nach
 
 === ray_erstes_treffen ===
 ~ rayGetroffen = true
-{angesprochen:An elderly man in his best brown felt hat comes up to you, two pieces still in his hand.|An elderly man in his best brown felt hat patiently sets up the pieces.} #sprecher:erzaehler
+{angesprochen:An elderly man in his best brown felt hat comes up to you.|An elderly man in his best brown felt hat waits in the pavilion, as if he kept a timetable.} #sprecher:erzaehler #schwenk:ray
 Ray. Drove a bus for thirty years, played here for sixty, both on a schedule. #sprecher:ray #stimmung:laechelt
 {reiheTamsinBestanden: -> ray_reihe}
 -> ray_erst_tamsin
@@ -380,7 +380,7 @@ So you drive to the other. #sprecher:ray #stimmung:laechelt
 
 === ray_mulde ===
 ~ moldeGefuehlt = true
-He walks over to the stone table and lays his big hand on the stone. #sprecher:erzaehler #gehe:ray>18,9
+He walks over to the stone table and lays his big hand on the stone. #sprecher:erzaehler #gehe:ray>18,9;held>20,10
 This is where I lost to Odum in sixty-nine. And seventy-two. #sprecher:ray #stimmung:laechelt
 And every year after. The stone is thinner here than over there – feel it. #sprecher:ray #stimmung:laechelt
 * [Put your hand on the stone]
@@ -388,7 +388,7 @@ And every year after. The stone is thinner here than over there – feel it. #sp
     You nod. Then you put your hand down after all. #sprecher:erzaehler
 - It's true. A shallow hollow where hands have rested for sixty years. #sprecher:erzaehler #pause:2
 A fork is a move that delivers two letters at once. #sprecher:ambrose #stimmung:laechelt
-Ambrose says it kindly. But between two sentences his gaze drifts out to the lawn. #sprecher:erzaehler
+Ambrose says it kindly. But between two sentences he looks away, out over the railing. #sprecher:erzaehler
 -> ray_reihe_wahl
 
 === ray_reihe_wahl ===
@@ -483,7 +483,7 @@ Did you see? He only looks forward. #sprecher:tamsin #stimmung:nachdenklich
 === slick_unterwegs ===
 {ablauf == "nacht": In the station hall Slick sits on a bench, his backpack for a pillow, playing blitz against himself.|Slick sits on a bench by the fountain, turning a lemonade can in his hand.} #sprecher:erzaehler
 // Spieltest P6 Akt 2 (8.12.2026): Nach dem Clubkampf sagt er, wo es weitergeht.
-{rivertonMontagGesehen:No pavilion, no games for now. Blitz is back on the stairs under the stone bridge.|Blitz later. Right now it's break time, even for me.} #sprecher:slick #stimmung:lacht
+{rivertonMontagGesehen:No pavilion, no games for now. Blitz is back on the stairs under the stone bridge.|{~Blitz later. Right now it's break time, even for me.|Even I have to catch my breath sometimes. Rarely, but it happens.}} #sprecher:slick #stimmung:lacht
 -> END
 
 // Zuschauer beim Clubkampf (Fund des Autors 8.12.2026): Pops, Harlan und Albescu stehen am Geländer,

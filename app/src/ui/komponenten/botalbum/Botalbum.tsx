@@ -86,7 +86,7 @@ export function Botalbum() {
         {t("botalbum.stand", { anzahl: besiegteAnzahl(spiel.besiegt, bots), gesamt: bots.length })}
       </p>
       <p className="hinweis">{t("botalbum.erklaerung")}</p>
-      <ol className="botalbum-gitter">
+      <ol className="botalbum-gitter" data-tour="botalbum-gitter">
         {bots.map((bot) => (
           <li key={bot.kennung}>
             <Kachel bot={bot} partien={partien} beiTipp={() => setzeOffen(bot)} />

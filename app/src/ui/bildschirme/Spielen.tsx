@@ -17,7 +17,7 @@
  * varianten/Probekarte (nicht beendete Probepartie),
  * LetzteSpielstaerke, Kopfzeile, TourKnopf, Navigation, Speicher, i18n.
  */
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useNavigation } from "../../app/navigationsKontext";
 import { t } from "../../i18n/sprache";
 import { spielbar } from "../../spiel/partie";
@@ -48,8 +48,11 @@ const Abenteuerkarte = nachgeladen(() =>
   import("../../abenteuer/anbindung/Abenteuerkarte").then((m) => m.Abenteuerkarte),
 );
 
-/** Die Kacheln zu den Unterseiten; sie reichen eine Stellung aus einer Abbildung weiter. */
-function Spielkacheln({ sw }: { sw: Spielwahl }) {
+/**
+ * Die Kacheln zu den Unterseiten; sie reichen eine Stellung aus einer Abbildung weiter. `children`
+ * kommt als letzte Kachel dazu (Chessfare, seit 8.12.2026).
+ */
+function Spielkacheln({ sw, children }: { sw: Spielwahl; children?: ReactNode }) {
   const { navigiere } = useNavigation();
   const eigene = useSpeicher((z) => z.daten.spiel.eigeneGegner);
   const stellung = sw.fen === GRUNDSTELLUNG ? {} : { startFen: sw.fen };
@@ -75,6 +78,7 @@ function Spielkacheln({ sw }: { sw: Spielwahl }) {
           <span className="spielkachel-text">{s.text(eigene)}</span>
         </button>
       ))}
+      {children}
     </nav>
   );
 }
@@ -167,10 +171,9 @@ function Startseite(p: { startFen?: string; abbildung?: string; vorbelegt: boole
       {/* Monatsturnier (6.12.2026): Stand und nächste Partie, sobald der Leser angemeldet ist. */}
       {ausGrund && <TurnierkarteDesMonats />}
       <LetzteSpielstaerke partien={spiel.partien} />
-      <Spielkacheln sw={sw} />
-      {/* Schach-Abenteuer (docs/spiel): Einstieg ins Spiel, nur aus der Grundstellung sinnvoll;
-          die Buch-App ohne Spiel (Android, pwa/fassung.ts) zeigt ihn nicht. */}
-      {ausGrund && mitSpiel() && <Abenteuerkarte />}
+      {/* Schach-Abenteuer (docs/spiel): Einstieg ins Spiel als letzte Kachel, nur aus der
+          Grundstellung sinnvoll; die Buch-App ohne Spiel (Android, pwa/fassung.ts) zeigt ihn nicht. */}
+      <Spielkacheln sw={sw}>{ausGrund && mitSpiel() && <Abenteuerkarte />}</Spielkacheln>
       <ZuletztGespielt />
     </div>
   );

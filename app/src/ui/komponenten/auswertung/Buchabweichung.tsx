@@ -92,7 +92,11 @@ export function Buchabweichung({
   if (!fund) return null;
   const buch = fund.buchzuege.slice(0, HOECHSTENS_BUCHZUEGE).map((z) => zugtext(fund.fen, z));
   return (
-    <section className="karte buchabweichung" data-testid="buchabweichung">
+    <section
+      className="karte buchabweichung"
+      data-testid="buchabweichung"
+      data-tour="auswertung-buch"
+    >
       <p className="buchabweichung-satz">
         <CornerDownRight size={SYMBOLGROESSE} aria-hidden="true" />{" "}
         {t("eigeneabweichung.satz", {

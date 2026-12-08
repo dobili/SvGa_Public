@@ -37,9 +37,10 @@
       "feld": [6, 1]
     },
     {
-      "moebel": "wzTuer",
+      "moebel": "ds12TuerLager",
       "feld": [8, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [-4, 0]
     },
     {
       "moebel": "cc12Zeitungsregal",

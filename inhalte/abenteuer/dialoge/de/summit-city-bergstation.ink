@@ -22,6 +22,7 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 
+VAR tageszeit = "tag"
 VAR rivalin = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
@@ -228,8 +229,14 @@ Der Fahrplan der Seilbahn: jede halbe Stunde eine Gondel, bei Sturm keine. Darun
 
 // Aussicht vom Geländer der Plattform (Umbau 15.11.2026: Plattform mit Wolkenmeer, Wunsch des Autors).
 === aussicht ===
-Hinter dem Geländer fällt der Fels senkrecht ab. Darunter wogt das Wolkenmeer bis an den Horizont, weiß und lautlos; ein paar Gipfel stehen darin wie Figuren auf einem leeren Brett. #sprecher:erzaehler
-Am Seil gleitet eine Gondel hinunter und taucht ins Weiß, als ginge sie unter. #sprecher:erzaehler
+// Szenenbild Wolkenmeer (Spieltest P6 Akt 4, 8.12.2026): Abendlicht, nachts ohne Bild.
+{tageszeit != "nacht":
+    Hinter dem Geländer fällt der Fels senkrecht ab. Darunter wogt das Wolkenmeer bis an den Horizont, weiß und lautlos; ein paar Gipfel stehen darin wie Figuren auf einem leeren Brett. #sprecher:erzaehler #szenenbild:wolkenmeer
+    Am Seil gleitet eine Gondel hinunter und taucht ins Weiß, als ginge sie unter. #sprecher:erzaehler
+- else:
+    Hinter dem Geländer fällt der Fels senkrecht ab. Darunter wogt das Wolkenmeer bis an den Horizont, weiß und lautlos; ein paar Gipfel stehen darin wie Figuren auf einem leeren Brett. #sprecher:erzaehler
+    Am Seil gleitet eine Gondel hinunter und taucht ins Weiß, als ginge sie unter. #sprecher:erzaehler
+}
 -> END
 
 // Gutachten M2.9: geführter Moment in der freien Partie (begegnungen.json, summitCity.victorFrei, ab dem

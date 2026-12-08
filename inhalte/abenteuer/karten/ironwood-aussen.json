@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 401,
+ "nextobjectid": 403,
  "layers": [
   {
    "id": 1,
@@ -24016,6 +24016,62 @@
        "name": "wenn",
        "type": "string",
        "value": "nadelIronwood > 0 und nicht abfahrtSiliconGesehen"
+      }
+     ]
+    },
+    {
+     "id": 401,
+     "name": "dz12Lieferwagen",
+     "type": "moebel",
+     "x": 864,
+     "y": 288,
+     "width": 48,
+     "height": 84,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 364
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nadelIronwood > 0 und nicht kaufGesehen"
+      }
+     ]
+    },
+    {
+     "id": 402,
+     "name": "iw12AutoSchwarz",
+     "type": "moebel",
+     "x": 912,
+     "y": 288,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 360
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nadelIronwood > 0 und nicht kaufGesehen"
       }
      ]
     }

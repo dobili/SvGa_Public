@@ -357,7 +357,8 @@ In Summit City I had one in my own pocket. I wore it. #sprecher:victor #stimmung
 Nobody claps. But up in the stands Ward gets to her feet, very straight. #sprecher:erzaehler #schwenk:wardHalle
 Then Big Joe, with hands like shovels. #sprecher:erzaehler #schwenk:bigJoeHalle
 Eight clubs are standing. Nova searches, and she finds her parents – they're standing too. #sprecher:erzaehler #pause:2 #schwenk:held
-The tournament director clears her throat. The semifinal starts soon. Kade Sterling, table two. #sprecher:turnierleiterin #stimmung:neutral #gehe:held>turnierleiterin;lin>5,14>nebenbei;victor>16,4>nebenbei;nova>10,10>nebenbei
+The tournament director clears her throat. #sprecher:erzaehler #gehe:held>turnierleiterin;lin>5,14>nebenbei;victor>16,4>nebenbei;nova>10,10>nebenbei
+The semifinal starts soon. Kade Sterling, table two. #sprecher:turnierleiterin #stimmung:neutral
 // Spieltest Akt 4 (242): Lin, {rivale} und Nova standen danach vor der Turnierleiterin und
 // fingen das Ansprechen ab; der Fortgang klemmte. Sie gehen zurück, das Halbfinale schließt an.
 -> halbfinale_angebot

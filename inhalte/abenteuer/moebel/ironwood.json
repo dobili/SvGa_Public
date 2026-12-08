@@ -2716,6 +2716,41 @@
       "sortierlinie": 60,
       "maske_fein_von_hand": "wie caBus (gleiches Bild gespiegelt, LimeZu Bus_Right_4); Claude 8.12.2026",
       "beschreibung": "Blauer Linienbus nach rechts, an der Haltestelle an der Schnellstraße von Ironwood (Victor steigt ein, Mama verabschiedet sich; Spieltest Akt 2, 135 und 227)"
+    },
+    "iw12AutoSchwarz": {
+      "quelle": "spiel/eigene/auto_schwarz.png",
+      "lauf": "senkrecht",
+      "breite": 48,
+      "hoehe": 80,
+      "kollision": true,
+      "art": "fahrzeug",
+      "blick": "unten",
+      "zustand": "neu",
+      "stil": "modern",
+      "maske_fein": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "..########..",
+        "..########..",
+        "..########..",
+        "..########..",
+        ".##########.",
+        "..########..",
+        "..########..",
+        "..########..",
+        "..########..",
+        "..########..",
+        "..########..",
+        "....####...."
+      ],
+      "sortierlinie": 76,
+      "beschreibung": "Graham Hales schwarzer Wagen (LimeZu Car_Down_7 schwarz lackiert, flach 8.12.2026, werkzeuge/schluss_flach_0812.py; Ironwood, Spieltest Akt 2 abends, 028)"
     }
   }
 }

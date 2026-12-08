@@ -266,7 +266,7 @@ Ambrose says nothing. But he looks at you the way he has never looked at you bef
     The 1858 position is still lying on the club table, between a spark plug and a cookie tin. #sprecher:erzaehler
     -> mira_erinnerung_wahl
 }
-Evening in the garage. Crickets, a radio from the motel. #sprecher:erzaehler #geraeusch:garage
+Evening in the garage. Crickets, a radio from the motel. #sprecher:erzaehler #geraeusch:garage #uhr:abend
 Mira squats on a stack of tires, eating cookies and pretending not to listen. #sprecher:erzaehler
 I never showed anyone the 1858 game. They only printed the result. #sprecher:ambrose #stimmung:alt
 * [“He wrote that it was courage.”]

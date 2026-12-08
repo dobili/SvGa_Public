@@ -145,14 +145,14 @@ On the third page, between an advertisement for ship passages and the price of c
 You read it twice. #sprecher:erzaehler
 Put it away. #sprecher:ambrose #stimmung:bitter #pause:2
 He stands beside the table, in the circle of light. For the first time he looks old. #sprecher:erzaehler
-* [“Hale.”]
+* [Hale. #gedanke]
     There are many. #sprecher:ambrose #stimmung:bitter
-* [“Ambrose.”]
+* [Ambrose. #gedanke]
 - The lamp flickers. Somewhere water is dripping. #sprecher:erzaehler #pause:2
 Four to three. Seven games, in a hall above a coffeehouse, and half the city stood on the stairs. #sprecher:ambrose #stimmung:nachdenklich #musik:ambrose.erinnerung
 I was twenty-seven and the best they had. I knew it. #sprecher:ambrose #stimmung:bitter
 That was the misfortune. #sprecher:ambrose #stimmung:bitter
-* [“And the other one?”]
+* [And the other one? #gedanke]
 * [Wait]
 - He begins to pace. Three steps, the wall, three steps back. #sprecher:erzaehler
 An engineer, a bridge builder from the North. He played the way you build a bridge. #sprecher:ambrose #stimmung:nachdenklich
@@ -163,7 +163,7 @@ Take a pawn and go home. #sprecher:ambrose #stimmung:nachdenklich
 But I saw a sacrifice. A rook, right into the middle of his position. #sprecher:ambrose #stimmung:nachdenklich
 I didn't even know whether it was sound. #sprecher:ambrose #stimmung:nachdenklich
 I played it because people were standing on the stairs. I wanted them still talking about it in a hundred years. #sprecher:ambrose #stimmung:bitter
-* [“Was it sound?”]
+* [Was it sound? #gedanke]
 * [Wait]
 - -> erzaehlung_1858_nein
 
@@ -175,17 +175,17 @@ It took him forty minutes. #sprecher:ambrose #stimmung:nachdenklich
 He didn't look at me while he did it. Then he moved a bishop back one square, and everything collapsed. #sprecher:ambrose #stimmung:bitter #bild:stellung1858
 Remarkably unnecessary. He was right. #sprecher:ambrose #stimmung:bitter
 I never forgave him for that. #sprecher:ambrose #stimmung:bitter
-* {ausgangMapleFallsVictor == "niederlage"} [“That's like me against {rivale}.”]
+* {ausgangMapleFallsVictor == "niederlage"} [That's like me against {rivale}. #gedanke]
     No. You had a lost position. #sprecher:ambrose #stimmung:nachdenklich
     I had a won one, and threw it away. #sprecher:ambrose #stimmung:bitter
 * [Say nothing]
 - I demanded a rematch. The following year, in a long letter. #sprecher:ambrose #stimmung:bitter
 He wrote back. One word. #sprecher:ambrose #stimmung:bitter
-* [“Which one?”]
+* [Which one? #gedanke]
 * [Wait]
 - Later. #sprecher:ambrose #stimmung:bitter #klang:spaeter #musik:aus #geraeusch:aus #pause:2
 {ersterTagSpaeter: You said it to him on the first day, in the attic, without thinking. He answered so strangely. #sprecher:erzaehler}
-* {kenntHale} [“Hale, like {rivale}?”]
+* {kenntHale} [Hale, like {rivale}? #gedanke]
     ~ ambroseVertrauen = ambroseVertrauen + 1
     Hale, like many. #sprecher:ambrose #stimmung:nachdenklich
     But he looks at you as he says it. He doesn't know. #sprecher:erzaehler

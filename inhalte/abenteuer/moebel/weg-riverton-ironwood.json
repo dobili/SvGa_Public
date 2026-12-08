@@ -1311,6 +1311,32 @@
       ],
       "maske_fein_von_hand": "Kontur: nur der Pfosten am Fuß sperrt; Claude 8.12.2026",
       "sortierlinie": 30
+    },
+    "ri12KonservendoseTreibend": {
+      "quelle": "spiel/eigene/konservendose_treibend.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "alt",
+      "stil": "einfach",
+      "begehbar": true,
+      "begehbar_grund": "treibt im Wasser, dort läuft niemand",
+      "untergrund": "wasser",
+      "beschreibung": "Konservendose mit Deckel, treibt am Rastanleger (flach gezeichnet 8.12.2026, werkzeuge/schluss_flach_0812.py; Spieltest Akt 2 abends, 064)"
+    },
+    "wr12ZahnradRost": {
+      "quelle": "spiel/eigene/zahnrad_rost.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "alt",
+      "stil": "industrie",
+      "begehbar": true,
+      "begehbar_grund": "liegt flach im Gras, man hebt es auf",
+      "ebene": "boden",
+      "beschreibung": "Rostiges Zahnrad am Zaun der Fabrikruine (flach gezeichnet 8.12.2026, werkzeuge/schluss_flach_0812.py; Spieltest Akt 2 abends, 062)"
     }
   }
 }

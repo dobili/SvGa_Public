@@ -163,6 +163,11 @@
     {
       "moebel": "pd12NotenpultVerbeult",
       "feld": [6, 4]
+    },
+    {
+      "moebel": "pd12RegenDachloch",
+      "feld": [7, 5],
+      "versatz": [10, 0]
     }
   ],
   "ausloeser": [

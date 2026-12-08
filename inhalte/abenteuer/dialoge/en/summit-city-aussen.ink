@@ -334,7 +334,12 @@ A poster on the square: “State Championship – Final at the Capital Arena”.
 -> END
 
 === fernrohr ===
-From the rock plateau you can see over the whole valley. The gondola hangs over the drop like a piece on a string. #sprecher:erzaehler
+// Bild Tal mit Gondel (Spieltest P6 Akt 4, 8.12.2026), taghell: nur am Tag und Morgen (tageszeit, regeln/ortstreue.ts).
+{tageszeit == "tag" or tageszeit == "morgen":
+    From the rock plateau you can see over the whole valley. The gondola hangs over the drop like a piece on a string. #sprecher:erzaehler #bild:talGondel
+- else:
+    From the rock plateau you can see over the whole valley. The gondola hangs over the drop like a piece on a string. #sprecher:erzaehler
+}
 {ambroseSprichtWieder:
     {not abschiedGesehen:
         From up here the valley looks like a board after the opening. Everything is still standing, nothing is decided. #sprecher:ambrose #stimmung:nachdenklich

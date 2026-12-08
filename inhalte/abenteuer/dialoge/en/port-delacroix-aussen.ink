@@ -77,7 +77,7 @@ Along the walls of the houses, at hip height, runs a brown line, from house to h
 * [“What's that?”]
 - That's where the water stood. #sprecher:mutter #stimmung:nachdenklich #pause
 There's a gap on the quay. Walls without a roof; through the empty windows you can see the sky. #sprecher:erzaehler #schwenk:pd18MusikhausRuine
-Above the entrance, a sign hangs from a single screw: “Maison de Musique. Club d'Échecs, depuis 1889.” #sprecher:erzaehler
+Above the entrance only two bent screws are left. The sign has fallen off; inside, it leans against the wall. #sprecher:erzaehler
 The music house. My father tuned the organ in there. #sprecher:ambrose #stimmung:fern
 I used to sit under the gallery and wait until he was finished. #sprecher:ambrose #stimmung:fern
 * [Wait]

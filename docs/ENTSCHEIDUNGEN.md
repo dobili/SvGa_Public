@@ -9928,3 +9928,13 @@ drinnen) und die Linse im Wärterhaus (Abe kommt mit eigener Kennung `abeWaerter
 Dinge, die nur zu einem Stand der Geschichte passen (Festtische, Kameras, Busse, Lastkahn, Auto),
 tragen `wenn`. Liste mit Lösung und Offenem: `docs/spiel/auftraege/schluss_bilder.md`. Offen
 bleiben Figurenbilder (PixelLab) und Funde, die einen weiteren Innenraum oder Logik brauchen.
+
+## Schlussrunde Logik Akt 1, Akt 2, Nachspiel (8.12.2026, Helfer)
+
+Spieltestfunde P6 Akt 2 und r155c am Stand 0.3.159 geprüft, dazu eigene Spieler-Durchläufe Akt 1,
+Akt 2 und Nachspiel mit Szenenkarten. Entscheidungen nach Regel 9 (umgesetzt, Widerspruch genügt):
+Text folgt der Karte, wo ein Bild fehlt (Haltungen, Orte, Tageszeiten), Bildwünsche gehen an den
+Bild-Helfer; der Montag im Pavillon ist ein Schnitt mit eigener Kartenfassung; eine Karte baut sich
+nach einem Gespräch neu auf, wenn es ihre Fassung oder Jahreszeit umschaltet (fassungswechsel.ts),
+auch bei einer Reise auf dieselbe Karte; Begleiter dürfen seitlich am Helden vorbei. Liste
+erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.

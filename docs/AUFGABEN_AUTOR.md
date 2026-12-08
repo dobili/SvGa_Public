@@ -1020,6 +1020,49 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Rätseltafel aus Blech statt des Holzhäuschens. Ironwood: Straßenbrücke mit grünem,
       genietetem Stahlgeländer („alte Stahlbrücke“), blauer Bus an der Haltestelle bis zur
       Abfahrt nach Silicon Bay. Passt es?
+
+### Schlussrunde: Logik in Akt 1, Akt 2 und Nachspiel (8.12.2026)
+
+- [ ] N3100. **Montag im Pavillon (Akt 2, Schach-Abenteuer):** Schon umgesetzt, Widerspruch
+      genügt. Nach dem gewonnenen Clubkampf in Riverton Slick ansprechen: Er erzählt den Montag,
+      das Bild blendet um, und der Pavillon steht jetzt mit sechs weißen Bildschirmtischen da,
+      Kisten am Rand, Slick in der Mitte; du gehst zu ihm, und er packt die Steinplatte ein.
+      Vorher sah man am Montag noch die Steintische. Am Sonntag spielen jetzt drei Leute an den
+      Steintischen, die Zuschauer stehen draußen am Geländer.
+      **Antwort:** „N3100 ok“ oder was stört.
+- [ ] N3101. **Karte ändert sich gleich nach dem Gespräch (Akt 1 und 2):** Schon umgesetzt,
+      Widerspruch genügt. Wenn ein Gespräch einen Ort verändert, siehst du es jetzt sofort, nicht
+      erst nach dem Verlassen: das geordnete Archiv in Cedar Creek, der erste Schnee in Ironwood
+      nach dem Kauf des Werks, der geöffnete Schuppen in Riverton. Achte darauf, dass du dabei nicht
+      eingesperrt wirst und nichts flackert.
+      **Antwort:** „N3101 ok“ oder Ort und was stört.
+- [ ] N3102. **Juno geht mit (Akt 1 und 2):** Schon umgesetzt, Widerspruch genügt. Juno steht nicht
+      mehr auf dem Feld von Big Joe oder Mama fest, sondern tritt zur Seite. Im Oktober in Cedar
+      Creek (Anfang Akt 2) ist sie dabei, wenn sie dir das Foto zeigt. Die Aufgabe „Mit Juno zu
+      Fuß nach Cedar Creek“ erledigt sich erst in Cedar Creek, nicht schon an der Bushaltestelle.
+      **Antwort:** „N3102 ok“ oder wo.
+- [ ] N3303. **Akt 3 und 4, Bilder aus dem Spieltest:** Summit City, Wards Hütte: Thermometer
+      und leerer Haken (mit hellem Fleck an der Wand) liegen jetzt dort, wo Ward von ihnen
+      spricht; Holz bis unter die Decke, Teekanne auf der Kommode. Bergladen: drei gerahmte
+      Gipfelkarten über der Theke. Silicon Bay, Akademie: Fernsehkamera neben Novas Ringlicht.
+      Port Delacroix: Henris Werkstatt mit ovalem Foto, Musikhaus-Ruine mit schief hängendem
+      Schild „MAISON DE MUSIQUE“. Desert Springs: Buck hat einen rostigen Pick-up mit Brett auf
+      der Motorhaube, an der Tankstelle eine Lagertür mit Blechschild „LAGER“. Passt es?
+- [ ] N3304. **Akt 2 bis 4, weitere Bilder aus dem Spieltest:** Riverton: Über jedem
+      Bildschirmtisch im Park steht ein kleines Glasdach auf vier Stützen; Mrs. Albescus Werkstatt
+      hat einen heruntergelassenen Rollladen und ein abblätterndes Schild „ALBESCU BIKES“, neben
+      ihrem Hocker lehnt ein Besen. Silicon Bay: neben Dashs Bank steht ein Fahrrad mit grüner
+      Lieferkiste. Port Delacroix: In der Musikhaus-Ruine fällt Regen durch das Dachloch in die
+      Pfütze. Diner an der Wüstenstraße: Über dem Tisch des Testteams parkt der blaue Lastwagen.
+      Summit City: Am Fernrohr erscheint tagsüber ein Bild vom Tal mit der Gondel, am Geländer
+      der Bergstation (außer nachts) ein Bild vom Wolkenmeer mit Gipfeln und Gondel. Passt es?
+- [ ] N3305. **Akt 2, Gegenstände aus dem Text:** Riverton: Der Handyladen trägt das Springer-Logo
+      von Perfect Move, im Schaufenster liegen Tablets, tagsüber stehen zwei Leute davor; neben
+      Johanna liegt ihr Skateboard. Ironwood: Während des Verkaufs der Kantine stehen Graham Hales
+      schwarzer Wagen und Big Joes weißer Lieferwagen auf dem Platz. Kanalweg: An der Fabrikruine
+      liegt ein rostiges Zahnrad am Zaun (bis du es aufhebst), dort sitzen jetzt die Krähen; am
+      Rastanleger treibt die Konservendose neben dem Steg; bei Dime läuft eine Taube herum.
+      Passt es?
 - [ ] Q-CF3. **Cloudflare: zweiter, roter Bau bei jedem Push auf beta (ersetzt Q-CF1 und Q-CF2):**
       Die Beta selbst ist in Ordnung: Ihre Vorschau baut bei jedem Push grün („Ready“, wie du
       gesehen hast). Seit dem 7.12.2026, 18 Uhr, startet derselbe Push auf beta aber einen
@@ -1055,3 +1098,14 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       eine Figur hängen und übersieht seltener eine Drohung (seine Stärke im Verhältnis zu dir bleibt
       die höchste im Spiel). Endet das Finale mit Matt, erzählt der Text jetzt das Matt statt „legt
       seinen König mit einem Finger um“.
+- [ ] N3306. **Akt 4 und Nachspiel:** Die Capital Arena ist jetzt rund und weiß mit einem Dach wie
+      eine Muschel (wie das Bild aus dem Hotelfenster), über dem Eingang hängt ein Band mit acht
+      Gesichtern, eines mit Ketchup am Kinn; die zwei Fahnen vor der Treppe sind weiß mit einem
+      schwarzen König. Kommst du über die Treppe zur Tür hinein? Im Wohnzimmer liegt nach dem
+      Epilog der Poststapel mit Gummiband auf dem Esstisch. Passt es?
+- [ ] Q-CF4. **Cloudflare: Grafiktoken der Beta erneuern:** Die Beta (Vorschau „beta“ von
+      schach-von-grund-auf) lieferte am 8.12.2026 das Spiel ohne Grafik aus (nur Farbquadrate),
+      weil ihr GRAFIK_TOKEN nicht mehr galt. Oben bei Cloudflare den Zweig auf „beta“ stellen,
+      Settings › Variables and Secrets › GRAFIK_TOKEN durch das neue Token von heute ersetzen.
+      Seit 0.3.163 bricht der beta-Bau ohne gültiges Token ab, statt Platzhalter auszuliefern;
+      die letzte gute Fassung bleibt dann online. **Antwort:** „Q-CF4 erledigt“.

@@ -140,7 +140,7 @@ The school's just down the street. Ask about Coach Delgado and the chess team, o
 ~ treppeAbendGesehen = true
 You come down the stairs with the old board. The ninth step creaks. #sprecher:erzaehler #klang:knarren
 That one creaked when the house was new. #sprecher:ambrose #stimmung:laechelt
-Down in the living room Mom is sitting on the floor between the boxes, screwing together a table. #sprecher:erzaehler #schwenk:mutter
+Down in the living room Mom stands between the boxes, looking for the screws for a table. #sprecher:erzaehler #schwenk:mutter
 -> END
 
 === ankunft ===
@@ -262,7 +262,7 @@ Don't lose the board. #sprecher:mutter #stimmung:froh
 You put the photo on the kitchen table. Where the note used to lie. #sprecher:erzaehler #musik:aus #geraeusch:kuehlschrank
 Mom has just come home from the early shift. Coat still on, bag over her shoulder, have you eaten. #sprecher:erzaehler #uhr:15
 Then she sees it. #sprecher:erzaehler
-* [“I found this.”]
+* [“Grandma Ruth gave me this.”]
 - She feels for something to hold on to. #sprecher:erzaehler
 The nearest chair is too far away. She stays standing. #sprecher:erzaehler #pause:2
 {held}. You were in Ironwood, at Grandma Ruth's. #sprecher:mutter #stimmung:verschlossen

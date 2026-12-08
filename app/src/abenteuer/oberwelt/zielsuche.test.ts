@@ -11,6 +11,7 @@ import { leererAbenteuerstand } from "../regeln/spielstand";
 import type { Abenteuerstand, Queststand } from "../schnittstelle/spielstand";
 import {
   kartenbildAus,
+  lueckenziel,
   verfolgtesZiel,
   wegweiser,
   zielangabe,
@@ -186,6 +187,20 @@ describe("zielangaben", () => {
   it("stellt Hauptquests vor Nebenquests", () => {
     const s = stand([quest("mapleFalls.lilysSpringer", 1), quest("mapleFalls.ersterAbend")]);
     expect(zielangaben(s, daten)[0]).toEqual({ karte: "mapleFalls.wohnzimmer", objekt: "mutter" });
+  });
+});
+
+describe("lueckenziel", () => {
+  const vor = [{ kennung: "ghostTown.fernpartie", erledigt: true }];
+  const variablen = { ersterAbendGesehen: true, ersteNachtGesehen: true, clubBeigetreten: true };
+  it("zeigt vor der Meisterschaft erst auf Abe, solange der Weg zur Arena zu ist", () => {
+    expect(lueckenziel(variablen, vor)?.angabe).toEqual({
+      karte: "wegGhostCapital.leuchtturm",
+      objekt: "abe",
+    });
+    expect(lueckenziel({ ...variablen, abeGetroffen: true }, vor)?.angabe).toEqual({
+      karte: "capitalArena.aussen",
+    });
   });
 });
 

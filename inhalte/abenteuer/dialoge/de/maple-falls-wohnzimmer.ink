@@ -143,7 +143,7 @@ Die Schule ist die Straße runter. Frag nach Coach Delgado und dem Schachteam, j
 ~ treppeAbendGesehen = true
 Du kommst mit dem alten Brett die Treppe herunter. Auf der neunten Stufe knarrt es. #sprecher:erzaehler #klang:knarren
 Die hat schon geknarrt, als das Haus neu war. #sprecher:ambrose #stimmung:laechelt
-Unten im Wohnzimmer sitzt Mama auf dem Boden zwischen den Kartons und schraubt an einem Tisch. #sprecher:erzaehler #schwenk:mutter
+Unten im Wohnzimmer steht Mama zwischen den Kartons und sucht die Schrauben für einen Tisch. #sprecher:erzaehler #schwenk:mutter
 -> END
 
 === ankunft ===
@@ -266,7 +266,7 @@ Brett nicht verlieren. #sprecher:mutter #stimmung:froh
 Du legst das Foto auf den Küchentisch. Dorthin, wo der Zettel gelegen hat. #sprecher:erzaehler #musik:aus #geraeusch:kuehlschrank
 Mama ist eben von der Frühschicht gekommen. Mantel noch an, Tasche über der Schulter, ob du gegessen hast. #sprecher:erzaehler #uhr:15
 Dann sieht sie es. #sprecher:erzaehler
-* [„Ich hab das gefunden.“]
+* [„Das hat mir Oma Ruth gegeben.“]
 - Sie sucht mit einer Hand nach Halt. #sprecher:erzaehler
 Der nächste Stuhl ist zu weit weg. Sie bleibt stehen. #sprecher:erzaehler #pause:2
 {held}. Du warst in Ironwood, bei Oma Ruth. #sprecher:mutter #stimmung:verschlossen

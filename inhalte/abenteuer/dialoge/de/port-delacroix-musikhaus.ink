@@ -13,6 +13,7 @@
 EXTERNAL gibFund(kennung)
 EXTERNAL beginnePartie(begegnung)
 
+VAR wetter = ""
 VAR tageszeit = "tag"
 VAR set1GelobtGesehen = false
 VAR ambroseSprichtWieder = false
@@ -171,11 +172,11 @@ Sie gibt dir ein zerknittertes Blatt: neben jedem Lied eine Nummer zwischen 0 un
     -> END
 }
 {angesehenLochImDach:
-    {tageszeit == "nacht" or tageszeit == "abend":Durch das Loch im Dach sieht man dunklen Himmel über den nassen Dielen.|Durch das Loch im Dach fällt Licht auf die nassen Dielen.} #sprecher:erzaehler
+    {tageszeit == "nacht" or tageszeit == "abend" or wetter == "regen":Durch das Loch im Dach sieht man dunklen Himmel über den nassen Dielen.|Durch das Loch im Dach fällt Licht auf die nassen Dielen.} #sprecher:erzaehler
     -> END
 }
 ~ angesehenLochImDach = true
-Über dir ein Loch im Dach, so groß wie ein Tisch. {tageszeit == "nacht" or tageszeit == "abend":Durch das Loch sieht man dunklen Himmel. Es tropft in eine Pfütze auf den Dielen.|Ein Lichtstreifen fällt auf die Dielen, mitten in eine Pfütze.} #sprecher:erzaehler
+Über dir ein Loch im Dach, so groß wie ein Tisch. {tageszeit == "nacht" or tageszeit == "abend" or wetter == "regen":Durch das Loch sieht man dunklen Himmel. Es tropft in eine Pfütze auf den Dielen.|Ein Lichtstreifen fällt auf die Dielen, mitten in eine Pfütze.} #sprecher:erzaehler
 {ambroseSprichtWieder and not abschiedGesehen: Früher hat hier jemand Trompete gespielt, bis die Fenster zitterten. Jetzt zittert nur das Wasser. #sprecher:ambrose #stimmung:fern}
 -> END
 

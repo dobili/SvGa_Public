@@ -65,6 +65,7 @@ VAR basarGesehen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tageszeit = "tag"
 // Nach dem Abspann, Abenteuer 4 „Die übrigen Säcke“: saeckeBriefe setzt ironwood-museum.ink,
 // briefKetteringZugestellt diese Datei (kettering_brief).
 VAR saeckeBriefe = false
@@ -369,7 +370,7 @@ Take it with you. Maybe you'll find the lock. #sprecher:rosa #stimmung:laechelt
 
 === steg_alltag ===
 {nadelCedarCreek > 0:
-    The jetty lies quiet in the evening sun. The bus to Maple Falls is waiting at the stop. #sprecher:erzaehler
+    The jetty lies quiet. The bus to Maple Falls is waiting at the stop. #sprecher:erzaehler
 - else:
     The creek glitters under the jetty. {sternennachtGesehen:This is where you counted eleven shooting stars.|You could probably see the stars well from here in the evening.} #sprecher:erzaehler
 }
@@ -500,7 +501,7 @@ Only on the way to the jetty, between the cedar hedges, do you hear Ambrose agai
 - not ankunftCedarCreekGesehen: -> ankunft
 - nachtImLesesaal and not teamAngekommen and not endeAkt1Gesehen: -> team_kommt
 - endeAkt1Gesehen:
-    The bus to Maple Falls. The windows are golden in the evening light. #sprecher:erzaehler #klang:bus
+    The bus to Maple Falls. {tageszeit == "abend":The windows are golden in the evening light.|The engine idles.} #sprecher:erzaehler #klang:bus
 - nadelCedarCreek > 0:
     The bus leaves at seven. At the jetty the water is red with the sun. #sprecher:erzaehler
 - else:
@@ -683,7 +684,7 @@ Thirty-one years. And a few months, but who's counting? #sprecher:kettering #sti
 {not amplatz: -> zwillinge_unterwegs}
 {
 - nadelRiverton > 0:
-    The steps are empty. From inside you can hear two voices whispering. #sprecher:erzaehler
+    The twins whisper to each other and wave you on. Today it's a secret, not chess. #sprecher:erzaehler
     -> END
 - nadelCedarCreek > 0: -> zwillinge_b
 - else: -> zwillinge_a

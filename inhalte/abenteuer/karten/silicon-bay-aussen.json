@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 263,
+ "nextobjectid": 264,
  "layers": [
   {
    "id": 1,
@@ -21136,6 +21136,29 @@
        "name": "tiefe",
        "type": "int",
        "value": 616
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 263,
+     "name": "sb12Lieferrad",
+     "type": "moebel",
+     "x": 134,
+     "y": 1040,
+     "width": 32,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1048
       },
       {
        "name": "kollision",

@@ -149,6 +149,10 @@ Erledigt:
   (für die Jahreszeit „herbst“ von S3); Kamera schwenkt auf Calloway, wenn sie spricht (017), und
   auf Carla nachts; Mama verspricht nicht mehr, beim Schachabend mitzuspielen (Spätschicht). Owen
   auf der Parkbank war schon behoben (Calloway sitzt allein).
+- **Nachprüfung 0.3.165 (Hauptchat):** Flussweg: Die Gegnerin sitzt abends auf dem Feld von `rast`;
+  der Ansprechvorrang nimmt sie (Testfall in ausloeserebene.test.ts). Delgado und Lily im Park nicht
+  mehr übereinander (Lily auf 15,26 der unteren Bank, stationslage 0). Siegerehrung: Die
+  Turnierleiterin nennt Liga und Punkte (capital-arena-halle.ink, ligapunkte()).
 - **Mama und die Frühschicht (Akt 2 C):** `#uhr:15+1` mit „Am nächsten Nachmittag“, statt eines
   stillen Tagessprungs.
 
@@ -160,7 +164,7 @@ Offen, mit Grund:
 | Wiederholte Sätze ab dem dritten Sieg (Akt 2 G, zweiter Teil) | Mehr Fassungen geschrieben; eine Sperre gegen Wiederholung über Partien hinweg bräuchte eine neue Variable je Gegner, nach dem Spieltest |
 | Herbst nach „Ein Jahr später“ (Bündel B) | Es gibt keine Jahreszeit „herbst“ (nur winter, winter_mild); neue Hintergründe für Maple Falls sind Bildarbeit, an S3 |
 | Text gegen Bild im Nachspiel (Bündel D) | Liste an S3 (Dachboden mit Brett, Schaukelstuhl, Geigenkasten; Bus; Owen und Calloway; volles Diner; Kinder bei Carla; Wasserfall vom Steg) |
-| Held Gesicht an Gesicht mit Hector (041 bis 049) | Ansprechen von der Seite stellt den Helden auf das Nachbarfeld; die Köpfe überlappen durch die Bildbreite, keine Logik im Text; Empfehlung: Ansprechfeld unterhalb bevorzugen, nach dem Spieltest |
+| Held Gesicht an Gesicht mit Hector (041 bis 049) | Hector steht auf 6,3 hinter der Theke; das Feld davor ist Theke, also kommt man nur seitlich auf 7,3 an ihn heran. Empfehlung: Ansprechen über einen Tresen (Treffer zwei Felder weit, wenn das Feld davor Tresen ist), eigene Regel in ausloeserebene.ts mit Kollisionswissen; nicht in dieser Runde |
 | Held auf der Tischplatte im Diner (051) | Kein Ankunftsfeld (die Ankunft liegt in beiden Fassungen auf 5,11, freier Boden); er stand zum Ansprechen von Delgado in der Nische auf 13,4, also eine Kollisionslücke am Nischentisch, an S3 (Bauteile) |
 | Wasserfall vom Steg nicht zu sehen (029) | Das Schwenkziel `mf12WasserfallBand` liegt am oberen Kartenrand (30,1), das Bild ragt fast ganz hinaus; Kartenbild, an S3 |
 | Flussweg-Gegnerin ohne Aktion | Kein Auslöser in der Nähe, also nicht der Ansprechvorrang; Ursache noch nicht gefunden |

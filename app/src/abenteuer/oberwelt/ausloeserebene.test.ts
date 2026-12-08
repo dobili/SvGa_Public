@@ -82,6 +82,15 @@ describe("Auslöser der Karte", () => {
     const plakat = { name: "plakat", typ: "ausloeser" as const, x: 38, y: 29 };
     const coach = { name: "coachCedar", typ: "figur" as const, x: 38, y: 29 };
     expect(triffAusloeser([plakat, coach], { x: 38, y: 30, richtung: "oben" }).treffer).toBe(coach);
+    // Flussweg (Spieltest 8.12.2026): Die Gegnerin sitzt abends auf dem Feld des Auslösers `rast`.
+    const rast = { name: "rast", typ: "ausloeser" as const, x: 86, y: 13 };
+    const gegnerin = { name: "gegnerin", typ: "figur" as const, x: 86, y: 13 };
+    for (const [x, y, richtung] of [
+      [86, 14, "oben"],
+      [85, 13, "rechts"],
+      [87, 13, "links"],
+    ] as const)
+      expect(triffAusloeser([rast, gegnerin], { x, y, richtung }).treffer).toBe(gegnerin);
     const schild = { name: "schild", typ: "ausloeser" as const, x: 5, y: 5 };
     const juno = { name: "juno", typ: "figur" as const, x: 5, y: 4 };
     const unten = triffAusloeser([schild, juno], { x: 5, y: 5, richtung: "oben" });

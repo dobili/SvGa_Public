@@ -1195,6 +1195,12 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Partien in den ersten 20 Zügen). Das Finale wird dadurch spürbar schwerer. Ward, Dr. Lin und
       Miss Odile bleiben, wie sie waren. Die Spaß-Bots ziehen nur noch selten früh den König (10
       statt 23 von 100 Partien). Wenn dir das Finale zu schwer wird: „N3411 leichter“.
+- [ ] N3423. **Rennen mit Juno:** Mit Juno als Begleiterin draußen rennen (Joystick weit
+      auslenken). Die Heldin rennt mit ihren Rennbildern; jetzt rennt auch Juno mit Rennbildern
+      neben ihr, statt mit Gehbildern hinterherzuhasten, und geht wieder, wenn die Heldin geht. In
+      einer frischen Sitzung rannte die Heldin im Test mit und ohne Juno richtig (gerade und
+      schräg). Falls du die Heldin selbst noch mit Gehbildern rennen siehst: Bitte sagen, ob das
+      auch direkt nach einem Neustart der App so ist.
 - [ ] N3422. **Zielpfeil zu Aufgaben in Erinnerungen:** „Mit Ambrose die Züge im Kaffeehaus
       erraten“ verfolgen (Tagebuch, Pfeilsymbol) und irgendwo außerhalb der Erinnerung stehen. Der
       Pfeil zeigt jetzt auf die große Uhr in der Bahnhofshalle von Riverton (dort geht es in die

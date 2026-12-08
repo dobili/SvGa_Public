@@ -28,7 +28,13 @@ import { FOLGEABSTAND, Spur } from "../regeln/gefolge";
 import { folgeziel, freiesFeldBeim } from "../regeln/gefolgeplatz";
 import { blickZu, istSchraege, type Achtrichtung } from "./achtrichtung";
 import { sektorZu, winkelVon } from "./joystick";
-import { erzeugeLaufanimationen, fussUrsprungY, laufname, standbild } from "./figurbilder";
+import {
+  erzeugeLaufanimationen,
+  fussUrsprungY,
+  laufname,
+  rennname,
+  standbild,
+} from "./figurbilder";
 import { PLATZHALTER_BILD } from "./zuwendung";
 import { ZUM_HELDEN } from "./zuwendungsschicht";
 import { blickZu as blickAuf } from "./gefuehrterweg";
@@ -234,9 +240,9 @@ export function abstandZurStrecke(p: Punkt, a: Punkt, b: Punkt): number {
 }
 
 /** Richtung der Laufbilder: die Schräge, wenn es ihre Animation gibt, sonst der Blick. */
-function bildrichtung(g: Glied): Achtrichtung {
+function bildrichtung(g: Glied, name: typeof laufname): Achtrichtung {
   const r = g.richtung;
-  if (r && istSchraege(r) && g.sprite.scene.anims.exists(laufname(`figur:${g.name}`, r))) return r;
+  if (r && istSchraege(r) && g.sprite.scene.anims.exists(name(`figur:${g.name}`, r))) return r;
   return g.blick;
 }
 
@@ -244,13 +250,17 @@ function bildrichtung(g: Glied): Achtrichtung {
  * Bild eines Glieds: Laufanimation in Bewegung, sonst Standbild seines Blicks. Hat es im Gespräch
  * gesprochen (ZUM_HELDEN, zuwendungsschicht.ts), schaut es stehend den Helden an (Bündel 8).
  */
-function zeige(g: Glied, geht: boolean, z: Gefolgezugang): void {
+function zeige(g: Glied, geht: boolean, z: Gefolgezugang, rennt: boolean): void {
   const schluessel = `figur:${g.name}`;
   if (!geht && g.sprite.getData(ZUM_HELDEN) === true)
     g.blick = blickAuf(g.sprite, z.held) ?? g.blick;
   if (!g.eigen) g.sprite.setFrame(PLATZHALTER_BILD[g.blick]);
-  else if (geht) g.sprite.anims.play(laufname(schluessel, bildrichtung(g)), true);
-  else {
+  else if (geht) {
+    // Rennt der Held, rennt das Gefolge mit (Befund des Autors 8.12.2026: Juno lief neben der
+    // rennenden Heldin mit Gehbildern). Ohne Rennreihe: Gehbilder schneller (figurbilder.ts).
+    const name = rennt ? rennname : laufname;
+    g.sprite.anims.play(name(schluessel, bildrichtung(g, name)), true);
+  } else {
     g.richtung = null;
     g.sprite.anims.stop();
     g.sprite.setFrame(standbild(g.blick));
@@ -296,6 +306,7 @@ function folgefelder(
  * FOLGEABSTAND Felder hinter dem Helden, jeder weitere ein Feld mehr.
  * Beispiel: begleiter „juno“ auf der Landstraße → Juno erscheint neben dem Helden und folgt ihm.
  * `start` (gefolgedaten.ts, begleiterStart): Wer bis eben an seinem Platz stand, beginnt dort.
+ * `gang` (gangart.ts): Rennt der Held, zeigt das Gefolge seine Rennbilder.
  */
 export function richteGefolgeEin(
   z: Gefolgezugang | null,
@@ -304,6 +315,7 @@ export function richteGefolgeEin(
     readonly begleiter?: readonly string[];
     readonly begleiterStart?: Readonly<Record<string, Kachelfeld>>;
   },
+  gang: { rennt(): boolean } = { rennt: () => false },
 ): void {
   const namen = daten.begleiter ?? [];
   const start = daten.begleiterStart ?? {};
@@ -325,7 +337,7 @@ export function richteGefolgeEin(
     glieder.forEach((g, i) => {
       const voraus = vorlauf ? vorlaufziel(g.sprite, z.held, vorlauf) : null;
       const ziel = voraus ? { punkt: voraus } : (felder[i] ?? spur.ziel(FOLGEABSTAND + i));
-      zeige(g, gehe(g, ziel, z, delta), z);
+      zeige(g, gehe(g, ziel, z, delta), z, gang.rennt());
     });
     const lage = glieder.map((g) => {
       const f = fusskachel(g.sprite, z.kachel);

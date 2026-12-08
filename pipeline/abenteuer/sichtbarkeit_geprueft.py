@@ -16,7 +16,24 @@ NACH_PARTIE_KANTINE = (
     "Läuft nur nach der Partie (Eingang wieder geöffnet, {mamaInKantine: -> mama}); der Held steht "
     "dann am Stahlbrett bei Big Joe, Mama im Bild"
 )
+# Spieltest P6 Akt 2 (8.12.2026): Der Montag im Pavillon ist ein Eingangsdialog
+# (riverton-pavillon.montag); nach einer Revanche öffnet die App ihn wieder, und die Weiche
+# {rivertonMontagErlebt: -> slick} führt zu Slicks Knoten. Die Prüfung setzt den Helden dabei an den
+# Eingang; tatsächlich steht er bei Slick, mit dem er eben gespielt hat.
+NACH_PARTIE_MONTAG = (
+    "Läuft über den Eingang nur nach einer Revanche ({rivertonMontagErlebt: -> slick}); der Held "
+    "steht dann bei Slick in der Mitte des Pavillons"
+)
 GEPRUEFT: dict[str, str] = {
+    "naehe:slick:riverton-pavillon.slick_nach_sieg@riverton.pavillon": NACH_PARTIE_MONTAG,
+    "ausser_sicht_quer:slick:riverton-pavillon.slick_erstes_treffen@riverton.pavillon": NACH_PARTIE_MONTAG,
+    "ausser_sicht_quer:slick:riverton-pavillon.slick_reihe_offen@riverton.pavillon": NACH_PARTIE_MONTAG,
+    "ausser_sicht_quer:slick:riverton-pavillon.slick_clubkampf@riverton.pavillon": NACH_PARTIE_MONTAG,
+    "ausser_sicht_quer:slick:riverton-pavillon.slick_nach_niederlage@riverton.pavillon": NACH_PARTIE_MONTAG,
+    "ausser_sicht_quer:slick:riverton-pavillon.slick_nach_sieg@riverton.pavillon": NACH_PARTIE_MONTAG,
+    "ausser_sicht_quer:slick:riverton-pavillon.slick_alltag@riverton.pavillon": NACH_PARTIE_MONTAG,
+    "ausser_sicht_quer:slick:riverton-pavillon.slick_nach_revanche@riverton.pavillon": NACH_PARTIE_MONTAG,
+    "ausser_sicht_quer:slick:riverton-pavillon.slick_unterwegs@riverton.pavillon": NACH_PARTIE_MONTAG,
     "ausser_sicht:pruitt:goldmine.eingang_offen@ghostTown.aussen": (
         "Erzählt, was Mr. Pruitt vorher getan hat (Bretter abgenommen); der Stollen ist erst nach "
         "grabGesehen offen, dann ist Pruitt im Saloon (ghostTown.pruittAussen nur bis zum Grab)"

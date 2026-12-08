@@ -222,7 +222,7 @@ Juno geht auf Zehenspitzen und hält sich an dir fest. #sprecher:erzaehler
 Woher weißt du, dass das trägt? #sprecher:juno #stimmung:ueberrascht
 * [„Das trägt.“]
 * [„Ich weiß es nicht.“]
-- Du denkst an eine andere Brücke, aus schwarzem Eisen, mit Tausenden von Nieten, jede signiert. An der hast du nicht gezweifelt. #sprecher:erzaehler
+- Du denkst an eine andere Brücke, aus rostrotem Eisen, mit Tausenden von Nieten, jede signiert. An der hast du nicht gezweifelt. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Ereignis: Live auf der Glasbrücke

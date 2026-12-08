@@ -114,13 +114,13 @@ Der Turm kriegt Ultramarin. Opa hätte gesagt: zu bunt. #sprecher:noor #stimmung
 
 === tafel ===
 {wegRivertonIronwoodTafelBestanden:
-    Unter dem Fahrplan steht in Kreide: „Gelöst. Der Bus kommt trotzdem nicht.“ #sprecher:erzaehler
+    Auf der Tafel steht in Kreide: „Gelöst. Der Bus kommt trotzdem nicht.“ #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegRivertonIronwoodTafelVersucht: Auf der Tafel stehen noch deine Striche vom letzten Versuch. Ganz gelöst ist sie nicht. #sprecher:erzaehler}
-An einer Bushaltestelle ohne Bus hängt eine Rätseltafel aus Blech: „Was festgenagelt ist, kann nicht weg.“ #sprecher:erzaehler
+An einem alten Wartehäuschen aus Holz, an dem kein Bus mehr hält, hängt eine Rätseltafel aus Blech: „Was festgenagelt ist, kann nicht weg.“ #sprecher:erzaehler
 {not abschiedGesehen:
     Festgenagelt. Ein hartes Wort für eine Figur, die nur treu ist. #sprecher:ambrose #stimmung:laechelt
 }
@@ -185,11 +185,11 @@ Ambrose steht noch einen Augenblick am Geländer. Eine Hand ausgestreckt, dicht 
 
 === zeitnot_trick ===
 {zeitnotTrickErhalten:
-    Der Wind singt in den Trägern. Am Ende des Tals raucht ein Schornstein. #sprecher:erzaehler
+    Der Wind singt in den Trägern. Weit hinten raucht ein Schornstein. #sprecher:erzaehler
     -> END
 }
 ~ zeitnotTrickErhalten = true
-Über das Tal läuft eine Brücke aus schwarzem Eisen, sehr alt und sehr schön, auf eine strenge Art. Lauter Dreiecke, jedes genau so groß wie das nächste. #sprecher:erzaehler #musik:aus #geraeusch:wind_traeger
+Über den Kanal läuft eine Brücke aus rostrotem Eisen, sehr alt und sehr schön, auf eine strenge Art. Lauter Dreiecke, jedes genau so groß wie das nächste. #sprecher:erzaehler #musik:aus #geraeusch:wind_traeger
 Und Tausende Nieten, runde Köpfe in geraden Reihen. #sprecher:erzaehler
 // Nach dem Abschied (abschiedGesehen) gibt es Ambroses Kaffeehaus-Trick und seine Karte nicht mehr
 // (die Karte „Großes Maul“ schenkt auch Buck in Desert Springs); es bleibt der Fund an den Nieten.
@@ -356,7 +356,7 @@ Auf dem Zettel an der Tür streicht er „Wirklich“ durch. #sprecher:erzaehler
 -> END
 
 === aussicht_tal ===
-Tief unten liegt der Kanal wie ein Strich. Am Ende des Tals stehen Schornsteine im Dunst. #sprecher:erzaehler
+Unter dir zieht der Kanal breit und langsam nach Süden. Weit hinten stehen Schornsteine im Dunst. #sprecher:erzaehler
 Aus einem kommt Rauch. #sprecher:erzaehler
 -> END
 
@@ -400,7 +400,9 @@ Das Wort ist „Td8“. #sprecher:erzaehler
 === brueckenbauern ===
 {not amplatz: -> brueckenbauern_unterwegs}
 {gefundenKreide1 == false:
-    Unter der Brücke stehen drei Klapptische. Ein Mann mit Schiebermütze redet, ohne Luft zu holen. #sprecher:erzaehler
+    // Spieltest P6 Akt 2 (8.12.2026): Nach der Nadel in Ironwood sind die Klapptische weggeräumt
+    // (Fassung ohne-tische, orte.json); Dime spielt dann im Stehen.
+    {nadelIronwood >= 1:Unter der Brücke steht ein Mann mit Schiebermütze. Die Klapptische hat er für den Winter weggeräumt, das Reden nicht.|Unter der Brücke stehen drei Klapptische. Ein Mann mit Schiebermütze redet, ohne Luft zu holen.} #sprecher:erzaehler
     Zehn Cent die Partie, drei Minuten, zwei Sekunden dazu, und die Eröffnung such ich aus. Aber erst das Wort. #sprecher:dime #stimmung:laechelt
     Das Wort steht am Pfeiler, wenn man richtig hinschaut. Die meisten schauen nicht richtig. #sprecher:dime #stimmung:laechelt
     -> END
@@ -415,12 +417,13 @@ Das Wort ist „Td8“. #sprecher:erzaehler
 }
 ~ dimeGetroffen = true
 „Td8“? Richtig. #sprecher:dime #stimmung:lacht
-Setz dich. Ich bin Dime, wie die Münze, und ich verliere nie. #sprecher:dime #stimmung:lacht
+{nadelIronwood >= 1:Komm her.|Setz dich.} #sprecher:dime #stimmung:lacht
+Ich bin Dime, wie die Münze, und ich verliere nie. #sprecher:dime #stimmung:lacht
 Fast nie. Na gut, manchmal. Ich übertreibe gern. #sprecher:dime #stimmung:lacht
 {gefundenSpurPM1:
-    Über dem Kanal surrt die Drohne und dreht sich zum Tisch. #sprecher:erzaehler
+    Über dem Kanal surrt die Drohne und dreht sich zu euch. #sprecher:erzaehler
 - else:
-    Über dem Kanal surrt etwas. Eine kleine Drohne steht in der Luft und dreht sich zum Tisch. #sprecher:erzaehler
+    Über dem Kanal surrt etwas. Eine kleine Drohne steht in der Luft und dreht sich zu euch. #sprecher:erzaehler
 }
 Die da? Seit zwei Wochen. #sprecher:dime #stimmung:nachdenklich
 Filmt jede Partie. Fragt keiner, wozu. #sprecher:dime #stimmung:nachdenklich
@@ -466,7 +469,7 @@ Noch eine? #sprecher:dime #stimmung:laechelt
     -> END
 }
 Über dem Kanal steht eine Drohne. Auf der Unterseite leuchtet ein Logo: Perfect Move. #sprecher:erzaehler
-Sie dreht sich langsam zu den Klapptischen, als würde sie zuschauen. #sprecher:erzaehler
+Sie dreht sich langsam zu Dime, als würde sie zuschauen. #sprecher:erzaehler
 ~ gibFund("spurPM1")
 ~ spurenPM = spurenPM + 1
 -> END

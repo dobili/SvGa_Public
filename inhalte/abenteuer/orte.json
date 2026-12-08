@@ -1522,7 +1522,12 @@
           "name": "ort.riverton.pavillon",
           "innen": true,
           "musik": "musik/riverton.pavillon.m4a",
+          "eingang": {
+            "dialog": "riverton-pavillon.montag",
+            "wenn": "rivertonMontagGesehen und nicht rivertonMontagErlebt"
+          },
           "zustaende": {
+            "rivertonMontagGesehen": "karten/riverton-pavillon-montag.json",
             "slickAbschiedGesehen": "karten/riverton-pavillon-perfect-move.json"
           }
         },

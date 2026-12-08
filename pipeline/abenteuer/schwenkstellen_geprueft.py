@@ -209,7 +209,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "riverton-pavillon:{~Regen trommelt aufs", "riverton-pavillon:Slick hat den Tisch mit der",
         "riverton-pavillon:Slick grinst, schief, mit", "riverton-pavillon:Er beugt sich vor, und einen",
         "riverton-pavillon:Slick legt seinen König nicht", "riverton-pavillon:Slick spielt unten auf der",
-        "riverton-pavillon:Slick hat die Steinplatte mit", "riverton-pavillon:Slick kniet in der Mitte und",
+        "riverton-pavillon:Slick nickt dir zu.",
         "riverton-pavillon:{angesprochen:Ein Mädchen mit", "riverton-wohnwagen:Draußen läuft der Fluss",
         "silicon-bay-akademie:{linGetroffen:{~Auf den", "silicon-bay-akademie:Dr. Lin sitzt lange still.",
         "silicon-bay-akademie:{theoGetroffen:{~Theo tippt", "silicon-bay-akademie:Er heißt Theo. Er meint es",
@@ -265,8 +265,9 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "crossroads-aussen:Ganz oben, neu angeschraubt:", "ironwood-aussen:Der Bus nach Riverton fährt",
         "ironwood-kantine:Wo das Stahlbrett stand, ist", "lockport-aussen:Ein Tau rutscht, das Boot",
         "maple-falls-park:Die Bank ist leer. Mr.", "maple-falls-park:Juno wartet an der",
-        "pinewood-camp-aussen:Der Kiosk des Camps. Ezra hat", "riverton-aussen:Unter der Brücke spielt der",
-        "riverton-aussen:Unter der Brücke spielt ein", "riverton-pavillon:Am Geländer zum Fluss steht",
+        "pinewood-camp-aussen:Der Kiosk des Camps. Ezra hat", "riverton-aussen:Am Brückenkopf ist es still.",
+        "riverton-aussen:Am Brückenkopf, wo sonst",
+        "riverton-aussen:Am Anleger liegt ein Boot", "riverton-pavillon:Am Geländer zum Fluss steht",
         "riverton-pavillon:Auf dem Geländer stehen", "silicon-bay-aussen:{~Die Infosäule zeigt einen",
         "summit-city-aussen:Über dem Marktplatz hängen", "summit-city-aussen:Am Abend leuchten die",
     ),
@@ -316,8 +317,6 @@ STELLEN: dict[str, tuple[str, ...]] = {
         # Abenteuer 6 und 7 (6.12.2026): Karte von Tamsin, Postkarte von Theo im Poststapel.
         "maple-falls-wohnzimmer:„Eli aus dem Park wohnt", "maple-falls-wohnzimmer:Eine Postkarte aus Silicon",
         "maple-falls-wohnzimmer:„Acht Kinder, ein Heizlüfter",
-        # Spieltest X3 (7.12.2026): Slick erzählt vom Absperrbock am Pavillon; der liegt auf riverton.aussen.
-        "riverton-wohnwagen:Vor dem Pavillon steht schon ein",
         "capital-arena-aussen:Dann lacht er, laut, von ganz", "cedar-creek-aussen:Unten im Archiv der",
         "crossroads-raststaette:König der Hügel, von Abe am",
         "crossroads-raststaette:Königsrennen, von Earl am",
@@ -346,7 +345,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "port-delacroix-werkstatt:Die Werkstatt wird wieder",
         "port-delacroix-werkstatt:Das Gold verblasst. Du stehst",
         "riverton-pavillon:Der Regen trommelt noch immer", "riverton-pavillon:Vom Fluss weht ein kühler",
-        "riverton-pavillon:Ambrose steht nicht neben", "riverton-pavillon:Im Pavillon stehen",
+        "riverton-pavillon:Ambrose steht nicht neben",
         "summit-city-huette:{rivale} klatscht, allein,",
     ),
     "erzaehlt": (
@@ -373,7 +372,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "pinewood-camp-aussen:Ein junger Mann mit Gitarre",
     ),
     "kurz": (
-        "riverton-pavillon:Ein Murmeln geht durch die",
+        "riverton-pavillon:Draußen am Geländer geht ein Murmeln",
     ),
     "aufbruch": (
         "capital-arena-aussen:Der Weg führt zurück zum", "port-delacroix-aussen:Zurück auf den Deichweg",

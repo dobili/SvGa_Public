@@ -386,7 +386,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_jakob_erst ===
 ~ getroffenBotJakob = true
-A young man is counting apples at the fruit stand. Then he pulls out a small board. #sprecher:erzaehler
+A young man comes over from the fruit stand, counting apples under his breath. Then he pulls out a small board. #sprecher:erzaehler
 I'm Jakob, and I live with Pia and Ella by the market. I like it when the board empties out. #sprecher:botJakob #stimmung:laechelt
 Ideally trade, trade, trade, until only kings and pawns are left. Then I'd be good. #sprecher:botJakob #stimmung:laechelt
 Only, I usually lose something before I get round to trading. Doesn't bother me, though. #sprecher:botJakob #stimmung:laechelt

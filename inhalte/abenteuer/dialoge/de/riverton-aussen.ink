@@ -171,8 +171,8 @@ Zurück auf den Feldweg am Bahndamm. Der Zug wäre schneller, aber der Weg ist s
 // Handyladen); ihr Mann lebt nicht mehr. Juno fragt, weil sie mit jedem redet.
 ~ albescuGetroffen = true
 Hinter dem Park eine Werkstatt mit heruntergelassenem Rollladen: „Albescu. Fahrräder. Reparatur am selben Tag.“ Die Buchstaben blättern ab. #sprecher:erzaehler
-Davor fegt eine Frau Laub, das der Wind sofort wieder hinlegt. #sprecher:erzaehler #klang:besen_stein
-Juno fragt nach dem Weg zu einem Laden, den sie gar nicht sucht. Die Frau stützt sich auf den Besen. #sprecher:erzaehler
+Davor sitzt eine Frau auf einem Hocker, den Besen an die Knie gelehnt, und sieht dem Laub zu, das der Wind über den Platz treibt. #sprecher:erzaehler
+Juno fragt nach dem Weg zu einem Laden, den sie gar nicht sucht. Die Frau stützt das Kinn auf den Besenstiel. #sprecher:erzaehler
 Im Frühjahr hab ich zugemacht. Die Leute bestellen ihre Räder jetzt im Handyladen. #sprecher:albescu #stimmung:bitter
 Man tippt eine Zahl ein, und nach drei Tagen kommt ein Karton. #sprecher:albescu #stimmung:bitter
 Im Schuppen hinten steht noch alles, wie mein Mann es gelassen hat. Ich komm nicht hinein. #sprecher:albescu #stimmung:bitter
@@ -181,7 +181,7 @@ Im Schuppen hinten steht noch alles, wie mein Mann es gelassen hat. Ich komm nic
 - Der Schlüssel. Er hatte ihn immer an der Angelweste. #sprecher:albescu #stimmung:nachdenklich
 Vor zwei Jahren kommt er vom Bach bei Cedar Creek, und der Schlüssel ist weg. #sprecher:albescu #stimmung:nachdenklich
 Er hat den ganzen Sommer gesucht. Dann hat er gesagt, wir lassen ein neues Schloss machen. #sprecher:albescu #stimmung:nachdenklich
-Sie fegt ein Blatt beiseite. #sprecher:erzaehler
+Sie schiebt mit dem Besen ein Blatt beiseite. #sprecher:erzaehler
 Wir sind nicht mehr dazu gekommen. #sprecher:albescu #stimmung:bitter #pause:2
 {gefundenSchluessel: -> albescu_schluessel}
 -> END
@@ -238,14 +238,14 @@ Mrs. Albescu geht voraus in den Schuppen. #sprecher:erzaehler #gehe:albescu>schu
     -> END
 }
 ~ novaGesehen = true
-Auf dem Podium steht ein Mädchen in einer weißen Jacke mit dem Zeichen des Konzerns und lächelt in die Kameras. #sprecher:erzaehler
+Auf der Kante des Podiums sitzt ein Mädchen in einer weißen Jacke mit dem Zeichen des Konzerns und lächelt in die Kameras. #sprecher:erzaehler
 Mit Perfect Move trainiert jeder wie ein Champion! Kein Warten auf einen Gegner, keine schlechten Tage. #sprecher:nova #stimmung:froh
 Der Tisch ist immer bereit, immer geduldig, immer genau so stark, wie du ihn brauchst. #sprecher:nova #stimmung:froh
 Dann gehen die roten Lichter an den Kameras aus. Ihr Lächeln fällt herunter wie etwas, das man loslässt. #sprecher:erzaehler #pause:2
-Kann ich jetzt kurz sitzen? #sprecher:nova #stimmung:nachdenklich
+Kann ich jetzt kurz still sein? #sprecher:nova #stimmung:nachdenklich
 * [Juno ansehen]
 * [Weiter zusehen]
-- Sie fragt niemanden. Sie setzt sich auf die Kante des Podiums, {wetter == "schnee":in den Schnee|in den Regen}. #sprecher:erzaehler
+- Sie fragt niemanden. Sie zieht die Knie an und bleibt auf der Kante sitzen, {wetter == "schnee":im Schnee|im Regen}. #sprecher:erzaehler
 Nova Sinclair. Landesmeisterin. #sprecher:juno #stimmung:ueberrascht
 Der Highschools. Die hat noch nie verloren. #sprecher:juno #stimmung:ueberrascht
 -> END
@@ -341,12 +341,12 @@ Ein Laden voller Tablets mit dem Logo von Perfect Move. Im Schaufenster: „Dein
 
 === fund_laeufer ===
 {holzlaeuferGefunden:
-    Unter der Brücke spielt der Straßenmusiker dasselbe Lied wie vorhin. #sprecher:erzaehler
+    Am Brückenkopf ist es still. Der Straßenmusiker spielt heute woanders. #sprecher:erzaehler
     -> END
 }
 ~ holzlaeuferGefunden = true
-Unter der Brücke spielt ein Straßenmusiker Gitarre. Neben seinem Hut liegt ein Läufer aus hellem Holz. #sprecher:erzaehler
-„Den hab ich hier gefunden“, sagt er. „Behalt ihn, ich spiele nur Gitarre.“ #sprecher:erzaehler
+Am Brückenkopf, wo sonst ein Straßenmusiker Gitarre spielt, liegt auf einer Kiste ein Läufer aus hellem Holz. #sprecher:erzaehler
+Daneben ein Zettel in krakeliger Schrift: „Hier gefunden. Behalt ihn, ich spiele nur Gitarre.“ #sprecher:erzaehler
 ~ gibFund("holzlaeufer")
 {not abschiedGesehen:
     Ein Läufer aus hellem Holz, ganz allein. Jemand hat einen ganzen Satz verloren. #sprecher:ambrose #stimmung:nachdenklich
@@ -373,7 +373,7 @@ Am Anleger hängt ein Blechschild: „Lastkahn Ashford Belle: Riverton – Lockp
     * [Hierbleiben]
         -> END
 - else:
-    Der Anleger ist leer. Niemand hat eine Ansage gemacht. #sprecher:erzaehler
+    Am Anleger liegt ein Boot, aber niemand ist an Bord. Niemand hat eine Ansage gemacht. #sprecher:erzaehler
 }
 -> END
 

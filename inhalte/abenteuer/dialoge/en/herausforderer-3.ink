@@ -27,6 +27,7 @@ VAR ersteLektionBesprochen = false
 VAR tiefpunktGesehen = false
 VAR versoehnungGesehen = false
 VAR abschiedGesehen = false
+VAR rivertonMontagGesehen = false
 // Die App setzt beim Ansprechen eines Bots (regeln/herausforderer.ts, herausfordererVariablen).
 VAR einschaetzung = "ebenbuertig"
 VAR einschaetzungGrob = "gleich"
@@ -386,7 +387,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_yusuf_erst ===
 ~ getroffenBotYusuf = true
-A young man is throwing pebbles into the canal and counting the rings. #sprecher:erzaehler
+A young man looks over at the canal as if he were already counting the rings his pebbles are about to make. #sprecher:erzaehler
 Hey. Yusuf. I like to calculate short and fast. Two moves, three moves, bam. #sprecher:botYusuf #stimmung:laechelt
 When I see a combination, I play it right away, just like my cousin Derya. I just don't see as many as I'd like. #sprecher:botYusuf #stimmung:laechelt
 Pawn structure? Endgame? Boring. I want things to go bang. #sprecher:botYusuf #stimmung:laechelt
@@ -681,7 +682,9 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 === bot_frau_albrecht_erst ===
 ~ getroffenBotFrauAlbrecht = true
 A lady with loose white hair in a checked blouse is studying the pavilion as if it were a painting. #sprecher:erzaehler
-Albrecht, pleased to meet you. Isn't it pretty, the pavilion? #sprecher:botFrauAlbrecht #stimmung:laechelt
+// Spieltest P6 Akt 2 (8.12.2026): Nach dem Montag stehen Bildschirmtische im Pavillon; sie schwärmt
+// dann von dem, was war.
+{rivertonMontagGesehen:Albrecht, pleased to meet you. It was so pretty, the pavilion. Now it only glows.|Albrecht, pleased to meet you. Isn't it pretty, the pavilion?} #sprecher:botFrauAlbrecht #stimmung:laechelt
 At chess I look for the pretty things too. The move that looks like something. #sprecher:botFrauAlbrecht #stimmung:laechelt
 The simple move would often have been better, says my pupil Ella. But it's so simple. #sprecher:botFrauAlbrecht #stimmung:laechelt
 -> bot_frau_albrecht_rat ->

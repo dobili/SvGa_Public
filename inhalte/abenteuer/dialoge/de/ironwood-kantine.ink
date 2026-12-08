@@ -87,9 +87,11 @@ VAR amplatz = true
 }
 {
 - not bigJoeGetroffen: -> big_joe_erkennt
-- not briefFuerRuben and not lastkahnFrei: -> big_joe_brief
+// Spieltest P6 Akt 2 (8.12.2026): Nach dem Sieg erst die Nadel, dann der Brief (vorher kam der
+// Umschlag dazwischen, und der Satz vom Kaffee lief zweimal).
 - nadelIronwood > clubkampfIronwoodNadel: -> big_joe_nach_sieg
 - revancheIronwood: -> big_joe_nach_revanche
+- not briefFuerRuben and not lastkahnFrei: -> big_joe_brief
 - kaufGesehen: -> big_joe_nach_kauf
 - ausgangIronwoodMama != "" and ausgangIronwoodMama != "abgebrochen" and not mamaSpielt: -> mama_nach_partie
 - not (reiheHankBestanden and reihePriyaBestanden): -> big_joe_reihe_offen
@@ -360,7 +362,9 @@ Als Mama in der Tür steht, wird es still wie in einer Kirche. #sprecher:erzaehl
 // spricht erst vier Zeilen später, die Zeilen dazwischen erzählen ihren Weg.
 // Der Held geht nebenbei mit nach vorn (Spieler-Durchlauf 29.11.2026: Vom Eingang bis zum
 // Stahlbrett war „Weiter“ bei „Am Stahlbrett“ über 8 Sekunden gesperrt).
-Big Joe steht auf. Er sagt nichts, sie sagt nichts. #sprecher:erzaehler #schwenk:bigJoe #gehe:held>bigJoe>nebenbei
+Big Joe richtet sich auf. Er sagt nichts, sie sagt nichts. #sprecher:erzaehler #schwenk:bigJoe #gehe:held>bigJoe>nebenbei
+// Spieltest P6 Akt 2 (8.12.2026): Die Umarmung kam, bevor Mama nach 26 Feldern da war.
+Ihre Schritte auf den Dielen sind das Einzige, was man hört. #sprecher:erzaehler #pause:2
 Sie geht durch den ganzen langen Raum. Er kommt ihr drei Schritte entgegen und hält sie fest, als könnte sie zerbrechen. #sprecher:erzaehler #pause:2
 Laurie. #sprecher:bigJoe #stimmung:ueberrascht
 Du hättest noch mal klingeln können. #sprecher:mutter #stimmung:bitter
@@ -423,18 +427,20 @@ Schmieröl ist im Schrank. #sprecher:bigJoe #stimmung:lacht
 ~ mamaMomentGesehen = true
 // Gutachten L1.1: Das Bild von 2001 und „Ich hab ihn gesehen“ fallen in der Partie, unabhängig vom
 // Ausgang; als Einblendung, nicht als Aussage über die Stellung der Engine.
-Ihre Figuren rücken vor, eine nach der anderen, schön und entschlossen, auf deinen König zu. #sprecher:erzaehler
-Ein paar Züge später siehst du es. Ihre Dame, weit vorn. #sprecher:erzaehler #musik:aus #bild:schraege
-Dahinter, auf derselben Schräge, das Feld, auf das ihr Turm will. Und dein Läufer, in der Ecke. #sprecher:erzaehler
-Dir wird kalt. Nicht genau dieselbe Stellung, aber dasselbe Bild. #sprecher:erzaehler #pause:2
+// Spieltest P6 Akt 2 (8.12.2026): Der Moment kommt nach Zug 28 in jeder Stellung (Mama hatte
+// schon keine Dame mehr). Deshalb erzählt er das Bild von 2001, nicht das Brett.
+Mama spielt jetzt schneller, schön und entschlossen, wie früher. #sprecher:erzaehler
+Dann schiebt sich ein Bild vor das Brett, das Finale von 2001. Ihre Dame, weit vorn. #sprecher:erzaehler #musik:aus #bild:schraege
+Dahinter, auf derselben Schräge, das Feld, auf das ihr Turm wollte. Und Joes Läufer, in der Ecke. #sprecher:erzaehler
+Dir wird kalt. Es ist nicht diese Partie. Aber Mama sieht aufs Brett, als wäre sie es. #sprecher:erzaehler #pause:2
 * [„Ambrose.“]
 - Ich sehe es. #sprecher:ambrose #stimmung:ueberrascht
 * [„Was mache ich?“]
 - Er schweigt. Der Ofen bullert. #sprecher:erzaehler #pause:2
 Du spielst Schach. Mit deiner Mutter. #sprecher:ambrose #stimmung:nachdenklich #bild:aus
 Sie ist nicht hergekommen, um geschont zu werden. #sprecher:ambrose #stimmung:nachdenklich
-Mamas Hand schwebt schon über dem Turm. Dann hält sie inne. #sprecher:erzaehler
-Sie sieht nicht auf ihren Angriff. Ihr Blick geht die Schräge entlang, Feld für Feld, bis in deine Ecke. #sprecher:erzaehler #pause:3
+Mamas Hand schwebt schon über dem Brett. Dann hält sie inne. #sprecher:erzaehler
+Sie sieht nicht auf ihren Angriff. Ihr Blick geht die Schrägen entlang, Feld für Feld, bis in jede Ecke. #sprecher:erzaehler #pause:3
 Big Joe hat die Augen zugemacht. Mama zieht die Hand zurück. #sprecher:erzaehler
 Ich hab ihn gesehen. Den Läufer. #sprecher:mutter #stimmung:hatIhnGesehen #musik:mama.vollstaendig
 Diesmal hab ich ihn gesehen. #sprecher:mutter #stimmung:hatIhnGesehen
@@ -470,7 +476,7 @@ Und sieh ihm dabei ins Gesicht. Das ist die Hälfte. #sprecher:ambrose #stimmung
 
 // Kapitel 27: Mamas Satz unter dem Finale (Tunnel, nur mit dem blauen Heft).
 === heft_satz ===
-Mama schlägt das blaue Heft auf und nimmt Hank einen Kugelschreiber aus der Brusttasche, ohne zu fragen. #sprecher:erzaehler
+Mama schlägt das blaue Heft auf und nimmt Big Joe den Kugelschreiber aus der Brusttasche, ohne zu fragen. #sprecher:erzaehler
 Unter „Finale. 12. Mai 2001“ schreibt sie einen einzigen Satz: „Es passiert jedem. Auch mir.“ #sprecher:erzaehler #bild:heft_neuer_satz
 Sie blättert um. Auf der nächsten Seite stehen drei Sätze in deiner Schrift. #sprecher:erzaehler #bild:aus
 Du schreibst ja in mein Heft. #sprecher:mutter #stimmung:ueberrascht
@@ -534,7 +540,7 @@ Fesselungen. Willst du? #sprecher:hank #stimmung:laechelt
 - not priyaGetroffen:
     ~ priyaGetroffen = true
     Eine junge Frau mit Bauhelm und Notizbuch winkt dir zu. Im Notizbuch: Brücken und Schachdiagramme. #sprecher:erzaehler
-    Priya. Werkstudentin. #sprecher:priya #stimmung:froh
+    {bigJoeGetroffen:Ich bin Priya, die mit der Statik. Werkstudentin.|Priya. Werkstudentin.} #sprecher:priya #stimmung:froh
     Ich will mal Brücken bauen. Und Spieße sind wie eine Statik-Rechnung! #sprecher:priya #stimmung:laechelt
     {reiheHankBestanden: -> priya_reihe}
     Aber erst Hank. Big Joe will das so. #sprecher:priya #stimmung:laechelt

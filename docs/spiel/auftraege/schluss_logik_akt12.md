@@ -37,11 +37,30 @@ Bildwünsche (fehlendes Objekt ohne Bild) gehören dem Bild-Helfer und stehen hi
 | „Der Bus nach Silicon Bay hat den Motor an“, kein Bus (227) | Bild | Man hört den Bus schon auf der Schnellstraße |
 | Zug mit dem Rad nach Riverton endet auf dem Ausgang zum Treidelpfad (225) | `reise` auf den Übergang `kanalweg` | Der Zug kommt am Bahnhof an |
 
+Gegenprobe: eigener Spieler-Durchlauf Akt 2 (Hauptquest, Stand 0.3.159 mit den Änderungen oben),
+29 Szenenkarten, von einem Helfer mit frischem Blick gelesen (28 Funde). Daraus behoben:
+
+| Fund (Szene im Durchlauf) | Ursache | Behebung |
+| --- | --- | --- |
+| Juno steht auf Big Joes Feld und kommt nicht weg (026) | Der Begleiter darf nicht näher an den Helden; schon der schräge Schritt zum freien Feld kam ihm kurz näher | Gesperrt ist nur ein Weg mitten durch den Helden (Strecke näher als 6 px), Test `gefolgedraengt` |
+| Mamas Spieß-Moment erzählt „ihre Dame, weit vorn“, Mama hat keine Dame mehr (025) | Der Moment kommt nach Zug 28 in jeder Stellung | Erzählt das Bild von 2001, nicht das Brett |
+| Big Joe umarmt Mama, bevor sie nach 26 Feldern da ist (023) | Zu wenige Zeilen für den Weg | Eine Zeile mehr (ihre Schritte), Big Joe „richtet sich auf“ statt „steht auf“ |
+| „Es riecht nach Kaffee …“ dreimal nach der Nadel (028) | Der Brief an Ruben kam vor der Nadel dazwischen | Nach dem Sieg erst die Nadel, dann der Brief |
+| Mama „setzt sich“, steht mitten im Raum (022) | Text | Sie sucht Halt, der Stuhl ist zu weit |
+| Mama nimmt Hank den Kugelschreiber, Hank 15 Felder weg (026) | Text | Big Joes Kugelschreiber |
+| Priya stellt sich vor, nachdem Big Joe sie mit Namen angesprochen hat (027) | Text | „Ich bin Priya, die mit der Statik.“ |
+| „Slick und Ray spielen gleich Blitz“, es folgt eine Aufgabenrunde (007) | Text | Tamsin hat die Blitzpartie mitgeschrieben |
+| Ray legt die Hand auf den Stein, kein Tisch in Reichweite (008) | Ray steht zwei Felder vom Tisch | Ray geht an den Steintisch (`#gehe:ray>18,9`) |
+| Slick hat „den Tisch mit der Mulde“ freigeräumt, die Mulde ist an Rays Tisch (009) | Text | „den Steintisch neben sich“ |
+
 ## Offen, mit Grund
 
 | Fund | Grund |
 | --- | --- |
 | Mama ist nach „Nachtschicht“ beim nächsten Betreten derselben Nacht wieder da (111) | Sie geht sichtbar hinaus (`#gehe`); ihr Tagesablauf hält sie als Questfigur zu Hause (Regel 1 der Tagesabläufe). Eine Nachtschicht im Tagesablauf würde Questschritte am Abend sperren; Empfehlung: erst nach dem Spieltest entscheiden |
+| Juno einmal auf dem Feld des Helden nach dem Morgen der Feier (029) | Nicht nachgestellt; der Fehler beim Wegtreten (oben) war eine Ursache, eine zweite ist nicht belegt |
+| Weißer Rand rechts und unten im ersten Bild der Kantine (Bündel I) | Nur im ersten Foto nach dem Kartenwechsel (1 von 97), danach nie; flüchtig beim Aufbau, keine Ursache im Kamerarand gefunden |
+| Ambrose-Porträt wechselt im Gespräch (Bündel H) | Porträts je Stimmung; gehört zu den Bildern |
 | Ambrose „im Bett“ (r155c) | Stelle nicht gefunden; Akt nicht genannt |
 | Plattformtür, Glasbrücke, Diner-Anreise, Bläserin (r155c) | Akt 3 und 4, nicht in diesem Auftrag |
 

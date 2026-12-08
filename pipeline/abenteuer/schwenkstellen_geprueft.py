@@ -14,8 +14,7 @@ Neue Stellen erst mit ``#schwenk:ZIEL`` versuchen, sonst hier mit Grund eintrage
 # heraus: Sie trägt seit dem 30.11.2026 ein Szenenbild und zählt nicht mehr.
 EINZELN: dict[str, str] = {
     "silicon-bay-lobby:Am nächsten Morgen wartet {rivale} draußen am Brunnen": "Der Brunnen steht "
-    "draußen auf siliconBay.aussen, wo {rivale} wartet (Spieltest Akt 3, 098); in der Lobby gibt es "
-    "keinen.",
+    "draußen (siliconBay.aussen), dort wartet {rivale}; Spieltest Akt 3, 098.",
     "capital-arena-aussen:Am Pressetisch sitzt Dr. Lin mit einer Mappe": "Spielt in der Halle (halleTuer "
     "mit nachher); Lin und Nova stehen dort, der Vorschlag halleTuer gilt der Außenkarte.",
     "port-delacroix-aussen:Sie geht hinüber zum Zelt.": "Mama verabschiedet sich als Begleiterin zum "
@@ -213,7 +212,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "riverton-bahnhofshalle:Juno schläft noch auf der",
         "riverton-bahnhofshalle:Du sitzt wieder auf der Bank",
         "riverton-bahnhofshalle:Auf Mr. Harlans Bank liegen", "riverton-bahnhofshalle:Auf der Bank neben",
-        "riverton-pavillon:{~Regen trommelt aufs", "riverton-pavillon:Slick hat den Tisch mit der",
+        "riverton-pavillon:{~Regen trommelt aufs", "riverton-pavillon:Slick hat den Steintisch neben",
         "riverton-pavillon:Slick grinst, schief, mit", "riverton-pavillon:Er beugt sich vor, und einen",
         "riverton-pavillon:Slick legt seinen König nicht", "riverton-pavillon:Slick spielt unten auf der",
         "riverton-pavillon:Slick nickt dir zu.",
@@ -289,7 +288,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "ghost-town-saloon:Ein Turm gegen zwei Springer.", "ghost-town-saloon:{rv_Sein}e Springer decken",
         "ironwood-aussen:Am Güterbahnhof sitzt ein", "ironwood-aussen:Das Kreidebrett ist halb",
         "ironwood-kantine:Die Nadel liegt auf dem", "ironwood-kantine:Dahinter, auf derselben",
-        "ironwood-kantine:Mamas Hand schwebt schon über", "ironwood-museum:Du siehst noch einmal durch",
+        "ironwood-museum:Du siehst noch einmal durch",
         "ironwood-museum:Ein Turm, zum Schlagen", "ironwood-umkleide:Du hältst die Laterne in das",
         "maple-falls-dachboden:Die Figuren stehen mitten in",
         "port-delacroix-turnhalle:Sechs Züge später steht dein",

@@ -685,11 +685,6 @@ body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
   font-size: 1.2em;
 }
 
-/* Einstiegskarte auf der Seite „Spielen“. */
-.abenteuer-karte-spielen {
-  text-align: center;
-}
-
 /* Münzen oben rechts (docs/spiel/08, G6; nur zum Lesen, deshalb oben, docs/spiel/30). */
 .abenteuer-muenzen {
   position: absolute;

@@ -1105,6 +1105,9 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       abgedunkelt. In „Die Partie in Momenten“ gibt es dazu eine Karte mit Schloss: „Ab hier stand
       Weiß bis zum Schluss auf Gewinn (96 %) …“ mit dem Hinweis, dass die Züge danach nicht mehr für
       die Spielstärke zählen. Bleibt die Partie bis zum Ende offen, fehlen Linie und Karte.
+- [ ] N3413. **Chessfare als Kachel:** Auf „Spielen“ steht Chessfare jetzt als Kachel mit einem
+      Geist rechts neben dem Monatsturnier („Dein Abenteuer wartet, …“), statt als breite Karte
+      darunter. Ein Tipp öffnet das Spiel wie bisher. Passt das?
 - [ ] N3412. **Tour auf allen Seiten:** Starte auf einigen Seiten das Toursymbol (Fragezeichen
       oben): Buch, Kapitel (neu: Kapiteltest und Drucken), Abbildung und Übung (neu: Variante),
       Training und mehrere Trainer (Taktik: neu Serie und Drucken; Fehlerdatenbank,

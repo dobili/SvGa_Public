@@ -26,8 +26,21 @@ Geht das nicht, folgt der volle Klon wie bisher. Geprüft: Paket aus Teilklon un
 gleich (`0.3.159-4b459452`, 3026 Dateien). Dauertest `paket/privatgrafik.test.ts`: Jeder Ordner,
 auf den ein Möbel zeigt, ist dabei.
 
-**Beim Autor:** nach dem nächsten Bau von beta im Dashboard nachsehen (Rückfrage in
-AUFGABEN_AUTOR Teil 2).
+**Nachtrag 10:30 Uhr:** Auch der Bau dieses Zweigs mit Teilklon (`e1fe6126`) scheiterte, nach
+etwa 6 Minuten. Der Klon war also höchstens ein Teil der Ursache; der Teilklon bleibt als
+Verbesserung (2 GB weniger, schneller). Lokal weiter geprüft, ohne Befund:
+- Speicher: Paketbau 0,6 GB, `tsc` 1,7 GB, `vite build` 4 s (Cloudflare gibt 8 GB).
+- Bau gesamt grün, Größenbudget 31,4 von 35 MB, `dist/` 3878 Dateien, 494 MB, größte Datei
+  15 MB (Grenzen: 20 000 Dateien, 25 MiB je Datei).
+- `wrangler deploy --dry-run` (Wrangler 4.150) liest Konfiguration und Dateien ohne Fehler.
+- Der Befehl der Vorschauen `wrangler preview` ist bei Cloudflare noch „open beta“.
+Muster: Fehlgeschlagene Bauten haben in GitHub einen Link ohne Vorschau
+(`…/production/builds/ID`), erfolgreiche einen mit (`…/production/previews/beta/builds/ID`). Der
+Bau scheitert also vor oder beim Anlegen der Vorschau, vermutlich im Schritt `wrangler preview`
+(Hochladen von rund 500 MB, Grenze für Vorschauen, Zeit). Klären kann das nur das Protokoll.
+
+**Beim Autor (Rückfrage in AUFGABEN_AUTOR Teil 2, Q-CF1):** im Dashboard das Protokoll eines
+fehlgeschlagenen Baus öffnen und die letzten Zeilen schicken; Empfehlung mit Möglichkeiten dort.
 
 ## C Feinschliff
 
@@ -48,3 +61,20 @@ AUFGABEN_AUTOR Teil 2).
   Holger (994, „grundsolide“, „Fehler seiner Stufe“), Lars („die Stufe verstanden“) und Nele (1012,
   „verzeiht noch seltener“): deutsch und englisch neu gefasst. Henry (478, Angreifer mit kräftigem
   Stil) passt: Er will sofort matt setzen und vergisst den eigenen König.
+- **Wirtschaft: Rest am Ende (erledigt):** `test_wirtschaft_ziele` (ABENTEUER_SIMULATION=1) meldete
+  925 Münzen Rest beim sparsamen Spieler (Ziel höchstens 600). Ursache (Vergleich mit dem Stand
+  vom 6.12., a5709247): Die Einnahmen sind gleich, die Ausgaben fielen in Akt 3 um 110 und in Akt 4
+  um 300. Seit den zusammengelegten Karten (7.12.) schenkt Ward die Endspielfibel, die Turmregel,
+  Opposition und Schlüsselfelder ersetzt (früher kaufte der sparsame Spieler Opposition und
+  Schlüsselfelder für 300), und der geschenkte Bauernkompass enthält die schwachen Felder (früher
+  110 im Laden). Dazu fielen Kartentasche und Reisebrett weg.
+  Umsetzung, ohne Pflichtkäufe und leichte Karten vor den Clubkämpfen zu berühren:
+  - Dauerkarten ab Akt 3 teurer, weil dort die Münzen auflaufen: Silicon Bay Warnsignale 160→200,
+    Taktikspürnase 140→180; Port Delacroix Figurenplatz 120→160; Summit City Elementarmatt
+    150→220, Endspielkompass 80→120; Crossroads Erkennungsbild 180→260, Planfinder 120→180;
+    Capital Arena Phasenblick 90→140, Elementarmatt 150→220.
+  - Lohn der Nachspiel-Abenteuer halbiert (nach dem Abspann gibt es nichts mehr zu kaufen):
+    Kiste sieben 20→10, Was hängt 15→10, Übrige Säcke 30→15, Pacht 25→15, Bitte klopfen 15→10,
+    Kellerclub 30→15.
+  Ergebnis: Rest 455 (beim Abspann 155), mindestens Silber in jedem Clubkampf, leichte Karte vor
+  jedem Clubkampf kaufbar, alle Dauerkarten erreichbar, normaler Spieler 150 beim Abspann.

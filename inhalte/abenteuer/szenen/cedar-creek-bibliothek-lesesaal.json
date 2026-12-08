@@ -34,7 +34,13 @@
       "feld": [9, 1],
       "an_wand": true
     },
-    { "moebel": "cc12SchildFluestern", "feld": [13, 1], "an_wand": true, "versatz": [9, 1] },
+    {
+      "moebel": "cc12SchildFluestern",
+      "feld": [6, 10],
+      "vorn": true,
+      "versatz": [9, 5],
+      "ebene": 4
+    },
     {
       "moebel": "cc4RegalB",
       "feld": [11, 1]
@@ -306,8 +312,10 @@
     },
     {
       "name": "schildFluestern",
-      "feld": [13, 3]
+      "feld": [6, 10],
+      "auf_moebel": true
     },
+    { "name": "schildFluestern", "feld": [7, 10], "auf_moebel": true },
     {
       "name": "zeitungsregal",
       "feld": [16, 4]

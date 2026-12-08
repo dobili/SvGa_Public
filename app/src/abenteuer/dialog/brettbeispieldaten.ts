@@ -13,10 +13,14 @@ import type {
   Beispiel,
   BrettbeispieleDesSchachAbenteuers,
 } from "../../daten/generiert/abenteuer-brettbeispiele";
-import { liesPaketJson } from "../paket/paketlader";
+import { beiPaketAenderung, liesPaketJson } from "../paket/paketlader";
 
 const DATEI = "daten/brettbeispiele.json";
 let geladen: Promise<BrettbeispieleDesSchachAbenteuers | null> | null = null;
+/** Nach einem Paket-Update neu lesen (wie oberwelt/moebel.ts). */
+beiPaketAenderung(() => {
+  geladen = null;
+});
 
 /** Die Beispiele aus dem Paket, einmal geladen; null, wenn sie fehlen (Warnung in der Konsole). */
 export function ladeBrettbeispiele(): Promise<BrettbeispieleDesSchachAbenteuers | null> {

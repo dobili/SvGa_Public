@@ -8,13 +8,17 @@
  * Eintrag, wenn es ihren Bogen gibt (regeln/rivalform.ts).
  * Abhängigkeiten: paket/paketlader.ts, figurzustand.ts (Typen), regeln/rivalform.ts.
  */
-import { liesPaketJson } from "../paket/paketlader";
+import { beiPaketAenderung, liesPaketJson } from "../paket/paketlader";
 import { rivalinbogen } from "../regeln/rivalform";
 import type { Standbildindex, Standbildindizes } from "./figurzustand";
 
 const DATEI = "figuren32/standbilder.json";
 let vorrat: Promise<Standbildindizes> | null = null;
 let geladen: Standbildindizes = {};
+/** Nach einem Paket-Update neu lesen (wie moebel.ts); bis dahin gilt der bisherige Index. */
+beiPaketAenderung(() => {
+  vorrat = null;
+});
 
 /** Der Index des Pakets; leer, wenn es ihn nicht gibt (ältere Pakete, CI ohne private Bilder). */
 export function ladeStandbildindex(): Promise<Standbildindizes> {

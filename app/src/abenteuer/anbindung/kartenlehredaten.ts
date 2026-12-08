@@ -24,11 +24,15 @@ import { t, type Textschluessel } from "../../i18n/sprache";
 import { gegner, stellungAusFen } from "../../schach/stellung";
 import { ladeBrettbeispiele } from "../dialog/brettbeispieldaten";
 import { brettbild, type Brettbild, type Brettmarke } from "../dialog/brettmarke";
-import { liesPaketJson } from "../paket/paketlader";
+import { beiPaketAenderung, liesPaketJson } from "../paket/paketlader";
 import { tSpiel } from "../texte/texte";
 
 const DATEI = "daten/kartenlehre.json";
 let geladen: Promise<KartenlehreDesSchachAbenteuers | null> | null = null;
+/** Nach einem Paket-Update neu lesen (wie oberwelt/moebel.ts). */
+beiPaketAenderung(() => {
+  geladen = null;
+});
 
 /** Eine Seite der Lehre, fertig zum Zeigen. */
 export interface Lehrseite {

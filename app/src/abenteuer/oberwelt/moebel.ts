@@ -20,7 +20,7 @@
 import { bildteile, inBildpixeln, type Bildausschnitt, type Teilbereich } from "./teilbereiche";
 import { type Sorte, sorte, type Texturteil } from "./jahreszeitfarben";
 import type Phaser from "phaser";
-import { liesPaketJson, paketdateiAlsAdresse } from "../paket/paketlader";
+import { beiPaketAenderung, liesPaketJson, paketdateiAlsAdresse } from "../paket/paketlader";
 import { feinsperrenAus, feinsperrRechtecke, moebelRechtecke, type Rechteck } from "./feinsperren";
 import { moebellage } from "./moebellage";
 import type { Moebelform } from "./moebelform";
@@ -132,6 +132,17 @@ export function feinheit(angabe: { readonly fein?: number }): number {
 }
 
 let angaben: Promise<Readonly<Record<string, Moebelangabe>>> | null = null;
+/*
+ * Nach jeder Änderung am Paket (neue Version im laufenden Spiel nachgeladen) neu lesen.
+ * Warum (Befund des Autors, 8.12.2026, Beta 0.3.168 → 0.3.169): Die Bögen kommen nach dem Update
+ * aus dem neuen Paket (paketlader.ts gibt die alten Bildadressen frei), die Rahmen standen aber
+ * noch aus dem alten moebel.json im Speicher. Wo ein Bogen neu gepackt war (Riverton mit den neuen
+ * Laternen), schnitt das Spiel falsche Stücke aus: Glasflächen und Masten über dem Park und in den
+ * Häusern von Riverton, bis zum Neustart der App.
+ */
+beiPaketAenderung(() => {
+  angaben = null;
+});
 
 /**
  * Die Möbel einer Tiled-Karte mit Bildadressen; unbekannte Namen werden übergangen. `ort` (Kennung

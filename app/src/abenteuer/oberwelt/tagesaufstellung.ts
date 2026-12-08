@@ -8,7 +8,7 @@
  * regeln/spieluhr.ts, regeln/tagesablauf.ts, zielsuche.ts.
  */
 import type { Ortdaten, Spieldaten } from "../daten/laden";
-import { liesPaketJson } from "../paket/paketlader";
+import { beiPaketAenderung, liesPaketJson } from "../paket/paketlader";
 import { stundeJetzt } from "../regeln/spieluhr";
 import {
   festgehaltene,
@@ -21,6 +21,10 @@ import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { zielangabe, zielangaben } from "./zielsuche";
 
 let vorrat: Promise<Tagesablaeufe> | null = null;
+/** Nach einem Paket-Update neu lesen (wie moebel.ts). */
+beiPaketAenderung(() => {
+  vorrat = null;
+});
 
 /** Die Abläufe aus dem Paket, einmal je Sitzung (daten/tagesablaeufe.json). */
 export function ladeTagesablaeufe(): Promise<Tagesablaeufe> {

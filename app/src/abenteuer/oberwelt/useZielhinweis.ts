@@ -18,7 +18,7 @@
  */
 import { useEffect, useState } from "react";
 import { findeKarte, type Ortdaten } from "../daten/laden";
-import { liesPaketJson } from "../paket/paketlader";
+import { beiPaketAenderung, liesPaketJson } from "../paket/paketlader";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { szeneAus, type Oberweltkern } from "./kern";
 import type { Weltdaten } from "./weltdaten";
@@ -34,6 +34,8 @@ const WARTEN_MS = 200;
 
 /** Geladene Tiled-Dateien (Pfad im Paket), einmal je Seite. */
 const dateien = new Map<string, Promise<object>>();
+/** Nach einem Paket-Update neu lesen (wie moebel.ts). */
+beiPaketAenderung(() => dateien.clear());
 
 function liesKarte(datei: string): Promise<object> {
   let p = dateien.get(datei);

@@ -1195,6 +1195,12 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Partien in den ersten 20 Zügen). Das Finale wird dadurch spürbar schwerer. Ward, Dr. Lin und
       Miss Odile bleiben, wie sie waren. Die Spaß-Bots ziehen nur noch selten früh den König (10
       statt 23 von 100 Partien). Wenn dir das Finale zu schwer wird: „N3411 leichter“.
+- [ ] N3421. **Grafik nach einem Update im laufenden Spiel:** Lädt die App nach einer Partie eine
+      neue Spielversion nach, zeigten Orte mit geänderten Möbeln (zuletzt Riverton, draußen und in
+      den Häusern) bis zum Neustart falsche Bildstücke, etwa Glasflächen mit Masten über dem Park.
+      Ursache: Die Lage der Möbel im Bildbogen blieb aus der alten Version im Speicher. Jetzt liest
+      das Spiel sie nach jedem Update neu. Prüfen: Wenn das nächste Update im Spiel ankommt, ohne
+      Neustart nach Riverton gehen. Sieht alles richtig aus?
 - [ ] N3312. **Riverton, Anleger und Laternen:** Am Anleger steht jetzt ein Blechschild an einem
       Holzpfahl (Lastkahn Ashford Belle), und an jeder Laterne in Riverton hängt ein kleines
       weißes Plakat „Perfect Move Park“ mit blauem Kopf. In der Bibliothek von Cedar Creek hängt

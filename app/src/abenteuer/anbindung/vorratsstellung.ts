@@ -11,12 +11,16 @@
  * Endspielstellung aus „band3“, die der Leser noch nicht hatte.
  */
 import { aendere, speicherzustand } from "../../speicher/speicher";
-import { liesPaketJson } from "../paket/paketlader";
+import { beiPaketAenderung, liesPaketJson } from "../paket/paketlader";
 import { seltensteEroeffnung } from "../regeln/fremdeEroeffnung";
 import { bandZu, genutztNach, waehleAusVorrat, type Stellungsvorrat } from "../regeln/vorrat";
 import type { Partieauftrag } from "../schnittstelle/partie";
 
 let geladen: Promise<Stellungsvorrat> | null = null;
+/** Nach einem Paket-Update neu lesen (wie oberwelt/moebel.ts). */
+beiPaketAenderung(() => {
+  geladen = null;
+});
 
 /** Lädt den Vorrat einmal; ein Fehler verwirft den Versuch, damit ein neuer möglich ist. */
 function ladeVorrat(): Promise<Stellungsvorrat> {

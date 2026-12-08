@@ -23,7 +23,11 @@
  * Phaser, welche Rahmengröße eine Adresse hat. Ohne Phaser, damit weltdaten.ts klein bleibt.
  * Abhängigkeiten: paket/paketlader.ts, figurhoehen.json.
  */
-import { liesPaketJson, paketdateiAlsAdresseOderNull } from "../paket/paketlader";
+import {
+  beiPaketAenderung,
+  liesPaketJson,
+  paketdateiAlsAdresseOderNull,
+} from "../paket/paketlader";
 import figurhoehen from "./figurhoehen.json";
 
 /** Adressen der geladenen Bögen mit Rahmen 32 × 32. */
@@ -56,6 +60,11 @@ export function rahmenhoeheDerAdresse(adresse: string): number {
 export type Diagonalindex = Readonly<Record<string, number>>;
 const DIAGONALINDEX = "figuren32/diagonalen.json";
 let diagonalvorrat: Promise<Diagonalindex> | null = null;
+/** Nach einem Paket-Update neu lesen, sonst passen die Indizes nicht zu den neuen Bögen (wie moebel.ts). */
+beiPaketAenderung(() => {
+  rahmenvorrat = null;
+  diagonalvorrat = null;
+});
 /** Erster Rahmen der Schrägen je Adresse eines PixelLab-Bogens (nur Bögen mit Schrägen). */
 const diagonalJeAdresse = new Map<string, number>();
 

@@ -1037,3 +1037,11 @@ Teil 2 (Q-CF1, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Port Delacroix: Henris Werkstatt mit ovalem Foto, Musikhaus-Ruine mit schief hängendem
       Schild „MAISON DE MUSIQUE“. Desert Springs: Buck hat einen rostigen Pick-up mit Brett auf
       der Motorhaube, an der Tankstelle eine Lagertür mit Blechschild „LAGER“. Passt es?
+- [ ] N3304. **Akt 2 bis 4, weitere Bilder aus dem Spieltest:** Riverton: Über jedem
+      Bildschirmtisch im Park steht ein kleines Glasdach auf vier Stützen; Mrs. Albescus Werkstatt
+      hat einen heruntergelassenen Rollladen und ein abblätterndes Schild „ALBESCU BIKES“, neben
+      ihrem Hocker lehnt ein Besen. Silicon Bay: neben Dashs Bank steht ein Fahrrad mit grüner
+      Lieferkiste. Port Delacroix: In der Musikhaus-Ruine fällt Regen durch das Dachloch in die
+      Pfütze. Diner an der Wüstenstraße: Über dem Tisch des Testteams parkt der blaue Lastwagen.
+      Summit City: Am Fernrohr erscheint tagsüber ein Bild vom Tal mit der Gondel, am Geländer
+      der Bergstation (außer nachts) ein Bild vom Wolkenmeer mit Gipfeln und Gondel. Passt es?

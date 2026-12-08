@@ -1013,6 +1013,35 @@
     },
     "nur_pfad": true
   },
+  "spiel/eigene/werkstatt_albescu.png": {
+    "grundriss": {
+      "form": "rechteck",
+      "breite": 4,
+      "tiefe": 3,
+      "geschosse": 1,
+      "tueren": [
+        {
+          "von": 2,
+          "bis": 2
+        }
+      ],
+      "fenster": {
+        "EG": [
+          {
+            "von": 1,
+            "bis": 1
+          },
+          {
+            "von": 3,
+            "bis": 4
+          }
+        ]
+      },
+      "hinweis": "Pförtnerhäuschen, Schalterfenster rechts der Tür",
+      "aufgang": null
+    },
+    "nur_pfad": true
+  },
   "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/15_Police_Station_Singles_16x16/ME_Singles_Police_Station_16x16_Police_Station_1.png": {
     "grundriss": {
       "form": "L",

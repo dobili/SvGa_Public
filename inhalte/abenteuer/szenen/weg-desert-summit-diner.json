@@ -160,15 +160,15 @@
     },
     {
       "moebel": "ntWuestenstrauch",
-      "feld": [7, 6]
+      "feld": [11, 12]
     },
     {
       "moebel": "wds6Saguaro",
-      "feld": [12, 6]
+      "feld": [13, 6]
     },
     {
       "moebel": "ntWuestenstrauch",
-      "feld": [3, 9]
+      "feld": [6, 12]
     },
     {
       "moebel": "wds6KaktusBluehend",
@@ -176,7 +176,7 @@
     },
     {
       "moebel": "wds6SteinRot",
-      "feld": [8, 9]
+      "feld": [26, 10]
     },
     {
       "moebel": "wds6SteinRot",
@@ -382,6 +382,13 @@
       "feld": [39, 12],
       "bauteil_ok": true,
       "spiegeln": true
+    },
+    {
+      "moebel": "wsrLkw",
+      "feld": [1, 7],
+      "spiegeln": true,
+      "id": "testteamLaster",
+      "wenn": "endeAkt3Gesehen und nicht ankunftSummitGesehen"
     }
   ],
   "ausloeser": [

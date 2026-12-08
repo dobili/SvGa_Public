@@ -73,3 +73,17 @@ Bildfunde B6, B9, B13, X2 der Bündel; Text folgt dem Bild, wo nur der Text abwe
 | 3, 333 | Bodenluke mit Teppich und Ring | war schon da (Luke der Vorrunde mit Teppichecke und Eisenring) |
 | 2, 207 bis 213 | Drohne über dem Kanal | war schon da (fliegt über dem Kanal) |
 | 4, 182 und 183 | Nachtszene hell | trägt inzwischen `#licht:nacht` (anderer Helfer) |
+| 4, 102 | Felsplateau: kein Tal, keine Gondel | Großbild „Tal mit Gondel“ (Gemini) zur Zeile am Fernrohr, nur am Tag und Morgen (`tageszeit`) |
+| 4, 142 und 143 | Bergstation: Wolkenmeer ohne Gipfel und Gondel | Szenenbild „Wolkenmeer“ (Gemini) für die zwei Zeilen am Geländer, außer nachts |
+| 2, 138 | Bildschirmtische ohne Glasdach | kleines Glasdach auf vier Stahlstützen über jedem Tisch, alle vier Kartenfassungen (flach) |
+| 2, 145 | Albescus Werkstatt ohne Rollladen und Schild, kein Besen | Rollladen vor dem Schaufenster, abblätterndes Schild „ALBESCU BIKES“ (flach), Besen mit Kehrblech am Hocker |
+| 3, 101 | Dash ohne Lieferrad | Fahrrad mit grüner Lieferkiste neben der Bank (flach) |
+| 3, 259 | Musikhaus-Ruine: drinnen kein Regen | Regenfäden durch das Dachloch in die Pfütze (flach) |
+| 3, 394 bis 396 | Diner: blauer Laster fehlt | blauer Lastwagen des Testteams über ihrem Tisch, solange es dort steht; Diner, Leuchtschild und Tankstelle standen schon auf der Karte |
+
+Offen für die Logik-Helfer (Text gegen Bild, nicht meins):
+
+- Akt 3, 188 gegen 259: Außen hängt das Schild „an einer einzigen Schraube“ über dem Eingang (so jetzt auch das
+  Bild), innen „lehnt das Schild vom Eingang an der Wand“, beides im Ruinenzustand.
+- Akt 3, 259 gegen 261: Erst fällt Regen durch das Dach, dann um 19 Uhr ein Lichtstreifen in die Pfütze.
+- Akt 3, 101: Der Mann im Anzug, der aufsteht und geht, ist eine Figurenhandlung.

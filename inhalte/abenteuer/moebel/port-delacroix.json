@@ -4513,6 +4513,18 @@
       "begehbar": true,
       "begehbar_grund": "hängt an der Wand",
       "beschreibung": "Altes Foto im ovalen Rahmen: junger Mann mit hohem Kragen vor einem Schachbrett (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Henris Werkstatt, Spieltest Akt 3, 253 und 257)"
+    },
+    "pd12RegenDachloch": {
+      "quelle": "spiel/eigene/regen_dachloch.png",
+      "breite": 16,
+      "hoehe": 48,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "kaputt",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "Regenfäden in der Luft über der Pfütze",
+      "beschreibung": "Regen fällt durch das Loch im Dach in eine Pfütze (flach gezeichnet 8.12.2026, werkzeuge/schluss_flach_0812.py; Musikhaus-Ruine, Spieltest Akt 3, 259)"
     }
   }
 }

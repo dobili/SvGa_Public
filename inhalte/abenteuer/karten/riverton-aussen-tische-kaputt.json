@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 302,
+ "nextobjectid": 309,
  "layers": [
   {
    "id": 1,
@@ -19230,6 +19230,167 @@
        "name": "wenn",
        "type": "string",
        "value": "lastkahnFrei"
+      }
+     ]
+    },
+    {
+     "id": 302,
+     "name": "rv12GlasdachTisch",
+     "type": "moebel",
+     "x": 376,
+     "y": 729,
+     "width": 32,
+     "height": 49,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 768.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 303,
+     "name": "rv12GlasdachTisch",
+     "type": "moebel",
+     "x": 440,
+     "y": 729,
+     "width": 32,
+     "height": 49,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 768.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 304,
+     "name": "rv12GlasdachTisch",
+     "type": "moebel",
+     "x": 504,
+     "y": 729,
+     "width": 32,
+     "height": 49,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 768.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 305,
+     "name": "rv12GlasdachTisch",
+     "type": "moebel",
+     "x": 376,
+     "y": 777,
+     "width": 32,
+     "height": 49,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 816.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 306,
+     "name": "rv12GlasdachTisch",
+     "type": "moebel",
+     "x": 440,
+     "y": 777,
+     "width": 32,
+     "height": 49,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 816.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 307,
+     "name": "rv12GlasdachTisch",
+     "type": "moebel",
+     "x": 504,
+     "y": 777,
+     "width": 32,
+     "height": 49,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 816.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 308,
+     "name": "rv12Besen",
+     "type": "moebel",
+     "x": 198,
+     "y": 834,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
       }
      ]
     }

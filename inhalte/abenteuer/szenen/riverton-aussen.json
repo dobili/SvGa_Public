@@ -1447,7 +1447,41 @@
       "moebel": "rv12Lastkahn",
       "feld": [60, 44],
       "wenn": "lastkahnFrei"
-    }
+    },
+    {
+      "moebel": "rv12GlasdachTisch",
+      "auf": "bt1",
+      "versatz": [0, -2]
+    },
+    {
+      "moebel": "rv12GlasdachTisch",
+      "auf": "bt2",
+      "versatz": [0, -2]
+    },
+    {
+      "moebel": "rv12GlasdachTisch",
+      "auf": "bt3",
+      "versatz": [0, -2]
+    },
+    {
+      "moebel": "rv12GlasdachTisch",
+      "auf": "bt4",
+      "versatz": [0, -2]
+    },
+    {
+      "moebel": "rv12GlasdachTisch",
+      "auf": "bt5",
+      "versatz": [0, -2]
+    },
+    {
+      "moebel": "rv12GlasdachTisch",
+      "auf": "bt6",
+      "versatz": [0, -2]
+    },
+    {
+      "moebel": "rv12Besen",
+      "feld": [13, 52],
+      "versatz": [-10, 2]    }
   ],
   "ausloeser": [
     {

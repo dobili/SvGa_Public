@@ -4658,8 +4658,8 @@
      "id": 25,
      "name": "patel",
      "type": "statist",
-     "x": 432,
-     "y": 192,
+     "x": 400,
+     "y": 176,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -4673,7 +4673,7 @@
       {
        "name": "tun",
        "type": "string",
-       "value": "verkauft Limonade und Süßes am Wagen"
+       "value": "verkauft Zeitungen, Limo und Schachkarten hinter der Klappe seines Wagens"
       },
       {
        "name": "wann",
@@ -4683,7 +4683,7 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "links"
+       "value": "unten"
       }
      ]
     },
@@ -5079,19 +5079,19 @@
     },
     {
      "id": 41,
-     "name": "mf9Limowagen",
+     "name": "mf12Kioskwagen",
      "type": "moebel",
-     "x": 384,
-     "y": 160,
-     "width": 48,
-     "height": 48,
+     "x": 376,
+     "y": 149,
+     "width": 64,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 200
+       "value": 205
       },
       {
        "name": "kollision",

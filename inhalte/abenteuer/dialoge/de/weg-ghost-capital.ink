@@ -173,11 +173,11 @@ Am Steg hängt eine Tafel mit drei Diagrammen: „Im Endspiel ist der König ein
 
 === fund_linse ===
 {linseGefunden:
-    Der Ständer neben dem Leuchtturm ist leer. #sprecher:erzaehler
+    Der Ständer im Wärterhaus ist leer. #sprecher:erzaehler
     -> END
 }
 ~ linseGefunden = true
-Neben dem Leuchtturm steht eine alte Linse aus dickem Glas auf einem Ständer, so groß wie ein Teller. #sprecher:erzaehler
+Im Wärterhaus steht eine alte Linse aus dickem Glas auf einem Ständer, so groß wie ein Teller. #sprecher:erzaehler
 {not abeVorgestellt:
     ~ abeVorgestellt = true
     Ein Mann mit Netznadel steht in der Tür. Abe Lindgren, ich pass hier auf den Turm auf. #sprecher:abe #stimmung:laechelt #gehe:abeWaerterhaus>held

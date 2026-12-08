@@ -135,7 +135,7 @@ Im Canyon antwortet das Echo. Am Brett nicht. #sprecher:mira #stimmung:nachdenkl
 Deshalb mag ich das Brett. #sprecher:mira #stimmung:nachdenklich
 Ich bin Mira. Komm morgen in die Garage, am Motel. #sprecher:mira #stimmung:laechelt
 Wenn du gut bist, spielen wir. Wenn nicht, auch, aber kürzer. #sprecher:mira #stimmung:laechelt
-Sie springt vom Stein und läuft barfuß über den heißen Sand davon, das Brett unter dem Arm. #sprecher:erzaehler #gehe:miraStein>weiterFelsbogen>rennt>nebenbei
+Sie springt vom Stein und läuft barfuß über den heißen Sand davon, das Brett unter dem Arm. #sprecher:erzaehler #gehe:miraStein>weiterFelsbogen>nebenbei
 -> END
 
 // ---------------------------------------------------------------- Die Versöhnung
